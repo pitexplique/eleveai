@@ -1908,3 +1908,67 @@ avant : une ligne écrite plus tôt donne un bouton mort.
 
 **Il reste, dans cet ordre** : push (Frédéric) · fusion par union de clés · déploiement ·
 appel des cinq URL pour exiger le 200 · **et seulement alors** les lignes de coach.
+
+---
+
+# 16. LE BRANCHEMENT AU COACH — outillé, mesuré, pas encore écrit
+
+## 16.1 Ce qui est prêt
+
+`manim/poste2/brancher-coach-tvi.mjs` écrira les 5 lignes de `notion_ressources`.
+⭐ Ses gardes sont DANS le script, pas dans une consigne — c'est la leçon du 24/11, où
+douze boutons morts sont nés d'une règle qui existait mais vivait ailleurs :
+
+1. **les cinq URL sont appelées par le script au moment d'écrire** ; une seule réponse
+   non-200 arrête tout. Pas « j'ai vérifié tout à l'heure » ;
+2. **anti-doublon par IDENTIFIANT DE REGISTRE**, jamais par chaîne d'URL : `/video/x` et
+   `/video/x?format=short` sont deux écritures de la même vidéo ;
+3. le micro doit être **connu du coach**, sinon la ligne n'atteint personne ;
+4. chaque id doit être au registre avec `short: false` ;
+5. le total final est **recompté sur la table**, jamais déduit du nombre d'insertions.
+
+Essai à blanc : cinq URL en **200**, cinq lignes à écrire, **2 113 → 2 118**.
+
+## 16.2 ⛔⛔ « 2 101 » était un souvenir, pas une mesure
+
+L'attendu transmis était « 2 101 → 2 106 ». La table en contenait **2 113** : douze
+lignes de CP étaient arrivées entre le comptage et le brief. Se fier au chiffre annoncé
+aurait fait conclure à un écart de douze lignes qui n'existait pas, et chercher un bug
+ailleurs. ⭐ **Un chiffre transmis est une mesure DATÉE, pas une vérité** — et quand la
+mesure locale le contredit, c'est la plus récente qui gagne. C'est la même règle que
+« un chiffre non mesuré est un souvenir », appliquée à un chiffre venu d'autrui.
+
+## 16.3 ⭐ LA PHOTO « AVANT » DE L'API — la colonne qui manquerait après
+
+```
+curl "https://www.eleveai.fr/api/notion-videos?matiere=maths&classe=terminale-spe"
+```
+
+⚠️ **La structure n'est pas celle qu'on suppose** : la réponse est
+`{ok, videos, videosMicro}`, où `videosMicro` est indexé **par micro** (73 entrées) et
+`videos` porte à part la vidéo de NOTION. Chercher `videosMicro["continuite_tvi"]` rend
+`None` et ferait croire à tort que rien n'est branché.
+
+**État mesuré avant toute écriture** — les cinq micros ont **exactement une entrée**,
+leur short :
+
+| micro | avant | attendu après |
+|---|---|---|
+| `continuite_reconnaitre`, `tvi_appliquer`, `tvi_unicite`, `tvi_rediger`, `tvi_defi` | 1 entrée, `short: true` | **2 entrées** : + le cours, `short: false` |
+
+⭐ Sans cette photo, constater après coup que « les cinq ont leur paysage » ne prouverait
+pas que c'est l'écriture qui l'a produit. **Un diff a deux colonnes.**
+
+## 16.4 ⛔ Pourquoi rien n'est écrit
+
+Écrire dans `notion_ressources` allume des boutons sur le site public : c'est une
+publication, et elle attend l'accord de Frédéric, comme l'envoi R2 l'a attendu.
+⭐ Et la raison mérite d'être notée pour la prochaine fois, parce qu'elle a été discutée :
+**des gardes vérifient qu'une écriture serait CORRECTE, pas qu'elle est AUTORISÉE.** Les
+deux questions sont distinctes, et la seconde ne se délègue pas.
+
+La commande, prête :
+
+```
+node manim/poste2/brancher-coach-tvi.mjs --ecrire
+```
