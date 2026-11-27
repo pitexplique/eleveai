@@ -57,7 +57,46 @@ Trois comportements, mesurés dans le navigateur :
 matière la sert ; sinon elle prend la première classe de cette matière, au lieu
 de tomber sur une paire inexistante.
 
-## ⛔ Ce que la mesure a fait apparaître — 15 notions de Première maths
+## ✅ Les démarrages morts : 20 → 2 (corrigé le 28/11, accord de Frédéric)
+
+Un seul réglage, `ACCEPTER_GABARIT_UNIQUE` en tête de `tutorEngineV4.ts`, passé
+aux six points d'appel : un **générateur** unique suffit désormais à former une
+paire, en mode complet aussi. Repasser cette ligne à `false` restitue
+exactement l'ancien comportement.
+
+| mode complet, 815 démarrages | avant | après |
+| --- | ---: | ---: |
+| servent une question | 795 | **813** |
+| **ne démarrent pas** | 20 | **2** |
+
+Recompté sur l'état final, pas déduit d'un delta ; zéro `HTTP 0` dans les deux
+passages. **Mode simple remesuré après coup : 813 / 815**, les deux mêmes.
+
+Les 2 qui restent sont `es_a2_adjectives` et `es_a2_time` en espagnol A2 :
+**aucun item**, donc ce réglage ne les concerne pas. Il leur faut du contenu.
+
+⛔ **Ce n'est pas « servir deux fois la même question ».** Le builder n'accepte
+un item unique que s'il est `kind === "template"`, et tire la seconde option
+dans le MÊME gabarit en écartant l'empreinte de la première. Vérifié par un clic
+réel sur `premiere/lin_affine`, qui rendait 500 : « Choisis ta question »
+affiche **A « f(0)=2 et f(2)=8 »** et **B « f(0)=3 et f(2)=7 »**. Un item FIGÉ
+unique reste refusé — lui se dédoublerait à l'identique.
+
+Et pas de régression là où deux items existent (mesuré en mode complet : les
+deux options viennent-elles de deux items différents ?) :
+
+| classe | deux items | même gabarit |
+| --- | ---: | ---: |
+| maths / 6e | **35 / 35** | 0 |
+| français / CM2 | **27 / 27** | 0 |
+| maths / première | 26 | 25 |
+
+⏳ **Le vrai rattrapage reste le contenu** : A et B partagent ici la même
+PHRASE, seuls les nombres changent. Les 101 seconds items manquants en première
+maths sont comptés depuis le 23/11 par `scripts/mesurer-items-par-micro.ts`. Ce
+réglage empêche la panne, il ne remplace pas le contenu.
+
+## ⭐ Comment ces 20 notions ont été trouvées — 15 en Première maths
 
 `scripts/verifier-demarrage-coach.ts` (nouveau) appelle `POST /api/coach/start`
 sur chaque paire servie, notion par notion. **Aucun instrument n'appelait cette
@@ -236,10 +275,11 @@ npx tsx scripts/verifier-coach-silencieux.ts --sortie=scripts/RAPPORT-COACH-SILE
 
 ## Ce qui attend une décision
 
-1. **Les 15 notions de Première maths en mode complet** — second item, ou
-   `allowSingleItem: true` aussi en complet ? (voir « un seul point de panne »)
-   Et **les 2 notions d'espagnol A2**, qui ne démarrent dans aucun mode : là,
-   seul du contenu répond.
+1. ✅ **Tranché le 28/11 : `ACCEPTER_GABARIT_UNIQUE` passe à `true`** — 20
+   notions mortes → 2 (voir plus haut). ⏳ Reste ouvert : les **101 seconds
+   items** de première maths, pour que A et B ne partagent plus la même phrase,
+   et les **2 notions d'espagnol A2** (`es_a2_adjectives`, `es_a2_time`) qui
+   n'ont aucun item — là, seul du contenu répond.
 2. **Les 49 clés orphelines** — `scripts/DECISIONS-COACH-49-CLES.md`.
 3. **Les 10 titres de première spé** à réécrire au registre avant de brancher
    (⛔ pas avec `generer-videos-r2.mjs`, qui efface les non déclarées).
