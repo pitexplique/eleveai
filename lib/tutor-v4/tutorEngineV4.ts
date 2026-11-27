@@ -79,6 +79,42 @@ import type {
 const RECENT_QUESTION_WINDOW = 24;
 
 /**
+ * ⭐⭐ UN GÉNÉRATEUR UNIQUE SUFFIT, EN MODE COMPLET AUSSI (28/11/2026, accord
+ * de Frédéric).
+ *
+ * Avant, ce réglage valait `isSimpleMode` : en mode complet, une micro dont la
+ * banque n'a QU'UN item ne pouvait pas former de paire, et le moteur jetait
+ * « Aucune paire disponible dans la notion X » — un 500, donc, et jusqu'au
+ * 28/11 un bouton « Commencer » inerte.
+ *
+ * Mesuré avant le changement, 815 démarrages sur les 44 paires servies en mode
+ * complet : **20 notions ne démarraient pas**, et **18 des 20 démarraient en
+ * mode simple** — la signature exacte de l'item unique. (Les 2 autres,
+ * `es_a2_adjectives` et `es_a2_time` en espagnol A2, n'ont aucun item : elles
+ * ne sont pas concernées par ce réglage.)
+ *
+ * ⛔ CE N'EST PAS « SERVIR DEUX FOIS LA MÊME QUESTION », et c'est tout l'intérêt :
+ * `questionPairBuilder.ts` n'accepte un item unique que s'il est
+ * `kind === "template"`, c'est-à-dire un GÉNÉRATEUR, et il tire alors la seconde
+ * option dans le MÊME gabarit en écartant l'empreinte de la première : deux
+ * énoncés de la même famille, d'autres nombres. Un item FIGÉ unique reste
+ * refusé — lui, il se dédoublerait à l'identique.
+ *
+ * ⛔ Et ça ne dégrade rien là où deux items existent : le builder ne regarde ce
+ * cas qu'après avoir constaté `usable.length < 2`.
+ *
+ * ⏳ Le vrai rattrapage reste d'écrire les seconds items (101 micros en
+ * première maths, comptés le 23/11 par `scripts/mesurer-items-par-micro.ts`) :
+ * deux énoncés vraiment différents valent mieux que deux tirages d'un même
+ * gabarit. Ce réglage empêche la panne, il ne remplace pas le contenu.
+ */
+/* Le type est annoté exprès : sans lui, TypeScript réduit la constante au
+   littéral `true` et le `|| isSimpleMode` des points d'appel devient du code
+   mort à ses yeux. On veut au contraire que repasser cette seule ligne à
+   `false` restitue EXACTEMENT l'ancien comportement (simple seulement). */
+const ACCEPTER_GABARIT_UNIQUE: boolean = true;
+
+/**
  * Combien de questions on se rappelle D'UNE SÉANCE À L'AUTRE.
  *
  * ⚠️ 17/08/2026 — jusqu'ici, AUCUNE : `recentQuestionIds` repartait vide à
@@ -559,7 +595,7 @@ export async function startTutorSessionV4(
     recommendedStar,
     recentQuestionIds: memoireLongue,
     preferExactStar: isSimpleMode,
-    allowSingleItem: isSimpleMode,
+    allowSingleItem: ACCEPTER_GABARIT_UNIQUE || isSimpleMode,
   });
 
   let actualMicro = firstMicro;
@@ -575,7 +611,7 @@ export async function startTutorSessionV4(
       recommendedStar,
       recentQuestionIds: memoireLongue,
       preferExactStar: isSimpleMode,
-    allowSingleItem: isSimpleMode,
+    allowSingleItem: ACCEPTER_GABARIT_UNIQUE || isSimpleMode,
       microsAutorisees,
     });
 
@@ -767,7 +803,7 @@ export async function jumpToMicroV4(
     recommendedStar: session.recommendedStar,
     recentQuestionIds: memoireDe(session),
     preferExactStar: isSimpleMode,
-    allowSingleItem: isSimpleMode,
+    allowSingleItem: ACCEPTER_GABARIT_UNIQUE || isSimpleMode,
   });
 
   if (!pair) {
@@ -781,7 +817,7 @@ export async function jumpToMicroV4(
       recommendedStar: session.recommendedStar,
       recentQuestionIds: memoireDe(session),
       preferExactStar: isSimpleMode,
-    allowSingleItem: isSimpleMode,
+    allowSingleItem: ACCEPTER_GABARIT_UNIQUE || isSimpleMode,
       microsAutorisees: session.microsAutorisees,
     });
 
@@ -1066,7 +1102,7 @@ export async function answerTutorV4(
       recommendedStar: session.recommendedStar,
       recentQuestionIds: memoireDe(session),
       preferExactStar: isSimpleMode,
-    allowSingleItem: isSimpleMode,
+    allowSingleItem: ACCEPTER_GABARIT_UNIQUE || isSimpleMode,
     });
 
   // (1) Déjà en remédiation sur un prérequis : faut-il revenir à la cible ?
@@ -1218,7 +1254,7 @@ export async function answerTutorV4(
         recommendedStar: session.recommendedStar,
         recentQuestionIds: memoireDe(session),
         preferExactStar: isSimpleMode,
-    allowSingleItem: isSimpleMode,
+    allowSingleItem: ACCEPTER_GABARIT_UNIQUE || isSimpleMode,
         microsAutorisees: session.microsAutorisees,
       });
 
