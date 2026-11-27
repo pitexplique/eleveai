@@ -24,11 +24,11 @@ import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
-function pick<T>(arr: readonly T[]): T {
+export function pick<T>(arr: readonly T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function shuffle<T>(arr: readonly T[]): T[] {
+export function shuffle<T>(arr: readonly T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -37,17 +37,17 @@ function shuffle<T>(arr: readonly T[]): T[] {
   return a;
 }
 
-function fr(n: number): string {
+export function fr(n: number): string {
   const arrondi = Math.round(n * 1000000) / 1000000;
   return String(arrondi).replace(".", ",");
 }
 
-function makeChoices(correct: string, wrongs: readonly string[]): string[] {
+export function makeChoices(correct: string, wrongs: readonly string[]): string[] {
   const distracteurs = Array.from(new Set(wrongs)).filter((w) => w !== correct);
   return shuffle([correct, ...distracteurs.slice(0, 3)]);
 }
 
-function exp(definition: string, methode: string, calcul: string, conclusion: string) {
+export function exp(definition: string, methode: string, calcul: string, conclusion: string) {
   return (
     `Définition : ${definition}\n\n` +
     `Méthode : ${methode}\n\n` +
@@ -57,7 +57,7 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
 }
 
 /** « 4x^2 - 20x + 25 » : signes placés, coefficients 1 sous-entendus. */
-function trinome(a: number, b: number, c: number): string {
+export function trinome(a: number, b: number, c: number): string {
   const morceaux: string[] = [];
   if (a !== 0) morceaux.push(`${a === 1 ? "" : a === -1 ? "-" : fr(a)}x^2`);
   if (b !== 0)
