@@ -62,7 +62,39 @@ de tomber sur une paire inexistante.
 `scripts/verifier-demarrage-coach.ts` (nouveau) appelle `POST /api/coach/start`
 sur chaque paire servie, notion par notion. **Aucun instrument n'appelait cette
 adresse** : c'est pour ça que le 500 du 27/11 a vécu sans que rien ne le
-signale. Il a trouvé en trois minutes :
+signale. Il a trouvé un défaut en trois minutes.
+
+### Tout le coach, en mode complet
+
+**815 démarrages essayés** sur les 44 paires servies (toutes leurs notions),
+serveur de dev, mode `complete` — aucun échec réseau dans ce passage :
+
+| | |
+| --- | ---: |
+| servent une question | **795** |
+| **ne démarrent pas** | **20** |
+
+Les 20, par classe, et ce que le mode simple en dit :
+
+| classe | notions mortes en complet | en mode simple |
+| --- | ---: | --- |
+| Maths **Première** | 15 | **0** — toutes démarrent |
+| **Espagnol A2** | 2 (`es_a2_adjectives`, `es_a2_time`) | **2** — mortes aussi |
+| Maths **Calculs du quotidien** | 1 (`pourcentages_quotidien`) | 0 |
+| **IA Collège** | 1 (`m.1`) | 0 |
+| **IA Lycée** | 1 (`m.1`) | 0 |
+
+⭐ **18 des 20 démarrent en mode simple** : c'est la signature du cas « item
+unique ». Seules les **2** notions d'espagnol A2 sont mortes dans les deux
+modes.
+
+⚠️ **Le passage global en mode simple n'est PAS mesuré.** Je l'avais lancé en
+même temps que d'autres mesures : il a rendu 326 échecs, **tous** en `HTTP 0`
+(`fetch failed`), **zéro 500** — mon propre serveur de dev saturé, pas le
+coach. Chiffre jeté. Les colonnes « en mode simple » ci-dessus viennent de
+passages séparés, paire par paire, serveur libre.
+
+Pour la Première, les deux passages donnent :
 
 | Première maths | notions qui démarrent |
 | --- | ---: |
@@ -84,6 +116,24 @@ choix assumé le 15/08 (distinctions conceptuelles qui ne se paramètrent pas).
 moteur (servir la question unique au lieu de jeter), donc une décision de
 Frédéric. Mais depuis le correctif, l'élève **lit** « Ça n'a pas démarré ·
 Réessayer » au lieu de cliquer dans le vide.
+
+### Un seul point de panne, deux causes
+
+Tous les 500 qui restent dans le coach sortent de la **même ligne** —
+`lib/tutor-v4/tutorEngineV4.ts:583`, « Aucune paire disponible dans la
+notion X ». Relevé dans la console du serveur sur chaque échec, sans
+exception. Mais deux choses différentes y mènent, et elles ne se corrigent pas
+pareil :
+
+| cas | symptôme | ce qui manque |
+| --- | --- | --- |
+| **Première maths**, 15 notions | échoue en complet, **passe en simple** | le moteur appelle le builder avec `allowSingleItem: isSimpleMode` : un item unique suffit en simple, pas en complet. La micro a **un** item, il en faut deux pour une paire. |
+| **Espagnol A2**, 2 notions (`es_a2_adjectives`, `es_a2_time`) | échoue dans **les deux** modes | la banque n'a **aucun** item servable pour ces notions. Rejoint ce qui était déjà noté : « espagnol A2 : 6 lignes mortes dès le mode par défaut ». |
+
+⭐ Deux leviers, donc : passer `allowSingleItem: true` aussi en mode complet
+règle le premier cas d'un mot (au prix d'une seule question là où le complet en
+propose deux : choix de produit) et **ne change rien** au second, qui demande
+du contenu.
 
 Pour reproduire :
 
@@ -155,11 +205,18 @@ npx tsx scripts/verifier-coach-silencieux.ts --sortie=scripts/RAPPORT-COACH-SILE
    qui suit tourne quand même, sur l'ancien code, et rend un chiffre qui a
    l'air bon. C'est comme ça que j'ai mesuré deux fois le même mode en croyant
    en comparer deux.
+7. ⭐⭐ **Deux mesures en parallèle sur le même serveur de dev se détruisent.**
+   Le passage global en mode simple a rendu 326 échecs pendant qu'une autre
+   mesure tournait : **tous** en `HTTP 0`, zéro 500. Un `fetch failed` ressemble
+   à un défaut et n'en est pas. **Toujours séparer le code HTTP du code 0 avant
+   d'annoncer un chiffre** — et une mesure à la fois.
 
 ## Ce qui attend une décision
 
-1. **Les 15 notions de Première maths en mode complet** — second item, ou le
-   moteur sert la question unique ? (voir plus haut)
+1. **Les 15 notions de Première maths en mode complet** — second item, ou
+   `allowSingleItem: true` aussi en complet ? (voir « un seul point de panne »)
+   Et **les 2 notions d'espagnol A2**, qui ne démarrent dans aucun mode : là,
+   seul du contenu répond.
 2. **Les 49 clés orphelines** — `scripts/DECISIONS-COACH-49-CLES.md`.
 3. **Les 10 titres de première spé** à réécrire au registre avant de brancher
    (⛔ pas avec `generer-videos-r2.mjs`, qui efface les non déclarées).
