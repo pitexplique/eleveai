@@ -19,6 +19,18 @@
  * serveur : à viser sur un serveur de dev, pas sur la production, sauf besoin
  * précis — et alors avec `--une-notion`.
  *
+ * ⚠️ IL NE REMPLACE PAS `scripts/verifier-demarrage-tout.ts` (23/11/2026), qui
+ * balaie les mêmes 44 paires dans les deux modes et compte **micro par micro** :
+ * il distingue la notion qui lève de celle qui détourne en silence vers une
+ * micro saine. Celui-ci passe par l'API HTTP, donc il voit la ROUTE et le
+ * routage de classe — là où était le 500 du 27/11 — que l'autre, qui appelle
+ * `startTutorSessionV4` en direct, ne peut pas voir. Les deux sont à lancer.
+ *
+ * ⚠️ LE MODE PAR DÉFAUT DE L'ÉLÈVE EST `simple` PARTOUT
+ * (`defaultDisplayModeForClasse` ne lit même pas la classe, 09/09/2026). Mais le
+ * moteur lit `input.displayMode === "simple"` : sans `--mode=`, ce script mesure
+ * donc le mode COMPLET, pas ce que voit l'élève. Passer `--mode=` explicitement.
+ *
  * ⭐ Un 200 ne suffit pas : on vérifie que la réponse porte bien une `pair`
  * avec une question. Un 200 vide serait le même silence sous un autre nom.
  */

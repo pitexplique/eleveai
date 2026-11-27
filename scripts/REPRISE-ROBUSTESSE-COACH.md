@@ -99,7 +99,30 @@ Pour la Première, les deux passages donnent :
 | Première maths | notions qui démarrent |
 | --- | ---: |
 | mode **simple** | **51 / 51** |
-| mode **complet** (le défaut de cette classe) | **36 / 51** |
+| mode **complet** | **36 / 51** |
+
+### ⚠️ Deux corrections à ce que j'ai écrit en route
+
+1. **Le mode complet n'est le défaut de personne.** `defaultDisplayModeForClasse`
+   (`lib/tutor-v4/displayMode.ts`) rend `"simple"` **sans même lire la classe**,
+   depuis le 09/09/2026, et le client envoie toujours `display`. Si un passage
+   sans `--mode=` donne les chiffres du complet, c'est que le **moteur**, lui,
+   lit `input.displayMode === "simple"` (`tutorEngineV4.ts:546`) : paramètre
+   absent ⇒ complet. C'est un défaut d'API, pas le mode de l'élève.
+   **Donc ces 18 notions ne sont pas mortes pour un élève qui arrive
+   normalement** — elles le deviennent dès qu'il appuie sur « Mode complet »,
+   un bouton sans condition de classe dont le choix est retenu en
+   `localStorage` (`tutorv4-mode-choisi`).
+2. **Un instrument équivalent existait déjà** :
+   `scripts/verifier-demarrage-tout.ts`, écrit le 23/11, qui balaie les mêmes
+   44 paires dans les deux modes et compte **micro par micro** (plus fin que mes
+   notions : il distingue la notion qui lève de celle qui *détourne en silence*
+   vers une micro saine). Je ne l'avais pas vu. Ce que le mien ajoute, et c'est
+   la seule raison de le garder : il passe par **`POST /api/coach/start`**, donc
+   il mesure la route et le routage de classe — exactement là où était le 500 du
+   27/11 — là où l'autre appelle `startTutorSessionV4` en direct et ne peut pas
+   voir un défaut de route. **Les deux sont à lancer**, et mes 20 notions
+   recoupent sans les contredire les constats du 23/11.
 
 ⭐⭐ **Jamais un chiffre de démarrage sans son mode.** La première mesure que
 j'ai faite disait « 15 ne démarrent pas » sans dire dans quel mode — et le
