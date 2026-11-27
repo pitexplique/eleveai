@@ -158,8 +158,17 @@ async function main() {
     perimetre = candidates.filter((c) => CLES_DEMANDEES.includes(c.id));
     console.log(`Périmètre de l'accord : ${perimetre.length} clé(s) nommée(s) sur ${candidates.length}.`);
   }
+  /* ⛔⛔ 28/11/2026 — CE VIDAGE EFFAÇAIT TOUT QUAND `--cles=` ÉTAIT ABSENT.
+     Sans `--cles=`, `perimetre` ÉTAIT `candidates` (la même référence, pas une
+     copie) : `candidates.length = 0` vidait donc aussi `perimetre`, et le
+     `push` d'après ne poussait rien. Le script annonçait alors
+     « 51 candidates » puis « Retenues : 0 | refusées : 0 » — un zéro sans
+     erreur, sans avertissement, et faux. Les six écritures du 27/11 y ont
+     échappé parce qu'elles passaient `--cles=`, où `filter` rend un tableau
+     neuf. On remplace le contenu depuis une COPIE. */
+  const garde = [...perimetre];
   candidates.length = 0;
-  candidates.push(...perimetre);
+  candidates.push(...garde);
 
   // ── Gardes 3 et 4 : catalogue, et micro masquée. ──
   const cache = new Map<string, { tout: Record<string, string[]>; vis: Record<string, string[]> }>();
