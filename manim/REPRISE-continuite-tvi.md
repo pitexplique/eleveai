@@ -1972,3 +1972,61 @@ La commande, prête :
 ```
 node manim/poste2/brancher-coach-tvi.mjs --ecrire
 ```
+
+## 16.5 ✅ LA SÉRIE EST BRANCHÉE — vérifié de bout en bout
+
+**Écriture lancée par le chef d'orchestre** avec `brancher-coach-tvi.mjs --ecrire`.
+⭐ **Contrôlé ensuite par moi, et pas sur son rapport** : une note est un rapport, pas
+une preuve.
+
+| contrôle | mesuré ici |
+|---|---|
+| total `notion_ressources` | **2 118** (attendu 2 118) |
+| lignes sur `continuite_tvi` | **11** = 1 notion + 5 shorts + 5 cours |
+| essai à blanc relancé | **0 ligne à écrire** — les cinq reconnus « déjà branché » |
+| API de production, les 5 micros | **1 → 2 entrées** chacun |
+| le cours servi | `short: false`, bon identifiant de paysage, pour les cinq |
+| le short | toujours là, `short: true` |
+
+⭐ **L'anti-doublon a fait sa preuve** : relancé, le script reconnaît les cinq comme déjà
+branchés alors que les URL en base s'écrivent de deux façons. Une comparaison de chaînes
+aurait créé cinq doublons.
+
+⭐⭐ **Et la comparaison AVANT/APRÈS a tenu son rôle** : chaque micro est passé de 1 à 2.
+Constater « ils ont deux entrées » sans la colonne d'avant n'aurait pas prouvé que
+l'écriture en était la cause.
+
+## 16.6 La chaîne, de bout en bout
+
+| étape | état |
+|---|---|
+| manifeste, voix écrites, contre-contrôles | ✅ |
+| **75 WAV**, marques vérifiées contre leur propre texte | ✅ |
+| synchronisation : 163 avances → 65, dont 3 au-dessus du bruit | ✅ |
+| 2 repères rétrogrades corrigés, dont un de 38 s | ✅ |
+| E1 `07` ne donne plus sa réponse (100 % → 0 %) | ✅ |
+| 5 planches `-ql` **regardées**, + l'image de l'écran que nulle planche ne montre | ✅ |
+| **5 HD**, 0 bord, durées égales aux `-ql` à la seconde | ✅ |
+| 5 miniatures **regardées**, dont une qui en disait trop, corrigée | ✅ |
+| 15 objets sur R2, **somme de contrôle** | ✅ |
+| 5 clés au registre, 45 insertions / 0 suppression | ✅ |
+| fusion, déploiement, **5 URL en 200** | ✅ |
+| **5 lignes de coach**, 2 118, vérifiées depuis l'API | ✅ |
+
+**Les cinq micro-compétences qui n'avaient qu'une accroche de trente secondes ont
+désormais leur cours de 6 à 8 minutes.**
+
+## 16.7 Ce qui reste ouvert pour la suite
+
+- ⚠️ La note porte **deux sections numérotées « § 12 »** : une session sœur a écrit la
+  sienne pendant que j'écrivais la mienne. Rien n'est perdu ; à renuméroter par qui aura
+  les deux sous les yeux.
+- ⚠️ L'entrée de notion `terminale-continuite-tvi` porte toujours un champ `youtube`
+  (`GWVlbZyiME4`) et sa vieille vidéo couvre les cinq micros en une. Les cinq nouveaux
+  paysages ne la remplacent pas : ils s'ajoutent. À trancher un jour — pas mon territoire.
+- ⚠️ `r2-videos.ps1 -Envoyer` ratisse tout `manim/sorties` : le filtre `- **/480p*/**`
+  ne protège pas d'un aperçu `-ql` **copié dans un dossier de sortie** sous un nom
+  ordinaire (§ 15.3). Un brouillon arrivé sur R2 servirait une basse définition sans que
+  rien ne le signale, et `copy` n'efface jamais.
+- ⏳ Les 12 paysages de l'espace restent en 404 côté coach (constat du 24/11, § 1) :
+  c'est une autre série, mais le même genre de trou que celui qu'on vient de combler.
