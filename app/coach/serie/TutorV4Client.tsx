@@ -127,6 +127,7 @@ import {
   buildReadableQuestion,
   speechLangForMatiere,
   textePourLaVoix,
+  type SpeechLang,
 } from "./ListenButton";
 import AudioBoost from "@/components/AudioBoost";
 /* La fiche de cours de la notion, quand elle existe. Le coach l'affiche déjà à
@@ -986,25 +987,83 @@ function forceScrollTopOnArrival() {
      devient le Coach sonore. `?sonore=1` dans l'adresse l'allume (et le
      retient) : le lien qu'un prof donne à l'élève qui lit mal ouvre
      directement en sonore. `?sonore=0` l'éteint. */
-  const [autoRead, setAutoRead] = useState(false);
+  /* ⭐ 28/11/2026 — SON ALLUMÉ PAR DÉFAUT DU CP AU CE2. Frédéric, après le
+     test avec un enfant de 6 ans (27/11) : les petits lisent encore mal, le
+     coach doit parler tout de suite. Ordre de priorité :
+       1. `?sonore=1` / `?sonore=0` dans l'adresse (retenu, comme avant) ;
+       2. le choix de l'élève (bouton), mémorisé dans localStorage ;
+       3. à défaut, le défaut de la classe : allumé en CP, CE1, CE2, coupé
+          ailleurs.
+     ⛔ Le défaut n'est JAMAIS écrit dans localStorage : sinon un CE2 qui passe
+     sur une notion de CM1 (ou un frère au CM1 sur le même ordinateur)
+     hériterait d'un son qu'il n'a pas demandé. Seuls l'adresse et le bouton
+     écrivent. `choixSonore` = null tant que personne n'a choisi. */
+  const [choixSonore, setChoixSonore] = useState<"1" | "0" | null>(null);
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const oral = new URLSearchParams(window.location.search).get("sonore");
-    if (oral === "1" || oral === "0") {
-      window.localStorage.setItem("tutorv4-auto-read", oral);
-    }
-    setAutoRead(window.localStorage.getItem("tutorv4-auto-read") === "1");
-  }, []);
-  function toggleAutoRead() {
-    setAutoRead((v) => {
-      const next = !v;
-      if (typeof window !== "undefined") {
-        window.localStorage.setItem("tutorv4-auto-read", next ? "1" : "0");
+    try {
+      const oral = new URLSearchParams(window.location.search).get("sonore");
+      if (oral === "1" || oral === "0") {
+        window.localStorage.setItem("tutorv4-auto-read", oral);
       }
-      if (!next) stopSpeak();
-      return next;
-    });
+      const garde = window.localStorage.getItem("tutorv4-auto-read");
+      if (garde === "1" || garde === "0") setChoixSonore(garde);
+    } catch {
+      /* localStorage indisponible : on garde le défaut de la classe. */
+    }
+  }, []);
+  const sonoreParDefaut = CYCLE_2_COACH.has(classe);
+  const autoRead =
+    urlInitDone && (choixSonore === null ? sonoreParDefaut : choixSonore === "1");
+  function toggleAutoRead() {
+    const next = !autoRead;
+    try {
+      window.localStorage.setItem("tutorv4-auto-read", next ? "1" : "0");
+    } catch {
+      /* ignore : le choix vaut pour cette page. */
+    }
+    setChoixSonore(next ? "1" : "0");
+    if (!next) {
+      lecturEnAttenteRef.current = "";
+      stopSpeak();
+    }
   }
+
+  /* ⛔ AUTOPLAY. Chrome refuse `speechSynthesis.speak()` tant que la page n'a
+     reçu aucun geste (clic, touche) : un CP qui ouvre le coach depuis un lien
+     ou un favori n'entendrait pas la première question, et rien ne le dirait.
+     Sans geste encore, on garde le texte et on le lit au PREMIER geste, une
+     seule fois. Si une nouvelle lecture part entre-temps, elle remplace celle
+     en attente (pas de double lecture). */
+  const lecturEnAttenteRef = useRef("");
+  const lecturEnAttenteLangRef = useRef<SpeechLang>("fr");
+  function lireOuAttendre(texte: string, lang: SpeechLang = "fr") {
+    const activation = (navigator as Navigator & {
+      userActivation?: { hasBeenActive: boolean };
+    }).userActivation;
+    if (activation && !activation.hasBeenActive) {
+      lecturEnAttenteRef.current = texte;
+      lecturEnAttenteLangRef.current = lang;
+      return;
+    }
+    lecturEnAttenteRef.current = "";
+    speakText(texte, lang);
+  }
+  useEffect(() => {
+    if (!autoRead) return;
+    function auPremierGeste() {
+      const texte = lecturEnAttenteRef.current;
+      lecturEnAttenteRef.current = "";
+      if (texte) speakText(texte, lecturEnAttenteLangRef.current);
+    }
+    const opts = { once: true, capture: true } as const;
+    window.addEventListener("pointerdown", auPremierGeste, opts);
+    window.addEventListener("keydown", auPremierGeste, opts);
+    return () => {
+      window.removeEventListener("pointerdown", auPremierGeste, opts);
+      window.removeEventListener("keydown", auPremierGeste, opts);
+    };
+  }, [autoRead]);
 
   // Langue de lecture : anglais/espagnol → voix cible, le reste → français.
   const speechLang = speechLangForMatiere(matiere);
@@ -1018,7 +1077,7 @@ function forceScrollTopOnArrival() {
     if (!autoRead || wrongAnswerPanelOpen || !currentQuestion) return;
     const verdict = verdictOralRef.current;
     verdictOralRef.current = "";
-    speakText(
+    lireOuAttendre(
       verdict + buildReadableQuestion(currentQuestion, speechLang),
       speechLang,
     );
@@ -1031,7 +1090,7 @@ function forceScrollTopOnArrival() {
     const expected = reponseAffichee(currentQuestion.expected ?? []);
     const { brief } = extractConclusion(explanationText);
     // Lu par la voix française : les formules passent en mots.
-    speakText(textePourLaVoix(`Pas tout à fait. La bonne réponse était : ${expected}. ${brief}`));
+    lireOuAttendre(textePourLaVoix(`Pas tout à fait. La bonne réponse était : ${expected}. ${brief}`));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoRead, wrongAnswerPanelOpen]);
 
