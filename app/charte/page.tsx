@@ -147,10 +147,32 @@ export default function ChartePage() {
           </p>
         </div>
 
+        {/* Laïcité et fêtes (28/11/2026) */}
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 space-y-3">
+          <h2 className="text-xl font-semibold">
+            9. Un site laïque qui fête toutes les fêtes
+          </h2>
+          <p className="text-sm text-slate-200">
+            EleveAI est un site <strong>laïque</strong> : il ne promeut aucune
+            religion et n’en exclut aucune.
+          </p>
+          <p className="text-sm text-slate-200">
+            Comme à La Réunion, où l’on fête tout ensemble, Ti Margo partage les
+            fêtes de toutes les cultures : Noël, le 20 décembre, le Nouvel An
+            chinois, l’Aïd, Dipavali…
+          </p>
+          <ul className="text-sm text-slate-200 space-y-1">
+            <li>• On en garde le côté culturel et festif : lumières, partage, gâteaux.</li>
+            <li>• Chaque fête devient une occasion de faire des maths.</li>
+            <li>• Aucun rite, aucun texte religieux.</li>
+            <li>• Chaque élève peut y retrouver sa fête et découvrir celle des autres.</li>
+          </ul>
+        </div>
+
         {/* Conclusion */}
         <div className="rounded-2xl border border-emerald-600/60 bg-emerald-500/10 p-5 space-y-3">
           <h2 className="text-xl font-semibold text-emerald-200">
-            9. Évolution de la charte
+            10. Évolution de la charte
           </h2>
           <p className="text-sm text-slate-200">
             Cette charte pourra évoluer afin de s’adapter aux usages,
