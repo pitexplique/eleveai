@@ -79,7 +79,7 @@ FILMS['complements-10']=function(outils){
         if(T>=tEncore) ecrire(c,'?',360,470,130*zoom(T,tEncore,.5),CRAIE.jaune); }
       if(T>=tCinqQ) rondNombreE(c,'5',140,230,42,{z:zoom(T,tCinqQ,.5)});
       if(T>=r2&&T>=tCinq2b) rondNombreE(c,'5',360,230,42,{z:zoom(T,tCinq2b,.5),coul:CRAIE.ok});
-      bandeauE(c,250,95,440,104,T>=tDixQ2-.3?1:0);
+      bandeauE(c,250,95,440,104,T<r2?(T>=tDixQ2-.3?1:0):entreE(T,tCinq2-.2,tCinq2+.1));
       if(T<r2){ if(T>=tDixQ2) formuleE(c,T,250,95,['5','+','…','=','10'],[tDixQ2,tDixQ2,tDixQ2,tDixQ2,tDixQ2],80,[CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc]); }
       else formuleE(c,T,250,95,['5','+','5','=','10'],[tCinq2,tEt2,tCinq2b,tDix2,tDix2],80);
       tab.maj(); return; }
@@ -119,7 +119,7 @@ FILMS['complements-10']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); qa.jusque('Combien'); const phrase1=[qa('Combien de places vides ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien encore pour en avoir dix ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien encore pour en avoir dix ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
