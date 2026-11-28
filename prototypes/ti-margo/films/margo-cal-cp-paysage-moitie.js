@@ -79,7 +79,7 @@ FILMS['moitie']=function(outils){
       else {
         if(T>=tDeux){ rondNombreE(c,'20',100,598,36,{z:zoom(T,tDeux+.6,.5)}); rondNombreE(c,'20',360,598,36,{z:zoom(T,tDeux+.8,.5)}); }
         if(T>=tV1){ bandeauE(c,240,682,440,76,entreE(T,tV1-.25,tV1)); formuleE(c,T,240,682,['20','+','20','=','40'],[tV1,tPl2,tV2,tQr,tQr],70); }
-        if(T>=tMo2){ bandeauE(c,240,72,460,96,entreE(T,tMo2-.25,tMo2)); formuleE(c,T,240,74,['moitié de 40','=','20'],[tMo2,tV3,tV3],52,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok]); }
+        if(T>=tMo2){ bandeauE(c,240,72,480,100,entreE(T,tMo2-.25,tMo2)); formuleE(c,T,240,74,['moitié de 40','=','20'],[tMo2,tV3,tV3],60,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok]); }
       }
       tab.maj(); return; }
     if(T>=q1){ /* 8 poissons rouges, deux bocaux vides */
@@ -116,7 +116,7 @@ FILMS['moitie']=function(outils){
     }
     if(T>=tCinqM){ rondNombreE(c,'5',TAS[0][0]-195,580,46,{z:zoom(T,tCinqM,.5)}); rondNombreE(c,'5',TAS[1][0]+190,580,46,{z:zoom(T,tCinqM+.15,.5)}); }
     if(T>=tMoitie&&T<db){ bandeauE(c,528,100,640,110,entreE(T,tMoitie-.25,tMoitie)); formuleE(c,T,528,100,['moitié de 10','=','5'],[tMoitie,tCinqM2,tCinqM2],74,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok]); }
-    if(T>=db){ bandeauE(c,528,100,640,110,1);
+    if(T>=db){ bandeauE(c,528,100,640,110,entreE(T,tDoubles-.25,tDoubles));
       if(T>=tDoubles&&T<tC1) ecrire(c,'les doubles',528,100,74*zoom(T,tDoubles,.4),CRAIE.jaune);
       if(T>=tC1) formuleE(c,T,528,100,['5','+','5','=','10'],[tC1,tPl,tC2,tDixD,tDixD],88); }
     tab.maj();
