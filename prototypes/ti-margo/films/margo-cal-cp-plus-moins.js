@@ -93,7 +93,7 @@ FILMS['plus-moins']=function(outils){
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,
       phrase:phraseQ,pause:pauseQ,
-      choix:[['73',tq('A'),tq('soixante-treize')],['64',tq('B'),tq('soixante-quatre')],['53',tq('C'),tq('cinquante-trois')]],
+      choix:[['73',tq('A',2),tq('soixante-treize')],['64',tq('B'),tq('soixante-quatre')],['53',tq('C'),tq('cinquante-trois')]],
       tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[rep1],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);

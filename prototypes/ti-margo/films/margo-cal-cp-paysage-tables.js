@@ -93,7 +93,7 @@ FILMS['tables']=function(outils){
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseE('4 + 2 = 6',[tQ1,tP1,tD1,tS1,tS1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
-      choix:[['11',tqb('A'),tqb('onze')],['4',tqb('B'),tqb('quatre',2)],['3',tqb('C'),tqb('trois')]],
+      choix:[['11',tqb('A',2),tqb('onze')],['4',tqb('B'),tqb('quatre',2)],['3',tqb('C'),tqb('trois')]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('7 − 4 = 3',[tS2b,tM2,tQ2b,tT2b,tT2b])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];

@@ -124,7 +124,7 @@ FILMS['complements-10']=function(outils){
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
-      choix:[['2',tqa('A'),tqa('deux')],['18',tqa('B'),tqa('dix-huit')],['8',tqa('C'),tqa('huit',2)]],
+      choix:[['2',tqa('A',3),tqa('deux')],['18',tqa('B'),tqa('dix-huit')],['8',tqa('C'),tqa('huit',2)]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('8 + 2 = 10',[tH1,tEt1,tD1,tDix1,tDix1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
