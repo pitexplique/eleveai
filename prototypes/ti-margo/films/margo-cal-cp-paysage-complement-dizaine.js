@@ -122,7 +122,7 @@ FILMS['complement-dizaine']=function(outils){
       tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseE('24 + 6 = 30',[tV1,tPlus1,tSix1b,tTrente1,tTrente1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:[phraseE('page 58 → 60',[tQ58,tQ58,tQ60,tQ60])],pause:[dit('05-question').jusque('Mets')('Mets pause, et choisis !')],
-      choix:[['2',tqb('A'),tqb('deux')],['8',tqb('B'),tqb('huit')],['12',tqb('C'),tqb('douze')]],
+      choix:[['2',tqb('A',2),tqb('deux')],['8',tqb('B'),tqb('huit')],['12',tqb('C'),tqb('douze')]],
       tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseE('58 + 2 = 60',[t58b,tPlus2,tDeux2b,t60b,t60b])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
