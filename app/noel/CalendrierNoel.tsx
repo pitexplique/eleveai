@@ -8,7 +8,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { DEFI_PAR_JOUR, NIVEAUX, dernierJourOuvert, type Niveau, type Question } from "@/lib/noel/calendrier";
+import { DEFI_PAR_JOUR, NIVEAUX, dernierJourOuvert, type Niveau } from "@/lib/noel/calendrier";
+import { ChoixNiveau, Choix, LETTRES } from "@/components/fetes/DefiTroisNiveaux";
 
 type Onglet = "calendrier" | "projeter" | "familles";
 const ONGLETS: { id: Onglet; label: string; emoji: string }[] = [
@@ -16,7 +17,6 @@ const ONGLETS: { id: Onglet; label: string; emoji: string }[] = [
   { id: "projeter", label: "À projeter", emoji: "📽️" },
   { id: "familles", label: "Familles", emoji: "🏡" },
 ];
-const LETTRES = ["A", "B", "C"];
 const CLE_NIVEAU = "noel-niveau";
 
 export default function CalendrierNoel() {
@@ -140,6 +140,11 @@ export default function CalendrierNoel() {
               <p className="mt-6 text-center text-sm text-sky-200">
                 Une case s&rsquo;ouvre chaque jour à minuit. Tu as raté un jour ? Les cases passées restent ouvertes.
               </p>
+              <p className="mt-3 text-center text-sm">
+                <Link href="/fetes" className="font-black text-amber-300 underline-offset-4 hover:underline">
+                  Ti Margo fête toutes les fêtes de l&rsquo;île →
+                </Link>
+              </p>
             </>
           )}
 
@@ -183,35 +188,6 @@ function Ciel() {
       </g>
       <path d="M0 92 Q 25 86 50 91 T 100 89 L 100 100 L 0 100 Z" fill="#0f1d3a" />
     </svg>
-  );
-}
-
-/* ─── Les trois niveaux ───────────────────────────────────────────────────── */
-function ChoixNiveau({ niveau, onChoix, ardoise = false }: { niveau: Niveau; onChoix: (n: Niveau) => void; ardoise?: boolean }) {
-  return (
-    <div className="mx-auto flex max-w-lg justify-center gap-2" role="group" aria-label="Choisis ton niveau">
-      {NIVEAUX.map((n) => {
-        const actif = n.id === niveau;
-        return (
-          <button
-            key={n.id}
-            type="button"
-            aria-pressed={actif}
-            onClick={() => onChoix(n.id)}
-            className={`flex-1 rounded-xl border-2 px-2 py-2 text-center font-black transition ${
-              actif
-                ? "border-amber-300 bg-amber-300/15 text-amber-200"
-                : ardoise
-                  ? "border-white/20 text-white/80 hover:border-white/50"
-                  : "border-white/15 text-sky-100 hover:border-white/40"
-            }`}
-          >
-            <span className="block text-sm sm:text-base">{n.label}</span>
-            <span className="block text-xs font-bold opacity-80">{n.classes}</span>
-          </button>
-        );
-      })}
-    </div>
   );
 }
 
@@ -287,39 +263,6 @@ function useReponse() {
   return { choisi, setChoisi };
 }
 
-function Choix({ q, choisi, onChoix, grand = false }: { q: Question; choisi: number | null; onChoix: (i: number) => void; grand?: boolean }) {
-  return (
-    <div className={`grid gap-2 ${grand ? "sm:grid-cols-3 sm:gap-4" : "sm:grid-cols-3"}`}>
-      {q.choix.map((c, i) => {
-        const fini = choisi !== null;
-        const bon = i === q.bonne;
-        const etat = !fini
-          ? "border-white/25 bg-white/5 hover:border-amber-300 hover:bg-white/10"
-          : bon
-            ? "border-emerald-400 bg-emerald-500/25"
-            : i === choisi
-              ? "border-orange-300/70 bg-orange-400/15 opacity-90"
-              : "border-white/10 opacity-50";
-        return (
-          <button
-            key={i}
-            type="button"
-            disabled={fini}
-            onClick={() => onChoix(i)}
-            className={`flex items-center gap-3 rounded-xl border-2 px-3 text-left font-black transition ${grand ? "py-4 text-2xl sm:text-4xl" : "py-3 text-lg"} ${etat}`}
-          >
-            <span className={`flex shrink-0 items-center justify-center rounded-lg bg-white/15 ${grand ? "h-10 w-10 text-xl sm:h-12 sm:w-12 sm:text-2xl" : "h-8 w-8 text-base"}`}>
-              {LETTRES[i]}
-            </span>
-            <span>{c}</span>
-            {fini && bon && <span aria-hidden="true" className="ml-auto">✅</span>}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 function CarteDefi({ jour, niveau }: { jour: number; niveau: Niveau }) {
   const defi = DEFI_PAR_JOUR.get(jour);
   const { choisi, setChoisi } = useReponse();
@@ -341,6 +284,12 @@ function CarteDefi({ jour, niveau }: { jour: number; niveau: Niveau }) {
       <p className="mt-1 text-xs font-bold text-sky-200">
         {nv.label} · {nv.classes}
       </p>
+      {defi.encart && (
+        <p className="mt-4 rounded-2xl bg-amber-300/10 px-4 py-3 text-sky-50 ring-1 ring-amber-300/30">
+          <span className="font-black text-amber-200">Le savais-tu ? </span>
+          {defi.encart}
+        </p>
+      )}
       <h2 className="mt-3 text-xl font-bold leading-snug sm:text-2xl">{q.enonce}</h2>
       <div className="mt-5">
         <Choix q={q} choisi={choisi} onChoix={setChoisi} />
@@ -437,7 +386,8 @@ function Projection({
         {q ? (
           <>
             <p className="mt-6 text-sm font-bold uppercase tracking-wide text-white/70 sm:text-base">{defi!.lieu}</p>
-            <p className="mt-2 font-[cursive] text-2xl leading-snug sm:text-4xl lg:text-5xl">{q.enonce}</p>
+            {defi!.encart && <p className="mt-2 max-w-4xl text-base leading-snug text-white/85 sm:text-xl">{defi!.encart}</p>}
+            <p className="mt-4 font-[cursive] text-2xl leading-snug sm:text-4xl lg:text-5xl">{q.enonce}</p>
             <div className="mt-6">
               <Choix q={q} choisi={choisi} onChoix={setChoisi} grand />
             </div>

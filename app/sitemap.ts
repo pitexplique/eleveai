@@ -322,6 +322,9 @@ const ROUTES: RouteConfig[] = [
   { path: "/fiches-ecriture/mon-cahier", priority: 0.9, changeFrequency: "monthly", lastMod: new Date("2026-11-03") },
   // Noël avec Ti Margo (27/11/2026) : calendrier de l'Avent des maths + traîneau du Père Noël.
   { path: "/noel", priority: 0.85, changeFrequency: "daily", lastMod: new Date("2026-11-28") },
+  // 28/11 : « Ti Margo fête toutes les fêtes de l'île » (les squelettes sans défis n'y sont pas).
+  { path: "/fetes", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-11-28") },
+  { path: "/fetes/nouvel-an-chinois", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-11-28") },
   { path: "/simulateur-pere-noel", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-11-28") },
   { path: "/simulateur-cyclone", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },
   { path: "/simulateur-sucre", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },

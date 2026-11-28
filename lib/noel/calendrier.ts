@@ -35,6 +35,8 @@ export type Defi = {
   /** Où l'on est ce jour-là. */
   lieu: string;
   emoji: string;
+  /** Quelques lignes « Le savais-tu ? » pour un jour spécial (ex. le 20 décembre). */
+  encart?: string;
   questions: Record<Niveau, Question>;
 };
 
@@ -241,26 +243,26 @@ export const DEFIS: Defi[] = [
   },
   {
     jour: 9,
-    lieu: "L'atelier des lutins",
-    emoji: "🧝",
+    lieu: "Kwanzaa, aux États-Unis",
+    emoji: "🌽",
     questions: {
       ecole: {
-        enonce: "Un lutin emballe 2 cadeaux par minute. Combien de cadeaux emballe-t-il en 5 minutes ?",
-        choix: ["7", "10", "12"],
-        bonne: 1,
-        solution: "2 + 2 + 2 + 2 + 2 = 10. Il emballe 10 cadeaux.",
+        enonce: "Pour Kwanzaa, on allume 7 bougies : 3 rouges, 3 vertes et 1 noire. Combien de bougies ne sont pas noires ?",
+        choix: ["6", "4", "3"],
+        bonne: 0,
+        solution: "3 + 3 = 6, ou 7 − 1 = 6. Il y a 6 bougies qui ne sont pas noires.",
       },
       cm: {
-        enonce: "Le dessus d'une boîte cadeau est un rectangle de 30 cm sur 20 cm. Quel est son périmètre ?",
-        choix: ["50 cm", "600 cm", "100 cm"],
-        bonne: 2,
-        solution: "On fait le tour : 30 + 20 + 30 + 20 = 100 cm. (600, c'est l'aire en cm², pas le périmètre.)",
+        enonce: "Kwanzaa dure 7 jours, du 26 décembre au 1er janvier. Chaque soir, la famille sert un repas à 9 personnes. Combien de repas en tout ?",
+        choix: ["63", "56", "16"],
+        bonne: 0,
+        solution: "7 × 9 = 63 repas.",
       },
       college: {
-        enonce: "On emballe un cube de 10 cm d'arête, sans que le papier se chevauche. Quelle aire de papier faut-il au minimum ?",
-        choix: ["1 000 cm²", "600 cm²", "400 cm²"],
-        bonne: 1,
-        solution: "Un cube a 6 faces carrées de 10 × 10 = 100 cm². 6 × 100 = 600 cm². (1 000 cm³, c'est son volume.)",
+        enonce: "Cinq bougies coûtent 2 €, 3 €, 3 €, 4 € et 8 €. Quelle est la médiane de ces prix ?",
+        choix: ["4 €", "2 €", "3 €"],
+        bonne: 2,
+        solution: "Les prix sont rangés dans l'ordre. La valeur du milieu (la 3e sur 5) est 3 €. (La moyenne, elle, vaut 20 ÷ 5 = 4 €.)",
       },
     },
   },
@@ -516,26 +518,28 @@ export const DEFIS: Defi[] = [
   },
   {
     jour: 20,
-    lieu: "Kwanzaa, aux États-Unis",
-    emoji: "🌽",
+    lieu: "Fèt Kaf : la fête de la liberté, à La Réunion",
+    emoji: "🥁",
+    encart:
+      "Le 20 décembre 1848, la fin de l'esclavage a été proclamée à La Réunion : plus de 60 000 personnes sont devenues libres. Chaque année, ce jour est férié sur l'île. On fête la liberté avec le maloya, des kabars (des fêtes en musique) et des repas partagés.",
     questions: {
       ecole: {
-        enonce: "Pour Kwanzaa, on allume 7 bougies : 3 rouges, 3 vertes et 1 noire. Combien de bougies ne sont pas noires ?",
-        choix: ["6", "4", "3"],
-        bonne: 0,
-        solution: "3 + 3 = 6, ou 7 − 1 = 6. Il y a 6 bougies qui ne sont pas noires.",
+        enonce: "Pour fêter la liberté, un groupe de maloya joue avec 3 tambours et 4 kayambs. Combien d'instruments en tout ?",
+        choix: ["12", "7", "6"],
+        bonne: 1,
+        solution: "3 + 4 = 7. Le groupe joue avec 7 instruments.",
       },
       cm: {
-        enonce: "Kwanzaa dure 7 jours, du 26 décembre au 1er janvier. Chaque soir, la famille sert un repas à 9 personnes. Combien de repas en tout ?",
-        choix: ["63", "56", "16"],
-        bonne: 0,
-        solution: "7 × 9 = 63 repas.",
+        enonce: "La liberté a été proclamée à La Réunion le 20 décembre 1848. Combien d'années se sont écoulées jusqu'au 20 décembre 2026 ?",
+        choix: ["168", "188", "178"],
+        bonne: 2,
+        solution: "2026 − 1848 = 178. Astuce : de 1848 à 1900, 52 ans ; de 1900 à 2026, 126 ans ; 52 + 126 = 178 ans.",
       },
       college: {
-        enonce: "Cinq bougies coûtent 2 €, 3 €, 3 €, 4 € et 8 €. Quelle est la médiane de ces prix ?",
-        choix: ["4 €", "2 €", "3 €"],
-        bonne: 2,
-        solution: "Les prix sont rangés dans l'ordre. La valeur du milieu (la 3e sur 5) est 3 €. (La moyenne, elle, vaut 20 ÷ 5 = 4 €.)",
+        enonce: "Pour le kabar, une famille prépare un grand cari à partager. La recette pour 8 personnes demande 1,2 kg de poulet. Combien en faut-il pour 30 personnes ?",
+        choix: ["3,6 kg", "4,5 kg", "2,4 kg"],
+        bonne: 1,
+        solution: "Pour une personne : 1,2 ÷ 8 = 0,15 kg. Pour 30 personnes : 0,15 × 30 = 4,5 kg de poulet.",
       },
     },
   },
