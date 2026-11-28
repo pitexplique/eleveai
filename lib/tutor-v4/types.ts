@@ -191,6 +191,9 @@ export type TutorQuestionOption = {
   audioSrc?: string;
   choiceDiagnostics?: ChoiceDiagnostic[];
   saisie?: SaisieReponse;
+  /** ⭐ 28/11/2026 — DICTÉE : le mot (ou la phrase) que la voix DIT sans l'écrire.
+   *  Le coach le prononce avant l'énoncé et sur le bouton « Écoute le mot ». */
+  aDicter?: string;
   meta: QuestionVariantMeta;
 };
 
@@ -550,6 +553,9 @@ export type TutorGeneratedQuestionV4 = {
   canvas?: CanvasFigure;
   choiceDiagnostics?: ChoiceDiagnostic[];
   saisie?: SaisieReponse;
+  /** ⭐ 28/11/2026 — DICTÉE : le mot (ou la phrase) que la voix DIT sans l'écrire.
+   *  Le coach le prononce avant l'énoncé et sur le bouton « Écoute le mot ». */
+  aDicter?: string;
 };
 
 export type TutorBankItemFixedV4 = {
@@ -573,6 +579,9 @@ export type TutorBankItemFixedV4 = {
   audioSrc?: string;
   choiceDiagnostics?: ChoiceDiagnostic[];
   saisie?: SaisieReponse;
+  /** ⭐ 28/11/2026 — DICTÉE : le mot (ou la phrase) que la voix DIT sans l'écrire.
+   *  Le coach le prononce avant l'énoncé et sur le bouton « Écoute le mot ». */
+  aDicter?: string;
 };
 
 export type TutorBankItemTemplateV4 = {

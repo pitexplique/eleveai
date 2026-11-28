@@ -502,6 +502,19 @@ export default function TutorSimpleView({
                   </div>
                 ) : null}
 
+                {currentQuestion.aDicter && speechOk ? (
+                  /* ⭐ 28/11/2026 — la DICTÉE : le mot se dit, il ne s'écrit pas. */
+                  <div className="mb-6 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => speakText(currentQuestion.aDicter ?? "", "fr", { rate: 0.8 })}
+                      className="rounded-2xl border-2 border-sky-300 bg-sky-50 px-5 py-3 text-lg font-bold text-sky-700 shadow-sm hover:bg-sky-100"
+                    >
+                      🔊 Écoute le mot
+                    </button>
+                  </div>
+                ) : null}
+
                 {currentQuestion.canvas ? (
                   <div className="mb-6 overflow-x-auto rounded-xl bg-slate-50 p-3">
                     {renderCanvas(currentQuestion)}

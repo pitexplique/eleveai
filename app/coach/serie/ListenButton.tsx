@@ -162,6 +162,12 @@ export function buildReadableQuestion(
   lang: SpeechLang = "fr"
 ): string {
   const parts = [textePourLaVoix(question.text, lang)];
+  /* ⭐ 28/11/2026 — la DICTÉE se dit, elle ne s'écrit pas : le mot de `aDicter`
+     n'est jamais affiché (ce serait la réponse), la voix le prononce deux fois,
+     lentement, avant l'énoncé. */
+  if (question.aDicter && lang === "fr") {
+    parts.unshift(`Écoute bien : ${question.aDicter}. Je répète : ${question.aDicter}`);
+  }
   if (question.format === "qcm" && question.choices?.length) {
     const lettres = ["A", "B", "C", "D", "E", "F"];
     const { answer, intro } = SCAFFOLD[lang];

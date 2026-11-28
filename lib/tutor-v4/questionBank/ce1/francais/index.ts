@@ -1,6 +1,7 @@
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 import { microSkills } from "@/lib/tutor-v4/knowledge/francais/ce1/microSkills";
 import { buildCycle2FrancaisBank } from "@/lib/tutor-v4/questionBank/cycle2/francais/buildCycle2FrancaisBank";
+import { illustrerCycle2Francais } from "@/lib/tutor-v4/questionBank/cycle2/francais/illustrer";
 
 import { conjugaisonBank } from "./conjugaison.bank";
 import { orthographeBank } from "./orthographe.bank";
@@ -72,10 +73,11 @@ const REPLI = buildCycle2FrancaisBank("ce1", microSkills).filter(
   (item) => !MICROS_COUVERTES.has(item.microId),
 );
 
-export const francaisCe1QuestionBank: TutorBankItemV4[] = [
+// ⭐ 28/11/2026 — un dessin à chaque question du CP au CE2 (voir `illustrer.ts`).
+export const francaisCe1QuestionBank: TutorBankItemV4[] = illustrerCycle2Francais([
   ...BANQUES_ECRITES,
   ...REPLI,
-];
+]);
 
 /** Micro-compétences qui attendent encore leur banque écrite à la main. */
 export const microsCe1FrancaisSansBanque: string[] = microSkills

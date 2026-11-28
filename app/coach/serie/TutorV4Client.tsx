@@ -2960,6 +2960,19 @@ function handleInputKeyDown(
                     </div>
                   ) : null}
 
+                  {currentQuestion.aDicter ? (
+                    /* ⭐ 28/11/2026 — la DICTÉE : le mot se dit, il ne s'écrit pas. */
+                    <div className="mb-5 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => speakText(currentQuestion.aDicter ?? "", "fr", { rate: 0.8 })}
+                        className="rounded-2xl border-2 border-sky-300 bg-sky-50 px-5 py-3 text-lg font-bold text-sky-700 shadow-sm hover:bg-sky-100"
+                      >
+                        🔊 Écoute le mot
+                      </button>
+                    </div>
+                  ) : null}
+
                   {currentQuestion.canvas ? (
                     <div className="mb-5 overflow-x-auto rounded-2xl bg-slate-50 p-3">
                       <ReactionDessin

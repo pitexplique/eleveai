@@ -84,24 +84,26 @@ const MOTS_RARES: readonly string[] = [
 
 type MotNouveau = {
   readonly mot: string;
+  /** Une vraie phrase de CE1 qui contient le mot (28/11/2026). */
+  readonly phrase: string;
   readonly decoupe: string;
   readonly piege: string;
   readonly pourquoi: string;
 };
 
 const MOTS_NOUVEAUX: readonly MotNouveau[] = [
-  { mot: "château", decoupe: "châ-teau", piege: "chat", pourquoi: "on lit « chat » et on s'arrête, au lieu d'aller jusqu'au bout" },
-  { mot: "montagne", decoupe: "mon-ta-gne", piege: "monta", pourquoi: "le « gn » se lit d'un seul coup, pas g puis n" },
-  { mot: "escalier", decoupe: "es-ca-lier", piege: "escale", pourquoi: "on devine sur le début au lieu de lire la fin" },
-  { mot: "chirurgien", decoupe: "chi-rur-gien", piege: "chirurgi", pourquoi: "le « gien » se lit d'un bloc" },
-  { mot: "aquarium", decoupe: "a-qua-rium", piege: "aquari", pourquoi: "le « qua » se lit « kwa », et le mot ne finit pas là" },
-  { mot: "papillon", decoupe: "pa-pi-llon", piege: "papil", pourquoi: "le « ill » se lit d'un seul coup" },
-  { mot: "grenouille", decoupe: "gre-nouille", piege: "grenou", pourquoi: "le « ouill » se lit ensemble, jusqu'au bout" },
-  { mot: "bibliothèque", decoupe: "bi-blio-thè-que", piege: "biblio", pourquoi: "le mot est long : on le coupe, mais on le finit" },
-  { mot: "tremblement", decoupe: "trem-ble-ment", piege: "tremble", pourquoi: "on s'arrête sur un mot connu caché dans le grand" },
-  { mot: "photographie", decoupe: "pho-to-gra-phie", piege: "photo", pourquoi: "« photo » est dedans, mais ce n'est pas le mot entier" },
-  { mot: "réfrigérateur", decoupe: "ré-fri-gé-ra-teur", piege: "réfrigéré", pourquoi: "on invente la fin au lieu de la lire" },
-  { mot: "parapluie", decoupe: "pa-ra-pluie", piege: "para", pourquoi: "le mot continue après le préfixe" },
+  { mot: "château", phrase: "Le roi vit dans un grand château.", decoupe: "châ-teau", piege: "chat", pourquoi: "on lit « chat » et on s'arrête, au lieu d'aller jusqu'au bout" },
+  { mot: "montagne", phrase: "Nous montons sur la montagne.", decoupe: "mon-ta-gne", piege: "monta", pourquoi: "le « gn » se lit d'un seul coup, pas g puis n" },
+  { mot: "escalier", phrase: "Il monte vite l'escalier.", decoupe: "es-ca-lier", piege: "escale", pourquoi: "on devine sur le début au lieu de lire la fin" },
+  { mot: "chirurgien", phrase: "Le chirurgien soigne ma main.", decoupe: "chi-rur-gien", piege: "chirurgi", pourquoi: "le « gien » se lit d'un bloc" },
+  { mot: "aquarium", phrase: "Le poisson nage dans son aquarium.", decoupe: "a-qua-rium", piege: "aquari", pourquoi: "le « qua » se lit « kwa », et le mot ne finit pas là" },
+  { mot: "papillon", phrase: "Un papillon vole sur la fleur.", decoupe: "pa-pi-llon", piege: "papil", pourquoi: "le « ill » se lit d'un seul coup" },
+  { mot: "grenouille", phrase: "La grenouille saute dans la mare.", decoupe: "gre-nouille", piege: "grenou", pourquoi: "le « ouill » se lit ensemble, jusqu'au bout" },
+  { mot: "bibliothèque", phrase: "Nous allons à la bibliothèque.", decoupe: "bi-blio-thè-que", piege: "biblio", pourquoi: "le mot est long : on le coupe, mais on le finit" },
+  { mot: "tremblement", phrase: "Il y a un petit tremblement de terre.", decoupe: "trem-ble-ment", piege: "tremble", pourquoi: "on s'arrête sur un mot connu caché dans le grand" },
+  { mot: "photographie", phrase: "Papa fait une photographie de nous.", decoupe: "pho-to-gra-phie", piege: "photo", pourquoi: "« photo » est dedans, mais ce n'est pas le mot entier" },
+  { mot: "réfrigérateur", phrase: "Le lait est dans le réfrigérateur.", decoupe: "ré-fri-gé-ra-teur", piege: "réfrigéré", pourquoi: "on invente la fin au lieu de la lire" },
+  { mot: "parapluie", phrase: "Elle ouvre son parapluie bleu.", decoupe: "pa-ra-pluie", piege: "para", pourquoi: "le mot continue après le préfixe" },
 ];
 
 /* ── La ponctuation ──────────────────────────────────────────────────────── */
@@ -601,9 +603,18 @@ export const fluenceLectureBank: TutorBankItemV4[] = [
     tags: ["ce1", "fluence", "texte-court", "template"],
     generate: () => {
       const m = randomChoice(MOTS_NOUVEAUX);
-      const outils = shuffle(MOTS_OUTILS).slice(0, 3);
+      /* ⛔ 28/11/2026 : la phrase était tirée au hasard dans les mots-outils
+         (« Et tremblement est le est nous. »). Chaque mot nouveau a désormais
+         SA phrase, et les autres propositions sont des petits mots de CETTE
+         phrase : ceux qu'on lit d'un coup d'œil. */
+      const petits = Array.from(new Set(
+        m.phrase.replace(/[.!?,]/g, "").split(/\s+/)
+          .map((w) => w.replace(/^[a-z]'/i, "").toLowerCase())
+          .filter((w) => w !== m.mot && w.length <= 5),
+      ));
+      const outils = shuffle(petits.length >= 3 ? petits : [...petits, ...MOTS_OUTILS]).slice(0, 3);
       return {
-        text: `Tu vas lire ce texte à voix haute devant la classe :\n\n« ${outils[0].charAt(0).toUpperCase() + outils[0].slice(1)} ${m.mot} est ${outils[1]} ${outils[2]} nous. »\n\nQuel mot vaut-il mieux préparer avant de lire ?`,
+        text: `Tu vas lire cette phrase à voix haute :\n\n« ${m.phrase} »\n\nQuel mot faut-il préparer avant ?`,
         format: "qcm" as const,
         choices: makeChoices(m.mot, outils),
         expected: [m.mot],
