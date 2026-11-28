@@ -78,5 +78,10 @@ Mettre à jour « État » ci-dessous, puis lancer une session fille qui reprend
   videos-r2 + bilans (mes 14 clés, index = HEAD + mes clés : les modifs non commitées des autres restent dans la copie de travail) ;
   coach : `brancher-videos-coach.mjs --ecrire --id …` → 14 lignes notion_ressources (7 micros cp_probleme_*).
   Script des entrées : instants relus dans les films (DUR + enchainer).
+- [x] 28/11 ~11 h, sur « publie aujourd'hui ou demain pour tester » : 01 identifier programmé sur YouTube dim. 29/11
+  (paysage 16 h 30 https://youtu.be/Cg9R2JK5JRM, short 18 h 30 https://youtube.com/shorts/omOCu8s5ejA), playlist « Maths CP » créée (0a07c39b0).
+  ⚠️ publier-youtube.mjs lit `manim/sorties/<fichier du manifeste>` : copies faites dans `manim/sorties/cp/maths/ti-margo/<num>-cp-<ep>/`
+  (mp4 + miniatures), les rendus restent dans `manim/sorties/margo-pb/`. Les 12 autres partent avec la file du jour (datées 01/09 → 07/09/2027),
+  ou plus tôt avec `--seulement … --creneau … --jour …`.
 - [ ] Reste : push (avec l'accord de Frédéric ; les boutons du coach mènent à /video/margo-pb-cp-… qui n'existe en ligne qu'après le push) ;
   publication YouTube à son heure. Le CE1 (08 → 10, 08/09 → 10/09/2027) peut maintenant toucher au manifeste et à videos-r2.
