@@ -116,10 +116,10 @@ FILMS['deux-nombres']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){
       barreDixE(c,150,330,26,zoom(T,tDizA,.4)); barreDixE(c,190,330,26,zoom(T,tDizA+.1,.4));
-      if(T>=tDizA) ecrire(c,'dizaines avec dizaines',600,210,72*zoom(T,tDizA,.4),CRAIE.jaune);
+      if(T>=tDizA) ecrire(c,'dizaines avec dizaines',655,210,64*zoom(T,tDizA,.4),CRAIE.jaune);
       cubeUniteE(c,150,470,40,zoom(T,tUniA,.4)); cubeUniteE(c,200,470,40,zoom(T,tUniA+.1,.4));
-      if(T>=tUniA) ecrire(c,'unités avec unités',600,440,72*zoom(T,tUniA,.4),CRAIE.r1);
-      if(T>=tReunisA){ barreDixE(c,140,690,16,1); cubeUniteE(c,180,690,30,1); } if(T>=tReunisA) ecrire(c,'je réunis',600,640,72*zoom(T,tReunisA,.4),CRAIE.ok);
+      if(T>=tUniA) ecrire(c,'unités avec unités',655,440,64*zoom(T,tUniA,.4),CRAIE.r1);
+      if(T>=tReunisA){ barreDixE(c,140,690,16,1); cubeUniteE(c,180,690,30,1); } if(T>=tReunisA) ecrire(c,'je réunis',655,640,64*zoom(T,tReunisA,.4),CRAIE.ok);
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
