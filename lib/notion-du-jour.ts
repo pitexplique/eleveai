@@ -23,6 +23,12 @@ export const CLASSES_DU_JOUR = [
   { id: "5e", label: "5e" },
   { id: "4e", label: "4e" },
   { id: "3e", label: "3e" },
+  // 28/11, Frédéric : « les classes doivent aller jusqu'à la terminale ».
+  { id: "seconde", label: "2de" },
+  { id: "premiere", label: "1re" },
+  { id: "premiere-spe", label: "1re spé" },
+  { id: "terminale-spe", label: "Tle spé" },
+  { id: "stmg", label: "STMG" },
 ] as const;
 
 export type ClasseDuJour = (typeof CLASSES_DU_JOUR)[number]["id"];

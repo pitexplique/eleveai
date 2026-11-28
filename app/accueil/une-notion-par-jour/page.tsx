@@ -55,7 +55,7 @@ export default function MaquetteAccueilNotionDuJour() {
         <div className="text-center sm:text-left">
           <h1 className="text-3xl font-black leading-tight sm:text-5xl">Chaque jour, une notion de maths avec Ti Margo.</h1>
           <p className="mt-4 text-lg text-slate-700 sm:text-xl">
-            10 minutes : une vidéo, quelques questions, un défi. Du CP à la 3e, dans l&apos;ordre du programme.
+            10 minutes : une vidéo, quelques questions, un défi. Du CP à la Terminale, dans l&apos;ordre du programme.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
