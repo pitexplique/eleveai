@@ -1,4 +1,36 @@
-# REPRISE — ESSAI de FRANÇAIS CP → 6e (pré-étude de marché), 28/11/2026
+# REPRISE — ESSAI de FRANÇAIS (pré-étude de marché), 28/11/2026
+
+## ⛔⛔ RECENTRAGE DU 28/11 au soir (Frédéric, via le chef d'orchestre) — À LIRE D'ABORD
+« On fera ça demain » : l'essai est ARRÊTÉ pour ce soir. Demain, on reprend sur la **6e SEULEMENT, UNE notion, UNE micro**,
+pour la tester avec SES 6e et la projeter en classe. Le CP → CM2 (sections 1 à 4 ci-dessous, et les épisodes F1 → F6) est mis
+DE CÔTÉ tant qu'il n'en reparle pas. Le travail fait reste en place (commit a7e0c998a), mais on n'y touche plus.
+
+**La micro proposée : `6e_orth_homophones`** (« Choisir entre deux homophones grammaticaux »), avec les homophones
+**a / à** et **et / est**. C'est la faute la plus fréquente, en plein dans « ils ne savent plus écrire ». Elle existe dans le coach 6e.
+Il reste à confirmer ce choix avec Frédéric au démarrage.
+
+Pour cette seule micro :
+1. **Un coach solide.** Mesuré le 28/11 : 4 items, 52 énoncés, avec ces défauts :
+   - des leurres absurdes : « Elle va ah l'école », « Il a un nouveau vélo à. », « Mets l'a voiture » ;
+   - souvent deux choix seulement, et une consigne toujours la même (« Choisis la phrase correctement écrite. ») ;
+   - aucune astuce dans la correction (remplacer par « avait » pour a/à, par « était » pour et/est) ;
+   - un mélange de a/à, et/est, ces/ses, on/ont, la/l'a, mais/met.
+   À faire : des gabarits a/à et et/est avec des phrases de 6e variées, 3 choix plausibles, l'astuce dans l'explication,
+   des étoiles de ★1 (phrase simple) à ★3 (phrase longue, piège), QCM au texte exact, et un audit avec `.tmp-audit-francais.ts 6e ex`.
+2. **Des exercices interactifs DANS le coach de français**, pas des fiches séparées : une version simple qui marche de bout en bout.
+   Par exemple, cliquer le bon homophone dans la phrase, ou glisser « a » / « à » dans le trou. Elle s'appuie sur ce qui existe
+   pour les maths (feuilles interactives de `lib/fiches-exercices`, page des micros) et doit être projetable en classe.
+3. **Une paysage et un short Ti Margo** sur a/à et et/est. On peut repartir de F3 (CE1, a/à) dans `manim/SCRIPTS-ti-margo-francais.md`,
+   remis au niveau 6e et augmenté de et/est. ⛔ Coller les voix EN ENTIER à Frédéric et attendre son accord avant tout WAV ou rendu.
+   Une HD à la fois, sous le verrou commun, avec au moins 2,5 Go libres.
+4. Quand la 6e est testable, le dire à Frédéric avec l'adresse : `/coach/serie?classe=6e&matiere=francais` (micro `6e_orth_homophones`).
+   Tester d'abord dans le navigateur, ce qui n'a pas pu être fait le 28/11 faute de mémoire.
+
+**Première étape demain :** confirmer la micro en une ligne avec Frédéric, puis réécrire la banque `6e_orth_homophones`
+(a/à et et/est) dans `lib/tutor-v4/questionBank/6e/francais/` et l'auditer.
+
+---
+(Ci-dessous : l'essai CP → 6e du 28/11, mis de côté.)
 
 Frédéric, le 28/11 : un essai de français, du CP à la 6e, en dessin animé et avec des coachs robustes, pour tester l'intérêt.
 Son idée de départ : « il y a 20 ans, les élèves savaient écrire ; maintenant il y en a plein qui ne savent plus écrire ».
