@@ -1,0 +1,7 @@
+{
+  "voix": "ce2-suite-{ep}-short",
+  "sons": "public/sons/ce2-suite-{ep}-short",
+  "sortie": "manim/sorties/ce2/maths/suite/{num}-{ep}",
+  "nom": "eleveai-maths-ce2-suite-{ep}-short",
+  "episodes": { "continuer": "01", "regle": "02", "croissante": "03", "defi": "04" }
+}

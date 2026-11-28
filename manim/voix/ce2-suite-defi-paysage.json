@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Jeu de piste au parc ! Chaque balise cache un nombre. Pour gagner, il faut trouver les balises lointaines.",
+  "01-plus-loin": "Cent, cent cinquante, deux cents : on ajoute cinquante. Pour aller plus loin, j'ajoute cinquante, encore et encore, en comptant les sauts.",
+  "02-astuce": "Je trouve l'écart, puis je compte les étapes. Je n'oublie pas le premier nombre !",
+  "03-question": "Question ! Cent, cent cinquante, deux cents… Quel est le sixième nombre ? A : trois cents. B : trois cent cinquante. C : quatre cents. Mets pause, et choisis !",
+  "03b-reponse": "Réponse B ! Cent, cent cinquante, deux cents, deux cent cinquante, trois cents, trois cent cinquante. Le sixième : trois cent cinquante.",
+  "04-question": "Question ! On enlève cent à chaque fois. Le deuxième nombre est mille. Quel était le premier ? A : neuf cents. B : mille dix. C : mille cent. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Pour remonter, je fais l'inverse : mille plus cent, mille cent.",
+  "05-appris": "Dans un défi, je trouve l'écart et je compte les étapes. Pour revenir en arrière, je fais l'inverse.",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
