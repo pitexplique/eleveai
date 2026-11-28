@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Regarde ce papillon : quatre points sur une aile. Et autant sur l'autre aile. Combien de points ?",
+  "01-double": "Quatre plus quatre, c'est le double de quatre. Huit points.",
+  "02-liste": "Les doubles : un et un, deux. Deux et deux, quatre. Trois et trois, six. Quatre et quatre, huit. Cinq et cinq, dix.",
+  "03-dizaines": "Et les dizaines ! Deux barres de dix, et encore deux barres de dix : quarante. Le double de vingt, quarante.",
+  "04-question": "Question ! Un domino double six. Combien de points ? A : douze. B : six. C : onze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Six plus six, douze. Le double de six, douze.",
+  "05-question": "Question ! Le double de trente ? A : trente-deux. B : soixante. C : trente. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trois dizaines et trois dizaines, six dizaines. Le double de trente, soixante.",
+  "06-appris": "Le double, c'est le même nombre deux fois. Le double de quatre, huit. Le double de vingt, quarante.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

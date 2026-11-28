@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ma boîte a dix places. J'y ai déjà mis six petits gâteaux. Combien dois-je en ajouter pour la remplir ?",
+  "01-trou": "Je l'écris : six plus quoi égale dix. Il y a un trou : c'est ce que je cherche.",
+  "02-piege": "Attention ! Je n'ajoute pas six et dix. Seize, c'est faux.",
+  "03-calcul": "Je compte les places vides : quatre. Six plus quatre égale dix.",
+  "04-question": "Question ! J'ai des billes dans ma poche, et trois dans ma main. En tout, huit. Combien dans ma poche ? A : onze. B : trois. C : cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cinq plus trois égale huit. Cinq billes dans ma poche !",
+  "05-question": "Question ! Neuf ballons. Le vent en emporte. Il en reste sept. Combien le vent en a-t-il emporté ? A : deux. B : seize. C : sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Neuf moins deux égale sept. Le vent a emporté deux ballons.",
+  "06-appris": "Dans une égalité à trou, je cherche le nombre qui manque. Je n'ajoute pas tout ce que je vois. Je vérifie : les deux côtés sont pareils.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

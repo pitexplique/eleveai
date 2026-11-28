@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! J'ai ramassé quinze marrons. J'en trouve encore neuf. Combien de marrons ?",
+  "01-astuce": "Ajouter neuf, c'est long à compter. Mon astuce : j'ajoute dix, puis je retire un.",
+  "02-plus10": "Quinze plus dix, vingt-cinq.",
+  "03-moins1": "Puis je retire un : vingt-quatre. Quinze plus neuf, vingt-quatre marrons.",
+  "04-question": "Question ! Trente-deux plus neuf ? A : quarante-deux. B : trente et un. C : quarante et un. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trente-deux plus dix, quarante-deux. Moins un, quarante et un.",
+  "05-question": "Question ! Pour faire vingt-six plus neuf, je fais d'abord… A : vingt-six plus dix. B : vingt-six moins neuf. C : vingt-six plus un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Vingt-six plus dix, trente-six. Puis moins un : trente-cinq.",
+  "06-appris": "Pour ajouter neuf, j'ajoute dix, puis je retire un.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

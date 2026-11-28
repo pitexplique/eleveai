@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sur le gâteau, huit bougies. Je souffle très fort : trois s'éteignent. Combien de bougies brillent encore ?",
+  "01-retirer": "J'enlève. Soustraire, c'est retirer. Je retire les trois bougies éteintes.",
+  "02-signe": "Je l'écris avec le signe moins. Huit moins trois.",
+  "03-calcul": "Je compte celles qui restent : cinq. Huit moins trois égale cinq.",
+  "04-question": "Question ! Neuf oiseaux sur un arbre. Quatre s'envolent. Combien d'oiseaux restent sur l'arbre ? A : cinq. B : treize. C : quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Les oiseaux s'en vont, alors j'enlève. Neuf moins quatre, cinq oiseaux.",
+  "05-question": "Question ! J'ai sept crayons. J'en prête deux à mon voisin. Combien m'en reste-t-il ? Quel calcul ? A : deux moins sept. B : sept plus deux. C : sept moins deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je pars de sept, et j'en retire deux. Sept moins deux, cinq crayons. Dans une soustraction, l'ordre compte !",
+  "06-appris": "Soustraire, c'est retirer. J'écris le signe moins. Je pars du nombre du début.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

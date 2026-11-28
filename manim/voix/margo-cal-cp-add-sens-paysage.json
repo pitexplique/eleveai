@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je cueille des pommes. Dans mon panier, quatre pommes. Mon amie m'en donne trois. Combien de pommes dans mon panier ?",
+  "01-reunir": "J'ajoute. Ajouter, c'est réunir. Les trois pommes rejoignent les quatre.",
+  "02-signe": "Je l'écris avec le signe plus. Quatre plus trois.",
+  "03-calcul": "Je compte tout : sept. Quatre plus trois égale sept. Sept pommes !",
+  "04-question": "Question ! Cinq canards nagent. Deux canards arrivent. Combien de canards en tout ? A : trois. B : sept. C : cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Les deux canards rejoignent les cinq. Cinq plus deux, sept canards.",
+  "05-question": "Question ! Dans un bocal, deux billes rouges. J'ajoute six billes bleues. Quel calcul pour toutes les billes ? A : six moins deux. B : deux plus deux. C : deux plus six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! J'ajoute, alors j'écris plus. Deux plus six, huit billes. Et six plus deux, c'est huit aussi !",
+  "06-appris": "Ajouter, c'est réunir. J'écris le signe plus. Dans une addition, l'ordre ne change rien.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

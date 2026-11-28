@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Voici ma balance. À gauche, trois cubes et deux cubes. À droite, cinq cubes. La balance est bien droite !",
+  "01-pareil": "Les deux côtés sont pareils. Alors j'écris le signe égal. Trois plus deux égale cinq.",
+  "02-autre-sens": "Le signe égal veut dire : pareil des deux côtés. Je peux aussi écrire : cinq égale trois plus deux.",
+  "03-piege": "Quatre plus un égale six ? La balance penche ! C'est faux. Quatre plus un, ça fait cinq.",
+  "04-question": "Question ! Quelle égalité est juste ? A : six plus un égale huit. B : deux plus deux égale cinq. C : trois plus quatre égale sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois plus quatre, sept. Des deux côtés, sept cubes. La balance est droite.",
+  "05-question": "Question ! Huit égale quoi ? A : cinq plus trois. B : huit plus un. C : quatre plus trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cinq plus trois, huit. Huit égale huit : c'est pareil des deux côtés !",
+  "06-appris": "Le signe égal veut dire : pareil des deux côtés. Je vérifie que les deux côtés font le même nombre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

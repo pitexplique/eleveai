@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Pour mon collier, j'ai vingt-trois perles bleues. Mon amie m'apporte quinze perles jaunes. Combien de perles en tout ?",
+  "01-poser": "Je pose l'addition. Les unités sous les unités. Les dizaines sous les dizaines.",
+  "02-unites": "Je commence par les unités, à droite. Trois plus cinq, huit.",
+  "03-dizaines": "Puis les dizaines. Deux plus un, trois. Vingt-trois plus quinze égale trente-huit.",
+  "04-question": "Question ! Je pose quarante-deux plus six. Où va le six ? A : sous le quatre. B : sous le deux. C : à côté du quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Six, ce sont des unités. Il va sous le deux. Quarante-deux plus six, quarante-huit.",
+  "05-question": "Question ! Dans le pré, trente et un moutons et vingt-quatre chèvres. Combien d'animaux ? A : cinquante-quatre. B : quarante-cinq. C : cinquante-cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Les unités : un plus quatre, cinq. Les dizaines : trois plus deux, cinq. Cinquante-cinq animaux !",
+  "06-appris": "Je pose : les unités sous les unités, les dizaines sous les dizaines. Je commence par les unités, à droite.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

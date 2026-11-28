@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! C'est le jour des défis à la ferme. Des plus et des moins. Prêt ?",
+  "01-defi": "Premier défi ! Dix poussins jouent. Quatre vont dormir. J'enlève : dix moins quatre, six poussins.",
+  "02-verifier": "Je vérifie avec un plus. Six plus quatre, dix. Le moins et le plus vont ensemble !",
+  "03-astuce": "Avant de calculer, je me demande : ça augmente, ou ça diminue ?",
+  "04-question": "Question ! Dans l'étable, sept vaches. Trois vaches rentrent du pré. Puis deux sortent. Combien de vaches dans l'étable ? A : huit. B : douze. C : deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Sept plus trois, dix. Dix moins deux, huit vaches.",
+  "05-question": "Question ! Douze plus cinq égale dix-sept. Alors, dix-sept moins cinq, combien ? A : vingt-deux. B : cinq. C : douze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! J'enlève les cinq que j'avais ajoutés. Je retrouve douze. Pas besoin de recalculer !",
+  "06-appris": "Je me demande : ça augmente, ou ça diminue ? Le moins défait le plus. Je vérifie mon calcul.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

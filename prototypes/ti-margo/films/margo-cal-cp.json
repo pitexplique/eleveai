@@ -1,0 +1,28 @@
+{
+  "voix": "margo-cal-cp-{ep}-short",
+  "sons": "public/sons/margo-cal-cp-{ep}-short",
+  "sortie": "manim/sorties/margo-cal/{num}-cp-{ep}",
+  "nom": "eleveai-maths-margo-cal-cp-{ep}-short",
+  "episodes": {
+    "add-sens": "01",
+    "sous-sens": "02",
+    "signe-egal": "03",
+    "add-calculer": "04",
+    "sous-calculer": "05",
+    "egalite-trou": "06",
+    "add-pose": "07",
+    "mult-sens": "08",
+    "add-sous-defi": "09",
+    "tables": "10",
+    "complements-10": "11",
+    "doubles": "12",
+    "moitie": "13",
+    "plus-moins": "14",
+    "dizaines": "15",
+    "complement-dizaine": "16",
+    "ajouter-9": "17",
+    "deux-nombres": "18",
+    "soustraire-dizaine": "19",
+    "calcul-defi": "20"
+  }
+}

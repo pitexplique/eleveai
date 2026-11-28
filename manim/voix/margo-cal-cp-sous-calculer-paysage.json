@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ma grenouille est sur le nénuphar neuf. Elle recule de trois. Où arrive-t-elle ?",
+  "01-recule": "Pour enlever, je recule. Neuf moins trois.",
+  "02-sauts": "Un saut, huit. Deux sauts, sept. Trois sauts, six.",
+  "03-calcul": "Neuf moins trois égale six. Je recule, et je compte bien mes sauts !",
+  "04-question": "Question ! Dix pommes sur l'arbre. Deux tombent. Combien de pommes restent ? A : douze. B : huit. C : neuf. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je pars de dix et je recule de deux : neuf, huit. Huit pommes !",
+  "05-question": "Question ! Neuf chaises. Sept enfants s'assoient. Combien de chaises restent vides ? A : deux. B : seize. C : sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Neuf moins sept. Je pars de sept et j'avance : huit, neuf. Deux sauts, deux chaises vides !",
+  "06-appris": "Pour soustraire, je recule. Quand les nombres sont proches, j'avance du petit au grand.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
