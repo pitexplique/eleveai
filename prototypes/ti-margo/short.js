@@ -30,7 +30,8 @@ function preparerVideo(){
   #legende .ligne{display:block;}
   #titre{left:50px;right:50px;top:50px;text-align:center;font-size:76px;line-height:1.1;background:#fff;border:7px solid #17452a;border-radius:36px;padding:10px 0;}
   #echelle{left:50px;right:50px;top:180px;display:flex;justify-content:center;align-items:center;gap:14px;background:#fff;border:5px solid #17452a;border-radius:30px;padding:14px 18px 6px;flex-wrap:wrap;}
-  .ceinture{width:96px;height:24px;border-radius:5px;border:3px solid #39424e;position:relative;opacity:.45;}
+  #rangCeintures{width:100%;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:nowrap;}
+  .ceinture{width:96px;height:24px;border-radius:5px;border:3px solid #39424e;position:relative;opacity:.45;flex-shrink:1;min-width:0;}
   .ceinture::after{content:"";position:absolute;left:34px;top:-7px;width:22px;height:32px;background:inherit;border:3px solid #39424e;border-radius:4px;}
   .ceinture.jour{opacity:1;width:150px;height:38px;}.ceinture.jour::after{left:58px;top:-8px;height:48px;width:28px;}
   #nomCeinture{width:100%;text-align:center;font-size:38px;margin-top:6px;}
@@ -98,7 +99,7 @@ function preparerVideo(){
 
   /* Titre et ceinture */
   const titre=el('titre',film.titre);
-  const echelle=el('echelle',COUL.map((c,i)=>`<span class="ceinture${i===film.ceinture?' jour':''}" style="background:${c}"></span>`).join('')+`<div id="nomCeinture">Ceinture ${NOMS[film.ceinture]}</div>`);
+  const echelle=el('echelle',`<div id="rangCeintures">`+COUL.map((c,i)=>`<span class="ceinture${i===film.ceinture?' jour':''}" style="background:${c}"></span>`).join('')+`</div><div id="nomCeinture">Ceinture ${NOMS[film.ceinture]}</div>`);
 
   /* Les plans */
   let camX=0,camY=1.4,camZ=0,camD=13,camE=.1,dernierT=-1;
