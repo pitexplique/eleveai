@@ -82,8 +82,8 @@ FILMS['ajouter-9']=function(outils){
   }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
-    if(T>=ap){ if(T>=tNeufA) ecrire(c,'+ 9',290,250,130*zoom(T,tNeufA,.4),CRAIE.jaune);
-      if(T>=tDixAp) ecrire(c,'= + 10',600,250,130*zoom(T,tDixAp,.4),CRAIE.ok);
+    if(T>=ap){ if(T>=tNeufA) ecrire(c,'+ 9',240,250,130*zoom(T,tNeufA,.4),CRAIE.jaune);
+      if(T>=tDixAp) ecrire(c,'= + 10',650,250,130*zoom(T,tDixAp,.4),CRAIE.ok);
       if(T>=tUnAp) ecrire(c,'− 1',880,250,130*zoom(T,tUnAp,.4),CRAIE.faux);
       if(T>=ap+.3) formuleE(c,T,528,480,['15','+','9','=','24'],[ap+.3,ap+.3,ap+.3,ap+.3,ap+.3],90);
       tab.maj(); return; }
