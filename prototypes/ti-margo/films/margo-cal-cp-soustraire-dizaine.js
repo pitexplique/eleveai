@@ -43,7 +43,7 @@ FILMS['soustraire-dizaine']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* 40 − 1 = ? : 4 barres de dix */
       ecrire(c,'40 − 1 = ?',528,95,112*zoom(T,t40,.4),CRAIE.blanc);
-      costumeE(c,250,640,46,4,0,{zb:i=>zoom(T,t40+i*.1,.4)});
+      costumeE(c,250,640,46,4,0,{zb:i=>Math.min(1,zoom(T,t40+i*.1,.4))}); /* sans rebond : les barres ne montent pas sur le titre */
       if(T>=tMoinsC) ecrire(c,'− 1',700,420,130*zoom(T,tMoinsC,.4),CRAIE.faux);
       tab.maj(); return; }
     const enRep=T>=r; terrain(c);

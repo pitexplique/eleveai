@@ -95,8 +95,8 @@ FILMS['complement-dizaine']=function(outils){
     if(T>=tQ58||rep){ c.strokeStyle=CRAIE.blanc; c.lineWidth=5; c.beginPath(); c.moveTo(LX(56.6),540); c.lineTo(LX(60.4),540); c.stroke();
       for(const v of [57,58,59,60]){ c.beginPath(); c.moveTo(LX(v),525); c.lineTo(LX(v),555); c.stroke();
         ecrire(c,String(v),LX(v),598,v===58?62:54,v===58?CRAIE.jaune:(v===60?CRAIE.ok:CRAIE.blanc)); } }
-    if(!rep){ if(T>=tQ60) rondNombreE(c,'60',LX(60),470,38,{z:zoom(T,tQ60,.5),coul:CRAIE.ok});
-      if(T>=tQCombien2) ecrire(c,'?',LX(59),460,90*zoom(T,tQCombien2,.5),CRAIE.jaune); }
+    if(!rep){ if(T>=tQ60) rondNombreE(c,'60',LX(60),478,36,{z:zoom(T,tQ60,.5),coul:CRAIE.ok});
+      if(T>=tQCombien2) ecrire(c,'?',LX(59),484,78*zoom(T,tQCombien2,.5),CRAIE.jaune); }
     else { [[58,59],[59,60]].forEach(([a,b],k)=>{ const t=tDeux2+k*.35; if(T<t) return; const u=entreE(T,t,t+.35);
         c.strokeStyle=CRAIE.ok; c.lineWidth=5; c.beginPath(); for(let s=0;s<=20*u;s++){ const v=s/20; c.lineTo(LX(a)+(LX(b)-LX(a))*v,540-60*Math.sin(Math.PI*v)); } c.stroke(); });
 
