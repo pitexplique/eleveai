@@ -47,7 +47,7 @@ FILMS['moitie']=function(outils){
       c.fillStyle='#2f4858'; c.fillRect(0,0,1056,720);
       costumeE(c,430,650,48,2,0,{zb:i=>zoom(T,com+.4+i*.15,.4)});
       if(T>=com+.6) rondNombreE(c,'20',640,420,50,{z:zoom(T,com+.6,.5)});
-      if(T>=tMoitieC){ bandeauE(c,528,90,700,120,entreE(T,tMoitieC-.2,tMoitieC+.1)); ecrire(c,'moitié de 20 ?',528,92,88*zoom(T,tVingt,.4),CRAIE.jaune); }
+      if(T>=tMoitieC){ bandeauE(c,528,90,700,120,entreE(T,tMoitieC-.2,tMoitieC+.1)); ecrire(c,'moitié de 20 ?',528,92,88*zoom(T,tMoitieC,.4),CRAIE.jaune); }
       tab.maj(); return; }
     /* le ciel et l'herbe */
     c.fillStyle='#a5d8ff'; c.fillRect(0,0,1056,720); c.fillStyle='#69db7c'; c.fillRect(0,540,1056,180);
