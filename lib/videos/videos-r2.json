@@ -20193,5 +20193,77 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=division_partage&microId=ce1_division_defi&display=simple"
+ },
+ "ce1-suite-continuer": {
+  "fichier": "ce1/maths/suite/01-continuer/eleveai-maths-ce1-suite-continuer-paysage.mp4",
+  "poster": "ce1/maths/suite/01-continuer/eleveai-maths-ce1-suite-continuer-paysage-miniature.png",
+  "vignette": "ce1/maths/suite/01-continuer/eleveai-maths-ce1-suite-continuer-paysage-miniature.vignette.webp",
+  "titre": "Les sièges du spectacle : continuer une suite — Suites de nombres — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=suite_nombre&microId=ce1_suite_continuer&display=simple"
+ },
+ "ce1-suite-continuer-short": {
+  "fichier": "ce1/maths/suite/01-continuer/eleveai-maths-ce1-suite-continuer-short.mp4",
+  "poster": "ce1/maths/suite/01-continuer/eleveai-maths-ce1-suite-continuer-short-miniature.png",
+  "vignette": "ce1/maths/suite/01-continuer/eleveai-maths-ce1-suite-continuer-short-miniature.vignette.webp",
+  "titre": "997, 998, 999… le robot bloque ! — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=suite_nombre&microId=ce1_suite_continuer&display=simple"
+ },
+ "ce1-suite-pas": {
+  "fichier": "ce1/maths/suite/02-pas/eleveai-maths-ce1-suite-pas-paysage.mp4",
+  "poster": "ce1/maths/suite/02-pas/eleveai-maths-ce1-suite-pas-paysage-miniature.png",
+  "vignette": "ce1/maths/suite/02-pas/eleveai-maths-ce1-suite-pas-paysage-miniature.vignette.webp",
+  "titre": "Le kangourou sur la règle : trouver le pas — Suites de nombres — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=suite_nombre&microId=ce1_suite_pas&display=simple"
+ },
+ "ce1-suite-pas-short": {
+  "fichier": "ce1/maths/suite/02-pas/eleveai-maths-ce1-suite-pas-short.mp4",
+  "poster": "ce1/maths/suite/02-pas/eleveai-maths-ce1-suite-pas-short-miniature.png",
+  "vignette": "ce1/maths/suite/02-pas/eleveai-maths-ce1-suite-pas-short-miniature.vignette.webp",
+  "titre": "La grenouille saute de combien ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=suite_nombre&microId=ce1_suite_pas&display=simple"
+ },
+ "ce1-suite-dix-cent": {
+  "fichier": "ce1/maths/suite/03-dix-cent/eleveai-maths-ce1-suite-dix-cent-paysage.mp4",
+  "poster": "ce1/maths/suite/03-dix-cent/eleveai-maths-ce1-suite-dix-cent-paysage-miniature.png",
+  "vignette": "ce1/maths/suite/03-dix-cent/eleveai-maths-ce1-suite-dix-cent-paysage-miniature.vignette.webp",
+  "titre": "Autocollants et cartons : de 10 en 10, de 100 en 100 — Suites de nombres — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=suite_nombre&microId=ce1_suite_10_100&display=simple"
+ },
+ "ce1-suite-dix-cent-short": {
+  "fichier": "ce1/maths/suite/03-dix-cent/eleveai-maths-ce1-suite-dix-cent-short.mp4",
+  "poster": "ce1/maths/suite/03-dix-cent/eleveai-maths-ce1-suite-dix-cent-short-miniature.png",
+  "vignette": "ce1/maths/suite/03-dix-cent/eleveai-maths-ce1-suite-dix-cent-short-miniature.vignette.webp",
+  "titre": "L'ascenseur magique monte de 100 étages ! — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=suite_nombre&microId=ce1_suite_10_100&display=simple"
+ },
+ "ce1-suite-defi": {
+  "fichier": "ce1/maths/suite/04-defi/eleveai-maths-ce1-suite-defi-paysage.mp4",
+  "poster": "ce1/maths/suite/04-defi/eleveai-maths-ce1-suite-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/suite/04-defi/eleveai-maths-ce1-suite-defi-paysage-miniature.vignette.webp",
+  "titre": "La course des dossards : le défi des suites — Suites de nombres — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=suite_nombre&microId=ce1_suite_defi&display=simple"
+ },
+ "ce1-suite-defi-short": {
+  "fichier": "ce1/maths/suite/04-defi/eleveai-maths-ce1-suite-defi-short.mp4",
+  "poster": "ce1/maths/suite/04-defi/eleveai-maths-ce1-suite-defi-short-miniature.png",
+  "vignette": "ce1/maths/suite/04-defi/eleveai-maths-ce1-suite-defi-short-miniature.vignette.webp",
+  "titre": "10, 20, 30, 45, 50 : trouve l'intrus ! — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=suite_nombre&microId=ce1_suite_defi&display=simple"
  }
 }

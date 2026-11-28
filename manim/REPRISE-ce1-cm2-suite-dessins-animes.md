@@ -36,20 +36,18 @@ Au plus 2 sous-sessions en même temps (une par classe), chacune n'écrit que se
 - [ ] HD sous verrou, planches HD, miniatures gabarit A, vignettes webp.
 - [ ] R2, manifeste, videos-r2 + bilans (mes clés seulement), coach (test d'une ligne CM1/CM2 d'abord), commit par chemin, pas de push.
 
-### CE1 (session « suites CE1 », 28/11)
+### CE1 (session « suites CE1 », 28/11) — ✅ FINI
 - [x] 8 WAV + instants ; films `films/ce1-suite.js` (dessins + `filmShortCE1`), `ce1-suite-paysage.js` (`filmSuiteCE1`, rebours 8 s), 4 paysages + 4 shorts ;
   planches -ql regardées et corrigées. Ceintures : continuer, pas blanche ; dix-cent, defi jaune.
 - [x] Commit `88056a69e` (voix, films, cues, entrées gabarit A), pas de push.
-- [ ] HD : en cours depuis 15 h 26 par `hd.sh` (copie : dossier de notes `local_975e8403-…/suites-ce1/hd.sh`) : un film à la fois, verrou rendu après chaque film,
-  puis `… miniature`. ⛔ VERROU HD COMMUN À TOUT LE POSTE, UN SEUL fichier :
-  `C:\Users\FRED\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_b3fb1aff-2015-48b3-923f-9601de2506e4\hd-verrou.txt`
-  (s'il existe : attendre ; sinon l'écrire, RAM ≥ 2,5 Go, lancer, le SUPPRIMER à la fin même en cas d'échec).
-- [ ] Planches HD regardées (son, compteur 8 s, fin « eleveai.fr ou YouTube @eleveai974 »), puis `python scripts/miniatures-shorts-grille.py ce1-suite --planche`
-  (APRÈS le manifeste : le script y lit le chemin des miniatures), vignettes webp (comme cp-suite).
-- [ ] Branchement : `python <notes>/suites-ce1/brancher.py ecrire` (8 entrées manifeste datées à la suite de la file, videos-r2, bilans-videos : mes clés seulement) ;
-  commit : `git diff --cached --name-only` vide, `brancher.py indexer` (index = HEAD + mes clés), `git add` de la REPRISE si voulu, `git commit` SANS chemins.
-  R2 `scripts/r2-videos.ps1 -Rclone "copy manim/sorties/ce1/maths/suite R2:ce1/maths/suite"` ; coach `node scripts/brancher-videos-coach.mjs --ecrire --id …` ;
-  vérifier `/api/notion-videos?matiere=maths&classe=ce1`. `bilans-notions.json` ne dépend pas du manifeste : n'y rien toucher.
+- [x] 8 HD (15 h 26 → 16 h 49, sous le verrou commun) ; paysages continuer et pas RE-RENDUES à 17 h 02 / 17 h 06 avec le correctif short.js
+  (dix-cent, defi et les 4 shorts l'avaient déjà). Planches HD regardées : son (≈ −19,5 dB moyen), compteur 8 s, fin « eleveai.fr ou YouTube @eleveai974 »,
+  échelle des ceintures sur une ligne. `_muet.mp4` supprimés.
+- [x] Miniatures : gabarit A des 4 shorts (dix-cent corrigée : tableau « 140 240 340 / 350 ou 440 ? » au lieu de « 240 340 ? / +100 ») ;
+  paysage pas : « quel est le pas ? » au lieu de « de combien ? ». Vignettes webp des 8 miniatures et des 8 MP4.
+- [x] R2 `ce1/maths/suite/0N-<ep>/` (32 fichiers) ; manifeste (8 entrées, pas_avant 11 → 14/09/2027), videos-r2, bilans-videos (mes clés seulement) ;
+  coach : 8 lignes `notion_ressources` classe ce1 (`brancher-videos-coach.mjs --ecrire --id …`), vues dans `/api/notion-videos?matiere=maths&classe=ce1`.
+  Les liens `/video/ce1-suite-*` marcheront après le prochain push (videos-r2.json). Pas de push.
 
 ### CE2 (session « suites CE2 », 28/11)
 - [x] 8 WAV + instants, 8 films (`films/ce2-suite*`), planches -ql corrigées ; commit `c2cca44b2`, pas de push.

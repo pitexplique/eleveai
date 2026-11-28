@@ -63,7 +63,7 @@ FILMS['pas']=function(outils){
   }
 
   return filmSuiteCE1(outils,{ DUR, titre:'Trouver le pas', ceinture:0, dessiner,
-    mini:'35, 40, 45, 50<br>de combien ?<div style="color:#e8590c;font-size:120px;margin-top:10px">TU PARIES ?</div>',
+    mini:'35, 40, 45, 50<br>quel est le pas ?<div style="color:#e8590c;font-size:120px;margin-top:10px">TU PARIES ?</div>',
     tMini:S=>temps(S).tN[3]+.4,
     questions:[
       { choix:['1','2','4'], bonne:1,
