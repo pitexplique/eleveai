@@ -595,6 +595,8 @@ function playlistsDe(v, m) {
   if (v.film) return ["Animation 3D maths"]; // nom donné par Frédéric, 06/11
   if (/^cp/.test(k) && v.serie === "La belle écriture") return ["La belle écriture pour les droitiers"];
   const par = {
+    // 28/11 : premiers dessins animés CP envoyés par l'API (Ti Margo, problèmes) : sans cette ligne, ils partaient dans « Maths seconde ».
+    cp: ["Maths CP"], ce1: ["Maths CE1"], ce2: ["Maths CE2"],
     cm1: ["Maths CM1"], cm2: ["Maths CM2"],
     "6e": ["Maths 6e", CRPE], "5e": ["Maths 5e", CRPE], "4e": ["Maths 4e", CRPE], "3e": ["Maths 3e", CRPE],
     seconde: ["Maths seconde"],
