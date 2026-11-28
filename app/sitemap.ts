@@ -320,6 +320,9 @@ const ROUTES: RouteConfig[] = [
   // ⭐ Le cahier A4 complet (03/11/2026) : couverture, 10 chiffres, 20 lettres,
   // diplômes ; fait pour un élève de 6e avec AESH qui apprend à écrire.
   { path: "/fiches-ecriture/mon-cahier", priority: 0.9, changeFrequency: "monthly", lastMod: new Date("2026-11-03") },
+  // Noël avec Ti Margo (27/11/2026) : calendrier de l'Avent des maths + traîneau du Père Noël.
+  { path: "/noel", priority: 0.85, changeFrequency: "daily", lastMod: new Date("2026-11-28") },
+  { path: "/simulateur-pere-noel", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-11-28") },
   { path: "/simulateur-cyclone", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },
   { path: "/simulateur-sucre", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },
   { path: "/simulateur-fromage", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },
