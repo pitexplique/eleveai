@@ -1565,5 +1565,9 @@
   },
   "cp-suite-avant-short": {"question": ["37, 38, 39…", "quel ballon après ?"], "accroche": "TU PARIES ?", "calcul": [["37 38 39", "blanc", 150], ["trente-dix ?", "rouge", 130]], "ceinture": "blanche"},
   "cp-suite-arriere-short": {"question": ["52, 51, 50…", "et la marche d'après ?"], "accroche": "TU PARIES ?", "calcul": [["52 51 50", "blanc", 150], ["49 ou 40 ?", "jaune", 140]], "ceinture": "blanche"},
-  "cp-suite-completer-short": {"question": ["Une tache", "cache un nombre !"], "accroche": "LEQUEL ?", "calcul": [["5 10 15 ? 25", "blanc", 120], ["16 ou 20 ?", "jaune", 140]], "ceinture": "blanche"}
+  "cp-suite-completer-short": {"question": ["Une tache", "cache un nombre !"], "accroche": "LEQUEL ?", "calcul": [["5 10 15 ? 25", "blanc", 120], ["16 ou 20 ?", "jaune", 140]], "ceinture": "blanche"},
+  "ce1-suite-continuer-short": {"question": ["997, 998, 999…", "et après ?"], "accroche": "LE ROBOT BLOQUE !", "calcul": [["997 998 999", "blanc", 140], ["990 ou 1000 ?", "jaune", 130]], "ceinture": "blanche"},
+  "ce1-suite-pas-short": {"question": ["15, 20, 25, 30…", "elle saute de combien ?"], "accroche": "TU PARIES ?", "calcul": [["15 20 25 30", "blanc", 130], ["+ ?", "jaune", 150]], "ceinture": "blanche"},
+  "ce1-suite-dix-cent-short": {"question": ["140, 240, 340…", "quel étage ?"], "accroche": "TU PARIES ?", "calcul": [["240 340 ?", "blanc", 140], ["+100", "jaune", 150]], "ceinture": "jaune"},
+  "ce1-suite-defi-short": {"question": ["10, 20, 30, 45, 50", "un intrus s'est caché !"], "accroche": "LEQUEL ?", "calcul": [["10 20 30 45 50", "blanc", 110], ["qui est faux ?", "rouge", 120]], "ceinture": "jaune"}
 }

@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Ce soir, spectacle ! Chaque siège porte un numéro. Je cherche ma place : quatre cents.",
+  "01-avancer": "Je lis : trois cent quatre-vingt-dix-sept, trois cent quatre-vingt-dix-huit, trois cent quatre-vingt-dix-neuf. Un de plus : quatre cents ! Ma place !",
+  "02-reculer": "On peut aussi reculer. Je compte à rebours : quatre cent deux, quatre cent un, quatre cents, trois cent quatre-vingt-dix-neuf.",
+  "03-question": "Question ! Cinq cent quatre-vingt-dix-sept, cinq cent quatre-vingt-dix-huit, cinq cent quatre-vingt-dix-neuf… Et après ? A : cinq cent dix. B : cinq cent quatre-vingt-dix. C : six cents. Mets pause, et choisis !",
+  "03b-reponse": "Réponse C ! Un de plus que cinq cent quatre-vingt-dix-neuf : six cents. On change de centaine !",
+  "04-question": "Question ! À rebours : trois cent deux, trois cent un, trois cents… Et après ? A : deux cent quatre-vingt-dix-neuf. B : trois cent dix. C : deux cents. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Un de moins que trois cents : deux cent quatre-vingt-dix-neuf.",
+  "05-appris": "Pour continuer une suite, j'ajoute un, ou j'enlève un. Attention quand on change de centaine !",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

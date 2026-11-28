@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "ce1-suite-{ep}-paysage",
+  "sons": "public/sons/ce1-suite-{ep}-paysage",
+  "sortie": "manim/sorties/ce1/maths/suite/{num}-{ep}",
+  "nom": "eleveai-maths-ce1-suite-{ep}-paysage",
+  "episodes": { "continuer": "01", "pas": "02", "dix-cent": "03", "defi": "04" }
+}
