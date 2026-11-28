@@ -44,7 +44,7 @@ FILMS['doubles']=function(outils){
       costumeE(c,70,600,40,5,0,{zb:i=>zoom(T,com+.4+i*.12,.4)});
       costumeE(c,600,600,40,5,0,{zb:i=>zoom(T,com+.9+i*.12,.4)});
       if(T>=com+.6){ rondNombreE(c,'50',225,650,46,{z:zoom(T,com+.6,.5)}); rondNombreE(c,'50',755,650,46,{z:zoom(T,com+1.1,.5)}); }
-      if(T>=tDoubleC){ bandeauE(c,528,90,700,120,entreE(T,tDoubleC-.2,tDoubleC+.1)); ecrire(c,'double de 50 ?',528,92,92*zoom(T,tCinquante,.4),CRAIE.jaune); }
+      if(T>=tCinquante-.2){ bandeauE(c,528,90,700,120,entreE(T,tCinquante-.2,tCinquante+.1)); ecrire(c,'double de 50 ?',528,92,92*zoom(T,tCinquante,.4),CRAIE.jaune); }
       tab.maj(); return; }
     const enRep=T>=r;
     const lu=(T>=tDouble0&&T<tDouble0+1.2)||(enRep&&T>=tDouble&&T<tQuatorze2+.6)?.5:0;
