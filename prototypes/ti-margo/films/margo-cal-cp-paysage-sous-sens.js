@@ -138,7 +138,7 @@ FILMS['sous-sens']=function(outils){
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('9 − 4 = 5',[tNeuf1,tMoins1,tQuatre1,tCinq1,tCinq1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
-      choix:[['2 − 7',tqb('A'),tqb('sept',2)],['7 + 2',tqb('B'),tqb('deux',3)],['7 − 2',tqb('C'),tqb('deux',4)]],
+      choix:[['2 − 7',tqb('A',2),tqb('sept',2)],['7 + 2',tqb('B'),tqb('deux',3)],['7 − 2',tqb('C'),tqb('deux',4)]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('7 − 2 = 5',[tSept2,tMoins2,tDeux2,tCinq2,tCinq2])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
