@@ -99,7 +99,7 @@ FILMS['soustraire-dizaine']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){
       if(T>=tRetirerA) formuleE(c,T,600,210,['30','−','4','=','26'],[tRetirerA,tRetirerA,tRetirerA,tRetirerA,tRetirerA],100,[CRAIE.blanc,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,CRAIE.ok]);
-      if(T>=tOuvreA){ paquetG(c,170,560,1.1,{z:zoom(T,tOuvreA,.4)}); ecrire(c,"j'ouvre un paquet de dix",640,420,64*zoom(T,tOuvreA,.4),CRAIE.jaune); }
+      if(T>=tOuvreA){ paquetG(c,170,560,1.1,{z:zoom(T,tOuvreA,.4)}); ecrire(c,"j'ouvre un paquet de dix",680,420,58*zoom(T,tOuvreA,.4),CRAIE.jaune); }
       if(T>=tAmisA) formuleE(c,T,640,580,['4','+','6','=','10'],[tAmisA,tAmisA,tAmisA,tAmisA,tAmisA],76,[CRAIE.faux,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
