@@ -45,3 +45,18 @@ et de `finCourteS()` (notre version, dans `cp-suite.js` : on ne dépend plus des
 - [x] `brancher-videos-coach.mjs --classe cp --notion suite_nombre --ecrire` : 7 lignes notion_ressources ; `/api/notion-videos?matiere=maths&classe=cp` renvoie les 5 micros.
 - [x] Commit par chemin, PAS de push : les pages /video/cp-suite-* liront videos-r2.json après le push du soir de Frédéric.
 - [ ] Frédéric regarde les vidéos (pas encore vues par lui).
+
+## 28/11 : les 3 shorts qui manquaient (avant 01, arriere 02, completer 04)
+Frédéric a vu sur le coach que seules les micros 3 et 5 avaient un short. Voix VALIDÉES le 28/11 (« Voix validées »).
+- Situations (autres que les paysages, plus ludiques) : avant = les ballons de la fête 37, 38, 39 → B (40, pas « trente-dix ») ;
+  arriere = la balle qui descend l'escalier 52, 51, 50 → A (49) ; completer = la tache de peinture 5, 10, 15, ?, 25 → C (20).
+  Shorts de la série : A ×2, B ×1, C ×2. Commentaires : « après 69 ? », « rebours de 23 à 18 », « 60, 61, ?, 63 ».
+- Fichiers : `films/cp-suite-{avant,arriere,completer}.js` (dessins locaux : ballon numéroté, marches + balle, pinceau + tache),
+  voix `manim/voix/cp-suite-{avant,arriere,completer}-short.json`, série `cp-suite.json` (5 épisodes).
+- ⭐ Nouvelle règle du 28/11 : compte à rebours 8 s (`rebours:8`, attente 8,4 s après la question) ; les shorts 03 et 05 gardent 5 s.
+- HD sous le verrou commun : avant 55,9 s · arriere 58,4 s · completer 59,3 s ; son ok ; planches HD regardées.
+- Miniatures gabarit A (`scripts/miniatures-shorts-grille.json`) + vignettes webp ; R2 `cp/maths/suite/0x-<ep>/` (5 fichiers chacun).
+- Manifeste `cp-suite-<ep>-short` (YouTube daté avec sa paysage : 26, 27 et 29/07/2027), videos-r2 + bilans-videos (seules ces 3 clés),
+  coach : `brancher-videos-coach.mjs --ecrire --id …` → 3 lignes ; la notion a ses 10 vidéos (5 paysages + 5 shorts).
+- Commit par chemin, PAS de push : les pages /video/cp-suite-*-short liront videos-r2.json après le push de Frédéric.
+- [ ] Frédéric regarde les 3 shorts.

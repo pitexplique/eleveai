@@ -10429,12 +10429,30 @@
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=suite_nombre&microId=cp_suite_compter_avant&display=simple"
  },
+ "cp-suite-avant-short": {
+  "fichier": "cp/maths/suite/01-avant/eleveai-maths-cp-suite-avant-short.mp4",
+  "poster": "cp/maths/suite/01-avant/eleveai-maths-cp-suite-avant-short-miniature.png",
+  "vignette": "cp/maths/suite/01-avant/eleveai-maths-cp-suite-avant-short-miniature.vignette.webp",
+  "titre": "Les ballons de la fête : 37, 38, 39… et après ? — cp #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=suite_nombre&microId=cp_suite_compter_avant&display=simple"
+ },
  "cp-suite-arriere": {
   "fichier": "cp/maths/suite/02-arriere/eleveai-maths-cp-suite-arriere-paysage.mp4",
   "poster": "cp/maths/suite/02-arriere/eleveai-maths-cp-suite-arriere-paysage-miniature.png",
   "vignette": "cp/maths/suite/02-arriere/eleveai-maths-cp-suite-arriere-paysage-miniature.vignette.webp",
   "titre": "Le compte à rebours : compter en reculant — Suites de nombres — épisode 2 · Maths CP",
   "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=suite_nombre&microId=cp_suite_compter_arriere&display=simple"
+ },
+ "cp-suite-arriere-short": {
+  "fichier": "cp/maths/suite/02-arriere/eleveai-maths-cp-suite-arriere-short.mp4",
+  "poster": "cp/maths/suite/02-arriere/eleveai-maths-cp-suite-arriere-short-miniature.png",
+  "vignette": "cp/maths/suite/02-arriere/eleveai-maths-cp-suite-arriere-short-miniature.vignette.webp",
+  "titre": "La balle descend l'escalier : 52, 51, 50… et après ? — cp #Shorts",
+  "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=suite_nombre&microId=cp_suite_compter_arriere&display=simple"
  },
@@ -10462,6 +10480,15 @@
   "vignette": "cp/maths/suite/04-completer/eleveai-maths-cp-suite-completer-paysage-miniature.vignette.webp",
   "titre": "Le train de la fête : compléter une suite — Suites de nombres — épisode 4 · Maths CP",
   "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=suite_nombre&microId=cp_suite_completer&display=simple"
+ },
+ "cp-suite-completer-short": {
+  "fichier": "cp/maths/suite/04-completer/eleveai-maths-cp-suite-completer-short.mp4",
+  "poster": "cp/maths/suite/04-completer/eleveai-maths-cp-suite-completer-short-miniature.png",
+  "vignette": "cp/maths/suite/04-completer/eleveai-maths-cp-suite-completer-short-miniature.vignette.webp",
+  "titre": "Une tache cache un nombre : 5, 10, 15, ?, 25 — cp #Shorts",
+  "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=suite_nombre&microId=cp_suite_completer&display=simple"
  },

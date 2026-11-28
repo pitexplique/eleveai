@@ -3,5 +3,5 @@
   "sons": "public/sons/cp-suite-{ep}-short",
   "sortie": "manim/sorties/cp/maths/suite/{num}-{ep}",
   "nom": "eleveai-maths-cp-suite-{ep}-short",
-  "episodes": { "pas": "03", "defi": "05" }
+  "episodes": { "avant": "01", "arriere": "02", "pas": "03", "completer": "04", "defi": "05" }
 }

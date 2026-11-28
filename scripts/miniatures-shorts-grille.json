@@ -1562,5 +1562,8 @@
       ]
     ],
     "ceinture": "blanche"
-  }
+  },
+  "cp-suite-avant-short": {"question": ["37, 38, 39…", "quel ballon après ?"], "accroche": "TU PARIES ?", "calcul": [["37 38 39", "blanc", 150], ["trente-dix ?", "rouge", 130]], "ceinture": "blanche"},
+  "cp-suite-arriere-short": {"question": ["52, 51, 50…", "et la marche d'après ?"], "accroche": "TU PARIES ?", "calcul": [["52 51 50", "blanc", 150], ["49 ou 40 ?", "jaune", 140]], "ceinture": "blanche"},
+  "cp-suite-completer-short": {"question": ["Une tache", "cache un nombre !"], "accroche": "LEQUEL ?", "calcul": [["5 10 15 ? 25", "blanc", 120], ["16 ou 20 ?", "jaune", 140]], "ceinture": "blanche"}
 }

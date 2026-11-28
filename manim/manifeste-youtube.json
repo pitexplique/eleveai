@@ -98243,6 +98243,54 @@
       ]
     },
     {
+      "id": "cp-suite-avant-short",
+      "pas_avant": "2027-07-26",
+      "notionId": "suite_nombre",
+      "microId": "cp_suite_compter_avant",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "type": "short",
+      "renvoie_vers": "cp-suite-avant",
+      "fichier": "cp/maths/suite/01-avant/eleveai-maths-cp-suite-avant-short.mp4",
+      "miniature": "cp/maths/suite/01-avant/eleveai-maths-cp-suite-avant-short-miniature.png",
+      "titre": "Les ballons de la fête : 37, 38, 39… et après ? — cp #Shorts",
+      "accroche": "C'est la fête ! Chaque ballon a son numéro : 37, 38, 39. Ti Margo gonfle encore un ballon : quel est son numéro ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel nombre vient juste après 69 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=suite_nombre&microId=cp_suite_compter_avant&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cp",
+      "tags": [
+        "ballons",
+        "compter en avant",
+        "nombre suivant",
+        "dizaine",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je gonfle encore un ballon. Quel est son numéro ?",
+          "choix": [
+            "trente-dix",
+            "40",
+            "30"
+          ],
+          "reponse": 1,
+          "explication": "Après 39, une nouvelle dizaine : 40 !"
+        }
+      ],
+      "centres": [
+        "mode",
+        "jeux-defis"
+      ]
+    },
+    {
       "id": "cp-suite-arriere",
       "pas_avant": "2027-07-27",
       "notionId": "suite_nombre",
@@ -98319,6 +98367,54 @@
       ],
       "centres": [
         "espace",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cp-suite-arriere-short",
+      "pas_avant": "2027-07-27",
+      "notionId": "suite_nombre",
+      "microId": "cp_suite_compter_arriere",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "type": "short",
+      "renvoie_vers": "cp-suite-arriere",
+      "fichier": "cp/maths/suite/02-arriere/eleveai-maths-cp-suite-arriere-short.mp4",
+      "miniature": "cp/maths/suite/02-arriere/eleveai-maths-cp-suite-arriere-short-miniature.png",
+      "titre": "La balle descend l'escalier : 52, 51, 50… et après ? — cp #Shorts",
+      "accroche": "Boing ! La balle de Ti Margo descend l'escalier : 52, 51, 50. Encore une marche vers le bas : quel numéro ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : compte à rebours de 23 jusqu'à 18 ! Dis-le à voix haute, ou réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=suite_nombre&microId=cp_suite_compter_arriere&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cp",
+      "tags": [
+        "escalier",
+        "compter à rebours",
+        "nombre précédent",
+        "dizaine",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Encore une marche vers le bas. Quel numéro ?",
+          "choix": [
+            "49",
+            "40",
+            "59"
+          ],
+          "reponse": 0,
+          "explication": "Un de moins que 50 : 49."
+        }
+      ],
+      "centres": [
+        "mode",
         "jeux-defis"
       ]
     },
@@ -98527,6 +98623,54 @@
       ],
       "centres": [
         "transports",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cp-suite-completer-short",
+      "pas_avant": "2027-07-29",
+      "notionId": "suite_nombre",
+      "microId": "cp_suite_completer",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "type": "short",
+      "renvoie_vers": "cp-suite-completer",
+      "fichier": "cp/maths/suite/04-completer/eleveai-maths-cp-suite-completer-short.mp4",
+      "miniature": "cp/maths/suite/04-completer/eleveai-maths-cp-suite-completer-short-miniature.png",
+      "titre": "Une tache cache un nombre : 5, 10, 15, ?, 25 — cp #Shorts",
+      "accroche": "Ti Margo peint des nombres de 5 en 5. Oups ! Une tache de peinture cache un nombre : 5, 10, 15, ?, 25.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 60, 61, ?, 63. Quel nombre manque ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=suite_nombre&microId=cp_suite_completer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cp",
+      "tags": [
+        "peinture",
+        "compléter une suite",
+        "compter de 5 en 5",
+        "nombre manquant",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "5, 10, 15, une tache, 25. Quel nombre est caché ?",
+          "choix": [
+            "16",
+            "30",
+            "20"
+          ],
+          "reponse": 2,
+          "explication": "De 5 en 5 : 15, 20, 25."
+        }
+      ],
+      "centres": [
+        "mode",
         "jeux-defis"
       ]
     },
