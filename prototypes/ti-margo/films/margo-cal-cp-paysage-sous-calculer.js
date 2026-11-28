@@ -41,14 +41,14 @@ FILMS['sous-calculer']=function(outils){
     return p; }
 
   /* ---- la mare : 11 nénuphars de 0 à 10 ---- */
-  const PX=k=>70+k*92, PY=470;
+  const PX=k=>100+(k-3)*122, PY=465;
   function mare(c,T){
     c.fillStyle='#a5d8ff'; c.fillRect(0,0,1056,280); c.fillStyle='#69db7c'; c.fillRect(0,280,1056,40);
     etangE(c,T,320);
     const hi={9:CRAIE.jaune}; [[8,tHuit],[7,tSept],[6,tSix]].forEach(([n,t])=>{ if(T>=t) hi[n]=n===6?CRAIE.ok:CRAIE.jaune; });
-    for(let k=0;k<=10;k++){ nenuphar(c,PX(k),PY,44,22,{lueur:k===6&&T>=tSixC&&T<q1?.7:0}); ecrire(c,String(k),PX(k),PY+62,48,hi[k]&&T>=tNeuf0?hi[k]:CRAIE.blanc); }
+    for(let k=3;k<=10;k++){ nenuphar(c,PX(k),PY,58,42,{lueur:k===6&&T>=tSixC&&T<q1?.7:0}); ecrire(c,String(k),PX(k),PY+92,68,hi[k]&&T>=tNeuf0?hi[k]:CRAIE.blanc); }
     const p=sauts(c,T,PX,PY,[[9,8,tHuit],[8,7,tSept],[7,6,tSix]],9,{h:90,compte:true});
-    if(T>=tGrenouille-.3) grenouilleE(c,p[0],p[1]+6,1.15);
+    if(T>=tGrenouille-.3) grenouilleE(c,p[0],p[1]+6,1.6);
     if(T>=tNeuf0&&T<rc) rondNombreE(c,'9',PX(9),300,52,{z:zoom(T,tNeuf0,.5)});
     if(T>=tRecule0&&T<rc){ /* la flèche vers la gauche */ const u=entreE(T,tRecule0,tRecule0+.6); c.strokeStyle=CRAIE.jaune; c.fillStyle=CRAIE.jaune; c.lineWidth=10; c.lineCap='round';
       c.beginPath(); c.moveTo(820,200); c.lineTo(820-260*u,200); c.stroke(); if(u>=1){ c.beginPath(); c.moveTo(535,200); c.lineTo(575,172); c.lineTo(575,228); c.closePath(); c.fill(); } }
@@ -63,7 +63,7 @@ FILMS['sous-calculer']=function(outils){
   /* ---- la bande de nénuphars des réponses, à gauche : de 5 à 10 ---- */
   const BX=k=>60+(k-5)*80, BY=665;
   function bande(c,T,hi){ c.fillStyle='#1864ab'; c.fillRect(0,615,490,105);
-    for(let k=5;k<=10;k++) nenuphar(c,BX(k),BY,38,30,{txt:String(k),coulTxt:hi[k]||CRAIE.blanc,taille:hi[k]?50:44}); }
+    for(let k=5;k<=10;k++) nenuphar(c,BX(k),BY,39,38,{txt:String(k),coulTxt:hi[k]||CRAIE.blanc,taille:hi[k]?56:50}); }
 
   /* ---- question 1 : 10 pommes sur l'arbre, 2 tombent ---- */
   const POMMES=[[150,260],[215,225],[290,235],[350,280],[120,330],[195,310],[275,320],[350,355],[170,395],[300,400]];
@@ -82,7 +82,7 @@ FILMS['sous-calculer']=function(outils){
       const hi={10:CRAIE.jaune}; if(T>=tNeuf1) hi[9]=CRAIE.jaune; if(T>=tHuit1) hi[8]=CRAIE.ok;
       bande(c,T,hi);
       const p=sauts(c,T,BX,BY,[[10,9,tNeuf1],[9,8,tHuit1]],10,{h:60});
-      grenouilleE(c,p[0],p[1]-14,.62);
+      grenouilleE(c,p[0],p[1]-16,.74);
       if(T>=tDix1) formuleE(c,T,240,62,['10','−','2','=','8'],[tDix1,tRecule1,tRecule1,tHuit1b,tHuit1b],80,[CRAIE.blanc,CRAIE.jaune,CRAIE.faux,CRAIE.blanc,CRAIE.ok]); }
   }
 
@@ -114,7 +114,7 @@ FILMS['sous-calculer']=function(outils){
       const hi={}; if(T>=tSept2b) hi[7]=CRAIE.jaune; if(T>=tHuit2) hi[8]=CRAIE.jaune; if(T>=tNeuf2b) hi[9]=CRAIE.ok;
       bande(c,T,hi);
       const p=sauts(c,T,BX,BY,[[7,8,tHuit2],[8,9,tNeuf2b]],7,{h:60,compte:true});
-      if(T>=tSept2b-.3) grenouilleE(c,p[0],p[1]-14,.62);
+      if(T>=tSept2b-.3) grenouilleE(c,p[0],p[1]-16,.74);
       if(T>=tNeuf2) formuleE(c,T,240,62,['9','−','7','=','2'],[tNeuf2,tMoins2,tSept2,tDeux2,tDeux2],80,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); }
   }
 
