@@ -44,8 +44,8 @@ FILMS['add-sous-defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* 20 + 3 = 23 ; 23 − 3 = ? */
       c.fillStyle='#2f4858'; c.fillRect(0,0,1056,720);
-      if(T>=tVingt) costumeE(c,330,545,36,2,0,{zb:i=>zoom(T,tVingt+i*.15,.4)});
-      if(T>=tTroisC) costumeE(c,530,545,36,0,3,{zu:i=>zoom(T,tTroisC+i*.12,.4)});
+      if(T>=tVingt) costumeE(c,330,560,32,2,0,{zb:i=>zoom(T,tVingt+i*.15,.4)});
+      if(T>=tTroisC) costumeE(c,530,560,32,0,3,{zu:i=>zoom(T,tTroisC+i*.12,.4)});
       if(T>=tVingt) formuleE(c,T,528,110,['20','+','3','=','23'],[tVingt,tPlusC,tTroisC,tEgale,tVT],100);
       if(T>=tVT2){ bandeauE(c,528,640,560,120,entreE(T,tVT2-.2,tVT2+.1)); formuleE(c,T,528,640,['23','−','3','=','?'],[tVT2,tMoinsC,tTroisC2,tTroisC2+.3,tTroisC2+.5],100,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]); }
       tab.maj(); return; }
@@ -57,7 +57,7 @@ FILMS['add-sous-defi']=function(outils){
     DEBUT.forEach((p,k)=>{ const t=tSix0+k*.1; if(T<t&&!enRep) return;
       const j=PARTENT.indexOf(p);
       if(j>=0&&T>=tPart(j)){ /* il saute du plancher et reste en bas, à gauche */
-        const u=entreE(T,tPart(j),tPart(j)+.6), [x,y]=sautE([PL(p),YP],[48+j*80,712],u,120);
+        const u=entreE(T,tPart(j),tPart(j)+.6), [x,y]=sautE([PL(p),YP],[-70-j*90,712],u,120);
         enfant(c,x,y,k,{T,z:1}); return; }
       const lu=enRep&&T>=tSix&&T<tQuatre2?(RESTENT.includes(p)?.75:0):0;
       enfant(c,PL(p),YP,k,{lueur:lu,T,z:enRep?1:zoom(T,t,.4)}); });
