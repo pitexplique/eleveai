@@ -101,7 +101,7 @@ FILMS['add-sous-defi']=function(outils){
       if(T>=tDeuxQ) ecrire(c,'− 2',255,640,64*zoom(T,tDeuxQ,.4),CRAIE.faux);
       if(T>=tCombien1) ecrire(c,'?',420,640,90*zoom(T,tCombien1,.5),CRAIE.jaune);
     } else {
-      bandeauE(c,255,640,470,90,1);
+      if(T>=tSept1) bandeauE(c,255,640,470,90,entreE(T,tSept1-.25,tSept1));
       if(T<tDix1b) formuleE(c,T,255,640,['7','+','3','=','10'],[tSept1,tPlus1,tTrois1,tDix1,tDix1],72);
       else formuleE(c,T,255,640,['10','−','2','=','8'],[tDix1b,tMoins1,tDeux1,tHuit1,tHuit1],72);
     } }
@@ -164,7 +164,7 @@ FILMS['add-sous-defi']=function(outils){
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
       choix:[['8',tqa('A'),tqa('huit')],['12',tqa('B'),tqa('douze')],['2',tqa('C'),tqa('deux',2)]],
-      tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('7 + 3 = 10 ; 10 − 2 = 8',[tSept1,tPlus1,tTrois1,tDix1,tDix1,tDix1,tDix1b,tMoins1,tDeux1,tHuit1,tHuit1])],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('7 + 3 = 10',[tSept1,tPlus1,tTrois1,tDix1,tDix1]),phraseE('10 − 2 = 8',[tDix1b,tMoins1,tDeux1,tHuit1,tHuit1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['22',tqb('A'),tqb('vingt-deux')],['5',tqb('B'),tqb('cinq',3)],['12',tqb('C'),tqb('douze',2)]],
