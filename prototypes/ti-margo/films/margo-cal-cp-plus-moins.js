@@ -69,7 +69,7 @@ FILMS['plus-moins']=function(outils){
       c.strokeStyle='#868e96'; c.lineWidth=2; c.strokeRect(x,y,LM,720-y);
       const fort=n===63||(enRep&&n===73&&T>=tS73-.4)||(!enRep&&n===73&&T>=tQCombien);
       if(enRep&&n>63&&n<=N0+pos&&T<tS73+1.5){ c.fillStyle='rgba(255,212,59,.55)'; c.fillRect(x,y,LM,40); }
-      ecrire(c,String(n),x+LM/2,y+24,fort?36:30,fort?'#c92a2a':'#343a40'); }
+      ecrire(c,String(n),x+LM/2,y+24,fort?46:40,fort?'#c92a2a':'#343a40'); }
     if(T>=tS63-.3) margoPionE_pm(c,px,py,36,{lueur:enRep&&T>=tS73-.2&&T<tS73+1?.7:0});
     if(!enRep){
       if(T>=tS63) rondNombreE(c,'63',MX(1)+LM/2,MY(1)-130,46,{z:zoom(T,tS63,.5)});
