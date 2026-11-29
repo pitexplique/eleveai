@@ -1205,8 +1205,8 @@ titre ne contient ni « 1 », ni « 0 », ni « −1 ».
 | `manim/poste2/tirage-lettres-logarithme.py` | la place des 18 bonnes réponses, 4 contraintes | ✅ A 6 · B 6 · C 6, et 2-2-2 par colonne |
 | le même, `--etalon` | 3 tableaux fautifs, un par contrainte | ✅ **3 fautes, 3 alarmes** |
 | `manim/poste2/planches-logarithme.sh` | les planches `-ql`, avec les **trois gardes** du 27/11 **plus une quatrième** : le MP4 doit être plus récent que son script **et que son socle** | ✅ utilisé sur E1 |
-| `manim/poste2/duree-voix-logarithme.py` | la **durée** d'un épisode prédite sur son TEXTE, avec un débit **recalculé** sur 33 paires (WAV, JSON) — voir § 11 | ✅ **12/12 sous plafond** |
-| le même, `--etalon` | 4 prédictions contre les mesures `ffprobe` du chef (écart ≤ 2,6 s) **plus** 3 fautes injectées | ✅ **étalonné sur une mesure extérieure** |
+| `manim/poste2/duree-voix-logarithme.py` | la **durée** d'un épisode prédite sur son TEXTE, et **placée dans l'enveloppe mesurée de sa famille**, marge du prédicteur comprise — voir § 11 | ✅ **12/12 dans la famille** |
+| le même, `--etalon` | 4 prédictions contre les mesures `ffprobe` du chef (écart ≤ 2,6 s) **plus** 3 fautes injectées | ✅ **étalonné sur une mesure extérieure** — ⚠️ mais son premier étalon était FAUX, voir § 11.3 |
 
 ⭐⭐ **Un instrument dont on n'a pas vu sonner l'alarme ne mesure rien.** Les deux
 instruments de cette session ont été étalonnés en injectant de vraies fautes, en
@@ -1395,53 +1395,83 @@ une série qui n'a **pas encore un seul WAV**.
 Les trois fautes injectées (un short gonflé, un short tronqué, un débit non mesurable)
 sonnent toutes les trois.
 
-## 11.3 ⚠️ DEUX ÉTALONS QUI NE DISENT PAS LA MÊME CHOSE — à trancher par le chef
+## 11.3 ⛔⛔ LE PREMIER ÉTALON ÉTAIT FAUX — et c'est la leçon la plus chère du jour
 
-| source | ce qu'elle dit |
+Trois mesures ont été posées **l'une à côté de l'autre** au lieu qu'on choisisse
+silencieusement la plus commode :
+
+| source | ce qu'elle disait |
 |---|---|
-| le chef, `ffprobe` sur R2, 8 shorts de terminale | **44 à 65 s**, moyenne ~53 s |
-| moi, `ffprobe` sur les MP4 HD locaux, **12 shorts** de terminale publiés | **74 à 101 s**, moyenne ~85 s |
-| moi, durée des WAV locaux × 14 shorts de terminale | **72 à 100 s** |
+| le chef, `ffprobe`, **8** shorts de terminale | 44 à 65 s, moyenne ~53 s |
+| moi, `ffprobe`, les **12** MP4 HD locaux | **74 à 101 s** |
+| moi, durée des WAV, **14** shorts de terminale | **72 à 100 s** |
 
-⛔ **Les deux mesures ne portent donc pas sur la même famille.** Le registre de `main`
-compte **66 shorts de terminale** ; les 12 que j'ai localement sont tous `espace`,
-`ps-espace`, `suite-python` et `suite-integrale`, et aucun n'est sous 73 s. Les 8 du chef
-sont ailleurs — probablement les familles `proba`, `convexite` ou `denombrement`, dont je
-n'ai pas les MP4.
+Le registre de `main` compte **66 shorts de terminale** : les deux ne pouvaient pas
+décrire la même famille, et je l'ai dit au lieu de trancher.
 
-⭐ **Ce qui ne dépend pas de l'arbitrage** : mes 6 shorts, tels qu'ils étaient écrits,
-sortaient à **94-116 s** — au-dessus des **deux** étalons, et au-dessus des shorts de
-sinus qui repartent déjà en correction. Ils devaient être coupés quoi qu'il arrive.
-J'ai donc appliqué **le plafond du chef** (viser 50 s, plafonner 60 s), qui est le plus
-exigeant des deux.
+⭐⭐ **Le chef a remesuré, et son étalon était faux.** Ses 8 shorts étaient **les huit
+premières lignes d'un `grep`**, toutes de séries à texte court — un échantillon trié par
+ordre alphabétique n'est pas un échantillon. Sur les **56 shorts de terminale en ligne**,
+la famille va de **25,5 s à 101,0 s**, un continuum. **Il n'existe aucun plafond à 60 s
+sur ce site**, et la consigne « viser 50 s, plafonner 60 » est levée.
 
-## 11.4 Ce que ça a donné
+⛔ **Ce qu'il faut en retenir, et ce n'est pas « le chef s'est trompé » :** un étalon se
+juge sur la façon dont son échantillon a été constitué, pas sur l'autorité de qui le
+donne. Et la seule chose qui a permis de s'en apercevoir, c'est que les deux mesures ont
+été **écrites côte à côte** au lieu d'être réconciliées. Si j'avais « choisi » la
+version du chef en silence, personne n'aurait rien vu.
 
-| | avant | après | prédiction |
+⭐ Sa formule mesurée sur les 56, elle, est **gardée et devient la référence des
+shorts** : **durée ≈ 0,411 × mots + 7,5**, écart maximal 13,7 s. Repères utiles :
+103 mots ≈ 50 s · 127 ≈ 60 s · 152 ≈ 70 s · 176 ≈ 80 s.
+
+## 11.4 Ce que ça a donné, et ce qui reste des coupes
+
+**Les 6 shorts sont bons tels quels** — le chef les a remesurés à **129-143 mots**, soit
+**60 à 66 s**, « dans la famille de continuité/TVI et de convexité ».
+⛔ **Ne pas les rallonger**, et ne pas les couper davantage : *on ne rallonge jamais un
+texte pour atteindre une durée, la durée suit le contenu.*
+
+| | avant | après | durée (formule des 56) |
 |---|---|---|---|
-| `ln-definition-short` | 1 156 car | **668** | 56,3 s |
-| `ln-proprietes-short` | 1 112 car | **675** | 56,9 s |
-| `ln-deriver-short` | 1 243 car | **688** | 58,0 s |
-| `ln-equation-inequation-short` | 1 371 car | **707** | 59,6 s |
-| `ln-limite-short` | 1 331 car | **711** | 59,9 s |
-| `ln-defi-short` | 1 332 car | **702** | 59,1 s |
-| `ln-equation-inequation` (paysage) | 6 430 car | **5 687** | 479,2 s |
-| `ln-defi` (paysage) | 6 502 car | **5 663** | 477,1 s |
+| `ln-definition-short` | 1 156 car | **668** (129 mots) | 60,5 s |
+| `ln-proprietes-short` | 1 112 car | **675** (133 mots) | 62,2 s |
+| `ln-deriver-short` | 1 243 car | **688** (140 mots) | 65,0 s |
+| `ln-equation-inequation-short` | 1 371 car | **707** (132 mots) | 61,8 s |
+| `ln-limite-short` | 1 331 car | **711** (138 mots) | 64,2 s |
+| `ln-defi-short` | 1 332 car | **702** (143 mots) | 66,3 s |
 
-**Les 12 épisodes sont sous leur plafond**, et le contrôleur d'arithmétique reste à
-**420/420** après les coupes.
+⚠️ **Et il faut dire ce que la consigne fausse a coûté.** Les shorts partaient de
+94-116 s : au-dessus des **deux** étalons, donc ils devaient être coupés de toute façon,
+et ces coupes-là sont acquises. Mais **deux paysages** ont aussi été raccourcis
+(`ln-defi` 6 502 → 5 663 car, `ln-equation-inequation` 6 430 → 5 687 car) sous un plafond
+de 480 s que j'avais fixé moi-même, et que je fixerais autrement aujourd'hui.
+⭐ Ces coupes sont **gardées** : elles ont porté sur des redites et des relances, jamais
+sur un fait — le contrôleur d'arithmétique est resté à **420/420** avant comme après. Ce
+n'est pas une réparation à faire, c'est une dette à connaître.
 
-⚠️ **Deux réserves, dites parce qu'un chiffre sans sa réserve ment :**
-1. Les six shorts sont à **56-60 s**, c'est-à-dire **au plafond, pas à la cible de
-   50 s**. Le plancher est structurel : le clip `02-question` doit contenir son énoncé
-   **et** ses trois cartes mot pour mot (elles sont mesurées au § 7.6, et les raccourcir
-   changerait la devinabilité par la longueur), et `04-abonne` est fixe à 95 caractères.
-   Pour `ln-equation-inequation-short`, ces deux-là font déjà **292** des 712 caractères
-   disponibles. Descendre à 50 s demanderait de **réécrire des cartes**, donc de rouvrir
-   le § 7.6.
-2. Trois paysages sont à **471-479 s**, soit un peu au-dessus du plus long paysage de
-   terminale mesuré (**467 s**). L'écart est de 1 à 3 %, et aucune mesure ne dit qu'un
-   paysage doive être court — mais ce n'est pas « dans la famille », c'est « au bord ».
+## 11.4 bis L'instrument, après correction
+
+Il ne porte plus de plafond inventé : il **place** chaque épisode dans l'enveloppe
+mesurée de sa famille, et il annonce la **marge du prédicteur** avec la borne.
+
+⭐ Et il porte maintenant **deux prédicteurs**, dont la référence **dépend de la
+famille** : la formule du chef (ajustée sur 56 shorts) pour les shorts, le débit par
+caractère (ajusté sur 19 paysages dont j'ai le WAV) pour les paysages. ⛔ Parce qu'une
+formule ne vaut que dans le domaine où elle a été ajustée : son ordonnée à l'origine de
++7,5 s décrit le temps sans voix d'un **short**, et appliquée à un épisode de 1 100 mots
+elle s'écarte de 28 à 48 s du second avis.
+
+⛔⛔ **Et une borne se compare toujours avec la marge de l'instrument.** Premier jet de la
+correction : quatre paysages sortaient « HORS famille » à 471-479 s contre une borne de
+467 s — un dépassement de 1 à 3 %, annoncé par un prédicteur dont l'erreur **moyenne
+mesurée** est de 13,1 s. Un écart plus petit que l'erreur de l'instrument n'est pas une
+mesure, c'est du bruit, et le signaler aurait fait couper du texte pour rien. **C'est
+exactement la faute des 44-65 s, en plus petit** : une borne tirée d'un échantillon
+local (19 WAV), présentée comme une certitude.
+
+**Les 12 épisodes sont dans l'enveloppe de leur famille**, marge comprise, et le
+contrôleur d'arithmétique est à **420/420**.
 
 ## 11.5 ⛔ Ce que l'instrument ne voit pas
 
