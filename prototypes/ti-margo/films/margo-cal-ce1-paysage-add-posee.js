@@ -94,7 +94,7 @@ FILMS['add-posee']=function(outils){
     if(T>=ap){ /* ce que tu as appris */
       poseeCe1(c,T,230,250,47,25,{taille:90,res:72,tRes:[ap,ap,0],retenue:{col:'d',t:ap},lueurs:{u:T>=tPoseA&&T<tOublie?.8:0,d:T>=tOublie?.8:0}});
       [[tPoseA,'1. unités sous unités',CRAIE.blanc],[tCommence,'2. je commence par les unités',CRAIE.r0],[tOublie,"3. je n'oublie pas la retenue",CRAIE.ret]].forEach(([t,s,coul],k)=>{
-        if(T>=t) ecrire(c,s,360,220+k*130,46*zoom(T,t,.4),coul,'left'); });
+        if(T>=t) ecrire(c,s,320,220+k*130,52*zoom(T,t,.4),coul,'left'); });
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
