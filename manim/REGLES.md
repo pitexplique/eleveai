@@ -322,3 +322,49 @@ vrai pour un short qui a trois écrans de texte.
 ⚠️ C'est la même famille que l'audit qui ne voyait pas les `⩽` : l'instrument tourne, ne
 trouve rien, et son silence est pris pour une garantie. Voir aussi le § ci-dessus :
 un instrument ne prouve rien tant qu'on n'a pas regardé l'image.
+
+## ⛔⛔ UNE MINIATURE NE DONNE PAS LA RÉPONSE — et c'est pire qu'un écran (29/11/2026)
+
+La règle « un écran ne donne pas la réponse de sa question-pause » est connue. **Personne
+ne l'avait appliquée à la MINIATURE**, et c'est pourtant là qu'elle mord le plus fort :
+un écran fautif se lit *pendant* la vidéo, une couverture se lit **avant**. L'élève
+rencontre la réponse sans avoir rien reçu en échange.
+
+**La règle, pour toutes les miniatures du site :**
+1. une vignette se relit **contre les bonnes réponses de sa vidéo**, une par une, avant
+   d'être fabriquée — pas après ;
+2. le critère n'est pas « aucun mot commun » mais **« aucune carte n'est réfutable depuis
+   la couverture »**. ⭐ Une couverture qui pousse vers un **leurre** est bonne : elle
+   installe le réflexe que l'épisode va casser. C'est le bon sens de l'erreur ;
+3. ⛔ **et il faut compter la réponse qui est à UNE LIGNE DE CALCUL de la couverture**,
+   pas seulement celle qui y est écrite.
+
+⚠️ **Les trois cas qui ont fondé la règle**, sur la série sinus-cosinus :
+
+- **E3** — la couverture allait porter « f '(x) = cos x − sin x ». La réponse de sa
+  question est « en π/4 » : depuis cette dérivée, elle est à **une ligne**. Rien ne
+  l'aurait signalé, puisque aucun mot n'est commun. Remplacée par le GESTE (« s'annuler
+  ET changer de signe »), qui ne nomme aucune abscisse.
+- **S2** — son écran `01-image` montre l'arc de `cos x ≥ 0`, c'est-à-dire **sa réponse**.
+  ⭐ C'est assumé DANS la vidéo, et c'est juste : l'image enseigne en dix secondes, la
+  question vérifie qu'on a regardé. ⛔ Sur une COUVERTURE ce n'est plus la même chose. La
+  vignette dessine un autre cas, `cos x ≥ 1/2` : même geste, aucune carte réfutée.
+- **E3 de la série continuité** (27/11, le précédent) — la couverture disait
+  « STRICTEMENT » et la réponse était « strictement monotone ». **25 % de mots communs,
+  donc sous le seuil de l'instrument**, et pourtant à corriger : un instrument qui compare
+  des MOTS ne voit pas qu'une couverture *installe* une réponse. ⛔ Un chiffre sous le
+  seuil n'innocente pas.
+
+⭐ **Deux défauts de miniature que seul l'ŒIL a vus**, et qui valent pour tout le site :
+- un **titre trop long est rétréci EN SILENCE**. Mesurés avant pose : « SANS APPRENDRE LE
+  MOINS » sortait à **1152 px** pour un cadre de 880, « ÉTUDIER UNE FONCTION » à 1000.
+  ⭐ Les modules de miniature portent déjà une sonde (`textlength` avant `construire`) :
+  elle ne sert que si on la lit ;
+- un texte posé dans le coin bas-droit tombe **derrière Ti-Margo**. Le « 1/2 » de S2 était
+  écrit, présent dans le PNG, et **illisible**. ⛔ Aucune mesure de largeur ne le dit —
+  c'est la famille du « un SVG coupe ce qui dépasse ». **On regarde les images, toutes.**
+
+⚠️ Et deux champs DISTINCTS au registre, à remplir tous les deux : `poster` (le `.png`,
+l'aperçu du lecteur) et `vignette` (le `.webp`, servi dans la galerie `/video` et les
+listes — « la PREMIÈRE chose que l'élève lit, avant d'avoir cliqué »). ⛔ Rien à voir avec
+une miniature YouTube : la publication n'est pas notre affaire.
