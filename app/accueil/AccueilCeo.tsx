@@ -246,7 +246,9 @@ export function ChoisisTaClasse() {
 
   return (
     <>
-    <h2 className="text-center text-3xl font-black sm:text-4xl">Choisis ta classe</h2>
+    {/* 29/11 soir (« oui, les 3 ») : le bandeau vert du haut fait déjà choisir la classe ;
+        son lien « Tout ce qu'il y a dans ma classe ↓ » arrive ici → même mots, plus de doublon. */}
+    <h2 className="text-center text-3xl font-black sm:text-4xl">Tout ce qu&apos;il y a dans ta classe</h2>
     <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {cartes.map((c) => {
         const t = CYCLE[cycleDe(c.slug)];
