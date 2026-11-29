@@ -79,7 +79,7 @@ function chapitreEnClasse(classe: ClasseDuJour, jour: Date) {
 export function notionsDeLaClasse(classe: ClasseDuJour, jour: Date = aujourdhuiALaReunion()): NotionDuJour[] {
   const toutes = toutesLesNotionsDeLaClasse(classe);
   const ch = chapitreEnClasse(classe, jour);
-  if (!ch) return toutes;
+  if (!ch) return dessinsAnimesDAbord(classe, toutes);
   const du = dateDeLaCle(ch.du)!;
   const siennes = toutes.filter((n) => ch.notions.some((no) => n.coach.includes(`notion=${no}&`) || n.coach.endsWith(`notion=${no}`)));
   if (!siennes.length) return toutes;
@@ -87,6 +87,21 @@ export function notionsDeLaClasse(classe: ClasseDuJour, jour: Date = aujourdhuiA
   const tournee = new Array<NotionDuJour>(siennes.length);
   siennes.forEach((n, i) => (tournee[(k + i) % siennes.length] = n));
   return tournee;
+}
+
+/**
+ * Du CP à la 6e, la notion du jour est un DESSIN ANIMÉ dès que la classe en a
+ * assez. 29/11/2026, Frédéric : « pour le primaire ce serait bien d'avoir un
+ * dessin animé en paysage, car ça le sera du CP jusqu'en 6e ». La liste s'allonge
+ * seule à chaque dessin animé branché ; sous le seuil, toutes les vidéos restent.
+ */
+const CLASSES_DESSIN_ANIME: readonly ClasseDuJour[] = ["cp", "ce1", "ce2", "cm1", "cm2", "6e"];
+const SEUIL_DESSINS_ANIMES = 5;
+
+function dessinsAnimesDAbord(classe: ClasseDuJour, toutes: NotionDuJour[]): NotionDuJour[] {
+  if (!CLASSES_DESSIN_ANIME.includes(classe)) return toutes;
+  const dessins = toutes.filter((n) => n.dessinAnime);
+  return dessins.length >= SEUIL_DESSINS_ANIMES ? dessins : toutes;
 }
 
 function toutesLesNotionsDeLaClasse(classe: ClasseDuJour): NotionDuJour[] {
