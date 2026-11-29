@@ -1,0 +1,18 @@
+{
+  "format": "paysage",
+  "voix": "margo-mul-ce1-{ep}-paysage",
+  "sons": "public/sons/margo-mul-ce1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-mul-ce1/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-mul-ce1-{ep}-paysage",
+  "episodes": {
+    "mult-sens": "01",
+    "symbole": "02",
+    "commutativite": "03",
+    "parite": "04",
+    "table-2": "05",
+    "table-5": "06",
+    "table-10": "07",
+    "mult-calculer": "08",
+    "mult-defi": "09"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Dans le potager de la maraîchère, quatre rangées de huit salades. Combien de salades ?",
+  "01-rangees": "Quatre rangées de huit : quatre fois huit.",
+  "02-tourner": "Je tourne le potager. Maintenant, je vois huit rangées de quatre salades : huit fois quatre.",
+  "03-pareil": "Ce sont les mêmes salades ! Quatre fois huit égale huit fois quatre. Trente-deux salades.",
+  "04-question": "Question ! Trois fois sept, c'est pareil que… A : trois plus sept. B : sept fois sept. C : sept fois trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois rangées de sept, ou sept rangées de trois : le même nombre. Vingt et un.",
+  "05-question": "Question ! Je sais que deux fois neuf, dix-huit. Alors neuf fois deux, c'est… A : dix-huit. B : onze. C : vingt-neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! L'ordre ne change rien. Neuf fois deux, dix-huit aussi.",
+  "06-appris": "Quatre fois huit, c'est huit fois quatre. Je peux tourner le dessin. Je choisis le calcul le plus facile.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

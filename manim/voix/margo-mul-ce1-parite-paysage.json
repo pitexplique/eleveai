@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Au judo, le prof fait des équipes de deux. Ce soir, nous sommes quatorze.",
+  "01-pair": "Je fais des paires. Sept paires, et personne tout seul ! Quatorze est pair.",
+  "02-impair": "Avec quinze enfants : sept paires, et un tout seul. Quinze est impair.",
+  "03-unites": "Pour savoir, je regarde le chiffre des unités. Zéro, deux, quatre, six, huit : pair. Un, trois, cinq, sept, neuf : impair.",
+  "04-question": "Question ! Quel nombre est pair ? A : vingt-sept. B : trente-quatre. C : quinze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trente-quatre finit par quatre : il est pair.",
+  "05-question": "Question ! Quel nombre est impair ? A : cinquante-trois. B : cent dix. C : soixante-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cinquante-trois finit par trois : il est impair.",
+  "06-appris": "Pair : je fais des paires, sans reste. Impair : il en reste un tout seul. Je regarde le chiffre des unités.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
