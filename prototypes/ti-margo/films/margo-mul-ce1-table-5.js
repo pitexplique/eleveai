@@ -32,7 +32,7 @@ FILMS['table-5']=function(outils){
   const finTitre=tSix0-.08;
 
   /* la cour : mur, sol ; 6 copains de face, chacun lève une main (bras droit), doigts écartés */
-  const KX=k=>118+k*164, KY=705, SK=1.85, SM=1.2;
+  const KX=k=>92+k*160, KY=705, SK=1.85, SM=1.2;
   const COUL=['#e03131','#1c7ed6','#f08c00','#2f9e44','#ae3ec9','#0c8599'];
   function cour(c){ c.fillStyle='#ffe8cc'; c.fillRect(0,0,1056,720);
     c.fillStyle='rgba(232,89,12,.12)'; for(let y=20;y<520;y+=56) for(let x=(y/56%2)*60;x<1056;x+=120) c.fillRect(x,y,112,48);
