@@ -94,7 +94,7 @@ FILMS['complements-10']=function(outils){
     if(T>=ma){ /* mes dix doigts : 4 baissés, 6 levés */
       mainLeveeE(c,330,640,2.4,5,'#69db7c',{droite:false,lueur:T>=tSixM&&T<tLeves+.8?.5:0});
       mainLeveeE(c,730,640,2.4,T>=tQuatreM-.3?1:5,'#69db7c',{lueur:T>=tQuatreM-.3&&T<tBaisses+.8?.5:0});
-      if(T>=tBaisses) ecrire(c,'4 baissés',900,330,54*zoom(T,tBaisses,.4),CRAIE.gris);
+      if(T>=tBaisses) ecrire(c,'4 baissés',730,330,66*zoom(T,tBaisses,.4),CRAIE.gris);
       if(T>=tLeves) ecrire(c,'6 levés',528,200,60*zoom(T,tLeves,.4),CRAIE.ok);
       if(T>=tQuatreM){ bandeauE(c,528,95,560,112,entreE(T,tQuatreM-.2,tQuatreM+.1)); formuleE(c,T,528,95,['4','+','6','=','10'],[tQuatreM,tSixM,tSixM,tLeves,tLeves],92,[CRAIE.gris,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]); }
       tab.maj(); return; }
