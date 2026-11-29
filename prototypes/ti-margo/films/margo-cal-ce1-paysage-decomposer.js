@@ -51,8 +51,8 @@ FILMS['decomposer']=function(outils){
   const S=56, Y0=230, XT=528-6*S;
   function atelier(c,T){
     c.fillStyle='#e9ecef'; c.fillRect(0,560,1056,160); c.fillStyle='#ced4da'; c.fillRect(0,560,1056,14);
-    enfantE(c,95,700,1.3,{k:0,T});
-    const yt=700-1.3*222; c.fillStyle='#fff'; c.strokeStyle='#ced4da'; c.lineWidth=3; c.beginPath(); c.roundRect(55,yt-62,80,62,10); c.fill(); c.stroke(); c.beginPath(); c.ellipse(95,yt-62,52,28,0,0,7); c.fill(); c.stroke();
+    enfantE(c,35,700,1.3,{k:0,T});
+    const yt=700-1.3*222; c.fillStyle='#fff'; c.strokeStyle='#ced4da'; c.lineWidth=3; c.beginPath(); c.roundRect(-5,yt-62,80,62,10); c.fill(); c.stroke(); c.beginPath(); c.ellipse(35,yt-62,52,28,0,0,7); c.fill(); c.stroke();
     if(T>=tTablette){ const u=douxE(entreE(T,tTablette,tTablette+.8)); tabletteE(c,XT,Y0+(1-u)*-300,4,12,S); }
     if(T>=t4) ecrire(c,'4',XT-60,Y0+2*S,90*zoom(T,t4,.4),X3);
     if(T>=t12) ecrire(c,'12',528,Y0-60,90*zoom(T,t12,.4),X3);
