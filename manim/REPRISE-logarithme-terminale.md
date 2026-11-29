@@ -1783,8 +1783,8 @@ des chiffres à l'appui. Ce qui a permis de s'en sortir, les deux fois :
 | **E5** | `ln_limite.py` | 15 · 6 · **0 · 0** | **91,7 s** |
 | **E6** | `ln_defi.py` | 15 · 9 · **0 · 0** | **93,3 s** |
 
-⏳ **Restent les six shorts `ln_*_short.py`.** Décrits en entier au manifeste (§ 9.7) ;
-**aucun écrit**. Le socle `ln_ecrans_short.py` (383 l.) les attend, **jamais exercé**.
+✅ **ET LES SIX SHORTS AUSSI — voir le § 18.** Les douze épisodes de la série sont
+écrits, chacun avec dry run propre et planche `-ql` regardée à l'image.
 ⛔ Aucun WAV, aucun HD, le verrou de rendu jamais pris, rien dans `videos-r2.json`,
 aucune ligne de coach, rien de poussé.
 
@@ -2138,3 +2138,162 @@ qui écrit « Un pouce · Un commentaire · La cloche ». Elle impose aussi, dep
 ⛔ **Je n'ai rien changé** : les voix sont validées et hors de mon périmètre, le socle
 sert déjà quatre épisodes, et c'est une décision éditoriale. **C'est signalé, pas
 corrigé** — et ça concerne les douze épisodes, pas seulement E5 et E6.
+
+---
+
+# 18. LES SIX SHORTS — LES DOUZE ÉPISODES SONT ÉCRITS (29/11/2026, soirée)
+
+> ⭐ Chiffres mesurés sur l'état final : dry runs relancés après la dernière
+> correction, durées lues par `ffprobe` sur les `-ql`, comptes rendus par les
+> instruments eux-mêmes.
+
+## 18.1 L'état, short par short
+
+| | fichier | dry run | durée `-ql` | corrections |
+|---|---|---|---|---|
+| **S1** | `ln_definition_short.py` | 6 écrans · 3 `AUDIT-TARD` · **0 BORD · 0 SERRE** | 19,0 s | 3 |
+| **S2** | `ln_proprietes_short.py` | 6 · 7 · **0 · 0** | 20,3 s | 5 |
+| **S3** | `ln_deriver_short.py` | 6 · 4 · **0 · 0** | 19,4 s | 4 |
+| **S4** | `ln_equation_inequation_short.py` | 6 · 8 · **0 · 0** | 20,1 s | 1 |
+| **S5** | `ln_limite_short.py` | 6 · 2 · **0 · 0** | 18,8 s | 2 |
+| **S6** | `ln_defi_short.py` | 6 · 5 · **0 · 0** | 19,0 s | 1 |
+
+⚠️ **Ces durées sont celles d'un film MUET, et il ne faut pas les comparer aux 92-115 s
+prédites par la formule.** Sans WAV, `_duree_voix` est nul : `au_mot` ne fait rien et
+`attendre_voix` n'attend que sa marge, donc chaque écran dure la somme de ses
+animations. C'est la même raison qu'au § 17.5. **Les durées réelles se mesureront
+après les WAV**, et c'est à ce moment-là que la question des trois shorts qui
+dépassent la famille (§ 16.3) se posera pour de vrai.
+
+⭐ **La courbe d'apprentissage est nette : 3 · 5 · 4 · 1 · 2 · 1.** Les quatre cotes
+payées sur S1-S3 ont été appliquées **dès l'écriture** de S4, qui est sorti propre du
+premier jet — comme E4 l'avait fait pour les paysages.
+
+## 18.2 ⛔⛔ LE DÉFAUT QUI AURAIT FAIT ÉCHOUER LES SIX, TROUVÉ PAR LA LECTURE
+
+`ln_ecrans_short.py` est recopié du socle de la série sinus, dont les six voix disent
+**« Réponds en commentaire »**. Les six voix de CETTE série disent **« Dis-le en
+commentaire ! »**. `commentaire()` ancrait sur `au_mot("Réponds en commentaire")` :
+un `ValueError` au premier `-ql`, **six fois**.
+
+⭐ Trouvé en lisant les six clips `03-commentaire` d'affilée, avant d'écrire le
+premier short — pas par un rendu. ⭐⭐ **Et la seconde moitié de la correction compte
+autant que la première** : l'ancre est passée à « en commentaire » (le morceau commun
+aux deux formulations), **et le texte affiché est passé de « Réponds » à « Dis-le »**.
+Corriger l'ancre seule aurait donné six shorts où la voix dit un mot et l'écran en
+écrit un autre — et **aucun instrument ne le voit**.
+⚠️ Le socle short n'ayant jamais été exercé, le corriger n'a périmé aucune planche.
+
+## 18.3 ✅ LE 9:16, PROUVÉ PAR UNE MESURE ET PAS PAR UN COUP D'ŒIL
+
+`ShortSeconde` impose `frame_width = 4,5` et `frame_height = 8,0`. Le rapport
+pixels/unité se calcule donc, et l'écrasement devient **géométriquement impossible**
+au lieu d'être « invisible » :
+
+| rendu | px/unité en largeur | en hauteur | écart |
+|---|---|---|---|
+| `-ql -r 480,854` (le nôtre, **vérifié par `ffprobe` sur le MP4**) | 480/4,5 = **106,67** | 854/8,0 = **106,75** | **0,08 %** |
+| `-ql` sans le drapeau (854 de large sur 480 de haut) | 854/4,5 = 190 | 480/8,0 = 60 | **facteur 3,2** |
+| HD `-qh` (1080 × 1920) | 1080/4,5 = 240 | 1920/8,0 = 240 | **0** |
+
+⛔⛔ **ET `planches-logarithme.sh` CHERCHAIT LE MP4 AU MAUVAIS ENDROIT.** Manim range
+selon la **hauteur** en pixels : un paysage `-ql` sort dans `480p15`, un short rendu
+en 480 × 854 sort dans `854p15`. Le script cherchait `480p15` pour tout le monde.
+⭐ Le garde « aucun MP4 produit » aurait attrapé le cas — mais seulement parce qu'il
+existe : **si un vieux MP4 16:9 avait traîné à cet endroit, la planche aurait été
+refaite à partir de LUI et aurait eu l'air parfaitement normale.** C'est la panne du
+27/11 dans une autre robe, et la série sinus l'a payée aujourd'hui sur le même script
+recopié. Corrigé avant le premier short, avec la mesure ci-dessus en commentaire.
+
+## 18.4 ⭐⭐ LA RÈGLE NEUVE DE LA SÉRIE : QUAND LE MIROIR SERT, ET QUAND IL COÛTE
+
+**Trois des six shorts (S2, S4, S6) n'utilisent PAS `miroir()`**, et c'est une mesure.
+
+`miroir()` est orthonormé par construction — il le doit, puisque la série y fait des
+symétries d'axe y = x, et `miroir()` **lève** si le repère ne l'est pas. Mais
+l'orthonormé impose la **même fenêtre sur les deux axes**. Mesuré sur S2 : pour voir
+l'abscisse 3, il fallait monter jusqu'à l'ordonnée 3,6, alors que les trois hauteurs
+de l'écran valent 0,41, 0,69 et 1,10 — **l'action occupait 26 % de la hauteur du
+repère**, et la coïncidence des deux niveaux à 1,10, qui est tout le propos, s'y
+lisait à peine.
+
+⭐ **La règle : le miroir sert quand l'écran montre une SYMÉTRIE ou une DIAGONALE ;
+sinon, un repère ajusté à ce qu'on montre.** S1 (le rebond), S3 (le triangle qui
+bascule) et S5 (la course contre y = x) en ont besoin ; S2 (deux hauteurs bout à
+bout), S4 (une horizontale et une demi-droite) et S6 (une courbe et sa tangente) non.
+⛔ **Imposer une contrainte là où elle ne sert pas coûte les trois quarts de la
+figure**, et c'est « une figure exacte qui ne montre rien » (E3 § 13.1) sous une forme
+qu'aucun instrument ne nomme.
+⚠️ Le prix est payé en clair : S2 perd le garde-fou de cadre de `m_bout_a_bout`, qui
+est **réécrit en trois lignes dans l'épisode** et qui lève.
+
+## 18.5 LES SEIZE CORRECTIONS, PAR FAMILLE — et ce qui les a vues
+
+| famille | combien | qui l'a vu |
+|---|---|---|
+| un texte **sur** un autre objet (nom de courbe sur une graduation, sur un carré, sur sa propre courbe ; légende sur le bas d'un repère ; commentaires sur les cartes) | **8** | ⛔ l'image, toujours |
+| une figure qui n'occupe pas son cadre, ou qui en sort | **3** | ⛔ l'image |
+| un repère ou un cadre hors marge | **2** | ✅ `BORDS=1` |
+| un bloc hors cadre par le bas | **1** | ✅ le garde `BAS` **neuf**, écrit sur S3 |
+| un ordre de lecture inversé, une étiquette en double | **2** | ⛔ l'image |
+
+⭐⭐ **Toujours la même proportion que sur les paysages : 13 sur 16 sont invisibles aux
+instruments.** Sur les 31 défauts de la série depuis le début, **24 sont des
+recouvrements ou des figures muettes**, et rien ne les mesure.
+
+### ⛔ Et une correction a de nouveau créé un défaut
+Sur S1, déplacer « exp » de 0,45 vers la droite pour le décoller de la graduation « 3 »
+l'a posé **sur le coin du carré du rebond** — pire qu'avant. ⭐ La bonne place n'était
+ni l'une ni l'autre : **en 9:16, le circuit du rebond occupe toute la figure, donc un
+nom de courbe ne se pose pas « à côté de sa courbe », il se pose HORS du circuit.**
+C'est la troisième fois de la journée qu'un remède crée son propre défaut (E5 § 17.2,
+S1, S3) — et les trois fois, la bonne correction était de **changer de place**, pas de
+déplacer un peu.
+
+## 18.6 ⭐ TROIS COTES DE GABARIT DE SHORT, MESURÉES ICI
+
+1. ⛔⛔ **La cote « bande libre à partir de −1,45 » de la série sinus N'EST PAS
+   TRANSPORTABLE.** Sur S3, dont l'énoncé tient sur deux lignes, les cartes descendent
+   0,42 plus bas et les trois lignes de commentaire s'écrivaient **par-dessus la
+   carte C**. ⭐ Le remède n'est pas de recalculer la cote, c'est de **ne plus la
+   deviner** : on pose le bloc **sous les cartes qu'on a**, par `align_to(P(0,
+   cartes.get_bottom()[1] − 0,30), UP)`. C'est la règle `sous()` du socle paysage, qui
+   existe pour exactement cette raison.
+2. ⭐ **Un garde-fou neuf, et il a parlé tout de suite** : après ce changement, le
+   bloc descendait à **−3,86**, hors cadre. Trois lignes de `print` dans l'épisode le
+   disent — `BORDS=1` ne l'aurait pas vu, puisque le bloc ne sortait pas encore quand
+   il a été placé. ⚠️ Il reste **local aux épisodes** : à remonter dans le socle short
+   le jour où celui-ci repart.
+3. ⭐ **L'écran de question d'un short n'a ni titre ni échelle de ceintures : son haut
+   est VIDE.** Quand l'énoncé fait deux lignes, on remonte `y_tete` (2,55 à 2,60) au
+   lieu de rogner le texte. ⚠️ Les quatre shorts à énoncé d'une ligne gardent 2,18,
+   comme les quatre shorts de la série sinus déjà rendus en HD — la famille reste
+   homogène.
+
+## 18.7 Les instruments, repassés sur les DOUZE épisodes
+
+| | mesure |
+|---|---|
+| `controler-maths-logarithme.py` | **420 contrôles recalculés, 0 faute** |
+| `ancres-logarithme.py` | **239 ancres** vérifiées (205 avant les shorts, 165 avant E5), **0 fautive** ; les ancres à argument calculé sont listées, pas tues |
+| `glyphes-logarithme.py` | 1 479 chaînes lues, 164 écartées, **48 caractères non-ASCII examinés, 0 mort** |
+| `concordance-etiquettes-logarithme.py` | **24 paires** valeur/étiquette, **0 écart**, 0 non évaluable |
+| `planches-logarithme.sh` | 12 planches, **0 échec** |
+
+⭐ `glyphes-logarithme.py` a servi deux fois pendant les shorts : il a tranché que
+`⁺`, `⁻`, `·`, `²`, `√` et `≥` se rendent — six glyphes que les shorts écrivent et
+qu'un tofu aurait rendus en carré vide sans qu'aucun autre contrôle le dise.
+
+## 18.8 ⛔ CE QUI RESTE, DANS L'ORDRE
+
+1. ⏳ **Les deux décisions qui attendent Frédéric** : la marge de relecture (§ 17.4),
+   et les trois shorts qui dépassent la famille en durée (§ 16.3). Les deux coûtent
+   **zéro** aujourd'hui, et douze rendus après les HD.
+2. **Les voix à faire valider**, puis les WAV. ⛔ Rien avant.
+3. **Juste après les WAV, avant le premier HD** : recopier l'outil de temps de lecture
+   (§ 17.5) — c'est le seul moment où il mesure la bonne grandeur.
+4. **Les rendus HD un par un**, cinq contrôles entre chaque (§ 2 bis).
+5. ⭐ **Avant toute reprise du socle** : les trois pièges du § 17.3, plus le garde `BAS`
+   du § 18.6 à remonter dans `ln_ecrans_short.py`.
+6. ⚠️ **À relire aussi** : l'observation hors périmètre du § 17.10 (la phrase de fin de
+   `REGLES.md` que ni les voix ni `page_abonnement` ne disent).

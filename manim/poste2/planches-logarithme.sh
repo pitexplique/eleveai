@@ -68,9 +68,25 @@ for couple in "${LISTE[@]}"; do
   cle="${couple%%:*}"; reste="${couple#*:}"
   script="${reste%%:*}"; scene="${reste##*:}"
   src="manim/scripts/terminale/$script.py"
-  socle="$SOCLE"; res=()
-  case "$cle" in s*) socle="$SOCLE_SHORT"; res=(-r 480,854) ;; esac
-  mp4="manim/scripts/terminale/media/videos/$script/480p15/$cle-ql.mp4"
+  socle="$SOCLE"; res=(); DOSS="480p15"
+  # ⛔⛔ MANIM RANGE SELON LA HAUTEUR EN PIXELS, PAS SELON LA QUALITE. Un paysage -ql
+  # sort dans `480p15` ; un short rendu en 480x854 sort dans `854p15`. Ce script
+  # cherchait `480p15` POUR TOUT LE MONDE : le rendu aurait reussi, et le garde
+  # « aucun MP4 produit » se serait allume -- ou pire, si un vieux MP4 16:9 trainait
+  # a cet endroit, la planche aurait ete refaite a partir de LUI et aurait eu l'air
+  # parfaitement normale. C'est la panne du 27/11, dans une autre robe, et la serie
+  # sinus l'a payee aujourd'hui sur le meme script recopie.
+  #
+  # ⭐⭐ ET POURQUOI `-r 480,854` N'EST PAS NEGOCIABLE, MESURE : `ShortSeconde` impose
+  # frame_width = 4,5 et frame_height = 8,0. Avec `-r 480,854` on rend 480/4,5 =
+  # 106,67 px par unite en largeur contre 854/8,0 = 106,75 en hauteur -- egaux a
+  # 0,08 % pres, donc AUCUN ecrasement possible. Sans ce drapeau, le -ql par defaut
+  # fait 854 de LARGE sur 480 de HAUT : 854/4,5 = 190 contre 480/8,0 = 60, soit un
+  # facteur 3,2. Le cercle devient une ellipse, le haut et le bas sortent de l'image
+  # -- et le rendu reussit, la planche se fabrique, elle ment.
+  # (En HD : 1080/4,5 = 240 et 1920/8,0 = 240, exactement egaux.)
+  case "$cle" in s*) socle="$SOCLE_SHORT"; res=(-r 480,854); DOSS="854p15" ;; esac
+  mp4="manim/scripts/terminale/media/videos/$script/$DOSS/$cle-ql.mp4"
   echo "=== $cle  $script  $scene ==="
   if [ ! -f "$src" ]; then
     echo "PAS ENCORE ECRIT : $src -- passe"; continue

@@ -345,14 +345,28 @@ class ShortLn(AuditSynchro, MotsCales, Short6e):
     # ── les deux derniers écrans ────────────────────────────────────────────
     def commentaire(self, voix, lignes, y=1.5, fs=30):
         """⭐ La question dont la réponse N'EST PAS affichée : on répond en
-        commentaire. C'est la règle des shorts de la maison."""
+        commentaire. C'est la règle des shorts de la maison.
+
+        ⛔⛔ TROUVÉ PAR LA LECTURE, AVANT LE PREMIER RENDU — et il aurait fait échouer
+        LES SIX shorts d'un coup. Cette méthode est recopiée de la série sinus, dont
+        les six voix disent « Réponds en commentaire ». Les six voix de CETTE série
+        disent **« Dis-le en commentaire ! »** : `au_mot("Réponds en commentaire")`
+        aurait levé un `ValueError` au premier `-ql`, six fois.
+        ⭐ Deux corrections, et la seconde compte autant que la première :
+          1. l'ancre est « en commentaire », le morceau COMMUN aux deux formulations —
+             et le seul dont on soit sûr qu'il survive à une relecture de la voix ;
+          2. **l'écran écrit ce que la voix DIT** (règle de la maison : chaque mot dit
+             est écrit). La voix dit « Dis-le », l'écran écrivait « Réponds ». Corriger
+             l'ancre sans corriger le texte aurait rendu six shorts où la voix et
+             l'écran ne disent pas la même chose, et aucun instrument ne le voit.
+        ⚠️ Ce socle n'avait JAMAIS été exercé : le corriger ne périme aucune planche."""
         self.ouvrir(voix)
         self.play(Write(self.pose(self.t("À toi !", 42, JAUNE_TITRE, larg=None), 2.8)),
                   run_time=0.5)
         g = self.para(lignes, y, fs=fs)
         self.play(FadeIn(g, shift=UP * 0.12), run_time=0.5)
-        self.au_mot("Réponds en commentaire")
-        appel = self.para(["Réponds", "en commentaire !"], -1.1, fs=32,
+        self.au_mot("en commentaire")
+        appel = self.para(["Dis-le", "en commentaire !"], -1.1, fs=32,
                           couleur=VERT_OK)
         self.play(FadeIn(appel, scale=0.8), run_time=0.4)
         self.insister(appel, 1.06)
