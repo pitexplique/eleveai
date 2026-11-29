@@ -32,16 +32,22 @@ SOCLE = RACINE / "manim" / "poste2" / "trigo_ecrans.py"
 SOCLE_SHORT = RACINE / "manim" / "poste2" / "trigo_ecrans_short.py"
 MEDIA = RACINE / "manim" / "scripts" / "terminale" / "media" / "videos"
 
-# script : (scène, nom de sortie -ql, voix, socle surveillé)
+# ⛔⛔ UN SHORT NE SE RANGE PAS DANS `480p15`, ET LE PREMIER JET L'Y CHERCHAIT.
+# Manim nomme le dossier d'après la HAUTEUR en pixels : un paysage `-ql` sort dans
+# `480p15`, un short rendu en 480×854 (le `-r` que son 9:16 exige) sort dans
+# `854p15`. Résultat mesuré : l'outil annonçait « aucun rendu -ql » sur les quatre
+# shorts qui venaient d'être rendus et regardés. ⚠️ Un outil de fraîcheur qui crie à
+# tort est pire qu'aucun : on apprend à ne plus le lire.
+# script : (scène, nom de sortie -ql, voix, socle surveillé, dossier de rendu)
 EPISODES = {
-    "trigo_equation_cos": ("TrigoEquationCos", "e1", "terminale-trigo-equation-cos", SOCLE),
-    "trigo_inequation_cos": ("TrigoInequationCos", "e2", "terminale-trigo-inequation-cos", SOCLE),
-    "trigo_etude_fonction": ("TrigoEtudeFonction", "e3", "terminale-trigo-etude-fonction", SOCLE),
-    "trigo_primitives": ("TrigoPrimitives", "e4", "terminale-trigo-primitives", SOCLE),
-    "trigo_equation_cos_short": ("TrigoEquationCosShort", "s1", "terminale-trigo-equation-cos-short", SOCLE_SHORT),
-    "trigo_inequation_cos_short": ("TrigoInequationCosShort", "s2", "terminale-trigo-inequation-cos-short", SOCLE_SHORT),
-    "trigo_etude_fonction_short": ("TrigoEtudeFonctionShort", "s3", "terminale-trigo-etude-fonction-short", SOCLE_SHORT),
-    "trigo_primitives_short": ("TrigoPrimitivesShort", "s4", "terminale-trigo-primitives-short", SOCLE_SHORT),
+    "trigo_equation_cos": ("TrigoEquationCos", "e1", "terminale-trigo-equation-cos", SOCLE, "480p15"),
+    "trigo_inequation_cos": ("TrigoInequationCos", "e2", "terminale-trigo-inequation-cos", SOCLE, "480p15"),
+    "trigo_etude_fonction": ("TrigoEtudeFonction", "e3", "terminale-trigo-etude-fonction", SOCLE, "480p15"),
+    "trigo_primitives": ("TrigoPrimitives", "e4", "terminale-trigo-primitives", SOCLE, "480p15"),
+    "trigo_equation_cos_short": ("TrigoEquationCosShort", "s1", "terminale-trigo-equation-cos-short", SOCLE_SHORT, "854p15"),
+    "trigo_inequation_cos_short": ("TrigoInequationCosShort", "s2", "terminale-trigo-inequation-cos-short", SOCLE_SHORT, "854p15"),
+    "trigo_etude_fonction_short": ("TrigoEtudeFonctionShort", "s3", "terminale-trigo-etude-fonction-short", SOCLE_SHORT, "854p15"),
+    "trigo_primitives_short": ("TrigoPrimitivesShort", "s4", "terminale-trigo-primitives-short", SOCLE_SHORT, "854p15"),
 }
 
 
@@ -58,13 +64,13 @@ print(f"socle paysages : trigo_ecrans.py, modifié le {quand(SOCLE)}")
 print(f"socle shorts   : trigo_ecrans_short.py, modifié le {quand(SOCLE_SHORT)}\n")
 
 perimes, absents = [], []
-for script, (scene, cle, voix, socle) in EPISODES.items():
+for script, (scene, cle, voix, socle, doss) in EPISODES.items():
     src = RACINE / "manim" / "scripts" / "terminale" / f"{script}.py"
     if not src.exists():
         print(f"·  {script:28s} scène pas encore écrite")
         absents.append(script)
         continue
-    mp4 = MEDIA / script / "480p15" / f"{cle}-ql.mp4"
+    mp4 = MEDIA / script / doss / f"{cle}-ql.mp4"
     jsn = RACINE / "manim" / "voix" / f"{voix}.json"
     t_mp4 = date(mp4)
     if t_mp4 is None:

@@ -858,19 +858,32 @@ nombre, et les trois cartes sont des nombres : recouvrement nul, mesuré.
 
 > ⛔ **Lire ce paragraphe AVANT de toucher à quoi que ce soit.** Il dit ce qui est fait,
 > ce qui ne l'est pas, et pourquoi. Un chiffre qui n'y est pas n'a pas été mesuré.
+>
+> ⚠️ **Mis à jour le 29/11/2026 en fin de matinée** : les 8 scènes sont écrites, leurs
+> 8 planches `-ql` regardées. Ce qui précède ce § est inchangé — le manifeste du § 9 est
+> resté la source, et aucune question, aucune carte, aucun chapitre n'a bougé.
 
 ## 10.1 L'état, épisode par épisode
 
 | | manifeste | voix | JSON | scène Manim | dry run | planche REGARDÉE |
 |---|---|---|---|---|---|---|
-| **E1** `trigo_equation_cos` | ✅ | ✅ | ✅ | ✅ | ✅ 15 écrans, 2 questions, **0 bord, 0 serre** | ✅ **oui**, 13 vignettes + 3 plein écran |
-| **E2** `trigo_inequation_cos` | ✅ | ✅ | ✅ | ⛔ **pas écrite** | — | — |
-| **E3** `trigo_etude_fonction` | ✅ | ✅ | ✅ | ⛔ **pas écrite** | — | — |
-| **E4** `trigo_primitives` | ✅ | ✅ | ✅ | ⛔ **pas écrite** | — | — |
-| **S1 à S4** (shorts) | ✅ | ✅ | ✅ | ⛔ **pas écrites** | — | — |
+| **E1** `trigo_equation_cos` | ✅ | ✅ | ✅ | ✅ | ✅ 15 écrans, **0 bord, 0 serre, 0 ABSENT** | ✅ **oui**, + plein écran sur `07b` |
+| **E2** `trigo_inequation_cos` | ✅ | ✅ | ✅ | ✅ | ✅ 15 écrans, **0 bord, 0 serre, 0 ABSENT** | ✅ **oui**, + 5 plein écran + 2 zooms |
+| **E3** `trigo_etude_fonction` | ✅ | ✅ | ✅ | ✅ | ✅ 15 écrans, **0 bord, 0 serre, 0 ABSENT** | ✅ **oui**, + plein écran sur `04b` |
+| **E4** `trigo_primitives` | ✅ | ✅ | ✅ | ✅ | ✅ 15 écrans, **0 bord, 0 serre, 0 ABSENT** | ✅ **oui**, + 3 plein écran |
+| **S1** `…-short` | ✅ | ✅ | ✅ | ✅ | ✅ 6 écrans, **0 bord, 0 serre, 0 ABSENT, 0 AMBIGU** | ✅ **oui**, en 9:16 |
+| **S2** `…-short` | ✅ | ✅ | ✅ | ✅ | ✅ 6 écrans, **0 bord, 0 serre, 0 ABSENT, 0 AMBIGU** | ✅ **oui**, en 9:16 |
+| **S3** `…-short` | ✅ | ✅ | ✅ | ✅ | ✅ 6 écrans, **0 bord, 0 serre, 0 ABSENT, 0 AMBIGU** | ✅ **oui**, en 9:16 |
+| **S4** `…-short` | ✅ | ✅ | ✅ | ✅ | ✅ 6 écrans, **0 bord, 0 serre, 0 ABSENT, 0 AMBIGU** | ✅ **oui**, en 9:16 |
 
 ⛔ **Rien n'est allé plus loin que ça, et c'était la consigne** : pas de WAV, pas de HD,
 rien sur R2, rien au registre, rien dans `notion_ressources`.
+
+⭐⭐ **ET LE CHIFFRE QUI COMPTE N'EST PAS CELUI-LÀ.** « 0 bord, 0 serre, 0 ABSENT » sur
+les huit épisodes dit seulement que les instruments se taisent. **Les planches, elles,
+ont sorti 21 défauts que pas un instrument n'a vus** — et sept d'entre eux étaient dans
+le SOCLE, donc dans les huit épisodes à la fois (§ 10.4bis). ⛔ Le jour où quelqu'un lit
+ce tableau et saute la planche, il relira ce paragraphe.
 
 ## 10.2 Les contrôles, et ce qu'ils disent aujourd'hui
 
@@ -953,6 +966,36 @@ neuf défauts viennent de lui, et aucun des neuf n'a été vu par le dry run.
    marge, et préfère un chevauchement VISIBLE (que la planche montre) à un débordement
    (qu'elle ne montre pas, parce qu'un SVG coupe sans un mot).
 
+## 10.4bis ⭐⭐ LES SEPT CORRECTIONS DE SOCLE DU 29/11 — toutes vues à l'image
+
+> ⛔ Aucune n'a été signalée par un instrument. Toutes viennent d'une planche `-ql`
+> regardée **en plein écran**, et trois d'entre elles n'ont été vues qu'**au zoom**.
+> ⚠️ Chacune périme les planches des huit épisodes : c'est exactement ce que
+> `fraicheur-sinus-cosinus.py` existe pour dire, et il l'a dit six fois dans la matinée.
+
+| # | ce que j'ai VU | la correction |
+|---|---|---|
+| 10 | la frontière pointillée traversait « 1/2 » en son milieu, et **barrait le signe moins de « −π/3 »** — ça se lit comme un moins rayé, sur une vidéo qui enseigne les signes | `c_valeurs` pose la valeur **à côté** de sa graduation, plus dessus |
+| 11 | poussée toujours vers l'extérieur, « √2/2 » tombait sur « I » ; toujours vers l'origine, « −√2/2 » et « √2/2 » finissaient **côte à côte**, chacun loin de sa graduation | les **quatre** placements sont essayés, la mesure tranche cas par cas |
+| 12 | vers l'extérieur, « −√2/2 » partait **par-dessus l'arc** à 1,82 r du centre | le texte entier doit rester à moins de r du centre |
+| 13 | « π = −π » écrit **en travers de l'axe horizontal** et par-dessus le point solution (E1 `07b`, sur une planche pourtant « regardée et validée ») | `c_angles` peut décaler **perpendiculairement** au rayon ; les deux axes sont des frontières, lues sur `C` |
+| 14 | 0 SERRE annoncé, et l'étiquette écrite sur la valeur de l'écran précédent : `04`/`04b` et `07`/`07b` **partagent leur cercle**, et `dire()` vidait le registre entre les deux | le registre vit **sur le cercle**, pas sur l'écran — c'est la vraie portée |
+| 15 | « −5π/6 » avait son « 6 » **sous l'arc** épais, et aucun placement ne s'en sortait | liseré noir **et `z_index`** sur toute étiquette du cercle ⭐ le liseré seul n'avait rien changé : il ne traite pas l'ordre de dessin |
+| 16 | « −π/2 » restait à cheval sur l'axe vertical malgré le décalage perpendiculaire | le décalage se mesure **dans la direction où l'on pousse** : largeur pour un perpendiculaire horizontal, hauteur pour un vertical |
+
+⭐⭐ **Les trois leçons qui valent au-delà de cette série :**
+
+1. **Quand deux règles opposées échouent chacune sur un cas, c'est qu'il n'y a pas de
+   règle — il y a une recherche.** « Toujours dehors » et « toujours dedans » étaient
+   faux tous les deux ; essayer les quatre placements et MESURER ne l'est pas.
+2. **Quand un remède ne change RIEN à l'image, ce n'est pas qu'il est trop faible —
+   c'est qu'il ne traite pas la cause.** Le liseré noir n'a pas bougé d'un pixel le
+   « 6 » caché sous l'arc : le problème n'était pas le contraste, c'était le z-order.
+3. **La portée d'un registre est celle de l'objet qu'il décrit, pas celle de l'écran.**
+   Le § 10.4 avait déplacé le registre de l'appel vers l'écran et appelé ça « exactement
+   la portée du problème ». C'était vrai des écrans qui construisent leur cercle, et
+   faux de la paire question / réponse, qui le partage.
+
 ## 10.5 ⚠️ LES 22 `AUDIT-TARD` DE E1 — ce qu'ils valent, et ce qu'ils ne valent pas
 
 ⭐⭐ **D'abord une bonne nouvelle, et c'est un gain sur la série continuité : l'audit est
@@ -1020,30 +1063,82 @@ ffmpeg -y -ss 37.9 -i <...>/e1-ql.mp4 -frames:v 1 -vf scale=1100:-1 manim/poste2
 **Si une voix change** : on corrige `manim/poste2/VOIX-sinus-cosinus.md`, **jamais** les
 JSON, puis `python -X utf8 manim/poste2/voix-sinus-depuis-md.py --tout`.
 
-## 10.7 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE
+### ⭐ Les deux instruments de planche de CETTE série (29/11)
 
-1. **Écrire E2** (`trigo_inequation_cos.py`) sur le modèle de E1. Son objet central est
-   `c_arc_solution` : la droite devient une frontière, l'arc s'épaissit du bon côté, et
-   l'intervalle se lit sous l'arc. ⭐ Le `09b` de E2 est le plus important de la série :
-   **la même inéquation qu'au `02`, et deux intervalles au lieu d'un**, parce que seul
-   l'intervalle d'étude a changé.
-2. **Puis E3**, qui a besoin de `tab_variations` (déjà dans le socle, exercé par le
-   pilote) et du cercle pour LIRE LE SIGNE d'une dérivée.
-3. **Puis E4**, dont `02-idee` est la roue (`c_roue`, `c_fleche_quart`) et dont `09b` a
-   besoin de `aire_sous` en deux couleurs.
-4. **Puis les 4 shorts**, en 9:16. ⚠️ Ils n'héritent PAS de `EcransTrigo` (qui est en
-   16:9 et pose une colonne de droite) : il faut une classe de short, recopiée de
-   `manim/scripts/terminale/convexite_tangente_micro_short.py`, qui reprend la boîte à
-   cercle. ⛔ C'est le seul morceau du socle qui n'est pas encore écrit, et c'est à
-   décider avant d'écrire S1 : soit on recopie la boîte dans un `trigo_ecrans_short.py`,
-   soit on sort `cercle_trigo` & co. dans un module que les deux importent. **La
-   convention de la maison dit RECOPIER** — mais elle le dit d'un CHAPITRE à l'autre, et
-   ici c'est la même série, le même cercle, le même code couleur. À trancher, en le
-   disant.
-5. Pour chacun : dry run (0 bord, 0 serre), rendu `-ql`, **planche regardée**, et au moins
-   un écran en plein écran.
-6. ⛔ **Et on s'arrête là.** Pas de WAV, pas de HD, rien sur R2, rien au registre, rien
-   dans `notion_ressources` : Frédéric ouvre la suite.
+⛔ Recopiés de la série continuité, qui est **en production** et qu'on ne touche donc
+pas — même raison que `trigo_ecrans.py` recopié de `analyse_ecrans.py`.
+
+```
+bash manim/poste2/planches-sinus-cosinus.sh            # les 4 paysages
+bash manim/poste2/planches-sinus-cosinus.sh shorts     # les 4 shorts (en 9:16)
+bash manim/poste2/planches-sinus-cosinus.sh tout       # les 8
+bash manim/poste2/planches-sinus-cosinus.sh e2         # un seul
+python -X utf8 manim/poste2/fraicheur-sinus-cosinus.py # DIT quelles planches sont périmées
+```
+
+⭐ **Le premier REFAIT, le second DIT.** Celui qui refait porte les deux gardes de la
+panne du 27/11 (`PYTHONIOENCODING=utf-8`, MP4 effacé avant, refus d'un MP4 plus vieux
+que son script) plus le `-r 480,854` des shorts ; celui qui dit compare chaque MP4 à
+TROIS dates — son script, **le socle**, et sa voix. ⛔ Ne pas en écrire un troisième.
+⚠️ Les planches sortent dans `planches-sinus-cosinus/`, qui n'est pas versionné.
+
+## 10.7 ✅ LES HUIT ÉPISODES SONT ÉCRITS — et le prochain geste n'est plus le mien
+
+Les points 1 à 5 de ce paragraphe sont **faits** (29/11, fin de matinée) : E2, E3, E4
+puis les quatre shorts, chacun écrit, dry run propre, rendu `-ql`, planche regardée,
+corrigé d'après ce qu'elle montrait. Ce qui reste de ce paragraphe est son point 6.
+
+⭐ **La décision que ce paragraphe laissait ouverte est prise, et elle est écrite en
+tête de `manim/poste2/trigo_ecrans_short.py` : on EMPRUNTE la boîte à cercle au socle
+paysage, on ne la recopie pas.** La convention « recopier, rien importer » vaut d'un
+CHAPITRE à l'autre, pour que deux séries ne se cassent pas l'une l'autre. Ici c'est la
+même série, le même cercle, le même code couleur, et les quatre shorts sortent avec
+leurs quatre paysages : recopier, ce serait recopier aussi les sept corrections du
+§ 10.4bis, et laisser la copie diverger dès la huitième. C'est le raisonnement de
+`espace_commun_short.py`, qui emprunte à `espace_ecrans.py` et le dit : *deux copies
+d'une seule vérité divergent dès qu'on en touche une.*
+⛔ **Mais on n'HÉRITE PAS** de `EcransTrigo` : il est bâti pour le 16:9 (colonne de
+droite à x = 2,2, marge à 6,68), un short est en 9:16 (marge à 2,115). Et on n'emprunte
+jamais une méthode qui appelle `super()` à zéro argument — `dire` et `_marques` sont
+donc réécrites, et seulement elles.
+
+### ⚠️ Les trois pièges de FORMAT qu'un short coûte, et qu'aucun instrument ne dit
+
+1. ⛔⛔ **`-ql` seul ne suffit pas.** Il impose une toile de pixels 854×480, donc du
+   16:9 : le cadre 9:16 y est écrasé horizontalement — le cercle devient une ellipse
+   large, et le haut comme le bas de chaque écran sortent de l'image. **Le rendu
+   réussit, la planche se fabrique, et elle montre une géométrie qui n'est pas celle du
+   HD.** Il faut `-r 480,854` (`planches-sinus-cosinus.sh` le pose tout seul pour `s1`
+   à `s4`).
+2. ⛔ **Manim range alors dans `854p15`, pas `480p15`.** Le garde « aucun MP4 produit »
+   du script l'a attrapé ; sans lui, la planche aurait été refaite à partir du VIEUX
+   mp4 16:9 et aurait eu l'air parfaitement normale. ⭐ C'est la panne du 27/11 dans
+   une autre robe, et c'est le garde qui a payé sa place.
+3. ⚠️ **En 9:16 un texte occupe trois fois plus de largeur.** Le cadre fait 4,5 contre
+   14,22, alors que la HAUTEUR du texte ne change pas : un texte à 24 px y fait **1,35
+   de large**, pas 0,9. Deux légendes posées de part et d'autre du centre du cercle se
+   recouvraient. ⭐ **Un short ne met pas de légende DANS sa figure : il la met
+   dessous.**
+
+### ⭐ La cote du gabarit de short, mesurée une fois pour les quatre
+
+Sous les trois cartes, la bande libre est **y ∈ [−2,90 ; −1,60]** (tête à 2,18, énoncé
+de deux lignes, trois cartes, bas vers −1,50 ; haut de Ti-Margo vers −3,05). Au-dessus
+on écrit sur une carte, en dessous sur Ti-Margo. ⛔ Un bloc posé à −1,35 s'est écrit sur
+la carte gagnante de S1 : c'est de là que vient le chiffre.
+
+### ⛔ 6. ET ON S'ARRÊTE LÀ.
+
+Pas de WAV, pas de HD, rien sur R2, rien au registre, rien dans `notion_ressources` :
+**Frédéric ouvre la suite**, et le § 11 dit dans quel ordre. Le premier geste de cette
+suite n'est pas un rendu, c'est `manim/poste2/controler-hd-sinus-cosinus.py` (§ 11.4),
+qui n'existe toujours pas.
+
+⏳ **Et deux choses attendent un arbitrage, pas un correctif :**
+- le titre de **S3** — « Le moins, tu peux le voir au lieu de l'apprendre » dit le mot
+  « moins », et la carte C en porte un aussi ; le recouvrement reste sous le seuil, mais
+  « Pourquoi cette dérivée est négative » dirait la même chose sans le mot (§ 9.5) ;
+- les **22 `AUDIT-TARD`** du § 10.5, à re-mesurer **le jour des WAV** et pas avant.
 
 ## 10.8 ⛔ Ce qu'un repreneur ne doit SURTOUT pas faire
 
