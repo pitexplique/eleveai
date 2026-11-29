@@ -1038,7 +1038,11 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         for i, nom in enumerate(noms):
             t = self.t(nom, fs, BLEU_CALCUL if i % 2 else VERT_OK)
             t.move_to(self.c_pt(C, i * PI / 2, k))
-            self.sans_audit(t)
+            # ⭐ Même liseré + `z_index` que les valeurs et les angles : les flèches
+            # de `c_fleche_quart` passent à k = 1,06 et viennent mordre le bord
+            # intérieur des étiquettes. Vu à la planche de E4 `02`, sur « sin » —
+            # la pointe de la flèche ambre s'appuyait dessus.
+            self.sans_audit(self._lisible(t))
             g.add(t)
         g.noms = noms
         return g
