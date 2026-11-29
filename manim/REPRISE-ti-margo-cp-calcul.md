@@ -41,7 +41,7 @@ manifeste : 40 entrées `margo-cal-cp-<ep>[-short]` datées à la suite des date
   Miniatures gabarit A des 20 shorts ; vignettes webp ; R2 `cp/maths/ti-margo/<num>-cp-<ep>/` : 120 fichiers, `rclone check` 0 différence
   (copie aussi dans `manim/sorties/cp/maths/ti-margo/`) ; manifeste : 40 entrées `margo-cal-cp-<ep>[-short]` datées 15/09 → 04/10/2027
   (après les suites CE1 au 14/09) ; videos-r2 + bilans-videos + `scripts/miniatures-shorts-grille.json` (nos clés seulement) ;
-  coach : 39 lignes notion_ressources (20 micros) — la paysage de cp_calcul_complements_10 n'est PAS branchée : la micro a déjà
-  `cp-famille-coccinelle` (le coach n'en montre qu'une ; à trancher par Frédéric). RIEN de poussé (Frédéric décide).
+  coach : 40 lignes notion_ressources (20 micros) ; 29/11, décision de Frédéric (« on met Ti Margo ») : sur cp_calcul_complements_10,
+  la ligne de `cp-famille-coccinelle` pointe maintenant vers la paysage Ti Margo (la coccinelle reste sur R2 et YouTube). RIEN de poussé (Frédéric décide).
 - [x] Branchement PRÊT et testé à blanc (scripts `side-session-notes/local_06fe9108-…/branchement-cal/`, manifeste daté 11/09 → 30/09/2027) :
   miniatures gabarit A, vignettes, R2, `brancher.py --ecrire`, coach, commit par chemin.
