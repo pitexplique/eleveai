@@ -97,8 +97,8 @@ FILMS['table-5']=function(outils){
     for(let k=0;k<7;k++){ const x=k<4?72+k*112:128+(k-4)*112, y=k<4?330:540, t=tSeptQ+k*.07; if(T<t) continue;
       etoileMerE_t5(c,x,y,50,COUL[k],{z:zoom(T,t,.4),lueur:rep&&T>=tN4[k]?.8:0,a:k*.3});
       if(rep&&T>=tN4[k]) rondNombreE(c,String(5*(k+1)),x,y+86,30,{z:zoom(T,tN4[k],.5),coul:k===6?CRAIE.ok:CRAIE.jaune}); }
-    bandeauE(c,250,80,440,110,rep?1:entreE(T,tSeptQ-.2,tSeptQ+.1));
-    formuleM(c,T,250,80,['7','×','5','=',rep&&T>=tN4[6]?'35':'?'],[tSeptQ,tFoisQ,tCinqQ,tCinqQ+.3,rep&&T>=tN4[6]?tN4[6]:tCinqQ+.3],86,
+    bandeauE(c,250,80,450,110,rep?1:entreE(T,tSeptQ-.2,tSeptQ+.1));
+    formuleM(c,T,250,80,['7','×','5','=',rep&&T>=tN4[6]?'35':'?'],[tSeptQ,tFoisQ,tCinqQ,tCinqQ+.3,rep&&T>=tN4[6]?tN4[6]:tCinqQ+.3],78,
       [CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,rep&&T>=tN4[6]?CRAIE.ok:CRAIE.jaune]); }
 
   /* question 2 : les cartes 23, 40, 18 ; réponse : 40 finit par 0, 8 étoiles = 8 × 5 */
