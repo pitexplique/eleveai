@@ -147,3 +147,1212 @@ construite.
 
 ⛔ Mais c'est une décision de Frédéric, pas une suite qui s'enchaîne d'elle-même : 6 shorts
 de plus sont 6 rendus, 6 envois sur R2 et 6 lignes de coach.
+
+---
+
+# 6. LE MIROIR — la décision de visuel, prise AVANT le premier épisode (29/11/2026)
+
+C'est l'exigence de Frédéric : « ils doivent comprendre que ln(exp(x)) = x. » Elle ne se
+satisfait pas d'une égalité écrite au tableau. Elle demande que **l'élève parcoure** le
+chemin qui va de x à x en passant par exp et par ln. L'objet qui porte toute la série est
+donc décidé ici, une fois, et les douze épisodes le réemploient sans le redessiner
+autrement.
+
+## 6.1 À quoi il ressemble
+
+Un repère **orthonormé** — c'est la condition pour qu'une symétrie par y = x *ressemble*
+à une symétrie — dans la moitié gauche de l'écran (le reste est la colonne de texte,
+convention `col()` du socle). Fenêtre **x ∈ [−1,6 ; 4,2]**, **y ∈ [−1,6 ; 4,2]** : exp
+sort du cadre par le haut un peu après x = 1,4 (e^1,4 ≈ 4,06), ln entre par le bas un peu
+avant x = 0,2 (ln 0,2 ≈ −1,61), et la bissectrice traverse d'un coin à l'autre.
+
+| | ce qu'on voit | couleur |
+|---|---|---|
+| la courbe de **exp** | celle que l'élève connaît déjà, tracée la première | **ambre** `ORANGE_RETENUE` |
+| la **bissectrice** y = x | un trait **pointillé**, gris — c'est un miroir, pas une courbe | gris `GREY_B` |
+| la courbe de **ln** | elle n'est jamais tracée : elle **naît** du retournement de celle de exp | **bleu** `BLEU_CALCUL` |
+| le **trajet** du rebond | les cinq segments de l'aller-retour, qui restent à l'écran | **vert** `VERT_OK` |
+| l'erreur, le piège | rouge | `ROUGE_ERREUR` |
+
+⭐ **Le code couleur est une convention de la série et il tient les douze épisodes** :
+**ambre = exp = ce qu'on sait**, **bleu = ln = ce qu'on construit**, **gris pointillé =
+le miroir**, **vert = le chemin qu'on a parcouru**. Un élève qui a vu E1 lit E6 sans
+réapprendre à regarder.
+
+## 6.2 LE REBOND — et c'est là qu'est la réponse à Frédéric
+
+⛔ **`ln(eˣ) = x` ne s'écrit jamais avant d'avoir été parcourue à l'écran.** Le geste est
+toujours le même, **cinq segments**, et il se referme :
+
+Au départ, **x₀ = 1** sur l'axe horizontal.
+
+| | le segment | où l'on arrive | ce que l'élève voit |
+|---|---|---|---|
+| 1 | on **monte** à la courbe de exp | (1 ; e) | exp a transformé 1 en e |
+| 2 | on **va à l'horizontale** jusqu'à la bissectrice | (e ; e) | ⭐ **le rebond ÉCHANGE les deux coordonnées** : ce qui était une hauteur devient une abscisse |
+| 3 | on **descend** à la courbe de ln | (e ; 1) | ln reçoit e, et rend 1 |
+| 4 | on **va à l'horizontale** jusqu'à la bissectrice | (1 ; 1) | le rebond échange de nouveau |
+| 5 | on **descend** à l'axe horizontal | **1** | ⭐⭐ **on est revenu exactement au point de départ** |
+
+⭐⭐ **Et c'est ça, l'égalité.** La boucle se referme là où elle a commencé : le nombre
+qui sort est le nombre qui est entré. `ln(e¹) = 1`, puis, parce que le chemin est le même
+pour n'importe quel x₀, **`ln(eˣ) = x`**. L'aller-retour EST l'identité ; l'égalité n'est
+que sa transcription, et elle s'écrit **après**.
+
+⭐ Le même circuit, **parcouru dans l'autre sens**, donne `e^(ln x) = x` : on part de 3
+sur l'axe horizontal, on monte à **ln**, on rebondit, on monte à **exp**, on rebondit, on
+redescend sur 3. C'est le circuit du **short** de E1 — le paysage parcourt ln∘exp, le
+short parcourt exp∘ln.
+
+## 6.3 Le retournement — comment la courbe de ln naît
+
+⛔ La courbe de ln n'est pas tracée à côté de celle de exp. Elle est **obtenue** : une
+copie de la courbe de exp est retournée par la symétrie d'axe y = x (en Manim, la copie
+subit l'application (x ; y) ⟼ (y ; x)), et **elle devient** la courbe de ln, en une seule
+animation. Deux points remarquables passent au miroir sous les yeux de l'élève :
+
+- exp passe par **(0 ; 1)**, donc ln passe par **(1 ; 0)** ;
+- la tangente de exp en 0 est **y = x + 1** ; son miroir est **y = x − 1**, et c'est la
+  tangente de ln en 1. ⭐ L'approximation `ln(1 + h) ≈ h`, que personne ne retient, tombe
+  du miroir sans qu'on ait rien à retenir.
+
+## 6.4 Le fil des six paysages — le même miroir, un geste de plus à chaque fois
+
+| | ce que le miroir fait de neuf | ce que l'élève y lit |
+|---|---|---|
+| **E1** `ln_definition` | le **rebond complet**, parcouru et refermé ; la courbe de ln **naît** du retournement | ln est la question de exp posée à l'envers |
+| **E2** `ln_proprietes` | **deux segments mis bout à bout** sur l'axe vertical : ln 2 + ln 3 atteint exactement ln 6 | multiplier en haut, c'est **additionner en bas** |
+| **E3** `ln_deriver` | un **triangle de pente** posé sur exp passe au miroir : ses deux côtés **s'échangent**, donc le rapport Δy/Δx devient son **inverse** | **(ln x)′ = 1/x** n'est pas une formule, c'est une pente retournée |
+| **E4** `ln_equation_inequation` | une **horizontale** coupe la courbe de ln en **un** point, toujours un ; puis elle devient une **frontière**, et la solution est une **demi-droite** | ln garde l'ordre, et fait **descendre l'inconnue de l'exposant** |
+| **E5** `ln_limite` | l'**asymptote horizontale** de exp devient, au miroir, l'**asymptote verticale** de ln | ln part bien à l'infini, mais il y arrive **bon dernier** |
+| **E6** `ln_defi` | tout ensemble, sur un exercice type bac — et le miroir sert une dernière fois à **relire** le résultat | la méthode en cinq temps, sur une question qui a une réponse entière |
+
+⭐⭐ **La trouvaille de E3 vaut d'être écrite ici**, parce qu'elle est la raison d'être de
+la série : une symétrie par y = x échange les deux coordonnées, donc elle échange Δx et
+Δy, donc elle **renverse toute pente**. La pente de exp en 1 vaut e ≈ 2,72 ; son miroir
+est le point (e ; 1) de ln, et la pente y vaut **1/e ≈ 0,37**. Le `1/x` de la dérivée du
+logarithme n'est pas une formule de plus : c'est **l'inverse de la pente de exp au point
+miroir**, et ça se voit en retournant un triangle.
+
+## 6.5 Ce que le miroir ne fera PAS
+
+- ⛔ **Pas de logarithme décimal.** `log₁₀` n'est pas la compétence visée, et une seconde
+  base ouvrirait une conversion que personne n'a demandée.
+- ⛔ **Pas de repère écrasé.** L'orthonormé n'est pas négociable : dès que l'échelle des
+  deux axes diffère, la symétrie ne ressemble plus à une symétrie et tout l'édifice tombe.
+  On préfère donc **sortir du cadre** plutôt que comprimer — exp quitte l'écran par le
+  haut, et c'est très bien : c'est ce qu'elle fait.
+- ⛔ **Aucune valeur de ln lue à la calculatrice avant d'avoir été construite.** `ln 1 = 0`
+  vient de (1 ; 0), `ln e = 1` vient du rebond, `ln(e⁵) = 5` vient du même rebond refait
+  cinq crans plus loin.
+- ⛔ **Pas de dérivée posée en formule avant que la pente ait été retournée à l'écran**
+  (E3 `02-idee`).
+- ⚠️ **Pas de ln de nombre négatif, même pour « montrer que ça ne marche pas » hors du
+  piège prévu** (E1 `06-piege`). Un symbole écrit à l'écran est un symbole appris.
+
+---
+
+# 7. Les décisions de ce tour, et pourquoi
+
+## 7.1 Les identifiants, les chemins, le socle
+
+| | choix | raison |
+|---|---|---|
+| id paysage | `terminale-ln-definition`, `terminale-ln-proprietes`, `terminale-ln-deriver`, `terminale-ln-equation-inequation`, `terminale-ln-limite`, `terminale-ln-defi` | la règle de la maison : `terminale-` + le `microId`, tirets au lieu des tirets bas |
+| id short | le même, suffixé `-short` | convention des shorts de terminale déjà au registre |
+| fichier R2 | `terminale/maths/analyse/<slug>/eleveai-maths-<id>.mp4` | `analyse` est le dossier des fonctions en terminale, ouvert par la série continuité |
+| `renvoie_vers` | le short renvoie vers son paysage ; le paysage ne renvoie vers rien | ce sont les shorts qui appellent un cours, pas l'inverse |
+| ceinture | paysage **verte**, short **blanche** | comme les 12 épisodes de terminale spé et leurs shorts déjà au manifeste |
+| socle paysage | **`manim/scripts/terminale/ln_ecrans.py`**, **recopié** de `manim/poste2/trigo_ecrans.py` | ⛔ `trigo_ecrans.py` sert la série sinus-cosinus, **qui part en voix en ce moment** ; `analyse_ecrans.py` sert continuité/TVI, **en production**. La convention terminale est de **recopier**, jamais d'importer ni de modifier le socle d'une série déjà servie — un rendu lit son socle à l'import, et le modifier change ce qu'une autre série est en train de rendre, **sans un mot** |
+| socle short | **`manim/scripts/terminale/ln_ecrans_short.py`**, recopié de `manim/poste2/trigo_ecrans_short.py` | même raison |
+
+⭐ Ce qui est **neuf** dans `ln_ecrans.py`, et c'est l'exigence de Frédéric :
+`miroir()` (le repère orthonormé, exp, la bissectrice), `m_retourner()` (la courbe de ln
+qui naît du retournement), `m_rebond()` (les cinq segments, et la boucle qui se referme),
+`m_triangle_pente()` / `m_retourner_pente()` (E3), `m_bout_a_bout()` (E2),
+`m_asymptote()` (E5). ⛔ Ce qui est repris tel quel est repris **parce que ce sont des
+défauts déjà payés** : les colonnes et leurs bords, la question-pause et son battement
+borné, `au_fin` (une ligne qui finit par un nombre se pose à l'instant de CE nombre), le
+refus des deux glyphes qui ne se rendent pas.
+
+## 7.2 ⭐ La place de la bonne réponse, tirée — et l'instrument qui a d'abord menti
+
+`python -X utf8 manim/poste2/tirage-lettres-logarithme.py` (graine **2911**, la même que
+la série sinus — même chantier ; retenu au **402e** essai) :
+
+| épisode | `04` | `07` | short |
+|---|---|---|---|
+| E1 · `ln_definition` | **C** | **B** | **C** |
+| E2 · `ln_proprietes` | **A** | **C** | **B** |
+| E3 · `ln_deriver` | **C** | **A** | **B** |
+| E4 · `ln_equation_inequation` | **A** | **B** | **A** |
+| E5 · `ln_limite` | **B** | **A** | **C** |
+| E6 · `ln_defi` | **B** | **C** | **A** |
+
+**A 6 · B 6 · C 6** sur 18 questions, et **2-2-2 dans chacune des trois colonnes** : un
+élève qui répond toujours A à la première question gagne exactement 2 sur 6, pas plus.
+Jamais deux fois la même lettre de suite dans l'ordre de production, et jamais la même
+lettre aux deux questions d'un même paysage.
+
+⛔⛔ **Et l'instrument a commencé par mentir.** Sa première version tirait les 18 lettres
+une par une, uniformément, et annonçait au bout de 200 000 essais : « AUCUN tirage ne
+tient les quatre contraintes », code de sortie 1. C'était **faux** : les contraintes sont
+tenables, c'est la méthode qui ne les rencontrait qu'une fois sur ~500 000. Tirer chaque
+colonne comme un **mélange de `AABBCC`** les tient par construction, et la réponse est
+venue au 402e essai. ⭐ La leçon : *un instrument qui dit « impossible » dit en réalité
+« je n'ai pas trouvé », et les deux phrases ne valent pas la même chose.* Le code non nul
+était sincère et le message était trompeur.
+
+⭐ Il est **étalonné** : `python -X utf8 manim/poste2/tirage-lettres-logarithme.py --etalon`
+injecte trois tableaux fautifs, un par contrainte (une colonne à trois A, deux mêmes
+lettres de suite, un épisode aux deux questions identiques) — **3 fautes injectées, 3
+alarmes**. Un instrument dont on n'a pas vu sonner l'alarme ne mesure rien.
+
+## 7.3 Les centres d'intérêt, tous ouverts à la tranche 15-18
+
+Lus dans `lib/videos/centres-interet.ts` (liste **fermée**) : `reseaux-sociaux` (E1),
+`musique` (E2), `jeux-video` (E3), `argent-budget` (E4), `sport` (E5),
+`nature-ecologie` (E6) — les six portent `"15-18"` dans leurs `tranches`, vérifié.
+⚠️ `node scripts/verifier-centres-age.mjs <manifeste>` se relance au moment de la fiche,
+pas avant.
+
+## 7.4 ⭐ Chaque épisode répond à son jumeau de l'exponentielle
+
+Les six titres de l'exponentielle sont des **questions concrètes**, relues dans
+`git show origin/main:lib/videos/videos-r2.json`. Les six titres du logarithme répondent
+dans le même registre, et deux d'entre eux **répondent littéralement** à leur jumeau :
+
+| exponentielle (en ligne) | logarithme (ce manifeste) |
+|---|---|
+| « Une vidéo qui devient virale ? » | « **Au bout de combien de jours ?** » — la même vidéo d'Inès, la question retournée |
+| « Multiplier par e², puis par e³ ? » | « Deux octaves, ou quatre fois la fréquence ? » |
+| « À quelle vitesse le cœur redescend ? » | « Pourquoi on progresse de moins en moins vite ? » |
+| « Quand ce titre va-t-il rattraper l'autre ? » | « Combien d'années pour doubler ? » |
+| « **Qui gagne** la course vers l'infini ? » | « **Qui perd** la course vers l'infini ? » |
+| « Quand y a-t-il le plus de médicament dans le sang ? » | « Combien de plants par mètre carré ? » |
+
+⭐⭐ Le cinquième est le plus net : la série de l'exponentielle **pose** la question, celle
+du logarithme **y répond**, et le miroir est dans le titre. ⭐ E1 garde même le personnage
+de son jumeau — **Inès**, community manager — pour que l'élève voie que c'est la même
+situation prise par l'autre bout.
+
+## 7.5 TROIS cartes de choix, pas quatre
+
+Mesuré sur la série continuité, repris par la série sinus : `q_tete` boucle sur
+`zip("ABC", choix)`, et **`zip` tronque en silence**. Une quatrième carte écrite dans une
+voix ne serait **jamais** affichée, et rien ne le dirait. `q_montrer_choix` va de même
+chercher `"A : "`, `"B : "`, `"C : "` dans le texte de la voix : un `D : ` ne serait
+jamais cherché. **Les 18 questions de cette série ont donc 3 propositions**, et la règle
+de fond — elles s'excluent mutuellement — est vérifiée une par une au § 9.
+
+## 7.6 La devinabilité par la LONGUEUR
+
+Le piège : si la bonne réponse est systématiquement la plus longue, l'élève gagne sans
+rien savoir. Les 18 questions portent au § 9 une colonne « long. », et **la bonne réponse
+n'est la plus longue dans aucune**. Quatre cartes ont été réécrites pour ça, et dans les
+quatre cas le leurre allongé est devenu un **meilleur** leurre, parce qu'il porte
+désormais sa fausse justification — celle qu'un élève écrit vraiment :
+
+- **E4 `07`** : la bonne (« 0 < x ≤ 1 ») était la plus longue. Le leurre A est devenu
+  « tous les x ≤ 1 » — c'est l'oubli du domaine, c'est-à-dire **la** faute de l'épisode.
+- **E5 `07`** : la bonne (« −∞ ») tenait en deux caractères et restait la plus longue
+  face à « 0 » et « 1 ». Le leurre B est devenu « 0, puisque ln 1 = 0 », qui est le
+  raisonnement exact d'un élève qui confond ln 0 et ln 1.
+- **E6 `04`** et **E6 `07`** : réécrites pour que les trois cartes nomment la même chose
+  (un ensemble pour l'une, une valeur **et** son point pour l'autre) — sans quoi la carte
+  de forme différente se repère sans réfléchir.
+- **S4 `02`** : le leurre C est devenu « ln 10 − ln 2 », qui est **la** faute du chapitre
+  (diviser les logarithmes au lieu de prendre le logarithme du quotient) et qui dépasse
+  d'un caractère la bonne réponse.
+
+⛔ Et ce que la mesure ne voit pas : elle compte des caractères, pas de la plausibilité.
+Un leurre court et absurde reste un mauvais leurre même quand la longueur est bonne.
+
+---
+
+# 8. Le gabarit — 15 clips pour un paysage, 6 pour un short
+
+**Paysage** : `00-garde` · `01-situation` · `02-idee` · `03-theoreme` · `04-question` ·
+`04b-reponse` · `05-appliquer` · `06-piege` · `07-question` · `07b-reponse` ·
+`08-rediger` · `09-defi` · `09b-correction` · `10-finale` · `11-abonne`.
+
+**Short** (9:16, 1080×1920) : `00-accroche` · `01-image` · `02-question` · `02b-reponse` ·
+`03-commentaire` · `04-abonne`.
+
+⭐ **Trois lignes de question à l'écran au MAXIMUM** — à quatre, le bas des cartes descend
+sur Ti Margo et lui coupe la tête.
+⭐ **La question dit à l'écran exactement ce que la voix dit, mot pour mot.**
+⭐ **`02-idee` traite un AUTRE cas que `04-question` et que `07-question`** — contrôlé
+épisode par épisode au § 9. ⛔ Aucun instrument ne le voit.
+⭐ **Les chapitres de réponse nomment le GESTE, jamais le verdict** : les chapitres partent
+verbatim dans la description, et « Réponse : 5 » se lirait sans ouvrir la vidéo.
+⭐ Un `04-question` finit par « Mets pause, et choisis ! », un `09-defi` par « Mets pause,
+et cherche ! » : c'est sur ces mots que l'écran bascule.
+⭐ **Le paysage ne rejoue jamais l'exemple de son short** — table de contrôle au § 9.7.
+⭐ Les entiers s'écrivent en chiffres, les **fractions en mots** dans la voix (« un
+demi », « un sur x ») : l'écran écrit `1/2`, la voix dit « un demi ».
+
+---
+
+# 9. LE MANIFESTE DES 12 ÉPISODES
+
+> Les chapitres sont donnés **sans horodatage** : les instants viennent du journal du
+> rendu HD, et il n'y a pas de rendu HD à ce tour. L'ordre et les libellés sont figés.
+> ⛔ Ce manifeste est la **source unique** : les voix, les scènes et les instruments le
+> lisent, ils ne le recopient pas.
+> ⭐ Toutes les valeurs chiffrées de ce manifeste sont **recalculées**, pas relues, par
+> `manim/poste2/controler-maths-logarithme.py` (§ 10).
+
+---
+
+## 9.1 E1 · `terminale-ln-definition`
+
+**Micro** : `ln_definition` — Comprendre la fonction logarithme népérien.
+**Centre** : `reseaux-sociaux`. **Contexte** : Inès — **le personnage du jumeau
+exponentiel** — est community manager. Sa vidéo a f(x) = eˣ millions de vues au bout de
+x jours. L'exponentielle répondait « combien de vues au bout de x jours ? ». Ici la
+question est retournée : « **au bout de combien de jours** atteint-elle 3 millions ? »
+**Script** : `manim/scripts/terminale/ln_definition.py`, scène `LnDefinition`.
+
+**Titre** : *Au bout de combien de jours ? — La fonction logarithme népérien · Tle spé*
+
+**Accroche** :
+
+> La vidéo d'Inès gagne des vues de plus en plus vite. L'exponentielle sait répondre à
+> « combien de vues au bout de 2 jours ? ». Mais Inès veut l'autre réponse : au bout de
+> combien de jours atteindra-t-elle 3 millions de vues ? C'est la même courbe, lue par
+> l'autre bout — et c'est exactement ce qu'est le logarithme népérien.
+>
+> Dans cette vidéo :
+> • la courbe du logarithme, qui n'est pas tracée mais **retournée** : c'est celle de
+>   l'exponentielle vue dans un miroir
+> • l'aller-retour parcouru segment par segment, et la boucle qui **se referme** là où
+>   elle a commencé
+> • pourquoi ln n'accepte que les nombres strictement positifs
+> • et la différence entre « réciproque » et « inverse », qui coûte des points chaque
+>   année
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — la courbe de exp (ambre), et la lecture habituelle : une flèche part
+  de 2 sur l'axe horizontal, monte, et donne e² ≈ 7,39 millions. Puis **la flèche se
+  retourne** : on part d'une hauteur, et on cherche l'abscisse. ⭐ L'élève voit la
+  question changer de sens avant qu'un seul symbole nouveau soit écrit.
+- `02-idee` — **LE RETOURNEMENT**. Le repère orthonormé, la courbe de exp, puis la
+  bissectrice y = x en pointillés. Une copie de la courbe de exp **basculé** par la
+  symétrie et devient la courbe de ln (bleu). Les deux points miroirs : (0 ; 1) devient
+  **(1 ; 0)**. ⭐ Et la définition, posée alors seulement : **ln a est le nombre dont
+  l'exponentielle vaut a**.
+- `03-theoreme` — **LE REBOND**, parcouru sur x₀ = 1, cinq segments, et la boucle se
+  referme sur 1. ⭐⭐ `ln(e¹) = 1`, puis `ln(eˣ) = x` pour tout réel x, et `e^(ln x) = x`
+  pour tout x > 0 — **après** le parcours, jamais avant. Puis : ln est définie sur
+  ]0 ; +∞[, à valeurs dans ℝ, ln 1 = 0, ln e = 1, strictement croissante.
+- `05-appliquer` — la réponse d'Inès : eˣ = 3 ⟺ x = ln 3 ≈ **1,10 jour**, soit un jour et
+  un peu plus de deux heures. Lu sur la courbe de ln à l'abscisse 3.
+- `06-piege` — deux pièges. (1) **ln(−2) n'existe pas**, et la raison est au miroir :
+  l'exponentielle est toujours strictement positive, donc son image par la symétrie vit
+  **à droite** de l'axe vertical, jamais à gauche. (2) ⛔ **« réciproque » n'est pas
+  « inverse »** : ln 2 ≈ 0,69, et 1/2 = 0,5 — ce ne sont pas les mêmes nombres.
+- `08-rediger` — la copie : « ln est la fonction réciproque de exp. Pour tout réel x,
+  ln(eˣ) = x. Pour tout x > 0, e^(ln x) = x. ln est définie sur ]0 ; +∞[, à valeurs dans
+  ℝ, ln 1 = 0, ln e = 1, et ln est strictement croissante. »
+- `09-defi` / `09b` — « Résous eˣ = 7, puis ln x = 2. » Réponses : **x = ln 7 ≈ 1,95** et
+  **x = e² ≈ 7,39**. ⭐ Les deux questions sont miroir l'une de l'autre, et leurs deux
+  réponses aussi.
+
+**Question 1 (`04`)** : « ln(e⁵) vaut : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | e⁵ | 2 | |
+| B | 5e | 2 | |
+| **C** | 5 | **1** | ✅ **bonne réponse** |
+
+*Exclusion* : trois nombres deux à deux différents — e⁵ ≈ 148,4 ; 5e ≈ 13,59 ; 5.
+A et B sont les deux façons de **garder le e qu'on vient d'annuler** : c'est la faute
+réelle, et c'est pour ça que ce sont les deux leurres. La bonne réponse est la plus
+courte des trois.
+
+**Question 2 (`07`)** : « Combien l'équation ln x = −3 a-t-elle de solutions ? »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | aucune, car ln est positif | 26 | |
+| **B** | une seule | **9** | ✅ **bonne réponse** |
+| C | deux | 5 | |
+
+*Exclusion* : trois nombres de solutions incompatibles. ln prend **toutes** les valeurs
+réelles, parce que exp prend toutes les valeurs de ]0 ; +∞[ : la solution existe et vaut
+e⁻³ ≈ 0,0498. A est le miroir **mal appliqué** — « exp est positive » devient à tort
+« ln est positif ». C est le réflexe du cercle trigonométrique de l'autre série : ln est
+strictement croissante, elle ne repasse jamais par la même valeur.
+⭐ **L'écran de `07` montre la courbe de exp, pas celle de ln** : exp y est visiblement
+positive, ce qui rend le leurre A **tentant** — et ne réfute aucune carte. Dessiner la
+courbe de ln aurait montré qu'elle plonge sous l'axe, ce qui donnait la réponse.
+
+**Chapitres** : Au bout de combien de jours ? · La vidéo d'Inès, lue à l'envers · Le
+miroir, et la courbe qui naît · L'aller-retour qui se referme · Question 1 · Réponse :
+retrouver le nombre qui est entré · La réponse d'Inès · Le piège · Question 2 · Réponse :
+regarder quelles valeurs ln peut prendre · Sur la copie · À toi de jouer · Correction ·
+Ce que tu as appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | « Au bout de combien de jours ? » ne contient ni « 5 », ni « e⁵ », ni « 5e » |
+| titre vs A/B/C de `07` | aucun mot commun avec « aucune », « une seule », « deux » ; le titre parle de jours, pas d'un nombre de solutions |
+| accroche vs `04` | l'accroche dit « la boucle se referme là où elle a commencé » : elle pose le **geste**, pas le résultat de ln(e⁵) |
+| accroche vs `07` | l'accroche écrit « ln n'accepte que les nombres strictement positifs » — ce qui parle du **domaine** (ce qui entre), là où `07` parle de l'**image** (ce qui sort). ⚠️ C'est précisément la confusion du leurre A : l'accroche le rend tentant sans le valider |
+| idée ≠ question | `02` = le retournement et les points miroirs · `03` = le rebond sur x₀ = 1 · `04` = ln(e⁵), le rebond cinq crans plus loin · `07` = combien de solutions à ln x = −3. Quatre cas, quatre verdicts |
+
+---
+
+## 9.2 E2 · `terminale-ln-proprietes`
+
+**Micro** : `ln_proprietes` — Utiliser les propriétés algébriques du logarithme.
+**Centre** : `musique`. **Contexte** : Noé accorde sa guitare. Doubler la fréquence d'une
+note, c'est monter d'**une octave**. Les fréquences se **multiplient**, les octaves
+s'**ajoutent** — et c'est, mot pour mot, la propriété du logarithme.
+**Script** : `manim/scripts/terminale/ln_proprietes.py`, scène `LnProprietes`.
+
+**Titre** : *Deux octaves, ou quatre fois la fréquence ? — Propriétés du logarithme · Tle spé*
+
+**Accroche** :
+
+> Sur une guitare, monter d'une octave double la fréquence. Deux octaves, c'est quatre
+> fois. Trois octaves, huit fois. Les fréquences se multiplient, et les octaves
+> s'additionnent. Le logarithme fait exactement ça : il transforme un produit en somme.
+> Et ça ne se retient pas, ça se voit — deux longueurs mises bout à bout.
+>
+> Dans cette vidéo :
+> • ln 2 et ln 3 posés l'un sur l'autre, qui atteignent **exactement** ln 6
+> • les cinq propriétés, et pourquoi elles n'en sont qu'**une**
+> • les octaves, comptées avec un logarithme
+> • et les deux fautes qui coûtent le plus : ln(a + b), et (ln a)(ln b)
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — la guitare de Noé, les fréquences 110, 220, 440, 880 Hz sur une règle
+  où chaque pas **double**. En dessous, le compteur d'octaves : 0, 1, 2, 3 — qui, lui,
+  avance d'un pas **égal**. ⭐ Deux règles côte à côte : l'une multiplie, l'autre ajoute.
+- `02-idee` — **BOUT À BOUT**. Sur la courbe de ln : à l'abscisse 2, la hauteur
+  ln 2 ≈ 0,693 ; à l'abscisse 3, la hauteur ln 3 ≈ 1,099. On **détache** le segment de
+  ln 2, on le pose **au sommet** de celui de ln 3 : le total atteint 1,792 — et c'est
+  exactement la hauteur de la courbe à l'abscisse **6**. ⭐⭐ ln 2 + ln 3 = ln 6, vu
+  avant d'être écrit. Et le miroir dit pourquoi : en haut 2 × 3 = 6, en bas les exposants
+  s'ajoutent.
+- `03-theoreme` — les cinq propriétés, et le fait qu'elles n'en sont qu'une :
+  ln(ab) = ln a + ln b ; ln(a/b) = ln a − ln b ; ln(1/a) = −ln a ; ln(aⁿ) = n ln a ;
+  ln(√a) = (1/2) ln a. ⭐ Les quatre dernières se **déduisent** de la première sous les
+  yeux de l'élève.
+- `05-appliquer` — les octaves : n = ln(f/110) / ln 2. Pour f = 880 : ln 8 / ln 2 =
+  2,079 / 0,693 = **3** octaves exactement.
+- `06-piege` — deux pièges, chiffrés. (1) ⛔ **ln(a + b) n'est pas ln a + ln b** :
+  ln 5 ≈ 1,609, alors que ln 2 + ln 3 ≈ 1,792. (2) ⛔ **ln(ab) n'est pas (ln a)(ln b)** :
+  ln 6 ≈ 1,792, alors que (ln 2)(ln 3) ≈ 0,762. Le logarithme **descend** d'un cran dans
+  les opérations : le produit devient somme, il ne reste pas produit.
+- `08-rediger` — la copie : à chaque ligne on **nomme** la propriété utilisée.
+- `09-defi` / `09b` — « Écris ln 12 en n'utilisant que ln 2 et ln 3. » Réponse :
+  12 = 4 × 3 = 2² × 3, donc **ln 12 = 2 ln 2 + ln 3** ≈ 2,485. ⭐ Deux propriétés
+  enchaînées : le produit, puis la puissance.
+
+**Question 1 (`04`)** : « ln 8 s'écrit aussi : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| **A** | 3 ln 2 | 7 | ✅ **bonne réponse** |
+| B | (ln 2)³ | 8 | |
+| C | 2 ln 3 | 7 | |
+
+*Exclusion* : trois nombres deux à deux différents — 3 ln 2 ≈ 2,079 (= ln 8) ;
+(ln 2)³ ≈ 0,333 ; 2 ln 3 ≈ 2,197. B met la puissance **sur le logarithme** au lieu de
+**dans** le logarithme ; C échange le 8 = 2³ en 3². La bonne réponse n'est pas la plus
+longue.
+
+**Question 2 (`07`)** : « ln(1/5) vaut : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | 1/ln 5 | 8 | |
+| B | ln 5 | 5 | |
+| **C** | −ln 5 | **6** | ✅ **bonne réponse** |
+
+*Exclusion* : trois nombres deux à deux différents — 1/ln 5 ≈ 0,621 ; ln 5 ≈ 1,609 ;
+−ln 5 ≈ −1,609. A est la confusion **réciproque / inverse** de E1, qui revient ici sous
+une autre forme : prendre l'inverse **du logarithme** au lieu du logarithme **de
+l'inverse**. B oublie simplement le signe.
+
+**Chapitres** : Deux octaves, ou quatre fois la fréquence ? · La guitare de Noé · Deux
+longueurs bout à bout · Cinq propriétés, et une seule idée · Question 1 · Réponse : faire
+entrer la puissance dans le logarithme · Compter les octaves · Le piège · Question 2 ·
+Réponse : distinguer l'inverse du logarithme et le logarithme de l'inverse · Sur la copie
+· À toi de jouer · Correction · Ce que tu as appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | le titre contient « quatre fois », pas « 3 », ni « 8 », ni « ln 2 » |
+| titre vs A/B/C de `07` | aucun mot commun avec « 1/ln 5 », « ln 5 », « −ln 5 » ; aucune mention de l'inverse |
+| accroche vs `04` | l'accroche écrit « trois octaves, huit fois » — ⚠️ elle **rend A plausible** sans le démontrer : encore faut-il savoir qui du 3 et du 2 va devant. C'est le choix de l'épisode, pas un défaut |
+| accroche vs `07` | l'accroche annonce « les deux fautes qui coûtent le plus : ln(a + b) et (ln a)(ln b) » — ni l'une ni l'autre n'est la faute de `07`, qui porte sur l'**inverse** |
+| idée ≠ question | `02` = ln 2 + ln 3 = ln 6 (une somme) · `04` = ln 8 = 3 ln 2 (une puissance) · `07` = ln(1/5) (un inverse). Trois propriétés différentes |
+
+---
+
+## 9.3 E3 · `terminale-ln-deriver`
+
+**Micro** : `ln_deriver` — Dériver une expression contenant un logarithme.
+**Centre** : `jeux-video`. **Contexte** : Maëlys joue en ligne. Son score affiché est
+modélisé par s(x) = 200 ln x, où x est le nombre de parties jouées. Au début, chaque
+partie fait bondir le score ; au bout de cent parties, il bouge à peine. **Pourquoi ?**
+**Script** : `manim/scripts/terminale/ln_deriver.py`, scène `LnDeriver`.
+
+**Titre** : *Pourquoi on progresse de moins en moins vite ? — Dériver ln(u) · Tle spé*
+
+**Accroche** :
+
+> Au début d'un jeu, chaque partie fait grimper le score. Au bout de cent parties, il
+> faut en gagner vingt pour voir bouger quelque chose. Ce ralentissement n'est pas une
+> impression : c'est la dérivée du logarithme, et elle vaut 1/x. Plus tu es loin, moins
+> tu avances — et la formule le dit exactement.
+>
+> Dans cette vidéo :
+> • un petit triangle de pente posé sur l'exponentielle, **retourné** dans le miroir :
+>   ses deux côtés s'échangent, donc la pente devient son inverse
+> • d'où vient le 1/x, sans qu'on ait rien à retenir
+> • la dérivée de ln(u) : u′/u, et pourquoi le u′ s'oublie
+> • et le domaine, qu'on vérifie avant de dériver
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — la courbe de s(x) = 200 ln x, et deux marches : de la 4ᵉ à la 5ᵉ
+  partie, le score bondit ; de la 99ᵉ à la 100ᵉ, il bouge à peine. ⭐ La même marche
+  horizontale, deux hauteurs très différentes.
+- `02-idee` — **LA PENTE RETOURNÉE**. Sur la courbe de exp, au point (1 ; e), un petit
+  triangle rectangle de pente : son côté horizontal est Δx, son côté vertical Δy, et
+  le rapport vaut **e ≈ 2,72**. Le triangle **bascule** par la symétrie d'axe y = x : il
+  arrive au point (e ; 1) de la courbe de ln, et **ses deux côtés ont échangé leurs
+  rôles**. Le rapport est maintenant **1/e ≈ 0,37**. ⭐⭐ Une symétrie par y = x
+  **renverse toute pente**, et c'est de là que vient le 1/x — pas d'une formule.
+- `03-theoreme` — alors seulement : **(ln x)′ = 1/x** sur ]0 ; +∞[, et
+  **(ln u)′ = u′/u**. Et la conséquence : 1/x > 0 pour x > 0, donc **ln est strictement
+  croissante** — ce que E1 affirmait est ici démontré.
+- `05-appliquer` — le score de Maëlys : s′(x) = 200/x. À la 5ᵉ partie, s′(5) = **40**
+  points gagnés ; à la 100ᵉ, s′(100) = **2**. ⭐ La vitesse de progression est
+  l'**inverse** du chemin déjà fait : c'est la réponse au titre.
+- `06-piege` — deux pièges. (1) ⛔ **u′/u, pas 1/u** : oublier le u′ est la faute la plus
+  coûteuse du chapitre. (2) ⛔ **le domaine avant la dérivée** : (ln(x − 2))′ = 1/(x − 2),
+  mais seulement sur ]2 ; +∞[ — écrire la dérivée sur ℝ privé de 2 est faux, parce que
+  ln(x − 2) n'existe pas pour x < 2.
+- `08-rediger` — la copie : on nomme u, on calcule u′, on vérifie u > 0, puis on écrit
+  u′/u.
+- `09-defi` / `09b` — « f(x) = x ln x. Calcule f ′(x), puis son signe sur ]0 ; +∞[. »
+  Réponse : f ′(x) = ln x + 1 (produit, et x × 1/x = 1). f ′(x) > 0 ⟺ ln x > −1 ⟺
+  **x > 1/e ≈ 0,368**. Donc f décroît sur ]0 ; 1/e[, croît sur ]1/e ; +∞[, et son minimum
+  vaut **f(1/e) = −1/e ≈ −0,368**.
+
+**Question 1 (`04`)** : « La dérivée de f(x) = ln(x² + 1) est : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | 1/(x² + 1) | 10 | |
+| B | 2x ln(x² + 1) | 14 | |
+| **C** | 2x/(x² + 1) | **11** | ✅ **bonne réponse** |
+
+*Exclusion* : trois expressions deux à deux différentes — en x = 1 elles valent 0,5 ;
+1,386 ; **1**. A est exactement la faute du piège : le u′ oublié. B dérive « par devant »
+en gardant le logarithme. La bonne réponse n'est pas la plus longue.
+
+**Question 2 (`07`)** : « f(x) = ln x − x. Sur ]0 ; +∞[, f ′(x) = »
+
+| | proposition | long. | |
+|---|---|---|---|
+| **A** | 1/x − 1 | **7** | ✅ **bonne réponse** |
+| B | 1/(x − 1) | 9 | |
+| C | 1 − 1/x | 7 | |
+
+*Exclusion* : trois expressions deux à deux différentes — en x = 2 elles valent **−0,5** ;
+1 ; 0,5. B dérive le logarithme **de** x − 1 au lieu de dériver ln x **moins** x : c'est
+une lecture de l'énoncé, pas un calcul. C est le signe inversé. La bonne réponse n'est pas
+la plus longue.
+
+**Chapitres** : Pourquoi on progresse de moins en moins vite ? · Le score de Maëlys · Un
+triangle de pente, retourné · D'où vient le 1 sur x · Question 1 · Réponse : repérer le u
+et ne pas perdre son u prime · Les points gagnés à la cinquième partie · Le piège ·
+Question 2 · Réponse : dériver terme à terme, en gardant les signes · Sur la copie · À
+toi de jouer · Correction · Ce que tu as appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | le titre ne contient ni « 2x », ni « x² + 1 », ni aucun quotient |
+| titre vs A/B/C de `07` | aucun mot commun avec « 1/x − 1 », « 1/(x − 1) », « 1 − 1/x » |
+| accroche vs `04` | ⚠️ l'accroche **nomme** u′/u. Elle donne donc la **méthode** de `04`, pas sa réponse : il reste à voir que u = x² + 1 et u′ = 2x. C'est l'arbitrage assumé de l'épisode — une accroche qui cacherait la règle du chapitre serait une accroche qui ment |
+| accroche vs `07` | l'accroche parle de u′/u et du domaine ; `07` est une dérivation **terme à terme** sans composition. Aucune carte n'est touchée |
+| idée ≠ question | `02` = la pente de exp retournée en 1/e (aucune formule) · `04` = ln(u) composé · `07` = ln x − x, une somme. Trois situations différentes |
+
+---
+
+## 9.4 E4 · `terminale-ln-equation-inequation`
+
+**Micro** : `ln_equation_inequation` — Résoudre une équation ou inéquation avec logarithme.
+⛔ Écrit `≤` (U+2264) et `≥` (U+2265) partout. Les glyphes `⩽` et `⩾` sortent en carré
+vide et le socle les refuse.
+**Centre** : `argent-budget`. **Contexte** : Mathis place 500 € sur un livret à 4 % par
+an. Au bout de n années il a 500 × 1,04ⁿ. **Au bout de combien d'années a-t-il doublé ?**
+L'inconnue est **en exposant** — et c'est le logarithme qui la fait descendre.
+**Script** : `manim/scripts/terminale/ln_equation_inequation.py`, scène `LnEquationInequation`.
+
+**Titre** : *Combien d'années pour doubler ? — Équations et inéquations avec ln · Tle spé*
+
+**Accroche** :
+
+> Mathis place 500 € à 4 % par an. Au bout de combien d'années aura-t-il doublé ?
+> L'inconnue est en exposant, et aucun calcul habituel ne va la chercher là-haut. Le
+> logarithme, si : il la fait descendre. Et comme il est strictement croissant, il ne
+> change pas le sens d'une inégalité — sauf une fois, et c'est le piège de l'épisode.
+>
+> Dans cette vidéo :
+> • une horizontale qui coupe la courbe de ln en **un** point, toujours un
+> • la frontière, et la demi-droite des solutions
+> • le domaine, qu'on écrit **avant** de résoudre — et la solution qu'on jette
+> • et le moment où diviser **renverse** l'inégalité
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — le livret de Mathis, les montants 500, 520, 540,80, … et la courbe qui
+  monte. La barre des 1 000 € tracée en travers : **quand la croise-t-on ?**
+- `02-idee` — **UNE SEULE INTERSECTION, PUIS UNE FRONTIÈRE**. Sur le miroir : une
+  **verticale** coupe la courbe de exp en un point (c'est la définition d'une fonction) ;
+  au miroir, cette verticale devient une **horizontale**, et elle coupe la courbe de ln en
+  **un** point. ⭐ Donc ln x = a a toujours **exactement une** solution, x = e^a. Puis
+  l'horizontale s'épaissit et devient une **frontière** : ln x ≥ 1 est la **demi-droite**
+  [e ; +∞[ — pas un arc comme dans la série du cercle, une demi-droite, parce que ln est
+  strictement croissante et ne revient jamais.
+- `03-theoreme` — ln a = ln b ⟺ a = b (a, b > 0) ; ln a < ln b ⟺ a < b ; ln x = a ⟺
+  x = e^a ; eˣ = a ⟺ x = ln a (a > 0). ⛔ Et la ligne qui précède toutes les autres : **on
+  écrit le domaine d'abord**.
+- `05-appliquer` — le livret : 1,04ⁿ ≥ 2 ⟺ n ln 1,04 ≥ ln 2 ⟺ n ≥ ln 2 / ln 1,04 ≈
+  **17,67**. ⭐ On n'écrit pas 17,67 ans : une année est entière et l'inégalité est « au
+  moins », donc on arrondit **vers le haut**, à **18 ans**. Et on vérifie :
+  1,04¹⁷ ≈ 1,948 < 2, tandis que 1,04¹⁸ ≈ 2,026 ≥ 2.
+- `06-piege` — deux pièges. (1) ⛔ **le domaine jette une solution** : ln x + ln(x − 3) =
+  ln 10 n'a de sens que pour x > 3. En regroupant, ln(x(x − 3)) = ln 10, donc
+  x² − 3x − 10 = 0, donc x = 5 ou x = −2 — et **−2 est à jeter**, non pas parce qu'il rate
+  l'équation du second degré, mais parce que ln(−2) n'existe pas. Vérification : pour
+  x = 5, ln 5 + ln 2 = ln 10. (2) ⛔ **diviser par un logarithme négatif renverse
+  l'inégalité** : 0,8ⁿ ≤ 0,5 ⟺ n ln 0,8 ≤ ln 0,5, et ln 0,8 ≈ −0,223 **< 0**, donc
+  n ≥ ln 0,5 / ln 0,8 ≈ 3,11, donc n ≥ **4**. Vérification : 0,8³ = 0,512 > 0,5 et
+  0,8⁴ ≈ 0,410 ≤ 0,5.
+- `08-rediger` — la copie : domaine, transformation, résolution, **retour au domaine**.
+- `09-defi` / `09b` — « Résous e^(2x) − 5eˣ + 4 = 0. » Réponse : on pose X = eˣ, qui est
+  **strictement positif** ; X² − 5X + 4 = 0 donne X = 1 ou X = 4, les deux positifs, donc
+  **x = ln 1 = 0 ou x = ln 4 ≈ 1,386**. ⭐ Le changement d'inconnue est la technique, et
+  la positivité de X est ce qui autorise de revenir par ln.
+
+**Question 1 (`04`)** : « ln x = 3 a pour solution : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| **A** | x = e³ | **6** | ✅ **bonne réponse** |
+| B | x = 3e | 6 | |
+| C | x = ln 3 | 9 | |
+
+*Exclusion* : trois nombres deux à deux différents — e³ ≈ 20,09 ; 3e ≈ 8,155 ;
+ln 3 ≈ 1,099. B garde le 3 à côté du e au lieu de le mettre en exposant ; C applique ln
+au lieu de exp, c'est-à-dire **va dans le mauvais sens du miroir**. La bonne réponse n'est
+pas la plus longue.
+
+**Question 2 (`07`)** : « L'inéquation ln x ≤ 0 a pour solutions : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | tous les x ≤ 1 | 14 | |
+| **B** | 0 < x ≤ 1 | **9** | ✅ **bonne réponse** |
+| C | aucun x | 8 | |
+
+*Exclusion* : trois ensembles deux à deux différents, et un seul est l'ensemble des
+solutions. A **oublie le domaine** — c'est la faute de l'épisode, et c'est pour ça que ce
+leurre est le plus long : il porte sa justification tacite. C est le « ln est toujours
+positif » déjà rencontré en E1. La bonne réponse n'est pas la plus longue.
+
+**Chapitres** : Combien d'années pour doubler ? · Le livret de Mathis · Une horizontale,
+un seul point · Faire descendre l'inconnue · Question 1 · Réponse : repasser par
+l'exponentielle · Les dix-huit années, vérifiées · Le piège · Question 2 · Réponse :
+écrire le domaine avant de conclure · Sur la copie · À toi de jouer · Correction · Ce que
+tu as appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | le titre ne contient ni « e³ », ni « 3e », ni « ln 3 » |
+| titre vs A/B/C de `07` | aucun mot commun avec « tous les x ≤ 1 », « 0 < x ≤ 1 », « aucun x » |
+| accroche vs `04` | l'accroche dit « le logarithme fait descendre l'inconnue » : c'est le geste de l'épisode, pas la valeur e³ |
+| accroche vs `07` | ⚠️ l'accroche écrit « le domaine, qu'on écrit **avant** de résoudre ». Elle **affaiblit** le leurre A sans le réfuter : la carte A reste exactement l'oubli que l'accroche annonce, et un élève qui a écouté ne la choisit pas — c'est le but |
+| idée ≠ question | `02` = ln x = a et ln x ≥ 1 (une demi-droite) · `04` = ln x = 3 (une équation) · `07` = ln x ≤ 0 (une inéquation, avec le domaine). Trois cas, trois verdicts |
+
+---
+
+## 9.5 E5 · `terminale-ln-limite`
+
+**Micro** : `ln_limite` — Étudier une limite avec logarithme.
+**Centre** : `sport`. **Contexte** : sur la piste du stade de Saint-Pierre, deux coureurs
+partent ensemble. Le premier avance de x mètres, le second de ln x mètres. Le second
+avance toujours — il n'arrête jamais — mais il est distancé **sans fin**.
+**Script** : `manim/scripts/terminale/ln_limite.py`, scène `LnLimite`.
+
+**Titre** : *Qui perd la course vers l'infini ? — Limites et croissances comparées avec ln · Tle spé*
+
+**Accroche** :
+
+> L'exponentielle gagnait toutes les courses. Le logarithme les perd toutes — et pourtant
+> il ne s'arrête jamais. Il part bien vers l'infini, mais il y arrive bon dernier, et
+> c'est ce double fait qui rend ses limites déroutantes. Le miroir explique tout : une
+> asymptote horizontale, vue de l'autre côté de la bissectrice, devient une asymptote
+> verticale.
+>
+> Dans cette vidéo :
+> • l'asymptote de exp qui **bascule** et devient celle de ln
+> • pourquoi « ln x tend vers l'infini » et « ln x sur x » ne disent pas la même chose
+> • la forme indéterminée 0 × (−∞), et ce qu'elle vaut vraiment
+> • et les deux croissances comparées, qui sont les miroirs de celles de l'exponentielle
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — les deux coureurs. À 100 mètres pour le premier, le second en est à
+  ln 100 ≈ **4,6**. À un million, le second en est à **13,8**. ⭐ L'écart se creuse, et
+  pourtant le second n'a jamais reculé ni ralenti jusqu'à l'arrêt.
+- `02-idee` — **L'ASYMPTOTE QUI BASCULE**. Sur le miroir : quand x → −∞, la courbe de exp
+  colle à l'axe **horizontal** (eˣ → 0). La symétrie d'axe y = x emporte l'axe horizontal
+  sur l'axe **vertical** : donc la courbe de ln colle à l'axe vertical, et
+  **ln x → −∞ quand x → 0⁺**. ⭐⭐ Ce n'est pas une seconde chose à apprendre : c'est la
+  même, retournée.
+- `03-theoreme` — les quatre limites : lim_(x→0⁺) ln x = −∞ ; lim_(x→+∞) ln x = +∞ ;
+  lim_(x→+∞) ln x / x = **0** ; lim_(x→0⁺) x ln x = **0**. ⭐ Et les deux dernières sont
+  les miroirs des croissances comparées de l'exponentielle (eˣ/x → +∞ et x eˣ → 0).
+- `05-appliquer` — la course, chiffrée. À x = 100 : ln x / x ≈ **0,046**. À x = 10⁶ :
+  ln x / x ≈ **0,0000138**. Et même contre la racine carrée, ln perd : à x = 10⁶,
+  ln x / √x ≈ **0,0138**.
+- `06-piege` — deux pièges. (1) ⛔ **les deux faits ne se contredisent pas** : ln x part
+  bien à l'infini, mais **moins vite** que x, donc le quotient tend vers 0. Une
+  croissance comparée n'est pas une limite de plus, c'est une **course**. (2) ⛔ **x ln x
+  en 0⁺ n'est pas « 0 × (−∞) = −∞ »** : c'est une forme indéterminée, et elle vaut **0**.
+  Vérification : pour x = 0,001, x ln x ≈ −0,0069 ; pour x = 0,0001, ≈ −0,00092 — ça
+  remonte vers 0.
+- `08-rediger` — la copie : on **nomme** la croissance comparée utilisée, et on factorise
+  par le terme dominant.
+- `09-defi` / `09b` — « Étudie la limite de f(x) = x − ln x quand x → +∞. » Réponse : on
+  factorise par x — f(x) = x(1 − ln x / x) ; le crochet tend vers 1 − 0 = 1, et x tend
+  vers +∞, donc **f(x) → +∞**. ⭐ Sans factoriser, c'est « +∞ − ∞ », une forme
+  indéterminée ; en factorisant, la course est tranchée.
+
+**Question 1 (`04`)** : « lim_(x→+∞) (ln x)/x vaut : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | +∞ | 2 | |
+| **B** | 0 | **1** | ✅ **bonne réponse** |
+| C | 1 | 1 | |
+
+*Exclusion* : trois limites incompatibles. A est le réflexe « ln x → +∞ donc le quotient
+aussi » ; C est le réflexe « les deux tendent vers +∞ donc le rapport tend vers 1 ». La
+bonne réponse est la plus courte.
+
+**Question 2 (`07`)** : « lim_(x→0⁺) ln x vaut : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| **A** | −∞ | **2** | ✅ **bonne réponse** |
+| B | 0, puisque ln 1 = 0 | 19 | |
+| C | +∞ | 2 | |
+
+*Exclusion* : trois limites incompatibles. B **porte sa fausse justification** : c'est le
+raisonnement d'un élève qui confond ln 0 et ln 1 — et c'est pour ça que ce leurre est le
+plus long. C confond le bord gauche du domaine avec le bord droit. La bonne réponse n'est
+pas la plus longue.
+
+**Chapitres** : Qui perd la course vers l'infini ? · Les deux coureurs · L'asymptote qui
+bascule · Les quatre limites · Question 1 · Réponse : comparer les vitesses, pas les
+limites · La course, en chiffres · Le piège · Question 2 · Réponse : regarder par quel
+bord du domaine on arrive · Sur la copie · À toi de jouer · Correction · Ce que tu as
+appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | le titre ne contient ni « 0 », ni « 1 », ni « +∞ » |
+| titre vs A/B/C de `07` | « Qui perd la course » parle d'une **comparaison**, pas d'une valeur limite. Aucun mot commun avec « −∞ », « 0, puisque ln 1 = 0 », « +∞ » |
+| accroche vs `04` | ⛔ **Premier jet fautif, corrigé ici** : la puce écrivait « ln x sur x tend vers 0 », c'est-à-dire **la réponse de `04` mot pour mot**. Elle dit maintenant « ne disent pas la même chose » — le geste, pas le résultat. ⭐ C'est le contre-contrôle qui l'a vu, pas une relecture |
+| accroche vs `07` | l'accroche parle de l'asymptote verticale, donc du **comportement**, et pas du signe de la limite. Aucune carte n'est réfutée |
+| idée ≠ question | `02` = l'asymptote en 0⁺ (basculée) · `04` = la croissance comparée en +∞ · `07` = la limite en 0⁺, sa valeur. ⚠️ `02` et `07` portent sur **le même bord** : `02` montre que la courbe colle à l'axe vertical, `07` demande le signe de la limite. ⛔ **Un élève qui a vu `02` répond `07` sans réfléchir.** Décidé : l'écran de `07` ne montre **aucune courbe** — seulement l'énoncé, les trois cartes, et le rappel « ln est définie sur ]0 ; +∞[ », qui est la **méthode** et non le résultat |
+
+---
+
+## 9.6 E6 · `terminale-ln-defi`
+
+**Micro** : `ln_defi` — Résoudre un exercice type bac avec logarithme.
+**Centre** : `nature-ecologie`. **Contexte** : Léa tient une pépinière à Saint-Joseph.
+Plus elle serre les plants, plus elle en a au mètre carré — mais chacun pousse moins. Le
+rendement par plant est modélisé par f(x) = (ln x)/x, où x est le nombre de plants par
+mètre carré. **Où le rendement est-il le meilleur ?**
+**Script** : `manim/scripts/terminale/ln_defi.py`, scène `LnDefi`.
+
+**Titre** : *Combien de plants par mètre carré ? — Exercice type bac, logarithme · Tle spé*
+
+**Accroche** :
+
+> Léa serre ses plants : elle en met plus au mètre carré, mais chacun pousse moins. Il y
+> a donc un nombre de plants qui donne le meilleur rendement, et ce nombre n'est écrit
+> nulle part — il faut le trouver. C'est un exercice type bac complet : domaine, dérivée,
+> signe, tableau, limites, conclusion. Et la réponse réserve une surprise : le calcul
+> donne e, qui n'est pas un nombre de plants.
+>
+> Dans cette vidéo :
+> • la méthode en cinq temps, montrée d'abord sur une autre fonction
+> • la dérivée d'un quotient qui contient un logarithme
+> • le tableau de variations, et le maximum lu dessus
+> • et le passage du résultat mathématique à la **réponse de Léa**, qui est un entier
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — la pépinière, deux parcelles : 2 plants/m² et 8 plants/m². La seconde
+  a plus de plants et un rendement par plant plus faible. ⭐ Entre les deux, il y a un
+  maximum — et on ne le voit pas à l'œil.
+- `02-idee` — **LA MÉTHODE, SUR UNE AUTRE FONCTION.** g(x) = 2x − ln x sur ]0 ; +∞[, en
+  cinq temps et quatre lignes : domaine ]0 ; +∞[ ; g′(x) = 2 − 1/x ; g′(x) > 0 ⟺ x > 1/2 ;
+  minimum en x = 1/2, et g(1/2) = 1 − ln(1/2) = 1 + ln 2 ≈ **1,693**. ⭐ L'idée montre la
+  méthode sur un cas, la question l'appliquera sur un **autre** — c'est la règle de la
+  maison.
+- `03-theoreme` — les cinq temps d'un exercice bac avec logarithme, nommés : **domaine**,
+  **dérivée**, **signe de la dérivée**, **tableau avec les limites aux bornes**,
+  **conclusion dans le contexte**. ⛔ Le cinquième temps est celui qu'on saute, et c'est
+  celui qui porte les points.
+- `05-appliquer` — f(x) = (ln x)/x. Quotient : f′(x) = ((1/x)·x − ln x·1)/x² =
+  **(1 − ln x)/x²**. Le dénominateur est toujours > 0, donc le signe est celui de
+  1 − ln x : positif pour x < e, négatif pour x > e. Maximum en **x = e ≈ 2,72**, de
+  valeur **f(e) = 1/e ≈ 0,368**.
+- `06-piege` — deux pièges. (1) ⛔ **le quotient se dérive en entier** : écrire
+  (1/x)/x = 1/x² oublie le second terme du numérateur — et 1/x² n'est jamais nul, donc on
+  ne trouverait **aucun** maximum. (2) ⛔⛔ **e n'est pas un nombre de plants.** On compare
+  les deux entiers voisins : f(2) = (ln 2)/2 ≈ **0,347** et f(3) = (ln 3)/3 ≈ **0,366**.
+  C'est 3 qui gagne, donc la réponse de Léa est **3 plants par mètre carré**. ⭐⭐ Le
+  modèle donne e ; la question demande un entier ; les deux ne sont pas la même réponse,
+  et c'est le cinquième temps qui le dit.
+- `08-rediger` — la copie, les cinq temps dans l'ordre.
+- `09-defi` / `09b` — « Résous f(x) = 0, puis donne lim_(x→+∞) f(x). » Réponse :
+  (ln x)/x = 0 ⟺ ln x = 0 ⟺ **x = 1** (le dénominateur ne s'annule pas sur le domaine).
+  Et la limite en +∞ vaut **0**, par croissance comparée. ⭐ Donc la courbe part de −∞ en
+  0⁺, coupe l'axe en 1, monte jusqu'à 1/e en e, puis **redescend vers 0** : le rendement
+  retombe, sans jamais devenir négatif après 1.
+
+**Question 1 (`04`)** : « Sur quel ensemble f(x) = (ln x)/x est-elle définie ? »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | ℝ | 1 | |
+| **B** | ]0 ; +∞[ | **8** | ✅ **bonne réponse** |
+| C | ℝ privé de 0 | 13 | |
+
+*Exclusion* : trois ensembles deux à deux différents. A oublie les deux contraintes ; C ne
+retient que celle du dénominateur et oublie celle du logarithme — qui est la plus forte.
+La bonne réponse n'est pas la plus longue.
+
+**Question 2 (`07`)** : « Le maximum de f sur ]0 ; +∞[ vaut : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | e, en x = 1/e | 14 | |
+| B | 1, en x = e | 12 | |
+| **C** | 1/e, en x = e | **13** | ✅ **bonne réponse** |
+
+*Exclusion* : trois couples (valeur ; point) deux à deux différents. A échange la valeur
+et le point ; B prend le numérateur pour la valeur. Les trois cartes nomment la même
+chose — une valeur **et** son point — pour qu'aucune ne se repère par sa forme. La bonne
+réponse n'est pas la plus longue.
+
+**Chapitres** : Combien de plants par mètre carré ? · La pépinière de Léa · La méthode en
+cinq temps · Les cinq temps, nommés · Question 1 · Réponse : réunir les contraintes du
+logarithme et du dénominateur · La dérivée et le tableau · Le piège · Question 2 ·
+Réponse : lire la valeur et le point sur le tableau · Sur la copie · À toi de jouer ·
+Correction · Ce que tu as appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | le titre ne contient ni « ℝ », ni intervalle, ni « 0 » |
+| titre vs A/B/C de `07` | ⚠️ l'**accroche** écrit « le calcul donne e, qui n'est pas un nombre de plants ». Elle nomme **e**, qui est le point de la carte C et la valeur de la carte A. ⛔ Elle ne tranche donc pas `07` : il reste à savoir lequel des deux, du point et de la valeur, vaut e. ⚠️ **Décidé** : la puce est gardée, parce qu'elle porte la leçon de l'épisode (le modèle ne répond pas à la question posée) — mais **le titre, lui, ne contient pas e** |
+| accroche vs `04` | l'accroche annonce « domaine, dérivée, signe, tableau, limites, conclusion » : elle nomme l'étape, pas l'ensemble |
+| idée ≠ question | `02` = g(x) = 2x − ln x (un minimum) · `04` = le domaine de (ln x)/x · `07` = le maximum de (ln x)/x. Et le **défi** porte sur ses zéros et sa limite. Quatre questions différentes sur deux fonctions différentes |
+
+---
+
+## 9.7 Les six shorts
+
+6 clips : `00-accroche` · `01-image` · `02-question` · `02b-reponse` · `03-commentaire` ·
+`04-abonne`. Ceinture **blanche**, 9:16, 1080×1920. Chacun **montre le miroir animé** —
+c'est l'exigence, et elle vaut aussi pour les shorts.
+⭐ Le `03-commentaire` pose une question dont la réponse **n'est pas affichée** : on
+répond en commentaire.
+⭐⭐ Les shorts portent un **titre et une accroche**, et leurs cartes passent le même
+contre-contrôle que celles des paysages : les deux défauts connus de la maison sont des
+défauts de **short**.
+
+### S1 · `terminale-ln-definition-short`
+**Renvoie vers** `terminale-ln-definition`. **Script** : `ln_definition_short.py`, scène
+`LnDefinitionShort`.
+**Titre** : *Le miroir qui annule l'exponentielle · Tle spé*
+**Accroche** : « Deux courbes, un miroir, et un chemin qui revient à son point de départ.
+C'est tout ce qu'est le logarithme népérien. Entraîne-toi sur eleveai.fr »
+**`01-image`** — **le rebond dans l'autre sens** : on part de **3** sur l'axe horizontal,
+on monte à la courbe de **ln** (3 ; 1,099), on rebondit sur la bissectrice, on monte à la
+courbe de **exp** (1,099 ; 3), on rebondit, on redescend sur **3**. ⭐ Le paysage parcourt
+ln∘exp ; le short parcourt **exp∘ln**. Même geste, autre sens, autre nombre.
+**Question (`02`)** : « e^(ln 4) vaut : » — A : « 4e » (2) · B : « ln 4 » (5) ·
+**C : « 4 » (1)** ✅. *Exclusion* : 4e ≈ 10,87 ; ln 4 ≈ 1,386 ; 4. La bonne réponse est la
+plus courte.
+**`03-commentaire`** : « Et ln(e⁻³) ? » — réponse (−3) **non affichée**.
+**Contre-contrôle** : le titre ne contient ni « 4 », ni « e », ni « ln 4 ». L'accroche
+parle d'un « chemin qui revient à son point de départ » : c'est le geste, et il faut
+encore l'appliquer à 4.
+
+### S2 · `terminale-ln-proprietes-short`
+**Renvoie vers** `terminale-ln-proprietes`. **Script** : `ln_proprietes_short.py`, scène
+`LnProprietesShort`.
+**Titre** : *Multiplier en haut, additionner en bas · Tle spé*
+**Accroche** : « Deux longueurs mises bout à bout, et le logarithme d'un produit apparaît
+sans qu'on l'écrive. Entraîne-toi sur eleveai.fr »
+**`01-image`** — ln 1,5 + ln 2, posés bout à bout, atteignent **exactement** ln 3 :
+0,405 + 0,693 = **1,099**. ⭐ Le paysage utilise ln 2 + ln 3 = ln 6 ; le short utilise
+ln 1,5 + ln 2 = ln 3. Autre exemple, même geste.
+**Question (`02`)** : « ln 9 s'écrit : » — A : « 3 ln 3 » (7) · **B : « 2 ln 3 » (7)** ✅ ·
+C : « (ln 3)² » (8). *Exclusion* : 3 ln 3 ≈ 3,296 ; 2 ln 3 ≈ 2,197 (= ln 9) ;
+(ln 3)² ≈ 1,207. A confond 9 = 3² avec 3³ ; C met la puissance sur le logarithme. La
+bonne réponse n'est pas la plus longue.
+**`03-commentaire`** : « Et ln(√2) ? » — réponse ((1/2) ln 2) **non affichée**.
+**Contre-contrôle** : le titre ne contient ni « 2 », ni « 3 », ni « 9 ». L'accroche parle
+d'un **produit**, et `02` porte sur une **puissance** : elle ne tranche rien.
+
+### S3 · `terminale-ln-deriver-short`
+**Renvoie vers** `terminale-ln-deriver`. **Script** : `ln_deriver_short.py`, scène
+`LnDeriverShort`.
+**Titre** : *La pente se retourne, et s'inverse · Tle spé*
+**Accroche** : « Un triangle de pente, basculé dans le miroir : ses deux côtés échangent
+leurs rôles, et la pente devient son inverse. Entraîne-toi sur eleveai.fr »
+**`01-image`** — le triangle de pente **au point (−1 ; 1/e) de exp**, où la pente vaut
+e⁻¹ ≈ **0,368** : une pente **douce**. Il bascule au point (1/e ; −1) de ln, et la pente
+y vaut **e ≈ 2,72** : une pente **raide**. ⭐ Le paysage retourne une pente raide en pente
+douce ; le short fait l'inverse. ⛔ Le même triangle ne sert jamais deux fois.
+**Question (`02`)** : « La dérivée de ln(5x) est : » — A : « 5/x » (3) ·
+**B : « 1/x » (3)** ✅ · C : « 5 ln x » (7). *Exclusion* : en x = 1 elles valent 5 ; **1** ;
+0. (ln 5x)′ = 5/(5x) = 1/x : le 5 **disparaît**, et c'est la surprise du short. A garde le
+u′ sans diviser par u ; C sort la constante du logarithme comme d'un produit. La bonne
+réponse n'est pas la plus longue.
+**`03-commentaire`** : « Et la dérivée de ln(x²) ? » — réponse (2/x) **non affichée**.
+**Contre-contrôle** : ⛔ **Premier jet fautif, corrigé ici** : le titre était « La pente
+se retourne, et devient 1/x », et « 1/x » **est la carte B**. Un titre qui contient la
+bonne réponse se lit dans le fil d'actualité, sans ouvrir la vidéo. Le titre dit
+maintenant « et s'inverse », qui nomme le geste. Le titre corrigé ne contient ni « 1/x »,
+ni « 5/x », ni « 5 ln x ». ⭐ Deux des trois défauts de contre-contrôle de cette série
+étaient des défauts de **short** ou de **titre**, comme les deux défauts connus de la
+maison.
+
+### S4 · `terminale-ln-equation-inequation-short`
+**Renvoie vers** `terminale-ln-equation-inequation`. **Script** :
+`ln_equation_inequation_short.py`, scène `LnEquationInequationShort`.
+**Titre** : *L'inconnue descend de l'exposant · Tle spé*
+**Accroche** : « Quand l'inconnue est en exposant, aucun calcul habituel ne va la chercher
+là-haut. Le logarithme, si. Entraîne-toi sur eleveai.fr »
+**`01-image`** — sur la courbe de ln, l'horizontale y = 1 devient une **frontière** : la
+solution de ln x ≥ 1 est la demi-droite **[e ; +∞[**, qui s'épaissit vers la droite. ⭐ Le
+paysage traite ln x ≤ 0 en `07` ; le short traite ln x ≥ 1. Autre sens, autre borne.
+**Question (`02`)** : « 2ˣ = 10. Alors x = » — **A : « ln 10 / ln 2 » (11)** ✅ ·
+B : « ln(10 − 2) » (10) · C : « ln 10 − ln 2 » (12). *Exclusion* :
+ln 10/ln 2 ≈ **3,322** ; ln 8 ≈ 2,079 ; ln 10 − ln 2 = ln 5 ≈ 1,609. ⭐ C est **la** faute
+du chapitre : diviser les logarithmes et prendre le logarithme du quotient ne sont pas la
+même chose — et c'est aussi la carte la plus longue. La bonne réponse n'est pas la plus
+longue.
+**`03-commentaire`** : « Et 3ˣ ≥ 20 ? » — réponse (x ≥ ln 20/ln 3 ≈ 2,73) **non
+affichée**.
+**Contre-contrôle** : le titre ne contient ni « ln 10 », ni « ln 2 », ni aucun quotient.
+L'accroche nomme le **geste** (faire descendre l'inconnue) et laisse entière la question
+de **comment** on l'écrit.
+
+### S5 · `terminale-ln-limite-short`
+**Renvoie vers** `terminale-ln-limite`. **Script** : `ln_limite_short.py`, scène
+`LnLimiteShort`.
+**Titre** : *ln gagne, mais il arrive bon dernier · Tle spé*
+**Accroche** : « Le logarithme ne s'arrête jamais, et pourtant il perd contre tout le
+monde. Les deux à la fois, c'est possible. Entraîne-toi sur eleveai.fr »
+**`01-image`** — les deux courbes de part et d'autre de la bissectrice : exp **décolle**,
+ln **rampe**. À x = 4, la droite y = x est à 4 et la courbe de ln à **1,386**. ⭐ Le
+paysage montre l'asymptote qui bascule ; le short montre la **course**. Deux faits
+différents du même miroir.
+**Question (`02`)** : « lim_(x→0⁺) x ln x vaut : » — A : « −∞ » (2) · B : « −1 » (2) ·
+**C : « 0 » (1)** ✅. *Exclusion* : trois limites incompatibles. A est le « 0 × (−∞) = −∞ »
+qui ne se calcule pas ; B est une valeur sortie de nulle part, et c'est un leurre faible
+assumé — les deux autres cartes portent tout le poids. Vérification : pour x = 0,0001,
+x ln x ≈ −0,00092. La bonne réponse est la plus courte.
+**`03-commentaire`** : « Et lim_(x→+∞) ln x / √x ? » — réponse (0) **non affichée**.
+**Contre-contrôle** : le titre ne contient ni « 0 », ni « −1 », ni « −∞ ». ⚠️ L'accroche
+écrit « il perd contre tout le monde », ce qui rend **A tentant** (« donc ça part vers
+−∞ ») sans rien réfuter : c'est le ressort du short.
+
+### S6 · `terminale-ln-defi-short`
+**Renvoie vers** `terminale-ln-defi`. **Script** : `ln_defi_short.py`, scène `LnDefiShort`.
+**Titre** : *Le point le plus bas d'une courbe qui monte · Tle spé*
+**Accroche** : « Une fonction qui part de l'infini, redescend, puis remonte vers l'infini :
+son minimum est quelque part, et la dérivée le trouve en trois lignes. Entraîne-toi sur
+eleveai.fr »
+**`01-image`** — la courbe de h(x) = x − ln x sur ]0 ; 4] : elle plonge depuis +∞ en 0⁺,
+atteint son point le plus bas, puis remonte. La tangente **horizontale** y est tracée.
+⭐ Le paysage étudie (ln x)/x et chauffe sur 2x − ln x ; le short étudie **x − ln x**.
+⚠️ `x − ln x` est aussi le défi de **E5**, mais pour sa **limite** en +∞, pas pour son
+minimum : c'est volontaire, et ça fait un fil entre les deux épisodes.
+**Question (`02`)** : « f(x) = x − ln x sur ]0 ; +∞[. Son minimum vaut : » —
+**A : « 1 » (1)** ✅ · B : « 0 » (1) · C : « −1, en x = 1 » (12). *Exclusion* : f′(x) =
+1 − 1/x s'annule en x = 1, et f(1) = 1 − ln 1 = **1**. B prend la valeur de ln 1 pour
+celle de f ; C met le signe à l'envers. La bonne réponse est la plus courte.
+**`03-commentaire`** : « Et le minimum de x − 2 ln x ? » — réponse (2 − 2 ln 2 ≈ 0,614, en
+x = 2) **non affichée**.
+**Contre-contrôle** : ⚠️ le titre dit « le point le plus bas d'une courbe qui monte »,
+donc il annonce qu'un minimum **existe** — ce qui ne tranche aucune des trois valeurs. Le
+titre ne contient ni « 1 », ni « 0 », ni « −1 ».
+
+---
+
+## 9.8 ⭐ Le paysage ne rejoue jamais l'exemple de son short
+
+| | le paysage utilise | le short utilise | distinct ? |
+|---|---|---|---|
+| ln_definition | le rebond **ln∘exp** sur x₀ = 1 ; ln(e⁵) ; ln x = −3 | le rebond **exp∘ln** sur 3 ; e^(ln 4) | ✅ |
+| ln_proprietes | ln 2 + ln 3 = ln 6 ; ln 8 ; ln(1/5) ; ln 12 | ln 1,5 + ln 2 = ln 3 ; ln 9 | ✅ |
+| ln_deriver | pente **raide → douce** en (1 ; e) → (e ; 1) ; ln(x²+1) ; ln x − x | pente **douce → raide** en (−1 ; 1/e) → (1/e ; −1) ; ln(5x) | ✅ |
+| ln_equation_inequation | ln x ≥ 1 en `02`, ln x ≤ 0 en `07` ; 1,04ⁿ ≥ 2 ; 0,8ⁿ ≤ 0,5 | ln x ≥ 1 en image, **2ˣ = 10** en question | ⚠️ `02` du paysage et `01-image` du short montrent **la même frontière** ln x ≥ 1. Les **questions** sont, elles, totalement distinctes. Gardé : l'image d'un short est un rappel, pas un exemple neuf |
+| ln_limite | l'asymptote basculée ; ln x / x ; ln x en 0⁺ ; x − ln x | la **course** à x = 4 ; x ln x en 0⁺ | ✅ |
+| ln_defi | (ln x)/x partout ; 2x − ln x en `02` | **x − ln x** | ✅ |
+
+## 9.9 ⭐⭐ Ce qu'aucun instrument ne vérifiera, et qui est donc relu à l'œil
+
+- **`02-idee` ≠ `04` ≠ `07`** : vérifié épisode par épisode ci-dessus, à la main. Aucun
+  instrument ne lit une intention pédagogique.
+- **La plausibilité d'un leurre.** `S5 02` carte B (« −1 ») est reconnu **faible** et
+  gardé : les deux autres cartes portent le poids. Un instrument qui compte des
+  caractères ne verra jamais ça.
+- **Les trois défauts que le contre-contrôle a trouvés, et ce qu'ils sont devenus** —
+  consignés ici parce qu'ils disparaîtraient d'une conversation :
+  1. ✅ **E5, accroche** : la puce écrivait « ln x sur x tend vers 0 », soit **la réponse
+     de `04` mot pour mot**. Réécrite : « ne disent pas la même chose ».
+  2. ✅ **S3, titre** : « La pente se retourne, et devient 1/x » **contenait la carte B**.
+     Devenu « et s'inverse ».
+  3. ✅ **E5 `07`** : l'écran ne montre **aucune courbe** — sinon l'élève lit la réponse
+     sur la figure que `02` vient d'installer. Décidé au § 9.5, et c'est une contrainte
+     pour la scène, pas une réécriture de texte.
+  ⭐⭐ Les trois sont venus du **contre-contrôle ligne par ligne**, aucun d'une relecture.
+  Et deux sur trois portaient sur un **titre** ou une **accroche** — c'est-à-dire sur ce
+  qui se lit sans ouvrir la vidéo.
+
+---
+
+# 10. OÙ ÇA EN EST, EXACTEMENT — 29/11/2026, fin de la première session d'écriture
+
+> ⭐ Tous les chiffres de cette section sont **recomptés sur l'état final des fichiers**,
+> pas repris d'un journal de travail. Un chiffre non mesuré est un souvenir.
+
+## 10.1 Ce qui existe, fichier par fichier
+
+| | fichier | état |
+|---|---|---|
+| le visuel | § 6 de cette note | ✅ **décidé et écrit** — le miroir, le rebond en cinq segments, le code couleur, et les cinq choses qu'il ne fera pas |
+| le manifeste | § 9 de cette note | ✅ **les 12 épisodes**, avec titre, accroche, écrans, cartes mesurées et contre-contrôle |
+| les voix | `manim/voix/terminale-ln-*.json` | ✅ **12 fichiers**, 6 paysages à 15 clips et 6 shorts à 6 clips — **126 clips**, 42 335 caractères |
+| le socle paysage | `manim/scripts/terminale/ln_ecrans.py` | ✅ **1047 lignes**, recopié de `trigo_ecrans.py`, bloc cercle jeté, bloc miroir neuf |
+| le socle short | `manim/scripts/terminale/ln_ecrans_short.py` | ✅ **383 lignes**, recopié de `trigo_ecrans_short.py`, emprunte la boîte à miroir |
+| E1 paysage | `manim/scripts/terminale/ln_definition.py` | ✅ **écrit, dry run propre, planche `-ql` REGARDÉE** |
+| E2 … E6, S1 … S6 | — | ⏳ **pas écrits** |
+
+## 10.2 ⛔ CE QUI N'EXISTE PAS, ET QU'IL NE FAUT PAS CROIRE FAIT
+
+- ⛔ **Aucun WAV.** Les voix attendent la relecture de Frédéric, et c'est l'ordre de la
+  procédure (§ 2 bis) : *les textes se valident AVANT les WAV*, parce qu'après,
+  chaque mot changé coûte un WAV **et** un rendu.
+- ⛔ **Aucun rendu HD.** Le verrou de rendu n'a pas été pris une seule fois de la
+  session : tout est en `-ql`.
+- ⛔ **Rien dans `lib/videos/videos-r2.json`**, rien sur R2, rien dans la base, aucune
+  ligne de coach. Les lignes de coach s'écrivent **après** le déploiement et le 200.
+- ⛔ **Rien de poussé.** Les commits sont locaux, sur `poste2`.
+- ⏳ **11 épisodes sur 12 ne sont pas écrits.** Le manifeste les décrit entièrement,
+  mais décrire n'est pas écrire.
+
+## 10.3 Les instruments, et ce que chacun a mesuré
+
+| instrument | ce qu'il fait | état |
+|---|---|---|
+| `manim/poste2/controler-maths-logarithme.py` | **420 contrôles RECALCULÉS** sur toute la série : dérivées par différence centrée, limites par suite, extremums par balayage de 400 000 points, leurres **démontrés faux**, et la structure des 12 JSON de voix | ✅ **au vert, 420/420** |
+| le même, `--etalon` | **4 familles de faute injectées, 4 alarmes** : une dérivée fausse, un leurre égal à la bonne réponse, un trio (4ᵉ carte / glyphe mort / mauvaise lettre), et **le parcours complet qui rend un code non nul** | ✅ **étalonné** |
+| `manim/poste2/tirage-lettres-logarithme.py` | la place des 18 bonnes réponses, 4 contraintes | ✅ A 6 · B 6 · C 6, et 2-2-2 par colonne |
+| le même, `--etalon` | 3 tableaux fautifs, un par contrainte | ✅ **3 fautes, 3 alarmes** |
+| `manim/poste2/planches-logarithme.sh` | les planches `-ql`, avec les **trois gardes** du 27/11 **plus une quatrième** : le MP4 doit être plus récent que son script **et que son socle** | ✅ utilisé sur E1 |
+
+⭐⭐ **Un instrument dont on n'a pas vu sonner l'alarme ne mesure rien.** Les deux
+instruments de cette session ont été étalonnés en injectant de vraies fautes, en
+vérifiant qu'elles sonnent, et en les retirant.
+
+⛔ **Deux instruments de la famille manquent encore** et se recopient des séries
+précédentes quand les épisodes arriveront : `verifier-accroches-logarithme.py` (une
+carte ne doit pas être réfutable en se rappelant le titre ou l'accroche) et
+`colonne-ne-donne-pas-la-reponse.py` (ni la colonne du même écran). ⚠️ Le
+contre-contrôle du § 9 les remplace **à la main** pour les 18 questions, et il a trouvé
+trois défauts (§ 9.9) — ce qui est précisément l'argument pour les mécaniser.
+
+## 10.4 ⛔⛔ L'INSTRUMENT QUI A MENTI, ET CE QU'IL FAUT EN RETENIR
+
+Le tireur de lettres, première version, a annoncé après 200 000 essais :
+**« AUCUN tirage ne tient les quatre contraintes »**, code de sortie 1.
+
+C'était **faux**. Les contraintes sont parfaitement tenables : en tirant chaque colonne
+comme un mélange de `AABBCC`, la réponse est venue au **402ᵉ** essai. Le tirage uniforme
+lettre par lettre ne les rencontre qu'une fois sur ~500 000 — l'instrument n'avait pas
+cherché assez, et il a rapporté une impossibilité.
+
+⭐⭐ **La leçon : un instrument qui dit « impossible » dit en réalité « je n'ai pas
+trouvé », et les deux phrases ne valent pas la même chose.** Le code de sortie était
+sincère, le message était trompeur, et rien dans la sortie ne permettait de les
+distinguer. ⚠️ Le danger n'est pas qu'on n'ait pas vu : c'est qu'on aurait pu
+**relâcher une contrainte** pour contenter l'outil, et publier 18 questions mal
+équilibrées en croyant que c'était la seule issue.
+
+## 10.5 ✅ E1 — ce que la planche a trouvé, et ce qu'elle ne pouvait pas trouver
+
+Dry run final : **15 écrans · 12 `AUDIT-TARD` · 0 `BORD` · 0 `SERRE`**.
+Planche : `planches-logarithme/planche-e1.png`, 13 vignettes, **regardée à l'image**,
+puis `04b` **ré-examiné en plein écran** après correction.
+
+**Quatre défauts trouvés, tous corrigés :**
+
+1. ⛔ **`None` passé à `play()`** (dry run, écran 4). `insister()` **joue** son animation
+   et ne la renvoie pas : glissée dans un `play`, elle y entre comme `None` et Manim
+   lève `TypeError: Unexpected argument None passed to Scene.play()`. Les deux gestes
+   sont joués l'un après l'autre.
+2. ⛔ **`BORD` × 2 sur `03-theoreme`** : la colonne était pleine, et les deux derniers
+   blocs tombaient à y ∈ [−3,8 ; −2,6], sous la marge basse et dans la zone de Ti Margo.
+   Cet écran veut dire six choses. ⭐ La correction n'a pas été de rapetisser les textes
+   — à 22 px on ne les lit plus sur un téléphone — mais d'**effacer le parcours une fois
+   qu'il a servi**. Le dessin, lui, reste : c'est lui la preuve.
+3. ⛔⛔ **`04b-reponse` écrivait par-dessus la figure de sa question** — vu **seulement à
+   la planche**, jamais par un instrument. Un écran de réponse ne fait pas de `clear()`
+   et hérite de tout ce que la question a posé ; la ligne rouge « e⁵ ≈ 148 et 5e ≈ 13,6 »
+   était barrée par l'axe horizontal, illisible.
+   ⭐⭐ Et la première correction **n'a pas marché** : `FadeOut(M)` n'efface que les
+   axes, parce que `miroir()` rend un `VGroup(ax, etiq)` dont la bissectrice et les deux
+   courbes sont des **attributs**, pas des enfants. Il a fallu une seconde planche pour
+   le voir. D'où `m_effacer(M)` dans le socle, qui efface ce qui est réellement à
+   l'écran — et le piège ne reviendra pas sur les onze autres épisodes.
+4. ⛔ **`09b-correction` posait deux points dans le vide.** Cet écran **dézoome** le
+   miroir à [−2,2 ; 8] pour montrer ln 7 et e² ≈ 7,39 — mais `miroir()` graduait
+   `(1, 2, 3)` en dur, donc aucune graduation au-delà de 3. ⚠️ Un axe sous-gradué n'est
+   ni un bord, ni une collision, ni un nombre faux : **aucun instrument ne le voit**.
+   Les graduations se calculent maintenant sur la fenêtre.
+
+⭐ **Deux de ces quatre corrections sont dans le SOCLE** (`m_effacer`, les graduations
+calculées), plus une troisième trouvée en passant : le registre anti-collision démarre
+désormais avec les graduations de l'axe — sans quoi l'étiquette « (1 ; 0) » s'écrivait
+collée à la graduation « 1 ». **Les onze épisodes suivants ne paieront pas ces trois-là.**
+
+### ⚠️ Ce que les 12 `AUDIT-TARD` valent, et ce qu'ils ne valent pas
+
+**Rien, pour l'instant — et le socle le dit lui-même à chaque rendu.** Sans WAV, les
+instants de `au_mot` et `au_fin` sont **estimés au prorata des caractères**, et le socle
+imprime une bannière qui l'annonce. Un écart de 7 s entre « la voix dit 0 » et « le 0
+paraît » est un écart entre une animation réelle et une voix **imaginaire**.
+⛔ Donc : **on ne corrige pas un `AUDIT-TARD` avant d'avoir les WAV.** On corrigerait
+contre une estimation, et il faudrait tout refaire. Un seul a été corrigé, parce que sa
+cause était structurelle et pas temporelle : un bloc qui porte un nombre s'ancre sur
+**ce nombre** (`au_fin`), pas sur la fin de la phrase qui le contient.
+⭐ C'est la même lecture que la série sinus a faite de ses 22 `AUDIT-TARD`.
+
+## 10.6 Les commandes, exactement
+
+```
+# le dry run d'un épisode — ⚠️ écrire dans un fichier et éclater les retours chariot,
+# sinon le grep ancré SOUS-COMPTE (il tombe sur les barres de progression)
+PYTHONIOENCODING=utf-8 AUDIT=1 BORDS=1 python -m manim render -ql --disable_caching --dry_run \
+  manim/scripts/terminale/ln_definition.py LnDefinition \
+  --media_dir manim/scripts/terminale/media > manim/poste2/dry-ln-e1.log 2>&1
+tr "\r" "\n" < manim/poste2/dry-ln-e1.log > manim/poste2/dry-ln-e1.txt
+grep -c ECRAN  manim/poste2/dry-ln-e1.txt   # 15 attendus pour un paysage
+grep -c "AUDIT-" manim/poste2/dry-ln-e1.txt
+grep -c "BORD "  manim/poste2/dry-ln-e1.txt # ⛔ doit être 0
+grep -c SERRE    manim/poste2/dry-ln-e1.txt # ⛔ doit être 0
+
+# les planches -ql (aucun verrou HD pris)
+bash manim/poste2/planches-logarithme.sh e1       # un seul
+bash manim/poste2/planches-logarithme.sh          # les 6 paysages
+bash manim/poste2/planches-logarithme.sh shorts   # les 6 shorts, en 9:16
+bash manim/poste2/planches-logarithme.sh tout     # les 12
+
+# ⭐ REGARDER UN ÉCRAN VRAIMENT : la vignette de planche ment sur les petits textes.
+# Le défaut n° 3 ci-dessus n'a été confirmé qu'en plein écran.
+ffmpeg -y -ss 48.5 -i manim/scripts/terminale/media/videos/ln_definition/480p15/e1-ql.mp4 \
+  -frames:v 1 -vf scale=1200:-1 manim/poste2/z-ln-e1-04b.png
+
+# les contrôles
+python -X utf8 manim/poste2/controler-maths-logarithme.py            # 420, doit être 0
+python -X utf8 manim/poste2/controler-maths-logarithme.py --etalon   # 4 familles
+python -X utf8 manim/poste2/tirage-lettres-logarithme.py --etalon    # 3 contraintes
+```
+
+| | script | scène | voix |
+|---|---|---|---|
+| E1 | `ln_definition.py` | `LnDefinition` | `terminale-ln-definition` |
+| E2 | `ln_proprietes.py` | `LnProprietes` | `terminale-ln-proprietes` |
+| E3 | `ln_deriver.py` | `LnDeriver` | `terminale-ln-deriver` |
+| E4 | `ln_equation_inequation.py` | `LnEquationInequation` | `terminale-ln-equation-inequation` |
+| E5 | `ln_limite.py` | `LnLimite` | `terminale-ln-limite` |
+| E6 | `ln_defi.py` | `LnDefi` | `terminale-ln-defi` |
+| S1–S6 | `<micro>_short.py` | `<Micro>Short` | `<id>-short` |
+
+## 10.7 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE EXACT
+
+1. **Écrire E2 (`ln_proprietes.py`)**, son dry run, sa planche `-ql` **regardée à
+   l'image**. Puis E3, puis E4, E5, E6, puis les six shorts. ⛔ **Pas de lot** : un
+   défaut trouvé sur un épisode épargne les suivants, et cinq rendus Manim en quinze
+   secondes est le signe que rien n'a été rendu.
+2. ⭐ **Partir du § 9** : le manifeste est la source unique. Les voix existent déjà et
+   donnent les ancres de `au_mot` / `au_fin` mot pour mot.
+3. ⭐ **Relire le § 10.5 avant d'écrire le premier écran de réponse** : les quatre
+   défauts de E1 sont ceux que E2 refera, sauf les trois qui sont passés dans le socle.
+4. **Puis, et seulement puis** : les voix à Frédéric pour validation, les WAV, les
+   rendus HD **un par un**, les cinq contrôles entre chaque (§ 2 bis).
+
+## 10.8 ⛔ CE QU'UN REPRENEUR NE DOIT SURTOUT PAS FAIRE
+
+- ⛔⛔ **Ne pas toucher `manim/poste2/trigo_ecrans.py` ni `trigo_ecrans_short.py`** : ils
+  servent la série sinus-cosinus, qui part en voix dans une autre session. Un rendu lit
+  son socle **à l'import** : le modifier change ce qu'elle rend, sans un mot. Même chose
+  pour `analyse_ecrans.py` (continuité, en production) et `espace_ecrans.py`.
+- ⛔⛔ **Ne pas « corriger » les `AUDIT-TARD` tant qu'il n'y a pas de WAV** (§ 10.5).
+- ⛔ **Ne pas écrire une quatrième carte de choix** : `zip("ABC", choix)` la tronquerait
+  en silence.
+- ⛔ **Ne pas lancer `node scripts/generer-videos-r2.mjs`** : il efface du registre toute
+  vidéo non déclarée.
+- ⛔ **Ne pas rendre un HD** sans avoir regardé la planche `-ql` à l'image, et **jamais
+  en lot** : le verrou est partagé avec les autres sessions de la machine.
+- ⛔ **Ne pas publier sur YouTube**, sans exception.
+- ⛔ **Ne pas faire `git add -A`** : d'autres sessions travaillent dans ce dossier au
+  même moment. On commite par chemin explicite.
+- ⚠️ **Ne pas déduire d'un `tsc` ou d'un code de sortie qu'une vidéo est bonne.** Les
+  quatre défauts de E1 : un seul a été trouvé par le dry run, un par `BORDS=1`, et
+  **deux uniquement en regardant l'image** — dont un qui a survécu à sa première
+  correction.
