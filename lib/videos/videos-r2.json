@@ -20841,5 +20841,329 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_defi&display=simple"
+ },
+ "margo-cal-ce1-add-posee": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-add-posee/eleveai-maths-margo-cal-ce1-add-posee-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-add-posee/eleveai-maths-margo-cal-ce1-add-posee-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-add-posee/eleveai-maths-margo-cal-ce1-add-posee-paysage-miniature.vignette.webp",
+  "titre": "Les livres de la bibliothèque : poser une addition — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_addition_posee&display=simple"
+ },
+ "margo-cal-ce1-add-posee-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-add-posee/eleveai-maths-margo-cal-ce1-add-posee-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-add-posee/eleveai-maths-margo-cal-ce1-add-posee-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-add-posee/eleveai-maths-margo-cal-ce1-add-posee-short-miniature.vignette.webp",
+  "titre": "Les œufs de la ferme : poser une addition — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_addition_posee&display=simple"
+ },
+ "margo-cal-ce1-sous-posee": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-sous-posee/eleveai-maths-margo-cal-ce1-sous-posee-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-sous-posee/eleveai-maths-margo-cal-ce1-sous-posee-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-sous-posee/eleveai-maths-margo-cal-ce1-sous-posee-paysage-miniature.vignette.webp",
+  "titre": "Les places du cinéma : poser une soustraction — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_soustraction_posee&display=simple"
+ },
+ "margo-cal-ce1-sous-posee-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-sous-posee/eleveai-maths-margo-cal-ce1-sous-posee-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-sous-posee/eleveai-maths-margo-cal-ce1-sous-posee-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-sous-posee/eleveai-maths-margo-cal-ce1-sous-posee-short-miniature.vignette.webp",
+  "titre": "Les perles du bracelet : poser une soustraction — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_soustraction_posee&display=simple"
+ },
+ "margo-cal-ce1-terme-manquant": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-terme-manquant/eleveai-maths-margo-cal-ce1-terme-manquant-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-terme-manquant/eleveai-maths-margo-cal-ce1-terme-manquant-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-terme-manquant/eleveai-maths-margo-cal-ce1-terme-manquant-paysage-miniature.vignette.webp",
+  "titre": "Le puzzle : trouver le nombre qui manque — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_add_sous_complement&display=simple"
+ },
+ "margo-cal-ce1-terme-manquant-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-terme-manquant/eleveai-maths-margo-cal-ce1-terme-manquant-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-terme-manquant/eleveai-maths-margo-cal-ce1-terme-manquant-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-terme-manquant/eleveai-maths-margo-cal-ce1-terme-manquant-short-miniature.vignette.webp",
+  "titre": "Les croissants de la boulangère : trouver le nombre qui manque — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_add_sous_complement&display=simple"
+ },
+ "margo-cal-ce1-estimer": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-estimer/eleveai-maths-margo-cal-ce1-estimer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-estimer/eleveai-maths-margo-cal-ce1-estimer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-estimer/eleveai-maths-margo-cal-ce1-estimer-paysage-miniature.vignette.webp",
+  "titre": "Les gobelets de la fête : estimer un résultat — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_add_sous_estimer&display=simple"
+ },
+ "margo-cal-ce1-estimer-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-estimer/eleveai-maths-margo-cal-ce1-estimer-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-estimer/eleveai-maths-margo-cal-ce1-estimer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-estimer/eleveai-maths-margo-cal-ce1-estimer-short-miniature.vignette.webp",
+  "titre": "Les glaces du marchand : estimer un résultat — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_add_sous_estimer&display=simple"
+ },
+ "margo-cal-ce1-add-sous-defi": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-add-sous-defi/eleveai-maths-margo-cal-ce1-add-sous-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-add-sous-defi/eleveai-maths-margo-cal-ce1-add-sous-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-add-sous-defi/eleveai-maths-margo-cal-ce1-add-sous-defi-paysage-miniature.vignette.webp",
+  "titre": "Les passagers du bus : un défi en plusieurs étapes — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_add_sous_defi&display=simple"
+ },
+ "margo-cal-ce1-add-sous-defi-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-add-sous-defi/eleveai-maths-margo-cal-ce1-add-sous-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-add-sous-defi/eleveai-maths-margo-cal-ce1-add-sous-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-add-sous-defi/eleveai-maths-margo-cal-ce1-add-sous-defi-short-miniature.vignette.webp",
+  "titre": "Les pommes de l'arbre : un défi en plusieurs étapes — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=addition_soustraction&microId=ce1_add_sous_defi&display=simple"
+ },
+ "margo-cal-ce1-tables-add": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-tables-add/eleveai-maths-margo-cal-ce1-tables-add-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-tables-add/eleveai-maths-margo-cal-ce1-tables-add-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-tables-add/eleveai-maths-margo-cal-ce1-tables-add-paysage-miniature.vignette.webp",
+  "titre": "Les cartes du jeu : les tables d'addition dans les deux sens — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_tables_addition&display=simple"
+ },
+ "margo-cal-ce1-tables-add-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-tables-add/eleveai-maths-margo-cal-ce1-tables-add-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-tables-add/eleveai-maths-margo-cal-ce1-tables-add-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-tables-add/eleveai-maths-margo-cal-ce1-tables-add-short-miniature.vignette.webp",
+  "titre": "Les paniers de basket : les tables d'addition dans les deux sens — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_tables_addition&display=simple"
+ },
+ "margo-cal-ce1-tables-mult": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-tables-mult/eleveai-maths-margo-cal-ce1-tables-mult-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-tables-mult/eleveai-maths-margo-cal-ce1-tables-mult-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-tables-mult/eleveai-maths-margo-cal-ce1-tables-mult-paysage-miniature.vignette.webp",
+  "titre": "Les bouquets du fleuriste : les tables de multiplication — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_tables_multiplication&display=simple"
+ },
+ "margo-cal-ce1-tables-mult-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-tables-mult/eleveai-maths-margo-cal-ce1-tables-mult-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-tables-mult/eleveai-maths-margo-cal-ce1-tables-mult-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-tables-mult/eleveai-maths-margo-cal-ce1-tables-mult-short-miniature.vignette.webp",
+  "titre": "Les pattes des chats : les tables de multiplication — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_tables_multiplication&display=simple"
+ },
+ "margo-cal-ce1-faits-mult": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-faits-mult/eleveai-maths-margo-cal-ce1-faits-mult-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-faits-mult/eleveai-maths-margo-cal-ce1-faits-mult-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-faits-mult/eleveai-maths-margo-cal-ce1-faits-mult-paysage-miniature.vignette.webp",
+  "titre": "Les sachets du pâtissier : les faits à savoir par cœur — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_faits_multiplicatifs&display=simple"
+ },
+ "margo-cal-ce1-faits-mult-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-faits-mult/eleveai-maths-margo-cal-ce1-faits-mult-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-faits-mult/eleveai-maths-margo-cal-ce1-faits-mult-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-faits-mult/eleveai-maths-margo-cal-ce1-faits-mult-short-miniature.vignette.webp",
+  "titre": "Les arbres du forestier : les faits à savoir par cœur — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_faits_multiplicatifs&display=simple"
+ },
+ "margo-cal-ce1-doubles-moities": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-doubles-moities/eleveai-maths-margo-cal-ce1-doubles-moities-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-doubles-moities/eleveai-maths-margo-cal-ce1-doubles-moities-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-doubles-moities/eleveai-maths-margo-cal-ce1-doubles-moities-paysage-miniature.vignette.webp",
+  "titre": "Le miroir magique : doubles et moitiés — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_doubles_moities&display=simple"
+ },
+ "margo-cal-ce1-doubles-moities-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-doubles-moities/eleveai-maths-margo-cal-ce1-doubles-moities-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-doubles-moities/eleveai-maths-margo-cal-ce1-doubles-moities-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-doubles-moities/eleveai-maths-margo-cal-ce1-doubles-moities-short-miniature.vignette.webp",
+  "titre": "Les chaussettes du tiroir : doubles et moitiés — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_doubles_moities&display=simple"
+ },
+ "margo-cal-ce1-complements": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-complements/eleveai-maths-margo-cal-ce1-complements-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-complements/eleveai-maths-margo-cal-ce1-complements-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-complements/eleveai-maths-margo-cal-ce1-complements-paysage-miniature.vignette.webp",
+  "titre": "Les chaises du spectacle : compléter à la dizaine, à la centaine — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_complements_100&display=simple"
+ },
+ "margo-cal-ce1-complements-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-complements/eleveai-maths-margo-cal-ce1-complements-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-complements/eleveai-maths-margo-cal-ce1-complements-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-complements/eleveai-maths-margo-cal-ce1-complements-short-miniature.vignette.webp",
+  "titre": "La course de cent mètres : compléter à la dizaine, à la centaine — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_complements_100&display=simple"
+ },
+ "margo-cal-ce1-dizaines-centaines": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-dizaines-centaines/eleveai-maths-margo-cal-ce1-dizaines-centaines-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-dizaines-centaines/eleveai-maths-margo-cal-ce1-dizaines-centaines-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-dizaines-centaines/eleveai-maths-margo-cal-ce1-dizaines-centaines-paysage-miniature.vignette.webp",
+  "titre": "Les points du jeu : ajouter des dizaines, des centaines — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_dizaines_centaines&display=simple"
+ },
+ "margo-cal-ce1-dizaines-centaines-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-dizaines-centaines/eleveai-maths-margo-cal-ce1-dizaines-centaines-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-dizaines-centaines/eleveai-maths-margo-cal-ce1-dizaines-centaines-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-dizaines-centaines/eleveai-maths-margo-cal-ce1-dizaines-centaines-short-miniature.vignette.webp",
+  "titre": "L'album d'images : ajouter des dizaines, des centaines — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_dizaines_centaines&display=simple"
+ },
+ "margo-cal-ce1-fois-10": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-fois-10/eleveai-maths-margo-cal-ce1-fois-10-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-fois-10/eleveai-maths-margo-cal-ce1-fois-10-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-fois-10/eleveai-maths-margo-cal-ce1-fois-10-paysage-miniature.vignette.webp",
+  "titre": "Les cartons de bouteilles : multiplier par 10 — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_multiplier_10&display=simple"
+ },
+ "margo-cal-ce1-fois-10-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-fois-10/eleveai-maths-margo-cal-ce1-fois-10-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-fois-10/eleveai-maths-margo-cal-ce1-fois-10-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-fois-10/eleveai-maths-margo-cal-ce1-fois-10-short-miniature.vignette.webp",
+  "titre": "Les doigts du cours de danse : multiplier par 10 — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_multiplier_10&display=simple"
+ },
+ "margo-cal-ce1-ajouter-9": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-ajouter-9/eleveai-maths-margo-cal-ce1-ajouter-9-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-ajouter-9/eleveai-maths-margo-cal-ce1-ajouter-9-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-ajouter-9/eleveai-maths-margo-cal-ce1-ajouter-9-paysage-miniature.vignette.webp",
+  "titre": "Les visiteurs du musée : ajouter 9, 19 ou 29 — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_ajouter_9_19_29_39&display=simple"
+ },
+ "margo-cal-ce1-ajouter-9-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-ajouter-9/eleveai-maths-margo-cal-ce1-ajouter-9-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-ajouter-9/eleveai-maths-margo-cal-ce1-ajouter-9-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-ajouter-9/eleveai-maths-margo-cal-ce1-ajouter-9-short-miniature.vignette.webp",
+  "titre": "Les pages du livre : ajouter 9, 19 ou 29 — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_ajouter_9_19_29_39&display=simple"
+ },
+ "margo-cal-ce1-soustraire-9": {
+  "fichier": "ce1/maths/ti-margo/14-ce1-soustraire-9/eleveai-maths-margo-cal-ce1-soustraire-9-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/14-ce1-soustraire-9/eleveai-maths-margo-cal-ce1-soustraire-9-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/14-ce1-soustraire-9/eleveai-maths-margo-cal-ce1-soustraire-9-paysage-miniature.vignette.webp",
+  "titre": "Les salades du jardinier : soustraire 9 — Ti Margo — épisode 14 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_soustraire_9&display=simple"
+ },
+ "margo-cal-ce1-soustraire-9-short": {
+  "fichier": "ce1/maths/ti-margo/14-ce1-soustraire-9/eleveai-maths-margo-cal-ce1-soustraire-9-short.mp4",
+  "poster": "ce1/maths/ti-margo/14-ce1-soustraire-9/eleveai-maths-margo-cal-ce1-soustraire-9-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/14-ce1-soustraire-9/eleveai-maths-margo-cal-ce1-soustraire-9-short-miniature.vignette.webp",
+  "titre": "Les poissons de l'aquarium : soustraire 9 — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_soustraire_9&display=simple"
+ },
+ "margo-cal-ce1-soustraire-petit": {
+  "fichier": "ce1/maths/ti-margo/15-ce1-soustraire-petit/eleveai-maths-margo-cal-ce1-soustraire-petit-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/15-ce1-soustraire-petit/eleveai-maths-margo-cal-ce1-soustraire-petit-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/15-ce1-soustraire-petit/eleveai-maths-margo-cal-ce1-soustraire-petit-paysage-miniature.vignette.webp",
+  "titre": "Les oranges du marchand : soustraire en passant par la dizaine — Ti Margo — épisode 15 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_soustraire_inferieur_9&display=simple"
+ },
+ "margo-cal-ce1-soustraire-petit-short": {
+  "fichier": "ce1/maths/ti-margo/15-ce1-soustraire-petit/eleveai-maths-margo-cal-ce1-soustraire-petit-short.mp4",
+  "poster": "ce1/maths/ti-margo/15-ce1-soustraire-petit/eleveai-maths-margo-cal-ce1-soustraire-petit-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/15-ce1-soustraire-petit/eleveai-maths-margo-cal-ce1-soustraire-petit-short-miniature.vignette.webp",
+  "titre": "Les crêpes : soustraire en passant par la dizaine — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_soustraire_inferieur_9&display=simple"
+ },
+ "margo-cal-ce1-moitie-pair": {
+  "fichier": "ce1/maths/ti-margo/16-ce1-moitie-pair/eleveai-maths-margo-cal-ce1-moitie-pair-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/16-ce1-moitie-pair/eleveai-maths-margo-cal-ce1-moitie-pair-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/16-ce1-moitie-pair/eleveai-maths-margo-cal-ce1-moitie-pair-paysage-miniature.vignette.webp",
+  "titre": "Les fraises partagées : la moitié d'un nombre pair — Ti Margo — épisode 16 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_moitie_nombre_pair&display=simple"
+ },
+ "margo-cal-ce1-moitie-pair-short": {
+  "fichier": "ce1/maths/ti-margo/16-ce1-moitie-pair/eleveai-maths-margo-cal-ce1-moitie-pair-short.mp4",
+  "poster": "ce1/maths/ti-margo/16-ce1-moitie-pair/eleveai-maths-margo-cal-ce1-moitie-pair-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/16-ce1-moitie-pair/eleveai-maths-margo-cal-ce1-moitie-pair-short-miniature.vignette.webp",
+  "titre": "Les graines à planter : la moitié d'un nombre pair — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_moitie_nombre_pair&display=simple"
+ },
+ "margo-cal-ce1-decomposer": {
+  "fichier": "ce1/maths/ti-margo/17-ce1-decomposer/eleveai-maths-margo-cal-ce1-decomposer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/17-ce1-decomposer/eleveai-maths-margo-cal-ce1-decomposer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/17-ce1-decomposer/eleveai-maths-margo-cal-ce1-decomposer-paysage-miniature.vignette.webp",
+  "titre": "La tablette du chocolatier : multiplier en coupant le nombre — Ti Margo — épisode 17 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_distributivite&display=simple"
+ },
+ "margo-cal-ce1-decomposer-short": {
+  "fichier": "ce1/maths/ti-margo/17-ce1-decomposer/eleveai-maths-margo-cal-ce1-decomposer-short.mp4",
+  "poster": "ce1/maths/ti-margo/17-ce1-decomposer/eleveai-maths-margo-cal-ce1-decomposer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/17-ce1-decomposer/eleveai-maths-margo-cal-ce1-decomposer-short-miniature.vignette.webp",
+  "titre": "Les équipes de foot : multiplier en coupant le nombre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_distributivite&display=simple"
+ },
+ "margo-cal-ce1-calcul-defi": {
+  "fichier": "ce1/maths/ti-margo/18-ce1-calcul-defi/eleveai-maths-margo-cal-ce1-calcul-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/18-ce1-calcul-defi/eleveai-maths-margo-cal-ce1-calcul-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/18-ce1-calcul-defi/eleveai-maths-margo-cal-ce1-calcul-defi-paysage-miniature.vignette.webp",
+  "titre": "Le tir à l'arc : le défi du calcul mental — Ti Margo — épisode 18 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_defi&display=simple"
+ },
+ "margo-cal-ce1-calcul-defi-short": {
+  "fichier": "ce1/maths/ti-margo/18-ce1-calcul-defi/eleveai-maths-margo-cal-ce1-calcul-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/18-ce1-calcul-defi/eleveai-maths-margo-cal-ce1-calcul-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/18-ce1-calcul-defi/eleveai-maths-margo-cal-ce1-calcul-defi-short-miniature.vignette.webp",
+  "titre": "La chasse au trésor : le défi du calcul mental — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_defi&display=simple"
  }
 }

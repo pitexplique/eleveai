@@ -20,5 +20,7 @@ datées à partir du 09/10/2027 ; `lib/videos/videos-r2.json` + `bilans-videos.j
 
 ## État
 - [x] 29/11 : 18 micros, 36 voix validées ; socle (WAV, instants, séries, dessins contrôlés sur image de test).
-- [ ] 29/11 : trois filles : 01-06, 07-12, 13-18 (films → -ql → HD sous verrou → planches HD → miniatures sources → commit de leurs films).
-- [ ] Branchement.
+- [x] 29/11 : trois filles : 01-06, 07-12, 13-18 (films → -ql → HD sous verrou → planches HD → miniatures sources → commit de leurs films) ; 36 HD relues et bonnes (mères 3 et 4).
+- [x] 29/11 ~12 h (mère n° 5) : BRANCHÉ. Gabarit A des 18 shorts (planche regardée), vignettes webp, R2 `ce1/maths/ti-margo/<num>-ce1-<ep>/` (108 fichiers, rclone check 0 différence)
+  + copie `manim/sorties/ce1/maths/ti-margo/` ; manifeste 36 entrées datées 09/10 → 26/10/2027 (une paire par jour) ; videos-r2 +36, bilans-videos +36,
+  grille des miniatures +18 ; coach : 36 lignes notion_ressources (18 micros). Pas poussé (Frédéric pousse lui-même).

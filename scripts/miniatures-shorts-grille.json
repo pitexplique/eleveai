@@ -1981,5 +1981,365 @@
   "cm2-suite-continuer-short": {"question": ["1 ; 0,9 ; 0,8…", "et après ?"], "accroche": "", "calcul": [["1 ; 0,9 ; 0,8", "blanc", 120], ["0,99 ?", "rouge", 150]], "ceinture": "orange"},
   "cm2-suite-regle-short": {"question": ["2, 5, 11, 23…", "quelle règle ?"], "accroche": "", "calcul": [["2 5 11 23", "blanc", 140], ["+ 3 ?", "rouge", 150]], "ceinture": "verte"},
   "cm2-suite-croissante-short": {"question": ["1,2 ; 1,8 ; 2,5 ; 2,3 kg…", "le chiot grandit ?"], "accroche": "", "calcul": [["1,2 ; 1,8 ; 2,5 ; 2,3", "blanc", 80], ["croissante ?", "rouge", 125]], "ceinture": "orange"},
-  "cm2-suite-defi-short": {"question": ["1, 2, 4, 8 couches…", "et 10 pliages ?"], "accroche": "", "calcul": [["1 2 4 8", "blanc", 150], ["20 ?", "rouge", 160]], "ceinture": "verte"}
+  "cm2-suite-defi-short": {"question": ["1, 2, 4, 8 couches…", "et 10 pliages ?"], "accroche": "", "calcul": [["1 2 4 8", "blanc", 150], ["20 ?", "rouge", 160]], "ceinture": "verte"},
+  "margo-cal-ce1-add-posee-short": {
+    "question": [
+      "38 œufs le matin,",
+      "24 œufs le soir :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "38 + 24 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "62 ? 512 ? 52 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-sous-posee-short": {
+    "question": [
+      "70 perles,",
+      "j'en prends 23 :"
+    ],
+    "accroche": "COMBIEN EN RESTE ?",
+    "calcul": [
+      [
+        "70 − 23 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "53 ? 57 ? 47 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-terme-manquant-short": {
+    "question": [
+      "40 croissants à faire,",
+      "26 déjà faits :"
+    ],
+    "accroche": "COMBIEN ENCORE ?",
+    "calcul": [
+      [
+        "26 + … = 40",
+        "blanc",
+        150
+      ],
+      [
+        "66 ? 14 ? 24 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-estimer-short": {
+    "question": [
+      "198 glaces samedi,",
+      "203 dimanche :"
+    ],
+    "accroche": "ENVIRON COMBIEN ?",
+    "calcul": [
+      [
+        "198 + 203 ≈ ?",
+        "blanc",
+        150
+      ],
+      [
+        "200 ? 400 ? 300 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-add-sous-defi-short": {
+    "question": [
+      "40 pommes, 9 tombent,",
+      "j'en cueille 11 :"
+    ],
+    "accroche": "COMBIEN SUR L'ARBRE ?",
+    "calcul": [
+      [
+        "40 − 9 − 11 = ?",
+        "blanc",
+        140
+      ],
+      [
+        "20 ? 60 ? 31 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-tables-add-short": {
+    "question": [
+      "7 points au basket,",
+      "puis encore 6 :"
+    ],
+    "accroche": "COMBIEN DE POINTS ?",
+    "calcul": [
+      [
+        "7 + 6 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "12 ? 14 ? 13 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-tables-mult-short": {
+    "question": [
+      "5 chats,",
+      "4 pattes chacun :"
+    ],
+    "accroche": "COMBIEN DE PATTES ?",
+    "calcul": [
+      [
+        "5 × 4 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "9 ? 25 ? 20 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-faits-mult-short": {
+    "question": [
+      "200 arbres de chaque",
+      "côté du chemin :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "le double de 200",
+        "blanc",
+        130
+      ],
+      [
+        "400 ? 202 ? 40 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-doubles-moities-short": {
+    "question": [
+      "9 paires",
+      "de chaussettes :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "le double de 9",
+        "blanc",
+        140
+      ],
+      [
+        "11 ? 18 ? 9 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-complements-short": {
+    "question": [
+      "J'ai couru 82 mètres",
+      "sur 100 :"
+    ],
+    "accroche": "COMBIEN ENCORE ?",
+    "calcul": [
+      [
+        "82 + … = 100",
+        "blanc",
+        150
+      ],
+      [
+        "28 ? 8 ? 18 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-dizaines-centaines-short": {
+    "question": [
+      "312 images,",
+      "on m'en offre 100 :"
+    ],
+    "accroche": "COMBIEN D'IMAGES ?",
+    "calcul": [
+      [
+        "312 + 100 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "412 ? 313 ? 322 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-fois-10-short": {
+    "question": [
+      "12 danseurs,",
+      "10 doigts chacun :"
+    ],
+    "accroche": "COMBIEN DE DOIGTS ?",
+    "calcul": [
+      [
+        "12 × 10 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "22 ? 120 ? 102 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-ajouter-9-short": {
+    "question": [
+      "J'ai lu 62 pages,",
+      "encore 19 ce soir :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "62 + 19 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "82 ? 81 ? 83 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-soustraire-9-short": {
+    "question": [
+      "30 poissons,",
+      "9 changent de bassin :"
+    ],
+    "accroche": "COMBIEN EN RESTE ?",
+    "calcul": [
+      [
+        "30 − 9 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "21 ? 19 ? 20 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-soustraire-petit-short": {
+    "question": [
+      "23 crêpes,",
+      "on en mange 5 :"
+    ],
+    "accroche": "COMBIEN EN RESTE ?",
+    "calcul": [
+      [
+        "23 − 5 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "22 ? 18 ? 28 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-moitie-pair-short": {
+    "question": [
+      "84 graines",
+      "pour 2 amis :"
+    ],
+    "accroche": "COMBIEN CHACUN ?",
+    "calcul": [
+      [
+        "la moitié de 84",
+        "blanc",
+        130
+      ],
+      [
+        "42 ? 44 ? 82 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-decomposer-short": {
+    "question": [
+      "3 équipes",
+      "de 11 joueurs :"
+    ],
+    "accroche": "COMBIEN DE JOUEURS ?",
+    "calcul": [
+      [
+        "3 × 11 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "31 ? 14 ? 33 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-ce1-calcul-defi-short": {
+    "question": [
+      "Le double de 25,",
+      "puis encore 19 :"
+    ],
+    "accroche": "DÉFI ÉCLAIR !",
+    "calcul": [
+      [
+        "double de 25 + 19",
+        "blanc",
+        120
+      ],
+      [
+        "70 ? 44 ? 69 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  }
 }
