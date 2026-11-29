@@ -125682,6 +125682,1067 @@
         "jeux-defis",
         "nature-ecologie"
       ]
+    },
+    {
+      "id": "cm1-suite-continuer",
+      "pas_avant": "2027-11-05",
+      "notionId": "suite",
+      "microId": "suite_continuer",
+      "classe": "cm1",
+      "ceinture": "orange",
+      "serie": "Maths CM1",
+      "type": "longue",
+      "fichier": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-paysage.mp4",
+      "miniature": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-paysage-miniature.png",
+      "titre": "Les stands d'eau de la course : continuer une suite — Suites de nombres — épisode 1 · Maths CM1",
+      "accroche": "C'est la course de la ville ! Un stand d'eau attend les coureurs tous les 2,5 km : 2,5 ; 5 ; 7,5… Où est le suivant ?\n\nDans cette vidéo :\n• avec des décimaux : 2,5 ; 5 ; 7,5 ; 10 (on ajoute 2,5)\n• avec des grands nombres : 120 000, 140 000, 160 000 (on ajoute 20 000)\n• je cherche l'écart, je l'ajoute ou je l'enlève, et je continue\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_continuer&display=simple\n\n🦎 Épisode 1 de la série Suites de nombres d'EleveAI, en CM1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La course de la ville"
+        ],
+        [
+          "00:09",
+          "Les stands : + 2,5 km"
+        ],
+        [
+          "00:19",
+          "Les grands nombres : + 20 000"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "01:01",
+          "Question 2"
+        ],
+        [
+          "01:35",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "continuer une suite",
+        "nombres décimaux",
+        "grands nombres",
+        "écart",
+        "course",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "0,5 ; 1 ; 1,5 ; 2… Et après ?",
+          "choix": [
+            "2,1",
+            "2,5",
+            "3"
+          ],
+          "reponse": 1,
+          "explication": "On ajoute 0,5 : 2 + 0,5 = 2,5."
+        },
+        {
+          "t": "01:01",
+          "question": "90 000, 85 000, 80 000… Et après ?",
+          "choix": [
+            "75 000",
+            "79 000",
+            "85 000"
+          ],
+          "reponse": 0,
+          "explication": "On enlève 5 000 à chaque fois : 75 000."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm1-suite-continuer-short",
+      "pas_avant": "2027-11-05",
+      "notionId": "suite",
+      "microId": "suite_continuer",
+      "classe": "cm1",
+      "ceinture": "orange",
+      "serie": "Maths CM1",
+      "type": "short",
+      "renvoie_vers": "cm1-suite-continuer",
+      "fichier": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-short.mp4",
+      "miniature": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-short-miniature.png",
+      "titre": "0,2 ; 0,4 ; 0,6 m : où sera l'escargot ? — CM1 #Shorts",
+      "accroche": "Le marathon de l'escargot ! 0,2 m, 0,4, 0,6… Il fonce ! Où sera-t-il ensuite ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n👉 À toi : 1 000 000, 900 000, 800 000… Et après ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_continuer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cm1",
+      "tags": [
+        "continuer une suite",
+        "escargot",
+        "nombres décimaux",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "0,2 ; 0,4 ; 0,6 m… Où sera l'escargot ensuite ?",
+          "choix": [
+            "0,7",
+            "1,2",
+            "0,8"
+          ],
+          "reponse": 2,
+          "explication": "Il avance de 0,2 m : 0,6 + 0,2 = 0,8."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm1-suite-regle",
+      "pas_avant": "2027-11-06",
+      "notionId": "suite",
+      "microId": "suite_regle",
+      "classe": "cm1",
+      "ceinture": "orange",
+      "serie": "Maths CM1",
+      "type": "longue",
+      "fichier": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-paysage.mp4",
+      "miniature": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-paysage-miniature.png",
+      "titre": "Détective des suites : trouver la règle — Suites de nombres — épisode 2 · Maths CM1",
+      "accroche": "Aujourd'hui, Ti Margo est détective des suites. Sa mission : trouver la règle cachée de 3, 6, 12, 24.\n\nDans cette vidéo :\n• 3, 6, 12, 24 : les écarts grandissent, la règle est × 2\n• 800, 400, 200, 100 : la règle est ÷ 2\n• ajouter, enlever, multiplier ou diviser ? je teste la règle sur TOUS les nombres\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_regle&display=simple\n\n🦎 Épisode 2 de la série Suites de nombres d'EleveAI, en CM1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le détective des suites"
+        ],
+        [
+          "00:09",
+          "Multiplier par 2"
+        ],
+        [
+          "00:23",
+          "Diviser par 2"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:09",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "règle d'une suite",
+        "multiplier par 2",
+        "diviser par 2",
+        "détective",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "7, 11, 15, 19. Quelle est la règle ?",
+          "choix": [
+            "multiplier par 2",
+            "ajouter 3",
+            "ajouter 4"
+          ],
+          "reponse": 2,
+          "explication": "7 + 4 = 11, 11 + 4 = 15 : on ajoute 4."
+        },
+        {
+          "t": "01:09",
+          "question": "640, 320, 160. Quelle est la règle ?",
+          "choix": [
+            "enlever 320",
+            "diviser par 2",
+            "enlever 100"
+          ],
+          "reponse": 1,
+          "explication": "Enlever 320 marche une fois, pas deux. Diviser par 2 marche toujours."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "cinema-series"
+      ]
+    },
+    {
+      "id": "cm1-suite-regle-short",
+      "pas_avant": "2027-11-06",
+      "notionId": "suite",
+      "microId": "suite_regle",
+      "classe": "cm1",
+      "ceinture": "orange",
+      "serie": "Maths CM1",
+      "type": "short",
+      "renvoie_vers": "cm1-suite-regle",
+      "fichier": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-short.mp4",
+      "miniature": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-short-miniature.png",
+      "titre": "10, 20, 40, 80 : on ajoute 10 ? — CM1 #Shorts",
+      "accroche": "Mon copain dit : 10, 20, 40, 80… on ajoute 10 ! Tu es sûr ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n👉 À toi : 3, 9, 27… Quelle est la règle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_regle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cm1",
+      "tags": [
+        "règle d'une suite",
+        "doubler",
+        "piège",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "10, 20, 40, 80 : « on ajoute 10 ». A-t-il raison ?",
+          "choix": [
+            "non, on multiplie par 2",
+            "oui, on ajoute 10",
+            "non, on ajoute 20"
+          ],
+          "reponse": 0,
+          "explication": "De 20 à 40, on n'ajoute pas 10 : on double à chaque fois."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "cinema-series"
+      ]
+    },
+    {
+      "id": "cm1-suite-croissante",
+      "pas_avant": "2027-11-07",
+      "notionId": "suite",
+      "microId": "suite_croissante_decroissante",
+      "classe": "cm1",
+      "ceinture": "jaune",
+      "serie": "Maths CM1",
+      "type": "longue",
+      "fichier": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-paysage.mp4",
+      "miniature": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-paysage-miniature.png",
+      "titre": "Le gâteau refroidit : suite croissante ou décroissante ? — Suites de nombres — épisode 3 · Maths CM1",
+      "accroche": "Le gâteau sort du four ! Ti Margo surveille sa température : 180 °C, 120, 80, 40. Ça monte ou ça descend ?\n\nDans cette vidéo :\n• décroissante : chaque nombre est plus petit que le précédent (le gâteau refroidit)\n• croissante : chaque nombre est plus grand (ma taille, 1,10 m ; 1,16 ; 1,22)\n• je compare chaque nombre au précédent\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_croissante_decroissante&display=simple\n\n🦎 Épisode 3 de la série Suites de nombres d'EleveAI, en CM1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le gâteau sort du four"
+        ],
+        [
+          "00:08",
+          "180, 120, 80, 40 °C : décroissante"
+        ],
+        [
+          "00:18",
+          "Ma taille : croissante"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "01:04",
+          "Question 2"
+        ],
+        [
+          "01:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "suite croissante",
+        "suite décroissante",
+        "comparer des décimaux",
+        "gâteau",
+        "température",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "2,5 ; 2,8 ; 3,1 ; 3,4. Cette suite est…",
+          "choix": [
+            "croissante",
+            "décroissante",
+            "ni l'une ni l'autre"
+          ],
+          "reponse": 0,
+          "explication": "Chaque nombre est plus grand que le précédent : croissante."
+        },
+        {
+          "t": "01:04",
+          "question": "12, 12, 12, 12. Cette suite est…",
+          "choix": [
+            "croissante",
+            "décroissante",
+            "ni croissante ni décroissante"
+          ],
+          "reponse": 2,
+          "explication": "Les nombres ne montent pas et ne descendent pas : ni croissante, ni décroissante."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm1-suite-croissante-short",
+      "pas_avant": "2027-11-07",
+      "notionId": "suite",
+      "microId": "suite_croissante_decroissante",
+      "classe": "cm1",
+      "ceinture": "jaune",
+      "serie": "Maths CM1",
+      "type": "short",
+      "renvoie_vers": "cm1-suite-croissante",
+      "fichier": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-short.mp4",
+      "miniature": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-short-miniature.png",
+      "titre": "5, 9, 7, 11 °C : le thermomètre fou ! — CM1 #Shorts",
+      "accroche": "Mon thermomètre est fou ! 5 °C, 9, 7, 11. Il fait le yo-yo ! Cette suite est croissante, décroissante, ou ni l'une ni l'autre ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n👉 À toi : invente une suite décroissante de 5 nombres. Écris-la en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_croissante_decroissante&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cm1",
+      "tags": [
+        "suite croissante",
+        "suite décroissante",
+        "thermomètre",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "5, 9, 7, 11. Cette suite est…",
+          "choix": [
+            "croissante",
+            "ni l'une ni l'autre",
+            "décroissante"
+          ],
+          "reponse": 1,
+          "explication": "Ça monte, ça descend, ça remonte : ni croissante, ni décroissante."
+        }
+      ],
+      "centres": [
+        "meteo-climat",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm1-suite-defi",
+      "pas_avant": "2027-11-08",
+      "notionId": "suite",
+      "microId": "suite_defi",
+      "classe": "cm1",
+      "ceinture": "orange",
+      "serie": "Maths CM1",
+      "type": "longue",
+      "fichier": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-paysage.mp4",
+      "miniature": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-paysage-miniature.png",
+      "titre": "Randonnée au Piton des Neiges : le défi des suites — Suites de nombres — épisode 4 · Maths CM1",
+      "accroche": "Randonnée au Piton des Neiges ! Un panneau tous les 500 m : 500, 1 000, 1 500… Le refuge est loin !\n\nDans cette vidéo :\n• 500, 1 000, 1 500 : chaque panneau ajoute 500 m\n• pour aller loin, je compte les sauts\n• pour revenir au début, je fais l'opération inverse (× 2 → ÷ 2)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_defi&display=simple\n\n🦎 Épisode 4 de la série Suites de nombres d'EleveAI, en CM1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Randonnée au Piton des Neiges"
+        ],
+        [
+          "00:10",
+          "Un panneau tous les 500 m"
+        ],
+        [
+          "00:20",
+          "Compter les sauts, faire l'inverse"
+        ],
+        [
+          "00:28",
+          "Question 1"
+        ],
+        [
+          "01:00",
+          "Question 2"
+        ],
+        [
+          "01:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "rang",
+        "opération inverse",
+        "Piton des Neiges",
+        "randonnée",
+        "La Réunion",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "500, 1 000, 1 500… À combien de mètres est le dixième panneau ?",
+          "choix": [
+            "5 000",
+            "1 000",
+            "4 500"
+          ],
+          "reponse": 0,
+          "explication": "10 panneaux de 500 m : 5 000 m."
+        },
+        {
+          "t": "01:00",
+          "question": "On multiplie par 2 à chaque fois. Le troisième nombre est 36. Quel est le premier ?",
+          "choix": [
+            "18",
+            "9",
+            "32"
+          ],
+          "reponse": 1,
+          "explication": "Je divise par 2 pour revenir : 36, 18, 9."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm1-suite-defi-short",
+      "pas_avant": "2027-11-08",
+      "notionId": "suite",
+      "microId": "suite_defi",
+      "classe": "cm1",
+      "ceinture": "orange",
+      "serie": "Maths CM1",
+      "type": "short",
+      "renvoie_vers": "cm1-suite-defi",
+      "fichier": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-short.mp4",
+      "miniature": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-short-miniature.png",
+      "titre": "1,5 ; 3 ; ? ; 12 ; 24 : le nombre disparu — CM1 #Shorts",
+      "accroche": "Un nombre a disparu de ma suite ! 1,5 ; 3 ; un trou ; 12 ; 24. Quel nombre manque ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n👉 À toi : 1 000, 500, 250… Et après ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cm1",
+      "tags": [
+        "défi",
+        "nombre manquant",
+        "doubler",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "1,5 ; 3 ; ? ; 12 ; 24. Quel nombre manque ?",
+          "choix": [
+            "4,5",
+            "6,5",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "On double : 3 × 2 = 6, 6 × 2 = 12."
+        }
+      ],
+      "centres": [
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm2-suite-continuer",
+      "pas_avant": "2027-11-09",
+      "notionId": "suite",
+      "microId": "suite_continuer",
+      "classe": "cm2",
+      "ceinture": "orange",
+      "serie": "Maths CM2",
+      "type": "longue",
+      "fichier": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-paysage.mp4",
+      "miniature": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-paysage-miniature.png",
+      "titre": "Le saut en longueur : continuer une suite de décimaux — Suites de nombres — épisode 1 · Maths CM2",
+      "accroche": "Ti Margo s'entraîne au saut en longueur : à chaque essai, un quart de mètre plus loin. 2,25 m ; 2,5 ; 2,75… et ensuite ?\n\nDans cette vidéo :\n• 2,25 ; 2,5 ; 2,75 ; 3 : j'ajoute 0,25\n• 10 ; 9,5 ; 9 ; 8,5 : j'enlève 0,5\n• même avec des millions, je trouve l'écart ; attention aux virgules quand on passe l'unité !\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_continuer&display=simple\n\n🦎 Épisode 1 de la série Suites de nombres d'EleveAI, en CM2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le saut en longueur"
+        ],
+        [
+          "00:09",
+          "2,25 ; 2,5 ; 2,75 : + 0,25"
+        ],
+        [
+          "00:21",
+          "En reculant : − 0,5"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:42",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "continuer une suite",
+        "nombres décimaux",
+        "millions",
+        "écart",
+        "saut en longueur",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "1,25 ; 1,5 ; 1,75… Et après ?",
+          "choix": [
+            "1,100",
+            "1,80",
+            "2"
+          ],
+          "reponse": 2,
+          "explication": "1,75 + 0,25 = 2. Pas 1,100 !"
+        },
+        {
+          "t": "01:07",
+          "question": "2 000 000 ; 1 800 000 ; 1 600 000… Et après ?",
+          "choix": [
+            "1 500 000",
+            "1 400 000",
+            "2 200 000"
+          ],
+          "reponse": 1,
+          "explication": "On enlève 200 000 à chaque fois : 1 400 000."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm2-suite-continuer-short",
+      "pas_avant": "2027-11-09",
+      "notionId": "suite",
+      "microId": "suite_continuer",
+      "classe": "cm2",
+      "ceinture": "orange",
+      "serie": "Maths CM2",
+      "type": "short",
+      "renvoie_vers": "cm2-suite-continuer",
+      "fichier": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-short.mp4",
+      "miniature": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-short-miniature.png",
+      "titre": "1 ; 0,9 ; 0,8… le compte à rebours de la fusée — CM2 #Shorts",
+      "accroche": "Compte à rebours de ma fusée, en dixièmes de seconde ! 1 ; 0,9 ; 0,8… Et après ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n👉 À toi : 100 000, 250 000, 400 000… Et après ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_continuer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cm2",
+      "tags": [
+        "continuer une suite",
+        "dixièmes",
+        "fusée",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "1 ; 0,9 ; 0,8… Et après ?",
+          "choix": [
+            "0,7",
+            "0,99",
+            "0,6"
+          ],
+          "reponse": 0,
+          "explication": "On enlève un dixième : 0,8 − 0,1 = 0,7."
+        }
+      ],
+      "centres": [
+        "espace",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm2-suite-regle",
+      "pas_avant": "2027-11-10",
+      "notionId": "suite",
+      "microId": "suite_regle",
+      "classe": "cm2",
+      "ceinture": "verte",
+      "serie": "Maths CM2",
+      "type": "longue",
+      "fichier": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-paysage.mp4",
+      "miniature": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-paysage-miniature.png",
+      "titre": "La feuille pliée : trouver la règle, × 2 ou ÷ 10 — Suites de nombres — épisode 2 · Maths CM2",
+      "accroche": "Ti Margo plie une feuille en deux, encore et encore. Combien de couches de papier ?\n\nDans cette vidéo :\n• 2, 4, 8, 16 couches : la règle est × 2\n• 50 000, 5 000, 500 : la règle est ÷ 10\n• ajouter, enlever, multiplier ou diviser : je teste la règle sur toutes les paires\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_regle&display=simple\n\n🦎 Épisode 2 de la série Suites de nombres d'EleveAI, en CM2.",
+      "chapitres": [
+        [
+          "00:00",
+          "La feuille pliée en deux"
+        ],
+        [
+          "00:08",
+          "2, 4, 8, 16 : × 2"
+        ],
+        [
+          "00:19",
+          "50 000, 5 000, 500 : ÷ 10"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "règle d'une suite",
+        "multiplier",
+        "diviser par 10",
+        "pliage",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture verte",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "4, 12, 36, 108. Quelle est la règle ?",
+          "choix": [
+            "multiplier par 3",
+            "ajouter 8",
+            "multiplier par 2"
+          ],
+          "reponse": 0,
+          "explication": "4 × 3 = 12, 12 × 3 = 36 : on multiplie par 3."
+        },
+        {
+          "t": "01:07",
+          "question": "7 000, 700, 70, 7. Quelle est la règle ?",
+          "choix": [
+            "enlever 6 300",
+            "diviser par 2",
+            "diviser par 10"
+          ],
+          "reponse": 2,
+          "explication": "7 000 ÷ 10 = 700, puis 70, puis 7."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm2-suite-regle-short",
+      "pas_avant": "2027-11-10",
+      "notionId": "suite",
+      "microId": "suite_regle",
+      "classe": "cm2",
+      "ceinture": "verte",
+      "serie": "Maths CM2",
+      "type": "short",
+      "renvoie_vers": "cm2-suite-regle",
+      "fichier": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-short.mp4",
+      "miniature": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-short-miniature.png",
+      "titre": "2, 5, 11, 23 : la règle cachée en deux étapes — CM2 #Shorts",
+      "accroche": "Énigme du jour : 2, 5, 11, 23. Une règle cachée en deux étapes ! Laquelle ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\n👉 À toi : 1, 4, 9, 16… Quel nombre vient après ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_regle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cm2",
+      "tags": [
+        "règle d'une suite",
+        "énigme",
+        "deux étapes",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture verte",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "2, 5, 11, 23. Quelle est la règle ?",
+          "choix": [
+            "ajouter 3",
+            "doubler, puis ajouter 1",
+            "multiplier par 3"
+          ],
+          "reponse": 1,
+          "explication": "2 × 2 + 1 = 5, 5 × 2 + 1 = 11 : doubler, puis ajouter 1."
+        }
+      ],
+      "centres": [
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm2-suite-croissante",
+      "pas_avant": "2027-11-11",
+      "notionId": "suite",
+      "microId": "suite_croissante_decroissante",
+      "classe": "cm2",
+      "ceinture": "orange",
+      "serie": "Maths CM2",
+      "type": "longue",
+      "fichier": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-paysage.mp4",
+      "miniature": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-paysage-miniature.png",
+      "titre": "Mes temps au 100 m : suite croissante ou décroissante ? — Suites de nombres — épisode 3 · Maths CM2",
+      "accroche": "Ti Margo chronomètre ses 100 m : 15,2 s ; 14,8 ; 14,5. Il progresse ! Mais la suite est-elle croissante ?\n\nDans cette vidéo :\n• 15,2 ; 14,8 ; 14,5 : les temps descendent, la suite est décroissante (et je cours plus vite !)\n• croissante : chaque nombre est plus grand ; une seule descente, et elle ne l'est plus\n• comparer des décimaux : chiffre par chiffre après la virgule (3,99 < 4)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_croissante_decroissante&display=simple\n\n🦎 Épisode 3 de la série Suites de nombres d'EleveAI, en CM2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Mes temps au 100 m"
+        ],
+        [
+          "00:11",
+          "Les temps descendent : décroissante"
+        ],
+        [
+          "00:19",
+          "Une seule descente suffit"
+        ],
+        [
+          "00:28",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "suite croissante",
+        "suite décroissante",
+        "comparer des décimaux",
+        "course",
+        "chronomètre",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "0,5 ; 0,45 ; 0,4 ; 0,35. Cette suite est…",
+          "choix": [
+            "croissante",
+            "décroissante",
+            "ni l'une ni l'autre"
+          ],
+          "reponse": 1,
+          "explication": "0,45 est plus petit que 0,5 : chaque nombre baisse, décroissante."
+        },
+        {
+          "t": "01:07",
+          "question": "3,9 ; 3,99 ; 4 ; 4,1. Cette suite est…",
+          "choix": [
+            "croissante",
+            "décroissante",
+            "ni l'une ni l'autre"
+          ],
+          "reponse": 0,
+          "explication": "3,99 est juste en dessous de 4 : chaque nombre monte, croissante."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm2-suite-croissante-short",
+      "pas_avant": "2027-11-11",
+      "notionId": "suite",
+      "microId": "suite_croissante_decroissante",
+      "classe": "cm2",
+      "ceinture": "orange",
+      "serie": "Maths CM2",
+      "type": "short",
+      "renvoie_vers": "cm2-suite-croissante",
+      "fichier": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-short.mp4",
+      "miniature": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-short-miniature.png",
+      "titre": "1,2 ; 1,8 ; 2,5 ; 2,3 kg : le chiot grandit ? — CM2 #Shorts",
+      "accroche": "Je pèse mon chiot chaque mois : 1,2 kg ; 1,8 ; 2,5… puis 2,3 ! Oups, il a joué au foot ! Cette suite est-elle croissante ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n👉 À toi : invente une suite décroissante avec des nombres à virgule. Écris-la en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_croissante_decroissante&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cm2",
+      "tags": [
+        "suite croissante",
+        "chiot",
+        "nombres décimaux",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:13",
+          "question": "1,2 ; 1,8 ; 2,5 ; 2,3. Cette suite est…",
+          "choix": [
+            "croissante",
+            "décroissante",
+            "ni l'une ni l'autre"
+          ],
+          "reponse": 2,
+          "explication": "Une seule descente, et elle n'est plus croissante : ni l'une ni l'autre."
+        }
+      ],
+      "centres": [
+        "chiens-chats",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "cm2-suite-defi",
+      "pas_avant": "2027-11-12",
+      "notionId": "suite",
+      "microId": "suite_defi",
+      "classe": "cm2",
+      "ceinture": "verte",
+      "serie": "Maths CM2",
+      "type": "longue",
+      "fichier": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-paysage.mp4",
+      "miniature": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-paysage-miniature.png",
+      "titre": "Escape game : le 10e, le 20e nombre d'une suite — Suites de nombres — épisode 4 · Maths CM2",
+      "accroche": "Escape game ! Pour ouvrir chaque porte, il faut résoudre une suite : 3, 7, 11, 15… Quel est le dixième nombre ?\n\nDans cette vidéo :\n• du premier au dixième nombre, il y a 9 sauts (un de moins que le rang)\n• 3 + 9 × 4 = 39 : je ne compte pas un par un\n• pour remonter, je fais l'opération inverse (÷ 2 → × 2)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_defi&display=simple\n\n🦎 Épisode 4 de la série Suites de nombres d'EleveAI, en CM2.",
+      "chapitres": [
+        [
+          "00:00",
+          "L'escape game"
+        ],
+        [
+          "00:08",
+          "Du 1er au 10e : 9 sauts"
+        ],
+        [
+          "00:20",
+          "9 sauts de 4 : 39, sans compter un par un"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "01:05",
+          "Question 2"
+        ],
+        [
+          "01:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "rang",
+        "escape game",
+        "opération inverse",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture verte",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "2, 5, 8, 11… On ajoute 3. Quel est le vingtième nombre ?",
+          "choix": [
+            "60",
+            "62",
+            "59"
+          ],
+          "reponse": 2,
+          "explication": "19 sauts de 3 : 57. 2 + 57 = 59."
+        },
+        {
+          "t": "01:05",
+          "question": "On divise par 2 à chaque fois. Le quatrième nombre est 12,5. Quel est le premier ?",
+          "choix": [
+            "100",
+            "50",
+            "25"
+          ],
+          "reponse": 0,
+          "explication": "Je remonte en multipliant par 2 : 25, 50, 100."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "jeux-video"
+      ]
+    },
+    {
+      "id": "cm2-suite-defi-short",
+      "pas_avant": "2027-11-12",
+      "notionId": "suite",
+      "microId": "suite_defi",
+      "classe": "cm2",
+      "ceinture": "verte",
+      "serie": "Maths CM2",
+      "type": "short",
+      "renvoie_vers": "cm2-suite-defi",
+      "fichier": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-short.mp4",
+      "miniature": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-short-miniature.png",
+      "titre": "Je plie une feuille 10 fois : combien de couches ? — CM2 #Shorts",
+      "accroche": "Je plie une feuille en deux. 1 couche, 2, 4, 8… Et si je la plie dix fois ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\n👉 À toi : combien de couches après onze pliages ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #cm2",
+      "tags": [
+        "défi",
+        "doubler",
+        "pliage",
+        "puissances de 2",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture verte",
+        "maths",
+        "CM2",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Combien de couches après dix pliages ?",
+          "choix": [
+            "20",
+            "1 024",
+            "100"
+          ],
+          "reponse": 1,
+          "explication": "On double dix fois : 2, 4, 8, 16, 32, 64, 128, 256, 512, 1 024."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
     }
   ]
 }

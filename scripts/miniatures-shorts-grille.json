@@ -1973,5 +1973,13 @@
   "ce2-suite-continuer-short": {"question": ["2 000, 4 000, 6 000…", "et ensuite ?"], "accroche": "TU PARIES ?", "calcul": [["2 000 4 000 6 000", "blanc", 100], ["6 001 ?", "rouge", 140]], "ceinture": "jaune"},
   "ce2-suite-regle-short": {"question": ["1, 2, 4, 8 parts…", "quelle règle ?"], "accroche": "TU PARIES ?", "calcul": [["1 2 4 8", "blanc", 150], ["+ 2 ?", "rouge", 150]], "ceinture": "jaune"},
   "ce2-suite-croissante-short": {"question": ["100, 300, 600, 1 000 m…", "le ballon monte !"], "accroche": "TU PARIES ?", "calcul": [["100 300 600 1 000", "blanc", 95], ["décroissante ?", "rouge", 120]], "ceinture": "jaune"},
-  "ce2-suite-defi-short": {"question": ["1, 2, 4, 8, 16 bulles…", "et ensuite ?"], "accroche": "TU PARIES ?", "calcul": [["1 2 4 8 16", "blanc", 130], ["24 ?", "rouge", 150]], "ceinture": "orange"}
+  "ce2-suite-defi-short": {"question": ["1, 2, 4, 8, 16 bulles…", "et ensuite ?"], "accroche": "TU PARIES ?", "calcul": [["1 2 4 8 16", "blanc", 130], ["24 ?", "rouge", 150]], "ceinture": "orange"},
+  "cm1-suite-continuer-short": {"question": ["0,2 ; 0,4 ; 0,6…", "et ensuite ?"], "accroche": "TU PARIES ?", "calcul": [["0,6 + 0,2", "blanc", 120], ["0,7 ?", "rouge", 150]], "ceinture": "orange"},
+  "cm1-suite-regle-short": {"question": ["10, 20, 40, 80…", "on ajoute 10 ?"], "accroche": "TU PARIES ?", "calcul": [["20 → 40", "blanc", 120], ["+ 10 ?", "rouge", 150]], "ceinture": "orange"},
+  "cm1-suite-croissante-short": {"question": ["5, 9, 7, 11…", "cette suite est…"], "accroche": "TU PARIES ?", "calcul": [["5 < 9 > 7 < 11", "blanc", 110], ["croissante ?", "rouge", 130]], "ceinture": "jaune"},
+  "cm1-suite-defi-short": {"question": ["1,5 ; 3 ; ? ; 12 ; 24", "quel nombre manque ?"], "accroche": "", "calcul": [["3 → ? → 12", "blanc", 120], ["4,5 ?", "rouge", 150]], "ceinture": "orange"},
+  "cm2-suite-continuer-short": {"question": ["1 ; 0,9 ; 0,8…", "et après ?"], "accroche": "", "calcul": [["1 ; 0,9 ; 0,8", "blanc", 120], ["0,99 ?", "rouge", 150]], "ceinture": "orange"},
+  "cm2-suite-regle-short": {"question": ["2, 5, 11, 23…", "quelle règle ?"], "accroche": "", "calcul": [["2 5 11 23", "blanc", 140], ["+ 3 ?", "rouge", 150]], "ceinture": "verte"},
+  "cm2-suite-croissante-short": {"question": ["1,2 ; 1,8 ; 2,5 ; 2,3 kg…", "le chiot grandit ?"], "accroche": "", "calcul": [["1,2 ; 1,8 ; 2,5 ; 2,3", "blanc", 80], ["croissante ?", "rouge", 125]], "ceinture": "orange"},
+  "cm2-suite-defi-short": {"question": ["1, 2, 4, 8 couches…", "et 10 pliages ?"], "accroche": "", "calcul": [["1 2 4 8", "blanc", 150], ["20 ?", "rouge", 160]], "ceinture": "verte"}
 }

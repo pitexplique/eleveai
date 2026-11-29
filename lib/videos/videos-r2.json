@@ -20697,5 +20697,149 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_defi&display=simple"
+ },
+ "cm2-suite-continuer": {
+  "fichier": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-paysage.mp4",
+  "poster": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-paysage-miniature.png",
+  "vignette": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-paysage-miniature.vignette.webp",
+  "titre": "Le saut en longueur : continuer une suite de décimaux — Suites de nombres — épisode 1 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_continuer&display=simple"
+ },
+ "cm2-suite-continuer-short": {
+  "fichier": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-short.mp4",
+  "poster": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-short-miniature.png",
+  "vignette": "cm2/maths/suite/01-continuer/eleveai-maths-cm2-suite-continuer-short-miniature.vignette.webp",
+  "titre": "1 ; 0,9 ; 0,8… le compte à rebours de la fusée — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_continuer&display=simple"
+ },
+ "cm2-suite-regle": {
+  "fichier": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-paysage.mp4",
+  "poster": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-paysage-miniature.png",
+  "vignette": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-paysage-miniature.vignette.webp",
+  "titre": "La feuille pliée : trouver la règle, × 2 ou ÷ 10 — Suites de nombres — épisode 2 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_regle&display=simple"
+ },
+ "cm2-suite-regle-short": {
+  "fichier": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-short.mp4",
+  "poster": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-short-miniature.png",
+  "vignette": "cm2/maths/suite/02-regle/eleveai-maths-cm2-suite-regle-short-miniature.vignette.webp",
+  "titre": "2, 5, 11, 23 : la règle cachée en deux étapes — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_regle&display=simple"
+ },
+ "cm2-suite-croissante": {
+  "fichier": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-paysage.mp4",
+  "poster": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-paysage-miniature.png",
+  "vignette": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-paysage-miniature.vignette.webp",
+  "titre": "Mes temps au 100 m : suite croissante ou décroissante ? — Suites de nombres — épisode 3 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_croissante_decroissante&display=simple"
+ },
+ "cm2-suite-croissante-short": {
+  "fichier": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-short.mp4",
+  "poster": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-short-miniature.png",
+  "vignette": "cm2/maths/suite/03-croissante/eleveai-maths-cm2-suite-croissante-short-miniature.vignette.webp",
+  "titre": "1,2 ; 1,8 ; 2,5 ; 2,3 kg : le chiot grandit ? — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_croissante_decroissante&display=simple"
+ },
+ "cm2-suite-defi": {
+  "fichier": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-paysage.mp4",
+  "poster": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-paysage-miniature.png",
+  "vignette": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-paysage-miniature.vignette.webp",
+  "titre": "Escape game : le 10e, le 20e nombre d'une suite — Suites de nombres — épisode 4 · Maths CM2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_defi&display=simple"
+ },
+ "cm2-suite-defi-short": {
+  "fichier": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-short.mp4",
+  "poster": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-short-miniature.png",
+  "vignette": "cm2/maths/suite/04-defi/eleveai-maths-cm2-suite-defi-short-miniature.vignette.webp",
+  "titre": "Je plie une feuille 10 fois : combien de couches ? — CM2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm2&matiere=maths&notion=suite&microId=suite_defi&display=simple"
+ },
+ "cm1-suite-continuer": {
+  "fichier": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-paysage.mp4",
+  "poster": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-paysage-miniature.png",
+  "vignette": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-paysage-miniature.vignette.webp",
+  "titre": "Les stands d'eau de la course : continuer une suite — Suites de nombres — épisode 1 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_continuer&display=simple"
+ },
+ "cm1-suite-continuer-short": {
+  "fichier": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-short.mp4",
+  "poster": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-short-miniature.png",
+  "vignette": "cm1/maths/suite/01-continuer/eleveai-maths-cm1-suite-continuer-short-miniature.vignette.webp",
+  "titre": "0,2 ; 0,4 ; 0,6 m : où sera l'escargot ? — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_continuer&display=simple"
+ },
+ "cm1-suite-regle": {
+  "fichier": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-paysage.mp4",
+  "poster": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-paysage-miniature.png",
+  "vignette": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-paysage-miniature.vignette.webp",
+  "titre": "Détective des suites : trouver la règle — Suites de nombres — épisode 2 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_regle&display=simple"
+ },
+ "cm1-suite-regle-short": {
+  "fichier": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-short.mp4",
+  "poster": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-short-miniature.png",
+  "vignette": "cm1/maths/suite/02-regle/eleveai-maths-cm1-suite-regle-short-miniature.vignette.webp",
+  "titre": "10, 20, 40, 80 : on ajoute 10 ? — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_regle&display=simple"
+ },
+ "cm1-suite-croissante": {
+  "fichier": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-paysage.mp4",
+  "poster": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-paysage-miniature.png",
+  "vignette": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-paysage-miniature.vignette.webp",
+  "titre": "Le gâteau refroidit : suite croissante ou décroissante ? — Suites de nombres — épisode 3 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_croissante_decroissante&display=simple"
+ },
+ "cm1-suite-croissante-short": {
+  "fichier": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-short.mp4",
+  "poster": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-short-miniature.png",
+  "vignette": "cm1/maths/suite/03-croissante/eleveai-maths-cm1-suite-croissante-short-miniature.vignette.webp",
+  "titre": "5, 9, 7, 11 °C : le thermomètre fou ! — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_croissante_decroissante&display=simple"
+ },
+ "cm1-suite-defi": {
+  "fichier": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-paysage.mp4",
+  "poster": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-paysage-miniature.png",
+  "vignette": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-paysage-miniature.vignette.webp",
+  "titre": "Randonnée au Piton des Neiges : le défi des suites — Suites de nombres — épisode 4 · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_defi&display=simple"
+ },
+ "cm1-suite-defi-short": {
+  "fichier": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-short.mp4",
+  "poster": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-short-miniature.png",
+  "vignette": "cm1/maths/suite/04-defi/eleveai-maths-cm1-suite-defi-short-miniature.vignette.webp",
+  "titre": "1,5 ; 3 ; ? ; 12 ; 24 : le nombre disparu — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=suite&microId=suite_defi&display=simple"
  }
 }

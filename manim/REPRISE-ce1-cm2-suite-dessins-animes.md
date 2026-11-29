@@ -58,6 +58,19 @@ Au plus 2 sous-sessions en même temps (une par classe), chacune n'écrit que se
 - [ ] Planches HD (images ffmpeg, jamais de lecture), miniatures `ti-margo-short.mjs … miniature`, vignettes webp.
 - [ ] Branchement : `node "C:\Users\FRED\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_975e8403-0bdc-42f2-9d6c-c3955e062d84rancher-ce2-suite.mjs"` (à blanc ; `--ecrire`), dates 15 → 18/09/2027 (relire la file), grille gabarit A, R2, coach `--id`, API ce2.
 
+### CM1 et CM2 (session « suites CM1-CM2 », 29/11) — outils dans `side-session-notes/local_975e8403-…/suites-cm/`
+- [x] 16 WAV + instants (`cm1-suite`, `cm1-suite-paysage`, `cm2-suite`, `cm2-suite-paysage`) ; socle `films/cm1-suite.js` (relit ce2-suite.js, ajoute `nbF` : « 2,5 », « 1 800 000 »),
+  `films/cm2-suite.js` (relit cm1-suite.js), `films/cm{1,2}-suite-paysage.js` (relisent ce2-suite-paysage.js : `filmSuiteCE2P`). Consignes des films : `suites-cm/BRIEF.md`.
+- Ceintures : CM1 continuer, regle, defi orange ; croissante jaune · CM2 continuer, croissante orange ; regle, defi verte.
+- [x] 16 films (`films/cm{1,2}-suite[-paysage]-<ep>.js`) + planches -ql regardées et corrigées ; commit `5e520694d` (voix, films, cues), pas de push.
+- [x] 16 HD rendus (4 h 54 → 10 h 27, `hd.sh`), planches HD toutes regardées : propres, son ≈ −19 dB, compte à rebours, fin « eleveai.fr ou sur YouTube @eleveai974 ».
+- [x] R2 : `cm1/maths/suite` et `cm2/maths/suite`, 24 fichiers chacun (vidéos, miniatures, vignettes webp).
+- [x] Dates YouTube FIXES (décision du chef d'orchestre, 29/11) : CM1 05 → 08/11/2027, CM2 09 → 12/11/2027 (après calcul CE1 09 → 26/10 et multiplication CE1 27/10 → 04/11).
+- [x] Manifeste, videos-r2, bilans-videos, grille gabarit A (16 entrées) ; miniatures gabarit A regardées (décimaux séparés par « ; ») ; vignettes webp.
+- [x] Coach : à blanc sur `cm1-suite-continuer` (UNE ligne cm1|suite_continuer), puis CM1 (8) et CM2 (8) écrits séparément ;
+  `/api/notion-videos` : cm1 = ses 8, cm2 = ses 8 ; Terminale (`terminale-spe`, micro `suite_defi`) garde `terminale-suite-defi`.
+- [ ] Ceintures choisies par la session : à faire valider par Frédéric. Rien de poussé.
+
 ## Correctif gabarit `prototypes/ti-margo/short.js` (28/11, ~17 h 20) : échelle des ceintures sur UNE ligne en paysage
 Défaut : en paysage, `cp-entier-paysage.js` réduit `#echelle` à 800 px ; 6 × 96 + 150 + 6 × 14 = 810 px > 754 utiles → la ceinture noire passait à la ligne.
 Correctif : les 7 ceintures sont dans `#rangCeintures` (flex, `nowrap`), elles rétrécissent un peu si la place manque. Shorts inchangés (contrôlé sur `ce2-suite continuer`).
