@@ -61,10 +61,10 @@ FILMS['soustraire-petit']=function(outils){
   }
 
   /* ---- 52 − 6 sur la droite (44 → 54) ---- */
-  const X1=n=>103+(n-44)*85, Y1=440;
+  const X1=n=>8+(n-44)*104, Y1=440;
   function droite52(c,T){
     const hi={52:CRAIE.jaune}; if(T>=t50d) hi[50]=CRAIE.jaune; if(T>=t46e) hi[46]=CRAIE.ok;
-    droiteE(c,103,85,Y1,44,54,{hi,pas:1,taille:44});
+    droiteE(c,8,104,Y1,44,54,{hi,pas:1,taille:54});
     if(T>=tDizaine&&T<t50d) lueurCP(c,X1(50),Y1,34,.7);
     const p1=bond(c,T,X1,Y1,52,50,tMoinsD,t50d,'− 2'), p2=bond(c,T,X1,Y1,50,46,tMoinsE,t46e,'− 4',{h:110});
     point(c,p2||p1||[X1(52),Y1-16]);
@@ -78,11 +78,11 @@ FILMS['soustraire-petit']=function(outils){
     }
   }
   /* ---- le grand nombre : 523 − 7 (droite 514 → 524) ---- */
-  const X2=n=>103+(n-514)*85, Y2=400;
+  const X2=n=>8+(n-514)*104, Y2=400;
   function droite523(c,T){
     formE(c,T,528,80,['523','−','7'],[t523,tMoinsS2,tSeptS],96,[CRAIE.blanc,CRAIE.blanc,CRAIE.faux]);
     const hi={523:CRAIE.jaune}; if(T>=tVingtS) hi[520]=CRAIE.jaune; if(T>=tSeize) hi[516]=CRAIE.ok;
-    droiteE(c,103,85,Y2,514,524,{hi,pas:1,taille:38,z:zoom(T,tMeme+.2,.4)});
+    droiteE(c,8,104,Y2,514,524,{hi,pas:1,taille:48,z:zoom(T,tMeme+.2,.4)});
     const p1=bond(c,T,X2,Y2,523,520,tDescends,tVingtS,'− 3',{h:80}), p2=bond(c,T,X2,Y2,520,516,tRetire,tSeize,'− 4',{h:100});
     if(T>=t523) point(c,p2||p1||[X2(523),Y2-16]);
     if(T>=tDescends) formE(c,T,528,560,['523','−','3','=','520'],[tDescends,tDescends,tDescends,tVingtS,tVingtS],74,[CRAIE.blanc,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,CRAIE.jaune]);
