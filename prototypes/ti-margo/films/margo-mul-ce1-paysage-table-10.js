@@ -120,8 +120,8 @@ FILMS['table-10']=function(outils){
       bandeauE(c,528,80,560,110,1);
       formuleM07p(c,T,528,80,['7','×','10','=','70'],[T<co?tS2:rs,T<co?tF2:rs,T<co?tD2:rs,T<co?t70:rs,T<co?t70:rs],96,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
       if(T<co){ /* 7 barres de dix, « 7 dizaines » */
-        for(let k=0;k<7;k++){ const t=tS2+k*.12; if(T<t) continue; barreDixE(c,228+k*100,650,44,zoom(T,t,.4),T>=tS2b&&T<co?.6:0); }
-        if(T>=tS2b){ bandeauE(c,528,190,380,96,entreE(T,tS2b-.2,tS2b+.1)); formuleM07p(c,T,528,190,['7','dizaines'],[tS2b,tDiz2],68,[CRAIE.blanc,CRAIE.r1]); }
+        for(let k=0;k<7;k++){ const t=tS2+k*.12; if(T<t) continue; barreDixE(c,228+k*100,678,40,zoom(T,t,.4),T>=tS2b&&T<co?.6:0); }
+        if(T>=tS2b){ bandeauE(c,528,200,420,96,entreE(T,tS2b-.2,tS2b+.1)); formuleM07p(c,T,528,200,['7','dizaines'],[tS2b,tDiz2],68,[CRAIE.blanc,CRAIE.r1]); }
       } else tableauDU(c,T); }
     tab.maj();
   }
