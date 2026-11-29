@@ -1120,6 +1120,31 @@ donc réécrites, et seulement elles.
    recouvraient. ⭐ **Un short ne met pas de légende DANS sa figure : il la met
    dessous.**
 
+### ⭐⭐ CE QUI REFERME LES TROIS PIÈGES : une PREUVE, pas un coup d'œil (29/11, HD de S1)
+
+Les trois pièges ci-dessus se constatent à l'image, donc ils se ratent à l'image. Il y a
+mieux, et c'est arithmétique.
+
+**Un cercle est rond si et seulement si le rendu a la même échelle dans les deux
+directions.** Le gabarit de short pose `frame_width = 4,5` et `frame_height = 8,0`. Donc
+en **1080×1920** :
+
+```
+1080 / 4,5 = 240 px par unité  (largeur)
+1920 / 8,0 = 240 px par unité  (hauteur)
+```
+
+Les deux sont **égaux** : l'écrasement n'est pas « invisible », il est **géométriquement
+impossible**. Et en 854×480 (ce que `-ql` impose sans `-r`), on aurait 854/4,5 = 190 et
+480/8,0 = 60 — un facteur **3,2**, qui est exactement l'ellipse large qu'on avait vue.
+
+⭐ **Conséquence pratique** : le contrôle 2 de `controler-hd-sinus-cosinus.py` (la
+résolution lue par `ffprobe`) **suffit** à garantir la géométrie des trois autres shorts.
+Il n'y a rien à regarder pour s'en assurer, il y a deux divisions à faire.
+⛔ Ça ne dispense pas de regarder l'image pour tout le RESTE — les chevauchements, les
+textes rétrécis, les glyphes manquants. Ça referme la question du FORMAT, pas celle du
+contenu.
+
 ### ⭐ La cote du gabarit de short, mesurée une fois pour les quatre
 
 Sous les trois cartes, la bande libre est **y ∈ [−2,90 ; −1,60]** (tête à 2,18, énoncé
@@ -1533,9 +1558,21 @@ aucune publication, **aucun push**.
 > manim/scripts/terminale/media/videos/<script>/1920p60/<clé>-hd.mp4     # un short
 > ```
 >
-> ⭐ **Et le dossier porte la HAUTEUR en pixels, pas la qualité** : un short en 1080×1920
-> se range dans `1920p60`. C'est le même piège qu'en `-ql` (`854p15` et non `480p15`).
-> ⛔ Les deux outils cherchent donc par `glob` sur n'importe quel sous-dossier ; ne pas
+> ⛔⛔ **ET LE NOM DU DOSSIER SE LIT À L'ENVERS DE CE QU'IL SEMBLE DIRE.** Manim le
+> nomme d'après la **HAUTEUR** en pixels. Mesuré sur les deux HD existants :
+>
+> | | dossier | résolution réelle |
+> |---|---|---|
+> | E1, un **paysage** | `1080p60` | **1920×1080** |
+> | S1, un **short** | `1920p60` | **1080×1920** |
+>
+> ⚠️ Un lecteur pressé lit `1920p60` comme « 1920 de large, donc paysage » : **c'est
+> exactement le contraire**, et `1080p60` le trompe de la même façon dans l'autre sens.
+> Les deux noms sont faux si on les lit comme des largeurs. ⛔ **Le nom du dossier ne dit
+> RIEN du sens de l'image : seul `ffprobe` le dit**, et c'est le contrôle 2 de
+> `controler-hd-sinus-cosinus.py` qui le fait.
+> ⚠️ Même piège en `-ql` : `480p15` pour un paysage, `854p15` pour un short.
+> ⛔ Les deux outils cherchent donc par `glob` sur n'importe quel sous-dossier ; ne jamais
 > y écrire un chemin en dur.
 
 > ⛔ **Un seul HD à la fois.** Le verrou est pris puis rendu à chaque épisode, et les
@@ -1635,6 +1672,31 @@ par unité** en hauteur. Les deux sont égaux : aucun écrasement n'est géomét
 possible. L'image le confirme (cercle rond, étiquettes `5π/6`, `1/2`, `π/6`, `cos`,
 `sin`, `I` toutes lisibles, légende sous la figure, rien hors cadre), et l'écran final
 `04-abonne` est entier, cadre bleu compris.
+
+## 13.6 ✅ LE TROISIÈME HD : E2
+
+| | |
+|---|---|
+| verrou | pris à 13:31:06, **rendu à 13:37:10** · 3,54 Go libres au départ |
+| durée du rendu | **6 min 04 s** pour 6 min 31 s de vidéo |
+| sortie | `…/trigo_inequation_cos/1080p60/e2-hd.mp4` |
+
+| # | contrôle | mesure |
+|---|---|---|
+| 1 | durée | **390,95 s** contre **390,66 s** en `-ql` — écart **0,29 s** |
+| 2 | résolution | **1920×1080** |
+| 3 | piste audio | **aac**, 389,59 s pour 390,95 s de vidéo |
+| 4 | fraîcheur | postérieur au script, au socle, aux WAV et aux marques |
+| 5 | bords | **0 instant** |
+
+**L'image** : l'écran final est entier, et `05-appliquer` — celui dont j'avais recalé le
+bloc sur `au_fin("moins racine de 2 sur 2")` (§ 12.4) — se rend juste en HD : le `≤` n'est
+pas un tofu, les étiquettes `3π/4`, `−3π/4`, `−√2/2`, `√2/2` sont séparées, rien de coupé.
+
+⭐ **Les trois écarts de durée mesurés jusqu'ici : 0,27 s · 0,12 s · 0,29 s.** Tous très
+en dessous du seuil de 2 s, et c'est ce qu'on attendait de l'arrondi 15 i/s contre 60 i/s.
+⛔ Un seuil qu'aucune mesure n'approche n'a pas encore prouvé qu'il sert : il servira le
+jour où un clip manquera, et ce jour-là l'écart se comptera en secondes, pas en dixièmes.
 
 ## 13.4 ⛔ CE QUI RESTE
 
