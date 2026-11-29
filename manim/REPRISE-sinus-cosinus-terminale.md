@@ -1903,3 +1903,63 @@ durée pendant laquelle la voix accompagne le bloc. C'est exactement ce que le d
 global mesure déjà (il vaut `mots / (accompagné + 0,47)`).
 ⛔ **L'instrument n'est donc pas modifié.** Une hypothèse mesurable qu'on mesure et qui
 tombe est un bon tour : elle a coûté une commande et elle ferme la question.
+
+## 14.7 ⏳⏳ QUESTION OUVERTE DE CONCEPTION — aucun écran ne laisse le temps de RELIRE
+
+⛔ **Ce n'est pas un défaut de cette série, et il ne faut pas la corriger pour ça.**
+C'est une propriété du socle, que la mesure du § 14.6 a exposée par accident.
+
+Sur les **56 `attendre_voix`** des huit scènes, les marges valent 0,3 à 0,6 s (36 à 0,5,
+douze à 0,4, quatre à 0,6, quatre à 0,3). Autrement dit : **l'écran se ferme une
+demi-seconde après la voix, toujours, sur les 56 écrans.** Les sept lignes de mesure du
+§ 14.6 en sont la preuve — la colonne « seul » y vaut 0,44 à 0,50 s partout.
+
+⭐ **La conséquence pédagogique, et elle dépasse la synchronisation** : tout texte de
+cette série est **reconnu pendant que la voix le dit, jamais relu**. Un élève qui
+voudrait reprendre une ligne — une formule, un tableau de variations, une rédaction de
+copie — n'en a le temps sur **aucun** écran d'un cours de sept minutes.
+⛔ **Et aucun instrument par écran ne pouvait le nommer**, puisque ce n'est pas un écran
+qui est en cause : c'est le même réglage répété 56 fois. Il a fallu mesurer la même
+grandeur sur sept écrans différents et la voir constante.
+
+⛔⛔ **ON N'Y TOUCHE PAS MAINTENANT** : changer la marge changerait les 56 écrans et
+périmerait les six HD déjà rendus. ⭐ **La question est passée à la série du logarithme**,
+qui n'a rendu aucun HD — c'est là qu'elle coûte zéro.
+
+## 14.8 ✅ L'ÉTALON DU SEUIL DE 2 s DU CONTRÔLE 1
+
+Le seuil de durée du § 13.2 n'avait jamais été approché par une mesure : un garde qu'on
+croit bon parce qu'il se tait. Étalonné sans aucun rendu HD :
+
+| | |
+|---|---|
+| **la plus petite faute** qu'il doit attraper | un clip manquant. Le plus court des 84 clips fait **4,04 s** — donc **2,0 × le seuil** |
+| **le pire bruit légitime** mesuré | 0,27 · 0,12 · 0,29 · 0,44 · 0,20 · 0,12 s sur les six HD → **0,44 s**, soit le seuil ÷ 4,5 |
+| **l'arithmétique crie-t-elle ?** | copie d'un `-ql` tronquée d'un clip : écart **4,80 s** → ⛔ CRIE |
+
+⭐ Le seuil de 2,0 s est donc dans une marge **réelle des deux côtés** — 0,44 s de bruit
+d'un côté, 4,04 s de plus petite faute de l'autre — et à peu près au milieu
+géométrique. ⛔ Le descendre sous 1 s le ferait sonner sur du bruit d'arrondi ; le monter
+au-dessus de 4 s laisserait passer un clip manquant.
+⚠️ Aucun fichier réel n'a été touché pour cet étalon : la troisième ligne travaille sur
+une copie tronquée, effacée ensuite.
+
+## 14.9 ✅ LES DEUX CORRECTIONS DE DÉBIT DE E4
+
+Les deux cas que l'étalon soutenait (au-dessus du défaut connu à 5,38) sont corrigés.
+⚠️ **Et le remède n'est pas un repère, c'est du TEMPS** : les deux blocs récapitulent ce
+que la voix dit dans sa **dernière phrase**, donc aucun repère plus tôt ne serait juste.
+Le seul levier est la marge de l'écran — qui se règle dans l'épisode, pas dans le socle.
+
+| | avant | après | marge |
+|---|---|---|---|
+| E4 `03-theoreme` « deux choses à ne pas oublier… » | 14 mots en 2,81 s = **5,04** | 5,31 s = **2,64** | 0,5 → **3,0** |
+| E4 `05-appliquer` « = sin(3x + π/4) / c'est bien f ✓ » | 8 mots en 1,68 s = **4,93** | 3,18 s = **2,51** | 0,5 → **2,0** |
+
+⭐ Les deux retombent dans la bande des blocs dont on SAIT qu'ils se lisent (1,11 à 2,40).
+
+⛔ **Les quatre cas gris restants ne sont PAS corrigés, y compris les deux de E4** — et
+c'est délibéré, alors que E4 n'est pas rendu et que ça ne coûterait rien. Les corriger
+dans E4 seulement reviendrait à appliquer **deux standards selon qu'un HD existe ou non**,
+ce qui est pire qu'un standard discutable appliqué partout. Ils attendent le jugement de
+Frédéric sur un cas à 3,2 mots/s (E2 `08-rediger`, 10 mots en 3,09 s).

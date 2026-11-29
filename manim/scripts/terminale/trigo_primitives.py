@@ -310,7 +310,21 @@ class TrigoPrimitives(EcransTrigo):
                                  0), b2)
         self.lettres(b3)
         self.play(FadeIn(b3))
-        self.attendre_voix(marge=0.5)
+        # ⛔⛔ MARGE PORTÉE DE 0,5 À 3,0 — ET C'EST UNE MESURE, PAS UN CONFORT.
+        # `temps-de-lecture-trigo.py` sortait ce bloc à **5,04 mots/s**, le pire de la
+        # série, au-dessus même du défaut connu de E3 `04b` (5,38 → illisible).
+        # 14 mots en 2,81 s : trois lignes qu'on n'a pas le temps de lire.
+        # ⚠️ Et il n'y a PAS de repère plus tôt : ce bloc récapitule ce que la voix dit
+        # dans sa toute dernière phrase (« Le 1 sur a, et le moins »), donc le poser
+        # avant serait une avance. Le seul levier est le TEMPS, et sur un écran le
+        # temps est la marge.
+        # ⭐ Le chiffre est calculé, pas choisi : 2,31 s accompagnés par la voix + 3,0
+        # de marge = 5,31 s pour 14 mots = **2,64 mots/s**, dans la bande des blocs
+        # dont on sait qu'ils se lisent (1,11 à 2,40). Une marge de 2,0 donnerait 3,25,
+        # encore au-dessus du seuil ; 2,5 donnerait 2,91, trop juste pour un seuil à 3.
+        # ⭐ Trois secondes d'image fixe sur le « deux choses à ne pas oublier » d'un
+        # écran de cours, c'est exactement le moment où on veut que l'élève s'arrête.
+        self.attendre_voix(marge=3.0)
 
     # ── 04 · question 1 ─────────────────────────────────────────────────────
 
@@ -401,7 +415,11 @@ class TrigoPrimitives(EcransTrigo):
         b4 = self.sous(self.pile([self.t("= sin(3x + π/4)", 28, VERT_OK),
                                   self.t("c'est bien f ✓", 28, VERT_OK)], 0), b3)
         self.play(FadeIn(b4))
-        self.attendre_voix(marge=0.5)
+        # ⛔ MÊME CAUSE, MÊME REMÈDE : 8 mots en 1,68 s = **4,93 mots/s**. Le bloc est
+        # la conclusion de la vérification (« = sin(3x + π/4) / c'est bien f ✓ »), et
+        # la voix le dit dans sa dernière phrase : aucun repère plus tôt n'est juste.
+        # ⭐ 1,18 s accompagnés + 2,0 de marge = 3,18 s pour 8 mots = **2,51 mots/s**.
+        self.attendre_voix(marge=2.0)
 
     # ── 06 ──────────────────────────────────────────────────────────────────
 

@@ -282,3 +282,29 @@ Sur la carte gagnante, le ✓ se pose à 0,4 du bord droit alors que le gabarit 
 ### ⛔ Un lot de rendus : le vol d'entrée standard
 Dans un `while read`, **toute commande lancée hérite de l'entrée standard de la boucle**. `manim` lit stdin, avale le début de la ligne suivante, et le chemin arrive amputé : un lot est mort sur « ume_pyramide_short.py » — six caractères mangés à « 4e_vol ». La panne se présente comme un fichier introuvable alors que c'est un vol de stdin.
 **Remède : `< /dev/null` sur chaque commande du lot.** Et avant de lancer : relire le lot sans rien rendre (chemins résolus, scènes trouvées). Dix secondes contre vingt-et-un rendus perdus.
+
+## ⛔⛔ UN INSTRUMENT DOIT DIRE **COMBIEN IL A REGARDÉ**, pas seulement ce qu'il a trouvé (série sinus-cosinus, 29/11/2026)
+
+**Un zéro qui vient de n'avoir rien regardé est PIRE qu'une alerte fausse : il clôt le
+sujet.** Une alerte fausse se vérifie et se corrige ; un zéro est reçu comme une bonne
+nouvelle, et on passe à la suite.
+
+**Le cas qui l'a imposé.** Un outil neuf de contrôle du temps de lecture annonçait
+« ✅ 0 bloc » sur les quatre shorts d'une série. Il ne lisait que les appels
+`self.t("…")` — or les shorts écrivent leurs textes par `para([...])` et par un helper
+de socle. Il n'avait donc rien mesuré du tout, et **ce zéro allait servir à valider trois
+HD déjà rendus**.
+
+⭐ **Ce qui l'a attrapé n'est pas le verdict, c'est le COMPTE** : l'outil affichait aussi
+le nombre de blocs mesurés par épisode, et « 0 bloc » à côté d'un ✅ ne pouvait pas être
+vrai pour un short qui a trois écrans de texte.
+
+**La règle, pour tout instrument de cette maison :**
+1. il affiche **le nombre d'objets qu'il a examinés**, pas seulement ses alertes ;
+2. devant un zéro, on demande d'abord « sur combien ? », jamais « tant mieux » ;
+3. un compte qui tombe à zéro, ou qui s'écarte de ce que le contenu laisse attendre, est
+   une panne de l'instrument jusqu'à preuve du contraire.
+
+⚠️ C'est la même famille que l'audit qui ne voyait pas les `⩽` : l'instrument tourne, ne
+trouve rien, et son silence est pris pour une garantie. Voir aussi le § ci-dessus :
+un instrument ne prouve rien tant qu'on n'a pas regardé l'image.
