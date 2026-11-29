@@ -58,7 +58,7 @@ FILMS['faits-mult']=function(outils){
   function sachets(c,T){ const enCp=T>=cp;
     SX.forEach((x,k)=>{ const t=k?tQuatre0+k*.2:t25_0; if(T<t) return;
       sachetE_fm(c,x,CPT+6,200,{z:enCp?1:zoom(T,t,.4),lueur:enCp&&T>=tN1[k]&&T<tC1+.8?.8:0});
-      if(enCp&&T>=tN1[k]) rondNombreE(c,['25','50','75','100'][k],x,CPT+64,48,{z:zoom(T,tN1[k],.5),coul:CRAIE.ok}); }); }
+      if(enCp&&T>=tN1[k]){ const o={z:zoom(T,tN1[k],.5),coul:CRAIE.ok}; if(k===3) rond3(c,'100',x,CPT+64,48,o); else rondNombreE(c,['25','50','75'][k],x,CPT+64,48,o); } }); }
 
   /* les ardoises des doubles et des moitiés */
   function ligne(c,T,y,mot1,a,b,ts,taille=78){ bandeauE(c,528,y,760,112,entreE(T,ts[0]-.2,ts[0]+.1));
@@ -73,26 +73,30 @@ FILMS['faits-mult']=function(outils){
       if(!rep&&T>=t35Q) rondNombreE(c,'35',400,y-110,44,{z:zoom(T,t35Q+g*.2,.5)}); });
     if(rep){ if(T>=t60) rondNombreE(c,'60',400,250,46,{z:zoom(T,t60,.5),coul:CRAIE.r1});
       if(T>=t10) rondNombreE(c,'10',400,490,46,{z:zoom(T,t10,.5),coul:CRAIE.r0}); }
-    bandeauE(c,250,80,470,104,rep?1:entreE(T,tDoubleQ-.2,tDoubleQ+.1));
+    bandeauE(c,260,80,520,104,rep?1:entreE(T,tDoubleQ-.2,tDoubleQ+.1));
     if(!rep) formuleM(c,T,250,80,['double','de','35','=','?'],[tDoubleQ,tDeQ,t35Q,t35Q+.4,t35Q+.4],56,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]);
     else if(T<tDb1) formuleM(c,T,250,80,['double','de','35','=','?'],[r1,r1,r1,r1,r1],52,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]);
     else if(T<tDb2) formuleM(c,T,250,80,['double','de','30','=','60'],[tDb1,tDe1r,t30,t60,t60],52,[CRAIE.jaune,CRAIE.jaune,CRAIE.r1,CRAIE.blanc,CRAIE.r1]);
     else if(T<t60b) formuleM(c,T,250,80,['double','de','5','=','10'],[tDb2,tDe2r,t5,t10,t10],52,[CRAIE.jaune,CRAIE.jaune,CRAIE.r0,CRAIE.blanc,CRAIE.r0]);
     else formuleM(c,T,250,80,['60','+','10','=','70'],[t60b,tPlus,t10b,t70,t70],64,[CRAIE.r1,CRAIE.blanc,CRAIE.r0,CRAIE.blanc,CRAIE.ok]); }
 
+  /* pastille à 3 chiffres : le nombre tient dans le rond */
+  function rond3(c,txt,x,y,r,{z=1,coul=CRAIE.jaune}={}){ if(z<=0) return; const k=Math.min(1.15,z);
+    c.save(); c.translate(x,y); c.scale(k,k); c.fillStyle='rgba(33,37,41,.75)'; c.strokeStyle=coul; c.lineWidth=5; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke();
+    ecrire(c,txt,0,r*.06,r*.88,coul); c.restore(); }
   /* question 2 : 3 sachets de 25 */
   function question2(c,T){ const rep=T>=r2;
-    [[110,330],[340,330],[225,640]].forEach(([x,y],k)=>{ const t=tTroisQ+k*.2; if(T<t&&!rep) return;
-      sachetE_fm(c,x,y,170,{z:rep?1:zoom(T,t,.4),lueur:rep&&T>=tN2[k]&&T<t75b+.8?.8:0});
+    [[110,380],[340,380],[225,700]].forEach(([x,y],k)=>{ const t=tTroisQ+k*.2; if(T<t&&!rep) return;
+      sachetE_fm(c,x,y,150,{z:rep?1:zoom(T,t,.4),lueur:rep&&T>=tN2[k]&&T<t75b+.8?.8:0});
       if(rep&&T>=tN2[k]) rondNombreE(c,['25','50','75'][k],x+(k===2?140:0),y+(k===2?-100:50),40,{z:zoom(T,tN2[k],.5),coul:CRAIE.ok}); });
     if(!rep){ if(T>=tTroisQ){ bandeauE(c,250,80,420,100,entreE(T,tTroisQ-.2,tTroisQ+.1)); ecrire(c,'3 sachets',250,80,66*zoom(T,tTroisQ,.4),CRAIE.blanc); }
-      if(T>=tCombienQ2) ecrire(c,'?',400,520,110*zoom(T,tCombienQ2,.5),CRAIE.jaune); }
+      if(T>=tCombienQ2) ecrire(c,'?',400,600,110*zoom(T,tCombienQ2,.5),CRAIE.jaune); }
     else if(T>=t75b){ bandeauE(c,250,80,460,100,entreE(T,t75b-.2,t75b+.1)); ecrire(c,'75 biscuits',250,80,64*zoom(T,t75b,.4),CRAIE.ok); } }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       const L=[['1.','je compte de 25 en 25',mA('Je')],['2.','je connais des doubles par cœur',mA('Je',2)],['3.','et les moitiés qui vont avec',mA('Et')]];
-      L.forEach(([n,s,t],k)=>{ if(T<t) return; const y=220+k*150; ecrire(c,n,110,y,66*zoom(T,t,.4),CRAIE.jaune); ecrire(c,s,150,y,56*zoom(T,t,.12),CRAIE.blanc,'left'); });
+      L.forEach(([n,s,t],k)=>{ if(T<t) return; const y=220+k*150; ecrire(c,n,132,y,66*zoom(T,t,.4),CRAIE.jaune,'right'); ecrire(c,s,150,y,56*zoom(T,t,.12),CRAIE.blanc,'left'); });
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
