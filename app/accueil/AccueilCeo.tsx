@@ -107,7 +107,7 @@ export default function AccueilCeo() {
 
       {/* 1. LE BÉNÉFICE, ET UN SEUL APPEL */}
       <section className="relative overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-50">
-        <CollinesAccueil className="absolute inset-x-0 bottom-0 h-[150px] w-full sm:h-[200px]" />
+        <CollinesAccueil sousLaBande className="absolute inset-x-0 bottom-0 h-[150px] w-full sm:h-[200px]" />
         <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:pb-14 sm:pt-12">
           <div className="mx-auto flex max-w-4xl items-center justify-center gap-3 sm:gap-6">
             <Image

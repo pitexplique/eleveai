@@ -43,7 +43,9 @@ function Ligne({ children, couleur }: { children: React.ReactNode; couleur: stri
   );
 }
 
-/** La preuve : questions en direct, animations, visiteurs, exercices. */
+/** La preuve : questions en direct, vidéos, visiteurs, exercices.
+ *  29/11, Frédéric : « Mets « vidéos » » (au lieu de « animations », choisi le 21/11 :
+ *  le compte inclut les vidéos Manim, et un parent pense « vidéos »). */
 export function BandeChiffres() {
   const c = etatCompteurVideos();
   const cap = CAP_VIDEOS.toLocaleString("fr-FR");
@@ -59,7 +61,7 @@ export function BandeChiffres() {
       <p className="sr-only">En chiffres</p>
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <CompteurReponsesCoach chiffre className="sm:!items-center sm:!text-center [&>dd]:!text-2xl sm:[&>dd]:!text-3xl sm:[&>dt]:!text-sm" />
-        {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "animations")}
+        {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "vidéos")}
         {visiteurs !== null && chiffre(visiteurs.toLocaleString("fr-FR"), "visiteurs par semaine")}
         {chiffre(EXERCICES.exercices.toLocaleString("fr-FR"), "exercices de maths")}
       </dl>
@@ -378,7 +380,7 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
                 (le même que le pied de page, jamais un chiffre tapé). */}
             {/* 21/11, Frédéric : « le chiffre questions répondues en premier ». */}
             <CompteurReponsesCoach chiffre />
-            {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "animations")}
+            {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "vidéos")}
             {visiteurs !== null && chiffre(visiteurs.toLocaleString("fr-FR"), "visiteurs par semaine")}
             {chiffre(EXERCICES.exercices.toLocaleString("fr-FR"), "exercices de maths")}
           </dl>
