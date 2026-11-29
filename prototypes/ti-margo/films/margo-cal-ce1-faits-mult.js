@@ -31,6 +31,10 @@ FILMS['faits-mult']=function(outils){
     tD1=mr('Deux',2), tPlus=mr('plus'), tD2=mr('deux',3), tQuatre=mr('quatre'), tQuatreC=mr('Quatre',2);
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tMoitie=mc('moitié'), tDeC=mc('de'), t80=mc('quatre-vingts'), tDis=mc('Dis-le');
   const finTitre=tLe-.08;
+  /* pastille à 3 chiffres : le nombre tient dans le rond */
+  function rond3(c,txt,x,y,r,{z=1,coul=CRAIE.jaune}={}){ if(z<=0) return; const k=Math.min(1.15,z);
+    c.save(); c.translate(x,y); c.scale(k,k); c.fillStyle='rgba(33,37,41,.75)'; c.strokeStyle=coul; c.lineWidth=5; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke();
+    ecrire(c,txt,0,r*.06,r*.88,coul); c.restore(); }
 
   /* le chemin de forêt, des arbres de chaque côté */
   function foret(c,T){ c.fillStyle='#1b4332'; c.fillRect(0,0,1056,720); c.fillStyle='#74c0fc'; c.fillRect(0,0,1056,150);
@@ -39,8 +43,8 @@ FILMS['faits-mult']=function(outils){
     const L=[[105,330,1],[265,320,1.05],[115,480,1.25],[300,490,1.3],[105,690,1.55],[300,700,1.6]];
     L.forEach(([x,y,s],k)=>{ const t=tDeux0+k*.08; if(T<t) return; arbreE_fm(c,x,y,s*Math.min(1.1,zoom(T,t,.4)),{teinte:k}); });
     L.forEach(([x,y,s],k)=>{ const t=tCote+k*.08; if(T<t) return; arbreE_fm(c,1056-x,y,s*Math.min(1.1,zoom(T,t,.4)),{teinte:k+1}); });
-    if(T>=tDeux0) rondNombreE(c,'200',190,82,60,{z:zoom(T,tDeux0,.5)});
-    if(T>=tCote) rondNombreE(c,'200',866,82,60,{z:zoom(T,tCote,.5)}); }
+    if(T>=tDeux0) rond3(c,'200',190,82,60,{z:zoom(T,tDeux0,.5)});
+    if(T>=tCote) rond3(c,'200',866,82,60,{z:zoom(T,tCote,.5)}); }
 
   /* deux plaques de cent, deux fois ; dans la réponse, elles se réunissent : 4 plaques */
   const S=20;
@@ -50,12 +54,12 @@ FILMS['faits-mult']=function(outils){
     [[x1,0],[x2,1]].forEach(([x0,g])=>{ const t=q+.2+g*.3;
       materielE(c,x0,520,S,2,0,0,{zp:i=>rep?1:zoom(T,t+i*.12,.4),lp:()=>rep&&T>=[tD1,tD2][g]&&T<tQuatre?.8:(rep&&T>=tQuatre&&T<tQuatreC+.8?.6:0)}); });
     if(u<1){ const a=1-u; c.globalAlpha=a;
-      rondNombreE(c,'200',252,250,52,{coul:CRAIE.jaune}); rondNombreE(c,'200',804,250,52,{coul:CRAIE.jaune}); c.globalAlpha=1;
+      rond3(c,'200',252,250,52,{coul:CRAIE.jaune}); rond3(c,'200',804,250,52,{coul:CRAIE.jaune}); c.globalAlpha=1;
       if(!rep) ecrire(c,'+',528,420,90,CRAIE.blanc); }
-    if(rep&&T>=tQuatreC) rondNombreE(c,'400',528,250,56,{z:zoom(T,tQuatreC,.5),coul:CRAIE.ok});
+    if(rep&&T>=tQuatreC) rond3(c,'400',528,250,56,{z:zoom(T,tQuatreC,.5),coul:CRAIE.ok});
     if(!rep){ if(T>=tQCombien){ bandeauE(c,528,80,200,110,entreE(T,tQCombien-.2,tQCombien+.1)); ecrire(c,'?',528,80,100*zoom(T,tQCombien,.5),CRAIE.jaune); } }
     else {
-      if(T>=tDouble){ bandeauE(c,528,80,760,110,entreE(T,tDouble-.2,tDouble+.1));
+      if(T>=tDouble){ bandeauE(c,528,80,920,110,entreE(T,tDouble-.2,tDouble+.1));
         formuleM(c,T,528,80,['double','de','200','=','400'],[tDouble,tDe,tDeuxR,tQuatreC,tQuatreC],80,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); }
       if(T>=tD1&&T<tQuatreC){ bandeauE(c,528,672,700,90,entreE(T,tD1-.2,tD1+.1));
         formuleM(c,T,528,672,['2 c','+','2 c','=','4 c'],[tD1,tPlus,tD2,tQuatre,tQuatre],66,[CRAIE.r2,CRAIE.blanc,CRAIE.r2,CRAIE.blanc,CRAIE.ok]); } } }
