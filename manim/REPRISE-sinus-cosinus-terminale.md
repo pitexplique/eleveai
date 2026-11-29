@@ -2247,3 +2247,171 @@ technique restant.
 fait sans rien exposer à un élève. Une clé au registre sans déploiement ne donne aucun
 bouton ; une ligne de `notion_ressources` écrite trop tôt en donnerait un **mort** — d'où
 sa place en dernier, après les 200.
+
+---
+
+# 16. LA CHAÎNE DE FIN — faite jusqu'au déploiement, qui n'est pas à moi (29/11, soir)
+
+L'ordre imposé était : vignettes → R2 → registre → **déploiement** → les 8 URL en 200 →
+`notion_ressources`. Les trois premières sont faites et mesurées ; les trois dernières
+attendent un `push`, qui ne m'appartient pas (§ 15.5).
+
+## 16.1 ✅ LES 8 VIGNETTES — deux scripts neufs, et trois défauts vus à l'œil
+
+| | fichier | ceinture |
+|---|---|---|
+| les 4 paysages | `manim/miniature_trigo_terminale.py` | **verte** |
+| les 4 shorts | `manim/miniature_trigo_terminale_short.py` | **blanche**, 9:16 |
+
+⭐⭐ **Les quatre shorts MONTRENT le cercle.** C'est l'exigence de Frédéric pour toute la
+série, et une couverture de texte seul ne la tient pas. Chacun dessine son geste : la
+droite et ses deux points (S1), la frontière et l'arc épaissi (S2), l'ombre qui recule
+(S3), la roue des quatre (S4). La convention de couleurs des huit épisodes tient dans
+les vignettes : **bleu = cosinus = horizontal, vert = sinus = vertical, ambre = l'angle**.
+
+### ⛔⛔ Les huit relues contre les DOUZE bonnes réponses — et deux ont dû changer
+
+Une vignette se lit **avant** la vidéo : y mettre une réponse est pire qu'un rappel mal
+placé dans la colonne. ⭐ Le critère n'est pas « aucun mot commun » mais **« aucune carte
+n'est réfutable depuis la couverture »**. Trois des huit poussent délibérément vers un
+**leurre**, ce qui est le bon sens de l'erreur : la couverture installe le réflexe que
+l'épisode va casser.
+
+| | ce qui a été décidé |
+|---|---|
+| **E3** | ⛔ la couverture n'écrit **pas** « f '(x) = cos x − sin x ». La réponse de son `04` est « en π/4 », et depuis cette dérivée elle est à **une ligne de calcul**. On nomme le GESTE — s'annuler ET changer de signe — qui est le vrai contenu de `06-piege` et de `08-rediger`, et qui ne nomme aucune abscisse. La ligne du bas (les bornes) pousse vers le leurre C, « en 0 » |
+| **S2** | ⛔⛔ sa vignette ne dessine **pas** l'arc de sa question. `01-image` montre `cos x ≥ 0` et donc **sa réponse** — le manifeste l'assume DANS la vidéo, et il a raison : l'image enseigne en dix secondes, la question vérifie qu'on a regardé. Sur une COUVERTURE ce n'est plus la même chose : ce serait la réponse donnée avant que rien ne soit enseigné. La vignette dessine `cos x ≥ 1/2` — même geste, arc plus court, aucune carte réfutée |
+| E1 · E2 · E4 · S1 · S3 · S4 | rien à corriger. E1 et E2 reprennent le cas 1 de leur `02-idee`, qui est **exactement le leurre** de leur question (`07` pour E1, `04` pour E2). E4 n'écrit ni « 1/a », ni aucun nombre |
+
+⭐ **C'est la faute de E3 de la série continuité, évitée en la voyant venir** : là-bas la
+couverture disait « STRICTEMENT » et la réponse était « strictement monotone ». 25 % par
+les mots, donc sous le seuil de l'instrument — et pourtant à corriger. Un instrument qui
+compare des mots ne voit pas qu'une couverture **installe** une réponse.
+
+### ⚠️ Trois titres MESURÉS, et un texte illisible que seul l'œil a vu
+
+- **Trois titres auraient été rétrécis en silence** : « ÉTUDIER UNE FONCTION » sortait à
+  **1000 px** pour un cadre de 880, « PRIMITIVER sin ET cos » à 908, « SANS APPRENDRE LE
+  MOINS » à **1152**. Mesurés avant, remplacés par des candidats mesurés (788 · 708 ·
+  804 · 812 px). ⭐ Le garde existait déjà dans le script modèle : il a servi.
+- ⛔⛔ **Et un défaut qu'aucun garde ne pouvait dire** : le « 1/2 » de S2, posé sous le
+  cercle, tombait **derrière Ti-Margo**, qui occupe tout le coin bas-droit. Le texte
+  était écrit, présent dans le PNG, et **illisible**. C'est la famille du « un SVG coupe
+  ce qui dépasse » : rien ne le signale, ni le script, ni une mesure de largeur. Vu en
+  **regardant les huit images**, et corrigé en remontant l'étiquette en haut de la
+  frontière.
+
+### ⚠️ Un effet de bord à signaler : 12 vignettes de la série ESPACE
+
+`scripts/vignettes-videos.py` n'a **pas de filtre** : il parcourt tout `manim/sorties`.
+Mesuré avant/après — **205 vignettes avant, 225 après, 20 créées** : nos 8, et **12 de
+`terminale/maths/geometrie/` (la série espace)**, qui avaient leur PNG et pas leur
+`.vignette.webp`.
+⭐ Ce sont des **créations**, pas des écrasements : rien d'existant n'a bougé. ⛔ Elles
+n'ont PAS été envoyées sur R2 — ce n'est pas notre territoire, et notre commande d'envoi
+vise `analyse/`, pas `geometrie/`. ⚠️ À dire au chantier espace : ses 12 vignettes
+manquaient, elles sont maintenant sur le disque, et c'est **à lui** de décider de les
+envoyer.
+
+## 16.2 ✅ R2 — 24 objets, vérifiés par somme de contrôle
+
+⭐ **L'essai à blanc d'abord, et il a tenu sa promesse** :
+
+```
+.\scripts\r2-videos.ps1 -Rclone "copy manim\sorties\terminale\maths\analyse
+    R2:terminale/maths/analyse --dry-run --transfers 8 --s3-chunk-size 16M"
+```
+
+| | |
+|---|---|
+| ce qui partirait | **24 fichiers, 121,813 Mio** — exactement la série |
+| `Checks` | **15 / 15** : les 15 fichiers de la série TVI, déjà sur le bucket, sont reconnus et **sautés** |
+| ce qui NE part pas | aucun `_muet.mp4`, aucun brouillon `-ql`, rien de la série espace |
+
+⭐ **Le dossier partagé n'est donc pas un piège ici** : TVI et trigo cohabitent dans
+`analyse/`, et `copy` ne retouche pas ce qui est identique. ⚠️ Le désastre de TVI
+(375 Mo au lieu de 121) venait de `-Envoyer`, qui copie **tout `manim/sorties`** : la
+commande ciblée l'évite par construction.
+
+**L'envoi, puis le contrôle qui compte** — ⛔ pas le code de sortie, qui n'a rien
+affiché du tout :
+
+```
+.\scripts\r2-videos.ps1 -Rclone "check manim\sorties\terminale\maths\analyse
+    R2:terminale/maths/analyse --one-way"
+→ 0 differences found · 39 matching files
+```
+
+39 = nos 24 + les 15 de TVI, intactes. ⭐ Et les objets ont été **appelés**, pas
+seulement listés : les 8 MP4 rendent **206 `video/mp4`** sur
+`pub-a5bab809c9be4ab6a33fe47c1aa68b5b.r2.dev`, les 8 posters et 8 vignettes **200**.
+
+## 16.3 ✅ LES 8 CLÉS AU REGISTRE — par union, 72 insertions, 0 suppression
+
+⛔ `node scripts/generer-videos-r2.mjs` n'a **pas** été lancé.
+
+⭐⭐ **L'aller-retour JSON a été vérifié OCTET POUR OCTET avant d'écrire quoi que ce
+soit** : `json.dumps(d, ensure_ascii=False, indent=2) + "\n"` redonne le fichier
+d'origine à l'octet près. Sans cette mesure, une réécriture aurait pu reformater 2 158
+entrées en silence, et le diff aurait été illisible.
+
+| | |
+|---|---|
+| clés | 2 158 → **2 166** |
+| diff | **72 insertions, 0 suppression** (8 × 9 lignes) |
+| les 2 158 anciennes valeurs | relues une par une : **intactes** |
+| `short` | **true** pour les 4 shorts, **false** pour les 4 paysages |
+| `youtube` | `null` sur les huit |
+
+⚠️ **Deux vérifications qui ont évité une invention** :
+- le champ **`renvoie_vers` du § 7.2 n'existe pas** dans le registre. Les 2 158 entrées
+  utilisent exactement `fichier`, `poster`, `vignette`, `titre`, `short`, `youtube`, et
+  `coach` (1 862 d'entre elles). `renvoie_vers` est une notion éditoriale du manifeste,
+  pas un champ ;
+- le **séparateur du titre**. Le manifeste écrit « — », le registre écrit « · » : vérifié
+  sur TVI, dont la note écrit « Le compteur saute, la cabine non — Reconnaître… » quand
+  le registre porte « · ». Les 8 titres suivent la convention du registre.
+
+⭐ Les shorts vont dans le **même dossier que leur paysage**, suffixés `-short` — vérifié
+sur la série **convexité**, l'analogue exact (terminale, analyse, un paysage et un short
+par micro). ⚠️ La série TVI, elle, range ses shorts dans `shorts/fr/` : c'est l'exception,
+pas la règle, et le § 7.2 avait choisi la bonne.
+
+## 16.4 ⏳ `notion_ressources` : l'instrument est écrit, et son garde REFUSE
+
+`manim/poste2/brancher-coach-trigo.mjs`, copie de `brancher-coach-tvi.mjs`.
+
+⚠️ **La différence avec son modèle, et elle compte** : pour TVI les 5 shorts étaient déjà
+dans la table, et le script n'écrivait que les 5 paysages. Ici **aucune des 8 n'y est** :
+il écrit les deux moitiés, et sa garde de format vérifie les **deux sens** (`short:
+false` pour un cours, `short: true` pour une accroche) au lieu d'un seul.
+
+⭐⭐ **Il a été lancé à blanc, et il a refusé — c'est la preuve qu'il marche** :
+
+```
+— Garde 1 : les huit URL de production —
+  ⛔ 404  https://www.eleveai.fr/video/terminale-trigo-equation-cos
+  … les huit en 404 …
+⛔ ARRÊT : une condition n'est pas remplie. Rien n'est écrit.     (code 1)
+```
+
+⭐ **Et les trois autres gardes sont passées en silence sur les huit** : les 8 clés sont
+au registre, leur champ `short` est celui attendu, et les 4 micros sont connus du coach.
+**Il ne manque que le 200**, c'est-à-dire le déploiement. Un garde qui ne se déclenche
+jamais n'est pas un garde testé ; celui-ci l'est.
+
+## 16.5 ⛔ CE QUI RESTE, ET CE QUI LE BLOQUE
+
+| | état |
+|---|---|
+| les 8 HD, 40 contrôles, l'image | ✅ § 15.1 et 15.2 |
+| les 8 vignettes, regardées | ✅ § 16.1 |
+| R2 : 24 objets, somme de contrôle, URL appelées | ✅ § 16.2 |
+| les 8 clés au registre | ✅ § 16.3, **commitées, non poussées** |
+| **le déploiement** | ⏳ **suspendu à la parole de Frédéric** — le site se déploie sur `push` |
+| les 8 URL `eleveai.fr/video/<id>` en 200 | ⏳ après le déploiement |
+| `notion_ressources` (8 lignes) | ⏳ **en tout dernier** — l'instrument est prêt et refuse tant que les 200 n'y sont pas |
+
+⛔ Aucune publication YouTube. ⛔ Rien poussé. ⭐ **Et l'ordre est sûr** : une clé au
+registre non déployée ne donne aucun bouton, alors qu'une ligne de `notion_ressources`
+écrite trop tôt en donnerait un **mort**. C'est pour ça qu'elle est en dernier.
