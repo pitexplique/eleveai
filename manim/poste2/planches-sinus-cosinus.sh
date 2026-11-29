@@ -50,13 +50,27 @@ for couple in "${LOT[@]}"; do
   cle="${couple%%:*}"; reste="${couple#*:}"
   script="${reste%%:*}"; scene="${reste##*:}"
   src="manim/scripts/terminale/$script.py"
-  mp4="manim/scripts/terminale/media/videos/$script/480p15/$cle-ql.mp4"
+  # ⚠️ MANIM RANGE SELON LA HAUTEUR EN PIXELS, PAS SELON LA QUALITE : un paysage -ql
+  # sort dans `480p15`, un short rendu en 480x854 sort dans `854p15`. Le premier jet
+  # cherchait `480p15` pour tout le monde -- le rendu reussissait et le garde
+  # « aucun MP4 produit » s'allumait. ⭐ Il a bien fait son travail : sans lui, la
+  # planche aurait ete refaite a partir du VIEUX mp4 16:9, et elle aurait eu l'air
+  # normale. C'est exactement la panne du 27/11, dans une autre robe.
+  case "$cle" in s[1-4]) DOSS="854p15" ;; *) DOSS="480p15" ;; esac
+  mp4="manim/scripts/terminale/media/videos/$script/$DOSS/$cle-ql.mp4"
   echo "=== ${cle^^}  $script  $scene ==="
   rm -f "$mp4"                      # jamais de MP4 herite
-  # ⚠️ Les shorts sont en 9:16 : le -r vient de la classe de short elle-meme
-  # (ShortSeconde.__init__ pose frame_width/frame_height), pas d'un -r en ligne de
-  # commande -- en -ql on veut seulement l'image, pas la resolution de publication.
-  if ! python -m manim render -ql --disable_caching "$src" "$scene" \
+  # ⛔⛔ UN SHORT A BESOIN DE SON -r, MEME EN -ql, ET C'EST UNE MESURE.
+  # Premier jet : « -ql suffit, la classe de short pose deja frame_width = 4,5 et
+  # frame_height = 8,0 ». FAUX, et la planche de S1 l'a montre : `-ql` impose une
+  # TOILE DE PIXELS 854x480, c'est-a-dire du 16:9. Le cadre 9:16 y est ecrase
+  # horizontalement -- le cercle devenait une ellipse large, et le haut comme le bas
+  # de chaque ecran etaient hors image. ⚠️ Rien ne le dit : le rendu reussit, la
+  # planche se fabrique, et elle montre une geometrie qui n'est pas celle du HD.
+  # ⭐ 480x854, c'est le 9:16 a la meme hauteur de pixels qu'un -ql de paysage.
+  R=""
+  case "$cle" in s[1-4]) R="-r 480,854" ;; esac
+  if ! python -m manim render -ql $R --disable_caching "$src" "$scene" \
        -o "$cle-ql" --media_dir manim/scripts/terminale/media 2>&1 | tail -3; then
     echo "ECHEC $cle : le rendu Manim a rendu un code non nul"; echecs=$((echecs+1)); continue
   fi

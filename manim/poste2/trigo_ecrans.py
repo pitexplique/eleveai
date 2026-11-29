@@ -876,7 +876,17 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
             # `cercle_trigo`, donc le test les voit.
             ux, uy = np.cos(th), np.sin(th)
             perp = np.array([-uy, ux, 0.0])
-            ecart_perp = t.height / 2 + ECART
+            # ⛔⛔ LE DÉCALAGE SE MESURE DANS LA DIRECTION OÙ L'ON POUSSE, PAS EN
+            # HAUTEUR. Premier jet : `t.height / 2 + ECART`. Il est juste pour un
+            # angle 0 ou π, où le perpendiculaire est VERTICAL — et faux de moitié
+            # pour ±π/2, où il est HORIZONTAL et où c'est la LARGEUR du texte qui
+            # décide. Mesuré au dry run de S2 : « −π/2 », décalé de 0,33 alors qu'il
+            # fait 0,9 de large, restait à cheval sur l'axe vertical, et `c_angles`
+            # n'avait plus aucune place à proposer (`repli 4`).
+            # ⭐ On projette donc la demi-boîte sur la direction du décalage. Pour un
+            # angle quelconque les deux comptent, chacune à sa part.
+            ecart_perp = (abs(perp[0]) * t.width / 2
+                          + abs(perp[1]) * t.height / 2 + ECART)
 
             def _essai(kk, dp):
                 t.move_to(self.c_pt(C, th, kk) + perp * dp)
