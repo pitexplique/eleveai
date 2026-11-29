@@ -33,6 +33,9 @@ Q02 = (["L'intégrale de 0 à π/2", "de cos x dx vaut :"],
 
 
 class TrigoPrimitivesShort(ShortTrigo):
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "trigo_primitives_short_marques.json"
+
     nom_voix = "terminale-trigo-primitives-short"
 
     def construct(self):

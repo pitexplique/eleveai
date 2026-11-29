@@ -1216,3 +1216,270 @@ plutôt que de rendre un rapport qu'on survolerait. Le patron existe :
 `manim/poste2/fraicheur-planches.py` fait déjà la partie « fraîcheur » pour les planches.
 ⚠️ Et il ne doit PAS rendre : il DIT. Un outil qui corrige tout seul cache ce qu'il a
 corrigé.
+
+---
+
+# 12. LES VOIX ENREGISTRÉES — la synchronisation devient mesurable (29/11/2026, après-midi)
+
+> ⚠️ Ce § **complète le § 10.5** (« les 22 `AUDIT-TARD` de E1, à re-mesurer le jour des
+> WAV ») : ce jour est arrivé. Le reste du § 10 reste vrai ; son tableau 10.1 ne disait
+> rien de la synchronisation, et c'est ce que ce § ajoute.
+> ⛔ **Rien n'est allé plus loin que les planches `-ql`** : aucun HD, rien sur R2, rien
+> au registre, rien dans `notion_ressources`, aucun push. Le verrou HD n'a pas été pris.
+
+## 12.1 Ce qui est fait, mesuré
+
+| | |
+|---|---|
+| WAV | ✅ **84** — 60 clips de paysage + 24 de short, `-Debit -6` **aux deux étapes** |
+| marques | ✅ **8 fichiers, 4 332 marques** (887 · 885 · 993 · 916 · 158 · 186 · 152 · 155) |
+| `fichier_marques` | ✅ posé dans les **8** classes de scène, **3 lignes chacune**, rien d'autre |
+| durées de voix | paysages **6 min 07 à 6 min 51**, shorts **1 min 11 à 1 min 22** |
+| dry run des 8 | ✅ 15 / 15 / 15 / 15 écrans et 6 / 6 / 6 / 6 · **0 bord, 0 serré, 0 `AUDIT-ABSENT`** |
+| `AUDIT-AVANCE` d'exposition | **18 → 1**, et ce 1 est à **0,06 s** (le seuil de l'audit lui-même) |
+| `RETARD` | **20**, tous ≤ 1,36 s, **0 repère qui recule** mesuré sur la source |
+
+## 12.2 ⛔⛔ LE DÉBIT : le piège le plus cher, et l'instrument qui le mesure
+
+`generer-voix.ps1` a pour défaut `-18`, `marques_dump.ps1` `-10`. Avec deux débits
+différents, **les marques datent une autre voix que le WAV, tous les `au_mot` glissent, et
+aucun outil ne le dit** — ni le dry run (qui lit des marques cohérentes entre elles), ni
+l'audit, ni la planche (qui montre la dernière image de chaque écran).
+`manim/poste2/voix-sinus-tous-les-wav.sh` passe `-6` explicitement aux deux appels.
+
+⭐⭐ **Et ça ne se croit pas, ça se mesure.** `manim/poste2/verifier-marques-trigo.py`
+compare le rapport r = *instant de la dernière marque / durée du WAV* : une marque
+postérieure à la fin de son propre WAV est impossible. Sur les 84 clips réels :
+**r de 0,675 à 0,979, moyenne 0,905, aucun au-dessus de 1** · positions croissantes et
+dans le texte · **8 empreintes md5 distinctes** (le 27/11, deux épisodes de la série
+continuité annonçaient le même compte de marques à un octet près : il faut le mesurer).
+
+⭐ **L'étalon, et il crie.** Les marques de E1 régénérées à `-18` contre ses WAV à `-6` :
+**13 clips sur 15 font crier l'instrument**, jusqu'à r = 1,088.
+⚠️ **Mais pas tous les clips, et c'est écrit dans l'outil** : un clip qui finit par un
+silence encaisse un débit plus lent sans dépasser la fin de son WAV (sur un short,
+2 sur 6 seulement). **L'instrument alerte sur l'ÉPISODE, il ne blanchit pas un clip.**
+
+## 12.3 ⛔⛔ DEUX EXTRAITS AMBIGUS — 17,69 s et 14,96 s, et le cas MUET qu'ils cachent
+
+`au_mot(e)` et `au_fin(e)` résolvent par `texte.find(e)` : **la première occurrence**.
+Quand l'extrait est dit deux fois dans le clip, le repère vise la première alors que
+l'écran en est à la seconde.
+
+| | l'extrait | ce que le dry run disait |
+|---|---|---|
+| E1 `02-idee` | `au_fin("vaut un demi")` — dit aussi 207 car. plus tôt | `RETARD pos 220 : 17,69 s` |
+| E4 `03-theoreme` | `au_fin("fois cosinus de a x plus b")` — dit d'abord pour la DÉRIVÉE | `RETARD pos 109 : 14,96 s` |
+
+Corrigés par un extrait unique (`"cosinus de pi sur 3 vaut un demi"`,
+`"moins 1 sur a, fois cosinus de a x plus b"`). ⛔ **Aucun mot de voix changé.**
+
+⭐⭐ **Et le RETARD n'est que le cas BRUYANT.** `au_pos` ne recule pas : il imprime et
+continue, donc le seul effet visible est que le bloc paraît **trop tôt**. Si l'animation
+n'est pas encore arrivée à la première occurrence, il n'y a **ni RETARD, ni AVANCE, ni
+rien du tout** : un extrait ambigu peut être un défaut parfaitement muet.
+⭐ D'où `manim/poste2/reperes-trigo.py`, qui mesure l'ambiguïté **sur la source, sans
+rendu** : **239 repères littéraux relevés, 0 ambigu, 0 recul, 0 introuvable** après
+correction. Les deux cas réels servent d'étalon, et il crie sur les deux.
+⚠️ Son angle mort est écrit dans son en-tête : **7 repères non littéraux** (passés par
+une variable ou une liste) lui échappent. C'est l'angle mort qui a coûté un vrai défaut
+à la série continuité. Le compte de `RETARD` au dry run reste le contrôle de vérité ;
+les deux ne se remplacent pas.
+
+⭐ **Le socle des shorts a déjà un garde-fou d'ambiguïté dans son `au_mot` (il imprime
+`AMBIGU`). Le socle des paysages n'en a pas, et NI L'UN NI L'AUTRE n'en a dans `au_fin`**
+— qui est justement celui qui porte les extraits longs, donc les ambigus. ⛔ Non corrigé :
+un rendu lit le socle à l'import. L'instrument mesure depuis l'extérieur.
+## 12.4 ✅ LES 18 AVANCES D'EXPOSITION, RAMENÉES À 1 — et le partage qui les rend lisibles
+
+Sans WAV, chaque `au_mot` était estimé au prorata des caractères : **rien ne dépassait
+jamais**, et le compte d'`AUDIT-AVANCE` valait zéro sans rien prouver. Avec les marques :
+**45**. ⭐⭐ Et les 45 ne sont pas 45 défauts.
+
+| relus par LIGNE d'écran (`manim/poste2/lire-avance-trigo.py`) | avant | après |
+|---|---|---|
+| écrans de **QUESTION** (`04-`, `07-`, `02-question`, `03-commentaire`) | 27 | **33**, *intactes et voulues* |
+| écrans d'**EXPOSITION** | **18 sur 14 lignes** | **1**, à **0,06 s** |
+
+⭐ Sur un écran de question, la colonne porte l'**ÉNONCÉ**, montré en entier dès la
+première seconde : la règle de la série est « la question dit à l'écran exactement ce que
+la voix dit », et l'élève lit pendant qu'on lit. Un énoncé qui s'assemble est plus dur,
+pas plus clair. ⛔ **À ne pas chasser.**
+⛔⛔ **Et surtout pas à faire taire.** Aucun `sans_audit` n'est posé sur ces écrans :
+c'est une avance d'écran de question, 14,94 s, qui a trouvé le seul vrai défaut
+d'ÉCRITURE de la série continuité (une colonne qui affichait sa propre réponse).
+
+### ⭐⭐ `03-commentaire` EST un écran de question — j'avais d'abord compté ses avances comme des défauts
+
+Les quatre shorts sortaient chacun 1 à 3 avances, toutes sur `03-commentaire`, et toutes
+venant du même helper de socle qui pose ses trois lignes d'un coup. J'ai cru à un bloc
+sans repère (le pire cas de la série continuité). **C'est faux, et le socle le dit
+lui-même** dans la docstring de son helper : *« la question dont la réponse N'EST PAS
+affichée : on répond en commentaire »*. Ses trois lignes sont l'énoncé
+(« sin x = 1 » / « sur [0 ; 2π] » / « combien de solutions ? »), montré pendant que la
+voix le lit — exactement la colonne d'un écran de question de paysage. Les délais mesurés
+(2,18 à 4,05 s) **sont** la durée de lecture de l'énoncé, ce qui confirme la lecture.
+⭐ Le classement est donc dans l'instrument, **et le code n'a pas bougé**.
+
+### Les 7 corrections de calage, une par une
+
+⛔ Toutes dans les scènes, **aucune dans une voix, aucune dans un socle**.
+
+| | ce qui n'allait pas | la correction |
+|---|---|---|
+| E1 `02-idee` | `au_fin("vaut un demi")` ambigu | extrait unique (§ 12.3) |
+| E1 `06-piege` | le bloc finit par « −1 ≤ cos x ≤ 1 », posé une phrase trop tôt : 6,53 s | `au_fin("entre moins 1 et 1")` |
+| E2 `05-appliquer` | la ligne finit par « −√2/2 », dit en fin de phrase : 3,36 s | `au_fin("moins racine de 2 sur 2")` |
+| E3 `01-situation` | « 2 enceintes » — la voix dit **deux**, en toutes lettres : 1,34 s | `lettres()` sur **cette seule ligne** |
+| E3 `02-idee` et `05-appliquer` | l'extrait ne couvrait pas l'**INTERVALLE**, dit en dernier : 1,48 s et 5,39 s | `au_fin` jusqu'à l'intervalle |
+| E3 `04b-reponse` | le bloc finit par « le 1,41 de Thomas », dernière phrase du clip : 1,42 s | `au_fin("Le 1,41 de Thomas")` |
+| E3 `07b-reponse` | la ligne finit par « −1 », posée au début de sa phrase : 3,26 s | `au_fin("descend jusqu'à moins 1")` |
+| E4 `03-theoreme` | `au_fin` ambigu, **et** un titre (ci-dessous) | § 12.3 + `sans_audit` |
+
+⚠️ **`AUDIT-TARD` monte quand on corrige** (E3 : 27 → 34), et c'est attendu : une ligne
+posée à la FIN de sa phrase est forcément « en retard » sur son premier nombre.
+⛔ **Un `AUDIT-TARD` n'est pas un défaut ; un `AUDIT-AVANCE` en est un.**
+
+### ⭐⭐ La plus grosse avance de la série était un TITRE — et mon premier diagnostic était faux
+
+`AUDIT-AVANCE 03-theoreme « 1 » 20,02 s`, sur E4. J'ai d'abord cru que l'extrait ambigu
+du même écran l'expliquait : **corrigé, le RETARD de 14,96 s a disparu et les 20,02 s
+sont restées, au chiffre près.** Elles venaient du **titre d'écran**
+« Le 1/a, et d'où il sort » — le **seul des 28 titres de la série qui porte un chiffre**,
+posé à la première seconde par construction, alors que la voix ne dit « 1 sur a » qu'au
+tiers du clip.
+⭐ C'est la famille documentée des « nombres qu'on **LIT**, pas des nombres que la voix
+énonce », celle des graduations d'axe, hors audit depuis toujours : `sans_audit`.
+⛔ **Je n'ai PAS touché au texte du titre.** Décider qu'un titre ne doit pas nommer la
+conclusion de son écran est une décision d'**écriture**, donc de Frédéric.
+⚠️ **La leçon** : un gros chiffre dans une liste d'alertes n'a pas forcément la cause
+qu'on lui prête. Le mien tenait debout, était chiffré, et était faux — c'est le dry run
+d'après correction qui l'a dit, pas le raisonnement.
+
+## 12.5 Les 20 `RETARD`, et pourquoi aucun n'est un repère mal placé
+
+Tous ≤ **1,36 s**, et **12 des 20 valent exactement 0,43 s ou 0,50 s** — c'est-à-dire la
+durée du `Write(titre, run_time=0.5)` d'ouverture moins la tolérance de 0,07 s de l'audit.
+Le premier repère d'un écran pointe le début de la voix, qui part, elle, immédiatement :
+l'écart est **structurel**, pas un défaut de pose.
+⭐ Les trois plus grands ont été relus à la source : E1 `09-defi` (1,36 s) et
+E2 `02-idee` (1,23 s) sont deux animations d'ouverture plus longues que l'intervalle de
+texte qui les sépare du repère suivant ; E2 `05-appliquer` (0,96 s) est **une conséquence
+assumée** de la correction ci-dessus — l'énoncé et la figure partagent le même repère et
+paraissent coup sur coup.
+⛔ Et le contrôle qui tranche : `reperes-trigo.py` annonce **0 repère qui recule** sur la
+source. Un `RETARD` sans recul de repère est une animation longue, pas un repère faux.
+## 12.6 ✅ LES HUIT PLANCHES, REFAITES AVEC LA VOIX ET REGARDÉES
+
+`bash manim/poste2/planches-sinus-cosinus.sh tout` → **0 échec**, et
+`fraicheur-sinus-cosinus.py` → **0 planche à refaire**.
+
+| | durée du MP4 | vignettes | durée de voix |
+|---|---|---|---|
+| E1 `trigo_equation_cos` | 6 min 52 | 13 | 6 min 29 |
+| E2 `trigo_inequation_cos` | 6 min 30 | 13 | 6 min 07 |
+| E3 `trigo_etude_fonction` | 7 min 14 | 12 | 6 min 51 |
+| E4 `trigo_primitives` | 6 min 47 | 12 | 6 min 25 |
+| S1 à S4 | 1 min 17 à 1 min 28 | 5 · 5 · 5 · 6 | 1 min 11 à 1 min 22 |
+
+⚠️ **12 ou 13 vignettes pour 15 écrans, et ce n'est PAS un défaut** : un écran de réponse
+HÉRITE de son écran de question (pas de `clear()` entre les deux), donc le couple ne donne
+qu'UNE vignette — celle de la réponse. ⛔ **Conséquence** : sur une planche, un écran de
+question n'est **jamais** montré dans son état de question. La mise en page de la question
+seule n'est contrôlée par aucune planche.
+⚠️ Les rendus prennent **~1 minute** chacun pour 7 minutes de vidéo : ce n'est pas le
+signe d'alerte « rien n'a été rendu ». Avec marques, l'essentiel de la durée est du
+`wait()` sur image fixe, qui ne coûte presque rien. Les deux gardes du script (MP4
+produit, et plus récent que son script) sont passés sur les huit.
+
+### Ce que j'ai vu, les huit regardées — et quatre écrans repris en plein écran
+
+✅ **Aucun tofu** : `≥`, `≤`, `√`, `π`, `ℝ`, `∫` et `←` se rendent tous. ⭐ Le `∫` était
+explicitement noté « pas dans la liste des glyphes vérifiés » en commentaire de E4 : il
+est vérifié maintenant, au zoom, et c'est un vrai signe d'intégrale.
+✅ Aucun chevauchement de blocs, aucun bloc rétréci, aucun débordement.
+✅ E1 `07b` : « π = −π » est bien AU-DESSUS de l'axe, plus en travers — le défaut 13 du
+§ 10.4bis ne revient pas avec la voix.
+✅ Les sept corrections de socle du § 10.4bis tiennent toutes à l'image.
+
+### ⚠️ LE SEUL DÉFAUT VU, ET C'EST UNE FAMILLE : le trait du CERCLE traverse une étiquette
+
+Confirmé **en plein écran** sur trois écrans, trois épisodes différents :
+
+| | l'étiquette | ce que le trait traverse |
+|---|---|---|
+| E1 `04b-reponse` | « √2/2 » (vert, sur l'axe des sinus) | le haut du `√` |
+| E3 `04b-reponse` | « √2/2 » (vert) | le haut de « 2/2 » |
+| S1 `01-image` | « 5π/6 » | **le « 6 »**, et aussi l'étiquette « I » |
+
+⭐⭐ **La cause, et elle est dans le socle.** Le registre de collision du cercle est
+**unique** et il contient les textes (leçon n° 2 du § 10.4) et les **frontières**
+pointillées (le second registre du § 10.4bis). ⛔ **Il ne contient pas le trait du cercle
+lui-même** — et une étiquette d'angle est posée à k·r, donc elle croise l'arc dès que k
+approche 1. Les deux registres existants ne pouvaient pas le voir.
+
+⛔ **NON CORRIGÉ, ET C'EST DÉLIBÉRÉ — deux raisons, dans cet ordre :**
+1. **Ce n'est pas une faute de sens.** Le défaut 10 était grave parce que la frontière
+   **barrait le signe moins** de « −π/3 » : ça se lit comme un moins rayé, sur une vidéo
+   qui enseigne les signes. Ici le trait coupe le haut d'un `√` ou d'un `6` : c'est laid,
+   ce n'est pas faux, et rien ne devient ambigu.
+2. **Le socle est gelé.** `trigo_ecrans.py` est lu à l'import par tout rendu ; le
+   modifier pendant qu'un rendu tourne change ce qu'on est en train de rendre, sans un
+   mot. Et une correction de socle **périme les huit planches d'un coup** (six fois dans
+   la matinée du 29/11).
+⭐ **Donc c'est une décision du chef d'orchestre, pas un correctif de ce tour** : ajouter
+le cercle au registre, puis refaire les huit `-ql` et les regarder à nouveau. À faire
+AVANT les HD si on le fait, jamais après.
+
+### ⚠️ Un chiffre vérifié, pour qu'on ne le rouvre pas
+
+Les shorts durent 1 min 11 à 1 min 22 de voix. J'ai cru à une anomalie (un short de plus
+d'une minute) : **c'est faux pour cette maison**. Les 14 autres shorts de terminale déjà
+produits vont de **67 à 95 s, médiane 76,6 s** — les quatre de cette série sont au milieu
+de leur famille. Mesuré, pas supposé.
+
+## 12.7 Les cinq instruments de ce tour
+
+```
+bash manim/poste2/voix-sinus-tous-les-wav.sh [--refaire [voix]]   # WAV + marques, -Debit -6
+python -X utf8 manim/poste2/verifier-marques-trigo.py [--detail]
+python -X utf8 manim/poste2/verifier-marques-trigo.py --etalonner <marques.json> <voix>
+bash manim/poste2/dry-sinus-cosinus.sh [paysages|shorts|<script>]
+python -X utf8 manim/poste2/lire-avance-trigo.py [--detail]
+python -X utf8 manim/poste2/reperes-trigo.py [--tous|--etalonner]
+```
+
+| outil | ce qu'il attrape | ce qu'il ne voit PAS |
+|---|---|---|
+| `voix-sinus-tous-les-wav.sh` | `-Debit -6` **aux deux étapes**, et le bon convertisseur | il ne vérifie rien : il produit |
+| `verifier-marques-trigo.py` | des marques qui datent une autre voix que le WAV | un clip isolé qui finit par un silence (il alerte sur l'ÉPISODE) |
+| `dry-sinus-cosinus.sh` | `PYTHONIOENCODING`, les `\r` éclatés, **le compte d'écrans comme un contrôle** | il ne juge rien : il compte |
+| `lire-avance-trigo.py` | les avances **par ligne**, et le partage question / exposition | il lit des journaux : relancer le dry run d'abord |
+| `reperes-trigo.py` | un extrait **ambigu** ou qui **recule**, sur la source, sans rendu | les **7** repères passés par une variable ou une liste |
+
+⛔ Et deux outils de cette série ont été **corrigés** par ce tour :
+- `fraicheur-sinus-cosinus.py` comparait le MP4 au **JSON** de la voix. Ce n'est pas le
+  JSON qui fixe la durée d'un clip ni l'instant d'un `au_mot` : c'est le **WAV** et le
+  fichier de **MARQUES**, et `--refaire` les régénère **sans toucher au JSON**. Les deux
+  dates sont ajoutées. C'est la planche périmée, à l'étage d'en dessous.
+- `dry-sinus-cosinus.sh` comptait « aucune bannière MARQUES » comme un ÉCHEC pour tout le
+  monde, et sortait donc **4 faux ÉCHECS sur les shorts** : leur socle n'imprime QUE la
+  bannière négative. ⚠️ Une fausse alerte de l'outil, pas un défaut de la série — et
+  c'est exactement ce qui apprend à ne plus lire un instrument.
+
+## 12.8 ⛔ CE QUI RESTE, ET DANS QUEL ORDRE
+
+⛔ **Rien de ce tour n'est allé plus loin que le `-ql`** : aucun rendu HD (le verrou n'a
+jamais été pris), rien sur R2, rien dans `videos-r2.json`, rien dans `notion_ressources`,
+aucune publication, **aucun push**.
+
+1. ⏳ **Trancher le trait du cercle sur une étiquette** (§ 12.6) : cosmétique, mais c'est
+   une correction de SOCLE, donc elle périme les huit planches. Si on la fait, c'est
+   **maintenant**, avant le premier HD — jamais entre deux HD.
+2. ⏳ **Les deux arbitrages d'ÉCRITURE du § 10.7 restent ouverts** et ne sont pas les
+   miens : le titre de S3 (« Le moins, tu peux le voir »), et désormais le titre de
+   E4 `03-theoreme` (« Le 1/a, et d'où il sort »), qui nomme la conclusion de son écran.
+   ⭐ **Aucun des deux ne coûte un WAV** : les deux sont à l'écran seulement.
+3. ⏳ **Écrire `manim/poste2/controler-hd-sinus-cosinus.py`** (§ 11.4) — toujours
+   inexistant, et c'est le premier geste de la production.
+4. Puis les HD, **un par un**, par le chef d'orchestre (§ 11).

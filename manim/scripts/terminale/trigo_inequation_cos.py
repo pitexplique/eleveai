@@ -80,6 +80,9 @@ def temperature(h):
 
 
 class TrigoInequationCos(EcransTrigo):
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "trigo_inequation_cos_marques.json"
+
     nom_voix = "terminale-trigo-inequation-cos"
 
     # ── 00 ──────────────────────────────────────────────────────────────────
@@ -341,7 +344,13 @@ class TrigoInequationCos(EcransTrigo):
         C = self.cercle_trigo()
         self.add(C.cercle, C.axes, C.reperes)
 
-        self.au_mot("Cosinus de x plus petit")
+        # ⭐ La première ligne finit par « −√2/2 », et la voix ne dit « moins racine de
+        # 2 sur 2 » qu'à la fin de sa phrase : posée sur « Cosinus de x plus petit »,
+        # elle mettait ses deux « 2 » à l'écran 3,36 s avant qu'on les entende.
+        # ⚠️ Le carré ci-dessous porte le MÊME repère : les deux paraissent donc coup
+        # sur coup, dans l'ordre où la voix les amène (l'énoncé, puis la figure qui
+        # explique d'où vient le √2/2). Deux repères à la même position ne reculent pas.
+        self.au_fin("moins racine de 2 sur 2")
         b1 = self.pile([self.t("cos x ≤ −√2/2", 34, BLEU_CALCUL),
                         self.t("sur [−π ; π]", 28)], 2.5)
         self.play(FadeIn(b1))

@@ -34,6 +34,9 @@ Q02 = (["sin x = 1/2 sur [0 ; π/2].", "Il y a :"],
 
 
 class TrigoEquationCosShort(ShortTrigo):
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "trigo_equation_cos_short_marques.json"
+
     nom_voix = "terminale-trigo-equation-cos-short"
 
     def construct(self):

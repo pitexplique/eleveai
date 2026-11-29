@@ -32,6 +32,9 @@ Q02 = (["cos x ≥ 0 sur [−π ; π].", "La solution est :"],
 
 
 class TrigoInequationCosShort(ShortTrigo):
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "trigo_inequation_cos_short_marques.json"
+
     nom_voix = "terminale-trigo-inequation-cos-short"
 
     def construct(self):

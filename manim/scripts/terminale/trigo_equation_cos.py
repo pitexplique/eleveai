@@ -57,6 +57,9 @@ Q07 = (["Sur [0 ; 2π], l'équation", "cos x = −1 a :"],
 
 
 class TrigoEquationCos(EcransTrigo):
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "trigo_equation_cos_marques.json"
+
     nom_voix = "terminale-trigo-equation-cos"
 
     # ── 00 ──────────────────────────────────────────────────────────────────
@@ -189,7 +192,12 @@ class TrigoEquationCos(EcransTrigo):
         self.au_mot("Le pied de M est donc au milieu")
         b4 = self.sous(self.t("le pied est au MILIEU", 28, ORANGE_RETENUE), b3)
         self.play(FadeIn(b4))
-        self.au_fin("vaut un demi")
+        # ⛔⛔ « vaut un demi » est dit DEUX fois dans ce clip (« dont le cosinus vaut
+        # un demi » au début, « cosinus de pi sur 3 vaut un demi » ici). `au_fin` fait
+        # un `find` : il visait la PREMIÈRE, 207 caractères en arrière, et le dry run
+        # sortait « RETARD 02-idee pos 220 : 17,69 s ». ⚠️ `au_pos` ne recule pas : le
+        # seul effet visible était que le 1/2 paraissait tout de suite.
+        self.au_fin("cosinus de pi sur 3 vaut un demi")
         self.play(FadeIn(self.c_valeurs(C, [(0.5, "1/2")], "cos"), scale=1.4))
 
         self.au_fin("et 5 pi sur 3")
@@ -348,7 +356,11 @@ class TrigoEquationCos(EcransTrigo):
         self.au_mot("passe au-delà du cercle")
         d = self.c_droite_cos(C, 1.5, color=ROUGE_ERREUR)
         self.play(Create(d), run_time=0.6)
-        self.au_mot("elle ne le rencontre nulle part")
+        # ⛔ Ce bloc de deux lignes finit par « −1 ≤ cos x ≤ 1 », et la voix ne dit
+        # « entre moins 1 et 1 » qu'une phrase plus loin : posé sur « elle ne le
+        # rencontre nulle part », ses deux « 1 » étaient à l'écran 6,53 s avant d'être
+        # dits. ⭐ Une ligne qui finit par un nombre se pose à l'instant de CE nombre.
+        self.au_fin("entre moins 1 et 1")
         b2 = self.sous(self.pile([self.t("aucune solution :", 28, ROUGE_ERREUR),
                                   self.t("−1 ≤ cos x ≤ 1", 30, ROUGE_ERREUR)], 0), b1)
         self.play(FadeIn(b2))

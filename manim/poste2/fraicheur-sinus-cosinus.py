@@ -55,6 +55,22 @@ def date(p):
     return p.stat().st_mtime if p is not None and p.exists() else None
 
 
+# ⛔⛔ AJOUTÉ LE 29/11 AU SOIR, QUAND LES WAV ONT EXISTÉ : « sa voix » ne suffisait plus.
+# L'outil comparait le MP4 au JSON de la voix. Or ce n'est pas le JSON qui fixe la durée
+# d'un clip ni l'instant d'un `au_mot` : c'est le WAV (dont `dire()` LIT la durée) et le
+# fichier de MARQUES. Et `voix-sinus-tous-les-wav.sh --refaire` les régénère tous les
+# deux SANS toucher au JSON — le JSON garde sa date, et le rendu paraît frais alors que
+# toute sa synchronisation a changé. C'est la famille exacte de la planche périmée, à
+# l'étage d'en dessous.
+# ⚠️ On prend le WAV LE PLUS RÉCENT du dossier : un seul clip refait périme l'épisode.
+def date_wav(voix):
+    d = RACINE / "public" / "sons" / voix
+    if not d.exists():
+        return None
+    ts = [w.stat().st_mtime for w in d.glob("*.wav")]
+    return max(ts) if ts else None
+
+
 def quand(p):
     t = date(p)
     return "—" if t is None else f"{_dt.datetime.fromtimestamp(t):%d/%m %H:%M:%S}"
@@ -77,15 +93,18 @@ for script, (scene, cle, voix, socle, doss) in EPISODES.items():
         print(f"⛔ {script:28s} aucun rendu -ql")
         perimes.append(script)
         continue
+    marq = RACINE / "manim" / "scripts" / "terminale" / f"{script}_marques.json"
     plus_recents = [(nom, t) for nom, t in
-                    (("son script", date(src)), ("le socle", date(socle)), ("sa voix", date(jsn)))
+                    (("son script", date(src)), ("le socle", date(socle)),
+                     ("sa voix (json)", date(jsn)), ("ses WAV", date_wav(voix)),
+                     ("ses marques", date(marq)))
                     if t is not None and t > t_mp4]
     if plus_recents:
         detail = ", ".join(f"{nom} (+{t - t_mp4:.0f} s)" for nom, t in plus_recents)
         print(f"⛔ {script:28s} PÉRIMÉ — plus récent que le rendu : {detail}")
         perimes.append(script)
     else:
-        print(f"OK {script:28s} rendu postérieur à son script, au socle et à sa voix")
+        print(f"OK {script:28s} rendu postérieur au script, au socle, aux WAV et aux marques")
 
 print(f"\n{len(perimes)} planche(s) à refaire, {len(absents)} scène(s) pas écrite(s).")
 for s in perimes:

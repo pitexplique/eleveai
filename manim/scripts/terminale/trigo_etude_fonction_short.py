@@ -33,6 +33,9 @@ Q02 = (["La dérivée de cos x,", "c'est :"],
 
 
 class TrigoEtudeFonctionShort(ShortTrigo):
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "trigo_etude_fonction_short_marques.json"
+
     nom_voix = "terminale-trigo-etude-fonction-short"
 
     def construct(self):

@@ -79,6 +79,9 @@ RAC2 = float(np.sqrt(2))
 
 
 class TrigoEtudeFonction(EcransTrigo):
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "trigo_etude_fonction_marques.json"
+
     nom_voix = "terminale-trigo-etude-fonction"
 
     # ── 00 ──────────────────────────────────────────────────────────────────
@@ -125,8 +128,13 @@ class TrigoEtudeFonction(EcransTrigo):
         c_cos = self.courbe(ax, np.cos, 0, 2 * PI, color=BLEU_CALCUL, sw=3)
         c_sin = self.courbe(ax, np.sin, 0, 2 * PI, color=VERT_OK, sw=3)
         self.play(Create(c_cos), Create(c_sin), run_time=1.1)
-        b1 = self.pile([self.t("2 enceintes,", 30),
-                        self.t("amplitude 1 chacune", 30)], 2.4)
+        # ⛔ « 2 enceintes » : la voix dit « il branche DEUX enceintes », en toutes
+        # lettres. L'audit cherchait le chiffre « 2 » et tombait sur celui de « le
+        # total devrait faire 2 », 1,34 s plus loin — une avance qui n'en est pas une.
+        # ⭐ `lettres()` sur la SEULE ligne concernée : le « 1 » de la seconde est bien
+        # écrit en chiffre dans la voix (« une amplitude de 1 »), et reste audité.
+        l1 = self.lettres(self.t("2 enceintes,", 30))
+        b1 = self.pile([l1, self.t("amplitude 1 chacune", 30)], 2.4)
         self.play(FadeIn(b1))
 
         # ⭐ La ligne y = 2 est l'attente ; la somme n'y touche jamais. C'est tout le
@@ -168,7 +176,10 @@ class TrigoEtudeFonction(EcransTrigo):
         C = self.cercle_trigo()
         self.add(C.cercle, C.axes, C.reperes)
 
-        self.au_fin("Prenons g de x égale 2 cosinus de x plus 1")
+        # ⭐ L'extrait couvre l'INTERVALLE : le bloc porte « sur [0 ; 2π] » en seconde
+        # ligne, et la voix ne le dit qu'après la fonction. Sans lui, le « 0 » était à
+        # l'écran 1,48 s avant d'être dit.
+        self.au_fin("sur l'intervalle de 0 à 2 pi")
         b1 = self.pile([self.t("g(x) = 2 cos x + 1", 34, BLEU_CALCUL),
                         self.t("sur [0 ; 2π]", 28)], 2.5)
         self.play(FadeIn(b1))
@@ -322,7 +333,9 @@ class TrigoEtudeFonction(EcransTrigo):
         # silence, et les deux lignes étaient illisibles. ⭐ Un bloc qu'on veut lire
         # se pose plus haut, il ne se rapetisse pas. Et un seul `col` : `pile()` en
         # fait déjà un, le second ne servait qu'à redescendre le bloc.
-        self.au_fin("c'est-à-dire racine de 2")
+        # ⭐ Le bloc finit par « le 1,41 de Thomas », qui est la DERNIÈRE phrase du
+        # clip : l'extrait va jusque-là, sinon le 1,41 paraît 1,42 s trop tôt.
+        self.au_fin("Le 1,41 de Thomas")
         bloc = self.pile([self.t("√2/2 + √2/2 = √2", 34, VERT_OK),
                           self.t("le 1,41 de Thomas", 28, VERT_OK)], -1.5, xl=1.0)
         self.play(FadeIn(bloc, scale=1.1))
@@ -339,7 +352,10 @@ class TrigoEtudeFonction(EcransTrigo):
         C = self.cercle_trigo()
         self.add(C.cercle, C.axes, C.reperes)
 
-        self.au_mot("Faisons l'étude complète")
+        # ⭐ Même correction qu'en 02 : le bloc finit par « sur [0 ; 2π] », dit en
+        # dernier. Posé sur « Faisons l'étude complète », l'intervalle était à l'écran
+        # 5,39 s avant d'être prononcé.
+        self.au_fin("sur 0 2 pi")
         b1 = self.pile([self.t("f(x) = sin x + cos x", 32, BLEU_CALCUL),
                         self.t("sur [0 ; 2π]", 28)], 2.5)
         self.play(FadeIn(b1))
@@ -493,7 +509,9 @@ class TrigoEtudeFonction(EcransTrigo):
         b = self.lettres(self.col(self.t("le bord [0 ; 2π] coupe l'arc", 26, VERT_OK),
                                   -2.0, xl=1.0))
         self.play(FadeIn(b))
-        self.au_mot("La réponse A oublie que le cosinus descend jusqu'à moins 1")
+        # ⭐ La ligne finit par « −1 » : on attend la FIN de la phrase qui le dit, pas
+        # son début. 3,26 s d'avance sinon.
+        self.au_fin("descend jusqu'à moins 1")
         self.play(FadeIn(self.col(self.t("A oublie que cos descend à −1", 26,
                                          ROUGE_ERREUR), -2.45, xl=1.0)))
         self.attendre_voix(marge=0.5)

@@ -87,6 +87,9 @@ def volume(b):
 
 
 class TrigoPrimitives(EcransTrigo):
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "trigo_primitives_marques.json"
+
     nom_voix = "terminale-trigo-primitives"
 
     # ── la roue, montée une fois et réemployée ──────────────────────────────
@@ -255,7 +258,17 @@ class TrigoPrimitives(EcransTrigo):
         self.clear()
         self.dire("03-theoreme")
         self.add_mascotte(scale=0.5)
-        titre = self.titre_ecran("Le 1/a, et d'où il sort", 38)
+        # ⭐⭐ LE SEUL TITRE DE LA SÉRIE QUI PORTE UN CHIFFRE (28 titres relevés), et
+        # il sortait « AUDIT-AVANCE 03-theoreme « 1 » 20,02 s » — la plus grosse avance
+        # d'exposition de la série. ⛔ CE N'EST PAS UN DÉFAUT DE SYNCHRONISATION : un
+        # titre est posé à la première seconde de son écran par construction, il
+        # annonce le sujet, et la voix ne dit « 1 sur a » qu'au tiers du clip. C'est la
+        # famille documentée des « nombres qu'on LIT, pas des nombres que la voix
+        # énonce » — celle des graduations d'axe, hors audit depuis toujours.
+        # ⚠️ Je n'ai PAS touché au texte du titre : décider qu'un titre ne doit pas
+        # nommer la conclusion de son écran est une décision d'écriture, donc de
+        # Frédéric. L'audit, lui, n'a rien à mesurer ici.
+        titre = self.sans_audit(self.titre_ecran("Le 1/a, et d'où il sort", 38))
         self.play(Write(titre), run_time=0.5)
 
         # ⭐ Le 1/a n'est pas une règle de plus : c'est la RÉPARATION de ce que la
@@ -282,7 +295,12 @@ class TrigoPrimitives(EcransTrigo):
         self.au_fin("fois sinus de a x plus b")
         fc = self.t("∫ cos(ax + b) dx = (1/a) sin(ax + b) + C", 30, BLEU_CALCUL)
         self.play(FadeIn(self.gauche(fc, 0.1, xmax=1.6)))
-        self.au_fin("fois cosinus de a x plus b")
+        # ⛔⛔ « fois cosinus de a x plus b » est dit DEUX fois dans ce clip : d'abord
+        # pour la DÉRIVÉE (« c'est a fois cosinus de a x plus b »), puis ici pour la
+        # primitive. `au_fin` visait la première, 180 caractères en arrière — « RETARD
+        # 03-theoreme pos 109 : 14,96 s » — et tout le reste de l'écran partait avec
+        # elle : le bloc « le 1/a » sortait 20,02 s avant d'être dit.
+        self.au_fin("moins 1 sur a, fois cosinus de a x plus b")
         fs_ = self.t("∫ sin(ax + b) dx = −(1/a) cos(ax + b) + C", 30, BLEU_CALCUL)
         self.play(FadeIn(self.gauche(fs_, -0.8, xmax=1.6)))
         self.au_mot("Le 1 sur a, et le moins")
