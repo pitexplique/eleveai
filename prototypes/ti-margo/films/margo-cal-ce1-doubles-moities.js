@@ -37,7 +37,7 @@ FILMS['doubles-moities']=function(outils){
       const lu=(k===0&&((T>=tQCombien&&T<r)||(rep&&T>=tPaire&&T<tDouble)))?.9:(rep&&T>=tNeuf&&T<t18+1?.6:0);
       chaussetteE(c,x-38,y-62,1.0,COUL[k],{z,lueur:lu}); chaussetteE(c,x+38,y-62,1.0,COUL[k],{z,lueur:lu});
     }
-    if(rep&&T>=tDeux&&T<t18) rondNombreE(c,'2',PX[0]+100,PY[0]-118,36,{z:zoom(T,tDeux,.5),coul:CRAIE.jaune}); }
+    if(rep&&T>=tDeux&&T<t18) rondNombreE(c,'2',PX[0]+148,PY[0]-70,44,{z:zoom(T,tDeux,.5),coul:CRAIE.jaune}); }
 
   /* commentaire : 26 en deux parts égales */
   function commentaire(c,T){ c.fillStyle='#2f4858'; c.fillRect(0,0,1056,720);
