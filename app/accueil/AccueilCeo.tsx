@@ -1,4 +1,4 @@
-// L'ACCUEIL « COMME UN CEO » (22/11/2026) — maquette sur /accueil/nouvelle.
+// L'ACCUEIL « COMME UN CEO » (22/11/2026) — monté par /accueil depuis le 29/11 (« j'aimais bien l'ancien accueil »), aussi sur /accueil/nouvelle.
 //
 // Frédéric : « refais la page d'accueil comme un CEO » (sa formule du 21/11 pour
 // les encarts Famille et Prof). Le bénéfice d'abord, la preuve ensuite, un appel
@@ -16,7 +16,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Roboto_Slab } from "next/font/google";
-import { ArrowRight, ClipboardList, FileText, PlayCircle, Puzzle, Zap } from "lucide-react";
+import { ArrowRight, ClipboardList, FileText, PenLine, PlayCircle, Puzzle, Sun, Tornado, Zap } from "lucide-react";
+import BandeauNoel from "@/components/accueil/BandeauNoel";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
 import { toutesLesVideos } from "@/lib/videos/r2";
@@ -65,13 +66,19 @@ const PASTILLE: Record<string, string> = {
   seconde: "2de", premiere: "1re", "premiere-spe": "1re", "terminale-spe": "Tle", stmg: "STMG",
 };
 
-/* Les accès directs (ordre du 21/11), passés en une ligne discrète sous les classes. */
+/* Les accès directs. 29/11, Frédéric : « mes élèves vont pas retrouver toutes les
+   notions du coach, les exercices interactifs, les simulateurs » → la ligne monte
+   dans le haut de page, sous les deux boutons, et TOUT y est (notion du jour,
+   simulateurs et dictée ajoutés). */
 const ACCES_DIRECTS = [
-  { href: "/enigmes-maths", label: "Slide énigme", Icone: Puzzle, couleur: "text-violet-700" },
-  { href: "/video", label: "Vidéos", Icone: PlayCircle, couleur: "text-rose-600" },
+  { href: "/notion-du-jour", label: "La notion du jour", Icone: Sun, couleur: "text-amber-500" },
   { href: "/fiches-exercices", label: "Exercices interactifs", Icone: FileText, couleur: "text-sky-600" },
+  { href: "/video", label: "Vidéos", Icone: PlayCircle, couleur: "text-rose-600" },
+  { href: "/simulateurs", label: "Simulateurs", Icone: Tornado, couleur: "text-emerald-600" },
+  { href: "/enigmes-maths", label: "Énigmes", Icone: Puzzle, couleur: "text-violet-700" },
   { href: "/automatismes-maths", label: "Automatismes", Icone: Zap, couleur: "text-amber-500" },
   { href: "/parcours", label: "Évaluez-vous", Icone: ClipboardList, couleur: "text-violet-700" },
+  { href: "/dictee-du-jour", label: "La dictée", Icone: PenLine, couleur: "text-teal-700" },
 ];
 
 export default function AccueilCeo() {
@@ -133,6 +140,20 @@ export default function AccueilCeo() {
             <span className="font-black text-emerald-800">{essai}.</span> {libres.join(". ")}
           </p>
 
+          {/* Tous les accès, dès le haut de page (29/11). */}
+          <nav aria-label="Accès directs" className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-2">
+            {ACCES_DIRECTS.map(({ href, label, Icone, couleur }) => (
+              <Link key={href} href={href} className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-slate-200 hover:ring-teal-400">
+                <Icone className={`h-4 w-4 ${couleur}`} aria-hidden />
+                {label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* 🎄 Noël : seulement le petit bandeau du calendrier de l'Avent (s'efface seul après le 6 janvier).
+              29/11, Frédéric doute du fond de nuit étoilée : il n'est plus monté sur l'accueil. */}
+          <BandeauNoel />
+
           {/* 2. LA PREUVE, TOUT DE SUITE */}
           <div className="mt-8">
             <BandeChiffres />
@@ -148,16 +169,6 @@ export default function AccueilCeo() {
 
         {/* 4. CHOISIS TA CLASSE */}
         <section id="classes" className="mt-14 scroll-mt-24">
-          {/* 22/11, Frédéric : « mets les chips avant Choisis ta classe ». */}
-          <p className="text-center text-sm font-bold text-slate-500">Va directement à :</p>
-          <div className="mb-10 mt-2 flex flex-wrap justify-center gap-2">
-            {ACCES_DIRECTS.map(({ href, label, Icone, couleur }) => (
-              <Link key={href} href={href} className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-slate-200 hover:ring-teal-400">
-                <Icone className={`h-4 w-4 ${couleur}`} aria-hidden />
-                {label}
-              </Link>
-            ))}
-          </div>
           <ChoisisTaClasse />
         </section>
 

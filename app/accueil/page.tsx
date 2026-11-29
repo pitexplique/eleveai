@@ -104,7 +104,11 @@
 // ☁️ 24/11/2026 — BASCULE vers l'accueil en NUAGE (Frédéric : « Oui, bascule »).
 // RETOUR ARRIÈRE : `import AccueilCeo from "./AccueilCeo";` et
 // `return <AccueilCeo />;` plus bas (l'accueil CEO reste sur /accueil/nouvelle).
-import AccueilNuage from "./AccueilNuage";
+// ⭐ 29/11/2026 — RETOUR AU CEO. Frédéric : « j'aimais bien l'ancien accueil »,
+// « réfléchis en tant que CEO ». Tous les accès montent sous les deux boutons ;
+// plus de nuit de Noël (seulement le bandeau de l'Avent). Le nuage reste sur
+// /accueil-2. RETOUR ARRIÈRE : importer ./AccueilNuage et `return <AccueilNuage />;`.
+import AccueilCeo from "./AccueilCeo";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import AccueilSuivi from "./AccueilSuivi";
 
@@ -119,5 +123,5 @@ export default function AccueilPage() {
   // comptées (lib/videos/compteur.ts) + « le coach qui suit et aide votre
   // enfant », avec les exercices et les visiteurs de la semaine
   // (lib/accueil/chiffres-semaine.ts, à mettre à jour chaque semaine).
-  return <AccueilNuage />;
+  return <AccueilCeo />;
 }
