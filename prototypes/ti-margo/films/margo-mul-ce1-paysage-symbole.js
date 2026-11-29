@@ -64,7 +64,7 @@ FILMS['symbole']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:56px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:56px!important;} #carte .choix span{white-space:nowrap;} #carte #cC{font-size:46px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tCantine=m0('cantine'), tCuis=m0('cuisinier'), tSept0=m0('sept'), tPlat0=m0('plateaux'), tVingt0=m0('vingt'), tBisc0=m0('biscuits'), tCombien0=m0('Combien');
   const m1=(w,n=1)=>mot('01-long',w,n), tV1=[m1('Vingt'),m1('vingt',2),m1('vingt',3)], tP1=[m1('plus'),m1('plus',2)], tSept1=m1('sept'), tFois1=m1('fois');
@@ -172,13 +172,13 @@ FILMS['symbole']=function(outils){
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
-      phrase:[phraseE('Comment écrire 3 + 3 + 3 + 3 + 3 ?',[mq1('Comment'),mq1('écrire'),tT5[0],tP5[0],tT5[1],tP5[1],tT5[2],tP5[2],tT5[3],tP5[3],tT5[4],tT5[4]])],pause:pause1,
+      phrase:[phraseE('Comment écrire',[mq1('Comment'),mq1('écrire')]),phraseE('3 + 3 + 3 + 3 + 3 ?',[tT5[0],tP5[0],tT5[1],tP5[1],tT5[2],tP5[2],tT5[3],tP5[3],tT5[4],tT5[4]])],pause:pause1,
       choix:[['3 + 5',tqa('A'),tqa('cinq')],['5 × 3',tqa('B'),tqa('trois',7)],['3 × 3',tqa('C'),tqa('trois',9)]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseE('5 × 3',[tCinq1b,tFois1b,tTrois1b])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
-      phrase:[phraseE('Que veut dire 4 × 10 ?',[mq2('Que'),mq2('veut'),mq2('dire'),tQuatreQ,tFoisQ,tDixQ,tDixQ])],pause:pause2,
+      phrase:[phraseE('Que veut dire',[mq2('Que'),mq2('veut'),mq2('dire')]),phraseE('4 × 10 ?',[tQuatreQ,tFoisQ,tDixQ,tDixQ])],pause:pause2,
       choix:[['4 + 10',tqb('A'),tqb('dix',2)],['4 + 4',tqb('B'),tqb('quatre',4)],['10 + 10 + 10 + 10',tqb('C'),tqb('dix',6)]],
-      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('4 × 10 = 10 + 10 + 10 + 10',[tQuatre2,tFois2r,tDix2,tLeDix,tLeDix,tLeDix+.15,tLeDix+.15,tLeDix+.3,tLeDix+.3,tLeDix+.45,tLeDix+.45])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('4 × 10 =',[tQuatre2,tFois2r,tDix2,tLeDix]),phraseE('10 + 10 + 10 + 10',[tLeDix,tLeDix+.15,tLeDix+.15,tLeDix+.3,tLeDix+.3,tLeDix+.45,tLeDix+.45])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
