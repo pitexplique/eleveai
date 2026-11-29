@@ -129177,6 +129177,1201 @@
       "centres": [
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-mul-ce1-mult-sens",
+      "pas_avant": "2027-10-27",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_sens",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-paysage-miniature.png",
+      "titre": "Les pots de l'apicultrice : ajouter plusieurs fois le même nombre — Ti Margo — épisode 1 · Maths CE1",
+      "accroche": "J'aide l'apicultrice. Elle range ses pots de miel dans des caisses. 3 caisses, 4 pots dans chaque caisse. Combien de pots ?\n\nDans cette vidéo :\n• quand j'ajoute plusieurs fois le même nombre, je multiplie\n• 4 + 4 + 4, c'est 3 × 4 : 12\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_sens&display=simple\n\n🦎 Épisode 1 de la série La multiplication de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pots de l'apicultrice"
+        ],
+        [
+          "00:13",
+          "4 + 4 + 4 : le même nombre"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication",
+        "sens de la multiplication",
+        "addition répétée",
+        "fois",
+        "abeilles",
+        "miel",
+        "trèfles",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "6 + 6 + 6 + 6, c'est…",
+          "choix": [
+            "4 fois 6",
+            "6 fois 6",
+            "4 + 6"
+          ],
+          "reponse": 0,
+          "explication": "Le 6 revient 4 fois. C'est 4 × 6."
+        },
+        {
+          "t": "01:03",
+          "question": "5 bancs, 3 enfants sur chaque banc. Combien d'enfants ?",
+          "choix": [
+            "8",
+            "18",
+            "15"
+          ],
+          "reponse": 2,
+          "explication": "3 + 3 + 3 + 3 + 3. 5 × 3, 15 enfants !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-mult-sens-short",
+      "pas_avant": "2027-10-27",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_sens",
+      "type": "short",
+      "renvoie_vers": "margo-mul-ce1-mult-sens",
+      "fichier": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-short.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-short-miniature.png",
+      "titre": "Les trèfles à quatre feuilles : ajouter plusieurs fois le même nombre — CE1 #Shorts",
+      "accroche": "J'ai trouvé 3 trèfles à 4 feuilles !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 2 + 2 + 2 + 2 + 2, c'est combien de fois 2 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_sens&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce1",
+      "tags": [
+        "multiplication",
+        "sens de la multiplication",
+        "addition répétée",
+        "fois",
+        "abeilles",
+        "miel",
+        "trèfles",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "J'ai trouvé 3 trèfles à 4 feuilles ! Combien de feuilles en tout ?",
+          "choix": [
+            "7",
+            "12",
+            "3"
+          ],
+          "reponse": 1,
+          "explication": "4 + 4 + 4. 3 × 4, 12 feuilles !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-symbole",
+      "pas_avant": "2027-10-28",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_symbole",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-paysage-miniature.png",
+      "titre": "Les biscuits de la cantine : le signe × — Ti Margo — épisode 2 · Maths CE1",
+      "accroche": "À la cantine, le cuisinier prépare 7 plateaux. Sur chaque plateau, 20 biscuits. Combien de biscuits ?\n\nDans cette vidéo :\n• le signe fois s'écrit avec une croix\n• 5 × 3, c'est 3 + 3 + 3 + 3 + 3\n• et c'est bien plus court à écrire\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_symbole&display=simple\n\n🦎 Épisode 2 de la série La multiplication de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les biscuits de la cantine"
+        ],
+        [
+          "00:12",
+          "Une addition très longue"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "01:01",
+          "Question 2"
+        ],
+        [
+          "01:35",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication",
+        "signe fois",
+        "symbole ×",
+        "écrire une multiplication",
+        "cantine",
+        "biscuits",
+        "immeuble",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "Comment écrire 3 + 3 + 3 + 3 + 3 ?",
+          "choix": [
+            "3 + 5",
+            "5 × 3",
+            "3 × 3"
+          ],
+          "reponse": 1,
+          "explication": "Le 3 revient 5 fois : 5 × 3."
+        },
+        {
+          "t": "01:01",
+          "question": "Que veut dire 4 × 10 ?",
+          "choix": [
+            "4 + 10",
+            "4 + 4",
+            "10 + 10 + 10 + 10"
+          ],
+          "reponse": 2,
+          "explication": "4 × 10 : le 10 revient 4 fois. 10, 20, 30, 40."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-symbole-short",
+      "pas_avant": "2027-10-28",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_symbole",
+      "type": "short",
+      "renvoie_vers": "margo-mul-ce1-symbole",
+      "fichier": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-short.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-short-miniature.png",
+      "titre": "Les fenêtres de l'immeuble : le signe × — CE1 #Shorts",
+      "accroche": "L'immeuble a 6 étages. À chaque étage, 2 fenêtres.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : Écris 7 + 7 + 7 avec le signe fois ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_symbole&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce1",
+      "tags": [
+        "multiplication",
+        "signe fois",
+        "symbole ×",
+        "écrire une multiplication",
+        "cantine",
+        "biscuits",
+        "immeuble",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "L'immeuble a 6 étages. À chaque étage, 2 fenêtres. Quel calcul pour toutes les fenêtres ?",
+          "choix": [
+            "6 × 2",
+            "6 + 2",
+            "6 × 6"
+          ],
+          "reponse": 0,
+          "explication": "2 fenêtres, 6 fois. 6 × 2, 12 fenêtres !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-commutativite",
+      "pas_avant": "2027-10-29",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_commutativite",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-paysage-miniature.png",
+      "titre": "Le potager de la maraîchère : l'ordre ne change rien — Ti Margo — épisode 3 · Maths CE1",
+      "accroche": "Dans le potager de la maraîchère, 4 rangées de 8 salades. Combien de salades ?\n\nDans cette vidéo :\n• 4 × 8, c'est 8 × 4\n• je peux tourner le dessin\n• je choisis le calcul le plus facile\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_commutativite&display=simple\n\n🦎 Épisode 3 de la série La multiplication de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le potager de la maraîchère"
+        ],
+        [
+          "00:14",
+          "Je tourne le dessin : 8 × 4"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:01",
+          "Question 2"
+        ],
+        [
+          "01:33",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication",
+        "l'ordre ne change rien",
+        "commutativité",
+        "rangées",
+        "potager",
+        "gommettes",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "3 × 7, c'est pareil que…",
+          "choix": [
+            "3 + 7",
+            "7 × 7",
+            "7 × 3"
+          ],
+          "reponse": 2,
+          "explication": "3 rangées de 7, ou 7 rangées de 3 : le même nombre. 21."
+        },
+        {
+          "t": "01:01",
+          "question": "Je sais que 2 × 9, 18. Alors 9 × 2, c'est…",
+          "choix": [
+            "18",
+            "11",
+            "29"
+          ],
+          "reponse": 0,
+          "explication": "L'ordre ne change rien. 9 × 2, 18 aussi."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-commutativite-short",
+      "pas_avant": "2027-10-29",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_commutativite",
+      "type": "short",
+      "renvoie_vers": "margo-mul-ce1-commutativite",
+      "fichier": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-short.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-short-miniature.png",
+      "titre": "Les gommettes : l'ordre ne change rien — CE1 #Shorts",
+      "accroche": "Sur ma feuille, 2 rangées de 5 gommettes. Mon ami a 5 rangées de 2 gommettes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 6 × 3 et 3 × 6, c'est pareil ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_commutativite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce1",
+      "tags": [
+        "multiplication",
+        "l'ordre ne change rien",
+        "commutativité",
+        "rangées",
+        "potager",
+        "gommettes",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Sur ma feuille, 2 rangées de 5 gommettes. Mon ami a 5 rangées de 2 gommettes. Qui a le plus de gommettes ?",
+          "choix": [
+            "moi",
+            "pareil",
+            "mon ami"
+          ],
+          "reponse": 1,
+          "explication": "2 × 5, 10. 5 × 2, 10. Pareil !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-parite",
+      "pas_avant": "2027-10-30",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_nombre_parite",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-paysage-miniature.png",
+      "titre": "Les paires du judo : pair ou impair — Ti Margo — épisode 4 · Maths CE1",
+      "accroche": "Au judo, le prof fait des équipes de 2. Ce soir, nous sommes 14.\n\nDans cette vidéo :\n• pair : je fais des paires, sans reste\n• impair : il en reste un tout seul\n• je regarde le chiffre des unités\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_nombre_parite&display=simple\n\n🦎 Épisode 4 de la série La multiplication de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les paires du judo"
+        ],
+        [
+          "00:17",
+          "15 : un tout seul, il est impair"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:04",
+          "Question 2"
+        ],
+        [
+          "01:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "pair",
+        "impair",
+        "nombres pairs",
+        "chiffre des unités",
+        "faire des paires",
+        "judo",
+        "barques",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Quel nombre est pair ?",
+          "choix": [
+            "27",
+            "34",
+            "15"
+          ],
+          "reponse": 1,
+          "explication": "34 finit par 4 : il est pair."
+        },
+        {
+          "t": "01:04",
+          "question": "Quel nombre est impair ?",
+          "choix": [
+            "53",
+            "110",
+            "68"
+          ],
+          "reponse": 0,
+          "explication": "53 finit par 3 : il est impair."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-parite-short",
+      "pas_avant": "2027-10-30",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_nombre_parite",
+      "type": "short",
+      "renvoie_vers": "margo-mul-ce1-parite",
+      "fichier": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-short.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-short-miniature.png",
+      "titre": "Les barques : pair ou impair — CE1 #Shorts",
+      "accroche": "17 enfants montent dans les barques, 2 par barque.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 126, pair ou impair ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_nombre_parite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce1",
+      "tags": [
+        "pair",
+        "impair",
+        "nombres pairs",
+        "chiffre des unités",
+        "faire des paires",
+        "judo",
+        "barques",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "17 enfants montent dans les barques, 2 par barque. 17 est-il pair ou impair ?",
+          "choix": [
+            "pair",
+            "on ne peut pas savoir",
+            "impair"
+          ],
+          "reponse": 2,
+          "explication": "8 barques de 2, et un enfant tout seul. 17 finit par 7 : impair !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-table-2",
+      "pas_avant": "2027-10-31",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_table_2",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-paysage-miniature.png",
+      "titre": "Le magasin de chaussures : la table de 2 — Ti Margo — épisode 5 · Maths CE1",
+      "accroche": "Au magasin de chaussures, le vendeur range 6 paires. Combien de chaussures ?\n\nDans cette vidéo :\n• je compte de 2 en 2\n• fois 2, c'est le double\n• 6 × 2, 6 + 6, 12\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_2&display=simple\n\n🦎 Épisode 5 de la série La multiplication de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le magasin de chaussures"
+        ],
+        [
+          "00:20",
+          "6 × 2 = 12"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:00",
+          "Question 2"
+        ],
+        [
+          "01:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 2",
+        "tables de multiplication",
+        "compter de 2 en 2",
+        "doubles",
+        "chaussures",
+        "hiboux",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "8 × 2 ?",
+          "choix": [
+            "14",
+            "10",
+            "16"
+          ],
+          "reponse": 2,
+          "explication": "Le double de 8, 16. 8 × 2, 16."
+        },
+        {
+          "t": "01:00",
+          "question": "2 × … = 14 ?",
+          "choix": [
+            "8",
+            "7",
+            "12"
+          ],
+          "reponse": 1,
+          "explication": "2, 4, 6, 8, 10, 12, 14 : 7 fois. 2 × 7, 14."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-table-2-short",
+      "pas_avant": "2027-10-31",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_table_2",
+      "type": "short",
+      "renvoie_vers": "margo-mul-ce1-table-2",
+      "fichier": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-short.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-short-miniature.png",
+      "titre": "Les hiboux : la table de 2 — CE1 #Shorts",
+      "accroche": "Dans l'arbre, 9 hiboux me regardent !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 10 × 2 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_2&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce1",
+      "tags": [
+        "table de 2",
+        "tables de multiplication",
+        "compter de 2 en 2",
+        "doubles",
+        "chaussures",
+        "hiboux",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:05",
+          "question": "Dans l'arbre, 9 hiboux me regardent ! Combien d'yeux ?",
+          "choix": [
+            "18",
+            "9",
+            "11"
+          ],
+          "reponse": 0,
+          "explication": "2 yeux par hibou. 9 × 2, le double de 9 : 18 yeux !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-table-5",
+      "pas_avant": "2027-11-01",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_table_5",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-paysage-miniature.png",
+      "titre": "Les étoiles de mer : la table de 5 — Ti Margo — épisode 6 · Maths CE1",
+      "accroche": "La biologiste marine compte des étoiles de mer. Chaque étoile a 5 bras. Il y a 4 étoiles. Combien de bras ?\n\nDans cette vidéo :\n• je compte de 5 en 5\n• les résultats finissent par 5 ou par 0\n• 4 × 5, 20\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_5&display=simple\n\n🦎 Épisode 6 de la série La multiplication de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les étoiles de mer"
+        ],
+        [
+          "00:13",
+          "De 5 en 5"
+        ],
+        [
+          "00:28",
+          "Question 1"
+        ],
+        [
+          "00:57",
+          "Question 2"
+        ],
+        [
+          "01:27",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 5",
+        "tables de multiplication",
+        "compter de 5 en 5",
+        "finit par 5 ou 0",
+        "étoiles de mer",
+        "mains",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "7 × 5 ?",
+          "choix": [
+            "35",
+            "12",
+            "30"
+          ],
+          "reponse": 0,
+          "explication": "5, 10, 15, 20, 25, 30, 35."
+        },
+        {
+          "t": "00:57",
+          "question": "Lequel est dans la table de 5 ?",
+          "choix": [
+            "23",
+            "40",
+            "18"
+          ],
+          "reponse": 1,
+          "explication": "40 finit par 0. 8 × 5, 40."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-table-5-short",
+      "pas_avant": "2027-11-01",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_table_5",
+      "type": "short",
+      "renvoie_vers": "margo-mul-ce1-table-5",
+      "fichier": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-short.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-short-miniature.png",
+      "titre": "Les mains levées : la table de 5 — CE1 #Shorts",
+      "accroche": "6 copains lèvent une main pour dire bonjour.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 9 × 5 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_5&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce1",
+      "tags": [
+        "table de 5",
+        "tables de multiplication",
+        "compter de 5 en 5",
+        "finit par 5 ou 0",
+        "étoiles de mer",
+        "mains",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "6 copains lèvent une main pour dire bonjour. Combien de doigts levés ?",
+          "choix": [
+            "25",
+            "11",
+            "30"
+          ],
+          "reponse": 2,
+          "explication": "5 doigts par main. 5, 10, 15, 20, 25, 30. 6 × 5, 30 doigts !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-table-10",
+      "pas_avant": "2027-11-02",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_table_10",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-paysage-miniature.png",
+      "titre": "Les tomates de la serre : la table de 10 — Ti Margo — épisode 7 · Maths CE1",
+      "accroche": "Dans la serre de l'agricultrice, chaque plant a 10 tomates. Il y a 7 plants. Combien de tomates ?\n\nDans cette vidéo :\n• je compte de 10 en 10\n• 7 × 10, c'est 7 dizaines : 70\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_10&display=simple\n\n🦎 Épisode 7 de la série La multiplication de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tomates de la serre"
+        ],
+        [
+          "00:11",
+          "De 10 en 10"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "00:58",
+          "Question 2"
+        ],
+        [
+          "01:28",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "table de 10",
+        "tables de multiplication",
+        "compter de 10 en 10",
+        "dizaines",
+        "serre",
+        "tomates",
+        "cross",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "4 × 10 ?",
+          "choix": [
+            "14",
+            "400",
+            "40"
+          ],
+          "reponse": 2,
+          "explication": "4 dizaines, 40."
+        },
+        {
+          "t": "00:58",
+          "question": "10 × … = 90 ?",
+          "choix": [
+            "9",
+            "80",
+            "19"
+          ],
+          "reponse": 0,
+          "explication": "90, c'est 9 dizaines. 10 × 9."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-table-10-short",
+      "pas_avant": "2027-11-02",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_table_10",
+      "type": "short",
+      "renvoie_vers": "margo-mul-ce1-table-10",
+      "fichier": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-short.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-short-miniature.png",
+      "titre": "Le départ du cross : la table de 10 — CE1 #Shorts",
+      "accroche": "Au départ du cross, 5 équipes de 10 coureurs !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 8 × 10 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_10&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce1",
+      "tags": [
+        "table de 10",
+        "tables de multiplication",
+        "compter de 10 en 10",
+        "dizaines",
+        "serre",
+        "tomates",
+        "cross",
+        "multiplication",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Au départ du cross, 5 équipes de 10 coureurs ! Combien de coureurs ?",
+          "choix": [
+            "15",
+            "50",
+            "40"
+          ],
+          "reponse": 1,
+          "explication": "5 dizaines. 5 × 10, 50 coureurs !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-mult-calculer",
+      "pas_avant": "2027-11-03",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_calculer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-paysage-miniature.png",
+      "titre": "Les fourmis : calculer un produit — Ti Margo — épisode 8 · Maths CE1",
+      "accroche": "Avec l'entomologiste, j'observe 3 fourmis. Chaque fourmi a 6 pattes. Combien de pattes ?\n\nDans cette vidéo :\n• j'utilise une table que je connais\n• ou je retourne le calcul\n• ou j'ajoute plusieurs fois le même nombre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_calculer&display=simple\n\n🦎 Épisode 8 de la série La multiplication de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les fourmis"
+        ],
+        [
+          "00:11",
+          "3 × 6 : la table de 6 ?"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "00:59",
+          "Question 2"
+        ],
+        [
+          "01:28",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication",
+        "calculer un produit",
+        "astuces de calcul",
+        "retourner le calcul",
+        "fourmis",
+        "train",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "4 × 5 ?",
+          "choix": [
+            "9",
+            "20",
+            "15"
+          ],
+          "reponse": 1,
+          "explication": "5, 10, 15, 20. 20 !"
+        },
+        {
+          "t": "00:59",
+          "question": "3 × 9 ?",
+          "choix": [
+            "12",
+            "39",
+            "27"
+          ],
+          "reponse": 2,
+          "explication": "9 + 9, 18. Plus 9, 27."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-mult-calculer-short",
+      "pas_avant": "2027-11-03",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_calculer",
+      "type": "short",
+      "renvoie_vers": "margo-mul-ce1-mult-calculer",
+      "fichier": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-short-miniature.png",
+      "titre": "Le petit train : calculer un produit — CE1 #Shorts",
+      "accroche": "Mon petit train a 4 wagons. Dans chaque wagon, 3 voyageurs.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 5 × 4 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_calculer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce1",
+      "tags": [
+        "multiplication",
+        "calculer un produit",
+        "astuces de calcul",
+        "retourner le calcul",
+        "fourmis",
+        "train",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon petit train a 4 wagons. Dans chaque wagon, 3 voyageurs. Combien de voyageurs ?",
+          "choix": [
+            "12",
+            "7",
+            "43"
+          ],
+          "reponse": 0,
+          "explication": "3, 6, 9, 12. 4 × 3, 12 voyageurs !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-mult-defi",
+      "pas_avant": "2027-11-04",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-paysage-miniature.png",
+      "titre": "Le pique-nique : le défi de la multiplication — Ti Margo — épisode 9 · Maths CE1",
+      "accroche": "Pour le pique-nique, j'achète 3 paquets de 6 yaourts. Nous sommes 20 enfants. Est-ce assez ?\n\nDans cette vidéo :\n• quand les groupes sont pareils, je multiplie\n• puis j'ajoute ou je retire\n• je vérifie avec l'histoire\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_defi&display=simple\n\n🦎 Épisode 9 de la série La multiplication de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le pique-nique"
+        ],
+        [
+          "00:10",
+          "3 × 6 = 18 yaourts"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "01:01",
+          "Question 2"
+        ],
+        [
+          "01:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication",
+        "défi",
+        "problème",
+        "plusieurs étapes",
+        "pique-nique",
+        "relais",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "2 boîtes de 5 gâteaux, et une boîte de 10 gâteaux. Combien de gâteaux ?",
+          "choix": [
+            "20",
+            "15",
+            "17"
+          ],
+          "reponse": 0,
+          "explication": "2 × 5, 10. Plus 10, 20 gâteaux !"
+        },
+        {
+          "t": "01:01",
+          "question": "6 enfants ont chacun 2 ballons. 3 ballons s'envolent. Combien en reste-t-il ?",
+          "choix": [
+            "11",
+            "15",
+            "9"
+          ],
+          "reponse": 2,
+          "explication": "6 × 2, 12. 12 − 3, 9 ballons !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-mul-ce1-mult-defi-short",
+      "pas_avant": "2027-11-04",
+      "notionId": "multiplication",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_multiplication_defi",
+      "type": "short",
+      "renvoie_vers": "margo-mul-ce1-mult-defi",
+      "fichier": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-short-miniature.png",
+      "titre": "Le relais : le défi de la multiplication — CE1 #Shorts",
+      "accroche": "Au relais, 4 équipes de 5 coureurs. 2 coureurs sont blessés.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 boîtes de 10 œufs, et 6 œufs cassés. Combien d'œufs entiers ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #multiplication #ce1",
+      "tags": [
+        "multiplication",
+        "défi",
+        "problème",
+        "plusieurs étapes",
+        "pique-nique",
+        "relais",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Au relais, 4 équipes de 5 coureurs. 2 coureurs sont blessés. Combien de coureurs vont courir ?",
+          "choix": [
+            "22",
+            "18",
+            "20"
+          ],
+          "reponse": 1,
+          "explication": "4 × 5, 20. 20 − 2, 18 coureurs !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
     }
   ]
 }

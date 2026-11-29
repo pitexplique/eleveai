@@ -21165,5 +21165,167 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=calcul_mental&microId=ce1_calcul_defi&display=simple"
+ },
+ "margo-mul-ce1-mult-sens": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-paysage-miniature.vignette.webp",
+  "titre": "Les pots de l'apicultrice : ajouter plusieurs fois le même nombre — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_sens&display=simple"
+ },
+ "margo-mul-ce1-mult-sens-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-mult-sens/eleveai-maths-margo-mul-ce1-mult-sens-short-miniature.vignette.webp",
+  "titre": "Les trèfles à quatre feuilles : ajouter plusieurs fois le même nombre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_sens&display=simple"
+ },
+ "margo-mul-ce1-symbole": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-paysage-miniature.vignette.webp",
+  "titre": "Les biscuits de la cantine : le signe × — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_symbole&display=simple"
+ },
+ "margo-mul-ce1-symbole-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-symbole/eleveai-maths-margo-mul-ce1-symbole-short-miniature.vignette.webp",
+  "titre": "Les fenêtres de l'immeuble : le signe × — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_symbole&display=simple"
+ },
+ "margo-mul-ce1-commutativite": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-paysage-miniature.vignette.webp",
+  "titre": "Le potager de la maraîchère : l'ordre ne change rien — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_commutativite&display=simple"
+ },
+ "margo-mul-ce1-commutativite-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-commutativite/eleveai-maths-margo-mul-ce1-commutativite-short-miniature.vignette.webp",
+  "titre": "Les gommettes : l'ordre ne change rien — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_commutativite&display=simple"
+ },
+ "margo-mul-ce1-parite": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-paysage-miniature.vignette.webp",
+  "titre": "Les paires du judo : pair ou impair — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_nombre_parite&display=simple"
+ },
+ "margo-mul-ce1-parite-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-parite/eleveai-maths-margo-mul-ce1-parite-short-miniature.vignette.webp",
+  "titre": "Les barques : pair ou impair — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_nombre_parite&display=simple"
+ },
+ "margo-mul-ce1-table-2": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-paysage-miniature.vignette.webp",
+  "titre": "Le magasin de chaussures : la table de 2 — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_2&display=simple"
+ },
+ "margo-mul-ce1-table-2-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-table-2/eleveai-maths-margo-mul-ce1-table-2-short-miniature.vignette.webp",
+  "titre": "Les hiboux : la table de 2 — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_2&display=simple"
+ },
+ "margo-mul-ce1-table-5": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-paysage-miniature.vignette.webp",
+  "titre": "Les étoiles de mer : la table de 5 — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_5&display=simple"
+ },
+ "margo-mul-ce1-table-5-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-table-5/eleveai-maths-margo-mul-ce1-table-5-short-miniature.vignette.webp",
+  "titre": "Les mains levées : la table de 5 — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_5&display=simple"
+ },
+ "margo-mul-ce1-table-10": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-paysage-miniature.vignette.webp",
+  "titre": "Les tomates de la serre : la table de 10 — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_10&display=simple"
+ },
+ "margo-mul-ce1-table-10-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-table-10/eleveai-maths-margo-mul-ce1-table-10-short-miniature.vignette.webp",
+  "titre": "Le départ du cross : la table de 10 — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_table_10&display=simple"
+ },
+ "margo-mul-ce1-mult-calculer": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-paysage-miniature.vignette.webp",
+  "titre": "Les fourmis : calculer un produit — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_calculer&display=simple"
+ },
+ "margo-mul-ce1-mult-calculer-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-mult-calculer/eleveai-maths-margo-mul-ce1-mult-calculer-short-miniature.vignette.webp",
+  "titre": "Le petit train : calculer un produit — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_calculer&display=simple"
+ },
+ "margo-mul-ce1-mult-defi": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-paysage-miniature.vignette.webp",
+  "titre": "Le pique-nique : le défi de la multiplication — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_defi&display=simple"
+ },
+ "margo-mul-ce1-mult-defi-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-mult-defi/eleveai-maths-margo-mul-ce1-mult-defi-short-miniature.vignette.webp",
+  "titre": "Le relais : le défi de la multiplication — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_defi&display=simple"
  }
 }

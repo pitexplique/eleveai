@@ -2341,5 +2341,200 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-mul-ce1-mult-sens-short": {
+    "question": [
+      "3 trèfles",
+      "à 4 feuilles :"
+    ],
+    "accroche": "COMBIEN DE FEUILLES ?",
+    "calcul": [
+      [
+        "3 fois 4 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "7 ? 12 ? 3 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mul-ce1-symbole-short": {
+    "question": [
+      "6 étages,",
+      "2 fenêtres par étage :"
+    ],
+    "accroche": "QUEL CALCUL ?",
+    "calcul": [
+      [
+        "6 × 2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 + 2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 × 6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mul-ce1-commutativite-short": {
+    "question": [
+      "2 rangées de 5,",
+      "5 rangées de 2 :"
+    ],
+    "accroche": "QUI EN A LE PLUS ?",
+    "calcul": [
+      [
+        "2 × 5 et 5 × 2",
+        "blanc",
+        130
+      ],
+      [
+        "moi ? pareil ? mon ami ?",
+        "jaune",
+        70
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mul-ce1-parite-short": {
+    "question": [
+      "17 enfants,",
+      "2 par barque :"
+    ],
+    "accroche": "PAIR OU IMPAIR ?",
+    "calcul": [
+      [
+        "17",
+        "blanc",
+        115
+      ],
+      [
+        "pair ?",
+        "jaune",
+        110
+      ],
+      [
+        "on ne peut pas savoir ?",
+        "jaune",
+        80
+      ],
+      [
+        "impair ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mul-ce1-table-2-short": {
+    "question": [
+      "9 hiboux,",
+      "2 yeux chacun :"
+    ],
+    "accroche": "COMBIEN D'YEUX ?",
+    "calcul": [
+      [
+        "9 × 2 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "18 ? 9 ? 11 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mul-ce1-table-5-short": {
+    "question": [
+      "6 copains,",
+      "une main levée chacun :"
+    ],
+    "accroche": "COMBIEN DE DOIGTS ?",
+    "calcul": [
+      [
+        "6 × 5 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "25 ? 11 ? 30 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mul-ce1-table-10-short": {
+    "question": [
+      "5 équipes",
+      "de 10 coureurs :"
+    ],
+    "accroche": "COMBIEN DE COUREURS ?",
+    "calcul": [
+      [
+        "5 × 10 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "15 ? 50 ? 40 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mul-ce1-mult-calculer-short": {
+    "question": [
+      "4 wagons,",
+      "3 voyageurs par wagon :"
+    ],
+    "accroche": "COMBIEN DE VOYAGEURS ?",
+    "calcul": [
+      [
+        "4 × 3 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "12 ? 7 ? 43 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-mul-ce1-mult-defi-short": {
+    "question": [
+      "4 équipes de 5,",
+      "2 coureurs blessés :"
+    ],
+    "accroche": "COMBIEN VONT COURIR ?",
+    "calcul": [
+      [
+        "4 × 5 − 2 = ?",
+        "blanc",
+        140
+      ],
+      [
+        "22 ? 18 ? 20 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

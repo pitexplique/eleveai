@@ -21,5 +21,7 @@ notion `multiplication` ; `lib/videos/videos-r2.json` + `bilans-videos.json` PAR
 
 ## État
 - [x] 29/11 : 9 micros, 18 voix validées ; socle (135 WAV, instants, séries).
-- [ ] 29/11 : deux filles : 01-05, 06-09 (films → -ql → HD sous verrou → planches HD → miniatures sources → commit de leurs films).
-- [ ] Branchement.
+- [x] 29/11 : 18 films faits (filles, puis mères 3 et 4) ; 18 HD relues par le relecteur de la mère n° 5 : 13 défauts de mise en page corrigés et HD refaites (ea9b65157 … 3baa79854).
+- [x] 29/11 ~14 h (mère n° 5) : BRANCHÉ. Gabarit A des 9 shorts (planche regardée ; 02 et 04 : un choix par ligne), vignettes webp,
+  R2 `ce1/maths/ti-margo/<num>-ce1-<ep>/` (54 fichiers, rclone check 0 différence) + copie `manim/sorties/ce1/maths/ti-margo/` ;
+  manifeste 18 entrées datées 27/10 → 04/11/2027 ; videos-r2 +18, bilans-videos +18, grille +9 ; coach : 18 lignes notion_ressources (9 micros). Pas poussé.
