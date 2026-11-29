@@ -20,7 +20,7 @@ import { ArrowRight, ClipboardList, FileText, PenLine, PlayCircle, Puzzle, Sun, 
 import BandeauNoel from "@/components/accueil/BandeauNoel";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
-import { toutesLesVideos } from "@/lib/videos/r2";
+import { toutesLesVideos, trouverVideo, urlR2 } from "@/lib/videos/r2";
 import RechercheEntete from "@/components/accueil/RechercheEntete";
 import { PHRASE_ESSAI } from "@/lib/tarifs";
 import { BandeChiffres, EncartsFamilleProf } from "@/components/accueil/CompteurFamille";
@@ -77,8 +77,16 @@ const ACCES_DIRECTS = [
   { href: "/simulateurs", label: "Simulateurs", Icone: Tornado, couleur: "text-emerald-600" },
   { href: "/enigmes-maths", label: "Énigmes", Icone: Puzzle, couleur: "text-violet-700" },
   { href: "/automatismes-maths", label: "Automatismes", Icone: Zap, couleur: "text-amber-500" },
-  { href: "/parcours", label: "Évaluez-vous", Icone: ClipboardList, couleur: "text-violet-700" },
+  { href: "/parcours", label: "Évalue-toi", Icone: ClipboardList, couleur: "text-violet-700" },
   { href: "/dictee-du-jour", label: "La dictée", Icone: PenLine, couleur: "text-teal-700" },
+];
+
+/* 29/11 : une vignette de dessin animé Ti Margo par cycle, sous les deux boutons.
+   Des vidéos réelles du registre R2 ; chacune ouvre /video/<id>, EN PAUSE. */
+const DESSINS_ANIMES = [
+  { id: "margo-cal-cp-add-sens", cycle: "Primaire", legende: "Ajouter, c'est réunir" },
+  { id: "4e-puissance-comprendre-short", cycle: "Collège", legende: "Plie 7 fois la feuille" },
+  { id: "seconde-puissance-enchainer-short", cycle: "Lycée", legende: "Une expression géante" },
 ];
 
 export default function AccueilCeo() {
@@ -114,7 +122,8 @@ export default function AccueilCeo() {
                 Progressons ensemble en maths, <span className="whitespace-nowrap text-sky-700">chaque jour.</span>
               </h1>
               <p className="mt-3 text-base font-bold text-slate-700 sm:text-xl">
-                Le coach trouve ce qui lui manque et l&apos;entraîne là-dessus, avec les{" "}
+                {/* 29/11 : tutoiement (« lui », on ne savait pas qui c'était). */}
+                Le coach trouve ce qui te manque et t&apos;entraîne là-dessus, avec les{" "}
                 <span className="text-orange-600">dessins animés de Ti Margo</span>. Du CP à la Terminale.
               </p>
             </div>
@@ -140,14 +149,55 @@ export default function AccueilCeo() {
             <span className="font-black text-emerald-800">{essai}.</span> {libres.join(". ")}
           </p>
 
-          {/* Tous les accès, dès le haut de page (29/11). */}
-          <nav aria-label="Accès directs" className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-2">
-            {ACCES_DIRECTS.map(({ href, label, Icone, couleur }) => (
-              <Link key={href} href={href} className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-slate-200 hover:ring-teal-400">
-                <Icone className={`h-4 w-4 ${couleur}`} aria-hidden />
-                {label}
-              </Link>
-            ))}
+          {/* Les dessins animés de Ti Margo, un par cycle (29/11). */}
+          <div className="mx-auto mt-7 grid max-w-4xl grid-cols-3 gap-2 sm:gap-4">
+            {DESSINS_ANIMES.map(({ id, cycle, legende }) => {
+              const v = trouverVideo(id);
+              if (!v?.vignette) return null;
+              const src = urlR2(v.vignette);
+              return (
+                <Link
+                  key={id}
+                  href={`/video/${id}`}
+                  className="group overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <div className="relative aspect-video overflow-hidden bg-slate-200">
+                    {/* Un short est vertical : son image floutée remplit le cadre, l'image entière au centre. */}
+                    {v.short && (
+                      <Image src={src} alt="" aria-hidden fill unoptimized sizes="33vw" className="scale-110 object-cover blur-md" />
+                    )}
+                    <Image
+                      src={src}
+                      alt={v.titre}
+                      fill
+                      unoptimized
+                      sizes="(min-width: 640px) 290px, 33vw"
+                      className={v.short ? "object-contain" : "object-cover"}
+                    />
+                    <span aria-hidden="true" className="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-xs text-teal-800 shadow transition group-hover:scale-110 sm:bottom-2 sm:right-2 sm:h-9 sm:w-9 sm:text-base">
+                      ▶
+                    </span>
+                  </div>
+                  <p className="px-2 py-1.5 text-left leading-tight sm:px-3 sm:py-2">
+                    <span className="block text-[10px] font-black uppercase tracking-wide text-orange-600 sm:text-xs">{cycle}</span>
+                    <span className="block text-xs font-bold text-slate-800 sm:text-sm">{legende}</span>
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Tous les accès, en petit sous les vignettes (29/11) : « Accéder au coach » reste LE bouton.
+              Une ligne sur PC ; défilement horizontal sur téléphone. */}
+          <nav aria-label="Accès directs" className="-mx-4 mt-5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
+            <div className="mx-auto flex w-max gap-1.5">
+              {ACCES_DIRECTS.map(({ href, label, Icone, couleur }) => (
+                <Link key={href} href={href} className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-white hover:text-slate-900 hover:ring-teal-400">
+                  <Icone className={`h-3.5 w-3.5 ${couleur}`} aria-hidden />
+                  {label}
+                </Link>
+              ))}
+            </div>
           </nav>
 
           {/* 🎄 Noël : seulement le petit bandeau du calendrier de l'Avent (s'efface seul après le 6 janvier).
