@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Deux maçons construisent des murets. Le muret de Karim a quarante-deux briques. Celui d'Awa en a quinze de plus. Combien de briques pour le muret d'Awa ?",
+  "01-comparer": "Je compare. Awa en a autant que Karim, et quinze en plus. C'est son muret le plus grand.",
+  "02-calcul": "Elle en a plus : j'ajoute. Quarante-deux plus quinze, cinquante-sept briques.",
+  "03-ecart": "Et l'écart ? C'est ce qui dépasse. Cinquante-sept moins quarante-deux, quinze. L'écart, c'est la différence !",
+  "04-question": "Question ! Karim a trente-huit sacs de sable. Il a neuf sacs de ciment de moins. Combien de sacs de ciment ? A : vingt-neuf. B : quarante-sept. C : neuf. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! De moins : il y en a moins. J'enlève. Trente-huit moins neuf, vingt-neuf sacs.",
+  "05-question": "Question ! Karim pose vingt-trois carreaux. Awa en pose quarante. Combien de carreaux Awa a-t-elle posés de plus ? A : soixante-trois. B : vingt-trois. C : dix-sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je cherche l'écart, ce qui dépasse. Quarante moins vingt-trois, dix-sept carreaux de plus.",
+  "06-appris": "Pour comparer, je cherche qui en a le plus. De plus, j'ajoute. De moins, j'enlève. L'écart, c'est ce qui dépasse.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

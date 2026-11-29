@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! J'aide Inès, la maraîchère. Dans sa caisse, trente-cinq légumes : des tomates et des courgettes. Il y a vingt tomates. Combien de courgettes ?",
+  "01-tout-parts": "Le tout, ce sont les trente-cinq légumes. Les tomates et les courgettes, ce sont les deux parts.",
+  "02-calcul": "Je connais le tout et une part. Je cherche l'autre part : j'enlève. Trente-cinq moins vingt, quinze courgettes.",
+  "03-verifier": "Je vérifie : vingt plus quinze, trente-cinq. Les deux parts refont le tout !",
+  "04-question": "Question ! Inès vend vingt-six salades le matin, et dix-sept l'après-midi. Combien de salades en tout ? A : neuf. B : trente-trois. C : quarante-trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! On cherche le tout : on réunit les parts. Vingt-six plus dix-sept, quarante-trois salades.",
+  "05-question": "Question ! Dans le champ, cinquante fraisiers. Trente-deux sont en fleur. Combien ne sont pas en fleur ? A : dix-huit. B : quatre-vingt-deux. C : vingt-deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je connais le tout, cinquante. Je cherche une part. Cinquante moins trente-deux, dix-huit fraisiers.",
+  "06-appris": "Le tout en haut, les parts en dessous. Je cherche le tout ? J'ajoute les parts. Je cherche une part ? J'enlève l'autre part du tout.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

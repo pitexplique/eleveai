@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis au zoo avec Maya, la soigneuse. Pour les singes : quatre seaux de douze bananes, et quinze pommes. Les singes mangent quarante fruits. Combien de fruits reste-t-il ?",
+  "01-etape1": "Étape un : les seaux, tous pareils. Quatre fois douze, quarante-huit bananes.",
+  "02-etape2": "Étape deux : j'ajoute les pommes. Quarante-huit plus quinze, soixante-trois fruits.",
+  "03-etape3": "Étape trois : les singes mangent. Soixante-trois moins quarante, vingt-trois fruits. Chaque étape part du résultat d'avant !",
+  "04-question": "Question ! Pour les girafes, Maya a cinq bottes de vingt branches. Elle en ajoute dix. Les girafes en mangent trente. Combien de branches reste-t-il ? A : cent dix. B : quatre-vingts. C : soixante-dix. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cinq fois vingt, cent. Cent plus dix, cent dix. Cent dix moins trente, quatre-vingts branches. A, on s'est arrêté trop tôt !",
+  "05-question": "Question ! Trois classes de vingt-cinq élèves visitent le zoo. Cinq élèves sont absents. Deux parents viennent en plus. Combien de visiteurs ? A : soixante-douze. B : soixante-quinze. C : quatre-vingt-deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Trois fois vingt-cinq, soixante-quinze. Moins cinq, soixante-dix. Plus deux, soixante-douze visiteurs.",
+  "06-appris": "L'histoire est longue ? Je la coupe en étapes. Chaque étape part du résultat d'avant. Et je vérifie que j'ai répondu à la question.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

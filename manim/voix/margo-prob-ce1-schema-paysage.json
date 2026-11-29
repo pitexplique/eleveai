@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je regarde Malik, le carreleur. Il doit poser quarante-huit carreaux. Il en a déjà posé trente. Combien lui en reste-t-il à poser ?",
+  "01-barre": "Je fais un dessin. Une grande barre pour les quarante-huit carreaux : c'est le tout.",
+  "02-parts": "En dessous, la part déjà posée : trente. Et la part qui reste : je ne sais pas. J'y mets un point d'interrogation.",
+  "03-calcul": "Le point d'interrogation est sur une part : j'enlève. Quarante-huit moins trente, dix-huit carreaux.",
+  "04-question": "Question ! Malik pose vingt-cinq carreaux blancs et seize carreaux bleus. Combien en tout ? Où je mets le point d'interrogation ? A : sur le tout. B : sur une part. C : nulle part. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je connais les deux parts. Je cherche le tout. Vingt-cinq plus seize, quarante et un carreaux.",
+  "05-question": "Question ! Malik a soixante carreaux. Vingt-deux sont gris, les autres sont verts. Combien de verts ? Quel calcul ? A : soixante plus vingt-deux. B : vingt-deux moins soixante. C : soixante moins vingt-deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le point d'interrogation est sur une part : j'enlève. Soixante moins vingt-deux, trente-huit carreaux verts.",
+  "06-appris": "Le tout en haut, les parts en dessous. Le point d'interrogation sur le tout ? J'ajoute. Sur une part ? J'enlève.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

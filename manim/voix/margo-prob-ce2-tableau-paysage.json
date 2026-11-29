@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Au théâtre, Clémence, la costumière, habille les acteurs. Elle a trois chapeaux, et deux capes. Combien de tenues différentes peut-elle faire ?",
+  "01-tableau": "Je fais un tableau. Les chapeaux en haut, les capes sur le côté. Chaque case, c'est une tenue.",
+  "02-compter": "Chaque cape va avec trois chapeaux. Deux lignes de trois cases : deux fois trois, six tenues.",
+  "03-piege": "Attention ! Ce n'est pas trois plus deux. Je compte les cases : six !",
+  "04-question": "Question ! Clémence a quatre robes et trois paires de chaussures. Une robe et une paire : combien de tenues différentes ? A : sept. B : douze. C : quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quatre colonnes, trois lignes. Quatre fois trois, douze tenues. A, on a ajouté : ce n'est pas ça !",
+  "05-question": "Question ! À l'entracte, on vend trois sortes de jus et cinq sortes de gâteaux. Un jus et un gâteau : combien de goûters différents ? A : huit. B : cinq. C : quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois lignes de cinq cases. Trois fois cinq, quinze goûters.",
+  "06-appris": "Pour trouver toutes les façons, je fais un tableau. Chaque case, c'est une possibilité. Je multiplie les lignes par les colonnes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

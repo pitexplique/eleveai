@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis dans le camion de Sam, la livreuse. Lundi, elle livre cent douze colis. Mardi, elle en livre vingt-cinq de moins. Combien de colis mardi ?",
+  "01-qui": "Je cherche le jour où il y en a le plus. C'est lundi ! Mardi, il y en a moins.",
+  "02-calcul": "De moins : j'enlève. Cent douze moins vingt-cinq, quatre-vingt-sept colis.",
+  "03-piege": "Attention au piège ! Si je lis : lundi, c'est vingt-cinq de plus que mardi. Mardi en a toujours moins. J'enlève aussi ! Le mot ne décide pas.",
+  "04-question": "Question ! Mercredi, Sam livre quatre-vingt-quinze colis. C'est trente de moins que jeudi. Combien de colis jeudi ? A : soixante-cinq. B : cent vingt-cinq. C : trente. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Mercredi, c'est moins que jeudi. Donc jeudi, c'est plus : j'ajoute. Quatre-vingt-quinze plus trente, cent vingt-cinq colis.",
+  "05-question": "Question ! Sam a cent quarante colis dans son camion. Son collègue en a quatre-vingt-dix. Combien Sam en a-t-elle de plus ? A : deux cent trente. B : quatre-vingt-dix. C : cinquante. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je cherche l'écart. Cent quarante moins quatre-vingt-dix, cinquante colis de plus.",
+  "06-appris": "Je cherche d'abord qui en a le plus. Je cherche le plus grand ? J'ajoute. Le plus petit ? J'enlève. L'écart ? Je fais la différence.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Chez Fatou, l'épicière. Elle a quarante-huit boîtes de conserve. Elle en reçoit trente et une. La machine dit : cent soixante-dix-neuf. C'est possible ?",
+  "01-en-gros": "Je calcule en gros. Quarante-huit, c'est presque cinquante. Trente et un, presque trente. Cinquante plus trente, environ quatre-vingts.",
+  "02-juger": "Cent soixante-dix-neuf, c'est beaucoup trop ! La machine s'est trompée. Quarante-huit plus trente et un, soixante-dix-neuf.",
+  "03-sens": "Je vérifie aussi le sens. Si j'ajoute, je trouve plus qu'au début. Si j'enlève, je trouve moins.",
+  "04-question": "Question ! Fatou a cent vingt pommes. Elle en vend trente-neuf. Quelle réponse est possible ? A : quatre-vingt-un. B : cent cinquante-neuf. C : neuf. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Elle vend : il en reste moins, mais pas presque rien. En gros, cent vingt moins quarante, quatre-vingts. Cent vingt moins trente-neuf, quatre-vingt-un.",
+  "05-question": "Question ! Un enfant a sept ans. Quel âge peut avoir sa maman ? A : trois ans. B : trente-cinq ans. C : trois cents ans. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Trois ans, c'est plus jeune que son enfant. Trois cents ans, personne ne vit aussi longtemps. Trente-cinq ans, c'est possible !",
+  "06-appris": "Avant de répondre, je me demande : c'est possible ? Je calcule en gros. J'ajoute : plus qu'au début. J'enlève : moins.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

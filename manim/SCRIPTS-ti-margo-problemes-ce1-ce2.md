@@ -19,7 +19,7 @@ Règles suivies :
   s'arrêter à la 1re étape, « 3 fois plus » ≠ « 3 de plus », la réponse sans unité, le produit cartésien pris pour une addition.
 - Fin : « Entraîne-toi sur eleveai.fr » / « ou sur YouTube @eleveai974 » ; dans les shorts, « réponds en commentaire » juste avant.
 
-État : ⏳ SOUMIS à Frédéric le 29/11, en attente de validation. Rien n'est rendu avant.
+État : ✅ validé par Frédéric le 29/11 (« go »). Production lancée.
 
 Séries prévues : `margo-prob-ce1`, `margo-prob-ce1-paysage`, `margo-prob-ce2`, `margo-prob-ce2-paysage`
 (`margo-pb-ce1` est déjà pris par la division CE1). YouTube : une paire par jour, CE1 13/11 → 21/11/2027, CE2 22/11 → 01/12/2027.

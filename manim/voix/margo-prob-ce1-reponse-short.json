@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon livre a soixante pages. J'en ai lu vingt. Combien de pages me reste-t-il à lire ?",
+  "01-question": "Question ! Quelle est la bonne réponse ? A : il me reste quarante livres. B : j'ai lu quarante pages. C : il me reste quarante pages à lire. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Soixante moins vingt, quarante. La phrase reprend la question, et dit l'unité : des pages.",
+  "02-commentaire": "À toi : dans ta trousse, dix crayons. Tu en prêtes trois. Dis la phrase réponse à voix haute, ou écris-la en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

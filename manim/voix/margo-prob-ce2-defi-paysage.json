@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ce soir, un concert ! J'aide Noé, le technicien du son. Il a des défis pour moi !",
+  "01-defi1": "Défi un. Six rangées de vingt chaises. Six fois vingt, cent vingt chaises.",
+  "02-methode": "Pour un défi, je lis deux fois. Je dessine. Je calcule étape par étape. Et je vérifie : c'est possible ?",
+  "03-defi2": "Défi deux. Cent trente-cinq spectateurs arrivent. Il n'y a que cent vingt chaises. Cent trente-cinq moins cent vingt, quinze. Il faut quinze chaises de plus !",
+  "04-question": "Question ! Noé a cinq rouleaux de trente mètres de câble. Il en utilise quatre-vingts mètres. Combien de mètres lui reste-t-il ? A : cent cinquante. B : soixante-dix. C : vingt-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cinq fois trente, cent cinquante mètres. Cent cinquante moins quatre-vingts, soixante-dix mètres. A, c'était seulement la première étape !",
+  "05-question": "Question ! Quarante-huit bouteilles d'eau, rangées par packs de six. Les musiciens boivent deux packs. Combien de packs reste-t-il ? A : six. B : huit. C : quarante-six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quarante-huit divisé par six, huit packs. Huit moins deux, six packs.",
+  "06-appris": "Un défi ? Je lis deux fois, je dessine, je calcule étape par étape. Et je vérifie que ma réponse est possible.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

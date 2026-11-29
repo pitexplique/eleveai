@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je cueille des letchis avec Nadia, l'agricultrice. Elle range quarante-huit letchis par paquets de six. Combien de paquets ?",
+  "01-histoire": "On fait des paquets pareils, et on cherche combien de paquets. C'est une division ! Quarante-huit divisé par six, huit paquets.",
+  "02-quatre": "Réunir, c'est une addition. Enlever, une soustraction. Des groupes pareils, une multiplication. Partager, ou faire des paquets, une division.",
+  "03-verifier": "Je vérifie : huit fois six, quarante-huit. C'est juste !",
+  "04-question": "Question ! Nadia remplit sept cagettes. Dans chaque cagette, neuf ananas. Combien d'ananas ? Quelle opération ? A : une addition. B : une division. C : une multiplication. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Sept groupes pareils de neuf. Sept fois neuf, soixante-trois ananas.",
+  "05-question": "Question ! Nadia a cent vingt bananes. Elle en vend quarante-cinq. Combien lui en reste-t-il ? Quelle opération ? A : une soustraction. B : une multiplication. C : une addition. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Elle en vend : il y en a moins. Cent vingt moins quarante-cinq, soixante-quinze bananes.",
+  "06-appris": "Avant de calculer, je choisis l'opération. Réunir, enlever, des groupes pareils, ou partager : c'est l'histoire qui me le dit.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
