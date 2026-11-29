@@ -681,16 +681,26 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
         return False
 
     def m_valeur_axe(self, M, axe, v, texte, color=None, fs=24):
-        """Une valeur posée SUR un axe, à l'endroit où elle est lue."""
+        """Une valeur posée SUR un axe, à l'endroit où elle est lue.
+
+        ⛔⛔ ELLE CONSULTE LE REGISTRE, ET C'EST UNE CORRECTION PAYÉE À LA PLANCHE DE
+        E4. `m_pt_nomme` évitait déjà les textes déjà posés ; celle-ci, non — elle
+        posait sa valeur à un endroit fixe et tant pis. Résultat mesuré sur
+        `02-idee` : le « e » de l'axe des abscisses s'est écrit COLLÉ à la graduation
+        « 3 », et ça se lit « e3 ». ⚠️ Ni BORD (on est dans le cadre) ni SERRE (les
+        graduations ne passaient pas par le registre de la scène) n'ont rien dit.
+        ⭐ Deux garde-fous du même socle n'avaient pas la même rigueur, et c'est
+        toujours le moins rigoureux qui décide de ce qu'on voit à l'écran."""
         color = color or (BLEU_CALCUL if axe == "y" else WHITE)
         t = self._lisible(self.t(texte, fs, color))
-        if axe == "x":
-            t.next_to(M.ax.c2p(v, 0), DOWN, buff=0.16)
-        else:
-            t.next_to(M.ax.c2p(0, v), LEFT, buff=0.14)
-        if not self._dans_cadre(t):
-            t.next_to(M.ax.c2p(v, 0) if axe == "x" else M.ax.c2p(0, v),
-                      UP if axe == "x" else RIGHT, buff=0.16)
+        ancre = M.ax.c2p(v, 0) if axe == "x" else M.ax.c2p(0, v)
+        # l'ordre d'essai : la place habituelle, puis l'autre côté, puis plus loin
+        essais = ([DOWN, UP, DOWN * 2.1, UP * 2.1] if axe == "x"
+                  else [LEFT, RIGHT, LEFT * 2.1, RIGHT * 2.1])
+        for d in essais:
+            t.next_to(ancre, d, buff=0.16)
+            if self._dans_cadre(t) and not self._chevauche(M, t):
+                break
         M.etiquettes.append(t)
         return t
 

@@ -1182,7 +1182,8 @@ titre ne contient ni « 1 », ni « 0 », ni « −1 ».
 | E1 paysage | `manim/scripts/terminale/ln_definition.py` | ✅ **écrit, dry run propre, planche `-ql` REGARDÉE** |
 | E2 paysage | `manim/scripts/terminale/ln_proprietes.py` | ✅ **écrit, dry run propre (15 écrans · 17 `AUDIT-TARD` · 0 BORD · 0 SERRE), planche REGARDÉE**, plus les deux écrans de réponse revus en plein écran |
 | E3 paysage | `manim/scripts/terminale/ln_deriver.py` | ✅ **écrit, dry run propre (15 écrans · 18 `AUDIT-TARD` · 0 BORD · 0 SERRE), planche REGARDÉE**, `01` refait après la planche |
-| E4 … E6, S1 … S6 | — | ⏳ **pas écrits** |
+| E4 paysage | `manim/scripts/terminale/ln_equation_inequation.py` | ✅ **écrit, dry run propre (15 écrans · 10 `AUDIT-TARD` · 0 BORD · 0 SERRE), planche REGARDÉE** |
+| E5, E6, S1 … S6 | — | ⏳ **pas écrits** |
 
 ## 10.2 ⛔ CE QUI N'EXISTE PAS, ET QU'IL NE FAUT PAS CROIRE FAIT
 
@@ -1206,6 +1207,8 @@ titre ne contient ni « 1 », ni « 0 », ni « −1 ».
 | `manim/poste2/tirage-lettres-logarithme.py` | la place des 18 bonnes réponses, 4 contraintes | ✅ A 6 · B 6 · C 6, et 2-2-2 par colonne |
 | le même, `--etalon` | 3 tableaux fautifs, un par contrainte | ✅ **3 fautes, 3 alarmes** |
 | `manim/poste2/planches-logarithme.sh` | les planches `-ql`, avec les **trois gardes** du 27/11 **plus une quatrième** : le MP4 doit être plus récent que son script **et que son socle** | ✅ utilisé sur E1 |
+| `manim/poste2/ancres-logarithme.py` | chaque ancre `au_mot` / `au_fin` existe-t-elle dans sa voix ? Lit l'**AST**, pas du texte | ✅ **165 ancres, 0 fautive** |
+| le même, `--etalon` | une ancre absente, une voix introuvable, **et le fichier intact qui ne doit PAS sonner** | ✅ **3 cas sur 3** |
 | `manim/poste2/duree-voix-logarithme.py` | la **durée** d'un épisode prédite sur son TEXTE, et **placée dans l'enveloppe mesurée de sa famille**, marge du prédicteur comprise — voir § 11 | ✅ **12/12 dans la famille** |
 | le même, `--etalon` | 4 prédictions contre les mesures `ffprobe` du chef (écart ≤ 2,6 s) **plus** 3 fautes injectées | ✅ **étalonné sur une mesure extérieure** — ⚠️ mais son premier étalon était FAUX, voir § 11.3 |
 
@@ -1584,3 +1587,75 @@ Le § 12.1 (dans un écran de réponse, la colonne de droite appartient aux cart
 appliqué **dès l'écriture** de `04b` et `07b` : commentaire à gauche, rappel de la
 question effacé. **Les deux écrans sont sortis propres du premier coup.** C'est la
 première fois qu'une leçon de cette série se paie une fois et pas deux.
+
+---
+
+# 14. E4 — et les trois outils que ce tour a ajoutés
+
+Dry run : **15 écrans · 10 `AUDIT-TARD` · 0 `BORD` · 0 `SERRE`**. Planche regardée,
+`01-situation` et `02-idee` repris, puis revus en plein écran.
+
+## 14.1 ⛔⛔ MON GREP COMPTAIT FAUX — et il comptait TROP
+
+`grep -c 'BORD '` annonçait **1 bord** sur E4. Il n'y en avait **aucun** : le motif
+tombait sur une ligne de barre de progression contenant
+« FadeIn(Text("D'ABORD LE DOMAINE : …")) ». **`D'ABORD ` contient `BORD `.**
+
+⚠️ La note de la série sinus prévenait que ce grep **sous-compte** (il tombe sur les
+barres de progression) ; ici il **sur-comptait**, pour la même raison et dans l'autre
+sens. ⭐ Les comptes se prennent **ancrés en début de ligne** — le socle imprime
+`BORD …`, `ECRAN …`, `AUDIT-… ` en tête de ligne :
+
+```
+grep -c '^ECRAN ' dry.txt ; grep -c '^AUDIT-' dry.txt
+grep -c '^BORD '  dry.txt ; grep -c '^SERRE'  dry.txt
+```
+
+Les quatre épisodes ont été **recomptés ancrés** : E1 12 · E2 17 · E3 18 · E4 10
+`AUDIT-TARD`, et **0 BORD, 0 SERRE partout**. Les comptes non ancrés donnaient la même
+chose, sauf ce faux positif — mais on ne le savait pas avant de recompter.
+
+## 14.2 ⭐ UN INSTRUMENT NEUF : `ancres-logarithme.py`
+
+Le socle **lève déjà** une erreur sur une ancre `au_mot` absente de la voix — c'est un
+bon garde-fou, et il a servi deux fois (E2, E4). Mais il la lève **à l'exécution**, donc
+il en trouve **une seule à la fois** : on relance un rendu de 40 s par ancre fautive.
+
+Celui-ci les trouve **toutes d'un coup**, sans rien rendre, en lisant l'**AST** — pas un
+`grep`, qui tomberait sur les commentaires et manquerait les appels sur deux lignes.
+**165 ancres vérifiées, 1 fautive** (trouvée et corrigée).
+
+⚠️ **Et il dit ce qu'il ne couvre pas** : 18 ancres ont un argument **calculé** (les
+boucles `for l, (_, mot) in zip(bloc, lignes)`), qu'il ne peut pas résoudre. Il les
+**liste** au lieu de les taire. Elles restent couvertes par le garde-fou du socle, plus
+tard. ⭐ Son étalon a trois cas, dont un qui compte autant que les deux autres : **le
+fichier intact ne doit PAS sonner.** Un instrument qui crie à tort se fait désactiver.
+
+## 14.3 ⛔ Un garde-fou du socle était moins rigoureux que son voisin
+
+`m_pt_nomme` évitait déjà les textes déjà posés ; **`m_valeur_axe`, non** — elle posait
+sa valeur à un endroit fixe. Résultat, vu à la planche de E4 `02-idee` : le « e » de
+l'axe des abscisses s'est écrit **collé à la graduation « 3 »**, et ça se lit « e3 ».
+Ni `BORD` (on est dans le cadre) ni `SERRE` n'ont rien dit.
+
+⭐⭐ **Deux garde-fous du même socle n'avaient pas la même rigueur, et c'est toujours le
+moins rigoureux qui décide de ce qu'on voit à l'écran.** `m_valeur_axe` consulte
+maintenant le registre, avec quatre positions d'essai. ⚠️ Le socle ayant changé, **les
+quatre planches ont été refaites** et E1 revu à l'image : la valeur « 1,10 » de son
+`05-appliquer`, qui touchait la graduation « 1 », est propre elle aussi.
+
+## 14.4 Les deux autres corrections de E4
+
+- `01-situation` : l'étiquette « 500 × 1,04ⁿ » tombait sur le « ? » du point de
+  croisement et se lisait « 500 × 1,04? ». Déplacée **deux fois** — le premier
+  déplacement la mettait à cheval sur l'axe vertical.
+- Le repère de `01` gradue en **euros à quatre chiffres** : son centre est décalé à
+  droite dès l'écriture, par application de la leçon de E3 § 13.2.
+
+## 14.5 ⭐ Ce que les leçons accumulées ont évité
+
+E4 a été écrit en appliquant **dès le premier jet** les trois leçons des épisodes
+précédents (commentaire à gauche dans un écran de réponse, repère placé selon la largeur
+de ses étiquettes, rien de trop petit pour être vu). Ses défauts de planche ont donc été
+**deux étiquettes mal placées**, pas une figure à refaire. La courbe d'apprentissage de
+cette série est visible dans le nombre de corrections par épisode : **4 · 2 · 3 · 2**.
