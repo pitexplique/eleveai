@@ -463,6 +463,11 @@ export const automatismesAlgebreRenfortBank: TutorBankItemV4[] = [
       const signeSolution = large ? "\\leqslant" : "<";
       const signeFaux = large ? "\\geqslant" : ">";
       const correct = `$x ${signeSolution} ${fr(borne)}$`;
+      /* ⚠️ La valeur du contrôle final ne doit pas tomber sur 0 ni 1 : le
+         calcul resterait juste, mais « $-2 \times 1 + 5$ » se lit mal et
+         n'apprend rien. Trouvé par `scripts/relire-seconds-items.ts --controle`
+         dès son premier passage. Toute valeur sous la borne convient. */
+      const controle = borne - 1 === 0 || borne - 1 === 1 ? borne - 4 : borne - 1;
       return {
         text: `Résous l'inéquation $-${a}x + ${b} ${signeEnonce} ${fr(c)}$.`,
         format: "qcm",
@@ -481,7 +486,7 @@ export const automatismesAlgebreRenfortBank: TutorBankItemV4[] = [
           `$-${a}x ${signeEnonce} ${fr(c)} - ${b}$, soit $-${a}x ${signeEnonce} ${fr(c - b)}$. ` +
             `On divise par $-${a}$, qui est NÉGATIF : le sens s'inverse, et $x ${signeSolution} ${fr(borne)}$.`,
           `L'ensemble des solutions est $x ${signeSolution} ${fr(borne)}$. ` +
-            `Contrôle : pour $x = ${fr(borne - 1)}$, $-${a} \\times ${fr(borne - 1)} + ${b} = ${fr(-a * (borne - 1) + b)}$, ` +
+            `Contrôle : pour $x = ${fr(controle)}$, $-${a} \\times (${fr(controle)}) + ${b} = ${fr(-a * controle + b)}$, ` +
             `bien ${large ? "supérieur ou égal" : "supérieur"} à $${fr(c)}$.`
         ),
       };
