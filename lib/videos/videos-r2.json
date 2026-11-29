@@ -19124,5 +19124,77 @@
     "short": false,
     "youtube": null,
     "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=continuite_tvi&microId=tvi_defi&display=simple"
+  },
+  "terminale-trigo-equation-cos": {
+    "fichier": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos.mp4",
+    "poster": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos.png",
+    "vignette": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos.vignette.webp",
+    "titre": "Le réflecteur passe, et repasse · Résoudre cos x = a · Tle spé",
+    "short": false,
+    "youtube": null,
+    "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_equation_cos&display=simple"
+  },
+  "terminale-trigo-equation-cos-short": {
+    "fichier": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos-short.mp4",
+    "poster": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos-short.png",
+    "vignette": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos-short.vignette.webp",
+    "titre": "Une droite, et le cercle répond · Tle spé",
+    "short": true,
+    "youtube": null,
+    "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_equation_cos&display=simple"
+  },
+  "terminale-trigo-inequation-cos": {
+    "fichier": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos.mp4",
+    "poster": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos.png",
+    "vignette": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos.vignette.webp",
+    "titre": "Un arc de cercle, pas un point · Résoudre cos x ≥ a · Tle spé",
+    "short": false,
+    "youtube": null,
+    "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_inequation_cos&display=simple"
+  },
+  "terminale-trigo-inequation-cos-short": {
+    "fichier": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos-short.mp4",
+    "poster": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos-short.png",
+    "vignette": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos-short.vignette.webp",
+    "titre": "La moitié du cercle, en une seconde · Tle spé",
+    "short": true,
+    "youtube": null,
+    "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_inequation_cos&display=simple"
+  },
+  "terminale-trigo-etude-fonction": {
+    "fichier": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction.mp4",
+    "poster": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction.png",
+    "vignette": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction.vignette.webp",
+    "titre": "Deux ondes, et pas deux fois plus fort · Étudier sin x + cos x · Tle spé",
+    "short": false,
+    "youtube": null,
+    "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_etude_fonction&display=simple"
+  },
+  "terminale-trigo-etude-fonction-short": {
+    "fichier": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction-short.mp4",
+    "poster": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction-short.png",
+    "vignette": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction-short.vignette.webp",
+    "titre": "Le moins, tu peux le voir au lieu de l'apprendre · Tle spé",
+    "short": true,
+    "youtube": null,
+    "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_etude_fonction&display=simple"
+  },
+  "terminale-trigo-primitives": {
+    "fichier": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives.mp4",
+    "poster": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives.png",
+    "vignette": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives.vignette.webp",
+    "titre": "Le débit, et l'air qui s'accumule · Primitiver sin et cos · Tle spé",
+    "short": false,
+    "youtube": null,
+    "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_primitives&display=simple"
+  },
+  "terminale-trigo-primitives-short": {
+    "fichier": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives-short.mp4",
+    "poster": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives-short.png",
+    "vignette": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives-short.vignette.webp",
+    "titre": "Primitiver, c'est tourner à l'envers · Tle spé",
+    "short": true,
+    "youtube": null,
+    "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_primitives&display=simple"
   }
 }
