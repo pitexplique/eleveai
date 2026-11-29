@@ -20,15 +20,15 @@ import type { CanvasFigure, TutorBankItemV4 } from "@/lib/tutor-v4/types";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
-function randomInt(min: number, max: number) {
+export function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function pick<T>(arr: readonly T[]): T {
+export function pick<T>(arr: readonly T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function shuffle<T>(arr: readonly T[]): T[] {
+export function shuffle<T>(arr: readonly T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -37,17 +37,17 @@ function shuffle<T>(arr: readonly T[]): T[] {
   return a;
 }
 
-function fr(n: number): string {
+export function fr(n: number): string {
   const arrondi = Math.round(n * 10000) / 10000;
   return String(arrondi).replace(".", ",");
 }
 
-function makeChoices(correct: string, wrongs: readonly string[]): string[] {
+export function makeChoices(correct: string, wrongs: readonly string[]): string[] {
   const distracteurs = Array.from(new Set(wrongs)).filter((w) => w !== correct);
   return shuffle([correct, ...distracteurs.slice(0, 3)]);
 }
 
-function exp(definition: string, methode: string, calcul: string, conclusion: string) {
+export function exp(definition: string, methode: string, calcul: string, conclusion: string) {
   return (
     `Définition : ${definition}\n\n` +
     `Méthode : ${methode}\n\n` +
@@ -57,7 +57,7 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
 }
 
 /** Une droite d'équation y = ax + b. */
-function canvasDroite(
+export function canvasDroite(
   a: number,
   b: number,
   options?: { titre?: string; points?: { x: number; y: number; label?: string }[] }
@@ -76,7 +76,7 @@ function canvasDroite(
 }
 
 /** Une parabole d'équation y = ax² + bx + c. */
-function canvasParabole(a: number, b: number, c: number, titre?: string): CanvasFigure {
+export function canvasParabole(a: number, b: number, c: number, titre?: string): CanvasFigure {
   return {
     kind: "fonctionGraphique",
     titre: titre ?? "La courbe de f",
@@ -90,7 +90,7 @@ function canvasParabole(a: number, b: number, c: number, titre?: string): Canvas
 }
 
 // Coefficients directeurs lisibles à la grille : entiers ou demi-entiers.
-const PENTES = [-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2] as const;
+export const PENTES = [-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2] as const;
 
 export const lectureGraphiqueBank: TutorBankItemV4[] = [
   /* ═══════════════ auto_fct_image_antecedent ═══════════════ */

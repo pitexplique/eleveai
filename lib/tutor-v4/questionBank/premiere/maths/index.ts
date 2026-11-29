@@ -48,13 +48,16 @@ import { testsGrandsNombresBank } from "./tests-grands-nombres.bank";
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { automatismesCalculBank } from "./automatismes-calcul.bank";
+import { automatismesCalculRenfortBank } from "./automatismes-calcul-renfort";
 import { puissancesAutomatismesPremiere } from "@/lib/tutor-v4/questionBank/puissances-automatismes-lycee";
 import { automatismesAlgebreBank } from "./automatismes-algebre.bank";
 import { automatismesAlgebreRenfortBank } from "./automatismes-algebre-renfort";
 import { automatismesProportionsStatsBank } from "./automatismes-proportions-stats.bank";
+import { automatismesStatsRenfortBank } from "./automatismes-stats-renfort";
 import { automatismesProbabilitesBank } from "./automatismes-probabilites.bank";
 import { evolutionsBank } from "./evolutions.bank";
 import { lectureGraphiqueBank } from "./lecture-graphique.bank";
+import { lectureGraphiqueRenfortBank } from "./lecture-graphique-renfort";
 import { suitesArithmetiquesBank } from "./suites-arithmetiques.bank";
 import { fonctionsAffinesBank } from "./fonctions-affines.bank";
 import { suitesGeometriquesBank } from "./suites-geometriques.bank";
@@ -71,15 +74,29 @@ import { bernoulliBank } from "./bernoulli.bank";
 export const mathsPremiereQuestionBank: TutorBankItemV4[] = [
   // === AUTOMATISMES ===
   ...automatismesCalculBank, // comparer · fractions et puissances · ordres et unités
+  // 29/11 (lot 3) : les SECONDS items des 8 micros du calcul numérique — un
+  // autre GESTE à chaque fois (l'ordre vers le signe, le cas négatif, la
+  // division de fractions, l'intrus, la décomposition, le quotient estimé).
+  ...automatismesCalculRenfortBank,
   ...puissancesAutomatismesPremiere, // 04/11 : auto_num_puissances renforcé
   ...automatismesAlgebreBank, // développer-factoriser · équations · signe · formules
   // 28/11 : les SECONDS items des 8 micros d'algèbre — sans eux, le mode
   // complet ne pouvait pas former de paire (voir le fichier pour les angles).
   ...automatismesAlgebreRenfortBank,
   ...automatismesProportionsStatsBank, // proportions · partie et tout · stats · probabilités
+  // 29/11 (lot 3) : les SECONDS items des 3 micros d'indicateurs — la valeur
+  // manquante quand la moyenne est connue, la médiane dans un tableau
+  // d'effectifs, et $Q_3$ avec un rang non entier.
+  ...automatismesStatsRenfortBank,
   ...automatismesProbabilitesBank, // probabilités : encadrement · somme · contraire · équiprobabilité · lecture d'un tableau
   ...evolutionsBank, // coefficient multiplicateur · taux d'évolution
   ...lectureGraphiqueBank, // lire · résoudre graphiquement · droites
+  // 29/11 (lot 3) : les SECONDS items des 9 micros graphiques — lire des
+  // coordonnées, tester quatre points, un seuil franchi vers le BAS, le signe
+  // d'une parabole, tout le tableau de variations, une baisse et ses trois
+  // allures, proportionnel ou pas, la pente comme déplacement, et les deux cas
+  // limites de l'équation réduite ($a = 0$, $b = 0$).
+  ...lectureGraphiqueRenfortBank,
   // === VARIATION LINÉAIRE ===
   ...suitesArithmetiquesBank, // suite arithmétique · terme général
   ...fonctionsAffinesBank, // fonction affine · lecture · modéliser · seuil

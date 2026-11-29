@@ -1,8 +1,8 @@
 # Reprise — les seconds items de Première maths
 
 Chantier ouvert le 28/11/2026, poursuivi le 29. Branche `poste2`.
-**Les commits de ce chantier sont poussés** (c'est le chef d'orchestre qui
-pousse, jamais cette session). Rien n'a été écrit en base.
+**Les lots 1 et 2 sont poussés ; le lot 3 est commité, non poussé** — c'est le
+chef d'orchestre qui pousse, jamais cette session. Rien n'a été écrit en base.
 
 Cette note est écrite pour quelqu'un qui ne sait rien du chantier. Elle suffit
 à reprendre : rien d'important n'est ailleurs.
@@ -29,50 +29,61 @@ Mesuré avec la commande du § 5, sur l'état final — jamais déduit d'un delt
 
 | | à l'ouverture | aujourd'hui |
 | --- | ---: | ---: |
-| micros qui vivent dans **les deux** modes | 109 | **122** |
-| micros fragiles (1 seul générateur) | 101 | **88** |
-| items en banque | 617 | **630** |
+| micros qui vivent dans **les deux** modes | 109 | **142** |
+| micros fragiles (1 seul générateur) | 101 | **68** |
+| items en banque | 617 | **650** |
 | micros mortes (0 item, ou 1 item figé) | 0 | **0** |
 
-Et par l'API, en mode complet : **les 51 notions de Première démarrent**, 51/51.
+Et par `verifier-demarrage-tout.ts --etalon premiere maths` : les **210 micros**
+de la classe démarrent **franches dans LES DEUX modes**, 0 détournée, 0 qui
+lève. C'est la mesure qui tranche, pas l'arithmétique d'un delta.
 
 **Lot 1 (fait)** — les 8 micros de `auto_developper_factoriser` et
 `auto_equations`.
 **Lot 2 (fait)** — les 5 micros de `auto_signe_expression` et `auto_formules`.
+**Lot 3 (fait, 29/11)** — les **20 micros `auto_*`** qui restaient : toute la
+partie 1 de l'épreuve anticipée est désormais servie en paires. ⭐ Les SEPT
+notions du lot 3 ont disparu de la liste des fragiles — plus une seule.
 
-Les 13 items vivent dans **un seul fichier** :
+Les 13 items des lots 1 et 2 vivent dans **un seul fichier** :
 `lib/tutor-v4/questionBank/premiere/maths/automatismes-algebre-renfort.ts`,
 branché une fois pour toutes dans l'`index.ts` de la même banque. Son en-tête
 porte un tableau qui dit, micro par micro, ce que fait l'item 1 et ce que fait
-le second : **c'est le meilleur exemple à lire avant d'écrire le lot 3.**
+le second : **c'est le meilleur exemple à lire avant d'écrire le lot suivant.**
 
-## 3 · Le lot 3, micro par micro
+## 3 · Le lot 3 (fait le 29/11) : les 20 micros `auto_*`
 
-Les **20 micros `auto_*`** qui restent. Elles finissent la **partie 1 de
-l'épreuve anticipée** (6 points, QCM, 8 à 12 questions) : c'est le lot le plus
-utile, et tous les élèves de la classe la passent.
+La **partie 1 de l'épreuve anticipée** (6 points, QCM, 8 à 12 questions) est
+désormais entièrement servie en paires. Trois banques sources, donc **trois
+fichiers de renfort**, chacun branché dans l'`index.ts` de la banque :
 
-| notion | micros fragiles | banque source |
-| --- | --- | --- |
-| `auto_comparer` | `auto_num_comparer_difference`, `auto_num_comparer_quotient`, `auto_num_fractions_comparer` | `automatismes-calcul.bank.ts` |
-| `auto_ordres_unites` | `auto_num_calcul_mental`, `auto_num_ordre_grandeur`, `auto_num_vraisemblance` | `automatismes-calcul.bank.ts` |
-| `auto_fractions_puissances` | `auto_num_fractions_operations`, `auto_num_ecritures` | `automatismes-calcul.bank.ts` |
-| `auto_lecture_graphique` | `auto_fct_reperer_graphique`, `auto_fct_appartenance_courbe`, `auto_fct_estimer_seuil` | `lecture-graphique.bank.ts` |
-| `auto_resolution_graphique` | `auto_fct_signe_graphique`, `auto_fct_variations_graphique`, `auto_fct_lire_croissance` | `lecture-graphique.bank.ts` |
-| `auto_droites` | `auto_fct_lineaire_affine`, `auto_fct_tracer_droite`, `auto_fct_lire_equation_reduite` | `lecture-graphique.bank.ts` |
-| `auto_indicateurs` | `auto_stat_moyenne`, `auto_stat_mediane`, `auto_stat_quartiles` | `automatismes-proportions-stats.bank.ts` |
+| fichier écrit | micros | ce que fait le second item |
+| --- | ---: | --- |
+| `automatismes-calcul-renfort.ts` | 8 | l'ordre → le SIGNE · le cas NÉGATIF · comparer à $\frac{1}{2}$ · DIVISER des fractions · l'INTRUS · décomposer ($\times 99$) · estimer un QUOTIENT · tester quatre résultats |
+| `lecture-graphique-renfort.ts` | 9 | lire des COORDONNÉES · tester quatre POINTS · un seuil vers le BAS · le signe d'une PARABOLE · tout le TABLEAU de variations · une baisse et ses 3 allures · proportionnel ou pas · la pente comme DÉPLACEMENT · les cas limites $a = 0$ et $b = 0$ |
+| `automatismes-stats-renfort.ts` | 3 | la valeur MANQUANTE · la médiane dans un TABLEAU D'EFFECTIFS · $Q_3$ avec $\frac{3n}{4}$ non entier |
 
-⚠️ **Trois banques sources, donc trois fichiers de renfort** à créer et à
-brancher chacun dans l'`index.ts` de la banque. Les lots 1 et 2 n'ont eu à le
-faire qu'une fois, parce qu'ils partageaient la même banque.
+⭐ Les neuf micros graphiques portent toutes une **figure**, construite DANS le
+`generate()`. `lecture-graphique.bank.ts` exporte désormais ses deux
+constructeurs (`canvasDroite`, `canvasParabole`) : le renfort les importe. Il
+ajoute `graphe()`, parce que ses figures ont besoin d'un cadre choisi — un stock
+de 30 boîtes ne tient pas dans un repère qui s'arrête à $6$ — et d'une
+horizontale de seuil (`misesEnEvidence.horizontale`).
 
-⚠️ Les six micros graphiques (`auto_fct_*` des deux notions de lecture) portent
-des **figures** : lire comment la banque source les construit avant d'écrire.
-La figure naît DANS le `generate()`, jamais à côté.
+## 3 bis · Le lot 4 : ce qui reste
 
-**Après le lot 3, il restera 68 micros** : `expo_*` 17, `info_*` 14, `quad_*`
-12, `lin_*` 12, `alea_*` 9, et 4 de reliquat. La commande du § 5 les liste
-toujours à jour — ne pas se fier à ce chiffre-ci, qui périme.
+**68 micros**, mesurées le 29/11 : `expo_*` 17, `info_*` 14, `quad_*` 12,
+`lin_*` 12, `alea_*` 9, et 4 de reliquat. La commande du § 5 les liste toujours
+à jour — ne pas se fier à ce chiffre-ci, qui périme.
+
+Les trois banques du lot 3 exportent maintenant leurs helpers (`pick`,
+`shuffle`, `fr`, `makeChoices`, `exp`, et les constructeurs de figure) : un
+renfort de plus n'a plus à les chercher. Les banques du lot 4
+(`parabole.bank.ts`, `fonction-exponentielle.bank.ts`,
+`information-chiffree.bank.ts`, `fonctions-affines.bank.ts`,
+`probabilites-conditionnelles.bank.ts`…) ne les exportent PAS encore : un
+`sed -i 's/^function /export function /'` sur la banque source, et l'import
+dans le renfort. ⛔ Ne pas recopier : une copie dérive.
 
 ## 4 · ⭐ LA RÈGLE QUI DÉCIDE DE TOUT : un autre GESTE, pas un autre habillage
 
@@ -94,6 +105,26 @@ une autre entrée.** Les treize gestes qui ont marché, sur les deux lots :
 | un coefficient positif | un coefficient **négatif** : le sens s'inverse |
 | une lettre à remplacer | **deux** lettres, dont une de valeur négative |
 | une formule à un piège | une formule à **deux** pièges |
+| lire un signe pour conclure l'ordre | **l'inverse** : l'ordre connu, quel est le signe ? |
+| le cas POSITIF | le cas **NÉGATIF**, où la règle s'inverse |
+| comparer entre eux | comparer à un **REPÈRE** ($\frac{1}{2}$, $1$) |
+| une opération | **l'autre** opération (soustraire → diviser) |
+| convertir dans un sens | repérer **l'INTRUS** parmi quatre écritures |
+| appliquer les priorités | **DÉCOMPOSER** pour que ça se fasse de tête |
+| estimer un produit | estimer un **quotient** |
+| juger UN résultat | **balayer quatre** résultats |
+| ce que mesure un axe | **lire** les coordonnées d'un point |
+| calculer l'ordonnée d'une abscisse | **tester** quatre points |
+| un seuil franchi vers le haut | vers le **BAS** : la zone change de côté |
+| le signe d'une DROITE | le signe d'une **PARABOLE** : deux frontières |
+| UN intervalle de variation | **tout le tableau**, sommet compris |
+| comment ça augmente | comment ça **diminue**, et à quelle allure |
+| droite ou courbe | **linéaire ou affine** : « droite donc proportionnel » est faux |
+| avancer de $1$ | avancer de $k$ : la pente comme **déplacement** |
+| $y = ax + b$ complet | les **cas limites** $a = 0$ et $b = 0$ |
+| calculer un indicateur | retrouver une **valeur manquante** |
+| une série listée | un **tableau d'effectifs** : il faut cumuler |
+| $Q_1$, rang entier | $Q_3$, rang **non entier** : on monte |
 
 ⭐ Et le leurre n°1 doit être **l'erreur que l'élève commet vraiment** : le
 double produit oublié, zéro qui serait négatif, le sens de l'inégalité gardé,
@@ -121,7 +152,12 @@ npx tsx scripts/verifier-devinabilite-runtime.ts premiere maths
 # 5 · Le compte a-t-il bougé du bon nombre ? (recompter, jamais déduire)
 npx tsx scripts/mesurer-items-par-micro.ts premiere maths
 
-# 6 · Les paires se forment-elles VRAIMENT ? (sur un serveur npm run dev)
+# 6 · Les paires se forment-elles VRAIMENT ? — EN PROCESSUS, sans serveur,
+#     et c'est lui qui compte MICRO PAR MICRO dans les deux modes
+npx --yes tsx@4 scripts/verifier-demarrage-tout.ts --etalon premiere maths
+
+# 6 bis · Par la ROUTE HTTP (voit le routage de classe) — exige un npm run dev.
+#         ⚠️ Inutilisable quand une autre session occupe déjà le port du dossier.
 npx tsx scripts/verifier-demarrage-coach.ts --classe=premiere --matiere=maths --mode=complete
 ```
 
@@ -189,6 +225,40 @@ plausibles).
 7. ⛔ **Sous Windows, un `import()` dynamique veut une URL `file://`** :
    `import("C:\\…")` échoue sur « Received protocol 'c:' ». Utiliser
    `pathToFileURL`.
-8. **2 anomalies LaTeX préexistantes en seconde** (`seconde_stat_lin_mult`,
+8. ⭐⭐ **LOT 3 : la relecture a encore trouvé ce que les six scripts ne voient
+   pas.** Quatre défauts, aucun détecté par un code de sortie :
+   · **« le lycée A est meilleure que le lycée B »** — l'adjectif ne suivait pas
+     le genre du nom. Un contexte tiré porte désormais ses deux adjectifs
+     accordés, pas un adjectif commun ;
+   · ⭐ **« $\frac{5}{3} \div \frac{4}{3}$ »** — le plus instructif du lot. Juste
+     au calcul, mais quand les deux dénominateurs coïncident l'élève peut
+     diviser les numérateurs entre eux et tomber juste : le tirage enseignait
+     exactement la règle que l'item dénonce, et dont l'explication dit « on ne
+     divise JAMAIS les numérateurs ». **Juste au calcul, faux à
+     l'enseignement** — une famille de défauts à chercher en plus de
+     l'invraisemblance. D'où $d \neq b$ et $c \neq a$ ;
+   · **« $y = x + -2$ »** — un `+ ${k}$` écrit à la main là où le fichier avait
+     déjà un helper `constante()`. Aucun vérificateur ne lit une NOTATION ;
+   · **une note de $3$ ou de $20$ au dernier devoir**, un tirage sur deux : les
+     notes connues étaient tirées sans regarder la moyenne visée, et la dernière
+     absorbait tout l'écart. Même leçon que le « ballon de 20 kg » du lot 2 —
+     **lier les paramètres dès qu'un contexte les relie**.
+9. ⚠️⚠️ **Le QCM à 3 choix est arrivé, et `--controle` l'a attrapé** (ce que la
+   relecture seule n'aurait pas vu : il ne tombait que sur un tirage en quatre).
+   Dans `auto_fct_appartenance_courbe`, **en $x = 0$ trois des quatre leurres
+   s'effondrent d'un coup** — « le carré oublié », « l'erreur de signe sur le
+   terme en $x$ » et « l'opposé de l'abscisse » donnent tous la bonne réponse —
+   et avec $c = -1$ le leurre de secours tombait en plus sur celui de la
+   constante. ⭐ Leçon : quand les leurres sont des ERREURS CALCULÉES, chercher
+   la valeur de $x$ qui les rend toutes égales, et l'exclure. Lancer
+   `--controle` avec **au moins 1 000 tirages** : à 600 le défaut sortait déjà,
+   mais de justesse.
+10. ⛔ **`verifier-doublons-choix.ts premiere maths` dépasse les 10 minutes**
+   sur cette classe : à lancer en arrière-plan, et sa sortie n'apparaît qu'à la
+   fin si elle passe par un `tail`.
+11. **`tsc` a encore tranché** : `indexOf` sur un tuple `as const` refuse un
+   `number`. Il avait raison — deux colonnes pourraient porter la même valeur.
+   L'indice se RETIENT dans la boucle, il ne se recherche pas après coup.
+12. **2 anomalies LaTeX préexistantes en seconde** (`seconde_stat_lin_mult`,
    « espace après le `$` ouvrant — formule non rendue »). Pas de ce chantier,
    pas touché : c'est du contenu de seconde, à porter à Frédéric.
