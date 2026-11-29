@@ -66,9 +66,9 @@ FILMS['dizaines-centaines']=function(outils){
     const gris=(T>=rs&&!enCe)?{c:T>=tCentaines2,u:T>=tUnites2}:{};
     cduE_dc(c,528,300,n,{taille:120,lu,gris,coul:T<rs&&T>=tSd?{d:CRAIE.ok}:(enCe&&T>=t173?{c:CRAIE.ok}:{})});
     if(T<rs){ bandeauE(c,528,80,540,104,entreE(T,t30a-.2,t30a+.1)); formuleM(c,T,528,80,['+','30','=','3 d'],[t30a,t30a,tTroisD,tTroisD],80,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.r1]);
-      if(T>=tQd){ bandeauE(c,860,300,330,90,entreE(T,tQd-.2,tQd+.1)); formuleM(c,T,860,300,['4 d','+','3 d','=','7 d'],[tQd,tPd,tTd,tSd,tSd],40,[CRAIE.r1,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.ok]); } }
-    else if(!enCe){ bandeauE(c,528,80,640,104,1); formuleM(c,T,528,80,['243','+','30','=','273'],[t243b,tP2,t30b,t273,t273],80,[CRAIE.blanc,CRAIE.jaune,CRAIE.r1,CRAIE.blanc,CRAIE.ok]); }
-    else { bandeauE(c,528,80,640,104,entreE(T,tCent3-.2,tCent3+.1));
+      if(T>=tQd){ bandeauE(c,528,425,500,88,entreE(T,tQd-.2,tQd+.1)); formuleM(c,T,528,425,['4 d','+','3 d','=','7 d'],[tQd,tPd,tTd,tSd,tSd],58,[CRAIE.r1,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.ok]); } }
+    else if(!enCe){ bandeauE(c,528,80,640,104,entreE(T,t243b-.2,t243b+.1)); formuleM(c,T,528,80,['243','+','30','=','273'],[t243b,tP2,t30b,t273,t273],80,[CRAIE.blanc,CRAIE.jaune,CRAIE.r1,CRAIE.blanc,CRAIE.ok]); }
+    else { bandeauE(c,528,80,640,104,entreE(T,t273c-.2,t273c+.1));
       formuleM(c,T,528,80,['273','−','100','=','173'],[tCent3,tCent3,tCent3,t173,t173].map((t,k)=>k<3?(k===0?t273c:(k===1?tMoins3:tCent3b)):t),80,[CRAIE.blanc,CRAIE.faux,CRAIE.r2,CRAIE.blanc,CRAIE.ok]);
       if(T>=tCent3&&T<t273c){ bandeauE(c,860,300,240,96,1); ecrire(c,'− 100',860,300,70*zoom(T,tCent3,.4),CRAIE.faux); } } }
 
@@ -87,7 +87,7 @@ FILMS['dizaines-centaines']=function(outils){
     materielE(c,20,250,s,3,0,0,{zp:i=>rep?1:zoom(T,t670Q-.5+i*.08,.4)}); materielE(c,20,380,s,3,0,0,{zp:i=>rep?1:zoom(T,t670Q-.26+i*.08,.4)});
     const xb=costumeE(c,20,560,s,7,0,{zb:i=>rep?(i>=3?(out>=1?0:1):1):zoom(T,t670Q+i*.06,.4),lb:i=>(!rep&&T>=t40Q&&i>=3)||(rep&&T>=tRetire&&T<tQ4&&i>=3)?.8:(rep&&T>=tT3&&i<3&&T<t630+.6?.8:0)}).xb;
     if(rep&&out>0&&out<1){ c.globalAlpha=1-out; for(let i=3;i<7;i++) barreDixE(c,xb[i]+60*out,560-140*out,s,1); c.globalAlpha=1; }
-    if(T>=t670Q) rondNombreE(c,'670',420,250,52,{z:zoom(T,t670Q,.5)});
+    if(T>=t670Q) rondNombreE(c,'670',320,460,52,{z:zoom(T,t670Q,.5)});
     bandeauE(c,250,80,470,104,rep?1:entreE(T,t670Q-.2,t670Q+.1));
     formuleM(c,T,250,80,['670','−','40','=',rep&&T>=t630?'630':'?'],[t670Q,tMoinsQ,t40Q,t40Q+.3,rep?r2:t40Q+.3],60,[CRAIE.blanc,CRAIE.faux,CRAIE.r1,CRAIE.blanc,rep&&T>=t630?CRAIE.ok:CRAIE.jaune]);
     if(rep&&T>=tS7){ bandeauE(c,250,650,440,90,entreE(T,tS7-.2,tS7+.1)); formuleM(c,T,250,650,['7 d','−','4 d','=','3 d'],[tS7,tM2,tQ4b,tT3,tT3],58,[CRAIE.r1,CRAIE.faux,CRAIE.r1,CRAIE.blanc,CRAIE.ok]); } }

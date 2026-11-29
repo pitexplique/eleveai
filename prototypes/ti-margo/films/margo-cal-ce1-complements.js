@@ -15,6 +15,13 @@ function bondE_cp(c,xa,xb,y,h,u,coul,txt='',tz=1){ if(u<=0) return; c.strokeStyl
   if(u>=1){ c.fillStyle=coul; c.beginPath(); c.moveTo(xb,y); c.lineTo(xb-16,y-26); c.lineTo(xb+10,y-24); c.closePath(); c.fill(); }
   if(txt&&tz>0) rondNombreE(c,txt,(xa+xb)/2,y-h-8,40,{z:tz,coul}); }
 
+/* La droite graduée (copie locale de droiteE) ; sans = les nombres qu'on n'écrit pas (ils colleraient à un voisin) */
+function droiteE_cmp(c,x0,dx,y,n0,n1,{hi={},z=1,pas=1,taille=46,sans=[]}={}){ const X=n=>x0+(n-n0)*dx; if(z<=0) return X;
+  c.globalAlpha=Math.min(1,z); c.strokeStyle=CRAIE.blanc; c.lineWidth=5; c.beginPath(); c.moveTo(X(n0)-30,y); c.lineTo(X(n1)+30,y); c.stroke();
+  for(let n=n0;n<=n1;n++){ c.beginPath(); c.moveTo(X(n),y-14); c.lineTo(X(n),y+14); c.stroke();
+    if(((n-n0)%pas===0||n===n1||hi[n])&&!sans.includes(n)) ecrire(c,String(n),X(n),y+44,taille,hi[n]||CRAIE.blanc); }
+  c.globalAlpha=1; return X; }
+
 FILMS['complements']=function(outils){
   const DUR={'00-accroche':6.605,'01-question':12.145,'01b-reponse':11.16,'02-commentaire':7.79,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
@@ -38,11 +45,11 @@ FILMS['complements']=function(outils){
     c.fillStyle='#c0583a'; c.fillRect(0,400,1056,170); c.strokeStyle='rgba(255,255,255,.85)'; c.lineWidth=4;
     for(const y of [400,457,514,570]){ c.beginPath(); c.moveTo(0,y); c.lineTo(1056,y); c.stroke(); }
     c.fillStyle='rgba(255,255,255,.9)'; for(let k=0;k<8;k++) c.fillRect(X(100)-4+(k%2)*8,400+k*21,8,21);
-    droiteE(c,X(80),40,630,80,100,{pas:2,taille:34,hi:{82:CRAIE.jaune,90:CRAIE.r1,100:CRAIE.ok}}); }
+    droiteE_cmp(c,X(80),40,630,80,100,{pas:10,taille:56,sans:[80],hi:{82:CRAIE.jaune,90:CRAIE.r1,100:CRAIE.ok}}); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ c.fillStyle='#2f4858'; c.fillRect(0,0,1056,720);
-      if(T>=t55){ const Xc=droiteE(c,128,16,470,50,100,{pas:10,taille:40,hi:{55:CRAIE.jaune,100:CRAIE.ok},z:zoom(T,t55,.4)});
+      if(T>=t55){ const Xc=droiteE_cmp(c,128,16,470,50,100,{pas:10,taille:54,sans:[50],hi:{55:CRAIE.jaune,100:CRAIE.ok},z:zoom(T,t55,.4)});
         rondNombreE(c,'55',Xc(55),360,44,{z:zoom(T,t55,.5)}); if(T>=t100c) rondNombreE(c,'100',Xc(100),360,52,{z:zoom(T,t100c,.5),coul:CRAIE.ok});
         if(T>=tCombienC) bondE_cp(c,Xc(55),Xc(100),440,150,entreE(T,tCombienC,tCombienC+.6),CRAIE.jaune,'?',zoom(T,tCombienC+.6,.5)); }
       bandeauE(c,528,80,640,110,entreE(T,t55-.2,t55+.1));

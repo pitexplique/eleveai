@@ -90,9 +90,9 @@ FILMS['fois-10']=function(outils){
   /* question 1 : 8 × 10 ; 8 cubes deviennent 8 barres */
   function question1(c,T){ const rep=T>=r1, barres=rep&&T>=tDev4;
     for(let k=0;k<8;k++){ const x=62+k*50;
-      if(!barres){ const t=t8Q+k*.06; if(T>=t) cubeUniteE(c,x,560,40,zoom(T,t,.4),rep&&T>=tH1?.8:0); }
+      if(!barres){ const t=t8Q+k*.06; if(T>=t) cubeUniteE(c,85+(k%4)*100,k<4?450:560,66,zoom(T,t,.4),rep&&T>=tH1?.8:0); }
       else barreDixE(c,x,560,40,zoom(T,tDev4+k*.06,.4),T>=tDz4&&T<t80+.6?.6:0); }
-    if(T>=t8Q&&!barres) rondNombreE(c,'8',245,440,44,{z:zoom(T,t8Q,.5)});
+    if(T>=t8Q&&!barres) rondNombreE(c,'8',235,300,48,{z:zoom(T,t8Q,.5)});
     bandeauE(c,250,80,460,104,rep?1:entreE(T,t8Q-.2,t8Q+.1));
     const fini=rep&&T>=t80;
     formuleM(c,T,250,80,['8','×','10','=',fini?'80':'?'],[t8Q,tFoisQ,tDixQ,tDixQ+.3,fini?t80:tDixQ+.3],72,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,fini?CRAIE.ok:CRAIE.jaune]);
@@ -124,8 +124,8 @@ FILMS['fois-10']=function(outils){
       if(T>=tCarton&&T<tSix0) cartonE_10(c,528,600,260,{z:zoom(T,tCarton,.4),lueur:T>=tDix0?.5:0});
       if(T>=tSix0) CXY.forEach(([x,y],k)=>cartonE_10(c,x,y-10,200,{z:zoom(T,tSix0+k*.08,.4)}));
       if(T>=tDix0){ bandeauE(c,528,80,520,104,entreE(T,tDix0-.2,tDix0+.1)); ecrire(c,'10 bouteilles',528,80,66*zoom(T,tDix0,.4),CRAIE.ok); }
-      if(T>=tSix0) rondNombreE(c,'6',90,250,48,{z:zoom(T,tSix0,.5)});
-      if(T>=tCombien0) ecrire(c,'?',970,250,120*zoom(T,tCombien0,.5),CRAIE.jaune);
+      if(T>=tSix0) rondNombreE(c,'6',80,205,48,{z:zoom(T,tSix0,.5)});
+      if(T>=tCombien0) ecrire(c,'?',975,205,120*zoom(T,tCombien0,.5),CRAIE.jaune);
       tab.maj(); return; }
     /* 6 × 10 : six barres de 10 à côté des cartons */
     c.fillStyle='rgba(47,72,88,.92)'; c.fillRect(0,0,1056,720);

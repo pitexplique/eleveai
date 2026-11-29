@@ -65,7 +65,7 @@ FILMS['complements']=function(outils){
     if(rep){ [[47,48],[48,49],[49,50]].forEach(([a,b],k)=>bondE_cp(c,XQ(a),XQ(b),470,70,entreE(T,t3a+k*.2,t3a+k*.2+.2),CRAIE.ok));
       if(T>=t3a) rondNombreE(c,'3',XQ(48.5),300,46,{z:zoom(T,t3a+.6,.5),coul:CRAIE.ok}); }
     bandeauE(c,250,80,470,104,rep?1:entreE(T,t47Q-.2,t47Q+.1));
-    if(!rep) formuleM(c,T,250,80,['47','→','50',':','?'],[t47Q,tAQ,t50Q,tManqueQ,tManqueQ],70,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
+    if(!rep||T<t47r) formuleM(c,T,250,80,['47','→','50',':','?'],[t47Q,tAQ,t50Q,tManqueQ,tManqueQ],70,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
     else formuleM(c,T,250,80,['47','+','3','=','50'],[t47r,tP1b,t3b,t50r,t50r],70,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
     if(rep&&T>=tS1){ bandeauE(c,250,640,380,90,entreE(T,tS1-.2,tS1+.1)); formuleM(c,T,250,640,['7','+','3','=','10'],[tS1,tP1,t3a,t10,t10],62,[CRAIE.r0,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]); } }
 
@@ -76,14 +76,15 @@ FILMS['complements']=function(outils){
     if(!plaque){ costumeE(c,40,500,12,rep?10:4,0,{zb:i=>i<4?(rep?1:zoom(T,t340Q+.3+i*.08,.4)):zoom(T,tSixd+(i-4)*.08,.4),
       lb:i=>rep&&(T>=tDixd||(i<4&&T>=tQd&&T<tP2)||(i>=4&&T>=tSixd&&T<tDixd))?.8:0}); }
     else plaqueCentE(c,100,500,12,zoom(T,tCentaine2,.5),T<t340r?.8:0);
-    if(T>=t340Q&&!rep) rondNombreE(c,'340',420,250,52,{z:zoom(T,t340Q,.5)});
-    if(rep&&T>=t400r) rondNombreE(c,'400',420,250,52,{z:zoom(T,t400r,.5),coul:CRAIE.ok});
-    if(T>=tManqueQ2&&!rep) ecrire(c,'?',320,440,110*zoom(T,tManqueQ2,.5),CRAIE.jaune);
+    if(T>=t340Q&&!rep) rondNombreE(c,'340',335,440,52,{z:zoom(T,t340Q,.5)});
+    if(rep&&T>=t400r) rondNombreE(c,'400',335,440,52,{z:zoom(T,t400r,.5),coul:CRAIE.ok});
+    if(T>=tManqueQ2&&!rep) ecrire(c,'?',215,440,110*zoom(T,tManqueQ2,.5),CRAIE.jaune);
     bandeauE(c,250,80,470,104,rep?1:entreE(T,t340Q-.2,t340Q+.1));
     if(!rep||T<t340r) formuleM(c,T,250,80,['340','→','400',':','?'],[t340Q,tAQ2,t400Q,tManqueQ2,tManqueQ2],62,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
     else formuleM(c,T,250,80,['340','+','60','=','400'],[t340r,tP2b,t60r,t400r,t400r],62,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
     if(rep&&T>=tQd){ bandeauE(c,250,640,470,90,entreE(T,tQd-.2,tQd+.1));
-      formuleM(c,T,250,640,['4 d','+','6 d','=','10 d','=','1 c'],[tQd,tP2,tSixd,tDixd,tDixd,tUne,tCentaine2],44,[CRAIE.r1,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r2]); } }
+      if(T<tUne) formuleM(c,T,250,640,['4 d','+','6 d','=','10 d'],[tQd,tP2,tSixd,tDixd,tDixd],54,[CRAIE.r1,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r1]);
+      else formuleM(c,T,250,640,['10 d','=','1 c'],[tUne,tUne,tCentaine2],66,[CRAIE.r1,CRAIE.blanc,CRAIE.r2]); } }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */

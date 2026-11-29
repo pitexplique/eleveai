@@ -33,6 +33,7 @@ FILMS['fois-10']=function(outils){
   const fin=x=>A[x]+DUR[x];
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  { const st=document.createElement('style'); st.textContent='#titre{font-size:56px !important;}'; document.head.append(st); } /* « Les doigts du cours de danse » sur une ligne */
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tAu=m0('Au'), tDanse=m0('danse'), t12_0=m0('douze'), tChacun=m0('Chacun'), tLeve=m0('lève'), t10_0=m0('dix');
