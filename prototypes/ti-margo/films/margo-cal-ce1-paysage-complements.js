@@ -103,7 +103,7 @@ FILMS['complements']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       const L=[['1.',"je vais d'abord à la dizaine",mA('Je')],['2.','puis à la centaine',mA('Puis')],['3.',"j'ajoute les bonds",mA("J'ajoute")]];
-      L.forEach(([n,s,t],k)=>{ if(T<t) return; const y=220+k*150; ecrire(c,n,110,y,66*zoom(T,t,.4),CRAIE.jaune); ecrire(c,s,172,y,60*zoom(T,t,.12),CRAIE.blanc,'left'); });
+      L.forEach(([n,s,t],k)=>{ if(T<t) return; const y=200+k*170; ecrire(c,n,84,y,74*zoom(T,t,.4),CRAIE.jaune); ecrire(c,s,140,y,68*zoom(T,t,.12),CRAIE.blanc,'left'); });
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
