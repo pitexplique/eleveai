@@ -42,7 +42,7 @@ FILMS['tables-add']=function(outils){
     for(let i=0;i<=5;i++){ c.moveTo(x0+i*s,y0); c.lineTo(x0+i*s,y0+2*s); } for(let j=0;j<=2;j++){ c.moveTo(x0,y0+j*s); c.lineTo(x0+5*s,y0+j*s); } c.stroke();
     const cell=i=>[x0+(i%5+.5)*s, y0+(Math.floor(i/5)+.5)*s], rr=s*.36;
     for(let i=0;i<na;i++){ const [x,y]=cell(i); jeton(c,x,y,rr,ROUGE); }
-    for(let j=0;j<nb;j++){ let x=x0+2.5*s+(j-(nb-1)/2)*s*1.05, y=y0+2*s+s*.85;
+    for(let j=0;j<nb;j++){ let x=x0+2.5*s+(j-(nb-1)/2)*s*.92, y=y0+2*s+s*.85;
       if(j<entrent&&T>=tIn){ const u=entreE(T,tIn+j*.15,tIn+j*.15+.5), [cx,cy]=cell(na+j); x+=(cx-x)*u; y+=(cy-y)*u; }
       jeton(c,x,y,rr,BLEU,j>=entrent&&T>=tRes?.8:0); } }
 
