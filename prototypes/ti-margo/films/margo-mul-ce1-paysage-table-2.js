@@ -66,12 +66,12 @@ FILMS['table-2']=function(outils){
     SY.forEach(y=>{ c.fillStyle='#8a5a2b'; c.fillRect(30,y,760,18); c.fillStyle='#6f4520'; c.fillRect(30,y+18,760,8); }); }
   function vendeur(c,T){ if(T<tVendeur) return; eleveGrandE_t2(c,920,640,2.5,'#2f9e44',{k:2,z:zoom(T,tVendeur,.4)}); }
   /* la droite des bonds de 2 : 0 → 12 */
-  const DX=k=>90+k*56, DY=670;
+  const DX=k=>90+k*56, DY=640;
   function droite(c,T){ c.strokeStyle=CRAIE.blanc; c.lineWidth=5; c.beginPath(); c.moveTo(DX(0)-20,DY); c.lineTo(DX(12)+20,DY); c.stroke();
     for(let n=0;n<=12;n++){ c.lineWidth=n%2?3:5; c.beginPath(); c.moveTo(DX(n),DY-(n%2?8:14)); c.lineTo(DX(n),DY+(n%2?8:14)); c.stroke(); }
-    ecrire(c,'0',DX(0),DY+36,34,CRAIE.gris);
+    ecrire(c,'0',DX(0),DY+44,48,'#6b4a2b');
     tN.forEach((t,k)=>{ if(T<t-.45) return; arcSautE(c,[DX(2*k),DY-8],[DX(2*k+2),DY-8],entreE(T,t-.45,t),46,CRAIE.jaune);
-      if(T>=t) ecrire(c,String(2*k+2),DX(2*k+2),DY+36,38*zoom(T,t,.4),CRAIE.jaune); }); }
+      if(T>=t) ecrire(c,String(2*k+2),DX(2*k+2),DY+44,52*zoom(T,t,.4),'#5c3d1e'); }); }
   function paires(c,T){
     for(let k=0;k<6;k++){ const [x,y]=PP(k), t=tSix0+k*.1; if(T<t) continue;
       const enB=T>=bd&&T<rs, lu=enB?((k===0&&T>=tUne&&T<tLa)||(T>=tN[k]&&T<rs)?.8:0):0;
@@ -82,7 +82,7 @@ FILMS['table-2']=function(outils){
 
   /* question 1 : 8 paires de chaussons (4 rangées de 2), à gauche */
   function question1(c,T){ const rep=T>=r1;
-    for(let k=0;k<8;k++){ const x=k%2?345:135, y=300+Math.floor(k/2)*112, t=tHuitQ+k*.06; if(T<t) continue;
+    for(let k=0;k<8;k++){ const x=k%2?345:135, y=322+Math.floor(k/2)*110, t=tHuitQ+k*.06; if(T<t) continue;
       const lg=rep&&T>=tHuit1?.9:0, ld=rep&&T>=tHuit1+.45?.9:0;
       paireE_t2(c,x,y,.9,COUL[k],{z:zoom(T,t,.4),chausson:true,lg:rep&&T<tHuit1b?lg:0,ld:rep&&T<tHuit1b?ld:0,lueur:rep&&T>=tHuit1b?.6:0}); }
     if(!rep){ bandeauE(c,250,80,420,110,entreE(T,tHuitQ-.2,tHuitQ+.1));
