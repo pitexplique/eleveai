@@ -1,8 +1,8 @@
 {
-  "00-accroche": "L'inconnue est en exposant : le logarithme va l'y chercher.",
-  "01-image": "L'horizontale à la hauteur 1 coupe la courbe du logarithme en un point, en e. Épaissie, c'est une frontière : les solutions sont la demi-droite à droite de e.",
+  "00-accroche": "Quand l'inconnue est en exposant, aucun calcul habituel ne va la chercher là-haut. Le logarithme, si.",
+  "01-image": "Voici la courbe du logarithme, et l'horizontale à la hauteur 1. Elle coupe la courbe en un seul point, à l'abscisse e. Maintenant j'épaissis cette horizontale : elle devient une frontière. Résoudre logarithme de x plus grand ou égal à 1, c'est garder tout ce qui est à droite : la demi-droite qui part de e et file vers plus l'infini. Une demi-droite, et pas un morceau au milieu, parce que le logarithme est strictement croissant : une fois passé au-dessus, il ne redescend plus.",
   "02-question": "Question ! 2 puissance x égale 10. Alors x vaut : A : logarithme de 10 divisé par logarithme de 2. B : logarithme de 10 moins 2. C : logarithme de 10 moins logarithme de 2. Mets pause, et choisis !",
-  "02b-reponse": "Réponse A. Logarithme des deux côtés : x logarithme de 2 égale logarithme de 10, donc 3,32. C divise les logarithmes au lieu du logarithme du quotient.",
-  "03-commentaire": "Et 3 puissance x au moins 20 ? En commentaire !",
+  "02b-reponse": "Réponse A. Je prends le logarithme des deux côtés : x fois logarithme de 2 égale logarithme de 10, donc x égale logarithme de 10 divisé par logarithme de 2, environ 3,32. La réponse C est la faute du chapitre : logarithme de 10 moins logarithme de 2, c'est le logarithme du quotient, donc logarithme de 5, environ 1,61. Diviser deux logarithmes et prendre le logarithme d'un quotient ne sont pas la même chose.",
+  "03-commentaire": "Et 3 puissance x plus grand ou égal à 20, ça donne quoi pour x ? Dis-le en commentaire !",
   "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
 }

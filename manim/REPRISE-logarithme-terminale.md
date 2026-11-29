@@ -1429,7 +1429,14 @@ version du chef en silence, personne n'aurait rien vu.
 shorts** : **durée ≈ 0,411 × mots + 7,5**, écart maximal 13,7 s. Repères utiles :
 103 mots ≈ 50 s · 127 ≈ 60 s · 152 ≈ 70 s · 176 ≈ 80 s.
 
-## 11.4 Ce que ça a donné, et ce qui reste des coupes
+## 11.4 ⛔⛔ LA COUPE A ÉTÉ ANNULÉE — lire le § 15 avant de croire ce qui suit
+
+> **Cette section décrit un état qui n'existe plus.** Les six shorts ont été coupés de
+> **43 %** sur la foi de l'étalon faux, puis **restaurés** le 29/11. Les chiffres
+> ci-dessous sont ceux de la coupe, gardés parce qu'ils documentent ce qu'elle a
+> retiré. **L'état réel est au § 15.**
+
+## 11.4 bis Ce que la coupe avait donné (état périmé)
 
 **Les 6 shorts sont bons tels quels** — le chef les a remesurés à **129-143 mots**, soit
 **60 à 66 s**, « dans la famille de continuité/TVI et de convexité ».
@@ -1659,3 +1666,96 @@ précédents (commentaire à gauche dans un écran de réponse, repère placé s
 de ses étiquettes, rien de trop petit pour être vu). Ses défauts de planche ont donc été
 **deux étiquettes mal placées**, pas une figure à refaire. La courbe d'apprentissage de
 cette série est visible dans le nombre de corrections par épisode : **4 · 2 · 3 · 2**.
+
+---
+
+# 15. ⛔⛔ LA COUPE DES SIX SHORTS A ÉTÉ ANNULÉE (29/11/2026, fin de journée)
+
+## 15.1 Ce qui s'est passé, dans l'ordre
+
+1. Le chef mesure 8 shorts de terminale à **44-65 s** et pose une consigne : viser
+   50 s, plafonner 60.
+2. Mes six shorts sortaient à **94-116 s**. Je les coupe pour tenir le plafond :
+   **−616 mots, 43 % du contenu.**
+3. Le chef remesure **56 shorts** : la famille va de **25,5 à 101,0 s**. Ses 8 premiers
+   étaient **les huit premières lignes d'un `grep`**. Il lève le plafond et me dit
+   « ne les rallonge pas, ils sont bons ».
+4. Il remesure **ce que la coupe avait retiré**, s'aperçoit que mes versions longues
+   étaient **dans la famille**, et annule la coupe.
+
+⭐⭐ **La deuxième consigne était fautive pour une raison plus intéressante que la
+première.** « On ne rallonge jamais un texte pour atteindre une durée » est une règle
+juste — mais elle ne s'appliquait pas : mes textes n'avaient pas été **écrits** courts,
+ils avaient été **coupés**. *Restaurer une coupe faite sur un motif faux n'est pas
+rallonger pour un chiffre.* La bonne règle, appliquée au mauvais cas, a failli figer
+l'erreur.
+
+## 15.2 Ce que la coupe avait retiré, et qui est revenu
+
+**605 mots sur 36 clips.** Ce n'était pas du remplissage :
+
+| ce qui avait disparu | où |
+|---|---|
+| **le mécanisme du rebond** — « il échange mes deux coordonnées, et 1,10 devient une abscisse » | S1 `01-image` |
+| **la conclusion de la figure** — « les abscisses se sont multipliées, les hauteurs se sont additionnées » | S2 `01-image` |
+| **les deux leurres chiffrés** (3,30 et 1,21), démontrés faux | S2 `02b` |
+| **le mécanisme de la bascule** — « ce qui était la montée est devenu l'avancée » | S3 `01-image` |
+| **toute l'explication du leurre C** | S3 `02b` |
+| **le pourquoi de la demi-droite** — « il est strictement croissant, une fois passé au-dessus il ne redescend plus » | S4 `01-image` |
+| **le leurre A en entier**, et la valeur −1/e du leurre B | S5 `02b` |
+| **le signe de la dérivée** (« négative avant, positive après ») et le leurre C | S6 `02b` |
+| ⛔⛔ **le domaine ]0 ; +∞[ dans l'énoncé de la question** | S6 `02-question` |
+
+⚠️ **Le dernier est le plus grave, et aucun instrument ne l'a vu.** La coupe avait
+retiré le domaine de l'**énoncé d'une question**, ce qui la désynchronisait du manifeste
+(§ 9.7, qui écrit bien « f(x) = x − ln x sur ]0 ; +∞[ »). Le contrôleur de voix vérifie
+les trois cartes, la lettre et la phrase de fin — **pas que l'énoncé dit ce que le
+manifeste dit**. C'est un contrôle qui manque.
+
+## 15.3 La restauration, clip par clip
+
+Repartie de `c6666a678~1`, règle appliquée aux 36 clips : **on garde la formulation
+courte seulement si elle ne perd ni une idée, ni un exemple, ni une étape de méthode.**
+**3 clips sur 36** passent ce test :
+
+- **S3 `00-accroche`** — « et la pente s'inverse » : plus court, et accordé au titre
+  corrigé du short (§ 9.9).
+- **S3 `03-commentaire`** — même question, trois mots de moins.
+- **S6 `00-accroche`** — la version courte posait une **question** là où la longue
+  affirmait ; meilleure accroche de short. Elle reprend la promesse de la longue
+  (« la dérivée le trouve en trois lignes »).
+
+## 15.4 Les six comptes, mesurés sur l'état final
+
+| short | coupé | restauré | Δ | durée (0,411·mots + 7,5) | vs 101 s |
+|---|---|---|---|---|---|
+| `definition` | 129 | **213** | +84 | **95,0 s** | −6,0 |
+| `proprietes` | 133 | **206** | +73 | **92,2 s** | −8,8 |
+| `deriver` | 140 | **231** | +91 | **102,4 s** | +1,4 |
+| `equation-inequation` | 132 | **250** | +118 | **110,2 s** | +9,2 |
+| `limite` | 138 | **259** | +121 | **113,9 s** | +12,9 |
+| `defi` | 143 | **261** | +118 | **114,8 s** | +13,8 |
+| **total** | **815** | **1 420** | **+605** | | |
+
+⚠️ **TROIS SHORTS DÉPASSENT LE PLUS LONG DE LA FAMILLE** (101,0 s, `ps-espace-angle-short`) :
+`limite` (+12,9 s), `defi` (+13,8 s), `equation-inequation` (+9,2 s). `deriver` est à
++1,4 s, dans la marge du prédicteur.
+⛔ **Rien n'a été recoupé pour les faire rentrer** : le chef a dit de laisser la durée
+tomber où le contenu la met, et de la lui dire. **C'est à lui de trancher.**
+⭐ Si une coupe est décidée, le gisement est identifié : le clip `02b-reponse` pèse
+**30 à 39 %** du texte de ces trois shorts (100 mots sur 259 pour `limite`), parce qu'il
+explique **les trois cartes**. N'en expliquer que **deux** les ramènerait tous sous
+101 s — mais c'est une décision éditoriale, pas un réglage.
+
+## 15.5 ⭐⭐ Ce que cet aller-retour apprend, et qui ne concerne pas les durées
+
+Deux consignes successives, toutes deux fautives, toutes deux données de bonne foi avec
+des chiffres à l'appui. Ce qui a permis de s'en sortir, les deux fois :
+
+1. **Les mesures qui se contredisent ont été écrites côte à côte** (44-65 s contre
+   74-101 s) au lieu d'être réconciliées en silence. Sans ça, l'étalon faux tenait.
+2. **La coupe a été faite en un commit isolé** (`c6666a678`), donc `c6666a678~1`
+   existait et la restauration a coûté une heure au lieu d'une réécriture.
+3. ⛔ **Et elle a été faite AVANT les scènes.** Les six shorts n'ont pas de scène : la
+   restauration n'a coûté **aucun rendu**. Après les scènes, chaque mot rendu aurait
+   coûté une planche.

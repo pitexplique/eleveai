@@ -1,8 +1,8 @@
 {
-  "00-accroche": "Deux longueurs bout à bout, et le logarithme d'un produit apparaît.",
-  "01-image": "À l'abscisse 1,5, la courbe du logarithme est à 0,41. À l'abscisse 2, à 0,69. Je pose la première sur la seconde : 1,10. Et à l'abscisse 3, la courbe est exactement à 1,10. Or 1,5 fois 2 fait 3.",
+  "00-accroche": "Deux longueurs mises bout à bout, et le logarithme d'un produit apparaît sans qu'on l'écrive.",
+  "01-image": "Voici la courbe du logarithme. À l'abscisse 1,5, la hauteur vaut environ 0,41. À l'abscisse 2, elle vaut environ 0,69. Je détache la première et je la pose au sommet de la seconde. Le total atteint environ 1,10. Et maintenant regarde la courbe à l'abscisse 3 : sa hauteur vaut exactement 1,10. Or 1,5 fois 2 fait 3. Les abscisses se sont multipliées, les hauteurs se sont additionnées.",
   "02-question": "Question ! Logarithme de 9 s'écrit : A : 3 logarithme de 3. B : 2 logarithme de 3. C : logarithme de 3, le tout au carré. Mets pause, et choisis !",
-  "02b-reponse": "Réponse B. 9 vaut 3 au carré, et l'exposant sort en facteur : 2,20. A confond carré et cube, C met le carré sur le logarithme.",
-  "03-commentaire": "Et logarithme de racine de 2 ? En commentaire !",
+  "02b-reponse": "Réponse B. 9 vaut 3 au carré, et l'exposant sort du logarithme en facteur : logarithme de 9 égale 2 logarithme de 3, environ 2,20. La réponse A confond 3 au carré avec 3 au cube, et donne environ 3,30. La réponse C met le carré sur le logarithme au lieu de le laisser dedans, et donne environ 1,21.",
+  "03-commentaire": "Et logarithme de racine de 2, ça s'écrit comment avec logarithme de 2 ? Dis-le en commentaire !",
   "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
 }

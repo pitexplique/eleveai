@@ -1,8 +1,8 @@
 {
-  "00-accroche": "Le logarithme ne s'arrête jamais, et pourtant il perd contre tout le monde.",
-  "01-image": "De part et d'autre du miroir : l'exponentielle décolle et sort du cadre dès 1,4. Le logarithme rampe : à l'abscisse 4, la diagonale est à 4, et lui n'est qu'à 1,39.",
+  "00-accroche": "Le logarithme ne s'arrête jamais, et pourtant il perd contre tout le monde. Les deux à la fois, c'est possible.",
+  "01-image": "Voici les deux courbes, de part et d'autre du miroir. L'exponentielle décolle : à l'abscisse 1,4 elle est déjà sortie du cadre par le haut. Le logarithme, lui, rampe : à l'abscisse 4, la droite d'équation y égale x est à la hauteur 4, et la courbe du logarithme n'est qu'à environ 1,39. Il monte toujours, il ne s'arrêtera jamais, mais l'écart avec la diagonale ne cesse de se creuser.",
   "02-question": "Question ! Quand x tend vers 0 par valeurs supérieures, x fois logarithme de x tend vers : A : moins l'infini. B : moins 1. C : 0. Mets pause, et choisis !",
-  "02b-reponse": "Réponse C. 0 fois moins l'infini ne se calcule pas : c'est le x qui l'emporte. En 0,0001, le produit vaut moins 0,0009. B confond la limite et le minimum, moins 1 sur e.",
-  "03-commentaire": "Et logarithme de x sur racine de x ? En commentaire !",
+  "02b-reponse": "Réponse C. C'est une forme indéterminée : 0 fois moins l'infini ne se calcule pas, et c'est le x qui l'emporte. Vérifie à la main : pour x égale 0,0001, le produit vaut environ moins 0,0009. Ça remonte vers 0. La réponse A est le piège exact de cette forme. Et la réponse B confond une limite avec un minimum : x fois logarithme de x a bien un point le plus bas, en x égale 1 sur e, mais il vaut moins 1 sur e, soit environ moins 0,37 — pas moins 1, et ce n'est pas une limite.",
+  "03-commentaire": "Et le quotient de logarithme de x par racine de x, quand x tend vers plus l'infini ? Dis-le en commentaire !",
   "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
 }
