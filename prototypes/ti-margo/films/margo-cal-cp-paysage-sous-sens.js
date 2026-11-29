@@ -62,7 +62,7 @@ FILMS['sous-sens']=function(outils){
       if(T>=tTrois0) rondNombreE(c,'3',130,500,52,{z:zoom(T,tTrois0,.5),coul:CRAIE.faux});
       if(T>=tCombien0) rondNombreE(c,'?',960,300,62,{z:zoom(T,tCombien0,.5),coul:'#ff922b'}); }
     if(T>=tRetirer&&T<si){ bandeauE(c,600,110,420,140,entreE(T,tRetirer-.2,tRetirer+.1)); ecrire(c,'retirer',600,110,96*zoom(T,tRetirer,.4),CRAIE.jaune); }
-    if(T>=si){ bandeauE(c,600,110,T>=ca?620:480,150,entreE(T,si,si+.3));
+    if(T>=Math.min(tSigne,tHuitS)-.25){ const t0=Math.min(tSigne,tHuitS); bandeauE(c,600,110,T>=ca?620:480,150,entreE(T,t0-.25,t0));
       if(T<ca){ const g=T>=tSigne?1+.35*Math.max(0,Math.sin(Math.min(1,(T-tSigne)/.8)*Math.PI)):1;
         if(T>=tHuitS) ecrire(c,'8',490,110,120,CRAIE.blanc);
         if(T>=tSigne) ecrire(c,'−',600,110,120*g,CRAIE.jaune);
