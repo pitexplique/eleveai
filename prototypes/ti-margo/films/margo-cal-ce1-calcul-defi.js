@@ -75,7 +75,7 @@ FILMS['calcul-defi']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd("Combien de pièces d'or ?")];
+  qd('Question !'); const phraseQ=[qd("Combien de pièces d'or ?")];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('double de 25 + 19 = 69',[tDouble,tDe,t25r,tPlus,tVingt,t69,t69]);
