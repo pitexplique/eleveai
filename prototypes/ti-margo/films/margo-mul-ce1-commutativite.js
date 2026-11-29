@@ -44,7 +44,7 @@ FILMS['commutativite']=function(outils){
   const finTitre=tSur-.08;
 
   /* ma feuille (2 rangées de 5) à gauche ; celle de mon ami (5 rangées de 2) à droite */
-  const P=88, XA=290, YA=420, XB=830, YB=400;
+  const P=80, XA=290, YA=420, XB=805, YB=402;
   function bureau(c){ c.fillStyle='#d9a066'; c.fillRect(0,0,1056,720);
     c.strokeStyle='rgba(138,90,43,.35)'; c.lineWidth=4; for(let y=40;y<720;y+=90){ c.beginPath(); c.moveTo(0,y); c.quadraticCurveTo(528,y+14,1056,y); c.stroke(); } }
 
@@ -64,11 +64,11 @@ FILMS['commutativite']=function(outils){
     if(T>=tMa) feuilleMs3(c,T,XA,YA,2,5,P,'#fcc419',{t0:enRep?0:tDeux0,dt:.06,lueur:luA,z:zoom(T,tMa,.4)});
     if(T>=tMon) feuilleMs3(c,T,XB,YB,5,2,P,'#e64980',{t0:enRep?0:tCinq0b,dt:.06,lueur:luB,z:zoom(T,tMon,.4)});
     if(T>=tMa&&T<r){ ecrire(c,'ma feuille',XA,YA+165,58*zoom(T,tMa,.4),'#5c3d1e'); }
-    if(T>=tMon&&T<r){ ecrire(c,'mon ami',XB,686,52*zoom(T,tMon,.4),'#5c3d1e'); }
+    if(T>=tMon&&T<r){ ecrire(c,'mon ami',XB,664,52*zoom(T,tMon,.4),'#5c3d1e'); }
     if(!enRep){
       if(T>=tDeux0){ bandeauE(c,XA,110,440,96,entreE(T,tDeux0-.2,tDeux0+.1)); formuleMs3(c,T,XA,110,['2','rangées','de','5'],[tDeux0,tRang0,tDe0,tCinq0],54,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]); }
       if(T>=tCinq0b){ bandeauE(c,XB,110,430,96,entreE(T,tCinq0b-.2,tCinq0b+.1)); formuleMs3(c,T,XB,110,['5','rangées','de','2'],[tCinq0b,tRang0b,tDe0b,tDeux0b],54,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]); }
-      if(T>=tQui) ecrire(c,'?',635,YA,120*zoom(T,tQui,.5),CRAIE.jaune);
+      if(T>=tQui) ecrire(c,'?',618,YA,120*zoom(T,tQui,.5),CRAIE.jaune);
     } else {
       if(T>=tDeuxR){ bandeauE(c,XA,110,440,96,entreE(T,tDeuxR-.2,tDeuxR+.1)); formuleMs3(c,T,XA,110,['2','×','5','=','10'],[tDeuxR,tFoisR,tCinqR,tDixR,tDixR],70,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); }
       if(T>=tCinqR2){ bandeauE(c,XB,110,430,96,entreE(T,tCinqR2-.2,tCinqR2+.1)); formuleMs3(c,T,XB,110,['5','×','2','=','10'],[tCinqR2,tFoisR2,tDeuxR2,tDixR2,tDixR2],70,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); }
