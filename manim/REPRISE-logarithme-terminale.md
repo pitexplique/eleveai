@@ -131,3 +131,19 @@ un socle, jamais d'importer ni de modifier celui d'une série déjà servie.
 - ⛔ `⩽` et `⩾` ne se rendent pas dans la police : écrire `≤` et `≥`.
 - ⭐ Relève à 65 % de contexte : on s'arrête et on met la note à jour, même au milieu d'un
   épisode.
+
+## 5. ⚠️ Mesuré le 29/11 : l'exponentielle n'a PAS de shorts
+
+Les 6 vidéos de `fonction_exponentielle` sont en ligne (pages et MP4 à 200), mais toutes
+les six sont `short=false` : **6 paysages, 0 short.** Sur les 12 notions de terminale spé
+servies, c'est **la seule** dont les deux formats ne sont pas appariés — partout ailleurs
+chaque micro a son paysage et son short.
+
+Conséquence pour cette série : avec 6 paysages **et** 6 shorts, le logarithme sera mieux
+servi que son jumeau. ⭐ Les 6 shorts de l'exponentielle sont donc un chantier à part
+entière, et le moment le moins coûteux pour les écrire est **juste après ceux du
+logarithme** — même socle d'écran, même cercle de notions, et la symétrie y = x déjà
+construite.
+
+⛔ Mais c'est une décision de Frédéric, pas une suite qui s'enchaîne d'elle-même : 6 shorts
+de plus sont 6 rendus, 6 envois sur R2 et 6 lignes de coach.
