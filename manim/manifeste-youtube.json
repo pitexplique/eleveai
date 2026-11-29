@@ -122526,6 +122526,2652 @@
       "centres": [
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-cal-cp-add-sens",
+      "pas_avant": "2027-09-15",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_sens",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-paysage-miniature.png",
+      "titre": "Les pommes du verger : ajouter, c'est réunir — Ti Margo — épisode 1 · Maths CP",
+      "accroche": "Je cueille des pommes. Dans mon panier, 4 pommes. Mon amie m'en donne 3. Combien de pommes dans mon panier ?\n\nDans cette vidéo :\n• ajouter, c'est réunir\n• j'écris le signe plus\n• dans une addition, l'ordre ne change rien\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sens&display=simple\n\n🦎 Épisode 1 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pommes du verger"
+        ],
+        [
+          "00:12",
+          "Ajouter, c'est réunir"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:42",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "addition",
+        "ajouter",
+        "réunir",
+        "signe plus",
+        "pommes",
+        "ballons",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "5 canards nagent. 2 canards arrivent. Combien de canards en tout ?",
+          "choix": [
+            "3",
+            "7",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "Les 2 canards rejoignent les 5. 5 + 2, 7 canards."
+        },
+        {
+          "t": "01:03",
+          "question": "Dans un bocal, 2 billes rouges. J'ajoute 6 billes bleues. Quel calcul pour toutes les billes ?",
+          "choix": [
+            "6 − 2",
+            "2 + 2",
+            "2 + 6"
+          ],
+          "reponse": 2,
+          "explication": "J'ajoute, alors j'écris plus. 2 + 6, 8 billes. Et 6 + 2, c'est 8 aussi !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-add-sens-short",
+      "pas_avant": "2027-09-15",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_sens",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-add-sens",
+      "fichier": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-short.mp4",
+      "miniature": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-short-miniature.png",
+      "titre": "Les ballons de la fête : ajouter, c'est réunir — CP #Shorts",
+      "accroche": "Pour la fête, j'ai 3 ballons. Mon ami m'en apporte 5.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 4 escargots sur une feuille. 4 autres arrivent. Combien d'escargots en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sens&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "addition",
+        "ajouter",
+        "réunir",
+        "signe plus",
+        "pommes",
+        "ballons",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Pour la fête, j'ai 3 ballons. Mon ami m'en apporte 5. Combien de ballons en tout ?",
+          "choix": [
+            "2",
+            "8",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "J'ajoute : je réunis les ballons. 3 + 5, 8 ballons !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-sous-sens",
+      "pas_avant": "2027-09-16",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_sous_sens",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-paysage-miniature.png",
+      "titre": "Les bougies du gâteau : soustraire, c'est retirer — Ti Margo — épisode 2 · Maths CP",
+      "accroche": "Sur le gâteau, 8 bougies. Je souffle très fort : 3 s'éteignent. Combien de bougies brillent encore ?\n\nDans cette vidéo :\n• soustraire, c'est retirer\n• j'écris le signe moins\n• je pars du nombre du début\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_sous_sens&display=simple\n\n🦎 Épisode 2 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bougies du gâteau"
+        ],
+        [
+          "00:11",
+          "Soustraire, c'est retirer"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "soustraction",
+        "retirer",
+        "enlever",
+        "signe moins",
+        "bougies",
+        "fleurs",
+        "addition",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "9 oiseaux sur un arbre. 4 s'envolent. Combien d'oiseaux restent sur l'arbre ?",
+          "choix": [
+            "5",
+            "13",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "Les oiseaux s'en vont, alors j'enlève. 9 − 4, 5 oiseaux."
+        },
+        {
+          "t": "01:06",
+          "question": "J'ai 7 crayons. J'en prête 2 à mon voisin. Combien m'en reste-t-il ? Quel calcul ?",
+          "choix": [
+            "2 − 7",
+            "7 + 2",
+            "7 − 2"
+          ],
+          "reponse": 2,
+          "explication": "Je pars de 7, et j'en retire 2. 7 − 2, 5 crayons. Dans une soustraction, l'ordre compte !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-sous-sens-short",
+      "pas_avant": "2027-09-16",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_sous_sens",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-sous-sens",
+      "fichier": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-short.mp4",
+      "miniature": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-short-miniature.png",
+      "titre": "Les fleurs du vase : soustraire, c'est retirer — CP #Shorts",
+      "accroche": "Dans mon vase, 6 fleurs. 2 fleurs fanent : je les retire.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 10 bulles de savon. 3 éclatent. Combien de bulles restent ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_sous_sens&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "soustraction",
+        "retirer",
+        "enlever",
+        "signe moins",
+        "bougies",
+        "fleurs",
+        "addition",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Dans mon vase, 6 fleurs. 2 fleurs fanent : je les retire. Combien de fleurs restent dans le vase ?",
+          "choix": [
+            "4",
+            "8",
+            "2"
+          ],
+          "reponse": 0,
+          "explication": "Je retire, alors c'est moins. 6 − 2, 4 fleurs !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-signe-egal",
+      "pas_avant": "2027-09-17",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_signe_egal",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-paysage-miniature.png",
+      "titre": "La balance des cubes : le signe =, pareil des deux côtés — Ti Margo — épisode 3 · Maths CP",
+      "accroche": "Voici ma balance. À gauche, 3 cubes et 2 cubes. À droite, 5 cubes. La balance est bien droite !\n\nDans cette vidéo :\n• le signe égal veut dire : pareil des 2 côtés\n• je vérifie que les 2 côtés font le même nombre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_signe_egal&display=simple\n\n🦎 Épisode 3 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "La balance des cubes"
+        ],
+        [
+          "00:13",
+          "Pareil des deux côtés : 3 + 2 = 5"
+        ],
+        [
+          "00:30",
+          "Le piège : 4 + 1 = 6 ?"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:14",
+          "Question 2"
+        ],
+        [
+          "01:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "signe égal",
+        "égalité",
+        "balance",
+        "pareil des deux côtés",
+        "cubes",
+        "écureuil",
+        "addition",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Quelle égalité est juste ?",
+          "choix": [
+            "6 + 1 = 8",
+            "2 + 2 = 5",
+            "3 + 4 = 7"
+          ],
+          "reponse": 2,
+          "explication": "3 + 4, 7. Des 2 côtés, 7 cubes. La balance est droite."
+        },
+        {
+          "t": "01:14",
+          "question": "8 égale quoi ?",
+          "choix": [
+            "5 + 3",
+            "8 + 1",
+            "4 + 3"
+          ],
+          "reponse": 0,
+          "explication": "5 + 3, 8. 8 = 8 : c'est pareil des 2 côtés !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-signe-egal-short",
+      "pas_avant": "2027-09-17",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_signe_egal",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-signe-egal",
+      "fichier": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-short.mp4",
+      "miniature": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-short-miniature.png",
+      "titre": "Les noix de l'écureuil : le signe =, pareil des deux côtés — CP #Shorts",
+      "accroche": "Sur ma balance, 2 noix et 2 noix à gauche. Combien de noix à droite pour qu'elle reste droite ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 1 + 5 = 6. C'est juste, ou c'est faux ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_signe_egal&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "signe égal",
+        "égalité",
+        "balance",
+        "pareil des deux côtés",
+        "cubes",
+        "écureuil",
+        "addition",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "2 noix et 2 noix à gauche. Combien de noix à droite pour que la balance reste droite ?",
+          "choix": [
+            "2",
+            "6",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "2 + 2, 4. 2 + 2 = 4 : la balance est droite !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-add-calculer",
+      "pas_avant": "2027-09-18",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_calculer",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-paysage-miniature.png",
+      "titre": "Les coquillages du seau : calculer une addition — Ti Margo — épisode 4 · Maths CP",
+      "accroche": "Je ramasse des coquillages. Dans mon seau, 6. J'en trouve encore 3. Combien en ai-je ?\n\nDans cette vidéo :\n• je pars du grand nombre\n• j'avance du petit nombre, un par un\n• je dis le dernier nombre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_calculer&display=simple\n\n🦎 Épisode 4 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les coquillages du seau"
+        ],
+        [
+          "00:11",
+          "Je garde le grand nombre"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "01:04",
+          "Question 2"
+        ],
+        [
+          "01:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "addition",
+        "calculer",
+        "partir du grand nombre",
+        "surcompter",
+        "coquillages",
+        "cubes",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "Un chat a 2 pelotes de laine. On lui en donne 7. Combien de pelotes ?",
+          "choix": [
+            "5",
+            "9",
+            "8"
+          ],
+          "reponse": 1,
+          "explication": "Je pars du grand nombre, 7. J'avance de 2 : 8, 9. 9 pelotes !"
+        },
+        {
+          "t": "01:04",
+          "question": "5 voitures rouges et 4 voitures bleues. Combien de voitures ?",
+          "choix": [
+            "8",
+            "1",
+            "9"
+          ],
+          "reponse": 2,
+          "explication": "Je pars de 5. J'avance de 4 : 6, 7, 8, 9. 9 voitures !"
+        }
+      ],
+      "centres": [
+        "animaux-marins",
+        "construction"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-add-calculer-short",
+      "pas_avant": "2027-09-18",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_calculer",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-add-calculer",
+      "fichier": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-short.mp4",
+      "miniature": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-short-miniature.png",
+      "titre": "La tour de cubes : calculer une addition — CP #Shorts",
+      "accroche": "Ma tour a 8 cubes. J'en pose encore 2 dessus.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 + 6. Pars du grand nombre ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_calculer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "addition",
+        "calculer",
+        "partir du grand nombre",
+        "surcompter",
+        "coquillages",
+        "cubes",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Ma tour a 8 cubes. J'en pose encore 2 dessus. Combien de cubes dans ma tour ?",
+          "choix": [
+            "10",
+            "9",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "Je pars de 8, j'avance de 2 : 9, 10. 10 cubes !"
+        }
+      ],
+      "centres": [
+        "animaux-marins",
+        "construction"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-sous-calculer",
+      "pas_avant": "2027-09-19",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_sous_calculer",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-paysage-miniature.png",
+      "titre": "Les sauts de la grenouille : calculer une soustraction — Ti Margo — épisode 5 · Maths CP",
+      "accroche": "Ma grenouille est sur le nénuphar 9. Elle recule de 3. Où arrive-t-elle ?\n\nDans cette vidéo :\n• pour soustraire, je recule\n• quand les nombres sont proches, j'avance du petit au grand\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_sous_calculer&display=simple\n\n🦎 Épisode 5 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sauts de la grenouille"
+        ],
+        [
+          "00:15",
+          "Trois sauts : 8, 7, 6"
+        ],
+        [
+          "00:28",
+          "Question 1"
+        ],
+        [
+          "01:01",
+          "Question 2"
+        ],
+        [
+          "01:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "soustraction",
+        "calculer",
+        "reculer",
+        "droite numérique",
+        "grenouille",
+        "lapin",
+        "addition",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "10 pommes sur l'arbre. 2 tombent. Combien de pommes restent ?",
+          "choix": [
+            "12",
+            "8",
+            "9"
+          ],
+          "reponse": 1,
+          "explication": "Je pars de 10 et je recule de 2 : 9, 8. 8 pommes !"
+        },
+        {
+          "t": "01:01",
+          "question": "9 chaises. 7 enfants s'assoient. Combien de chaises restent vides ?",
+          "choix": [
+            "2",
+            "16",
+            "7"
+          ],
+          "reponse": 0,
+          "explication": "9 − 7. Je pars de 7 et j'avance : 8, 9. 2 sauts, 2 chaises vides !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-sous-calculer-short",
+      "pas_avant": "2027-09-19",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_sous_calculer",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-sous-calculer",
+      "fichier": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-short.mp4",
+      "miniature": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-short-miniature.png",
+      "titre": "Les carottes du lapin : calculer une soustraction — CP #Shorts",
+      "accroche": "Mon lapin a 7 carottes. Il en croque 3.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 8 − 2. Recule de 2 ! Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_sous_calculer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "soustraction",
+        "calculer",
+        "reculer",
+        "droite numérique",
+        "grenouille",
+        "lapin",
+        "addition",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Mon lapin a 7 carottes. Il en croque 3. Combien de carottes restent ?",
+          "choix": [
+            "10",
+            "3",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "Je recule de 3 : 6, 5, 4. 4 carottes !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-egalite-trou",
+      "pas_avant": "2027-09-20",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_sous_ligne",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-paysage-miniature.png",
+      "titre": "La boîte de petits gâteaux : l'égalité à trou — Ti Margo — épisode 6 · Maths CP",
+      "accroche": "Ma boîte a 10 places. J'y ai déjà mis 6 petits gâteaux. Combien dois-je en ajouter pour la remplir ?\n\nDans cette vidéo :\n• dans une égalité à trou, je cherche le nombre qui manque\n• je n'ajoute pas tout ce que je vois\n• je vérifie : les 2 côtés sont pareils\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sous_ligne&display=simple\n\n🦎 Épisode 6 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "La boîte de petits gâteaux"
+        ],
+        [
+          "00:11",
+          "6 + … = 10 : le trou"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "égalité à trou",
+        "nombre qui manque",
+        "complément",
+        "gâteaux",
+        "coccinelle",
+        "addition",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "J'ai des billes dans ma poche, et 3 dans ma main. En tout, 8. Combien dans ma poche ?",
+          "choix": [
+            "11",
+            "3",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "5 + 3 = 8. 5 billes dans ma poche !"
+        },
+        {
+          "t": "01:06",
+          "question": "9 ballons. Le vent en emporte. Il en reste 7. Combien le vent en a-t-il emporté ?",
+          "choix": [
+            "2",
+            "16",
+            "7"
+          ],
+          "reponse": 0,
+          "explication": "9 − 2 = 7. Le vent a emporté 2 ballons."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-egalite-trou-short",
+      "pas_avant": "2027-09-20",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_sous_ligne",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-egalite-trou",
+      "fichier": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-short.mp4",
+      "miniature": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-short-miniature.png",
+      "titre": "Les pattes de la coccinelle : l'égalité à trou — CP #Shorts",
+      "accroche": "Une coccinelle a 6 pattes. J'en ai dessiné 4.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 plus quoi égale 10 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sous_ligne&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "égalité à trou",
+        "nombre qui manque",
+        "complément",
+        "gâteaux",
+        "coccinelle",
+        "addition",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Une coccinelle a 6 pattes. J'en ai dessiné 4. Combien de pattes manquent ?",
+          "choix": [
+            "2",
+            "10",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "4 + 2 = 6. Il manque 2 pattes !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-add-pose",
+      "pas_avant": "2027-09-21",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_pose",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-paysage-miniature.png",
+      "titre": "Les perles du collier : poser une addition — Ti Margo — épisode 7 · Maths CP",
+      "accroche": "Pour mon collier, j'ai 23 perles bleues. Mon amie m'apporte 15 perles jaunes. Combien de perles en tout ?\n\nDans cette vidéo :\n• je pose : les unités sous les unités, les dizaines sous les dizaines\n• je commence par les unités, à droite\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_pose&display=simple\n\n🦎 Épisode 7 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les perles du collier"
+        ],
+        [
+          "00:11",
+          "Unités sous unités, dizaines sous dizaines"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:09",
+          "Question 2"
+        ],
+        [
+          "01:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "addition posée",
+        "poser une addition",
+        "unités",
+        "dizaines",
+        "perles",
+        "livre",
+        "addition",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Je pose 42 + 6. Où va le 6 ?",
+          "choix": [
+            "sous le 4",
+            "sous le 2",
+            "à côté du 4"
+          ],
+          "reponse": 1,
+          "explication": "6, ce sont des unités. Il va sous le 2. 42 + 6, 48."
+        },
+        {
+          "t": "01:09",
+          "question": "Dans le pré, 31 moutons et 24 chèvres. Combien d'animaux ?",
+          "choix": [
+            "54",
+            "45",
+            "55"
+          ],
+          "reponse": 2,
+          "explication": "Les unités : 1 + 4, 5. Les dizaines : 3 + 2, 5. 55 animaux !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-add-pose-short",
+      "pas_avant": "2027-09-21",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_pose",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-add-pose",
+      "fichier": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-short.mp4",
+      "miniature": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-short-miniature.png",
+      "titre": "Les pages du livre : poser une addition — CP #Shorts",
+      "accroche": "Hier, j'ai lu 12 pages. Aujourd'hui, 16 pages. Je pose l'addition !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pose 20 + 45. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_pose&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "addition posée",
+        "poser une addition",
+        "unités",
+        "dizaines",
+        "perles",
+        "livre",
+        "addition",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Hier, j'ai lu 12 pages. Aujourd'hui, 16 pages. Je pose l'addition ! Combien de pages en tout ?",
+          "choix": [
+            "24",
+            "28",
+            "18"
+          ],
+          "reponse": 1,
+          "explication": "Les unités : 2 + 6, 8. Les dizaines : 1 + 1, 2. 28 pages !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-mult-sens",
+      "pas_avant": "2027-09-22",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_mult_sens",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-paysage-miniature.png",
+      "titre": "Les roues des vélos : des groupes pareils, fois — Ti Margo — épisode 8 · Maths CP",
+      "accroche": "3 vélos sont garés. Chaque vélo a 2 roues. Combien de roues en tout ?\n\nDans cette vidéo :\n• quand les groupes sont pareils, je dis fois\n• 3 fois 2, c'est 2 + 2 + 2\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_mult_sens&display=simple\n\n🦎 Épisode 8 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les roues des vélos"
+        ],
+        [
+          "00:15",
+          "2 + 2 + 2 = 6"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication",
+        "fois",
+        "groupes pareils",
+        "addition répétée",
+        "vélos",
+        "cubes",
+        "addition",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "4 vases, avec 3 fleurs dans chaque vase. Quelle écriture ?",
+          "choix": [
+            "4 + 3",
+            "3 + 3 + 3",
+            "3 + 3 + 3 + 3"
+          ],
+          "reponse": 2,
+          "explication": "4 vases, alors 4 fois 3. 3 + 3 + 3 + 3, 12 fleurs."
+        },
+        {
+          "t": "01:06",
+          "question": "2 mains, 5 doigts sur chaque main. Quel calcul ?",
+          "choix": [
+            "2 + 5",
+            "2 fois 5",
+            "5 fois 5"
+          ],
+          "reponse": 1,
+          "explication": "2 groupes de 5 doigts. 2 fois 5, c'est 5 + 5, 10 doigts !"
+        }
+      ],
+      "centres": [
+        "velo",
+        "construction"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-mult-sens-short",
+      "pas_avant": "2027-09-22",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_mult_sens",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-mult-sens",
+      "fichier": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-short.mp4",
+      "miniature": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-short-miniature.png",
+      "titre": "Les tours de cubes : des groupes pareils, fois — CP #Shorts",
+      "accroche": "Je construis 3 tours. Chaque tour a 4 cubes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 2 tables, 4 chaises à chaque table. Combien de chaises ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_mult_sens&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "multiplication",
+        "fois",
+        "groupes pareils",
+        "addition répétée",
+        "vélos",
+        "cubes",
+        "addition",
+        "soustraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Je construis 3 tours. Chaque tour a 4 cubes. Combien de cubes en tout ?",
+          "choix": [
+            "7",
+            "3",
+            "12"
+          ],
+          "reponse": 2,
+          "explication": "3 fois 4, c'est 4 + 4 + 4. 12 cubes !"
+        }
+      ],
+      "centres": [
+        "velo",
+        "construction"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-add-sous-defi",
+      "pas_avant": "2027-09-23",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_sous_defi",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-paysage-miniature.png",
+      "titre": "Les défis de la ferme : défis plus et moins — Ti Margo — épisode 9 · Maths CP",
+      "accroche": "C'est le jour des défis à la ferme. Des plus et des moins. Prêt ?\n\nDans cette vidéo :\n• je me demande : ça augmente, ou ça diminue ?\n• le moins défait le plus\n• je vérifie mon calcul\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sous_defi&display=simple\n\n🦎 Épisode 9 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les défis de la ferme"
+        ],
+        [
+          "00:19",
+          "Je vérifie avec un plus"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:09",
+          "Question 2"
+        ],
+        [
+          "01:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "addition",
+        "soustraction",
+        "défi",
+        "ça augmente ou ça diminue",
+        "ferme",
+        "manège",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Dans l'étable, 7 vaches. 3 vaches rentrent du pré. Puis 2 sortent. Combien de vaches dans l'étable ?",
+          "choix": [
+            "8",
+            "12",
+            "2"
+          ],
+          "reponse": 0,
+          "explication": "7 + 3, 10. 10 − 2, 8 vaches."
+        },
+        {
+          "t": "01:09",
+          "question": "12 + 5 = 17. Alors, 17 − 5, combien ?",
+          "choix": [
+            "22",
+            "5",
+            "12"
+          ],
+          "reponse": 2,
+          "explication": "J'enlève les 5 que j'avais ajoutés. Je retrouve 12. Pas besoin de recalculer !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-add-sous-defi-short",
+      "pas_avant": "2027-09-23",
+      "notionId": "addition_soustraction",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_add_sous_defi",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-add-sous-defi",
+      "fichier": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-short.mp4",
+      "miniature": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-short-miniature.png",
+      "titre": "Le manège : défis plus et moins — CP #Shorts",
+      "accroche": "Sur le manège, 6 enfants. 2 descendent. 5 montent.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 20 + 3 = 23. Combien font 23 − 3 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sous_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "addition",
+        "soustraction",
+        "défi",
+        "ça augmente ou ça diminue",
+        "ferme",
+        "manège",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Sur le manège, 6 enfants. 2 descendent. 5 montent. Combien d'enfants sur le manège ?",
+          "choix": [
+            "9",
+            "13",
+            "4"
+          ],
+          "reponse": 0,
+          "explication": "6 − 2, 4. 4 + 5, 9 enfants !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-tables",
+      "pas_avant": "2027-09-24",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_tables_addition",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-paysage-miniature.png",
+      "titre": "Les dominos : les tables d'addition, dans les deux sens — Ti Margo — épisode 10 · Maths CP",
+      "accroche": "Je joue aux dominos. Sur celui-ci, 3 points d'un côté, 5 points de l'autre. Combien de points ?\n\nDans cette vidéo :\n• je connais mes tables par cœur\n• 3 + 5, c'est 5 + 3\n• et 8 − 3, c'est 5\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_tables_addition&display=simple\n\n🦎 Épisode 10 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les dominos"
+        ],
+        [
+          "00:11",
+          "3 + 5 = 8, par cœur"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tables d'addition",
+        "calcul mental",
+        "par cœur",
+        "dominos",
+        "dés",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Un domino : 4 points et 2 points. Combien en tout ?",
+          "choix": [
+            "8",
+            "6",
+            "2"
+          ],
+          "reponse": 1,
+          "explication": "4 + 2, 6. Et 2 + 4, 6 aussi !"
+        },
+        {
+          "t": "01:06",
+          "question": "Ce domino a 7 points. Je cache un côté : je vois 4 points. Combien sous ma main ?",
+          "choix": [
+            "11",
+            "4",
+            "3"
+          ],
+          "reponse": 2,
+          "explication": "4 + 3, 7. Alors 7 − 4, 3 points."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "jeux-video"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-tables-short",
+      "pas_avant": "2027-09-24",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_tables_addition",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-tables",
+      "fichier": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-short.mp4",
+      "miniature": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-short-miniature.png",
+      "titre": "Les deux dés : les tables d'addition, dans les deux sens — CP #Shorts",
+      "accroche": "Je lance 2 dés : 6 et 3.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un dé montre 5, l'autre 2. Combien en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_tables_addition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "tables d'addition",
+        "calcul mental",
+        "par cœur",
+        "dominos",
+        "dés",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:05",
+          "question": "Je lance 2 dés : 6 et 3. De combien de cases j'avance ?",
+          "choix": [
+            "9",
+            "3",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "6 + 3, 9. Et 3 + 6, 9 aussi !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "jeux-video"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-complements-10",
+      "pas_avant": "2027-09-25",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_complements_10",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-paysage-miniature.png",
+      "titre": "Les quilles du bowling : les amis de dix — Ti Margo — épisode 11 · Maths CP",
+      "accroche": "Au bowling, il y a 10 quilles. Ma boule en fait tomber 7. Combien restent debout ?\n\nDans cette vidéo :\n• les amis de 10 vont par 2 : un et 9, 2 et 8, 3 et 7, 4 et 6, 5 et 5\n• je les sais par cœur\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_complements_10&display=simple\n\n🦎 Épisode 11 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les quilles du bowling"
+        ],
+        [
+          "00:10",
+          "7 + 3 = 10"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compléments à 10",
+        "amis de dix",
+        "calcul mental",
+        "bowling",
+        "jardinière",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Ma trousse a 10 places. Il y a déjà 8 feutres. Combien de places vides ?",
+          "choix": [
+            "2",
+            "18",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "8 et 2 sont des amis de 10. 2 places vides."
+        },
+        {
+          "t": "01:06",
+          "question": "J'ai 5 doigts levés. Combien encore pour en avoir 10 ?",
+          "choix": [
+            "10",
+            "15",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "5 et 5, 10. Mes 2 mains !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-complements-10-short",
+      "pas_avant": "2027-09-25",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_complements_10",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-complements-10",
+      "fichier": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-short.mp4",
+      "miniature": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-short-miniature.png",
+      "titre": "La jardinière : les amis de dix — CP #Shorts",
+      "accroche": "Ma jardinière a 10 trous. J'ai planté 4 fleurs.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 plus combien égale 10 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_complements_10&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "compléments à 10",
+        "amis de dix",
+        "calcul mental",
+        "bowling",
+        "jardinière",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Ma jardinière a 10 trous. J'ai planté 4 fleurs. Combien de fleurs encore pour la remplir ?",
+          "choix": [
+            "14",
+            "4",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "4 et 6 sont des amis de 10. 6 fleurs à planter !"
+        }
+      ],
+      "centres": [
+        "sport",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-doubles",
+      "pas_avant": "2027-09-26",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_doubles",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-paysage-miniature.png",
+      "titre": "Les ailes du papillon : les doubles — Ti Margo — épisode 12 · Maths CP",
+      "accroche": "Regarde ce papillon : 4 points sur une aile. Et autant sur l'autre aile. Combien de points ?\n\nDans cette vidéo :\n• le double, c'est le même nombre 2 fois\n• le double de 4, 8\n• le double de 20, 40\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_doubles&display=simple\n\n🦎 Épisode 12 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les ailes du papillon"
+        ],
+        [
+          "00:10",
+          "Le double de 4 : 8"
+        ],
+        [
+          "00:29",
+          "Le double de 20 : 40"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "doubles",
+        "calcul mental",
+        "double de",
+        "papillon",
+        "billes",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Un domino double 6. Combien de points ?",
+          "choix": [
+            "12",
+            "6",
+            "11"
+          ],
+          "reponse": 0,
+          "explication": "6 + 6, 12. Le double de 6, 12."
+        },
+        {
+          "t": "01:10",
+          "question": "Le double de 30 ?",
+          "choix": [
+            "32",
+            "60",
+            "30"
+          ],
+          "reponse": 1,
+          "explication": "3 dizaines et 3 dizaines, 6 dizaines. Le double de 30, 60."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-doubles-short",
+      "pas_avant": "2027-09-26",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_doubles",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-doubles",
+      "fichier": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-short.mp4",
+      "miniature": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-short-miniature.png",
+      "titre": "Les billes dans mes mains : les doubles — CP #Shorts",
+      "accroche": "Dans chaque main, 7 billes. C'est le double de 7 !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel est le double de 50 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_doubles&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "doubles",
+        "calcul mental",
+        "double de",
+        "papillon",
+        "billes",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Dans chaque main, 7 billes. C'est le double de 7 ! Combien de billes en tout ?",
+          "choix": [
+            "7",
+            "15",
+            "14"
+          ],
+          "reponse": 2,
+          "explication": "7 + 7, 14. Le double de 7, 14 !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-moitie",
+      "pas_avant": "2027-09-27",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_moitie",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-paysage-miniature.png",
+      "titre": "Les autocollants partagés : la moitié — Ti Margo — épisode 13 · Maths CP",
+      "accroche": "J'ai 10 autocollants. Je les partage avec mon amie : pareil pour chacun. Combien chacun ?\n\nDans cette vidéo :\n• la moitié, c'est partager en 2 parts pareilles\n• je cherche le double qui donne le nombre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_moitie&display=simple\n\n🦎 Épisode 13 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les autocollants partagés"
+        ],
+        [
+          "00:10",
+          "Un pour moi, un pour toi"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "01:02",
+          "Question 2"
+        ],
+        [
+          "01:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "moitié",
+        "partager",
+        "calcul mental",
+        "doubles",
+        "autocollants",
+        "ballons",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "8 poissons, dans 2 bocaux, pareil dans chaque bocal. Combien de poissons dans chaque bocal ?",
+          "choix": [
+            "4",
+            "6",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "4 + 4, 8. La moitié de 8, 4."
+        },
+        {
+          "t": "01:02",
+          "question": "La moitié de 40 ?",
+          "choix": [
+            "42",
+            "20",
+            "10"
+          ],
+          "reponse": 1,
+          "explication": "4 dizaines : 2 pour chacun. 20 + 20, 40. La moitié de 40, 20."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-moitie-short",
+      "pas_avant": "2027-09-27",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_moitie",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-moitie",
+      "fichier": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-short.mp4",
+      "miniature": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-short-miniature.png",
+      "titre": "Les ballons des jumeaux : la moitié — CP #Shorts",
+      "accroche": "Les jumeaux ont 12 ballons. Chacun en veut autant.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quelle est la moitié de 20 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_moitie&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "moitié",
+        "partager",
+        "calcul mental",
+        "doubles",
+        "autocollants",
+        "ballons",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Les jumeaux ont 12 ballons. Chacun en veut autant. Combien de ballons pour chacun ?",
+          "choix": [
+            "10",
+            "6",
+            "24"
+          ],
+          "reponse": 1,
+          "explication": "6 + 6, 12. La moitié de 12, 6 !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-plus-moins",
+      "pas_avant": "2027-09-28",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_plus_moins_1_2_10",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-paysage-miniature.png",
+      "titre": "Le pion du jeu : plus 1, plus 2, plus 10 — Ti Margo — épisode 14 · Maths CP",
+      "accroche": "Mon pion est sur la case 24. J'avance d'une case, de 2, ou de 10 !\n\nDans cette vidéo :\n• plus 1, plus 2 : j'avance sur la file des nombres\n• plus 10, moins 10 : le chiffre des dizaines change\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_plus_moins_1_2_10&display=simple\n\n🦎 Épisode 14 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le pion du jeu"
+        ],
+        [
+          "00:16",
+          "Plus 2 : 25, 26"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:33",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "plus 1",
+        "plus 2",
+        "plus 10",
+        "calcul mental",
+        "dizaine",
+        "jeu de l'oie",
+        "phare",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "37 + 10 ?",
+          "choix": [
+            "38",
+            "47",
+            "27"
+          ],
+          "reponse": 1,
+          "explication": "J'ajoute une dizaine : 4 dizaines et 7 unités. 47 ! Pas 38."
+        },
+        {
+          "t": "01:03",
+          "question": "Je recule de 2. 50 − 2 ?",
+          "choix": [
+            "48",
+            "40",
+            "52"
+          ],
+          "reponse": 0,
+          "explication": "Je recule : 49, 48."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "bateaux"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-plus-moins-short",
+      "pas_avant": "2027-09-28",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_plus_moins_1_2_10",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-plus-moins",
+      "fichier": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-short.mp4",
+      "miniature": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-short-miniature.png",
+      "titre": "Les marches du phare : plus 1, plus 2, plus 10 — CP #Shorts",
+      "accroche": "J'ai monté 63 marches du phare. Encore 10 !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 85 − 10 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_plus_moins_1_2_10&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "plus 1",
+        "plus 2",
+        "plus 10",
+        "calcul mental",
+        "dizaine",
+        "jeu de l'oie",
+        "phare",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "J'ai monté 63 marches du phare. Encore 10 ! J'en suis à combien ?",
+          "choix": [
+            "73",
+            "64",
+            "53"
+          ],
+          "reponse": 0,
+          "explication": "Plus 10, une dizaine de plus. 73 marches !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "bateaux"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-dizaines",
+      "pas_avant": "2027-09-29",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_dizaines_entieres",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-paysage-miniature.png",
+      "titre": "Les sachets de graines : ajouter ou retirer des dizaines — Ti Margo — épisode 15 · Maths CP",
+      "accroche": "Je vais semer. J'ai 32 graines. On m'offre 20 graines, en 2 sachets de 10. Combien de graines ?\n\nDans cette vidéo :\n• j'ajoute ou je retire des dizaines : seul le chiffre des dizaines change\n• les unités ne bougent pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_dizaines_entieres&display=simple\n\n🦎 Épisode 15 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sachets de graines"
+        ],
+        [
+          "00:12",
+          "32 : 3 sachets de 10 et 2 graines"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "dizaines entières",
+        "ajouter des dizaines",
+        "retirer des dizaines",
+        "calcul mental",
+        "graines",
+        "spectacle",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "45 + 30 ?",
+          "choix": [
+            "48",
+            "75",
+            "65"
+          ],
+          "reponse": 1,
+          "explication": "4 dizaines plus 3 dizaines, 7 dizaines. 75 !"
+        },
+        {
+          "t": "01:08",
+          "question": "90 − 50 ?",
+          "choix": [
+            "40",
+            "30",
+            "85"
+          ],
+          "reponse": 0,
+          "explication": "9 dizaines moins 5 dizaines, 4 dizaines. 40 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "musique"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-dizaines-short",
+      "pas_avant": "2027-09-29",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_dizaines_entieres",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-dizaines",
+      "fichier": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-short.mp4",
+      "miniature": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-short-miniature.png",
+      "titre": "Les enfants du spectacle : ajouter ou retirer des dizaines — CP #Shorts",
+      "accroche": "Au spectacle, 26 enfants sont assis. 40 arrivent.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 78 − 20 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_dizaines_entieres&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "dizaines entières",
+        "ajouter des dizaines",
+        "retirer des dizaines",
+        "calcul mental",
+        "graines",
+        "spectacle",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Au spectacle, 26 enfants sont assis. 40 arrivent. Combien d'enfants en tout ?",
+          "choix": [
+            "30",
+            "66",
+            "60"
+          ],
+          "reponse": 1,
+          "explication": "2 dizaines plus 4 dizaines, 6 dizaines. Et 6 unités. 66 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "musique"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-complement-dizaine",
+      "pas_avant": "2027-09-30",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_complement_dizaine",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-paysage-miniature.png",
+      "titre": "Les pots de confiture : jusqu'à la dizaine du dessus — Ti Margo — épisode 16 · Maths CP",
+      "accroche": "Sur mon étagère, des rangées de 10 pots. J'ai 37 pots de confiture. Combien en faut-il pour arriver à 40 ?\n\nDans cette vidéo :\n• pour aller à la dizaine du dessus, je regarde les unités\n• je cherche leur ami de 10\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_complement_dizaine&display=simple\n\n🦎 Épisode 16 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pots de confiture"
+        ],
+        [
+          "00:12",
+          "La dernière rangée : 7 pots"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:02",
+          "Question 2"
+        ],
+        [
+          "01:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "dizaine supérieure",
+        "compléter à la dizaine",
+        "amis de dix",
+        "calcul mental",
+        "confiture",
+        "étoiles",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "24 plus combien égale 30 ?",
+          "choix": [
+            "4",
+            "16",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "4 et 6, amis de 10. 24 + 6, 30."
+        },
+        {
+          "t": "01:02",
+          "question": "J'ai lu 58 pages. Combien encore pour arriver à 60 ?",
+          "choix": [
+            "2",
+            "8",
+            "12"
+          ],
+          "reponse": 0,
+          "explication": "8 et 2, amis de 10. 58 + 2, 60."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-video"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-complement-dizaine-short",
+      "pas_avant": "2027-09-30",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_complement_dizaine",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-complement-dizaine",
+      "fichier": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-short.mp4",
+      "miniature": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-short-miniature.png",
+      "titre": "Les étoiles du jeu : jusqu'à la dizaine du dessus — CP #Shorts",
+      "accroche": "J'ai gagné 46 étoiles. Je veux en avoir 50 !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 61 plus combien égale 70 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_complement_dizaine&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "dizaine supérieure",
+        "compléter à la dizaine",
+        "amis de dix",
+        "calcul mental",
+        "confiture",
+        "étoiles",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "J'ai gagné 46 étoiles. Je veux en avoir 50 ! Combien d'étoiles encore ?",
+          "choix": [
+            "6",
+            "96",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "6 et 4, amis de 10. 46 + 4, 50 !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-video"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-ajouter-9",
+      "pas_avant": "2027-10-01",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_ajouter_9",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-paysage-miniature.png",
+      "titre": "Les marrons de l'automne : ajouter 9 — Ti Margo — épisode 17 · Maths CP",
+      "accroche": "J'ai ramassé 15 marrons. J'en trouve encore 9. Combien de marrons ?\n\nDans cette vidéo :\n• pour ajouter 9, j'ajoute 10, puis je retire un\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_ajouter_9&display=simple\n\n🦎 Épisode 17 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les marrons de l'automne"
+        ],
+        [
+          "00:17",
+          "15 + 10 = 25"
+        ],
+        [
+          "00:28",
+          "Question 1"
+        ],
+        [
+          "00:58",
+          "Question 2"
+        ],
+        [
+          "01:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ajouter 9",
+        "plus 10 moins 1",
+        "astuce",
+        "calcul mental",
+        "marrons",
+        "corde à sauter",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "32 + 9 ?",
+          "choix": [
+            "42",
+            "31",
+            "41"
+          ],
+          "reponse": 2,
+          "explication": "32 + 10, 42. Moins 1, 41."
+        },
+        {
+          "t": "00:58",
+          "question": "Pour faire 26 + 9, je fais d'abord…",
+          "choix": [
+            "26 + 10",
+            "26 − 9",
+            "26 + 1"
+          ],
+          "reponse": 0,
+          "explication": "26 + 10, 36. Puis moins 1 : 35."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-ajouter-9-short",
+      "pas_avant": "2027-10-01",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_ajouter_9",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-ajouter-9",
+      "fichier": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-short.mp4",
+      "miniature": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-short-miniature.png",
+      "titre": "Les sauts à la corde : ajouter 9 — CP #Shorts",
+      "accroche": "J'ai fait 44 sauts à la corde. Puis encore 9 !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 17 + 9 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_ajouter_9&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "ajouter 9",
+        "plus 10 moins 1",
+        "astuce",
+        "calcul mental",
+        "marrons",
+        "corde à sauter",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "J'ai fait 44 sauts à la corde. Puis encore 9 ! Combien de sauts en tout ?",
+          "choix": [
+            "53",
+            "54",
+            "45"
+          ],
+          "reponse": 0,
+          "explication": "44 + 10, 54. Moins 1, 53 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-deux-nombres",
+      "pas_avant": "2027-10-02",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_ajouter_deux_nombres",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-paysage-miniature.png",
+      "titre": "Les moutons des deux prés : ajouter deux nombres — Ti Margo — épisode 18 · Maths CP",
+      "accroche": "Dans le premier pré, 43 moutons. Dans le second, 25. Combien de moutons en tout ?\n\nDans cette vidéo :\n• pour ajouter 2 nombres : les dizaines ensemble, les unités ensemble\n• puis je réunis\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_ajouter_deux_nombres&display=simple\n\n🦎 Épisode 18 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les moutons des deux prés"
+        ],
+        [
+          "00:11",
+          "Les dizaines d'abord : 40 + 20 = 60"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ajouter deux nombres",
+        "dizaines avec dizaines",
+        "unités avec unités",
+        "calcul mental",
+        "moutons",
+        "letchis",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "32 feuilles rouges et 46 feuilles jaunes. Combien de feuilles ?",
+          "choix": [
+            "78",
+            "98",
+            "68"
+          ],
+          "reponse": 0,
+          "explication": "30 + 40, 70. 2 + 6, 8. 78 feuilles !"
+        },
+        {
+          "t": "01:07",
+          "question": "J'ai 51 timbres. On m'en donne 17. Combien de timbres ?",
+          "choix": [
+            "58",
+            "68",
+            "67"
+          ],
+          "reponse": 1,
+          "explication": "50 + 10, 60. 1 + 7, 8. 68 timbres !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-deux-nombres-short",
+      "pas_avant": "2027-10-02",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_ajouter_deux_nombres",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-deux-nombres",
+      "fichier": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-short.mp4",
+      "miniature": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-short-miniature.png",
+      "titre": "Les paniers de letchis : ajouter deux nombres — CP #Shorts",
+      "accroche": "Un panier de 24 letchis. Un autre de 35.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 42 + 36 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_ajouter_deux_nombres&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "ajouter deux nombres",
+        "dizaines avec dizaines",
+        "unités avec unités",
+        "calcul mental",
+        "moutons",
+        "letchis",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Un panier de 24 letchis. Un autre de 35. Combien de letchis en tout ?",
+          "choix": [
+            "50",
+            "59",
+            "49"
+          ],
+          "reponse": 1,
+          "explication": "20 + 30, 50. 4 + 5, 9. 59 letchis !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-soustraire-dizaine",
+      "pas_avant": "2027-10-03",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_soustraire_dizaine",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-paysage-miniature.png",
+      "titre": "Les paquets de crayons : retirer un petit nombre à une dizaine — Ti Margo — épisode 19 · Maths CP",
+      "accroche": "J'ai 3 paquets de 10 crayons : 30 crayons. J'en prête 4. Combien m'en reste-t-il ?\n\nDans cette vidéo :\n• pour retirer un petit nombre à une dizaine, j'ouvre un paquet de 10\n• j'utilise les amis de 10\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_soustraire_dizaine&display=simple\n\n🦎 Épisode 19 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les paquets de crayons"
+        ],
+        [
+          "00:10",
+          "J'ouvre un paquet de 10"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:37",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "soustraire",
+        "dizaine",
+        "ouvrir une dizaine",
+        "calcul mental",
+        "crayons",
+        "bouteilles",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "50 biscuits, en boîtes de 10. J'en mange 3. Combien en reste-t-il ?",
+          "choix": [
+            "53",
+            "20",
+            "47"
+          ],
+          "reponse": 2,
+          "explication": "J'ouvre une boîte : 10 − 3, 7. 4 boîtes et 7. 47 !"
+        },
+        {
+          "t": "01:06",
+          "question": "70 − 8 ?",
+          "choix": [
+            "68",
+            "62",
+            "72"
+          ],
+          "reponse": 1,
+          "explication": "10 − 8, 2. 6 dizaines et 2. 62 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-soustraire-dizaine-short",
+      "pas_avant": "2027-10-03",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_soustraire_dizaine",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-soustraire-dizaine",
+      "fichier": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-short.mp4",
+      "miniature": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-short-miniature.png",
+      "titre": "Les packs de bouteilles : retirer un petit nombre à une dizaine — CP #Shorts",
+      "accroche": "2 packs de 10 bouteilles : 20 bouteilles. L'équipe en boit 5.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 40 − 1 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_soustraire_dizaine&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "soustraire",
+        "dizaine",
+        "ouvrir une dizaine",
+        "calcul mental",
+        "crayons",
+        "bouteilles",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "2 packs de 10 bouteilles : 20 bouteilles. L'équipe en boit 5. Combien de bouteilles restent ?",
+          "choix": [
+            "25",
+            "15",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "10 − 5, 5. Un pack et 5 bouteilles. 15 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sport"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-calcul-defi",
+      "pas_avant": "2027-10-04",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_defi",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-paysage-miniature.png",
+      "titre": "Les stands de la kermesse : défis de calcul mental — Ti Margo — épisode 20 · Maths CP",
+      "accroche": "À la kermesse, des stands de calcul. Je calcule dans ma tête, sans compter sur mes doigts !\n\nDans cette vidéo :\n• en calcul mental, je cherche mon astuce : les doubles, les amis de 10, les dizaines\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_defi&display=simple\n\n🦎 Épisode 20 de la série Le calcul de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les stands de la kermesse"
+        ],
+        [
+          "00:10",
+          "Stand 1 : le double de 8"
+        ],
+        [
+          "00:33",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "calcul mental",
+        "astuces de calcul",
+        "doubles",
+        "amis de dix",
+        "kermesse",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:33",
+          "question": "7 anneaux sur le piquet. Combien encore pour en avoir 10 ?",
+          "choix": [
+            "17",
+            "3",
+            "4"
+          ],
+          "reponse": 1,
+          "explication": "7 et 3, amis de 10. 3 anneaux !"
+        },
+        {
+          "t": "01:03",
+          "question": "Dernier stand : 16 canards, dans 2 bassins pareils. Combien dans chaque bassin ?",
+          "choix": [
+            "32",
+            "6",
+            "8"
+          ],
+          "reponse": 2,
+          "explication": "8 + 8, 16. La moitié de 16, 8."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-cal-cp-calcul-defi-short",
+      "pas_avant": "2027-10-04",
+      "notionId": "calcul_mental",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_calcul_defi",
+      "type": "short",
+      "renvoie_vers": "margo-cal-cp-calcul-defi",
+      "fichier": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-short.mp4",
+      "miniature": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-short-miniature.png",
+      "titre": "Le défi éclair : défis de calcul mental — CP #Shorts",
+      "accroche": "Défi éclair ! J'ai 19 perles. J'en ajoute 9. Avec mon astuce, ça va vite !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel est le double de 40 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #calcul #cp",
+      "tags": [
+        "défi",
+        "calcul mental",
+        "astuces de calcul",
+        "doubles",
+        "amis de dix",
+        "kermesse",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Défi éclair ! J'ai 19 perles. J'en ajoute 9. Avec mon astuce, ça va vite ! Combien de perles ?",
+          "choix": [
+            "29",
+            "28",
+            "18"
+          ],
+          "reponse": 1,
+          "explication": "19 + 10, 29. Moins 1, 28 !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
     }
   ]
 }

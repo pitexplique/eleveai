@@ -20265,5 +20265,365 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=suite_nombre&microId=ce1_suite_defi&display=simple"
+ },
+ "margo-cal-cp-add-sens": {
+  "fichier": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-paysage.mp4",
+  "poster": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-paysage-miniature.vignette.webp",
+  "titre": "Les pommes du verger : ajouter, c'est réunir — Ti Margo — épisode 1 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sens&display=simple"
+ },
+ "margo-cal-cp-add-sens-short": {
+  "fichier": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-short.mp4",
+  "poster": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/01-cp-add-sens/eleveai-maths-margo-cal-cp-add-sens-short-miniature.vignette.webp",
+  "titre": "Les ballons de la fête : ajouter, c'est réunir — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sens&display=simple"
+ },
+ "margo-cal-cp-sous-sens": {
+  "fichier": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-paysage.mp4",
+  "poster": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-paysage-miniature.vignette.webp",
+  "titre": "Les bougies du gâteau : soustraire, c'est retirer — Ti Margo — épisode 2 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_sous_sens&display=simple"
+ },
+ "margo-cal-cp-sous-sens-short": {
+  "fichier": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-short.mp4",
+  "poster": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/02-cp-sous-sens/eleveai-maths-margo-cal-cp-sous-sens-short-miniature.vignette.webp",
+  "titre": "Les fleurs du vase : soustraire, c'est retirer — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_sous_sens&display=simple"
+ },
+ "margo-cal-cp-signe-egal": {
+  "fichier": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-paysage.mp4",
+  "poster": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-paysage-miniature.vignette.webp",
+  "titre": "La balance des cubes : le signe =, pareil des deux côtés — Ti Margo — épisode 3 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_signe_egal&display=simple"
+ },
+ "margo-cal-cp-signe-egal-short": {
+  "fichier": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-short.mp4",
+  "poster": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/03-cp-signe-egal/eleveai-maths-margo-cal-cp-signe-egal-short-miniature.vignette.webp",
+  "titre": "Les noix de l'écureuil : le signe =, pareil des deux côtés — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_signe_egal&display=simple"
+ },
+ "margo-cal-cp-add-calculer": {
+  "fichier": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-paysage.mp4",
+  "poster": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-paysage-miniature.vignette.webp",
+  "titre": "Les coquillages du seau : calculer une addition — Ti Margo — épisode 4 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_calculer&display=simple"
+ },
+ "margo-cal-cp-add-calculer-short": {
+  "fichier": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-short.mp4",
+  "poster": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/04-cp-add-calculer/eleveai-maths-margo-cal-cp-add-calculer-short-miniature.vignette.webp",
+  "titre": "La tour de cubes : calculer une addition — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_calculer&display=simple"
+ },
+ "margo-cal-cp-sous-calculer": {
+  "fichier": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-paysage.mp4",
+  "poster": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-paysage-miniature.vignette.webp",
+  "titre": "Les sauts de la grenouille : calculer une soustraction — Ti Margo — épisode 5 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_sous_calculer&display=simple"
+ },
+ "margo-cal-cp-sous-calculer-short": {
+  "fichier": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-short.mp4",
+  "poster": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/05-cp-sous-calculer/eleveai-maths-margo-cal-cp-sous-calculer-short-miniature.vignette.webp",
+  "titre": "Les carottes du lapin : calculer une soustraction — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_sous_calculer&display=simple"
+ },
+ "margo-cal-cp-egalite-trou": {
+  "fichier": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-paysage.mp4",
+  "poster": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-paysage-miniature.vignette.webp",
+  "titre": "La boîte de petits gâteaux : l'égalité à trou — Ti Margo — épisode 6 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sous_ligne&display=simple"
+ },
+ "margo-cal-cp-egalite-trou-short": {
+  "fichier": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-short.mp4",
+  "poster": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/06-cp-egalite-trou/eleveai-maths-margo-cal-cp-egalite-trou-short-miniature.vignette.webp",
+  "titre": "Les pattes de la coccinelle : l'égalité à trou — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sous_ligne&display=simple"
+ },
+ "margo-cal-cp-add-pose": {
+  "fichier": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-paysage.mp4",
+  "poster": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-paysage-miniature.vignette.webp",
+  "titre": "Les perles du collier : poser une addition — Ti Margo — épisode 7 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_pose&display=simple"
+ },
+ "margo-cal-cp-add-pose-short": {
+  "fichier": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-short.mp4",
+  "poster": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/07-cp-add-pose/eleveai-maths-margo-cal-cp-add-pose-short-miniature.vignette.webp",
+  "titre": "Les pages du livre : poser une addition — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_pose&display=simple"
+ },
+ "margo-cal-cp-mult-sens": {
+  "fichier": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-paysage.mp4",
+  "poster": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-paysage-miniature.vignette.webp",
+  "titre": "Les roues des vélos : des groupes pareils, fois — Ti Margo — épisode 8 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_mult_sens&display=simple"
+ },
+ "margo-cal-cp-mult-sens-short": {
+  "fichier": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-short.mp4",
+  "poster": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/08-cp-mult-sens/eleveai-maths-margo-cal-cp-mult-sens-short-miniature.vignette.webp",
+  "titre": "Les tours de cubes : des groupes pareils, fois — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_mult_sens&display=simple"
+ },
+ "margo-cal-cp-add-sous-defi": {
+  "fichier": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-paysage.mp4",
+  "poster": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-paysage-miniature.vignette.webp",
+  "titre": "Les défis de la ferme : défis plus et moins — Ti Margo — épisode 9 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sous_defi&display=simple"
+ },
+ "margo-cal-cp-add-sous-defi-short": {
+  "fichier": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-short.mp4",
+  "poster": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/09-cp-add-sous-defi/eleveai-maths-margo-cal-cp-add-sous-defi-short-miniature.vignette.webp",
+  "titre": "Le manège : défis plus et moins — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=addition_soustraction&microId=cp_add_sous_defi&display=simple"
+ },
+ "margo-cal-cp-tables": {
+  "fichier": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-paysage.mp4",
+  "poster": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-paysage-miniature.vignette.webp",
+  "titre": "Les dominos : les tables d'addition, dans les deux sens — Ti Margo — épisode 10 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_tables_addition&display=simple"
+ },
+ "margo-cal-cp-tables-short": {
+  "fichier": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-short.mp4",
+  "poster": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/10-cp-tables/eleveai-maths-margo-cal-cp-tables-short-miniature.vignette.webp",
+  "titre": "Les deux dés : les tables d'addition, dans les deux sens — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_tables_addition&display=simple"
+ },
+ "margo-cal-cp-complements-10": {
+  "fichier": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-paysage.mp4",
+  "poster": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-paysage-miniature.vignette.webp",
+  "titre": "Les quilles du bowling : les amis de dix — Ti Margo — épisode 11 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_complements_10&display=simple"
+ },
+ "margo-cal-cp-complements-10-short": {
+  "fichier": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-short.mp4",
+  "poster": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/11-cp-complements-10/eleveai-maths-margo-cal-cp-complements-10-short-miniature.vignette.webp",
+  "titre": "La jardinière : les amis de dix — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_complements_10&display=simple"
+ },
+ "margo-cal-cp-doubles": {
+  "fichier": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-paysage.mp4",
+  "poster": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-paysage-miniature.vignette.webp",
+  "titre": "Les ailes du papillon : les doubles — Ti Margo — épisode 12 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_doubles&display=simple"
+ },
+ "margo-cal-cp-doubles-short": {
+  "fichier": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-short.mp4",
+  "poster": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/12-cp-doubles/eleveai-maths-margo-cal-cp-doubles-short-miniature.vignette.webp",
+  "titre": "Les billes dans mes mains : les doubles — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_doubles&display=simple"
+ },
+ "margo-cal-cp-moitie": {
+  "fichier": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-paysage.mp4",
+  "poster": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-paysage-miniature.vignette.webp",
+  "titre": "Les autocollants partagés : la moitié — Ti Margo — épisode 13 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_moitie&display=simple"
+ },
+ "margo-cal-cp-moitie-short": {
+  "fichier": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-short.mp4",
+  "poster": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/13-cp-moitie/eleveai-maths-margo-cal-cp-moitie-short-miniature.vignette.webp",
+  "titre": "Les ballons des jumeaux : la moitié — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_moitie&display=simple"
+ },
+ "margo-cal-cp-plus-moins": {
+  "fichier": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-paysage.mp4",
+  "poster": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-paysage-miniature.vignette.webp",
+  "titre": "Le pion du jeu : plus 1, plus 2, plus 10 — Ti Margo — épisode 14 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_plus_moins_1_2_10&display=simple"
+ },
+ "margo-cal-cp-plus-moins-short": {
+  "fichier": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-short.mp4",
+  "poster": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/14-cp-plus-moins/eleveai-maths-margo-cal-cp-plus-moins-short-miniature.vignette.webp",
+  "titre": "Les marches du phare : plus 1, plus 2, plus 10 — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_plus_moins_1_2_10&display=simple"
+ },
+ "margo-cal-cp-dizaines": {
+  "fichier": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-paysage.mp4",
+  "poster": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-paysage-miniature.vignette.webp",
+  "titre": "Les sachets de graines : ajouter ou retirer des dizaines — Ti Margo — épisode 15 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_dizaines_entieres&display=simple"
+ },
+ "margo-cal-cp-dizaines-short": {
+  "fichier": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-short.mp4",
+  "poster": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/15-cp-dizaines/eleveai-maths-margo-cal-cp-dizaines-short-miniature.vignette.webp",
+  "titre": "Les enfants du spectacle : ajouter ou retirer des dizaines — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_dizaines_entieres&display=simple"
+ },
+ "margo-cal-cp-complement-dizaine": {
+  "fichier": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-paysage.mp4",
+  "poster": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-paysage-miniature.vignette.webp",
+  "titre": "Les pots de confiture : jusqu'à la dizaine du dessus — Ti Margo — épisode 16 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_complement_dizaine&display=simple"
+ },
+ "margo-cal-cp-complement-dizaine-short": {
+  "fichier": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-short.mp4",
+  "poster": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/16-cp-complement-dizaine/eleveai-maths-margo-cal-cp-complement-dizaine-short-miniature.vignette.webp",
+  "titre": "Les étoiles du jeu : jusqu'à la dizaine du dessus — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_complement_dizaine&display=simple"
+ },
+ "margo-cal-cp-ajouter-9": {
+  "fichier": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-paysage.mp4",
+  "poster": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-paysage-miniature.vignette.webp",
+  "titre": "Les marrons de l'automne : ajouter 9 — Ti Margo — épisode 17 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_ajouter_9&display=simple"
+ },
+ "margo-cal-cp-ajouter-9-short": {
+  "fichier": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-short.mp4",
+  "poster": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/17-cp-ajouter-9/eleveai-maths-margo-cal-cp-ajouter-9-short-miniature.vignette.webp",
+  "titre": "Les sauts à la corde : ajouter 9 — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_ajouter_9&display=simple"
+ },
+ "margo-cal-cp-deux-nombres": {
+  "fichier": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-paysage.mp4",
+  "poster": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-paysage-miniature.vignette.webp",
+  "titre": "Les moutons des deux prés : ajouter deux nombres — Ti Margo — épisode 18 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_ajouter_deux_nombres&display=simple"
+ },
+ "margo-cal-cp-deux-nombres-short": {
+  "fichier": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-short.mp4",
+  "poster": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/18-cp-deux-nombres/eleveai-maths-margo-cal-cp-deux-nombres-short-miniature.vignette.webp",
+  "titre": "Les paniers de letchis : ajouter deux nombres — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_ajouter_deux_nombres&display=simple"
+ },
+ "margo-cal-cp-soustraire-dizaine": {
+  "fichier": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-paysage.mp4",
+  "poster": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-paysage-miniature.vignette.webp",
+  "titre": "Les paquets de crayons : retirer un petit nombre à une dizaine — Ti Margo — épisode 19 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_soustraire_dizaine&display=simple"
+ },
+ "margo-cal-cp-soustraire-dizaine-short": {
+  "fichier": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-short.mp4",
+  "poster": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/19-cp-soustraire-dizaine/eleveai-maths-margo-cal-cp-soustraire-dizaine-short-miniature.vignette.webp",
+  "titre": "Les packs de bouteilles : retirer un petit nombre à une dizaine — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_soustraire_dizaine&display=simple"
+ },
+ "margo-cal-cp-calcul-defi": {
+  "fichier": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-paysage.mp4",
+  "poster": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-paysage-miniature.vignette.webp",
+  "titre": "Les stands de la kermesse : défis de calcul mental — Ti Margo — épisode 20 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_defi&display=simple"
+ },
+ "margo-cal-cp-calcul-defi-short": {
+  "fichier": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-short.mp4",
+  "poster": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/20-cp-calcul-defi/eleveai-maths-margo-cal-cp-calcul-defi-short-miniature.vignette.webp",
+  "titre": "Le défi éclair : défis de calcul mental — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_defi&display=simple"
  }
 }

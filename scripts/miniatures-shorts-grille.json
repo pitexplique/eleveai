@@ -1569,5 +1569,405 @@
   "ce1-suite-continuer-short": {"question": ["997, 998, 999…", "et après ?"], "accroche": "LE ROBOT BLOQUE !", "calcul": [["997 998 999", "blanc", 140], ["990 ou 1000 ?", "jaune", 130]], "ceinture": "blanche"},
   "ce1-suite-pas-short": {"question": ["15, 20, 25, 30…", "elle saute de combien ?"], "accroche": "TU PARIES ?", "calcul": [["15 20 25 30", "blanc", 130], ["+ ?", "jaune", 150]], "ceinture": "blanche"},
   "ce1-suite-dix-cent-short": {"question": ["140, 240, 340…", "quel étage ?"], "accroche": "TU PARIES ?", "calcul": [["140 240 340", "blanc", 140], ["350 ou 440 ?", "jaune", 130]], "ceinture": "jaune"},
-  "ce1-suite-defi-short": {"question": ["10, 20, 30, 45, 50", "un intrus s'est caché !"], "accroche": "LEQUEL ?", "calcul": [["10 20 30 45 50", "blanc", 110], ["qui est faux ?", "rouge", 120]], "ceinture": "jaune"}
+  "ce1-suite-defi-short": {"question": ["10, 20, 30, 45, 50", "un intrus s'est caché !"], "accroche": "LEQUEL ?", "calcul": [["10 20 30 45 50", "blanc", 110], ["qui est faux ?", "rouge", 120]], "ceinture": "jaune"},
+  "margo-cal-cp-add-sens-short": {
+    "question": [
+      "3 ballons,",
+      "mon ami en apporte 5 :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "3 + 5 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "2 ? 8 ? 5 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-sous-sens-short": {
+    "question": [
+      "6 fleurs,",
+      "je retire les 2 fanées :"
+    ],
+    "accroche": "COMBIEN EN RESTE ?",
+    "calcul": [
+      [
+        "6 − 2 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "4 ? 8 ? 2 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-signe-egal-short": {
+    "question": [
+      "2 noix + 2 noix",
+      "à gauche :"
+    ],
+    "accroche": "ET À DROITE ?",
+    "calcul": [
+      [
+        "2 + 2 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "2 ? 6 ? 4 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-add-calculer-short": {
+    "question": [
+      "Ma tour a 8 cubes,",
+      "j'en pose encore 2 :"
+    ],
+    "accroche": "COMBIEN DE CUBES ?",
+    "calcul": [
+      [
+        "8 + 2 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "10 ? 9 ? 6 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-sous-calculer-short": {
+    "question": [
+      "7 carottes,",
+      "le lapin en croque 3 :"
+    ],
+    "accroche": "COMBIEN EN RESTE ?",
+    "calcul": [
+      [
+        "7 − 3 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "10 ? 3 ? 4 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-egalite-trou-short": {
+    "question": [
+      "La coccinelle a 6 pattes,",
+      "j'en ai dessiné 4 :"
+    ],
+    "accroche": "COMBIEN EN MANQUE ?",
+    "calcul": [
+      [
+        "4 + … = 6",
+        "blanc",
+        150
+      ],
+      [
+        "2 ? 10 ? 4 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-add-pose-short": {
+    "question": [
+      "Hier 12 pages,",
+      "aujourd'hui 16 :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "12 + 16 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "24 ? 28 ? 18 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-mult-sens-short": {
+    "question": [
+      "3 tours,",
+      "4 cubes par tour :"
+    ],
+    "accroche": "COMBIEN DE CUBES ?",
+    "calcul": [
+      [
+        "3 fois 4 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "7 ? 3 ? 12 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-add-sous-defi-short": {
+    "question": [
+      "6 enfants, 2 descendent,",
+      "puis 5 montent :"
+    ],
+    "accroche": "COMBIEN SUR LE MANÈGE ?",
+    "calcul": [
+      [
+        "6 − 2 + 5 = ?",
+        "blanc",
+        140
+      ],
+      [
+        "9 ? 13 ? 4 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-tables-short": {
+    "question": [
+      "Je lance 2 dés :",
+      "6 et 3."
+    ],
+    "accroche": "DE COMBIEN J'AVANCE ?",
+    "calcul": [
+      [
+        "6 + 3 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "9 ? 3 ? 8 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-complements-10-short": {
+    "question": [
+      "10 trous,",
+      "j'ai planté 4 fleurs :"
+    ],
+    "accroche": "COMBIEN ENCORE ?",
+    "calcul": [
+      [
+        "4 + … = 10",
+        "blanc",
+        150
+      ],
+      [
+        "14 ? 4 ? 6 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-doubles-short": {
+    "question": [
+      "7 billes",
+      "dans chaque main :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "7 + 7 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "7 ? 15 ? 14 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-moitie-short": {
+    "question": [
+      "12 ballons",
+      "pour les jumeaux :"
+    ],
+    "accroche": "COMBIEN CHACUN ?",
+    "calcul": [
+      [
+        "la moitié de 12",
+        "blanc",
+        130
+      ],
+      [
+        "10 ? 6 ? 24 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-plus-moins-short": {
+    "question": [
+      "J'ai monté 63 marches,",
+      "encore 10 :"
+    ],
+    "accroche": "J'EN SUIS À COMBIEN ?",
+    "calcul": [
+      [
+        "63 + 10 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "73 ? 64 ? 53 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-dizaines-short": {
+    "question": [
+      "26 enfants assis,",
+      "40 arrivent :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "26 + 40 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "30 ? 66 ? 60 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-complement-dizaine-short": {
+    "question": [
+      "J'ai 46 étoiles,",
+      "j'en veux 50 :"
+    ],
+    "accroche": "COMBIEN ENCORE ?",
+    "calcul": [
+      [
+        "46 + … = 50",
+        "blanc",
+        150
+      ],
+      [
+        "6 ? 96 ? 4 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-ajouter-9-short": {
+    "question": [
+      "44 sauts à la corde,",
+      "puis encore 9 :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "44 + 9 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "53 ? 54 ? 45 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-deux-nombres-short": {
+    "question": [
+      "Un panier de 24 letchis,",
+      "un autre de 35 :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "24 + 35 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "50 ? 59 ? 49 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-soustraire-dizaine-short": {
+    "question": [
+      "2 packs de 10 bouteilles,",
+      "l'équipe en boit 5 :"
+    ],
+    "accroche": "COMBIEN EN RESTE ?",
+    "calcul": [
+      [
+        "20 − 5 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "25 ? 15 ? 5 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-cal-cp-calcul-defi-short": {
+    "question": [
+      "J'ai 19 perles,",
+      "j'en ajoute 9 :"
+    ],
+    "accroche": "DÉFI ÉCLAIR !",
+    "calcul": [
+      [
+        "19 + 9 = ?",
+        "blanc",
+        150
+      ],
+      [
+        "29 ? 28 ? 18 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  }
 }

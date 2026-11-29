@@ -35,5 +35,13 @@ manifeste : 40 entrées `margo-cal-cp-<ep>[-short]` datées à la suite des date
   corrigés 19 s (barres du défi qui rebondissaient sur « 40 − 1 ») et 16 p (« ? » et rond 60 qui touchaient le livre), commit 6098d56b1, HD ajoutées en file 08-14.
   Miniatures gabarit A faites pour 16 shorts (`dessine()` en direct, planche `manim/sorties/margo-cal/planche-miniatures-shorts.png`) ; restent 03, 06, 07, 20
   (sources après leur HD) et 05 (file.sh refait sa source après la HD → refaire le gabarit).
-- [ ] Branchement PRÊT et testé à blanc (scripts `side-session-notes/local_06fe9108-…/branchement-cal/`, manifeste daté 11/09 → 30/09/2027) :
+- [x] 29/11 ~05 h 45 (relève n° 2, local_5705d038) : ✅ SÉRIE FINIE ET BRANCHÉE. 40 HD à jour, planches HD toutes vues ; dernières corrections
+  (commits par chemin, HD refaites une fois) : 09 p « ça augmente ?/ça diminue ? » collées (10b421579), 11 p « 4 baissés » agrandi (d77e4e8af),
+  12 p titre/formule/barres desserrés (e2a2d500e), 02 p bandeau du « − » vide (f71681432), 14 s HD refaite (numéros des marches agrandis).
+  Miniatures gabarit A des 20 shorts ; vignettes webp ; R2 `cp/maths/ti-margo/<num>-cp-<ep>/` : 120 fichiers, `rclone check` 0 différence
+  (copie aussi dans `manim/sorties/cp/maths/ti-margo/`) ; manifeste : 40 entrées `margo-cal-cp-<ep>[-short]` datées 15/09 → 04/10/2027
+  (après les suites CE1 au 14/09) ; videos-r2 + bilans-videos + `scripts/miniatures-shorts-grille.json` (nos clés seulement) ;
+  coach : 39 lignes notion_ressources (20 micros) — la paysage de cp_calcul_complements_10 n'est PAS branchée : la micro a déjà
+  `cp-famille-coccinelle` (le coach n'en montre qu'une ; à trancher par Frédéric). RIEN de poussé (Frédéric décide).
+- [x] Branchement PRÊT et testé à blanc (scripts `side-session-notes/local_06fe9108-…/branchement-cal/`, manifeste daté 11/09 → 30/09/2027) :
   miniatures gabarit A, vignettes, R2, `brancher.py --ecrire`, coach, commit par chemin.
