@@ -90,13 +90,19 @@ FILMS['soustraire-petit']=function(outils){
   }
 
   /* ---- les questions, à gauche : une droite, les bonds dans la réponse ---- */
-  function qDroite(c,T,{rep,t0,titre,n0,n1,dx,depart,pas,taille,bonds,f1,f2}){
-    const Y=400, X=n=>30+(n-n0)*dx;
+  /* droite locale des questions : toutes les graduations, mais seuls les nombres utiles écrits (grands) ; bas = nombres écrits plus bas (voisins) */
+  function droiteQ(c,x0,dx,y,n0,n1,{hi={},utiles=[],bas=[],taille=54,z=1}={}){ const X=n=>x0+(n-n0)*dx; if(z<=0) return X;
+    c.globalAlpha=Math.min(1,z); c.strokeStyle=CRAIE.blanc; c.lineWidth=6; c.beginPath(); c.moveTo(X(n0)-26,y); c.lineTo(X(n1)+26,y); c.stroke();
+    for(let n=n0;n<=n1;n++){ const gr=utiles.includes(n)||hi[n]; c.lineWidth=gr?6:4; c.beginPath(); c.moveTo(X(n),y-(gr?20:13)); c.lineTo(X(n),y+(gr?20:13)); c.stroke();
+      if(gr) ecrire(c,String(n),X(n),y+(bas.includes(n)?112:56),taille,hi[n]||CRAIE.blanc); }
+    c.globalAlpha=1; return X; }
+  function qDroite(c,T,{rep,t0,titre,n0,n1,x0,dx,depart,utiles,bas=[],taille,bonds,f1,f2}){
+    const Y=400, X=n=>x0+(n-n0)*dx;
     if(!rep) ecrire(c,titre,240,70,70*zoom(T,t0,.4),CRAIE.blanc);
     const hi={[depart]:CRAIE.jaune}; if(rep) bonds.forEach(([a,b,ta,tb],k)=>{ if(T>=tb) hi[b]=k===bonds.length-1?CRAIE.ok:CRAIE.jaune; });
-    droiteE(c,30,dx,Y,n0,n1,{hi,pas,taille,z:rep?1:zoom(T,t0+.2,.4)});
-    if(!rep){ lueurCP(c,X(depart),Y,30,.6+.3*Math.sin(T*4)); return; }
-    let p=null; bonds.forEach(([a,b,ta,tb,lab],k)=>{ const q=bond(c,T,X,Y,a,b,ta,tb,lab,{h:70+k*20,taille:44}); if(q) p=q; });
+    droiteQ(c,x0,dx,Y,n0,n1,{hi,utiles,bas,taille,z:rep?1:zoom(T,t0+.2,.4)});
+    if(!rep){ lueurCP(c,X(depart),Y,34,.6+.3*Math.sin(T*4)); return; }
+    let p=null; bonds.forEach(([a,b,ta,tb,lab],k)=>{ const q=bond(c,T,X,Y,a,b,ta,tb,lab,{h:80+k*30,taille:54}); if(q) p=q; });
     point(c,p||[X(depart),Y-16]);
     bandeauE(c,245,590,470,84,entreE(T,f1[1][0]-.2,f1[1][0]+.1)); formE(c,T,245,590,f1[0],f1[1],52,[CRAIE.blanc,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,CRAIE.jaune]);
     if(T>=f2[1][0]){ bandeauE(c,245,680,470,84,1); formE(c,T,245,680,f2[0],f2[1],52,[CRAIE.jaune,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,CRAIE.ok]); }
@@ -108,10 +114,10 @@ FILMS['soustraire-petit']=function(outils){
       if(T>=tRetireAp) ecrire(c,'2. je retire ce qui reste',80,380,60*zoom(T,tRetireAp,.4),CRAIE.blanc,'left');
       if(T>=tResteAp) ecrire(c,'3. 52 − 6 = 52 − 2 − 4',80,540,60*zoom(T,tResteAp,.4),CRAIE.jaune,'left');
       tab.maj(); return; }
-    if(T>=q2){ qDroite(c,T,{rep:T>=r2,t0:tQ461,titre:'461 − 5 = ?',n0:455,n1:461,dx:66,depart:461,pas:1,taille:32,
+    if(T>=q2){ qDroite(c,T,{rep:T>=r2,t0:tQ461,titre:'461 − 5 = ?',n0:455,n1:461,x0:50,dx:64,depart:461,utiles:[461],bas:[460],taille:50,
       bonds:[[461,460,tMoins2,t460,'− 1'],[460,456,tReste2,t456,'− 4']],
       f1:[['461','−','1','=','460'],[t461r,tMoins2,tUn2,t460,t460]],f2:[['460','−','4','=','456'],[tIl2,tReste2,tQuatre2,t456,t456]]}); tab.maj(); return; }
-    if(T>=q1){ qDroite(c,T,{rep:T>=r1,t0:tQ34,titre:'34 − 7 = ?',n0:25,n1:35,dx:42,depart:34,pas:5,taille:36,
+    if(T>=q1){ qDroite(c,T,{rep:T>=r1,t0:tQ34,titre:'34 − 7 = ?',n0:26,n1:35,x0:50,dx:42,depart:34,utiles:[30,34],taille:56,
       bonds:[[34,30,tMoins1,t30,'− 4'],[30,27,tMoins1b,t27,'− 3']],
       f1:[['34','−','4','=','30'],[t34r,tMoins1,tQuatre1,t30,t30]],f2:[['30','−','3','=','27'],[t30b,tMoins1b,tTrois1b,t27,t27]]}); tab.maj(); return; }
     if(T>=tMeme) droite523(c,T);

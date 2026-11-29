@@ -125,7 +125,7 @@ FILMS['ajouter-9']=function(outils){
       choix:[['83',tqa('A'),tqa('quatre-vingt-trois')],['84',tqa('B'),tqa('quatre-vingt-quatre')],['82',tqa('C'),tqa('quatre-vingt-deux')]],
       tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseE('53 + 30 = 83',[t53r,tPlus1,t30,t83,t83]),phraseE('83 − 1 = 82',[tMoins1,tMoins1,tUn1,t82,t82])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
-      phrase:[phraseE('34 + 19 : que fais-je ?',[tQ34,tQPlus2,tQ19,tQ19,tQue,tFais,tFais])],pause:[dit('05-question').jusque('Mets')('Mets pause, et choisis !')],
+      phrase:[phraseE('34 + 19 :',[tQ34,tQPlus2,tQ19,tQ19]),phraseE('que fais-je ?',[tQue,tFais,tFais])],pause:[dit('05-question').jusque('Mets')('Mets pause, et choisis !')],
       choix:[['+ 20, puis − 1',tqb('A'),tqb('un')],['+ 20, puis + 1',tqb('B'),tqb('un',2)],['+ 10, puis − 9',tqb('C'),tqb('neuf')]],
       tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseE('34 + 20 = 54',[t34r,tPlus2,tVingt2,t54,t54]),phraseE('54 − 1 = 53',[tMoins2,tMoins2,tUn2,t53,t53])],suite:[] }
   ];

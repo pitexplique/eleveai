@@ -64,17 +64,18 @@ FILMS['calcul-defi']=function(outils){
   }
 
   /* ---- question 1 : une droite vide, 45 → 50 → 100 ---- */
-  function q1Dessin(c,T){ const rep=T>=r1, Y=400, P={45:55,50:140,100:440}, X=n=>P[n];
+  function q1Dessin(c,T){ const rep=T>=r1, Y=400, P={45:55,50:175,100:430}, X=n=>P[n];
     if(!rep) formE(c,T,240,70,['100','−','45','=','?'],[tQ100,tQ100,tQ100,tQ100,tQ100],64,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,J]);
     c.strokeStyle=CRAIE.blanc; c.lineWidth=6; c.beginPath(); c.moveTo(25,Y); c.lineTo(470,Y); c.stroke();
-    for(const n of [45,50,100]){ if(n===50&&!(rep&&T>=t50a)) continue; c.beginPath(); c.moveTo(X(n),Y-16); c.lineTo(X(n),Y+16); c.stroke(); ecrire(c,String(n),X(n),Y+48,42,n===50?J:CRAIE.blanc); }
+    /* 29/11 : nombres grands ; le repère 50 est là dès la question (jaune quand on y arrive) */
+    for(const n of [45,50,100]){ c.beginPath(); c.moveTo(X(n),Y-20); c.lineTo(X(n),Y+20); c.stroke(); ecrire(c,String(n),X(n),Y+60,64,n===50&&rep&&T>=t50a?J:CRAIE.blanc); }
     if(!rep) return;
-    const b=(a,z,t0,t1,lab,tl,h)=>{ const u=entreE(T,t0,t1); if(u<=0) return; arcSautE(c,[X(a),Y-18],[X(z),Y-18],u,h,CRAIE.ok); if(T>=tl) ecrire(c,lab,(X(a)+X(z))/2,Y-h-50,56*zoom(T,tl,.4),CRAIE.ok); };
-    b(45,50,t45r,t50a,'5',t5,70); b(50,100,t50b,t100,'50',t50c,120);
+    const b=(a,z,t0,t1,lab,tl,h)=>{ const u=entreE(T,t0,t1); if(u<=0) return; arcSautE(c,[X(a),Y-18],[X(z),Y-18],u,h,CRAIE.ok); if(T>=tl) ecrire(c,lab,(X(a)+X(z))/2,Y-h-56,84*zoom(T,tl,.4),CRAIE.ok); };
+    b(45,50,t45r,t50a,'5',t5,80); b(50,100,t50b,t100,'50',t50c,130);
     if(T>=t5b){ bandeauE(c,245,620,470,90,entreE(T,t5b-.2,t5b+.1)); formE(c,T,245,620,['5','+','50','=','55'],[t5b,tPlus1,t50d,t55,t55],60); }
   }
   /* ---- question 2 : 6 barres ; − 10 : une barre s'en va ; + 1 : un cube arrive ---- */
-  function q2Dessin(c,T){ const rep=T>=r2, SS=34, YY=480;
+  function q2Dessin(c,T){ const rep=T>=r2, SS=34, YY=455;
     if(!rep) formE(c,T,240,70,['6','×','10','−','9','=','?'],[tQ6,tQF,tQ10,tQMoins2,tQ9,tQ9,tQ9],58,[CRAIE.blanc,J,CRAIE.blanc,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,J]);
     const part=rep?entreE(T,tD2,tD2+.8):0, arr=rep?entreE(T,tUn2,tUn2+.6):0;
     const L=costumeE(c,40,YY,SS,6,1,{zb:i=>i===5&&rep&&T>=tD2?0:(rep?1:zoom(T,tQ6+i*.08,.4)),lb:i=>i===5&&rep&&T>=tMoins2&&T<tD2?.8:0,zu:()=>rep&&T>=tUn2+.6?1:0,lu:()=>rep&&T>=tUn2?.8:0});

@@ -37,14 +37,14 @@ FILMS['decomposer']=function(outils){
   const X3=CRAIE.jaune;
   /* une tablette de chocolat : n lignes de m carrés de côté s, (x0, y0) le coin haut gauche ;
      coupe = la colonne où l'on coupe, gap l'écart ; lb/ls = lueur du grand / du petit morceau ; z(i,j) = zoom de chaque carré */
-  function tabletteE(c,x0,y0,n,m,s,{coupe=0,gap=0,lb=0,ls=0,z=()=>1}={}){
+  function tabletteE(c,x0,y0,n,m,s,{coupe=0,gap=0,lb=0,ls=0,z=()=>1,sh=s}={}){
     const X=j=>x0+j*s+(coupe&&j>=coupe?gap:0);
-    const morceau=(j0,j1,l)=>{ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.5*l})`; c.beginPath(); c.roundRect(X(j0)-10,y0-10,(j1-j0)*s+20,n*s+20,14); c.fill(); };
+    const morceau=(j0,j1,l)=>{ if(l<=0) return; c.fillStyle=`rgba(255,212,59,${.5*l})`; c.beginPath(); c.roundRect(X(j0)-10,y0-10,(j1-j0)*s+20,n*sh+20,14); c.fill(); };
     if(coupe){ morceau(0,coupe,lb); morceau(coupe,m,ls); }
-    for(let i=0;i<n;i++) for(let j=0;j<m;j++){ const zz=z(i,j); if(zz<=0) continue; const x=X(j)+s/2, y=y0+i*s+s/2, w=s*Math.min(1.15,zz)*.92;
-      c.fillStyle='#6f3a17'; c.beginPath(); c.roundRect(x-w/2,y-w/2,w,w,w*.12); c.fill();
-      c.fillStyle='#8b4a1f'; c.beginPath(); c.roundRect(x-w*.36,y-w*.36,w*.72,w*.72,w*.1); c.fill();
-      c.fillStyle='rgba(255,255,255,.18)'; c.fillRect(x-w*.32,y-w*.33,w*.5,w*.08); }
+    for(let i=0;i<n;i++) for(let j=0;j<m;j++){ const zz=z(i,j); if(zz<=0) continue; const x=X(j)+s/2, y=y0+i*sh+sh/2, k=Math.min(1.15,zz)*.92, w=s*k, h=sh*k, r=Math.min(w,h);
+      c.fillStyle='#6f3a17'; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,r*.12); c.fill();
+      c.fillStyle='#8b4a1f'; c.beginPath(); c.roundRect(x-w*.36,y-h/2+r*.14,w*.72,h-r*.28,r*.1); c.fill();
+      c.fillStyle='rgba(255,255,255,.18)'; c.fillRect(x-w*.32,y-h/2+r*.17,w*.5,r*.08); }
     return X; }
 
   /* ---- l'atelier : le chocolatier, la tablette de 4 × 12 ---- */
@@ -69,20 +69,20 @@ FILMS['decomposer']=function(outils){
       if(T>=tDixC2) ecrire(c,'10 colonnes',(X(0)+X(10))/2,Y0+4*S+60,56*zoom(T,tDixC2,.4),CRAIE.r1);
       if(T>=tDeuxC2) ecrire(c,'2',(X(10)+X(12))/2,Y0+4*S+60,56*zoom(T,tDeuxC2,.4),CRAIE.r0);
     } else {
-      formE(c,T,(X(0)+X(10))/2,Y0+4*S+70,['4','×','10','=','40'],[tQ1m,tF1m,tDixM,t40m,t40m],70,[CRAIE.blanc,X3,CRAIE.r1,CRAIE.blanc,CRAIE.ok]);
-      if(T>=tQ2m) formE(c,T,(X(10)+X(12))/2+40,Y0+4*S+150,['4','×','2','=','8'],[tQ2m,tF2m,tDeuxM,t8m,t8m],70,[CRAIE.blanc,X3,CRAIE.r0,CRAIE.blanc,CRAIE.ok]);
+      formE(c,T,(X(0)+X(10))/2,Y0+4*S+62,['4','×','10','=','40'],[tQ1m,tF1m,tDixM,t40m,t40m],66,[CRAIE.blanc,X3,CRAIE.r1,CRAIE.blanc,CRAIE.ok]);
+      if(T>=tQ2m) formE(c,T,(X(10)+X(12))/2,Y0+4*S+130,['4','×','2','=','8'],[tQ2m,tF2m,tDeuxM,t8m,t8m],66,[CRAIE.blanc,X3,CRAIE.r0,CRAIE.blanc,CRAIE.ok]);
       if(T>=rs){ formE(c,T,528,100,['40','+','8','=','48'],[t40s,tPlusS,t8s,t48s,t48s],96);
-        if(T>=tQs){ bandeauE(c,528,640,640,110,entreE(T,tQs-.2,tQs+.1)); formE(c,T,528,640,['4','×','12','=','48'],[tQs,tFs,t12s,t48s2,t48s2],92,[CRAIE.blanc,X3,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); } }
+        if(T>=tQs){ bandeauE(c,528,677,580,84,entreE(T,tQs-.2,tQs+.1)); formE(c,T,528,677,['4','×','12','=','48'],[tQs,tFs,t12s,t48s2,t48s2],74,[CRAIE.blanc,X3,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); } }
     }
   }
 
   /* ---- les questions, à gauche : une petite tablette ; la réponse la coupe ---- */
-  function qTablette(c,T,{rep,n,m,s,y0,titre,t0,dec,tCoupe,lbT,lsT,f}){
+  function qTablette(c,T,{rep,n,m,s,sh=s,y0,titre,t0,dec,tCoupe,lbT,lsT,f}){
     const gap=rep?36*douxE(entreE(T,tCoupe,tCoupe+.7)):0;
     if(!rep) formE(c,T,240,70,titre,[t0,t0,t0,t0,t0],64,[CRAIE.blanc,X3,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]);
     else formE(c,T,240,70,dec,[tCoupe,tCoupe,tCoupe,tCoupe,tCoupe],60,[CRAIE.blanc,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r0]);
-    const X=tabletteE(c,25,y0,n,m,s,{coupe:rep?10:0,gap,lb:rep&&T>=lbT[0]&&T<lbT[1]?.7:0,ls:rep&&T>=lsT[0]&&T<lsT[1]?.7:0,z:(i,j)=>rep?1:zoom(T,t0+.2+i*.12+j*.02,.4)});
-    if(rep&&gap>18){ ecrire(c,'10',(X(0)+X(10))/2,y0-36,44,CRAIE.r1); ecrire(c,String(m-10),(X(10)+X(m))/2,y0-36,44,CRAIE.r0); }
+    const X=tabletteE(c,25,y0,n,m,s,{coupe:rep?10:0,gap,lb:rep&&T>=lbT[0]&&T<lbT[1]?.7:0,ls:rep&&T>=lsT[0]&&T<lsT[1]?.7:0,sh,z:(i,j)=>rep?1:zoom(T,t0+.2+i*.12+j*.02,.4)});
+    if(rep&&gap>18){ ecrire(c,'10',(X(0)+X(10))/2,y0-42,56,CRAIE.r1); ecrire(c,String(m-10),(X(10)+X(m))/2,y0-42,56,CRAIE.r0); }
     if(rep) f.forEach(([toks,ts,cols],k)=>{ if(T<ts[0]) return; const y=545+k*75; bandeauE(c,245,y,470,70,k?1:entreE(T,ts[0]-.2,ts[0]+.1)); formE(c,T,245,y,toks,ts,52,cols); });
   }
 
@@ -93,9 +93,9 @@ FILMS['decomposer']=function(outils){
       if(T>=tAjoute) ecrire(c,"3. j'ajoute : 40 + 8 = 48",70,540,58*zoom(T,tAjoute,.4),CRAIE.jaune,'left');
       tab.maj(); return; }
     const CB=[CRAIE.blanc,X3,CRAIE.r1,CRAIE.blanc,CRAIE.ok], CS=[CRAIE.blanc,X3,CRAIE.r0,CRAIE.blanc,CRAIE.ok];
-    if(T>=q2){ qTablette(c,T,{rep:T>=r2,n:5,m:15,s:26,y0:200,titre:['5','×','15','=','?'],t0:tQ5,dec:['15','=','10','+','5'],tCoupe:r2+.2,lbT:[tC1,tC2],lsT:[tC2,t50b],
+    if(T>=q2){ qTablette(c,T,{rep:T>=r2,n:5,m:15,s:28,sh:52,y0:190,titre:['5','×','15','=','?'],t0:tQ5,dec:['15','=','10','+','5'],tCoupe:r2+.2,lbT:[tC1,tC2],lsT:[tC2,t50b],
       f:[[['5','×','10','=','50'],[tC1,tG1,tD2,t50,t50],CB],[['5','×','5','=','25'],[tC2,tG2,tC3,t25,t25],CS],[['50','+','25','=','75'],[t50b,tPlus2,t25b,t75,t75],null]]}); tab.maj(); return; }
-    if(T>=q1){ qTablette(c,T,{rep:T>=r1,n:3,m:14,s:28,y0:210,titre:['3','×','14','=','?'],t0:tQ3,dec:['14','=','10','+','4'],tCoupe:r1+.2,lbT:[tT1,tT2],lsT:[tT2,t30b],
+    if(T>=q1){ qTablette(c,T,{rep:T>=r1,n:3,m:14,s:30,sh:66,y0:200,titre:['3','×','14','=','?'],t0:tQ3,dec:['14','=','10','+','4'],tCoupe:r1+.2,lbT:[tT1,tT2],lsT:[tT2,t30b],
       f:[[['3','×','10','=','30'],[tT1,tF1,tD1,t30,t30],CB],[['3','×','4','=','12'],[tT2,tF2,tQu1,t12r,t12r],CS],[['30','+','12','=','42'],[t30b,tPlus1,t12b,t42,t42],null]]}); tab.maj(); return; }
     if(T>=co) coupee(c,T);
     else atelier(c,T);
@@ -109,7 +109,7 @@ FILMS['decomposer']=function(outils){
       choix:[['42',tqa('A'),tqa('quarante-deux')],['12',tqa('B'),tqa('douze')],['34',tqa('C'),tqa('trente-quatre')]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('3 × 10 = 30',[tT1,tF1,tD1,t30,t30]),phraseE('3 × 4 = 12',[tT2,tF2,tQu1,t12r,t12r]),phraseE('30 + 12 = 42',[t30b,tPlus1,t12b,t42,t42])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
-      phrase:[phraseE('Pour calculer 5 × 15, je fais…',[tPour,tCalculer,tQ5,tQF2,tQ15,tJe,tFais])],pause:[dit('05-question').jusque('Mets')('Mets pause, et choisis !')],
+      phrase:[phraseE('Pour calculer',[tPour,tCalculer]),phraseE('5 × 15, je fais…',[tQ5,tQF2,tQ15,tJe,tFais])],pause:[dit('05-question').jusque('Mets')('Mets pause, et choisis !')],
       choix:[['5 × 10 + 5',tqb('A'),tqb('cinq',3)],['5 × 10 + 5 × 5',tqb('B'),tqb('cinq',6)],['15 + 5',tqb('C'),tqb('cinq',7)]],
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:[phraseE('5 × 10 = 50',[tC1,tG1,tD2,t50,t50]),phraseE('5 × 5 = 25',[tC2,tG2,tC3,t25,t25]),phraseE('50 + 25 = 75',[t50b,tPlus2,t25b,t75,t75])],suite:[] }
   ];

@@ -44,9 +44,9 @@ FILMS['decomposer']=function(outils){
     if(T<q){
       terrainE(c,200);
       for(let i=0;i<3;i++){ const u=douxE(entreE(T,tEquipes+i*.35,tEquipes+i*.35+1.6));
-        for(let j=0;j<11;j++){ const x=70+j*78-(1-u)*1100; if(x<-60) continue; eleveE(c,x,330+i*145,.42,MAILLOT[i],{k:j+i,saute:u<1?Math.abs(Math.sin(T*9+j))*.3:0}); } }
+        for(let j=0;j<11;j++){ const x=70+j*78-(1-u)*1100; if(x<-60) continue; eleveE(c,x,348+i*145,1.1,MAILLOT[i],{k:j+i,saute:u<1?Math.abs(Math.sin(T*9+j))*12:0}); } }
       if(T>=tTrois0) rondNombreE(c,'3',985,110,50,{z:zoom(T,tTrois0,.5)});
-      if(T>=tOnze) for(let i=0;i<3;i++) ecrire(c,'11',990,300+i*145,64*zoom(T,tOnze+i*.1,.4),CRAIE.jaune);
+      if(T>=tOnze) for(let i=0;i<3;i++) ecrire(c,'11',985,285+i*145,72*zoom(T,tOnze+i*.1,.4),CRAIE.jaune);
     } else if(T<r){
       formE(c,T,528,90,['3','×','11','=','?'],[q,q,q,q,q],110,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]);
       grille(c,T,3,11,95,330,86,{z:(i,j)=>zoom(T,q+.2+i*.15+j*.03,.4)});

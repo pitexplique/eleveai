@@ -16,6 +16,8 @@ FILMS['moitie-pair']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
+  /* 29/11 : dans la carte de réponse, chaque égalité (« moitié de 400 = 200 ») tient sur UNE ligne */
+  { const css=document.createElement('style'); css.textContent='#cq[style*="64px"]{font-size:50px!important;} #cq[style*="64px"] .ligne{white-space:nowrap;}'; document.head.append(css); }
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tAvec=m0('Avec'), tCousine=m0('cousine'), t68=m0('soixante-huit'), tPartageons=m0('partageons'), tDeux0=m0('deux'), tEgales=m0('égales');
   const md=(w,n=1)=>mot('01-decomposer',w,n), t68d=md('Soixante-huit'), tCest=md("c'est"), t60d=md('soixante'), tPlusD=md('plus'), tHuitD=md('huit'), tCoupe=md('coupe'), tDeuxD=md('deux');
@@ -32,6 +34,12 @@ FILMS['moitie-pair']=function(outils){
   function formE(c,T,x0,y,toks,ts,taille=90,cols=null,k=1.14){ const w=toks.map(s=>(s.length>1?taille*(.42+.5*s.length):taille*.98)*k), L=w.reduce((a,b)=>a+b,0);
     let x=x0-L/2; toks.forEach((s,j)=>{ const cx=x+w[j]/2; x+=w[j]; if(T<ts[j]) return; const der=j===toks.length-1;
       ecrire(c,s,cx,y,taille*(der?1.08*zoom(T,ts[j],.4):1),cols?cols[j]:(der?CRAIE.ok:CRAIE.blanc)); }); }
+  /* 29/11 : une égalité compacte sur UNE ligne (largeur réelle des mots mesurée), la plus grande taille qui tient dans maxW */
+  function formC(c,T,x0,y,toks,ts,tMax=66,cols=null,maxW=450){ const lar=t=>{ c.font=`800 ${t}px "Segoe UI"`; return toks.map(s=>c.measureText(s).width); };
+    let t=tMax, w=lar(t), gap=()=>t*.3, L=()=>w.reduce((a,b)=>a+b,0)+gap()*(toks.length-1);
+    if(L()>maxW){ t=t*maxW/L(); w=lar(t); }
+    let x=x0-L()/2; toks.forEach((s,j)=>{ const cx=x+w[j]/2; x+=w[j]+gap(); if(T<ts[j]) return; const der=j===toks.length-1;
+      ecrire(c,s,cx,y,t*(der?zoom(T,ts[j],.4):1),cols?cols[j]:(der?CRAIE.ok:CRAIE.blanc)); }); }
   const B=[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune];
   /* un grand bol bas (pour poser les barres) : (x, yBas), w la largeur */
   function grandBolE(c,x,yBas,w){ c.fillStyle='#4dabf7'; c.strokeStyle='#1864ab'; c.lineWidth=5; c.beginPath();
@@ -79,21 +87,21 @@ FILMS['moitie-pair']=function(outils){
     for(let i=0;i<4;i++) barreDixE(c,xb0(i)+(xb1(i)-xb0(i))*ub,YY,SS,rep?1:zoom(T,q1+.2+i*.06,.4));
     for(let j=0;j<6;j++) cubeUniteE(c,xc0(j)+(xc1(j)-xc0(j))*uc,yc0(j)+(YY-yc0(j))*uc,SS,rep?1:zoom(T,q1+.5+j*.05,.4));
     if(rep&&ub>.5){ c.strokeStyle=CRAIE.blanc; c.setLineDash([12,10]); c.lineWidth=4; c.beginPath(); c.moveTo(250,130); c.lineTo(250,490); c.stroke(); c.setLineDash([]); }
-    if(rep){ bandeauE(c,245,545,470,70,entreE(T,tRM1-.2,tRM1+.1)); formE(c,T,245,545,['moitié','de','40','=','20'],[tRM1,tRD1,t40,t20,t20],46,B,1);
-      if(T>=tRM2){ bandeauE(c,245,620,470,70,1); formE(c,T,245,620,['moitié','de','6','=','3'],[tRM2,tRD2,t6,t3,t3],46,B,1); }
-      if(T>=t20b){ bandeauE(c,245,695,470,70,1); formE(c,T,245,695,['20','+','3','=','23'],[t20b,tPlus1,t3b,t23,t23],50,null,1); } }
+    if(rep){ bandeauE(c,245,530,480,72,entreE(T,tRM1-.2,tRM1+.1)); formC(c,T,245,532,['moitié','de','40','=','20'],[tRM1,tRD1,t40,t20,t20],66,B);
+      if(T>=tRM2){ bandeauE(c,245,605,480,72,1); formC(c,T,245,607,['moitié','de','6','=','3'],[tRM2,tRD2,t6,t3,t3],66,B); }
+      if(T>=t20b){ bandeauE(c,245,680,480,72,1); formC(c,T,245,682,['20','+','3','=','23'],[t20b,tPlus1,t3b,t23,t23],66); } }
   }
   function q2Dessin(c,T){ const rep=T>=r2, SP=10, SB=18;
     if(!rep) formE(c,T,240,70,['moitié','de','480','=','?'],[q2,q2,q2,q2,q2],56,B);
     const up=rep?douxE(entreE(T,t400,t200)):0, ub=rep?douxE(entreE(T,t80,t40b)):0;
     const xp0=i=>20+SP*5+i*SP*11.6, xp1=i=>(i<2?15:258)+SP*5+(i%2)*SP*11.2;
     const xb0=i=>40+i*SB*1.6, xb1=i=>(i<4?25:268)+(i%4)*SB*1.6+SB/2;
-    for(let i=0;i<4;i++) plaqueCentE(c,xp0(i)+(xp1(i)-xp0(i))*up,290,SP,rep?1:zoom(T,q2+.2+i*.08,.4),rep&&T>=tSM1&&T<t200+.5?.6:0);
-    for(let i=0;i<8;i++) barreDixE(c,xb0(i)+(xb1(i)-xb0(i))*ub,500,SB,rep?1:zoom(T,q2+.6+i*.05,.4),rep&&T>=tSM2&&T<t40b+.5?.6:0);
-    if(rep&&up>.5){ c.strokeStyle=CRAIE.blanc; c.setLineDash([12,10]); c.lineWidth=4; c.beginPath(); c.moveTo(250,150); c.lineTo(250,510); c.stroke(); c.setLineDash([]); }
-    if(rep){ bandeauE(c,245,545,470,70,entreE(T,tSM1-.2,tSM1+.1)); formE(c,T,245,545,['moitié','de','400','=','200'],[tSM1,tSD1,t400,t200,t200],44,B,1);
-      if(T>=tSM2){ bandeauE(c,245,620,470,70,1); formE(c,T,245,620,['moitié','de','80','=','40'],[tSM2,tSD2,t80,t40b,t40b],44,B,1); }
-      if(T>=t240){ bandeauE(c,245,695,470,70,1); ecrire(c,'240',245,697,60*zoom(T,t240,.4),CRAIE.ok); } }
+    for(let i=0;i<4;i++) plaqueCentE(c,xp0(i)+(xp1(i)-xp0(i))*up,275,SP,rep?1:zoom(T,q2+.2+i*.08,.4),rep&&T>=tSM1&&T<t200+.5?.6:0);
+    for(let i=0;i<8;i++) barreDixE(c,xb0(i)+(xb1(i)-xb0(i))*ub,478,SB,rep?1:zoom(T,q2+.6+i*.05,.4),rep&&T>=tSM2&&T<t40b+.5?.6:0);
+    if(rep&&up>.5){ c.strokeStyle=CRAIE.blanc; c.setLineDash([12,10]); c.lineWidth=4; c.beginPath(); c.moveTo(250,140); c.lineTo(250,485); c.stroke(); c.setLineDash([]); }
+    if(rep){ bandeauE(c,245,530,480,72,entreE(T,tSM1-.2,tSM1+.1)); formC(c,T,245,532,['moitié','de','400','=','200'],[tSM1,tSD1,t400,t200,t200],66,B);
+      if(T>=tSM2){ bandeauE(c,245,605,480,72,1); formC(c,T,245,607,['moitié','de','80','=','40'],[tSM2,tSD2,t80,t40b,t40b],66,B); }
+      if(T>=t240){ bandeauE(c,245,680,480,72,1); ecrire(c,'240',245,682,70*zoom(T,t240,.4),CRAIE.ok); } }
   }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
