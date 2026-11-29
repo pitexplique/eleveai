@@ -111,8 +111,9 @@ FILMS['doubles-moities']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      const L=[['1.','le double : un nombre plus lui-même',mA('Le')],['2.','la moitié : 2 parts égales',mA('La')],['3.','le double et la moitié vont ensemble',mA('Le',2)]];
-      L.forEach(([n,s,t],k)=>{ if(T<t) return; const y=220+k*150; ecrire(c,n,90,y,64*zoom(T,t,.4),CRAIE.jaune); ecrire(c,s,128,y,50*zoom(T,t,.12),CRAIE.blanc,'left'); });
+      const L=[['1.','le double :','un nombre plus lui-même',mA('Le'),mA('un')],['2.','la moitié :','2 parts égales',mA('La'),mA('deux')],['3.','le double et la moitié','vont ensemble',mA('Le',2),mA('vont')]];
+      L.forEach(([n,a,b,t,t2],k)=>{ if(T<t) return; const y=160+k*182; ecrire(c,n,84,y,66*zoom(T,t,.4),CRAIE.jaune); ecrire(c,a,128,y,64*zoom(T,t,.12),CRAIE.jaune,'left');
+        if(T>=t2) ecrire(c,b,128,y+76,58*zoom(T,t2,.12),CRAIE.blanc,'left'); });
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
