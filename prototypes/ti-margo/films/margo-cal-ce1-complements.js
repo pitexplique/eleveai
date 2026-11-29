@@ -14,6 +14,10 @@ function bondE_cp(c,xa,xb,y,h,u,coul,txt='',tz=1){ if(u<=0) return; c.strokeStyl
   for(let s=0;s<=30*u;s++){ const v=s/30; c.lineTo(xa+(xb-xa)*v,y-h*Math.sin(Math.PI*v)); } c.stroke(); c.lineCap='butt';
   if(u>=1){ c.fillStyle=coul; c.beginPath(); c.moveTo(xb,y); c.lineTo(xb-16,y-26); c.lineTo(xb+10,y-24); c.closePath(); c.fill(); }
   if(txt&&tz>0) rondNombreE(c,txt,(xa+xb)/2,y-h-8,40,{z:tz,coul}); }
+/* Pastille à 3 chiffres : chiffres plus petits pour tenir dans le rond */
+function rond3(c,txt,x,y,r,{z=1,coul=CRAIE.jaune}={}){ if(z<=0) return; const k=Math.min(1.15,z);
+  c.save(); c.translate(x,y); c.scale(k,k); c.fillStyle='rgba(33,37,41,.75)'; c.strokeStyle=coul; c.lineWidth=5; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke();
+  ecrire(c,txt,0,r*.06,r*.88,coul); c.restore(); }
 
 /* La droite graduée (copie locale de droiteE) ; sans = les nombres qu'on n'écrit pas (ils colleraient à un voisin) */
 function droiteE_cmp(c,x0,dx,y,n0,n1,{hi={},z=1,pas=1,taille=46,sans=[]}={}){ const X=n=>x0+(n-n0)*dx; if(z<=0) return X;
@@ -49,8 +53,8 @@ FILMS['complements']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ c.fillStyle='#2f4858'; c.fillRect(0,0,1056,720);
-      if(T>=t55){ const Xc=droiteE_cmp(c,128,16,470,50,100,{pas:10,taille:54,sans:[50],hi:{55:CRAIE.jaune,100:CRAIE.ok},z:zoom(T,t55,.4)});
-        rondNombreE(c,'55',Xc(55),360,44,{z:zoom(T,t55,.5)}); if(T>=t100c) rondNombreE(c,'100',Xc(100),360,52,{z:zoom(T,t100c,.5),coul:CRAIE.ok});
+      if(T>=t55){ const Xc=droiteE_cmp(c,128,16,470,50,100,{pas:10,taille:54,sans:[50,60],hi:{55:CRAIE.jaune,100:CRAIE.ok},z:zoom(T,t55,.4)});
+        rondNombreE(c,'55',Xc(55),360,48,{z:zoom(T,t55,.5)}); if(T>=t100c) rond3(c,'100',Xc(100),342,58,{z:zoom(T,t100c,.5),coul:CRAIE.ok});
         if(T>=tCombienC) bondE_cp(c,Xc(55),Xc(100),440,150,entreE(T,tCombienC,tCombienC+.6),CRAIE.jaune,'?',zoom(T,tCombienC+.6,.5)); }
       bandeauE(c,528,80,640,110,entreE(T,t55-.2,t55+.1));
       formuleM(c,T,528,80,['55','→','100',':','?'],[t55,tA,t100c,tManque,tCombienC],86,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
