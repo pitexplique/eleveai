@@ -71,7 +71,7 @@ FILMS['terme-manquant']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('26 + 14 = 40',[tQuatorze,tQuatorze,tQuatorze,tQuatorze,tQuatorze]);
 
-  poserMiniature(outils,q-.3,'Combien<br>encore ?',ardoiseMini([['26 + ? = 40','#ffd43b']]));
+  poserMiniature(outils,q-.3,'Combien<br>encore ?',ardoiseMini([['26 + ?','#f8f9fa'],['= 40','#ffd43b']]));
   return { clips,FIN,titre:'Les croissants de la boulangère',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:tB-r,

@@ -35,12 +35,12 @@ FILMS['add-sous-defi']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : le train */
-      c.fillStyle='#a5d8ff'; c.fillRect(0,0,1056,720); railsE(c,380);
-      if(T>=tTrain){ locoE(c,830,380,200,T); wagonE(c,560,380,230,'#e64980'); wagonE(c,300,380,230,'#4dabf7'); }
+      c.fillStyle='#a5d8ff'; c.fillRect(0,0,1056,720); railsE(c,340);
+      locoE(c,830,340,200,T); wagonE(c,560,340,230,'#e64980'); wagonE(c,300,340,230,'#4dabf7');
       if(T>=t60){ bandeauE(c,528,90,420,96,zoom(T,t60,.4)); ecrire(c,'60 voyageurs',528,90,60*zoom(T,t60,.4),CRAIE.jaune); }
-      if(T>=t20){ bandeauE(c,280,520,400,90,zoom(T,t20,.4)); ecrire(c,'20 descendent',280,520,52*zoom(T,t20,.4),CRAIE.faux); }
-      if(T>=t15){ bandeauE(c,780,520,380,90,zoom(T,t15,.4)); ecrire(c,'15 montent',780,520,52*zoom(T,t15,.4),CRAIE.ok); }
-      if(T>=tCombienC) ecrire(c,'?',528,640,140*zoom(T,tCombienC,.5),CRAIE.jaune);
+      if(T>=t20){ bandeauE(c,280,450,400,90,zoom(T,t20,.4)); ecrire(c,'20 descendent',280,450,52*zoom(T,t20,.4),CRAIE.faux); }
+      if(T>=t15){ bandeauE(c,780,450,380,90,zoom(T,t15,.4)); ecrire(c,'15 montent',780,450,52*zoom(T,t15,.4),CRAIE.ok); }
+      if(T>=tCombienC) ecrire(c,'?',528,575,120*zoom(T,tCombienC,.5),CRAIE.jaune);
       tab.maj(); return; }
 
     c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720); c.fillStyle='#8ce99a'; c.fillRect(0,600,1056,120);
@@ -52,9 +52,9 @@ FILMS['add-sous-defi']=function(outils){
     if(!enQ){ if(T>=tPommier) pommier(c,T,850,600,175,{z:zoom(T,tPommier,.4),tTombe:t9,tCueille:t11}); }
     else { c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(640,20,410,690,26); c.fill();
       formuleE(c,T,845,110,['40','−','9','−','11'],[q,q,q,q,q],60,[CRAIE.jaune,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,CRAIE.r1]);
-      if(!enRep){ if(T>=tQCombien) ecrire(c,'?',845,400,180*(.92+.08*Math.sin(T*4))*zoom(T,tQCombien,.5),CRAIE.jaune); }
-      else { if(T>=tR40){ pastille(c,'1',690,280,CRAIE.r0); formuleE(c,T,870,280,['40','−','9','=','31'],[tR40,tMoins,tNeuf,tR31,tR31],50); }
-        if(T>=tR31b){ pastille(c,'2',690,400,CRAIE.r1); formuleE(c,T,870,400,['31','−','11','=','20'],[tR31b,tMoins2,tOnze,tR20,tR20],50); }
+      if(!enRep||T<tR40){ if(T>=tQCombien) ecrire(c,'?',845,400,180*(.92+.08*Math.sin(T*4))*zoom(T,tQCombien,.5),CRAIE.jaune); }
+      else { if(T>=tR40){ pastille(c,'1',680,280,CRAIE.r0); formuleE(c,T,875,280,['40','−','9','=','31'],[tR40,tMoins,tNeuf,tR31,tR31],50); }
+        if(T>=tR31b){ pastille(c,'2',680,400,CRAIE.r1); formuleE(c,T,875,400,['31','−','11','=','20'],[tR31b,tMoins2,tOnze,tR20,tR20],50); }
         if(T>=tR20){ bandeauE(c,845,580,340,96,zoom(T,tR20,.4)); ecrire(c,'20 pommes',845,580,58*zoom(T,tR20,.4),CRAIE.ok); } } }
     tab.maj();
   }

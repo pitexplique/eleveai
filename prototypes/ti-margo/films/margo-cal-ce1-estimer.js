@@ -38,7 +38,7 @@ FILMS['estimer']=function(outils){
     if(!enQ){ if(T>=tMarchand) chariotGlacesE(c,830,640,320,T); }
     else { c.fillStyle='rgba(31,59,44,.95)'; c.beginPath(); c.roundRect(640,20,410,690,26); c.fill();
       formuleE(c,T,845,110,['198','+','203','≈','?'],[q,q,q,q,q],56,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
-      if(!enRep){ if(T>=tQEnv) ecrire(c,'?',845,400,180*(.92+.08*Math.sin(T*4))*zoom(T,tQEnv,.5),CRAIE.jaune); }
+      if(!enRep||T<tR200a){ if(T>=tQEnv) ecrire(c,'?',845,400,180*(.92+.08*Math.sin(T*4))*zoom(T,tQEnv,.5),CRAIE.jaune); }
       else { if(T>=tR200a) ecrire(c,'198 ≈ 200',845,230,60*zoom(T,tR200a,.4),CRAIE.jaune);
         if(T>=tR200b) ecrire(c,'203 ≈ 200',845,330,60*zoom(T,tR200b,.4),CRAIE.ok);
         for(let i=0;i<2;i++) if(T>=tS200) plaqueCentE(c,705+i*85,520,7.5,zoom(T,tS200+i*.1,.4));
