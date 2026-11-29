@@ -154,7 +154,7 @@ export default function AccueilCeo() {
           </p>
 
           {/* La notion du jour, une par cycle (29/11). */}
-          <p className="mt-7 text-center text-sm font-black text-slate-700">☀️ La notion du jour, 10 minutes</p>
+          <p className="mt-5 text-center text-sm font-black text-slate-700 sm:mt-7">☀️ La notion du jour, 10 minutes</p>
           <div className="mx-auto mt-2 grid max-w-4xl grid-cols-3 gap-2 sm:gap-4">
             {CYCLES_DU_JOUR.map(({ cycle, classe, label }) => {
               const n = notionDuJour(classe, aujourdhuiALaReunion());
@@ -193,14 +193,15 @@ export default function AccueilCeo() {
             </div>
           </nav>
 
-          {/* 🎄 Noël : seulement le petit bandeau du calendrier de l'Avent (s'efface seul après le 6 janvier).
-              29/11, Frédéric doute du fond de nuit étoilée : il n'est plus monté sur l'accueil. */}
-          <BandeauNoel />
-
           {/* 2. LA PREUVE, TOUT DE SUITE */}
-          <div className="mt-8">
+          <div className="mt-5 sm:mt-8">
             <BandeChiffres />
           </div>
+
+          {/* 🎄 Noël : seulement le petit bandeau du calendrier de l'Avent (s'efface seul après le 6 janvier).
+              29/11, Frédéric doute du fond de nuit étoilée : il n'est plus monté sur l'accueil.
+              29/11 soir (« correctif 4 et 5 ») : SOUS les chiffres, pour que la preuve remonte sur téléphone. */}
+          <BandeauNoel />
         </div>
       </section>
 
