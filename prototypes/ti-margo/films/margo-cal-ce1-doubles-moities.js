@@ -45,7 +45,7 @@ FILMS['doubles-moities']=function(outils){
       costumeE(c,640,600,34,1,3,{zb:()=>zoom(T,t26+.35,.4),zu:i=>zoom(T,t26+.45+i*.08,.4)});
       rondNombreE(c,'26',528,190,52,{z:zoom(T,t26,.5)}); }
     if(T>=t26+.8){ c.strokeStyle=CRAIE.jaune; c.lineWidth=6; c.setLineDash([16,12]); c.beginPath(); c.moveTo(528,260); c.lineTo(528,640); c.stroke(); c.setLineDash([]); }
-    bandeauE(c,528,80,720,110,entreE(T,tMoitie-.2,tMoitie+.1));
+    bandeauE(c,528,80,900,110,entreE(T,tMoitie-.2,tMoitie+.1));
     formuleM(c,T,528,80,['moitié','de','26','=','?'],[tMoitie,tDeC,t26,t26+.4,t26+.4],84,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
