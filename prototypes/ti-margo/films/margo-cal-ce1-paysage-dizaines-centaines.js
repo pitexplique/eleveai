@@ -78,8 +78,8 @@ FILMS['dizaines-centaines']=function(outils){
     costumeE(c,16,490,16,2,8,{ligne:4,zb:i=>rep?1:zoom(T,t528Q+i*.08,.4),zu:i=>rep?1:zoom(T,t528Q+.2+i*.05,.4)});
     if(rep&&T>=tDeuxC){ [300,410].forEach((x,i)=>plaqueCentE(c,x,490,s,zoom(T,tDeuxC+i*.15,.4),T<tC5||(T>=tD1&&T<tS1)||(T>=tS1&&T<t728+.6)?.8:0)); }
     if(!rep&&T>=t200Q) ecrire(c,'+ ?',340,420,120*zoom(T,t200Q,.4),CRAIE.jaune);
-    bandeauE(c,250,80,470,104,rep?1:entreE(T,t528Q-.2,t528Q+.1));
-    formuleM(c,T,250,80,['528','+','200','=',rep&&T>=t728?'728':'?'],[t528Q,tPlusQ,t200Q,t200Q+.3,rep?r1:t200Q+.3],60,[CRAIE.blanc,CRAIE.jaune,CRAIE.r2,CRAIE.blanc,rep&&T>=t728?CRAIE.ok:CRAIE.jaune]);
+    bandeauE(c,252,80,490,104,rep?1:entreE(T,t528Q-.2,t528Q+.1));
+    formuleM(c,T,252,80,['528','+','200','=',rep&&T>=t728?'728':'?'],[t528Q,tPlusQ,t200Q,t200Q+.3,rep?r1:t200Q+.3],52,[CRAIE.blanc,CRAIE.jaune,CRAIE.r2,CRAIE.blanc,rep&&T>=t728?CRAIE.ok:CRAIE.jaune]);
     if(rep&&T>=tC5){ bandeauE(c,255,615,490,96,entreE(T,tC5-.2,tC5+.1)); formuleM(c,T,255,615,['5 c','+','2 c','=','7 c'],[tC5,tP1,tD1,tS1,tS1],58,[CRAIE.r2,CRAIE.blanc,CRAIE.r2,CRAIE.blanc,CRAIE.ok]); } }
 
   /* question 2 : 670 − 40 ; 4 barres s'en vont */
@@ -87,9 +87,9 @@ FILMS['dizaines-centaines']=function(outils){
     materielE(c,20,250,s,3,0,0,{zp:i=>rep?1:zoom(T,t670Q-.5+i*.08,.4)}); materielE(c,20,380,s,3,0,0,{zp:i=>rep?1:zoom(T,t670Q-.26+i*.08,.4)});
     const xb=costumeE(c,20,570,15,7,0,{zb:i=>rep?(i>=3?(out>=1?0:1):1):zoom(T,t670Q+i*.06,.4),lb:i=>(!rep&&T>=t40Q&&i>=3)||(rep&&T>=tRetire&&T<tQ4&&i>=3)?.8:(rep&&T>=tT3&&i<3&&T<t630+.6?.8:0)}).xb;
     if(rep&&out>0&&out<1){ c.globalAlpha=1-out; for(let i=3;i<7;i++) barreDixE(c,xb[i]+60*out,570-140*out,15,1); c.globalAlpha=1; }
-    if(T>=t670Q){ const z=zoom(T,t670Q,.5); bandeauE(c,390,500,180*Math.min(1,z),104,Math.min(1,z)); ecrire(c,'670',390,502,76*Math.min(1.1,z),CRAIE.jaune); }
-    bandeauE(c,250,80,470,104,rep?1:entreE(T,t670Q-.2,t670Q+.1));
-    formuleM(c,T,250,80,['670','−','40','=',rep&&T>=t630?'630':'?'],[t670Q,tMoinsQ,t40Q,t40Q+.3,rep?r2:t40Q+.3],60,[CRAIE.blanc,CRAIE.faux,CRAIE.r1,CRAIE.blanc,rep&&T>=t630?CRAIE.ok:CRAIE.jaune]);
+    if(T>=t670Q){ const z=zoom(T,t670Q,.5); bandeauE(c,390,500,180*Math.min(1,z),104,Math.min(1,z)); const fin=rep&&T>=t630; ecrire(c,fin?'630':'670',390,502,76*Math.min(1.1,fin?zoom(T,t630,.4):z),fin?CRAIE.ok:CRAIE.jaune); }
+    bandeauE(c,252,80,490,104,rep?1:entreE(T,t670Q-.2,t670Q+.1));
+    formuleM(c,T,252,80,['670','−','40','=',rep&&T>=t630?'630':'?'],[t670Q,tMoinsQ,t40Q,t40Q+.3,rep?r2:t40Q+.3],52,[CRAIE.blanc,CRAIE.faux,CRAIE.r1,CRAIE.blanc,rep&&T>=t630?CRAIE.ok:CRAIE.jaune]);
     if(rep&&T>=tS7){ bandeauE(c,255,650,490,96,entreE(T,tS7-.2,tS7+.1)); formuleM(c,T,255,650,['7 d','−','4 d','=','3 d'],[tS7,tM2,tQ4b,tT3,tT3],58,[CRAIE.r1,CRAIE.faux,CRAIE.r1,CRAIE.blanc,CRAIE.ok]); } }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
