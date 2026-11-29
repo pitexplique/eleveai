@@ -103,11 +103,9 @@ FILMS['table-10']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      formuleM07p(c,T,528,210,['1.','de','10','en','10'],[mA('Je'),mA('de'),mA('dix'),mA('en'),mA('dix',2)],78,[CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc]);
+      formuleM07p(c,T,528,270,['1.','de','10','en','10'],[mA('Je'),mA('de'),mA('dix'),mA('en'),mA('dix',2)],78,[CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc]);
       const L2=['2.','7','×','10','=','7','dizaines','=','70'], t2=[mA('Sept'),mA('Sept'),mA('fois'),mA('dix',3),mA("c'est"),mA('sept',2),mA('dizaines'),mA('soixante-dix'),mA('soixante-dix')];
-      formuleM07p(c,T,528,370,L2,t2,64,L2.map((s,k)=>k===0||s==='×'?CRAIE.jaune:(s==='dizaines'?CRAIE.r1:CRAIE.blanc)));
-      const t3=mA('soixante-dix')+.9;
-      formuleM07p(c,T,528,530,['3.','10','×','9','=','90'],[t3,t3,t3,t3,t3,t3],74,[CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc]);
+      formuleM07p(c,T,528,450,L2,t2,64,L2.map((s,k)=>k===0||s==='×'?CRAIE.jaune:(s==='dizaines'?CRAIE.r1:CRAIE.blanc)));
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }

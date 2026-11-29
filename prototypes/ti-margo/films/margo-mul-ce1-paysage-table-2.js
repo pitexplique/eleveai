@@ -110,9 +110,9 @@ FILMS['table-2']=function(outils){
     if(T>=ap){ /* ce que tu as appris */
       if(T>=mA('Je')){ ecrire(c,'1.',110,200,70*zoom(T,mA('Je'),.4),CRAIE.jaune); formuleM(c,T,330,200,['de','2','en','2'],[mA('de'),mA('deux'),mA('en'),mA('deux',2)],70,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.jaune]); }
       if(T>=mA('Fois')){ ecrire(c,'2.',110,360,70*zoom(T,mA('Fois'),.4),CRAIE.jaune);
-        formuleM(c,T,540,360,['×','2',"c'est",'le','double'],[mA('Fois'),mA('deux',3),mA("c'est"),mA('le'),mA('double')],70,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); }
+        formuleM(c,T,502,360,['×','2',"c'est",'le','double'],[mA('Fois'),mA('deux',3),mA("c'est"),mA('le'),mA('double')],70,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); }
       if(T>=mA('Six')){ ecrire(c,'3.',110,520,70*zoom(T,mA('Six'),.4),CRAIE.jaune);
-        formuleM(c,T,520,520,['6','×','2','=','6','+','6','=','12'],[mA('Six'),mA('fois',2),mA('deux',4),mA('six',2),mA('six',2),mA('plus'),mA('six',3),mA('douze'),mA('douze')],70,
+        formuleM(c,T,486,520,['6','×','2','=','6','+','6','=','12'],[mA('Six'),mA('fois',2),mA('deux',4),mA('six',2),mA('six',2),mA('plus'),mA('six',3),mA('douze'),mA('douze')],70,
           [CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); }
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
