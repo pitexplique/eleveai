@@ -17,6 +17,7 @@ import CarteMaLigneBulletin from "./CarteMaLigneBulletin";
 import CarteCockpit from "./CarteCockpit";
 import CarteMonJardin from "./CarteMonJardin";
 import CarteSimulateurs from "./CarteSimulateurs";
+import CarteNotionDuJour from "./CarteNotionDuJour";
 import CarteMesRecompenses from "./CarteMesRecompenses";
 import CarteMessageClasse from "@/components/messages-classe/CarteMessageClasse";
 import type { Bulletin } from "@/lib/bulletin/types";
@@ -523,6 +524,8 @@ export default function DashboardEleveClient() {
 
         {vue === "jardin" ? (
           <>
+            {/* ☀️ La notion du jour, tout en haut (29/11/2026). */}
+            <CarteNotionDuJour variante="jardin" />
             <CarteMessageClasse variante="jardin" />
             <CarteMesRecompenses variante="jardin" />
             {compteGratuit ? null : <CarteMonJardin notions={mesNotions} />}
@@ -530,6 +533,8 @@ export default function DashboardEleveClient() {
           </>
         ) : (
           <>
+            {/* ☀️ La notion du jour, tout en haut (29/11/2026). */}
+            <CarteNotionDuJour variante="cockpit" />
             <CarteMessageClasse variante="cockpit" />
             <CarteMesRecompenses variante="cockpit" />
             <CarteCockpit

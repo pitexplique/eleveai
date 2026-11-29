@@ -7,7 +7,9 @@ import { adminSupabase } from "@/lib/server/abonnement";
 import { lienArret } from "@/lib/server/compteRenduJeton";
 import { rapportDeLEnfant } from "@/lib/server/suiviParent";
 import { abonnementDisponible } from "@/lib/stripe/serveur";
-import { composerCompteRendu } from "@/lib/suivi/courriel";
+import { composerCompteRendu, type NotionPourParent } from "@/lib/suivi/courriel";
+import { notionDuJour } from "@/lib/notion-du-jour";
+import { aujourdhuiALaReunion, classeDuJourDepuis } from "@/lib/notion-du-jour-regle";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -16,6 +18,19 @@ export const maxDuration = 60;
 const CINQ_JOURS = 5 * 86400000;
 const TEMPS_MAX = 50000;
 const PAUSE = 600; // Resend accepte 2 envois par seconde.
+
+// ☀️ 29/11/2026 — la notion du jour qui attend l'enfant, pour sa classe : celle
+// de demain le dimanche, celle du jour lors des filets du lundi et du mardi.
+// ⛔ Aucun chiffre : le serveur ne voit pas le carnet de l'enfant.
+function notionPourLeParent(classe: string | null): NotionPourParent | null {
+  const c = classeDuJourDepuis(classe);
+  if (!c) return null;
+  const jour = aujourdhuiALaReunion();
+  const dimanche = jour.getDay() === 0;
+  if (dimanche) jour.setDate(jour.getDate() + 1);
+  const n = notionDuJour(c, jour);
+  return n ? { quand: dimanche ? "Demain" : "Aujourd'hui", accroche: n.accroche, href: `/notion-du-jour?classe=${c}` } : null;
+}
 
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
@@ -67,7 +82,11 @@ export async function GET(req: Request) {
         enfants.map((e) => rapportDeLEnfant(admin, e.code_etablissement, e.code_utilisateur)),
       );
       const arret = lienArret(p.user_id);
-      const { sujet, html, texte } = composerCompteRendu(rapports, arret);
+      const { sujet, html, texte } = composerCompteRendu(
+        rapports,
+        arret,
+        rapports.map((r) => notionPourLeParent(r.classe)),
+      );
       const { error: refus } = await resend.emails.send({
         from,
         to: p.email,

@@ -12,29 +12,17 @@
 // ⛔ Côté SERVEUR seulement (le registre pèse ~160 Ko) : la page n'envoie au
 // navigateur que la liste de la classe demandée.
 import { toutesLesVideos, urlR2, type VideoR2 } from "@/lib/videos/r2";
+import { indexDuJour, type ClasseDuJour } from "./notion-du-jour-regle";
 
-export const CLASSES_DU_JOUR = [
-  { id: "cp", label: "CP" },
-  { id: "ce1", label: "CE1" },
-  { id: "ce2", label: "CE2" },
-  { id: "cm1", label: "CM1" },
-  { id: "cm2", label: "CM2" },
-  { id: "6e", label: "6e" },
-  { id: "5e", label: "5e" },
-  { id: "4e", label: "4e" },
-  { id: "3e", label: "3e" },
-  // 28/11, Frédéric : « les classes doivent aller jusqu'à la terminale ».
-  { id: "seconde", label: "2de" },
-  { id: "premiere", label: "1re" },
-  { id: "premiere-spe", label: "1re spé" },
-  { id: "terminale-spe", label: "Tle spé" },
-  { id: "stmg", label: "STMG" },
-] as const;
-
-export type ClasseDuJour = (typeof CLASSES_DU_JOUR)[number]["id"];
-
-export const estClasseDuJour = (c: string | null | undefined): c is ClasseDuJour =>
-  CLASSES_DU_JOUR.some((x) => x.id === c);
+// La règle du jour (classes, date, rotation) vit dans un petit module sans
+// registre, partagé avec le navigateur : lib/notion-du-jour-regle.ts.
+export {
+  CLASSES_DU_JOUR,
+  estClasseDuJour,
+  classeDuJourDepuis,
+  libelleClasseDuJour,
+  type ClasseDuJour,
+} from "./notion-du-jour-regle";
 
 export type NotionDuJour = {
   microId: string;
@@ -57,7 +45,9 @@ function decouperTitre(titre: string): { accroche: string; theme: string } {
     .map((m) => m.trim())
     .filter((m) => m && !/^épisode\s/i.test(m) && !/·\s*Maths/i.test(m) && !/#Shorts/i.test(m));
   const accroche = (morceaux[0] ?? titre).replace(/\s*·\s*Maths.*$/i, "").trim();
-  return { accroche, theme: morceaux[1] ?? "" };
+  // « les stats ! » → espace insécable avant ! ? ; : (règle du site, 29/11).
+  const fine = (t: string) => t.replace(/ ([!?;:])/g, " $1");
+  return { accroche: fine(accroche), theme: fine(morceaux[1] ?? "") };
 }
 
 /** Les micros de la classe, dans l'ordre des séries (chemin du fichier). */
@@ -95,4 +85,11 @@ export function notionsDeLaClasse(classe: ClasseDuJour): NotionDuJour[] {
     });
   }
   return liste.sort((a, b) => a.tri.localeCompare(b.tri)).map(({ tri: _tri, ...n }) => n);
+}
+
+/** La notion du jour de la classe pour la date donnée (même règle que la page). */
+export function notionDuJour(classe: ClasseDuJour, jour: Date, decalage = 0): NotionDuJour | null {
+  const liste = notionsDeLaClasse(classe);
+  const i = indexDuJour(jour, liste.length, decalage);
+  return i < 0 ? null : liste[i];
 }

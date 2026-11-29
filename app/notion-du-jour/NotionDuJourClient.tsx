@@ -14,18 +14,16 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import LienVideoModal from "@/components/LienVideoModal";
 import type { NotionDuJour } from "@/lib/notion-du-jour";
+import { cleDuJour, indexDuJour, joursDeLaSemaine } from "@/lib/notion-du-jour-regle";
 
 type Pas = "video" | "coach" | "defi";
 type Journee = Record<string, Partial<Record<Pas, true>>>; // microId → pas faits
 type Carnet = { classe?: string; jours: Record<string, Journee> }; // "2026-11-28" → …
 
+// ⚠️ Le tableau de bord de l'élève lit aussi ce carnet (CarteNotionDuJour).
 const CLE = "notion-du-jour:v1";
-// Le premier jour de la rotation : la rentrée 2026. La notion du jour avance d'une
-// micro chaque jour, dans l'ordre des séries : une série se suit sur plusieurs jours.
-const DEPART = new Date(2026, 8, 1);
-
-const cleDuJour = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+// La rotation (une micro par jour depuis la rentrée 2026) : lib/notion-du-jour-regle.ts,
+// la même que le tableau de bord de l'élève et le bilan des parents.
 
 function lireCarnet(): Carnet {
   try {
@@ -54,10 +52,13 @@ export default function NotionDuJourClient({
   classe,
   classes,
   notions,
+  projeter = false,
 }: {
   classe: string | null;
   classes: { id: string; label: string }[];
   notions: NotionDuJour[];
+  /** Le mode du prof au tableau (29/11) : en grand, sans carnet ni tampon. */
+  projeter?: boolean;
 }) {
   const router = useRouter();
   const [aujourdhui, setAujourdhui] = useState<Date | null>(null);
@@ -77,28 +78,27 @@ export default function NotionDuJourClient({
   useEffect(() => {
     if (!classe) return;
     setDecalage(0);
+    // Au tableau, la classe projetée n'est pas celle de l'appareil du prof.
+    if (projeter) return;
     setCarnet((c) => {
       if (c.classe === classe) return c;
       const n = { ...c, classe };
       ecrireCarnet(n);
       return n;
     });
-  }, [classe]);
+  }, [classe, projeter]);
 
   const jour = aujourdhui ? cleDuJour(aujourdhui) : null;
   const notion = useMemo(() => {
     if (!aujourdhui || notions.length === 0) return null;
-    const debut = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
-    const n = Math.round((debut.getTime() - DEPART.getTime()) / 86_400_000);
-    const i = (((n + decalage) % notions.length) + notions.length) % notions.length;
-    return notions[i];
+    return notions[indexDuJour(aujourdhui, notions.length, decalage)];
   }, [aujourdhui, notions, decalage]);
 
   const faits = (jour && notion && carnet.jours[jour]?.[notion.microId]) || {};
   const nbFaits = (["video", "coach", "defi"] as Pas[]).filter((p) => faits[p]).length;
 
   function cocher(pas: Pas) {
-    if (!jour || !notion) return;
+    if (!jour || !notion || projeter) return;
     setCarnet((c) => {
       const journee = { ...(c.jours[jour] ?? {}) };
       journee[notion.microId] = { ...(journee[notion.microId] ?? {}), [pas]: true };
@@ -109,19 +109,23 @@ export default function NotionDuJourClient({
   }
 
   // La semaine en cours, du lundi au dimanche.
-  const semaine = useMemo(() => {
-    if (!aujourdhui) return [];
-    const lundi = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate());
-    lundi.setDate(lundi.getDate() - ((lundi.getDay() + 6) % 7));
-    return Array.from({ length: 7 }, (_, k) => {
-      const d = new Date(lundi);
-      d.setDate(lundi.getDate() + k);
-      return d;
-    });
-  }, [aujourdhui]);
+  const semaine = useMemo(() => (aujourdhui ? joursDeLaSemaine(aujourdhui) : []), [aujourdhui]);
 
   const dessinAnime = Boolean(notion?.dessinAnime);
   const libelleClasse = classes.find((c) => c.id === classe)?.label;
+
+  if (projeter && classe) {
+    return (
+      <VueProjetee
+        libelleClasse={libelleClasse ?? classe}
+        notion={notion}
+        aujourdhui={aujourdhui}
+        sansNotion={notions.length === 0}
+        decalage={decalage}
+        setDecalage={setDecalage}
+      />
+    );
+  }
 
   return (
     <main className="min-h-screen bg-amber-50 text-slate-900">
@@ -380,3 +384,139 @@ function EtapePas({
     </li>
   );
 }
+
+// ── LE MODE « PROJETER » (29/11/2026) ──────────────────────────────────────
+// Pour le prof, au tableau : la notion en très grand, les trois pas en gros
+// boutons, la date. Pas de carnet, pas de tampon, pas de choix de classe : on
+// projette la notion de LA classe donnée dans l'adresse.
+function VueProjetee({
+  libelleClasse,
+  notion,
+  aujourdhui,
+  sansNotion,
+  decalage,
+  setDecalage,
+}: {
+  libelleClasse: string;
+  notion: NotionDuJour | null;
+  aujourdhui: Date | null;
+  sansNotion: boolean;
+  decalage: number;
+  setDecalage: (f: (d: number) => number) => void;
+}) {
+  const pleinEcran = () => {
+    if (document.fullscreenElement) void document.exitFullscreen?.();
+    else void document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  return (
+    <main className="min-h-screen bg-amber-50 text-slate-900">
+      <div className="mx-auto max-w-6xl px-6 py-8">
+        <header className="flex flex-wrap items-center gap-5">
+          <Image
+            src="/cahier-vacances/ti-margo.png"
+            alt="Ti Margo, le margouillat"
+            width={96}
+            height={120}
+            className="h-auto w-20 shrink-0 lg:w-24"
+            priority
+          />
+          <div className="min-w-0 flex-1">
+            <p className="text-xl font-black text-emerald-800 lg:text-2xl">☀️ La notion du jour · {libelleClasse}</p>
+            {aujourdhui && (
+              <p className="text-lg font-bold text-slate-600 lg:text-xl">
+                {majuscule(aujourdhui.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }))}
+                {decalage !== 0 && " · une autre notion"}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={pleinEcran}
+            className="h-12 rounded-full border-2 border-slate-300 bg-white px-5 text-base font-bold text-slate-700 hover:border-emerald-600"
+          >
+            ⛶ Plein écran
+          </button>
+        </header>
+
+        {sansNotion && (
+          <p className="mt-10 rounded-3xl bg-white p-8 text-3xl font-bold shadow-sm">
+            Pas encore de notion du jour en {libelleClasse} : les vidéos arrivent bientôt.
+          </p>
+        )}
+        {!sansNotion && !notion && <div className="mt-10 h-96 animate-pulse rounded-3xl bg-white/70" aria-hidden="true" />}
+
+        {notion && (
+          <>
+            <section className="mt-8 grid items-center gap-8 rounded-3xl bg-white p-8 shadow-md lg:grid-cols-[1fr_1.1fr]">
+              {notion.vignette && (
+                // eslint-disable-next-line @next/next/no-img-element -- vignette R2, déjà petite
+                <img src={notion.vignette} alt="" className="aspect-video w-full rounded-2xl bg-slate-100 object-cover" />
+              )}
+              <div className="min-w-0">
+                {notion.theme && (
+                  <span className="rounded-full bg-emerald-100 px-4 py-1.5 text-lg font-bold text-emerald-900">
+                    {notion.theme}
+                  </span>
+                )}
+                <h1 className="mt-4 text-4xl font-black leading-tight lg:text-6xl">{notion.accroche}</h1>
+              </div>
+            </section>
+
+            <ol className="mt-8 grid gap-5 lg:grid-cols-3">
+              <li className="flex flex-col gap-4 rounded-3xl bg-white p-6 shadow-sm">
+                <p className="text-3xl font-black">🎬 1. On regarde</p>
+                <LienVideoModal
+                  url={`/video/${notion.paysage}`}
+                  titre={notion.accroche}
+                  libelleRetour="Retour à la notion du jour"
+                  className={BOUTON_GRAND}
+                >
+                  Regarder
+                </LienVideoModal>
+              </li>
+              <li className="flex flex-col gap-4 rounded-3xl bg-white p-6 shadow-sm">
+                <p className="text-3xl font-black">✏️ 2. On s&apos;entraîne</p>
+                <Link href={notion.coach} className={BOUTON_GRAND}>
+                  Ouvrir le coach
+                </Link>
+              </li>
+              <li className="flex flex-col gap-4 rounded-3xl bg-white p-6 shadow-sm">
+                <p className="text-3xl font-black">🎯 3. Le défi</p>
+                <LienVideoModal
+                  url={`/video/${notion.short}`}
+                  titre={`Le défi : ${notion.accroche}`}
+                  libelleRetour="Retour à la notion du jour"
+                  className={BOUTON_GRAND}
+                >
+                  Relever le défi
+                </LienVideoModal>
+              </li>
+            </ol>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => setDecalage((d) => d + 1)}
+                className="h-12 rounded-full border-2 border-slate-300 bg-white px-5 text-base font-bold text-slate-700 hover:border-emerald-600"
+              >
+                Une autre notion
+              </button>
+              {decalage !== 0 && (
+                <button
+                  type="button"
+                  onClick={() => setDecalage(() => 0)}
+                  className="h-12 rounded-full border-2 border-slate-300 bg-white px-5 text-base font-bold text-slate-700 hover:border-emerald-600"
+                >
+                  Revenir à celle du jour
+                </button>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}
+
+const BOUTON_GRAND =
+  "inline-flex min-h-16 items-center justify-center rounded-full bg-emerald-700 px-8 py-3 text-center text-2xl font-black text-white shadow-sm hover:bg-emerald-600";

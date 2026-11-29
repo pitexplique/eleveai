@@ -9,6 +9,7 @@ import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useEleve } from "@/context/EleveContext";
 import AvatarRond from "@/components/AvatarRond";
+import { classeDuJourDepuis } from "@/lib/notion-du-jour-regle";
 import BlocMessageClasse, { type SeanceAEnvoyer } from "@/components/messages-classe/BlocMessageClasse";
 import { FREE_CLASSES_PER_TEACHER } from "@/lib/tarifs";
 
@@ -327,6 +328,19 @@ export default function MesClassesClient() {
                 >
                   🟢 En direct
                 </Link>
+                {/* ☀️ 29/11 — la notion du jour de CE niveau, en grand au tableau
+                    (mode « projeter » : gros texte, pas de carnet). */}
+                {classeDuJourDepuis(c.niveau) && (
+                  <a
+                    href={`/notion-du-jour?classe=${classeDuJourDepuis(c.niveau)}&projeter=1`}
+                    target="_blank"
+                    rel="noopener"
+                    className="rounded-xl border border-amber-300 bg-amber-100 px-4 py-2 text-sm font-bold text-amber-950 hover:bg-amber-200"
+                    title="S'ouvre dans un nouvel onglet, prêt à projeter"
+                  >
+                    ☀️ Projeter la notion du jour
+                  </a>
+                )}
                 {/* ⭐ 24/11 — choisir (cocher) les exercices du coach pour CE niveau. */}
                 <Link
                   href={`/coach-ia/maths?classe=${encodeURIComponent(c.niveau)}`}

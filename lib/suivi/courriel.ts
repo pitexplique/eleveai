@@ -29,7 +29,30 @@ function comparaison(r: RapportEnfant): string {
 
 const justes = (n: number) => (n > 1 ? "justes" : "juste");
 
-function blocHtml(r: RapportEnfant): string {
+/**
+ * ☀️ LA NOTION DU JOUR DANS LE BILAN (29/11/2026, point 3 de Frédéric).
+ * ⛔ Le carnet de la notion du jour vit dans le navigateur de l'enfant : le
+ * serveur ne sait PAS s'il l'a faite. On n'écrit donc aucun chiffre, seulement
+ * la notion qui l'attend (demain, pour sa classe) et le lien.
+ */
+export type NotionPourParent = {
+  /** « Demain » (le dimanche) ou « Aujourd'hui » (filets du lundi et du mardi). */
+  quand: string;
+  accroche: string;
+  /** « /notion-du-jour?classe=6e » */
+  href: string;
+};
+
+function notionHtml(n: NotionPourParent | null | undefined): string {
+  if (!n) return "";
+  return `<p style="background:#fffbeb;border-radius:10px;padding:10px 12px;margin:12px 0">☀️ <strong>Une notion par jour, en 10 minutes avec Ti Margo.</strong> ${echap(n.quand)} : « ${echap(n.accroche)} ». <a href="${echap(SITE + n.href)}" style="color:#0369a1;font-weight:700">La notion du jour</a></p>`;
+}
+
+function notionTexte(n: NotionPourParent | null | undefined): string {
+  return n ? `Une notion par jour, en 10 minutes avec Ti Margo. ${n.quand} : « ${n.accroche} ». ${SITE}${n.href}` : "";
+}
+
+function blocHtml(r: RapportEnfant, notion?: NotionPourParent | null): string {
   const titre = `${echap(r.prenom)}${r.classe ? `, ${echap(r.classe)}` : ""}`;
   const actif = r.semaine.seances > 0;
   return `<h2 style="font-size:20px;margin:24px 0 8px">${titre}</h2>
@@ -43,10 +66,11 @@ ${r.aRevoir.length ? `<p style="margin:16px 0 4px;font-weight:700">À revoir</p>
     )
     .join("")}</ul>` : ""}
 ${r.acquises.length ? `<p style="margin:16px 0 4px;font-weight:700">Acquis récemment${r.nbAcquises > r.acquises.length ? ` (${r.nbAcquises} points en tout)` : ""}</p>
-<ul style="margin:0;padding-left:20px">${r.acquises.map((m) => `<li style="margin:4px 0">${echap(m.libelle)}</li>`).join("")}</ul>` : ""}`;
+<ul style="margin:0;padding-left:20px">${r.acquises.map((m) => `<li style="margin:4px 0">${echap(m.libelle)}</li>`).join("")}</ul>` : ""}
+${notionHtml(notion)}`;
 }
 
-function blocTexte(r: RapportEnfant): string {
+function blocTexte(r: RapportEnfant, notion?: NotionPourParent | null): string {
   const lignes = [`${r.prenom}${r.classe ? `, ${r.classe}` : ""}`, ...r.alertes];
   lignes.push(
     r.semaine.seances
@@ -63,10 +87,17 @@ function blocTexte(r: RapportEnfant): string {
     lignes.push("Acquis récemment :");
     for (const m of r.acquises) lignes.push(`- ${m.libelle}`);
   }
+  const n = notionTexte(notion);
+  if (n) lignes.push(n);
   return lignes.join("\n");
 }
 
-export function composerCompteRendu(rapports: RapportEnfant[], lienArret: string) {
+export function composerCompteRendu(
+  rapports: RapportEnfant[],
+  lienArret: string,
+  /** Dans l'ordre des rapports ; null quand la classe de l'enfant est inconnue. */
+  notions: (NotionPourParent | null)[] = [],
+) {
   const [premier] = rapports;
   const sujet =
     rapports.length === 1
@@ -78,7 +109,7 @@ export function composerCompteRendu(rapports: RapportEnfant[], lienArret: string
   const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:560px;margin:0 auto;color:#0f172a;line-height:1.6;font-size:15px">
 <p style="margin:0">Bonjour,</p>
 <p style="margin:8px 0">Voici le compte rendu de la semaine.</p>
-${rapports.map(blocHtml).join("\n")}
+${rapports.map((r, i) => blocHtml(r, notions[i])).join("\n")}
 <p style="margin:24px 0"><a href="${SITE}/suivi" style="display:inline-block;background:#0369a1;color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:9999px">Voir tout le suivi</a></p>
 <hr style="margin:24px 0;border:none;border-top:1px solid #e2e8f0"/>
 <p style="font-size:12px;color:#64748b;line-height:1.5">Seul le travail fait en étant connecté apparaît ici. Vous recevez ce courriel car vous avez pris le suivi famille d'EleveAI. <a href="${echap(lienArret)}" style="color:#0369a1">Ne plus recevoir ce compte rendu</a></p>
@@ -88,7 +119,7 @@ ${rapports.map(blocHtml).join("\n")}
 
 Voici le compte rendu de la semaine.
 
-${rapports.map(blocTexte).join("\n\n")}
+${rapports.map((r, i) => blocTexte(r, notions[i])).join("\n\n")}
 
 Voir tout le suivi : ${SITE}/suivi
 
