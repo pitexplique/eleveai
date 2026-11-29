@@ -1817,8 +1817,19 @@ Seuil **3,0 mots/s**, posé dans la marge réelle 2,40 — 5,38.
 Premier jet : l'outil ne lisait que `self.t("…")`, et les shorts n'en écrivent pas — leurs
 textes passent par `self.para([…])` et par le helper de socle `self.commentaire(voix,
 [(texte, couleur), …])`. Il annonçait donc **« 0 bloc »** sur les quatre.
-⛔ **Un zéro qui vient de n'avoir rien regardé**, et il aurait servi à valider trois HD
-déjà rendus. Corrigé : les chaînes imbriquées dans les listes et tuples sont récoltées, et
+⛔⛔ **UN ZÉRO QUI VIENT DE N'AVOIR RIEN REGARDÉ EST PIRE QU'UNE ALERTE FAUSSE : IL CLÔT
+LE SUJET.** Une alerte fausse se vérifie et se corrige ; un zéro est reçu comme une bonne
+nouvelle et on passe à la suite. Celui-ci allait servir à valider **trois HD déjà
+rendus** — S1, S2 et S4 — sur une mesure qui n'avait jamais eu lieu.
+⭐ **C'est la famille exacte de l'audit qui ne voyait pas les `⩽`** (§ 7.3) : l'instrument
+tourne, ne trouve rien, et son silence est pris pour une garantie. La question à poser à
+tout instrument neuf n'est pas « que trouve-t-il ? » mais **« sur combien de choses
+a-t-il vraiment regardé ? »**. Ici : 0 blocs sur 4 épisodes, et personne ne l'avait
+remarqué parce que « 0 défaut » est ce qu'on espère lire.
+⚠️ **Le garde-fou qui l'a attrapé est le COMPTE**, pas le verdict : l'outil affiche le
+nombre de blocs mesurés par épisode, et « 0 bloc » à côté de « ✅ » ne pouvait pas être
+vrai pour un short qui a trois écrans de texte. ⭐ **Un instrument doit dire combien il a
+regardé, pas seulement ce qu'il a trouvé.** Corrigé : les chaînes imbriquées dans les listes et tuples sont récoltées, et
 un bloc posé **sans aucun repère** (le cas de tous les écrans de short) est mesuré depuis
 l'ouverture de son écran. Les quatre shorts passent de « 0 bloc » à 3-4 blocs chacun.
 
@@ -1853,3 +1864,42 @@ n'est pas encore rendu en HD — les corriger ne coûte rien. Les deux cas gris 
 sont dans des HD déjà rendus, et **l'étalon ne justifie pas de les refaire**.
 ⏳ **Ce qui manque pour trancher la zone grise** : un jugement humain sur un cas à 3,2
 mots/s. C'est Frédéric, pas un seuil.
+
+## 14.6 ⛔ L'HYPOTHÈSE « RECONNAISSANCE CONTRE LECTURE » — mesurée, et RÉFUTÉE
+
+Le chef d'orchestre a proposé une correction de l'instrument, et elle était bien
+raisonnée : *un texte que la voix est en train de dire n'a pas besoin d'être LU, il est
+reconnu* — donc le seuil de débit ne devrait s'appliquer qu'au temps **résiduel**, après
+que la voix a fini. Pari annoncé : les cinq cas gris sortiraient du rouge, les deux forts
+y resteraient.
+
+**Mesuré sur les sept, plus l'étalon :**
+
+| | mots | accompagné par la voix | **seul (résiduel)** | débit global |
+|---|---|---|---|---|
+| E2 `08-rediger` | 10 | 2,65 s | **0,45 s** | 3,23 |
+| E3 `02-idee` | 5 | 1,05 s | **0,44 s** | 3,35 |
+| E4 `03-theoreme` | 14 | 2,31 s | **0,47 s** | 5,04 |
+| E4 `05-appliquer` | 8 | 1,18 s | **0,44 s** | 4,93 |
+| E4 `08-rediger` | 14 | 3,52 s | **0,50 s** | 3,48 |
+| E4 `03-theoreme` | 12 | 3,46 s | **0,47 s** | 3,05 |
+| E4 `04b-reponse` | 6 | 1,44 s | **0,49 s** | 3,10 |
+
+⛔⛔ **LE RÉSIDUEL EST UNE CONSTANTE, PAS UNE VARIABLE : 0,44 à 0,50 s partout.** C'est
+le `attendre_voix(marge)` du socle, identique sur chaque écran. Il ne peut donc rien
+discriminer : appliquer le seuil au résiduel mettrait **les 160 blocs** au rouge, avec des
+débits de 11 à 30 mots/s. L'hypothèse ne dissout pas la zone grise, elle l'étend à tout.
+
+⚠️ **Et la prémisse était fausse aussi** : « le bloc paraissait à la toute fin, quand la
+voix ne disait plus rien ». Non — il paraissait à **30,33 s sur un clip de 31,52**, donc
+avec 1,19 s de voix encore à venir. Son résiduel était de 0,48 s, exactement comme celui
+de tous les autres.
+
+⭐⭐ **CE QUE LA MESURE APPREND QUAND MÊME, ET C'EST STRUCTUREL** : dans cette série,
+**aucun bloc n'a jamais de temps de lecture silencieuse**. L'écran se ferme une
+demi-seconde après la voix, toujours. La distinction « reconnaissance / lecture seule »
+ne s'applique donc pas ici : **tout est reconnaissance**, et le seul levier réel est la
+durée pendant laquelle la voix accompagne le bloc. C'est exactement ce que le débit
+global mesure déjà (il vaut `mots / (accompagné + 0,47)`).
+⛔ **L'instrument n'est donc pas modifié.** Une hypothèse mesurable qu'on mesure et qui
+tombe est un bon tour : elle a coûté une commande et elle ferme la question.

@@ -100,11 +100,29 @@ def main(cle):
     fautes = []
 
     # 1. DUREE
+    # ⛔⛔ LE -ql DOIT ETRE FRAIS, LUI AUSSI — trou vu le 29/11 sur E3. Ce controle
+    # compare le HD a son -ql ; si le -ql date d'AVANT la derniere correction du script,
+    # on compare le neuf a un souvenir, et le controle se tait pour une mauvaise raison.
+    # Sur E3 ca n'a rien change (ma correction ne touchait pas la duree totale) — c'est
+    # une chance, pas une excuse. Un garde qui ne tient que par chance ne tient pas.
     d_hd = duree(hd)
     d_ql = duree(ql) if ql.exists() else None
+    src0 = SCENES / f"{script}.py"
+    marq0 = SCENES / f"{script}_marques.json"
+    if d_ql is not None:
+        t_ql = date(ql)
+        perimes = [nom for nom, t in (("son script", date(src0)), ("le socle", date(socle)),
+                                      ("ses WAV", date_wav(voix)), ("ses marques", date(marq0)))
+                   if t is not None and t > t_ql]
+        if perimes:
+            fautes.append(f"1. DUREE : le -ql est PERIME ({', '.join(perimes)} plus recent) "
+                          "— on comparerait le HD a un souvenir. Refaire la planche.")
+            print(f"⛔ 1. DUREE      le -ql est PERIME : {', '.join(perimes)} plus recent que lui")
+            d_ql = None
     if d_ql is None:
-        fautes.append("1. DUREE : pas de -ql pour comparer — le controle ne peut pas se faire")
-        print(f"⛔ 1. DUREE      HD {d_hd:.2f} s · pas de -ql")
+        if not fautes:
+            fautes.append("1. DUREE : pas de -ql pour comparer — le controle ne peut pas se faire")
+            print(f"⛔ 1. DUREE      HD {d_hd:.2f} s · pas de -ql")
     else:
         ec = abs(d_hd - d_ql)
         ok = ec <= ECART_DUREE
