@@ -1483,25 +1483,34 @@ aucune publication, **aucun push**.
    vérifié au pixel sur les trois écrans ; `_lisible()` le règle déjà. ⛔ Le socle n'a
    pas été touché, et il ne doit pas l'être pour cette raison-là.
 
-1bis. ⏳⏳ **LA DURÉE DES SHORTS — un désaccord d'ÉTALON, à trancher avant de couper.**
-   Le chef d'orchestre a mesuré par `ffprobe` **8 shorts de terminale en ligne sur R2 :
-   44 à 65 s**, et demande de ramener les quatre de cette série (1:16 à 1:28) sous la
-   minute, en coupant dans les textes de voix.
-   ⛔ **Mais la mesure locale dit autre chose, et elle est reproductible ici** : **14
-   shorts de terminale QUI SONT AU REGISTRE** (`videos-r2.json`) — les 6 d'espace, les 6
-   de produit scalaire, les 2 de suites — portent **67 à 95 s de voix**, médiane 76,6 s.
-   Une vidéo ne peut pas être plus courte que sa bande-son : leurs MP4 font donc au
-   moins 67 s. Les quatre shorts de cette série (1:16 à 1:28) sont **au milieu de cette
-   famille-là**, pas au-dessus.
-   ⭐ **L'explication la plus probable, et elle est écrite dans la note de la série
-   TVI** : il y a DEUX générations de shorts. Les anciens sont des *« accroches
-   verticales de 40 secondes »* (§ 1 de `REPRISE-continuite-tvi.md`) ; les nouveaux ont
-   6 clips et durent 70 à 95 s. Les 8 mesurés sur R2 sont vraisemblablement de la
-   première génération.
-   ⛔ **Donc on ne coupe rien tant que l'étalon n'est pas tranché** : couper 4 textes de
-   Frédéric d'un quart ferait de cette série la SEULE à six clips sous la minute, en
-   décalage avec les 12 shorts d'espace et de produit scalaire déjà livrés.
-   ⚠️ Je n'ai pas pu reproduire le 44–65 s : R2 est injoignable depuis cette session.
+1bis. ✅ **LA DURÉE DES SHORTS : TRANCHÉE, ON NE COUPE RIEN.** Le chef d'orchestre
+   avait demandé de ramener les quatre shorts sous la minute, sur un étalon de **8**
+   shorts mesurés à 44-65 s. J'ai opposé une mesure locale : 14 shorts AU REGISTRE
+   portent 67 à 95 s de voix, donc des MP4 d'au moins 67 s.
+   ⭐ **Il a re-mesuré les 56 shorts de terminale en ligne**, croisés avec le nombre de
+   mots de leur JSON de voix : durées de **25,5 à 101,0 s**, un continuum et non deux
+   familles · débit constant **2,14 mots/s** · **durée ≈ 0,411 × mots + 7,5**, écart
+   maximal 13,7 s. Les quatre d'ici font 170-203 mots → 76-87 s mesurés, 77-91 s
+   prédits, et **17 des 56 dépassent 80 s**. Ils sont dans la famille. ⛔ Rien coupé,
+   aucun texte de Frédéric touché.
+
+   ⛔⛔ **LA FAUTE ÉTAIT L'ÉCHANTILLON, ET C'EST L'ANGLE MORT DE LA RÈGLE DE LA MAISON.**
+   Les 8 premières mesures étaient les 8 premières lignes sorties par un `grep` — 5 de
+   continuité/TVI, 3 de convexité, toutes des séries à texte court. ⭐ « Un chiffre non
+   mesuré est un souvenir » et « un chiffre sans son étalon ne sonne pas faux » ne
+   suffisent pas : **un étalon pris dans l'ordre d'un fichier n'est pas un étalon de la
+   population.** Vérifier qu'on a un étalon, c'est la moitié ; vérifier qu'il est
+   représentatif, c'est l'autre.
+
+   ⚠️⚠️ **ET MON PROPRE CRITÈRE ÉTAIT FAUX, MÊME SI MA CONCLUSION ÉTAIT JUSTE.** J'avais
+   expliqué l'écart par « deux générations : les anciens shorts ont moins de clips ».
+   Non : **continuité/TVI et convexité ont AUSSI 6 clips** et font 44-65 s — avec 99 à
+   146 mots. ⛔ **Ce n'est pas le nombre de clips qui décide, c'est le nombre de MOTS.**
+   Une explication qui tombe juste sur les cas qu'on regarde n'est pas pour autant la
+   bonne ; seule la mesure croisée des deux variables le montre.
+   ⭐ **Et elle donne l'instrument qui manquait** : la durée d'un short se calcule sur
+   son texte, **avant le premier WAV** — `0,411 × mots + 7,5`.
+
 2. ⏳ **Les deux arbitrages d'ÉCRITURE du § 10.7 restent ouverts** et ne sont pas les
    miens : le titre de S3 (« Le moins, tu peux le voir »), et désormais le titre de
    E4 `03-theoreme` (« Le 1/a, et d'où il sort »), qui nomme la conclusion de son écran.
@@ -1509,3 +1518,84 @@ aucune publication, **aucun push**.
 3. ⏳ **Écrire `manim/poste2/controler-hd-sinus-cosinus.py`** (§ 11.4) — toujours
    inexistant, et c'est le premier geste de la production.
 4. Puis les HD, **un par un**, par le chef d'orchestre (§ 11).
+
+---
+
+# 13. LE PREMIER HD — E1, et lui seul (29/11/2026, après-midi)
+
+> ⛔ **Un seul HD.** Le verrou a été pris, rendu, et les sept autres attendent la parole
+> du chef d'orchestre. C'est la règle du § 11.2, et elle n'est pas négociable : un défaut
+> trouvé sur le premier épargne les sept autres.
+
+## 13.1 Le rendu
+
+```
+bash manim/poste2/hd-sinus-cosinus.sh e1
+```
+
+| | |
+|---|---|
+| mémoire libre au départ | **3,59 Go** (plancher de la maison : 2,5 Go) |
+| verrou | pris par `mkdir` à 13:16:23, **rendu à 13:22:39** — ⛔ jamais forcé |
+| durée du rendu | **6 min 16 s** pour 6 min 53 s de vidéo |
+| sortie | `manim/scripts/terminale/media/videos/trigo_equation_cos/1080p60/e1-hd.mp4` |
+
+⭐ `hd-sinus-cosinus.sh` prend **UNE clé, jamais une liste** — c'est volontaire, et il ne
+faut pas lui ajouter de boucle. Il mesure la mémoire libre et **refuse** sous 2,5 Go
+plutôt que de partir vers un `MemoryError` à la quinzième minute ; il prend le verrou par
+`mkdir` et le rend par `trap … EXIT`, donc même si manim échoue.
+
+## 13.2 ✅ LES CINQ CONTRÔLES, MESURÉS
+
+⭐⭐ **L'instrument que le § 11.4 réclamait existe enfin** :
+`manim/poste2/controler-hd-sinus-cosinus.py`. Il fait les cinq et **sort en code 1**
+plutôt que de rendre un rapport qu'on survolerait — « un contrôle à la main se saute ».
+
+```
+python -X utf8 manim/poste2/controler-hd-sinus-cosinus.py e1
+```
+
+| # | contrôle | mesure |
+|---|---|---|
+| 1 | **durée** HD contre son `-ql` | **412,93 s** contre **412,66 s** — écart **0,27 s** |
+| 2 | **résolution** | **1920×1080** |
+| 3 | **piste audio** | **aac**, 411,56 s pour 412,93 s de vidéo |
+| 4 | **fraîcheur** | HD postérieur à son script, au socle, **aux WAV et aux marques** |
+| 5 | **bords** | **0 instant** qui touche un bord |
+
+⭐ **Le seuil de la durée est étalonné, pas deviné** : le `-ql` tourne à 15 images/s et le
+HD à 60, donc chaque `wait()` est arrondi au cadre et les deux durées diffèrent
+structurellement de quelques centièmes par animation. Sur ~250 animations, moins d'une
+seconde. ⛔ Au-delà de 2 s, ce n'est plus l'arrondi : c'est un clip qui manque.
+⭐ **Le contrôle 1 est le seul qui voie une scène TRONQUÉE** : un rendu qui s'arrête à
+l'écran 11 sur 15 sort un MP4 parfaitement valide, simplement plus court, et rien d'autre
+ne le dit.
+⭐ **Le contrôle 3 ne se contente pas de la présence** : une piste présente mais tronquée
+est exactement ce que « présence » laisse passer. On compare sa durée à celle de la vidéo.
+⛔ **Le contrôle 4 regarde les WAV et les MARQUES, pas le JSON de la voix** —
+`voix-sinus-tous-les-wav.sh --refaire` les régénère sans toucher au JSON.
+
+## 13.3 ✅ Et l'image, parce que les cinq contrôles n'en disent rien
+
+Deux écrans de fin extraits du **HD** et regardés à 1 300 px :
+- `11-abonne` : « Entraîne-toi sur / eleveai.fr / Abonne-toi ! / @eleveai974 », rien de
+  coupé, le cadre bleu entier, Ti-Margo en place ;
+- `10-finale` « Ce que tu as appris » : les 5 lignes, les pastilles bleues, et **les
+  indices `x₀` comme les `π` et les tirets cadratins se rendent** en 1080p.
+
+⛔ Ce que ça ne prouve pas : deux écrans sur quinze. Le reste du contrôle d'image a été
+fait sur la planche `-ql` (§ 12.6), et c'est la méthode — *tout se contrôle en `-ql`, le
+HD seulement quand on est certain*.
+
+## 13.4 ⛔ CE QUI RESTE
+
+1. **Les sept autres HD, un par un**, lancés par le chef d'orchestre. Après chacun :
+   `controler-hd-sinus-cosinus.py <clé>`, et si un contrôle échoue **on arrête la série**.
+   ⚠️ Pour un short, le script pose `-r 1080,1920` tout seul — sans lui, `-qh` rend du
+   paysage, le rendu réussit et le MP4 a l'air normal.
+2. ⏳ Les deux arbitrages d'**écriture** (titres de S3 et de E4 `03-theoreme`) : toujours
+   ouverts, toujours pour Frédéric, **et aucun ne coûte un WAV**.
+3. Puis seulement : vignettes, R2, les clés dans `videos-r2.json` par **union de clés**,
+   le déploiement, les URL en 200 — et **en tout dernier** `notion_ressources`.
+
+⛔ Toujours rien poussé, rien sur R2, rien au registre, aucune publication YouTube.
