@@ -22,7 +22,7 @@ FILMS['add-sous-defi']=function(outils){
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tTrain=mc('train'), t60=mc('soixante'), t20=mc('Vingt'), t15=mc('quinze'), tCombienC=mc('Combien'), tDis=mc('Dis-le');
   const finTitre=tMon-.08;
 
-  function boite(c,x,y,u){ if(u<=0) return; c.fillStyle=`rgba(33,37,41,${.8*Math.min(1,u)})`; c.beginPath(); c.roundRect(x-165,y-95,330,190,26); c.fill(); }
+  function boite(c,x,y,u){ if(u<=0) return; c.fillStyle=`rgba(33,37,41,${.8*Math.min(1,u)})`; c.beginPath(); c.roundRect(x-182,y-95,364,190,26); c.fill(); }
   function pastille(c,txt,x,y,coul){ c.fillStyle=coul; c.beginPath(); c.arc(x,y,30,0,7); c.fill(); ecrire(c,txt,x,y+2,40,'#212529'); }
   /* le pommier : un tronc, un feuillage rond, n pommes dessus ; tombe = pommes qui tombent (0 → 1) */
   const POM=[...Array(40)].map((_,i)=>{ const a=i*2.39996, rr=Math.sqrt((i+.5)/40); return [Math.cos(a)*rr,Math.sin(a)*rr]; });
@@ -55,7 +55,7 @@ FILMS['add-sous-defi']=function(outils){
       if(!enRep||T<tR40){ if(T>=tQCombien) ecrire(c,'?',845,400,180*(.92+.08*Math.sin(T*4))*zoom(T,tQCombien,.5),CRAIE.jaune); }
       else { if(T>=tR40){ pastille(c,'1',680,280,CRAIE.r0); formuleE(c,T,875,280,['40','−','9','=','31'],[tR40,tMoins,tNeuf,tR31,tR31],50); }
         if(T>=tR31b){ pastille(c,'2',680,400,CRAIE.r1); formuleE(c,T,875,400,['31','−','11','=','20'],[tR31b,tMoins2,tOnze,tR20,tR20],50); }
-        if(T>=tR20){ bandeauE(c,845,580,340,96,zoom(T,tR20,.4)); ecrire(c,'20 pommes',845,580,58*zoom(T,tR20,.4),CRAIE.ok); } } }
+        if(T>=tR20){ bandeauE(c,845,580,390,96,zoom(T,tR20,.4)); ecrire(c,'20 pommes',845,580,52*zoom(T,tR20,.4),CRAIE.ok); } } }
     tab.maj();
   }
 
