@@ -66,7 +66,7 @@ FILMS['complements']=function(outils){
 
   /* la droite des nombres 60 → 100 */
   const X=n=>84+(n-60)*22, DY=470;
-  function droite(c,T){ droiteG_cmp(c,X(60),22,DY,60,100,[60,64,70,80,90,100],{taille:60,hi:{64:CRAIE.jaune,70:CRAIE.r1,100:CRAIE.ok}});
+  function droite(c,T){ droiteG_cmp(c,X(60),22,DY,60,100,[64,70,80,90,100],{taille:60,hi:{64:CRAIE.jaune,70:CRAIE.r1,100:CRAIE.ok}});
     bondE_cp(c,X(64),X(70),DY,100,entreE(T,t64a,t70a),CRAIE.r1,'6',zoom(T,t6a,.5),54);
     bondE_cp(c,X(70),X(100),DY,170,entreE(T,t70b,t100b),CRAIE.r0,'30',zoom(T,t30b,.5),58); }
 
@@ -92,10 +92,10 @@ FILMS['complements']=function(outils){
     const pastille=(txt,t,coul)=>{ const z=zoom(T,t,.5); if(z<=0) return; bandeauE(c,400,420,180*Math.min(1,z),104,Math.min(1,z)); ecrire(c,txt,400,422,76*Math.min(1.1,z),coul); };
     if(T>=t340Q&&!rep) pastille('340',t340Q,CRAIE.jaune);
     if(rep&&T>=t400r) pastille('400',t400r,CRAIE.ok);
-    if(T>=tManqueQ2&&!rep) ecrire(c,'?',270,420,120*zoom(T,tManqueQ2,.5),CRAIE.jaune);
+    if(T>=tManqueQ2&&!rep) ecrire(c,'?',248,420,120*zoom(T,tManqueQ2,.5),CRAIE.jaune);
     bandeauE(c,258,80,510,104,rep?1:entreE(T,t340Q-.2,t340Q+.1));
-    if(!rep||T<t340r) formuleM(c,T,258,80,['340','→','400',':','?'],[t340Q,tAQ2,t400Q,tManqueQ2,tManqueQ2],62,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
-    else formuleM(c,T,258,80,['340','+','60','=','400'],[t340r,tP2b,t60r,t400r,t400r],62,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
+    if(!rep||T<t340r) formuleM(c,T,258,80,['340','→','400',':','?'],[t340Q,tAQ2,t400Q,tManqueQ2,tManqueQ2],56,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
+    else formuleM(c,T,258,80,['340','+','60','=','400'],[t340r,tP2b,t60r,t400r,t400r],56,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
     if(rep&&T>=tQd){ bandeauE(c,262,630,510,100,entreE(T,tQd-.2,tQd+.1));
       if(T<tUne) formuleM(c,T,262,630,['4 d','+','6 d','=','10 d'],[tQd,tP2,tSixd,tDixd,tDixd],56,[CRAIE.r1,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r1]);
       else formuleM(c,T,262,630,['10 d','=','1 c'],[tUne,tUne,tCentaine2],72,[CRAIE.r1,CRAIE.blanc,CRAIE.r2]); } }
@@ -103,15 +103,15 @@ FILMS['complements']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       const L=[['1.',"je vais d'abord à la dizaine",mA('Je')],['2.','puis à la centaine',mA('Puis')],['3.',"j'ajoute les bonds",mA("J'ajoute")]];
-      L.forEach(([n,s,t],k)=>{ if(T<t) return; const y=220+k*150; ecrire(c,n,110,y,66*zoom(T,t,.4),CRAIE.jaune); ecrire(c,s,150,y,60*zoom(T,t,.12),CRAIE.blanc,'left'); });
+      L.forEach(([n,s,t],k)=>{ if(T<t) return; const y=220+k*150; ecrire(c,n,110,y,66*zoom(T,t,.4),CRAIE.jaune); ecrire(c,s,172,y,60*zoom(T,t,.12),CRAIE.blanc,'left'); });
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
 
     if(T<dz){ salle(c,T);
-      if(T>=tCent0){ bandeauE(c,410,80,800,120,entreE(T,tCent0-.2,tCent0+.1)); ecrire(c,'il faut 100 chaises',410,80,80*zoom(T,tCent0,.4),CRAIE.ok); }
-      if(T>=t64_0) rondNombreE(c,'64',882,80,60,{z:zoom(T,t64_0,.5)});
-      if(T>=tCombien0) ecrire(c,'?',1003,80,116*zoom(T,tCombien0,.5),CRAIE.jaune);
+      if(T>=tCent0){ bandeauE(c,410,80,780,120,entreE(T,tCent0-.2,tCent0+.1)); ecrire(c,'il faut 100 chaises',410,80,80*zoom(T,tCent0,.4),CRAIE.ok); }
+      if(T>=t64_0) rondNombreE(c,'64',900,80,60,{z:zoom(T,t64_0,.5)});
+      if(T>=tCombien0) ecrire(c,'?',1012,80,116*zoom(T,tCombien0,.5),CRAIE.jaune);
       tab.maj(); return; }
     droite(c,T);
     if(T<to){
