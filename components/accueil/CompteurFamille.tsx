@@ -84,9 +84,17 @@ function ApercuBilan() {
         <span className="flex items-center gap-1.5 font-black text-slate-900"><Mail className="h-4 w-4 text-sky-700" aria-hidden="true" /> La semaine de Léa, CE2</span>
         <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-sky-800 ring-1 ring-sky-200">exemple</span>
       </p>
+      {/* 29/11 soir, Frédéric : « il manque résultats envoyés par email ». Vrai : le compte
+          rendu part le dimanche (vercel.json → /api/suivi/compte-rendu/envoi). */}
+      <p className="mt-0.5 text-xs font-bold text-sky-800">Les résultats, envoyés aux parents par e‑mail chaque dimanche</p>
       <p className="mt-1.5"><span className="font-black">Cette semaine :</span> 4 jours, 62 questions, 81 % de réponses justes.</p>
       <p className="mt-1"><span className="font-black text-amber-700">À revoir :</span> la soustraction posée avec retenue (3 justes sur 5).</p>
       <p className="mt-1"><span className="font-black text-emerald-700">Acquis :</span> les doubles et les moitiés.</p>
+      {/* 29/11 soir : comme la ligne « Asie » du triptyque du prof, une PREUVE que ça marche
+          (le compte rendu hebdomadaire aux parents d'i-Scream Home Learn, Corée). */}
+      <p className="mt-2 border-t border-sky-200 pt-2 text-xs font-bold text-slate-500">
+        Le bilan que reçoivent les parents en Corée, chaque semaine.
+      </p>
     </div>
   );
 }
