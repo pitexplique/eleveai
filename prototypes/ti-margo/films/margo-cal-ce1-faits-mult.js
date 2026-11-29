@@ -81,7 +81,7 @@ FILMS['faits-mult']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
 
-  poserMiniature(outils,q+1.6,'200 + 200 :<br>combien<br>d\'arbres ?',ardoiseMini([['double','#ffd43b'],['de 200 = ?']]));
+  poserMiniature(outils,q+1.6,'200 + 200 :<br>combien<br>d\'arbres ?',ardoiseMini([['200 + 200','#ffd43b'],['= ?']]));
   return { clips,FIN,titre:'Les arbres du forestier',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,
