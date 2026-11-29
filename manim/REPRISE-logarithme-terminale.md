@@ -1181,7 +1181,8 @@ titre ne contient ni « 1 », ni « 0 », ni « −1 ».
 | le socle short | `manim/scripts/terminale/ln_ecrans_short.py` | ✅ **383 lignes**, recopié de `trigo_ecrans_short.py`, emprunte la boîte à miroir |
 | E1 paysage | `manim/scripts/terminale/ln_definition.py` | ✅ **écrit, dry run propre, planche `-ql` REGARDÉE** |
 | E2 paysage | `manim/scripts/terminale/ln_proprietes.py` | ✅ **écrit, dry run propre (15 écrans · 17 `AUDIT-TARD` · 0 BORD · 0 SERRE), planche REGARDÉE**, plus les deux écrans de réponse revus en plein écran |
-| E3 … E6, S1 … S6 | — | ⏳ **pas écrits** |
+| E3 paysage | `manim/scripts/terminale/ln_deriver.py` | ✅ **écrit, dry run propre (15 écrans · 18 `AUDIT-TARD` · 0 BORD · 0 SERRE), planche REGARDÉE**, `01` refait après la planche |
+| E4 … E6, S1 … S6 | — | ⏳ **pas écrits** |
 
 ## 10.2 ⛔ CE QUI N'EXISTE PAS, ET QU'IL NE FAUT PAS CROIRE FAIT
 
@@ -1531,3 +1532,55 @@ logarithme de 2 »). ⭐ Une ancre se **recopie** depuis le JSON, elle ne se ret
 
 **E3 (`ln_deriver.py`)**, son dry run, sa planche regardée. Puis E4, E5, E6, puis les six
 shorts. ⛔ Pas de lot. ⛔ Et avant le premier écran de réponse de E3 : relire le § 12.1.
+
+---
+
+# 13. E3 — le défaut qu'aucun instrument ne peut voir : un trait TROP PETIT
+
+Dry run : **15 écrans · 18 `AUDIT-TARD` · 0 `BORD` · 0 `SERRE`**. Planche regardée,
+`01-situation` entièrement refait, puis revu en plein écran.
+
+## 13.1 ⛔⛔ LA FIGURE ÉTAIT JUSTE, ET ELLE NE MONTRAIT RIEN
+
+`01-situation` portait la courbe s(x) = 200 ln x de 0 à 110 parties, avec les deux
+marches dessinées dessus — de la 4ᵉ à la 5ᵉ, et de la 99ᵉ à la 100ᵉ. **À la planche,
+les deux marches étaient invisibles.** Une partie sur 110, c'est 0,9 % de la largeur du
+repère : un trait d'un pixel. Le gain de 2 points sur une échelle de 1 000 en est 0,2 %
+de la hauteur.
+
+⚠️ **Et aucun instrument ne pouvait le dire.** `BORDS=1` surveille ce qui **dépasse**,
+`SERRE` ce qui se **touche** ; **rien ne surveille ce qui est trop petit pour être vu**.
+Le dessin était mathématiquement exact — c'est bien là que sont les marches — et
+totalement muet. Or l'écran repose entièrement sur elles : la voix dit « regarde deux
+marches ».
+
+⭐ **La correction n'est pas de grossir le trait, c'est de changer de figure.** Les deux
+marches sont maintenant côte à côte, à la **même largeur** et à la **même échelle
+verticale**. Les gains sont recalculés, pas écrits à la main : 200(ln 5 − ln 4) = **44,6**
+et 200(ln 100 − ln 99) = **2,0**. Le rapport de 22 devient le sujet de l'image, et c'est
+mot pour mot ce que la voix raconte : *même largeur, deux hauteurs qui n'ont rien à voir.*
+
+⭐⭐ **La famille de défaut à retenir pour E4 à E6 et les six shorts** : *une figure peut
+être exacte et ne rien montrer.* Les trois défauts trouvés à l'image depuis le début de
+la série sont tous de cette famille large — un texte par-dessus une figure (E1), un texte
+par-dessus des cartes (E2), un trait trop petit (E3). **Aucun n'était un défaut de
+calcul, et aucun n'a été vu par un instrument.**
+
+## 13.2 Les deux autres corrections
+
+- ⛔ **`BORDS=1` a parlé, lui, sur les graduations** : l'axe vertical de `01` portait
+  200, 600, 1000 — des nombres à trois et quatre chiffres, posés **à gauche** de l'axe.
+  Avec le centre des autres écrans, « 1000 » partait à x = −7,0, au-delà de la marge
+  (−6,68). ⭐ La place d'un repère dépend de **la largeur de ses étiquettes**, pas
+  seulement de sa propre largeur ; les autres écrans graduent 1, 2, 3 et ne posent pas
+  le problème.
+- ⚠️ L'énoncé de `07` arrivait au ras du bord droit de la colonne à 30 px. `BORD` ne
+  criait pas (on était dans la marge), mais à l'image ça se lit comme un texte coupé.
+  Passé à 28 px.
+
+## 13.3 Ce que la règle de E2 a évité
+
+Le § 12.1 (dans un écran de réponse, la colonne de droite appartient aux cartes) a été
+appliqué **dès l'écriture** de `04b` et `07b` : commentaire à gauche, rappel de la
+question effacé. **Les deux écrans sont sortis propres du premier coup.** C'est la
+première fois qu'une leçon de cette série se paie une fois et pas deux.
