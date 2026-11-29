@@ -93,9 +93,9 @@ FILMS['fois-10']=function(outils){
       if(!barres){ const t=t8Q+k*.06; if(T>=t) cubeUniteE(c,85+(k%4)*100,k<4?450:560,66,zoom(T,t,.4),rep&&T>=tH1?.8:0); }
       else barreDixE(c,x,560,40,zoom(T,tDev4+k*.06,.4),T>=tDz4&&T<t80+.6?.6:0); }
     if(T>=t8Q&&!barres) rondNombreE(c,'8',235,300,48,{z:zoom(T,t8Q,.5)});
-    bandeauE(c,250,80,460,104,rep?1:entreE(T,t8Q-.2,t8Q+.1));
+    bandeauE(c,250,80,480,104,rep?1:entreE(T,t8Q-.2,t8Q+.1));
     const fini=rep&&T>=t80;
-    formuleM(c,T,250,80,['8','×','10','=',fini?'80':'?'],[t8Q,tFoisQ,tDixQ,tDixQ+.3,fini?t80:tDixQ+.3],72,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,fini?CRAIE.ok:CRAIE.jaune]);
+    formuleM(c,T,250,80,['8','×','10','=',fini?'80':'?'],[t8Q,tFoisQ,tDixQ,tDixQ+.3,fini?t80:tDixQ+.3],64,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,fini?CRAIE.ok:CRAIE.jaune]);
     if(rep&&T>=tH1){ bandeauE(c,250,650,420,90,entreE(T,tH1-.2,tH1+.1)); formuleM(c,T,250,650,['8 u','→','8 d'],[tH1,tDev4,tDz4],62,[CRAIE.r0,CRAIE.blanc,CRAIE.r1]); } }
 
   /* question 2 : 45 × 10 dans un petit tableau c d u */
@@ -106,9 +106,9 @@ FILMS['fois-10']=function(outils){
         chiffreSautE_10(c,T,'4',X.d,X.c,Y,tDev5,tQ4b+.2,120,T>=tQ4b?CRAIE.r2:CRAIE.blanc);
         chiffreSautE_10(c,T,'5',X.u,X.d,Y,tDev5b,tC5b+.2,120,T>=tC5b?CRAIE.r1:CRAIE.blanc);
         if(T>=tQ4c) ecrire(c,'0',X.u,Y,120*zoom(T,tQ4c,.4),CRAIE.ok); } }
-    bandeauE(c,250,80,470,104,rep?1:entreE(T,t45Q-.2,t45Q+.1));
+    bandeauE(c,252,80,490,104,rep?1:entreE(T,t45Q-.2,t45Q+.1));
     const fini=rep&&T>=t50r;
-    formuleM(c,T,250,80,['45','×','10','=',fini?'450':'?'],[t45Q,tFoisQ2,tDixQ2,tDixQ2+.3,fini?t50r:tDixQ2+.3],64,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,fini?CRAIE.ok:CRAIE.jaune]); }
+    formuleM(c,T,252,80,['45','×','10','=',fini?'450':'?'],[t45Q,tFoisQ2,tDixQ2,tDixQ2+.3,fini?t50r:tDixQ2+.3],58,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,fini?CRAIE.ok:CRAIE.jaune]); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
