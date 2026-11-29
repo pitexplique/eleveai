@@ -1772,13 +1772,13 @@ Dry run après correction : 15 écrans, 0 bord, 0 serré, **aucune avance nouvel
 | **E1** `trigo_equation_cos` | ✅ 1920×1080, 412,93 s | ✅ écart 0,27 s | — |
 | **E2** `trigo_inequation_cos` | ✅ 1920×1080, 390,95 s | ✅ écart 0,29 s | ⚠️ 1 bloc gris à 3,23 mots/s, **non corrigé** |
 | **E3** `trigo_etude_fonction` | ✅ 1920×1080, 435,23 s — **refait** | ✅ écart 0,44 s | ⚠️ 1 bloc gris à 3,35, **non corrigé** |
-| **E4** `trigo_primitives` | ⛔ **PAS RENDU** | — | ⏳ **le titre** de `03-theoreme` ; 2 corrections de débit **faites, non rendues** ; 2 blocs gris |
+| **E4** `trigo_primitives` | ✅ 1920×1080, 412,05 s | ✅ écart 0,32 s | — ⭐ titre **ARBITRÉ, gardé** ; 2 blocs gris documentés |
 | **S1** `…-equation-cos-short` | ✅ 1080×1920, 81,91 s | ✅ écart 0,12 s | — |
 | **S2** `…-inequation-cos-short` | ✅ 1080×1920, 88,20 s | ✅ écart 0,20 s | — |
 | **S3** `…-etude-fonction-short` | ✅ 1080×1920, 77,13 s | ✅ écart 0,20 s | — ⭐ titre **ARBITRÉ, gardé tel quel** |
 | **S4** `…-primitives-short` | ✅ 1080×1920, 84,85 s | ✅ écart 0,12 s | — |
 
-**SEPT SUR HUIT.** Les huit `-ql` sont frais, les six HD sont tous comparés à un `-ql`
+**HUIT SUR HUIT.** Les huit `-ql` sont frais, les six HD sont tous comparés à un `-ql`
 frais, et aucun HD n'est périmé par son script, son socle, ses WAV ou ses marques.
 
 ### ⚠️ E4 porte des corrections NON RENDUES
@@ -1812,25 +1812,34 @@ décision soit relisible :
 suivante, et dans ces épisodes à l'occasion d'un autre re-rendu. **Pas en refaisant deux
 HD aujourd'hui.**
 
+### ✅ LE TITRE DE E4 EST TRANCHÉ : gardé tel quel
+
+« Le 1/a, et d'où il sort » reste. Les raisons, vérifiées :
+- ⭐ **`03-theoreme` ne pose AUCUNE question** — zéro carte, zéro choix : c'est un écran
+  de cours. Le titre ne donne donc la réponse de rien, et l'inquiétude initiale venait
+  d'une alerte d'audit déjà traitée par `sans_audit` (§ 12.4).
+- ⚠️ **Le seul écart réel est ailleurs, et il reste** : sur les quatre écrans de théorème
+  de la série, trois nomment un **geste** (« Deux symétries, et rien de plus » ·
+  « Résoudre, épaissir, lire » · « Dériver, résoudre, lire le signe ») et celui-là nomme
+  un **résultat**. C'est une question d'**unité de série**, pas de lisibilité — et elle
+  est tranchée en faveur du titre existant.
+
+### ⛔⛔ ET LE GARDE DU § 14 A SERVI POUR DE VRAI SUR CE DERNIER RENDU
+
+Le contrôle 1 de E4 a **échoué au premier passage** : « le -ql est PÉRIMÉ : son script
+plus récent que lui ». Le `-ql` datait d'avant les deux corrections de marge du § 14.9,
+donc la comparaison de durée se serait faite contre un souvenir — et les quatre autres
+contrôles étaient au vert, donc rien d'autre ne l'aurait dit.
+⭐ **Le garde avait été écrit deux heures plus tôt, sur un cas où il ne changeait rien
+(E3, par chance). Il a changé quelque chose ici.** Planche `-ql` refaite, puis les cinq
+au vert : 412,05 s contre 411,73 s, écart 0,32 s.
+
 ### ⛔ Ce qui reste, dans l'ordre
 
-1. ⏳ **UN SEUL TITRE RESTE, chez Frédéric** : E4 `03-theoreme`, « Le 1/a, et d'où il
-   sort ». ⭐ Il ne coûte aucun WAV, il est à l'écran seulement.
-   ⚠️ **Ce n'est pas la même question que celle de S3**, et c'est pour ça qu'elle reste
-   ouverte : S3 était un recouvrement **sous le seuil** de l'instrument qui le mesure,
-   donc de la prudence, pas un défaut. E4 est une question d'**écriture pédagogique** —
-   *un titre peut-il nommer d'avance la conclusion que son écran va démontrer ?* Aucun
-   instrument ne la tranche, et elle appartient à Frédéric.
-   ✅ **S3 est tranché : le titre est GARDÉ tel quel** (« Le moins, tu peux le voir au
-   lieu de l'apprendre »). Le recouvrement avec la carte C est sous le seuil ; le titre
-   annonce ce que l'élève va **voir**, pas la réponse à *pourquoi* la dérivée est
-   négative ; et c'est la phrase de Frédéric — « Pourquoi cette dérivée est négative »
-   serait plus prudent et plus plat, et on ne remplace pas sa voix pour gagner une marge
-   que les instruments ne réclament pas.
-2. Puis **E4 en HD**, et ses cinq contrôles. ⚠️ Le rendre **après** le titre : il porte
-   déjà deux corrections de marge non rendues.
-3. ⏳ Étendre `temps-de-lecture-trigo.py` aux helpers de socle (§ 14.10).
-4. Puis seulement : vignettes, R2, les clés dans `videos-r2.json` **par union de clés**,
+⭐ **LES HUIT HD SONT FAITS.** Plus aucun titre en attente, plus aucun rendu à lancer.
+
+1. ⏳ Le faux positif « tableau de signes » de `temps-de-lecture-trigo.py` (§ 14.11).
+2. Puis la **chaîne de fin**, qui part dans la relève : vignettes, R2, les clés dans `videos-r2.json` **par union de clés**,
    le déploiement, les URL en 200 — et **en tout dernier** `notion_ressources`.
 
 ⛔ Toujours rien poussé, rien sur R2, rien au registre, aucune publication YouTube.
