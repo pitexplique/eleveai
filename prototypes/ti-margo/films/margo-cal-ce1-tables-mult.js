@@ -36,9 +36,9 @@ FILMS['tables-mult']=function(outils){
   /* commentaire : trois enfants, les deux mains levées (10 doigts chacun) */
   function commentaire(c,T){ c.fillStyle='#2f4858'; c.fillRect(0,0,1056,720);
     [176,528,880].forEach((x,k)=>{ const t=tTroisC+k*.25; if(T<t) return; const z=zoom(T,t,.4);
-      mainLeveeE(c,x-78,570,2.05*Math.min(1.1,z),5,['#ff6b6b','#4dabf7','#51cf66'][k],{droite:false});
-      mainLeveeE(c,x+78,570,2.05*Math.min(1.1,z),5,['#ff6b6b','#4dabf7','#51cf66'][k],{droite:true});
-      if(T>=tDixC) rondNombreE(c,'10',x,660,46,{z:zoom(T,tDixC+k*.15,.5)}); });
+      mainLeveeE(c,x-78,525,2.05*Math.min(1.1,z),5,['#ff6b6b','#4dabf7','#51cf66'][k],{droite:false});
+      mainLeveeE(c,x+78,525,2.05*Math.min(1.1,z),5,['#ff6b6b','#4dabf7','#51cf66'][k],{droite:true});
+      if(T>=tDixC) rondNombreE(c,'10',x,664,48,{z:zoom(T,tDixC+k*.15,.5)}); });
     bandeauE(c,528,80,620,120,entreE(T,tTroisC-.2,tTroisC+.1));
     formuleM(c,T,528,80,['3','×','10','=','?'],[tTroisC,tFoisC,tDixC,tDixC+.3,tDixC+.3],96,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]); }
 
