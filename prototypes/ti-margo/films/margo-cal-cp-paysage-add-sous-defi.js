@@ -135,9 +135,9 @@ FILMS['add-sous-defi']=function(outils){
     if(T>=q2){ oeufs(c,T); tab.maj(); return; }
     if(T>=q1){ etable(c,T); tab.maj(); return; }
     if(T>=ast){ /* ça augmente ? ça diminue ? */
-      if(T>=ast+.1){ const z=zoom(T,ast+.1,.4); fleche(c,300,560,240,CRAIE.ok); ecrire(c,'+',300,640,120*z,CRAIE.ok); fleche(c,760,200,520,CRAIE.faux); ecrire(c,'−',760,640,120*z,CRAIE.faux); }
-      if(T>=tAug-.2) ecrire(c,'ça augmente ?',300,130,70*zoom(T,tAug-.2,.4),CRAIE.ok);
-      if(T>=tDim-.2) ecrire(c,'ça diminue ?',760,130,70*zoom(T,tDim-.2,.4),CRAIE.faux);
+      if(T>=ast+.1){ const z=zoom(T,ast+.1,.4); fleche(c,270,560,240,CRAIE.ok); ecrire(c,'+',270,640,120*z,CRAIE.ok); fleche(c,790,200,520,CRAIE.faux); ecrire(c,'−',790,640,120*z,CRAIE.faux); }
+      if(T>=tAug-.2) ecrire(c,'ça augmente ?',270,130,60*zoom(T,tAug-.2,.4),CRAIE.ok);
+      if(T>=tDim-.2) ecrire(c,'ça diminue ?',790,130,60*zoom(T,tDim-.2,.4),CRAIE.faux);
       tab.maj(); return; }
 
     ferme(c,T);
