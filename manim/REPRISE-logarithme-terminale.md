@@ -1180,7 +1180,8 @@ titre ne contient ni « 1 », ni « 0 », ni « −1 ».
 | le socle paysage | `manim/scripts/terminale/ln_ecrans.py` | ✅ **1047 lignes**, recopié de `trigo_ecrans.py`, bloc cercle jeté, bloc miroir neuf |
 | le socle short | `manim/scripts/terminale/ln_ecrans_short.py` | ✅ **383 lignes**, recopié de `trigo_ecrans_short.py`, emprunte la boîte à miroir |
 | E1 paysage | `manim/scripts/terminale/ln_definition.py` | ✅ **écrit, dry run propre, planche `-ql` REGARDÉE** |
-| E2 … E6, S1 … S6 | — | ⏳ **pas écrits** |
+| E2 paysage | `manim/scripts/terminale/ln_proprietes.py` | ✅ **écrit, dry run propre (15 écrans · 17 `AUDIT-TARD` · 0 BORD · 0 SERRE), planche REGARDÉE**, plus les deux écrans de réponse revus en plein écran |
+| E3 … E6, S1 … S6 | — | ⏳ **pas écrits** |
 
 ## 10.2 ⛔ CE QUI N'EXISTE PAS, ET QU'IL NE FAUT PAS CROIRE FAIT
 
@@ -1449,3 +1450,54 @@ devient sèche, et il ne le dira jamais. Les coupes de ce tour ont porté sur le
 et les relances, **jamais sur un fait** : chaque nombre, chaque vérification d'arrondi et
 chaque justification de leurre est encore là — c'est le contrôleur d'arithmétique,
 toujours à 420/420, qui le prouve.
+
+---
+
+# 12. E2 — ce que la planche a trouvé (29/11/2026, fin de session)
+
+Dry run : **15 écrans · 17 `AUDIT-TARD` · 0 `BORD` · 0 `SERRE`**.
+Planche regardée, puis `04b` et `07b` ré-examinés **en plein écran** après correction.
+
+## 12.1 ⛔⛔ LA LEÇON DE E2, ET ELLE VAUT POUR LES DIX ÉPISODES QUI RESTENT
+
+**Dans un écran de réponse, la colonne de droite appartient aux cartes.**
+
+Sur `04b` **et** sur `07b`, trois lignes de commentaire posées par `col()` se sont
+écrites **par-dessus les cartes B et C** — qui restent à l'écran, puisque c'est leur
+rôle de montrer laquelle est la bonne. Le texte rouge des leurres était illisible,
+superposé au texte gris des cartes qu'il commentait.
+
+⚠️ **Et aucun instrument ne l'a dit.** `BORDS=1` n'a rien vu : rien ne dépassait du
+cadre. `SERRE` n'a rien vu non plus, parce que les cartes de choix ne sont pas dans le
+registre des textes posés. **C'est un recouvrement, pas un débordement**, et c'est une
+famille de défaut que seule l'image sort.
+
+⭐ **La règle pour la suite**, écrite dans les deux méthodes corrigées :
+1. dans un `*b-reponse`, **tout commentaire va à gauche** (`gauche()`, jamais `col()`) ;
+2. **le rappel posé par l'écran de question s'efface** — sinon il reste sous le nouveau
+   texte. L'écran de question le renvoie maintenant à l'écran de réponse, exprès pour
+   qu'il puisse être effacé.
+
+⭐⭐ C'est la **même famille** que le défaut n° 3 de E1 (`04b` écrivait par-dessus la
+figure de sa question) : *un écran de réponse ne fait pas de `clear()`, il hérite de
+tout ce que sa question a posé.* Deux épisodes, deux fois le même oubli, deux fois
+trouvé à l'image et jamais par un instrument. ⛔ **À relire avant d'écrire le premier
+écran de réponse de E3.**
+
+## 12.2 L'autre trouvaille : un garde-fou qui parle
+
+`02-idee` empile ln 2 sur ln 3 et doit tomber sur **ln 6** — donc l'abscisse 6 doit être
+dans le cadre, et la fenêtre standard s'arrête à 4,2. Le premier jet gardait la fenêtre
+par défaut : **`m_bout_a_bout` a refusé de dessiner**, en disant l'abscisse fautive et la
+fenêtre. ⭐ Un garde-fou qui parle vaut un dessin faux qu'on ne voit pas. Les fenêtres de
+E2 sont donc calculées écran par écran (7 pour `02`, 9 pour `04b`, 6 pour `07`), et
+**chacune reste carrée** — `miroir()` le vérifie et lève sinon.
+
+Et un troisième, moins cher : `au_mot` a refusé une ancre absente de la voix
+(« logarithme de 8 divisé par **le** logarithme de 2 », là où la voix dit « divisé par
+logarithme de 2 »). ⭐ Une ancre se **recopie** depuis le JSON, elle ne se retape pas.
+
+## 12.3 Le prochain geste
+
+**E3 (`ln_deriver.py`)**, son dry run, sa planche regardée. Puis E4, E5, E6, puis les six
+shorts. ⛔ Pas de lot. ⛔ Et avant le premier écran de réponse de E3 : relire le § 12.1.
