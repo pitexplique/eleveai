@@ -1992,9 +1992,15 @@ fin de la voix, et a passé la question ici. **Voici la mesure chez nous, sur le
 | 0,8 s | 6 | `10-finale` |
 | 1,4 s | 6 | `11-abonne` |
 
-⭐⭐ **Le chiffre à retenir : sur les 72 écrans de cours et de correction, l'écran se
-ferme 0,5 à 0,6 s après la voix. Aucun n'en laisse davantage.** Identique à la série
-sinus — c'est la même propriété du même socle, recopié.
+✅ **Et les 36 écrans des six shorts, mesurés de même** (socle `ln_ecrans_short.py`) :
+**6 à 0,2 s** (les questions, suivies d'un compte à rebours de 3 s), **24 à 0,4 s**
+(accroche, image, réponse, commentaire), **6 à 1,0 s** (l'abonnement).
+
+⭐⭐ **Le chiffre à retenir, sur les 126 écrans des DOUZE épisodes : 108 se ferment
+entre 0,2 et 0,6 s après la voix.** Les 18 autres sont les finales et les pages
+d'abonnement (0,8 · 1,0 · 1,4 s), c'est-à-dire les écrans où il n'y a rien à relire.
+Sur les 72 écrans de cours et de correction des paysages, c'est 0,5 à 0,6 s, jamais
+plus. Identique à la série sinus — c'est la même propriété du même socle, recopié.
 
 ⭐ **Et la mesure apporte une précision que la série sinus n'avait pas faite** : les
 **18 écrans de question et de défi sont les SEULS où l'élève a vraiment le temps de
@@ -2297,3 +2303,264 @@ qu'un tofu aurait rendus en carré vide sans qu'aucun autre contrôle le dise.
    du § 18.6 à remonter dans `ln_ecrans_short.py`.
 6. ⚠️ **À relire aussi** : l'observation hors périmètre du § 17.10 (la phrase de fin de
    `REGLES.md` que ni les voix ni `page_abonnement` ne disent).
+
+---
+
+# 19. ⭐⭐ POUR LA RELÈVE — COMMENCE PAR ICI (29/11/2026, fin de soirée)
+
+> Cette note fait plus de 2 000 lignes parce qu'elle garde l'histoire des erreurs.
+> **Pour reprendre, ce § 19 suffit** ; les autres sections sont là quand un détail
+> manque. Tous les chiffres sont **mesurés sur l'état final**, jamais repris d'un
+> journal de travail.
+
+## 19.1 LES DOUZE ÉPISODES, ET LEUR FORMAT
+
+Les douze sont **écrits**, chacun avec un dry run propre et une planche `-ql`
+**regardée à l'image**. ⚠️ Les durées ci-dessous sont celles de films **MUETS** : sans
+WAV, `_duree_voix` est nul, donc `au_mot` ne fait rien, `attendre_voix` n'attend que sa
+marge, et chaque écran dure la somme de ses animations. **Elles ne se comparent pas
+aux durées prédites sur le texte** (§ 11.3).
+
+| | fichier · scène | format `-ql` | dry run | durée muette |
+|---|---|---|---|---|
+| **E1** | `ln_definition.py` · `LnDefinition` | 854 × 480 | 15 écrans · 12 `AUDIT-TARD` · **0 BORD · 0 SERRE** | 104,5 s |
+| **E2** | `ln_proprietes.py` · `LnProprietes` | 854 × 480 | 15 · 17 · **0 · 0** | 95,5 s |
+| **E3** | `ln_deriver.py` · `LnDeriver` | 854 × 480 | 15 · 18 · **0 · 0** | 101,1 s |
+| **E4** | `ln_equation_inequation.py` · `LnEquationInequation` | 854 × 480 | 15 · 10 · **0 · 0** | 90,1 s |
+| **E5** | `ln_limite.py` · `LnLimite` | 854 × 480 | 15 · 6 · **0 · 0** | 91,7 s |
+| **E6** | `ln_defi.py` · `LnDefi` | 854 × 480 | 15 · 9 · **0 · 0** | 93,3 s |
+| **S1** | `ln_definition_short.py` · `LnDefinitionShort` | **480 × 854** | 6 · 3 · **0 · 0** | 19,0 s |
+| **S2** | `ln_proprietes_short.py` · `LnProprietesShort` | **480 × 854** | 6 · 7 · **0 · 0** | 20,3 s |
+| **S3** | `ln_deriver_short.py` · `LnDeriverShort` | **480 × 854** | 6 · 4 · **0 · 0** | 19,4 s |
+| **S4** | `ln_equation_inequation_short.py` · `LnEquationInequationShort` | **480 × 854** | 6 · 8 · **0 · 0** | 20,1 s |
+| **S5** | `ln_limite_short.py` · `LnLimiteShort` | **480 × 854** | 6 · 2 · **0 · 0** | 18,8 s |
+| **S6** | `ln_defi_short.py` · `LnDefiShort` | **480 × 854** | 6 · 5 · **0 · 0** | 19,0 s |
+
+⛔ **Aucun WAV, aucun HD, le verrou de rendu jamais pris, rien sur R2, rien dans
+`lib/videos/videos-r2.json`, aucune ligne de coach, rien de poussé.** Tout est sur
+`poste2`, en local.
+
+## 19.2 ⭐⭐ CE QUE LE SOCLE DE SHORT A COÛTÉ — tu n'es pas la première à l'exercer, mais la deuxième
+
+`ln_ecrans_short.py` (383 l.) a été **recopié** du socle de la série sinus et n'avait
+**jamais tourné** avant les six shorts d'aujourd'hui. Voici tout ce qu'il a coûté, pour
+que personne ne le repaie.
+
+### Le défaut qui aurait fait échouer les six, et qu'aucun rendu n'aurait expliqué
+`commentaire()` ancrait sur `au_mot("Réponds en commentaire")` — la formule des voix de
+la série sinus. **Les six voix de celle-ci disent « Dis-le en commentaire ! »** :
+`ValueError` au premier `-ql`, six fois. Trouvé en **lisant les six clips
+`03-commentaire` d'affilée**, avant d'écrire le premier short.
+⭐⭐ Et la seconde moitié de la correction compte autant que la première : **l'écran
+aussi écrivait « Réponds »**. Corriger l'ancre seule aurait donné six shorts où la voix
+dit un mot et l'écran en écrit un autre — et **aucun instrument ne le voit**. L'ancre
+est passée à « en commentaire » (le morceau commun aux deux formulations), le texte à
+« Dis-le / en commentaire ! ».
+
+### Les quatre cotes du 9:16, mesurées une par une
+1. ⛔⛔ **`-r 480,854` n'est pas négociable, et c'est arithmétique.** `ShortSeconde`
+   impose `frame_width = 4,5` et `frame_height = 8,0`. Avec le drapeau : 480/4,5 =
+   **106,67** px par unité en largeur contre 854/8,0 = **106,75** en hauteur, égaux à
+   **0,08 %** — l'écrasement est *géométriquement impossible*, pas seulement invisible.
+   Sans lui, la toile fait 854 de LARGE sur 480 de haut : 190 contre 60, **facteur
+   3,2**, le repère devient une ellipse — **et le rendu réussit, la planche se
+   fabrique, elle ment**. (En HD : 1080/4,5 = 240 et 1920/8,0 = 240, exactement égaux.)
+2. ⛔⛔ **Manim range selon la HAUTEUR** : un short rendu en 480 × 854 sort dans
+   `854p15`, pas `480p15`. `planches-logarithme.sh` cherchait `480p15` pour tout le
+   monde. ⭐ Le garde « aucun MP4 produit » l'aurait attrapé — *mais seulement parce
+   qu'il existe* : avec un vieux MP4 16:9 à cet endroit, la planche aurait été refaite
+   à partir de LUI et aurait eu l'air normale. Corrigé, avec la mesure en commentaire.
+3. ⭐ **En 9:16, un texte occupe trois fois plus de largeur relative** (cadre de 4,5
+   contre 14,22), alors que sa hauteur ne change pas. Conséquences appliquées partout :
+   **les valeurs vont SOUS la figure, jamais contre leur trait**, et un **nom de courbe
+   se pose HORS de ce que la figure dessine** — pas « à côté de sa courbe ». Sur S1, le
+   circuit du rebond occupe toute la figure : « exp » collé à la graduation « 3 », puis,
+   après un premier déplacement, **sur le coin du carré du rebond**. La bonne place
+   était au-dessus du circuit.
+4. ⭐ **L'écran de question d'un short n'a ni titre ni échelle de ceintures : son haut
+   est vide.** Quand l'énoncé fait deux lignes, on remonte `y_tete` (2,55 à 2,60) au
+   lieu de rogner le texte. Les quatre shorts à énoncé d'une ligne gardent **2,18**,
+   comme les quatre shorts de sinus déjà rendus en HD.
+
+### ⛔⛔ La cote de la série sinus n'est pas transportable
+« La bande libre sous les trois cartes commence à y = −1,45 » a été mesurée sur SES
+écrans. Sur S3, dont l'énoncé tient sur deux lignes, les cartes descendent 0,42 plus
+bas et les commentaires s'écrivaient **par-dessus la carte C**.
+⭐ **Le remède n'est pas de recalculer la cote, c'est de ne plus la deviner** : un
+commentaire d'écran de réponse se pose **sous les cartes qu'on a** —
+`g.align_to(P(0, cartes.get_bottom()[1] − 0.30), UP)` — puis le suivant sous lui. C'est
+la règle `sous()` du socle paysage, qui existe pour exactement cette raison.
+⭐ **Et un garde-fou neuf, qui a parlé tout de suite** : trois lignes de `print` qui
+crient si le bloc descend sous −2,95 (Ti-Margo). Sur S3 il a annoncé **−3,86**, hors
+cadre — `BORDS=1` ne l'aurait pas vu. ⏳ **Il est local aux épisodes : à remonter dans
+`ln_ecrans_short.py` le jour où le socle repart.**
+
+### ⭐⭐ Et la règle neuve, celle qui vaut le plus : quand le miroir sert, et quand il coûte
+**Trois shorts sur six (S2, S4, S6) n'utilisent PAS `miroir()`.** Il est orthonormé par
+construction — il le doit, et il lève sinon — mais il impose alors la **même fenêtre
+sur les deux axes**. Mesuré sur S2 : pour voir l'abscisse 3 il fallait monter à
+l'ordonnée 3,6, alors que les trois hauteurs de l'écran valent 0,41, 0,69 et 1,10 —
+**l'action occupait 26 % du repère**, et la coïncidence des deux niveaux, qui est tout
+le propos, s'y lisait à peine.
+⭐ **Le miroir sert quand l'écran montre une SYMÉTRIE ou une DIAGONALE** (S1 le rebond,
+S3 le triangle qui bascule, S5 la course contre y = x) ; **sinon, un repère ajusté à ce
+qu'on montre** (`plan_axes`). ⛔ Imposer une contrainte là où elle ne sert pas coûte les
+trois quarts de la figure, et c'est « une figure exacte qui ne montre rien » sous une
+forme qu'aucun instrument ne nomme. ⚠️ Le prix est payé en clair : S2 perd le garde-fou
+de cadre de `m_bout_a_bout`, **réécrit en trois lignes dans l'épisode**, et il lève.
+
+## 19.3 ⛔ LES DOUZE TEXTES DE VOIX — ILS SONT VALIDÉS, ET ON NE LES COUPE PAS
+
+`manim/voix/terminale-ln-*.json` — **12 fichiers, 126 clips**. Les six paysages font
+15 clips, les six shorts en font 6.
+
+⛔⛔ **Les six shorts totalisent 1 420 mots, et ce total est le résultat d'une
+RESTAURATION, pas d'une écriture.** Ils avaient été coupés de **43 %** (−616 mots) pour
+tenir un plafond de 60 s tiré d'un étalon faux — huit shorts qui étaient *les huit
+premières lignes d'un `grep`*. Le chef a remesuré **56 shorts en ligne** (la famille va
+de 25,5 à 101,0 s), levé le plafond et **annulé la coupe**.
+
+⛔ **Ne les recoupe pas.** Ce qui était revenu n'était pas du remplissage : le mécanisme
+du rebond, la conclusion de la figure bout à bout, cinq leurres expliqués et chiffrés,
+le signe d'une dérivée — **et le domaine `]0 ; +∞[` disparu de l'énoncé d'une question**
+(S6), ce qui la désynchronisait du manifeste sans qu'aucun instrument le voie. Il est
+aujourd'hui à l'écran **et** dans la voix.
+⚠️ Trois shorts dépassent le plus long de la famille (101,0 s) de 9 à 14 s par la
+formule : `limite` 113,9 · `defi` 114,8 · `equation-inequation` 110,2. **Rien n'a été
+recoupé — c'est une décision de Frédéric**, et le gisement, s'il la prend, est le clip
+`02b-reponse`, qui pèse 30 à 39 % de ces trois-là parce qu'il explique les trois cartes.
+
+## 19.4 ⏳⏳ LA QUESTION OUVERTE — le temps de relecture, et c'est ICI qu'elle coûte zéro
+
+**Mesure, sur les 126 écrans des douze épisodes** (recensement des `attendre_voix` par
+l'AST, épisodes + socles) :
+
+| marge après la voix | écrans | lesquels |
+|---|---|---|
+| 0,2 s | 18 | les 12 questions-pauses des paysages et les 6 des shorts — ⭐ **mais suivies d'un compte à rebours** (5 s en paysage, 3 s en short) |
+| 0,3 s | 6 | `09-defi` (suivi du rebours de 5 s) |
+| **0,4 s** | **24** | tous les écrans de short sauf la question et l'abonnement |
+| **0,5 s** | **54** | tous les écrans de COURS d'un paysage : situation, idée, théorème, réponses, application, piège, rédaction |
+| 0,6 s | 6 | `09b-correction` |
+| 0,8 · 1,0 · 1,4 s | 18 | les finales et les abonnements — rien à y relire |
+
+⭐⭐ **108 écrans sur 126 se ferment entre 0,2 et 0,6 s après la voix.** Tout texte de
+cette série est donc **reconnu pendant que la voix le dit, jamais relu** : un élève qui
+voudrait reprendre une formule, un tableau de variations ou une rédaction de copie n'en
+a le temps sur **aucun** écran.
+⭐ **Et la précision que la série sinus n'avait pas faite** : les 18 écrans de question
+et de défi sont les **seuls** où l'élève a vraiment le temps, et ce n'est pas la marge
+qui le lui donne (0,2 à 0,3 s), **c'est le compte à rebours**. Les écrans qui en
+auraient le plus besoin — `03-theoreme` (les formules) et `08-rediger` (la copie à
+recopier) — sont à 0,5 s comme les autres.
+
+⛔⛔ **NON TRANCHÉ, ET IL NE FAUT PAS LE TRANCHER SANS FRÉDÉRIC.** Allonger la marge
+allonge les douze vidéos, et la durée a déjà coûté **deux consignes fausses** dans cette
+série (§ 11.3, § 15). ⭐ Mais **c'est la seule série où ça coûte zéro** : aucun HD n'est
+rendu. Le levier est un seul paramètre — la valeur par défaut de `attendre_voix`, ou une
+marge par type d'écran. Après les douze HD, ce serait douze rendus.
+
+## 19.5 LES INSTRUMENTS — la commande exacte, et ⭐ ce qu'ils NE couvrent PAS
+
+```
+# les contrôles, tous à code de sortie 0 sur l'état actuel
+python -X utf8 manim/poste2/controler-maths-logarithme.py              # 420 contrôles
+python -X utf8 manim/poste2/controler-maths-logarithme.py --etalon     # 4 familles
+python -X utf8 manim/poste2/ancres-logarithme.py                       # 239 ancres
+python -X utf8 manim/poste2/ancres-logarithme.py --etalon              # 3 cas
+python -X utf8 manim/poste2/glyphes-logarithme.py                      # 48 caractères
+python -X utf8 manim/poste2/glyphes-logarithme.py --etalon             # 3 fautes
+python -X utf8 manim/poste2/concordance-etiquettes-logarithme.py       # 24 paires
+python -X utf8 manim/poste2/concordance-etiquettes-logarithme.py --etalon
+python -X utf8 manim/poste2/duree-voix-logarithme.py                   # 12/12
+python -X utf8 manim/poste2/tirage-lettres-logarithme.py --etalon      # 3 contraintes
+
+# les planches -ql (⛔ aucun verrou HD pris ; les shorts sortent dans 854p15)
+bash manim/poste2/planches-logarithme.sh e5       # un paysage
+bash manim/poste2/planches-logarithme.sh s1       # un short, en -r 480,854
+bash manim/poste2/planches-logarithme.sh tout     # les douze
+
+# un dry run, ⚠️ comptes ANCRÉS EN DÉBUT DE LIGNE (« D'ABORD » contient « BORD »)
+PYTHONIOENCODING=utf-8 AUDIT=1 BORDS=1 python -m manim render -ql --disable_caching \
+  --dry_run manim/scripts/terminale/ln_limite.py LnLimite \
+  --media_dir manim/scripts/terminale/media > manim/poste2/dry-ln-e5.log 2>&1
+tr "\r" "\n" < manim/poste2/dry-ln-e5.log > manim/poste2/dry-ln-e5.txt
+grep -c '^ECRAN ' …  ; grep -c '^AUDIT-' …  ; grep -c '^BORD ' …  ; grep -c '^SERRE' …
+#   ⚠️ pour un SHORT, ajouter -r 480,854 à la commande de rendu.
+
+# ⭐ REGARDER UN ÉCRAN VRAIMENT — la vignette de planche ment sur les petits textes,
+#   et la planche NE MONTRE PAS les écrans de question (voir ci-dessous).
+ffmpeg -y -ss <t du dry run> -i <le -ql> -frames:v 1 -vf scale=1200:-1 sortie.png
+```
+
+### ⛔⛔ CE QU'AUCUN DE CES INSTRUMENTS NE VOIT
+- **Les RECOUVREMENTS.** C'est de loin la famille la plus fréquente de cette série :
+  **24 des 31 défauts** trouvés depuis le début sont un texte posé sur un autre objet,
+  ou une figure exacte qui ne montre rien. `BORDS=1` surveille ce qui *dépasse*,
+  `SERRE` ce qui se *touche parmi les étiquettes enregistrées* ; **rien ne surveille un
+  texte écrit par-dessus une courbe, une carte ou un autre texte.** Seule l'image le
+  sort, et trois fois il a fallu le **zoom** et non la vignette.
+- ⛔⛔ **LA PLANCHE NE MONTRE PAS TOUS LES ÉCRANS, ET ELLE NE LE DIT PAS.** Elle annonce
+  « 13 écrans » pour 15 (paysage) et « 5 » pour 6 (short) : un écran de RÉPONSE hérite
+  de la figure et des cartes de sa question, donc il n'est pas détecté comme un écran
+  neuf. **Les écrans de QUESTION ne sont jamais sur une planche.** Il faut les extraire
+  soi-même à l'instant donné par la ligne `ECRAN` du dry run.
+- **La plausibilité d'un leurre**, et **qu'un écran ne donne pas sa propre réponse** :
+  aucun instrument ne lit une intention. Vérifié à la main au § 9, question par question.
+- **Que l'énoncé d'une question dit ce que le manifeste dit.** C'est par là que le
+  domaine a disparu d'un énoncé (§ 15.2). **Ce contrôle manque toujours.**
+- ⛔ **Le temps de lecture.** L'outil de la série sinus n'a PAS été recopié, et c'est
+  mesuré : sans WAV les bornes `ECRAN` sont celles d'un film muet, 60 à 70 % trop
+  courtes, donc le débit sortirait surestimé et l'outil crierait sur des écrans justes
+  (§ 17.5). ⭐ **Le bon moment est juste après les WAV, avant le premier HD** ; son
+  étalon (5,38 mots/s contre 2,40) se transporte tel quel. ⚠️ Famille de faux positifs
+  à connaître : les cases d'un `tab_variations` comptées comme des mots — cette série
+  en a **deux** (E6 `02-idee` et E6 `07b-reponse`). ⭐⭐ Et la leçon de sinus sur cet
+  outil : il annonçait « 0 bloc » sur quatre shorts en n'ayant **rien regardé**, puis
+  « 9 écrans sur 15 » couverts tout en affichant un ✅. **Devant un zéro, demander
+  d'abord « sur combien ? ».**
+
+## 19.6 ⛔ LES TROIS PIÈGES DE SOCLE DIAGNOSTIQUÉS ET NON CORRIGÉS
+
+Contournés dans les épisodes, avec le commentaire sur place. ⚠️ Non corrigés dans
+`ln_ecrans.py` parce qu'une correction de socle **périme les douze planches** (garde
+n° 3 de `planches-logarithme.sh`), qui viennent d'être regardées une par une.
+**À faire le jour où le socle repart pour une autre raison, et avant tout épisode neuf.**
+
+| | ce qui manque | ce que ça a coûté |
+|---|---|---|
+| `m_effacer(M)` | n'efface pas les **étiquettes de courbe** | E5 `04b` : un « ln » orphelin sous le résultat |
+| `m_etiq_courbe` | ne s'inscrit **pas** au registre `M.etiquettes`, alors que `m_pt_nomme` et `m_valeur_axe` le font | E5 `07b` : « (1 ; 0) » collé à « ln ». **Troisième** garde-fou de rigueur inégale du même socle |
+| `m_pt_nomme` | consulte le registre des **textes**, jamais celui des **frontières** ; et `m_asymptote` ne s'y inscrit pas | E5 `07b` : une étiquette traversée par un trait rouge de 6 |
+| (short) le garde `BAS` | n'existe que dans les épisodes | § 19.2 — à remonter dans `ln_ecrans_short.py` |
+
+## 19.7 ⛔ CE QUI VIENT APRÈS, DANS L'ORDRE EXACT
+
+1. ⏳ **Les deux décisions de Frédéric**, et elles coûtent **zéro aujourd'hui** :
+   la marge de relecture (§ 19.4) et les trois shorts longs (§ 19.3). Après les WAV
+   elles coûtent douze WAV ; après les HD, douze rendus.
+2. **Les voix à faire valider**, puis **les 12 WAV avec leurs marques**.
+   ⛔⛔ **`-Debit -6` AUX DEUX ÉTAPES** — à la génération du WAV *et* à celle des
+   marques. Sinon les marques datent une autre voix que le WAV, **tous les `au_mot`
+   glissent, et aucun outil ne le dit.**
+3. **Poser `fichier_marques` dans les douze scènes.** Rien d'autre ne change :
+   `_marques()` rend `{}` tant qu'il vaut `None`, et la bannière de `dire()` annonce le
+   repli à chaque rendu — il n'est pas silencieux.
+4. **Refaire les douze planches AVEC la voix, et les regarder.** Les `AUDIT-TARD`
+   d'aujourd'hui (12 · 17 · 18 · 10 · 6 · 9 · 3 · 7 · 4 · 8 · 2 · 5) **ne valent rien**
+   tant qu'il n'y a pas de WAV : ils comparent une animation réelle à une voix
+   *imaginaire*. ⛔ **On ne corrige pas un `AUDIT-TARD` avant les WAV.**
+5. **Recopier l'outil de temps de lecture** (§ 19.5), et seulement là.
+6. **Les HD un par un**, cinq contrôles entre chaque (§ 2 bis). ⛔ Jamais un lot.
+7. Puis R2, le registre, et les lignes de coach **après le 200** (§ 4).
+
+### ⚠️ Deux leçons de la série sinus que cette note doit porter, et qui ont coûté un rendu chacune
+- ⛔⛔ **Le contrôle de fraîcheur doit vérifier le `-ql` AUTANT que le HD.** Un HD dont
+  la durée est comparée à celle d'une planche périmée est comparé à **un souvenir** —
+  et les quatre autres contrôles sont au vert pendant ce temps. Le garde de
+  `planches-logarithme.sh` refuse déjà un MP4 plus vieux que son script **et que son
+  socle** ; il faut le même raisonnement au moment du HD.
+- ⭐ **Un bloc qui défile trop vite se corrige parfois par du TEMPS, pas par un
+  repère.** Quand le texte récapitule ce que la voix dit dans sa *dernière* phrase,
+  aucun repère plus tôt ne serait juste : le seul levier est **la marge de l'écran**,
+  qui se règle dans l'épisode et non dans le socle.
