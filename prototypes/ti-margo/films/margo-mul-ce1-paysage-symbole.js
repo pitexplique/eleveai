@@ -64,7 +64,7 @@ FILMS['symbole']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:56px!important;} #carte .choix span{white-space:nowrap;} #carte #cC{font-size:46px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:56px!important;} #carte .choix span{white-space:nowrap;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tCantine=m0('cantine'), tCuis=m0('cuisinier'), tSept0=m0('sept'), tPlat0=m0('plateaux'), tVingt0=m0('vingt'), tBisc0=m0('biscuits'), tCombien0=m0('Combien');
   const m1=(w,n=1)=>mot('01-long',w,n), tV1=[m1('Vingt'),m1('vingt',2),m1('vingt',3)], tP1=[m1('plus'),m1('plus',2)], tSept1=m1('sept'), tFois1=m1('fois');
@@ -132,6 +132,8 @@ FILMS['symbole']=function(outils){
     formulePms2(c,T,240,180,['=','10','+','10','+','10','+','10'],t10,44,[CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
+    /* le choix C de la question 2 (« 10 + 10 + 10 + 10 ») est plus long : un peu plus petit, sur une ligne */
+    const cC=document.getElementById('cC'); if(cC) cC.style.setProperty('font-size',T>=q2?'46px':'56px','important');
     if(T>=ap){ /* ce que tu as appris */
       if(T>=mA('fois')){ ecrire(c,'1.',150,220,70*zoom(T,mA('fois'),.4),CRAIE.jaune); ecrire(c,'×',280,220,100*zoom(T,mA('fois'),.4),CRAIE.jaune);
         ecrire(c,'se lit « fois »',560,220,70*zoom(T,mA('fois'),.12),CRAIE.blanc); }
