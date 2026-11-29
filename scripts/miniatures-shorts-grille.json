@@ -1969,5 +1969,9 @@
       ]
     ],
     "ceinture": "blanche"
-  }
+  },
+  "ce2-suite-continuer-short": {"question": ["2 000, 4 000, 6 000…", "et ensuite ?"], "accroche": "TU PARIES ?", "calcul": [["2 000 4 000 6 000", "blanc", 100], ["6 001 ?", "rouge", 140]], "ceinture": "jaune"},
+  "ce2-suite-regle-short": {"question": ["1, 2, 4, 8 parts…", "quelle règle ?"], "accroche": "TU PARIES ?", "calcul": [["1 2 4 8", "blanc", 150], ["+ 2 ?", "rouge", 150]], "ceinture": "jaune"},
+  "ce2-suite-croissante-short": {"question": ["100, 300, 600, 1 000 m…", "le ballon monte !"], "accroche": "TU PARIES ?", "calcul": [["100 300 600 1 000", "blanc", 95], ["décroissante ?", "rouge", 120]], "ceinture": "jaune"},
+  "ce2-suite-defi-short": {"question": ["1, 2, 4, 8, 16 bulles…", "et ensuite ?"], "accroche": "TU PARIES ?", "calcul": [["1 2 4 8 16", "blanc", 130], ["24 ?", "rouge", 150]], "ceinture": "orange"}
 }

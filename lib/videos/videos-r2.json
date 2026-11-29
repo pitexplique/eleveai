@@ -20625,5 +20625,77 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=calcul_mental&microId=cp_calcul_defi&display=simple"
+ },
+ "ce2-suite-continuer": {
+  "fichier": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-paysage.mp4",
+  "poster": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-paysage-miniature.png",
+  "vignette": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-paysage-miniature.vignette.webp",
+  "titre": "Continuer une suite : trouver l'écart — Suites de nombres — épisode 1 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_continuer&display=simple"
+ },
+ "ce2-suite-continuer-short": {
+  "fichier": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-short.mp4",
+  "poster": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-short-miniature.png",
+  "vignette": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-short-miniature.vignette.webp",
+  "titre": "2 000, 4 000, 6 000 pas… puis 6 001 ? — ce2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_continuer&display=simple"
+ },
+ "ce2-suite-regle": {
+  "fichier": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-paysage.mp4",
+  "poster": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-paysage-miniature.png",
+  "vignette": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-paysage-miniature.vignette.webp",
+  "titre": "Trouver la règle : ajouter, enlever ou doubler — Suites de nombres — épisode 2 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_regle&display=simple"
+ },
+ "ce2-suite-regle-short": {
+  "fichier": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-short.mp4",
+  "poster": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-short-miniature.png",
+  "vignette": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-short-miniature.vignette.webp",
+  "titre": "Pizza en 1, 2, 4, 8 parts : la règle, + 2 ? — ce2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_regle&display=simple"
+ },
+ "ce2-suite-croissante": {
+  "fichier": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-paysage.mp4",
+  "poster": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-paysage-miniature.png",
+  "vignette": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-paysage-miniature.vignette.webp",
+  "titre": "Suite croissante ou décroissante ? — Suites de nombres — épisode 3 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_croissante_decroissante&display=simple"
+ },
+ "ce2-suite-croissante-short": {
+  "fichier": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-short.mp4",
+  "poster": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-short-miniature.png",
+  "vignette": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-short-miniature.vignette.webp",
+  "titre": "Le ballon monte : suite décroissante ? — ce2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_croissante_decroissante&display=simple"
+ },
+ "ce2-suite-defi": {
+  "fichier": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-paysage.mp4",
+  "poster": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-paysage-miniature.vignette.webp",
+  "titre": "Le jeu de piste : les nombres lointains — Suites de nombres — épisode 4 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_defi&display=simple"
+ },
+ "ce2-suite-defi-short": {
+  "fichier": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-short.mp4",
+  "poster": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-short-miniature.png",
+  "vignette": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-short-miniature.vignette.webp",
+  "titre": "1, 2, 4, 8, 16 bulles… puis 24 ? — ce2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_defi&display=simple"
  }
 }

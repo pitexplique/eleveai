@@ -34,7 +34,7 @@ FILMS['regle']=function(outils){
   }
 
   return filmSuiteS(outils,{ DUR, titre:'La pizza magique', ceinture:1, dessiner,
-    choix:['ajouter 2','ajouter 1','<span style="font-size:.8em">multiplier par 2</span>'], bonne:2,
+    choix:['ajouter 2','ajouter 1','multiplier par 2'], bonne:2,
     phrase:S=>{ const k=temps(S); return [phraseE(`1, 2, 4, 8 : quelle règle${NBSP}?`,[...k.tn.map((_,i)=>S.m('01-question',['Une','deux','quatre','huit'][i])),k.tQ,k.tQ,k.tR])]; },
     reponse:S=>{ const k=temps(S); return [phraseE('×2 à chaque fois',[k.tDbl,S.m('01b-reponse','à'),S.m('01b-reponse','chaque'),S.m('01b-reponse','fois')])]; },
     mini:S=>{ const k=temps(S); return [k.tn[3]+1,'1, 2, 4, 8…<br>la règle : + 2 ?'+PARI,[['1  2  4  8','#ffd43b'],['?','#8ce99a']]]; } });

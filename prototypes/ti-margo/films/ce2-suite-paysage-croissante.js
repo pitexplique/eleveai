@@ -32,7 +32,7 @@ FILMS['croissante']=function(outils){
       const xs=[540,790,1040];
       [[k.aCr,'croissante',['28','30','32'],'<',CRAIE.ok,k.aGr,230],[k.aDe,'décroissante',['1'+NBSP+'000','800','600'],'>',CRAIE.r0,k.aPe,470]].forEach(([t,mot,N,sg,coul,tS,y])=>{
         if(T<t) return; ecrire(c,mot,40,y,62*zoom(T,t,.5),coul,'left');
-        N.forEach((s,i)=>carteN(c,s,xs[i],y,150,96,zoom(T,t+.2+i*.12,.5)));
+        N.forEach((s,i)=>carteN(c,s,xs[i],y,150,96,zoom(T,t+.5+i*.12,.5)));
         for(let i=0;i<2;i++) signeN(c,sg,(xs[i]+xs[i+1])/2,y,T,tS+i*.2,CRAIE.jaune,60);
         if(T>=k.aComp) for(let i=0;i<2;i++){ const l=pulseS(T,k.aComp+i*.3,k.aComp+i*.3+1.2); if(l>0){ c.strokeStyle=`rgba(255,212,59,${l})`; c.lineWidth=5; c.beginPath(); c.roundRect(xs[i]-85,y-58,xs[i+1]-xs[i]+170,116,20); c.stroke(); } } });
       return; }

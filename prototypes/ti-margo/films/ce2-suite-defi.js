@@ -41,7 +41,7 @@ FILMS['defi']=function(outils){
 
   return filmSuiteS(outils,{ DUR, titre:'Les bulles de savon', ceinture:2, dessiner,
     choix:['32','18','24'], bonne:0,
-    phrase:S=>{ const k=temps(S); return [phraseE(`1, 2, 4, 8, 16… combien ensuite${NBSP}?`,[...k.q,k.qComb,k.qEns])]; },
+    phrase:S=>{ const k=temps(S); return [phraseE('1, 2, 4, 8, 16…',k.q),phraseE(`combien ensuite${NBSP}?`,[k.qComb,k.qEns])]; },
     reponse:S=>{ const k=temps(S); return [phraseE('16 × 2 = 32',[k.rSeize,k.rFois,k.rDeux,k.r32,k.r32])]; },
     mini:S=>{ const k=temps(S); return [k.ta[4]+1.2,'1, 2, 4, 8, 16…<br>puis 24 ?'+PARI,[['1 2 4 8 16','#ffd43b'],['?','#8ce99a']]]; } });
 };

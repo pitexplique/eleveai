@@ -66,7 +66,7 @@ FILMS['regle']=function(outils){
       { choix:['<span class="moyen">ajouter 500</span>','<span class="moyen">enlever 500</span>','<span class="moyen">enlever 50</span>'], bonne:1,
         phrase:S=>{ const k=temps(S); return [phraseE(`2${NBSP}500, 2${NBSP}000, 1${NBSP}500, 1${NBSP}000. Quelle règle${NBSP}?`,[...k.q1,k.q1Q,k.q1R])]; },
         reponse:S=>{ const k=temps(S), m=S.m; return [phraseE('−500 à chaque fois',[k.r1Cinq,m('03b-reponse','à'),m('03b-reponse','chaque'),m('03b-reponse','fois')])]; } },
-      { choix:['<span class="long">multiplier<br>par 2</span>','ajouter 5','ajouter 10'], bonne:0,
+      { choix:['<span class="moyen" style="font-size:.7em">multiplier par 2</span>','ajouter 5','ajouter 10'], bonne:0,
         phrase:S=>{ const k=temps(S); return [phraseE(`5, 10, 20, 40. Quelle règle${NBSP}?`,[...k.q2,k.q2Q,k.q2R])]; },
         reponse:S=>{ const m=S.m, f1=m('04b-reponse','fois'), d1=m('04b-reponse','dix'), f2=m('04b-reponse','fois',2), v=m('04b-reponse','vingt');
           return [phraseE('5 × 2 = 10',[m('04b-reponse','Cinq'),f1,m('04b-reponse','deux'),d1,d1]),phraseE('10 × 2 = 20',[m('04b-reponse','dix',2),f2,m('04b-reponse','deux',2),v,v])]; } } ] });

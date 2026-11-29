@@ -125172,6 +125172,516 @@
         "jeux-defis",
         "art-design"
       ]
+    },
+    {
+      "id": "ce2-suite-continuer",
+      "pas_avant": "2027-10-05",
+      "notionId": "suite_nombre",
+      "microId": "ce2_suite_continuer",
+      "classe": "ce2",
+      "ceinture": "jaune",
+      "serie": "Maths CE2",
+      "type": "longue",
+      "fichier": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-paysage.mp4",
+      "miniature": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-paysage-miniature.png",
+      "titre": "Continuer une suite : trouver l'écart — Suites de nombres — épisode 1 · Maths CE2",
+      "accroche": "Ti Margo mesure son tournesol chaque semaine : 30 cm, 45 cm, 60 cm… Et la semaine prochaine ?\n\nDans cette vidéo :\n• l'écart entre deux nombres voisins : +15 (le tournesol et la toise)\n• continuer en reculant : 2 000, 1 800, 1 600 (−200, la réserve de cahiers)\n• je vérifie l'écart sur tous les nombres, puis je continue\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_continuer&display=simple\n\n🦎 Épisode 1 de la série Suites de nombres d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le tournesol : +15 chaque semaine"
+        ],
+        [
+          "00:22",
+          "La réserve de cahiers : −200"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:09",
+          "Question 2"
+        ],
+        [
+          "01:42",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "continuer une suite",
+        "écart",
+        "tournesol",
+        "cahiers",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "1 250, 1 300, 1 350… Et après ?",
+          "choix": [
+            "1 400",
+            "1 360",
+            "1 450"
+          ],
+          "reponse": 0,
+          "explication": "L'écart est 50 : 1 350 + 50 = 1 400."
+        },
+        {
+          "t": "01:09",
+          "question": "5 000, 4 900, 4 800… Et après ?",
+          "choix": [
+            "4 890",
+            "5 100",
+            "4 700"
+          ],
+          "reponse": 2,
+          "explication": "On enlève 100 à chaque fois : 4 700."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "ce2-suite-continuer-short",
+      "pas_avant": "2027-10-05",
+      "notionId": "suite_nombre",
+      "microId": "ce2_suite_continuer",
+      "classe": "ce2",
+      "ceinture": "jaune",
+      "serie": "Maths CE2",
+      "type": "short",
+      "renvoie_vers": "ce2-suite-continuer",
+      "fichier": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-short.mp4",
+      "miniature": "ce2/maths/suite/01-continuer/eleveai-maths-ce2-suite-continuer-short-miniature.png",
+      "titre": "2 000, 4 000, 6 000 pas… puis 6 001 ? — ce2 #Shorts",
+      "accroche": "La montre de Papi compte ses pas : 2 000, 4 000, 6 000… Papi s'endort sur le banc ! Il se réveille et repart : combien de pas ensuite ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n👉 À toi : 9 000, 8 500, 8 000… Et après ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_continuer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #ce2",
+      "tags": [
+        "continuer une suite",
+        "Papi",
+        "montre",
+        "pas",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "La montre de Papi : 2 000, 4 000, 6 000 pas… Combien de pas ensuite ?",
+          "choix": [
+            "6 001",
+            "8 000",
+            "10 000"
+          ],
+          "reponse": 1,
+          "explication": "Deux mille de plus à chaque fois : 8 000."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "ce2-suite-regle",
+      "pas_avant": "2027-10-06",
+      "notionId": "suite_nombre",
+      "microId": "ce2_suite_regle",
+      "classe": "ce2",
+      "ceinture": "jaune",
+      "serie": "Maths CE2",
+      "type": "longue",
+      "fichier": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-paysage.mp4",
+      "miniature": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-paysage-miniature.png",
+      "titre": "Trouver la règle : ajouter, enlever ou doubler — Suites de nombres — épisode 2 · Maths CE2",
+      "accroche": "Ti Margo construit un escalier de cubes : 4, 8, 12, 16. Combien de cubes à chaque marche ? Il cherche la règle.\n\nDans cette vidéo :\n• ajouter : 4, 8, 12, 16 (+4, l’escalier de cubes)\n• multiplier par 2 : 3, 6, 12, 24 (les écarts grandissent !)\n• je compare deux nombres voisins, puis je vérifie sur tous les nombres\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_regle&display=simple\n\n🦎 Épisode 2 de la série Suites de nombres d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "L'escalier : ajouter 4"
+        ],
+        [
+          "00:22",
+          "Les tas qui doublent : × 2"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:12",
+          "Question 2"
+        ],
+        [
+          "01:46",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "règle d’une suite",
+        "ajouter",
+        "doubler",
+        "multiplier par 2",
+        "cubes",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "2 500, 2 000, 1 500, 1 000. Quelle est la règle ?",
+          "choix": [
+            "ajouter 500",
+            "enlever 500",
+            "enlever 50"
+          ],
+          "reponse": 1,
+          "explication": "Les nombres descendent de 500 à chaque fois : enlever 500."
+        },
+        {
+          "t": "01:12",
+          "question": "5, 10, 20, 40. Quelle est la règle ?",
+          "choix": [
+            "multiplier par 2",
+            "ajouter 5",
+            "ajouter 10"
+          ],
+          "reponse": 0,
+          "explication": "5 × 2 = 10, 10 × 2 = 20 : on double à chaque fois."
+        }
+      ],
+      "centres": [
+        "construction",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "ce2-suite-regle-short",
+      "pas_avant": "2027-10-06",
+      "notionId": "suite_nombre",
+      "microId": "ce2_suite_regle",
+      "classe": "ce2",
+      "ceinture": "jaune",
+      "serie": "Maths CE2",
+      "type": "short",
+      "renvoie_vers": "ce2-suite-regle",
+      "fichier": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-short.mp4",
+      "miniature": "ce2/maths/suite/02-regle/eleveai-maths-ce2-suite-regle-short-miniature.png",
+      "titre": "Pizza en 1, 2, 4, 8 parts : la règle, + 2 ? — ce2 #Shorts",
+      "accroche": "Ma pizza magique se coupe toute seule : une part, puis deux, puis quatre, puis huit ! Quelle est la règle ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n👉 À toi : 3 000, 2 700, 2 400… Quelle est la règle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_regle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #ce2",
+      "tags": [
+        "règle d’une suite",
+        "doubler",
+        "pizza",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Une, deux, quatre, huit parts. Quelle est la règle ?",
+          "choix": [
+            "ajouter 2",
+            "ajouter 1",
+            "multiplier par 2"
+          ],
+          "reponse": 2,
+          "explication": "Les parts doublent à chaque fois : multiplier par 2."
+        }
+      ],
+      "centres": [
+        "construction",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "ce2-suite-croissante",
+      "pas_avant": "2027-10-07",
+      "notionId": "suite_nombre",
+      "microId": "ce2_suite_croissante_decroissante",
+      "classe": "ce2",
+      "ceinture": "jaune",
+      "serie": "Maths CE2",
+      "type": "longue",
+      "fichier": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-paysage.mp4",
+      "miniature": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-paysage-miniature.png",
+      "titre": "Suite croissante ou décroissante ? — Suites de nombres — épisode 3 · Maths CE2",
+      "accroche": "On vide la piscine gonflable : 1 000 litres, 800, 600, 400. Et mes pointures : 28, 30, 32. Ça descend, ou ça monte ?\n\nDans cette vidéo :\n• décroissante : chaque nombre est plus petit que le précédent (la piscine qui se vide)\n• croissante : chaque nombre est plus grand (mes pointures)\n• ni l'une ni l'autre : ça descend, puis ça remonte\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_croissante_decroissante&display=simple\n\n🦎 Épisode 3 de la série Suites de nombres d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "La piscine se vide : décroissante"
+        ],
+        [
+          "00:19",
+          "Mes pointures : croissante"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "01:04",
+          "Question 2"
+        ],
+        [
+          "01:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "suite croissante",
+        "suite décroissante",
+        "comparer",
+        "piscine",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "8 000, 6 500, 5 000, 3 000. Cette suite est…",
+          "choix": [
+            "croissante",
+            "ni l'une ni l'autre",
+            "décroissante"
+          ],
+          "reponse": 2,
+          "explication": "Chaque nombre est plus petit que celui d'avant : décroissante."
+        },
+        {
+          "t": "01:04",
+          "question": "200, 400, 300, 600. Cette suite est…",
+          "choix": [
+            "croissante",
+            "ni croissante ni décroissante",
+            "décroissante"
+          ],
+          "reponse": 1,
+          "explication": "De 400 à 300, ça descend, puis ça remonte : ni croissante, ni décroissante."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "ce2-suite-croissante-short",
+      "pas_avant": "2027-10-07",
+      "notionId": "suite_nombre",
+      "microId": "ce2_suite_croissante_decroissante",
+      "classe": "ce2",
+      "ceinture": "jaune",
+      "serie": "Maths CE2",
+      "type": "short",
+      "renvoie_vers": "ce2-suite-croissante",
+      "fichier": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-short.mp4",
+      "miniature": "ce2/maths/suite/03-croissante/eleveai-maths-ce2-suite-croissante-short-miniature.png",
+      "titre": "Le ballon monte : suite décroissante ? — ce2 #Shorts",
+      "accroche": "Mon ballon s'envole ! 100 mètres, 300, 600, 1 000 mètres. Au revoir, ballon ! Cette suite est croissante, décroissante, ou ni l'une ni l'autre ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n👉 À toi : 5, 5, 5, 5… Croissante, décroissante, ou ni l'une ni l'autre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_croissante_decroissante&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #ce2",
+      "tags": [
+        "suite croissante",
+        "ballon",
+        "altitude",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "100, 300, 600, 1 000. Cette suite est…",
+          "choix": [
+            "croissante",
+            "décroissante",
+            "ni l'une ni l'autre"
+          ],
+          "reponse": 0,
+          "explication": "Chaque nombre est plus grand : la suite monte, comme le ballon."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "ce2-suite-defi",
+      "pas_avant": "2027-10-08",
+      "notionId": "suite_nombre",
+      "microId": "ce2_suite_defi",
+      "classe": "ce2",
+      "ceinture": "orange",
+      "serie": "Maths CE2",
+      "type": "longue",
+      "fichier": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-paysage.mp4",
+      "miniature": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-paysage-miniature.png",
+      "titre": "Le jeu de piste : les nombres lointains — Suites de nombres — épisode 4 · Maths CE2",
+      "accroche": "Jeu de piste au parc ! Chaque balise cache un nombre : 100, 150, 200… Pour gagner, il faut trouver les balises lointaines.\n\nDans cette vidéo :\n• je trouve l'écart : +50\n• je compte les étapes, sans oublier le premier nombre\n• pour revenir en arrière, je fais l'inverse (−100 → +100)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_defi&display=simple\n\n🦎 Épisode 4 de la série Suites de nombres d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les balises : +50, encore et encore"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "rang",
+        "jeu de piste",
+        "balises",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "100, 150, 200… Quel est le sixième nombre ?",
+          "choix": [
+            "300",
+            "350",
+            "400"
+          ],
+          "reponse": 1,
+          "explication": "100, 150, 200, 250, 300, 350 : le sixième est 350."
+        },
+        {
+          "t": "01:07",
+          "question": "On enlève 100 à chaque fois. Le deuxième nombre est 1 000. Quel était le premier ?",
+          "choix": [
+            "900",
+            "1 010",
+            "1 100"
+          ],
+          "reponse": 2,
+          "explication": "Pour remonter, je fais l'inverse : 1 000 + 100 = 1 100."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "ce2-suite-defi-short",
+      "pas_avant": "2027-10-08",
+      "notionId": "suite_nombre",
+      "microId": "ce2_suite_defi",
+      "classe": "ce2",
+      "ceinture": "orange",
+      "serie": "Maths CE2",
+      "type": "short",
+      "renvoie_vers": "ce2-suite-defi",
+      "fichier": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-short.mp4",
+      "miniature": "ce2/maths/suite/04-defi/eleveai-maths-ce2-suite-defi-short-miniature.png",
+      "titre": "1, 2, 4, 8, 16 bulles… puis 24 ? — ce2 #Shorts",
+      "accroche": "Mes bulles de savon se coupent en deux ! Une, deux, quatre, huit, seize… Combien de bulles ensuite ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture orange.\n👉 À toi : 3, 6, 12… Quel nombre vient après ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=suite_nombre&microId=ce2_suite_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #suites #ce2",
+      "tags": [
+        "défi",
+        "doubler",
+        "bulles de savon",
+        "suite de nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture orange",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Une, deux, quatre, huit, seize bulles… Combien de bulles ensuite ?",
+          "choix": [
+            "32",
+            "18",
+            "24"
+          ],
+          "reponse": 0,
+          "explication": "Chaque bulle donne deux bulles : 16 × 2 = 32."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
     }
   ]
 }

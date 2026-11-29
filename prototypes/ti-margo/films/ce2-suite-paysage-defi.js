@@ -67,10 +67,10 @@ FILMS['defi']=function(outils){
     geste:(g,T,S)=>{ const k=temps(S); if(T>=k.tLoin&&T<S.c1){ g.montre(); return true; } return false; },
     questions:[
       { choix:['300','350','400'], bonne:1,
-        phrase:S=>{ const k=temps(S), m=S.m; return [phraseE(`100, 150, 200… le 6e nombre${NBSP}?`,[...k.q1,m('03-question','le'),k.q1Six,m('03-question','nombre')])]; },
+        phrase:S=>{ const k=temps(S), m=S.m; return [phraseE('100, 150, 200…',k.q1),phraseE(`le 6e nombre${NBSP}?`,[m('03-question','le'),k.q1Six,m('03-question','nombre')])]; },
         reponse:S=>{ const k=temps(S); return [phraseE('100, 150, 200, 250, 300, 350',k.r1),phraseE(`le 6e${NBSP}: 350`,[k.r1Six-.15,k.r1Six,k.r1Fin])]; } },
       { choix:['900','1'+NBSP+'010','1'+NBSP+'100'], bonne:2,
-        phrase:S=>{ const k=temps(S), m=S.m; return [phraseE(`−100 à chaque fois.`,[m('04-question','cent'),m('04-question','à'),m('04-question','chaque'),m('04-question','fois')]),
+        phrase:S=>{ const k=temps(S), m=S.m; return [phraseE(`−100`,[m('04-question','cent')]),phraseE(`à chaque fois.`,[m('04-question','à'),m('04-question','chaque'),m('04-question','fois')]),
           phraseE(`2e${NBSP}: 1${NBSP}000. 1er${NBSP}?`,[k.q2Deux,k.q2Mille,k.q2Prem])]; },
         reponse:S=>{ const k=temps(S), m=S.m; return [phraseE(`1${NBSP}000 + 100 = 1${NBSP}100`,[m('04b-reponse','mille'),k.r2Plus,m('04b-reponse','cent'),m('04b-reponse','cent'),k.r2])]; } } ] });
 };

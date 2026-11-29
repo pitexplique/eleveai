@@ -49,7 +49,7 @@ FILMS['croissante']=function(outils){
   return filmSuiteS(outils,{ DUR, titre:"Le ballon s'envole", ceinture:1, dessiner,
     choix:['croissante','décroissante',`<span style="font-size:.82em">ni l'une ni l'autre</span>`], bonne:0,
     phrase:S=>{ const k=temps(S), m=S.m; return [phraseE(`100, 300, 600, 1${NBSP}000. Cette suite est…`,[...k.q,m('01-question','Cette'),m('01-question','suite'),m('01-question','est')])]; },
-    reponse:S=>{ const k=temps(S), m=S.m; return [phraseE('Chaque nombre est plus grand',[m('01b-reponse','Chaque'),m('01b-reponse','nombre'),m('01b-reponse','est'),m('01b-reponse','plus'),k.rGr]),
+    reponse:S=>{ const k=temps(S), m=S.m; return [phraseE('Chaque nombre',[m('01b-reponse','Chaque'),m('01b-reponse','nombre')]),phraseE('est plus grand',[m('01b-reponse','est'),m('01b-reponse','plus'),k.rGr]),
       phraseE('la suite monte',[m('01b-reponse','la'),m('01b-reponse','suite'),k.rMonte])]; },
     mini:S=>{ const k=temps(S); return [k.ta[3]+.4,`100, 300, 600, 1${NBSP}000…<br>décroissante ?`+PARI,[[`100 300 600 1${NBSP}000`,'#ffd43b'],['?','#8ce99a']]]; } });
 };
