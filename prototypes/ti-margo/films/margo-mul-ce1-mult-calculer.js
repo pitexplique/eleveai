@@ -54,8 +54,8 @@ FILMS['mult-calculer']=function(outils){
 
   /* commentaire : 5 wagons de 4 voyageurs */
   function commentaire(c,T){ decor(c);
-    for(let k=0;k<5;k++){ const t=tCinqC+k*.14; if(T<t) continue; wagonVoyE08(c,18+k*206,RAIL,192,260,4,COUL[k],{z:zoom(T,t,.4),zv:T>=tQuatreC?zoom(T,tQuatreC+k*.1,.4):0,k0:k}); }
-    if(T>=tQuatreC) for(let k=0;k<5;k++) rondNombreE(c,'4',18+k*206+96,RAIL+96,38,{z:zoom(T,tQuatreC+k*.1,.5)});
+    for(let k=0;k<5;k++){ const t=tCinqC+k*.14; if(T<t) continue; wagonVoyE08(c,40+k*198,RAIL,184,260,4,COUL[k],{z:zoom(T,t,.4),zv:T>=tQuatreC?zoom(T,tQuatreC+k*.1,.4):0,k0:k}); }
+    if(T>=tQuatreC) for(let k=0;k<5;k++) rondNombreE(c,'4',40+k*198+92,RAIL+96,38,{z:zoom(T,tQuatreC+k*.1,.5)});
     bandeauE(c,528,80,600,120,entreE(T,tCinqC-.2,tCinqC+.1));
     formuleM08(c,T,528,80,['5','×','4','=','?'],[tCinqC,tFoisC,tQuatreC,tQuatreC+.3,tQuatreC+.3],96,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]); }
 
@@ -78,7 +78,7 @@ FILMS['mult-calculer']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de voyageurs ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de'),qd('voyageurs ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('4 × 3 = 12',[tQuatre,tFois,tTrois,t12,t12]);
