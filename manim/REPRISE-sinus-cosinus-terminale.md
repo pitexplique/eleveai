@@ -1523,9 +1523,24 @@ aucune publication, **aucun push**.
 
 # 13. LE PREMIER HD — E1, et lui seul (29/11/2026, après-midi)
 
-> ⛔ **Un seul HD.** Le verrou a été pris, rendu, et les sept autres attendent la parole
-> du chef d'orchestre. C'est la règle du § 11.2, et elle n'est pas négociable : un défaut
-> trouvé sur le premier épargne les sept autres.
+> ⚠️⚠️ **OÙ EST LE MP4, parce que deux personnes l'ont déjà cherché au mauvais endroit.**
+> `hd-sinus-cosinus.sh` écrit dans le `media_dir` NORMAL de la série, pas dans un
+> `media-hd-<clé>/` — cette dernière est la convention des lanceurs de la série espace,
+> et elle ne vaut pas ici. Le chemin exact :
+>
+> ```
+> manim/scripts/terminale/media/videos/<script>/1080p60/<clé>-hd.mp4     # un paysage
+> manim/scripts/terminale/media/videos/<script>/1920p60/<clé>-hd.mp4     # un short
+> ```
+>
+> ⭐ **Et le dossier porte la HAUTEUR en pixels, pas la qualité** : un short en 1080×1920
+> se range dans `1920p60`. C'est le même piège qu'en `-ql` (`854p15` et non `480p15`).
+> ⛔ Les deux outils cherchent donc par `glob` sur n'importe quel sous-dossier ; ne pas
+> y écrire un chemin en dur.
+
+> ⛔ **Un seul HD à la fois.** Le verrou est pris puis rendu à chaque épisode, et les
+> suivants attendent la parole du chef d'orchestre. C'est la règle du § 11.2, et elle
+> n'est pas négociable : un défaut trouvé sur le premier épargne les sept autres.
 
 ## 13.1 Le rendu
 
@@ -1586,6 +1601,40 @@ Deux écrans de fin extraits du **HD** et regardés à 1 300 px :
 ⛔ Ce que ça ne prouve pas : deux écrans sur quinze. Le reste du contrôle d'image a été
 fait sur la planche `-ql` (§ 12.6), et c'est la méthode — *tout se contrôle en `-ql`, le
 HD seulement quand on est certain*.
+
+## 13.5 ✅ LE DEUXIÈME HD : S1, et le 9:16 est éprouvé
+
+⭐⭐ **Le chef d'orchestre a mis un SHORT en deuxième, pas E2, et c'était la bonne
+décision.** Le format 9:16 n'avait jamais été rendu en HD sur cette série, et le pire
+piège du § 10.7 est muet : *sans `-r 1080,1920`, `-qh` rend du paysage, le rendu réussit
+et le MP4 a l'air parfaitement normal*. S1 est le meilleur test possible — même contenu
+que E1, même voix, seul le format change, donc tout écart ne peut venir que de là.
+
+| | |
+|---|---|
+| verrou | pris à 13:27:19, **rendu à 13:28:42** · 3,50 Go libres au départ |
+| durée du rendu | **1 min 23 s** pour 1 min 22 s de vidéo |
+| sortie | `…/trigo_equation_cos_short/**1920p60**/s1-hd.mp4` — la hauteur, pas la qualité |
+
+| # | contrôle | mesure |
+|---|---|---|
+| 1 | durée | **81,91 s** contre **81,80 s** en `-ql` — écart **0,12 s** |
+| 2 | **résolution** | **1080×1920** (attendu 1080×1920) — ⭐ le piège n'a pas mordu |
+| 3 | piste audio | **aac**, 80,96 s pour 81,91 s de vidéo |
+| 4 | fraîcheur | postérieur au script, au socle, aux WAV et aux marques |
+| 5 | bords | **0 instant** |
+
+⭐ **Le « sixième contrôle » que demandait le chef existait déjà** : le contrôle 2 de
+`controler-hd-sinus-cosinus.py` est paramétré par clé et attend 1080×1920 pour un short.
+Un 1920×1080 l'aurait fait crier — et il aurait passé les quatre autres contrôles sans
+broncher. C'est exactement l'échec silencieux qu'on cherchait.
+
+⭐⭐ **Et le cercle est rond, ce qui se DÉMONTRE au lieu de se constater.** En 1080×1920
+exact, Manim rend 1080 / 4,5 = **240 px par unité** en largeur et 1920 / 8,0 = **240 px
+par unité** en hauteur. Les deux sont égaux : aucun écrasement n'est géométriquement
+possible. L'image le confirme (cercle rond, étiquettes `5π/6`, `1/2`, `π/6`, `cos`,
+`sin`, `I` toutes lisibles, légende sous la figure, rien hors cadre), et l'écran final
+`04-abonne` est entier, cadre bleu compris.
 
 ## 13.4 ⛔ CE QUI RESTE
 
