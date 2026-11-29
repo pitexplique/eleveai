@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Le moins de cette dérivée, tu peux le voir au lieu de l'apprendre.",
+  "01-image": "Le point part de la droite du cercle, et il monte. Regarde son ombre horizontale : elle RECULE vers le centre. Le cosinus diminue pendant que l'angle grandit. Une fonction qui diminue a une dérivée négative — et voilà le moins. En 0, l'ombre est au bout : le cosinus est maximal, et sa dérivée y vaut 0.",
+  "02-question": "Question ! La dérivée de cosinus de x, c'est : A : moins sinus de x. B : sinus de x. C : moins cosinus de x. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A. La réponse B oublie le signe, et c'est l'erreur la plus fréquente du chapitre. La réponse C confond « dérivée » et « opposé » : dériver change de fonction, pas seulement de signe.",
+  "03-commentaire": "À toi. La dérivée de sinus de 2 x, qu'est-ce que ça donne ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}

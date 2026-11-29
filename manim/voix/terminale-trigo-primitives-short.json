@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Quatre règles de primitives, ou un quart de tour.",
+  "01-image": "Quatre étiquettes sur le cercle : sinus, cosinus, moins sinus, moins cosinus. Dériver, c'est avancer d'un quart de tour. Sinus donne cosinus, cosinus donne moins sinus, et ainsi de suite. Alors primitiver, c'est reculer d'un quart de tour. Pars de sinus, recule : moins cosinus. Le moins qu'on oublie toujours, il se voit tourner.",
+  "02-question": "Question ! L'intégrale de 0 à pi sur 2 de cosinus de x d x vaut : A : 0. B : 1. C : pi sur 2. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B. Une primitive de cosinus de x est sinus de x. On évalue : sinus de pi sur 2 moins sinus de 0, c'est-à-dire 1 moins 0. La réponse C confond la BORNE avec le résultat. L'aire sous ce quart d'arche vaut exactement 1.",
+  "03-commentaire": "À toi. Une primitive de sinus de 3 x, qu'est-ce que ça donne ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}

@@ -851,3 +851,214 @@ nombre, et les trois cartes sont des nombres : recouvrement nul, mesuré.
 - ⚠️ **Les cartes écrites en SYMBOLES** que la voix dit en toutes lettres : « [π/6 ; 5π/6] »
   contre « pi sur six, cinq pi sur six, crochets fermés ». La correspondance est juste et
   aucune machine ne peut le dire. Inventaire au § 10.2.
+
+---
+
+# 10. OÙ EN EST LA SÉRIE, EXACTEMENT (29/11/2026) — et comment la reprendre
+
+> ⛔ **Lire ce paragraphe AVANT de toucher à quoi que ce soit.** Il dit ce qui est fait,
+> ce qui ne l'est pas, et pourquoi. Un chiffre qui n'y est pas n'a pas été mesuré.
+
+## 10.1 L'état, épisode par épisode
+
+| | manifeste | voix | JSON | scène Manim | dry run | planche REGARDÉE |
+|---|---|---|---|---|---|---|
+| **E1** `trigo_equation_cos` | ✅ | ✅ | ✅ | ✅ | ✅ 15 écrans, 2 questions, **0 bord, 0 serre** | ✅ **oui**, 13 vignettes + 3 plein écran |
+| **E2** `trigo_inequation_cos` | ✅ | ✅ | ✅ | ⛔ **pas écrite** | — | — |
+| **E3** `trigo_etude_fonction` | ✅ | ✅ | ✅ | ⛔ **pas écrite** | — | — |
+| **E4** `trigo_primitives` | ✅ | ✅ | ✅ | ⛔ **pas écrite** | — | — |
+| **S1 à S4** (shorts) | ✅ | ✅ | ✅ | ⛔ **pas écrites** | — | — |
+
+⛔ **Rien n'est allé plus loin que ça, et c'était la consigne** : pas de WAV, pas de HD,
+rien sur R2, rien au registre, rien dans `notion_ressources`.
+
+## 10.2 Les contrôles, et ce qu'ils disent aujourd'hui
+
+```
+python -X utf8 manim/poste2/tirage-lettres-sinus-cosinus.py
+python -X utf8 manim/poste2/verifier-accroches-sinus-cosinus.py
+python -X utf8 manim/poste2/verifier-accroches-sinus-cosinus.py --etalonner
+python -X utf8 manim/poste2/verifier-accroches-sinus-cosinus.py --longueurs
+python -X utf8 manim/poste2/verifier-accroches-sinus-cosinus.py --voix
+python -X utf8 manim/poste2/verifier-accroches-sinus-cosinus.py --relire
+python -X utf8 manim/poste2/controler-maths-sinus-cosinus.py
+python -X utf8 manim/poste2/voix-sinus-depuis-md.py --liste
+```
+
+| contrôle | résultat au 29/11 |
+|---|---|
+| tirage | A 4 · B 4 · C 4 sur 12 · 4 contraintes tenues |
+| accroches | 8 épisodes, **36 cartes, 0 alerte** au-dessus de 50 % · recouvrement max **33 %** (E1 `07`) |
+| étalon | 4 cas, **0 désaccord** — l'instrument crie encore sur les deux défauts connus |
+| longueurs | 36 cartes, **0 longueur fausse**, **0 question devinable par la longueur** |
+| voix | **36 cartes comparées, 0 écart** · 23 inclassables, relues à l'œil (§ 10.3) |
+| maths | **58 contrôles recalculés, 0 erreur** |
+| gabarit des voix | 8 épisodes, **0 défaut** — 60 clips de paysage + 24 de short = **84** |
+
+⭐⭐ **Et l'étalon est le seul de ces chiffres qui dise que les autres valent quelque
+chose.** Un zéro n'est une bonne nouvelle que si on a vu l'instrument crier au moins une
+fois ; `--etalonner` le lui fait faire à chaque passage, sur deux défauts réels.
+
+## 10.3 ⚠️⚠️ CE QUE `--voix` NE COUVRE PAS ICI — et c'est les deux tiers
+
+**23 cartes sur 36** sont écrites en symboles ou en abréviations à l'écran (« [π/6 ; 5π/6] »,
+« 2 sin(2x) », « −sin x ») et dites en toutes lettres par la voix. Aucune machine ne peut
+vérifier qu'elles disent la même chose. ⛔ C'est **trois fois pire que la série
+continuité** (7 cartes sur 30), parce que presque toute carte de trigonométrie porte un π,
+un crochet ou un `sin`.
+
+⭐ **Elles ont donc été relues à l'œil, une par une, le 29/11** — et la relecture a trouvé
+quelque chose qu'aucun compteur n'aurait sorti : **la voix lisait les intervalles comme
+deux nombres nus.** « [π/6 ; 5π/6] » se disait « pi sur 6, cinq pi sur 6 » — un élève
+entend deux angles, pas un intervalle, et c'est exactement l'objet que l'épisode enseigne.
+Les **26 occurrences** ont été réécrites en « **de X à Y** », chacune comptée avant d'être
+remplacée.
+⛔ La leçon : un contrôle qui classe 23 cartes « non vérifiables » n'a pas fini le travail,
+il l'a nommé. Si personne ne lit la liste, elle vaut zéro.
+
+## 10.4 LE SOCLE — neuf défauts payés par le pilote et par E1, tous vus à l'image
+
+⭐⭐ **`manim/poste2/pilote_cercle.py` est l'outil le plus rentable de ce tour.** Il ne
+sort aucune vidéo : il exerce TOUTE la boîte à cercle en cinq écrans, pour qu'une planche
+regardée corrige le socle **avant** que huit épisodes soient écrits par-dessus. Six des
+neuf défauts viennent de lui, et aucun des neuf n'a été vu par le dry run.
+
+| # | ce que j'ai VU | la correction, et où |
+|---|---|---|
+| 1 | un axe de trigonométrie gradué « 0,785 » et « 1,571 » | `plan_axes` accepte une graduation `(valeur, "texte")` → « π/4 », « π/2 » |
+| 2 | « 1/2 » et « √2/2 » superposés sur l'axe des cosinus | `c_valeurs` MESURE la largeur rendue et bascule de l'autre côté de l'axe |
+| 3 | « π/3 », « π/4 », « π/6 » en pâté au-dessus du cercle | `c_angles` pousse l'étiquette d'un cran vers l'extérieur tant qu'elle mord |
+| 4 | l'ombre VERTE posée sur un axe VERT : le sinus invisible | les axes passent en GRIS ; la couleur appartient à l'ombre, pas au support |
+| 5 | l'étiquette « I » jamais affichée | `g.reperes` : les trois groupes nommés couvrent tout le cercle, sans reste |
+| 6 | un bloc empilé par `next_to` sortait à x = 6,8 | `sous()` empile **et** borne à droite |
+| 7 | le titre de E1 `03` s'écrivait sur la colonne de droite | `titre_ecran()` : centré à x = −2,2, largeur bornée à 8,6 |
+| 8 | « √2/2 » collé à l'étiquette « I » | le registre de collision est **unique** et le cercle y inscrit ses propres étiquettes |
+| 9 | l'étiquette de l'angle π reposée HORS CADRE par le repli | `c_angles` cherche vers l'extérieur **puis vers l'intérieur**, et teste le cadre |
+
+⭐⭐ **Les quatre leçons qui valent au-delà de cette série :**
+
+1. **Un garde-fou local à l'appel ne garde rien.** `c_valeurs` et `c_angles` tenaient
+   chacun une liste locale : deux étiquettes posées dans deux `play` différents — ce qui
+   est le cas NORMAL, puisqu'elles paraissent quand la voix les dit — ne se voyaient pas.
+   Le registre vit maintenant sur la scène et se vide à chaque `dire()`.
+2. **Deux garde-fous qui se tournent le dos ne gardent rien non plus.** Les valeurs et les
+   angles avaient chacun leur registre ; « √2/2 » s'écrivait tranquillement sur « 3π/4 ».
+   Un seul registre, `"cercle"`, et tout y passe — y compris les étiquettes que le cercle
+   amène lui-même.
+3. **Un seuil se règle sur l'image, pas sur l'intuition.** À 0,05, le test de collision
+   laissait « √2/2 » et « I » à 36 pixels l'un de l'autre et se taisait ; l'œil les lisait
+   collés. `ECART = 0,16` est la distance à laquelle deux textes se lisent séparément.
+4. **Un repli peut créer le défaut qu'il devait éviter.** `c_angles`, faute de place, se
+   rabattait sur le rayon de départ — hors cadre pour l'angle π. Il teste maintenant la
+   marge, et préfère un chevauchement VISIBLE (que la planche montre) à un débordement
+   (qu'elle ne montre pas, parce qu'un SVG coupe sans un mot).
+
+## 10.5 ⚠️ LES 22 `AUDIT-TARD` DE E1 — ce qu'ils valent, et ce qu'ils ne valent pas
+
+⭐⭐ **D'abord une bonne nouvelle, et c'est un gain sur la série continuité : l'audit est
+ARMÉ.** Celle-là avait dû le désarmer sur TOUTE la série (`self.lettres` partout), parce
+que ses voix écrivaient les valeurs en toutes lettres et que l'audit n'y reconnaissait
+rien. Ici les **entiers sont écrits en chiffres dans les voix dès le premier jet** : la
+synthèse les prononce pareil, et l'audit travaille. Un seul marquage `self.lettres()` a
+été posé dans E1, sur « −1/2 » — une FRACTION, que la voix dit « moins un demi ». L'audit
+l'avait sorti en `AUDIT-ABSENT`, ce qui prouve qu'il n'est pas endormi.
+
+⛔ **Et maintenant ce qu'ils ne valent pas.** Les 22 restants sont des `AUDIT-TARD` — un
+nombre affiché après que la voix l'ait dit. **Il n'y a aucun WAV**, donc `au_mot` et
+`au_fin` estiment au prorata des caractères, et le socle l'annonce à chaque rendu
+(« SANS MARQUES »). Ces 22 écarts comparent une position de voix ESTIMÉE à une horloge
+d'animation RÉELLE : ils mesurent surtout que les animations durent plus longtemps que
+l'estimation. **Ce ne sont pas 22 défauts, et ce ne sont pas 0 défaut non plus : c'est une
+mesure qui n'a pas encore d'étalon.**
+⭐ Deux ont quand même été corrigés, parce qu'ils étaient vrais indépendamment de
+l'horloge : un bloc ancré sur la fin de sa phrase au lieu de son propre nombre (E1 `02`,
+7,67 s), et deux blocs récapitulatifs posés après les étiquettes qu'ils résument
+(E1 `05` et `06`).
+⛔ **Les 22 sont à re-mesurer le jour des WAV**, en posant `fichier_marques` dans la
+classe de scène — rien d'autre ne change dans le code — puis en refaisant dry run ET
+planches. C'est exactement là que la série continuité a trouvé ses 163 `AUDIT-AVANCE` :
+**après** les voix, jamais avant.
+
+## 10.6 Les commandes, exactement
+
+**Le dry run** — ⚠️ écrire dans un fichier et éclater les retours chariot, sinon le `grep`
+ancré SOUS-COMPTE (il tombe sur les barres de progression) :
+
+```
+PYTHONIOENCODING=utf-8 AUDIT=1 BORDS=1 python -m manim render -ql --disable_caching --dry_run manim/scripts/terminale/trigo_equation_cos.py TrigoEquationCos --media_dir manim/scripts/terminale/media > dry.log 2>&1
+tr "\r" "\n" < dry.log > dry.txt
+grep -c ECRAN dry.txt ; grep -c "AUDIT-" dry.txt ; grep -c "BORD " dry.txt ; grep -c SERRE dry.txt
+```
+
+**Le rendu et la planche** — ⛔ EFFACER LE MP4 D'ABORD, puis vérifier qu'il est plus
+RÉCENT que son script, que le socle **et** que sa voix. Une planche ne sait pas que son
+script a bougé, et c'est le défaut le plus coûteux de la série continuité : deux planches
+y ont été « regardées » alors qu'elles montraient un état du code qui n'existait plus.
+
+```
+rm -f manim/scripts/terminale/media/videos/trigo_equation_cos/480p15/e1-ql.mp4
+PYTHONIOENCODING=utf-8 python -m manim render -ql --disable_caching manim/scripts/terminale/trigo_equation_cos.py TrigoEquationCos -o e1-ql --media_dir manim/scripts/terminale/media
+python scripts/planche-video.py manim/scripts/terminale/media/videos/trigo_equation_cos/480p15/e1-ql.mp4 manim/poste2/planche-e1.png 4
+```
+
+⭐ **Et pour regarder un écran VRAIMENT** — la vignette de planche ment sur les petits
+textes ; une collision de 36 pixels y est invisible. Les trois défauts 7, 8 et 9 n'ont été
+vus qu'en plein écran :
+
+```
+ffmpeg -y -ss 37.9 -i <...>/e1-ql.mp4 -frames:v 1 -vf scale=1100:-1 manim/poste2/z-e1-theoreme.png
+```
+
+| | script | scène | voix |
+|---|---|---|---|
+| E1 | `trigo_equation_cos.py` | `TrigoEquationCos` | `terminale-trigo-equation-cos` |
+| E2 | `trigo_inequation_cos.py` | `TrigoInequationCos` | `terminale-trigo-inequation-cos` |
+| E3 | `trigo_etude_fonction.py` | `TrigoEtudeFonction` | `terminale-trigo-etude-fonction` |
+| E4 | `trigo_primitives.py` | `TrigoPrimitives` | `terminale-trigo-primitives` |
+| S1–S4 | `<micro>_short.py` | `<Micro>Short` | `<id>-short` |
+
+**Si une voix change** : on corrige `manim/poste2/VOIX-sinus-cosinus.md`, **jamais** les
+JSON, puis `python -X utf8 manim/poste2/voix-sinus-depuis-md.py --tout`.
+
+## 10.7 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE
+
+1. **Écrire E2** (`trigo_inequation_cos.py`) sur le modèle de E1. Son objet central est
+   `c_arc_solution` : la droite devient une frontière, l'arc s'épaissit du bon côté, et
+   l'intervalle se lit sous l'arc. ⭐ Le `09b` de E2 est le plus important de la série :
+   **la même inéquation qu'au `02`, et deux intervalles au lieu d'un**, parce que seul
+   l'intervalle d'étude a changé.
+2. **Puis E3**, qui a besoin de `tab_variations` (déjà dans le socle, exercé par le
+   pilote) et du cercle pour LIRE LE SIGNE d'une dérivée.
+3. **Puis E4**, dont `02-idee` est la roue (`c_roue`, `c_fleche_quart`) et dont `09b` a
+   besoin de `aire_sous` en deux couleurs.
+4. **Puis les 4 shorts**, en 9:16. ⚠️ Ils n'héritent PAS de `EcransTrigo` (qui est en
+   16:9 et pose une colonne de droite) : il faut une classe de short, recopiée de
+   `manim/scripts/terminale/convexite_tangente_micro_short.py`, qui reprend la boîte à
+   cercle. ⛔ C'est le seul morceau du socle qui n'est pas encore écrit, et c'est à
+   décider avant d'écrire S1 : soit on recopie la boîte dans un `trigo_ecrans_short.py`,
+   soit on sort `cercle_trigo` & co. dans un module que les deux importent. **La
+   convention de la maison dit RECOPIER** — mais elle le dit d'un CHAPITRE à l'autre, et
+   ici c'est la même série, le même cercle, le même code couleur. À trancher, en le
+   disant.
+5. Pour chacun : dry run (0 bord, 0 serre), rendu `-ql`, **planche regardée**, et au moins
+   un écran en plein écran.
+6. ⛔ **Et on s'arrête là.** Pas de WAV, pas de HD, rien sur R2, rien au registre, rien
+   dans `notion_ressources` : Frédéric ouvre la suite.
+
+## 10.8 ⛔ Ce qu'un repreneur ne doit SURTOUT pas faire
+
+- ⛔⛔ **Pas de rendu HD sans avoir regardé la planche `-ql`.** Et la planche doit être
+  FRAÎCHE : après toute correction — dans l'épisode **ou dans le socle** — il faut
+  RE-RENDRE avant de regarder. Un dry run propre ne reconstruit rien.
+- ⛔⛔ **Ne pas toucher `manim/poste2/analyse_ecrans.py` ni `espace_ecrans.py`** : ils
+  servent deux séries EN PRODUCTION. Les corrections d'outil de CETTE série vont dans
+  `trigo_ecrans.py`.
+- ⛔⛔ **Ne jamais lancer `node scripts/generer-videos-r2.mjs`** : il sort du registre
+  toute vidéo dont le MP4 n'est pas sur ce disque.
+- ⛔⛔ **Aucune publication YouTube, jamais.**
+- ⛔ **Ne pas « améliorer » les trois cartes en quatre** : `zip("ABC", …)` tronque en
+  silence (§ 7.1).
+- ⛔ **Ne pas ajouter un tableau de valeurs remarquables.** C'est le point de la série :
+  une valeur est posée par sa figure, ou elle n'est pas posée (§ 6.4).
+- ⛔ **Pas de `git add -A`** : plusieurs sessions partagent ce dossier. On committe par
+  chemin explicite, sur `poste2`, et **on ne pousse pas**.

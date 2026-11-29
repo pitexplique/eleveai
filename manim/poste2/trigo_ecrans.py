@@ -78,6 +78,16 @@ FOND_CARTE = "#0b1220"
 XL, BORD_X = 2.2, 6.6          # la colonne de droite (marge de 3 % : 0,43 du bord)
 C_COURBE = BLEU_CALCUL
 PI = np.pi
+
+# ⭐⭐ L'ÉCART MINIMAL ENTRE DEUX TEXTES POSÉS AUTOUR DU CERCLE, et c'est un seuil
+# ÉTALONNÉ SUR L'IMAGE, pas une intuition. À 0,05 (le premier jet), « √2/2 » et
+# l'étiquette « I » de E1 `03` passaient le test — leurs boîtes se manquaient de 36
+# pixels sur une image de 1100 — et l'œil les lisait collés. Le test comparait des
+# boîtes ; un lecteur, lui, a besoin d'un BLANC entre deux textes. 0,16 unité Manim,
+# soit environ 12 px en 480p et 50 px en 1080p, est la distance à laquelle deux
+# étiquettes se lisent séparément. ⛔ Le baisser fait revenir des collisions que la
+# planche montrera et que l'instrument ne dira plus.
+ECART = 0.16
 C_SAUT = ROUGE_ERREUR
 
 
@@ -107,6 +117,25 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         t = Text(texte, font_size=fs, color=color)
         if larg and t.width > larg:
             t.scale_to_fit_width(larg)
+        return t
+
+    def titre_ecran(self, texte, fs=40, color=JAUNE_TITRE, buff=0.45):
+        """Le titre d'un écran — borné pour qu'il n'atteigne PAS la colonne de droite.
+
+        ⛔⛔ VU À LA PLANCHE DE E1, ÉCRAN `03-theoreme`. Un titre `to_edge(UP)` est
+        centré sur TOUT le cadre : « Deux symétries, et rien de plus » s'étendait
+        jusqu'à x = 2,4, et le premier bloc de la colonne de droite (posé à x = 2,2)
+        s'écrivait dessus. Les deux objets étaient pourtant chacun dans le cadre, donc
+        `BORDS=1` ne voyait rien — deux objets qui se chevauchent sont tous les deux
+        dans la marge. C'est la famille des trois chevauchements de la série
+        continuité, à un endroit qu'elle n'avait pas rencontré : le TITRE.
+        ⭐ Le remède : le titre est centré sur la moitié GAUCHE (x = −2,2) et sa
+        largeur est bornée à 8,6, donc son bord droit ne dépasse jamais x = 2,1 — la
+        colonne de droite commence à 2,2. Un titre trop long rétrécit, visiblement.
+        ⚠️ `to_edge(UP, buff=0.45)` et pas 0,40 : la marge verticale mesurée est 3,573
+        (3 % de la LARGEUR du cadre, sur les deux axes), et 0,40 la dépasse."""
+        t = self.t(texte, fs, color, larg=8.6)
+        t.move_to(P(-2.2, 0)).to_edge(UP, buff=buff)
         return t
 
     def col(self, mob, y, xl=XL):
@@ -473,6 +502,18 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         g.cercle, g.ah, g.av, g.O, g.I = cercle, ah, av, O, I
         g.axes = VGroup(ah, av, nh, nv)
         g.reperes = VGroup(O, I, eti)
+        # ⛔⛔ TROISIÈME CORRECTION DU REGISTRE, vue à la planche de E1 `03` : « √2/2 »
+        # posé sur l'axe des cosinus venait toucher l'étiquette « I ». Les deux
+        # helpers ne connaissaient que ce QU'EUX avaient posé — or le cercle arrive
+        # déjà avec trois textes à lui (« I », « cos », « sin »), et personne ne les
+        # avait déclarés. ⭐ Un registre de collision ne vaut que s'il contient TOUT ce
+        # qui est à l'écran : le cercle y inscrit donc ses propres étiquettes dès sa
+        # construction.
+        if self._poses is None:
+            self._poses = {}
+        self._poses.setdefault("cercle", []).extend(
+            (m.get_center()[0], m.get_center()[1], m.width, m.height)
+            for m in (eti, nh, nv))
         return g
 
     def c_pt(self, C, th, k=1.0):
@@ -559,8 +600,15 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         prochain ne lira pas, on MESURE la largeur réellement rendue, et on bascule la
         valeur de l'autre côté de l'axe quand elle mordrait sa voisine. Le défaut ne
         peut donc pas revenir par inattention.
-        ⚠️ Ce que ça ne règle pas : trois valeurs très serrées. La deuxième bascule, la
-        troisième retombe du premier côté et peut mordre la première. Le helper le DIT
+        ⛔⛔ ET LE REGISTRE EST COMMUN AUX VALEURS ET AUX ANGLES — deuxième correction,
+        trouvée à la planche de E1. Les deux helpers tenaient chacun SA liste : une
+        valeur ne mordait jamais une valeur, une étiquette d'angle jamais une étiquette
+        d'angle, et « √2/2 » sur l'axe des sinus s'écrivait tranquillement sur
+        « 3π/4 ». Deux garde-fous qui se tournent le dos ne gardent rien. Il n'y a donc
+        plus qu'un registre, `"cercle"`, et tout ce qui se pose autour du cercle y
+        passe.
+        ⚠️ Ce que ça ne règle pas : trois textes très serrés. Le deuxième bascule, le
+        troisième retombe du premier côté et peut mordre le premier. Le helper le DIT
         (il imprime `SERRE`) au lieu de faire semblant."""
         color = color or (BLEU_CALCUL if axe == "cos" else VERT_OK)
         # ⛔⛔ LE REGISTRE VIT SUR LA SCÈNE, ET LA PREMIÈRE VERSION NE PROTÉGEAIT RIEN.
@@ -572,7 +620,7 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         # problème, puisqu'un `clear()` efface tout ce qui était posé.
         if self._poses is None:
             self._poses = {}
-        poses = self._poses.setdefault("val", [])
+        poses = self._poses.setdefault("cercle", [])
         g = VGroup()
         for v, s in liste:
             t = self.t(s, fs, color)
@@ -580,21 +628,20 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
             ancre = (P(C.cx + v * C.r, C.cy) if axe == "cos"
                      else P(C.cx, C.cy + v * C.r))
             t.next_to(ancre, cote, buff=0.16)
-            demi = (t.width if axe == "cos" else t.height) / 2
-            for (av, ademi, acote) in poses:
-                if acote is cote and abs(v - av) * C.r < demi + ademi + 0.06:
-                    t.next_to(ancre, bascule, buff=0.16)
-                    cote = bascule
-                    break
+            def _mord():
+                return any(
+                    abs(t.get_center()[0] - p[0]) < (t.width + p[2]) / 2 + ECART
+                    and abs(t.get_center()[1] - p[1]) < (t.height + p[3]) / 2 + ECART
+                    for p in poses)
+
+            if _mord():
+                t.next_to(ancre, bascule, buff=0.16)
             # ⭐ et on REVÉRIFIE du côté où l'on vient de basculer : une bascule qui
-            # tombe sur une troisième valeur serait le même défaut, déplacé.
-            for (av, ademi, acote) in poses:
-                if acote is cote and abs(v - av) * C.r < demi + ademi + 0.06:
-                    print(f"SERRE c_valeurs : « {s} » reste à moins de "
-                          f"{demi + ademi + 0.06:.2f} de sa voisine sur l'axe {axe}",
-                          flush=True)
-                    break
-            poses.append((v, demi, cote))
+            # tombe sur un troisième texte serait le même défaut, déplacé.
+            if _mord():
+                print(f"SERRE c_valeurs : « {s} » mord un texte déjà posé sur le "
+                      f"cercle, des deux côtés de l'axe {axe}", flush=True)
+            poses.append((t.get_center()[0], t.get_center()[1], t.width, t.height))
             self.lettres(t)
             g.add(t)
         return g
@@ -616,7 +663,7 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         l'étiquette hors cadre, où un SVG la couperait sans un mot."""
         if self._poses is None:
             self._poses = {}
-        poses = self._poses.setdefault("ang", [])
+        poses = self._poses.setdefault("cercle", [])
         g = VGroup()
         for th, s in liste:
             t = self.t(s, fs, color)
@@ -628,27 +675,43 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
             # obtenue contre la marge réelle, à chaque cran.
             mg = config.frame_width * 0.03
             lx, ly = config.frame_width / 2 - mg, config.frame_height / 2 - mg
-            kk, pose = k, False
-            while kk <= 2.4:
+            # ⭐⭐ ON CHERCHE VERS L'EXTÉRIEUR, PUIS VERS L'INTÉRIEUR — et la seconde
+            # moitié manquait. Mesuré sur E1 `07b` : l'étiquette de l'angle π, sur un
+            # cercle décalé à gauche, n'a AUCUNE place libre vers l'extérieur (le bord
+            # du cadre est à 0,45 du cercle). Le repli « on revient à k » la reposait
+            # alors HORS CADRE, et `BORDS=1` criait derrière — le helper créait le
+            # défaut qu'il existe pour éviter. L'intérieur du cercle, lui, est presque
+            # toujours vide : c'est la place naturelle d'un angle proche de ±π.
+            # ⚠️ On ne descend pas sous k = 0,5 : plus près du centre, l'étiquette
+            # mordrait l'arc de l'angle, qui est posé à k = 0,30.
+            def _essai(kk):
                 t.move_to(self.c_pt(C, th, kk))
                 dehors = (t.get_left()[0] < -lx or t.get_right()[0] > lx
                           or t.get_bottom()[1] < -ly or t.get_top()[1] > ly)
                 libre = not any(
-                    abs(t.get_center()[0] - p[0]) < (t.width + p[2]) / 2 + 0.05
-                    and abs(t.get_center()[1] - p[1]) < (t.height + p[3]) / 2 + 0.05
+                    abs(t.get_center()[0] - p[0]) < (t.width + p[2]) / 2 + ECART
+                    and abs(t.get_center()[1] - p[1]) < (t.height + p[3]) / 2 + ECART
                     for p in poses)
-                if libre and not dehors:
-                    pose = True
-                    break
-                kk += 0.30
-            if not pose:
-                # on revient au rayon de départ : mieux vaut un chevauchement VISIBLE,
-                # que la planche montrera, qu'une étiquette hors cadre, qu'elle ne
-                # montrera pas.
-                t.move_to(self.c_pt(C, th, k))
-                print(f"SERRE c_angles : « {s} » ne trouve aucune place libre DANS "
-                      f"le cadre — reposée à k = {k}, à regarder à la planche",
-                      flush=True)
+                return libre and not dehors
+
+            essais = [k + 0.30 * i for i in range(5)] + [k - 0.30 * i for i in range(1, 4)]
+            essais = [e for e in essais if 0.5 <= e <= 2.4]
+            pose = next((e for e in essais if _essai(e)), None)
+            if pose is None:
+                # ⛔ Aucun rayon ne va. On reprend le MOINS MAUVAIS : un qui reste dans
+                # le cadre, quitte à chevaucher — une planche montre un chevauchement,
+                # elle ne montre pas ce qu'un SVG a coupé.
+                dedans = [e for e in essais
+                          if (t.move_to(self.c_pt(C, th, e)) or True)
+                          and -lx <= t.get_left()[0] and t.get_right()[0] <= lx
+                          and -ly <= t.get_bottom()[1] and t.get_top()[1] <= ly]
+                t.move_to(self.c_pt(C, th, dedans[0] if dedans else k))
+                print(f"SERRE c_angles : « {s} » ne trouve aucune place LIBRE — "
+                      f"posée à k = {dedans[0] if dedans else k:.2f}"
+                      f"{'' if dedans else ' (HORS CADRE, à corriger)'}, "
+                      f"à regarder à la planche", flush=True)
+            else:
+                t.move_to(self.c_pt(C, th, pose))
             poses.append((t.get_center()[0], t.get_center()[1], t.width, t.height))
             self.lettres(t)
             g.add(t)
