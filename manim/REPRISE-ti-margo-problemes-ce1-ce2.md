@@ -11,7 +11,7 @@ Dates YouTube FIXES (une paire par jour) : CE1 01 → 09 du 13/11 au 21/11/2027 
 
 ## État
 - [x] 29/11 : inventaire, liste des 19 micros, 38 voix écrites et SOUMISES à Frédéric. ⛔ Aucun rendu avant sa validation.
-- [ ] JSON des voix (`manim/voix/margo-prob-<classe>-<ep>-{paysage,short}.json`), WAV (Julie, débit −6), instants, socle des séries.
-- [ ] Filles par paquets (≤ 3 sessions vidéo sur le poste, vérifier `startedBy`), -ql, HD une à la fois sous le verrou, planches HD, miniatures gabarit A.
+- [x] 29/11 : Frédéric « go ». Socle 55d3cab76 : 38 JSON, 285 WAV (Julie −6), instants, séries. Notes, consignes, durées, hd.sh : `side-session-notes/local_fff498f8-…/prob/`.
+- [ ] Trois filles lancées le 29/11 : local_4acf8394 (CE1 01-06), local_967310fd (CE1 07-09 + CE2 01-03), local_d1947b24 (CE2 04-10) ; avancement `prob/filles-etat.md`.
 - [ ] Branchement : vignettes, R2, manifeste (index = HEAD + nos clés), videos-r2 + bilans par clés, coach (`brancher-videos-coach.mjs --ecrire --id …`).
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
