@@ -147,6 +147,24 @@ export function EncartsFamilleProf() {
               notion du jour » de /prof/classes). */}
           <Ligne couleur="text-violet-700">La notion du jour à projeter en début de cours</Ligne>
         </ul>
+        {/* 29/11 soir, Frédéric (demande d'un prof) : « il faudrait mettre le triptyque »,
+            celui de la notion du jour (/accueil/une-notion-par-jour) : vidéo, coach, défi. */}
+        <p className="mt-4 text-sm font-black text-slate-900">En classe, une notion en 3 temps</p>
+        <ol className="mt-2 grid grid-cols-3 gap-2">
+          {[
+            { emoji: "🎬", titre: "Je regarde", texte: "La vidéo, projetée au tableau" },
+            { emoji: "✏️", titre: "Je m'entraîne", texte: "Le coach, chacun à son niveau" },
+            { emoji: "🎯", titre: "Je relève le défi", texte: "Un short qui finit par une question" },
+          ].map((p, i) => (
+            <li key={p.titre} className="rounded-xl bg-violet-50 p-2 text-center ring-1 ring-violet-200">
+              <span aria-hidden="true" className="text-2xl">{p.emoji}</span>
+              <p className="mt-0.5 text-xs font-black leading-tight text-violet-800">
+                {i + 1}. {p.titre}
+              </p>
+              <p className="mt-1 text-xs font-bold leading-snug text-slate-600">{p.texte}</p>
+            </li>
+          ))}
+        </ol>
         {/* 22/11 : le Menu du jour a quitté l'accueil pour le tableau de bord du prof ; ici, la séance type. */}
         <Link href="/seances" className="mt-2 inline-flex items-center gap-1 self-start text-sm font-black text-violet-800 underline">
           Voir une séance en classe
