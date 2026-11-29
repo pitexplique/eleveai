@@ -110,8 +110,8 @@ FILMS['mult-calculer']=function(outils){
     fl(616,160,786,330,Math.min(1,Math.max(0,(T-tAj)/.6)));
     if(T>=tS2){ bandeauE(c,250,420,400,140,entreE(T,tS2-.2,tS2+.1)); formuleM08p(c,T,250,420,['6','×','3'],[tS2,tF2,tT2],120,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]);
       ecrire(c,'je retourne',250,560,66*zoom(T,tRet,.2),CRAIE.r0); }
-    if(T>=tA6[0]){ bandeauE(c,790,420,500,140,entreE(T,tA6[0]-.2,tA6[0]+.1)); formuleM08p(c,T,790,420,['6','+','6','+','6'],tA6,104,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]); }
-    if(T>=tAj) ecrire(c,"j'ajoute",790,560,66*zoom(T,tAj,.3),CRAIE.r1); }
+    if(T>=tA6[0]){ bandeauE(c,775,420,470,130,entreE(T,tA6[0]-.2,tA6[0]+.1)); formuleM08p(c,T,775,420,['6','+','6','+','6'],tA6,92,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]); }
+    if(T>=tAj) ecrire(c,"j'ajoute",775,560,66*zoom(T,tAj,.3),CRAIE.r1); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
