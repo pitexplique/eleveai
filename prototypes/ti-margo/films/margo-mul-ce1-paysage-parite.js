@@ -124,7 +124,7 @@ FILMS['parite']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      const L=(n,txt,t,y,coul)=>{ if(T<t) return; ecrire(c,n,110,y,70*zoom(T,t,.4),CRAIE.jaune); ecrire(c,txt,170,y,64,coul,'left'); };
+      const L=(n,txt,t,y,coul)=>{ if(T<t) return; ecrire(c,n,80,y,70*zoom(T,t,.4),CRAIE.jaune); ecrire(c,txt,140,y,60,coul,'left'); };
       L('1.','pair : des paires, sans reste',mA('Pair'),220,CRAIE.blanc);
       L('2.','impair : un tout seul',mA('Impair'),380,CRAIE.blanc);
       L('3.','je regarde le chiffre des unités',mA('regarde')-.2,540,CRAIE.blanc);
@@ -158,11 +158,11 @@ FILMS['parite']=function(outils){
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tRB-r1,
       phrase:phrase1,pause:pause1,
       choix:[['27',tqa('A'),tqa('vingt-sept')],['34',tqa('B'),tqa('trente-quatre')],['15',tqa('C'),tqa('quinze')]],
-      tete:[[r1+.1,'Réponse '],[tRB,'B !']],reponse:[phraseE('34 finit par 4 : il est pair.',[t34r,tFinit1,tPar1,t4r,t4r,tIl1,tEst1,tPairR])],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tRB,'B !']],reponse:[phraseE('34 finit par 4 :',[t34r,tFinit1,tPar1,t4r,t4r]),phraseE('il est pair.',[tIl1,tEst1,tPairR])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tRA-r2,
       phrase:phrase2,pause:pause2,
       choix:[['53',tqb('A'),tqb('cinquante-trois')],['110',tqb('B'),tqb('dix')],['68',tqb('C'),tqb('soixante-huit')]],
-      tete:[[r2+.1,'Réponse '],[tRA,'A !']],reponse:[phraseE('53 finit par 3 : il est impair.',[t53r,tFinit2,tPar2,t3r,t3r,tIl2,tEst2,tImpR])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tRA,'A !']],reponse:[phraseE('53 finit par 3 :',[t53r,tFinit2,tPar2,t3r,t3r]),phraseE('il est impair.',[tIl2,tEst2,tImpR])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
