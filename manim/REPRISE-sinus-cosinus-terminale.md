@@ -67,3 +67,787 @@ méthode, structure d'un épisode, gabarit d'écran, et la liste des pièges pay
   le 200 obtenu. Une ligne écrite avant donne un bouton mort.
 - ⛔ Le verrou de rendu HD est partagé (`%TEMP%/eleveai-rendu-hd.lock`) : une seule série
   en rendu à la fois sur la machine, et on ne force jamais un verrou trouvé pris.
+
+---
+
+# 6. LE CERCLE — la décision prise AVANT d'écrire le premier épisode (29/11/2026)
+
+C'est l'exigence de Frédéric : « il faudra bien montrer en animation les valeurs du
+cercle. » Elle ne se satisfait pas d'un tableau de valeurs qui paraît à l'écran. Elle
+demande que **l'élève voie d'où vient chaque valeur**. Le cercle est donc décidé ici,
+une fois, et les quatre épisodes le réemploient sans le redessiner autrement.
+
+## 6.1 À quoi il ressemble
+
+Un repère centré dans la **moitié gauche** de l'écran (le reste de l'écran est la colonne
+de texte, convention `col()` du socle), rayon 1 à l'échelle, **1,6 unité Manim de rayon**
+dessiné. Dessus, dans l'ordre d'apparition :
+
+| | ce qu'on voit | couleur |
+|---|---|---|
+| le cercle | un trait fin, tracé une fois par `Create` | gris clair |
+| l'axe horizontal | **l'axe des cosinus** — il porte la graduation 1/2, √2/2, √3/2 | bleu |
+| l'axe vertical | **l'axe des sinus** — même graduation | vert |
+| le point I | le départ, en (1 ; 0) | blanc |
+| le point M | **il tourne** : c'est lui tout le film | ambre |
+| l'arc de 0 à l'angle | il **se construit** derrière M, il ne paraît pas | ambre |
+| la projection de M sur l'horizontale | pointillés qui **descendent**, puis un segment épais de O au pied | bleu |
+| la projection de M sur la verticale | pointillés qui **glissent**, puis un segment épais | vert |
+
+⭐ **Le code couleur est une convention de la série, et il tient les quatre épisodes** :
+**bleu = cosinus = horizontal**, **vert = sinus = vertical**, **ambre = l'angle**,
+rouge = l'erreur. Un élève qui a vu E1 lit E4 sans réapprendre à regarder.
+
+## 6.2 Comment il s'anime — et c'est là qu'est la réponse à Frédéric
+
+⛔ **Aucune valeur remarquable n'est jamais écrite avant d'avoir été construite.** Le
+geste est toujours le même, en trois temps :
+
+1. **M tourne** jusqu'à l'angle (un `ValueTracker` et des `always_redraw` : l'arc, les
+   deux pointillés, les deux segments suivent tout seuls) ;
+2. **la figure qui PROUVE la valeur paraît** sur le cercle — et c'est le cœur :
+   - en **π/3** : le **triangle équilatéral** O, M, et le symétrique de M par l'axe
+     horizontal. Ses trois côtés valent 1, donc le pied de M est au **milieu** de [OI] :
+     cos π/3 = 1/2. On le voit, on ne le lit pas ;
+   - en **π/4** : le **carré** de côté cos π/4 posé sur O — les deux projections sont
+     **égales**, la diagonale vaut 1, donc chacune vaut √2/2 ;
+   - en **π/6** : le **même triangle équilatéral, couché** — la projection verticale est
+     la moitié du côté : sin π/6 = 1/2 ;
+3. **alors seulement** la valeur s'écrit, sur l'axe, à l'endroit du segment.
+
+⭐⭐ Et la conséquence pédagogique, qui est la raison d'être de la série : **π/3 et π/6 ne
+sont pas deux valeurs à retenir, c'est le même triangle regardé deux fois.** Debout il
+donne cos π/3 = 1/2, couché il donne sin π/6 = 1/2. L'animation le montre en faisant
+basculer le triangle — un seul `Rotate`.
+
+## 6.3 Le fil des quatre épisodes — le même cercle, un geste de plus à chaque fois
+
+| | ce que le cercle fait de neuf | ce que l'élève y lit |
+|---|---|---|
+| **E1** `trigo_equation_cos` | une **droite** verticale `x = a` (ou horizontale `y = a`) traverse le cercle | une équation, ce sont les **points d'intersection** |
+| **E2** `trigo_inequation_cos` | la droite devient une **frontière**, et un **arc** s'épaissit du bon côté | une inéquation, c'est un **arc** — puis un intervalle |
+| **E3** `trigo_etude_fonction` | les **deux segments** (cos et sin) sont comparés pendant que M tourne ; le cercle se **déroule** vers la courbe à droite | le **signe de la dérivée** est une inéquation sur le cercle |
+| **E4** `trigo_primitives` | quatre étiquettes aux quatre points cardinaux — `sin`, `cos`, `−sin`, `−cos` — et **dériver est un quart de tour** | primitiver, c'est **tourner à l'envers** : d'où vient le moins |
+
+⭐⭐ **La roue de E4 est la trouvaille de ce tour, et elle vaut d'être écrite ici.** Aux
+angles 0, π/2, π, 3π/2 on pose `sin`, `cos`, `−sin`, `−cos`. **Dériver = +π/2** :
+sin → cos ✓, cos → −sin ✓, −sin → −cos ✓, −cos → sin ✓. Les quatre règles sont *un
+seul* geste. Et **primitiver = −π/2**, donc une primitive de sin se lit en reculant d'un
+quart de tour : on tombe sur **−cos**. Le signe moins que tout le monde oublie n'est plus
+à retenir, il se voit tourner.
+
+## 6.4 Ce que le cercle ne fera PAS
+
+- ⛔ **Pas de tableau de valeurs remarquables.** Jamais, dans aucun des huit épisodes.
+  Une valeur est sur son axe, posée par sa figure. C'est tout.
+- ⛔ **Pas de degrés.** La série est en radians, et un angle en degrés dans un coin
+  rouvrirait une conversion qui n'est pas la compétence visée.
+- ⛔ **Pas de cercle en 3D, pas de perspective.** Le socle de la série espace existe
+  pour ça et il sert une série en production : on n'y touche pas.
+- ⚠️ **Pas de valeur en π/12 ni en 2π/5.** Les figures qui les prouvent n'existent pas à
+  ce niveau : une valeur sans sa figure serait une valeur lue, et c'est exactement ce que
+  cette série refuse.
+
+---
+
+# 7. Les décisions de ce tour, et pourquoi
+
+## 7.1 ⭐⭐ TROIS cartes de choix, pas quatre — c'est une MESURE
+
+Mesuré, pas préféré, et la mesure est celle de la série continuité (`REPRISE-continuite-tvi.md`
+§ 2) : `q_tete` boucle sur `zip("ABC", choix)`, et **`zip` tronque en silence**. Une
+quatrième carte écrite dans une voix ne serait jamais affichée, et rien ne le dirait.
+`q_montrer_choix` va de même chercher `"A : "`, `"B : "`, `"C : "` dans le texte de la
+voix : un `D : ` ne serait jamais cherché. **Les 12 questions de cette série ont donc
+3 propositions**, et la règle de fond — elles s'excluent mutuellement — est vérifiée une
+par une au § 9.
+
+## 7.2 Les identifiants, les chemins, le socle
+
+| | choix | raison |
+|---|---|---|
+| id paysage | `terminale-trigo-equation-cos`, `terminale-trigo-inequation-cos`, `terminale-trigo-etude-fonction`, `terminale-trigo-primitives` | la règle de la maison : `terminale-` + le `microId`, tirets au lieu des tirets bas |
+| id short | le même, suffixé `-short` | convention des shorts de terminale déjà au registre |
+| fichier R2 | `terminale/maths/analyse/<slug>/eleveai-maths-<id>.mp4` | `analyse` est le dossier ouvert par la série continuité, et la trigonométrie des fonctions en est |
+| `renvoie_vers` | le short renvoie vers son paysage ; le paysage ne renvoie vers rien | ce sont les shorts qui appellent un cours, pas l'inverse |
+| ceinture | paysage **verte**, short **blanche** | comme les 12 épisodes de terminale spé et leurs shorts déjà au manifeste |
+| socle d'écran | **un socle NEUF**, `manim/poste2/trigo_ecrans.py` | ⛔ `analyse_ecrans.py` sert la série continuité, **en production depuis le 27/11** : la règle de la maison interdit d'y toucher. Et ce socle-ci dessine ce qu'aucun autre ne dessine : un cercle trigonométrique animé, ses figures de preuve, ses arcs. Il est **recopié** de `analyse_ecrans.py` (convention terminale : recopiés, rien importé), ce qui garde ses neuf défauts déjà payés |
+
+## 7.3 ⛔⛔ Le glyphe du micro 2 : la note de cadrage avait tort, et c'est mesuré
+
+La note de cadrage (§ 1) annonçait que **le catalogue** écrit `⩾` (U+2A7E), le glyphe qui
+sort en carré vide. **C'est faux, et vérifié octet par octet** :
+
+```
+python -X utf8 -c "s=open('lib/tutor-v4/knowledge/maths/terminale-spe/microSkills.ts',encoding='utf-8').read(); i=s.find('trigo_inequation_cos'); print([hex(ord(c)) for c in s[i:i+200] if ord(c)>0x2000])"
+→ ['0x2265', '0x2265', '0x2212']
+```
+
+`lib/tutor-v4/knowledge/maths/terminale-spe/microSkills.ts` écrit **`≥` (U+2265)**, le
+bon. C'est **la note de cadrage elle-même** qui a introduit `⩾` en recopiant le libellé,
+et qui a ensuite accusé le catalogue.
+
+⭐ **La règle reste entière et elle est tenue** : dans les scènes on écrit `≤` et `≥`, et
+`trigo_ecrans.EcransTrigo.t` **refuse** les deux mauvais glyphes, message à l'appui.
+⛔ **Mais sa justification était fausse**, et c'est la leçon : *une note qui recopie un
+libellé devient une source, et une source fautive accuse l'original.* Le libellé officiel
+se relit dans le catalogue, jamais dans une note.
+
+## 7.4 Les centres d'intérêt, tous ouverts à la tranche 15-18
+
+Lus dans `lib/videos/centres-interet.ts` (liste **fermée**) : `sport` (E1),
+`meteo-climat` (E2), `musique` (E3), `corps-sante` (E4) — les quatre portent `"15-18"`
+dans leurs `tranches`.
+⚠️ `node scripts/verifier-centres-age.mjs <manifeste>` se relance au moment de la fiche,
+pas avant.
+
+## 7.5 ⭐ La place de la bonne réponse, tirée
+
+`python -X utf8 manim/poste2/tirage-lettres-sinus-cosinus.py` (graine **2911**, retenu au
+325ᵉ essai) :
+
+| épisode | `04` | `07` | short |
+|---|---|---|---|
+| E1 · `trigo_equation_cos` | **A** | **B** | **C** |
+| E2 · `trigo_inequation_cos` | **B** | **C** | **B** |
+| E3 · `trigo_etude_fonction` | **A** | **C** | **A** |
+| E4 · `trigo_primitives` | **C** | **A** | **B** |
+
+**A 4 · B 4 · C 4** sur 12 questions. Quatre contraintes tenues, dont celle que
+`manim/REGLES.md` ne voit pas : **aucune lettre plus de deux fois dans une même colonne**
+(sinon un élève qui répond toujours A à la première question gagne 80 %, ce qui est
+arrivé au premier tirage de la série continuité). Et jamais deux fois la même lettre de
+suite dans l'ordre de production.
+
+## 7.6 ⭐⭐ La devinabilité par la LONGUEUR, mesurée carte par carte
+
+Le piège : si la bonne réponse est systématiquement la plus longue, l'élève gagne sans
+rien savoir. Mesuré sur les 12 questions (§ 9, colonne « longueurs ») — **la bonne
+réponse n'est la plus longue dans aucune des 12**. Deux cas ont été réécrits pour ça :
+
+- **E3 `07`** : la bonne (« sur [0 ; 2π/3] et [4π/3 ; 2π] », 29 car.) était la plus
+  longue. Le leurre A a été allongé à « partout, car 1 + 2 cos x reste > 0 » (34 car.) —
+  et c'est un **meilleur leurre** : il porte sa fausse justification, celle qu'un élève
+  écrit vraiment.
+- **E4 short** : la question était « une primitive de sin(4x) », dont la bonne réponse
+  (« −(1/4) cos(4x) ») dépassait son leurre d'un seul caractère — le signe moins, qui
+  *est* la réponse. Changée pour une intégrale : « ∫ de 0 à π/2 de cos x », bonne réponse
+  « 1 » contre « 0 » et « π/2 ».
+
+⛔ Et ce que la mesure ne voit pas : elle compte des caractères, pas de la plausibilité.
+Un leurre court et absurde reste un mauvais leurre même quand la longueur est bonne.
+
+---
+
+# 8. Le gabarit — 15 clips pour un paysage, 6 pour un short
+
+**Paysage** (le modèle terminale, inchangé) : `00-garde` · `01-situation` · `02-idee` ·
+`03-theoreme` · `04-question` · `04b-reponse` · `05-appliquer` · `06-piege` ·
+`07-question` · `07b-reponse` · `08-rediger` · `09-defi` · `09b-correction` ·
+`10-finale` · `11-abonne`.
+
+**Short** (9:16, le modèle des shorts de terminale) : `00-accroche` · `01-image` ·
+`02-question` · `02b-reponse` · `03-commentaire` · `04-abonne`.
+
+⭐ **Trois lignes de question à l'écran au MAXIMUM** — à quatre, le bas des cartes descend
+sur Ti Margo et lui coupe la tête (boîte mesurée x ∈ [5,54 ; 6,66], y ∈ [−3,55 ; −2,15]).
+⭐ **La question dit à l'écran exactement ce que la voix dit, mot pour mot.**
+⭐ **`02-idee` traite un AUTRE cas que `04-question` et que `07-question`** — contrôlé
+épisode par épisode au § 9. ⛔ Aucun instrument ne le voit.
+⭐ **Les chapitres de réponse nomment le GESTE, jamais le verdict** : les chapitres
+partent verbatim dans la description YouTube, et « Réponse : deux solutions » se lirait
+sans ouvrir la vidéo. Ici : « Réponse : lire l'intervalle sur l'arc ».
+⭐ Un `04-question` finit par « Mets pause, et choisis ! », un `09-defi` par « Mets pause,
+et cherche ! » : c'est sur ces mots que l'écran bascule.
+⭐ **Le paysage ne rejoue jamais l'exemple de son short** — table de contrôle au § 9.6.
+
+---
+
+# 9. LE MANIFESTE DES 8 ÉPISODES
+
+> Les chapitres sont donnés **sans horodatage** : les instants viennent du journal du
+> rendu HD, et il n'y a pas de rendu HD à ce tour. L'ordre et les libellés sont figés.
+> ⛔ Ce manifeste est la **source unique** : les voix, les scènes et les instruments le
+> lisent, ils ne le recopient pas.
+
+---
+
+## 9.1 E1 · `terminale-trigo-equation-cos`
+
+**Micro** : `trigo_equation_cos` — Résoudre cos x = a ou sin x = a sur un intervalle.
+**Centre** : `sport`. **Contexte** : Maëva s'entraîne sur la piste cyclable de Saint-Paul ;
+un réflecteur est fixé sur un rayon de sa roue, et sa hauteur au-dessus du sol monte et
+descend à chaque tour.
+**Script** : `manim/scripts/terminale/trigo_equation_cos.py`, scène `TrigoEquationCos`.
+
+**Titre** : *Le réflecteur passe, et repasse — Résoudre cos x = a · Tle spé*
+
+**Accroche** :
+
+> Sur la roue de Maëva, un réflecteur. À chaque tour il monte, redescend, et repasse
+> deux fois par la même hauteur. Le cercle trigonométrique, c'est exactement cette roue :
+> un point qui tourne, et deux nombres qui le suivent — son ombre sur l'horizontale, son
+> ombre sur la verticale. Résoudre une équation, c'est alors tracer une droite et
+> regarder où elle coupe le cercle.
+>
+> Dans cette vidéo :
+> • le cercle, son point mobile, et ses deux ombres : cosinus en bas, sinus sur le côté
+> • les valeurs remarquables **construites** — le triangle équilatéral et le carré, pas
+>   un tableau
+> • la droite qu'on trace, et les points où elle rencontre le cercle
+> • la symétrie du cosinus par rapport à l'axe horizontal, celle du sinus par rapport à
+>   l'axe vertical
+> • et l'intervalle, qui décide à la fin de ce qu'on garde
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — la roue de Maëva, le réflecteur, sa hauteur tracée à droite. Le
+  réflecteur **devient** le point M du cercle (un seul `Transform`).
+- `02-idee` — **cas 1** : `cos x = 1/2` sur [0 ; 2π]. La droite verticale passe par 1/2
+  sur l'axe des cosinus, coupe le cercle en **deux** points, symétriques par l'axe
+  horizontal : π/3 et 5π/3. ⭐ Le **triangle équilatéral** paraît et donne cos π/3 = 1/2
+  avant qu'aucun nombre ne soit écrit.
+- `03-theoreme` — la règle, en deux lignes : pour **cos**, les solutions sont x₀ et −x₀
+  (symétrie par l'horizontale) ; pour **sin**, x₀ et π − x₀ (symétrie par la verticale).
+  Et le **carré** qui donne √2/2 en π/4, puis le triangle **couché** qui donne
+  sin π/6 = 1/2 : la même figure que l'écran précédent, basculée.
+- `05-appliquer` — **cas 3** : `cos x = −√3/2` sur [−π ; π] → 5π/6 et −5π/6. La droite est
+  à gauche de O : un cosinus négatif, c'est une ombre du côté gauche.
+- `06-piege` — deux pièges : `cos x = 3/2` n'a **aucune** solution, la droite ne rencontre
+  pas le cercle ; et **l'intervalle décide** — `cos x = 1/2` sur [0 ; π] n'en a qu'**une**,
+  parce que 5π/3 n'est pas dans [0 ; π].
+- `08-rediger` — la copie : « cos(π/3) = 1/2, et cos est symétrique par rapport à l'axe
+  horizontal : les solutions sont π/3 et −π/3, modulo 2π. Dans [0 ; 2π], on garde π/3 et
+  −π/3 + 2π = 5π/3. » On **nomme** l'angle de référence, la symétrie, puis l'intervalle.
+- `09-defi` / `09b` — **cas 5** : `sin x = −1/2` sur [−π ; π]. Réponse : **−π/6 et −5π/6**
+  — un sinus négatif, deux ombres sous l'axe horizontal, et 7π/6 qu'il faut ramener dans
+  l'intervalle en retirant 2π.
+
+**Question 1 (`04`) — cas 2** : « sin x = √2/2 sur [0 ; π]. Les solutions sont : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| **A** | π/4 et 3π/4 | 11 | ✅ **bonne réponse** |
+| B | π/4 seulement | 13 | |
+| C | π/4 et −π/4 | 11 | |
+
+*Exclusion* : trois ensembles de solutions deux à deux différents, un seul vrai.
+B oublie la seconde ombre ; C applique la symétrie du **cosinus** (par l'horizontale) à
+un **sinus**, et sort de [0 ; π].
+
+**Question 2 (`07`)** : « Sur [0 ; 2π], l'équation cos x = −1 a : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | deux solutions opposées | 23 | |
+| **B** | une seule solution | 18 | ✅ **bonne réponse** |
+| C | aucune solution | 15 | |
+
+*Exclusion* : trois nombres de solutions incompatibles. La droite `x = −1` est
+**tangente** au cercle : elle ne le touche qu'en un point, et π est son propre opposé
+modulo 2π. A est le réflexe « cos donne toujours deux solutions opposées ».
+
+**Chapitres** : Le réflecteur passe, et repasse · La roue de Maëva · Le cercle et ses
+deux ombres · Les valeurs qu'on construit · Question 1 · Réponse : appliquer la symétrie
+du sinus, puis l'intervalle · Un cosinus négatif · Le piège · Question 2 · Réponse :
+regarder si la droite touche ou traverse · Sur la copie · À toi de jouer · Correction ·
+Ce que tu as appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | le titre ne contient ni π/4, ni 3π/4, ni « seulement » |
+| titre vs A/B/C de `07` | « passe, et repasse » suggère deux passages **par tour** — pas un nombre de solutions. Aucun mot commun avec « deux solutions opposées », « une seule solution », « aucune solution » |
+| accroche vs `04` | la puce dit « la symétrie du sinus par rapport à l'axe vertical » : elle pose le **geste**, elle ne dit ni combien ni lesquelles |
+| accroche vs `07` | l'accroche écrit « repasse deux fois par la même hauteur ». ⚠️ **Elle rend le leurre A attirant** — et c'est voulu : `07` est exactement le cas où ça n'arrive pas. Aucune carte n'est **réfutable** ; une est rendue tentante. Arbitrage à porter dans l'instrument |
+| idée ≠ question | `02` = cos, deux solutions, [0 ; 2π] · `04` = **sin**, intervalle [0 ; π] · `07` = cos, cas **tangent**. Trois cas, trois verdicts différents |
+
+---
+
+## 9.2 E2 · `terminale-trigo-inequation-cos`
+
+**Micro** : `trigo_inequation_cos` — Résoudre cos x ≥ a ou sin x ≥ a sur [−π ; π].
+⛔ Écrit `≥` (U+2265) : le catalogue aussi, contrairement à ce que disait le § 1 (voir § 7.3).
+**Centre** : `meteo-climat`. **Contexte** : Inès relève la température à Saint-Denis heure
+par heure ; sur une journée la courbe monte et redescend, et la question du bulletin n'est
+pas « à quelle heure il fait 26 degrés » mais « **pendant combien de temps** ».
+**Script** : `manim/scripts/terminale/trigo_inequation_cos.py`, scène `TrigoInequationCos`.
+
+**Titre** : *Un arc de cercle, pas un point — Résoudre cos x ≥ a · Tle spé*
+
+**Accroche** :
+
+> Inès ne cherche pas l'instant où il fait 26 degrés : elle cherche la **tranche d'heures**
+> où il fait plus chaud que 26. Sur le cercle, ça change tout : la droite n'est plus ce
+> qu'on regarde, c'est une **frontière**, et la réponse est l'arc qui reste du bon côté.
+> Un arc, on le lit directement comme un intervalle d'angles — et c'est largement plus
+> rapide qu'un calcul.
+>
+> Dans cette vidéo :
+> • on résout d'abord l'**égalité** : elle donne les bords de l'arc
+> • l'arc s'épaissit du côté où l'inégalité est vraie, et on le lit
+> • cosinus : à droite d'une verticale ; sinus : au-dessus d'une horizontale
+> • ⚠️ un arc que le bord de l'intervalle coupe en deux donne **deux** intervalles
+> • et le crochet : fermé pour ≥, ouvert pour >
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — la courbe de température d'une journée, la droite horizontale à 26, et
+  la **tranche** surlignée sous la courbe. Puis le même dessin sur le cercle.
+- `02-idee` — **cas 1** : `cos x ≥ 1/2` sur [−π ; π]. La verticale en 1/2 coupe le cercle
+  en ±π/3 ; l'arc **à droite** de la droite s'épaissit ; il se lit **[−π/3 ; π/3]**.
+  ⭐ Un seul intervalle, et il est centré sur 0 — parce que l'arc contient le point I.
+- `03-theoreme` — la méthode en trois gestes : *résoudre l'égalité · épaissir l'arc du bon
+  côté · lire l'intervalle*. Et l'avertissement : pour le sinus l'arc **n'est pas** centré
+  sur 0, parce que la frontière est horizontale.
+- `05-appliquer` — **cas 3** : `cos x ≤ −√2/2` sur [−π ; π]. L'arc est à **gauche** de la
+  verticale en −√2/2, et il **enjambe** le point diamétralement opposé à I : les bornes
+  −π et π de l'intervalle le coupent. Réponse : **[−π ; −3π/4] et [3π/4 ; π]** — deux
+  intervalles pour un seul arc.
+- `06-piege` — deux pièges : un arc coupé par le bord de l'intervalle s'écrit en **deux**
+  morceaux (et ce n'est pas une erreur) ; et `≥` donne un crochet **fermé**, `>` un
+  crochet **ouvert** — la frontière appartient à la solution ou non.
+- `08-rediger` — la copie : « cos x ≥ 1/2 ⟺ x ∈ [−π/3 ; π/3]. On résout cos x = 1/2, on
+  lit l'arc à droite de la droite, on écrit l'intervalle. » On nomme l'arc, jamais
+  « on voit que ».
+- `09-defi` / `09b` — **cas 5** : `cos x ≥ 1/2`, mais sur **[0 ; 2π]**. Réponse :
+  **[0 ; π/3] et [5π/3 ; 2π]**. ⭐⭐ La **même** inéquation que `02-idee`, et deux
+  intervalles au lieu d'un : seul l'intervalle d'étude a changé, et c'est lui qui décide
+  où l'arc est coupé. C'est la leçon de l'épisode, et elle se referme sur son ouverture.
+
+**Question 1 (`04`) — cas 2** : « sin x ≥ 1/2 sur [−π ; π]. La solution est : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | [−π/6 ; π/6] | 12 | |
+| **B** | [π/6 ; 5π/6] | 12 | ✅ **bonne réponse** |
+| C | [−π/3 ; π/3] | 12 | |
+
+*Exclusion* : trois intervalles deux à deux différents. A applique au sinus le réflexe
+« centré sur 0 » du cosinus, avec le bon angle de référence ; C le fait avec le mauvais
+(π/3 au lieu de π/6). Un seul est l'arc **au-dessus** de l'horizontale.
+
+**Question 2 (`07`) — cas 4** : « sin x ≤ −1/2 sur [−π ; π]. La solution est : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | [−π ; −5π/6] et [−π/6 ; π] | 26 | |
+| B | [π/3 ; 2π/3] | 12 | |
+| **C** | [−5π/6 ; −π/6] | 14 | ✅ **bonne réponse** |
+
+*Exclusion* : trois ensembles deux à deux différents. A est le **complémentaire**, et il
+tombe dans le piège de `05` — deux intervalles — alors que l'arc du sinus, lui, ne touche
+pas les bords de [−π ; π]. B est un arc du haut.
+⚠️ C'est la seule question de la série dont un leurre est deux fois plus long que la bonne
+réponse. Mesuré voulu : A doit être **tentant** pour qui vient de voir `05`.
+
+**Chapitres** : Un arc de cercle, pas un point · La tranche d'heures d'Inès · La droite
+devient une frontière · Résoudre, épaissir, lire · Question 1 · Réponse : l'arc du sinus
+est au-dessus de l'horizontale · Un arc qui enjambe le bord · Le piège · Question 2 ·
+Réponse : regarder si l'arc touche les bornes · Sur la copie · À toi de jouer ·
+Correction · Ce que tu as appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | le titre ne contient aucun angle, aucun crochet |
+| titre vs A/B/C de `07` | « un arc, pas un point » ne dit ni combien d'intervalles, ni où |
+| accroche vs `04` | la puce « sinus : au-dessus d'une horizontale » donne le **geste** ; elle ne dit pas les bornes |
+| accroche vs `07` | la puce ⚠️ annonce « deux intervalles » — elle rend le leurre **A** attirant, et c'est voulu : `07` est le cas où ça n'arrive pas. Aucune carte n'est réfutable |
+| idée ≠ question | `02` = cos ≥, un intervalle · `04` = **sin ≥**, un intervalle non centré · `07` = **sin ≤**, l'arc du bas. Trois cas différents |
+
+---
+
+## 9.3 E3 · `terminale-trigo-etude-fonction`
+
+**Micro** : `trigo_etude_fonction` — Étudier une fonction construite avec sin et cos
+(dérivée, variations, extremum).
+**Centre** : `musique`. **Contexte** : Thomas branche deux enceintes identiques dans la
+salle de répétition ; chacune pousse une amplitude de 1, et le total ne fait pas 2.
+**Script** : `manim/scripts/terminale/trigo_etude_fonction.py`, scène `TrigoEtudeFonction`.
+
+**Titre** : *Deux ondes, et pas deux fois plus fort — Étudier sin x + cos x · Tle spé*
+
+**Accroche** :
+
+> Deux enceintes, chacune une amplitude de 1. Le total devrait faire 2 ; il fait 1,41.
+> Pourquoi ? Parce que les deux ondes ne sont pas au maximum en même temps — et le cercle
+> le montre d'un coup d'œil : le cosinus est l'ombre horizontale, le sinus l'ombre
+> verticale, et **leur somme est la plus grande quand les deux ombres sont égales**. Pas
+> besoin de calculer pour le voir ; il faut calculer pour l'écrire.
+>
+> Dans cette vidéo :
+> • dériver sin et cos, et le signe qui change au passage
+> • le signe de la dérivée est une **inéquation** : on la lit sur le cercle
+> • le tableau de variations, et les **bornes** de l'intervalle qu'on compare aussi
+> • ⚠️ une dérivée nulle n'est pas un extremum : il faut qu'elle **change de signe**
+> • sur la copie : nommer le changement de signe, puis donner la valeur
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — les deux enceintes, les deux ondes, leur somme qui plafonne. Le cercle
+  paraît à gauche, M tourne, les deux segments (bleu horizontal, vert vertical) changent.
+- `02-idee` — **cas 1** : `g(x) = 2 cos x + 1` sur [0 ; 2π]. `g′(x) = −2 sin x`, donc
+  g′ ≤ 0 là où **sin x ≥ 0**, c'est-à-dire sur la **moitié haute** du cercle : ]0 ; π[.
+  ⭐ Le signe du sinus ne se calcule pas, il se regarde : haut = positif, bas = négatif.
+  Tableau : g décroît de **3** à **−1** sur [0 ; π], puis remonte à **3**.
+- `03-theoreme` — les deux dérivées : (sin x)′ = cos x, (cos x)′ = −sin x ; et
+  (sin(ax + b))′ = a cos(ax + b). Puis la méthode en trois gestes : *dériver · résoudre
+  l'équation sur le cercle · lire le signe sur l'arc*.
+- `05-appliquer` — **cas 3**, l'étude complète de `f(x) = sin x + cos x` sur [0 ; 2π] :
+  `f′(x) = cos x − sin x`, nulle quand les deux ombres sont égales, soit en **π/4** et en
+  **5π/4**. f croît sur [0 ; π/4], décroît sur [π/4 ; 5π/4], croît sur [5π/4 ; 2π].
+  f(0) = 1, f(π/4) = **√2**, f(5π/4) = **−√2**, f(2π) = 1. ⭐ Et le carré du cercle
+  redonne √2/2 + √2/2 = √2 : le 1,41 de l'accroche est **construit**, pas annoncé.
+- `06-piege` — deux pièges : `f′(x) = 0` ne suffit pas, il faut le **changement de signe**
+  (et un contre-exemple le montre) ; et sur un intervalle fermé, **les bornes** peuvent
+  porter le maximum sans que la dérivée s'y annule.
+- `08-rediger` — la copie : « f′ s'annule en π/4 **en changeant de signe**, du positif au
+  négatif : f admet donc un maximum en π/4, et ce maximum vaut f(π/4) = √2. »
+- `09-defi` / `09b` — **cas 5** : les variations de `f(x) = x − 2 sin x` sur [0 ; 2π].
+  `f′(x) = 1 − 2 cos x`, et f′ ≥ 0 ⟺ **cos x ≤ 1/2** ⟺ x ∈ [π/3 ; 5π/3]. Réponse :
+  f **décroît** sur [0 ; π/3], **croît** sur [π/3 ; 5π/3], **décroît** sur [5π/3 ; 2π].
+  ⚠️ Le piège est le **sens** : `02-idee` lisait cos x ≥ 1/2 pour une dérivée positive,
+  ici c'est cos x ≤ 1/2. Même équation, inégalité retournée.
+
+**Question 1 (`04`) — cas 2** : « f(x) = sin x + cos x sur [0 ; 2π]. Son maximum est
+atteint : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| **A** | en π/4 | 6 | ✅ **bonne réponse** |
+| B | en π/2 | 6 | |
+| C | en 0 | 4 | |
+
+*Exclusion* : trois abscisses distinctes, un seul maximum. B est « là où le sinus est
+maximal » (on n'optimise qu'un terme), C « là où le cosinus est maximal » — les deux
+réflexes réels, et le cercle les exclut : la somme des deux ombres est la plus grande
+quand elles sont **égales**, pas quand l'une est maximale.
+
+**Question 2 (`07`) — cas 4** : « h(x) = x + 2 sin x sur [0 ; 2π], donc
+h′(x) = 1 + 2 cos x. h est croissante : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | partout, car 1 + 2 cos x reste > 0 | 34 | |
+| B | seulement sur [2π/3 ; 4π/3] | 27 | |
+| **C** | sur [0 ; 2π/3] et [4π/3 ; 2π] | 29 | ✅ **bonne réponse** |
+
+*Exclusion* : trois ensembles de croissance deux à deux différents. A ignore que cos
+descend jusqu'à −1, donc que 1 + 2 cos x devient négatif ; B donne exactement l'arc où
+h **décroît**. Un seul est l'arc où **cos x ≥ −1/2**.
+
+**Chapitres** : Deux ondes, et pas deux fois plus fort · Les enceintes de Thomas · Le
+signe du sinus se regarde · Dériver, résoudre, lire le signe · Question 1 · Réponse :
+la somme est maximale quand les deux ombres sont égales · L'étude complète · Le piège ·
+Question 2 · Réponse : le signe de la dérivée est un arc du cercle · Sur la copie · À toi
+de jouer · Correction · Ce que tu as appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | le titre nomme la fonction (`sin x + cos x`) mais **aucune abscisse** : il ne dit pas **où** le maximum est atteint, et c'est la question |
+| titre vs A/B/C de `07` | aucun mot commun avec les trois cartes |
+| accroche vs `04` | ⚠️ l'accroche dit « leur somme est la plus grande quand les deux ombres sont égales » — **c'est la méthode, et elle est forte**. Elle ne donne pas π/4 : il reste à savoir **où** les deux ombres sont égales, ce qui demande le cercle. Mesuré : 0 mot commun avec « en π/4 ». À arbitrer avec Frédéric si le pas lui paraît trop court |
+| accroche vs `07` | la puce « le signe de la dérivée est une inéquation » pose le geste, pas l'intervalle |
+| idée ≠ question | `02` = `2 cos x + 1`, signe de **sin** · `04` = l'**extremum** d'une somme · `07` = signe de `1 + 2 cos x`. Trois cas, trois gestes |
+
+---
+
+## 9.4 E4 · `terminale-trigo-primitives`
+
+**Micro** : `trigo_primitives` — Primitiver et intégrer sin(ax+b) et cos(ax+b).
+**Centre** : `corps-sante`. **Contexte** : à l'infirmerie, Nadia souffle dans un
+spiromètre ; l'appareil mesure un **débit** d'air, et ce que le médecin lit, c'est le
+**volume** — l'aire sous la courbe du débit.
+**Script** : `manim/scripts/terminale/trigo_primitives.py`, scène `TrigoPrimitives`.
+
+**Titre** : *Le débit, et l'air qui s'accumule — Primitiver sin et cos · Tle spé*
+
+**Accroche** :
+
+> Le spiromètre de Nadia ne mesure pas l'air qu'elle a inspiré : il mesure la **vitesse**
+> à laquelle il entre. Le volume, c'est ce qui s'accumule — l'aire sous la courbe. Passer
+> du débit au volume, c'est primitiver. Et sur le cercle, primitiver se voit : les quatre
+> fonctions sin, cos, −sin, −cos sont aux quatre points cardinaux, **dériver est un quart
+> de tour**, et primitiver est le quart de tour d'après. Le signe moins qu'on oublie
+> toujours cesse d'être à retenir.
+>
+> Dans cette vidéo :
+> • la roue des quatre : un seul geste au lieu de quatre règles
+> • d'où vient le **moins** de la primitive du sinus — on le voit tourner
+> • le 1/a de sin(ax + b), et pourquoi ce n'est pas un a
+> • vérifier sa primitive en la **dérivant** : c'est gratuit, et ça sauve une copie
+> • une intégrale entre deux bornes, et une aire qui peut s'annuler
+>
+> Deux questions-pauses et un défi corrigé. Entraîne-toi sur eleveai.fr
+
+**Les écrans** :
+- `01-situation` — la courbe du débit, et l'aire sous elle qui se remplit pendant que le
+  volume monte sur un compteur. Deux grandeurs, une seule courbe.
+- `02-idee` — **la roue**, et **cas 1** : une primitive de `sin x`. Les quatre étiquettes
+  se posent aux angles 0, π/2, π, 3π/2 : `sin`, `cos`, `−sin`, `−cos`. Dériver = **+π/2**
+  (sin → cos → −sin → −cos → sin, les quatre règles d'un coup). Primitiver = **−π/2** :
+  depuis `sin`, on recule sur `−cos`. ⭐ On vérifie en dérivant : (−cos x)′ = sin x.
+- `03-theoreme` — les deux formules avec (ax + b), et **d'où sort le 1/a** :
+  (sin(ax + b))′ = **a** cos(ax + b), donc il faut diviser par a pour effacer ce facteur.
+  ∫cos(ax+b) dx = (1/a) sin(ax+b) + C ; ∫sin(ax+b) dx = **−**(1/a) cos(ax+b) + C.
+- `05-appliquer` — **cas 3** : `f(x) = sin(3x + π/4)`. Réponse :
+  F(x) = **−(1/3) cos(3x + π/4)** + C, et on la **dérive** à l'écran pour la vérifier :
+  −(1/3) × (−3 sin(3x + π/4)) = sin(3x + π/4). ✓
+- `06-piege` — deux pièges : on **multiplie** par a au lieu de diviser (et la dérivée le
+  dit tout de suite) ; et le **moins** du sinus — un quart de tour dans le mauvais sens
+  donne +cos, qui se dérive en −sin.
+- `08-rediger` — la copie : « F définie sur ℝ par F(x) = (1/2) sin(2x) vérifie
+  F′(x) = cos(2x) : F est **une** primitive de f sur ℝ. » On écrit « une », et on vérifie
+  en dérivant.
+- `09-defi` / `09b` — **cas 5** : `∫` de 0 à π/2 de `cos(2x)` dx. Réponse : **0**.
+  [(1/2) sin(2x)] de 0 à π/2 = (1/2) sin π − (1/2) sin 0 = 0 − 0 = 0. ⭐⭐ Et l'aire le
+  montre : cos(2x) est positif sur [0 ; π/4], négatif sur [π/4 ; π/2], et les deux lobes
+  sont **exactement** symétriques. Une intégrale nulle sur un intervalle où la fonction ne
+  l'est pas.
+
+**Question 1 (`04`) — cas 2** : « Une primitive de cos(2x), c'est : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | 2 sin(2x) | 9 | |
+| B | −(1/2) sin(2x) | 14 | |
+| **C** | (1/2) sin(2x) | 13 | ✅ **bonne réponse** |
+
+*Exclusion* : trois fonctions deux à deux différentes. A multiplie par a au lieu de
+diviser ; B ajoute le moins, qui appartient à la primitive du **sinus**, pas du cosinus.
+Dériver les trois tranche en une ligne.
+
+**Question 2 (`07`) — cas 4** : « L'intégrale de 0 à π de sin x dx vaut : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| **A** | 2 | 1 | ✅ **bonne réponse** |
+| B | 0 | 1 | |
+| C | 1 | 1 | |
+
+*Exclusion* : trois nombres distincts. [−cos x] de 0 à π = −cos π + cos 0 = 1 + 1 = 2.
+B est l'erreur de signe (on soustrait dans le mauvais sens, ou on oublie le moins) ; C
+oublie une des deux bornes. ⭐ Et l'aire sous une arche de sinus vaut 2, ce qui se montre.
+
+**Chapitres** : Le débit, et l'air qui s'accumule · Le spiromètre de Nadia · La roue des
+quatre · Le 1/a, et d'où il sort · Question 1 · Réponse : diviser par a, et ne pas
+emprunter le moins du sinus · Un cas complet, vérifié en dérivant · Le piège · Question 2
+· Réponse : évaluer la primitive aux deux bornes · Sur la copie · À toi de jouer ·
+Correction · Ce que tu as appris.
+
+**Contre-contrôle du titre et de l'accroche** :
+
+| | vérification |
+|---|---|
+| titre vs A/B/C de `04` | le titre ne contient ni 1/2, ni 2, ni sin |
+| titre vs A/B/C de `07` | les cartes sont « 2 », « 0 », « 1 » : aucun nombre dans le titre |
+| accroche vs `04` | la puce « le 1/a de sin(ax + b), et pourquoi ce n'est pas un a » **exclut A**. ⚠️ C'est le recouvrement le plus fort de la série : elle ne départage pas B et C (le signe), mais elle élimine un leurre sur trois. À arbitrer avec Frédéric — le choix tenu ici est que la puce **annonce le sujet** du piège, et que l'écran `06` le travaille vraiment |
+| accroche vs `07` | la puce « une aire qui peut s'annuler » parle du **défi** (intégrale nulle), pas de `07` dont la réponse est 2 — et elle rend le leurre B attirant |
+| idée ≠ question | `02` = primitive **indéfinie** de `sin x` (le signe) · `04` = primitive de `cos(2x)` (le 1/a) · `07` = intégrale **entre bornes** (l'évaluation). Trois gestes différents |
+
+---
+
+## 9.5 Les quatre shorts
+
+6 clips : `00-accroche` · `01-image` · `02-question` · `02b-reponse` · `03-commentaire` ·
+`04-abonne`. Ceinture **blanche**, 9:16, 1080×1920. Chacun **montre le cercle animé** —
+c'est l'exigence, et elle vaut aussi pour les shorts.
+⭐ Le `03-commentaire` pose une question dont la réponse **n'est pas affichée** : on
+répond en commentaire.
+⭐⭐ Les shorts portent ici un **titre et une accroche**, et leurs cartes passent le même
+contre-contrôle que celles des paysages. ⛔ Ce n'est pas du zèle : les **deux** défauts
+connus de la maison (« La grande diagonale d'un cube ne fait pas 45° » et
+« En son milieu ? Non. ») sont des défauts de SHORT, et c'est là qu'ils sont nés.
+
+---
+
+### S1 · `terminale-trigo-equation-cos-short`
+
+**Micro** : `trigo_equation_cos`. **Renvoie vers** : `terminale-trigo-equation-cos`.
+**Script** : `manim/scripts/terminale/trigo_equation_cos_short.py`, scène `TrigoEquationCosShort`.
+
+**Titre** : *Une droite, et le cercle répond · Tle spé*
+
+**Accroche** :
+
+> Un point tourne sur le cercle. On trace une droite, et les endroits où elle rencontre
+> le cercle sont les angles cherchés. L'intervalle, lui, vient trier à la fin.
+>
+> Entraîne-toi sur eleveai.fr
+
+**Les écrans** : `01-image` — le cercle, M qui tourne ; l'horizontale `y = 1/2` traverse,
+et **deux** points s'allument, symétriques par l'axe **vertical** : π/6 et 5π/6. Le
+triangle équilatéral **couché** donne le 1/2, construit et pas lu.
+
+**Question (`02`)** : « sin x = 1/2 sur [0 ; π/2]. Il y a : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | deux, comme toujours | 20 | |
+| B | aucune solution | 15 | |
+| **C** | une seule | 9 | ✅ **bonne réponse** |
+
+*Exclusion* : trois nombres de solutions incompatibles. 5π/6 est bien une solution de
+l'équation, mais il est **hors** de [0 ; π/2] : c'est l'intervalle qui décide. A est le
+réflexe exact que `01-image` vient d'installer, et c'est pour ça qu'il est là.
+
+**`03-commentaire`** : « Et `sin x = 1` sur [0 ; 2π] ? » — réponse (une seule, π/2)
+**non affichée**.
+
+**Contre-contrôle** : le titre ne contient ni « deux », ni « seule », ni « aucune ».
+L'accroche écrit « les endroits où elle rencontre le cercle » (pluriel) — elle rend le
+leurre A tentant, elle ne réfute rien. ⚠️ `01-image` montre **deux** points sur un autre
+intervalle que la question : l'élève qui a regardé sans lire l'intervalle se trompe, et
+c'est le but du short.
+
+---
+
+### S2 · `terminale-trigo-inequation-cos-short`
+
+**Micro** : `trigo_inequation_cos`. **Renvoie vers** : `terminale-trigo-inequation-cos`.
+**Script** : `manim/scripts/terminale/trigo_inequation_cos_short.py`, scène `TrigoInequationCosShort`.
+
+**Titre** : *La moitié du cercle, en une seconde · Tle spé*
+
+**Accroche** :
+
+> Une inéquation trigonométrique sans un seul calcul : on trace la frontière, on épaissit
+> l'arc du bon côté, et on lit l'intervalle sous l'arc.
+>
+> Entraîne-toi sur eleveai.fr
+
+**Les écrans** : `01-image` — le cercle, la **verticale en 0** ; l'arc de droite
+s'épaissit en vert pendant que M le parcourt, et l'intervalle s'écrit sous l'arc.
+
+**Question (`02`)** : « cos x ≥ 0 sur [−π ; π]. La solution est : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | [−π ; −π/2] et [π/2 ; π] | 24 | |
+| **B** | [−π/2 ; π/2] | 12 | ✅ **bonne réponse** |
+| C | [0 ; π] | 7 | |
+
+*Exclusion* : trois ensembles deux à deux différents. A est l'arc où cos **≤** 0 ; C est
+le demi-cercle du **haut**, celui du sinus.
+
+**`03-commentaire`** : « Et `sin x ≥ 0` sur [−π ; π] ? » — réponse ([0 ; π])
+**non affichée**.
+
+**Contre-contrôle** : ⛔⛔ **`01-image` montre déjà l'arc de la réponse.** C'est assumé
+pour un short — l'image enseigne en dix secondes, et la question vérifie qu'on a regardé ;
+un short qui pose une question dont son image ne parle pas n'accroche rien. ⚠️ Ce n'est
+**pas** acceptable dans un paysage, où la question doit mesurer un transfert : le paysage
+E2 ne le fait nulle part, et son `02-idee` traite `cos x ≥ 1/2`, pas `cos x ≥ 0`.
+Le titre « la moitié du cercle » ne nomme ni borne ni crochet.
+
+---
+
+### S3 · `terminale-trigo-etude-fonction-short`
+
+**Micro** : `trigo_etude_fonction`. **Renvoie vers** : `terminale-trigo-etude-fonction`.
+**Script** : `manim/scripts/terminale/trigo_etude_fonction_short.py`, scène `TrigoEtudeFonctionShort`.
+
+**Titre** : *Le moins, tu peux le voir au lieu de l'apprendre · Tle spé*
+
+**Accroche** :
+
+> Quand l'angle grandit, le point monte — et son ombre horizontale, elle, recule vers le
+> centre. C'est tout ce qu'il y a derrière le signe de cette dérivée.
+>
+> Entraîne-toi sur eleveai.fr
+
+**Les écrans** : `01-image` — M quitte I et **monte** ; l'ombre horizontale (le cosinus)
+**recule** vers O pendant ce temps, et le segment bleu rétrécit. Le cosinus diminue quand
+l'angle croît : sa dérivée est **négative** sur le premier quart. Et elle vaut 0 en 0, là
+où le cosinus est maximal.
+
+**Question (`02`)** : « La dérivée de cos x, c'est : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| **A** | −sin x | 6 | ✅ **bonne réponse** |
+| B | sin x | 5 | |
+| C | −cos x | 6 | |
+
+*Exclusion* : trois fonctions deux à deux différentes. B oublie le signe ; C confond
+« dérivée » et « opposé ».
+
+**`03-commentaire`** : « Et la dérivée de `sin(2x)` ? » — réponse (2 cos(2x))
+**non affichée**.
+
+**Contre-contrôle** : ⚠️ le titre dit « le moins », et la bonne carte est la seule des
+trois à porter un moins **avec** sin. Mesuré : le titre ne contient pas « sin », donc le
+recouvrement reste sous le seuil — mais **la carte C porte aussi un moins**, et c'est
+elle qui tient le titre en respect. ⛔ À arbitrer avec Frédéric : si le titre lui paraît
+trop bavard, « Pourquoi cette dérivée est négative · Tle spé » dit la même chose sans le
+mot.
+
+---
+
+### S4 · `terminale-trigo-primitives-short`
+
+**Micro** : `trigo_primitives`. **Renvoie vers** : `terminale-trigo-primitives`.
+**Script** : `manim/scripts/terminale/trigo_primitives_short.py`, scène `TrigoPrimitivesShort`.
+
+**Titre** : *Primitiver, c'est tourner à l'envers · Tle spé*
+
+**Accroche** :
+
+> Quatre règles de primitives, ou un quart de tour. Sur le cercle, dériver avance d'un
+> quart de tour et primitiver recule — le signe qu'on oublie toujours se voit tourner.
+>
+> Entraîne-toi sur eleveai.fr
+
+**Les écrans** : `01-image` — **la roue** : `sin`, `cos`, `−sin`, `−cos` aux quatre points
+cardinaux. Une flèche tourne d'un quart de tour dans un sens : **dériver**. Dans l'autre :
+**primitiver**. Le moins de la primitive du sinus apparaît tout seul.
+
+**Question (`02`)** : « L'intégrale de 0 à π/2 de cos x dx vaut : »
+
+| | proposition | long. | |
+|---|---|---|---|
+| A | 0 | 1 | |
+| **B** | 1 | 1 | ✅ **bonne réponse** |
+| C | π/2 | 3 | |
+
+*Exclusion* : trois nombres distincts. [sin x] de 0 à π/2 = 1 − 0 = 1. A est l'erreur de
+signe, C confond la **borne** avec le résultat.
+
+**`03-commentaire`** : « Et une primitive de `sin(3x)` ? » — réponse (−(1/3) cos(3x))
+**non affichée**.
+
+**Contre-contrôle** : `01-image` enseigne le **sens de rotation** ; la question demande
+une **évaluation entre bornes**, que la roue ne donne pas. Le titre ne contient aucun
+nombre, et les trois cartes sont des nombres : recouvrement nul, mesuré.
+
+## 9.6 ⭐ Le paysage ne rejoue jamais l'exemple de son short
+
+| | l'exemple du short | ce que le paysage fait à la place |
+|---|---|---|
+| E1 / S1 | `sin x = 1/2` ; défi `sin x = 1` | `cos x = 1/2`, `sin x = √2/2`, `cos x = −√3/2`, `cos x = 3/2`, `cos x = −1`, `sin x = −1/2`. ⛔ Aucun recoupement |
+| E2 / S2 | `cos x ≥ 0` ; défi `sin x ≥ 0` | `cos x ≥ 1/2`, `sin x ≥ 1/2`, `cos x ≤ −√2/2`, `sin x ≤ −1/2`, `cos x ≥ 1/2` sur [0 ; 2π]. ⛔ Aucun recoupement |
+| E3 / S3 | la dérivée de `cos x` ; défi `sin(2x)` | `2 cos x + 1`, `sin x + cos x`, `1 + 2 cos x`, `x − 2 sin x`. Le paysage **énonce** (cos x)′ = −sin x au `03-theoreme`, mais aucune de ses quatre études n'est celle du short |
+| E4 / S4 | ∫ de 0 à π/2 de `cos x` ; défi `sin(3x)` | `sin x`, `cos(2x)`, `sin(3x + π/4)`, ∫ de 0 à π de `sin x`, ∫ de 0 à π/2 de `cos(2x)`. ⛔ Aucun recoupement |
+
+## 9.7 ⭐⭐ Ce qu'aucun instrument ne vérifie, et qui est donc relu à l'œil
+
+- ⛔ **Que les trois propositions s'excluent** : écrit question par question ci-dessus,
+  aucune machine ne sait le faire.
+- ⛔ **Que `02-idee` traite un autre cas que `04` et `07`** : table « idée ≠ question »
+  dans chaque contre-contrôle.
+- ⛔ **Que la figure dessinée dise ce que le texte affirme.** C'est le défaut le plus
+  probable de cette série : un arc tracé du mauvais côté, une projection qui tombe à côté
+  de sa valeur, un triangle équilatéral qui ne l'est pas à l'écran. ⭐ Seule la planche
+  `-ql` **regardée** le voit. Et un `assert` dans chaque script vérifie l'arithmétique
+  des angles (voir § 10.3).
+- ⚠️ **Les cartes écrites en SYMBOLES** que la voix dit en toutes lettres : « [π/6 ; 5π/6] »
+  contre « pi sur six, cinq pi sur six, crochets fermés ». La correspondance est juste et
+  aucune machine ne peut le dire. Inventaire au § 10.2.
