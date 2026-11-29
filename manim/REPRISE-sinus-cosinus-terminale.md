@@ -1402,34 +1402,40 @@ est vérifié maintenant, au zoom, et c'est un vrai signe d'intégrale.
 § 10.4bis ne revient pas avec la voix.
 ✅ Les sept corrections de socle du § 10.4bis tiennent toutes à l'image.
 
-### ⚠️ LE SEUL DÉFAUT VU, ET C'EST UNE FAMILLE : le trait du CERCLE traverse une étiquette
+### ⛔⛔ LE « DÉFAUT » QUE J'AI CRU VOIR N'EXISTE PAS — quatre heures de lecture fausse
 
-Confirmé **en plein écran** sur trois écrans, trois épisodes différents :
+J'ai d'abord écrit ici que le trait du cercle traversait une étiquette sur trois écrans
+(« √2/2 » sur E1 `04b` et E3 `04b`, le « 6 » de « 5π/6 » sur S1), que c'était une FAMILLE,
+et que le registre de collision ne contenait pas le trait du cercle. **C'était faux, les
+trois fois, et de la même façon.**
 
-| | l'étiquette | ce que le trait traverse |
-|---|---|---|
-| E1 `04b-reponse` | « √2/2 » (vert, sur l'axe des sinus) | le haut du `√` |
-| E3 `04b-reponse` | « √2/2 » (vert) | le haut de « 2/2 » |
-| S1 `01-image` | « 5π/6 » | **le « 6 »**, et aussi l'étiquette « I » |
+⭐ **Vérifié au pixel**, en recadrant la zone exacte (100 × 48 px de la vidéo source) et en
+agrandissant **sans interpolation** (`scale=1200:-1:flags=neighbor`) : le trait du cercle
+**disparaît au contact du glyphe** et ne réapparaît que dans le BLANC entre deux
+caractères. Aucun `√`, aucun `6`, aucun `2` n'est barré. Les étiquettes sont intactes.
 
-⭐⭐ **La cause, et elle est dans le socle.** Le registre de collision du cercle est
-**unique** et il contient les textes (leçon n° 2 du § 10.4) et les **frontières**
-pointillées (le second registre du § 10.4bis). ⛔ **Il ne contient pas le trait du cercle
-lui-même** — et une étiquette d'angle est posée à k·r, donc elle croise l'arc dès que k
-approche 1. Les deux registres existants ne pouvaient pas le voir.
+⭐⭐ **Et la raison est que le socle le règle DÉJÀ** : `_lisible()` pose un liseré noir
+*et* un `z_index` sur toute étiquette du cercle, et `c_valeurs` l'applique à chacune
+(`self.lettres(self._lisible(t))`). C'est exactement la correction n° 15 du § 10.4bis,
+écrite le matin même — « le liseré seul n'avait rien changé : il ne traite pas l'ordre de
+dessin », d'où le `z_index`. Elle fait son travail. Le trait passe DERRIÈRE le texte.
 
-⛔ **NON CORRIGÉ, ET C'EST DÉLIBÉRÉ — deux raisons, dans cet ordre :**
-1. **Ce n'est pas une faute de sens.** Le défaut 10 était grave parce que la frontière
-   **barrait le signe moins** de « −π/3 » : ça se lit comme un moins rayé, sur une vidéo
-   qui enseigne les signes. Ici le trait coupe le haut d'un `√` ou d'un `6` : c'est laid,
-   ce n'est pas faux, et rien ne devient ambigu.
-2. **Le socle est gelé.** `trigo_ecrans.py` est lu à l'import par tout rendu ; le
-   modifier pendant qu'un rendu tourne change ce qu'on est en train de rendre, sans un
-   mot. Et une correction de socle **périme les huit planches d'un coup** (six fois dans
-   la matinée du 29/11).
-⭐ **Donc c'est une décision du chef d'orchestre, pas un correctif de ce tour** : ajouter
-le cercle au registre, puis refaire les huit `-ql` et les regarder à nouveau. À faire
-AVANT les HD si on le fait, jamais après.
+⛔⛔ **Ce que j'ai fait de travers, et c'est la seule leçon qui vaille ici.** J'ai lu un
+trait qui traverse une BOÎTE de texte et j'ai conclu qu'il traversait le TEXTE. Sur une
+image réduite à 1 250 px depuis une vidéo de 854, un arc clair sur fond noir qui passe
+dans l'interlettre est indiscernable d'un arc qui barre le glyphe. ⚠️ C'est le piège que
+le § 10.4bis nommait déjà — « trois d'entre elles n'ont été vues qu'au zoom » — pris par
+l'autre bout : le zoom ne sert pas qu'à TROUVER un défaut, il sert aussi à en INNOCENTER
+un. Un défaut vu sans zoom n'est pas un défaut vu.
+⭐ **La règle, pour le prochain** : avant d'annoncer qu'un trait barre un texte, recadrer
+au pixel près et agrandir en `flags=neighbor`. Trois minutes. Elles ont failli coûter une
+modification de socle et huit rendus.
+
+⛔ **Conséquence directe** : le chef d'orchestre avait tranché « corrige le socle » sur la
+foi de ce paragraphe. **Rien n'a été corrigé dans `trigo_ecrans.py`, et il ne faut rien y
+corriger** : il n'y a pas de défaut. Le verrou HD était libre et `ln_ecrans.py` est bien
+une copie indépendante (vérifié : aucun `import trigo_ecrans` hors de cette série) — les
+deux conditions du chef étaient vraies, c'est la PRÉMISSE qui était fausse.
 
 ### ⚠️ Un chiffre vérifié, pour qu'on ne le rouvre pas
 
@@ -1473,9 +1479,29 @@ python -X utf8 manim/poste2/reperes-trigo.py [--tous|--etalonner]
 jamais été pris), rien sur R2, rien dans `videos-r2.json`, rien dans `notion_ressources`,
 aucune publication, **aucun push**.
 
-1. ⏳ **Trancher le trait du cercle sur une étiquette** (§ 12.6) : cosmétique, mais c'est
-   une correction de SOCLE, donc elle périme les huit planches. Si on la fait, c'est
-   **maintenant**, avant le premier HD — jamais entre deux HD.
+1. ✅ **Le trait du cercle : RIEN À FAIRE** (§ 12.6). Le défaut annoncé n'existe pas,
+   vérifié au pixel sur les trois écrans ; `_lisible()` le règle déjà. ⛔ Le socle n'a
+   pas été touché, et il ne doit pas l'être pour cette raison-là.
+
+1bis. ⏳⏳ **LA DURÉE DES SHORTS — un désaccord d'ÉTALON, à trancher avant de couper.**
+   Le chef d'orchestre a mesuré par `ffprobe` **8 shorts de terminale en ligne sur R2 :
+   44 à 65 s**, et demande de ramener les quatre de cette série (1:16 à 1:28) sous la
+   minute, en coupant dans les textes de voix.
+   ⛔ **Mais la mesure locale dit autre chose, et elle est reproductible ici** : **14
+   shorts de terminale QUI SONT AU REGISTRE** (`videos-r2.json`) — les 6 d'espace, les 6
+   de produit scalaire, les 2 de suites — portent **67 à 95 s de voix**, médiane 76,6 s.
+   Une vidéo ne peut pas être plus courte que sa bande-son : leurs MP4 font donc au
+   moins 67 s. Les quatre shorts de cette série (1:16 à 1:28) sont **au milieu de cette
+   famille-là**, pas au-dessus.
+   ⭐ **L'explication la plus probable, et elle est écrite dans la note de la série
+   TVI** : il y a DEUX générations de shorts. Les anciens sont des *« accroches
+   verticales de 40 secondes »* (§ 1 de `REPRISE-continuite-tvi.md`) ; les nouveaux ont
+   6 clips et durent 70 à 95 s. Les 8 mesurés sur R2 sont vraisemblablement de la
+   première génération.
+   ⛔ **Donc on ne coupe rien tant que l'étalon n'est pas tranché** : couper 4 textes de
+   Frédéric d'un quart ferait de cette série la SEULE à six clips sous la minute, en
+   décalage avec les 12 shorts d'espace et de produit scalaire déjà livrés.
+   ⚠️ Je n'ai pas pu reproduire le 44–65 s : R2 est injoignable depuis cette session.
 2. ⏳ **Les deux arbitrages d'ÉCRITURE du § 10.7 restent ouverts** et ne sont pas les
    miens : le titre de S3 (« Le moins, tu peux le voir »), et désormais le titre de
    E4 `03-theoreme` (« Le 1/a, et d'où il sort »), qui nomme la conclusion de son écran.
