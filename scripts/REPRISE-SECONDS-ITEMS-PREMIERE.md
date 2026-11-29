@@ -19,21 +19,28 @@ d'autres nombres. **Ce n'est pas un choix pour l'élève** — d'où ce chantier
 
 | | |
 | --- | ---: |
-| micros qui vivent dans les deux modes | 109 → **117** |
-| micros fragiles restantes | 101 → **93** |
-| items en banque | 617 → **625** |
+| micros qui vivent dans les deux modes | 109 → **122** |
+| micros fragiles restantes | 101 → **88** |
+| items en banque | 617 → **630** |
 
-**Lot 1 (fait)** — les 8 micros d'algèbre des automatismes, dans
+Tout tient dans UN fichier,
 `lib/tutor-v4/questionBank/premiere/maths/automatismes-algebre-renfort.ts`,
-branché dans `index.ts` de la même banque.
+branché une fois pour toutes dans l'`index.ts` de la banque : un lot de plus
+n'a rien à rebrancher.
 
-**Lot 2 (proposé)** — les 25 autres micros `auto_*`, qui finissent la partie 1
-de l'épreuve : `auto_comparer` 3, `auto_ordres_unites` 3,
-`auto_signe_expression` 3, `auto_lecture_graphique` 3,
-`auto_resolution_graphique` 3, `auto_droites` 3, `auto_indicateurs` 3,
-`auto_fractions_puissances` 2, `auto_formules` 2. Banques sources :
-`automatismes-calcul.bank.ts`, `automatismes-algebre.bank.ts`,
-`automatismes-proportions-stats.bank.ts`, `lecture-graphique.bank.ts`.
+**Lot 1 (fait, `bfed8138d`)** — les 8 micros d'algèbre des automatismes
+(`auto_developper_factoriser`, `auto_equations`).
+
+**Lot 2 (fait, `c3f1de20e`)** — les 5 micros de `auto_signe_expression` et
+`auto_formules`.
+
+**Lot 3 (à faire)** — les 20 micros `auto_*` qui restent, et qui finissent la
+partie 1 de l'épreuve : `auto_comparer` 3, `auto_ordres_unites` 3,
+`auto_lecture_graphique` 3, `auto_resolution_graphique` 3, `auto_droites` 3,
+`auto_indicateurs` 3, `auto_fractions_puissances` 2. Banques sources :
+`automatismes-calcul.bank.ts`, `automatismes-proportions-stats.bank.ts`,
+`lecture-graphique.bank.ts` — donc un fichier de renfort à côté de chacune,
+à brancher dans l'index (le lot 1 n'a eu à le faire qu'une fois).
 
 Puis les 68 restantes : `quad_*` (12), `expo_*` (17), `lin_*` (12),
 `info_*` (14), `alea_*` (9), `auto_*` reliquat.
@@ -116,6 +123,15 @@ le nombre 8 dans le même énoncé de tarifs.
    échoue sur « QuestionBank V4 introuvable pour premiere/francais ». Ce n'est
    pas un défaut : passer `premiere maths`. Même piège que
    `auditer-banque-runtime.ts`, qui est un instrument de français.
-5. **2 anomalies LaTeX préexistantes en seconde** (`seconde_stat_lin_mult`,
+5. ⭐⭐ **Deux défauts que SEULE la relecture a vus**, sur les deux lots :
+   un facteur « (x - 0) » quand la seconde racine tombait sur zéro, et « un
+   ballon de 20 kg » parce que la masse était tirée indépendamment du mobile.
+   Le second est le plus instructif : **juste au calcul, faux au monde**. Un
+   énoncé invraisemblable fait douter l'élève de sa lecture, pas de son calcul.
+   Lier les paramètres entre eux dès qu'un contexte les relie.
+6. ⭐ **`tsc` a refusé deux tests impossibles** (`a === 1` sur une liste qui ne
+   contient pas 1). Un garde impossible mentait sur ce qu'il protégeait : le
+   compilateur a tranché plus vite qu'une relecture.
+7. **2 anomalies LaTeX préexistantes en seconde** (`seconde_stat_lin_mult`,
    « espace après le `$` ouvrant — formule non rendue »). Pas de mon fait, pas
    touché : c'est du contenu de seconde, à porter à Frédéric.
