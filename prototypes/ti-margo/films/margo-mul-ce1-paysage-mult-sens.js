@@ -176,7 +176,7 @@ FILMS['mult-sens']=function(outils){
       const deb=T<fo?tA4[0]:rp;
       if(T>=deb){ bandeauE(c,X,80,T>=tN3[2]&&T>=rs?640:480,104,T<fo?entreE(T,tA4[0]-.2,tA4[0]+.1):1);
         const jaune=T>=fo&&T<rs&&T>=tMeme, cq=jaune?CRAIE.jaune:CRAIE.blanc;
-        const toks=T>=rs?['4','+','4','+','4','=','12']:['4','+','4','+','4'];
+        const toks=T>=rs&&T>=tN3[2]?['4','+','4','+','4','=','12']:['4','+','4','+','4'];
         const ts=T<fo?[tA4[0],tAp[0],tA4[1],tAp[1],tA4[2]]:[rp,rp,rp,rp,rp,tN3[2],tN3[2]];
         formulePms1(c,T,X,80,toks,ts,84,toks.map((s,k)=>k===6?CRAIE.ok:(s==='4'?cq:CRAIE.blanc))); }
       if(T>=fo&&T>=tTroisF){ const res=T>=rs&&T>=tTrois3;
