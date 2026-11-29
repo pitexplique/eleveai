@@ -268,8 +268,111 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
     # étiquettes d'angle). Il est remis à zéro à chaque écran par `dire()`.
     _poses = None
 
+    # ⭐⭐ LES FRONTIÈRES POSÉES SUR CET ÉCRAN — `{"x": [...], "y": [...]}`.
+    # ⛔⛔ POURQUOI CE SECOND REGISTRE EXISTE, ALORS QUE LA LEÇON N° 2 DU § 10.4 DIT
+    # « UN SEUL REGISTRE ». Parce qu'une droite n'est pas un texte, et que les deux
+    # ne se gardent pas de la même façon. Mesuré à la planche de E2 `02`, en plein
+    # écran et au zoom : la frontière pointillée de `c_droite_cos(C, 1/2)` passait
+    # EXACTEMENT par l'étiquette « −π/3 », entre le signe moins et le π — ça se lit
+    # comme un moins barré, c'est-à-dire comme une faute de signe sur une vidéo qui
+    # enseigne les signes. Et c'est SYSTÉMATIQUE : une étiquette d'angle est posée à
+    # k·r·cos θ, la frontière à r·cos θ, donc elles sont toujours à 0,26·r·cos θ
+    # l'une de l'autre — moins que la demi-largeur d'un texte.
+    # ⚠️ IL N'EST CONSULTÉ QUE PAR `c_angles`, ET C'EST DÉLIBÉRÉ :
+    #   · `c_valeurs` n'en a pas besoin — son décalage latéral (voir plus bas) met la
+    #     frontière au RAS du texte par construction, jamais dedans ;
+    #   · et l'y brancher ferait du MAL : une frontière effacée par un `FadeOut` reste
+    #     inscrite (le registre ne vit que par écran, pas par objet), et `c_valeurs`
+    #     ferait alors basculer une valeur pour une droite qui n'est plus à l'écran.
+    #     Mesuré sur E1 `03`, qui efface sa frontière en 0,62 avant de poser √2/2.
+    #     Dans `c_angles` la même erreur ne coûte qu'un cran vers l'extérieur, que
+    #     l'œil ne distingue pas. ⭐ Un garde-fou se branche là où son erreur est
+    #     bénigne, pas partout.
+    _frontieres = None
+
+    def _noter_frontiere(self, axe, v):
+        if self._frontieres is None:
+            self._frontieres = {"x": [], "y": []}
+        self._frontieres[axe].append(v)
+
+    def _coupee(self, mob, C=None):
+        """`mob` est-il TRAVERSÉ par une frontière ? ⛔ Test STRICT, sans la marge
+        `ECART` : une droite qui longe un texte ne le gêne pas, une droite qui passe
+        dedans le barre.
+
+        ⛔⛔ LES DEUX AXES DU CERCLE SONT LUS SUR `C`, PAS DANS LE REGISTRE, et c'est
+        une correction payée deux fois à la planche de E1 `07b`. Premier jet : le
+        cercle inscrivait ses axes comme frontières dans sa construction. Ça marche
+        tant qu'un écran construit SON cercle — mais `04`/`04b` et `07`/`07b`
+        partagent le leur : il naît dans l'écran de QUESTION et sert dans celui de la
+        RÉPONSE, où `dire()` vient de vider le registre. Résultat mesuré : le dry run
+        annonçait 0 SERRE et « π = −π » restait écrit EN TRAVERS de l'axe horizontal,
+        par-dessus le point solution. ⭐ Un axe n'est pas un fait d'écran, c'est une
+        propriété du cercle : il se lit sur l'objet, et aucun `dire()` ne l'efface."""
+        f = self._frontieres or {"x": [], "y": []}
+        xs = list(f["x"]) + ([C.cx] if C is not None else [])
+        ys = list(f["y"]) + ([C.cy] if C is not None else [])
+        g, d = mob.get_left()[0], mob.get_right()[0]
+        b, h = mob.get_bottom()[1], mob.get_top()[1]
+        return any(g < x < d for x in xs) or any(b < y < h for y in ys)
+
+    def _lisible(self, t):
+        """Un LISERÉ NOIR derrière le texte, pour qu'il se lise par-dessus le dessin.
+
+        ⛔⛔ VU À LA PLANCHE DE E2 `07b`, AU ZOOM : l'étiquette « −5π/6 », posée à
+        k = 1,11, avait son « 6 » SOUS l'arc solution — un trait vert épais de 11.
+        ⚠️ Et aucun placement ne le réglait : à k = 1,26 l'étiquette touche encore
+        l'anneau, au cran suivant elle sort du cadre. Sur un cercle de rayon 1,45 il
+        n'y a tout simplement pas de couloir libre entre l'anneau et la marge.
+        ⭐ Donc on ne déplace pas le texte, on le rend LISIBLE : un liseré de fond
+        noir de 5, et l'étiquette se lit par-dessus l'arc, le cercle, la projection,
+        n'importe quoi. C'est ce qu'un graphiste fait, et ça couvre tous les cas que
+        la géométrie ne peut pas éviter.
+        ⛔ Ça ne remplace PAS les garde-fous : deux TEXTES superposés restent
+        illisibles même avec un liseré, et c'est le registre qui les sépare. Le
+        liseré règle le texte sur un TRAIT, le registre le texte sur un TEXTE.
+
+        ⛔⛔ ET LE LISERÉ SEUL N'A RIEN CHANGÉ — mesuré : planche refaite, zoom repris,
+        le « 6 » était toujours sous l'arc. Un liseré met un halo DERRIÈRE le glyphe
+        DANS SON PROPRE objet ; il ne dit rien de l'ordre où la scène dessine deux
+        objets. Or l'arc est créé APRÈS l'étiquette (la voix nomme l'angle, puis
+        épaissit l'arc), donc il passe par-dessus. ⭐ Ce qui règle l'ordre est le
+        `z_index`, et le poser ICI le règle pour les 8 épisodes, quel que soit
+        l'ordre d'écriture des `play`.
+        ⭐⭐ La leçon : quand un remède ne change RIEN à l'image, ce n'est pas qu'il
+        est trop faible — c'est qu'il ne traite pas la cause. Le liseré reste (il sert
+        contre le cercle gris et les pointillés, dessinés AVANT), mais ce n'était pas
+        lui qui manquait."""
+        t.set_stroke(BLACK, width=5, background=True)
+        t.set_z_index(10)
+        return t
+
+    def _poses_cercle(self, C):
+        """Le registre des textes posés autour de CE cercle — et il vit SUR LE CERCLE.
+
+        ⛔⛔ QUATRIÈME CORRECTION DU REGISTRE, ET C'EST UNE CORRECTION DE PORTÉE.
+        Le § 10.4 (leçon 1) avait déplacé le registre d'un APPEL vers la SCÈNE, remis
+        à zéro par `dire()` — « c'est exactement la portée du problème, puisqu'un
+        clear() efface tout ce qui était posé ». C'était vrai des écrans qui
+        construisent leur propre cercle. Ça ne l'est PAS de la paire question /
+        réponse : `04`/`04b` et `07`/`07b` partagent un cercle, et l'écran de réponse
+        ne fait pas de `clear()` — tout ce que la question a posé est ENCORE à
+        l'image, et `dire()` venait de l'oublier.
+        ⭐ Mesuré à la planche de E1 `07b`, au zoom : « π = −π » s'écrivait par-dessus
+        la valeur « −1 » posée dans l'écran de question. 0 SERRE au dry run, parce
+        que le registre était vide.
+        ⭐⭐ La bonne portée n'est donc ni l'appel, ni l'écran : c'est LE CERCLE.
+        Il naît avec l'écran dans le cas normal (donc rien ne change), il survit avec
+        lui dans le cas de la paire. Un registre dure exactement ce que dure ce qu'il
+        décrit."""
+        if not hasattr(C, "_registre"):
+            C._registre = [(m.get_center()[0], m.get_center()[1], m.width, m.height)
+                           for m in getattr(C, "etiquettes", ())]
+        return C._registre
+
     def dire(self, nom, dossier=None):
         self._poses = {}
+        self._frontieres = {"x": [], "y": []}
         if os.environ.get("BORDS") or os.environ.get("AUDIT"):
             print(f"ECRAN {nom} t={self.renderer.time:.2f}", flush=True)
         if not getattr(self, "_banniere_dite", False):
@@ -509,11 +612,15 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         # avait déclarés. ⭐ Un registre de collision ne vaut que s'il contient TOUT ce
         # qui est à l'écran : le cercle y inscrit donc ses propres étiquettes dès sa
         # construction.
-        if self._poses is None:
-            self._poses = {}
-        self._poses.setdefault("cercle", []).extend(
-            (m.get_center()[0], m.get_center()[1], m.width, m.height)
-            for m in (eti, nh, nv))
+        # ⛔ L'inscription au registre se faisait ICI, à la construction. Elle n'y
+        # est plus : un seul chemin, `_poses_cercle`, qui marche AUSSI quand le
+        # cercle survit à un changement d'écran. Deux endroits pour une seule vérité,
+        # c'est la leçon n° 2 du § 10.4 — et cette fois le second n'ensemençait rien
+        # au bon moment.
+        # ⭐ Elles restent accessibles SUR l'objet : un cercle construit dans un
+        # écran de question sert encore dans l'écran de réponse, où `dire()` a vidé
+        # le registre. `_poses_cercle` les y remet (voir sa docstring).
+        g.etiquettes = (eti, nh, nv)
         return g
 
     def c_pt(self, C, th, k=1.0):
@@ -560,12 +667,14 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         ⚠️ Elle dépasse le cercle de 0,45 des deux côtés, pour qu'on voie qu'elle
         TRAVERSE — et pour que le cas `cos x = 3/2`, où elle passe à côté, se voie."""
         x = C.cx + a * C.r
+        self._noter_frontiere("x", x)
         return DashedLine(P(x, C.cy - C.r - 0.45), P(x, C.cy + C.r + 0.45),
                           color=color, stroke_width=sw)
 
     def c_droite_sin(self, C, a, color=JAUNE_TITRE, sw=3):
         """La droite HORIZONTALE d'ordonnée a : la frontière du sinus."""
         y = C.cy + a * C.r
+        self._noter_frontiere("y", y)
         return DashedLine(P(C.cx - C.r - 0.50, y), P(C.cx + C.r + 0.50, y),
                           color=color, stroke_width=sw)
 
@@ -618,31 +727,100 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         # taisait. ⭐ Le registre est donc porté par la scène et remis à zéro par
         # `dire()`, c'est-à-dire à chaque nouvel écran : c'est exactement la portée du
         # problème, puisqu'un `clear()` efface tout ce qui était posé.
-        if self._poses is None:
-            self._poses = {}
-        poses = self._poses.setdefault("cercle", [])
+        poses = self._poses_cercle(C)
         g = VGroup()
         for v, s in liste:
             t = self.t(s, fs, color)
             cote, bascule = (DOWN, UP) if axe == "cos" else (LEFT, RIGHT)
             ancre = (P(C.cx + v * C.r, C.cy) if axe == "cos"
                      else P(C.cx, C.cy + v * C.r))
-            t.next_to(ancre, cote, buff=0.16)
+
+            # ⛔⛔ QUATRIÈME CORRECTION DU PLACEMENT, ET ELLE NE VIENT PAS D'UN
+            # CHEVAUCHEMENT DE TEXTES : vue à la planche de E2 `02`, en plein écran.
+            # Une valeur est posée sous (ou à gauche de) SA GRADUATION, donc CENTRÉE
+            # sur elle. Or la frontière de l'épisode — `c_droite_cos`, `c_droite_sin` —
+            # passe exactement PAR cette graduation : le trait pointillé traversait
+            # « 1/2 » en son milieu, entre le 1 et la barre. ⚠️ Aucun instrument ne
+            # peut le voir : le registre de collision ne contient que des TEXTES, et
+            # une droite n'en est pas un ; ce n'est ni un bord, ni un nombre non dit.
+            # ⛔ Et ce n'est pas un cas isolé : « poser la valeur, puis tracer la
+            # frontière en cette valeur » est LE geste de la série, il revient dans
+            # les 8 épisodes. C'est donc le socle qui se corrige, pas chaque écran.
+            # ⭐ Le remède est celui des manuels : la valeur se pose À CÔTÉ de sa
+            # graduation, pas DESSUS. Pour l'axe des cosinus, son bord GAUCHE se cale
+            # sur la graduation (décalage vers la droite d'une demi-largeur) ; pour
+            # l'axe des sinus, son bord BAS (décalage vers le haut d'une demi-hauteur).
+            # La frontière passe alors au ras du texte, sans jamais le couper.
+            # ⚠️ Le registre de collision continue de tourner APRÈS le décalage : deux
+            # valeurs voisines se voient toujours, et la bascule marche comme avant.
+            #
+            # ⛔⛔ ET LE SENS DU DÉCALAGE SE CHERCHE, IL NE SE DÉCRÈTE PAS. Deux jets
+            # ont échoué avant celui-ci, chacun vu à l'image :
+            #   · « toujours vers l'extérieur » : « √2/2 » tombait sur l'étiquette
+            #     « I » (à 0,008 de son centre) puis, basculé, sur le nom « cos » —
+            #     le bord de l'axe est encombré, c'est là que vivent I, cos et sin ;
+            #   · « toujours vers l'origine » : dans E2 `05`, « −√2/2 » et « √2/2 »
+            #     migraient tous les deux vers le centre et finissaient CÔTE À CÔTE,
+            #     chacun loin de sa propre graduation. Deux étiquettes qui ne se
+            #     chevauchent pas peuvent très bien être illisibles ensemble.
+            # ⭐ Les quatre placements sont donc ESSAYÉS, dans un ordre de préférence,
+            # et c'est la mesure qui tranche cas par cas : d'abord vers l'EXTÉRIEUR
+            # du côté naturel (une valeur se lit en prolongement de sa graduation),
+            # puis vers l'origine, puis les deux mêmes de l'autre côté de l'axe.
+            # ⭐⭐ La leçon, et elle vaut au-delà d'ici : quand deux règles opposées
+            # échouent chacune sur un cas, c'est qu'il n'y a pas de règle — il y a une
+            # recherche. Un helper qui MESURE trouve ce qu'aucune règle ne couvre.
+            def _poser(direction, vers_exterieur):
+                t.next_to(ancre, direction, buff=0.16)
+                sens = (1.0 if v > 0 else -1.0) * (1.0 if vers_exterieur else -1.0)
+                if axe == "cos":
+                    t.shift(RIGHT * sens * (t.width / 2 + 0.08))
+                else:
+                    t.shift(UP * sens * (t.height / 2 + 0.07))
+
             def _mord():
                 return any(
                     abs(t.get_center()[0] - p[0]) < (t.width + p[2]) / 2 + ECART
                     and abs(t.get_center()[1] - p[1]) < (t.height + p[3]) / 2 + ECART
                     for p in poses)
 
-            if _mord():
-                t.next_to(ancre, bascule, buff=0.16)
-            # ⭐ et on REVÉRIFIE du côté où l'on vient de basculer : une bascule qui
-            # tombe sur un troisième texte serait le même défaut, déplacé.
-            if _mord():
+            # ⛔⛔ ET LE DÉCALAGE DOIT RESTER DANS LA LARGEUR DU CERCLE. Troisième
+            # défaut vu à l'image, sur E2 `05` : « −√2/2 », poussé vers l'extérieur,
+            # partait à 1,82 r du centre — c'est-à-dire PAR-DESSUS le cercle et
+            # par-dessus l'arc solution, qui y est épais de 11. ⚠️ Ni le registre ni
+            # `BORDS` ne le voient : un arc n'est pas un texte, et l'étiquette est
+            # parfaitement dans le cadre. ⭐ Une valeur de l'axe des cosinus se lit
+            # SOUS le diamètre horizontal ; au-delà, elle n'est plus sur son axe,
+            # elle est sur le dessin. La contrainte est donc géométrique et se
+            # calcule : le texte entier reste à moins de r du centre.
+            def _dans_cercle():
+                if axe == "cos":
+                    return max(abs(t.get_left()[0] - C.cx),
+                               abs(t.get_right()[0] - C.cx)) <= C.r + 0.05
+                return max(abs(t.get_bottom()[1] - C.cy),
+                           abs(t.get_top()[1] - C.cy)) <= C.r + 0.05
+
+            placements = [(cote, True), (cote, False), (bascule, True), (bascule, False)]
+            trouve = False
+            # ⚠️ DEUX PASSES, ET L'ORDRE DIT CE QU'ON SACRIFIE EN DERNIER : on cherche
+            # d'abord une place libre QUI TIENT dans le cercle ; à défaut seulement,
+            # une place libre qui déborde. Un texte sur le dessin se lit encore ; deux
+            # textes l'un sur l'autre, non.
+            for exige_dedans in (True, False):
+                for direction, dehors in placements:
+                    _poser(direction, dehors)
+                    if not _mord() and (_dans_cercle() or not exige_dedans):
+                        trouve = True
+                        break
+                if trouve:
+                    break
+            if not trouve:
+                # ⛔ Aucune des quatre ne va : on reprend la première, et on le DIT.
+                _poser(*placements[0])
                 print(f"SERRE c_valeurs : « {s} » mord un texte déjà posé sur le "
-                      f"cercle, des deux côtés de l'axe {axe}", flush=True)
+                      f"cercle, dans les 4 placements de l'axe {axe}", flush=True)
             poses.append((t.get_center()[0], t.get_center()[1], t.width, t.height))
-            self.lettres(t)
+            self.lettres(self._lisible(t))
             g.add(t)
         return g
 
@@ -661,9 +839,7 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
         marge pour un cercle de rayon 1,6 centré à x = −3,8. Le helper s'arrête là et
         l'IMPRIME (`SERRE`) : il préfère dire qu'il n'y arrive pas plutôt que poser
         l'étiquette hors cadre, où un SVG la couperait sans un mot."""
-        if self._poses is None:
-            self._poses = {}
-        poses = self._poses.setdefault("cercle", [])
+        poses = self._poses_cercle(C)
         g = VGroup()
         for th, s in liste:
             t = self.t(s, fs, color)
@@ -684,36 +860,93 @@ class EcransTrigo(AuditSynchro, MotsCales, Notion6e):
             # toujours vide : c'est la place naturelle d'un angle proche de ±π.
             # ⚠️ On ne descend pas sous k = 0,5 : plus près du centre, l'étiquette
             # mordrait l'arc de l'angle, qui est posé à k = 0,30.
-            def _essai(kk):
-                t.move_to(self.c_pt(C, th, kk))
+            # ⭐⭐ ET LE RAYON NE SUFFIT PAS : IL FAUT AUSSI LE PERPENDICULAIRE.
+            # ⛔⛔ Vu à la planche de E1 `07b`, en plein écran et au zoom — un écran
+            # que la série avait pourtant déjà « regardé » : l'étiquette « π = −π »
+            # était écrite À CHEVAL SUR L'AXE HORIZONTAL et sur le point solution,
+            # avec la frontière pointillée par-dessus. Illisible, et invisible à la
+            # vignette de planche. ⚠️ La cause est structurelle, pas accidentelle :
+            # une étiquette d'angle est posée SUR son rayon, et le rayon d'un angle
+            # 0, ±π/2 ou π EST un axe. Pousser plus loin le long du rayon ne sort
+            # jamais de l'axe — c'est un remède qui ne peut pas marcher.
+            # ⭐ On ajoute donc, à chaque rayon essayé, deux variantes décalées
+            # PERPENDICULAIREMENT au rayon (d'une demi-hauteur de texte + ÉCART). Une
+            # étiquette qui tombe sur un axe monte ou descend juste à côté, et reste
+            # au bout de son rayon. Les axes sont inscrits comme frontières par
+            # `cercle_trigo`, donc le test les voit.
+            ux, uy = np.cos(th), np.sin(th)
+            perp = np.array([-uy, ux, 0.0])
+            ecart_perp = t.height / 2 + ECART
+
+            def _essai(kk, dp):
+                t.move_to(self.c_pt(C, th, kk) + perp * dp)
                 dehors = (t.get_left()[0] < -lx or t.get_right()[0] > lx
                           or t.get_bottom()[1] < -ly or t.get_top()[1] > ly)
                 libre = not any(
                     abs(t.get_center()[0] - p[0]) < (t.width + p[2]) / 2 + ECART
                     and abs(t.get_center()[1] - p[1]) < (t.height + p[3]) / 2 + ECART
                     for p in poses)
-                return libre and not dehors
+                # ⭐ et ni une frontière ni un axe ne doit la BARRER (`_frontieres`).
+                return libre and not dehors and not self._coupee(t, C)
 
-            essais = [k + 0.30 * i for i in range(5)] + [k - 0.30 * i for i in range(1, 4)]
-            essais = [e for e in essais if 0.5 <= e <= 2.4]
-            pose = next((e for e in essais if _essai(e)), None)
+            # ⚠️ LE PAS VERS L'INTÉRIEUR EST PLUS FIN QUE CELUI VERS L'EXTÉRIEUR, et
+            # c'est une mesure. Avec un pas de 0,30 des deux côtés, « π = −π » de
+            # E1 `07b` n'avait AUCUN candidat : il lui fallait tomber entre la
+            # tangente (x = −5,85) et l'axe vertical (x = −4,40), un couloir de 1,45
+            # pour un texte de 1,10 — donc k ∈ [0,38 ; 0,62], et la grille ne
+            # proposait que 0,96 puis 0,66. ⭐ Dehors, la place manque et un cran fin
+            # ne sert à rien ; DEDANS, le couloir entre deux frontières est étroit et
+            # c'est le pas qui décide. 0,15 à l'intérieur, 0,30 à l'extérieur.
+            crans = [0.0, 0.30, 0.60, 0.90, 1.20, -0.15, -0.30, -0.45, -0.60, -0.75]
+            rayons = [k + c for c in crans]
+            rayons = [e for e in rayons if 0.45 <= e <= 2.4]
+            # ⚠️ L'ORDRE EST LA PRÉFÉRENCE : à rayon égal on essaie d'abord sans
+            # décalage (l'étiquette est alors pile au bout du rayon, ce qui se lit le
+            # mieux), et on ne s'éloigne du rayon que si la place est prise.
+            essais = [(e, dp) for e in rayons for dp in (0.0, ecart_perp, -ecart_perp)]
+            pose = next((c for c in essais if _essai(*c)), None)
             if pose is None:
-                # ⛔ Aucun rayon ne va. On reprend le MOINS MAUVAIS : un qui reste dans
-                # le cadre, quitte à chevaucher — une planche montre un chevauchement,
-                # elle ne montre pas ce qu'un SVG a coupé.
-                dedans = [e for e in essais
-                          if (t.move_to(self.c_pt(C, th, e)) or True)
-                          and -lx <= t.get_left()[0] and t.get_right()[0] <= lx
-                          and -ly <= t.get_bottom()[1] and t.get_top()[1] <= ly]
-                t.move_to(self.c_pt(C, th, dedans[0] if dedans else k))
+                # ⛔⛔ AUCUNE PLACE PARFAITE : LE REPLI EST GRADUÉ, ET L'ORDRE EST UNE
+                # DÉCISION. Premier jet : « la première qui tient dans le cadre ».
+                # Elle a reposé « π = −π » PILE SUR L'AXE HORIZONTAL — exactement le
+                # défaut qu'on venait de corriger. ⭐ Un repli doit sacrifier le moins
+                # grave : un chevauchement de textes se lit encore (deux mots côte à
+                # côte), un texte traversé par un trait ne se lit plus (le moins de
+                # « −π » devient un moins barré). On préfère donc, dans l'ordre :
+                #   2. dans le cadre et traversée par RIEN ;
+                #   3. dans le cadre et pas traversée par un AXE (un pointillé fin
+                #      gêne moins qu'un trait plein qui porte le dessin) ;
+                #   4. dans le cadre, à défaut.
+                def _poser_essai(c):
+                    t.move_to(self.c_pt(C, th, c[0]) + perp * c[1])
+                    return t
+
+                def _dans_cadre(c):
+                    _poser_essai(c)
+                    return (-lx <= t.get_left()[0] and t.get_right()[0] <= lx
+                            and -ly <= t.get_bottom()[1] and t.get_top()[1] <= ly)
+
+                dedans = [c for c in essais if _dans_cadre(c)]
+                sans_trait = [c for c in dedans
+                              if (_poser_essai(c) is not None
+                                  and not self._coupee(t, C))]
+                hors_axe = [c for c in dedans
+                            if (_poser_essai(c) is not None
+                                and not (t.get_bottom()[1] < C.cy < t.get_top()[1])
+                                and not (t.get_left()[0] < C.cx < t.get_right()[0]))]
+                choix = (sans_trait or hors_axe or dedans or [(k, 0.0)])[0]
+                _poser_essai(choix)
+                rang = ("2 (traversée par rien)" if sans_trait else
+                        "3 (hors axe, mais un pointillé la traverse)" if hors_axe else
+                        "4 (dans le cadre seulement)" if dedans else
+                        "5 (HORS CADRE, à corriger)")
                 print(f"SERRE c_angles : « {s} » ne trouve aucune place LIBRE — "
-                      f"posée à k = {dedans[0] if dedans else k:.2f}"
-                      f"{'' if dedans else ' (HORS CADRE, à corriger)'}, "
-                      f"à regarder à la planche", flush=True)
+                      f"posée à k = {choix[0]:.2f}, décalage {choix[1]:+.2f}, "
+                      f"repli {rang} — à regarder à la planche", flush=True)
             else:
-                t.move_to(self.c_pt(C, th, pose))
+                t.move_to(self.c_pt(C, th, pose[0]) + perp * pose[1])
             poses.append((t.get_center()[0], t.get_center()[1], t.width, t.height))
-            self.lettres(t)
+            self.lettres(self._lisible(t))
             g.add(t)
         return g
 
