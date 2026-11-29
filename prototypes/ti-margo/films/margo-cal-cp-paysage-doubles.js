@@ -81,13 +81,13 @@ FILMS['doubles']=function(outils){
       tab.maj(); return; }
     if(T>=di){ /* 2 barres de dix et encore 2 barres : 20 + 20 = 40 */
       if(T>=tDizaines&&T<tDoubleZ) ecrire(c,'les dizaines',528,90,72*zoom(T,tDizaines,.4),CRAIE.jaune);
-      if(T>=tDeuxB) barres(c,200,600,2,i=>zoom(T,tDeuxB+i*.15,.4),36);
-      if(T>=tDeuxB2) barres(c,640,600,2,i=>zoom(T,tDeuxB2+i*.15,.4),36);
+      if(T>=tDeuxB) barres(c,200,600,2,i=>zoom(T,tDeuxB+i*.15,.4),33);
+      if(T>=tDeuxB2) barres(c,640,600,2,i=>zoom(T,tDeuxB2+i*.15,.4),33);
       if(T>=tDeuxB) rondNombreE(c,'20',270,660,44,{z:zoom(T,tDeuxB,.5)});
       if(T>=tDeuxB2) rondNombreE(c,'20',710,660,44,{z:zoom(T,tDeuxB2,.5)});
       if(T>=tEncore) ecrire(c,'+',490,400,120,CRAIE.blanc);
-      if(T>=tQuarante){ bandeauE(c,528,178,600,100,1); formuleE(c,T,528,178,['20','+','20','=','40'],[tQuarante-.3,tQuarante-.3,tQuarante-.3,tQuarante,tQuarante],86); }
-      if(T>=tDoubleZ) ecrire(c,'double de 20 = 40',528,90,72*zoom(T,tDoubleZ,.4),CRAIE.jaune);
+      if(T>=tQuarante){ bandeauE(c,528,182,600,96,1); formuleE(c,T,528,182,['20','+','20','=','40'],[tQuarante-.3,tQuarante-.3,tQuarante-.3,tQuarante,tQuarante],86); }
+      if(T>=tDoubleZ) ecrire(c,'double de 20 = 40',528,66,68*zoom(T,tDoubleZ,.4),CRAIE.jaune);
       tab.maj(); return; }
     if(T>=li){ /* les doubles sur les doigts */
       let cur=-1; tL.forEach(([ta],k)=>{ if(T>=ta) cur=k; });
