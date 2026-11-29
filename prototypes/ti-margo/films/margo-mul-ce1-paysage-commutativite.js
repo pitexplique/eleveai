@@ -151,7 +151,7 @@ FILMS['commutativite']=function(outils){
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1-r1,
       phrase:[phraseE("3 × 7, c'est pareil que…",[tTroisQ,tFoisQ,tSeptQ,mq1("c'est"),mq1('pareil'),mq1('que')])],pause:pause1,
       choix:[['3 + 7',tqa('A'),tqa('sept',2)],['7 × 7',tqa('B'),tqa('sept',4)],['7 × 3',tqa('C'),tqa('trois',3)]],
-      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseE('3 × 7 = 7 × 3 = 21',[r1+.2,r1+.2,r1+.2,tSept1b,tSept1b,tTrois1b,tTrois1b,tVingt,tVingt])],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseE('3 × 7 = 7 × 3',[r1+.2,r1+.2,r1+.2,tSept1b,tSept1b,tTrois1b,tTrois1b]),phraseE('= 21',[tVingt,tVingt])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:[phraseE('2 × 9 = 18.',[tDeuxQ,tFoisQ2,tNeufQ,tDHQ,tDHQ]),phraseE('Alors 9 × 2 = ?',[mq2('Alors'),tNeufQ2,tFoisQ2b,tDeuxQ2,tCestQ,tCestQ])],pause:pause2,
       choix:[['18',tqb('A'),tqb('dix-huit',2)],['11',tqb('B'),tqb('onze')],['29',tqb('C'),tqb('vingt-neuf')]],
