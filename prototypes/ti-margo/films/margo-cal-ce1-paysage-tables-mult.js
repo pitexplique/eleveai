@@ -116,8 +116,8 @@ FILMS['tables-mult']=function(outils){
       if(T>=tCombienQ2) ecrire(c,'× ?',345,420,96*zoom(T,tCombienQ2,.5),CRAIE.jaune);
       return; }
     /* la table de 4 défile : 7 bouquets de 4 */
-    for(let k=0;k<7;k++){ const x=k<4?70+k*112:126+(k-4)*112, y=k<4?330:560; if(T<tN2[k]) continue;
-      bouquetRosesE_tm(c,x,y-34,4,.82,{z:zoom(T,tN2[k],.4),lueur:T>=tSept2&&T<tQ2r?.6:0});
+    for(let k=0;k<7;k++){ const x=k<4?70+k*112:126+(k-4)*112, y=k<4?318:562; if(T<tN2[k]) continue;
+      bouquetRosesE_tm(c,x,y-34,4,.64,{z:zoom(T,tN2[k],.4),lueur:T>=tSept2&&T<tQ2r?.6:0});
       rondNombreE(c,['4','8','12','16','20','24','28'][k],x,y+14,32,{z:zoom(T,tN2[k],.5),coul:k===6?CRAIE.ok:CRAIE.jaune}); }
     if(T>=tSept2){ bandeauE(c,250,672,170,80,1); ecrire(c,'7 fois',250,672,52*zoom(T,tSept2,.4),CRAIE.ok); } }
 
