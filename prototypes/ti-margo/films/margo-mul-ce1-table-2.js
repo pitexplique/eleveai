@@ -59,9 +59,9 @@ FILMS['table-2']=function(outils){
       if(T<tCombien) ecrire(c,'9 hiboux',500,70,80,CRAIE.blanc);
       else formuleM(c,T,500,70,['combien',"d'yeux",'?'],[tCombien,tYeuxQ,tYeuxQ],74,[CRAIE.jaune,CRAIE.jaune,CRAIE.jaune]);
     } else {
-      if(T>=tNeuf-.2) bandeauE(c,528,70,1000,110,entreE(T,tNeuf-.2,tNeuf+.1));
+      if(T>=tNeuf-.2) bandeauE(c,528,70,900,104,entreE(T,tNeuf-.2,tNeuf+.1));
       if(T<tNeuf){ if(T<tDeux){ bandeauE(c,500,70,440,110,1); ecrire(c,'9 hiboux',500,70,80,CRAIE.blanc); } if(T>=tDeux){ bandeauE(c,528,70,620,110,entreE(T,tDeux-.2,tDeux+.1)); ecrire(c,'2 yeux par hibou',528,70,70*zoom(T,tDeux,.4),CRAIE.jaune); } }
-      else formuleM(c,T,528,70,['9','×','2','=','9','+','9','=','18'],[tNeuf,tFois,tDeux2,tDouble,tDouble,tDe,tNeuf2,t18,t18],74,
+      else formuleM(c,T,528,70,['9','×','2','=','9','+','9','=','18'],[tNeuf,tFois,tDeux2,tDouble,tDouble,tDe,tNeuf2,t18,t18],66,
         [CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); }
     tab.maj();
   }
