@@ -76,6 +76,11 @@ import {
   type Matiere,
 } from "@/lib/tutor-v4/catalog";
 import {
+  LIBELLE_CLASSE,
+  LIBELLE_MATIERE,
+  analyserDemandeCoach,
+} from "@/lib/tutor-v4/combinaisons";
+import {
   defaultDisplayModeForClasse,
   type TutorDisplayMode,
 } from "@/lib/tutor-v4/displayMode";
@@ -466,55 +471,19 @@ function garderDepuisAdresse(params: { get(nom: string): string | null }): strin
   ].filter((id): id is string => Boolean(id));
 }
 
-function normalizeClasse(value: string | null): Classe {
-  if (
-    value === "cp" ||
-    value === "ce1" ||
-    value === "ce2" ||
-    value === "cm1" ||
-    value === "cm2" ||
-    value === "6e" ||
-    value === "5e" ||
-    value === "4e" ||
-    value === "3e" ||
-    value === "seconde" ||
-    value === "premiere" ||
-    value === "premiere-spe" ||
-    value === "terminale-spe" ||
-    value === "stmg" ||
-    value === "adulte" ||
-    value === "a1" ||
-    value === "a2" ||
-    value === "b1" ||
-    value === "b2" ||
-    value === "c1" ||
-    /* ⛔ Les trois `eco-*` ont été retirés le 10/09/2026 avec le passage de
-       l'économie en A1 → B2 : `a1`…`b2` sont déjà acceptés six lignes plus
-       haut, et les accepter ENCORE sous leur ancien nom aurait fait répondre
-       500 à l'API (« Knowledge V4 introuvable pour eco-college/economie »)
-       sur un lien que le repli muet d'en dessous n'aurait même pas rattrapé. */
-    value === "pix-college" ||
-    value === "pix-lycee"
-  ) {
-    return value;
-  }
-
-  /* ⚠️ CE REPLI EST MUET, ET IL A MORDU LE 16/08/2026. Une classe absente
-     de la liste ci-dessus ne l'est pas rejetée : elle devient « 6e », et
-     l'API répond 500 sur une combinaison qui n'existe pas (« Knowledge V4
-     introuvable pour 6e/ia »). L'élève voit « Chargement du tutor… » pour
-     toujours. Ajouter une classe au catalogue oblige à l'ajouter ICI AUSSI. */
-  return "6e";
-}
-
-function normalizeMatiere(value: string | null): Matiere {
-  if (value === "francais") return "francais";
-  if (value === "english-maths") return "english-maths";
-  if (value === "economie") return "economie";
-  if (value === "espagnol") return "espagnol";
-  if (value === "ia") return "ia";
-  return "maths";
-}
+/* ⭐⭐ 27/11/2026 — `normalizeClasse` ET `normalizeMatiere` SONT PARTIES, ET
+   C'EST LE CORRECTIF.
+   Elles remplaçaient en silence tout ce qu'elles ne reconnaissaient pas :
+   une classe inconnue devenait « 6e », une matière inconnue « maths ». Deux
+   pannes en sortaient, mesurées sur la production le 27/11 :
+   - `?classe=4eme` affichait « Classe : 6e » sans jamais dire que « 4eme »
+     n'avait pas été lu ;
+   - `?classe=terminale-spe&matiere=francais` passait les deux filtres (les
+     deux valeurs EXISTENT) et servait le catalogue du CE1 sous le titre
+     « Terminale spé › Français » — puis `POST /api/coach/start` répondait
+     500, et le bouton « Commencer » ne faisait rien.
+   `analyserDemandeCoach` (lib/tutor-v4/combinaisons.ts) rend maintenant soit
+   une paire réellement servie, soit un refus que la page AFFICHE. */
 
 function isPrimaryClasse(value: Classe) {
   return ["cp", "ce1", "ce2", "cm1", "cm2"].includes(value);
@@ -737,6 +706,19 @@ export default function TutorV4Page() {
   const visiteur = Boolean(eleveContext.pret) && !eleve;
   const [murOffert, setMurOffert] = useState(false);
 
+  /* ⭐ CE QUE L'ADRESSE DEMANDE, LU UNE SEULE FOIS ET SANS REPLI MUET.
+     `ok: false` = le coach ne sait pas servir cette paire ; la page le dit
+     à l'écran (voir le garde juste avant le rendu) au lieu d'ouvrir le
+     catalogue d'une autre classe sous le titre de celle qu'on a demandée. */
+  const demande = useMemo(
+    () =>
+      analyserDemandeCoach(
+        searchParams.get("classe"),
+        searchParams.get("matiere"),
+      ),
+    [searchParams],
+  );
+
   const [etatAuto, setEtatAuto] = useState<EtatAuto>(null);
   const [reprise, setReprise] = useState<{ nbReponses: number; ok: boolean } | null>(null);
   // 🏋️ ENTRAÎNEMENT OU SÉANCE QUI COMPTE (23/11/2026, Frédéric : « mode
@@ -919,6 +901,15 @@ function forceScrollTopOnArrival() {
 
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState("");
+  /* ⭐⭐ 27/11/2026 — L'ÉCHEC DU DÉMARRAGE A SON PROPRE ÉTAT, ET IL EST VISIBLE.
+     `feedback` ne pouvait pas faire ce travail : en vue simple (celle des
+     petites classes, et le défaut), il n'est rendu QUE dans la branche
+     « une question est à l'écran ». Quand `POST /api/coach/start` échouait,
+     `currentQuestion` restait null : le message partait dans une branche
+     jamais montée, et l'élève voyait un bouton « Commencer » qui ne faisait
+     rien. Un démarrage raté doit DIRE quelque chose, même quand il n'y a
+     aucune question à afficher. */
+  const [erreurDemarrage, setErreurDemarrage] = useState<string | null>(null);
   /* ⭐ 14/11 : la réaction du dessin, liée à la question à laquelle on a répondu
      (elle s'éteint d'elle-même dès que la question change). */
   const [reactionDessin, setReactionDessin] = useState<{
@@ -1123,8 +1114,17 @@ function forceScrollTopOnArrival() {
 useEffect(() => {
   if (hasInitializedFromUrl.current) return;
 
-  const urlClasse = normalizeClasse(searchParams.get("classe"));
-  const urlMatiere = normalizeMatiere(searchParams.get("matiere"));
+  /* Combinaison que le coach ne sert pas : on ne choisit NI classe NI notion
+     de remplacement. La page affiche le refus ; sans ce retour, les effets
+     d'en dessous repartaient sur le catalogue d'une autre classe. */
+  if (!demande.ok) {
+    hasInitializedFromUrl.current = true;
+    setUrlInitDone(true);
+    return;
+  }
+
+  const urlClasse = demande.classe;
+  const urlMatiere = demande.matiere;
   const urlNotion = searchParams.get("notion");
   const urlMicroId = searchParams.get("microId");
   const urlDisplayMode = normalizeDisplayMode(searchParams.get("display"));
@@ -1152,7 +1152,7 @@ useEffect(() => {
   setMicrosChoisis(initialMicrosRef.current);
   hasInitializedFromUrl.current = true;
   setUrlInitDone(true);
-}, [searchParams]);
+}, [searchParams, demande]);
 
 useEffect(() => {
   if (!urlInitDone) return;
@@ -1634,6 +1634,7 @@ function continueAfterExplanation() {
       dernierEnregistreRef.current = 0;
       setEtatAuto(null);
       setBusy(true);
+      setErreurDemarrage(null);
       setAnswer("");
       setSessionResults([]);
       setEarnedPoints(0);
@@ -1684,10 +1685,18 @@ function continueAfterExplanation() {
         }),
       });
 
-      const data = await res.json();
+      /* Un 500 d'un proxy, une page d'erreur HTML, une coupure réseau : la
+         réponse n'est pas toujours du JSON. Sans ce garde, `res.json()`
+         jetait, et le `catch` d'en dessous affichait « Unexpected token < »
+         à un élève de CP. */
+      const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        setFeedback(data?.error ?? "Erreur au démarrage du tutor.");
+        setErreurDemarrage(
+          typeof data?.error === "string"
+            ? data.error
+            : "Le coach n’a pas réussi à préparer la question. Réessaie dans un instant.",
+        );
         return;
       }
 
@@ -1715,8 +1724,11 @@ function continueAfterExplanation() {
          automatique ne redemande pas ce qui est déjà à l'écran. */
       activerQuestionServie(typed.pair, typed.chosenOptionId);
     } catch (error) {
-      setFeedback(
-        error instanceof Error ? error.message : "Erreur au démarrage du tutor."
+      /* Le détail technique part dans la console, pas sous les yeux de
+         l'élève : il lit une phrase qui lui dit quoi faire. */
+      console.error("Démarrage du coach impossible :", error);
+      setErreurDemarrage(
+        "Le coach n’a pas réussi à démarrer. Vérifie ta connexion, puis réessaie.",
       );
     } finally {
       setBusy(false);
@@ -2416,10 +2428,106 @@ function handleInputKeyDown(
     </div>
   ) : null;
 
+  /* ⭐⭐ LE REFUS VISIBLE, PLUTÔT QUE LE CATALOGUE D'UNE AUTRE CLASSE.
+     Mesuré le 27/11 sur la production : `?classe=terminale-spe&matiere=francais`
+     affichait « Terminale spé › Français » au-dessus des notions du CE1, et
+     « Commencer » ne faisait rien (500). Aucune de ces 88 combinaisons n'est
+     atteignable depuis l'accueil — ce sont des adresses écrites à la main ou
+     des liens périmés — mais une page qui annonce une classe et en sert une
+     autre ne laisse à personne, ni élève ni prof, la chance de s'en
+     apercevoir. On nomme ce qui a été demandé, et on montre les portes qui
+     existent. */
+  if (!demande.ok) {
+    const matiereLisible = demande.matiere ? LIBELLE_MATIERE[demande.matiere] : null;
+
+    return (
+      <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#dbeafe,_#f8fafc_45%,_#eef2ff_70%,_#ffffff)] px-4 py-10">
+        <div className="mx-auto max-w-2xl rounded-3xl border border-amber-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="text-3xl" aria-hidden="true">
+            🧭
+          </div>
+          <h1 className="mt-2 text-2xl font-black text-slate-900">
+            Cette adresse ne mène à aucun entraînement
+          </h1>
+
+          <p className="mt-3 text-sm font-semibold text-slate-700">
+            {demande.raison === "matiere-inconnue" ? (
+              <>
+                Le coach ne connaît pas la matière «&nbsp;
+                <span className="font-black">{demande.matiereDemandee}</span>
+                &nbsp;».
+              </>
+            ) : demande.raison === "classe-inconnue" ? (
+              <>
+                Le coach ne connaît pas la classe «&nbsp;
+                <span className="font-black">{demande.classeDemandee}</span>
+                &nbsp;»
+                {matiereLisible ? <> en {matiereLisible}</> : null}.
+              </>
+            ) : (
+              <>
+                Il n&apos;y a pas encore d&apos;exercices de{" "}
+                <span className="font-black">{matiereLisible}</span> pour{" "}
+                <span className="font-black">
+                  {demande.classeDemandee && demande.classeDemandee in LIBELLE_CLASSE
+                    ? LIBELLE_CLASSE[demande.classeDemandee as Classe]
+                    : demande.classeDemandee}
+                </span>
+                .
+              </>
+            )}
+          </p>
+
+          <p className="mt-2 text-sm text-slate-600">
+            Rien n&apos;a été remplacé en douce : plutôt que de t&apos;ouvrir le
+            programme d&apos;une autre classe, le coach préfère te le dire.
+          </p>
+
+          {demande.matiere && demande.classesPossibles.length ? (
+            <div className="mt-6">
+              <div className="text-sm font-black text-slate-800">
+                En {matiereLisible}, ces classes sont ouvertes&nbsp;:
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {demande.classesPossibles.map((classePossible) => (
+                  <Link
+                    key={classePossible}
+                    href={`/coach-ia/${demande.matiere}?classe=${encodeURIComponent(
+                      classePossible,
+                    )}`}
+                    className="rounded-full border border-sky-300 bg-sky-50 px-4 py-2 text-sm font-black text-sky-800 hover:bg-sky-100"
+                  >
+                    {LIBELLE_CLASSE[classePossible]}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/coach-ia/maths"
+              className="rounded-full bg-lime-500 px-5 py-2.5 text-sm font-black text-white shadow-sm hover:bg-lime-600"
+            >
+              Choisir ma classe en maths
+            </Link>
+            <Link
+              href="/accueil"
+              className="rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-black text-slate-700 hover:bg-slate-50"
+            >
+              Retour à l&apos;accueil
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
   if (displayMode === "simple") {
     return (
       <>
         <TutorSimpleView
+          erreurDemarrage={erreurDemarrage}
           remediationBanner={remediationBanner}
           questionListenButton={questionListenButton}
           ficheLink={
@@ -2809,6 +2917,26 @@ function handleInputKeyDown(
               ) : null}
             </section>
           ) : null}
+
+          {/* ⭐ Le démarrage raté se voit, et il se voit en premier : ce bloc
+              est le seul qui s'affiche quand il n'y a aucune question. */}
+          <div role="status" aria-live="assertive">
+            {erreurDemarrage ? (
+              <section className="rounded-2xl border-2 border-amber-300 bg-amber-50 px-4 py-4 shadow-sm">
+                <div className="text-sm font-black text-amber-900">
+                  {erreurDemarrage}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void startSession()}
+                  disabled={busy}
+                  className="mt-3 rounded-full bg-amber-500 px-4 py-2 text-sm font-black text-white shadow-sm hover:bg-amber-600 disabled:opacity-60"
+                >
+                  {busy ? "Nouvel essai…" : "Réessayer"}
+                </button>
+              </section>
+            ) : null}
+          </div>
 
           {feedback && !wrongAnswerPanelOpen ? (
             <section className="rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm">

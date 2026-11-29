@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { startTutorSessionV4 } from "@/lib/tutor-v4/tutorEngineV4";
+import {
+  LIBELLE_CLASSE,
+  LIBELLE_MATIERE,
+  combinaisonServie,
+  estClasse,
+  estMatiere,
+} from "@/lib/tutor-v4/combinaisons";
 
 function lireNiveaux(brut: unknown): Record<string, number> | undefined {
   if (!brut || typeof brut !== "object" || Array.isArray(brut)) return undefined;
@@ -23,6 +30,29 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: "classe, matiere ou notion invalide" },
         { status: 400 }
+      );
+    }
+
+    /* ⭐⭐ 27/11/2026 — UNE COMBINAISON SANS PAQUET N'EST PAS UNE PANNE.
+       Avant, `terminale-spe/francais` traversait tout le moteur jusqu'à
+       `loadKnowledgeV4`, qui levait « Knowledge V4 introuvable pour
+       terminale-spe/francais ». Le `catch` d'en dessous rendait ce texte
+       technique en 500, et le coach n'affichait RIEN : bouton inerte, élève
+       qui s'en va. Le cas est connu et nommable — on le dit en 404, avec une
+       phrase que l'élève peut lire. Le 500 reste pour ce qu'on n'a pas prévu.
+       Voir `lib/tutor-v4/combinaisons.ts`. */
+    if (!combinaisonServie(classe, matiere)) {
+      const classeLisible = estClasse(classe) ? LIBELLE_CLASSE[classe] : classe;
+      const matiereLisible = estMatiere(matiere) ? LIBELLE_MATIERE[matiere] : matiere;
+
+      return NextResponse.json(
+        {
+          error: `Le coach n’a pas encore d’exercices de ${matiereLisible} pour ${classeLisible}.`,
+          code: "combinaison-non-servie",
+          classe,
+          matiere,
+        },
+        { status: 404 }
       );
     }
 
@@ -54,12 +84,15 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     console.error("Tutor V4 start error:", error);
 
+    /* ⛔ LE MESSAGE TECHNIQUE NE VA PAS À L'ÉLÈVE. Il part dans la console du
+       serveur (juste au-dessus) ; l'élève reçoit une phrase qui lui dit quoi
+       faire. Le détail reste dans `detail` pour qui ouvre l'onglet réseau. */
     return NextResponse.json(
       {
         error:
-          error instanceof Error
-            ? error.message
-            : "Impossible de démarrer la session V4",
+          "Le coach n’a pas réussi à préparer la question. Réessaie dans un instant.",
+        code: "panne-demarrage",
+        detail: error instanceof Error ? error.message : String(error),
       },
       { status: 500 }
     );

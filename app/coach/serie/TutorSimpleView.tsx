@@ -35,6 +35,12 @@ type TutorSimpleViewProps = {
   setAnswer: (value: string) => void;
   busy: boolean;
   feedback: string;
+  /* ⭐⭐ 27/11/2026 — LE DÉMARRAGE RATÉ A SON PROPRE CANAL.
+     `feedback` n'est rendu que dans la branche « une question est à
+     l'écran » : quand `POST /api/coach/start` échouait, il n'y avait aucune
+     question, donc aucun message, donc un bouton « Commencer » qui ne faisait
+     rien. Celui-ci s'affiche dans la branche d'accueil, à côté du bouton. */
+  erreurDemarrage?: string | null;
   remediationBanner?: ReactNode;
   // Accessibilité (élèves déficients visuels) : bouton d'écoute de la question +
   // bascule « lecture auto » de l'énoncé/correction.
@@ -108,6 +114,7 @@ export default function TutorSimpleView({
   setAnswer,
   busy,
   feedback,
+  erreurDemarrage,
   remediationBanner,
   questionListenButton,
   ficheLink,
@@ -695,15 +702,32 @@ export default function TutorSimpleView({
             ) : (
               <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
                 <div className="mb-4 text-2xl font-black text-slate-900">
-                  Prêt pour une question ?
+                  {erreurDemarrage ? "Ça n’a pas démarré" : "Prêt pour une question ?"}
                 </div>
+
+                {/* ⭐⭐ LE BOUTON INERTE, C’ÉTAIT ICI. Un démarrage qui échoue
+                    laissait cette branche inchangée : même titre, même bouton,
+                    aucun mot. L’élève croyait avoir mal cliqué et repartait.
+                    `aria-live` pour que le lecteur d’écran l’annonce aussi. */}
+                <div role="status" aria-live="assertive" className="w-full">
+                  {erreurDemarrage ? (
+                    <div className="mx-auto mb-5 max-w-md rounded-2xl border-2 border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-900">
+                      {erreurDemarrage}
+                    </div>
+                  ) : null}
+                </div>
+
                 <button
                   type="button"
                   onClick={onStart}
                   disabled={busy}
                   className="rounded-md bg-lime-500 px-8 py-3 text-base font-black text-white shadow-sm hover:bg-lime-600 disabled:opacity-60"
                 >
-                  {busy ? "Préparation..." : "Commencer"}
+                  {busy
+                    ? "Préparation..."
+                    : erreurDemarrage
+                    ? "Réessayer"
+                    : "Commencer"}
                 </button>
               </div>
             )}

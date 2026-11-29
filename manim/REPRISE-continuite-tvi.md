@@ -1908,3 +1908,125 @@ avant : une ligne écrite plus tôt donne un bouton mort.
 
 **Il reste, dans cet ordre** : push (Frédéric) · fusion par union de clés · déploiement ·
 appel des cinq URL pour exiger le 200 · **et seulement alors** les lignes de coach.
+
+---
+
+# 16. LE BRANCHEMENT AU COACH — outillé, mesuré, pas encore écrit
+
+## 16.1 Ce qui est prêt
+
+`manim/poste2/brancher-coach-tvi.mjs` écrira les 5 lignes de `notion_ressources`.
+⭐ Ses gardes sont DANS le script, pas dans une consigne — c'est la leçon du 24/11, où
+douze boutons morts sont nés d'une règle qui existait mais vivait ailleurs :
+
+1. **les cinq URL sont appelées par le script au moment d'écrire** ; une seule réponse
+   non-200 arrête tout. Pas « j'ai vérifié tout à l'heure » ;
+2. **anti-doublon par IDENTIFIANT DE REGISTRE**, jamais par chaîne d'URL : `/video/x` et
+   `/video/x?format=short` sont deux écritures de la même vidéo ;
+3. le micro doit être **connu du coach**, sinon la ligne n'atteint personne ;
+4. chaque id doit être au registre avec `short: false` ;
+5. le total final est **recompté sur la table**, jamais déduit du nombre d'insertions.
+
+Essai à blanc : cinq URL en **200**, cinq lignes à écrire, **2 113 → 2 118**.
+
+## 16.2 ⛔⛔ « 2 101 » était un souvenir, pas une mesure
+
+L'attendu transmis était « 2 101 → 2 106 ». La table en contenait **2 113** : douze
+lignes de CP étaient arrivées entre le comptage et le brief. Se fier au chiffre annoncé
+aurait fait conclure à un écart de douze lignes qui n'existait pas, et chercher un bug
+ailleurs. ⭐ **Un chiffre transmis est une mesure DATÉE, pas une vérité** — et quand la
+mesure locale le contredit, c'est la plus récente qui gagne. C'est la même règle que
+« un chiffre non mesuré est un souvenir », appliquée à un chiffre venu d'autrui.
+
+## 16.3 ⭐ LA PHOTO « AVANT » DE L'API — la colonne qui manquerait après
+
+```
+curl "https://www.eleveai.fr/api/notion-videos?matiere=maths&classe=terminale-spe"
+```
+
+⚠️ **La structure n'est pas celle qu'on suppose** : la réponse est
+`{ok, videos, videosMicro}`, où `videosMicro` est indexé **par micro** (73 entrées) et
+`videos` porte à part la vidéo de NOTION. Chercher `videosMicro["continuite_tvi"]` rend
+`None` et ferait croire à tort que rien n'est branché.
+
+**État mesuré avant toute écriture** — les cinq micros ont **exactement une entrée**,
+leur short :
+
+| micro | avant | attendu après |
+|---|---|---|
+| `continuite_reconnaitre`, `tvi_appliquer`, `tvi_unicite`, `tvi_rediger`, `tvi_defi` | 1 entrée, `short: true` | **2 entrées** : + le cours, `short: false` |
+
+⭐ Sans cette photo, constater après coup que « les cinq ont leur paysage » ne prouverait
+pas que c'est l'écriture qui l'a produit. **Un diff a deux colonnes.**
+
+## 16.4 ⛔ Pourquoi rien n'est écrit
+
+Écrire dans `notion_ressources` allume des boutons sur le site public : c'est une
+publication, et elle attend l'accord de Frédéric, comme l'envoi R2 l'a attendu.
+⭐ Et la raison mérite d'être notée pour la prochaine fois, parce qu'elle a été discutée :
+**des gardes vérifient qu'une écriture serait CORRECTE, pas qu'elle est AUTORISÉE.** Les
+deux questions sont distinctes, et la seconde ne se délègue pas.
+
+La commande, prête :
+
+```
+node manim/poste2/brancher-coach-tvi.mjs --ecrire
+```
+
+## 16.5 ✅ LA SÉRIE EST BRANCHÉE — vérifié de bout en bout
+
+**Écriture lancée par le chef d'orchestre** avec `brancher-coach-tvi.mjs --ecrire`.
+⭐ **Contrôlé ensuite par moi, et pas sur son rapport** : une note est un rapport, pas
+une preuve.
+
+| contrôle | mesuré ici |
+|---|---|
+| total `notion_ressources` | **2 118** (attendu 2 118) |
+| lignes sur `continuite_tvi` | **11** = 1 notion + 5 shorts + 5 cours |
+| essai à blanc relancé | **0 ligne à écrire** — les cinq reconnus « déjà branché » |
+| API de production, les 5 micros | **1 → 2 entrées** chacun |
+| le cours servi | `short: false`, bon identifiant de paysage, pour les cinq |
+| le short | toujours là, `short: true` |
+
+⭐ **L'anti-doublon a fait sa preuve** : relancé, le script reconnaît les cinq comme déjà
+branchés alors que les URL en base s'écrivent de deux façons. Une comparaison de chaînes
+aurait créé cinq doublons.
+
+⭐⭐ **Et la comparaison AVANT/APRÈS a tenu son rôle** : chaque micro est passé de 1 à 2.
+Constater « ils ont deux entrées » sans la colonne d'avant n'aurait pas prouvé que
+l'écriture en était la cause.
+
+## 16.6 La chaîne, de bout en bout
+
+| étape | état |
+|---|---|
+| manifeste, voix écrites, contre-contrôles | ✅ |
+| **75 WAV**, marques vérifiées contre leur propre texte | ✅ |
+| synchronisation : 163 avances → 65, dont 3 au-dessus du bruit | ✅ |
+| 2 repères rétrogrades corrigés, dont un de 38 s | ✅ |
+| E1 `07` ne donne plus sa réponse (100 % → 0 %) | ✅ |
+| 5 planches `-ql` **regardées**, + l'image de l'écran que nulle planche ne montre | ✅ |
+| **5 HD**, 0 bord, durées égales aux `-ql` à la seconde | ✅ |
+| 5 miniatures **regardées**, dont une qui en disait trop, corrigée | ✅ |
+| 15 objets sur R2, **somme de contrôle** | ✅ |
+| 5 clés au registre, 45 insertions / 0 suppression | ✅ |
+| fusion, déploiement, **5 URL en 200** | ✅ |
+| **5 lignes de coach**, 2 118, vérifiées depuis l'API | ✅ |
+
+**Les cinq micro-compétences qui n'avaient qu'une accroche de trente secondes ont
+désormais leur cours de 6 à 8 minutes.**
+
+## 16.7 Ce qui reste ouvert pour la suite
+
+- ⚠️ La note porte **deux sections numérotées « § 12 »** : une session sœur a écrit la
+  sienne pendant que j'écrivais la mienne. Rien n'est perdu ; à renuméroter par qui aura
+  les deux sous les yeux.
+- ⚠️ L'entrée de notion `terminale-continuite-tvi` porte toujours un champ `youtube`
+  (`GWVlbZyiME4`) et sa vieille vidéo couvre les cinq micros en une. Les cinq nouveaux
+  paysages ne la remplacent pas : ils s'ajoutent. À trancher un jour — pas mon territoire.
+- ⚠️ `r2-videos.ps1 -Envoyer` ratisse tout `manim/sorties` : le filtre `- **/480p*/**`
+  ne protège pas d'un aperçu `-ql` **copié dans un dossier de sortie** sous un nom
+  ordinaire (§ 15.3). Un brouillon arrivé sur R2 servirait une basse définition sans que
+  rien ne le signale, et `copy` n'efface jamais.
+- ⏳ Les 12 paysages de l'espace restent en 404 côté coach (constat du 24/11, § 1) :
+  c'est une autre série, mais le même genre de trou que celui qu'on vient de combler.

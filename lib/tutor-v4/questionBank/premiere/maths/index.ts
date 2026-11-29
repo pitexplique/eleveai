@@ -50,6 +50,7 @@ import { testsGrandsNombresBank } from "./tests-grands-nombres.bank";
 import { automatismesCalculBank } from "./automatismes-calcul.bank";
 import { puissancesAutomatismesPremiere } from "@/lib/tutor-v4/questionBank/puissances-automatismes-lycee";
 import { automatismesAlgebreBank } from "./automatismes-algebre.bank";
+import { automatismesAlgebreRenfortBank } from "./automatismes-algebre-renfort";
 import { automatismesProportionsStatsBank } from "./automatismes-proportions-stats.bank";
 import { automatismesProbabilitesBank } from "./automatismes-probabilites.bank";
 import { evolutionsBank } from "./evolutions.bank";
@@ -72,6 +73,9 @@ export const mathsPremiereQuestionBank: TutorBankItemV4[] = [
   ...automatismesCalculBank, // comparer · fractions et puissances · ordres et unités
   ...puissancesAutomatismesPremiere, // 04/11 : auto_num_puissances renforcé
   ...automatismesAlgebreBank, // développer-factoriser · équations · signe · formules
+  // 28/11 : les SECONDS items des 8 micros d'algèbre — sans eux, le mode
+  // complet ne pouvait pas former de paire (voir le fichier pour les angles).
+  ...automatismesAlgebreRenfortBank,
   ...automatismesProportionsStatsBank, // proportions · partie et tout · stats · probabilités
   ...automatismesProbabilitesBank, // probabilités : encadrement · somme · contraire · équiprobabilité · lecture d'un tableau
   ...evolutionsBank, // coefficient multiplicateur · taux d'évolution
