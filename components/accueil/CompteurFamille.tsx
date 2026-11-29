@@ -18,7 +18,7 @@ const LIENS_OFFRE = true;
 const CARTE_CADEAU = false;
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Gift, PlayCircle, Users, Mail } from "lucide-react";
+import { ArrowRight, GraduationCap, Gift, PlayCircle, Users, Mail, PenLine, Target } from "lucide-react";
 import { CAP_VIDEOS, ECHEANCE_CAP, etatCompteurVideos } from "@/lib/videos/compteur";
 import { EXERCICES, visiteursDeLaSemaine } from "@/lib/accueil/chiffres-semaine";
 import CompteurReponsesCoach from "@/components/coach/CompteurReponsesCoach";
@@ -152,13 +152,16 @@ export function EncartsFamilleProf() {
         <p className="mt-4 text-sm font-black text-slate-900">En classe, une notion en 3 temps</p>
         <ol className="mt-2 grid grid-cols-3 gap-2">
           {[
-            { emoji: "🎬", titre: "Je regarde", texte: "La vidéo, projetée au tableau" },
-            { emoji: "✏️", titre: "Je m'entraîne", texte: "Le coach, chacun à son niveau" },
-            { emoji: "🎯", titre: "Je relève le défi", texte: "Un short qui finit par une question" },
+            { Icone: PlayCircle, titre: "Je regarde", texte: "La vidéo, projetée au tableau" },
+            { Icone: PenLine, titre: "Je m'entraîne", texte: "Le coach, chacun à son niveau" },
+            { Icone: Target, titre: "Je relève le défi", texte: "Un short qui finit par une question" },
           ].map((p, i) => (
             <li key={p.titre} className="rounded-xl bg-violet-50 p-2 text-center ring-1 ring-violet-200">
-              <span aria-hidden="true" className="text-2xl">{p.emoji}</span>
-              <p className="mt-0.5 text-xs font-black leading-tight text-violet-800">
+              {/* 29/11 soir, Frédéric : « peut-être avec 3 icônes » → icônes lucide, plus les emojis. */}
+              <span aria-hidden="true" className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-violet-700 text-white shadow-sm">
+                <p.Icone className="h-6 w-6" />
+              </span>
+              <p className="mt-1.5 text-xs font-black leading-tight text-violet-800">
                 {i + 1}. {p.titre}
               </p>
               <p className="mt-1 text-xs font-bold leading-snug text-slate-600">{p.texte}</p>
