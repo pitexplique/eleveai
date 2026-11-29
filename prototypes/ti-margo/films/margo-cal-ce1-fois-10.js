@@ -49,8 +49,9 @@ FILMS['fois-10']=function(outils){
     for(let k=0;k<12;k++){ const row=k<6?0:1, i=k%6, x=110+i*167+(row?40:0), y=row?690:430, t=tDanse+k*.06; if(T<t) continue;
       const lu=(k===0&&T>=tChacun&&T<q)?.9:(T>=r&&T>=t12&&T<tFois+.6?.5:0);
       enfantE(c,x,y,1.0,{k,bras:T>=tLeve?Math.min(1,(T-tLeve)/.4):0,T,lueur:lu}); }
-    if(T>=t12_0){ bandeauE(c,528,70,300,104,entreE(T,t12_0-.2,t12_0+.1)); ecrire(c,'12',528,70,86*zoom(T,t12_0,.4),CRAIE.blanc); }
-    if(T>=t10_0){ bandeauE(c,250,175,290,84,entreE(T,t10_0-.2,t10_0+.1)); ecrire(c,'10 doigts',250,175,58*zoom(T,t10_0,.4),CRAIE.jaune); } }
+    if(T>=q) return; /* pendant la question, la formule « 12 × 10 = ? » remplace les deux étiquettes */
+    if(T>=t12_0){ bandeauE(c,350,70,220,104,entreE(T,t12_0-.2,t12_0+.1)); ecrire(c,'12',350,70,86*zoom(T,t12_0,.4),CRAIE.blanc); }
+    if(T>=t10_0){ bandeauE(c,700,70,380,104,entreE(T,t10_0-.2,t10_0+.1)); ecrire(c,'10 doigts',700,70,62*zoom(T,t10_0,.4),CRAIE.jaune); } }
 
   /* la réponse : le tableau c d u */
   const TX=528, CW=200, TY=230, DY=430;
