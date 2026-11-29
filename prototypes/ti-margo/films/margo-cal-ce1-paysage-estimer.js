@@ -47,13 +47,13 @@ FILMS['estimer']=function(outils){
     c.strokeStyle='#ff922b'; c.lineWidth=7; c.beginPath(); c.moveTo(-10,-10); c.lineTo(-10,0); c.moveTo(15,-10); c.lineTo(15,0); c.stroke(); c.restore(); }
 
   /* la droite de 0 à 500 */
-  const XD=v=>90+v*1.75;
+  const XD=v=>-10+v*2.2;
   function droite500(c,T){ c.strokeStyle=CRAIE.blanc; c.lineWidth=5; c.beginPath(); c.moveTo(XD(0)-20,380); c.lineTo(XD(500)+20,380); c.stroke();
-    for(let v=0;v<=500;v+=100){ c.beginPath(); c.moveTo(XD(v),362); c.lineTo(XD(v),398); c.stroke(); ecrire(c,String(v),XD(v),436,44,(v===300&&T>=tP300)||(v===400&&T>=tP400)?CRAIE.ok:CRAIE.blanc); }
+    for(let v=0;v<=500;v+=100){ c.beginPath(); c.moveTo(XD(v),362); c.lineTo(XD(v),398); c.stroke(); ecrire(c,String(v),XD(v),440,58,(v===300&&T>=tP300)||(v===400&&T>=tP400)?CRAIE.ok:CRAIE.blanc); }
     for(let v=0;v<500;v+=10){ c.lineWidth=2; c.beginPath(); c.moveTo(XD(v),372); c.lineTo(XD(v),388); c.stroke(); }
     [[308,t1_308,tP300,300,ROSE],[390,t1_390,tP400,400,BLEU]].forEach(([v,t0,t1,rond,coul])=>{ if(T<t0) return;
       c.fillStyle=coul; c.beginPath(); c.arc(XD(v),380,13*zoom(T,t0,.4),0,7); c.fill();
-      ecrire(c,String(v),XD(v),310,50*zoom(T,t0,.4),coul);
+      ecrire(c,String(v),XD(v),300,62*zoom(T,t0,.4),coul);
       if(T>=t1){ const u=entreE(T,t1-.3,t1+.3); c.strokeStyle=CRAIE.ok; c.lineWidth=6; c.beginPath(); c.moveTo(XD(v),345); c.lineTo(XD(v)+(XD(rond)-XD(v))*u,345); c.stroke(); } }); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -69,12 +69,12 @@ FILMS['estimer']=function(outils){
       if(T>=tQ101){ c.save(); c.globalAlpha=Math.min(1,zoom(T,tQ101,.4)); canard(c,350,280,1.2); c.restore(); }
       if(T>=tQ101){ ecrire(c,'101',350,325,66*zoom(T,tQ101,.4),CRAIE.r0); ecrire(c,'canards',350,385,48*zoom(T,tQ101,.4),CRAIE.r0); }
       if(!rep){ if(T>=tQEnv2) ecrire(c,'≈ ?',240,540,120*zoom(T,tQEnv2,.5),CRAIE.jaune); }
-      else { if(T>=tS300) ecrire(c,'298 ≈ 300',120,450,44*zoom(T,tS300,.4),CRAIE.ok);
-        if(T>=tS100) ecrire(c,'101 ≈ 100',355,450,44*zoom(T,tS100,.4),CRAIE.ok);
-        for(let i=0;i<3;i++) if(T>=tS300b) plaqueCentE(c,60+i*100,590,9,zoom(T,tS300b+i*.1,.4));
-        if(T>=tS100b) plaqueCentE(c,400,590,9,zoom(T,tS100b,.4));
-        if(T>=tS300b) ecrire(c,'+',330,545,56,CRAIE.blanc);
-        if(T>=tS300b){ bandeauE(c,240,665,470,86,1); formuleE(c,T,240,665,['300','+','100','=','400'],[tS300b,tSPlus,tS100b,tS400,tS400],56); } }
+      else { if(T>=tS300) ecrire(c,'298 ≈ 300',240,440,52*zoom(T,tS300,.4),CRAIE.jaune);
+        if(T>=tS100) ecrire(c,'101 ≈ 100',240,494,52*zoom(T,tS100,.4),CRAIE.r0);
+        for(let i=0;i<3;i++) if(T>=tS300b) plaqueCentE(c,60+i*100,612,9,zoom(T,tS300b+i*.1,.4));
+        if(T>=tS100b) plaqueCentE(c,400,612,9,zoom(T,tS100b,.4));
+        if(T>=tS300b) ecrire(c,'+',330,567,56,CRAIE.blanc);
+        if(T>=tS300b){ bandeauE(c,240,674,470,84,1); formuleE(c,T,240,674,['300','+','100','=','400'],[tS300b,tSPlus,tS100b,tS400,tS400],56); } }
       tab.maj(); return; }
     if(T>=q1){ /* question 1 : 49 + 32 ≈ ? */
       const rep=T>=r1;
@@ -100,8 +100,8 @@ FILMS['estimer']=function(outils){
     if(T>=ar){ /* l'ordre de grandeur sur la droite */
       formuleE(c,T,528,90,['308','+','390'],[ar,ar,ar],70,[ROSE,CRAIE.blanc,BLEU]);
       if(T>=tCherche) droite500(c,T);
-      if(T>=tP300) ecrire(c,'308 ≈ 300',300,580,62*zoom(T,tP300,.4),ROSE);
-      if(T>=tP400) ecrire(c,'390 ≈ 400',760,580,62*zoom(T,tP400,.4),BLEU);
+      if(T>=tP300) ecrire(c,'308 ≈ 300',300,580,70*zoom(T,tP300,.4),ROSE);
+      if(T>=tP400) ecrire(c,'390 ≈ 400',800,580,70*zoom(T,tP400,.4),BLEU);
       tab.maj(); return; }
     /* la fête : guirlande, deux piles de gobelets */
     c.fillStyle='#2b3a55'; c.fillRect(0,0,1056,720); c.fillStyle='#f1e3c8'; c.fillRect(0,560,1056,160);
