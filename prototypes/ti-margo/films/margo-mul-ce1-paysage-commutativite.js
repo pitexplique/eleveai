@@ -132,10 +132,10 @@ FILMS['commutativite']=function(outils){
       else { bandeauE(c,440,72,380,100,entreE(T,tQ1b-.2,tQ1b+.1)); formulePms3(c,T,440,72,['4','×','8'],[tQ1b,tF1,tH1b],90,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]); }
     } else if(T<pa){
       if(E.u>=1&&T>=tQuatre2) for(let i=0;i<8;i++) rondNombreE(c,'4',E.cx+2.55*E.P,E.cy+(3.5-i)*E.P,28,{z:zoom(T,tQuatre2+i*.06,.5)});
-      if(T>=tHuit2){ bandeauE(c,790,300,460,96,entreE(T,tHuit2-.2,tHuit2+.1));
-        formulePms3(c,T,790,300,['8','rangées','de','4'],[tHuit2,tRang2,tDe2,tQuatre2],62,[CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc]); }
-      if(T>=tH2b){ bandeauE(c,790,440,360,110,entreE(T,tH2b-.2,tH2b+.1));
-        formulePms3(c,T,790,440,['8','×','4'],[tH2b,tF2,tQ2b],96,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]); }
+      if(T>=tHuit2){ bandeauE(c,800,300,450,96,entreE(T,tHuit2-.2,tHuit2+.1));
+        formulePms3(c,T,800,300,['8','rangées','de','4'],[tHuit2,tRang2,tDe2,tQuatre2],56,[CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc]); }
+      if(T>=tH2b){ bandeauE(c,800,440,360,110,entreE(T,tH2b-.2,tH2b+.1));
+        formulePms3(c,T,800,440,['8','×','4'],[tH2b,tF2,tQ2b],96,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]); }
     } else {
       if(T>=tQ3){ bandeauE(c,770,300,500,100,entreE(T,tQ3-.2,tQ3+.1));
         formulePms3(c,T,770,300,['4','×','8','=','8','×','4'],[tQ3,tF3,tH3,tEg3,tH3b,tF3b,tQ3b],62,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]); }
@@ -153,7 +153,7 @@ FILMS['commutativite']=function(outils){
       choix:[['3 + 7',tqa('A'),tqa('sept',2)],['7 × 7',tqa('B'),tqa('sept',4)],['7 × 3',tqa('C'),tqa('trois',3)]],
       tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:[phraseE('3 × 7 = 7 × 3 = 21',[r1+.2,r1+.2,r1+.2,tSept1b,tSept1b,tTrois1b,tTrois1b,tVingt,tVingt])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
-      phrase:[phraseE('2 × 9 = 18. Alors 9 × 2 = ?',[tDeuxQ,tFoisQ2,tNeufQ,tDHQ,tDHQ,mq2('Alors'),tNeufQ2,tFoisQ2b,tDeuxQ2,tCestQ,tCestQ])],pause:pause2,
+      phrase:[phraseE('2 × 9 = 18.',[tDeuxQ,tFoisQ2,tNeufQ,tDHQ,tDHQ]),phraseE('Alors 9 × 2 = ?',[mq2('Alors'),tNeufQ2,tFoisQ2b,tDeuxQ2,tCestQ,tCestQ])],pause:pause2,
       choix:[['18',tqb('A'),tqb('dix-huit',2)],['11',tqb('B'),tqb('onze')],['29',tqb('C'),tqb('vingt-neuf')]],
       tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:[phraseE('9 × 2 = 18',[tNeuf2,tFois2,tDeux2,tDH2,tDH2])],suite:[] }
   ];
