@@ -127,7 +127,7 @@ FILMS['doubles-moities']=function(outils){
     if(T>=t7a) rondNombreE(c,'7',240,645,44,{z:zoom(T,t7a,.5)});
     if(T>=t7b) rondNombreE(c,'7',780,645,44,{z:zoom(T,t7b,.5),coul:CRAIE.r0});
     if(T<db){ if(T>=tCombien0) ecrire(c,'?',240,250,130*zoom(T,tCombien0,.5),CRAIE.jaune); }
-    else { bandeauE(c,270,80,440,104,entreE(T,tS1-.05,tS1+.1));
+    else { bandeauE(c,270,80,500,104,entreE(T,tS1-.05,tS1+.1));
       formuleM(c,T,270,80,['7','+','7','=','14'],[tS1,tP1,tS1b,t14a,t14a],84,[CRAIE.blanc,CRAIE.blanc,CRAIE.r0,CRAIE.blanc,CRAIE.ok]);
       if(T>=tDb1){ bandeauE(c,270,200,520,96,entreE(T,tDb1-.2,tDb1+.1)); formuleM(c,T,265,200,['double','de','7','=','14'],[tDb1,tDe1,tS1c,t14b,t14b],52,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); } }
     tab.maj();
