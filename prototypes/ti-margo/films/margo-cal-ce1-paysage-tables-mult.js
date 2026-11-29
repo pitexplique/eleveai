@@ -91,17 +91,17 @@ FILMS['tables-mult']=function(outils){
   function rangees(c,T){ const cols=T>=tQ3b&&T<ap;
     for(let j=0;j<5;j++) for(let i=0;i<4;i++){ const t=ds+.15+j*.12; if(T<t) continue;
       const lu=cols&&T>=tQ3b+i*.12?.8:0; roseE_tm(c,GX(i),GY(j),34,{z:zoom(T,t,.4),lueur:lu,coul:['#e03131','#f06595','#c2255c','#ff6b6b','#e64980'][(i+j)%5]}); }
-    if(T>=tQ3) for(let j=0;j<5;j++) rondNombreE(c,'4',GX(3)+110,GY(j),32,{z:zoom(T,tQ3+j*.08,.5),coul:CRAIE.r1});
-    if(T>=tC3b) for(let i=0;i<4;i++) rondNombreE(c,'5',GX(i),GY(4)+78,30,{z:zoom(T,tC3b+i*.08,.5),coul:CRAIE.r0}); }
+    if(T>=tQ3) for(let j=0;j<5;j++) rondNombreE(c,'4',GX(3)+112,GY(j),40,{z:zoom(T,tQ3+j*.08,.5),coul:CRAIE.r1});
+    if(T>=tC3b) for(let i=0;i<4;i++) rondNombreE(c,'5',GX(i),GY(4)+82,38,{z:zoom(T,tC3b+i*.08,.5),coul:CRAIE.r0}); }
 
   /* question 1 : 6 tricycles de 3 roues (2 rangées de 3) */
-  const TRX=[135,355], TRY=[290,470,650], TRC=['#e03131','#1c7ed6','#f08c00','#2f9e44','#ae3ec9','#0c8599'];
+  const TRX=[66,246,424], TRY=[300,560], TRC=['#e03131','#1c7ed6','#f08c00','#2f9e44','#ae3ec9','#0c8599'];
   function tricycles(c,T){ const rep=T>=r1;
-    for(let k=0;k<6;k++){ const x=TRX[k%2], y=TRY[Math.floor(k/2)], t=k?tSixQ+k*.15:tUn; if(T<t&&!rep) continue;
+    for(let k=0;k<6;k++){ const x=TRX[k%3], y=TRY[Math.floor(k/3)], t=k?tSixQ+k*.15:tUn; if(T<t&&!rep) continue;
       const lu=rep?(T>=tN1r[k]&&T<tDH+.8?.8:0):(k===0&&T>=tTroisQ&&T<tSixQ?.8:0);
-      tricycleE_tm(c,x+8,y,1.15,TRC[k],{z:rep?1:zoom(T,t,.4),lueur:lu});
-      if(rep){ if(T>=tN1r[k]) rondNombreE(c,['3','6','9','12','15','18'][k],x-40,y+30,32,{z:zoom(T,tN1r[k],.5),coul:CRAIE.ok}); }
-      else if(T>=tTroisQ&&(k===0||T>=t)) rondNombreE(c,'3',x-40,y+30,30,{z:zoom(T,k?t:tTroisQ,.5)}); }
+      tricycleE_tm(c,x+8,y,.88,TRC[k],{z:rep?1:zoom(T,t,.4),lueur:lu});
+      if(rep){ if(T>=tN1r[k]) rondNombreE(c,['3','6','9','12','15','18'][k],x+10,y+56,40,{z:zoom(T,tN1r[k],.5),coul:CRAIE.ok}); }
+      else if(T>=tTroisQ&&(k===0||T>=t)) rondNombreE(c,'3',x+10,y+56,38,{z:zoom(T,k?t:tTroisQ,.5)}); }
     if(!rep){ if(T>=tSixQ){ bandeauE(c,250,80,420,104,entreE(T,tSixQ-.2,tSixQ+.1)); ecrire(c,'6 tricycles',250,80,70*zoom(T,tSixQ,.4),CRAIE.blanc); } }
     else { bandeauE(c,250,80,440,104,entreE(T,tSix1-.2,tSix1+.1));
       formuleM(c,T,250,80,['6','×','3','=','18'],[tSix1,tFois1,tTrois1,tN1r[5],tN1r[5]],78,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); } }
@@ -118,7 +118,7 @@ FILMS['tables-mult']=function(outils){
     /* la table de 4 défile : 7 bouquets de 4 */
     for(let k=0;k<7;k++){ const x=k<4?70+k*112:126+(k-4)*112, y=k<4?318:562; if(T<tN2[k]) continue;
       bouquetRosesE_tm(c,x,y-34,4,.64,{z:zoom(T,tN2[k],.4),lueur:T>=tSept2&&T<tQ2r?.6:0});
-      rondNombreE(c,['4','8','12','16','20','24','28'][k],x,y+14,32,{z:zoom(T,tN2[k],.5),coul:k===6?CRAIE.ok:CRAIE.jaune}); }
+      rondNombreE(c,['4','8','12','16','20','24','28'][k],x,y+22,40,{z:zoom(T,tN2[k],.5),coul:k===6?CRAIE.ok:CRAIE.jaune}); }
     if(T>=tSept2){ bandeauE(c,250,672,170,80,1); ecrire(c,'7 fois',250,672,52*zoom(T,tSept2,.4),CRAIE.ok); } }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
