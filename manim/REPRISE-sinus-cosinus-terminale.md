@@ -2466,3 +2466,86 @@ cache aucun `_muet.mp4` ni aucun brouillon `-ql`.
 aux Mo (126,11). ⛔ Il ne change aucune décision — le garde était « beaucoup plus que
 prévu = il ramasse autre chose », et 121,81 Mio n'est pas « beaucoup plus » que 120,27 —
 mais il ne faut pas le recopier.
+
+---
+
+# 17. ✅ LA SÉRIE EST BRANCHÉE AU COACH — elle atteint un élève (29/11, soir)
+
+Dernier geste de la chaîne. ⭐ Tout ce qui suit est **remesuré ici**, pas repris du
+message qui a donné le feu vert : un chiffre transmis est un souvenir.
+
+## 17.1 Les quatre vérifications d'avant l'écriture
+
+| | mesuré |
+|---|---|
+| le registre fusionné | `origin/main` après `fetch` : **2 411 clés** (nos 2 166 + les 2 333 d'avant + 70 du poste 1). ⭐ **Aucune perte : le générateur n'a pas été lancé** — c'était le vrai risque, puisqu'il reconstruit le fichier depuis les MP4 présents sur le disque de celui qui l'exécute |
+| nos 8 clés dans `origin/main` | présentes et **identiques champ par champ** ; `short` = false sur les 4 paysages, true sur les 4 shorts |
+| les 12 vignettes de l'espace | survécu à la fusion : **0 clé sans vignette** sur les 2 411 |
+| les 8 URL du site | **200**, appelées **une par une** |
+
+⭐ **Et un contrôle que personne n'avait demandé, parce que c'est le défaut le plus cher
+de la maison** : chaque page sert-elle **son** MP4 ? Les 8 HTML lus, l'URL R2 extraite et
+comparée au nom attendu : **8 sur 8 justes**. Un 200 dit qu'une page existe, pas qu'elle
+sert le bon fichier — et 42 micros ont déjà servi un short à la place du cours.
+
+## 17.2 ✅ L'écriture, et le compte RECOMPTÉ
+
+`node manim/poste2/brancher-coach-trigo.mjs --ecrire` — les quatre gardes passées, les
+huit URL appelées **dans le même processus que l'écriture**.
+
+| | |
+|---|---|
+| lignes sur `fonctions_sinus_cosinus` avant | **0** |
+| table avant | **2 312** |
+| écrites | **8** |
+| table après, **recomptée sur la table** | **2 320** (attendu 2 320) |
+| par micro | `trigo_equation_cos` 2 · `trigo_inequation_cos` 2 · `trigo_etude_fonction` 2 · `trigo_primitives` 2 |
+
+✅ Chaque micro a exactement deux lignes : son cours et son accroche.
+
+## 17.3 ⭐⭐ VU À L'ÉCRAN — et la page n'était pas celle qu'on croyait
+
+⛔ **Le bouton rouge « ▶ Vidéo » et la case verticale du short ne sont PAS sur
+`/coach/serie`.** Ils sont sur **`/coach-ia/<matiere>`** (le parcours). Mesuré dans le
+code, pas supposé :
+
+- `app/coach/serie/BoutonVideoCompetence.tsx` rend **UN SEUL** bouton, rond et **bleu**
+  (`bg-sky-600`), et il choisit `deLaMicro.find(v => !estShort(v)) ?? deLaMicro[0]` —
+  donc **le paysage, jamais les deux**. Vérifié en ligne : le lien pointe bien sur
+  `/video/terminale-trigo-equation-cos`. ⚠️ **Le short n'est donc pas atteignable depuis
+  la page de série** : c'est une propriété du composant, pas un défaut de notre série ;
+- `app/coach-ia/[matiere]/page.tsx` rend **les deux** : le bouton rouge
+  (`border-rose-200 bg-rose-50 text-rose-700`) pour le paysage, et la petite case
+  verticale `h-7 w-[18px]` — « le format d'un téléphone » — pour le short.
+
+✅ **Sur `/coach-ia/maths?classe=terminale-spe`, les quatre micro-compétences de
+`Fonctions sinus et cosinus` portent le bouton rouge ET la case verticale.** Vu à
+l'image, et les 8 liens relus un par un :
+
+| micro | bouton rouge → | case verticale → |
+|---|---|---|
+| `trigo_equation_cos` | `/video/terminale-trigo-equation-cos` | `…-equation-cos-short` |
+| `trigo_inequation_cos` | `/video/terminale-trigo-inequation-cos` | `…-inequation-cos-short` |
+| `trigo_etude_fonction` | `/video/terminale-trigo-etude-fonction` | `…-etude-fonction-short` |
+| `trigo_primitives` | `/video/terminale-trigo-primitives` | `…-primitives-short` |
+
+⛔ **Aucun croisement** : pas un seul short derrière un bouton de cours. Et l'API
+`/api/notion-videos` sert bien `short: false` / `short: true` — c'est **ce champ**, lu au
+registre, qui décide, et le code le dit explicitement depuis le 27/11.
+⭐ Le `≥` du libellé du micro 2 se rend correctement à l'écran (« Résoudre cos x ≥ a ou
+sin x ≥ a sur [−π ; π] ») : le piège du § 7.3 est refermé jusque dans l'interface.
+
+⚠️ **Et c'est bien `curl` qui ne suffisait pas** : la page du coach est rendue côté
+client, une requête en ligne de commande n'y lit que l'écran de chargement. La preuve
+est une capture, pas un code HTTP.
+
+## 17.4 ⏳ LA SEULE QUESTION QUI RESTE OUVERTE
+
+Le short est déclaré, servi par l'API, visible sur `/coach-ia` — **et invisible sur
+`/coach/serie`**, où l'élève passe le plus clair de son temps. Ce n'est ni un défaut de
+cette série ni une régression : `BoutonVideoCompetence` a toujours choisi une seule
+vidéo. ⏳ **À poser à Frédéric** : veut-il la case verticale du short sur la page de
+série aussi ? C'est quatre lignes dans un composant partagé par **toutes** les séries du
+coach, donc ça ne se décide pas depuis cette série.
+
+⛔ Aucune publication YouTube. Le coach sert par `eleveai.fr/video/<id>`.
