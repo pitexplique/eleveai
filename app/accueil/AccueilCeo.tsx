@@ -16,8 +16,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Roboto_Slab } from "next/font/google";
-import { ArrowRight, ClipboardList, FileText, PenLine, PlayCircle, Puzzle, Sun, Tornado, Zap } from "lucide-react";
+import { ClipboardList, FileText, PenLine, PlayCircle, Puzzle, Sun, Tornado, Zap } from "lucide-react";
 import BandeauNoel from "@/components/accueil/BandeauNoel";
+import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
 import { toutesLesVideos } from "@/lib/videos/r2";
@@ -133,22 +134,10 @@ export default function AccueilCeo() {
             </div>
           </div>
 
-          <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Link
-              href="/coach-ia/maths"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal-700 px-9 py-4 text-xl font-black text-white shadow-lg hover:bg-teal-800 sm:w-auto"
-            >
-              {/* 23/11, Frédéric : « remplace essayer gratuitement par Accéder aux coachs
-                  ou trouve une autre formule ». */}
-              Accéder au coach <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
-            <Link
-              href="#classes"
-              className="inline-flex w-full items-center justify-center rounded-full bg-white px-7 py-4 text-lg font-black text-teal-800 shadow ring-2 ring-teal-600 hover:bg-teal-50 sm:w-auto"
-            >
-              Choisir ma classe
-            </Link>
-          </div>
+          {/* 29/11 soir, Frédéric : « avant on avait ça et ça envoyait direct au coach » →
+              le bandeau vert « Le coach : choisis ta classe » remplace « Accéder au coach »
+              et « Choisir ma classe » (ses deux liens du bas font le même travail). */}
+          <CoachChoisisTaClasse className="mx-auto mt-6 max-w-5xl sm:mt-7" />
           <p className="mt-3 text-center text-sm font-bold text-slate-600">
             <span className="font-black text-emerald-800">{essai}.</span> {libres.join(". ")}
           </p>
