@@ -69,7 +69,7 @@ Au plus 2 sous-sessions en même temps (une par classe), chacune n'écrit que se
 - [x] Manifeste, videos-r2, bilans-videos, grille gabarit A (16 entrées) ; miniatures gabarit A regardées (décimaux séparés par « ; ») ; vignettes webp.
 - [x] Coach : à blanc sur `cm1-suite-continuer` (UNE ligne cm1|suite_continuer), puis CM1 (8) et CM2 (8) écrits séparément ;
   `/api/notion-videos` : cm1 = ses 8, cm2 = ses 8 ; Terminale (`terminale-spe`, micro `suite_defi`) garde `terminale-suite-defi`.
-- [ ] Ceintures choisies par la session : à faire valider par Frédéric. Rien de poussé.
+- [x] Ceintures validées par Frédéric (29/11). Rien de poussé.
 
 ## Correctif gabarit `prototypes/ti-margo/short.js` (28/11, ~17 h 20) : échelle des ceintures sur UNE ligne en paysage
 Défaut : en paysage, `cp-entier-paysage.js` réduit `#echelle` à 800 px ; 6 × 96 + 150 + 6 × 14 = 810 px > 754 utiles → la ceinture noire passait à la ligne.
