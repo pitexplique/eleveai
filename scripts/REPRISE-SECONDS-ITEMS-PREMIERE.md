@@ -152,6 +152,9 @@ npx tsx scripts/verifier-devinabilite-runtime.ts premiere maths
 # 5 · Le compte a-t-il bougé du bon nombre ? (recompter, jamais déduire)
 npx tsx scripts/mesurer-items-par-micro.ts premiere maths
 
+# 5 bis · LES FIGURES : un SVG coupe ce qui dépasse SANS un mot
+npx tsx scripts/extraire-figures-banque.ts <fichier de renfort> figures.json --tirages=3
+
 # 6 · Les paires se forment-elles VRAIMENT ? — EN PROCESSUS, sans serveur,
 #     et c'est lui qui compte MICRO PAR MICRO dans les deux modes
 npx --yes tsx@4 scripts/verifier-demarrage-tout.ts --etalon premiere maths
@@ -253,12 +256,31 @@ plausibles).
    la valeur de $x$ qui les rend toutes égales, et l'exclure. Lancer
    `--controle` avec **au moins 1 000 tirages** : à 600 le défaut sortait déjà,
    mais de justesse.
-10. ⛔ **`verifier-doublons-choix.ts premiere maths` dépasse les 10 minutes**
+10. ⭐⭐ **LES FIGURES NE SE LISENT PAS DANS LE CODE NON PLUS.**
+   `scripts/extraire-figures-banque.ts` (écrit le 29/11, § 5 bis) calcule chaque
+   courbe sur tout son intervalle et dit ce qui SORT DU CADRE. Il a trouvé un
+   défaut que personne ne voyait : le graphique du stock de masques descendait
+   jusqu'à **$-13$ boîtes**, parce que le cadre allait un jour plus loin que la
+   rupture. Un SVG coupe sans un mot, et c'est l'élève qui lit la figure.
+   ⚠️ **Tous les dépassements ne sont pas des défauts** : une DROITE qui sort par
+   le haut d'un repère carré est normale — les items de la banque source font de
+   même. Il faut les voir, puis décider. ⛔ Un stock négatif, non.
+11. ⛔ **`scripts/apercu-canvas.mjs` ne rend pas les `fonctionGraphique`** :
+   il s'arrête sur « Unknown file extension ".css" » (le composant importe le
+   CSS de KaTeX, que `jiti` ne sait pas charger). ⛔ Et
+   `scripts/verifier-canvas.mjs premiere maths` s'arrête sur « Cannot find
+   package '@/lib' », parce qu'une banque de la classe importe par l'alias.
+   D'où le contrôle GÉOMÉTRIQUE du § 5 bis, qui passe par `tsx`. Ce qu'aucun des
+   trois ne dit, en revanche, c'est si un mécanisme de figure est bien RENDU :
+   pour `misesEnEvidence.horizontale` (la ligne de seuil) et pour une droite
+   d'équation $y = b$ ($a = 0$), c'est `lib/canvas/FonctionGraphiqueCanvas.tsx`
+   qu'il faut relire — les deux y sont, vérifié le 29/11.
+12. ⛔ **`verifier-doublons-choix.ts premiere maths` dépasse les 10 minutes**
    sur cette classe : à lancer en arrière-plan, et sa sortie n'apparaît qu'à la
    fin si elle passe par un `tail`.
-11. **`tsc` a encore tranché** : `indexOf` sur un tuple `as const` refuse un
+13. **`tsc` a encore tranché** : `indexOf` sur un tuple `as const` refuse un
    `number`. Il avait raison — deux colonnes pourraient porter la même valeur.
    L'indice se RETIENT dans la boucle, il ne se recherche pas après coup.
-12. **2 anomalies LaTeX préexistantes en seconde** (`seconde_stat_lin_mult`,
+14. **2 anomalies LaTeX préexistantes en seconde** (`seconde_stat_lin_mult`,
    « espace après le `$` ouvrant — formule non rendue »). Pas de ce chantier,
    pas touché : c'est du contenu de seconde, à porter à Frédéric.

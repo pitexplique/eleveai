@@ -284,7 +284,12 @@ export const lectureGraphiqueRenfortBank: TutorBankItemV4[] = [
         canvas: graphe({
           titre: "Stock de boîtes de masques",
           xmin: 0,
-          xmax: Math.ceil(cas.stock / cas.parJour) + 1,
+          // ⛔ Le cadre s'arrête AVANT que la droite ne passe sous zéro — mesuré
+          // par `scripts/extraire-figures-banque.ts` (29/11) : avec
+          // `ceil(stock/parJour) + 1`, elle descendait jusqu'à $-13$ boîtes. Un
+          // SVG coupe ce qui dépasse sans un mot, mais un stock NÉGATIF n'a pas
+          // de sens — et c'est l'élève qui lit la figure.
+          xmax: Math.floor(cas.stock / cas.parJour),
           ymin: 0,
           ymax: cas.stock + 5,
           courbes: [{ id: "stock", type: "affine", a: -cas.parJour, b: cas.stock }],
