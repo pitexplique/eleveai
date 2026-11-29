@@ -79,7 +79,7 @@ FILMS['doubles-moities']=function(outils){
     douze(c,T,200,{z0:tDbQ+.1,lDix:rep&&T>=tDix&&T<tDeux?.7:0,lDeux:rep&&T>=tDeux&&T<t24?.7:0});
     if(T>=t12Q) rondNombreE(c,'12',407,264,34,{z:zoom(T,t12Q,.5)});
     if(rep&&T>=t12b){ douze(c,T,370,{z0:t12b,lDix:T>=tDix&&T<tDeux?.7:0,lDeux:T>=tDeux&&T<t24?.7:0}); rondNombreE(c,'12',407,434,34,{z:zoom(T,t12b,.5)}); }
-    bandeauE(c,250,80,470,104,rep?1:entreE(T,tDbQ-.2,tDbQ+.1));
+    bandeauE(c,260,80,520,104,rep?1:entreE(T,tDbQ-.2,tDbQ+.1));
     if(!rep||T<t12a) formuleM(c,T,250,80,['double','de','12','=','?'],[tDbQ,tDeQ,t12Q,t12Q+.4,t12Q+.4],54,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]);
     else formuleM(c,T,250,80,['12','+','12','=',T>=t24?'24':'?'],[t12a,tP1r,t12b,t12b,t12b],70,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,T>=t24?CRAIE.ok:CRAIE.jaune]);
     if(rep&&T>=tDix){ bandeauE(c,250,560,400,84,entreE(T,tDix-.2,tDix+.1)); formuleM(c,T,250,560,['10','+','10','=','20'],[tDix,tP2r,tDix2,t20,t20],58,[CRAIE.r1,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.ok]); }
@@ -93,7 +93,7 @@ FILMS['doubles-moities']=function(outils){
     else { const u=douxE(entreE(T,tMoR,tMoR+.6));
       tasCartes(c,245+(-70)*u,580,15,{lueur:T>=t15b&&T<t30b+.6?.8:0}); tasCartes(c,245+(70)*u,580,15,{lueur:T>=t15c&&T<t30b+.6?.8:0});
       if(T>=t15r){ rondNombreE(c,'15',175,350,38,{z:zoom(T,t15r,.5),coul:CRAIE.ok}); rondNombreE(c,'15',315,350,38,{z:zoom(T,t15r+.15,.5),coul:CRAIE.ok}); } }
-    bandeauE(c,250,80,470,104,rep?1:entreE(T,t30Q-.2,t30Q+.1));
+    bandeauE(c,260,80,520,104,rep?1:entreE(T,t30Q-.2,t30Q+.1));
     if(!rep||T<tMoR){ if(T>=t30Q) formuleM(c,T,250,80,['30','en','2','parts','égales'],[t30Q,tEnQ,tDeuxQ2,tPartsQ,tEgalesQ],48,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.jaune]); }
     else if(T<t15b) formuleM(c,T,250,80,['moitié','de','30','=','15'],[tMoR,tDeR,t30r,t15r,t15r],52,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
     else formuleM(c,T,250,80,['15','+','15','=','30'],[t15b,tPlusR,t15c,t30b,t30b],66,[CRAIE.ok,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.blanc]); }
@@ -128,7 +128,7 @@ FILMS['doubles-moities']=function(outils){
     if(T<db){ if(T>=tCombien0) ecrire(c,'?',240,250,130*zoom(T,tCombien0,.5),CRAIE.jaune); }
     else { bandeauE(c,270,80,440,104,entreE(T,tS1-.05,tS1+.1));
       formuleM(c,T,270,80,['7','+','7','=','14'],[tS1,tP1,tS1b,t14a,t14a],84,[CRAIE.blanc,CRAIE.blanc,CRAIE.r0,CRAIE.blanc,CRAIE.ok]);
-      if(T>=tDb1){ bandeauE(c,265,200,470,96,entreE(T,tDb1-.2,tDb1+.1)); formuleM(c,T,265,200,['double','de','7','=','14'],[tDb1,tDe1,tS1c,t14b,t14b],52,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); } }
+      if(T>=tDb1){ bandeauE(c,270,200,520,96,entreE(T,tDb1-.2,tDb1+.1)); formuleM(c,T,265,200,['double','de','7','=','14'],[tDb1,tDe1,tS1c,t14b,t14b],52,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]); } }
     tab.maj();
   }
 
