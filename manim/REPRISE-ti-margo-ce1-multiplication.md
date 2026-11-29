@@ -13,8 +13,8 @@ Voix VALIDÉES par Frédéric le 29/11 (« oui je valide » ; short 09 « Le rel
   (`consignes-mul.md`, `durees-wav-mul.json`, `filles-etat-mul.md`).
 
 ## Branchement (à la fin, comme le calcul CE1)
-Miniatures gabarit A des 9 shorts ; vignettes webp ; R2 `ce1/maths/ti-margo/<num>-ce1-<ep>/` ⚠️ les numéros 01-09 existent déjà pour le calcul CE1 :
-dossier R2 et copie locale à préfixer (ex. `mul-<num>-ce1-<ep>`), à trancher au branchement ; manifeste : 18 entrées `margo-mul-ce1-<ep>[-short]`,
+Miniatures gabarit A des 9 shorts ; vignettes webp ; R2 `ce1/maths/ti-margo/<num>-ce1-<ep>/` (les noms d'épisodes
+diffèrent de ceux du calcul CE1 : pas de collision malgré les mêmes numéros 01-09) ; manifeste : 18 entrées `margo-mul-ce1-<ep>[-short]`,
 une paire par jour, à partir du 27/10/2027 (le calcul CE1 occupe 09/10 → 26/10/2027 ; vérifier la dernière date juste avant) ;
 notion `multiplication` ; `lib/videos/videos-r2.json` + `bilans-videos.json` PAR CLÉS ; coach : `node scripts/brancher-videos-coach.mjs --ecrire --id …`.
 ⛔ Jamais `generer-videos-r2.mjs`, jamais de push, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
