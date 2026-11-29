@@ -1759,3 +1759,149 @@ des chiffres à l'appui. Ce qui a permis de s'en sortir, les deux fois :
 3. ⛔ **Et elle a été faite AVANT les scènes.** Les six shorts n'ont pas de scène : la
    restauration n'a coûté **aucun rendu**. Après les scènes, chaque mot rendu aurait
    coûté une planche.
+
+---
+
+# 16. ⭐⭐ L'ÉTAT POUR LA RELÈVE — commence par ici (29/11/2026)
+
+> Cette note fait 1 800 lignes parce qu'elle garde l'histoire des erreurs. **Pour
+> reprendre, ce § 16 suffit** ; les autres sections sont là quand un détail manque.
+> Tous les chiffres ci-dessous sont **mesurés sur l'état final**, pas repris d'un
+> journal de travail.
+
+## 16.1 Où en est la série, exactement
+
+**4 paysages sur 6 écrits**, chacun avec dry run propre et planche `-ql` **regardée à
+l'image**. Durées des `-ql` relevées par `ffprobe` (muettes : aucun WAV n'existe) :
+
+| | fichier | dry run | durée `-ql` |
+|---|---|---|---|
+| **E1** | `ln_definition.py` | 15 écrans · 12 `AUDIT-TARD` · **0 BORD · 0 SERRE** | **104,5 s** |
+| **E2** | `ln_proprietes.py` | 15 · 17 · **0 · 0** | **95,5 s** |
+| **E3** | `ln_deriver.py` | 15 · 18 · **0 · 0** | **101,1 s** |
+| **E4** | `ln_equation_inequation.py` | 15 · 10 · **0 · 0** | **90,1 s** |
+
+⏳ **Restent E5 `ln_limite.py`, E6 `ln_defi.py`, et les six shorts `ln_*_short.py`.**
+Tous décrits en entier au manifeste (§ 9.5, § 9.6, § 9.7) ; **aucun écrit**.
+⛔ Aucun WAV, aucun HD, le verrou de rendu jamais pris, rien dans `videos-r2.json`,
+aucune ligne de coach, rien de poussé.
+
+## 16.2 LA DÉCISION DE VISUEL — ce qui tient les six épisodes ensemble
+
+C'est la demande de Frédéric : « ils doivent comprendre que ln(exp(x)) = x ». Elle est
+traduite en **un objet unique**, et les douze épisodes le réemploient sans le redessiner.
+
+**Le miroir** : un repère **orthonormé** (vérifié par `miroir()`, qui **lève** une
+erreur sinon — sans ça la symétrie ne ressemble plus à une symétrie et tout tombe), la
+courbe de **exp en ambre**, la **bissectrice y = x en pointillés gris** (un miroir, pas
+une courbe), et la courbe de **ln en bleu** qui n'est **jamais tracée** : elle est
+**obtenue** par `m_reflechir`, la vraie symétrie calculée dans le repère de l'écran.
+
+**Le rebond**, qui est le cœur : on part de x₀ = 1 sur l'axe, on **monte** à exp, on
+**rebondit** sur la bissectrice (⭐ c'est le rebond qui **échange les deux
+coordonnées** : une hauteur devient une abscisse), on **descend** à ln, on rebondit
+encore, on descend sur l'axe — **et on retombe exactement sur x₀**. Cinq segments, créés
+**un par un** au rythme de la voix.
+
+⛔⛔ **L'égalité ne s'écrit jamais avant d'avoir été parcourue.** C'est la règle qui
+décide de l'ordre des `play` dans chaque épisode. Le fil des six (§ 6.4) : E1 le rebond,
+E2 deux longueurs bout à bout, E3 un triangle de pente qui bascule et dont les côtés
+s'échangent (**d'où le 1/x**), E4 une horizontale qui coupe en un point puis une
+frontière, E5 l'asymptote horizontale qui devient verticale, E6 tout ensemble.
+
+## 16.3 LES SIX VOIX DE SHORT ONT ÉTÉ RESTAURÉES — 1 420 mots
+
+Elles avaient été **coupées de 43 %** pour tenir un plafond de 60 s tiré d'un étalon
+faux (8 shorts qui étaient les huit premières lignes d'un `grep`). Le chef a remesuré
+**56 shorts en ligne** — la famille va de **25,5 à 101,0 s** — et annulé la coupe.
+
+**Origine 1 431 mots → restauré 1 420, soit −11.** ⭐ Ces onze mots sont les **trois
+resserrements gardés à raison** (§ 15.3) : deux sur `deriver` (dont l'accroche accordée
+au titre corrigé) et l'accroche de `defi`, qui pose une **question** là où la longue
+affirmait. Les 33 autres clips sont revenus au long.
+
+⛔ Ce qui était revenu avec eux n'était pas du remplissage : le mécanisme du rebond, la
+conclusion de la figure bout à bout, cinq leurres expliqués et chiffrés, le signe d'une
+dérivée — **et le domaine `]0 ; +∞[` disparu de l'énoncé d'une question**, qui la
+désynchronisait du manifeste sans qu'aucun instrument le voie.
+
+⚠️ **Trois shorts dépassent le plus long de la famille** (101,0 s) de 9 à 14 s :
+`limite` 113,9 · `defi` 114,8 · `equation-inequation` 110,2. **Rien n'a été recoupé** —
+décision laissée au chef. Le gisement, si une coupe est décidée : le clip `02b-reponse`
+pèse 30 à 39 % de ces trois-là parce qu'il explique **les trois cartes**.
+
+## 16.4 LES 420 CONTRÔLES — ce qu'ils couvrent, et ce qu'ils ne couvrent pas
+
+```
+python -X utf8 manim/poste2/controler-maths-logarithme.py            # 420, doit rendre 0
+python -X utf8 manim/poste2/controler-maths-logarithme.py --etalon   # 4 familles de faute
+```
+
+**Ce qu'ils couvrent** — et tout y est **recalculé**, jamais relu :
+- les **dérivées**, par différence centrée à h = 1e-6, comparées à la formule annoncée ;
+- les **limites**, par une suite qui s'approche du bord ;
+- les **extremums**, par balayage de 400 000 points — pas par la formule à vérifier ;
+- les **leurres**, **démontrés faux** : les trois cartes sont évaluées et doivent donner
+  trois valeurs deux à deux différentes, la bonne étant celle du tirage ;
+- la **structure des 12 JSON de voix** : les clés dans l'ordre, les trois cartes
+  `A : `/`B : `/`C : ` présentes, **pas de `D : `**, la phrase de fin, les glyphes morts
+  `⩽`/`⩾` absents, et la lettre annoncée conforme au tirage.
+
+⛔ **Ce qu'ils NE couvrent pas**, et qui se relit donc à l'œil :
+- **la plausibilité d'un leurre.** Ils comptent et calculent ; un leurre absurde passe.
+- **qu'un écran ne donne pas sa propre réponse.** Aucun instrument ne lit une intention.
+- **que `02-idee` traite un autre cas que `04` et `07`** — vérifié à la main au § 9.
+- ⛔⛔ **que l'énoncé d'une question dit ce que le manifeste dit.** C'est par là que le
+  domaine a disparu d'un énoncé (§ 15.2). **Ce contrôle manque, et il est à écrire.**
+
+Les autres instruments : `ancres-logarithme.py` (165 ancres, lit l'**AST**),
+`duree-voix-logarithme.py`, `tirage-lettres-logarithme.py`, `planches-logarithme.sh`.
+**Tous étalonnés** (§ 10.3), c'est-à-dire qu'on a vu leur alarme sonner sur une faute
+injectée — et, pour celui des ancres, qu'on a vérifié qu'il **ne sonne pas** sur un
+fichier intact.
+
+## 16.5 LES PIÈGES DE SOCLE, PAYÉS EN ÉCRIVANT CES DEUX FICHIERS
+
+`ln_ecrans.py` (1 047 l.) et `ln_ecrans_short.py` (383 l.) sont **recopiés** de la série
+sinus — convention terminale : on recopie, on n'importe ni ne modifie le socle d'une
+série déjà servie, parce qu'**un rendu lit son socle à l'import** et que le modifier
+change ce qu'une autre série est en train de rendre, sans un mot.
+
+| le piège | ce qu'il a coûté |
+|---|---|
+| **le dossier change, les `sys.path` aussi** | `trigo_ecrans.py` vit dans `poste2/` où `parents[1]` = `manim/` ; celui-ci vit dans `scripts/terminale/` où c'est `parents[2]`. Recopier les quatre lignes telles quelles aurait annoncé « module manquant », pas « chemin faux » |
+| **`FadeOut(M)` n'efface que les axes** | `miroir()` rend un `VGroup(ax, etiq)` dont la bissectrice et les deux courbes sont des **attributs**. D'où `m_effacer(M)`, qui efface ce qui est réellement à l'écran |
+| **deux garde-fous de rigueur inégale** | `m_pt_nomme` consultait le registre, `m_valeur_axe` non : le « e » s'est écrit collé à la graduation « 3 ». ⭐ *C'est toujours le moins rigoureux qui décide de ce qu'on voit.* Corrigé |
+| **le registre ignorait les graduations** | l'étiquette « (1 ; 0) » s'écrivait sur la graduation « 1 ». Le registre démarre maintenant avec `etiq` |
+| **les graduations en dur** | `(1, 2, 3)` codé en dur laissait un écran dézoomé poser deux points sans aucune graduation en face. Elles se calculent sur la fenêtre |
+| **un socle modifié périme TOUTES les planches** | `planches-logarithme.sh` refuse un MP4 plus vieux que son **socle**, en plus de son script. Les 4 planches ont été refaites après la dernière correction |
+
+**Ce que la série sinus a appris en route, et qui a servi ici** : trois cartes et jamais
+quatre (`zip` tronque en silence) ; `⩽`/`⩾` sortent en carré vide et le socle les refuse ;
+`au_fin` pour une ligne qui porte un nombre ; le liseré noir plus le `z_index` ; et
+⛔ **tout se contrôle en `-ql`, le HD seulement quand on est certain, un à la fois.**
+
+⭐ Et la leçon propre à cette série, visible dans les corrections par épisode
+(**4 · 2 · 3 · 2**) : les trois défauts les plus coûteux étaient **un texte par-dessus
+une figure**, **un texte par-dessus des cartes**, **un trait trop petit pour être vu**.
+**Aucun n'était un défaut de calcul, et aucun n'a été vu par un instrument.**
+
+## 16.6 ⏳⏳ QUESTION OUVERTE, À NE PAS TRANCHER ICI — le temps de lecture
+
+La série sinus vient de mesurer que **sur ses 56 écrans, aucun ne reste plus de 0,6 s
+après la fin de la voix**. Tout texte y est donc **reconnu, jamais relu** : un élève ne
+peut reprendre aucune formule, aucun tableau, aucune rédaction de copie.
+
+⚠️ **Ce n'est pas un défaut par écran, c'est une propriété du socle** — `attendre_voix`
+rend la main presque aussitôt la voix finie, et les douze épisodes de cette série
+héritent du même comportement.
+
+⭐ **C'est chez nous que la question coûte zéro** : cette série n'a rendu **aucun HD**,
+et quatre épisodes sur douze sont écrits. Une marge de lecture ajoutée maintenant ne
+coûte qu'un paramètre ; ajoutée après douze HD, elle coûte douze rendus.
+
+⛔ **Elle n'est pas tranchée ici, et elle ne doit pas l'être sans Frédéric** : allonger
+chaque écran allonge la vidéo, et la durée a déjà coûté deux consignes fausses
+aujourd'hui (§ 11.3, § 15). Les écrans concernés ne sont pas tous égaux — `08-rediger`
+(une copie à recopier) et `03-theoreme` (les formules) en ont besoin bien plus qu'une
+page de garde. **À poser à Frédéric, avec une mesure, avant E5.**
