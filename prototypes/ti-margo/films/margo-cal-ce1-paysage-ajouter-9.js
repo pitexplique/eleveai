@@ -57,7 +57,7 @@ FILMS['ajouter-9']=function(outils){
     if(T>=t46) compteurE(c,150,120,'46',zoom(T,t46,.4));
     if(T>=tGroupe){ const u=douxE(entreE(T,tGroupe,tGroupe+1.4));
       for(let k=0;k<5;k++) enfantE(c,770+k*62+(1-u)*400,670,.95,{k:k+1,T}); }
-    if(T>=t19) rondNombreE(c,'19',895,200,58,{z:zoom(T,t19,.5),coul:CRAIE.ok});
+    if(T>=t19) rondNombreE(c,'19',968,150,58,{z:zoom(T,t19,.5),coul:CRAIE.ok});
     if(T>=tCombien0) ecrire(c,'?',660,110,130*(.92+.08*Math.sin(T*4))*zoom(T,tCombien0,.5),CRAIE.jaune);
   }
 
