@@ -40,7 +40,7 @@ FILMS['add-sous-defi']=function(outils){
       if(T>=t60){ bandeauE(c,528,90,420,96,zoom(T,t60,.4)); ecrire(c,'60 voyageurs',528,90,60*zoom(T,t60,.4),CRAIE.jaune); }
       if(T>=t20){ bandeauE(c,280,450,400,90,zoom(T,t20,.4)); ecrire(c,'20 descendent',280,450,52*zoom(T,t20,.4),CRAIE.faux); }
       if(T>=t15){ bandeauE(c,780,450,380,90,zoom(T,t15,.4)); ecrire(c,'15 montent',780,450,52*zoom(T,t15,.4),CRAIE.ok); }
-      if(T>=tCombienC) ecrire(c,'?',528,575,120*zoom(T,tCombienC,.5),CRAIE.jaune);
+      if(T>=tCombienC){ bandeauE(c,528,585,150,140,zoom(T,tCombienC,.4)); ecrire(c,'?',528,585,120*zoom(T,tCombienC,.5),CRAIE.jaune); }
       tab.maj(); return; }
 
     c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720); c.fillStyle='#8ce99a'; c.fillRect(0,600,1056,120);

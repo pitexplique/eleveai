@@ -64,10 +64,10 @@ FILMS['estimer']=function(outils){
       tab.maj(); return; }
     if(T>=q2){ /* question 2 : 298 poules, 101 canards */
       const rep=T>=r2;
-      if(T>=tPoules) pouleE(c,120,290,.85,{T,z:zoom(T,tPoules,.4)});
-      if(T>=tQ298){ ecrire(c,'298',120,330,56*zoom(T,tQ298,.4),CRAIE.jaune); ecrire(c,'poules',120,380,40*zoom(T,tQ298,.4),CRAIE.jaune); }
-      if(T>=tCanards){ c.save(); c.globalAlpha=Math.min(1,zoom(T,tCanards,.4)); canard(c,350,290,.95); c.restore(); }
-      if(T>=tQ101){ ecrire(c,'101',350,330,56*zoom(T,tQ101,.4),CRAIE.r0); ecrire(c,'canards',350,380,40*zoom(T,tQ101,.4),CRAIE.r0); }
+      if(T>=tQ298) pouleE(c,120,280,1.05,{T,z:zoom(T,tQ298,.4)});
+      if(T>=tQ298){ ecrire(c,'298',120,325,66*zoom(T,tQ298,.4),CRAIE.jaune); ecrire(c,'poules',120,385,48*zoom(T,tQ298,.4),CRAIE.jaune); }
+      if(T>=tQ101){ c.save(); c.globalAlpha=Math.min(1,zoom(T,tQ101,.4)); canard(c,350,280,1.2); c.restore(); }
+      if(T>=tQ101){ ecrire(c,'101',350,325,66*zoom(T,tQ101,.4),CRAIE.r0); ecrire(c,'canards',350,385,48*zoom(T,tQ101,.4),CRAIE.r0); }
       if(!rep){ if(T>=tQEnv2) ecrire(c,'≈ ?',240,540,120*zoom(T,tQEnv2,.5),CRAIE.jaune); }
       else { if(T>=tS300) ecrire(c,'298 ≈ 300',120,450,44*zoom(T,tS300,.4),CRAIE.ok);
         if(T>=tS100) ecrire(c,'101 ≈ 100',355,450,44*zoom(T,tS100,.4),CRAIE.ok);

@@ -88,9 +88,9 @@ FILMS['terme-manquant']=function(outils){
     formuleE(c,T,240,60,['42','+','?','=','60'],[tQ42,tQPlus,tQCombien,tQEgale,tQ60],64,[CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc]);
     if(T>=tQ42) barreTP(c,30,130,420,90,{tout:T>=tQ60?'60':null,a:'42',b:rep&&T>=tDH1?'18':'?',pa:.7,ut:zoom(T,tQ42,.4),lueurB:!rep&&T>=tQCombien?.6:0});
     if(!rep){ if(T>=tQCombien) ecrire(c,'?',240,470,130*zoom(T,tQCombien,.5),CRAIE.jaune); return; }
-    piste(c,40,460,480,[[42,X2(42),CRAIE.r0],[50,X2(50)],[60,X2(60),CRAIE.ok]].filter(([v])=>v===42||(v===50&&T>=tA50r-.1)||(v===60&&T>=tA60-.1)),50);
-    bond(c,T,X2(42),X2(50),480,tDe42,tA50r,'8',tHuit1,CRAIE.ok,70,60);
-    bond(c,T,X2(50),X2(60),480,tDe50,tA60,'10',tDix1,CRAIE.ok,90,60);
+    piste(c,40,460,510,[[42,X2(42),CRAIE.r0],[50,X2(50)],[60,X2(60),CRAIE.ok]].filter(([v])=>v===42||(v===50&&T>=tA50r-.1)||(v===60&&T>=tA60-.1)),50);
+    bond(c,T,X2(42),X2(50),510,tDe42,tA50r,'8',tHuit1,CRAIE.ok,55,60);
+    bond(c,T,X2(50),X2(60),510,tDe50,tA60,'10',tDix1,CRAIE.ok,70,60);
     if(T>=tHuit1b){ bandeauE(c,240,650,440,96,1); formuleE(c,T,240,650,['8','+','10','=','18'],[tHuit1b,tPlus1,tDix1b,tDH1,tDH1],60,[CRAIE.ok,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]); }
   }
   /* question 2 : le car ; 45 enfants, des enfants descendent, il en reste 30 */
@@ -99,16 +99,16 @@ FILMS['terme-manquant']=function(outils){
     if(!rep){
       if(T>=tCar) busE(c,240,340,460,'#fcc419',zoom(T,tCar,.4));
       if(T>=tQ45){ bandeauE(c,250,70,330,90,zoom(T,tQ45,.4)); ecrire(c,'45 enfants',250,70,58*zoom(T,tQ45,.4),CRAIE.jaune); }
-      if(T>=tDesc) for(let i=0;i<3;i++) enfantE(c,70+i*95,610-Math.max(0,1-entreE(T,tDesc+i*.3,tDesc+i*.3+.6))*60,.8,{k:i,T});
+      if(T>=tDesc) for(let i=0;i<3;i++) enfantE(c,60+i*90,610-Math.max(0,1-entreE(T,tDesc+i*.3,tDesc+i*.3+.6))*60,.8,{k:i,T});
       if(T>=tArret) ecrire(c,'arrêt',400,400,48*zoom(T,tArret,.4),CRAIE.blanc);
-      if(T>=tQ30){ bandeauE(c,370,580,200,80,zoom(T,tQ30,.4)); ecrire(c,'30',370,580,62*zoom(T,tQ30,.4),CRAIE.ok); }
+      if(T>=tQ30){ bandeauE(c,392,580,150,80,zoom(T,tQ30,.4)); ecrire(c,'30',392,580,62*zoom(T,tQ30,.4),CRAIE.ok); }
       if(T>=tQCombien2){ bandeauE(c,240,680,440,70,zoom(T,tQCombien2,.4)); formuleE(c,T,240,680,['45','−','?','=','30'],[tQCombien2,tQCombien2,tQCombien2,tQCombien2,tQCombien2],52,[CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.ok]); }
       return; }
     busE(c,240,270,400,'#fcc419',1);
     formuleE(c,T,240,60,['45','−',T>=tQuinze2b?'15':'?','=','30'],[tR45,tRMoins,T>=tQuinze2b?tQuinze2b:tRCombien,tREgale,tR30],64,[CRAIE.jaune,CRAIE.blanc,T>=tQuinze2b?CRAIE.ok:CRAIE.jaune,CRAIE.blanc,CRAIE.ok]);
     if(T>=tDe30){ piste(c,50,460,480,[[30,X3(30),CRAIE.ok],[45,X3(45),CRAIE.jaune]].filter(([v])=>v===30||T>=tA45-.1),52);
       bond(c,T,X3(30),X3(45),480,tDe30,tA45,'15',tQuinze2,CRAIE.ok,90,66); }
-    if(T>=tSQ2){ bandeauE(c,240,650,300,96,1); ecrire(c,'75',240,650,70,CRAIE.faux); croixE(c,240,650,90,entreE(T,tPiege2-.2,tPiege2+.4)); }
+    if(T>=tSQ2){ bandeauE(c,240,650,300,96,1); croixE(c,240,650,110,entreE(T,tPiege2-.2,tPiege2+.4)); ecrire(c,'75',240,650,70,CRAIE.blanc); }
   }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
