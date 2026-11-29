@@ -1769,10 +1769,10 @@ des chiffres à l'appui. Ce qui a permis de s'en sortir, les deux fois :
 > Tous les chiffres ci-dessous sont **mesurés sur l'état final**, pas repris d'un
 > journal de travail.
 
-## 16.1 Où en est la série, exactement
+## 16.1 Où en est la série, exactement — ⚠️ MIS À JOUR AU § 17 (29/11, soirée)
 
-**4 paysages sur 6 écrits**, chacun avec dry run propre et planche `-ql` **regardée à
-l'image**. Durées des `-ql` relevées par `ffprobe` (muettes : aucun WAV n'existe) :
+**LES SIX PAYSAGES SONT ÉCRITS**, chacun avec dry run propre et planche `-ql`
+**regardée à l'image**. Durées des `-ql` relevées au rendu (muettes : aucun WAV) :
 
 | | fichier | dry run | durée `-ql` |
 |---|---|---|---|
@@ -1780,9 +1780,11 @@ l'image**. Durées des `-ql` relevées par `ffprobe` (muettes : aucun WAV n'exis
 | **E2** | `ln_proprietes.py` | 15 · 17 · **0 · 0** | **95,5 s** |
 | **E3** | `ln_deriver.py` | 15 · 18 · **0 · 0** | **101,1 s** |
 | **E4** | `ln_equation_inequation.py` | 15 · 10 · **0 · 0** | **90,1 s** |
+| **E5** | `ln_limite.py` | 15 · 6 · **0 · 0** | **91,7 s** |
+| **E6** | `ln_defi.py` | 15 · 9 · **0 · 0** | **93,3 s** |
 
-⏳ **Restent E5 `ln_limite.py`, E6 `ln_defi.py`, et les six shorts `ln_*_short.py`.**
-Tous décrits en entier au manifeste (§ 9.5, § 9.6, § 9.7) ; **aucun écrit**.
+⏳ **Restent les six shorts `ln_*_short.py`.** Décrits en entier au manifeste (§ 9.7) ;
+**aucun écrit**. Le socle `ln_ecrans_short.py` (383 l.) les attend, **jamais exercé**.
 ⛔ Aucun WAV, aucun HD, le verrou de rendu jamais pris, rien dans `videos-r2.json`,
 aucune ligne de coach, rien de poussé.
 
@@ -1905,3 +1907,234 @@ chaque écran allonge la vidéo, et la durée a déjà coûté deux consignes fa
 aujourd'hui (§ 11.3, § 15). Les écrans concernés ne sont pas tous égaux — `08-rediger`
 (une copie à recopier) et `03-theoreme` (les formules) en ont besoin bien plus qu'une
 page de garde. **À poser à Frédéric, avec une mesure, avant E5.**
+
+✅ **La mesure est faite : elle est au § 17.4.** Et elle n'a toujours pas été tranchée.
+
+---
+
+# 17. E5 ET E6 — LES SIX PAYSAGES SONT ÉCRITS (29/11/2026, soirée)
+
+> ⭐ Tous les chiffres de ce § sont **mesurés sur l'état final** : les dry runs relancés
+> après la dernière correction, les durées lues au rendu, les comptes rendus par les
+> instruments eux-mêmes. Un chiffre non mesuré est un souvenir.
+
+## 17.1 Ce qui a été fait, et comment
+
+| | dry run | planche | écrans ré-examinés en plein écran ou au zoom | corrections |
+|---|---|---|---|---|
+| **E5** `ln_limite.py` | 15 écrans · 6 `AUDIT-TARD` · 0 BORD · 0 SERRE | regardée **3 fois** | `04-question`, `07-question` (extraits par `ffmpeg` : la planche les FUSIONNE avec leurs réponses), `07b` au zoom, `01` au zoom | **6** |
+| **E6** `ln_defi.py` | 15 · 9 · 0 · 0 | regardée **3 fois** | `01` au zoom (deux fois), `03` au zoom | **3** |
+
+⛔⛔ **LA PLANCHE NE MONTRE PAS TOUS LES ÉCRANS, ET ELLE NE LE DIT PAS.** Les deux
+planches annoncent « 13 écrans » pour **15** : `planche-video.py` détecte les écrans par
+changement d'image, et un écran de RÉPONSE hérite de la figure et des cartes de sa
+question — il n'est donc pas vu comme un écran neuf. ⚠️ **Les deux écrans de question
+de chaque épisode ne sont jamais sur la planche** : on ne voit que leur réponse.
+⭐ Le remède est dans les commandes du § 10.6 : extraire soi-même l'image à l'instant
+donné par la ligne `ECRAN` du dry run. Les deux écrans de question de E5 étaient
+propres — mais je ne le savais pas avant de les regarder.
+
+## 17.2 LES NEUF DÉFAUTS, ET AUCUN N'A ÉTÉ VU PAR UN INSTRUMENT SAUF DEUX
+
+| | épisode · écran | le défaut | qui l'a vu |
+|---|---|---|---|
+| 1 | E5 `04b` | `insister()` grossit autour du CENTRE : le bloc aligné sur la marge gauche passait à x = −6,99, au-delà de −6,68 | ✅ `BORDS=1` |
+| 2 | E6 `07` | le **cadre** du rappel dépassait à −6,70. Un `SurroundingRectangle` ajoute 0,20 de chaque côté : la boîte posée n'est pas celle qu'on a écrite | ✅ `BORDS=1` |
+| 3 | E5 `01` | l'étiquette « 1 000 000 m » entrait **dans la colonne de texte**, par-dessus une phrase | ⛔ l'image |
+| 4 | E5 `04b` | le commentaire de 48 caractères **traversait l'écran** et s'écrivait sur l'énoncé de la question | ⛔ l'image |
+| 5 | E5 `04b` | l'étiquette « ln » de la courbe restait seule à l'écran de réponse | ⛔ l'image |
+| 6 | E5 `08` | le cadre rouge touchait la première ligne du bloc | ⛔ l'image |
+| 7 | E5 `07b` | l'asymptote verticale **traversait** l'étiquette « (1 ; 0) », entre le « ; » et le « 0 » | ⛔ **le zoom seul** |
+| 8 | E6 `01` | les deux sous-titres se sont écrits **l'un sur l'autre** : « chacun a de laqplatce fois moins de place » | ⛔ l'image |
+| 9 | E6 `01` | les deux étiquettes de parcelle laissaient **0,15 de blanc**, sous le seuil étalonné de 0,16 | ⛔ le zoom, puis la mesure |
+
+⭐⭐ **Sept sur neuf sont des RECOUVREMENTS**, c'est-à-dire la famille que `BORDS`
+(ce qui dépasse) et `SERRE` (les étiquettes de figure enregistrées) ne peuvent pas
+voir par construction. C'est la même famille que les quatre défauts de E1 à E4. ⛔ **Il
+n'existe toujours aucun instrument qui mesure un recouvrement**, et c'est de loin le
+défaut le plus fréquent de cette série : **11 sur 15 depuis le début.**
+
+⛔⛔ **ET LE DÉFAUT N° 7 A ÉTÉ CRÉÉ PAR LA CORRECTION DU N° 5.** En inscrivant
+l'étiquette « ln » au registre des textes pour qu'elle cesse d'être écrasée, j'ai fermé
+la direction de fuite de `m_pt_nomme` : l'étiquette « (1 ; 0) » est partie de l'autre
+côté, c'est-à-dire sur l'asymptote. ⭐ Et la bonne correction n'était pas de la
+replacer : **la voix de cet écran ne nomme nulle part le point (1 ; 0)**. Un écran qui
+écrit ce que la voix ne dit pas est un écran qu'on n'a pas besoin de placer. Il a été
+retiré, remplacé par la flèche que la voix décrit (« en s'approchant de ce bord »).
+
+## 17.3 ⛔ TROIS PIÈGES DE SOCLE, DIAGNOSTIQUÉS ET **NON CORRIGÉS DANS LE SOCLE**
+
+Les trois sont contournés **dans les épisodes**, avec le commentaire qui l'explique sur
+place. ⚠️ Ils ne sont pas corrigés dans `ln_ecrans.py` parce qu'une correction de socle
+**périme les six planches** (garde n° 3 de `planches-logarithme.sh`) et qu'elles
+viennent d'être regardées une par une. ⭐ À faire **le jour où le socle repart pour une
+autre raison** — et avant d'écrire un septième épisode qui s'appuierait dessus.
+
+| | ce qui manque | la conséquence mesurée |
+|---|---|---|
+| `m_effacer(M)` | n'efface pas les **étiquettes de courbe** (`m_etiq_courbe`), qui ne sont ni `ax`, ni `etiq`, ni `bis`, ni `exp`, ni `ln` | E5 `04b` : un « ln » bleu orphelin sous le résultat. ⭐ C'est le défaut n° 3 de E1 **à un étage de plus** : la correction de E1 a couvert le repère, pas ses étiquettes |
+| `m_etiq_courbe` | ne s'inscrit **pas** au registre `M.etiquettes`, alors que `m_pt_nomme` et `m_valeur_axe` le font | E5 `07b` : « (1 ; 0) » collé à « ln ». ⭐⭐ **C'est le TROISIÈME garde-fou de rigueur inégale du même socle**, après `m_valeur_axe` (E4 § 14.3) — et c'est toujours le moins rigoureux qui décide de ce qu'on voit |
+| `m_pt_nomme` | consulte le registre des **textes**, jamais celui des **frontières** ; et `m_asymptote` ne s'inscrit pas comme frontière (contrairement à `m_frontiere`) | E5 `07b` : une étiquette traversée par un trait rouge de 6 d'épaisseur. Deux manques qui se rencontrent |
+
+## 17.4 ⏳⏳ LA QUESTION DU TEMPS DE RELECTURE — LE CHIFFRE, ET IL N'EST PAS TRANCHÉ
+
+La série sinus avait mesuré que sur ses 56 écrans, aucun ne reste plus de 0,6 s après la
+fin de la voix, et a passé la question ici. **Voici la mesure chez nous, sur les 90
+écrans des six paysages** (recensement des `attendre_voix`, par l'AST, épisode par
+épisode plus le socle) :
+
+| marge après la voix | écrans | lesquels |
+|---|---|---|
+| **0,2 s** | 12 | `04-question`, `07-question` — ⭐ **mais suivis d'un compte à rebours de 5 s**, pendant lequel l'écran reste |
+| **0,3 s** | 6 | `09-defi` — ⭐ **suivi lui aussi du compte à rebours de 5 s** |
+| **0,5 s** | **54** | tous les écrans de COURS : situation, idée, théorème, réponses, application, piège, rédaction |
+| 0,6 s | 6 | `09b-correction` |
+| 0,8 s | 6 | `10-finale` |
+| 1,4 s | 6 | `11-abonne` |
+
+⭐⭐ **Le chiffre à retenir : sur les 72 écrans de cours et de correction, l'écran se
+ferme 0,5 à 0,6 s après la voix. Aucun n'en laisse davantage.** Identique à la série
+sinus — c'est la même propriété du même socle, recopié.
+
+⭐ **Et la mesure apporte une précision que la série sinus n'avait pas faite** : les
+**18 écrans de question et de défi sont les SEULS où l'élève a vraiment le temps de
+relire**, et ce n'est pas la marge qui le lui donne (0,2 à 0,3 s), c'est **le compte à
+rebours de 5 s**. Autrement dit, le seul mécanisme de relecture déjà présent dans nos
+vidéos est la question-pause — et il ne couvre aucun des écrans qui en auraient le plus
+besoin : `03-theoreme` (les formules) et `08-rediger` (la copie à recopier) sont à
+0,5 s comme les autres.
+
+⛔ **Non tranché, et volontairement.** Allonger la marge allonge les six vidéos, et la
+durée a déjà coûté deux consignes fausses dans cette série (§ 11.3, § 15). ⭐ Chez nous
+le changement coûte toujours zéro — **aucun HD n'est rendu** — mais c'est une décision
+de Frédéric. Si elle est prise, le levier est **un seul paramètre** : la valeur par
+défaut de `attendre_voix`, ou une marge par type d'écran.
+
+## 17.5 ⛔⛔ LE TEMPS DE LECTURE NE PEUT PAS ÊTRE MESURÉ AVANT LES WAV — et c'est mesuré
+
+La consigne de reprise demandait de recopier `temps-de-lecture-trigo.py` pour cette
+série. **Il ne l'a pas été, et voici pourquoi** — c'est une mesure, pas une préférence :
+
+- cet outil calcule un débit = **mots / temps à l'écran**, où le temps à l'écran est
+  `borne ECRAN suivante − instant où la voix pose le bloc` ;
+- or `Notion6e.au_mot` commence par `if not self._duree_voix: return`, et
+  `attendre_voix` par `if fin is None: self.wait(marge)`. **Sans WAV, `_duree_voix` est
+  nul : tous les repères sont sans effet, et chaque écran dure exactement la somme de
+  ses animations.**
+- Conséquence : les bornes `ECRAN` de nos dry runs sont celles d'un **film muet**, plus
+  courtes que celles du film final de 60 à 70 %. Le débit calculé maintenant serait
+  surestimé d'autant, et l'outil crierait sur presque tous les blocs.
+
+⛔ **Un instrument qui mesure la mauvaise grandeur est pire qu'un instrument absent :
+ses alertes feraient réécrire des écrans justes.** C'est le même raisonnement que pour
+les `AUDIT-TARD` (§ 10.5), et il vient de la même cause — il n'y a pas de voix.
+⭐ **Le bon moment est juste après les WAV, avant le premier HD.** L'outil se recopie
+alors en dix minutes, et son étalon (le cas réel à 5,38 mots/s contre la correction à
+2,40) est transportable tel quel. ⚠️ Et la famille de faux positifs à connaître : les
+cases d'un `tab_variations` comptées comme des mots — cette série en a **deux**
+(E6 `02-idee` et E6 `07b-reponse`).
+
+## 17.6 ⭐ DEUX INSTRUMENTS NEUFS, LES DEUX ÉTALONNÉS
+
+### `manim/poste2/glyphes-logarithme.py` — les glyphes qui ne se rendent pas
+
+⛔ **Le trou qu'il ferme** : le socle portait une liste de DEUX interdits (`⩽`, `⩾`),
+écrite à la main après les avoir vus sur une planche. Une liste fermée sur ce qu'on
+avait vu ce jour-là ; un troisième glyphe mort serait passé exactement comme eux.
+
+⭐⭐ **Son étalon est recalculé à chaque exécution**, il n'est pas écrit en dur : on
+rend un caractère de la zone d'usage privé (U+E001), absent de toute police, et la
+boîte de son `.notdef` **devient** la signature du tofu — mesurée ici à
+**0,615 × 0,7305**. Plus un contrôle négatif : si « A » avait cette signature,
+l'instrument refuse de rendre 0.
+
+**Mesure : 1 022 chaînes lues dans 7 fichiers, 143 écartées (docstrings, `print`,
+`raise`, la table d'interdits du socle), 45 caractères non-ASCII distincts examinés,
+**0 glyphe mort**.**
+
+✅ **Et il a tranché une vraie question** : `⁺` (U+207A), que la série écrit **quatre
+fois par épisode** dans « x → 0⁺ », **se rend** — un seul sous-objet, pas la boîte.
+Vérifié ensuite à l'image sur les planches de E5 et E6.
+
+⛔⛔ **Il a d'abord sur-compté : TROIS alarmes, toutes vraies au sens littéral et aucune
+n'étant un défaut.** `⚠` (U+26A0) n'est effectivement pas dans la police — mais il est
+dans un `print` du socle, qui part à la console. Et `⩽`/`⩾` étaient signalés parce que
+la **table d'interdits les contient**, par construction. ⭐ C'est la leçon symétrique
+du § 14.11 de la série sinus : après avoir trop peu regardé, un instrument regarde trop
+— et dans les deux cas c'est **le compte affiché** qui le dit, pas le verdict (trois
+alarmes dont deux pointaient la même ligne du socle). On écarte des **emplacements**,
+jamais des caractères : une liste blanche de caractères est précisément ce qui a laissé
+passer les deux premiers tofus.
+
+**Étalon :** 3 fautes injectées (`⩽`, `⩾`, un caractère privé) → **3 alarmes**, 0 faux
+positif. Et le code de sortie a été étalonné **sur une faute réelle** : un fichier
+`ln_zz_etalon_tmp.py` portant un `⩽` a été créé, l'outil l'a trouvé et a rendu **1**,
+le fichier a été retiré.
+
+### `manim/poste2/concordance-etiquettes-logarithme.py` — la valeur dessinée contre l'étiquette écrite
+
+Recopié de la série sinus, adapté aux trois familles de paires de celle-ci :
+`m_pt_nomme(M, x, y, "(x ; y)")`, `m_valeur_axe(M, axe, v, "v")`, et les graduations
+`grad_x` / `grad_y` qui portent un texte.
+
+⭐ **La tolérance suit la précision affichée** : la série écrit « 1,10 » pour
+ln 3 = 1,0986, ce qui est juste à deux décimales. Une étiquette à *d* décimales est
+comparée à ±0,5·10⁻ᵈ, une étiquette entière à ±1e-6. ⛔ Une tolérance fixe aurait soit
+crié sur l'arrondi légitime, soit laissé passer un écart réel sur un entier.
+
+**Mesure : 18 paires comparées dans 4 scènes, 0 écart, 0 non évaluable.**
+**Étalon :** une valeur 6 étiquetée 7 → sonne ; un point (1 ; 0) nommé (1 ; 1) → sonne ;
+**le fichier intact ne sonne pas**.
+
+## 17.7 Les instruments existants, repassés après E5 et E6
+
+| | mesure |
+|---|---|
+| `controler-maths-logarithme.py` | **420 contrôles recalculés, 0 faute** |
+| `ancres-logarithme.py` | **205 ancres** `au_mot`/`au_fin` vérifiées contre leur voix (165 avant E5 et E6), **0 fautive** ; 27 ancres à argument calculé **listées** au lieu d'être tues |
+| `planches-logarithme.sh` | 6 planches, **0 échec**, garde de fraîcheur jamais déclenchée |
+
+## 17.8 ⭐ LA MOITIÉ MANQUANTE DU § 12.1, ET ELLE A COÛTÉ UN DÉFAUT
+
+Le § 12.1 disait : *dans un écran de réponse, tout commentaire va à gauche*. C'est vrai
+et insuffisant. `gauche(mob, y, xmax)` ne borne que ce qui **dépasse** son `xmax`, et
+E4 — dont j'ai recopié les appels — passait `xmax = 6,2` ou `6,3`, c'est-à-dire **la
+marge du cadre**. Une ligne de 48 caractères traverse donc tout l'écran et s'écrit dans
+la colonne, sans que rien ne la borne.
+
+⭐⭐ **La règle complète : dans un écran de réponse, la borne d'un commentaire n'est pas
+la marge du cadre (6,68), c'est LE DÉBUT DE LA COLONNE (2,2) — on prend 1,9 pour le
+blanc.** E5 et E6 l'appliquent partout. ⚠️ E4 n'a pas payé ce défaut parce que ses
+quatre commentaires étaient courts : **une règle fausse qui ne se voit pas est une
+règle fausse qui attend.**
+
+## 17.9 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE EXACT
+
+1. **Les six shorts**, `ln_definition_short.py` … `ln_defi_short.py`, **un à la fois**,
+   chacun avec son dry run (6 écrans attendus) et sa planche `-ql` regardée.
+   ⚠️ Le socle `ln_ecrans_short.py` n'a **jamais été exercé** : le premier short paiera
+   ses pièges de format, comme le pilote de chaque série. La note de la série sinus
+   (§ 10.7, « les trois pièges de FORMAT qu'un short coûte ») est à lire avant.
+   ⛔ Le rendu d'un short passe par `bash manim/poste2/planches-logarithme.sh s1`, qui
+   impose `-r 480,854` : sans ça le cadre reste en 16:9 et le texte déborde.
+2. ⏳ **Les deux décisions qui attendent Frédéric** : la marge de relecture (§ 17.4), et
+   les trois shorts qui dépassent la famille en durée (§ 16.3).
+3. **Puis seulement** : les voix à valider, les WAV, l'outil de temps de lecture
+   (§ 17.5), les rendus HD **un par un**.
+4. ⭐ **Et avant un septième épisode** quel qu'il soit : les trois pièges de socle du
+   § 17.3.
+
+## 17.10 ⚠️ UNE OBSERVATION HORS PÉRIMÈTRE, À VÉRIFIER PAR QUELQU'UN D'AUTRE
+
+`page_abonnement()` du socle écrit « Entraîne-toi sur / eleveai.fr / Abonne-toi ! /
+@eleveai974 », et les douze voix de cette série disent « Entraîne-toi sur éleveai point
+fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze. »
+
+⚠️ `manim/REGLES.md` (en tête, règle du 05/11/2026) impose une autre phrase de fin :
+« mets un pouce, laisse un commentaire, abonne-toi et active la cloche », et un écran
+qui écrit « Un pouce · Un commentaire · La cloche ». Elle impose aussi, depuis le
+21/11, d'appeler `ecran_fin` de `manim/fin_commune.py` plutôt que de réécrire la fin.
+
+⛔ **Je n'ai rien changé** : les voix sont validées et hors de mon périmètre, le socle
+sert déjà quatre épisodes, et c'est une décision éditoriale. **C'est signalé, pas
+corrigé** — et ça concerne les douze épisodes, pas seulement E5 et E6.
