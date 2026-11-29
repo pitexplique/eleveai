@@ -34,20 +34,20 @@ FILMS['soustraire-9']=function(outils){
       ecrire(c,s,cx,y,taille*(der?1.08*zoom(T,ts[k],.4):1),cols?cols[k]:(der?CRAIE.ok:CRAIE.blanc)); }); }
 
   /* ---- le potager : 43 salades en rangs de dix ; le lapin en mange 9 (les dernières) ---- */
-  const SAL=k=>[250+(k%10)*76,300+Math.floor(k/10)*92];
+  const SAL=k=>[240+(k%10)*84,282+Math.floor(k/10)*96];
   function potager(c,T){
     c.fillStyle='#8a5a2b'; c.fillRect(0,230,1056,490);
-    for(let r=0;r<5;r++){ c.fillStyle='#6b4423'; c.fillRect(205,SAL(r*10)[1]-8,780,22); }
+    for(let r=0;r<5;r++){ c.fillStyle='#6b4423'; c.fillRect(190,SAL(r*10)[1]-6,850,26); }
     const mange=k=>k>=34?tNeuf0+(k-34)*.16:1e9;
     let lx=null, ly=null;
     for(let k=0;k<43;k++){ if(T<t43-.4+k*.025) continue; const [x,y]=SAL(k), tm=mange(k);
-      const z=T<tm?zoom(T,t43-.4+k*.025,.4):1-entreE(T,tm,tm+.3); if(z>0) saladeE(c,x,y,30,z);
-      if(T>=tm-.2&&T<tm+.3){ lx=x+40; ly=y; } }
-    if(T>=tLapin){ let x=1110-douxE(entreE(T,tLapin,tNeuf0))*120, y=480; if(T>=tNeuf0){ x=lx??SAL(42)[0]+40; y=ly??SAL(42)[1]; if(T>=tNeuf0+9*.16){ x=SAL(42)[0]+60; y=SAL(42)[1]; } }
-      copainE(c,'lapin',x,y+14,.62); }
-    enfantE(c,105,700,1.25,{k:2,T});
-    c.fillStyle='#e9c46a'; c.beginPath(); c.ellipse(105,700-1.25*218,62,16,0,0,7); c.fill(); c.beginPath(); c.ellipse(105,700-1.25*226,34,22,0,Math.PI,0); c.fill();
-    if(T>=t43) rondNombreE(c,'43',105,130,52,{z:zoom(T,t43,.5)});
+      const z=T<tm?zoom(T,t43-.4+k*.025,.4):1-entreE(T,tm,tm+.3); if(z>0) saladeE(c,x,y,39,z);
+      if(T>=tm-.2&&T<tm+.3){ lx=x+50; ly=y; } }
+    if(T>=tLapin){ let x=1110-douxE(entreE(T,tLapin,tNeuf0))*120, y=480; if(T>=tNeuf0){ x=lx??SAL(42)[0]+50; y=ly??SAL(42)[1]; if(T>=tNeuf0+9*.16){ x=SAL(42)[0]+75; y=SAL(42)[1]; } }
+      copainE(c,'lapin',x,y+18,.9); }
+    enfantE(c,100,705,1.6,{k:2,T});
+    c.fillStyle='#e9c46a'; c.beginPath(); c.ellipse(100,705-1.6*218,79,20,0,0,7); c.fill(); c.beginPath(); c.ellipse(100,705-1.6*226,44,28,0,Math.PI,0); c.fill();
+    if(T>=t43) rondNombreE(c,'43',100,120,52,{z:zoom(T,t43,.5)});
     if(T>=tNeuf0) rondNombreE(c,'9',SAL(38)[0]+20,150,48,{z:zoom(T,tNeuf0,.5),coul:CRAIE.faux});
     if(T>=tCombien0) ecrire(c,'?',600,130,130*(.92+.08*Math.sin(T*4))*zoom(T,tCombien0,.5),CRAIE.jaune);
   }
@@ -77,7 +77,7 @@ FILMS['soustraire-9']=function(outils){
     /* le 10e carré : en trop */
     const saute=entreE(T,tRends,tRends+.8);
     if(T>=tUnP2){ c.fillStyle=`rgba(255,212,59,${saute>0?.2:.55})`; c.fillRect(XB-S*.6,YB-10*S-6,S*1.2,S+6);
-      if(saute<=0) ecrire(c,'1 de trop',XB+180,YB-9.5*S,64*zoom(T,tUnP2,.4),CRAIE.jaune); }
+      if(saute<=0) ecrire(c,'1 de trop',XB+230,YB-9.5*S,72*zoom(T,tUnP2,.4),CRAIE.jaune); }
     if(T>=tNeufP) ecrire(c,'9',XB-90,YB-4.5*S+180,90*zoom(T,tNeufP,.4),CRAIE.blanc);
     /* les 33 qui restent, à droite ; le cube rendu les rejoint : 34 */
     const L=costumeE(c,470,YB,42,3,4,{zu:i=>i<3?1:(T>=tRends+.8?1:0),lu:i=>i===3&&T>=tRends?.8:0,ligne:4});
@@ -107,7 +107,7 @@ FILMS['soustraire-9']=function(outils){
       if(T>=tJeAp) ecrire(c,'1. je retire dix',230,410,84*zoom(T,tJeAp,.4),CRAIE.blanc,'left');
       if(T>=tRendsAp) ecrire(c,'2. je rends un',230,550,84*zoom(T,tRendsAp,.4),CRAIE.blanc,'left');
       tab.maj(); return; }
-    if(T>=q2){ qMoins(c,T,{b:8,u:5,rep:T>=r2,t0:tQ85,titre:'85 − 9',tD:tDix2,tU:tUn2,
+    if(T>=q2){ qMoins(c,T,{b:8,u:5,rep:T>=r2,t0:tQ85,titre:'85 − 9 = ?',tD:tDix2,tU:tUn2,
       f1:[['85','−','10','=','75'],[t85r,tMoins2,tDix2,t75,t75]],f2:[['75','+','1','=','76'],[tPlus2,tPlus2,tUn2,t76,t76]]}); tab.maj(); return; }
     if(T>=q1){ qMoins(c,T,{b:6,u:1,rep:T>=r1,t0:tQ61,titre:'61 − 9 = ?',tD:tDix1,tU:tUn1,
       f1:[['61','−','10','=','51'],[t61r,tMoins1,tDix1,t51,t51]],f2:[['51','+','1','=','52'],[tPlus1,tPlus1,tUn1,t52,t52]]}); tab.maj(); return; }

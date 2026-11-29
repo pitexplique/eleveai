@@ -43,7 +43,7 @@ FILMS['soustraire-petit']=function(outils){
       c.fillStyle='#ced4da'; c.fillRect(0,600,1056,120); c.fillStyle='#adb5bd'; c.fillRect(0,600,1056,14);
       assietteCraie(c,300,598,330);
       if(T>=tCinq0-.3) for(let j=0;j<5;j++) assietteCraie(c,650+j*85,596,80,zoom(T,tCinq0-.3+j*.1,.4));
-      if(T>=tFamille) for(let j=0;j<3;j++) enfantE(c,700+j*120,500,.8,{k:j+1,T});
+      if(T>=tFamille) for(let j=0;j<3;j++) enfantE(c,690+j*125,520,1.05,{k:j+1,T});
       const nPile=23, mange=k=>k>=18?tCinq0+(22-k)*.18:1e9;
       for(let k=0;k<nPile;k++){ if(T<t23-.5+k*.03) continue; const tm=mange(k);
         let x=300, y=585-k*11;
@@ -55,7 +55,7 @@ FILMS['soustraire-petit']=function(outils){
       /* la droite de 15 à 25 ; 23 allumé ; la réponse : 23 → 20 (− 3), 20 → 18 (− 2) */
       const rep=T>=r, Y=470, X=n=>88+(n-15)*88;
       const hi={23:CRAIE.jaune}; if(rep&&T>=t20) hi[20]=CRAIE.jaune; if(rep&&T>=t18) hi[18]=CRAIE.ok;
-      droiteE(c,88,88,Y,15,25,{hi,pas:5,taille:50,z:rep?1:zoom(T,q+.2,.4)});
+      droiteE(c,88,88,Y,15,25,{hi,pas:5,taille:64,z:rep?1:zoom(T,q+.2,.4)});
       if(!rep){ ecrire(c,'23 − 5 = ?',528,90,112*zoom(T,q,.4),CRAIE.blanc);
         lueurCP(c,X(23),Y,40,.6+.3*Math.sin(T*4)); }
       else {
