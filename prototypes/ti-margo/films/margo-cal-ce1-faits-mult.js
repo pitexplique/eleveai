@@ -69,7 +69,7 @@ FILMS['faits-mult']=function(outils){
     if(T>=t80){ costumeE(c,262,600,36,4,0,{zb:i=>zoom(T,t80+i*.08,.4)}); costumeE(c,600,600,36,4,0,{zb:i=>zoom(T,t80+.32+i*.08,.4)});
       rondNombreE(c,'80',528,200,48,{z:zoom(T,t80,.5)}); }
     if(T>=t80+.8){ c.strokeStyle=CRAIE.jaune; c.lineWidth=6; c.setLineDash([16,12]); c.beginPath(); c.moveTo(528,250); c.lineTo(528,640); c.stroke(); c.setLineDash([]); }
-    bandeauE(c,528,80,700,110,entreE(T,tMoitie-.2,tMoitie+.1));
+    bandeauE(c,528,80,860,110,entreE(T,tMoitie-.2,tMoitie+.1));
     formuleM(c,T,528,80,['moitié','de','80','=','?'],[tMoitie,tDeC,t80,t80+.4,t80+.4],84,[CRAIE.jaune,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
