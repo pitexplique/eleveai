@@ -15,7 +15,7 @@ Même procédure que le calcul CP (`manim/SCRIPTS-ti-margo-cp-calcul.md`, valid�
 - Les pièges suivent le coach (`lib/tutor-v4/questionBank/ce1/maths/addition-soustraction.bank.ts`, `calcul-mental.bank.ts`) :
   chiffres alignés à gauche (45 + 7 → 115), « 5 − 3 » au lieu de « 3 − 5 », + 9 = + 10 − 1 dans cet ordre, × 10 par la numération.
 
-État : ⏳ soumis à Frédéric le 29/11, en attente de validation. Rien n'est enregistré ni rendu.
+État : ✅ validé par Frédéric le 29/11 (« OK, lance »). Production lancée.
 
 Séries : `margo-cal-ce1` (shorts) et `margo-cal-ce1-paysage` (paysages). Sorties : `manim/sorties/margo-cal-ce1/<num>-ce1-<ep>/`.
 
