@@ -150,6 +150,12 @@ export function EncartsFamilleProf() {
         {/* 29/11 soir, Frédéric (demande d'un prof) : « il faudrait mettre le triptyque »,
             celui de la notion du jour (/accueil/une-notion-par-jour) : vidéo, coach, défi. */}
         <p className="mt-4 text-sm font-black text-slate-900">En classe, une notion en 3 temps</p>
+        {/* 29/11 soir, Frédéric : « je n'ai pas copié l'Asie, mais ça montre aux gens que cette
+            pédagogie fonctionne ». ⛔ Pas « N°1 en Chine » (c'est Yangcong, pas nous) ni
+            « pédagogie chinoise » : une PREUVE vraie, sans prétendre à un rang. */}
+        <p className="mt-0.5 text-xs font-bold text-slate-500">
+          Le déroulé des plateformes de maths les plus utilisées en Asie.
+        </p>
         <ol className="mt-2 grid grid-cols-3 gap-2">
           {[
             { Icone: PlayCircle, titre: "Je regarde", texte: "La vidéo, projetée au tableau" },
