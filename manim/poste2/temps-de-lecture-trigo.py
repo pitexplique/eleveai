@@ -111,47 +111,104 @@ def instant(textes, marques, cle_clip, extrait, est_fin):
     return max([x[1] for x in m if x[0] <= cible] or [0.0])
 
 
-def blocs(script):
-    """(ligne, clip, genre, extrait, mots posés) pour chaque repère littéral.
+# ⛔⛔ LE TEXTE D'UN ÉCRAN NE VIENT PAS TOUJOURS DE L'ÉPISODE — et le premier jet de cet
+# outil ne lisait QUE `self.t("…")` écrit dans l'épisode. Passé à sa propre règle (le
+# compte d'objets examinés), il s'est pris en défaut : 9 écrans sur 15 pour E1, 2 sur 6
+# pour les shorts, et `10-finale` — l'écran le plus chargé de la série — mesuré sur
+# AUCUN des huit. Les quatre causes, toutes différentes :
+#   1. les SHORTS ouvrent par `self.ouvrir(voix)`, pas par `self.dire(voix)` ;
+#   2. `page_finale([...])` et `page_abonnement()` sont des helpers de SOCLE qui ouvrent
+#      leur écran eux-mêmes ;
+#   3. le texte des cartes de question vit dans une CONSTANTE DE MODULE (`Q04`, `Q07`),
+#      pas au site d'appel ;
+#   4. les titres passent par `entete(...)` / `titre_ecran(...)`.
+# ⭐ On traite les quatre. Ce qui reste hors mesure est NOMMÉ dans la sortie, pas tu.
+OUVREURS = {"dire", "ouvrir"}
+# les appels dont le PREMIER argument est une clé de voix, pas un texte affiché
+# ⚠️ `page_finale([...])` n'y est PAS : son premier argument est la LISTE DE TEXTE,
+# sa voix est un kwarg. L'y mettre sautait les cinq lignes du recapitulatif.
+CLE_EN_PREMIER = {"dire", "ouvrir", "commentaire", "page_abonnement", "fin_short"}
+# les appels qui ne posent AUCUN texte à l'écran : leurs chaînes sont des extraits de
+# voix ou des réglages. ⛔ Les compter ferait croire à du texte affiché.
+PAS_DU_TEXTE = {"au_mot", "au_fin", "au_pos", "dire", "ouvrir", "attendre_voix",
+                "q_pause", "lettres", "sans_audit", "get", "setdefault"}
+# le texte FIXE que `page_abonnement()` pose, lu dans le socle (identique aux 8 épisodes)
+TEXTE_ABONNEMENT = ["Entraîne-toi sur", "eleveai.fr", "Abonne-toi !", "@eleveai974"]
 
-    ⚠️ On attribue à un repère tous les `self.t("…")` littéraux qui le suivent dans le
-    fichier jusqu'au repère SUIVANT. C'est la façon dont toute la série est écrite —
-    un repère, puis la construction et le `play` du bloc qu'il commande.
+
+def _chaines_directes(noeud):
+    """Les chaines d'un argument, SANS descendre dans un appel imbrique."""
+    if isinstance(noeud, ast.Constant):
+        return [noeud.value] if isinstance(noeud.value, str) and noeud.value.strip() else []
+    if isinstance(noeud, ast.Call):
+        return []                      # il sera visite pour lui-meme
+    out = []
+    for enfant in ast.iter_child_nodes(noeud):
+        out += _chaines_directes(enfant)
+    return out
+
+
+def _constantes_module(arbre):
+    """Les tuples `Q04 = (...)` / `Q07 = (...)` : le texte des cartes de question."""
+    out = {}
+    for n in arbre.body:
+        if isinstance(n, ast.Assign) and len(n.targets) == 1                 and isinstance(n.targets[0], ast.Name):
+            out[n.targets[0].id] = [e.value for e in ast.walk(n.value)
+                                    if isinstance(e, ast.Constant) and isinstance(e.value, str)]
+    return out
+
+
+def blocs(script):
+    """(ligne, clip, genre, extrait, textes posés) pour chaque repère littéral.
+
+    ⚠️ On attribue à un repère tous les textes posés qui le suivent dans le fichier
+    jusqu'au repère SUIVANT — la façon dont toute la série est écrite.
     """
     arbre = ast.parse((SCENES / f"{script}.py").read_text(encoding="utf-8"))
+    consts = _constantes_module(arbre)
     evts = []
     for n in ast.walk(arbre):
+        # ⭐ Le texte des cartes : `enonce, choix, kw, _ = Q04` ramène la constante
+        # dans l'écran courant. On le rattache à la ligne de l'affectation.
+        if isinstance(n, ast.Assign) and isinstance(n.value, ast.Name)                 and n.value.id in consts:
+            for t in consts[n.value.id]:
+                evts.append((n.lineno, "texte", t))
+            continue
         if not (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)):
             continue
         a = n.func.attr
-        if a == "dire" and n.args and isinstance(n.args[0], ast.Constant):
+        if a in OUVREURS and n.args and isinstance(n.args[0], ast.Constant):
             evts.append((n.lineno, "dire", n.args[0].value))
-        elif a in REPERES and n.args and isinstance(n.args[0], ast.Constant):
+            continue
+        if a == "page_finale":
+            evts.append((n.lineno - 1, "dire", "10-finale"))
+        elif a == "page_abonnement":
+            evts.append((n.lineno - 1, "dire", "11-abonne"))
+            for t in TEXTE_ABONNEMENT:
+                evts.append((n.lineno, "texte", t))
+        elif a == "commentaire" and n.args and isinstance(n.args[0], ast.Constant):
+            evts.append((n.lineno - 1, "dire", n.args[0].value))
+        elif a == "fin_short":
+            evts.append((n.lineno - 1, "dire", "04-abonne"))
+            for t in TEXTE_ABONNEMENT:
+                evts.append((n.lineno, "texte", t))
+        if a in REPERES and n.args and isinstance(n.args[0], ast.Constant):
             evts.append((n.lineno, a, n.args[0].value))
-        elif a == "t" and n.args and isinstance(n.args[0], ast.Constant) \
-                and isinstance(n.args[0].value, str):
-            evts.append((n.lineno, "texte", n.args[0].value))
-        # ⛔⛔ LES SHORTS N'ÉCRIVENT PAS `self.t(…)`, ET LE PREMIER JET DE CET OUTIL
-        # ANNONÇAIT DONC « 0 bloc » SUR LES QUATRE. Un faux silence, pas un feu vert —
-        # et c'est exactement le défaut qu'un instrument ne doit jamais avoir, puisque
-        # son zéro aurait servi à valider trois HD déjà rendus.
-        # ⭐ Leurs textes passent par `self.para([...])` et par le helper de socle
-        # `self.commentaire(voix, [(texte, couleur), …])`. On récolte donc aussi les
-        # chaînes imbriquées dans les listes et tuples de ces deux appels.
-        # ⚠️ Le premier argument de `commentaire` est une CLÉ DE VOIX, pas un texte :
-        # on le saute, sinon « 03-commentaire » compterait pour un mot affiché.
-        elif a in ("para", "commentaire"):
-            args = n.args[1:] if a == "commentaire" else n.args
-            for arg in args:
-                if not isinstance(arg, (ast.List, ast.Tuple)):
-                    continue
-                for el in ast.walk(arg):
-                    if isinstance(el, ast.Constant) and isinstance(el.value, str):
-                        evts.append((n.lineno, "texte", el.value))
-            if a == "commentaire" and n.args and isinstance(n.args[0], ast.Constant):
-                # ⭐ `commentaire()` OUVRE son écran lui-même (`self.ouvrir(voix)`) :
-                # c'est à la fois un `dire` et un bloc posé sans repère.
-                evts.append((n.lineno - 1, "dire", n.args[0].value))
+            continue
+        if a in PAS_DU_TEXTE:
+            continue
+        # ⭐ tout le reste des chaînes passées à un `self.…(…)` est du texte affiché :
+        # `t`, `entete`, `titre_ecran`, `para`, `pile`, `commentaire`, `page_finale`…
+        # ⛔⛔ ON NE DESCEND PAS DANS UN APPEL IMBRIQUE. `self.pile([self.t("a"),
+        # self.t("b")])` est visite DEUX fois par le `ast.walk` principal : une fois
+        # comme `pile`, une fois par chaque `t`. Compter les chaines a chaque passage
+        # triplait les mots — mesure : le bloc « deux choses a ne pas oublier » sortait
+        # a 42 mots au lieu de 14, et 22 faux positifs avec lui. On ne recolte donc que
+        # les chaines qui ne sont PAS sous un autre appel.
+        args = n.args[1:] if a in CLE_EN_PREMIER else n.args
+        for arg in args:
+            for el in _chaines_directes(arg):
+                evts.append((n.lineno, "texte", el))
     evts.sort()
     out, clip, courant = [], None, None
     for ligne, genre, val in evts:
@@ -163,10 +220,8 @@ def blocs(script):
         elif genre == "texte":
             if courant is None:
                 # ⛔ UN BLOC POSÉ SANS AUCUN REPÈRE paraît à l'OUVERTURE de son écran,
-                # c'est-à-dire aussi tôt que possible. Il faut le mesurer quand même :
-                # c'est le cas de tous les écrans de short, dont `03-commentaire`.
-                # ⭐ Et c'est le cas le plus FAVORABLE en temps de lecture (le bloc
-                # tient tout l'écran) — donc s'il crie ici, c'est grave.
+                # c'est-à-dire aussi tôt que possible : c'est le cas le plus favorable
+                # en temps de lecture, donc s'il crie ici, c'est grave.
                 courant = [ligne, clip, "sans-repere", None, []]
                 out.append(courant)
             courant[4].append(val)
@@ -180,8 +235,10 @@ def mesurer(cle, script, voix):
     bornes = bornes_ecrans(cle, script)
     if bornes is None:
         return None, "pas de dry run — lancer bash manim/poste2/dry-sinus-cosinus.sh"
-    lignes = []
+    lignes, vus = [], set()
     for ligne, clip, genre, extrait, txt in blocs(script):
+        if clip in bornes and txt:
+            vus.add(clip)
         if clip is None or clip not in bornes or not txt:
             continue
         deb, fin = bornes[clip]
@@ -200,7 +257,7 @@ def mesurer(cle, script, voix):
         if a_lecran <= 0:
             continue
         lignes.append((n / a_lecran, n, a_lecran, clip, ligne, " / ".join(txt)[:46]))
-    return lignes, None
+    return (lignes, vus, set(bornes)), None
 
 
 def main(tous=False):
@@ -208,29 +265,50 @@ def main(tous=False):
     print(f"    regle : mots decoupes sur les blancs · seuil {SEUIL} mots/s · "
           f"blocs de {MOTS_MINI} mots et plus\n")
     total, fautes = 0, []
+    ecrans_vus, ecrans_tot, manques = 0, 0, []
     for cle, script, voix in EPISODES:
-        lignes, err = mesurer(cle, script, voix)
+        res, err = mesurer(cle, script, voix)
         if err:
             print(f"⛔ {cle} {script:28} {err}")
             continue
+        lignes, vus, tous_ecrans = res
+        muets = sorted(tous_ecrans - vus)
+        n_ec, n_tot = len(vus), len(tous_ecrans)
+        ecrans_vus += n_ec; ecrans_tot += n_tot
+        if muets:
+            manques.append((cle, muets))
         lignes.sort(reverse=True)
         total += len(lignes)
         mauvais = [l for l in lignes if l[0] > SEUIL]
         fautes += [(cle, *l) for l in mauvais]
         pire = lignes[0] if lignes else None
         etat = "✅" if not mauvais else f"⛔ {len(mauvais)}"
-        print(f"{etat:5} {cle} {script:28} {len(lignes):3} blocs · pire debit "
-              f"{pire[0]:5.2f} mots/s" if pire else f"{etat:5} {cle} {script:28} 0 bloc")
+        tete = f"{etat:5} {cle} {script:28} {n_ec:2}/{n_tot} ecrans · {len(lignes):3} blocs"
+        print(f"{tete} · pire debit {pire[0]:5.2f} mots/s" if pire else f"{tete} · AUCUN BLOC")
         for d, n, s, clip, l, txt in (lignes if tous else mauvais):
             marque = "⛔" if d > SEUIL else "  "
             print(f"     {marque} {clip:16} {n:3} mots en {s:6.2f} s = {d:5.2f} mots/s "
                   f"· l.{l} « {txt} »")
     print()
-    print(f"{total} blocs mesures sur les 8 episodes.")
+    # ⭐⭐ LE COMPTE AVANT LE VERDICT, et c'est la regle de manim/REGLES.md : un
+    # instrument doit dire COMBIEN il a regarde, pas seulement ce qu'il a trouve. Un
+    # zero qui vient de n'avoir rien regarde est pire qu'une alerte fausse : il clot
+    # le sujet. Ce compte-la est le garde-fou de l'outil sur lui-meme.
+    print(f"EXAMINE : {ecrans_vus}/{ecrans_tot} ecrans · {total} blocs de "
+          f"{MOTS_MINI} mots ou plus.")
+    for cle, muets in manques:
+        print(f"  ⚠️ {cle} : {len(muets)} ecran(s) SANS AUCUN TEXTE MESURE — "
+              f"{', '.join(muets)}")
+    if ecrans_vus < ecrans_tot:
+        print("  ⚠️ Un ecran sans texte mesure n'est pas un ecran sans texte : c'est un "
+              "ecran que l'outil ne sait pas lire.")
+    reserve = (" — ⚠️ sur les ecrans que je sais lire "
+               f"({ecrans_vus}/{ecrans_tot})" if ecrans_vus < ecrans_tot else "")
     if fautes:
-        print(f"⛔ {len(fautes)} bloc(s) au-dessus de {SEUIL} mots/s — trop vite pour etre lus.")
+        print(f"⛔ {len(fautes)} bloc(s) au-dessus de {SEUIL} mots/s — trop vite pour "
+              f"etre lus{reserve}.")
         return 1
-    print(f"✅ 0 bloc au-dessus de {SEUIL} mots/s.")
+    print(f"✅ 0 bloc au-dessus de {SEUIL} mots/s{reserve}.")
     return 0
 
 

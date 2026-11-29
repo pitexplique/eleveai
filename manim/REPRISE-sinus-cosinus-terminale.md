@@ -2053,3 +2053,50 @@ son « ✅ » sur un épisode veut dire « ✅ sur les écrans que je sais lire 
 restant** : étendre la collecte aux helpers de socle (`page_finale`, cartes de question,
 `fin_short`), puis refaire passer les 8 épisodes. Pas urgent — le sondage ci-dessus est
 rassurant — mais à faire avant de se fier à un zéro de cet outil.
+
+## 14.11 ✅ L'INSTRUMENT ÉTENDU — 84 écrans sur 84
+
+`temps-de-lecture-trigo.py` couvre désormais **tous** les écrans. Les quatre causes de
+l'angle mort du § 14.10 étaient différentes, et c'est pour ça qu'aucune correction
+partielle ne suffisait :
+
+| | pourquoi l'écran échappait | le traitement |
+|---|---|---|
+| les shorts | ils ouvrent par `self.ouvrir(voix)`, pas `self.dire(voix)` | `ouvrir` reconnu comme ouvreur |
+| `10-finale`, `11-abonne`, `04-abonne` | helpers de socle qui ouvrent leur écran eux-mêmes | ouverture synthétisée ; le texte fixe de l'abonnement est lu dans le socle |
+| les cartes de question | leur texte vit dans une **constante de module** (`Q04`, `Q07`) | les constantes sont résolues et rattachées à leur écran |
+| les titres | `entete(...)`, `titre_ecran(...)` | toute chaîne passée à un `self.…()` compte, sauf liste noire |
+
+**Avant : 80 blocs sur ~42 écrans. Après : 215 blocs sur 84/84 écrans.**
+
+### ⛔⛔ Et l'extension a d'abord TRIPLÉ les mots — 22 faux positifs
+
+Premier jet : `self.pile([self.t("a"), self.t("b")])` est visité **deux fois** par le
+parcours de l'arbre — une fois comme `pile`, une fois par chaque `t`. Chaque chaîne était
+comptée à chaque passage. Mesure : le bloc « deux choses à ne pas oublier » sortait à
+**42 mots au lieu de 14**, et l'outil annonçait **22 blocs fautifs** au lieu de 6.
+⭐ Corrigé : on ne descend pas dans un appel imbriqué, il sera visité pour lui-même.
+⚠️ **La leçon est symétrique de celle du § 14.3** : après avoir trop peu regardé,
+l'instrument a trop compté. Dans les deux cas, c'est le **compte affiché** qui l'a dit —
+« 0 bloc » d'un côté, « 42 mots » pour un bloc de 14 de l'autre.
+
+### ✅ L'étalon, et il tient
+
+Les quatre `10-finale`, jamais mesurés avant : **1,63 · 1,65 · 1,89 · 1,48 mots/s**,
+contre 1,77 · 1,79 · 2,04 · 1,59 mesurés à la main au § 14.10. Même bande, même ordre.
+⚠️ **L'écart est explicable et il va dans le bon sens** : l'outil compte depuis
+l'ouverture de l'écran, alors que les cinq lignes paraissent progressivement (~2,35 s).
+Il est donc légèrement **plus généreux** que la réalité sur les blocs progressifs — un
+biais à connaître, qui ne crée pas de fausse alerte mais peut en masquer une juste.
+Et `--etalonner` crie toujours sur le défaut réel (5,38) et se tait sur sa correction.
+
+### ⚠️ UNE FAMILLE DE FAUX POSITIFS, NOMMÉE ET NON TRAITÉE
+
+E3 `05-appliquer` sort à **7,18 mots/s** pour 17 « mots » — mais ce sont les CASES d'un
+tableau de signes : « + », « 0 », « 1 », « 2π », « 5π/4 », « −√2 ». ⛔ Ce n'est pas un
+bloc de texte à lire, c'est une **figure** dont on lit une case à la fois. Le compteur de
+mots ne sait pas distinguer une phrase d'une légende de tableau.
+⏳ Non traité : il faudrait que l'outil sache qu'un `tableau_signes(...)` n'est pas du
+texte. ⛔ **À connaître avant de croire une alerte** : vérifier que le bloc cité est bien
+une phrase. Les six alertes actuelles se répartissent en **5 vraies phrases** (zone grise
+3,12 à 3,48, décision au § 13.4) et **1 tableau** (E3 `05-appliquer`).
