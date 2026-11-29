@@ -2415,3 +2415,54 @@ jamais n'est pas un garde testé ; celui-ci l'est.
 ⛔ Aucune publication YouTube. ⛔ Rien poussé. ⭐ **Et l'ordre est sûr** : une clé au
 registre non déployée ne donne aucun bouton, alors qu'une ligne de `notion_ressources`
 écrite trop tôt en donnerait un **mort**. C'est pour ça qu'elle est en dernier.
+
+## 16.6 ⛔⛔ JE ME SUIS TROMPÉ SUR LE RETARD DU REGISTRE — et la faute est dans la RÉFÉRENCE
+
+J'avais contredit le chef d'orchestre : il annonçait **175 clés de retard sur `main`**,
+j'avais mesuré « zéro retard, et 150 clés d'avance ». ⭐⭐ **C'est lui qui avait raison,
+et ma mesure était fausse pour une raison qui vaut d'être retenue.**
+
+| ce que j'ai comparé | clés | retard de `poste2` |
+|---|---|---|
+| `main` — la branche **locale** | 2 008 | **0** ← ma mesure, fausse |
+| `origin/main` — la **vraie** branche distante | **2 333** | **175** ← le chiffre du chef, juste |
+
+⛔ **La branche `main` locale datait du 21/11 ; `origin/main` du 29/11 à 08:24.** Huit
+jours et 325 clés d'écart. `git show main:lib/videos/videos-r2.json` lit donc un
+**souvenir du dépôt**, pas son état — et il le fait sans le moindre avertissement.
+
+⭐ **La leçon n'est pas « j'ai mal compté », c'est « j'ai bien compté la mauvaise
+chose ».** Une mesure a deux parties : l'opération et la **référence**. J'ai vérifié
+l'opération trois fois (ensembles, cardinaux, exemples) et jamais la référence. Un `git
+fetch` d'une seconde aurait tout changé. ⛔ **Dans ce dépôt, `main` tout court n'est pas
+`main` : on compare toujours à `origin/main`, après un `git fetch`.**
+
+⚠️ Et la conséquence pratique est sérieuse : **les 175 clés sont réellement en danger**
+pour tout script qui réécrit le fichier entier. L'interdit sur
+`node scripts/generer-videos-r2.mjs` est donc justifié par un chiffre réel, pas par une
+prudence de principe. ⭐ **L'écriture par union les protège par construction** : nos 8
+clés sont les **seules** que `poste2` ajoute, vérifié contre `origin/main`.
+
+✅ **Et ce qu'il annonçait par ailleurs est confirmé** : les 8 clés sont **libres** dans
+`origin/main` comme en local — vérifié une par une après le `fetch`.
+
+## 16.7 ⚠️ LE POIDS DES HD : 120,27 Mio, et non 116
+
+Mesuré octet par octet sur les huit fichiers :
+
+| | octets | Mio | Mo |
+|---|---|---|---|
+| les 4 paysages | 103 037 544 | 98,26 | 103,04 |
+| les 4 shorts | 23 070 214 | 22,00 | 23,07 |
+| **les 8 HD** | **126 107 758** | **120,27** | **126,11** |
+| + les 8 PNG et 8 `.webp` | 1 622 304 | 1,55 | 1,62 |
+| **les 24 fichiers envoyés** | **127 730 062** | **121,81** | **127,73** |
+
+⭐ **Le garde demandé est donc satisfait** : l'essai à blanc annonçait **121,813 Mio**,
+soit exactement les 8 HD **plus** les 16 images, à 0,00 Mio près. L'écart entre le total
+envoyé et les HD seuls est de **1,55 Mio** — il est entièrement expliqué, et il ne
+cache aucun `_muet.mp4` ni aucun brouillon `-ql`.
+⚠️ Le chiffre de 116 Mo annoncé dans la consigne ne correspond ni aux Mio (120,27) ni
+aux Mo (126,11). ⛔ Il ne change aucune décision — le garde était « beaucoup plus que
+prévu = il ramasse autre chose », et 121,81 Mio n'est pas « beaucoup plus » que 120,27 —
+mais il ne faut pas le recopier.
