@@ -55,7 +55,7 @@ FILMS['mult-defi']=function(outils){
   const finTitre=tPour-.08;
 
   /* l'herbe, la nappe ; 20 enfants en 2 rangées de 10 ; les paquets de yaourts sur la nappe */
-  const EX=i=>84+i*92, EY=[318,440], PKX=[200,420,640,860], PKY=660;
+  const EX=i=>84+i*92, EY=[350,470], PKX=[200,420,640,860], PKY=660;
   function pre(c){ c.fillStyle='#a5d8ff'; c.fillRect(0,0,1056,720); c.fillStyle='#69db7c'; c.fillRect(0,220,1056,500);
     c.strokeStyle='#51cf66'; c.lineWidth=3; for(let k=0;k<40;k++){ const x=(k*131)%1056, y=240+(k*59)%460; c.beginPath(); c.moveTo(x,y); c.lineTo(x-4,y-13); c.moveTo(x+6,y); c.lineTo(x+9,y-12); c.stroke(); }
     nappeE(c,528,610,1000,200); }
@@ -103,8 +103,8 @@ FILMS['mult-defi']=function(outils){
 
     pre(c);
     if(T<ca){ paquets(c,T,3); enfants(c,T,{});
-      if(T>=tTrois0){ bandeauE(c,528,70,760,104,entreE(T,tTrois0-.2,tTrois0+.1));
-        formuleM09p(c,T,528,70,['3','paquets','de','6','yaourts'],[tTrois0,tPaquets0,tDe0,tSix0,tYaourts0],62,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]); }
+      if(T>=tTrois0){ bandeauE(c,528,70,800,104,entreE(T,tTrois0-.2,tTrois0+.1));
+        formuleM09p(c,T,528,70,['3','paquets','de','6','yaourts'],[tTrois0,tPaquets0,tDe0,tSix0,tYaourts0],60,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc]); }
       if(T>=tVingt0){ bandeauE(c,300,170,380,92,entreE(T,tVingt0-.2,tVingt0+.1)); formuleM09p(c,T,300,170,['20','enfants'],[tVingt0,tEnfants0],58,[CRAIE.jaune,CRAIE.blanc]); }
       if(T>=tAssez0){ bandeauE(c,760,170,320,92,entreE(T,tAssez0-.2,tAssez0+.1)); ecrire(c,'assez ?',760,170,60*zoom(T,tAssez0,.4),CRAIE.jaune); }
     } else if(T<cp){ paquets(c,T,3,{lu:()=>T>=tT1?.6:0}); enfants(c,T,{});
@@ -120,7 +120,7 @@ FILMS['mult-defi']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); qa.jusque('Combien'); const phrase1=[qa('Combien de gâteaux ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien en reste-t-il ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien'),qb('en reste-t-il ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
