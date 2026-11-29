@@ -2548,4 +2548,21 @@ vidéo. ⏳ **À poser à Frédéric** : veut-il la case verticale du short sur 
 série aussi ? C'est quatre lignes dans un composant partagé par **toutes** les séries du
 coach, donc ça ne se décide pas depuis cette série.
 
+**L'ampleur, mesurée sur `origin/main`** : 826 micros servis par une vidéo, dont **765
+ont un paysage ET un short** — soit **947 shorts déclarés, servis par l'API, jamais
+montrés sur `/coach/serie`**. (43 micros n'ont qu'un short : celui-là s'affiche, par le
+repli `deLaMicro[0]`.)
+
+⛔⛔ **ET CE QUI PRÉCÈDE SE LIT DE TRAVERS SI ON S'ARRÊTE LÀ — préférer le paysage n'est
+pas un oubli, c'est le CORRECTIF d'un bug pire.** En novembre, **42 micros servaient un
+short à la place du cours** : le format n'étant pas dans l'URL, le composant prenait la
+première vidéo venue. Le `find(v => !estShort(v))` est exactement ce qui a réparé ça.
+⭐ **La question n'est donc pas « pourquoi le short est-il caché » mais « faut-il un
+SECOND bouton »**, et le choix actuel protège contre le pire des deux maux : mieux vaut
+un short invisible qu'un short servi à la place du cours.
+⛔ **Quiconque écrirait les « quatre lignes » sans garder le `find(v => !estShort(v))`
+pour le bouton principal rouvrirait le défaut des 42 micros.** C'est pour ça que cette
+ligne est écrite ici : une note qui nomme un manque sans nommer la raison du manque est
+une invitation à la régression.
+
 ⛔ Aucune publication YouTube. Le coach sert par `eleveai.fr/video/<id>`.
