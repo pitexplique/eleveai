@@ -306,6 +306,16 @@ export default function NuageAccueil() {
           priority
         />
         <p className={`font-black leading-tight text-sky-900 ${petit ? "text-base" : "text-xl lg:text-2xl"}`}>{bulleCentre}</p>
+        {/* 29/11 (Frédéric) : « mettre la notion du jour dans l'arbre ». Dans le nuage sur PC ;
+            sur téléphone, le nuage est trop petit : le bouton est juste dessous. */}
+        {!petit && cas !== "attente" ? (
+          <Link
+            href="/notion-du-jour"
+            className="pointer-events-auto mt-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-sm font-black text-white shadow-md transition hover:scale-105 hover:bg-emerald-800 lg:text-base"
+          >
+            <span aria-hidden>☀️</span> La notion du jour
+          </Link>
+        ) : null}
       </div>
     </div>
   );
@@ -422,6 +432,15 @@ export default function NuageAccueil() {
       {/* Téléphone : le nuage, puis les bulles en grosse liste. */}
       <div className="sm:hidden">
         <div className="rounded-3xl bg-sky-100/80 py-2">{nuage(true)}</div>
+        {cas !== "attente" ? (
+          <Link
+            href="/notion-du-jour"
+            className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-emerald-700 px-4 py-3 text-base font-black text-white shadow-md hover:bg-emerald-800"
+          >
+            <span aria-hidden>☀️</span> La notion du jour
+            <span className="font-bold text-emerald-100">· 10 min</span>
+          </Link>
+        ) : null}
         <ul className="mt-3 grid min-h-[13rem] grid-cols-2 gap-2">
           {places.map((c) => (
             <li key={c.titre}>{bouton(c, "h-full")}</li>
