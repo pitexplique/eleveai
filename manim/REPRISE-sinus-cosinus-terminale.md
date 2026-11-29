@@ -1698,6 +1698,71 @@ en dessous du seuil de 2 s, et c'est ce qu'on attendait de l'arrondi 15 i/s cont
 ⛔ Un seuil qu'aucune mesure n'approche n'a pas encore prouvé qu'il sert : il servira le
 jour où un clip manquera, et ce jour-là l'écart se comptera en secondes, pas en dixièmes.
 
+## 13.7 ⛔⛔ E3 : UN DÉFAUT QUE LES CINQ CONTRÔLES NE PEUVENT PAS VOIR
+
+Le premier HD de E3 est passé les cinq contrôles au vert (435,23 s contre 434,80 en
+`-ql`, écart 0,44 s · 1920×1080 · aac · frais · 0 bord). **Il a quand même été jeté et
+refait**, et le défaut venait de ma propre correction du § 12.4.
+
+### Ce que j'avais cassé en réparant
+
+Sur `04b-reponse`, j'avais posé **tout** le bloc de conclusion — « √2/2 + √2/2 = √2 » /
+« le 1,41 de Thomas » — sur `au_fin("Le 1,41 de Thomas")`, pour tuer 1,42 s d'avance sur
+le « 1,41 ». Or cette phrase est la **dernière du clip** : sa marque tombe à 30,33 s sur
+31,52. Mesuré sur le HD : le bloc ne restait plus que **1,67 s à l'écran au lieu de
+4,49**. C'est la conclusion de l'écran, celle qui renvoie au 1,41 de Thomas de l'ouverture
+— deux lignes en 1,67 s ne se lisent pas.
+
+⭐⭐ **LA LEÇON, ET ELLE VAUT POUR TOUTE LA MAISON : j'ai optimisé une mesure sans
+regarder ce qu'elle coûtait à l'autre.** L'avance est passée de 1,42 s à 0, et le temps de
+lecture de 4,49 s à 1,67 s. Les deux chiffres sont vrais ; un seul était sous les yeux.
+⛔ **Un chiffre qui s'améliore ne dit pas que le reste n'a pas empiré.**
+
+### ⛔⛔ Et les cinq contrôles étaient AVEUGLES, par construction
+
+Durée, résolution, audio, fraîcheur, bords : aucun ne mesure **combien de temps un bloc
+reste lisible**. Ce n'est pas un défaut du fichier, c'est un défaut de rythme.
+⚠️ La planche `-ql` ne le voit pas non plus : elle montre la **dernière image** de chaque
+écran, donc le bloc y est présent, parfaitement posé. Le dry run ne le voit pas davantage :
+il compte les avances et les retards, pas les durées d'affichage.
+⭐ **Ce qui l'a trouvé, c'est d'avoir regardé le HD à un instant choisi (159 s) et d'avoir
+été surpris que le bloc n'y soit pas.** Puis de mesurer au lieu de hausser les épaules.
+
+### La mesure sur les HUIT recalages — c'est un cas, pas une famille
+
+Temps restant à l'écran après chacune des 8 corrections de calage du § 12.4 :
+
+| | E1 `02` | E1 `06` | E2 `05` | E3 `02` | E3 `05` | **E3 `04b`** | E3 `07b` | E4 `03` |
+|---|---|---|---|---|---|---|---|---|
+| reste du **clip de voix** | 5,78 s | 17,98 s | 30,42 s | 28,69 s | 39,99 s | **1,19 s** | 8,62 s | 3,46 s |
+
+⚠️⚠️ **ET CETTE LIGNE N'EST PAS LA BONNE MESURE — deux chiffres circulaient pour le même
+cas, 1,19 s et 1,67 s, et je n'avais pas dit lequel mesurait quoi.** Les deux sont vrais :
+
+| | ce que c'est | pour E3 `04b` |
+|---|---|---|
+| **1,19 s** | ce qu'il reste du **CLIP DE VOIX** (`durée − instant du repère`) | la ligne ci-dessus |
+| **1,67 s** | ce qu'il reste **À L'ÉCRAN** (borne `ECRAN` suivante − apparition) | **la bonne** |
+
+L'écart est le `attendre_voix(marge)` : l'écran tient **0,48 s de plus que la voix**.
+⛔ **C'est le temps À L'ÉCRAN qui décide de la lisibilité**, donc c'est lui l'étalon, et
+c'est lui qui va dans l'instrument. Les huit chiffres ci-dessus sont dans l'autre
+convention : ils sous-estiment tous d'une marge d'écran.
+
+⭐ **Un seul tombe sous 2 s.** Les sept autres laissent 3,4 à 40 s. ⛔ Et je ne l'aurais
+pas su sans le mesurer : rien ne distinguait ce recalage des sept autres à la lecture du
+code. **Quand on corrige une famille, on mesure la famille entière, pas le cas qui a
+crié.**
+
+### La correction : « une ligne, un repère »
+
+C'est la règle de la maison, et elle règle les deux mesures à la fois. La première ligne
+est posée sur `au_fin("c'est-à-dire racine de 2")` — **aucune avance, puisque c'est
+exactement ce que la voix énonce à cet instant** — et elle retrouve ses **4,51 s**. La
+seconde, quatre mots qui renvoient au 1,41 du début, paraît sur sa propre phrase (1,69 s).
+Dry run après correction : 15 écrans, 0 bord, 0 serré, **aucune avance nouvelle**,
+0 repère qui recule.
+
 ## 13.4 ⛔ CE QUI RESTE
 
 1. **Les sept autres HD, un par un**, lancés par le chef d'orchestre. Après chacun :
@@ -1710,3 +1775,81 @@ jour où un clip manquera, et ce jour-là l'écart se comptera en secondes, pas 
    le déploiement, les URL en 200 — et **en tout dernier** `notion_ressources`.
 
 ⛔ Toujours rien poussé, rien sur R2, rien au registre, aucune publication YouTube.
+
+---
+
+# 14. L'INSTRUMENT DE TEMPS DE LECTURE (29/11, fin d'après-midi)
+
+`manim/poste2/temps-de-lecture-trigo.py`
+
+## 14.1 L'angle mort qu'il comble
+
+`AUDIT-AVANCE` mesure si un bloc paraît **trop tôt**. **Personne ne mesurait s'il reste
+assez longtemps.** Un écran peut être parfaitement synchronisé et illisible — c'est ce
+que mon remède du § 13.7 avait produit, et **les cinq contrôles du HD étaient au vert**
+sur ce rendu. Nos contrôles vérifient qu'un fichier est conforme ; aucun ne vérifiait
+qu'il est lisible.
+
+## 14.2 ⭐⭐ Le critère est un DÉBIT, pas une durée
+
+Un seuil en secondes punit les blocs courts et laisse passer les longs — l'inverse de ce
+qu'il faut. « le 1,41 de Thomas » tient 1,69 s et se lit (4 mots) ; le bloc fautif tenait
+1,67 s et ne se lisait pas (9 mots). On mesure donc **mots / seconde à l'écran**.
+
+- **Règle de comptage** : découpage sur les blancs. Un symbole isolé (`+`, `=`, `≤`)
+  compte pour un mot : il se déchiffre comme un mot. ⛔ La changer oblige à refaire l'étalon.
+- **Temps à l'écran** = borne `ECRAN` suivante (lue au dry run) − instant d'apparition
+  (marque de la voix). ⛔ Pas « ce qu'il reste du clip » : l'écran tient après la voix.
+- Blocs de moins de 3 mots ignorés — un « 1/2 » posé sur le cercle se voit, il ne se lit pas.
+
+**L'étalon** (`--etalonner`), sur le cas réel du § 13.7 :
+
+| | mots | à l'écran | débit | |
+|---|---|---|---|---|
+| AVANT, les 2 lignes d'un coup | 9 | 1,67 s | **5,38** | ⛔ crie |
+| APRÈS, ligne 1 | 5 | 4,49 s | 1,11 | silence |
+| APRÈS, ligne 2 | 4 | 1,67 s | 2,39 | silence |
+
+Seuil **3,0 mots/s**, posé dans la marge réelle 2,40 — 5,38.
+
+## 14.3 ⛔⛔ « 0 bloc » SUR LES QUATRE SHORTS ÉTAIT UN FAUX SILENCE
+
+Premier jet : l'outil ne lisait que `self.t("…")`, et les shorts n'en écrivent pas — leurs
+textes passent par `self.para([…])` et par le helper de socle `self.commentaire(voix,
+[(texte, couleur), …])`. Il annonçait donc **« 0 bloc »** sur les quatre.
+⛔ **Un zéro qui vient de n'avoir rien regardé**, et il aurait servi à valider trois HD
+déjà rendus. Corrigé : les chaînes imbriquées dans les listes et tuples sont récoltées, et
+un bloc posé **sans aucun repère** (le cas de tous les écrans de short) est mesuré depuis
+l'ouverture de son écran. Les quatre shorts passent de « 0 bloc » à 3-4 blocs chacun.
+
+## 14.4 Ce que la mesure donne, sur 160 blocs
+
+| | blocs | pire débit |
+|---|---|---|
+| E1 | 25 | 1,63 ✅ |
+| E2 | 38 | **3,23** ⛔ (`08-rediger`) |
+| E3 | 42 | **3,35** ⛔ (`02-idee`) |
+| E4 | 42 | **5,04** ⛔ (5 blocs) |
+| S1 · S2 · S3 · S4 | 3 · 4 · 3 · 3 | 1,18 · 1,46 · 1,15 · 1,06 ✅ |
+
+⭐⭐ **Et c'est la démonstration du reproche du chef d'orchestre** : mes 8 recalages du
+§ 13.7 n'annonçaient **aucun** de ces 7 blocs. Un échantillon pris là où on a déjà
+travaillé ne dit rien de la population. C'est la faute des 8 shorts, commise à mon tour.
+
+## 14.5 ⚠️ CE QUE L'ÉTALON JUSTIFIE, ET CE QU'IL NE JUSTIFIE PAS
+
+⛔ **Les 7 ne sont pas 7 défauts prouvés.** Le seul cas dont on SAIT qu'il était illisible
+est à **5,38**. Le pire cas dont on sait qu'il se lit est à **2,40**. Entre les deux,
+l'étalon ne dit rien — et cinq des sept tombent dans cette zone grise (3,05 à 3,48).
+
+| | débit | ce que l'étalon permet d'en dire |
+|---|---|---|
+| E4 `03-theoreme` (14 mots / 2,78 s) | **5,04** | ⛔ au-dessus du défaut connu : à corriger |
+| E4 `05-appliquer` (8 mots / 1,62 s) | **4,93** | ⛔ idem |
+| E4 `08-rediger` · E4 `04b` · E4 `03` · E3 `02-idee` · E2 `08-rediger` | 3,05 à 3,48 | ⚠️ **zone grise** : à regarder, pas à corriger sur la foi du seuil |
+
+⭐ **Conséquence pratique, et elle tombe bien** : les deux cas forts sont dans **E4**, qui
+n'est pas encore rendu en HD — les corriger ne coûte rien. Les deux cas gris de E2 et E3
+sont dans des HD déjà rendus, et **l'étalon ne justifie pas de les refaire**.
+⏳ **Ce qui manque pour trancher la zone grise** : un jugement humain sur un cas à 3,2
+mots/s. C'est Frédéric, pas un seuil.

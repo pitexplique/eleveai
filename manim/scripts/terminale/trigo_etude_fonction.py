@@ -333,12 +333,28 @@ class TrigoEtudeFonction(EcransTrigo):
         # silence, et les deux lignes étaient illisibles. ⭐ Un bloc qu'on veut lire
         # se pose plus haut, il ne se rapetisse pas. Et un seul `col` : `pile()` en
         # fait déjà un, le second ne servait qu'à redescendre le bloc.
-        # ⭐ Le bloc finit par « le 1,41 de Thomas », qui est la DERNIÈRE phrase du
-        # clip : l'extrait va jusque-là, sinon le 1,41 paraît 1,42 s trop tôt.
+        # ⛔⛔ UNE LIGNE, UN REPÈRE — ET C'EST UNE CORRECTION DE MA PROPRE CORRECTION.
+        # Premier jet : tout le bloc posé sur `au_fin("Le 1,41 de Thomas")`, pour tuer
+        # 1,42 s d'avance sur le « 1,41 ». Mesuré après coup sur le HD : cette phrase
+        # est la DERNIÈRE du clip, sa marque tombe à 30,33 s sur 31,52, et le bloc —
+        # qui est la CONCLUSION de l'écran — ne restait plus que **1,67 s** à l'écran
+        # au lieu de 4,49. ⚠️ J'avais optimisé une mesure (l'avance) sans regarder ce
+        # qu'elle coûtait à l'autre (le temps de lecture). Deux lignes en 1,67 s ne se
+        # lisent pas.
+        # ⭐ Le remède est la règle de la maison, et elle règle les deux à la fois :
+        # chaque ligne a SON repère. La première est posée quand la voix dit « c'est-
+        # à-dire racine de 2 » — donc aucune avance, puisque c'est exactement ce
+        # qu'elle énonce — et elle reste 4,49 s. La seconde, quatre mots qui renvoient
+        # au 1,41 du début, paraît sur sa propre phrase.
+        # ⚠️ Mesuré sur les 8 recalages de cette passe : c'est le SEUL qui tombait
+        # sous 2 s (les autres laissent 3,4 à 40 s). Ce n'est pas une famille.
+        l1 = self.t("√2/2 + √2/2 = √2", 34, VERT_OK)
+        l2 = self.t("le 1,41 de Thomas", 28, VERT_OK)
+        self.pile([l1, l2], -1.5, xl=1.0)
+        self.au_fin("c'est-à-dire racine de 2")
+        self.play(FadeIn(l1, scale=1.1))
         self.au_fin("Le 1,41 de Thomas")
-        bloc = self.pile([self.t("√2/2 + √2/2 = √2", 34, VERT_OK),
-                          self.t("le 1,41 de Thomas", 28, VERT_OK)], -1.5, xl=1.0)
-        self.play(FadeIn(bloc, scale=1.1))
+        self.play(FadeIn(l2, scale=1.1))
         self.attendre_voix(marge=0.5)
 
     # ── 05 ──────────────────────────────────────────────────────────────────
