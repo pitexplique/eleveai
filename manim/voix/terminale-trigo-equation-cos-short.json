@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Combien de fois un point qui tourne passe-t-il à la même hauteur ?",
+  "01-image": "Voilà le cercle, et le point qui tourne. Sa hauteur, c'est le sinus. Traçons l'horizontale à un demi. Elle coupe le cercle en 2 points, symétriques par rapport à l'axe vertical : pi sur 6, et 5 pi sur 6. Et le un demi n'est pas tombé du ciel : c'est le triangle équilatéral, couché.",
+  "02-question": "Question ! Sinus de x égale un demi, sur l'intervalle de 0 à pi sur 2. Il y a : A : deux, comme toujours. B : aucune solution. C : une seule. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C. 5 pi sur 6 est bien une solution de l'équation — mais il est en dehors de l'intervalle. Il ne reste que pi sur 6. On résout sur le cercle, puis on trie avec l'intervalle.",
+  "03-commentaire": "À toi. Sinus de x égale 1, sur l'intervalle de 0 à 2 pi : combien de solutions ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}

@@ -29,6 +29,13 @@
 //   auto_alg_equation_quotient     | a/x = b                      | la VALEUR INTERDITE
 //   auto_alg_inequation            | ax + b > c                   | diviser par un NÉGATIF
 //
+// ── LOT 2 (29/11/2026) : `auto_signe_expression` et `auto_formules` ──────────
+//   auto_alg_produit_nul           | (ax+b)(cx−d) = 0             | le facteur $x$ SEUL
+//   auto_alg_signe_premier_degre   | où ax+b est-elle positive ?  | où elle S'ANNULE
+//   auto_alg_signe_factorisee      | l'intervalle où c'est négatif| TESTER quatre valeurs
+//   auto_alg_litteral              | un trinôme en $x$            | DEUX lettres, dont une < 0
+//   auto_alg_application_formule   | $R = U^2/P$ (Antilles)       | $E = \frac{1}{2}mv^2$, deux pièges
+//
 // ⛔ LES RÈGLES DE LA MAISON, toutes vérifiées à l'exécution ensuite :
 // · toute réponse qui est une EXPRESSION passe en QCM — « 4x^2-20x+25 » et
 //   « 25-20x+4x² » sont la même réponse pour un élève et deux chaînes pour la
@@ -456,6 +463,11 @@ export const automatismesAlgebreRenfortBank: TutorBankItemV4[] = [
       const signeSolution = large ? "\\leqslant" : "<";
       const signeFaux = large ? "\\geqslant" : ">";
       const correct = `$x ${signeSolution} ${fr(borne)}$`;
+      /* ⚠️ La valeur du contrôle final ne doit pas tomber sur 0 ni 1 : le
+         calcul resterait juste, mais « $-2 \times 1 + 5$ » se lit mal et
+         n'apprend rien. Trouvé par `scripts/relire-seconds-items.ts --controle`
+         dès son premier passage. Toute valeur sous la borne convient. */
+      const controle = borne - 1 === 0 || borne - 1 === 1 ? borne - 4 : borne - 1;
       return {
         text: `Résous l'inéquation $-${a}x + ${b} ${signeEnonce} ${fr(c)}$.`,
         format: "qcm",
@@ -474,8 +486,259 @@ export const automatismesAlgebreRenfortBank: TutorBankItemV4[] = [
           `$-${a}x ${signeEnonce} ${fr(c)} - ${b}$, soit $-${a}x ${signeEnonce} ${fr(c - b)}$. ` +
             `On divise par $-${a}$, qui est NÉGATIF : le sens s'inverse, et $x ${signeSolution} ${fr(borne)}$.`,
           `L'ensemble des solutions est $x ${signeSolution} ${fr(borne)}$. ` +
-            `Contrôle : pour $x = ${fr(borne - 1)}$, $-${a} \\times ${fr(borne - 1)} + ${b} = ${fr(-a * (borne - 1) + b)}$, ` +
+            `Contrôle : pour $x = ${fr(controle)}$, $-${a} \\times (${fr(controle)}) + ${b} = ${fr(-a * controle + b)}$, ` +
             `bien ${large ? "supérieur ou égal" : "supérieur"} à $${fr(c)}$.`
+        ),
+      };
+    },
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════
+     auto_alg_produit_nul — LE FACTEUR $x$ TOUT SEUL
+     ═══════════════════════════════════════════════════════════════════
+     L'item 1 résout $(ax+b)(cx-d) = 0$ : deux binômes, deux solutions, et
+     l'élève les cherche toutes les deux. Ici l'un des facteurs est $x$ seul —
+     et c'est la solution $x = 0$ qu'on oublie, parce qu'elle ne demande aucun
+     calcul. Le leurre n°1 est exactement cet oubli. */
+  {
+    kind: "template",
+    id: "premiere_auto_produit_nul_tpl_2",
+    niveau: "premiere",
+    matiere: "maths",
+    notionId: "auto_signe_expression",
+    microId: "auto_alg_produit_nul",
+    difficulty: 3,
+    theme: "neutral",
+    hint: "Il y a bien DEUX facteurs : $x$ en est un. Un produit est nul dès que l'un des deux s'annule.",
+    tags: [...TAGS, "produit-nul", "qcm"],
+    generate: () => {
+      const a = pick([2, 3, 4, 5] as const);
+      const racine = pick([-4, -3, -2, 2, 3, 6] as const);
+      // x(ax − a·racine) = 0 : solutions 0 et racine.
+      const b = -a * racine;
+      const facteur = `${a}x ${b >= 0 ? "+" : "-"} ${Math.abs(b)}`;
+      const correct = `$\\{0 \\, ; \\, ${fr(racine)}\\}$`;
+      return {
+        text: `Résous l'équation $x(${facteur}) = 0$.`,
+        format: "qcm",
+        choices: makeChoices(correct, [
+          // On a oublié que $x = 0$ annule le produit : LE piège.
+          `$\\{${fr(racine)}\\}$`,
+          // On a vu le facteur x et arrêté là.
+          "$\\{0\\}$",
+          // Le signe de la racine.
+          `$\\{0 \\, ; \\, ${fr(-racine)}\\}$`,
+        ]),
+        expected: [correct],
+        comparator: "mcq_exact",
+        explanation: exp(
+          "Un produit de facteurs est nul si et seulement si l'un au moins de ses facteurs est nul.",
+          "On traite les DEUX facteurs, y compris celui qui s'écrit simplement $x$.",
+          `Soit $x = 0$, soit $${facteur} = 0$, c'est-à-dire $${a}x = ${fr(-b)}$ donc $x = ${fr(racine)}$.`,
+          `Les solutions sont $0$ et $${fr(racine)}$. Oublier $0$ coûte la moitié de la réponse : ` +
+            `le facteur $x$ est un facteur comme un autre.`
+        ),
+      };
+    },
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════
+     auto_alg_signe_premier_degre — OÙ L'EXPRESSION S'ANNULE
+     ═══════════════════════════════════════════════════════════════════
+     L'item 1 demande l'intervalle de positivité (un raisonnement sur le signe
+     de $a$). Celui-ci demande la racine elle-même : c'est le calcul qui vient
+     AVANT, et il se fait de tête. Réponse numérique, donc `short` — aucun
+     risque de frappe. */
+  {
+    kind: "template",
+    id: "premiere_auto_signe_premier_degre_tpl_2",
+    niveau: "premiere",
+    matiere: "maths",
+    notionId: "auto_signe_expression",
+    microId: "auto_alg_signe_premier_degre",
+    difficulty: 2,
+    theme: "neutral",
+    hint: "On résout $ax + b = 0$ : c'est la valeur où l'expression change de signe.",
+    tags: [...TAGS, "signe", "short"],
+    generate: () => {
+      const a = pick([2, 3, 4, 5, -2, -3, -4] as const);
+      const racine = pick([-5, -3, -2, -1, 1, 2, 3, 4] as const);
+      // ax + b = 0 en x = racine  ⇔  b = −a·racine
+      const b = -a * racine;
+      /* Le coefficient est toujours écrit : il ne vaut jamais ±1 dans la liste
+         ci-dessus, et `tsc` refuse le test qui le prétendrait. */
+      const expr = `${fr(a)}x ${b >= 0 ? "+" : "-"} ${Math.abs(b)}`;
+      return {
+        text:
+          `Pour quelle valeur de $x$ l'expression $${expr}$ s'annule-t-elle ? ` +
+          `(réponds par un nombre)`,
+        format: "short",
+        expected: [fr(racine)],
+        comparator: "number_equal",
+        explanation: exp(
+          "Une expression du premier degré $ax + b$ s'annule en une seule valeur, et c'est là qu'elle change de signe.",
+          "On pose $ax + b = 0$, on isole $x$, on divise par $a$ — sans oublier son signe.",
+          `$${expr} = 0$ donne $${fr(a)}x = ${fr(-b)}$, donc $x = \\dfrac{${fr(-b)}}{${fr(a)}} = ${fr(racine)}$.`,
+          `L'expression s'annule en $x = ${fr(racine)}$. ` +
+            `Elle est ${a > 0 ? "NÉGATIVE avant et POSITIVE après" : "POSITIVE avant et NÉGATIVE après"}, ` +
+            `puisque $a = ${fr(a)}$ est ${a > 0 ? "positif" : "négatif"}.`
+        ),
+      };
+    },
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════
+     auto_alg_signe_factorisee — TESTER, PLUTÔT QUE RAISONNER
+     ═══════════════════════════════════════════════════════════════════
+     L'item 1 fait donner l'intervalle où le produit est négatif. Ici on part de
+     quatre valeurs et on cherche celle qui convient : un geste de contrôle, pas
+     de résolution — exactement ce qu'on fait en QCM quand on doute.
+     ⭐ Un des leurres est une RACINE : le produit y vaut zéro, qui n'est pas
+     négatif. C'est la confusion que l'intervalle fermé entretient. */
+  {
+    kind: "template",
+    id: "premiere_auto_signe_factorisee_tpl_2",
+    niveau: "premiere",
+    matiere: "maths",
+    notionId: "auto_signe_expression",
+    microId: "auto_alg_signe_factorisee",
+    difficulty: 3,
+    theme: "neutral",
+    hint: "Un produit de deux facteurs est négatif quand les deux facteurs sont de SIGNES CONTRAIRES. Et zéro n'est pas négatif.",
+    tags: [...TAGS, "signe", "qcm"],
+    generate: () => {
+      // Deux racines entières, écartées d'au moins 3 pour qu'il reste une
+      // valeur entière STRICTEMENT à l'intérieur, et deux à l'extérieur.
+      const r1 = pick([-5, -4, -3, -2, -1] as const);
+      /* ⚠️ On écarte l'écart qui ferait tomber la seconde racine sur zéro :
+         le facteur s'écrirait « (x - 0) », qu'aucun énoncé ne devrait montrer. */
+      const r2 = r1 + pick(([3, 4, 5, 6] as const).filter((e) => r1 + e !== 0));
+      const dedans = r1 + 1 + Math.floor(Math.random() * (r2 - r1 - 1));
+      const ecrire = (r: number) => `(x ${r >= 0 ? "-" : "+"} ${Math.abs(r)})`;
+      const produit = `${ecrire(r1)}${ecrire(r2)}`;
+      const correct = `$x = ${fr(dedans)}$`;
+      return {
+        text:
+          `Pour laquelle de ces valeurs le produit $${produit}$ est-il NÉGATIF ?`,
+        format: "qcm",
+        choices: makeChoices(correct, [
+          // Une racine : le produit y vaut 0, donc il n'est PAS négatif.
+          `$x = ${fr(r2)}$`,
+          // À gauche des deux racines : les deux facteurs sont négatifs.
+          `$x = ${fr(r1 - 2)}$`,
+          // À droite des deux : les deux facteurs sont positifs.
+          `$x = ${fr(r2 + 2)}$`,
+        ]),
+        expected: [correct],
+        comparator: "mcq_exact",
+        explanation: exp(
+          "Un produit de deux nombres est négatif exactement quand ces deux nombres sont de signes contraires.",
+          "Pour chaque valeur proposée, on regarde le signe des DEUX facteurs — ou l'on se souvient que le produit n'est négatif qu'ENTRE les deux racines.",
+          `Les facteurs s'annulent en $${fr(r1)}$ et $${fr(r2)}$. Pour $x = ${fr(dedans)}$ : ` +
+            `$${fr(dedans)} ${r1 >= 0 ? "-" : "+"} ${Math.abs(r1)} = ${fr(dedans - r1)}$ (positif) et ` +
+            `$${fr(dedans)} ${r2 >= 0 ? "-" : "+"} ${Math.abs(r2)} = ${fr(dedans - r2)}$ (négatif) : ` +
+            `le produit est négatif.`,
+          `Seul $x = ${fr(dedans)}$ convient : le produit est négatif pour $${fr(r1)} < x < ${fr(r2)}$. ` +
+            `En $x = ${fr(r2)}$ il vaut $0$, et $0$ n'est pas négatif.`
+        ),
+      };
+    },
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════
+     auto_alg_litteral — DEUX LETTRES, ET L'UNE EST NÉGATIVE
+     ═══════════════════════════════════════════════════════════════════
+     L'item 1 évalue un trinôme en $x$ : une seule lettre, et le piège est le
+     carré d'un négatif. Ici il y a deux lettres à remplacer, dont une valeur
+     négative derrière un signe « − » : c'est le double signe qui se joue, et
+     les formules littérales du BO en sont pleines. */
+  {
+    kind: "template",
+    id: "premiere_auto_litteral_tpl_2",
+    niveau: "premiere",
+    matiere: "maths",
+    notionId: "auto_formules",
+    microId: "auto_alg_litteral",
+    difficulty: 3,
+    theme: "neutral",
+    hint: "Soustraire un nombre négatif, c'est ajouter son opposé. Mets les valeurs entre parenthèses avant de calculer.",
+    tags: [...TAGS, "litteral", "short"],
+    generate: () => {
+      const p = pick([2, 3, 4, 5] as const);
+      const q = pick([2, 3, 4, 6] as const);
+      const a = pick([2, 3, 4, 5, 7] as const);
+      const b = pick([-6, -5, -4, -3, -2] as const); // toujours négatif : c'est le piège
+      const valeur = p * a - q * b;
+      return {
+        text:
+          `Calcule la valeur de $${p}a - ${q}b$ pour $a = ${fr(a)}$ et $b = ${fr(b)}$. ` +
+          `(réponds par un nombre)`,
+        format: "short",
+        expected: [fr(valeur)],
+        comparator: "number_equal",
+        explanation: exp(
+          "Évaluer une expression littérale, c'est remplacer chaque lettre par sa valeur, puis calculer.",
+          "On écrit les valeurs ENTRE PARENTHÈSES : cela évite de perdre un signe quand elles sont négatives.",
+          `$${p}a - ${q}b = ${p} \\times ${fr(a)} - ${q} \\times (${fr(b)}) = ${fr(p * a)} - (${fr(q * b)}) = ` +
+            `${fr(p * a)} + ${fr(-q * b)} = ${fr(valeur)}$.`,
+          `La valeur est $${fr(valeur)}$. ⚠️ Soustraire $${fr(q * b)}$, qui est négatif, AUGMENTE le résultat : ` +
+            `l'erreur courante donne $${fr(p * a + q * b)}$.`
+        ),
+      };
+    },
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════
+     auto_alg_application_formule — DEUX PIÈGES DANS LA MÊME FORMULE
+     ═══════════════════════════════════════════════════════════════════
+     L'item 1 applique $R = \dfrac{U^2}{P}$, la formule des Antilles : un seul
+     piège, le carré. Ici $E = \frac{1}{2}mv^2$ en porte deux — le carré ET le
+     facteur $\frac{1}{2}$ —, et l'ordre des opérations compte. Tous les
+     nombres sont choisis pour un calcul de tête, l'épreuve étant sans
+     calculatrice. */
+  {
+    kind: "template",
+    id: "premiere_auto_application_formule_tpl_2",
+    niveau: "premiere",
+    matiere: "maths",
+    notionId: "auto_formules",
+    microId: "auto_alg_application_formule",
+    difficulty: 3,
+    theme: "neutral",
+    hint: "On élève au carré d'abord, on multiplie ensuite, et on divise par 2 en dernier.",
+    tags: [...TAGS, "formule", "short"],
+    generate: () => {
+      /* ⚠️ CHAQUE MOBILE PORTE SES MASSES PLAUSIBLES. En tirant la masse
+         indépendamment, on obtenait « un ballon de 20 kg » : juste au calcul,
+         faux au monde. Un énoncé invraisemblable fait douter l'élève de sa
+         lecture, pas de son calcul. */
+      const MOBILES = [
+        { quoi: "un ballon", unite: "kg", masses: [2, 4] },
+        { quoi: "un vélo chargé", unite: "kg", masses: [20] },
+        { quoi: "un chariot", unite: "kg", masses: [10, 20] },
+        { quoi: "un drone", unite: "kg", masses: [2, 4, 6] },
+      ] as const;
+      const m = pick(MOBILES);
+      const masse = pick(m.masses);
+      const v = pick([2, 4, 6, 10] as const);
+      const e = 0.5 * masse * v * v;
+      return {
+        text:
+          `L'énergie cinétique d'un objet vaut $E = \\dfrac{1}{2}mv^2$, ` +
+          `où $m$ est la masse en kilogrammes et $v$ la vitesse en mètres par seconde. ` +
+          `Combien vaut $E$ pour ${m.quoi} de $${masse}$ ${m.unite} lancé à $${v}$ m/s ? ` +
+          `(réponds par un nombre, en joules)`,
+        format: "short",
+        expected: [fr(e)],
+        comparator: "number_equal",
+        explanation: exp(
+          "Appliquer une formule, c'est remplacer chaque lettre par sa valeur en respectant les priorités de calcul.",
+          "D'abord le carré de la vitesse, puis le produit par la masse, et la division par 2 en dernier.",
+          `$E = \\dfrac{1}{2} \\times ${masse} \\times ${v}^2 = \\dfrac{1}{2} \\times ${masse} \\times ${v * v} = ` +
+            `\\dfrac{${masse * v * v}}{2} = ${fr(e)}$.`,
+          `L'énergie vaut $${fr(e)}$ joules. ⚠️ Deux pièges : $v^2$ n'est pas $2v$ ` +
+            `(on aurait trouvé $${fr(0.5 * masse * 2 * v)}$), et le $\\frac{1}{2}$ ne s'oublie pas ` +
+            `(on aurait trouvé $${fr(masse * v * v)}$).`
         ),
       };
     },

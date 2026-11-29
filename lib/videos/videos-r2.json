@@ -17766,7 +17766,7 @@
  "terminale-espace-defi": {
   "fichier": "terminale/maths/geometrie/espace-defi/eleveai-maths-terminale-espace-defi.mp4",
   "poster": "terminale/maths/geometrie/espace-defi/eleveai-maths-terminale-espace-defi.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/espace-defi/eleveai-maths-terminale-espace-defi.vignette.webp",
   "titre": "Trois points sont toujours coplanaires : ça ne prouve rien · Exercice type bac · Tle spé",
   "short": false,
   "youtube": null,
@@ -17775,7 +17775,7 @@
  "terminale-espace-droite-parametrique": {
   "fichier": "terminale/maths/geometrie/espace-droite-parametrique/eleveai-maths-terminale-espace-droite-parametrique.mp4",
   "poster": "terminale/maths/geometrie/espace-droite-parametrique/eleveai-maths-terminale-espace-droite-parametrique.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/espace-droite-parametrique/eleveai-maths-terminale-espace-droite-parametrique.vignette.webp",
   "titre": "Un point, une direction, un curseur — Représentation paramétrique · Tle spé",
   "short": false,
   "youtube": "DfvqKivFpLw",
@@ -17784,7 +17784,7 @@
  "terminale-espace-plan-equation": {
   "fichier": "terminale/maths/geometrie/espace-plan-equation/eleveai-maths-terminale-espace-plan-equation.mp4",
   "poster": "terminale/maths/geometrie/espace-plan-equation/eleveai-maths-terminale-espace-plan-equation.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/espace-plan-equation/eleveai-maths-terminale-espace-plan-equation.vignette.webp",
   "titre": "Une seule ligne décrit un plan entier — Équation cartésienne · Tle spé",
   "short": false,
   "youtube": "_oGj9PSrqzI",
@@ -17793,7 +17793,7 @@
  "terminale-espace-position-relative": {
   "fichier": "terminale/maths/geometrie/espace-position-relative/eleveai-maths-terminale-espace-position-relative.mp4",
   "poster": "terminale/maths/geometrie/espace-position-relative/eleveai-maths-terminale-espace-position-relative.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/espace-position-relative/eleveai-maths-terminale-espace-position-relative.vignette.webp",
   "titre": "Deux droites qui ne se croisent jamais, sans être parallèles — Positions relatives · Tle spé",
   "short": false,
   "youtube": "fPcUu7aTfQc",
@@ -17802,7 +17802,7 @@
  "terminale-espace-repere-coordonnees": {
   "fichier": "terminale/maths/geometrie/espace-repere-coordonnees/eleveai-maths-terminale-espace-repere-coordonnees.mp4",
   "poster": "terminale/maths/geometrie/espace-repere-coordonnees/eleveai-maths-terminale-espace-repere-coordonnees.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/espace-repere-coordonnees/eleveai-maths-terminale-espace-repere-coordonnees.vignette.webp",
   "titre": "Le cube où tout vaut 0 ou 1 — Coordonnées dans l'espace · Tle spé",
   "short": false,
   "youtube": "E3Lhg5Nx5Hw",
@@ -17811,7 +17811,7 @@
  "terminale-espace-vecteurs": {
   "fichier": "terminale/maths/geometrie/espace-vecteurs/eleveai-maths-terminale-espace-vecteurs.mp4",
   "poster": "terminale/maths/geometrie/espace-vecteurs/eleveai-maths-terminale-espace-vecteurs.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/espace-vecteurs/eleveai-maths-terminale-espace-vecteurs.vignette.webp",
   "titre": "Trois nombres au lieu de deux — Vecteurs dans l'espace · Tle spé",
   "short": false,
   "youtube": "HSWJPC9hEnU",
@@ -18270,7 +18270,7 @@
  "terminale-ps-espace-angle": {
   "fichier": "terminale/maths/geometrie/ps-espace-angle/eleveai-maths-terminale-ps-espace-angle.mp4",
   "poster": "terminale/maths/geometrie/ps-espace-angle/eleveai-maths-terminale-ps-espace-angle.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/ps-espace-angle/eleveai-maths-terminale-ps-espace-angle.vignette.webp",
   "titre": "La grande diagonale d'un cube ne fait pas 45° · Calculer un angle dans l'espace · Tle spé",
   "short": false,
   "youtube": null,
@@ -18279,7 +18279,7 @@
  "terminale-ps-espace-calculer": {
   "fichier": "terminale/maths/geometrie/ps-espace-calculer/eleveai-maths-terminale-ps-espace-calculer.mp4",
   "poster": "terminale/maths/geometrie/ps-espace-calculer/eleveai-maths-terminale-ps-espace-calculer.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/ps-espace-calculer/eleveai-maths-terminale-ps-espace-calculer.vignette.webp",
   "titre": "Un produit scalaire est un NOMBRE, pas un vecteur · Le calculer dans l'espace · Tle spé",
   "short": false,
   "youtube": null,
@@ -18288,7 +18288,7 @@
  "terminale-ps-espace-defi": {
   "fichier": "terminale/maths/geometrie/ps-espace-defi/eleveai-maths-terminale-ps-espace-defi.mp4",
   "poster": "terminale/maths/geometrie/ps-espace-defi/eleveai-maths-terminale-ps-espace-defi.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/ps-espace-defi/eleveai-maths-terminale-ps-espace-defi.vignette.webp",
   "titre": "Le plan (BDE) coupe la diagonale du cube à son premier tiers · Exercice type bac · Tle spé",
   "short": false,
   "youtube": null,
@@ -18297,7 +18297,7 @@
  "terminale-ps-espace-norme-distance": {
   "fichier": "terminale/maths/geometrie/ps-espace-norme-distance/eleveai-maths-terminale-ps-espace-norme-distance.mp4",
   "poster": "terminale/maths/geometrie/ps-espace-norme-distance/eleveai-maths-terminale-ps-espace-norme-distance.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/ps-espace-norme-distance/eleveai-maths-terminale-ps-espace-norme-distance.vignette.webp",
   "titre": "10 km à plat et 1 de dénivelé ne font pas 11 · Norme et distance dans l'espace · Tle spé",
   "short": false,
   "youtube": null,
@@ -18306,7 +18306,7 @@
  "terminale-ps-espace-orthogonalite": {
   "fichier": "terminale/maths/geometrie/ps-espace-orthogonalite/eleveai-maths-terminale-ps-espace-orthogonalite.mp4",
   "poster": "terminale/maths/geometrie/ps-espace-orthogonalite/eleveai-maths-terminale-ps-espace-orthogonalite.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/ps-espace-orthogonalite/eleveai-maths-terminale-ps-espace-orthogonalite.vignette.webp",
   "titre": "Pour un plan, il en faut DEUX · Démontrer une orthogonalité dans l'espace · Tle spé",
   "short": false,
   "youtube": null,
@@ -18315,7 +18315,7 @@
  "terminale-ps-espace-plan-normal": {
   "fichier": "terminale/maths/geometrie/ps-espace-plan-normal/eleveai-maths-terminale-ps-espace-plan-normal.mp4",
   "poster": "terminale/maths/geometrie/ps-espace-plan-normal/eleveai-maths-terminale-ps-espace-plan-normal.png",
-  "vignette": null,
+  "vignette": "terminale/maths/geometrie/ps-espace-plan-normal/eleveai-maths-terminale-ps-espace-plan-normal.vignette.webp",
   "titre": "La perpendiculaire à un plan est écrite dans son équation · Vecteur normal · Tle spé",
   "short": false,
   "youtube": null,
@@ -21327,5 +21327,77 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=multiplication&microId=ce1_multiplication_defi&display=simple"
+ },
+ "terminale-trigo-equation-cos": {
+  "fichier": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos.mp4",
+  "poster": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos.png",
+  "vignette": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos.vignette.webp",
+  "titre": "Le réflecteur passe, et repasse · Résoudre cos x = a · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_equation_cos&display=simple"
+ },
+ "terminale-trigo-equation-cos-short": {
+  "fichier": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos-short.mp4",
+  "poster": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos-short.png",
+  "vignette": "terminale/maths/analyse/trigo-equation-cos/eleveai-maths-terminale-trigo-equation-cos-short.vignette.webp",
+  "titre": "Une droite, et le cercle répond · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_equation_cos&display=simple"
+ },
+ "terminale-trigo-inequation-cos": {
+  "fichier": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos.mp4",
+  "poster": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos.png",
+  "vignette": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos.vignette.webp",
+  "titre": "Un arc de cercle, pas un point · Résoudre cos x ≥ a · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_inequation_cos&display=simple"
+ },
+ "terminale-trigo-inequation-cos-short": {
+  "fichier": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos-short.mp4",
+  "poster": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos-short.png",
+  "vignette": "terminale/maths/analyse/trigo-inequation-cos/eleveai-maths-terminale-trigo-inequation-cos-short.vignette.webp",
+  "titre": "La moitié du cercle, en une seconde · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_inequation_cos&display=simple"
+ },
+ "terminale-trigo-etude-fonction": {
+  "fichier": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction.mp4",
+  "poster": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction.png",
+  "vignette": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction.vignette.webp",
+  "titre": "Deux ondes, et pas deux fois plus fort · Étudier sin x + cos x · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_etude_fonction&display=simple"
+ },
+ "terminale-trigo-etude-fonction-short": {
+  "fichier": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction-short.mp4",
+  "poster": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction-short.png",
+  "vignette": "terminale/maths/analyse/trigo-etude-fonction/eleveai-maths-terminale-trigo-etude-fonction-short.vignette.webp",
+  "titre": "Le moins, tu peux le voir au lieu de l'apprendre · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_etude_fonction&display=simple"
+ },
+ "terminale-trigo-primitives": {
+  "fichier": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives.mp4",
+  "poster": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives.png",
+  "vignette": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives.vignette.webp",
+  "titre": "Le débit, et l'air qui s'accumule · Primitiver sin et cos · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_primitives&display=simple"
+ },
+ "terminale-trigo-primitives-short": {
+  "fichier": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives-short.mp4",
+  "poster": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives-short.png",
+  "vignette": "terminale/maths/analyse/trigo-primitives/eleveai-maths-terminale-trigo-primitives-short.vignette.webp",
+  "titre": "Primitiver, c'est tourner à l'envers · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_primitives&display=simple"
  }
 }

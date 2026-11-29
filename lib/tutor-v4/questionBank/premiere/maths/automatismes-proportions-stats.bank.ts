@@ -24,11 +24,11 @@ import type { Affirmation, ContexteSerie } from "./information-chiffree.bank";
 
 /* ─────────────────────────── outils ─────────────────────────── */
 
-function pick<T>(arr: readonly T[]): T {
+export function pick<T>(arr: readonly T[]): T {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function shuffle<T>(arr: readonly T[]): T[] {
+export function shuffle<T>(arr: readonly T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -37,17 +37,17 @@ function shuffle<T>(arr: readonly T[]): T[] {
   return a;
 }
 
-function fr(n: number): string {
+export function fr(n: number): string {
   const arrondi = Math.round(n * 1000000) / 1000000;
   return String(arrondi).replace(".", ",");
 }
 
-function makeChoices(correct: string, wrongs: readonly string[]): string[] {
+export function makeChoices(correct: string, wrongs: readonly string[]): string[] {
   const distracteurs = Array.from(new Set(wrongs)).filter((w) => w !== correct);
   return shuffle([correct, ...distracteurs.slice(0, 3)]);
 }
 
-function exp(definition: string, methode: string, calcul: string, conclusion: string) {
+export function exp(definition: string, methode: string, calcul: string, conclusion: string) {
   return (
     `Définition : ${definition}\n\n` +
     `Méthode : ${methode}\n\n` +
@@ -57,7 +57,7 @@ function exp(definition: string, methode: string, calcul: string, conclusion: st
 }
 
 /** La série, affichée en tableau : on la lit avant de la traiter. */
-function canvasSerie(valeurs: number[], titre: string): CanvasFigure {
+export function canvasSerie(valeurs: number[], titre: string): CanvasFigure {
   return {
     kind: "tableau_donnees",
     title: titre,
@@ -75,19 +75,19 @@ function canvasSerie(valeurs: number[], titre: string): CanvasFigure {
    de information-chiffree.bank.ts (CONTEXTES_SERIES).
    ═══════════════════════════════════════════════════════════════════════ */
 
-function randomInt(min: number, max: number) {
+export function randomInt(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
 /** Un nombre en LaTeX, espace des milliers dès 10 000. */
-function nb(n: number): string {
+export function nb(n: number): string {
   const [ent, dec] = fr(n).split(",");
   const e = ent.length > 4 ? ent.replace(/\B(?=(\d{3})+(?!\d))/g, "\\,") : ent;
   return dec ? `${e},${dec}` : e;
 }
 
 /** Quatre propositions DISTINCTES : la bonne + trois leurres différents d'elle. */
-function choix4(correct: string, leurres: readonly string[]): string[] {
+export function choix4(correct: string, leurres: readonly string[]): string[] {
   const vus = new Set([correct]);
   const out: string[] = [];
   for (const l of leurres) if (!vus.has(l)) { vus.add(l); out.push(l); }
@@ -95,15 +95,15 @@ function choix4(correct: string, leurres: readonly string[]): string[] {
 }
 
 /** « de » contracté devant l'article : « du score », « des ventes », « de la masse ». */
-function du(s: string): string {
+export function du(s: string): string {
   return s.startsWith("le ") ? `du ${s.slice(3)}` : s.startsWith("les ") ? `des ${s.slice(4)}` : `de ${s}`;
 }
 
-function de(nom: string): string {
+export function de(nom: string): string {
   return /^[aeiouyéèêàâîôûhAEIOUÉ]/.test(nom) ? `d'${nom}` : `de ${nom}`;
 }
 
-function gabStat(id: string, microId: string, difficulty: 1 | 2 | 3, hint: string, generate: () => TutorGeneratedQuestionV4, tags: string[] = []): TutorBankItemV4 {
+export function gabStat(id: string, microId: string, difficulty: 1 | 2 | 3, hint: string, generate: () => TutorGeneratedQuestionV4, tags: string[] = []): TutorBankItemV4 {
   return {
     kind: "template",
     id: `premiere_${id}`,
@@ -120,7 +120,7 @@ function gabStat(id: string, microId: string, difficulty: 1 | 2 | 3, hint: strin
 }
 
 /** Une série tirée sur un axe gradué : valeurs multiples de `pas` (ou de pas/2). */
-function serieGraduee(ctx: ContexteSerie, n: number, demi: boolean) {
+export function serieGraduee(ctx: ContexteSerie, n: number, demi: boolean) {
   const pas = ctx.pas * 2;
   const unite = demi ? pas / 2 : pas;
   const kmax = Math.floor(ctx.max / unite);
@@ -151,7 +151,7 @@ const CONTEXTES_EVOLUTIONS: readonly ContexteEvolution[] = [
   { intro: "Une gestionnaire de vélos en libre-service suit les locations de la semaine.", grandeur: "le nombre de locations", unite: "centaines de locations", labels: ["Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam.", "Dim."], min: 4, max: 30, pas: 2, titre: "Locations (centaines)" },
 ] as const;
 
-function tirerEvolution(demi: boolean) {
+export function tirerEvolution(demi: boolean) {
   const ctx = pick(CONTEXTES_EVOLUTIONS);
   // Un pas impair ne se coupe pas en deux sans décimale : on reste alors sur les graduations.
   const unite = demi && ctx.pas % 2 === 0 ? ctx.pas / 2 : ctx.pas;
@@ -250,7 +250,7 @@ const ITEMS_STAT_LIRE: TutorBankItemV4[] = [
 /* ═══════════════ auto_stat_graphiques_usuels ═══════════════ */
 
 /** Affirmations chiffrées sur une évolution : hausses, baisses, maximum, écarts. */
-function affirmationsEvolution(L: string[], V: number[], unite: string): Affirmation[] {
+export function affirmationsEvolution(L: string[], V: number[], unite: string): Affirmation[] {
   const out: Affirmation[] = [];
   const M = (i: number) => `« ${L[i]} »`;
   const imax = V.indexOf(Math.max(...V));
@@ -387,7 +387,7 @@ const ITEMS_STAT_USUELS: TutorBankItemV4[] = [
 /* ═══════════════ auto_stat_graphique_donnees ═══════════════ */
 
 /** Un camembert en % et un total multiple de 20 : chaque effectif tombe juste. */
-function camembertEtTotal(ctx: ContexteSerie, n: number) {
+export function camembertEtTotal(ctx: ContexteSerie, n: number) {
   const modalites = ctx.modalites.slice(0, n);
   const parts = tirerParts(n);
   let T = randomInt(3, 30) * 20;

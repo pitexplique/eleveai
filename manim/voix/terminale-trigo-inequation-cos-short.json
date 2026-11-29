@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Une inéquation trigonométrique, sans un seul calcul.",
+  "01-image": "Le cercle, et la verticale en 0. À droite de cette droite, le cosinus est positif. À gauche, il est négatif. On épaissit l'arc de droite — et cet arc se lit directement comme un intervalle : de moins pi sur 2 à pi sur 2. Pas de calcul, un arc.",
+  "02-question": "Question ! Cosinus de x plus grand ou égal à 0, sur l'intervalle de moins pi à pi. La solution est : A : de moins pi à moins pi sur 2, et de pi sur 2 à pi. B : de moins pi sur 2 à pi sur 2. C : de 0 à pi. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B. C'est l'arc à droite de la verticale, celui qui entoure le point de départ. La réponse A est l'arc de GAUCHE, là où le cosinus est négatif. La réponse C est le demi-cercle du haut : celui du sinus, pas celui du cosinus.",
+  "03-commentaire": "À toi. Sinus de x plus grand ou égal à 0, sur l'intervalle de moins pi à pi : quel intervalle ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}

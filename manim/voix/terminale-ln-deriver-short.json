@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Un triangle de pente basculé dans le miroir : ses deux côtés échangent, et la pente s'inverse.",
+  "01-image": "Sur la courbe de l'exponentielle, au point d'abscisse moins 1, je pose un petit triangle de pente. La montée divisée par l'avancée vaut e puissance moins 1, environ 0,37 : la courbe est presque plate ici. Je fais basculer le triangle dans le miroir. Il arrive sur la courbe du logarithme, au point d'abscisse 0,37. Et ses deux côtés ont échangé : ce qui était la montée est devenu l'avancée. La pente vaut maintenant environ 2,72. Une pente douce est devenue une pente raide, et c'est son inverse exactement.",
+  "02-question": "Question ! La dérivée de logarithme de 5 x est : A : 5 sur x. B : 1 sur x. C : 5 logarithme de x. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B. On applique u prime sur u : u vaut 5 x, u prime vaut 5, donc la dérivée vaut 5 divisé par 5 x, c'est-à-dire 1 sur x. Le 5 disparaît. La réponse A garde le u prime mais oublie de diviser par u. Et la réponse C sort la constante du logarithme comme si c'était un produit, ce qu'un logarithme ne permet pas.",
+  "03-commentaire": "Et la dérivée de logarithme de x au carré ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}

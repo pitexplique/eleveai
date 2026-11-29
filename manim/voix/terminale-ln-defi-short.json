@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Une courbe qui part de l'infini, redescend, puis remonte. Où est son point le plus bas ? La dérivée le trouve en trois lignes.",
+  "01-image": "Voici la courbe de f de x égale x moins logarithme de x, sur l'intervalle ouvert de 0 à 4. En 0, le logarithme plonge vers moins l'infini, donc moins le logarithme monte vers plus l'infini : la courbe part très haut. Puis elle redescend. Puis elle remonte. Entre les deux, il y a un point où la tangente est horizontale, et je le trace. C'est là que la dérivée s'annule, et c'est le point le plus bas de toute la courbe.",
+  "02-question": "Question ! f de x égale x moins logarithme de x, sur l'intervalle ouvert de 0 à plus l'infini. Son minimum vaut : A : 1. B : 0. C : moins 1, atteint en x égale 1. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A. La dérivée vaut 1 moins 1 sur x : elle s'annule quand x égale 1, elle est négative avant, positive après. Donc le minimum est atteint en 1, et il vaut f de 1, c'est-à-dire 1 moins logarithme de 1. Or logarithme de 1 vaut 0. Le minimum vaut donc 1. La réponse B prend la valeur de logarithme de 1 pour celle de f. La réponse C a le bon point mais le signe à l'envers.",
+  "03-commentaire": "Et le minimum de x moins 2 logarithme de x, où est-il et combien vaut-il ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}
