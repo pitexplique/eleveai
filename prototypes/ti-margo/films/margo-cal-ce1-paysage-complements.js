@@ -11,10 +11,22 @@ function formuleM(c,T,x0,y,toks,ts,taille=90,cols=null){ c.font=`800 ${taille}px
   let x=x0-L/2; toks.forEach((s,k)=>{ const cx=x+w[k]/2; x+=w[k]; if(T<ts[k]) return; const fin=k===toks.length-1;
     ecrire(c,s,cx,y,taille*(fin?1.08*zoom(T,ts[k],.4):1),cols?cols[k]:(fin?CRAIE.ok:CRAIE.blanc)); }); }
 /* Un bond (arc) sur une droite, de xa à xb, à la hauteur y ; u (0 → 1) le trace ; txt écrit au sommet */
-function bondE_cp(c,xa,xb,y,h,u,coul,txt='',tz=1){ if(u<=0) return; c.strokeStyle=coul; c.lineWidth=7; c.lineCap='round'; c.beginPath();
+function bondE_cp(c,xa,xb,y,h,u,coul,txt='',tz=1,r=40){ if(u<=0) return; c.strokeStyle=coul; c.lineWidth=7; c.lineCap='round'; c.beginPath();
   for(let s=0;s<=30*u;s++){ const v=s/30; c.lineTo(xa+(xb-xa)*v,y-h*Math.sin(Math.PI*v)); } c.stroke(); c.lineCap='butt';
   if(u>=1){ c.fillStyle=coul; c.beginPath(); c.moveTo(xb,y); c.lineTo(xb-16,y-26); c.lineTo(xb+10,y-24); c.closePath(); c.fill(); }
-  if(txt&&tz>0) rondNombreE(c,txt,(xa+xb)/2,y-h-8,40,{z:tz,coul}); }
+  if(txt&&tz>0) rondNombreE(c,txt,(xa+xb)/2,y-h-8,r,{z:tz,coul}); }
+
+/* Une chaise vue de FACE, grande et contrastée sur le fond violet : dossier et assise pleins, colorés, bordés de blanc, pieds courts ; (x, yBas) ; ≈ 76 × 40 px */
+function chaiseFace_cmp(c,x,yBas,coul,z=1){ if(z<=0) return; const k=Math.min(1.15,z); c.save(); c.translate(x,yBas); c.scale(k,k);
+  c.strokeStyle='#f1f3f5'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(-28,-8); c.lineTo(-28,0); c.moveTo(28,-8); c.lineTo(28,0); c.moveTo(-24,-26); c.lineTo(-24,-20); c.moveTo(24,-26); c.lineTo(24,-20); c.stroke();
+  c.fillStyle=coul; c.strokeStyle='#ffffff'; c.lineWidth=3; c.beginPath(); c.roundRect(-32,-40,64,16,5); c.fill(); c.stroke();
+  c.beginPath(); c.roundRect(-38,-21,76,13,4); c.fill(); c.stroke(); c.lineCap='butt'; c.restore(); }
+/* Une droite graduée dont les nombres sont écrits assez BAS pour ne pas toucher les traits : labels = les nombres écrits */
+function droiteG_cmp(c,x0,dx,y,n0,n1,labels,{hi={},z=1,taille=64}={}){ const X=n=>x0+(n-n0)*dx; if(z<=0) return X;
+  c.globalAlpha=Math.min(1,z); c.strokeStyle=CRAIE.blanc; c.lineWidth=6; c.beginPath(); c.moveTo(X(n0)-30,y); c.lineTo(X(n1)+30,y); c.stroke();
+  for(let n=n0;n<=n1;n++){ const g=labels.includes(n); c.lineWidth=g?6:4; c.beginPath(); c.moveTo(X(n),y-(g?18:12)); c.lineTo(X(n),y+(g?18:12)); c.stroke();
+    if(g) ecrire(c,String(n),X(n),y+24+taille*.5,taille,hi[n]||CRAIE.blanc); }
+  c.globalAlpha=1; return X; }
 
 FILMS['complements']=function(outils){
   const DUR={'00-accroche':12.69,'01-dizaine':5.89,'02-centaine':4.57,'03-total':9.015,'04-question':11.545,'04b-reponse':7.75,
@@ -44,47 +56,49 @@ FILMS['complements']=function(outils){
 
   /* la salle : la scène en haut, 10 rangées de 10 places ; 64 chaises installées, 36 places vides */
   function salle(c,T){ c.fillStyle='#3b2f4a'; c.fillRect(0,0,1056,720);
-    c.fillStyle='#c92a2a'; c.fillRect(0,0,1056,26); c.fillStyle='#8a5a2b'; c.fillRect(110,150,836,26);
-    const CX=i=>255+i*62, CY=j=>232+j*49;
+    c.fillStyle='#c92a2a'; c.fillRect(0,0,1056,26);
+    const CX=i=>78+i*90+(i>=5?46:0), CY=j=>200+j*56;
+    const vide=(x,y,a)=>{ c.strokeStyle=`rgba(255,212,59,${a})`; c.lineWidth=4; c.setLineDash([9,6]); c.strokeRect(x-37,y-40,74,40); c.setLineDash([]); };
     for(let n=0;n<100;n++){ const i=n%10, j=Math.floor(n/10), x=CX(i), y=CY(j);
-      if(n<64){ const t=t64_0+j*.08; if(T<t) { if(T>=tCent0) { c.strokeStyle='rgba(255,212,59,.5)'; c.lineWidth=2; c.setLineDash([6,5]); c.strokeRect(x-20,y-38,40,40); c.setLineDash([]); } continue; }
-        chaiseE(c,x,y,.44,{z:zoom(T,t,.4),coul:['#4dabf7','#ff922b','#51cf66','#cc5de8'][j%4]}); }
-      else if(T>=tCent0){ c.strokeStyle=`rgba(255,212,59,${T>=tCombien0?.55+.3*Math.sin(T*4):.5})`; c.lineWidth=2.5; c.setLineDash([6,5]); c.strokeRect(x-20,y-38,40,40); c.setLineDash([]); } } }
+      if(n<64){ const t=t64_0+j*.08; if(T<t) { if(T>=tCent0) vide(x,y,.6); continue; }
+        chaiseFace_cmp(c,x,y,['#339af0','#ff922b','#40c057','#f06595'][j%4],zoom(T,t,.4)); }
+      else if(T>=tCent0) vide(x,y,T>=tCombien0?.6+.3*Math.sin(T*4):.6); } }
 
   /* la droite des nombres 60 → 100 */
-  const X=n=>110+(n-60)*21, DY=520;
-  function droite(c,T){ droiteE(c,X(60),21,DY,60,100,{pas:10,taille:46,hi:{64:CRAIE.jaune,70:CRAIE.r1,100:CRAIE.ok}});
-    bondE_cp(c,X(64),X(70),DY,110,entreE(T,t64a,t70a),CRAIE.r1,'6',zoom(T,t6a,.5));
-    bondE_cp(c,X(70),X(100),DY,190,entreE(T,t70b,t100b),CRAIE.r0,'30',zoom(T,t30b,.5)); }
+  const X=n=>84+(n-60)*22, DY=470;
+  function droite(c,T){ droiteG_cmp(c,X(60),22,DY,60,100,[60,64,70,80,90,100],{taille:60,hi:{64:CRAIE.jaune,70:CRAIE.r1,100:CRAIE.ok}});
+    bondE_cp(c,X(64),X(70),DY,100,entreE(T,t64a,t70a),CRAIE.r1,'6',zoom(T,t6a,.5),54);
+    bondE_cp(c,X(70),X(100),DY,170,entreE(T,t70b,t100b),CRAIE.r0,'30',zoom(T,t30b,.5),58); }
 
   /* question 1 : 47 → 50 */
-  const XQ=n=>70+(n-45)*72;
+  const XQ=n=>95+(n-47)*110;
   function question1(c,T){ const rep=T>=r1;
-    droiteE(c,XQ(45),72,470,45,50,{pas:1,taille:48,hi:{47:CRAIE.jaune,50:CRAIE.ok},z:zoom(T,t47Q,.4)});
-    if(T>=tManqueQ&&!rep) bondE_cp(c,XQ(47),XQ(50),470,130,entreE(T,tManqueQ,tManqueQ+.6),CRAIE.jaune,'?',zoom(T,tManqueQ+.6,.5));
-    if(rep){ [[47,48],[48,49],[49,50]].forEach(([a,b],k)=>bondE_cp(c,XQ(a),XQ(b),470,70,entreE(T,t3a+k*.2,t3a+k*.2+.2),CRAIE.ok));
-      if(T>=t3a) rondNombreE(c,'3',XQ(48.5),300,46,{z:zoom(T,t3a+.6,.5),coul:CRAIE.ok}); }
+    droiteG_cmp(c,XQ(47),110,450,47,50,[47,48,49,50],{taille:62,hi:{47:CRAIE.jaune,50:CRAIE.ok},z:zoom(T,t47Q,.4)});
+    if(T>=tManqueQ&&!rep) bondE_cp(c,XQ(47),XQ(50),450,140,entreE(T,tManqueQ,tManqueQ+.6),CRAIE.jaune,'?',zoom(T,tManqueQ+.6,.5),58);
+    if(rep){ [[47,48],[48,49],[49,50]].forEach(([a,b],k)=>bondE_cp(c,XQ(a),XQ(b),450,80,entreE(T,t3a+k*.2,t3a+k*.2+.2),CRAIE.ok));
+      if(T>=t3a) rondNombreE(c,'3',XQ(48.5),290,58,{z:zoom(T,t3a+.6,.5),coul:CRAIE.ok}); }
     bandeauE(c,250,80,470,104,rep?1:entreE(T,t47Q-.2,t47Q+.1));
     if(!rep||T<t47r) formuleM(c,T,250,80,['47','→','50',':','?'],[t47Q,tAQ,t50Q,tManqueQ,tManqueQ],70,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
     else formuleM(c,T,250,80,['47','+','3','=','50'],[t47r,tP1b,t3b,t50r,t50r],70,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
-    if(rep&&T>=tS1){ bandeauE(c,250,640,380,90,entreE(T,tS1-.2,tS1+.1)); formuleM(c,T,250,640,['7','+','3','=','10'],[tS1,tP1,t3a,t10,t10],62,[CRAIE.r0,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]); } }
+    if(rep&&T>=tS1){ bandeauE(c,255,630,470,104,entreE(T,tS1-.2,tS1+.1)); formuleM(c,T,255,630,['7','+','3','=','10'],[tS1,tP1,t3a,t10,t10],80,[CRAIE.r0,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]); } }
 
   /* question 2 : 340 → 400 ; 3 plaques et 4 barres ; 6 barres de plus = 10 barres = une plaque */
   function question2(c,T){ const rep=T>=r2;
-    materielE(c,40,320,12,3,0,0,{zp:i=>rep?1:zoom(T,t340Q+i*.1,.4)});
+    materielE(c,20,300,14,3,0,0,{zp:i=>rep?1:zoom(T,t340Q+i*.1,.4)});
     const plaque=rep&&T>=tCentaine2;
-    if(!plaque){ costumeE(c,40,500,12,rep?10:4,0,{zb:i=>i<4?(rep?1:zoom(T,t340Q+.3+i*.08,.4)):zoom(T,tSixd+(i-4)*.08,.4),
+    if(!plaque){ costumeE(c,26,500,15,rep?10:4,0,{zb:i=>i<4?(rep?1:zoom(T,t340Q+.3+i*.08,.4)):zoom(T,tSixd+(i-4)*.08,.4),
       lb:i=>rep&&(T>=tDixd||(i<4&&T>=tQd&&T<tP2)||(i>=4&&T>=tSixd&&T<tDixd))?.8:0}); }
-    else plaqueCentE(c,100,500,12,zoom(T,tCentaine2,.5),T<t340r?.8:0);
-    if(T>=t340Q&&!rep) rondNombreE(c,'340',335,440,52,{z:zoom(T,t340Q,.5)});
-    if(rep&&T>=t400r) rondNombreE(c,'400',335,440,52,{z:zoom(T,t400r,.5),coul:CRAIE.ok});
-    if(T>=tManqueQ2&&!rep) ecrire(c,'?',215,440,110*zoom(T,tManqueQ2,.5),CRAIE.jaune);
-    bandeauE(c,250,80,470,104,rep?1:entreE(T,t340Q-.2,t340Q+.1));
-    if(!rep||T<t340r) formuleM(c,T,250,80,['340','→','400',':','?'],[t340Q,tAQ2,t400Q,tManqueQ2,tManqueQ2],62,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
-    else formuleM(c,T,250,80,['340','+','60','=','400'],[t340r,tP2b,t60r,t400r,t400r],62,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
-    if(rep&&T>=tQd){ bandeauE(c,250,640,470,90,entreE(T,tQd-.2,tQd+.1));
-      if(T<tUne) formuleM(c,T,250,640,['4 d','+','6 d','=','10 d'],[tQd,tP2,tSixd,tDixd,tDixd],54,[CRAIE.r1,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r1]);
-      else formuleM(c,T,250,640,['10 d','=','1 c'],[tUne,tUne,tCentaine2],66,[CRAIE.r1,CRAIE.blanc,CRAIE.r2]); } }
+    else plaqueCentE(c,96,500,14,zoom(T,tCentaine2,.5),T<t340r?.8:0);
+    const pastille=(txt,t,coul)=>{ const z=zoom(T,t,.5); if(z<=0) return; bandeauE(c,400,420,180*Math.min(1,z),104,Math.min(1,z)); ecrire(c,txt,400,422,76*Math.min(1.1,z),coul); };
+    if(T>=t340Q&&!rep) pastille('340',t340Q,CRAIE.jaune);
+    if(rep&&T>=t400r) pastille('400',t400r,CRAIE.ok);
+    if(T>=tManqueQ2&&!rep) ecrire(c,'?',270,420,120*zoom(T,tManqueQ2,.5),CRAIE.jaune);
+    bandeauE(c,258,80,510,104,rep?1:entreE(T,t340Q-.2,t340Q+.1));
+    if(!rep||T<t340r) formuleM(c,T,258,80,['340','→','400',':','?'],[t340Q,tAQ2,t400Q,tManqueQ2,tManqueQ2],62,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
+    else formuleM(c,T,258,80,['340','+','60','=','400'],[t340r,tP2b,t60r,t400r,t400r],62,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
+    if(rep&&T>=tQd){ bandeauE(c,262,630,510,100,entreE(T,tQd-.2,tQd+.1));
+      if(T<tUne) formuleM(c,T,262,630,['4 d','+','6 d','=','10 d'],[tQd,tP2,tSixd,tDixd,tDixd],56,[CRAIE.r1,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r1]);
+      else formuleM(c,T,262,630,['10 d','=','1 c'],[tUne,tUne,tCentaine2],72,[CRAIE.r1,CRAIE.blanc,CRAIE.r2]); } }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -95,9 +109,9 @@ FILMS['complements']=function(outils){
     if(T>=q1){ question1(c,T); tab.maj(); return; }
 
     if(T<dz){ salle(c,T);
-      if(T>=tCent0){ bandeauE(c,330,80,610,104,entreE(T,tCent0-.2,tCent0+.1)); ecrire(c,'il faut 100 chaises',330,80,58*zoom(T,tCent0,.4),CRAIE.ok); }
-      if(T>=t64_0) rondNombreE(c,'64',730,80,48,{z:zoom(T,t64_0,.5)});
-      if(T>=tCombien0) ecrire(c,'?',880,80,110*zoom(T,tCombien0,.5),CRAIE.jaune);
+      if(T>=tCent0){ bandeauE(c,410,80,800,120,entreE(T,tCent0-.2,tCent0+.1)); ecrire(c,'il faut 100 chaises',410,80,80*zoom(T,tCent0,.4),CRAIE.ok); }
+      if(T>=t64_0) rondNombreE(c,'64',882,80,60,{z:zoom(T,t64_0,.5)});
+      if(T>=tCombien0) ecrire(c,'?',1003,80,116*zoom(T,tCombien0,.5),CRAIE.jaune);
       tab.maj(); return; }
     droite(c,T);
     if(T<to){
