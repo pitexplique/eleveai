@@ -59,8 +59,8 @@ FILMS['calcul-defi']=function(outils){
   function resultat(c,T){
     c.fillStyle='#69db7c'; c.fillRect(0,600,1056,120);
     cibleE(c,830,330,170); FL.forEach(([t,px,py,col])=>flecheE(c,T,0,px+60,py+10,col));
-    formE(c,T,330,250,['69','+','30','=','99'],[t69s,tPlusS,t30s,t99,t99],84);
-    if(T>=t99b){ bandeauE(c,330,420,520,120,entreE(T,t99b-.2,t99b+.1)); ecrire(c,'99 points',330,422,90*zoom(T,t99b,.4),CRAIE.ok); }
+    formE(c,T,290,250,['69','+','30','=','99'],[t69s,tPlusS,t30s,t99,t99],84);
+    if(T>=t99b){ bandeauE(c,290,420,520,120,entreE(T,t99b-.2,t99b+.1)); ecrire(c,'99 points',290,422,90*zoom(T,t99b,.4),CRAIE.ok); }
   }
 
   /* ---- question 1 : une droite vide, 45 → 50 → 100 ---- */
@@ -84,7 +84,7 @@ FILMS['calcul-defi']=function(outils){
     if(rep){ const F=[[['6','×','10','=','60'],[t6r,tF2,tD1,t60,t60],[CRAIE.blanc,J,CRAIE.blanc,CRAIE.blanc,J]],
                       [['60','−','10','=','50'],[tMoins2,tMoins2,tD2,t50,t50],[J,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,J]],
                       [['50','+','1','=','51'],[tPlus2,tPlus2,tUn2,t51,t51],[J,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]]];
-      F.forEach(([tk,ts,cols],k)=>{ if(T<ts[0]) return; const y=545+k*75; bandeauE(c,245,y,470,70,k?1:entreE(T,ts[0]-.2,ts[0]+.1)); formE(c,T,245,y,tk,ts,52,cols); }); }
+      F.forEach(([tk,ts,cols],k)=>{ if(T<ts[0]) return; const y=520+k*72; bandeauE(c,245,y,470,70,k?1:entreE(T,ts[0]-.2,ts[0]+.1)); formE(c,T,245,y,tk,ts,52,cols); }); }
   }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
