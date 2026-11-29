@@ -27,7 +27,7 @@ FILMS['tables-mult']=function(outils){
   const finTitre=tDans-.08;
 
   /* le jardin : ciel du soir, haie, pelouse ; 5 chats en deux rangées (3 + 2), GRANDS */
-  const CH=[[200,330],[528,330],[856,330],[364,600],[692,600]], S=1.3;
+  const CH=[[200,330],[528,330],[856,330],[420,600],[750,600]], S=1.3;
   function jardin(c){ c.fillStyle='#3b6ea5'; c.fillRect(0,0,1056,720);
     c.fillStyle='#2b8a3e'; c.beginPath(); c.moveTo(0,230); for(let x=0;x<=1056;x+=66) c.quadraticCurveTo(x+33,190,x+66,230); c.lineTo(1056,720); c.lineTo(0,720); c.closePath(); c.fill();
     c.fillStyle='#37944a'; c.fillRect(0,250,1056,470);
