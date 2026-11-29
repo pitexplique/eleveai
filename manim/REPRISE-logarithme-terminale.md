@@ -31,17 +31,42 @@ selon la même procédure ».
 
 ## 2. Ce qu'il faudra lui demander avant d'écrire
 
-⭐ **L'idée visuelle qui tient la série.** Pour sinus et cosinus, il l'a donnée d'emblée :
-« il faudra bien montrer en animation les valeurs du cercle. » C'est elle qui a décidé de
-tout, et la série en est sortie cohérente d'un épisode à l'autre. Pour le logarithme,
-cette idée n'est **pas encore donnée** : ne pas l'inventer sans lui.
+⭐⭐ **L'IDÉE VISUELLE EST DONNÉE — Frédéric, 29/11 : « ils doivent comprendre que
+ln(exp(x)) = x ».**
 
-Une piste à lui soumettre, pas à appliquer d'office : `fonction_exponentielle` est l'une
-des 12 notions **déjà couvertes** en terminale spé. Le logarithme est sa réciproque, et
-la symétrie par rapport à la droite d'équation y = x est une animation naturelle — une
-courbe qui se replie sur l'autre. Si la série exponentielle a un visuel installé, le
-reprendre et le retourner ferait un fil que l'élève reconnaîtrait. **À vérifier dans
-`manim/REPRISE-exponentielle-*.md` et à proposer, pas à décider.**
+C'est le fil de toute la série, et la symétrie par rapport à la droite d'équation y = x
+en est la traduction géométrique : **ln et exp sont réciproques**, donc la courbe de ln
+est l'image de celle de exp par cette symétrie. L'animation ne dit pas la propriété, elle
+la fait voir — on part de x sur l'axe horizontal, on monte jusqu'à la courbe de exp, on
+rebondit sur la bissectrice, on redescend par ln, et **on retombe sur x**. L'aller-retour
+est l'identité.
+
+⛔ Donc : `ln(exp(x)) = x` ne s'écrit jamais comme une règle à retenir avant d'avoir été
+**parcourue à l'écran**. Même discipline que le cercle de sinus-cosinus, où aucune valeur
+remarquable n'est écrite avant d'avoir été construite par sa figure.
+
+### ⭐⭐ Les deux séries se correspondent MICRO PAR MICRO — mesuré le 29/11
+
+`fonction_exponentielle` est couverte, ses 6 vidéos sont en ligne, et son découpage est
+le miroir exact de celui du logarithme :
+
+| exponentielle (en ligne) | logarithme (à produire) |
+|---|---|
+| `exp_definition` — « Une vidéo qui devient virale ? » | `ln_definition` |
+| `exp_proprietes` — « Multiplier par e², puis par e³ ? » | `ln_proprietes` |
+| `exp_deriver` — « À quelle vitesse le cœur redescend ? » | `ln_deriver` |
+| `exp_equation_inequation` — « Quand ce titre va-t-il rattraper l'autre ? » | `ln_equation_inequation` |
+| `exp_limite` — « Qui gagne la course vers l'infini ? » | `ln_limite` |
+| `exp_defi` — « Quand y a-t-il le plus de médicament dans le sang ? » | `ln_defi` |
+
+Six pour six, dans le même ordre. ⭐ **Chaque épisode du logarithme peut donc renvoyer à
+son jumeau de l'exponentielle**, et la symétrie y = x devient le geste qui fait passer de
+l'un à l'autre. C'est un fil que l'élève reconnaîtra d'une série à l'autre, pas seulement
+d'un épisode au suivant.
+
+⚠️ **Regarder les 6 vidéos de l'exponentielle avant d'écrire** : leurs titres sont des
+questions concrètes (le médicament dans le sang, la course vers l'infini). La série du
+logarithme doit leur répondre dans le même registre, pas changer de ton.
 
 ## 2 bis. ⭐⭐ LA PROCÉDURE, posée par Frédéric le 29/11
 
