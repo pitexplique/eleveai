@@ -1,8 +1,8 @@
 {
-  "00-accroche": "Deux courbes, un miroir, et un chemin qui revient exactement à son point de départ. C'est tout ce qu'est le logarithme népérien.",
-  "01-image": "Je pars de 3 sur l'axe horizontal. Je monte jusqu'à la courbe bleue, celle du logarithme : j'arrive à la hauteur 1,10. Je vais à l'horizontale jusqu'au miroir, la droite d'équation y égale x : il échange mes deux coordonnées, et 1,10 devient une abscisse. De là je monte jusqu'à la courbe ambre, celle de l'exponentielle : elle me rend 3. Je repasse par le miroir, je redescends sur l'axe, et je suis revenu sur mon 3. L'exponentielle a défait ce que le logarithme avait fait.",
+  "00-accroche": "Deux courbes, un miroir, et un chemin qui revient à son point de départ.",
+  "01-image": "Je pars de 3, je monte à la courbe bleue du logarithme : 1,10. Le miroir échange mes deux coordonnées. Je monte à la courbe ambre de l'exponentielle : elle me rend 3. Je suis revenu au départ.",
   "02-question": "Question ! e puissance logarithme de 4 vaut : A : 4 e. B : logarithme de 4. C : 4. Mets pause, et choisis !",
-  "02b-reponse": "Réponse C. C'est le chemin qu'on vient de parcourir, avec 4 au départ : le logarithme donne un nombre, l'exponentielle le renvoie à son point de départ. 4 e vaut environ 10,9 et logarithme de 4 vaut environ 1,39 : aucun des deux ne vaut 4.",
-  "03-commentaire": "Et maintenant, dans l'autre sens : logarithme de e puissance moins 3, ça vaut combien ? Dis-le en commentaire !",
+  "02b-reponse": "Réponse C. Le même chemin, avec 4 : l'exponentielle défait ce que le logarithme a fait. 4 e vaut environ 10,9, logarithme de 4 environ 1,39.",
+  "03-commentaire": "Et logarithme de e puissance moins 3 ? Dis-le en commentaire !",
   "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
 }

@@ -1204,6 +1204,8 @@ titre ne contient ni « 1 », ni « 0 », ni « −1 ».
 | `manim/poste2/tirage-lettres-logarithme.py` | la place des 18 bonnes réponses, 4 contraintes | ✅ A 6 · B 6 · C 6, et 2-2-2 par colonne |
 | le même, `--etalon` | 3 tableaux fautifs, un par contrainte | ✅ **3 fautes, 3 alarmes** |
 | `manim/poste2/planches-logarithme.sh` | les planches `-ql`, avec les **trois gardes** du 27/11 **plus une quatrième** : le MP4 doit être plus récent que son script **et que son socle** | ✅ utilisé sur E1 |
+| `manim/poste2/duree-voix-logarithme.py` | la **durée** d'un épisode prédite sur son TEXTE, avec un débit **recalculé** sur 33 paires (WAV, JSON) — voir § 11 | ✅ **12/12 sous plafond** |
+| le même, `--etalon` | 4 prédictions contre les mesures `ffprobe` du chef (écart ≤ 2,6 s) **plus** 3 fautes injectées | ✅ **étalonné sur une mesure extérieure** |
 
 ⭐⭐ **Un instrument dont on n'a pas vu sonner l'alarme ne mesure rien.** Les deux
 instruments de cette session ont été étalonnés en injectant de vraies fautes, en
@@ -1356,3 +1358,94 @@ python -X utf8 manim/poste2/tirage-lettres-logarithme.py --etalon    # 3 contrai
   quatre défauts de E1 : un seul a été trouvé par le dry run, un par `BORDS=1`, et
   **deux uniquement en regardant l'image** — dont un qui a survécu à sa première
   correction.
+
+---
+
+# 11. ⭐⭐ LA DURÉE, MESURÉE AVANT LE PREMIER WAV (29/11/2026)
+
+> Demandé par le chef d'orchestre, qui venait de mesurer par `ffprobe` les shorts de
+> terminale en ligne et de constater que **les 4 shorts de la série sinus sortaient à
+> 76-87 s**, au-dessus de tout ce qui existe — découvert **après** leurs 84 WAV. Ils
+> repartent en correction.
+
+## 11.1 Pourquoi aucun instrument ne l'avait vue
+
+Le dry run regarde les **bords du cadre**. Les contrôleurs recalculent les **maths**. À
+la planche on regarde le **contenu**. ⛔ **Aucun des trois ne tient un chronomètre** — et
+pourtant la durée d'une voix se lit sur son **texte**, qui existe dès le premier jour.
+C'est le même angle mort que « un SVG coupe ce qui dépasse » : un défaut qu'aucun
+instrument ne regarde n'est pas un défaut rare, c'est un défaut **invisible**.
+
+## 11.2 L'instrument, et son étalon
+
+`manim/poste2/duree-voix-logarithme.py` prédit la durée d'un épisode à partir du nombre
+de caractères de sa voix.
+
+⭐ **Le débit n'est pas écrit en dur** : il est **recalculé à chaque exécution** en
+appariant les WAV déjà enregistrés de terminale avec leurs JSON de voix — **33 paires**,
+**0,0843 s/caractère**. Un débit codé en dur vieillirait en silence le jour où la voix de
+synthèse change de réglage.
+
+⭐⭐ **Et l'instrument est étalonné sur une mesure qu'il n'a pas faite.** Le chef a
+mesuré les 4 shorts de sinus par `ffprobe` : **76-87 s**. L'outil, qui ne lit que leur
+**texte**, les prédit à **73-82 s** — écart maximal **2,6 s** sur quatre cas
+indépendants. C'est cet accord, et lui seul, qui autorise à croire ses prédictions sur
+une série qui n'a **pas encore un seul WAV**.
+Les trois fautes injectées (un short gonflé, un short tronqué, un débit non mesurable)
+sonnent toutes les trois.
+
+## 11.3 ⚠️ DEUX ÉTALONS QUI NE DISENT PAS LA MÊME CHOSE — à trancher par le chef
+
+| source | ce qu'elle dit |
+|---|---|
+| le chef, `ffprobe` sur R2, 8 shorts de terminale | **44 à 65 s**, moyenne ~53 s |
+| moi, `ffprobe` sur les MP4 HD locaux, **12 shorts** de terminale publiés | **74 à 101 s**, moyenne ~85 s |
+| moi, durée des WAV locaux × 14 shorts de terminale | **72 à 100 s** |
+
+⛔ **Les deux mesures ne portent donc pas sur la même famille.** Le registre de `main`
+compte **66 shorts de terminale** ; les 12 que j'ai localement sont tous `espace`,
+`ps-espace`, `suite-python` et `suite-integrale`, et aucun n'est sous 73 s. Les 8 du chef
+sont ailleurs — probablement les familles `proba`, `convexite` ou `denombrement`, dont je
+n'ai pas les MP4.
+
+⭐ **Ce qui ne dépend pas de l'arbitrage** : mes 6 shorts, tels qu'ils étaient écrits,
+sortaient à **94-116 s** — au-dessus des **deux** étalons, et au-dessus des shorts de
+sinus qui repartent déjà en correction. Ils devaient être coupés quoi qu'il arrive.
+J'ai donc appliqué **le plafond du chef** (viser 50 s, plafonner 60 s), qui est le plus
+exigeant des deux.
+
+## 11.4 Ce que ça a donné
+
+| | avant | après | prédiction |
+|---|---|---|---|
+| `ln-definition-short` | 1 156 car | **668** | 56,3 s |
+| `ln-proprietes-short` | 1 112 car | **675** | 56,9 s |
+| `ln-deriver-short` | 1 243 car | **688** | 58,0 s |
+| `ln-equation-inequation-short` | 1 371 car | **707** | 59,6 s |
+| `ln-limite-short` | 1 331 car | **711** | 59,9 s |
+| `ln-defi-short` | 1 332 car | **702** | 59,1 s |
+| `ln-equation-inequation` (paysage) | 6 430 car | **5 687** | 479,2 s |
+| `ln-defi` (paysage) | 6 502 car | **5 663** | 477,1 s |
+
+**Les 12 épisodes sont sous leur plafond**, et le contrôleur d'arithmétique reste à
+**420/420** après les coupes.
+
+⚠️ **Deux réserves, dites parce qu'un chiffre sans sa réserve ment :**
+1. Les six shorts sont à **56-60 s**, c'est-à-dire **au plafond, pas à la cible de
+   50 s**. Le plancher est structurel : le clip `02-question` doit contenir son énoncé
+   **et** ses trois cartes mot pour mot (elles sont mesurées au § 7.6, et les raccourcir
+   changerait la devinabilité par la longueur), et `04-abonne` est fixe à 95 caractères.
+   Pour `ln-equation-inequation-short`, ces deux-là font déjà **292** des 712 caractères
+   disponibles. Descendre à 50 s demanderait de **réécrire des cartes**, donc de rouvrir
+   le § 7.6.
+2. Trois paysages sont à **471-479 s**, soit un peu au-dessus du plus long paysage de
+   terminale mesuré (**467 s**). L'écart est de 1 à 3 %, et aucune mesure ne dit qu'un
+   paysage doive être court — mais ce n'est pas « dans la famille », c'est « au bord ».
+
+## 11.5 ⛔ Ce que l'instrument ne voit pas
+
+Il **compte des caractères, il ne lit pas le français**. Une voix coupée trop court
+devient sèche, et il ne le dira jamais. Les coupes de ce tour ont porté sur les redites
+et les relances, **jamais sur un fait** : chaque nombre, chaque vérification d'arrondi et
+chaque justification de leurre est encore là — c'est le contrôleur d'arithmétique,
+toujours à 420/420, qui le prouve.
