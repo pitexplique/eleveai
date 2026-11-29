@@ -89,7 +89,7 @@ FILMS['ajouter-9']=function(outils){
 
   /* les questions : le nombre en barres et cubes à gauche, « + 29 » à côté ; la réponse : des barres arrivent, un cube s'en va */
   function qBarres(c,T,{b,u,plus,rep,t0,tP,titre,ajout,tD,tU,f1,f2}){
-    const S=32, Y=505;
+    const S=32, Y=470;
     if(!rep) ecrire(c,titre,240,70,70*zoom(T,t0,.4),CRAIE.blanc);
     const arr=rep?entreE(T,tD,tD+.6):0, part=rep?entreE(T,tU,tU+.7):0;
     const L=costumeE(c,15,Y,S,b+ajout,u,{zb:i=>i<b?(rep?1:zoom(T,t0+i*.08,.4)):(rep&&T>=tD+.6?1:0),zu:i=>i===u-1&&rep&&T>=tU?0:(rep?1:zoom(T,t0+.3+i*.06,.4)),ligne:2,
@@ -97,8 +97,8 @@ FILMS['ajouter-9']=function(outils){
     if(rep&&T>=tD&&arr<1) for(let i=b;i<b+ajout;i++) barreDixE(c,L.xb[i]+(1-douxE(arr))*(500+(i-b)*90),Y,S,1,.8);
     if(rep&&part>0&&part<1){ const p=sautE([L.xu[u-1],Y],[470,140],part,-100); cubeUniteE(c,p[0],p[1],S,1-part); }
     if(!rep&&T>=tP) ecrire(c,plus,395,300,72*zoom(T,tP,.4),CRAIE.jaune);
-    if(rep){ bandeauE(c,245,590,470,84,entreE(T,f1[1][0]-.2,f1[1][0]+.1)); formE(c,T,245,590,f1[0],f1[1],56,[CRAIE.blanc,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
-      if(T>=f2[1][0]){ bandeauE(c,245,680,470,84,1); formE(c,T,245,680,f2[0],f2[1],56,[CRAIE.jaune,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,CRAIE.ok]); } }
+    if(rep){ bandeauE(c,245,562,470,80,entreE(T,f1[1][0]-.2,f1[1][0]+.1)); formE(c,T,245,562,f1[0],f1[1],56,[CRAIE.blanc,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]);
+      if(T>=f2[1][0]){ bandeauE(c,245,654,470,80,1); formE(c,T,245,654,f2[0],f2[1],56,[CRAIE.jaune,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,CRAIE.ok]); } }
   }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
