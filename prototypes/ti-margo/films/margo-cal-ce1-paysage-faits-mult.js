@@ -58,7 +58,7 @@ FILMS['faits-mult']=function(outils){
   function sachets(c,T){ const enCp=T>=cp;
     SX.forEach((x,k)=>{ const t=k?tQuatre0+k*.2:t25_0; if(T<t) return;
       sachetE_fm(c,x,CPT+6,200,{z:enCp?1:zoom(T,t,.4),lueur:enCp&&T>=tN1[k]&&T<tC1+.8?.8:0});
-      if(enCp&&T>=tN1[k]){ const o={z:zoom(T,tN1[k],.5),coul:CRAIE.ok}; if(k===3) rond3(c,'100',x,CPT+64,48,o); else rondNombreE(c,['25','50','75'][k],x,CPT+64,48,o); } }); }
+      if(enCp&&T>=tN1[k]){ const o={z:zoom(T,tN1[k],.5),coul:CRAIE.ok}; if(k===3) rond3(c,'100',x,CPT+64,56,o); else rondNombreE(c,['25','50','75'][k],x,CPT+64,52,o); } }); }
 
   /* les ardoises des doubles et des moitiés */
   function ligne(c,T,y,mot1,a,b,ts,taille=78){ bandeauE(c,528,y,760,112,entreE(T,ts[0]-.2,ts[0]+.1));
@@ -83,20 +83,21 @@ FILMS['faits-mult']=function(outils){
   /* pastille à 3 chiffres : le nombre tient dans le rond */
   function rond3(c,txt,x,y,r,{z=1,coul=CRAIE.jaune}={}){ if(z<=0) return; const k=Math.min(1.15,z);
     c.save(); c.translate(x,y); c.scale(k,k); c.fillStyle='rgba(33,37,41,.75)'; c.strokeStyle=coul; c.lineWidth=5; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke();
-    ecrire(c,txt,0,r*.06,r*.88,coul); c.restore(); }
+    ecrire(c,txt,0,r*.06,r*.9,coul); c.restore(); }
   /* question 2 : 3 sachets de 25 */
   function question2(c,T){ const rep=T>=r2;
     [[110,380],[340,380],[225,700]].forEach(([x,y],k)=>{ const t=tTroisQ+k*.2; if(T<t&&!rep) return;
       sachetE_fm(c,x,y,150,{z:rep?1:zoom(T,t,.4),lueur:rep&&T>=tN2[k]&&T<t75b+.8?.8:0});
-      if(rep&&T>=tN2[k]) rondNombreE(c,['25','50','75'][k],x+(k===2?140:0),y+(k===2?-100:50),40,{z:zoom(T,tN2[k],.5),coul:CRAIE.ok}); });
+      if(rep&&T>=tN2[k]) rondNombreE(c,['25','50','75'][k],x+(k===2?140:0),y+(k===2?-100:52),46,{z:zoom(T,tN2[k],.5),coul:CRAIE.ok}); });
     if(!rep){ if(T>=tTroisQ){ bandeauE(c,250,80,420,100,entreE(T,tTroisQ-.2,tTroisQ+.1)); ecrire(c,'3 sachets',250,80,66*zoom(T,tTroisQ,.4),CRAIE.blanc); }
       if(T>=tCombienQ2) ecrire(c,'?',400,600,110*zoom(T,tCombienQ2,.5),CRAIE.jaune); }
     else if(T>=t75b){ bandeauE(c,250,80,460,100,entreE(T,t75b-.2,t75b+.1)); ecrire(c,'75 biscuits',250,80,64*zoom(T,t75b,.4),CRAIE.ok); } }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      const L=[['1.','je compte de 25 en 25',mA('Je')],['2.','je connais des doubles par cœur',mA('Je',2)],['3.','et les moitiés qui vont avec',mA('Et')]];
-      L.forEach(([n,s,t],k)=>{ if(T<t) return; const y=220+k*150; ecrire(c,n,132,y,66*zoom(T,t,.4),CRAIE.jaune,'right'); ecrire(c,s,150,y,56*zoom(T,t,.12),CRAIE.blanc,'left'); });
+      const L=[['1.','je compte','de 25 en 25',mA('Je'),mA('de')],['2.','je connais des doubles','par cœur',mA('Je',2),mA('par')],['3.','et les moitiés','qui vont avec',mA('Et'),mA('qui')]];
+      L.forEach(([n,a,b,t,t2],k)=>{ if(T<t) return; const y=160+k*182; ecrire(c,n,84,y,66*zoom(T,t,.4),CRAIE.jaune); ecrire(c,a,128,y,64*zoom(T,t,.12),CRAIE.jaune,'left');
+        if(T>=t2) ecrire(c,b,128,y+76,58*zoom(T,t2,.12),CRAIE.blanc,'left'); });
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
