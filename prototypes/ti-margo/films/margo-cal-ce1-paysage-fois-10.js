@@ -35,7 +35,7 @@ function cartonE_10(c,x,yBas,w,{z=1,lueur=0}={}){ if(z<=0) return; const k=Math.
   c.fillStyle='#c08a4b'; c.strokeStyle='#7a4f22'; c.lineWidth=4; c.beginPath(); c.rect(-w/2,-h,w,h); c.fill(); c.stroke();
   c.fillStyle='#a87439'; c.beginPath(); c.moveTo(-w/2,-h); c.lineTo(-w/2-w*.12,-h-w*.14); c.lineTo(-w/2+w*.05,-h-w*.12); c.closePath(); c.fill(); c.stroke();
   c.beginPath(); c.moveTo(w/2,-h); c.lineTo(w/2+w*.12,-h-w*.14); c.lineTo(w/2-w*.05,-h-w*.12); c.closePath(); c.fill(); c.stroke();
-  ecrire(c,'10',0,-h/2,h*.55,'#5c3a14'); c.restore(); }
+  ecrire(c,'10',0,-h/2,Math.max(h*.55,Math.min(46,h*.72)),'#5c3a14'); c.restore(); }
 
 FILMS['fois-10']=function(outils){
   const DUR={'00-accroche':10.35,'01-six-dizaines':7.165,'02-tableau':8.075,'03-resultat':9.44,'04-question':11.725,'04b-reponse':7.36,
