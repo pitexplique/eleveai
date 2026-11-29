@@ -20,7 +20,9 @@ import { ArrowRight, ClipboardList, FileText, PenLine, PlayCircle, Puzzle, Sun, 
 import BandeauNoel from "@/components/accueil/BandeauNoel";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
-import { toutesLesVideos, trouverVideo, urlR2 } from "@/lib/videos/r2";
+import { toutesLesVideos } from "@/lib/videos/r2";
+import { notionDuJour, type ClasseDuJour } from "@/lib/notion-du-jour";
+import { aujourdhuiALaReunion } from "@/lib/notion-du-jour-regle";
 import RechercheEntete from "@/components/accueil/RechercheEntete";
 import { PHRASE_ESSAI } from "@/lib/tarifs";
 import { BandeChiffres, EncartsFamilleProf } from "@/components/accueil/CompteurFamille";
@@ -81,12 +83,14 @@ const ACCES_DIRECTS = [
   { href: "/dictee-du-jour", label: "La dictée", Icone: PenLine, couleur: "text-teal-700" },
 ];
 
-/* 29/11 : une vignette de dessin animé Ti Margo par cycle, sous les deux boutons.
-   Des vidéos réelles du registre R2 ; chacune ouvre /video/<id>, EN PAUSE. */
-const DESSINS_ANIMES = [
-  { id: "margo-cal-cp-add-sens", cycle: "Primaire", legende: "Ajouter, c'est réunir" },
-  { id: "4e-puissance-comprendre-short", cycle: "Collège", legende: "Plie 7 fois la feuille" },
-  { id: "seconde-puissance-enchainer-short", cycle: "Lycée", legende: "Une expression géante" },
+/* 29/11 : une vignette par cycle, sous les deux boutons. Frédéric : « les 3 vidéos
+   devraient envoyer à la notion du jour » → chacune montre la VRAIE notion du jour
+   de sa classe (même règle que /notion-du-jour) et y mène. La page se régénère
+   toutes les heures (revalidate), donc les vignettes changent chaque jour. */
+const CYCLES_DU_JOUR: { cycle: string; classe: ClasseDuJour; label: string }[] = [
+  { cycle: "Primaire", classe: "cp", label: "CP" },
+  { cycle: "Collège", classe: "4e", label: "4e" }, // ses 4e (probabilités à partir du 30/11)
+  { cycle: "Lycée", classe: "seconde", label: "2de" },
 ];
 
 export default function AccueilCeo() {
@@ -149,38 +153,27 @@ export default function AccueilCeo() {
             <span className="font-black text-emerald-800">{essai}.</span> {libres.join(". ")}
           </p>
 
-          {/* Les dessins animés de Ti Margo, un par cycle (29/11). */}
-          <div className="mx-auto mt-7 grid max-w-4xl grid-cols-3 gap-2 sm:gap-4">
-            {DESSINS_ANIMES.map(({ id, cycle, legende }) => {
-              const v = trouverVideo(id);
-              if (!v?.vignette) return null;
-              const src = urlR2(v.vignette);
+          {/* La notion du jour, une par cycle (29/11). */}
+          <p className="mt-7 text-center text-sm font-black text-slate-700">☀️ La notion du jour, 10 minutes</p>
+          <div className="mx-auto mt-2 grid max-w-4xl grid-cols-3 gap-2 sm:gap-4">
+            {CYCLES_DU_JOUR.map(({ cycle, classe, label }) => {
+              const n = notionDuJour(classe, aujourdhuiALaReunion());
+              if (!n?.vignette) return null;
               return (
                 <Link
-                  key={id}
-                  href={`/video/${id}`}
+                  key={classe}
+                  href={`/notion-du-jour?classe=${classe}`}
                   className="group overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg"
                 >
                   <div className="relative aspect-video overflow-hidden bg-slate-200">
-                    {/* Un short est vertical : son image floutée remplit le cadre, l'image entière au centre. */}
-                    {v.short && (
-                      <Image src={src} alt="" aria-hidden fill unoptimized sizes="33vw" className="scale-110 object-cover blur-md" />
-                    )}
-                    <Image
-                      src={src}
-                      alt={v.titre}
-                      fill
-                      unoptimized
-                      sizes="(min-width: 640px) 290px, 33vw"
-                      className={v.short ? "object-contain" : "object-cover"}
-                    />
+                    <Image src={n.vignette} alt={n.accroche} fill unoptimized sizes="(min-width: 640px) 290px, 33vw" className="object-cover" />
                     <span aria-hidden="true" className="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-xs text-teal-800 shadow transition group-hover:scale-110 sm:bottom-2 sm:right-2 sm:h-9 sm:w-9 sm:text-base">
                       ▶
                     </span>
                   </div>
                   <p className="px-2 py-1.5 text-left leading-tight sm:px-3 sm:py-2">
-                    <span className="block text-[10px] font-black uppercase tracking-wide text-orange-600 sm:text-xs">{cycle}</span>
-                    <span className="block text-xs font-bold text-slate-800 sm:text-sm">{legende}</span>
+                    <span className="block text-[10px] font-black tracking-wide text-orange-600 sm:text-xs"><span className="uppercase">{cycle}</span> · {label}</span>
+                    <span className="line-clamp-2 text-xs font-bold text-slate-800 sm:text-sm">{n.accroche}</span>
                   </p>
                 </Link>
               );

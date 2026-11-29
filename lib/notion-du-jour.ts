@@ -12,7 +12,7 @@
 // ⛔ Côté SERVEUR seulement (le registre pèse ~160 Ko) : la page n'envoie au
 // navigateur que la liste de la classe demandée.
 import { toutesLesVideos, urlR2, type VideoR2 } from "@/lib/videos/r2";
-import { indexDuJour, type ClasseDuJour } from "./notion-du-jour-regle";
+import { aujourdhuiALaReunion, dateDeLaCle, indexDuJour, type ClasseDuJour } from "./notion-du-jour-regle";
 
 // La règle du jour (classes, date, rotation) vit dans un petit module sans
 // registre, partagé avec le navigateur : lib/notion-du-jour-regle.ts.
@@ -50,8 +50,46 @@ function decouperTitre(titre: string): { accroche: string; theme: string } {
   return { accroche: fine(accroche), theme: fine(morceaux[1] ?? "") };
 }
 
-/** Les micros de la classe, dans l'ordre des séries (chemin du fichier). */
-export function notionsDeLaClasse(classe: ClasseDuJour): NotionDuJour[] {
+/**
+ * Le chapitre que le prof traite en classe : pendant ces dates, la notion du jour
+ * de la classe ne tourne QUE sur ces notions du coach, dans l'ordre, la première
+ * le jour `du`. Hors de ces dates, la rotation normale reprend.
+ * 29/11/2026, Frédéric : « pour mes 4e je vais commencer par probabilités demain,
+ * on pourrait en tenir compte ». Fin supposée : le vendredi avant les vacances.
+ */
+const CHAPITRES_EN_CLASSE: { classe: ClasseDuJour; notions: string[]; du: string; au: string }[] = [
+  { classe: "4e", notions: ["proba_experience", "proba_frequence"], du: "2026-11-30", au: "2026-12-18" },
+];
+
+/** Le chapitre en classe à cette date, s'il y en a un. */
+function chapitreEnClasse(classe: ClasseDuJour, jour: Date) {
+  const j = new Date(jour.getFullYear(), jour.getMonth(), jour.getDate()).getTime();
+  return CHAPITRES_EN_CLASSE.find((c) => {
+    const du = dateDeLaCle(c.du);
+    const au = dateDeLaCle(c.au);
+    return c.classe === classe && du && au && j >= du.getTime() && j <= au.getTime();
+  });
+}
+
+/**
+ * Les micros de la classe, dans l'ordre des séries (chemin du fichier).
+ * Pendant un chapitre en classe, seulement ses micros, tournées pour que la 1re
+ * tombe le jour `du` (la page et son navigateur gardent la même règle du jour).
+ */
+export function notionsDeLaClasse(classe: ClasseDuJour, jour: Date = aujourdhuiALaReunion()): NotionDuJour[] {
+  const toutes = toutesLesNotionsDeLaClasse(classe);
+  const ch = chapitreEnClasse(classe, jour);
+  if (!ch) return toutes;
+  const du = dateDeLaCle(ch.du)!;
+  const siennes = toutes.filter((n) => ch.notions.some((no) => n.coach.includes(`notion=${no}&`) || n.coach.endsWith(`notion=${no}`)));
+  if (!siennes.length) return toutes;
+  const k = indexDuJour(du, siennes.length);
+  const tournee = new Array<NotionDuJour>(siennes.length);
+  siennes.forEach((n, i) => (tournee[(k + i) % siennes.length] = n));
+  return tournee;
+}
+
+function toutesLesNotionsDeLaClasse(classe: ClasseDuJour): NotionDuJour[] {
   const parMicro = new Map<string, { paysage?: VideoR2; short?: VideoR2 }>();
   for (const v of toutesLesVideos()) {
     if (!v.coach) continue;
@@ -89,7 +127,7 @@ export function notionsDeLaClasse(classe: ClasseDuJour): NotionDuJour[] {
 
 /** La notion du jour de la classe pour la date donnée (même règle que la page). */
 export function notionDuJour(classe: ClasseDuJour, jour: Date, decalage = 0): NotionDuJour | null {
-  const liste = notionsDeLaClasse(classe);
+  const liste = notionsDeLaClasse(classe, jour);
   const i = indexDuJour(jour, liste.length, decalage);
   return i < 0 ? null : liste[i];
 }
