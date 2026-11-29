@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Escape game ! Pour ouvrir chaque porte, il faut résoudre une suite.",
+  "01-sauts": "Porte un : trois, sept, onze, quinze. On ajoute quatre. Le dixième nombre ? Du premier au dixième, il y a neuf sauts.",
+  "02-calcul": "Neuf sauts de quatre : trente-six. Trois plus trente-six : trente-neuf. Je ne compte pas un par un !",
+  "03-question": "Question ! Deux, cinq, huit, onze… On ajoute trois. Quel est le vingtième nombre ? A : soixante. B : soixante-deux. C : cinquante-neuf. Mets pause, et choisis !",
+  "03b-reponse": "Réponse C ! Dix-neuf sauts de trois : cinquante-sept. Deux plus cinquante-sept : cinquante-neuf.",
+  "04-question": "Question ! On divise par deux à chaque fois. Le quatrième nombre est douze virgule cinq. Quel est le premier ? A : cent. B : cinquante. C : vingt-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je remonte en multipliant par deux : vingt-cinq, cinquante, cent. La porte s'ouvre !",
+  "05-appris": "Pour aller loin, je compte les sauts : un de moins que le rang. Pour remonter, je fais l'opération inverse.",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

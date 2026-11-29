@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Randonnée au Piton des Neiges ! Un panneau tous les cinq cents mètres. Le refuge est loin…",
+  "01-plus-loin": "Cinq cents, mille, mille cinq cents mètres. Le premier panneau est à cinq cents mètres. Chaque panneau en ajoute cinq cents.",
+  "02-astuce": "Pour aller loin, je compte les sauts. Pour revenir au début, je fais l'opération inverse.",
+  "03-question": "Question ! Cinq cents, mille, mille cinq cents… À combien de mètres est le dixième panneau ? A : cinq mille. B : mille. C : quatre mille cinq cents. Mets pause, et choisis !",
+  "03b-reponse": "Réponse A ! Dix panneaux de cinq cents mètres : cinq mille mètres.",
+  "04-question": "Question ! On multiplie par deux à chaque fois. Le troisième nombre est trente-six. Quel est le premier ? A : dix-huit. B : neuf. C : trente-deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je divise par deux pour revenir : trente-six, dix-huit, neuf.",
+  "05-appris": "Dans un défi, je compte les sauts pour aller loin. Pour revenir en arrière, je fais l'inverse.",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

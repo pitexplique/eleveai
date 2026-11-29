@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "cm2-suite-{ep}-paysage",
+  "sons": "public/sons/cm2-suite-{ep}-paysage",
+  "sortie": "manim/sorties/cm2/maths/suite/{num}-{ep}",
+  "nom": "eleveai-maths-cm2-suite-{ep}-paysage",
+  "episodes": { "continuer": "01", "regle": "02", "croissante": "03", "defi": "04" }
+}

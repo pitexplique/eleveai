@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je m'entraîne au saut en longueur. À chaque essai, je saute un quart de mètre plus loin.",
+  "01-avancer": "Deux virgule vingt-cinq mètres, deux virgule cinq, deux virgule soixante-quinze. J'ajoute zéro virgule vingt-cinq. Ensuite : trois mètres !",
+  "02-reculer": "En reculant, c'est pareil. Dix, neuf virgule cinq, neuf, huit virgule cinq : j'enlève zéro virgule cinq.",
+  "03-question": "Question ! Un virgule vingt-cinq, un virgule cinq, un virgule soixante-quinze… Et après ? A : un virgule cent. B : un virgule quatre-vingts. C : deux. Mets pause, et choisis !",
+  "03b-reponse": "Réponse C ! Un virgule soixante-quinze plus zéro virgule vingt-cinq : deux. Pas un virgule cent !",
+  "04-question": "Question ! Deux millions, un million huit cent mille, un million six cent mille… Et après ? A : un million cinq cent mille. B : un million quatre cent mille. C : deux millions deux cent mille. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! On enlève deux cent mille à chaque fois : un million quatre cent mille.",
+  "05-appris": "Je trouve l'écart, même avec des décimaux ou des millions. Attention aux virgules quand on passe l'unité !",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
