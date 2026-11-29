@@ -77,10 +77,10 @@ FILMS['soustraire-9']=function(outils){
     /* le 10e carré : en trop */
     const saute=entreE(T,tRends,tRends+.8);
     if(T>=tUnP2){ c.fillStyle=`rgba(255,212,59,${saute>0?.2:.55})`; c.fillRect(XB-S*.6,YB-10*S-6,S*1.2,S+6);
-      if(saute<=0) ecrire(c,'1 de trop',XB+230,YB-9.5*S,72*zoom(T,tUnP2,.4),CRAIE.jaune); }
+      if(saute<=0) ecrire(c,'1 de trop',XB+40,YB-9.5*S,72*zoom(T,tUnP2,.4),CRAIE.jaune,'left'); }
     if(T>=tNeufP) ecrire(c,'9',XB-90,YB-4.5*S+180,90*zoom(T,tNeufP,.4),CRAIE.blanc);
     /* les 33 qui restent, à droite ; le cube rendu les rejoint : 34 */
-    const L=costumeE(c,470,YB,42,3,4,{zu:i=>i<3?1:(T>=tRends+.8?1:0),lu:i=>i===3&&T>=tRends?.8:0,ligne:4});
+    const L=costumeE(c,600,YB,42,3,4,{zu:i=>i<3?1:(T>=tRends+.8?1:0),lu:i=>i===3&&T>=tRends?.8:0,ligne:4});
     if(T>=tRends&&saute<1){ const p=sautE([XB,YB-9*S],[L.xu[3],YB],saute,160); cubeUniteE(c,p[0],p[1],42,1,.8); }
     if(T>=tPlusP&&T<t43p) ecrire(c,'+ 1 ?',640,110,100*zoom(T,tPlusP,.4),CRAIE.ok);
     if(T>=t43p){ bandeauE(c,640,110,640,120,entreE(T,t43p-.2,t43p+.1)); formE(c,T,640,110,['43','−','9','=','34'],[t43p,tMoinsP,tNeufP,t34p,t34p],96,[CRAIE.blanc,CRAIE.blanc,CRAIE.faux,CRAIE.blanc,CRAIE.ok]); }
@@ -124,7 +124,7 @@ FILMS['soustraire-9']=function(outils){
       choix:[['50',tqa('A'),tqa('cinquante')],['52',tqa('B'),tqa('cinquante-deux')],['51',tqa('C'),tqa('un',2)]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:[phraseE('61 − 10 = 51',[t61r,tMoins1,tDix1,t51,t51]),phraseE('51 + 1 = 52',[tPlus1,tPlus1,tUn1,t52,t52])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
-      phrase:[phraseE('85 − 9 : que fais-je ?',[tQ85,tQMoins2,tQNeuf2,tQNeuf2,tQue,tFais,tFais])],pause:[dit('05-question').jusque('Mets')('Mets pause, et choisis !')],
+      phrase:[phraseE('85 − 9 : que fais‑je ?',[tQ85,tQMoins2,tQNeuf2,tQNeuf2,tQue,tFais])],pause:[dit('05-question').jusque('Mets')('Mets pause, et choisis !')],
       choix:[['− 10, puis − 1',tqb('A'),tqb('un')],['+ 10, puis − 1',tqb('B'),tqb('un',2)],['− 10, puis + 1',tqb('C'),tqb('un',3)]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('85 − 10 = 75',[t85r,tMoins2,tDix2,t75,t75]),phraseE('75 + 1 = 76',[tPlus2,tPlus2,tUn2,t76,t76])],suite:[] }
   ];
