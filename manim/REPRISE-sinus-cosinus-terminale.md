@@ -1775,10 +1775,10 @@ Dry run après correction : 15 écrans, 0 bord, 0 serré, **aucune avance nouvel
 | **E4** `trigo_primitives` | ⛔ **PAS RENDU** | — | ⏳ **le titre** de `03-theoreme` ; 2 corrections de débit **faites, non rendues** ; 2 blocs gris |
 | **S1** `…-equation-cos-short` | ✅ 1080×1920, 81,91 s | ✅ écart 0,12 s | — |
 | **S2** `…-inequation-cos-short` | ✅ 1080×1920, 88,20 s | ✅ écart 0,20 s | — |
-| **S3** `…-etude-fonction-short` | ⛔ **PAS RENDU** | — | ⏳ **le titre** (« Le moins, tu peux le voir ») |
+| **S3** `…-etude-fonction-short` | ✅ 1080×1920, 77,13 s | ✅ écart 0,20 s | — ⭐ titre **ARBITRÉ, gardé tel quel** |
 | **S4** `…-primitives-short` | ✅ 1080×1920, 84,85 s | ✅ écart 0,12 s | — |
 
-**Six sur huit.** Les huit `-ql` sont frais, les six HD sont tous comparés à un `-ql`
+**SEPT SUR HUIT.** Les huit `-ql` sont frais, les six HD sont tous comparés à un `-ql`
 frais, et aucun HD n'est périmé par son script, son socle, ses WAV ou ses marques.
 
 ### ⚠️ E4 porte des corrections NON RENDUES
@@ -1814,10 +1814,21 @@ HD aujourd'hui.**
 
 ### ⛔ Ce qui reste, dans l'ordre
 
-1. ⏳ **Les deux titres, chez Frédéric** — E4 `03-theoreme` (« Le 1/a, et d'où il sort »,
-   qui nomme la conclusion de son écran) et S3 (« Le moins, tu peux le voir »).
-   ⭐ **Aucun des deux ne coûte un WAV** : les deux sont à l'écran seulement.
-2. Puis **E4 et S3 en HD**, un par un, et leurs cinq contrôles.
+1. ⏳ **UN SEUL TITRE RESTE, chez Frédéric** : E4 `03-theoreme`, « Le 1/a, et d'où il
+   sort ». ⭐ Il ne coûte aucun WAV, il est à l'écran seulement.
+   ⚠️ **Ce n'est pas la même question que celle de S3**, et c'est pour ça qu'elle reste
+   ouverte : S3 était un recouvrement **sous le seuil** de l'instrument qui le mesure,
+   donc de la prudence, pas un défaut. E4 est une question d'**écriture pédagogique** —
+   *un titre peut-il nommer d'avance la conclusion que son écran va démontrer ?* Aucun
+   instrument ne la tranche, et elle appartient à Frédéric.
+   ✅ **S3 est tranché : le titre est GARDÉ tel quel** (« Le moins, tu peux le voir au
+   lieu de l'apprendre »). Le recouvrement avec la carte C est sous le seuil ; le titre
+   annonce ce que l'élève va **voir**, pas la réponse à *pourquoi* la dérivée est
+   négative ; et c'est la phrase de Frédéric — « Pourquoi cette dérivée est négative »
+   serait plus prudent et plus plat, et on ne remplace pas sa voix pour gagner une marge
+   que les instruments ne réclament pas.
+2. Puis **E4 en HD**, et ses cinq contrôles. ⚠️ Le rendre **après** le titre : il porte
+   déjà deux corrections de marge non rendues.
 3. ⏳ Étendre `temps-de-lecture-trigo.py` aux helpers de socle (§ 14.10).
 4. Puis seulement : vignettes, R2, les clés dans `videos-r2.json` **par union de clés**,
    le déploiement, les URL en 200 — et **en tout dernier** `notion_ressources`.
