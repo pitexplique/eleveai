@@ -11,6 +11,7 @@ import { FICHES_EXERCICES_REGISTRE } from "@/lib/fiches-exercices/registre";
 import CARTES_MENTALES from "@/lib/videos/bilans-notions.json";
 import { PAYS, programmesDuPays } from "@/lib/programmes-pays/pays";
 import { listerProblemes } from "@/lib/problemes/registre";
+import { CLASSES_DU_JOUR } from "@/lib/notion-du-jour-regle";
 import {
   FAMILLES as FAMILLES_ECRITURE,
   FICHES as FICHES_ECRITURE,
@@ -320,6 +321,15 @@ const ROUTES: RouteConfig[] = [
   // ⭐ Le cahier A4 complet (03/11/2026) : couverture, 10 chiffres, 20 lettres,
   // diplômes ; fait pour un élève de 6e avec AESH qui apprend à écrire.
   { path: "/fiches-ecriture/mon-cahier", priority: 0.9, changeFrequency: "monthly", lastMod: new Date("2026-11-03") },
+  // « Une notion par jour avec Ti Margo » (29/11/2026, Frédéric : « rajouter
+  // notion du jour du CP à la terminale dans le sitemap »). Une page par classe.
+  { path: "/notion-du-jour", priority: 0.85, changeFrequency: "daily", lastMod: new Date("2026-11-29") },
+  ...CLASSES_DU_JOUR.map((c) => ({
+    path: `/notion-du-jour?classe=${c.id}`,
+    priority: 0.75,
+    changeFrequency: "daily" as const,
+    lastMod: new Date("2026-11-29"),
+  })),
   // Noël avec Ti Margo (27/11/2026) : calendrier de l'Avent des maths + traîneau du Père Noël.
   { path: "/noel", priority: 0.85, changeFrequency: "daily", lastMod: new Date("2026-11-28") },
   // 28/11 : « Ti Margo fête toutes les fêtes de l'île » (les squelettes sans défis n'y sont pas).

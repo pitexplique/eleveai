@@ -136,6 +136,8 @@ const outils = [
 // d'accueil. Et l'anglais comme l'espagnol du jour, deux rituels bien en ligne,
 // n'avaient aucun lien de pied de page — donc aucune porte pour Google.
 const rituelsDuJour = [
+  // 29/11/2026, Frédéric : « rajouter [la notion du jour] dans le footer ».
+  { label: "La notion du jour · CP → Tle", href: "/notion-du-jour" },
   { label: "Défis du jour", href: "/defis-du-jour" },
   { label: "Dictée du jour", href: "/dictee-du-jour" },
   { label: "L'anglais du jour", href: "/anglais-du-jour" },
@@ -309,7 +311,7 @@ export default function Footer() {
             <span className="font-semibold text-emerald-300">· quelque chose de neuf chaque matin</span>
           </h2>
           <p className="mt-1 text-xs text-slate-400">
-            Chaque matin à La Réunion : un défi, une dictée, cinq mots
+            Chaque matin à La Réunion : une notion en 10 minutes, un défi, une dictée, cinq mots
             d&apos;anglais ou d&apos;espagnol, et une histoire de sciences à
             comprendre.
           </p>
