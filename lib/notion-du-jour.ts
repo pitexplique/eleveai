@@ -96,7 +96,8 @@ export function notionsDeLaClasse(classe: ClasseDuJour, jour: Date = aujourdhuiA
  * seule à chaque dessin animé branché ; sous le seuil, toutes les vidéos restent.
  */
 const CLASSES_DESSIN_ANIME: readonly ClasseDuJour[] = ["cp", "ce1", "ce2", "cm1", "cm2", "6e"];
-const SEUIL_DESSINS_ANIMES = 5;
+// 4 : les suites CM1 et CM2 en dessin animé font 4 micros chacune (« on branchera quand suites CM1 et CM2 seront finies », 29/11).
+const SEUIL_DESSINS_ANIMES = 4;
 
 function dessinsAnimesDAbord(classe: ClasseDuJour, toutes: NotionDuJour[]): NotionDuJour[] {
   if (!CLASSES_DESSIN_ANIME.includes(classe)) return toutes;
