@@ -93,7 +93,7 @@ FILMS['parite']=function(outils){
     for(const [n,x] of [['14',300],['15',760]]){ c.font=`800 120px "Segoe UI"`; const wd=c.measureText(n[0]).width, wu=c.measureText(n[1]).width, L=wd+wu, x0=x-L/2;
       const lu=T>=tChiffre; if(lu){ c.fillStyle='rgba(255,212,59,.35)'; c.beginPath(); c.arc(x0+wd+wu/2,120,74*Math.min(1.1,zoom(T,tChiffre,.5)),0,7); c.fill(); }
       ecrire(c,n[0],x0+wd/2,120,120,CRAIE.blanc); ecrire(c,n[1],x0+wd+wu/2,120,120,lu?CRAIE.jaune:CRAIE.blanc); }
-    if(T>=tUnites) ecrire(c,'unités',530,226,52*zoom(T,tUnites,.4),CRAIE.jaune);
+    if(T>=tUnites) ecrire(c,'unités',530,232,64*zoom(T,tUnites,.4),CRAIE.jaune);
     const lig=(ts,ch,y,mot,tm,coul,hi)=>{ bandeauE(c,528,y,1000,130,entreE(T,ts[0]-.2,ts[0]+.1));
       ts.forEach((t,i)=>{ if(T<t) return; const x=120+i*118;
         if(ch[i]===hi){ c.strokeStyle=CRAIE.jaune; c.lineWidth=6; c.beginPath(); c.arc(x,y,52,0,7); c.stroke(); }
@@ -127,7 +127,7 @@ FILMS['parite']=function(outils){
       const L=(n,txt,t,y,coul)=>{ if(T<t) return; ecrire(c,n,110,y,70*zoom(T,t,.4),CRAIE.jaune); ecrire(c,txt,170,y,64,coul,'left'); };
       L('1.','pair : des paires, sans reste',mA('Pair'),220,CRAIE.blanc);
       L('2.','impair : un tout seul',mA('Impair'),380,CRAIE.blanc);
-      L('3.','je regarde le chiffre des unités',mA('Je'),540,CRAIE.blanc);
+      L('3.','je regarde le chiffre des unités',mA('regarde')-.2,540,CRAIE.blanc);
       tab.maj(); return; }
     if(T>=q2){ question2(c,T); tab.maj(); return; }
     if(T>=q1){ question1(c,T); tab.maj(); return; }
