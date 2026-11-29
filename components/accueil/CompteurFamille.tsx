@@ -90,11 +90,7 @@ function ApercuBilan() {
       <p className="mt-1.5"><span className="font-black">Cette semaine :</span> 4 jours, 62 questions, 81 % de réponses justes.</p>
       <p className="mt-1"><span className="font-black text-amber-700">À revoir :</span> la soustraction posée avec retenue (3 justes sur 5).</p>
       <p className="mt-1"><span className="font-black text-emerald-700">Acquis :</span> les doubles et les moitiés.</p>
-      {/* 29/11 soir : comme la ligne « Asie » du triptyque du prof, une PREUVE que ça marche
-          (le compte rendu hebdomadaire aux parents d'i-Scream Home Learn, Corée). */}
-      <p className="mt-2 border-t border-sky-200 pt-2 text-xs font-bold text-slate-500">
-        Le bilan que reçoivent les parents en Corée, chaque semaine.
-      </p>
+      {/* ⛔ 29/11 soir, Frédéric : « on enlève Singapour et Corée » → plus de ligne « Corée » ici. */}
     </div>
   );
 }
