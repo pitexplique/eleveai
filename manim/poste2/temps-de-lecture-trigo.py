@@ -134,6 +134,19 @@ PAS_DU_TEXTE = {"au_mot", "au_fin", "au_pos", "dire", "ouvrir", "attendre_voix",
                 "q_pause", "lettres", "sans_audit", "get", "setdefault"}
 # le texte FIXE que `page_abonnement()` pose, lu dans le socle (identique aux 8 épisodes)
 TEXTE_ABONNEMENT = ["Entraîne-toi sur", "eleveai.fr", "Abonne-toi !", "@eleveai974"]
+# ⛔⛔ LES ÉTIQUETTES D'UNE FIGURE NE SONT PAS UNE PHRASE — et l'outil les comptait comme
+# telles. E3 `05-appliquer` sortait à 7,18 mots/s pour « 17 mots » qui sont les CASES d'un
+# tableau de variations : « + / 0 / 1 / 2π / 5π/4 / −√2 ». On ne lit pas un tableau, on y
+# cherche une case. Le plancher de 3 mots suffisait pour une étiquette SEULE ; il ne voit
+# rien quand dix étiquettes posées entre deux repères s'ADDITIONNENT en un bloc.
+#   ⭐ Et ce n'est pas un jugement, c'est une mesure : sur les huit épisodes, ces trois
+#   helpers portent **109 chaînes dont AUCUNE n'est une phrase** — le maximum est de trois
+#   « mots », et c'est « π = −π », une étiquette d'angle. Les écarter ne peut donc cacher
+#   aucune phrase. (`tab_variations` 35 cases · `c_valeurs` 40 · `c_angles` 34.)
+#   ⚠️ Un helper de figure AJOUTÉ plus tard et portant une vraie phrase échapperait à la
+#   mesure. ⛔ D'où la règle : on ne grossit cette liste qu'après avoir relu ses chaînes,
+#   et le compte des étiquettes écartées est AFFICHÉ — un écart muet est un angle mort.
+ETIQUETTES_DE_FIGURE = {"tab_variations", "c_valeurs", "c_angles"}
 
 
 def _chaines_directes(noeud):
@@ -206,12 +219,20 @@ def blocs(script):
         # a 42 mots au lieu de 14, et 22 faux positifs avec lui. On ne recolte donc que
         # les chaines qui ne sont PAS sous un autre appel.
         args = n.args[1:] if a in CLE_EN_PREMIER else n.args
+        genre = "figure" if a in ETIQUETTES_DE_FIGURE else "texte"
         for arg in args:
             for el in _chaines_directes(arg):
-                evts.append((n.lineno, "texte", el))
+                evts.append((n.lineno, genre, el))
     evts.sort()
     out, clip, courant = [], None, None
+    figures = {}
     for ligne, genre, val in evts:
+        if genre == "figure":
+            # ⭐ écartée de la lecture, mais COMPTÉE : un écran dont tout le contenu est
+            # une figure n'est pas un écran que l'outil ne sait pas lire, et les deux ne
+            # doivent pas se confondre dans la sortie.
+            figures[clip] = figures.get(clip, 0) + 1
+            continue
         if genre == "dire":
             clip, courant = val, None
         elif genre in REPERES:
@@ -225,7 +246,7 @@ def blocs(script):
                 courant = [ligne, clip, "sans-repere", None, []]
                 out.append(courant)
             courant[4].append(val)
-    return out
+    return out, figures
 
 
 def mesurer(cle, script, voix):
@@ -236,7 +257,8 @@ def mesurer(cle, script, voix):
     if bornes is None:
         return None, "pas de dry run — lancer bash manim/poste2/dry-sinus-cosinus.sh"
     lignes, vus = [], set()
-    for ligne, clip, genre, extrait, txt in blocs(script):
+    tous_blocs, figures = blocs(script)
+    for ligne, clip, genre, extrait, txt in tous_blocs:
         if clip in bornes and txt:
             vus.add(clip)
         if clip is None or clip not in bornes or not txt:
@@ -257,7 +279,10 @@ def mesurer(cle, script, voix):
         if a_lecran <= 0:
             continue
         lignes.append((n / a_lecran, n, a_lecran, clip, ligne, " / ".join(txt)[:46]))
-    return (lignes, vus, set(bornes)), None
+    # ⭐ les écrans dont il ne reste QUE des étiquettes de figure : connus, légitimes,
+    # et nommés à part des écrans que l'outil ne sait pas lire.
+    figs = {c: k for c, k in figures.items() if c in bornes and c not in vus}
+    return (lignes, vus, set(bornes), figs, sum(figures.values())), None
 
 
 def main(tous=False):
@@ -266,15 +291,19 @@ def main(tous=False):
           f"blocs de {MOTS_MINI} mots et plus\n")
     total, fautes = 0, []
     ecrans_vus, ecrans_tot, manques = 0, 0, []
+    etiquettes, figures_seules = 0, []
     for cle, script, voix in EPISODES:
         res, err = mesurer(cle, script, voix)
         if err:
             print(f"⛔ {cle} {script:28} {err}")
             continue
-        lignes, vus, tous_ecrans = res
-        muets = sorted(tous_ecrans - vus)
+        lignes, vus, tous_ecrans, figs, n_fig = res
+        muets = sorted(tous_ecrans - vus - set(figs))
         n_ec, n_tot = len(vus), len(tous_ecrans)
         ecrans_vus += n_ec; ecrans_tot += n_tot
+        etiquettes += n_fig
+        if figs:
+            figures_seules.append((cle, sorted(figs)))
         if muets:
             manques.append((cle, muets))
         lignes.sort(reverse=True)
@@ -294,16 +323,27 @@ def main(tous=False):
     # instrument doit dire COMBIEN il a regarde, pas seulement ce qu'il a trouve. Un
     # zero qui vient de n'avoir rien regarde est pire qu'une alerte fausse : il clot
     # le sujet. Ce compte-la est le garde-fou de l'outil sur lui-meme.
-    print(f"EXAMINE : {ecrans_vus}/{ecrans_tot} ecrans · {total} blocs de "
-          f"{MOTS_MINI} mots ou plus.")
+    couv = ecrans_vus + sum(len(f) for _, f in figures_seules)
+    print(f"EXAMINE : {ecrans_vus}/{ecrans_tot} ecrans portent un bloc de texte · "
+          f"{total} blocs de {MOTS_MINI} mots ou plus.")
+    print(f"          {etiquettes} etiquettes de figure ECARTEES de la lecture "
+          f"({', '.join(sorted(ETIQUETTES_DE_FIGURE))}) — ce n'est pas du texte a lire.")
+    for cle, fs in figures_seules:
+        print(f"  · {cle} : {len(fs)} ecran(s) de FIGURE SEULE, sans texte a lire — "
+              f"{', '.join(fs)}")
+    print(f"          COUVERTURE : {couv}/{ecrans_tot} ecrans rendus compte "
+          f"(texte mesure ou figure seule).")
     for cle, muets in manques:
         print(f"  ⚠️ {cle} : {len(muets)} ecran(s) SANS AUCUN TEXTE MESURE — "
               f"{', '.join(muets)}")
-    if ecrans_vus < ecrans_tot:
+    # ⛔ La reserve se calcule sur la COUVERTURE, pas sur les ecrans a texte : un ecran
+    # de figure seule est un ecran COMPRIS, pas un angle mort. Les confondre rendrait
+    # l'avertissement permanent, et un avertissement permanent ne se lit plus.
+    if couv < ecrans_tot:
         print("  ⚠️ Un ecran sans texte mesure n'est pas un ecran sans texte : c'est un "
               "ecran que l'outil ne sait pas lire.")
     reserve = (" — ⚠️ sur les ecrans que je sais lire "
-               f"({ecrans_vus}/{ecrans_tot})" if ecrans_vus < ecrans_tot else "")
+               f"({couv}/{ecrans_tot})" if couv < ecrans_tot else "")
     if fautes:
         print(f"⛔ {len(fautes)} bloc(s) au-dessus de {SEUIL} mots/s — trop vite pour "
               f"etre lus{reserve}.")

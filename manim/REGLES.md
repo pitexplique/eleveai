@@ -304,6 +304,20 @@ vrai pour un short qui a trois écrans de texte.
 2. devant un zéro, on demande d'abord « sur combien ? », jamais « tant mieux » ;
 3. un compte qui tombe à zéro, ou qui s'écarte de ce que le contenu laisse attendre, est
    une panne de l'instrument jusqu'à preuve du contraire.
+4. ⭐⭐ **et le jour où on le RÉTRÉCIT pour tuer un faux positif, le rétrécissement se
+   DÉMONTRE et se COMPTE.** C'est le cas symétrique, et il est plus dangereux que les
+   trois premiers parce qu'il se présente comme une amélioration : une alerte gênante
+   disparaît, le verdict passe au vert, et personne ne demande ce qui a cessé d'être
+   regardé. Les deux gestes obligatoires, faits sur `temps-de-lecture-trigo.py` le 29/11
+   (109 étiquettes de figure écartées d'une mesure de temps de lecture) :
+   - **relire TOUTES les chaînes qu'on écarte avant de les écarter** — on écarte une
+     famille entière parce qu'on a vérifié qu'elle ne contient pas ce qu'on cherche
+     (ici : aucune des 109 n'est une phrase, la plus longue fait trois « mots »), jamais
+     parce qu'une alerte dérange ;
+   - **afficher le compte de ce qui est écarté, et avec quel nom**, à côté du verdict —
+     et distinguer dans la sortie *« examiné »*, *« écarté pour cause connue »* et
+     *« pas su lire »*. Confondre les deux derniers fait tomber la couverture et rend
+     l'avertissement permanent ; un avertissement permanent ne se lit plus.
 
 ⚠️ C'est la même famille que l'audit qui ne voyait pas les `⩽` : l'instrument tourne, ne
 trouve rien, et son silence est pris pour une garantie. Voir aussi le § ci-dessus :

@@ -1790,6 +1790,9 @@ fois.
 
 ### ✅ LES QUATRE CAS GRIS : décision prise, ils restent
 
+> ⚠️ **CORRIGÉ AU § 15.4 : ils sont CINQ.** Ce tableau oublie S4 `01-image` (3,15 mots/s).
+> La décision ci-dessous ne change pas et le couvre — seul le compte était faux.
+
 Décision du chef d'orchestre, après que j'ai refusé de ne corriger que les deux de E4 :
 
 > E2 `08-rediger` 3,23 · E3 `02-idee` 3,35 · E4 `08-rediger` 3,48 · E4 `04b` 3,12
@@ -2110,7 +2113,7 @@ Il est donc légèrement **plus généreux** que la réalité sur les blocs prog
 biais à connaître, qui ne crée pas de fausse alerte mais peut en masquer une juste.
 Et `--etalonner` crie toujours sur le défaut réel (5,38) et se tait sur sa correction.
 
-### ⚠️ UNE FAMILLE DE FAUX POSITIFS, NOMMÉE ET NON TRAITÉE
+### ⚠️ UNE FAMILLE DE FAUX POSITIFS, NOMMÉE ET NON TRAITÉE — ✅ TRAITÉE DEPUIS (§ 15.3)
 
 E3 `05-appliquer` sort à **7,18 mots/s** pour 17 « mots » — mais ce sont les CASES d'un
 tableau de signes : « + », « 0 », « 1 », « 2π », « 5π/4 », « −√2 ». ⛔ Ce n'est pas un
@@ -2120,3 +2123,127 @@ mots ne sait pas distinguer une phrase d'une légende de tableau.
 texte. ⛔ **À connaître avant de croire une alerte** : vérifier que le bloc cité est bien
 une phrase. Les six alertes actuelles se répartissent en **5 vraies phrases** (zone grise
 3,12 à 3,48, décision au § 13.4) et **1 tableau** (E3 `05-appliquer`).
+
+---
+
+# 15. LA RELÈVE DU 29/11 (fin de journée) — l'état REMESURÉ, et le faux positif refermé
+
+Cette session a repris la série à la place de celle qui approchait son seuil. ⭐ **Rien
+ici n'est recopié du § 13.4 : tout a été remesuré.** C'est la règle — un chiffre non
+mesuré est un souvenir, même quand il vient d'une note qu'on a écrite soi-même.
+
+## 15.1 ✅ LES HUIT HD, REMESURÉS UN PAR UN
+
+`ffprobe` sur les huit fichiers, puis les 40 contrôles (`controler-hd-sinus-cosinus.py`
+sur les 8 clés) :
+
+| | durée | résolution | audio | écart au `-ql` | taille |
+|---|---|---|---|---|---|
+| E1 `trigo_equation_cos` | 412,93 s | 1920×1080 | aac 48 kHz st. | 0,27 s | 23,8 Mo |
+| E2 `trigo_inequation_cos` | 390,95 s | 1920×1080 | aac 48 kHz st. | 0,29 s | 24,3 Mo |
+| E3 `trigo_etude_fonction` | 435,23 s | 1920×1080 | aac 48 kHz st. | 0,44 s | 26,3 Mo |
+| E4 `trigo_primitives` | 412,05 s | 1920×1080 | aac 48 kHz st. | 0,32 s | 23,9 Mo |
+| S1 `…-equation-cos-short` | 81,91 s | **1080×1920** | aac 48 kHz st. | 0,12 s | 5,5 Mo |
+| S2 `…-inequation-cos-short` | 88,20 s | **1080×1920** | aac 48 kHz st. | 0,20 s | 5,8 Mo |
+| S3 `…-etude-fonction-short` | 77,13 s | **1080×1920** | aac 48 kHz st. | 0,20 s | 5,2 Mo |
+| S4 `…-primitives-short` | 84,85 s | **1080×1920** | aac 48 kHz st. | 0,12 s | 5,5 Mo |
+
+**40 contrôles sur 40 au vert.** Les huit HD sont postérieurs à leur script, au socle, à
+leurs WAV et à leurs marques — fraîcheur vérifiée par le contrôle 4 et recoupée à la
+main sur les `mtime` (le plus ancien HD est à 13:22:38, la plus récente source à 14:11:13
+pour E4, rendu à 14:50:54).
+⭐ **Total de la série : 120,3 Mo** — le chiffre à comparer à ce que l'envoi R2 poussera.
+⛔ **Les deux titres étaient déjà tranchés** (§ 13.4) : E4 et S3 ont été rendus avec eux.
+Il n'y avait donc rien à attendre, et la consigne « ne rends pas E4 avant le titre » était
+déjà satisfaite quand la relève a commencé.
+
+## 15.2 ✅ L'IMAGE — ce dont les 40 contrôles ne disent rien
+
+| | ce qui a été regardé | verdict |
+|---|---|---|
+| les 8 écrans finaux | extraits à 1,2 s de la fin | ⭐ les quatre paysages sont **octet pour octet identiques** entre eux, et les quatre shorts aussi (md5 `fd9721c6…` et `cc1d355a…`) : deux images couvrent les huit. « Entraîne-toi sur / eleveai.fr / Abonne-toi ! / @eleveai974 », Ti Margo entier, rien hors cadre, dans les deux orientations |
+| E4 `03-theoreme` | le titre arbitré **et** la marge corrigée du § 14.9 | le titre « Le 1/a, et d'où il sort » est en place ; le bloc « deux choses à ne pas oublier… » est **encore entier à 1,2 s de la fin de l'écran** — la marge 0,5 → 3,0 a bien été rendue |
+| E4 `05-appliquer` | l'autre marge corrigée (0,5 → 2,0) | « = sin(3x + π/4) / c'est bien f ✓ » présent ; la **roue** est juste : `cos` en haut, `sin` à droite, `−sin` à gauche, `−cos` en bas, et la flèche ambre **recule** de `sin` vers `−cos` |
+| S3 `01-image` | le 9:16 et la convention de couleurs | l'ombre horizontale bleue recule, l'arc est ambre, Ti Margo n'est pas coupé en bas |
+
+⭐ **Et les maths de E4 relues à part, pas sur la foi de la voix** : F(x) = −(1/3) cos(3x + π/4)
+donne F′(x) = −(1/3) × (−3 sin(3x + π/4)) = sin(3x + π/4) ✓. La roue est cohérente dans
+les deux sens : dériver = +π/2 (sin→cos→−sin→−cos→sin), primitiver = −π/2.
+
+## 15.3 ✅ LE FAUX POSITIF « TABLEAU DE SIGNES » EST REFERMÉ — et c'était une FAMILLE
+
+Le § 14.11 le laissait ouvert en le nommant sur un cas : E3 `05-appliquer`, 7,18 mots/s
+pour « 17 mots » qui sont les cases d'un tableau de variations. ⭐ **Mesuré avant de
+corriger, ce n'était pas un cas mais une famille de trois helpers** :
+
+| helper | chaînes | le plus de « mots » | exemple |
+|---|---|---|---|
+| `tab_variations` | 35 | 1 | `+` · `0` · `5π/4` · `−√2` |
+| `c_valeurs` | 40 | 1 | `1/2` · `√2/2` · `−√3/2` |
+| `c_angles` | 34 | **3** | `π = −π` |
+
+⭐⭐ **109 chaînes, et AUCUNE n'est une phrase** — le maximum est de trois « mots », et
+c'est `π = −π`, une étiquette d'angle. Les écarter ne peut donc **cacher aucune phrase**,
+et ça se démontre au lieu de se plaider. C'est la différence entre écarter une famille et
+faire taire une alerte gênante.
+
+⚠️ **Pourquoi le plancher de 3 mots ne suffisait pas** : il protège une étiquette **seule**.
+Il ne voit rien quand dix étiquettes posées entre deux repères **s'additionnent** en un
+bloc — et c'est exactement ce qui faisait les 17 « mots » de E3.
+
+### Ce que la correction change, mesuré des deux côtés
+
+| | avant | après |
+|---|---|---|
+| blocs mesurés | 215 | **207** |
+| alertes | 6 | **5** |
+| pire débit de la série | 7,18 (un tableau) | **3,48** (une phrase) |
+| couverture | 84/84 écrans | **84/84** — 82 à texte + 2 de **figure seule** |
+
+⭐ **La couverture ne baisse pas, parce que l'outil distingue désormais trois états** et
+ne les confond pas : *écran à texte mesuré*, *écran de figure seule* (connu, légitime),
+*écran muet* (angle mort). Confondre les deux derniers aurait rendu l'avertissement
+permanent — et un avertissement permanent ne se lit plus.
+⭐ Les deux écrans de figure seule sont E1 `04b-reponse` et `07b-reponse`, **vérifiés à la
+source** : ils ne posent que des étiquettes `c_angles` sur le cercle (`π/4`, `3π/4`, `π`,
+`π = −π`). Aucune phrase n'y est perdue.
+⭐ Le compte des étiquettes écartées est **affiché** à côté du verdict, avec le nom des
+trois helpers. ⛔ Un écart muet serait exactement l'angle mort du § 14.3, déplacé d'un
+cran. Et la liste ne se grossit qu'après avoir relu les chaînes du helper ajouté.
+✅ `--etalonner` crie toujours sur le défaut réel (5,38) et se tait sur sa correction.
+
+## 15.4 ⛔⛔ LA ZONE GRISE COMPTE **CINQ** CAS, PAS QUATRE — le § 13.4 en oubliait un
+
+Le § 13.4 titre « LES QUATRE CAS GRIS » et en liste quatre. L'instrument en sort **cinq**,
+et le § 14.11 l'écrivait déjà sans le rapprocher du tableau (« 5 vraies phrases »).
+Le manquant : **S4 `01-image`, 7 mots en 2,22 s = 3,15 mots/s**.
+
+| | débit | HD rendu ? |
+|---|---|---|
+| E4 `08-rediger` | 3,48 | ✅ |
+| E3 `02-idee` | 3,35 | ✅ |
+| E2 `08-rediger` | 3,23 | ✅ |
+| **S4 `01-image`** | **3,15** | ✅ |
+| E4 `04b-reponse` | 3,12 | ✅ |
+
+⭐ **La décision du § 13.4 ne change pas, et elle couvre le cinquième sans rien rouvrir** :
+les cinq sont dans des HD déjà rendus, donc l'argument « un seul standard » s'applique à
+l'identique — il n'y a même plus de cas gratuit pour tenter l'asymétrie. Ils restent
+signalés, documentés, non corrigés, en attendant le jugement de Frédéric sur un cas à
+3,2 mots/s.
+⚠️ **Ce qui est à corriger, c'est le COMPTE dans la note**, pas les épisodes. Un tableau
+qui dit « quatre » quand l'instrument dit « cinq » fait douter de l'instrument.
+
+## 15.5 ⛔ LE POINT DE BLOCAGE DE LA CHAÎNE DE FIN — le déploiement
+
+L'ordre imposé est : vignettes → R2 → les 8 clés au registre → **déploiement** → les 8 URL
+en 200 → `notion_ressources` en tout dernier.
+
+⛔⛔ **L'étape « déploiement » ne m'appartient pas.** Le site se déploie sur `push`, et la
+consigne permanente est : *jamais de push sur `main`, et sur `poste2` que sur la parole de
+Frédéric*. Les étapes (d) et (e) sont donc **suspendues à sa parole**, pas à un travail
+technique restant.
+⭐ **Conséquence pratique, et c'est un ordre sûr** : tout ce qui précède le déploiement se
+fait sans rien exposer à un élève. Une clé au registre sans déploiement ne donne aucun
+bouton ; une ligne de `notion_ressources` écrite trop tôt en donnerait un **mort** — d'où
+sa place en dernier, après les 200.
