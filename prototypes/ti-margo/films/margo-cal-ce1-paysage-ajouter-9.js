@@ -83,8 +83,8 @@ FILMS['ajouter-9']=function(outils){
   function autres(c,T){
     for(const [y,parts] of [[220,[['+ 9',tNeufU,CRAIE.jaune],['= + 10',tDixU,CRAIE.ok],['− 1',tUnU,CRAIE.faux]]],
                              [500,[['+ 29',t29U,CRAIE.jaune],['= + 30',tTrenteU,CRAIE.ok],['− 1',tUnU2,CRAIE.faux]]]]){
-      if(T<parts[0][1]-.4) continue; ardoiseE(c,528,y,860,200);
-      parts.forEach(([s,t,coul],k)=>{ if(T>=t) ecrire(c,s,[215,520,830][k],y+4,100*zoom(T,t,.4),coul); }); }
+      if(T<parts[0][1]-.4) continue; ardoiseE(c,528,y,940,200);
+      parts.forEach(([s,t,coul],k)=>{ if(T>=t) ecrire(c,s,[200,520,850][k],y+4,100*zoom(T,t,.4),coul); }); }
   }
 
   /* les questions : le nombre en barres et cubes à gauche, « + 29 » à côté ; la réponse : des barres arrivent, un cube s'en va */
