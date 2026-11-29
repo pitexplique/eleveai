@@ -1062,3 +1062,62 @@ JSON, puis `python -X utf8 manim/poste2/voix-sinus-depuis-md.py --tout`.
   une valeur est posée par sa figure, ou elle n'est pas posée (§ 6.4).
 - ⛔ **Pas de `git add -A`** : plusieurs sessions partagent ce dossier. On committe par
   chemin explicite, sur `poste2`, et **on ne pousse pas**.
+
+---
+
+# 11. ⛔⛔ LA PROCÉDURE DE PRODUCTION — un HD à la fois, jamais un lot
+
+> **Donnée par le chef d'orchestre le 29/11/2026**, pendant l'écriture, pour qu'elle soit
+> connue avant d'arriver à la production. ⛔ Elle ne change rien au périmètre : la série
+> s'arrête à l'étape 3 (scènes + planches `-ql` regardées), et c'est le chef qui ouvre la
+> suite.
+
+## 11.1 L'ordre, et il ne se négocie pas
+
+**1. les textes de voix validés → 2. les rendus `-ql` vérifiés à l'image → 3. les HD, UN
+PAR UN.**
+
+- ⛔ **Les textes de voix se valident AVANT les WAV.** Après l'enregistrement, chaque mot
+  changé coûte un WAV **et** un rendu. Le texte, lui, se corrige pour rien. C'est pour
+  cela que les 84 clips de `VOIX-sinus-cosinus.md` attendent la relecture de Frédéric et
+  qu'aucun WAV n'existe.
+- ⛔ **Les planches `-ql` se regardent à l'image avant tout HD.** Tout se contrôle en
+  `-ql` ; le HD seulement quand on est certain.
+
+## 11.2 ⛔⛔ JAMAIS PLUSIEURS HD EN LOT — les trois raisons, toutes du vécu
+
+1. **Un défaut trouvé sur le premier HD fait gagner les trois autres.** Rendus en lot, on
+   paie quatre fois la même erreur avant de la voir.
+2. **Le verrou de rendu est partagé** avec les autres sessions de la machine
+   (`%TEMP%/eleveai-rendu-hd.lock`, mutex `mkdir`/`rmdir`). Un lot le tient des heures ;
+   un rendu à la fois le libère entre chaque. ⛔ Et on ne force jamais un verrou trouvé
+   pris — un orphelin bloque tout le monde.
+3. **Un HD ne sait pas que son script a bougé.** Entre deux rendus d'un lot, une
+   correction peut entrer et rendre le reste du lot incohérent **sans que rien ne le
+   dise**. C'est la famille de la planche périmée, à l'échelle d'un lot.
+
+## 11.3 Le contrôle après CHAQUE HD, avant de lancer le suivant
+
+| | ce qu'on vérifie | pourquoi |
+|---|---|---|
+| durée | celle du MP4 HD **comparée à celle de son `-ql`** | un écart dit qu'un clip manque, ou qu'un `attendre_voix` a dérapé |
+| résolution | 1920×1080 (et 1080×1920 pour un short) | un `-r` oublié rend en 480p sans se plaindre |
+| piste audio | **présente** | un rendu sans WAV sort muet et a l'air normal |
+| fraîcheur | le MP4 plus RÉCENT que son script, **que le socle** et que sa voix | une correction dans le socle périme TOUS les épisodes d'un coup |
+| bords | **zéro** | la dernière mesure avant publication |
+
+⛔ **Si un contrôle échoue : on ARRÊTE la série et on le dit au chef d'orchestre.** On
+n'enchaîne pas sur l'épisode suivant.
+
+## 11.4 ⏳ L'instrument qui manque, et c'est le premier geste de la production
+
+Ces cinq contrôles sont **mécanisables en entier**, et il n'existe aucun outil qui les
+fasse pour cette série. ⛔ Tant qu'il n'existe pas, ils se font à la main, et un contrôle
+à la main se saute.
+
+⭐ **Donc : avant le premier HD, écrire `manim/poste2/controler-hd-sinus-cosinus.py`** —
+il prend un épisode, compare son MP4 HD à son `-ql` et à ses sources, et **sort en erreur**
+plutôt que de rendre un rapport qu'on survolerait. Le patron existe :
+`manim/poste2/fraicheur-planches.py` fait déjà la partie « fraîcheur » pour les planches.
+⚠️ Et il ne doit PAS rendre : il DIT. Un outil qui corrige tout seul cache ce qu'il a
+corrigé.
