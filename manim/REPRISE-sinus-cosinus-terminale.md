@@ -1763,15 +1763,63 @@ seconde, quatre mots qui renvoient au 1,41 du début, paraît sur sa propre phra
 Dry run après correction : 15 écrans, 0 bord, 0 serré, **aucune avance nouvelle**,
 0 repère qui recule.
 
-## 13.4 ⛔ CE QUI RESTE
+## 13.4 ⛔ L'ÉTAT EXACT DE LA PRODUCTION (29/11, fin d'après-midi)
 
-1. **Les sept autres HD, un par un**, lancés par le chef d'orchestre. Après chacun :
-   `controler-hd-sinus-cosinus.py <clé>`, et si un contrôle échoue **on arrête la série**.
-   ⚠️ Pour un short, le script pose `-r 1080,1920` tout seul — sans lui, `-qh` rend du
-   paysage, le rendu réussit et le MP4 a l'air normal.
-2. ⏳ Les deux arbitrages d'**écriture** (titres de S3 et de E4 `03-theoreme`) : toujours
-   ouverts, toujours pour Frédéric, **et aucun ne coûte un WAV**.
-3. Puis seulement : vignettes, R2, les clés dans `videos-r2.json` par **union de clés**,
+### Les huit épisodes, un par un
+
+| | HD | les 5 contrôles | ce qui bloque |
+|---|---|---|---|
+| **E1** `trigo_equation_cos` | ✅ 1920×1080, 412,93 s | ✅ écart 0,27 s | — |
+| **E2** `trigo_inequation_cos` | ✅ 1920×1080, 390,95 s | ✅ écart 0,29 s | ⚠️ 1 bloc gris à 3,23 mots/s, **non corrigé** |
+| **E3** `trigo_etude_fonction` | ✅ 1920×1080, 435,23 s — **refait** | ✅ écart 0,44 s | ⚠️ 1 bloc gris à 3,35, **non corrigé** |
+| **E4** `trigo_primitives` | ⛔ **PAS RENDU** | — | ⏳ **le titre** de `03-theoreme` ; 2 corrections de débit **faites, non rendues** ; 2 blocs gris |
+| **S1** `…-equation-cos-short` | ✅ 1080×1920, 81,91 s | ✅ écart 0,12 s | — |
+| **S2** `…-inequation-cos-short` | ✅ 1080×1920, 88,20 s | ✅ écart 0,20 s | — |
+| **S3** `…-etude-fonction-short` | ⛔ **PAS RENDU** | — | ⏳ **le titre** (« Le moins, tu peux le voir ») |
+| **S4** `…-primitives-short` | ✅ 1080×1920, 84,85 s | ✅ écart 0,12 s | — |
+
+**Six sur huit.** Les huit `-ql` sont frais, les six HD sont tous comparés à un `-ql`
+frais, et aucun HD n'est périmé par son script, son socle, ses WAV ou ses marques.
+
+### ⚠️ E4 porte des corrections NON RENDUES
+
+`trigo_primitives.py` a été modifié après le dernier état rendu : les deux marges du
+§ 14.9 (0,5 → 3,0 et 0,5 → 2,0). ⛔ **Il n'y a pas de HD de E4, donc rien n'est périmé** —
+mais le prochain rendu de E4 doit venir APRÈS le titre, pas avant, sinon on le paie deux
+fois.
+
+### ✅ LES QUATRE CAS GRIS : décision prise, ils restent
+
+Décision du chef d'orchestre, après que j'ai refusé de ne corriger que les deux de E4 :
+
+> E2 `08-rediger` 3,23 · E3 `02-idee` 3,35 · E4 `08-rediger` 3,48 · E4 `04b` 3,12
+
+**Les quatre restent tels quels, et le seuil reste à 3,0.** Les raisons, pour que la
+décision soit relisible :
+1. ⭐⭐ **Un seul standard.** Corriger les deux de E4 parce qu'ils sont gratuits et
+   laisser ceux de E2 et E3 parce qu'ils coûtent un rendu, **ce serait faire dépendre un
+   standard de l'état du cache** — la même valeur acceptable ou non selon l'heure à
+   laquelle le fichier a été rendu.
+2. Le seul cas dont on **sait** qu'il était illisible est à 5,38 ; les quatre gris sont
+   entre 3,12 et 3,48, donc plus près du pire cas **lisible** (2,40) que du fautif.
+3. Ils sont tous **accompagnés par la voix** 2,65 à 3,52 s : l'élève reconnaît ce qu'il
+   entend, il ne déchiffre pas.
+4. ⛔ Et déplacer le seuil pour que le verdict tombe du bon côté serait exactement la
+   faute qu'on s'est reprochée toute la journée. **Ils restent signalés par l'instrument,
+   documentés, non corrigés** — c'est un état honnête.
+
+⏳ Si Frédéric juge un jour qu'un bloc à 3,2 est trop rapide, ça se corrigera sur la série
+suivante, et dans ces épisodes à l'occasion d'un autre re-rendu. **Pas en refaisant deux
+HD aujourd'hui.**
+
+### ⛔ Ce qui reste, dans l'ordre
+
+1. ⏳ **Les deux titres, chez Frédéric** — E4 `03-theoreme` (« Le 1/a, et d'où il sort »,
+   qui nomme la conclusion de son écran) et S3 (« Le moins, tu peux le voir »).
+   ⭐ **Aucun des deux ne coûte un WAV** : les deux sont à l'écran seulement.
+2. Puis **E4 et S3 en HD**, un par un, et leurs cinq contrôles.
+3. ⏳ Étendre `temps-de-lecture-trigo.py` aux helpers de socle (§ 14.10).
+4. Puis seulement : vignettes, R2, les clés dans `videos-r2.json` **par union de clés**,
    le déploiement, les URL en 200 — et **en tout dernier** `notion_ressources`.
 
 ⛔ Toujours rien poussé, rien sur R2, rien au registre, aucune publication YouTube.
@@ -1963,3 +2011,45 @@ c'est délibéré, alors que E4 n'est pas rendu et que ça ne coûterait rien. L
 dans E4 seulement reviendrait à appliquer **deux standards selon qu'un HD existe ou non**,
 ce qui est pire qu'un standard discutable appliqué partout. Ils attendent le jugement de
 Frédéric sur un cas à 3,2 mots/s (E2 `08-rediger`, 10 mots en 3,09 s).
+
+## 14.10 ⛔⛔ L'INSTRUMENT PASSÉ À SA PROPRE RÈGLE — il ne couvre que la MOITIÉ des écrans
+
+Ma règle dit : *un instrument doit dire combien il a regardé*. Appliquée à
+`temps-de-lecture-trigo.py` lui-même, **elle le prend en défaut**. Compte par écran :
+
+| | écrans | écrans avec un bloc mesuré | blocs | écrans MUETS |
+|---|---|---|---|---|
+| E1 | 15 | **9** | 25 | `04-question`, `04b`, `07-question`, `07b`, `10-finale`, `11-abonne` |
+| E2 | 15 | 11 | 39 | `04-question`, `07-question`, `10-finale`, `11-abonne` |
+| E3 | 15 | 13 | 42 | `10-finale`, `11-abonne` |
+| E4 | 15 | 10 | 42 | `04-question`, `07-question`, `07b`, `10-finale`, `11-abonne` |
+| S1 à S4 | 6 | **2** | 3-4 | `00-accroche`, `01-image`, `02-question`, `04-abonne` |
+
+⭐ **La cause est toujours la même** : les écrans muets sont ceux dont le texte est posé
+par un **helper de socle** (`page_finale`, `page_abonnement`, les cartes de question,
+`fin_short`), et l'outil ne lit que ce qu'écrit l'ÉPISODE. C'est le bug du « 0 bloc »
+du § 14.3, une couche plus bas — corrigé pour `para()` et `commentaire()`, pas pour les
+autres helpers.
+⚠️ **Et `10-finale` n'est mesuré sur AUCUN des huit** : c'est pourtant l'écran le plus
+chargé en texte de toute la série, cinq lignes de récapitulatif.
+
+### ✅ Le sondage qui dit si ça cachait quelque chose
+
+Mesuré à la main sur les quatre `10-finale` (les 5 lignes paraissent en ~2,35 s : titre
+0,6 s + cinq `FadeIn` de 0,35) :
+
+| | mots | écran | temps de lecture | débit |
+|---|---|---|---|---|
+| E1 | 50 | 30,60 s | 28,25 s | **1,77** |
+| E2 | 49 | 29,73 s | 27,38 s | **1,79** |
+| E3 | 58 | 30,74 s | 28,39 s | **2,04** |
+| E4 | 52 | 35,13 s | 32,78 s | **1,59** |
+
+⭐ Tous dans la bande des blocs dont on sait qu'ils se lisent (1,11 à 2,40). **L'angle
+mort n'a rien caché là où il comptait le plus** — et ça, c'est une mesure, pas une
+espérance.
+⛔ **Mais les 7 alertes de l'outil portent donc sur la moitié des écrans seulement**, et
+son « ✅ » sur un épisode veut dire « ✅ sur les écrans que je sais lire ». ⏳ **Travail
+restant** : étendre la collecte aux helpers de socle (`page_finale`, cartes de question,
+`fin_short`), puis refaire passer les 8 épisodes. Pas urgent — le sondage ci-dessus est
+rassurant — mais à faire avant de se fier à un zéro de cet outil.
