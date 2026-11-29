@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Devant mon miroir, je pose sept bonbons. Dans le miroir, j'en vois sept aussi ! Combien en tout ?",
+  "01-double": "Sept plus sept, quatorze. Le double de sept, c'est quatorze.",
+  "02-moitie": "Je partage quatorze bonbons avec mon frère, en deux parts égales. Chacun en a sept. La moitié de quatorze, c'est sept.",
+  "03-lien": "Le double et la moitié vont ensemble. Le double de sept, quatorze. La moitié de quatorze, sept.",
+  "04-question": "Question ! Le double de douze ? A : vingt-deux. B : quatorze. C : vingt-quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Douze plus douze. Dix plus dix, vingt. Deux plus deux, quatre. Vingt-quatre !",
+  "05-question": "Question ! Deux amis se partagent trente cartes, en deux parts égales. Combien de cartes chacun ? A : quinze. B : soixante. C : quatorze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! La moitié de trente, quinze. Quinze plus quinze, trente : c'est juste !",
+  "06-appris": "Le double, c'est un nombre plus lui-même. La moitié, c'est partager en deux parts égales. Le double et la moitié vont ensemble.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

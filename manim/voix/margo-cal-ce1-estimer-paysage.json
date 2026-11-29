@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Pour la fête de l'école, on a trois cent huit gobelets roses et trois cent quatre-vingt-dix gobelets bleus. En a-t-on environ cinq cents, ou environ sept cents ?",
+  "01-arrondir": "Je n'ai pas besoin du calcul exact. Je cherche un ordre de grandeur. Trois cent huit, c'est presque trois cents. Trois cent quatre-vingt-dix, c'est presque quatre cents.",
+  "02-calcul": "Trois cents plus quatre cents, sept cents. On a environ sept cents gobelets.",
+  "03-verifier": "Le calcul exact donne six cent quatre-vingt-dix-huit. C'est bien près de sept cents !",
+  "04-question": "Question ! Quarante-neuf plus trente-deux, c'est environ… A : quatre-vingts. B : cent. C : cinquante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Quarante-neuf, presque cinquante. Trente-deux, presque trente. Cinquante plus trente, quatre-vingts.",
+  "05-question": "Question ! Une ferme a deux cent quatre-vingt-dix-huit poules et cent un canards. Environ combien d'animaux ? A : cinq cents. B : trois cents. C : quatre cents. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Deux cent quatre-vingt-dix-huit, presque trois cents. Cent un, presque cent. Trois cents plus cent, quatre cents.",
+  "06-appris": "Je remplace chaque nombre par un nombre rond tout proche. Je calcule avec les nombres ronds. Ça m'aide à vérifier mon résultat.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

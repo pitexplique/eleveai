@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mon puzzle a cinquante pièces. J'en ai déjà posé trente-cinq. Combien m'en reste-t-il à poser ?",
+  "01-barre": "Je dessine une barre. Le tout : cinquante. Une partie : trente-cinq. L'autre partie, je la cherche.",
+  "02-avancer": "Trente-cinq plus combien égale cinquante ? J'avance : de trente-cinq à quarante, cinq. De quarante à cinquante, dix.",
+  "03-resultat": "Cinq plus dix, quinze. Trente-cinq plus quinze égale cinquante. Il me reste quinze pièces ! Je peux aussi faire cinquante moins trente-cinq.",
+  "04-question": "Question ! Quarante-deux plus combien égale soixante ? A : vingt-huit. B : cent deux. C : dix-huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! De quarante-deux à cinquante, huit. De cinquante à soixante, dix. Huit plus dix, dix-huit !",
+  "05-question": "Question ! Un car part avec quarante-cinq enfants. À l'arrêt, des enfants descendent. Il en reste trente. Combien sont descendus ? A : quinze. B : soixante-quinze. C : vingt-cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quarante-cinq moins combien égale trente ? De trente à quarante-cinq, quinze. Quinze enfants sont descendus. Soixante-quinze, c'est le piège : ajouter au lieu de chercher ce qui manque.",
+  "06-appris": "Je cherche ce qui manque entre la partie et le tout. J'avance jusqu'au tout, par bonds. Je vérifie avec une addition.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

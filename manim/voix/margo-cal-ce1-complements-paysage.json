@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! J'aide à préparer la salle de spectacle. Il faut cent chaises. Nous en avons déjà installé soixante-quatre. Combien en manque-t-il ?",
+  "01-dizaine": "D'abord, je vais à la dizaine : de soixante-quatre à soixante-dix, six.",
+  "02-centaine": "Puis à la centaine : de soixante-dix à cent, trente.",
+  "03-total": "Six plus trente, trente-six. Il manque trente-six chaises. Soixante-quatre plus trente-six égale cent !",
+  "04-question": "Question ! De quarante-sept à cinquante, il manque… A : sept. B : trois. C : treize. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Sept plus trois, dix. Alors quarante-sept plus trois, cinquante.",
+  "05-question": "Question ! De trois cent quarante à quatre cents, il manque… A : soixante. B : cent soixante. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Quatre dizaines plus six dizaines, dix dizaines : une centaine. Trois cent quarante plus soixante, quatre cents.",
+  "06-appris": "Je vais d'abord à la dizaine. Puis à la centaine. J'ajoute les bonds.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

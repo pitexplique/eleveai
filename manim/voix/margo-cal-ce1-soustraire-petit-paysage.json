@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! J'aide le marchand de fruits. Il a cinquante-deux oranges. Il en vend six. Combien en reste-t-il ?",
+  "01-dizaine": "Je descends d'abord à la dizaine. Cinquante-deux moins deux, cinquante.",
+  "02-reste": "J'ai retiré deux. Six, c'est deux plus quatre : il reste quatre à retirer. Cinquante moins quatre, quarante-six.",
+  "03-resultat": "Cinquante-deux moins six égale quarante-six oranges ! Même chose avec un grand nombre : cinq cent vingt-trois moins sept. Je descends à cinq cent vingt, puis je retire quatre : cinq cent seize.",
+  "04-question": "Question ! Trente-quatre moins sept ? A : vingt-sept. B : trente-trois. C : vingt-six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Trente-quatre moins quatre, trente. Il reste trois à retirer : trente moins trois, vingt-sept.",
+  "05-question": "Question ! Quatre cent soixante et un moins cinq ? A : quatre cent cinquante-cinq. B : quatre cent soixante-quatre. C : quatre cent cinquante-six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre cent soixante et un moins un, quatre cent soixante. Il reste quatre à retirer : quatre cent cinquante-six.",
+  "06-appris": "Je descends d'abord à la dizaine. Puis je retire ce qui reste.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Dans mon jeu, j'ai deux cent quarante-trois points. J'attrape une étoile : trente points de plus !",
+  "01-dizaines": "J'ajoute trente : trois dizaines. Seul le chiffre des dizaines change ! Quatre dizaines plus trois dizaines, sept dizaines.",
+  "02-resultat": "Deux cent quarante-trois plus trente, deux cent soixante-treize. Les centaines et les unités ne bougent pas.",
+  "03-centaines": "Oups, je perds cent points. Seul le chiffre des centaines change : deux cent soixante-treize moins cent, cent soixante-treize.",
+  "04-question": "Question ! Cinq cent vingt-huit plus deux cents ? A : cinq cent quarante-huit. B : sept cent vingt-huit. C : cinq cent trente. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! J'ajoute deux centaines. Cinq centaines plus deux centaines, sept centaines. Sept cent vingt-huit !",
+  "05-question": "Question ! Six cent soixante-dix moins quarante ? A : six cent trente. B : deux cent soixante-dix. C : six cent soixante-six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je retire quatre dizaines. Sept dizaines moins quatre dizaines, trois dizaines. Six cent trente !",
+  "06-appris": "Pour ajouter des dizaines, seul le chiffre des dizaines change. Pour des centaines, le chiffre des centaines. Les autres chiffres ne bougent pas.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
