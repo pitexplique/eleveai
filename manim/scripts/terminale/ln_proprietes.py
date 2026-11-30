@@ -59,6 +59,9 @@ LN = lambda x: float(np.log(x))
 class LnProprietes(EcransLn):
     nom_voix = "terminale-ln-proprietes"
 
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "ln_proprietes_marques.json"
+
     # ── 00 ──────────────────────────────────────────────────────────────────
 
     def page_de_garde(self):
@@ -340,7 +343,12 @@ class LnProprietes(EcransLn):
         self.lettres(b2)
         self.play(FadeIn(b2))
 
-        self.au_fin("vaut environ 1,79")
+        # ⛔⛔ « vaut environ 1,79 » est dit DEUX FOIS dans ce clip (pos 249 pour
+        # ln 2 + ln 3, pos 400 pour ln 6). `au_fin` resout par `find` : la PREMIERE.
+        # Elle est la bonne ici, par chance -- mais un mot change dans la voix et le
+        # repere part sur l autre. L extrait est donc rendu UNIQUE. Aucun mot de voix
+        # touche. (Trouve par manim/poste2/reperes-logarithme.py, pas a la relecture.)
+        self.au_fin("logarithme de 3 vaut environ 1,79")
         self.play(Create(B.h_b), run_time=0.4)
         copie = B.h_a.copy()
         self.add(copie)

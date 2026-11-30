@@ -83,6 +83,9 @@ PISTE_L = PISTE_D - PISTE_G
 class LnLimite(EcransLn):
     nom_voix = "terminale-ln-limite"
 
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "ln_limite_marques.json"
+
     # ── 00 ──────────────────────────────────────────────────────────────────
 
     def page_de_garde(self):

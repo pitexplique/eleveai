@@ -57,6 +57,9 @@ LN = lambda x: float(np.log(x))
 class LnEquationInequation(EcransLn):
     nom_voix = "terminale-ln-equation-inequation"
 
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "ln_equation_inequation_marques.json"
+
     # ── 00 ──────────────────────────────────────────────────────────────────
 
     def page_de_garde(self):
@@ -96,6 +99,17 @@ class LnEquationInequation(EcransLn):
                                   grad_y=((500, "500 €"), (1000, "1000 €")))
         c = self.courbe(ax, lambda n: 500 * (1.04 ** n), 0, 24, color=BLEU_CALCUL)
         self.play(Create(ax), FadeIn(etiq), run_time=0.6)
+        # ⭐⭐ L'ORDRE DES DEUX BLOCS EST CELUI DE LA VOIX, et il a dû être INVERSé :
+        # la voix dit « au bout de 1 an il a 520 euros » (pos 98) AVANT « 500 fois 1,04
+        # puissance n » (pos 192). La courbe était tracée d'abord, donc le tableau de
+        # valeurs arrivait 11,47 s après que la voix l'avait dit -- un RETARD mesuré au
+        # dry run, et un recul de 94 caractères vu par reperes-logarithme.py.
+        self.au_fin("520 euros")
+        b1 = self.pile([self.t("1 an :  520 €", 30),
+                        self.t("2 ans : 540,80 €", 30)], 2.4)
+        self.lettres(b1)
+        self.play(FadeIn(b1))
+
         self.au_fin("500 fois 1,04 puissance n")
         self.play(Create(c), run_time=1.0)
         # ⛔ VU À LA PLANCHE : posée en (19 ; ·), cette étiquette tombait sur le « ? »
@@ -103,12 +117,6 @@ class LnEquationInequation(EcransLn):
         # long de la courbe, là où rien d'autre ne se pose.
         lab = self.sans_audit(self.t("500 × 1,04ⁿ", 26, BLEU_CALCUL))
         self.play(FadeIn(lab.next_to(ax.c2p(13, 500 * 1.04 ** 13), DOWN + RIGHT, buff=0.18)))
-
-        self.au_fin("520 euros")
-        b1 = self.pile([self.t("1 an :  520 €", 30),
-                        self.t("2 ans : 540,80 €", 30)], 2.4)
-        self.lettres(b1)
-        self.play(FadeIn(b1))
 
         self.au_mot("aura-t-il doublé")
         b2 = self.sous(self.t("quand aura-t-il DOUBLÉ ?", 30, JAUNE_TITRE), b1,
@@ -211,7 +219,15 @@ class LnEquationInequation(EcransLn):
         bloc = VGroup(*[self.t(s, 36) for s, _ in lignes])
         bloc.arrange(DOWN, aligned_edge=LEFT, buff=0.30).move_to(P(-0.4, 0.1))
         self.lettres(bloc)
-        for l, (_, mot) in zip(bloc, lignes):
+        # ⭐⭐ LA REMARQUE SUR L'ORDRE SE POSE ENTRE LA 2e ET LA 3e LIGNE, PARCE QUE
+        # C'EST LÀ QUE LA VOIX LA DIT (pos 354), avant « Enfin, les deux passages ».
+        # ⛔⛔ Elle était après les QUATRE lignes : le dernier `au_fin` de la boucle
+        # tombe pos ~530, donc la remarque reculait de ~175 caractères et s'affichait
+        # 13,63 s après avoir été dite. C'est le plus gros RETARD de la série.
+        # ⚠⚠ ET reperes-logarithme.py NE POUVAIT PAS LE VOIR : les quatre `au_fin` de la
+        # boucle passent par la variable `mot`, donc ils sont dans ses 29 « non
+        # littéraux ». C'est le compte de RETARD du dry run qui l'a dit, et lui seul.
+        for l, (_, mot) in zip(bloc[:2], lignes[:2]):
             self.au_fin(mot)
             self.play(FadeIn(l, shift=RIGHT * 0.2), run_time=0.35)
 
@@ -219,6 +235,10 @@ class LnEquationInequation(EcransLn):
         r = self.t("ln garde l'ORDRE : il est strictement croissant", 30, VERT_OK,
                    larg=11.2)
         self.play(FadeIn(r.move_to(P(-0.4, -2.2))))
+
+        for l, (_, mot) in zip(bloc[2:], lignes[2:]):
+            self.au_fin(mot)
+            self.play(FadeIn(l, shift=RIGHT * 0.2), run_time=0.35)
         self.attendre_voix(marge=0.5)
 
     # ── 04 · question 1 ─────────────────────────────────────────────────────
@@ -252,14 +272,20 @@ class LnEquationInequation(EcransLn):
         self.q_reponse(cartes, 0, pause, rebours)
         # ⛔ § 12.1 : commentaire à GAUCHE, la colonne est aux cartes.
         self.play(*self.m_effacer(M), run_time=0.3)
-        self.au_fin("environ 20,1")
-        e = self.gauche(self.lettres(self.t("ln x = 3  ⟹  x = e³ ≈ 20,1", 40, VERT_OK)),
-                        1.3, xmax=6.2)
-        self.play(FadeIn(e, scale=1.15))
+        # ⭐ La voix dit « On repasse par l'exponentielle » (pos 11) AVANT « environ
+        # 20,1 » (pos 78) : le commentaire se pose donc d'abord. Il était second, et
+        # arrivait 5,49 s après avoir été dit (RETARD mesuré au dry run, recul de
+        # 67 caractères vu par reperes-logarithme.py).
+        # ⚠ Les deux blocs sont posés à des hauteurs ABSOLUES (1,3 et 0,4), pas l'un
+        # sous l'autre : les échanger ne déplace rien à l'écran.
         self.au_mot("On repasse par l'exponentielle")
         g = self.gauche(self.lettres(self.t("on repasse par l'exponentielle", 30)),
                         0.4, xmax=6.2)
         self.play(FadeIn(g))
+        self.au_fin("environ 20,1")
+        e = self.gauche(self.lettres(self.t("ln x = 3  ⟹  x = e³ ≈ 20,1", 40, VERT_OK)),
+                        1.3, xmax=6.2)
+        self.play(FadeIn(e, scale=1.15))
         self.au_fin("et donne 8,15")
         m1 = self.gauche(self.lettres(
             self.t("B : le 3 reste à côté du e — 8,15", 28, ROUGE_ERREUR)),

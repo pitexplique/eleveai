@@ -52,6 +52,9 @@ LN = lambda x: float(np.log(x))
 class LnProprietesShort(ShortLn):
     nom_voix = "terminale-ln-proprietes-short"
 
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "ln_proprietes_short_marques.json"
+
     def construct(self):
         # ── 00 · l'accroche ────────────────────────────────────────────────
         self.ouvrir("00-accroche")

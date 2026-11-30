@@ -73,6 +73,9 @@ COTE = 2.1          # le côté dessiné d'une parcelle de 1 m²
 class LnDefi(EcransLn):
     nom_voix = "terminale-ln-defi"
 
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "ln_defi_marques.json"
+
     # ── 00 ──────────────────────────────────────────────────────────────────
 
     def page_de_garde(self):

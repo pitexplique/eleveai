@@ -62,6 +62,9 @@ LN = lambda x: float(np.log(x))
 class LnDeriver(EcransLn):
     nom_voix = "terminale-ln-deriver"
 
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "ln_deriver_marques.json"
+
     # ── 00 ──────────────────────────────────────────────────────────────────
 
     def page_de_garde(self):
