@@ -74,8 +74,9 @@ FILMS['plan-classe']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      const L=[[tPlanA,'un plan, c\'est vu d\'en haut',170],[tReperes,'des repères : tableau, porte, fenêtre',330],[tUtilise,'près, loin, entre',490]];
-      L.forEach(([t,s,y])=>{ if(T<t) return; c.fillStyle=CRAIE.ok; c.beginPath(); c.arc(70,y,12,0,7); c.fill(); ecrire(c,s,100,y,54*zoom(T,t,.4),CRAIE.blanc,'left'); });
+      /* 3e nombre = taille maxi pendant le zoom : la ligne longue ne grossit pas (elle sortait du tableau, « fen » coupé dans la HD) */
+      const L=[[tPlanA,'un plan, c\'est vu d\'en haut',170,66],[tReperes,'des repères : tableau, porte, fenêtre',330,54],[tUtilise,'près, loin, entre',490,66]];
+      L.forEach(([t,s,y,mx])=>{ if(T<t) return; c.fillStyle=CRAIE.ok; c.beginPath(); c.arc(70,y,12,0,7); c.fill(); ecrire(c,s,100,y,Math.min(54*zoom(T,t,.4),mx),CRAIE.blanc,'left'); });
       tab.maj(); return; }
     const N={tableau:44,porte:40,fenetre:40};
     if(T>=q2){ /* la gomme entre les deux tables du milieu */
