@@ -63,18 +63,22 @@ function timbreOp4E(c,x,y,a,coul,{z=1,lueur=0}={}){ if(z<=0) return; const k=Mat
   c.fillStyle='#fff'; c.fillRect(-a/2+1,-a/2+1,a-2,a-2); c.fillStyle=coul; c.fillRect(-a/2+6,-a/2+6,a-12,a-12);
   c.fillStyle='rgba(255,255,255,.7)'; c.beginPath(); c.arc(0,0,a*.16,0,7); c.fill();
   c.fillStyle='#1e3a2c'; for(let i=0;i<4;i++){ const u=-a/2+a*(i+.5)/4; for(const [px,py] of [[u,-a/2],[u,a/2],[-a/2,u],[a/2,u]]){ c.beginPath(); c.arc(px,py,2.6,0,7); c.fill(); } } c.restore(); }
+/* Un rond à 3 signes (−20, +14) : texte plus petit pour qu'il tienne dans le rond */
+function rond3Op4(c,txt,x,y,r,z,coul){ if(z<=0) return; rondNombreE(c,'',x,y,r,{z,coul}); ecrire(c,txt,x,y+r*.08,r*.92*Math.min(1.15,z),coul); }
 /* Deux calculs l'un sous l'autre : le résultat de la ligne 1 juste au-dessus du 1er nombre de la ligne 2 (flèche) */
 const posTokOp4=(toks,x0,taille)=>{ const w=toks.map(s=>s.length>1?taille*(.42+.5*s.length):taille*.98), L=w.reduce((a,b)=>a+b,0); let x=x0-L/2; return w.map(v=>{ const cx=x+v/2; x+=v; return cx; }); };
 function deuxLignesOp4E(c,T,x1,y1,y2,l1,l2,taille,{lab1=-1,lab2=-1,fleche=-1,labX=null}={}){
-  const p1=posTokOp4(l1.toks,x1,taille), w2=posTokOp4(l2.toks,0,taille), x2=p1[p1.length-1]-w2[0];
+  const p1=posTokOp4(l1.toks,x1,taille), x2=x1, p2=posTokOp4(l2.toks,x2,taille);
   if(lab1>=0&&T>=lab1) ecrire(c,'étape 1',labX!=null?labX:x1-330*taille/80,y1,44*taille/80*zoom(T,lab1,.4),CRAIE.jaune);
   if(T>=l1.ts[0]) formuleE(c,T,x1,y1,l1.toks,l1.ts,taille,l1.cols);
   if(lab2>=0&&T>=lab2) ecrire(c,'étape 2',labX!=null?labX:x1-330*taille/80,y2,44*taille/80*zoom(T,lab2,.4),CRAIE.jaune);
   if(l2.ts&&T>=l2.ts[0]) formuleE(c,T,x2,y2,l2.toks,l2.ts,taille,l2.cols);
-  if(fleche>=0&&T>=fleche){ const u=entreE(T,fleche,fleche+.5), x=p1[p1.length-1];
-    c.strokeStyle=CRAIE.jaune; c.fillStyle=CRAIE.jaune; c.lineWidth=6; const ya=y1+taille*.5, yb=y2-taille*.5;
-    c.beginPath(); c.moveTo(x,ya); c.lineTo(x,ya+(yb-ya)*u); c.stroke();
-    if(u>=1){ c.beginPath(); c.moveTo(x,yb+4); c.lineTo(x-12,yb-14); c.lineTo(x+12,yb-14); c.closePath(); c.fill(); } } }
+  if(fleche>=0&&T>=fleche){ /* le résultat de la ligne 1 descend vers le 1er nombre de la ligne 2 */
+    const u=entreE(T,fleche,fleche+.5), xa=p1[p1.length-1]-taille*.25, ya=y1+taille*.5, xb=p2[0]+taille*.25, yb=y2-taille*.62;
+    const xu=xa+(xb-xa)*u, yu=ya+(yb-ya)*u;
+    c.strokeStyle=CRAIE.jaune; c.fillStyle=CRAIE.jaune; c.lineWidth=5; c.beginPath(); c.moveTo(xa,ya); c.lineTo(xu,yu); c.stroke();
+    if(u>=1){ const an=Math.atan2(yb-ya,xb-xa); c.beginPath(); c.moveTo(xb+Math.cos(an)*6,yb+Math.sin(an)*6);
+      c.lineTo(xb-Math.cos(an-.45)*20,yb-Math.sin(an-.45)*20); c.lineTo(xb-Math.cos(an+.45)*20,yb-Math.sin(an+.45)*20); c.closePath(); c.fill(); } } }
 
 FILMS['deux-etapes']=function(outils){
   const DUR={'00-accroche':15.41,'01-etape1':5.48,'02-etape2':6.055,'03-deux':9.77,'04-question':22.21,'04b-reponse':12.32,
@@ -122,9 +126,9 @@ FILMS['deux-etapes']=function(outils){
       colisOp4E(c,x,y,40,{z:T>=r1?1:zoom(T,t,.3),coul:neuf?'#b2f2bb':'#e9c46a',terne:parti,lueur:T>=r1&&k<12&&T>=tDouze1?.8:0});
       if(parti) croixE(c,x,y,30,1); }
     if(T>=tVingtHQ) rondNombreE(c,'28',90,95,40,{z:zoom(T,tVingtHQ,.5)});
-    if(T>=tQuatorzeQ) rondNombreE(c,'+14',240,95,40,{z:zoom(T,tQuatorzeQ,.5),coul:CRAIE.ok});
-    if(T>=tTrenteQ) rondNombreE(c,'−30',390,95,40,{z:zoom(T,tTrenteQ,.5),coul:'#ff8787'});
-    if(T>=r1) deuxLignesOp4E(c,T,280,505,592,{toks:['28','+','14','=','42'],ts:[tVingtH1,tPlus1r,tQuatorze1,tQuaranteD1,tQuaranteD1],cols:[CRAIE.blanc,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]},
+    if(T>=tQuatorzeQ) rond3Op4(c,'+14',240,95,40,zoom(T,tQuatorzeQ,.5),CRAIE.ok);
+    if(T>=tTrenteQ) rond3Op4(c,'−30',390,95,40,zoom(T,tTrenteQ,.5),'#ff8787');
+    if(T>=r1) deuxLignesOp4E(c,T,290,505,592,{toks:['28','+','14','=','42'],ts:[tVingtH1,tPlus1r,tQuatorze1,tQuaranteD1,tQuaranteD1],cols:[CRAIE.blanc,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]},
       {toks:['42','−','30','=','12'],ts:T>=tQuaranteD1b?[tQuaranteD1b,tMoins1r,tTrente1,tDouze1,tDouze1]:null,cols:[CRAIE.jaune,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.ok]},
       54,{fleche:tQuaranteD1b,lab1:tEtape1r,lab2:tEtape2r,labX:60});
     if(T>=r1&&T>=tA1) ecrire(c,'A : arrêté trop tôt !',240,672,40*zoom(T,tA1,.4),CRAIE.gris);
@@ -139,9 +143,9 @@ FILMS['deux-etapes']=function(outils){
     }
     if(T>=r2&&T>=tPlus2r) for(let j=0;j<20;j++){ const k=33+j, t=tPlus2r+j*.04; if(T<t) continue; const [x,y]=grille(k); timbreOp4E(c,x,y,40,'#20c997',{z:zoom(T,t,.3),lueur:T>=tCinquanteT2?.6:0}); }
     if(T>=tQuaranteCQ) rondNombreE(c,'45',90,95,40,{z:zoom(T,tQuaranteCQ,.5)});
-    if(T>=tDouzeQ) rondNombreE(c,'−12',240,95,40,{z:zoom(T,tDouzeQ,.5),coul:'#ff8787'});
-    if(T>=tVingtQ) rondNombreE(c,'+20',390,95,40,{z:zoom(T,tVingtQ,.5),coul:CRAIE.ok});
-    if(T>=r2) deuxLignesOp4E(c,T,280,505,592,{toks:['45','−','12','=','33'],ts:[tQuaranteC2,tMoins2r,tDouze2,tTrenteT2,tTrenteT2],cols:[CRAIE.blanc,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.jaune]},
+    if(T>=tDouzeQ) rond3Op4(c,'−12',240,95,40,zoom(T,tDouzeQ,.5),'#ff8787');
+    if(T>=tVingtQ) rond3Op4(c,'+20',390,95,40,zoom(T,tVingtQ,.5),CRAIE.ok);
+    if(T>=r2) deuxLignesOp4E(c,T,290,505,592,{toks:['45','−','12','=','33'],ts:[tQuaranteC2,tMoins2r,tDouze2,tTrenteT2,tTrenteT2],cols:[CRAIE.blanc,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.jaune]},
       {toks:['33','+','20','=','53'],ts:T>=tTrenteT2b?[tTrenteT2b,tPlus2r,tVingt2,tCinquanteT2,tCinquanteT2]:null,cols:[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]},
       54,{fleche:tTrenteT2b,lab1:tEtape1r2,lab2:tEtape2r2,labX:60});
   }
@@ -162,15 +166,14 @@ FILMS['deux-etapes']=function(outils){
     if(T>=e1) boiteAuxLettresOp4E(c,1010,640);
     veloOp4E(c,330,650,300);
     factriceOp4E(c,110,690,1.12,{z:zoom(T,tLou0-.3,.4),salut:T>=tLou0&&T<tLou0+1.6?1:0,T});
-    c.fillStyle='rgba(30,58,44,.88)'; c.beginPath(); c.roundRect(505,265,490,350,22); c.fill();
     lettres(c,T);
     if(T<e1){
-      if(T>=tSoixante0) rondNombreE(c,'60',750,215,46,{z:zoom(T,tSoixante0,.5)});
-      if(T>=tVingt0) rondNombreE(c,'−20',560,90,46,{z:zoom(T,tVingt0,.5),coul:'#ff8787'});
-      if(T>=tPremiere0) ecrire(c,'1re rue',560,160,40*zoom(T,tPremiere0,.4),'#c92a2a');
-      if(T>=tQuinze0) rondNombreE(c,'−15',780,90,46,{z:zoom(T,tQuinze0,.5),coul:'#ff8787'});
-      if(T>=tQuinze0) ecrire(c,'2e rue',780,160,40*zoom(T,tQuinze0,.4),'#c92a2a');
-      if(T>=tCombien0) rondNombreE(c,'?',980,90,46,{z:zoom(T,tCombien0,.5),coul:'#e8590c'}); }
+      if(T>=tSoixante0) rondNombreE(c,'60',750,228,46,{z:zoom(T,tSoixante0,.5)});
+      if(T>=tVingt0) rond3Op4(c,'−20',560,75,46,zoom(T,tVingt0,.5),'#ff8787');
+      if(T>=tPremiere0) ecrire(c,'1re rue',560,145,40*zoom(T,tPremiere0,.4),'#c92a2a');
+      if(T>=tQuinze0) rond3Op4(c,'−15',780,75,46,zoom(T,tQuinze0,.5),'#ff8787');
+      if(T>=tQuinze0) ecrire(c,'2e rue',780,145,40*zoom(T,tQuinze0,.4),'#c92a2a');
+      if(T>=tCombien0) rondNombreE(c,'?',980,75,46,{z:zoom(T,tCombien0,.5),coul:'#e8590c'}); }
     else { bandeauE(c,600,120,880,230,1);
       deuxLignesOp4E(c,T,640,65,175,{toks:['60','−','20','=','40'],ts:[tSoixante1,tMoins1,tVingt1,tQuarante1,tQuarante1],cols:[CRAIE.blanc,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.jaune]},
         {toks:['40','−','15','=','25'],ts:T>=e2&&T>=tQuarante2b?[tQuarante2b,tMoins2,tQuinze2,tVingtC2,tVingtC2]:null,cols:[CRAIE.jaune,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.ok]},

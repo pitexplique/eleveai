@@ -65,9 +65,9 @@ FILMS['deux-etapes']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le livre de 50 pages */
       c.fillStyle='#1e3a2c'; c.fillRect(0,0,1056,720);
-      if(T>=tLivre) livreOp4E(c,95,300,150);
+      if(T>=tLivre) livreOp4E(c,400,115,200);
       if(T>=tCinquanteC) barreLivre(c,T);
-      if(T>=tCinquanteC) ecrire(c,'50 pages',95,410,40,CRAIE.blanc);
+      if(T>=tCinquanteC) ecrire(c,'50 pages',690,115,64*zoom(T,tCinquanteC,.4),CRAIE.blanc);
       if(T>=tCombienC) ecrire(c,'reste ?',190+820*42.5/50,560,56*zoom(T,tCombienC,.4),CRAIE.jaune);
       tab.maj(); return; }
 
@@ -80,7 +80,7 @@ FILMS['deux-etapes']=function(outils){
     if(T<r){
       if(T>=tVingtSix0) rondNombreE(c,'26',260,72,50,{z:zoom(T,tVingtSix0,.5)});
       if(T>=tHuit0) rondNombreE(c,'+8',528,72,50,{z:zoom(T,tHuit0,.5),coul:CRAIE.ok});
-      if(T>=tDouze0) rondNombreE(c,'−12',796,72,50,{z:zoom(T,tDouze0,.5),coul:'#ff8787'});
+      if(T>=tDouze0){ const zd=zoom(T,tDouze0,.5); rondNombreE(c,'',796,72,50,{z:zd,coul:'#ff8787'}); ecrire(c,'−12',796,76,48*Math.min(1.15,zd),'#ff8787'); }
       if(T>=q&&T>=tQRestent) ecrire(c,'?',620,600,150*zoom(T,tQRestent,.5),'#e67700'); }
     else {
       if(T>=tVingtSix){ bandeauE(c,528,72,640,118,entreE(T,tVingtSix-.2,tVingtSix+.1));
