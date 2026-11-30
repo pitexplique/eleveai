@@ -16,7 +16,7 @@ Même procédure que le calcul CP (`manim/SCRIPTS-ti-margo-cp-calcul.md`, valid�
 - Les pièges du coach sont montrés : comparer sans aligner, lire la règle à partir du 1, la gauche de l'ami qui me fait face,
   le carré posé sur la pointe, l'œil qui croit voir un alignement, les paquets de cinq bâtons, le motif de trois qu'on croit de deux.
 
-État : ⏳ SOUMIS à Frédéric le 30/11. ⛔ Aucun WAV ni rendu avant son « go ».
+État : ✅ validé par Frédéric le 30/11 (« Go, lance »). Production lancée.
 
 Séries prévues : `margo-fin-cp` (shorts) et `margo-fin-cp-paysage` (paysages). Sorties : `manim/sorties/margo-fin/<num>-cp-<ep>/`.
 Dates YouTube FIXES réservées : 02/12/2027 → 29/12/2027 (une paire par jour, CP 01 → 28).
