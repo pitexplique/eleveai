@@ -73,27 +73,27 @@ FILMS['droite']=function(outils){
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : de 100 en 100, trois flèches */
-      const x0=40, pas=42, y=420; grad12E(c,x0,y,9,pas,{lw:6,h:24});
-      ecrire(c,'0',x0,y+60,52,CRAIE.blanc);
-      if(T>=tCentQ2) ecrire(c,'100',x0+pas,y+60,48*zoom(T,tCentQ2,.4),CRAIE.blanc);
+      const x0=40, pas=72, y=430, yl=k=>y+(k%2?112:58); grad12E(c,x0,y,6,pas,{lw:8,h:32});
+      ecrire(c,'0',x0,yl(0),56,CRAIE.blanc);
+      if(T>=tCentQ2) ecrire(c,'100',x0+pas,yl(1),52*zoom(T,tCentQ2,.4),CRAIE.blanc);
       const lab=[[tCent2,'100',1],[tCents2,'200',2],[tCents2b,'300',3]];
-      if(T>=r2) lab.forEach(([t,n,k])=>{ if(T>=t){ arcSautE(c,[x0+(k-1)*pas,y-30],[x0+k*pas,y-30],entreE(T,t-.3,t),50,CRAIE.jaune); if(k>1) ecrire(c,n,x0+k*pas,y+60,44*zoom(T,t,.4),k===3?CRAIE.ok:CRAIE.blanc); } });
-      [[tAq2,2],[tBq2,3],[tCq2,4]].forEach(([t,k],i)=>{ if(T<t) return; const lu=i===1&&T>=r2&&T>=tB2; const x=x0+k*pas, yy=y-40-(i%2?140:40);
-        if(lu){ c.fillStyle='rgba(255,212,59,.45)'; c.beginPath(); c.arc(x,yy-110,56,0,7); c.fill(); }
+      if(T>=r2) lab.forEach(([t,n,k])=>{ if(T>=t){ arcSautE(c,[x0+(k-1)*pas,y-30],[x0+k*pas,y-30],entreE(T,t-.3,t),60,CRAIE.jaune); if(k>1) ecrire(c,n,x0+k*pas,yl(k),52*zoom(T,t,.4),k===3?CRAIE.ok:CRAIE.blanc); } });
+      [[tAq2,2],[tBq2,3],[tCq2,4]].forEach(([t,k],i)=>{ if(T<t) return; const lu=i===1&&T>=r2&&T>=tB2; const x=x0+k*pas, yy=y-40-(i%2?110:30);
+        if(lu){ c.fillStyle='rgba(255,212,59,.45)'; c.beginPath(); c.arc(x,yy-110,64,0,7); c.fill(); }
         flecheBas12E(c,x,y-36,lu?'#69db7c':['#ff8787','#74c0fc','#b197fc'][i],y-36-yy+40);
-        rondNombreE(c,'ABC'[i],x,yy-100,38,{z:zoom(T,t,.5),coul:lu?CRAIE.ok:CRAIE.jaune}); });
-      if(T>=tRubanQ2) ecrire(c,'de 100 en 100',240,90,56*zoom(T,tRubanQ2,.4),'#74c0fc');
+        rondNombreE(c,'ABC'[i],x,yy-100,48,{z:zoom(T,t,.5),coul:lu?CRAIE.ok:CRAIE.jaune}); });
+      if(T>=tRubanQ2) ecrire(c,'de 100 en 100',240,66,60*zoom(T,tRubanQ2,.4),'#74c0fc');
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : de 10 en 10, seuls 0 et 40 ; la flèche juste après 40 */
-      const x0=40, pas=40, y=420; grad12E(c,x0,y,10,pas,{lw:6,h:24});
-      ecrire(c,'0',x0,y+60,52,CRAIE.blanc);
-      if(T>=tQuaranteQ) ecrire(c,'40',x0+4*pas,y+60,52*zoom(T,tQuaranteQ,.4),CRAIE.blanc);
-      if(T>=tFlecheQ) flecheBas12E(c,x0+5*pas,y-36,'#e8590c',140);
-      if(T<r1&&T>=tFlecheQ) rondNombreE(c,'?',x0+5*pas,y-210,46,{z:zoom(T,tFlecheQ,.5)});
-      if(T>=r1&&T>=tDix1r){ arcSautE(c,[x0+4*pas,y-30],[x0+5*pas,y-30],entreE(T,tDix1r,tDix1r+.5),60,CRAIE.jaune); ecrire(c,'+10',x0+4.5*pas,y-120,48*zoom(T,tDix1r,.4),CRAIE.jaune); }
-      if(T>=r1&&T>=tCinquante1) rondNombreE(c,'50',x0+5*pas,y+64,40,{z:zoom(T,tCinquante1,.5),coul:CRAIE.ok});
-      if(T>=r1&&T>=tDix1r) ecrire(c,'de 10 en 10',240,90,56*zoom(T,tDix1r,.4),'#74c0fc');
+      const x0=40, pas=60, y=430; grad12E(c,x0,y,7,pas,{lw:8,h:32});
+      ecrire(c,'0',x0,y+66,64,CRAIE.blanc);
+      if(T>=tQuaranteQ) ecrire(c,'40',x0+4*pas,y+66,64*zoom(T,tQuaranteQ,.4),CRAIE.blanc);
+      if(T>=tFlecheQ) flecheBas12E(c,x0+5*pas,y-40,'#e8590c',160);
+      if(T<r1&&T>=tFlecheQ) rondNombreE(c,'?',x0+5*pas,y-250,58,{z:zoom(T,tFlecheQ,.5)});
+      if(T>=r1&&T>=tDix1r){ arcSautE(c,[x0+4*pas,y-30],[x0+5*pas,y-30],entreE(T,tDix1r,tDix1r+.5),70,CRAIE.jaune); ecrire(c,'+10',x0+4.5*pas,y-135,58*zoom(T,tDix1r,.4),CRAIE.jaune); }
+      if(T>=r1&&T>=tCinquante1) rondNombreE(c,'50',x0+5*pas,y+135,50,{z:zoom(T,tCinquante1,.5),coul:CRAIE.ok});
+      if(T>=r1&&T>=tDix1r) ecrire(c,'de 10 en 10',240,66,60*zoom(T,tDix1r,.4),'#74c0fc');
       tab.maj(); return; }
 
     if(T>=pa){ /* le grand ruban : de 100 en 100 ; le 5e trait = 500 */
