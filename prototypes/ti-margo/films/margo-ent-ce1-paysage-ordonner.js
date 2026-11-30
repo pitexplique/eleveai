@@ -136,9 +136,9 @@ FILMS['ordonner']=function(outils){
     if(T>=tGrand0&&T<cr){ ecrire(c,'du plus petit au plus grand',500,120,60*zoom(T,tGrand0,.4),'#1864ab'); }
     if(T>=cr&&T<me){ if(T>=tCroissant1) ecrire(c,'ordre croissant',480,110,72*zoom(T,tCroissant1,.4),'#2b8a3e');
       if(T>=tPlante1) planteEx11E(c,480,400,entreE(T,tCroit1-.3,tGrandit1+.4)); }
-    if(T>=me&&T<de){ if(T>=tCent2) ecrire(c,'centaines',260,140,58*zoom(T,tCent2,.4),ROUGE);
-      if(T>=tDiz2) ecrire(c,'→ dizaines',520,140,58*zoom(T,tDiz2,.4),BLEU);
-      if(T>=tUnit2) ecrire(c,'→ unités',780,140,58*zoom(T,tUnit2,.4),'#2b8a3e');
+    if(T>=me&&T<de){ if(T>=tCent2) ecrire(c,'centaines',200,140,50*zoom(T,tCent2,.4),ROUGE);
+      if(T>=tDiz2) ecrire(c,'→ dizaines',500,140,50*zoom(T,tDiz2,.4),BLEU);
+      if(T>=tUnit2) ecrire(c,'→ unités',800,140,50*zoom(T,tUnit2,.4),'#2b8a3e');
       if(T>=tN1){ bandeauE(c,490,320,780,100,1); formuleE(c,T,490,320,['125','<','152','<','215','<','251'],[tN1,tN2,tN2,tN3,tN3,tN4,tN4],66,[CRAIE.blanc,'#ffa94d',CRAIE.blanc,'#ffa94d',CRAIE.blanc,'#ffa94d',CRAIE.blanc]); } }
     if(T>=de){ if(T>=tGrand3) ecrire(c,'du plus grand au plus petit',500,120,60*zoom(T,tGrand3,.4),'#d9480f');
       if(T>=tDec3) ecrire(c,'ordre décroissant',480,220,72*zoom(T,tDec3,.4),'#d9480f'); }
