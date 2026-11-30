@@ -9,7 +9,7 @@ Modèles : `REPRISE-ti-margo-problemes-ce1-ce2.md`, `REPRISE-ti-margo-ce1-calcul
 | Lot | Domaine | Micros | Nb | Script | Séries | Dates YouTube |
 |---|---|---|---|---|---|---|
 | 1 | Nombres entiers ≤ 1 000 | `ce1_entier_*` | 13 | `SCRIPTS-ti-margo-ce1-nombres.md` | `margo-ent-ce1[-paysage]` | 30/12/2027 → 11/01/2028 (réservé) |
-| 2 | Fractions | `ce1_fraction_*` | 13 | à écrire | `margo-fra-ce1[-paysage]` | à réserver après le lot 1 |
+| 2 | Fractions | `ce1_fraction_*` | 13 | `SCRIPTS-ti-margo-ce1-fractions.md` | `margo-fra-ce1[-paysage]` | 22/01 → 03/02/2028 (réservé ; 12/01 → 21/01 = 6e fin) |
 | 3 | Longueurs + masses | `ce1_longueur_*`, `ce1_masse_soupeser`, `ce1_masse_comparer` | 11 | | | |
 | 4 | Durées + ordinaux | `ce1_duree_*`, `ce1_ordinal_*` | 13 | | | |
 | 5 | Repérage + droites et segments | `ce1_espace_*`, `ce1_reperage_*`, `ce1_droite_*` | 13 | | | |
@@ -35,6 +35,12 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
 ## État
 - [x] 30/11 : inventaire, 8 lots définis, voix du lot 1 écrites (39 questions : 13 A / 13 B / 13 C, vérifié par script), SOUMISES à Frédéric.
   Plage YouTube du lot 1 réservée : 30/12/2027 → 11/01/2028. ⛔ Aucun WAV ni rendu avant son « go ».
-- [ ] Lot 1 : « go » de Frédéric → JSON, WAV, socle, filles, HD, branchement.
+- [x] 30/11 : lot 1 « go » de Frédéric. Socle 9298e9402 (26 JSON, 195 WAV, instants, séries `margo-ent-ce1[-paysage]`).
+  Notes, consignes, durées, hd.sh, md2json-ent.py : `side-session-notes/local_fff498f8-…/ce1-fin/`.
+- [ ] Lot 1 : trois filles (01-04, 05-08, 09-13) PROPOSÉES en cartes (l'app refusait de les lancer : 5 sessions déjà au travail) :
+  task_023e36f3, task_fb7ab6b0, task_56e03439 → Frédéric les lance d'un clic, ou la mère `start_session` avec `proposal_id`.
+  Avancement : `ce1-fin/filles-etat-lot1.md`. Puis branchement (recette `prob/reprise-mere.md` § Branchement, scripts `prob/branchement/`).
+- [x] 30/11 : voix du lot 2 (fractions, 13 micros, 13 A / 13 B / 13 C) écrites, SOUMISES à Frédéric. ⛔ Aucun WAV avant son « go ».
+  Ensuite : adapter `ce1-fin/md2json-ent.py` (script fractions, préfixe `margo-fra-ce1`), voix.sh, séries, socle, filles.
 
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
