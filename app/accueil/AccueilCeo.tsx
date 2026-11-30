@@ -74,14 +74,14 @@ const PASTILLE: Record<string, string> = {
    dans le haut de page, sous les deux boutons, et TOUT y est (notion du jour,
    simulateurs et dictée ajoutés). */
 const ACCES_DIRECTS = [
-  { href: "/notion-du-jour", label: "La notion du jour", Icone: Sun, couleur: "text-amber-500" },
-  { href: "/fiches-exercices", label: "Exercices interactifs", Icone: FileText, couleur: "text-sky-600" },
-  { href: "/video", label: "Vidéos", Icone: PlayCircle, couleur: "text-rose-600" },
-  { href: "/simulateurs", label: "Simulateurs", Icone: Tornado, couleur: "text-emerald-600" },
-  { href: "/enigmes-maths", label: "Énigmes", Icone: Puzzle, couleur: "text-violet-700" },
-  { href: "/automatismes-maths", label: "Automatismes", Icone: Zap, couleur: "text-amber-500" },
-  { href: "/parcours", label: "Évalue-toi", Icone: ClipboardList, couleur: "text-violet-700" },
-  { href: "/dictee-du-jour", label: "La dictée", Icone: PenLine, couleur: "text-teal-700" },
+  { href: "/notion-du-jour", label: "La notion du jour", Icone: Sun, couleur: "text-amber-500", fond: "bg-amber-100" },
+  { href: "/fiches-exercices", label: "Exercices interactifs", Icone: FileText, couleur: "text-sky-600", fond: "bg-sky-100" },
+  { href: "/video", label: "Vidéos", Icone: PlayCircle, couleur: "text-rose-600", fond: "bg-rose-100" },
+  { href: "/simulateurs", label: "Simulateurs", Icone: Tornado, couleur: "text-emerald-600", fond: "bg-emerald-100" },
+  { href: "/enigmes-maths", label: "Énigmes", Icone: Puzzle, couleur: "text-violet-700", fond: "bg-violet-100" },
+  { href: "/automatismes-maths", label: "Automatismes", Icone: Zap, couleur: "text-orange-500", fond: "bg-orange-100" },
+  { href: "/parcours", label: "Évalue-toi", Icone: ClipboardList, couleur: "text-indigo-600", fond: "bg-indigo-100" },
+  { href: "/dictee-du-jour", label: "La dictée", Icone: PenLine, couleur: "text-teal-700", fond: "bg-teal-100" },
 ];
 
 /* 29/11 : une vignette par cycle, sous les deux boutons. Frédéric : « les 3 vidéos
@@ -138,6 +138,32 @@ export default function AccueilCeo() {
               le bandeau vert « Le coach : choisis ta classe » remplace « Accéder au coach »
               et « Choisir ma classe » (ses deux liens du bas font le même travail). */}
           <CoachChoisisTaClasse className="mx-auto mt-6 max-w-5xl sm:mt-7" />
+          {/* ⭐ 30/11, Frédéric : « les élèves et moi ne voyons pas la ligne notion, exercices,
+              vidéos » (petites pastilles grises, SOUS les vignettes, sous la ligne de flottaison)
+              → de vraies TUILES, juste sous le bandeau du coach : 2 par ligne sur téléphone,
+              4 par ligne sur PC. La notion du jour reste, dessous. */}
+          <nav aria-label="Accès directs" className="mx-auto mt-4 max-w-5xl">
+            {/* 30/11 : façon Canva (« Explorez les modèles », capture de Frédéric) : tuile pastel,
+                le nom à gauche, une grande icône sur une carte inclinée à droite. */}
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+              {ACCES_DIRECTS.map(({ href, label, Icone, couleur, fond }, i) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className={`group relative flex h-14 items-center overflow-hidden rounded-2xl pl-3 pr-12 text-[13px] font-black leading-tight text-slate-800 transition hover:-translate-y-0.5 hover:shadow-md sm:h-20 sm:pl-4 sm:pr-20 sm:text-base ${fond}`}
+                  >
+                    {label}
+                    <span
+                      aria-hidden
+                      className={`absolute -bottom-1 right-1.5 flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-md transition group-hover:rotate-0 sm:right-3 sm:h-16 sm:w-16 ${i % 2 ? "rotate-6" : "-rotate-6"}`}
+                    >
+                      <Icone className={`h-6 w-6 sm:h-9 sm:w-9 ${couleur}`} />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <p className="mt-3 text-center text-sm font-bold text-slate-600">
             <span className="font-black text-emerald-800">{essai}.</span> {libres.join(". ")}
           </p>
@@ -169,18 +195,6 @@ export default function AccueilCeo() {
             })}
           </div>
 
-          {/* Tous les accès, en petit sous les vignettes (29/11) : « Accéder au coach » reste LE bouton.
-              Une ligne sur PC ; défilement horizontal sur téléphone. */}
-          <nav aria-label="Accès directs" className="-mx-4 mt-5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
-            <div className="mx-auto flex w-max gap-1.5">
-              {ACCES_DIRECTS.map(({ href, label, Icone, couleur }) => (
-                <Link key={href} href={href} className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:bg-white hover:text-slate-900 hover:ring-teal-400">
-                  <Icone className={`h-3.5 w-3.5 ${couleur}`} aria-hidden />
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </nav>
 
           {/* 2. LA PREUVE, TOUT DE SUITE */}
           <div className="mt-5 sm:mt-8">
