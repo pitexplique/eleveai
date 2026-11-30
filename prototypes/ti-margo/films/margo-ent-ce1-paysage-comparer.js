@@ -131,9 +131,11 @@ FILMS['comparer']=function(outils){
     if(T>=q2){ /* 610 et 601 */
       const rep=T>=r2;
       if(!rep){
-        caisseCo8pE(c,130,440,200,{lbl:'610',zl:zz(T,tSixQ2)});
-        caisseCo8pE(c,365,440,200,{lbl:'601',zl:zz(T,tSixQ2b)});
-        if(T>=tSixQ2) ecrire(c,'?',248,220,110*zz(T,tSixQ2),'#ffa94d');
+        caisseCo8pE(c,125,560,210,{lbl:'610',zl:zz(T,tSixQ2)});
+        caisseCo8pE(c,365,560,210,{lbl:'601',zl:zz(T,tSixQ2b)});
+        if(T>=tSixQ2) ecrire(c,'610',125,300,100*zz(T,tSixQ2),CRAIE.blanc);   /* 30/11 mère : nombres en GRAND au-dessus des caisses */
+        if(T>=tSixQ2b) ecrire(c,'601',365,300,100*zz(T,tSixQ2b),CRAIE.blanc);
+        if(T>=tSixQ2) ecrire(c,'?',245,150,100*zz(T,tSixQ2),'#ffa94d');
       } else {
         const d0=T>=tZero2, d1=T>=tUn2;
         cduDeuxCo8pE(c,240,120,['610','601'],{taille:110,luCol:{c:lis(tCentaines2r,tDizaines2r,T),d:T>=tDizaines2r?1:0},
@@ -157,16 +159,16 @@ FILMS['comparer']=function(outils){
           for(let k=0;k<4;k++) cubeUniteE(c,60+k*40,500,26,zoom(T,tCent1r+.2+k*.08,.35)); }
         if(T>=tQVDN1r){ for(let k=0;k<9;k++) barreDixE(c,300+k*21,430,17,zoom(T,tQVDN1r+k*.06,.35));
           for(let k=0;k<9;k++) cubeUniteE(c,298+k*21,500,17,zoom(T,tQVDN1r+.55+k*.04,.35)); }
-        if(T>=tPas1r) ecrire(c,'pas de centaine',330,195,38*zz(T,tPas1r),'#ffa94d');
+        if(T>=tPas1r) ecrire(c,'pas de centaine',330,195,44*zz(T,tPas1r),'#ffa94d');
         if(T>=tCent1r2){ bandeauE(c,240,620,440,120,entreE(T,tCent1r2-.2,tCent1r2+.1));
           ecrire(c,'104',125,620,76,CRAIE.blanc); signeCo8pE(c,245,620,80,'>',{coul:CRAIE.ok,z:zz(T,tPlus1r)});
           if(T>=tPlus1r) ecrire(c,'99',355,620,76,CRAIE.blanc); }
       }
       tab.maj(); return; }
     if(T>=si){ /* 352 > 325 ; la pointe montre le plus petit */
-      if(T>=tTrois3) ecrire(c,'352',290,320,150*zz(T,tTrois3),CRAIE.jaune);
+      if(T>=tTrois3) ecrire(c,'352',230,320,150*zz(T,tTrois3),CRAIE.jaune);
       signeCo8pE(c,528,320,170,'>',{coul:CRAIE.ok,z:zz(T,tPlus3),pointe:T>=tPointe3?1:0,T});
-      if(T>=tTrois3b) ecrire(c,'325',770,320,150*zz(T,tTrois3b),CRAIE.jaune);
+      if(T>=tTrois3b) ecrire(c,'325',835,320,150*zz(T,tTrois3b),CRAIE.jaune);
       if(T>=tPlus3&&T<tPointe3) ecrire(c,'plus grand que',528,500,60*zz(T,tPlus3),CRAIE.ok);
       if(T>=tPointe3) ecrire(c,'la pointe',560,500,56*zz(T,tPointe3),'#ffa94d');
       if(T>=tPetit3){ ecrire(c,'le plus petit',800,600,56*zz(T,tPetit3),'#ffa94d'); c.strokeStyle='#ffa94d'; c.lineWidth=6; c.beginPath(); c.moveTo(670,400); c.lineTo(870,400); c.stroke(); }
