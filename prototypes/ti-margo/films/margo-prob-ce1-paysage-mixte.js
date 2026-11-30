@@ -156,7 +156,7 @@ FILMS['mixte']=function(outils){
     /* la cuisine du restaurant, casseroles brillantes */
     c.fillStyle='#f1f3f5'; c.fillRect(0,0,1056,720); c.strokeStyle='#dee2e6'; c.lineWidth=2; c.save(); c.beginPath(); c.rect(0,0,1056,300); c.clip(); for(let x=0;x<1056;x+=60) for(let y=0;y<300;y+=60) c.strokeRect(x,y,60,60); c.restore();
     c.fillStyle='#adb5bd'; c.fillRect(270,300,786,24); c.fillStyle='#ced4da'; c.fillRect(270,324,786,396);
-    for(const [x,w] of [[330,70],[440,90],[960,80]]){ c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.roundRect(x-w/2,250-w*.5,w,w*.5,6); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.7)'; c.fillRect(x-w*.35,250-w*.42,w*.12,w*.3); }
+    if(T<e1) for(const [x,w] of [[330,70],[440,90],[960,80]]){ /* 30/11 : les casseroles du mur transparaissaient sous le bandeau des étapes */ c.fillStyle='#ced4da'; c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.roundRect(x-w/2,250-w*.5,w,w*.5,6); c.fill(); c.stroke(); c.fillStyle='rgba(255,255,255,.7)'; c.fillRect(x-w*.35,250-w*.42,w*.12,w*.3); }
     cuisinierOp6E(c,130,700,1.12,{z:zoom(T,tHugo0-.3,.4),salut:T>=tHugo0&&T<tHugo0+1.6?1:0,T});
     cuisine(c,T);
     if(T<e1){
