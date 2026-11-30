@@ -2478,7 +2478,7 @@ message qui a donné le feu vert : un chiffre transmis est un souvenir.
 
 | | mesuré |
 |---|---|
-| le registre fusionné | `origin/main` après `fetch` : **2 411 clés** (nos 2 166 + les 2 333 d'avant + 70 du poste 1). ⭐ **Aucune perte : le générateur n'a pas été lancé** — c'était le vrai risque, puisqu'il reconstruit le fichier depuis les MP4 présents sur le disque de celui qui l'exécute |
+| le registre fusionné | `origin/main` après `fetch` : **2 411 clés**. ⚠️ Ce n'est pas 2 166 + 2 333 (ce serait compter deux fois) : c'est une **union** — les 2 333 de `main`, **+ nos 8 clés trigo**, + 70 ajoutées ailleurs = 2 411, et le compte tombe juste. ⭐ **Aucune perte : le générateur n'a pas été lancé** — c'était le vrai risque, puisqu'il reconstruit le fichier depuis les MP4 présents sur le disque de celui qui l'exécute |
 | nos 8 clés dans `origin/main` | présentes et **identiques champ par champ** ; `short` = false sur les 4 paysages, true sur les 4 shorts |
 | les 12 vignettes de l'espace | survécu à la fusion : **0 clé sans vignette** sur les 2 411 |
 | les 8 URL du site | **200**, appelées **une par une** |
@@ -2612,17 +2612,24 @@ depuis le 24/11 sur toutes les séries, donc c'était sa décision. ⭐ D'où le
 garder `className` **sur le bouton principal** : le comportement restait *exactement*
 celui d'alors, 32 px rendus pour 41 nécessaires.
 
-### ✅ CORRIGÉ DEPUIS, par le poste 1 — et l'intégration vérifiée ici
+### ✅ CORRIGÉ DEPUIS, par le chef d'orchestre — et l'intégration vérifiée ici
 
 `c0012d85c` (30/11, 12:32) **retire la ligne `className="h-8 w-8"`** de
 `TutorV4Client`, une seule ligne. Aucun des deux sites d'appel n'en passe donc plus.
+
+⛔⛔ **CE COMMIT EST SUR `poste2`, ET IL N'EST PAS POUSSÉ.** Vérifié :
+`git merge-base --is-ancestor c0012d85c origin/main` répond **non**, et
+`git branch --contains` ne donne que `poste2`. ⚠️ Une première version de ce § l'avait
+attribué au « poste 1 » : faux, et c'est une **piste morte** — un repreneur serait allé
+le chercher dans `main`, où il n'est pas. ⭐ Le correctif du mot coupé et le second
+bouton attendent donc **le même push**, côte à côte sur notre branche.
 
 ⚠️ **Ce correctif a atterri APRÈS mon commit, et il a rendu mon propre commentaire
 faux** : il décrivait un `w-8` actif et un mot coupé, qui n'existent plus. Commentaire
 réécrit — ⛔ *une note qui décrit un état disparu envoie le lecteur suivant chercher un
 défaut fantôme*, exactement le symétrique du § 17.4.
 
-⭐⭐ **Et personne n'avait vu les deux changements ENSEMBLE** : le poste 1 a mesuré son
+⭐⭐ **Et personne n'avait vu les deux changements ENSEMBLE** : le chef d'orchestre a mesuré son
 retrait sur le composant de `main`, moi ma greffe avec le `w-8` encore là. Mesuré ici,
 en mode complet, sur l'état réel qui partira :
 
@@ -2657,7 +2664,7 @@ fichier **et absents du disque**) :
 du mot coupé est `c0012d85c` — **0 insertion, 1 suppression**, la ligne
 `className="h-8 w-8"`, identique des deux côtés (chez nous l. 2691, dans `main`
 l. 3059), donc elle fusionnera proprement. ⛔ Toute autre ligne touchée dans ce fichier
-écraserait le travail du poste 1.
+écraserait les **16 commits** qui l'ont fait avancer sur `main`.
 
 ⚠️ **Deux commits séparés, et c'est voulu** : le correctif du mot coupé (`c0012d85c`,
 dans `TutorV4Client`) répare un défaut que **tous** les élèves voient depuis le 24/11 sur
