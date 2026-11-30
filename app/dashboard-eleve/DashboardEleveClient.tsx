@@ -15,9 +15,9 @@ import CarteSuiviGratuit from "./CarteSuiviGratuit";
 import type { ResumeGratuit } from "@/lib/suivi/resumeGratuit";
 import CarteMaLigneBulletin from "./CarteMaLigneBulletin";
 import CarteCockpit from "./CarteCockpit";
+import TuilesAcces from "@/components/accueil/TuilesAcces";
 import CarteMonJardin from "./CarteMonJardin";
 import CarteSimulateurs from "./CarteSimulateurs";
-import CarteNotionDuJour from "./CarteNotionDuJour";
 import CarteMesRecompenses from "./CarteMesRecompenses";
 import CarteMessageClasse from "@/components/messages-classe/CarteMessageClasse";
 import type { Bulletin } from "@/lib/bulletin/types";
@@ -524,8 +524,10 @@ export default function DashboardEleveClient() {
 
         {vue === "jardin" ? (
           <>
-            {/* ☀️ La notion du jour, tout en haut (29/11/2026). */}
-            <CarteNotionDuJour variante="jardin" />
+            {/* 30/11, Frédéric : « mets ces mêmes pastels au-dessus de la moyenne » puis « enlève
+                notion du jour, remplace par le composant » → les 8 tuiles de l'accueil, tout en
+                haut ; la tuile « La notion du jour » y mène. (CarteNotionDuJour reste dans le dossier.) */}
+            <TuilesAcces className="mt-6" />
             <CarteMessageClasse variante="jardin" />
             <CarteMesRecompenses variante="jardin" />
             {compteGratuit ? null : <CarteMonJardin notions={mesNotions} />}
@@ -533,8 +535,10 @@ export default function DashboardEleveClient() {
           </>
         ) : (
           <>
-            {/* ☀️ La notion du jour, tout en haut (29/11/2026). */}
-            <CarteNotionDuJour variante="cockpit" />
+            {/* 30/11, Frédéric : « mets ces mêmes pastels au-dessus de la moyenne » puis « enlève
+                notion du jour, remplace par le composant » → les 8 tuiles de l'accueil, tout en
+                haut ; la tuile « La notion du jour » y mène. (CarteNotionDuJour reste dans le dossier.) */}
+            <TuilesAcces className="mt-6" />
             <CarteMessageClasse variante="cockpit" />
             <CarteMesRecompenses variante="cockpit" />
             <CarteCockpit

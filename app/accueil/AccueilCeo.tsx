@@ -16,14 +16,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Roboto_Slab } from "next/font/google";
-import { ClipboardList, FileText, PenLine, PlayCircle, Puzzle, Sun, Tornado, Zap } from "lucide-react";
 import BandeauNoel from "@/components/accueil/BandeauNoel";
 import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
+import TuilesAcces from "@/components/accueil/TuilesAcces";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
 import { toutesLesVideos } from "@/lib/videos/r2";
-import { notionDuJour, type ClasseDuJour } from "@/lib/notion-du-jour";
-import { aujourdhuiALaReunion } from "@/lib/notion-du-jour-regle";
 import RechercheEntete from "@/components/accueil/RechercheEntete";
 import { PHRASE_ESSAI } from "@/lib/tarifs";
 import { BandeChiffres, EncartsFamilleProf } from "@/components/accueil/CompteurFamille";
@@ -69,30 +67,7 @@ const PASTILLE: Record<string, string> = {
   seconde: "2de", premiere: "1re", "premiere-spe": "1re", "terminale-spe": "Tle", stmg: "STMG",
 };
 
-/* Les accès directs. 29/11, Frédéric : « mes élèves vont pas retrouver toutes les
-   notions du coach, les exercices interactifs, les simulateurs » → la ligne monte
-   dans le haut de page, sous les deux boutons, et TOUT y est (notion du jour,
-   simulateurs et dictée ajoutés). */
-const ACCES_DIRECTS = [
-  { href: "/notion-du-jour", label: "La notion du jour", Icone: Sun, couleur: "text-amber-500", fond: "bg-amber-100" },
-  { href: "/fiches-exercices", label: "Exercices interactifs", Icone: FileText, couleur: "text-sky-600", fond: "bg-sky-100" },
-  { href: "/video", label: "Vidéos", Icone: PlayCircle, couleur: "text-rose-600", fond: "bg-rose-100" },
-  { href: "/simulateurs", label: "Simulateurs", Icone: Tornado, couleur: "text-emerald-600", fond: "bg-emerald-100" },
-  { href: "/enigmes-maths", label: "Énigmes", Icone: Puzzle, couleur: "text-violet-700", fond: "bg-violet-100" },
-  { href: "/automatismes-maths", label: "Automatismes", Icone: Zap, couleur: "text-orange-500", fond: "bg-orange-100" },
-  { href: "/parcours", label: "Évalue-toi", Icone: ClipboardList, couleur: "text-indigo-600", fond: "bg-indigo-100" },
-  { href: "/dictee-du-jour", label: "La dictée", Icone: PenLine, couleur: "text-teal-700", fond: "bg-teal-100" },
-];
 
-/* 29/11 : une vignette par cycle, sous les deux boutons. Frédéric : « les 3 vidéos
-   devraient envoyer à la notion du jour » → chacune montre la VRAIE notion du jour
-   de sa classe (même règle que /notion-du-jour) et y mène. La page se régénère
-   toutes les heures (revalidate), donc les vignettes changent chaque jour. */
-const CYCLES_DU_JOUR: { cycle: string; classe: ClasseDuJour; label: string }[] = [
-  { cycle: "Primaire", classe: "cp", label: "CP" },
-  { cycle: "Collège", classe: "4e", label: "4e" }, // ses 4e (probabilités à partir du 30/11)
-  { cycle: "Lycée", classe: "seconde", label: "2de" },
-];
 
 export default function AccueilCeo() {
   // PHRASE_ESSAI = « 10 questions offertes chaque jour, sans compte. Les fiches… »
@@ -142,59 +117,14 @@ export default function AccueilCeo() {
               vidéos » (petites pastilles grises, SOUS les vignettes, sous la ligne de flottaison)
               → de vraies TUILES, juste sous le bandeau du coach : 2 par ligne sur téléphone,
               4 par ligne sur PC. La notion du jour reste, dessous. */}
-          <nav aria-label="Accès directs" className="mx-auto mt-4 max-w-5xl">
-            {/* 30/11 : façon Canva (« Explorez les modèles », capture de Frédéric) : tuile pastel,
-                le nom à gauche, une grande icône sur une carte inclinée à droite. */}
-            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
-              {ACCES_DIRECTS.map(({ href, label, Icone, couleur, fond }, i) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className={`group relative flex h-14 items-center overflow-hidden rounded-2xl pl-3 pr-12 text-[13px] font-black leading-tight text-slate-800 transition hover:-translate-y-0.5 hover:shadow-md sm:h-20 sm:pl-4 sm:pr-20 sm:text-base ${fond}`}
-                  >
-                    {label}
-                    <span
-                      aria-hidden
-                      className={`absolute -bottom-1 right-1.5 flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-md transition group-hover:rotate-0 sm:right-3 sm:h-16 sm:w-16 ${i % 2 ? "rotate-6" : "-rotate-6"}`}
-                    >
-                      <Icone className={`h-6 w-6 sm:h-9 sm:w-9 ${couleur}`} />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <TuilesAcces className="mx-auto mt-4 max-w-5xl" />
           <p className="mt-3 text-center text-sm font-bold text-slate-600">
             <span className="font-black text-emerald-800">{essai}.</span> {libres.join(". ")}
           </p>
 
-          {/* La notion du jour, une par cycle (29/11). */}
-          <p className="mt-5 text-center text-sm font-black text-slate-700 sm:mt-7">☀️ La notion du jour, 10 minutes</p>
-          <div className="mx-auto mt-2 grid max-w-4xl grid-cols-3 gap-2 sm:gap-4">
-            {CYCLES_DU_JOUR.map(({ cycle, classe, label }) => {
-              const n = notionDuJour(classe, aujourdhuiALaReunion());
-              if (!n?.vignette) return null;
-              return (
-                <Link
-                  key={classe}
-                  href={`/notion-du-jour?classe=${classe}`}
-                  className="group overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  <div className="relative aspect-video overflow-hidden bg-slate-200">
-                    <Image src={n.vignette} alt={n.accroche} fill unoptimized sizes="(min-width: 640px) 290px, 33vw" className="object-cover" />
-                    <span aria-hidden="true" className="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white/95 text-xs text-teal-800 shadow transition group-hover:scale-110 sm:bottom-2 sm:right-2 sm:h-9 sm:w-9 sm:text-base">
-                      ▶
-                    </span>
-                  </div>
-                  <p className="px-2 py-1.5 text-left leading-tight sm:px-3 sm:py-2">
-                    <span className="block text-[10px] font-black tracking-wide text-orange-600 sm:text-xs"><span className="uppercase">{cycle}</span> · {label}</span>
-                    <span className="line-clamp-2 text-xs font-bold text-slate-800 sm:text-sm">{n.accroche}</span>
-                  </p>
-                </Link>
-              );
-            })}
-          </div>
-
+          {/* ⛔ 30/11, Frédéric : « il faut enlever les vidéos notion du jour sur la page d'accueil »
+              (avis CEO : elles concurrençaient le coach et doublaient la tuile « La notion du jour »).
+              Les 3 vignettes par cycle (29/11) sont retirées ; CYCLES_DU_JOUR aussi. */}
 
           {/* 2. LA PREUVE, TOUT DE SUITE */}
           <div className="mt-5 sm:mt-8">
