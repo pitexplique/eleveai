@@ -20,7 +20,7 @@ Consignes, durées, hd.sh, md2json.py, durees.py, avancement : `side-session-not
 - [x] 30/11 : inventaire, liste des 28 micros, 56 voix écrites et SOUMISES à Frédéric ; dates réservées. ⛔ Aucun WAV ni rendu avant son « go ».
 - [x] 30/11 : Frédéric « Go, lance ». Socle e0ef70522 : 420 WAV (Julie −6, ignorés), instants (2 séries), séries `margo-fin-cp[-paysage]`.
 - [ ] 2 filles au plus (consigne du chef, RAM) : f1 = 01-12 + 25-28 (longueurs, repérage, algo) ; f2 = 13-24 (figures, solides, données).
-  Démarrage direct refusé (tour automatique) → PROPOSÉES en cartes à Frédéric le 30/11 (task_069f0903, task_34eb05c5) : à démarrer d'un clic.
+  Lancées par Frédéric le 30/11 : f1 local_91bcda00, f2 local_9983093e ; avancement dans `cp-fin/filles-etat.md`.
 - [ ] HD sous le verrou commun `side-session-notes/local_b3fb1aff-…/hd-verrou.txt` (1 seul rendu HD sur le poste, rien sous 2,5 Go libres), planches HD relues.
 - [ ] Branchement : miniatures gabarit A des 28 shorts, vignettes webp, R2, manifeste + videos-r2 + bilans (index = HEAD + nos clés), coach notion_ressources
   (`node scripts/brancher-videos-coach.mjs --ecrire --id …`), puis prévenir le chef d'orchestre local_fff498f8.
