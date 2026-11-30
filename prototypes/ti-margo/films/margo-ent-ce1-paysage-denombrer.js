@@ -85,7 +85,7 @@ FILMS['denombrer']=function(outils){
   /* ---- les 34 œufs : en vrac sur la paille, puis rangés (3 boîtes de 10 + 4 seuls) ---- */
   const PAS=56, BX=i=>300+i*165, BY=360;
   const vrac=[]; for(let k=0;k<34;k++) vrac.push([210+((k*137)%800),548+((k*53)%140)]);
-  const SEULS=[[780,420],[850,420],[920,420],[990,420]];
+  const SEULS=[[760,420],[848,420],[936,420],[1024,420]];
   function lesOeufs(c,T){
     /* les boîtes (dès « range ») */
     const range=T>=tRange;
@@ -96,46 +96,46 @@ FILMS['denombrer']=function(outils){
       if(range){ const [x1,y1]=k<30?slots[k]:SEULS[k-30]; const t=tRange+.3+k*.06, u=douxE(entreE(T,t,t+.55)); x=x0+(x1-x0)*u; y=y0+(y1-y0)*u-Math.sin(u*Math.PI)*50; }
       if(T<tOeufs0-.2) continue;
       const lu=(k>=30&&T>=co&&T>=[t31,t32,t33,t34][k-30]&&T<ce)?.8:0;
-      oeufE(c,x,y,PAS*.8,{z:T>=pq?1:zoom(T,tOeufs0-.2+k*.04,.35),lueur:lu}); }
+      oeufE(c,x,y,PAS*.9,{z:T>=pq?1:zoom(T,tOeufs0-.2+k*.04,.35),lueur:lu}); }
     if(T>=tDix1&&T<ce) for(let i=0;i<3;i++) rondNombreE(c,'10',BX(i),BY-200,38,{z:zoom(T,tDix1+i*.1,.4),coul:CRAIE.blanc});
     if(T>=tTrois1&&T<co) rondNombreE(c,'3',BX(1),90,44,{z:zoom(T,tTrois1,.5)});
-    if(T>=tQuatre1&&T<co) rondNombreE(c,'4',885,330,44,{z:zoom(T,tQuatre1,.5)});
+    if(T>=tQuatre1&&T<co) rondNombreE(c,'4',892,330,44,{z:zoom(T,tQuatre1,.5)});
     if(T>=co){ [tD10,tD20,tD30].forEach((t,i)=>{ if(T>=t) ecrire(c,String(10*(i+1)),BX(i),BY+215,76*zoom(T,t,.4),'#2b8a3e'); });
-      [t31,t32,t33,t34].forEach((t,i)=>{ if(T>=t) ecrire(c,String(31+i),SEULS[i][0],SEULS[i][1]+72,50*zoom(T,t,.4),'#2b8a3e'); });
+      [t31,t32,t33,t34].forEach((t,i)=>{ if(T>=t) ecrire(c,String(31+i),SEULS[i][0],SEULS[i][1]+74,48*zoom(T,t,.4),'#2b8a3e'); });
       if(T>=t34b){ bandeauE(c,840,190,330,120,entreE(T,t34b-.2,t34b+.1)); motsDe1E(c,T,840,192,['34','œufs'],[t34b,t34b+.3],80,[CRAIE.jaune,CRAIE.blanc]); } }
   }
 
   /* ---- question 1 : 2 cartons de 100, 5 boîtes de 10, 3 œufs ---- */
-  const XC=[115,315], XQ=k=>50+k*82, XO=[90,190,290];
+  const XC=[35,265], XQ=k=>-55+k*108, XO=[40,160,280];
   function question1(c,T){ const rep=T>=r1;
     const luC=rep&&T>=tDeux1&&T<tPlus1+.3?.9:0, luB=rep&&T>=tCinquante1&&T<tPlus1b+.2?.9:0, luO=rep&&T>=tTrois1r&&T<t253?.9:0;
-    if(T>=tDeuxQ-.2) XC.forEach((x,i)=>cartonDe1E(c,x,300,170,150,{z:rep?1:zoom(T,tDeuxQ-.2+i*.15,.4),lueur:luC,num:T>=tCentQ?'100':''}));
-    if(T>=tDeuxQ) rondNombreE(c,'2',450,215,28,{z:zoom(T,tDeuxQ,.5)});
-    for(let k=0;k<5;k++){ const t=tCinqQ-.1+k*.1; if(T>=t) boiteDixDe1E(c,XQ(k),440,30,{z:rep?1:zoom(T,t,.4),lueur:luB}); }
-    if(T>=tDixQ) for(let k=0;k<5;k++) ecrire(c,'10',XQ(k),340,30*zoom(T,tDixQ,.4),CRAIE.blanc);
-    if(T>=tCinqQ) rondNombreE(c,'5',452,440,28,{z:zoom(T,tCinqQ,.5)});
-    for(let k=0;k<3;k++){ const t=tTroisQ+k*.1; if(T>=t) oeufE(c,XO[k],620,80,{z:rep?1:zoom(T,t,.4),lueur:luO}); }
-    if(T>=tTroisQ) rondNombreE(c,'3',400,620,30,{z:zoom(T,tTroisQ,.5)});
-    if(rep&&T>=tDeux1){ const bas=T>=tUn1; bandeauE(c,240,56,470,84,1);
-      if(!bas) motsDe1E(c,T,240,58,['200','+','50','+','3','=','253'],[tDeux1,tPlus1,tCinquante1,tPlus1b,tTrois1r,t253,t253],46,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
-      else motsDe1E(c,T,240,58,['1 carton','=','100 œufs'],[tUn1,tVaut1,tCent1],44,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok]); }
+    if(T>=tDeuxQ-.2) XC.forEach((x,i)=>cartonDe1E(c,x,300,220,180,{z:rep?1:zoom(T,tDeuxQ-.2+i*.15,.4),lueur:luC,num:T>=tCentQ?'100':''}));
+    if(T>=tDeuxQ) rondNombreE(c,'2',440,215,36,{z:zoom(T,tDeuxQ,.5)});
+    for(let k=0;k<5;k++){ const t=tCinqQ-.1+k*.1; if(T>=t) boiteDixDe1E(c,XQ(k),462,44,{z:rep?1:zoom(T,t,.4),lueur:luB}); }
+    if(T>=tDixQ) for(let k=0;k<5;k++) ecrire(c,'10',XQ(k),330,38*zoom(T,tDixQ,.4),CRAIE.blanc);
+    if(T>=tCinqQ) rondNombreE(c,'5',455,462,30,{z:zoom(T,tCinqQ,.5)});
+    for(let k=0;k<3;k++){ const t=tTroisQ+k*.1; if(T>=t) oeufE(c,XO[k],652,80,{z:rep?1:zoom(T,t,.4),lueur:luO}); }
+    if(T>=tTroisQ) rondNombreE(c,'3',420,652,34,{z:zoom(T,tTroisQ,.5)});
+    if(rep&&T>=tDeux1){ const bas=T>=tUn1; bandeauE(c,190,56,540,92,1);
+      if(!bas) motsDe1E(c,T,190,58,['200','+','50','+','3','=','253'],[tDeux1,tPlus1,tCinquante1,tPlus1b,tTrois1r,t253,t253],54,[CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+      else motsDe1E(c,T,190,58,['1 carton','=','100 œufs'],[tUn1,tVaut1,tCent1],52,[CRAIE.jaune,CRAIE.blanc,CRAIE.ok]); }
   }
   /* ---- question 2 : 4 boîtes de 10 et 12 œufs seuls ; réponse : 10 vont dans une 5e boîte ---- */
-  const XB2=k=>50+k*88, O12=[]; for(let k=0;k<12;k++) O12.push([50+(k%6)*72,k<6?420:520]);
+  const XB2=k=>-55+k*108, O12=[]; for(let k=0;k<12;k++) O12.push([-40+(k%6)*84,k<6?410:505]);
   function question2(c,T){ const rep=T>=r2, cinq=rep&&T>=tFais2;
-    for(let k=0;k<4;k++){ const t=tQuatreQ-.1+k*.1; if(T>=t) boiteDixDe1E(c,XB2(k),190,30,{z:rep?1:zoom(T,t,.4)}); }
-    if(T>=tDixQ2) for(let k=0;k<(cinq?5:4);k++) ecrire(c,'10',XB2(k),90,30*(k<4?zoom(T,tDixQ2,.4):zoom(T,tFais2,.4)),CRAIE.blanc);
-    if(T>=tQuatreQ&&!cinq) rondNombreE(c,'4',448,190,28,{z:zoom(T,tQuatreQ,.5)});
-    let slots=null; if(cinq) slots=boiteOeufsE(c,XB2(4),190,2,5,30,{z:zoom(T,tFais2,.4)});
+    for(let k=0;k<4;k++){ const t=tQuatreQ-.1+k*.1; if(T>=t) boiteDixDe1E(c,XB2(k),205,42,{z:rep?1:zoom(T,t,.4)}); }
+    if(T>=tDixQ2) for(let k=0;k<(cinq?5:4);k++) ecrire(c,'10',XB2(k),72,36*(k<4?zoom(T,tDixQ2,.4):zoom(T,tFais2,.4)),CRAIE.blanc);
+    if(T>=tQuatreQ&&!cinq) rondNombreE(c,'4',455,205,30,{z:zoom(T,tQuatreQ,.5)});
+    let slots=null; if(cinq) slots=boiteOeufsE(c,XB2(4),205,2,5,42,{z:zoom(T,tFais2,.4)});
     for(let k=0;k<12;k++){ const t=tDouzeQ+k*.06; if(T<t) continue; let [x,y]=O12[k];
       if(cinq&&k<10){ const tt=tFais2+.3+k*.08, u=douxE(entreE(T,tt,tt+.5)); x+=(slots[k][0]-x)*u; y+=(slots[k][1]-y)*u-Math.sin(u*Math.PI)*40; }
-      else if(cinq&&k>=10){ const u=douxE(entreE(T,tFais2+1.2,tFais2+1.8)); x+=([150,250][k-10]-x)*u; y+=(470-y)*u; }
+      else if(cinq&&k>=10){ const u=douxE(entreE(T,tFais2+1.2,tFais2+1.8)); x+=([110,230][k-10]-x)*u; y+=(450-y)*u; }
       const lu=rep&&T>=tDouze2&&T<tFais2?.8:(rep&&k>=10&&T>=tDeux2&&T<t52+.5?.8:0);
-      oeufE(c,x,y,cinq&&k<10?24:62,{z:rep?1:zoom(T,t,.35),lueur:lu}); }
-    if(T>=tDouzeQ&&!(cinq&&T>=tFais2+1.2)) rondNombreE(c,'12',448,470,30,{z:zoom(T,tDouzeQ,.5)});
-    if(rep&&T>=tTrop2&&T<tCinq2) ecrire(c,'trop !',300,640,64*zoom(T,tTrop2,.4),'#ff8787');
-    if(rep&&T>=tCinq2){ bandeauE(c,240,630,460,72,1); motsDe1E(c,T,240,632,['5 boîtes','et 2 œufs'],[tCinq2,tDeux2],44,[CRAIE.jaune,CRAIE.blanc]);
-      if(T>=t52) ecrire(c,'= 52',240,695,52*zoom(T,t52,.4),CRAIE.ok); }
+      oeufE(c,x,y,cinq&&k<10?34:72,{z:rep?1:zoom(T,t,.35),lueur:lu}); }
+    if(T>=tDouzeQ&&!(cinq&&T>=tFais2+1.2)) rondNombreE(c,'12',452,458,30,{z:zoom(T,tDouzeQ,.5)});
+    if(rep&&T>=tTrop2&&T<tCinq2){ bandeauE(c,190,640,260,96,1); ecrire(c,'trop !',190,642,70*zoom(T,tTrop2,.4),'#ff8787'); }
+    if(rep&&T>=tCinq2){ bandeauE(c,190,630,540,160,1); motsDe1E(c,T,190,595,['5 boîtes','et 2 œufs'],[tCinq2,tDeux2],50,[CRAIE.jaune,CRAIE.blanc]);
+      if(T>=t52) ecrire(c,'= 52',190,665,62*zoom(T,t52,.4),CRAIE.ok); }
   }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -162,7 +162,7 @@ FILMS['denombrer']=function(outils){
       motsDe1E(c,T,528,74,['10 boîtes','de 10','=','100'],[tDix3,tDe3,tFait3,tCent3],70,[CRAIE.jaune,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
       tab.maj(); return; }
     if(T<pq) pouleE(c,940,600,.55,{assise:1,T});
-    eleveuseDe1E(c,105,700,1.05,{z:zoom(T,tNina0-.3,.4),salut:T>=tNina0&&T<tNina0+1.6?1:0,T});
+    eleveuseDe1E(c,110,700,1.35,{z:zoom(T,tNina0-.3,.4),salut:T>=tNina0&&T<tNina0+1.6?1:0,T});
     lesOeufs(c,T);
     if(T>=tCombien0&&T<pq) ecrire(c,'?',620,250,200*zoom(T,tCombien0,.5),'#e67700');
     tab.maj();
@@ -180,7 +180,7 @@ FILMS['denombrer']=function(outils){
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['412',tqb('A'),tqb('douze',2)],['16',tqb('B'),tqb('seize')],['52',tqb('C'),tqb('cinquante-deux')]],
-      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('5 boîtes et 2 œufs : 52',[tCinq2,tCinq2+.3,tDeux2-.15,tDeux2,tDeux2+.2,t52,t52])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('5 boîtes et 2 œufs : 52',[tCinq2,tDeux2-.15,tDeux2,t52,t52])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
