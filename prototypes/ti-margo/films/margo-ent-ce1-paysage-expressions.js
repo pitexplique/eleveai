@@ -160,7 +160,7 @@ FILMS['expressions']=function(outils){
       if(T>=tVC1){ c.strokeStyle='#1864ab'; c.lineWidth=5; c.beginPath(); c.moveTo(235,Y(125)); c.lineTo(330,Y(125)); c.stroke();
         rondNombreE(c,'125',275,Y(125)-60,50,{z:zoom(T,tVC1,.5),coul:'#74c0fc'}); }
       if(T>=tSup1) ecrire(c,'supérieur à',790,120,64*zoom(T,tSup1,.4),'#2b8a3e');
-      if(T>=tPlus1) ecrire(c,'= plus grand que',790,210,52*zoom(T,tPlus1,.4),'#2b8a3e');
+      if(T>=tPlus1) ecrire(c,'= plus grand que',760,210,48*zoom(T,tPlus1,.4),'#2b8a3e');
       if(T>=tCent1b){ bandeauE(c,800,420,420,110,entreE(T,tCent1b-.2,tCent1b+.1));
         formuleE(c,T,800,420,['125','>','120'],[tCent1b,tSup1b,tVingt1],82,['#74c0fc','#ffa94d','#e03131']); }
       if(T>=tMonter1) fuseeE(c,800,570,1.4,T,.8);
