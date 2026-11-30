@@ -47,7 +47,7 @@ FILMS['ordonner']=function(outils){
     if(T>=com){ /* à toi : 507, 570, 517, dans l'ordre décroissant */
       c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720); c.fillStyle='#8ce99a'; c.fillRect(0,560,1056,160);
       [['507',tSeptC],['570',tSDC],['517',tDSC]].forEach(([n,t],i)=>{ if(T<t-.4) return; tortueEx11E(c,SX[i]-30,560,1.02,{T,txt:T>=t?n:'',zt:zoom(T,t,.45),k:i}); });
-      if(T>=tDecC){ bandeauE(c,528,120,720,120,entreE(T,tDecC-.2,tDecC+.1)); ecrire(c,'ordre décroissant ?',528,122,70*zoom(T,tDecC,.4),'#ffa94d'); }
+      if(T>=tDecC){ bandeauE(c,528,120,720,120,entreE(T,tDecC-.2,tDecC+.1)); ecrire(c,'ordre décroissant ?',528,122,58*zoom(T,tDecC,.4),'#ffa94d'); }
       tab.maj(); return; }
 
     c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720); c.fillStyle='#8ce99a'; c.fillRect(0,YB-10,1056,170);
