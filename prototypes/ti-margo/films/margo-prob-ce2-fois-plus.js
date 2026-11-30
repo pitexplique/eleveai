@@ -84,7 +84,7 @@ FILMS['fois-plus']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de billes ai-je ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de billes ai-je ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('4 × 7 = 28',[tQuatre2,tFois2,tSept,t28,t28]);
