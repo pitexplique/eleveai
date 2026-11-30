@@ -3267,3 +3267,36 @@ gauche, hors de la colonne des graduations, donc **hors de la bissectrice**.
 ⏳ **Le vrai remède de fond reste à prendre** : inscrire les COURBES au registre, ou
 donner à `_chevauche` un test contre les tracés. ⛔ Hors territoire de cette série tant
 que `_chevauche` sert aussi ailleurs — à porter au chef avec le § 22.3.
+
+---
+
+# 24. ⛔⛔ `m_effacer` OUBLIAIT LES ÉTIQUETTES — le piège n° 1, corrigé (30/11)
+
+Trouvé sur la planche de **E4 `04b-reponse`** : un « ln » **bleu orphelin** flottait sous
+« on repasse par l'exponentielle ». L'écran de réponse efface le repère de sa question
+— mais `m_effacer` ne connaissait que `ax`, `etiq`, `bis`, `exp` et `ln`. Les noms de
+courbe de `m_etiq_courbe`, les valeurs de `m_valeur_axe`, les points de `m_pt_nomme` ne
+sont enfants d'aucun des cinq : ce sont des objets de scène à part, et ils survivaient.
+
+⭐⭐ **ET LA LEÇON EST SUR LE CONTOURNEMENT, PAS SUR L'OUBLI.** Le défaut était
+diagnostiqué depuis le 29/11 (§ 19.6, piège n° 1) et **E5 le contournait à la main** :
+`self.play(*self.m_effacer(M), FadeOut(etiq_ln))`, avec douze lignes de commentaire
+expliquant pourquoi le socle n'était pas touché. E4 fait le même geste **sans** le
+`FadeOut`, et personne ne pouvait le voir : rien ne relie les deux fichiers.
+⛔ **Un contournement par épisode est un contournement qu'un épisode oubliera** — et
+celui-là l'avait déjà oublié le jour même où il a été écrit.
+
+**La correction** : `m_effacer` efface aussi tout le registre `M.etiquettes` présent à
+l'écran, en dédoublonnant. ⚠️ Les graduations y figurent aussi, mais elles sont ENFANTS
+de `M.etiq` et ne paraissent donc pas dans `self.mobjects` : le test les écarte de
+lui-même et elles partent avec leur parent. Le `FadeOut(etiq_ln)` à la main de E5 a été
+**retiré** — le garder ferait deux animations sur le même objet dans un seul `play`.
+
+**Vérifié à l'image, après re-rendu** : E4 `04b` n'a plus d'orphelin, E5 `04b` efface
+toujours correctement. Contrôles des 12 : 126/126 écrans · 0 BORD · 0 SERRE · 0 ABSENT ·
+0 RECOUVREMENT · RETARD 5 · AUDIT-TARD 32 — **identiques au § 23**. 12 planches, 0 échec.
+
+⏳ **Il reste UN piège du § 19.6** : `m_pt_nomme` consulte le registre des textes, jamais
+celui des frontières, et `m_asymptote` ne s'y inscrit pas. ⛔ Non corrigé le 30/11 — il
+n'a produit aucun défaut visible sur les douze planches regardées, et il demande
+d'inscrire des TRACÉS au registre, c'est-à-dire le remède de fond du § 23.4.

@@ -639,9 +639,30 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
         bissectrice restent à l'écran, sans un mot. Mesuré sur `04b-reponse`, où les
         trois blocs de la réponse s'écrivaient par-dessus les courbes de la question.
         ⭐ `self.play(*self.m_effacer(M))` efface ce qu'il faut, et seulement ce qui est
-        effectivement à l'écran."""
-        return [FadeOut(m) for m in (M.ax, M.etiq, M.bis, M.exp, M.ln)
-                if m in self.mobjects]
+        effectivement à l'écran.
+
+        ⛔⛔ ET ELLE OUBLIAIT LES ÉTIQUETTES — c'était le piège n° 1 du § 19.6,
+        diagnostiqué le 29/11 et laissé en l'état. Les noms de courbe posés par
+        `m_etiq_courbe`, les valeurs de `m_valeur_axe`, les points de `m_pt_nomme` ne
+        sont enfants NI de `ax` NI de `etiq` : ce sont des objets de scène à part, et
+        ils survivaient à l'effacement. Mesuré le 30/11 sur la planche de **E4
+        `04b-reponse`** : un « ln » bleu orphelin flottait sous « on repasse par
+        l'exponentielle », l'écran de réponse ayant effacé le repère de sa question
+        mais pas son nom de courbe. E5 le contournait à la main
+        (`FadeOut(etiq_ln)`), E4 non — et **un contournement par épisode est un
+        contournement qu'un épisode oubliera**.
+        ⭐ Le registre `M.etiquettes` les connaît toutes : on l'efface avec le reste.
+        ⚠️ Les graduations d'axe y sont aussi, mais elles sont ENFANTS de `M.etiq` et
+        ne paraissent donc pas dans `self.mobjects` : le test les écarte de lui-même,
+        et elles partent avec leur parent."""
+        objets = [M.ax, M.etiq, M.bis, M.exp, M.ln] + list(getattr(M, "etiquettes", []))
+        vus, sortie = set(), []
+        for m in objets:
+            if id(m) in vus or m not in self.mobjects:
+                continue
+            vus.add(id(m))
+            sortie.append(FadeOut(m))
+        return sortie
 
     def m_etiq_courbe(self, M, quoi="exp", fs=28):
         """Le nom d'une courbe, posé sur elle. ⛔ Sans ça, deux courbes de couleurs

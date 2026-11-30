@@ -318,7 +318,11 @@ class LnLimite(EcransLn):
         self.q_reponse(cartes, 1, pause, rebours)
         # ⛔ § 12.1 : commentaire à GAUCHE, la colonne est aux cartes. Et le miroir de
         # la question s'efface — son étiquette de courbe COMPRISE.
-        self.play(*self.m_effacer(M), FadeOut(etiq_ln), run_time=0.3)
+        # ⭐ Le `FadeOut(etiq_ln)` à la main a été RETIRÉ le 30/11 : `m_effacer` efface
+        # désormais tout le registre `M.etiquettes`. Le garder ferait deux animations
+        # sur le même objet dans un seul `play`. ⚠️ `etiq_ln` reste un paramètre de la
+        # méthode : la question le rend, et c'est elle qui le pose.
+        self.play(*self.m_effacer(M), run_time=0.3)
 
         # ⛔⛔ `xmax = 1,9`, ET C'EST LA MOITIÉ MANQUANTE DU § 12.1. « Le commentaire va
         # à gauche » ne suffit pas : `gauche()` ne borne que ce qui DÉPASSE son `xmax`,
