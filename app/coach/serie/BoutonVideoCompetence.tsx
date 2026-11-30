@@ -83,21 +83,31 @@ export default function BoutonVideoCompetence({
   const short = deLaMicro.find((v) => estShort(v) && v.url !== video.url);
 
   // ⭐ 05/11/2026 : la vidéo s'ouvre dans un modal, l'élève garde sa question.
-  // ⚠️ `className` reste sur CE bouton et ne remonte pas sur un conteneur :
-  // `TutorV4Client` passe `h-8 w-8`, qui DIMENSIONNE le rond (il vaut 10×10 sinon).
-  // Posé sur un conteneur, il laisserait le rond à sa taille par défaut.
+  // ⚠️⚠️ `className` RESTE SUR CE BOUTON et ne remonte pas sur un conteneur — et ici
+  // la raison n'est plus celle qu'on croyait. Sur l'ancienne version (un rond, avec
+  // `w-10` écrit en dur) le `h-8 w-8` de `TutorV4Client` était MORT : `w-10` gagnait
+  // la cascade. Depuis le 24/11 le bouton est une PASTILLE qui vit de son `px-4`, et
+  // plus aucune largeur n'est écrite en dur : `w-8` s'applique donc pour de bon, force
+  // 32 px là où le contenu en demande 41, et coupe le mot en « Vidé ».
+  // ⛔ ON NE CORRIGE PAS CE `w-8` ICI : c'est un défaut de production réel, visible
+  // sur tout le coach en mode complet, et le réparer change ce que Frédéric voit
+  // depuis le 24/11. C'est sa décision, pas celle de cette série. Le laisser sur le
+  // bouton principal garde le comportement actuel EXACTEMENT tel qu'il est.
   const principal = (
     <LienVideoModal
       url={video.url}
       titre={video.titre ?? "Regarder la vidéo de cette compétence"}
       ariaLabel="Regarder la vidéo de cette compétence"
-      className={`inline-flex h-10 w-10 items-center justify-center rounded-full bg-sky-600 text-white shadow-sm hover:bg-sky-500 ${className}`}
+      className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-sky-600 px-4 text-sm font-black text-white shadow-sm hover:bg-sky-500 ${className}`}
     >
+      {/* 24/11/2026 : le mot « Vidéo » à côté de la caméra — seule, l'icône
+          ne se lisait pas comme un bouton pour un élève de 6e. */}
       <Video aria-hidden="true" size={18} strokeWidth={2.5} />
+      Vidéo
     </LienVideoModal>
   );
 
-  // ⭐ Sans second bouton, on rend le bouton SEUL — exactement le DOM d'avant. Les
+  // ⭐ Sans second bouton, on rend la pastille SEULE — exactement le DOM d'avant. Les
   // 18 micros à paysage seul et les 43 à short seul ne changent donc pas d'un pixel,
   // et le `empty:hidden` du parent (mode simple) continue de fonctionner.
   if (!short) return principal;
