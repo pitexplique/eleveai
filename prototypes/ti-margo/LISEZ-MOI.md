@@ -5,6 +5,7 @@ Un seul Ti Margo, une seule page, un seul outil de rendu. **Chaque film n'écrit
 | Fichier | Rôle |
 |---|---|
 | `personnage.js` | Ti Margo, ses gestes, sa pose, le rendu. Une correction ici vaut pour tous les prochains films. |
+| `engel.js` | ⭐ Engel, le chat blanc super doux aux yeux bleus (validé par Frédéric le 30/11/2026, variante **A**). `creerEngel({variante:'A'})`, puis à chaque image `Object.assign(engel.pose,{x,ry,salut,montre,parle,content,queue,…}); engel.maj(T);`. Une série `engel-…` le charge seule (`films/engel-commun.js`) ; une autre série copie ces deux lignes en tête de son fichier. Planche : `films/engel-essai.js`. |
 | `short.js` | Le cadre du short : titre et ceinture, écrits mot à mot, question-pause, écran de fin, bouche, caméra, `poserStudio()`. |
 | `page.html` | La page unique : `page.html?serie=<série>&video=<épisode>`. Sans paramètre : Ti Margo seul, avec ses boutons de gestes. |
 | `films/<série>.js` | Les films de la série : `FILMS.<épisode> = function(outils){ … }`. |
