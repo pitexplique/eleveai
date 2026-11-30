@@ -33,8 +33,8 @@ function segCraie(c,x1,y1,x2,y2,u=1,coul=CE_RAYON,lw=8){ if(u<=0) return; u=Math
 /* Un compas (pointe en x, y ; mine à l'angle a, à la distance e ; tête au-dessus) */
 function compasCraie(c,x,y,e,a=0,h=null){ h=h||Math.max(150,e*.9); const mx=x+e*Math.cos(a), my=y-e*Math.sin(a);
   const tx=(x+mx)/2-Math.sin(a)*0, ty=Math.min(y,my)-h;
-  c.strokeStyle='#ced4da'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(tx,ty); c.lineTo(x,y); c.moveTo(tx,ty); c.lineTo(mx,my-16); c.stroke();
-  c.strokeStyle='#ffd43b'; c.lineWidth=11; c.beginPath(); c.moveTo(mx,my-16); c.lineTo(mx,my); c.stroke();
+  c.strokeStyle='#495057'; c.lineWidth=13; c.lineCap='round'; c.beginPath(); c.moveTo(tx,ty); c.lineTo(x,y); c.moveTo(tx,ty); c.lineTo(mx,my-16); c.stroke();
+  c.strokeStyle='#ffd43b'; c.lineWidth=15; c.beginPath(); c.moveTo(mx,my-16); c.lineTo(mx,my); c.stroke();
   c.fillStyle='#868e96'; c.beginPath(); c.arc(tx,ty,13,0,7); c.fill(); c.fillRect(tx-7,ty-48,14,40); }
 /* Un texte qui s'écrit au fil de la voix : étapes [[instant, texte], …] ; centré sur sa forme finale */
 function ceProg(c,etapes,T,x,y,taille,coul){ let s=''; for(const [t,e] of etapes) if(T>=t) s=e; if(!s) return;
