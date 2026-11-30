@@ -52,7 +52,15 @@ for couple in "ln_definition:LnDefinition:15:e1"               "ln_proprietes:Ln
     "") ;;
     paysages) [ "$attendu" = 15 ] || continue ;;
     shorts)   [ "$attendu" = 6 ]  || continue ;;
-    *) [ "$CIBLE" = "$script" ] || continue ;;
+    # ⛔⛔ CETTE BRANCHE A MENTI LE 30/11, ET ELLE A MENTI EN SILENCE. Elle ne
+    # comparait qu'au NOM DE SCRIPT. Un `bash dry-logarithme.sh e4` -- le tag, qui est
+    # la facon dont la note et les planches nomment les episodes -- ne correspondait a
+    # rien, la boucle ne tournait pas une seule fois, et les deux `grep` de la fin
+    # imprimaient quand meme le recapitulatif des VIEUX journaux. On lisait donc des
+    # RETARD et des AUDIT, on les croyait frais, et le fichier n'avait pas bouge.
+    # ⭐ Les deux moities du remede : le TAG est accepte, et un argument inconnu
+    # REFUSE au lieu de ne rien faire. Un outil qui ne regarde rien doit le dire.
+    *) [ "$CIBLE" = "$script" ] || [ "$CIBLE" = "$tag" ] || continue ;;
   esac
   i=$((i+1))
   brut="manim/poste2/dry-logarithme/$tag-$script.log"
@@ -94,6 +102,17 @@ for couple in "ln_definition:LnDefinition:15:e1"               "ln_proprietes:Ln
   printf "%-3s %-26s %-36s ecrans %2s/%-2s bords %s serre %s AVANCE %3s ABSENT %s RETARD %3s TARD %3s\n" \
     "$tag" "$script" "$etat" "$ecrans" "$attendu" "$bords" "$serre" "$avance" "$absent" "$retard" "$tard"
 done
+# ⛔⛔ LE GARDE QUI MANQUAIT : zero episode rendu, et pourtant un recapitulatif.
+# ⭐ Il porte sur `i`, le compte d'episodes REELLEMENT traverses -- la regle de
+# manim/REGLES.md : un instrument dit COMBIEN il a regarde avant de dire ce qu'il a vu.
+if [ "$i" -eq 0 ]; then
+  echo "⛔ ARGUMENT INCONNU : « ${CIBLE} » ne designe aucun episode. RIEN n'a ete rendu."
+  echo "   attendus : (vide) = les 12 · paysages · shorts · un tag (e1..e6, s1..s6)"
+  echo "   ou un nom de script (ln_definition, ln_defi_short, ...)."
+  echo "⛔ Le recapitulatif n'est PAS imprime : il aurait montre de vieux journaux."
+  exit 2
+fi
+echo "--- $i episode(s) rendu(s) ---"
 echo "--- les RETARD, un par un (c'est ce qu'on vient mesurer) ---"
 grep -h "^RETARD " manim/poste2/dry-logarithme/*.txt | sort | uniq -c | sort -rn | head -30
 echo "--- les ABSENT / BORD / SERRE (doivent etre vides) ---"
