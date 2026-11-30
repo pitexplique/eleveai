@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Chloé, météorologue. Demain matin, un marathon, et le ciel sera nuageux au lever du jour. Les organisateurs me demandent : va-t-il pleuvoir l'après-midi ?",
+  "01-calcul": "Dans mes archives : deux cents jours de mai. Quatre-vingts matins nuageux, et parmi eux, trente-deux après-midis de pluie. Cent vingt matins clairs, et seulement douze après-midis de pluie.",
+  "02-question": "Question ! Sachant que le matin est nuageux, quelle est la probabilité de pluie l'après-midi ? A : zéro virgule seize. B : zéro virgule vingt-deux. C : zéro virgule quatre. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Trente-deux sur quatre-vingts : zéro virgule quatre. Quatre chances sur dix : je conseille de prévoir des abris. Attention : trente-deux sur deux cents, c'est autre chose, la probabilité de « nuageux et pluie ».",
+  "03-metier": "Météorologue : un master ou une école d'ingénieurs, et on prévoit le temps pour les avions, les marins, les agriculteurs et les secours.",
+  "04-commentaire": "À toi : sachant que le matin est clair, quelle est la probabilité de pluie l'après-midi ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

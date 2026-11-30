@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Mehdi, infirmier. À huit heures, je fais une injection de vingt milligrammes d'antidouleur. Ensuite, le corps l'élimine. La quantité dans le sang vaut Q de t égale vingt fois e puissance moins zéro virgule deux t, avec t en heures.",
+  "01-calcul": "Le médecin a prescrit : nouvelle dose quand il reste moins de cinq milligrammes. Je résous vingt fois e puissance moins zéro virgule deux t, inférieur à cinq. Donc e puissance moins zéro virgule deux t est inférieur à un quart : moins zéro virgule deux t est inférieur à ln d'un quart.",
+  "02-question": "Question ! Au bout de combien de temps, environ ? A : sept heures. B : quatre heures. C : une heure et demie. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! t est supérieur à ln de quatre, divisé par zéro virgule deux : environ six virgule neuf heures. Vers quinze heures, je prépare la dose suivante, et je vérifie la prescription.",
+  "03-metier": "Infirmier : trois ans d'études après le bac, et on soigne à l'hôpital, à domicile, dans les écoles. Un calcul de dose, c'est la sécurité du patient.",
+  "04-commentaire": "À toi : avec le même modèle, combien de milligrammes reste-t-il au bout de cinq heures ? Arrondis à l'unité, et réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
