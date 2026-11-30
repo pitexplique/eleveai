@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Nadia, marin-pêcheuse. Pour protéger le merlu, le quota de pêche baisse de vingt pour cent cette année. Bonne nouvelle : l'an prochain, le stock va mieux, et le quota remonte de vingt pour cent. Je retrouve mon quota de départ ?",
+  "01-calcul": "Baisser de vingt pour cent, c'est multiplier par zéro virgule huit. Monter de vingt pour cent, c'est multiplier par un virgule deux. Deux évolutions de suite : on multiplie les coefficients.",
+  "02-question": "Question ! Zéro virgule huit fois un virgule deux : quelle évolution en tout ? A : zéro pour cent, on revient au départ. B : moins quatre pour cent. C : plus quatre pour cent. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Zéro virgule huit fois un virgule deux : zéro virgule quatre-vingt-seize. C'est moins quatre pour cent : la hausse se calcule sur une quantité plus petite. Je prévois ma saison avec le bon chiffre.",
+  "03-metier": "Marin-pêcheuse : un CAP ou un bac pro de la mer, et on part en mer, on pêche, et on respecte les quotas qui protègent les poissons.",
+  "04-commentaire": "À toi : le quota baisse de dix pour cent, deux années de suite. Quelle baisse en tout, en pour cent ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

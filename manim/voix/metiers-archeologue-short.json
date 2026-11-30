@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Issa, archéologue. Dans une grotte, je trouve les restes d'un feu. Quel âge a-t-il ? Le charbon contient du carbone quatorze, qui disparaît lentement : sa quantité est divisée par deux tous les cinq mille sept cent trente ans. Ici, il en reste un quart.",
+  "01-calcul": "La quantité suit N de t égale N zéro fois e puissance moins k t, avec k égale ln de deux, divisé par cinq mille sept cent trente. Il en reste un quart : e puissance moins k t égale un quart. Donc t égale ln de quatre, divisé par k.",
+  "02-question": "Question ! Quel âge a ce feu ? A : deux mille huit cent soixante-cinq ans. B : vingt-deux mille neuf cent vingt ans. C : onze mille quatre cent soixante ans. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! ln de quatre, c'est deux fois ln de deux : t égale deux fois cinq mille sept cent trente, onze mille quatre cent soixante ans. Des humains se chauffaient ici il y a plus de onze mille ans !",
+  "03-metier": "Archéologue : un master d'archéologie, et on fouille, on date, on raconte l'histoire des humains.",
+  "04-commentaire": "À toi : dans un autre charbon, il reste un huitième du carbone quatorze. Quel âge a-t-il ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

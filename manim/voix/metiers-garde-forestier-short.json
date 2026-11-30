@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Samuel, garde forestier. Ce vieil arbre est malade : il faut l'abattre. Mais la route passe à vingt-deux mètres de son pied. S'il tombe du mauvais côté, il la touche ? Il me faut sa hauteur, sans grimper.",
+  "01-calcul": "Je me place à vingt mètres du pied. Je vise le sommet : l'angle avec l'horizontale mesure cinquante degrés. Dans le triangle rectangle, la tangente de cinquante degrés égale la hauteur au-dessus de mes yeux, divisée par vingt.",
+  "02-question": "Question ! Combien mesure l'arbre au-dessus de mes yeux ? A : environ quinze mètres. B : environ treize mètres. C : environ vingt-quatre mètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Vingt fois tangente de cinquante degrés : environ vingt-quatre mètres. J'ajoute mes yeux, à un mètre soixante : plus de vingt-cinq mètres. Plus que vingt-deux : on fera tomber l'arbre de l'autre côté, et on fermera la route.",
+  "03-metier": "Garde forestier : un bac pro ou un BTS gestion forestière, et on soigne les forêts, on plante, on protège les promeneurs et les animaux.",
+  "04-commentaire": "À toi : à trente mètres du pied, l'angle de visée mesure quarante-cinq degrés, et mes yeux sont à un mètre soixante. Quelle est la hauteur de l'arbre ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Léa, mécanicienne. Une cliente se plaint : sa voiture consomme huit litres aux cent kilomètres. Je change le filtre, je règle les pneus, je nettoie les injecteurs. Résultat : sept virgule deux litres aux cent. Elle me demande : ça fait combien, en pour cent ?",
+  "01-calcul": "Le taux d'évolution, c'est la variation divisée par la valeur de départ. La variation : sept virgule deux moins huit, moins zéro virgule huit litre. La valeur de départ : huit litres.",
+  "02-question": "Question ! Quel est le taux d'évolution de la consommation ? A : moins dix pour cent. B : moins zéro virgule huit pour cent. C : moins huit pour cent. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Moins zéro virgule huit divisé par huit : moins zéro virgule un, soit moins dix pour cent. Le coefficient multiplicateur vaut zéro virgule neuf : sur un an, elle économise un plein sur dix.",
+  "03-metier": "Mécanicienne : un CAP ou un bac pro maintenance des véhicules, et on répare des voitures, des camions, des voitures électriques. Un diagnostic, c'est une enquête chiffrée.",
+  "04-commentaire": "À toi : une consommation passe de cinq litres à six litres aux cent. Quel taux d'évolution, en pour cent ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

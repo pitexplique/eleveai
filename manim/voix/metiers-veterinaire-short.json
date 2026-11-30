@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Raphaël, vétérinaire. Pilote, un chien de dix-huit kilos, a une infection. L'antibiotique se dose selon la masse : douze virgule cinq milligrammes par kilo. La dose est une fonction de la masse m : d de m égale douze virgule cinq fois m.",
+  "01-calcul": "Pour connaître la dose de Pilote, je calcule l'image de dix-huit par la fonction d : je remplace m par dix-huit dans la formule.",
+  "02-question": "Question ! Quelle dose pour Pilote ? A : trente virgule cinq milligrammes. B : deux cent vingt-cinq milligrammes. C : un virgule quarante-quatre milligramme. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Douze virgule cinq fois dix-huit : deux cent vingt-cinq milligrammes. Avec des comprimés de cinquante milligrammes : quatre comprimés et demi. Une erreur de formule, et le chien n'est pas soigné.",
+  "03-metier": "Vétérinaire : environ six ans d'études après le bac, et on soigne des chiens, des chevaux, des vaches, des animaux sauvages.",
+  "04-commentaire": "À toi : pour une chatte de quatre kilos, quelle dose, en milligrammes ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
