@@ -251,7 +251,7 @@ class DistanceDefi6e(PaysageDistance6e):
                              ["AB = 20 cm. M milieu de [AB],", "N milieu de [MB].", "Combien mesure AN ?"],
                              [self.choix("10 cm"), self.choix("5 cm"), self.choix("15 cm")], 2,
                              ["AM = 10, MN = 5.", "AN = 10 + 5 = 15 cm."],
-                             0.15, couper={1: ("AN = 10 + 5", "= 15 cm.")},
+                             -0.55, couper={1: ("AN = 10 + 5", "= 15 cm.")},
                              mot_q="A B égale 20", autres_q=autres_q, autres_r=apres)
 
     # ── 06 : le piège (pas la moitié de AB) ─────────────────────────────────
