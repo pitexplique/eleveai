@@ -88,7 +88,7 @@ FILMS['position']=function(outils){
         cduZ:[0,zz(T,tDizaines2r),zz(T,tUnites2)],cduLu:[0,lis(tDizaines2r,tSix2b,T),lis(tUnites2,tSix2,T)],
         lu:[0,rep&&T>=tSix2?1:0,rep&&lis(tDeux2,tSix2,T)],coulCh:['#212529',rep&&T>=tSix2?'#e8590c':'#212529','#212529']});
       if(!rep&&T>=tDizainesQ2) ecrire(c,'les dizaines ?',240,520,60*zoom(T,tDizainesQ2,.4),'#ffa94d');
-      if(rep&&T>=tDroite2&&T<tSix2b) ecrire(c,'← je pars de la droite',240,580,44*zoom(T,tDroite2,.4),CRAIE.jaune);
+      if(rep&&T>=tDroite2&&T<tSix2b) ecrire(c,'← je pars de la droite',240,580,52*zoom(T,tDroite2,.4),CRAIE.jaune);
       if(rep&&T>=tSix2b){ bandeauE(c,240,640,440,96,entreE(T,tSix2b-.2,tSix2b+.1)); ecrire(c,'le 6 vaut',190,640,56,CRAIE.blanc);
         if(T>=tSoixante2) ecrire(c,'60',380,640,66*zoom(T,tSoixante2,.4),CRAIE.ok); }
       tab.maj(); return; }
@@ -98,8 +98,8 @@ FILMS['position']=function(outils){
         cdu:rep&&T>=tCentaines1r-.3,cduLu:[rep&&T>=tCentaines1r?1:0,0,0],lu:[rep&&T>=tCentaines1r?1:0,0,0],coulCh:[rep?'#e8590c':'#212529']});
       if(!rep&&T>=tCinqQ2) ecrire(c,'le 5 vaut ?',240,470,64*zoom(T,tCinqQ2,.4),'#ffa94d');
       if(rep&&T>=tCinq1b) for(let k=0;k<5;k++){ const t=tCinq1b+k*.12; if(T>=t) plaqueCentE(c,52+k*94,550,8.8,zoom(T,t,.35),T>=tCents1?.5:0); }
-      if(rep&&T>=tCentaines1b){ bandeauE(c,240,620,470,96,entreE(T,tCentaines1b-.2,tCentaines1b+.1)); ecrire(c,'5 centaines',170,620,52,CRAIE.r2);
-        if(T>=tCinq1c){ ecrire(c,'=',345,620,56,CRAIE.blanc); ecrire(c,'500',420,620,62*zoom(T,tCinq1c,.4),CRAIE.ok); } }
+      if(rep&&T>=tCentaines1b){ bandeauE(c,240,620,476,96,entreE(T,tCentaines1b-.2,tCentaines1b+.1)); ecrire(c,'5 centaines',150,620,44,CRAIE.r2);
+        if(T>=tCinq1c){ ecrire(c,'=',316,620,56,CRAIE.blanc); ecrire(c,'500',412,620,64*zoom(T,tCinq1c,.4),CRAIE.ok); } }
       tab.maj(); return; }
     if(T>=ch){ /* 23 et 32 */
       cadenasPos6pE(c,270,230,280,'23',{zc:[zz(T,tVT3),zz(T,tVT3)],lu:[lis(tChiffres3,tPlace3,T),lis(tChiffres3,tPlace3,T)]});
@@ -131,7 +131,7 @@ FILMS['position']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[phraseE('Dans 518, que vaut le 5 ?',[mq1('Dans'),tDHQ,mq1('que'),mq1('vaut'),mq1('le'),tCinqQ2,tCinqQ2])]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[phraseE('Dans 362, quel chiffre est à la place des dizaines ?',[mq2('Dans'),tSDQ2,mq2('quel'),mq2('chiffre'),mq2('est'),mq2('à'),mq2('la'),mq2('place'),mq2('des'),tDizainesQ2,tDizainesQ2])]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[phraseE('Dans 362, quel chiffre est à la place des dizaines ?',[mq2('Dans'),tSDQ2,mq2('quel'),mq2('chiffre'),mq2('est'),mq2('à'),mq2('la'),mq2('place'),mq2('des'),tDizainesQ2])]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1-r1,

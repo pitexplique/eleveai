@@ -54,12 +54,12 @@ FILMS['decomposer']=function(outils){
 
     if(T>=r){ /* c d u : 2, 3, 8 ; 200 + 30 + 8 = 238 ; pas 2 + 3 + 8 */
       liasseDe7E(c,170,280,200,10,'#ff8787',{lbl:'200',zl:1,lueur:T>=tDeuxR&&T<tTrenteR?1:0});
-      liasseDe7E(c,430,280,170,6,'#74c0fc',{lbl:'30',zl:1,lueur:T>=tTrenteR&&T<tHuitR?1:0});
-      liasseDe7E(c,660,280,140,1,'#ffd43b',{lbl:'8',zl:1,lueur:T>=tHuitR&&T<tDeuxR2?1:0});
-      cduDe7E(c,895,220,238,{taille:96,zc:{c:T>=tDeuxR?zoom(T,tDeuxR,.4):0,d:T>=tTrenteR?zoom(T,tTrenteR,.4):0,u:T>=tHuitR?zoom(T,tHuitR,.4):0}});
+      liasseDe7E(c,420,280,170,6,'#74c0fc',{lbl:'30',zl:1,lueur:T>=tTrenteR&&T<tHuitR?1:0});
+      liasseDe7E(c,640,280,140,1,'#ffd43b',{lbl:'8',zl:1,lueur:T>=tHuitR&&T<tDeuxR2?1:0});
+      cduDe7E(c,885,250,238,{taille:120,zc:{c:T>=tDeuxR?zoom(T,tDeuxR,.4):0,d:T>=tTrenteR?zoom(T,tTrenteR,.4):0,u:T>=tHuitR?zoom(T,tHuitR,.4):0}});
       if(T>=tDeuxR){ bandeauE(c,600,430,820,110,entreE(T,tDeuxR-.2,tDeuxR+.1));
         formuleE(c,T,600,430,['200','+','30','+','8','=','238'],[tDeuxR,tTrenteR,tTrenteR,tHuitR,tHuitR,tDeuxR2,tTHR],70,[CRAIE.r2,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r0,CRAIE.blanc,CRAIE.ok]); }
-      if(T>=tPas){ ecrire(c,'pas',300,600,60*zoom(T,tPas,.4),CRAIE.faux);
+      if(T>=tPas){ ecrire(c,'pas',395,600,64*zoom(T,tPas,.4),CRAIE.faux);
         formuleE(c,T,640,600,['2','+','3','+','8'],[tDeuxR3,tPlusR,tTroisR,tPlusR2,tHuitR2],70,[CRAIE.faux,CRAIE.faux,CRAIE.faux,CRAIE.faux,CRAIE.faux]);
         if(T>=tHuitR2+.3){ c.strokeStyle=CRAIE.faux; c.lineWidth=8; c.beginPath(); c.moveTo(440,640); c.lineTo(840,560); c.stroke(); } }
       tab.maj(); return; }

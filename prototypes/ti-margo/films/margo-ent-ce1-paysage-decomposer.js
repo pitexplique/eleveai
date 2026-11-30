@@ -82,9 +82,9 @@ FILMS['decomposer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       formuleE(c,T,528,220,F365,[ap,ap,ap,ap,ap,ap,ap],80,[CRAIE.jaune,CRAIE.blanc,CRAIE.r2,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r0]);
-      if(T>=tCentainesA) ecrire(c,'centaines',470,320,48*zoom(T,tCentainesA,.4),CRAIE.r2);
-      if(T>=tDizainesA) ecrire(c,'dizaines',690,320,48*zoom(T,tDizainesA,.4),CRAIE.r1);
-      if(T>=tUnitesA) ecrire(c,'unités',875,320,48*zoom(T,tUnitesA,.4),CRAIE.r0);
+      if(T>=tCentainesA) ecrire(c,'centaines',450,330,46*zoom(T,tCentainesA,.4),CRAIE.r2);
+      if(T>=tDizainesA) ecrire(c,'dizaines',690,330,46*zoom(T,tDizainesA,.4),CRAIE.r1);
+      if(T>=tUnitesA) ecrire(c,'unités',885,330,46*zoom(T,tUnitesA,.4),CRAIE.r0);
       if(T>=tAdditionneA) formuleE(c,T,528,520,['300','+','60','+','5','=','365'],[tAdditionneA,tAdditionneA,tAdditionneA,tAdditionneA,tAdditionneA,tRevientA,tRevientA],76,[CRAIE.r2,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.r0,CRAIE.blanc,CRAIE.ok]);
       tab.maj(); return; }
     if(T>=q2){ /* 700 + 50 */
@@ -95,9 +95,7 @@ FILMS['decomposer']=function(outils){
         if(T>=tCentsQ2){ bandeauE(c,240,650,420,90,entreE(T,tCentsQ2-.2,tCentsQ2+.1));
           formuleE(c,T,240,650,['700','+','50','=','?'],[tCentsQ2,tPlusQ2,tCinquanteQ2,tCombienQ2,tCombienQ2],58,[CRAIE.r2,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,'#ffa94d']); }
       } else {
-        for(let i=0;i<7;i++) paletteDe7pE(c,40+i*62,150,56,{lueur:lis(tSept2,tEt2,T)});
-        for(let k=0;k<5;k++) paquetDe7pE(c,60+k*50,240,38,{lueur:lis(tCinquante2,tCinquante2b,T),lbl:false});
-        cduDe7pE(c,240,420,750,{taille:130,lu:{u:lis(tPas2,f,T)},zc:{c:T>=tSept2?zoom(T,tSept2,.4):0,d:T>=tCinquante2?zoom(T,tCinquante2,.4):0,u:T>=tZero2?zoom(T,tZero2,.4):0},coul:{u:'#ffa94d'}});
+        cduDe7pE(c,240,360,750,{taille:170,lu:{u:lis(tPas2,f,T)},zc:{c:T>=tSept2?zoom(T,tSept2,.4):0,d:T>=tCinquante2?zoom(T,tCinquante2,.4):0,u:T>=tZero2?zoom(T,tZero2,.4):0},coul:{u:'#ffa94d'}});
         if(T>=tSept2){ bandeauE(c,240,640,460,92,entreE(T,tSept2-.2,tSept2+.1));
           formuleE(c,T,240,640,['700','+','50','=','750'],[tSept2,tEt2,tCinquante2,tCinquante2b,tCinquante2b],54,[CRAIE.r2,CRAIE.blanc,CRAIE.r1,CRAIE.blanc,CRAIE.ok]); }
       }
@@ -114,7 +112,7 @@ FILMS['decomposer']=function(outils){
     if(T>=ze){ /* 802 = 800 + 2 : pas de paquet de 10 */
       for(let i=0;i<8;i++){ const t=tHuit3+i*.06; if(T>=t) paletteDe7pE(c,80+(i%4)*125,i<4?200:370,112,{z:zoom(T,t,.35),lueur:lis(tCents3,tPlus3,T)}); }
       c.strokeStyle=CRAIE.gris; c.lineWidth=4; c.setLineDash([12,8]); if(T>=tPas3){ c.beginPath(); c.roundRect(600,180,150,190,16); c.stroke(); } c.setLineDash([]);
-      if(T>=tPas3) ecrire(c,'pas de dizaine',675,420,44*zoom(T,tPas3,.4),'#ffa94d');
+      if(T>=tPas3) ecrire(c,'pas de dizaine',675,420,50*zoom(T,tPas3,.4),'#ffa94d');
       for(let k=0;k<2;k++){ const t=tDeux3+k*.1; if(T>=t) tuileDe7pE(c,880+k*80,370,62,{z:zoom(T,t,.35),lueur:lis(tDeux3b,tPas3,T)}); }
       if(T>=tDeux3){ bandeauE(c,528,600,700,110,entreE(T,tDeux3-.2,tDeux3+.1)); }
       formuleE(c,T,528,600,['802','=','800','+','2'],[tDeux3,tCents3,tCents3,tPlus3,tDeux3b],84,[CRAIE.jaune,CRAIE.blanc,CRAIE.r2,CRAIE.blanc,CRAIE.r0]);
@@ -146,7 +144,7 @@ FILMS['decomposer']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[phraseE('Comment décomposer 426 ?',[mq1('Comment'),mq1('décomposer'),tVS_Q,tVS_Q])]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien de tuiles ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien de tuiles ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,

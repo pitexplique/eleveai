@@ -55,7 +55,7 @@ FILMS['ecritures']=function(outils){
       for(let k=0;k<20;k++){ const t=tVingtC+k*.04; if(T<t) continue; barreDixE(c,262+(k%10)*68,62+(Math.floor(k/10)+1)*240,22,zoom(T,t,.35)); }
       if(T>=tDizC){ bandeauE(c,600,640,700,100,entreE(T,tDizC-.2,tDizC+.1));
         ecrire(c,'20 dizaines',520,640,68,CRAIE.blanc); }
-      if(T>=tCombienC) ecrire(c,'= ?',800,640,72*zoom(T,tCombienC,.4),'#ffa94d');
+      if(T>=tCombienC) ecrire(c,'= ?',770,640,72*zoom(T,tCombienC,.4),'#ffa94d');
       tab.maj(); return; }
 
     if(T>=r){ /* le tableau : 3 plaques + 5 cubes ; c d u : 3, 0, 5 ; 300 + 5 = 305 */
@@ -65,7 +65,7 @@ FILMS['ecritures']=function(outils){
       cduEc5E(c,560,440,305,{taille:140,lu:{d:T>=tPasR&&T<tTroisR2?1:0},
         zc:{c:T>=tTroisR?zoom(T,tTroisR,.4):0,d:T>=tZeroR?zoom(T,tZeroR,.4):0,u:T>=tCinqR?zoom(T,tCinqR,.4):0},
         coul:{d:T>=tZeroR?'#ffa94d':CRAIE.blanc}});
-      if(T>=tPasR&&T<tTroisR2) ecrire(c,'0 dizaine',870,440,48*zoom(T,tPasR,.4),'#ffa94d');
+      if(T>=tPasR&&T<tTroisR2) ecrire(c,'0 dizaine',885,440,60*zoom(T,tPasR,.4),'#ffa94d');
       if(T>=tTroisR){ bandeauE(c,600,630,680,100,entreE(T,tTroisR-.2,tTroisR+.1));
         formuleE(c,T,600,630,['300','+','5','=','305'],[tTroisR,tEtR,tCinqR,tTroisR2,tCinqR2],72,[CRAIE.r2,CRAIE.blanc,CRAIE.r0,CRAIE.blanc,CRAIE.ok]); }
       tab.maj(); return; }
