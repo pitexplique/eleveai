@@ -45,6 +45,10 @@ function barreHP3E(c,x0,L,y,h,txt,coul,{taille=60,lueur=0}={}){ if(lueur>0){ c.f
   if(txt!=null) ecrire(c,txt,x0+L/2,y+h/2+3,taille,txt==='?'?CRAIE.jaune:CRAIE.blanc); }
 
 FILMS['comparaison']=function(outils){
+  /* 30/11 : rond à 3 chiffres (« 150 », « 112 », « 125 ») : le texte débordait du rond → texte plus petit */
+  const rondNombreP=(c,txt,x,y,r=38,{z=1,coul=CRAIE.jaune,fond='rgba(33,37,41,.75)'}={})=>{ if(String(txt).length<3) return rondNombreE(c,txt,x,y,r,{z,coul,fond}); if(z<=0) return; const k=Math.min(1.15,z);
+    c.save(); c.translate(x,y); c.scale(k,k); c.fillStyle=fond; c.strokeStyle=coul; c.lineWidth=5; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke();
+    ecrire(c,txt,0,r*.06,r*.92,coul); c.restore(); };
   const DUR={'00-accroche':13.86,'01-qui':7.11,'02-calcul':6.09,'03-piege':12.795,'04-question':19.12,'04b-reponse':11.88,
     '05-question':19.535,'05b-reponse':8.31,'06-appris':13.825,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-qui':1,'02-calcul':1,'03-piege':1.2,
@@ -75,7 +79,7 @@ FILMS['comparaison']=function(outils){
     pileP3E(c,xL,YB,220,112*K,{lueur:lueL}); pileP3E(c,xM,YB,220,87*K,{lueur:lueM});
     c.fillStyle='#868e96'; c.fillRect(150+d,YB,760,10);
     ecrire(c,'lundi',xL,YB+50,48,CRAIE.blanc); ecrire(c,'mardi',xM,YB+50,48,CRAIE.blanc);
-    rondNombreE(c,'112',xL,YB-112*K-55,46); rondNombreE(c,mardiTxt,xM,YB-87*K-55,46,{coul:mardiTxt==='?'?CRAIE.jaune:CRAIE.ok}); }
+    rondNombreP(c,'112',xL,YB-112*K-55,46); rondNombreP(c,mardiTxt,xM,YB-87*K-55,46,{coul:mardiTxt==='?'?CRAIE.jaune:CRAIE.ok}); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ const L=[[tQuiA,'qui en a le plus ?',CRAIE.jaune,150],[tGrandA,'le plus grand : j\'ajoute',CRAIE.ok,290],[tPetitA,"le plus petit : j'enlève",CRAIE.faux,410],[tEcartA,"l'écart : la différence",'#74c0fc',530]];
@@ -87,19 +91,19 @@ FILMS['comparaison']=function(outils){
         c.strokeStyle=CRAIE.blanc; c.lineWidth=4; c.setLineDash([12,9]); c.strokeRect(30+90*W,360,50*W,90); c.setLineDash([]); }
       if(T>=tCombienQ2){ c.fillStyle=ecart?'rgba(255,212,59,.35)':'rgba(255,212,59,.18)'; c.fillRect(30+90*W,195,50*W,260);
         ecrire(c,ecart&&T>=tCinquante2?'50':'?',30+115*W,500,60,ecart&&T>=tCinquante2?CRAIE.ok:CRAIE.jaune); }
-      if(T>=r2&&T>=tCent2) formuleE(c,T,240,620,['140','−','90','=','50'],[tCent2,tMoins2,tQD2,tCinquante2,tCinquante2],60,[CRAIE.blanc,CRAIE.blanc,'#74c0fc',CRAIE.blanc,CRAIE.ok]);
+      if(T>=r2&&T>=tCent2) formuleE(c,T,240,620,['140','−','90','= ','50'],[tCent2,tMoins2,tQD2,tCinquante2,tCinquante2],60,[CRAIE.blanc,CRAIE.blanc,'#74c0fc',CRAIE.blanc,CRAIE.ok]);
       if(T<r2||T<tCent2) for(let k=0;k<3;k++) colisP3E(c,250+k*76,150,66);
       tab.maj(); return; }
     if(T>=q1){ /* mercredi 95, jeudi ? (30 de plus) */
       const k=2.25, yb=470, jeudi=T>=r1&&T>=tAjoute, u=jeudi?douxE(entreE(T,tAjoute,tAjoute+1)):0;
       if(T>=tMercrediQ){ pileP3E(c,120,yb,160,95*k,{u:Math.min(1,zoom(T,tMercrediQ,.6))}); ecrire(c,'mercredi',120,yb+46,46,CRAIE.blanc); }
-      if(T>=tQQQ) rondNombreE(c,'95',120,yb-95*k-52,40,{z:zoom(T,tQQQ,.5)});
+      if(T>=tQQQ) rondNombreP(c,'95',120,yb-95*k-52,40,{z:zoom(T,tQQQ,.5)});
       c.fillStyle='#868e96'; c.fillRect(20,yb,440,8);
       if(T>=tJeudiQ){ ecrire(c,'jeudi',340,yb+46,46,CRAIE.blanc); if(u>0) pileP3E(c,340,yb,160,125*k,{u});
-        rondNombreE(c,T>=r1&&T>=tCent1?'125':'?',340,yb-(u>0?125*k*u:60)-52,40,{coul:T>=r1&&T>=tCent1?CRAIE.ok:CRAIE.jaune}); }
+        rondNombreP(c,T>=r1&&T>=tCent1?'125':'?',340,yb-(u>0?125*k*u:60)-52,40,{coul:T>=r1&&T>=tCent1?CRAIE.ok:CRAIE.jaune}); }
       if(T>=tTrenteQ){ ecrire(c,'30 de moins que jeudi',240,50,40*Math.min(1,zoom(T,tTrenteQ,.4)),'#ffa8a8'); }
       if(jeudi&&u>=1){ c.strokeStyle='#ffa94d'; c.lineWidth=4; c.setLineDash([10,8]); c.beginPath(); c.moveTo(60,yb-95*k); c.lineTo(420,yb-95*k); c.stroke(); c.setLineDash([]); }
-      if(T>=r1&&T>=tQQ1) formuleE(c,T,240,600,['95','+','30','=','125'],[tQQ1,tPlus1,tTrente1,tCent1,tCent1],62,[CRAIE.blanc,CRAIE.blanc,'#ffa8a8',CRAIE.blanc,CRAIE.ok]);
+      if(T>=r1&&T>=tQQ1) formuleE(c,T,240,600,['95','+','30','= ','125'],[tQQ1,tPlus1,tTrente1,tCent1,tCent1],62,[CRAIE.blanc,CRAIE.blanc,'#ffa8a8',CRAIE.blanc,CRAIE.ok]);
       tab.maj(); return; }
 
     if(T>=qi){ /* les piles, le calcul, le piège */
@@ -108,7 +112,7 @@ FILMS['comparaison']=function(outils){
       if(T<ca&&T>=tPlusQ) ecrire(c,'le plus',330,110,48,CRAIE.jaune);
       if(T>=ca&&T<pi){ bandeauE(c,700,90,620,110,1);
         if(T<tCentC) ecrire(c,"de moins : j'enlève",700,94,58*Math.min(1,zoom(T,tEnleve-.3,.4)),CRAIE.faux);
-        else formuleE(c,T,700,94,['112','−','25','=','87'],[tCentC,tMoinsC,tVCC,tQSC,tQSC],76,[CRAIE.blanc,CRAIE.blanc,'#ffa8a8',CRAIE.blanc,CRAIE.ok]); }
+        else formuleE(c,T,700,94,['112','−','25','= ','87'],[tCentC,tMoinsC,tVCC,tQSC,tQSC],76,[CRAIE.blanc,CRAIE.blanc,'#ffa8a8',CRAIE.blanc,CRAIE.ok]); }
       if(T>=pi){ bandeauE(c,600,80,860,110,1);
         ecrire(c,T>=tLundiP?"lundi, c'est 25 de plus que mardi":'Attention au piège !',600,84,(T>=tLundiP?50:58),T>=tLundiP?CRAIE.blanc:'#ffa94d');
         if(T>=tEnleveP){ const z=Math.min(1,zoom(T,tEnleveP,.4)); ecrire(c,"j'enlève",890,290,60*z,CRAIE.faux); ecrire(c,'aussi !',890,360,60*z,CRAIE.faux); }
@@ -119,9 +123,9 @@ FILMS['comparaison']=function(outils){
     c.fillStyle='#e7f5ff'; c.fillRect(0,0,1056,720); c.fillStyle='#868e96'; c.fillRect(0,560,1056,160);
     camionP3E(c,40,600,520); if(T>=tSam-.3) livreuseP3E(c,640,690,1.3,{T});
     if(T>=tLundi0){ pileP3E(c,820,600,150,112*1.7,{u:entreE(T,tLundi0,tLundi0+.8)}); ecrire(c,'lundi',820,640,40,'#212529'); }
-    if(T>=tCent0) rondNombreE(c,'112',820,600-112*1.7-44,40,{z:zoom(T,tCent0,.5)});
+    if(T>=tCent0) rondNombreP(c,'112',820,600-112*1.7-44,40,{z:zoom(T,tCent0,.5)});
     if(T>=tMardi0){ pileP3E(c,990,600,130,87*1.7,{tiret:1}); ecrire(c,'mardi',990,640,40,'#212529'); }
-    if(T>=tVC0) rondNombreE(c,'?',990,600-87*1.7-44,40,{z:zoom(T,tVC0,.5)});
+    if(T>=tVC0) rondNombreP(c,'?',990,600-87*1.7-44,40,{z:zoom(T,tVC0,.5)});
     if(T>=tMoins0){ bandeauE(c,800,70,420,96,1); ecrire(c,'25 de moins',800,74,56*Math.min(1,zoom(T,tMoins0,.4)),'#ffa8a8'); }
     tab.maj();
   }

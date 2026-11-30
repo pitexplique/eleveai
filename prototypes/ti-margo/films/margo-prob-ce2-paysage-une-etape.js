@@ -43,6 +43,10 @@ function partP2E(c,x0,L,y,h,txt,coul,{taille=70,qLueur=0}={}){ c.fillStyle=coul;
     ecrire(c,txt,x0+L/2,y+h/2+taille*.05,taille,qq?CRAIE.jaune:CRAIE.blanc); } }
 
 FILMS['une-etape']=function(outils){
+  /* 30/11 : rond à 3 chiffres (« 150 », « 112 », « 125 ») : le texte débordait du rond → texte plus petit */
+  const rondNombreP=(c,txt,x,y,r=38,{z=1,coul=CRAIE.jaune,fond='rgba(33,37,41,.75)'}={})=>{ if(String(txt).length<3) return rondNombreE(c,txt,x,y,r,{z,coul,fond}); if(z<=0) return; const k=Math.min(1.15,z);
+    c.save(); c.translate(x,y); c.scale(k,k); c.fillStyle=fond; c.strokeStyle=coul; c.lineWidth=5; c.beginPath(); c.arc(0,0,r,0,7); c.fill(); c.stroke();
+    ecrire(c,txt,0,r*.06,r*.92,coul); c.restore(); };
   const DUR={'00-accroche':14.245,'01-schema':9.04,'02-calcul':7.235,'03-verifier':7.265,'04-question':17.115,'04b-reponse':9.135,
     '05-question':19.125,'05b-reponse':7.74,'06-appris':11.08,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-schema':1,'02-calcul':1,'03-verifier':1.2,
@@ -96,7 +100,7 @@ FILMS['une-etape']=function(outils){
         partP2E(c,30+440*130/200,440*70/200,506,88,sd?'70':(T>=tCombienQ2?'?':null),'rgba(255,255,255,.12)',{taille:60,qLueur:T>=tCombienQ2&&!sd?brille(T):0}); }
       if(T>=tTerre) ecrire(c,'pleins',30+440*65/200,620,36,CRAIE.blanc);
       if(T>=tVides) ecrire(c,'vides',30+440*165/200,620,36,CRAIE.blanc);
-      if(T>=r2&&T>=tDeux2) formuleE(c,T,240,60,['200','−','130','=','70'],[tDeux2,tMoins2,tCent2,tSD2,tSD2],60,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+      if(T>=r2&&T>=tDeux2) formuleE(c,T,240,60,['200','−','130','= ','70'],[tDeux2,tMoins2,tCent2,tSD2,tSD2],60,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
       tab.maj(); return; }
     if(T>=q1){ /* samedi 75, dimanche 48 : des plateaux de 10 */
       for(let k=0;k<8;k++){ const t=tSQQ+k*.06; if(T>=t) plateauP2E(c,75+(k%4)*112,128+Math.floor(k/4)*66,100,CITRON,{n:k<7?10:5,z:zoom(T,t,.35)}); }
@@ -106,7 +110,7 @@ FILMS['une-etape']=function(outils){
       const cent=T>=r1&&T>=tCent1;
       if(T>=tSQQ){ barreE(c,30,410,440,88,{tout:T>=tCombienQ?(cent?'123':'?'):null,parts:[],taille:60,qLueur:T>=tCombienQ&&!cent?brille(T):0});
         partP2E(c,30,440*75/123,516,88,'75','rgba(255,212,59,.35)',{taille:60}); if(T>=tQHQ) partP2E(c,30+440*75/123,440*48/123,516,88,'48','rgba(255,146,43,.35)',{taille:60}); }
-      if(T>=r1&&T>=tSQ1) formuleE(c,T,240,660,['75','+','48','=','123'],[tSQ1,tPlus1,tQH1,tCent1,tCent1],58,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
+      if(T>=r1&&T>=tSQ1) formuleE(c,T,240,660,['75','+','48','= ','123'],[tSQ1,tPlus1,tQH1,tCent1,tCent1],58,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
       tab.maj(); return; }
 
     if(T>=sc){ /* le schéma, le calcul, la vérification */
@@ -116,9 +120,9 @@ FILMS['une-etape']=function(outils){
       if(T<ca&&T>=tToutS) ecrire(c,'le tout',528,100,52,CRAIE.jaune);
       if(T>=ca&&T<ve&&T>=tEnleve-.3){ c.fillStyle='rgba(33,37,41,.92)'; c.fillRect(128,40,800,100);
         if(T<tCentC) ecrire(c,"j'enlève",528,92,66*Math.min(1,zoom(T,tEnleve-.3,.4)),CRAIE.faux);
-        else formuleE(c,T,528,92,['150','−','90','=','60'],[tCentC,tMoinsC,tQDC,tSoixanteC,tSoixanteC],80,[CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.ok]); }
+        else formuleE(c,T,528,92,['150','−','90','= ','60'],[tCentC,tMoinsC,tQDC,tSoixanteC,tSoixanteC],80,[CRAIE.blanc,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.ok]); }
       if(T>=ve&&T>=tQDV-.3){ c.fillStyle='rgba(33,37,41,.92)'; c.fillRect(128,40,800,100);
-        if(T>=tQDV) formuleE(c,T,528,92,['90','+','60','=','150'],[tQDV,tPlusV,tSoixanteV,tCentV,tCentV],80,[CRAIE.jaune,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.ok]);
+        if(T>=tQDV) formuleE(c,T,528,92,['90','+','60','= ','150'],[tQDV,tPlusV,tSoixanteV,tCentV,tCentV],80,[CRAIE.jaune,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.ok]);
         if(T>=tRefont) ecrire(c,'✔',870,92,80,CRAIE.ok); }
       tab.maj(); return; }
 
@@ -127,9 +131,9 @@ FILMS['une-etape']=function(outils){
     c.fillStyle='#8a5a2b'; for(let i=0;i<3;i++) c.fillRect(330,262+i*130,700,14);
     if(T>=tTheo-.3) pepinieristeP2E(c,170,705,1.45,{T});
     plateaux(c,T,410,230,124,150,130,{zT:tCent0,lueC:lue(T,tCitronniers0-.2,tOrangers0)||lue(T,tQD0,tCombien0),lueO:lue(T,tOrangers0-.2,tQD0)||lue(T,tCombien0,sc)});
-    if(T>=tCent0) rondNombreE(c,'150',700,80,52,{z:zoom(T,tCent0,.5)});
-    if(T>=tQD0) rondNombreE(c,'90',420,80,44,{z:zoom(T,tQD0,.5),coul:CITRON});
-    if(T>=tCombien0) rondNombreE(c,'?',980,80,44,{z:zoom(T,tCombien0,.5),coul:ORANGE});
+    if(T>=tCent0) rondNombreP(c,'150',700,80,52,{z:zoom(T,tCent0,.5)});
+    if(T>=tQD0) rondNombreP(c,'90',420,80,44,{z:zoom(T,tQD0,.5),coul:CITRON});
+    if(T>=tCombien0) rondNombreP(c,'?',980,80,44,{z:zoom(T,tCombien0,.5),coul:ORANGE});
     tab.maj();
   }
 
