@@ -79,7 +79,7 @@ FILMS['schema']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de cartes de voitures ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de cartes de voitures ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('90 − 55 = 35',[t90r,tMoins,t55r,t35r,t35r]);
