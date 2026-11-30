@@ -3300,3 +3300,34 @@ toujours correctement. Contrôles des 12 : 126/126 écrans · 0 BORD · 0 SERRE 
 celui des frontières, et `m_asymptote` ne s'y inscrit pas. ⛔ Non corrigé le 30/11 — il
 n'a produit aucun défaut visible sur les douze planches regardées, et il demande
 d'inscrire des TRACÉS au registre, c'est-à-dire le remède de fond du § 23.4.
+
+---
+
+# 25. ⛔ `tab_variations` : LES FLÈCHES MORDAIENT SUR LA VALEUR (30/11)
+
+Trouvé sur la planche de **E6 `02-idee`**, au zoom : la pointe rouge de la flèche
+descendante était posée **sur le « 1 »** de « 1+ln 2 », et la queue verte partait **du
+« 2 »**. Des pixels partagés, mesurés.
+
+**La cause, et c'est la TROISIÈME robe du même mécanisme dans la même journée :** les
+flèches partaient à **0,42 — une constante** — du bord de colonne, quelle que soit la
+valeur écrite là. Pour « 0 » ou « −1 » (demi-largeur ≈ 0,10) c'est large ; pour
+« 1+ln 2 » (demi-largeur ≈ 0,55) ça mord.
+
+| | l'écart était | ce qu'il devait éviter |
+|---|---|---|
+| § 19.6 `m_etiq_courbe` | une police `fs=28` **absolue** | une figure de `cote` 2,9 à 4,9 |
+| § 23 `m_valeur_axe` | une place **fixe** sous l'axe | une graduation déjà écrite |
+| § 25 `tab_variations` | un retrait de **0,42** | une valeur de largeur variable |
+
+⭐⭐ **La règle, écrite une fois pour les trois : un garde-fou de placement se calcule
+sur la TAILLE MESURÉE de ce qu'il doit éviter, jamais sur une constante.** Les trois
+avaient l'air justes sur l'écran où ils ont été écrits.
+
+**La correction** : on construit les valeurs d'abord, puis chaque flèche s'écarte de la
+demi-largeur **réelle** de ses deux voisines (`t.width / 2 + 0,12`), sans jamais
+descendre sous les 0,42 d'origine. ⭐ Les tableaux à valeurs courtes ne bougent donc pas
+d'un pixel — la correction ne touche que ce qui en avait besoin.
+
+**Vérifié à l'image après re-rendu** ; contrôles des 12 identiques : 126/126 écrans ·
+0 BORD · 0 SERRE · 0 ABSENT · RETARD 5 · AUDIT-TARD 32. 12 planches, 0 échec, 407 s.

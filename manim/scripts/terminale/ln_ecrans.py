@@ -533,16 +533,41 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
         sg = VGroup(*[self.t(s, 30, VERT_OK if s == "+" else ROUGE_ERREUR)
                       .move_to(P((xs[i] + xs[i + 1]) / 2, y_s)) for i, s in enumerate(signes)])
 
+        # ⛔⛔ L'ECART DE 0,42 ETAIT CONSTANT, LA LARGEUR DES VALEURS NE L'EST PAS.
+        # Les fleches partaient toujours a 0,42 du bord de colonne, quelle que soit la
+        # valeur ecrite la. Pour « 0 » ou « -1 » (demi-largeur ~ 0,10) c'est large ;
+        # pour « 1+ln 2 » (demi-largeur ~ 0,55) la pointe rouge mordait sur le « 1 »
+        # et la queue verte partait du « 2 ». Mesure sur la planche de E6 `02-idee` le
+        # 30/11 : des pixels PARTAGES entre la pointe et le chiffre.
+        # ⭐⭐ C'est la troisieme fois du jour, sous une troisieme robe : un ecart
+        # ABSOLU en face d'un objet dont la taille ne l'est pas (§ 19.6 pour la police
+        # d'etiquette, § 23 pour la place sur l'axe). ⛔ La regle : un garde-fou de
+        # placement se calcule sur la TAILLE MESUREE de ce qu'il doit eviter.
+        # ⭐ On construit donc les valeurs d'ABORD, et chaque fleche s'ecarte de la
+        # demi-largeur reelle de ses deux voisines, sans jamais descendre sous 0,42.
         fleches, bouts = VGroup(), VGroup()
+        ys, par_colonne = {}, {}
         for i, (a, b) in enumerate(valeurs):
             monte = signes[i] == "+"
             ya, yb = (y_f - 0.42, y_f + 0.42) if monte else (y_f + 0.42, y_f - 0.42)
-            fleches.add(Arrow(P(xs[i] + 0.42, ya), P(xs[i + 1] - 0.42, yb),
+            ys[i] = (ya, yb)
+            par_colonne[i] = self.t(a, 24).move_to(P(xs[i] - 0.02, ya))
+            if i == len(valeurs) - 1:
+                par_colonne[i + 1] = self.t(b, 24).move_to(P(xs[i + 1] + 0.02, yb))
+        for k in sorted(par_colonne):
+            bouts.add(par_colonne[k])
+
+        # la place que la valeur de la colonne k occupe de part et d'autre du bord
+        def _degage(k):
+            t = par_colonne.get(k)
+            return 0.42 if t is None else max(0.42, t.width / 2 + 0.12)
+
+        for i, (a, b) in enumerate(valeurs):
+            monte = signes[i] == "+"
+            ya, yb = ys[i]
+            fleches.add(Arrow(P(xs[i] + _degage(i), ya), P(xs[i + 1] - _degage(i + 1), yb),
                               buff=0, stroke_width=3, max_tip_length_to_length_ratio=0.12,
                               color=VERT_OK if monte else ROUGE_ERREUR))
-            bouts.add(self.t(a, 24).move_to(P(xs[i] - 0.02, ya)))
-            if i == len(valeurs) - 1:
-                bouts.add(self.t(b, 24).move_to(P(xs[i + 1] + 0.02, yb)))
 
         g = VGroup(traits, tetes, cases, sg, fleches, bouts)
         self.sans_audit(g)
