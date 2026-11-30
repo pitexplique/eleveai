@@ -2536,5 +2536,310 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-prob-ce1-operation-short": {
+    "question": [
+      "18 coquillages,",
+      "5 de plus que Nour :"
+    ],
+    "accroche": "COMBIEN POUR NOUR ?",
+    "calcul": [
+      [
+        "23 ? 5 ? 13 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce1-parties-tout-short": {
+    "question": [
+      "40 oiseaux,",
+      "dont 25 poules :"
+    ],
+    "accroche": "COMBIEN DE CANARDS ?",
+    "calcul": [
+      [
+        "65 ? 15 ? 25 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce1-comparaison-short": {
+    "question": [
+      "32 autocollants,",
+      "lui : 10 de moins :"
+    ],
+    "accroche": "COMBIEN POUR MON FRÈRE ?",
+    "calcul": [
+      [
+        "42 ? 22 ? 10 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce1-deux-etapes-short": {
+    "question": [
+      "26 lapins, 8 arrivent,",
+      "puis 12 vont dormir :"
+    ],
+    "accroche": "COMBIEN EN RESTE-T-IL ?",
+    "calcul": [
+      [
+        "22 ? 34 ? 46 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce1-multiplicatif-short": {
+    "question": [
+      "6 tricycles,",
+      "3 roues chacun :"
+    ],
+    "accroche": "COMBIEN DE ROUES ?",
+    "calcul": [
+      [
+        "18 ? 9 ? 36 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce1-mixte-short": {
+    "question": [
+      "4 pots de 3 fleurs,",
+      "j'en cueille 2 :"
+    ],
+    "accroche": "COMBIEN EN RESTE-T-IL ?",
+    "calcul": [
+      [
+        "12 ? 5 ? 10 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce1-schema-short": {
+    "question": [
+      "50 moutons,",
+      "34 dans le pré :"
+    ],
+    "accroche": "ET DANS LA BERGERIE ?",
+    "calcul": [
+      [
+        "84 ? 16 ? 24 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce1-reponse-short": {
+    "question": [
+      "Mon livre : 60 pages,",
+      "j'en ai lu 20 :"
+    ],
+    "accroche": "LA BONNE RÉPONSE ?",
+    "calcul": [
+      [
+        "Il me reste 40 livres ?",
+        "jaune",
+        85
+      ],
+      [
+        "J'ai lu 40 pages ?",
+        "jaune",
+        85
+      ],
+      [
+        "Il me reste 40 pages à lire ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce1-defi-short": {
+    "question": [
+      "3 vaches",
+      "et 4 poules :"
+    ],
+    "accroche": "COMBIEN DE PATTES ?",
+    "calcul": [
+      [
+        "20 ? 7 ? 14 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-operation-short": {
+    "question": [
+      "30 biscuits",
+      "pour 5 copains :"
+    ],
+    "accroche": "QUELLE OPÉRATION ?",
+    "calcul": [
+      [
+        "une multiplication ?",
+        "jaune",
+        85
+      ],
+      [
+        "une division ?",
+        "jaune",
+        85
+      ],
+      [
+        "une addition ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-une-etape-short": {
+    "question": [
+      "80 voitures,",
+      "dont 35 rouges :"
+    ],
+    "accroche": "COMBIEN DE GRISES ?",
+    "calcul": [
+      [
+        "115 ? 55 ? 45 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-comparaison-short": {
+    "question": [
+      "Papi : 120 timbres,",
+      "40 de plus que mamie :"
+    ],
+    "accroche": "COMBIEN POUR MAMIE ?",
+    "calcul": [
+      [
+        "80 ? 160 ? 40 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-deux-etapes-short": {
+    "question": [
+      "85 passagers,",
+      "30 descendent, 15 montent :"
+    ],
+    "accroche": "COMBIEN MAINTENANT ?",
+    "calcul": [
+      [
+        "55 ? 70 ? 130 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-trois-etapes-short": {
+    "question": [
+      "3 plaques de 10 cookies,",
+      "12 vendus, 5 apportés :"
+    ],
+    "accroche": "COMBIEN DE COOKIES ?",
+    "calcul": [
+      [
+        "18 ? 47 ? 23 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-fois-plus-short": {
+    "question": [
+      "Mon frère : 7 billes,",
+      "moi : 4 fois plus :"
+    ],
+    "accroche": "COMBIEN DE BILLES ?",
+    "calcul": [
+      [
+        "28 ? 11 ? 7 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-tableau-short": {
+    "question": [
+      "4 parfums,",
+      "2 sortes de cornets :"
+    ],
+    "accroche": "COMBIEN DE GLACES ?",
+    "calcul": [
+      [
+        "8 ? 6 ? 2 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-schema-short": {
+    "question": [
+      "90 cartes,",
+      "dont 55 animaux :"
+    ],
+    "accroche": "COMBIEN DE VOITURES ?",
+    "calcul": [
+      [
+        "145 ? 35 ? 45 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-verifier-short": {
+    "question": [
+      "Mon chat",
+      "pèse 200 kilos ?"
+    ],
+    "accroche": "C'EST POSSIBLE ?",
+    "calcul": [
+      [
+        "200 kg ? 40 kg ? 4 kg ?",
+        "jaune",
+        70
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-prob-ce2-defi-short": {
+    "question": [
+      "4 plateaux de 9 gâteaux,",
+      "j'en vends 20 :"
+    ],
+    "accroche": "COMBIEN EN RESTE-T-IL ?",
+    "calcul": [
+      [
+        "36 ? 56 ? 16 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

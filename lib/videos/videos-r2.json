@@ -21399,5 +21399,347 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonctions_sinus_cosinus&microId=trigo_primitives&display=simple"
+ },
+ "margo-prob-ce1-operation": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-paysage-miniature.vignette.webp",
+  "titre": "Les planches de la menuisière : plus ou moins ? — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_operation&display=simple"
+ },
+ "margo-prob-ce1-operation-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-short-miniature.vignette.webp",
+  "titre": "Les coquillages de la plage : plus ou moins ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_operation&display=simple"
+ },
+ "margo-prob-ce1-parties-tout": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-paysage-miniature.vignette.webp",
+  "titre": "Les légumes de la maraîchère : le tout et les parts — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_add_sous&display=simple"
+ },
+ "margo-prob-ce1-parties-tout-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-short-miniature.vignette.webp",
+  "titre": "Les poules et les canards : le tout et les parts — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_add_sous&display=simple"
+ },
+ "margo-prob-ce1-comparaison": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-paysage-miniature.vignette.webp",
+  "titre": "Les briques des maçons : qui en a le plus ? — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_comparaison&display=simple"
+ },
+ "margo-prob-ce1-comparaison-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-short-miniature.vignette.webp",
+  "titre": "Les autocollants de mon frère : qui en a le plus ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_comparaison&display=simple"
+ },
+ "margo-prob-ce1-deux-etapes": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-paysage-miniature.vignette.webp",
+  "titre": "La tournée de la factrice : un problème en deux étapes — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_deux_etapes&display=simple"
+ },
+ "margo-prob-ce1-deux-etapes-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-short-miniature.vignette.webp",
+  "titre": "Les lapins de l'enclos : un problème en deux étapes — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_deux_etapes&display=simple"
+ },
+ "margo-prob-ce1-multiplicatif": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-paysage-miniature.vignette.webp",
+  "titre": "Le miel de l'apicultrice : des groupes pareils — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_multiplicatif&display=simple"
+ },
+ "margo-prob-ce1-multiplicatif-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-short-miniature.vignette.webp",
+  "titre": "Les roues des tricycles : des groupes pareils — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_multiplicatif&display=simple"
+ },
+ "margo-prob-ce1-mixte": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-paysage-miniature.vignette.webp",
+  "titre": "Les samoussas du cuisinier : multiplier, puis ajouter — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_mixte&display=simple"
+ },
+ "margo-prob-ce1-mixte-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-short-miniature.vignette.webp",
+  "titre": "Les fleurs du balcon : multiplier, puis ajouter — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_mixte&display=simple"
+ },
+ "margo-prob-ce1-schema": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-paysage-miniature.vignette.webp",
+  "titre": "Les carreaux du carreleur : un schéma pour comprendre — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_schema&display=simple"
+ },
+ "margo-prob-ce1-schema-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-short-miniature.vignette.webp",
+  "titre": "Les moutons du berger : un schéma pour comprendre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_schema&display=simple"
+ },
+ "margo-prob-ce1-reponse": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-paysage-miniature.vignette.webp",
+  "titre": "Les boutons de la couturière : une phrase avec l'unité — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_reponse&display=simple"
+ },
+ "margo-prob-ce1-reponse-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-short-miniature.vignette.webp",
+  "titre": "Les pages de mon livre : une phrase avec l'unité — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_reponse&display=simple"
+ },
+ "margo-prob-ce1-defi": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-paysage-miniature.vignette.webp",
+  "titre": "Les défis du garage : des problèmes à étapes — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_defi&display=simple"
+ },
+ "margo-prob-ce1-defi-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-short-miniature.vignette.webp",
+  "titre": "Les pattes du pré : des problèmes à étapes — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_defi&display=simple"
+ },
+ "margo-prob-ce2-operation": {
+  "fichier": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-paysage-miniature.vignette.webp",
+  "titre": "Les letchis de l'agricultrice : quelle opération ? — Ti Margo — épisode 1 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_choisir_operation&display=simple"
+ },
+ "margo-prob-ce2-operation-short": {
+  "fichier": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-short.mp4",
+  "poster": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-short-miniature.vignette.webp",
+  "titre": "Les biscuits partagés : quelle opération ? — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_choisir_operation&display=simple"
+ },
+ "margo-prob-ce2-une-etape": {
+  "fichier": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-paysage-miniature.vignette.webp",
+  "titre": "Les plants du pépiniériste : le tout et les parts — Ti Margo — épisode 2 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_une_etape&display=simple"
+ },
+ "margo-prob-ce2-une-etape-short": {
+  "fichier": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-short.mp4",
+  "poster": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-short-miniature.vignette.webp",
+  "titre": "Les voitures du parking : le tout et les parts — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_une_etape&display=simple"
+ },
+ "margo-prob-ce2-comparaison": {
+  "fichier": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-paysage-miniature.vignette.webp",
+  "titre": "Les colis de la livreuse : de plus ou de moins ? — Ti Margo — épisode 3 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_comparaison&display=simple"
+ },
+ "margo-prob-ce2-comparaison-short": {
+  "fichier": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-short.mp4",
+  "poster": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-short-miniature.vignette.webp",
+  "titre": "Les timbres de papi : de plus ou de moins ? — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_comparaison&display=simple"
+ },
+ "margo-prob-ce2-deux-etapes": {
+  "fichier": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-paysage-miniature.vignette.webp",
+  "titre": "Les ampoules de l'électricienne : un problème en deux étapes — Ti Margo — épisode 4 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_deux_etapes&display=simple"
+ },
+ "margo-prob-ce2-deux-etapes-short": {
+  "fichier": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-short.mp4",
+  "poster": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-short-miniature.vignette.webp",
+  "titre": "Les passagers du bateau : un problème en deux étapes — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_deux_etapes&display=simple"
+ },
+ "margo-prob-ce2-trois-etapes": {
+  "fichier": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-paysage-miniature.vignette.webp",
+  "titre": "Le repas des singes : un problème en trois étapes — Ti Margo — épisode 5 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_trois_etapes&display=simple"
+ },
+ "margo-prob-ce2-trois-etapes-short": {
+  "fichier": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-short.mp4",
+  "poster": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-short-miniature.vignette.webp",
+  "titre": "Les cookies de la vente : un problème en trois étapes — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_trois_etapes&display=simple"
+ },
+ "margo-prob-ce2-fois-plus": {
+  "fichier": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-paysage-miniature.vignette.webp",
+  "titre": "Les arbres de la forestière : « fois plus » — Ti Margo — épisode 6 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_comparaison_multiplicative&display=simple"
+ },
+ "margo-prob-ce2-fois-plus-short": {
+  "fichier": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-short.mp4",
+  "poster": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-short-miniature.vignette.webp",
+  "titre": "Les billes de mon frère : « fois plus » — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_comparaison_multiplicative&display=simple"
+ },
+ "margo-prob-ce2-tableau": {
+  "fichier": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-paysage-miniature.vignette.webp",
+  "titre": "Les tenues de la costumière : compter toutes les façons — Ti Margo — épisode 7 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_produit_cartesien&display=simple"
+ },
+ "margo-prob-ce2-tableau-short": {
+  "fichier": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-short.mp4",
+  "poster": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-short-miniature.vignette.webp",
+  "titre": "Les glaces du glacier : compter toutes les façons — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_produit_cartesien&display=simple"
+ },
+ "margo-prob-ce2-schema": {
+  "fichier": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-paysage-miniature.vignette.webp",
+  "titre": "Les confitures de Léna : le schéma en barres — Ti Margo — épisode 8 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_schema_barre&display=simple"
+ },
+ "margo-prob-ce2-schema-short": {
+  "fichier": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-short.mp4",
+  "poster": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-short-miniature.vignette.webp",
+  "titre": "Les cartes de mon album : le schéma en barres — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_schema_barre&display=simple"
+ },
+ "margo-prob-ce2-verifier": {
+  "fichier": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-paysage-miniature.vignette.webp",
+  "titre": "La machine de l'épicière : vérifier un résultat — Ti Margo — épisode 9 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_verifier&display=simple"
+ },
+ "margo-prob-ce2-verifier-short": {
+  "fichier": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-short.mp4",
+  "poster": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-short-miniature.vignette.webp",
+  "titre": "Le chat de deux cents kilos : vérifier un résultat — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_verifier&display=simple"
+ },
+ "margo-prob-ce2-defi": {
+  "fichier": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-paysage.mp4",
+  "poster": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-paysage-miniature.png",
+  "vignette": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-paysage-miniature.vignette.webp",
+  "titre": "Les défis du concert : des problèmes à étapes — Ti Margo — épisode 10 · Maths CE2",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_defi&display=simple"
+ },
+ "margo-prob-ce2-defi-short": {
+  "fichier": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-short.mp4",
+  "poster": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-short-miniature.png",
+  "vignette": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-short-miniature.vignette.webp",
+  "titre": "Les gâteaux de la kermesse : des problèmes à étapes — CE2 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_defi&display=simple"
  }
 }

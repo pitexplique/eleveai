@@ -130372,6 +130372,2609 @@
         "cuisine",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-prob-ce1-operation",
+      "pas_avant": "2027-11-13",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_operation",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-paysage-miniature.png",
+      "titre": "Les planches de la menuisière : plus ou moins ? — Ti Margo — épisode 1 · Maths CE1",
+      "accroche": "Je suis chez Rose, la menuisière. Elle a 24 planches. Elle en utilise 8 pour une étagère. Combien de planches lui reste-t-il ?\n\nDans cette vidéo :\n• je ne regarde pas un seul mot\n• je me demande : ce que je cherche, c'est plus, ou moins ?\n• plus, j'ajoute\n• moins, j'enlève\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_operation&display=simple\n\n🦎 Épisode 1 de la série Les problèmes de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les planches de la menuisière"
+        ],
+        [
+          "00:14",
+          "Plus, ou moins ?"
+        ],
+        [
+          "00:25",
+          "24 − 8 = 16 planches"
+        ],
+        [
+          "00:47",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "02:11",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "choisir l'opération",
+        "plus ou moins",
+        "addition",
+        "soustraction",
+        "menuisière",
+        "coquillages",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:47",
+          "question": "Rose a fabriqué 15 chaises. Elle en fabrique encore 6. Combien de chaises en tout ? Quelle opération ?",
+          "choix": [
+            "une soustraction",
+            "une addition",
+            "une multiplication"
+          ],
+          "reponse": 1,
+          "explication": "Elle en fabrique encore : il y en a plus. J'ajoute. 15 + 6, 21 chaises."
+        },
+        {
+          "t": "01:28",
+          "question": "Rose a 40 vis. C'est 12 de plus que son apprenti. Combien de vis a l'apprenti ? Quel calcul ?",
+          "choix": [
+            "40 − 12",
+            "40 + 12",
+            "12 − 40"
+          ],
+          "reponse": 0,
+          "explication": "C'est Rose qui en a le plus. L'apprenti en a moins. 40 − 12, 28 vis. C'est l'histoire qui décide, pas le mot !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-operation-short",
+      "pas_avant": "2027-11-13",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_operation",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce1-operation",
+      "fichier": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-short.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-operation/eleveai-maths-margo-prob-ce1-operation-short-miniature.png",
+      "titre": "Les coquillages de la plage : plus ou moins ? — CE1 #Shorts",
+      "accroche": "Sur la plage, j'ai trouvé 18 coquillages. C'est 5 de plus que ma copine Nour.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : Tom a 20 billes. C'est 6 de plus que Léa. Combien de billes a Léa ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_operation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce1",
+      "tags": [
+        "choisir l'opération",
+        "plus ou moins",
+        "addition",
+        "soustraction",
+        "menuisière",
+        "coquillages",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Sur la plage, j'ai trouvé 18 coquillages. C'est 5 de plus que ma copine Nour. Combien de coquillages a Nour ?",
+          "choix": [
+            "23",
+            "5",
+            "13"
+          ],
+          "reponse": 2,
+          "explication": "C'est moi qui en ai le plus. Nour en a moins. 18 − 5, 13 coquillages. Le mot plus… et j'enlève !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-parties-tout",
+      "pas_avant": "2027-11-14",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_add_sous",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-paysage-miniature.png",
+      "titre": "Les légumes de la maraîchère : le tout et les parts — Ti Margo — épisode 2 · Maths CE1",
+      "accroche": "J'aide Inès, la maraîchère. Dans sa caisse, 35 légumes : des tomates et des courgettes. Il y a 20 tomates. Combien de courgettes ?\n\nDans cette vidéo :\n• le tout en haut, les parts en dessous\n• je cherche le tout ?\n• j'ajoute les parts\n• je cherche une part ?\n• j'enlève l'autre part du tout\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_add_sous&display=simple\n\n🦎 Épisode 2 de la série Les problèmes de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les légumes de la maraîchère"
+        ],
+        [
+          "00:15",
+          "Le tout et les 2 parts"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Question 2"
+        ],
+        [
+          "01:55",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "parties-tout",
+        "le tout et les parts",
+        "soustraction",
+        "maraîchère",
+        "poules",
+        "canards",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Inès vend 26 salades le matin, et 17 l'après-midi. Combien de salades en tout ?",
+          "choix": [
+            "9",
+            "33",
+            "43"
+          ],
+          "reponse": 2,
+          "explication": "On cherche le tout : on réunit les parts. 26 + 17, 43 salades."
+        },
+        {
+          "t": "01:17",
+          "question": "Dans le champ, 50 fraisiers. 32 sont en fleur. Combien ne sont pas en fleur ?",
+          "choix": [
+            "18",
+            "82",
+            "22"
+          ],
+          "reponse": 0,
+          "explication": "Je connais le tout, 50. Je cherche une part. 50 − 32, 18 fraisiers."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-parties-tout-short",
+      "pas_avant": "2027-11-14",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_add_sous",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce1-parties-tout",
+      "fichier": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-short.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-parties-tout/eleveai-maths-margo-prob-ce1-parties-tout-short-miniature.png",
+      "titre": "Les poules et les canards : le tout et les parts — CE1 #Shorts",
+      "accroche": "Dans la cour de la ferme, 40 oiseaux : des poules et des canards. 25 sont des poules.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un bouquet de 30 fleurs. 12 sont des roses, les autres des tulipes. Combien de tulipes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_add_sous&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce1",
+      "tags": [
+        "parties-tout",
+        "le tout et les parts",
+        "soustraction",
+        "maraîchère",
+        "poules",
+        "canards",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Dans la cour de la ferme, 40 oiseaux : des poules et des canards. 25 sont des poules. Combien de canards ?",
+          "choix": [
+            "65",
+            "15",
+            "25"
+          ],
+          "reponse": 1,
+          "explication": "Je cherche une part : j'enlève. 40 − 25, 15 canards. Coin coin !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-comparaison",
+      "pas_avant": "2027-11-15",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_comparaison",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-paysage-miniature.png",
+      "titre": "Les briques des maçons : qui en a le plus ? — Ti Margo — épisode 3 · Maths CE1",
+      "accroche": "2 maçons construisent des murets. Le muret de Karim a 42 briques. Celui d'Awa en a 15 de plus. Combien de briques pour le muret d'Awa ?\n\nDans cette vidéo :\n• pour comparer, je cherche qui en a le plus\n• de plus, j'ajoute\n• de moins, j'enlève\n• l'écart, c'est ce qui dépasse\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_comparaison&display=simple\n\n🦎 Épisode 3 de la série Les problèmes de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les briques des maçons"
+        ],
+        [
+          "00:14",
+          "Qui en a le plus ?"
+        ],
+        [
+          "00:31",
+          "L'écart : 57 − 42 = 15"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "Question 2"
+        ],
+        [
+          "01:56",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparaison",
+        "de plus",
+        "de moins",
+        "écart",
+        "maçons",
+        "autocollants",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Karim a 38 sacs de sable. Il a 9 sacs de ciment de moins. Combien de sacs de ciment ?",
+          "choix": [
+            "29",
+            "47",
+            "9"
+          ],
+          "reponse": 0,
+          "explication": "De moins : il y en a moins. J'enlève. 38 − 9, 29 sacs."
+        },
+        {
+          "t": "01:18",
+          "question": "Karim pose 23 carreaux. Awa en pose 40. Combien de carreaux Awa a-t-elle posés de plus ?",
+          "choix": [
+            "63",
+            "23",
+            "17"
+          ],
+          "reponse": 2,
+          "explication": "Je cherche l'écart, ce qui dépasse. 40 − 23, 17 carreaux de plus."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-comparaison-short",
+      "pas_avant": "2027-11-15",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_comparaison",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce1-comparaison",
+      "fichier": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-short.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-comparaison/eleveai-maths-margo-prob-ce1-comparaison-short-miniature.png",
+      "titre": "Les autocollants de mon frère : qui en a le plus ? — CE1 #Shorts",
+      "accroche": "J'ai 32 autocollants. Mon petit frère en a 10 de moins que moi.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une girafe mange 20 feuilles. Un éléphant en mange 30. Combien de feuilles de plus pour l'éléphant ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_comparaison&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce1",
+      "tags": [
+        "comparaison",
+        "de plus",
+        "de moins",
+        "écart",
+        "maçons",
+        "autocollants",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "J'ai 32 autocollants. Mon petit frère en a 10 de moins que moi. Combien d'autocollants a mon frère ?",
+          "choix": [
+            "42",
+            "22",
+            "10"
+          ],
+          "reponse": 1,
+          "explication": "De moins : il en a moins. 32 − 10, 22 autocollants."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-deux-etapes",
+      "pas_avant": "2027-11-16",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_deux_etapes",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-paysage-miniature.png",
+      "titre": "La tournée de la factrice : un problème en deux étapes — Ti Margo — épisode 4 · Maths CE1",
+      "accroche": "Je fais la tournée avec Lou, la factrice. Dans sa sacoche, 60 lettres. Elle en distribue 20 dans la première rue, puis 15 dans la deuxième. Combien de lettres reste-t-il ?\n\nDans cette vidéo :\n• quand l'histoire change 2 fois, je calcule en 2 étapes\n• le résultat de la première sert à la deuxième\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_deux_etapes&display=simple\n\n🦎 Épisode 4 de la série Les problèmes de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La tournée de la factrice"
+        ],
+        [
+          "00:16",
+          "Étape 1 : 60 − 20 = 40"
+        ],
+        [
+          "00:30",
+          "2 changements, 2 calculs"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "deux étapes",
+        "problème à étapes",
+        "factrice",
+        "lettres",
+        "lapins",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Au bureau de poste, 28 colis. Un camion en apporte 14. Puis Lou en charge 30 dans sa voiture. Combien de colis restent au bureau ?",
+          "choix": [
+            "42",
+            "12",
+            "72"
+          ],
+          "reponse": 1,
+          "explication": "Étape un : 28 + 14, 42. Étape 2 : 42 − 30, 12 colis. A, on s'est arrêté trop tôt !"
+        },
+        {
+          "t": "01:26",
+          "question": "Lou a 45 timbres. Elle en vend 12, puis elle en reçoit 20. Combien de timbres a-t-elle ?",
+          "choix": [
+            "13",
+            "77",
+            "53"
+          ],
+          "reponse": 2,
+          "explication": "Étape un : 45 − 12, 33. Étape 2 : 33 + 20, 53 timbres."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-deux-etapes-short",
+      "pas_avant": "2027-11-16",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_deux_etapes",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce1-deux-etapes",
+      "fichier": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-short.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-deux-etapes/eleveai-maths-margo-prob-ce1-deux-etapes-short-miniature.png",
+      "titre": "Les lapins de l'enclos : un problème en deux étapes — CE1 #Shorts",
+      "accroche": "Dans l'enclos, 26 lapins. 8 autres arrivent. Puis 12 vont dormir dans le terrier.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : mon livre a 50 pages. Je lis 20 pages lundi, et 15 mardi. Combien de pages me reste-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_deux_etapes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce1",
+      "tags": [
+        "deux étapes",
+        "problème à étapes",
+        "factrice",
+        "lettres",
+        "lapins",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Dans l'enclos, 26 lapins. 8 autres arrivent. Puis 12 vont dormir dans le terrier. Combien de lapins restent dans l'enclos ?",
+          "choix": [
+            "22",
+            "34",
+            "46"
+          ],
+          "reponse": 0,
+          "explication": "26 + 8, 34. Puis 34 − 12, 22 lapins. B, c'était seulement la première étape !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-multiplicatif",
+      "pas_avant": "2027-11-17",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_multiplicatif",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-paysage-miniature.png",
+      "titre": "Le miel de l'apicultrice : des groupes pareils — Ti Margo — épisode 5 · Maths CE1",
+      "accroche": "Je rends visite à Clara, l'apicultrice. Elle range ses pots de miel. 4 cartons, et 6 pots dans chaque carton. Combien de pots en tout ?\n\nDans cette vidéo :\n• des groupes tous pareils ?\n• je compte les groupes, je compte un groupe, et je multiplie\n• 4 × 6, c'est 6 + 6 + 6 + 6\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_multiplicatif&display=simple\n\n🦎 Épisode 5 de la série Les problèmes de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le miel de l'apicultrice"
+        ],
+        [
+          "00:14",
+          "Des groupes pareils"
+        ],
+        [
+          "00:28",
+          "4 × 6 = 24 pots"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "01:49",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "multiplication",
+        "groupes égaux",
+        "apicultrice",
+        "miel",
+        "tricycles",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Clara a 5 ruches. Dans chaque ruche, 10 cadres. Combien de cadres en tout ?",
+          "choix": [
+            "15",
+            "5",
+            "50"
+          ],
+          "reponse": 2,
+          "explication": "5 groupes de 10. 5 × 10, 50 cadres. A, on a ajouté 5 et 10 : ce n'est pas ça !"
+        },
+        {
+          "t": "01:16",
+          "question": "Sur l'étagère, 3 rangées de 8 pots. Combien de pots ?",
+          "choix": [
+            "11",
+            "24",
+            "38"
+          ],
+          "reponse": 1,
+          "explication": "8, 16, 24. 3 × 8, 24 pots. Miam !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-multiplicatif-short",
+      "pas_avant": "2027-11-17",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_multiplicatif",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce1-multiplicatif",
+      "fichier": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-short.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-multiplicatif/eleveai-maths-margo-prob-ce1-multiplicatif-short-miniature.png",
+      "titre": "Les roues des tricycles : des groupes pareils — CE1 #Shorts",
+      "accroche": "Dans la cour de la crèche, 6 tricycles. Chaque tricycle a 3 roues.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 4 araignées. Chaque araignée a 8 pattes. Combien de pattes en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_multiplicatif&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce1",
+      "tags": [
+        "multiplication",
+        "groupes égaux",
+        "apicultrice",
+        "miel",
+        "tricycles",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Dans la cour de la crèche, 6 tricycles. Chaque tricycle a 3 roues. Combien de roues en tout ?",
+          "choix": [
+            "18",
+            "9",
+            "36"
+          ],
+          "reponse": 0,
+          "explication": "6 groupes de 3. 6 × 3, 18 roues. B, on a ajouté 6 et 3 !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-mixte",
+      "pas_avant": "2027-11-18",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_mixte",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-paysage-miniature.png",
+      "titre": "Les samoussas du cuisinier : multiplier, puis ajouter — Ti Margo — épisode 6 · Maths CE1",
+      "accroche": "Je suis en cuisine avec Hugo, le cuisinier. Il prépare des samoussas : 3 plateaux de 10. Puis il en fait encore 7. Combien de samoussas en tout ?\n\nDans cette vidéo :\n• des groupes pareils, et quelque chose en plus ou en moins ?\n• je multiplie d'abord\n• puis j'ajoute, ou j'enlève\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_mixte&display=simple\n\n🦎 Épisode 6 de la série Les problèmes de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les samoussas du cuisinier"
+        ],
+        [
+          "00:15",
+          "Étape 1 : 3 × 10 = 30"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:19",
+          "Question 2"
+        ],
+        [
+          "01:53",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "deux étapes",
+        "multiplication puis addition",
+        "cuisinier",
+        "samoussas",
+        "fleurs",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Hugo achète 4 filets de 5 oignons. Il en utilise 6. Combien d'oignons lui reste-t-il ?",
+          "choix": [
+            "14",
+            "20",
+            "15"
+          ],
+          "reponse": 0,
+          "explication": "Étape un : 4 × 5, 20. Étape 2 : 20 − 6, 14 oignons. B, c'était seulement la première étape !"
+        },
+        {
+          "t": "01:19",
+          "question": "Pour le dessert, 2 boîtes de 6 œufs, et 3 œufs en plus. Combien d'œufs ?",
+          "choix": [
+            "11",
+            "15",
+            "36"
+          ],
+          "reponse": 1,
+          "explication": "Étape un : 2 × 6, 12. Étape 2 : 12 + 3, 15 œufs."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-mixte-short",
+      "pas_avant": "2027-11-18",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_mixte",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce1-mixte",
+      "fichier": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-short.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-mixte/eleveai-maths-margo-prob-ce1-mixte-short-miniature.png",
+      "titre": "Les fleurs du balcon : multiplier, puis ajouter — CE1 #Shorts",
+      "accroche": "Sur le balcon, 4 pots. Dans chaque pot, 3 fleurs. J'en cueille 2 pour maman.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 paquets de 10 gâteaux, et 5 gâteaux tout seuls. Combien de gâteaux ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_mixte&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce1",
+      "tags": [
+        "deux étapes",
+        "multiplication puis addition",
+        "cuisinier",
+        "samoussas",
+        "fleurs",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Sur le balcon, 4 pots. Dans chaque pot, 3 fleurs. J'en cueille 2 pour maman. Combien de fleurs restent dans les pots ?",
+          "choix": [
+            "12",
+            "5",
+            "10"
+          ],
+          "reponse": 2,
+          "explication": "4 × 3, 12. Puis 12 − 2, 10 fleurs. A, c'était seulement la première étape !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-schema",
+      "pas_avant": "2027-11-19",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_schema",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-paysage-miniature.png",
+      "titre": "Les carreaux du carreleur : un schéma pour comprendre — Ti Margo — épisode 7 · Maths CE1",
+      "accroche": "Je regarde Malik, le carreleur. Il doit poser 48 carreaux. Il en a déjà posé 30. Combien lui en reste-t-il à poser ?\n\nDans cette vidéo :\n• le tout en haut, les parts en dessous\n• le point d'interrogation sur le tout ? : J'ajoute\n• sur une part ? : J'enlève\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_schema&display=simple\n\n🦎 Épisode 7 de la série Les problèmes de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les carreaux du carreleur"
+        ],
+        [
+          "00:14",
+          "Une barre pour le tout"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "schéma",
+        "schéma en barre",
+        "le tout et les parts",
+        "carreleur",
+        "moutons",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Malik pose 25 carreaux blancs et 16 carreaux bleus. Combien en tout ? Où je mets le point d'interrogation ?",
+          "choix": [
+            "sur le tout",
+            "sur une part",
+            "nulle part"
+          ],
+          "reponse": 0,
+          "explication": "Je connais les 2 parts. Je cherche le tout. 25 + 16, 41 carreaux."
+        },
+        {
+          "t": "01:18",
+          "question": "Malik a 60 carreaux. 22 sont gris, les autres sont verts. Combien de verts ? Quel calcul ?",
+          "choix": [
+            "60 + 22",
+            "22 − 60",
+            "60 − 22"
+          ],
+          "reponse": 2,
+          "explication": "Le point d'interrogation est sur une part : j'enlève. 60 − 22, 38 carreaux verts."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-schema-short",
+      "pas_avant": "2027-11-19",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_schema",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce1-schema",
+      "fichier": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-short.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-schema/eleveai-maths-margo-prob-ce1-schema-short-miniature.png",
+      "titre": "Les moutons du berger : un schéma pour comprendre — CE1 #Shorts",
+      "accroche": "Le berger a 50 moutons. 34 sont dans le pré. Les autres sont dans la bergerie. Je fais mon dessin.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : fais le dessin ! 18 voitures rouges et 21 voitures bleues. Combien de voitures en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_schema&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce1",
+      "tags": [
+        "schéma",
+        "schéma en barre",
+        "le tout et les parts",
+        "carreleur",
+        "moutons",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Le berger a 50 moutons. 34 sont dans le pré. Les autres sont dans la bergerie. Je fais mon dessin. Combien de moutons dans la bergerie ?",
+          "choix": [
+            "84",
+            "16",
+            "24"
+          ],
+          "reponse": 1,
+          "explication": "Le point d'interrogation est sur une part. 50 − 34, 16 moutons. Bêê !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-reponse",
+      "pas_avant": "2027-11-20",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_reponse",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-paysage-miniature.png",
+      "titre": "Les boutons de la couturière : une phrase avec l'unité — Ti Margo — épisode 8 · Maths CE1",
+      "accroche": "Je suis chez Yasmine, la couturière. Elle a 40 boutons. Elle en coud 15 sur une veste. Combien de boutons lui reste-t-il ?\n\nDans cette vidéo :\n• après le calcul, j'écris une phrase\n• elle reprend les mots de la question, et elle dit l'unité\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_reponse&display=simple\n\n🦎 Épisode 8 de la série Les problèmes de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les boutons de la couturière"
+        ],
+        [
+          "00:14",
+          "40 − 15 = 25"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "Question 2"
+        ],
+        [
+          "01:57",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "phrase réponse",
+        "unité",
+        "répondre par une phrase",
+        "couturière",
+        "boutons",
+        "livre",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Yasmine a un ruban de 80 centimètres. Elle en utilise 30. Quelle est la bonne réponse ?",
+          "choix": [
+            "Il reste 50 rubans.",
+            "Il reste 50 cm de ruban.",
+            "Elle a utilisé 50 cm."
+          ],
+          "reponse": 1,
+          "explication": "80 − 30, 50. On mesure le ruban : l'unité, ce sont des centimètres."
+        },
+        {
+          "t": "01:18",
+          "question": "Une robe coûte 30 euros. Un foulard coûte 8 euros. Une cliente achète les 2. Quelle est la bonne réponse ?",
+          "choix": [
+            "Elle paie 38 €.",
+            "38.",
+            "Elle paie 38 robes."
+          ],
+          "reponse": 0,
+          "explication": "30 + 8, 38. Une phrase, et la bonne unité : des euros."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-reponse-short",
+      "pas_avant": "2027-11-20",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_reponse",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce1-reponse",
+      "fichier": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-short.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-reponse/eleveai-maths-margo-prob-ce1-reponse-short-miniature.png",
+      "titre": "Les pages de mon livre : une phrase avec l'unité — CE1 #Shorts",
+      "accroche": "Mon livre a 60 pages. J'en ai lu 20. Combien de pages me reste-t-il à lire ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dans ta trousse, 10 crayons. Tu en prêtes 3. Dis la phrase réponse à voix haute, ou écris-la en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_reponse&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce1",
+      "tags": [
+        "phrase réponse",
+        "unité",
+        "répondre par une phrase",
+        "couturière",
+        "boutons",
+        "livre",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Mon livre a 60 pages. J'en ai lu 20. Combien de pages me reste-t-il à lire ? Quelle est la bonne réponse ?",
+          "choix": [
+            "Il me reste 40 livres.",
+            "J'ai lu 40 pages.",
+            "Il me reste 40 pages à lire."
+          ],
+          "reponse": 2,
+          "explication": "60 − 20, 40. La phrase reprend la question, et dit l'unité : des pages."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-defi",
+      "pas_avant": "2027-11-21",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-paysage-miniature.png",
+      "titre": "Les défis du garage : des problèmes à étapes — Ti Margo — épisode 9 · Maths CE1",
+      "accroche": "Je suis au garage avec Zoé, la mécanicienne. Aujourd'hui, des défis !\n\nDans cette vidéo :\n• un défi ?\n• je lis 2 fois, je dessine, je calcule étape par étape\n• puis je réponds par une phrase, avec l'unité\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_defi&display=simple\n\n🦎 Épisode 9 de la série Les problèmes de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les défis du garage"
+        ],
+        [
+          "00:20",
+          "La méthode du défi"
+        ],
+        [
+          "00:31",
+          "Défi 2 : les 36 boulons"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "plusieurs étapes",
+        "mécanicienne",
+        "garage",
+        "pattes",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Dans le garage, 6 motos et 4 voitures. Combien de roues en tout ?",
+          "choix": [
+            "10",
+            "40",
+            "28"
+          ],
+          "reponse": 2,
+          "explication": "6 × 2, 12 roues de motos. 4 × 4, 16 roues de voitures. 12 + 16, 28 roues."
+        },
+        {
+          "t": "01:23",
+          "question": "Zoé a 50 euros. Elle achète 3 bidons d'huile à 10 euros. Combien lui reste-t-il ?",
+          "choix": [
+            "30 €",
+            "20 €",
+            "47 €"
+          ],
+          "reponse": 1,
+          "explication": "3 × 10, 30 euros. 50 − 30, 20. Il lui reste 20 euros."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce1-defi-short",
+      "pas_avant": "2027-11-21",
+      "notionId": "probleme",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_probleme_defi",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce1-defi",
+      "fichier": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-defi/eleveai-maths-margo-prob-ce1-defi-short-miniature.png",
+      "titre": "Les pattes du pré : des problèmes à étapes — CE1 #Shorts",
+      "accroche": "Dans le pré, 3 vaches et 4 poules.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 2 araignées et 3 chats. Combien de pattes en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=probleme&microId=ce1_probleme_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce1",
+      "tags": [
+        "défi",
+        "plusieurs étapes",
+        "mécanicienne",
+        "garage",
+        "pattes",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Dans le pré, 3 vaches et 4 poules. Combien de pattes en tout ?",
+          "choix": [
+            "20",
+            "7",
+            "14"
+          ],
+          "reponse": 0,
+          "explication": "3 × 4, 12 pattes de vaches. 4 × 2, 8 pattes de poules. 12 + 8, 20 pattes !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-operation",
+      "pas_avant": "2027-11-22",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_choisir_operation",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-paysage-miniature.png",
+      "titre": "Les letchis de l'agricultrice : quelle opération ? — Ti Margo — épisode 1 · Maths CE2",
+      "accroche": "Je cueille des letchis avec Nadia, l'agricultrice. Elle range 48 letchis par paquets de 6. Combien de paquets ?\n\nDans cette vidéo :\n• avant de calculer, je choisis l'opération\n• réunir, enlever, des groupes pareils, ou partager : c'est l'histoire qui me le dit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_choisir_operation&display=simple\n\n🦎 Épisode 1 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les letchis de l'agricultrice"
+        ],
+        [
+          "00:12",
+          "Des paquets pareils : une division"
+        ],
+        [
+          "00:23",
+          "Les 4 opérations"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "choisir l'opération",
+        "quatre opérations",
+        "division",
+        "partage",
+        "agricultrice",
+        "letchis",
+        "biscuits",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Nadia remplit 7 cagettes. Dans chaque cagette, 9 ananas. Combien d'ananas ? Quelle opération ?",
+          "choix": [
+            "une addition",
+            "une division",
+            "une multiplication"
+          ],
+          "reponse": 2,
+          "explication": "7 groupes pareils de 9. 7 × 9, 63 ananas."
+        },
+        {
+          "t": "01:22",
+          "question": "Nadia a 120 bananes. Elle en vend 45. Combien lui en reste-t-il ? Quelle opération ?",
+          "choix": [
+            "une soustraction",
+            "une multiplication",
+            "une addition"
+          ],
+          "reponse": 0,
+          "explication": "Elle en vend : il y en a moins. 120 − 45, 75 bananes."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-operation-short",
+      "pas_avant": "2027-11-22",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_choisir_operation",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-operation",
+      "fichier": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-short.mp4",
+      "miniature": "ce2/maths/ti-margo/01-ce2-operation/eleveai-maths-margo-prob-ce2-operation-short-miniature.png",
+      "titre": "Les biscuits partagés : quelle opération ? — CE2 #Shorts",
+      "accroche": "30 biscuits pour 5 copains. Chacun en aura autant.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 4 bus de 20 élèves. Quelle opération pour trouver le nombre d'élèves ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_choisir_operation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "choisir l'opération",
+        "quatre opérations",
+        "division",
+        "partage",
+        "agricultrice",
+        "letchis",
+        "biscuits",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "30 biscuits pour 5 copains. Chacun en aura autant. Quelle opération pour savoir combien chacun en a ?",
+          "choix": [
+            "une multiplication",
+            "une division",
+            "une addition"
+          ],
+          "reponse": 1,
+          "explication": "On partage : c'est une division. 30 ÷ 5, 6 biscuits chacun."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-une-etape",
+      "pas_avant": "2027-11-23",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_une_etape",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-paysage-miniature.png",
+      "titre": "Les plants du pépiniériste : le tout et les parts — Ti Margo — épisode 2 · Maths CE2",
+      "accroche": "Je suis chez Théo, le pépiniériste. Il a 150 plants : des citronniers et des orangers. 90 sont des citronniers. Combien d'orangers ?\n\nDans cette vidéo :\n• je cherche le tout ?\n• j'ajoute les parts\n• je cherche une part ? : J'enlève\n• puis je vérifie : les parts refont le tout\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_une_etape&display=simple\n\n🦎 Épisode 2 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les plants du pépiniériste"
+        ],
+        [
+          "00:15",
+          "Le tout et les parts"
+        ],
+        [
+          "00:25",
+          "150 − 90 = 60 orangers"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "Question 2"
+        ],
+        [
+          "01:55",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "parties-tout",
+        "une étape",
+        "le tout et les parts",
+        "pépiniériste",
+        "plants",
+        "voitures",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Théo vend 75 plants le samedi, et 48 le dimanche. Combien de plants en tout ?",
+          "choix": [
+            "123",
+            "27",
+            "113"
+          ],
+          "reponse": 0,
+          "explication": "On cherche le tout : on réunit. 75 + 48, 123 plants."
+        },
+        {
+          "t": "01:18",
+          "question": "Dans la serre, 200 pots. 130 sont remplis de terre. Combien de pots sont vides ?",
+          "choix": [
+            "330",
+            "70",
+            "170"
+          ],
+          "reponse": 1,
+          "explication": "Je cherche une part. 200 − 130, 70 pots vides."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-une-etape-short",
+      "pas_avant": "2027-11-23",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_une_etape",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-une-etape",
+      "fichier": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-short.mp4",
+      "miniature": "ce2/maths/ti-margo/02-ce2-une-etape/eleveai-maths-margo-prob-ce2-une-etape-short-miniature.png",
+      "titre": "Les voitures du parking : le tout et les parts — CE2 #Shorts",
+      "accroche": "Sur le parking, 80 voitures : des rouges et des grises. 35 sont rouges.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 60 oiseaux sur 2 arbres. 28 sont sur le premier. Combien sur le deuxième ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_une_etape&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "parties-tout",
+        "une étape",
+        "le tout et les parts",
+        "pépiniériste",
+        "plants",
+        "voitures",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Sur le parking, 80 voitures : des rouges et des grises. 35 sont rouges. Combien de voitures grises ?",
+          "choix": [
+            "115",
+            "55",
+            "45"
+          ],
+          "reponse": 2,
+          "explication": "Je cherche une part : j'enlève. 80 − 35, 45 voitures grises."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-comparaison",
+      "pas_avant": "2027-11-24",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_comparaison",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-paysage-miniature.png",
+      "titre": "Les colis de la livreuse : de plus ou de moins ? — Ti Margo — épisode 3 · Maths CE2",
+      "accroche": "Je suis dans le camion de Sam, la livreuse. Lundi, elle livre 112 colis. Mardi, elle en livre 25 de moins. Combien de colis mardi ?\n\nDans cette vidéo :\n• je cherche d'abord qui en a le plus\n• je cherche le plus grand ? : J'ajoute\n• le plus petit ? : J'enlève\n• l'écart ?\n• je fais la différence\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_comparaison&display=simple\n\n🦎 Épisode 3 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les colis de la livreuse"
+        ],
+        [
+          "00:15",
+          "Qui en a le plus ?"
+        ],
+        [
+          "00:30",
+          "Attention au piège"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:25",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparaison",
+        "de plus",
+        "de moins",
+        "livreuse",
+        "colis",
+        "timbres",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Mercredi, Sam livre 95 colis. C'est 30 de moins que jeudi. Combien de colis jeudi ?",
+          "choix": [
+            "65",
+            "125",
+            "30"
+          ],
+          "reponse": 1,
+          "explication": "Mercredi, c'est moins que jeudi. Donc jeudi, c'est plus : j'ajoute. 95 + 30, 125 colis."
+        },
+        {
+          "t": "01:25",
+          "question": "Sam a 140 colis dans son camion. Son collègue en a 90. Combien Sam en a-t-elle de plus ?",
+          "choix": [
+            "230",
+            "90",
+            "50"
+          ],
+          "reponse": 2,
+          "explication": "Je cherche l'écart. 140 − 90, 50 colis de plus."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-comparaison-short",
+      "pas_avant": "2027-11-24",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_comparaison",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-comparaison",
+      "fichier": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-short.mp4",
+      "miniature": "ce2/maths/ti-margo/03-ce2-comparaison/eleveai-maths-margo-prob-ce2-comparaison-short-miniature.png",
+      "titre": "Les timbres de papi : de plus ou de moins ? — CE2 #Shorts",
+      "accroche": "Papi a 120 timbres. C'est 40 de plus que mamie.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un chien pèse 30 kilos. Le chat pèse 26 kilos de moins. Combien pèse le chat ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_comparaison&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "comparaison",
+        "de plus",
+        "de moins",
+        "livreuse",
+        "colis",
+        "timbres",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Papi a 120 timbres. C'est 40 de plus que mamie. Combien de timbres a mamie ?",
+          "choix": [
+            "80",
+            "160",
+            "40"
+          ],
+          "reponse": 0,
+          "explication": "C'est papi qui en a le plus. Mamie en a moins. 120 − 40, 80 timbres."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-deux-etapes",
+      "pas_avant": "2027-11-25",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_deux_etapes",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-paysage-miniature.png",
+      "titre": "Les ampoules de l'électricienne : un problème en deux étapes — Ti Margo — épisode 4 · Maths CE2",
+      "accroche": "Je suis avec Léa, l'électricienne. Dans sa camionnette, 200 ampoules. Elle en pose 60 dans une école, puis 80 dans un gymnase. Combien lui en reste-t-il ?\n\nDans cette vidéo :\n• je cherche ce que je dois savoir d'abord\n• je le calcule : c'est l'étape un\n• puis je m'en sers : c'est l'étape 2\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_deux_etapes&display=simple\n\n🦎 Épisode 4 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les ampoules de l'électricienne"
+        ],
+        [
+          "00:17",
+          "Étape 1 : 200 − 60 = 140"
+        ],
+        [
+          "00:32",
+          "Une autre façon"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "deux étapes",
+        "problème à étapes",
+        "électricienne",
+        "ampoules",
+        "bateau",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Léa a 120 mètres de câble. Elle en achète 50, puis elle en utilise 90. Combien de mètres lui reste-t-il ?",
+          "choix": [
+            "80",
+            "170",
+            "260"
+          ],
+          "reponse": 0,
+          "explication": "Étape un : 120 + 50, 170. Étape 2 : 170 − 90, 80 mètres. B, on s'est arrêté trop tôt !"
+        },
+        {
+          "t": "01:32",
+          "question": "Le matin, Léa pose 45 prises. L'après-midi, 25 de plus que le matin. Combien de prises dans la journée ?",
+          "choix": [
+            "70",
+            "90",
+            "115"
+          ],
+          "reponse": 2,
+          "explication": "Étape un, l'après-midi : 45 + 25, 70. Étape 2, la journée : 45 + 70, 115 prises. A, c'était seulement l'après-midi !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-deux-etapes-short",
+      "pas_avant": "2027-11-25",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_deux_etapes",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-deux-etapes",
+      "fichier": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-short.mp4",
+      "miniature": "ce2/maths/ti-margo/04-ce2-deux-etapes/eleveai-maths-margo-prob-ce2-deux-etapes-short-miniature.png",
+      "titre": "Les passagers du bateau : un problème en deux étapes — CE2 #Shorts",
+      "accroche": "Sur le bateau, 85 passagers. À l'arrêt, 30 descendent, et 15 montent.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : j'ai 100 images. J'en donne 20, puis j'en reçois 40. Combien d'images ai-je ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_deux_etapes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "deux étapes",
+        "problème à étapes",
+        "électricienne",
+        "ampoules",
+        "bateau",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Sur le bateau, 85 passagers. À l'arrêt, 30 descendent, et 15 montent. Combien de passagers maintenant ?",
+          "choix": [
+            "55",
+            "70",
+            "130"
+          ],
+          "reponse": 1,
+          "explication": "85 − 30, 55. Puis 55 + 15, 70 passagers. A, c'était seulement la première étape !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-trois-etapes",
+      "pas_avant": "2027-11-26",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_trois_etapes",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-paysage-miniature.png",
+      "titre": "Le repas des singes : un problème en trois étapes — Ti Margo — épisode 5 · Maths CE2",
+      "accroche": "Je suis au zoo avec Maya, la soigneuse. Pour les singes : 4 seaux de 12 bananes, et 15 pommes. Les singes mangent 40 fruits. Combien de fruits reste-t-il ?\n\nDans cette vidéo :\n• l'histoire est longue ?\n• je la coupe en étapes\n• chaque étape part du résultat d'avant\n• et je vérifie que j'ai répondu à la question\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_trois_etapes&display=simple\n\n🦎 Épisode 5 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le repas des singes"
+        ],
+        [
+          "00:16",
+          "Étape 1 : 4 × 12 = 48"
+        ],
+        [
+          "00:31",
+          "Étape 3 : 63 − 40 = 23"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:09",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "trois étapes",
+        "problème à étapes",
+        "soigneuse",
+        "zoo",
+        "singes",
+        "cookies",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Pour les girafes, Maya a 5 bottes de 20 branches. Elle en ajoute 10. Les girafes en mangent 30. Combien de branches reste-t-il ?",
+          "choix": [
+            "110",
+            "80",
+            "70"
+          ],
+          "reponse": 1,
+          "explication": "5 × 20, 100. 100 + 10, 110. 110 − 30, 80 branches. A, on s'est arrêté trop tôt !"
+        },
+        {
+          "t": "01:26",
+          "question": "3 classes de 25 élèves visitent le zoo. 5 élèves sont absents. 2 parents viennent en plus. Combien de visiteurs ?",
+          "choix": [
+            "72",
+            "75",
+            "82"
+          ],
+          "reponse": 0,
+          "explication": "3 × 25, 75. Moins 5, 70. Plus 2, 72 visiteurs."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-trois-etapes-short",
+      "pas_avant": "2027-11-26",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_trois_etapes",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-trois-etapes",
+      "fichier": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-short.mp4",
+      "miniature": "ce2/maths/ti-margo/05-ce2-trois-etapes/eleveai-maths-margo-prob-ce2-trois-etapes-short-miniature.png",
+      "titre": "Les cookies de la vente : un problème en trois étapes — CE2 #Shorts",
+      "accroche": "Pour la vente, j'ai 3 plaques de 10 cookies. J'en vends 12. Puis ma sœur en apporte 5.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 2 boîtes de 6 œufs. J'en casse 3, puis j'en achète 10. Combien d'œufs ai-je ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_trois_etapes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "trois étapes",
+        "problème à étapes",
+        "soigneuse",
+        "zoo",
+        "singes",
+        "cookies",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Pour la vente, j'ai 3 plaques de 10 cookies. J'en vends 12. Puis ma sœur en apporte 5. Combien de cookies ai-je maintenant ?",
+          "choix": [
+            "18",
+            "47",
+            "23"
+          ],
+          "reponse": 2,
+          "explication": "3 × 10, 30. Moins 12, 18. Plus 5, 23 cookies. A, on a oublié la dernière étape !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-fois-plus",
+      "pas_avant": "2027-11-27",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_comparaison_multiplicative",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-paysage-miniature.png",
+      "titre": "Les arbres de la forestière : « fois plus » — Ti Margo — épisode 6 · Maths CE2",
+      "accroche": "Je suis en forêt avec Anna, la forestière. Cette année, elle plante 6 chênes. Elle plante 3 fois plus de sapins. Combien de sapins ?\n\nDans cette vidéo :\n• 3 fois plus, je multiplie par 3\n• 3 de plus, j'ajoute 3\n• je dessine les barres pour ne pas me tromper\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_comparaison_multiplicative&display=simple\n\n🦎 Épisode 6 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les arbres de la forestière"
+        ],
+        [
+          "00:14",
+          "Je dessine 3 fois la barre"
+        ],
+        [
+          "00:27",
+          "3 fois plus, pas 3 de plus"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "01:55",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fois plus",
+        "comparaison multiplicative",
+        "forestière",
+        "arbres",
+        "billes",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Anna voit 4 cerfs. Elle voit 5 fois plus d'oiseaux. Combien d'oiseaux ?",
+          "choix": [
+            "9",
+            "4",
+            "20"
+          ],
+          "reponse": 2,
+          "explication": "5 fois plus : 5 × 4, 20 oiseaux. A, c'était 5 de plus : ce n'est pas ça !"
+        },
+        {
+          "t": "01:16",
+          "question": "Anna ramasse 20 pommes de pin. C'est 2 fois plus que moi. Combien en ai-je ramassé ?",
+          "choix": [
+            "40",
+            "10",
+            "18"
+          ],
+          "reponse": 1,
+          "explication": "C'est Anna qui en a le plus. Moi, j'en ai 2 fois moins. 20 ÷ 2, 10. Je vérifie : 2 × 10, 20."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-fois-plus-short",
+      "pas_avant": "2027-11-27",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_comparaison_multiplicative",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-fois-plus",
+      "fichier": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-short.mp4",
+      "miniature": "ce2/maths/ti-margo/06-ce2-fois-plus/eleveai-maths-margo-prob-ce2-fois-plus-short-miniature.png",
+      "titre": "Les billes de mon frère : « fois plus » — CE2 #Shorts",
+      "accroche": "Mon petit frère a 7 billes. Moi, j'en ai 4 fois plus.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une fourmi porte 2 miettes. Un scarabée en porte 3 fois plus. Combien de miettes pour le scarabée ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_comparaison_multiplicative&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "fois plus",
+        "comparaison multiplicative",
+        "forestière",
+        "arbres",
+        "billes",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon petit frère a 7 billes. Moi, j'en ai 4 fois plus. Combien de billes ai-je ?",
+          "choix": [
+            "28",
+            "11",
+            "7"
+          ],
+          "reponse": 0,
+          "explication": "4 fois plus : 4 × 7, 28 billes. B, c'était 4 de plus !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-tableau",
+      "pas_avant": "2027-11-28",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_produit_cartesien",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-paysage-miniature.png",
+      "titre": "Les tenues de la costumière : compter toutes les façons — Ti Margo — épisode 7 · Maths CE2",
+      "accroche": "Au théâtre, Clémence, la costumière, habille les acteurs. Elle a 3 chapeaux, et 2 capes. Combien de tenues différentes peut-elle faire ?\n\nDans cette vidéo :\n• pour trouver toutes les façons, je fais un tableau\n• chaque case, c'est une possibilité\n• je multiplie les lignes par les colonnes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_produit_cartesien&display=simple\n\n🦎 Épisode 7 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tenues de la costumière"
+        ],
+        [
+          "00:14",
+          "Un tableau"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "produit cartésien",
+        "tableau",
+        "toutes les façons",
+        "costumière",
+        "glaces",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Clémence a 4 robes et 3 paires de chaussures. Une robe et une paire : combien de tenues différentes ?",
+          "choix": [
+            "7",
+            "12",
+            "4"
+          ],
+          "reponse": 1,
+          "explication": "4 colonnes, 3 lignes. 4 × 3, 12 tenues. A, on a ajouté : ce n'est pas ça !"
+        },
+        {
+          "t": "01:15",
+          "question": "À l'entracte, on vend 3 sortes de jus et 5 sortes de gâteaux. Un jus et un gâteau : combien de goûters différents ?",
+          "choix": [
+            "8",
+            "5",
+            "15"
+          ],
+          "reponse": 2,
+          "explication": "3 lignes de 5 cases. 3 × 5, 15 goûters."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-tableau-short",
+      "pas_avant": "2027-11-28",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_produit_cartesien",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-tableau",
+      "fichier": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-short.mp4",
+      "miniature": "ce2/maths/ti-margo/07-ce2-tableau/eleveai-maths-margo-prob-ce2-tableau-short-miniature.png",
+      "titre": "Les glaces du glacier : compter toutes les façons — CE2 #Shorts",
+      "accroche": "Chez le glacier, 4 parfums, et 2 sortes de cornets. Une boule, un cornet.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 t-shirts et 3 pantalons. Combien de tenues différentes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_produit_cartesien&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "produit cartésien",
+        "tableau",
+        "toutes les façons",
+        "costumière",
+        "glaces",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Chez le glacier, 4 parfums, et 2 sortes de cornets. Une boule, un cornet. Combien de glaces différentes ?",
+          "choix": [
+            "8",
+            "6",
+            "2"
+          ],
+          "reponse": 0,
+          "explication": "4 parfums, 2 cornets. 4 × 2, 8 glaces. B, c'était 4 + 2 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-schema",
+      "pas_avant": "2027-11-29",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_schema_barre",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-paysage-miniature.png",
+      "titre": "Les confitures de Léna : le schéma en barres — Ti Margo — épisode 8 · Maths CE2",
+      "accroche": "Je suis chez Léna, qui fait de la confiture. Elle a rempli 180 pots : abricot, fraise et prune. 60 d'abricot, 50 de fraise. Combien de pots de prune ?\n\nDans cette vidéo :\n• le tout en haut, les parts en dessous\n• le point d'interrogation me dit quoi chercher\n• des parts pareilles ?\n• je multiplie\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_schema_barre&display=simple\n\n🦎 Épisode 8 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les confitures de Léna"
+        ],
+        [
+          "00:17",
+          "Une barre : le tout, 180"
+        ],
+        [
+          "00:31",
+          "60 + 50 = 110, puis 180 − 110"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:02",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "schéma en barres",
+        "le tout et les parts",
+        "confiture",
+        "pots",
+        "cartes",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Léna remplit 3 cartons de 40 pots. Combien de pots ? Le schéma : 3 parts pareilles de 40. Quel calcul ?",
+          "choix": [
+            "40 + 3",
+            "40 − 3",
+            "3 × 40"
+          ],
+          "reponse": 2,
+          "explication": "3 parts pareilles : je multiplie. 3 × 40, 120 pots."
+        },
+        {
+          "t": "01:22",
+          "question": "Léna a 100 pots. Elle en vend 65. Combien lui en reste-t-il ? Où je mets le point d'interrogation ?",
+          "choix": [
+            "sur une part",
+            "sur le tout",
+            "nulle part"
+          ],
+          "reponse": 0,
+          "explication": "Le tout, 100, je le connais. Je cherche une part. 100 − 65, 35 pots."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-schema-short",
+      "pas_avant": "2027-11-29",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_schema_barre",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-schema",
+      "fichier": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-short.mp4",
+      "miniature": "ce2/maths/ti-margo/08-ce2-schema/eleveai-maths-margo-prob-ce2-schema-short-miniature.png",
+      "titre": "Les cartes de mon album : le schéma en barres — CE2 #Shorts",
+      "accroche": "Dans mon album, 90 cartes : des animaux et des voitures. 55 sont des animaux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : fais le schéma ! 60 bonbons, partagés en deux parts pareilles. Combien dans chaque part ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_schema_barre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "schéma en barres",
+        "le tout et les parts",
+        "confiture",
+        "pots",
+        "cartes",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Dans mon album, 90 cartes : des animaux et des voitures. 55 sont des animaux. Combien de cartes de voitures ?",
+          "choix": [
+            "145",
+            "35",
+            "45"
+          ],
+          "reponse": 1,
+          "explication": "Le point d'interrogation est sur une part. 90 − 55, 35 cartes. Vroum !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-verifier",
+      "pas_avant": "2027-11-30",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_verifier",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-paysage-miniature.png",
+      "titre": "La machine de l'épicière : vérifier un résultat — Ti Margo — épisode 9 · Maths CE2",
+      "accroche": "Chez Fatou, l'épicière. Elle a 48 boîtes de conserve. Elle en reçoit 31. La machine dit : 179. C'est possible ?\n\nDans cette vidéo :\n• avant de répondre, je me demande : c'est possible ?\n• je calcule en gros\n• j'ajoute : plus qu'au début\n• j'enlève : moins\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_verifier&display=simple\n\n🦎 Épisode 9 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "La machine de l'épicière"
+        ],
+        [
+          "00:16",
+          "Je calcule en gros"
+        ],
+        [
+          "00:29",
+          "179 ? Beaucoup trop !"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "02:05",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "vérifier un résultat",
+        "ordre de grandeur",
+        "calcul en gros",
+        "épicière",
+        "chat",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Fatou a 120 pommes. Elle en vend 39. Quelle réponse est possible ?",
+          "choix": [
+            "81",
+            "159",
+            "9"
+          ],
+          "reponse": 0,
+          "explication": "Elle vend : il en reste moins, mais pas presque rien. En gros, 120 − 40, 80. 120 − 39, 81."
+        },
+        {
+          "t": "01:30",
+          "question": "Un enfant a 7 ans. Quel âge peut avoir sa maman ?",
+          "choix": [
+            "3 ans",
+            "35 ans",
+            "300 ans"
+          ],
+          "reponse": 1,
+          "explication": "3 ans, c'est plus jeune que son enfant. 300 ans, personne ne vit aussi longtemps. 35 ans, c'est possible !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-verifier-short",
+      "pas_avant": "2027-11-30",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_verifier",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-verifier",
+      "fichier": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-short.mp4",
+      "miniature": "ce2/maths/ti-margo/09-ce2-verifier/eleveai-maths-margo-prob-ce2-verifier-short-miniature.png",
+      "titre": "Le chat de deux cents kilos : vérifier un résultat — CE2 #Shorts",
+      "accroche": "Mon copain dit : mon chat pèse 200 kilos !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 60 − 29. Un copain trouve 89. C'est possible ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_verifier&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "vérifier un résultat",
+        "ordre de grandeur",
+        "calcul en gros",
+        "épicière",
+        "chat",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Mon copain dit : mon chat pèse 200 kilos ! Combien peut peser un chat ?",
+          "choix": [
+            "200 kg",
+            "40 kg",
+            "4 kg"
+          ],
+          "reponse": 2,
+          "explication": "200 kilos, c'est le poids d'une vache. 40 kilos, un grand chien. Un chat, environ 4 kilos !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-defi",
+      "pas_avant": "2027-12-01",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_defi",
+      "type": "longue",
+      "fichier": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-paysage.mp4",
+      "miniature": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-paysage-miniature.png",
+      "titre": "Les défis du concert : des problèmes à étapes — Ti Margo — épisode 10 · Maths CE2",
+      "accroche": "Ce soir, un concert ! J'aide Noé, le technicien du son. Il a des défis pour moi !\n\nDans cette vidéo :\n• un défi ?\n• je lis 2 fois, je dessine, je calcule étape par étape\n• et je vérifie que ma réponse est possible\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_defi&display=simple\n\n🦎 Épisode 10 de la série Les problèmes de Ti Margo d'EleveAI, en CE2.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les défis du concert"
+        ],
+        [
+          "00:10",
+          "Défi 1 : 6 × 20 = 120 chaises"
+        ],
+        [
+          "00:30",
+          "Défi 2 : les spectateurs"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "plusieurs étapes",
+        "concert",
+        "technicien du son",
+        "kermesse",
+        "gâteaux",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Noé a 5 rouleaux de 30 mètres de câble. Il en utilise 80 mètres. Combien de mètres lui reste-t-il ?",
+          "choix": [
+            "150",
+            "70",
+            "25"
+          ],
+          "reponse": 1,
+          "explication": "5 × 30, 150 mètres. 150 − 80, 70 mètres. A, c'était seulement la première étape !"
+        },
+        {
+          "t": "01:26",
+          "question": "48 bouteilles d'eau, rangées par packs de 6. Les musiciens boivent 2 packs. Combien de packs reste-t-il ?",
+          "choix": [
+            "6",
+            "8",
+            "46"
+          ],
+          "reponse": 0,
+          "explication": "48 ÷ 6, 8 packs. 8 − 2, 6 packs."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-prob-ce2-defi-short",
+      "pas_avant": "2027-12-01",
+      "notionId": "probleme",
+      "classe": "ce2",
+      "ceinture": "blanche",
+      "serie": "Maths CE2",
+      "microId": "ce2_probleme_defi",
+      "type": "short",
+      "renvoie_vers": "margo-prob-ce2-defi",
+      "fichier": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-short.mp4",
+      "miniature": "ce2/maths/ti-margo/10-ce2-defi/eleveai-maths-margo-prob-ce2-defi-short-miniature.png",
+      "titre": "Les gâteaux de la kermesse : des problèmes à étapes — CE2 #Shorts",
+      "accroche": "Pour la kermesse, j'ai 4 plateaux de 9 gâteaux. J'en vends 20.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 équipes de 8 joueurs. 2 joueurs partent. Combien de joueurs restent ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #problemes #ce2",
+      "tags": [
+        "défi",
+        "plusieurs étapes",
+        "concert",
+        "technicien du son",
+        "kermesse",
+        "gâteaux",
+        "problème",
+        "résoudre un problème",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE2",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Pour la kermesse, j'ai 4 plateaux de 9 gâteaux. J'en vends 20. Combien de gâteaux me reste-t-il ?",
+          "choix": [
+            "36",
+            "56",
+            "16"
+          ],
+          "reponse": 2,
+          "explication": "4 × 9, 36. 36 − 20, 16 gâteaux. A, c'était seulement la première étape !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "cuisine"
+      ]
     }
   ]
 }
