@@ -39,6 +39,9 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   Notes, consignes, durées, hd.sh, md2json-ent.py : `side-session-notes/local_fff498f8-…/ce1-fin/`.
 - [ ] Lot 1 : trois filles (01-04, 05-08, 09-13) PROPOSÉES en cartes (l'app refusait de les lancer : 5 sessions déjà au travail) :
   task_023e36f3, task_fb7ab6b0, task_56e03439 → Frédéric les lance d'un clic, ou la mère `start_session` avec `proposal_id`.
+  ↳ 30/11 16 h : filles 01-04 (local_7c5688f0) et 05-08 (local_3187c942) AU TRAVAIL ; 09-13 (local_12c365a3) EN PAUSE (2 filles au plus),
+    à relancer quand l'une des deux a fini. Mère relevée : local_38684568. Branchement préparé dans `ce1-fin/branchement/`
+    (lire_script, extraire, instants, entrees, brancher, finir : copie adaptée de `prob/branchement/` ; R2 `ce1/maths/ti-margo/<num>-ce1-<ep>/`, notion `nombre_entier`).
   Avancement : `ce1-fin/filles-etat-lot1.md`. Puis branchement (recette `prob/reprise-mere.md` § Branchement, scripts `prob/branchement/`).
 - [x] 30/11 : voix du lot 2 (fractions, 13 micros, 13 A / 13 B / 13 C) écrites, SOUMISES à Frédéric. ⛔ Aucun WAV avant son « go ».
   Ensuite : adapter `ce1-fin/md2json-ent.py` (script fractions, préfixe `margo-fra-ce1`), voix.sh, séries, socle, filles.
