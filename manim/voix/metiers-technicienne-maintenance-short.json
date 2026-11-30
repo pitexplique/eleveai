@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Awa, technicienne de maintenance dans une usine. Sur ma ligne, dix machines. Chacune a une chance sur dix de tomber en panne dans la semaine, indépendamment des autres. Si deux machines ou plus lâchent, toute la ligne s'arrête. Je commande des pièces, ou pas ?",
+  "01-calcul": "Le nombre de pannes X suit la loi binomiale de paramètres dix et zéro virgule un. Aucune panne : zéro virgule neuf puissance dix, environ zéro virgule trente-cinq. Une seule panne : dix fois zéro virgule un, fois zéro virgule neuf puissance neuf, environ zéro virgule trente-neuf.",
+  "02-question": "Question ! Quelle est la probabilité que la ligne s'arrête, avec deux pannes ou plus ? A : environ zéro virgule soixante-quatorze. B : environ zéro virgule vingt. C : environ zéro virgule vingt-six. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Un, moins zéro virgule trente-cinq, moins zéro virgule trente-neuf : environ zéro virgule vingt-six. Plus d'une semaine sur quatre ! Je commande les pièces, et je prévois l'entretien.",
+  "03-metier": "Technicienne de maintenance : un bac pro ou un BTS, et on répare des robots, des trains, des éoliennes. On prévoit la panne avant qu'elle arrive.",
+  "04-commentaire": "À toi : avec la même loi, combien de pannes par semaine, en moyenne ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

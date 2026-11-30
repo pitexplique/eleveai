@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Sarah, électricienne. Dans cette cuisine, une ligne protégée à seize ampères. Le client veut brancher un four de trois mille watts et une bouilloire de deux mille watts, en même temps. Ça passe ?",
+  "01-calcul": "Sur une prise de deux cent trente volts, la puissance vaut P égale deux cent trente fois I. C'est une fonction linéaire de l'intensité I. À seize ampères : deux cent trente fois seize, trois mille six cent quatre-vingts watts, au maximum.",
+  "02-question": "Question ! Four et bouilloire ensemble : cinq mille watts. Quelle intensité ? A : environ seize ampères. B : environ vingt-deux ampères. C : environ cinquante ampères. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Cinq mille divisé par deux cent trente : environ vingt-deux ampères. C'est plus que seize : le disjoncteur saute ! Je passe le four sur une ligne à lui.",
+  "03-metier": "Électricienne : un CAP, puis un bac pro, et on équipe des maisons, des hôpitaux, des panneaux solaires. Avec des calculs tous les jours.",
+  "04-commentaire": "À toi : un radiateur de mille cent cinquante watts, sur deux cent trente volts. Combien d'ampères ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
