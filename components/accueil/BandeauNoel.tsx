@@ -29,7 +29,7 @@ export default function BandeauNoel() {
       className="group mx-auto mt-4 flex w-fit max-w-full items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0f1d3a] via-[#173469] to-[#0f1d3a] px-4 py-2 text-white shadow-md ring-1 ring-amber-300/60 transition hover:-translate-y-0.5 hover:ring-amber-300 sm:mt-6 sm:gap-3 sm:px-5"
     >
       <span aria-hidden="true" className="text-lg sm:text-xl">🎄</span>
-      <span className="min-w-0 flex-1 text-sm font-black leading-snug sm:flex-none sm:text-base">
+      <span className="min-w-0 flex-1 text-sm font-black leading-snug lg:flex-none sm:text-base">
         <span className="hidden text-amber-300 sm:inline">Noël avec Ti Margo · </span>
         {accroche}
       </span>

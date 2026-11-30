@@ -26,7 +26,7 @@ export default function TuilesAcces({ className = "" }: { className?: string }) 
     <nav aria-label="Accès directs" className={className}>
       {/* 30/11 : façon Canva (« Explorez les modèles », capture de Frédéric) : tuile pastel,
           le nom à gauche, une grande icône sur une carte inclinée à droite. */}
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+      <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
         {ACCES_DIRECTS.map(({ href, label, Icone, couleur, fond }, i) => (
           <li key={href}>
             <Link
