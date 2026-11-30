@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis du cercle. Roues, rond-point, et figures avec des demi-cercles.",
+  "01-situation": "Voici Yohan. Il travaille dans les travaux publics. Il construit un rond-point et pose les bordures tout autour.",
+  "02-rond-point": "Le rond-point a un diamètre de 20 mètres. La bordure fait le tour : 3 virgule 14 fois 20, 62 virgule 8 mètres.",
+  "03-roue": "Sa brouette a une roue de 50 centimètres de diamètre. En un tour, elle avance de 3 virgule 14 fois 50 : 157 centimètres, soit 1 virgule 57 mètre.",
+  "04-demi-cercle": "Une piste : un carré de 10 mètres de côté, dont un côté est remplacé par un demi-cercle de diamètre 10 mètres. Les 3 côtés droits : 30 mètres. Le demi-cercle : la moitié de 31 virgule 4, 15 virgule 7 mètres. En tout : 45 virgule 7 mètres.",
+  "05-question": "Question ! Une roue de vélo a un diamètre de 70 centimètres. De combien avance le vélo en un tour de roue ? Prends pi égal à 3 virgule 14. A : 140 centimètres. B : 219 virgule 8 centimètres. C : 73 virgule 14 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. En un tour, la roue déroule son périmètre : 3 virgule 14 fois 70, 219 virgule 8 centimètres. Environ 2 virgule 2 mètres.",
+  "06-piege": "Attention au piège ! Dans une figure avec un demi-cercle, on ne compte que la moitié du tour. Et on ne compte pas le diamètre : il est à l'intérieur de la figure.",
+  "07-question": "Question ! Un demi-cercle a un diamètre de 10 mètres. Combien mesure son arc ? A : 15 virgule 7 mètres. B : 31 virgule 4 mètres. C : 5 mètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Le tour entier : 3 virgule 14 fois 10, 31 virgule 4. La moitié : 15 virgule 7 mètres.",
+  "08-defi": "À toi de jouer ! La roue de la brouette avance de 1 virgule 57 mètre à chaque tour. Combien de tours fait-elle pour avancer de 157 mètres ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 1 virgule 57 fois 100, 157. La roue fait 100 tours.",
+  "09-finale": "Ce que tu as appris. Une roue avance de son périmètre à chaque tour. Pour un demi-cercle, on prend la moitié du tour. Dans une figure composée, on additionne seulement les morceaux du bord.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

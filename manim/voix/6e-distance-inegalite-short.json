@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Le goûter est à 50 mètres, tout droit. Mais je connais un raccourci : 30 mètres jusqu'à l'arbre, puis 40 mètres jusqu'au goûter.",
+  "01-calculer": "30 plus 40… 70 mètres. Mon raccourci est plus long ?",
+  "02-question": "Question ! Le chemin par l'arbre peut-il être plus court que la ligne droite ? A : non, jamais. B : oui, si l'arbre est loin. C : oui, quelquefois. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! La ligne droite est toujours le plus court chemin. 30 plus 40, 70 : c'est plus que 50.",
+  "03-ouf": "Le temps de faire mon détour… quelqu'un a mangé mon goûter !",
+  "04-commentaire": "À toi : A C égale 6 mètres et C B égale 9 mètres. Quelle est la plus grande longueur possible pour A B ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

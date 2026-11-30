@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Ma brouette a une roue de 50 centimètres de diamètre. Pour avancer de 157 mètres : 157 divisé par 0 virgule 5, 314 tours !",
+  "01-compter": "Un tour, deux tours… Au 100e tour, je suis déjà arrivé ?",
+  "02-question": "Question ! La roue a 50 centimètres de diamètre. Combien de tours pour avancer de 157 mètres ? A : 314 tours. B : 100 tours. C : 50 tours. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! En un tour, la roue avance de son périmètre, pas de son diamètre : 3 virgule 14 fois 50, 157 centimètres. 1 virgule 57 mètre fois 100, 157 mètres : 100 tours.",
+  "03-ouf": "J'avais compté 214 tours de trop. Pas étonnant que j'aie le tournis !",
+  "04-commentaire": "À toi : une roue a 1 mètre de diamètre. De combien avance-t-elle en 10 tours ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

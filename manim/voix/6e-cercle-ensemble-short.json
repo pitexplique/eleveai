@@ -1,0 +1,9 @@
+{
+  "00-accroche": "L'arroseur mouille tout jusqu'à 3 mètres. Je me mets à 3 mètres pile. Je reste au sec, non ?",
+  "01-attendre": "Le jet tourne… il arrive…",
+  "02-question": "Question ! Ti Margo est à 3 mètres exactement de l'arroseur, qui arrose jusqu'à 3 mètres. Est-il mouillé ? A : oui, il est sur le cercle. B : non, il est dehors. C : non, il faut être au centre. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! À 3 mètres pile, on est sur le cercle, le bord de la zone arrosée. Le jet arrive jusque-là !",
+  "03-ouf": "Tout mouillé… La prochaine fois, je me mets à 4 mètres !",
+  "04-commentaire": "À toi : l'arroseur porte à 5 mètres. Un caillou est à 4 mètres, une fleur à 6 mètres. Lequel est mouillé ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

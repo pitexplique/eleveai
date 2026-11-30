@@ -1,0 +1,39 @@
+# Reprise : FINIR LA 6e en vidéo (série « 6e fin », poste 1, à partir du 30/11/2026)
+
+Mère : session « 6e fin », lancée par le chef d'orchestre `local_fff498f8`. Décision du 30/11 : le poste 1 finit le CP → 6e (mémoire `priorite-poste1-cp-6e.md`), PAS de planche manga. Rien n'est poussé.
+
+## Règle de la 6e
+- **Paysage = vidéo Manim normale** (méthode, 2 questions-pauses de 5 s, piège, défi corrigé, « Ce que tu as appris »).
+- **Short = dessin animé Ti Margo** (règle du 09/11 : dessin animé jusqu'à la 5e ; la paysage en dessin animé ne concerne que CP → CM2). 1 question-pause de 3 s, ceinture blanche, question en commentaire.
+- Fin de toute vidéo : « Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! » (`manim/fin_commune.py`).
+- Voix validées par Frédéric AVANT tout WAV ; 1 HD à la fois (verrou noclobber `side-session-notes/local_b3fb1aff-…/hd-verrou.txt`), ≥ 2,5 Go libres ; commit PAR CHEMIN ; jamais de push.
+
+## ⚠️ Le vrai reste (l'inventaire surcompte)
+`node scripts/inventaire-videos-cm-college.cjs 6e` annonce 71 paysages + 68 shorts, mais il ignore les `aussi.microId` du manifeste (24 micros 6e couvertes par des vidéos CE2 → CM2, voir `REPRISE-6e-perimetre-aire-longueurs.md`). **Vrai reste : 55 paysages + 54 shorts** (script : copie de l'inventaire qui ajoute les `aussi` ; à refaire au besoin, 15 lignes).
+
+## Les lots (ordre : géométrie de la période déc.-janv. d'abord ; aucun chapitre 6e n'est déclaré dans `lib/notion-du-jour.ts` → à confirmer avec Frédéric)
+| Lot | Micros | Vidéos | État |
+|---|---|---|---|
+| 0 | Durées 6e : `duree_calculer`, `duree_decimale`, `duree_probleme` (P + S), `duree_defi` (P), `duree_convertir` (P par `aussi` du 5e `5e-conversion-duree`, à revoir à l'œil) | 5 P + 3 S | voix VALIDÉES le 17/11 (`manim/voix/6e-duree-temps-*.json`, RECAP-durees-cp-6e) ; la série Durées s'est arrêtée au CE1 : à produire ici (commun `manim/scripts/cp/duree_commun.py`) |
+| 1 | `distance_definition`, `distance_milieu`, `distance_inegalite`, `distance_defi` ; `cercle_vocabulaire`, `cercle_ensemble`, `cercle_distance`, `cercle_proportionnel`, `cercle_perimetre`, `cercle_defi` | 10 P + 10 S | ⏳ voix écrites le 30/11 (`manim/voix/6e-distance-*.json`, `6e-cercle-*.json`, récap `manim/voix/RECAP-6e-fin-lot1.md`), montrées à Frédéric, attendre son « go » |
+| 2 | médiatrice (5 : definition, construire, propriete, probleme, defi), bissectrice (4 : definition, construire, probleme, defi), `angle_relations` | 10 + 10 | à écrire |
+| 3 | cercle circonscrit (3), symétrie axiale (6 : reconnaitre, axe, point, figure, propriete, defi) | 9 + 9 | à écrire |
+| 4 | quadrilatères figure (4) + propriétés (5) | 9 + 9 | à écrire |
+| 5 | algorithmique (6), algèbre (barres, inconnues, motif, defi) | 10 + 10 | à écrire |
+| 6 | `entier_calcul_pose_defi`, `fraction_quotient` (P + S), `aire_longueur_convertir` (short seul) | 2 + 3 | à écrire |
+
+## Lot 1 : choix faits
+- Métiers (5 filles, 5 garçons) : Léa géomètre, Nora urbaniste, Malik livreur à vélo, Noah télépilote de drone ; Jade pizzaïola, Hugo agriculteur, Maëlle éleveuse de chèvres, Sami mécanicien, Lina pâtissière, Yohan travaux publics. À marquer `V` dans `lib/matrice/metiers-college.ts` (ajouter livreur, pizzaïola, agriculteur, éleveuse, travaux publics) APRÈS validation.
+- Ceintures : verte ; bleue pour les deux défis ; shorts blancs.
+- Bonnes réponses (graine 3011) : 10 A, 10 B, 10 C, jamais deux fois la même lettre de suite dans une paysage.
+- Réunion : une seule mention (villages Saint-Pierre / Le Tampon / Saint-Joseph, repris de la banque) sur 20 voix.
+- Voix : les écritures (AB), [AB], AB sont DITES « avec des parenthèses / avec des crochets / sans rien autour » ; l'écran les écrit.
+- Centres proposés (9-11 ans) : histoire-geographie, transports, technologie-ia, cuisine, nature-ecologie, animaux, sport, jeux-defis ; vérifier `node scripts/verifier-centres-age.mjs` avant le manifeste.
+
+## Chaîne après le « go » (modèle : `REPRISE-6e-perimetre-aire-longueurs.md`)
+1. Socle commité : `manim/scripts/6e/distance_6e_commun.py`, `cercle_6e_commun.py` (sur `aire_6e_commun.py`) ; films `prototypes/ti-margo/films/6e-distance*.js`, `6e-cercle*.js` (chargent `6e-commun.js`).
+2. Filles par paquets (5 micros), relève à 65-70 % ; WAV Julie −6 dans `public/sons/<id>[-short]/` ; dry run AUDIT=1 BORDS=1 → aperçu -ql + planche → HD sous verrou → `verifier-bords-video.py` = 0.
+3. Miniatures : paysage style cahier ; shorts gabarit A (`scripts/miniatures-shorts-grille.py`), « Dessin animé », titres « … — 6e #Shorts ».
+4. Dates FIXES : réserver la plage dans `side-session-notes/local_06fe9108-…/dates-youtube-reservees.md` AVANT de brancher (le 30/11, la dernière réservée finit le 29/12/2027).
+5. R2, manifeste + `videos-r2.json` en « index = HEAD + nos clés », coach `brancher-videos-coach.mjs --id … --ecrire`, `notion_ressources`.
+6. Prévenir le chef d'orchestre `local_fff498f8` à chaque lot branché.

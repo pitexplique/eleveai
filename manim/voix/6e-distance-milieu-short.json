@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Mes deux copains sont à 8 mètres l'un de l'autre. Je veux m'asseoir pile au milieu.",
+  "01-placer": "Je monte sur la branche, juste au-dessus. Je suis à 5 mètres de chacun ! C'est le milieu, non ?",
+  "02-question": "Question ! Sur la branche, Ti Margo est à 5 mètres de chaque copain. Est-il au milieu ? A : oui, il est à 5 mètres de chacun. B : oui, il est au-dessus du centre. C : non, il n'est pas sur le segment. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Le milieu est sur le segment, à 4 mètres de chacun. Là-haut, je suis à égale distance… mais pas au milieu !",
+  "03-ouf": "Je redescends. 4 mètres d'un côté, 4 mètres de l'autre. Cette fois, je suis pile au milieu !",
+  "04-commentaire": "À toi : le segment A B mesure 15 centimètres. À combien de A est son milieu ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

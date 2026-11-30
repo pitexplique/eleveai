@@ -1,0 +1,16 @@
+{
+  "00-garde": "Le cercle et le disque, des ensembles de points. Tout se joue sur la distance au centre.",
+  "01-situation": "Voici Hugo. Il est agriculteur. Au milieu de son champ, un arroseur tourne. Son jet porte à 5 mètres, pas plus loin.",
+  "02-cercle": "Le cercle de centre O et de rayon 5 mètres, ce sont tous les points à 5 mètres exactement du centre. C'est là que tombent les gouttes les plus lointaines.",
+  "03-disque": "Le disque, ce sont tous les points à 5 mètres ou moins du centre. C'est toute la zone arrosée.",
+  "04-tester": "Pour savoir où est un point, on mesure sa distance au centre. Plus de 5 mètres : dehors, au sec. 5 mètres exactement : sur le cercle. Moins de 5 mètres : dans le disque.",
+  "05-question": "Question ! O M égale 5 centimètres. Le point M est-il sur le cercle de centre O et de rayon 5 centimètres ? A : non, il est dedans. B : oui, il est sur le cercle. C : non, il est dehors. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. M est à 5 centimètres exactement de O : il est sur le cercle.",
+  "06-piege": "Attention au piège ! Un point à 3 mètres du centre est dans le disque, mais pas sur le cercle. Le cercle, c'est seulement le bord : 5 mètres exactement.",
+  "07-question": "Question ! Le disque a pour centre O et pour rayon 5 centimètres. O N égale 4 centimètres. Où est le point N ? A : dans le disque, pas sur le cercle. B : sur le cercle. C : en dehors du disque. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. 4 est plus petit que 5 : N est dans le disque, à l'intérieur. Il n'est pas sur le bord.",
+  "08-defi": "À toi de jouer ! Un plant de tomates est à 6 mètres de l'arroseur. Une salade est à 4 mètres. Une fleur est à 5 mètres. Lesquels reçoivent de l'eau ? Mets pause, et cherche !",
+  "08b-correction": "Correction. La salade, à 4 mètres, est dans le disque : arrosée. La fleur, à 5 mètres, est sur le cercle : arrosée aussi. Les tomates, à 6 mètres, sont dehors : au sec.",
+  "09-finale": "Ce que tu as appris. Le cercle : les points à la distance r exactement du centre. Le disque : les points à r ou moins. Pour placer un point, on compare sa distance au centre avec le rayon.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,16 @@
+{
+  "00-garde": "Problèmes de distances à un point. Le cercle répond à la question : jusqu'où peut-on aller ?",
+  "01-situation": "Voici Maëlle. Elle élève des chèvres. Elle attache Biscotte à un piquet, avec une corde de 8 mètres. Où Biscotte peut-elle brouter ?",
+  "02-zone": "La corde tendue fait 8 mètres. Biscotte peut aller partout à 8 mètres ou moins du piquet. Sa zone est un disque : le centre, c'est le piquet, et le rayon, 8 mètres.",
+  "03-atteindre": "Un arbre est à 9 mètres du piquet. 9 est plus grand que 8 : Biscotte ne peut pas l'atteindre. Un buisson à 6 mètres ? Elle le mange !",
+  "04-deux-cercles": "Deux piquets, A et B, sont à 5 mètres l'un de l'autre. On cherche les points à 3 mètres de A et à 4 mètres de B. On trace deux cercles : ils se coupent en 2 points.",
+  "05-question": "Question ! Une chèvre a une corde de 6 mètres. Quelle est la forme de la zone où elle peut brouter ? A : un carré de 6 mètres de côté. B : un disque de rayon 6 mètres. C : un segment de 6 mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. Elle peut aller partout à 6 mètres ou moins du piquet : c'est un disque de rayon 6 mètres.",
+  "06-piege": "Attention au piège ! La corde donne le rayon, pas le diamètre. Avec 8 mètres de corde, la zone fait 16 mètres d'un bord à l'autre.",
+  "07-question": "Question ! Une borne Wi-Fi couvre tout ce qui est à 500 mètres ou moins. Une maison est à 500 mètres exactement. Est-elle couverte ? A : non, elle est trop loin. B : on ne peut pas savoir. C : oui, elle est sur le cercle. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. 500 mètres ou moins : la maison, à 500 mètres exactement, est sur le cercle. Elle est couverte.",
+  "08-defi": "À toi de jouer ! Deux piquets, A et B, sont à 10 mètres l'un de l'autre. Deux chèvres ont chacune une corde de 4 mètres, l'une en A, l'autre en B. Peuvent-elles se toucher le museau ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Chaque chèvre va jusqu'à 4 mètres de son piquet. Ensemble : 4 plus 4, 8 mètres. 8 est plus petit que 10 : il reste 2 mètres entre elles. Elles ne peuvent pas se toucher.",
+  "09-finale": "Ce que tu as appris. Les points à r ou moins d'un point forment un disque. Pour savoir si on atteint un point, on compare sa distance au rayon. Deux conditions de distance ? On trace deux cercles, et on regarde où ils se coupent.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

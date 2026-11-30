@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Ma roue de trottinette fait 10 centimètres de diamètre. Son tour mesure 31 virgule 4 centimètres. J'achète une roue de 20 centimètres.",
+  "01-calculer": "10 centimètres de plus au diamètre… donc 10 centimètres de plus au tour : 41 virgule 4 centimètres !",
+  "02-question": "Question ! Quel est le tour de la roue de 20 centimètres de diamètre ? A : 41 virgule 4 centimètres. B : 62 virgule 8 centimètres. C : 31 virgule 4 centimètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Le tour est proportionnel au diamètre. Diamètre doublé, tour doublé : 31 virgule 4 fois 2, 62 virgule 8 centimètres.",
+  "03-ouf": "Avec ma grande roue, j'avance deux fois plus loin à chaque tour. Wouhou !",
+  "04-commentaire": "À toi : une roue a 30 centimètres de diamètre. Quel est son tour ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

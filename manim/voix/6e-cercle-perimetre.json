@@ -1,0 +1,16 @@
+{
+  "00-garde": "Le périmètre d'un disque. P égale pi fois d, avec pi environ égal à 3 virgule 14.",
+  "01-situation": "Voici Lina. Elle est pâtissière. Elle entoure un gâteau rond d'une bande de chocolat. Quelle longueur de bande doit-elle couper ?",
+  "02-formule": "Le tour d'un disque, c'est son périmètre. P égale pi fois d. On prend pi environ égal à 3 virgule 14.",
+  "03-diametre": "Le moule a un diamètre de 24 centimètres. P égale 3 virgule 14 fois 24 : 75 virgule 36 centimètres. Lina coupe une bande d'environ 75 centimètres.",
+  "04-rayon": "Si on connaît le rayon, on le double d'abord. Rayon 5 centimètres, donc diamètre 10 centimètres. P égale 3 virgule 14 fois 10, 31 virgule 4 centimètres. Autre écriture : P égale 2 fois pi fois r.",
+  "05-question": "Question ! Un disque a un diamètre de 10 centimètres. Quel est son périmètre ? Prends pi égal à 3 virgule 14. A : 3 virgule 14 centimètres. B : 31 virgule 4 centimètres. C : 13 virgule 14 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. P égale pi fois d : 3 virgule 14 fois 10, 31 virgule 4 centimètres.",
+  "06-piege": "Attention au piège ! Avec un rayon de 4 centimètres, 3 virgule 14 fois 4 ne donne que la moitié du tour. Le diamètre vaut 8 : P égale 3 virgule 14 fois 8, 25 virgule 12 centimètres.",
+  "07-question": "Question ! Une tarte a un rayon de 10 centimètres. Quel est son périmètre ? A : 62 virgule 8 centimètres. B : 31 virgule 4 centimètres. C : 314 centimètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Le diamètre vaut 20 centimètres. P égale 3 virgule 14 fois 20, 62 virgule 8 centimètres.",
+  "08-defi": "À toi de jouer ! Une bande de chocolat de 31 virgule 4 centimètres fait juste le tour d'un gâteau. Quel est le diamètre du gâteau ? Mets pause, et cherche !",
+  "08b-correction": "Correction. On cherche le nombre qui, multiplié par 3 virgule 14, donne 31 virgule 4. 3 virgule 14 fois 10, 31 virgule 4. Le diamètre est 10 centimètres.",
+  "09-finale": "Ce que tu as appris. Le périmètre d'un disque : P égale pi fois d, avec pi environ égal à 3 virgule 14. Avec le rayon, on le double d'abord. Pour retrouver le diamètre, on cherche le nombre qui, multiplié par pi, donne le périmètre.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

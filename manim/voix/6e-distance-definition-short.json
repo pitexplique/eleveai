@@ -1,0 +1,9 @@
+{
+  "00-accroche": "J'ai une carte au trésor ! Il est écrit : la droite A B égale 10 pas.",
+  "01-chercher": "Alors je marche sur la droite… 10 pas, 20 pas, 100 pas… Elle ne s'arrête jamais !",
+  "02-question": "Question ! Pour dire 10 pas entre A et B, que faut-il écrire ? A : avec des parenthèses. B : avec des crochets. C : A B, sans rien autour. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! A B, sans rien autour, c'est la longueur. Une droite n'a pas de longueur : elle ne finit jamais !",
+  "03-ouf": "10 pas tout droit, de A à B… Et voilà le trésor !",
+  "04-commentaire": "À toi : M est le milieu de A B, et A B égale 10 pas. Combien vaut A M ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
