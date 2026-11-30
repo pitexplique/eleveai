@@ -3470,3 +3470,114 @@ l'image**.
 local. ⭐ La mise en ligne est une chaîne tenue par le chef d'orchestre.
 ⛔⛔ **JAMAIS `node scripts/generer-videos-r2.mjs`** : il efface du registre toute vidéo
 non déclarée. ⛔ Les lignes de coach **après** le déploiement et le 200 obtenu.
+
+---
+
+# 28. ⛔⛔ LES 8 BLOCS TROP DENSES SONT TRANCHÉS : LE TEMPS SEUL (30/11, 19 h 40)
+
+## 28.1 LA DÉCISION, ET DE QUI ELLE VIENT
+
+**Décision du chef d'orchestre du 27/11 (`local_329243d2`), le 30/11 vers 19 h 30 : on
+corrige les huit, PAR LE TEMPS SEUL.** ⛔ Ce n'est pas une parole de Frédéric, et elle ne
+doit pas être rapportée comme telle. Le chef a relancé l'instrument lui-même avant de
+trancher : **8 blocs au-dessus de 3,0 mots/s sur 298, couverture 126/126 écrans** — même
+compte que celui du § 21.3.
+
+⭐⭐ **CE QUI A TRANCHÉ EST LA NATURE DES HUIT, PAS LEUR NOMBRE.** Quatre sont des blocs
+`-reponse` : e2 04b (5,17), s2 02b (5,67), s3 02b (3,21), s4 02b (3,68). C'est la
+correction d'un QCM — le texte que l'élève a le PLUS besoin de lire, puisqu'il vient de se
+tromper et qu'on lui explique pourquoi son A ou son C était faux. **Un piège expliqué trop
+vite est un piège non expliqué, et c'est la seule raison d'être du QCM.** Les quatre autres
+sont du cours à 4,0–4,6 mots/s : les épisodes se re-rendent de toute façon, on les prend.
+
+⛔⛔ **AUCUN MOT RETIRÉ, AUCUNE REFORMULATION — C'EST UNE CONSIGNE.** Sa raison est un
+chiffre de la journée : **616 mots sur 1 431 ont été coupés** le matin du 30/11 pour tenir
+une durée, et le domaine `]0 ; +∞[` a disparu de l'ÉNONCÉ d'une question sans qu'aucun
+instrument le voie (§ 15.2). **Le temps s'adapte au texte, jamais l'inverse.** Un bloc qui
+paraît long reste long.
+
+**CIBLE : ≤ 2,6 mots/s**, pas 2,99 — la marge est volontaire, pour qu'un futur réglage de
+la respiration ne les refasse pas basculer au rouge. C'est la règle qui avait déjà posé le
+seuil de 3,0 et la respiration de 0,7 (§ 21.2) : un réglage collé à un bord bascule au
+premier cas limite.
+
+## 28.2 LE BUDGET PAR BLOC, CALCULÉ À 2,6 — ⚠️ ET CE N'EST PAS UNE DURÉE AJOUTÉE
+
+| ép. | écran | mots | à l'écran | débit | cible 2,6 | à gagner |
+|---|---|---|---|---|---|---|
+| **s2** | `02b-reponse` | 17 | 3,00 s | 5,67 | 6,54 s | **+3,54** |
+| **e2** | `04b-reponse` | 12 | 2,32 s | 5,17 | 4,62 s | **+2,30** |
+| **e6** | `05-appliquer` | 15 | 3,49 s | 4,30 | 5,77 s | **+2,28** |
+| **e6** | `03-theoreme` | 14 | 3,43 s | 4,08 | 5,38 s | **+1,95** |
+| **e5** | `03-theoreme` | 11 | 2,41 s | 4,56 | 4,23 s | **+1,82** |
+| **e5** | `05-appliquer` | 13 | 3,25 s | 4,00 | 5,00 s | **+1,75** |
+| **s4** | `02b-reponse` | 12 | 3,26 s | 3,68 | 4,62 s | **+1,36** |
+| **s3** | `02b-reponse` | 12 | 3,74 s | 3,21 | 4,62 s | **+0,88** |
+
+⭐⭐ **LA COLONNE « À GAGNER » EST UN BUDGET DE LECTURE, PAS UNE RALLONGE D'ÉPISODE.** Le
+§ 21.3 le dit déjà : poser le bloc plus tôt — repère antérieur, ou le couper en deux
+moitiés sur deux repères — donne ce temps pour **zéro seconde de film** ; tenir le clip
+plus longtemps le donne au prix exact de la colonne. L'enveloppe est donc **entre +0 s et**
+e2 462,50 · e5 471,14 · e6 480,91 · s2 109,09 · s3 108,45 · s4 117,62. ⭐ Le chef :
+« +0 s est mieux que +3 s, mais ce n'est pas une condition. »
+
+⛔⛔ **LE PIÈGE EST DANS CETTE NOTE, AU § 12.4 : c'est exactement ce remède qui a créé ce
+défaut-là.** Un repère déplacé pour tuer une avance avait réduit un bloc de 4,49 s à
+1,67 s à l'écran, et les cinq contrôles du HD étaient au vert. **Tout repère déplacé se
+remesure DES DEUX CÔTÉS — temps de lecture ET `AUDIT-AVANCE` — avant d'être gardé.**
+
+**LES SIX ÉPISODES : e2, e5, e6, s2, s3, s4.** Pour chacun : planche `-ql` d'abord et
+**regardée à l'image**, puis le HD et les cinq contrôles. ⛔ Les six autres ne bougent pas.
+
+⚠️ **DEUX REMESURES À LA FIN, PAS UNE :** (1) l'instrument de temps de lecture doit dire
+**0 bloc ET redire 126/126 écrans** — un zéro obtenu en lisant moins n'est pas un zéro
+([[instrument-dit-combien-il-a-regarde]]) ; (2) **la durée des DOUZE à `ffprobe`**, parce
+qu'allonger un bloc ici peut pousser un épisode hors de son domaine ailleurs.
+
+⚠️ **ET LE FAIT QUI ENCADRE LES TROIS SHORTS :** le 30/11, Frédéric a répondu **« Garder
+tels quels »** sur les shorts. Sa décision portait sur le refus de **COUPER** pour tenir
+une durée — allonger n'est pas couper, c'est le même sens. Mais s2/s3/s4 peuvent gagner
+0,9 à 3,5 s : leurs trois durées finales se rapportent **à part**.
+
+## 28.3 ⛔⛔ UN CANAL CROISÉ, ET SA CAUSE EST NOMMÉE
+
+**La question « corriger ou livrer » a été posée à Frédéric par la session d'écriture,
+alors qu'elle appartenait au chef d'orchestre.** Il a tranché par message quelques minutes
+plus tard : la question était dans sa boîte pour rien, et sa réponse serait arrivée sur une
+décision déjà en exécution. C'est la troisième récidive de la règle du 21/11, mais
+**la première où la cause est l'outillage et non l'oubli** :
+
+⭐⭐ **UNE SESSION FILLE QUI ATTEND « L'UTILISATEUR » N'ÉTABLIT PAS QUE LA QUESTION LUI
+REVIENT.** La fille a fini son tour en se déclarant *waiting on the user* ; le relevé
+automatique de l'app a dit *« if it still waits, tell the user so »*. **Le relevé parle d'un
+utilisateur, la chaîne de décision parle d'un chef d'orchestre, et depuis une session fille
+les deux mots ne désignent pas la même personne.** « Signaler l'attente » n'est pas « poser
+la question ».
+
+**Comment faire, deux gestes dans cet ordre :** (1) les FAITS montent au chef que le brief
+nomme, avec le coût chiffré de chaque option ; (2) à Frédéric, **une ligne d'état**, jamais
+la question. ✅ Reste à lui : valider une voix, relire un aperçu, trancher un visuel de son
+épisode. ⛔ Pas : corriger ou livrer, couper ou garder, re-rendre ou non.
+⚠️ Et si la question est déjà partie : le dire au chef, car **un canal croisé non signalé
+est l'accident du 21/11** — pas la retirer en silence.
+
+## 28.4 LES COMMITS, MESURÉS PLUTÔT QUE COMPTÉS
+
+⚠️ **La session HD annonce « sept commits » ; la mesure en donne HUIT sur la série** —
+`git show --name-only` sur chacun, en comptant les chemins `logarithme` ou `/ln_` :
+
+| | commits | de → à |
+|---|---|---|
+| session d'écriture (29/11) | **3** | `3a30a004e` 16:06 → `fe3392256` 16:58 |
+| session HD (30/11) | **8** | `3d308e238` 12:51 → `fb3ae460b` 19:15 |
+
+⛔ `a432a3e4e` (12:44) ne touche PAS la série : 2 fichiers, 0 chemin logarithme. C'est la
+correction d'attribution d'une AUTRE note. ⭐ Le « sept » n'était pas faux par négligence :
+il comptait depuis `7f48e0e4b`, le premier commit d'après la respiration. **Un compte de
+commits se mesure par les chemins touchés, pas par le souvenir du début du travail.**
+
+## 28.5 ⛔⛔ CE QUI N'EST TOUJOURS PAS FAIT
+
+**Rien sur R2 · rien dans `lib/videos/videos-r2.json` · aucune ligne `notion_ressources` ·
+RIEN DE POUSSÉ · rien sur YouTube.** ⭐ **Aucun élève ne voit encore ces douze vidéos**, et
+six d'entre elles vont être re-rendues. La mise en ligne est la chaîne du chef d'orchestre.
