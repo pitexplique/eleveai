@@ -137,10 +137,10 @@ FILMS['trois-etapes']=function(outils){
     if(T<r1){ if(T>=tCombienQ1) ecrire(c,'?',300,600,140*zoom(T,tCombienQ1,.5),CRAIE.jaune); }
     else {
       const L=[[510,['5','×','20','=','100'],[t5r,tFoisR1,t20r,t100r,t100r],[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]],
-               [595,['100','+','10','=','110'],[t100rb,tPlusR1,t10r,t110r,t110r],[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]],
+               [595,['100','+','10','= ','110'],[t100rb,tPlusR1,t10r,t110r,t110r],[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.jaune]],
                [680,['110','−','30','=','80'],[t110rb,tMoinsR1,t30r,t80r,t80r],[CRAIE.jaune,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.ok]]];
       L.forEach(([y,tk,ts,co],i)=>{ if(T<ts[0]) return; formuleE(c,T,255,y,tk,ts,62,co); });
-      if(T>=tA1){ c.strokeStyle=CRAIE.jaune; c.lineWidth=5; c.beginPath(); c.roundRect(370,560,110,72,30); c.stroke(); }
+      if(T>=tA1){ c.strokeStyle=CRAIE.jaune; c.lineWidth=5; c.beginPath(); c.roundRect(363,559,140,74,32); c.stroke(); }
     }
   }
   /* question 2 : 3 classes de 25 (3 barres), 5 absents, 2 parents */
@@ -187,8 +187,8 @@ FILMS['trois-etapes']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); qa.jusque('Combien'); const phrase1=[qa('Combien de branches reste‑t‑il ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien de visiteurs ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); qa.jusque('Combien'); const phrase1=[qa('Combien de branches reste‑t‑il ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien de visiteurs ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
