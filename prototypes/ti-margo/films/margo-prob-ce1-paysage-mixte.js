@@ -68,15 +68,17 @@ function marmiteOp6E(c,x,yBas,w){ c.fillStyle='#868e96'; c.strokeStyle='#343a40'
 /* Deux calculs l'un sous l'autre : le résultat de la ligne 1 juste au-dessus du 1er nombre de la ligne 2 (flèche) */
 const posTokOp6=(toks,x0,taille)=>{ const w=toks.map(s=>s.length>1?taille*(.42+.5*s.length):taille*.98), L=w.reduce((a,b)=>a+b,0); let x=x0-L/2; return w.map(v=>{ const cx=x+v/2; x+=v; return cx; }); };
 function deuxLignesOp6E(c,T,x1,y1,y2,l1,l2,taille,{lab1=-1,lab2=-1,fleche=-1,labX=null}={}){
-  const p1=posTokOp6(l1.toks,x1,taille), w2=posTokOp6(l2.toks,0,taille), x2=p1[p1.length-1]-w2[0];
+  const p1=posTokOp6(l1.toks,x1,taille), x2=x1, p2=posTokOp6(l2.toks,x2,taille);
   if(lab1>=0&&T>=lab1) ecrire(c,'étape 1',labX!=null?labX:x1-330*taille/80,y1,44*taille/80*zoom(T,lab1,.4),CRAIE.jaune);
   if(T>=l1.ts[0]) formuleE(c,T,x1,y1,l1.toks,l1.ts,taille,l1.cols);
   if(lab2>=0&&T>=lab2) ecrire(c,'étape 2',labX!=null?labX:x1-330*taille/80,y2,44*taille/80*zoom(T,lab2,.4),CRAIE.jaune);
   if(l2.ts&&T>=l2.ts[0]) formuleE(c,T,x2,y2,l2.toks,l2.ts,taille,l2.cols);
-  if(fleche>=0&&T>=fleche){ const u=entreE(T,fleche,fleche+.5), x=p1[p1.length-1];
-    c.strokeStyle=CRAIE.jaune; c.fillStyle=CRAIE.jaune; c.lineWidth=6; const ya=y1+taille*.5, yb=y2-taille*.5;
-    c.beginPath(); c.moveTo(x,ya); c.lineTo(x,ya+(yb-ya)*u); c.stroke();
-    if(u>=1){ c.beginPath(); c.moveTo(x,yb+4); c.lineTo(x-12,yb-14); c.lineTo(x+12,yb-14); c.closePath(); c.fill(); } } }
+  if(fleche>=0&&T>=fleche){ /* le résultat de la ligne 1 descend vers le 1er nombre de la ligne 2 */
+    const u=entreE(T,fleche,fleche+.5), xa=p1[p1.length-1]-taille*.25, ya=y1+taille*.5, xb=p2[0]+taille*.25, yb=y2-taille*.62;
+    const xu=xa+(xb-xa)*u, yu=ya+(yb-ya)*u;
+    c.strokeStyle=CRAIE.jaune; c.fillStyle=CRAIE.jaune; c.lineWidth=5; c.beginPath(); c.moveTo(xa,ya); c.lineTo(xu,yu); c.stroke();
+    if(u>=1){ const an=Math.atan2(yb-ya,xb-xa); c.beginPath(); c.moveTo(xb+Math.cos(an)*6,yb+Math.sin(an)*6);
+      c.lineTo(xb-Math.cos(an-.45)*20,yb-Math.sin(an-.45)*20); c.lineTo(xb-Math.cos(an+.45)*20,yb-Math.sin(an+.45)*20); c.closePath(); c.fill(); } } }
 
 FILMS['mixte']=function(outils){
   const DUR={'00-accroche':14.42,'01-etape1':5.865,'02-etape2':6.385,'03-deux':8.2,'04-question':17.425,'04b-reponse':12.01,
@@ -124,7 +126,7 @@ FILMS['mixte']=function(outils){
     marmiteOp6E(c,380,470,110);
     if(T>=tQuatreQ) ecrire(c,'4 filets de 5',200,80,46*zoom(T,tQuatreQ,.4),CRAIE.jaune);
     if(T>=tSixQ) rondNombreE(c,'−6',230,430,38,{z:zoom(T,tSixQ,.5),coul:'#ff8787'});
-    if(T>=r1) deuxLignesOp6E(c,T,280,545,630,{toks:['4','×','5','=','20'],ts:[tQuatre1,tFois1r,tCinq1,tVingt1,tVingt1],cols:[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.jaune]},
+    if(T>=r1) deuxLignesOp6E(c,T,290,545,630,{toks:['4','×','5','=','20'],ts:[tQuatre1,tFois1r,tCinq1,tVingt1,tVingt1],cols:[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.jaune]},
       {toks:['20','−','6','=','14'],ts:T>=tVingt1b?[tVingt1b,tMoins1,tSix1,tQuatorze1,tQuatorze1]:null,cols:[CRAIE.jaune,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.ok]},
       54,{fleche:tVingt1b,lab1:tEtape1r,lab2:tEtape2r,labX:60});
     if(T>=r1&&T>=tB1){ bandeauE(c,240,690,440,52,1); ecrire(c,'B : la 1re étape seulement',240,690,32,'#ced4da'); }
@@ -135,7 +137,7 @@ FILMS['mixte']=function(outils){
     for(let i=0;i<3;i++){ const t=tTroisQ+i*.1; if(T>=t) oeufOp6E(c,165+i*75,420,62,{z:T>=r2?1:zoom(T,t,.35),lueur:T>=r2&&T>=tTrois2?.8:0}); }
     if(T>=tSixQ2) ecrire(c,'2 boîtes de 6',235,110,46*zoom(T,tSixQ2,.4),CRAIE.jaune);
     if(T>=tTroisQ) rondNombreE(c,'+3',410,420,36,{z:zoom(T,tTroisQ,.5),coul:CRAIE.ok});
-    if(T>=r2) deuxLignesOp6E(c,T,280,545,630,{toks:['2','×','6','=','12'],ts:[tDeux2,tFois2,tSix2,tDouze2,tDouze2],cols:[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.jaune]},
+    if(T>=r2) deuxLignesOp6E(c,T,290,545,630,{toks:['2','×','6','=','12'],ts:[tDeux2,tFois2,tSix2,tDouze2,tDouze2],cols:[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.jaune]},
       {toks:['12','+','3','=','15'],ts:T>=tDouze2b?[tDouze2b,tPlus2r,tTrois2,tQuinze2,tQuinze2]:null,cols:[CRAIE.jaune,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]},
       54,{fleche:tDouze2b,lab1:tEtape1r2,lab2:tEtape2r2,labX:60});
   }
@@ -159,8 +161,8 @@ FILMS['mixte']=function(outils){
     cuisine(c,T);
     if(T<e1){
       if(T>=tTrois0) rondNombreE(c,'3',560,90,46,{z:zoom(T,tTrois0,.5)});
-      if(T>=tDix0) ecrire(c,'plateaux de 10',760,90,50*zoom(T,tDix0,.4),'#1864ab');
-      if(T>=tSept0) rondNombreE(c,'+7',560,190,46,{z:zoom(T,tSept0,.5),coul:'#2b8a3e'});
+      if(T>=tDix0) ecrire(c,'plateaux de 10',800,90,50*zoom(T,tDix0,.4),'#1864ab');
+      if(T>=tSept0) rondNombreE(c,'+7',560,190,46,{z:zoom(T,tSept0,.5),coul:CRAIE.ok});
       if(T>=tCombien0) rondNombreE(c,'?',760,190,46,{z:zoom(T,tCombien0,.5),coul:'#e8590c'}); }
     else { bandeauE(c,640,135,820,240,1);
       deuxLignesOp6E(c,T,660,80,190,{toks:['3','×','10','=','30'],ts:[tTrois1,tFois1,tDix1,tTrente1,tTrente1],cols:[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.jaune]},

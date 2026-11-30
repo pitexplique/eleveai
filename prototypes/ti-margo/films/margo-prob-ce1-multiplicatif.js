@@ -19,7 +19,7 @@ function tricycleOp5E(c,x,yBas,w,coul,{z=1,lueur=0}={}){ if(z<=0) return; c.save
 /* Une araignée gentille (centre, taille) ; ses 8 pattes */
 function araigneeOp5E(c,x,y,s,{z=1,lueur=0,T=0,k=0}={}){ if(z<=0) return; c.save(); c.translate(x,y); const e=s*Math.min(1.1,z); c.scale(e,e);
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.45*lueur})`; c.beginPath(); c.arc(0,0,92,0,7); c.fill(); }
-  c.strokeStyle='#343a40'; c.lineWidth=6; c.lineCap='round';
+  c.strokeStyle='#ced4da'; c.lineWidth=7; c.lineCap='round';
   for(const sx of [-1,1]) for(let i=0;i<4;i++){ const a=-.75+i*.5, b=Math.sin(T*3+i+k)*.05; c.beginPath(); c.moveTo(sx*18,-4+i*6);
     c.quadraticCurveTo(sx*55,-36+i*20+b*40,sx*(78-i*2),12+i*14); c.stroke(); }
   c.lineCap='butt'; c.fillStyle='#5f3dc4'; c.beginPath(); c.ellipse(0,8,34,30,0,0,7); c.fill(); c.beginPath(); c.arc(0,-26,22,0,7); c.fill();
@@ -49,7 +49,7 @@ FILMS['multiplicatif']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* 4 araignées, 8 pattes chacune */
       c.fillStyle='#1e3a2c'; c.fillRect(0,0,1056,720);
-      [[160,330],[405,330],[650,330],[895,330]].forEach(([x,y],i)=>{ const t=tQuatreC+i*.15; if(T>=t) araigneeOp5E(c,x,y,1.25,{z:zoom(T,t,.4),T,k:i,lueur:T>=tHuitC&&T<tHuitC+1.4?.6:0}); });
+      [[160,330],[405,330],[650,330],[895,330]].forEach(([x,y],i)=>{ const t=tQuatreC+i*.15; if(T>=t) araigneeOp5E(c,x,y,1.35,{z:zoom(T,t,.4),T,k:i,lueur:T>=tHuitC&&T<tHuitC+1.4?.6:0}); });
       if(T>=tQuatreC) rondNombreE(c,'4',528,110,52,{z:zoom(T,tQuatreC,.5)});
       if(T>=tHuitC) ecrire(c,'8 pattes chacune',528,540,62*zoom(T,tHuitC,.4),'#b197fc');
       if(T>=tCombienC) ecrire(c,'?',528,650,120*zoom(T,tCombienC,.5),CRAIE.jaune);
@@ -63,13 +63,13 @@ FILMS['multiplicatif']=function(outils){
       tricycleOp5E(c,x,y,250,COUL[i],{z:T>=q?1:zoom(T,t-.2,.4),lueur:lu}); });
     if(T<r){
       if(T>=tSix0) rondNombreE(c,'6',260,80,50,{z:zoom(T,tSix0,.5)});
-      if(T>=tTrois0) ecrire(c,'3 roues chacun',640,80,62*zoom(T,tTrois0,.4),'#e8590c');
-      if(T>=q&&T>=tQCombien) ecrire(c,'?',528,470,120*zoom(T,tQCombien,.5),'#e67700'); }
+      if(T>=tTrois0) ecrire(c,'3 roues chacun',600,80,62*zoom(T,tTrois0,.4),'#e8590c');
+      if(T>=q&&T>=tQCombien) ecrire(c,'?',960,80,110*zoom(T,tQCombien,.5),'#e67700'); }
     else {
-      if(T>=tSixG&&T<tSix) ecrire(c,'6 groupes de 3',528,80,64*zoom(T,tSixG,.4),CRAIE.jaune);
+      if(T>=tSixG&&T<tSix) ecrire(c,'6 groupes de 3',528,80,64*zoom(T,tSixG,.4),'#d9480f');
       if(T>=tSix){ bandeauE(c,528,80,600,124,entreE(T,tSix-.2,tSix+.1));
         formuleE(c,T,528,80,['6','×','3','=','18'],[tSix,tFois,tTrois,tDixHuit,tDixHuit],92,[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.ok]); }
-      if(T>=tB){ bandeauE(c,528,486,560,80,1); ecrire(c,'B : on a ajouté 6 + 3',528,486,52*zoom(T,tB,.4),'#ced4da'); } }
+      if(T>=tB){ bandeauE(c,528,684,560,62,1); ecrire(c,'B : on a ajouté 6 + 3',528,684,46*zoom(T,tB,.4),'#ced4da'); } }
     tab.maj();
   }
 

@@ -13,11 +13,11 @@ function potFleursOp6E(c,x,yBas,w,{lueur=0}={}){ const h=w*.62;
   c.fillStyle='#e8590c'; c.beginPath(); c.roundRect(x-w*.55,yBas-h-18,w*1.1,26,8); c.fill(); c.stroke();
   c.fillStyle='#5c3a1e'; c.beginPath(); c.ellipse(x,yBas-h-18,w*.48,8,0,0,7); c.fill(); }
 /* Un paquet de 10 gâteaux (on voit les gâteaux par la fenêtre) : (x, y) = le centre */
-function paquetGateauxOp6E(c,x,y,{z=1}={}){ if(z<=0) return; const k=Math.min(1.1,z), W=230, H=140; c.save(); c.translate(x,y); c.scale(k,k);
+function paquetGateauxOp6E(c,x,y,{z=1}={}){ if(z<=0) return; const S=1.35, k=Math.min(1.1,z)*S, W=230, H=140; c.save(); c.translate(x,y); c.scale(k,k);
   c.fillStyle='#1c7ed6'; c.strokeStyle='#0b4a7a'; c.lineWidth=5; c.beginPath(); c.roundRect(-W/2,-H/2,W,H,16); c.fill(); c.stroke();
   c.fillStyle='#d0ebff'; c.beginPath(); c.roundRect(-W/2+12,-H/2+12,W-24,H-46,10); c.fill();
   for(let i=0;i<10;i++) biscuitE(c,-80+(i%5)*40,-H/2+33+Math.floor(i/5)*34,15);
-  c.restore(); ecrire(c,'10',x,y+48,36,'#fff'); }
+  c.restore(); ecrire(c,'10',x,y+48*S,36*S,'#fff'); }
 
 FILMS['mixte']=function(outils){
   const DUR={'00-accroche':9.085,'01-question':12.26,'01b-reponse':10.445,'02-commentaire':10.245,'03-abonne':6.1};
@@ -52,7 +52,7 @@ FILMS['mixte']=function(outils){
     if(T>=com){ /* 3 paquets de 10 gâteaux, 5 gâteaux seuls */
       c.fillStyle='#1e3a2c'; c.fillRect(0,0,1056,720);
       [[180,300],[528,300],[876,300]].forEach(([x,y],i)=>{ const t=tTroisC+i*.15; if(T>=t) paquetGateauxOp6E(c,x,y,{z:zoom(T,t,.4)}); });
-      for(let i=0;i<5;i++){ const t=tCinqC+i*.08; if(T>=t) biscuitE(c,300+i*114,520,40,{z:zoom(T,t,.35)}); }
+      for(let i=0;i<5;i++){ const t=tCinqC+i*.08; if(T>=t) biscuitE(c,290+i*118,530,46,{z:zoom(T,t,.35)}); }
       if(T>=tDixC) ecrire(c,'3 paquets de 10',528,120,62*zoom(T,tDixC,.4),CRAIE.jaune);
       if(T>=tSeuls) ecrire(c,'5 tout seuls',528,615,56*zoom(T,tSeuls,.4),'#ffa94d');
       if(T>=tCombienC) ecrire(c,'?',955,540,130*zoom(T,tCombienC,.5),CRAIE.jaune);
@@ -67,14 +67,14 @@ FILMS['mixte']=function(outils){
     if(T<r){
       if(T>=tQuatre0) rondNombreE(c,'4',150,80,48,{z:zoom(T,tQuatre0,.5)});
       if(T>=tTrois0) ecrire(c,'3 fleurs par pot',500,80,58*zoom(T,tTrois0,.4),'#e8590c');
-      if(T>=tDeux0) rondNombreE(c,'−2',870,80,48,{z:zoom(T,tDeux0,.5),coul:'#ff8787'});
+      if(T>=tDeux0){ const zd=zoom(T,tDeux0,.5); rondNombreE(c,'',840,80,48,{z:zd,coul:'#ff8787'}); ecrire(c,'−2',840,84,50*Math.min(1.15,zd),'#ff8787'); }
       if(T>=q&&T>=tQRestent) ecrire(c,'?',528,210,110*zoom(T,tQRestent,.5),'#e67700'); }
     else {
       if(T>=tQuatre){ bandeauE(c,528,70,600,110,entreE(T,tQuatre-.2,tQuatre+.1));
         formuleE(c,T,528,70,['4','×','3','=','12'],[tQuatre,tFois,tTrois,tDouze,tDouze],80,[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.jaune]); ecrire(c,'1',190,70,48,CRAIE.gris); }
       if(T>=tDouze2){ bandeauE(c,600,190,600,110,entreE(T,tDouze2-.2,tDouze2+.1));
         formuleE(c,T,600,190,['12','−','2','=','10'],[tDouze2,tMoins,tDeux,tDix,tDix],80,[CRAIE.jaune,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.ok]); ecrire(c,'2',262,190,48,CRAIE.gris); }
-      if(T>=tA){ bandeauE(c,528,410,640,76,1); ecrire(c,'A : la 1re étape seulement',528,410,46*zoom(T,tA,.4),'#ced4da'); } }
+      if(T>=tA){ bandeauE(c,528,676,640,76,1); ecrire(c,'A : la 1re étape seulement',528,676,46*zoom(T,tA,.4),'#ced4da'); } }
     tab.maj();
   }
 
