@@ -21,7 +21,8 @@ Consignes, durées, hd.sh, md2json.py, durees.py, avancement : `side-session-not
 - [x] 30/11 : Frédéric « Go, lance ». Socle e0ef70522 : 420 WAV (Julie −6, ignorés), instants (2 séries), séries `margo-fin-cp[-paysage]`.
 - [ ] 2 filles au plus (consigne du chef, RAM) : f1 = 01-12 + 25-28 (longueurs, repérage, algo) ; f2 = 13-24 (figures, solides, données).
   Lancées par Frédéric le 30/11 : f1 local_91bcda00, f2 local_9983093e ; avancement dans `cp-fin/filles-etat.md`.
-- [ ] HD sous le verrou commun `side-session-notes/local_b3fb1aff-…/hd-verrou.txt` (1 seul rendu HD sur le poste, rien sous 2,5 Go libres), planches HD relues.
+- [ ] HD : depuis le 30/11, FILE CENTRALE du chef (`side-session-notes/local_fff498f8-…/file-hd/`, STRATEGIE.md) : les filles y ajoutent leurs lignes puis s arrêtent ;
+  la MÈRE relit les planches HD (`python scripts/ti-margo-planche.py <mp4> <png>`) quand `file-hd/fait.txt` montre les 56 films à 0, et fait refaire (remettre la ligne) si besoin.
 - [ ] Branchement : miniatures gabarit A des 28 shorts, vignettes webp, R2, manifeste + videos-r2 + bilans (index = HEAD + nos clés), coach notion_ressources
   (`node scripts/brancher-videos-coach.mjs --ecrire --id …`), puis prévenir le chef d'orchestre local_fff498f8.
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
