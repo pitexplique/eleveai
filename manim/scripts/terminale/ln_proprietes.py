@@ -242,24 +242,9 @@ class LnProprietes(EcransLn):
         t0 = self.renderer.time
         enonce, choix, kw, _ = Q04
         tete, q, cartes, pause, rebours = self.q_tete(
-            [self.lettres(self.t(s, kw.get("fs_enonce", 32))) for s in enonce],
+            [self.t(s, kw.get("fs_enonce", 32)) for s in enonce],
             [c[0] if len(c) == 1 else self.choix2(*c) for c in choix],
             **{k: v for k, v in kw.items() if k != "fs_enonce"})
-        # ⚠️ LES DEUX DERNIERS FAUX POSITIFS D'AUDIT DE LA SERIE, et ils ont la meme
-        # cause : un NUMERATEUR que la voix ne lit pas comme un chiffre. L'ecran ecrit
-        # « ln(1/5) » et « 1/ln 5 » ; la voix dit « logarithme de un cinquieme » et
-        # « l'inverse de logarithme de 5 ». Le « 1 » n'est donc nulle part dans le
-        # texte, et AUDIT=1 le signalait ABSENT. `lettres()` est exactement fait pour
-        # ca : un nombre que la voix dit en toutes lettres et que l'ecran ecrit en
-        # chiffres.
-        # ⛔ LA CARTE SE TROUVE PAR SON TEXTE, JAMAIS PAR SON INDICE : la place de la
-        # bonne reponse est TIREE (§ 7.2), donc `cartes[0]` n'est pas la carte A d'un
-        # rendu a l'autre. Marquer un indice marquerait une carte au hasard.
-        # ⭐ Et on ne marque QUE celle-la : passer tout le groupe `cartes` a `lettres`
-        # eteindrait aussi le controle des « 5 », que la voix dit bien en chiffres.
-        for f in cartes.get_family():
-            if getattr(f, "text", None) and "1/ln" in f.text:
-                self.lettres(f)
         self.play(FadeIn(tete), run_time=0.3)
         self.play(FadeIn(q, shift=UP * 0.15), run_time=0.4)
         self.q_montrer_choix(cartes)
@@ -401,9 +386,24 @@ class LnProprietes(EcransLn):
         t0 = self.renderer.time
         enonce, choix, kw, _ = Q07
         tete, q, cartes, pause, rebours = self.q_tete(
-            [self.t(s, kw.get("fs_enonce", 32)) for s in enonce],
+            [self.lettres(self.t(s, kw.get("fs_enonce", 32))) for s in enonce],
             [c[0] if len(c) == 1 else self.choix2(*c) for c in choix],
             **{k: v for k, v in kw.items() if k != "fs_enonce"})
+        # ⚠️ LES DEUX DERNIERS FAUX POSITIFS D'AUDIT DE LA SERIE, et ils ont la meme
+        # cause : un NUMERATEUR que la voix ne lit pas comme un chiffre. L'ecran ecrit
+        # « ln(1/5) » et « 1/ln 5 » ; la voix dit « logarithme de un cinquieme » et
+        # « l'inverse de logarithme de 5 ». Le « 1 » n'est donc nulle part dans le
+        # texte, et AUDIT=1 le signalait ABSENT. `lettres()` est exactement fait pour
+        # ca : un nombre que la voix dit en toutes lettres et que l'ecran ecrit en
+        # chiffres.
+        # ⛔ LA CARTE SE TROUVE PAR SON TEXTE, JAMAIS PAR SON INDICE : la place de la
+        # bonne reponse est TIREE (§ 7.2), donc `cartes[0]` n'est pas la carte A d'un
+        # rendu a l'autre. Marquer un indice marquerait une carte au hasard.
+        # ⭐ Et on ne marque QUE celle-la : passer tout le groupe `cartes` a `lettres`
+        # eteindrait aussi le controle des « 5 », que la voix dit bien en chiffres.
+        for f in cartes.get_family():
+            if getattr(f, "text", None) and "1/ln" in f.text:
+                self.lettres(f)
         self.play(FadeIn(tete), run_time=0.3)
         self.play(FadeIn(q, shift=UP * 0.15), run_time=0.4)
         self.q_montrer_choix(cartes)

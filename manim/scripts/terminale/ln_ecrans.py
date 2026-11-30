@@ -629,7 +629,15 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
             ancre = M.ax.c2p(x, float(np.exp(x)))
             t = self.t("exp", fs, ORANGE_RETENUE)
             # la place habituelle d'abord, puis l'autre côté de la courbe, puis plus loin
-            essais = [LEFT, UP, RIGHT, UP + RIGHT, LEFT * 2.0, UP * 1.9]
+            # ⭐ `UP + RIGHT` AVANT `UP`, ET C'EST LA LEÇON « CHANGER DE PLACE, PAS
+            # DÉPLACER UN PEU ». Premier jet : `[LEFT, UP, …]`. Sur E1 `07-question`
+            # la place habituelle est prise par la graduation « 3 », donc l'essai
+            # retenu était `UP` — juste au-dessus du point d'ancrage, c'est-à-dire
+            # SUR la courbe, que le nom traversait entre le « x » et le « p ».
+            # ⚠️ Ça restait lisible (c'est le cas que `_lisible` est fait pour tenir :
+            # un texte sur un TRAIT), mais c'est un demi-pas, pas une place : la
+            # diagonale sort du couloir de la courbe d'un coup.
+            essais = [LEFT, UP + RIGHT, RIGHT, UP, LEFT * 2.0, (UP + RIGHT) * 1.9]
             buff = 0.14
         else:
             x = min(M.vmax - 0.35, 3.4)

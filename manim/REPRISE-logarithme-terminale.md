@@ -2306,7 +2306,18 @@ qu'un tofu aurait rendus en carré vide sans qu'aucun autre contrôle le dise.
 
 ---
 
-# 19. ⭐⭐ POUR LA RELÈVE — COMMENCE PAR ICI (29/11/2026, fin de soirée)
+# 19. POUR LA RELÈVE (29/11/2026) — ⚠️⚠️ CHIFFRES PÉRIMÉS, VOIR LE § 20
+
+> ⛔⛔ **NE COMMENCE PLUS ICI.** Le **§ 20** (30/11) remplace ce § 19 pour tout ce
+> qui est chiffré. Les durées et les comptes d'audit ci-dessous ont été mesurés
+> sur des films **MUETS**, avant les WAV, et ils sont **faux** :
+> · les AUDIT-TARD annoncés (12·17·18·10·6·9 / 3·7·4·8·2·5, soit 101) valent
+>   **34** avec la voix ;
+> · le § 19.3 annonce **trois** shorts au-dessus de la famille : ils sont
+>   **cinq sur six**, et `defi` y était surestimé de 7,6 s.
+> ⭐ Ce qui reste JUSTE ici : la fabrication (§ 19.2 le socle de short, § 19.4 les
+> marges, § 19.5 ce que les instruments ne voient pas, § 19.6 les pièges de
+> socle — dont le n° 2, qui a mordu une seconde fois : voir § 20.4).
 
 > Cette note fait plus de 2 000 lignes parce qu'elle garde l'histoire des erreurs.
 > **Pour reprendre, ce § 19 suffit** ; les autres sections sont là quand un détail
@@ -2564,3 +2575,256 @@ n° 3 de `planches-logarithme.sh`), qui viennent d'être regardées une par une.
   repère.** Quand le texte récapitule ce que la voix dit dans sa *dernière* phrase,
   aucun repère plus tôt ne serait juste : le seul levier est **la marge de l'écran**,
   qui se règle dans l'épisode et non dans le socle.
+
+# 20. ⭐⭐ POUR LA RELÈVE — COMMENCE PAR ICI (30/11/2026)
+
+> ⚠️ **Ce § 20 remplace le § 19** pour tout ce qui est chiffré. Le § 19 reste
+> juste sur la FABRICATION (le socle de short, le miroir, les douze textes) ;
+> ⛔ mais ses **durées** et ses **comptes d'audit** ont été mesurés sur des films
+> MUETS et sont **faux** depuis que les WAV existent. Les chiffres ci-dessous
+> sont mesurés sur les MP4 et les journaux du 30/11.
+
+## 20.1 ✅ CE QUI EST EN SÉCURITÉ (ça ne l'était pas ce matin)
+
+Les 12 fichiers `ln_*_marques.json` — 7 172 marques, 126 clips — **n'étaient pas
+suivis par git** : à un `git clean` de la perte. Commités, avec les 12 scènes et
+cinq outils eux aussi jamais suivis.
+
+| commit | ce qu'il porte |
+|---|---|
+| `4365d6145` | les 12 scènes + les 12 marques + 5 outils (`verifier-marques-ln.py`, `reperes-logarithme.py`, `voix-logarithme-tous-les-wav.sh`, `dry-logarithme.sh`, `etalon-dry-logarithme.sh`) |
+| `934302be6` | `temps-de-lecture-logarithme.py` + le garde-fou de `dry-logarithme.sh` |
+
+⛔ **Rien n'est poussé.** Toujours 0 HD, 0 clé au registre, rien sur R2, aucune
+ligne de coach.
+
+### ⭐⭐ LE DÉBIT -6 EST MESURÉ, PLUS CRU
+Le commentaire posé dans chaque scène *affirmait* « -Debit -6 aux deux étapes ».
+Vérifié au lieu d'être cru, par deux mesures indépendantes :
+- le journal de synthèse dit **« débit -6 %, hauteur +6 % »** pour les 12 WAV ;
+- `verifier-marques-ln.py` : **126 clips, 7 172 marques, 0 faute**, rapport
+  « dernière marque / durée du WAV » de **0,722 à 0,983** — jamais > 1.
+
+⭐ **Et l'instrument a été vu CRIER avant qu'on croie son zéro.** Des marques
+refaites à `-Debit -18` sur E1 font crier **12 clips sur 15** (r jusqu'à 1,097).
+⚠️ Trois clips restent muets même à -18 (ceux qui finissent par un silence) :
+l'instrument alerte sur l'ÉPISODE, il ne blanchit pas un clip isolé.
+
+## 20.2 ⛔⛔ LES DOUZE DURÉES, ET LE § 19.3 SE TROMPE SUR LA FORME DU PROBLÈME
+
+Mesurées à `ffprobe` sur les MP4 `-ql`. ⛔ Plus aucune prédiction.
+
+| | durée mesurée | | durée mesurée |
+|---|---|---|---|
+| e1 `definition` | **457,4 s** | s1 `definition` | **97,7 s** |
+| e2 `proprietes` | **449,3 s** | s2 `proprietes` | **101,2 s** |
+| e3 `deriver` | **465,4 s** | s3 `deriver` | **103,3 s** |
+| e4 `equation_inequation` | **478,5 s** | s4 `equation_inequation` | **111,9 s** |
+| e5 `limite` | **456,7 s** | s5 `limite` | **113,4 s** |
+| e6 `defi` | **465,8 s** | s6 `defi` | **107,2 s** |
+
+⛔⛔ **CE N'EST PAS TROIS SHORTS LONGS, C'EST CINQ SUR SIX.** Le § 19.3 annonce
+trois dépassements (`limite` 113,9 · `defi` 114,8 · `equation-inequation` 110,2)
+au-dessus du plus long de la famille, 101,0 s. Mesuré :
+- `s3 deriver` est à **103,3 s** et `s2 proprietes` à **101,2 s** — **aucun des
+  deux n'était signalé**, parce que le prédicteur les plaçait « DANS » grâce à sa
+  marge de ± 6 s. La mesure retire la marge ;
+- `defi` était **surestimé de 7,6 s** (114,8 prédit, 107,2 mesuré) ;
+- le seul short sous 101,0 s est **s1, à 97,7 s**.
+
+⭐ **La question change donc de forme** : non pas « coupe-t-on trois shorts ? »
+mais « le plafond de 101 s tient-il, quand une série entière de terminale sort
+entre 98 et 113 s ? ». ⚠️ Et `duree-voix-logarithme.py` le dit lui-même dans son
+en-tête : *« ce n'est pas un plafond à tenir, c'est le domaine dans lequel un
+épisode est normal. En sortir demande une raison, pas une correction
+automatique. »*
+
+⚠️ **Côté paysages, e4 sort aussi** : 478,5 s contre 467,0 s au plus long de son
+enveloppe. Le § 19 ne le disait pas. ⛔ Signal faible : cette enveloppe-là vient
+de 19 WAV locaux, un échantillon, pas la famille en ligne.
+
+## 20.3 ⭐⭐ LES AUDIT-TARD, ENFIN SIGNIFICATIFS — ET ILS TOMBENT DE 101 À 34
+
+Les comptes du § 19.1 comparaient une animation réelle à une voix *imaginaire*.
+Avec les marques, mesurés le 30/11 :
+
+| | ÉCRAN | TARD | AVANCE | ABSENT | RETARD |
+|---|---|---|---|---|---|
+| e1 | 15 | 2 | 2 | 0 | 0 |
+| e2 | 15 | 8 | 4 | 2 | 1 |
+| e3 | 15 | 2 | 7 | 2 | 4 |
+| e4 | 15 | 5 | 4 | 0 | 1 |
+| e5 | 15 | 0 | 2 | 0 | 0 |
+| e6 | 15 | 4 | 3 | 0 | 0 |
+| s1…s6 | 6 ch. | 1·2·1·7·0·2 | 0·2·0·1·1·1 | 0 | 0 |
+
+**AUDIT-TARD : 101 muets → 34 avec la voix.** 0 BORD et 0 SERRE partout.
+
+## 20.4 LES QUATRE DÉFAUTS CORRIGÉS LE 30/11
+
+### ⭐⭐ 1. Le piège n° 2 du § 19.6 avait mordu une SECONDE fois — socle
+`m_etiq_courbe` ne s'inscrivait pas au registre `M.etiquettes`, alors que ses
+deux voisines le font. Diagnostiqué le 29/11, **non corrigé**, il avait coûté E5
+`07b` ; il coûtait aussi **E1 `07-question`**, où « exp » s'écrivait PAR-DESSUS
+l'axe des ordonnées et sa graduation « 3 » — on lisait « 3exp ».
+
+⭐⭐ **Le mécanisme, et il reviendra** : la taille d'une étiquette est **ABSOLUE**
+(fs = 28), celle de la figure ne l'est pas. Le placement qui dégage l'axe sur un
+repère `cote=4,9` **tombe dessus** sur un repère `cote=3,6` — et la série a des
+repères de **2,9 à 4,9**. Un placement FIXE ne peut pas être juste partout.
+
+⛔ **Invisible partout** : on est DANS le cadre (`BORDS` se tait), les graduations
+n'étaient pas au registre (`SERRE` se tait), et **cet écran est un écran de
+QUESTION — la planche n'en montre jamais**. Seul le zoom l'a sorti.
+⭐ Corrigé à la rigueur des deux voisines : on essaie des places, on garde la
+première libre et dans le cadre, on s'inscrit au registre, et **si aucune place
+n'est libre on l'écrit** (`RECOUVREMENT …`). ⚠️ La place habituelle reste le
+premier essai : sur un repère pleine taille, rien ne bouge.
+
+### ⭐ 2. Le plus gros RETARD de la série : 20,87 s — E4 `09b-correction`
+Même défaut que `03-theoreme`, **dans le même fichier**, et il avait survécu à sa
+propre correction. La remarque « c'est X > 0 qui autorise le retour » était posée
+**après les quatre lignes** : son dernier `au_fin` tombe pos 347, alors que la
+voix la dit **pos 95**. Elle s'affichait 20,87 s après avoir été dite.
+⭐ Remise entre la 1ʳᵉ et la 2ᵉ ligne. ⚠️ Rien ne bouge à l'écran : les deux blocs
+sont à des hauteurs ABSOLUES (0,6 et −1,9).
+
+### ⚠️ 3. Les 4 AUDIT-ABSENT étaient des FAUX POSITIFS, de deux familles
+- **numérotation de consigne** (E3 `09-defi`) : « 1. » et « 2. » numérotent, la
+  voix ne les lit pas → `sans_audit` ;
+- **numérateur d'une fraction** (E2 `07-question`) : l'écran écrit « ln(1/5) » et
+  « 1/ln 5 », la voix dit « un cinquième » et « l'inverse de logarithme de 5 » →
+  `lettres()`, qui est fait exactement pour ça.
+
+✅ **Mesuré après correction : AUDIT-ABSENT = 0 sur les douze.**
+
+⛔ **La carte se trouve par son TEXTE, jamais par son indice** : la place de la
+bonne réponse est tirée (§ 7.2), donc `cartes[0]` n'est pas la carte A d'un rendu
+à l'autre. ⭐ Et on ne marque que celle-là : passer tout le groupe `cartes` à
+`lettres()` éteindrait aussi le contrôle des « 5 », que la voix dit en chiffres.
+
+#### ⛔⛔ ET CE CORRECTIF A D'ABORD ÉTÉ POSÉ SUR LA MAUVAISE MÉTHODE
+`question_1` et `question_2` d'un paysage sont **jumelles** : même appel à
+`q_tete`, mêmes arguments, à **une seule ligne près** — `= Q04` contre `= Q07`.
+Un remplacement de texte ancré sur le bloc `q_tete(...)` a donc édité
+`question_1`, en silence, et l'assertion « le motif existe » est passée puisqu'il
+existait bien… deux fois.
+⚠️ **Le dégât n'était pas nul** : l'énoncé de Q04 est « ln 8 s'écrit aussi : »,
+dont la voix dit le « 8 » en chiffres. Le marquer **éteignait un contrôle qui
+marchait** — un angle mort créé par la correction elle-même, exactement la
+famille du § 19.5. Annulé, puis reposé sur `question_2`.
+⭐ **La règle** : dans un épisode à deux questions, un patch textuel inclut la
+ligne `= Q0x` dans son ancre, et on vérifie `count(motif) == 1` **avant** de
+remplacer — `replace(..., 1)` prend la première, pas la bonne.
+
+### ⛔⛔ 4. `dry-logarithme.sh` MENTAIT EN SILENCE
+`bash dry-logarithme.sh e4` — le **tag**, la façon dont toute la note nomme les
+épisodes — ne correspondait à aucun nom de SCRIPT. La boucle ne tournait pas une
+seule fois, et les deux `grep` de la fin imprimaient **le récapitulatif des vieux
+journaux**. J'ai lu des RETARD et des AUDIT en les croyant frais ; le fichier
+n'avait pas bougé (mtime inchangé).
+⭐ Deux moitiés au remède : le tag est accepté, **et** un argument inconnu REFUSE
+(code 2) au lieu de ne rien faire. Vérifié : `zzz-inexistant` sort 2.
+
+## 20.5 ⛔⛔ DEUX MANIM À LA FOIS CORROMPENT LE CACHE — mesuré, et ça coûte un rendu
+
+Un dry run lancé pendant que les planches rendaient, **dans le même
+`--media_dir`**, est mort sur `ParseError: no element found: line 1, column 0`
+dans `Text()` : les deux processus se marchent sur le cache texte→SVG. L'épisode
+sortait à **5 écrans sur 15**, un ÉCHEC franc — mais un échec qu'on peut prendre
+pour un défaut du code.
+⚠️ Le § 19.5 dit « aucun verrou HD pris, une autre série peut rendre en même
+temps » : c'est vrai **entre séries** (media_dir différents), ⛔ **faux à
+l'intérieur d'une série**. Un seul Manim à la fois par `--media_dir`.
+
+## 20.6 ⚠️ UN DRY RUN PEUT ÊTRE PLUS VIEUX QUE SON SCRIPT, ET RIEN NE LE DIT
+
+Mesuré au mtime : `e4-ln_equation_inequation.txt` datait de **17:10:05** quand
+`ln_equation_inequation.py` datait de **17:17:44** — un journal **7 min 39 s plus
+vieux que le script qu'il décrit**, et il décrivait l'état d'avant les
+corrections. ⭐ `planches-logarithme.sh` a ce garde (n° 3) pour les MP4 ;
+`dry-logarithme.sh` ne l'a pas. ⏳ **À ajouter.**
+
+## 20.7 ⏳⏳ CE QUI N'EST PAS TRANCHÉ, ET QUI ATTEND FRÉDÉRIC
+
+⛔ **Les deux décisions lui ont été posées le 30/11 et ne sont PAS revenues.
+Ne pas lancer de HD avant.** Elles coûtent zéro aujourd'hui (0 HD rendu) ; après
+les HD, c'est douze rendus.
+
+1. **La marge de relecture.** 108 écrans sur 126 se ferment entre 0,2 et 0,6 s
+   après la voix (§ 19.4, toujours juste).
+2. **Les shorts à 98–113 s** (§ 20.2) : on les garde tels quels ?
+
+⭐⭐ **ET LES DEUX SONT LIÉES — c'est le fait le plus utile du jour.**
+`temps-de-lecture-logarithme.py` mesure **16 blocs au-dessus de 3,0 mots/s**, trop
+vite pour être lus (pire : 7,48). **Cinq de ces 16 sont le clip `02b-reponse` des
+shorts** — très exactement le clip que le § 19.3 désigne comme le gisement à
+couper. ⛔ Couper là raccourcirait les shorts **et** rendrait illisible ce qui
+l'est déjà presque. La marge est le levier des deux.
+
+⛔ **On ne corrige donc PAS les 16 blocs avant la réponse** : une marge plus
+longue en résout une partie, et on mesurerait deux fois.
+
+## 20.8 L'OUTIL DE TEMPS DE LECTURE — recopié, et ré-étalonné SUR CETTE SÉRIE
+
+`manim/poste2/temps-de-lecture-logarithme.py` · **116/116 écrans regardés**, 280
+blocs de 3 mots ou plus, 64 étiquettes de figure écartées.
+
+⭐⭐ **La liste des étiquettes est MESURÉE, pas recopiée.** Celle de sinus
+(`tab_variations`, `c_valeurs`, `c_angles`) ne transporte pas : les deux derniers
+sont les helpers du CERCLE trigonométrique et **n'existent pas ici**. Les neuf
+helpers de figure du socle du logarithme portent **67 chaînes dont aucune n'est
+une phrase** — maximum 3 « mots », et c'est « (0 ; 1) ». Les écarter ne peut donc
+cacher aucune phrase, **et c'est cette mesure qui autorise à les écarter**.
+
+⭐ **L'étalon aussi a été refait sur cette série.** Celui de sinus a besoin de SES
+voix et de SON dry run ; seul le SEUIL (3,0 mots/s) se transporte. L'étalon d'ici
+prend trois blocs RÉELS, les laisse à leur place (silence : 1,63 · 1,11 ·
+0,89 mots/s) puis les pose sur le dernier mot de leur clip (il crie : 10,46 ·
+8,11 · 5,17).
+
+## 20.9 ⛔ CE QUI VIENT APRÈS, DANS L'ORDRE EXACT
+
+1. ⏳ **Attendre les deux réponses de Frédéric** (§ 20.7). Rien de ce qui suit ne
+   doit partir avant.
+2. **Regarder les 12 planches refaites**, et surtout **extraire les écrans de
+   QUESTION** — la planche ne les montre JAMAIS, et c'est là qu'était le défaut
+   de recouvrement de E1. `ffmpeg -ss <t de la ligne ECRAN> -i <le -ql>`.
+3. Selon la réponse sur la marge : traiter les 16 blocs trop rapides. ⭐ Un bloc
+   trop rapide se corrige parfois par **du temps** et pas par un repère plus tôt.
+4. **Les HD un par un**, cinq contrôles entre chaque. ⛔ Jamais un lot.
+   ⛔⛔ Le contrôle de fraîcheur porte sur le `-ql` **autant que** sur le HD.
+   ⚠️ Verrou HD partagé avec la série sinus-cosinus.
+5. Puis R2, le registre, et les lignes de coach **après le 200**.
+
+## 20.10 ✅ L'ÉTAT EXACT À LA RELÈVE (30/11, 12 h 50)
+
+**Les douze dry runs, mesurés après toutes les corrections du jour :**
+126/126 écrans · **0 BORD · 0 SERRE · 0 AUDIT-ABSENT · 0 RECOUVREMENT** ·
+RETARD **5**, tous sous 1,40 s (le 20,87 s est mort) · AUDIT-TARD **34**.
+
+| commit | ce qu'il porte |
+|---|---|
+| `4365d6145` | les 12 scènes + les 12 marques + 5 outils |
+| `934302be6` | `temps-de-lecture-logarithme.py` + le garde de `dry-logarithme.sh` |
+| `0b890680b` | le socle (piège n° 2), E4 `09b`, les faux positifs d'audit |
+
+⛔ **Rien n'est poussé. 0 HD. Rien sur R2. Aucune clé au registre. Aucune ligne
+de coach.**
+
+⏳ **Les 12 planches `-ql` se refaisaient encore** au moment de la relève : le
+socle a bougé à 12:48:53, donc celles d'avant sont périmées. ⭐ Ce n'est pas un
+piège : le garde n° 3 de `planches-logarithme.sh` REFUSE un MP4 plus vieux que
+son socle. Si le lot n'est pas fini, le relancer — `bash
+manim/poste2/planches-logarithme.sh tout`, environ 8 min 30.
+
+⛔⛔ **CE QUI N'A PAS ÉTÉ FAIT, ET POURQUOI :** les écrans de QUESTION n'ont été
+extraits et regardés que pour **E1** (2 sur 2). Il en reste **22** à regarder —
+2 par paysage pour E2…E6, plus 1 par short. ⭐ C'est exactement là qu'était le
+seul défaut visuel trouvé aujourd'hui, et la planche ne les montre JAMAIS :
+```
+t=$(grep "^ECRAN 07-question" manim/poste2/dry-logarithme/e2-ln_proprietes.txt | sed 's/.*t=//')
+ffmpeg -y -ss $(python -c "print($t+18)") -i <le -ql> -frames:v 1 -vf scale=1200:-1 sortie.png
+```
+⚠️ Et **le zoom, pas la vignette** : le « 3exp » de E1 était invisible à l'échelle
+de la planche. Un recadrage ×3 sur la zone suspecte l'a sorti d'un coup.
