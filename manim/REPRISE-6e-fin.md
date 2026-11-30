@@ -15,7 +15,7 @@ Mère : session « 6e fin », lancée par le chef d'orchestre `local_fff498f8`. 
 | Lot | Micros | Vidéos | État |
 |---|---|---|---|
 | 0 | Durées 6e : `duree_calculer`, `duree_decimale`, `duree_probleme` (P + S), `duree_defi` (P), `duree_convertir` (P par `aussi` du 5e `5e-conversion-duree`, à revoir à l'œil) | 5 P + 3 S | voix VALIDÉES le 17/11 (`manim/voix/6e-duree-temps-*.json`, RECAP-durees-cp-6e) ; la série Durées s'est arrêtée au CE1 : à produire ici (commun `manim/scripts/cp/duree_commun.py`) |
-| 1 | `distance_definition`, `distance_milieu`, `distance_inegalite`, `distance_defi` ; `cercle_vocabulaire`, `cercle_ensemble`, `cercle_distance`, `cercle_proportionnel`, `cercle_perimetre`, `cercle_defi` | 10 P + 10 S | ⏳ voix écrites le 30/11 (`manim/voix/6e-distance-*.json`, `6e-cercle-*.json`, récap `manim/voix/RECAP-6e-fin-lot1.md`), montrées à Frédéric, attendre son « go » |
+| 1 | `distance_definition`, `distance_milieu`, `distance_inegalite`, `distance_defi` ; `cercle_vocabulaire`, `cercle_ensemble`, `cercle_distance`, `cercle_proportionnel`, `cercle_perimetre`, `cercle_defi` | 10 P + 10 S | ✅ voix VALIDÉES par Frédéric le 30/11 (« Go, lance le lot 1 ») ; ✅ WAV (Julie −6) dans `public/sons/6e-distance-*`, `6e-cercle-*` ; dates réservées 12/01 → 21/01/2028 ; production par 2 filles (voir plus bas) |
 | 2 | médiatrice (5 : definition, construire, propriete, probleme, defi), bissectrice (4 : definition, construire, probleme, defi), `angle_relations` | 10 + 10 | à écrire |
 | 3 | cercle circonscrit (3), symétrie axiale (6 : reconnaitre, axe, point, figure, propriete, defi) | 9 + 9 | à écrire |
 | 4 | quadrilatères figure (4) + propriétés (5) | 9 + 9 | à écrire |
@@ -37,3 +37,9 @@ Mère : session « 6e fin », lancée par le chef d'orchestre `local_fff498f8`. 
 4. Dates FIXES : réserver la plage dans `side-session-notes/local_06fe9108-…/dates-youtube-reservees.md` AVANT de brancher (le 30/11, la dernière réservée finit le 29/12/2027).
 5. R2, manifeste + `videos-r2.json` en « index = HEAD + nos clés », coach `brancher-videos-coach.mjs --id … --ecrire`, `notion_ressources`.
 6. Prévenir le chef d'orchestre `local_fff498f8` à chaque lot branché.
+
+## Production du lot 1 (30/11)
+- Consignes des filles : `side-session-notes/local_fff498f8-…/6e-fin-consignes-filles.md` ; état : `6e-fin-filles-etat.md` (même dossier).
+- Fille DISTANCES (4 micros) : socle `manim/scripts/6e/distance_6e_commun.py` + série `prototypes/ti-margo/films/6e-distance*.js`.
+- Fille CERCLE (6 micros) : socle `manim/scripts/6e/cercle_6e_commun.py` + série `prototypes/ti-margo/films/6e-cercle*.js`.
+- La mère fait : miniatures gabarit A, manifeste (dates 12/01 → 21/01/2028 : D1..D4 puis C1..C6, une paire par jour), fiches YouTube, R2, videos-r2, coach, notion_ressources, matrice métiers `V`.
