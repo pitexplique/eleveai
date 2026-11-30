@@ -2634,6 +2634,52 @@ en mode complet, sur l'état réel qui partira :
 ⭐ **La leçon d'intégration** : deux correctifs justes, vérifiés chacun de son côté, ne
 sont pas un état vérifié. Celui qui arrive en second mesure la **somme**.
 
+### ⛔⛔ ET SURTOUT : NE REPRENEZ PAS `TutorV4Client.tsx` DEPUIS `main`
+
+Les deux fichiers de ce chantier **ne se traitent pas pareil**, et confondre les deux
+casse le build :
+
+| | reprendre depuis `main` ? |
+|---|---|
+| `BoutonVideoCompetence.tsx` | ✅ **oui, sans risque** — 0 import nouveau entre les deux versions. C'est ce qui a été fait (`git checkout origin/main --`, blob `c38bc49cc`) |
+| `TutorV4Client.tsx` | ⛔⛔ **NON** — **16 commits** d'écart, et la version de `main` importe **trois modules qui n'existent pas chez nous** |
+
+Les trois, vérifiés un par un (présents dans l'import de `main`, absents de notre
+fichier **et absents du disque**) :
+
+```
+./PaveLycee                        → app/coach/serie/PaveLycee.tsx        ABSENT
+@/lib/tutor-v4/memoireNiveaux      → lib/tutor-v4/memoireNiveaux.ts       ABSENT
+@/lib/tutor-v4/questionsOffertes   → lib/tutor-v4/questionsOffertes.ts    ABSENT
+```
+
+⭐ **D'où la règle suivie ici : sur ce fichier, UNE ligne et une seule.** Le correctif
+du mot coupé est `c0012d85c` — **0 insertion, 1 suppression**, la ligne
+`className="h-8 w-8"`, identique des deux côtés (chez nous l. 2691, dans `main`
+l. 3059), donc elle fusionnera proprement. ⛔ Toute autre ligne touchée dans ce fichier
+écraserait le travail du poste 1.
+
+⚠️ **Deux commits séparés, et c'est voulu** : le correctif du mot coupé (`c0012d85c`,
+dans `TutorV4Client`) répare un défaut que **tous** les élèves voient depuis le 24/11 sur
+**toutes** les séries ; le second bouton (`53625d71a`, dans `BoutonVideoCompetence`)
+ajoute une fonctionnalité. S'il faut n'en garder qu'un, ils ne doivent pas être collés.
+
+### ✅ Les deux modes, remesurés APRÈS le correctif
+
+| | pastille | `width` = `scrollWidth` ? |
+|---|---|---|
+| mode complet | 100 px (était 32 pour 41) | ✅ 100 = 100 |
+| mode simple | 100 px, inchangé | ✅ 100 = 100 |
+
+⭐ En mode simple, la classe rendue finit par un espace — `${className}` y est **vide**,
+comme il l'a toujours été : ce site d'appel n'a jamais passé de réglage, et le correctif
+ne pouvait pas l'atteindre. Mesuré quand même plutôt que déduit.
+⚠️ La case du short mesure 18 px pour un contenu de 14 : elle est **plus large** que son
+contenu, donc rien n'y est coupé (un texte coupé, c'est `scrollWidth` **supérieur** à la
+largeur, jamais l'inverse). Et la pastille qui a repris ses 9 px ne l'a pas poussée hors
+de la ligne : les deux boutons, l'étoile, les points et « À quoi ça sert ? » tiennent sur
+un seul rang.
+
 ## 18.3 ⭐⭐ J'AVAIS DIT « PROP MORT » — vrai chez nous, faux en production
 
 Je l'ai affirmé deux fois : le `h-8 w-8` « ne s'applique pas, c'est antérieur à moi, ne
