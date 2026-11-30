@@ -92,7 +92,7 @@ FILMS['trois-etapes']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de cookies ai-je maintenant ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de cookies ai‑je maintenant ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const reps=[phraseE('3 × 10 = 30',[tTrois,tFois,tDix,tTrente,tTrente]),phraseE('30 − 12 = 18',[tMoins,tMoins,tDouze,t18,t18]),phraseE('18 + 5 = 23',[tPlus,tPlus,tCinq,t23,t23])];
