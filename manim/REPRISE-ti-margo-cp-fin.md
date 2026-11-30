@@ -24,5 +24,5 @@ Consignes, durées, hd.sh, md2json.py, durees.py, avancement : `side-session-not
 - [ ] HD : depuis le 30/11, FILE CENTRALE du chef (`side-session-notes/local_fff498f8-…/file-hd/`, STRATEGIE.md) : les filles y ajoutent leurs lignes puis s arrêtent ;
   la MÈRE relit les planches HD (`python scripts/ti-margo-planche.py <mp4> <png>`) quand `file-hd/fait.txt` montre les 56 films à 0, et fait refaire (remettre la ligne) si besoin.
 - [ ] Branchement : miniatures gabarit A des 28 shorts, vignettes webp, R2, manifeste + videos-r2 + bilans (index = HEAD + nos clés), coach notion_ressources
-  (`node scripts/brancher-videos-coach.mjs --ecrire --id …`), puis prévenir le chef d'orchestre local_fff498f8.
+  (`node scripts/brancher-videos-coach.mjs --ecrire --id …`), puis prévenir le chef d orchestre (30/11 soir : local_d360aa23, qui tient le serveur de la file HD).
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
