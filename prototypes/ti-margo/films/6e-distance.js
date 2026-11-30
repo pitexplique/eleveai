@@ -13,9 +13,9 @@ function finShortDS(){ const css=document.createElement('style'); css.textConten
   document.head.append(css); document.getElementById('f4').innerHTML='<span>ou sur YouTube</span>'; }
 
 /* Un point de géométrie : la croix « × » et sa lettre (dessous par défaut) ; z grossit le tout (pop) */
-function dsPoint(c,x,y,nom,coul=CRAIE.blanc,z=1,taille=60,dy=58){ if(z<=0) return; const k=Math.min(1.4,z);
-  c.save(); c.translate(x,y); c.scale(k,k); c.strokeStyle=coul; c.lineWidth=8; c.lineCap='round'; c.beginPath();
-  c.moveTo(-16,-16); c.lineTo(16,16); c.moveTo(-16,16); c.lineTo(16,-16); c.stroke();
+function dsPoint(c,x,y,nom,coul=CRAIE.blanc,z=1,taille=78,dy=70){ if(z<=0) return; const k=Math.min(1.4,z);
+  c.save(); c.translate(x,y); c.scale(k,k); c.strokeStyle=coul; c.lineWidth=10; c.lineCap='round'; c.beginPath();
+  c.moveTo(-21,-21); c.lineTo(21,21); c.moveTo(-21,21); c.lineTo(21,-21); c.stroke();
   if(nom) ecrire(c,nom,0,dy,taille,coul); c.restore(); }
 /* Un segment tracé de u = 0 à 1 (de x1,y1 vers x2,y2) ; bouts = les petits traits des extrémités */
 function dsSeg(c,x1,y1,x2,y2,u=1,coul=DS_SEG,lw=12,bouts=false){ if(u<=0) return; u=Math.min(1,u);
@@ -41,15 +41,15 @@ const dsP=(mk,txt,idx)=>{ const tm=idx.map(mk); return [tm[0],tm[tm.length-1],tx
 function dsPas(c,x1,x2,y,n,coul='#ff922b'){ for(let k=0;k<n;k++){ const x=x1+(x2-x1)*(k+.5)/Math.max(n,1), dy=(k%2?14:-14);
   c.fillStyle=coul; c.beginPath(); c.ellipse(x,y+dy,11,17,Math.PI/2,0,7); c.fill(); } }
 /* Un coffre au trésor (z : pop), centré en x, posé sur y */
-function dsCoffre(c,x,y,z=1){ if(z<=0) return; const k=Math.min(1.3,z); c.save(); c.translate(x,y); c.scale(k,k);
+function dsCoffre(c,x,y,z=1,e=1){ if(z<=0) return; const k=Math.min(1.3,z)*e; c.save(); c.translate(x,y); c.scale(k,k);
   c.fillStyle='#a0522d'; c.strokeStyle='#3b2412'; c.lineWidth=5; c.beginPath(); c.roundRect(-60,-70,120,70,8); c.fill(); c.stroke();
   c.fillStyle='#8b4513'; c.beginPath(); c.ellipse(0,-70,60,30,0,Math.PI,0); c.fill(); c.stroke();
   c.fillStyle='#ffd43b'; c.fillRect(-10,-62,20,24); c.strokeRect(-10,-62,20,24);
   c.fillStyle='rgba(255,212,59,.9)'; for(const [a,b] of [[-40,-115],[0,-125],[40,-112]]){ c.beginPath(); c.arc(a,b,7,0,7); c.fill(); } c.restore(); }
 /* Une carte au trésor : le parchemin (fond de l'ardoise), un palmier, une vague dans un coin */
-function dsCarte(c,W,H){ c.fillStyle=DS_PAPIER; c.beginPath(); c.roundRect(22,22,W-44,H-44,26); c.fill();
+function dsCarte(c,W,H,palmier=true){ c.fillStyle=DS_PAPIER; c.beginPath(); c.roundRect(22,22,W-44,H-44,26); c.fill();
   c.strokeStyle='#c9a66b'; c.lineWidth=10; c.stroke();
   c.strokeStyle='#2f9e44'; c.lineWidth=8; c.lineCap='round';
-  const px=W-150, py=H-150; c.strokeStyle='#8a5a2b'; c.beginPath(); c.moveTo(px,py+90); c.quadraticCurveTo(px+10,py+30,px,py-20); c.stroke();
-  c.strokeStyle='#2f9e44'; for(const a of [-2.6,-2,-1.1,-.5]){ c.beginPath(); c.moveTo(px,py-20); c.quadraticCurveTo(px+60*Math.cos(a)*.6,py-20+60*Math.sin(a)*.6-20,px+70*Math.cos(a),py-20+70*Math.sin(a)+10); c.stroke(); }
+  const px=W-150, py=H-150; if(palmier){ c.strokeStyle='#8a5a2b'; c.beginPath(); c.moveTo(px,py+90); c.quadraticCurveTo(px+10,py+30,px,py-20); c.stroke();
+  c.strokeStyle='#2f9e44'; for(const a of [-2.6,-2,-1.1,-.5]){ c.beginPath(); c.moveTo(px,py-20); c.quadraticCurveTo(px+60*Math.cos(a)*.6,py-20+60*Math.sin(a)*.6-20,px+70*Math.cos(a),py-20+70*Math.sin(a)+10); c.stroke(); } }
   c.strokeStyle='#4dabf7'; c.lineWidth=6; c.beginPath(); for(let k=0;k<3;k++){ const x=70+k*44; c.moveTo(x,H-80); c.quadraticCurveTo(x+11,H-96,x+22,H-80); c.quadraticCurveTo(x+33,H-64,x+44,H-80); } c.stroke(); }

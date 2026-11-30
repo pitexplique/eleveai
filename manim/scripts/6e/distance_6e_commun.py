@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from aire_6e_commun import *  # noqa: E402,F401,F403
 from aire_6e_commun import PaysageAire6eG, aligner_base  # noqa: E402,F401
-from fin_commune import ecran_fin  # noqa: E402
+from fin_commune import mascotte_fin  # noqa: E402
 
 DROITE_C = "#7dd3fc"    # la droite (AB) : bleu clair, elle ne s'arrête jamais
 SEGMENT_C = "#facc15"   # le segment [AB] : jaune
@@ -184,5 +184,29 @@ class PaysageDistance6e(PaysageAire6eG):
     ceinture = "verte"
 
     def page_abonnement(self, voix):
-        """⛔ La fin du 26/11 : « Entraîne-toi sur eleveai.fr ou sur YouTube @eleveai974 » (fin_commune)."""
-        ecran_fin(self, "paysage", voix=voix)
+        """⛔ La fin du 26/11 (REGLES.md, « La phrase de fin ») : « Entraîne-toi sur » + « eleveai.fr » encadré,
+        puis « ou sur YouTube » + « @eleveai974 », Ti Margo en bas à droite ; ni pouce, ni commentaire, ni
+        abonne-toi, ni cloche. (`fin_commune.ecran_fin` écrit encore la fin du 05/11 : pas utilisé ici.)
+        Chaque ligne paraît quand la voix la dit ; l'écran tient 1,5 s après la voix."""
+        self.clear()
+        self.dire(voix)
+        self.add(mascotte_fin("paysage"))
+        entraine = self.t("Entraîne-toi sur", 50, JAUNE_TITRE).move_to(P(0, 2.45))
+        site = self.t("eleveai.fr", 70, BLEU_CALCUL).move_to(P(0, 1.3))
+        cadre = SurroundingRectangle(site, color=BLEU_CALCUL, buff=0.28, stroke_width=4, corner_radius=0.12)
+        yt = self.t("ou sur YouTube", 46, WHITE).move_to(P(0, -0.25))
+        poignee = self.t("@eleveai974", 60, VERT_OK).move_to(P(0, -1.3))
+        for m in (site, poignee):
+            for f in m.get_family():
+                f.sans_synchro = True
+                f._pas_audit = True
+        self.au_mot("Entraîne-toi")
+        self.play(Write(entraine), run_time=0.6)
+        self.au_mot("éleveai point")
+        self.play(GrowFromCenter(site), Create(cadre), run_time=0.5)
+        self.au_mot("ou sur YouTube")
+        self.play(FadeIn(yt, shift=UP * 0.15), run_time=0.35)
+        self.au_mot("éleveai neuf")
+        self.play(FadeIn(poignee, scale=1.2), run_time=0.4)
+        self.play(Indicate(poignee, color=VERT_OK, scale_factor=1.12), run_time=0.6)
+        self.attendre_voix(marge=1.5)
