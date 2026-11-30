@@ -3403,3 +3403,70 @@ coach · RIEN DE POUSSÉ.** Tout est sur `poste2`, en local.
   entre les deux n'est pas donné. ⛔ Non touché : les douze textes de voix sont validés.
 - ⏳ `dry-logarithme.sh` n'a **toujours pas** de garde de fraîcheur, alors que
   `planches-logarithme.sh` en a un (§ 20.6).
+
+---
+
+# 27. ✅ LES DOUZE HD SONT RENDUS, 60 CONTRÔLES AU VERT (30/11, 19 h 15)
+
+## 27.1 LES DOUZE, MESURÉS
+
+| | HD | `-ql` | écart | | HD | `-ql` | écart |
+|---|---|---|---|---|---|---|---|
+| **e1** | 468,30 | 467,93 | 0,37 | **s1** | 101,98 | 101,73 | 0,25 |
+| **e2** | 460,20 | 459,86 | 0,34 | **s2** | 105,55 | 105,47 | 0,08 |
+| **e3** | 476,37 | 476,13 | 0,24 | **s3** | 107,57 | 107,33 | 0,23 |
+| **e4** | 489,27 | 488,86 | 0,40 | **s4** | 116,26 | 116,07 | 0,19 |
+| **e5** | 467,57 | 467,26 | 0,30 | **s5** | 117,70 | 117,53 | 0,17 |
+| **e6** | 476,68 | 476,26 | 0,42 | **s6** | 111,53 | 111,40 | 0,13 |
+
+**Les cinq contrôles, douze fois : 60 au vert, 0 faute.** Paysages **1920×1080**
+(`1080p60`), shorts **1080×1920** (`1920p60` — Manim range par la HAUTEUR). Piste `aac`
+partout. Fraîcheur : chaque HD postérieur à son script, au socle, à ses WAV et à ses
+marques. **0 bord**, douze fois. Rendus : 6 paysages en 36 min, 6 shorts en 10 min.
+
+⭐ **L'écart au `-ql` va de 0,08 à 0,42 s pour un seuil de 2,0** : c'est l'arrondi de
+15 i/s contre 60, exactement ce que l'étalon annonçait.
+
+**À l'image** : les douze écrans finaux extraits et regardés en planche — les douze
+portent « Entraîne-toi sur · eleveai.fr · Abonne-toi ! · @eleveai974 » au complet.
+⭐ Le reste de l'image était couvert avant : les 12 planches `-ql` et les 18 écrans de
+question ont été regardés un par un (§ 26.1), et un HD est la même scène, plus grande.
+
+## 27.2 ⭐⭐ LE CONTRÔLE AUDIO A CRIÉ SUR LE PREMIER HD, ET IL AVAIT RAISON
+
+L'étalon recopié de la série sinus tolérait **2,0 s** d'écart entre la piste et la
+vidéo. Le HD de e1 a donné **2,06 s** : refusé.
+
+**La cause est la respiration elle-même.** La vidéo se termine exactement **une marge
+de `attendre_voix` après la dernière syllabe** — le dernier souffle de l'écran
+d'abonnement. Pour cette série : paysage 1,4 + 0,7 = **2,1 s**, short 1,0 + 0,7 =
+**1,7 s**. Mesuré sur les douze : **+2,05 à +2,07 s** en paysage, **+1,65 à +1,67 s**
+en short. L'écart au modèle ne dépasse jamais **0,05 s**.
+
+⛔ **Le seuil n'a pas été élargi « un peu » : il est CALCULÉ par format**, avec 0,6 s de
+jeu. Une piste tronquée d'un clip manque de plusieurs **dizaines** de secondes — elle ne
+se cache pas dans 0,6 s. ⭐⭐ Et le test est devenu **à deux côtés** : une piste plus
+LONGUE que la vidéo n'a aucune explication et crie désormais aussi, alors que l'ancien
+`abs()` la tolérait jusqu'à 2 s. **Un étalon qui change doit se resserrer d'un côté
+quand il s'élargit de l'autre.**
+
+## 27.3 LES OUTILS AJOUTÉS
+
+| | |
+|---|---|
+| `manim/poste2/hd-logarithme.sh <clé>` | UN seul HD, sous le verrou `mkdir` partagé par toute la machine |
+| `manim/poste2/controler-hd-logarithme.py <clé>` | les cinq contrôles, **sortie en code 1** |
+| `manim/poste2/hd-lot-logarithme.sh <clés…>` | enchaîne, et **s'arrête à la première faute** |
+
+⚠️ Le lot n'est pas « le lot interdit » par `hd-logarithme.sh` : il ne passe au suivant
+que si les cinq contrôles du précédent sont verts, il rend le verrou entre chaque, et
+aucun script n'est touché pendant le passage. ⛔ Ce qu'il ne fait pas : **regarder
+l'image**.
+
+## 27.4 ⛔⛔ CE QUI N'EST TOUJOURS PAS FAIT
+
+**Rien sur R2 · rien dans `lib/videos/videos-r2.json` · aucune ligne
+`notion_ressources` · RIEN DE POUSSÉ · rien sur YouTube.** Tout est sur `poste2`, en
+local. ⭐ La mise en ligne est une chaîne tenue par le chef d'orchestre.
+⛔⛔ **JAMAIS `node scripts/generer-videos-r2.mjs`** : il efface du registre toute vidéo
+non déclarée. ⛔ Les lignes de coach **après** le déploiement et le 200 obtenu.
