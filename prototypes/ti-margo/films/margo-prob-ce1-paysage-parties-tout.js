@@ -91,7 +91,7 @@ FILMS['parties-tout']=function(outils){
       const x=CX0+(k%10)*CP, y=CY[Math.floor(k/10)], z=T>=tp?1:zoom(T,t-.5,.35);
       if(tom) tomateOp2E(c,x,y,30,{z,lueur:lueT}); else courgetteOp2E(c,x,y,34,{z,lueur:lueC}); }
     c.fillStyle='#d9a066'; c.strokeStyle='#6b3a10'; c.lineWidth=5; c.beginPath(); c.roundRect(CX0-55,640,10*CP+34,40,8); c.fill(); c.stroke(); }
-  function barre(c,T,{x=150,y=30,w=860,h=80,taille=60,tout,p1,p2,v1,v2,t0,c1='rgba(224,49,49,.45)',c2='rgba(81,207,102,.4)',q2=0}){
+  function barre(c,T,{x=185,y=30,w=830,h=80,taille=60,tout,p1,p2,v1,v2,t0,c1='rgba(224,49,49,.45)',c2='rgba(81,207,102,.4)',q2=0}){
     if(T<t0) return; const u=entreE(T,t0,t0+.6);
     return barreE(c,x,y,w,h,{tout:u>=1?tout:null,parts:[[p1,v1,c1],[p2,v2,c2]],u,taille,qLueur:q2}); }
 
@@ -107,8 +107,8 @@ FILMS['parties-tout']=function(outils){
     for(let i=0;i<6;i++){ const t=tVingtSixQ+.3+i*.06; if(T>=t) saladeE(c,48+(i%3)*76,545+Math.floor(i/3)*72,27,T>=r1?1:zoom(T,t,.35),lueM); }
     if(T>=tDixSeptQ) cagetteOp2E(c,355,330,200,{z:T>=r1?1:zoom(T,tDixSeptQ,.4),lueur:lueA});
     for(let i=0;i<7;i++){ const t=tDixSeptQ+.3+i*.06; if(T>=t) saladeE(c,280+(i%4)*52,440+Math.floor(i/4)*72,25,T>=r1?1:zoom(T,t,.35),lueA); }
-    if(T>=r1&&T>=tVingtSix1){ bandeauE(c,240,660,450,84,entreE(T,tVingtSix1-.2,tVingtSix1+.1));
-      formuleE(c,T,240,660,['26','+','17','=','43'],[tVingtSix1,tPlus1,tDixSept1,tQuaranteT1,tQuaranteT1],62,[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.ok]); }
+    if(T>=r1&&T>=tVingtSix1){ bandeauE(c,240,688,450,62,entreE(T,tVingtSix1-.2,tVingtSix1+.1));
+      formuleE(c,T,240,688,['26','+','17','=','43'],[tVingtSix1,tPlus1,tDixSept1,tQuaranteT1,tQuaranteT1],54,[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.ok]); }
   }
   /* question 2 : 5 rangs de 10 fraisiers ; 32 en fleur (les 3 premiers rangs et 2 plants) */
   function fraisiers(c,T){
@@ -117,15 +117,15 @@ FILMS['parties-tout']=function(outils){
     c.fillStyle='#8a5a2b'; for(let j=0;j<5;j++) c.fillRect(14,262+j*86,452,14);
     for(let k=0;k<50;k++){ const t=tChampQ+k*.025; if(T<t) continue; const fl=k<32&&T>=tTrenteDQ+(k*.02);
       fraisierOp2E(c,36+(k%10)*45.5,268+Math.floor(k/10)*86,21,{fleur:fl,z:T>=r2?1:zoom(T,t,.35),lueur:T>=r2&&k>=32&&T>=tDixHuit2?.8:(T>=r2&&k>=32&&T>=tPart2r&&T<tCinquante2?.5:0)}); }
-    if(T>=r2&&T>=tCinquante2){ bandeauE(c,240,672,450,80,entreE(T,tCinquante2-.2,tCinquante2+.1));
-      formuleE(c,T,240,672,['50','−','32','=','18'],[tCinquante2,tMoins2r,tTrenteD2,tDixHuit2,tDixHuit2],60,[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.ok]); }
+    if(T>=r2&&T>=tCinquante2){ bandeauE(c,240,688,450,62,entreE(T,tCinquante2-.2,tCinquante2+.1));
+      formuleE(c,T,240,688,['50','−','32','=','18'],[tCinquante2,tMoins2r,tTrenteD2,tDixHuit2,tDixHuit2],54,[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.ok]); }
   }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* le tout en haut, les parts en dessous */
-      barre(c,T,{x:228,y:70,w:600,h:96,taille:70,tout:'35',p1:T>=tPartsA?'20':null,p2:T>=tPartsA?'?':null,v1:20,v2:15,t0:ap+.2});
-      if(T>=tToutA) ecrire(c,'le tout',120,118,48*zoom(T,tToutA,.4),CRAIE.jaune);
-      if(T>=tPartsA) ecrire(c,'les parts',120,232,48*zoom(T,tPartsA,.4),CRAIE.jaune);
+      barre(c,T,{x:262,y:70,w:600,h:96,taille:70,tout:'35',p1:T>=tPartsA?'20':null,p2:T>=tPartsA?'?':null,v1:20,v2:15,t0:ap+.2});
+      if(T>=tToutA) ecrire(c,'le tout',125,118,44*zoom(T,tToutA,.4),CRAIE.jaune);
+      if(T>=tPartsA) ecrire(c,'les parts',125,232,44*zoom(T,tPartsA,.4),CRAIE.jaune);
       if(T>=tToutA2) ecrire(c,'je cherche le tout :',528,400,56*zoom(T,tToutA2,.4),CRAIE.blanc);
       if(T>=tAjouteA) ecrire(c,"j'ajoute les parts",528,470,62*zoom(T,tAjouteA,.4),CRAIE.ok);
       if(T>=tPartA) ecrire(c,'je cherche une part :',528,570,56*zoom(T,tPartA,.4),CRAIE.blanc);
@@ -147,8 +147,8 @@ FILMS['parties-tout']=function(outils){
       c.fillStyle='rgba(30,58,44,.93)'; c.beginPath(); c.roundRect(14,8,1028,300,22); c.fill();
       const p2=T>=ca&&T>=tQuinze2?'15':(T>=tCourg1?'?':null);
       barre(c,T,{tout:'35',p1:T>=tTomates1?'20':null,p2,v1:20,v2:15,t0:tTout1,q2:T>=ca&&T>=tAutre2&&T<tQuinze2?1:0});
-      if(T>=tTout1&&T<ca) ecrire(c,'le tout',75,72,40,CRAIE.jaune);
-      if(T>=tParts1&&T<ca) ecrire(c,'les parts',75,170,40,CRAIE.jaune);
+      if(T>=tTout1&&T<ca) ecrire(c,'le tout',98,72,36,CRAIE.jaune);
+      if(T>=tParts1&&T<ca) ecrire(c,'les parts',98,170,36,CRAIE.jaune);
       if(T>=ca&&T<ve&&T>=tEnleve2&&T<tTrenteC2) ecrire(c,"une part → j'enlève",580,262,52*zoom(T,tEnleve2,.4),'#ff8787');
       if(T>=ca&&T<ve&&T>=tTrenteC2){ bandeauE(c,580,262,520,80,1);
         formuleE(c,T,580,262,['35','−','20','=','15'],[tTrenteC2,tMoins2,tVingt2,tQuinze2,tQuinze2],66,[CRAIE.blanc,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.ok]); }
