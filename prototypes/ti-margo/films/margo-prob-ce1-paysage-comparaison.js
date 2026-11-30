@@ -94,15 +94,15 @@ FILMS['comparaison']=function(outils){
       formuleE(c,T,240,90,['38','−','9','=','29'],[tTrenteH1,tMoins1b,tNeuf1,tVingtN1,tVingtN1],64,[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.ok]); }
   }
   /* question 2 : les carreaux posés, en rangées de 10 : Karim 23, Awa 40 ; ce qui dépasse « ? » */
-  const CA=42;
+  const CA=38;
   function carreaux(c,T){
     for(let k=0;k<23;k++){ const t=tVingtTQ+k*.03; if(T<t) continue; carreauOp3E(c,30+(k%10)*CA,150+Math.floor(k/10)*CA,CA,'#a5d8ff',{z:T>=r2?1:zoom(T,t,.3)}); }
     for(let k=0;k<40;k++){ const t=tQuaranteQ+k*.025; if(T<t) continue; carreauOp3E(c,30+(k%10)*CA,345+Math.floor(k/10)*CA,CA,'#ffc9c9',{z:T>=r2?1:zoom(T,t,.3),lueur:k>=23&&(T>=tCombienQ2)?(T>=r2&&T>=tDixS2?1:.55):0}); }
     if(T>=tVingtTQ-.3){ ecrire(c,'Karim',30,118,40,CRAIE.blanc,'left'); }
-    if(T>=tVingtTQ) rondNombreE(c,'23',440,213,36,{z:zoom(T,tVingtTQ,.5)});
+    if(T>=tVingtTQ) rondNombreE(c,'23',446,207,32,{z:zoom(T,tVingtTQ,.5)});
     if(T>=tAwaQ){ ecrire(c,'Awa',30,313,40,CRAIE.blanc,'left'); }
-    if(T>=tQuaranteQ) rondNombreE(c,'40',440,408,36,{z:zoom(T,tQuaranteQ,.5)});
-    if(T>=tCombienQ2) rondNombreE(c,T>=r2&&T>=tDixS2?'17':'?',440,492,36,{z:zoom(T,tCombienQ2,.5),coul:T>=r2&&T>=tDixS2?CRAIE.ok:'#e67700'});
+    if(T>=tQuaranteQ) rondNombreE(c,'40',446,402,32,{z:zoom(T,tQuaranteQ,.5)});
+    if(T>=tCombienQ2) rondNombreE(c,T>=r2&&T>=tDixS2?'17':'?',446,478,32,{z:zoom(T,tCombienQ2,.5),coul:T>=r2&&T>=tDixS2?CRAIE.ok:'#e67700'});
     if(T>=r2&&T>=tEcart2) ecrire(c,"l'écart = ce qui dépasse",240,575,42*zoom(T,tEcart2,.4),'#ffa94d');
     if(T>=r2&&T>=tQuarante2){ bandeauE(c,240,655,440,84,entreE(T,tQuarante2-.2,tQuarante2+.1));
       formuleE(c,T,240,655,['40','−','23','=','17'],[tQuarante2,tMoins2r,tVingtT2,tDixS2,tDixS2],62,[CRAIE.blanc,CRAIE.blanc,'#ffa94d',CRAIE.blanc,CRAIE.ok]); }

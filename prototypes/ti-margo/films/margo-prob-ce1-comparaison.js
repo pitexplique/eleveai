@@ -61,17 +61,18 @@ FILMS['comparaison']=function(outils){
   const X0=190, PAS=88, RE=30, YM=[72,142,212,282], YF=[452,522,592];
   const COUL=['#fcc419','#ff8787','#74c0fc','#b197fc','#69db7c'];
   const pos=(k,Y)=>[X0+(k%10)*PAS,Y[Math.floor(k/10)]];
+  const posC=(k,Y)=>[212+(k%10)*86,Y[Math.floor(k/10)]];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* la girafe : 20 feuilles ; l'éléphant : 30 feuilles ; « ? » sur les feuilles en plus */
       c.fillStyle='#1e3a2c'; c.fillRect(0,0,1056,720);
-      if(T>=tGirafe){ girafeOp3E(c,80,120,1.25); }
-      for(let k=0;k<20;k++){ const t=tVingtC+k*.04; if(T>=t){ const [x,y]=pos(k,[80,170]); feuilleOp3E(c,x,y,30,{z:zoom(T,t,.35)}); } }
+      if(T>=tGirafe){ girafeOp3E(c,80,105,1.5); }
+      for(let k=0;k<20;k++){ const t=tVingtC+k*.04; if(T>=t){ const [x,y]=posC(k,[80,170]); feuilleOp3E(c,x,y,39,{z:zoom(T,t,.35)}); } }
       if(T>=tVingtC) rondNombreE(c,'20',80,250,38,{z:zoom(T,tVingtC,.5)});
-      if(T>=tElephant){ elephantOp3E(c,80,420,1.3); }
-      for(let k=0;k<30;k++){ const t=tTrenteC+k*.04; if(T>=t){ const [x,y]=pos(k,[380,470,560]); feuilleOp3E(c,x,y,30,{z:zoom(T,t,.35),lueur:k>=20&&T>=tCombienC?.8:0}); } }
-      if(T>=tTrenteC) rondNombreE(c,'30',80,540,38,{z:zoom(T,tTrenteC,.5)});
-      if(T>=tCombienC){ ecrire(c,'de plus ?',X0+4.5*PAS,650,64*zoom(T,tCombienC,.4),CRAIE.jaune); }
+      if(T>=tElephant){ elephantOp3E(c,92,425,1.2); }
+      for(let k=0;k<30;k++){ const t=tTrenteC+k*.04; if(T>=t){ const [x,y]=posC(k,[380,470,560]); feuilleOp3E(c,x,y,39,{z:zoom(T,t,.35),lueur:k>=20&&T>=tCombienC?.8:0}); } }
+      if(T>=tTrenteC) rondNombreE(c,'30',80,565,38,{z:zoom(T,tTrenteC,.5)});
+      if(T>=tCombienC){ ecrire(c,'de plus ?',212+4.5*86,650,64*zoom(T,tCombienC,.4),CRAIE.jaune); }
       tab.maj(); return; }
 
     c.fillStyle='#e7f5ff'; c.fillRect(0,0,1056,720);
