@@ -183,6 +183,13 @@ class PaysageDistance6e(PaysageAire6eG):
     identite = "Maths 6e — EleveAI"
     ceinture = "verte"
 
+    def dire(self, nom, *a, **k):
+        """Chaque voix d'écran imprime son instant (CHAP <clé> MM:SS) : les chapitres YouTube, lus au dry run."""
+        if not nom.endswith(("b-reponse", "b-correction")):
+            t = self.renderer.time
+            print(f"CHAP {nom} {int(t // 60):02d}:{int(t % 60):02d}", flush=True)
+        return super().dire(nom, *a, **k)
+
     def page_abonnement(self, voix):
         """⛔ La fin du 26/11 (REGLES.md, « La phrase de fin ») : « Entraîne-toi sur » + « eleveai.fr » encadré,
         puis « ou sur YouTube » + « @eleveai974 », Ti Margo en bas à droite ; ni pouce, ni commentaire, ni
