@@ -73,10 +73,10 @@ function tracteurEx10E(c,x,yBas,s=1,{T=0,lueur=0}={}){ c.save(); c.translate(x,y
     c.strokeStyle='#495057'; c.lineWidth=4; const a=T*2; c.beginPath(); c.moveTo(u+Math.cos(a)*r*.4,-r+Math.sin(a)*r*.4); c.lineTo(u-Math.cos(a)*r*.4,-r-Math.sin(a)*r*.4); c.stroke(); }
   c.restore(); }
 /* Une borne de pierre (x, yBas) ; txt sur la pierre */
-function borneEx10E(c,x,yBas,{txt='',lueur=0,z=1}={}){ if(z<=0) return; c.save(); c.translate(x,yBas); c.scale(Math.min(1.1,z),Math.min(1.1,z));
+function borneEx10E(c,x,yBas,{txt='',lueur=0,z=1,s=1}={}){ if(z<=0) return; c.save(); c.translate(x,yBas); c.scale(s*Math.min(1.1,z),s*Math.min(1.1,z));
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.ellipse(0,-50,60,70,0,0,7); c.fill(); }
   c.fillStyle='#ced4da'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.moveTo(-34,0); c.lineTo(-34,-70); c.quadraticCurveTo(0,-104,34,-70); c.lineTo(34,0); c.closePath(); c.fill(); c.stroke();
-  if(txt) ecrire(c,txt,0,-48,txt.length>2?34:40,'#212529');
+  if(txt) ecrire(c,txt,0,-46,txt.length>2?38:42,'#212529');
   c.restore(); }
 
 FILMS['encadrer']=function(outils){
@@ -116,36 +116,36 @@ FILMS['encadrer']=function(outils){
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : le grand champ, bornes de cent en cent, le tracteur au repère 258 */
-      pre(c,T); const XB=n=>40+(n-100)*1.4;
-      if(T>=tChampQ2-.3){ c.fillStyle='#d9a066'; c.fillRect(10,SOL-140,460,100); c.strokeStyle='#b07a40'; c.lineWidth=3; for(let y=SOL-130;y<SOL-40;y+=18){ c.beginPath(); c.moveTo(10,y); c.lineTo(470,y); c.stroke(); } }
+      pre(c,T); const XB=n=>50+(n-100)*1.4;
+      if(T>=tChampQ2-.3){ c.fillStyle='#d9a066'; c.fillRect(10,SOL-200,470,160); c.strokeStyle='#b07a40'; c.lineWidth=3; for(let y=SOL-190;y<SOL-40;y+=22){ c.beginPath(); c.moveTo(10,y); c.lineTo(470,y); c.stroke(); } }
       const lab={200:[tCents2,'200'],300:[tCents2b,'300']};
-      for(const n of [100,200,300,400]) if(T>=tBornesQ2){ const L=lab[n], vu=T>=r2&&L&&T>=L[0]; borneEx10E(c,XB(n),SOL+70,{txt:vu?L[1]:'',lueur:vu?.8:0,z:zoom(T,tBornesQ2+(n-100)/1000,.4)}); }
-      if(T>=tTracteurQ2) tracteurEx10E(c,XB(258),SOL-50,.85,{T,lueur:T>=r2&&T>=tCH2?.6:0});
-      if(T>=tCHQ2){ c.strokeStyle='#1864ab'; c.lineWidth=5; c.beginPath(); c.setLineDash([10,8]); c.moveTo(XB(258),SOL-200); c.lineTo(XB(258),SOL+70); c.stroke(); c.setLineDash([]); c.beginPath(); c.stroke();
-        rondNombreE(c,'258',XB(258),SOL-250,48,{z:zoom(T,tCHQ2,.5),coul:'#74c0fc'}); }
+      for(const n of [100,200,300,400]) if(T>=tBornesQ2){ const L=lab[n], vu=T>=r2&&L&&T>=L[0]; borneEx10E(c,XB(n),SOL+50,{s:1.25,txt:vu?L[1]:'',lueur:vu?.8:0,z:zoom(T,tBornesQ2+(n-100)/1000,.4)}); }
+      if(T>=tTracteurQ2) tracteurEx10E(c,XB(258),SOL-60,1.5,{T,lueur:T>=r2&&T>=tCH2?.6:0});
+      if(T>=tCHQ2){ c.strokeStyle='#1864ab'; c.lineWidth=5; c.beginPath(); c.setLineDash([10,8]); c.moveTo(XB(258),320); c.lineTo(XB(258),SOL+50); c.stroke(); c.setLineDash([]);
+        rondNombreE(c,'258',XB(258),280,58,{z:zoom(T,tCHQ2,.5),coul:'#74c0fc'}); }
       if(T>=r2&&T>=tCents2){ bandeauE(c,240,110,460,92,entreE(T,tCents2-.2,tCents2+.1));
         formuleE(c,T,240,110,['200','<','258','<','300'],[tCents2,tCents2,tCH2,tCents2b,tCents2b],60,[CRAIE.blanc,'#ffa94d','#74c0fc','#ffa94d',CRAIE.blanc]); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le chien au repère 63 */
-      pre(c,T); const XQ=n=>60+(n-50)*20;
-      filsEx10E(c,30,470,SOL,H);
+      pre(c,T); const XQ=n=>40+(n-50)*20, HQ=380;
+      filsEx10E(c,20,475,SOL,HQ);
       const lab={60:[tSoixante1r,'60'],70:[tSD1r,'70']};
-      for(const n of [50,60,70]){ const L=lab[n], vu=T>=r1&&L&&T>=L[0]; piquetEx10E(c,XQ(n),SOL,H,{txt:vu?L[1]:'',lueur:vu?.8:0}); }
-      if(T>=tChienQ-.3) chienEx10E(c,345,SOL+40,1.05,{T,lueur:T>=r1&&T>=tSD1r?.6:0});
-      if(T>=tSTQ){ c.strokeStyle='#1864ab'; c.lineWidth=5; c.beginPath(); c.moveTo(XQ(63),SOL-200); c.lineTo(XQ(63),SOL-120); c.stroke();
-        rondNombreE(c,'63',XQ(63),SOL-250,46,{z:zoom(T,tSTQ,.5),coul:'#74c0fc'}); }
-      if(T>=r1&&T>=tSoixante1r){ bandeauE(c,240,110,420,92,entreE(T,tSoixante1r-.2,tSoixante1r+.1));
-        formuleE(c,T,240,110,['60','<','63','<','70'],[tSoixante1r,tSoixante1r,tSoixante1r,tSD1r,tSD1r],66,[CRAIE.blanc,'#ffa94d','#74c0fc','#ffa94d',CRAIE.blanc]); }
+      for(const n of [50,60,70]){ const L=lab[n], vu=T>=r1&&L&&T>=L[0]; piquetEx10E(c,XQ(n),SOL,HQ,{txt:vu?L[1]:'',lueur:vu?.8:0,taille:62}); }
+      if(T>=tChienQ-.3) chienEx10E(c,280,SOL+50,1.8,{T,lueur:T>=r1&&T>=tSD1r?.6:0});
+      if(T>=tSTQ){ c.strokeStyle='#1864ab'; c.lineWidth=5; c.beginPath(); c.moveTo(XQ(63),250); c.lineTo(XQ(63),330); c.stroke();
+        rondNombreE(c,'63',XQ(63),205,56,{z:zoom(T,tSTQ,.5),coul:'#74c0fc'}); }
+      if(T>=r1&&T>=tSoixante1r){ bandeauE(c,240,88,420,92,entreE(T,tSoixante1r-.2,tSoixante1r+.1));
+        formuleE(c,T,240,88,['60','<','63','<','70'],[tSoixante1r,tSoixante1r,tSoixante1r,tSD1r,tSD1r],66,[CRAIE.blanc,'#ffa94d','#74c0fc','#ffa94d',CRAIE.blanc]); }
       tab.maj(); return; }
 
     pre(c,T);
     if(T>=ic){ /* intercaler : 46 < ? < 48 */
       const XI=n=>300+(n-46)*230;
-      filsEx10E(c,120,980,SOL,H);
-      if(T>=tQSix3) piquetEx10E(c,XI(46),SOL,H,{txt:'46',z:zoom(T,tQSix3,.4),taille:60});
-      if(T>=tQH3) piquetEx10E(c,XI(48),SOL,H,{txt:'48',z:zoom(T,tQH3,.4),taille:60});
-      if(T>=tEntre3){ const vu=T>=tQS3; piquetEx10E(c,XI(47),SOL,H,{txt:vu?'47':'?',fantome:!vu,lueur:vu?.8:0,taille:60}); }
+      filsEx10E(c,120,980,SOL,330);
+      if(T>=tQSix3) piquetEx10E(c,XI(46),SOL,330,{txt:'46',z:zoom(T,tQSix3,.4),taille:74});
+      if(T>=tQH3) piquetEx10E(c,XI(48),SOL,330,{txt:'48',z:zoom(T,tQH3,.4),taille:74});
+      if(T>=tEntre3){ const vu=T>=tQS3; piquetEx10E(c,XI(47),SOL,330,{txt:vu?'47':'?',fantome:!vu,lueur:vu?.8:0,taille:74}); }
       if(T>=tInter3) ecrire(c,'intercaler',528,90,66*zoom(T,tInter3,.4),CRAIE.ok);
       if(T>=tQSix3){ bandeauE(c,528,200,600,100,entreE(T,tQSix3-.2,tQSix3+.1));
         formuleE(c,T,528,200,['46','<',T>=tQS3?'47':'?','<','48'],[tQSix3,tQSix3,tEntre3,tQH3,tQH3],78,[CRAIE.blanc,'#ffa94d',T>=tQS3?CRAIE.ok:CRAIE.jaune,'#ffa94d',CRAIE.blanc]); }
@@ -153,16 +153,16 @@ FILMS['encadrer']=function(outils){
 
     /* la clôture : piquets 40, 50, 60 ; la vache au repère 47 */
     const enDz=T>=dz&&T<re, enRe=T>=re;
-    if(T>=tQuarante0) filsEx10E(c,X(40),X(60)+120,SOL,H);
+    if(T>=tQuarante0) filsEx10E(c,X(40),X(60)+90,SOL,330);
     const piq=[[40,tQuarante0,enDz&&T>=tQuarante1,enRe&&T>=tQuarante2],[50,tCinquante0,enDz&&T>=tCinquante1,enRe&&T>=tCinquante2],[60,tSoixante0,false,false]];
-    for(const [n,t,luD,luR] of piq) if(T>=t) piquetEx10E(c,X(n),SOL,H,{txt:String(n),z:zoom(T,t,.4),lueur:(luD||luR)?.8:0,zero:enRe&&T>=tZero2&&(n===40||(n===50&&T>=tApres2))?1:0,taille:58});
-    if(T>=tVache0-.3) vacheEx10E(c,X(47)-100,SOL+20,.95,{T,lueur:enDz&&T>=tQS1?.5:0});
-    if(T>=tQS0){ c.strokeStyle='#1864ab'; c.lineWidth=5; c.setLineDash([10,8]); c.beginPath(); c.moveTo(X(47),SOL-290); c.lineTo(X(47),SOL+60); c.stroke(); c.setLineDash([]);
-      rondNombreE(c,'47',X(47),SOL-330,42,{z:zoom(T,tQS0,.5),coul:'#74c0fc'}); }
-    if(T>=tRayan0-.3) agriculteurEx10E(c,90,SOL+40,1.05,{T,tend:T>=tPiquet0?1:0});
+    for(const [n,t,luD,luR] of piq) if(T>=t) piquetEx10E(c,X(n),SOL,330,{txt:String(n),z:zoom(T,t,.4),lueur:(luD||luR)?.8:0,zero:enRe&&T>=tZero2&&(n===40||(n===50&&T>=tApres2))?1:0,taille:68});
+    if(T>=tVache0-.3) vacheEx10E(c,X(47)-150,SOL+40,1.3,{T,lueur:enDz&&T>=tQS1?.5:0});
+    if(T>=tQS0){ c.strokeStyle='#1864ab'; c.lineWidth=5; c.setLineDash([10,8]); c.beginPath(); c.moveTo(X(47),300); c.lineTo(X(47),SOL+60); c.stroke(); c.setLineDash([]);
+      rondNombreE(c,'47',X(47),250,54,{z:zoom(T,tQS0,.5),coul:'#74c0fc'}); }
+    if(T>=tRayan0-.3) agriculteurEx10E(c,105,SOL+50,1.4,{T,tend:T>=tPiquet0?1:0});
     if(enDz&&T>=tQuarante1b){ bandeauE(c,600,90,560,110,entreE(T,tQuarante1b-.2,tQuarante1b+.1));
       formuleE(c,T,600,90,['40','<','47','<','50'],[tQuarante1b,tPlus1,tQS1,tPlus1b,tCinquante1b],86,[CRAIE.blanc,'#ffa94d','#74c0fc','#ffa94d',CRAIE.blanc]); }
-    if(enRe&&T>=tZero2) ecrire(c,'la dizaine finit par 0',600,90,58*zoom(T,tZero2,.4),'#e8590c');
+    if(enRe&&T>=tZero2) ecrire(c,'la dizaine finit par 0',600,90,68*zoom(T,tZero2,.4),'#e8590c');
     tab.maj();
   }
 
