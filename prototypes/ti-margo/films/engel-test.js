@@ -77,7 +77,7 @@ FILMS['pelotes']=function(outils){
   const tC=mot('01b-reponse','C');
   rd.jusque("J'ai"); const r1=rd("J'ai six pelotes de laine !");
 
-  poserMiniature(outils,acc+1.6,'Combien<br>de pelotes ?',ardoiseMini([['? pelotes',CRAIE.jaune]]));
+  poserMiniature(outils,acc+1.6,'Combien<br>de pelotes ?',ardoiseMini([['?',CRAIE.jaune],['pelotes',CRAIE.blanc]]));
   return { clips,FIN,titre:'Combien de pelotes ?',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,
