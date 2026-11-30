@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je trace la médiatrice d'un segment de 10 centimètres. J'écarte mon compas de 3 centimètres.",
+  "01-tracer": "Un arc depuis A, un arc depuis B… Ils ne se touchent pas !",
+  "02-question": "Question ! Pour un segment de 10 centimètres, quel écartement faut-il ? A : 3 centimètres. B : plus de 5 centimètres. C : 1 centimètre. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Il faut plus de la moitié du segment : plus de 5 centimètres. Sinon, les arcs ne se croisent pas.",
+  "03-ouf": "6 centimètres… Les arcs se croisent ! Je relie les 2 points. Voilà ma médiatrice !",
+  "04-commentaire": "À toi : un segment mesure 14 centimètres. Donne un bon écartement de compas pour sa médiatrice. Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

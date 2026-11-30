@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je trace la bissectrice d'un angle de 100 degrés. Une bissectrice, c'est toujours à 45 degrés !",
+  "01-tracer": "Je mesure les deux morceaux… 45 degrés, et 55 degrés. Bizarre !",
+  "02-question": "Question ! Pour un angle de 100 degrés, où tracer la bissectrice ? A : à 50 degrés de chaque côté. B : à 45 degrés. C : à 100 degrés. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! La bissectrice coupe l'angle en deux : 100 divisé par 2, 50 degrés. 45 degrés, c'est seulement pour un angle droit.",
+  "03-ouf": "50 degrés et 50 degrés… Cette fois, c'est égal !",
+  "04-commentaire": "À toi : un angle mesure 150 degrés. À combien de degrés de chaque côté passe sa bissectrice ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,9 @@
+{
+  "00-accroche": "J'ouvre mon éventail. Sa bissectrice fait 70 degrés avec un bord. Donc l'éventail est ouvert de 35 degrés !",
+  "01-ouvrir": "35 degrés ? Il me paraît bien plus grand…",
+  "02-question": "Question ! La bissectrice fait 70 degrés avec un bord. De combien l'éventail est-il ouvert ? A : 140 degrés. B : 35 degrés. C : 70 degrés. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! 70 degrés, c'est une moitié. L'angle entier, c'est le double : 70 plus 70, 140 degrés.",
+  "03-ouf": "140 degrés… Quel bon petit vent !",
+  "04-commentaire": "À toi : la bissectrice d'un angle fait 45 degrés avec un côté. Combien mesure l'angle ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis de bissectrice. Des bissectrices dans des bissectrices, et une seule bissectrice par angle.",
+  "01-situation": "Voici Rose. Elle est couturière. Elle plie un tissu en deux, puis encore en deux, pour couper une jupe bien ronde.",
+  "02-plis": "Le tissu déplié forme un angle plat : 180 degrés. Premier pli, sur la bissectrice : 90 degrés. Deuxième pli : 45 degrés. À chaque pli, on divise par 2.",
+  "03-unique": "Un angle a une seule bissectrice. Une seule demi-droite le coupe en deux angles égaux. Si on la tourne un peu, un angle grandit, et l'autre rétrécit.",
+  "04-tourner": "Exemple. L'angle x O y mesure 100 degrés : deux angles de 50 degrés. On tourne la demi-droite de 10 degrés. On obtient 40 degrés et 60 degrés. La somme reste 100.",
+  "05-question": "Question ! Un angle mesure 120 degrés. On trace sa bissectrice, puis la bissectrice d'une des deux moitiés. Combien mesure le plus petit angle ? A : 60 degrés. B : 40 degrés. C : 30 degrés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. 120 divisé par 2, 60. Puis 60 divisé par 2, 30 degrés.",
+  "06-piege": "Attention au piège ! La bissectrice partage un angle. La médiatrice partage un segment. La bissectrice est une demi-droite qui part du sommet. La médiatrice est une droite perpendiculaire, qui passe par le milieu.",
+  "07-question": "Question ! La bissectrice d'un angle de 80 degrés tourne de 10 degrés. Que deviennent les deux angles ? A : 30 degrés et 50 degrés. B : 40 degrés et 40 degrés. C : 50 degrés et 50 degrés. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Avant : 40 et 40. On tourne de 10 : un angle perd 10, l'autre gagne 10. 30 degrés et 50 degrés. Ensemble, toujours 80.",
+  "08-defi": "À toi de jouer ! Rose plie un angle plat de 180 degrés en deux, puis en deux, puis encore en deux. Combien mesure le petit angle à la fin ? Et combien de petits angles égaux y a-t-il ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 180, puis 90, puis 45, puis 22 virgule 5 degrés. À chaque pli, le nombre de parts double : 2, puis 4, puis 8 petits angles. 8 fois 22 virgule 5, 180.",
+  "09-finale": "Ce que tu as appris. Une bissectrice dans une bissectrice : on divise par 2, puis encore par 2. Un angle a une seule bissectrice. Ne la confonds pas avec la médiatrice, qui partage un segment.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

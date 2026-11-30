@@ -1,0 +1,16 @@
+{
+  "00-garde": "Angles adjacents, supplémentaires, et opposés par le sommet.",
+  "01-situation": "Voici Ilyes. Il est coiffeur. Quand il ouvre ses ciseaux, les deux lames se croisent en un point. Elles forment 4 angles.",
+  "02-adjacents": "Deux angles adjacents ont le même sommet et un côté commun. Ils sont côte à côte, sans se chevaucher.",
+  "03-supplementaires": "Deux angles supplémentaires font 180 degrés à eux deux. Le long d'une lame, deux angles côte à côte forment un angle plat : 40 degrés et 140 degrés. 40 plus 140, 180.",
+  "04-opposes": "Deux angles face à face, de chaque côté du croisement, sont opposés par le sommet. Ils ont la même mesure : 40 degrés en face de 40 degrés, 140 en face de 140.",
+  "05-question": "Question ! Deux angles sont supplémentaires. L'un mesure 70 degrés. Combien mesure l'autre ? A : 20 degrés. B : 110 degrés. C : 70 degrés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. Supplémentaires : la somme fait 180 degrés. 180 moins 70, 110 degrés.",
+  "06-piege": "Attention au piège ! Au croisement, deux angles côte à côte ne sont pas opposés : ils sont adjacents. Les angles opposés sont face à face. Ils ne se touchent que par le sommet.",
+  "07-question": "Question ! Deux droites se coupent. Un angle mesure 35 degrés. Combien mesure l'angle opposé par le sommet ? A : 35 degrés. B : 145 degrés. C : 55 degrés. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Deux angles opposés par le sommet ont la même mesure : 35 degrés.",
+  "08-defi": "À toi de jouer ! Ilyes ouvre ses ciseaux. Un des 4 angles mesure 30 degrés. Combien mesurent les 3 autres ? Mets pause, et cherche !",
+  "08b-correction": "Correction. L'angle opposé mesure aussi 30 degrés. Les deux angles voisins sont supplémentaires : 180 moins 30, 150 degrés chacun. 30, 150, 30 et 150.",
+  "09-finale": "Ce que tu as appris. Adjacents : même sommet et un côté commun. Supplémentaires : 180 degrés à eux deux. Opposés par le sommet : face à face, et de même mesure.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

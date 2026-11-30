@@ -1,0 +1,16 @@
+{
+  "00-garde": "Construire une bissectrice. Au rapporteur, ou par pliage.",
+  "01-situation": "Voici Louise. Elle est menuisière. Elle fabrique un cadre. Aux coins, deux baguettes se rejoignent. Elle coupe chaque coin sur sa bissectrice.",
+  "02-rapporteur": "Au rapporteur. On mesure l'angle x O y : 90 degrés. On divise par 2 : 45 degrés. On place un repère à 45 degrés depuis le côté O x. Puis on trace la demi-droite depuis O.",
+  "03-pliage": "Par pliage. On plie la feuille pour que le côté O x tombe sur le côté O y. Le pli passe par O : c'est la bissectrice. On n'a rien mesuré !",
+  "04-verifier": "Pour vérifier, on mesure les deux angles obtenus. Ils doivent être égaux : 45 degrés et 45 degrés.",
+  "05-question": "Question ! L'angle x O y mesure 70 degrés. Pour tracer sa bissectrice au rapporteur, à combien de degrés de O x place-t-on le repère ? A : 70 degrés. B : 35 degrés. C : 140 degrés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. La bissectrice est au milieu de l'angle : 70 divisé par 2, 35 degrés.",
+  "06-piege": "Attention au piège ! La bissectrice n'est pas toujours à 45 degrés. 45 degrés, c'est seulement pour un angle droit. Pour un angle de 120 degrés, c'est 60 degrés.",
+  "07-question": "Question ! On plie la feuille pour que O x tombe sur O y. Que représente le pli ? A : la bissectrice de l'angle x O y. B : un côté de l'angle. C : la médiatrice de l'angle. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Le pli pose un côté sur l'autre. Les deux angles se superposent : ils sont égaux. Le pli est la bissectrice.",
+  "08-defi": "À toi de jouer ! Louise fait un cadre en triangle équilatéral : chaque coin mesure 60 degrés. Elle coupe chaque baguette sur la bissectrice du coin. Quel angle de coupe règle-t-elle ? Mets pause, et cherche !",
+  "08b-correction": "Correction. La bissectrice partage le coin en deux : 60 divisé par 2, 30 degrés.",
+  "09-finale": "Ce que tu as appris. Au rapporteur : on mesure l'angle, on divise par 2, et on trace. Par pliage : un côté sur l'autre, et le pli est la bissectrice. On vérifie : deux angles égaux.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
