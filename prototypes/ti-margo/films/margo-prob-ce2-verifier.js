@@ -52,7 +52,7 @@ FILMS['verifier']=function(outils){
       if(T>=t60) formuleE(c,T,528,150,['60','−','29'],[t60,tMoins,t29],130,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc]);
       if(T>=tTrouve) enfantE(c,260,700,1.5,{k:3,T});
       if(T>=t89) bulleE(c,640,380,320,160,330,450,'89',110,zoom(T,t89,.4));
-      if(T>=tPossible) ecrire(c,'C’est possible ?',640,600,72*zoom(T,tPossible,.4),CRAIE.jaune);
+      if(T>=tPossible) ecrire(c,'C’est possible ?',690,600,72*zoom(T,tPossible,.4),CRAIE.jaune);
       tab.maj(); return; }
     if(T<r){ /* mon copain et son chat sur la balance */
       c.fillStyle='#fff4e6'; c.fillRect(0,0,1056,720); c.fillStyle='#d9a066'; c.fillRect(0,600,1056,120);
@@ -73,7 +73,7 @@ FILMS['verifier']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien peut peser un chat ?')];
+  qd('Question !'); const phraseQ=[qd('Combien peut peser un chat ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('environ 4 kg',[mr('environ'),t4,tKilosF]);

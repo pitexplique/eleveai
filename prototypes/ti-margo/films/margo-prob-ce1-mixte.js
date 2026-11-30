@@ -79,7 +79,7 @@ FILMS['mixte']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de fleurs restent dans les pots ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de fleurs restent dans les pots ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('4 × 3 = 12',[tQuatre,tFois,tTrois,tDouze,tDouze]), rep2=phraseE('12 − 2 = 10',[tDouze2,tMoins,tDeux,tDix,tDix]);

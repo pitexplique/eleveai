@@ -83,7 +83,7 @@ FILMS['tableau']=function(outils){
       for(let j=0;j<2;j++){ const t=tDeux0+j*.2; if(T>=t){ for(let k=0;k<3;k++) cornetDe7(c,140+j*300+k*44,620-k*6,140,j,{z:zoom(T,t,.4)}); } }
       if(T>=tDeux0) pastilleDe7(c,'2 cornets',300,440,90,{z:zoom(T,tDeux0,.5),coul:CRAIE.ok});
       if(T>=tBoule){ const z=zoom(T,tBoule,.4); cornetDe7(c,860,640,150,0,{z:T>=tCornet0?1:0}); bouleDe7(c,860,640-178,54,0,{z}); }
-      if(T>=tBoule) pastilleDe7(c,'1 boule, 1 cornet',700,240,64,{z:zoom(T,tBoule,.5)});
+      if(T>=tBoule) pastilleDe7(c,'1 boule, 1 cornet',790,140,64,{z:zoom(T,tBoule,.5)});
       tab.maj(); return; }
     tableauGlaces(c,T);
     if(T<r){ if(T>=tQCombien) ecrire(c,'?',GX+2*CW,GY+CH,150*zoom(T,tQCombien,.5),'#e67700'); }
@@ -95,7 +95,7 @@ FILMS['tableau']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de glaces différentes ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de glaces différentes ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('4 × 2 = 8',[t4r,tFois,t2r,t8r,t8r]);

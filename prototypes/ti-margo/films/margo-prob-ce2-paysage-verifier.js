@@ -7,6 +7,17 @@
    ⭐ Pendant les questions et les réponses, les dessins restent à gauche (x < 480) ; la carte est à droite.
    ============================================================ */
 
+/* Une maman jeune (≈ 35 ans) : le corps de dameE, une tête de jeune femme (cheveux bruns, sans lunettes) par-dessus celle de la mamie */
+function mamanDe9p(c,x,yBas,s=1,{T=0}={}){ dameE(c,x,yBas,s,{T,robe:'#e64980'});
+  c.save(); c.translate(x,yBas-s*252); c.scale(s*1.25,s*1.25);
+  c.fillStyle='#4a2c17'; c.beginPath(); c.arc(0,-2,37,Math.PI,0); c.lineTo(38,44); c.quadraticCurveTo(0,52,-38,44); c.closePath(); c.fill();
+  c.beginPath(); c.arc(0,-30,22,0,7); c.fill();
+  c.fillStyle='#e0ac69'; c.beginPath(); c.arc(0,4,28,0,7); c.fill();
+  c.fillStyle='#4a2c17'; c.beginPath(); c.arc(0,0,30,Math.PI*1.05,Math.PI*1.95); c.quadraticCurveTo(0,-14,-28,-9); c.closePath(); c.fill();
+  c.fillStyle='#212529'; c.beginPath(); c.arc(-10,2,4,0,7); c.arc(10,2,4,0,7); c.fill();
+  c.fillStyle='rgba(250,82,82,.35)'; c.beginPath(); c.arc(-17,12,6,0,7); c.arc(17,12,6,0,7); c.fill();
+  c.strokeStyle='#c92a2a'; c.lineWidth=3; c.beginPath(); c.arc(0,11,9,.3,Math.PI-.3); c.stroke();
+  c.restore(); }
 /* Une pastille arrondie à la taille du texte (fond sombre, bord coloré) */
 function pastilleDe9p(c,txt,x,y,h=100,{z=1,coul=CRAIE.jaune}={}){ if(z<=0) return; const k=Math.min(1.15,z); c.save(); c.translate(x,y); c.scale(k,k);
   c.font=`800 ${h*.68}px "Segoe UI"`; const w=c.measureText(txt).width+h*.55; c.fillStyle='rgba(33,37,41,.8)'; c.strokeStyle=coul; c.lineWidth=5;
@@ -101,23 +112,23 @@ FILMS['verifier']=function(outils){
     if(T>=q2){ /* un enfant de 7 ans, sa maman */
       if(T>=tEnfantQ) enfantE(c,110,330,1.25,{k:1,T});
       if(T>=tSeptQ) pastilleDe9p(c,'7 ans',110,375,60,{z:zoom(T,tSeptQ,.5)});
-      if(T>=tMamanQ){ dameE(c,320,340,1.08,{T}); ecrire(c,'?',440,100,100*zoom(T,tMamanQ,.5),CRAIE.jaune); }
+      if(T>=tMamanQ){ mamanDe9p(c,320,340,1.08,{T}); ecrire(c,'?',440,100,100*zoom(T,tMamanQ,.5),CRAIE.jaune); }
       if(T>=r2){
         const COL=[[80,t3r,tJeune,'3 ans'],[245,t300r,tLongtemps,'300 ans'],[405,t35r,-1,'35 ans']];
         COL.forEach(([x,t,tx,txt],i)=>{ if(T<t) return; const z=zoom(T,t,.4);
           if(i===0) bebeDe9p(c,x,575,1.15); else if(i===1) chateauDe9p(c,x,575,1.0); else { c.fillStyle=`rgba(105,219,124,${.25})`; c.beginPath(); c.arc(x,515,58,0,7); c.fill(); ecrire(c,'✓',x,515,100*z,CRAIE.ok); }
-          pastilleDe9p(c,txt,x,645,54,{z,coul:i===2?CRAIE.ok:CRAIE.blanc});
+          pastilleDe9p(c,txt,x,645,46,{z,coul:i===2?CRAIE.ok:CRAIE.blanc});
           if(i<2&&T>=tx) croixE(c,x,510,130,entreE(T,tx,tx+.5)); });
       }
       tab.maj(); return; }
     if(T>=q1){ /* 120 pommes (12 cagettes de 10), 39 vendues */
       for(let i=0;i<12;i++){ const t=t120Q+i*.05; if(T>=t) cagetteDe9p(c,75+(i%4)*110,115+Math.floor(i/4)*84,92,{z:zoom(T,t,.4)}); }
-      if(T>=t120Q) pastilleDe9p(c,'120',120,375,62,{z:zoom(T,t120Q,.5)});
-      if(T>=t39Q) pastilleDe9p(c,'−39',330,375,62,{z:zoom(T,t39Q,.5),coul:'#ff8787'});
+      if(T>=t120Q) pastilleDe9p(c,'120',120,358,62,{z:zoom(T,t120Q,.5)});
+      if(T>=t39Q) pastilleDe9p(c,'−39',330,358,62,{z:zoom(T,t39Q,.5),coul:'#ff8787'});
       if(T<r1){ if(T>=tQuelle) ecrire(c,'possible ?',245,490,70*zoom(T,tQuelle,.5),CRAIE.jaune); }
       else {
-        if(T>=tMoinsR){ ecrire(c,'159',110,470,60,CRAIE.gris); croixE(c,110,470,100,entreE(T,tMoinsR,tMoinsR+.5)); }
-        if(T>=tRien){ ecrire(c,'9',370,470,60,CRAIE.gris); croixE(c,370,470,90,entreE(T,tRien,tRien+.5)); }
+        if(T>=tMoinsR){ ecrire(c,'159',110,465,60,CRAIE.gris); croixE(c,110,465,84,entreE(T,tMoinsR,tMoinsR+.5)); }
+        if(T>=tRien){ ecrire(c,'9',370,465,60,CRAIE.gris); croixE(c,370,465,80,entreE(T,tRien,tRien+.5)); }
         if(T>=tGrosR) formuleE(c,T,245,568,['120','−','40','≈',' 80'],[t120r,tMoinsR2,t40r,t80r,t80r],70,[CRAIE.gris,CRAIE.gris,CRAIE.gris,CRAIE.gris,CRAIE.jaune]);
         if(T>=t120rb) formuleE(c,T,245,660,['120','−','39','=','81'],[t120rb,tMoinsR3,t39r,t81r,t81r],80,[CRAIE.blanc,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.ok]);
       }
@@ -140,7 +151,7 @@ FILMS['verifier']=function(outils){
       ecrire(c,'en gros : 80',330,160,64,CRAIE.jaune);
       if(T>=tTrop) ecrire(c,'beaucoup trop !',330,300,64*zoom(T,tTrop,.4),'#ff8787');
       if(T>=t48_2){ formuleE(c,T,370,520,['48','+','31','=','79'],[t48_2,tPlus2,t31_2,t79_2,t79_2],100,[CRAIE.blanc,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
-        if(T>=t79_2) ecrire(c,'✓',680,520,100*zoom(T,t79_2,.4),CRAIE.ok); }
+        if(T>=t79_2) ecrire(c,'✓',735,520,100*zoom(T,t79_2,.4),CRAIE.ok); }
       tab.maj(); return; }
     /* le sens */
     if(T>=tSens) ecrire(c,'le sens',528,110,66*zoom(T,tSens,.4),CRAIE.jaune);
@@ -156,8 +167,8 @@ FILMS['verifier']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); qa.jusque('Quelle'); const phrase1=[qa('Quelle réponse est possible ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); qb.jusque('Quel'); const phrase2=[qb('Quel âge peut avoir sa maman ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); qa.jusque('Quelle'); const phrase1=[qa('Quelle réponse est possible ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); qb.jusque('Quel'); const phrase2=[qb('Quel âge peut avoir sa maman ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,

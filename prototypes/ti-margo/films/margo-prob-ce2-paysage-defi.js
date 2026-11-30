@@ -98,7 +98,7 @@ FILMS['defi']=function(outils){
       else {
         if(T>=t5r) formuleE(c,T,245,490,['5','×','30','= ','150'],[t5r,tFoisR,t30r,t150r,t150r],76,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.jaune]);
         if(T>=t150rb) formuleE(c,T,245,590,['150','−','80','=','70'],[t150rb,tMoinsR,t80r,t70r,t70r],76,[CRAIE.jaune,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.ok]);
-        if(T>=tA1){ c.strokeStyle=CRAIE.jaune; c.lineWidth=4; c.beginPath(); c.roundRect(343,451,168,78,36); c.stroke(); ecrire(c,'A : 1re étape seulement',245,680,40*zoom(T,tA1,.4),CRAIE.gris); }
+        if(T>=tA1){ c.strokeStyle=CRAIE.jaune; c.lineWidth=4; c.beginPath(); c.roundRect(331,449,194,82,38); c.stroke(); ecrire(c,'A : 1re étape seulement',245,680,40*zoom(T,tA1,.4),CRAIE.gris); }
       }
       tab.maj(); return; }
 
@@ -135,8 +135,8 @@ FILMS['defi']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); qa.jusque('Combien'); const phrase1=[qa('Combien de mètres lui reste‑t‑il ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien de packs reste‑t‑il ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); qa.jusque('Combien'); const phrase1=[qa('Combien de mètres lui reste‑t‑il ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); qb.jusque('Combien'); const phrase2=[qb('Combien de packs reste‑t‑il ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,

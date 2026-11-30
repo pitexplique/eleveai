@@ -48,7 +48,7 @@ function costumiereDe7p(c,x,yBas,s=1,{T=0,bras=0}={}){ c.save(); c.translate(x,y
 function grilleDe7p(c,x0,y0,nc,nr,cw,ch,{u=1,lw=5}={}){ c.strokeStyle=CRAIE.blanc; c.lineWidth=lw; c.globalAlpha=Math.min(1,u);
   for(let i=0;i<=nc;i++){ c.beginPath(); c.moveTo(x0+i*cw,y0); c.lineTo(x0+i*cw,y0+nr*ch); c.stroke(); }
   for(let j=0;j<=nr;j++){ c.beginPath(); c.moveTo(x0,y0+j*ch); c.lineTo(x0+nc*cw,y0+j*ch); c.stroke(); } c.globalAlpha=1; }
-const ROBES_7p=['#e64980','#4dabf7','#fcc419','#69db7c'], CHAUSS_7p=['#c92a2a','#212529','#f8f9fa'], JUS_7p=['#ff922b','#c0eb75','#9c36b5'], GATO_7p=['#ffc9c9','#8b5a2b','#fff3bf','#d0bfff','#ffd8a8'];
+const ROBES_7p=['#e64980','#4dabf7','#fcc419','#69db7c'], CHAUSS_7p=['#c92a2a','#b07444','#f8f9fa'], JUS_7p=['#ff922b','#c0eb75','#9c36b5'], GATO_7p=['#ffc9c9','#8b5a2b','#fff3bf','#d0bfff','#ffd8a8'];
 function robeDe7p(c,x,y,w,i){ c.fillStyle=ROBES_7p[i]; c.strokeStyle='rgba(0,0,0,.35)'; c.lineWidth=2; c.beginPath(); c.moveTo(x-w*.18,y-w*.5); c.lineTo(x+w*.18,y-w*.5); c.lineTo(x+w*.14,y-w*.1); c.lineTo(x+w*.42,y+w*.5); c.lineTo(x-w*.42,y+w*.5); c.lineTo(x-w*.14,y-w*.1); c.closePath(); c.fill(); c.stroke(); }
 function chaussureDe7p(c,x,y,w,j){ c.fillStyle=CHAUSS_7p[j]; c.strokeStyle='#495057'; c.lineWidth=2; c.beginPath(); c.moveTo(x-w*.45,y-w*.3); c.lineTo(x-w*.1,y-w*.3); c.quadraticCurveTo(x+w*.1,y,x+w*.5,y); c.lineTo(x+w*.5,y+w*.15); c.lineTo(x-w*.45,y+w*.15); c.closePath(); c.fill(); c.stroke(); }
 function jusDe7p(c,x,y,w,j){ c.fillStyle='rgba(255,255,255,.6)'; c.beginPath(); c.moveTo(x-w*.3,y-w*.45); c.lineTo(x+w*.3,y-w*.45); c.lineTo(x+w*.22,y+w*.45); c.lineTo(x-w*.22,y+w*.45); c.closePath(); c.fill();
@@ -106,16 +106,16 @@ FILMS['tableau']=function(outils){
     if(T>=q2){ /* 3 jus (lignes) × 5 gâteaux (colonnes) */
       petitTableau(c,T,{nc:5,nr:3,x0:128,y0:130,cw:69,ch:112,tCol:tCinqQ2,tLig:tTroisQ2,haut:(c,x,y,i)=>gateauDe7p(c,x,y,62,i),cote:(c,x,y,j)=>jusDe7p(c,x,y,64,j),
         cell:(c,i,j)=>{ jusDe7p(c,-14,-14,46,j); gateauDe7p(c,12,26,46,i); },remplir:T>=r2?tLignes2:-1,pas:.13});
-      if(T>=tTroisQ2) pastilleDe7p(c,'3 jus',130,540,62,{z:zoom(T,tTroisQ2,.5)});
-      if(T>=tCinqQ2) pastilleDe7p(c,'5 gâteaux',330,540,62,{z:zoom(T,tCinqQ2,.5)});
+      if(T>=tTroisQ2) pastilleDe7p(c,'3 jus',118,540,62,{z:zoom(T,tTroisQ2,.5)});
+      if(T>=tCinqQ2) pastilleDe7p(c,'5 gâteaux',348,540,62,{z:zoom(T,tCinqQ2,.5)});
       if(T<r2){ if(T>=tCombienQ2) ecrire(c,'?',260,640,120*zoom(T,tCombienQ2,.5),CRAIE.jaune); }
       else if(T>=t3r2) formuleE(c,T,260,640,['3','×','5','=','15'],[t3r2,tFoisR2,t5r2,t15r,t15r],90,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
       tab.maj(); return; }
     if(T>=q1){ /* 4 robes (colonnes) × 3 paires de chaussures (lignes) */
       petitTableau(c,T,{nc:4,nr:3,x0:130,y0:130,cw:86,ch:112,tCol:tQuatreQ,tLig:tTroisQ,haut:(c,x,y,i)=>robeDe7p(c,x,y,70,i),cote:(c,x,y,j)=>chaussureDe7p(c,x-4,y+8,76,j),
         cell:(c,i,j)=>{ robeDe7p(c,-12,-12,62,i); chaussureDe7p(c,18,34,42,j); },remplir:T>=r1?tColonnes:-1,pas:.18});
-      if(T>=tQuatreQ) pastilleDe7p(c,'4 robes',140,540,62,{z:zoom(T,tQuatreQ,.5)});
-      if(T>=tTroisQ) pastilleDe7p(c,'3 paires',350,540,62,{z:zoom(T,tTroisQ,.5)});
+      if(T>=tQuatreQ) pastilleDe7p(c,'4 robes',126,540,62,{z:zoom(T,tQuatreQ,.5)});
+      if(T>=tTroisQ) pastilleDe7p(c,'3 paires',366,540,62,{z:zoom(T,tTroisQ,.5)});
       if(T<r1){ if(T>=tCombienQ1) ecrire(c,'?',260,640,120*zoom(T,tCombienQ1,.5),CRAIE.jaune); }
       else {
         if(T>=t4r) formuleE(c,T,260,630,['4','×','3','=','12'],[t4r,tFoisR1,t3r,t12r,t12r],90,[CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.blanc,CRAIE.ok]);
@@ -149,8 +149,8 @@ FILMS['tableau']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); qa.jusque('combien'); const phrase1=[qa('combien de tenues différentes ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); qb.jusque('combien'); const phrase2=[qb('combien de goûters différents ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); qa.jusque('combien'); const phrase1=[qa('Combien de tenues différentes ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); qb.jusque('combien'); const phrase2=[qb('Combien de goûters différents ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,

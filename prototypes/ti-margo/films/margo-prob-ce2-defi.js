@@ -50,8 +50,8 @@ FILMS['defi']=function(outils){
       for(let e=0;e<3;e++) for(let j=0;j<8;j++){ const t=tHuitC+(e*8+j)*.03; if(T<t) continue; let x=90+j*125, y=300+e*165, al=1;
         if(e===2&&j>=6&&T>=tPartent){ const u=entreE(T,tPartent+(j-6)*.2,tPartent+(j-6)*.2+1); x+=u*300; al=1-u; if(al<=0) continue; }
         c.globalAlpha=al; enfantE(c,x,y,.62,{k:COLE[e]+ (j%2?3:0),T}); c.globalAlpha=1; }
-      if(T>=tTroisC) pastilleDe10(c,'3 équipes',210,90,84,{z:zoom(T,tTroisC,.5)});
-      if(T>=tHuitC) pastilleDe10(c,'8 joueurs',530,90,84,{z:zoom(T,tHuitC,.5)});
+      if(T>=tTroisC) pastilleDe10(c,'3 équipes',182,90,84,{z:zoom(T,tTroisC,.5)});
+      if(T>=tHuitC) pastilleDe10(c,'8 joueurs',548,90,84,{z:zoom(T,tHuitC,.5)});
       if(T>=tDeuxC) pastilleDe10(c,'−2',800,90,84,{z:zoom(T,tDeuxC,.5),coul:'#ff8787'});
       if(T>=tCombienC) ecrire(c,'?',955,92,120*zoom(T,tCombienC,.5),CRAIE.jaune);
       tab.maj(); return; }
@@ -73,7 +73,7 @@ FILMS['defi']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de gâteaux me reste‑t‑il ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de gâteaux me reste‑t‑il ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const reps=[phraseE('4 × 9 = 36',[t4,tFois,t9,t36,t36]),phraseE('36 − 20 = 16',[t36b,tMoins,t20,t16,t16])];
