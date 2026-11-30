@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Aujourd'hui, trois défis de longueurs. Prépare ta règle !",
+  "01-defi1": "Défi un. Le ruban rouge mesure huit centimètres. Le bleu, cinq centimètres.",
+  "02-ecart": "Le rouge dépasse de trois cases. Huit moins cinq, trois. Le rouge a trois centimètres de plus.",
+  "03-construire": "Défi deux : tracer un trait de six centimètres. Je pars du zéro, et je m'arrête au six.",
+  "04-question": "Question ! La ficelle mesure neuf centimètres. Le fil, quatre centimètres. La ficelle a combien de plus ? A : cinq centimètres. B : quatre centimètres. C : treize centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Neuf moins quatre, cinq. La ficelle a cinq centimètres de plus.",
+  "05-question": "Question ! Un bâton d'un mètre, un bâton de cent centimètres. Lequel est le plus long ? A : celui d'un mètre. B : ils sont pareils. C : celui de cent centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Un mètre égale cent centimètres. Les deux bâtons sont pareils !",
+  "06-appris": "Je lis la règle à partir du zéro. Ce qui dépasse, c'est l'écart. Un mètre égale cent centimètres.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

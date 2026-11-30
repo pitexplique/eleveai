@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Dans ma boîte, des jetons ronds et carrés, rouges et bleus. Je les range !",
+  "01-tableau": "Voici un tableau à double entrée. En haut, les couleurs. À gauche, les formes.",
+  "02-croiser": "Pour le carré bleu, je suis la ligne du carré d'une main, la colonne du bleu de l'autre. Là où elles se croisent : sa case !",
+  "03-plein": "Je fais pareil pour chaque case. Toutes les formes, de toutes les couleurs.",
+  "04-question": "Question ! Que dessiner dans la case du point d'interrogation ? A : un triangle jaune. B : un disque vert. C : un triangle vert. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! La ligne du triangle, la colonne du vert. Un triangle vert !",
+  "05-question": "Question ! Combien de disques bleus ? A : deux. B : cinq. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! La ligne du disque, la colonne du bleu. Cinq disques bleus.",
+  "06-appris": "Un tableau à double entrée a deux entrées : en haut et à gauche. Je suis la ligne et la colonne. Je lis la case où elles se croisent.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je fais un collier. Rouge, bleue, rouge, bleue… Ça se répète !",
+  "01-motif": "Le morceau qui se répète, c'est le motif : rouge, bleue.",
+  "02-rang": "Je numérote : la première est rouge, la deuxième bleue, la troisième rouge…",
+  "03-pair": "La huitième ? Je continue : sept, rouge. Huit, bleue !",
+  "04-question": "Question ! Soleil, lune, soleil, lune… Quel est le septième dessin ? A : un soleil. B : une lune. C : une étoile. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Un, deux, trois, quatre, cinq, six… sept : un soleil.",
+  "05-question": "Question ! Attention, ici le motif a trois formes : triangle, disque, carré. Quelle est la huitième forme ? A : un triangle. B : un carré. C : un disque. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le motif a trois formes. Je continue : sept, triangle. Huit, disque !",
+  "06-appris": "Je trouve le motif qui se répète. Je compte bien combien il a de dessins. Je continue la suite jusqu'au rang demandé.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je me tourne, comme toi. Maintenant, ma gauche est du même côté que ta gauche.",
+  "01-droite": "Je tiens mon crayon avec ma main droite. Le côté droit, c'est ici.",
+  "02-gauche": "Et de l'autre côté, ma main gauche.",
+  "03-rangee": "Dans cette rangée, la pomme est à gauche. La poire est à droite. La banane est entre les deux.",
+  "04-question": "Question ! Quel animal est tout à droite ? A : le chien. B : le lapin. C : le chat. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Tout au bout, du côté droit : le lapin.",
+  "05-question": "Question ! Noah me fait face. Il lève la main de ce côté. C'est sa main droite, ou sa main gauche ? A : je ne peux pas savoir. B : c'est sa droite. C : c'est sa gauche. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je me mets à sa place, dans le même sens que lui. C'est sa main gauche ! Quand on se fait face, nos côtés sont inversés.",
+  "06-appris": "Je connais ma droite et ma gauche. Une rangée se lit de gauche à droite. Face à face, les côtés s'inversent : je me mets à la place de l'autre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

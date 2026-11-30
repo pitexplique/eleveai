@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Une chasse au trésor ! Il faut bien se repérer.",
+  "01-indice1": "Premier indice : le coffre est derrière le palmier.",
+  "02-indice2": "Deuxième indice : le pirate fait deux cases vers la droite, puis trois cases vers le haut.",
+  "03-trouve": "Il arrive derrière le palmier. Le trésor !",
+  "04-question": "Question ! Quel coquillage est entre le blanc et le jaune ? A : le bleu. B : le rose. C : le blanc. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le bleu a le blanc d'un côté, le jaune de l'autre.",
+  "05-question": "Question ! Le chat va une case vers la droite, puis deux cases vers le haut. Où arrive-t-il ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Une vers la droite, deux vers le haut. Il arrive en B !",
+  "06-appris": "J'utilise les mots de la place : sur, sous, entre, derrière. Je suis le chemin case par case. Et je vérifie à la fin.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

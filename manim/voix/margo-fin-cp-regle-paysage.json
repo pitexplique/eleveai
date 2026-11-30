@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Voici ma règle. Elle a des petits traits, et des nombres : zéro, un, deux… Elle compte en centimètres.",
+  "01-zero": "Pour mesurer, je pose le bout de l'objet sur le zéro. Pas sur le bord de la règle : sur le zéro !",
+  "02-lire": "Je regarde où finit le crayon : au sept. Mon crayon mesure sept centimètres.",
+  "03-cm": "Centimètres, ça s'écrit c, m. Sept centimètres !",
+  "04-question": "Question ! La clé part du zéro. Combien mesure-t-elle ? A : cinq centimètres. B : quatre centimètres. C : trois centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La clé finit au quatre. Elle mesure quatre centimètres.",
+  "05-question": "Question ! Attention, ce ruban ne part pas du zéro ! Il va du un au six. Combien mesure-t-il ? A : cinq centimètres. B : six centimètres. C : sept centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je ramène le ruban au zéro : il finit au cinq. Ou je compte les espaces : un, deux, trois, quatre, cinq. Cinq centimètres !",
+  "06-appris": "Je pose le bout sur le zéro. Je lis le nombre où l'objet finit. J'écris c, m, pour centimètres.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

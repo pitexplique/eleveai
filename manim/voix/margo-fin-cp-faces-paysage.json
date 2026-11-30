@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mon dé a des côtés tout plats. On les appelle des faces.",
+  "01-tampon": "Je tamponne chaque face sur ma feuille. Un, deux, trois, quatre, cinq, six.",
+  "02-cube": "Le cube a six faces. Et chaque face est un carré.",
+  "03-pave": "Le pavé a six faces aussi. Mais ses faces sont des rectangles.",
+  "04-question": "Question ! Combien de faces a ce dé ? A : six. B : quatre. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je le déplie : six faces carrées.",
+  "05-question": "Question ! Les faces de cette boîte de céréales, ce sont quelles figures ? A : des disques. B : des rectangles. C : des triangles. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Ses faces sont des rectangles. C'est un pavé.",
+  "06-appris": "Une face, c'est un côté tout plat du solide. Le cube a six faces carrées. Le pavé a six faces rectangles.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

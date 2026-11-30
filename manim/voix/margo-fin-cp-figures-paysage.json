@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mon goûter a plein de formes. Tu les connais ?",
+  "01-disque": "Le biscuit rond, c'est un disque. Tout rond, sans coin.",
+  "02-carre-rectangle": "Le carré a quatre côtés pareils. Le rectangle a deux côtés longs, et deux côtés courts.",
+  "03-triangle": "Le triangle a trois côtés. Et regarde : si je tourne le carré, il reste un carré !",
+  "04-question": "Question ! Où est le triangle ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois côtés : un, deux, trois. C'est le triangle.",
+  "05-question": "Question ! Cette figure est penchée. Qu'est-ce que c'est ? A : un triangle. B : un rectangle. C : un carré. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je la tourne : quatre côtés pareils. C'est un carré, même penché !",
+  "06-appris": "Le disque est tout rond. Je reconnais le carré, le rectangle et le triangle. Une figure tournée garde son nom.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

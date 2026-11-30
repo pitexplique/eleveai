@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Voici mon robot. Il obéit à des cartes. Il les lit dans l'ordre, une par une.",
+  "01-carte1": "Première carte : avance de deux cases. Un, deux.",
+  "02-carte2": "Deuxième carte : tourne à droite. Il pivote sur place, il regarde maintenant vers la droite.",
+  "03-carte3": "Troisième carte : avance d'une case. Il est arrivé !",
+  "04-question": "Question ! Le robot regarde vers le haut. Carte : avance de trois cases. Où arrive-t-il ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un, deux, trois cases tout droit. Il arrive en C.",
+  "05-question": "Question ! La pomme est à droite du robot. Quelle suite de cartes l'y amène ? A : tourne à droite, puis avance de deux. B : avance de deux, puis tourne à droite. C : les deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Il tourne d'abord, puis il avance : la pomme ! Avec l'autre ordre, il monte, et il rate la pomme. L'ordre des cartes compte !",
+  "06-appris": "Je lis les cartes dans l'ordre, une par une. Tourner, c'est pivoter sur place. Si je change l'ordre, je change le chemin.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

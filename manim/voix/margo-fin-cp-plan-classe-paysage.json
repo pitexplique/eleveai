@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Voici ma classe. Et si je la regardais d'en haut, comme un oiseau ?",
+  "01-plan": "C'est un plan. Le tableau est en haut. La porte à gauche. La fenêtre à droite. Chaque rectangle, c'est une table.",
+  "02-ma-place": "Ma table est devant, près du tableau, et près de la fenêtre. Sur le plan, je la trouve ici.",
+  "03-objet": "Sur le plan, une étoile montre une cachette : au fond, près de la porte.",
+  "04-question": "Question ! La table de Jade est près du tableau, et près de la porte. C'est laquelle ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Elle est devant, près du tableau, et du côté de la porte.",
+  "05-question": "Question ! La gomme est tombée entre les deux tables du milieu. Où est-elle sur le plan ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Entre les deux tables du milieu : c'est là !",
+  "06-appris": "Un plan, c'est la classe vue d'en haut. Je cherche des repères : le tableau, la porte, la fenêtre. Et j'utilise près, loin, entre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

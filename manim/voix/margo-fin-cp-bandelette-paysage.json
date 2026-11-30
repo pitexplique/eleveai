@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! La table et le banc ne bougent pas. Lequel est le plus long ? Je ne peux pas les mettre côte à côte…",
+  "01-reporter": "J'ai une idée : ma bandelette ! Je la pose bout à bout, sans trou. Un, deux, trois, quatre. La table mesure quatre bandelettes.",
+  "02-banc": "Le banc, maintenant : un, deux, trois, quatre, cinq, six. Six bandelettes.",
+  "03-comparer": "Six, c'est plus que quatre. Le banc est le plus long !",
+  "04-question": "Question ! Le tapis mesure cinq bandelettes. La porte mesure trois bandelettes. Qui est le plus long ? A : la porte. B : ils sont pareils. C : le tapis. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cinq bandelettes, c'est plus que trois. Le tapis est le plus long.",
+  "05-question": "Question ! Qui mesure bien ? A : Inès. B : Léo. C : les deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Inès pose sa bandelette bout à bout, sans trou. Léo laisse des trous : il se trompe !",
+  "06-appris": "Je pose la bandelette bout à bout, sans laisser de trou. Je compte. Le plus grand nombre, c'est le plus long.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

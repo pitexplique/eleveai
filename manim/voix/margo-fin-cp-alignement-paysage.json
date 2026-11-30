@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mes trois cailloux sont-ils bien en ligne ? Ils en ont l'air…",
+  "01-regle": "Je ne fais pas confiance à mes yeux : je prends ma règle. Je la pose contre deux cailloux.",
+  "02-verdict": "Le troisième caillou n'est pas contre la règle. Ils ne sont pas alignés !",
+  "03-alignes": "Je le pousse contre la règle. Maintenant, les trois cailloux sont alignés.",
+  "04-question": "Question ! Dans quel groupe les trois points sont-ils alignés ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! La règle touche les trois points. Ils sont alignés.",
+  "05-question": "Question ! Ces trois points ont l'air alignés. Que faire ? A : je dis oui. B : je vérifie avec la règle. C : je ne peux pas savoir. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Je vérifie avec la règle. Tu vois ? Le point du milieu dépasse : ils ne sont pas alignés !",
+  "06-appris": "Alignés, c'est sur une même ligne droite. Mes yeux peuvent se tromper. Alors je vérifie avec la règle.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

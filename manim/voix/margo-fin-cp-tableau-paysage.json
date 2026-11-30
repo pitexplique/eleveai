@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! J'ai fait une enquête dans ma classe : quel est ton fruit préféré ?",
+  "01-tableau": "J'ai rangé les réponses dans un tableau. À gauche, les fruits. À droite, le nombre d'enfants.",
+  "02-lire": "Pour lire, je suis la ligne du doigt. La fraise… six enfants.",
+  "03-dire": "Six enfants préfèrent la fraise.",
+  "04-question": "Question ! Combien d'enfants préfèrent la banane ? A : sept. B : quatre. C : deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je suis la ligne de la banane : quatre enfants.",
+  "05-question": "Question ! Quel fruit a deux enfants ? A : la pomme. B : la fraise. C : le kiwi. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je cherche le deux, et je regarde sa ligne : le kiwi.",
+  "06-appris": "Un tableau range les réponses. Je suis la ligne du doigt. Je lis le nombre au bout de la ligne.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
