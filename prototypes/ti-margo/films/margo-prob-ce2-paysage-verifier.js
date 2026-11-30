@@ -147,11 +147,11 @@ FILMS['verifier']=function(outils){
       if(T>=t50_1b) formuleE(c,T,528,530,['50','+','30','≈',' 80'],[t50_1b,tPlus1,t30_1b,tEnv,t80_1],100,[CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.ok]);
       tab.maj(); return; }
     if(T<se){ /* la machine s'est trompée */
-      machineDe9p(c,820,330,'179',{grimace:T>=tTrompee?1:0,barre:entreE(T,tTrop,tTrop+.5)});
+      machineDe9p(c,830,290,'179',{grimace:T>=tTrompee?1:0,barre:entreE(T,tTrop,tTrop+.5)});
       ecrire(c,'en gros : 80',330,160,64,CRAIE.jaune);
       if(T>=tTrop) ecrire(c,'beaucoup trop !',330,300,64*zoom(T,tTrop,.4),'#ff8787');
-      if(T>=t48_2){ formuleE(c,T,370,520,['48','+','31','=','79'],[t48_2,tPlus2,t31_2,t79_2,t79_2],100,[CRAIE.blanc,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
-        if(T>=t79_2) ecrire(c,'✓',735,520,100*zoom(T,t79_2,.4),CRAIE.ok); }
+      if(T>=t48_2){ formuleE(c,T,320,520,['48','+','31','= ','79'],[t48_2,tPlus2,t31_2,t79_2,t79_2],100,[CRAIE.blanc,CRAIE.blanc,CRAIE.ok,CRAIE.blanc,CRAIE.ok]);
+        if(T>=t79_2) ecrire(c,'✓',700,520,100*zoom(T,t79_2,.4),CRAIE.ok); }
       tab.maj(); return; }
     /* le sens */
     if(T>=tSens) ecrire(c,'le sens',528,110,66*zoom(T,tSens,.4),CRAIE.jaune);
