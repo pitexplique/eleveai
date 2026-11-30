@@ -118,7 +118,7 @@ FILMS['verifier']=function(outils){
       else {
         if(T>=tMoinsR){ ecrire(c,'159',110,470,60,CRAIE.gris); croixE(c,110,470,100,entreE(T,tMoinsR,tMoinsR+.5)); }
         if(T>=tRien){ ecrire(c,'9',370,470,60,CRAIE.gris); croixE(c,370,470,90,entreE(T,tRien,tRien+.5)); }
-        if(T>=tGrosR) formuleE(c,T,245,568,['120','−','40','≈','80'],[t120r,tMoinsR2,t40r,t80r,t80r],70,[CRAIE.gris,CRAIE.gris,CRAIE.gris,CRAIE.gris,CRAIE.jaune]);
+        if(T>=tGrosR) formuleE(c,T,245,568,['120','−','40','≈',' 80'],[t120r,tMoinsR2,t40r,t80r,t80r],70,[CRAIE.gris,CRAIE.gris,CRAIE.gris,CRAIE.gris,CRAIE.jaune]);
         if(T>=t120rb) formuleE(c,T,245,660,['120','−','39','=','81'],[t120rb,tMoinsR3,t39r,t81r,t81r],80,[CRAIE.blanc,CRAIE.blanc,'#ff8787',CRAIE.blanc,CRAIE.ok]);
       }
       tab.maj(); return; }
@@ -131,9 +131,9 @@ FILMS['verifier']=function(outils){
       tab.maj(); return; }
     if(T<ju){ /* en gros */
       if(T>=tGros) ecrire(c,'en gros',528,90,60*zoom(T,tGros,.4),CRAIE.jaune);
-      if(T>=t48_1) formuleE(c,T,528,220,['48','→','presque',' 50'],[t48_1,t50_1-.3,t50_1-.3,t50_1],84,[CRAIE.blanc,CRAIE.gris,CRAIE.gris,CRAIE.jaune]);
-      if(T>=t31_1) formuleE(c,T,528,360,['31','→','presque',' 30'],[t31_1,t30_1-.3,t30_1-.3,t30_1],84,[CRAIE.blanc,CRAIE.gris,CRAIE.gris,CRAIE.jaune]);
-      if(T>=t50_1b) formuleE(c,T,528,530,['50','+','30','≈','80'],[t50_1b,tPlus1,t30_1b,tEnv,t80_1],100,[CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.ok]);
+      if(T>=t48_1) formuleE(c,T,528,220,['48','→',' presque',' 50'],[t48_1,t50_1-.3,t50_1-.3,t50_1],84,[CRAIE.blanc,CRAIE.gris,CRAIE.gris,CRAIE.jaune]);
+      if(T>=t31_1) formuleE(c,T,528,360,['31','→',' presque',' 30'],[t31_1,t30_1-.3,t30_1-.3,t30_1],84,[CRAIE.blanc,CRAIE.gris,CRAIE.gris,CRAIE.jaune]);
+      if(T>=t50_1b) formuleE(c,T,528,530,['50','+','30','≈',' 80'],[t50_1b,tPlus1,t30_1b,tEnv,t80_1],100,[CRAIE.jaune,CRAIE.blanc,CRAIE.jaune,CRAIE.blanc,CRAIE.ok]);
       tab.maj(); return; }
     if(T<se){ /* la machine s'est trompée */
       machineDe9p(c,820,330,'179',{grimace:T>=tTrompee?1:0,barre:entreE(T,tTrop,tTrop+.5)});
@@ -146,12 +146,12 @@ FILMS['verifier']=function(outils){
     if(T>=tSens) ecrire(c,'le sens',528,110,66*zoom(T,tSens,.4),CRAIE.jaune);
     if(T>=tAjoute){ const u=entreE(T,tAjoute,tAjoute+.5); c.strokeStyle=CRAIE.ok; c.fillStyle=CRAIE.ok; c.lineWidth=12; c.beginPath(); c.moveTo(150,360); c.lineTo(150,360-110*u); c.stroke();
       if(u>=1){ c.beginPath(); c.moveTo(150,230); c.lineTo(122,268); c.lineTo(178,268); c.closePath(); c.fill(); }
-      ecrire(c,'j’ajoute',380,300,72,CRAIE.ok); }
-    if(T>=tPlus3) ecrire(c,'→ plus qu’au début',760,300,60*zoom(T,tPlus3,.4),CRAIE.ok);
+      ecrire(c,'j’ajoute',372,300,72,CRAIE.ok); }
+    if(T>=tPlus3) ecrire(c,'→ plus qu’au début',805,300,54*zoom(T,tPlus3,.4),CRAIE.ok);
     if(T>=tEnleve){ const u=entreE(T,tEnleve,tEnleve+.5); c.strokeStyle='#ff8787'; c.fillStyle='#ff8787'; c.lineWidth=12; c.beginPath(); c.moveTo(150,450); c.lineTo(150,450+110*u); c.stroke();
       if(u>=1){ c.beginPath(); c.moveTo(150,580); c.lineTo(122,542); c.lineTo(178,542); c.closePath(); c.fill(); }
-      ecrire(c,'j’enlève',380,510,72,'#ff8787'); }
-    if(T>=tMoins3) ecrire(c,'→ moins',700,510,60*zoom(T,tMoins3,.4),'#ff8787');
+      ecrire(c,'j’enlève',372,510,72,'#ff8787'); }
+    if(T>=tMoins3) ecrire(c,'→ moins',645,510,54*zoom(T,tMoins3,.4),'#ff8787');
     tab.maj();
   }
 

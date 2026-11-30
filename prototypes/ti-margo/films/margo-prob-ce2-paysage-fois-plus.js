@@ -118,7 +118,7 @@ FILMS['fois-plus']=function(outils){
     if(T>=ap){ /* fois plus → ×, de plus → + */
       if(T>=tMultiplie){ ecrire(c,'3 fois plus → × 3',528,190,82*zoom(T,tMultiplie,.4),CRAIE.ok); for(let i=0;i<3;i++) barreDe6p(c,300+i*150,250,150,50,'',{coul:'rgba(32,201,151,.35)'}); }
       if(T>=tAjoute){ ecrire(c,'3 de plus → + 3',528,410,82*zoom(T,tAjoute,.4),CRAIE.jaune); barreDe6p(c,300,470,150,50,'',{}); barreDe6p(c,450,470,60,50,'',{coul:'rgba(255,212,59,.3)',bord:CRAIE.jaune}); }
-      if(T>=tBarres){ const u=entreE(T,tBarres,tBarres+.5); c.strokeStyle=CRAIE.jaune; c.lineWidth=6; c.beginPath(); c.roundRect(270,235,510,300,24); c.globalAlpha=u; c.stroke(); c.globalAlpha=1;
+      if(T>=tBarres){ const u=entreE(T,tBarres,tBarres+.5); c.strokeStyle=CRAIE.jaune; c.lineWidth=6; c.beginPath(); c.roundRect(286,241,478,70,16); c.roundRect(286,461,238,70,16); c.globalAlpha=u; c.stroke(); c.globalAlpha=1;
         ecrire(c,'je dessine les barres',528,610,52*zoom(T,tBarres,.4),CRAIE.blanc); }
       tab.maj(); return; }
     if(T>=q2){ pommesPin(c,T); tab.maj(); return; }
