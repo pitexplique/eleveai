@@ -3331,3 +3331,75 @@ d'un pixel — la correction ne touche que ce qui en avait besoin.
 
 **Vérifié à l'image après re-rendu** ; contrôles des 12 identiques : 126/126 écrans ·
 0 BORD · 0 SERRE · 0 ABSENT · RETARD 5 · AUDIT-TARD 32. 12 planches, 0 échec, 407 s.
+
+---
+
+# 26. ✅ L'ÉTAT EXACT À LA RELÈVE (30/11, 18 h 10) — ⭐⭐ COMMENCE PAR ICI
+
+## 26.1 CE QUI EST FAIT, ET MESURÉ
+
+| | |
+|---|---|
+| les 12 scènes + 12 `*_marques.json` | ✅ commités (débit −6 **vérifié**, pas cru) |
+| les 2 décisions de Frédéric | ✅ **tranchées** : marge allongée **PARTOUT**, shorts **gardés tels quels** |
+| la respiration | ✅ `RESPIRATION = 0.7` dans les deux socles (§ 21) |
+| temps de lecture | ✅ **16 blocs trop rapides → 8** (§ 21.3) |
+| les 18 écrans de QUESTION | ✅ **regardés un par un, 0 défaut** (§ 21.6) |
+| les 33 `AUDIT-TARD` | ✅ **examinés : 30 = instrument, 3 = décalage d'animation, 0 défaut** (§ 22) |
+| les 12 planches `-ql` | ✅ **refaites et REGARDÉES toutes les douze** |
+| défauts visuels trouvés et corrigés | **4** : `m_etiq_courbe` (§ 19.6), `m_valeur_axe` (§ 23), `m_effacer` (§ 24), `tab_variations` (§ 25) |
+
+**Contrôles des 12, mesurés après la dernière correction :** 126/126 écrans · **0 BORD** ·
+**0 SERRE** · **0 AUDIT-ABSENT** · **0 RECOUVREMENT** · `RETARD` **5**, tous < 1,40 s ·
+`AUDIT-TARD` **32** · `VALEUR-AXE` 2, **du bon côté de l'axe** · 12 planches, 0 échec.
+
+**Les douze durées, mesurées à `ffprobe` sur les `-ql` finaux :**
+
+| | | | | | |
+|---|---|---|---|---|---|
+| e1 **467,9** | e2 **459,9** | e3 **476,1** | e4 **488,9** | e5 **467,3** | e6 **476,3** |
+| s1 **101,7** | s2 **105,5** | s3 **107,3** | s4 **116,1** | s5 **117,5** | s6 **111,4** |
+
+⭐ Elles n'ont **pas** bougé après les corrections de `m_valeur_axe`, `m_effacer` et
+`tab_variations` : ces trois-là déplacent des objets, elles ne changent aucun `run_time`.
+
+## 26.2 ⛔⛔ CE QUI N'EST PAS FAIT
+
+**0 HD rendu · rien sur R2 · rien dans `lib/videos/videos-r2.json` · aucune ligne de
+coach · RIEN DE POUSSÉ.** Tout est sur `poste2`, en local.
+
+## 26.3 CE QUI VIENT, DANS L'ORDRE
+
+1. **Les 12 HD, UN PAR UN**, avec les cinq contrôles entre chaque : durée du MP4 contre
+   celle de son `-ql`, résolution, piste audio, **fraîcheur** et zéro bord.
+   ⛔⛔ Le contrôle de fraîcheur couvre le `-ql` **autant que** le HD.
+   ⚠️ Shorts en 9:16 : `-r 480,854` en `-ql`, et Manim les range sous `854p15` — il
+   nomme par la HAUTEUR. ⚠️ **Verrou de rendu partagé avec la série sinus-cosinus.**
+   ⭐ Les durées attendues sont celles du § 26.1 : un HD qui s'en écarte de plus d'une
+   seconde n'est pas le même film.
+2. R2, puis le registre. ⛔⛔ **JAMAIS `node scripts/generer-videos-r2.mjs`** : il efface
+   du registre toute vidéo non déclarée.
+3. Les lignes de coach **après** le déploiement, une fois les URL appelées et le 200
+   obtenu. Une ligne écrite avant donne un bouton mort.
+4. ⛔ Aucun `git push`. ⛔ Aucune publication YouTube.
+
+## 26.4 ⏳ CE QUI RESTE OUVERT, ET POURQUOI
+
+- **Les 8 blocs trop denses** (§ 21.3). Leur levier est le repère ou le découpage, qui
+  ne coûte aucune seconde — mais ⛔ un repère déplacé se remesure **des deux côtés**
+  (temps de lecture **et** `AUDIT-AVANCE`), parce que c'est exactement le remède qui a
+  créé le défaut du § 12.4.
+- **Le dernier piège du § 19.6** : `m_pt_nomme` ne consulte pas le registre des
+  frontières. ⛔ Aucun défaut visible sur les 12 planches regardées ; il demande le
+  remède de fond ci-dessous.
+- ⏳⏳ **LE REMÈDE DE FOND, à porter au chef** : **inscrire les COURBES et les TRACÉS au
+  registre**, ou donner à `_chevauche` un test contre eux. Trois des quatre défauts du
+  jour viennent de là — `_chevauche` écarte d'un objet INSCRIT et dépose sur un objet
+  NON INSCRIT. ⛔ Hors territoire de cette série.
+- ⏳ **`AUDIT-TARD` pourrait regarder DEVANT** (§ 22.3) : 30 lignes de bruit sur 33 pour
+  cette seule série. ⛔ `canvas_proportion.py` sert toutes les séries.
+- ⚠️ **Un point de contenu, pas de forme, à poser à Frédéric** : sur `s5 02b-reponse`,
+  la carte B dit « −1 » et son explication dit « −1/e ≈ −0,37 est un MINIMUM ». Le lien
+  entre les deux n'est pas donné. ⛔ Non touché : les douze textes de voix sont validés.
+- ⏳ `dry-logarithme.sh` n'a **toujours pas** de garde de fraîcheur, alors que
+  `planches-logarithme.sh` en a un (§ 20.6).
