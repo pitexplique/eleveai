@@ -3120,13 +3120,150 @@ aurait été un chiffre juste à la place d'une mesure qui n'existe pas.
 
 1. ⏳⏳ **La réponse de Frédéric sur les shorts à 116 et 118 s** (§ 21.4). ⛔ Pas de HD
    de short avant : un short re-réglé est un HD à refaire.
-2. ⏳ **Les 22 écrans de QUESTION jamais regardés.** Seuls les 2 de E1 l'ont été, et
-   c'est là qu'était le seul défaut visuel du 30/11. Il en reste 2 par paysage pour
-   E2…E6 et 1 par short. ⛔ **La planche ne les montre JAMAIS.** La recette :
+2. ✅ **Les écrans de QUESTION sont regardés, les 18.** ⚠️ Ils sont **18**, pas 22 :
+   2 par paysage (`04-question`, `07-question`) et 1 par short. Le « 22 » écrit au
+   § 20.10 était une faute d'addition, pas une mesure. **0 défaut.** Les extraits sont
+   dans `manim/poste2/questions-ln/`, la recette est :
    `grep "ECRAN .*question" manim/poste2/dry-logarithme/<cle>-<script>.txt` pour
    l'instant, puis `ffmpeg -ss <t> -i <mp4> -frames:v 1 <png>`, puis **zoom ×3 ou ×4**.
-3. ⏳ **Les 33 `AUDIT-TARD`** (§ 20.3), enfin significatifs.
+   ⛔ **La planche ne les montre JAMAIS**, il faudra donc les refaire à chaque passage.
+   ⭐ Deux points mesurés plutôt que jugés à l'œil : sur `e1 07` et `e4 07`, la courbe
+   de exp passe à **2 pixels** de la lettre « e » de son étiquette en `-ql` (≈ 4,5 px en
+   HD) — serré, mais **jamais un pixel commun**, compté ligne par ligne. Et `e^(ln 4)`
+   du short 1 n'est pas une faute de frappe : la série écrit `e^(…)` **sept fois**
+   (`e^(ln x) = x` ×3, `x = e^a` ×3), et réserve les exposants Unicode aux chiffres
+   simples. ⛔ Ne pas « corriger » une convention.
+3. ✅ **Les 33 `AUDIT-TARD` sont examinés un par un : 30 sont l'instrument, 3 sont des
+   décalages d'animation, 0 défaut.** Voir le **§ 22**.
 4. ⏳ Les **8 blocs trop denses** (§ 21.3), si on prend le levier du repère.
 5. **Les HD, UN PAR UN**, avec les cinq contrôles entre chaque — et ⛔⛔ le contrôle de
    fraîcheur couvre le `-ql` AUTANT que le HD. ⚠️ Verrou partagé avec la série sinus.
 6. R2, puis le registre, puis les lignes de coach **après** le 200.
+
+---
+
+# 22. ⭐⭐ LES 33 `AUDIT-TARD` SONT EXAMINÉS — 30 SONT L'INSTRUMENT, PAS LE FILM (30/11)
+
+## 22.1 ⛔⛔ `AUDIT-TARD` NE REGARDE QUE DERRIÈRE, ET C'EST ÇA QUI CRIE
+
+Lu dans `_auditer` (`manim/canvas_proportion.py`) plutôt que supposé :
+
+```python
+if t0 < tps[0] - 0.06:                              # avant la PREMIERE mention
+    print("AUDIT-AVANCE ...")
+else:
+    dernier = max(x for x in tps if x <= t0 + 0.06)  # la derniere mention DEJA DITE
+    if t0 - dernier > 0.4:
+        print("AUDIT-TARD ...")
+```
+
+⭐⭐ **La question qu'il pose n'est pas « ce nombre est-il synchrone ? » mais « ce nombre
+a-t-il été dit RÉCEMMENT ? »** Dès qu'un nombre paraît deux fois dans un clip, un objet
+posé entre les deux mentions est compté en retard sur la **première**, alors qu'il
+précède la **seconde** — c'est-à-dire qu'il est en avance, pas en retard.
+
+**Exemple chiffré, e2 `04-question`.** La voix : *« … A : 3 logarithme de 2. B :
+logarithme de 2, le tout au cube. C : 2 logarithme de 3. »* Les « 3 » sont aux positions
+**47** et **124** ; la carte C paraît à la position **104** (`q_montrer_choix` la révèle
+sur « C : »). L'audit la compare donc au « 3 » de la carte A et annonce **6,38 s de
+retard** — pour une carte qui paraît **20 caractères avant** que son propre « 3 » soit
+prononcé.
+
+## 22.2 LE TRI, ET IL EST COMPLET : 33 EXAMINÉS, 33 EXPLIQUÉS
+
+| | combien | ce que c'est |
+|---|---|---|
+| cartes de QCM | **22** | ⭐ **37 nombres de carte sur 37 sont dits APRÈS l'apparition de leur carte** — vérifié sur les 8 clips de question. Artefact pur. |
+| hors cartes, nombre redit ensuite | **8** | même artefact : `e1 02-idee` · `e1 04b` · `e2 02-idee` ×2 · `e2 09-defi` · `e6 01-situation` ×2 · `e6 09b` |
+| **retards réels** | **3** | ci-dessous |
+
+⭐ La vérification du second groupe est reproductible : pour chaque ligne, on convertit
+les positions du nombre en instants avec les marques, on reconstruit `t0 = dernier +
+retard`, et on regarde s'il existe une occurrence **après** `t0`.
+
+**Les trois retards réels, et aucun n'appelle une correction :**
+
+| | retard | ce que c'est |
+|---|---|---|
+| `e2 06-piege` « 5 » | 1,54 s | l'étiquette « 5 » de l'axe suit `au_fin("environ 1,61")`, puis `Create` (0,5 s) et `FadeIn` (0,3 s). **1,54 s est la durée de « vaut environ 1,61 »** : l'étiquette tombe à la fin de la phrase qui la concerne. |
+| `s4 03-commentaire` « 3 » | 0,43 s | le seul « 3 » du clip est à **0,10 s** ; le bloc paraît 0,43 s après. ⭐ Il est à **0,03 s** au-dessus du seuil de 0,4 — c'est du bruit de seuil, pas un retard. |
+| `s3 02b-reponse` « 5 » | 10,76 s | l'écran écrit « C : 5 sorti du ln » pendant que la voix dit *« la réponse C sort la constante du logarithme »*. ⭐ **L'écran NOMME ce que la voix appelle « la constante »** — il est plus précis qu'elle, et le 5 vient de `u = 5x`, posé 7 s plus tôt. ⛔ Le corriger reviendrait à retirer le chiffre pour satisfaire un compteur. |
+
+⛔ **Rien n'est corrigé, et c'est le résultat, pas un renoncement.** Les 33 ont été
+regardés un par un ; 0 défaut.
+
+## 22.3 ⏳ CE QUE ÇA DEMANDE AU CHEF (et ⛔ pas à cette série)
+
+`_auditer` pourrait regarder **devant** : si une occurrence du nombre existe après `t0`,
+l'objet n'est pas en retard, il est en avance sur cette occurrence-là — c'est déjà ce que
+fait la branche `AUDIT-AVANCE` pour la première mention. **Ça retirerait 30 lignes de
+bruit sur 33 pour cette seule série**, et autant sur les autres.
+⛔ **Non fait ici** : `manim/canvas_proportion.py` est hors du territoire de cette série
+et sert toutes les séries, dont la série sinus qui rend ses HD. Un instrument qui change
+de réponse pendant qu'une autre série s'en sert est pire que le bruit.
+
+---
+
+# 23. ⛔⛔ `m_valeur_axe` ÉCRIVAIT SUR LA COURBE — le piège n° 2 pour la TROISIÈME fois (30/11)
+
+## 23.1 CE QU'ON VOYAIT, ET CE QUE PERSONNE NE REGARDAIT
+
+Trouvé en regardant la planche de **E2 `02-idee`** à l'image, puis au zoom : le « 2 »
+orange qui désigne l'abscisse 2 est écrit **SUR la courbe de ln**, à la hauteur
+ln 2 ≈ 0,69. Lisible — `_lisible` pose un halo noir qui coupe le trait — mais la courbe
+y porte une **encoche**. Sur **E1 `05-appliquer`**, le même helper empilait un « 3 »
+orange au-dessus de l'axe et le « 3 » blanc de la graduation juste en dessous : **deux
+fois le même chiffre**, et le « 1,10 » traversé par la bissectrice en pointillés.
+
+⚠️ Ni `BORD` (on est dans le cadre), ni `SERRE` (la courbe n'est pas au registre), ni le
+temps de lecture, ni l'audit n'en disent un mot. **La planche, oui** — à condition de la
+regarder, puis de zoomer.
+
+## 23.2 ⭐⭐ LA CAUSE, ET ELLE EST LA MÊME QUE CELLE DU § 19.6
+
+`m_valeur_axe` consulte `M.etiquettes` — et c'était déjà une correction, payée à la
+planche de E4. Mais **le registre ne contient que des TEXTES**. Quand la place du bas
+est occupée par la graduation, `_chevauche` pousse l'étiquette vers `UP`, c'est-à-dire
+**dans le demi-plan où passe la courbe, que rien ne surveille**.
+
+⭐⭐ **Une correction qui écarte d'un objet INSCRIT dépose sur un objet NON INSCRIT.**
+C'est le troisième exemplaire du même accident dans ce socle, après `m_etiq_courbe`
+(§ 19.6) et le « e3 » de l'axe de E4. ⛔ Tant que les courbes ne passent pas au registre,
+tout garde-fou de placement ne fait que **déplacer** le défaut.
+
+## 23.3 LA MESURE, PUIS LA CORRECTION
+
+Un instrument d'abord : `m_valeur_axe` imprime désormais `VALEUR-AXE <clé> « texte »
+essai n° k/4` dès qu'elle n'obtient pas sa place par défaut. Sur les douze épisodes,
+**8 appels** :
+
+| avant | après |
+|---|---|
+| 6 appels sur 8 n'ont pas leur place par défaut | **2 sur 8** |
+| **5 traversent l'axe** (`e2 02-idee` « 2 » et « 6 », `e1 03-theoreme` « 1 », `e1 05-appliquer` « 3 » et « 1,10 ») | **0** |
+
+**Deux corrections, et la première est la vraie :**
+
+1. ⭐⭐ **Si l'axe porte déjà cette valeur, on la RECOLORE au lieu d'en poser une
+   seconde.** Quatre des cinq traversées désignaient une abscisse que l'axe écrivait
+   déjà en blanc 0,4 unité plus bas. ⭐ C'est la règle que le short de E2 avait trouvée
+   à la main (*« ⛔ PAS de `m_valeur_axe(…, 3, "3")` ici : l'axe EST déjà gradué 3 »*),
+   devenue le comportement du socle.
+2. **On s'écarte perpendiculairement à l'axe, jamais le long.** ⛔ Glisser un « 2 » de
+   0,4 vers la droite le ferait désigner une autre abscisse : **une étiquette de valeur
+   qui bouge le long de son axe devient FAUSSE**, et c'est pire qu'un chevauchement.
+   ⚠️ Au passage : `DOWN * 2.1` ne servait à rien — `next_to` ne multiplie que le `buff`
+   (0,16 → 0,34), soit 2 mm. L'écart vaut maintenant 0,46 (x) et 0,62 (y), écrit en clair.
+
+**Contrôles après** : 126/126 écrans · 0 BORD · 0 SERRE · 0 ABSENT · 0 RECOUVREMENT ·
+RETARD 5, les mêmes · AUDIT-TARD 33 → **32** et AUDIT-AVANCE 25 → **24**, la différence
+étant les étiquettes recolorées, qui ne sont plus des objets neufs à auditer.
+
+## 23.4 ⏳ CE QUI RESTE DE CETTE FAMILLE
+
+⚠️ **Les deux déplacements qui subsistent sont du bon côté de l'axe** (`essai n° 2/4`) :
+`e4 02-idee` « e » et `e1 05-appliquer` « 1,10 ». Le « 1,10 » s'écarte maintenant vers la
+gauche, hors de la colonne des graduations, donc **hors de la bissectrice**.
+⏳ **Le vrai remède de fond reste à prendre** : inscrire les COURBES au registre, ou
+donner à `_chevauche` un test contre les tracés. ⛔ Hors territoire de cette série tant
+que `_chevauche` sert aussi ailleurs — à porter au chef avec le § 22.3.

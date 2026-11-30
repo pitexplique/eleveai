@@ -786,15 +786,63 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
         ⭐ Deux garde-fous du même socle n'avaient pas la même rigueur, et c'est
         toujours le moins rigoureux qui décide de ce qu'on voit à l'écran."""
         color = color or (BLEU_CALCUL if axe == "y" else WHITE)
-        t = self._lisible(self.t(texte, fs, color))
         ancre = M.ax.c2p(v, 0) if axe == "x" else M.ax.c2p(0, v)
+
+        # ⭐⭐ SI L'AXE PORTE DÉJÀ CETTE VALEUR, ON LA RECOLORE AU LIEU D'EN POSER UNE
+        # SECONDE — et c'est la vraie cause du défaut, pas le placement.
+        # Mesuré le 30/11 : sur les 8 appels de la série, **6 n'obtiennent pas leur
+        # place par défaut et 5 traversent l'axe**. Pour QUATRE d'entre eux, la place
+        # du bas était occupée par la graduation qui porte **le même chiffre** : on
+        # écrivait un « 2 » orange par-dessus la courbe pour désigner une abscisse
+        # que l'axe écrivait déjà en blanc, 0,4 unité plus bas.
+        # ⭐ La règle que le short de E2 avait déjà trouvée à la main (« ⛔ PAS de
+        # `m_valeur_axe(…, 3, "3")` ici : l'axe EST déjà gradué 3 ») devient le
+        # comportement du socle, et elle vaut pour les douze.
+        # ⚠️ L'étiquette recolorée reste celle de l'axe : elle garde la couleur après
+        # l'écran, ce qui est voulu — c'est la valeur qu'on vient de lire.
+        axe_i = 0 if axe == "x" else 1
+        for e in M.etiquettes:
+            if getattr(e, "original_text", "") != texte:
+                continue
+            if abs(e.get_center()[axe_i] - ancre[axe_i]) < 0.28:
+                e.set_color(color)
+                return e
+
+        t = self._lisible(self.t(texte, fs, color))
         # l'ordre d'essai : la place habituelle, puis l'autre côté, puis plus loin
-        essais = ([DOWN, UP, DOWN * 2.1, UP * 2.1] if axe == "x"
-                  else [LEFT, RIGHT, LEFT * 2.1, RIGHT * 2.1])
-        for d in essais:
-            t.next_to(ancre, d, buff=0.16)
+        # ⛔⛔ CHANGER DE CÔTÉ, C'EST CHANGER DE DEMI-PLAN — ET LA COURBE EST DANS
+        # L'AUTRE. Le registre `M.etiquettes` ne contient que des TEXTES ; quand la
+        # place du bas est prise par la graduation, `_chevauche` pousse l'étiquette
+        # vers `UP`, c'est-à-dire du côté où passe la courbe, que RIEN ne surveille.
+        # Mesuré le 30/11 sur E2 `02-idee` : le « 2 » orange s'est écrit SUR la courbe
+        # de ln, à la hauteur ln 2 ≈ 0,69. Lisible (le halo coupe le trait), mais la
+        # courbe y porte une encoche. ⭐ C'est le même accident que `m_etiq_courbe`
+        # (§ 19.6) : une correction qui écarte d'un objet INSCRIT dépose sur un objet
+        # NON INSCRIT. On essaie donc d'abord de glisser LE LONG de l'axe, du même
+        # côté, avant de traverser.
+        # ⛔⛔ ON S'ÉCARTE PERPENDICULAIREMENT À L'AXE, JAMAIS LE LONG. Glisser un
+        # « 2 » de 0,4 vers la droite le ferait désigner une autre abscisse : une
+        # étiquette de valeur qui bouge le long de son axe devient FAUSSE, et c'est
+        # pire qu'un chevauchement. On s'éloigne donc dans la direction qui ne change
+        # pas la valeur désignée, et on ne traverse qu'en dernier recours — de l'autre
+        # côté, c'est le demi-plan des COURBES, que le registre ne surveille pas.
+        # ⚠️ `DOWN * 2.1` ne servait à rien : `next_to` ne multiplie que le `buff`
+        # (0,16 → 0,34), soit 2 mm. L'écart est donc écrit en clair.
+        ECART_2E = 0.46 if axe == "x" else 0.62
+        d1, d2 = (DOWN, UP) if axe == "x" else (LEFT, RIGHT)
+        essais = [(d1, 0.16), (d1, 0.16 + ECART_2E), (d2, 0.16), (d2, 0.16 + ECART_2E)]
+        for i, (d, b) in enumerate(essais):
+            t.next_to(ancre, d, buff=b)
             if self._dans_cadre(t) and not self._chevauche(M, t):
                 break
+        else:
+            i = len(essais) - 1
+        if i:
+            # ⚠️ Un instrument qui dit COMBIEN il a regardé : la place par défaut
+            # n'était pas libre, et on veut savoir laquelle a été prise.
+            print(f"VALEUR-AXE {getattr(self, '_cle_voix', '?')} « {texte} » "
+                  f"essai n° {i + 1}/{len(essais)}"
+                  f"{'  ⚠️ DE L AUTRE COTE DE L AXE' if i >= 2 else ''}", flush=True)
         M.etiquettes.append(t)
         return t
 
