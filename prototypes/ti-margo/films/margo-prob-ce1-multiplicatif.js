@@ -74,7 +74,7 @@ FILMS['multiplicatif']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de roues en tout ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de roues en tout ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('6 × 3 = 18',[tSix,tFois,tTrois,tDixHuit,tDixHuit]);
