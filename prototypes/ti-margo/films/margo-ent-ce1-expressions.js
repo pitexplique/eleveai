@@ -35,7 +35,7 @@ FILMS['expressions']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : 310 < ? < 320 */
       c.fillStyle='#1f3b2c'; c.fillRect(0,0,1056,720);
-      { const u=zoom(T,com,.5); ballonAir(c,528,190,96,'#ffd43b',u); if(u>0) ecrire(c,'?',528,192,120*Math.min(1.15,u),'#5c3d0a'); }
+      { const u=zoom(T,com,.5); ballonAir(c,528,230,130,'#ffd43b',u); if(u>0) ecrire(c,'?',528,232,150*Math.min(1.15,u),'#5c3d0a'); }
       if(T>=tEntreC){ bandeauE(c,528,560,760,130,entreE(T,tEntreC-.2,tEntreC+.1));
         formuleE(c,T,528,560,['310','<','?','<','320'],[tDixC,tEntreC,tNombreC,tEntreC,tVingtC],96,[CRAIE.blanc,'#ffa94d',CRAIE.jaune,'#ffa94d',CRAIE.blanc]); }
       tab.maj(); return; }
@@ -46,7 +46,7 @@ FILMS['expressions']=function(outils){
     if(T>=tSoixante0) indiceEx9E(c,'< 60',450,72,280,{z:zoom(T,tSoixante0,.45),ok:T>=r&&T>=tSoixanteR?entreE(T,tSoixanteR,tSoixanteR+.3):0});
     if(T>=tDeux0) indiceEx9E(c,'finit par 2',810,72,420,{z:zoom(T,tDeux0,.45),ok:T>=r&&T>=tDeuxR?entreE(T,tDeuxR,tDeuxR+.3):0});
     for(let k=0;k<3;k++){ const t=tNombre0+k*.2; if(T<t) continue;
-      const vole=k===1&&T>=r&&T>=tCDr?douxE(entreE(T,tCDr,tCDr+1.2)):0, y=BY-vole*70, u=zoom(T,t,.5);
+      const vole=k===1&&T>=r&&T>=tCDr?douxE(entreE(T,tCDr,tCDr+1.2)):0, y=BY-vole*40, u=zoom(T,t,.5);
       ballonAir(c,BX[k],y,BR,COUL[k],u,vole>0?.9:0);
       const vu=T>=q&&T>=TN[k];
       ecrire(c,vu?NB[k]:'?',BX[k],y+4,(vu?120:140)*Math.min(1.15,u),vu?'#212529':'rgba(33,37,41,.55)');
