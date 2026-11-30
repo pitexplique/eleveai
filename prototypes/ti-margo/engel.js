@@ -13,7 +13,7 @@
        engel.maj(T);                                          // à appeler à CHAQUE image
    Tout dépend de T seulement : image(T) donne toujours la même image.
    Pose (remise à zéro à chaque maj) : x, y, z, ry, taille, salut (0→1, agite la patte droite),
-   montre (0→1, tend la patte gauche), parle (true : la bouche bouge), jaw (0→1, bouche forcée),
+   montre (0→1, tend la patte gauche), montreD (0→1, montre de la patte droite, vers le haut), parle (true : la bouche bouge), jaw (0→1, bouche forcée),
    regX, regY (le regard), saut (0→1, hauteur), content (0→1, yeux plissés de plaisir), queue (0→1, la queue s'agite).
    ============================================================ */
 const ENGEL_VARIANTES = {
@@ -131,7 +131,7 @@ function creerEngel({ variante='V', parent=scene3d }={}){
   const ombre=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));
   ombre.rotation.x=-Math.PI/2; parent.add(ombre);
 
-  const base=()=>({x:0,y:0,z:0,ry:0,taille:1,salut:0,montre:0,parle:false,jaw:0,regX:0,regY:0,saut:0,content:0,queue:0,ySol:0});
+  const base=()=>({x:0,y:0,z:0,ry:0,taille:1,salut:0,montre:0,montreD:0,parle:false,jaw:0,regX:0,regY:0,saut:0,content:0,queue:0,ySol:0});
   const E={ racine, variante, nom:VAR.nom, pose:base(),
     maj(T){
       const p=this.pose, s=Math.sin(T*2), graine=variante.charCodeAt(0)*.37;
@@ -160,10 +160,10 @@ function creerEngel({ variante='V', parent=scene3d }={}){
       const ag=Math.sin(T*8)*.18*p.salut;
       const cibles=[
         V3(-.6-.35*p.montre,.92+.55*p.montre,.18+.2*p.montre),
-        V3(.6+.42*p.salut,.92+1.5*p.salut,.18+.14*p.salut).add(V3(ag,0,0))
+        V3(.6+.42*p.salut+.42*p.montreD,.92+1.5*p.salut+.75*p.montreD,.18+.14*p.salut+.25*p.montreD).add(V3(ag,0,0))
       ];
       bras.forEach((b,i)=>{ const c=i?1:-1, ep=V3(c*.36,1.42+.01*s,.02), m=cibles[i];
-        const coude=ep.clone().lerp(m,.5).add(V3(c*(.1+.12*(i?p.salut:p.montre)),-.05-.1*(i?p.salut:0),.02));
+        const coude=ep.clone().lerp(m,.5).add(V3(c*(.1+.12*(i?Math.max(p.salut,p.montreD):p.montre)),-.05-.1*(i?p.salut:0),.02));
         b.maj([ep,coude,m]); pattes[i].position.copy(m); pattes[i].rotation.set(.2,0,c*(-.2)+(i?ag*1.5:0)); });
       /* la queue en S, qui ondule lentement (et s'agite si p.queue) */
       const q=Math.sin(T*1.4+graine)*(.12+.25*p.queue), q2=Math.sin(T*1.4+graine-1)*(.12+.25*p.queue);

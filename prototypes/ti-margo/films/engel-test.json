@@ -1,0 +1,7 @@
+{
+  "voix": "engel-test-{ep}-short",
+  "sons": "public/sons/engel-test-{ep}-short",
+  "sortie": "manim/sorties/engel/{num}-{ep}",
+  "nom": "eleveai-maths-cp-engel-{ep}-short",
+  "episodes": { "pelotes": "01" }
+}
