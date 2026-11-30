@@ -3581,3 +3581,79 @@ commits se mesure par les chemins touchés, pas par le souvenir du début du tra
 **Rien sur R2 · rien dans `lib/videos/videos-r2.json` · aucune ligne `notion_ressources` ·
 RIEN DE POUSSÉ · rien sur YouTube.** ⭐ **Aucun élève ne voit encore ces douze vidéos**, et
 six d'entre elles vont être re-rendues. La mise en ligne est la chaîne du chef d'orchestre.
+
+---
+
+# 29. ✅ LES 8 BLOCS SONT CORRIGÉS, LES 6 ÉPISODES REFAITS EN HD (30/11, 20 h 00)
+
+## 29.1 LE LEVIER CHOISI, ET ⚠️ CE QUE JE N'AI PAS TESTÉ
+
+**Les huit sont passés par le TEMPS D'AFFICHAGE : une seule `attendre_voix` allongée par
+écran, rien d'autre.** ⛔ Aucun mot retiré, aucune reformulation, aucun repère déplacé.
+
+⚠️⚠️ **ET IL FAUT LE DIRE TEL QUEL : je n'ai PAS testé l'autre levier.** Le chef
+d'orchestre préférait « poser le bloc plus tôt », qui ne coûte aucune seconde, et ne
+réservait le temps que si le premier ne marchait pas. J'ai pris le second **pour les
+huit, par principe et sans mesurer si le premier marchait** — parce que déplacer un
+repère est très exactement le remède qui a créé ce défaut-là au § 12.4, et qu'il se
+remesure des deux côtés (temps de lecture **et** `AUDIT-AVANCE`). C'est un choix
+défendable, ce n'est pas une mesure. ⭐ **Le coût exact de ce choix est le tableau du
+§ 29.3 : 16,9 s sur toute la série.** Si quelqu'un veut les récupérer, le travail est
+nommé : huit repères à avancer, et deux mesures par repère.
+
+## 29.2 LES HUIT, AVANT ET APRÈS
+
+| ép. | écran | mots | avant | après | marge |
+|---|---|---|---|---|---|
+| s2 | `02b-reponse` | 17 | 3,00 s → **5,66** | 6,67 s → **2,55** | 0,4 → 4,1 |
+| e2 | `04b-reponse` | 12 | 2,32 s → **5,16** | 4,72 s → **2,54** | 0,5 → 2,9 |
+| e6 | `05-appliquer` | 15 | 3,49 s → **4,30** | 5,89 s → **2,55** | 0,5 → 2,9 |
+| e6 | `03-theoreme` | 14 | 3,43 s → **4,08** | 5,56 s → **2,52** | 0,5 → 2,6 |
+| e5 | `03-theoreme` | 11 | 2,41 s → **4,56** | 4,28 s → **2,57** | 0,5 → 2,4 |
+| e5 | `05-appliquer` | 13 | 3,25 s → **4,00** | 5,18 s → **2,51** | 0,5 → 2,4 |
+| s4 | `02b-reponse` | 12 | 3,26 s → **3,68** | 4,79 s → **2,51** | 0,4 → 1,9 |
+| s3 | `02b-reponse` | 12 | 3,74 s → **3,21** | 4,74 s → **2,53** | 0,4 → 1,4 |
+
+**Les huit tombent entre 2,51 et 2,57 mots/s**, sous la cible de 2,6.
+⭐ **Quatre des huit sont des écrans de `-reponse`** : le texte qu'un élève a le plus
+besoin de lire, puisqu'il vient de se tromper et qu'on lui explique pourquoi.
+
+## 29.3 LES DEUX REMESURES, ET ELLES SONT TOUTES LES DEUX FAITES
+
+**1. L'instrument de temps de lecture** : **0 bloc au-dessus de 3,0**, et
+**126/126 écrans** portent un bloc mesuré (298 blocs de 3 mots et plus).
+⭐ Le second chiffre compte autant que le premier : **un zéro obtenu en lisant moins
+n'est pas un zéro.** Pire débit de toute la série : **2,81 mots/s**.
+
+**2. Les douze durées à `ffprobe`, sur l'état final :**
+
+| | avant | après | | avant | après |
+|---|---|---|---|---|---|
+| e1 | 468,30 | **468,30** | s1 | 101,98 | **101,98** |
+| e2 | 460,20 | **462,60** (+2,40) | s2 | 105,55 | **109,25** (+3,70) |
+| e3 | 476,37 | **476,37** | s3 | 107,57 | **108,57** (+1,00) |
+| e4 | 489,27 | **489,27** | s4 | 116,26 | **117,76** (+1,50) |
+| e5 | 467,57 | **471,37** (+3,80) | s5 | 117,70 | **117,70** |
+| e6 | 476,68 | **481,18** (+4,50) | s6 | 111,53 | **111,53** |
+
+**+16,9 s sur la série entière**, soit **+0,43 %**. ⭐ Chaque écart tombe à 0,01 s près
+sur le budget calculé bloc par bloc, et à moins de 0,3 s de l'enveloppe que le chef
+avait posée d'avance.
+⚠️ **Les trois shorts touchés, à part comme demandé : s2 109,25 · s3 108,57 ·
+s4 117,76.** Le plus long de la série reste **s4 à 117,76**, devant s5 à 117,70.
+
+**Les six HD refaits : 30 contrôles, 30 au vert.** Et **les six planches `-ql` regardées
+à l'image** avant les rendus.
+⭐⭐ **Au passage, une prédiction fausse et ce qu'elle apprend :** j'avais parié que les
+six planches seraient **identiques** aux précédentes, puisque seule une durée changeait,
+et je comptais le prouver par les empreintes MD5 plutôt que par l'œil. **Les six
+diffèrent.** La cause est que `planche-video.py` échantillonne une image à un instant
+relatif aux écrans détectés : ces instants ont bougé, donc l'anneau du compte à rebours
+n'est pas au même endroit. ⛔ **Une empreinte ne dit pas « même contenu », elle dit
+« mêmes octets »** — et sur une planche, les deux ne sont pas la même question. Il a
+fallu les regarder.
+
+## 29.4 ⛔⛔ CE QUI N'EST TOUJOURS PAS FAIT
+
+**Rien sur R2 · rien dans `lib/videos/videos-r2.json` · aucune ligne
+`notion_ressources` · RIEN DE POUSSÉ · rien sur YouTube.**

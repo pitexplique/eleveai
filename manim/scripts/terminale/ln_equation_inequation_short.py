@@ -154,7 +154,17 @@ class LnEquationInequationShort(ShortLn):
         if g2.get_bottom()[1] < -2.95:
             print(f"BAS 02b : le bloc descend à {g2.get_bottom()[1]:.2f}, "
                   "sous −2,95 — il mordra Ti-Margo", flush=True)
-        self.attendre_voix(marge=0.4)
+        # ⭐ MARGE ALLONGEE DE +1.5 s LE 30/11, POUR LE TEMPS DE LECTURE.
+        # Ce bloc de 12 mots tenait 3.26 s a l'ecran, soit 3.68 mots/s —
+        # au-dessus du seuil de 3,0 de `temps-de-lecture-logarithme.py`. Il en
+        # tient 4.76 maintenant, soit 2.52 mots/s.
+        # ⛔⛔ ON ALLONGE LE TEMPS, ON NE RACCOURCIT PAS LE TEXTE : ce matin, sur
+        # cette serie, 616 mots sur 1 431 ont ete coupes pour tenir une duree, et
+        # le domaine `]0 ; +oo[` a disparu d'un ENONCE sans qu'un instrument le voie.
+        # ⭐ Et c'est la marge de l'ECRAN, pas un repere avance : deplacer le repere
+        # aurait coute zero seconde mais risquait un `AUDIT-AVANCE`, et c'est tres
+        # exactement le remede qui avait cree ce defaut-la au § 12.4.
+        self.attendre_voix(marge=1.9)
 
         # ── 03 · le commentaire ────────────────────────────────────────────
         self.commentaire("03-commentaire",

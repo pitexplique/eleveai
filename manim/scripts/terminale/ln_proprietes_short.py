@@ -193,7 +193,17 @@ class LnProprietesShort(ShortLn):
                        fs=24)
         self.lettres(g2)
         self.play(FadeIn(g2), run_time=0.4)
-        self.attendre_voix(marge=0.4)
+        # ⭐ MARGE ALLONGEE DE +3.7 s LE 30/11, POUR LE TEMPS DE LECTURE.
+        # Ce bloc de 17 mots tenait 3.00 s a l'ecran, soit 5.66 mots/s —
+        # au-dessus du seuil de 3,0 de `temps-de-lecture-logarithme.py`. Il en
+        # tient 6.70 maintenant, soit 2.54 mots/s.
+        # ⛔⛔ ON ALLONGE LE TEMPS, ON NE RACCOURCIT PAS LE TEXTE : ce matin, sur
+        # cette serie, 616 mots sur 1 431 ont ete coupes pour tenir une duree, et
+        # le domaine `]0 ; +oo[` a disparu d'un ENONCE sans qu'un instrument le voie.
+        # ⭐ Et c'est la marge de l'ECRAN, pas un repere avance : deplacer le repere
+        # aurait coute zero seconde mais risquait un `AUDIT-AVANCE`, et c'est tres
+        # exactement le remede qui avait cree ce defaut-la au § 12.4.
+        self.attendre_voix(marge=4.1)
 
         # ── 03 · le commentaire ────────────────────────────────────────────
         self.commentaire("03-commentaire",

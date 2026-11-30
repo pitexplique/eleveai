@@ -276,7 +276,17 @@ class LnLimite(EcransLn):
         r2 = self.lettres(self.t("les miroirs de    eˣ/x → +∞    et    x eˣ → 0", 30,
                                  ORANGE_RETENUE, larg=11.2))
         self.play(FadeIn(r2.move_to(P(-0.4, -2.05))))
-        self.attendre_voix(marge=0.5)
+        # ⭐ MARGE ALLONGEE DE +1.9 s LE 30/11, POUR LE TEMPS DE LECTURE.
+        # Ce bloc de 11 mots tenait 2.41 s a l'ecran, soit 4.56 mots/s —
+        # au-dessus du seuil de 3,0 de `temps-de-lecture-logarithme.py`. Il en
+        # tient 4.31 maintenant, soit 2.55 mots/s.
+        # ⛔⛔ ON ALLONGE LE TEMPS, ON NE RACCOURCIT PAS LE TEXTE : ce matin, sur
+        # cette serie, 616 mots sur 1 431 ont ete coupes pour tenir une duree, et
+        # le domaine `]0 ; +oo[` a disparu d'un ENONCE sans qu'un instrument le voie.
+        # ⭐ Et c'est la marge de l'ECRAN, pas un repere avance : deplacer le repere
+        # aurait coute zero seconde mais risquait un `AUDIT-AVANCE`, et c'est tres
+        # exactement le remede qui avait cree ce defaut-la au § 12.4.
+        self.attendre_voix(marge=2.4)
 
     # ── 04 · question 1 ─────────────────────────────────────────────────────
 
@@ -406,7 +416,17 @@ class LnLimite(EcransLn):
         s2 = self.t("la racine est déjà très lente — ln est encore plus lent qu'elle",
                     30, JAUNE_TITRE, larg=11.4)
         self.play(FadeIn(s2.move_to(P(-0.4, -2.05))))
-        self.attendre_voix(marge=0.5)
+        # ⭐ MARGE ALLONGEE DE +1.9 s LE 30/11, POUR LE TEMPS DE LECTURE.
+        # Ce bloc de 13 mots tenait 3.25 s a l'ecran, soit 4.00 mots/s —
+        # au-dessus du seuil de 3,0 de `temps-de-lecture-logarithme.py`. Il en
+        # tient 5.15 maintenant, soit 2.52 mots/s.
+        # ⛔⛔ ON ALLONGE LE TEMPS, ON NE RACCOURCIT PAS LE TEXTE : ce matin, sur
+        # cette serie, 616 mots sur 1 431 ont ete coupes pour tenir une duree, et
+        # le domaine `]0 ; +oo[` a disparu d'un ENONCE sans qu'un instrument le voie.
+        # ⭐ Et c'est la marge de l'ECRAN, pas un repere avance : deplacer le repere
+        # aurait coute zero seconde mais risquait un `AUDIT-AVANCE`, et c'est tres
+        # exactement le remede qui avait cree ce defaut-la au § 12.4.
+        self.attendre_voix(marge=2.4)
 
     # ── 06 ──────────────────────────────────────────────────────────────────
 
