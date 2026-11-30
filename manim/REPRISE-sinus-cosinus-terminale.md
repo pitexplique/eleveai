@@ -2566,3 +2566,86 @@ ligne est écrite ici : une note qui nomme un manque sans nommer la raison du ma
 une invitation à la régression.
 
 ⛔ Aucune publication YouTube. Le coach sert par `eleveai.fr/video/<id>`.
+
+---
+
+# 18. LE SECOND BOUTON DU SHORT — et la base périmée qui a failli effacer un mot (30/11)
+
+Frédéric a tranché : la case verticale du short arrive sur `/coach/serie`. Le code est
+écrit et vu à l'écran, **non poussé**.
+
+## 18.1 ⛔⛔ LA BASE ÉTAIT PÉRIMÉE, ET LE DIFF AURAIT SUPPRIMÉ LE MOT « Vidéo »
+
+Première version écrite sur le fichier tel qu'il est **sur `poste2`**. Erreur : notre
+branche n'a jamais rapatrié `main`.
+
+| | le bouton principal |
+|---|---|
+| notre `poste2` | `inline-flex h-10 **w-10** … rounded-full` + l'icône **seule** |
+| `origin/main` | `inline-flex h-10 … gap-1.5 rounded-full **px-4** text-sm font-black` + l'icône **et le mot « Vidéo »** |
+
+Le commit qui a ajouté le mot, **`356bbe305` du 24/11**, n'est pas un ancêtre de notre
+HEAD — `git merge-base --is-ancestor` le dit non. ⛔ Pousser le premier diff tel quel
+aurait donc ramené l'icône seule et **effacé le mot**.
+⭐ Refait proprement : `git checkout origin/main -- <fichier>`, blob `c38bc49cc` vérifié,
+puis la greffe par-dessus. Diff contre `origin/main` : **51 insertions / 3 suppressions**,
+et les trois sont l'import et le `return (` devenu `const principal = (`.
+
+## 18.2 ⛔⛔ « Vidé » : UN BUG DE PRODUCTION, MESURÉ, ET QU'ON NE CORRIGE PAS
+
+En **mode complet**, le bouton affiche « **Vidé** ». Mesuré sur le site en ligne :
+
+| | |
+|---|---|
+| largeur rendue | **32 px** |
+| largeur nécessaire (`scrollWidth`) | **41 px** |
+| hauteur | 40 px (`h-8` perd contre `h-10`, écrit en dur) |
+
+**La cause, et elle a une histoire** : `TutorV4Client` passe `className="h-8 w-8"`. Ce
+`w-8` date de l'époque où le bouton était un **rond de 40 px**, où `w-10` en dur gagnait
+la cascade et le rendait inoffensif. Depuis le 24/11 c'est une **pastille** qui vit de
+son `px-4`, et **plus aucune largeur n'est écrite en dur** : `w-8` s'applique enfin, et
+coupe le mot. Le mode simple ne passe pas de `className` : sa pastille est correcte.
+
+⛔ **Non corrigé, délibérément.** C'est un défaut réel, visible par tous les élèves en
+mode complet sur **tout** le coach — mais le réparer change ce que Frédéric voit depuis
+le 24/11, sur toutes les séries. C'est sa décision, pas celle de cette série. ⭐ D'où le
+choix de garder `className` **sur le bouton principal** : le comportement reste
+*exactement* celui d'aujourd'hui, 32 px rendus pour 41 nécessaires, avant comme après.
+
+## 18.3 ⭐⭐ J'AVAIS DIT « PROP MORT » — vrai chez nous, faux en production
+
+Je l'ai affirmé deux fois : le `h-8 w-8` « ne s'applique pas, c'est antérieur à moi, ne
+pas y toucher ». ⛔ **Faux**, et c'est le même défaut de référence que `git show main:`
+(§ 16.6), déplacé d'un cran.
+
+- La **mesure** était juste : sur notre fichier, `w-10` est en dur et gagne ; mon serveur
+  de dev local servait ce fichier-là, donc le rond faisait bien 40 px.
+- La **conclusion** parlait d'autre chose : du composant « en général », c'est-à-dire de
+  la production, où il n'y a plus de `w-10`.
+
+⭐⭐ **Un rendu LOCAL ne dit rien de la production quand la branche a divergé.** Le hash
+du blob prouve que le code testé est le code commité ; il ne prouve pas que c'est le
+**bon** code. Les deux questions sont distinctes et il faut les poser toutes les deux.
+⚠️ Et le pire était le conseil qui en découlait — « ne pas y toucher, ça changerait une
+mise en page que Frédéric voit depuis des semaines ». Ce qu'il voit depuis le 24/11,
+c'est un mot coupé.
+
+## 18.4 ✅ LES CINQ CAS, vus à l'écran sur la bonne base
+
+| cas | ce que chaque bouton sert |
+|---|---|
+| les deux formats · `trigo_equation_cos` | pastille « Vidéo » **entière, 100 px** → le COURS · case 18×28 → le SHORT |
+| **short seul** · `entier_nombre_premier` (3e) | **UN** bouton, `/video/bases-nombres-premiers-short`. La garde `v.url !== video.url` tient : pas de doublon sur les 43 |
+| paysage seul · `exp_definition` | **UN** bouton. ⭐ Son parent est le conteneur de la page, **pas le `<span>`** : `if (!short) return principal` rend bien le DOM d'avant |
+| français 5e | 0 lien vidéo. ⚠️ Témoin faible : le français et l'anglais n'ont **aucune** micro-vidéo, donc il prouve que le composant rend `null` proprement, rien de plus |
+| mode complet | les deux boutons alignés ; la pastille coupée **comme en production**, inchangée |
+
+⛔ Aucun short derrière un bouton de cours, sur aucun des cinq.
+
+⚠️ **Une `SyntaxError` dans la console du serveur de dev — et elle n'est pas du
+changement.** Tracée avant de commiter : le fichier remis à la version **vierge**
+d'`origin/main` la produit aussi, et la **production ne l'a pas**. Origine inconnue, non
+cherchée plus loin, à signaler à qui tient le serveur de dev. ⭐ Une erreur console qui
+apparaît pendant qu'on modifie un fichier n'est pas une erreur causée par la
+modification : le contrôle, c'est de remettre la version vierge et de regarder.
