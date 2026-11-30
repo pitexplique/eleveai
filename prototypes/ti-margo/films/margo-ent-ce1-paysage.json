@@ -1,0 +1,22 @@
+{
+  "format": "paysage",
+  "voix": "margo-ent-ce1-{ep}-paysage",
+  "sons": "public/sons/margo-ent-ce1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-ent/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-ent-ce1-{ep}-paysage",
+  "episodes": {
+    "denombrer": "01",
+    "lire-ecrire": "02",
+    "collection": "03",
+    "centaines": "04",
+    "ecritures": "05",
+    "position": "06",
+    "decomposer": "07",
+    "comparer": "08",
+    "expressions": "09",
+    "encadrer": "10",
+    "ordonner": "11",
+    "droite": "12",
+    "defi": "13"
+  }
+}

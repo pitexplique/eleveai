@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis dans l'atelier d'Aïcha. Elle fabrique des jouets en bois : des petits cubes. Elle les colle par dix, pour faire des barres.",
+  "01-dizaine": "Dix cubes collés, cela fait une barre. Dix unités, c'est une dizaine.",
+  "02-centaine": "Puis elle colle dix barres côte à côte. Cela fait une plaque. Dix dizaines, c'est une centaine : cent cubes !",
+  "03-toujours": "Une plaque, c'est donc dix barres, ou cent petits cubes. C'est toujours cent !",
+  "04-question": "Question ! Combien de barres faut-il pour faire une plaque ? A : cinq. B : dix. C : une. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Une plaque, c'est dix barres de dix. Dix dizaines, une centaine.",
+  "05-question": "Question ! Aïcha a trois plaques. Combien de barres de dix cela fait-il ? A : trente. B : trois. C : trois cents. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Une plaque, c'est dix barres. Trois plaques : trente barres. Et trois cents cubes !",
+  "06-appris": "Dix unités font une dizaine. Dix dizaines font une centaine. Une centaine, c'est cent unités.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

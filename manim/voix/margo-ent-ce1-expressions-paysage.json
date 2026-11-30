@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! À la fête, Chloé tient le manège des fusées. Sur la pancarte : ta taille doit être supérieure à cent vingt centimètres.",
+  "01-superieur": "Supérieur à, cela veut dire plus grand que. Moi, je mesure cent vingt-cinq centimètres. Cent vingt-cinq est supérieur à cent vingt. Je peux monter !",
+  "02-inferieur": "Au manège des petits, c'est l'inverse : inférieure à cent dix. Inférieur à, cela veut dire plus petit que.",
+  "03-entre": "Et au petit train : comprise entre cent et cent trente. Plus grand que cent, et plus petit que cent trente. Entre les deux !",
+  "04-question": "Question ! Léo mesure cent dix-huit centimètres. Cent dix-huit est… A : supérieur à cent vingt. B : égal à cent vingt. C : inférieur à cent vingt. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cent dix-huit est plus petit que cent vingt : il est inférieur. Léo ne monte pas encore dans la fusée. L'an prochain !",
+  "05-question": "Question ! Quelle taille est comprise entre cent et cent trente ? A : cent vingt-sept. B : cent quarante. C : quatre-vingt-quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Cent vingt-sept est plus grand que cent, et plus petit que cent trente. Il est bien entre les deux.",
+  "06-appris": "Supérieur à : plus grand que. Inférieur à : plus petit que. Compris entre : plus grand que le premier, et plus petit que le second.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis chez Tom, le serrurier. Ce cadenas s'ouvre avec le code deux cent quarante-sept. Mais que vaut chaque chiffre ?",
+  "01-places": "Chaque chiffre a sa place. En partant de la droite : les unités, les dizaines, les centaines.",
+  "02-valeur": "Le quatre est à la place des dizaines. Il vaut quatre dizaines : quarante, pas quatre !",
+  "03-echange": "Regarde : vingt-trois et trente-deux. Les mêmes chiffres, mais pas à la même place. Ce n'est pas le même nombre !",
+  "04-question": "Question ! Dans cinq cent dix-huit, que vaut le cinq ? A : cinquante. B : cinq. C : cinq cents. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le cinq est à la place des centaines. Il vaut cinq centaines : cinq cents.",
+  "05-question": "Question ! Dans trois cent soixante-deux, quel chiffre est à la place des dizaines ? A : le deux. B : le six. C : le trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Je pars de la droite : le deux aux unités, le six aux dizaines. Le six vaut soixante.",
+  "06-appris": "Le chiffre dit combien. Sa place dit ce qu'il vaut : des unités, des dizaines, ou des centaines.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

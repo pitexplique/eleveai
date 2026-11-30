@@ -20,7 +20,7 @@ Règles suivies :
   montre le plus petit nombre ; additionner les chiffres au lieu des valeurs.
 - Fin : « Entraîne-toi sur eleveai.fr » / « ou sur YouTube @eleveai974 » ; dans les shorts, « réponds en commentaire » juste avant.
 
-État : ⏳ SOUMIS à Frédéric le 30/11. ⛔ Aucun WAV ni rendu avant son « go ».
+État : ✅ validé par Frédéric le 30/11 (« go »). Production lancée.
 
 Séries prévues : `margo-ent-ce1` (shorts) et `margo-ent-ce1-paysage`. YouTube : une paire par jour, du 30/12/2027 au 11/01/2028
 (réservé dans `dates-youtube-reservees.md` ; du 02/12 au 29/12/2027, c'est la fin du CP).

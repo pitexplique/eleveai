@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sur le toit, il y a Zoé, la couvreuse. Elle doit monter trois cent soixante-cinq tuiles. Elle les monte en plusieurs fois.",
+  "01-morceaux": "Je casse le nombre en morceaux : trois cents, plus soixante, plus cinq. C'est le décomposer.",
+  "02-autrement": "Je peux aussi dire : trois centaines, six dizaines, cinq unités. C'est toujours le même nombre !",
+  "03-zero": "Et huit cent deux ? Huit cents, plus deux. Pas de dizaine : pas de morceau pour les dizaines.",
+  "04-question": "Question ! Comment décomposer quatre cent vingt-six ? A : quatre cents, plus vingt, plus six. B : quatre, plus deux, plus six. C : quarante, plus vingt, plus six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Chaque chiffre garde la valeur de sa place. Quatre cents, plus vingt, plus six.",
+  "05-question": "Question ! Zoé a sept cents tuiles, plus cinquante. Combien de tuiles ? A : sept cent cinq. B : sept cent cinquante. C : cinquante-sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Sept cents et cinquante : sept cent cinquante tuiles. Pas d'unités : un zéro à la fin.",
+  "06-appris": "Décomposer, c'est casser un nombre en morceaux : les centaines, les dizaines, les unités. On les additionne, et le nombre revient.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

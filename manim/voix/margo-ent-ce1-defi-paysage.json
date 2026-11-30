@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mei, la pâtissière, adore les défis. Elle a trois biscuits-chiffres : quatre, sept, deux. Avec ces trois chiffres, quel est le plus grand nombre ?",
+  "01-reflechir": "Le chiffre des centaines compte le plus. J'y mets le plus grand : sept. Puis quatre, puis deux.",
+  "02-reponse": "Sept cent quarante-deux ! C'est le plus grand nombre possible.",
+  "03-petit": "Et le plus petit ? Le plus petit chiffre devant : deux cent quarante-sept.",
+  "04-question": "Question ! Avec un, huit et cinq, quel est le plus grand nombre ? A : huit cent cinquante et un. B : cent cinquante-huit. C : cinq cent quatre-vingt-un. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le huit aux centaines, puis le cinq, puis le un : huit cent cinquante et un.",
+  "05-question": "Question ! Le nombre de macarons a trois centaines, zéro dizaine, et six unités. Quel est ce nombre ? A : trois cent soixante. B : trente-six. C : trois cent six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois centaines, zéro dizaine, six unités : trois cent six. Le zéro garde la place !",
+  "06-appris": "Pour faire le plus grand nombre, je mets le plus grand chiffre aux centaines. Chaque chiffre vaut selon sa place.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

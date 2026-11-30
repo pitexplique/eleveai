@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rayan pose une clôture dans son pré. Tous les dix mètres, un piquet avec un numéro : quarante, cinquante, soixante. Sa vache s'est arrêtée au repère quarante-sept.",
+  "01-dizaines": "Elle est entre le piquet quarante et le piquet cinquante. J'encadre : quarante est plus petit que quarante-sept, et quarante-sept est plus petit que cinquante.",
+  "02-regle": "La dizaine d'avant finit par zéro : quarante. La dizaine d'après aussi : cinquante.",
+  "03-intercaler": "Intercaler, c'est trouver un nombre qui tient entre deux. Entre quarante-six et quarante-huit, il y a quarante-sept.",
+  "04-question": "Question ! Le chien est au repère soixante-trois. Entre quels piquets ? A : soixante et soixante-dix. B : cinquante et soixante. C : trente et quarante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! La dizaine d'avant : soixante. La dizaine d'après : soixante-dix.",
+  "05-question": "Question ! Dans le grand champ, les bornes vont de cent en cent. Le tracteur est au repère deux cent cinquante-huit. Entre quelles bornes ? A : cent et deux cents. B : trois cents et quatre cents. C : deux cents et trois cents. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! La centaine d'avant : deux cents. La centaine d'après : trois cents. Deux cent cinquante-huit est entre les deux.",
+  "06-appris": "Encadrer, c'est trouver le nombre d'avant et le nombre d'après, à la dizaine ou à la centaine. Intercaler, c'est trouver un nombre entre deux.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien, le charpentier, mesure une grande poutre. Sur son ruban, il y a des traits et des nombres : zéro, dix, vingt, trente…",
+  "01-graduations": "C'est une demi-droite graduée. Elle commence à zéro. D'un trait à l'autre, on avance toujours du même pas : ici, de dix en dix.",
+  "02-placer": "Pour placer soixante-dix, je fais sept sauts de dix depuis zéro. Hop, hop… soixante-dix !",
+  "03-pas": "Sur ce grand ruban, on avance de cent en cent. Le cinquième trait après zéro, c'est cinq cents.",
+  "04-question": "Question ! La flèche montre le trait juste après quarante. Quel nombre ? A : quarante et un. B : quatre-vingts. C : cinquante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! On avance de dix en dix. Après quarante, cinquante !",
+  "05-question": "Question ! Sur le grand ruban, on avance de cent en cent. Quelle flèche montre trois cents ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Cent, deux cents, trois cents : c'est le troisième trait après zéro.",
+  "06-appris": "Sur une demi-droite graduée, je cherche d'abord le pas : de un en un, de dix en dix, ou de cent en cent. Puis je compte les sauts depuis zéro.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
