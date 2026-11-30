@@ -101,7 +101,7 @@ FILMS['denombrer']=function(outils){
     if(T>=tTrois1&&T<co) rondNombreE(c,'3',BX(1),90,44,{z:zoom(T,tTrois1,.5)});
     if(T>=tQuatre1&&T<co) rondNombreE(c,'4',892,330,44,{z:zoom(T,tQuatre1,.5)});
     if(T>=co){ [tD10,tD20,tD30].forEach((t,i)=>{ if(T>=t) ecrire(c,String(10*(i+1)),BX(i),BY+215,76*zoom(T,t,.4),'#2b8a3e'); });
-      [t31,t32,t33,t34].forEach((t,i)=>{ if(T>=t) ecrire(c,String(31+i),SEULS[i][0],SEULS[i][1]+74,48*zoom(T,t,.4),'#2b8a3e'); });
+      [t31,t32,t33,t34].forEach((t,i)=>{ if(T>=t) ecrire(c,String(31+i),SEULS[i][0],SEULS[i][1]+(i%2?116:70),44*zoom(T,t,.4),'#2b8a3e'); });
       if(T>=t34b){ bandeauE(c,840,190,330,120,entreE(T,t34b-.2,t34b+.1)); motsDe1E(c,T,840,192,['34','œufs'],[t34b,t34b+.3],80,[CRAIE.jaune,CRAIE.blanc]); } }
   }
 
