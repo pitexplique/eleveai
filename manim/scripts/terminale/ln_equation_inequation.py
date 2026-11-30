@@ -499,13 +499,28 @@ class LnEquationInequation(EcransLn):
         bloc = VGroup(*[self.t(s, 36, c, larg=11.2) for s, _, c in lignes])
         bloc.arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to(P(-0.4, 0.6))
         self.lettres(bloc)
-        for l, (_, mot, _c) in zip(bloc, lignes):
+        # ⛔⛔ LE MÊME DÉFAUT QUE `03-theoreme`, DANS LE MÊME FICHIER, ET IL AVAIT
+        # SURVÉCU À SA PROPRE CORRECTION. La remarque était posée APRÈS les quatre
+        # lignes : son dernier `au_fin` tombe sur « environ 1,39 » (pos 347), alors
+        # que la voix dit « c'est cette remarque qui autorisera le retour » dès la
+        # pos 95. Le repère reculait donc de 252 caractères et la remarque
+        # s'affichait **20,87 s après avoir été dite** — le plus gros RETARD de la
+        # série, mesuré au dry run du 30/11.
+        # ⭐ Elle se pose donc entre la 1re et la 2e ligne, là où la voix la dit :
+        # juste après « X est forcément strictement positif » (pos 57), qu'elle
+        # commente. ⚠️ Rien ne bouge à l'écran : `bloc` est centré en y = 0,6 et la
+        # remarque en y = −1,9, deux hauteurs ABSOLUES — l'ordre d'apparition change,
+        # pas la mise en page.
+        for l, (_, mot, _c) in zip(bloc[:1], lignes[:1]):
             self.au_fin(mot)
             self.play(FadeIn(l, shift=RIGHT * 0.2), run_time=0.4)
         self.au_mot("c'est cette remarque qui autorisera le retour")
         r = self.t("c'est X > 0 qui autorise le retour par ln", 30, JAUNE_TITRE,
                    larg=11.4)
         self.play(FadeIn(r.move_to(P(-0.4, -1.9))))
+        for l, (_, mot, _c) in zip(bloc[1:], lignes[1:]):
+            self.au_fin(mot)
+            self.play(FadeIn(l, shift=RIGHT * 0.2), run_time=0.4)
         self.attendre_voix(marge=0.6)
 
     # ── le film ─────────────────────────────────────────────────────────────

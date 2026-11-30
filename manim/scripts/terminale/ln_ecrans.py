@@ -600,16 +600,56 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
     def m_etiq_courbe(self, M, quoi="exp", fs=28):
         """Le nom d'une courbe, posé sur elle. ⛔ Sans ça, deux courbes de couleurs
         différentes restent deux courbes de couleurs différentes : l'élève doit
-        pouvoir les NOMMER."""
+        pouvoir les NOMMER.
+
+        ⛔⛔ ELLE NE CONSULTAIT PAS LE REGISTRE, ET C'ÉTAIT LE PIÈGE n° 2 DU § 19.6 —
+        diagnostiqué le 29/11, non corrigé, et il a mordu une SECONDE fois. Il avait
+        coûté E5 `07b` (« (1 ; 0) » collé à « ln ») ; mesuré le 30/11, il coûtait
+        aussi E1 `07-question`, où « exp » s'écrivait PAR-DESSUS l'axe des ordonnées
+        et sa graduation « 3 » — on lisait « 3exp ».
+        ⭐⭐ ET LE MÉCANISME MÉRITE D'ÊTRE NOMMÉ, parce qu'il reviendra : la taille
+        d'une étiquette est ABSOLUE (fs=28), celle de la figure ne l'est pas. Le même
+        placement qui dégage l'axe sur un repère `cote=4,9` tombe dessus sur un
+        repère `cote=3,6` — et la série a des repères de 2,9 à 4,9. Un placement
+        FIXE ne peut donc pas être juste partout : il faut mesurer.
+        ⛔ Et c'est invisible partout ailleurs : on est DANS le cadre (donc `BORDS`
+        se tait), et les graduations ne passaient pas par le registre de la scène
+        (donc `SERRE` se tait aussi). Seul le zoom le sortait — la vignette de
+        planche ne le montre pas, et cet écran-là est un écran de QUESTION, que la
+        planche ne montre JAMAIS.
+        ⭐ Le remède est celui des deux voisines (`m_pt_nomme`, `m_valeur_axe`) : on
+        ESSAIE des places, on garde la première qui est dans le cadre et ne chevauche
+        rien, et on s'INSCRIT au registre. Troisième garde-fou du même socle remis à
+        la rigueur des deux autres.
+        ⚠️ L'ordre des essais garde la place habituelle EN PREMIER : sur un repère
+        pleine taille, rien ne bouge, et les planches déjà regardées restent vraies.
+        """
         if quoi == "exp":
             x = min(1.15, M.x_exp)
+            ancre = M.ax.c2p(x, float(np.exp(x)))
             t = self.t("exp", fs, ORANGE_RETENUE)
-            t.next_to(M.ax.c2p(x, float(np.exp(x))), LEFT, buff=0.14)
+            # la place habituelle d'abord, puis l'autre côté de la courbe, puis plus loin
+            essais = [LEFT, UP, RIGHT, UP + RIGHT, LEFT * 2.0, UP * 1.9]
+            buff = 0.14
         else:
             x = min(M.vmax - 0.35, 3.4)
+            ancre = M.ax.c2p(x, float(np.log(x)))
             t = self.t("ln", fs, BLEU_CALCUL)
-            t.next_to(M.ax.c2p(x, float(np.log(x))), DOWN + RIGHT, buff=0.10)
-        return self._lisible(t)
+            essais = [DOWN + RIGHT, DOWN, RIGHT, UP + RIGHT, (DOWN + RIGHT) * 1.9]
+            buff = 0.10
+        t = self._lisible(t)
+        for d in essais:
+            t.next_to(ancre, d, buff=buff)
+            if self._dans_cadre(t) and not self._chevauche(M, t):
+                break
+        else:
+            # ⛔ Aucune place libre : on le DIT. Un placement qu'on sait mauvais et
+            # qu'on pose quand même en silence est exactement ce qui a coûté les deux
+            # défauts ci-dessus. ⭐ La règle de manim/REGLES.md : un garde-fou parle.
+            print(f"RECOUVREMENT etiq_courbe « {quoi} » : aucune des "
+                  f"{len(essais)} places n'est libre sur ce repere (cote reduit ?)")
+        M.etiquettes.append(t)
+        return t
 
     def m_reflechir(self, M, mob):
         """L'image de `mob` par la symétrie d'axe y = x — la VRAIE symétrie, calculée
