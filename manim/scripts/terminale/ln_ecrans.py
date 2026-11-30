@@ -117,6 +117,52 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
     # (U+2265), qui se rendent. ⚠️ « ≠ », « ∞ », « ℝ », « √ » et « ⟹ » sont vérifiés bons.
     GLYPHES_INTERDITS = {"⩽": "≤", "⩾": "≥"}
 
+    # ── LA RESPIRATION APRÈS LA VOIX (30/11/2026) ───────────────────────────
+    #
+    # ⭐ LA DÉCISION EST DE FRÉDÉRIC, et elle est simple : « oui, PARTOUT ». La même
+    # marge allongée sur les 126 écrans de la série, pas une marge par type d'écran.
+    # Mesure qui la motive : sur 126 écrans, 108 se fermaient entre 0,2 et 0,6 s après
+    # la dernière syllabe — le temps de reconnaître un texte, jamais celui de le relire.
+    #
+    # ⛔⛔ ET LE « UN SEUL ENDROIT » ÉVIDENT ÉTAIT UN PIÈGE, MESURÉ LE 30/11. La consigne
+    # reçue disait « la valeur par défaut de `attendre_voix`, un seul endroit ». Comptés :
+    # les 12 épisodes et les 2 socles font **90 appels à `attendre_voix`, et les 90
+    # passent un `marge=` explicite** (0,2 · 0,4 · 0,6 · 0,8 · 1,0 · 1,2 · 1,4 · 1,5).
+    # ZÉRO appel prend le défaut. Changer le défaut n'aurait rien allongé du tout — et
+    # rien ne l'aurait dit : les douze films seraient sortis identiques, la mesure de
+    # lecture aurait redonné les mêmes 16 blocs, et on aurait cherché l'erreur ailleurs.
+    # ⛔ Deuxième raison de ne pas y toucher : ce défaut vit dans
+    # `manim/gabarit_seconde.py`, dont héritent TOUTES les séries — dont la série
+    # sinus-cosinus qui rend ses HD en ce moment. Un film validé aurait changé de durée.
+    #
+    # ⭐⭐ D'OÙ LE MÉCANISME : on n'écrase pas le défaut, on AJOUTE à ce qui est demandé.
+    # Chacun des 90 appels garde sa marge propre — la respiration d'un écran de question
+    # (0,2) n'est pas celle de la page d'abonnement (1,4), et c'était voulu — et tous
+    # gagnent exactement la même chose. « Partout » devient alors vérifiable : au dry
+    # run, l'écran n° k d'un paysage doit démarrer (k−1) × RESPIRATION plus tard.
+    #
+    # ⭐⭐ LA VALEUR SORT D'UN ÉCART MESURÉ, PAS D'UN GOÛT. Pour chacun des 16 blocs
+    # au-dessus de 3,0 mots/s, le temps qu'il lui manque vaut `mots/3,0 − temps à
+    # l'écran`. Les 16 se rangent en deux familles séparées par un vrai vide :
+    #   · HUIT blocs à qui il manque de 0,06 à 0,49 s — il leur manque du TEMPS ;
+    #   · HUIT blocs à qui il manque de 0,93 à 3,40 s — ils sont trop DENSES.
+    # Tout nombre entre 0,49 et 0,93 corrige exactement les mêmes huit. On se pose donc
+    # au MILIEU de ce vide, 0,7 — la règle qui avait déjà fixé le seuil de 3,0 mots/s :
+    # un réglage collé à un bord bascule au premier cas limite.
+    # ⛔ ET CE QU'ELLE NE PEUT PAS FAIRE, écrit ici pour qu'on ne le redemande pas : les
+    # huit blocs denses ne passent qu'à 3,40 s de respiration, soit **+51 s par paysage
+    # et +20 s par short**. Ce n'est plus une respiration, c'est un autre film. Leur
+    # levier est le repère ou le découpage du bloc, qui ne coûte AUCUNE seconde.
+    RESPIRATION = 0.7
+
+    def attendre_voix(self, marge=0.7):
+        """La marge demandée, plus la respiration de la série. Voir le bloc au-dessus.
+
+        ⚠️ `marge` garde le défaut du gabarit (0,7) : aucun appel de la série ne
+        l'utilise, mais un futur appel sans argument ne doit pas sauter la respiration.
+        """
+        super().attendre_voix(marge=marge + self.RESPIRATION)
+
     def t(self, texte, fs=36, color=WHITE, larg=None):
         for mauvais, bon in self.GLYPHES_INTERDITS.items():
             if mauvais in texte:

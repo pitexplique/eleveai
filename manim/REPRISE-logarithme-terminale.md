@@ -2313,8 +2313,11 @@ qu'un tofu aurait rendus en carré vide sans qu'aucun autre contrôle le dise.
 > sur des films **MUETS**, avant les WAV, et ils sont **faux** :
 > · les AUDIT-TARD annoncés (12·17·18·10·6·9 / 3·7·4·8·2·5, soit 101) valent
 >   **34** avec la voix ;
-> · le § 19.3 annonce **trois** shorts au-dessus de la famille : ils sont
->   **cinq sur six**, et `defi` y était surestimé de 7,6 s.
+> · le § 19.3 annonçait **trois** shorts au-dessus de la famille : ils sont
+>   **cinq sur six**, et `defi` y était surestimé de 7,6 s — ⚠️ le § 19.3 est **corrigé**
+>   depuis, avec les douze durées mesurées ;
+> · le § 19.4 pose la marge de relecture comme non tranchée : elle l'est, et le **§ 21**
+>   porte le réglage, sa valeur et ce qu'il coûte.
 > ⭐ Ce qui reste JUSTE ici : la fabrication (§ 19.2 le socle de short, § 19.4 les
 > marges, § 19.5 ce que les instruments ne voient pas, § 19.6 les pièges de
 > socle — dont le n° 2, qui a mordu une seconde fois : voir § 20.4).
@@ -2331,6 +2334,26 @@ Les douze sont **écrits**, chacun avec un dry run propre et une planche `-ql`
 WAV, `_duree_voix` est nul, donc `au_mot` ne fait rien, `attendre_voix` n'attend que sa
 marge, et chaque écran dure la somme de ses animations. **Elles ne se comparent pas
 aux durées prédites sur le texte** (§ 11.3).
+
+> ⛔⛔ **ET ELLES NE SONT PLUS LA MESURE : LES WAV EXISTENT DEPUIS LE 29/11.** Les durées
+> de ce tableau valent de 18,8 à 104,5 s parce qu'elles ne portent aucune voix ; les
+> vraies valent de 97,7 à 478,5 s, soit **de 4,5 à 5,2 fois plus**. Elles ne sont gardées
+> ici que comme trace du jour où elles ont été prises. **Les durées mesurées sont au
+> § 21.2**, et c'est le seul tableau de durées de cette note qui décrit les films.
+>
+> ⭐⭐ **LA RÈGLE QUE CETTE SÉRIE A PAYÉE TROIS FOIS : dès qu'un WAV existe, on MESURE, on
+> ne prédit plus.** Trois fautes de durée, trois mécanismes différents :
+> · § 11.3 — un plafond de 60 s tiré d'un étalon faux (les huit premières lignes d'un
+>   `grep`), qui avait fait couper les six shorts de 43 % ;
+> · § 15 — l'étalon refait, le plafond levé, la coupe annulée ;
+> · § 19.3 — et celle-ci est la plus sournoise, parce qu'elle vient de cette note
+>   elle-même : elle annonçait **trois** shorts trop longs en appliquant la FORMULE
+>   (0,411 × mots + 7,5) alors que les douze WAV étaient là. Ils étaient **cinq sur
+>   six**. La formule surestimait `defi` de 7,6 s et ne voyait ni `deriver` ni
+>   `proprietes`, dont la marge de ± 6 s les classait « DANS ».
+> ⛔ Une note qui porte un chiffre prédit à côté d'un fichier mesurable est un piège,
+> pas un raccourci : le lecteur suivant ne peut pas distinguer les deux.
+
 
 | | fichier · scène | format `-ql` | dry run | durée muette |
 |---|---|---|---|---|
@@ -2436,10 +2459,35 @@ du rebond, la conclusion de la figure bout à bout, cinq leurres expliqués et c
 le signe d'une dérivée — **et le domaine `]0 ; +∞[` disparu de l'énoncé d'une question**
 (S6), ce qui la désynchronisait du manifeste sans qu'aucun instrument le voie. Il est
 aujourd'hui à l'écran **et** dans la voix.
-⚠️ Trois shorts dépassent le plus long de la famille (101,0 s) de 9 à 14 s par la
-formule : `limite` 113,9 · `defi` 114,8 · `equation-inequation` 110,2. **Rien n'a été
-recoupé — c'est une décision de Frédéric**, et le gisement, s'il la prend, est le clip
-`02b-reponse`, qui pèse 30 à 39 % de ces trois-là parce qu'il explique les trois cartes.
+⚠️⚠️ **CE PARAGRAPHE DISAIT « TROIS SHORTS », ET IL AVAIT TORT : ILS SONT CINQ SUR
+SIX.** Il lisait la FORMULE (0,411 × mots + 7,5) alors que les douze WAV existaient.
+Mesuré à `ffprobe` sur les MP4 `-ql` du 30/11, et revérifié par le chef sur quatre
+d'entre eux au dixième de seconde :
+
+| | mesuré | la formule disait | l'écart |
+|---|---|---|---|
+| `definition` | **97,7 s** | — (classé « DANS ») | seul en dessous de 101,0 |
+| `proprietes` | **101,2 s** | — (classé « DANS ») | ⛔ jamais signalé |
+| `deriver` | **103,3 s** | — (classé « DANS ») | ⛔ jamais signalé |
+| `defi` | **107,2 s** | 114,8 s | la formule **surestimait de 7,6 s** |
+| `equation-inequation` | **111,9 s** | 110,2 s | +1,7 |
+| `limite` | **113,4 s** | 113,9 s | −0,5 |
+
+⭐ **Pourquoi deux shorts étaient invisibles :** le prédicteur se donne ± 6 s de marge, et
+`proprietes` comme `deriver` tombaient dedans. Une marge de tolérance ne cache pas un
+dépassement de 2 s, elle le **classe comme normal** — ce qui est pire, parce que ça ne
+laisse aucune trace à relire.
+
+✅ **DÉCISION DE FRÉDÉRIC, 30/11 : « garder tels quels ». ⛔ On ne recoupe rien**, et la
+consigne « viser 50 s, plafonner 60 » reste morte. Il a redit le 30/11, de sa voix : *les
+shorts peuvent durer une minute, pas grave, même jusqu'à 113 secondes.*
+⚠️ **Et c'est 113,4 qu'il validait** — la valeur de `limite`, le plus long des six. Toute
+seconde ajoutée après coup (la respiration du § 21 en ajoute 4,2 à chaque short) **sort
+de ce qu'il a dit**, et doit lui être rendue en chiffres, pas supposée acquise.
+⭐ L'argument qui a emporté la décision, et il vaut d'être gardé : le gisement était le
+clip `02b-reponse`, qui pèse 30 à 39 % des shorts longs — mais c'est **exactement** le
+clip dont le texte est déjà trop rapide à lire sur quatre shorts (§ 21.3). Couper là
+aurait raccourci les shorts **en rendant illisible ce qui l'est déjà presque**.
 
 ## 19.4 ⏳⏳ LA QUESTION OUVERTE — le temps de relecture, et c'est ICI qu'elle coûte zéro
 
@@ -2465,11 +2513,13 @@ qui le lui donne (0,2 à 0,3 s), **c'est le compte à rebours**. Les écrans qui
 auraient le plus besoin — `03-theoreme` (les formules) et `08-rediger` (la copie à
 recopier) — sont à 0,5 s comme les autres.
 
-⛔⛔ **NON TRANCHÉ, ET IL NE FAUT PAS LE TRANCHER SANS FRÉDÉRIC.** Allonger la marge
-allonge les douze vidéos, et la durée a déjà coûté **deux consignes fausses** dans cette
-série (§ 11.3, § 15). ⭐ Mais **c'est la seule série où ça coûte zéro** : aucun HD n'est
-rendu. Le levier est un seul paramètre — la valeur par défaut de `attendre_voix`, ou une
-marge par type d'écran. Après les douze HD, ce serait douze rendus.
+✅✅ **TRANCHÉ LE 30/11 : « oui, PARTOUT »** — la même marge allongée sur les 126
+écrans, pas une marge par type d'écran. Posée, chiffrée et mesurée au **§ 21**.
+⛔⛔ **ET « LA VALEUR PAR DÉFAUT DE `attendre_voix` » N'ÉTAIT PAS LE LEVIER** : les 90
+appels de la série passent tous un `marge=` explicite, **aucun ne prend le défaut**. Le
+changer n'aurait rien allongé, et rien ne l'aurait dit. Le mécanisme retenu AJOUTE à ce
+qui est demandé, au lieu d'écraser le défaut — § 21.1. ⭐ Et c'était bien la seule série
+où ça coûtait zéro : aucun HD n'était rendu. Après les douze HD, c'eût été douze rendus.
 
 ## 19.5 LES INSTRUMENTS — la commande exacte, et ⭐ ce qu'ils NE couvrent PAS
 
@@ -2531,19 +2581,58 @@ ffmpeg -y -ss <t du dry run> -i <le -ql> -frames:v 1 -vf scale=1200:-1 sortie.pn
   « 9 écrans sur 15 » couverts tout en affichant un ✅. **Devant un zéro, demander
   d'abord « sur combien ? ».**
 
-## 19.6 ⛔ LES TROIS PIÈGES DE SOCLE DIAGNOSTIQUÉS ET NON CORRIGÉS
+## 19.6 ⛔ LES PIÈGES DE SOCLE — ⚠️ le n° 2 est CORRIGÉ depuis le 30/11
 
 Contournés dans les épisodes, avec le commentaire sur place. ⚠️ Non corrigés dans
 `ln_ecrans.py` parce qu'une correction de socle **périme les douze planches** (garde
 n° 3 de `planches-logarithme.sh`), qui viennent d'être regardées une par une.
 **À faire le jour où le socle repart pour une autre raison, et avant tout épisode neuf.**
 
+> ⛔⛔ **ET « CONTOURNÉ DANS LES ÉPISODES » NE VEUT PAS DIRE « SANS CONSÉQUENCE » : le
+> piège n° 2 a mordu une SECONDE fois, le 30/11, sur un autre épisode.** Sur E1
+> `07-question`, `m_etiq_courbe` écrivait « exp » par-dessus l'axe des ordonnées **et**
+> par-dessus sa graduation « 3 » : à l'image on lisait « 3exp ». Il est corrigé dans le
+> socle depuis (le registre est consulté, et `RECOUVREMENT` crie si aucune place n'est
+> libre) — mais ce qui compte ici est **pourquoi personne ne l'avait vu** :
+> · `BORDS=1` surveille ce qui **dépasse** du cadre, et l'étiquette était dedans ;
+> · `SERRE` surveille ce qui se touche **parmi les objets inscrits au registre**, et les
+>   graduations d'axe n'y étaient pas ;
+> · la **planche ne montre JAMAIS un écran de question** — l'écran de réponse hérite de
+>   sa figure, donc il n'est pas détecté comme neuf (§ 20.10).
+> Il a fallu l'extraire à `ffmpeg -ss` et le **zoomer ×4**.
+>
+> ⭐⭐ **ET LE MÉCANISME MÉRITE D'ÊTRE NOMMÉ, PLUS ENCORE QUE LE DÉFAUT : la taille d'une
+> étiquette est ABSOLUE, celle de la figure ne l'est pas.** `m_etiq_courbe` pose son nom
+> à `fs=28` quel que soit le repère ; or le même repère se rend à `cote=4,9` sur un écran
+> de cours et à `cote=2,9` sur un écran de question, où la place entre la courbe et l'axe
+> a été divisée par 1,7 pendant que le nom gardait sa taille. ⭐ **Tout helper
+> d'étiquette est donc à relire sur le repère le plus PETIT de la série, jamais sur celui
+> où on l'a écrit** — et c'est vrai de `m_valeur_axe`, `m_pt_nomme`, `m_asymptote` et
+> `tab_variations` autant que de celui-là.
+>
+> ⭐ **Et la leçon de la CORRECTION, qui est une autre leçon :** le premier essai retenu
+> avait été `UP` — juste au-dessus du point d'ancrage, c'est-à-dire **sur la courbe**,
+> que le nom traversait entre le « x » et le « p ». Lisible (`_lisible` est fait pour
+> ça), et pourtant à moitié corrigé. La bonne réponse était de **changer de place**
+> (`LEFT`, puis `UP + RIGHT`), pas de déplacer un peu. C'est la troisième fois de la
+> série qu'une correction de recouvrement crée son propre défaut.
+
 | | ce qui manque | ce que ça a coûté |
 |---|---|---|
 | `m_effacer(M)` | n'efface pas les **étiquettes de courbe** | E5 `04b` : un « ln » orphelin sous le résultat |
-| `m_etiq_courbe` | ne s'inscrit **pas** au registre `M.etiquettes`, alors que `m_pt_nomme` et `m_valeur_axe` le font | E5 `07b` : « (1 ; 0) » collé à « ln ». **Troisième** garde-fou de rigueur inégale du même socle |
+| ✅ `m_etiq_courbe` | ne s'inscrivait **pas** au registre `M.etiquettes`, alors que `m_pt_nomme` et `m_valeur_axe` le font — **et ne le CONSULTAIT pas non plus** | E5 `07b` : « (1 ; 0) » collé à « ln » ; puis E1 `07-question` : « 3exp ». **CORRIGÉ dans le socle le 30/11** : six places essayées, inscription au registre, `RECOUVREMENT` crié si aucune n'est libre |
 | `m_pt_nomme` | consulte le registre des **textes**, jamais celui des **frontières** ; et `m_asymptote` ne s'y inscrit pas | E5 `07b` : une étiquette traversée par un trait rouge de 6 |
 | (short) le garde `BAS` | n'existe que dans les épisodes | § 19.2 — à remonter dans `ln_ecrans_short.py` |
+
+⚠️⚠️ **ET LA RAISON DE DIFFÉRER LES DEUX QUI RESTENT A EXPIRÉ.** Le § 19.6 les laissait
+en l'état « parce qu'une correction de socle périme les douze planches » : le socle a
+bougé deux fois le 30/11 (`m_etiq_courbe`, puis la respiration du § 21), **les douze
+planches ont été refaites de toute façon**. Les deux pièges restants sont donc à prendre
+au prochain passage dans le socle, **avant** le premier HD si on y retourne — et ⛔ pas
+au milieu des HD, où chaque retouche de socle périmerait les rendus déjà faits.
+⛔ Ils ne l'ont pas été le 30/11, et c'est délibéré : les épisodes les contournent
+chacun sur place, et les corriger changerait des écrans qui, aujourd'hui, sont justes à
+l'image. Ce n'est pas un oubli, c'est un arbitrage — mais il appartient à la suivante.
 
 ## 19.7 ⛔ CE QUI VIENT APRÈS, DANS L'ORDRE EXACT
 
@@ -2660,6 +2749,28 @@ Avec les marques, mesurés le 30/11 :
 
 **AUDIT-TARD : 101 muets → 34 avec la voix.** 0 BORD et 0 SERRE partout.
 
+⚠️⚠️ **CE TABLEAU EST L'ÉTAT D'AVANT LES CORRECTIONS DU § 20.4, et il faut le dire ici
+plutôt que de laisser le lecteur le découvrir.** Il a été relevé le 30/11 au matin ; les
+quatre défauts corrigés dans l'après-midi le périment sur trois lignes. Remesuré après
+les corrections **et** après la respiration du § 21 :
+
+| | TARD | AVANCE | ABSENT | RETARD |
+|---|---|---|---|---|
+| e2 | 8 | 2 | **0** (était 2) | 1 |
+| e3 | 2 | 6 | **0** (était 2) | 4 |
+| e4 | **4** (était 5) | 5 | 0 | **0** (était 1) |
+| les neuf autres | inchangés | inchangés | 0 | 0 |
+
+**AUDIT-TARD : 34 → 33.** Les quatre `AUDIT-ABSENT` étaient les faux positifs d'énoncé
+(la numérotation « 1. » / « 2. » de E3, le numérateur de la fraction de E2), et le
+`RETARD` de E4 était celui de 20,87 s.
+⭐⭐ **Et les NEUF épisodes intacts sont le contrôle de la respiration**, pas une
+coïncidence qu'on note en passant : allonger la fin d'un écran ne peut pas déplacer un
+repère À L'INTÉRIEUR de cet écran, puisque la voix démarre avec l'écran. Si la
+respiration avait touché un seul instant de pose, ces neuf-là auraient bougé. Aucun n'a
+bougé, sur 95 écrans — c'est la mesure qui autorise à dire que la respiration ne
+désynchronise rien.
+
 ## 20.4 LES QUATRE DÉFAUTS CORRIGÉS LE 30/11
 
 ### ⭐⭐ 1. Le piège n° 2 du § 19.6 avait mordu une SECONDE fois — socle
@@ -2745,15 +2856,16 @@ vieux que le script qu'il décrit**, et il décrivait l'état d'avant les
 corrections. ⭐ `planches-logarithme.sh` a ce garde (n° 3) pour les MP4 ;
 `dry-logarithme.sh` ne l'a pas. ⏳ **À ajouter.**
 
-## 20.7 ⏳⏳ CE QUI N'EST PAS TRANCHÉ, ET QUI ATTEND FRÉDÉRIC
+## 20.7 ✅ LES DEUX DÉCISIONS SONT TRANCHÉES (30/11, dans la journée)
 
-⛔ **Les deux décisions lui ont été posées le 30/11 et ne sont PAS revenues.
-Ne pas lancer de HD avant.** Elles coûtent zéro aujourd'hui (0 HD rendu) ; après
-les HD, c'est douze rendus.
+1. ✅ **La marge de relecture : « oui, PARTOUT ».** Posée, mesurée et chiffrée au
+   **§ 21** — `RESPIRATION = 0,7` dans les deux socles, +88 s sur la série.
+2. ✅ **Les shorts : « garder tels quels ».** ⛔ On ne recoupe rien (§ 19.3).
+   ⚠️ Mais la respiration ajoute 4,2 s à chacun, et **deux sortent du 113 s qu'il a
+   nommé** : 116,1 et 117,5. Ce point-là, lui, attend encore (§ 21.4).
 
-1. **La marge de relecture.** 108 écrans sur 126 se ferment entre 0,2 et 0,6 s
-   après la voix (§ 19.4, toujours juste).
-2. **Les shorts à 98–113 s** (§ 20.2) : on les garde tels quels ?
+Ce qui suit est l'état du raisonnement AVANT ses réponses. ⭐ Il est gardé parce
+qu'il contient le fait qui a emporté la décision n° 2 :
 
 ⭐⭐ **ET LES DEUX SONT LIÉES — c'est le fait le plus utile du jour.**
 `temps-de-lecture-logarithme.py` mesure **16 blocs au-dessus de 3,0 mots/s**, trop
@@ -2764,6 +2876,10 @@ l'est déjà presque. La marge est le levier des deux.
 
 ⛔ **On ne corrige donc PAS les 16 blocs avant la réponse** : une marge plus
 longue en résout une partie, et on mesurerait deux fois.
+
+✅ **ET C'ÉTAIT LE BON ARBITRAGE, vérifié après coup : la respiration en a résolu
+HUIT sur 16 à elle seule** (§ 21.3). Les corriger un par un avant la réponse aurait
+été huit corrections pour rien, et huit mesures à refaire.
 
 ## 20.8 L'OUTIL DE TEMPS DE LECTURE — recopié, et ré-étalonné SUR CETTE SÉRIE
 
@@ -2828,3 +2944,189 @@ ffmpeg -y -ss $(python -c "print($t+18)") -i <le -ql> -frames:v 1 -vf scale=1200
 ```
 ⚠️ Et **le zoom, pas la vignette** : le « 3exp » de E1 était invisible à l'échelle
 de la planche. Un recadrage ×3 sur la zone suspecte l'a sorti d'un coup.
+
+---
+
+# 21. ⭐⭐ LA RESPIRATION APRÈS LA VOIX (30/11/2026) — tranchée, posée, mesurée
+
+## 21.1 ⛔⛔ LE « UN SEUL ENDROIT » ÉVIDENT ÉTAIT UN PIÈGE
+
+**Décision de Frédéric : « oui, PARTOUT ».** La même marge allongée sur les 126 écrans,
+pas une marge par type d'écran.
+
+La consigne reçue ajoutait : *« c'est le réglage le plus simple : la valeur par défaut de
+`attendre_voix`, un seul endroit »*. ⛔⛔ **Elle était fausse, et fausse en silence.**
+Comptés par `grep` sur les 12 épisodes et les 2 socles : **90 appels à `attendre_voix`,
+et les 90 passent un `marge=` explicite** — 0,2 · 0,3 · 0,4 · 0,5 · 0,6 · 0,8 · 1,0 ·
+1,2 · 1,4 · 1,5. **ZÉRO appel prend le défaut.**
+
+| fichier | appels | au défaut |
+|---|---|---|
+| les 6 paysages | 11 chacun = 66 | **0** |
+| les 6 shorts | 3 chacun = 18 | **0** |
+| `ln_ecrans.py` (`q_pause`, `page_finale`, `page_abonnement`) | 3 | **0** |
+| `ln_ecrans_short.py` (`q_pause`, `commentaire`, `fin_short`) | 3 | **0** |
+
+⭐ **Ce que ça aurait coûté sans le comptage :** le défaut changé, les douze films
+re-rendus **identiques**, l'outil de temps de lecture redonnant les mêmes 16 blocs — et
+on aurait cherché l'erreur dans l'outil, dans les marques, dans le seuil. Rien n'aurait
+dit que le réglage n'était pas branché.
+⛔ **Et une deuxième raison de ne pas y toucher**, trouvée en cherchant où vivait ce
+défaut : il est dans `manim/gabarit_seconde.py`, **hors du territoire de cette série**,
+et toutes les séries en héritent — dont la série sinus-cosinus qui rendait ses HD au même
+moment. Un film déjà validé aurait changé de durée sans que personne le demande.
+
+⭐⭐ **D'OÙ LE MÉCANISME : on n'écrase pas le défaut, on AJOUTE à ce qui est demandé.**
+`EcransLn.RESPIRATION = 0.7`, et une surcharge de trois lignes dans chaque socle :
+
+```python
+def attendre_voix(self, marge=0.7):
+    super().attendre_voix(marge=marge + self.RESPIRATION)
+```
+
+Chacun des 90 appels garde donc sa marge propre — celle d'un écran de question (0,2,
+suivi d'un compte à rebours) n'est pas celle de la page d'abonnement (1,4), et c'était
+voulu — et **tous gagnent exactement la même chose**.
+⛔ `attendre_voix = EcransLn.attendre_voix` dans le socle de short ne marche PAS : le
+`super()` sans argument est lié à `EcransLn`, et une instance de `ShortLn` n'en est pas
+une — `TypeError` au rendu, pas à l'import. La méthode est réécrite ; le NOMBRE, lui,
+n'est écrit qu'une fois (`RESPIRATION = EcransLn.RESPIRATION`).
+
+## 21.2 ⭐⭐ LA VALEUR SORT D'UN ÉCART MESURÉ : 0,7 s
+
+Pour chacun des **16 blocs** au-dessus de 3,0 mots/s, le temps qui lui manque vaut
+`mots / 3,0 − temps à l'écran`. Les 16 se rangent en **deux familles séparées par un
+vrai vide** :
+
+| | blocs | il leur manque |
+|---|---|---|
+| **il leur manque du TEMPS** | 8 | 0,06 · 0,22 · 0,28 · 0,36 · 0,39 · 0,45 · 0,48 · **0,49 s** |
+| ⛔ **ils sont trop DENSES** | 8 | **0,93** · 1,41 · 1,75 · 1,92 · 2,00 · 2,18 · 2,34 · 3,40 s |
+
+**Tout nombre entre 0,49 et 0,93 corrige exactement les mêmes huit.** On se pose donc au
+MILIEU de ce vide : **0,7**. ⭐ C'est la règle qui avait déjà fixé le seuil de 3,0 mots/s
+— un réglage collé à un bord bascule au premier cas limite.
+
+⭐⭐ **VÉRIFIÉ AU DRY RUN, ÉCRAN PAR ÉCRAN, et c'est ce qui rend le mot « partout »
+mesurable** : l'écran n° k d'un paysage doit démarrer (k − 1) × 0,7 plus tard. Sur E1,
+les 15 écrans gagnent de 0,670 à 0,709 s chacun — l'écart est la quantification à 15
+images par seconde, rien d'autre. **Aucun écran ne gagne 0 (donc aucun n'est oublié) et
+aucun ne gagne 1,4 (donc aucun ne porte deux `attendre_voix`).**
+
+## 21.3 ⛔ CE QUE LA RESPIRATION NE PEUT PAS FAIRE — les 8 blocs qui restent
+
+**16 blocs → 8.** Les huit corrigés sont exactement les huit de la première famille ;
+les huit qui restent sont exactement ceux de la seconde. Mesurés APRÈS la respiration :
+
+| | écran | mots | à l'écran | débit | il manque encore |
+|---|---|---|---|---|---|
+| **s2** | `02b-reponse` | 17 | 3,00 s | **5,66** | 2,67 s |
+| **e2** | `04b-reponse` | 12 | 2,32 s | **5,16** | 1,68 s |
+| **e5** | `03-theoreme` | 11 | 2,41 s | **4,56** | 1,26 s |
+| **e6** | `05-appliquer` | 15 | 3,49 s | **4,30** | 1,51 s |
+| **e6** | `03-theoreme` | 14 | 3,43 s | **4,08** | 1,24 s |
+| **e5** | `05-appliquer` | 13 | 3,25 s | **4,00** | 1,08 s |
+| **s4** | `02b-reponse` | 12 | 3,26 s | **3,68** | 0,74 s |
+| **s3** | `02b-reponse` | 12 | 3,74 s | **3,21** | 0,26 s |
+
+⛔⛔ **ET LE CHIFFRE QUI FERME LA QUESTION : il faudrait 3,40 s de respiration pour les
+faire tous passer, soit +51 s par paysage et +20 s par short.** Ce n'est plus une
+respiration, c'est un autre film : les paysages passeraient à 8 min 30 – 8 min 50 et les
+shorts à 118 – 134 s. ⭐ **La marge est le bon levier pour huit blocs et le mauvais pour
+les huit autres**, et ça ne se voyait pas avant de l'avoir mesuré bloc par bloc.
+
+⚠️ **Le seul qui soit encore à portée d'une marge** est `s3 02b-reponse` : 1,0 s de
+respiration au lieu de 0,7 le ferait passer (3,21 → 2,98). ⛔ Ça coûte **+4,5 s par
+paysage et +1,8 s par short** pour un bloc sur huit, et ça pousse le bloc à 2,98 — juste
+sous un seuil qui est lui-même posé au milieu d'une plage. **Acheter un nombre n'est pas
+gagner une lecture**, et 0,7 reste.
+
+⭐ **Leur levier est le repère ou le découpage du bloc, et il ne coûte AUCUNE seconde.**
+Quatre des huit sont le clip `02b-reponse` ou `04b-reponse` — l'écran qui explique les
+trois cartes d'un QCM : 12 à 17 mots posés d'un seul `au_mot`, alors que la voix les
+énonce carte après carte. Posés en deux blocs sur deux repères, chaque moitié double son
+temps à l'écran sans allonger l'épisode d'une image.
+⛔⛔ **MAIS C'EST EXACTEMENT LE REMÈDE QUI A CRÉÉ LE DÉFAUT DU § 12.4** : déplacer un bloc
+pour tuer une avance l'avait réduit de 4,49 s à 1,67 s à l'écran, et les cinq contrôles
+du HD étaient au vert. Un repère déplacé se remesure donc **des deux côtés** — temps de
+lecture **et** `AUDIT-AVANCE` — avant d'être gardé. Non fait le 30/11, et délibérément :
+c'est une correction de synchronisation sur huit écrans, elle mérite sa propre mesure.
+
+## 21.4 ⭐⭐ CE QUE LA RESPIRATION A COÛTÉ EN DURÉE — mesuré à `ffprobe`, pas calculé
+
+⛔ **Les douze `-ql` ont été re-rendus** (le socle a bougé, le garde n° 3 de
+`planches-logarithme.sh` aurait refusé les planches de toute façon) et remesurés un par
+un. Les douze planches ont été refaites dans le même passage : **12 planches, 0 échec,
+472 s.**
+
+| | avant | après | écart | enveloppe de la famille |
+|---|---|---|---|---|
+| **e1** `definition` | 457,4 | **467,9** | +10,53 | 297,0 – 467,0 → ⚠️ dehors de 0,9 |
+| **e2** `proprietes` | 449,3 | **459,9** | +10,56 | ✅ dedans |
+| **e3** `deriver` | 465,4 | **476,1** | +10,73 | ⚠️ dehors de 9,1 |
+| **e4** `equation-inequation` | 478,5 | **488,9** | +10,36 | ⚠️⚠️ dehors de 21,9 (il l'était déjà de 11,5) |
+| **e5** `limite` | 456,7 | **467,3** | +10,56 | ⚠️ dehors de 0,3 |
+| **e6** `defi` | 465,8 | **476,3** | +10,46 | ⚠️ dehors de 9,3 |
+| **s1** `definition` | 97,7 | **101,7** | +4,03 | 25,5 – 101,0 → ⚠️ dehors de 0,7 |
+| **s2** `proprietes` | 101,2 | **105,5** | +4,27 | ⚠️ dehors de 4,5 |
+| **s3** `deriver` | 103,3 | **107,3** | +4,03 | ⚠️ dehors de 6,3 |
+| **s6** `defi` | 107,2 | **111,4** | +4,20 | ⚠️ dehors de 10,4 |
+| **s4** `equation-inequation` | 111,9 | **116,1** | +4,17 | ⚠️ dehors de 15,1 |
+| **s5** `limite` | 113,4 | **117,5** | +4,13 | ⚠️ dehors de 16,5 |
+
+**Total ajouté à la série : 88 s** (6 × 10,5 + 6 × 4,2), soit **+2,3 %** sur 3 826 s de
+film. ⭐ L'écart mesuré colle à 15 × 0,7 = 10,5 et 6 × 0,7 = 4,2 à moins de 0,25 s près :
+la respiration est bien **un par écran, et tous les écrans**.
+
+⚠️⚠️ **LE CHIFFRE QUI DOIT REMONTER À FRÉDÉRIC, ET IL N'EST PAS ACQUIS.** Il a dit le
+30/11 que les shorts pouvaient aller *« jusqu'à 113 secondes »* — c'était **113,4**, la
+valeur de `limite`, c'est-à-dire l'état qu'il avait sous les yeux. Avec la respiration,
+**deux shorts le dépassent : `equation-inequation` à 116,1 et `limite` à 117,5.**
+⛔ Et il n'y a **aucune** valeur de respiration qui tienne les deux choses à la fois :
+`limite` était déjà à 113,4 avant. Tenir 113 s exigerait de retirer la respiration des
+shorts — donc deux rythmes dans la même série, ce que « partout » excluait.
+⭐ Dit autrement, pour que la question soit posable en une phrase : **la respiration coûte
+4,2 s par short. Soit on la garde partout et deux shorts font 116 et 118 s, soit les
+shorts gardent leur rythme d'avant.** C'est à lui, et ⛔ pas au rendu HD de trancher.
+
+⭐ **Et l'enveloppe n'est pas un plafond** — c'est l'instrument lui-même qui le dit en
+tête de `duree-voix-logarithme.py` : *« ce n'est pas un plafond à tenir, c'est le domaine
+dans lequel un épisode est normal. En sortir demande une raison, pas une correction
+automatique. »* La raison, ici, est écrite : c'est la respiration, et elle est voulue.
+
+## 21.5 ✅ LES CONTRÔLES QUI ACCOMPAGNENT LA RESPIRATION
+
+Repassés après coup, sur les 12 épisodes :
+
+| | avant la respiration | après |
+|---|---|---|
+| écrans détectés | 126/126 | **126/126** |
+| `BORD` · `SERRE` | 0 · 0 | **0 · 0** |
+| `AUDIT-ABSENT` | 0 | **0** |
+| `RECOUVREMENT` | 0 | **0** |
+| `RETARD` | 5, tous < 1,40 s | **5, les mêmes cinq** |
+| blocs > 3,0 mots/s | 16 | **8** |
+| planches `-ql` regardées | 12 | **12 refaites** |
+
+⛔ **`AUDIT-TARD` n'est PAS dans ce tableau, et c'est volontaire : je n'ai pas de mesure
+d'avant.** Le 33 du § 20.3 a été relevé *après* la respiration ; le seul chiffre
+d'avant est le **34** du matin, qui précède aussi les quatre corrections du § 20.4 — il
+ne compare donc pas la même chose. ⭐ Ce qui tient lieu de contrôle à sa place est plus
+fort : **les neuf épisodes non corrigés ont des comptes d'audit rigoureusement
+identiques** (§ 20.3), sur 95 écrans. Mettre « 33 → 33 » dans une colonne « avant »
+aurait été un chiffre juste à la place d'une mesure qui n'existe pas.
+
+## 21.6 ⛔ CE QUI VIENT APRÈS, DANS L'ORDRE EXACT
+
+1. ⏳⏳ **La réponse de Frédéric sur les shorts à 116 et 118 s** (§ 21.4). ⛔ Pas de HD
+   de short avant : un short re-réglé est un HD à refaire.
+2. ⏳ **Les 22 écrans de QUESTION jamais regardés.** Seuls les 2 de E1 l'ont été, et
+   c'est là qu'était le seul défaut visuel du 30/11. Il en reste 2 par paysage pour
+   E2…E6 et 1 par short. ⛔ **La planche ne les montre JAMAIS.** La recette :
+   `grep "ECRAN .*question" manim/poste2/dry-logarithme/<cle>-<script>.txt` pour
+   l'instant, puis `ffmpeg -ss <t> -i <mp4> -frames:v 1 <png>`, puis **zoom ×3 ou ×4**.
+3. ⏳ **Les 33 `AUDIT-TARD`** (§ 20.3), enfin significatifs.
+4. ⏳ Les **8 blocs trop denses** (§ 21.3), si on prend le levier du repère.
+5. **Les HD, UN PAR UN**, avec les cinq contrôles entre chaque — et ⛔⛔ le contrôle de
+   fraîcheur couvre le `-ql` AUTANT que le HD. ⚠️ Verrou partagé avec la série sinus.
+6. R2, puis le registre, puis les lignes de coach **après** le 200.

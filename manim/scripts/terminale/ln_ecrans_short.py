@@ -111,6 +111,22 @@ class ShortLn(AuditSynchro, MotsCales, Short6e):
     # ── le texte ────────────────────────────────────────────────────────────
     GLYPHES_INTERDITS = EcransLn.GLYPHES_INTERDITS
 
+    # ── LA RESPIRATION APRÈS LA VOIX (30/11/2026) ───────────────────────────
+    # ⭐ Le même réglage que les paysages, et le NOMBRE n'est écrit qu'une fois :
+    # il est lu sur `EcransLn`. Le raisonnement complet — pourquoi on ajoute au lieu
+    # d'écraser le défaut, et pourquoi 0,7 — est dans `ln_ecrans.py`, au-dessus de
+    # `RESPIRATION`. ⛔ Ne pas poser un second nombre ici : un short et un paysage qui
+    # respirent différemment, c'est la même série à deux rythmes.
+    # ⛔⛔ On ne peut PAS écrire `attendre_voix = EcransLn.attendre_voix` : le `super()`
+    # sans argument de cette méthode est lié à `EcransLn`, et une instance de `ShortLn`
+    # n'en est pas une — `super(EcransLn, self)` lèverait un TypeError au rendu, pas à
+    # l'import. La méthode est donc réécrite, et c'est la duplication la moins chère.
+    RESPIRATION = EcransLn.RESPIRATION
+
+    def attendre_voix(self, marge=0.7):
+        """La marge demandée, plus la respiration de la série (voir `ln_ecrans.py`)."""
+        super().attendre_voix(marge=marge + self.RESPIRATION)
+
     def t(self, texte, fs=30, color=WHITE, larg=LARG):
         for mauvais, bon in self.GLYPHES_INTERDITS.items():
             if mauvais in texte:
