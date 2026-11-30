@@ -4,5 +4,5 @@
   "sortie": "manim/sorties/ti-margo/engel-essai",
   "nom": "eleveai-engel-essai-{ep}",
   "format": "paysage",
-  "episodes": { "planche": "00" }
+  "episodes": { "planche": "00", "vert": "01", "gris": "02" }
 }

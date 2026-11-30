@@ -34,3 +34,23 @@ FILMS.planche=function({el}){
     }
   };
 };
+
+/* 30/11 : Engel neutre, une planche par couleur des oreilles et du nez :
+     CONTROLE=<dossier> node scripts/ti-margo-short.mjs engel-essai vert controle 1 3 5
+     CONTROLE=<dossier> node scripts/ti-margo-short.mjs engel-essai gris controle 1 3 5
+   0-2 s : de face, 2-4 : gros plan de la tête, 4-6 : qui salue, à côté de Ti Margo. */
+function plancheNeutre(variante){ return function({el}){
+  poserStudio({xMin:-10,xMax:10,ecart:2.5,z:-4});
+  const e=creerEngel({variante});
+  const css=document.createElement('style');
+  css.textContent='.etq{position:fixed;z-index:6;bottom:46px;left:50%;transform:translateX(-50%);background:#fff;border:6px solid #34507e;border-radius:30px;padding:8px 30px;font-size:46px;color:#34507e;font-weight:800;white-space:nowrap;}';
+  document.head.append(css);
+  const d=el('etq0',`Engel · ${e.nom}`); d.classList.add('etq');
+  return { clips:[], FIN:6, titre:'', ceinture:0, finTitre:0, groupes:[], finClip:'aucun', question:{qc:'aucune',rc:'aucune'}, cuts:[2,4],
+    jouer(P,T,c){ const plan=Math.floor(T/2), p=e.pose;
+      scene.cacherOmbre=true; racine.visible=false; c.x=0; c.y=1.6; c.d=6.2; c.e=.08;
+      if(plan===1){ c.y=2.2; c.d=3.2; c.e=.04; }
+      if(plan===2){ racine.visible=true; scene.cacherOmbre=false; scene.x=-1.4; scene.ry=.25; p.x=1.5; p.ry=-.25; p.salut=1; p.parle=true; c.y=1.65; c.d=8; }
+      e.maj(T); } };
+}; }
+FILMS.vert=plancheNeutre('V'); FILMS.gris=plancheNeutre('G');

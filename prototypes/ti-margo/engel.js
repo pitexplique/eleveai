@@ -1,5 +1,5 @@
 /* ============================================================
-   ENGEL, le chat blanc « super doux » (30/11/2026, idée de Frédéric).
+   ENGEL, le chat blanc « super doux » aux yeux bleus, NEUTRE (30/11/2026, idée de Frédéric).
    Même facture que Ti Margo : Three.js, matières toon en aplats, contour.
    Calme et lisible pour CP → 6e : grosse tête ronde, grands yeux, fourrure
    en touffes (joues, poitrail, tête, queue), contour bleu ardoise.
@@ -7,7 +7,7 @@
    Utilisation dans un film (après personnage.js, donc dans films/*.js) :
      - une série « engel-… » charge ce fichier toute seule (films/engel-commun.js) ;
      - une autre série ajoute en tête de son fichier : chargerEngel();  (voir en bas)
-     const engel = creerEngel({ variante:'A' });     // 'A' yeux bleus, 'B' taches bleues, 'C' foulard bleu
+     const engel = creerEngel();     // ⭐ la variante V (vert nature), validée le 30/11
      dans jouer(P,T,c,A) :
        Object.assign(engel.pose, { x:2, ry:-.3, salut:1 });   // ce que l'on veut changer
        engel.maj(T);                                          // à appeler à CHAQUE image
@@ -19,15 +19,18 @@
 const ENGEL_VARIANTES = {
   A: { nom:'Yeux bleus', iris:0x2f8fe0, taches:false, foulard:false },
   B: { nom:'Taches bleues', iris:0x2f8fe0, taches:true, foulard:false },
-  C: { nom:'Foulard bleu', iris:0x2f8fe0, taches:false, foulard:true }
+  C: { nom:'Foulard bleu', iris:0x2f8fe0, taches:false, foulard:true },
+  /* ⭐ 30/11 : Engel est NEUTRE (ni fille ni garçon) : plus de rose aux oreilles ni au nez. Frédéric a choisi V, le vert nature (c'est la variante par défaut). A, B, C, G : essais non retenus. */
+  V: { nom:'Vert nature', iris:0x2f8fe0, taches:false, foulard:false, oreille:0xa9cf8c, nez:0x5f8f4e },
+  G: { nom:'Gris bleuté', iris:0x2f8fe0, taches:false, foulard:false, oreille:0xc3cfdf, nez:0x6f7d94 }
 };
 
-function creerEngel({ variante='A', parent=scene3d }={}){
+function creerEngel({ variante='V', parent=scene3d }={}){
   const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
-  const VAR=ENGEL_VARIANTES[variante]||ENGEL_VARIANTES.A;
+  const VAR=ENGEL_VARIANTES[variante]||ENGEL_VARIANTES.V;
   const M={
-    fourrure:toon(0xf1f4fa), ventre:toon(0xffffff), rose:toon(0xf6a3bd), roseFonce:toon(0xd9708f),
-    nez:toon(0xf28aa8), noir:toon(0x1b2333), blanc:toon(0xffffff), iris:toon(VAR.iris), irisFonce:toon(0x14508f),
+    fourrure:toon(0xf1f4fa), ventre:toon(0xffffff), rose:toon(VAR.oreille??0xf6a3bd),
+    nez:toon(VAR.nez??0xf28aa8), noir:toon(0x1b2333), blanc:toon(0xffffff), iris:toon(VAR.iris), irisFonce:toon(0x14508f),
     bouche:toon(0x5a1f2b), langue:toon(0xee7d8f), moustache:new THREE.MeshBasicMaterial({color:0xa6b2c4}),
     tache:toon(0x8fb2e3), foulard:toon(0x2f7fd8), foulardFonce:toon(0x1f5fae), or:toon(0xf6c544)
   };
