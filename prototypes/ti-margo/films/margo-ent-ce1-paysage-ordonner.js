@@ -77,8 +77,8 @@ FILMS['ordonner']=function(outils){
   function rue(c){ c.fillStyle='#d0ebff'; c.fillRect(0,0,1056,720); c.fillStyle='#ced4da'; c.fillRect(0,SOL,1056,70); c.fillStyle='#adb5bd'; c.fillRect(0,SOL,1056,8); }
 
   /* les quatre cartons : numéro, place en désordre, place croissante */
-  const CN=['215','152','251','125'], RANG=[2,1,3,0], XD=[300,470,640,390], YD=[SOL,SOL,SOL,SOL-130], AD=[-.06,.05,-.03,.08];
-  const XL=k=>275+k*150, CW=140, CH=120;
+  const CN=['215','152','251','125'], RANG=[2,1,3,0], XD=[320,490,660,410], YD=[SOL,SOL,SOL,SOL-140], AD=[-.06,.05,-.03,.08];
+  const XL=k=>270+k*160, CW=150, CH=135;
   const BLEU='#1864ab', ROUGE='#c92a2a', GRIS='#212529';
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -96,12 +96,12 @@ FILMS['ordonner']=function(outils){
       rue(c);
       const B=[['819',tDNq2,tAq2],['98',tQVDHq2,tBq2],['198',tQVDHq2b,tCq2]];
       const avance=T>=r2&&T>=tHuit2?douxE(entreE(T,tHuit2-.4,tHuit2+.4)):0;
-      B.forEach(([n,t,tl],i)=>{ if(T<t) return; const x=80+i*155, y=SOL-avance*(i===0?110:0);
-        cartonEx11E(c,x,y,140,130,n,{z:zoom(T,t,.45),lueur:i===0&&avance>0?.9:0,taille:54,cols:T>=r2&&T>=tCentaines2&&n.length===3?[ROUGE,GRIS,GRIS]:null});
+      B.forEach(([n,t,tl],i)=>{ if(T<t) return; const x=95+i*165, y=SOL-avance*(i===0?110:0);
+        cartonEx11E(c,x,y,150,150,n,{z:zoom(T,t,.45),lueur:i===0&&avance>0?.9:0,taille:62,cols:T>=r2&&T>=tCentaines2&&n.length===3?[ROUGE,GRIS,GRIS]:null});
         if(T>=tl) ecrire(c,'ABC'[i],x,SOL+36,46,i===0&&avance>0?'#2b8a3e':BLEU); });
-      if(T>=tDecQ2) ecrire(c,'ordre décroissant :',240,120,50*zoom(T,tDecQ2,.4),'#d9480f');
+      if(T>=tDecQ2) ecrire(c,'ordre décroissant',240,110,44*zoom(T,tDecQ2,.4),'#d9480f');
       if(T>=tPremierQ2&&T<r2) ecrire(c,'le premier ?',240,190,56*zoom(T,tPremierQ2,.4),'#d9480f');
-      if(T>=r2&&T>=tHuit2){ bandeauE(c,240,200,450,92,entreE(T,tHuit2-.2,tHuit2+.1));
+      if(T>=r2&&T>=tHuit2){ bandeauE(c,240,200,470,92,entreE(T,tHuit2-.2,tHuit2+.1));
         formuleE(c,T,240,200,['819','>','198','>','98'],[tHuit2,tDN2,tDN2,tDN2,tDN2],60,['#69db7c','#ffa94d',CRAIE.blanc,'#ffa94d',CRAIE.blanc]); }
       tab.maj(); return; }
 
@@ -110,19 +110,19 @@ FILMS['ordonner']=function(outils){
       const F=[[['340',mq1('quarante')],['304',mq1('quatre')],['430',mq1('trente')]],
                [['304',mq1('quatre',3)],['340',mq1('quarante',2)],['430',mq1('trente',2)]],
                [['430',mq1('trente',3)],['340',mq1('quarante',3)],['304',mq1('quatre',6)]]];
-      const TL=[mq1('A'),mq1('B'),mq1('C')], YR=[200,365,530];
+      const TL=[mq1('A'),mq1('B'),mq1('C')], YR=[190,350,510];
       const okB=T>=r1&&T>=tTrois1;
       F.forEach((file,i)=>{ if(T<TL[i]) return; const lu=i===1&&okB;
         ecrire(c,'ABC'[i],38,YR[i]-50,54,lu?'#2b8a3e':BLEU);
         file.forEach(([n,t],j)=>{ if(T<t) return; const hh=lu?[86,104,122][j]*entreE(T,tTrois1,tTrois1+.6)+100*(1-entreE(T,tTrois1,tTrois1+.6)):100;
-          cartonEx11E(c,145+j*125,YR[i],112,hh,n,{z:zoom(T,t,.45),lueur:lu?.8:0,taille:42}); }); });
-      if(T>=r1&&T>=tTrois1){ bandeauE(c,250,630,440,90,entreE(T,tTrois1-.2,tTrois1+.1));
-        formuleE(c,T,250,630,['304','<','340','<','430'],[tQuatre1,tQuatre1,tQuarante1,tTrente1,tTrente1],60,[CRAIE.blanc,'#ffa94d',CRAIE.blanc,'#ffa94d',CRAIE.blanc]); }
+          cartonEx11E(c,140+j*135,YR[i],128,hh*1.15,n,{z:zoom(T,t,.45),lueur:lu?.8:0,taille:50}); }); });
+      if(T>=r1&&T>=tTrois1){ bandeauE(c,250,630,470,90,entreE(T,tTrois1-.2,tTrois1+.1));
+        formuleE(c,T,250,630,['304','<','340','<','430'],[tQuatre1,tQuatre1,tQuarante1,tTrente1,tTrente1],54,[CRAIE.blanc,'#ffa94d',CRAIE.blanc,'#ffa94d',CRAIE.blanc]); }
       tab.maj(); return; }
 
     /* la rue, le camion, Sacha et ses cartons */
     rue(c);
-    camionEx11E(c,790,SOL,140);
+    camionEx11E(c,850,SOL,140);
     if(T>=tSacha0-.3){ diableEx11E(c,140,SOL,1); demenageuseEx11E(c,70,SOL,1.15,{T,tend:T>=tCartons0?1:0}); }
     /* u : 0 = désordre, 1 = file croissante ; v : 1 = file décroissante */
     const u=T>=cr?douxE(entreE(T,cr+.1,tGrand1)):0, v=T>=de?douxE(entreE(T,tGrand3-.3,tPetit3+.3)):0;
@@ -132,15 +132,15 @@ FILMS['ordonner']=function(outils){
       if(T>=me&&T<de){ const nk=[tN1,tN2,tN3,tN4][RANG[i]];
         if(T>=tCent2&&T<tN1) cols=[ROUGE,T>=tDiz2?BLEU:GRIS,T>=tUnit2?'#2b8a3e':GRIS];
         if(T>=tN1&&T>=nk-.3) lu=entreE(T,nk-.3,nk); }
-      cartonEx11E(c,x,y0,CW,CH,T>=tNumeros0?n:'',{z:zoom(T,tCartons0+i*.12,.45),a:AD[i]*(1-u),cols,lueur:lu,taille:50}); });
-    if(T>=tGrand0&&T<cr){ ecrire(c,'du plus petit au plus grand',480,120,52*zoom(T,tGrand0,.4),'#1864ab'); }
+      cartonEx11E(c,x,y0,CW,CH,T>=tNumeros0?n:'',{z:zoom(T,tCartons0+i*.12,.45),a:AD[i]*(1-u),cols,lueur:lu,taille:62}); });
+    if(T>=tGrand0&&T<cr){ ecrire(c,'du plus petit au plus grand',500,120,60*zoom(T,tGrand0,.4),'#1864ab'); }
     if(T>=cr&&T<me){ if(T>=tCroissant1) ecrire(c,'ordre croissant',480,110,72*zoom(T,tCroissant1,.4),'#2b8a3e');
       if(T>=tPlante1) planteEx11E(c,480,400,entreE(T,tCroit1-.3,tGrandit1+.4)); }
     if(T>=me&&T<de){ if(T>=tCent2) ecrire(c,'centaines',260,140,58*zoom(T,tCent2,.4),ROUGE);
       if(T>=tDiz2) ecrire(c,'→ dizaines',520,140,58*zoom(T,tDiz2,.4),BLEU);
       if(T>=tUnit2) ecrire(c,'→ unités',780,140,58*zoom(T,tUnit2,.4),'#2b8a3e');
       if(T>=tN1){ bandeauE(c,490,320,780,100,1); formuleE(c,T,490,320,['125','<','152','<','215','<','251'],[tN1,tN2,tN2,tN3,tN3,tN4,tN4],66,[CRAIE.blanc,'#ffa94d',CRAIE.blanc,'#ffa94d',CRAIE.blanc,'#ffa94d',CRAIE.blanc]); } }
-    if(T>=de){ if(T>=tGrand3) ecrire(c,'du plus grand au plus petit',480,120,52*zoom(T,tGrand3,.4),'#d9480f');
+    if(T>=de){ if(T>=tGrand3) ecrire(c,'du plus grand au plus petit',500,120,60*zoom(T,tGrand3,.4),'#d9480f');
       if(T>=tDec3) ecrire(c,'ordre décroissant',480,220,72*zoom(T,tDec3,.4),'#d9480f'); }
     tab.maj();
   }

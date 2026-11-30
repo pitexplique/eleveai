@@ -18,7 +18,7 @@ function tortueEx11E(c,x,yBas,s=1,{T=0,lueur=0,txt='',zt=1,coulTxt='#212529',mar
   c.beginPath(); c.moveTo(-130,-34); c.quadraticCurveTo(-125,-190,0,-196); c.quadraticCurveTo(125,-190,130,-34); c.closePath(); c.fill(); c.stroke();
   c.strokeStyle='rgba(92,58,30,.6)'; c.lineWidth=4; for(const [a,b] of [[-70,-150],[0,-165],[70,-150],[-90,-80],[90,-80]]){ c.beginPath(); c.arc(a,b,30,0,7); c.stroke(); }
   if(txt&&zt>0){ const kz=Math.min(1.12,zt); c.save(); c.translate(0,-112); c.scale(kz,kz); c.fillStyle='#fff'; c.strokeStyle='#5c3a1e'; c.lineWidth=4;
-    c.beginPath(); c.roundRect(-104,-38,208,76,18); c.fill(); c.stroke(); ecrire(c,txt,0,3,54,coulTxt); c.restore(); }
+    c.beginPath(); c.roundRect(-118,-44,236,88,20); c.fill(); c.stroke(); ecrire(c,txt,0,3,66,coulTxt); c.restore(); }
   c.restore(); }
 
 FILMS['ordonner']=function(outils){
@@ -38,7 +38,7 @@ FILMS['ordonner']=function(outils){
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tDecC=mc('décroissant'), tSeptC=mc('sept'), tSDC=mc('soixante-dix'), tDSC=mc('dix-sept'), tDis=mc('Dis-le');
   const finTitre=tVoici0-.08;
 
-  const SX=[180,528,876], YB=560;
+  const SX=[170,528,886], YB=560;
   /* les tortues : [âge, place au début, place à la fin, instant dit] */
   const TO=[['80 ans',0,0,tQV0],['108 ans',1,2,tHuit0],['99 ans',2,1,tQVDN0]];
   const TR=[tQVr,tHuitR,tQVDNr];
@@ -46,21 +46,21 @@ FILMS['ordonner']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : 507, 570, 517, dans l'ordre décroissant */
       c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720); c.fillStyle='#8ce99a'; c.fillRect(0,560,1056,160);
-      [['507',tSeptC],['570',tSDC],['517',tDSC]].forEach(([n,t],i)=>{ if(T<t-.4) return; tortueEx11E(c,SX[i]-20,560,.95,{T,txt:T>=t?n:'',zt:zoom(T,t,.45),k:i}); });
-      if(T>=tDecC){ bandeauE(c,528,90,620,110,entreE(T,tDecC-.2,tDecC+.1)); ecrire(c,'ordre décroissant ?',528,92,62*zoom(T,tDecC,.4),'#ffa94d'); }
+      [['507',tSeptC],['570',tSDC],['517',tDSC]].forEach(([n,t],i)=>{ if(T<t-.4) return; tortueEx11E(c,SX[i]-30,560,1.02,{T,txt:T>=t?n:'',zt:zoom(T,t,.45),k:i}); });
+      if(T>=tDecC){ bandeauE(c,528,120,720,120,entreE(T,tDecC-.2,tDecC+.1)); ecrire(c,'ordre décroissant ?',528,122,70*zoom(T,tDecC,.4),'#ffa94d'); }
       tab.maj(); return; }
 
     c.fillStyle='#d3f9d8'; c.fillRect(0,0,1056,720); c.fillStyle='#8ce99a'; c.fillRect(0,YB-10,1056,170);
     c.fillStyle='#69db7c'; for(let k=0;k<16;k++){ const x=(k*131)%1056, y=YB+30+(k*41)%90; c.beginPath(); c.ellipse(x,y,22,7,0,0,7); c.fill(); }
     const u=T>=r?douxE(entreE(T,r+.2,tQVr-.1)):0;
     TO.forEach(([txt,p0,p1,t],i)=>{ if(T<tTortues0+i*.15) return;
-      const x=SX[p0]+(SX[p1]-SX[p0])*u-20, lu=T>=r&&T>=TR[i]?.9:0;
-      tortueEx11E(c,x,YB,.95,{T,txt:T>=t?txt:'',zt:zoom(T,t,.45),lueur:lu,marche:u>0&&u<1?1:0,k:i,coulTxt:lu?'#2b8a3e':'#212529'}); });
-    if(T>=q&&T<r){ if(T>=tJeune) ecrire(c,'la plus jeune',230,110,52*zoom(T,tJeune,.4),'#1864ab'); if(T>=tVieille) ecrire(c,'la plus vieille',820,110,52*zoom(T,tVieille,.4),'#e8590c');
-      if(T>=tVieille){ c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.moveTo(420,110); c.lineTo(620,110); c.stroke(); c.fillStyle='#495057'; c.beginPath(); c.moveTo(636,110); c.lineTo(612,96); c.lineTo(612,124); c.closePath(); c.fill(); } }
-    if(T>=r&&T>=tQVr){ bandeauE(c,528,650,640,110,entreE(T,tQVr-.2,tQVr+.1));
-      formuleE(c,T,528,650,['80','<','99','<','108'],[tQVr,tQVDNr,tQVDNr,tHuitR,tHuitR],84,[CRAIE.blanc,'#ffa94d',CRAIE.blanc,'#ffa94d',CRAIE.blanc]); }
-    if(T>=r&&T>=tCroissant) ecrire(c,'ordre croissant',528,90,64*zoom(T,tCroissant,.4),'#2b8a3e');
+      const x=SX[p0]+(SX[p1]-SX[p0])*u-30, lu=T>=r&&T>=TR[i]?.9:0;
+      tortueEx11E(c,x,YB,1.02,{T,txt:T>=t?txt:'',zt:zoom(T,t,.45),lueur:lu,marche:u>0&&u<1?1:0,k:i,coulTxt:lu?'#2b8a3e':'#212529'}); });
+    if(T>=q&&T<r){ if(T>=tJeune) ecrire(c,'la plus jeune',205,150,54*zoom(T,tJeune,.4),'#1864ab'); if(T>=tVieille) ecrire(c,'la plus vieille',845,150,54*zoom(T,tVieille,.4),'#e8590c');
+      if(T>=tVieille){ c.strokeStyle='#495057'; c.lineWidth=6; c.beginPath(); c.moveTo(420,150); c.lineTo(600,150); c.stroke(); c.fillStyle='#495057'; c.beginPath(); c.moveTo(620,150); c.lineTo(594,134); c.lineTo(594,166); c.closePath(); c.fill(); } }
+    if(T>=r&&T>=tQVr){ bandeauE(c,528,650,720,110,entreE(T,tQVr-.2,tQVr+.1));
+      formuleE(c,T,528,650,['80','<','99','<','108'],[tQVr,tQVDNr,tQVDNr,tHuitR,tHuitR],80,[CRAIE.blanc,'#ffa94d',CRAIE.blanc,'#ffa94d',CRAIE.blanc]); }
+    if(T>=r&&T>=tCroissant) ecrire(c,'ordre croissant',528,120,72*zoom(T,tCroissant,.4),'#2b8a3e');
     tab.maj();
   }
 
