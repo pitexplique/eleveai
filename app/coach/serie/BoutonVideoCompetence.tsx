@@ -83,16 +83,19 @@ export default function BoutonVideoCompetence({
   const short = deLaMicro.find((v) => estShort(v) && v.url !== video.url);
 
   // ⭐ 05/11/2026 : la vidéo s'ouvre dans un modal, l'élève garde sa question.
-  // ⚠️⚠️ `className` RESTE SUR CE BOUTON et ne remonte pas sur un conteneur — et ici
-  // la raison n'est plus celle qu'on croyait. Sur l'ancienne version (un rond, avec
-  // `w-10` écrit en dur) le `h-8 w-8` de `TutorV4Client` était MORT : `w-10` gagnait
-  // la cascade. Depuis le 24/11 le bouton est une PASTILLE qui vit de son `px-4`, et
-  // plus aucune largeur n'est écrite en dur : `w-8` s'applique donc pour de bon, force
-  // 32 px là où le contenu en demande 41, et coupe le mot en « Vidé ».
-  // ⛔ ON NE CORRIGE PAS CE `w-8` ICI : c'est un défaut de production réel, visible
-  // sur tout le coach en mode complet, et le réparer change ce que Frédéric voit
-  // depuis le 24/11. C'est sa décision, pas celle de cette série. Le laisser sur le
-  // bouton principal garde le comportement actuel EXACTEMENT tel qu'il est.
+  // ⚠️ `className` RESTE SUR CE BOUTON et ne remonte pas sur un conteneur : c'est une
+  // taille, et une taille appartient à l'élément qu'elle dimensionne. Aucun des deux
+  // sites d'appel n'en passe aujourd'hui, mais le prochain le fera pour le BOUTON.
+  // ⭐ L'HISTOIRE, parce qu'elle a coûté un diagnostic à l'envers. `TutorV4Client`
+  // passait `h-8 w-8`, hérité de l'époque où ce bouton était un rond de 40 px avec
+  // `w-10` écrit en dur — `w-10` gagnait la cascade, le réglage ne faisait rien.
+  // Le 24/11 le rond est devenu une PASTILLE qui vit de son `px-4`, sans plus aucune
+  // largeur en dur : `w-8` s'est alors appliqué pour de bon, a forcé 32 px là où le
+  // contenu en demande 41, et coupait le mot en « Vidé » en mode complet.
+  // ✅ Retiré par le poste 1 le 30/11 (`c0012d85c`), une seule ligne. Mesuré ici après
+  // coup, les deux changements ensemble : pastille 100 px, `scrollWidth` 100, entière.
+  // ⛔ La leçon à garder : un réglage de taille passé de l'extérieur survit au design
+  // qui le justifiait. Avant d'en ajouter un, regarder ce que le bouton est DEVENU.
   const principal = (
     <LienVideoModal
       url={video.url}

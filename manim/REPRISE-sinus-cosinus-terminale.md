@@ -2607,11 +2607,32 @@ la cascade et le rendait inoffensif. Depuis le 24/11 c'est une **pastille** qui 
 son `px-4`, et **plus aucune largeur n'est écrite en dur** : `w-8` s'applique enfin, et
 coupe le mot. Le mode simple ne passe pas de `className` : sa pastille est correcte.
 
-⛔ **Non corrigé, délibérément.** C'est un défaut réel, visible par tous les élèves en
-mode complet sur **tout** le coach — mais le réparer change ce que Frédéric voit depuis
-le 24/11, sur toutes les séries. C'est sa décision, pas celle de cette série. ⭐ D'où le
-choix de garder `className` **sur le bouton principal** : le comportement reste
-*exactement* celui d'aujourd'hui, 32 px rendus pour 41 nécessaires, avant comme après.
+⛔ **Non corrigé par moi, délibérément** : le réparer changeait ce que Frédéric voit
+depuis le 24/11 sur toutes les séries, donc c'était sa décision. ⭐ D'où le choix de
+garder `className` **sur le bouton principal** : le comportement restait *exactement*
+celui d'alors, 32 px rendus pour 41 nécessaires.
+
+### ✅ CORRIGÉ DEPUIS, par le poste 1 — et l'intégration vérifiée ici
+
+`c0012d85c` (30/11, 12:32) **retire la ligne `className="h-8 w-8"`** de
+`TutorV4Client`, une seule ligne. Aucun des deux sites d'appel n'en passe donc plus.
+
+⚠️ **Ce correctif a atterri APRÈS mon commit, et il a rendu mon propre commentaire
+faux** : il décrivait un `w-8` actif et un mot coupé, qui n'existent plus. Commentaire
+réécrit — ⛔ *une note qui décrit un état disparu envoie le lecteur suivant chercher un
+défaut fantôme*, exactement le symétrique du § 17.4.
+
+⭐⭐ **Et personne n'avait vu les deux changements ENSEMBLE** : le poste 1 a mesuré son
+retrait sur le composant de `main`, moi ma greffe avec le `w-8` encore là. Mesuré ici,
+en mode complet, sur l'état réel qui partira :
+
+| | avant | après les deux |
+|---|---|---|
+| pastille | 32 px pour 41 nécessaires, « Vidé » | **100 px, `scrollWidth` 100, entière** |
+| case du short | — | 18×28, intacte, alignée |
+
+⭐ **La leçon d'intégration** : deux correctifs justes, vérifiés chacun de son côté, ne
+sont pas un état vérifié. Celui qui arrive en second mesure la **somme**.
 
 ## 18.3 ⭐⭐ J'AVAIS DIT « PROP MORT » — vrai chez nous, faux en production
 
