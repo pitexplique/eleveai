@@ -257,6 +257,12 @@ class PaysageCercle6e(PaysageAire6eG):
     ceinture = "verte"
     _q_hooks = {}
 
+    def dire(self, nom, dossier=None):
+        """Chaque écran imprime son instant (« CHAP <clé> MM:SS ») : les chapitres YouTube, par dry run."""
+        t = self.renderer.time
+        print(f"CHAP {nom} {int(t // 60):02d}:{int(t % 60):02d}", flush=True)
+        return super().dire(nom, dossier)
+
     # ── la figure d'une question-pause, dessinée AU FIL des lignes de la question ──
     # (question_pause ne connaît que autres_q, joué après les choix : la figure arrivait trop tard)
     def _disposer_q(self, question, choix, phrase):
