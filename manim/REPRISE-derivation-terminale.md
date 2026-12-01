@@ -1940,6 +1940,85 @@ Deux écarts de natures opposées :
 ⭐ **Une planche de contact ne prouve donc pas qu'on a vu les 15 écrans. Elle prouve
 qu'on a vu ceux qu'un seuil a bien voulu couper.** D'où `ecrans-derivation.sh`.
 
+## ⭐⭐⭐ 12.1bis LES DOUZE DÉFAUTS ONT QUATRE CAUSES, ET CE SONT DES RÈGLES
+
+> ⛔ **Ce § est le plus utile du § 12, et c'est lui qu'il faut lire si on n'en lit
+> qu'un.** Douze défauts, ce sont douze anecdotes ; quatre causes, ce sont quatre
+> règles qu'on peut appliquer à la prochaine série AVANT de la rendre. **Aucune des
+> quatre n'est une faute de goût** : chacune est une mécanique du socle ou une
+> habitude d'écriture, et chacune se vérifie en lisant le code, pas en regardant
+> l'écran. ⭐ Demandé sous cette forme par le chef d'orchestre : *une cause nommée vaut
+> dix corrections.*
+
+### RÈGLE 1 (socle) — ⛔⛔ UN OBJET HORS REGISTRE RESTE À L'ÉCRAN
+`g_tangente()`, `g_secante()`, `g_triangle_pente()` et `g_pt()` **rendent un mobject et
+ne l'inscrivent nulle part**. `g_effacer(G)` ne connaît que `G.ax`, `G.etiq`,
+`G.courbes` et `G.etiquettes`. Un objet posé sur un écran de QUESTION et non inscrit
+**survit** à l'effacement de la réponse.
+⭐ **Le remède passe par le registre, jamais par un `FadeOut` ajouté à la main** :
+`G.courbes = list(getattr(G, "courbes", [])) + [tg]`. La docstring de `g_effacer` le dit
+déjà — « un contournement par épisode est un contournement qu'un épisode oubliera » —
+et `der_tangente.py:604` l'applique correctement ailleurs dans le même fichier.
+⚠️ **Comment la vérifier sans rendre** : chercher un `g_*()` passé directement à
+`self.add(...)` sur un écran dont la réponse appelle `g_effacer`. Deux sites sur la
+série, e1 `04b` et e6 `04b`, et le `grep` les a trouvés tous les deux.
+⏳ **Le vrai remède est dans le socle** (que `g_tangente` inscrive elle-même), et il
+n'a pas été fait : une correction de socle périmerait les 16 planches et les 168 écrans
+déjà regardés. **À faire le jour où le socle rouvre.**
+
+### RÈGLE 2 (socle) — ⛔⛔ UN ÉCRAN DE RÉPONSE HÉRITE DE SA QUESTION, FIGURE COMPRISE
+Un `b-reponse` ne fait **jamais** de `clear()` : c'est voulu, il garde les cartes. Mais
+il garde **aussi** tout ce que la question a posé dans la colonne de gauche — et s'il y
+trace sa propre figure, les deux se superposent.
+⚠️ **Et `g_effacer` n'y peut rien** quand les objets de la question ne sont pas dans un
+`graphe()` : une droite graduée faite de `plan_axes()`, une bande, une étiquette libre,
+un bloc de données. **Il n'y a alors rien pour les reprendre, et rien ne le dit.**
+⭐ **Le remède : la question REND ses objets à son appelant**, et la réponse les efface
+avant de tracer. e7 et e8 le font maintenant (`return cartes, pause, rebours, fig_q`).
+⚠️ **Comment la vérifier** : tout objet ajouté dans un `question_*()` hors d'un `G` doit
+apparaître dans son `return`.
+
+### RÈGLE 3 (écriture) — ⛔⛔ UNE COTE ÉCRITE EN DUR À CÔTÉ D'UN DÉCOR QUI BOUGE
+Six des douze défauts viennent d'un **nombre écrit à la main** là où il fallait
+**interroger le mobject que le socle venait de poser** :
+- quatre shorts posaient leur bloc de réponse à une ordonnée fixe (−1,85 / −1,90 /
+  −2,05) sous une pile de cartes **dont la hauteur dépend du nombre de lignes des
+  propositions** ;
+- e7 et e8 bornaient leur colonne de gauche à `xmax=6,2`, **la marge du CADRE et non le
+  bord des cartes**, donc le texte filait sous la colonne de droite.
+⛔⛔ **ET TROIS DES QUATRE SHORTS PORTAIENT UN COMMENTAIRE QUI ANNONÇAIT LA MESURE** :
+« on ne devine pas sa cote : elle est mesurée sur la pile de cartes de ce short ». Elle
+ne l'était pas. ⭐ **Une phrase qui annonce une mesure sans la faire coûte plus cher
+qu'un silence : elle décourage le lecteur suivant de vérifier.** C'est « nommer une
+source sans la relire » (leçon n° 3 du § 10.8) appliqué à sa propre scène.
+⭐ **Le remède, et il tient en une ligne** :
+`bas = min(float(c.get_bottom()[1]) for c in cartes)` ·
+`xm = min(float(c.get_left()[0]) for c in cartes) - 0.25`.
+C'est la leçon n° 6 du § 10.8 : *un calcul qui MODÉLISE le socle au lieu de le lui
+demander est une seconde implémentation, et deux implémentations divergent en silence.*
+⚠️ **Comment la vérifier** : chercher une ordonnée ou un `xmax` littéral dans un
+`reponse_*()`. Il ne devrait pas y en avoir.
+
+### RÈGLE 4 (ce qu'aucun garde ne couvre) — ⛔⛔ DEUX OBJETS CHACUN DANS LE CADRE
+e4 écrivait sa formule **sur son titre** ; e8 posait son **tableau de variations sur la
+courbe**, sur toute la largeur. Les deux objets sont **chacun dans la marge**, donc
+`BORDS=1` se tait ; et `RECOUVREMENT` **ne compare que des blocs de TEXTE entre eux**,
+jamais un texte et une figure, ni un texte et une carte.
+⛔ **C'est l'angle mort le plus large de l'outillage, et il est structurel** : la série
+continuité l'avait déjà payé trois fois, la docstring de `titre_ecran` le raconte pour
+la colonne de DROITE — il est revenu par la ligne du DESSOUS.
+⭐ **Il n'y a pas de remède automatique ici, et c'est le point** : la seule mesure qui
+voit la règle 4 est **l'œil sur les 168 écrans**. Les trois autres règles se vérifient
+en lisant le code ; celle-ci, non.
+
+⚠️ **Une cinquième, mineure mais de la même famille** : le garde `BAS` vit dans
+`EcransDer.sous()`. Un bloc qui ne passe pas par `sous()` — tous ceux des shorts —
+n'est **jamais** mesuré, et `BAS` rend 0. Ti-Margo mordait « ce qu'on JETTE » sur s2
+pendant que le compteur affichait zéro. ⭐ Et même quand il crie, `BAS` annonce une
+morsure **conditionnelle** (« SI sa droite dépasse 5,3 ») **sans jamais mesurer cette
+condition** : il crie sur la moitié d'un ET, donc il rend des candidats, pas des
+verdicts. C'est ce qui a rendu le `BAS` du logarithme faux positif (§ 12.3).
+
 ## 12.2 CE QUI EST FAIT, ET MESURÉ PAR MOI
 
 **Commit `fb457eb60`** — 8 fichiers, **rien de poussé**.
