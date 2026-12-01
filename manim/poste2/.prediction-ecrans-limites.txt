@@ -1,0 +1,46 @@
+PREDICTION — les defauts visuels des 102 ecrans
+================================================
+Ecrite le 01/12/2026 ~22:10, AVANT d'avoir regarde la premiere image, par la session
+qui porte la serie. Ecrite avant, parce qu'apres coup un chiffre parait toujours normal.
+
+LE PERIMETRE, ET POURQUOI IL N'EST PAS 126
+  6 paysages x 15 ecrans = 90
+  2 shorts sous le plafond de 118 s (reference-short 110,5 s, operations-short 111,4 s)
+    x 6 ecrans = 12
+  TOTAL REGARDE : 102 sur 126.
+  Les 24 autres (4 shorts hors plafond x 6) attendent la parole de Frederic : si la
+  reponse est « coupe », ils repartent a l'ecriture et leurs planches sont a refaire.
+
+CE QUE JE PREDIS
+1. LE TAUX. La serie « derivation » a sorti 12 defauts FRANCS sur 168 ecrans regardes,
+   soit 7,1 %, sur 10 episodes sur 16. A ce taux : 7,3 defauts sur 102.
+   PREDICTION : 7 ou 8 defauts francs, sur 4 a 6 episodes.
+
+2. LEUR FAMILLE. Les 12 de la derivation se rangeaient en 4 causes. Deux sont
+   CORRIGEES dans ce socle-ci (l'objet hors registre, par _g_inscrire ; et
+   g_effacer qui ne peut plus ne rien faire en silence, par EFFACEMENT-VIDE).
+   Restent les deux qu'aucun instrument ne voit :
+     . un texte pose PAR-DESSUS une figure ou une carte (cause 4) ;
+     . une cote ecrite en dur dans un reponse_*() (cause 3).
+   PREDICTION : la MAJORITE des defauts seront de la cause 4, et je predis
+   ZERO defaut de la cause 1 (objet hors registre) -- c'est le test de mon correctif
+   de socle. Si j'en trouve un, _g_inscrire ne fait pas ce que je crois.
+
+3. OU. E6 (lim_defi) est le plus expose : un exercice de bac pose un graphe, un
+   tableau et une redaction sur le meme ecran, et c'est la forme exacte du pire
+   defaut de la derivation (un tableau de variations dessine SUR la courbe).
+   E5 vient ensuite (deux asymptotes + une courbe qui les coupe).
+   PREDICTION : E6 porte le plus de defauts des six.
+
+4. CE QUE LES INSTRUMENTS AURONT DIT. Ils disent deja 0 defaut franc sur 126 ecrans
+   et 16 familles. PREDICTION : ils resteront a 0 pendant que je trouverai mes 7 ou 8.
+   C'est le point de l'exercice -- un zero sur quelque chose de visuel ne prouve rien,
+   et la question devant un zero n'est pas seulement « sur combien ? » mais
+   « sur combien, ET DE QUOI ? ».
+
+5. CE QUI ME FERAIT DIRE QUE JE ME SUIS TROMPEE
+   . 0 defaut sur 102 ecrans : alors c'est MON REGARD qu'il faut mettre en doute,
+     pas la serie -- la derivation en avait 12, et deux series d'avant aussi.
+   . plus de 15 defauts : alors le socle neuf a introduit quelque chose, et il faut
+     regarder _g_inscrire et le deux-temps du marcheur avant de corriger episode
+     par episode.
