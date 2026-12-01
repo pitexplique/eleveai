@@ -24,6 +24,7 @@ Consignes, durées, hd.sh, md2json.py, durees.py, avancement : `side-session-not
 - [ ] HD : depuis le 30/11, FILE CENTRALE du chef (`side-session-notes/local_fff498f8-…/file-hd/`, STRATEGIE.md) : les filles y ajoutent leurs lignes puis s arrêtent ;
   30/11 20 h 30 : 18 HD faites (01, 02, 04, 07, 09, 10, 15, 17, 21) et RELUES par la mère (`cp-fin/relecture-hd.md`) ; 09 P corrigé (69114a520, remis en file), 04 P et 10 P à agrandir.
   Restent 19 épisodes (03, 05, 06, 08, 11-14, 16, 18-20, 22-28) chez les relèves f1-3 / f2-4 (cartes à cliquer par Frédéric).
+  01/12 05 h : les DEUX FILLES ONT FINI (56 films commités et en file). HD relues et bonnes : 01-04 S, 07-09, 11, 13, 15, 17, 18, 21 ; le reste attend la file. Suite : `cp-fin/reprise-mere.md`.
   la MÈRE relit les planches HD (`python scripts/ti-margo-planche.py <mp4> <png>`) quand `file-hd/fait.txt` montre les 56 films à 0, et fait refaire (remettre la ligne) si besoin.
 - [ ] Branchement : miniatures gabarit A des 28 shorts, vignettes webp, R2, manifeste + videos-r2 + bilans (index = HEAD + nos clés), coach notion_ressources
   (`node scripts/brancher-videos-coach.mjs --ecrire --id …`), puis prévenir le chef d orchestre (30/11 soir : local_d360aa23, qui tient le serveur de la file HD).
