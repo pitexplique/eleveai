@@ -362,23 +362,71 @@ combien ? »** — c'est pourquoi le § 9 donne toujours les deux nombres.
 > ⚠️ Cette section est tenue au fil de l'eau. Les chiffres sont **mesurés sur l'état
 > final**, jamais repris d'un journal de travail.
 
-### 9.1 Ce qui est fait, et mesuré
+### 9.1 Ce qui est fait, et mesuré — 01/12/2026
 
-**Les deux socles** — commit `78170eed8`.
-`der_ecrans.py` (1 144 l.) et `der_ecrans_short.py` (440 l.), exercés une fois par un
-banc d'essai jetable (une scène paysage et une scène short qui appellent `graphe`,
-`g_tangente`, `g_triangle_pente`, `g_secante`, `g_pt_nomme`, `g_valeur_axe`,
-`g_frontiere`, `g_etiq_courbe`, `chaine`, `tab_variations`) :
+**Les deux socles**, exercés une fois par un banc d'essai jetable (16:9 et 9:16) :
+0 BORD, 0 SERRE, 0 RECOUVREMENT, 0 PLACE dans les deux formats. Le garde
+`HORS-FENETRE` a **parlé** sur un tracé volontairement débordant
+(`f(2,30) = 5,29` pour une fenêtre à 5,2) — ⭐ l'instrument a été vu crier avant qu'on
+croie son silence. ⛔ Le banc d'essai est supprimé : un fichier jetable qui reste
+devient un fichier qu'on croit utile.
 
-- **16:9 : 4 écrans, 0 BORD, 0 SERRE, 0 RECOUVREMENT, 0 PLACE** (toutes les étiquettes
-  ont trouvé leur place par défaut) ;
-- **9:16 : 3 écrans, 0 BORD, 0 SERRE, 0 RECOUVREMENT, 0 PLACE** ;
-- le garde `HORS-FENETRE` a **parlé** sur un tracé volontairement débordant
-  (`f(2,30) = 5,29` pour une fenêtre à 5,2) — ⭐ l'instrument a été vu crier avant qu'on
-  croie son silence ;
-- ⛔ `chaine` a été corrigée sur cette mesure : largeur 6,6 → **6,2**.
-- ⛔ Le banc d'essai est **supprimé** : un fichier jetable qui reste devient un fichier
-  qu'on croit utile.
+**Trois paysages et trois shorts, écrits et mesurés :**
+
+| | fichier · scène | écrans | BORD · SERRE | ABSENT · AVANCE · RETARD | pire débit de lecture |
+|---|---|---|---|---|---|
+| **E1** | `der_formules.py` · `DerFormules` | **15/15** | 0 · 0 | 0 · 0 · 0 | **1,76** mots/s |
+| **E2** | `der_somme_produit_quotient.py` | **15/15** | 0 · 0 | 0 · 0 · 0 | **2,52** |
+| **E3** | `der_composee_ecrire.py` | **15/15** | 0 · 0 | 0 · 0 · 0 | **2,52** |
+| **S1** | `der_formules_short.py` | **6/6** | 0 · 0 | 0 · 0 · 0 | **1,98** |
+| **S2** | `der_somme_produit_quotient_short.py` | **6/6** | 0 · 0 | 0 · 0 · 0 | **1,50** |
+| **S3** | `der_composee_ecrire_short.py` | **6/6** | 0 · 0 | 0 · 0 · 0 | **1,62** |
+
+**Les instruments, sur l'état final :**
+- `ancres-derivation.py` : **165 ancres `au_mot`/`au_fin` vérifiées DANS LEUR CLIP** et
+  **51 ancres de socle**, 0 faute. Étalon : **6 cas sur 6** ;
+- `temps-de-lecture-derivation.py` (mode PAROLE) : **175 blocs** de 3 mots ou plus,
+  **63/63 écrans**, 13 étiquettes de figure écartées, **0 bloc au-dessus de 3,0 mots/s**,
+  pire débit **2,52**. Étalon : il crie à 13,33 sur le bloc déplacé et se tait à 1,76 sur
+  sa vraie place ;
+- `dry-derivation.sh` : refuse un argument inconnu (code 2, vérifié sur
+  `zzz-inexistant`).
+
+### ⭐⭐ LE LEVIER DES BLOCS TROP RAPIDES : AJOUTER DE LA VOIX, JAMAIS COUPER L'ÉCRAN
+
+Sept blocs sont sortis au-dessus de 3,0 mots/s à la première mesure, et **les sept
+étaient le DERNIER bloc de leur clip** : posés sur les derniers mots de la voix, il ne
+restait presque rien après eux. ⛔ Le réflexe « raccourcir le texte » est interdit
+(§ 3, règle 3), et une marge de 3 s par écran coûterait +45 s par paysage.
+⭐ **Le remède est d'écrire une phrase de FIN après le dernier bloc** : une phrase de
+12 à 15 mots donne 5 à 6 s de lecture, elle ne coûte rien à l'écran, et elle dit
+quelque chose d'utile (« Quand tu doutes d'une formule, essaie-la sur un nombre »).
+⭐⭐ **C'est donc une règle d'ÉCRITURE, pas une correction** : chaque clip se termine
+par une phrase que l'écran n'illustre pas. Les dix épisodes qui restent sont à écrire
+comme ça d'emblée.
+
+### Les défauts trouvés, et ce qui les a vus
+
+| défaut | trouvé par | la leçon |
+|---|---|---|
+| une ancre de E1 écrite « la dérivée… » quand la voix dit « La dérivée… » | **un dry run complet**, puis `ancres-derivation.py` une fois écrit | ⭐ une ancre se RECOPIE depuis le JSON, une majuscule suffit à la perdre. L'instrument la trouve maintenant en 0,3 s |
+| `AUDIT-ABSENT « 3 »` sur E1 `05-appliquer` | `AUDIT=1` | ⭐ un nombre posé SUR UN AXE est un nombre qu'on LIT : `g_valeur_axe` et `g_triangle_pente` passent désormais par `lettres()` dans le socle. ⚠️ Et c'était une INCOHÉRENCE du socle voisin : la même étiquette y était auditée ou non selon que l'axe portait déjà la valeur |
+| 2 `BORD` sur E2 `02-idee` et `05-appliquer` | `BORDS=1` | ⛔ les graduations « 100 / 200 / 300 » partaient à x = −6,80 pour une marge à 6,68. **Une étiquette de 3 caractères ne tient pas là où une de 1 caractère tenait** : le repère a été décalé de 0,40 à droite |
+| `chaine` à 6,6 de large débordait | `BORDS=1`, au banc d'essai | largeur par défaut 6,6 → **6,2** |
+| `c[0].cases` au lieu de `c.cases` sur E3 | **un dry run** (7 écrans sur 15) | ⛔⛔ les deux helpers du socle ne rendent PAS la même forme : `chaine` pose ses attributs sur le VGroup qu'elle rend, `rect_produit` sur son premier enfant. ⏳ **À uniformiser le jour où le socle repart** |
+| le titre de S3 écrivait « 2 machines » | `AUDIT=1` | ⭐ `entete` ne passe pas par `lettres()` : un chiffre dans un titre de short est cherché dans la voix. La bonne correction est d'**écrire ce que la voix dit** (« deux »), pas de désarmer l'audit |
+
+### ⛔ Ce qui reste ouvert dans le socle, et qui appartient à la suivante
+
+1. ⏳ **`chaine` et `rect_produit` ne rendent pas la même forme** (voir ci-dessus).
+2. ⏳ **`_dans_cadre` emprunté avec les bornes du 16:9** dans `ln_ecrans_short.py` et
+   `trigo_ecrans_short.py` — corrigé ICI, ⛔ **pas là-bas** (séries en production).
+   Signalé au chef.
+3. ⏳ **Les deux gardes « MARQUES » de `dry-derivation.sh` sont SUSPENDUS**, parce que
+   « SANS MARQUES » est l'état normal tant qu'il n'y a pas de WAV. ⛔⛔ **À remettre en
+   ÉCHEC le jour des WAV, dans le même geste que la pose de `fichier_marques`** : sinon
+   un épisode dont on a oublié `fichier_marques` rendrait avec des `au_mot` ESTIMÉS, le
+   dry run ne mesurerait plus rien, et rien ne le dirait.
 
 ### 9.2 Ce qui reste, dans l'ordre exact
 
