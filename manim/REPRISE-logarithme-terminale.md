@@ -3657,3 +3657,50 @@ fallu les regarder.
 
 **Rien sur R2 · rien dans `lib/videos/videos-r2.json` · aucune ligne
 `notion_ressources` · RIEN DE POUSSÉ · rien sur YouTube.**
+
+# 30. ✅ LE MARQUEUR `BAS` DE E1 EST CLOS — 01/12/2026, APRÈS LA MISE EN LIGNE
+
+⚠️ **Ce § existait déjà, mais dans la note de la série DÉRIVATION** (`626114104`), où
+personne reprenant le logarithme ne l'aurait trouvé. ⭐ Un fait sur une série se range dans
+la note de CETTE série-là, même quand c'est une autre qui l'a découvert — et surtout
+quand la série concernée est en production.
+
+## CE QUI A ÉTÉ TROUVÉ
+En élargissant la garde de la série dérivation, une session a mesuré que **`dry-logarithme.sh`
+lit 5 familles de marqueurs sur les 9 que son socle émet**. Trois marqueurs étaient tombés
+dans ce trou sans que personne les lise, sur une série **déjà en ligne** :
+
+| marqueur | épisode | verdict |
+|---|---|---|
+| `VALEUR-AXE` ×2 | `e1-ln_definition`, `e4-ln_equation_inequation` | **informatifs** — « essai n° 2/4 », deux places restaient, et `ln_ecrans.py:889` n'ajoute son « DE L'AUTRE CÔTÉ DE L'AXE » qu'à partir de l'essai 3 ; il ne l'a pas ajouté |
+| `BAS` | `e1-ln_definition` | ✅ **clos**, voir ci-dessous |
+
+## ⭐⭐ LE `BAS` ÉTAIT CONDITIONNEL, ET LE JOURNAL NE DIT PAS LA CONDITION
+Le socle écrit : « le bloc descend à −2.77, sous −2,15 — **il mordra Ti-Margo SI sa droite
+dépasse 5,3** ». Le journal donne la HAUTEUR, jamais la LARGEUR : ni lui ni son seuil ne
+pouvaient trancher.
+
+**Tranché sur l'image DÉJÀ rendue, sans rien relancer.** Le marqueur tombe entre `ECRAN
+07b-reponse` (t=301,33) et `ECRAN 08-rediger` (t=336,27) ; le HD de production porte les
+mêmes instants (écart mesuré 0,34 s). Images extraites à 310, 320 et 330 s :
+
+> le bloc est « une horizontale, même très basse, coupe ln en UN seul point », trois lignes
+> courtes en bas à gauche sous le graphe. **Sa droite s'arrête à ≈ −4,2** en unités Manim,
+> soit 21 % de la largeur ; la morsure était annoncée à **+5,3**, soit 87 %. Ti-Margo est à
+> l'autre bout, près des propositions. **Plus de neuf unités d'écart, aucun contact.**
+
+✅ **Rien à corriger sur les douze vidéos en ligne.**
+
+## ⭐ LA MÉTHODE, POUR LA PROCHAINE FOIS
+⛔ Un marqueur **conditionnel** ne se tranche ni par son seuil, ni par un nouveau rendu : il
+se tranche sur l'image déjà rendue. Le chemin le plus court passait par le HD de production,
+et il n'existait que parce que le journal était resté sur le disque. **Ce sont les traces
+gardées qui permettent de rejuger quand on découvre qu'un instrument était borgne.**
+
+## ⏳ CE QUI RESTE OUVERT SUR CETTE SÉRIE
+⛔ **`dry-logarithme.sh` est toujours borgne : 5 familles lues sur 9.** Les trois pièces qui
+le réparent (table de familles déclarée, compte de familles imprimé, deux gardes anti-rechute
+avec leur étalon) sont éprouvées dans `manim/poste2/dry-derivation.sh` et
+`etalon-dry-derivation.sh`. Le portage n'est pas fait.
+⚠️ Et `SERRE` y est un **faux témoin** : compté par le contrôleur, émis par aucun socle de
+cette série — son zéro acquittait sans avoir jamais rien regardé.
