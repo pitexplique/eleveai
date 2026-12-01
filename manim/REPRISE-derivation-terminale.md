@@ -1513,6 +1513,11 @@ A = 8 · B = 8 · C = 8, la fraîcheur contre mon propre dry run sur E2.
 
 # ⭐⭐⭐ 11. QUATRIÈME RELÈVE (01/12, ~12:20 → ~13:10) — LES WAV SONT FAITS
 
+> ⛔⛔ **LE § 12 EST PLUS RÉCENT QUE CELUI-CI : COMMENCE PAR LUI.** Il ne périme aucun
+> chiffre du § 11 (ils ont tous été remesurés et ils tiennent), mais il **bloque
+> l'étape G** : 12 défauts visuels ont été trouvés en regardant les 168 écrans, et
+> aucun des cinq contrôles ni aucune des 14 familles du dry run ne les voit.
+>
 > ⛔ **Lis ce § 11 AVANT le § 10.7** : il est le plus récent, et il périme plusieurs
 > chiffres des § 9.1bis / 9.1quater — nommément **tous** les « AUDIT-AVANCE 0 » et
 > « RETARD 0 », et le pire débit de lecture.
@@ -1818,3 +1823,223 @@ python -X utf8 manim/poste2/fraicheur-derivation.py
    disponible ; la vraie réponse était un **palier du moteur**. ⭐ Ce qui l'a tranché
    n'est pas la relecture du script, c'est d'avoir fait **varier le réglage et mesuré la
    sortie** — sept fois.
+
+# ⭐⭐⭐ 12. CINQUIÈME RELÈVE (01/12, ~13:10 → ~15:00) — LES PLANCHES SONT FAITES, ET REGARDÉES
+
+> ⛔ **Lis ce § 12 AVANT le § 11.7** : il est le plus récent. Il ne périme aucun chiffre
+> du § 11 (je les ai tous remesurés, ils tiennent), mais il **bloque l'étape G**.
+
+## 12.1 ⛔⛔ LE FAIT DU JOUR : 12 DÉFAUTS VISUELS, ET AUCUN INSTRUMENT NE LES VOIT
+
+**168 écrans sur 168 regardés à l'image pleine, un par un.** Résultat :
+
+| | combien | sur combien |
+|---|---|---|
+| écrans regardés | **168** | 168 (154 vus un par un + 14 couverts par 2 groupes d'images **identiques au bit près**, md5) |
+| ⛔⛔ **défauts visuels francs** | **12** | sur 168 écrans · **10 épisodes sur 16** |
+| ⚠️ défauts visuels mineurs | **4** | étiquette traversée, Ti-Margo qui mord |
+| ✅ fautes de mathématiques | **0** | les 168, calculs refaits |
+| ce qu'en disent les 14 familles du dry run | **0 BORD · 0 RECOUVREMENT · 0 HORS-CADRE · 0 AMBIGU · 0 BAS** | 16/16 épisodes |
+
+⭐⭐ **C'est la démonstration la plus nette qu'ait produite ce chantier : un zéro sur
+quelque chose de visuel ne prouve rien.** La garde élargie est juste, son étalon est
+vu crier sur douze familles, son dénominateur est imprimé — et elle ne voit **aucun**
+de ces douze défauts, parce qu'aucun n'est de son ressort. Un texte posé **par-dessus
+une figure** n'est pas un `RECOUVREMENT` au sens du socle : le socle teste les places
+libres **entre blocs de texte**, pas entre un bloc et un graphe.
+
+### LES 12 FRANCS, UN PAR UN — ⛔ chacun a été revu à un second instant pour écarter l'artefact d'extraction
+
+**A. Un texte écrit PAR-DESSUS une figure (6)**
+| | écran | ce qu'on voit |
+|---|---|---|
+| 1 | **e1 `07b-reponse`** | « (√x)′ = 1/(2√x) » couvre le graphe : l'étiquette d'axe « 2 », la courbe, et le label « √x ». La ligne verte du bas traverse les graduations « 1 » et « 4 » |
+| 2 | **e7 `07b-reponse`** | « x dans [0 ; 5] » est posé sur les graduations 0,1,2,3,4,5 **et** sur le « 1 » de l'axe vertical |
+| 3 | **e8 `07b-reponse`** | l'étiquette orange « v ′(t) = 5e^(−t/2)(1 − t/2) » est en travers de la courbe ; « sur [0 ; 10] » couvre les graduations « 2 » et « 10 » |
+| 4 | ⛔⛔ **e8 `09b-correction`** | **le pire** : tout le tableau de variations (ligne x, ligne f′, ligne f, les filets, les flèches rouge et verte, les valeurs −0,41 / −1 / e²) est dessiné **sur** la courbe et ses axes. Illisible — « −2 » paraît deux fois, le « x » du tableau est sur l'axe |
+| 5 | **e4 `03-theoreme`** | le titre « La règle » est **recouvert** par la formule « F(x) = u(v(x)) » |
+| 6 | **e8 `04b-reponse`** | « un PRODUIT, et dedans une COMPOSÉE » déborde dans la colonne de QUESTION et passe **sur la pastille A** et sa boîte |
+
+**B. Un texte écrit PAR-DESSUS une boîte de proposition (4) — les shorts**
+| | écran | ce qu'on voit |
+|---|---|---|
+| 7 | **s3 `02b-reponse`** | « f(1) = 3, puis g(3) = 5 » sur la boîte C grisée |
+| 8 | **s5 `02b-reponse`** | « B inverse les deux signes » sur « un MAXIMUM » |
+| 9 | **s6 `02b-reponse`** | « pente −3, écart (x − 2) » sur la boîte C **sélectionnée** et sur sa coche |
+| 10 | **s8 `02b-reponse`** | « f ′(x) = e^(−x)(1 − x) » sur la boîte C grisée |
+
+**C. Un trait orange qui traverse un texte et finit dans le vide (2)**
+| | écran | ce qu'on voit |
+|---|---|---|
+| 11 | **e1 `04b-reponse`** | un segment orange part de « 5x⁴ » en diagonale et **barre** « A : la puissance est bonne, le 5 manque » au mot « puissance », puis s'arrête dans le noir |
+| 12 | **e6 `04b-reponse`** | le même trait barre « sur x²/4, en a = 4 : » au niveau du « = » |
+
+⭐ **Les deux traits ont la même forme** — un `g_tangente` ou une amorce de flèche qui
+ne trouve pas sa cible. ⚠️ Et ils sont tous les deux sur un `04b-reponse` : c'est une
+piste, pas une conclusion.
+
+**D. Les 4 mineurs, à lire, pas forcément à corriger**
+- **e6 `06-piege`** : la tangente horizontale orange passe à travers l'étiquette d'axe « 3 ».
+- **e8 `01-situation`** et **e8 `04-question`** : l'étiquette « v(t) » est traversée par sa propre courbe.
+- ⚠️ **s2 `01-image`** : **Ti-Margo mord le bas de « ce qu'on JETTE »** — c'est la famille
+  `BAS`, et `BAS` compte **0** sur cet épisode. Le garde regarde la position du bloc
+  dans le repère, pas le pixel de la mascotte.
+
+### ⭐⭐ ET CE QUI A FAIT TROUVER CES DOUZE-LÀ, NOMMÉMENT
+⛔ **Pas la planche de contact.** `scripts/planche-video.py` garde la dernière image de
+chaque écran et coupe sur la chute de pixels d'un `clear()`. **Mesure sur les 16 :** il
+détecte **12, 13 ou 14** écrans là où il y en a 15, et **5 ou 6** là où il y en a 6.
+Deux écarts de natures opposées :
+1. un écran de **QUESTION** n'est pas effacé avant sa réponse (elle hérite de sa
+   figure) : les deux sont vus comme **UN**, et l'image gardée est celle de la
+   **RÉPONSE**. L'énoncé ne paraît sur **aucune** planche (−2 par paysage, −1 par short) ;
+2. et ce n'est **pas** un décalage constant : e5 n'en montre que **12**, e2 et s6 en
+   montrent **un de plus**. La détection par seuil de luminance n'est ni exacte ni
+   monotone.
+⭐ **Une planche de contact ne prouve donc pas qu'on a vu les 15 écrans. Elle prouve
+qu'on a vu ceux qu'un seuil a bien voulu couper.** D'où `ecrans-derivation.sh`.
+
+## 12.2 CE QUI EST FAIT, ET MESURÉ PAR MOI
+
+**Commit `fb457eb60`** — 8 fichiers, **rien de poussé**.
+
+| ce qu'on mesure | le chiffre | sur combien |
+|---|---|---|
+| planches `-ql` | **16**, 0 échec, **656 s** | 16/16, MP4 datés 13:27 → 13:37 |
+| · la garde de fraîcheur | MP4 postérieur à son script **et** à son socle | 16/16, 0 refus |
+| écrans de question extraits à part, au zoom | **24** | 8×2 paysages + 8×1 shorts |
+| images plein cadre, un écran = une image | **168 sur 168 attendues**, 0 échec | 854×480 (paysages) · 480×854 (shorts) |
+| les 8 instruments du § 11, remesurés | **tous identiques au § 11** | voir ci-dessous |
+
+⭐ **Les huit remesures, faites avant de produire quoi que ce soit** : marques
+**168 clips / 13 586 marques / 0 faute**, rapport max **0,986** · ordre des ancres **5
+ambiguës (les 5 connues et closes) + 0 en arrière sur 415** · son étalon **3/3** ·
+dry run **0 défaut franc · 36 lignes à lire · 14/14 familles · 168/168 écrans** ·
+`etalon-dry-derivation.sh` **34/34** · temps de lecture **MODE RÉEL, pire 2,20 mots/s
+sur 465 blocs, 168/168 écrans** · fraîcheur **0 journal périmé sur 16** · ancres
+**478 + 136, 0 faute** · contrôleur de contenu **0 faute**.
+
+### LES DEUX OUTILS NEUFS
+- **`manim/poste2/planches-derivation.sh`** — recopié de `planches-logarithme.sh`, avec
+  ses trois gardes, **plus une quatrième** : l'extraction des écrans de QUESTION à
+  `ffmpeg -ss` depuis la ligne `ECRAN` du journal, à l'instant « début de la réponse
+  moins 1,2 s ». ⚠️ `ffmpeg` **existe** sur ce poste (`/c/ffmpeg/bin/ffmpeg`) : le
+  bandeau de `scripts/planche-video.py` qui dit le contraire est périmé.
+- **`manim/poste2/ecrans-derivation.sh`** — les 168 écrans, un par un, **sans rendre un
+  seul Manim** : il travaille sur les MP4 `-ql` déjà là et sur les journaux. Il refuse
+  si le MP4 **ou le journal** est plus vieux que le script, et il dit **combien
+  d'images sur combien d'écrans attendus**.
+
+## 12.3 ✅ LA TÂCHE DE SECOND PLAN EST FINIE — LES 4 SÉRIES SONT À n/n
+
+`python -X utf8 manim/poste2/familles-marqueurs.py` :
+**dérivation 11/11 · logarithme 9/9 · sinus-cosinus 8/8 · TVI 5/5**, et **0 faux témoin**.
+
+| | avant | après | ce qui est arrivé |
+|---|---|---|---|
+| logarithme | 5/9 | **9/9** | AMBIGU, BAS, RECOUVREMENT et VALEUR-AXE entrent dans la table |
+| sinus-cosinus | 6/8 | **8/8** | AMBIGU et BAS entrent |
+| TVI | 5/5 | **5/5** | le trou n'existait pas ; c'est le **denominateur** et les deux gardes anti-rechute qui manquaient |
+
+⭐⭐ **`SERRE` est branchée sur ce qui est RÉELLEMENT émis** : **retirée** du logarithme
+(aucune de ses sources ne l'émet — ses `print` sont dans `trigo_ecrans.py` et un fichier
+de 5e), **gardée** sur sinus-cosinus où `trigo_ecrans.py` l'émet pour de vrai, **absente**
+de TVI. La règle n'est pas « SERRE dedans » ou « SERRE dehors » : **un témoin qui ne
+regarde rien doit se taire, pas acquitter.**
+
+### ⛔⛔ ET LE PORTAGE A TROUVÉ UN DÉFAUT FRANC DANS UNE SÉRIE EN PRODUCTION
+**`e1-ln_definition` porte un `BAS`** — « le bloc descend à **−2.77**, sous −2,15 — il
+mordra Ti-Margo si sa droite dépasse 5,3 ». Il dormait dans un journal que personne ne
+grepait. ⚠️ **Le logarithme est en ligne depuis ce matin.** Je n'y ai **pas** touché
+(lecture seule sur le contenu des séries voisines) : **c'est une décision du chef.**
+Plus 2 `VALEUR-AXE` à l'essai 2/4, informatifs.
+
+### LES TROIS ÉTALONS, ET ILS ONT ÉTÉ **VUS ROUGIR**
+| | sur la garde réelle | sur une garde **amputée d'une famille** |
+|---|---|---|
+| `etalon-dry-logarithme.sh` | **33/33** | 31/33 (BAS ne crie plus, et le compte tombe de 12/12) |
+| `etalon-dry-sinus-cosinus.sh` | **28/28** | 26/28 (SERRE) |
+| `etalon-dry-tvi.sh` | **29/29** | 26/29 (AUDIT-ABSENT) |
+
+⭐ L'amputation choisie est le cas **BORGNE** (une famille retirée de la table), pas le
+cas **CASSÉ** : c'est la leçon n° 2 du § 10.9. ⭐⭐ Et la garde n° 2 a rattrapé les trois
+fois : la famille retirée est ressortie en **« FAMILLE INCONNUE »**. La protection ne
+vient plus d'un compteur qu'on espère utile.
+
+⚠️ **L'ancien `etalon-dry-logarithme.sh` ne prouvait rien** : il fabriquait un témoin
+puis le `grep`ait **lui-même**, famille par famille — il vérifiait que `grep` sait
+compter, pas que la garde lit. Et il écrivait ce témoin **dans les vrais journaux**.
+
+### ⚠️ DEUX CHANGEMENTS DE LECTURE SUR TVI, MESURÉS AVANT D'ÊTRE FAITS
+1. **Les compteurs sont ancrés.** L'ancien bandeau disait « `grep "^ECRAN"` SOUS-COMPTE » —
+   vrai du journal **brut**, faux après le `tr "\r" "\n"`. Mesure des deux façons sur les
+   5 journaux : ECRAN 75/75, MARQUES 5/5, QUESTION 10/10, AUDIT-AVANCE 64/64,
+   AUDIT-ABSENT 0/0, AUDIT-TARD 150/150, RETARD 3/3, BORD 0/0 — **identiques**. Sur les
+   trois séries, l'ancre ne change **qu'un seul chiffre** : le BORD du logarithme passe
+   de 1 à 0, et ce 1 était le faux positif connu (« D'ABORD LE DOMAINE »).
+2. ⚠️ **`AUDIT-AVANCE` passe de « défaut franc » à « à lire » sur TVI.** Les 5 journaux
+   en portent **64**, soit **12,8 par épisode** : les 5/5 sortaient « A CORRIGER » en
+   permanence, et un instrument qui crie partout ne se lit plus. Le registre le classe
+   « à lire », comme les trois autres séries. ⛔ **Mais 12,8 reste SIX FOIS le taux des
+   voisines** (logarithme 2,00 · dérivation 2,19) : la ligne est imprimée en entier à la
+   fin du script, **et personne ne l'a encore lue.**
+
+## 12.4 ⛔⛔ CE QUI N'EST PAS FAIT, ET QU'IL NE FAUT PAS CROIRE FAIT
+
+- ⛔⛔ **0 HD. L'étape G n'est pas commencée, et elle est BLOQUÉE** : un HD fabriqué à
+  partir d'un écran qui porte un défaut visuel est un HD à refaire. 10 épisodes sur 16
+  en portent au moins un. Le verrou `%TEMP%/eleveai-rendu-hd.lock` **n'a jamais été
+  pris** par cette session.
+- ⛔ **Les 12 défauts ne sont PAS corrigés.** Les corriger est un travail d'**écriture**
+  sur les épisodes `der_*`, et **chaque correction périme la planche de son épisode** :
+  il faut refaire le `-ql`, relire les écrans touchés, puis seulement le HD.
+  ⚠️ **La question est partie au chef, elle n'a pas de réponse à l'heure où j'écris.**
+- ⛔ **Rien n'est poussé.** Rien sur R2, aucune clé dans `lib/videos/videos-r2.json`,
+  aucune ligne dans `notion_ressources`, rien sur YouTube.
+- ⏳ Le `BAS` de `e1-ln_definition` (série **en production**) — décision du chef.
+- ⏳ Les 64 `AUDIT-AVANCE` de TVI, 12,8 par épisode contre 2,0 chez la voisine : **à lire**.
+- ⏳ Les 35 `AUDIT-AVANCE` de la dérivation (§ 11.3) : toujours une décision, pas un défaut.
+- ⏳ Les 16 blocs d'écart entre les deux modes du temps de lecture (§ 11.1).
+- ⏳ Renommer `--muet`, dont le nom est devenu faux (§ 11.1).
+
+## 12.5 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE EXACT
+
+1. **Lire ce § 12, puis le § 11, puis le § 10** (le mandat et les interdits), puis le § 4.
+2. ⛔ **Demander au chef où en est la décision sur les 12 défauts visuels.** Rien de
+   l'étape G ne part avant : ni planche refaite, ni HD.
+3. **Si la réponse est « corrige »** : les 12 sont listés au § 12.1 avec leur écran. Les
+   corriger épisode par épisode, puis **pour chaque épisode touché** :
+   `bash manim/poste2/planches-derivation.sh <tag>` (refait le `-ql` **et** ses écrans de
+   question), puis `bash manim/poste2/ecrans-derivation.sh <tag>`, puis **regarder les
+   15 (ou 6) images**. ⛔ Les deux scripts refusent un MP4 ou un journal périmé : c'est
+   la garde qui empêche de comparer un HD à un souvenir.
+4. **ÉTAPE G — les 16 HD, UN PAR UN**, et seulement sur des épisodes dont les écrans ont
+   été revus propres. ⛔ Jamais un lot. Le verrou ne se force ni ne se contourne.
+   Cinq contrôles entre chaque : durée contre la planche (tolérance 2 s), résolution,
+   piste audio et sa queue, fraîcheur (**sur le `-ql` AUTANT que sur le HD**), bords.
+   ⚠️ **Un short fait 1080×1920 et sort dans `…/1920p60/`** — le dossier porte la
+   HAUTEUR. Un contrôle qui attend 1920×1080 en dur criera huit fois sur des fichiers
+   justes.
+5. ⭐ **Et la règle de relève à soi-même** (§ 10.1) : à 65 %, on s'arrête, on écrit, on
+   commite, on prévient le chef — qui est le seul à pouvoir démarrer la remplaçante.
+
+## 12.6 ⭐⭐ LES QUATRE LEÇONS DE CETTE GARDE
+
+1. ⛔⛔ **Un instrument juste, étalonné, au dénominateur imprimé, peut être aveugle au
+   défaut qui compte.** La garde de la dérivation lit 14 familles sur 14 émises, son
+   étalon la voit crier sur douze, et elle rend **0 BORD · 0 RECOUVREMENT · 0 HORS-CADRE**
+   sur une série qui porte **12 défauts visuels**. Ce n'est pas une panne : aucun de ces
+   douze n'est de son ressort. ⭐ **La bonne question devant un zéro n'est pas seulement
+   « sur combien ? », c'est « sur combien, ET de quoi ? ».**
+2. ⛔⛔ **Un échantillonneur qui choisit lui-même ce qu'il montre décide de ce qu'on
+   regarde.** La planche de contact saute 2 écrans sur 15 **par construction**, et 1 à 3
+   de plus **par accident de seuil** — et elle a l'air complète. ⭐ Le remède n'est pas
+   un meilleur seuil : c'est de prendre la liste **dans le journal**, qui la connaît.
+3. ⭐⭐ **Un gros chiffre n'est pas un défaut, et un petit écart peut en être un.** Le
+   trait orange de e1 fait quelques dizaines de pixels ; il barre une phrase. Le tableau
+   de e8 couvre un quart de l'écran ; c'est le même type de faute. **Seule la lecture de
+   l'image tranche**, et aucun compteur ne la remplace.
+4. ⭐ **Un étalon se pose sur un échantillon dont on a MESURÉ l'état.** `e1-ln_definition`
+   porte un vrai `BAS` et `e1-continuite_reconnaitre` un vrai `RETARD` : posés là, les
+   contre-épreuves « journal intact → aucun A CORRIGER » auraient accusé la garde d'un
+   cri légitime. Les deux étalons se posent donc sur `e2`.
