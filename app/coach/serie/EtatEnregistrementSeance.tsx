@@ -126,6 +126,7 @@ export function ChoixSeance({
   onEntrainement,
   surFondSombre = false,
   classeHors = null,
+  onRecommencer,
 }: {
   connecte: boolean;
   sessionARenouveler: boolean;
@@ -136,8 +137,25 @@ export function ChoixSeance({
    *  niveau, ex. « 4e ») : « Ma séance compte » est grisé. Voir
    *  lib/moyenne/compteDansLaMoyenne.ts. */
   classeHors?: string | null;
+  /** ⭐ 01/12/2026 — « 🔄 Recommencer à zéro », visible en Entraînement seulement. */
+  onRecommencer?: () => void;
 }) {
   if (!connecte || sessionARenouveler) return null;
+  const enEntrainement = !!classeHors || entrainement;
+  const recommencer =
+    enEntrainement && onRecommencer ? (
+      <button
+        type="button"
+        onClick={onRecommencer}
+        className={`rounded-full px-3 py-1.5 text-xs font-black transition ${
+          surFondSombre
+            ? "bg-white/15 text-white hover:bg-white/25"
+            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+        }`}
+      >
+        🔄 Recommencer à zéro
+      </button>
+    ) : null;
   const choix = (
     <div
       role="radiogroup"
@@ -180,10 +198,18 @@ export function ChoixSeance({
       })}
     </div>
   );
-  if (!classeHors) return choix;
+  const ligne = recommencer ? (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      {choix}
+      {recommencer}
+    </div>
+  ) : (
+    choix
+  );
+  if (!classeHors) return ligne;
   return (
     <div className="flex flex-col items-start gap-1">
-      {choix}
+      {ligne}
       <p className={`pl-2 text-xs font-bold ${surFondSombre ? "text-amber-200" : "text-amber-700"}`}>
         Ce n’est pas ta classe : ta séance est un entraînement.
       </p>

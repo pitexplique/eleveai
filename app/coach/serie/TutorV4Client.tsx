@@ -1598,7 +1598,13 @@ function continueAfterExplanation() {
     appliquerQuestionActive(option);
   }
 
-  async function startSession(targetMicroId?: string, notionOverride?: string) {
+  async function startSession(
+    targetMicroId?: string,
+    notionOverride?: string,
+    /** ⭐ 01/12/2026 — « Recommencer à zéro » (Entraînement) : on repart de ★1,
+     *  sans le niveau gardé d'une séance à l'autre. */
+    depuisZero = false,
+  ) {
     // notionOverride permet de démarrer immédiatement sur une autre notion
     // sans attendre la mise à jour d'état (changement de notion par le prof).
     const activeNotion = notionOverride ?? notion;
@@ -1681,7 +1687,7 @@ function continueAfterExplanation() {
              cela le coach lui reposerait les questions d'hier. */
           seenQuestionIds: lireQuestionsVues(classe, matiere),
           /* Le dernier niveau atteint par série (25/11/2026) : on repart de là. */
-          niveauxParMicro: lireNiveauxGardes(classe, matiere),
+          niveauxParMicro: depuisZero ? {} : lireNiveauxGardes(classe, matiere),
         }),
       });
 
@@ -2372,6 +2378,21 @@ function handleInputKeyDown(
       }}
       surFondSombre={surFondSombre}
       classeHors={classeHors}
+      /* ⭐ 01/12/2026 — les élèves de Frédéric : « pouvoir recommencer à zéro »
+         en Entraînement. Nouvelle séance, compteurs à 0, retour à ★1. */
+      onRecommencer={
+        pair && !busy
+          ? () => {
+              if (
+                nbTentatives > 0 &&
+                !window.confirm("Recommencer à zéro ? Ton score et ta série repartent de 0.")
+              )
+                return;
+              repriseRef.current = null;
+              void startSession(undefined, undefined, true);
+            }
+          : undefined
+      }
     />
   );
 
