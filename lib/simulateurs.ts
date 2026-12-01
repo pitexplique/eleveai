@@ -24,6 +24,7 @@ export type Machine = {
 
 export const MACHINES: Machine[] = [
   // ── En vrai, à La Réunion ──────────────────────────────────────────────────
+  { href: "/simulateur-pere-noel", emoji: "🛷", nom: "Le traîneau du Père Noël", notion: "Pose ses 5 arrêts autour de la Terre : additions, enfants × cadeaux, fuseaux horaires, vitesse = distance ÷ temps.", cta: "Lancer le traîneau", image: "/images/traineau-pere-noel.svg", groupe: "reel", date: "2026-11-27" },
   { href: "/simulateur-cyclone", emoji: "🌀", nom: "Dans l'œil du cyclone", notion: "Trace sa route : temps = distance ÷ vitesse, et les alertes de l'île.", cta: "Lancer ton cyclone", image: "/images/cyclone-simulateur.webp", groupe: "reel", date: "2026-07-18" },
   { href: "/simulateur-sucre", emoji: "🏭", nom: "L'usine à sucre", notion: "Du champ de canne au sucre et à la lumière : rendements et proportions.", cta: "Faire tourner l'usine", image: "/images/usine-sucre.webp", groupe: "reel", date: "2026-07-18" },
   { href: "/simulateur-fromage", emoji: "🧀", nom: "La fromagerie", notion: "Du lait des Hauts au pot : proportions et transformations.", cta: "Remplir les pots", image: "/images/fromagerie.webp", groupe: "reel", date: "2026-07-18" },
@@ -32,7 +33,6 @@ export const MACHINES: Machine[] = [
   { href: "/simulateur-lagon", emoji: "🐠", nom: "Le lagon de l'Ermitage", notion: "La barrière casse 90 % de la houle : pourcentages et énergie.", cta: "Régler la houle", image: "/images/lagon.webp", groupe: "reel", date: "2026-07-20" },
   { href: "/simulateur-energie", emoji: "💪", nom: "La centrale, c'est toi", notion: "Tes watts deviennent des joules, des kcal, des ampoules — puis l'assiette répare le muscle.", cta: "Régler ton effort", image: "/images/salle-energie.svg", groupe: "reel", date: "2026-07-24" },
   { href: "/simulateur-hotel", emoji: "🏨", nom: "L'hôtel Le Terre Sainte", notion: "La vraie grille d'un hôtel de Saint-Pierre : trois catégories, quatre saisons — le tableau à double entrée, la moyenne pondérée, le RevPAR et le point mort.", cta: "Remplir l'hôtel", image: "/images/hotel-terre-sainte.svg", groupe: "reel", date: "2026-08-05" },
-  { href: "/simulateur-pere-noel", emoji: "🛷", nom: "Le traîneau du Père Noël", notion: "Pose ses 5 arrêts autour de la Terre : additions, enfants × cadeaux, fuseaux horaires, vitesse = distance ÷ temps.", cta: "Lancer le traîneau", image: "/images/traineau-pere-noel.svg", groupe: "reel", date: "2026-11-27" },
   // ── Un peu de maths ─────────────────────────────────────────────────────────
   { href: "/simulateur-epsilon", emoji: "⚡", nom: "La machine des epsilons", notion: "Un petit coefficient k, une suite géométrique : des epsilons engendrent des infinis.", cta: "Activer un epsilon", image: "/images/coeur-epsilon-infini.svg", groupe: "maths", date: "2026-07-20" },
   { href: "/loi-normale", emoji: "🔔", nom: "La courbe en cloche", notion: "La planche de Galton et la loi normale : le théorème de De Moivre-Laplace.", cta: "Régler la cloche", image: "/images/binomiale-vers-normale.svg", groupe: "maths", date: "2026-07-21" },
