@@ -150,6 +150,11 @@ export const FETES: Fete[] = [
     intro:
       "Le 6 février 2027, on entre dans l'année de la Chèvre. À Saint-Denis comme dans le monde entier, on fête le Nouvel An chinois avec la danse du lion, des pétards, des lanternes, et des enveloppes rouges offertes aux enfants.",
     degrade: "from-[#5b0f14] to-[#a1121c]",
+    simulateur: {
+      href: "/simulateur-nouvel-an-chinois",
+      nom: "La roue des 12 animaux",
+      texte: "Clique un animal : la lanterne fait défiler les années depuis la Chèvre, et tu calcules.",
+    },
     defis: [
       {
         titre: "Les 12 animaux",
