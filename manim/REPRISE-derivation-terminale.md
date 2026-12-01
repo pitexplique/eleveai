@@ -710,11 +710,60 @@ surveille, il a parlé deux fois, et c'est le tableau qui ne l'écoutait pas.** 
 que le § 6.1 nomme la plus fréquente (24 des 31 défauts de la série voisine) avait donc un
 garde-fou qui criait dans le vide.
 
-⏳ **Confié à `der-e6-e8`** : les deux `RECOUVREMENT`, le `HORS-FENETRE` et les trois
-`PLACE` à bout, dans le seul fichier `der_somme_produit_quotient.py`. ⚠️ Avec l'ordre de
-remesurer `HORS-FENETRE` et `BORD` **ensemble** : E2 a déjà payé deux `BORD` parce que des
-graduations à 3 caractères ne tenaient pas là où celles à 1 caractère tenaient, donc
-élargir la fenêtre peut réveiller le bord.
+### ✅ E2 EST CORRIGÉ, ET LA COLLISION ÉTAIT LE SYMPTÔME D'UNE FIGURE FAUSSE
+
+`6ab6fa3f2`, un seul fichier (`der_somme_produit_quotient.py`, +108 / −14), la voix **non
+touchée**. ⛔ **Remesuré ici, ancré, sur ses 733 lignes de journal** : 15 ECRAN, et **0**
+sur les neuf — BORD, SERRE, AUDIT-ABSENT, AUDIT-AVANCE, AUDIT-RETARD, HORS-FENETRE,
+HORS-CADRE, PLACE, RECOUVREMENT — plus 8 AUDIT-TARD informatifs. Débit inchangé, pire
+**2,52** sur 51 blocs.
+
+⭐⭐ **ET LA VRAIE HISTOIRE N'EST PAS UNE COLLISION** : le triangle rouge « C ′(20) = 4 »
+de `02-idee` était posé **sur la courbe BLEUE**, parce que `g_triangle_pente` lit `G.f` et
+qu'aucun argument ne permet de changer le point de contact. Son A était donc (20 ; 120),
+exactement celui du triangle bleu — d'où les deux « +1 » confondus (`PLACE 3/3`) et le
+« +4 € » écrit par-dessus « +6 € » (`RECOUVREMENT`). ⛔⛔ **Et la voix disait le contraire
+depuis 06:51** : « sur la courbe rouge, à 20 sandwichs, je monte de 4 ». **Les marqueurs
+étaient le symptôme d'une figure qui contredisait sa propre narration**, et c'est
+`RECOUVREMENT` — le garde-fou que le tableau n'écoutait pas — qui a fini par le dire.
+⭐ Remède sans toucher au socle : une poignée d'épisode `snack_cout()` dont `f` est la
+courbe des coûts, même géométrie (donc `c2p` identique), axes jamais ajoutés à la scène,
+**et qui PARTAGE `G.etiquettes`** — ⭐⭐ *deux poignées avec deux registres séparés ne
+verraient pas leurs étiquettes respectives : un garde-fou dédoublé est un garde-fou
+désarmé.*
+
+⭐ Et deux autres leçons du même épisode :
+· `02-idee` a été **zoomé** (x ∈ [17 ; 24], y ∈ [90 ; 150]) parce que l'en-tête du fichier
+  affirmait « le côté vertical est 6 fois plus long que l'horizontal, ce qui se voit très
+  bien » — **vrai du RAPPORT, faux de la TAILLE** : sur la vue d'ensemble les deux côtés
+  mesuraient **0,081 et 0,066** unité Manim, donc le triangle était un POINT. ⭐ Le § 4.1
+  autorise un repère non orthonormé ; **il n'autorise pas une figure invisible.** Zoomé :
+  0,714 et 0,420.
+· le `HORS-FENETRE` de `05-appliquer` a été corrigé en **déplaçant le départ du tracé**
+  (4,0 → 4,8), pas en montant la fenêtre : déplacer le départ ne touche aucune graduation,
+  donc ne réveille pas le `BORD` que E2 avait déjà payé deux fois. ⭐ Et le seuil est
+  **calculé** : `M(x) = 12` s'écrit `0,05x² − 10x + 45 = 0`, racine utile **4,606** ;
+  `M(4,8) = 11,615`. Recalculé ici, exact, ainsi que l'écart maximal recette-coûts (35 € en
+  x = 40) et les croisements (13,54 et 66,46).
+⚠️ **Et une sixième morsure de la même famille, sur celui qui tient cette note** : son
+premier contrôle de ce seuil est tombé faux parce qu'il a pris `0,05x² − 10x + 45` pour
+`M(x)` elle-même au lieu de la forme polynomiale de `M(x) = 12`. **Nommer une source sans
+la relire correctement**, encore.
+
+### ⏳⏳ CE QUI RESTE SUR E2, ET QUI N'EST PAS UNE MESURE
+⛔⛔ **`02-idee` est un écran entièrement REFAIT QUE PERSONNE N'A VU.** Le dry run ne
+produit aucune image, et les six dégagements qu'elle a calculés (400 points par courbe,
+boîtes mesurées dans la police) sont **du calcul, pas de l'œil**. ⭐ Deux étiquettes
+frôlent **leur propre** courbe (« +4 € » à 0,068, « R » à 0,000), ce qui est le rôle de
+`g_etiq_courbe` — liseré noir et `z_index 10` — donc nommé et laissé, pas tu.
+⏳ **Une planche `-ql` des deux écrans `01-situation` et `02-idee` a été AUTORISÉE** à
+`der-e6-e8`, suffixe `-b`, ⛔ **`-ql` seulement, aucun HD, aucun WAV** : elle regarde un
+écran qu'elle vient de refaire, elle ne déverrouille pas l'étape D. Les cinq questions
+posées, à regarder **au ZOOM et pas à la vignette** : le triangle rouge est-il sur la
+courbe rouge ; les quatre étiquettes des deux triangles se lisent-elles séparément ; le
+« +4 € » est-il lisible ; l'écart des deux courbes se voit-il comme une soustraction de
+pentes ; et le « C » de `01-situation` est-il dégagé de « R : 6x ».
+⛔⛔ **SON RAPPORT TOMBERA DANS LE VIDE** (§ 10.8) : va le chercher chez elle.
 
 ### ⛔⛔ ET DEUX INSTRUMENTS JETABLES QUI ONT MENTI, DONT UN QUI A RENDU UN ZÉRO FAUX
 
