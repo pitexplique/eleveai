@@ -279,18 +279,25 @@ export const continuiteTviBank: TutorBankItemV4[] = [
     microId: "tvi_appliquer",
     difficulty: 4,
     theme: "neutral",
-    text: "Explique pourquoi le changement de signe entre f(a) et f(b) est utile pour appliquer le TVI à l’équation f(x) = 0.",
-    format: "open",
-    expected: ["continue", "0", "entre", "f(a)", "f(b)", "solution"],
-    comparator: "contains_keyword",
-    hint: "Si f(a) et f(b) sont de signes opposés, alors 0 est entre les deux valeurs.",
+    // ⛔ 01/12/2026 — c'était « Explique pourquoi… », corrigé au mot-clé.
+    text: "$f$ est continue sur $[1\\,;4]$, avec $f(1) = -3$ et $f(4) = 2$. Que permet de conclure le TVI pour l’équation $f(x) = 0$ ?",
+    format: "qcm",
+    choices: [
+      "Elle a au moins une solution dans $[1\\,;4]$",
+      "Elle a exactement une solution dans $[1\\,;4]$",
+      "Elle n’a aucune solution dans $[1\\,;4]$",
+      "Sa solution est $x = 2{,}5$",
+    ],
+    expected: ["Elle a au moins une solution dans $[1\\,;4]$"],
+    comparator: "mcq_exact",
+    hint: "$f(1)$ et $f(4)$ sont de signes opposés : $0$ est entre les deux.",
     explanation: exp(
-      "Le TVI permet de prouver qu’une fonction continue atteint une valeur intermédiaire.",
-      "Pour résoudre f(x) = 0, on cherche à savoir si 0 est entre f(a) et f(b).",
-      "Si f(a) et f(b) sont de signes opposés, alors 0 est compris entre ces deux valeurs.",
-      "Le changement de signe permet de garantir l’existence d’au moins une solution."
+      "Le TVI : une fonction continue sur $[a\\,;b]$ prend toute valeur comprise entre $f(a)$ et $f(b)$.",
+      "Pour $f(x) = 0$, on vérifie que $0$ est entre $f(1)$ et $f(4)$.",
+      "$f(1) = -3 < 0 < 2 = f(4)$ et $f$ est continue sur $[1\\,;4]$.",
+      "L’équation a au moins une solution dans $[1\\,;4]$ ; sans monotonie, on ne sait pas s’il n’y en a qu’une."
     ),
-    tags: ["terminale-spe", "tvi", "signe", "raisonnement", "open"],
+    tags: ["terminale-spe", "tvi", "signe", "raisonnement", "qcm"],
   },
 
   /* =========================
@@ -383,18 +390,20 @@ export const continuiteTviBank: TutorBankItemV4[] = [
     microId: "tvi_unicite",
     difficulty: 5,
     theme: "neutral",
-    text: "Explique la différence entre prouver l’existence d’une solution et prouver son unicité.",
-    format: "open",
-    expected: ["existence", "unicité", "au moins", "une seule", "solution"],
-    comparator: "contains_keyword",
-    hint: "Existence : il y en a au moins une. Unicité : il n’y en a qu’une.",
+    // ⛔ 01/12/2026 — c'était « Explique la différence… », corrigé au mot-clé.
+    text: "$f$ est continue et strictement croissante sur $[0\\,;2]$, avec $f(0) = -1$ et $f(2) = 3$. Combien l’équation $f(x) = 0$ a-t-elle de solutions sur $[0\\,;2]$ ?",
+    format: "qcm",
+    choices: ["Exactement une", "Au moins deux", "Aucune", "On ne peut pas savoir"],
+    expected: ["Exactement une"],
+    comparator: "mcq_exact",
+    hint: "Existence : le TVI. Unicité : la stricte monotonie.",
     explanation: exp(
-      "Prouver l’existence signifie montrer qu’au moins une solution existe.",
-      "Prouver l’unicité signifie montrer qu’il n’y a pas deux solutions différentes.",
-      "Le TVI permet souvent de prouver l’existence. La stricte monotonie permet souvent de prouver l’unicité.",
-      "Existence signifie au moins une solution ; unicité signifie une seule solution."
+      "Existence : au moins une solution ; unicité : pas deux solutions différentes.",
+      "Le TVI donne l’existence ; la stricte monotonie donne l’unicité.",
+      "$f$ est continue, $f(0) = -1 < 0 < 3 = f(2)$ : au moins une solution ; $f$ strictement croissante : au plus une.",
+      "L’équation a exactement une solution sur $[0\\,;2]$."
     ),
-    tags: ["terminale-spe", "tvi", "unicite", "raisonnement", "open"],
+    tags: ["terminale-spe", "tvi", "unicite", "raisonnement", "qcm"],
   },
 
   /* =========================
@@ -470,18 +479,26 @@ export const continuiteTviBank: TutorBankItemV4[] = [
     microId: "tvi_rediger",
     difficulty: 5,
     theme: "neutral",
-    text: "Rédige une phrase de conclusion TVI pour montrer qu’il existe une solution à f(x) = 0 sur [1 ; 3], sachant que f est continue, f(1) = -2 et f(3) = 5.",
-    format: "open",
-    expected: ["continue", "[1 ; 3]", "0", "entre", "-2", "5", "existe"],
-    comparator: "contains_keyword",
-    hint: "Mentionne la continuité, l’encadrement de 0 et l’existence d’une solution.",
+    // ⛔ 01/12/2026 — c'était « Rédige une phrase… », corrigé au mot-clé : on
+    // choisit désormais LA rédaction juste parmi des rédactions fautives.
+    text: "$f$ est continue sur $[1\\,;3]$, avec $f(1) = -2$ et $f(3) = 5$. Quelle conclusion est correctement rédigée ?",
+    format: "qcm",
+    choices: [
+      "$f$ est continue sur $[1\\,;3]$ et $0$ est compris entre $f(1)$ et $f(3)$, donc il existe au moins un réel $c$ de $[1\\,;3]$ tel que $f(c) = 0$.",
+      "$f(1) < 0$ et $f(3) > 0$, donc il existe un unique réel $c$ de $[1\\,;3]$ tel que $f(c) = 0$.",
+      "$f$ est continue sur $[1\\,;3]$, donc $f(2) = 0$.",
+      "$0$ est compris entre $-2$ et $5$, donc $f$ est continue sur $[1\\,;3]$.",
+    ],
+    expected: ["$f$ est continue sur $[1\\,;3]$ et $0$ est compris entre $f(1)$ et $f(3)$, donc il existe au moins un réel $c$ de $[1\\,;3]$ tel que $f(c) = 0$."],
+    comparator: "mcq_exact",
+    hint: "Une bonne rédaction cite la continuité, l’encadrement de $0$, puis conclut à l’existence.",
     explanation: exp(
-      "Le TVI permet de conclure à l’existence d’une solution lorsqu’une fonction continue atteint deux valeurs encadrant la valeur cherchée.",
-      "On rédige en citant les hypothèses puis la conclusion.",
-      "f est continue sur [1 ; 3], f(1) = -2, f(3) = 5, et 0 est compris entre -2 et 5.",
-      "Donc il existe au moins un réel c dans [1 ; 3] tel que f(c) = 0."
+      "Le TVI conclut à l’existence d’une solution quand une fonction continue prend deux valeurs qui encadrent la valeur cherchée.",
+      "On cite les hypothèses, puis la conclusion — sans parler d’unicité, que rien ne prouve ici.",
+      "$f$ est continue sur $[1\\,;3]$, $f(1) = -2$, $f(3) = 5$, et $0$ est compris entre $-2$ et $5$.",
+      "Donc il existe au moins un réel $c$ dans $[1\\,;3]$ tel que $f(c) = 0$."
     ),
-    tags: ["terminale-spe", "tvi", "redaction", "type_bac", "open"],
+    tags: ["terminale-spe", "tvi", "redaction", "type_bac", "qcm"],
   },
 
   /* =========================
@@ -550,18 +567,25 @@ export const continuiteTviBank: TutorBankItemV4[] = [
     microId: "tvi_defi",
     difficulty: 5,
     theme: "neutral",
-    text: "Explique la méthode complète pour montrer qu’une équation f(x) = 0 admet une unique solution sur un intervalle [a ; b].",
-    format: "open",
-    expected: ["continue", "TVI", "existence", "strictement monotone", "unicité"],
-    comparator: "contains_keyword",
-    hint: "Il faut prouver l’existence puis l’unicité.",
+    // ⛔ 01/12/2026 — c'était « Explique la méthode complète… », corrigé au mot-clé.
+    text: "Pour montrer que l’équation $f(x) = 0$ admet une UNIQUE solution sur $[a\\,;b]$, que faut-il prouver ?",
+    format: "qcm",
+    choices: [
+      "$f$ est continue et strictement monotone sur $[a\\,;b]$, et $0$ est compris entre $f(a)$ et $f(b)$",
+      "$f$ est continue sur $[a\\,;b]$, et $0$ est compris entre $f(a)$ et $f(b)$",
+      "$f$ est strictement monotone sur $[a\\,;b]$, seulement",
+      "$f(a) \\times f(b) > 0$",
+    ],
+    expected: ["$f$ est continue et strictement monotone sur $[a\\,;b]$, et $0$ est compris entre $f(a)$ et $f(b)$"],
+    comparator: "mcq_exact",
+    hint: "Il faut prouver l’existence (TVI) puis l’unicité (stricte monotonie).",
     explanation: exp(
-      "Pour prouver une unique solution, il faut prouver l’existence et l’unicité.",
-      "On utilise souvent le TVI pour l’existence et la stricte monotonie pour l’unicité.",
-      "On montre que f est continue sur [a ; b], que 0 est entre f(a) et f(b), puis que f est strictement monotone.",
-      "On conclut que l’équation f(x) = 0 admet une unique solution sur [a ; b]."
+      "Une unique solution, c’est l’existence ET l’unicité.",
+      "Le TVI donne l’existence ; la stricte monotonie donne l’unicité.",
+      "On montre que $f$ est continue sur $[a\\,;b]$, que $0$ est entre $f(a)$ et $f(b)$, puis que $f$ est strictement monotone.",
+      "Sans la monotonie, il peut y avoir plusieurs solutions ; sans la continuité ou l’encadrement, peut-être aucune."
     ),
-    tags: ["terminale-spe", "tvi", "methode", "type_bac", "open"],
+    tags: ["terminale-spe", "tvi", "methode", "type_bac", "qcm"],
   },
 
   {

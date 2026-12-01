@@ -785,18 +785,26 @@ export const limitesFonctionsBank: TutorBankItemV4[] = [
     microId: "limite_fonction_asymptote",
     difficulty: 4,
     theme: "neutral",
-    text: "Explique la différence entre une asymptote horizontale et une asymptote verticale.",
-    format: "open",
-    expected: ["horizontale", "verticale", "y", "x", "limite"],
-    comparator: "contains_keyword",
-    hint: "L’une a une équation de type y = ℓ, l’autre de type x = a.",
+    // ⛔ 01/12/2026 — c'était « Explique la différence… », corrigé au mot-clé :
+    // un seul mot de la liste suffisait. Un cas chiffré, une réponse.
+    text: "On sait que $\\lim\\limits_{x \\to +\\infty} f(x) = 2$ et $\\lim\\limits_{x \\to 3^+} f(x) = +\\infty$. Quelles asymptotes la courbe de $f$ admet-elle ?",
+    format: "qcm",
+    choices: [
+      "$y = 2$ (horizontale) et $x = 3$ (verticale)",
+      "$x = 2$ (verticale) et $y = 3$ (horizontale)",
+      "$y = 2$ (horizontale) seulement",
+      "$y = 3$ (horizontale) seulement",
+    ],
+    expected: ["$y = 2$ (horizontale) et $x = 3$ (verticale)"],
+    comparator: "mcq_exact",
+    hint: "Limite finie en l’infini : asymptote $y = \\ell$. Limite infinie en $a$ : asymptote $x = a$.",
     explanation: exp(
-      "Une asymptote décrit une droite dont la courbe se rapproche.",
-      "On distingue les limites en l’infini et les limites infinies en un point.",
-      "Une asymptote horizontale a une équation y = ℓ. Une asymptote verticale a une équation x = a.",
-      "L’asymptote horizontale vient d’une limite finie en l’infini ; l’asymptote verticale vient d’une limite infinie en un point."
+      "Une asymptote est une droite dont la courbe se rapproche.",
+      "Limite finie $\\ell$ en $\\pm\\infty$ : asymptote horizontale $y = \\ell$ ; limite infinie en $a$ : asymptote verticale $x = a$.",
+      "$\\lim\\limits_{x \\to +\\infty} f(x) = 2$ donne $y = 2$ ; $\\lim\\limits_{x \\to 3^+} f(x) = +\\infty$ donne $x = 3$.",
+      "La courbe admet l’asymptote horizontale $y = 2$ et l’asymptote verticale $x = 3$."
     ),
-    tags: ["terminale-spe", "limite_fonction", "asymptote", "open"],
+    tags: ["terminale-spe", "limite_fonction", "asymptote", "qcm"],
   },
 
   {
@@ -944,18 +952,20 @@ export const limitesFonctionsBank: TutorBankItemV4[] = [
     microId: "limite_fonction_defi",
     difficulty: 5,
     theme: "neutral",
-    text: "Explique pourquoi, pour calculer une limite de fraction rationnelle en +∞, on regarde souvent les termes de plus haut degré.",
-    format: "open",
-    expected: ["degré", "dominant", "infini", "plus haut", "limite"],
-    comparator: "contains_keyword",
-    hint: "Quand x devient très grand, les termes de plus haut degré dominent les autres.",
+    // ⛔ 01/12/2026 — c'était « Explique pourquoi… », corrigé au mot-clé.
+    text: "En $+\\infty$, on garde les termes de plus haut degré. Que vaut $\\lim\\limits_{x \\to +\\infty} \\dfrac{3x^2 + x - 5}{x^2 + 4}$ ?",
+    format: "qcm",
+    choices: ["$3$", "$+\\infty$", "$-\\dfrac{5}{4}$", "$1$"],
+    expected: ["$3$"],
+    comparator: "mcq_exact",
+    hint: "Quand $x$ devient très grand, $3x^2$ domine en haut et $x^2$ domine en bas.",
     explanation: exp(
-      "Dans un polynôme ou une fraction rationnelle, les puissances de x ne grandissent pas toutes à la même vitesse.",
-      "Quand x tend vers l’infini, les termes de plus haut degré dominent les termes de degré plus faible.",
-      "Par exemple, x² devient beaucoup plus grand que x et qu’une constante.",
-      "C’est pourquoi on étudie les termes dominants pour calculer la limite en l’infini."
+      "Les puissances de $x$ ne grandissent pas toutes à la même vitesse : le terme de plus haut degré domine.",
+      "On factorise par $x^2$ en haut et en bas.",
+      "$\\dfrac{3x^2 + x - 5}{x^2 + 4} = \\dfrac{3 + \\frac{1}{x} - \\frac{5}{x^2}}{1 + \\frac{4}{x^2}}$, qui tend vers $\\dfrac{3}{1} = 3$.",
+      "La limite vaut $3$."
     ),
-    tags: ["terminale-spe", "limite_fonction", "raisonnement", "type_bac", "open"],
+    tags: ["terminale-spe", "limite_fonction", "raisonnement", "type_bac", "qcm"],
   },
 
   {
