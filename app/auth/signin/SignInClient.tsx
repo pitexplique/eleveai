@@ -1031,8 +1031,23 @@ export default function SignInClient({
                       ? T("Nouveau compte : retape ton code", "Nouveau compte : retapez votre code")
                       : etapePin === "choisir"
                         ? T("Confirme ton nouveau code", "Confirmez votre nouveau code")
-                        : "Mon code (6 chiffres)"}
+                        : modeInscription
+                          ? T("Choisis ton code (6 chiffres)", "Choisissez votre code (6 chiffres)")
+                          : "Mon code (6 chiffres)"}
                   </p>
+                  {/* ⭐ 01/12/2026 — À L'INSCRIPTION, ON NE DIT PLUS « SE CONNECTER ».
+                      L'élève qui crée son compte choisit son code puis lisait
+                      « Se connecter », et n'apprenait qu'après qu'il fallait le
+                      retaper. Le chemin ne change pas (un compte qui existe déjà
+                      avec ce code entre directement) : seuls les mots changent. */}
+                  {modeInscription && !etapePin && (
+                    <p className="text-[13px] font-semibold text-emerald-800">
+                      {T(
+                        "Invente 6 chiffres faciles à retenir. Tu les retaperas juste après pour vérifier.",
+                        "Choisissez 6 chiffres faciles à retenir. Vous les retaperez juste après pour vérifier."
+                      )}
+                    </p>
+                  )}
                   {etapePin === "nouveau" && (
                     <p className="text-[11px] text-emerald-700">
                       {T(
@@ -1067,7 +1082,9 @@ export default function SignInClient({
                         ? "Créer mon compte"
                         : etapePin === "choisir"
                           ? "Enregistrer mon code"
-                          : "Se connecter"}
+                          : modeInscription
+                            ? "Continuer"
+                            : "Se connecter"}
                   </button>
 
                   {errorMsg && <p className="text-xs text-red-600">{errorMsg}</p>}

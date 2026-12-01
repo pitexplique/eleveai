@@ -6,7 +6,7 @@
 // (PointsCode). Rien ne change dans la vérification : on remplit seulement
 // la valeur du code.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Props = {
   valeur: string;
@@ -43,8 +43,36 @@ export default function ClavierCode({
     onChange(courant.current);
   };
 
+  // ⭐ 01/12/2026 — LE CLAVIER DE L'ORDINATEUR MARCHE AUSSI. Avant, sur PC, on
+  // ne pouvait taper le code qu'à la souris, touche par touche. Chiffres (rangée
+  // du haut ou pavé), Retour arrière pour effacer, Entrée pour valider. Rien
+  // n'est capté quand on écrit dans un champ (email, code par mail).
+  const boite = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const surTouche = (e: KeyboardEvent) => {
+      if (desactive || e.ctrlKey || e.metaKey || e.altKey) return;
+      const cible = e.target as HTMLElement | null;
+      if (cible && (cible.tagName === "INPUT" || cible.tagName === "TEXTAREA" || cible.isContentEditable)) return;
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        ajouter(e.key);
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        courant.current = courant.current.slice(0, -1);
+        onChange(courant.current);
+      } else if (e.key === "Enter") {
+        // Sans ça, Entrée « cliquerait » la dernière touche touchée à la souris.
+        e.preventDefault();
+        if (courant.current.length >= longueurMax) boite.current?.closest("form")?.requestSubmit();
+      }
+    };
+    window.addEventListener("keydown", surTouche);
+    return () => window.removeEventListener("keydown", surTouche);
+  });
+
   return (
     <div
+      ref={boite}
       className="grid grid-cols-5 gap-2"
       aria-label="Clavier pour taper le code"
     >
