@@ -82,7 +82,7 @@ FILMS['regle']=function(outils){
 
   /* ---------- la scène ---------- */
   const X0=95, PAS=86, YH=330, X=i=>X0+i*PAS;          /* la grande règle (histoire) */
-  const QX0=40, QPAS=62, QYH=360, QX=i=>QX0+i*QPAS;   /* la règle des questions, à gauche */
+  const QX0=57, QPAS=94, QYH=350, QN=6, QX=i=>QX0+i*QPAS;   /* la règle des questions, à gauche : 01/12, agrandie (1 cm = 94 au lieu de 62), 6 cm, elle remplit la zone avant la carte */
   function bureau(c){ c.fillStyle='#6b4423'; c.fillRect(0,560,1056,160); c.fillStyle='#8a5a2b'; c.fillRect(0,560,1056,14); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -97,21 +97,21 @@ FILMS['regle']=function(outils){
       let xa=1; if(enR&&T>=tRamene&&T<tOu) xa=1-douxE(entreE(T,tRamene,tRamene+.9)); else if(enR&&T>=tOu) xa=douxE(entreE(T,tOu,tOu+.7)); if(enR&&T<tRamene) xa=1;
       const l={}; if(!enR){ if(T>=tUnQ2) l[1]=entreE(T,tUnQ2,tUnQ2+.3); if(T>=tSixQ2) l[6]=entreE(T,tSixQ2,tSixQ2+.3); }
       else if(T>=tCinqR2&&T<tOu) l[5]=entreE(T,tCinqR2,tCinqR2+.3);
-      regleLgE(c,QX0,QYH,QPAS,{lueurs:l});
+      regleLgE(c,QX0,QYH,QPAS,{n:QN,lueurs:l});
       if(!enR&&T>=tZeroQ2&&T<tUnQ2+.2){ c.strokeStyle=CRAIE.faux; c.lineWidth=6; c.beginPath(); c.arc(QX(0),QYH+QPAS*.98,QPAS*.45,0,7); c.stroke(); }
-      rubanLgE(c,QX(xa),QX(xa+5),QYH-2,{z:zoom(T,tRuban,.4)});
+      rubanLgE(c,QX(xa),QX(xa+5),QYH-2,{z:zoom(T,tRuban,.4),h:46});
       if(enR&&T>=tCinqR2&&T<tOu) repereLgE(c,QX(5),QYH-60,QYH+16,entreE(T,tCinqR2,tCinqR2+.4),CRAIE.ok);
       if(enR&&T>=tEspaces) tCompte2.forEach((t,k)=>sautLgE(c,QX(1+k),QX(2+k),QYH-40,entreE(T,t-.15,t+.25),String(k+1)));
-      if(!enR&&T>=mq2('Combien')) ecrire(c,'?',QX(8),200,110*zoom(T,mq2('Combien'),.5),CRAIE.jaune);
+      if(!enR&&T>=mq2('Combien')) ecrire(c,'?',QX(3.5),190,120*zoom(T,mq2('Combien'),.5),CRAIE.jaune);
       if(enR&&T>=tCinqR3) ecrire(c,'5 cm',QX(5),640,96*zoom(T,tCinqR3,.5),CRAIE.ok);
       tab.maj(); return; }
     if(T>=q1){ /* la clé du 0 au 4 */
       bureau(c); const enR=T>=r1;
       const l={}; if(!enR&&T>=tZeroQ1) l[0]=entreE(T,tZeroQ1,tZeroQ1+.3); if(enR&&T>=tQuatre1) l[4]=entreE(T,tQuatre1,tQuatre1+.3);
-      regleLgE(c,QX0,QYH,QPAS,{lueurs:l});
-      cleLgE(c,QX(0),QX(4),QYH-2,{z:zoom(T,tCle,.4),h:60});
+      regleLgE(c,QX0,QYH,QPAS,{n:QN,lueurs:l});
+      cleLgE(c,QX(0),QX(4),QYH-2,{z:zoom(T,tCle,.4),h:86});
       if(enR&&T>=tFinit1) repereLgE(c,QX(4),QYH-70,QYH+16,entreE(T,tFinit1,tFinit1+.4),CRAIE.ok);
-      if(!enR&&T>=mq1('Combien')) ecrire(c,'?',QX(7),220,110*zoom(T,mq1('Combien'),.5),CRAIE.jaune);
+      if(!enR&&T>=mq1('Combien')) ecrire(c,'?',QX(5.3),220,120*zoom(T,mq1('Combien'),.5),CRAIE.jaune);
       if(enR&&T>=tQuatre1b) ecrire(c,'4 cm',QX(4),640,96*zoom(T,tQuatre1b,.5),CRAIE.ok);
       tab.maj(); return; }
 
