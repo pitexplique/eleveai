@@ -161,6 +161,39 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         """La marge demandée, plus la respiration de la série (voir `lim_ecrans.py`)."""
         super().attendre_voix(marge=marge + self.RESPIRATION)
 
+    # ⛔⛔⛔ LE GARDE `RAPETISSE`, RECOPIE DU SOCLE PAYSAGE — ET IL MANQUAIT ICI
+    # (01/12/2026). Le socle des paysages a recu ce garde en premier, et le chef
+    # d'orchestre a mesure le trou : les 6 shorts passaient par QUATRE chemins muets
+    # (`t`, `pose`, `entete`, `carte_choix`), donc leur dry run rendait **0
+    # RAPETISSE sur 6 clips** pendant que les 6 paysages en sortaient **66**.
+    # ⭐⭐ Un zero rendu par un socle qui n'a pas le garde ressemble trait pour trait
+    # a un zero rendu par une serie saine. C'est `SERRE` une fois de plus.
+    #
+    # ⚠️⚠️ ET LE PLUS INSTRUCTIF : LA DOCSTRING DE `pose()`, JUSTE EN DESSOUS,
+    # NOMMAIT DEJA LE DANGER — « La reduction est SILENCIEUSE a l'image — c'est elle
+    # qui a fait tomber une question a 19 px dans la serie espace. Quand on l'evite,
+    # on le mesure. » Elle ne le mesurait pas. C'est la TROISIEME docstring de ces
+    # socles qui enonce la regle au-dessus du code qui la viole (`sous()` et `col()`
+    # dans le socle paysage). ⭐ Une note qui enonce une regle ne la fait pas
+    # appliquer, et elle dispense le lecteur suivant de verifier qu'elle l'est.
+    SEUIL_RAPETISSE = 0.85
+
+    def _rapetisse(self, mob, cible, ou, texte=""):
+        """Dire qu'un texte va etre mis a l'echelle, et de combien."""
+        try:
+            large = float(mob.width)
+        except Exception:
+            return
+        if large <= 0:
+            return
+        f = float(cible) / large
+        if f < self.SEUIL_RAPETISSE:
+            extrait = (texte or getattr(mob, "text", "")
+                       or " / ".join(getattr(m, "text", "") for m in
+                                     getattr(mob, "submobjects", [])[:3]))[:46]
+            print(f"RAPETISSE {getattr(self, '_cle_voix', '?')} {ou} "
+                  f"facteur {f:.2f} « {extrait} »", flush=True)
+
     def t(self, texte, fs=30, color=WHITE, larg=LARG):
         for mauvais, bon in self.GLYPHES_INTERDITS.items():
             if mauvais in texte:
@@ -170,6 +203,7 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         t = Text(texte, font_size=fs, color=color)
         t._fs = fs
         if larg and t.width > larg:
+            self._rapetisse(t, larg, "t(larg=)", texte)
             t.scale_to_fit_width(larg)
         return t
 
@@ -179,6 +213,7 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         question à 19 px dans la série espace. Quand on l'évite, on le mesure."""
         mob.move_to(P(0, y))
         if larg and mob.width > larg:
+            self._rapetisse(mob, larg, "pose()")
             mob.scale_to_fit_width(larg).move_to(P(0, y))
         return mob
 
@@ -325,6 +360,13 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
     def entete(self, titre, fs=36):
         """Le titre et l'échelle des ceintures, posés et joués."""
         badge = echelle_ceintures(self.ceinture)
+        # ⛔ PAS de garde `RAPETISSE` ici, ET C'EST MESURE : le badge est une IMAGE
+        # decorative qu'on ajuste VOLONTAIREMENT a 70 % du cadre. Garde, il criait
+        # « facteur 0,37 » sur les SIX shorts, a chaque fois pour un comportement
+        # voulu. ⭐ Un temoin qui crie sur du voulu s'apprend a etre ignore, et il
+        # entraine le lecteur a sauter les 25 lignes qui, elles, portent du texte
+        # devenu plus petit. Le garde sert la LISIBILITE D'UN TEXTE, pas le
+        # redimensionnement d'un decor.
         badge.scale_to_fit_width(config.frame_width * 0.70).move_to(P(0, self.Y_BADGE))
         self.sans_audit(badge)
         t = self.pose(self.t(titre, fs, JAUNE_TITRE, larg=None), self.Y_TITRE)
@@ -349,6 +391,7 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         c = corps if isinstance(corps, Mobject) else self.t(corps, fs, WHITE, larg=None)
         ligne = VGroup(VGroup(rond, l), c).arrange(RIGHT, buff=0.20)
         if ligne.width > largeur - 0.95:
+            self._rapetisse(ligne, largeur - 0.95, f"carte_choix({lettre})")
             ligne.scale_to_fit_width(largeur - 0.95)
         cadre = RoundedRectangle(width=largeur, height=max(0.60, ligne.height + 0.24),
                                  corner_radius=0.12, stroke_color=BLEU_CALCUL,

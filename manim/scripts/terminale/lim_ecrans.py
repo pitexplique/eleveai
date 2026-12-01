@@ -339,7 +339,9 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
             return
         f = float(cible) / large
         if f < self.SEUIL_RAPETISSE:
-            extrait = (texte or getattr(mob, "text", ""))[:46]
+            extrait = (texte or getattr(mob, "text", "")
+                       or " / ".join(getattr(m, "text", "") for m in
+                                     getattr(mob, "submobjects", [])[:3]))[:46]
             print(f"RAPETISSE {getattr(self, '_cle_voix', '?')} {ou} "
                   f"facteur {f:.2f} « {extrait} »", flush=True)
 
@@ -371,6 +373,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
             self._rapetisse(mob, BORD_X - xl, "col()")
             mob.scale_to_fit_width(BORD_X - xl).align_to(P(xl, 0), LEFT)
         if mob.get_bottom()[1] < -1.95 and mob.get_right()[0] > 5.3:
+            self._rapetisse(mob, 5.3 - xl, "col() garde Ti-Margo")
             mob.scale_to_fit_width(5.3 - xl).align_to(P(xl, 0), LEFT)
         return mob
 
@@ -417,6 +420,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
         qu'elle prend la DERNIÈRE image, où d'autres objets recouvrent la collision."""
         mob.move_to(P(0, y)).align_to(P(x0, 0), LEFT)
         if mob.get_right()[0] > xmax:
+            self._rapetisse(mob, xmax - x0, "gauche()")
             mob.scale_to_fit_width(xmax - x0).align_to(P(x0, 0), LEFT)
         return mob
 
@@ -1571,6 +1575,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
         c = corps if isinstance(corps, Mobject) else Text(corps, font_size=fs, color=WHITE)
         ligne = VGroup(VGroup(rond, l), c).arrange(RIGHT, buff=0.25)
         if ligne.width > largeur - 1.15:
+            self._rapetisse(ligne, largeur - 1.15, f"carte_choix({lettre})")
             ligne.scale_to_fit_width(largeur - 1.15)
         cadre = RoundedRectangle(width=largeur, height=max(0.72, ligne.height + 0.28),
                                  corner_radius=0.14, stroke_color=BLEU_CALCUL, stroke_width=3,
