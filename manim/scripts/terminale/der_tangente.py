@@ -340,14 +340,27 @@ class DerTangente(EcransDer):
         # suffirait pas : `graphe()` rend un VGroup(ax, etiq) dont la courbe et les
         # étiquettes sont des ATTRIBUTS, pas des enfants.
         self.play(*self.g_effacer(G), run_time=0.3)
+        # ⛔⛔ LE `xmax` SE MESURE SUR LES CARTES, IL NE SE DEVINE PAS. A 6,2 — la marge
+        # du CADRE et non le bord des cartes — la ligne « A : f(a) dit OÙ elle passe,
+        # pas VERS OÙ elle va » allait jusqu'a x = 845 px et son « va » se posait SUR
+        # le bord bas de la carte A. Mesuré le 01/12 : 12 pixels d'encre rouge dans la
+        # bande des cartes, lignes y 182-193, vus au zoom ×8.
+        # ⚠️⚠️ ET CELUI-LA AVAIT ECHAPPE A MA PREMIERE LECTURE DES 168 ECRANS : a
+        # 854×480 le texte semblait seulement « aller jusqu'au bord ». Un recouvrement
+        # de douze pixels ne se voit pas a cette taille — il se voit au ZOOM, ou se
+        # mesure sur l'image. C'est le seul des 24 ecrans de reponse de la série a
+        # deborder vraiment : les 41 autres `xmax` litteraux sont des candidats qui ne
+        # se realisent pas, parce que `gauche()` ne reduit que si le texte est plus
+        # large. ⭐ Un instrument rend des candidats, la lecture rend des verdicts.
+        xm = min(float(c.get_left()[0]) for c in cartes) - 0.25
         self.au_mot("est le nombre dérivé")
         g0 = self.gauche(self.lettres(self.t("f ′(a) : un NOMBRE", 46, VERT_OK)), 2.1,
-                         xmax=5.4)
+                         xmax=min(5.4, xm))
         self.play(FadeIn(g0, scale=1.15))
 
         self.au_mot("elle dit OÙ passe la tangente")
         g1 = self.gauche(self.t("A : f(a) dit OÙ elle passe, pas VERS OÙ elle va", 28,
-                                ROUGE_ERREUR, larg=10.4), 0.9, xmax=6.2)
+                                ROUGE_ERREUR, larg=10.4), 0.9, xmax=xm)
         self.play(FadeIn(g1))
 
         # ⭐ LA RÉFUTATION PAR UN NOMBRE : sur x²/4 en a = 4, la hauteur vaut 4 et la
@@ -355,14 +368,14 @@ class DerTangente(EcransDer):
         self.au_fin("la hauteur vaut 4 et la pente vaut 2")
         g2 = self.pile_gauche([self.t("sur x²/4,  en a = 4 :", 30),
                                self.t("f(4) = 4   mais   f ′(4) = 2", 32, VERT_OK)],
-                              -0.4, xmax=6.2)
+                              -0.4, xmax=xm)
         self.lettres(g2)
         self.play(FadeIn(g2))
 
         self.au_mot("une fonction là où on attend un nombre")
         g3 = self.pile_gauche([self.t("C : f ′(x) est une FONCTION", 28, ROUGE_ERREUR),
                                self.t("on remplace x par a pour avoir le nombre", 26,
-                                      ROUGE_ERREUR)], -1.9, xmax=6.2)
+                                      ROUGE_ERREUR)], -1.9, xmax=xm)
         self.lettres(g3)
         self.play(FadeIn(g3))
         self.attendre_voix(marge=0.5)

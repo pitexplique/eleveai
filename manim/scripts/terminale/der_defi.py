@@ -517,7 +517,18 @@ class DerDefi(EcransDer):
         # de droite : la figure va à gauche, et les commentaires SOUS elle.
         # ⛔⛔ ET ON EFFACE D'ABORD LE BLOC DE LA QUESTION : il occupe le centre (−4,3),
         # exactement là où la courbe de cet écran va se poser. Voir `question_2`.
-        self.play(*[FadeOut(m) for m in dat_q if m in self.mobjects], run_time=0.3)
+        # ⛔⛔ ON EFFACE LE GROUPE, PAS SES ENFANTS. Première version :
+        # `self.play(*[FadeOut(m) for m in dat_q if m in self.mobjects])` — or itérer
+        # un `VGroup` rend ses ENFANTS, et c'est le GROUPE qui est dans
+        # `self.mobjects` (il a été posé par `self.add(dat)`). Le filtre vidait donc
+        # la liste, et `play()` sans animation lève `ValueError: Called Scene.play
+        # with no animations`. ⭐ Le dry run l'a attrapé — « ECHEC(10 ecrans, attendu
+        # 15) » — et c'est exactement à ça que sert le compte d'écrans : une scène qui
+        # s'arrête au dixième rend un MP4 parfaitement valide, simplement plus court.
+        # ⚠️ e7 porte la même correction et ne l'a PAS payée : là, les objets de la
+        # question sont un tuple de mobjects posés un par un, pas un groupe.
+        if dat_q in self.mobjects:
+            self.play(FadeOut(dat_q), run_time=0.3)
         self.au_mot("il ne change jamais le signe")
         G = self.enveloppe(xr=(-0.3, 10.5), yr=(-0.6, 4.4), centre=(-4.2, 0.80),
                            w=4.0, h=2.6, grad_x=(2, 10), grad_y=(2,))

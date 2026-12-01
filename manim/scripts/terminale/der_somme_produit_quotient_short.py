@@ -94,15 +94,30 @@ class DerSommeProduitQuotientShort(ShortDer):
         # ressemble à une bonne nouvelle.
         # ⭐ Le plancher est donc vérifié ICI, sur le mobject posé, et il CRIE au lieu
         # de rapetisser en silence.
-        PLANCHER = -3.05
+        # ⛔⛔ ET LA PREMIERE CORRECTION A RATE : remonter le bloc l'a fait TOUCHER
+        # celui du dessus (haut −2,34 contre un bas de −2,48 — mesure du dry run).
+        # On ne gagne rien a deplacer un bloc dans une bande trop courte : il faut le
+        # faire TENIR dedans, et dire de combien on l'a reduit.
+        # ⚠️ On ne crie que sous le seuil de LISIBILITE : a moins de 80 %, un texte de
+        # short devient dur a lire sur un telephone, et c'est l'ecran qu'il faut
+        # reecrire, pas le texte qu'il faut rapetisser.
+        PLANCHER, SEUIL_LISIBLE = -3.05, 0.80
         g2 = self.para([("le coin = u ′ × v ′ :", GREY_A),
                         ("ce qu'on JETTE", ROUGE_ERREUR)], -2.72, fs=24)
-        if float(g2.get_bottom()[1]) < PLANCHER:
-            g2.shift(UP * (PLANCHER - float(g2.get_bottom()[1])))
-        if float(g2.get_top()[1]) > float(g.get_bottom()[1]) - 0.06:
-            print(f"BAS short : le bloc remonte à {float(g2.get_top()[1]):.2f} et "
-                  f"touche celui du dessus ({float(g.get_bottom()[1]):.2f})",
-                  flush=True)
+        toit = float(g.get_bottom()[1]) - 0.14
+        dispo = toit - PLANCHER
+        haut = float(g2.height)
+        if haut > dispo > 0:
+            k = dispo / haut
+            g2.scale(k)
+            if k < SEUIL_LISIBLE:
+                print(f"BAS short : bloc reduit a {k:.0%} pour tenir dans "
+                      f"{dispo:.2f} sous {toit:.2f} — sous le seuil de lisibilite",
+                      flush=True)
+            else:
+                print(f"⚠️ bande short : bloc reduit a {k:.0%} pour tenir "
+                      f"dans {dispo:.2f} sous {toit:.2f}", flush=True)
+        g2.shift(DOWN * (float(g2.get_top()[1]) - toit))
         self.lettres(g2)
         self.play(FadeIn(g2), run_time=0.4)
         self.attendre_voix(marge=0.4)

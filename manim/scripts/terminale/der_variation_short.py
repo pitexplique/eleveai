@@ -145,15 +145,37 @@ class DerVariationShort(ShortDer):
         # Résultat, vu à l'image le 01/12 : « B inverse les deux signes » était écrit
         # SUR « un MAXIMUM ». Explication complète dans `der_composee_ecrire_short.py`,
         # même écran — les quatre shorts de la série partageaient la faute.
-        PLANCHER = -2.95
+        PLANCHER, SEUIL_LISIBLE = -2.95, 0.80
 
         def descendre(mob, toit):
-            h = float(mob.get_top()[1])
-            if h > toit:
-                mob.shift(DOWN * (h - toit))
-            if float(mob.get_bottom()[1]) < PLANCHER:
-                print(f"BAS short : le bloc descend à {float(mob.get_bottom()[1]):.2f}, "
-                      f"sous {PLANCHER} — il mordra Ti-Margo", flush=True)
+            """Poser `mob` juste sous `toit`, et le faire TENIR dans la bande qui
+            reste au-dessus de Ti-Margo.
+
+            ⛔⛔ LA PREMIERE VERSION SE CONTENTAIT DE DESCENDRE, et les quatre shorts
+            sont alors passes sous le plancher (−3,18 a −3,48 mesures au dry run) :
+            corriger un encombrement en avait cree un autre, un cran plus bas. ⭐ Le
+            garde a CRIE au lieu de laisser faire, et c'est pour ca qu'il existe.
+            ⭐ La bande sous les cartes est ce qu'elle est : si le bloc n'y tient pas,
+            il faut le REDUIRE. On le fait, et on DIT de combien — un rapetissement
+            silencieux est exactement ce que `sous()` refuse de faire dans le socle
+            paysage, pour la meme raison.
+            ⚠️ Et on ne crie que si la reduction passe sous le seuil de LISIBILITE :
+            a moins de 80 %, un texte de short devient difficile a lire sur un
+            telephone, et c'est alors l'ECRAN qu'il faut reecrire, pas le texte qu'il
+            faut rapetisser."""
+            dispo = toit - PLANCHER
+            haut = float(mob.height)
+            if haut > dispo > 0:
+                k = dispo / haut
+                mob.scale(k)
+                if k < SEUIL_LISIBLE:
+                    print(f"BAS short : bloc reduit a {k:.0%} pour tenir dans "
+                          f"{dispo:.2f} sous {toit:.2f} — sous le seuil de lisibilite",
+                          flush=True)
+                else:
+                    print(f"⚠️ bande short : bloc reduit a {k:.0%} pour tenir "
+                          f"dans {dispo:.2f} sous {toit:.2f}", flush=True)
+            mob.shift(DOWN * (float(mob.get_top()[1]) - toit))
             return mob
 
         bas = min(float(c.get_bottom()[1]) for c in cartes)
