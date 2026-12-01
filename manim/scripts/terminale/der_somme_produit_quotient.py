@@ -31,10 +31,15 @@
 #   garder en tête en relisant ce fichier :
 #   · `demi=` de `g_tangente` est en unités de DONNÉES : un `demi=1` y ferait un trait
 #     de 1 sandwich de large, invisible. Les tangentes de cet écran prennent demi = 9 ;
-#   · le triangle de pente a `dx = 1` (un sandwich) et monte de 6 euros : à cette
-#     échelle le côté vertical est 6 fois plus long que l'horizontal, ce qui se voit
-#     très bien — ⭐ et c'est exactement pourquoi ce socle n'impose PAS
-#     l'orthonormalité (§ 4.1 de la note).
+#   · ⛔⛔ CETTE LIGNE DISAIT UNE CHOSE FAUSSE, ET ELLE A COÛTÉ TROIS MARQUEURS. Elle
+#     affirmait que le triangle de pente de `02-idee` (dx = 1 sandwich, dy = 6 €)
+#     « se voit très bien » parce que son côté vertical est 6 fois plus long que
+#     l'horizontal. C'est vrai du RAPPORT et faux de la TAILLE : sur la vue
+#     d'ensemble, les deux côtés mesuraient 0,081 et 0,066 unité Manim, donc le
+#     triangle était un POINT et ses quatre étiquettes s'empilaient
+#     (`RECOUVREMENT triangle_dy « +4 € »`, deux `PLACE n° 3/3`). ⭐ Le § 4.1
+#     autorise un repère non orthonormé — il n'autorise pas une figure invisible.
+#     `02-idee` a donc sa propre fenêtre, zoomée sur x ∈ [17 ; 24] (voir `snack`).
 #
 # Rendu : bash manim/poste2/dry-derivation.sh e2
 
@@ -91,18 +96,57 @@ class DerSommeProduitQuotient(EcransDer):
 
     # ── 01 ──────────────────────────────────────────────────────────────────
 
-    def snack(self, centre=(-3.30, 0.0), w=5.0, h=4.2):
+    def snack(self, centre=(-3.30, 0.0), w=5.0, h=4.2, xr=(0, 62), yr=(0, 380),
+              pas=(10, 100), grad_x=(20, 40, 60), grad_y=(100, 200, 300)):
         """Le repère du snack : euros en fonction du nombre de sandwichs.
         ⚠️ DEUX courbes dans un seul `graphe` : `graphe` n'en trace qu'une (`G.cf`),
         donc la seconde est ajoutée à la main et INSCRITE dans `G.courbes` — sinon
         `g_effacer` la laisserait à l'écran, ce qui est le piège n° 1 du socle voisin.
+
+        ⭐⭐ LA FENÊTRE EST UN ARGUMENT, ET C'EST UNE CORRECTION MESURÉE (01/12).
+        Les deux écrans qui se servent de ce repère ne regardent pas la même chose :
+        `01-situation` montre les 62 sandwichs de la journée, `02-idee` montre UN
+        sandwich de plus à 20. Sur la vue d'ensemble, un pas de 1 sandwich fait
+        0,081 unité Manim et une montée de 6 € en fait 0,066 : le triangle de pente
+        de `02-idee` était un POINT, et ses quatre étiquettes s'empilaient les unes
+        sur les autres (`RECOUVREMENT triangle_dy « +4 € »` + deux `PLACE n° 3/3`).
+        ⛔ Et l'en-tête de ce fichier affirmait le contraire — « le côté vertical est
+        6 fois plus long que l'horizontal, ce qui se voit très bien ». C'est vrai du
+        RAPPORT, et faux de la TAILLE : 6 fois plus long que presque rien, c'est
+        presque rien. Le § 4.1 autorise un repère non orthonormé, il n'autorise pas
+        une figure invisible.
         """
-        G = self.graphe(RECETTE, (0, 62, 10), (0, 380, 100), fp=lambda x: 6.0,
-                        centre=centre, w=w, h=h, grad_x=(20, 40, 60),
-                        grad_y=(100, 200, 300), trace=(0, 62))
-        G.cout = self.courbe(G.ax, COUT, 0, 62, color=ROUGE_ERREUR)
+        G = self.graphe(RECETTE, (xr[0], xr[1], pas[0]), (yr[0], yr[1], pas[1]),
+                        fp=lambda x: 6.0, centre=centre, w=w, h=h, grad_x=grad_x,
+                        grad_y=grad_y, trace=(xr[0], xr[1]))
+        G.cout = self.courbe(G.ax, COUT, xr[0], xr[1], color=ROUGE_ERREUR)
         G.courbes.append(G.cout)
         return G
+
+    def snack_cout(self, G, xr, yr, centre=(-3.30, 0.0), w=5.0, h=4.2):
+        """⭐⭐ UNE POIGNÉE DONT `f` EST LA COURBE DES COÛTS, pour y poser un triangle
+        de pente. ⛔ Elle existe parce que `g_triangle_pente` et `g_tangente` lisent
+        `G.f` et `G.fp` — la RECETTE ici — et qu'aucun argument ne permet de changer
+        le point de contact. Le triangle « C ′(20) = 4 » se posait donc sur la DROITE
+        BLEUE, au même point que celui de la recette : d'où la collision de leurs
+        étiquettes, et d'où une figure qui contredisait sa propre voix (« Sur la
+        courbe rouge, à 20 sandwichs, je monte de 4 »).
+
+        ⭐ Même géométrie, donc `c2p` identique : le triangle tombe exactement sur la
+        courbe rouge déjà tracée par `snack()`. ⛔ Ses axes ne sont JAMAIS ajoutés à
+        la scène — seule la poignée sert.
+        ⭐⭐ ET ELLE PARTAGE LE REGISTRE D'ÉTIQUETTES DE `G`, ce qui est le point le
+        plus important : `_g_etiq` vérifie les collisions contre `G.etiquettes`, et
+        deux poignées avec deux registres séparés ne verraient pas leurs étiquettes
+        respectives. Un garde-fou dédoublé est un garde-fou désarmé.
+        ⛔ Pas de graduations : celles de `G` sont déjà à l'écran, et les redoubler
+        les ferait se chevaucher elles-mêmes.
+        """
+        Gc = self.graphe(COUT, (xr[0], xr[1], 1), (yr[0], yr[1], 10),
+                         fp=lambda x: 0.1 * float(x) + 2.0, centre=centre, w=w, h=h,
+                         trace=(xr[0], xr[1]))
+        Gc.etiquettes = G.etiquettes
+        return Gc
 
     def situation(self):
         self.clear()
@@ -126,7 +170,19 @@ class DerSommeProduitQuotient(EcransDer):
 
         self.au_fin("et c'est la courbe rouge")
         self.play(Create(G.cout), run_time=0.9)
-        self.play(FadeIn(self.g_etiq_courbe(G, "C", x=56, color=ROUGE_ERREUR,
+        # ⛔⛔ L'ÉTIQUETTE « C » ÉTAIT POSÉE À x = 56, ET LE SOCLE A CRIÉ
+        # `RECOUVREMENT … aucune des 5 places n'est libre` (01/12). La cause n'est pas
+        # le placement, c'est l'ABSCISSE : les deux courbes se croisent à 13,5 et à
+        # 66,5, donc à x = 56 elles sont à 22 € l'une de l'autre, soit 0,24 unité
+        # Manim — et l'étiquette « R : 6x », déjà posée à x = 50, occupait tout le
+        # couloir. Les cinq essais ont échoué, et le socle a posé « C » PAR-DESSUS.
+        # ⚠️ Et rien d'autre ne l'aurait vu : `BORDS=1` surveille ce qui dépasse,
+        # `SERRE` n'existe pas dans ce socle, et un texte écrit sur une courbe est
+        # invisible à tous les instruments.
+        # ⭐ L'écart entre les deux courbes est MAXIMAL en x = 40 (6 − (0,1x + 2) = 0),
+        # où il vaut 35 €. On étiquette donc à x = 34, sous la courbe : l'essai n° 1
+        # passe, et le texte tombe dans la bande libre entre la courbe rouge et l'axe.
+        self.play(FadeIn(self.g_etiq_courbe(G, "C", x=34, color=ROUGE_ERREUR,
                                             dessous=True)), run_time=0.3)
         b2 = self.sous(self.pile([self.t("coûts :", 28, ROUGE_ERREUR),
                                   self.t("C(x) = 0,05x² + 2x + 45", 26,
@@ -160,9 +216,25 @@ class DerSommeProduitQuotient(EcransDer):
         titre = self.titre_ecran("Les deux pentes se soustraient", 34)
         self.play(Write(titre), run_time=0.5)
 
-        G = self.snack()
+        # ⭐⭐ ZOOMÉ SUR LE VINGT-ET-UNIÈME SANDWICH, ET C'EST LA CORRECTION DU 01/12.
+        # Cet écran ne parle pas de la journée de Lucas, il parle d'UN sandwich de
+        # plus à 20 : sa fenêtre est donc celle-là. Mesure du gain, sur les deux
+        # côtés du triangle de pente :
+        #   · vue d'ensemble (62 sandwichs, 380 €) : +1 fait 0,081 unité Manim et
+        #     +6 € en fait 0,066 — un point, dont les étiquettes s'empilaient ;
+        #   · ici (7 sandwichs, 60 €) : +1 fait 0,714 et +6 € fait 0,420. Visible,
+        #     et les quatre étiquettes des deux triangles sont à plus de 0,56 les
+        #     unes des autres, le seuil de `_chevauche` pour ces tailles.
+        # ⭐ Et les deux courbes s'écartent de 15 € en x = 20, soit 1,05 unité : la
+        # soustraction des pentes se VOIT, ce qui est tout le propos de l'écran.
+        XR, YR = (17, 24), (90, 150)
+        G = self.snack(xr=XR, yr=YR, pas=(1, 10), grad_x=(18, 20, 22),
+                       grad_y=(100, 120, 140))
         self.add(G.ax, G.etiq, G.cf, G.cout)
-        self.add(self.g_etiq_courbe(G, "R", x=50))
+        # ⚠️ x = 22,5 et non 50 : 50 est HORS de la fenêtre zoomée, et `_g_etiq`
+        # aurait rejeté ses six essais l'un après l'autre avant de poser l'étiquette
+        # hors cadre — un SVG coupe ce qui dépasse sans un mot.
+        self.add(self.g_etiq_courbe(G, "R", x=22.5))
 
         self.au_fin("la différence des dérivées")
         b1 = self.pile([self.t("B = R − C", 34, VERT_OK),
@@ -183,8 +255,17 @@ class DerSommeProduitQuotient(EcransDer):
         self.lettres(b2)
         self.play(FadeIn(b2))
 
+        # ⛔⛔ CE TRIANGLE ÉTAIT POSÉ SUR LA DROITE BLEUE, ET LA VOIX DIT LE CONTRAIRE :
+        # « Sur la courbe rouge, à 20 sandwichs, je monte de 4 ». `g_triangle_pente`
+        # lit `G.f`, c'est-à-dire la RECETTE, donc son point de contact était
+        # (20 ; 120) — exactement celui du triangle bleu. D'où leurs deux « +1 »
+        # confondus (`PLACE n° 3/3`) et « +4 € » écrit par-dessus « +6 € »
+        # (`RECOUVREMENT`). ⭐ Une collision d'étiquettes était ici le SYMPTÔME d'une
+        # figure fausse, pas un problème de placement : le remède est de poser le
+        # triangle où la voix le dit.
+        Gc = self.snack_cout(G, XR, YR)
         self.au_fin("c'est C prime de 20")
-        self.play(FadeIn(self.g_triangle_pente(G, 20.0, 1.0, pente=4.0,
+        self.play(FadeIn(self.g_triangle_pente(Gc, 20.0, 1.0, pente=4.0,
                                                texte_dx="+1", texte_dy="+4 €",
                                                color=ROUGE_ERREUR, fs=22)),
                   run_time=0.6)
@@ -324,8 +405,21 @@ class DerSommeProduitQuotient(EcransDer):
         # coût moyen est un autre repère — et c'est le même raisonnement que le
         # dézoom de E1 `05-appliquer` : on change la fenêtre, pas la figure.
         M = lambda x: COUT(x) / float(x)
+        # ⛔⛔ LE TRACÉ DÉMARRAIT À 4,0 ET SORTAIT DE LA FENÊTRE : le garde
+        # `HORS-FENETRE` du socle a crié `f(4.00) = 13.45` pour une fenêtre qui monte
+        # à 12 (01/12). Une courbe tronquée reste une courbe, et un SVG coupe ce qui
+        # dépasse sans un mot — c'est exactement le défaut que ce garde existe pour
+        # dire. ⭐ Le seuil est CALCULÉ, pas tâtonné : M(x) = 12 s'écrit
+        # 0,05x² − 10x + 45 = 0, dont la racine utile est x = 4,606. On démarre donc
+        # à 4,8, où M vaut 11,62.
+        # ⛔ Et on ne monte PAS la fenêtre à 14, qui serait l'autre remède : E2 a déjà
+        # payé deux `BORD` sur cet écran et sur `02-idee` parce que les graduations
+        # « 100 / 200 / 300 » partaient à x = −6,80 pour une marge à 6,68 — une
+        # étiquette de 3 caractères ne tient pas là où une de 1 caractère tenait.
+        # Changer la fenêtre, c'est rouvrir cette famille ; déplacer le départ du
+        # tracé ne touche aucune graduation.
         G = self.graphe(M, (0, 62, 10), (0, 12, 2), centre=(-3.45, 0.0), w=5.0, h=4.0,
-                        grad_x=(10, 30, 60), grad_y=(5, 10), trace=(4.0, 62))
+                        grad_x=(10, 30, 60), grad_y=(5, 10), trace=(4.8, 62))
         self.add(G.ax, G.etiq)
         self.au_mot("le coût total divisé par le nombre de sandwichs")
         self.play(Create(G.cf), run_time=0.8)
