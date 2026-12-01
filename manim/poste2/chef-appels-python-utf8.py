@@ -15,12 +15,18 @@ P2 = R / "manim" / "poste2"
 
 # 1. les outils fragiles : un glyphe hors cp1252 dans un print, sans reconfigure
 fragiles = set()
-pys = sorted(P2.glob("*.py"))
+# ⛔ PORTEE ELARGIE le 01/12 : la version d'avant ne lisait que `manim/poste2`, et la
+# chaine des planches appelle `scripts/planche-video.py`. 15 fichiers echappaient donc.
+pys = sorted(P2.glob("*.py")) + sorted((R / "scripts").glob("*.py"))
+illisibles = []
 for p in pys:
     try:
-        src = p.read_text(encoding="utf-8"); arbre = ast.parse(src)
-    except Exception:
-        continue
+        # ⛔⛔ `utf-8-sig` ET NON `utf-8` : un BOM fait echouer `ast.parse` avec une
+        # SyntaxError, et la version d'avant faisait `continue` SANS LE DIRE -- un
+        # fichier saute en silence compte comme un fichier sain. Un de scripts/ en a un.
+        src = p.read_text(encoding="utf-8-sig"); arbre = ast.parse(src)
+    except Exception as e:
+        illisibles.append(f"{p.name} : {e!r}"); continue
     if "stdout.reconfigure" in src:
         continue
     for n in ast.walk(arbre):
@@ -31,7 +37,11 @@ for p in pys:
                         for ch in c.value:
                             try: ch.encode("cp1252")
                             except UnicodeEncodeError: fragiles.add(p.name)
-print(f"outils de manim/poste2 lus : {len(pys)}  |  fragiles (glyphe + pas de reconfigure) : {len(fragiles)}")
+print(f"outils lus (manim/poste2 + scripts) : {len(pys) - len(illisibles)} / {len(pys)}"
+      f"  |  fragiles (glyphe hors cp1252 + pas de reconfigure) : {len(fragiles)}")
+if illisibles:
+    print(f"  ILLISIBLES, donc NON mesures : {len(illisibles)}")
+    for x in illisibles: print("    FAUTE", x)
 
 # 2. les appels ecrits dans les .sh, .ps1 et .md de manim/
 APPEL = re.compile(r"\bpython3?(?:\.exe)?\b([^\n|>&;]*)")

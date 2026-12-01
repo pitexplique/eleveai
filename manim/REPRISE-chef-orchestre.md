@@ -343,3 +343,61 @@ Le réparer demanderait de toucher le flot d'un lot qui sert une série déjà r
   Les 102 sont donc extraits de la **liste du journal de dry run**, jamais de la planche.
 - ⏳ Prédiction de la fille, écrite **avant** de regarder : **7 ou 8 défauts sur 102**, au taux
   de 7,1 % de la dérivation (12 sur 168).
+
+### LA TROISIÈME CAUSE DE `RETARD` : UNE ANCRE POSÉE SUR L'OUVERTURE DE SON ÉCRAN
+
+Le quatrième `RETARD` — celui que la cause de conversion ne portait pas — a sa cause, et
+**son arithmétique ferme**. `e5-lim_asymptote` · `02-idee` :
+- l'ancre vise « Alors regardons de près, et marchons », **position 0 du clip**, et la marque
+  de la position 0 existe bien, **à 0,101 s** — ⭐ **aucune marque ne manque** ;
+- mais entre `dire("02-idee")` et elle, l'écran joue `Write(titre)` **0,5 s** puis
+  `FadeIn(g_fleche_infini)` **0,4 s** — vérifié dans la source ;
+- le bloc demande donc un instant **déjà passé**. Mon compte : **0,80 s**. Le journal :
+  **0,83 s**. L'écart est l'intervalle entre deux animations, que ma lecture statique ne voit
+  pas — ⭐ elle **sous-estime**, et elle le dit.
+
+⭐⭐ **C'est une cause d'ÉCRITURE, pas de conversion, et elle se reproduira toute seule** :
+tout écran qui ouvre par un titre puis une figure, et ancre sur la première phrase de sa voix,
+la refera. Le remède est d'ancrer **plus loin dans la phrase**, ⛔ jamais de raccourcir
+l'ouverture. Bénigne ici (le bloc paraît à l'ouverture de son propre écran) ; **rien n'a été
+changé**, car un churn d'ancres périmerait les planches, et le logarithme **en ligne** porte
+5 `RETARD` de 0,41 à 1,39 s contre 0,34 à 0,99 s ici.
+
+`manim/poste2/chef-ancre-sur-ouverture.py` la compte désormais comme une **classe** :
+**1 seul cas sur 84 clips** dans cette série.
+
+### ⛔⛔ DEUX FOIS, UN DE MES INSTRUMENTS A REGARDÉ MOINS QU'IL NE LE DISAIT
+
+**C'est la leçon du jour appliquée à moi, et elle s'est présentée deux fois en une heure.**
+
+1. `chef-ancre-sur-ouverture.py` annonçait « **84 clips** » — alors que la série en compte
+   **126**. Les 42 manquants sont joués par les **deux socles**, avec un `self.dire(voix)` dont
+   l'argument est une **variable** : hors de portée de toute lecture statique. ⭐ 13 `dire`
+   littéraux par paysage sur 15 clips, 1 par short sur 6. Un « 1 seul cas » annoncé sans ce
+   compte aurait été **un zéro sur les deux tiers du travail**. L'instrument imprime maintenant
+   sa portée, et dit que les 42 autres sont couverts par un instrument de portée
+   **complémentaire** : les journaux de dry run, qui mesurent les 126 à l'exécution et ne
+   signalent **aucun** `RETARD` sur un écran de socle.
+2. `chef-appels-python-utf8.py` ne lisait que `manim/poste2` — or la chaîne des planches appelle
+   **`scripts/planche-video.py`**. **15 fichiers échappaient**, et l'un d'eux porte un **BOM**
+   qui fait échouer `ast.parse` : ⛔ l'instrument faisait `continue` **sans le dire**, et un
+   fichier sauté en silence comptait comme un fichier sain. Corrigé : lecture en `utf-8-sig`,
+   et il **imprime désormais les illisibles**. Remesuré : **119 fichiers lus sur 119**,
+   **50 fragiles**, **345 appels**, **8 exposés** — tous dans des commandes documentées de
+   notes d'autres séries, **0 dans un script exécutable**.
+   - ✅ Et le verdict sur la chaîne en cours : `scripts/planche-video.py` n'a que **2 `print`,
+     sans aucun glyphe hors cp1252**. Son appel en `| tail -2` capture bien ses deux lignes —
+     cet appel-là est sain.
+
+### LA PLANCHE DE CONTACT RATE DES ÉCRANS, ET LE MANQUE N'EST PAS CONSTANT
+Mesuré à l'image par la fille sur ses propres journaux : `e1` **13 sur 15**, `e5` **13 sur 15**,
+mais `e4` **15 sur 15**. ⭐⭐ **Donc on ne peut pas réparer la planche par un meilleur seuil** :
+le manque n'est ni constant ni prévisible. La liste des écrans se prend **dans le journal du
+dry run**, jamais sur la planche — c'est ce que fait `ecrans-limites.sh`.
+
+### ⏳ LA PRÉDICTION DES DÉFAUTS, ÉCRITE AVANT LA PREMIÈRE IMAGE
+`manim/poste2/.prediction-ecrans-limites.txt` (commit `b2f3c8687`) : **7 ou 8 défauts francs sur
+102**, au taux de la dérivation (12 sur 168) ; **en majorité la cause 4** (un texte posé sur une
+figure) ; **zéro de la cause 1** ; **E6 le plus exposé** ; et **les instruments à 0 pendant ce
+temps**. ⭐ Elle y a aussi écrit ce qui la ferait douter d'**elle** plutôt que de la série :
+**0 défaut sur 102**.
