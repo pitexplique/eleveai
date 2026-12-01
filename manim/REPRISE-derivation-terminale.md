@@ -886,6 +886,23 @@ Ce que l'image montre : la droite **bleue** — *sa propre courbe* — passe en 
 **rouge** passe entièrement en dessous et à droite, « un couloir noir franc large d'environ
 la hauteur du R ». Avant, ce même trait coupait le label sur le deux-points.
 
+#### ⭐⭐ ET CELUI QUI TIENT CETTE NOTE A REGARDÉ LES DEUX IMAGES LUI-MÊME
+
+⛔ **Un rapport de fille n'est pas une preuve** (§ 10.6) — et ici la règle mordait
+vraiment, parce qu'aucun compteur ne pouvait la remplacer : **il n'y avait rien à
+remesurer, il n'y avait qu'à regarder.** Les PNG sont dans le scratchpad de `der-e6-e8`,
+hors dépôt, et les deux ont été ouverts ici :
+
+| fichier | heure | ce que j'y vois |
+|---|---|---|
+| `zoom-01-R6x.png` | **08:14**, avant | ⛔ **pire que ce qui avait été rapporté.** Le trait rouge coupe en diagonale exactement sur le deux-points : à ce zoom **on ne lit pas « R : 6x » traversé, on lit « R/6x »** — une fraction. Ce n'était pas « déchiffrable mais pas propre », c'était un autre symbole |
+| `zoom-01b-R.png` | **08:31**, après (source modifiée à 08:29:51) | ✅ le « R » est net et plein ; la courbe **rouge** passe nettement en dessous et à droite, séparée par un couloir noir franc d'environ une hauteur de R ; seule la droite **bleue** — *sa* courbe — touche le glyphe par le coin haut-droit, et le liseré noir se voit autour des lettres |
+
+⭐ **La correction est donc vérifiée par deux paires d'yeux, pas par deux compteurs.**
+⚠️ Et l'avant/après valait mieux que l'après seul : c'est en voyant le « R/6x » qu'on
+mesure ce qu'un défaut invisible à douze familles de marqueurs peut valoir à l'écran.
+
+
 #### L'ÉTAT DE E2, REMESURÉ PAR CELUI QUI TIENT CETTE NOTE
 
 | | | sur combien |
