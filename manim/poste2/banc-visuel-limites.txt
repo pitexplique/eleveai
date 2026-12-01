@@ -1,0 +1,479 @@
+Manim Community v0.21.0
+
+
+
+ECRAN 01-marcheur t=0.00
+
+[12/01/26 19:13:45] INFO     Animation 0 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\2118183852_1251528                         
+
+                             60_3385267092.mp4'                                
+
+PLACE banc marcheur_x « 2,5 » : essai n° 2/4
+
+PLACE banc marcheur_y « 2,6 » : essai n° 3/4
+
+MORPHE pas1 debut=0.600 duree=1.500 milieu=1.350
+
+
+Animation 1: MoveAlongPath(Dot), etc.:   0%|          | 0/23 [00:00<?, ?it/s]
+Animation 1: MoveAlongPath(Dot), etc.:  74%|#######3  | 17/23 [00:00<00:00, 164.96it/s]
+                                                                                       
+[12/01/26 19:13:46] INFO     Animation 1 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_11364251                         
+
+                             33_3311470805.mp4'                                
+
+MORPHE-FIN pas1 fin=2.133
+
+                    INFO     Animation 2 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_38809684                         
+
+                             70_3632786011.mp4'                                
+
+PLACE banc marcheur_x « 2,667 » : essai n° 2/4
+
+PLACE banc marcheur_y « 2,625 » : essai n° 3/4
+
+MORPHE pas2 debut=2.600 duree=1.500 milieu=3.350
+
+
+Animation 3: MoveAlongPath(Dot), etc.:   0%|          | 0/23 [00:00<?, ?it/s]
+Animation 3: MoveAlongPath(Dot), etc.:  70%|######9   | 16/23 [00:00<00:00, 157.28it/s]
+                                                                                       
+                    INFO     Animation 3 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_20214820                         
+
+                             7_764449630.mp4'                                  
+
+MORPHE-FIN pas2 fin=4.133
+
+                    INFO     Animation 4 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_38809684                         
+
+                             70_4029742863.mp4'                                
+
+PLACE banc marcheur_x « 2,75 » : essai n° 2/4
+
+PLACE banc marcheur_y « 2,636 » : essai n° 3/4
+
+MORPHE pas3 debut=4.600 duree=1.500 milieu=5.350
+
+
+Animation 5: MoveAlongPath(Dot), etc.:   0%|          | 0/23 [00:00<?, ?it/s]
+Animation 5: MoveAlongPath(Dot), etc.:  70%|######9   | 16/23 [00:00<00:00, 153.55it/s]
+                                                                                       
+[12/01/26 19:13:47] INFO     Animation 5 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_52294247                         
+
+                             3_1887006656.mp4'                                 
+
+MORPHE-FIN pas3 fin=6.133
+
+                    INFO     Animation 6 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_38809684                         
+
+                             70_3971183037.mp4'                                
+
+MORPHE retour debut=6.600 duree=1.500 milieu=7.350
+
+
+Animation 7: MoveAlongPath(Dot), etc.:   0%|          | 0/23 [00:00<?, ?it/s]
+Animation 7: MoveAlongPath(Dot), etc.:  65%|######5   | 15/23 [00:00<00:00, 141.54it/s]
+                                                                                       
+                    INFO     Animation 7 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_42220071                         
+
+                             23_1071554974.mp4'                                
+
+MORPHE-FIN retour fin=8.133
+
+                    INFO     Animation 8 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_38809684                         
+
+                             70_146347300.mp4'                                 
+
+
+Animation 9: FadeOut(ParametricFunction), etc.:   0%|          | 0/6 [00:00<?, ?it/s]
+                                                                                     
+                    INFO     Animation 9 : Partial     scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_10971324                         
+
+                             73_1574381981.mp4'                                
+
+ECRAN 02-couloir t=9.00
+
+MORPHE couloir-plein debut=9.000 duree=0.600 milieu=9.300
+
+
+Animation 10: FadeIn(VGroup of 2 submobjects):   0%|          | 0/15 [00:00<?, ?it/s]
+Animation 10: FadeIn(VGroup of 2 submobjects):  73%|#######3  | 11/15 [00:00<00:00, 106.08it/s]
+                                                                                               
+[12/01/26 19:13:48] INFO     Animation 10 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_23973270                         
+
+                             59_3198890682.mp4'                                
+
+MORPHE-FIN couloir-plein fin=10.000
+
+                    INFO     Animation 11 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_94161517                         
+
+                             3_968976636.mp4'                                  
+
+
+Animation 12: FadeOut(Polygon):   0%|          | 0/5 [00:00<?, ?it/s]
+                                                                     
+                    INFO     Animation 12 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_28333514                         
+
+                             43_2807421760.mp4'                                
+
+MORPHE couloir-depuis debut=11.133 duree=0.600 milieu=11.433
+
+
+Animation 13: FadeIn(Polygon):   0%|          | 0/15 [00:00<?, ?it/s]
+Animation 13: FadeIn(Polygon): 100%|##########| 15/15 [00:00<00:00, 149.25it/s]
+                                                                               
+                    INFO     Animation 13 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_14665972                         
+
+                             29_2567680267.mp4'                                
+
+MORPHE-FIN couloir-depuis fin=12.133
+
+                    INFO     Animation 14 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_94161517                         
+
+                             3_3516136861.mp4'                                 
+
+
+Animation 15: FadeOut(ParametricFunction), etc.:   0%|          | 0/6 [00:00<?, ?it/s]
+                                                                                      
+[12/01/26 19:13:49] INFO     Animation 15 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_14647538                         
+
+                             03_1483887432.mp4'                                
+
+HORS-FENETRE banc : la courbe sort de [0 ; 4] sur 1/60 points, au pire f(1.20) = 5.00
+
+ECRAN 03-mur t=13.33
+
+MORPHE mur debut=13.333 duree=0.800 milieu=13.733
+
+
+Animation 16: Create(DashedLine), etc.:   0%|          | 0/15 [00:00<?, ?it/s]
+Animation 16: Create(DashedLine), etc.:  73%|#######3  | 11/15 [00:00<00:00, 109.43it/s]
+                                                                                        
+                    INFO     Animation 16 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_62087476                         
+
+                             _3412855323.mp4'                                  
+
+MORPHE-FIN mur fin=14.333
+
+                    INFO     Animation 17 : Partial    scene_file_writer.py:192
+
+                             movie file written in                             
+
+                             'C:\Users\acade\Documents                         
+
+                             \eleveai\eleveai-app\mani                         
+
+                             m\scripts\terminale\media                         
+
+                             -lim-banc\videos\banc_vis                         
+
+                             uel_limites\480p15\partia                         
+
+                             l_movie_files\BancVisuelL                         
+
+                             imites\366519484_40468638                         
+
+                             25_446211098.mp4'                                 
+
+FIN t=15.33
+
+                    INFO     Combining to Movie file.  scene_file_writer.py:952
+
+                    INFO                              scene_file_writer.py:1103
+
+                             File ready at                                     
+
+                             'C:\Users\acade\Document                          
+
+                             s\eleveai\eleveai-app\ma                          
+
+                             nim\scripts\terminale\me                          
+
+                             dia-lim-banc\videos\banc                          
+
+                             _visuel_limites\480p15\B                          
+
+                             ancVisuelLimites.mp4'                             
+
+                                                                               
+
+                    INFO     Rendered BancVisuelLimites            scene.py:290
+
+                             Played 18 animations                              
+
+You are using manim version v0.21.0, but version v0.22.1 is available.
+
+You should consider upgrading via pip install -U manim
+

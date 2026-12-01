@@ -1,0 +1,63 @@
+PREDICTION — le morphe des lectures de `g_marcheur.vers()`
+=========================================================
+Ecrite le 01/12/2026 AVANT le premier rendu, par la fille du socle.
+⛔ Ecrite avant, parce qu'apres coup un chiffre parait toujours normal.
+
+CE QUI EST MESURE
+  `lim_ecrans.py:1019` — `anims.append(Transform(e, n, run_time=run_time))`, ou `e`
+  est l'etiquette de lecture en place et `n` celle du pas suivant. Les textes n'ont
+  PAS le meme nombre de glyphes : « 2 » (1), « 2,5 » (3), « 2,667 » (5), « 2,75 » (4).
+  Les pointillles de projection sont transformes de la meme facon (`DashedLine`).
+
+CE QUE JE PREDIS, ET POURQUOI
+
+1. LE MECANISME. `Transform` appelle `align_data` : le mobject qui a le MOINS de
+   sous-objets recoit des sous-objets VIDES ajoutes a la fin (dupliques au point du
+   dernier). Donc « 2,5 » -> « 2,667 » devrait donner :
+     · 3 glyphes qui se DEFORMENT l'un dans l'autre, deux a deux : 2->2 (identique,
+       immobile), ,->, (identique), 5->6 (deformation reelle) ;
+     · 2 glyphes qui NAISSENT d'un point situe a la fin de « 2,5 », et qui grandissent
+       vers leur place : les « 6 » et « 7 » finaux.
+   ⭐ PREDICTION CHIFFREE : 3 glyphes deformes + 2 glyphes qui grossissent = 5 formes
+   en mouvement a mi-course, dont 2 de taille intermediaire (environ 50 %).
+
+2. LA LISIBILITE A MI-COURSE. Je predis que le nombre n'est PAS lisible a 50 % du
+   morphe, et que c'est NORMAL pour un transitoire. La vraie question n'est pas « est-ce
+   lisible », c'est « est-ce que ca ressemble a un GLITCH » :
+     · le 5->6 a 50 % donne une forme fermee en haut et ouverte en bas : je predis
+       quelque chose qui se lit comme un « 6 » bave ou un « b », pas comme un signe de
+       bug ;
+     · les deux glyphes a 50 % de taille, eux, je predis qu'ils ressemblent a des
+       chiffres ECRASES, et c'est le risque principal : une valeur de maths a moitie
+       dessinee, c'est exactement la forme d'un « 0,4999999 » — un eleve ne sait pas
+       que c'est une animation.
+   ⚠️ Je predis donc le defaut ICI, et nulle part ailleurs.
+
+3. LE DEPLACEMENT SIMULTANE. `_m_etiq` RE-PLACE l'etiquette a chaque pas (la place
+   libre change). Le morphe est donc un morphe ET une translation en meme temps. Je
+   predis un deplacement de l'ordre de 0,2 a 0,6 unite Manim (l'ecart entre deux
+   abscisses du repere), donc visible mais pas spectaculaire.
+
+4. LES POINTILLES. `DashedLine` de longueurs differentes n'a pas le meme NOMBRE de
+   tirets. Je predis que les tirets du plus court se deforment vers ceux du plus long
+   et que des tirets supplementaires naissent d'un point — donc, a mi-course, des
+   tirets de longueurs INEGALES sur la meme ligne. ⚠️ Moins grave qu'un chiffre : un
+   pointille irregulier reste un pointille.
+
+5. LA DUREE. Defaut `run_time=0.8`. Je rends a 1,5 s pour pouvoir viser le milieu sans
+   dependre de la precision de `-ss`. A 0,8 s le milieu dure environ 0,4 s, soit 6
+   images a 15 fps : assez pour qu'un eleve le voie.
+
+6. CE QUE JE PREDIS DE L'ENSEMBLE. Verdict predit : LISIBLE au sens « ce n'est pas un
+   glitch », mais avec UNE reserve — les glyphes qui naissent a 50 % de taille. Si
+   cette reserve se confirme a l'image, le remede que je proposerai (et que je ne
+   ferai PAS sans l'accord de ma mere, parce qu'il change la duree de tous les ecrans
+   qui portent un marcheur) est : effacer puis reposer en DEUX temps au lieu d'un
+   morphe — `FadeOut(e)` puis `FadeIn(n)`, ce qui coute environ +0,2 s par pas.
+
+CE QUE JE NE PREDIS PAS, ET QUE JE VEUX VOIR
+  · si le point violet (`MoveAlongPath`) suit bien la COURBE et non une corde ;
+  · si `g_couloir(depuis=)` se lit comme « a partir d'ici » et non comme une bande
+    coupee par le bord ;
+  · si le mur pointille se distingue de la frontiere `g_frontiere`, qui a le meme
+    style de tirets.
