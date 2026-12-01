@@ -363,6 +363,36 @@ bash manim/poste2/dry-limites.sh --familles # les familles émises vs la table
 RELIRE=1 bash manim/poste2/dry-limites.sh   # recompter sans relancer Manim
 ```
 
+**Les instruments, et ⛔ TOUS avec `-X utf8`** :
+
+```
+python -X utf8 manim/poste2/temps-de-lecture-limites.py       # le debit, MODE PAROLE
+python -X utf8 manim/poste2/temps-de-lecture-limites.py --muet # le MODE REEL (bornes ECRAN)
+python -X utf8 manim/poste2/ancres-limites.py                 # + --etalon
+python -X utf8 manim/poste2/ordre-ancres-limites.py           # + --etalon
+python -X utf8 manim/poste2/verifier-marques-limites.py
+python -X utf8 manim/poste2/fraicheur-limites.py
+python -X utf8 manim/poste2/controler-maths-limites.py
+bash manim/poste2/etalon-dry-limites.sh                        # doit rendre 48/48
+bash manim/poste2/voix-limites-tous-les-wav.sh                 # + --refaire [voix]
+bash manim/poste2/planches-limites.sh tout                     # + shorts | e1 | ...
+bash manim/poste2/ecrans-limites.sh                            # les 126 ecrans, un par un
+```
+
+⛔⛔ **`-X utf8` N'EST PAS DÉCORATIF, ET LE 01/12 L'A PROUVÉ.** `sys.stdout.encoding`
+vaut **cp1252** sur ce poste : un `print` qui porte ⏳ ou ⛔ lève une
+`UnicodeEncodeError` et l'outil **meurt au milieu de son rapport**, par une trace et
+non par un verdict.
+⭐⭐ **Et le piège est dans le SENS de la faute** : ces pictogrammes vivent dans les
+branches qui **annoncent un défaut**. Un outil qui n'a rien à dire survit ; **celui
+qui trouve quelque chose meurt.** Un instrument qui ne peut pas crier sans mourir
+rend donc le même silence qu'un instrument qui n'a rien vu.
+⚠️ Mesuré par le chef : **50 outils sur 101** de `manim/poste2` sont dans ce cas.
+Seul `controler-maths-limites.py` a été corrigé (commit `e18b15ec1`) ; les autres
+servent des séries déjà rendues. ✅ Revérifié par moi après le correctif : il va au
+bout de son rapport **avec `-X utf8` comme sans**, et sort 1 avec ses 12 alarmes.
+⛔ Le drapeau reste la règle : il protège des 50 autres.
+
 ⛔⛔ **Le `--media_dir` est `manim/scripts/terminale/media-lim`**, et il n'est partagé
 avec aucune autre série : deux Manim dans le même `media_dir` corrompent le cache
 texte→SVG (`ParseError: no element found`) et l'épisode sort à 5 écrans sur 15 — un
