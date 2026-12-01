@@ -875,7 +875,10 @@ function genIntervalleVariation() {
         `Une analyste étudie $f(x) = ${F.fx}$${F.dom}. Sur quel intervalle cette fonction est-elle ${demande} ?`,
       ]),
       bon,
-      [bon === bas ? haut : bas, F.I, bon === bas ? droite(-z) : gauche(-z), ferme(z, z + 3)],
+      // ⛔ 01/12/2026 — [z ; z + 3] est INCLUS dans [z ; +∞[ : quand la bonne
+      // réponse était à droite, ce piège était juste aussi. Il prend désormais
+      // l'autre côté de z.
+      [bon === bas ? haut : bas, F.I, bon === bas ? droite(-z) : gauche(-z), bon === bas ? ferme(z, z + 3) : ferme(z - 3, z)],
       expl("$f$ croissante là où $f' \\ge 0$, décroissante là où $f' \\le 0$.", "on étudie le signe de $f'(x)$.", `$f'(x) = ${F.fp}$ s’annule en $${n(z)}$ ; $f$ est ${F.avant} avant, ${F.avant === "croissante" ? "décroissante" : "croissante"} après.`, `$f$ est ${demande} sur ${bon}.`)
     );
   }
@@ -894,8 +897,11 @@ function genIntervalleVariation() {
     ]),
     bon,
     demande === "décroissante"
-      ? [`$]-\\infty\\,;${n(r1)}]$ et $[${n(r2)}\\,;+\\infty[$`, ferme(-r2, -r1), R, droite(r2)]
-      : [ferme(r1, r2), ferme(-r2, -r1), R, droite(r1)],
+      // ⛔ 01/12/2026 — le piège [−r2 ; −r1] tombait parfois DANS la bonne zone
+      // (r1 = 1, r2 = 3 : [−3 ; −1] ⊂ ]−∞ ; 1]) : deux réponses justes. Un
+      // intervalle qui DÉBORDE de chaque côté est toujours faux.
+      ? [`$]-\\infty\\,;${n(r1)}]$ et $[${n(r2)}\\,;+\\infty[$`, ferme(r1 - 1, r2 + 1), R, droite(r2)]
+      : [ferme(r1, r2), ferme(r1 - 1, r2 + 1), R, droite(r1)],
     expl("$f' \\ge 0$ : $f$ croissante ; $f' \\le 0$ : $f$ décroissante.", "un trinôme a le signe de son coefficient $a$ à l’extérieur des racines.", `$f'$ est négative entre $${n(r1)}$ et $${n(r2)}$, positive à l’extérieur.`, `$f$ est ${demande} sur ${bon}.`)
   );
 }

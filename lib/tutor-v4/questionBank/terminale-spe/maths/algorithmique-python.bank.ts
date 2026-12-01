@@ -1132,7 +1132,10 @@ export const algorithmiquePythonBank: TutorBankItemV4[] = [
     choices: [
       "`if x < 0.3:`",
       "`if x == 0.3:`",
-      "`if x > 0.7:` puis échec",
+      // ⛔ 01/12/2026 — c'était « `if x > 0.7:` puis échec » : x > 0,7 a AUSSI
+      // la probabilité 0,3, donc une deuxième bonne réponse. Le vrai piège :
+      // l'inégalité dans le mauvais sens (probabilité 0,7).
+      "`if x > 0.3:`",
       "`if x < 3:`",
     ],
     expected: ["`if x < 0.3:`"],
@@ -1427,7 +1430,7 @@ export const algorithmiquePythonBank: TutorBankItemV4[] = [
     microId: "python_defi",
     difficulty: 4,
     theme: "neutral",
-    text: "Ce programme renvoie le nombre de termes. Que vaut `s` à la fin ?\n\n" + code(["s = 0", "for k in range(1, 101):", "    s = s + k"]),
+    text: "Ce programme additionne des entiers. Que vaut `s` à la fin ?\n\n" + code(["s = 0", "for k in range(1, 101):", "    s = s + k"]),
     format: "short",
     expected: ["5050"],
     comparator: "number_equal",

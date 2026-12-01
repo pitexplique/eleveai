@@ -747,7 +747,8 @@ export const logarithmeBank: TutorBankItemV4[] = [
     theme: "neutral",
     text: "Quelle est la dérivée de $f(x) = \\ln(x^2)$ sur $]0\\,;+\\infty[$ ?",
     format: "qcm",
-    choices: ["$\\dfrac{2}{x}$", "$\\dfrac{2x}{x^2}$", "$\\dfrac{1}{x^2}$", "$\\dfrac{1}{2x}$"],
+    // ⛔ 01/12/2026 — « 2x/x² » était proposé en piège : il VAUT 2/x, deux justes.
+    choices: ["$\\dfrac{2}{x}$", "$2x$", "$\\dfrac{1}{x^2}$", "$\\dfrac{1}{2x}$"],
     expected: ["$\\dfrac{2}{x}$"],
     comparator: "mcq_exact",
     hint: "Avec $u = x^2$, $u' = 2x$, puis simplifie ; ou utilise $\\ln(x^2) = 2\\ln x$.",

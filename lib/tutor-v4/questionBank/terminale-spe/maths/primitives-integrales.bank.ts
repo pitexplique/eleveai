@@ -326,7 +326,8 @@ export const primitivesIntegralesBank: TutorBankItemV4[] = [
     theme: "neutral",
     text: "Quelle est une primitive de $f(x) = 3x^2$ ?",
     format: "qcm",
-    choices: ["$x^3$", "$6x$", "$x^3 + 2$", "$\\dfrac{x^3}{3}$"],
+    // ⛔ 01/12/2026 — « x³ + 2 » était un piège, mais c'est AUSSI une primitive.
+    choices: ["$x^3$", "$6x$", "$x^3 + 2x$", "$\\dfrac{x^3}{3}$"],
     expected: ["$x^3$"],
     comparator: "mcq_exact",
     hint: "Cherche $F$ telle que $F'(x) = 3x^2$.",
@@ -532,10 +533,12 @@ export const primitivesIntegralesBank: TutorBankItemV4[] = [
     generate: () => {
       const half = randomInt(1, 4);
       const a = 2 * half; // coefficient pair → primitive à coefficient entier
-      const correct = `$${half}x^2$`;
+      // « 1x² » ne s'écrit pas : le coefficient 1 disparaît (01/12/2026).
+      const k = half === 1 ? "" : String(half);
+      const correct = `$${k}x^2$`;
       const distracteurs = [
         `$${a}x^2$`,
-        `$${half}x$`,
+        `$${k}x$`,
         `$${a}$`,
       ];
       return {
@@ -547,8 +550,8 @@ export const primitivesIntegralesBank: TutorBankItemV4[] = [
         explanation: exp(
           "Une primitive de $ax$ est $\\dfrac{a}{2}x^2$.",
           `On applique avec $a = ${a}$ : $\\dfrac{${a}}{2} = ${half}$.`,
-          `$(${half}x^2)' = ${a}x$, donc une primitive est $${half}x^2$.`,
-          `Une primitive de $f$ est $F(x) = ${half}x^2$.`
+          `$(${k}x^2)' = ${a}x$, donc une primitive est $${k}x^2$.`,
+          `Une primitive de $f$ est $F(x) = ${k}x^2$.`
         ),
       };
     },
