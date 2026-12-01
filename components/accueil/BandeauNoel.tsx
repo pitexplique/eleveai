@@ -3,26 +3,32 @@
 // 01/12/2026, Frédéric : « ti margo aime les fêtes : fête kaf, Noël, nouvel an, 1er de l'an chinois
 // et aussi pour les musulmans » ; « mes élèves ont adoré le côté fête ». Pensé pour les élèves (la
 // fête), les parents (chaque famille s'y retrouve) et les profs (projetable, mène à un défi de maths).
+// 01/12 soir, Frédéric : « il faut brancher les chips sur les vrais simulateurs ; enlever défi du jour
+// et remplacer par voir toutes les fêtes ». Chaque pastille est donc un lien vers le simulateur de sa
+// fête (Noël → le sapin à décorer) ; sans simulateur (Nouvel An), elle mène au hub /fetes.
 // Le nom du fichier reste BandeauNoel pour ne pas toucher AccueilCeo / AccueilNuage.
 // ⛔ Bleu nuit et or, JAMAIS de bannière rouge sur l'accueil (06/11).
 // ⛔ Une pilule FINE (29/11, « correctif 4 et 5 ») : le produit et la preuve d'abord, la saison ensuite.
 //    Téléphone : titre + dessins des 3 prochaines fêtes ; PC : les 3 prochaines avec leur date.
 // ⛔ Gratuit : rien à vendre ici.
 // Les fêtes viennent de lib/fetes/fetes.ts (le hub /fetes) ; le Nouvel An s'ajoute ici.
-// Le lien : le défi du jour de l'Avent (/noel) jusqu'au 6 janvier, puis le hub /fetes.
 // Il s'éteint seul quand il ne reste plus de fête à moins de 60 jours.
 
 import Link from "next/link";
-import { dernierJourOuvert, noelEnCours } from "@/lib/noel/calendrier";
 import { FETES } from "@/lib/fetes/fetes";
 
-type FeteBandeau = { nom: string; emoji: string; date: Date; quand: string };
+type FeteBandeau = { nom: string; emoji: string; date: Date; quand: string; href: string };
 
 const NOMS_COURTS: Record<string, string> = {
   "fet-kaf": "Fèt Kaf",
   "nouvel-an-chinois": "Nouvel An chinois",
   "aid-el-fitr": "Aïd el-Fitr",
   dipavali: "Dipavali",
+};
+
+/** Les simulateurs qui ne sont pas dans lib/fetes/fetes.ts (Noël : le sapin à décorer). */
+const SIMULATEURS_EN_PLUS: Record<string, string> = {
+  noel: "/simulateur-sapin",
 };
 
 const MOIS = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -48,10 +54,11 @@ function fetesDuBandeau(): FeteBandeau[] {
       date,
       // L'Aïd dépend de la lune : « vers le ».
       quand: `${f.slug.startsWith("aid") ? "vers le " : ""}${jour} ${MOIS[date.getMonth()]}`,
+      href: f.simulateur?.href ?? SIMULATEURS_EN_PLUS[f.slug] ?? "/fetes",
     };
   });
   const annee = enDate(FETES.find((f) => f.slug === "noel")?.date ?? "2026-12-25").getFullYear() + 1;
-  const nouvelAn = { nom: "Nouvel An", emoji: "🎆", date: new Date(annee, 0, 1), quand: "1er janv." };
+  const nouvelAn = { nom: "Nouvel An", emoji: "🎆", date: new Date(annee, 0, 1), quand: "1er janv.", href: "/fetes" };
   return [...depuisLeHub, nouvelAn].sort((x, y) => x.date.getTime() - y.date.getTime());
 }
 
@@ -65,53 +72,52 @@ export default function BandeauNoel() {
     .slice(0, 3);
   if (prochaines.length === 0) return null;
 
-  const avent = noelEnCours(maintenant);
-  const lien = avent ? "/noel" : "/fetes";
-  const action = avent
-    ? dernierJourOuvert(maintenant) < 24
-      ? "Le défi du jour"
-      : "Les 24 défis de Noël"
-    : "Les défis des fêtes";
-
-  const resume = prochaines.map((f) => `${f.nom}, ${f.quand}`).join(" ; ");
-
   return (
-    <Link
-      href={lien}
-      aria-label={`Ti Margo aime les fêtes : ${resume} — ${action}`}
-      className="group mx-auto mt-4 flex w-fit max-w-full items-center gap-2 rounded-full bg-gradient-to-r from-[#0f1d3a] via-[#173469] to-[#0f1d3a] px-4 py-2 text-white shadow-md ring-1 ring-amber-300/60 transition hover:-translate-y-0.5 hover:ring-amber-300 sm:mt-6 sm:gap-3 sm:px-5"
+    <nav
+      aria-label="Ti Margo aime les fêtes"
+      className="mx-auto mt-4 flex w-fit max-w-full items-center gap-2 rounded-full bg-gradient-to-r from-[#0f1d3a] via-[#173469] to-[#0f1d3a] px-4 py-2 text-white shadow-md ring-1 ring-amber-300/60 sm:mt-6 sm:gap-3 sm:px-5"
     >
       <span aria-hidden="true" className="hidden text-xl sm:inline">🎉</span>
       <span className="shrink-0 text-sm font-black text-amber-300 sm:text-base">Ti Margo aime les fêtes</span>
 
       {/* Téléphone et tablette : les dessins seulement (les noms débordaient en 375 px) */}
-      <span aria-hidden="true" className="flex shrink-0 items-center gap-1 text-base lg:hidden">
+      <span className="flex shrink-0 items-center gap-1 text-base lg:hidden">
         {prochaines.map((f, i) => (
-          <span key={f.nom} className={i === 0 ? "rounded-full bg-amber-300/25 px-1" : "opacity-80"}>
+          <Link
+            key={f.nom}
+            href={f.href}
+            aria-label={`${f.nom}, ${f.quand}`}
+            className={"rounded-full px-1 transition hover:bg-amber-300/40 " + (i === 0 ? "bg-amber-300/25" : "opacity-80")}
+          >
             {f.emoji}
-          </span>
+          </Link>
         ))}
       </span>
 
-      {/* PC : les 3 prochaines fêtes, la plus proche en or */}
-      <span aria-hidden="true" className="hidden items-center gap-1.5 lg:flex">
+      {/* PC : les 3 prochaines fêtes, la plus proche en or ; chacune ouvre son simulateur */}
+      <span className="hidden items-center gap-1.5 lg:flex">
         {prochaines.map((f, i) => (
-          <span
+          <Link
             key={f.nom}
+            href={f.href}
             className={
-              "whitespace-nowrap rounded-full px-2.5 py-0.5 text-sm font-bold " +
-              (i === 0 ? "bg-amber-300 text-[#0f1d3a]" : "bg-white/10 text-white/90")
+              "whitespace-nowrap rounded-full px-2.5 py-0.5 text-sm font-bold transition hover:-translate-y-0.5 hover:ring-2 hover:ring-amber-300 " +
+              (i === 0 ? "bg-amber-300 text-[#0f1d3a]" : "bg-white/10 text-white/90 hover:bg-white/20")
             }
           >
             {f.emoji} {f.nom} · {memeJour(f.date, maintenant) ? "aujourd'hui !" : f.quand}
-          </span>
+          </Link>
         ))}
       </span>
 
-      <span aria-hidden="true" className="hidden whitespace-nowrap text-sm font-black sm:inline sm:text-base">
-        {action}
-      </span>
-      <span aria-hidden="true" className="shrink-0 text-lg font-black text-amber-300 transition group-hover:translate-x-1">→</span>
-    </Link>
+      <Link
+        href="/fetes"
+        className="group flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-black hover:text-amber-200 sm:text-base"
+      >
+        <span className="hidden sm:inline">Voir toutes les fêtes</span>
+        <span className="sr-only sm:hidden">Voir toutes les fêtes</span>
+        <span aria-hidden="true" className="text-lg font-black text-amber-300 transition group-hover:translate-x-1">→</span>
+      </Link>
+    </nav>
   );
 }
