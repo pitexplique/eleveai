@@ -1,0 +1,62 @@
+PREDICTION — les durees des 12 voix de la serie « limites de fonctions »
+=========================================================================
+Ecrite le 01/12/2026 vers 20:45, AVANT la premiere synthese vocale, par la session
+qui porte la serie. ⛔ Ecrite AVANT, parce qu'apres coup un chiffre parait toujours
+normal — et parce que celle-ci porte une DECISION qui attend Frederic.
+
+CE QUI EST MESURE, ET CE QUI NE L'EST PAS
+  MESURE (par moi, sur l'etat final des 12 fichiers de voix) : le nombre de mots.
+    12 fichiers lus sur 12, cles dans l'ordre du gabarit (15 et 6), 0 glyphe
+    interdit, 0 « ∞ » dans la voix. Total 12 184 mots.
+  PREDIT (pas mesure) : les durees. L'etalon utilise est 0,411 s par mot, qui vient
+    de 56 mesures faites sur UNE AUTRE SERIE de shorts. ⛔⛔ Un repere ne se
+    transporte pas sans etre remis a l'epreuve : c'est exactement ce qui a fait de
+    la fourchette d'ecart -ql/HD un faux temoin le jour ou elle est passee du
+    paysage au short. Je l'ecris donc comme une PREDICTION, et la mesure sur les
+    WAV reels dira l'ecart.
+
+LES SIX SHORTS, ET LE PLAFOND DE 1 min 58
+  Frederic veut plafonner les shorts a 1 min 58 = 118 s. ⛔ Sa reponse n'etait
+  toujours pas venue quand la serie « derivation » a arrete ses 8 shorts avant le
+  HD, pour ne pas rendre des videos a jeter.
+
+    short                           mots    predit        plafond 118 s
+    terminale-lim-operations-short   283    116 s (1:56)  ✅ sous
+    terminale-lim-reference-short    288    118 s (1:58)  ⚠️ PILE dessus
+    terminale-lim-infini-short       314    129 s (2:09)  ⛔ +11 s
+    terminale-lim-defi-short         370    152 s (2:32)  ⛔ +34 s
+    terminale-lim-point-short        383    157 s (2:37)  ⛔ +39 s
+    terminale-lim-asymptote-short    429    176 s (2:56)  ⛔ +58 s
+
+  ⭐ PREDICTION : 4 shorts sur 6 depassent le plafond, et il manquerait environ
+    142 s a retirer sur un total predit de 848 s. En mots, au meme etalon, cela
+    represente environ 345 mots sur 2 067.
+  ⛔⛔ ET C'EST LA QUE LA REGLE MORD : « on allonge le temps, on ne raccourcit
+    JAMAIS le texte ». Tenir le plafond ne peut donc PAS se faire en coupant des
+    mots sans une decision explicite de Frederic — 616 mots coupes un matin ont
+    fait disparaitre un domaine de l'ENONCE d'une question, invisible a tout
+    instrument. La question monte au chef APRES la mesure reelle, pas avant.
+
+LES SIX PAYSAGES
+    paysage                         mots    predit
+    terminale-lim-operations        1555    639 s (10:39)
+    terminale-lim-reference         1576    648 s (10:48)
+    terminale-lim-infini            1580    649 s (10:49)
+    terminale-lim-asymptote         1728    710 s (11:50)
+    terminale-lim-defi              1767    726 s (12:06)
+    terminale-lim-point             1911    785 s (13:05)
+
+  ⚠️ PREDICTION : total des 12 ≈ 4 157 s + 848 s = 5 005 s, soit environ 1 h 23.
+  ⚠️ Aucun plafond n'a jamais ete demande sur les paysages (ceux de la derivation
+    font 8 min 35 a 10 min 56). Mais E4 `lim_point` a 1 911 mots serait le plus
+    long paysage jamais produit de la maison, et E1 le plus court a 1 555 :
+    PREDICTION d'un ecart de 23 % entre le plus court et le plus long.
+
+CE QUE JE PREDIS SUR L'ETALON LUI-MEME
+  Je predis que 0,411 s/mot SOUS-ESTIME ces voix, parce que cette serie est pleine
+  de nombres et de symboles lus en toutes lettres (« plus l'infini », « x tend vers
+  2 par valeurs superieures »), que le compte de MOTS ne voit pas comme du temps.
+  ⭐ PREDICTION CHIFFREE : la duree reelle sera 0 a 8 % AU-DESSUS du predit, et
+  l'ecart sera PLUS GRAND sur les paysages (plus de limites lues) que sur les
+  shorts. Si la mesure tombe EN DESSOUS du predit, c'est l'etalon qu'il faut
+  refaire, pas la serie.
