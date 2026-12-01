@@ -81,6 +81,44 @@ essai() {
   fi
 }
 
+# ---------------------------------------------------------------- outillage (bis)
+# ⛔⛔ POURQUOI CE SECOND HELPER EXISTE, et c'est une lecon du 01/12 (jour des WAV) :
+# le cas « AUDIT-AVANCE -> compte » attendait le motif litteral « AUDIT-AVANCE 1 ».
+# C'etait juste tant que le journal source en portait ZERO -- et il en portait zero
+# parce qu'il n'y avait AUCUNE marque, etat dans lequel AUDIT-AVANCE est
+# structurellement MUET (`tps[0]` vaut `_debut_voix` sans marques, et `t0` lui est
+# toujours superieur). Le jour des WAV, e1 est passe a 3 et l'etalon a rougi : ce
+# n'etait pas la garde qui avait change, c'etait sa BASE.
+# ⭐⭐ Un etalon qui attend un compte ABSOLU est couple a l'etat de son echantillon.
+# Celui-ci mesure la base sur le journal intact, puis verifie base + 1 apres injection.
+# C'est la meme forme que « devant un zero, demander d'abord sur combien ».
+# $1 = libelle · $2 = la ligne injectee · $3 = la famille · $4 = "e1" ou "s1"
+compte_famille() {   # $1 = sortie de la garde, $2 = famille
+  printf '%s' "$1" | grep -oE "$2 [0-9]+" | head -1 | grep -oE '[0-9]+$'
+}
+essai_incr() {
+  local libelle="$1" ligne="$2" fam="$3" tag="${4:-e1}"
+  # ⚠️ initialises : sous `set -u`, un `local src` NON affecte fait lever
+  # « unbound variable » a la premiere lecture, et le message designe la ligne
+  # du `cp`, pas celle du `case` -- j'ai cherche au mauvais endroit.
+  local src="" dest="" base="" apres=""
+  case "$tag" in
+    e1) src="$SOURCE";   dest="$BANC/e1-der_formules.txt" ;;
+    s1) src="$SOURCE_S"; dest="$BANC/s1-der_formules_short.txt" ;;
+  esac
+  rm -f "$BANC"/*.txt; cp "$src" "$dest"
+  base=$(compte_famille "$(JOURNAUX="$BANC" RELIRE=1 bash "$GARDE" "$tag" 2>&1)" "$fam")
+  printf '%s\n' "$ligne" | cat - "$dest" > "$dest.tmp" && mv "$dest.tmp" "$dest"
+  apres=$(compte_famille "$(JOURNAUX="$BANC" RELIRE=1 bash "$GARDE" "$tag" 2>&1)" "$fam")
+  base="${base:-vide}"; apres="${apres:-vide}"
+  if [ "$apres" = "$((base + 1))" ] 2>/dev/null; then
+    ok=$((ok+1)); printf "  ✅ %s (base %s -> %s)\n" "$libelle" "$base" "$apres"
+  else
+    rate=$((rate+1)); printf "  ⛔ %s -- %s n'a PAS augmente de 1 (base %s, apres %s)\n" \
+      "$libelle" "$fam" "$base" "$apres"
+  fi
+}
+
 echo "====================================================================="
 echo " ETALON DE LA GARDE — les 7 familles qui n'etaient PAS lues avant le 01/12,"
 echo " puis les 5 qui l'etaient, puis les contre-epreuves."
@@ -150,13 +188,35 @@ essai "une famille retiree redevient INCONNUE si elle sort quand meme"   'SERRE 
 essai "RETARD → compté (à lire)" \
   'RETARD 04-question pos 12 : -1.40 s' \
   'RETARD 1'
-essai "AUDIT-AVANCE → compté (à lire)" \
-  'AUDIT-AVANCE 04-question « 5 » (original 5)' \
-  'AUDIT-AVANCE 1'
+essai_incr "AUDIT-AVANCE compte, SA BASE COMPRISE"  \
+  'AUDIT-AVANCE 04-question « 5 » (original 5)'  \
+  'AUDIT-AVANCE'
+essai "AUDIT-AVANCE : l’etat ne bascule PAS en A CORRIGER"  \
+  'AUDIT-AVANCE 04-question « 5 » (original 5)'  \
+  'A CORRIGER' e1 ABSENT
 essai "AUDIT-TARD → compté (informatif, l'état reste OK)" \
   'AUDIT-TARD 03-theoreme « 2 » (original 2)' \
   'A CORRIGER' e1 ABSENT
 
+# ⭐⭐ LES DEUX GARDES « MARQUES », REMIS EN ECHEC LE 01/12 AUX WAV. Ils ne
+# pouvaient pas etre etalonnes avant : « SANS MARQUES » etait l'etat des 16, donc le
+# garde etait desarme et il n'y avait RIEN a voir crier. Maintenant que les 16 portent
+# leurs marques, on peut le voir crier -- et verifier qu'il n'EFFACE PAS le reste de
+# la colonne, ce que ma premiere version faisait en silence.
+essai "SANS MARQUES : la ligne le dit en TETE de l’etat"  \
+  '⚠️ SANS MARQUES (terminale-der-formules) — les au_mot sont ESTIMES'  \
+  'SANS-MARQUES'
+essai "SANS MARQUES : le compte d’ecrans N’EST PAS efface"  \
+  '⚠️ SANS MARQUES (terminale-der-formules) — les au_mot sont ESTIMES'  \
+  'ecr 15/15'
+essai "SANS MARQUES : le recapitulatif le COMPTE, avec son denominateur"  \
+  '⚠️ SANS MARQUES (terminale-der-formules) — les au_mot sont ESTIMES'  \
+  '1 episode[(]s[)] sur 1 SANS MARQUES CHARGEES'
+essai "etat intact : le recapitulatif dit les marques CHARGEES"  \
+  ''  \
+  'marques chargees : 1 episode'
+
+echo
 echo
 echo "--- 3. LE GARDE QUI EMPECHE LE TROU DE SE RECREUSER ---"
 # ⭐⭐ Les deux etalons ci-dessus ne valent que pour les familles qu'on CONNAIT. Le

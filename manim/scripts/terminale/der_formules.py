@@ -71,9 +71,8 @@ RAC = lambda x: float(np.sqrt(max(x, 0.0)))
 class DerFormules(EcransDer):
     nom_voix = "terminale-der-formules"
 
-    # ⏳ Pas de WAV : `fichier_marques` reste None, et la bannière de `dire()` annonce
-    # le repli à chaque rendu — il n'est pas silencieux.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_formules_marques.json"
 
     # ── 00 ──────────────────────────────────────────────────────────────────
 

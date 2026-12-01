@@ -37,7 +37,8 @@ Q02 = (["f(x) = 3x,  g(x) = x + 2.", "Combien vaut  g∘f(1) ?"],
 class DerComposeeEcrireShort(ShortDer):
     nom_voix = "terminale-der-composee-ecrire-short"
 
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_composee_ecrire_short_marques.json"
 
     def construct(self):
         # ── 00 · l'accroche ────────────────────────────────────────────────

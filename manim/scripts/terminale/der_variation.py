@@ -103,9 +103,8 @@ PAR = lambda x: float(x) * float(x) - 4.0 * float(x)
 class DerVariation(EcransDer):
     nom_voix = "terminale-der-variation"
 
-    # ⏳ Pas de WAV : `fichier_marques` reste None, et la bannière de `dire()` annonce
-    # le repli à chaque rendu — il n'est pas silencieux.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_variation_marques.json"
 
     # ── 00 ──────────────────────────────────────────────────────────────────
 

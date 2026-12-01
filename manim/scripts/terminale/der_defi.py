@@ -96,9 +96,8 @@ DEFI = lambda x: (float(x) - 1.0) * float(np.exp(float(x)))
 class DerDefi(EcransDer):
     nom_voix = "terminale-der-defi"
 
-    # ⏳ Pas de WAV : `fichier_marques` reste None, et la bannière de `dire()` annonce
-    # le repli à chaque rendu — il n'est pas silencieux.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_defi_marques.json"
 
     # ── un outil d'ÉPISODE, pas de socle ────────────────────────────────────
 

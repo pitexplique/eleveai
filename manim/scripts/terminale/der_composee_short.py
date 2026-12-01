@@ -55,7 +55,8 @@ class DerComposeeShort(ShortDer):
     nom_voix = "terminale-der-composee-short"
 
     # ⏳ Pas de WAV : la bannière de `dire()` annonce le repli à chaque rendu.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_composee_short_marques.json"
 
     def roues(self, y=1.75):
         """LES DEUX ROUES DU VÉLO — la pédale et la roue arrière, reliées par la

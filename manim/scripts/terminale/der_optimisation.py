@@ -80,9 +80,8 @@ MIN7 = lambda x: float(x) * float(x) - 6.0 * float(x) + 10.0
 class DerOptimisation(EcransDer):
     nom_voix = "terminale-der-optimisation"
 
-    # ⏳ Pas de WAV : `fichier_marques` reste None, et la bannière de `dire()` annonce
-    # le repli à chaque rendu — il n'est pas silencieux.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_optimisation_marques.json"
 
     # ── un outil d'ÉPISODE, pas de socle ────────────────────────────────────
 
@@ -485,6 +484,21 @@ class DerOptimisation(EcransDer):
         # ⭐ LA COURBE ARRIVE MAINTENANT : à l'écran de question elle aurait trié les
         # cartes, ici elle PROUVE. ⛔ Les cartes restent dans la colonne de droite :
         # la figure va à gauche, et les commentaires SOUS elle.
+        # ⛔⛔ L'ORDRE DES DEUX BLOCS SUIT LA VOIX, ET IL ETAIT INVERSE. La voix dit
+        # « On l'annule : deux x moins six egale zero DONNE X EGALE 3 » (pos 146) puis
+        # « parce que LA DERIVEE EST NEGATIVE AVANT 3 et positive apres » (pos 210).
+        # La scene posait le graphe sur la SECONDE et la ligne d'algebre sur la
+        # PREMIERE : arrive a `au_fin("donne x egale 3")`, l'instant etait deja passe
+        # de 4,48 s et la ligne paraissait d'un coup, sans attendre son mot.
+        # ⭐ Mesure par le RETARD du dry run AVEC MARQUES : rien ne le disait avant,
+        # `au_pos` ne crie que `if self._marques()`.
+        # ⚠️ `g1` ne depend pas de `G` (il se place sur ses propres coordonnees), donc
+        # le remonter ne change que son INSTANT, pas sa place a l'ecran.
+        self.au_fin("donne x égale 3")
+        g1 = self.gauche(self.lettres(self.t("f ′(x) = 2x − 6 = 0 :  x = 3", 30,
+                                             ORANGE_RETENUE)), -1.10, xmax=5.8)
+        self.play(FadeIn(g1))
+
         self.au_mot("la dérivée est négative avant 3 et positive après")
         G = self.graphe(MIN7, (-0.5, 5.5, 1), (-0.8, 11.0, 1),
                         fp=lambda x: 2.0 * float(x) - 6.0, centre=(-4.3, 0.75),
@@ -492,11 +506,6 @@ class DerOptimisation(EcransDer):
                         trace=(0.0, 5.0))
         self.play(Create(G.ax), FadeIn(G.etiq), Create(G.cf), run_time=0.8)
         self.play(FadeIn(self.sans_audit(self.bande(G.ax, 0.0, 5.0))), run_time=0.3)
-
-        self.au_fin("donne x égale 3")
-        g1 = self.gauche(self.lettres(self.t("f ′(x) = 2x − 6 = 0 :  x = 3", 30,
-                                             ORANGE_RETENUE)), -1.10, xmax=5.8)
-        self.play(FadeIn(g1))
 
         self.au_fin("et la tangente ambre y est horizontale")
         self.play(Create(self.g_tangente(G, 3.0, demi=1.2)), run_time=0.6)

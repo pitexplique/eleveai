@@ -38,7 +38,8 @@ Q02 = (["La dérivée de x eˣ vaut :"],
 class DerSommeProduitQuotientShort(ShortDer):
     nom_voix = "terminale-der-somme-produit-quotient-short"
 
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_somme_produit_quotient_short_marques.json"
 
     def construct(self):
         # ── 00 · l'accroche ────────────────────────────────────────────────

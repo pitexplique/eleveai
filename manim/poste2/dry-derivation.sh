@@ -211,7 +211,7 @@ compter_journal() {  # $1 = le .txt
 i=0
 # ⭐ `nb_defaut` / `nb_a_lire` cumulent sur TOUS les episodes traverses, pour que le
 # recapitulatif final puisse dire un total et non seulement des lignes.
-nb_defaut=0; nb_a_lire=0; nb_inconnues=0; manquants=0
+nb_defaut=0; nb_a_lire=0; nb_inconnues=0; manquants=0; nb_marques=0
 for couple in "der_formules:DerFormules:15:e1" \
               "der_somme_produit_quotient:DerSommeProduitQuotient:15:e2" \
               "der_composee_ecrire:DerComposeeEcrire:15:e3" \
@@ -281,19 +281,6 @@ for couple in "der_formules:DerFormules:15:e1" \
   etat="OK"
   [ "$code" -ne 0 ] && etat="ECHEC(code $code)"
   [ "$ecrans" -ne "$attendu" ] && etat="ECHEC($ecrans ecrans, attendu $attendu)"
-  # ⏳⏳ SANS MARQUES EST L'ETAT NORMAL DE CETTE SERIE, ET CE GARDE EST DONC INVERSE
-  # PAR RAPPORT A CELUI DONT IL EST RECOPIE. La serie du logarithme avait ses 12 WAV
-  # quand ce script a ete ecrit : « SANS MARQUES » y etait un ECHEC. Ici il n'y a
-  # AUCUN WAV, donc les 16 episodes l'impriment, et le laisser en ECHEC rendrait 16
-  # lignes rouges sur 16 -- un instrument qui crie partout ne se lit plus.
-  # ⛔⛔ A REMETTRE EN ECHEC LE JOUR DES WAV, et dans le meme geste que la pose de
-  # `fichier_marques` : sinon un episode dont on a oublie `fichier_marques` rendrait
-  # avec des `au_mot` ESTIMES, le dry run ne mesurerait plus rien, et rien ne le dirait.
-  [ "${CPT[SANS_MARQUES]}" -ne 0 ] && etat="OK(sans marques)"
-  # ⛔⛔ LA BANNIERE POSITIVE N'EXISTE QUE DANS LE SOCLE PAYSAGE — le socle short
-  # n'imprime QUE la negative. Exiger la positive sur un short sortirait 6 faux ECHEC.
-  # ⏳ Le garde « aucune banniere MARQUES » reste suspendu. ⛔⛔ A REMETTRE AUX WAV.
-  # [ "$attendu" = 15 ] && [ "${CPT[MARQUES]}" -eq 0 ] && etat="ECHEC(aucune banniere MARQUES)"
 
   # ⭐⭐ L'ETAT EST MAINTENANT TIRE DE LA TABLE, PAS D'UNE LISTE RECOPIEE A LA MAIN.
   # C'est la correction de fond du 01/12 : l'ancien etat nommait `absent`, `bords` et
@@ -309,6 +296,38 @@ for couple in "der_formules:DerFormules:15:e1" \
     d_total=$((d_total + CPT[PLACE_BOUT])); }
   [ "$d_total" -ne 0 ] && etat="A CORRIGER($d_detail )"
   nb_defaut=$((nb_defaut + d_total))
+
+  # ✅✅ LES DEUX GARDES « MARQUES », REMIS EN ECHEC LE 01/12/2026 AUX WAV, dans le
+  # MEME GESTE que la pose de `fichier_marques` dans les 16 episodes -- c'est la
+  # condition ecrite au § 9.1 point 3 de la note. Tant qu'il n'y avait aucun WAV,
+  # « SANS MARQUES » etait l'etat normal des 16 et les laisser en ECHEC aurait fait
+  # 16 lignes rouges sur 16 : un instrument qui crie partout ne se lit plus.
+  # ⛔⛔ CE QU'ILS EXISTENT POUR ATTRAPER : un episode dont on a oublie
+  # `fichier_marques` rend avec des `au_mot` ESTIMES au prorata des caracteres. Le dry
+  # run ne mesure alors plus la synchronisation du tout, et SANS CE GARDE rien ne le
+  # dirait -- la ligne sortirait « OK » avec ses 15 ecrans.
+  # ⭐ Ils sont poses APRES « A CORRIGER » a dessein : un journal sans marques ne
+  # mesure RIEN, donc le fait doit se voir en TETE de la colonne -- sans effacer le
+  # reste, voir juste en dessous.
+  # ⭐⭐ L'ETAT SE COMPOSE, IL NE S'ECRASE PAS. Premiere version de ce garde : il
+  # posait `etat=ECHEC(...)` tout court, APRES la ligne « A CORRIGER » -- donc un
+  # episode a la fois sans marques ET avec un RECOUVREMENT ne montrait plus que le
+  # premier. C'est « optimiser une mesure en en cassant une autre » (lecon n° 4 de
+  # la note) : le detail des familles disparaissait de la colonne sans un mot.
+  if [ "${CPT[SANS_MARQUES]}" -ne 0 ]; then
+    etat="SANS-MARQUES+$etat"
+    nb_marques=$((nb_marques+1))
+  # ⛔⛔ LA BANNIERE POSITIVE N'EXISTE QUE DANS LE SOCLE PAYSAGE : `der_ecrans.py`
+  # imprime « MARQUES ... clip(s) cales », `der_ecrans_short.py` n'imprime QUE la
+  # negative. L'exiger sur un short sortirait 8 faux ECHEC.
+  # ⭐⭐ ET CE N'EST PAS UN ANGLE MORT POUR LES SHORTS, parce que la banniere negative
+  # est imprimee par `dire()` au PREMIER ecran : un short dont les 6 ECRAN sont la et
+  # qui ne porte pas « SANS MARQUES » a donc forcement charge ses marques. Le garde
+  # « ecrans != attendu » ci-dessus ferme l'autre moitie (journal tronque).
+  elif [ "$attendu" = 15 ] && [ "${CPT[MARQUES]}" -eq 0 ]; then
+    etat="SANS-BANNIERE+$etat"
+    nb_marques=$((nb_marques+1))
+  fi
 
   l_total=0
   for fam in $FAM_A_LIRE; do l_total=$((l_total + CPT[$fam])); done
@@ -371,6 +390,16 @@ echo "    ⚠️ SERRE a ete RETIREE : aucun socle de cette serie ne l'emet, don
 echo "       acquittait sans rien regarder. Si un socle l'apprend, --familles criera."
 [ "$manquants" -ne 0 ] && echo "⛔⛔ $manquants JOURNAL(AUX) ABSENT(S) : le compte ci-dessous ne porte PAS dessus."
 echo "    ⭐ total sur les $i episode(s) : $nb_defaut defaut(s) franc(s) · $nb_a_lire ligne(s) a lire"
+# ⛔⛔ LE COMPTE DOIT ETRE DIT, PAS SEULEMENT L'ETAT DE LA LIGNE. Un garde qui
+# n'alimente aucun compteur laisse le recapitulatif annoncer « 0 defaut » pendant
+# qu'une ligne est rouge -- c'est la faute du 01/12 sous sa forme la plus pure.
+if [ "$nb_marques" -ne 0 ]; then
+  echo "⛔⛔ $nb_marques episode(s) sur $i SANS MARQUES CHARGEES : leurs au_mot sont ESTIMES,"
+  echo "   ce dry run ne mesure PAS leur synchronisation. Poser `fichier_marques`."
+else
+  echo "    ⭐ marques chargees : $i episode(s) sur $i (0 « SANS MARQUES », et la banniere"
+  echo "      positive presente sur les 8 paysages)"
+fi
 [ "$nb_inconnues" -ne 0 ] && echo "⛔⛔ $nb_inconnues episode(s) portent une FAMILLE INCONNUE — voir les lignes ci-dessus."
 echo
 controle_familles

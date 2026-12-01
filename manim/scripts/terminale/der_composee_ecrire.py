@@ -56,7 +56,8 @@ Q07 = (["Pour x = e, combien valent", "(ln x)²  et  ln(x²) ?"],
 class DerComposeeEcrire(EcransDer):
     nom_voix = "terminale-der-composee-ecrire"
 
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_composee_ecrire_marques.json"
 
     # ── 00 ──────────────────────────────────────────────────────────────────
 
@@ -183,7 +184,16 @@ class DerComposeeEcrire(EcransDer):
 
         # ⭐ LA DÉCOMPOSITION : le geste inverse, et il se montre sur la chaîne.
         self.au_mot("DÉCOMPOSER")
-        self.au_fin("c'est g")
+        # ⛔⛔ n = 2, ET C'EST MESURE : « c'est g » est dans ce clip DEUX fois — pos 36
+        # (« c'est g de f de x », la definition) et pos 545 (« Puis on met a la
+        # puissance 4 : c'est g », la decomposition). `au_fin` prend n = 1 par defaut,
+        # donc la PREMIERE : la chaine se posait a 4,13 s de clip alors que la voix en
+        # etait a 30 s, et `au_pos` n'attend pas un instant deja passe -- la chaine
+        # paraissait sur « DECOMPOSER », 18 s avant son mot.
+        # ⚠️ `au_fin` n'a AUCUN garde d'ambiguite (AMBIGU n'existe que dans
+        # `der_ecrans_short.py`, et seulement sur `au_mot`) : seul le RETARD du dry run
+        # AVEC MARQUES l'a dit, 26,07 s.
+        self.au_fin("c'est g", 2)
         c = self.chaine([("x", "val", WHITE), ("3x + 1", "machine", BLEU_CALCUL),
                          ("u", "val", WHITE), ("u⁴", "machine", VIOLET_ACCENT),
                          ("(3x + 1)⁴", "val", VERT_OK)], y=0.95, x=2.9, larg=6.6)

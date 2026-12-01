@@ -62,7 +62,8 @@ class DerVariationShort(ShortDer):
     nom_voix = "terminale-der-variation-short"
 
     # ⏳ Pas de WAV : la bannière de `dire()` annonce le repli à chaque rendu.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_variation_short_marques.json"
 
     def construct(self):
         # ── 00 · l'accroche ────────────────────────────────────────────────

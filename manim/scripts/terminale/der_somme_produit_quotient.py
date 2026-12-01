@@ -72,7 +72,8 @@ COUT = lambda x: 0.05 * float(x) ** 2 + 2.0 * float(x) + 45.0
 class DerSommeProduitQuotient(EcransDer):
     nom_voix = "terminale-der-somme-produit-quotient"
 
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_somme_produit_quotient_marques.json"
 
     # ── 00 ──────────────────────────────────────────────────────────────────
 

@@ -88,9 +88,8 @@ E3X = lambda x: float(np.exp(3.0 * float(x)))
 class DerComposee(EcransDer):
     nom_voix = "terminale-der-composee"
 
-    # ⏳ Pas de WAV : `fichier_marques` reste None, et la bannière de `dire()` annonce
-    # le repli à chaque rendu — il n'est pas silencieux.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "der_composee_marques.json"
 
     # ── 00 ──────────────────────────────────────────────────────────────────
 
