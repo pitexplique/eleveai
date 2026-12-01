@@ -316,12 +316,26 @@ class PaysageBissectrice6e(PaysageCercle6e):
     Ti-Margo évitée, fin du 26/11, CHAP), ceinture verte (bleue pour bissectrice_defi)."""
     ceinture = "verte"
 
+    def choix2(self, a, b, fs=28):
+        """Un choix sur deux lignes (trop long pour la carte) : recopie de mediatrice_6e_commun.py."""
+        g = VGroup(Text(a, font_size=fs, color=WHITE), Text(b, font_size=fs, color=WHITE)).arrange(
+            DOWN, aligned_edge=LEFT, buff=0.08)
+        for m in g:
+            m._bloc = True
+        return hors_audit(g)
+
     def t(self, *a, **k):
         """Tout texte écrit par la scène reçoit le chapeau sur ses noms d'angle (xOy, xOz…)."""
         return chapeauter(super().t(*a, **k))
 
     def _disposer_q(self, question, choix, phrase):
         r = super()._disposer_q(question, choix, phrase)
+        # (relève 01/12) question longue ou choix sur 2 lignes : « Mets pause » ne descend pas sous -3,2
+        q, cartes, pause = r[1], r[2], r[3]
+        col = VGroup(q, cartes, pause)
+        if pause is not None and len(pause.get_family()) and pause.get_bottom()[1] < -3.2:
+            haut = col.get_top()[1]
+            col.scale((haut + 3.2) / (haut - pause.get_bottom()[1]), about_edge=UP)
         for g in r:
             if isinstance(g, Mobject):
                 for f in g.get_family():

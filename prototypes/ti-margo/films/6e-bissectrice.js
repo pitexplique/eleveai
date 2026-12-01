@@ -36,8 +36,8 @@ function biCodage(c,x,y,d1,d2,r,n=1,coul='#fff'){ const m=(d1+d2)/2; c.strokeSty
 /* L'étiquette d'une mesure sur le milieu de l'angle, à r du sommet, sur un fond sombre */
 function biEtiq(c,txt,x,y,d1,d2,r,taille=54,coul='#fff'){ const [px,py]=biPt(x,y,(d1+d2)/2,r);
   c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(txt).width;
-  c.fillStyle='rgba(11,17,32,.82)'; c.beginPath(); c.roundRect(px-w/2-10,py-taille*.62,w+20,taille*1.15,10); c.fill();
-  ecrire(c,txt,px-w/2,py+taille*.36,taille,coul,'left'); }
+  c.fillStyle='rgba(11,17,32,.82)'; c.beginPath(); c.roundRect(px-w/2-10,py-taille*.58,w+20,taille*1.15,10); c.fill();
+  ecrire(c,txt,px-w/2,py,taille,coul,'left'); }
 /* Le sommet : un point rouge (et sa lettre) */
 function biSommet(c,x,y,nom='',dx=-34,dy=40){ c.fillStyle=BI_SOMMET; c.beginPath(); c.arc(x,y,11,0,7); c.fill(); if(nom) ecrire(c,nom,x+dx,y+dy,48,BI_SOMMET); }
 /* Un texte qui s'écrit au fil de la voix : étapes [[instant, texte], …] ; centré sur sa forme finale */

@@ -345,12 +345,16 @@ class AngleRelations6e(PaysageBissectrice6e):
         e2 = etiq_angle("150°", o, 15, 165, 1.3, 28, ANG2_C)
         e4 = etiq_angle("150°", o, 195, 345, 1.3, 28, ANG2_C)
         self.play(FadeIn(l3[1], shift=UP * 0.1), FadeIn(e2), FadeIn(e4), run_time=0.4)
-        self.au_mot("30, 150")
+        self.au_mot("30, 150", 2)
         l4 = self.ligne([("30,", ANG1_C), ("150,", ANG2_C), ("30", ANG1_C), ("et 150.", ANG2_C)], 40, buff=0.25)
         self.col(l4, -0.85, xl)
-        self.play(FadeIn(l4[0]), FadeIn(l4[1]), run_time=0.3)
+        self.play(FadeIn(l4[0]), run_time=0.2)
+        self.au_mot("150", 2)
+        self.play(FadeIn(l4[1]), run_time=0.2)
         self.au_mot("30 et 150")
-        self.play(FadeIn(l4[2]), FadeIn(l4[3]), run_time=0.3)
+        self.play(FadeIn(l4[2]), run_time=0.2)
+        self.au_mot("150", 3)
+        self.play(FadeIn(l4[3]), run_time=0.2)
         self.attendre_voix()
 
     # ── 09 : ce que tu as appris ────────────────────────────────────────────
@@ -360,7 +364,7 @@ class AngleRelations6e(PaysageBissectrice6e):
         fig = VGroup(croix(o, 50, 1.6), quatre(o, 50, 0.7, 0.4), Dot(o, radius=0.08, color=SOMMET))
         lignes = self.finale_gauche(fig, textes=[
             ("Adjacents : même sommet", "et un côté commun."),
-            ("Supplémentaires :", "180° à eux deux."),
+            ("Supplémentaires : 180°", "à eux deux."),
             ("Opposés par le sommet :", "face à face, et de même mesure.")],
             fs=32, xl=-2.4)
         self.add(fig)

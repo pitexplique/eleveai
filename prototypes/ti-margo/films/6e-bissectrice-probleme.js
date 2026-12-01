@@ -82,7 +82,7 @@ FILMS['probleme']=function(outils){
     ...suiteDe(f,60,60,[a4('À toi : la bissectrice d’un angle'),a4('fait 45 degrés avec un côté.')],[a4('Combien mesure l’angle ?')],[a4('Réponds en commentaire !')])
   ];
   qd('Question !');
-  const phraseQ=[qd('La bissectrice fait 70 degrés'),qd('avec un bord. De combien'),qd('l’éventail est-il ouvert ?')];
+  const phraseQ=[qd('La bissectrice fait 70°'),qd('avec un bord. De combien'),qd('l’éventail est-il ouvert ?')];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   dr.jusque('70'); const rep=[dr('70 degrés, c’est une moitié.')];
   const tq=k=>mq(k)-q;
@@ -91,7 +91,7 @@ FILMS['probleme']=function(outils){
   const mini=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
     `<path d="M120 220 L232 179 A120 120 0 0 0 8 179 Z" fill="#e64980"/><line x1="120" y1="220" x2="120" y2="80" stroke="${BI_BISSEC}" stroke-width="6"/>`+
     `<text x="272" y="168" font-family="Segoe UI" font-weight="800" font-size="110" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
-  poserMiniature(outils,acc+1,'Moitié de 70° :<br>l’éventail fait ?'+PARI,mini);
+  poserMiniature(outils,acc+1,'Bissectrice à 70° :<br>l’éventail fait ?'+PARI,mini);
   return { clips,FIN,titre:'L’éventail',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,ouv,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:0,tBon:tA-r,

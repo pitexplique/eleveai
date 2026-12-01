@@ -42,7 +42,7 @@ FILMS['construire']=function(outils){
       tab.maj(); return; }
     if(T<q){ /* l'angle de 100°, la demi-droite tracée à 45°, puis les mesures 45 / 55 */
       angle(c);
-      if(T>=t100&&T<tm45){ biSecteur(c,CO_X,CO_Y,0,100,130,BI_A1,.3); biEtiq(c,'100°',CO_X,CO_Y,0,100,215,58*zoom(T,t100,.4),BI_A1); }
+      if(T>=t100&&T<tm45){ biSecteur(c,CO_X,CO_Y,0,100,130,BI_A1,.3); biEtiq(c,'100°',CO_X,CO_Y,70,100,215,58*zoom(T,t100,.4),BI_A1); }
       if(T>=t100){ ecrire(c,'Angle :',CO_XR,130,64,CRAIE.gris); ecrire(c,'100°',CO_XR,235,100,BI_A1); }
       if(T>=t45){ biDemi(c,CO_X,CO_Y,45,CO_L,u(T,t45,.6),'#fff',10); ecrire(c,'Toujours 45° ?',CO_XR-20,370,56*zoom(T,t45,.4),CRAIE.jaune); }
       if(T>=tm45){ biSecteur(c,CO_X,CO_Y,0,45,190,BI_A1,.35); biEtiq(c,'45°',CO_X,CO_Y,0,45,280,56*zoom(T,tm45,.4),BI_A1); }
@@ -77,7 +77,7 @@ FILMS['construire']=function(outils){
     ...suiteDe(f,60,60,[PH(m4,'À toi : un angle mesure 150 degrés.',[0,1,2,3,4,5,7])],[a4.saute(8)('À combien de degrés de chaque côté'),a4('passe sa bissectrice ?')],[a4('Réponds en commentaire !')])
   ];
   qd('Question !');
-  const phraseQ=[qd('Pour un angle de 100 degrés,'),qd('où tracer la bissectrice ?')];
+  const phraseQ=[qd('Pour un angle de 100°,'),qd('où tracer la bissectrice ?')];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   dr.jusque('La'); const rep=[dr('La bissectrice coupe l’angle en deux.')];
   const tq=k=>mq(k)-q;

@@ -75,7 +75,7 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         self.play(LaggedStart(*[FadeIn(x, scale=0.6) for x in fr], lag_ratio=0.12), run_time=1.0)
         self.au_mot("sur la bissectrice")
         a1, a2 = angle_marque(o, 0, 45, 1.4, n=1), angle_marque(o, 45, 90, 1.4, n=1)
-        lab = self.t("sur la bissectrice", 34, BISSEC_C).move_to(P(4.4, 2.0))
+        lab = self.t("sur la bissectrice", 30, BISSEC_C).move_to(P(4.55, 2.9))
         self.play(FadeIn(a1), FadeIn(a2), FadeIn(lab, shift=DOWN * 0.1), run_time=0.5)
         self.attendre_voix()
 
@@ -188,13 +188,13 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
     def ecran_question1(self):
         self.clear()
         self.add_mascotte()
-        o, L = P(-5.5, 0.15), 2.6
+        o, L = P(-5.4, 0.15), 3.0
         cx, cy, cz = demi(o, 0, L, COTE, 6), demi(o, 64, L, COTE, 6), demi(o, 32, L, BISSEC_C, 6)
         so = sommet_pt(o, "O", DL, 26)
         lx, ly, lz = (lettre_cote(o, 0, L, "x", 26, cote=-1), lettre_cote(o, 64, L, "y", 26),
                       lettre_cote(o, 32, L, "z", 26, BISSEC_C))
-        a1 = angle_marque(o, 0, 32, 1.4, EGAL_C, 0.35, n=1)
-        e1 = etiq_angle("32°", o, 0, 32, 2.05, 24, EGAL_C)
+        a1 = angle_marque(o, 0, 32, 1.3, EGAL_C, 0.35, n=1)
+        e1 = etiq_angle("32°", o, 0, 32, 1.85, 26, EGAL_C)
         qm = hors_audit(Text("?", font_size=40, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o, 32, 0.75))
 
         def h0(sc):
@@ -207,8 +207,8 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
             sc.play(FadeIn(qm, scale=1.3), run_time=0.3)
 
         def apres(sc):
-            a2 = angle_marque(o, 32, 64, 1.4, EGAL_C, 0.35, n=1)
-            e2 = etiq_angle("32°", o, 32, 64, 2.05, 24, EGAL_C)
+            a2 = angle_marque(o, 32, 64, 1.3, EGAL_C, 0.35, n=1)
+            e2 = etiq_angle("32°", o, 32, 64, 1.85, 26, EGAL_C)
             sc.play(FadeIn(a2), FadeIn(e2), FadeOut(qm), run_time=0.4)
 
         self.question_cercle("05-question", "05b-reponse",
@@ -235,7 +235,7 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         l1 = self.bloc(["Quand on connaît", "une moitié,"], 36)
         self.col(l1, 2.1, xl)
         m = angle_marque(o, 0, 35, 1.7, EGAL_C, 0.4, n=1)
-        lm = etiq_angle("une moitié", o, 0, 35, 2.7, 26, EGAL_C)
+        lm = etiq_angle("une moitié", o, 0, 35, 3.15, 24, EGAL_C)
         self.play(FadeIn(l1[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("une moitié")
         self.play(FadeIn(l1[1], shift=UP * 0.1), FadeIn(m), FadeIn(lm), run_time=0.4)
@@ -269,7 +269,7 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         dr_ = Line(pp(o, 180, 2.4), pp(o, 0, 2.4), color=COTE, stroke_width=6)
         so = sommet_pt(o, "O", DOWN, 26)
         a = angle_marque(o, 0, 180, 0.7, ANG1_C, 0.2)
-        e180 = etiq_angle("180°", o, 0, 180, 1.2, 24, ANG1_C)
+        e180 = etiq_angle("180°", o, 135, 135, 1.25, 24, ANG1_C)  # (pas sur la bissectrice)
         b = demi(o, 90, 2.3, BISSEC_C, 7)
 
         def h0(sc):
@@ -306,7 +306,7 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         xl = 0.4
         self.au_mot("Dans une vieille maison")
         l1 = self.bloc(["Une vieille maison :", "la frise est sur la", "bissectrice du coin."], 34, GRAY_B)
-        self.col(l1, 2.3, xl)
+        self.col(l1, 1.95, xl)
         self.play(FadeIn(dec[0]), FadeIn(dec[1]), FadeIn(l1[0], shift=UP * 0.1), run_time=0.45)
         self.au_mot("Adam pose la frise")
         self.play(FadeIn(l1[1], shift=UP * 0.1), LaggedStart(*[FadeIn(x) for x in dec[2]], lag_ratio=0.1), run_time=0.6)
@@ -323,7 +323,7 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         self.au_mot("Combien mesure le coin")
         q = self.bloc(["Combien mesure le coin ?", "Est-ce un angle droit ?"], 36, JAUNE_TITRE)
         self.col(q, -0.4, xl)
-        qm = etiq_angle("?", o, 0, 110, 0.75, 36, JAUNE_TITRE)
+        qm = etiq_angle("?", o, 82.5, 82.5, 1.25, 36, JAUNE_TITRE)  # (pas sur la frise)
         self.play(FadeIn(q[0], shift=UP * 0.1), FadeIn(qm, scale=1.3), run_time=0.4)
         self.au_mot("Est-ce un angle droit")
         self.play(FadeIn(q[1], shift=UP * 0.1), run_time=0.35)
@@ -352,7 +352,7 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         self.col(l3, 0.35, xl)
         self.play(FadeIn(l3[0], scale=1.2), run_time=0.3)
         self.au_mot("110 degrés")
-        e2 = etiq_angle("110°", o, 0, 110, 0.75, 28, ANG1_C)
+        e2 = etiq_angle("110°", o, 82.5, 82.5, 1.3, 26, ANG1_C)  # (pas sur la frise)
         self.play(FadeIn(l3[1], shift=UP * 0.1), FadeIn(e2, scale=1.3), run_time=0.35)
         self.insister(l3[1], 1.15, 0.25)
         self.au_mot("Ce n'est pas un angle droit")

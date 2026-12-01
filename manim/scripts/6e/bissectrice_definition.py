@@ -185,11 +185,11 @@ class BissectriceDefinition6e(PaysageBissectrice6e):
     def ecran_question1(self):
         self.clear()
         self.add_mascotte()
-        o, L = P(-3.8, 0.25), 2.25
+        o, L = P(-3.6, 0.0), 2.7
         c1, c2 = demi(o, 0, L, COTE, 6), demi(o, 120, L, COTE, 6)
         so = sommet_pt(o, "", fs=26)
         a = angle_marque(o, 0, 120, 0.7, ANG1_C, 0.2)
-        e120 = etiq_angle("120°", o, 0, 120, 1.35, 28, ANG1_C)
+        e120 = etiq_angle("120°", o, 90, 90, 1.45, 28, ANG1_C)  # (au-dessus du pli : pas sur la bissectrice)
         b = demi(o, 60, L, BISSEC_C, 7)
 
         def h0(sc):
@@ -266,7 +266,7 @@ class BissectriceDefinition6e(PaysageBissectrice6e):
         a1 = angle_marque(o, 0, 35, 1.25, ANG1_C, 0.3)
         a2 = angle_marque(o, 35, 80, 0.95, ANG2_C, 0.3)
         e1 = etiq_angle("35°", o, 0, 35, 1.95, 24, ANG1_C)
-        e2 = etiq_angle("45°", o, 35, 80, 1.75, 24, ANG2_C)
+        e2 = etiq_angle("45°", o, 35, 80, 1.5, 24, ANG2_C)
 
         def h0(sc):
             sc.play(Create(cx), Create(cz), FadeIn(so), FadeIn(lx), FadeIn(lz), FadeIn(a1), FadeIn(e1), run_time=0.4)
@@ -281,7 +281,7 @@ class BissectriceDefinition6e(PaysageBissectrice6e):
                              ["L'angle xOz mesure 35°,", "l'angle zOy mesure 45°.", "[Oz) est-elle la bissectrice",
                               "de l'angle xOy ?"],
                              [self.choix("oui, elle est à l'intérieur"), self.choix("oui, elle part de O"),
-                              self.choix("non, 35 et 45 sont différents")], 2,
+                              self.choix2("non, 35 et 45", "sont différents")], 2,
                              ["Une bissectrice donne", "deux angles égaux.", "Ici, 35° et 45° :",
                               "ce n'est pas la bissectrice."],
                              -0.65, mot_q="L'angle", hooks={0: h0, 1: h1}, autres_r=apres)

@@ -197,31 +197,31 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
     def ecran_question1(self):
         self.clear()
         self.add_mascotte()
-        o, L = P(-4.7, 0.2), 2.4
+        o, L = P(-4.4, 0.0), 2.8
         c1, c2 = demi(o, 0, L, COTE, 6), demi(o, 70, L, COTE, 6)
         so = sommet_pt(o, "O", DL, 26)
         lx = lettre_cote(o, 0, L, "x", 26, cote=-1)
         a = angle_marque(o, 0, 70, 0.75, ANG1_C, 0.2)
         e70 = etiq_angle("70°", o, 0, 70, 1.4, 26, ANG1_C)
-        rp = rapporteur(o, 1.75)
-        qm = hors_audit(Text("?", font_size=40, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o, 35, 2.35))
+        rp = rapporteur(o, 2.0)
+        qm = hors_audit(Text("?", font_size=40, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o, 35, 2.6))
 
         def h0(sc):
             sc.play(Create(c1), Create(c2), FadeIn(so), FadeIn(lx), FadeIn(a), FadeIn(e70), run_time=0.4)
 
         def h2(sc):
-            sc.play(FadeIn(rp), FadeIn(qm), run_time=0.4)
+            sc.play(FadeIn(rp), FadeIn(qm), FadeOut(e70), run_time=0.4)  # (70° pas sous les graduations)
 
         def apres(sc):
-            rep = repere(o, 35, 1.85)
+            rep = repere(o, 35, 2.1)
             b = demi(o, 35, L, BISSEC_C, 7)
             e35 = etiq_angle("35°", o, 0, 35, 1.45, 24, EGAL_C)
-            sc.play(FadeOut(qm), FadeOut(e70), FadeOut(a), Create(rep), run_time=0.35)
-            sc.play(Create(b), FadeIn(e35), run_time=0.4)
+            sc.play(FadeOut(qm), FadeOut(a), Create(rep), run_time=0.35)
+            sc.play(Create(b), FadeIn(e35), FadeOut(rp), run_time=0.4)
 
         self.question_cercle("05-question", "05b-reponse",
                              ["L'angle xOy mesure 70°.", "Pour tracer sa bissectrice",
-                              "au rapporteur, à combien de", "degrés de Ox place-t-on le repère ?"],
+                              "au rapporteur, à combien", "de degrés de Ox", "place-t-on le repère ?"],
                              [self.choix("70°"), self.choix("35°"), self.choix("140°")], 1,
                              ["La bissectrice est", "au milieu de l'angle :", "70 ÷ 2 = 35°."],
                              -0.45, couper={2: ("70 ÷ 2", "= 35°.")}, mot_q="L'angle",
@@ -243,6 +243,7 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
                    Dot(og, radius=0.09, color=SOMMET))
         self.au_mot("45 degrés, c'est seulement")
         l2 = self.ligne([("45° :", EGAL_C), ("seulement pour un angle droit.", WHITE)], 32)
+        l2.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
         gauche(l2, -6.2, 1.35)
         bg = demi(og, 45, 3.0, BISSEC_C, 7)
         eg = etiq_angle("45°", og, 0, 45, 1.9, 28, EGAL_C)
@@ -253,7 +254,8 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
         e120 = etiq_angle("120°", od, 0, 120, 1.0, 28, ANG1_C)
         faux = DashedLine(od, pp(od, 45, 3.0), color=ROUGE_ERREUR, stroke_width=6, dash_length=0.14)
         l3 = self.ligne([("Pour 120° :", ANG1_C), ("c'est 60°.", VERT_OK)], 32)
-        gauche(l3, 0.6, 1.35)
+        l3.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+        gauche(l3, 1.2, 1.35)
         self.play(Create(d), FadeIn(e120), FadeIn(l3[0], shift=UP * 0.1), run_time=0.45)
         self.play(Create(faux), run_time=0.35)
         barre = Cross(stroke_color=ROUGE_ERREUR, stroke_width=6).scale(0.25).move_to(pp(od, 45, 2.2))
@@ -297,7 +299,7 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
 
         self.question_cercle("07-question", "07b-reponse",
                              ["On plie la feuille", "pour que Ox tombe sur Oy.", "Que représente le pli ?"],
-                             [self.choix("la bissectrice de l'angle xOy"), self.choix("un côté de l'angle"),
+                             [self.choix2("la bissectrice", "de l'angle xOy"), self.choix("un côté de l'angle"),
                               self.choix("la médiatrice de l'angle")], 0,
                              ["Le pli pose un côté", "sur l'autre. Les deux", "angles se superposent :",
                               "ils sont égaux."],
@@ -319,27 +321,27 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
         xl = 0.4
         self.au_mot("Louise fait un cadre")
         l1 = self.bloc(["Un cadre en triangle", "équilatéral :"], 34, GRAY_B)
-        self.col(l1, 2.25, xl)
+        self.col(l1, 1.9, xl)
         self.play(FadeIn(cadre), FadeIn(l1, shift=UP * 0.1), run_time=0.6)
         self.au_mot("chaque coin mesure")
         l2 = self.ligne([("chaque coin mesure", WHITE), ("60°.", ANG1_C)], 34)
-        self.col(l2, 1.2, xl)
+        self.col(l2, 0.85, xl)
         coins = VGroup(angle_marque(a, 0, 60, 0.7, ANG1_C, 0.3), angle_marque(b, 120, 180, 0.7, ANG1_C, 0.3),
                        angle_marque(c, 240, 300, 0.7, ANG1_C, 0.3))
         self.play(FadeIn(l2, shift=UP * 0.1), FadeIn(coins), run_time=0.45)
         self.au_mot("Elle coupe chaque baguette")
         l3 = self.bloc(["Elle coupe sur la", "bissectrice du coin."], 34, BISSEC_C)
-        self.col(l3, 0.2, xl)
+        self.col(l3, -0.15, xl)
         coupe = DashedLine(pp(a, 30, -0.3), pp(a, 30, 1.6), color=BISSEC_C, stroke_width=6, dash_length=0.12)
         self.play(FadeIn(l3[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("sur la bissectrice")
         self.play(FadeIn(l3[1], shift=UP * 0.1), Create(coupe), run_time=0.45)
         self.au_mot("Quel angle de coupe")
         q = self.t("Quel angle de coupe ?", 40, JAUNE_TITRE)
-        self.col(q, -0.85, xl)
+        self.col(q, -1.15, xl)
         qm = etiq_angle("?", a, 0, 30, 1.55, 40, JAUNE_TITRE)
         self.play(FadeIn(q, shift=UP * 0.1), FadeIn(qm, scale=1.3), run_time=0.45)
-        self.pause_defi(y=-1.85)
+        self.pause_defi(y=-2.05)
 
     def ecran_correction(self):
         self.ecran("08b-correction", 0.65)
@@ -350,7 +352,7 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
         xl = 0.4
         self.au_mot("La bissectrice partage")
         l1 = self.bloc(["La bissectrice partage", "le coin en deux :"], 36)
-        self.col(l1, 2.2, xl)
+        self.col(l1, 1.95, xl)
         coupe = demi(a, 30, 2.3, BISSEC_C, 7)
         self.play(FadeIn(l1[0], shift=UP * 0.1), Create(coupe), run_time=0.4)
         self.au_mot("le coin en deux")

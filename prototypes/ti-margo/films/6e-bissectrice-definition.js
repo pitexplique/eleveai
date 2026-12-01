@@ -85,7 +85,7 @@ FILMS['definition']=function(outils){
     ...suiteDe(f,60,60,[a4('À toi : une part de tarte'),a4('fait 60 degrés.')],[a4('On la coupe sur sa bissectrice.')],[a4('Combien mesure chaque morceau ?')],[a4('Réponds en commentaire !')])
   ];
   qd('Question !');
-  const phraseQ=[qd('Pour partager l’angle de 80 degrés'),qd('en deux parts égales,'),qd('combien faut-il pour chacun ?')];
+  const phraseQ=[qd('Pour partager l’angle de 80°'),qd('en deux parts égales,'),qd('combien faut-il pour chacun ?')];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   dr.jusque('Il'); const rep=[dr('Il faut couper sur la bissectrice.')];
   const tq=k=>mq(k)-q;

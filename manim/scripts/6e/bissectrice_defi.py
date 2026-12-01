@@ -209,7 +209,7 @@ class BissectriceDefi6e(PaysageBissectrice6e):
         e2 = etiq_angle("50°", o, 50, 100, 2.25, 28, EGAL_C)
         self.play(FadeIn(l2, shift=UP * 0.1), FadeOut(e100), Create(b), FadeIn(e1), FadeIn(e2), run_time=0.5)
         self.au_mot("On tourne la demi-droite")
-        l3 = self.bloc(["On tourne la", "demi-droite de 10° :"], 34)
+        l3 = self.bloc(["On tourne la demi-droite", "de 10° :"], 34)
         self.col(l3, 0.85, xl)
         self.play(FadeIn(l3[0], shift=UP * 0.1), FadeOut(e1), FadeOut(e2), run_time=0.3)
         self.au_mot("de 10 degrés")
@@ -238,7 +238,7 @@ class BissectriceDefi6e(PaysageBissectrice6e):
     def ecran_question1(self):
         self.clear()
         self.add_mascotte()
-        o, L = P(-3.9, 0.3), 2.3
+        o, L = P(-3.8, 0.0), 2.9
         fig = VGroup(demi(o, 0, L, COTE, 6), demi(o, 120, L, COTE, 6), Dot(o, radius=0.08, color=SOMMET))
         a = angle_marque(o, 0, 120, 0.7, ANG1_C, 0.2)
         e120 = etiq_angle("120°", o, 0, 120, 1.25, 24, ANG1_C)
@@ -261,7 +261,7 @@ class BissectriceDefi6e(PaysageBissectrice6e):
 
         self.question_cercle("05-question", "05b-reponse",
                              ["Un angle mesure 120°.", "On trace sa bissectrice,", "puis la bissectrice",
-                              "d'une des deux moitiés.", "Combien mesure", "le plus petit angle ?"],
+                              "d'une des deux moitiés.", "Le plus petit angle ?"],
                              [self.choix("60°"), self.choix("40°"), self.choix("30°")], 2,
                              ["120 ÷ 2 = 60,", "puis 60 ÷ 2 = 30°."],
                              -0.65, couper={0: ("120 ÷ 2", "= 60,"), 1: ("puis 60 ÷ 2", "= 30°.")},
@@ -275,11 +275,11 @@ class BissectriceDefi6e(PaysageBissectrice6e):
         gauche(tit, -6.2, 3.05)
         self.play(Write(tit), run_time=0.35)
         og = P(-5.9, -2.6)
-        a = VGroup(demi(og, 0, 3.3), demi(og, 70, 3.3), Dot(og, radius=0.09, color=SOMMET))
+        a = VGroup(demi(og, 0, 3.3), demi(og, 70, 2.8), Dot(og, radius=0.09, color=SOMMET))
         self.au_mot("La bissectrice partage un angle")
         l1 = self.bloc(["La bissectrice", "partage un angle."], 34, BISSEC_C)
         l1.move_to(P(-4.0, 1.7))
-        b = demi(og, 35, 3.5, BISSEC_C, 8)
+        b = demi(og, 35, 3.3, BISSEC_C, 8)
         self.play(FadeIn(l1[0], shift=UP * 0.1), Create(a), run_time=0.45)
         self.play(FadeIn(l1[1], shift=UP * 0.1), Create(b), FadeIn(angle_marque(og, 0, 35, 1.3, n=1)),
                   FadeIn(angle_marque(og, 35, 70, 1.3, n=1)), run_time=0.5)
@@ -290,11 +290,11 @@ class BissectriceDefi6e(PaysageBissectrice6e):
         sg = VGroup(Line(A, B, color=WHITE, stroke_width=7), Dot(A, radius=0.08), Dot(B, radius=0.08))
         self.play(FadeIn(l2[0], shift=UP * 0.1), Create(sg), run_time=0.45)
         M = (A + B) / 2
-        med = Line(M + DOWN * 1.2, M + UP * 1.8, color=DIAM_C, stroke_width=7)
+        med = Line(M + DOWN * 1.2, M + UP * 1.55, color=DIAM_C, stroke_width=7)
         self.play(FadeIn(l2[1], shift=UP * 0.1), Create(med), Create(coin_droit(M, 0, 90, 0.3, DIAM_C)), run_time=0.5)
         self.au_mot("La bissectrice est une demi-droite")
         l3 = self.bloc(["une demi-droite", "qui part du sommet"], 28, BISSEC_C)
-        l3.move_to(P(-4.0, 0.7))
+        l3.move_to(P(-3.7, 0.75))
         self.play(FadeIn(l3[0], shift=UP * 0.1), Indicate(b, color=BISSEC_C), run_time=0.4)
         self.au_mot("qui part du sommet")
         self.play(FadeIn(l3[1], shift=UP * 0.1), run_time=0.3)
@@ -312,9 +312,9 @@ class BissectriceDefi6e(PaysageBissectrice6e):
     def ecran_question2(self):
         self.clear()
         self.add_mascotte()
-        o, L = P(-5.4, 0.3), 2.5
+        o, L = P(-5.5, 0.1), 2.9
         fig = VGroup(demi(o, 0, L, COTE, 6), demi(o, 80, L, COTE, 6), Dot(o, radius=0.08, color=SOMMET))
-        e80 = etiq_angle("80°", o, 0, 80, 0.85, 22, ANG1_C)
+        e80 = etiq_angle("80°", o, 60, 60, 1.3, 22, ANG1_C)  # (pas sur la bissectrice)
         b = demi(o, 40, L, BISSEC_C, 6)
         b2 = demi(o, 40, L, WHITE, 6)
 
@@ -330,15 +330,16 @@ class BissectriceDefi6e(PaysageBissectrice6e):
             a2 = angle_marque(o, 30, 80, 1.25, ANG2_C, 0.35)
             f1 = etiq_angle("30°", o, 0, 30, 2.15, 22, ANG1_C)
             f2 = etiq_angle("50°", o, 30, 80, 1.95, 22, ANG2_C)
-            sc.play(FadeOut(e80), FadeIn(a1), FadeIn(a2), FadeIn(f1), FadeIn(f2), run_time=0.45)
+            sc.play(FadeOut(e80), FadeIn(a1), FadeIn(a2), FadeIn(f1), FadeIn(f2), run_time=0.25)
 
         self.question_cercle("07-question", "07b-reponse",
                              ["La bissectrice d'un angle", "de 80° tourne de 10°.", "Que deviennent",
                               "les deux angles ?"],
                              [self.choix("30° et 50°"), self.choix("40° et 40°"), self.choix("50° et 50°")], 0,
-                             ["Avant : 40 et 40.", "Un angle perd 10,", "l'autre gagne 10 :",
+                             ["Avant : 40 et 40.", "On tourne de 10 :", "un angle perd 10,", "l'autre gagne 10 :",
                               "30° et 50°. Toujours 80."],
-                             -0.55, mot_q="La bissectrice", hooks={1: h0, 2: h1}, autres_r=apres)
+                             -0.55, couper={3: ("l'autre gagne", "10 :")}, sans_audit=(2,),
+                             mot_q="La bissectrice", hooks={1: h0, 2: h1}, autres_r=apres)
 
     # ── 08 : le défi (trois plis) ───────────────────────────────────────────
     def ecran_defi(self):
@@ -406,7 +407,7 @@ class BissectriceDefi6e(PaysageBissectrice6e):
         l3 = self.ligne([("2", BLEU_D), ("→ 4", BLEU_D), ("→ 8 petits angles", VERT_OK)], 36, buff=0.2)
         self.col(l3, 0.0, xl)
         self.play(FadeIn(l3[0]), run_time=0.2)
-        self.au_mot("puis 4")
+        self.au_mot("puis 4", 2)
         self.play(FadeIn(l3[1]), run_time=0.2)
         self.au_mot("puis 8")
         nums = VGroup(*[hors_audit(Text(str(k + 1), font_size=24, color=BLACK, weight=BOLD))

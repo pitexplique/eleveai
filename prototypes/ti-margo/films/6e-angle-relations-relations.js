@@ -37,8 +37,8 @@ FILMS['relations']=function(outils){
   const u=(T,t0,d)=>Math.max(0,Math.min(1,(T-t0)/d));
   /* les bâtons : 25° et 155° → à droite 50°, en haut 130°, à gauche 50°, en bas 130° */
   const D1=25, D2=155;
-  const droite=(c,z=1,coul=BI_A1)=>{ biSecteur(c,RE_X,RE_Y,-D1,D1,140,coul,.4); biEtiq(c,'50°',RE_X,RE_Y,-D1,D1,215,56*z,coul); };
-  const gauche=(c,txt,coul,z=1)=>{ biSecteur(c,RE_X,RE_Y,D2,180+D1,140,coul,.4); biEtiq(c,txt,RE_X,RE_Y,D2,180+D1,215,56*z,coul); };
+  const droite=(c,z=1,coul=BI_A1)=>{ biSecteur(c,RE_X,RE_Y,-D1,D1,140,coul,.4); biEtiq(c,'50°',RE_X,RE_Y,-D1,D1,245,56*z,coul); };
+  const gauche=(c,txt,coul,z=1)=>{ biSecteur(c,RE_X,RE_Y,D2,180+D1,140,coul,.4); biEtiq(c,txt,RE_X,RE_Y,D2,180+D1,245,56*z,coul); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : deux droites, un angle de 65° ; l'angle d'à côté ? */
@@ -82,10 +82,10 @@ FILMS['relations']=function(outils){
     ...suiteDe(q,60,62,[a1('Je mesure en face…'),a1('50 degrés !')],[a1('Mon rapporteur est cassé ?')]),
     ...suiteDe(ouf,60,62,[PH(mr,'130 degrés, c’est l’angle d’à côté :',[15,17,18,19,20,21,21])],[PH(mr,'50 + 130 = 180.',[22,23,24,26,26])]),
     ...suiteDe(com,60,62,[a3('Ouf, mon rapporteur marche !')],[a3('C’est moi qui m’étais emmêlé'),a3('les bâtons.')]),
-    ...suiteDe(f,60,60,[a4('À toi : deux droites se coupent,'),a4('et un angle mesure 65 degrés.')],[a4('Combien mesure l’angle d’à côté ?')],[a4('Réponds en commentaire !')])
+    ...suiteDe(f,60,60,[a4('À toi : deux droites se coupent,')],[a4('et un angle mesure 65 degrés.')],[a4('Combien mesure l’angle d’à côté ?')],[a4('Réponds en commentaire !')])
   ];
   qd('Question !');
-  const phraseQ=[qd('Deux bâtons se croisent.'),qd('Un angle fait 50 degrés.'),qd('Combien mesure l’angle en face ?')];
+  const phraseQ=[qd('Deux bâtons se croisent.'),qd('Un angle fait 50°.'),qd('Combien mesure l’angle en face ?')];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   dr.jusque('Les'); const rep=[dr('Les angles face à face sont'),dr('opposés par le sommet : ils sont égaux.')];
   const tq=k=>mq(k)-q;

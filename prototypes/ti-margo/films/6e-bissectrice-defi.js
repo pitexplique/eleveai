@@ -69,7 +69,7 @@ FILMS['defi']=function(outils){
       tab.maj(); return; }
     /* ouf : 4 petits angles de 45° */
     dePapier(c,0,180,4); dePlis(c,[45,90,135]); biSommet(c,DE_X,DE_Y);
-    for(let k=0;k<4;k++) biEtiq(c,'45°',DE_X,DE_Y,45*k,45*k+45,215,46,'#0b7285');
+    for(let k=0;k<4;k++) biEtiq(c,'45°',DE_X,DE_Y,45*k,45*k+45,215,48,BI_EGAL);
     ecrire(c,'4 angles',DE_XR,180,66,BI_EGAL); ecrire(c,'de 45°',DE_XR,270,76,BI_EGAL);
     if(T>=oPret){ coche(c,DE_XR-70,400,.6); ecrire(c,'Prêt !',DE_XR,560,74*zoom(T,oPret,.4),CRAIE.ok); }
     tab.maj();
@@ -85,7 +85,7 @@ FILMS['defi']=function(outils){
     ...suiteDe(f,60,60,[a4('À toi : Ti Margo plie encore'),a4('une fois en deux.')],[a4('Combien mesure chaque petit angle ?')],[a4('Réponds en commentaire !')])
   ];
   qd('Question !');
-  const phraseQ=[PH(mq,'Un angle de 180 degrés,',[1,2,3,4,6]),qd.saute(6)('plié en deux, puis encore en deux.'),qd('Combien mesure chaque petit angle ?')];
+  const phraseQ=[PH(mq,'Un angle de 180°,',[1,2,3,4]),qd.saute(6)('plié en deux,'),qd('puis encore en deux.'),qd('Combien mesure'),qd('chaque petit angle ?')];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   dr.jusque('Premier'); const rep=[dr('Premier pli :')];
   const tq=k=>mq(k)-q;
