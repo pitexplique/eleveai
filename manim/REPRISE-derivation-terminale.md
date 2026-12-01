@@ -586,11 +586,20 @@ correction, et écrire le chiffre **avec son mode** (§ 7).
 | `der-controleur` | `local_28ea5f12-ae4a-48c7-83e6-2dfcc08da589` | `controler-maths-derivation.py` (l'outil absent du § 4.5) | ⛔ **aucun Manim** |
 
 ⭐ **Et `der-controleur` est démarrée par la DEUXIÈME relève**, pas par la première :
-elle rapporte donc à `local_284c7e21-5dc4-47f7-bb56-57b18ad7563e`, et les deux filles
+elle rapporte donc à `local_3fb33443-f048-4e42-80fe-7e8554051864`, et les deux filles
 d'écriture rapportent toujours à `local_a0210c08-ba61-4609-889c-c82a897b071b`, qui est
 arrêtée. ⛔ **C'est pour ça qu'on va chercher leurs chiffres soi-même** : une relève ne
 transporte pas les notifications en vol, et un rapport qui tombe dans une session morte
 n'arrive nulle part.
+
+### ⛔⛔ ET UNE ADRESSE NE SE DÉDUIT PAS D'UN CHEMIN DE FICHIER
+La deuxième relève a donné aux filles, dans leur brief ET dans cette note, l'UUID lu
+dans le chemin de son dossier de travail (`...\284c7e21-...\scratchpad`), en le prenant
+pour son identifiant de session. **Ce n'était pas le même** : la vraie adresse est
+`local_3fb33443-f048-4e42-80fe-7e8554051864`. Une fille qui aurait eu une question à
+poser l'aurait envoyée dans le vide, et rien ne l'aurait dit — ni à elle, ni à nous.
+⭐ **La seule source de son propre identifiant est `get_session` avec `self`**, jamais un
+chemin, jamais un dossier, jamais un souvenir.
 
 Les deux ont reçu, en entier : le manifeste (§ 4), les six règles (§ 3), les interdits
 (§ 10.2), la boucle de travail, leur suffixe de `media_dir`, et l'ordre de **ne jamais
