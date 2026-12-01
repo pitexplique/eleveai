@@ -73,6 +73,20 @@ import re
 import sys
 from pathlib import Path
 
+# ⛔⛔ SANS CES DEUX LIGNES, CET OUTIL MEURT EN IMPRIMANT — et il meurt exactement
+# sur la branche qui ANNONCE UNE FAUTE. Mesure du 01/12/2026 sur cette machine :
+# `sys.stdout.encoding` vaut `cp1252`, et un `print` de ⏳, ⛔ ou ⭐ leve une
+# UnicodeEncodeError. Le rapport de couverture de cet outil s'arretait donc au
+# milieu de la ligne « table VIDE », par une trace d'erreur — pas par un verdict.
+# ⭐ Un outil qui n'a RIEN a dire survit ; celui qui trouve quelque chose meurt.
+# C'est la forme meme des neuf fautes du 01/12 : un instrument qui n'arrive pas a
+# dire ce qu'il a vu. ⛔ `PYTHONIOENCODING` NE suffit pas : `python -I` l'ignore.
+# ⚠️ Mesure de portee : 51 des 99 outils de `manim/poste2` impriment un glyphe hors
+# cp1252 sans cette protection. Ils ne sont PAS corriges ici — plusieurs servent des
+# series deja rendues en HD, et la maison recopie un outil au lieu de le modifier.
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 RACINE = Path(__file__).resolve().parents[1]
 SCENES = RACINE / "scripts" / "terminale"
 VOIX = RACINE / "voix"
