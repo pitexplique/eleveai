@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Une courbe, un point, et un seul nombre : la pente. Plus 1 vers la droite, et combien en haut ? C'est tout ce qu'est une dérivée.",
+  "01-image": "Voici la courbe de x au cube, en bleu. Je me place au point d'abscisse 1. La droite ambre est la tangente : elle touche la courbe là, et nulle part ailleurs. Maintenant je lis sa pente. J'avance de 1 vers la droite, et je regarde de combien je monte : je monte de 3. La pente vaut donc 3, et la dérivée de x au cube en 1 vaut 3. La formule le dit aussi : la dérivée de x au cube est 3 x au carré, qui vaut bien 3 quand x égale 1. Le dessin et la formule donnent le même nombre, et ce sera toujours le cas.",
+  "02-question": "Question ! La dérivée de 5 x au carré vaut : A : 5 x. B : 10 x. C : 10 x au carré, on garde le carré. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B. On dérive x au carré, ce qui donne 2 x, et le 5 reste devant : 5 fois 2 x, c'est-à-dire 10 x. La carte A oublie de doubler. La carte C, elle, garde le carré alors que l'exposant doit baisser : en x égale 2, elle donnerait 40 au lieu de 20. Le coefficient se garde, l'exposant baisse — c'est la seule chose à retenir.",
+  "03-commentaire": "Et maintenant la plus simple de toutes : la dérivée de x, tout simplement, ça fait combien ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}

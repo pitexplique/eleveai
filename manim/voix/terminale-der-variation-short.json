@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Une courbe qui monte, puis qui descend. Entre les deux, il y a un instant précis où la pente devient nulle. C'est là que se trouve le sommet, et la dérivée sait le trouver toute seule.",
+  "01-image": "Voici la courbe de 4 x moins x au carré, en bleu. Regarde ses trois tangentes ambre, de gauche à droite. Au point d'abscisse 1, la tangente monte : la dérivée y vaut 2, un nombre positif. Au point d'abscisse 2, la tangente est parfaitement plate : la dérivée y vaut 0. Et au point d'abscisse 3, la tangente descend : la dérivée y vaut moins 2, un nombre négatif. Le signe est donc passé du positif au négatif, et c'est juste à l'endroit où il s'annule que la courbe atteint son sommet. Positif, nul, négatif : c'est la signature d'un maximum, et tu la reconnaîtras partout.",
+  "02-question": "Question ! Une fonction g vérifie g prime de 3 égale 0, et le signe de g prime passe du plus au moins. Alors en 3, la fonction g a : A : un maximum. B : un minimum, car g prime s'y annule. C : un point d'inflexion. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A. La dérivée passe du positif au négatif : la fonction monte, puis elle descend, donc elle atteint un maximum. La carte B a inversé les deux signes : pour un minimum, la dérivée passe du négatif au positif. Et la carte C oublie que le signe CHANGE : à un point d'inflexion, la dérivée garde le même signe de part et d'autre. Le test tient en trois mots : avant, après, et le signe.",
+  "03-commentaire": "Et maintenant à toi. Si la dérivée passe du moins au plus, qu'est-ce que la courbe atteint à cet endroit ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}

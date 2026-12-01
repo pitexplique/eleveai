@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Un ballon monte, puis il descend. Au point le plus haut, il ne monte plus et il ne descend pas encore : la pente y est nulle. C'est tout le secret d'un maximum.",
+  "01-image": "Voici la hauteur du ballon, en mètres, t secondes après le lancer : h de t égale moins 5 t au carré plus 10 t. La courbe monte, puis elle redescend. Dérivons, et c'est du premier degré : h prime de t vaut moins 10 t plus 10. On l'annule, et ça donne t égale 1. Juste au-dessus de ce point, la tangente ambre est parfaitement horizontale : le ballon ne monte plus, il ne descend pas encore. La hauteur maximale vaut alors moins 5 plus 10, c'est-à-dire 5 mètres. Une seconde pour monter, cinq mètres de haut, et c'est la dérivée qui l'a dit.",
+  "02-question": "Question ! Une aire vaut A de x égale x fois 10 moins x. Elle est maximale pour : A : x égale 5. B : x égale 10, le demi-périmètre entier. C : x égale 0, au bord. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A. On dérive : la dérivée de 10 x moins x au carré est 10 moins deux x. On l'annule, et ça donne x égale 5. L'aire vaut alors 5 fois 5, c'est-à-dire 25 : c'est un carré. La carte B donne une aire nulle, et la carte C aussi : ce sont les deux bords, et ce sont les deux plus mauvais. Le maximum est au milieu, et la dérivée le trouve sans tâtonner une seule fois.",
+  "03-commentaire": "Et une dernière question, pour aller plus loin. Un maximum au bord de l'intervalle, dans quel cas est-ce que ça arrive ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}

@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Un tour de pédale, 3 tours de roue. Un tour de roue, 2 mètres. Alors un tour de pédale, combien de mètres ? Ce n'est pas une addition, et c'est tout le sujet de ce short.",
+  "01-image": "Regarde un vélo. Quand Tom fait un tour de pédale, la roue arrière fait 3 tours : c'est le premier rapport. Et quand la roue fait un tour, le vélo avance de 2 mètres : c'est le second rapport. Alors un tour de pédale, ça fait avancer de combien ? De 3 fois 2 mètres, soit 6 mètres. Les deux rapports se sont MULTIPLIÉS, pas additionnés. C'est exactement ce que fait la dérivée d'une fonction composée : deux variations qui se suivent, et leurs taux se multiplient. Retiens le mot : multiplier, jamais additionner, et ton vélo te le rappellera.",
+  "02-question": "Question ! La dérivée de logarithme de 5 x vaut : A : 5 sur x, on garde le 5 du haut. B : 1 sur 5 x, on dérive le logarithme seul. C : 1 sur x. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C. L'intérieur est 5 x, donc u prime vaut 5. La règle dit u prime divisé par u, c'est-à-dire 5 divisé par 5 x. Et là, le 5 du haut et le 5 du bas se simplifient : il reste 1 sur x. La carte A a gardé le 5 sans le simplifier, et la carte B a oublié le u prime. Attention quand même : le 5 s'est simplifié ici parce que l'intérieur était 5 x tout seul. Avec 5 x plus 1, il serait resté. Un facteur qui se simplifie une fois ne se simplifie pas toujours : c'est le calcul qui décide.",
+  "03-commentaire": "Et maintenant à toi. La dérivée de e puissance 4 x, ça fait combien ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}
