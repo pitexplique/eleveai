@@ -44,7 +44,7 @@ FILMS['defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : une roue de 1 m, 10 tours */
       brRoute(c,0); if(T>=cRoue){ const R=150; brRoue(c,BR_X+40,0,R);
-        if(T>=c1m){ segCraie(c,BR_X+40-R,BR_SOL-R,BR_X+40+R,BR_SOL-R,(T-c1m)/.4,CE_DIAM,10); ecrire(c,'1 m',BR_X+40,BR_SOL-R-48,62*zoom(T,c1m,.4),CE_DIAM);
+        if(T>=c1m){ segCraie(c,BR_X+40-R,BR_SOL-R,BR_X+40+R,BR_SOL-R,(T-c1m)/.4,CE_DIAM,10); ecrire(c,'1 m',BR_X+40,BR_SOL-2*R-50,62*zoom(T,c1m,.4),CE_DIAM);  /* au-dessus de la roue : sur les rayons, il ne se lisait pas (HD du 01/12) */
           ecrire(c,'Diamètre :',BR_XR,130,64,CE_DIAM); ecrire(c,'1 m',BR_XR,220,90,CE_DIAM); } }
       if(T>=c10){ const z=zoom(T,c10,.4); ecrire(c,'10 tours :',BR_XR,350,64*z,CRAIE.jaune); ecrire(c,'? m',BR_XR,470,130*z,CRAIE.jaune); }
       tab.maj(); return; }
