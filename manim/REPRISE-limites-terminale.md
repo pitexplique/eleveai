@@ -608,6 +608,64 @@ la dérivation avant leur HD, et la réponse n'est jamais venue.
 lettres). **Si la mesure tombe EN DESSOUS, c'est l'étalon qu'il faut refaire, pas la
 série.**
 
+### ✅ 9.6 LES 12 WAV, LEURS MARQUES, ET LE DRY RUN AVEC LE GARDE RÉARMÉ (01/12, ~21:30)
+
+Commit `b9a8d0a74`. ⛔ `-Debit -6` **aux deux étapes**, vérifié ligne à ligne AVANT de lancer.
+
+| ce qu'on mesure | le chiffre | sur combien |
+|---|---|---|
+| clips | **126 sur 126**, 0 échec | module `wave` (frames/framerate), jamais estimé |
+| durée de parole | **4 727,1 s = 1 h 18 min 47 s** | les 126 |
+| marques | **11 347**, **12 md5 distincts sur 12** | aucun fichier n'est la copie d'un autre |
+| rapport « dernière marque / durée du WAV » | min 0,753 · moy. 0,944 · **max 0,985** | 126 clips, **jamais > 1** |
+| fautes de marques | **0** | 126 clips contrôlés |
+| `fichier_marques` posé + garde réarmé | **12 scènes sur 12**, `MARQUES_EXIGEES=1` | **dans le même geste** |
+| dry run **avec marques** | **126/126 écrans · 0 défaut franc · 35 lignes à lire** | 12 journaux · **16 familles sur 16** |
+
+⭐⭐ **ET C'EST LA PREMIÈRE MESURE OÙ `AUDIT-AVANCE` ET `RETARD` NE SONT PAS MUETS.**
+Leurs zéros d'avant ne valaient rien : **30 `AUDIT-AVANCE` et 4 `RETARD`** sont
+apparus dès que les marques ont été chargées, sans qu'une ligne de scène ait changé.
+
+### ⚠️ 9.6bis LES 4 `RETARD` : LA CAUSE EST MESURÉE, ET ELLE N'EST PAS L'ORDRE DES ANCRES
+
+Chez la dérivation, les 2 `RETARD` étaient de vraies fautes d'ordre (26,07 s et
+4,48 s). ⛔ **Ici, non** — les ancres sont dans l'ordre de la voix, vérifié à la
+source. La cause est l'autre que le socle nomme : **une marque manquante**, sur
+laquelle `au_mot` recule jusqu'à la dernière marque AVANT la position visée.
+
+**Mesuré sur la distribution des intervalles entre marques**, contre la série livrée :
+
+| | médiane | 99ᵉ centile | MAX | intervalles > 40 car. |
+|---|---|---|---|---|
+| **limites** | 5 car. | 13 | **58** | **9** (0,08 %) |
+| dérivation, **livrée** | 5 car. | 13 | **18** | **0** |
+
+⭐ Le gros de la distribution est **identique** (densité 1 marque / 5,6 car. contre
+1 / 5,3) : les 180 avertissements du convertisseur n'ont donc **pas** coûté la
+couverture. C'est la **queue** qui diffère, et elle est bornée : **9 trous**.
+
+⛔⛔ **ET LES 9 SONT DANS LE SEUL ÉPISODE E6, DONT 8 COMMENCENT JUSTE APRÈS « 500 »** —
+le nombre que cet épisode répète d'un bout à l'autre (N(t) → 500). `cues2marques-espace.py`
+a justement été choisi parce qu'il GARDE les répétitions de chiffres que le convertisseur
+commun jette ; **au-delà d'une dizaine d'occurrences du même nombre dans un clip, il en
+perd quand même.** ⚠️ Fait neuf, non documenté ailleurs.
+
+**LA DÉCISION, et elle est de ne RIEN changer aujourd'hui :**
+| | RETARD | étendue | état |
+|---|---|---|---|
+| **limites** | **4** | **0,34 à 0,99 s** | ici |
+| logarithme | **5** | 0,41 à **1,39 s** | ⚠️ **EN LIGNE, vu par des élèves** |
+| dérivation | 0 | — | après correction |
+
+⭐ **Moins nombreux et plus petits que ceux d'une série que Frédéric a livrée.** La
+conséquence est qu'un bloc paraît jusqu'à 1 s avant son mot, sur 4 écrans sur 126.
+⛔ Et le remède n'est PAS dans le convertisseur : `cues2marques-espace.py` sert des
+séries en production, on ne le touche pas. Il serait dans l'écriture — déplacer
+l'ancre sur un mot voisin qui porte une marque, ce qui ne coupe aucun texte.
+⏳ **Noté, pas fait** : les 126 écrans à regarder valent plus qu'une seconde
+d'avance invisible, et un churn d'ancres périmerait les planches. **À reprendre si
+les planches rouvrent E6 pour une autre raison.**
+
 ### 9.2 L'état, au fil de l'eau
 
 | ce qu'on mesure | le chiffre | sur combien |
@@ -617,8 +675,8 @@ série.**
 | socle **gelé** | ✅ oui, après 2 corrections **vues à l'image** | — |
 | épisodes écrits | ✅ **12** | 12 |
 | questions conformes au manifeste | ✅ **18** | 18 |
-| WAV | ⏳ 0 | **126 clips** (6 × 15 + 6 × 6) |
-| fichiers de marques | ⏳ 0 | 12 |
+| WAV | ✅ **126 clips**, 4 727,1 s | 126 |
+| fichiers de marques | ✅ **12**, 11 347 marques, 0 faute | 12 |
 | planches `-ql` | ⏳ 0 | 12 |
 | écrans regardés à l'image | ⏳ 0 | **126** |
 | HD | ⏳ 0 | 12 |
