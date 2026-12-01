@@ -952,6 +952,53 @@ git log --oneline poste2 -15
 ⭐ Et devant un zéro, **demander d'abord « sur combien ? »** : les deux instruments
 disent combien d'ancres, de blocs et d'écrans ils ont regardés, et c'est pour ça.
 
+## ⭐⭐⭐ 10.8 DEUXIÈME RELÈVE (01/12, ~08:00) — ⛔ LIS CECI AVANT LE § 10.7
+
+La deuxième session à tenir cette note s'arrête ici, à la règle du § 10.1. Ce qu'elle a
+fait, et ce qu'elle laisse :
+
+### CE QUI EST FINI
+**L'ÉCRITURE DES SEIZE.** Les chiffres mesurés sont au § 9.1bis, les quatre familles
+oubliées au § 9.1ter. Les trois filles d'écriture sont **closes** (`der-e4-e5`,
+`der-e6-e8`, et l'ancienne `ecriture-derivation` qui a relayé). Un instrument neuf est né,
+`fraicheur-derivation.py` (§ 9.1bis), et le contrôleur de contenu couvre maintenant
+16/16 voix et interroge la police caractère par caractère.
+
+### ⚠️⚠️ CE QUI EST EN VOL, ET QUI NE TE SERA PAS NOTIFIÉ
+**`der-e6-e8` (`local_0795fe06-223c-47af-b482-b23cc28e957d`) travaille sur les sept
+marqueurs de E2** (§ 9.1ter) : deux `RECOUVREMENT`, un `HORS-FENETRE`, trois `PLACE` à
+bout. Son territoire est `der_somme_produit_quotient.py` et sa voix, rien d'autre ; son
+suffixe est `MEDIA_SUFFIXE=-b`.
+⛔⛔ **Elle rapporte à `local_3fb33443-f048-4e42-80fe-7e8554051864`, qui est la session
+arrêtée.** Son rapport tombera donc dans le vide. ⭐ **Va lui demander ses chiffres
+directement** (`SendMessage` vers son id), et **remesure** : § 10.6, et maintenant sur les
+NEUF familles, pas cinq.
+
+### ⛔ LE VERROU OÙ TOUT S'ARRÊTE, ET IL N'EST PAS TECHNIQUE
+**L'étape D du § 10.4 : les voix doivent-elles passer par Frédéric avant les WAV ?** La
+question a été posée au chef d'orchestre **quatre fois** et n'a pas reçu de réponse. ⛔
+**Rien de la suite ne part avant** — ni WAV, ni marques, ni planche, ni HD. ⭐ C'est la
+seule chose qui bloque la série, et elle n'appartient ni à cette session ni à la suivante.
+
+### ⭐⭐ LES CINQ LEÇONS DE CETTE GARDE, ET ELLES SE RESSEMBLENT TOUTES
+Elles sont détaillées à leur place ; les voici rassemblées, parce que le prochain les
+repaiera sinon :
+1. ⛔⛔ **Un instrument dit COMBIEN il a regardé, ou son zéro ne vaut rien.** Trois fois
+   aujourd'hui : « 14 voix ouvertes » n'en couvrait que 6 ; « 0 bloc » était sous 3,0 et
+   non sous la règle de 2,6 ; « 0 défaut » comptait 5 familles sur 9.
+2. ⛔⛔ **Un repli qui rattrape une mesure cache que la mesure est morte.** Le 168/168 est
+   sorti d'une branche de secours pendant que la branche principale ne matchait rien.
+3. ⛔⛔ **Nommer une source sans la relire coûte le temps du lecteur suivant.** Le 180 du
+   § 4.4 n'y était pas, l'identifiant de session lu dans un chemin de dossier n'était pas
+   le bon, et `git check-ignore` avec un slash final désignait une ligne vide.
+4. ⛔⛔ **Optimiser une mesure en casse une autre, en silence.** Borner la tangente en y a
+   réparé un débordement et créé une tangente de 0,24 de large que rien ne voit.
+5. ⛔⛔ **Un code de sortie n'est pas une mesure.** Le dry run détaché par `&` rend 0 et
+   meurt à mi-course.
+⭐ **Et ce qui a sauvé chaque fois : un SECOND instrument qui contredit le premier.**
+`git status` contre `git check-ignore`, la fraîcheur contre le code de sortie, la version
+sans repli contre la version avec.
+
 ## 10.7 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE EXACT
 
 1. **Lire ce § 10, puis le § 4 (le manifeste) et le § 9 (l'état mesuré).** Rien d'autre
