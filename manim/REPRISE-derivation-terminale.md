@@ -1051,33 +1051,85 @@ cette série le paie, et cette fois c'était prévu.
 film sonorisé. **La mesure qui compte reste à refaire juste après les WAV, avant le
 premier HD.**
 
-### ⚠️⚠️ 9.1quinquies LE MÊME TROU CHEZ LES VOISINES — ⛔ MESURÉ, PAS CORRIGÉ
+### ⭐⭐⭐ 9.1quinquies LE TROU MESURÉ SUR LES QUATRE SÉRIES — ⛔ MESURÉ, RIEN CORRIGÉ
 
-⛔ **Rien n'a été touché hors de la dérivation** : la décision appartient au chef. La
-mesure est dans la note partagée `garde-borgne-les-quatre-series-mesurees.md`. L'essentiel :
+⛔ **Décision du chef, 01/12 : mesurer les voisines, ne RIEN y corriger.** Elles sont en
+production. Aucun fichier de scène, aucun socle, aucun contenu touché.
+⭐ L'instrument est **`manim/poste2/familles-marqueurs.py`** — il ne rend **aucun Manim**,
+il lit des sources et des journaux déjà écrits. Étalon : **10 cas sur 10**.
 
-| série | familles LUES | ÉMISES | tombé dans le trou |
-|---|---|---|---|
-| **dérivation** | ✅ **12** sur 12 | 14 | ✅ corrigé (c'étaient 7 marqueurs sur E2) |
-| **logarithme** ⚠️ **en production** | 7 (+`SERRE` sans émetteur) | 12 | ⛔ **3 marqueurs** |
-| **sinus-cosinus** | 8 | 11 | **0** sur 8 journaux |
-| **TVI** | 8 | — | **0** sur 5 journaux |
+| série | familles de SIGNAL **lues / émises** | sources · journaux lus | non lues | **tombé dedans** |
+|---|---|---|---|---|
+| **dérivation** | ✅ **11 / 11** | 19 · 16 | — | — |
+| **logarithme** ⚠️ en production | ⛔ **5 / 9** | 15 · 12 | `AMBIGU` · `BAS` · `RECOUVREMENT` · `VALEUR-AXE` | ⛔ **3 marqueurs** |
+| **sinus-cosinus** | ⛔ **6 / 8** | 11 · 8 | `AMBIGU` · `BAS` | ✅ **0** sur 8 journaux |
+| **TVI** | ✅ **5 / 5** | 6 · 5 | — | — |
 
-⛔⛔ **ET CE QUI M'A ÉTÉ TRANSMIS SUR LE LOGARITHME EST INEXACT.** Le chef a écrit, pour
-me faire gagner du temps, que ses 12 journaux « n'en ont émis **aucun** ». Mesuré, ancré :
-**un `BAS` et deux `VALEUR-AXE`**. ⭐ La recherche portait sur `AMBIGU`, `RECOUVREMENT` et
-`VALEUR-AXE` — les trois bonnes familles, mais `VALEUR-AXE` y était, et `BAS` n'était pas
-dans la liste cherchée.
-⭐ **La lecture juste, qui compte autant que le compte** : les deux `VALEUR-AXE` sont
-« essai n° **2/4** » et `ln_ecrans.py:889` n'a **pas** ajouté son « ⚠️ DE L AUTRE COTE DE
-L AXE » (il ne le fait qu'à partir de l'essai 3) — **informatifs**. Le `BAS` de
-`e1-ln_definition` (bloc à **−2,77** pour un seuil à −2,15) est le seul à regarder, et le
-socle le dit **conditionnel** : « il mordra Ti-Margo **si sa droite dépasse 5,3** », ce
-que le journal ne dit pas.
-⭐⭐ **Donc la conclusion « le logarithme n'est pas en danger » est probablement juste —
-mais pas pour la raison donnée : elle tenait sur un zéro, et le zéro était faux.**
-⏳ **Au chef de trancher** : faire regarder ce `BAS` à l'image (la vidéo est en ligne
-depuis ce matin), ou l'accepter.
+#### LA LECTURE DES TROIS MARQUEURS DU LOGARITHME — ⏳ UN SEUL EST UN POINT OUVERT
+
+| | lecture | pourquoi |
+|---|---|---|
+| `VALEUR-AXE` ×2 (`e1-ln_definition`, `e4-ln_equation_inequation`) | **informatifs** | « essai n° **2/4** » : deux places restaient, et `ln_ecrans.py:889` n'ajoute son « ⚠️ DE L AUTRE COTE DE L AXE » qu'à partir de l'essai 3 — il ne l'a pas ajouté |
+| ⏳ **`BAS` ×1** (`e1-ln_definition`) | ⛔ **POINT OUVERT, série en production** | « le bloc descend à **−2,77**, sous −2,15 — **il mordra Ti-Margo SI sa droite dépasse 5,3** ». ⚠️ **Le journal ne dit PAS si la condition est remplie** : il donne la hauteur, pas la largeur |
+
+⛔⛔ **Et ce `BAS` ne se corrige pas ici** : la décision de retoucher une vidéo déjà vue par
+des élèves appartient au chef, qui la prendra **quand on saura si la condition est
+remplie**. ⏳ Le savoir coûterait **un seul `-ql` de `e1-ln_definition` regardé à l'image**
+— ⛔ mais pas sans sa parole.
+
+#### ⛔⛔ ET LA FAUTE QUI AVAIT CACHÉ CES TROIS MARQUEURS : UN REPLI, ENCORE
+
+Le premier relevé du logarithme concluait « aucun marqueur ». ⭐ Le chef a trouvé pourquoi,
+et c'est la même faute d'un cran plus bas : sa commande finissait par
+`| paste -sd+ | bc || echo 0`, et **`bc` n'existe pas sur cette machine**. La panne tombait
+dans le repli, **qui imprimait `0`**. L'instrument n'avait pas compté zéro, **il n'avait
+RIEN compté** — et `bc: command not found` était déjà apparu une heure plus tôt dans la
+même session.
+⭐⭐ **Le défaut n'est pas `bc`, c'est le repli qui fabrique le résultat rassurant quand
+l'outil tombe.** Troisième fois en deux jours : le script jetable qui rendait
+« 0 BORD · 0 SERRE » sans rien lire, la branche de secours qui donnait le bon 168/168
+pendant que la principale ne matchait rien, et celle-ci. **Un instrument doit échouer
+bruyamment, jamais rendre un zéro.**
+
+#### ✅ `SERRE` EST RETIRÉE DE LA GARDE DE LA DÉRIVATION
+
+⛔ Elle y était comptée et **aucun socle de cette série ne l'émet**. Son zéro figurait dans
+tous les rapports comme un acquittement sans avoir jamais rien regardé. ⭐ **Un faux témoin
+coûte plus cher qu'un témoin absent** : une famille manquante se trouve en relisant le
+socle, un zéro rassurant ne se cherche pas.
+⭐⭐ **Et le retrait ne crée aucun angle mort** : si un socle apprend `SERRE` un jour,
+`--familles` criera « FAMILLE ÉMISE ET NON DÉCLARÉE ». La protection ne vient plus d'un
+compteur qu'on espère utile, mais d'un contrôle qui compare le **code** à la table.
+L'étalon le vérifie en deux cas et passe de 28 à **29 cas au vert**.
+⚠️ `SERRE` est **aussi** un faux témoin chez le logarithme — ⛔ **pas touché** : voisine.
+
+#### ⛔⛔ ET DEUX FAUTES DE CET INSTRUMENT, TROUVÉES PAR SON PROPRE ÉTALON
+
+1. Il annonçait **onze** familles « non lues » sur la dérivation — dont `AUDIT-ABSENT`, sur
+   la garde qu'on venait justement d'élargir. Il cherchait des `grep -c "^X "` **nommés**,
+   alors que la garde neuve déclare ses familles dans une **table** et boucle dessus.
+   ⭐ **Un instrument qui ne voit pas comment on lit conclut qu'on ne lit pas** : c'est la
+   faute qu'il traque, retournée — au lieu d'un zéro qui acquitte sans regarder, un cri qui
+   accuse sans regarder. Les deux viennent d'avoir **supposé la forme** de ce qu'on mesure
+   au lieu de la lire.
+2. ⛔ Pour TVI il imprimait « 1 source ABSENTE » **puis concluait** « ✅ toutes les familles
+   émises sont lues » deux lignes plus bas — **un ✅ posé sur son propre aveu.** Une source
+   absente empêche désormais de conclure, et c'est un cas d'étalon. Le socle de TVI était
+   dans `manim/poste2/`, pas dans `scripts/` : une fois trouvé, TVI passe de « 4/4 avec une
+   source manquante » à **5/5 réel**.
+
+#### ⏳⏳ CE QUI RESTE À FAIRE, ET QUI N'EST PAS FAIT
+
+⛔ **Le PORTAGE des trois pièces dans les gardes de `logarithme`, `sinus-cosinus` et
+`TVI`** — la table déclarée, le compte de familles imprimé, les deux gardes anti-rechute,
+plus `RELIRE=1` et `JOURNAUX=`. ⚠️ **La mesure est faite, le portage ne l'est pas** : il
+revient à la relève suivante, et le chef l'a demandé.
+⭐ **Le modèle est `manim/poste2/dry-derivation.sh`** et son étalon ; chacun se recopie en
+une dizaine de minutes par série. ⛔ **Et chaque garde neuve a son étalon, vu crier avant
+qu'on croie son silence** — condition posée par le chef, non négociable : les trois séries
+sont en production.
+⭐ `familles-marqueurs.py` dit à tout moment où on en est : relancé après chaque portage,
+il doit faire passer la série à **n/n**.
 
 ### ⛔⛔ ET DEUX INSTRUMENTS JETABLES QUI ONT MENTI, DONT UN QUI A RENDU UN ZÉRO FAUX
 
