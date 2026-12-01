@@ -2220,15 +2220,30 @@ remplaçante.
 | **e5** `der_variation` | ✅ sans défaut | ✅ | ✅ | **5/5** · 650,33 s vs 650,06 (0,27) · 1920×1080 · queue +2,06 · 0 bord |
 | **e6** `der_tangente` | ✅ corrigé (2) | ✅ **+ remesuré dans le HD : 0 pixel** | ✅ | **5/5** · 621,83 s vs 621,53 (0,30) · 1920×1080 · queue +2,06 · 0 bord |
 | **e7** `der_optimisation` | ✅ corrigé (2) | ✅ **+ relu dans le HD** | ✅ | **5/5** · 638,93 s vs 638,66 (0,27) · 1920×1080 · queue +2,07 · 0 bord |
-| **e8** `der_defi` | ✅ corrigé (3) | ✅ | ⏳ **en cours** | — |
+| **e8** `der_defi` | ✅ corrigé (3) | ✅ **+ relu dans le HD** | ✅ | **5/5** · 656,00 s vs 655,60 (0,40) · 1920×1080 · queue +2,07 · 0 bord |
 | **s1 → s8** | ✅ corrigés (5 épisodes) | ✅ | ⛔⛔ **INTERDIT** | voir § 12.4 |
 
-⭐ **L'écart `-ql` / HD tient dans 0,27 à 0,42 s** sur les cinq premiers (e1 0,37 ·
-e2 0,37 · e3 0,30 · e4 0,42 · e5 0,27), pour des vidéos de 8 min 35 à 10 min 50 : c'est l'arrondi au cadre
-entre 15 et 60 images/s, et il donne un repère. ⭐ **Un écart qui s'en écarterait
-nettement — disons au-delà de 0,7 s — mériterait qu'on regarde pourquoi, bien avant
-d'atteindre les 2 s de tolérance.** La tolérance dit quand refuser ; ce repère-là dit
-quand s'étonner, et les deux ne sont pas le même outil.
+### ✅✅ LES HUIT PAYSAGES SONT RENDUS ET CONTRÔLÉS — 8/8, 40/40 CONTRÔLES AU VERT
+
+**4 809 s de HD = 1 h 20 de vidéo**, en 1920×1080, et les **cinq contrôles au vert sur
+les huit** : 40 contrôles, 0 échec.
+
+| | e1 | e2 | e3 | e4 | e5 | e6 | e7 | e8 |
+|---|---|---|---|---|---|---|---|---|
+| HD (s) | 515,10 | 577,23 | 531,37 | 618,08 | 650,33 | 621,83 | 638,93 | 656,00 |
+| écart au `-ql` | 0,37 | 0,37 | 0,30 | 0,42 | 0,27 | 0,30 | 0,27 | 0,40 |
+| queue audio | +2,05 | +2,07 | +2,07 | +2,06 | +2,06 | +2,06 | +2,07 | +2,07 |
+
+⭐⭐ **Les deux colonnes de droite sont des REPÈRES, et c'est leur stabilité qui en fait
+des instruments.** L'écart `-ql`/HD tient dans **0,27–0,42 s** sur huit vidéos de 8 min 35
+à 10 min 56 : c'est l'arrondi au cadre entre 15 et 60 images/s. La queue audio tient dans
+**+2,05 à +2,07 s** pour 2,1 attendue — soit **0,03 à 0,05 s** sous la valeur calculée,
+l'arrondi à l'image près.
+⭐ **Un écart qui sortirait de 0,27–0,42, ou une queue qui sortirait de +2,05–2,07,
+mériterait qu'on regarde pourquoi — bien avant les 2 s et les 0,6 s de tolérance.**
+⛔ **La tolérance dit quand REFUSER, le repère dit quand S'ÉTONNER**, et n'avoir que le
+premier laisse passer tout ce qui dérive sans franchir le seuil. C'est la forme de tous
+les défauts trouvés ce jour-là.
 
 ## 12.4 ⛔⛔ CE QUI N'EST PAS FAIT, ET QU'IL NE FAUT PAS CROIRE FAIT
 
