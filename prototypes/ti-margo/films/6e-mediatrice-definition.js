@@ -104,7 +104,7 @@ FILMS['definition']=function(outils){
     `<line x1="150" y1="104" x2="205" y2="205" stroke="#868e96" stroke-width="12" stroke-linecap="round"/><rect x="40" y="92" width="220" height="16" rx="4" fill="#b45309"/>`+
     `<line x1="30" y1="212" x2="290" y2="212" stroke="#adb5bd" stroke-width="4"/>`+
     `<text x="270" y="80" font-family="Segoe UI" font-weight="800" font-size="90" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
-  poserMiniature(outils,acc+1,'Au milieu, mais penché :<br>médiatrice ?'+PARI,mini);
+  poserMiniature(outils,acc+1,'Penché au milieu :<br>médiatrice ?'+PARI,mini);
   return { clips,FIN,titre:'La bascule penchée',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,tes,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:2,tBon:tA-r,

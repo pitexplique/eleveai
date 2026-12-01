@@ -101,7 +101,7 @@ FILMS['propriete']=function(outils){
     `<path d="M 20 225 C 70 225 90 60 135 60 C 180 60 200 225 250 225 Z" fill="#2b8a3e"/>`+
     `<ellipse cx="45" cy="185" rx="16" ry="19" fill="#fa5252"/><ellipse cx="225" cy="185" rx="16" ry="19" fill="#4dabf7"/><circle cx="135" cy="62" r="11" fill="#69db7c"/>`+
     `<text x="285" y="150" font-family="Segoe UI" font-weight="800" font-size="100" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
-  poserMiniature(outils,acc+1,'À 9 m de chaque ballon :<br>au milieu ?'+PARI,mini);
+  poserMiniature(outils,acc+1,'À 9 m des ballons :<br>au milieu ?'+PARI,mini);
   return { clips,FIN,titre:'Les deux ballons',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,ver,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:2,tBon:tC-r,

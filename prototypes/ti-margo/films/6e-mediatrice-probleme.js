@@ -101,7 +101,7 @@ FILMS['probleme']=function(outils){
     `<path d="M 40 150 A 95 95 0 0 0 225 150" fill="none" stroke="#343a40" stroke-width="16"/>`+
     `<line x1="132" y1="230" x2="132" y2="40" stroke="#f783ac" stroke-width="6"/>`+
     `<text x="270" y="150" font-family="Segoe UI" font-weight="800" font-size="110" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
-  poserMiniature(outils,acc+1,'Une médiatrice :<br>assez pour le centre ?'+PARI,mini);
+  poserMiniature(outils,acc+1,'Une médiatrice<br>suffit-elle ?'+PARI,mini);
   return { clips,FIN,titre:'La roue cassée',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,che,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:0,tBon:tA-r,
