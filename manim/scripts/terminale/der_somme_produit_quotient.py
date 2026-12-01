@@ -163,7 +163,27 @@ class DerSommeProduitQuotient(EcransDer):
 
         self.au_fin("c'est la droite bleue")
         self.play(Create(G.cf), run_time=0.8)
-        self.play(FadeIn(self.g_etiq_courbe(G, "R : 6x", x=50)), run_time=0.3)
+        # ⛔⛔ « R : 6x » POSÉE À x = 50 ÉTAIT TRAVERSÉE PAR LA COURBE ROUGE, et le
+        # trait coupait l'étiquette sur le deux-points : ça se lit comme une barre
+        # oblique, dans l'épisode même qui oppose la recette aux coûts. Vu à la
+        # planche `-ql` au zoom ×8 (01/12), et par RIEN d'autre : `_g_etiq` ne
+        # compare qu'aux TEXTES enregistrés, donc l'étiquette est passée à l'essai
+        # n° 1, sans un `PLACE` ni un `RECOUVREMENT`. Une courbe est invisible au
+        # registre.
+        # ⭐⭐ ET AUCUNE ABSCISSE NE SAUVAIT « R : 6x » — c'est démontré, pas essayé.
+        # Le socle pose l'étiquette en haut à droite de (a ; 6a), donc sa boîte
+        # couvre x ∈ [a + 1,5 ; a + 13,9] sandwichs et démarre 10,9 € au-dessus de
+        # la droite. Il faudrait C(a + 13,9) < 6a + 10,9, c'est-à-dire
+        # 0,05a² − 2,61a + 71,6 < 0 : le discriminant vaut −3003, l'inéquation n'a
+        # AUCUNE solution. Les deux courbes ne s'écartent jamais de plus de 35 €
+        # (0,39 unité Manim, en x = 40), et la boîte en demande 0,37 de haut.
+        # ⭐ Le levier n'est donc pas la place, c'est la LARGEUR. Avec « R » seule
+        # (0,26 au lieu de 1,0), la même inéquation devient a² − 70,6a + 893 < 0,
+        # vraie pour a entre 16,5 et 54,1 : on pose à x = 40, là où l'écart entre
+        # les deux courbes est maximal, donc au milieu de la plage qui marche.
+        # ⚠️ Et on ne perd rien : « R(x) = 6x » est écrit en toutes lettres dans la
+        # colonne de droite, et `02-idee` nomme déjà cette courbe « R ».
+        self.play(FadeIn(self.g_etiq_courbe(G, "R", x=40)), run_time=0.3)
         b1 = self.pile([self.t("recette :  R(x) = 6x", 28, BLEU_CALCUL)], 2.5)
         self.lettres(b1)
         self.play(FadeIn(b1))
@@ -174,7 +194,7 @@ class DerSommeProduitQuotient(EcransDer):
         # `RECOUVREMENT … aucune des 5 places n'est libre` (01/12). La cause n'est pas
         # le placement, c'est l'ABSCISSE : les deux courbes se croisent à 13,5 et à
         # 66,5, donc à x = 56 elles sont à 22 € l'une de l'autre, soit 0,24 unité
-        # Manim — et l'étiquette « R : 6x », déjà posée à x = 50, occupait tout le
+        # Manim — et l'étiquette de la recette, posée alors à x = 50, occupait tout le
         # couloir. Les cinq essais ont échoué, et le socle a posé « C » PAR-DESSUS.
         # ⚠️ Et rien d'autre ne l'aurait vu : `BORDS=1` surveille ce qui dépasse,
         # `SERRE` n'existe pas dans ce socle, et un texte écrit sur une courbe est
