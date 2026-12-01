@@ -52,8 +52,156 @@ export PYTHONIOENCODING=utf-8
 cd "$(dirname "$0")/../.." || exit 1
 set -u
 CIBLE="${1:-}"
-mkdir -p manim/poste2/dry-derivation
+# ⭐ LE DOSSIER DES JOURNAUX EST ADRESSABLE, et c'est ce qui rend ce script
+# ETALONNABLE : son etalon pose JOURNAUX sur un dossier jetable, y injecte un marqueur
+# de chaque famille, verifie que la garde CRIE, puis jette le dossier. ⛔ Les vrais
+# journaux ne sont jamais salis -- d'autres sessions ecrivent dedans en meme temps.
+DJ="${JOURNAUX:-manim/poste2/dry-derivation}"
+mkdir -p "$DJ"
+
+# =====================================================================================
+# ⛔⛔⛔ LA TABLE DES FAMILLES DE MARQUEURS — ET POURQUOI ELLE EXISTE
+#
+# Le 01/12, ce script comptait CINQ familles (BORD, SERRE, AUDIT-ABSENT, AUDIT-AVANCE,
+# AUDIT-RETARD) alors que le socle et les episodes en emettent DOUZE. Les sept autres
+# n'etaient ni comptees, ni lues, ni rapportees -- et elles etaient dans les journaux
+# depuis 06:51. Toute la journee l'etat de la serie a ete annonce « 0 defaut » sur la
+# foi de ce tableau borgne, et la faute a traverse tous les rapports jusqu'a Frederic.
+# E2 portait sept marqueurs non lus, dont DEUX RECOUVREMENT -- la famille que le § 6.1
+# de la note declarait justement « surveillee par personne ». Elle l'etait. C'est le
+# tableau qui ne l'ecoutait pas.
+#
+# ⭐⭐ D'OU LES TROIS GARDE-FOUS DE CETTE VERSION, ET AUCUN DES TROIS N'EST DECORATIF :
+#   1. LE COMPTE DE FAMILLES LUES EST IMPRIME. Un instrument qui ne dit pas combien il
+#      a regarde rend un zero qui ne vaut rien. C'est l'absence de ce compte qui a
+#      laisse le trou invisible pendant une journee entiere.
+#   2. UNE FAMILLE INCONNUE DANS UN JOURNAL FAIT CRIER. Tout marqueur ancre en
+#      majuscules qui n'est pas declare ici est signale. C'est ce qui empeche le trou
+#      de se recreuser le jour ou le socle apprend un mot neuf.
+#   3. UNE FAMILLE EMISE PAR LE CODE ET NON DECLAREE ICI FAIT CRIER (`--familles`).
+#      Le garde n° 2 ne voit une famille que le jour ou elle se declenche ; celui-ci
+#      la voit des qu'elle est ECRITE. C'est le seul des trois qui aurait attrape la
+#      faute du 01/12 AVANT qu'elle coute quelque chose.
+#
+# ⚠️ SERRE est declaree et n'a AUCUN emetteur dans cette serie -- mesure : ses deux
+# `print` sont dans `trigo_ecrans.py` et dans un fichier de 5e, pas dans `der_ecrans*`.
+# Son zero ne temoigne donc de RIEN ici. On la garde comptee (coût nul, et le garde
+# n° 3 la reclassera si un socle l'apprend), mais le recapitulatif la dit SANS EMETTEUR
+# plutot que de laisser lire son zero comme un acquittement.
+# =====================================================================================
+#
+# Les DEFAUTS FRANCS — chacune de ces lignes est un defaut a corriger, et la gravite
+# est lue dans le code du socle, pas supposee :
+#   BORD         — un objet inscrit sort de la marge utile
+#   AUDIT-ABSENT — un nombre a l'ecran que la voix ne dit JAMAIS
+#   RECOUVREMENT — aucune place libre : le texte est pose PAR-DESSUS un autre objet
+#   HORS-CADRE   — le rectangle (ou le dessin d'un episode) sort du cadre
+#   AMBIGU       — un extrait present deux fois : `find` vise la 1re, l'objet avance
+#   BAS          — le bloc descend sous −2,15 : il mordra Ti-Margo
+#   SERRE        — une etiquette ne trouve aucune place libre (sans emetteur ici)
+FAM_DEFAUT="BORD AUDIT-ABSENT RECOUVREMENT HORS-CADRE AMBIGU BAS SERRE"
+# Les A LIRE — pas un defaut en soi, mais aucune ne se lit sans son contexte :
+#   HORS-FENETRE — la courbe sort du cadre. ⚠️ `print` et non exception : c'est
+#                  PARFOIS VOULU, donc ca se lit, ca ne se corrige pas d'office
+#   RETARD       — un repere qui regarde EN ARRIERE dans la voix. ⭐ C'est AUSSI le
+#                  signal d'une marque PERDUE a la conversion
+#   PLACE        — l'etiquette est passee a l'essai n° k sur n. ⛔⛔ LIRE UN PLACE
+#                  C'EST LIRE k ET n : « 5/5 » et « 3/3 » veulent dire que le placeur
+#                  etait A BOUT (defaut), « 2/6 » non (informatif). D'ou le compteur
+#                  BOUT separe ci-dessous : c'est la seule lecture juste de PLACE
+#   AUDIT-AVANCE — un nombre AFFICHE avant que la voix le dise. Cible 0 sur un ecran
+#                  d'EXPOSITION ; sur un ecran de QUESTION c'est VOULU
+FAM_A_LIRE="HORS-FENETRE RETARD PLACE AUDIT-AVANCE"
+# L'INFORMATIVE : AUDIT-TARD, un nombre ecrit apres son dernier dit. Pas un defaut.
+FAM_INFO="AUDIT-TARD"
+# Les STRUCTURELLES : elles comptent ce que la scene a produit, pas ce qui cloche.
+FAM_STRUCT="ECRAN QUESTION MARQUES"
+FAM_TOUTES="$FAM_DEFAUT $FAM_A_LIRE $FAM_INFO $FAM_STRUCT"
+# ⚠️ « SANS MARQUES » est HORS de cette table et le reste : sa ligne commence par le
+# pictogramme ⚠️, donc elle n'est pas ancrable comme les autres. Ancre, ce garde ne se
+# declencherait JAMAIS -- un zero qui ne regarde rien. Il est compte a part, non ancre.
+
+# ⭐ GARDE N° 3 : les familles que le CODE emet, confrontees a la table ci-dessus.
+# ⛔ Et il DIT combien de fichiers il a lus : sans ce denominateur, son zero ne vaut
+#    pas plus que celui qu'il remplace.
+SOURCES_FAMILLES="manim/scripts/terminale/der_ecrans.py
+manim/scripts/terminale/der_ecrans_short.py
+manim/canvas_proportion.py
+manim/scripts/terminale/proba_bin_defi.py
+manim/scripts/stmg/stats_lycee_h2_commun.py
+manim/scripts/seconde/signes_expression_2de.py"
+controle_familles() {
+  local lus=0 f inconnues="" fam
+  local emises=""
+  for f in $SOURCES_FAMILLES manim/scripts/terminale/der_*.py; do
+    [ -f "$f" ] || continue
+    lus=$((lus+1))
+    emises="$emises
+$(grep -hoE 'print\(f?"[A-Z][A-Z-]{2,} ' "$f" 2>/dev/null \
+    | sed -E 's/print\(f?"//; s/ $//')"
+  done
+  emises=$(printf '%s\n' "$emises" | grep -E '^[A-Z]' | sort -u)
+  for fam in $emises; do
+    case " $FAM_TOUTES " in
+      *" $fam "*) ;;
+      *) inconnues="$inconnues $fam" ;;
+    esac
+  done
+  local n_emises; n_emises=$(printf '%s\n' "$emises" | grep -c '^[A-Z]')
+  echo "--- les familles que le CODE emet, confrontees a la table de ce script ---"
+  echo "    $lus fichier(s) de source lu(s) · $n_emises famille(s) trouvee(s) dans leurs print"
+  echo "    emises : $(printf '%s' "$emises" | tr '\n' ' ')"
+  if [ -n "$inconnues" ]; then
+    echo "⛔⛔ FAMILLE EMISE ET NON DECLAREE :$inconnues"
+    echo "   ⛔ Ajoute-la a FAM_DEFAUT / FAM_A_LIRE / FAM_INFO de ce script AVANT de"
+    echo "      croire un seul de ses zeros. C'est exactement la faute du 01/12."
+    return 1
+  fi
+  echo "    ✅ aucune famille emise hors de la table : les comptes ci-dessous portent"
+  echo "       sur TOUT ce que ce code sait dire."
+  return 0
+}
+if [ "${1:-}" = "--familles" ]; then controle_familles; exit $?; fi
+
+# ⭐ GARDE N° 2 : un marqueur ancre, en majuscules, absent de la table.
+familles_inconnues() {  # $1 = le .txt
+  local vues fam dehors=""
+  vues=$(grep -oE '^[A-Z][A-Z-]{2,} ' "$1" 2>/dev/null | sed 's/ $//' | sort -u)
+  for fam in $vues; do
+    case " $FAM_TOUTES " in
+      *" $fam "*) ;;
+      *) dehors="$dehors $fam" ;;
+    esac
+  done
+  printf '%s' "$dehors"
+}
+
+# ⛔⛔ LE COMPTAGE, EN UN SEUL ENDROIT. Il etait inline, recopie famille par famille,
+# et c'est comme ca qu'on en oublie sept. Une seule boucle sur la table : ajouter une
+# famille a la table suffit desormais a la faire compter, la lire ET la rapporter.
+# ⭐ Les compteurs sont ANCRES en debut de ligne, et c'est une correction PAYEE DEUX
+# FOIS : ancre, `^BORD ` ne tombe plus sur « D'ABORD LE DOMAINE » (sur-comptage de la
+# serie voisine) ni sur le « g∘f : f agit D'ABORD » de E3 d'ici.
+declare -A CPT
+compter_journal() {  # $1 = le .txt
+  local fam
+  for fam in $FAM_TOUTES; do
+    CPT[$fam]=$(grep -cE "^$fam " "$1")
+  done
+  # ⛔ « SANS MARQUES » n'est PAS ancre, a dessein : la ligne commence par ⚠️.
+  CPT[SANS_MARQUES]=$(grep -c "SANS MARQUES" "$1")
+  # ⛔⛔ LE PLACE A BOUT : k == n. `grep -E` ne porte pas de back-reference, donc awk.
+  CPT[PLACE_BOUT]=$(awk '
+    /^PLACE / && match($0, /essai n° [0-9]+\/[0-9]+/) {
+      s = substr($0, RSTART, RLENGTH); sub(/essai n° /, "", s)
+      split(s, a, "/"); if (a[1] == a[2]) n++
+    } END { print n+0 }' "$1")
+}
+
 i=0
+# ⭐ `nb_defaut` / `nb_a_lire` cumulent sur TOUS les episodes traverses, pour que le
+# recapitulatif final puisse dire un total et non seulement des lignes.
+nb_defaut=0; nb_a_lire=0; nb_inconnues=0; manquants=0
 for couple in "der_formules:DerFormules:15:e1" \
               "der_somme_produit_quotient:DerSommeProduitQuotient:15:e2" \
               "der_composee_ecrire:DerComposeeEcrire:15:e3" \
@@ -88,32 +236,38 @@ for couple in "der_formules:DerFormules:15:e1" \
     *) [ "$CIBLE" = "$script" ] || [ "$CIBLE" = "$tag" ] || continue ;;
   esac
   i=$((i+1))
-  brut="manim/poste2/dry-derivation/$tag-$script.log"
-  txt="manim/poste2/dry-derivation/$tag-$script.txt"
+  brut=""$DJ"/$tag-$script.log"
+  txt=""$DJ"/$tag-$script.txt"
   # ⛔⛔ UN SHORT SE REND EN -r 480,854 : sans le drapeau la toile fait 854 de
   # LARGE sur 480 de haut (190 px par unite contre 60, facteur 3,2), le repere
   # devient une ellipse ET LE RENDU REUSSIT. Avec : 106,67 contre 106,75, egaux a
   # 0,08 %. ⚠️ Manim range alors dans 854p15, pas 480p15 : il nomme d'apres la HAUTEUR.
   RES=""
   [ "$attendu" = 6 ] && RES="-r 480,854"
-  AUDIT=1 BORDS=1 python -m manim render -ql $RES --disable_caching --dry_run \
-    "manim/scripts/terminale/$script.py" "$scene" \
-    --media_dir "manim/scripts/terminale/media-der${MEDIA_SUFFIXE:-}" > "$brut" 2>&1
-  code=$?
-  tr "\r" "\n" < "$brut" > "$txt"
-  ecrans=$(grep -c "^ECRAN " "$txt")
-  marques=$(grep -c "^MARQUES " "$txt")
-  # ⛔⛔ CELUI-LA N'EST PAS ANCRE, ET C'EST MESURE : le socle imprime
-  # « ⚠️ SANS MARQUES (...) », donc la ligne commence par le pictogramme, pas par le
-  # mot. Ancre, ce garde ne se declencherait JAMAIS -- un zero qui ne regarde rien.
-  # ⭐ Etalon : manim/poste2/etalon-dry-derivation.sh le prouve sur la ligne exacte.
-  sans=$(grep -c "SANS MARQUES" "$txt")
-  avance=$(grep -c "^AUDIT-AVANCE" "$txt")
-  absent=$(grep -c "^AUDIT-ABSENT" "$txt")
-  tard=$(grep -c "^AUDIT-TARD" "$txt")
-  retard=$(grep -c "^RETARD " "$txt")
-  bords=$(grep -c "^BORD " "$txt")
-  serre=$(grep -c "^SERRE" "$txt")
+  # ⭐⭐ RELIRE=1 RECOMPTE LES JOURNAUX SANS RELANCER MANIM, et ca sert deux fois :
+  # pour etalonner ce script (on injecte un marqueur dans un journal de copie, on
+  # verifie qu'il crie, on retire) et pour remesurer les seize sans mettre un Manim
+  # en vol pendant qu'une autre session rend.
+  # ⛔⛔ ET IL NE REPLIE PAS SUR ZERO SI LE JOURNAL MANQUE : il CRIE et il compte le
+  # manquant. Un repli qui rattrape une mesure cache que la mesure est morte -- c'est
+  # la faute qui a fait rendre « 0 BORD · 0 SERRE » a un script qui ne lisait RIEN.
+  if [ "${RELIRE:-0}" = 1 ]; then
+    if [ ! -f "$txt" ]; then
+      printf "%-3s %-26s ⛔ JOURNAL ABSENT (%s) — RIEN n'a ete lu pour cet episode\n" \
+        "$tag" "$script" "$txt"
+      manquants=$((manquants+1))
+      continue
+    fi
+    code=0
+  else
+    AUDIT=1 BORDS=1 python -m manim render -ql $RES --disable_caching --dry_run \
+      "manim/scripts/terminale/$script.py" "$scene" \
+      --media_dir "manim/scripts/terminale/media-der${MEDIA_SUFFIXE:-}" > "$brut" 2>&1
+    code=$?
+    tr "\r" "\n" < "$brut" > "$txt"
+  fi
+  compter_journal "$txt"
+  ecrans=${CPT[ECRAN]}
   etat="OK"
   [ "$code" -ne 0 ] && etat="ECHEC(code $code)"
   [ "$ecrans" -ne "$attendu" ] && etat="ECHEC($ecrans ecrans, attendu $attendu)"
@@ -122,28 +276,60 @@ for couple in "der_formules:DerFormules:15:e1" \
   # quand ce script a ete ecrit : « SANS MARQUES » y etait un ECHEC. Ici il n'y a
   # AUCUN WAV, donc les 16 episodes l'impriment, et le laisser en ECHEC rendrait 16
   # lignes rouges sur 16 -- un instrument qui crie partout ne se lit plus.
-  # ⭐ On le garde VISIBLE (l'etat dit « sans marques ») sans le compter comme un
-  # echec : la banniere du socle, elle, parle a chaque rendu.
   # ⛔⛔ A REMETTRE EN ECHEC LE JOUR DES WAV, et dans le meme geste que la pose de
   # `fichier_marques` : sinon un episode dont on a oublie `fichier_marques` rendrait
   # avec des `au_mot` ESTIMES, le dry run ne mesurerait plus rien, et rien ne le dirait.
-  [ "$sans" -ne 0 ] && etat="OK(sans marques)"
-  # ⛔⛔ LA BANNIERE POSITIVE N'EXISTE QUE DANS LE SOCLE PAYSAGE — verifie ligne a
-  # ligne dans les deux socles d'ici : `ln_ecrans.py` imprime « MARQUES ... clip(s)
-  # cales » ET « SANS MARQUES » ; `ln_ecrans_short.py` n'imprime QUE la negative.
-  # Exiger la banniere positive sur un short sortirait 6 faux ECHEC -- c'est exactement
-  # ce qui est arrive a la serie voisine sur ce meme script recopie.
-  # ⭐ Le signal reste bon : la banniere negative est un `print` sous la condition
-  # « _marques() est vide », dans le meme `dire()` qui imprime les lignes ECRAN. Donc
-  # 6 lignes ECRAN + 0 « SANS MARQUES » prouve que `_marques()` a rendu quelque chose.
-  # ⏳ Le garde « aucune banniere MARQUES » est suspendu pour la meme raison.
-  # ⛔⛔ A REMETTRE LE JOUR DES WAV.
-  # [ "$attendu" = 15 ] && [ "$marques" -eq 0 ] && etat="ECHEC(aucune banniere MARQUES)"
-  [ "$absent" -ne 0 ] && etat="A CORRIGER($absent AUDIT-ABSENT)"
-  [ "$bords" -ne 0 ] && etat="A CORRIGER($bords bords)"
-  [ "$serre" -ne 0 ] && etat="A CORRIGER($serre serre)"
-  printf "%-3s %-26s %-36s ecrans %2s/%-2s bords %s serre %s AVANCE %3s ABSENT %s RETARD %3s TARD %3s\n" \
-    "$tag" "$script" "$etat" "$ecrans" "$attendu" "$bords" "$serre" "$avance" "$absent" "$retard" "$tard"
+  [ "${CPT[SANS_MARQUES]}" -ne 0 ] && etat="OK(sans marques)"
+  # ⛔⛔ LA BANNIERE POSITIVE N'EXISTE QUE DANS LE SOCLE PAYSAGE — le socle short
+  # n'imprime QUE la negative. Exiger la positive sur un short sortirait 6 faux ECHEC.
+  # ⏳ Le garde « aucune banniere MARQUES » reste suspendu. ⛔⛔ A REMETTRE AUX WAV.
+  # [ "$attendu" = 15 ] && [ "${CPT[MARQUES]}" -eq 0 ] && etat="ECHEC(aucune banniere MARQUES)"
+
+  # ⭐⭐ L'ETAT EST MAINTENANT TIRE DE LA TABLE, PAS D'UNE LISTE RECOPIEE A LA MAIN.
+  # C'est la correction de fond du 01/12 : l'ancien etat nommait `absent`, `bords` et
+  # `serre` un par un, donc il ne pouvait voir QUE ceux-la. Celui-ci parcourt
+  # FAM_DEFAUT : une famille ajoutee a la table entre d'office dans l'etat.
+  d_detail=""; d_total=0
+  for fam in $FAM_DEFAUT; do
+    [ "${CPT[$fam]}" -ne 0 ] && { d_detail="$d_detail $fam=${CPT[$fam]}"; \
+      d_total=$((d_total + CPT[$fam])); }
+  done
+  # ⛔ Un PLACE a bout (k == n) est un defaut, meme si PLACE en general est informatif.
+  [ "${CPT[PLACE_BOUT]}" -ne 0 ] && { d_detail="$d_detail PLACE-A-BOUT=${CPT[PLACE_BOUT]}"; \
+    d_total=$((d_total + CPT[PLACE_BOUT])); }
+  [ "$d_total" -ne 0 ] && etat="A CORRIGER($d_detail )"
+  nb_defaut=$((nb_defaut + d_total))
+
+  l_total=0
+  for fam in $FAM_A_LIRE; do l_total=$((l_total + CPT[$fam])); done
+  nb_a_lire=$((nb_a_lire + l_total))
+
+  # ⭐ GARDE N° 2, applique a CE journal.
+  dehors=$(familles_inconnues "$txt")
+  if [ -n "$dehors" ]; then
+    etat="⛔ FAMILLE INCONNUE($dehors )"
+    nb_inconnues=$((nb_inconnues+1))
+  fi
+
+  # ⭐⭐ ET LA LIGNE EST CONSTRUITE PAR UNE BOUCLE SUR LA TABLE, PAS NOMMEE A LA MAIN.
+  # ⛔⛔ C'est la correction de fond, et c'est la CONTRE-EPREUVE de l'etalon qui l'a
+  # trouvee : la premiere version de cette ligne nommait ses douze colonnes une par une,
+  # en dur. Le commentaire promettait « ajouter une famille a la table suffit a la faire
+  # compter, la lire ET la rapporter » -- et c'etait FAUX pour la troisieme : une famille
+  # ajoutee a la table n'apparaissait sur aucune colonne, donc elle redevenait muette.
+  # ⭐ C'est la faute du 01/12 sous une autre forme -- une liste tenue a la main a cote
+  # d'une table qui, elle, sait. Ici la table decide, et seule la table.
+  # ⚠️ La ligne est large, et c'est un prix assume : une colonne qu'on ne voit pas est
+  # une famille qu'on ne lit pas, et c'est ce qui a coûte une journee de rapports faux.
+  detail=""
+  for fam in $FAM_DEFAUT $FAM_A_LIRE $FAM_INFO; do
+    detail="$detail $fam ${CPT[$fam]}"
+    # ⭐ PLACE ne se lit pas sans son « a bout » : k == n dit que le placeur n'avait
+    # plus AUCUNE option, « 2/6 » qu'il en restait quatre.
+    [ "$fam" = PLACE ] && detail="$detail(bout ${CPT[PLACE_BOUT]})"
+  done
+  printf "%-3s %-24s %-32s ecr %2s/%-2s │%s\n" \
+    "$tag" "$script" "$etat" "$ecrans" "$attendu" "$detail"
 done
 # ⛔⛔ LE GARDE QUI MANQUAIT : zero episode rendu, et pourtant un recapitulatif.
 # ⭐ Il porte sur `i`, le compte d'episodes REELLEMENT traverses -- la regle de
@@ -155,8 +341,36 @@ if [ "$i" -eq 0 ]; then
   echo "⛔ Le recapitulatif n'est PAS imprime : il aurait montre de vieux journaux."
   exit 2
 fi
-echo "--- $i episode(s) rendu(s) ---"
+# =====================================================================================
+# ⭐⭐⭐ LE RECAPITULATIF DIT COMBIEN DE FAMILLES IL A LUES, ET C'EST LE POINT DE TOUT
+# CE FICHIER. Sans ce compte, « 0 defaut » est une phrase sans portee : elle peut
+# vouloir dire « rien ne cloche » comme « je n'ai regarde que cinq choses sur douze ».
+# Le 01/12 elle voulait dire la seconde, pendant une journee entiere.
+# =====================================================================================
+echo "--- $i episode(s) rendu(s)$([ "${RELIRE:-0}" = 1 ] && echo " [RELU, sans relancer Manim]") ---"
+n_fam=$(printf '%s\n' $FAM_TOUTES | grep -c .)
+n_def=$(printf '%s\n' $FAM_DEFAUT | grep -c .)
+n_lire=$(printf '%s\n' $FAM_A_LIRE | grep -c .)
+echo "--- LES FAMILLES LUES : $n_fam sur $n_fam declarees ---"
+echo "    $n_def defaut franc : $FAM_DEFAUT"
+echo "    $n_lire a lire       : $FAM_A_LIRE"
+echo "    1 informative   : $FAM_INFO"
+echo "    3 structurelles : $FAM_STRUCT"
+echo "    + « SANS MARQUES », compte NON ancre (sa ligne commence par ⚠️)"
+echo "    ⚠️ SERRE est comptee mais SANS EMETTEUR dans cette serie (ses print sont"
+echo "       dans trigo_ecrans.py et un fichier de 5e) : son zero ne temoigne de rien."
+[ "$manquants" -ne 0 ] && echo "⛔⛔ $manquants JOURNAL(AUX) ABSENT(S) : le compte ci-dessous ne porte PAS dessus."
+echo "    ⭐ total sur les $i episode(s) : $nb_defaut defaut(s) franc(s) · $nb_a_lire ligne(s) a lire"
+[ "$nb_inconnues" -ne 0 ] && echo "⛔⛔ $nb_inconnues episode(s) portent une FAMILLE INCONNUE — voir les lignes ci-dessus."
+echo
+controle_familles
+echo
 echo "--- les RETARD, un par un (c'est ce qu'on vient mesurer) ---"
-grep -h "^RETARD " manim/poste2/dry-derivation/*.txt | sort | uniq -c | sort -rn | head -30
-echo "--- les ABSENT / BORD / SERRE (doivent etre vides) ---"
-grep -h "^AUDIT-ABSENT\|^BORD \|^SERRE" manim/poste2/dry-derivation/*.txt | sort | uniq -c | head -20
+grep -h "^RETARD " "$DJ"/*.txt | sort | uniq -c | sort -rn | head -30
+# ⛔⛔ CE BLOC NE LISAIT QUE TROIS FAMILLES, et c'est la ou les deux RECOUVREMENT de E2
+# se sont cachees : elles etaient dans les journaux, personne ne les grepait.
+echo "--- les DEFAUTS FRANCS, un par un (doivent etre vides) ---"
+grep -nhE "^(AUDIT-ABSENT|BORD |SERRE |RECOUVREMENT|HORS-CADRE|AMBIGU |BAS )" \
+  "$DJ"/*.txt | sort | uniq -c | head -30
+echo "--- les A LIRE : HORS-FENETRE et les PLACE (⭐ lire k ET n : k/k = a bout) ---"
+grep -hE "^(HORS-FENETRE|PLACE )" "$DJ"/*.txt | sort | uniq -c | head -30
