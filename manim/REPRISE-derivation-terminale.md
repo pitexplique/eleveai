@@ -2268,13 +2268,16 @@ les défauts trouvés ce jour-là.
 
 1. **Lire le § 12.0 (la trouvaille), puis le § 12.1bis (les quatre causes), puis le
    § 12.3ter (l'état des HD).** Le reste est de l'histoire utile mais pas urgente.
-2. ⛔ **Reprendre la chaîne des HD de PAYSAGES là où le § 12.3ter l'arrête**, un par un :
-   `bash manim/poste2/hd-derivation.sh <tag>` puis
-   `python -X utf8 manim/poste2/controler-hd-derivation.py <tag>`.
-   ⚠️ **Compter ~1,00 minute de rendu par minute de vidéo** (mesuré sur 4 HD, § 12.3ter),
-   soit **~80 min pour les 8 paysages**, hors attente du verrou partagé.
+2. ✅ **Les 8 paysages sont FAITS** — 8/8 rendus, 40 contrôles au vert (§ 12.3ter).
+   ⛔ **Il n'y a rien à refaire de ce côté**, sauf si un épisode est recorrigé : le
+   contrôle de fraîcheur le dira (le HD deviendrait plus vieux que son script).
+3. ⛔⛔ **LE SEUL GESTE QUI RESTE EST SUSPENDU À FRÉDÉRIC : les 8 shorts.** S'il dit
+   « garde les durées », on enchaîne les 8 HD sans rien changer —
+   `bash manim/poste2/hd-derivation.sh s1` … `s8`, puis les cinq contrôles, un par un.
+   ⚠️ **~16 min de machine pour les huit** (1,00 min par min de vidéo, et ils font
+   ~2 min chacun). S'il dit « coupe », ils repartent à l'écriture et **leurs planches
+   seront à refaire** — c'est pour ça qu'aucun n'a été rendu.
    ⛔ Jamais un lot, et le verrou ne se force ni ne se contourne.
-3. ⛔ **Aucun HD de short** tant que le chef n'a pas rendu la parole de Frédéric.
 4. ⭐ **Si un épisode doit être recorrigé** : corriger → `dry-derivation.sh <tag>` →
    `planches-derivation.sh <tag>` → `ecrans-derivation.sh <tag>` → **regarder les
    images** → HD. Les scripts refusent un MP4 ou un journal périmé, c'est voulu.
