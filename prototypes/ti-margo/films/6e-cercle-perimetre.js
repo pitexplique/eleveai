@@ -47,7 +47,7 @@ FILMS['perimetre']=function(outils){
       const R=150;
       if(T>=cGateau) peGateau(c,PE_CX,PE_CY,R,zoom(T,cGateau,.4));
       if(T>=c5){ segCraie(c,PE_CX,PE_CY,PE_CX+R,PE_CY,(T-c5)/.4,CE_RAYON,11); centreCraie(c,PE_CX,PE_CY,'');
-        ecrire(c,'5 cm',PE_CX+R/2,PE_CY-46,58*zoom(T,c5,.4),CE_RAYON);
+        ecrire(c,'5 cm',PE_CX+R+100,PE_CY,58*zoom(T,c5,.4),CE_RAYON); /* hors du gâteau (lisible), au bout du rayon */
         ecrire(c,'Rayon :',PE_XR,130,64,CE_RAYON); ecrire(c,'5 cm',PE_XR,220,90,CE_RAYON); }
       if(T>=cBande){ const z=zoom(T,cBande,.4); peBande(c,PE_CX,PE_CY,R+14,1,'rgba(92,51,23,.55)',18);
         ecrire(c,'Bande :',PE_XR,350,64*z,CRAIE.jaune); ecrire(c,'?',PE_XR,480,160*z,CRAIE.jaune); }

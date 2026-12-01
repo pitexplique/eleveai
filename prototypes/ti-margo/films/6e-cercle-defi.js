@@ -15,7 +15,7 @@ function brRoue(c,x,a,R=BR_R){ const y=BR_SOL-R;
   c.fillStyle='#868e96'; c.beginPath(); c.arc(x,y,R*.12,0,7); c.fill(); }
 /* La route : le sol et des tirets qui défilent (d = distance parcourue, en px) */
 function brRoute(c,d=0){ c.fillStyle='#495057'; c.fillRect(20,BR_SOL,640,70);
-  c.fillStyle='#f8f9fa'; const p=90, o=((d%p)+p)%p; for(let x=20-o;x<660;x+=p) if(x>14) c.fillRect(x,BR_SOL+30,46,9); }
+  c.fillStyle='#f8f9fa'; const p=90, o=((d%p)+p)%p; for(let x=20-o;x<660;x+=p) if(x>14) c.fillRect(x,BR_SOL+30,Math.min(46,650-x),9); }  /* le tiret s'arrête au bout du bitume */
 
 FILMS['defi']=function(outils){
   const DUR={'00-accroche':12.56,'01-compter':5.88,'02-question':19.02,'02b-reponse':17.30,'03-ouf':6.04,'04-commentaire':8.79,'05-abonne':6.10};
@@ -51,16 +51,16 @@ FILMS['defi']=function(outils){
     if(T<cpt){ /* la roue de 50 cm, puis le calcul de Ti Margo : 157 ÷ 0,5 = 314 tours */
       brRoute(c,0); brRoue(c,BR_X,0);
       if(T>=t50){ segCraie(c,BR_X-BR_R,BR_SOL-BR_R,BR_X+BR_R,BR_SOL-BR_R,(T-t50)/.5,CE_DIAM,10); colRoue(c); }
-      if(T>=t157){ ecrire(c,'Route : 157 m',BR_XR,320,58*zoom(T,t157,.4),CRAIE.blanc); }
-      ceProg(c,[[tDiv,'157 ÷'],[t05,'157 ÷ 0,5']],T,BR_XR,445,76,CRAIE.faux);
-      if(T>=t314) ecrire(c,'= 314 tours',BR_XR,555,76*zoom(T,t314,.4),CRAIE.faux);
+      if(T>=t157){ ecrire(c,'Route : 157 m',BR_XR,320,50*zoom(T,t157,.4),CRAIE.blanc); }
+      ceProg(c,[[tDiv,'157 ÷'],[t05,'157 ÷ 0,5']],T,BR_XR,445,68,CRAIE.faux);
+      if(T>=t314) ecrire(c,'= 314 tours',BR_XR,550,60*zoom(T,t314,.4),CRAIE.faux);
       tab.maj(); return; }
     if(T<q){ /* « Un tour, deux tours… au 100e tour » : la roue tourne, la route défile, le compteur monte */
       const k=T<kDeux?1:T<kAu?2:T<kCent?Math.round(2+98*(T-kAu)/(kCent-kAu)):100;
       const tourne=Math.min(1,(T-kUn)/(kCent+.3-kUn)), a=tourne*14*Math.PI;
       brRoute(c,a*BR_R); brRoue(c,BR_X,a);
       ecrire(c,'Tours :',BR_XR,140,64,CRAIE.gris); ecrire(c,String(k),BR_XR,250,120,CRAIE.jaune);
-      if(T>=kArrive){ ecrire(c,'Déjà arrivé ?!',BR_XR,430,64*zoom(T,kArrive,.5),CRAIE.ok);
+      if(T>=kArrive){ ecrire(c,'Déjà arrivé ?!',BR_XR,430,48*zoom(T,kArrive,.5),CRAIE.ok);
         c.fillStyle='#f8f9fa'; c.fillRect(560,330,8,230); c.fillStyle='#e03131'; c.fillRect(568,330,80,50); }
       tab.maj(); return; }
     if(T<ouf){ /* la réponse : un tour = le périmètre ; 157 cm = 1,57 m ; 1,57 × 100 = 157 */
@@ -69,15 +69,15 @@ FILMS['defi']=function(outils){
       ceProg(c,[[r314,'3,14'],[r314+.5,'3,14 ×'],[r50,'3,14 × 50']],T,BR_XR,100,70,CRAIE.ok);
       if(T>=r157) ecrire(c,'= 157 cm',BR_XR,190,70*zoom(T,r157,.4),CRAIE.ok);
       if(T>=r157m) ecrire(c,'= 1,57 m',BR_XR,280,70*zoom(T,r157m,.4),CE_BORD);
-      ceProg(c,[[rFois,'1,57 ×'],[r100,'1,57 × 100']],T,BR_XR,400,70,CRAIE.jaune);
+      ceProg(c,[[rFois,'1,57 ×'],[r100,'1,57 × 100']],T,BR_XR,400,64,CRAIE.jaune);
       if(T>=r157b) ecrire(c,'= 157 m',BR_XR,490,70*zoom(T,r157b,.4),CRAIE.jaune);
-      if(T>=rTours) ecrire(c,'100 tours',BR_XR,610,84*zoom(T,rTours,.4),CRAIE.ok);
+      if(T>=rTours) ecrire(c,'100 tours',BR_XR,595,70*zoom(T,rTours,.4),CRAIE.ok);
       tab.maj(); return; }
     /* ouf : 214 tours de trop, le tournis */
     brRoute(c,0); brRoue(c,BR_X,T*3);
     ecrire(c,'314 tours',BR_XR,130,70,CRAIE.faux); c.strokeStyle=CRAIE.faux; c.lineWidth=8; c.beginPath(); c.moveTo(BR_XR-170,140); c.lineTo(BR_XR+170,120); c.stroke();
-    ecrire(c,'100 tours',BR_XR,250,84,CRAIE.ok);
-    if(T>=o214) ecrire(c,'214 de trop !',BR_XR,400,66*zoom(T,o214,.4),CRAIE.jaune);
+    ecrire(c,'100 tours',BR_XR,250,76,CRAIE.ok);
+    if(T>=o214) ecrire(c,'214 de trop !',BR_XR,400,52*zoom(T,o214,.4),CRAIE.jaune);
     tab.maj();
   }
 
@@ -87,7 +87,7 @@ FILMS['defi']=function(outils){
     ...suiteDe(cpt,60,62,[a0('Pour avancer de 157 mètres :')],[PH(m0,'157 ÷ 0,5 = 314 tours !',[16,18,20,23,23,25])]),
     ...suiteDe(q,60,62,[a1('Un tour, deux tours…')],[a1('Au 100e tour,'),a1('je suis déjà arrivé ?')]),
     ...suiteDe(ouf,60,62,[PH(mr,'3,14 × 50 = 157 centimètres.',[15,17,19,20,20,22])],[PH(mr,'1,57 mètre × 100',[23,25,27,28])],[PH(mr,'= 157 mètres : 100 tours.',[29,29,31,32,33])]),
-    ...suiteDe(com,60,62,[a3('J’avais compté 214 tours de trop.')],[a3('Pas étonnant que'),a3('j’aie le tournis !')]),
+    ...suiteDe(com,60,62,[PH(m3,'J’avais compté 214 tours de trop.',[0,1,2,2,6,7])],[(a3.jusque('Pas'),a3('Pas étonnant que')),a3('j’aie le tournis !')]),
     ...suiteDe(f,60,60,[a4('À toi : une roue a'),a4('1 mètre de diamètre.')],[a4('De combien avance-t-elle'),a4('en 10 tours ?')],[a4('Réponds en commentaire !')])
   ];
   qd('Question !');
