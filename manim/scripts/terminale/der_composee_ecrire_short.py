@@ -108,13 +108,47 @@ class DerComposeeEcrireShort(ShortDer):
         # ── 02b · la réponse ───────────────────────────────────────────────
         self.dire("02b-reponse")
         self.q_reponse(cartes, 0, pause, rebours)
+        # ⛔⛔ LA BANDE LIBRE SOUS LES CARTES SE MESURE, ELLE NE SE DEVINE PAS — et
+        # c'est la faute que les quatre shorts de cette série partageaient. Leur
+        # commentaire disait « on ne devine pas sa cote : elle est mesurée », et la
+        # cote était écrite EN DUR (−1,85 ici). Elle ne pouvait pas l'être : la pile
+        # de cartes descend d'autant plus bas que les propositions ont de lignes, et
+        # la proposition B d'ici en a deux. Mesuré le 01/12 en regardant l'image :
+        # « f(1) = 3, puis g(3) = 5 » était écrit SUR la boîte C grisée.
+        # ⛔ Ni les cinq contrôles ni les 14 familles du dry run ne le voyaient : une
+        # carte n'est pas un bloc de texte au sens de `RECOUVREMENT`, et les deux
+        # objets sont chacun dans le cadre, donc `BORDS=1` se tait.
+        # ⭐ Le remède demande sa cote au MOBJECT que le socle a posé, au lieu de la
+        # modéliser — leçon n° 6 du § 10.8 de la note. On ne descend que s'il le
+        # faut : la cote d'origine reste bonne quand les cartes sont courtes.
+        # ⚠️ Et le plancher est gardé : sous −2,95, on entre chez Ti-Margo.
+        # ⛔ On n'emprunte PAS `EcransDer.sous()` : elle aligne à GAUCHE (les blocs
+        # d'un short sont centrés) et son seuil Ti-Margo est celui du PAYSAGE (−2,15),
+        # faux dans un cadre 9:16. Le déplacement est donc explicite et local.
+        PLANCHER = -2.95
+
+        def descendre(mob, toit):
+            """Descendre `mob` pour que son HAUT ne dépasse pas `toit`, et crier s'il
+            tombe sous le plancher — ⛔ crier, pas rapetisser en silence."""
+            h = float(mob.get_top()[1])
+            if h > toit:
+                mob.shift(DOWN * (h - toit))
+            if float(mob.get_bottom()[1]) < PLANCHER:
+                print(f"BAS short : le bloc descend à {float(mob.get_bottom()[1]):.2f}, "
+                      f"sous {PLANCHER} — il mordra Ti-Margo", flush=True)
+            return mob
+
+        bas = min(float(c.get_bottom()[1]) for c in cartes)
         self.au_fin("on obtient 5")
-        g1 = self.para([("f(1) = 3,", BLEU_CALCUL), ("puis g(3) = 5", VERT_OK)],
-                       -1.85, fs=28)
+        g1 = descendre(self.para([("f(1) = 3,", BLEU_CALCUL),
+                                  ("puis g(3) = 5", VERT_OK)], -1.85, fs=28),
+                       bas - 0.22)
         self.lettres(g1)
         self.play(FadeIn(g1), run_time=0.4)
         self.au_mot("on avance vers la gauche")
-        g2 = self.para([("on part de la DROITE", JAUNE_TITRE)], -2.70, fs=26)
+        g2 = descendre(self.para([("on part de la DROITE", JAUNE_TITRE)], -2.70,
+                                 fs=26),
+                       float(g1.get_bottom()[1]) - 0.16)
         self.play(FadeIn(g2), run_time=0.4)
         self.attendre_voix(marge=0.4)
 

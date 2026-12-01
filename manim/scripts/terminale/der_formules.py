@@ -264,7 +264,21 @@ class DerFormules(EcransDer):
         G = self.graphe(CARRE, (-0.3, 2.3, 1), (-0.5, 4.4, 1), fp=lambda t: 2.0 * t,
                         centre=(-4.4, 0.0), w=3.9, h=3.6, grad_x=(1, 2), grad_y=(1,),
                         trace=(0.0, 2.0))
-        self.add(G.ax, G.etiq, G.cf, self.g_tangente(G, 1.0, demi=0.95))
+        # ⛔⛔ LA TANGENTE S'INSCRIT DANS `G.courbes`, ET CE N'EST PAS UN ORNEMENT.
+        # `g_tangente()` rend une `Line` et ne l'inscrit NULLE PART : `g_effacer(G)`
+        # ne connaît que `G.ax`, `G.etiq`, `G.courbes` et `G.etiquettes`. Posée ici et
+        # pas inscrite, elle SURVIVAIT à l'effacement de `04b-reponse` et barrait en
+        # diagonale la ligne rouge « A : la puissance est bonne, le 5 manque ».
+        # ⭐ Mesuré le 01/12 en regardant l'image : aucun des cinq contrôles ni aucune
+        # des 14 familles du dry run ne le voyait — un trait qui traverse un texte
+        # n'est ni un BORD, ni un RECOUVREMENT (qui ne compare que des blocs de
+        # TEXTE), ni un HORS-CADRE.
+        # ⛔ Et le remède passe par le REGISTRE du socle, pas par un `FadeOut` ajouté
+        # dans `reponse_1` : « un contournement par épisode est un contournement qu'un
+        # épisode oubliera » (docstring de `g_effacer`).
+        tg = self.g_tangente(G, 1.0, demi=0.95)
+        G.courbes = list(getattr(G, "courbes", [])) + [tg]
+        self.add(G.ax, G.etiq, G.cf, tg)
 
         t0 = self.renderer.time
         enonce, choix, kw, _ = Q04
@@ -433,27 +447,50 @@ class DerFormules(EcransDer):
         # ⭐ LA TANGENTE ARRIVE MAINTENANT : à l'écran de question elle aurait trié
         # les cartes, ici elle PROUVE. C'est la leçon de la série TVI — montrer la
         # méthode, pas le résultat, et seulement quand le résultat est dit.
+        # ⛔⛔ ET C'EST POUR ÇA QUE LA FIGURE DOIT D'ABORD DESCENDRE. Cet écran est le
+        # seul de l'épisode qui GARDE le graphe de sa question (ailleurs on fait
+        # `g_effacer`) : la figure occupe donc le centre de la colonne de gauche,
+        # y ∈ [−1,5 ; +1,5], exactement là où les quatre blocs s'écrivaient. Mesuré
+        # le 01/12 en regardant l'image : « (√x)′ = 1/(2√x) » était posé SUR la
+        # courbe, sur l'étiquette d'axe « 2 » et sur le label « √x », et la ligne
+        # « en x = 1 : … » traversait les graduations.
+        # ⛔ Aucun des cinq contrôles ni aucune des 14 familles du dry run ne le
+        # voyait : `RECOUVREMENT` ne compare que des blocs de TEXTE entre eux, pas un
+        # texte et une figure. Et la planche de contact ne le montrait pas non plus,
+        # parce qu'un écran de question n'est jamais effacé avant sa réponse : les
+        # deux sont vus comme un seul et c'est la réponse qu'elle garde.
+        # ⭐ Le déplacement passe par le REGISTRE du socle (`G.courbes`,
+        # `G.etiquettes`), donc rien ne reste en arrière — et `c2p` suit les axes,
+        # donc la tangente et le triangle tracés APRÈS tombent justes.
+        fig = VGroup(G.ax, G.etiq, *getattr(G, "courbes", []),
+                     *getattr(G, "etiquettes", []))
+        self.play(fig.animate.scale(0.78).move_to(P(-4.55, -1.45)), run_time=0.4)
+
         self.au_mot("c'est x puissance un demi")
-        g1 = self.gauche(self.lettres(self.t("√x = x^(1/2)", 40, BLEU_CALCUL)), 2.2,
-                         xmax=4.6)
+        g1 = self.gauche(self.lettres(self.t("√x = x^(1/2)", 40, BLEU_CALCUL)), 2.55,
+                         xmax=1.9)
         self.play(FadeIn(g1))
         self.au_fin("c'est bien 1 sur 2 racine de x")
-        g2 = self.gauche(self.lettres(self.t("(√x)′ = 1/(2√x)", 46, VERT_OK)), 1.1,
-                         xmax=5.4)
+        g2 = self.gauche(self.lettres(self.t("(√x)′ = 1/(2√x)", 46, VERT_OK)), 1.6,
+                         xmax=1.9)
         self.play(FadeIn(g2, scale=1.15))
 
         self.au_fin("la tangente a pour pente un demi")
         self.play(Create(self.g_tangente(G, 1.0, demi=1.2)), run_time=0.6)
         self.play(FadeIn(self.g_triangle_pente(G, 1.0, 1.0, texte_dy="+0,5", fs=20)),
                   run_time=0.5)
+        # ⚠️ Ces deux-là passent à DROITE de la figure, qui s'arrête à −3,0 après
+        # réduction. `gauche` prend un `x0` justement pour ça : la colonne se borne
+        # des DEUX côtés, et on ne compte pas sur la chance.
         g3 = self.gauche(self.t("en x = 1 :  +1 à droite,  +0,5 en haut", 26, VERT_OK,
-                                larg=6.1), -1.3, xmax=6.2)
+                                larg=4.6), -0.85, xmax=2.0, x0=-2.7)
         self.lettres(g3)
         self.play(FadeIn(g3))
         self.au_mot("deux fois trop raide")
         g4 = self.gauche(self.pile([self.t("B confond f et f ′", 26, ROUGE_ERREUR),
                                     self.t("C oublie le 2 : pente 1", 26,
-                                           ROUGE_ERREUR)], 0), -2.1, xmax=6.2)
+                                           ROUGE_ERREUR)], 0), -2.1, xmax=2.0,
+                         x0=-2.7)
         self.lettres(g4)
         self.play(FadeIn(g4))
         self.attendre_voix(marge=0.5)

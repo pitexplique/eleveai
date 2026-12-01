@@ -314,14 +314,25 @@ class DerOptimisation(EcransDer):
         # rappel de la question s'EFFACE. ⭐ `FadeOut(G)` ne suffirait pas : la
         # courbe et les étiquettes sont des ATTRIBUTS de `graphe()`, pas des enfants.
         self.play(*self.g_effacer(G), run_time=0.3)
+        # ⛔⛔ ET LE `xmax` SE MESURE SUR LES CARTES, IL NE SE DEVINE PAS. Le
+        # commentaire ci-dessus dit juste que tout commentaire va à GAUCHE — mais les
+        # quatre blocs étaient bornés à 6,2, c'est-à-dire la marge du CADRE, pas le
+        # bord des cartes. Vu à l'image le 01/12 : « A : f(x) = 0 donne où la courbe
+        # COUPE l'axe » traversait toute la colonne de droite et filait jusqu'au bord.
+        # ⛔ Rien ne le disait : le texte est DANS le cadre, donc `BORDS=1` se tait, et
+        # une carte n'est pas un bloc de texte au sens de `RECOUVREMENT`.
+        # ⭐ On demande leur bord aux cartes que le socle a posées — leçon n° 6 du
+        # § 10.8 : un calcul qui modélise le socle au lieu de le lui demander est une
+        # seconde implémentation, et deux implémentations divergent en silence.
+        xm = min(float(c.get_left()[0]) for c in cartes) - 0.25
         self.au_mot("la tangente est horizontale")
         g0 = self.gauche(self.lettres(self.t("f ′(x) = 0", 52, VERT_OK)), 2.1,
-                         xmax=5.0)
+                         xmax=min(5.0, xm))
         self.play(FadeIn(g0, scale=1.2))
 
         self.au_mot("les endroits où la courbe coupe l'axe des abscisses")
         g1 = self.gauche(self.t("A : f(x) = 0 donne où la courbe COUPE l'axe", 28,
-                                ROUGE_ERREUR, larg=10.4), 0.9, xmax=6.2)
+                                ROUGE_ERREUR, larg=10.4), 0.9, xmax=xm)
         self.lettres(g1)
         self.play(FadeIn(g1))
 
@@ -330,7 +341,7 @@ class DerOptimisation(EcransDer):
         self.au_fin("deux enclos plats")
         g2 = self.pile_gauche([self.t("sur l'enclos :  A(0) = 0  et  A(20) = 0", 28),
                                self.t("deux enclos plats, pas un maximum", 28,
-                                      ROUGE_ERREUR)], -0.5, xmax=6.2)
+                                      ROUGE_ERREUR)], -0.5, xmax=xm)
         self.lettres(g2)
         self.play(FadeIn(g2))
 
@@ -338,7 +349,7 @@ class DerOptimisation(EcransDer):
         g3 = self.pile_gauche([self.t("C : f ′(x) > 0 donne un INTERVALLE,", 28,
                                       ROUGE_ERREUR),
                                self.t("pas un point", 28, ROUGE_ERREUR)], -2.0,
-                              xmax=6.2)
+                              xmax=xm)
         self.lettres(g3)
         self.play(FadeIn(g3))
         self.attendre_voix(marge=0.5)
@@ -462,9 +473,19 @@ class DerOptimisation(EcransDer):
         # voir pour comprendre la question. La courbe arrive en `07b`.
         ax, etiq = self.plan_axes((-0.6, 6.2, 1), (-0.6, 0.6, 1), centre=(-4.3, 0.4),
                                   w=3.8, h=0.8, grad_x=(0, 1, 2, 3, 4, 5))
-        self.add(ax, etiq, self.sans_audit(self.bande(ax, 0.0, 5.0)))
+        bande = self.sans_audit(self.bande(ax, 0.0, 5.0))
+        self.add(ax, etiq, bande)
         lab = self.lettres(self.t("x dans [0 ; 5]", 30, VERT_OK))
         self.add(lab.move_to(P(-4.3, -0.7)))
+        # ⛔⛔ CES QUATRE OBJETS SONT RENDUS A L'APPELANT, ET CE N'EST PAS DU CONFORT.
+        # `07b-reponse` ne fait pas de `clear()` — il hérite des cartes — et il trace
+        # SA PROPRE figure au même endroit, centre (−4,3). Sans de quoi les effacer,
+        # la droite graduée de la question, sa bande et son étiquette « x dans [0 ; 5] »
+        # restaient SOUS la parabole : vu à l'image le 01/12, l'étiquette était posée
+        # sur les graduations de la nouvelle figure et sur son « 1 » d'axe.
+        # ⛔ Ils ne sont PAS dans un objet `graphe()`, donc `g_effacer` ne les connaît
+        # pas : il n'y avait rien pour les reprendre, et rien ne le disait.
+        fig_q = (ax, etiq, bande, lab)
 
         t0 = self.renderer.time
         enonce, choix, kw, _ = Q07
@@ -476,9 +497,9 @@ class DerOptimisation(EcransDer):
         self.play(FadeIn(q, shift=UP * 0.15), run_time=0.4)
         self.q_montrer_choix(cartes)
         self.q_pause(pause, rebours, "07", t0, "A")
-        return cartes, pause, rebours
+        return cartes, pause, rebours, fig_q
 
-    def reponse_2(self, cartes, pause, rebours):
+    def reponse_2(self, cartes, pause, rebours, fig_q):
         self.dire("07b-reponse")
         self.q_reponse(cartes, 0, pause, rebours)
         # ⭐ LA COURBE ARRIVE MAINTENANT : à l'écran de question elle aurait trié les
@@ -494,6 +515,10 @@ class DerOptimisation(EcransDer):
         # `au_pos` ne crie que `if self._marques()`.
         # ⚠️ `g1` ne depend pas de `G` (il se place sur ses propres coordonnees), donc
         # le remonter ne change que son INSTANT, pas sa place a l'ecran.
+        # ⛔⛔ ET ON EFFACE D'ABORD LA FIGURE DE LA QUESTION : la droite graduée, sa
+        # bande et son étiquette occupent le centre (−4,3), exactement là où la
+        # parabole de cet écran va se poser. Voir le commentaire de `question_2`.
+        self.play(*[FadeOut(m) for m in fig_q if m in self.mobjects], run_time=0.3)
         self.au_fin("donne x égale 3")
         g1 = self.gauche(self.lettres(self.t("f ′(x) = 2x − 6 = 0 :  x = 3", 30,
                                              ORANGE_RETENUE)), -1.10, xmax=5.8)

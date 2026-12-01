@@ -135,15 +135,33 @@ class DerDefiShort(ShortDer):
         # ── 02b · la réponse ───────────────────────────────────────────────
         self.dire("02b-reponse")
         self.q_reponse(cartes, 1, pause, rebours)
-        # ⛔ La bande libre SOUS les cartes, qui restent à l'écran.
+        # ⛔⛔ LA BANDE LIBRE SE MESURE, ELLE NE SE DEVINE PAS : −1,90 était écrit en
+        # dur, et vu à l'image le 01/12 « f ′(x) = e^(−x)(1 − x) » était écrit SUR la
+        # boîte C grisée. Explication complète dans `der_composee_ecrire_short.py`,
+        # même écran — les quatre shorts de la série partageaient la faute.
+        PLANCHER = -2.95
+
+        def descendre(mob, toit):
+            h = float(mob.get_top()[1])
+            if h > toit:
+                mob.shift(DOWN * (h - toit))
+            if float(mob.get_bottom()[1]) < PLANCHER:
+                print(f"BAS short : le bloc descend à {float(mob.get_bottom()[1]):.2f}, "
+                      f"sous {PLANCHER} — il mordra Ti-Margo", flush=True)
+            return mob
+
+        bas = min(float(c.get_bottom()[1]) for c in cartes)
         self.au_fin("fois 1 moins x")
-        g1 = self.para([("f ′(x) = e^(−x)(1 − x)", VERT_OK),
-                        ("= 0  en  x = 1", VERT_OK)], -1.90, fs=26)
+        g1 = descendre(self.para([("f ′(x) = e^(−x)(1 − x)", VERT_OK),
+                                  ("= 0  en  x = 1", VERT_OK)], -1.90, fs=26),
+                       bas - 0.22)
         self.lettres(g1)
         self.play(FadeIn(g1), run_time=0.4)
         self.au_mot("Ni l'une ni l'autre ne s'annule jamais")
-        g2 = self.para([("A et C ne s'annulent jamais :", ROUGE_ERREUR),
-                        ("donc pas de sommet", ROUGE_ERREUR)], -2.70, fs=22)
+        g2 = descendre(self.para([("A et C ne s'annulent jamais :", ROUGE_ERREUR),
+                                  ("donc pas de sommet", ROUGE_ERREUR)], -2.70,
+                                 fs=22),
+                       float(g1.get_bottom()[1]) - 0.16)
         self.play(FadeIn(g2), run_time=0.4)
         self.attendre_voix(marge=0.4)
 

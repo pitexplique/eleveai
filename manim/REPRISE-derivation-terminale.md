@@ -1988,12 +1988,25 @@ de 5e), **gardée** sur sinus-cosinus où `trigo_ecrans.py` l'émet pour de vrai
 de TVI. La règle n'est pas « SERRE dedans » ou « SERRE dehors » : **un témoin qui ne
 regarde rien doit se taire, pas acquitter.**
 
-### ⛔⛔ ET LE PORTAGE A TROUVÉ UN DÉFAUT FRANC DANS UNE SÉRIE EN PRODUCTION
+### ✅ LE PORTAGE A SORTI UN `BAS` DANS UNE SÉRIE EN PRODUCTION — ET IL EST CLOS
 **`e1-ln_definition` porte un `BAS`** — « le bloc descend à **−2.77**, sous −2,15 — il
 mordra Ti-Margo si sa droite dépasse 5,3 ». Il dormait dans un journal que personne ne
-grepait. ⚠️ **Le logarithme est en ligne depuis ce matin.** Je n'y ai **pas** touché
-(lecture seule sur le contenu des séries voisines) : **c'est une décision du chef.**
-Plus 2 `VALEUR-AXE` à l'essai 2/4, informatifs.
+grepait, et je l'ai remonté au chef parce que **le logarithme est en ligne**.
+
+✅ **Le chef l'a tranché le 01/12, à l'image du HD en production, et c'est un FAUX
+POSITIF** : le marqueur tombe entre `07b-reponse` (301,33) et `08-rediger` (336,27) ;
+le bloc « une horizontale, même très basse, coupe ln en UN seul point » s'arrête à
+≈ **−4,2** en unités Manim, soit **21 % de la largeur**, quand la morsure était annoncée
+à partir de **+5,3**, soit **87 %**. **Plus de neuf unités d'écart, aucun contact.**
+C'est au § 30 de `manim/REPRISE-logarithme-terminale.md`. ⛔ **Ne rouvre rien.**
+
+⭐ Et la leçon n'est pas « le signalement était inutile » : il était juste au moment où
+il a été fait, et c'est la LECTURE de l'image qui l'a fermé. **Le garde `BAS` annonce
+une morsure conditionnelle (« SI sa droite dépasse 5,3 ») et ne mesure jamais cette
+condition** — il crie sur la moitié d'un ET. Un instrument qui ne mesure qu'un des deux
+termes de sa propre condition rend des candidats, pas des verdicts.
+
+⏳ Restent 2 `VALEUR-AXE` à l'essai 2/4, informatifs, non lus.
 
 ### LES TROIS ÉTALONS, ET ILS ONT ÉTÉ **VUS ROUGIR**
 | | sur la garde réelle | sur une garde **amputée d'une famille** |
@@ -2018,12 +2031,20 @@ compter, pas que la garde lit. Et il écrivait ce témoin **dans les vrais journ
    AUDIT-ABSENT 0/0, AUDIT-TARD 150/150, RETARD 3/3, BORD 0/0 — **identiques**. Sur les
    trois séries, l'ancre ne change **qu'un seul chiffre** : le BORD du logarithme passe
    de 1 à 0, et ce 1 était le faux positif connu (« D'ABORD LE DOMAINE »).
-2. ⚠️ **`AUDIT-AVANCE` passe de « défaut franc » à « à lire » sur TVI.** Les 5 journaux
+2. ⚠️⚠️ **`AUDIT-AVANCE` passe de « défaut franc » à « à lire » sur TVI.** Les 5 journaux
    en portent **64**, soit **12,8 par épisode** : les 5/5 sortaient « A CORRIGER » en
    permanence, et un instrument qui crie partout ne se lit plus. Le registre le classe
-   « à lire », comme les trois autres séries. ⛔ **Mais 12,8 reste SIX FOIS le taux des
-   voisines** (logarithme 2,00 · dérivation 2,19) : la ligne est imprimée en entier à la
-   fin du script, **et personne ne l'a encore lue.**
+   « à lire », comme les trois autres séries.
+   ### ⏳⏳ ET C'EST UN POINT OUVERT, PAS UN DOSSIER CLASSÉ
+   ⛔ **12,8 par épisode, c'est SIX FOIS le taux des voisines** — logarithme **2,00**
+   (24 sur 12 épisodes), dérivation **2,19** (35 sur 16). Sur une série **en production
+   depuis le 27/11**. Un facteur six entre deux séries bâties sur le même socle n'est
+   pas du bruit : ou bien les écrans de TVI affichent vraiment des nombres avant que la
+   voix les dise, ou bien quelque chose de propre à cette série fausse le compte.
+   ⭐ **Le chef a confirmé le 01/12 que c'est SON chantier**, pas celui de la session
+   qui tient cette note, et qu'il ne doit pas détourner de la dérivation. La liste
+   complète est imprimée à la fin de `dry-tvi.sh`, les plus fréquents d'abord.
+   ⛔ **Personne ne l'a encore lue.** Reclasser la famille ne la lit pas.
 
 ## 12.4 ⛔⛔ CE QUI N'EST PAS FAIT, ET QU'IL NE FAUT PAS CROIRE FAIT
 

@@ -303,7 +303,19 @@ class DerTangente(EcransDer):
         # ARBITRAGE : son côté vertical porte f ′(a) écrit en clair. Le tracer
         # serait écrire la bonne carte à l'écran.
         G = self.vague(centre=(-4.4, 0.0), w=3.9, h=3.6, grad_x=(1,), grad_y=(1,))
-        self.add(G.ax, G.etiq, G.cf, self.g_tangente(G, 2.0, demi=1.2))
+        # ⛔⛔ LA TANGENTE S'INSCRIT DANS `G.courbes` — même faute, même remède qu'à la
+        # ligne 604 de ce fichier : « un objet hors registre reste à l'écran sans un
+        # mot ». `g_tangente()` rend une `Line` et ne l'inscrit nulle part, et
+        # `g_effacer(G)` ne connaît que `G.ax`, `G.etiq`, `G.courbes` et
+        # `G.etiquettes`. Posée ici sans être inscrite, elle SURVIVAIT à l'effacement
+        # de `04b-reponse` et barrait en diagonale la ligne « sur x²/4, en a = 4 : ».
+        # ⭐ Mesuré le 01/12 en regardant l'image : ni les cinq contrôles ni les 14
+        # familles du dry run ne le voyaient — un trait qui traverse un texte n'est ni
+        # un BORD, ni un RECOUVREMENT (qui ne compare que des blocs de TEXTE), ni un
+        # HORS-CADRE. L'épisode e1 portait exactement le même oubli.
+        tg = self.g_tangente(G, 2.0, demi=1.2)
+        G.courbes = list(getattr(G, "courbes", [])) + [tg]
+        self.add(G.ax, G.etiq, G.cf, tg)
         self.add(self.g_valeur_axe(G, "x", 2.0, "a", ORANGE_RETENUE))
 
         t0 = self.renderer.time

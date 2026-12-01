@@ -139,17 +139,34 @@ class DerVariationShort(ShortDer):
         # ── 02b · la réponse ───────────────────────────────────────────────
         self.dire("02b-reponse")
         self.q_reponse(cartes, 0, pause, rebours)
-        # ⛔ La bande libre SOUS les cartes, et on ne devine pas sa cote : avec un
-        # énoncé de deux lignes et une carte à deux lignes, le bas des cartes tombe
-        # vers −1,5 et la bande utile va de −1,9 à −2,7 (plus bas, Ti-Margo).
+        # ⛔⛔ LA BANDE LIBRE SE MESURE, ELLE NE SE DEVINE PAS. Le commentaire d'ici
+        # disait « on ne devine pas sa cote » et donnait pourtant deux cotes EN DUR,
+        # tirées d'un bas de cartes « vers −1,5 » qui n'avait jamais été mesuré.
+        # Résultat, vu à l'image le 01/12 : « B inverse les deux signes » était écrit
+        # SUR « un MAXIMUM ». Explication complète dans `der_composee_ecrire_short.py`,
+        # même écran — les quatre shorts de la série partageaient la faute.
+        PLANCHER = -2.95
+
+        def descendre(mob, toit):
+            h = float(mob.get_top()[1])
+            if h > toit:
+                mob.shift(DOWN * (h - toit))
+            if float(mob.get_bottom()[1]) < PLANCHER:
+                print(f"BAS short : le bloc descend à {float(mob.get_bottom()[1]):.2f}, "
+                      f"sous {PLANCHER} — il mordra Ti-Margo", flush=True)
+            return mob
+
+        bas = min(float(c.get_bottom()[1]) for c in cartes)
         self.au_mot("elle atteint un maximum")
-        g1 = self.para([("monte puis descend :", VERT_OK), ("un MAXIMUM", VERT_OK)],
-                       -2.05, fs=24)
+        g1 = descendre(self.para([("monte puis descend :", VERT_OK),
+                                  ("un MAXIMUM", VERT_OK)], -2.05, fs=24),
+                       bas - 0.22)
         self.play(FadeIn(g1), run_time=0.35)
         self.au_mot("la dérivée garde le même signe")
-        g2 = self.para([("B inverse les deux signes", ROUGE_ERREUR),
-                        ("C : une inflexion garde le signe", ROUGE_ERREUR)], -2.70,
-                       fs=20)
+        g2 = descendre(self.para([("B inverse les deux signes", ROUGE_ERREUR),
+                                  ("C : une inflexion garde le signe", ROUGE_ERREUR)],
+                                 -2.70, fs=20),
+                       float(g1.get_bottom()[1]) - 0.16)
         self.play(FadeIn(g2), run_time=0.35)
         self.attendre_voix(marge=0.4)
 

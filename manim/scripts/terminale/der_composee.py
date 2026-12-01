@@ -225,7 +225,15 @@ class DerComposee(EcransDer):
         self.au_fin("multiplié par u prime de v de x")
         d = VGroup(self.t("F(x) = u(v(x))", 36, JAUNE_TITRE),
                    self.t("F ′(x) = v ′(x) × u ′(v(x))", 36, JAUNE_TITRE))
-        d.arrange(DOWN, aligned_edge=LEFT, buff=0.18).move_to(P(-0.4, 2.65))
+        # ⛔⛔ y = 2,30 ET PAS 2,65 : à 2,65 ce bloc de deux lignes montait à 3,21 et
+        # s'écrivait SUR le titre, dont `titre_ecran` pose le bas à 3,0
+        # (`to_edge(UP, buff=0.45)` sur un cadre de 8 de haut). Les deux se recouvrent
+        # aussi en x : le titre est centré sur −2,2 et ce bloc sur −0,4.
+        # ⭐ Mesuré le 01/12 en regardant l'image. ⛔ Et rien ne le disait : les deux
+        # objets sont chacun DANS le cadre, donc `BORDS=1` ne voit rien — c'est
+        # exactement le cas que la docstring de `titre_ecran` raconte pour la colonne
+        # de DROITE, à l'endroit qu'elle n'avait pas rencontré : la ligne du dessous.
+        d.arrange(DOWN, aligned_edge=LEFT, buff=0.16).move_to(P(-0.4, 2.30))
         self.lettres(d)
         self.play(FadeIn(d))
 

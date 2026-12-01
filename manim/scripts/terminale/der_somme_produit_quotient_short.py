@@ -77,7 +77,7 @@ class DerSommeProduitQuotientShort(ShortDer):
         self.au_fin("u prime v plus u v prime")
         g = self.para([("2 bandes,", ORANGE_RETENUE),
                        ("donc 2 termes :", ORANGE_RETENUE),
-                       ("(u v)′ = u ′v + u v ′", VERT_OK)], -1.70, fs=30)
+                       ("(u v)′ = u ′v + u v ′", VERT_OK)], -1.80, fs=30)
         self.lettres(g)
         self.play(FadeIn(g, shift=UP * 0.12), run_time=0.5)
         # ⭐⭐ LE COIN EST L'ERREUR DU CHAPITRE, ET ON LE MONTRE EN LE DÉSIGNANT.
@@ -85,8 +85,24 @@ class DerSommeProduitQuotientShort(ShortDer):
         self.play(self.sans_audit(boite.coin).animate.set_opacity(0.85), run_time=0.4)
         self.insister(boite.coin, 1.12)
         self.au_mot("le droit de jeter")
+        # ⛔⛔ CE BLOC ENTRAIT CHEZ TI-MARGO. À −2,80 et fs 26, son bas tombait sous
+        # −3,15 et la mascotte mordait « ce qu'on JETTE » — le « n » de « qu'on »
+        # disparaissait sous sa tête. Vu à l'image le 01/12.
+        # ⛔ Et la famille `BAS` comptait 0 sur cet épisode : son garde est dans
+        # `EcransDer.sous()`, qui mesure la cote du bloc dans le repère, et ce bloc
+        # ne passe pas par `sous()`. Un garde qui regarde ailleurs rend un zéro qui
+        # ressemble à une bonne nouvelle.
+        # ⭐ Le plancher est donc vérifié ICI, sur le mobject posé, et il CRIE au lieu
+        # de rapetisser en silence.
+        PLANCHER = -3.05
         g2 = self.para([("le coin = u ′ × v ′ :", GREY_A),
-                        ("ce qu'on JETTE", ROUGE_ERREUR)], -2.80, fs=26)
+                        ("ce qu'on JETTE", ROUGE_ERREUR)], -2.72, fs=24)
+        if float(g2.get_bottom()[1]) < PLANCHER:
+            g2.shift(UP * (PLANCHER - float(g2.get_bottom()[1])))
+        if float(g2.get_top()[1]) > float(g.get_bottom()[1]) - 0.06:
+            print(f"BAS short : le bloc remonte à {float(g2.get_top()[1]):.2f} et "
+                  f"touche celui du dessus ({float(g.get_bottom()[1]):.2f})",
+                  flush=True)
         self.lettres(g2)
         self.play(FadeIn(g2), run_time=0.4)
         self.attendre_voix(marge=0.4)

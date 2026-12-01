@@ -321,27 +321,37 @@ class DerDefi(EcransDer):
         # rappel de la question s'EFFACE. ⭐ `FadeOut(G)` ne suffirait pas : la courbe
         # et les étiquettes sont des ATTRIBUTS de `graphe()`, pas des enfants.
         self.play(*self.g_effacer(G), run_time=0.3)
+        # ⛔⛔ LE `xmax` SE MESURE SUR LES CARTES, IL NE SE DEVINE PAS. Le commentaire
+        # ci-dessus dit juste que tout commentaire va à GAUCHE — mais les blocs
+        # étaient bornés à 6,0 et 6,2, c'est-à-dire la marge du CADRE, pas le bord des
+        # cartes. Vu à l'image le 01/12 : « un PRODUIT, et dedans une COMPOSÉE »
+        # débordait dans la colonne de droite et s'écrivait SUR la pastille A et sa
+        # boîte. ⛔ Rien ne le disait : le texte est DANS le cadre, donc `BORDS=1` se
+        # tait, et une carte n'est pas un bloc de texte au sens de `RECOUVREMENT`.
+        # ⭐ On demande leur bord aux cartes que le socle a posées, au lieu de le
+        # modéliser — même remède qu'à l'épisode 7, qui portait la même faute.
+        xm = min(float(c.get_left()[0]) for c in cartes) - 0.25
         self.au_fin("de l'autre e puissance moins t sur 2")
         g0 = self.gauche(self.lettres(self.t("u = 5t     et     v = e^(−t/2)", 36,
-                                             BLEU_CALCUL)), 2.2, xmax=6.0)
+                                             BLEU_CALCUL)), 2.2, xmax=min(6.0, xm))
         self.play(FadeIn(g0))
 
         self.au_mot("autrement dit une composée")
         g1 = self.gauche(self.t("un PRODUIT, et dedans une COMPOSÉE", 32, VERT_OK,
-                                larg=10.4), 1.2, xmax=6.2)
+                                larg=10.4), 1.2, xmax=xm)
         self.play(FadeIn(g1, scale=1.1))
 
         self.au_mot("c'est moins un demi fois e")
         g2 = self.pile_gauche([self.t("u ′ = 5", 30, ORANGE_RETENUE),
                                self.t("v ′ = −1/2 e^(−t/2)", 30, ORANGE_RETENUE)],
-                              0.0, xmax=6.2)
+                              0.0, xmax=xm)
         self.lettres(g2)
         self.play(FadeIn(g2))
 
         self.au_mot("elle voit une fraction là où il n'y en a pas")
         g3 = self.pile_gauche([self.t("B oublie le facteur −1/2", 28, ROUGE_ERREUR),
                                self.t("C voit un quotient : c'est un exposant", 28,
-                                      ROUGE_ERREUR)], -1.9, xmax=6.2)
+                                      ROUGE_ERREUR)], -1.9, xmax=xm)
         self.lettres(g3)
         self.play(FadeIn(g3))
         self.attendre_voix(marge=0.5)
@@ -478,6 +488,14 @@ class DerDefi(EcransDer):
         dat.arrange(DOWN, buff=0.22).move_to(P(-4.3, 0.5))
         self.lettres(dat)
         self.add(dat)
+        # ⛔⛔ CE BLOC EST RENDU A L'APPELANT, ET CE N'EST PAS DU CONFORT. `07b-reponse`
+        # ne fait pas de `clear()` — il hérite des cartes — et il trace SA courbe au
+        # même endroit, centre (−4,2). Sans de quoi l'effacer, « v ′(t) = 5e^(−t/2)
+        # (1 − t/2) » et « sur [0 ; 10] » restaient SOUS la courbe : vu à l'image le
+        # 01/12, l'étiquette orange barrait la courbe et « sur [0 ; 10] » était posé
+        # sur les graduations « 2 » et « 10 » de l'axe.
+        # ⛔ Ce bloc n'est pas dans un objet `graphe()`, donc `g_effacer` ne le connaît
+        # pas : il n'y avait rien pour le reprendre, et rien ne le disait.
 
         t0 = self.renderer.time
         enonce, choix, kw, _ = Q07
@@ -489,14 +507,17 @@ class DerDefi(EcransDer):
         self.play(FadeIn(q, shift=UP * 0.15), run_time=0.4)
         self.q_montrer_choix(cartes)
         self.q_pause(pause, rebours, "07", t0, "C")
-        return cartes, pause, rebours
+        return cartes, pause, rebours, dat
 
-    def reponse_2(self, cartes, pause, rebours):
+    def reponse_2(self, cartes, pause, rebours, dat_q):
         self.dire("07b-reponse")
         self.q_reponse(cartes, 2, pause, rebours)
         # ⭐ LA COURBE ARRIVE MAINTENANT : à l'écran de question elle aurait dit la
         # réponse à voix haute, ici elle PROUVE. ⛔ Les cartes restent dans la colonne
         # de droite : la figure va à gauche, et les commentaires SOUS elle.
+        # ⛔⛔ ET ON EFFACE D'ABORD LE BLOC DE LA QUESTION : il occupe le centre (−4,3),
+        # exactement là où la courbe de cet écran va se poser. Voir `question_2`.
+        self.play(*[FadeOut(m) for m in dat_q if m in self.mobjects], run_time=0.3)
         self.au_mot("il ne change jamais le signe")
         G = self.enveloppe(xr=(-0.3, 10.5), yr=(-0.6, 4.4), centre=(-4.2, 0.80),
                            w=4.0, h=2.6, grad_x=(2, 10), grad_y=(2,))
@@ -591,9 +612,22 @@ class DerDefi(EcransDer):
         # ⚠️ Le tracé va de −2 à 2 : (x − 1)eˣ vaut −0,41 en −2 et e² ≈ 7,39 en 2,
         # donc la fenêtre monte à 7,8. Un cran plus haut et la courbe sortirait, et
         # le garde `HORS-FENETRE` du socle le dirait.
+        # ⛔⛔ LA FIGURE MONTE ET SE RESSERRE, ET CE N'EST PAS UN GOÛT : elle PARTAGE
+        # la colonne de gauche avec le tableau de variations posé plus bas
+        # (`x0=-6.4, y=-2.05, h=1.5`, donc son haut est à −1,30). Centrée en 0 avec
+        # h = 4,0, la figure descendait à −2,0 : les deux se recouvraient sur toute la
+        # largeur. Vu à l'image le 01/12, c'était le pire écran de la série — ligne x,
+        # ligne f ′, filets, flèches rouge et verte et valeurs −0,41 / −1 / e² étaient
+        # dessinés SUR la courbe et ses axes, « −2 » paraissait deux fois, et le « x »
+        # du tableau tombait sur l'axe. Illisible.
+        # ⛔ Et aucun instrument ne le disait : les deux objets sont chacun DANS le
+        # cadre (`BORDS=1` se tait), et ni la figure ni le tableau ne sont des blocs
+        # de texte au sens de `RECOUVREMENT`, qui ne compare que ceux-là.
+        # ⭐ Les deux cotes, maintenant, se lisent l'une sous l'autre : la figure
+        # descend à −0,75 et le tableau commence à −1,30.
         G = self.graphe(DEFI, (-2.3, 2.3, 1), (-1.6, 7.8, 1),
                         fp=lambda x: float(x) * float(np.exp(float(x))),
-                        centre=(-4.0, 0.0), w=4.4, h=4.0, grad_x=(-2, 2),
+                        centre=(-4.0, 0.95), w=4.2, h=3.4, grad_x=(-2, 2),
                         grad_y=(-1,), trace=(-2.0, 2.0))
         self.play(Create(G.ax), FadeIn(G.etiq), Create(G.cf), run_time=0.9)
 

@@ -135,17 +135,36 @@ class DerTangenteShort(ShortDer):
         # ── 02b · la réponse ───────────────────────────────────────────────
         self.dire("02b-reponse")
         self.q_reponse(cartes, 2, pause, rebours)
-        # ⛔ La bande libre SOUS les cartes, qui restent à l'écran. ⭐ On ne devine
-        # pas sa cote : elle est mesurée sur la pile de cartes de ce short.
+        # ⛔⛔ LA BANDE LIBRE SE MESURE, ELLE NE SE DEVINE PAS. Le commentaire d'ici
+        # affirmait « elle est mesurée sur la pile de cartes de ce short » — elle ne
+        # l'était pas : −1,90 était écrit en dur. Vu à l'image le 01/12 :
+        # « pente −3, écart (x − 2) » était écrit SUR la boîte C sélectionnée et sur
+        # sa coche. Explication complète dans `der_composee_ecrire_short.py`, même
+        # écran. ⭐ Une phrase qui annonce une mesure sans la faire coûte plus cher
+        # qu'un silence : elle décourage de vérifier.
+        PLANCHER = -2.95
+
+        def descendre(mob, toit):
+            h = float(mob.get_top()[1])
+            if h > toit:
+                mob.shift(DOWN * (h - toit))
+            if float(mob.get_bottom()[1]) < PLANCHER:
+                print(f"BAS short : le bloc descend à {float(mob.get_bottom()[1]):.2f}, "
+                      f"sous {PLANCHER} — il mordra Ti-Margo", flush=True)
+            return mob
+
+        bas = min(float(c.get_bottom()[1]) for c in cartes)
         self.au_mot("la pente est moins 3")
-        g1 = self.para([("pente −3,  écart (x − 2),", VERT_OK),
-                        ("hauteur 5", VERT_OK)], -1.90, fs=26)
+        g1 = descendre(self.para([("pente −3,  écart (x − 2),", VERT_OK),
+                                  ("hauteur 5", VERT_OK)], -1.90, fs=26),
+                       bas - 0.22)
         self.lettres(g1)
         self.play(FadeIn(g1), run_time=0.4)
         self.au_fin("elle oublie le x moins 2")
-        g2 = self.para([("A : le (x − 2) manque", ROUGE_ERREUR),
-                        ("B : pente et hauteur échangées", ROUGE_ERREUR)], -2.70,
-                       fs=22)
+        g2 = descendre(self.para([("A : le (x − 2) manque", ROUGE_ERREUR),
+                                  ("B : pente et hauteur échangées", ROUGE_ERREUR)],
+                                 -2.70, fs=22),
+                       float(g1.get_bottom()[1]) - 0.16)
         self.lettres(g2)
         self.play(FadeIn(g2), run_time=0.4)
         self.attendre_voix(marge=0.4)
