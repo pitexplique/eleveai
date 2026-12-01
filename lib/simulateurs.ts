@@ -24,6 +24,7 @@ export type Machine = {
 
 export const MACHINES: Machine[] = [
   // ── En vrai, à La Réunion ──────────────────────────────────────────────────
+  { href: "/simulateur-fet-kaf", emoji: "🥁", nom: "Le rythme du maloya (Fèt Kaf)", notion: "Pose les coups du roulèr et du kayamb sur 12 temps : compter, multiplier, fractions, tempo et PPCM.", cta: "Jouer ton maloya", image: "/images/rythme-maloya.svg", groupe: "reel", date: "2026-12-01" },
   { href: "/simulateur-nouvel-an-chinois", emoji: "🏮", nom: "La roue des 12 animaux (Nouvel An chinois)", notion: "Clique un animal, la lanterne fait défiler les années : compter, ajouter 12 ans, multiples de 12, reste de la division.", cta: "Faire tourner la roue", image: "/images/roue-12-animaux.svg", groupe: "reel", date: "2026-12-01" },
   { href: "/simulateur-aid-el-fitr", emoji: "🌙", nom: "Le plateau du partage (Aïd el-Fitr)", notion: "Pose les gâteaux sur le plateau et partage-les : compter, division avec reste, fractions, pourcentages, proportionnalité.", cta: "Partager les gâteaux", image: "/images/plateau-partage.svg", groupe: "reel", date: "2026-12-01" },
   { href: "/simulateur-pere-noel", emoji: "🛷", nom: "Le traîneau du Père Noël", notion: "Pose ses 5 arrêts autour de la Terre : additions, enfants × cadeaux, fuseaux horaires, vitesse = distance ÷ temps.", cta: "Lancer le traîneau", image: "/images/traineau-pere-noel.svg", groupe: "reel", date: "2026-11-27" },

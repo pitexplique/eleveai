@@ -85,7 +85,8 @@ function troisAnimaux(bonne: number): string[] {
 /** Point sur la roue : angle 0 en haut, sens des aiguilles d'une montre. */
 const pt = (angleDeg: number, r: number): [number, number] => {
   const a = (angleDeg * Math.PI) / 180;
-  return [CX + r * Math.sin(a), CY - r * Math.cos(a)];
+  // Arrondi : le serveur et le navigateur ne calculent pas sin/cos au même dernier chiffre.
+  return [Math.round((CX + r * Math.sin(a)) * 100) / 100, Math.round((CY - r * Math.cos(a)) * 100) / 100];
 };
 function secteur(i: number) {
   const a0 = i * 30 - 15;

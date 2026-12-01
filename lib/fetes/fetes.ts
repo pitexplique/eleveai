@@ -64,6 +64,11 @@ export const FETES: Fete[] = [
     intro:
       "Le 20 décembre 1848, la fin de l'esclavage a été proclamée à La Réunion. Chaque année, l'île fête la liberté : du maloya, des kabars (des fêtes en musique) et des repas partagés. Le défi du jour 20 du calendrier de l'Avent en parle aussi.",
     degrade: "from-[#3b1d0f] to-[#7c3a12]",
+    simulateur: {
+      href: "/simulateur-fet-kaf",
+      nom: "Le rythme du maloya",
+      texte: "Pose les coups du roulèr et du kayamb sur 12 temps, joue ton maloya, et calcule.",
+    },
     // 01/12, Frédéric : « il y a /fetes/nouvel-an-chinois mais pas Fèt Kaf » → sa page à elle
     // (avant, elle renvoyait seulement à /noel).
     defis: [
