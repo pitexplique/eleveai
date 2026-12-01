@@ -50,7 +50,7 @@ function eqFr11PE(c,T,items,x0,y,taille,coul='#212529'){ let x=x0;
   return x; }
 
 FILMS['ajouter']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':11.32,'01-ajouter':7.675,'02-ecrire':6.715,'03-enlever':6.615,'04-question':12.59,'04b-reponse':9.03,
     '05-question':14.125,'05b-reponse':5.3,'06-appris':7.29,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-ajouter':1.2,'02-ecrire':1.2,'03-enlever':1.4,
@@ -86,16 +86,16 @@ FILMS['ajouter']=function(outils){
     if(T>=q2){ /* question 2 : 5 rangées, 4 montées, une tombe */
       chantierFr11PE(c,false); const enR=T>=r2;
       const tombe=T>=tMoinsQ2?douxE(entreE(T,tMoinsQ2,tCinqQ2b+.3)):0;
-      muretFr11PE(c,230,300,300,400,5,[ROUGE,ROUGE,ROUGE,ROUGE,null],{a:i=>i===3?1-tombe:1,dy:i=>i===3?tombe*60:0,lu:i=>enR&&T>=tTrois2r&&i<3?1:0});
-      if(tombe>0&&tombe<1){ c.save(); c.globalAlpha=tombe; c.fillStyle=ROUGE; c.translate(380+tombe*40,560+tombe*60); c.rotate(.35*tombe); c.fillRect(-60,-20,120,40); c.restore(); }
-      eqFr11PE(c,T,[['f',4,5,tQuatreQ2,tCinqQ2],['s','−',tMoinsQ2],['f',1,5,tUnQ2,tCinqQ2b],['s','=',enR?tTrois2r:tCinqQ2b+.4],enR?['f',3,5,tTrois2r,tCinq2r]:['s','?',tCinqQ2b+.4,'#e67700']],30,600,64);
+      muretFr11PE(c,230,240,300,400,5,[ROUGE,ROUGE,ROUGE,ROUGE,null],{a:i=>i===3?1-tombe:1,dy:i=>i===3?tombe*60:0,lu:i=>enR&&T>=tTrois2r&&i<3?1:0});
+      if(tombe>0&&tombe<1){ c.save(); c.globalAlpha=tombe; c.fillStyle=ROUGE; c.translate(380+tombe*40,500+tombe*60); c.rotate(.35*tombe); c.fillRect(-60,-20,120,40); c.restore(); }
+      eqFr11PE(c,T,[['f',4,5,tQuatreQ2,tCinqQ2],['s','−',tMoinsQ2],['f',1,5,tUnQ2,tCinqQ2b],['s','=',enR?tTrois2r:tCinqQ2b+.4],enR?['f',3,5,tTrois2r,tCinq2r]:['s','?',tCinqQ2b+.4,'#e67700']],30,560,76);
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : 4 rangées, 1 puis 2 */
       chantierFr11PE(c,false); const enR=T>=r1;
-      muretFr11PE(c,230,300,300,400,4,[LUNDI,MARDI,MARDI,null],{a:i=>i===0?entreE(T,tUnQ1,tUnQ1+.3):entreE(T,tDeuxQ1+(i-1)*.2,tDeuxQ1+(i-1)*.2+.3),lu:i=>enR&&T>=tTrois1r&&i<3?1:0});
+      muretFr11PE(c,230,240,300,400,4,[LUNDI,MARDI,MARDI,null],{a:i=>i===0?entreE(T,tUnQ1,tUnQ1+.3):entreE(T,tDeuxQ1+(i-1)*.2,tDeuxQ1+(i-1)*.2+.3),lu:i=>enR&&T>=tTrois1r&&i<3?1:0});
       const dl=enR&&T>=tDen1?{coulDen:'#e67700'}:{}, nl=enR&&T>=tNum1&&T<tDen1?{coulNum:'#e67700'}:{};
-      eqFr11PE(c,T,[['f',1,4,tUnQ1,tQuartQ1,{...nl,...dl}],['s','+',tPlusQ1],['f',2,4,tDeuxQ1,tQuartsQ1,{...nl,...dl}],['s','=',enR?tTrois1r:tQuartsQ1+.4],enR?['f',3,4,tTrois1r,tQuarts1r,{...nl,...dl}]:['s','?',tQuartsQ1+.4,'#e67700']],30,600,64);
+      eqFr11PE(c,T,[['f',1,4,tUnQ1,tQuartQ1,{...nl,...dl}],['s','+',tPlusQ1],['f',2,4,tDeuxQ1,tQuartsQ1,{...nl,...dl}],['s','=',enR?tTrois1r:tQuartsQ1+.4],enR?['f',3,4,tTrois1r,tQuarts1r,{...nl,...dl}]:['s','?',tQuartsQ1+.4,'#e67700']],30,560,76);
       tab.maj(); return; }
 
     chantierFr11PE(c);
@@ -104,7 +104,7 @@ FILMS['ajouter']=function(outils){
       muretFr11PE(c,180,380,260,440,8,[LUNDI,LUNDI,LUNDI,MARDI,MARDI,null,null,null],{a:i=>i===4?1-defait:1,dy:i=>i===4?-defait*50:0});
       if(T<en){ const dl=T>=tDen2?{coulDen:'#e67700'}:{};
         eqFr11PE(c,T,[['f',3,8,tTrois2,tH2a,dl],['s','+',tPlus2],['f',2,8,tDeux2,tH2b,dl],['s','=',tCinq2],['f',5,8,tCinq2,tH2c,dl]],400,360,90);
-        if(T>=tDen2) ecrire(c,'le dénominateur ne bouge pas !',665,560,40*zoom(T,tDen2,.4),'#e67700'); }
+        if(T>=tDen2){ const zd=zoom(T,tDen2,.4); ecrire(c,'le dénominateur',650,525,50*zd,'#e67700'); ecrire(c,'ne bouge pas !',650,585,50*zd,'#e67700'); } }
       else eqFr11PE(c,T,[['f',5,8,tCinq3,tH3a],['s','−',tMoins3],['f',1,8,tUn3,tH3b],['s','=',tQuatre3],['f',4,8,tQuatre3,tH3c]],400,360,90);
       tab.maj(); return; }
 
@@ -119,7 +119,7 @@ FILMS['ajouter']=function(outils){
     const dl=T>=aj&&T>=tHuiti1&&T<tTrois1?'#e67700':null;
     if(T>=tLundi0){ ecrire(c,'lundi',760,520,46*zoom(T,tLundi0,.4),LUNDI); if(T>=tTrois0) fractionE(c,3,T>=tHuiti0?8:null,890,520,64,{coul:'#212529',coulDen:dl,z:zoom(T,tTrois0,.45)}); }
     if(T>=tMardi0){ ecrire(c,'mardi',760,370,46*zoom(T,tMardi0,.4),MARDI); if(T>=tDeux0) fractionE(c,2,T>=tHuiti0b?8:null,890,370,64,{coul:'#212529',coulDen:dl,z:zoom(T,tDeux0,.45)}); }
-    if(T>=aj&&T>=tCombien1&&T<tTrois1) ecrire(c,'combien en tout ?',540,75,52*zoom(T,tCombien1,.4),'#495057');
+    if(T>=aj&&T>=tCombien1&&T<tTrois1) ecrire(c,'combien en tout ?',540,75,52*zoom(T,tCombien1,.4),'#495057');
     if(T>=aj) eqFr11PE(c,T,[['s','3',tTrois1],['s','+',tPlus1],['s','2',tDeux1],['s','=',tCinq1],['s','5',tCinq1,'#2b8a3e']],370,75,62);
     tab.maj();
   }
@@ -127,23 +127,23 @@ FILMS['ajouter']=function(outils){
   const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:.82em"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Un quart plus deux quarts ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Quatre cinquièmes moins un cinquième ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); const phrase1=[qa('Un quart plus deux quarts ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[qb('Quatre cinquièmes moins un cinquième ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
-  const ra=dit('04b-reponse'); ra('Réponse C !'); const rb=dit('05b-reponse'); rb('Réponse B !');
+  const ra=dit('04b-reponse'); ra('Réponse C !'); const rb=dit('05b-reponse'); rb('Réponse B !');
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[fracH(3,8),tqa('A'),tqa('huitièmes')],[fracH(2,4),tqa('B'),tqa('quarts',2)],[fracH(3,4),tqa('C'),tqa('quarts',3)]],
-      tete:[[r1+.1,'Réponse '],[tC1,'C !']],
-      reponse:[ra('Un quart plus deux quarts : trois quarts.'),ra('On ajoute les numérateurs, pas les dénominateurs !')],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tC1,'C !']],
+      reponse:[ra('Un quart plus deux quarts : trois quarts.'),ra('On ajoute les numérateurs, pas les dénominateurs !')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[fracH(5,5),tqb('A'),tqb('cinquièmes',2)],[fracH(3,5),tqb('B'),tqb('cinquièmes',3)],[fracH(4,10),tqb('C'),tqb('dixièmes')]],
-      tete:[[r2+.1,'Réponse '],[tB2,'B !']],
-      reponse:[rb('Quatre parts moins une part : trois cinquièmes.')],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tB2,'B !']],
+      reponse:[rb('Quatre parts moins une part : trois cinquièmes.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

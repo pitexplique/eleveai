@@ -143,22 +143,22 @@ FILMS['quart']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question'), ra=dit('04b-reponse'), rb=dit('05b-reponse');
-  qa('Question !'); const phrase1=[qa('Sur quel potager la part coloriée'),qa('est-elle un quart ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Combien de quarts'),qb('dans le potager entier ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
-  ra('Réponse A !'); const rep1=[phraseE(`4${NBp3}parts égales, une coloriée${NBp3}:`,[mr1('Quatre'),mr1('égales'),mr1('une'),mr1('coloriée')]),ra.jusque('un')('un quart.')];
-  rb('Réponse B !'); const rep2=[phraseE(`4${NBp3}quarts font le potager entier.`,[tQuatre2r,mr2('font'),mr2('le'),mr2('potager'),tEntier2])];
+  qa('Question !'); const phrase1=[qa('Sur quel potager la part coloriée'),qa('est-elle un quart ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[qb('Combien de quarts'),qb('dans le potager entier ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  ra('Réponse A !'); const rep1=[phraseE(`4${NBp3}parts égales, une coloriée${NBp3}:`,[mr1('Quatre'),mr1('égales'),mr1('une'),mr1('coloriée')]),ra.jusque('un')('un quart.')];
+  rb('Réponse B !'); const rep2=[phraseE(`4${NBp3}quarts font le potager entier.`,[tQuatre2r,mr2('font'),mr2('le'),mr2('potager'),tEntier2])];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
       choix:[0,1,2].map(i=>[svgPotagerFp3(POTS[i],PRIS[i]),tqa('ABC'[i]),tqa('ABC'[i])]),
-      tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:rep1,suite:[] },
+      tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:rep1,suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['2',tqb('A'),tqb('deux')],['4',tqb('B'),tqb('quatre')],['1',tqb('C'),tqb('un')]],
-      tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:rep2,suite:[] }
+      tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:rep2,suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

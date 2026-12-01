@@ -48,29 +48,29 @@ FILMS['demi']=function(outils){
     if(T>=finTitre&&!coupe) pommeE(c,420,330,150,zz(T,finTitre));
     if(coupe){ const e=douxE(entreE(T,tDeux0,tDeux0+.5))*40;
       demiPommeFr2E(c,420-e,330,170,-1);
-      demiPommeFr2E(c,420+e+220*u,330+40*u,170*(1-.15*u),1,{lueur:T>=r&&T>=tDemiR?1:0});
-      if(T<q&&T>=tEgales0){ bandeauE(c,420,90,520,100,1); ecrire(c,`2${NB2}parts égales`,420,92,62*zz(T,tEgales0),CRAIE.ok); } }
-    if(T>=tCopine0-.3) enfantE(c,895,715,1.9,{k:1,T});
+      demiPommeFr2E(c,420+e+200*u,330+40*u,170*(1-.15*u),1,{lueur:T>=r&&T>=tDemiR?1:0});
+      if(T<q&&T>=tEgales0){ bandeauE(c,420,70,520,96,1); ecrire(c,`2${NB2}parts égales`,420,72,62*zz(T,tEgales0),CRAIE.ok); } }
+    if(T>=tCopine0-.3) enfantE(c,940,715,1.9,{k:1,T});
     if(T>=q&&T<r&&T>=tQuelle) rondNombreE(c,'?',950,120,60,{z:zz(T,tQuelle),coul:'#e8590c'});
-    if(T>=r&&T>=tDeuxR){ bandeauE(c,420,90,520,100,1); ecrire(c,`2${NB2}parts égales`,420,92,62,CRAIE.ok); }
+    if(T>=r&&T>=tDeuxR){ bandeauE(c,420,70,520,96,1); ecrire(c,`2${NB2}parts égales`,420,72,62,CRAIE.ok); }
     if(T>=r&&T>=tDemiR){ c.fillStyle='rgba(33,37,41,.85)'; c.beginPath(); c.roundRect(860,20,180,230,26); c.fill();
       fractionE(c,1,2,950,135,74,{coul:CRAIE.ok,z:zz(T,tDemiR)}); }
     tab.maj();
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Quelle part de la pomme a-t-elle ?')];
+  qd('Question !'); const phraseQ=[qd('Quelle part de la pomme a-t-elle ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rd=dit('01b-reponse'); rd('Réponse A !'); const rep1=[rd(`Deux parts égales${NB2}:`),rd('chacune est un demi.')];
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  const rd=dit('01b-reponse'); rd('Réponse A !'); const rep1=[rd(`Deux parts égales${NB2}:`),rd('chacune est un demi.')];
 
-  poserMiniature(outils,tDonne0+1,'Quelle part<br>de la pomme ?',ardoiseMini([['un demi ?','#ffd43b'],['un quart ?','#ffd43b']]));
+  poserMiniature(outils,tDonne0+1,'Quelle part<br>de la pomme ?',ardoiseMini([['un demi ?','#ffd43b'],['un quart ?','#ffd43b']]));
   return { clips,FIN,titre:'La pomme coupée',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['un demi',tq('A'),tq('demi')],['un quart',tq('B'),tq('quart')],['la pomme entière',tq('C'),tq('entière')]],
-      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:rep1,suite:[] },
+      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

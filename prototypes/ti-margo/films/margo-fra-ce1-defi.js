@@ -18,7 +18,7 @@ function fourchetteFr13E(c,x,y,s=1){ c.save(); c.translate(x,y); c.scale(s,s); c
 function coupeFr13E(g){ return (c,cx,cy,R,a0,da,i)=>{ c.save(); g(c,cx,cy,R,a0,da,i); c.restore(); c.beginPath(); c.moveTo(cx,cy); c.arc(cx,cy,R,a0,a0+da); c.closePath(); }; }
 
 FILMS['defi']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':7.615,'01-question':11.795,'01b-reponse':7.84,'02-commentaire':7.12,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -47,7 +47,7 @@ FILMS['defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : combien de huitièmes font un quart ? */
       c.fillStyle='#fff4e6'; c.fillRect(0,0,1056,720);
-      if(T>=tToiC) ecrire(c,'À toi !',528,62,72*zoom(T,tToiC,.4),'#c2255c');
+      if(T>=tToiC) ecrire(c,'À toi !',528,62,72*zoom(T,tToiC,.4),'#c2255c');
       if(T>=tUnC) bandePartsE(c,528,200,800,120,4,i=>i===0?entreE(T,tQuartC,tQuartC+.4):0,{coul:'#f783ac',fond:'#fff0f6',bord:'#a61e4d',z:zoom(T,tUnC,.45)});
       if(T>=tHuitC) bandePartsE(c,528,370,800,120,8,0,{coul:'#f783ac',fond:'#fff0f6',bord:'#a61e4d',z:zoom(T,tHuitC,.45)});
       eqFr13E(c,T,[['f',1,4,tUnC,tQuartC],['s','=',tFontC],['f','?',8,tHuitC,tHuitC,{coulNum:'#e67700'}]],390,570,70);
@@ -63,7 +63,7 @@ FILMS['defi']=function(outils){
     /* la moitié : un trait jaune en pointillé de haut en bas */
     const tTrait=enR?tMoitieR:tMoitie0;
     if(T>=tTrait){ c.save(); c.globalAlpha=entreE(T,tTrait,tTrait+.3); c.setLineDash([22,14]); c.strokeStyle='#f59f00'; c.lineWidth=10; c.beginPath(); c.moveTo(PX,PY-PR-24); c.lineTo(PX,PY+PR+24); c.stroke(); c.restore(); }
-    if(T>=tManger0&&!enR) fourchetteFr13E(c,880,575,1.1);
+    if(T>=tManger0&&!enR) fourchetteFr13E(c,985,458,.95);
     if(!enR){
       if(T>=tDix0) ecrire(c,`10${NBSP}parts`,880,110,58*zoom(T,tDix0,.4),'#c97a1d');
       if(T>=tMoitie0) ecrire(c,'la moitié',880,240,52*zoom(T,tMoitie0,.4),'#e67700');
@@ -71,27 +71,27 @@ FILMS['defi']=function(outils){
     else {
       for(let i=0;i<5;i++){ const t=tCinqR+i*.12; if(T>=t){ const a=-Math.PI/2+(i+.5)*Math.PI/5; ecrire(c,String(i+1),PX+Math.cos(a)*PR*.64,PY+Math.sin(a)*PR*.64,54*zoom(T,t,.4),'#ffffff'); } }
       if(T>=tCinqR) ecrire(c,`5${NBSP}parts`,880,140,58*zoom(T,tCinqR,.4),MOI);
-      eqFr13E(c,T,[['f',5,10,tCinqR2,tDixiR,{coulNum:MOI}],['s','=',tUnR],['f',1,2,tUnR,tDemiR]],345,648,70); }
+      eqFr13E(c,T,[['f',5,10,tCinqR2,tDixiR,{coulNum:MOI}],['s','=',tUnR],['f',1,2,tUnR,tDemiR]],772,400,66); }
     tab.maj();
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de parts dois-je prendre ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de parts dois-je prendre ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rd=dit('01b-reponse'); rd('Réponse C !');
-  const rep1=rd('La moitié de dix parts, c\'est cinq parts.'), rep2=rd('Cinq dixièmes, un demi !');
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  const rd=dit('01b-reponse'); rd('Réponse C !');
+  const rep1=rd('La moitié de dix parts, c\'est cinq parts.'), rep2=rd('Cinq dixièmes, un demi !');
 
   const miniPizza=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
     Array.from({length:10},(_,i)=>{ const a0=-Math.PI/2+i*Math.PI/5, a1=a0+Math.PI/5, P=(a)=>`${(165+100*Math.cos(a)).toFixed(1)} ${(125+100*Math.sin(a)).toFixed(1)}`;
       return `<path d="M165 125 L${P(a0)} A100 100 0 0 1 ${P(a1)} Z" fill="${i<5?'#ff922b':'#ffd8a8'}" stroke="#c97a1d" stroke-width="5"/>`; }).join('')+`</svg>`;
-  poserMiniature(outils,q-.3,'La moitié :<br>combien de parts ?',miniPizza);
+  poserMiniature(outils,q-.3,'La moitié :<br>combien de parts ?',miniPizza);
   return { clips,FIN,titre:'La pizza géante',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['2',tq('A'),tq('deux')],['10',tq('B'),tq('dix')],['5',tq('C'),tq('cinq')]],
-      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[rep1,rep2],suite:[] },
+      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[rep1,rep2],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

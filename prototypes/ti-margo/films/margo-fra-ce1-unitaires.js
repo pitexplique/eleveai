@@ -65,19 +65,19 @@ FILMS['unitaires']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Quelle part de la galette ai-je ?')];
+  qd('Question !'); const phraseQ=[qd('Quelle part de la galette ai-je ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rd=dit('01b-reponse'); rd('Réponse C !');
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  const rd=dit('01b-reponse'); rd('Réponse C !');
   const rep1=[phraseE(`6${NB5}parts égales, une pour moi${NB5}:`,[tSixR,mr('égales'),mr('une'),mr('pour'),tMoi]),rd.jusque('un')('un sixième.')];
 
-  poserMiniature(outils,tDonne0+1,'Quelle part<br>de la galette ?',ardoiseMini([['un sixième ?','#ffd43b'],['un huitième ?','#ffd43b']]));
+  poserMiniature(outils,tDonne0+1,'Quelle part<br>de la galette ?',ardoiseMini([['un sixième ?','#ffd43b'],['un huitième ?','#ffd43b']]));
   return { clips,FIN,titre:'La galette en six',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['un cinquième',tq('A'),tq('cinquième')],['un huitième',tq('B'),tq('huitième')],['un sixième',tq('C'),tq('sixième')]],
-      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep1,suite:[] },
+      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

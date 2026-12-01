@@ -114,10 +114,10 @@ FILMS['demi']=function(outils){
     if(T>=ec){ /* un demi s'écrit : un en haut, deux en bas */
       boulangerie(c);
       morceauFp2(c,240,260,340,110,{lueur:T>=tUne2?1:0,pris:T>=tUne2?.8:0}); morceauFp2(c,240,460,340,110,{lueur:T>=tDeux2b?1:0});
-      c.fillStyle='rgba(33,37,41,.88)'; c.beginPath(); c.roundRect(560,140,340,440,34); c.fill();
-      fractionE(c,T>=tUn2?1:null,T>=tDeux2?2:null,730,360,130,{coul:CRAIE.blanc,coulNum:CRAIE.jaune,coulDen:'#74c0fc'});
-      if(T>=tUn2) ecrire(c,'en haut',730,100,52*zz(T,tUn2),'#e67700');
-      if(T>=tDeux2) ecrire(c,'en bas',730,630,52*zz(T,tDeux2),'#1864ab');
+      c.fillStyle='rgba(33,37,41,.88)'; c.beginPath(); c.roundRect(520,140,340,440,34); c.fill();
+      fractionE(c,T>=tUn2?1:null,T>=tDeux2?2:null,690,360,130,{coul:CRAIE.blanc,coulNum:CRAIE.jaune,coulDen:'#74c0fc'});
+      if(T>=tUn2) ecrire(c,'en haut',995,282,52*zz(T,tUn2),'#e67700');
+      if(T>=tDeux2) ecrire(c,'en bas',995,446,52*zz(T,tDeux2),'#1864ab');
       tab.maj(); return; }
 
     if(T>=mo){ /* Samir coupe la baguette en deux parts égales */
@@ -134,28 +134,28 @@ FILMS['demi']=function(outils){
     if(T>=tSamir0-.3) boulangerFp2E(c,150,700,1.5,{T,tend:T>=tBaguette0?1:0});
     if(T>=tClient0) dameE(c,930,712,1.2,{tend:T>=tBaguette0?1:0,T,robe:'#7950f2'});
     if(T>=tBaguette0) morceauFp2(c,560,470,440,90,{z:1});
-    if(T>=tMoitie0) ecrire(c,'la moitié ?',560,580,58*zz(T,tMoitie0),'#c2255c');
+    if(T>=tMoitie0) ecrire(c,'la moitié ?',560,580,58*zz(T,tMoitie0),'#c2255c');
     tab.maj();
   }
 
   const qa=dit('04-question'), qb=dit('05-question'), ra=dit('04b-reponse'), rb=dit('05b-reponse');
-  qa('Question !'); const phrase1=[qa('Sur quel pain la part coloriée'),qa('est-elle un demi ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[phraseE(`Samir a 10${NBp2}croissants.`,[mq2('Samir'),mq2('a'),tDixQ2]),qb.jusque('Il')('Il en met la moitié en vitrine.'),qb('Combien ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
-  ra('Réponse B !'); const rep1=[ra(`Deux parts égales${NBp2}:`),ra('chaque part est un demi.')];
-  rb('Réponse C !'); const rep2=[phraseE(`La moitié de 10, c'est 5.`,[mr2('La'),mr2('moitié'),mr2('de'),tDix2,mr2("c'est"),tCinq2])];
+  qa('Question !'); const phrase1=[qa('Sur quel pain la part coloriée'),qa('est-elle un demi ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[phraseE(`Samir a 10${NBp2}croissants.`,[mq2('Samir'),mq2('a'),tDixQ2]),qb.jusque('Il')('Il en met la moitié en vitrine.'),qb('Combien ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  ra('Réponse B !'); const rep1=[ra(`Deux parts égales${NBp2}:`),ra('chaque part est un demi.')];
+  rb('Réponse C !'); const rep2=[phraseE(`La moitié de 10, c'est 5.`,[mr2('La'),mr2('moitié'),mr2('de'),tDix2,mr2("c'est"),tCinq2])];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[svgPainFp2(PAINS[0]),tqa('A'),tqa('A')],[svgPainFp2(PAINS[1]),tqa('B'),tqa('B')],[svgPainFp2(PAINS[2]),tqa('C'),tqa('C')]],
-      tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:rep1,suite:[] },
+      tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:rep1,suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       /* ⚠ « Samir a dix » : ce « a » compte pour A ; le choix A est le 2e « A » */
       choix:[['2',tqb('A',2),tqb('deux')],['10',tqb('B'),tqb('dix',2)],['5',tqb('C'),tqb('cinq')]],
-      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:rep2,suite:[] }
+      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:rep2,suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

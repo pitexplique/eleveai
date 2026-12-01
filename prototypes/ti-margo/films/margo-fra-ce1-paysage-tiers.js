@@ -121,7 +121,7 @@ FILMS['tiers']=function(outils){
     atelier(c); etabli(c,630,470,780);
     if(T>=tNoe0-.3) menuisierFp4E(c,150,705,1.6,{T,tend:T>=tPlanche0?1:0});
     if(T>=tEtag0){ c.strokeStyle='rgba(138,90,43,.7)'; c.lineWidth=5; c.setLineDash([16,10]);
-      for(let k=0;k<3;k++) c.strokeRect(345+k*290,110,250,50); c.setLineDash([]); }
+      for(let k=0;k<3;k++) c.strokeRect(630+(k-1)*(MW+24)-(MW-10)/2,110,MW-10,50); c.setLineDash([]); }
     if(T>=tPlanche0){ const coupe=T>=tTrois0;
       if(!coupe) plancheFp4(c,630,420,3*MW,MH);
       else { const e=douxE(entreE(T,tTrois0,tTrois0+.6))*24; [0,1,2].forEach(i=>plancheFp4(c,630+(i-1)*(MW+e),420,MW,MH)); } }
@@ -131,22 +131,22 @@ FILMS['tiers']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question'), ra=dit('04b-reponse'), rb=dit('05b-reponse');
-  qa('Question !'); const phrase1=[qa('Sur quelle planche la part coloriée'),qa('est-elle un tiers ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[phraseE(`Noé utilise 2${NBp4}morceaux.`,[mq2('Noé'),mq2('utilise'),tMorceauxQ2]),qb.jusque('Quelle')('Quelle part de la planche'),qb('a-t-il utilisée ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
-  ra('Réponse C !'); const rep1=[phraseE(`3${NBp4}parts égales, une coloriée${NBp4}:`,[mr1('Trois'),mr1('égales'),mr1('une'),mr1('coloriée')]),ra.jusque('un')('un tiers.')];
-  rb('Réponse B !'); const rep2=[phraseE(`2${NBp4}parts sur 3${NBp4}parts égales${NBp4}:`,[tDeux2,mr2('sur'),tTrois2r,mr2('égales')]),phraseE('deux tiers.',[tDeux2b,mr2('tiers')])];
+  qa('Question !'); const phrase1=[qa('Sur quelle planche la part coloriée'),qa('est-elle un tiers ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[phraseE(`Noé utilise 2${NBp4}morceaux.`,[mq2('Noé'),mq2('utilise'),tDeuxQ2]),qb.jusque('Quelle')('Quelle part de la planche'),qb('a-t-il utilisée ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  ra('Réponse C !'); const rep1=[phraseE(`3${NBp4}parts égales, une coloriée${NBp4}:`,[mr1('Trois'),mr1('égales'),mr1('une'),mr1('coloriée')]),ra.jusque('un')('un tiers.')];
+  rb('Réponse B !'); const rep2=[phraseE(`2${NBp4}parts sur 3${NBp4}parts égales${NBp4}:`,[tDeux2,mr2('sur'),tTrois2r,mr2('égales')]),phraseE('deux tiers.',[tDeux2b,mr2('tiers')])];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1-r1,
       phrase:phrase1,pause:pause1,
       choix:[0,1,2].map(i=>[svgPlancheFp4(PL[i]),tqa('ABC'[i]),tqa('ABC'[i])]),
-      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:rep1,suite:[] },
+      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:rep1,suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['deux quarts',tqb('A'),tqb('quarts')],['deux tiers',tqb('B'),tqb('tiers')],['un tiers',tqb('C'),tqb('tiers',2)]],
-      tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:rep2,suite:[] }
+      tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:rep2,suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

@@ -73,7 +73,7 @@ FILMS['unitaires']=function(outils){
     if(T>=ap){ /* ce que tu as appris : les quatre fractions et leurs noms */
       const luB=T>=tBasA&&T<tCinqA?.5+.5*Math.sin(T*8):0;
       QUATRE.forEach(([n,t],i)=>{ const x=150+i*252; fracBoite(c,x,320,1,n,zz(T,ap+.1),{taille:72,luBas:luB});
-        if(T>=t) ecrire(c,NOMS5[n].replace('un ',''),x,520,44*zz(T,t),'#c92a2a'); });
+        if(T>=t) ecrire(c,NOMS5[n].replace('un ',''),x,520,46*zz(T,t),'#ffa94d'); });
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : comment écrit-on un dixième ? */
@@ -124,22 +124,22 @@ FILMS['unitaires']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question'), ra=dit('04b-reponse'), rb=dit('05b-reponse');
-  qa('Question !'); const phrase1=[qa("Comment s'appelle cette part ?")];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Comment écrit-on un dixième ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
-  ra('Réponse B !'); const rep1=[phraseE(`8${NBp5}parts égales${NBp5}:`,[tHuit1,mr1('égales')]),ra.jusque('une')("une part, c'est un huitième.")];
-  rb('Réponse A !'); const rep2=[rb(`Une part, en haut${NBp5};`),phraseE(`10${NBp5}parts égales, en bas.`,[tDix2r,mr2('égales'),mr2('en',2),mr2('bas')])];
+  qa('Question !'); const phrase1=[qa("Comment s'appelle cette part ?")];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[qb('Comment écrit-on un dixième ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  ra('Réponse B !'); const rep1=[phraseE(`8${NBp5}parts égales${NBp5}:`,[tHuit1,mr1('égales')]),ra.jusque('une')("une part, c'est un huitième.")];
+  rb('Réponse A !'); const rep2=[rb(`Une part, en haut${NBp5};`),phraseE(`10${NBp5}parts égales, en bas.`,[tDix2r,mr2('égales'),mr2('en',2),mr2('bas')])];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
       phrase:phrase1,pause:pause1,
       choix:[['un sixième',tqa('A'),tqa('sixième')],['un huitième',tqa('B'),tqa('huitième')],['un dixième',tqa('C'),tqa('dixième')]],
-      tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:rep1,suite:[] },
+      tete:[[r1+.1,'Réponse '],[tB1,'B !']],reponse:rep1,suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[fracH5(1,10),tqb('A'),tqb('bas')],[fracH5(10,1),tqb('B'),tqb('bas',2)],[fracH5(1,5),tqb('C'),tqb('bas',3)]],
-      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:rep2,suite:[] }
+      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:rep2,suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

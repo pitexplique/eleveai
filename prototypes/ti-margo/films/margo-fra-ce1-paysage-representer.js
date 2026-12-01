@@ -52,7 +52,7 @@ function atelierFr7PE(c){ c.fillStyle='#f8f0e3'; c.fillRect(-140,-40,1340,800); 
   c.fillStyle='#adb5bd'; for(let i=0;i<8;i++) c.fillRect(-140+i*180,640,4,120); }
 
 FILMS['representer']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':9.965,'01-denominateur':6.92,'02-numerateur':5.97,'03-verifier':3.795,'04-question':8.595,'04b-reponse':5.545,
     '05-question':16.235,'05b-reponse':4.665,'06-appris':9.935,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-denominateur':1.2,'02-numerateur':1.2,'03-verifier':1.4,
@@ -99,7 +99,7 @@ FILMS['representer']=function(outils){
       if(T>=tDeuxQ2) fractionE(c,2,T>=tTiersQ2?3:null,390,250,96,{coul:'#212529',z:zoom(T,tDeuxQ2,.45),lueur:T>=r2&&T>=tTiers2r&&T<tSur2r?1:0});
       if(T<r2&&T>=tTroisQ2) ecrire(c,`3${NBSP}bandes`,380,470,46*zoom(T,tTroisQ2,.4),'#7a4a1d');
       if(T<r2&&T>=tCombienQ2) rondNombreE(c,'?',390,580,52,{z:zoom(T,tCombienQ2,.5),coul:'#e67700'});
-      if(T>=r2&&T>=tSur2r){ bandeauE(c,300,665,400,84,entreE(T,tSur2r-.1,tSur2r+.2)); if(T>=tSur2r+.15) ecrire(c,`2${NBSP}bandes sur 3`,300,667,48*zoom(T,tSur2r+.15,.4),CRAIE.ok); }
+      if(T>=r2&&T>=tSur2r){ bandeauE(c,295,662,440,84,entreE(T,tSur2r-.1,tSur2r+.2)); if(T>=tSur2r+.15) ecrire(c,`2${NBSP}bandes sur 3`,295,664,46*zoom(T,tSur2r+.15,.15),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : trois dessins en colonne, deux quarts */
@@ -146,21 +146,21 @@ FILMS['representer']=function(outils){
     Array.from({length:n},(_,i)=>`<rect x="${4+i*222/n}" y="4" width="${222/n}" height="66" fill="${i<k?'#4dabf7':'#fff'}" stroke="#343a40" stroke-width="4"/>`).join('')+`</svg>`;
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Quel dessin montre deux quarts ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[phraseE('Deux tiers d\'une porte :',[tDeuxQ2,tTiersQ2,mq2('d\'une'),tPorte2,tPorte2]),qb.jusque('Combien')('Combien de bandes doit-elle peindre ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); const phrase1=[qa('Quel dessin montre deux quarts ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[phraseE('Deux tiers d\'une porte :',[tDeuxQ2,tTiersQ2,mq2('d\'une'),tPorte2]),qb.jusque('Combien')('Combien de bandes doit-elle peindre ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[miniB(4,1),tqa('A'),tqa('A')],[miniB(4,2),tqa('B'),tqa('B')],[miniB(2,2),tqa('C'),tqa('C')]],
-      tete:[[r1+.1,'Réponse '],[tB1,'B !']],
+      tete:[[r1+.1,'Réponse '],[tB1,'B !']],
       reponse:[phraseE('Quatre parts égales,',[tQuatre1,mr1('parts'),tEgales1r]),phraseE('deux coloriées.',[tDeux1,tColor1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['3',tqb('A'),tqb('trois',2)],['1',tqb('B'),tqb('une')],['2',tqb('C'),tqb('deux',2)]],
-      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE(`Deux tiers${NBSP}: 2${NBSP}bandes sur 3.`,[tDeux2r,tTiers2r,tBandes2r,tSur2r,tTrois2r])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE(`Deux tiers${NBSP}: 2${NBSP}bandes sur 3.`,[tDeux2r,tTiers2r,mr2('deux',2),tSur2r,tTrois2r])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

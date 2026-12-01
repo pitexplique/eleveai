@@ -52,7 +52,7 @@ function eqFr13PE(c,T,items,x0,y,taille,coul='#212529'){ let x=x0;
   return x; }
 
 FILMS['defi']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':11.885,'01-demi':7.05,'02-sixiemes':6.665,'03-astuce':6.34,'04-question':11.92,'04b-reponse':8.16,
     '05-question':16.825,'05b-reponse':8.065,'06-appris':8.41,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-demi':1.2,'02-sixiemes':1.2,'03-astuce':1.4,
@@ -133,22 +133,22 @@ FILMS['defi']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Combien de sixièmes font un tiers ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Le bac de vanille a huit parts égales.'),qb('Léon en vend la moitié.'),qb('Combien de parts vend-il ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); const phrase1=[qa('Combien de sixièmes font un tiers ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[qb('Le bac de vanille a huit parts égales.'),qb('Léon en vend la moitié.'),qb('Combien de parts vend-il ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
-  const ra=dit('04b-reponse'); ra('Réponse B !'); const rb=dit('05b-reponse'); rb('Réponse A !');
+  const ra=dit('04b-reponse'); ra('Réponse B !'); const rb=dit('05b-reponse'); rb('Réponse A !');
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
       phrase:phrase1,pause:pause1,
       choix:[['3',tqa('A'),tqa('trois')],['2',tqa('B'),tqa('deux')],['6',tqa('C'),tqa('six')]],
-      tete:[[r1+.1,'Réponse '],[tB1,'B !']],
+      tete:[[r1+.1,'Réponse '],[tB1,'B !']],
       reponse:[ra('Je coupe le bac en trois, puis chaque part en deux.'),ra('Un tiers, c\'est deux sixièmes.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['4',tqb('A',2),tqb('quatre')],['2',tqb('B'),tqb('deux')],['8',tqb('C'),tqb('huit',2)]],
-      tete:[[r2+.1,'Réponse '],[tA2,'A !']],
+      tete:[[r2+.1,'Réponse '],[tA2,'A !']],
       reponse:[rb('La moitié de huit parts, c\'est quatre parts.'),rb('Quatre huitièmes, c\'est un demi.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];

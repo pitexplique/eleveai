@@ -16,7 +16,7 @@ function matFr7E(c,x,yHaut,yBas){ c.fillStyle='#868e96'; c.strokeStyle='#495057'
   c.fillStyle='#fcc419'; c.beginPath(); c.arc(x,yHaut-6,16,0,7); c.fill(); c.stroke(); }
 
 FILMS['representer']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':6.91,'01-question':11.705,'01b-reponse':6.495,'02-commentaire':9.955,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -38,10 +38,10 @@ FILMS['representer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : trois huitièmes d'une tablette de 8 carrés */
       c.fillStyle='#fff4e6'; c.fillRect(0,0,1056,720);
-      if(T>=tToiC) ecrire(c,'À toi !',528,80,80*zoom(T,tToiC,.4),'#c2255c');
+      if(T>=tToiC) ecrire(c,'À toi !',528,80,80*zoom(T,tToiC,.4),'#c2255c');
       if(T>=tTabC-.3) grillePartsE(c,430,390,560,280,4,2,0,{z:zoom(T,tTabC-.3,.45)});
       if(T>=tTroisC) fractionE(c,3,T>=tHuitC?8:null,880,370,100,{coul:'#212529',z:zoom(T,tTroisC,.45)});
-      if(T>=tCarresC){ bandeauE(c,430,630,620,100,entreE(T,tCarresC-.2,tCarresC+.1)); if(T>=tCarresC+.1) ecrire(c,'combien de carrés ?',430,632,56*zoom(T,tCarresC+.1,.4),'#ffd43b'); }
+      if(T>=tCarresC){ bandeauE(c,430,630,620,100,entreE(T,tCarresC-.2,tCarresC+.1)); if(T>=tCarresC+.1) ecrire(c,'combien de carrés ?',430,632,56*zoom(T,tCarresC+.1,.4),'#ffd43b'); }
       tab.maj(); return; }
 
     /* la table de dessin : le drapeau blanc sur son mât, les feutres */
@@ -62,22 +62,22 @@ FILMS['representer']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de bandes je colorie ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de bandes je colorie ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE(`Le numérateur, 5${NBSP}:`,[mr('Le'),tNum,tCinqR]);
   const rep2=phraseE(`je colorie 5${NBSP}bandes sur 6.`,[mr('je'),tColorieR,mr('cinq',2),tSurR,tSixR]);
 
   const miniDrapeau=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
     [0,1,2,3,4,5].map(i=>`<rect x="${30+i*30}" y="55" width="30" height="140" fill="${i<5?'#4dabf7':'#fff'}" stroke="#343a40" stroke-width="4"/>`).join('')+
     `<text x="275" y="112" font-family="Segoe UI" font-weight="800" font-size="72" fill="#f8f9fa" text-anchor="middle">5</text><line x1="245" y1="128" x2="305" y2="128" stroke="#f8f9fa" stroke-width="7" stroke-linecap="round"/><text x="275" y="192" font-family="Segoe UI" font-weight="800" font-size="72" fill="#f8f9fa" text-anchor="middle">6</text></svg>`;
-  poserMiniature(outils,q-.3,'Combien de bandes<br>je colorie ?',miniDrapeau);
+  poserMiniature(outils,q-.3,'Combien de bandes<br>je colorie ?',miniDrapeau);
   return { clips,FIN,titre:'Le drapeau à colorier',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['5',tq('A'),tq('cinq')],['6',tq('B'),tq('six')],['1',tq('C'),tq('une')]],
-      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[rep1,rep2],suite:[] },
+      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[rep1,rep2],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

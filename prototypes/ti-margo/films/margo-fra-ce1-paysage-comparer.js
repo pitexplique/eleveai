@@ -36,7 +36,7 @@ function cuisineFr9PE(c){ c.fillStyle='#e7f5ff'; c.fillRect(-140,-40,1340,800);
 const GATO_FR9={fond:'#f3d9fa',bord:'#862e9c',coul:'#ff8787'};
 
 FILMS['comparer']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':13.905,'01-meme':4.8,'02-compter':6.96,'03-signe':7.54,'04-question':13.325,'04b-reponse':6.265,
     '05-question':13.845,'05b-reponse':6.5,'06-appris':9.455,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-meme':1.2,'02-compter':1.2,'03-signe':1.4,
@@ -73,7 +73,7 @@ FILMS['comparer']=function(outils){
       if(T>=tDenA) ecrire(c,'même dénominateur',528,170,72*zoom(T,tDenA,.4),'#ffa94d');
       if(T>=tTailleA) ecrire(c,'parts de même taille',528,270,58*zoom(T,tTailleA,.4),'#ffa94d');
       if(T>=tCompareA) ecrire(c,'je compare les numérateurs',528,420,64*zoom(T,tCompareA,.4),CRAIE.ok);
-      if(T>=tPlusA) ecrire(c,'plus de parts : plus grande fraction',528,530,54*zoom(T,tPlusA,.4),CRAIE.ok);
+      if(T>=tPlusA) ecrire(c,'plus de parts : plus grande fraction',528,530,54*zoom(T,tPlusA,.4),CRAIE.ok);
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : deux cinquièmes ○ quatre cinquièmes */
@@ -120,7 +120,7 @@ FILMS['comparer']=function(outils){
     if(T>=tTom0) ecrire(c,'Tom',TX,110,48*zoom(T,tTom0,.4),'#1971c2');
     if(T>=tDeux0) fractionE(c,2,T>=tSixi0?6:null,LX,600,62,{coul:'#212529',coulDen:(T>=me&&T>=tSixi1&&T<co)?'#e67700':null,z:zoom(T,tDeux0,.45),lueur:(T>=me&&T>=tSixi1&&T<co)?.8:0});
     if(T>=tQuatre0) fractionE(c,4,T>=tSixi0b?6:null,TX,600,62,{coul:'#212529',coulDen:(T>=me&&T>=tSixi1&&T<co)?'#e67700':null,z:zoom(T,tQuatre0,.45),lueur:(T>=me&&T>=tSixi1&&T<co)?.8:0});
-    if(T>=tQui0&&T<me) ecrire(c,'Qui mange le plus ?',615,40,46*zoom(T,tQui0,.4),'#495057');
+    if(T>=tQui0&&T<me) ecrire(c,'Qui mange le plus ?',615,40,46*zoom(T,tQui0,.4),'#495057');
     /* la même taille : une part de Léa se pose sur une part de Tom */
     if(T>=me&&T>=tMeme1-.2&&T<co){ const u=douxE(entreE(T,tMeme1-.2,tTaille1+.3)); partFantome(c,LX+(TX-LX)*u,GY-Math.sin(Math.PI*u)*90,GR); }
     /* je compte les parts : 1, 2 chez Léa ; 1, 2, 3, 4 chez Tom */
@@ -134,26 +134,26 @@ FILMS['comparer']=function(outils){
   const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:.82em"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Quelle fraction est la plus grande ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Quel signe entre deux cinquièmes et quatre cinquièmes ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); const phrase1=[qa('Quelle fraction est la plus grande ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[qb('Quel signe entre deux cinquièmes et quatre cinquièmes ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[fracH(5,8),tqa('A'),tqa('huitièmes')],[fracH(3,8),tqa('B'),tqa('huitièmes',2)],[fracH(1,8),tqa('C'),tqa('huitième')]],
-      tete:[[r1+.1,'Réponse '],[tA1,'A !']],
+      tete:[[r1+.1,'Réponse '],[tA1,'A !']],
       reponse:[phraseE('Des huitièmes partout.',[mr1('Des'),tHuit1,mr1('partout')]),phraseE(`5${NBSP}parts, c'est le plus.`,[tCinq1,mr1('c\'est'),mr1('le'),tPlus1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['&gt;',tqb('A'),tqb('grand')],['&lt;',tqb('B'),tqb('petit')],['=',tqb('C'),tqb('égal')]],
-      tete:[[r2+.1,'Réponse '],[tB2,'B !']],
-      reponse:[phraseE(`2${NBSP}parts, c'est moins que 4${NBSP}parts${NBSP}:`,[mr2('Deux'),mr2('c\'est'),tMoins2,mr2('que'),mr2('quatre')]),phraseE('deux cinquièmes est plus petit.',[mr2('deux'),mr2('cinquièmes'),mr2('est'),mr2('plus'),tPetit2])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tB2,'B !']],
+      reponse:[phraseE(`2${NBSP}parts, c'est moins que 4${NBSP}parts${NBSP}:`,[mr2('Deux'),mr2('c\'est'),tMoins2,mr2('que'),mr2('quatre')]),phraseE('deux cinquièmes est plus petit.',[mr2('deux',2),mr2('cinquièmes'),mr2('est'),mr2('plus'),tPetit2])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
-  miniPaysageE(outils,fin('02-compter')-.3,'Qui mange<br>le plus ?');
+  miniPaysageE(outils,fin('02-compter')-.3,'Qui mange<br>le plus ?');
   return { clips,FIN,titre:'Les gâteaux du cuisinier',ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,me,co,si,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,

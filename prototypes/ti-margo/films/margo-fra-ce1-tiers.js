@@ -70,18 +70,18 @@ FILMS['tiers']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd("Chaque morceau, c'est…")];
+  qd('Question !'); const phraseQ=[qd("Chaque morceau, c'est…")];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rd=dit('01b-reponse'); rd('Réponse A !'); const rep1=[phraseE(`3${NB4}parts égales${NB4}:`,[tTroisR,mr('égales')]),rd.jusque('chacune')('chacune est un tiers.')];
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  const rd=dit('01b-reponse'); rd('Réponse A !'); const rep1=[phraseE(`3${NB4}parts égales${NB4}:`,[tTroisR,mr('égales')]),rd.jusque('chacune')('chacune est un tiers.')];
 
-  poserMiniature(outils,tCadeaux0+.8,'Chaque<br>morceau ?',ardoiseMini([['un tiers ?','#ffd43b'],['un demi ?','#ffd43b']]));
+  poserMiniature(outils,tCadeaux0+.8,'Chaque<br>morceau ?',ardoiseMini([['un tiers ?','#ffd43b'],['un demi ?','#ffd43b']]));
   return { clips,FIN,titre:'Le ruban des cadeaux',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['un tiers',tq('A'),tq('tiers')],['un demi',tq('B'),tq('demi')],['un quart',tq('C'),tq('quart')]],
-      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:rep1,suite:[] },
+      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

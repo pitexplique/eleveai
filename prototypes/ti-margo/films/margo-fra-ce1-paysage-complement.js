@@ -62,7 +62,7 @@ function eqFr12PE(c,T,items,x0,y,taille,coul='#212529'){ let x=x0;
   return x; }
 
 FILMS['complement']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':10.325,'01-reste':6.715,'02-calcul':6.1,'03-un':5.065,'04-question':16.995,'04b-reponse':7.64,
     '05-question':16.445,'05b-reponse':6.725,'06-appris':8.485,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-reste':1.2,'02-calcul':1.2,'03-un':1.4,
@@ -99,20 +99,20 @@ FILMS['complement']=function(outils){
     campagneFr12PE(c);
     if(T>=q2){ /* question 2 : 8 rangs, 5 arrosés (sombres), 3 secs */
       const enR=T>=r2, arr=i=>i<5?entreE(T,tCinqQ2+i*.12,tCinqQ2+i*.12+.3):0;
-      champFr12PE(c,240,300,400,440,8,i=>({sol:arr(i)>.5?'mouille':'sec',plant:1,lu:enR&&T>=tTrois2r&&i>=5?1:0}));
-      if(!enR){ if(T>=tArroseQ2) ecrire(c,'arrosé',85,600,44*zoom(T,tArroseQ2,.4),'#1864ab');
-        eqFr12PE(c,T,[['f',5,8,tCinqQ2,tHuitQ2]],195,600,64);
-        if(T>=tCombienQ2){ ecrire(c,'reste',340,600,44*zoom(T,tCombienQ2,.4),ORANGE); rondNombreE(c,'?',447,600,31,{z:zoom(T,tCombienQ2,.5),coul:'#e67700'}); } }
-      else eqFr12PE(c,T,[['f',5,8,tCinq2r,tHuit2r],['s','+',tPlus2r],['f',3,8,tTrois2r,tHuit2r,{coulNum:ORANGE,lueur:T>=tReste2r?.8:0}],['s','=',tHuit2r],['f',8,8,tHuit2r,tHuit2r]],25,600,64);
+      champFr12PE(c,240,262,400,380,8,i=>({sol:arr(i)>.5?'mouille':'sec',plant:1,lu:enR&&T>=tTrois2r&&i>=5?1:0}));
+      if(!enR){ if(T>=tArroseQ2) ecrire(c,'arrosé',85,560,44*zoom(T,tArroseQ2,.4),'#1864ab');
+        eqFr12PE(c,T,[['f',5,8,tCinqQ2,tHuitQ2]],195,560,64);
+        if(T>=tCombienQ2){ ecrire(c,'reste',340,560,44*zoom(T,tCombienQ2,.4),ORANGE); rondNombreE(c,'?',447,560,31,{z:zoom(T,tCombienQ2,.5),coul:'#e67700'}); } }
+      else eqFr12PE(c,T,[['f',5,8,tCinq2r,tHuit2r],['s','+',tPlus2r],['f',3,8,tTrois2r,tHuit2r,{coulNum:ORANGE,lueur:T>=tReste2r?.8:0}],['s','=',tHuit2r],['f',8,8,tHuit2r,tHuit2r]],25,562,68);
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : 5 rangs de salades, 2 récoltés */
       const enR=T>=r1, rec=i=>i<2?entreE(T,tDeuxQ1+i*.25,tDeuxQ1+i*.25+.35):0;
-      champFr12PE(c,240,300,400,440,5,i=>({sol:'terre',salade:1-rec(i),lu:enR&&T>=tTrois1r&&i>=2?1:0}));
-      if(!enR){ if(T>=tRecolteQ1) ecrire(c,'récolté',85,600,44*zoom(T,tRecolteQ1,.4),'#495057');
-        eqFr12PE(c,T,[['f',2,5,tDeuxQ1,tCinqQ1]],195,600,64);
-        if(T>=tCombienQ1){ ecrire(c,'reste',340,600,44*zoom(T,tCombienQ1,.4),ORANGE); rondNombreE(c,'?',447,600,31,{z:zoom(T,tCombienQ1,.5),coul:'#e67700'}); } }
-      else eqFr12PE(c,T,[['f',2,5,tDeux1r,tDeux1r],['s','+',tTrois1r],['f',3,5,tTrois1r,tTrois1r,{coulNum:ORANGE,lueur:T>=tTrois1r?.8:0}],['s','=',tCinq1r],['f',5,5,tCinq1r,tCinqi1r]],25,600,64);
+      champFr12PE(c,240,262,400,380,5,i=>({sol:'terre',salade:1-rec(i),lu:enR&&T>=tTrois1r&&i>=2?1:0}));
+      if(!enR){ if(T>=tRecolteQ1) ecrire(c,'récolté',85,560,44*zoom(T,tRecolteQ1,.4),'#495057');
+        eqFr12PE(c,T,[['f',2,5,tDeuxQ1,tCinqQ1]],195,560,64);
+        if(T>=tCombienQ1){ ecrire(c,'reste',340,560,44*zoom(T,tCombienQ1,.4),ORANGE); rondNombreE(c,'?',447,560,31,{z:zoom(T,tCombienQ1,.5),coul:'#e67700'}); } }
+      else eqFr12PE(c,T,[['f',2,5,tDeux1r,tDeux1r],['s','+',tTrois1r],['f',3,5,tTrois1r,tTrois1r,{coulNum:ORANGE,lueur:T>=tTrois1r?.8:0}],['s','=',tCinq1r],['f',5,5,tCinq1r,tCinqi1r]],25,562,68);
       tab.maj(); return; }
 
     if(T>=re){ /* le rang qui reste, puis 3/4 + 1/4 = 4/4, puis le champ entier = 1 */
@@ -142,22 +142,22 @@ FILMS['complement']=function(outils){
   const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:.82em"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Paul a récolté deux cinquièmes des salades.'),qa('Combien reste-t-il à récolter ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Il a arrosé cinq huitièmes du champ.'),qb('Combien reste-t-il à arroser ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); const phrase1=[qa('Paul a récolté deux cinquièmes des salades.'),qa('Combien reste-t-il à récolter ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[qb('Il a arrosé cinq huitièmes du champ.'),qb('Combien reste-t-il à arroser ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
-  const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse C !');
+  const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse C !');
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[fracH(3,5),tqa('A',3),tqa('cinquièmes',2)],[fracH(2,5),tqa('B'),tqa('cinquièmes',3)],[fracH(5,5),tqa('C'),tqa('cinquièmes',4)]],
-      tete:[[r1+.1,'Réponse '],[tA1,'A !']],
-      reponse:[ra('Cinq cinquièmes, c\'est tout.'),ra('Il en a récolté deux ; il en reste trois.')],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tA1,'A !']],
+      reponse:[ra('Cinq cinquièmes, c\'est tout.'),ra('Il en a récolté deux ; il en reste trois.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[fracH(5,8),tqb('A',3),tqb('huitièmes',2)],[fracH(8,5),tqb('B'),tqb('cinquièmes')],[fracH(3,8),tqb('C'),tqb('huitièmes',3)]],
-      tete:[[r2+.1,'Réponse '],[tC2,'C !']],
+      tete:[[r2+.1,'Réponse '],[tC2,'C !']],
       reponse:[rb('Cinq plus trois, huit.'),rb('Il reste trois huitièmes.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];

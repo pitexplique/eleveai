@@ -54,24 +54,24 @@ FILMS['quart']=function(outils){
       fractionE(c,1,4,870,585,76,{coul:CRAIE.ok,z:zz(T,tQuart)}); }
     if(T>=r&&T<com&&T>=tQuatreR){ bandeauE(c,400,640,560,100,1); ecrire(c,`1${NB3}part sur 4`,400,642,62*zz(T,tQuatreR),CRAIE.jaune); }
     if(T>=com&&T>=tReste){ c.fillStyle='rgba(33,37,41,.85)'; c.beginPath(); c.arc(840,330,110,0,7); c.fill(); ecrire(c,'?',840,336,140*zz(T,tReste),'#ffa94d'); }
-    if(T>=com&&T>=tQuartsC){ bandeauE(c,400,640,560,100,1); ecrire(c,'combien de quarts ?',400,642,52*zz(T,tQuartsC),'#ffa94d'); }
+    if(T>=com&&T>=tQuartsC){ bandeauE(c,400,640,560,100,1); ecrire(c,'combien de quarts ?',400,642,52*zz(T,tQuartsC),'#ffa94d'); }
     tab.maj();
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Quelle part de la pizza'),qd('ai-je mangée ?')];
+  qd('Question !'); const phraseQ=[qd('Quelle part de la pizza'),qd('ai-je mangée ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rd=dit('01b-reponse'); rd('Réponse C !');
-  const rep1=[phraseE(`Une part sur 4${NB3}parts égales${NB3}:`,[tUne,mr('part'),mr('sur'),tQuatreR,mr('égales')]),rd.jusque('un')('un quart !')];
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  const rd=dit('01b-reponse'); rd('Réponse C !');
+  const rep1=[phraseE(`Une part sur 4${NB3}parts égales${NB3}:`,[tUne,mr('part'),mr('sur'),tQuatreR,mr('égales')]),rd.jusque('un')('un quart !')];
 
-  poserMiniature(outils,tMange0+1.2,'Quelle part<br>ai-je mangée ?',ardoiseMini([['un quart ?','#ffd43b'],['un tiers ?','#ffd43b']]));
+  poserMiniature(outils,tMange0+1.2,'Quelle part<br>ai-je mangée ?',ardoiseMini([['un quart ?','#ffd43b'],['un tiers ?','#ffd43b']]));
   return { clips,FIN,titre:'La pizza en quatre',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['un demi',tq('A'),tq('demi')],['un tiers',tq('B'),tq('tiers')],['un quart',tq('C'),tq('quart')]],
-      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep1,suite:[] },
+      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

@@ -42,7 +42,7 @@ function panierFr8PE(c,x,yBas,n,{lueur=0}={}){ if(lueur>0){ c.fillStyle=`rgba(25
   c.strokeStyle='rgba(122,74,29,.5)'; c.lineWidth=3; for(let k=1;k<4;k++){ c.beginPath(); c.moveTo(x-120+k*6,yBas-90+k*22); c.lineTo(x+120-k*6,yBas-90+k*22); c.stroke(); } }
 
 FILMS['jusqu-a-un']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':6.3,'01-lire':5.41,'02-tout':7.005,'03-plus-petit':8.605,'04-question':12.45,'04b-reponse':6.075,
     '05-question':12.99,'05b-reponse':5.895,'06-appris':7.7,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-lire':1.2,'02-tout':1.2,'03-plus-petit':1.4,
@@ -83,11 +83,11 @@ FILMS['jusqu-a-un']=function(outils){
     if(T>=q2){ /* question 2 : une meule en 6 parts, 4 vendues */
       fromagerieFr8PE(c);
       const zM=zoom(T,tMeuleQ2-.3,.45), cl=T>=r2&&T>=tVendues2?.5+.5*Math.sin((T-tVendues2)*6):0;
-      if(zM>0) disquePartsE(c,240,270,175,6,i=>i<4?1:0,{...FROM,z:zM,lueur:cl});
-      if(T>=r2&&T>=tSix2) ecrire(c,`6${NBSP}parts égales`,240,500,46*zoom(T,tSix2,.4),'#7a4a1d');
-      if(T>=r2&&T>=tQuatre2) ecrire(c,`4${NBSP}vendues`,240,560,46*zoom(T,tQuatre2,.4),'#d9480f');
-      if(T>=r2&&T>=tQuatre2b) fractionE(c,4,T>=tSixiemes2?6:null,240,645,48,{coul:'#212529',z:zoom(T,tQuatre2b,.45)});
-      if(T<r2&&T>=tVendueQ2) rondNombreE(c,'?',240,560,52,{z:zoom(T,tVendueQ2,.5),coul:'#e67700'});
+      if(zM>0) disquePartsE(c,205,235,160,6,i=>i<4?1:0,{...FROM,z:zM,lueur:cl});
+      if(T>=r2&&T>=tSix2) ecrire(c,`6${NBSP}parts égales`,235,472,58*zoom(T,tSix2,.2),'#7a4a1d');
+      if(T>=r2&&T>=tQuatre2) ecrire(c,`4${NBSP}vendues`,235,548,58*zoom(T,tQuatre2,.2),'#d9480f');
+      if(T>=r2&&T>=tQuatre2b) fractionE(c,4,T>=tSixiemes2?6:null,445,235,80,{coul:'#212529',z:zoom(T,tQuatre2b,.25)});
+      if(T<r2&&T>=tVendueQ2) rondNombreE(c,'?',445,235,52,{z:zoom(T,tVendueQ2,.5),coul:'#e67700'});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : trois meules en 4, en colonne */
@@ -131,26 +131,26 @@ FILMS['jusqu-a-un']=function(outils){
   const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:.82em"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[phraseE(`Quelle fraction est égale à${NBSP}1${NBSP}?`,[mq1('Quelle'),mq1('fraction'),mq1('est'),tEgaleQ1,tUnQ1])];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Quelle part de la meule est vendue ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); const phrase1=[phraseE(`Quelle fraction est égale à${NBSP}1${NBSP}?`,[mq1('Quelle'),mq1('fraction'),mq1('est'),tEgaleQ1,tUnQ1])];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[qb('Quelle part de la meule est vendue ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[fracH(3,4),tqa('A',2),tqa('quarts')],[fracH(1,2),tqa('B'),tqa('demi')],[fracH(4,4),tqa('C'),tqa('quarts',2)]],
-      tete:[[r1+.1,'Réponse '],[tC1,'C !']],
+      tete:[[r1+.1,'Réponse '],[tC1,'C !']],
       reponse:[phraseE(`Quatre quarts${NBSP}: toutes les parts.`,[tQuatre1,tQuarts1,tToutes1,mr1('les'),mr1('parts')]),phraseE('C\'est un tout.',[mr1('C\'est'),tUn1,tTout1])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[fracH(4,6),tqb('A'),tqb('sixièmes')],[fracH(6,4),tqb('B'),tqb('quarts')],[fracH(2,6),tqb('C'),tqb('sixièmes',2)]],
-      tete:[[r2+.1,'Réponse '],[tA2,'A !']],
+      tete:[[r2+.1,'Réponse '],[tA2,'A !']],
       reponse:[phraseE(`6${NBSP}parts égales, 4${NBSP}vendues${NBSP}:`,[tSix2,tEgales2,tQuatre2]),phraseE('quatre sixièmes.',[tQuatre2b,tSixiemes2])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
-  miniPaysageE(outils,fin('02-tout')-.3,'Toutes les parts,<br>c\'est un !');
+  miniPaysageE(outils,fin('02-tout')-.3,'Toutes les parts,<br>c\'est un !');
   return { clips,FIN,titre:'La meule de la fromagère',ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,li,to,pp,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,

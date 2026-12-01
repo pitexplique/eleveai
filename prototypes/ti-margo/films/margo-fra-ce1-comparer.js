@@ -7,7 +7,7 @@
    ============================================================ */
 
 FILMS['comparer']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':10.83,'01-question':11.67,'01b-reponse':7.38,'02-commentaire':7.855,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -31,7 +31,7 @@ FILMS['comparer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : trois quarts ou un quart */
       c.fillStyle='#fff4e6'; c.fillRect(0,0,1056,720);
-      if(T>=tToiC) ecrire(c,'À toi !',528,70,80*zoom(T,tToiC,.4),'#c2255c');
+      if(T>=tToiC) ecrire(c,'À toi !',528,70,80*zoom(T,tToiC,.4),'#c2255c');
       if(T>=tTroisC){ bandePartsE(c,300,270,400,130,4,3,{z:zoom(T,tTroisC,.45),coul:'#4dabf7'}); fractionE(c,3,T>=tQuartsC?4:null,300,500,90,{coul:'#212529',z:zoom(T,tTroisC,.45)}); }
       if(T>=tUnC){ bandePartsE(c,780,270,400,130,4,1,{z:zoom(T,tUnC,.45),coul:'#4dabf7'}); fractionE(c,1,T>=tQuartC?4:null,780,500,90,{coul:'#212529',z:zoom(T,tUnC,.45)}); }
       if(T>=tLequel) rondNombreE(c,'?',540,500,56,{z:zoom(T,tLequel,.5),coul:'#e67700'});
@@ -55,22 +55,22 @@ FILMS['comparer']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Qui a peint le plus ?')];
+  qd('Question !'); const phraseQ=[qd('Qui a peint le plus ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rd=dit('01b-reponse'); rd('Réponse C !');
-  const rep1=rd('Neuf dixièmes est plus grand que sept dixièmes :');
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  const rd=dit('01b-reponse'); rd('Réponse C !');
+  const rep1=rd('Neuf dixièmes est plus grand que sept dixièmes :');
   const rep2=phraseE(`9${NBSP}bandes, c'est plus que 7${NBSP}!`,[tNeufR2,mr('c\'est'),mr('plus',2),mr('que',2),tSeptR2]);
 
   const miniMurs=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
     [0,1].map(k=>Array.from({length:10},(_,i)=>`<rect x="${30+i*27}" y="${45+k*95}" width="27" height="70" fill="${i<(k?9:7)?(k?'#4dabf7':'#ff922b'):'#fff'}" stroke="#495057" stroke-width="3"/>`).join('')).join('')+`</svg>`;
-  poserMiniature(outils,q-.3,'Qui a peint<br>le plus ?',miniMurs);
+  poserMiniature(outils,q-.3,'Qui a peint<br>le plus ?',miniMurs);
   return { clips,FIN,titre:'Les deux murs peints',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['moi',tq('A',2),tq('moi')],['c\'est pareil',tq('B'),tq('pareil')],['ma sœur',tq('C'),tq('sœur')]],
-      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[rep1,rep2],suite:[] },
+      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[rep1,rep2],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

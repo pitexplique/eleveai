@@ -38,7 +38,7 @@ FILMS['vocabulaire']=function(outils){
       c.fillStyle='#1e3a2c'; c.fillRect(0,0,1056,720);
       c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); c.roundRect(320,70,420,420,40); c.fill();
       fractionE(c,T>=tCinqC?5:null,T>=tHuitC?8:null,530,280,120,{coul:CRAIE.blanc,coulNum:CRAIE.jaune,coulDen:'#74c0fc'});
-      if(T>=tNumC){ bandeauE(c,528,600,560,110,1); ecrire(c,'numérateur ?',528,602,66*zz(T,tNumC),'#ffa94d'); }
+      if(T>=tNumC){ bandeauE(c,528,600,560,110,1); ecrire(c,'numérateur ?',528,602,66*zz(T,tNumC),'#ffa94d'); }
       tab.maj(); return; }
 
     /* le plateau de jeu : 6 cases égales, 4 coloriées */
@@ -58,19 +58,19 @@ FILMS['vocabulaire']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Quel est le dénominateur ?')];
+  qd('Question !'); const phraseQ=[qd('Quel est le dénominateur ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rd=dit('01b-reponse'); rd('Réponse B !');
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  const rd=dit('01b-reponse'); rd('Réponse B !');
   const rep1=[rd(`Le dénominateur est en bas${NB6}:`),phraseE(`6${NB6}parts égales.`,[tSixR,mr('égales')])];
 
-  poserMiniature(outils,tSixiemes0+.8,'Le<br>dénominateur ?',ardoiseMini([['4 cases sur 6','#ffd43b']]));
+  poserMiniature(outils,tSixiemes0+.8,'Le<br>dénominateur ?',ardoiseMini([['4 cases sur 6','#ffd43b']]));
   return { clips,FIN,titre:'Les cases du jeu',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['4',tq('A'),tq('quatre')],['6',tq('B'),tq('six')],['2',tq('C'),tq('deux')]],
-      tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:rep1,suite:[] },
+      tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

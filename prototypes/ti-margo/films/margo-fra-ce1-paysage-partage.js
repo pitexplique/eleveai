@@ -137,32 +137,32 @@ FILMS['partage']=function(outils){
 
     /* la pizzeria : Enzo, le four, la pizza, quatre amis à table */
     pizzeria(c);
-    fourFp1E(c,820,300,380,T);
+    fourFp1E(c,820,268,340,T);
     if(T>=tEnzo0-.3) pizzaioloFp1E(c,150,705,1.6,{T,tend:T>=tPizza0?1:0});
     if(T>=tPizza0) pizzaFp1E(c,400,330,140,0,{z:zz(T,tPizza0)});
     if(T>=tQuatre0){ [[630,0],[750,1],[870,2],[990,3]].forEach(([x,k],i)=>{ if(T>=tQuatre0+i*.12) enfantE(c,x,712,1.45,{k,T}); });
-      rondNombreE(c,'4',810,385,52,{z:zz(T,tQuatre0)}); }
-    if(T>=tChacun0) ecrire(c,'pareil !',805,90,64*zz(T,tChacun0),'#2b8a3e');
+      rondNombreE(c,'4',810,333,44,{z:zz(T,tQuatre0)}); }
+    if(T>=tChacun0) ecrire(c,'pareil !',400,125,64*zz(T,tChacun0),'#2b8a3e');
     tab.maj();
   }
 
   const qa=dit('04-question'), qb=dit('05-question'), ra=dit('04b-reponse'), rb=dit('05b-reponse');
-  qa('Question !'); const phrase1=[qa('Quelle tablette est partagée en parts égales ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('En combien de parts égales est coupée cette galette ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
-  ra('Réponse C !'); const rep1=[ra('Toutes ses parts ont la même taille.')];
-  rb('Réponse A !'); const rep2=[rb(`Je compte les parts${NBp1}:`),phraseE(`6${NBp1}parts égales.`,[tSix2,mr2('égales')])];
+  qa('Question !'); const phrase1=[qa('Quelle tablette est partagée en parts égales ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[qb('En combien de parts égales est coupée cette galette ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  ra('Réponse C !'); const rep1=[ra('Toutes ses parts ont la même taille.')];
+  rb('Réponse A !'); const rep2=[rb(`Je compte les parts${NBp1}:`),phraseE(`6${NBp1}parts égales.`,[tSix2,mr2('égales')])];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[svgTabletteFp1(TAB[0]),tqa('A'),tqa('A')],[svgTabletteFp1(TAB[1]),tqa('B'),tqa('B')],[svgTabletteFp1(TAB[2]),tqa('C'),tqa('C')]],
-      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:rep1,suite:[] },
+      tete:[[r1+.1,'Réponse '],[tC1,'C !']],reponse:rep1,suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['6',tqb('A'),tqb('six')],['3',tqb('B'),tqb('trois')],['7',tqb('C'),tqb('sept')]],
-      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:rep2,suite:[] }
+      tete:[[r2+.1,'Réponse '],[tA2,'A !']],reponse:rep2,suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

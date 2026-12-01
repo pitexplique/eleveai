@@ -18,7 +18,7 @@ function bouteilleFr12E(c,x,y,w,h,plein,{lu=0,nb=3,z=1}={}){ if(z<=0) return; co
   c.fillStyle='rgba(255,255,255,.55)'; c.fillRect(x-W/2+12,yh+20,12,H-40); }
 
 FILMS['complement']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':6.725,'01-question':13.3,'01b-reponse':6.53,'02-commentaire':9.04,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -43,7 +43,7 @@ FILMS['complement']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : un tiers de la tarte est mangé ; combien en reste-t-il ? */
       c.fillStyle='#fff4e6'; c.fillRect(0,0,1056,720);
-      if(T>=tToiC) ecrire(c,'À toi !',528,70,80*zoom(T,tToiC,.4),'#c2255c');
+      if(T>=tToiC) ecrire(c,'À toi !',528,70,80*zoom(T,tToiC,.4),'#c2255c');
       if(T>=tTarteC-.2) disquePartsE(c,380,390,230,3,i=>i===0?entreE(T,tMangeC,tMangeC+.4):0,{fond:'#e8a85c',bord:'#8a5a2b',coul:'#e9ecef',z:zoom(T,tTarteC-.2,.45)});
       if(T>=tUnC){ ecrire(c,'mangé',850,170,56*zoom(T,tUnC,.4),'#868e96'); fractionE(c,1,T>=tTiersC?3:null,850,310,84,{coul:'#495057',z:zoom(T,tUnC,.45)}); }
       if(T>=tCombienC){ ecrire(c,'reste',850,480,56*zoom(T,tCombienC,.4),'#e8590c'); rondNombreE(c,'?',850,590,56,{z:zoom(T,tCombienC,.5),coul:'#e67700'}); }
@@ -71,10 +71,10 @@ FILMS['complement']=function(outils){
   const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:.82em"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de la bouteille reste-t-il ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de la bouteille reste-t-il ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rd=dit('01b-reponse'); rd('Réponse B !');
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  const rd=dit('01b-reponse'); rd('Réponse B !');
   const rep1=rd('Sept plus trois, dix.'), rep2=rd('Il reste trois dixièmes.');
 
   const miniBout=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
@@ -83,13 +83,13 @@ FILMS['complement']=function(outils){
     `<rect x="122" y="181" width="86" height="49" rx="8" fill="#ff922b"/>`+
     Array.from({length:9},(_,i)=>`<line x1="120" x2="210" y1="${(62+17*(i+1)).toFixed(1)}" y2="${(62+17*(i+1)).toFixed(1)}" stroke="#495057" stroke-width="3"/>`).join('')+
     `<rect x="120" y="62" width="90" height="170" rx="12" fill="none" stroke="#495057" stroke-width="5"/></svg>`;
-  poserMiniature(outils,q-.3,'Combien<br>en reste-t-il ?',miniBout);
+  poserMiniature(outils,q-.3,'Combien<br>en reste-t-il ?',miniBout);
   return { clips,FIN,titre:'La bouteille de jus',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[[fracH(7,10),tq('A'),tq('dixièmes')],[fracH(3,10),tq('B'),tq('dixièmes',2)],[fracH(1,10),tq('C'),tq('dixième')]],
-      tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[rep1,rep2],suite:[] },
+      tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[rep1,rep2],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

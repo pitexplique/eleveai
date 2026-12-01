@@ -108,19 +108,19 @@ FILMS['partage']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Quelle découpe est juste ?')];
+  qd('Question !'); const phraseQ=[qd('Quelle découpe est juste ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rep1=phraseE(`2${NB1}parts égales${NB1}:`,[tDeux,mr('égales')]), rep2=phraseE('chacun la même chose !',[tChacun,mr('la'),mr('même'),mr('chose')]);
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
+  const rep1=phraseE(`2${NB1}parts égales${NB1}:`,[tDeux,mr('égales')]), rep2=phraseE('chacun la même chose !',[tChacun,mr('la'),mr('même'),mr('chose')]);
 
-  poserMiniature(outils,q-.3,'Quelle découpe<br>est juste ?',
+  poserMiniature(outils,q-.3,'Quelle découpe<br>est juste ?',
     `<svg width="1010" height="300" viewBox="0 0 1010 300">`+COUPES.map((a,i)=>`<g transform="translate(${30+i*330} 0) scale(3.4)">${svgDecoupeFr1(a).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`).join('')+'</svg>');
   return { clips,FIN,titre:'Le gâteau des deux frères',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,tDeux,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:1,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[[svgDecoupeFr1(COUPES[0]),tq('A'),tq('A')],[svgDecoupeFr1(COUPES[1]),tq('B'),tq('B')],[svgDecoupeFr1(COUPES[2]),tq('C'),tq('C')]],
-      tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[rep1,rep2],suite:[] },
+      tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:[rep1,rep2],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

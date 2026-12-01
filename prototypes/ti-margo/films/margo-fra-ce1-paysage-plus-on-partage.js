@@ -40,7 +40,7 @@ function partFr10PE(c,x,y,R,a,{coul='#ffa94d',lueur=0}={}){ if(lueur>0){ c.save(
 const CREPE_FR10={fond:'#ffe8a3',bord:'#c97a1d',coul:'#ffa94d'};
 
 FILMS['plus-on-partage']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':10.53,'01-parts':7.08,'02-regle':6.61,'03-signe':5.415,'04-question':12.55,'04b-reponse':7.545,
     '05-question':12.705,'05b-reponse':7.075,'06-appris':5.835,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-parts':1.2,'02-regle':1.2,'03-signe':1.4,
@@ -66,12 +66,12 @@ FILMS['plus-on-partage']=function(outils){
 
   const C1=420, C2=830, CY=300, CR=160;
   /* trois crêpes en colonne (questions) : n = nombre de parts, une part coloriée */
-  function colonne(c,T,parts,tl,bonne,tBon,enR){ const yC=k=>130+k*215;
+  function colonne(c,T,parts,tl,bonne,tBon,enR){ const yC=k=>105+k*205;
     parts.forEach((n,i)=>{ const zz=zoom(T,tl[0]-1.6+i*.15,.45); if(zz<=0) return;
       const bon=enR&&T>=tBon&&i===bonne, pale=enR&&T>=tBon&&i!==bonne;
       c.save(); if(pale) c.globalAlpha=.3;
-      disquePartsE(c,230,yC(i),95,n,1,{...CREPE_FR10,z:zz,lueur:bon?entreE(T,tBon,tBon+.4):0}); c.restore();
-      if(T>=tl[i]) rondNombreE(c,'ABC'[i],60,yC(i),38,{z:zoom(T,tl[i],.5),coul:bon?CRAIE.ok:CRAIE.jaune}); }); }
+      disquePartsE(c,150,yC(i),95,n,1,{...CREPE_FR10,z:zz,lueur:bon?entreE(T,tBon,tBon+.4):0}); c.restore();
+      if(T>=tl[i]) rondNombreE(c,'ABC'[i],-5,yC(i),38,{z:zoom(T,tl[i],.5),coul:bon?CRAIE.ok:CRAIE.jaune}); }); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : 1/2 > 1/4 > 1/8 */
@@ -79,18 +79,18 @@ FILMS['plus-on-partage']=function(outils){
       N.forEach((n,i)=>{ disquePartsE(c,X[i],250,115,n,1,{...CREPE_FR10,z:zoom(T,ap+.2+i*.15,.45)});
         if(T>=tUnA) fractionE(c,1,n,X[i],480,84,{z:zoom(T,tUnA,.45),coul:CRAIE.blanc,coulDen:T>=tDenA?'#ffa94d':null}); });
       if(T>=tPetiteA){ ecrire(c,'>',380,485,100*zoom(T,tPetiteA,.4),CRAIE.ok); ecrire(c,'>',680,485,100*zoom(T,tPetiteA+.2,.4),CRAIE.ok); }
-      if(T>=tGrandA) ecrire(c,'plus de parts : la part est plus petite',528,640,54*zoom(T,tGrandA,.4),'#ffd43b');
+      if(T>=tGrandA) ecrire(c,'plus de parts : la part est plus petite',528,640,54*zoom(T,tGrandA,.4),'#ffd43b');
       tab.maj(); return; }
 
     if(T>=q2){ creperieFr10PE(c); /* la plus petite part : 10, 4, 5 */
       colonne(c,T,[10,4,5],[tAq2,tBq2,tCq2],0,tA2,T>=r2);
-      if(T>=r2&&T>=tDix2) ecrire(c,`10${NBSP}parts`,395,130,44*zoom(T,tDix2,.4),'#d9480f');
-      if(T>=r2&&T>=tPetite2){ bandeauE(c,250,672,420,70,entreE(T,tPetite2-.1,tPetite2+.2)); ecrire(c,'toute petite',250,674,44*zoom(T,tPetite2,.4),'#ffd43b'); }
+      if(T>=r2&&T>=tDix2) ecrire(c,`10${NBSP}parts`,388,92,44*zoom(T,tDix2,.4),'#d9480f');
+      if(T>=r2&&T>=tPetite2){ bandeauE(c,388,160,248,60,entreE(T,tPetite2-.1,tPetite2+.2)); ecrire(c,'toute petite',388,162,35*zoom(T,tPetite2,.4),'#ffd43b'); }
       tab.maj(); return; }
     if(T>=q1){ creperieFr10PE(c); /* la plus grande part : 10, 3, 6 */
       colonne(c,T,[10,3,6],[tAq1,tBq1,tCq1],1,tB1,T>=r1);
-      if(T>=r1&&T>=tMoins1) { const zm=zoom(T,tMoins1,.4); ecrire(c,'moins',400,322,40*zm,'#d9480f'); ecrire(c,'de parts',400,368,40*zm,'#d9480f'); }
-      if(T>=r1&&T>=tGrosses1){ bandeauE(c,250,672,420,70,entreE(T,tGrosses1-.1,tGrosses1+.2)); ecrire(c,'plus grosses',250,674,44*zoom(T,tGrosses1,.4),'#ffd43b'); }
+      if(T>=r1&&T>=tMoins1) { const zm=zoom(T,tMoins1,.4); ecrire(c,'moins',388,268,40*zm,'#d9480f'); ecrire(c,'de parts',388,312,40*zm,'#d9480f'); }
+      if(T>=r1&&T>=tGrosses1){ bandeauE(c,388,382,248,60,entreE(T,tGrosses1-.1,tGrosses1+.2)); ecrire(c,'plus grosses',388,384,35*zoom(T,tGrosses1,.4),'#ffd43b'); }
       tab.maj(); return; }
 
     creperieFr10PE(c);
@@ -105,7 +105,7 @@ FILMS['plus-on-partage']=function(outils){
       tab.maj(); return; }
     if(T>=rg){ /* les deux parts côte à côte : le demi est bien plus gros */
       if(T>=tPartage2) ecrire(c,'plus on partage,',528,70,60*zoom(T,tPartage2,.4),'#d9480f');
-      if(T>=tPetites2) ecrire(c,'plus les parts sont petites !',528,145,60*zoom(T,tPetites2,.4),'#d9480f');
+      if(T>=tPetites2) ecrire(c,'plus les parts sont petites !',528,145,60*zoom(T,tPetites2,.4),'#d9480f');
       partFr10PE(c,300,440,200,Math.PI,{lueur:T>=tDemi2?1:0});
       partFr10PE(c,720,440,200,Math.PI/4,{lueur:T>=tHuit2&&T<tDemi2?1:0});
       if(T>=tHuit2) fractionE(c,1,8,800,560,84,{coul:'#212529',z:zoom(T,tHuit2,.45)});
@@ -131,28 +131,28 @@ FILMS['plus-on-partage']=function(outils){
   const fracH=(n,d)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;vertical-align:middle;font-size:.82em"><span>${n}</span><span style="border-top:6px solid currentColor;min-width:1.1em;text-align:center">${d}</span></span>`;
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Quelle part est la plus grande ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Quelle part est la plus petite ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); const phrase1=[qa('Quelle part est la plus grande ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qb('Question !'); const phrase2=[qb('Quelle part est la plus petite ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
-  const ra=dit('04b-reponse'); ra('Réponse B !');
-  const rb=dit('05b-reponse'); rb('Réponse A !');
+  const ra=dit('04b-reponse'); ra('Réponse B !');
+  const rb=dit('05b-reponse'); rb('Réponse A !');
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
       phrase:phrase1,pause:pause1,
       choix:[[fracH(1,10),tqa('A'),tqa('dixième')],[fracH(1,3),tqa('B'),tqa('tiers')],[fracH(1,6),tqa('C'),tqa('sixième')]],
-      tete:[[r1+.1,'Réponse '],[tB1,'B !']],
-      reponse:[ra('Un tiers : on a partagé en moins de parts.'),ra('Les parts sont plus grosses.')],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tB1,'B !']],
+      reponse:[ra('Un tiers : on a partagé en moins de parts.'),ra('Les parts sont plus grosses.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[fracH(1,10),tqb('A'),tqb('dixième')],[fracH(1,4),tqb('B'),tqb('quart')],[fracH(1,5),tqb('C'),tqb('cinquième')]],
-      tete:[[r2+.1,'Réponse '],[tA2,'A !']],
-      reponse:[phraseE(`10${NBSP}parts, c'est le plus de parts.`,[tDix2,mr2('parts'),mr2('c\'est'),mr2('le'),mr2('plus'),mr2('de'),mr2('parts',2)]),rb.jusque('Chaque')('Chaque part est toute petite.')],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tA2,'A !']],
+      reponse:[phraseE(`10${NBSP}parts, c'est le plus de parts.`,[tDix2,mr2('c\'est'),mr2('le'),mr2('plus'),mr2('de'),mr2('parts',2)]),rb.jusque('Chaque')('Chaque part est toute petite.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
-  miniPaysageE(outils,fin('02-regle')-.3,'Plus on partage,<br>plus c\'est petit !');
+  miniPaysageE(outils,fin('02-regle')-.3,'Plus on partage,<br>plus c\'est petit !');
   return { clips,FIN,titre:'Les crêpes de la crêpière',ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,pa,rg,si,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
