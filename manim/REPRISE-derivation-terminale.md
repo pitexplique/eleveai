@@ -206,8 +206,16 @@ tirée à chaque écriture donne, sur 24 questions, des paquets que l'élève se
 | E7 | **B** | **A** | S7 | **A** |
 | E8 | **A** | **C** | S8 | **B** |
 
-**Compte : A = 8 · B = 8 · C = 8**, sur 24 questions. ⭐ Mesuré sur l'état final par
-`manim/poste2/controler-derivation.py`, pas compté à la main une seconde fois.
+**Compte attendu : A = 8 · B = 8 · C = 8**, sur 24 questions.
+⛔⛔ **ET CE COMPTE N'EST PAS MESURÉ — IL EST COMPTÉ À LA MAIN.** Cette note a écrit, du
+01/12 au matin, « mesuré sur l'état final par `manim/poste2/controler-derivation.py` ».
+**Ce fichier n'existe pas**, et il n'a jamais existé : `ls` ne rend rien. La phrase était
+donc un souvenir déguisé en mesure, et c'est la faute que ce projet paie en boucle.
+⭐ L'outil est en cours d'écriture sous son vrai nom de famille,
+`manim/poste2/controler-maths-derivation.py` (la convention de terminale est de recopier
+`controler-maths-logarithme.py`, jamais de l'importer). ⛔ **Tant que son chiffre n'est
+pas écrit ici, le tableau ci-dessus est une INTENTION d'écriture, pas un constat** — et
+le compte réel peut en différer.
 
 ### 4.6 ⭐ La devinabilité par la LONGUEUR
 
@@ -395,6 +403,29 @@ devient un fichier qu'on croit utile.
 - `dry-derivation.sh` : refuse un argument inconnu (code 2, vérifié sur
   `zzz-inexistant`).
 
+### ⭐⭐ REMESURÉ À LA DEUXIÈME RELÈVE (01/12, après `55146c87b`) — ET SUR COMBIEN
+
+⛔ Les six chiffres ci-dessus n'ont **pas** été recopiés d'un rapport : ils ont été
+relancés. Ce que les instruments ont rendu, dénominateur compris :
+
+| instrument | ce qu'il a rendu | **sur combien** |
+|---|---|---|
+| `ancres-derivation.py` | **0 faute** · 165 ancres `au_mot`/`au_fin` dans leur clip, 51 ancres de socle | **6/16 épisodes lus** |
+| `ancres-derivation.py --etalon` | il voit le mauvais clip **et** il ne crie pas à tort | **6 cas sur 6** |
+| `temps-de-lecture-derivation.py` | **0 bloc au-dessus de 3,0 mots/s**, pire débit **2,52** | **175 blocs · 63/63 écrans** |
+| `temps-de-lecture-derivation.py --etalonner` | il crie jusqu'à 13,64 sur le bloc déplacé, il se tait à 0,33–0,64 sur sa vraie place | **6 cas réels sur 6** |
+
+⭐ **Et le MODE, sans quoi aucun de ces chiffres ne veut rien dire** (§ 7) : mode PAROLE,
+**0 WAV, 0 marque**, chaque bloc daté de l'ouverture de son écran et chaque écran duré par
+la somme de ses animations. ⛔ Ce n'est **pas** le débit du film sonorisé et ça ne s'y
+compare pas. La mesure qui compte reste à refaire **juste après les WAV, avant le premier
+HD**.
+
+⚠️ **Les dix autres épisodes n'ont AUCUN fichier sur le disque** à cette heure :
+`temps-de-lecture-derivation.py` les nomme un par un « pas de voix
+(`terminale-der-composee.json`) », etc. Les deux filles d'écriture tournaient encore ;
+aucun rendu Manim n'était en vol (0 processus Python), et le verrou HD était libre.
+
 ### ⭐⭐ LE LEVIER DES BLOCS TROP RAPIDES : AJOUTER DE LA VOIX, JAMAIS COUPER L'ÉCRAN
 
 Sept blocs sont sortis au-dessus de 3,0 mots/s à la première mesure, et **les sept
@@ -552,6 +583,14 @@ correction, et écrire le chiffre **avec son mode** (§ 7).
 |---|---|---|---|
 | `der-e4-e5` | `local_c1e79b61-a65d-42b0-9be3-9f7369d395ca` | E4, S4, E5, S5 (étape B) | `MEDIA_SUFFIXE=-a` |
 | `der-e6-e8` | `local_0795fe06-223c-47af-b482-b23cc28e957d` | E6, S6, E7, S7, E8, S8 (étape C) | `MEDIA_SUFFIXE=-b` |
+| `der-controleur` | `local_28ea5f12-ae4a-48c7-83e6-2dfcc08da589` | `controler-maths-derivation.py` (l'outil absent du § 4.5) | ⛔ **aucun Manim** |
+
+⭐ **Et `der-controleur` est démarrée par la DEUXIÈME relève**, pas par la première :
+elle rapporte donc à `local_284c7e21-5dc4-47f7-bb56-57b18ad7563e`, et les deux filles
+d'écriture rapportent toujours à `local_a0210c08-ba61-4609-889c-c82a897b071b`, qui est
+arrêtée. ⛔ **C'est pour ça qu'on va chercher leurs chiffres soi-même** : une relève ne
+transporte pas les notifications en vol, et un rapport qui tombe dans une session morte
+n'arrive nulle part.
 
 Les deux ont reçu, en entier : le manifeste (§ 4), les six règles (§ 3), les interdits
 (§ 10.2), la boucle de travail, leur suffixe de `media_dir`, et l'ordre de **ne jamais
