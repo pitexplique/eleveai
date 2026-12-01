@@ -62,6 +62,9 @@ LN = lambda x: float(np.log(x))
 class LnDeriver(EcransLn):
     nom_voix = "terminale-ln-deriver"
 
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "ln_deriver_marques.json"
+
     # ── 00 ──────────────────────────────────────────────────────────────────
 
     def page_de_garde(self):
@@ -487,10 +490,15 @@ class LnDeriver(EcransLn):
         q = self.lettres(self.t("f(x) = x ln x", 56, BLEU_CALCUL))
         self.play(FadeIn(q.move_to(P(-0.3, 1.6))))
         self.au_mot("Calcule f prime de x")
-        s1 = self.t("1.  calcule f ′(x)", 36)
+        # ⚠️ `sans_audit` : le « 1. » et le « 2. » NUMEROTENT la consigne, ils ne
+        # sont pas des nombres de l'enonce. La voix dit « Calcule f prime de x, puis
+        # donne le signe » sans les lire, donc AUDIT=1 les signalait ABSENTS — deux
+        # faux positifs sur les quatre de la serie, et un instrument qui crie a tort
+        # finit par ne plus etre lu.
+        s1 = self.sans_audit(self.t("1.  calcule f ′(x)", 36))
         self.play(FadeIn(s1.move_to(P(-0.3, 0.5))))
         self.au_mot("puis donne le signe de f prime")
-        s2 = self.t("2.  donne son signe sur ]0 ; +∞[", 36)
+        s2 = self.sans_audit(self.t("2.  donne son signe sur ]0 ; +∞[", 36))
         self.play(FadeIn(s2.move_to(P(-0.3, -0.3))))
         self.au_mot("c'est un produit")
         ind = self.t("indice : c'est un PRODUIT", 32, VERT_OK)

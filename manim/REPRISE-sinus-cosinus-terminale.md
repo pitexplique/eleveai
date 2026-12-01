@@ -2466,3 +2466,260 @@ cache aucun `_muet.mp4` ni aucun brouillon `-ql`.
 aux Mo (126,11). ⛔ Il ne change aucune décision — le garde était « beaucoup plus que
 prévu = il ramasse autre chose », et 121,81 Mio n'est pas « beaucoup plus » que 120,27 —
 mais il ne faut pas le recopier.
+
+---
+
+# 17. ✅ LA SÉRIE EST BRANCHÉE AU COACH — elle atteint un élève (29/11, soir)
+
+Dernier geste de la chaîne. ⭐ Tout ce qui suit est **remesuré ici**, pas repris du
+message qui a donné le feu vert : un chiffre transmis est un souvenir.
+
+## 17.1 Les quatre vérifications d'avant l'écriture
+
+| | mesuré |
+|---|---|
+| le registre fusionné | `origin/main` après `fetch` : **2 411 clés**. ⚠️ Ce n'est pas 2 166 + 2 333 (ce serait compter deux fois) : c'est une **union** — les 2 333 de `main`, **+ nos 8 clés trigo**, + 70 ajoutées ailleurs = 2 411, et le compte tombe juste. ⭐ **Aucune perte : le générateur n'a pas été lancé** — c'était le vrai risque, puisqu'il reconstruit le fichier depuis les MP4 présents sur le disque de celui qui l'exécute |
+| nos 8 clés dans `origin/main` | présentes et **identiques champ par champ** ; `short` = false sur les 4 paysages, true sur les 4 shorts |
+| les 12 vignettes de l'espace | survécu à la fusion : **0 clé sans vignette** sur les 2 411 |
+| les 8 URL du site | **200**, appelées **une par une** |
+
+⭐ **Et un contrôle que personne n'avait demandé, parce que c'est le défaut le plus cher
+de la maison** : chaque page sert-elle **son** MP4 ? Les 8 HTML lus, l'URL R2 extraite et
+comparée au nom attendu : **8 sur 8 justes**. Un 200 dit qu'une page existe, pas qu'elle
+sert le bon fichier — et 42 micros ont déjà servi un short à la place du cours.
+
+## 17.2 ✅ L'écriture, et le compte RECOMPTÉ
+
+`node manim/poste2/brancher-coach-trigo.mjs --ecrire` — les quatre gardes passées, les
+huit URL appelées **dans le même processus que l'écriture**.
+
+| | |
+|---|---|
+| lignes sur `fonctions_sinus_cosinus` avant | **0** |
+| table avant | **2 312** |
+| écrites | **8** |
+| table après, **recomptée sur la table** | **2 320** (attendu 2 320) |
+| par micro | `trigo_equation_cos` 2 · `trigo_inequation_cos` 2 · `trigo_etude_fonction` 2 · `trigo_primitives` 2 |
+
+✅ Chaque micro a exactement deux lignes : son cours et son accroche.
+
+## 17.3 ⭐⭐ VU À L'ÉCRAN — et la page n'était pas celle qu'on croyait
+
+⛔ **Le bouton rouge « ▶ Vidéo » et la case verticale du short ne sont PAS sur
+`/coach/serie`.** Ils sont sur **`/coach-ia/<matiere>`** (le parcours). Mesuré dans le
+code, pas supposé :
+
+- `app/coach/serie/BoutonVideoCompetence.tsx` rend **UN SEUL** bouton, rond et **bleu**
+  (`bg-sky-600`), et il choisit `deLaMicro.find(v => !estShort(v)) ?? deLaMicro[0]` —
+  donc **le paysage, jamais les deux**. Vérifié en ligne : le lien pointe bien sur
+  `/video/terminale-trigo-equation-cos`. ⚠️ **Le short n'est donc pas atteignable depuis
+  la page de série** : c'est une propriété du composant, pas un défaut de notre série ;
+- `app/coach-ia/[matiere]/page.tsx` rend **les deux** : le bouton rouge
+  (`border-rose-200 bg-rose-50 text-rose-700`) pour le paysage, et la petite case
+  verticale `h-7 w-[18px]` — « le format d'un téléphone » — pour le short.
+
+✅ **Sur `/coach-ia/maths?classe=terminale-spe`, les quatre micro-compétences de
+`Fonctions sinus et cosinus` portent le bouton rouge ET la case verticale.** Vu à
+l'image, et les 8 liens relus un par un :
+
+| micro | bouton rouge → | case verticale → |
+|---|---|---|
+| `trigo_equation_cos` | `/video/terminale-trigo-equation-cos` | `…-equation-cos-short` |
+| `trigo_inequation_cos` | `/video/terminale-trigo-inequation-cos` | `…-inequation-cos-short` |
+| `trigo_etude_fonction` | `/video/terminale-trigo-etude-fonction` | `…-etude-fonction-short` |
+| `trigo_primitives` | `/video/terminale-trigo-primitives` | `…-primitives-short` |
+
+⛔ **Aucun croisement** : pas un seul short derrière un bouton de cours. Et l'API
+`/api/notion-videos` sert bien `short: false` / `short: true` — c'est **ce champ**, lu au
+registre, qui décide, et le code le dit explicitement depuis le 27/11.
+⭐ Le `≥` du libellé du micro 2 se rend correctement à l'écran (« Résoudre cos x ≥ a ou
+sin x ≥ a sur [−π ; π] ») : le piège du § 7.3 est refermé jusque dans l'interface.
+
+⚠️ **Et c'est bien `curl` qui ne suffisait pas** : la page du coach est rendue côté
+client, une requête en ligne de commande n'y lit que l'écran de chargement. La preuve
+est une capture, pas un code HTTP.
+
+## 17.4 ⏳ LA SEULE QUESTION QUI RESTE OUVERTE
+
+Le short est déclaré, servi par l'API, visible sur `/coach-ia` — **et invisible sur
+`/coach/serie`**, où l'élève passe le plus clair de son temps. Ce n'est ni un défaut de
+cette série ni une régression : `BoutonVideoCompetence` a toujours choisi une seule
+vidéo. ⏳ **À poser à Frédéric** : veut-il la case verticale du short sur la page de
+série aussi ? C'est quatre lignes dans un composant partagé par **toutes** les séries du
+coach, donc ça ne se décide pas depuis cette série.
+
+**L'ampleur, mesurée sur `origin/main`** : 826 micros servis par une vidéo, dont **765
+ont un paysage ET un short** — soit **947 shorts déclarés, servis par l'API, jamais
+montrés sur `/coach/serie`**. (43 micros n'ont qu'un short : celui-là s'affiche, par le
+repli `deLaMicro[0]`.)
+
+⛔⛔ **ET CE QUI PRÉCÈDE SE LIT DE TRAVERS SI ON S'ARRÊTE LÀ — préférer le paysage n'est
+pas un oubli, c'est le CORRECTIF d'un bug pire.** En novembre, **42 micros servaient un
+short à la place du cours** : le format n'étant pas dans l'URL, le composant prenait la
+première vidéo venue. Le `find(v => !estShort(v))` est exactement ce qui a réparé ça.
+⭐ **La question n'est donc pas « pourquoi le short est-il caché » mais « faut-il un
+SECOND bouton »**, et le choix actuel protège contre le pire des deux maux : mieux vaut
+un short invisible qu'un short servi à la place du cours.
+⛔ **Quiconque écrirait les « quatre lignes » sans garder le `find(v => !estShort(v))`
+pour le bouton principal rouvrirait le défaut des 42 micros.** C'est pour ça que cette
+ligne est écrite ici : une note qui nomme un manque sans nommer la raison du manque est
+une invitation à la régression.
+
+⛔ Aucune publication YouTube. Le coach sert par `eleveai.fr/video/<id>`.
+
+---
+
+# 18. LE SECOND BOUTON DU SHORT — et la base périmée qui a failli effacer un mot (30/11)
+
+Frédéric a tranché : la case verticale du short arrive sur `/coach/serie`. Le code est
+écrit et vu à l'écran, **non poussé**.
+
+## 18.1 ⛔⛔ LA BASE ÉTAIT PÉRIMÉE, ET LE DIFF AURAIT SUPPRIMÉ LE MOT « Vidéo »
+
+Première version écrite sur le fichier tel qu'il est **sur `poste2`**. Erreur : notre
+branche n'a jamais rapatrié `main`.
+
+| | le bouton principal |
+|---|---|
+| notre `poste2` | `inline-flex h-10 **w-10** … rounded-full` + l'icône **seule** |
+| `origin/main` | `inline-flex h-10 … gap-1.5 rounded-full **px-4** text-sm font-black` + l'icône **et le mot « Vidéo »** |
+
+Le commit qui a ajouté le mot, **`356bbe305` du 24/11**, n'est pas un ancêtre de notre
+HEAD — `git merge-base --is-ancestor` le dit non. ⛔ Pousser le premier diff tel quel
+aurait donc ramené l'icône seule et **effacé le mot**.
+⭐ Refait proprement : `git checkout origin/main -- <fichier>`, blob `c38bc49cc` vérifié,
+puis la greffe par-dessus. Diff contre `origin/main` : **51 insertions / 3 suppressions**,
+et les trois sont l'import et le `return (` devenu `const principal = (`.
+
+## 18.2 ⛔⛔ « Vidé » : UN BUG DE PRODUCTION, MESURÉ, ET QU'ON NE CORRIGE PAS
+
+En **mode complet**, le bouton affiche « **Vidé** ». Mesuré sur le site en ligne :
+
+| | |
+|---|---|
+| largeur rendue | **32 px** |
+| largeur nécessaire (`scrollWidth`) | **41 px** |
+| hauteur | 40 px (`h-8` perd contre `h-10`, écrit en dur) |
+
+**La cause, et elle a une histoire** : `TutorV4Client` passe `className="h-8 w-8"`. Ce
+`w-8` date de l'époque où le bouton était un **rond de 40 px**, où `w-10` en dur gagnait
+la cascade et le rendait inoffensif. Depuis le 24/11 c'est une **pastille** qui vit de
+son `px-4`, et **plus aucune largeur n'est écrite en dur** : `w-8` s'applique enfin, et
+coupe le mot. Le mode simple ne passe pas de `className` : sa pastille est correcte.
+
+⛔ **Non corrigé par moi, délibérément** : le réparer changeait ce que Frédéric voit
+depuis le 24/11 sur toutes les séries, donc c'était sa décision. ⭐ D'où le choix de
+garder `className` **sur le bouton principal** : le comportement restait *exactement*
+celui d'alors, 32 px rendus pour 41 nécessaires.
+
+### ✅ CORRIGÉ DEPUIS, par le chef d'orchestre — et l'intégration vérifiée ici
+
+`c0012d85c` (30/11, 12:32) **retire la ligne `className="h-8 w-8"`** de
+`TutorV4Client`, une seule ligne. Aucun des deux sites d'appel n'en passe donc plus.
+
+⛔⛔ **CE COMMIT EST SUR `poste2`, ET IL N'EST PAS POUSSÉ.** Vérifié :
+`git merge-base --is-ancestor c0012d85c origin/main` répond **non**, et
+`git branch --contains` ne donne que `poste2`. ⚠️ Une première version de ce § l'avait
+attribué au « poste 1 » : faux, et c'est une **piste morte** — un repreneur serait allé
+le chercher dans `main`, où il n'est pas. ⭐ Le correctif du mot coupé et le second
+bouton attendent donc **le même push**, côte à côte sur notre branche.
+
+⚠️ **Ce correctif a atterri APRÈS mon commit, et il a rendu mon propre commentaire
+faux** : il décrivait un `w-8` actif et un mot coupé, qui n'existent plus. Commentaire
+réécrit — ⛔ *une note qui décrit un état disparu envoie le lecteur suivant chercher un
+défaut fantôme*, exactement le symétrique du § 17.4.
+
+⭐⭐ **Et personne n'avait vu les deux changements ENSEMBLE** : le chef d'orchestre a mesuré son
+retrait sur le composant de `main`, moi ma greffe avec le `w-8` encore là. Mesuré ici,
+en mode complet, sur l'état réel qui partira :
+
+| | avant | après les deux |
+|---|---|---|
+| pastille | 32 px pour 41 nécessaires, « Vidé » | **100 px, `scrollWidth` 100, entière** |
+| case du short | — | 18×28, intacte, alignée |
+
+⭐ **La leçon d'intégration** : deux correctifs justes, vérifiés chacun de son côté, ne
+sont pas un état vérifié. Celui qui arrive en second mesure la **somme**.
+
+### ⛔⛔ ET SURTOUT : NE REPRENEZ PAS `TutorV4Client.tsx` DEPUIS `main`
+
+Les deux fichiers de ce chantier **ne se traitent pas pareil**, et confondre les deux
+casse le build :
+
+| | reprendre depuis `main` ? |
+|---|---|
+| `BoutonVideoCompetence.tsx` | ✅ **oui, sans risque** — 0 import nouveau entre les deux versions. C'est ce qui a été fait (`git checkout origin/main --`, blob `c38bc49cc`) |
+| `TutorV4Client.tsx` | ⛔⛔ **NON** — **16 commits** d'écart, et la version de `main` importe **trois modules qui n'existent pas chez nous** |
+
+Les trois, vérifiés un par un (présents dans l'import de `main`, absents de notre
+fichier **et absents du disque**) :
+
+```
+./PaveLycee                        → app/coach/serie/PaveLycee.tsx        ABSENT
+@/lib/tutor-v4/memoireNiveaux      → lib/tutor-v4/memoireNiveaux.ts       ABSENT
+@/lib/tutor-v4/questionsOffertes   → lib/tutor-v4/questionsOffertes.ts    ABSENT
+```
+
+⭐ **D'où la règle suivie ici : sur ce fichier, UNE ligne et une seule.** Le correctif
+du mot coupé est `c0012d85c` — **0 insertion, 1 suppression**, la ligne
+`className="h-8 w-8"`, identique des deux côtés (chez nous l. 2691, dans `main`
+l. 3059), donc elle fusionnera proprement. ⛔ Toute autre ligne touchée dans ce fichier
+écraserait les **16 commits** qui l'ont fait avancer sur `main`.
+
+⚠️ **Deux commits séparés, et c'est voulu** : le correctif du mot coupé (`c0012d85c`,
+dans `TutorV4Client`) répare un défaut que **tous** les élèves voient depuis le 24/11 sur
+**toutes** les séries ; le second bouton (`53625d71a`, dans `BoutonVideoCompetence`)
+ajoute une fonctionnalité. S'il faut n'en garder qu'un, ils ne doivent pas être collés.
+
+### ✅ Les deux modes, remesurés APRÈS le correctif
+
+| | pastille | `width` = `scrollWidth` ? |
+|---|---|---|
+| mode complet | 100 px (était 32 pour 41) | ✅ 100 = 100 |
+| mode simple | 100 px, inchangé | ✅ 100 = 100 |
+
+⭐ En mode simple, la classe rendue finit par un espace — `${className}` y est **vide**,
+comme il l'a toujours été : ce site d'appel n'a jamais passé de réglage, et le correctif
+ne pouvait pas l'atteindre. Mesuré quand même plutôt que déduit.
+⚠️ La case du short mesure 18 px pour un contenu de 14 : elle est **plus large** que son
+contenu, donc rien n'y est coupé (un texte coupé, c'est `scrollWidth` **supérieur** à la
+largeur, jamais l'inverse). Et la pastille qui a repris ses 9 px ne l'a pas poussée hors
+de la ligne : les deux boutons, l'étoile, les points et « À quoi ça sert ? » tiennent sur
+un seul rang.
+
+## 18.3 ⭐⭐ J'AVAIS DIT « PROP MORT » — vrai chez nous, faux en production
+
+Je l'ai affirmé deux fois : le `h-8 w-8` « ne s'applique pas, c'est antérieur à moi, ne
+pas y toucher ». ⛔ **Faux**, et c'est le même défaut de référence que `git show main:`
+(§ 16.6), déplacé d'un cran.
+
+- La **mesure** était juste : sur notre fichier, `w-10` est en dur et gagne ; mon serveur
+  de dev local servait ce fichier-là, donc le rond faisait bien 40 px.
+- La **conclusion** parlait d'autre chose : du composant « en général », c'est-à-dire de
+  la production, où il n'y a plus de `w-10`.
+
+⭐⭐ **Un rendu LOCAL ne dit rien de la production quand la branche a divergé.** Le hash
+du blob prouve que le code testé est le code commité ; il ne prouve pas que c'est le
+**bon** code. Les deux questions sont distinctes et il faut les poser toutes les deux.
+⚠️ Et le pire était le conseil qui en découlait — « ne pas y toucher, ça changerait une
+mise en page que Frédéric voit depuis des semaines ». Ce qu'il voit depuis le 24/11,
+c'est un mot coupé.
+
+## 18.4 ✅ LES CINQ CAS, vus à l'écran sur la bonne base
+
+| cas | ce que chaque bouton sert |
+|---|---|
+| les deux formats · `trigo_equation_cos` | pastille « Vidéo » **entière, 100 px** → le COURS · case 18×28 → le SHORT |
+| **short seul** · `entier_nombre_premier` (3e) | **UN** bouton, `/video/bases-nombres-premiers-short`. La garde `v.url !== video.url` tient : pas de doublon sur les 43 |
+| paysage seul · `exp_definition` | **UN** bouton. ⭐ Son parent est le conteneur de la page, **pas le `<span>`** : `if (!short) return principal` rend bien le DOM d'avant |
+| français 5e | 0 lien vidéo. ⚠️ Témoin faible : le français et l'anglais n'ont **aucune** micro-vidéo, donc il prouve que le composant rend `null` proprement, rien de plus |
+| mode complet | les deux boutons alignés ; la pastille coupée **comme en production**, inchangée |
+
+⛔ Aucun short derrière un bouton de cours, sur aucun des cinq.
+
+⚠️ **Une `SyntaxError` dans la console du serveur de dev — et elle n'est pas du
+changement.** Tracée avant de commiter : le fichier remis à la version **vierge**
+d'`origin/main` la produit aussi, et la **production ne l'a pas**. Origine inconnue, non
+cherchée plus loin, à signaler à qui tient le serveur de dev. ⭐ Une erreur console qui
+apparaît pendant qu'on modifie un fichier n'est pas une erreur causée par la
+modification : le contrôle, c'est de remettre la version vierge et de regarder.

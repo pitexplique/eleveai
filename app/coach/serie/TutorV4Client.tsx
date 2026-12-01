@@ -3056,7 +3056,6 @@ function handleInputKeyDown(
                     classe={classe}
                     microId={currentQuestion.microId}
                     notionId={currentQuestion.notionId}
-                    className="h-8 w-8"
                   />
                   <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
                     {stars(currentQuestion.meta.starLevel)}

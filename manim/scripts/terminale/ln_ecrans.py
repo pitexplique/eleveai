@@ -117,6 +117,52 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
     # (U+2265), qui se rendent. ⚠️ « ≠ », « ∞ », « ℝ », « √ » et « ⟹ » sont vérifiés bons.
     GLYPHES_INTERDITS = {"⩽": "≤", "⩾": "≥"}
 
+    # ── LA RESPIRATION APRÈS LA VOIX (30/11/2026) ───────────────────────────
+    #
+    # ⭐ LA DÉCISION EST DE FRÉDÉRIC, et elle est simple : « oui, PARTOUT ». La même
+    # marge allongée sur les 126 écrans de la série, pas une marge par type d'écran.
+    # Mesure qui la motive : sur 126 écrans, 108 se fermaient entre 0,2 et 0,6 s après
+    # la dernière syllabe — le temps de reconnaître un texte, jamais celui de le relire.
+    #
+    # ⛔⛔ ET LE « UN SEUL ENDROIT » ÉVIDENT ÉTAIT UN PIÈGE, MESURÉ LE 30/11. La consigne
+    # reçue disait « la valeur par défaut de `attendre_voix`, un seul endroit ». Comptés :
+    # les 12 épisodes et les 2 socles font **90 appels à `attendre_voix`, et les 90
+    # passent un `marge=` explicite** (0,2 · 0,4 · 0,6 · 0,8 · 1,0 · 1,2 · 1,4 · 1,5).
+    # ZÉRO appel prend le défaut. Changer le défaut n'aurait rien allongé du tout — et
+    # rien ne l'aurait dit : les douze films seraient sortis identiques, la mesure de
+    # lecture aurait redonné les mêmes 16 blocs, et on aurait cherché l'erreur ailleurs.
+    # ⛔ Deuxième raison de ne pas y toucher : ce défaut vit dans
+    # `manim/gabarit_seconde.py`, dont héritent TOUTES les séries — dont la série
+    # sinus-cosinus qui rend ses HD en ce moment. Un film validé aurait changé de durée.
+    #
+    # ⭐⭐ D'OÙ LE MÉCANISME : on n'écrase pas le défaut, on AJOUTE à ce qui est demandé.
+    # Chacun des 90 appels garde sa marge propre — la respiration d'un écran de question
+    # (0,2) n'est pas celle de la page d'abonnement (1,4), et c'était voulu — et tous
+    # gagnent exactement la même chose. « Partout » devient alors vérifiable : au dry
+    # run, l'écran n° k d'un paysage doit démarrer (k−1) × RESPIRATION plus tard.
+    #
+    # ⭐⭐ LA VALEUR SORT D'UN ÉCART MESURÉ, PAS D'UN GOÛT. Pour chacun des 16 blocs
+    # au-dessus de 3,0 mots/s, le temps qu'il lui manque vaut `mots/3,0 − temps à
+    # l'écran`. Les 16 se rangent en deux familles séparées par un vrai vide :
+    #   · HUIT blocs à qui il manque de 0,06 à 0,49 s — il leur manque du TEMPS ;
+    #   · HUIT blocs à qui il manque de 0,93 à 3,40 s — ils sont trop DENSES.
+    # Tout nombre entre 0,49 et 0,93 corrige exactement les mêmes huit. On se pose donc
+    # au MILIEU de ce vide, 0,7 — la règle qui avait déjà fixé le seuil de 3,0 mots/s :
+    # un réglage collé à un bord bascule au premier cas limite.
+    # ⛔ ET CE QU'ELLE NE PEUT PAS FAIRE, écrit ici pour qu'on ne le redemande pas : les
+    # huit blocs denses ne passent qu'à 3,40 s de respiration, soit **+51 s par paysage
+    # et +20 s par short**. Ce n'est plus une respiration, c'est un autre film. Leur
+    # levier est le repère ou le découpage du bloc, qui ne coûte AUCUNE seconde.
+    RESPIRATION = 0.7
+
+    def attendre_voix(self, marge=0.7):
+        """La marge demandée, plus la respiration de la série. Voir le bloc au-dessus.
+
+        ⚠️ `marge` garde le défaut du gabarit (0,7) : aucun appel de la série ne
+        l'utilise, mais un futur appel sans argument ne doit pas sauter la respiration.
+        """
+        super().attendre_voix(marge=marge + self.RESPIRATION)
+
     def t(self, texte, fs=36, color=WHITE, larg=None):
         for mauvais, bon in self.GLYPHES_INTERDITS.items():
             if mauvais in texte:
@@ -487,16 +533,41 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
         sg = VGroup(*[self.t(s, 30, VERT_OK if s == "+" else ROUGE_ERREUR)
                       .move_to(P((xs[i] + xs[i + 1]) / 2, y_s)) for i, s in enumerate(signes)])
 
+        # ⛔⛔ L'ECART DE 0,42 ETAIT CONSTANT, LA LARGEUR DES VALEURS NE L'EST PAS.
+        # Les fleches partaient toujours a 0,42 du bord de colonne, quelle que soit la
+        # valeur ecrite la. Pour « 0 » ou « -1 » (demi-largeur ~ 0,10) c'est large ;
+        # pour « 1+ln 2 » (demi-largeur ~ 0,55) la pointe rouge mordait sur le « 1 »
+        # et la queue verte partait du « 2 ». Mesure sur la planche de E6 `02-idee` le
+        # 30/11 : des pixels PARTAGES entre la pointe et le chiffre.
+        # ⭐⭐ C'est la troisieme fois du jour, sous une troisieme robe : un ecart
+        # ABSOLU en face d'un objet dont la taille ne l'est pas (§ 19.6 pour la police
+        # d'etiquette, § 23 pour la place sur l'axe). ⛔ La regle : un garde-fou de
+        # placement se calcule sur la TAILLE MESUREE de ce qu'il doit eviter.
+        # ⭐ On construit donc les valeurs d'ABORD, et chaque fleche s'ecarte de la
+        # demi-largeur reelle de ses deux voisines, sans jamais descendre sous 0,42.
         fleches, bouts = VGroup(), VGroup()
+        ys, par_colonne = {}, {}
         for i, (a, b) in enumerate(valeurs):
             monte = signes[i] == "+"
             ya, yb = (y_f - 0.42, y_f + 0.42) if monte else (y_f + 0.42, y_f - 0.42)
-            fleches.add(Arrow(P(xs[i] + 0.42, ya), P(xs[i + 1] - 0.42, yb),
+            ys[i] = (ya, yb)
+            par_colonne[i] = self.t(a, 24).move_to(P(xs[i] - 0.02, ya))
+            if i == len(valeurs) - 1:
+                par_colonne[i + 1] = self.t(b, 24).move_to(P(xs[i + 1] + 0.02, yb))
+        for k in sorted(par_colonne):
+            bouts.add(par_colonne[k])
+
+        # la place que la valeur de la colonne k occupe de part et d'autre du bord
+        def _degage(k):
+            t = par_colonne.get(k)
+            return 0.42 if t is None else max(0.42, t.width / 2 + 0.12)
+
+        for i, (a, b) in enumerate(valeurs):
+            monte = signes[i] == "+"
+            ya, yb = ys[i]
+            fleches.add(Arrow(P(xs[i] + _degage(i), ya), P(xs[i + 1] - _degage(i + 1), yb),
                               buff=0, stroke_width=3, max_tip_length_to_length_ratio=0.12,
                               color=VERT_OK if monte else ROUGE_ERREUR))
-            bouts.add(self.t(a, 24).move_to(P(xs[i] - 0.02, ya)))
-            if i == len(valeurs) - 1:
-                bouts.add(self.t(b, 24).move_to(P(xs[i + 1] + 0.02, yb)))
 
         g = VGroup(traits, tetes, cases, sg, fleches, bouts)
         self.sans_audit(g)
@@ -593,23 +664,92 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
         bissectrice restent à l'écran, sans un mot. Mesuré sur `04b-reponse`, où les
         trois blocs de la réponse s'écrivaient par-dessus les courbes de la question.
         ⭐ `self.play(*self.m_effacer(M))` efface ce qu'il faut, et seulement ce qui est
-        effectivement à l'écran."""
-        return [FadeOut(m) for m in (M.ax, M.etiq, M.bis, M.exp, M.ln)
-                if m in self.mobjects]
+        effectivement à l'écran.
+
+        ⛔⛔ ET ELLE OUBLIAIT LES ÉTIQUETTES — c'était le piège n° 1 du § 19.6,
+        diagnostiqué le 29/11 et laissé en l'état. Les noms de courbe posés par
+        `m_etiq_courbe`, les valeurs de `m_valeur_axe`, les points de `m_pt_nomme` ne
+        sont enfants NI de `ax` NI de `etiq` : ce sont des objets de scène à part, et
+        ils survivaient à l'effacement. Mesuré le 30/11 sur la planche de **E4
+        `04b-reponse`** : un « ln » bleu orphelin flottait sous « on repasse par
+        l'exponentielle », l'écran de réponse ayant effacé le repère de sa question
+        mais pas son nom de courbe. E5 le contournait à la main
+        (`FadeOut(etiq_ln)`), E4 non — et **un contournement par épisode est un
+        contournement qu'un épisode oubliera**.
+        ⭐ Le registre `M.etiquettes` les connaît toutes : on l'efface avec le reste.
+        ⚠️ Les graduations d'axe y sont aussi, mais elles sont ENFANTS de `M.etiq` et
+        ne paraissent donc pas dans `self.mobjects` : le test les écarte de lui-même,
+        et elles partent avec leur parent."""
+        objets = [M.ax, M.etiq, M.bis, M.exp, M.ln] + list(getattr(M, "etiquettes", []))
+        vus, sortie = set(), []
+        for m in objets:
+            if id(m) in vus or m not in self.mobjects:
+                continue
+            vus.add(id(m))
+            sortie.append(FadeOut(m))
+        return sortie
 
     def m_etiq_courbe(self, M, quoi="exp", fs=28):
         """Le nom d'une courbe, posé sur elle. ⛔ Sans ça, deux courbes de couleurs
         différentes restent deux courbes de couleurs différentes : l'élève doit
-        pouvoir les NOMMER."""
+        pouvoir les NOMMER.
+
+        ⛔⛔ ELLE NE CONSULTAIT PAS LE REGISTRE, ET C'ÉTAIT LE PIÈGE n° 2 DU § 19.6 —
+        diagnostiqué le 29/11, non corrigé, et il a mordu une SECONDE fois. Il avait
+        coûté E5 `07b` (« (1 ; 0) » collé à « ln ») ; mesuré le 30/11, il coûtait
+        aussi E1 `07-question`, où « exp » s'écrivait PAR-DESSUS l'axe des ordonnées
+        et sa graduation « 3 » — on lisait « 3exp ».
+        ⭐⭐ ET LE MÉCANISME MÉRITE D'ÊTRE NOMMÉ, parce qu'il reviendra : la taille
+        d'une étiquette est ABSOLUE (fs=28), celle de la figure ne l'est pas. Le même
+        placement qui dégage l'axe sur un repère `cote=4,9` tombe dessus sur un
+        repère `cote=3,6` — et la série a des repères de 2,9 à 4,9. Un placement
+        FIXE ne peut donc pas être juste partout : il faut mesurer.
+        ⛔ Et c'est invisible partout ailleurs : on est DANS le cadre (donc `BORDS`
+        se tait), et les graduations ne passaient pas par le registre de la scène
+        (donc `SERRE` se tait aussi). Seul le zoom le sortait — la vignette de
+        planche ne le montre pas, et cet écran-là est un écran de QUESTION, que la
+        planche ne montre JAMAIS.
+        ⭐ Le remède est celui des deux voisines (`m_pt_nomme`, `m_valeur_axe`) : on
+        ESSAIE des places, on garde la première qui est dans le cadre et ne chevauche
+        rien, et on s'INSCRIT au registre. Troisième garde-fou du même socle remis à
+        la rigueur des deux autres.
+        ⚠️ L'ordre des essais garde la place habituelle EN PREMIER : sur un repère
+        pleine taille, rien ne bouge, et les planches déjà regardées restent vraies.
+        """
         if quoi == "exp":
             x = min(1.15, M.x_exp)
+            ancre = M.ax.c2p(x, float(np.exp(x)))
             t = self.t("exp", fs, ORANGE_RETENUE)
-            t.next_to(M.ax.c2p(x, float(np.exp(x))), LEFT, buff=0.14)
+            # la place habituelle d'abord, puis l'autre côté de la courbe, puis plus loin
+            # ⭐ `UP + RIGHT` AVANT `UP`, ET C'EST LA LEÇON « CHANGER DE PLACE, PAS
+            # DÉPLACER UN PEU ». Premier jet : `[LEFT, UP, …]`. Sur E1 `07-question`
+            # la place habituelle est prise par la graduation « 3 », donc l'essai
+            # retenu était `UP` — juste au-dessus du point d'ancrage, c'est-à-dire
+            # SUR la courbe, que le nom traversait entre le « x » et le « p ».
+            # ⚠️ Ça restait lisible (c'est le cas que `_lisible` est fait pour tenir :
+            # un texte sur un TRAIT), mais c'est un demi-pas, pas une place : la
+            # diagonale sort du couloir de la courbe d'un coup.
+            essais = [LEFT, UP + RIGHT, RIGHT, UP, LEFT * 2.0, (UP + RIGHT) * 1.9]
+            buff = 0.14
         else:
             x = min(M.vmax - 0.35, 3.4)
+            ancre = M.ax.c2p(x, float(np.log(x)))
             t = self.t("ln", fs, BLEU_CALCUL)
-            t.next_to(M.ax.c2p(x, float(np.log(x))), DOWN + RIGHT, buff=0.10)
-        return self._lisible(t)
+            essais = [DOWN + RIGHT, DOWN, RIGHT, UP + RIGHT, (DOWN + RIGHT) * 1.9]
+            buff = 0.10
+        t = self._lisible(t)
+        for d in essais:
+            t.next_to(ancre, d, buff=buff)
+            if self._dans_cadre(t) and not self._chevauche(M, t):
+                break
+        else:
+            # ⛔ Aucune place libre : on le DIT. Un placement qu'on sait mauvais et
+            # qu'on pose quand même en silence est exactement ce qui a coûté les deux
+            # défauts ci-dessus. ⭐ La règle de manim/REGLES.md : un garde-fou parle.
+            print(f"RECOUVREMENT etiq_courbe « {quoi} » : aucune des "
+                  f"{len(essais)} places n'est libre sur ce repere (cote reduit ?)")
+        M.etiquettes.append(t)
+        return t
 
     def m_reflechir(self, M, mob):
         """L'image de `mob` par la symétrie d'axe y = x — la VRAIE symétrie, calculée
@@ -692,15 +832,63 @@ class EcransLn(AuditSynchro, MotsCales, Notion6e):
         ⭐ Deux garde-fous du même socle n'avaient pas la même rigueur, et c'est
         toujours le moins rigoureux qui décide de ce qu'on voit à l'écran."""
         color = color or (BLEU_CALCUL if axe == "y" else WHITE)
-        t = self._lisible(self.t(texte, fs, color))
         ancre = M.ax.c2p(v, 0) if axe == "x" else M.ax.c2p(0, v)
+
+        # ⭐⭐ SI L'AXE PORTE DÉJÀ CETTE VALEUR, ON LA RECOLORE AU LIEU D'EN POSER UNE
+        # SECONDE — et c'est la vraie cause du défaut, pas le placement.
+        # Mesuré le 30/11 : sur les 8 appels de la série, **6 n'obtiennent pas leur
+        # place par défaut et 5 traversent l'axe**. Pour QUATRE d'entre eux, la place
+        # du bas était occupée par la graduation qui porte **le même chiffre** : on
+        # écrivait un « 2 » orange par-dessus la courbe pour désigner une abscisse
+        # que l'axe écrivait déjà en blanc, 0,4 unité plus bas.
+        # ⭐ La règle que le short de E2 avait déjà trouvée à la main (« ⛔ PAS de
+        # `m_valeur_axe(…, 3, "3")` ici : l'axe EST déjà gradué 3 ») devient le
+        # comportement du socle, et elle vaut pour les douze.
+        # ⚠️ L'étiquette recolorée reste celle de l'axe : elle garde la couleur après
+        # l'écran, ce qui est voulu — c'est la valeur qu'on vient de lire.
+        axe_i = 0 if axe == "x" else 1
+        for e in M.etiquettes:
+            if getattr(e, "original_text", "") != texte:
+                continue
+            if abs(e.get_center()[axe_i] - ancre[axe_i]) < 0.28:
+                e.set_color(color)
+                return e
+
+        t = self._lisible(self.t(texte, fs, color))
         # l'ordre d'essai : la place habituelle, puis l'autre côté, puis plus loin
-        essais = ([DOWN, UP, DOWN * 2.1, UP * 2.1] if axe == "x"
-                  else [LEFT, RIGHT, LEFT * 2.1, RIGHT * 2.1])
-        for d in essais:
-            t.next_to(ancre, d, buff=0.16)
+        # ⛔⛔ CHANGER DE CÔTÉ, C'EST CHANGER DE DEMI-PLAN — ET LA COURBE EST DANS
+        # L'AUTRE. Le registre `M.etiquettes` ne contient que des TEXTES ; quand la
+        # place du bas est prise par la graduation, `_chevauche` pousse l'étiquette
+        # vers `UP`, c'est-à-dire du côté où passe la courbe, que RIEN ne surveille.
+        # Mesuré le 30/11 sur E2 `02-idee` : le « 2 » orange s'est écrit SUR la courbe
+        # de ln, à la hauteur ln 2 ≈ 0,69. Lisible (le halo coupe le trait), mais la
+        # courbe y porte une encoche. ⭐ C'est le même accident que `m_etiq_courbe`
+        # (§ 19.6) : une correction qui écarte d'un objet INSCRIT dépose sur un objet
+        # NON INSCRIT. On essaie donc d'abord de glisser LE LONG de l'axe, du même
+        # côté, avant de traverser.
+        # ⛔⛔ ON S'ÉCARTE PERPENDICULAIREMENT À L'AXE, JAMAIS LE LONG. Glisser un
+        # « 2 » de 0,4 vers la droite le ferait désigner une autre abscisse : une
+        # étiquette de valeur qui bouge le long de son axe devient FAUSSE, et c'est
+        # pire qu'un chevauchement. On s'éloigne donc dans la direction qui ne change
+        # pas la valeur désignée, et on ne traverse qu'en dernier recours — de l'autre
+        # côté, c'est le demi-plan des COURBES, que le registre ne surveille pas.
+        # ⚠️ `DOWN * 2.1` ne servait à rien : `next_to` ne multiplie que le `buff`
+        # (0,16 → 0,34), soit 2 mm. L'écart est donc écrit en clair.
+        ECART_2E = 0.46 if axe == "x" else 0.62
+        d1, d2 = (DOWN, UP) if axe == "x" else (LEFT, RIGHT)
+        essais = [(d1, 0.16), (d1, 0.16 + ECART_2E), (d2, 0.16), (d2, 0.16 + ECART_2E)]
+        for i, (d, b) in enumerate(essais):
+            t.next_to(ancre, d, buff=b)
             if self._dans_cadre(t) and not self._chevauche(M, t):
                 break
+        else:
+            i = len(essais) - 1
+        if i:
+            # ⚠️ Un instrument qui dit COMBIEN il a regardé : la place par défaut
+            # n'était pas libre, et on veut savoir laquelle a été prise.
+            print(f"VALEUR-AXE {getattr(self, '_cle_voix', '?')} « {texte} » "
+                  f"essai n° {i + 1}/{len(essais)}"
+                  f"{'  ⚠️ DE L AUTRE COTE DE L AXE' if i >= 2 else ''}", flush=True)
         M.etiquettes.append(t)
         return t
 

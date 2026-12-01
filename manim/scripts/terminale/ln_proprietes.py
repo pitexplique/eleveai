@@ -59,6 +59,9 @@ LN = lambda x: float(np.log(x))
 class LnProprietes(EcransLn):
     nom_voix = "terminale-ln-proprietes"
 
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "ln_proprietes_marques.json"
+
     # ── 00 ──────────────────────────────────────────────────────────────────
 
     def page_de_garde(self):
@@ -283,7 +286,17 @@ class LnProprietes(EcransLn):
         m2 = self.gauche(self.lettres(self.t("2 ln 3 ≈ 2,20 : c'est ln 9, pas ln 8",
                                              28, ROUGE_ERREUR)), -2.90, xmax=6.1)
         self.play(FadeIn(m2))
-        self.attendre_voix(marge=0.5)
+        # ⭐ MARGE ALLONGEE DE +2.4 s LE 30/11, POUR LE TEMPS DE LECTURE.
+        # Ce bloc de 12 mots tenait 2.32 s a l'ecran, soit 5.16 mots/s —
+        # au-dessus du seuil de 3,0 de `temps-de-lecture-logarithme.py`. Il en
+        # tient 4.72 maintenant, soit 2.54 mots/s.
+        # ⛔⛔ ON ALLONGE LE TEMPS, ON NE RACCOURCIT PAS LE TEXTE : ce matin, sur
+        # cette serie, 616 mots sur 1 431 ont ete coupes pour tenir une duree, et
+        # le domaine `]0 ; +oo[` a disparu d'un ENONCE sans qu'un instrument le voie.
+        # ⭐ Et c'est la marge de l'ECRAN, pas un repere avance : deplacer le repere
+        # aurait coute zero seconde mais risquait un `AUDIT-AVANCE`, et c'est tres
+        # exactement le remede qui avait cree ce defaut-la au § 12.4.
+        self.attendre_voix(marge=2.9)
 
     # ── 05 ──────────────────────────────────────────────────────────────────
 
@@ -340,7 +353,12 @@ class LnProprietes(EcransLn):
         self.lettres(b2)
         self.play(FadeIn(b2))
 
-        self.au_fin("vaut environ 1,79")
+        # ⛔⛔ « vaut environ 1,79 » est dit DEUX FOIS dans ce clip (pos 249 pour
+        # ln 2 + ln 3, pos 400 pour ln 6). `au_fin` resout par `find` : la PREMIERE.
+        # Elle est la bonne ici, par chance -- mais un mot change dans la voix et le
+        # repere part sur l autre. L extrait est donc rendu UNIQUE. Aucun mot de voix
+        # touche. (Trouve par manim/poste2/reperes-logarithme.py, pas a la relecture.)
+        self.au_fin("logarithme de 3 vaut environ 1,79")
         self.play(Create(B.h_b), run_time=0.4)
         copie = B.h_a.copy()
         self.add(copie)
@@ -378,9 +396,24 @@ class LnProprietes(EcransLn):
         t0 = self.renderer.time
         enonce, choix, kw, _ = Q07
         tete, q, cartes, pause, rebours = self.q_tete(
-            [self.t(s, kw.get("fs_enonce", 32)) for s in enonce],
+            [self.lettres(self.t(s, kw.get("fs_enonce", 32))) for s in enonce],
             [c[0] if len(c) == 1 else self.choix2(*c) for c in choix],
             **{k: v for k, v in kw.items() if k != "fs_enonce"})
+        # ⚠️ LES DEUX DERNIERS FAUX POSITIFS D'AUDIT DE LA SERIE, et ils ont la meme
+        # cause : un NUMERATEUR que la voix ne lit pas comme un chiffre. L'ecran ecrit
+        # « ln(1/5) » et « 1/ln 5 » ; la voix dit « logarithme de un cinquieme » et
+        # « l'inverse de logarithme de 5 ». Le « 1 » n'est donc nulle part dans le
+        # texte, et AUDIT=1 le signalait ABSENT. `lettres()` est exactement fait pour
+        # ca : un nombre que la voix dit en toutes lettres et que l'ecran ecrit en
+        # chiffres.
+        # ⛔ LA CARTE SE TROUVE PAR SON TEXTE, JAMAIS PAR SON INDICE : la place de la
+        # bonne reponse est TIREE (§ 7.2), donc `cartes[0]` n'est pas la carte A d'un
+        # rendu a l'autre. Marquer un indice marquerait une carte au hasard.
+        # ⭐ Et on ne marque QUE celle-la : passer tout le groupe `cartes` a `lettres`
+        # eteindrait aussi le controle des « 5 », que la voix dit bien en chiffres.
+        for f in cartes.get_family():
+            if getattr(f, "text", None) and "1/ln" in f.text:
+                self.lettres(f)
         self.play(FadeIn(tete), run_time=0.3)
         self.play(FadeIn(q, shift=UP * 0.15), run_time=0.4)
         self.q_montrer_choix(cartes)

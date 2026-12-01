@@ -83,6 +83,9 @@ PISTE_L = PISTE_D - PISTE_G
 class LnLimite(EcransLn):
     nom_voix = "terminale-ln-limite"
 
+    # WAV et marques faits le 29/11/2026, -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "ln_limite_marques.json"
+
     # ── 00 ──────────────────────────────────────────────────────────────────
 
     def page_de_garde(self):
@@ -273,7 +276,17 @@ class LnLimite(EcransLn):
         r2 = self.lettres(self.t("les miroirs de    eˣ/x → +∞    et    x eˣ → 0", 30,
                                  ORANGE_RETENUE, larg=11.2))
         self.play(FadeIn(r2.move_to(P(-0.4, -2.05))))
-        self.attendre_voix(marge=0.5)
+        # ⭐ MARGE ALLONGEE DE +1.9 s LE 30/11, POUR LE TEMPS DE LECTURE.
+        # Ce bloc de 11 mots tenait 2.41 s a l'ecran, soit 4.56 mots/s —
+        # au-dessus du seuil de 3,0 de `temps-de-lecture-logarithme.py`. Il en
+        # tient 4.31 maintenant, soit 2.55 mots/s.
+        # ⛔⛔ ON ALLONGE LE TEMPS, ON NE RACCOURCIT PAS LE TEXTE : ce matin, sur
+        # cette serie, 616 mots sur 1 431 ont ete coupes pour tenir une duree, et
+        # le domaine `]0 ; +oo[` a disparu d'un ENONCE sans qu'un instrument le voie.
+        # ⭐ Et c'est la marge de l'ECRAN, pas un repere avance : deplacer le repere
+        # aurait coute zero seconde mais risquait un `AUDIT-AVANCE`, et c'est tres
+        # exactement le remede qui avait cree ce defaut-la au § 12.4.
+        self.attendre_voix(marge=2.4)
 
     # ── 04 · question 1 ─────────────────────────────────────────────────────
 
@@ -315,7 +328,11 @@ class LnLimite(EcransLn):
         self.q_reponse(cartes, 1, pause, rebours)
         # ⛔ § 12.1 : commentaire à GAUCHE, la colonne est aux cartes. Et le miroir de
         # la question s'efface — son étiquette de courbe COMPRISE.
-        self.play(*self.m_effacer(M), FadeOut(etiq_ln), run_time=0.3)
+        # ⭐ Le `FadeOut(etiq_ln)` à la main a été RETIRÉ le 30/11 : `m_effacer` efface
+        # désormais tout le registre `M.etiquettes`. Le garder ferait deux animations
+        # sur le même objet dans un seul `play`. ⚠️ `etiq_ln` reste un paramètre de la
+        # méthode : la question le rend, et c'est elle qui le pose.
+        self.play(*self.m_effacer(M), run_time=0.3)
 
         # ⛔⛔ `xmax = 1,9`, ET C'EST LA MOITIÉ MANQUANTE DU § 12.1. « Le commentaire va
         # à gauche » ne suffit pas : `gauche()` ne borne que ce qui DÉPASSE son `xmax`,
@@ -399,7 +416,17 @@ class LnLimite(EcransLn):
         s2 = self.t("la racine est déjà très lente — ln est encore plus lent qu'elle",
                     30, JAUNE_TITRE, larg=11.4)
         self.play(FadeIn(s2.move_to(P(-0.4, -2.05))))
-        self.attendre_voix(marge=0.5)
+        # ⭐ MARGE ALLONGEE DE +1.9 s LE 30/11, POUR LE TEMPS DE LECTURE.
+        # Ce bloc de 13 mots tenait 3.25 s a l'ecran, soit 4.00 mots/s —
+        # au-dessus du seuil de 3,0 de `temps-de-lecture-logarithme.py`. Il en
+        # tient 5.15 maintenant, soit 2.52 mots/s.
+        # ⛔⛔ ON ALLONGE LE TEMPS, ON NE RACCOURCIT PAS LE TEXTE : ce matin, sur
+        # cette serie, 616 mots sur 1 431 ont ete coupes pour tenir une duree, et
+        # le domaine `]0 ; +oo[` a disparu d'un ENONCE sans qu'un instrument le voie.
+        # ⭐ Et c'est la marge de l'ECRAN, pas un repere avance : deplacer le repere
+        # aurait coute zero seconde mais risquait un `AUDIT-AVANCE`, et c'est tres
+        # exactement le remede qui avait cree ce defaut-la au § 12.4.
+        self.attendre_voix(marge=2.4)
 
     # ── 06 ──────────────────────────────────────────────────────────────────
 
