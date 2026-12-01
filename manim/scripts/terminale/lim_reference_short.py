@@ -1,0 +1,174 @@
+# lim_reference_short.py
+# EleveAI — Maths Tle spé — SHORT « Deux fois plus loin, quatre fois plus petit »
+# (9:16), ceinture BLANCHE. Micro : limite_fonction_reference. Renvoie vers
+# `terminale-lim-reference`.
+#
+# 6 clips : 00-accroche · 01-image · 02-question · 02b-reponse · 03-commentaire ·
+# 04-abonne. Socle : manim/scripts/terminale/lim_ecrans_short.py.
+#
+# ⭐⭐ LE PAYSAGE FAIT MARCHER LE POINT SUR 1/x, CE SHORT LE FAIT SUR 1/x² — et c'est
+# la règle du manifeste : le paysage ne rejoue jamais l'exemple de son short. Le
+# paysage construit le couloir depuis le gâteau ; ici la même limite arrive quatre
+# fois plus vite, et c'est tout le propos. Un short, une idée.
+# ⚠️ Et la question ne porte PAS sur 1/x², justement parce que la figure donnerait sa
+# réponse : le couloir y est dessiné. Elle porte sur x² en −∞, qui exerce la SEULE
+# chose que le catalogue du paysage énonce sans jamais l'appliquer — un carré garde sa
+# limite en +∞ quand on part de l'autre côté.
+#
+# ⛔⛔ LES QUATRE PIÈGES DU 9:16, payés d'avance par les séries précédentes :
+#   1. le rendu `-ql` doit porter `-r 480,854` (c'est `dry-limites.sh` qui le pose) :
+#      sinon la toile fait 854 de LARGE sur 480 de haut, le repère devient une ellipse
+#      ET LE RENDU RÉUSSIT ;
+#   2. Manim range alors dans `854p15`, pas `480p15` (il nomme d'après la HAUTEUR) ;
+#   3. en 9:16 le cadre fait 4,5 d'unités contre 14,22 en paysage, alors que la HAUTEUR
+#      d'un texte ne change pas : un texte y occupe trois fois plus de largeur
+#      relative. ⭐ Donc un short ne met pas sa légende DANS la figure, il la met
+#      DESSOUS ;
+#   4. ⛔⛔ ET LE PIÈGE PROPRE À CETTE SÉRIE, écrit dans la docstring de `g_marcheur` :
+#      sur un repère de la largeur qu'un short autorise, les DEUX lectures du marcheur
+#      sortent à `essai n° 4/4` avec un `RECOUVREMENT` — aucune des quatre places
+#      n'est libre. ⭐ D'où `lire=False` : le point marche, et ce sont la VOIX et la
+#      légende du dessous qui disent les valeurs. ⛔ Un marcheur qui lit les deux axes
+#      ici sortirait une figure illisible, et le socle l'aurait dit.
+#
+# ⚠️ Bonne réponse : C (§ 4.5 de REPRISE-limites-terminale.md).
+#
+# Rendu : MEDIA_SUFFIXE=-a bash manim/poste2/dry-limites.sh s1
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import numpy as np
+
+from manim import *
+
+from lim_ecrans_short import EcransLimShort, P
+from charte import *
+
+# ⚠️ L'ÉNONCÉ TIENT SUR UNE SEULE LIGNE, ET C'EST UNE CONTRAINTE DE PLACE MESURÉE,
+# pas un choix de style : en 9:16 la pile « entête + énoncé + trois cartes » descend
+# vite, et les deux blocs de la réponse se posent SOUS les cartes. Un énoncé sur deux
+# lignes pousse le bas des cartes de 0,5 et le second bloc tombe sur Ti-Margo
+# (y = −3,45). ⛔ On ne raccourcit pas le texte pour autant : il dit mot pour mot ce
+# que la voix dit, et c'est la POLICE qui s'ajuste (24,9 px mesurés contre 28).
+Q02 = (["La limite de x² en −∞ vaut :"],
+       [("−∞, parce que", "x est négatif"), ("0, les signes", "s'annulent"),
+        ("+∞",)],
+       {}, "C")
+
+INV2 = lambda x: 1.0 / (float(x) * float(x))
+
+
+class LimReferenceShort(EcransLimShort):
+    nom_voix = "terminale-lim-reference-short"
+
+    # ⏳ Pas de WAV : la bannière de `dire()` annonce le repli à chaque rendu.
+    fichier_marques = None
+
+    def construct(self):
+        # ── 00 · l'accroche ────────────────────────────────────────────────
+        self.ouvrir("00-accroche")
+        # ⚠️ TITRE COURT, ET C'EST MESURÉ : `entete` borne à LARG = 3,90, donc une
+        # question de 44 caractères y tomberait à 17 px. ⭐ Et il ne contient pas la
+        # réponse de la question-pause (+∞).
+        self.entete("Où va 1/x² ?", fs=34)
+        self.au_mot("où elle va quand x s'en va")
+        self.play(FadeIn(self.para([("Une fonction,", WHITE),
+                                    ("un seul nombre :", WHITE),
+                                    ("où elle VA", JAUNE_TITRE),
+                                    ("quand x s'en va loin", JAUNE_TITRE)], 0.7,
+                                   fs=38), shift=UP * 0.15), run_time=0.6)
+        self.attendre_voix(marge=0.4)
+
+        # ── 01 · l'image : le marcheur, puis le couloir ────────────────────
+        self.ouvrir("01-image")
+        # ⚠️ Centre et côté CHOISIS POUR LE 9:16 : la marge utile est x ∈ [−2,115 ;
+        # 2,115], le badge des ceintures descend à y ≈ 2,60, et la légende a besoin de
+        # la bande du dessous. ⚠️ Le tracé démarre à x = 1 : 1/x² explose en 0, et le
+        # garde `HORS-FENETRE` du socle crierait, à juste titre.
+        G = self.graphe(INV2, (-1.5, 11.0, 5), (-0.15, 1.15, 0.5),
+                        centre=(0.0, 0.45), w=3.4, h=2.7,
+                        grad_x=(1, 5, 10), grad_y=(1,), trace=(1.0, 11.0))
+        self.add(G.ax, G.etiq)
+
+        self.au_mot("Voici la courbe de 1 sur x au carré")
+        self.play(Create(G.cf), run_time=0.7)
+        self.add(self.g_etiq_courbe(G, "1/x²", x=3.2, fs=22))
+        # ⛔ `lire=False` : voir le piège n° 4 de l'en-tête. Et on ajoute l'objet
+        # RENDU (`M`), pas ses morceaux.
+        M = self.g_marcheur(G, [1.0, 2.0, 3.0, 10.0], lire=False)
+        self.play(FadeIn(M), run_time=0.4)
+
+        self.au_fin("elle vaut un quart")
+        self.play(*M.vers(2.0, run_time=0.6))
+        self.au_fin("un neuvième")
+        self.play(*M.vers(3.0, run_time=0.6))
+        self.au_fin("un centième")
+        self.play(*M.vers(10.0, run_time=0.7))
+
+        # ⭐⭐ LE COULOIR AMBRE, et il n'est dessiné qu'à partir de x = 5 : c'est ce
+        # qui fait voir « à partir d'un moment, elle ne le quitte plus ».
+        self.au_mot("Regarde la bande ambre")
+        self.play(FadeIn(self.g_couloir(G, 0.0, 0.09, depuis=5.0)), run_time=0.5)
+        # ⭐ LA LÉGENDE EST SOUS LA FIGURE, pas dedans (piège n° 3 du 9:16).
+        g = self.para([("elle entre dans la bande", ORANGE_RETENUE),
+                       ("et elle n'en sort plus", ORANGE_RETENUE)], -1.75, fs=28)
+        self.play(FadeIn(g, shift=UP * 0.12), run_time=0.5)
+
+        self.au_fin("plus l'infini vaut 0")
+        g2 = self.para([("1/x²  →  0", VERT_OK), ("quand x → +∞", VERT_OK)], -2.80,
+                       fs=28)
+        self.lettres(g2)
+        self.play(FadeIn(g2), run_time=0.4)
+        self.attendre_voix(marge=0.4)
+
+        # ── 02 · la question ───────────────────────────────────────────────
+        self.ouvrir("02-question")
+        t0 = self.renderer.time
+        enonce, choix, kw, _ = Q02
+        tete, q, cartes, pause, rebours = self.q_tete(
+            [self.lettres(self.t(s, 28, larg=None)) for s in enonce],
+            [c[0] if len(c) == 1 else self.choix2(*c) for c in choix], **kw)
+        self.play(FadeIn(tete), run_time=0.3)
+        self.play(FadeIn(q, shift=UP * 0.12), run_time=0.4)
+        self.q_montrer_choix(cartes)
+        self.q_pause(pause, rebours, "02", t0, "C")
+
+        # ── 02b · la réponse ───────────────────────────────────────────────
+        self.dire("02b-reponse")
+        self.q_reponse(cartes, 2, pause, rebours)
+        # ⛔⛔ ON NE DEVINE PAS LA COTE DE LA BANDE LIBRE : elle est MESURÉE sur la
+        # pile de cartes que `q_tete` vient de poser. Six des douze défauts visuels de
+        # la série voisine venaient d'un nombre écrit à la main là où il fallait
+        # interroger le mobject — et trois de ses shorts portaient le commentaire
+        # « sa cote est mesurée sur la pile de cartes », alors qu'elle ne l'était pas.
+        bas = min(float(c.get_bottom()[1]) for c in cartes)
+        self.au_fin("fait plus un million")
+        g1 = self.para([("(−10)² = +100", VERT_OK),
+                        ("(−1 000)² = +1 000 000", VERT_OK)], bas - 0.62, fs=26)
+        self.lettres(g1)
+        self.play(FadeIn(g1), run_time=0.4)
+        self.au_fin("x au carré part vers plus l'infini")
+        g2 = self.para([("un carré est TOUJOURS positif", JAUNE_TITRE)],
+                       bas - 1.35, fs=24)
+        self.play(FadeIn(g2), run_time=0.4)
+        # ⚠️ Mesure permanente, en minuscules A DESSEIN : un marqueur ancré en
+        # majuscules serait une famille non déclarée dans `dry-limites.sh`, et le
+        # garde n° 3 crierait. C'est le seul instrument qui regarde si le dernier
+        # bloc reste au-dessus de Ti-Margo — le garde `BAS` du socle vit dans
+        # `sous()`, et AUCUN bloc de short n'y passe.
+        print(f"  mesure s1 : bas des cartes = {bas:.2f}, bas de g2 = "
+              f"{float(g2.get_bottom()[1]):.2f} "
+              f"(Ti-Margo centre a -3.45)", flush=True)
+        self.attendre_voix(marge=0.4)
+
+        # ── 03 · le commentaire ────────────────────────────────────────────
+        self.commentaire("03-commentaire",
+                         [("Et une autre :", WHITE),
+                          ("1/x³ en +∞", BLEU_CALCUL),
+                          ("ça fait combien ?", JAUNE_TITRE)], y=1.3, fs=32)
+
+        # ── 04 · l'abonnement ──────────────────────────────────────────────
+        self.fin_short()

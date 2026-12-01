@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Une fonction, un seul nombre : l'endroit où elle va quand x s'en va très loin. Celle-là, c'est 1 sur x au carré, et elle y va encore plus vite que les autres.",
+  "01-image": "Voici la courbe de 1 sur x au carré, en bleu, et je fais marcher un point dessus. En 1, la fonction vaut 1. En 2, elle vaut un quart. En 3, un neuvième. En 10, un centième. Le carré au dénominateur écrase tout : deux fois plus loin veut dire quatre fois plus petit. Regarde la bande ambre : la courbe entre dedans, et elle n'en ressort plus. La limite de 1 sur x au carré quand x tend vers plus l'infini vaut 0, comme celle de 1 sur x, mais elle y arrive bien plus vite.",
+  "02-question": "Question ! La limite de x au carré en moins l'infini vaut : A : moins l'infini, parce que x est négatif. B : 0, parce que les signes s'annulent. C : plus l'infini. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C : plus l'infini. Un carré est toujours positif, même quand x est négatif. Moins 10 au carré fait plus 100, et moins 1 000 au carré fait plus un million. Donc quand x part vers moins l'infini, x au carré part vers plus l'infini. La carte A garde le signe de x, mais le carré le perd en route. Et la carte B invente une compensation qui n'existe pas : il n'y a rien à annuler dans un carré.",
+  "03-commentaire": "Et maintenant une autre : 1 sur x au cube quand x tend vers plus l'infini, ça fait combien ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}
