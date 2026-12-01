@@ -76,8 +76,9 @@ export function BandeChiffres() {
  *  VOIR le bilan avant de s'inscrire). Mêmes rubriques que le vrai courriel
  *  (lib/suivi/courriel.ts : « Cette semaine », « À revoir » avec « x justes sur y »,
  *  « Acquis récemment », la notion du jour). ⛔ Un EXEMPLE, écrit comme tel : prénom et
- *  chiffres inventés, jamais présentés comme un vrai élève. */
-function ApercuBilan() {
+ *  chiffres inventés, jamais présentés comme un vrai élève.
+ *  01/12 : aussi montré sur /auth/signin (profil Parent de la colonne droite). */
+export function ApercuBilan() {
   return (
     <div className="mt-3 rounded-xl bg-sky-50 p-3 text-sm text-slate-700 ring-1 ring-sky-200" aria-label="Exemple de bilan de la semaine">
       <p className="flex items-baseline justify-between gap-2">
