@@ -16,6 +16,7 @@ import { CORRECTEURS as asymptotesSymetries } from "./asymptotes-symetries";
 import { CORRECTEURS as gaucheDroiteApproximation } from "./gauche-droite-approximation";
 import { CORRECTEURS as equadiffSecondOrdre } from "./equadiff-second-ordre";
 import { CORRECTEURS as suites } from "./suites";
+import { CORRECTEURS as microsPauvres } from "./micros-pauvres";
 
 export const CORRECTEURS_TLE: CorrecteursMaths = {
   ...integrationParties,
@@ -31,4 +32,5 @@ export const CORRECTEURS_TLE: CorrecteursMaths = {
   ...gaucheDroiteApproximation,
   ...equadiffSecondOrdre,
   ...suites,
+  ...microsPauvres,
 };

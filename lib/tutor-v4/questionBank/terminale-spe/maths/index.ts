@@ -43,6 +43,8 @@ import { concentrationBank } from "./concentration.bank";
 import { integrationPartiesBank } from "./integration-parties.bank";
 import { integralesEncadrementBank } from "./integrales-encadrement.bank";
 import { sinusCosinusBank } from "./sinus-cosinus.bank";
+// 01/12/2026 : gabarits pour les 8 micros qui n'avaient que 10 ou 11 énoncés distincts.
+import { microsPauvresBank } from "./micros-pauvres.bank";
 
 /* ⛔ LA BONNE RÉPONSE S'AFFICHE UNE FOIS (01/12/2026). L'écran de correction
    joint TOUT `expected` par « ou » : on lisait « 0,045 ou 0.045 ou 4,5 % ou
@@ -102,6 +104,7 @@ export const mathsTerminaleSpeQuestionBank: TutorBankItemV4[] = uneReponseAffich
   ...integrationPartiesBank,
   ...integralesEncadrementBank,
   ...sinusCosinusBank,
+  ...microsPauvresBank,
   ...fonctionReciproqueBank,
   ...exposantsFractionnairesBank,
   ...logExpBaseABank,
