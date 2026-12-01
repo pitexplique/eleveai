@@ -2043,3 +2043,146 @@ compter, pas que la garde lit. Et il écrivait ce témoin **dans les vrais journ
    porte un vrai `BAS` et `e1-continuite_reconnaitre` un vrai `RETARD` : posés là, les
    contre-épreuves « journal intact → aucun A CORRIGER » auraient accusé la garde d'un
    cri légitime. Les deux étalons se posent donc sur `e2`.
+
+---
+
+# ⭐⭐ 13. DEUX POINTS DU § 12.4 SONT FERMÉS (01/12, ~14:20)
+
+> ⚠️ **Écrit par la session des WAV**, qui tient le § 11 — pas par celle qui tient le
+> § 12. Les deux ont travaillé en même temps sur des fichiers différents.
+> ⛔ **Ce § est un AJOUT pur** (`cat >>`, qui n'ouvre pas le fichier en lecture) : c'est
+> la seule écriture qui ne peut pas tronquer un fichier qu'une autre session écrit. ⛔ Je
+> n'ai donc **pas** raturé les deux lignes du § 12.4 ci-dessous — les barrer aurait
+> demandé une relecture-réécriture, et c'est exactement le geste qui a coûté 2 605
+> lignes à ce projet.
+
+Le § 12.4 liste encore ces deux lignes comme ouvertes. **Elles ne le sont plus :**
+
+| la ligne du § 12.4 | état | commit |
+|---|---|---|
+| ⏳ « Les 16 blocs d'écart entre les deux modes du temps de lecture » | ✅ **FERMÉ** | `222745c61` |
+| ⏳ « Renommer `--muet`, dont le nom est devenu faux » | ✅ **FERMÉ** | `74ab0db12` |
+
+## 13.1 ✅ LES 16 BLOCS : LA CAUSE, ET POURQUOI ON NE LES A PAS MODÉLISÉS
+
+**La cause, mesurée** : `if fin is None: continue` dans `mesurer`. Le **dernier** écran
+d'un épisode n'a pas de borne de fin — la ligne `ECRAN` suivante n'existe pas — donc ses
+blocs étaient sautés. Les 16 sont exactement les pages d'abonnement : `11-abonne` sur
+les 8 paysages, `04-abonne` sur les 8 shorts, un bloc chacune.
+⛔ Et l'outil **ne le disait pas** : « 0 bloc au-dessus du seuil sur 465 blocs » cachait
+16 blocs jamais regardés.
+
+### ⛔⛔ CE QUE J'AI FAILLI FAIRE, ET L'ÉTALONNAGE QUI L'A ARRÊTÉ
+Les WAV existent depuis ce matin, donc `fin = deb + WAV + marge + RESPIRATION` est
+tentant. ⭐ **Je l'ai étalonnée AVANT de l'utiliser**, contre les **152 écrans dont les
+DEUX bornes existent** :
+
+| écart « prédiction − borne réelle » | min | médiane | max |
+|---|---|---|---|
+| sur 152 écrans | **−5,005 s** | +0,020 s | **+0,370 s** |
+| au-delà de 1 s d'écart | **32 écrans sur 152** (21 %) | | |
+
+La médiane est excellente et la formule est **fausse une fois sur cinq** : un
+`self.play(...)` posé **après** `attendre_voix` allonge l'écran, et la formule ne le voit
+pas. ⛔ Utilisée telle quelle, elle aurait publié des chiffres d'allure mesurée bâtis sur
+un modèle faux à 5 s près — *un calcul qui MODÉLISE le socle au lieu de le lui demander
+est une seconde implémentation* (§ 10.8, leçon n° 6).
+
+### ⭐⭐ MAIS LE SIGNE DE L'ÉCART SAUVE LA MESURE, ET C'EST LE POINT
+L'écart est presque toujours **négatif** et ne dépasse jamais **+0,370 s** dans l'autre
+sens. Donc `WAV + marge + RESPIRATION − 0,370` est une **borne INFÉRIEURE sûre** de la
+durée à l'écran, donc `mots / cette durée` est une **borne SUPÉRIEURE sûre du débit**.
+⭐ Et un **majorant suffit** à la seule question qu'on pose : *ce bloc dépasse-t-il
+2,6 mots/s ?*
+
+**Mesuré sur les 16 : 0,67 mots/s au MAXIMUM** (6 mots en plus de 9 s — ce sont les
+pages d'abonnement). Donc **0 bloc peut dépasser la règle**, et la série est couverte :
+**465 mesurés + 16 majorés = 481/481**, le même dénominateur que le mode PAROLE.
+⛔ L'outil n'écrit pas un *débit* pour ces blocs, il écrit un **MAJORANT**, et sa ligne
+de sortie emploie ce mot. `SUR_ESTIME = 0.370` est une constante **nommée**, avec la
+mesure dont elle vient et l'ordre de la remesurer si le socle change sa respiration.
+
+### ⭐ ET LE VERDICT A ÉTÉ VU BASCULER — `--etalon-majorants`, **9/9**
+Un « 0 peut dépasser la RÈGLE » qu'on n'a jamais vu tomber de l'autre côté ne se
+distingue pas d'une ligne décorative.
+1. l'état réel : les 16 annoncés non mesurables, majorés, verdict 0 au-dessus ;
+2. la RÈGLE abaissée à 0,5 (sous le majorant réel de 0,67) → le verdict passe à **16**
+   et ne dit plus 0. ⭐ On ne fabrique **aucune fausse mesure** : on déplace le seuil ;
+3. les WAV hors de vue → il **REFUSE** de majorer et dit « ce bloc n'est PAS couvert »,
+   au lieu de se taire ;
+4. contre-épreuve : tout remis en place, le 0,67 et le verdict 0 reviennent.
+
+## 13.2 ✅ `--muet` DEVIENT `--bornes`
+
+Le nom disait **l'inverse** de ce que le mode fait. Il lit les bornes `ECRAN` d'un dry
+run ; il s'appelait `--muet` parce qu'AVANT les WAV ces bornes ne décrivaient aucun film
+sonorisé. Depuis que les 16 marques sont posées, **c'est le seul mode qui mesure le film
+réel**, et c'est le mode PAROLE (par défaut) qui est une prédiction.
+⚠️ `--muet` reste **accepté** et **n'est pas silencieux** : il imprime qu'il est périmé
+et nomme son remplaçant. Il est cité dans des commentaires, dans cette note et dans des
+briefs déjà envoyés ; le retirer d'un coup ferait échouer une commande recopiée de bonne
+foi.
+⭐ Et le bandeau du fichier dit maintenant les **deux** modes avec leurs chiffres et
+leurs dénominateurs, puisque le § 7 interdit de citer un débit sans son mode.
+
+## 13.3 ⭐⭐ L'ÉTALON DE `familles-marqueurs.py` ÉTAIT AU ROUGE SUR UN ÉTAT SAIN
+
+J'ai remesuré moi-même le portage du § 12.3, et **les quatre séries sont bien à n/n** :
+dérivation 11/11 · logarithme 9/9 · sinus-cosinus 8/8 · TVI 5/5. Les trois étalons neufs
+relancés par moi : **33/33 · 28/28 · 29/29**.
+⭐ Et `fb457eb60` n'a touché que **8 fichiers, tous dans `manim/poste2/`** — 0 scène,
+0 socle, 0 contenu : la lecture seule sur les trois séries en production tient.
+
+⛔⛔ **MAIS L'INSTRUMENT QUI DIT CE n/n AVAIT UN ÉTALON À 8 CAS AU VERT SUR 10.** Ses
+deux derniers cas s'appelaient « il doit VOIR un trou réel là où il y en a un » et
+prenaient le **logarithme** pour échantillon. Le trou du logarithme ayant été bouché vers
+13:30, l'étalon ne trouvait plus de trou et **accusait l'instrument** — un étalon au
+rouge sur un état sain, ce qui se lit « ne te fie pas à son n/n ».
+
+⭐⭐ **ET C'EST LA TROISIÈME FOIS LE MÊME JOUR, SOUS LA MÊME FORME** : un étalon qui
+s'appuie sur l'état d'une série **vivante** est couplé à cet état, et il rougit le jour
+où quelqu'un répare la chose qu'il prenait pour décor.
+
+| | l'étalon | ce sur quoi il s'appuyait | corrigé par |
+|---|---|---|---|
+| 1 | `etalon-dry-derivation.sh` | « AUDIT-AVANCE **1** » — un 1 qui n'était qu'une base de ZÉRO due à l'absence de marques | `essai_incr`, qui mesure la base puis vérifie base + 1 |
+| 2 | `ordre-ancres-derivation.py` | le silence sur **tout**, alors que E3 porte un extrait ambigu réel | la contre-épreuve porte sur ce qu'on a CORRIGÉ (l'ordre) |
+| 3 | `familles-marqueurs.py` | le **trou du logarithme**, bouché à 13:30 | il **FABRIQUE** son trou |
+
+✅ **Corrigé** (`14f175dbe`) : on copie `dry-derivation.sh` **hors du dépôt** et on retire
+`AUDIT-AVANCE` de sa table `FAM_A_LIRE`. La famille reste émise par le code **et**
+présente dans les journaux, donc le trou est réel et il a un coût mesurable.
+**Vu crier, et pour la BONNE raison** — vérifié à la main, pas au seul code de sortie :
+il nomme « AUDIT-AVANCE » comme famille émise et non lue, sort « **35 MARQUEUR(S)
+TOMBÉ(S) DANS LE TROU, sur 16 journaux** » avec leurs lignes, et ne pose **aucun** ✅.
+L'étalon passe de **8/10 à 11/11**, et il dit maintenant « ⛔ L'ÉTALON NE PASSE PAS »
+quand il échoue, au lieu de laisser lire son compte.
+⚠️ Et si l'échantillon change, il le **DIT** et compte deux échecs, au lieu de sauter les
+cas en silence.
+
+## 13.4 ⛔ CE QUE JE N'AI PAS FAIT, ET POURQUOI
+
+- ⛔ **Aucun Manim.** `derivation-hd` rendait pendant toute cette garde. J'ai vérifié
+  avant de lancer quoi que ce soit que les trois étalons neufs ne contiennent **0**
+  `manim render` et tournent en `RELIRE=1` avec `JOURNAUX=` détournés.
+- ⛔ **Je n'ai pas raturé les deux ⏳ du § 12.4**, et la raison est au bandeau de ce § :
+  une rature demande une relecture-réécriture du fichier, et une autre session l'écrit.
+  **Un seul rédacteur par fichier** — le chef tranche qui.
+- ⏳ **Le renommage de `--muet` n'est pas propagé** aux commentaires ni aux briefs qui le
+  citent. L'alias prévient, donc rien ne casse, mais la citation reste à corriger le jour
+  où quelqu'un relit ces commentaires.
+- ⏳ **Les 35 `AUDIT-AVANCE`** (§ 11.3) restent une **décision**, pas un défaut.
+
+## 13.5 ⭐⭐ LA LEÇON, ET ELLE EST UNE SEULE
+
+⛔⛔ **Un étalon qui s'appuie sur l'état réel du dépôt est un étalon à durée de vie.**
+Trois sur trois, le même jour, se sont mis au rouge non pas parce que leur garde avait
+changé, mais parce que **le décor avait été réparé**. Et chacun accusait alors
+l'instrument qu'il était censé défendre, ce qui est le pire sens de l'erreur : un étalon
+au rouge sur un état sain apprend au lecteur à ne plus le croire.
+⭐ **Un étalon FABRIQUE sa faute** — une copie hors dépôt, un seuil déplacé, une table
+amputée — et il la fabrique **à partir de l'état du jour**, jamais à partir d'un défaut
+qu'il espère y trouver.
+⭐ Et le corollaire, qui vaut pour les chiffres autant que pour les étalons : **quand un
+instrument contredit un état qu'on croit sain, l'une des deux choses est fausse, et ce
+n'est pas toujours l'état.** Les trois fois, c'était l'étalon.
