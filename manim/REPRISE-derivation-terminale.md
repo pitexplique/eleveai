@@ -208,7 +208,10 @@ tirée à chaque écriture donne, sur 24 questions, des paquets que l'élève se
 
 **Compte attendu : A = 8 · B = 8 · C = 8**, sur 24 questions.
 ⛔⛔ **ET CE COMPTE N'EST PAS MESURÉ — IL EST COMPTÉ À LA MAIN.** Cette note a écrit, du
-01/12 au matin, « mesuré sur l'état final par `manim/poste2/controler-derivation.py` ».
+01/12 au matin, « mesuré sur l'état final par `controler-derivation.py` » — ⛔ **ce nom
+est cité ici comme la FAUTE, ce n'est pas le chemin de l'outil** : le fichier s'appelle
+`manim/poste2/controler-maths-derivation.py`, et une fille a déjà relu cette ligne comme
+une consigne.
 **Ce fichier n'existe pas**, et il n'a jamais existé : `ls` ne rend rien. La phrase était
 donc un souvenir déguisé en mesure, et c'est la faute que ce projet paie en boucle.
 ✅ **L'outil existe depuis le 01/12 et il a rendu son chiffre** :
@@ -586,6 +589,45 @@ comme ça d'emblée.
    à corriger ici, et c'est justement ce qu'un rapport de fille ne prouve pas (§ 10.6) :
    la faute était réelle, sa LOCALISATION était fausse.
 
+1quater. ⛔⛔ **`g_tangente` BORNE LA TANGENTE SYMÉTRIQUEMENT, ET UN SEGMENT TROP COURT
+   EST PLAUSIBLE À TOUS LES INSTRUMENTS.** Trouvé par `der-e6-e8` sur E8 `02-idee`,
+   **vérifié au chiffre près ici** : `_g_bornes_droite` calcule UN seul `dx`,
+   `dx = min(demi, |(yr₁ − y_a) / p|, |(y_a − yr₀) / p|)`, puis pose les deux bouts à
+   `a − dx` et `a + dx`. Avec un contact en (0 ; 0), une pente de 5 et une fenêtre
+   `yr = (−0,6 ; 3,6)`, ça donne `dx = 0,120` — **une tangente de 0,24 de large EN
+   TOUT**. ⭐ Bornée côté par côté elle ferait **0,720 à droite et 0,120 à gauche**, donc
+   3,5 fois plus longue, sans sortir du cadre.
+   ⛔⛔ **Et rien ne le dit** : ni `BORD`, ni `HORS-FENETRE`, ni `PLACE`, ni le dry run.
+   Un segment trop court n'est pas un débordement — **seule l'image le sort**, ce qui en
+   fait un défaut pour l'étape F et pas avant.
+   ⭐⭐ **La leçon, et c'est la plus coûteuse de la série** : ce `min` n'est pas une
+   étourderie, c'est la CORRECTION d'un autre défaut — la docstring du socle explique
+   qu'une tangente de pente forte traversait le cadre, et borner en y l'a réparé.
+   **Optimiser une mesure en a cassé une autre, en silence.**
+   ⏳ **Le correctif nommé, pour le jour où le socle repart** : borner chaque côté avec le
+   débordement que CE côté rencontre — à pente positive, le bout droit est limité par
+   `yr₁` et le bout gauche par `yr₀` ; à pente négative, l'inverse. ⛔ Pas touché ici :
+   seize épisodes sont mesurés sur ce socle. `der-e6-e8` a contourné sans y toucher
+   (fenêtre descendue à −2,2, resserrée en t, triangle de pente abandonné sur cet écran).
+
+1quinquies. ⭐⭐ **LES CARTES DE QUESTION SONT LE SEUL TEXTE QUI NE PASSE PAS PAR
+   `lettres()` — DONC LEURS CHIFFRES SONT VRAIMENT AUDITÉS.** E7 a sorti cinq
+   `AUDIT-ABSENT « 0 »` parce que la voix disait « zéro ». ⭐ **La règle d'écriture :
+   dans un clip de QUESTION, tout entier qu'une carte affiche s'écrit EN CHIFFRES dans la
+   voix.** ⛔ Et la bonne correction est côté VOIX, jamais en désarmant l'audit — c'est
+   déjà la leçon du titre de S3 (§ 9.1).
+   ⚠️ Noter que ça CONTREDIT en apparence la règle 8 du § 3 (« les entiers en chiffres,
+   les fractions en mots ») : non, elle la confirme, et les cartes sont l'endroit où elle
+   est mesurée.
+
+1sexies. ⏳ **`pile()` rapetisse un bloc de gauche AVANT qu'on le repositionne, en
+   silence.** `pile(morceaux, y, xl=XL)` passe par `col()`, qui borne la largeur à
+   `BORD_X − XL` = 6,6 − 2,2 = **4,40**, la largeur de la colonne de DROITE. L'idiome de
+   E1 pour un bloc de gauche — `gauche(pile([...], 0), y, xmax=6.2)` — subit donc le
+   rétrécissement à 4,40 **avant** d'être déplacé, et rien ne le signale. `der-e6-e8` a
+   une méthode d'épisode `pile_gauche` dans ses trois paysages ; ⏳ candidate pour le
+   socle le jour où il repart, pas avant.
+
 2. ⏳ **`_dans_cadre` emprunté avec les bornes du 16:9** dans `ln_ecrans_short.py` et
    `trigo_ecrans_short.py` — corrigé ICI, ⛔ **pas là-bas** (séries en production).
    Signalé au chef.
@@ -681,6 +723,13 @@ proposer à qui tient `.gitignore`, pas à prendre soi-même.
 
 ⛔ **Par chemin explicite, jamais `git add -A`** : plusieurs sessions travaillent dans ce
 dépôt en même temps.
+
+⚠️ **Et un message de commit passe par le shell** : dans `17ceb8576`, un nom entre
+accents graves a été **avalé** (« 02-idee n'a PAS de triangle de pente. ␣ coupe la
+tangente… »), et la branche avait déjà avancé, donc pas d'amende possible. ⭐ Le
+raisonnement complet est dans l'en-tête de `der_defi.py`. ⛔ **Écrire le message par un
+`heredoc` à délimiteur protégé** (`<<'MSG'`), jamais par `-m "…"` avec des accents
+graves dedans.
 
 ---
 
