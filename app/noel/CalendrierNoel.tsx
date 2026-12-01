@@ -94,6 +94,13 @@ export default function CalendrierNoel() {
           >
             🛷 Le traîneau du Père Noël : pose ses 5 arrêts →
           </Link>
+          {/* Le sapin à décorer (01/12) : l'élève pose les boules, puis allume. */}
+          <Link
+            href="/simulateur-sapin"
+            className="mx-auto mt-3 flex w-fit items-center gap-2 rounded-2xl border border-amber-300/70 bg-[#0f1d3a] px-5 py-2.5 font-black text-amber-200 shadow-lg hover:bg-[#16284f]"
+          >
+            🎄 Le sapin à décorer : pose les boules et allume-le →
+          </Link>
         </div>
       </section>
 
