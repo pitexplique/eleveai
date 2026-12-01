@@ -2219,8 +2219,8 @@ remplaçante.
 | **e4** `der_composee` | ✅ corrigé (1) | ✅ **+ relu dans le HD** | ✅ | **5/5** · 618,08 s vs 617,67 (0,42) · 1920×1080 · queue +2,06 · 0 bord |
 | **e5** `der_variation` | ✅ sans défaut | ✅ | ✅ | **5/5** · 650,33 s vs 650,06 (0,27) · 1920×1080 · queue +2,06 · 0 bord |
 | **e6** `der_tangente` | ✅ corrigé (2) | ✅ **+ remesuré dans le HD : 0 pixel** | ✅ | **5/5** · 621,83 s vs 621,53 (0,30) · 1920×1080 · queue +2,06 · 0 bord |
-| **e7** `der_optimisation` | ✅ corrigé (2) | ✅ | ⏳ **en cours** | — |
-| **e8** `der_defi` | ✅ corrigé (3) | ✅ | ⛔ à faire | — |
+| **e7** `der_optimisation` | ✅ corrigé (2) | ✅ **+ relu dans le HD** | ✅ | **5/5** · 638,93 s vs 638,66 (0,27) · 1920×1080 · queue +2,07 · 0 bord |
+| **e8** `der_defi` | ✅ corrigé (3) | ✅ | ⏳ **en cours** | — |
 | **s1 → s8** | ✅ corrigés (5 épisodes) | ✅ | ⛔⛔ **INTERDIT** | voir § 12.4 |
 
 ⭐ **L'écart `-ql` / HD tient dans 0,27 à 0,42 s** sur les cinq premiers (e1 0,37 ·
