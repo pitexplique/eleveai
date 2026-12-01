@@ -3,8 +3,11 @@
 > **Écriture seulement.** ⛔ Aucun WAV, aucun rendu HD, aucune mise en ligne, aucun
 > `git push`. Tout est sur `poste2`, en local.
 >
-> ⭐⭐ **COMMENCE PAR LE § 1 (le pourquoi), LE § 3 (les règles) ET LE § 4 (le
-> manifeste).** Le § 9 dit l'état exact à la minute où cette note a été refermée.
+> ⭐⭐ **COMMENCE PAR LE § 10** : il porte le mandat (la série va de bout en bout, une
+> session fille par étape), les interdits à passer en entier à chaque fille, les deux
+> pièges de cette organisation, et **la règle de relève à 65 % de contexte, qui est un
+> ordre**. Ensuite le § 4 (le manifeste) et le § 9 (l'état mesuré). Le § 1 dit le
+> pourquoi, le § 3 les règles qui ont coûté un rendu chacune.
 
 ---
 
@@ -454,3 +457,139 @@ comme ça d'emblée.
 
 ⛔ **Par chemin explicite, jamais `git add -A`** : plusieurs sessions travaillent dans ce
 dépôt en même temps.
+
+---
+
+# 10. ⭐⭐ LE MANDAT ÉLARGI, ET LA RELÈVE (01/12/2026) — ⛔ LIS CE § AVANT TOUT
+
+> Le chef d'orchestre a élargi le mandat en cours de route : **cette série ne s'arrête
+> plus à l'écriture, elle va de bout en bout** — écriture, puis WAV et marques, puis
+> planches `-ql` regardées, puis HD un par un. ⭐⭐ **Et chaque étape est une SESSION
+> FILLE qu'on démarre**, avec un territoire de fichiers nommé et une définition de
+> « fini » qui lui est propre.
+>
+> **Celui qui tient cette note est le point de passage** : les faits des filles montent
+> à lui, ses décisions descendent, et c'est lui qui rapporte au chef.
+
+## 10.1 ⛔⛔ LA RÈGLE DE RELÈVE EST UN ORDRE, PAS UN CONSEIL
+
+**Dès que ton contexte dépasse 65 %, tu arrêtes de produire.** Tu écris cette note
+jusqu'à ce qu'une inconnue puisse reprendre sans toi, tu la commites, tu démarres une
+session fille qui prend la suite **avec cette note pour seul bagage**, et tu t'arrêtes.
+
+⛔ Pas « bientôt », pas « après ce dernier épisode » : **à 65 %**. La raison est écrite
+pour qu'on ne la rediscute pas : une session qui continue au-delà écrit des notes de
+plus en plus pauvres, et **c'est la note qui porte le travail, pas la session**.
+
+⭐ Ce § 10 a été écrit en exécutant cette règle, après E3/S3, avec deux filles d'écriture
+encore en vol.
+
+## 10.2 LES INTERDITS — ⛔ À DONNER EN ENTIER À CHAQUE FILLE, ELLE NE LES DEVINE PAS
+
+1. ⛔ **Rien en ligne, rien de poussé.** Aucun `git push`, rien sur R2, aucune clé dans
+   `lib/videos/videos-r2.json`, aucune ligne de coach, rien sur YouTube.
+2. ⛔ **Le territoire, et rien d'autre** : `manim/scripts/terminale/der_*`,
+   `manim/voix/terminale-der-*.json`, `manim/poste2/*derivation*` et cette note. ⛔ Pas
+   un fichier `ln_*`, `trigo_*`, `analyse_*`, `espace_*` (séries **en production**), rien
+   dans `lib/`, `app/`, `scripts/`.
+3. ⛔ **Les deux socles `der_ecrans.py` et `der_ecrans_short.py` sont GELÉS** dès qu'un
+   épisode est mesuré sur eux : une correction de socle périme toutes les planches
+   faites. Une fille qui croit en avoir besoin **s'arrête et pose UNE question**.
+4. ⛔ **Commits par chemin explicite, jamais `git add -A`** : plusieurs sessions
+   travaillent dans ce dépôt en même temps. Si git râle sur `index.lock`, attendre et
+   refaire.
+5. ⛔ **Les six règles du § 3** (trois propositions, ≤ 2,6 mots/s, on allonge le temps
+   sans jamais couper le texte, `≤`/`≥` seulement, les titres sont des questions
+   concrètes, le contre-contrôle du titre et de l'accroche).
+6. ⛔⛔ **On ne pose JAMAIS de question à Frédéric.** Il parle au chef, le chef parle à
+   cette session, cette session parle à ses filles. Tout remonte **au chef**
+   (`SendMessage` vers `local_329243d2-c05f-44ab-b47c-5a38854d23f1`), **une question à la
+   fois**, et seulement quand la décision lui appartient vraiment.
+
+## 10.3 ⚠️ LES DEUX PIÈGES DE CETTE ORGANISATION, PAYÉS TOUS LES DEUX CETTE SEMAINE
+
+### ⛔⛔ 1. DEUX MANIM EN MÊME TEMPS CORROMPENT LE CACHE — **une seule fille rend à la fois**
+Mesuré (§ 20.5 de `REPRISE-logarithme-terminale.md`) : deux rendus dans le même
+`--media_dir` se marchent sur le cache texte→SVG, `ParseError: no element found` dans
+`Text()`, et **l'épisode sort à 5 écrans sur 15** — un échec franc qu'on prend pour un
+défaut du code. ⭐ C'est vrai **entre séries** (media_dir différents) et ⛔ **faux à
+l'intérieur d'une série**.
+⭐ Le palliatif en place pour l'écriture : `dry-derivation.sh` accepte `MEDIA_SUFFIXE`
+(`MEDIA_SUFFIXE=-a bash manim/poste2/dry-derivation.sh e4`), et les deux filles
+d'écriture ont `-a` et `-b`. ⛔ **Ce palliatif ne vaut PAS pour les planches ni pour les
+HD** : là, c'est **une fille à la fois**, point.
+
+### ⛔⛔ 2. LE VERROU DE RENDU HD N'EST JAMAIS FORCÉ, JAMAIS CONTOURNÉ
+`%TEMP%/eleveai-rendu-hd.lock`, mutex `mkdir` / `rmdir`, rendu par `trap EXIT`. ⛔ On ne
+le supprime pas « parce qu'il traîne », on ne le court-circuite pas, on n'en fabrique pas
+un second. ⚠️ Il est **partagé avec les autres séries de terminale** : un HD de la
+dérivation attend derrière un HD de sinus-cosinus, et c'est voulu.
+
+### ⚠️ 3. « EN ATTENTE DE L'UTILISATEUR » NE VEUT PAS DIRE QUE LA QUESTION VA À FRÉDÉRIC
+Quand une fille finit son tour en se déclarant en attente, **c'est à SA SESSION MÈRE
+qu'elle demande quelque chose**, pas à Frédéric. ⛔ On lui répond, ou on fait remonter la
+question au chef — une à la fois.
+
+## 10.4 LES ÉTAPES QUI RESTENT, ET CE QUE « FINI » VEUT DIRE POUR CHACUNE
+
+| | l'étape | son territoire | « fini » |
+|---|---|---|---|
+| **A** | ✅ **Écriture E1→E3, S1→S3** | fait | § 9.1 |
+| **B** | ⏳ **Écriture E4, E5, S4, S5** | `der_composee*`, `der_variation*` + leurs voix | 15/15 et 6/6 écrans, 0 BORD · SERRE · ABSENT · AVANCE · RETARD, 0 bloc > 3,0 mots/s **avec le compte de blocs et d'écrans** |
+| **C** | ⏳ **Écriture E6→E8, S6→S8** | `der_tangente*`, `der_optimisation*`, `der_defi*` + leurs voix | idem |
+| **D** | ⛔ **Les voix à faire valider par Frédéric** — ⚠️ **ce n'est PAS une session fille** : c'est une question qui monte au chef, et rien de la suite ne part avant sa réponse | — | la parole du chef |
+| **E** | ⛔ **Les 16 WAV + leurs marques** | `manim/voix/`, `manim/scripts/terminale/der_*_marques.json`, et la pose de `fichier_marques` dans les 16 scènes | ⛔⛔ **`-Debit -6` AUX DEUX ÉTAPES** (génération du WAV *et* des marques), sinon les marques datent une autre voix que le WAV, **tous les `au_mot` glissent et aucun outil ne le dit** · un vérificateur de marques à 0 faute, avec le rapport « dernière marque / durée du WAV » jamais > 1 · ⛔⛔ **et dans le même geste : remettre en ÉCHEC les deux gardes « MARQUES » de `dry-derivation.sh`** (§ 9.1, point 3) |
+| **F** | ⛔ **Les 16 planches `-ql`, REGARDÉES à l'image** | `manim/poste2/planches-derivation.sh` (à écrire, recopié de `planches-logarithme.sh`) | ⚠️ un short se rend en `-r 480,854` et Manim le range dans **`854p15`** · ⛔⛔ **la planche ne montre JAMAIS un écran de QUESTION** (il hérite de la figure de sa réponse) : les **16 écrans de question** s'extraient à `ffmpeg -ss` depuis la ligne `ECRAN` du dry run, **et au ZOOM, pas à la vignette** — c'est exactement là qu'était le seul défaut visuel de la série du logarithme |
+| **G** | ⛔ **Les HD, UN PAR UN** | le verrou HD, `der_*` | ⛔ jamais un lot · cinq contrôles entre chaque (durée, résolution, audio, fraîcheur, bords) · ⛔⛔ **le contrôle de fraîcheur porte sur le `-ql` AUTANT que sur le HD** : un HD comparé à une planche périmée est comparé à un souvenir, et les quatre autres contrôles sont au vert pendant ce temps |
+| **H** | ⛔ **R2, le registre, les lignes de coach** | ⛔ **hors de cette série tant que le chef ne l'a pas dit** | la parole du chef |
+
+⭐ **Et l'étape qui revient à chaque fois** : remesurer les **16** épisodes après toute
+correction, et écrire le chiffre **avec son mode** (§ 7).
+
+## 10.5 L'ÉTAT DES FILLES, AU MOMENT DE CETTE RELÈVE
+
+| fille | id | ce qu'elle porte | son suffixe |
+|---|---|---|---|
+| `der-e4-e5` | `local_c1e79b61-a65d-42b0-9be3-9f7369d395ca` | E4, S4, E5, S5 (étape B) | `MEDIA_SUFFIXE=-a` |
+| `der-e6-e8` | `local_0795fe06-223c-47af-b482-b23cc28e957d` | E6, S6, E7, S7, E8, S8 (étape C) | `MEDIA_SUFFIXE=-b` |
+
+Les deux ont reçu, en entier : le manifeste (§ 4), les six règles (§ 3), les interdits
+(§ 10.2), la boucle de travail, leur suffixe de `media_dir`, et l'ordre de **ne jamais
+poser de question à Frédéric**.
+
+### ⚠️⚠️ ET UN FAIT DE MÉCANIQUE QU'IL FAUT CONNAÎTRE, PARCE QU'IL N'EST PAS INTUITIF
+**Les rapports de ces deux filles arrivent dans la session qui les a DÉMARRÉES, pas dans
+celle qui tient cette note.** Une relève ne transporte donc pas les notifications en
+vol. ⭐ Le repreneur ne les attend pas : il leur demande leurs chiffres **directement**
+(`SendMessage` vers leur id), et il relit lui-même l'état du dépôt — c'est de toute façon
+la règle du § 10.6.
+
+## 10.6 ⛔⛔ UN RAPPORT DE FILLE N'EST PAS UNE PREUVE
+
+Une fille annonce « 15/15 écrans, 0 BORD » : ⛔ **on ne le réécrit pas dans cette note
+sans l'avoir remesuré soi-même.** Les trois commandes, et elles prennent deux minutes :
+
+```
+python -X utf8 manim/poste2/ancres-derivation.py
+python -X utf8 manim/poste2/ancres-derivation.py --etalon
+bash manim/poste2/dry-derivation.sh            # les seize, une seule fille à la fois
+python -X utf8 manim/poste2/temps-de-lecture-derivation.py
+python -X utf8 manim/poste2/temps-de-lecture-derivation.py --etalonner
+git log --oneline poste2 -15
+```
+
+⭐ Et devant un zéro, **demander d'abord « sur combien ? »** : les deux instruments
+disent combien d'ancres, de blocs et d'écrans ils ont regardés, et c'est pour ça.
+
+## 10.7 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE EXACT
+
+1. **Lire ce § 10, puis le § 4 (le manifeste) et le § 9 (l'état mesuré).** Rien d'autre
+   n'est nécessaire pour reprendre.
+2. **Demander leurs chiffres aux deux filles** (§ 10.5), puis **remesurer soi-même**
+   (§ 10.6) — ⛔ un seul dry run à la fois dans le dépôt.
+3. **Tenir ce § 9 à jour** : le tableau des 16, avec écrans, BORD/SERRE/ABSENT/AVANCE/
+   RETARD et pire débit de lecture, **tous mesurés sur l'état final**.
+4. Quand les 16 sont écrits et mesurés : **rapporter au chef** et attendre sa parole
+   pour l'étape D (les voix à faire valider). ⛔ Rien de la suite ne part avant.
+5. ⭐ **Et appliquer la règle de relève à soi-même** (§ 10.1) : à 65 %, on s'arrête, on
+   écrit, on commite, on passe la main.
