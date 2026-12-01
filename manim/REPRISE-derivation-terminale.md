@@ -327,10 +327,25 @@ série** : un seul Manim à la fois par `media_dir`.
 
 - **Les RECOUVREMENTS.** C'est de loin la famille la plus fréquente : 24 des 31 défauts
   de la série du logarithme étaient un texte posé sur un autre objet, ou une figure
-  exacte qui ne montre rien. `BORDS=1` surveille ce qui *dépasse*, `SERRE` ce qui se
-  *touche parmi les étiquettes enregistrées* ; **rien ne surveille un texte écrit
-  par-dessus une courbe, une carte ou un autre texte.** Seule l'image le sort, et trois
-  fois il a fallu le **zoom** et non la vignette.
+  exacte qui ne montre rien.
+  ⛔⛔ **ET CE PARAGRAPHE A PORTÉ UNE PHRASE FAUSSE PENDANT TOUTE LA JOURNÉE DU 01/12** :
+  il disait « rien ne surveille un texte écrit par-dessus une courbe ». **C'est faux.**
+  `RECOUVREMENT` le surveille — `der_ecrans.py:766` — et il a parlé **deux fois sur E2**.
+  C'est le *tableau d'état* qui ne l'écoutait pas, parce qu'il comptait cinq familles sur
+  quatorze (§ 9.1ter). ⭐ La famille que ce paragraphe déclarait orpheline avait donc un
+  garde-fou qui criait dans le vide, et cette phrase-ci est la raison pour laquelle
+  personne n'est allé le chercher : **une note qui déclare un manque dispense le lecteur
+  suivant de vérifier qu'il existe.**
+  ✅ **Corrigé le 01/12 à 08:30 par la troisième relève** : la garde lit les douze
+  familles émises et imprime son compte (§ 9.1quater).
+- **Ce qui reste vrai, et qu'aucun instrument ne voit encore** : `BORDS=1` surveille ce
+  qui *dépasse*, `SERRE` ce qui se *touche parmi les étiquettes enregistrées*, et
+  `RECOUVREMENT` ce qui n'a **plus aucune place libre** parmi les objets du repère.
+  ⛔⛔ **Mais une étiquette passée à l'essai n° 1 et TRAVERSÉE par une courbe n'est vue
+  par personne** : `_g_etiq` ne compare qu'aux TEXTES, pas aux tracés. Mesuré le 01/12
+  sur E2 `01-situation` (« R : 6x » coupé par la courbe rouge, lu comme une barre
+  oblique) : ni `PLACE`, ni `RECOUVREMENT`, ni `BORD` — **seule l'image le sort**, et
+  trois fois il a fallu le **zoom** et non la vignette.
 - ⛔⛔ **LA PLANCHE NE MONTRE PAS TOUS LES ÉCRANS, ET ELLE NE LE DIT PAS.** Un écran de
   RÉPONSE hérite de la figure et des cartes de sa question, donc il n'est pas détecté
   comme un écran neuf : **les écrans de QUESTION ne sont jamais sur une planche.** Il
@@ -802,6 +817,147 @@ implémentations divergent en silence.** Le dégagement se mesure sur le mobject
 a réellement posé, ou il ne se mesure pas. C'est exactement ce que la planche a tranché, et
 c'est pour ça qu'elle valait son rendu.
 
+### ⭐⭐⭐ 9.1quater LA GARDE LIT LES DOUZE FAMILLES, ET LES SEIZE SONT REMESURÉS
+### (01/12, dry run de 08:26:13 à 08:30:58 — troisième relève, suffixe `-r3`)
+
+⛔ **Tout ce qui suit est mesuré, pas relu** : un vrai dry run des seize, pas un
+recomptage de vieux journaux. Et chaque chiffre porte **l'heure de sa mesure**, parce
+qu'une fille écrivait pendant ce temps (voir la dernière ligne du tableau).
+
+#### ⛔⛔ D'ABORD : LE « NEUF » DU § 9.1ter EST FAUX, ET C'EST QUATORZE
+
+Le § 9.1ter annonce que « le socle en émet au moins neuf ». ⭐ Le « au moins » était
+prudent et il avait raison de l'être. **Mesuré sur 24 fichiers de source** — les deux
+socles, `manim/canvas_proportion.py` (qui porte `BORD` et les trois `AUDIT`), les 16
+épisodes et trois modules de base — **le code émet QUATORZE familles** :
+
+```
+AMBIGU · AUDIT-ABSENT · AUDIT-AVANCE · AUDIT-TARD · BAS · BORD · ECRAN · HORS-CADRE
+HORS-FENETRE · MARQUES · PLACE · QUESTION · RECOUVREMENT · RETARD
+```
+
+**Les six que le tableau ne lisait pas** étaient `RECOUVREMENT`, `PLACE`,
+`HORS-FENETRE`, `HORS-CADRE`, **`AMBIGU`** et **`BAS`** — ⚠️ les deux dernières
+n'avaient été nommées par personne. ⭐ `AMBIGU` dit qu'un extrait est présent deux fois
+dans un clip, donc que `find` vise la première occurrence et que **l'objet s'affiche en
+avance** ; `BAS` dit qu'un bloc descend sous −2,15 et **mordra Ti Margo**. Ni l'une ni
+l'autre n'est informative.
+
+#### ⛔⛔ ET UN FAUX TÉMOIN QUI ÉTAIT, LUI, DANS LE TABLEAU : `SERRE`
+
+`SERRE` **était** compté — et **aucun socle de cette série ne l'émet** : ses deux seuls
+`print` sont dans `manim/poste2/trigo_ecrans.py` (la série sinus) et
+`manim/scripts/5e/5e_volume_assemblage.py`. Mesuré deux fois, par deux instruments
+distincts qui concordent. ⛔ **Son zéro figurait donc dans tous les rapports de la série
+comme un acquittement, sans avoir jamais rien regardé.** C'est l'autre moitié de la
+faute du 01/12, et elle est plus sournoise : une famille absente se repère en relisant le
+socle, un faux témoin se lit comme une bonne nouvelle.
+⭐ Il reste compté (coût nul, et le garde n° 3 le reclassera si un socle l'apprend), mais
+**le récapitulatif le dit « SANS EMETTEUR »** au lieu de laisser lire son zéro.
+
+#### CE QUE LA GARDE FAIT MAINTENANT — `manim/poste2/dry-derivation.sh`
+
+1. ⭐⭐ **Elle imprime le compte de familles lues, avec son dénominateur.** C'est
+   l'absence de ce compte qui a laissé le trou invisible une journée entière.
+2. ⭐ **Sa ligne de sortie est construite par une BOUCLE sur une table déclarée**, pas
+   par des colonnes nommées à la main — voir la leçon ci-dessous, qui est la mienne.
+3. ⭐ **Elle lit `PLACE` comme k ET n** : « 3/3 » dit que le placeur était à bout (un
+   défaut), « 2/6 » qu'il restait des options (informatif). C'est la seule lecture juste.
+4. ⭐⭐ **Deux gardes empêchent le trou de se recreuser** : une famille **inconnue** dans
+   un journal fait crier ; et une famille **émise par le code et absente de la table**
+   fait crier — `bash manim/poste2/dry-derivation.sh --familles`. ⛔⛔ **Seul le second
+   aurait attrapé la faute du 01/12 AVANT qu'elle coûte quelque chose** : le premier ne
+   voit une famille que le jour où elle se déclenche.
+5. ⭐ **`RELIRE=1`** recompte un journal **sans relancer Manim** (pour étalonner, et pour
+   remesurer sans mettre un rendu en vol), et ⛔ **il CRIE si le journal manque** au lieu
+   de replier sur zéro. 6. **`JOURNAUX=<dossier>`** détourne les journaux, ce qui rend la
+   garde étalonnable **sans salir l'état que d'autres sessions écrivent**.
+
+#### ⭐⭐ ET L'ÉTALON, QUI N'EXISTAIT PAS — `manim/poste2/etalon-dry-derivation.sh`
+
+⛔ Les commentaires de la garde citaient « *`manim/poste2/etalon-dry-derivation.sh` le
+prouve sur la ligne exacte* » depuis le 30/11. **Le fichier n'existait pas.** Encore un
+nom cité sans relecture, comme le `controler-derivation.py` du § 4.5 et comme le 180 du
+§ 4.4. Il existe : **28 cas au vert sur 28** — les douze familles vues crier une par une,
+l'état intact vu se taire, le journal absent vu refuser de replier sur zéro, l'argument
+inconnu vu refuser (code 2).
+
+⛔⛔ **ET LA CONTRE-ÉPREUVE, PARCE QU'UN ÉTALON AU VERT DU PREMIER COUP NE PROUVE RIEN.**
+Premier essai : j'ai retiré quatre familles de la table. La garde n'est pas devenue
+borgne — elle a **planté** (clé de tableau associatif absente sous `set -u`) et l'étalon
+a rougi vingt fois. **Je n'avais testé qu'une garde CASSÉE**, et j'allais en conclure que
+l'étalon détectait une garde BORGNE : *mesure juste, phrase fausse*.
+⭐ Deuxième essai, propre : `RECOUVREMENT` laissée **déclarée** (donc comptée et
+affichée) mais sortie des défauts francs. La garde tourne, affiche « RECOUVREMENT 1 » et
+conclut « **OK** » — une vraie borgne. L'étalon rougit sur **ce seul cas**, celui qui doit
+l'être.
+⭐⭐ **Et cette contre-épreuve a trouvé une faute chez moi, pas chez la garde** : ma ligne
+de sortie nommait ses douze colonnes **à la main**, à côté d'une table qui, elle, savait.
+Mon propre commentaire promettait qu'ajouter une famille à la table suffisait à la faire
+« compter, lire **et** rapporter » — et c'était faux pour la troisième. **C'est la faute
+du 01/12 sous une autre forme : une liste tenue à la main à côté d'un registre.**
+
+#### LES SEIZE, REMESURÉS — ⛔ ET CE SONT CES CHIFFRES QUI VALENT, PAS CEUX DU § 9.1bis
+
+| instrument | ce qu'il rend | **sur combien** |
+|---|---|---|
+| `dry-derivation.sh`, garde élargie | **0 défaut franc** · **1 ligne à lire** | **168/168 écrans · 16/16 épisodes · 12 familles émises lues sur 12** |
+| · et le détail des sept défauts francs | BORD 0 · AUDIT-ABSENT 0 · RECOUVREMENT 0 · HORS-CADRE 0 · AMBIGU 0 · BAS 0 · SERRE 0 | les 16 journaux |
+| · la seule ligne à lire | `PLACE 01-image etiq_courbe « 4x − x² » : essai n° 2/6` sur **S5** — ⭐ 2 sur 6, quatre places restaient : **informatif** | 1 sur 16 |
+| `dry-derivation.sh --familles` | **0 famille émise hors de la table** | **24 fichiers de source · 14 familles trouvées** |
+| `etalon-dry-derivation.sh` | **28 au vert**, et **vu rougir** sur une garde borgne fabriquée exprès | **28/28** |
+| `ancres-derivation.py` | **0 faute** · 478 ancres `au_mot`/`au_fin` dans leur clip + 136 de socle | **16/16 épisodes** |
+| `ancres-derivation.py --etalon` | il voit le mauvais clip **et** ne crie pas à tort | **6/6** |
+| `temps-de-lecture-derivation.py` | ⭐ **0 bloc au-dessus de la RÈGLE de 2,6** (ni du seuil de 3,0) · pire **2,52** · les cinq pires : 2,52 · 2,52 · 2,51 · 2,43 · 2,27 | **481 blocs · 168/168 écrans** |
+| `temps-de-lecture-derivation.py --etalonner` | il crie à **10,91** sur le bloc déplacé, muet à sa vraie place | **16 cas réels** |
+| `controler-maths-derivation.py` | **0 faute · 1 183 contrôles RECALCULÉS** | **16/16 épisodes** |
+| · dont dérivées par différence centrée à h = 1e−6 | 193 | les 16 |
+| · dont valeurs annoncées à l'élève, recalculées | **117** | **16/16 fichiers de voix couverts** |
+| · dont caractères non-ASCII interrogés dans la police | **42 distincts** | **32 fichiers** |
+| `controler-maths-derivation.py --etalon` | chaque faute a sonné, l'intact est resté muet | **15/15** |
+| ⭐⭐ place de la bonne réponse, **par DEUX instruments** | **A = 8 · B = 8 · C = 8** — le contrôleur sur les *scènes*, et les lignes `QUESTION` des *journaux* indépendamment | **24 questions**, les deux fois |
+| `fraicheur-derivation.py` | ⚠️ **1 journal périmé : `e2`** | **16/16 paires** |
+
+⚠️⚠️ **ET LE PÉRIMÉ EST VOULU, IL N'EST PAS UNE ALERTE** : `der-e6-e8` corrige
+`01-situation` de E2 sur mon ordre (le « R : 6x » traversé par la courbe, § A ci-dessus).
+Sa scène est passée à **08:29:51**, mon journal datait de **08:27:02** — donc **E2 est à
+remesurer quand elle rend**, et lui seul. ⭐ *Un chiffre pris pendant que des sessions
+écrivent porte l'heure de sa mesure, ou il ne vaut rien* — c'est la troisième fois que
+cette série le paie, et cette fois c'était prévu.
+
+⛔⛔ **ET LE MODE, SANS QUOI AUCUN DÉBIT NE VEUT RIEN DIRE** (§ 7) : mode PAROLE, **0 WAV,
+0 marque**, chaque bloc daté de l'ouverture de son écran. Ce n'est **pas** le débit du
+film sonorisé. **La mesure qui compte reste à refaire juste après les WAV, avant le
+premier HD.**
+
+### ⚠️⚠️ 9.1quinquies LE MÊME TROU CHEZ LES VOISINES — ⛔ MESURÉ, PAS CORRIGÉ
+
+⛔ **Rien n'a été touché hors de la dérivation** : la décision appartient au chef. La
+mesure est dans la note partagée `garde-borgne-les-quatre-series-mesurees.md`. L'essentiel :
+
+| série | familles LUES | ÉMISES | tombé dans le trou |
+|---|---|---|---|
+| **dérivation** | ✅ **12** sur 12 | 14 | ✅ corrigé (c'étaient 7 marqueurs sur E2) |
+| **logarithme** ⚠️ **en production** | 7 (+`SERRE` sans émetteur) | 12 | ⛔ **3 marqueurs** |
+| **sinus-cosinus** | 8 | 11 | **0** sur 8 journaux |
+| **TVI** | 8 | — | **0** sur 5 journaux |
+
+⛔⛔ **ET CE QUI M'A ÉTÉ TRANSMIS SUR LE LOGARITHME EST INEXACT.** Le chef a écrit, pour
+me faire gagner du temps, que ses 12 journaux « n'en ont émis **aucun** ». Mesuré, ancré :
+**un `BAS` et deux `VALEUR-AXE`**. ⭐ La recherche portait sur `AMBIGU`, `RECOUVREMENT` et
+`VALEUR-AXE` — les trois bonnes familles, mais `VALEUR-AXE` y était, et `BAS` n'était pas
+dans la liste cherchée.
+⭐ **La lecture juste, qui compte autant que le compte** : les deux `VALEUR-AXE` sont
+« essai n° **2/4** » et `ln_ecrans.py:889` n'a **pas** ajouté son « ⚠️ DE L AUTRE COTE DE
+L AXE » (il ne le fait qu'à partir de l'essai 3) — **informatifs**. Le `BAS` de
+`e1-ln_definition` (bloc à **−2,77** pour un seuil à −2,15) est le seul à regarder, et le
+socle le dit **conditionnel** : « il mordra Ti-Margo **si sa droite dépasse 5,3** », ce
+que le journal ne dit pas.
+⭐⭐ **Donc la conclusion « le logarithme n'est pas en danger » est probablement juste —
+mais pas pour la raison donnée : elle tenait sur un zéro, et le zéro était faux.**
+⏳ **Au chef de trancher** : faire regarder ce `BAS` à l'image (la vidéo est en ligne
+depuis ce matin), ou l'accepter.
+
 ### ⛔⛔ ET DEUX INSTRUMENTS JETABLES QUI ONT MENTI, DONT UN QUI A RENDU UN ZÉRO FAUX
 
 **1. Un `grep` non ancré sur-compte.** `grep -oE "BORD"` sur les journaux rend un `BORD`
@@ -1088,6 +1244,56 @@ repaiera sinon :
 ⭐ **Et ce qui a sauvé chaque fois : un SECOND instrument qui contredit le premier.**
 `git status` contre `git check-ignore`, la fraîcheur contre le code de sortie, la version
 sans repli contre la version avec.
+
+## ⭐⭐⭐ 10.9 TROISIÈME RELÈVE (01/12, ~08:35) — ⛔ LIS CECI AVANT LE § 10.7
+
+La troisième session à tenir cette note s'arrête ici, à la règle du § 10.1.
+
+### CE QUI EST FINI, ET MESURÉ PAR MOI
+- ✅ **La garde n'est plus borgne** : douze familles lues sur douze émises, le compte
+  imprimé, deux gardes contre la rechute, et un étalon de 28 cas **vu rougir**
+  (§ 9.1quater). Commit `e5c217b85`.
+- ✅ **Les seize sont remesurés** par un vrai dry run : **0 défaut franc sur 168/168
+  écrans**, 1 ligne informative, et les quatre autres instruments à 0 faute avec leurs
+  dénominateurs. Le tableau complet est au § 9.1quater. ⛔ **Les chiffres du § 9.1bis ne
+  valent plus** : ils portaient sur cinq familles.
+- ✅ **E2 est corrigé** par `der-e6-e8`, et sa trouvaille vaut plus que les sept
+  marqueurs : la collision était le symptôme d'une **figure fausse** (triangle rouge posé
+  sur la courbe bleue, alors que la voix disait l'inverse depuis 06:51).
+- ✅ **Le § 6.1 ne porte plus sa phrase fausse**, et le trou des voisines est mesuré sans
+  être corrigé (§ 9.1quinquies).
+
+### ⚠️ CE QUI EST EN VOL
+**`der-e6-e8` (`local_0795fe06-223c-47af-b482-b23cc28e957d`)** corrige « R : 6x » de E2
+`01-situation` sur mon ordre — une étiquette traversée par une courbe, qu'**aucun
+instrument ne peut voir**. ⭐ Son journal `e2` est donc **périmé exprès** depuis 08:29:51 :
+c'est le seul des seize, et il est **à remesurer quand elle rend**.
+⛔⛔ **Elle rapporte à une session arrêtée** (`local_3fb33443-…`) : son rapport tombera
+dans le vide. **Va lui demander ses chiffres directement** (`SendMessage` vers son id) et
+**remesure** — `RELIRE=1 bash manim/poste2/dry-derivation.sh e2` suffit si son journal est
+frais, sinon un dry run de `e2` seul dans **ton** `MEDIA_SUFFIXE`.
+⚠️ Et je lui ai retiré le droit d'écrire dans cette note : **elle te rapporte, tu écris.**
+Deux sessions sur un même fichier le tronquent l'une pour l'autre sans un mot.
+
+### ⛔ LE VERROU OÙ TOUT S'ARRÊTE, ET IL N'A PAS BOUGÉ
+**L'étape D du § 10.4 : les voix doivent-elles passer par Frédéric avant les WAV ?** La
+question est **chez Frédéric** depuis ce matin, le chef a dit qu'il prévient. ⛔ **Rien de
+la suite ne part avant** — ni WAV, ni marques, ni planche de série, ni HD. ⭐ Ce n'est ni
+à toi ni à tes filles de la relancer.
+
+### ⭐⭐ LES TROIS LEÇONS DE CETTE GARDE, ET ELLES NE SONT PAS NEUVES
+1. ⛔⛔ **Un faux témoin coûte plus cher qu'un témoin absent.** `SERRE` était *dans* le
+   tableau et n'a jamais rien regardé : son zéro se lisait comme une bonne nouvelle. Une
+   famille absente se trouve en relisant le socle ; un faux témoin, non.
+2. ⛔⛔ **Un étalon au vert du premier coup ne prouve rien tant qu'on ne l'a pas vu
+   rougir** — et ma première contre-épreuve ne testait qu'une garde *cassée*, pas
+   *borgne*. C'est elle, corrigée, qui a trouvé une vraie faute chez moi.
+3. ⛔⛔ **Une liste tenue à la main à côté d'un registre finit toujours par en diverger.**
+   Le tableau d'état hier, ma ligne de sortie aujourd'hui, et le § 6.1 qui déclarait
+   orphelin un garde-fou qui criait. **Trois fois la même forme en deux jours.**
+⭐ Et ce qui a sauvé chaque fois, encore : **un second instrument qui contredit le
+premier** — `ripgrep` contre `grep -r` sur `SERRE`, les journaux contre les scènes sur
+A = 8 · B = 8 · C = 8, la fraîcheur contre mon propre dry run sur E2.
 
 ## 10.7 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE EXACT
 
