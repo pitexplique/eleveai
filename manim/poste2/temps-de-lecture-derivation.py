@@ -1,9 +1,21 @@
 # manim/poste2/temps-de-lecture-derivation.py
 # UN BLOC RESTE-T-IL ASSEZ LONGTEMPS POUR ÊTRE LU ? (29/11/2026)
 #
-#   python -X utf8 manim/poste2/temps-de-lecture-derivation.py
+#   python -X utf8 manim/poste2/temps-de-lecture-derivation.py               # mode PAROLE
+#   python -X utf8 manim/poste2/temps-de-lecture-derivation.py --bornes      # mode REEL
 #   python -X utf8 manim/poste2/temps-de-lecture-derivation.py --tous        # tous les blocs
 #   python -X utf8 manim/poste2/temps-de-lecture-derivation.py --etalonner   # il doit CRIER
+#   python -X utf8 manim/poste2/temps-de-lecture-derivation.py --etalon-majorants
+#
+# ⛔⛔ LE MODE DECIDE DU CHIFFRE, ET AUCUN DEBIT NE SE CITE SANS LUI (§ 7 de la note) :
+#   · par defaut  = mode PAROLE : une PREDICTION sur un debit constant de 2,529 mots/s.
+#     481 blocs, pire 2,52 mots/s (01/12).
+#   · `--bornes`   = mode REEL : il lit les bornes `ECRAN` d'un dry run, et depuis que
+#     les 16 marques existent ces bornes sont celles du film SONORISE. 465 blocs
+#     mesures + 16 MAJORES (le dernier ecran n'a pas de borne de fin), pire 2,20 mots/s
+#     et majorant 0,67 sur les 16 — donc 481/481 couverts, 0 au-dessus de la regle.
+#   ⚠️ `--muet` est l'ANCIEN nom de `--bornes`, devenu faux le jour des WAV. Accepte,
+#      mais il previent.
 #
 # ⛔⛔ L'ANGLE MORT QU'IL COMBLE, ET IL A COÛTÉ UN HD. `AUDIT-AVANCE` mesure si un bloc
 # paraît TROP TÔT. **Personne ne mesurait s'il reste ASSEZ LONGTEMPS.** Un écran peut
@@ -786,7 +798,22 @@ if __name__ == "__main__":
         sys.exit(etalon_majorants())
     if "--etalonner" in sys.argv:
         sys.exit(etalonner())
-    if "--muet" in sys.argv:
-        # ⛔ le mode qui lit les bornes d'un dry run MUET : voir le bloc DEBIT_PAROLE.
+    # ⭐⭐ `--bornes` EST LE NOM JUSTE DEPUIS LE 01/12, ET `--muet` ETAIT DEVENU FAUX.
+    # Ce mode lit les bornes `ECRAN` d'un dry run. Il s'appelait `--muet` parce qu'avant
+    # les WAV ces bornes ne decrivaient aucun film sonorise : sans voix, `_duree_voix`
+    # est nul, `au_mot` n'attend rien, et un ecran durait la somme de ses animations.
+    # ⛔ Depuis que les 16 marques sont posees, c'est EXACTEMENT L'INVERSE : ce mode est
+    # le seul qui mesure le film reel, et c'est le mode PAROLE (par defaut) qui est une
+    # prediction sur un debit constant. Garder le nom `--muet` pour le mode REEL etait
+    # un contresens, et un nom faux coute le temps du lecteur suivant.
+    # ⚠️ `--muet` reste ACCEPTE, et il n'est pas silencieux : il dit qu'il est perime.
+    #    Il est cite dans des commentaires, dans la note de reprise et dans des briefs
+    #    de sessions ; le retirer d'un coup ferait echouer une commande recopiee.
+    if "--bornes" in sys.argv or "--muet" in sys.argv:
+        if "--muet" in sys.argv:
+            print("⚠️ « --muet » est PERIME : ce mode lit les bornes d'un dry run, et "
+                  "depuis les WAV")
+            print("   ces bornes sont celles du film SONORISE — il n'a plus rien de "
+                  "muet. Dire « --bornes ».\n")
         sys.exit(main("--tous" in sys.argv))
     sys.exit(main_parole("--tous" in sys.argv))
