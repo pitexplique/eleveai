@@ -430,10 +430,12 @@ comme ça d'emblée.
 
 ### 9.2 Ce qui reste, dans l'ordre exact
 
-1. **E1 à E8**, paysage par paysage : la voix (`manim/voix/terminale-der-*.json`), puis
-   la scène, puis un dry run, puis le temps de lecture. ⛔ Jamais un lot.
-2. **S1 à S8**, les shorts. ⚠️ `-r 480,854` au rendu, et Manim range dans `854p15` (il
-   nomme d'après la HAUTEUR).
+1. ✅ **E1, E2, E3 et S1, S2, S3 sont faits** — l'état mesuré est au § 9.1.
+2. ⏳ **E4 à E8 et S4 à S8**, un épisode à la fois : la voix
+   (`manim/voix/terminale-der-*.json`), puis la scène, puis `ancres-derivation.py`,
+   puis le dry run, puis le temps de lecture. ⛔ Jamais un lot.
+   ⚠️ Pour un short : `-r 480,854` au rendu, et Manim range dans `854p15` (il nomme
+   d'après la HAUTEUR) — `dry-derivation.sh` le sait déjà.
 3. **Le dry run des seize**, et le temps de lecture sur les seize.
 4. ⏳ **Puis, et seulement sur la parole du chef** : les voix à faire valider, les WAV
    (⛔⛔ `-Debit -6` AUX DEUX ÉTAPES — à la génération du WAV *et* à celle des marques,
@@ -445,6 +447,10 @@ comme ça d'emblée.
 | commit | ce qu'il porte |
 |---|---|
 | `78170eed8` | les deux socles (`der_ecrans.py`, `der_ecrans_short.py`) |
+| `e24495375` | E1 + les trois instruments (`ancres-derivation.py`, `temps-de-lecture-derivation.py`, `dry-derivation.sh`) |
+| `dc548c256` | S1, E2, S2 + `rect_produit` dans les deux socles |
+| `4b0680ebf` | E3, S3 |
+| `afc664dfb` | la note : l'état mesuré des six, et la règle de la phrase de fin |
 
 ⛔ **Par chemin explicite, jamais `git add -A`** : plusieurs sessions travaillent dans ce
 dépôt en même temps.
