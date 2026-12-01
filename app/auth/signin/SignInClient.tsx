@@ -1421,17 +1421,39 @@ export default function SignInClient({
                   « Changer d'email » le fait revenir. Il s'adresse aux élèves :
                   toujours au « tu ». */}
               {modePin || emailSent || needsProfile || choisirPin ? null : modeInscription ? (
-                <p className="mt-5 border-t border-slate-200 pt-4 text-xs text-slate-600">
-                  Élève d’un établissement, avec des codes donnés par ton
-                  professeur ?{" "}
-                  <button
-                    type="button"
-                    onClick={() => choisirMode(false)}
-                    className="font-semibold text-emerald-700 underline"
-                  >
-                    Connexion établissement
-                  </button>
-                </p>
+                /* ⭐ 01/12/2026, Frédéric : « la vision du code établissement est
+                   obligatoire dans connexion, mais pour inscription à réfléchir ».
+                   Tranché : pas le formulaire (un élève à codes ne S'INSCRIT pas,
+                   il se connecte), mais un encart qu'on voit, au lieu d'une petite
+                   ligne grise. Le risque évité : l'élève de la classe qui clique
+                   « Inscription » et se crée un compte email en double. Le bouton
+                   ouvre la Connexion, directement sur le code établissement. */
+                <div className="mt-5 border-t border-slate-200 pt-4">
+                  <div className="flex items-center gap-3 rounded-xl border-2 border-amber-300 bg-amber-50 p-3">
+                    <span aria-hidden="true" className="text-3xl leading-none">🪪</span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-black text-slate-900">
+                        Ton prof t’a donné une carte avec des codes&nbsp;?
+                      </p>
+                      <p className="text-[13px] font-semibold text-slate-700">
+                        Pas besoin de t’inscrire : tu as déjà un compte.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          choisirMode(false);
+                          setTimeout(() => {
+                            document.getElementById("connexion-etablissement")?.scrollIntoView({ block: "center" });
+                            document.getElementById("code-etablissement")?.focus();
+                          }, 50);
+                        }}
+                        className="mt-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800"
+                      >
+                        Me connecter avec mes codes
+                      </button>
+                    </div>
+                  </div>
+                </div>
               ) : (
               <div id="connexion-etablissement" className="mt-5 border-t border-slate-200 pt-5">
                 <h2 className="text-sm font-semibold text-slate-900">
@@ -1447,6 +1469,7 @@ export default function SignInClient({
                       Code établissement
                     </label>
                     <input
+                      id="code-etablissement"
                       type="text"
                       value={codeEtablissement}
                       onChange={(e) => setCodeEtablissement(e.target.value)}
