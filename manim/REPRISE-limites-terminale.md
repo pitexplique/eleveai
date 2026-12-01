@@ -687,6 +687,28 @@ perd quand même.** ⚠️ Fait neuf, non documenté ailleurs.
 | logarithme | **5** | 0,41 à **1,39 s** | ⚠️ **EN LIGNE, vu par des élèves** |
 | dérivation | 0 | — | après correction |
 
+### ⛔⛔ ET MA CAUSE N'EN COUVRAIT QUE TROIS — LE QUATRIÈME EST AILLEURS
+
+Les 9 trous sont **tous dans E6**, qui porte **3** des 4 `RETARD`. **Le quatrième est
+dans `e5-lim_asymptote`, et il n'avait pas de cause** : ma phrase le laissait couvert
+par une explication qui ne le portait pas. ⭐ Relevé par le chef, et c'est
+« mesure juste, phrase fausse » — la faute que je venais d'écrire sur mes 5 692 lignes.
+
+**Mesuré, et l'arithmétique tombe sur le chiffre du journal :** dans `02-idee`,
+l'ancre vise les **premiers mots du clip** (position 0, prononcés à **0,101 s**). Mais
+entre `dire("02-idee")` et elle, l'écran joue `Write(titre)` (0,5 s) et
+`FadeIn(g_fleche_infini)` (0,4 s), plus la mascotte : **~0,93 s d'animation
+d'ouverture**. Le bloc demande donc un instant **0,83 s dans le passé** — et le journal
+dit **0,83 s**.
+
+⭐⭐ **C'est donc une TROISIÈME cause, et elle est d'écriture, pas de conversion :**
+**une ancre posée sur les premiers mots d'un clip, derrière des animations
+d'ouverture, ne peut pas être attendue.** Aucune marque ne manque ici.
+⚠️ Elle est bénigne — le bloc paraît à l'ouverture de son propre écran — mais elle se
+reproduit toute seule : un écran qui commence par un titre et une figure, puis ancre
+sur la première phrase de sa voix, la refera. ⭐ Le remède d'écriture est d'ancrer sur
+un mot **plus loin** dans la phrase, pas de raccourcir l'ouverture.
+
 ⭐ **Moins nombreux et plus petits que ceux d'une série que Frédéric a livrée.** La
 conséquence est qu'un bloc paraît jusqu'à 1 s avant son mot, sur 4 écrans sur 126.
 ⛔ Et le remède n'est PAS dans le convertisseur : `cues2marques-espace.py` sert des
