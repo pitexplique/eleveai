@@ -565,6 +565,49 @@ interdits, leur boucle de travail et la définition de « fini ».
 sont muets PAR CONSTRUCTION** — leurs zéros ne valent rien, et les annoncer comme un
 acquittement serait une faute. Le temps de lecture est en **mode PRÉDICTION**.
 
+### ✅ 9.4 LES DOUZE SONT ÉCRITS (01/12, ~20:40) — commits `86129c934` et `6e13106b2`
+
+24 fichiers, **0 hors territoire** sur les deux commits, rien de poussé.
+⛔ **Ce que j'ai remesuré moi-même**, pas repris de leurs rapports :
+
+| ce qu'on mesure | le chiffre | sur combien |
+|---|---|---|
+| ⭐ **les questions, relues à l'`ast`** | **3 propositions partout · 0 écart au manifeste** | **12 épisodes sur 12 · 18 questions sur 18, 0 manquante** |
+| la place de la bonne réponse | **A = 6 · B = 6 · C = 6** | 18 — le compte du § 4.5 devient un **constat** |
+| fichiers de voix | clés dans l'ordre du gabarit (15 et 6) | **12 sur 12** |
+| glyphes interdits dans la voix | **0** `⩽` `⩾` · **0** « ∞ » (la voix dit « plus l'infini ») | 12 fichiers |
+| mots de voix | **12 184** | 6 paysages (1 555 à 1 911) · 6 shorts (283 à 429) |
+
+⛔⛔ **ET MON PREMIER CONTRÔLE DES 18 QUESTIONS ÉTAIT FAUX, DANS LES DEUX SENS.**
+Il annonçait « 14 fichiers lus sur 12 » et **28 fautes** — toutes imaginaires. Deux
+causes, chez moi :
+· un `split('/')` sur des chemins **Windows** : le filtre des socles n'a pas pris, et
+  chaque nom d'épisode portait « terminale\ » devant, donc **aucune** clé ne
+  correspondait au manifeste → « hors manifeste » 12 fois ;
+· un comptage de **parenthèses** au lieu des cartes : un `(x + 1)` dans un énoncé
+  devenait une quatrième proposition → « 4 propositions » 6 fois.
+⭐⭐ **Ce qui l'a montré, c'est le DÉNOMINATEUR IMPRIMÉ** : « 14 sur 12 » est
+impossible, et c'est la seule ligne qui ne pouvait pas mentir. Sans elle, j'aurais
+renvoyé 28 fausses fautes à deux filles qui n'avaient rien fait de mal.
+⭐ Refait à l'`ast`, qui **lit la structure** au lieu de la deviner : un contrôle qui
+re-parse du texte à la main est une seconde implémentation du langage, et deux
+implémentations divergent en silence.
+
+### ⏳ 9.5 LA PRÉDICTION DES DURÉES, ÉCRITE AVANT LA PREMIÈRE SYNTHÈSE
+
+`manim/poste2/.prediction-durees-limites.txt`, commit `8eebb2f7e`.
+⚠️ **Au repère de 0,411 s/mot — qui vient d'une AUTRE série, donc c'est une
+prédiction, pas une mesure — 4 shorts sur 6 dépasseraient le plafond de 1 min 58**
+que Frédéric veut, de 11 s à 58 s. Tenir le plafond demanderait de couper ~345 mots,
+⛔ ce que la règle n° 3 interdit sans sa parole.
+⭐ **La question ne monte au chef qu'APRÈS la mesure réelle** : une question posée sur
+une prédiction est une question posée deux fois. C'est ce qui a arrêté les 8 shorts de
+la dérivation avant leur HD, et la réponse n'est jamais venue.
+⭐ Et une prédiction sur l'étalon lui-même est écrite à côté : je le crois
+**sous-estimateur de 0 à 8 %** ici (une série pleine de nombres lus en toutes
+lettres). **Si la mesure tombe EN DESSOUS, c'est l'étalon qu'il faut refaire, pas la
+série.**
+
 ### 9.2 L'état, au fil de l'eau
 
 | ce qu'on mesure | le chiffre | sur combien |
@@ -572,7 +615,8 @@ acquittement serait une faute. Le temps de lecture est en **mode PRÉDICTION**.
 | socles recopiés | ✅ **2** | 2 |
 | outils recopiés | ✅ **14** | 13 demandés |
 | socle **gelé** | ✅ oui, après 2 corrections **vues à l'image** | — |
-| épisodes écrits | ⏳ 0 | 12 |
+| épisodes écrits | ✅ **12** | 12 |
+| questions conformes au manifeste | ✅ **18** | 18 |
 | WAV | ⏳ 0 | **126 clips** (6 × 15 + 6 × 6) |
 | fichiers de marques | ⏳ 0 | 12 |
 | planches `-ql` | ⏳ 0 | 12 |
