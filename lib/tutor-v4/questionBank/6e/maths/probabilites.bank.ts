@@ -138,7 +138,7 @@ const O = {
   bonbon: { s: "bonbon", p: "bonbons", f: false, couleurs: ["rouge", "vert", "jaune", "orange", "rose", "blanc"] },
   feutre: { s: "feutre", p: "feutres", f: false, couleurs: TOUTES },
   perle: { s: "perle", p: "perles", f: true, couleurs: TOUTES },
-  balle: { s: "balle de tennis", p: "balles de tennis", f: true, couleurs: ["jaune", "orange", "blanc", "vert", "rose"] },
+  balle: { s: "balle", p: "balles", f: true, couleurs: ["jaune", "orange", "blanc", "vert", "rose"] },
   ballon: { s: "ballon", p: "ballons", f: false, couleurs: ["rouge", "bleu", "vert", "jaune", "rose", "violet", "orange"] },
   pomme: { s: "pomme", p: "pommes", f: true, couleurs: ["rouge", "vert", "jaune"] },
   poisson: { s: "poisson", p: "poissons", f: false, couleurs: ["rouge", "orange", "jaune", "bleu", "vert"] },
@@ -161,24 +161,26 @@ type CtxUrne = {
   /** Le verbe de l'événement : « tirer », « attraper »… */
   v: string;
 };
+// ⭐ 01/12/2026 — Frédéric : « des phrases trop longues ». Une idée par phrase,
+// 10 mots au plus : le décor en 2-3 mots, puis le tirage.
 const CTX_URNES: CtxUrne[] = [
-  { o: O.bille, pose: (p, c) => `Dans le sac de billes ${de(p.nom)}, il y a ${c}.`, tire: (p) => `${p.nom} prend une bille au hasard, sans regarder.`, v: "tirer" },
-  { o: O.jeton, pose: (_p, c) => `Pour un jeu de société, une boîte contient ${c}.`, tire: (p) => `${p.nom} pioche un jeton au hasard.`, v: "piocher" },
-  { o: O.bonbon, pose: (p, c) => `Au goûter, le bocal ${de(p.nom)} contient ${c}.`, tire: (p) => `${maj(ilElle(p))} prend un bonbon au hasard, les yeux fermés.`, v: "prendre" },
-  { o: O.feutre, pose: (p, c) => `Dans la trousse ${de(p.nom)}, il y a ${c}.`, tire: (p) => `${maj(ilElle(p))} attrape un feutre au hasard, sans regarder.`, v: "attraper" },
-  { o: O.perle, pose: (p, c) => `Pour fabriquer un bracelet, ${p.nom} a une boîte avec ${c}.`, tire: (p) => `${maj(ilElle(p))} prend une perle au hasard.`, v: "prendre" },
-  { o: O.balle, pose: (_p, c) => `Au club de tennis, un panier contient ${c}.`, tire: (p) => `${p.nom} prend une balle au hasard.`, v: "prendre" },
-  { o: O.ballon, pose: (p, c) => `Pour l’anniversaire ${de(p.nom)}, un carton contient ${c}.`, tire: (p) => `${p.nom} sort un ballon au hasard.`, v: "sortir" },
-  { o: O.pomme, pose: (_p, c) => `Dans la cuisine, un panier contient ${c}.`, tire: (p) => `${p.nom} prend une pomme au hasard, sans regarder.`, v: "prendre" },
-  { o: O.poisson, pose: (_p, c) => `À la fête foraine, le bac de la pêche à la ligne contient ${c}.`, tire: (p) => `${p.nom} attrape un poisson au hasard.`, v: "attraper" },
-  { o: O.teeshirt, pose: (p, c) => `Pour son voyage, ${p.nom} a mis dans sa valise ${c}.`, tire: (p) => `Le matin, ${ilElle(p)} prend un tee-shirt au hasard.`, v: "prendre" },
-  { o: O.crayon, pose: (_p, c) => `En arts plastiques, un pot contient ${c}.`, tire: (p) => `${p.nom} prend un crayon au hasard.`, v: "prendre" },
-  { o: O.cube, pose: (p, c) => `Dans le jeu de construction ${de(p.nom)}, il y a ${c}.`, tire: (p) => `${maj(ilElle(p))} prend un cube au hasard dans la boîte.`, v: "prendre" },
-  { o: O.macaron, pose: (_p, c) => `À la pâtisserie, une boîte contient ${c}.`, tire: (p) => `${p.nom} choisit un macaron au hasard, les yeux fermés.`, v: "choisir" },
-  { o: O.fleur, pose: (p, c) => `Au jardin, ${p.nom} a cueilli ${c}.`, tire: (p) => `${maj(ilElle(p))} en prend une au hasard pour faire un bouquet.`, v: "prendre" },
-  { o: O.dossard, pose: (_p, c) => `Avant le cross du collège, un sac contient ${c}.`, tire: (p) => `${p.nom} prend un dossard au hasard.`, v: "prendre" },
-  { o: O.mediator, pose: (p, c) => `Dans l’étui de guitare ${de(p.nom)}, il y a ${c}.`, tire: (p) => `${maj(ilElle(p))} prend un médiator au hasard.`, v: "prendre" },
-  { o: O.jeton, pose: (_p, c) => `À la kermesse de Saint-Pierre, à La Réunion, un sac contient ${c}.`, tire: (p) => `${p.nom} pioche un jeton au hasard.`, v: "piocher" },
+  { o: O.bille, pose: (p, c) => `Le sac ${de(p.nom)} contient ${c}.`, tire: (p) => `${maj(ilElle(p))} prend une bille au hasard.`, v: "tirer" },
+  { o: O.jeton, pose: (_p, c) => `Une boîte de jeu contient ${c}.`, tire: (p) => `${p.nom} pioche un jeton au hasard.`, v: "piocher" },
+  { o: O.bonbon, pose: (p, c) => `Le bocal ${de(p.nom)} contient ${c}.`, tire: (p) => `${maj(ilElle(p))} prend un bonbon au hasard.`, v: "prendre" },
+  { o: O.feutre, pose: (p, c) => `La trousse ${de(p.nom)} contient ${c}.`, tire: (p) => `${maj(ilElle(p))} prend un feutre au hasard.`, v: "prendre" },
+  { o: O.perle, pose: (p, c) => `${p.nom} a une boîte avec ${c}.`, tire: (p) => `${maj(ilElle(p))} prend une perle au hasard.`, v: "prendre" },
+  { o: O.balle, pose: (_p, c) => `Au tennis, un panier contient ${c}.`, tire: (p) => `${p.nom} prend une balle au hasard.`, v: "prendre" },
+  { o: O.ballon, pose: (_p, c) => `Un carton contient ${c}.`, tire: (p) => `${p.nom} sort un ballon au hasard.`, v: "sortir" },
+  { o: O.pomme, pose: (_p, c) => `Un panier contient ${c}.`, tire: (p) => `${p.nom} prend une pomme au hasard.`, v: "prendre" },
+  { o: O.poisson, pose: (_p, c) => `À la pêche à la ligne, le bac contient ${c}.`, tire: (p) => `${p.nom} attrape un poisson au hasard.`, v: "attraper" },
+  { o: O.teeshirt, pose: (p, c) => `La valise ${de(p.nom)} contient ${c}.`, tire: (p) => `${maj(ilElle(p))} prend un tee-shirt au hasard.`, v: "prendre" },
+  { o: O.crayon, pose: (_p, c) => `Un pot contient ${c}.`, tire: (p) => `${p.nom} prend un crayon au hasard.`, v: "prendre" },
+  { o: O.cube, pose: (p, c) => `La boîte ${de(p.nom)} contient ${c}.`, tire: (p) => `${maj(ilElle(p))} prend un cube au hasard.`, v: "prendre" },
+  { o: O.macaron, pose: (_p, c) => `Une boîte contient ${c}.`, tire: (p) => `${p.nom} choisit un macaron au hasard.`, v: "choisir" },
+  { o: O.fleur, pose: (p, c) => `${p.nom} a cueilli ${c}.`, tire: (p) => `${maj(ilElle(p))} en prend une au hasard.`, v: "prendre" },
+  { o: O.dossard, pose: (_p, c) => `Avant le cross, un sac contient ${c}.`, tire: (p) => `${p.nom} prend un dossard au hasard.`, v: "prendre" },
+  { o: O.mediator, pose: (p, c) => `L’étui ${de(p.nom)} contient ${c}.`, tire: (p) => `${maj(ilElle(p))} prend un médiator au hasard.`, v: "prendre" },
+  { o: O.jeton, pose: (_p, c) => `À la kermesse de Saint-Pierre, un sac contient ${c}.`, tire: (p) => `${p.nom} pioche un jeton au hasard.`, v: "piocher" },
 ];
 
 /** ★1-★2 : l'urne, la boîte ; aucune histoire, aucun prénom. */
@@ -230,10 +232,9 @@ function urneAvec(ns: number[]): Urne {
 const totalUrne = (u: Urne) => u.contenu.reduce((a, x) => a + x.n, 0);
 const groupe = (o: Objet, c: Coul, n: number) => `${n} ${n > 1 ? o.p : o.s} ${accorde(c, o.f, n > 1)}`;
 /** En mode simple : « 3 boules rouges, 2 bleues et 1 verte » (le nom une seule fois). */
+// 01/12/2026 : le nom une seule fois partout (« 6 cubes rouges, 5 orange et 1 noir »).
 const contenuUrne = (u: Urne) =>
-  SIMPLE || COURT
-    ? listeFr(u.contenu.map((x, i) => (i === 0 ? groupe(u.ctx.o, x.c, x.n) : `${x.n} ${accorde(x.c, u.ctx.o.f, x.n > 1)}`)))
-    : listeFr(u.contenu.map((x) => groupe(u.ctx.o, x.c, x.n)));
+  listeFr(u.contenu.map((x, i) => (i === 0 ? groupe(u.ctx.o, x.c, x.n) : `${x.n} ${accorde(x.c, u.ctx.o.f, x.n > 1)}`)));
 /** ★3 court : la moitié du temps, le sac est seulement dessiné (24 objets au plus) et le texte n'en redonne pas le contenu. */
 const situationUrne = (u: Urne) =>
   SIMPLE
@@ -280,19 +281,19 @@ const CTX_NUM: CtxNum[] = [
   { Ns: [6, 8, 10, 12, 15, 20], mot: "nombre", pose: (p, N) => `${p.nom} mélange ${N} cartes numérotées de 1 à ${N}. ${maj(ilElle(p))} en tire une au hasard.` },
   {
     Ns: [4, 5, 6, 8, 10, 12], mot: "nombre",
-    pose: (p, N) => `À la kermesse, une roue a ${N} secteurs de même taille, numérotés de 1 à ${N}. ${p.nom} la fait tourner.`,
+    pose: (p, N) => `${p.nom} fait tourner une roue. Ses ${N} secteurs égaux sont numérotés de 1 à ${N}.`,
     canvas: (N) => probabilitesCanvas({ variant: "roue", roue: { segments: Array.from({ length: N }, (_, i) => ({ label: String(i + 1), poids: 1 })) } }),
   },
-  { Ns: [10, 12, 15, 20, 25, 30], mot: "numéro", pose: (p, N) => `Au loto de l’école, un sac contient ${N} boules numérotées de 1 à ${N}. ${p.nom} en tire une au hasard.` },
-  { Ns: [20, 30, 40, 50], mot: "numéro", pose: (p, N) => `Pour la tombola, ${N} tickets numérotés de 1 à ${N} sont dans une urne. ${p.nom} en tire un au hasard.` },
-  { Ns: [20, 24, 25, 28, 30], mot: "numéro", pose: (_p, N) => `Les ${N} élèves d’une classe sont numérotés de 1 à ${N}. Le professeur tire un numéro au hasard.` },
-  { Ns: [11, 12, 15, 16, 18, 20], mot: "numéro", pose: (p, N) => `Au club de foot, ${N} maillots numérotés de 1 à ${N} sont dans un sac. ${p.nom} en prend un au hasard.` },
-  { Ns: [8, 10, 12, 15, 20], mot: "numéro", pose: (p, N) => `Dans un jeu vidéo, ${p.nom} entre dans un monde de ${N} niveaux numérotés de 1 à ${N}. Le jeu en choisit un au hasard.` },
-  { Ns: [10, 12, 16, 20], mot: "numéro", pose: (p, N) => `Au jardin partagé, ${N} parcelles sont numérotées de 1 à ${N}. On tire au sort la parcelle ${de(p.nom)}.` },
-  { Ns: [10, 12, 15, 20], mot: "numéro", pose: (p, N) => `En colonie de vacances, ${N} chambres sont numérotées de 1 à ${N}. ${p.nom} reçoit une chambre tirée au hasard.` },
-  { Ns: [12, 15, 20, 24], mot: "numéro", pose: (p, N) => `Au parc animalier, ${N} enclos sont numérotés de 1 à ${N}. ${p.nom} tire au hasard le premier enclos à visiter.` },
-  { Ns: [8, 10, 12], mot: "numéro", pose: (p, N) => `Au cours de musique, ${N} morceaux sont numérotés de 1 à ${N}. ${p.nom} en tire un au hasard pour le jouer.` },
-  { Ns: [10, 15, 20], mot: "numéro", pose: (p, N) => `Au marché de Saint-Paul, à La Réunion, une loterie a ${N} billets numérotés de 1 à ${N}. ${p.nom} en tire un au hasard.` },
+  { Ns: [10, 12, 15, 20, 25, 30], mot: "numéro", pose: (p, N) => `Au loto, ${N} boules sont numérotées de 1 à ${N}. ${p.nom} en tire une au hasard.` },
+  { Ns: [20, 30, 40, 50], mot: "numéro", pose: (p, N) => `Une tombola a ${N} tickets numérotés de 1 à ${N}. ${p.nom} en tire un au hasard.` },
+  { Ns: [20, 24, 25, 28, 30], mot: "numéro", pose: (_p, N) => `Les ${N} élèves d’une classe sont numérotés de 1 à ${N}. Le professeur en tire un au hasard.` },
+  { Ns: [11, 12, 15, 16, 18, 20], mot: "numéro", pose: (p, N) => `Au foot, ${N} maillots sont numérotés de 1 à ${N}. ${p.nom} en prend un au hasard.` },
+  { Ns: [8, 10, 12, 15, 20], mot: "numéro", pose: (_p, N) => `Un jeu vidéo a ${N} niveaux numérotés de 1 à ${N}. Il en choisit un au hasard.` },
+  { Ns: [10, 12, 16, 20], mot: "numéro", pose: (p, N) => `Au jardin, ${N} parcelles sont numérotées de 1 à ${N}. On tire au sort celle ${de(p.nom)}.` },
+  { Ns: [10, 12, 15, 20], mot: "numéro", pose: (p, N) => `En colonie, ${N} chambres sont numérotées de 1 à ${N}. ${p.nom} en reçoit une au hasard.` },
+  { Ns: [12, 15, 20, 24], mot: "numéro", pose: (p, N) => `Au zoo, ${N} enclos sont numérotés de 1 à ${N}. ${p.nom} en tire un au hasard.` },
+  { Ns: [8, 10, 12], mot: "numéro", pose: (p, N) => `En musique, ${N} morceaux sont numérotés de 1 à ${N}. ${p.nom} en tire un au hasard.` },
+  { Ns: [10, 15, 20], mot: "numéro", pose: (p, N) => `Au marché de Saint-Paul, ${N} billets sont numérotés de 1 à ${N}. ${p.nom} en tire un au hasard.` },
 ];
 /** ★1-★2 : un dé, une boule ou un jeton numérotés, une roue. */
 const deCanvas = (N: number) => (N === 6 ? probabilitesCanvas({ variant: "de", de: { faces: [1, 2, 3, 4, 5, 6] } }) : undefined);
@@ -478,12 +479,12 @@ function exemple(cat: Cat, piece = false): Exemple {
 const SECTEUR: Objet = { s: "secteur", p: "secteurs", f: false, couleurs: ["rouge", "bleu", "vert", "jaune", "violet", "orange", "rose"] };
 const INTROS_ROUE: ((p: Prenom) => string)[] = [
   (p) => `À la kermesse, ${p.nom} fait tourner une roue.`,
-  (p) => `Dans un jeu de société, ${p.nom} fait tourner la roue des couleurs.`,
+  (p) => `Dans un jeu, ${p.nom} fait tourner une roue.`,
   (p) => `À la fête de l’école, ${p.nom} lance la roue de la loterie.`,
   (p) => `Au centre de loisirs, ${p.nom} fait tourner la roue des activités.`,
-  (p) => `Au cours de sport, ${p.nom} fait tourner une roue pour choisir son équipe.`,
-  (p) => `Au musée des sciences, ${p.nom} fait tourner une roue de jeu.`,
-  (p) => `Au festival de musique, ${p.nom} fait tourner la roue des cadeaux.`,
+  (p) => `Au sport, ${p.nom} fait tourner une roue.`,
+  (p) => `Au musée, ${p.nom} fait tourner une roue.`,
+  (p) => `Au festival, ${p.nom} fait tourner la roue des cadeaux.`,
   (p) => `Au camping, ${p.nom} fait tourner la roue du jeu du soir.`,
 ];
 type Roue = { intro: (p: Prenom) => string; p: Prenom; contenu: { c: Coul; n: number }[] };
@@ -507,7 +508,7 @@ const situationRoue = (r: Roue) =>
     ? `Une roue a ${totalRoue(r)} secteurs égaux : ${listeFr(r.contenu.map((x) => `${x.n} ${accorde(x.c, false, x.n > 1)}`))}.`
     : COURT
       ? `${randomChoice(INTROS_ROUE_COURTES)(r.p)} ${randomChoice(["Ses secteurs sont égaux.", "Les secteurs ont la même taille."])}`
-      : `${r.intro(r.p)} La roue a ${totalRoue(r)} secteurs de même taille : ${listeFr(r.contenu.map((x) => groupe(SECTEUR, x.c, x.n)))}.`;
+      : `${r.intro(r.p)} Ses ${totalRoue(r)} secteurs égaux : ${listeFr(r.contenu.map((x) => `${x.n} ${accorde(x.c, false, x.n > 1)}`))}.`;
 function evtRoue(r: Roue, cs: Coul[], pas = false) {
   const a = cs.map((c) => accorde(c, false, false));
   const v = COURT ? "" : "obtenir ";
@@ -571,7 +572,7 @@ function exempleProche(cat: Cat): Exemple {
 function poserProche(ex: Exemple, cat: Cat) {
   const rep = cat === "peu" ? "proche de 0" : cat === "tres" ? "proche de 1" : MOT_CAT[cat];
   const text = randomChoice([
-    `${ex.texte} La probabilité de « ${ex.lib} » est-elle proche de 0, proche de 1, ou est-ce impossible ou certain ?`,
+    `${ex.texte} « ${ex.lib} » : est-ce proche de 0, proche de 1, impossible ou certain ?`,
     `${ex.texte} Où se place la probabilité de « ${ex.lib} » ?`,
     `${ex.texte} La probabilité de « ${ex.lib} » est…`,
     `${ex.texte} Choisis ce qui décrit le mieux « ${ex.lib} ».`,
@@ -734,23 +735,21 @@ function experienceRepetee(): ExpRep {
   }
   if (r === 1) {
     const [lib, num, den] = randomChoice([["deux piles", 1, 4], ["deux faces", 1, 4], ["un pile et un face", 1, 2]] as const);
-    return { p, intro: (n) => (COURT ? `${p.nom} lance ${milliers(n)} fois deux pièces.` : `${p.nom} lance ${milliers(n)} fois deux pièces en même temps.`), lib: ob2(lib), num, den, objet: "les pièces" };
+    return { p, intro: (n) => `${p.nom} lance ${milliers(n)} fois deux pièces.`, lib: ob2(lib), num, den, objet: "les pièces" };
   }
   if (r === 2) {
     const N = randomChoice([4, 6, 6, 8, 10, 12]);
     const e = Math.random() < 0.7 ? EVN.egal("nombre", ri(1, N)) : EVN.pair("nombre");
     // une seule face (1/N), ou les faces paires (la moitié, N étant pair)
     const den = e.lib.includes("pair") ? 2 : N;
-    return { p, intro: (n) => (COURT ? `${p.nom} lance ${milliers(n)} fois un dé à ${N} faces.` : `${p.nom} lance ${milliers(n)} fois un dé à ${N} faces, numérotées de 1 à ${N}.`), lib: e.lib, num: 1, den, objet: "le dé" };
+    return { p, intro: (n) => `${p.nom} lance ${milliers(n)} fois un dé à ${N} faces.`, lib: e.lib, num: 1, den, objet: "le dé" };
   }
   if (r === 3) {
     const T = randomChoice([4, 5, 6, 8, 10]);
     const c = ri(1, T - 1);
     const ro = roueAvec([c, T - c]);
     const intro = (n: number) =>
-      COURT
-        ? `${p.nom} fait tourner ${milliers(n)} fois une roue de ${T} secteurs égaux : ${listeFr(ro.contenu.map((x) => `${x.n} ${accorde(x.c, false, x.n > 1)}`))}.`
-        : `${p.nom} fait tourner ${milliers(n)} fois une roue. Elle a ${T} secteurs de même taille : ${listeFr(ro.contenu.map((x) => groupe(SECTEUR, x.c, x.n)))}.`;
+      `${p.nom} fait tourner ${milliers(n)} fois une roue de ${T} secteurs égaux : ${listeFr(ro.contenu.map((x) => `${x.n} ${accorde(x.c, false, x.n > 1)}`))}.`;
     const g = pgcd(c, T);
     return { p, intro, lib: evtRoue(ro, [ro.contenu[0].c]), num: c / g, den: T / g, objet: "la roue" };
   }
@@ -765,7 +764,7 @@ function experienceRepetee(): ExpRep {
     intro: (n) =>
       COURT
         ? `${cont} contient ${groupe(o, c1, a)} et ${b} ${accorde(c2, o.f, b > 1)}. ${p.nom} en tire ${un(o)} au hasard ${milliers(n)} fois, en ${o.f ? "la" : "le"} remettant.`
-        : `${cont} contient ${listeFr([groupe(o, c1, a), groupe(o, c2, b)])}. ${p.nom} tire ${milliers(n)} fois ${un(o)} ${o.s} au hasard, en ${o.f ? "la" : "le"} remettant à chaque fois.`,
+        : `${cont} contient ${groupe(o, c1, a)} et ${b} ${accorde(c2, o.f, b > 1)}. ${p.nom} tire ${milliers(n)} fois ${un(o)} ${o.s} au hasard. ${maj(ilElle(p))} ${o.f ? "la" : "le"} remet à chaque fois.`,
     lib: `${COURT ? "" : "tirer "}${un(o)} ${o.s} ${accorde(c1, o.f, false)}`,
     num: a / g,
     den: (a + b) / g,
@@ -804,16 +803,16 @@ function tirageEcart(normal: boolean) {
 type CtxDeux = { o: Objet; cont: string; contF: boolean; v: string; tire: (filles: boolean) => string };
 const chac = (f: boolean) => (f ? "chacune" : "chacun");
 const CTX_DEUX: CtxDeux[] = [
-  { o: O.bille, cont: "sac", contF: false, v: "tirer", tire: (f) => `${chac(f)} tire une bille au hasard dans son sac.` },
-  { o: O.bonbon, cont: "bocal", contF: false, v: "prendre", tire: (f) => `${chac(f)} prend un bonbon au hasard dans son bocal.` },
-  { o: O.jeton, cont: "boîte", contF: true, v: "piocher", tire: (f) => `${chac(f)} pioche un jeton au hasard dans sa boîte.` },
-  { o: O.feutre, cont: "trousse", contF: true, v: "prendre", tire: (f) => `${chac(f)} prend un feutre au hasard dans sa trousse.` },
-  { o: O.perle, cont: "boîte", contF: true, v: "prendre", tire: (f) => `${chac(f)} prend une perle au hasard dans sa boîte.` },
-  { o: O.cube, cont: "boîte", contF: true, v: "prendre", tire: (f) => `${chac(f)} prend un cube au hasard dans sa boîte.` },
-  { o: O.balle, cont: "panier", contF: false, v: "prendre", tire: (f) => `${chac(f)} prend une balle au hasard dans son panier.` },
-  { o: O.ballon, cont: "carton", contF: false, v: "sortir", tire: (f) => `${chac(f)} sort un ballon au hasard de son carton.` },
-  { o: O.crayon, cont: "pot", contF: false, v: "prendre", tire: (f) => `${chac(f)} prend un crayon au hasard dans son pot.` },
-  { o: O.macaron, cont: "boîte", contF: true, v: "choisir", tire: (f) => `${chac(f)} choisit un macaron au hasard dans sa boîte.` },
+  { o: O.bille, cont: "sac", contF: false, v: "tirer", tire: (f) => `${chac(f)} tire une bille au hasard.` },
+  { o: O.bonbon, cont: "bocal", contF: false, v: "prendre", tire: (f) => `${chac(f)} prend un bonbon au hasard.` },
+  { o: O.jeton, cont: "boîte", contF: true, v: "piocher", tire: (f) => `${chac(f)} pioche un jeton au hasard.` },
+  { o: O.feutre, cont: "trousse", contF: true, v: "prendre", tire: (f) => `${chac(f)} prend un feutre au hasard.` },
+  { o: O.perle, cont: "boîte", contF: true, v: "prendre", tire: (f) => `${chac(f)} prend une perle au hasard.` },
+  { o: O.cube, cont: "boîte", contF: true, v: "prendre", tire: (f) => `${chac(f)} prend un cube au hasard.` },
+  { o: O.balle, cont: "panier", contF: false, v: "prendre", tire: (f) => `${chac(f)} prend une balle au hasard.` },
+  { o: O.ballon, cont: "carton", contF: false, v: "sortir", tire: (f) => `${chac(f)} sort un ballon au hasard.` },
+  { o: O.crayon, cont: "pot", contF: false, v: "prendre", tire: (f) => `${chac(f)} prend un crayon au hasard.` },
+  { o: O.macaron, cont: "boîte", contF: true, v: "choisir", tire: (f) => `${chac(f)} choisit un macaron au hasard.` },
 ];
 
 /* Comparer deux événements d'une même expérience. */
@@ -1394,13 +1393,12 @@ export const probabilitesBank: TutorBankItemV4[] = [
       }
       const o = ctx.o;
       const cont = (p: Prenom) => `${ctx.contF ? "la" : "le"} ${ctx.cont} ${de(p.nom)}`;
-      const s1 = listeFr([groupe(o, c, r1), groupe(o, d, t1 - r1)]);
-      const s2 = listeFr([groupe(o, d, t2 - r2), groupe(o, c, r2)]);
+      const s1 = `${groupe(o, c, r1)} et ${t1 - r1} ${accorde(d, o.f, t1 - r1 > 1)}`;
+      const s2 = `${groupe(o, d, t2 - r2)} et ${r2} ${accorde(c, o.f, r2 > 1)}`;
       const lib = `${ctx.v} ${un(o)} ${o.s} ${accorde(c, o.f, false)}`;
       const filles = p1.f && p2.f;
       const autant = filles ? "elles ont autant de chances" : "ils ont autant de chances";
       const text =
-        `${p1.nom} et ${p2.nom} ont ${filles ? "chacune" : "chacun"} ${ctx.contF ? "une" : "un"} ${ctx.cont}. ` +
         `Dans ${cont(p1)}, il y a ${s1}. Dans ${cont(p2)}, il y a ${s2}. ${maj(ctx.tire(filles))} ` +
         randomChoice([
           `Qui a le plus de chances de « ${lib} » ?`,
@@ -2706,7 +2704,7 @@ export const probabilitesBank: TutorBankItemV4[] = [
       const p = randomChoice(PRENOMS);
       const enChances = Math.random() < 0.5;
       const { bonne, choices } = fractionsProposees(fav, total, enChances ? chances : (x, y) => `${x}/${y}`);
-      const intro = `${ctx.voici(p)} Le tableau donne le nombre de ${o.p} de chaque couleur. ${maj(un(o))} ${o.s} est ${o.f ? "prise" : "pris"} au hasard.`;
+      const intro = `${ctx.voici(p)} Le tableau les compte par couleur. On en prend ${un(o)} au hasard.`;
       const text = enChances
         ? `${intro} Combien de chances y a-t-il de « ${lib} » ?`
         : randomChoice([`${intro} Quelle est la probabilité de « ${lib} » ?`, `${intro} Écris la probabilité de « ${lib} ».`]);
@@ -2781,7 +2779,7 @@ export const probabilitesBank: TutorBankItemV4[] = [
       ];
       const LIEUX = [
         "À la kermesse", "À la fête foraine", "À la fête de l’école", "À la fête du village",
-        "Au festival de musique", "Au marché de Saint-Paul, à La Réunion", "Au centre de loisirs",
+        "Au festival de musique", "Au marché de Saint-Paul", "Au centre de loisirs",
       ];
       const cas = randomChoice(["total", "gagnants", "moitie", "moitie", "egal"] as const);
       let n1: number, k1: number, n2: number, k2: number;
@@ -2803,7 +2801,7 @@ export const probabilitesBank: TutorBankItemV4[] = [
       const text =
         `${randomChoice(LIEUX)}, deux stands proposent un jeu. Stand A : ${jA(n1, k1)}. Stand B : ${jB(n2, k2)}. ` +
         randomChoice([
-          `${p.nom} veut avoir le plus de chances de gagner. Quel stand doit-${ilElle(p)} choisir ?`,
+          `${p.nom} veut gagner. Quel stand doit-${ilElle(p)} choisir ?`,
           `Où ${p.nom} a-t-${ilElle(p)} le plus de chances de gagner ?`,
           `${p.nom} hésite. Quel stand donne le plus de chances de gagner ?`,
         ]);
@@ -3426,7 +3424,7 @@ export const probabilitesBank: TutorBankItemV4[] = [
           return {
             text:
               `${e.intro(n)} La probabilité de « ${e.lib} » vaut ${pr}. ` +
-              `${maj(ilElle(e.p))} obtient ce résultat ${k} fois. Quelle est la fréquence observée de ce résultat ?`,
+              `${maj(ilElle(e.p))} obtient ce résultat ${k} fois. Quelle est la fréquence observée ?`,
             format: "qcm",
             choices: shuffle(cands),
             expected: [`${k}/${n}`],
@@ -3634,7 +3632,7 @@ export const probabilitesBank: TutorBankItemV4[] = [
       return {
         text:
           `${e.intro(n)} L’événement « ${e.lib} » se produit ${milliers(k)} fois. ` +
-          `La probabilité est ${fracTxt(e.num, e.den)} : on en attendait environ ${milliers(attendu)}. ` +
+          `La probabilité est ${fracTxt(e.num, e.den)}. On attendait environ ${milliers(attendu)}. ` +
           randomChoice(["Que peut-on en penser ?", "Qu’en conclure ?", "Quelle conclusion est la bonne ?"]),
         format: "qcm",
         choices: shuffle(choices),
@@ -3699,7 +3697,7 @@ export const probabilitesBank: TutorBankItemV4[] = [
       // Deux séries : la petite s'écarte beaucoup (hasard), la grande s'écarte un peu en fréquence mais énormément en nombre.
       const piece = Math.random() < 0.5;
       const lib = piece ? "obtenir pile" : "obtenir le nombre 6";
-      const objet = piece ? "une pièce" : "un dé à 6 faces, numérotées de 1 à 6";
+      const objet = piece ? "une pièce" : "un dé";
       const pr = piece ? 1 / 2 : 1 / 6;
       const [A, B] = deuxPrenoms();
       const cas = randomChoice(["grande", "grande", "aucune"] as const);
@@ -3902,7 +3900,7 @@ export const probabilitesBank: TutorBankItemV4[] = [
             text:
               `${e.intro(n1)} L’événement « ${e.lib} » se produit ${k1} fois. ` +
               `Puis ${ilElle(e.p)} recommence avec ${milliers(n2)} essais : l’événement se produit ${milliers(k2)} fois. ` +
-              `La probabilité de cet événement vaut ${pr}. Quelle série a une fréquence plus proche de la probabilité ?`,
+              `La probabilité vaut ${pr}. Quelle série s’en approche le plus ?`,
             format: "qcm",
             choices: [c1, c2, "les deux sont aussi proches"],
             expected: [d1 < d2 ? c1 : c2],
@@ -3986,7 +3984,7 @@ export const probabilitesBank: TutorBankItemV4[] = [
         } else if (r === 1) {
           const N = randomChoice([4, 6, 8, 10, 12]);
           const v = ri(1, N);
-          texte = `${p.nom} lance un dé à ${N} faces, numérotées de 1 à ${N}. Le ${v} n’est pas sorti depuis ${k} lancers.`;
+          texte = `${p.nom} lance un dé à ${N} faces. Le ${v} n’est pas sorti depuis ${k} lancers.`;
           lib = `obtenir le nombre ${v}`;
           sortie = `le ${v}`;
           den = N;
@@ -3997,7 +3995,7 @@ export const probabilitesBank: TutorBankItemV4[] = [
           const ro = roueAvec([c, T - c]);
           const coul = ro.contenu[0].c;
           const leC = coul === "orange" ? "l’orange" : `le ${coul}`;
-          texte = `${p.nom} fait tourner une roue. Elle a ${T} secteurs de même taille : ${listeFr(ro.contenu.map((x) => groupe(SECTEUR, x.c, x.n)))}. ${maj(leC)} n’est pas sorti depuis ${k} tours.`;
+          texte = `${p.nom} fait tourner une roue de ${T} secteurs égaux : ${listeFr(ro.contenu.map((x) => `${x.n} ${accorde(x.c, false, x.n > 1)}`))}. ${maj(leC)} n’est pas sorti depuis ${k} tours.`;
           lib = evtRoue(ro, [coul]);
           sortie = leC;
           num = c / pgcd(c, T);
