@@ -343,7 +343,6 @@ const ROUTES: RouteConfig[] = [
   { path: "/fetes/dipavali", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
   { path: "/simulateur-dipavali", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
   { path: "/simulateur-sapin", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
-  { path: "/simulateur-sapin", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
   { path: "/simulateur-pere-noel", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-11-28") },
   { path: "/simulateur-cyclone", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },
   { path: "/simulateur-sucre", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },
