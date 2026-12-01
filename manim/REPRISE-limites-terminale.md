@@ -535,12 +535,43 @@ déclarée dans la table de `dry-limites.sh` et **son cas dans l'étalon**.
 ⭐⭐ La règle derrière, et elle est générale : **un garde qui ne regarde rien doit se
 taire, mais un GESTE qui ne fait rien doit crier.**
 
+### ✅ 9.1quater LES DEUX CORRECTIONS SONT POSÉES, ET LE SOCLE EST GELÉ (01/12, ~18:30)
+
+Commit `5a7f6d8e0`, **9 fichiers, 0 hors territoire, rien de poussé**. Remesuré par moi,
+pas repris de son rapport :
+
+| ce qu'on mesure | le chiffre | sur combien |
+|---|---|---|
+| `etalon-dry-limites.sh` | ⭐ **48 cas au vert sur 48** (46 avant), **vu rougir à 45/48** | relancé par moi |
+| familles déclarées vs émises | **16 = 16**, `EFFACEMENT-VIDE` dans la table | 6 fichiers de source lus |
+| le morphe, revu à l'image | `pas2 50 %` : **plus aucune valeur en bouillie** — point et pointillés en mouvement continu, **aucun nombre** pendant le pas | 3 images au zoom, relues par moi |
+| les lectures reviennent | `pas3 25 %` : « 2,625 » et « 2,667 » **nets** | — |
+
+⛔⛔ **À PARTIR D'ICI LES DEUX SOCLES SONT GELÉS.** Ils ont été mesurés, rendus **et
+regardés à l'image** : toute correction de socle périme ce qui a été vu. Une fille qui
+croit en avoir besoin **s'arrête et pose UNE question**.
+
+### ⏳ 9.3 LES FILLES D'ÉCRITURE, ET LEUR TERRITOIRE
+
+| fille | ce qu'elle porte | son suffixe |
+|---|---|---|
+| `lim-e1-e3` | E1 `lim_reference`, E2 `lim_operations`, E3 `lim_infini` + S1, S2, S3 | `MEDIA_SUFFIXE=-a` |
+| `lim-e4-e6` | E4 `lim_point`, E5 `lim_asymptote`, E6 `lim_defi` + S4, S5, S6 | `MEDIA_SUFFIXE=-b` |
+
+Les deux ont reçu **en entier** : le manifeste de leurs trois épisodes écran par écran,
+les places de réponse, les neuf règles, les quatre causes des défauts visuels, les
+interdits, leur boucle de travail et la définition de « fini ».
+⚠️ Et l'avertissement qui compte à ce stade : **sans WAV, `AUDIT-AVANCE` et `RETARD`
+sont muets PAR CONSTRUCTION** — leurs zéros ne valent rien, et les annoncer comme un
+acquittement serait une faute. Le temps de lecture est en **mode PRÉDICTION**.
+
 ### 9.2 L'état, au fil de l'eau
 
 | ce qu'on mesure | le chiffre | sur combien |
 |---|---|---|
 | socles recopiés | ✅ **2** | 2 |
 | outils recopiés | ✅ **14** | 13 demandés |
+| socle **gelé** | ✅ oui, après 2 corrections **vues à l'image** | — |
 | épisodes écrits | ⏳ 0 | 12 |
 | WAV | ⏳ 0 | **126 clips** (6 × 15 + 6 × 6) |
 | fichiers de marques | ⏳ 0 | 12 |
