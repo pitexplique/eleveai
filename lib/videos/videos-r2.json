@@ -17817,6 +17817,114 @@
   "youtube": "HSWJPC9hEnU",
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=geometrie_espace&microId=espace_vecteurs&display=simple"
  },
+ "terminale-ln-defi": {
+  "fichier": "terminale/maths/analyse/ln-defi/eleveai-maths-terminale-ln-defi.mp4",
+  "poster": "terminale/maths/analyse/ln-defi/eleveai-maths-terminale-ln-defi.png",
+  "vignette": "terminale/maths/analyse/ln-defi/eleveai-maths-terminale-ln-defi.vignette.webp",
+  "titre": "Combien de plants par mètre carré ? · Exercice type bac avec ln · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_defi&display=simple"
+ },
+ "terminale-ln-defi-short": {
+  "fichier": "terminale/maths/analyse/ln-defi/eleveai-maths-terminale-ln-defi-short.mp4",
+  "poster": "terminale/maths/analyse/ln-defi/eleveai-maths-terminale-ln-defi-short.png",
+  "vignette": "terminale/maths/analyse/ln-defi/eleveai-maths-terminale-ln-defi-short.vignette.webp",
+  "titre": "Le point le plus bas · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_defi&display=simple"
+ },
+ "terminale-ln-definition": {
+  "fichier": "terminale/maths/analyse/ln-definition/eleveai-maths-terminale-ln-definition.mp4",
+  "poster": "terminale/maths/analyse/ln-definition/eleveai-maths-terminale-ln-definition.png",
+  "vignette": "terminale/maths/analyse/ln-definition/eleveai-maths-terminale-ln-definition.vignette.webp",
+  "titre": "Au bout de combien de jours ? · Définir et lire le logarithme népérien · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_definition&display=simple"
+ },
+ "terminale-ln-definition-short": {
+  "fichier": "terminale/maths/analyse/ln-definition/eleveai-maths-terminale-ln-definition-short.mp4",
+  "poster": "terminale/maths/analyse/ln-definition/eleveai-maths-terminale-ln-definition-short.png",
+  "vignette": "terminale/maths/analyse/ln-definition/eleveai-maths-terminale-ln-definition-short.vignette.webp",
+  "titre": "Le miroir qui annule exp · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_definition&display=simple"
+ },
+ "terminale-ln-deriver": {
+  "fichier": "terminale/maths/analyse/ln-deriver/eleveai-maths-terminale-ln-deriver.mp4",
+  "poster": "terminale/maths/analyse/ln-deriver/eleveai-maths-terminale-ln-deriver.png",
+  "vignette": "terminale/maths/analyse/ln-deriver/eleveai-maths-terminale-ln-deriver.vignette.webp",
+  "titre": "Pourquoi on progresse de moins en moins vite ? · Dériver une fonction avec ln · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_deriver&display=simple"
+ },
+ "terminale-ln-deriver-short": {
+  "fichier": "terminale/maths/analyse/ln-deriver/eleveai-maths-terminale-ln-deriver-short.mp4",
+  "poster": "terminale/maths/analyse/ln-deriver/eleveai-maths-terminale-ln-deriver-short.png",
+  "vignette": "terminale/maths/analyse/ln-deriver/eleveai-maths-terminale-ln-deriver-short.vignette.webp",
+  "titre": "La pente s'inverse · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_deriver&display=simple"
+ },
+ "terminale-ln-equation-inequation": {
+  "fichier": "terminale/maths/analyse/ln-equation-inequation/eleveai-maths-terminale-ln-equation-inequation.mp4",
+  "poster": "terminale/maths/analyse/ln-equation-inequation/eleveai-maths-terminale-ln-equation-inequation.png",
+  "vignette": "terminale/maths/analyse/ln-equation-inequation/eleveai-maths-terminale-ln-equation-inequation.vignette.webp",
+  "titre": "Combien d'années pour doubler ? · Résoudre équations et inéquations avec ln · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_equation_inequation&display=simple"
+ },
+ "terminale-ln-equation-inequation-short": {
+  "fichier": "terminale/maths/analyse/ln-equation-inequation/eleveai-maths-terminale-ln-equation-inequation-short.mp4",
+  "poster": "terminale/maths/analyse/ln-equation-inequation/eleveai-maths-terminale-ln-equation-inequation-short.png",
+  "vignette": "terminale/maths/analyse/ln-equation-inequation/eleveai-maths-terminale-ln-equation-inequation-short.vignette.webp",
+  "titre": "L'inconnue descend de l'exposant · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_equation_inequation&display=simple"
+ },
+ "terminale-ln-limite": {
+  "fichier": "terminale/maths/analyse/ln-limite/eleveai-maths-terminale-ln-limite.mp4",
+  "poster": "terminale/maths/analyse/ln-limite/eleveai-maths-terminale-ln-limite.png",
+  "vignette": "terminale/maths/analyse/ln-limite/eleveai-maths-terminale-ln-limite.vignette.webp",
+  "titre": "Qui perd la course vers l'infini ? · Limites et croissances comparées · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_limite&display=simple"
+ },
+ "terminale-ln-limite-short": {
+  "fichier": "terminale/maths/analyse/ln-limite/eleveai-maths-terminale-ln-limite-short.mp4",
+  "poster": "terminale/maths/analyse/ln-limite/eleveai-maths-terminale-ln-limite-short.png",
+  "vignette": "terminale/maths/analyse/ln-limite/eleveai-maths-terminale-ln-limite-short.vignette.webp",
+  "titre": "ln arrive bon dernier · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_limite&display=simple"
+ },
+ "terminale-ln-proprietes": {
+  "fichier": "terminale/maths/analyse/ln-proprietes/eleveai-maths-terminale-ln-proprietes.mp4",
+  "poster": "terminale/maths/analyse/ln-proprietes/eleveai-maths-terminale-ln-proprietes.png",
+  "vignette": "terminale/maths/analyse/ln-proprietes/eleveai-maths-terminale-ln-proprietes.vignette.webp",
+  "titre": "Deux octaves, ou quatre fois la fréquence ? · Les propriétés algébriques de ln · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_proprietes&display=simple"
+ },
+ "terminale-ln-proprietes-short": {
+  "fichier": "terminale/maths/analyse/ln-proprietes/eleveai-maths-terminale-ln-proprietes-short.mp4",
+  "poster": "terminale/maths/analyse/ln-proprietes/eleveai-maths-terminale-ln-proprietes-short.png",
+  "vignette": "terminale/maths/analyse/ln-proprietes/eleveai-maths-terminale-ln-proprietes-short.vignette.webp",
+  "titre": "Le produit devient somme · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&microId=ln_proprietes&display=simple"
+ },
  "terminale-loi-normale-escalier": {
   "fichier": "terminale/maths/probabilites/loi-normale-escalier/eleveai-maths-terminale-loi-normale-escalier.mp4",
   "poster": "terminale/maths/probabilites/loi-normale-escalier/eleveai-maths-terminale-loi-normale-escalier.png",
