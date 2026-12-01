@@ -67,3 +67,10 @@ Mère : session « 6e fin », lancée par le chef d'orchestre `local_fff498f8`. 
 - Réunion : une seule mention (antennes Saint-Leu / L'Étang-Salé, reprise de la banque, `mediatrice_propriete`).
 - Voix : « l'angle x O y », « la demi-droite O z » dits ; l'écran écrit l'angle avec chapeau et [Oz). Chaque nombre dit est écrit.
 - Après le « go » : même chaîne que le lot 1 (socles `mediatrice_6e_commun.py`, `bissectrice_6e_commun.py` ou un seul `angles_6e_commun.py` ; films `6e-mediatrice*.js`, `6e-bissectrice*.js`, `6e-angle-relations*.js` ; réserver 10 jours de dates à la suite du lot 1, après le 21/01/2028).
+
+## ⏭ LOT 2 en production (01/12, mère local_37451e5b)
+- ✅ WAV Julie −6 : `public/sons/6e-mediatrice-*`, `6e-bissectrice-*`, `6e-angle-relations*` (20 dossiers, 14/7 fichiers).
+- Consignes des filles : `side-session-notes/local_37451e5b…/6e-fin-lot2-consignes-filles.md` ; état : `6e-fin-lot2-etat.md` (même dossier).
+- Filles (elles écrivent leur socle commun d'abord, commité seul) : MÉDIATRICE `local_e8240c30` (`mediatrice_6e_commun.py`, films `6e-mediatrice*`) ; BISSECTRICE + ANGLES `local_22bf20ce` (`bissectrice_6e_commun.py`, films `6e-bissectrice*`, `6e-angle-relations*`).
+- HD par la file (demandeur `6e-fin-lot2`). Sorties `manim/sorties/6e/maths/{mediatrice,bissectrice,angles}/0N-<ep>/`.
+- Reste à la mère : relecture de chaque HD (planche, bords 0, étiquettes, dessin juste avec la réponse) → branchement (outils à copier : `side-session-notes/local_37451e5b…/cercle-branchement/`) ; dates M1-M5 04 → 08/02, B1-B4 09 → 12/02, A1 13/02/2028.
