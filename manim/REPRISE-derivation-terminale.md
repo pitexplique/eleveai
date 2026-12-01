@@ -1827,9 +1827,50 @@ python -X utf8 manim/poste2/fraicheur-derivation.py
 # ⭐⭐⭐ 12. CINQUIÈME RELÈVE (01/12, ~13:10 → ~15:00) — LES PLANCHES SONT FAITES, ET REGARDÉES
 
 > ⛔ **Lis ce § 12 AVANT le § 11.7** : il est le plus récent. Il ne périme aucun chiffre
-> du § 11 (je les ai tous remesurés, ils tiennent), mais il **bloque l'étape G**.
+> du § 11 (je les ai tous remesurés, ils tiennent).
 
-## 12.1 ⛔⛔ LE FAIT DU JOUR : 12 DÉFAUTS VISUELS, ET AUCUN INSTRUMENT NE LES VOIT
+## ⭐⭐⭐ 12.0 LA TROUVAILLE PRINCIPALE : ON NE REGARDAIT QUE 12 À 14 ÉCRANS SUR 15
+
+⛔⛔ **La planche de contact rate DEUX écrans par paysage PAR CONSTRUCTION, et personne
+ne le savait.** Ce n'est pas un détail d'outillage : c'est la raison pour laquelle les
+douze défauts du § 12.2 sortent aujourd'hui et pas avant. Les relèves précédentes n'ont
+rien manqué par négligence — **elles regardaient un échantillon qui se croyait complet.**
+
+`scripts/planche-video.py` garde la **dernière image de chaque écran** et détecte la
+coupure sur la **chute de pixels allumés d'un `clear()`**. Or :
+
+1. ⛔⛔ **un écran de QUESTION n'est jamais effacé avant sa réponse** — la réponse hérite
+   de sa figure, c'est le principe même de ces épisodes. Les deux écrans sont donc vus
+   comme **UN SEUL**, et l'image gardée est celle de la **RÉPONSE**. L'énoncé et ses
+   trois propositions ne paraissent sur **aucune planche**. **−2 par paysage, −1 par
+   short**, systématiquement ;
+2. ⛔ **et l'écart n'est même pas constant** : mesuré sur les 16, la planche annonce
+   **12, 13 ou 14** écrans là où il y en a 15 (e5 : 12 · e2 : 14), et **5 ou 6** là où
+   il y en a 6. Un `clear()` partiel coupe en trop, un fondu lent ne coupe pas assez.
+
+| ce que montre la planche | ce qu'il y a |
+|---|---|
+| 12 à 14 écrans par paysage | **15** |
+| 5 à 6 par short | **6** |
+| **~196 écrans sur les 16** | **168 réels, dont 24 de question jamais montrés** |
+
+⭐⭐ **Une planche de contact ne prouve donc pas qu'on a vu les écrans. Elle prouve
+qu'on a vu ceux qu'un seuil de luminance a bien voulu couper.** Et elle a l'air
+complète : rien, sur l'image, ne dit qu'il en manque deux.
+
+⭐ **Le remède ne consiste pas à régler le seuil** — un meilleur seuil resterait une
+devinette. `manim/poste2/ecrans-derivation.sh` prend la liste des écrans **dans le
+JOURNAL du dry run**, qui la connaît, et en extrait un par un à l'image pleine, à
+l'instant où le contenu est complet. **168 sur 168 attendues, 0 échec**, et il refuse
+si le MP4 **ou le journal** est plus vieux que le script.
+
+⛔ **Ce que ça veut dire pour les séries voisines** : le logarithme, sinus-cosinus et
+TVI ont tous été validés à la planche de contact. **Leurs écrans de question n'ont donc
+jamais été regardés non plus** — ni les 1 à 3 autres que le seuil a sautés par épisode.
+⚠️ Ce n'est pas une accusation, c'est une mesure : `ecrans-derivation.sh` se recopie en
+dix minutes pour chacune. **C'est une décision du chef, pas de cette session.**
+
+## 12.1 ⛔⛔ CE QUE ÇA A SORTI : 12 DÉFAUTS VISUELS, ET AUCUN INSTRUMENT NE LES VOIT
 
 **168 écrans sur 168 regardés à l'image pleine, un par un.** Résultat :
 
@@ -2186,3 +2227,33 @@ qu'il espère y trouver.
 ⭐ Et le corollaire, qui vaut pour les chiffres autant que pour les étalons : **quand un
 instrument contredit un état qu'on croit sain, l'une des deux choses est fausse, et ce
 n'est pas toujours l'état.** Les trois fois, c'était l'étalon.
+
+## 13.6 ⭐⭐ LES 5 AMBIGUS ENTRENT DANS UNE TABLE — UN OUTIL TOUJOURS ROUGE NE SE LIT PLUS
+
+`ordre-ancres-derivation.py` rendait un **échec** sur l'état qu'on venait de déclarer
+sain : ses 5 extraits ambigus sont relus et clos (§ 13 ci-dessus), mais il les comptait
+encore comme des défauts. ⛔⛔ **Et un instrument toujours rouge ne se lit plus.** C'est
+le pendant exact du faux témoin : un témoin qui crie toujours acquitte aussi sûrement
+qu'un témoin qui se tait toujours — dans les deux cas on arrête de le consulter.
+
+✅ **`LUS_ET_CLOS`** (commit `fed3a722b`) déclare les cinq, et **exige la RAISON écrite**
+de pourquoi la première occurrence est la bonne — pas « vérifié », pas « OK » : la phrase
+de la voix qui le prouve, plus l'écart mesuré sur les marques. Un ambigu déclaré reste
+**compté et affiché avec sa raison** : l'instrument ne cache pas ce qu'il a décidé de
+taire, il ne fait plus crier, c'est tout. Code de sortie **0** sur l'état courant, pour
+que son silence veuille enfin dire quelque chose.
+
+⛔⛔ **Et la table elle-même est surveillée**, parce qu'une liste tenue à la main à côté
+d'un registre finit toujours par en diverger. Si un extrait déclaré clos est réécrit, sa
+ligne acquitte une ancre qui n'existe plus : l'instrument crie « DÉCLARATION QUI NE
+DÉSIGNE PLUS AUCUNE ANCRE AMBIGUË » et dit de retirer la ligne.
+
+L'étalon passe de 3 à **5 cas**, tous vus crier ou se taire — dont le n° 4, une
+déclaration orpheline fabriquée exprès.
+
+### ⚠️ ET UN QUATRIÈME ÉTALON COUPLÉ À SON ÉCHANTILLON, LE MÊME JOUR
+Le cas n° 1 de cet étalon attendait « **≥ 2** ambigus » sur E3. Il est devenu faux **au
+moment où j'ai posé la table**, puisque le second ambigu de E3 y est maintenant déclaré.
+⭐ Quatrième fois le 01/12 : **un étalon qui attend un compte ABSOLU se couple à l'état
+de son échantillon.** Corrigé en « ≥ 1 », avec la raison écrite sur place — parce que le
+prochain qui lira ce seuil se demandera pourquoi il n'est pas 2.
