@@ -2192,17 +2192,20 @@ et c'est voulu.
 |---|---|---|---|---|
 | **e1** `der_formules` | ✅ corrigé (2) | ✅ | ✅ | **5/5** · 515,10 s vs 514,73 (0,37) · 1920×1080 · queue +2,05 · 0 bord |
 | **e2** `der_somme_produit_quotient` | ✅ sans défaut | ✅ | ✅ | **5/5** · 577,23 s vs 576,86 (0,37) · 1920×1080 · queue +2,07 · 0 bord |
-| **e3** `der_composee_ecrire` | ✅ sans défaut | ✅ | ⏳ **en cours** | — |
+| **e3** `der_composee_ecrire` | ✅ sans défaut | ✅ | ✅ | **5/5** · 531,37 s vs 531,06 (0,30) · 1920×1080 · queue +2,07 · 0 bord |
 | **e4** `der_composee` | ✅ corrigé (1) | ✅ | ⛔ à faire | — |
-| **e5** `der_variation` | ✅ sans défaut | ✅ | ⛔ à faire | — |
+| **e5** `der_variation` | ✅ sans défaut | ✅ | ⏳ **en cours** | — |
 | **e6** `der_tangente` | ✅ corrigé (2) | ✅ | ⛔ à faire | — |
 | **e7** `der_optimisation` | ✅ corrigé (2) | ✅ | ⛔ à faire | — |
 | **e8** `der_defi` | ✅ corrigé (3) | ✅ | ⛔ à faire | — |
 | **s1 → s8** | ✅ corrigés (5 épisodes) | ✅ | ⛔⛔ **INTERDIT** | voir § 12.4 |
 
-⭐ **L'écart `-ql` / HD est stable à 0,37 s** sur les deux premiers : c'est l'arrondi au
-cadre entre 15 et 60 images/s, et il donne un repère — un écart qui s'en écarterait
-nettement, sans atteindre les 2 s de tolérance, mériterait qu'on regarde pourquoi.
+⭐ **L'écart `-ql` / HD tient dans 0,30 à 0,37 s** sur les trois premiers (e1 0,37 ·
+e2 0,37 · e3 0,30), pour des vidéos de 8 min 35 à 9 min 36 : c'est l'arrondi au cadre
+entre 15 et 60 images/s, et il donne un repère. ⭐ **Un écart qui s'en écarterait
+nettement — disons au-delà de 0,6 s — mériterait qu'on regarde pourquoi, bien avant
+d'atteindre les 2 s de tolérance.** La tolérance dit quand refuser ; ce repère-là dit
+quand s'étonner, et les deux ne sont pas le même outil.
 
 ## 12.4 ⛔⛔ CE QUI N'EST PAS FAIT, ET QU'IL NE FAUT PAS CROIRE FAIT
 
