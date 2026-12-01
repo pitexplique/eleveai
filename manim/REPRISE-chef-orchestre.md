@@ -401,3 +401,57 @@ dry run**, jamais sur la planche — c'est ce que fait `ecrans-limites.sh`.
 figure) ; **zéro de la cause 1** ; **E6 le plus exposé** ; et **les instruments à 0 pendant ce
 temps**. ⭐ Elle y a aussi écrit ce qui la ferait douter d'**elle** plutôt que de la série :
 **0 défaut sur 102**.
+
+---
+
+## 8. ⛔⛔ LE TEXTE QUI RAPETISSE EN SILENCE — ET IL EST DANS CINQ SÉRIES EN LIGNE
+
+Trouvé **à l'œil**, sur **5 écrans regardés** des limites, par aucun compteur : **trois chemins
+du socle rapetissent un texte au lieu de le replier** — `t(larg=)`, `col()` et `sous()`
+appellent tous `scale_to_fit_width` sans rien dire.
+
+⭐⭐ **Deux lignes écrites avec le MÊME `fs` et le MÊME `larg` sortent à des tailles
+DIFFÉRENTES, et c'est la plus LONGUE qui devient la plus PETITE.** Donc **la ligne qui porte la
+raison** — le « pourquoi ta réponse est fausse » — est la moins lisible de l'écran.
+- `e6 07b-reponse` : « B : 499 n'est pas une limite… » sort **2,12× plus petite** que la ligne
+  « C : » juste en dessous ;
+- `e4 04b-reponse` : **1,46× plus petite**.
+
+⛔ **Le coût est pédagogique, pas esthétique**, et il est **pire qu'un débordement** : un texte
+rapetissé reste lisible à l'œil d'un adulte sur un grand écran, et devient **illisible pour un
+élève sur un téléphone**. ⭐ Et la docstring de `sous()` **énonçait déjà la règle deux lignes
+au-dessus du code qui la viole** : « elle ne refait pas le garde-fou de `col()`, parce qu'il
+rétrécit en silence et que c'est précisément ce qu'on veut voir ». Puis elle rétrécit en
+silence. **Une note qui énonce la règle ne la fait pas appliquer.**
+
+### LA MESURE : 10 SOCLES LUS SUR 10, 9 SONT MUETS
+`manim/poste2/chef-rapetisse-socles.py` lit chaque méthode à l'`ast` et demande si un
+`_rapetisse` ou un `print` est appelé **dans la même méthode**. **46 méthodes ajustent une
+taille, 39 sans aucun témoin.**
+
+| socle | méthodes muettes | série | au registre d'`origin/main` |
+|---|---|---|---|
+| `ln_ecrans.py` / `_short` | `t` `col` `gauche` `carte_choix` / `t` `pose` `entete` `carte_choix` | logarithme | **12** |
+| `der_ecrans.py` / `_short` | + `chaine` | dérivation | **16** |
+| `trigo_ecrans.py` / `_short` | idem | sinus-cosinus | **8** |
+| `espace_ecrans.py` | `t` `col` `gauche` `carte_choix` | espace + produit scalaire | **24** |
+| `analyse_ecrans.py` | `t` `col` `gauche` `carte_choix` | continuité-TVI | **11** |
+| `lim_ecrans.py` | ⭐ `t` `col` `sous` **gardés** ; restent `gauche` `carte_choix` | limites | 0 (pas en ligne) |
+| `lim_ecrans_short.py` | ⛔ **tout muet** — le garde ne couvrait que le paysage | limites | 0 |
+
+⭐⭐ **71 vidéos en ligne**, reliées socle → scènes par le **graphe des imports**, puis au
+registre. ⛔ **Ce n'est donc pas une régression du socle des limites** : il en est né.
+
+### ⛔ CE QUE CETTE MESURE NE DIT PAS, ET IL FAUT LE DIRE À FRÉDÉRIC AVEC
+**Un chemin présent n'est pas un défaut vu.** Les 2 défauts viennent de **5 écrans regardés
+dans UNE série** : ce n'est pas un taux, et on ne peut pas le transporter — c'est la faute n° 9
+du § 3. **Personne n'a regardé les 71.** Le seul contrôle qui tranche est de **rejouer un dry
+run `-ql` avec le garde `RAPETISSE` posé** sur chaque socle en production, puis de lire les
+facteurs. ⛔⛔ **Mesure seule, aucune correction sur une vidéo que des élèves regardent** : la
+décision appartient à Frédéric.
+
+### ⚠️ ET LA TROISIÈME FOIS QU'UN DE MES INSTRUMENTS A MENTI SUR SA PORTÉE
+Ma **première** version de `chef-rapetisse-socles.py` ne cherchait que dans `manim/scripts` et
+a rendu **6 socles** — en ratant `trigo_ecrans*` et `analyse_ecrans.py`, **qui vivent dans
+`manim/poste2`**. ⭐⭐ **Un socle non lu est un socle déclaré sain**, et j'aurais conclu
+« sinus et TVI sont hors de cause ». Portée élargie à tout `manim/` : 6 → **10**.
