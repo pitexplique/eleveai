@@ -447,10 +447,49 @@ partout ailleurs. Signalé au chef.
 > final**, jamais repris d'un journal de travail, et chacun porte **sa portée et son
 > mode**.
 
+### 9.1 ✅ LE SOCLE ET L'OUTILLAGE SONT POSÉS — 01/12, ~17:40, commit `7d4486715`
+
+⛔ **Les chiffres ci-dessous sont les MIENS**, pas ceux du rapport de la fille : je les
+ai recomptés sur l'état du dépôt et relancé chaque instrument moi-même (règle du
+§ 10.1, point 10).
+
 | ce qu'on mesure | le chiffre | sur combien |
 |---|---|---|
-| socles recopiés | ⏳ 0 | 2 |
-| outils recopiés | ⏳ 0 | 13 |
+| fichiers du commit **hors territoire** | **0** | 16 fichiers |
+| `lim_ecrans.py` | **1 562 l.**, **60** méthodes | 57 chez `der_ecrans.py` : **7 jetées + 10 neuves** |
+| `lim_ecrans_short.py` | **480 l.**, **22** méthodes | 22 chez `der_ecrans_short.py` |
+| les 7 méthodes de dérivée | **0 définition** (`g_fp`, `g_tangente`, `g_secante`, `g_triangle_pente`, `_g_bornes_droite`, `rect_produit`, `chaine`) | les 2 socles |
+| les 4 objets de dessin neufs | **4 sur 4** passent par `_g_inscrire` → `G.courbes` | `g_marcheur`, `g_couloir`, `g_mur`, `g_fleche_infini` |
+| `_dans_cadre` du socle short | **réécrit sur `bord_x`/`bord_y`**, pas emprunté | vérifié après la copie (§ 5.3) |
+| instruments | **14**, tous exécutés par moi | 13 demandés + `banc-objets-limites.py` |
+| `dry-limites.sh --familles` | **15 familles déclarées, 15 émises, 0 hors table** | **6 fichiers de source lus**, compte imprimé |
+| `etalon-dry-limites.sh` | ⭐ **46 cas au vert sur 46**, et son journal est **FABRIQUÉ** | 46 — ⛔ relancé par moi, pas repris |
+| les 6 instruments Python | **6 sur 6** refusent de laisser passer leur zéro | « 0 sur 126 attendus » · « 0/12 épisode lu, RIEN à conclure » |
+| poussé | **rien** : 3 commits d'avance sur `origin/poste2` | — |
+
+⭐⭐ **LA FAMILLE NEUVE EST `FORMES`** : le socle sait désormais crier sur une forme
+indéterminée mal rangée, et elle est **déclarée dans la table du dry run** — donc le
+garde n° 3 (« une famille émise et non déclarée fait crier ») reste au vert pour la
+bonne raison, et non parce que personne ne l'a ajoutée.
+
+⏳⏳ **ET LE SEUL POINT OUVERT DU SOCLE, écrit par la fille elle-même à
+`lim_ecrans.py:1019` :** `g_marcheur.vers()` fait un `Transform` entre deux textes de
+longueurs différentes (« 2,5 » → « 2,667 »), qui **morphe glyphe par glyphe**, et
+**personne ne l'a vu à l'image**. Le socle a été exercé sans rendu (banc d'essai :
+32 essais, 0 KO) — ⛔ et un banc d'essai ne voit pas un morphe.
+⛔⛔ **Le problème n'est pas le défaut, c'est le CALENDRIER** : le socle gèle dès qu'un
+épisode est mesuré sur lui. Si le morphe est illisible, le remède est **dans le socle**,
+donc c'est avant les douze épisodes ou jamais. ⭐ C'est exactement ce que la dérivation
+a payé : quatre causes nommées, **aucune corrigeable**, parce que seize planches étaient
+déjà regardées. **Mesuré à part, au `-ql`, AVANT de lancer l'écriture**, prédiction
+écrite d'abord dans `manim/poste2/.prediction-marcheur.txt`.
+
+### 9.2 L'état, au fil de l'eau
+
+| ce qu'on mesure | le chiffre | sur combien |
+|---|---|---|
+| socles recopiés | ✅ **2** | 2 |
+| outils recopiés | ✅ **14** | 13 demandés |
 | épisodes écrits | ⏳ 0 | 12 |
 | WAV | ⏳ 0 | **126 clips** (6 × 15 + 6 × 6) |
 | fichiers de marques | ⏳ 0 | 12 |
