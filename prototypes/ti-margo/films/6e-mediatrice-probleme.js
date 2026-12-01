@@ -51,7 +51,7 @@ FILMS['probleme']=function(outils){
       c.strokeStyle='#343a40'; c.lineWidth=30; c.beginPath(); c.arc(PB_CX,PB_CY+40,PB_R+15,0,7); c.stroke();
       centreCraie0(c,PB_CX,PB_CY+40);
       if(T>=c30){ segCraie(c,PB_CX,PB_CY+40,PB_CX+PB_R,PB_CY+40,(T-c30)/.4,ME_MIL,9); etiqCraie(c,'30 cm',PB_CX+PB_R/2,PB_CY-10,52,ME_MIL);
-        ecrire(c,'Centre → bord :',PB_XR,140,52,CRAIE.gris); ecrire(c,'30 cm',PB_XR,225,88*zoom(T,c30,.4),ME_MIL); }
+        ecrire(c,'Centre → bord :',PB_XR,140,42,CRAIE.gris); ecrire(c,'30 cm',PB_XR,225,88*zoom(T,c30,.4),ME_MIL); }
       if(T>=cDiam){ const z=zoom(T,cDiam,.4); ecrire(c,'Diamètre :',PB_XR,380,60,CRAIE.jaune); ecrire(c,'?',PB_XR,490,150*z,CRAIE.jaune); }
       tab.maj(); return; }
     if(T>=tRoue||T>=finTitre) pbMorceau(c);
@@ -65,13 +65,13 @@ FILMS['probleme']=function(outils){
     if(T<ouf){ /* la réponse : le centre est sur la médiatrice, mais où ? une deuxième la croise pile au centre */
       pbCorde(c,PB_P1,PB_P2); pbMed(c,PB_P1,PB_P2,1);
       if(T<rUne){ for(const t of [60,190,300]){ croixCraie(c,m1x+u1[0]*t,m1y+u1[1]*t,'',CRAIE.jaune); ecrire(c,'?',m1x+u1[0]*t+40,m1y+u1[1]*t,48,CRAIE.jaune); } }
-      ecrire(c,'Une médiatrice :',PB_XR,130,54,ME_MED); ecrire(c,'mais où ?',PB_XR,205,60,CRAIE.jaune);
-      if(T>=rUne){ pbCorde(c,PB_P2,PB_P3); pbMed(c,PB_P2,PB_P3,(T-rUne)/.8,'#b197fc'); ecrire(c,'Une deuxième',PB_XR,360,54,'#b197fc'); }
+      ecrire(c,'Une médiatrice :',PB_XR,130,44,ME_MED); ecrire(c,'mais où ?',PB_XR,205,60,CRAIE.jaune);
+      if(T>=rUne){ pbCorde(c,PB_P2,PB_P3); pbMed(c,PB_P2,PB_P3,(T-rUne)/.8,'#b197fc'); ecrire(c,'Une deuxième',PB_XR,360,48,'#b197fc'); }
       if(T>=rPile){ croixCraie(c,PB_CX,PB_CY,'',CE_CENTRE0); ecrire(c,'le centre !',PB_XR,470,62*zoom(T,rPile,.4),CE_CENTRE0); }
       tab.maj(); return; }
     /* ouf : deux cordes, deux médiatrices, elles se croisent ici : le cercle colle */
     pbCorde(c,PB_P1,PB_P2); pbMed(c,PB_P1,PB_P2,1); pbCorde(c,PB_P2,PB_P3); pbMed(c,PB_P2,PB_P3,1,'#b197fc');
-    if(T>=oCroisent){ croixCraie(c,PB_CX,PB_CY,'',CE_CENTRE0); ecrire(c,'Elles se',PB_XR,140,60,CRAIE.blanc); ecrire(c,'croisent ici',PB_XR,215,60,CE_CENTRE0); }
+    if(T>=oCroisent){ croixCraie(c,PB_CX,PB_CY,'',CE_CENTRE0); ecrire(c,'Elles se',PB_XR,140,60,CRAIE.blanc); ecrire(c,'croisent ici',PB_XR,215,54,CE_CENTRE0); }
     if(T>=oCroisent+.3){ const u=borne01((T-oCroisent-.3)/1.3); arcCraie(c,PB_CX,PB_CY,PB_R,Math.PI*.6,Math.PI*.6+u*2*Math.PI,1,'#ff922b',8);
       if(u<1) compasCraie(c,PB_CX,PB_CY,PB_R,Math.PI*.6+u*2*Math.PI,90); }
     if(T>=oCercle){ coche(c,PB_XR-40,370,.55); ecrire(c,'Ça colle !',PB_XR,520,70*zoom(T,oCercle,.4),CRAIE.ok); }

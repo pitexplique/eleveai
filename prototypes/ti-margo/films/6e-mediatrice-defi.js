@@ -87,7 +87,7 @@ FILMS['defi']=function(outils){
     ...suiteDe(q,60,62,[a1('Le premier est à 4 mètres,'),a1('le deuxième à 4 mètres…')],[a1('et le troisième à 10 mètres.'),a1('Il râle !')])
   ];
   qd('Question !');
-  const phraseQ=[qd('Pour être à égale distance'),qd('des trois copains,'),qd('que faut-il tracer ?')];
+  const phraseQ=[qd('Pour être à égale distance des'),qd('trois copains, que faut-il tracer ?')];
   const tq=k=>mq(k)-q;
   const choix=[['le milieu de deux copains',tq(13),tq(17)],['deux médiatrices, et leur croisement',tq(19),tq(24)],['un cercle autour d’un copain',tq(26),tq(30)]];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
@@ -102,7 +102,7 @@ FILMS['defi']=function(outils){
     `<rect x="110" y="120" width="40" height="24" rx="5" fill="#a0522d"/>`+
     `<text x="282" y="160" font-family="Segoe UI" font-weight="800" font-size="110" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,acc+1,'Le goûter à égale<br>distance des trois ?'+PARI,mini);
-  return { clips,FIN,titre:'Le goûter des trois copains',ceinture:0,finTitre,groupes,finClip:'05-abonne',
+  return { clips,FIN,titre:'Le goûter des copains',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,mes,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:1,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,choix,

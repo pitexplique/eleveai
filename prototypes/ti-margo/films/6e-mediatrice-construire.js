@@ -14,7 +14,9 @@ function coArcs(c,e,w,ua,ub,coul=ME_ARC){
   if(ua>0&&ua<1) compasCraie(c,CO_A,CO_Y,e,-w+2*w*ua,110);
   if(ub>0&&ub<1) compasCraie(c,CO_B,CO_Y,e,Math.PI+w-2*w*ub,110); }
 function coSegment(c,lab=true){ segCraie(c,CO_A,CO_Y,CO_B,CO_Y,1,ME_SEG,9); croixCraie(c,CO_A,CO_Y,'A',CRAIE.blanc,-10,52); croixCraie(c,CO_B,CO_Y,'B',CRAIE.blanc,10,52);
-  if(lab) ecrire(c,'10 cm',CO_M,CO_Y+62,50,ME_SEG); }
+  if(lab) coLab(c); }
+/* « 10 cm » sur un fond de tableau : lisible même quand un arc ou la médiatrice passe dessous */
+function coLab(c){ c.fillStyle='#1f3b2c'; c.fillRect(CO_M-78,CO_Y+36,156,52); ecrire(c,'10 cm',CO_M,CO_Y+62,50,ME_SEG); }
 
 FILMS['construire']=function(outils){
   const DUR={'00-accroche':7.61,'01-tracer':5.24,'02-question':16.22,'02b-reponse':9.52,'03-ouf':8.65,'04-commentaire':10.17,'05-abonne':6.10};
@@ -59,7 +61,7 @@ FILMS['construire']=function(outils){
       tab.maj(); return; }
     if(T<q){ /* « Un arc depuis A, un arc depuis B… Ils ne se touchent pas ! » */
       coSegment(c); coArcs(c,E3,W3,(T-tArcA)/1.0,(T-tArcB)/1.0,CRAIE.faux); colonne(c,T);
-      if(T>=tTouchent){ trou(c); ecrire(c,'Ils ne se',CO_XR,540,58*zoom(T,tTouchent,.4),CRAIE.faux); ecrire(c,'touchent pas !',CO_XR,610,58,CRAIE.faux); }
+      if(T>=tTouchent){ trou(c); ecrire(c,'Ils ne se',CO_XR,540,46*zoom(T,tTouchent,.4),CRAIE.faux); ecrire(c,'touchent pas !',CO_XR,600,46,CRAIE.faux); }
       tab.maj(); return; }
     if(T<ouf){ /* la réponse : à 3 cm, les arcs ne se croisent pas */
       coSegment(c); coArcs(c,E3,W3,1,1,CRAIE.faux); trou(c);
@@ -72,8 +74,8 @@ FILMS['construire']=function(outils){
     if(T>=oCroisent){ c.fillStyle=CRAIE.blanc; for(const s of [-1,1]){ c.beginPath(); c.arc(CO_M,CO_Y+s*H6,11,0,7); c.fill(); } coche(c,CO_XR-40,330,.5); }
     if(T>=oRelie) segCraie(c,CO_M,CO_Y-H6-60,CO_M,CO_Y+H6+60,(T-oRelie)/.6,ME_MED,9);
     if(T>=oVoila){ angleDroitCraie(c,CO_M,CO_Y,1,0,0,-1,30); codageCraie(c,CO_A,CO_Y,CO_M,CO_Y,1); codageCraie(c,CO_M,CO_Y,CO_B,CO_Y,1);
-      ecrire(c,'La médiatrice !',CO_XR,520,58*zoom(T,oVoila,.4),ME_MED); }
-    tab.maj();
+      ecrire(c,'La médiatrice !',CO_XR,520,40*zoom(T,oVoila,.4),ME_MED); }
+    coLab(c); tab.maj();
   }
 
   const a0=dit('00-accroche'), a1=dit('01-tracer'), a3=dit('03-ouf'), a4=dit('04-commentaire'), qd=dit('02-question'), dr=dit('02b-reponse');

@@ -58,7 +58,7 @@ FILMS['propriete']=function(outils){
     if(T<q){ /* « Mais les ballons sont tout en bas… et moi en haut de la colline » */
       scene0(c,T); prMoi(c,PR_MX,PR_TOP); prTirets(c,PR_MX,PR_TOP,PR_R,'#ff8787'); prTirets(c,PR_MX,PR_TOP,PR_B,'#74c0fc');
       croixCraie(c,PR_MX,PR_R[1],'',ME_MIL);
-      if(T>=vBas) ecrire(c,'Ballons : en bas',PR_XR,200,54*zoom(T,vBas,.4),CRAIE.blanc);
+      if(T>=vBas) ecrire(c,'Ballons :',PR_XR,170,54*zoom(T,vBas,.4),CRAIE.blanc); ecrire(c,'en bas',PR_XR,240,54*zoom(T,vBas,.4),CRAIE.blanc);
       if(T>=vHaut) ecrire(c,'Moi : en haut !',PR_XR,330,58*zoom(T,vHaut,.4),'#69db7c');
       tab.maj(); return; }
     if(T<ouf){ /* la réponse : sur la médiatrice, très longue ; le milieu n'est qu'un de ses points */
@@ -67,14 +67,14 @@ FILMS['propriete']=function(outils){
       if(T>=rMilieu){ croixCraie(c,PR_MX,PR_R[1],'',ME_MIL); ecrire(c,'le milieu',PR_MX+120,PR_R[1]-40,44,ME_MIL); }
       prMoi(c,PR_MX,PR_TOP);
       ecrire(c,'Sur la',PR_XR,140,64,ME_MED); ecrire(c,'médiatrice',PR_XR,220,64,ME_MED);
-      if(T>=rMilieu){ ecrire(c,'Pas forcément',PR_XR,380,54,CRAIE.blanc); ecrire(c,'au milieu !',PR_XR,450,58,CRAIE.blanc); }
+      if(T>=rMilieu){ ecrire(c,'Pas forcément',PR_XR,380,46,CRAIE.blanc); ecrire(c,'au milieu !',PR_XR,450,58,CRAIE.blanc); }
       tab.maj(); return; }
     /* ouf : il glisse le long de la médiatrice, toujours à égale distance */
     prColline(c); prBallon(c,PR_R,'#fa5252'); prBallon(c,PR_B,'#4dabf7'); segCraie(c,PR_MX,690,PR_MX,30,1,ME_MED,9);
     const u=borne01((T-oGlisse)/2.4), y=PR_TOP+230*Math.sin(u*Math.PI);
     prTirets(c,PR_MX,y,PR_R,'#ff8787'); prTirets(c,PR_MX,y,PR_B,'#74c0fc');
     codageCraie(c,PR_MX,y,PR_R[0],PR_R[1],2,CRAIE.blanc); codageCraie(c,PR_MX,y,PR_B[0],PR_B[1],2,CRAIE.blanc); prMoi(c,PR_MX,y);
-    if(T>=oToujours){ ecrire(c,'Toujours à',PR_XR,150,60,CRAIE.ok); ecrire(c,'égale distance',PR_XR,225,60,CRAIE.ok); coche(c,PR_XR-40,330,.5); }
+    if(T>=oToujours){ ecrire(c,'Toujours à',PR_XR,150,60,CRAIE.ok); ecrire(c,'égale',PR_XR,225,60,CRAIE.ok); ecrire(c,'distance',PR_XR,295,60,CRAIE.ok); coche(c,PR_XR-40,380,.5); }
     if(T>=oPratique) ecrire(c,'Pratique !',PR_XR,520,70*zoom(T,oPratique,.4),CRAIE.jaune);
     tab.maj();
   }

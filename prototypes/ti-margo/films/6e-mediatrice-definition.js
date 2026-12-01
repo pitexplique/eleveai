@@ -18,8 +18,8 @@ function deSupport(c,a,coul='#868e96'){ const bx=DE_PX+DE_L*Math.sin(a), by=DE_Y
   c.strokeStyle=coul; c.lineWidth=26; c.lineCap='round'; c.beginPath(); c.moveTo(DE_PX,DE_Y+14); c.lineTo(bx,by); c.stroke(); return [bx,by]; }
 function deSol(c){ c.strokeStyle='#adb5bd'; c.lineWidth=6; c.beginPath(); c.moveTo(20,DE_SOL+16); c.lineTo(640,DE_SOL+16); c.stroke(); }
 /* Une accolade simple au-dessus de la planche, de x1 à x2, et sa mesure */
-function deCote(c,x1,x2,y,txt,coul){ c.strokeStyle=coul; c.lineWidth=5; c.beginPath(); c.moveTo(x1,y+12); c.lineTo(x1,y); c.lineTo(x2,y); c.lineTo(x2,y+12); c.stroke();
-  ecrire(c,txt,(x1+x2)/2,y-36,52,coul); }
+function deCote(c,x1,x2,y,txt,coul,dessous){ c.strokeStyle=coul; c.lineWidth=5; c.beginPath(); c.moveTo(x1,y+12); c.lineTo(x1,y); c.lineTo(x2,y); c.lineTo(x2,y+12); c.stroke();
+  ecrire(c,txt,(x1+x2)/2,dessous?y+46:y-36,52,coul); }
 
 FILMS['definition']=function(outils){
   const DUR={'00-accroche':9.20,'01-tester':4.75,'02-question':19.09,'02b-reponse':9.60,'03-ouf':6.67,'04-commentaire':9.71,'05-abonne':6.10};
@@ -49,8 +49,8 @@ FILMS['definition']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : un segment de 12 cm (1 cm = 40 px) et sa médiatrice */
       const x1=80, x2=560, y=380, xm=320; segCraie(c,x1,y,x2,y,1,ME_SEG,9); croixCraie(c,x1,y,'A',CRAIE.blanc,-6,50); croixCraie(c,x2,y,'B',CRAIE.blanc,6,50);
-      if(T>=m4(3)){ segCraie(c,xm,y,xm,y-230,(T-m4(3))/.5,ME_MED,8); segCraie(c,xm,y,xm,y+230,(T-m4(3))/.5,ME_MED,8); if(T>=m4(3)+.4) angleDroitCraie(c,xm,y,1,0,0,-1,30); }
-      if(T>=c12){ deCote(c,x1,x2,y+120,'12 cm',ME_SEG); ecrire(c,'Segment :',DE_XR,140,60,CRAIE.gris); ecrire(c,'12 cm',DE_XR,230,90*zoom(T,c12,.4),ME_SEG); }
+      if(T>=m4(3)){ segCraie(c,xm,y,xm,y-230,(T-m4(3))/.5,ME_MED,8); segCraie(c,xm,y,xm,y+90,(T-m4(3))/.5,ME_MED,8); if(T>=m4(3)+.4) angleDroitCraie(c,xm,y,1,0,0,-1,30); }
+      if(T>=c12){ deCote(c,x1,x2,y+120,'12 cm',ME_SEG,1); ecrire(c,'Segment :',DE_XR,140,60,CRAIE.gris); ecrire(c,'12 cm',DE_XR,230,90*zoom(T,c12,.4),ME_SEG); }
       if(T>=cCombien){ const z=zoom(T,cCombien,.4); ecrire(c,'?',(x1+xm)/2,y-70,96*z,CRAIE.jaune); ecrire(c,'?',(xm+x2)/2,y-70,96*z,CRAIE.jaune);
         ecrire(c,'De chaque',DE_XR,380,60,CRAIE.jaune); ecrire(c,'bout : ?',DE_XR,460,70*z,CRAIE.jaune); }
       tab.maj(); return; }
@@ -64,7 +64,7 @@ FILMS['definition']=function(outils){
       if(T>=t1m){ deCote(c,DE_G,DE_PX,DE_Y+70,'',ME_MIL); ecrire(c,'1 m',(DE_G+DE_PX)/2,DE_Y+130,52*zoom(T,t1m,.4),ME_MIL); }
       if(T>=tMilieu){ codageCraie(c,DE_G,DE_Y,DE_PX,DE_Y,1,ME_MIL); codageCraie(c,DE_PX,DE_Y,DE_D,DE_Y,1,ME_MIL); croixCraie(c,DE_PX,DE_Y,'',ME_MIL); }
       colonne(c,T);
-      if(T>=tMed){ ecrire(c,'Médiatrice ?',DE_XR,560,64*zoom(T,tMed,.4),ME_MED); }
+      if(T>=tMed){ ecrire(c,'Médiatrice ?',DE_XR,560,50*zoom(T,tMed,.4),ME_MED); }
       tab.maj(); return; }
     if(T<ouf){ /* la réponse : le support penché n'est pas la médiatrice */
       deSupport(c,PENCHE,'#868e96'); dePlanche(c,0); croixCraie(c,DE_PX,DE_Y,'',ME_MIL);
