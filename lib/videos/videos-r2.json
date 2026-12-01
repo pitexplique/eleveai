@@ -17763,6 +17763,150 @@
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=denombrement_combinatoire&microId=denombrement_reconnaitre&display=simple"
  },
+ "terminale-der-composee": {
+  "fichier": "terminale/maths/analyse/der-composee/eleveai-maths-terminale-der-composee.mp4",
+  "poster": "terminale/maths/analyse/der-composee/eleveai-maths-terminale-der-composee.png",
+  "vignette": "terminale/maths/analyse/der-composee/eleveai-maths-terminale-der-composee.vignette.webp",
+  "titre": "Combien de degrés perd-il par heure ? · Dériver une fonction composée · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_composee&display=simple"
+ },
+ "terminale-der-composee-ecrire": {
+  "fichier": "terminale/maths/analyse/der-composee-ecrire/eleveai-maths-terminale-der-composee-ecrire.mp4",
+  "poster": "terminale/maths/analyse/der-composee-ecrire/eleveai-maths-terminale-der-composee-ecrire.png",
+  "vignette": "terminale/maths/analyse/der-composee-ecrire/eleveai-maths-terminale-der-composee-ecrire.vignette.webp",
+  "titre": "Et si on échange les deux étapes ? · Écrire et décomposer une fonction composée · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=composee_ecrire&display=simple"
+ },
+ "terminale-der-composee-ecrire-short": {
+  "fichier": "terminale/maths/analyse/der-composee-ecrire/eleveai-maths-terminale-der-composee-ecrire-short.mp4",
+  "poster": "terminale/maths/analyse/der-composee-ecrire/eleveai-maths-terminale-der-composee-ecrire-short.png",
+  "vignette": "terminale/maths/analyse/der-composee-ecrire/eleveai-maths-terminale-der-composee-ecrire-short.vignette.webp",
+  "titre": "L'ordre des deux machines · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=composee_ecrire&display=simple"
+ },
+ "terminale-der-composee-short": {
+  "fichier": "terminale/maths/analyse/der-composee/eleveai-maths-terminale-der-composee-short.mp4",
+  "poster": "terminale/maths/analyse/der-composee/eleveai-maths-terminale-der-composee-short.png",
+  "vignette": "terminale/maths/analyse/der-composee/eleveai-maths-terminale-der-composee-short.vignette.webp",
+  "titre": "Deux rapports à la suite · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_composee&display=simple"
+ },
+ "terminale-der-defi": {
+  "fichier": "terminale/maths/analyse/der-defi/eleveai-maths-terminale-der-defi.mp4",
+  "poster": "terminale/maths/analyse/der-defi/eleveai-maths-terminale-der-defi.png",
+  "vignette": "terminale/maths/analyse/der-defi/eleveai-maths-terminale-der-defi.vignette.webp",
+  "titre": "Quand le son est-il le plus fort ? · Exercice type bac sur dérivation et variations · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_defi&display=simple"
+ },
+ "terminale-der-defi-short": {
+  "fichier": "terminale/maths/analyse/der-defi/eleveai-maths-terminale-der-defi-short.mp4",
+  "poster": "terminale/maths/analyse/der-defi/eleveai-maths-terminale-der-defi-short.png",
+  "vignette": "terminale/maths/analyse/der-defi/eleveai-maths-terminale-der-defi-short.vignette.webp",
+  "titre": "Un produit, un sommet · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_defi&display=simple"
+ },
+ "terminale-der-formules": {
+  "fichier": "terminale/maths/analyse/der-formules/eleveai-maths-terminale-der-formules.mp4",
+  "poster": "terminale/maths/analyse/der-formules/eleveai-maths-terminale-der-formules.png",
+  "vignette": "terminale/maths/analyse/der-formules/eleveai-maths-terminale-der-formules.vignette.webp",
+  "titre": "À quelle vitesse, pile à cet instant ? · Connaître les formules de dérivation · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_formules&display=simple"
+ },
+ "terminale-der-formules-short": {
+  "fichier": "terminale/maths/analyse/der-formules/eleveai-maths-terminale-der-formules-short.mp4",
+  "poster": "terminale/maths/analyse/der-formules/eleveai-maths-terminale-der-formules-short.png",
+  "vignette": "terminale/maths/analyse/der-formules/eleveai-maths-terminale-der-formules-short.vignette.webp",
+  "titre": "La pente, en un nombre · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_formules&display=simple"
+ },
+ "terminale-der-optimisation": {
+  "fichier": "terminale/maths/analyse/der-optimisation/eleveai-maths-terminale-der-optimisation.mp4",
+  "poster": "terminale/maths/analyse/der-optimisation/eleveai-maths-terminale-der-optimisation.png",
+  "vignette": "terminale/maths/analyse/der-optimisation/eleveai-maths-terminale-der-optimisation.vignette.webp",
+  "titre": "40 m de grillage et un mur : quel enclos ? · Résoudre un problème d'optimisation · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_optimisation&display=simple"
+ },
+ "terminale-der-optimisation-short": {
+  "fichier": "terminale/maths/analyse/der-optimisation/eleveai-maths-terminale-der-optimisation-short.mp4",
+  "poster": "terminale/maths/analyse/der-optimisation/eleveai-maths-terminale-der-optimisation-short.png",
+  "vignette": "terminale/maths/analyse/der-optimisation/eleveai-maths-terminale-der-optimisation-short.vignette.webp",
+  "titre": "Où est le maximum ? · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_optimisation&display=simple"
+ },
+ "terminale-der-somme-produit-quotient": {
+  "fichier": "terminale/maths/analyse/der-somme-produit-quotient/eleveai-maths-terminale-der-somme-produit-quotient.mp4",
+  "poster": "terminale/maths/analyse/der-somme-produit-quotient/eleveai-maths-terminale-der-somme-produit-quotient.png",
+  "vignette": "terminale/maths/analyse/der-somme-produit-quotient/eleveai-maths-terminale-der-somme-produit-quotient.vignette.webp",
+  "titre": "Un sandwich de plus, combien de bénéfice ? · Dériver une somme, un produit, un quotient · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_somme_produit_quotient&display=simple"
+ },
+ "terminale-der-somme-produit-quotient-short": {
+  "fichier": "terminale/maths/analyse/der-somme-produit-quotient/eleveai-maths-terminale-der-somme-produit-quotient-short.mp4",
+  "poster": "terminale/maths/analyse/der-somme-produit-quotient/eleveai-maths-terminale-der-somme-produit-quotient-short.png",
+  "vignette": "terminale/maths/analyse/der-somme-produit-quotient/eleveai-maths-terminale-der-somme-produit-quotient-short.vignette.webp",
+  "titre": "Pourquoi deux termes ? · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_somme_produit_quotient&display=simple"
+ },
+ "terminale-der-tangente": {
+  "fichier": "terminale/maths/analyse/der-tangente/eleveai-maths-terminale-der-tangente.mp4",
+  "poster": "terminale/maths/analyse/der-tangente/eleveai-maths-terminale-der-tangente.png",
+  "vignette": "terminale/maths/analyse/der-tangente/eleveai-maths-terminale-der-tangente.vignette.webp",
+  "titre": "Elle quitte la vague : dans quelle direction ? · Déterminer l'équation d'une tangente · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_tangente&display=simple"
+ },
+ "terminale-der-tangente-short": {
+  "fichier": "terminale/maths/analyse/der-tangente/eleveai-maths-terminale-der-tangente-short.mp4",
+  "poster": "terminale/maths/analyse/der-tangente/eleveai-maths-terminale-der-tangente-short.png",
+  "vignette": "terminale/maths/analyse/der-tangente/eleveai-maths-terminale-der-tangente-short.vignette.webp",
+  "titre": "Deux nombres, une droite · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_tangente&display=simple"
+ },
+ "terminale-der-variation": {
+  "fichier": "terminale/maths/analyse/der-variation/eleveai-maths-terminale-der-variation.mp4",
+  "poster": "terminale/maths/analyse/der-variation/eleveai-maths-terminale-der-variation.png",
+  "vignette": "terminale/maths/analyse/der-variation/eleveai-maths-terminale-der-variation.vignette.webp",
+  "titre": "À quel kilomètre ça commence à descendre ? · Étudier les variations avec le signe de la dérivée · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_variation&display=simple"
+ },
+ "terminale-der-variation-short": {
+  "fichier": "terminale/maths/analyse/der-variation/eleveai-maths-terminale-der-variation-short.mp4",
+  "poster": "terminale/maths/analyse/der-variation/eleveai-maths-terminale-der-variation-short.png",
+  "vignette": "terminale/maths/analyse/der-variation/eleveai-maths-terminale-der-variation-short.vignette.webp",
+  "titre": "Où ça se retourne · Tle spé",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=derivation_fonction&microId=derivation_variation&display=simple"
+ },
  "terminale-espace-defi": {
   "fichier": "terminale/maths/geometrie/espace-defi/eleveai-maths-terminale-espace-defi.mp4",
   "poster": "terminale/maths/geometrie/espace-defi/eleveai-maths-terminale-espace-defi.png",
