@@ -60,9 +60,9 @@ FILMS['deplacement']=function(outils){
   /* ---------- la scène ---------- */
   const G={x:164,y:100,s:104,cols:7,rows:5};           /* l'histoire : la tortue en [1, 4], la salade en [4, 2] */
   const pasT=[...tCompteD.map(t=>[t-.05,1,0]),...tCompteH.map(t=>[t-.05,0,-1])];
-  const GQ={x:40,y:180,s:92,cols:5,rows:4};            /* question 1 : la tortue en [0, 3] ; A [2, 3], B [1, 1], C [2, 2] */
+  const GQ={x:25,y:175,s:125,cols:4,rows:4};   /* 01/12 : agrandi (consigne de la mère) */            /* question 1 : la tortue en [0, 3] ; A [2, 3], B [1, 1], C [2, 2] */
   const CQ=[[2,3,'A',tAQ],[1,1,'B',tBQ],[2,2,'C',tCQ]];
-  const GP={x:150,y:40,s:96,cols:3,rows:6};            /* question 2 : le poussin en [1, 5], le nid en [1, 1] */
+  const GP={x:80,y:30,s:104,cols:3,rows:6};   /* 01/12 : agrandi */            /* question 2 : le poussin en [1, 5], le nid en [1, 1] */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -76,21 +76,21 @@ FILMS['deplacement']=function(outils){
       for(let k=0;k<n;k++) caseRpE(c,GP,1,4-k,'#ffd43b',.85);
       const [xa,ya]=centreRp(GP,1,5), [xb,yb]=centreRp(GP,1,1);
       flecheRpE(c,xa+30,ya-20,xb+30,yb+30,entreE(T,tPoussin,tPoussin+.8),'#e8590c',9);
-      emojiRpE(c,'🪺',xb,yb,135,{z:zoom(T,tPoussin-.3,.4)}); emojiRpE(c,'🐥',xa,ya,135,{z:zoom(T,tPoussin-.3,.4)});
-      if(n>0&&T<tHaut2+.6){ const [,yn]=centreRp(GP,1,5-n); rondNombreE(c,String(n),GP.x+GP.s*3+60,yn,38,{z:zoom(T,tCompte2[n-1],.5)}); }
-      if(!enR&&T>=mq2('Quel')) ecrire(c,'?',470,120,110*zoom(T,mq2('Quel'),.5),CRAIE.jaune);
+      emojiRpE(c,'🪺',xb,yb,130,{z:zoom(T,tPoussin-.3,.4)}); emojiRpE(c,'🐥',xa,ya,130,{z:zoom(T,tPoussin-.3,.4)});
+      if(n>0&&T<tHaut2+.6){ const [,yn]=centreRp(GP,1,5-n); rondNombreE(c,String(n),GP.x+GP.s*3+62,yn,42,{z:zoom(T,tCompte2[n-1],.5)}); }
+      if(!enR&&T>=mq2('Quel')) ecrire(c,'?',445,110,110*zoom(T,mq2('Quel'),.5),CRAIE.jaune);
       tab.maj(); return; }
     if(T>=q1){ /* la tortue : où arrive-t-elle ? (chemin NON dessiné) */
       const enR=T>=r1;
-      if(T>=tDeuxQ) ecrire(c,'2 cases vers la droite,',30,62,38*zoom(T,tDeuxQ,.4),CRAIE.blanc,'left');
-      if(T>=tUneQ) ecrire(c,'puis 1 case vers le haut',30,118,38*zoom(T,tUneQ,.4),CRAIE.blanc,'left');
+      if(T>=tDeuxQ) ecrire(c,'2 cases vers la droite,',15,50,44*zoom(T,tDeuxQ,.4),CRAIE.blanc,'left');
+      if(T>=tUneQ) ecrire(c,'puis 1 case vers le haut',15,110,44*zoom(T,tUneQ,.4),CRAIE.blanc,'left');
       quadrilRpE(c,GQ);
       const ch=enR?cheminRpE(T,[0,3],[[tDeuxR,1,0],[tDeuxR+.45,1,0],[tUnR,0,-1]]):{i:0,j:3,vues:[]};
       ch.vues.forEach(([i,j])=>caseRpE(c,GQ,i,j,'#ffd43b',.6));
       CQ.forEach(([i,j,l,t],k)=>{ if(T<t) return; const bon=enR&&T>=tC1b&&k===2, pale=enR&&T>=tC1b&&k!==2;
         if(bon) caseRpE(c,GQ,i,j,'#8ce99a',1);
-        const [x,y]=centreRp(GQ,i,j); rondNombreE(c,l,x,y,32,{z:zoom(T,t,.5)*(pale?.8:1),coul:bon?CRAIE.ok:CRAIE.jaune}); });
-      const [xt,yt]=centreRp(GQ,ch.i,ch.j); emojiRpE(c,'🐢',xt+(enR?0:0),yt+(enR&&T>=tC1b?24:0),enR&&T>=tC1b?90:110,{miroir:true});
+        const [x,y]=centreRp(GQ,i,j); rondNombreE(c,l,x,y,42,{z:zoom(T,t,.5)*(pale?.8:1),coul:bon?CRAIE.ok:CRAIE.jaune}); });
+      const [xt,yt]=centreRp(GQ,ch.i,ch.j); emojiRpE(c,'🐢',xt,yt+(enR&&T>=tC1b?32:0),enR&&T>=tC1b?105:132,{miroir:true});
       tab.maj(); return; }
 
     /* l'histoire */
