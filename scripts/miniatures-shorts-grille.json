@@ -3142,5 +3142,119 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "6e-cercle-vocabulaire-short": {
+    "question": [
+      "Pizza de 30 cm :",
+      "quel écart ?"
+    ],
+    "calcul": [
+      [
+        "compas : 30 cm ?",
+        "blanc",
+        160
+      ],
+      [
+        "ou 15 cm ?",
+        "jaune",
+        180
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-cercle-ensemble-short": {
+    "question": [
+      "À 3 m pile :",
+      "mouillé ?"
+    ],
+    "calcul": [
+      [
+        "arrose jusqu'à 3 m",
+        "blanc",
+        140
+      ],
+      [
+        "mouillé ou sec ?",
+        "jaune",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-cercle-distance-short": {
+    "question": [
+      "Corde de 4 m :",
+      "le sandwich ?"
+    ],
+    "calcul": [
+      [
+        "sandwich à 6 m",
+        "blanc",
+        160
+      ],
+      [
+        "4 + 4 = 8 ?",
+        "rouge",
+        190
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-cercle-proportionnel-short": {
+    "question": [
+      "Roue de 20 cm :",
+      "quel tour ?"
+    ],
+    "calcul": [
+      [
+        "10 cm → 31,4 cm",
+        "blanc",
+        150
+      ],
+      [
+        "20 cm → ?",
+        "jaune",
+        190
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-cercle-perimetre-short": {
+    "question": [
+      "Gâteau de 20 cm :",
+      "quelle bande ?"
+    ],
+    "calcul": [
+      [
+        "2 × 20 = 40 cm ?",
+        "rouge",
+        160
+      ],
+      [
+        "assez ?",
+        "jaune",
+        190
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-cercle-defi-short": {
+    "question": [
+      "Roue de 50 cm :",
+      "combien de tours ?"
+    ],
+    "calcul": [
+      [
+        "157 m à faire",
+        "blanc",
+        170
+      ],
+      [
+        "314 tours ?",
+        "rouge",
+        190
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

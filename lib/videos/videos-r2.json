@@ -22155,5 +22155,113 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_defi&display=simple"
+ },
+ "6e-cercle-vocabulaire": {
+  "fichier": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire.mp4",
+  "poster": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire.png",
+  "vignette": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire.vignette.webp",
+  "titre": "Centre, rayon, diamètre : le vocabulaire du cercle — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_vocabulaire&display=simple"
+ },
+ "6e-cercle-vocabulaire-short": {
+  "fichier": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire-short.mp4",
+  "poster": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire-short-miniature.png",
+  "vignette": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire-short-miniature.vignette.webp",
+  "titre": "Pizza de 30 cm : j'écarte le compas de 30 ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_vocabulaire&display=simple"
+ },
+ "6e-cercle-ensemble": {
+  "fichier": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble.mp4",
+  "poster": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble.png",
+  "vignette": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble.vignette.webp",
+  "titre": "Le cercle et le disque : tout se joue sur la distance au centre — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_ensemble&display=simple"
+ },
+ "6e-cercle-ensemble-short": {
+  "fichier": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble-short.mp4",
+  "poster": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble-short-miniature.png",
+  "vignette": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble-short-miniature.vignette.webp",
+  "titre": "À 3 m pile de l'arroseur : mouillé ou pas ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_ensemble&display=simple"
+ },
+ "6e-cercle-distance": {
+  "fichier": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance.mp4",
+  "poster": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance.png",
+  "vignette": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance.vignette.webp",
+  "titre": "Problèmes de distances à un point : jusqu'où peut-on aller ? — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_distance&display=simple"
+ },
+ "6e-cercle-distance-short": {
+  "fichier": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance-short.mp4",
+  "poster": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance-short-miniature.png",
+  "vignette": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance-short-miniature.vignette.webp",
+  "titre": "Corde de 4 m, sandwich à 6 m : la chèvre l'attrape ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_distance&display=simple"
+ },
+ "6e-cercle-proportionnel": {
+  "fichier": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel.mp4",
+  "poster": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel.png",
+  "vignette": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel.vignette.webp",
+  "titre": "Le tour d'un disque est proportionnel à son diamètre — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_proportionnel&display=simple"
+ },
+ "6e-cercle-proportionnel-short": {
+  "fichier": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel-short.mp4",
+  "poster": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel-short-miniature.png",
+  "vignette": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel-short-miniature.vignette.webp",
+  "titre": "Roue de 10 cm = 31,4 cm de tour. Et une roue de 20 cm ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_proportionnel&display=simple"
+ },
+ "6e-cercle-perimetre": {
+  "fichier": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre.mp4",
+  "poster": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre.png",
+  "vignette": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre.vignette.webp",
+  "titre": "Le périmètre d'un disque : P = π × d — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_perimetre&display=simple"
+ },
+ "6e-cercle-perimetre-short": {
+  "fichier": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre-short.mp4",
+  "poster": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre-short-miniature.png",
+  "vignette": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre-short-miniature.vignette.webp",
+  "titre": "Gâteau de 20 cm : 40 cm de chocolat, ça suffit ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_perimetre&display=simple"
+ },
+ "6e-cercle-defi": {
+  "fichier": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi.mp4",
+  "poster": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi.png",
+  "vignette": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi.vignette.webp",
+  "titre": "Défis du cercle : roues, rond-point et demi-cercles — épisode 6 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_defi&display=simple"
+ },
+ "6e-cercle-defi-short": {
+  "fichier": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi-short.mp4",
+  "poster": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi-short-miniature.png",
+  "vignette": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi-short-miniature.vignette.webp",
+  "titre": "Roue de 50 cm : combien de tours pour 157 m ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_defi&display=simple"
  }
 }

@@ -135337,6 +135337,894 @@
         "cuisine",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "6e-cercle-vocabulaire",
+      "pas_avant": "2028-01-16",
+      "notionId": "cercle_disque",
+      "microId": "cercle_vocabulaire",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire.mp4",
+      "miniature": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire.png",
+      "titre": "Centre, rayon, diamètre : le vocabulaire du cercle — épisode 1 · Maths 6e",
+      "accroche": "Jade est pizzaïola. Elle étale une pizza bien ronde, et pour la couper en parts égales, elle part toujours du centre.\n\nDans cette vidéo :\n• le centre O et le rayon : du centre jusqu'au bord, tous les rayons ont la même longueur (15 cm)\n• le diamètre : il passe par le centre et vaut deux rayons, 15 + 15 = 30 cm\n• le cercle, c'est le bord (la croûte) ; le disque, c'est toute la surface\n• le piège : pour un cercle de diamètre 10 cm, on écarte le compas de 5 cm, pas de 10\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : un plateau rond de 36 cm de diamètre : de combien écarter le compas pour tracer un cercle de la même taille ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_vocabulaire&display=simple\n\n📐 Épisode 1 de la série Cercle d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le vocabulaire du cercle"
+        ],
+        [
+          "00:20",
+          "Le centre et le rayon"
+        ],
+        [
+          "00:33",
+          "Le diamètre"
+        ],
+        [
+          "00:46",
+          "Cercle ou disque ?"
+        ],
+        [
+          "00:55",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Le piège"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "À toi de jouer"
+        ],
+        [
+          "02:30",
+          "Correction"
+        ],
+        [
+          "02:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle",
+        "centre",
+        "rayon",
+        "diamètre",
+        "disque",
+        "compas",
+        "pizza",
+        "pizzaïola",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:55",
+          "question": "Un cercle a un rayon de 4 cm. Combien mesure son diamètre ?",
+          "choix": [
+            "8 cm",
+            "2 cm",
+            "4 cm"
+          ],
+          "reponse": 0,
+          "explication": "Le diamètre est le double du rayon : 4 × 2 = 8 cm."
+        },
+        {
+          "t": "01:40",
+          "question": "Un segment joint deux points du cercle en passant par le centre. Comment s'appelle-t-il ?",
+          "choix": [
+            "un rayon",
+            "un diamètre",
+            "un arc"
+          ],
+          "reponse": 1,
+          "explication": "Il passe par le centre et touche le cercle des deux côtés : c'est un diamètre. Un rayon s'arrête au centre."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-cercle-vocabulaire-short",
+      "pas_avant": "2028-01-16",
+      "notionId": "cercle_disque",
+      "microId": "cercle_vocabulaire",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-cercle-vocabulaire",
+      "fichier": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire-short.mp4",
+      "miniature": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire-short-miniature.png",
+      "titre": "Pizza de 30 cm : j'écarte le compas de 30 ? — 6e #Shorts",
+      "accroche": "Ti Margo dessine une pizza géante de 30 cm de diamètre. Il écarte son compas de 30 cm, il tourne… Oh là là, elle déborde de la feuille !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un cercle a un rayon de 7 cm. Combien mesure son diamètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_vocabulaire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #cercle #6e",
+      "tags": [
+        "rayon",
+        "diamètre",
+        "compas",
+        "cercle",
+        "pizza",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Pour un cercle de 30 cm de diamètre, de combien écarter le compas ?",
+          "choix": [
+            "15 cm",
+            "30 cm",
+            "60 cm"
+          ],
+          "reponse": 0,
+          "explication": "Le compas s'écarte du rayon, la moitié du diamètre : 30 ÷ 2 = 15 cm."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "6e-cercle-ensemble",
+      "pas_avant": "2028-01-17",
+      "notionId": "cercle_disque",
+      "microId": "cercle_ensemble",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble.mp4",
+      "miniature": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble.png",
+      "titre": "Le cercle et le disque : tout se joue sur la distance au centre — épisode 2 · Maths 6e",
+      "accroche": "Hugo est agriculteur. Au milieu de son champ, un arroseur tourne. Son jet porte à 5 m, pas plus loin. Qu'est-ce qui est arrosé ?\n\nDans cette vidéo :\n• le cercle de centre O et de rayon 5 m : tous les points à 5 m exactement du centre\n• le disque : tous les points à 5 m ou moins du centre, toute la zone arrosée\n• tester un point : plus de 5 m, dehors ; 5 m exactement, sur le cercle ; moins de 5 m, dans le disque\n• le piège : un point à 3 m est dans le disque, mais pas sur le cercle\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : des tomates à 6 m de l'arroseur, une salade à 4 m, une fleur à 5 m : lesquelles reçoivent de l'eau ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_ensemble&display=simple\n\n📐 Épisode 2 de la série Cercle d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le cercle et le disque"
+        ],
+        [
+          "00:19",
+          "Le cercle : la distance exacte"
+        ],
+        [
+          "00:30",
+          "Le disque : la distance ou moins"
+        ],
+        [
+          "00:38",
+          "Tester un point"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Le piège"
+        ],
+        [
+          "01:39",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "À toi de jouer"
+        ],
+        [
+          "02:31",
+          "Correction"
+        ],
+        [
+          "02:48",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle",
+        "disque",
+        "ensemble de points",
+        "distance au centre",
+        "rayon",
+        "arroseur",
+        "agriculteur",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "OM = 5 cm. Le point M est-il sur le cercle de centre O et de rayon 5 cm ?",
+          "choix": [
+            "non, il est dedans",
+            "oui, il est sur le cercle",
+            "non, il est dehors"
+          ],
+          "reponse": 1,
+          "explication": "M est à 5 cm exactement de O : il est sur le cercle."
+        },
+        {
+          "t": "01:39",
+          "question": "Le disque a pour centre O et pour rayon 5 cm. ON = 4 cm. Où est le point N ?",
+          "choix": [
+            "dans le disque, pas sur le cercle",
+            "sur le cercle",
+            "en dehors du disque"
+          ],
+          "reponse": 0,
+          "explication": "4 est plus petit que 5 : N est dans le disque, à l'intérieur. Il n'est pas sur le bord."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sciences"
+      ]
+    },
+    {
+      "id": "6e-cercle-ensemble-short",
+      "pas_avant": "2028-01-17",
+      "notionId": "cercle_disque",
+      "microId": "cercle_ensemble",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-cercle-ensemble",
+      "fichier": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble-short.mp4",
+      "miniature": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble-short-miniature.png",
+      "titre": "À 3 m pile de l'arroseur : mouillé ou pas ? — 6e #Shorts",
+      "accroche": "L'arroseur mouille tout jusqu'à 3 m. Ti Margo se met à 3 m pile : il reste au sec, non ? Le jet tourne… il arrive…\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : l'arroseur porte à 5 m. Un caillou est à 4 m, une fleur à 6 m. Lequel est mouillé ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_ensemble&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #cercle #6e",
+      "tags": [
+        "cercle",
+        "disque",
+        "distance au centre",
+        "arroseur",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Ti Margo est à 3 m exactement de l'arroseur, qui arrose jusqu'à 3 m. Est-il mouillé ?",
+          "choix": [
+            "oui, il est sur le cercle",
+            "non, il est dehors",
+            "non, il faut être au centre"
+          ],
+          "reponse": 0,
+          "explication": "À 3 m exactement, il est sur le cercle : le jet arrive jusque-là. Il est mouillé !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-cercle-distance",
+      "pas_avant": "2028-01-18",
+      "notionId": "cercle_disque",
+      "microId": "cercle_distance",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance.mp4",
+      "miniature": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance.png",
+      "titre": "Problèmes de distances à un point : jusqu'où peut-on aller ? — épisode 3 · Maths 6e",
+      "accroche": "Maëlle élève des chèvres. Elle attache Biscotte à un piquet, avec une corde de 8 m. Où Biscotte peut-elle brouter ?\n\nDans cette vidéo :\n• la zone : tout ce qui est à 8 m ou moins du piquet, un disque de rayon 8 m\n• l'atteindre ou pas : un arbre à 9 m, non ; un buisson à 6 m, oui\n• deux cercles : les points à 3 m de A et à 4 m de B, là où les cercles se coupent\n• le piège : la corde donne le rayon, pas le diamètre (8 m de corde, 16 m d'un bord à l'autre)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : deux piquets à 10 m l'un de l'autre, deux chèvres avec chacune une corde de 4 m : peuvent-elles se toucher le museau ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_distance&display=simple\n\n📐 Épisode 3 de la série Cercle d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Problèmes de distances"
+        ],
+        [
+          "00:19",
+          "La zone de la chèvre"
+        ],
+        [
+          "00:32",
+          "Peut-elle l'atteindre ?"
+        ],
+        [
+          "00:44",
+          "Deux cercles"
+        ],
+        [
+          "00:57",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Le piège"
+        ],
+        [
+          "01:42",
+          "Question 2"
+        ],
+        [
+          "02:19",
+          "À toi de jouer"
+        ],
+        [
+          "02:36",
+          "Correction"
+        ],
+        [
+          "02:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle",
+        "disque",
+        "distance à un point",
+        "rayon",
+        "chèvre",
+        "éleveuse",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:57",
+          "question": "Une chèvre a une corde de 6 m. Quelle est la forme de la zone où elle peut brouter ?",
+          "choix": [
+            "un carré de 6 m de côté",
+            "un disque de rayon 6 m",
+            "un segment de 6 m"
+          ],
+          "reponse": 1,
+          "explication": "Elle peut aller partout à 6 m ou moins du piquet : c'est un disque de rayon 6 m."
+        },
+        {
+          "t": "01:42",
+          "question": "Une borne Wi-Fi couvre tout ce qui est à 500 m ou moins. Une maison est à 500 m exactement. Est-elle couverte ?",
+          "choix": [
+            "non, elle est trop loin",
+            "on ne peut pas savoir",
+            "oui, elle est sur le cercle"
+          ],
+          "reponse": 2,
+          "explication": "500 m ou moins : la maison, à 500 m exactement, est sur le cercle. Elle est couverte."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "6e-cercle-distance-short",
+      "pas_avant": "2028-01-18",
+      "notionId": "cercle_disque",
+      "microId": "cercle_distance",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-cercle-distance",
+      "fichier": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance-short.mp4",
+      "miniature": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance-short-miniature.png",
+      "titre": "Corde de 4 m, sandwich à 6 m : la chèvre l'attrape ? — 6e #Shorts",
+      "accroche": "Biscotte la chèvre est attachée avec une corde de 4 m. Ti Margo a posé son sandwich à 6 m du piquet. 4 m devant, 4 m derrière… 4 + 4 = 8 m. Elle va l'atteindre ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec une corde de 5 m, quelle est la plus grande distance entre deux brins d'herbe que Biscotte peut brouter ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_distance&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #cercle #6e",
+      "tags": [
+        "cercle",
+        "disque",
+        "rayon",
+        "chèvre",
+        "sandwich",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:18",
+          "question": "Le sandwich est à 6 m du piquet. Avec 4 m de corde, Biscotte peut-elle l'atteindre ?",
+          "choix": [
+            "oui, 4 + 4 = 8",
+            "oui, si elle tire fort",
+            "non, 6 est plus grand que 4"
+          ],
+          "reponse": 2,
+          "explication": "La corde donne le rayon : Biscotte va au plus à 4 m du piquet. 6 est plus grand que 4 : le sandwich est sauvé !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "6e-cercle-proportionnel",
+      "pas_avant": "2028-01-19",
+      "notionId": "cercle_disque",
+      "microId": "cercle_proportionnel",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel.mp4",
+      "miniature": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel.png",
+      "titre": "Le tour d'un disque est proportionnel à son diamètre — épisode 4 · Maths 6e",
+      "accroche": "Sami est mécanicien. Il répare des vélos et des trottinettes, et il mesure le tour de chaque roue avec un mètre ruban.\n\nDans cette vidéo :\n• des mesures : diamètre 20 cm, tour 62,8 cm ; diamètre 40 cm, tour 125,6 cm\n• un tableau de proportionnalité : 20 → 62,8 ; 40 → 125,6 ; 60 → 188,4\n• le coefficient : tour ÷ diamètre ≈ 3,14 pour toutes les roues, ce nombre s'appelle π\n• le piège : 10 cm de plus au diamètre, ce n'est pas 10 cm de plus au tour, mais environ 31,4 cm\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : une roue de 2 cm de diamètre a un tour de 6,28 cm : quel diamètre donne un tour de 18,84 cm ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_proportionnel&display=simple\n\n📐 Épisode 4 de la série Cercle d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le tour et le diamètre"
+        ],
+        [
+          "00:19",
+          "Mesurer des roues"
+        ],
+        [
+          "00:36",
+          "Un tableau de proportionnalité"
+        ],
+        [
+          "00:54",
+          "Le coefficient : π"
+        ],
+        [
+          "01:08",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Le piège"
+        ],
+        [
+          "01:52",
+          "Question 2"
+        ],
+        [
+          "02:28",
+          "À toi de jouer"
+        ],
+        [
+          "02:45",
+          "Correction"
+        ],
+        [
+          "03:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "périmètre du cercle",
+        "proportionnalité",
+        "diamètre",
+        "pi",
+        "π",
+        "roue",
+        "mécanicien",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:08",
+          "question": "Le diamètre d'un disque double. Que devient son tour ?",
+          "choix": [
+            "il augmente de 2",
+            "il ne change pas",
+            "il double"
+          ],
+          "reponse": 2,
+          "explication": "Le tour est proportionnel au diamètre : diamètre × 2, tour × 2."
+        },
+        {
+          "t": "01:52",
+          "question": "Une petite roue a un diamètre de 20 cm, une grande roue de 60 cm. Le tour de la grande vaut…",
+          "choix": [
+            "3 fois le tour de la petite",
+            "40 cm de plus",
+            "2 fois le tour de la petite"
+          ],
+          "reponse": 0,
+          "explication": "60, c'est 3 fois 20. Le diamètre est multiplié par 3 : le tour aussi."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "6e-cercle-proportionnel-short",
+      "pas_avant": "2028-01-19",
+      "notionId": "cercle_disque",
+      "microId": "cercle_proportionnel",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-cercle-proportionnel",
+      "fichier": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel-short.mp4",
+      "miniature": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel-short-miniature.png",
+      "titre": "Roue de 10 cm = 31,4 cm de tour. Et une roue de 20 cm ? — 6e #Shorts",
+      "accroche": "La roue de trottinette de Ti Margo fait 10 cm de diamètre, son tour mesure 31,4 cm. Il achète une roue de 20 cm : 10 cm de plus au diamètre… donc 10 cm de plus au tour, 41,4 cm ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une roue a 30 cm de diamètre. Quel est son tour ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_proportionnel&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #cercle #6e",
+      "tags": [
+        "proportionnalité",
+        "périmètre du cercle",
+        "diamètre",
+        "roue",
+        "trottinette",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:21",
+          "question": "Quel est le tour de la roue de 20 cm de diamètre ?",
+          "choix": [
+            "41,4 cm",
+            "62,8 cm",
+            "31,4 cm"
+          ],
+          "reponse": 1,
+          "explication": "Le diamètre double, le tour double : 31,4 × 2 = 62,8 cm."
+        }
+      ],
+      "centres": [
+        "sport",
+        "transports"
+      ]
+    },
+    {
+      "id": "6e-cercle-perimetre",
+      "pas_avant": "2028-01-20",
+      "notionId": "cercle_disque",
+      "microId": "cercle_perimetre",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre.mp4",
+      "miniature": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre.png",
+      "titre": "Le périmètre d'un disque : P = π × d — épisode 5 · Maths 6e",
+      "accroche": "Lina est pâtissière. Elle entoure un gâteau rond d'une bande de chocolat. Quelle longueur de bande doit-elle couper ?\n\nDans cette vidéo :\n• la formule : P = π × d, avec π ≈ 3,14\n• avec le diamètre : un moule de 24 cm, P = 3,14 × 24 = 75,36 cm\n• avec le rayon, on le double d'abord : rayon 5 cm, diamètre 10 cm, P = 31,4 cm (P = 2 × π × r)\n• le piège : 3,14 × 4 avec un rayon de 4 cm ne donne que la moitié du tour\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : une bande de chocolat de 31,4 cm fait juste le tour d'un gâteau : quel est le diamètre du gâteau ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_perimetre&display=simple\n\n📐 Épisode 5 de la série Cercle d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le périmètre d'un disque"
+        ],
+        [
+          "00:19",
+          "La formule P = π × d"
+        ],
+        [
+          "00:29",
+          "Avec le diamètre"
+        ],
+        [
+          "00:45",
+          "Avec le rayon"
+        ],
+        [
+          "01:04",
+          "Question 1"
+        ],
+        [
+          "01:42",
+          "Le piège"
+        ],
+        [
+          "01:59",
+          "Question 2"
+        ],
+        [
+          "02:36",
+          "À toi de jouer"
+        ],
+        [
+          "02:51",
+          "Correction"
+        ],
+        [
+          "03:07",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "périmètre du cercle",
+        "périmètre d'un disque",
+        "P = π × d",
+        "pi",
+        "π",
+        "3,14",
+        "gâteau",
+        "pâtissière",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:04",
+          "question": "Un disque a un diamètre de 10 cm. Quel est son périmètre ? Prends π = 3,14.",
+          "choix": [
+            "3,14 cm",
+            "31,4 cm",
+            "13,14 cm"
+          ],
+          "reponse": 1,
+          "explication": "P = π × d : 3,14 × 10 = 31,4 cm."
+        },
+        {
+          "t": "01:59",
+          "question": "Une tarte a un rayon de 10 cm. Quel est son périmètre ?",
+          "choix": [
+            "62,8 cm",
+            "31,4 cm",
+            "314 cm"
+          ],
+          "reponse": 0,
+          "explication": "Le diamètre vaut 20 cm. P = 3,14 × 20 = 62,8 cm."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "sciences"
+      ]
+    },
+    {
+      "id": "6e-cercle-perimetre-short",
+      "pas_avant": "2028-01-20",
+      "notionId": "cercle_disque",
+      "microId": "cercle_perimetre",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-cercle-perimetre",
+      "fichier": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre-short.mp4",
+      "miniature": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre-short-miniature.png",
+      "titre": "Gâteau de 20 cm : 40 cm de chocolat, ça suffit ? — 6e #Shorts",
+      "accroche": "Le gâteau rond de Ti Margo fait 20 cm de diamètre. Il coupe une bande de chocolat pour faire le tour : 2 × 20 = 40 cm. Il entoure… il manque un gros morceau !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un gâteau a un rayon de 5 cm. Quelle longueur de bande faut-il pour son tour ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_perimetre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #cercle #6e",
+      "tags": [
+        "périmètre du cercle",
+        "P = π × d",
+        "π",
+        "gâteau",
+        "chocolat",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "Quelle longueur de bande faut-il pour faire le tour ? Prends π = 3,14.",
+          "choix": [
+            "40 cm",
+            "23,14 cm",
+            "62,8 cm"
+          ],
+          "reponse": 2,
+          "explication": "P = π × d : 3,14 × 20 = 62,8 cm. Un peu plus de 3 fois le diamètre, pas 2 fois !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-cercle-defi",
+      "pas_avant": "2028-01-21",
+      "notionId": "cercle_disque",
+      "microId": "cercle_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi.mp4",
+      "miniature": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi.png",
+      "titre": "Défis du cercle : roues, rond-point et demi-cercles — épisode 6 · Maths 6e",
+      "accroche": "Yohan travaille dans les travaux publics. Il construit un rond-point et pose les bordures tout autour.\n\nDans cette vidéo :\n• le rond-point : diamètre 20 m, bordure 3,14 × 20 = 62,8 m\n• la roue : en un tour, elle avance de son périmètre, 3,14 × 50 = 157 cm, soit 1,57 m\n• le demi-cercle : un carré de 10 m dont un côté est remplacé par un demi-cercle, 30 + 15,7 = 45,7 m\n• le piège : on ne compte que la moitié du tour, et pas le diamètre, qui est à l'intérieur\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : la roue d'une brouette avance de 1,57 m à chaque tour : combien de tours pour avancer de 157 m ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_defi&display=simple\n\n📐 Épisode 6 de la série Cercle d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Défis du cercle"
+        ],
+        [
+          "00:16",
+          "Le rond-point"
+        ],
+        [
+          "00:26",
+          "La roue"
+        ],
+        [
+          "00:40",
+          "Le demi-cercle"
+        ],
+        [
+          "01:02",
+          "Question 1"
+        ],
+        [
+          "01:47",
+          "Le piège"
+        ],
+        [
+          "02:00",
+          "Question 2"
+        ],
+        [
+          "02:35",
+          "À toi de jouer"
+        ],
+        [
+          "02:51",
+          "Correction"
+        ],
+        [
+          "03:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "périmètre du cercle",
+        "demi-cercle",
+        "roue",
+        "rond-point",
+        "figure composée",
+        "défi",
+        "travaux publics",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:02",
+          "question": "Une roue de vélo a un diamètre de 70 cm. De combien avance le vélo en un tour de roue ? Prends π = 3,14.",
+          "choix": [
+            "140 cm",
+            "219,8 cm",
+            "73,14 cm"
+          ],
+          "reponse": 1,
+          "explication": "En un tour, la roue déroule son périmètre : 3,14 × 70 = 219,8 cm, environ 2,2 m."
+        },
+        {
+          "t": "02:00",
+          "question": "Un demi-cercle a un diamètre de 10 m. Combien mesure son arc ?",
+          "choix": [
+            "15,7 m",
+            "31,4 m",
+            "5 m"
+          ],
+          "reponse": 0,
+          "explication": "Le tour entier : 3,14 × 10 = 31,4. La moitié : 15,7 m."
+        }
+      ],
+      "centres": [
+        "transports",
+        "technologie-ia"
+      ]
+    },
+    {
+      "id": "6e-cercle-defi-short",
+      "pas_avant": "2028-01-21",
+      "notionId": "cercle_disque",
+      "microId": "cercle_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-cercle-defi",
+      "fichier": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi-short.mp4",
+      "miniature": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi-short-miniature.png",
+      "titre": "Roue de 50 cm : combien de tours pour 157 m ? — 6e #Shorts",
+      "accroche": "La brouette de Ti Margo a une roue de 50 cm de diamètre. Pour avancer de 157 m : 157 ÷ 0,5 = 314 tours ! Un tour, deux tours… Au 100e tour, il est déjà arrivé ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une roue a 1 m de diamètre. De combien avance-t-elle en 10 tours ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #cercle #6e",
+      "tags": [
+        "périmètre du cercle",
+        "roue",
+        "tours",
+        "brouette",
+        "défi",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "cercle",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:19",
+          "question": "La roue a 50 cm de diamètre. Combien de tours pour avancer de 157 m ?",
+          "choix": [
+            "314 tours",
+            "100 tours",
+            "50 tours"
+          ],
+          "reponse": 1,
+          "explication": "En un tour, la roue avance de 3,14 × 50 = 157 cm, soit 1,57 m. 1,57 × 100 = 157 m : 100 tours."
+        }
+      ],
+      "centres": [
+        "transports",
+        "jeux-defis"
+      ]
     }
   ]
 }
