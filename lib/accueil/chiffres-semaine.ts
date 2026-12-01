@@ -12,9 +12,9 @@
 import exercicesJson from "./exercices.json";
 
 export const VISITEURS = {
-  nombre: 6579,
+  nombre: 7454,
   /** Date du relevé Vercel (Last 7 Days, Production). */
-  releveLe: "2026-11-26",
+  releveLe: "2026-12-01",
 };
 
 export const EXERCICES = exercicesJson as { exercices: number; gabarits: number; compteLe: string };
