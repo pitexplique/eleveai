@@ -330,12 +330,93 @@ export const FETES: Fete[] = [
     slug: "dipavali",
     nom: "Dipavali, la fête des lumières",
     emoji: "🪔",
+    // Date vérifiée le 01/12/2026 : Diwali 2027 tombe le vendredi 29 octobre (Drik Panchang,
+    // publicholidays.in) ; le grand défilé de Saint-André se tient un jour proche.
     date: "2027-10-29",
-    dateTexte: "Fin octobre ou début novembre 2027 (date à confirmer)",
+    dateTexte: "Vers le vendredi 29 octobre 2027, avec le défilé de Saint-André",
     intro:
       "Dipavali, la fête des lumières, est célébrée par la communauté tamoule de La Réunion, notamment à Saint-André : un grand défilé, des petites lampes, et des kolams, ces dessins de poudre colorée tracés devant les maisons à partir d'une grille de points.",
     degrade: "from-[#4a1d05] to-[#b45309]",
-    defis: [],
+    simulateur: {
+      href: "/simulateur-dipavali",
+      nom: "Les kolams de Dipavali",
+      texte: "Trace ton kolam symétrique sur la grille de points, pose tes lampes, allume, et calcule.",
+    },
+    // ⛔ Laïcité : lumières, kolams, défilé, douceurs — jamais de rite ni de divinité.
+    defis: [
+      {
+        titre: "Les petites lampes",
+        emoji: "🪔",
+        questions: {
+          ecole: {
+            enonce: "Devant la maison, on pose 4 rangées de 5 petites lampes. Combien de lampes en tout ?",
+            choix: ["9", "20", "15"],
+            bonne: 1,
+            solution: "5 + 5 + 5 + 5 = 20 (ou 4 × 5 = 20). Il y a 20 lampes.",
+          },
+          cm: {
+            enonce: "Une petite lampe brûle toute la soirée avec 15 mL d'huile. Combien d'huile faut-il pour 12 lampes ?",
+            choix: ["180 mL", "27 mL", "150 mL"],
+            bonne: 0,
+            solution: "12 × 15 = 120 + 60 = 180. Il faut 180 mL d'huile.",
+          },
+          college: {
+            enonce: "Une lampe à huile consomme 5 mL d'huile par heure. Une famille allume 24 lampes pendant 4 heures. Combien d'huile faut-il, en litres ?",
+            choix: ["4,8 L", "0,48 L", "48 L"],
+            bonne: 1,
+            solution: "5 × 24 = 120 mL par heure ; 120 × 4 = 480 mL. Et 480 mL = 0,48 L.",
+          },
+        },
+      },
+      {
+        titre: "Le kolam",
+        emoji: "🌸",
+        questions: {
+          ecole: {
+            enonce: "Un kolam se trace à partir d'une grille de 3 rangées de 3 points. Combien de points faut-il poser ?",
+            choix: ["6", "12", "9"],
+            bonne: 2,
+            solution: "3 + 3 + 3 = 9 (ou 3 × 3 = 9). Il faut 9 points.",
+          },
+          cm: {
+            enonce: "Un kolam carré mesure 1,20 m de côté. On fait tout le tour avec un trait de poudre blanche. Quelle est la longueur du trait ?",
+            choix: ["2,40 m", "4,80 m", "1,44 m"],
+            bonne: 1,
+            solution: "Un carré a 4 côtés égaux : 4 × 1,20 m = 4,80 m.",
+          },
+          college: {
+            enonce: "Un kolam carré de 80 cm de côté est agrandi avec un coefficient 1,5. Quelle est l'aire du nouveau kolam ?",
+            choix: ["1,44 m²", "0,96 m²", "0,64 m²"],
+            bonne: 0,
+            solution: "Le côté devient 80 × 1,5 = 120 cm = 1,2 m. Aire : 1,2 × 1,2 = 1,44 m². (Vérification : 0,64 m² × 1,5² = 0,64 × 2,25 = 1,44 m².)",
+          },
+        },
+      },
+      {
+        titre: "Le défilé de Saint-André",
+        emoji: "🎉",
+        questions: {
+          ecole: {
+            enonce: "Au défilé, 8 chars décorés passent. 5 sont déjà passés. Combien de chars reste-t-il à voir ?",
+            choix: ["3", "13", "4"],
+            bonne: 0,
+            solution: "8 − 5 = 3. Il reste 3 chars à voir.",
+          },
+          cm: {
+            enonce: "Le défilé part à 16 h 45 et dure 2 h 30. À quelle heure se termine-t-il ?",
+            choix: ["19 h 25", "18 h 15", "19 h 15"],
+            bonne: 2,
+            solution: "16 h 45 + 2 h = 18 h 45 ; 18 h 45 + 30 min = 19 h 15.",
+          },
+          college: {
+            enonce: "Le défilé parcourt 2,4 km en 1 h 30 min. Quelle est sa vitesse moyenne ?",
+            choix: ["3,6 km/h", "1,6 km/h", "2,4 km/h"],
+            bonne: 1,
+            solution: "1 h 30 min = 1,5 h. Vitesse = distance ÷ temps = 2,4 ÷ 1,5 = 1,6 km/h.",
+          },
+        },
+      },
+    ],
   },
 ];
 

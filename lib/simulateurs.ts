@@ -24,6 +24,8 @@ export type Machine = {
 
 export const MACHINES: Machine[] = [
   // ── En vrai, à La Réunion ──────────────────────────────────────────────────
+  { href: "/simulateur-sapin", emoji: "🎄", nom: "Le sapin à décorer (Noël)", notion: "Pose les boules sur les rangées du sapin et allume-le : compter les couleurs, 1 + 2 + 3 + …, prix, fractions, symétrie, probabilités, n(n+1)/2.", cta: "Décorer le sapin", image: "/images/sapin-a-decorer.svg", groupe: "reel", date: "2026-12-01" },
+  { href: "/simulateur-dipavali", emoji: "🪔", nom: "Les kolams de Dipavali", notion: "Trace un kolam symétrique et pose tes lampes : compter, multiplier, périmètre, fractions, aire, agrandissement.", cta: "Tracer ton kolam", image: "/images/kolam-dipavali.svg", groupe: "reel", date: "2026-12-01" },
   { href: "/simulateur-fet-kaf", emoji: "🥁", nom: "Le rythme du maloya (Fèt Kaf)", notion: "Pose les coups du roulèr et du kayamb sur 12 temps : compter, multiplier, fractions, tempo et PPCM.", cta: "Jouer ton maloya", image: "/images/rythme-maloya.svg", groupe: "reel", date: "2026-12-01" },
   { href: "/simulateur-nouvel-an-chinois", emoji: "🏮", nom: "La roue des 12 animaux (Nouvel An chinois)", notion: "Clique un animal, la lanterne fait défiler les années : compter, ajouter 12 ans, multiples de 12, reste de la division.", cta: "Faire tourner la roue", image: "/images/roue-12-animaux.svg", groupe: "reel", date: "2026-12-01" },
   { href: "/simulateur-aid-el-fitr", emoji: "🌙", nom: "Le plateau du partage (Aïd el-Fitr)", notion: "Pose les gâteaux sur le plateau et partage-les : compter, division avec reste, fractions, pourcentages, proportionnalité.", cta: "Partager les gâteaux", image: "/images/plateau-partage.svg", groupe: "reel", date: "2026-12-01" },
