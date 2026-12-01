@@ -95,7 +95,8 @@ class LimReference(EcransLim):
 
     # ⏳ Pas de WAV : la bannière de `dire()` annonce le repli à chaque rendu, et le
     # récapitulatif du dry run dit « synchronisation NON MESUREE ».
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "lim_reference_marques.json"
 
     # ── 00 ──────────────────────────────────────────────────────────────────
 

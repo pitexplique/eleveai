@@ -108,7 +108,8 @@ class LimPoint(EcransLim):
     # garde « MARQUES » du dry run est DÉSARMÉ. ⛔ Tant que cette ligne vaut None, la
     # SYNCHRONISATION N'EST PAS MESURÉE : les zéros de RETARD et d'AUDIT-AVANCE sont
     # muets PAR CONSTRUCTION, et les annoncer comme un acquittement serait une faute.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "lim_point_marques.json"
 
     # ── les figures à deux branches ─────────────────────────────────────────
 

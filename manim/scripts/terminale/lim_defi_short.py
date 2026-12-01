@@ -77,7 +77,8 @@ class LimDefiShort(EcransLimShort):
     # ⏳ Pas de WAV : la bannière de `dire()` annonce le repli à chaque rendu, et le
     # garde « MARQUES » du dry run est DÉSARMÉ. ⛔ La SYNCHRONISATION N'EST PAS
     # MESURÉE tant que cette ligne vaut None.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "lim_defi_short_marques.json"
 
     def deux_branches(self, f, a, xr, yr, eps_g, eps_d, **kw):
         """Un repère et la courbe de `f` DE PART ET D'AUTRE de son pôle `a`.

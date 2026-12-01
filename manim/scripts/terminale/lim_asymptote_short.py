@@ -76,7 +76,8 @@ class LimAsymptoteShort(EcransLimShort):
     # ⏳ Pas de WAV : la bannière de `dire()` annonce le repli à chaque rendu, et le
     # garde « MARQUES » du dry run est DÉSARMÉ. ⛔ La SYNCHRONISATION N'EST PAS
     # MESURÉE tant que cette ligne vaut None.
-    fichier_marques = None
+    # WAV et marques faits le 01/12/2026, ⛔ -Debit -6 AUX DEUX ETAPES.
+    fichier_marques = "lim_asymptote_short_marques.json"
 
     def sous_cartes(self, mob, cote, marge=0.25):
         """Poser `mob` SOUS la cote `cote`, et CRIER s'il descend sur Ti-Margo.
