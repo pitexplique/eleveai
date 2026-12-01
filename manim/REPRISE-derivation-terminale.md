@@ -2221,7 +2221,45 @@ remplaçante.
 | **e6** `der_tangente` | ✅ corrigé (2) | ✅ **+ remesuré dans le HD : 0 pixel** | ✅ | **5/5** · 621,83 s vs 621,53 (0,30) · 1920×1080 · queue +2,06 · 0 bord |
 | **e7** `der_optimisation` | ✅ corrigé (2) | ✅ **+ relu dans le HD** | ✅ | **5/5** · 638,93 s vs 638,66 (0,27) · 1920×1080 · queue +2,07 · 0 bord |
 | **e8** `der_defi` | ✅ corrigé (3) | ✅ **+ relu dans le HD** | ✅ | **5/5** · 656,00 s vs 655,60 (0,40) · 1920×1080 · queue +2,07 · 0 bord |
-| **s1 → s8** | ✅ corrigés (5 épisodes) | ✅ | ⛔⛔ **INTERDIT** | voir § 12.4 |
+| **s1** `der_formules_short` | ✅ | ✅ | ✅ | **5/5** · 115,20 s vs 115,07 (0,13) · 1080×1920 · queue +1,66 |
+| **s2** `…_quotient_short` | ✅ corrigé (1) | ✅ **+ relu dans le HD** | ✅ | **5/5** · 143,18 s vs 143,00 (0,18) · 1080×1920 · queue +1,66 |
+| **s3** `der_composee_ecrire_short` | ✅ corrigé (1) | ✅ | ✅ | **5/5** · 114,75 s vs 114,60 (0,15) · 1080×1920 · queue +1,66 |
+| **s4** `der_composee_short` | ✅ | ✅ | ✅ | **5/5** · 136,43 s vs 136,33 (0,10) · 1080×1920 · queue +1,67 |
+| **s5** `der_variation_short` | ✅ corrigé (1) | ✅ | ✅ | **5/5** · 134,43 s vs 134,20 (0,23) · 1080×1920 · queue +1,65 |
+| **s6** `der_tangente_short` | ✅ corrigé (1) | ✅ **+ relu dans le HD** | ✅ | **5/5** · 147,40 s vs 147,27 (0,13) · 1080×1920 · queue +1,65 |
+| **s7** `der_optimisation_short` | ✅ | ✅ | ✅ | **5/5** · 128,13 s vs 128,07 (0,07) · 1080×1920 · queue +1,67 |
+| **s8** `der_defi_short` | ✅ corrigé (1) | ✅ | ✅ | **5/5** · 129,91 s vs 129,73 (0,18) · 1080×1920 · queue +1,66 |
+
+### ✅✅✅ LA SÉRIE EST COMPLÈTE — 16/16 RENDUS, 80 CONTRÔLES AU VERT, 0 ÉCHEC
+**5 858 s de HD = 1 h 37 min 38 s**, 8 paysages en 1920×1080 et 8 shorts en 1080×1920.
+⭐ Frédéric a tranché le 01/12 : **on garde les durées des shorts, aucun mot n'est
+coupé.** Les huit partent donc de 1 min 55 à 2 min 27, texte inchangé.
+
+### ⭐⭐ ET LES DEUX REPÈRES, MIS À L'ÉPREUVE SUR UN FORMAT QU'ILS N'AVAIENT PAS VU
+Les repères avaient été étalonnés sur des paysages de 8 à 11 min. **Deux prédictions
+écrites AVANT de rendre le premier short** (`manim/poste2/.prediction-shorts.txt`) :
+
+| | prédit | mesuré | |
+|---|---|---|---|
+| queue audio | +1,65 à +1,67 | **+1,65 à +1,67** | ✅ **tenue** |
+| écart `-ql`/HD | 0,10 à 0,20 | **0,07 à 0,23** | ⛔ **trop étroite** |
+
+⭐ **La queue se transporte parce que ce n'est pas la VALEUR qui est stable, c'est
+l'ÉCART à la valeur calculée** : 1,7 s attendus en short contre 2,1 en paysage, et dans
+les deux cas la mesure tombe **0,03 à 0,05 s en dessous**. C'est l'arrondi à l'image, et
+il ne dépend ni du format ni de la longueur.
+
+⛔ **L'écart, lui, m'a corrigée.** La direction était juste — 0,07–0,23 contre 0,27–0,42,
+donc bien plus petit — et l'estimation par le rapport d'écrans (6/15 → 0,11–0,17)
+attrapait le centre. **Mais pas la dispersion.**
+⭐⭐ Ce que la mesure apprend, et que je n'avais pas vu : **la MOYENNE suit le nombre
+d'écrans, la DISPERSION est ABSOLUE.** Paysages : moyenne ≈ 0,34, étendue ±0,08.
+Shorts : moyenne ≈ 0,15, **étendue ±0,08 aussi**. La fourchette ne se contracte pas
+quand la vidéo raccourcit.
+⭐ **Le repère juste est donc : écart ≈ 0,022 s par écran, ± 0,08 s**, et non une
+fourchette proportionnelle. ⛔ Un repère qu'on transporte sans le remettre à l'épreuve
+sur un format neuf devient un faux témoin de plus — et celui-ci l'aurait été sur s7
+(0,07) comme sur s5 (0,23).
 
 ### ✅✅ LES HUIT PAYSAGES SONT RENDUS ET CONTRÔLÉS — 8/8, 40/40 CONTRÔLES AU VERT
 

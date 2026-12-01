@@ -1,0 +1,23 @@
+PREDICTIONS ECRITES AVANT DE MESURER (01/12, avant le 1er HD de short)
+
+1. QUEUE AUDIO. Le socle short demande attendre_voix(marge=1.0) + RESPIRATION 0.7 = 1,7 s,
+   contre 2,1 s en paysage. Mon « repere » de +2,05-2,07 s est donc un repere de PAYSAGE
+   et ne peut pas s'appliquer tel quel.
+   ⭐ Ce qui peut se transporter, c'est l'ECART a la valeur calculee : sur les 8 paysages
+   la queue mesuree est systematiquement 0,03 a 0,05 s SOUS les 2,1 attendus.
+   PREDICTION : queue des shorts entre +1,65 et +1,67 s.
+
+2. ECART -ql / HD. Sur les 8 paysages il vaut 0,27 a 0,42 s.
+   ⛔ Et il n'est PAS proportionnel a la duree : e1 fait 515 s pour 0,37, e5 fait 650 s
+   pour 0,27, e4 fait 618 s pour 0,42. Aucune correlation avec la longueur.
+   ⭐ L'explication qui reste : il vient de l'arrondi au cadre de chaque wait(), donc il
+   suit le NOMBRE d'animations, pas la duree. Un paysage a 15 ecrans, un short en a 6.
+   PREDICTION : ecart des shorts nettement plus petit, de l'ordre de 0,10 a 0,20 s.
+   ⚠️ Si les shorts rendent 0,27-0,42 comme les paysages, c'est l'hypothese « nombre
+   d'animations » qui tombe, et il faudra chercher ailleurs.
+
+--- RESULTAT, s1 (premier short mesure) ---
+queue  +1,66 s   (predit 1,65-1,67)  ✅  soit 0,04 sous les 1,7 calcules, exactement
+                                        l'ecart constate sur les 8 paysages
+ecart   0,13 s   (predit 0,10-0,20)  ✅  contre 0,27-0,42 en paysage
+resolution 1080x1920 dans 1920p60    ✅  le dossier porte bien la HAUTEUR
