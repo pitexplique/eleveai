@@ -107,7 +107,11 @@ class DerVariation(EcransDer):
         self.clear()
         self.dire("00-garde")
         self.add_mascotte(scale=0.8)
-        titre = self.t("Dérivation et variations", 46, JAUNE_TITRE, larg=11.6)
+        # ⭐ Le titre de garde nomme l'ÉPISODE, pas la série : c'est la forme de E2 et
+        # de E3 (« Somme, produit, quotient », « Composer deux fonctions »). Seul E1,
+        # qui ouvre la série, porte son nom. La série reste nommée par la voix et par
+        # la ceinture.
+        titre = self.t("Le signe et le sens", 46, JAUNE_TITRE, larg=11.6)
         titre.to_edge(UP, buff=0.55)
         ident = self.t(self.identite, 26).next_to(titre, DOWN, buff=0.22)
         self.play(Write(titre), FadeIn(ident, shift=DOWN * 0.2))
