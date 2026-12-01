@@ -1,0 +1,22 @@
+{
+  "format": "paysage",
+  "voix": "margo-fra-ce1-{ep}-paysage",
+  "sons": "public/sons/margo-fra-ce1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-fra/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-fra-ce1-{ep}-paysage",
+  "episodes": {
+    "partage": "01",
+    "demi": "02",
+    "quart": "03",
+    "tiers": "04",
+    "unitaires": "05",
+    "vocabulaire": "06",
+    "representer": "07",
+    "jusqu-a-un": "08",
+    "comparer": "09",
+    "plus-on-partage": "10",
+    "ajouter": "11",
+    "complement": "12",
+    "defi": "13"
+  }
+}

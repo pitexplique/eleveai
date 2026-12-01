@@ -49,5 +49,9 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   Coach : 26 lignes notion_ressources (`brancher-videos-coach.mjs --ecrire`). Rien poussé.
 - [x] 30/11 : voix du lot 2 (fractions, 13 micros, 13 A / 13 B / 13 C) écrites, SOUMISES à Frédéric. ⛔ Aucun WAV avant son « go ».
   Ensuite : adapter `ce1-fin/md2json-ent.py` (script fractions, préfixe `margo-fra-ce1`), voix.sh, séries, socle, filles.
+- [x] 01/12 : lot 2 « go » de Frédéric. Socle (26 JSON, 195 WAV ignorés, instants, séries `margo-fra-ce1[-paysage]`, sorties `manim/sorties/margo-fra/`,
+  dessins communs `films/margo-dessins-ce1-fractions.js` : fractionE EMPILÉE, disquePartsE, bandePartsE, grillePartsE).
+  Outils : `ce1-fin/md2json-fra.py`, `voix-fra.sh`, `durees-wav-fra.json`, `consignes-filles-lot2.md` ; avancement `filles-etat-lot2.md`.
+- [ ] Lot 2 : deux filles (01-06, 07-13), puis relecture des HD et branchement (copie de `ce1-fin/branchement/`, notion `fraction`, dates 22/01 → 03/02/2028).
 
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.

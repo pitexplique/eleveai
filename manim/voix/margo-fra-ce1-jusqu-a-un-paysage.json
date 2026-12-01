@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Agathe, la fromagère, coupe une grande meule en huit parts égales.",
+  "01-lire": "Elle vend cinq parts : cinq huitièmes de la meule. Il en reste.",
+  "02-tout": "Si elle vend les huit parts : huit huitièmes. C'est la meule entière : huit huitièmes égale un.",
+  "03-plus-petit": "Cinq huitièmes, c'est moins que la meule entière. Quand le haut est plus petit que le bas, la fraction est plus petite que un.",
+  "04-question": "Question ! Quelle fraction est égale à un ? A : trois quarts. B : un demi. C : quatre quarts. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre quarts : toutes les parts. C'est un tout.",
+  "05-question": "Question ! Quelle part de la meule est vendue ? A : quatre sixièmes. B : six quarts. C : deux sixièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Six parts égales, quatre vendues : quatre sixièmes.",
+  "06-appris": "Toutes les parts, c'est un. Le haut est plus petit que le bas ? La fraction est plus petite que un.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

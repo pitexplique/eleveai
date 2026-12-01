@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Adam, le vitrier, pose des carreaux sur une fenêtre. La fenêtre a quatre carreaux. Il en a posé trois.",
+  "01-fraction": "Il a posé trois quarts de la fenêtre. Je l'écris : trois en haut, quatre en bas.",
+  "02-denominateur": "Le nombre du bas, c'est le dénominateur. Il dit en combien de parts égales on a partagé : quatre.",
+  "03-numerateur": "Le nombre du haut, c'est le numérateur. Il dit combien de parts on prend : trois.",
+  "04-question": "Question ! Dans deux cinquièmes, quel est le dénominateur ? A : cinq. B : deux. C : sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Le dénominateur, c'est le nombre du bas : cinq parts égales.",
+  "05-question": "Question ! Dans trois huitièmes, quel est le numérateur ? A : huit. B : onze. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Le numérateur, c'est le nombre du haut : on prend trois parts.",
+  "06-appris": "En bas, le dénominateur : en combien de parts égales on coupe. En haut, le numérateur : combien de parts on prend.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

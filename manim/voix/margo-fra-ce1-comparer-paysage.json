@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ravi, le cuisinier, a fait deux gâteaux pareils, coupés en six parts égales. Léa mange deux sixièmes. Tom mange quatre sixièmes. Qui mange le plus ?",
+  "01-meme": "Les parts ont la même taille : ce sont des sixièmes, des deux côtés.",
+  "02-compter": "Alors je compte les parts. Quatre parts, c'est plus que deux. Tom mange le plus !",
+  "03-signe": "Quatre sixièmes est plus grand que deux sixièmes. Même dénominateur : je compare les numérateurs.",
+  "04-question": "Question ! Quelle fraction est la plus grande ? A : cinq huitièmes. B : trois huitièmes. C : un huitième. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Des huitièmes partout. Cinq parts, c'est le plus.",
+  "05-question": "Question ! Quel signe entre deux cinquièmes et quatre cinquièmes ? A : plus grand que. B : plus petit que. C : égal. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Deux parts, c'est moins que quatre parts : deux cinquièmes est plus petit.",
+  "06-appris": "Quand le dénominateur est le même, les parts ont la même taille. Je compare les numérateurs : plus de parts, plus grande fraction.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

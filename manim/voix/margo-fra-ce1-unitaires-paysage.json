@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mathis, le chocolatier, fabrique des tablettes au chocolat et à la vanille. Il les coupe en parts égales : en cinq, en six, en huit, ou en dix.",
+  "01-nom": "Coupée en cinq parts égales, une part, c'est un cinquième. Le nombre du bas donne le nom de la part.",
+  "02-autres": "En six : un sixième. En huit : un huitième. En dix : un dixième.",
+  "03-ecrire": "Toujours un en haut : une seule part. Et en bas, le nombre de parts égales.",
+  "04-question": "Question ! Comment s'appelle cette part ? A : un sixième. B : un huitième. C : un dixième. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Huit parts égales : une part, c'est un huitième.",
+  "05-question": "Question ! Comment écrit-on un dixième ? A : un en haut, dix en bas. B : dix en haut, un en bas. C : un en haut, cinq en bas. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Une part, en haut ; dix parts égales, en bas.",
+  "06-appris": "Le nombre du bas dit en combien de parts égales on coupe. Il donne le nom de la part : cinquième, sixième, huitième, dixième.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

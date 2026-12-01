@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis chez Enzo, le pizzaïolo. Il doit partager une pizza entre quatre amis. Chacun doit avoir pareil !",
+  "01-egal": "S'il coupe n'importe comment, une part est énorme, et une autre toute petite. Ce n'est pas juste !",
+  "02-parts": "Une fraction, c'est un partage en parts égales. Ici, la pizza est coupée en quatre parts égales.",
+  "03-une-part": "Chaque ami reçoit une part sur quatre.",
+  "04-question": "Question ! Quelle tablette est partagée en parts égales ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Toutes ses parts ont la même taille. Les autres ont des grosses et des petites parts.",
+  "05-question": "Question ! En combien de parts égales est coupée cette galette ? A : six. B : trois. C : sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je compte les parts : six parts égales.",
+  "06-appris": "Une fraction, c'est un partage en parts égales. Je compte en combien de parts on a coupé.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
