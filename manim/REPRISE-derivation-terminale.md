@@ -2183,10 +2183,33 @@ périmé deux HD déjà faits pour une image identique.
 
 ## ⏳ 12.3ter L'ÉTAT DES HD, ÉPISODE PAR ÉPISODE — ⭐ C'EST LE TABLEAU À REPRENDRE
 
-⛔ **Un HD de paysage prend environ une heure** (e2 : 69 min pour 9 min 36 de vidéo).
-Les huit paysages représentent donc une bonne journée de machine, et **le verrou est
-partagé avec les autres séries** : un HD d'ici attend derrière un HD de sinus-cosinus,
-et c'est voulu.
+## ⛔⛔ ET D'ABORD UNE CORRECTION : « UNE HEURE PAR PAYSAGE » ÉTAIT FAUX
+
+J'ai écrit dans ce § , et dit au chef, qu'un HD de paysage prenait **environ une heure**
+et que les seize demandaient **une dizaine d'heures**. ⛔ **C'était un souvenir, pas une
+mesure.** J'avais soustrait l'heure de fin d'un rendu d'une heure de lancement que je
+n'avais jamais relevée.
+
+⭐ **Mesuré sur les quatre premiers HD, horodatage du log contre horodatage du MP4 :**
+
+| | e1 | e2 | e3 | e5 |
+|---|---|---|---|---|
+| rendu | 8,6 min | 9,6 min | 8,9 min | 10,8 min |
+| vidéo | 515,1 s | 577,2 s | 531,4 s | 650,3 s |
+| **minutes de rendu par minute de vidéo** | **1,00** | **1,00** | **1,00** | **1,00** |
+
+⭐⭐ **Un HD rend en TEMPS RÉEL, à 1,00 près, et le ratio est le même à deux décimales
+sur les quatre.** C'est un repère bien plus utile qu'une durée : il se transporte d'un
+épisode à l'autre et d'une série à l'autre.
+
+**Les 8 paysages = 4 806 s de vidéo = 80 min.** Donc **~80 min de machine pour les huit**,
+pas une journée. ⚠️ Et **le verrou reste partagé** avec les autres séries : un HD d'ici
+attend derrière un HD de sinus-cosinus, et c'est voulu — l'attente, elle, n'est pas dans
+ces 80 minutes.
+
+⛔ **La leçon est ancienne et je l'ai repayée** : *un chiffre non mesuré est un
+souvenir*. Celui-là serait parti dans la planification du chef et dans la note de ma
+remplaçante.
 
 | | écrit | relu à l'image | HD | les cinq contrôles |
 |---|---|---|---|---|
@@ -2233,7 +2256,8 @@ quand s'étonner, et les deux ne sont pas le même outil.
 2. ⛔ **Reprendre la chaîne des HD de PAYSAGES là où le § 12.3ter l'arrête**, un par un :
    `bash manim/poste2/hd-derivation.sh <tag>` puis
    `python -X utf8 manim/poste2/controler-hd-derivation.py <tag>`.
-   ⚠️ **Compter environ une heure par paysage** (e2 : 69 min pour 9 min 36 de vidéo).
+   ⚠️ **Compter ~1,00 minute de rendu par minute de vidéo** (mesuré sur 4 HD, § 12.3ter),
+   soit **~80 min pour les 8 paysages**, hors attente du verrou partagé.
    ⛔ Jamais un lot, et le verrou ne se force ni ne se contourne.
 3. ⛔ **Aucun HD de short** tant que le chef n'a pas rendu la parole de Frédéric.
 4. ⭐ **Si un épisode doit être recorrigé** : corriger → `dry-derivation.sh <tag>` →
