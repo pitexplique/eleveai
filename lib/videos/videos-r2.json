@@ -21921,5 +21921,239 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_defi&display=simple"
+ },
+ "margo-ent-ce1-denombrer": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-paysage-miniature.vignette.webp",
+  "titre": "Les œufs de l'éleveuse : des paquets de 10 pour compter — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_denombrer&display=simple"
+ },
+ "margo-ent-ce1-denombrer-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-short-miniature.vignette.webp",
+  "titre": "Les billes en sachets : des paquets de 10 pour compter — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_denombrer&display=simple"
+ },
+ "margo-ent-ce1-lire-ecrire": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-paysage-miniature.vignette.webp",
+  "titre": "Les numéros du peintre : lire et écrire jusqu'à 1 000 — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_lire_ecrire&display=simple"
+ },
+ "margo-ent-ce1-lire-ecrire-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-short-miniature.vignette.webp",
+  "titre": "Le numéro de la dernière porte : lire et écrire jusqu'à 1 000 — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_lire_ecrire&display=simple"
+ },
+ "margo-ent-ce1-collection": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-paysage-miniature.vignette.webp",
+  "titre": "Les roses de la fleuriste : préparer le bon nombre — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_construire_collection&display=simple"
+ },
+ "margo-ent-ce1-collection-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-short-miniature.vignette.webp",
+  "titre": "Les crayons de la classe : préparer le bon nombre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_construire_collection&display=simple"
+ },
+ "margo-ent-ce1-centaines": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-paysage-miniature.vignette.webp",
+  "titre": "Les cubes de la fabricante de jouets : dizaines et centaines — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_centaines&display=simple"
+ },
+ "margo-ent-ce1-centaines-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-short-miniature.vignette.webp",
+  "titre": "Le grand bac de cubes : dizaines et centaines — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_centaines&display=simple"
+ },
+ "margo-ent-ce1-ecritures": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-paysage-miniature.vignette.webp",
+  "titre": "Les pommes de l'arboriculteur : un nombre, plusieurs écritures — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_representations&display=simple"
+ },
+ "margo-ent-ce1-ecritures-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-short-miniature.vignette.webp",
+  "titre": "Le message de mamie : un nombre, plusieurs écritures — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_representations&display=simple"
+ },
+ "margo-ent-ce1-position": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-paysage-miniature.vignette.webp",
+  "titre": "Les cadenas du serrurier : la place du chiffre — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_valeur_position&display=simple"
+ },
+ "margo-ent-ce1-position-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-short-miniature.vignette.webp",
+  "titre": "Le code de mon vélo : la place du chiffre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_valeur_position&display=simple"
+ },
+ "margo-ent-ce1-decomposer": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-paysage-miniature.vignette.webp",
+  "titre": "Les tuiles de la couvreuse : décomposer un nombre — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_decomposer&display=simple"
+ },
+ "margo-ent-ce1-decomposer-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-short-miniature.vignette.webp",
+  "titre": "Les tickets de la fête : décomposer un nombre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_decomposer&display=simple"
+ },
+ "margo-ent-ce1-comparer": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les sardines des deux bateaux : comparer avec <, > et = — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_comparer&display=simple"
+ },
+ "margo-ent-ce1-comparer-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-short-miniature.vignette.webp",
+  "titre": "Les pommes de pin : comparer avec <, > et = — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_comparer&display=simple"
+ },
+ "margo-ent-ce1-expressions": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-paysage-miniature.vignette.webp",
+  "titre": "Le manège de la foraine : supérieur, inférieur, entre — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_expressions&display=simple"
+ },
+ "margo-ent-ce1-expressions-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-short-miniature.vignette.webp",
+  "titre": "Le nombre mystère : supérieur, inférieur, entre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_expressions&display=simple"
+ },
+ "margo-ent-ce1-encadrer": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-paysage-miniature.vignette.webp",
+  "titre": "Les piquets de la clôture : encadrer et intercaler — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_encadrer&display=simple"
+ },
+ "margo-ent-ce1-encadrer-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-short-miniature.vignette.webp",
+  "titre": "La page qui manque : encadrer et intercaler — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_encadrer&display=simple"
+ },
+ "margo-ent-ce1-ordonner": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-paysage-miniature.vignette.webp",
+  "titre": "Les cartons de la déménageuse : ranger dans l'ordre — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_ordonner&display=simple"
+ },
+ "margo-ent-ce1-ordonner-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-short-miniature.vignette.webp",
+  "titre": "L'âge des tortues : ranger dans l'ordre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_ordonner&display=simple"
+ },
+ "margo-ent-ce1-droite": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-paysage-miniature.vignette.webp",
+  "titre": "Le ruban du charpentier : la demi-droite graduée — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_droite&display=simple"
+ },
+ "margo-ent-ce1-droite-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-short-miniature.vignette.webp",
+  "titre": "Les sauts de la grenouille : la demi-droite graduée — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_droite&display=simple"
+ },
+ "margo-ent-ce1-defi": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-paysage-miniature.vignette.webp",
+  "titre": "Les défis de la pâtissière : le défi des nombres — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_defi&display=simple"
+ },
+ "margo-ent-ce1-defi-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-short-miniature.vignette.webp",
+  "titre": "Les cerises du gâteau : le défi des nombres — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_defi&display=simple"
  }
 }

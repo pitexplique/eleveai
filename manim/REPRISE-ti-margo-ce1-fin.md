@@ -43,6 +43,10 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
     à relancer quand l'une des deux a fini. Mère relevée : local_38684568. Branchement préparé dans `ce1-fin/branchement/`
     (lire_script, extraire, instants, entrees, brancher, finir : copie adaptée de `prob/branchement/` ; R2 `ce1/maths/ti-margo/<num>-ce1-<ep>/`, notion `nombre_entier`).
   Avancement : `ce1-fin/filles-etat-lot1.md`. Puis branchement (recette `prob/reprise-mere.md` § Branchement, scripts `prob/branchement/`).
+- [x] 01/12 04 h : LOT 1 FINI ET BRANCHÉ. 26/26 HD relues (correctifs 19f666fb0, eb8c9d82b, b778f6703, ecfcb7439, HD refaites et relues ;
+  13 défi a8bbfe261 par la relève 09-13). Gabarit A des 13 shorts, 26 vignettes, R2 `ce1/maths/ti-margo/01-ce1-denombrer` → `13-ce1-defi`
+  (78 fichiers, `rclone check` sans différence). Manifeste + videos-r2 + bilans + grille : 26 clés `margo-ent-ce1-<ep>[-short]`, dates 30/12/2027 → 11/01/2028.
+  Coach : 26 lignes notion_ressources (`brancher-videos-coach.mjs --ecrire`). Rien poussé.
 - [x] 30/11 : voix du lot 2 (fractions, 13 micros, 13 A / 13 B / 13 C) écrites, SOUMISES à Frédéric. ⛔ Aucun WAV avant son « go ».
   Ensuite : adapter `ce1-fin/md2json-ent.py` (script fractions, préfixe `margo-fra-ce1`), voix.sh, séries, socle, filles.
 

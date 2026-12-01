@@ -133566,6 +133566,1777 @@
         "jeux-defis",
         "transports"
       ]
+    },
+    {
+      "id": "margo-ent-ce1-denombrer",
+      "pas_avant": "2027-12-30",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_denombrer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-paysage-miniature.png",
+      "titre": "Les œufs de l'éleveuse : des paquets de 10 pour compter — Ti Margo — épisode 1 · Maths CE1",
+      "accroche": "Je suis chez Nina, l'éleveuse de poules. Ce matin, il y a des œufs partout ! Combien ? Les compter un par un, c'est long… et on se trompe.\n\nDans cette vidéo :\n• pour compter beaucoup d'objets, je fais des paquets de 10\n• 10 paquets de 10, c'est 100\n• je compte les paquets, puis les objets seuls\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_denombrer&display=simple\n\n🦎 Épisode 1 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les œufs de l'éleveuse"
+        ],
+        [
+          "00:14",
+          "Des paquets de 10"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "01:57",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "dénombrer",
+        "paquets de 10",
+        "compter de 10 en 10",
+        "éleveuse",
+        "œufs",
+        "billes",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Nina a 2 cartons de 100, 5 boîtes de 10, et 3 œufs seuls. Combien d'œufs ?",
+          "choix": [
+            "10",
+            "253",
+            "235"
+          ],
+          "reponse": 1,
+          "explication": "200, plus 50, plus 3 : 253 œufs. Un carton vaut 100 œufs, pas un seul !"
+        },
+        {
+          "t": "01:23",
+          "question": "4 boîtes de 10, et 12 œufs seuls. Combien d'œufs ?",
+          "choix": [
+            "412",
+            "16",
+            "52"
+          ],
+          "reponse": 2,
+          "explication": "12 œufs seuls, c'est trop : j'en fais une boîte de plus. 5 boîtes et 2 œufs : 52."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-denombrer-short",
+      "pas_avant": "2027-12-30",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_denombrer",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-denombrer",
+      "fichier": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-short-miniature.png",
+      "titre": "Les billes en sachets : des paquets de 10 pour compter — CE1 #Shorts",
+      "accroche": "J'ai rangé mes billes : 6 sachets de 10, et 7 billes seules.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 sachets de 10, et 15 billes seules. Combien de billes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_denombrer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "dénombrer",
+        "paquets de 10",
+        "compter de 10 en 10",
+        "éleveuse",
+        "œufs",
+        "billes",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "J'ai rangé mes billes : 6 sachets de 10, et 7 billes seules. Combien de billes ?",
+          "choix": [
+            "67",
+            "13",
+            "76"
+          ],
+          "reponse": 0,
+          "explication": "60, et encore 7 : 67 billes. 6 sachets, ce n'est pas 6 billes !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-lire-ecrire",
+      "pas_avant": "2027-12-31",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_lire_ecrire",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-paysage-miniature.png",
+      "titre": "Les numéros du peintre : lire et écrire jusqu'à 1 000 — Ti Margo — épisode 2 · Maths CE1",
+      "accroche": "J'aide Hugo, le peintre. Il doit peindre le numéro 635 sur cette porte. Comment l'écrire ?\n\nDans cette vidéo :\n• pour écrire un nombre, j'écoute les centaines, puis les dizaines, puis les unités\n• une place est vide ?\n• j'écris un zéro\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_lire_ecrire&display=simple\n\n🦎 Épisode 2 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les numéros du peintre"
+        ],
+        [
+          "00:11",
+          "J'écoute : 600, 30 et 5"
+        ],
+        [
+          "00:22",
+          "J'écris 635"
+        ],
+        [
+          "00:44",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "01:55",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire les nombres",
+        "écrire les nombres",
+        "nombres jusqu'à 1000",
+        "peintre",
+        "numéros",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:44",
+          "question": "Hugo doit peindre 208. Quel numéro ?",
+          "choix": [
+            "208",
+            "28",
+            "280"
+          ],
+          "reponse": 0,
+          "explication": "2 centaines, 0 dizaine, 8 unités : 2, 0, 8. Sans le 0, on lirait 28 !"
+        },
+        {
+          "t": "01:20",
+          "question": "Sur cette porte, c'est écrit 5, 7, 0. Comment le lire ?",
+          "choix": [
+            "cinq cent sept",
+            "cinq cent soixante-dix",
+            "cinquante-sept"
+          ],
+          "reponse": 1,
+          "explication": "5 centaines, 7 dizaines, 0 unité. 570 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-lire-ecrire-short",
+      "pas_avant": "2027-12-31",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_lire_ecrire",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-lire-ecrire",
+      "fichier": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-short.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-short-miniature.png",
+      "titre": "Le numéro de la dernière porte : lire et écrire jusqu'à 1 000 — CE1 #Shorts",
+      "accroche": "Le peintre doit écrire 904 sur la dernière porte.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : comment écrit-on trois cent soixante en chiffres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_lire_ecrire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "lire les nombres",
+        "écrire les nombres",
+        "nombres jusqu'à 1000",
+        "peintre",
+        "numéros",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Le peintre doit écrire 904 sur la dernière porte. Quel numéro ?",
+          "choix": [
+            "94",
+            "940",
+            "904"
+          ],
+          "reponse": 2,
+          "explication": "9 centaines, 0 dizaine, 4 unités. 9, 0, 4 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-collection",
+      "pas_avant": "2028-01-01",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_construire_collection",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-paysage-miniature.png",
+      "titre": "Les roses de la fleuriste : préparer le bon nombre — Ti Margo — épisode 3 · Maths CE1",
+      "accroche": "Je suis chez Yasmine, la fleuriste. Une cliente veut 46 roses. Comment les préparer, sans se tromper ?\n\nDans cette vidéo :\n• pour préparer une collection, je lis les chiffres\n• les dizaines disent combien de paquets de 10\n• les unités disent combien d'objets seuls\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_construire_collection&display=simple\n\n🦎 Épisode 3 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les roses de la fleuriste"
+        ],
+        [
+          "00:12",
+          "46 : 4 dizaines, 6 unités"
+        ],
+        [
+          "00:23",
+          "4 bouquets de 10 et 6 roses"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Question 2"
+        ],
+        [
+          "01:53",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "construire une collection",
+        "dizaines",
+        "unités",
+        "fleuriste",
+        "roses",
+        "crayons",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Pour 75 tulipes, que faut-il ?",
+          "choix": [
+            "5 bouquets et 7 tulipes",
+            "75 bouquets",
+            "7 bouquets et 5 tulipes"
+          ],
+          "reponse": 2,
+          "explication": "7 dizaines, 5 unités. 7 bouquets de 10, et 5 tulipes : 75."
+        },
+        {
+          "t": "01:17",
+          "question": "Yasmine veut 60 marguerites. Elle a déjà 4 bouquets de 10. Combien de bouquets de 10 lui manque-t-il ?",
+          "choix": [
+            "2",
+            "10",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "60, c'est 6 bouquets de 10. Elle en a 4 : il en manque 2."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-collection-short",
+      "pas_avant": "2028-01-01",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_construire_collection",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-collection",
+      "fichier": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-short.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-short-miniature.png",
+      "titre": "Les crayons de la classe : préparer le bon nombre — CE1 #Shorts",
+      "accroche": "La maîtresse veut 34 crayons pour la classe. Les crayons sont rangés en boîtes de 10.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour 81 crayons, combien de boîtes de 10, et combien de crayons seuls ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_construire_collection&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "construire une collection",
+        "dizaines",
+        "unités",
+        "fleuriste",
+        "roses",
+        "crayons",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "La maîtresse veut 34 crayons pour la classe. Les crayons sont rangés en boîtes de 10. Que faut-il prendre ?",
+          "choix": [
+            "4 boîtes et 3 crayons",
+            "3 boîtes et 4 crayons",
+            "34 boîtes"
+          ],
+          "reponse": 1,
+          "explication": "3 dizaines : 3 boîtes de 10. 4 unités : 4 crayons. 34 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-centaines",
+      "pas_avant": "2028-01-02",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_centaines",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-paysage-miniature.png",
+      "titre": "Les cubes de la fabricante de jouets : dizaines et centaines — Ti Margo — épisode 4 · Maths CE1",
+      "accroche": "Je suis dans l'atelier d'Aïcha. Elle fabrique des jouets en bois : des petits cubes. Elle les colle par 10, pour faire des barres.\n\nDans cette vidéo :\n• 10 unités font une dizaine\n• 10 dizaines font une centaine\n• une centaine, c'est 100 unités\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_centaines&display=simple\n\n🦎 Épisode 4 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cubes de la fabricante de jouets"
+        ],
+        [
+          "00:12",
+          "10 unités = 1 dizaine"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "unités dizaines centaines",
+        "centaine",
+        "barres et plaques",
+        "fabricante de jouets",
+        "cubes",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Combien de barres faut-il pour faire une plaque ?",
+          "choix": [
+            "5",
+            "10",
+            "1"
+          ],
+          "reponse": 1,
+          "explication": "Une plaque, c'est 10 barres de 10. 10 dizaines, une centaine."
+        },
+        {
+          "t": "01:08",
+          "question": "Aïcha a 3 plaques. Combien de barres de 10 cela fait-il ?",
+          "choix": [
+            "30",
+            "3",
+            "300"
+          ],
+          "reponse": 0,
+          "explication": "Une plaque, c'est 10 barres. 3 plaques : 30 barres. Et 300 cubes !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-centaines-short",
+      "pas_avant": "2028-01-02",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_centaines",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-centaines",
+      "fichier": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-short.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-short-miniature.png",
+      "titre": "Le grand bac de cubes : dizaines et centaines — CE1 #Shorts",
+      "accroche": "Dans ce bac, il y a 20 barres de 10 cubes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de dizaines dans 4 centaines ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_centaines&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "unités dizaines centaines",
+        "centaine",
+        "barres et plaques",
+        "fabricante de jouets",
+        "cubes",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Dans ce bac, il y a 20 barres de 10 cubes. Combien de plaques de 100 peut-on faire ?",
+          "choix": [
+            "10",
+            "20",
+            "2"
+          ],
+          "reponse": 2,
+          "explication": "10 barres font une plaque. 20 barres : 2 plaques. 200 cubes !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-ecritures",
+      "pas_avant": "2028-01-03",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_representations",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-paysage-miniature.png",
+      "titre": "Les pommes de l'arboriculteur : un nombre, plusieurs écritures — Ti Margo — épisode 5 · Maths CE1",
+      "accroche": "J'aide Ilyes, qui cultive des pommiers. Il remplit des cagettes de 10 pommes, et des grandes caisses de 100.\n\nDans cette vidéo :\n• un nombre peut s'écrire en chiffres, en lettres, ou en morceaux\n• et 10 dizaines font une centaine\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_representations&display=simple\n\n🦎 Épisode 5 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pommes de l'arboriculteur"
+        ],
+        [
+          "00:10",
+          "243 de plusieurs façons"
+        ],
+        [
+          "00:25",
+          "Toujours le même nombre"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:13",
+          "Question 2"
+        ],
+        [
+          "01:48",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "écritures d'un nombre",
+        "chiffres et lettres",
+        "arboriculteur",
+        "pommes",
+        "billes",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "4 caisses de 100, et 7 pommes seules. Quel nombre ?",
+          "choix": [
+            "407",
+            "47",
+            "470"
+          ],
+          "reponse": 0,
+          "explication": "4 centaines, 0 dizaine, 7 unités : 407."
+        },
+        {
+          "t": "01:13",
+          "question": "Ilyes a 15 cagettes de 10 pommes. Combien de pommes ?",
+          "choix": [
+            "105",
+            "15",
+            "150"
+          ],
+          "reponse": 2,
+          "explication": "10 cagettes, une caisse de 100. Plus 5 cagettes : 50. 150 pommes !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-ecritures-short",
+      "pas_avant": "2028-01-03",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_representations",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-ecritures",
+      "fichier": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-short.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-short-miniature.png",
+      "titre": "Le message de mamie : un nombre, plusieurs écritures — CE1 #Shorts",
+      "accroche": "Mamie m'a laissé un message : 300, plus 5. C'est le nombre de billes dans le bocal.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 20 dizaines, cela fait combien ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_representations&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "écritures d'un nombre",
+        "chiffres et lettres",
+        "arboriculteur",
+        "pommes",
+        "billes",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Mamie m'a laissé un message : 300, plus 5. C'est le nombre de billes dans le bocal. Quel nombre est-ce ?",
+          "choix": [
+            "350",
+            "305",
+            "503"
+          ],
+          "reponse": 1,
+          "explication": "300 et 5 : pas de dizaine, un zéro au milieu. 305 !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-position",
+      "pas_avant": "2028-01-04",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_valeur_position",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-paysage-miniature.png",
+      "titre": "Les cadenas du serrurier : la place du chiffre — Ti Margo — épisode 6 · Maths CE1",
+      "accroche": "Je suis chez Tom, le serrurier. Ce cadenas s'ouvre avec le code 247. Mais que vaut chaque chiffre ?\n\nDans cette vidéo :\n• le chiffre dit combien\n• sa place dit ce qu'il vaut : des unités, des dizaines, ou des centaines\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_valeur_position&display=simple\n\n🦎 Épisode 6 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cadenas du serrurier"
+        ],
+        [
+          "00:12",
+          "Unités, dizaines, centaines"
+        ],
+        [
+          "00:29",
+          "23 et 32 : pas pareil"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "valeur de position",
+        "place du chiffre",
+        "serrurier",
+        "cadenas",
+        "vélo",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Dans 518, que vaut le 5 ?",
+          "choix": [
+            "50",
+            "5",
+            "500"
+          ],
+          "reponse": 2,
+          "explication": "Le 5 est à la place des centaines. Il vaut 5 centaines : 500."
+        },
+        {
+          "t": "01:10",
+          "question": "Dans 362, quel chiffre est à la place des dizaines ?",
+          "choix": [
+            "le 2",
+            "le 6",
+            "le 3"
+          ],
+          "reponse": 1,
+          "explication": "Je pars de la droite : le 2 aux unités, le 6 aux dizaines. Le 6 vaut 60."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-position-short",
+      "pas_avant": "2028-01-04",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_valeur_position",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-position",
+      "fichier": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-short.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-short-miniature.png",
+      "titre": "Le code de mon vélo : la place du chiffre — CE1 #Shorts",
+      "accroche": "Le code de mon cadenas de vélo, c'est 739.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dans 481, que vaut le 8 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_valeur_position&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "valeur de position",
+        "place du chiffre",
+        "serrurier",
+        "cadenas",
+        "vélo",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Le code de mon cadenas de vélo, c'est 739. Que vaut le 3 ?",
+          "choix": [
+            "30",
+            "3",
+            "300"
+          ],
+          "reponse": 0,
+          "explication": "Le 3 est à la place des dizaines : 3 dizaines, 30. Clic, le cadenas s'ouvre !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-decomposer",
+      "pas_avant": "2028-01-05",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_decomposer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-paysage-miniature.png",
+      "titre": "Les tuiles de la couvreuse : décomposer un nombre — Ti Margo — épisode 7 · Maths CE1",
+      "accroche": "Sur le toit, il y a Zoé, la couvreuse. Elle doit monter 365 tuiles. Elle les monte en plusieurs fois.\n\nDans cette vidéo :\n• décomposer, c'est casser un nombre en morceaux : les centaines, les dizaines, les unités\n• on les additionne, et le nombre revient\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_decomposer&display=simple\n\n🦎 Épisode 7 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tuiles de la couvreuse"
+        ],
+        [
+          "00:12",
+          "365 = 300 + 60 + 5"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "01:51",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "décomposer un nombre",
+        "centaines dizaines unités",
+        "couvreuse",
+        "tuiles",
+        "tickets",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Comment décomposer 426 ?",
+          "choix": [
+            "400 + 20 + 6",
+            "4 + 2 + 6",
+            "40 + 20 + 6"
+          ],
+          "reponse": 0,
+          "explication": "Chaque chiffre garde la valeur de sa place. 400, plus 20, plus 6."
+        },
+        {
+          "t": "01:16",
+          "question": "Zoé a 700 tuiles, plus 50. Combien de tuiles ?",
+          "choix": [
+            "705",
+            "750",
+            "57"
+          ],
+          "reponse": 1,
+          "explication": "700 et 50 : 750 tuiles. Pas d'unités : un zéro à la fin."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-decomposer-short",
+      "pas_avant": "2028-01-05",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_decomposer",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-decomposer",
+      "fichier": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-short-miniature.png",
+      "titre": "Les tickets de la fête : décomposer un nombre — CE1 #Shorts",
+      "accroche": "À la fête de l'école, j'ai gagné des tickets : 200, plus 30, plus 8.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : décompose 514 en centaines, dizaines et unités. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_decomposer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "décomposer un nombre",
+        "centaines dizaines unités",
+        "couvreuse",
+        "tuiles",
+        "tickets",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "À la fête de l'école, j'ai gagné des tickets : 200, plus 30, plus 8. Combien de tickets ?",
+          "choix": [
+            "283",
+            "13",
+            "238"
+          ],
+          "reponse": 2,
+          "explication": "200, 30, 8 : 238 tickets. Pas 2 + 3 + 8 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-comparer",
+      "pas_avant": "2028-01-06",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_comparer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-paysage-miniature.png",
+      "titre": "Les sardines des deux bateaux : comparer avec <, > et = — Ti Margo — épisode 8 · Maths CE1",
+      "accroche": "Au port, 2 bateaux rentrent de la pêche. Lina a pêché 352 sardines. Malo, 325. Qui en a le plus ?\n\nDans cette vidéo :\n• pour comparer, je regarde d'abord les centaines, puis les dizaines, puis les unités\n• la pointe du signe montre le plus petit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_comparer&display=simple\n\n🦎 Épisode 8 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sardines des deux bateaux"
+        ],
+        [
+          "00:14",
+          "D'abord les centaines"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:51",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des nombres",
+        "plus grand que",
+        "plus petit que",
+        "pêcheurs",
+        "sardines",
+        "pommes de pin",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Quel signe entre 104 et 99 ?",
+          "choix": [
+            "<",
+            ">",
+            "="
+          ],
+          "reponse": 1,
+          "explication": "104 a une centaine, 99 n'en a pas. 104 est plus grand, même avec de petits chiffres !"
+        },
+        {
+          "t": "01:15",
+          "question": "Quelle phrase est vraie ?",
+          "choix": [
+            "610 < 601",
+            "610 = 601",
+            "601 < 610"
+          ],
+          "reponse": 2,
+          "explication": "Mêmes centaines. Aux dizaines : 0, et un. 601 est le plus petit : la pointe le montre."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-comparer-short",
+      "pas_avant": "2028-01-06",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-comparer",
+      "fichier": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-short-miniature.png",
+      "titre": "Les pommes de pin : comparer avec <, > et = — CE1 #Shorts",
+      "accroche": "J'ai ramassé 87 pommes de pin. Ma sœur en a ramassé 112.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel signe entre 430 et 403 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "comparer des nombres",
+        "plus grand que",
+        "plus petit que",
+        "pêcheurs",
+        "sardines",
+        "pommes de pin",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "J'ai ramassé 87 pommes de pin. Ma sœur en a ramassé 112. Qui en a le plus ?",
+          "choix": [
+            "ma sœur",
+            "moi",
+            "autant"
+          ],
+          "reponse": 0,
+          "explication": "112 a une centaine, 87 n'en a pas. 112 est plus grand que 87."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-expressions",
+      "pas_avant": "2028-01-07",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_expressions",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-paysage-miniature.png",
+      "titre": "Le manège de la foraine : supérieur, inférieur, entre — Ti Margo — épisode 9 · Maths CE1",
+      "accroche": "À la fête, Chloé tient le manège des fusées. Sur la pancarte : ta taille doit être supérieure à 120 centimètres.\n\nDans cette vidéo :\n• supérieur à : plus grand que\n• inférieur à : plus petit que\n• compris entre : plus grand que le premier, et plus petit que le second\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_expressions&display=simple\n\n🦎 Épisode 9 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le manège de la foraine"
+        ],
+        [
+          "00:11",
+          "Supérieur à"
+        ],
+        [
+          "00:25",
+          "Inférieur à"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "supérieur à",
+        "inférieur à",
+        "compris entre",
+        "foraine",
+        "manège",
+        "nombre mystère",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Léo mesure 118 centimètres. 118 est…",
+          "choix": [
+            "supérieur à 120",
+            "égal à 120",
+            "inférieur à 120"
+          ],
+          "reponse": 2,
+          "explication": "118 est plus petit que 120 : il est inférieur. Léo ne monte pas encore dans la fusée. L'an prochain !"
+        },
+        {
+          "t": "01:22",
+          "question": "Quelle taille est comprise entre 100 et 130 ?",
+          "choix": [
+            "127",
+            "140",
+            "95"
+          ],
+          "reponse": 0,
+          "explication": "127 est plus grand que 100, et plus petit que 130. Il est bien entre les 2."
+        }
+      ],
+      "centres": [
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-expressions-short",
+      "pas_avant": "2028-01-07",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_expressions",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-expressions",
+      "fichier": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-short.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-short-miniature.png",
+      "titre": "Le nombre mystère : supérieur, inférieur, entre — CE1 #Shorts",
+      "accroche": "Je pense à un nombre. Il est supérieur à 50, et inférieur à 60. Et il finit par 2.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trouve un nombre compris entre 310 et 320. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_expressions&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "supérieur à",
+        "inférieur à",
+        "compris entre",
+        "foraine",
+        "manège",
+        "nombre mystère",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:11",
+          "question": "Je pense à un nombre. Il est supérieur à 50, et inférieur à 60. Et il finit par 2. Quel est mon nombre ?",
+          "choix": [
+            "58",
+            "52",
+            "62"
+          ],
+          "reponse": 1,
+          "explication": "52 est entre 50 et 60, et il finit par 2."
+        }
+      ],
+      "centres": [
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-encadrer",
+      "pas_avant": "2028-01-08",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_encadrer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-paysage-miniature.png",
+      "titre": "Les piquets de la clôture : encadrer et intercaler — Ti Margo — épisode 10 · Maths CE1",
+      "accroche": "Rayan pose une clôture dans son pré. Tous les 10 mètres, un piquet avec un numéro : 40, 50, 60. Sa vache s'est arrêtée au repère 47.\n\nDans cette vidéo :\n• encadrer, c'est trouver le nombre d'avant et le nombre d'après, à la dizaine ou à la centaine\n• intercaler, c'est trouver un nombre entre 2\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_encadrer&display=simple\n\n🦎 Épisode 10 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les piquets de la clôture"
+        ],
+        [
+          "00:15",
+          "Entre 40 et 50"
+        ],
+        [
+          "00:27",
+          "La dizaine d'avant, celle d'après"
+        ],
+        [
+          "00:45",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "02:01",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "encadrer un nombre",
+        "intercaler",
+        "dizaine d'avant",
+        "clôture",
+        "piquets",
+        "livre",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:45",
+          "question": "Le chien est au repère 63. Entre quels piquets ?",
+          "choix": [
+            "60 et 70",
+            "50 et 60",
+            "30 et 40"
+          ],
+          "reponse": 0,
+          "explication": "La dizaine d'avant : 60. La dizaine d'après : 70."
+        },
+        {
+          "t": "01:20",
+          "question": "Dans le grand champ, les bornes vont de 100 en 100. Le tracteur est au repère 258. Entre quelles bornes ?",
+          "choix": [
+            "100 et 200",
+            "300 et 400",
+            "200 et 300"
+          ],
+          "reponse": 2,
+          "explication": "La centaine d'avant : 200. La centaine d'après : 300. 258 est entre les 2."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-encadrer-short",
+      "pas_avant": "2028-01-08",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_encadrer",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-encadrer",
+      "fichier": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-short-miniature.png",
+      "titre": "La page qui manque : encadrer et intercaler — CE1 #Shorts",
+      "accroche": "Dans mon livre, après la page 99, je tombe sur la page 101. Il manque une page !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : entre quelles dizaines se trouve 374 ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_encadrer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "encadrer un nombre",
+        "intercaler",
+        "dizaine d'avant",
+        "clôture",
+        "piquets",
+        "livre",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Dans mon livre, après la page 99, je tombe sur la page 101. Il manque une page ! Quel est le numéro de la page qui manque ?",
+          "choix": [
+            "98",
+            "100",
+            "90"
+          ],
+          "reponse": 1,
+          "explication": "Entre 99 et 101, il y a 100."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-ordonner",
+      "pas_avant": "2028-01-09",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_ordonner",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-paysage-miniature.png",
+      "titre": "Les cartons de la déménageuse : ranger dans l'ordre — Ti Margo — épisode 11 · Maths CE1",
+      "accroche": "J'aide Sacha, la déménageuse. Les cartons ont des numéros. Il faut les ranger dans le camion, du plus petit au plus grand.\n\nDans cette vidéo :\n• croissant : du plus petit au plus grand\n• décroissant : du plus grand au plus petit\n• je compare les centaines, puis les dizaines, puis les unités\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_ordonner&display=simple\n\n🦎 Épisode 11 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cartons de la déménageuse"
+        ],
+        [
+          "00:12",
+          "L'ordre croissant"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ranger des nombres",
+        "ordre croissant",
+        "ordre décroissant",
+        "déménageuse",
+        "cartons",
+        "tortues",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Quelle file est rangée dans l'ordre croissant ?",
+          "choix": [
+            "340, 304, 430",
+            "304, 340, 430",
+            "430, 340, 304"
+          ],
+          "reponse": 1,
+          "explication": "304, 340, 430 : du plus petit au plus grand."
+        },
+        {
+          "t": "01:21",
+          "question": "Dans l'ordre décroissant, quel carton vient en premier ?",
+          "choix": [
+            "819",
+            "98",
+            "198"
+          ],
+          "reponse": 0,
+          "explication": "Décroissant : je commence par le plus grand. 819 a 8 centaines."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-ordonner-short",
+      "pas_avant": "2028-01-09",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_ordonner",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-ordonner",
+      "fichier": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-short.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-short-miniature.png",
+      "titre": "L'âge des tortues : ranger dans l'ordre — CE1 #Shorts",
+      "accroche": "Voici 3 tortues géantes. Elles ont 80 ans, 108 ans, et 99 ans !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : range dans l'ordre décroissant 507, 570 et 517. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_ordonner&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "ranger des nombres",
+        "ordre croissant",
+        "ordre décroissant",
+        "déménageuse",
+        "cartons",
+        "tortues",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Voici 3 tortues géantes. Elles ont 80 ans, 108 ans, et 99 ans ! Range-les de la plus jeune à la plus vieille.",
+          "choix": [
+            "108, 99, 80",
+            "99, 80, 108",
+            "80, 99, 108"
+          ],
+          "reponse": 2,
+          "explication": "80, 99, 108 : c'est l'ordre croissant."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-droite",
+      "pas_avant": "2028-01-10",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_droite",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-paysage-miniature.png",
+      "titre": "Le ruban du charpentier : la demi-droite graduée — Ti Margo — épisode 12 · Maths CE1",
+      "accroche": "Bastien, le charpentier, mesure une grande poutre. Sur son ruban, il y a des traits et des nombres : 0, 10, 20, 30…\n\nDans cette vidéo :\n• sur une demi-droite graduée, je cherche d'abord le pas : de un en un, de 10 en 10, ou de 100 en 100\n• puis je compte les sauts depuis 0\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_droite&display=simple\n\n🦎 Épisode 12 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le ruban du charpentier"
+        ],
+        [
+          "00:13",
+          "Une demi-droite graduée"
+        ],
+        [
+          "00:24",
+          "Placer 70"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "demi-droite graduée",
+        "droite numérique",
+        "de 10 en 10",
+        "charpentier",
+        "ruban",
+        "grenouille",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "La flèche montre le trait juste après 40. Quel nombre ?",
+          "choix": [
+            "41",
+            "80",
+            "50"
+          ],
+          "reponse": 2,
+          "explication": "On avance de 10 en 10. Après 40, 50 !"
+        },
+        {
+          "t": "01:15",
+          "question": "Sur le grand ruban, on avance de 100 en 100. Quelle flèche montre 300 ? A, B, ou C ? Mets pause, et choisis !",
+          "choix": [
+            "la flèche A (au 2e trait)",
+            "la flèche B (au 3e trait)",
+            "la flèche C (au 4e trait)"
+          ],
+          "reponse": 1,
+          "explication": "100, 200, 300 : c'est le troisième trait après 0."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-droite-short",
+      "pas_avant": "2028-01-10",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_droite",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-droite",
+      "fichier": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-short.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-short-miniature.png",
+      "titre": "Les sauts de la grenouille : la demi-droite graduée — CE1 #Shorts",
+      "accroche": "Ma grenouille saute sur les nénuphars, de 10 en 10. Elle part de 0, et fait 4 sauts.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : de 100 en 100, en partant de 0, où arrive-t-on après 6 sauts ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_droite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "demi-droite graduée",
+        "droite numérique",
+        "de 10 en 10",
+        "charpentier",
+        "ruban",
+        "grenouille",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Ma grenouille saute sur les nénuphars, de 10 en 10. Elle part de 0, et fait 4 sauts. Où arrive-t-elle ?",
+          "choix": [
+            "40",
+            "4",
+            "14"
+          ],
+          "reponse": 0,
+          "explication": "10, 20, 30, 40. 4 sauts de 10 : 40 !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-defi",
+      "pas_avant": "2028-01-11",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-paysage-miniature.png",
+      "titre": "Les défis de la pâtissière : le défi des nombres — Ti Margo — épisode 13 · Maths CE1",
+      "accroche": "Mei, la pâtissière, adore les défis. Elle a 3 biscuits-chiffres : 4, 7, 2. Avec ces 3 chiffres, quel est le plus grand nombre ?\n\nDans cette vidéo :\n• pour faire le plus grand nombre, je mets le plus grand chiffre aux centaines\n• chaque chiffre vaut selon sa place\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_defi&display=simple\n\n🦎 Épisode 13 de la série Les nombres de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les défis de la pâtissière"
+        ],
+        [
+          "00:14",
+          "Le plus grand chiffre devant"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:48",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "plus grand nombre",
+        "centaines dizaines unités",
+        "pâtissière",
+        "macarons",
+        "cerises",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Avec un, 8 et 5, quel est le plus grand nombre ?",
+          "choix": [
+            "851",
+            "158",
+            "581"
+          ],
+          "reponse": 0,
+          "explication": "Le 8 aux centaines, puis le 5, puis le un : 851."
+        },
+        {
+          "t": "01:10",
+          "question": "Le nombre de macarons a 3 centaines, 0 dizaine, et 6 unités. Quel est ce nombre ?",
+          "choix": [
+            "360",
+            "36",
+            "306"
+          ],
+          "reponse": 2,
+          "explication": "3 centaines, 0 dizaine, 6 unités : 306. Le 0 garde la place !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-ent-ce1-defi-short",
+      "pas_avant": "2028-01-11",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_entier_defi",
+      "type": "short",
+      "renvoie_vers": "margo-ent-ce1-defi",
+      "fichier": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-short-miniature.png",
+      "titre": "Les cerises du gâteau : le défi des nombres — CE1 #Shorts",
+      "accroche": "Devine combien de cerises sur ce gâteau géant. Le nombre est entre 100 et 200. Il a 5 dizaines, et 0 unité.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec les chiffres 3, 9 et 1, quel est le plus petit nombre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #nombres #ce1",
+      "tags": [
+        "défi",
+        "plus grand nombre",
+        "centaines dizaines unités",
+        "pâtissière",
+        "macarons",
+        "cerises",
+        "nombres",
+        "numération",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "Devine combien de cerises sur ce gâteau géant. Le nombre est entre 100 et 200. Il a 5 dizaines, et 0 unité. Combien de cerises ?",
+          "choix": [
+            "105",
+            "150",
+            "50"
+          ],
+          "reponse": 1,
+          "explication": "Une centaine, 5 dizaines, 0 unité : 150 cerises !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
     }
   ]
 }

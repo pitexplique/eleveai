@@ -2917,5 +2917,230 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-ent-ce1-denombrer-short": {
+    "question": [
+      "6 sachets de 10,",
+      "et 7 billes seules :"
+    ],
+    "accroche": "COMBIEN DE BILLES ?",
+    "calcul": [
+      [
+        "67 ? 13 ? 76 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-lire-ecrire-short": {
+    "question": [
+      "Le peintre doit",
+      "écrire 904 :"
+    ],
+    "accroche": "QUEL NUMÉRO ?",
+    "calcul": [
+      [
+        "94 ? 940 ? 904 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-collection-short": {
+    "question": [
+      "34 crayons,",
+      "en boîtes de 10 :"
+    ],
+    "accroche": "QUE FAUT-IL PRENDRE ?",
+    "calcul": [
+      [
+        "4 boîtes et 3 crayons ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 boîtes et 4 crayons ?",
+        "jaune",
+        85
+      ],
+      [
+        "34 boîtes ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-centaines-short": {
+    "question": [
+      "20 barres",
+      "de 10 cubes :"
+    ],
+    "accroche": "COMBIEN DE PLAQUES ?",
+    "calcul": [
+      [
+        "10 ? 20 ? 2 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-ecritures-short": {
+    "question": [
+      "Mamie : 300,",
+      "plus 5 :"
+    ],
+    "accroche": "QUEL NOMBRE ?",
+    "calcul": [
+      [
+        "350 ? 305 ? 503 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-position-short": {
+    "question": [
+      "Le code",
+      "de mon vélo : 739"
+    ],
+    "accroche": "QUE VAUT LE 3 ?",
+    "calcul": [
+      [
+        "30 ? 3 ? 300 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-decomposer-short": {
+    "question": [
+      "200, plus 30,",
+      "plus 8 :"
+    ],
+    "accroche": "COMBIEN DE TICKETS ?",
+    "calcul": [
+      [
+        "283 ? 13 ? 238 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-comparer-short": {
+    "question": [
+      "Moi : 87,",
+      "ma sœur : 112 :"
+    ],
+    "accroche": "QUI EN A LE PLUS ?",
+    "calcul": [
+      [
+        "ma sœur ?",
+        "jaune",
+        110
+      ],
+      [
+        "moi ?",
+        "jaune",
+        110
+      ],
+      [
+        "autant ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-expressions-short": {
+    "question": [
+      "Entre 50 et 60,",
+      "il finit par 2 :"
+    ],
+    "accroche": "QUEL EST MON NOMBRE ?",
+    "calcul": [
+      [
+        "58 ? 52 ? 62 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-encadrer-short": {
+    "question": [
+      "Après la page 99,",
+      "la page 101 :"
+    ],
+    "accroche": "QUELLE PAGE MANQUE ?",
+    "calcul": [
+      [
+        "98 ? 100 ? 90 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-ordonner-short": {
+    "question": [
+      "Tortues : 80 ans,",
+      "108 ans, 99 ans :"
+    ],
+    "accroche": "DE LA PLUS JEUNE ?",
+    "calcul": [
+      [
+        "108, 99, 80 ?",
+        "jaune",
+        85
+      ],
+      [
+        "99, 80, 108 ?",
+        "jaune",
+        85
+      ],
+      [
+        "80, 99, 108 ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-droite-short": {
+    "question": [
+      "De 10 en 10,",
+      "4 sauts depuis 0 :"
+    ],
+    "accroche": "OÙ ARRIVE-T-ELLE ?",
+    "calcul": [
+      [
+        "40 ? 4 ? 14 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-ent-ce1-defi-short": {
+    "question": [
+      "Entre 100 et 200,",
+      "5 dizaines, 0 unité :"
+    ],
+    "accroche": "COMBIEN DE CERISES ?",
+    "calcul": [
+      [
+        "105 ? 150 ? 50 ?",
+        "jaune",
+        115
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
