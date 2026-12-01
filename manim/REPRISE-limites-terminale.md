@@ -484,6 +484,57 @@ a payé : quatre causes nommées, **aucune corrigeable**, parce que seize planch
 déjà regardées. **Mesuré à part, au `-ql`, AVANT de lancer l'écriture**, prédiction
 écrite d'abord dans `manim/poste2/.prediction-marcheur.txt`.
 
+### ⛔⛔ 9.1bis ET LA MESURE A DIT NON — LE MORPHE EST ILLISIBLE (01/12, ~18:10)
+
+Banc rendu en `-ql` dans son propre `media-lim-banc`, **21 instants sortis** (25 %,
+50 %, 75 % de chaque morphe), **42 images** (pleine + zoom ×3), et **regardées**.
+⭐ L'instrument ne devine aucun instant : il les lit dans les lignes
+`MORPHE <nom> debut= duree= milieu=` que la scène imprime à chaque `play`. ⛔ Ni la
+planche de contact ni `ecrans-limites.sh` ne peuvent montrer ça : **les deux gardent
+une image où tout est déjà propre.**
+
+**Le verdict, vu par moi sur 3 images au zoom** (`pas2-50`, `pas3-25`, `pas1-50`) :
+`pas2 50 %` affiche « 2₌6≈ᵵ » et « 2₌66 ᵽ ». **Ce n'est pas une animation, c'est un
+texte corrompu** — un élève qui met pause là lit un bug.
+
+⛔⛔ **ET DEUX CAUSES FAUSSES ONT ÉTÉ ÉCARTÉES EN CHEMIN, LES DEUX PAR UNE SECONDE
+IMAGE.** Elles valent plus que le verdict :
+
+| la cause crue | ce que la seconde image a dit |
+|---|---|
+| « le morphe fabrique un nombre **propre et FAUX** » (vu « 2,625 » bien formé à `pas3-25`) | ⛔ faux : **f(2,667) = 2,625 exactement**, c'est la valeur de DÉPART du pas, à peine entamée. Le morphe ne fabrique **pas** de fausse valeur lisible |
+| « la cause est le **changement de nombre de glyphes** » (3 → 5) | ⛔ faux : `pas1-50` morphe « 2,5 » → « 2,6 », **même longueur**, et sort « 2, ▪ » — un moignon. ⭐ La cause est **l'interpolation point à point du contour d'un glyphe vers un autre** : un chiffre qui se déforme en un autre passe par une tache, **toujours** |
+
+⭐⭐ Et l'écart avec la prédiction est le point : elle attendait « un 6 bavé, pas un
+signe de bug ». **C'est pire que prédit**, et c'est cet écart-là qui valait le rendu —
+un banc d'essai sans image (32 essais, 0 KO) ne pouvait pas le voir.
+
+**LA DÉCISION, prise par cette session :**
+1. ⭐ **Le morphe des LECTURES devient un deux-temps** (effacer au départ, reposer à
+   l'arrivée). ⛔ **Seulement les lectures** : le point, le chemin sur la courbe et les
+   deux pointillés gardent leur mouvement continu — c'est le geste de la série, et les
+   pointillés morphent proprement (regardés). ⛔ Pendant le pas, **aucun nombre** vaut
+   mieux qu'un nombre en bouillie. La durée d'un pas ne change pas.
+2. ⏳ **Ce qui est REFUSÉ aujourd'hui, et pour une raison mesurable** : une lecture qui
+   recompte la vraie valeur à chaque image (`DecimalNumber` + `add_updater`) serait plus
+   belle *et* plus juste — c'est la pédagogie même du chapitre. ⛔ Elle impose un nombre
+   de décimales FIXE, donc « 2,60 » là où toute la série écrit « 2,6 », et elle
+   changerait le format des nombres sur 12 épisodes **sur la foi d'un seul banc**.
+   **Candidate pour le jour où le socle rouvre.**
+
+### ⛔⛔ 9.1ter UN SECOND DÉFAUT DE SOCLE, TROUVÉ AU PASSAGE — `g_effacer` PEUT NE RIEN FAIRE
+
+`g_effacer` saute tout objet qui n'est pas dans `self.mobjects`. Un épisode qui écrit
+`self.add(G)` au lieu de `self.add(G.ax, G.etiq)` rend les axes **enfants** de `G` :
+aucun des quatre registres n'est alors au premier plan, la liste rendue est **vide**, et
+`self.play(*[])` n'efface **rien, sans un mot**. ⭐ Le banc de la fille est tombé dedans
+**au premier geste** — les filles d'écriture y tomberaient aussi.
+**Corrigé dans le socle**, et avec le garde qui manquait : quand `g_effacer` ne rend
+aucune animation alors que `G` porte des objets, elle **CRIE**, avec une famille neuve
+déclarée dans la table de `dry-limites.sh` et **son cas dans l'étalon**.
+⭐⭐ La règle derrière, et elle est générale : **un garde qui ne regarde rien doit se
+taire, mais un GESTE qui ne fait rien doit crier.**
+
 ### 9.2 L'état, au fil de l'eau
 
 | ce qu'on mesure | le chiffre | sur combien |
