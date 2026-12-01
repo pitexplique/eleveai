@@ -296,8 +296,52 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
                     f"écrire « {bon} » — texte : {texte[:40]}")
         t = Text(texte, font_size=fs, color=color)
         if larg and t.width > larg:
+            self._rapetisse(t, larg, "t(larg=)", texte)
             t.scale_to_fit_width(larg)
         return t
+
+    # ⛔⛔⛔ LE GARDE QUI MANQUAIT, ET IL A COÛTÉ DEUX DÉFAUTS AVANT D'EXISTER
+    # (01/12/2026, trouvés À L'ŒIL sur 5 écrans regardés — pas par un compteur).
+    #
+    # TROIS chemins de ce socle RAPETISSENT un texte au lieu de le replier, et aucun
+    # ne le disait : `t(larg=)`, `col()` et `sous()` appellent tous
+    # `scale_to_fit_width`. Un texte trop long n'est jamais coupé ni signalé : il est
+    # mis à l'échelle. CONSÉQUENCE MESURÉE : deux lignes écrites avec le MÊME `fs` et
+    # le MÊME `larg` sortent à des tailles DIFFÉRENTES, et c'est la plus LONGUE qui
+    # devient la plus petite.
+    #   · e6 `07b-reponse` : « B : 499 n'est pas une limite… » sort **2,12× plus
+    #     petite** que la ligne « C : » juste en dessous, et elle est illisible ;
+    #   · e4 `04b-reponse` : « A : un carré rend PLUS petit… » 1,46× plus petite.
+    # ⛔ ET LE COÛT EST PÉDAGOGIQUE, PAS ESTHÉTIQUE : la ligne la plus petite est celle
+    # qui porte LA RAISON pour laquelle la réponse de l'élève est fausse. La phrase la
+    # plus utile de l'écran est la moins lisible.
+    #
+    # ⭐⭐ ET LA DOCSTRING DE `sous()` NOMMAIT DÉJÀ LE PRINCIPE, DEUX LIGNES AU-DESSUS
+    # DU CODE QUI LE VIOLE : « elle ne refait PAS le garde-fou de col(), parce qu'il
+    # RÉTRÉCIT en silence et que c'est précisément ce qu'on veut voir ». Puis elle
+    # rétrécit en silence. Une note qui énonce la règle ne la fait pas appliquer.
+    #
+    # ⚠️ `RAPETISSE` est une famille **À LIRE**, pas un défaut franc : rapetisser un
+    # peu est parfois voulu. Ce qui est un défaut, c'est le CONTRASTE entre deux blocs
+    # voisins — et c'est pour ça que la ligne imprime le FACTEUR, pas un verdict.
+    # ⛔ Seuil 0,85 : au-dessus, l'œil ne voit pas la différence ; il a été choisi pour
+    # que la garde ne crie pas partout — un témoin qui crie toujours acquitte aussi
+    # sûrement qu'un témoin qui se tait.
+    SEUIL_RAPETISSE = 0.85
+
+    def _rapetisse(self, mob, cible, ou, texte=""):
+        """Dire qu'un texte va être mis à l'échelle, et de combien."""
+        try:
+            large = float(mob.width)
+        except Exception:
+            return
+        if large <= 0:
+            return
+        f = float(cible) / large
+        if f < self.SEUIL_RAPETISSE:
+            extrait = (texte or getattr(mob, "text", ""))[:46]
+            print(f"RAPETISSE {getattr(self, '_cle_voix', '?')} {ou} "
+                  f"facteur {f:.2f} « {extrait} »", flush=True)
 
     def titre_ecran(self, texte, fs=40, color=JAUNE_TITRE, buff=0.45):
         """Le titre d'un écran — borné pour qu'il n'atteigne PAS la colonne de droite.
@@ -324,6 +368,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
         et dépasse x = 5,3 lui écrirait sur la tête."""
         mob.move_to(P(0, y)).align_to(P(xl, 0), LEFT)
         if mob.get_right()[0] > BORD_X:
+            self._rapetisse(mob, BORD_X - xl, "col()")
             mob.scale_to_fit_width(BORD_X - xl).align_to(P(xl, 0), LEFT)
         if mob.get_bottom()[1] < -1.95 and mob.get_right()[0] > 5.3:
             mob.scale_to_fit_width(5.3 - xl).align_to(P(xl, 0), LEFT)
@@ -357,6 +402,7 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
         qu'il faut réécrire, pas le texte qu'il faut rapetisser."""
         mob.next_to(precedent, DOWN, buff=buff).align_to(precedent, LEFT)
         if mob.get_right()[0] > BORD_X:
+            self._rapetisse(mob, BORD_X - mob.get_left()[0], "sous()")
             mob.scale_to_fit_width(BORD_X - mob.get_left()[0])
             mob.next_to(precedent, DOWN, buff=buff).align_to(precedent, LEFT)
         if mob.get_bottom()[1] < -2.15:

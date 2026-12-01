@@ -148,7 +148,12 @@ FAM_DEFAUT="BORD AUDIT-ABSENT RECOUVREMENT HORS-CADRE AMBIGU BAS EFFACEMENT-VIDE
 #   AUDIT-AVANCE — un nombre AFFICHE avant que la voix le dise. Cible 0 sur un ecran
 #                  d'EXPOSITION ; sur un ecran de QUESTION c'est VOULU. ⚠️ MUET sans
 #                  marques.
-FAM_A_LIRE="HORS-FENETRE RETARD PLACE AUDIT-AVANCE"
+# ⭐⭐ RAPETISSE (01/12/2026) : un texte mis a l'echelle au lieu d'etre replie, par
+#   t(larg=), col() ou sous(). A LIRE et non defaut franc -- rapetisser un peu est
+#   parfois voulu. Ce qui est un defaut, c'est le CONTRASTE entre deux blocs voisins,
+#   donc la ligne imprime le FACTEUR et pas un verdict. Deux defauts trouves a l'oeil
+#   avant que cette famille existe : e6 07b (2,12x) et e4 04b (1,46x).
+FAM_A_LIRE="HORS-FENETRE RETARD PLACE AUDIT-AVANCE RAPETISSE"
 # L'INFORMATIVE : AUDIT-TARD, un nombre ecrit apres son dernier dit. Pas un defaut.
 FAM_INFO="AUDIT-TARD"
 # Les STRUCTURELLES : elles comptent ce que la scene a PRODUIT, pas ce qui cloche.
