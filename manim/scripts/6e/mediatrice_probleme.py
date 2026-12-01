@@ -63,7 +63,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         self.play(FadeIn(q_[0], shift=UP * 0.2), Create(bord(c, r, BORD_C, 6)), Create(segment(p, q, sw=6)), run_time=0.5)
         self.play(Create(med_corde(c, p, q, 0.6, 1.0)), FadeIn(croix((p + q) / 2, MIL_C)), run_time=0.4)
         self.au_mot("le centre perdu")
-        qm = hors_audit(Text("?", font_size=56, color=JAUNE_TITRE, weight=BOLD)).move_to(c + DOWN * 0.15)
+        qm = hors_audit(Text("?", font_size=56, color=JAUNE_TITRE, weight=BOLD)).move_to(c + DOWN * 0.15 + RIGHT * 0.4)
         self.play(FadeIn(q_[1], shift=UP * 0.2), FadeIn(qm, scale=1.5), run_time=0.4)
         self.play(FadeIn(q_[2], shift=UP * 0.2), run_time=0.3)
         self.attendre_voix(marge=0.6)
@@ -79,7 +79,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         met = self.t("archéologue", 30, BLEU_CALCUL).next_to(cm, DOWN, buff=0.18)
         self.play(FadeIn(met, shift=DOWN * 0.1), run_time=0.35)
         c, r = P(1.6, -0.2), 2.5
-        sable = Rectangle(width=9.0, height=6.0, fill_color="#a16207", fill_opacity=0.25, stroke_width=0).move_to(P(1.7, -0.3))
+        sable = Rectangle(width=8.2, height=6.0, fill_color="#a16207", fill_opacity=0.25, stroke_width=0).move_to(P(1.4, -0.3))
         mc = morceau(c, r, 0.5, 2.3)
         self.au_mot("un morceau d'assiette")
         self.play(FadeIn(sable), FadeIn(mc, shift=UP * 0.3), run_time=0.7)
@@ -115,7 +115,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         cord = segment(p, q, sw=7)
         self.play(FadeIn(pp), FadeIn(pq), Create(cord), run_time=0.5)
         self.au_mot("Le centre O")
-        o = centre_pt(c, "O", sens=DOWN, audit=False)
+        o = centre_pt(c, "O", sens=RIGHT, audit=False)
         l2 = self.bloc(["Le centre O est à la même", "distance de P et de Q :"], 34, CENTRE_C)
         self.col(l2, 1.15, xl)
         self.play(FadeIn(o, scale=1.5), FadeIn(l2, shift=UP * 0.1), run_time=0.45)
@@ -139,7 +139,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         c, r, p, q = self.fig_corde()
         m = (p + q) / 2
         self.add(bord(c, r, BORD_C, 6), segment(p, q, sw=7), point(p, "P", UL, 36), point(q, "Q", UR, 36))
-        o = centre_pt(c, "O", sens=DOWN)
+        o = centre_pt(c, "O", sens=RIGHT)
         self.add(o)
         xl = 0.5
         self.au_mot("Si on connaît le centre")
@@ -199,7 +199,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         m2 = med_corde(c, b, cc, 0.9, 1.3, MED2_C)
         self.play(Create(m2), run_time=0.6)
         self.au_mot("Le centre est là")
-        o = centre_pt(c, "O", sens=DOWN)
+        o = centre_pt(c, "O", sens=RIGHT)
         l5 = self.bloc(["Le centre est là où", "elles se croisent !"], 38, CENTRE_C)
         self.col(l5, -1.45, xl)
         self.play(FadeIn(o, scale=2), FadeIn(l5, shift=UP * 0.1), run_time=0.45)
@@ -213,7 +213,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         c, r = P(-3.9, 1.5), 1.25
         p, q = pt(c, r, 3.75), pt(c, r, 5.67)
         cer = bord(c, r, BORD_C, 6)
-        o = centre_pt(c, "O", sens=UP, fs=28)
+        o = centre_pt(c, "O", sens=UR, fs=28)
         cord = VGroup(segment(p, q, sw=6), point(p, "P", LEFT, 28), point(q, "Q", RIGHT, 28))
 
         def h0(sc):
@@ -262,7 +262,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         m2 = med_corde(c, b, cc, 0.7, 1.4, MED2_C)
         self.play(FadeIn(l3, shift=UP * 0.1), FadeIn(pc), Create(segment(b, cc, sw=5)), run_time=0.45)
         self.play(Create(m2), FadeOut(cands), run_time=0.6)
-        self.play(FadeIn(centre_pt(c, "O", sens=DL), scale=2), run_time=0.35)
+        self.play(FadeIn(centre_pt(c, "O", sens=RIGHT), scale=2), run_time=0.35)
         self.attendre_voix()
 
     # ── 07 : QUESTION 2 (réponse C) ─────────────────────────────────────────
@@ -309,7 +309,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         self.col(l1, 2.2, xl)
         self.play(FadeIn(g), FadeIn(l1, shift=UP * 0.1), run_time=0.6)
         self.au_mot("Elles se croisent en O")
-        o = centre_pt(c, "O", sens=DOWN)
+        o = centre_pt(c, "O", sens=RIGHT)
         l2 = self.t("Elles se croisent en O.", 34, CENTRE_C)
         self.col(l2, 1.2, xl)
         self.play(FadeIn(o, scale=1.8), FadeIn(l2, shift=UP * 0.1), run_time=0.4)
@@ -335,7 +335,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         tit = self.t("Correction", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.35)
         c, r, a, g = self.fig_defi()
-        self.add(g, centre_pt(c, "O", sens=DOWN), point(a, "A", LEFT, 34))
+        self.add(g, centre_pt(c, "O", sens=RIGHT), point(a, "A", LEFT, 34))
         xl = 0.4
         self.au_mot("O est le centre")
         l1 = self.bloc(["O est le centre,", "et A est sur le bord :"], 34, CENTRE_C)
@@ -360,7 +360,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         self.col(l4, -0.75, xl)
         self.play(FadeIn(l4[0], scale=1.2), run_time=0.3)
         self.au_mot("24 centimètres")
-        e24 = etiquette_seg("24 cm", a, 2 * c - a, 30, DIAM_C, cote=1, buff=0.3)
+        e24 = etiquette_seg("24 cm", c, 2 * c - a, 30, DIAM_C, cote=-1, buff=0.3)
         self.play(FadeIn(l4[1], shift=UP * 0.1), FadeIn(e24), run_time=0.35)
         self.insister(l4[1], 1.15, 0.25)
         self.attendre_voix()

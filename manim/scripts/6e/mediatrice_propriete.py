@@ -72,7 +72,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         self.au_mot("ingénieure télécoms")
         met = self.bloc(["ingénieure", "télécoms"], 28, BLEU_CALCUL).next_to(al, DOWN, buff=0.15)
         self.play(FadeIn(met, shift=DOWN * 0.1), run_time=0.35)
-        a, b = P(-1.6, -1.2), P(4.6, -1.2)
+        a, b = P(-2.0, -1.2), P(4.0, -1.2)
         m = (a + b) / 2
         self.au_mot("Une antenne")
         an_a = antenne(1.1).move_to(a, aligned_edge=DOWN)
@@ -89,8 +89,8 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         self.au_mot("la frontière")
         za = Rectangle(width=m[0] + 3.0, height=5.6, fill_color=ZONE_A, fill_opacity=0.18, stroke_width=0) \
             .move_to(P((m[0] - 3.0) / 2, -0.3))
-        zb = Rectangle(width=6.6 - m[0], height=5.6, fill_color=ZONE_B, fill_opacity=0.18, stroke_width=0) \
-            .move_to(P((m[0] + 6.6) / 2, -0.3))
+        zb = Rectangle(width=5.5 - m[0], height=5.6, fill_color=ZONE_B, fill_opacity=0.18, stroke_width=0) \
+            .move_to(P((m[0] + 5.5) / 2, -0.3))
         front = DashedLine(P(m[0], -3.1), P(m[0], 2.5), color=MED_C, stroke_width=8, dash_length=0.2)
         self.play(Create(front), run_time=0.7)
         self.au_mot("leurs deux zones")
@@ -124,13 +124,13 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         l2 = self.ligne([("PA", WHITE), ("= 7 km", MIL_C)], 42)
         self.col(l2, -0.35, xl)
         sa = pointille(p, a)
-        e1 = etiquette_seg("7 km", p, a, 30, MIL_C, cote=1, buff=0.3)
+        e1 = etiquette_seg("7 km", p, a, 30, MIL_C, cote=-1, buff=0.3)
         self.play(Create(sa), FadeIn(l2, shift=UP * 0.1), FadeIn(e1), run_time=0.5)
         self.au_mot("Alors P B")
         l3 = self.ligne([("Alors PB", WHITE), ("= 7 km", MIL_C), ("aussi.", WHITE)], 42)
         self.col(l3, -1.35, xl)
         sb = pointille(p, b)
-        e2 = etiquette_seg("7 km", p, b, 30, MIL_C, cote=-1, buff=0.3)
+        e2 = etiquette_seg("7 km", p, b, 30, MIL_C, cote=1, buff=0.3)
         self.play(Create(sb), FadeIn(l3, shift=UP * 0.1), FadeIn(e2), run_time=0.5)
         self.insister(l3[1], 1.15, 0.25)
         self.attendre_voix()
@@ -213,8 +213,8 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         p = m + UP * 2.4
         pp = point(p, "P", RIGHT, 30)
         sa, sb = pointille(p, a), pointille(p, b, JAUNE_TITRE)
-        e5 = etiquette_seg("5 cm", p, a, 26, MIL_C, cote=1, buff=0.25)
-        qm = etiquette_seg("?", p, b, 32, JAUNE_TITRE, cote=-1, buff=0.25)
+        e5 = etiquette_seg("5 cm", p, a, 26, MIL_C, cote=-1, buff=0.25)
+        qm = etiquette_seg("?", p, b, 32, JAUNE_TITRE, cote=1, buff=0.25)
 
         def h0(sc):
             sc.play(FadeIn(fab), Create(med), Create(ad), FadeIn(pp), run_time=0.45)
@@ -226,14 +226,14 @@ class MediatricePropriete6e(PaysageMediatrice6e):
             sc.play(Create(sb), FadeIn(qm), run_time=0.35)
 
         def apres(sc):
-            e = etiquette_seg("5 cm", p, b, 26, MIL_C, cote=-1, buff=0.25)
+            e = etiquette_seg("5 cm", p, b, 26, MIL_C, cote=1, buff=0.25)
             sc.play(FadeOut(qm), FadeIn(e), sb.animate.set_color(MIL_C), run_time=0.4)
 
         self.question_cercle("05-question", "05b-reponse",
                              ["P est sur la médiatrice", "de [AB]. PA = 5 cm.", "Combien mesure PB ?"],
                              [self.choix("10 cm"), self.choix("2,5 cm"), self.choix("5 cm")], 2,
                              ["Sur la médiatrice : à égale", "distance de A et de B.", "PB = PA = 5 cm."],
-                             -0.75, couper={2: ("PB = PA", "= 5 cm.")}, mot_q="P est", hooks={0: h0, 1: h1, 2: h2},
+                             -1.05, couper={2: ("PB = PA", "= 5 cm.")}, mot_q="P est", hooks={0: h0, 1: h1, 2: h2},
                              autres_r=apres)
 
     # ── 06 : le piège (pas forcément le milieu) ─────────────────────────────
@@ -248,7 +248,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         y = ValueTracker(0.0)
         p = always_redraw(lambda: croix(m + UP * y.get_value(), WHITE, 0.15, 6))
         lab = always_redraw(lambda: hors_audit(Text("P", font_size=36, color=WHITE, weight=BOLD))
-                            .next_to(m + UP * y.get_value(), RIGHT, buff=0.22))
+                            .move_to(m + UP * y.get_value() + RIGHT * 0.36 + UP * 0.36))
         l1 = self.bloc(["Un point de la médiatrice", "n'est pas forcément le milieu."], 34)
         self.col(l1, 1.9, xl)
         self.play(FadeIn(l1[0], shift=UP * 0.1), FadeIn(p), FadeIn(lab), run_time=0.4)
@@ -279,8 +279,8 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         fab = VGroup(segment(a, b, sw=7), point(a, "A", DOWN, 28), point(b, "B", DOWN, 28))
         pn = point(n, "N", RIGHT, 30)
         sa, sb = pointille(n, a), pointille(n, b)
-        e1 = etiquette_seg("6 cm", n, a, 24, MIL_C, cote=1, buff=0.22)
-        e2 = etiquette_seg("6 cm", n, b, 24, MIL_C, cote=-1, buff=0.22)
+        e1 = etiquette_seg("6 cm", n, a, 24, MIL_C, cote=-1, buff=0.22)
+        e2 = etiquette_seg("6 cm", n, b, 24, MIL_C, cote=1, buff=0.22)
 
         def h0(sc):
             sc.play(FadeIn(fab), FadeIn(pn), Create(sa), FadeIn(e1), run_time=0.45)
@@ -299,7 +299,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
                               self.choix("on ne peut rien dire", 26)], 0,
                              ["N est à égale distance", "de A et de B : il est", "sur la médiatrice.",
                               "Pas forcément au milieu !"],
-                             -0.95, mot_q="N A", hooks={0: h0, 1: h1}, autres_r=apres)
+                             -1.2, mot_q="N A", hooks={0: h0, 1: h1}, autres_r=apres)
 
     # ── 08 : le défi (périmètre du triangle ABK) ────────────────────────────
     def fig_defi(self):
@@ -327,7 +327,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         l2 = self.ligne([("KA", WHITE), ("= 4 cm", MIL_C)], 42)
         self.col(l2, 1.15, xl)
         sa = segment(k, a, MIL_C, 6)
-        e4 = etiquette_seg("4 cm", k, a, 28, MIL_C, cote=1, buff=0.25)
+        e4 = etiquette_seg("4 cm", k, a, 28, MIL_C, cote=-1, buff=0.25)
         self.play(Create(sa), FadeIn(l2, shift=UP * 0.1), FadeIn(e4), run_time=0.45)
         self.au_mot("3 centimètres")
         l3 = self.ligne([("AB", WHITE), ("= 3 cm", SEG_C)], 42)
@@ -346,7 +346,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         tit = self.t("Correction", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.35)
         a, b, k, fig = self.fig_defi()
-        self.add(fig, segment(k, a, MIL_C, 6), etiquette_seg("4 cm", k, a, 28, MIL_C, cote=1, buff=0.25),
+        self.add(fig, segment(k, a, MIL_C, 6), etiquette_seg("4 cm", k, a, 28, MIL_C, cote=-1, buff=0.25),
                  etiquette_seg("3 cm", a, b, 28, SEG_C, cote=-1, buff=0.45))
         xl = 0.4
         self.au_mot("K est sur la médiatrice")
@@ -359,7 +359,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         self.play(FadeIn(l2[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("4 centimètres")
         sb = segment(k, b, MIL_C, 6)
-        e4b = etiquette_seg("4 cm", k, b, 28, MIL_C, cote=-1, buff=0.25)
+        e4b = etiquette_seg("4 cm", k, b, 28, MIL_C, cote=1, buff=0.25)
         self.play(FadeIn(l2[1], shift=UP * 0.1), Create(sb), FadeIn(e4b), run_time=0.4)
         self.au_mot("Le périmètre")
         l3 = self.t("Le périmètre :", 36)
@@ -372,6 +372,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         self.au_mot("11 centimètres")
         self.play(FadeIn(l4[1], shift=UP * 0.1), Indicate(VGroup(sb, fig[2][0]), color=VERT_OK, scale_factor=1.03),
                   run_time=0.4)
+        self.bring_to_front(e4b)
         self.insister(l4[1], 1.15, 0.25)
         self.attendre_voix()
 

@@ -102,7 +102,7 @@ class MediatriceConstruire6e(PaysageMediatrice6e):
         u = 0.6
         a, b = P(-5.6, -0.3), P(-5.6 + 8 * u, -0.3)
         m = (a + b) / 2
-        fab = VGroup(segment(a, b), point(a, "A", DOWN, 36), point(b, "B", DOWN, 36))
+        fab = VGroup(segment(a, b), point(a, "A", LEFT, 36), point(b, "B", RIGHT, 36))
         xl = 0.5
         self.au_mot("Première méthode")
         l0 = self.bloc(["Première méthode :", "la règle et l'équerre"], 36, JAUNE_TITRE)
@@ -175,8 +175,9 @@ class MediatriceConstruire6e(PaysageMediatrice6e):
         self.col(l4, -1.05, xl)
         self.play(Create(med), FadeIn(l4, shift=UP * 0.1), run_time=0.7)
         self.au_mot("Dans le jardin")
-        ry = rayan(0.75).move_to(P(-0.5, -2.45))
-        l5 = self.t("Dans le jardin : une corde !", 30, VERT_OK).next_to(ry, RIGHT, buff=0.3)
+        l5 = self.t("Dans le jardin : une corde !", 30, VERT_OK)
+        self.col(l5, -1.75, xl)
+        ry = rayan(0.5).next_to(l5, DOWN, buff=0.12).align_to(l5, LEFT)
         self.play(FadeIn(ry, shift=UP * 0.2), FadeIn(l5, shift=UP * 0.1), run_time=0.45)
         self.attendre_voix()
 
@@ -248,7 +249,7 @@ class MediatriceConstruire6e(PaysageMediatrice6e):
                               self.choix("pour ne pas abîmer la feuille", 26)], 0,
                              ["L'écartement est une distance.", "Même écartement : même", "distance de A et de B.",
                               "Ces points sont", "sur la médiatrice."],
-                             -0.35, mot_q="Au compas", hooks={0: h0, 1: h1}, autres_r=apres)
+                             -0.85, mot_q="Au compas", hooks={0: h0, 1: h1}, autres_r=apres)
 
     # ── 06 : le piège (écartement de 3 cm pour 8 cm) ────────────────────────
     def ecran_piege(self):
@@ -294,7 +295,7 @@ class MediatriceConstruire6e(PaysageMediatrice6e):
         a, b = P(-5.3, 1.4), P(-5.3 + 10 * u, 1.4)
         r = 7 * u
         fab = VGroup(segment(a, b, sw=7), point(a, "A", DL, 28), point(b, "B", DR, 28))
-        e10 = etiquette_seg("10 cm", a, b, 26, SEG_C, cote=-1, buff=0.42)
+        e10 = etiquette_seg("10 cm", a, b, 26, SEG_C, cote=-1, buff=0.42).shift(LEFT * 0.7)
 
         def h0(sc):
             sc.play(FadeIn(fab), FadeIn(e10), run_time=0.35)
@@ -310,7 +311,7 @@ class MediatriceConstruire6e(PaysageMediatrice6e):
                               "sa médiatrice ?"],
                              [self.choix("3 cm"), self.choix("7 cm"), self.choix("4 cm")], 1,
                              ["Plus de la moitié :", "10 ÷ 2 = 5.", "Seul 7 cm", "dépasse 5."],
-                             -0.35, couper={1: ("10 ÷ 2", "= 5.")}, mot_q="A B mesure", hooks={0: h0},
+                             -0.9, couper={1: ("10 ÷ 2", "= 5.")}, mot_q="A B mesure", hooks={0: h0},
                              autres_r=apres)
 
     # ── 08 : le défi (arbres à 12 m) ────────────────────────────────────────

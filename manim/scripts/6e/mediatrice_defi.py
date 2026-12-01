@@ -99,8 +99,8 @@ class MediatriceDefi6e(PaysageMediatrice6e):
         self.au_mot("Il est sapeur-pompier")
         met = self.t("sapeur-pompier", 26, BLEU_CALCUL).next_to(bs, DOWN, buff=0.18)
         self.play(FadeIn(met, shift=DOWN * 0.1), run_time=0.35)
-        a, b, c = P(-1.9, -2.1), P(5.0, -1.6), P(2.0, 1.7)
-        champ = Rectangle(width=8.8, height=6.0, fill_color="#166534", fill_opacity=0.35, stroke_width=0).move_to(P(1.7, -0.3))
+        a, b, c = P(-1.9, -2.1), P(4.5, -1.6), P(1.8, 1.7)
+        champ = Rectangle(width=8.0, height=6.0, fill_color="#166534", fill_opacity=0.35, stroke_width=0).move_to(P(1.4, -0.3))
         self.add(champ)
         self.au_mot("une caserne")
         cs = caserne(1.1).move_to(P(1.6, -0.6))
@@ -198,7 +198,7 @@ class MediatriceDefi6e(PaysageMediatrice6e):
         self.play(FadeIn(l0, shift=UP * 0.1), run_time=0.3)
         self.au_mot("isocèle en A")
         tri = Polygon(a, b, c, stroke_color=SEG_C, stroke_width=6, fill_opacity=0)
-        pts = VGroup(point(a, "A", UP, 36), point(b, "B", DL, 36), point(c, "C", DR, 36))
+        pts = VGroup(point(a, "A", LEFT, 36), point(b, "B", DL, 36), point(c, "C", DR, 36))
         l1 = self.t("ABC est isocèle en A :", 34)
         self.col(l1, 1.9, xl)
         self.play(Create(tri), FadeIn(pts), FadeIn(l1, shift=UP * 0.1), run_time=0.6)
@@ -228,7 +228,8 @@ class MediatriceDefi6e(PaysageMediatrice6e):
         o = centre_3(a, b, c)
         tri = VGroup(Polygon(a, b, c, stroke_color=SEG_C, stroke_width=5, fill_opacity=0),
                      point(a, "A", DL, 26), point(b, "B", DR, 26), point(c, "C", UL, 26))
-        po = point(o, "O", DOWN, 28)
+        po = point(o, "O", RIGHT, 28)
+        po[1].shift(UP * 0.13)
         ds = VGroup(*[pointille(o, x) for x in (a, b, c)])
 
         def h0(sc):
@@ -247,7 +248,7 @@ class MediatriceDefi6e(PaysageMediatrice6e):
                              [self.choix("une seule"), self.choix("deux"), self.choix("trois")], 2,
                              ["O est à égale distance", "de A et B, de B et C,", "et de A et C :",
                               "sur les trois médiatrices."],
-                             -0.3, mot_q="O A, O B", hooks={0: h0, 1: h1}, autres_r=apres)
+                             -0.7, mot_q="O A, O B", hooks={0: h0, 1: h1}, autres_r=apres)
 
     # ── 06 : le piège (trois villages alignés) ──────────────────────────────
     def ecran_piege(self):
@@ -305,14 +306,14 @@ class MediatriceDefi6e(PaysageMediatrice6e):
                               self.choix("on ne peut pas savoir", 26)], 1,
                              ["Isocèle en E : EF = EG.", "E est à égale distance", "de F et de G : sur la",
                               "médiatrice de [FG]."],
-                             -0.3, mot_q="Le triangle", hooks={0: h0, 1: h1}, autres_r=apres, hors=(0,))
+                             -0.65, mot_q="Le triangle", hooks={0: h0, 1: h1}, autres_r=apres, hors=(0,))
 
     # ── 08 : le défi (la caserne à 6 km de A) ───────────────────────────────
     def fig_defi(self):
         a, b, c = P(-5.6, -1.7), P(-1.4, -1.3), P(-3.6, 1.9)
         o = centre_3(a, b, c)
         g = VGroup(self.villages(a, b, c, 0.55), caserne(0.5).move_to(o + DOWN * 0.05, aligned_edge=DOWN),
-                   point(o, "O", LEFT, 34))
+                   point(o, "O", DOWN, 34))
         return a, b, c, o, g
 
     def ecran_defi(self):
