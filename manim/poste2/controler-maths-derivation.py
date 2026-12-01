@@ -699,7 +699,258 @@ VALEURS_VOIX = [
     ("terminale-der-variation", "09b-correction", "3 x au carré moins 3",
      lambda: formule_juste(lambda x: x ** 3 - 3 * x, lambda x: 3 * x * x - 3,
                            (-1.5, 0.5, 2.0))),
+    # ═══ E4 · la chaine altitude -> temperature ══════════════════════════════
+    ("terminale-der-composee", "00-garde", "0,6 degré tous les 100 mètres",
+     lambda: proche(0.6 / 100 * 100, 0.6)),
+    ("terminale-der-composee", "02-idee", "2,4 degrés pour 400 mètres",
+     lambda: proche(400 * (0.6 / 100), 2.4, 1e-9)),
+    ("terminale-der-composee", "02-idee", "quatre fois 0,6",
+     lambda: proche(4 * 0.6, 2.4, 1e-9)),
+    ("terminale-der-composee", "04b-reponse", "3 fois e puissance 3 x",
+     lambda: formule_juste(lambda x: exp(3 * x), lambda x: 3 * exp(3 * x),
+                           (-0.4, 0.0, 0.8))),
+    ("terminale-der-composee", "05-appliquer", "5 fois 2 fait 10",
+     lambda: proche(5 * 2, 10.0)),
+    ("terminale-der-composee", "05-appliquer",
+     "la fonction vaut 1 et sa dérivée vaut 10",
+     lambda: proche((2 * 0.0 + 1) ** 5, 1.0)
+     and proche(derivee(lambda x: (2 * x + 1) ** 5, 0.0), 10.0, 1e-5)),
+    ("terminale-der-composee", "06-piege", "la vraie dérivée vaut 3",
+     lambda: proche(derivee(lambda x: exp(3 * x), 0.0), 3.0, 1e-5)),
+    ("terminale-der-composee", "06-piege", "la fausse vaut 1",
+     lambda: proche(exp(3 * 0.0), 1.0)),
+    ("terminale-der-composee", "06-piege", "c'est-à-dire 1 sur x",
+     lambda: formule_juste(lambda x: ln(3 * x), lambda x: 1 / x, (0.4, 1.0, 3.0))),
+    ("terminale-der-composee", "07b-reponse", "6 fois 4, soit 24",
+     lambda: proche(derivee(lambda x: (x * x + 1) ** 3, 1.0), 24.0, 1e-4)),
+    ("terminale-der-composee", "07b-reponse", "donnerait 12",
+     lambda: proche(3 * (1.0 ** 2 + 1) ** 2, 12.0)),
+    ("terminale-der-composee", "07b-reponse", "donnerait 8",
+     lambda: proche(2 * 1.0 * (1.0 ** 2 + 1) ** 2, 8.0)),
+    ("terminale-der-composee", "09b-correction",
+     "2 divisé par racine de 4 x plus 1",
+     lambda: formule_juste(lambda x: rac(4 * x + 1),
+                           lambda x: 2 / rac(4 * x + 1), (0.0, 1.0, 3.0))),
+    # ═══ S4 · les engrenages du velo ═════════════════════════════════════════
+    ("terminale-der-composee-short", "01-image", "3 fois 2 mètres, soit 6",
+     lambda: proche(3 * 2, 6.0)),
+    ("terminale-der-composee-short", "02b-reponse", "5 divisé par 5 x",
+     lambda: formule_juste(lambda x: ln(5 * x), lambda x: 5 / (5 * x),
+                           (0.3, 1.0, 4.0))),
+    ("terminale-der-composee-short", "02b-reponse", "il reste 1 sur x",
+     lambda: all(proche(5 / (5 * x), 1 / x) for x in (0.3, 1.0, 4.0))),
+    # ═══ E6 · la tangente ════════════════════════════════════════════════════
+    ("terminale-der-tangente", "01-situation", "2 au carré sur 4",
+     lambda: proche((2.0 ** 2) / 4, 1.0)),
+    ("terminale-der-tangente", "02-idee", "la dérivée de x au carré "
+     "sur 4 est x sur 2",
+     lambda: formule_juste(lambda x: x * x / 4, lambda x: x / 2, (1.0, 2.0, 5.0))),
+    ("terminale-der-tangente", "04b-reponse", "la hauteur vaut 4 et la pente vaut 2",
+     lambda: proche((4.0 ** 2) / 4, 4.0)
+     and proche(derivee(lambda x: x * x / 4, 4.0), 2.0, 1e-5)),
+    ("terminale-der-tangente", "05-appliquer", "f de 3 vaut 9",
+     lambda: proche(3.0 ** 2, 9.0)),
+    ("terminale-der-tangente", "05-appliquer", "f prime de 3 vaut 6",
+     lambda: proche(derivee(lambda x: x * x, 3.0), 6.0, 1e-5)),
+    ("terminale-der-tangente", "05-appliquer", "6 x moins 9",
+     lambda: all(proche(6 * x - 9, 9 + 6 * (x - 3)) for x in (0.0, 3.0, 7.0))),
+    ("terminale-der-tangente", "06-piege", "c'est-à-dire 27",
+     lambda: proche(6 * 3.0 + 9, 27.0)),
+    ("terminale-der-tangente", "06-piege", "18 unités au-dessus",
+     lambda: proche((6 * 3.0 + 9) - 3.0 ** 2, 18.0)),
+    ("terminale-der-tangente", "07b-reponse", "c'est-à-dire 3 x moins 2",
+     lambda: all(proche(3 * x - 2, 1 + 3 * (x - 1)) for x in (0.0, 1.0, 4.0))),
+    ("terminale-der-tangente", "07b-reponse",
+     "coupe l'axe des ordonnées en moins 2",
+     lambda: proche(3 * 0.0 - 2, -2.0)),
+    ("terminale-der-tangente", "09b-correction",
+     "f prime de 2 vaut moins un quart",
+     lambda: proche(derivee(lambda x: 1 / x, 2.0), -0.25, 1e-5)),
+    ("terminale-der-tangente", "09b-correction", "moins x sur 4 plus 1",
+     lambda: all(proche(-x / 4 + 1, 0.5 - 0.25 * (x - 2))
+                 for x in (0.0, 2.0, 6.0))),
+    ("terminale-der-tangente", "09b-correction",
+     "x égale 2 ou x égale moins 2",
+     lambda: all(proche(derivee(lambda t: 1 / t, x), -0.25, 1e-5)
+                 for x in (2.0, -2.0))),
+    ("terminale-der-tangente", "09b-correction", "2 et 0,5",
+     lambda: proche(1 / 2.0, 0.5)),
+    # ═══ S6 · le short de la tangente ════════════════════════════════════════
+    ("terminale-der-tangente-short", "01-image", "la hauteur y vaut 2",
+     lambda: proche(rac(4.0), 2.0)),
+    ("terminale-der-tangente-short", "01-image", "vaut bien un quart quand x "
+     "égale 4",
+     lambda: proche(derivee(rac, 4.0), 0.25, 1e-5)),
+    ("terminale-der-tangente-short", "01-image", "y égale x sur 4 plus 1",
+     lambda: all(proche(x / 4 + 1, 2 + 0.25 * (x - 4)) for x in (0.0, 4.0, 9.0))),
+    ("terminale-der-tangente-short", "01-image", "1 plus 1, c'est-à-dire 2",
+     lambda: proche(4.0 / 4 + 1, 2.0)),
+    ("terminale-der-tangente-short", "02b-reponse",
+     "la pente est moins 3, l'écart est x moins 2, et la hauteur est 5",
+     lambda: all(proche(-3 * (x - 2) + 5, 5 - 3 * (x - 2)) for x in (0.0, 2.0, 5.0))
+     and proche(-3 * (2.0 - 2) + 5, 5.0)),
+    # ═══ E7 · l'optimisation ═════════════════════════════════════════════════
+    ("terminale-der-optimisation", "01-situation", "40 moins deux x",
+     lambda: proche(2 * 10.0 + (40 - 2 * 10.0), 40.0)),
+    ("terminale-der-optimisation", "02-idee",
+     "le sommet est à l'abscisse 3, et la hauteur y vaut 9",
+     lambda: abs(extremum(lambda x: x * (6 - x), 0.0, 6.0)[2] - 3.0) < 1e-3
+     and abs(extremum(lambda x: x * (6 - x), 0.0, 6.0)[3] - 9.0) < 1e-6),
+    ("terminale-der-optimisation", "04b-reponse",
+     "nulle pour x égale zéro et pour x égale 20",
+     lambda: proche(0.0 * (40 - 0.0), 0.0)
+     and proche(20.0 * (40 - 2 * 20.0), 0.0)),
+    ("terminale-der-optimisation", "05-appliquer",
+     "sa dérivée vaut 40 moins quatre x",
+     lambda: formule_juste(lambda x: 40 * x - 2 * x * x, lambda x: 40 - 4 * x,
+                           (0.0, 5.0, 15.0))),
+    ("terminale-der-optimisation", "05-appliquer",
+     "zéro donne x égale 10",
+     lambda: proche(derivee(lambda x: x * (40 - 2 * x), 10.0), 0.0, 1e-4)),
+    ("terminale-der-optimisation", "05-appliquer",
+     "10 fois 20, c'est-à-dire 200 mètres carrés",
+     lambda: abs(extremum(lambda x: x * (40 - 2 * x), 0.0, 20.0)[3] - 200.0) < 1e-6),
+    ("terminale-der-optimisation", "06-piege",
+     "5 fois 30, c'est-à-dire 150 mètres carrés",
+     lambda: proche(5.0 * (40 - 2 * 5.0), 150.0)
+     and abs(extremum(lambda x: x * (40 - 2 * x), 0.0, 5.0)[3] - 150.0) < 1e-2),
+    ("terminale-der-optimisation", "06-piege",
+     "En zéro, sa dérivée vaut zéro",
+     lambda: proche(derivee(lambda x: x ** 3, 0.0), 0.0, 1e-5)
+     and derivee(lambda x: x ** 3, -0.5) > 0
+     and derivee(lambda x: x ** 3, 0.5) > 0),
+    ("terminale-der-optimisation", "07b-reponse", "est deux x moins six",
+     lambda: formule_juste(lambda x: x * x - 6 * x + 10, lambda x: 2 * x - 6,
+                           (0.0, 3.0, 5.0))),
+    ("terminale-der-optimisation", "07b-reponse",
+     "f de 3 vaut 1, f de zéro vaut 10, et f de 5 vaut 5",
+     lambda: proche(3.0 ** 2 - 18 + 10, 1.0) and proche(10.0, 10.0)
+     and proche(5.0 ** 2 - 30 + 10, 5.0)),
+    ("terminale-der-optimisation", "09b-correction",
+     "strictement entre zéro et 6", lambda: proche(12 / 2.0, 6.0)),
+    ("terminale-der-optimisation", "09b-correction",
+     "12 moins deux x, fois 12 moins six x",
+     lambda: all(proche(derivee(lambda t: t * (12 - 2 * t) ** 2, x),
+                        (12 - 2 * x) * (12 - 6 * x), 1e-4)
+                 for x in (0.5, 2.0, 4.0))),
+    ("terminale-der-optimisation", "09b-correction",
+     "2 fois 8 au carré, c'est-à-dire 128",
+     lambda: abs(extremum(lambda x: x * (12 - 2 * x) ** 2, 0.0, 6.0)[3]
+                 - 128.0) < 1e-5 and proche(2.0 * 8 ** 2, 128.0)),
+    # ═══ S7 · le ballon ══════════════════════════════════════════════════════
+    ("terminale-der-optimisation-short", "01-image",
+     "h prime de t vaut moins 10 t plus 10",
+     lambda: formule_juste(lambda t: -5 * t * t + 10 * t, lambda t: -10 * t + 10,
+                           (0.0, 1.0, 2.0))),
+    ("terminale-der-optimisation-short", "01-image", "ça donne t égale 1",
+     lambda: proche(derivee(lambda t: -5 * t * t + 10 * t, 1.0), 0.0, 1e-5)),
+    ("terminale-der-optimisation-short", "01-image",
+     "moins 5 plus 10, c'est-à-dire 5 mètres",
+     lambda: proche(-5 * 1.0 ** 2 + 10 * 1.0, 5.0)
+     and abs(extremum(lambda t: -5 * t * t + 10 * t, 0.0, 2.0)[3] - 5.0) < 1e-6),
+    ("terminale-der-optimisation-short", "02b-reponse", "est 10 moins deux x",
+     lambda: formule_juste(lambda x: x * (10 - x), lambda x: 10 - 2 * x,
+                           (0.0, 5.0, 9.0))),
+    ("terminale-der-optimisation-short", "02b-reponse",
+     "5 fois 5, c'est-à-dire 25",
+     lambda: abs(extremum(lambda x: x * (10 - x), 0.0, 10.0)[3] - 25.0) < 1e-6),
+    ("terminale-der-optimisation-short", "02b-reponse",
+     "La carte B donne une aire nulle",
+     lambda: proche(10.0 * (10 - 10.0), 0.0) and proche(0.0 * (10 - 0.0), 0.0)),
+    # ═══ S5 · le short des variations ════════════════════════════════════════
+    # ⭐ Ces trois valeurs tranchent la cellule S5 du § 4.4 : la fonction du short est
+    # 4x − x², et f′(3) y vaut −2 -- le « f′(3) = 0 » de la
+    # cellule parle de la QUESTION, qui porte sur une fonction g quelconque.
+    ("terminale-der-variation-short", "01-image", "la dérivée y vaut 2",
+     lambda: proche(derivee(lambda x: 4 * x - x * x, 1.0), 2.0, 1e-5)),
+    ("terminale-der-variation-short", "01-image", "la dérivée y vaut 0",
+     lambda: proche(derivee(lambda x: 4 * x - x * x, 2.0), 0.0, 1e-5)),
+    ("terminale-der-variation-short", "01-image",
+     "la dérivée y vaut moins 2",
+     lambda: proche(derivee(lambda x: 4 * x - x * x, 3.0), -2.0, 1e-5)),
+    ("terminale-der-variation-short", "01-image", "Positif, nul, négatif",
+     lambda: derivee(lambda x: 4 * x - x * x, 1.0) > 0
+     > derivee(lambda x: 4 * x - x * x, 3.0)),
+    # ═══ S2 · le rectangle qui grandit ═══════════════════════════════════════
+    ("terminale-der-somme-produit-quotient-short", "02b-reponse",
+     "1 fois e puissance x, plus x fois e puissance x",
+     lambda: formule_juste(lambda x: x * exp(x), lambda x: exp(x) + x * exp(x),
+                           (-1.0, 0.0, 1.5))),
+    ("terminale-der-somme-produit-quotient-short", "02b-reponse",
+     "1 plus x, le tout fois e puissance x",
+     lambda: all(proche(exp(x) + x * exp(x), (1 + x) * exp(x))
+                 for x in (-1.0, 0.5, 3.0))),
+    ("terminale-der-somme-produit-quotient-short", "01-image",
+     "son aire vaut u prime fois v prime",
+     lambda: proche(1.0 * exp(1.0), exp(1.0))),
+    # ═══ E8 · l'enveloppe du son ═════════════════════════════════════════════
+    ("terminale-der-defi", "02-idee", "v prime de 0 vaut 5",
+     lambda: proche(derivee(lambda t: 5 * t * exp(-t / 2), 0.0), 5.0, 1e-5)),
+    ("terminale-der-defi", "02-idee", "son équation est donc y égale 5 t",
+     lambda: proche(5 * 0.0, 0.0)
+     and proche(derivee(lambda t: 5 * t, 0.0), 5.0, 1e-6)),
+    ("terminale-der-defi", "05-appliquer",
+     "5 e puissance moins t sur 2, multiplié par 1 moins t sur 2",
+     lambda: formule_juste(lambda t: 5 * t * exp(-t / 2),
+                           lambda t: 5 * exp(-t / 2) * (1 - t / 2),
+                           (0.0, 1.0, 2.0, 6.0))),
+    ("terminale-der-defi", "05-appliquer",
+     "positif tant que t est plus petit que 2",
+     lambda: all((derivee(lambda t: 5 * t * exp(-t / 2), t) > 0) == (t < 2.0)
+                 for t in [0.1 + 0.3 * i for i in range(30)]
+                 if abs(t - 2.0) > 1e-3)),
+    ("terminale-der-defi", "05-appliquer", "le plus fort à 2 secondes",
+     lambda: abs(extremum(lambda t: 5 * t * exp(-t / 2), 0.0, 10.0)[2]
+                 - 2.0) < 1e-3),
+    ("terminale-der-defi", "05-appliquer", "environ 3,68",
+     lambda: round(10 / E, 2) == 3.68
+     and abs(extremum(lambda t: 5 * t * exp(-t / 2), 0.0, 10.0)[3]
+             - 10 / E) < 1e-6),
+    ("terminale-der-defi", "06-piege", "s'annule en t égale 1 au lieu de 2",
+     lambda: proche(5 * exp(-0.5) * (1 - 1.0), 0.0)
+     and not proche(derivee(lambda t: 5 * t * exp(-t / 2), 1.0), 0.0, 1e-3)),
+    ("terminale-der-defi", "06-piege", "sa pente vaut environ 1,5",
+     lambda: round(derivee(lambda t: 5 * t * exp(-t / 2), 1.0), 1) == 1.5),
+    ("terminale-der-defi", "09b-correction",
+     "il reste x fois e puissance x",
+     lambda: formule_juste(lambda x: (x - 1) * exp(x), lambda x: x * exp(x),
+                           (-2.0, -0.5, 0.0, 2.0))),
+    ("terminale-der-defi", "09b-correction", "ce minimum vaut moins 1",
+     lambda: abs(extremum(lambda x: (x - 1) * exp(x), -2.0, 2.0)[1] + 1.0) < 1e-6),
+    ("terminale-der-defi", "09b-correction",
+     "son équation est y égale moins 1",
+     lambda: proche(derivee(lambda x: (x - 1) * exp(x), 0.0), 0.0, 1e-5)
+     and proche((0.0 - 1) * exp(0.0), -1.0)),
+    # ═══ S8 · le short du defi ═══════════════════════════════════════════════
+    ("terminale-der-defi-short", "01-image", "il est en x égale 1",
+     lambda: abs(extremum(lambda x: x * exp(-x), 0.0, 10.0)[2] - 1.0) < 1e-3),
+    ("terminale-der-defi-short", "01-image",
+     "1 sur e, c'est-à-dire environ 0,37",
+     lambda: round(1 / E, 2) == 0.37
+     and abs(extremum(lambda x: x * exp(-x), 0.0, 10.0)[3] - 1 / E) < 1e-6),
+    ("terminale-der-defi-short", "02b-reponse",
+     "e puissance moins x, fois 1 moins x",
+     lambda: formule_juste(lambda x: x * exp(-x),
+                           lambda x: exp(-x) * (1 - x), (0.0, 1.0, 3.0))),
+    ("terminale-der-defi-short", "02b-reponse",
+     "Elle s'annule bien en x égale 1",
+     lambda: proche(exp(-1.0) * (1 - 1.0), 0.0)),
+    ("terminale-der-defi-short", "02b-reponse",
+     "Ni l'une ni l'autre ne s'annule jamais",
+     lambda: all(exp(-x) != 0 and -exp(-x) != 0
+                 for x in (0.0, 1.0, 5.0, 20.0))),
 ]
+
+# ⛔⛔ CE QUE LA TABLE NE COUVRE PAS, NOMME. Un trou nomme vaut mieux qu'un trou
+# comble au hasard : ces deux voix n'existent pas encore, et le jour ou elles
+# paraissent la ligne de couverture le dira toute seule (« 14/16 fichiers couverts »).
+# ⛔ On n'invente PAS une valeur qui n'est pas recalculable depuis le manifeste.
+# ⚠️ Il a porte « terminale-der-defi : E8 pas encore ecrit » pendant une heure, et
+# E8 a ete ecrit le jour meme : une raison de manque PERIME plus vite que le manque.
+# Les seize voix sont couvertes, donc ce dictionnaire est VIDE -- et toute voix qui
+# paraitra sans entree dans la table CRIERA, au lieu de grossir un denominateur en
+# silence.
+VOIX_NON_COUVERTES = {}
 
 
 # ───────────────────────────────────────────────────────────────────────────
@@ -825,6 +1076,14 @@ class Compte:
         self.cartes_contre = 0
         self.cartes_trop_courtes = 0
         self.absents = []
+        # ⭐⭐ LA COUVERTURE. « 40 valeurs verifiees » se lit « les 14 voix sont
+        # verifiees » alors que la table n'en touchait que 6 : c'est la forme la plus
+        # couteuse d'un bon instrument, 0 faute en ne lisant pas ce qu'on croit qu'il
+        # lit. Donc on compte les FICHIERS couverts, pas seulement les entrees.
+        self.voix_couvertes = set()
+        self.voix_trouvees = set()
+        self.glyphes = 0
+        self.glyphes_fichiers = 0
 
 
 def controles_fichiers(scenes=SCENES, voix=VOIX, compte=None):
@@ -987,6 +1246,7 @@ def controles_fichiers(scenes=SCENES, voix=VOIX, compte=None):
                              f"« {rep} » parait dans « {d[cle_garde][:90]} »")
 
     # ── LES VALEURS ANNONCEES DANS LES VOIX ─────────────────────────────────
+    c.voix_trouvees = {p.stem for p in voix.glob("terminale-der-*.json")}
     for base, cle, fragment, calcul in VALEURS_VOIX:
         p = voix / f"{base}.json"
         if not p.exists():
@@ -996,13 +1256,143 @@ def controles_fichiers(scenes=SCENES, voix=VOIX, compte=None):
             verifier(f"valeur de voix : {base} {cle} existe", False, "clip absent")
             continue
         c.valeurs += 1
+        c.voix_couvertes.add(base)
         verifier(f"voix {base} {cle} : « {fragment} » est bien ANNONCE",
                  fragment.lower() in _normal(d[cle]),
                  "le fragment a change dans la voix : soit la valeur a bouge, soit "
                  "ce controle ne porte plus sur rien")
         verifier(f"voix {base} {cle} : « {fragment} » est JUSTE", calcul(),
                  "le calcul ne donne pas ce que la voix annonce a l'eleve")
+    # ⛔ Une voix presente que la table ne touche pas DOIT etre nommee, sinon le 0 de
+    # la ligne de conclusion porte sur un echantillon qu'on croit plus large qu'il est.
+    for base in sorted(c.voix_trouvees - c.voix_couvertes):
+        verifier(f"voix {base}.json : couverte par la table des valeurs, "
+                 f"ou nommee comme trou", base in VOIX_NON_COUVERTES,
+                 "aucune valeur annoncee a l'eleve n'y est recalculee, et ce trou "
+                 "n'est pas declare dans VOIX_NON_COUVERTES")
     return c
+
+
+# ───────────────────────────────────────────────────────────────────────────
+# 3 bis. LES GLYPHES : UN TOFU SE MESURE, IL NE SE LISTE PAS
+#
+# ⭐⭐ Mesure de la session E4/E5 (sa note : side-session-notes/
+# local_329243d2-.../glyphes-un-tofu-sort-en-cinq-submobjects.md), reproduite ici :
+# un TOFU n'est pas un glyphe manquant, c'est un glyphe de REMPLACEMENT que la police
+# dessine comme un rectangle contenant les quatre chiffres hexadecimaux du code. Il
+# rend donc PLUSIEURS submobjects, un vrai glyphe en rend UN.
+#
+#   ⩽ U+2A7D -> 5 submobjects : [20, 88, 52, 32, 64]  (le cadre, puis 2 A 7 D)
+#   ≤ U+2264 -> 1 submobject  : [52]
+#
+# ⛔⛔ LE COMPTE DE POINTS NE SUFFIT PAS : le rectangle du tofu fait 20 points, et
+# « ⁻ » (U+207B), qui est BON, en fait 20 aussi. Le critere sur est le NOMBRE DE
+# SUBMOBJECTS. ⚠️ Et le compte des points n'est meme pas stable d'une mesure a l'autre
+# (ℝ a donne 64 chez E4/E5 et 228 ici) : raison de plus de ne pas s'y fier.
+# ⛔ Et on teste UN CARACTERE A LA FOIS : Text("eᵘ") rend 2 submobjects pour 2
+# caracteres, ce qui a l'air bon -- mais Text("e⩽") en rendrait 6 pour 2, et on ne le
+# voit qu'en comparant 6 a 2.
+#
+# ⭐ CE QUE CA REMPLACE : `GLYPHES_INTERDITS` est une liste de DEUX entrees tenue a la
+# main, et la liste des glyphes AUTORISES vit dans un commentaire du socle. Ce controle
+# ne liste rien : il interroge la police sur CHAQUE caractere que la serie ecrit
+# vraiment, y compris ceux que personne n'a encore pense a autoriser.
+# ⛔ Il ne va PAS dans le socle : `der_ecrans.py` et `der_ecrans_short.py` sont geles,
+# quatorze episodes y sont mesures, et une correction de socle perimerait toutes leurs
+# planches. Decision du chef d'orchestre, 01/12/2026. Un controle qui mesure appartient
+# a un instrument.
+#
+# ⚠️⚠️ ET LE MEDIA_DIR EST A LUI SEUL. Construire un `Text` fait tourner Manim et
+# touche le cache texte->SVG. Deux Manim dans le MEME media_dir corrompent ce cache
+# (`ParseError: no element found`, et un episode sort a 5 ecrans sur 15 -- un echec
+# franc qu'on prend pour un defaut du code). `media-der`, `media-der-a` et
+# `media-der-b` sont pris par la serie et ses deux filles d'ecriture : celui-ci ecrit
+# dans `media-der-ctrl`, et nulle part ailleurs.
+# ───────────────────────────────────────────────────────────────────────────
+
+MEDIA_CTRL = SCENES / "media-der-ctrl"
+
+
+def _ids_docstrings(arbre):
+    """Les docstrings, a EXCLURE : un docstring n'est pas plus rendu qu'un
+    commentaire. C'est la meme raison qui fait lire les chaines et pas la source."""
+    out = set()
+    for n in ast.walk(arbre):
+        corps = getattr(n, "body", None)
+        if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef,
+                          ast.AsyncFunctionDef)) and corps \
+                and isinstance(corps[0], ast.Expr) \
+                and isinstance(corps[0].value, ast.Constant) \
+                and isinstance(corps[0].value.value, str):
+            out.add(id(corps[0].value))
+    return out
+
+
+def recolter_glyphes(scenes=SCENES, voix=VOIX):
+    """Tous les caracteres non-ASCII que la serie ECRIT VRAIMENT, et dans quels
+    fichiers. ⛔ Les chaines litterales des scenes (hors docstrings) et les valeurs des
+    voix : c'est ce qui atteint l'ecran et l'oreille, rien d'autre."""
+    chars, fichiers = {}, set()
+    for p in sorted(scenes.glob("der_*.py")):
+        if p.stem in SOCLES:
+            continue
+        fichiers.add(p.name)
+        arbre = ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+        docs = _ids_docstrings(arbre)
+        for n in ast.walk(arbre):
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) \
+                    and id(n) not in docs:
+                for c in n.value:
+                    if ord(c) > 127:
+                        chars.setdefault(c, set()).add(p.name)
+    for p in sorted(voix.glob("terminale-der-*.json")):
+        fichiers.add(p.name)
+        for v in json.loads(p.read_text(encoding="utf-8")).values():
+            for c in v:
+                if ord(c) > 127:
+                    chars.setdefault(c, set()).add(p.name)
+    return chars, fichiers
+
+
+def controles_glyphes(scenes=SCENES, voix=VOIX, compte=None):
+    """⭐ Interroge la police, caractere par caractere. Rend (n_caracteres, n_fichiers)
+    -- et ⛔ un 0 ici est une ALARME, pas un succes : un detecteur qui n'a rien
+    construit n'a rien mesure."""
+    chars, fichiers = recolter_glyphes(scenes, voix)
+    if not verifier("glyphes : il y a des caracteres a regarder", bool(chars),
+                    "aucun caractere non-ASCII recolte : le detecteur n'a RIEN "
+                    "mesure, ce n'est pas un succes"):
+        return 0, len(fichiers)
+    try:
+        MEDIA_CTRL.mkdir(parents=True, exist_ok=True)
+        from manim import config
+        from manim import Text
+        config.media_dir = str(MEDIA_CTRL)
+    except Exception as exc:                                      # noqa: BLE001
+        # ⛔ PAS DE REPLI SILENCIEUX. Sans Manim, ce controle n'a rien mesure, et il
+        # le DIT : un « 0 faute » obtenu en n'important rien est la faute que cette
+        # serie paie en boucle.
+        verifier("glyphes : Manim est importable", False,
+                 f"{exc!r} -- les {len(chars)} caracteres n'ont PAS ete mesures")
+        return 0, len(fichiers)
+    vus = 0
+    for c in sorted(chars):
+        try:
+            t = Text(c, font_size=48)
+            n_sub = len(t.submobjects)
+        except Exception as exc:                                  # noqa: BLE001
+            verifier(f"glyphe U+{ord(c):04X} : construit", False, repr(exc))
+            continue
+        vus += 1
+        verifier(f"glyphe U+{ord(c):04X} {c!r} : UN seul submobject",
+                 n_sub <= 1,
+                 f"{n_sub} submobjects -- c'est un TOFU (un rectangle + les chiffres "
+                 f"hexa du code). Il sort en carre vide, et ni le dry run ni "
+                 f"BORDS=1 ni l'audit ne le voient. Ecrit dans "
+                 f"{', '.join(sorted(chars[c]))}")
+    verifier("glyphes : tous les caracteres recoltes ont ete construits",
+             vus == len(chars), f"{vus} construits sur {len(chars)} recoltes")
+    return vus, len(fichiers)
 
 
 # ───────────────────────────────────────────────────────────────────────────
@@ -1132,7 +1522,68 @@ def etalon():
                                           encoding="utf-8")
     injecter("un fichier der_* inconnu du manifeste", p_inconnu)
 
-    # j) ⭐⭐ ET LE SILENCE SUR L'ETAT INTACT. Un instrument qui crie sur tout ne dit
+    # j) ⭐ UNE VALEUR FAUSSE DANS UNE VOIX JUSQUE-LA NON COUVERTE PAR LA TABLE.
+    # ⛔⛔ C'est le trou n° 1 mesure par le chef : la table ne touchait que 6 des 14
+    # voix, et « 40 valeurs verifiees » laissait croire qu'elle les touchait toutes.
+    # Cette faute-ci est dans E7 : si elle sonne, la couverture est reelle.
+    def p_non_couverte(s, v):
+        q = v / "terminale-der-optimisation.json"
+        d = json.loads(q.read_text(encoding="utf-8"))
+        d["05-appliquer"] = d["05-appliquer"].replace(
+            "c'est-à-dire 200 mètres carrés",
+            "c'est-à-dire 220 mètres carrés", 1)
+        q.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+    injecter("une valeur fausse dans une voix jadis NON couverte (E7, 200 → 220)",
+             p_non_couverte)
+
+    # k) ⭐⭐ LE GARDE-FOU DE COUVERTURE LUI-MEME. C'est le cœur du trou n° 1 : la
+    # table ne touchait que 6 voix sur 14, et rien ne le disait. On RETIRE donc de la
+    # table toutes les entrees d'une voix presente, et on exige que l'outil le CRIE.
+    # ⛔ Un etalon qui n'injecte la faute que dans les donnees ne teste jamais le
+    # garde-fou qui porte sur l'INSTRUMENT.
+    global VALEURS_VOIX
+    sauve = VALEURS_VOIX
+    alarmes, n_controles = [], 0
+    try:
+        VALEURS_VOIX = [e for e in sauve if e[0] != "terminale-der-tangente"]
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            (t / "s").mkdir()
+            (t / "v").mkdir()
+            _copier(t / "s", t / "v")
+            controles_fichiers(t / "s", t / "v")
+        vu_trou = any("couverte par la table" in a for a in alarmes)
+    finally:
+        VALEURS_VOIX = sauve
+    cas.append(("⭐ une voix presente que la table ne couvre plus, non declaree",
+                vu_trou, len(alarmes)))
+
+    # l) ⭐⭐ UN TOFU DANS UNE SCENE, VU SANS L'AIDE D'AUCUNE LISTE. Le detecteur ne
+    # connait pas « ⩽ » : il interroge la police caractere par caractere.
+    alarmes, n_controles = [], 0
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / "s").mkdir()
+        (t / "v").mkdir()
+        _copier(t / "s", t / "v")
+        p = t / "s" / "der_formules.py"
+        p.write_text(p.read_text(encoding="utf-8")
+                     .replace('"La dérivée de √x vaut :"',
+                              '"La dérivée de √x vaut, x ⩽ 9 :"',
+                              1), encoding="utf-8")
+        vus_tofu, _ = controles_glyphes(t / "s", t / "v")
+        tofu_vu = any("2A7D" in a for a in alarmes)
+    cas.append((f"⭐ un TOFU ⩽ dans une scene, vu SANS liste "
+                f"({vus_tofu} caracteres interroges)", tofu_vu, len(alarmes)))
+
+    # m) ⭐ ET LE DETECTEUR DE GLYPHES SE TAIT SUR L'ETAT INTACT.
+    alarmes, n_controles = [], 0
+    vus_ok, fich_ok = controles_glyphes()
+    cas.append((f"⭐ les glyphes de l'etat intact sont tous bons "
+                f"({vus_ok} caracteres, {fich_ok} fichiers)",
+                not alarmes and vus_ok > 0, len(alarmes)))
+
+    # n) ⭐⭐ ET LE SILENCE SUR L'ETAT INTACT. Un instrument qui crie sur tout ne dit
     # rien. On rejoue le PARCOURS COMPLET sur une copie fidele, et on exige ZERO.
     alarmes, n_controles = [], 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -1190,6 +1641,7 @@ def main():
 
     controles_valeurs()
     c = controles_fichiers()
+    c.glyphes, c.glyphes_fichiers = controles_glyphes()
     ecrits = 16 - len(c.absents)
     total_q = sum(c.lettres.values())
 
@@ -1201,8 +1653,21 @@ def main():
     print(f"  · {c.questions} questions examinees dans les scenes "
           f"({c.cartes_contre} bonnes reponses passees au contre-controle du titre, "
           f"{c.cartes_trop_courtes} ecartee(s) comme trop courte(s))")
-    print(f"  · {c.voix} voix ouvertes, {c.valeurs} valeurs annoncees a l'eleve "
-          f"verifiees une a une")
+    # ⭐⭐ LE DENOMINATEUR HONNETE, PAS LE FLATTEUR. « 14 voix ouvertes, 40 valeurs
+    # verifiees » se lit « les 14 voix sont verifiees » : faux. La table des valeurs ne
+    # touche qu'une partie des fichiers, et c'est CE chiffre-la qui compte.
+    n_trouvees = len(c.voix_trouvees)
+    n_couv = len(c.voix_couvertes)
+    trous = sorted(c.voix_trouvees - c.voix_couvertes)
+    print(f"  · {c.voix} voix ouvertes et controlees en STRUCTURE "
+          f"(cles, glyphes, trois cartes, lettre)")
+    print(f"  · {c.valeurs} valeurs annoncees a l'eleve RECALCULEES, "
+          f"dans {n_couv}/{n_trouvees} fichiers de voix couverts par la table")
+    if trous:
+        print(f"    ⛔ non couverts, donc NON mesures : "
+              f"{', '.join(t + '.json' for t in trous)}")
+    print(f"  · {c.glyphes} caracteres non-ASCII distincts interroges un a un dans la "
+          f"police (submobjects), sur {c.glyphes_fichiers} fichiers")
     print(f"  · {c.scenes} scenes lues, sur {ecrits}/16 episodes presents "
           f"({len(c.absents)} absents : {' '.join(c.absents) or 'aucun'})")
     print(f"  · place de la bonne reponse, RECOMPTEE sur les scenes : "
@@ -1224,7 +1689,11 @@ def main():
     print("\nToutes les affirmations chiffrees LUES sont justes.")
     print("⛔ Ce que ce controleur NE voit PAS : la plausibilite d'un leurre, le fait")
     print("   qu'une FIGURE ne donne pas sa propre reponse, qu'un enonce dit ce que le")
-    print("   manifeste dit, et les dix episodes qui ne sont pas encore ecrits.")
+    # ⛔ Ce nombre est CALCULE. Il a ete ecrit « dix » en dur, et il est devenu un
+    # souvenir des le lendemain : un chiffre non mesure est un souvenir.
+    print(f"   manifeste dit, les valeurs des {len(trous)} voix non couvertes, et les")
+    print(f"   {len(c.absents)} episodes qui ne sont pas encore ecrits "
+          f"({' '.join(c.absents) or 'aucun'}).")
     return 0
 
 
