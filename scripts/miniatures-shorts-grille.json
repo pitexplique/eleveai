@@ -2841,5 +2841,81 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "6e-distance-definition-short": {
+    "question": [
+      "Carte au trésor :",
+      "quelle écriture ?"
+    ],
+    "calcul": [
+      [
+        "(AB) = 10 pas",
+        "blanc",
+        160
+      ],
+      [
+        "(AB), [AB] ou AB ?",
+        "jaune",
+        130
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-distance-milieu-short": {
+    "question": [
+      "À 5 m de chacun :",
+      "au milieu ?"
+    ],
+    "calcul": [
+      [
+        "8 m entre eux",
+        "blanc",
+        170
+      ],
+      [
+        "milieu ?",
+        "jaune",
+        190
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-distance-inegalite-short": {
+    "question": [
+      "Le raccourci :",
+      "plus court ?"
+    ],
+    "calcul": [
+      [
+        "30 m + 40 m",
+        "blanc",
+        170
+      ],
+      [
+        "ou 50 m ?",
+        "jaune",
+        190
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-distance-defi-short": {
+    "question": [
+      "Pont de 40 m :",
+      "le milieu du milieu ?"
+    ],
+    "calcul": [
+      [
+        "20 m, puis ?",
+        "blanc",
+        180
+      ],
+      [
+        "à combien ?",
+        "jaune",
+        190
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

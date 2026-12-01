@@ -132975,6 +132975,597 @@
         "jeux-defis",
         "cuisine"
       ]
+    },
+    {
+      "id": "6e-distance-definition",
+      "pas_avant": "2028-01-12",
+      "notionId": "distance_segment",
+      "microId": "distance_definition",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition.mp4",
+      "miniature": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition.png",
+      "titre": "Droite, segment, longueur : (AB), [AB] et AB — épisode 1 · Maths 6e",
+      "accroche": "Léa est géomètre. Elle plante des bornes aux coins d'un terrain, puis elle mesure la distance entre deux bornes, en ligne droite. Mais (AB), [AB] et AB, ce n'est pas la même chose !\n\nDans cette vidéo :\n• la droite (AB), avec des parenthèses : elle ne s'arrête jamais, on ne peut pas la mesurer\n• le segment [AB], avec des crochets : le morceau de droite qui va de A à B\n• la longueur AB, sans rien autour : un nombre, la distance entre A et B (AB = 50 m)\n• le piège : [AB] = 7 cm est faux, on écrit AB = 7 cm\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : une borne C sur le segment [AB], AC = 20 m et AB = 50 m : combien mesure CB ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_definition&display=simple\n\n📐 Épisode 1 de la série Distances d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Droite, segment, longueur"
+        ],
+        [
+          "00:20",
+          "La droite (AB)"
+        ],
+        [
+          "00:33",
+          "Le segment [AB]"
+        ],
+        [
+          "00:42",
+          "La longueur AB"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Le piège"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "À toi de jouer"
+        ],
+        [
+          "02:28",
+          "Correction"
+        ],
+        [
+          "02:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "distance entre deux points",
+        "droite",
+        "segment",
+        "longueur",
+        "(AB) [AB] AB",
+        "notations",
+        "géomètre",
+        "terrain",
+        "distances",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "Le segment [AB] mesure 7 cm. Comment l'écrire ?",
+          "choix": [
+            "[AB] = 7 cm",
+            "AB = 7 cm",
+            "(AB) = 7 cm"
+          ],
+          "reponse": 1,
+          "explication": "Une longueur est un nombre : on écrit AB, sans crochets. AB = 7 cm."
+        },
+        {
+          "t": "01:40",
+          "question": "Qu'est-ce que la distance entre deux points A et B ?",
+          "choix": [
+            "la longueur du segment [AB]",
+            "la longueur de la droite (AB)",
+            "n'importe quel chemin de A à B"
+          ],
+          "reponse": 0,
+          "explication": "La distance entre A et B, c'est la longueur du segment [AB] : en ligne droite. Une droite n'a pas de longueur."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "sciences"
+      ]
+    },
+    {
+      "id": "6e-distance-definition-short",
+      "pas_avant": "2028-01-12",
+      "notionId": "distance_segment",
+      "microId": "distance_definition",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-distance-definition",
+      "fichier": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition-short.mp4",
+      "miniature": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition-short-miniature.png",
+      "titre": "Carte au trésor : (AB), [AB] ou AB ? — 6e #Shorts",
+      "accroche": "Ti Margo a une carte au trésor : « la droite (AB) = 10 pas ». Alors il marche sur la droite… 10 pas, 20 pas, 100 pas… Elle ne s'arrête jamais !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : M est le milieu de [AB], et AB = 10 pas. Combien vaut AM ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_definition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #distance #6e",
+      "tags": [
+        "droite",
+        "segment",
+        "longueur",
+        "(AB) [AB] AB",
+        "carte au trésor",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "distances",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Pour dire « 10 pas entre A et B », que faut-il écrire ?",
+          "choix": [
+            "(AB) = 10 pas",
+            "[AB] = 10 pas",
+            "AB = 10 pas"
+          ],
+          "reponse": 2,
+          "explication": "AB, sans rien autour, c'est la longueur. Une droite n'a pas de longueur : elle ne finit jamais !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "histoire-geographie"
+      ]
+    },
+    {
+      "id": "6e-distance-milieu",
+      "pas_avant": "2028-01-13",
+      "notionId": "distance_segment",
+      "microId": "distance_milieu",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu.mp4",
+      "miniature": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu.png",
+      "titre": "Le milieu d'un segment : sur le segment, et MA = MB — épisode 2 · Maths 6e",
+      "accroche": "Nora est urbaniste. Elle place un arrêt de bus entre deux quartiers, A et B, pour que personne ne marche plus que l'autre : pile au milieu.\n\nDans cette vidéo :\n• les deux conditions : M est sur le segment [AB], et MA = MB\n• le calcul : une rue de 800 m, 800 ÷ 2 = 400 m de chaque côté\n• le construire : mesurer, diviser par 2, placer le point (AB = 9 cm → 4,5 cm de A)\n• le piège : PA = PB = 5 cm, mais P est au-dessus du segment : ce n'est pas le milieu\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : un arrêt à 350 m de A et à 450 m de B : est-ce le milieu ? Sinon, de combien faut-il le déplacer ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_milieu&display=simple\n\n📐 Épisode 2 de la série Distances d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le milieu d'un segment"
+        ],
+        [
+          "00:17",
+          "Deux conditions"
+        ],
+        [
+          "00:27",
+          "Diviser par 2"
+        ],
+        [
+          "00:39",
+          "Placer le milieu"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:24",
+          "Le piège"
+        ],
+        [
+          "01:38",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "À toi de jouer"
+        ],
+        [
+          "02:32",
+          "Correction"
+        ],
+        [
+          "02:51",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "milieu d'un segment",
+        "milieu",
+        "segment",
+        "MA = MB",
+        "construire le milieu",
+        "urbaniste",
+        "arrêt de bus",
+        "distances",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "M est le milieu de [AB] et AB = 12 cm. Combien mesure AM ?",
+          "choix": [
+            "24 cm",
+            "12 cm",
+            "6 cm"
+          ],
+          "reponse": 2,
+          "explication": "Le milieu coupe le segment en deux moitiés : 12 ÷ 2 = 6 cm."
+        },
+        {
+          "t": "01:38",
+          "question": "M est le milieu de [AB] et AM = 4,5 cm. Combien mesure AB ?",
+          "choix": [
+            "9 cm",
+            "4,5 cm",
+            "2,25 cm"
+          ],
+          "reponse": 0,
+          "explication": "AB, c'est deux fois AM : 4,5 + 4,5 = 9 cm."
+        }
+      ],
+      "centres": [
+        "transports",
+        "histoire-geographie"
+      ]
+    },
+    {
+      "id": "6e-distance-milieu-short",
+      "pas_avant": "2028-01-13",
+      "notionId": "distance_segment",
+      "microId": "distance_milieu",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-distance-milieu",
+      "fichier": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu-short.mp4",
+      "miniature": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu-short-miniature.png",
+      "titre": "À 5 m de chacun : est-il au milieu ? — 6e #Shorts",
+      "accroche": "Les deux copains de Ti Margo sont à 8 m l'un de l'autre. Il monte sur la branche, juste au-dessus : il est à 5 m de chacun ! C'est le milieu, non ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le segment [AB] mesure 15 cm. À combien de A est son milieu ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_milieu&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #distance #6e",
+      "tags": [
+        "milieu d'un segment",
+        "milieu",
+        "même distance",
+        "segment",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "distances",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "Sur la branche, Ti Margo est à 5 m de chaque copain. Est-il au milieu ?",
+          "choix": [
+            "oui, il est à 5 m de chacun",
+            "oui, il est au-dessus du centre",
+            "non, il n'est pas sur le segment"
+          ],
+          "reponse": 2,
+          "explication": "Le milieu est sur le segment, à 4 m de chacun. Là-haut, il est à égale distance… mais pas au milieu !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-distance-inegalite",
+      "pas_avant": "2028-01-14",
+      "notionId": "distance_segment",
+      "microId": "distance_inegalite",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite.mp4",
+      "miniature": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite.png",
+      "titre": "Le plus court chemin : AC + CB ≥ AB — épisode 3 · Maths 6e",
+      "accroche": "Malik est livreur à vélo. Il part du point A et livre au point B. Passer par le point C, c'est plus court ou plus long ?\n\nDans cette vidéo :\n• le détour : AB = 5 km en ligne droite, AC + CB = 3 + 4 = 7 km par C\n• la règle : pour n'importe quel point C, AC + CB ≥ AB ; le segment [AB] est le plus court chemin\n• l'égalité : AC + CB = AB seulement si C est sur le segment [AB]\n• le piège : 5 + 7 = 12, ce n'est pas 10 : C n'est pas sur le segment\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : AC = 2 km et CB = 3 km. Malik dit : AB = 6 km. Est-ce possible ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_inegalite&display=simple\n\n📐 Épisode 3 de la série Distances d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le plus court chemin"
+        ],
+        [
+          "00:17",
+          "Le détour"
+        ],
+        [
+          "00:32",
+          "La règle : AC + CB ≥ AB"
+        ],
+        [
+          "00:42",
+          "Quand est-ce égal ?"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Le piège"
+        ],
+        [
+          "01:45",
+          "Question 2"
+        ],
+        [
+          "02:23",
+          "À toi de jouer"
+        ],
+        [
+          "02:39",
+          "Correction"
+        ],
+        [
+          "02:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "inégalité triangulaire",
+        "plus court chemin",
+        "AC + CB ≥ AB",
+        "ligne droite",
+        "segment",
+        "livreur",
+        "vélo",
+        "distances",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "AC = 5 cm, CB = 7 cm et AB = 12 cm. Où est le point C ?",
+          "choix": [
+            "hors du segment [AB]",
+            "sur le segment [AB]",
+            "impossible à dire"
+          ],
+          "reponse": 1,
+          "explication": "5 + 7 = 12 : AC + CB = AB. Donc C est sur le segment."
+        },
+        {
+          "t": "01:45",
+          "question": "De A à B en ligne droite : 6 km. Par C, Malik fait 4 km puis 5 km. Combien de kilomètres en plus ?",
+          "choix": [
+            "9 km",
+            "1 km",
+            "3 km"
+          ],
+          "reponse": 2,
+          "explication": "Par C : 4 + 5 = 9 km. 9 − 6 = 3 km en plus."
+        }
+      ],
+      "centres": [
+        "transports",
+        "sport"
+      ]
+    },
+    {
+      "id": "6e-distance-inegalite-short",
+      "pas_avant": "2028-01-14",
+      "notionId": "distance_segment",
+      "microId": "distance_inegalite",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-distance-inegalite",
+      "fichier": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite-short.mp4",
+      "miniature": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite-short-miniature.png",
+      "titre": "30 m + 40 m : un raccourci plus court que 50 m ? — 6e #Shorts",
+      "accroche": "Le goûter de Ti Margo est à 50 m, tout droit. Mais il connaît un raccourci : 30 m jusqu'à l'arbre, puis 40 m jusqu'au goûter. 30 + 40… 70 m. Son raccourci est plus long ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : AC = 6 m et CB = 9 m. Quelle est la plus grande longueur possible pour AB ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_inegalite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #distance #6e",
+      "tags": [
+        "plus court chemin",
+        "inégalité triangulaire",
+        "ligne droite",
+        "raccourci",
+        "goûter",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "distances",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:17",
+          "question": "Le chemin par l'arbre peut-il être plus court que la ligne droite ?",
+          "choix": [
+            "non, jamais",
+            "oui, si l'arbre est loin",
+            "oui, quelquefois"
+          ],
+          "reponse": 0,
+          "explication": "La ligne droite est toujours le plus court chemin. 30 + 40 = 70 : c'est plus que 50."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "6e-distance-defi",
+      "pas_avant": "2028-01-15",
+      "notionId": "distance_segment",
+      "microId": "distance_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi.mp4",
+      "miniature": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi.png",
+      "titre": "Défis de distances : milieux emboîtés et points alignés — épisode 4 · Maths 6e",
+      "accroche": "Noah est télépilote de drone. Il filme un terrain de foot de A à B, et il place son drone au-dessus de points bien précis : des milieux dans des milieux.\n\nDans cette vidéo :\n• les milieux emboîtés : AB = 100 m, AM = 50 m, MN = 25 m, donc AN = 50 + 25 = 75 m\n• trois points alignés : la plus grande distance égale la somme des deux autres\n• un exemple : trois villages, Saint-Pierre, Le Tampon, Saint-Joseph : 12 + 25 = 37, pas 33 : pas alignés\n• le piège : N est le milieu de [MB], pas de [AB] : on avance étape par étape\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : AB = 80 m, M milieu de [AB], N milieu de [AM], P milieu de [NM] : combien mesure AP ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_defi&display=simple\n\n📐 Épisode 4 de la série Distances d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Défis de distances"
+        ],
+        [
+          "00:17",
+          "Des milieux emboîtés"
+        ],
+        [
+          "00:34",
+          "Trois points alignés"
+        ],
+        [
+          "00:44",
+          "Un exemple : trois villages"
+        ],
+        [
+          "01:05",
+          "Question 1"
+        ],
+        [
+          "01:40",
+          "Le piège"
+        ],
+        [
+          "01:53",
+          "Question 2"
+        ],
+        [
+          "02:31",
+          "À toi de jouer"
+        ],
+        [
+          "02:49",
+          "Correction"
+        ],
+        [
+          "03:04",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "distances",
+        "milieux emboîtés",
+        "points alignés",
+        "milieu d'un segment",
+        "défi",
+        "drone",
+        "télépilote",
+        "distances",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:05",
+          "question": "AB = 20 cm. M est le milieu de [AB], N le milieu de [MB]. Combien mesure AN ?",
+          "choix": [
+            "10 cm",
+            "5 cm",
+            "15 cm"
+          ],
+          "reponse": 2,
+          "explication": "AM = 10 et MN = 5. AN = 10 + 5 = 15 cm."
+        },
+        {
+          "t": "01:53",
+          "question": "EF = 4 cm, FG = 6 cm et EG = 10 cm. Les points E, F et G sont-ils alignés ?",
+          "choix": [
+            "non, jamais",
+            "oui, F est sur le segment [EG]",
+            "on ne peut pas savoir"
+          ],
+          "reponse": 1,
+          "explication": "4 + 6 = 10 : EF + FG = EG. F est sur le segment [EG] : les trois points sont alignés."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sport"
+      ]
+    },
+    {
+      "id": "6e-distance-defi-short",
+      "pas_avant": "2028-01-15",
+      "notionId": "distance_segment",
+      "microId": "distance_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-distance-defi",
+      "fichier": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi-short.mp4",
+      "miniature": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi-short-miniature.png",
+      "titre": "Pont de 40 m : le milieu du milieu, c'est où ? — 6e #Shorts",
+      "accroche": "Ce pont mesure 40 m. Ti Margo avance jusqu'au milieu. Puis encore jusqu'au milieu de ce qui reste. Il est toujours à 20 m du début, non ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : Ti Margo fait encore un milieu de ce qui reste. À combien de mètres du début est-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #distance #6e",
+      "tags": [
+        "milieu d'un segment",
+        "milieux emboîtés",
+        "défi",
+        "pont",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "distances",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:18",
+          "question": "À combien de mètres du début du pont est Ti Margo ?",
+          "choix": [
+            "20 m",
+            "10 m",
+            "30 m"
+          ],
+          "reponse": 2,
+          "explication": "20 m jusqu'au milieu. Il en reste 20, la moitié fait 10. 20 + 10 = 30 m du début."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "transports"
+      ]
     }
   ]
 }

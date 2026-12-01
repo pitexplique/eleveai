@@ -21741,5 +21741,77 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce2&matiere=maths&notion=probleme&microId=ce2_probleme_defi&display=simple"
+ },
+ "6e-distance-definition": {
+  "fichier": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition.mp4",
+  "poster": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition.png",
+  "vignette": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition.vignette.webp",
+  "titre": "Droite, segment, longueur : (AB), [AB] et AB — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_definition&display=simple"
+ },
+ "6e-distance-definition-short": {
+  "fichier": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition-short.mp4",
+  "poster": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition-short-miniature.png",
+  "vignette": "6e/maths/distance/01-definition/eleveai-maths-6e-distance-definition-short-miniature.vignette.webp",
+  "titre": "Carte au trésor : (AB), [AB] ou AB ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_definition&display=simple"
+ },
+ "6e-distance-milieu": {
+  "fichier": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu.mp4",
+  "poster": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu.png",
+  "vignette": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu.vignette.webp",
+  "titre": "Le milieu d'un segment : sur le segment, et MA = MB — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_milieu&display=simple"
+ },
+ "6e-distance-milieu-short": {
+  "fichier": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu-short.mp4",
+  "poster": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu-short-miniature.png",
+  "vignette": "6e/maths/distance/02-milieu/eleveai-maths-6e-distance-milieu-short-miniature.vignette.webp",
+  "titre": "À 5 m de chacun : est-il au milieu ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_milieu&display=simple"
+ },
+ "6e-distance-inegalite": {
+  "fichier": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite.mp4",
+  "poster": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite.png",
+  "vignette": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite.vignette.webp",
+  "titre": "Le plus court chemin : AC + CB ≥ AB — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_inegalite&display=simple"
+ },
+ "6e-distance-inegalite-short": {
+  "fichier": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite-short.mp4",
+  "poster": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite-short-miniature.png",
+  "vignette": "6e/maths/distance/03-inegalite/eleveai-maths-6e-distance-inegalite-short-miniature.vignette.webp",
+  "titre": "30 m + 40 m : un raccourci plus court que 50 m ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_inegalite&display=simple"
+ },
+ "6e-distance-defi": {
+  "fichier": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi.mp4",
+  "poster": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi.png",
+  "vignette": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi.vignette.webp",
+  "titre": "Défis de distances : milieux emboîtés et points alignés — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_defi&display=simple"
+ },
+ "6e-distance-defi-short": {
+  "fichier": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi-short.mp4",
+  "poster": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi-short-miniature.png",
+  "vignette": "6e/maths/distance/04-defi/eleveai-maths-6e-distance-defi-short-miniature.vignette.webp",
+  "titre": "Pont de 40 m : le milieu du milieu, c'est où ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_defi&display=simple"
  }
 }
