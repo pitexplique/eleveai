@@ -1,0 +1,519 @@
+# Série « Limites de fonctions » — terminale spé
+
+> **État au 01/12/2026, ~17:00 : l'écriture n'a pas commencé.** 0 socle, 0 épisode,
+> 0 WAV, 0 planche, 0 rendu. Rien n'est poussé.
+>
+> ⭐⭐⭐ **LIS D'ABORD `manim/REPRISE-derivation-terminale.md`** — la série livrée le
+> jour même, 16 vidéos, méthode complète et éprouvée. Son § 10.2 porte les interdits,
+> son § 12.1bis les **quatre causes** des défauts visuels, son § 14 la règle des
+> étalons, son § 12.0 la trouvaille qui change tout (la planche de contact rate deux
+> écrans par paysage **par construction**). ⛔ Cette note-ci ne les recopie pas en
+> entier : elle dit ce qui est PROPRE aux limites.
+>
+> ⭐ Puis le § 4 (le manifeste des 12), le § 5 (le socle et ses objets neufs), le § 10
+> (le mandat, les interdits, la relève à 65 %).
+
+---
+
+## 1. Le trou, mesuré — et c'est lui qui a choisi ce chantier
+
+En terminale spé, **147 micro-compétences existent, 91 ont une vidéo**, et **55 renvois
+de remédiation tombent dans le vide** : quand un élève échoue, le coach le renvoie vers
+un prérequis qui n'a rien à lui montrer.
+
+`limite_fonction` concentre **11 de ces 55 renvois pour seulement 6 micros à produire** —
+le meilleur rendement du programme, presque le double de n'importe quelle autre notion.
+
+| micro | renvois qui tombent dedans |
+|---|---|
+| `limite_fonction_operations` | **4** |
+| `limite_fonction_point` | **3** |
+| `limite_fonction_asymptote` | **2** |
+| les deux autres | 1 + 1 |
+
+⭐ `limite_suite` a déjà ses 12 vidéos ; `limite_fonction` n'en a **aucune**, alors
+qu'elle est prérequis de l'étude d'asymptotes, de la continuité, et de `ln_limite`
+livré le matin même.
+
+⭐ **L'ordre d'arbitrage si le temps manque : E2 (`operations`), E4 (`point`), E5
+(`asymptote`) d'abord.** Les trois plus demandés en remédiation.
+
+---
+
+## 2. Le patron à suivre, et il est à côté
+
+`manim/scripts/terminale/der_formules.py` (604 l.) est **la forme exacte d'un épisode
+qui marche** : son bandeau, sa table `Q04`/`Q07`, ses 15 méthodes d'écran, ses ancres.
+`der_formules_short.py` (151 l.) est celle d'un short. ⛔ On les LIT, on ne les importe
+pas, on ne les modifie pas : ils servent une série en production depuis cet après-midi.
+
+L'ordre des 6 épisodes **est lu** dans
+`lib/tutor-v4/knowledge/maths/terminale-spe/microSkills.ts`, où chaque micro déclare son
+prérequis — ce n'est pas un choix de style :
+
+```
+limite_fonction_reference → limite_fonction_operations → limite_fonction_infini
+                                                       → limite_fonction_point
+limite_fonction_asymptote ← (infini ET point)          → limite_fonction_defi
+```
+
+---
+
+## 3. Les règles qui ne se discutent pas
+
+1. ⛔⛔ **TROIS propositions par question, jamais quatre.** `q_tete` boucle sur
+   `zip("ABC", choix)` et **`zip` tronque en silence** : une quatrième carte ne serait
+   jamais affichée et rien ne le dirait. `q_montrer_choix` va de même chercher
+   `"A : "`, `"B : "`, `"C : "` dans le texte de la voix.
+2. ⭐⭐ **≤ 2,6 mots/s de temps de lecture par bloc, visé DÈS L'ÉCRITURE.** La
+   dérivation y est arrivée avant son premier rendu ; le logarithme a coûté **six
+   épisodes refaits en HD**. ⛔ Le seuil de l'outil est 3,0 : entre 2,6 et 3,0 il
+   affiche un ✅ sur un bloc hors règle. **La conformité se lit sur le CHIFFRE, pas
+   sur la pastille.**
+3. ⛔⛔ **On allonge le temps, on ne raccourcit JAMAIS le texte.** 616 mots coupés un
+   matin ont fait disparaître le domaine `]0 ; +∞[` de l'**énoncé** d'une question, et
+   aucun instrument ne l'a vu.
+4. ⛔ **`≤` et `≥`** (U+2264 / U+2265). `⩽` et `⩾` (U+2A7D / U+2A7E) sortent en carré
+   vide ; le socle les REFUSE. ⚠️ `≠`, `∞`, `ℝ`, `√`, `⟹` sont vérifiés bons.
+5. ⭐ **Les titres sont des questions concrètes**, ancrées dans le réel, et chacun passe
+   le contre-contrôle « le titre ne contient pas la réponse d'une question de
+   l'épisode » (§ 4.3). L'accroche paraît à l'écran vers 8 s.
+6. ⭐ **`RESPIRATION = 0.7` est gardée telle quelle** — décision de Frédéric du 30/11,
+   sur une mesure (108 écrans sur 126 se fermaient entre 0,2 et 0,6 s après la dernière
+   syllabe). ⛔ Ce n'est pas un réglage à ajuster.
+7. ⛔ **Les entiers en chiffres, les fractions en MOTS dans la voix** : l'écran écrit
+   `1/2`, la voix dit « un demi ». ⚠️ Et pour cette série : l'écran écrit `+∞`, la voix
+   dit « plus l'infini » ; l'écran écrit `x → 2⁺`, la voix dit « x tend vers 2 par
+   valeurs supérieures ».
+8. ⭐ **Les chapitres de réponse nomment le GESTE, jamais le verdict** : ils partent
+   verbatim dans la description YouTube, et « Réponse : 3 » se lirait sans ouvrir la
+   vidéo.
+9. ⭐ **`02-idee` traite un AUTRE cas que `04-question` et que `07-question`**, et **le
+   paysage ne rejoue jamais l'exemple de son short**. ⛔ Aucun instrument ne le voit :
+   table de contrôle au § 4.4.
+
+---
+
+## 4. LE MANIFESTE DES 12 VIDÉOS
+
+### 4.1 La décision de visuel, prise AVANT le premier épisode
+
+⭐⭐ **CE QUE LA SÉRIE DOIT FAIRE COMPRENDRE : une limite n'est pas une valeur que la
+fonction PREND, c'est la direction où elle VA — et ça se lit en MARCHANT sur la
+courbe.** Tant que l'élève n'a pas vu un point marcher sur la courbe et une hauteur
+s'approcher d'un niveau sans l'atteindre, « lim f(x) = 3 » n'est qu'une notation.
+
+D'où les **trois objets centraux du socle**, et ils tiennent les six épisodes :
+
+| l'objet | ce qu'il montre |
+|---|---|
+| ⭐⭐ `g_marcheur` | **le geste de la série** : un point violet marche sur la courbe, ses deux pointillés lisent où va x (en abscisse) et où va f(x) (en ordonnée) |
+| ⭐⭐ `g_couloir` | **le couloir ambre** : la bande y = L ± e que la courbe finit par ne plus quitter. C'est « la limite est L », vue — et c'est l'asymptote horizontale de E5 |
+| ⭐⭐ `g_mur` | **le mur ambre** : la verticale x = a le long de laquelle la courbe s'envole. C'est « la limite est infinie en a », vue — et c'est l'asymptote verticale |
+
+C'est l'équivalent, pour ce chapitre, du MIROIR du logarithme et du TRIANGLE DE PENTE de
+la dérivation : un seul geste visuel, repris d'un épisode à l'autre avec une marche de
+plus à chaque fois.
+
+**LE CODE COULEUR, et il tient les douze vidéos :**
+
+| couleur | ce qu'elle porte |
+|---|---|
+| bleu (`BLEU_CALCUL`) | la courbe de f — ce qu'on observe |
+| **ambre** (`ORANGE_RETENUE`) | **la LIMITE, vue** : le couloir, la droite y = L, le mur x = a |
+| violet (`VIOLET_ACCENT`) | **le marcheur** — le x qui avance, et le trajet qu'il fait |
+| vert (`VERT_OK`) | le résultat juste |
+| rouge (`ROUGE_ERREUR`) | **la forme indéterminée**, et le piège |
+| gris pointillé | les lectures (projections, niveaux) |
+
+⛔ **ET LA DÉCISION QUI VA AVEC, écrite une fois pour toutes : ce socle n'impose PAS
+l'orthonormalité**, pour la même raison que celui de la dérivation : le propos est une
+DIRECTION, pas un angle. ⚠️ La contrepartie est absolue : **la série ne dit JAMAIS
+« la courbe devient horizontale », ni « regarde l'angle ».** Elle dit toujours « elle ne
+quitte plus le couloir », et elle montre le couloir.
+
+⚠️⚠️ **ET UNE SECONDE DÉCISION, PROPRE AUX LIMITES, qui évite la faute de maths la plus
+fréquente du chapitre** : une courbe **peut couper son asymptote**. ⛔ Donc aucun écran
+ne dit « elle s'en approche sans jamais la toucher » comme une règle : E5 `06-piege` le
+montre explicitement sur une courbe qui la traverse. **Le couloir se referme, il
+n'interdit rien.**
+
+### 4.2 Le gabarit — 15 clips pour un paysage, 6 pour un short
+
+**Paysage** (16:9, ceinture VERTE) : `00-garde` · `01-situation` · `02-idee` ·
+`03-theoreme` · `04-question` · `04b-reponse` · `05-appliquer` · `06-piege` ·
+`07-question` · `07b-reponse` · `08-rediger` · `09-defi` · `09b-correction` ·
+`10-finale` · `11-abonne`.
+
+**Short** (9:16, 1080×1920, ceinture BLANCHE) : `00-accroche` · `01-image` ·
+`02-question` · `02b-reponse` · `03-commentaire` · `04-abonne`.
+
+⭐ **Trois lignes de question à l'écran au MAXIMUM** — à quatre, le bas des cartes
+descend sur Ti Margo et lui coupe la tête.
+⭐ **La question dit à l'écran exactement ce que la voix dit, mot pour mot.**
+⭐ Un `04-question` finit par « Mets pause, et choisis ! », un `09-defi` par « Mets
+pause, et cherche ! » : c'est sur ces mots que l'écran bascule.
+
+### 4.3 Les six titres, les six accroches, et leur contre-contrôle
+
+| | micro | titre (la question concrète) | accroche (vers 8 s) | centre d'intérêt |
+|---|---|---|---|---|
+| **E1** | `limite_fonction_reference` | **« Il arrive encore des invités : quelle taille fait ta part ? »** | six courbes, six destinations | `cuisine` |
+| **E2** | `limite_fonction_operations` | **« Deux compteurs s'emballent : le score aussi ? »** | deux limites connues, et une somme qui résiste | `jeux-video` |
+| **E3** | `limite_fonction_infini` | **« La sonde s'éloigne : son signal arrive-t-il encore ? »** | très loin, un seul terme commande | `espace` |
+| **E4** | `limite_fonction_point` | **« Le robinet goutte à goutte : combien de temps pour remplir ? »** | un trou dans le domaine, et deux côtés | `nature-ecologie` |
+| **E5** | `limite_fonction_asymptote` | **« La batterie se charge : atteindra-t-elle vraiment 100 % ? »** | une droite que la courbe ne quitte plus | `technologie-ia` |
+| **E6** | `limite_fonction_defi` | **« Combien de poissons le lagon peut-il nourrir ? »** | un exercice de bac, du début à la fin | `animaux` |
+
+**LE CONTRE-CONTRÔLE, fait un par un** — aucun titre ni aucune accroche ne contient la
+réponse d'une des deux questions-pauses de son épisode :
+
+| | réponse de `04` | réponse de `07` | le titre les contient-il ? | l'accroche ? |
+|---|---|---|---|---|
+| E1 | `+∞` (pour √x) | `0` (pour eˣ en −∞) | non | non — ⚠️ « une part qui rétrécit vers zéro » écarté : il donnait `0` |
+| E2 | `+∞` | `+∞` | non | non — ⚠️ « quand ∞ − ∞ ne vaut pas 0 » écarté : c'est la réponse de `06-piege`, et l'accroche annonçait le geste |
+| E3 | `3` | `2` | non | non |
+| E4 | `+∞` | `−∞` | non | non — ⚠️ « plus le débit est faible, plus c'est long » écarté : il donnait l'idée de `02` trop tôt |
+| E5 | `y = 2` | `x = 3` | non | non |
+| E6 | `les limites aux bornes, puis l'asymptote` | `500` | non | non — ⚠️ « un plafond que le lagon ne dépasse pas » écarté : `500` est la réponse de `07`, et « plafond » la nomme |
+
+### 4.4 Les cas traités, écran par écran — ⛔ AUCUN INSTRUMENT NE LE VÉRIFIE
+
+Règle : `02-idee` traite un AUTRE cas que `04` et que `07`, et le paysage ne rejoue
+jamais l'exemple de son short.
+
+| | `02-idee` | `04-question` | `05-appliquer` | `06-piege` | `07-question` | `09-defi` | le short |
+|---|---|---|---|---|---|---|---|
+| **E1** | `1/x` en +∞ : la part de gâteau, 1 puis 2 puis 5 puis 20 invités → 0, le couloir | lim `√x` en +∞ | `eˣ` en +∞, et `ln x` en +∞ | ⛔ `ln x` en 0⁺ vaut **−∞**, pas 0 ; et `1/x` en 0⁻ vaut −∞ | lim `eˣ` en −∞ | `x³` en −∞ ; `√x + 1/x` en +∞ | `1/x²` en +∞ ; et la question : lim `x²` en −∞ |
+| **E2** | la SOMME : `x² + 3` en +∞, puis le produit, puis le quotient | lim `x² + 1/x` en +∞ | `(3 − 1/x)(2 + x)` en +∞ | ⛔⛔ **∞ − ∞** : `x² − x` en +∞ ne vaut **pas 0** — on factorise `x(x − 1)` | lim `x − √x` en +∞ | `(1/x) × x²` en +∞ ; `(x + 1)(1/x − 2)` en +∞ | `x² − 3x` en +∞ ; et la question : lim `2 + 1/x` en +∞ |
+| **E3** | le signal en `1/d²` → 0 ; puis `(2x + 1)/x` en +∞ | lim `(3x² − x)/(x² + 1)` en +∞ | `(5x + 2)/(x² − 1)` en +∞ | ⛔ `(x² + 1)/(x + 1)` en +∞ vaut **+∞**, pas 1 : les degrés diffèrent | lim `(2x + 3)/(x − 4)` en −∞ | `(x² − 4x)/(2x² + 1)` en −∞ ; `eˣ/x²` en +∞ | `(4x − 1)/(2x + 5)` en +∞ ; et la question : lim `3/x + 7` en +∞ |
+| **E4** | `t(d) = 120/d` quand d → 0⁺ : le MUR | lim `1/(x − 2)²` quand x → 2 | `1/(x − 2)` à gauche puis à droite de 2 | ⛔⛔ **0/0** : `(x² − 4)/(x − 2)` en 2 vaut **4**, pas l'infini — on factorise | lim `3/(x − 1)` quand x → 1⁻ | `(x² − 9)/(x − 3)` en 3 ; `1/(x + 1)` en −1⁺ et −1⁻ | `2/(x − 5)²` en 5 ; et la question : lim `1/(x − 4)` en 4⁺ |
+| **E5** | `C(t) = 100 − 80e^(−0,4t)` : le couloir se referme sur y = 100 | l'asymptote horizontale de `2 + 1/x` | les DEUX asymptotes de `(3x + 1)/(x − 1)` | ⛔⛔ une courbe **PEUT couper** son asymptote : `2 + (sin x)/x` la traverse ; et un 0/0 ne donne **pas** d'asymptote verticale | l'asymptote verticale de `5/(x − 3)` | les deux asymptotes de `(2x − 1)/(x + 2)` | l'asymptote horizontale de `(x + 2)/(x + 1)` |
+| **E6** | `N(t) = 500t/(t + 4)` : le lagon, la lecture du graphe | quelles étapes pour cet exercice | les limites aux bornes de N | ⛔ « N(t) < 500 pour tout t » ne se LIT pas sur le graphe : ça se démontre | lim `N(t)` en +∞ | l'exercice entier sur `g(t) = 300 + 200e^(−0,2t)` | lire une asymptote sur un graphe donné |
+
+### 4.5 ⭐ La place de la bonne réponse
+
+⛔ **Elle n'est pas tirée au sort, elle est RÉPARTIE À LA MAIN et comptée** — une place
+tirée à chaque écriture donne, sur 18 questions, des paquets que l'élève sent.
+
+| | `04` | `07` | | short |
+|---|---|---|---|---|
+| E1 | **B** | **A** | S1 | **C** |
+| E2 | **A** | **C** | S2 | **B** |
+| E3 | **B** | **C** | S3 | **A** |
+| E4 | **C** | **B** | S4 | **A** |
+| E5 | **A** | **B** | S5 | **C** |
+| E6 | **C** | **A** | S6 | **B** |
+
+**Compte attendu : A = 6 · B = 6 · C = 6**, sur 18 questions.
+⛔⛔ **CE COMPTE N'EST PAS UNE MESURE TANT QUE LES 18 QUESTIONS N'EXISTENT PAS.** Il
+devient un constat le jour où `controler-maths-limites.py` les a toutes lues, et son
+rapport doit dire **combien de questions il a trouvées** à côté du compte — jamais le
+compte seul. C'est la faute que la série voisine a écrite puis corrigée (son § 4.5).
+
+### 4.6 ⭐ La devinabilité par la LONGUEUR
+
+Le piège : si la bonne réponse est systématiquement la plus longue, l'élève gagne sans
+rien savoir. ⭐ **Dans cette série la bonne réponse est, presque partout, la PLUS
+COURTE** (`+∞`, `3`, `0`, `y = 2`) — parce que les deux leurres portent leur **fausse
+justification**, celle qu'un élève écrit vraiment :
+« 0, parce que la racine écrase » · « 1, parce que les deux sont de même degré » ·
+« 0, l'un annule l'autre » · « 1, parce que e⁰ = 1 ».
+⭐ Un leurre qui porte sa raison est un meilleur leurre **et** il est plus long que la
+bonne réponse.
+⛔ Et ce que la mesure ne voit pas : elle compte des caractères, pas de la plausibilité.
+Un leurre court et absurde reste un mauvais leurre même quand la longueur est bonne.
+
+---
+
+## 5. Le socle — ⛔⛔ RECOPIÉ, JAMAIS IMPORTÉ
+
+Deux fichiers, **recopiés** de `der_ecrans.py` (1 216 l.) et `der_ecrans_short.py`
+(441 l.) :
+
+| fichier | ce qu'il est |
+|---|---|
+| `manim/scripts/terminale/lim_ecrans.py` | le socle des 6 paysages, classe `EcransLim` |
+| `manim/scripts/terminale/lim_ecrans_short.py` | le socle des 6 shorts, classe `EcransLimShort` |
+
+⛔⛔ **POURQUOI RECOPIÉS :** `der_ecrans.py` sert les seize épisodes de la dérivation,
+**rendus en HD cet après-midi**. Un rendu lit son socle **à l'import** : modifier
+celui-là changerait ce que servent seize vidéos, **sans un mot**. Même raison pour
+`ln_ecrans*`, `trigo_ecrans*`, `analyse_*`, `espace_*`.
+
+**Ce qui est JETÉ** (un socle qui garde ce qu'il ne sert pas ment sur ce qu'il fait) :
+toute la boîte de la DÉRIVÉE — `g_fp`, `g_tangente`, `g_secante`, `g_triangle_pente`,
+`_g_bornes_droite`, `rect_produit`, `chaine`.
+⚠️ **GARDÉS** : `graphe`, `plan_axes`, `courbe`, `g_etiq_courbe`, `_g_etiq`, `g_pt`,
+`g_pt_nomme`, `g_valeur_axe`, `g_frontiere`, `g_effacer`, `bande`, `niveau`,
+`pointilles`, `tab_variations`, toute la colonne de texte, toute la machinerie de
+question (`q_tete`, `carte_choix`, `q_pause`, `q_reponse`, `q_montrer_choix`), les
+ancres (`au_mot`, `au_fin`, `au_pos`, `t_pos`), `RESPIRATION`, `GLYPHES_INTERDITS`.
+
+### 5.1 Ce qui est NEUF — et les signatures sont décidées ici, pas par la fille
+
+| méthode | ce qu'elle fait, et le garde-fou qu'elle porte |
+|---|---|
+| ⭐⭐ `g_marcheur(G, xs, color=VIOLET_ACCENT, lire=True)` | **le geste de la série.** `xs` est la LISTE des abscisses successives ; rend un objet adressable (`M.pt`, `M.proj_x`, `M.proj_y`, `M.etiq_x`, `M.etiq_y`) et une méthode `M.vers(x)` qui rend les animations du pas suivant. ⛔ Les deux valeurs lues sont posées par `_g_etiq`, jamais à la main |
+| ⭐⭐ `g_couloir(G, L, demi, color=ORANGE_RETENUE, depuis=None)` | la bande y = L ± `demi` **plus** la droite y = L. `depuis=x0` ne dessine la bande qu'à droite de x0 — c'est ce qui fait voir « à partir d'un moment, elle ne la quitte plus ». ⛔⛔ Garde `HORS-FENETRE` : si L ± demi sort de la fenêtre, on CRIE avec la valeur |
+| ⭐⭐ `g_mur(G, a, color=ORANGE_RETENUE, pointille=True)` | la verticale x = a, l'asymptote verticale. ⛔ Garde : si `a` est hors de `G.xr`, on crie — un mur hors fenêtre est un mur invisible |
+| ⭐ `g_fleche_infini(G, axe, sens)` | la flèche « on continue » au bout d'un axe, pour dire « et ça ne s'arrête pas ». ⚠️ Bornée au cadre |
+| ⭐ `tab_limites(familles, y=0.0)` | la table des opérations de E2 : les cases ordinaires en blanc, **les quatre formes indéterminées en `ROUGE_ERREUR`**. ⚠️ Largeur bornée et MESURÉE, jamais devinée |
+
+### 5.2 ⛔⛔ LES QUATRE CAUSES DE LA SÉRIE VOISINE SONT DES RÈGLES ICI — ET DEUX SE CORRIGENT DANS LE SOCLE
+
+Le § 12.1bis de `REPRISE-derivation-terminale.md` nomme les quatre causes des 12 défauts
+visuels de la dérivation. ⭐⭐ **La dérivation n'a pu en corriger aucune dans son socle**
+(seize planches déjà regardées auraient été périmées). **Ici le socle est neuf : c'est
+le jour où il rouvre.**
+
+1. ⛔⛔ **RÈGLE 1 — UN OBJET HORS REGISTRE RESTE À L'ÉCRAN.** Chez la dérivation,
+   `g_tangente()` et consorts rendaient un mobject et ne l'inscrivaient nulle part ;
+   `g_effacer(G)` ne connaît que `G.ax`, `G.etiq`, `G.courbes`, `G.etiquettes`. Deux
+   défauts sur douze viennent de là. ⭐⭐ **ICI : `g_marcheur`, `g_couloir`, `g_mur` et
+   `g_fleche_infini` s'inscrivent ELLES-MÊMES** dans `G.courbes`, dans le socle. ⛔ Pas
+   un `FadeOut` ajouté à la main dans un épisode : « un contournement par épisode est un
+   contournement qu'un épisode oubliera ».
+2. ⛔⛔ **RÈGLE 2 — UN ÉCRAN DE RÉPONSE HÉRITE DE SA QUESTION, FIGURE COMPRISE.** Un
+   `b-reponse` ne fait jamais de `clear()` (voulu : il garde les cartes), donc il garde
+   aussi tout ce que la question a posé à gauche. ⭐ **La règle d'écriture, sans
+   exception : une `question_*()` REND ses objets à son appelant**
+   (`return cartes, pause, rebours, fig_q`), et la réponse les efface avant de tracer.
+   ⚠️ Vérification sans rendre : tout objet ajouté dans un `question_*()` hors d'un `G`
+   doit apparaître dans son `return`.
+3. ⛔⛔ **RÈGLE 3 — PAS UNE COTE EN DUR DANS UN `reponse_*()`.** Six des douze défauts
+   venaient d'un nombre écrit à la main là où il fallait interroger le mobject que le
+   socle venait de poser. ⭐ La forme juste, et elle tient en deux lignes :
+   `bas = min(float(c.get_bottom()[1]) for c in cartes)` ·
+   `xm = min(float(c.get_left()[0]) for c in cartes) - 0.25`.
+   ⛔⛔ Et **un commentaire qui annonce une mesure sans la faire coûte plus cher qu'un
+   silence** : trois shorts de la dérivation portaient « sa cote est mesurée sur la pile
+   de cartes de ce short » — elle ne l'était pas, et la phrase a dispensé trois lecteurs
+   de vérifier.
+4. ⛔⛔ **RÈGLE 4 — DEUX OBJETS CHACUN DANS LE CADRE.** `BORDS=1` surveille ce qui
+   dépasse, `RECOUVREMENT` ne compare que des **blocs de texte entre eux** : un texte
+   posé sur une figure, ou un tableau posé sur une courbe, n'est vu par **personne**.
+   ⭐ **Il n'y a pas de remède automatique, et c'est le point : la seule mesure qui voit
+   la règle 4 est l'œil sur les 126 écrans.** Les trois autres se vérifient en lisant le
+   code, sans rendre.
+5. ⚠️ **La cinquième, mineure** : le garde `BAS` vit dans `sous()`. Un bloc qui ne passe
+   pas par `sous()` — **tous ceux des shorts** — n'est jamais mesuré, et `BAS` rend 0.
+
+### 5.3 ⭐ Et la correction de cadre que le socle short apporte, à GARDER en recopiant
+
+`ln_ecrans_short.py` faisait `_dans_cadre = EcransLn._dans_cadre`, dont les bornes
+`±7,1 / ±4,0` sont celles du **16:9** : en 9:16 la marge utile s'arrête à **x = ±2,115**,
+donc une étiquette à x = 3 passait le test « dans le cadre » tout en étant **hors de
+l'image**, et un SVG coupe ce qui dépasse sans un mot.
+⭐ `der_ecrans_short.py` le réécrit sur `bord_x` / `bord_y`, qui lisent le cadre réel.
+⛔ **Recopier cette version-là**, et vérifier qu'elle est bien là après la copie.
+
+---
+
+## 6. Les instruments — ⛔ TOUS RECOPIÉS, AUCUN IMPORTÉ
+
+Treize outils de la dérivation se recopient en `*-limites*`. ⛔ La convention de
+terminale est de recopier, jamais de modifier l'outil d'une série déjà servie.
+
+| l'outil de la dérivation | ce qu'il devient | ce qui change |
+|---|---|---|
+| `dry-derivation.sh` | `dry-limites.sh` | la table des 12 couples, `media-lim`, les tags `e1..e6`/`s1..s6`, `SOURCES_FAMILLES` → `lim_*` |
+| `etalon-dry-derivation.sh` | `etalon-dry-limites.sh` | ⛔ doit rendre **34/34** ou mieux, et **`essai_incr`** se garde (§ 7, règle 4) |
+| `temps-de-lecture-derivation.py` | `temps-de-lecture-limites.py` | les voix `terminale-lim-*` |
+| `ancres-derivation.py` | `ancres-limites.py` | idem |
+| `ordre-ancres-derivation.py` | `ordre-ancres-limites.py` | ⛔ sa table `LUS_ET_CLOS` repart **VIDE** |
+| `verifier-marques-derivation.py` | `verifier-marques-limites.py` | idem |
+| `fraicheur-derivation.py` | `fraicheur-limites.py` | idem |
+| `controler-maths-derivation.py` | `controler-maths-limites.py` | ⛔ sa table `VALEURS_VOIX` repart **VIDE**, et son rapport dit **combien de fichiers sur 12** elle couvre |
+| `controler-hd-derivation.py` | `controler-hd-limites.py` | idem |
+| `planches-derivation.sh` | `planches-limites.sh` | avec sa **quatrième garde** (l'extraction des écrans de question) |
+| ⭐⭐ `ecrans-derivation.sh` | `ecrans-limites.sh` | **l'outil le plus important du lot** (§ 7) |
+| `hd-derivation.sh` | `hd-limites.sh` | ⛔ le verrou `%TEMP%/eleveai-rendu-hd.lock` est **partagé** : on n'y touche pas |
+| `voix-derivation-tous-les-wav.sh` | `voix-limites-tous-les-wav.sh` | ⛔⛔ **`-Debit -6` AUX DEUX ÉTAPES** |
+
+**La commande de dry run :**
+
+```
+bash manim/poste2/dry-limites.sh            # les douze
+bash manim/poste2/dry-limites.sh paysages   # les 6
+bash manim/poste2/dry-limites.sh shorts     # les 6
+bash manim/poste2/dry-limites.sh e4         # un seul, par son TAG
+bash manim/poste2/dry-limites.sh --familles # les familles émises vs la table
+RELIRE=1 bash manim/poste2/dry-limites.sh   # recompter sans relancer Manim
+```
+
+⛔⛔ **Le `--media_dir` est `manim/scripts/terminale/media-lim`**, et il n'est partagé
+avec aucune autre série : deux Manim dans le même `media_dir` corrompent le cache
+texte→SVG (`ParseError: no element found`) et l'épisode sort à 5 écrans sur 15 — un
+échec franc qu'on prend pour un défaut du code. ⭐ Vrai **entre séries**, ⛔ **faux à
+l'intérieur** d'une série : un seul Manim à la fois par `media_dir`, et le palliatif
+`MEDIA_SUFFIXE=-a` / `-b` ne sert QUE pendant l'écriture.
+
+---
+
+## 7. ⭐⭐⭐ LA LEÇON QUI VAUT PLUS QUE LA SÉRIE : ON NE REGARDAIT QUE 12 À 14 ÉCRANS SUR 15
+
+`scripts/planche-video.py` garde la dernière image de chaque écran et détecte la coupure
+sur la chute de pixels d'un `clear()`. Or :
+
+1. ⛔⛔ **un écran de QUESTION n'est jamais effacé avant sa réponse** — la réponse hérite
+   de sa figure, c'est le principe de ces épisodes. Les deux sont vus comme **UN SEUL**,
+   et l'image gardée est celle de la **RÉPONSE** : l'énoncé et ses trois propositions ne
+   paraissent sur **aucune planche**. **−2 par paysage, −1 par short**, systématiquement ;
+2. ⛔ **et l'écart n'est pas constant** : 12, 13 ou 14 écrans là où il y en a 15, 5 ou 6
+   là où il y en a 6. Un `clear()` partiel coupe en trop, un fondu lent ne coupe pas
+   assez.
+
+⭐⭐ **Une planche de contact ne prouve pas qu'on a vu les écrans. Elle prouve qu'on a vu
+ceux qu'un seuil de luminance a bien voulu couper.** Et elle a l'air complète : rien, sur
+l'image, ne dit qu'il en manque deux.
+
+⭐ **Le remède n'est pas de régler le seuil** — un meilleur seuil reste une devinette.
+`ecrans-limites.sh` (recopié de `ecrans-derivation.sh`) prend la liste des écrans **dans
+le JOURNAL du dry run**, qui la connaît, et en extrait **un par un à l'image pleine**. Il
+refuse si le MP4 **ou le journal** est plus vieux que le script, et il dit **combien
+d'images sur combien d'écrans attendus**.
+
+**Sur la dérivation, c'est lui qui a sorti 12 défauts visuels sur 10 épisodes que
+quatorze familles de marqueurs rendaient à zéro.**
+
+⛔⛔ **ET LE COMPTE D'ÉCRANS DE CETTE SÉRIE EST 126, PAS 72.** Le brief de départ disait
+« les 72 écrans » : **6 × 15 = 90 écrans de paysage + 6 × 6 = 36 écrans de short = 126**.
+⭐ Le chiffre est recompté ici parce qu'un dénominateur faux rend tous les « n sur n »
+faux sans qu'aucun instrument ne le dise — et c'est la faute que cette note reproche
+partout ailleurs. Signalé au chef.
+
+### ⭐⭐ Les quatre règles de mesure qui encadrent tout le reste
+
+1. ⛔⛔ **Un instrument dit toujours COMBIEN il a regardé** — écrans lus sur écrans
+   listés, familles lues sur familles émises, blocs mesurés sur blocs écrits. **Un zéro
+   sans son compte ne vaut rien**, et un `|| echo 0` transforme une panne en
+   acquittement.
+2. ⛔⛔ **Un garde conditionné à une donnée absente rend un zéro qui ressemble à une
+   bonne nouvelle.** `AUDIT-AVANCE`, `RETARD` et `au_pos` sont **muets par
+   construction** tant qu'il n'y a pas de marques : leurs zéros ne valent **rien** avant
+   les WAV. Le signe à chercher : un `print` derrière un `if` dont la condition n'est
+   jamais vraie dans l'état du jour.
+3. ⭐⭐ **Un repère ne se transporte pas sans être remis à l'épreuve.** ⛔ **Écris ta
+   prédiction dans un fichier AVANT de mesurer** (`manim/poste2/.prediction-*.txt`) :
+   après coup, un chiffre semble toujours normal. Les repères connus viennent d'une
+   AUTRE série, donc ils sont des **prédictions**, pas des faits :
+   · rendu HD ≈ **1,00 min de machine par min de vidéo** ;
+   · queue audio **+2,05 à +2,07 s** en paysage, **+1,65 à +1,67 s** en short ;
+   · écart `-ql`/HD ≈ **0,022 s par écran, ± 0,08 s** (⛔ la DISPERSION est absolue :
+     elle ne se contracte pas quand la vidéo raccourcit — repère déjà corrigé une fois
+     par la mesure).
+4. ⭐⭐ **Un étalon ne se sert JAMAIS d'une série vivante comme cas de test** (§ 14 de
+   la note voisine, payé quatre fois le 01/12). Il **FABRIQUE** sa faute, à partir de
+   l'état du jour. Le test : *« si quelqu'un répare le défaut sur lequel ce cas
+   s'appuie, que dit mon étalon ? »* — « il reste vert » et « il devient rouge » sont
+   tous les deux mauvais ; « il ne peut pas être réparé, je le fabrique » est le bon.
+
+---
+
+## 8. ⛔ CE QUI N'EXISTE PAS, ET QU'IL NE FAUT PAS CROIRE FAIT
+
+- **0 socle, 0 épisode écrit, 0 WAV, 0 marque, 0 planche, 0 écran regardé, 0 HD.**
+- **0 fichier sur R2, 0 clé dans `lib/videos/videos-r2.json`, 0 ligne dans
+  `notion_ressources`, rien sur YouTube.**
+- **Rien n'est poussé.** Tout est sur `poste2`, en local.
+
+---
+
+## 9. L'ÉTAT EXACT — ⭐⭐ COMMENCE PAR ICI
+
+> ⚠️ Cette section est tenue au fil de l'eau. Les chiffres sont **mesurés sur l'état
+> final**, jamais repris d'un journal de travail, et chacun porte **sa portée et son
+> mode**.
+
+| ce qu'on mesure | le chiffre | sur combien |
+|---|---|---|
+| socles recopiés | ⏳ 0 | 2 |
+| outils recopiés | ⏳ 0 | 13 |
+| épisodes écrits | ⏳ 0 | 12 |
+| WAV | ⏳ 0 | **126 clips** (6 × 15 + 6 × 6) |
+| fichiers de marques | ⏳ 0 | 12 |
+| planches `-ql` | ⏳ 0 | 12 |
+| écrans regardés à l'image | ⏳ 0 | **126** |
+| HD | ⏳ 0 | 12 |
+
+---
+
+## 10. LE MANDAT, ET LES INTERDITS À DONNER EN ENTIER À CHAQUE FILLE
+
+Cette série va **de bout en bout** : écriture → les 12 WAV et leurs marques → contrôle
+des marques étalonné → 12 planches `-ql` → **les 126 écrans regardés un par un à
+l'image** → 12 HD un par un. Puis on prévient le chef : **la mise en ligne est sa
+chaîne, et elle part sur la parole de Frédéric.**
+
+⭐⭐ **Chaque étape est une SESSION FILLE**, avec un territoire de fichiers nommé et une
+définition de « fini » qui lui est propre. **Celle qui tient cette note est le point de
+passage** : les faits des filles montent à elle, ses décisions descendent, et c'est elle
+qui rapporte au chef.
+
+### 10.1 LES INTERDITS — ⛔ À DONNER EN ENTIER À CHAQUE FILLE, ELLE NE LES DEVINE PAS
+
+1. ⛔ **Rien en ligne, rien de poussé.** Aucun `git push`, rien sur R2, aucune clé dans
+   `lib/videos/videos-r2.json`, aucune ligne de coach, rien sur YouTube.
+2. ⛔ **Le territoire, et rien d'autre** : `manim/scripts/terminale/lim_*`,
+   `manim/voix/terminale-lim-*.json`, `manim/poste2/*limites*` et cette note. ⛔ Pas un
+   fichier `der_*`, `ln_*`, `trigo_*`, `analyse_*`, `espace_*` (séries **en
+   production**), rien dans `lib/`, `app/`, `scripts/`.
+3. ⛔ **Les deux socles `lim_ecrans.py` et `lim_ecrans_short.py` sont GELÉS** dès qu'un
+   épisode est mesuré sur eux : une correction de socle périme toutes les planches
+   faites. Une fille qui croit en avoir besoin **s'arrête et pose UNE question**.
+4. ⛔ **Commits par chemin explicite, jamais `git add -A`** : plusieurs sessions
+   travaillent dans ce dépôt en même temps. Si git râle sur `index.lock`, attendre et
+   refaire.
+5. ⛔ **Les neuf règles du § 3** (trois propositions, ≤ 2,6 mots/s, on allonge le temps
+   sans jamais couper le texte, `≤`/`≥` seulement, les titres sont des questions
+   concrètes, la respiration, les fractions en mots, les chapitres nomment le geste,
+   `02-idee` ≠ `04` ≠ `07` ≠ le short).
+6. ⛔⛔ **On ne pose JAMAIS de question à Frédéric.** Il parle au chef, le chef parle à
+   cette session, cette session parle à ses filles. Tout remonte **à cette session**,
+   **une question à la fois**, et seulement quand la décision lui appartient vraiment.
+   ⚠️ Une fille qui finit son tour « en attente de l'utilisateur » demande quelque chose
+   **à sa mère**, pas à Frédéric.
+7. ⛔⛔ **DEUX MANIM EN MÊME TEMPS CORROMPENT LE CACHE** — une seule fille rend à la
+   fois. Le palliatif `MEDIA_SUFFIXE=-a` / `-b` ne vaut **que pour l'écriture**, jamais
+   pour les planches ni pour les HD.
+8. ⛔⛔ **LE VERROU DE RENDU HD N'EST JAMAIS FORCÉ, JAMAIS CONTOURNÉ** —
+   `%TEMP%/eleveai-rendu-hd.lock`, mutex `mkdir`/`rmdir`. On ne le supprime pas « parce
+   qu'il traîne », on n'en fabrique pas un second. ⚠️ Il est **partagé avec les autres
+   séries de terminale**, et c'est voulu : vérifié le 01/12, un verrou qui paraissait
+   orphelin était son propre rendu.
+9. ⛔ **Aucun rendu HD sans sa planche regardée à l'image.**
+10. ⭐ **Un rapport de fille n'est pas une preuve** : on ne réécrit pas son chiffre dans
+    cette note sans l'avoir **remesuré soi-même**.
+
+### 10.2 ⛔⛔ LA RÈGLE DE RELÈVE EST UN ORDRE, PAS UN CONSEIL
+
+**Dès que le contexte dépasse 65 %, on arrête de produire.** On écrit cette note jusqu'à
+ce qu'une inconnue puisse reprendre sans elle, on la commite, et **on prévient le chef**
+pour qu'il démarre la remplaçante — l'app refuse de la démarrer soi-même sur un tour
+déclenché par un message.
+
+⛔ Pas « bientôt », pas « après ce dernier épisode » : **à 65 %**. La raison est écrite
+pour qu'on ne la rediscute pas : une session qui continue au-delà écrit des notes de plus
+en plus pauvres, et **c'est la note qui porte le travail, pas la session**.
+
+---
+
+## 11. LE PROCHAIN GESTE, DANS L'ORDRE EXACT
+
+1. **Le socle et les outils** (fille `lim-socle`) : recopier les deux socles et les
+   treize outils, jeter la boîte de la dérivée, écrire les cinq objets neufs du § 5.1
+   **avec leur inscription au registre**, et faire **crier** l'étalon du dry run.
+2. **L'écriture** : deux filles, E1→E3 / S1→S3 (`MEDIA_SUFFIXE=-a`) et E4→E6 / S4→S6
+   (`MEDIA_SUFFIXE=-b`). « Fini » = **15/15** et **6/6** écrans, 0 défaut franc, 0 bloc
+   au-dessus de 2,6 mots/s **avec le compte de blocs et d'écrans**.
+3. **Les 12 WAV et leurs marques** — ⛔⛔ `-Debit -6` **AUX DEUX ÉTAPES**, et le
+   vérificateur de marques à 0 faute avec le rapport « dernière marque / durée du WAV »
+   jamais > 1.
+4. **Les 12 planches `-ql`**, puis ⭐⭐ **les 126 écrans extraits et regardés un par un**
+   — les écrans de question **au ZOOM**, pas à la vignette.
+5. **Les 12 HD, UN PAR UN**, cinq contrôles entre chaque, et ⛔⛔ la fraîcheur porte sur
+   le `-ql` **autant que** sur le HD : un HD comparé à une planche périmée est comparé à
+   un souvenir.
+6. **Prévenir le chef.** ⛔ R2, le registre et les lignes de coach sont **hors de cette
+   série** tant que Frédéric ne l'a pas dit.
