@@ -39,13 +39,15 @@ function cduPEx13E(c,x,y,{w=130,h=140,lu=[0,0,0]}={}){ const K=['C','D','U'], CO
     c.fillStyle='rgba(33,37,41,.85)'; c.strokeStyle=CO[i]; c.lineWidth=5; c.beginPath(); c.roundRect(cx-w/2+4,y-h/2,w-8,h,14); c.fill(); c.stroke();
     ecrire(c,k,cx,y-h/2-30,46,CO[i]); }); }
 /* La vitrine : trois gâteaux sur une étagère (fond de la pâtisserie) */
-function vitrineEx13E(c){ c.fillStyle='#fff0f6'; c.fillRect(0,0,1056,720); c.fillStyle='#f3d9fa'; c.fillRect(0,0,1056,40);
-  c.fillStyle='rgba(165,216,255,.35)'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.roundRect(560,60,470,250,14); c.fill(); c.stroke();
-  c.fillStyle='#ced4da'; c.fillRect(560,290,470,14);
-  gateauCraie(c,650,290,140); gateauCraie(c,800,290,120); gateauCraie(c,945,290,130);
-  c.fillStyle='#e9c46a'; c.fillRect(0,640,1056,80); c.fillStyle='#d9a066'; c.fillRect(540,470,516,170); }
+function vitrineEx13E(c){ c.fillStyle='#fff0f6'; c.fillRect(0,0,1056,720); c.fillStyle='#f3d9fa'; c.fillRect(0,0,1056,30);
+  c.fillStyle='#e9c46a'; c.fillRect(0,640,1056,80); c.fillStyle='#d9a066'; c.fillRect(870,570,186,70); c.fillStyle='#b07a45'; c.fillRect(870,566,186,10);
+  gateauCraie(c,962,566,170); }
+/* un nombre de 3 chiffres dans un rond (le texte tient dans le rond) */
+function rond3Ex13E(c,txt,x,y,r,{z=1,coul=CRAIE.ok}={}){ if(z<=0) return; rondNombreE(c,'',x,y,r,{z,coul}); const k=Math.min(1.15,z);
+  c.save(); c.translate(x,y); c.scale(k,k); ecrire(c,txt,0,r*.08,r*.85,coul); c.restore(); }
 
 FILMS['defi']=function(outils){
+  const NBSP=' ';
   const DUR={'00-accroche':13.255,'01-reflechir':8.16,'02-reponse':5.025,'03-petit':5.995,'04-question':15.775,'04b-reponse':7.19,
     '05-question':18.58,'05b-reponse':9.43,'06-appris':8.06,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-reflechir':1.2,'02-reponse':1.2,'03-petit':1.4,
@@ -70,46 +72,46 @@ FILMS['defi']=function(outils){
   const finTitre=tMei0-.08;
 
   /* les cases C D U de l'explication (grand format) */
-  const CX=640, CY=430, CW=150;
+  const CX=600, CY=450, CW=170;
   const caseX=i=>CX+(i-1)*CW;
-  const BIS=[['4',tQuatre0],['7',tSept0],['2',tDeux0]], BX=i=>620+i*170, BY=150;
+  const BIS=[['4',tQuatre0],['7',tSept0],['2',tDeux0]], BX=i=>420+i*180, BY=230;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
-      if(T>=tGrandA) ecrire(c,'le plus grand chiffre',528,200,70*zoom(T,tGrandA,.4),'#ffa94d');
-      if(T>=tCentA) ecrire(c,'aux centaines',528,290,70*zoom(T,tCentA,.4),'#ffa94d');
-      if(T>=tChaqueA) ecrire(c,'chaque chiffre vaut',528,450,70*zoom(T,tChaqueA,.4),CRAIE.ok);
-      if(T>=tPlaceA) ecrire(c,'selon sa place',528,540,70*zoom(T,tPlaceA,.4),CRAIE.ok);
+      if(T>=tGrandA) ecrire(c,'le plus grand chiffre',528,200,78*zoom(T,tGrandA,.4),'#ffa94d');
+      if(T>=tCentA) ecrire(c,'aux centaines',528,290,78*zoom(T,tCentA,.4),'#ffa94d');
+      if(T>=tChaqueA) ecrire(c,'chaque chiffre vaut',528,450,78*zoom(T,tChaqueA,.4),CRAIE.ok);
+      if(T>=tPlaceA) ecrire(c,'selon sa place',528,540,78*zoom(T,tPlaceA,.4),CRAIE.ok);
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : la boîte de macarons mystère */
       c.fillStyle='#fff0f6'; c.fillRect(0,0,1056,720);
-      if(T>=tMacQ2-.3){ const u=zoom(T,tMacQ2-.3,.45); c.save(); c.translate(240,250); c.scale(Math.min(1.1,u),Math.min(1.1,u));
+      if(T>=tMacQ2-.3){ const u=zoom(T,tMacQ2-.3,.45); c.save(); c.translate(240,220); c.scale(Math.min(1.05,u),Math.min(1.05,u));
         c.fillStyle='#fcc2d7'; c.strokeStyle='#c2255c'; c.lineWidth=6; c.beginPath(); c.roundRect(-190,-110,380,220,22); c.fill(); c.stroke();
         c.fillStyle='#e64980'; c.fillRect(-14,-110,28,220); c.fillRect(-190,-14,380,28);
         for(const [mx,col] of [[-120,'#b2f2bb'],[120,'#d0bfff']]){ c.fillStyle=col; c.strokeStyle='rgba(0,0,0,.3)'; c.lineWidth=3; c.beginPath(); c.ellipse(mx,-150,46,22,0,0,7); c.fill(); c.stroke(); c.fillStyle='#fff'; c.fillRect(mx-44,-154,88,8); }
         c.restore(); }
       const vu=T>=r2&&T>=tSix2b;
-      if(T>=tMacQ2) rondNombreE(c,vu?'306':'?',240,250,64,{z:zoom(T,tMacQ2,.5),coul:vu?CRAIE.ok:'#e67700'});
+      if(T>=tMacQ2){ if(vu) rond3Ex13E(c,'306',240,220,80,{z:zoom(T,tSix2b,.5)}); else rondNombreE(c,'?',240,220,70,{z:zoom(T,tMacQ2,.5),coul:'#e67700'}); }
       if(T<r2){
         if(T>=tCentQ2) ecrire(c,'3 centaines',240,450,58*zoom(T,tCentQ2,.4),'#c92a2a');
         if(T>=tDizQ2) ecrire(c,'0 dizaine',240,540,58*zoom(T,tDizQ2,.4),'#1864ab');
         if(T>=tUnitQ2) ecrire(c,'6 unités',240,630,58*zoom(T,tUnitQ2,.4),'#2b8a3e'); }
       else { const cl=T>=tZero2b?.5+.5*Math.sin((T-tZero2b)*5):0;
-        cduPEx13E(c,240,540,{w:130,h:140,lu:[0,cl,0]});
-        [['3',tTrois2],['0',tZero2],['6',tSix2]].forEach(([d,t],i)=>{ if(T>=t) ecrire(c,d,240+(i-1)*130,544,100*zoom(T,t,.4),i===1?CRAIE.jaune:CRAIE.blanc); });
-        if(T>=tZero2b) ecrire(c,'le 0 garde la place',240,670,40*zoom(T,tZero2b,.4),'#d9480f'); }
+        cduPEx13E(c,240,480,{w:142,h:140,lu:[0,cl,0]});
+        [['3',tTrois2],['0',tZero2],['6',tSix2]].forEach(([d,t],i)=>{ if(T>=t) ecrire(c,d,240+(i-1)*142,484,100*zoom(T,t,.4),i===1?CRAIE.jaune:CRAIE.blanc); });
+        if(T>=tZero2b){ ecrire(c,'le 0 garde',240,598,52*zoom(T,tZero2b,.4),'#d9480f'); if(T>=tPlace2) ecrire(c,'la place',240,670,52*zoom(T,tPlace2,.4),'#d9480f'); } }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : 1, 8, 5 */
       c.fillStyle='#fff0f6'; c.fillRect(0,0,1056,720);
       const D=[['1',tUnQ],['8',tHuitQ],['5',tCinqQ]], dest=[2,0,1], tR=[tUn1,tHuit1,tCinq1];
-      cduPEx13E(c,240,480,{w:130,h:140});
-      D.forEach(([d,t],i)=>{ if(T<t) return; let x=100+i*140, y=210;
-        if(T>=r1&&T>=tR[i]-.5){ const u=douxE(entreE(T,tR[i]-.5,tR[i])); x+=(240+(dest[i]-1)*130-x)*u; y+=(480-y)*u; }
-        biscuitChiffrePEx13E(c,x,y,62,d,{z:zoom(T,t,.45)}); });
-      if(T>=tGrandQ&&T<r1) ecrire(c,'le plus grand ?',240,90,56*zoom(T,tGrandQ,.4),'#d9480f');
-      if(T>=r1&&T>=tUn1b){ bandeauE(c,240,650,300,90,1); ecrire(c,'851',240,652,72*zoom(T,tUn1b,.4),CRAIE.ok); }
+      cduPEx13E(c,240,470,{w:142,h:150});
+      D.forEach(([d,t],i)=>{ if(T<t) return; let x=95+i*145, y=230;
+        if(T>=r1&&T>=tR[i]-.5){ const u=douxE(entreE(T,tR[i]-.5,tR[i])); x+=(240+(dest[i]-1)*142-x)*u; y+=(470-y)*u; }
+        biscuitChiffrePEx13E(c,x,y,68,d,{z:zoom(T,t,.45)}); });
+      if(T>=tGrandQ&&T<r1) ecrire(c,'le plus grand ?',245,90,54*zoom(T,tGrandQ,.4),'#d9480f');
+      if(T>=r1&&T>=tUn1b){ bandeauE(c,240,640,300,96,1); ecrire(c,'851',240,642,80*zoom(T,tUn1b,.4),CRAIE.ok); }
       tab.maj(); return; }
 
     /* la pâtisserie : Mei, ses biscuits-chiffres, puis les cases C D U */
@@ -118,17 +120,17 @@ FILMS['defi']=function(outils){
     /* chaque biscuit : d'abord en haut, puis dans sa case (le plus grand : 7 4 2 ; le plus petit : 2 4 7) */
     const placeG={'7':0,'4':1,'2':2}, placeP={'2':0,'4':1,'7':2};
     const tG={'7':tSept1,'4':tQuatre1,'2':tDeux1};
-    if(T>=rf) cduPEx13E(c,CX,CY,{w:CW,h:160,lu:[T>=tCent1&&T<tSept1+.6?.8:0,0,0]});
+    if(T>=rf) cduPEx13E(c,CX,CY,{w:CW,h:170,lu:[T>=tCent1&&T<tSept1+.6?.8:0,0,0]});
     BIS.forEach(([d,t],i)=>{ if(T<t) return; let x=BX(i), y=BY;
       if(T>=rf){ const u=douxE(entreE(T,tG[d]-.5,tG[d])); x+=(caseX(placeG[d])-x)*u; y+=(CY-y)*u; }
-      if(T>=pt){ const v=douxE(entreE(T,tPetit3b-.2,tDeux3)); x+=(caseX(placeP[d])-x)*v; }
-      biscuitChiffrePEx13E(c,x,y,66,d,{z:zoom(T,t,.45)}); });
-    if(T>=tGrand0&&T<rf) ecrire(c,'le plus grand nombre ?',780,380,54*zoom(T,tGrand0,.4),'#c2255c');
-    if(T>=rf&&T<rp&&T>=tGrand1) ecrire(c,'le plus grand chiffre aux centaines',528,90,48*zoom(T,tGrand1,.4),'#c2255c');
-    if(T>=rp&&T<pt&&T>=tQD2){ bandeauE(c,CX,620,360,100,1); ecrire(c,'742',CX,622,84*zoom(T,tQD2,.4),CRAIE.ok); }
-    if(T>=rp&&T<pt&&T>=tGrand2) ecrire(c,'le plus grand !',528,90,56*zoom(T,tGrand2,.4),'#2b8a3e');
-    if(T>=pt&&T>=tPetit3) ecrire(c,'et le plus petit ?',528,90,56*zoom(T,tPetit3,.4),'#1864ab');
-    if(T>=pt&&T>=tQS3){ bandeauE(c,CX,620,360,100,1); ecrire(c,'247',CX,622,84*zoom(T,tQS3,.4),'#74c0fc'); }
+      if(T>=pt){ const v=douxE(entreE(T,tPetit3b-.2,tDeux3)); x+=(caseX(placeP[d])-x)*v; y+=(d==='7'?-1:d==='2'?1:0)*150*Math.sin(Math.PI*v); }
+      biscuitChiffrePEx13E(c,x,y,72,d,{z:zoom(T,t,.45)}); });
+    if(T>=tGrand0&&T<rf) ecrire(c,'le plus grand nombre ?',580,90,62*zoom(T,tGrand0,.4),'#c2255c');
+    if(T>=rf&&T<rp&&T>=tGrand1) ecrire(c,'le plus grand chiffre aux centaines',540,90,48*zoom(T,tGrand1,.4),'#c2255c');
+    if(T>=rp&&T<pt&&T>=tQD2){ bandeauE(c,CX,610,360,100,1); ecrire(c,'742',CX,612,84*zoom(T,tQD2,.4),CRAIE.ok); }
+    if(T>=rp&&T<pt&&T>=tGrand2) ecrire(c,'le plus grand !',580,90,56*zoom(T,tGrand2,.4),'#2b8a3e');
+    if(T>=pt&&T>=tPetit3) ecrire(c,'et le plus petit ?',580,90,56*zoom(T,tPetit3,.4),'#1864ab');
+    if(T>=pt&&T>=tQS3){ bandeauE(c,CX,610,360,100,1); ecrire(c,'247',CX,612,84*zoom(T,tQS3,.4),'#74c0fc'); }
     tab.maj();
   }
 
@@ -136,17 +138,17 @@ FILMS['defi']=function(outils){
   qa('Question !'); const phrase1=[phraseE('Avec 1, 8 et 5,',[mq1('Avec'),tUnQ,tHuitQ,mq1('et'),tCinqQ]),phraseE('quel est le plus grand nombre ?',[mq1('quel'),mq1('est'),mq1('le'),mq1('plus'),tGrandQ,mq1('nombre'),mq1('nombre')])];
   qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
   qb('Question !'); qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
-  const phrase2=[phraseE('3 centaines, 0 dizaine, 6 unités :',[mq2('trois'),tCentQ2,mq2('zéro'),tDizQ2,mq2('six'),tUnitQ2,tUnitQ2]),phraseE('quel est ce nombre ?',[mq2('Quel'),mq2('est'),mq2('ce'),mq2('nombre',2),mq2('nombre',2)])];
+  const phrase2=[phraseE(`3${NBSP}centaines, 0${NBSP}dizaine, 6${NBSP}unités${NBSP}:`,[tCentQ2,tDizQ2,tUnitQ2]),phraseE('quel est ce nombre ?',[mq2('Quel'),mq2('est'),mq2('ce'),mq2('nombre',2),mq2('nombre',2)])];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
       phrase:phrase1,pause:pause1,
       choix:[['851',tqa('A'),tqa('un',2)],['158',tqa('B'),tqa('cinquante-huit')],['581',tqa('C'),tqa('quatre-vingt-un')]],
-      tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE('8, puis 5, puis 1 : 851.',[tHuit1,mr1('puis'),tCinq1,mr1('puis',2),tUn1,tUn1,tUn1b])],suite:[] },
+      tete:[[r1+.1,'Réponse '],[tA1,'A !']],reponse:[phraseE(`8, puis 5, puis 1${NBSP}: 851.`,[tHuit1,mr1('puis'),tCinq1,mr1('puis',2),tUn1,tUn1b])],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['360',tqb('A',2),tqb('soixante')],['36',tqb('B'),tqb('trente-six')],['306',tqb('C'),tqb('six',2)]],
-      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE('306 : le zéro garde la place !',[tSix2b,tSix2b,mr2('Le'),tZero2b,mr2('garde'),mr2('la'),tPlace2,tPlace2])],suite:[] }
+      tete:[[r2+.1,'Réponse '],[tC2,'C !']],reponse:[phraseE(`306${NBSP}: le zéro garde la place${NBSP}!`,[tSix2b,mr2('Le'),tZero2b,mr2('garde'),mr2('la'),tPlace2])],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

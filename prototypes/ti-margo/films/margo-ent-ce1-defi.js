@@ -6,10 +6,12 @@
    ============================================================ */
 
 /* Un indice dans une pastille (centre, largeur) ; ok : coche verte */
-function indiceEx13E(c,txt,x,y,w,{z=1,ok=0,taille=52}={}){ if(z<=0) return; const k=Math.min(1.12,z); c.save(); c.translate(x,y); c.scale(k,k);
-  c.fillStyle='rgba(33,37,41,.82)'; c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.roundRect(-w/2,-42,w,84,42); c.fill(); c.stroke();
-  ecrire(c,txt,ok>0?-22:0,3,taille,CRAIE.jaune);
-  if(ok>0){ c.save(); c.globalAlpha=Math.min(1,ok); ecrire(c,'✓',w/2-32,2,54,CRAIE.ok); c.restore(); }
+/* (x = le bord GAUCHE de la pastille ; la place de la coche est toujours réservée à droite du texte) */
+function indiceEx13E(c,txt,x,y,{z=1,ok=0,taille=56}={}){ if(z<=0) return; const k=Math.min(1.12,z), tw=.53*taille*txt.length, w=tw+116;
+  c.save(); c.translate(x+w/2,y); c.scale(k,k);
+  c.fillStyle='rgba(33,37,41,.82)'; c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.roundRect(-w/2,-44,w,88,44); c.fill(); c.stroke();
+  ecrire(c,txt,-w/2+30+tw/2,3,taille,CRAIE.jaune);
+  if(ok>0){ c.save(); c.globalAlpha=Math.min(1,ok); ecrire(c,'✓',w/2-42,2,56,CRAIE.ok); c.restore(); }
   c.restore(); }
 /* Le tableau C D U : trois cases (x = le milieu de la case D, y = le milieu des cases) ; ch = [c, d, u] (texte ou '') */
 function cduEx13E(c,x,y,ch,{w=120,h=130,taille=96,lu=[0,0,0],cols=[]}={}){ const K=['C','D','U'], CO=['#ff8787','#74c0fc','#69db7c'];
@@ -26,6 +28,7 @@ function biscuitChiffreEx13E(c,x,y,r,d,{z=1,lueur=0}={}){ if(z<=0) return; const
   ecrire(c,d,0,r*.06,r*1.25,'#5c2d0e'); c.restore(); }
 
 FILMS['defi']=function(outils){
+  const NBSP=' ';
   const DUR={'00-accroche':11.17,'01-question':12.595,'01b-reponse':7.165,'02-commentaire':8.885,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -39,7 +42,7 @@ FILMS['defi']=function(outils){
   const m0=(w,n=1)=>mot('00-accroche',w,n), tDevine0=m0('Devine'), tCerises0=m0('cerises'), tGateau0=m0('gâteau'), tCents0=m0('cents'), tDiz0=m0('dizaines'), tUnite0=m0('unité');
   const mq=(w,n=1)=>mot('01-question',w,n), tCombien=mq('Combien');
   const mr=(w,n=1)=>mot('01b-reponse',w,n), tB=mr('B'), tCentaine=mr('centaine'), tDizR=mr('dizaines'), tZeroR=mr('zéro'), tUniteR=mr('unité'), tCinquanteR=mr('cinquante');
-  const mc=(w,n=1)=>mot('02-commentaire',w,n), tTroisC=mc('trois'), tNeufC=mc('neuf'), tUnC=mc('un'), tPetitC=mc('petit'), tDis=mc('Dis-le');
+  const mc=(w,n=1)=>mot('02-commentaire',w,n), tTroisC=mc('trois'), tNeufC=mc('neuf'), tUnC=mc('un'), tPetitC=mc('petit'), tDis=mc('Dis-le'), tToiC=mc('toi');
   const finTitre=tDevine0-.08;
 
   /* les cerises sur le gâteau : toujours aux mêmes places */
@@ -49,19 +52,20 @@ FILMS['defi']=function(outils){
     if(T>=com){ /* à toi : 3, 9, 1 ; le plus petit nombre ? */
       c.fillStyle='#fff0f6'; c.fillRect(0,0,1056,720);
       [['3',tTroisC],['9',tNeufC],['1',tUnC]].forEach(([d,t],i)=>{ if(T>=t) biscuitChiffreEx13E(c,250+i*278,330,118,d,{z:zoom(T,t,.45)}); });
-      if(T>=tPetitC){ bandeauE(c,528,600,640,110,entreE(T,tPetitC-.2,tPetitC+.1)); ecrire(c,'le plus petit ?',528,602,70*zoom(T,tPetitC,.4),'#ffd43b'); }
+      if(T>=tToiC) ecrire(c,'À toi !',528,110,84*zoom(T,tToiC,.4),'#c2255c');
+      if(T>=tPetitC){ bandeauE(c,528,600,740,110,entreE(T,tPetitC-.2,tPetitC+.1)); ecrire(c,'le plus petit ?',528,602,70*zoom(T,tPetitC,.4),'#ffd43b'); }
       tab.maj(); return; }
 
     /* la pâtisserie : le gâteau géant à droite, les indices à gauche */
     c.fillStyle='#fff0f6'; c.fillRect(0,0,1056,720); c.fillStyle='#e9c46a'; c.fillRect(0,640,1056,80);
     if(T>=tGateau0-.4){ const u=zoom(T,tGateau0-.4,.45); if(u>0){ const top=gateauCraie(c,770,620,470,u);
       for(let i=0;i<CER.length;i++) if(T>=tCerises0-.2+i*.03) ceriseCraie(c,770+CER[i][0]*.95,top+CER[i][1]+30,17,1); } }
-    if(T>=q&&T<r&&T>=tCombien) rondNombreE(c,'?',770,190,70,{z:zoom(T,tCombien,.5),coul:'#e67700'});
-    if(T>=r&&T>=tCinquanteR) rondNombreE(c,'150',770,190,74,{z:zoom(T,tCinquanteR,.5),coul:CRAIE.ok});
+    if(T>=q&&T<r&&T>=tCombien) rondNombreE(c,'?',790,190,80,{z:zoom(T,tCombien,.5),coul:'#e67700'});
+    if(T>=r&&T>=tCinquanteR){ const z=zoom(T,tCinquanteR,.5), k=Math.min(1.15,z); rondNombreE(c,'',790,190,96,{z,coul:CRAIE.ok}); if(z>0){ c.save(); c.translate(790,190); c.scale(k,k); ecrire(c,'150',0,8,90,CRAIE.ok); c.restore(); } }
     const ok=t=>T>=r&&T>=t?entreE(T,t,t+.3):0;
-    if(T>=tCents0) indiceEx13E(c,'entre 100 et 200',265,90,480,{z:zoom(T,tCents0,.45),ok:ok(tCentaine)});
-    if(T>=tDiz0) indiceEx13E(c,'5 dizaines',190,200,330,{z:zoom(T,tDiz0,.45),ok:ok(tDizR)});
-    if(T>=tUnite0) indiceEx13E(c,'0 unité',165,310,280,{z:zoom(T,tUnite0,.45),ok:ok(tUniteR)});
+    if(T>=tCents0) indiceEx13E(c,'entre 100 et 200',24,90,{z:zoom(T,tCents0,.45),ok:ok(tCentaine)});
+    if(T>=tDiz0) indiceEx13E(c,'5 dizaines',24,200,{z:zoom(T,tDiz0,.45),ok:ok(tDizR)});
+    if(T>=tUnite0) indiceEx13E(c,'0 unité',24,310,{z:zoom(T,tUnite0,.45),ok:ok(tUniteR)});
     if(T>=r&&T>=tCentaine){ cduEx13E(c,215,540,[T>=tCentaine?'1':'',T>=tDizR?'5':'',T>=tZeroR?'0':''],{w:124,h:130,lu:[0,0,T>=tZeroR&&T<tUniteR+.6?.8:0]}); }
     tab.maj();
   }
@@ -70,8 +74,8 @@ FILMS['defi']=function(outils){
   qd('Question !'); const phraseQ=[qd('Combien de cerises ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  const rep1=phraseE('1 centaine, 5 dizaines, 0 unité :',[mr('Une'),tCentaine,mr('cinq'),tDizR,tZeroR,tUniteR,tUniteR]);
-  const rep2=phraseE('150 cerises !',[tCinquanteR,mr('cerises'),mr('cerises')]);
+  const rep1=phraseE(`1${NBSP}centaine, 5${NBSP}dizaines, 0${NBSP}unité${NBSP}:`,[tCentaine,tDizR,tUniteR]);
+  const rep2=phraseE(`150${NBSP}cerises${NBSP}!`,[tCinquanteR]);
 
   poserMiniature(outils,q-.3,'Combien<br>de cerises ?',ardoiseMini([['entre 100 et 200','#ffd43b'],['5 dizaines'],['0 unité']]));
   return { clips,FIN,titre:'Les cerises du gâteau',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
