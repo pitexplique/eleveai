@@ -287,3 +287,59 @@ rapport s'arrêtait **au milieu de la ligne « table VIDE »**.
 | `chef-mots-limites.py` | 12 184 mots, 126 clés, glyphes interdits | — |
 | `chef-glyphes-console.py` | 101 fichiers lus sur 101, 50 touchés | ⛔ **lit le source**, ne voit pas un glyphe construit à l'exécution |
 | `chef-commentaire-dans-continuation.py` | 59 `.sh` lus, 6 030 lignes, 0 cas | ✅ étalonné sur la version d'avant `f124d6345` : il y retrouve le cas, ligne 96 |
+
+### ⛔⛔ JE CORRIGE MA PROPRE MESURE DU § PRÉCÉDENT — « 51 outils mouraient » ÉTAIT FAUX
+
+J'ai écrit « 51 outils sur 99 **mouraient** en imprimant ». **Le chiffre était juste, la phrase
+était fausse** — et c'est exactement la faute que cette note reproche aux autres.
+
+La fille m'a donné le fait qui manquait : **elle lance toujours avec `python -X utf8`**, et elle
+a donc toujours vu les rapports complets là où je voyais une trace. ⭐ **Le défaut n'est pas
+dans l'outil, il est dans l'APPEL.** Un outil fragile ne meurt que lancé sans `-X utf8` et sans
+`sys.stdout.reconfigure`.
+
+**Remesuré** (`manim/poste2/chef-appels-python-utf8.py`, qui croise les deux) :
+- **50 outils fragiles** sur 103 lus — ils *peuvent* mourir, ils ne meurent pas d'eux-mêmes ;
+- **264 fichiers `.sh`/`.ps1`/`.md` lus, 50 136 lignes, 345 appels** à un `.py` trouvés ;
+- **9 appels réellement exposés** — et après ma correction, **8**, tous dans des **commandes
+  documentées de notes d'autres séries**, **0 dans un script exécutable**.
+- ⛔ Ce que l'instrument **ne voit pas** : un appel tapé à la main dans un terminal. C'est
+  précisément celui qui a tué le contrôleur chez moi, et aucun fichier ne le porte.
+
+#### ⛔⛔ L'APPEL QUI MORDAIT VRAIMENT : UN SHORT HD PASSAIT EN SILENCE
+`manim/poste2/4e_hd_shorts.sh` appelait `verifier-zone-margo.py` **sans le drapeau**, et son
+**seul** `print` hors cp1252 est celui de sa branche d'**alarme**. Mesuré **à l'exécution**, pas
+déduit :
+- cas **sain** → il imprime « 0 instant où quelque chose recouvre Ti-Margo », que le
+  `sed -n '2p'` affiche ;
+- cas **fautif** → il **meurt avant d'écrire l'alarme**, donc `sed -n '2p'` n'affiche **RIEN** ;
+- et comme la sortie passe dans un **tube**, `$?` vaut **0** — il n'y a **pas de `set -e`** —
+  donc le lot **enchaîne sur le short suivant**.
+
+⭐⭐ **Un short HD 4ᵉ où quelque chose recouvre Ti-Margo passait donc sans un mot**, et le
+contrôle rendait **le même silence qu'un contrôle qui n'a rien vu**. C'est `SERRE` sous une
+forme neuve. Corrigé : `-X utf8` posé sur cet appel, avec la mesure écrite au-dessus.
+⚠️ **Le statut reste avalé par le tube** : c'est la ligne LUE qui alarme, pas le code de sortie.
+Le réparer demanderait de toucher le flot d'un lot qui sert une série déjà rendue — **pas fait**.
+
+### LE DRY RUN DES 12 AVEC LES MARQUES — recompté par moi
+`AUDIT-AVANCE` et `RETARD` ne sont plus muets par construction (`MARQUES_EXIGEES=1`).
+**12 journaux lus sur 12** : **30 `AUDIT-AVANCE`** et **4 `RETARD`**.
+- **2,50 par vidéo**, contre **2,19** à la dérivation (35 sur 16 journaux, recomptés ici) et
+  2,00 au logarithme. ⭐ Rien à voir avec les **12,8 par épisode** de la série TVI, qui restent
+  le vrai chantier non lu.
+- **Les 4 `RETARD`** : 3 dans `e6-lim_defi`, **1 dans `e5-lim_asymptote`**. ⚠️ La cause trouvée
+  par la fille (9 trous de plus de 40 caractères, tous dans E6, 8 juste après « 500 », parce que
+  `cues2marques-espace.py` perd des répétitions au-delà d'une dizaine d'occurrences du même
+  nombre) **explique 3 des 4, pas le quatrième**. Décision tenue : **rien changé** — le
+  logarithme **en ligne** porte 5 `RETARD` de 0,41 à 1,39 s, contre 0,34 à 0,99 s ici.
+
+### CE QUI AVANCE, ET CE QUI EST GELÉ
+- **102 écrans sur 126** partent aux planches (6 paysages × 15 + 2 shorts conformes × 6). Les
+  **24 des 4 shorts hors plafond** sont gelés. ⚠️ Les 12 planches avaient été lancées avant que
+  mon ordre arrive ; elles n'ont pas été arrêtées (un arrêt risquait les paysages faits), mais
+  **les 4 planches de short ne sont ni regardées ni comptées**, et aucun HD de short ne partira.
+- ⭐ **La planche de contact rate bien 2 écrans par paysage** : `e1` en détecte **13 sur 15**.
+  Les 102 sont donc extraits de la **liste du journal de dry run**, jamais de la planche.
+- ⏳ Prédiction de la fille, écrite **avant** de regarder : **7 ou 8 défauts sur 102**, au taux
+  de 7,1 % de la dérivation (12 sur 168).
