@@ -125,7 +125,7 @@ FILMS['algo-defi']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Où mène le code secret ?')];
+  qd('Question !'); const phraseQ=[qd('Où mène le code secret ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE('La clé est en C',[mr('La'),tCle,mr('est'),mr('en'),tC2]);

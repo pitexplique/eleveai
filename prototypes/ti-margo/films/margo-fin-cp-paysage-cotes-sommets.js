@@ -182,8 +182,8 @@ FILMS['cotes-sommets']=function(outils){
       if(T>=tSommetA){ figureFgE(c,'triangle',110,330,130,{...VERT,sommets:[1],z:zoom(T,tSommetA,.4)}); ecrire(c,'un sommet : une pointe',200,330,54*Math.min(1.04,zoom(T,tSommetA,.3)),CRAIE.blanc,'left'); }
       if(T>=tTriA) figureFgE(c,'triangle',110,535,130,{...VERT,z:zoom(T,tTriA,.4)});
       if(T>=tTroisA) rondNombreE(c,'3',230,535,40,{z:zoom(T,tTroisA,.5)});
-      if(T>=tCarreA){ figureFgE(c,'carre',400,535,110,{coul:'#ff8787',bord:'#c92a2a',z:zoom(T,tCarreA,.4)}); figureFgE(c,'rectangle',590,535,170,{coul:'#74c0fc',bord:'#1864ab',z:zoom(T,tCarreA+.3,.4)}); }
-      if(T>=tQuatreA) rondNombreE(c,'4',740,535,40,{z:zoom(T,tQuatreA,.5)});
+      if(T>=tCarreA){ figureFgE(c,'carre',380,535,110,{coul:'#ff8787',bord:'#c92a2a',z:zoom(T,tCarreA,.4)}); figureFgE(c,'rectangle',650,535,170,{coul:'#74c0fc',bord:'#1864ab',z:zoom(T,tCarreA+.3,.4)}); }
+      if(T>=tQuatreA){ rondNombreE(c,'4',490,535,40,{z:zoom(T,tQuatreA,.5)}); rondNombreE(c,'4',790,535,40,{z:zoom(T,tQuatreA,.5)}); }   /* 01/12 : un 4 pour le carré ET un pour le rectangle */
       tab.maj(); return; }
     if(T>=q2){ /* quelle figure a trois côtés ? A triangle, B carré, C rectangle */
       const bon=T>=r2&&T>=tA2; let PT=[];

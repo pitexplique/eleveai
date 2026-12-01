@@ -317,7 +317,7 @@ FILMS['double-entree']=function(outils){
       const u=plein[r+','+k]||0; if(u>0) jeton(c,r===1?'disque':'carre',k===1?ROUGE:BLEU,cx,cy,130,{z:u}); }}); }
 
   /* le petit tableau des questions (à gauche) */
-  const PT={x:22,y:104,lc:[165,150,150],lh:[110,192,192]};
+  const PT={x:12,y:104,lc:[205,150,150],lh:[110,192,192]};   /* 01/12 : 1re colonne élargie, « triangle » ne touche plus les traits */
   function petitTableau(c,T,{cols,lig,cell,lueurL={},lueurC={},lueurK={}}){
     return tableauFgE(c,{...PT,entete:'deux',lueurL,lueurC,lueurK,cell:(c,r,k,cx,cy)=>{
       if(r===0&&k===0) return;

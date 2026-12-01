@@ -309,7 +309,7 @@ FILMS['donnees-defi']=function(outils){
       tab.maj(); return; }
     if(T>=q2){ /* combien de plus à pied qu'à vélo ? */
       const R2=T>=r2, lueurs=[R2||T>=tPlusQ?.6:0,0,R2||T>=tVeloQ?.6:0,0];
-      const P=diagrammeFgE(c,{...PETIT,vals:TRANSP.vals,couls:TRANSP.couls,icones:TRANSP.noms.map(n=>(c,x,y)=>iconeDoFg[n](c,x,y+8,.95)),lueurs,num:{3:R2&&T>=tTrois2?1:0,7:R2&&T>=tSept2?1:0}});
+      const P=diagrammeFgE(c,{...PETIT,vals:TRANSP.vals,couls:TRANSP.couls,icones:TRANSP.noms.map(n=>(c,x,y)=>iconeDoFg[n](c,x,y+14,1.2))   /* 01/12 : dessins sous les barres agrandis (.95 → 1.2) */,lueurs,num:{3:R2&&T>=tTrois2?1:0,7:R2&&T>=tSept2?1:0}});
       if(!R2&&T>=tVeloQ) ecrire(c,'?',430,140,90*zoom(T,tVeloQ,.5),CRAIE.jaune);
       if(R2&&T>=tDepasse2-.4){ /* la hauteur du vélo reportée sur la barre à pied, puis ce qui dépasse, compté */
         const y3=P.yv(3), x0=P.bx(0)-PETIT.lb/2, x2=P.bx(2)+PETIT.lb/2; c.strokeStyle=CRAIE.jaune; c.lineWidth=5; c.setLineDash([12,10]);

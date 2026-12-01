@@ -253,12 +253,12 @@ FILMS['tableau']=function(outils){
 
   const LIG=[['pomme',7],['banane',4],['fraise',6],['kiwi',2]];
   const GRAND={x:168,y:36,lc:[460,260],lh:[96,124,124,124,124]};
-  const PETIT={x:20,y:36,lc:[270,172],lh:[76,128,128,128,128]};
+  const PETIT={x:14,y:36,lc:[300,180],lh:[76,128,128,128,128]};   /* 01/12 : colonne des fruits élargie, « pomme » et « banane » ne touchent plus le trait */
   function tableFruits(c,T,o,{lueurL={},lueurC={},lueurK={},taille=1,cache=-1,z=1}={}){
     return tableauFgE(c,{...o,entete:'ligne',lueurL,lueurC,lueurK,z,cell:(c,r,k,cx,cy,w)=>{
       if(r===0){ encreFg(c,k===0?'Fruit':'Enfants',cx,cy,(k===1&&taille<1?38:44)*taille,'#1864ab'); return; }
       const [nom,n]=LIG[r-1];
-      if(k===0){ iconeDoFg[nom](c,o.x+(taille<1?50:62)*taille,cy,(taille<1?1:1.15)*taille); encreFg(c,nom,o.x+(taille<1?190:250),cy,(taille<1?46:50)*taille); }
+      if(k===0){ iconeDoFg[nom](c,o.x+(taille<1?50:62)*taille,cy,(taille<1?1:1.15)*taille); encreFg(c,nom,o.x+(taille<1?195:250),cy,(taille<1?46:50)*taille); }
       else if(r-1!==cache) encreFg(c,String(n),cx,cy,(lueurK[r+',1']?84:70)*taille,'#212529'); }}); }
   /* le doigt glisse sur la ligne r, de la colonne des fruits jusqu'au nombre (sens = 1), ou du nombre jusqu'au fruit (sens = −1) */
   function doigtLigne(c,R,o,r,u,{sens=1,s=1}={}){ const xa=o.x+30, xb=R.X(1)+26, x=sens>0?xa+(xb-xa)*u:xb+(xa-xb)*u; doigtFgE(c,x,R.cy(r)+o.lh[r]*.34,sens>0?0:Math.PI,s); }
@@ -283,7 +283,7 @@ FILMS['tableau']=function(outils){
       if(T>=q2&&T<r2&&T>=tDeuxQ) lueurC[1]=.3;
       if(R2&&T>=tDeux2) lueurK['4,1']=1; if(R2&&T>=tLigne2) lueurL[4]=.6;
       const R=tableFruits(c,T,PETIT,{lueurL,lueurC,lueurK,taille:.95});
-      if(T>=tBananeQ&&T<r1) ecrire(c,'?',R.X(2)+32,R.cy(2),76*Math.min(1.1,zoom(T,tBananeQ,.5)),'#e8590c');
+      if(T>=tBananeQ&&T<r1) ecrire(c,'?',R.X(2)+22,R.cy(2),76*Math.min(1.1,zoom(T,tBananeQ,.5)),'#e8590c');
       if(R1&&T>=tSuis1-.2) doigtLigne(c,R,PETIT,2,lisseFg(entreE(T,tSuis1,tQuatre1-.1)),{s:1});
       if(T>=q2&&T<r2&&T>=tDeuxQ) ecrire(c,'?',90,R.Y(5)+48,76*Math.min(1.1,zoom(T,tDeuxQ,.5)),'#e8590c');
       if(R2&&T>=tRegarde2) doigtLigne(c,R,PETIT,4,lisseFg(entreE(T,tRegarde2,tKiwi2-.05)),{sens:-1,s:1});

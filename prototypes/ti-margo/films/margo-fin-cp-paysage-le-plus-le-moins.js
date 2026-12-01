@@ -308,18 +308,18 @@ FILMS['le-plus-le-moins']=function(outils){
       if(T>=tMoinsA){ mini(50,400,[5,2,6],[1]); ecrire(c,'le moins : la plus basse',250,360,50*Math.min(1.04,zoom(T,tMoinsA,.3)),CRAIE.blanc,'left'); }
       if(T>=tAutantA){ mini(50,600,[4,6,4],[0,2],[0,2]); ecrire(c,'autant : la même hauteur',250,560,50*Math.min(1.04,zoom(T,tAutantA,.3)),CRAIE.blanc,'left'); }
       tab.maj(); return; }
-    if(T>=q2){ /* autant : les sports */
+    if(T>=q2){ /* autant : les sports (01/12 : dessins sous les barres agrandis, .84 → 1.1) */
       const R2=T>=r2, lueurs=[R2&&T>=tVelo2?.8:0,0,R2&&T>=tDanse2?.8:0,0];
-      const P=diag(c,PETIT,SPORT,.84,{lueurs,num:{4:R2&&T>=tQuatre2?1:0}});
+      const P=diag(c,PETIT,SPORT,1.1,{lueurs,num:{4:R2&&T>=tQuatre2?1:0}});
       if(!R2&&T>=tAutantQ) ecrire(c,'?',430,150,90*zoom(T,tAutantQ,.5),CRAIE.jaune);
       if(R2&&T>=tHauteur2-.3) relie(c,P.bx(0),P.bx(2),P.yv(4)-12,entreE(T,tHauteur2-.3,tHauteur2+.4));
       if(R2&&T>=tAutant2) motFgE(c,'autant',240,100,56,T,tAutant2,CRAIE.jaune);
       tab.maj(); return; }
     if(T>=q1){ /* le moins : les animaux */
       const R1=T>=r1, lueurs=[0,0,R1&&T>=tLapin1?.85:0,0];
-      const P=diag(c,PETIT,ANIM,.84,{lueurs});
+      const P=diag(c,PETIT,ANIM,1.1,{lueurs});
       if(!R1&&T>=tMoinsQ) ecrire(c,'?',430,150,90*zoom(T,tMoinsQ,.5),CRAIE.jaune);
-      [['A',mq1('A'),1],['B',mq1('B'),2],['C',mq1('C'),3]].forEach(([L,t,i])=>{ if(T>=t) lettreFgE(c,L,P.bx(i),672,zoom(T,t,.5)*.85,R1&&T>=tB1&&L==='B'); });
+      [['A',mq1('A'),1],['B',mq1('B'),2],['C',mq1('C'),3]].forEach(([L,t,i])=>{ if(T>=t) lettreFgE(c,L,P.bx(i),688,zoom(T,t,.5)*.85,R1&&T>=tB1&&L==='B'); });
       if(R1&&T>=tMoins1) motFgE(c,'le moins',240,100,56,T,tMoins1,CRAIE.jaune);
       tab.maj(); return; }
     if(T>=tDiag0-.2){ /* le grand diagramme du goûter */

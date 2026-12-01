@@ -135,7 +135,7 @@ FILMS['algo-defi']=function(outils){
       const ch=enR?cheminRpE(T,[0,2],[[tUneR,1,0],[tDeuxR,0,-1],[tDeuxR+.45,0,-1]]):{i:0,j:2,vues:[]};
       ch.vues.forEach(([i,j])=>caseRpE(c,GQ,i,j,'#ffd43b',.6));
       const pris=enR&&T>=tBalleR?entreE(T,tBalleR,tBalleR+.5):0;
-      const [xb,yb]=centreRp(GQ,1,0); emojiRpE(c,'🎾',xb,yb,115,{z:zoom(T,tBalleQ-.15,.4)*(1-pris),a:1-pris});
+      const [xb,yb]=centreRp(GQ,1,0); emojiRpE(c,'⚽',xb,yb,115,{z:zoom(T,tBalleQ-.15,.4)*(1-pris),a:1-pris});
       const [xc,yc]=centreRp(GQ,ch.i,ch.j); emojiRpE(c,'🐕',xc,yc,122,{z:zoom(T,tChien-.15,.4),miroir:true});
       CQ.forEach(([l,d,ts,y],k)=>{ if(T<ts[0]-.3) return; const bon=enR&&k===0, pale=enR&&T>=tUneR&&k!==0;
         rondNombreE(c,l,72,y,38,{z:zoom(T,ts[0]-.3,.5)*(pale?.8:1),coul:bon&&T>=tA1?CRAIE.ok:CRAIE.jaune});

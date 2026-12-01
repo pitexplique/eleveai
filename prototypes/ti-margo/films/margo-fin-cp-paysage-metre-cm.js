@@ -83,9 +83,9 @@ FILMS['metre-cm']=function(outils){
         regleLgE(c,70,300,22,{n:20,chiffres:5});
         trousseLgE(c,70,510,250,{h:84});
         if(T>=tVingtR){ ecrire(c,'20 cm',290,400,68*zoom(T,tVingtR,.5),CRAIE.ok); }
-        if(T>=tTable-.3){ c.fillStyle='#b07a45'; c.strokeStyle='#3b2410'; c.lineWidth=3; c.beginPath(); c.rect(40,540,230,20); c.fill(); c.stroke(); c.fillRect(52,560,14,90); c.fillRect(244,560,14,90); }
-        if(T>=tUnR) ecrire(c,'1 m',400,530,60*zoom(T,tUnR,.5),CRAIE.blanc);
-        if(T>=tTable) ecrire(c,'une table',400,605,46*zoom(T,tTable,.4),CRAIE.blanc); }
+        if(T>=tTable-.3){ c.fillStyle='#b07a45'; c.strokeStyle='#3b2410'; c.lineWidth=3; c.beginPath(); c.rect(30,560,500,20); c.fill(); c.stroke(); c.fillRect(45,580,14,90); c.fillRect(497,580,14,90); }
+        if(T>=tUnR) ecrire(c,'1 m',280,518,60*zoom(T,tUnR,.5),CRAIE.blanc);
+        if(T>=tTable) ecrire(c,'une table',280,628,46*zoom(T,tTable,.4),CRAIE.blanc); }
       tab.maj(); return; }
 
     if(T<me){ /* ma petite règle ; la grande porte ; le mètre de la menuisière */

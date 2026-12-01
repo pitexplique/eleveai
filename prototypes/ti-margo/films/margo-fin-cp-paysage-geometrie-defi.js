@@ -196,11 +196,11 @@ FILMS['geometrie-defi']=function(outils){
       const R2=T>=r2, ok=R2&&T>=tA2;
       let bx=120, by=290; if(R2&&T>=tRoule2r){ const u=(T-tRoule2r)*2.6; bx=120+Math.sin(u)*60; by=290+Math.sin(u*2)*22; }
       bouleFgE(c,bx,by,90,{a:R2?(T-r2)*3:0,lueur:ok?.8:0,cols:['#c0843f','#d9a066','#c0843f','#d9a066','#c0843f','#d9a066']});
-      paveFgE(c,352,290,180,95,105,{coul:BOIS,bord:BOIS_B}); paveFgE(c,245,500,130,130,130,{coul:'#c0843f',bord:BOIS_B});
-      [['A',tAq2,120,428],['B',tBq2,352,428],['C',tCq2,88,500]].forEach(([L,t,x,y])=>{ if(T>=t) lettreFgE(c,L,x,y,zoom(T,t,.5)*.9,ok&&L==='A'); });
+      paveFgE(c,352,290,180,95,105,{coul:BOIS,bord:BOIS_B}); paveFgE(c,270,590,130,130,130,{coul:'#c0843f',bord:BOIS_B});   /* 01/12 : cube plus bas, chaque lettre sous (ou à côté de) SON solide */
+      [['A',tAq2,120,430],['B',tBq2,390,430],['C',tCq2,100,590]].forEach(([L,t,x,y])=>{ if(T>=t) lettreFgE(c,L,x,y,zoom(T,t,.5)*.9,ok&&L==='A'); });
       if(T>=tRouleQ&&T<r2) motFgE(c,'je roule partout',240,80,44,T,tRouleQ,CRAIE.jaune);
       if(T>=tPlateQ&&T<r2) motFgE(c,'aucune face plate',240,148,44,T,tPlateQ,CRAIE.jaune);
-      if(R2&&T>=tBoule2) motFgE(c,'la boule',380,640,52,T,tBoule2,CRAIE.jaune);
+      if(R2&&T>=tBoule2) motFgE(c,'la boule',240,110,52,T,tBoule2,CRAIE.jaune);
       tab.maj(); return; }
     if(T>=q1){ /* trois côtés, trois sommets : trois figures, A B C */
       const R1=T>=r1, ok=R1&&T>=tC1;

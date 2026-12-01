@@ -148,7 +148,7 @@ FILMS['longueur-defi']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); qa.jusque('La'); qa.saute(9); const phrase1=[qa('La ficelle a combien de plus ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qa('Question !'); qa.jusque('La'); qa.saute(9); const phrase1=[qa('La ficelle a combien de plus ?')]; qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
   qb('Question !'); qb.jusque('Lequel'); const phrase2=[qb('Lequel est le plus long ?')]; qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
