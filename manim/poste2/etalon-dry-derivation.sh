@@ -132,9 +132,21 @@ essai "BORD → A CORRIGER" \
 essai "AUDIT-ABSENT → A CORRIGER" \
   'AUDIT-ABSENT 05-appliquer « 3 » (original 3) — la voix ne le dit jamais' \
   'A CORRIGER.*AUDIT-ABSENT=1'
-essai "SERRE → A CORRIGER (declaree, sans emetteur ici)" \
-  'SERRE c_valeurs : « 12 » mord un texte deja pose' \
-  'A CORRIGER.*SERRE=1'
+# ⛔⛔ SERRE A ETE RETIREE LE 01/12, SUR DECISION DU CHEF, et ce cas est devenu son
+# CONTRAIRE : il verifie qu'elle ne figure PLUS dans la ligne. Aucun socle de cette
+# serie ne l'emet -- son zero acquittait sans rien regarder, et un faux temoin coute
+# plus cher qu'un temoin absent : une famille manquante se trouve en relisant le socle,
+# un zero rassurant ne se cherche pas.
+# ⭐ Et c'est cet etalon qui a signale le retrait, trois lignes d'un coup : une garde
+# qu'on modifie sans que son etalon bronche est une garde dont l'etalon ne lit rien.
+essai "SERRE ne figure PLUS dans la ligne (retiree le 01/12)"   'SERRE c_valeurs : « 12 » mord un texte deja pose'   'SERRE [0-9]' e1 ABSENT
+# ⚠️ Le motif est « SERRE suivi d'un CHIFFRE », pas « SERRE » : la premiere version
+# attrapait la phrase du recapitulatif qui EXPLIQUE le retrait, et l'etalon a sonne sur
+# son propre texte. Un motif doit viser la COLONNE, pas le mot.
+# ⭐⭐ ET CE QUI REMPLACE CE COMPTEUR, SANS CREER D'ANGLE MORT : une famille retiree de
+# la table redevient INCONNUE si elle sort. La protection ne vient plus d'un compteur
+# qu'on espere utile, mais du controle qui compare le CODE a la table (--familles).
+essai "une famille retiree redevient INCONNUE si elle sort quand meme"   'SERRE c_valeurs : « 12 » mord un texte deja pose'   'FAMILLE INCONNUE.*SERRE'
 essai "RETARD → compté (à lire)" \
   'RETARD 04-question pos 12 : -1.40 s' \
   'RETARD 1'
@@ -171,8 +183,8 @@ echo
 echo "--- 5. LE COMPTE DE FAMILLES LUES, ET LE DENOMINATEUR ---"
 # ⛔⛔ C'est l'absence de ce compte qui a laisse le trou invisible une journee entiere.
 # Un instrument dit COMBIEN il a regarde, sinon son zero ne vaut rien.
-essai "le récapitulatif annonce les familles lues" "" 'LES FAMILLES LUES : 15 sur 15'
-essai "il dit que SERRE est sans émetteur ici" "" 'SERRE est comptee mais SANS EMETTEUR'
+essai "le récapitulatif annonce les familles lues" "" 'LES FAMILLES LUES : 14 sur 14'
+essai "il dit POURQUOI SERRE a ete retiree" "" 'SERRE a ete RETIREE'
 essai "il confronte la table au code, avec son dénominateur" "" \
   'fichier\(s\) de source lu\(s\).*famille\(s\) trouvee'
 

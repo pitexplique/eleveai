@@ -98,8 +98,18 @@ mkdir -p "$DJ"
 #   HORS-CADRE   — le rectangle (ou le dessin d'un episode) sort du cadre
 #   AMBIGU       — un extrait present deux fois : `find` vise la 1re, l'objet avance
 #   BAS          — le bloc descend sous −2,15 : il mordra Ti-Margo
-#   SERRE        — une etiquette ne trouve aucune place libre (sans emetteur ici)
-FAM_DEFAUT="BORD AUDIT-ABSENT RECOUVREMENT HORS-CADRE AMBIGU BAS SERRE"
+# ⛔⛔ ET « SERRE » A ETE RETIRE DE CETTE LISTE LE 01/12, SUR DECISION DU CHEF.
+# Il y figurait, et AUCUN socle de cette serie ne l'emet : ses deux seuls `print` sont
+# dans `manim/poste2/trigo_ecrans.py` (serie sinus) et `manim/scripts/5e/...`. Son zero
+# apparaissait donc dans tous les rapports de la serie comme un acquittement, sans avoir
+# jamais rien regarde. ⭐ Un faux temoin coute PLUS cher qu'un temoin absent : une
+# famille manquante se trouve en relisant le socle, un zero rassurant ne se cherche pas.
+# ⭐⭐ Et le retirer ne cree aucun angle mort, parce que le garde n° 3 prend le relais :
+# si un socle de cette serie apprend un jour a dire SERRE, `--familles` criera
+# « FAMILLE EMISE ET NON DECLAREE ». La protection ne vient plus d'un compteur qu'on
+# espere utile, elle vient d'un controle qui compare le code a la table.
+# ⚠️ Mesure a l'appui : `python -X utf8 manim/poste2/familles-marqueurs.py`.
+FAM_DEFAUT="BORD AUDIT-ABSENT RECOUVREMENT HORS-CADRE AMBIGU BAS"
 # Les A LIRE — pas un defaut en soi, mais aucune ne se lit sans son contexte :
 #   HORS-FENETRE — la courbe sort du cadre. ⚠️ `print` et non exception : c'est
 #                  PARFOIS VOULU, donc ca se lit, ca ne se corrige pas d'office
@@ -357,8 +367,8 @@ echo "    $n_lire a lire       : $FAM_A_LIRE"
 echo "    1 informative   : $FAM_INFO"
 echo "    3 structurelles : $FAM_STRUCT"
 echo "    + « SANS MARQUES », compte NON ancre (sa ligne commence par ⚠️)"
-echo "    ⚠️ SERRE est comptee mais SANS EMETTEUR dans cette serie (ses print sont"
-echo "       dans trigo_ecrans.py et un fichier de 5e) : son zero ne temoigne de rien."
+echo "    ⚠️ SERRE a ete RETIREE : aucun socle de cette serie ne l'emet, donc son zero"
+echo "       acquittait sans rien regarder. Si un socle l'apprend, --familles criera."
 [ "$manquants" -ne 0 ] && echo "⛔⛔ $manquants JOURNAL(AUX) ABSENT(S) : le compte ci-dessous ne porte PAS dessus."
 echo "    ⭐ total sur les $i episode(s) : $nb_defaut defaut(s) franc(s) · $nb_a_lire ligne(s) a lire"
 [ "$nb_inconnues" -ne 0 ] && echo "⛔⛔ $nb_inconnues episode(s) portent une FAMILLE INCONNUE — voir les lignes ci-dessus."
