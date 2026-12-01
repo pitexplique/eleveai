@@ -38,12 +38,14 @@ import ast
 import json
 import re
 import sys
+import wave
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RACINE = Path(__file__).resolve().parents[2]
 VOIX = RACINE / "manim" / "voix"
+SONS = RACINE / "public" / "sons"
 SCENES = RACINE / "manim" / "scripts" / "terminale"
 DRY = Path(__file__).resolve().parent / "dry-derivation"
 
@@ -288,7 +290,8 @@ def mesurer(cle, script, voix):
     bornes = bornes_ecrans(cle, script)
     if bornes is None:
         return None, "pas de dry run — lancer bash manim/poste2/dry-derivation.sh <script>"
-    lignes, vus = [], set()
+    lignes, vus, bornes_hautes = [], set(), []
+    marges = marges_par_clip(script)
     tous_blocs, figures = blocs(script)
     for ligne, clip, genre, extrait, txt in tous_blocs:
         if clip in bornes and txt:
@@ -297,7 +300,53 @@ def mesurer(cle, script, voix):
             continue
         deb, fin = bornes[clip]
         if fin is None:
-            continue                      # dernier écran : pas de borne de fin
+            # ⛔⛔ LE DERNIER ÉCRAN D'UN ÉPISODE N'A PAS DE BORNE DE FIN : la ligne
+            # `ECRAN` suivante n'existe pas. Ses blocs sont donc SAUTÉS — et le
+            # 01/12 l'outil les sautait EN SILENCE. Mesure : mode PAROLE 481 blocs,
+            # mode réel 465, soit **16 blocs** jamais regardés (un par épisode, le
+            # `11-abonne` / `04-abonne`), pendant que la ligne de conclusion annonçait
+            # « 0 bloc au-dessus du seuil sur 465 blocs ».
+            # ⭐ C'est la règle de la maison : un instrument dit COMBIEN il a regardé,
+            # ou son zéro ne vaut rien. On les compte, et `main` les imprime.
+            #
+            # ⛔⛔ ET NON, ON NE LES MODÉLISE PAS. Les WAV existent depuis le 01/12,
+            # donc `fin = deb + durée du WAV + marge + RESPIRATION` est tentant. Je l'ai
+            # ÉTALONNÉ contre les 152 écrans dont les DEUX bornes existent : médiane
+            # +0,020 s, mais **32 écrans sur 152 au-delà de 1 s d'écart**, jusqu'à
+            # **−5,005 s**. La cause est lisible : un `self.play(...)` posé APRÈS
+            # `attendre_voix` allonge l'écran, et la formule ne le voit pas.
+            # ⭐ Un calcul qui MODÉLISE le socle au lieu de le lui demander est une
+            # seconde implémentation, et deux implémentations divergent en silence
+            # (§ 10.8, leçon n° 6).
+            #
+            # ⭐⭐ MAIS LE SIGNE DE L'ÉCART SAUVE LA MESURE, et c'est ça qui compte ici :
+            # l'écart `prédiction − réel` va de **−5,005 à +0,370 s** sur ces 152
+            # écrans. Il est donc presque toujours NÉGATIF — la formule tombe AVANT la
+            # vraie fin — et il ne dépasse **+0,370 s** dans l'autre sens. Autrement
+            # dit `WAV + marge + RESPIRATION − 0,370` est une **borne INFÉRIEURE sûre**
+            # de la durée à l'écran, donc `mots / cette durée` est une **borne
+            # SUPÉRIEURE sûre du débit**.
+            # ⭐ Et une borne supérieure suffit pour la seule question qu'on pose :
+            # « ce bloc dépasse-t-il 2,6 mots/s ? ». Mesuré le 01/12 sur les 16 :
+            # **0,67 mots/s au MAXIMUM** (ce sont les pages d'abonnement, 6 mots en
+            # plus de 9 s), donc 0 bloc peut dépasser la règle.
+            # ⛔ On n'écrit donc PAS un débit pour ces blocs : on écrit un MAJORANT, et
+            # la ligne de sortie le dit avec ce mot.
+            n = sum(mots(x) for x in txt)
+            if n < MOTS_MINI:
+                continue
+            w = SONS / voix / f"{clip}.wav"
+            if not w.exists():
+                # ⛔ Pas de WAV : on ne majore rien, et on le DIT (None).
+                bornes_hautes.append((clip, ligne, n, None, None,
+                                      " / ".join(txt)[:46]))
+                continue
+            with wave.open(str(w)) as ww:
+                d_wav = ww.getnframes() / float(ww.getframerate())
+            duree_mini = d_wav + marges.get(clip, RESPIRATION) + RESPIRATION - SUR_ESTIME
+            bornes_hautes.append((clip, ligne, n, duree_mini, n / duree_mini,
+                                  " / ".join(txt)[:46]))
+            continue
         if genre == "sans-repere":
             t = 0.0                      # posé à l'ouverture de l'écran
         else:
@@ -314,7 +363,8 @@ def mesurer(cle, script, voix):
     # ⭐ les écrans dont il ne reste QUE des étiquettes de figure : connus, légitimes,
     # et nommés à part des écrans que l'outil ne sait pas lire.
     figs = {c: k for c, k in figures.items() if c in bornes and c not in vus}
-    return (lignes, vus, set(bornes), figs, sum(figures.values())), None
+    return (lignes, vus, set(bornes), figs, sum(figures.values()),
+            bornes_hautes), None
 
 
 # ⭐⭐ LE MODE PAROLE — ET C'EST LE SEUL QUI REPONDE A LA QUESTION AVANT LES WAV.
@@ -339,6 +389,23 @@ def mesurer(cle, script, voix):
 # ⛔ Et ca reste une PREDICTION : le jour des WAV, on remesure en mode muet... non, en
 # mode REEL (dry run avec marques), et c'est CE chiffre-la qui decide.
 DEBIT_PAROLE = 2.529
+
+# ⭐ LA RESPIRATION DU SOCLE (`der_ecrans.py:162`), posee le 30/11 par decision de
+# Frederic. ⛔ Recopiee ici en CONSTANTE NOMMEE et non glissee en « 0.7 » au milieu
+# d'un calcul : un nombre nu dans une formule ne dit pas de quoi il vient.
+RESPIRATION = 0.7
+
+# ⭐⭐ LE PIRE SUR-DIMENSIONNEMENT MESURE de la formule « deb + WAV + marge +
+# RESPIRATION » contre la vraie borne de fin du dry run, sur les **152 ecrans dont les
+# DEUX bornes existent** (01/12/2026) : l'ecart `prediction - reel` va de -5,005 s a
+# **+0,370 s**. On retire ce +0,370 pour obtenir une borne INFERIEURE sure de la duree.
+# ⚠️ A REMESURER si le socle change sa respiration ou si un episode change ses marges.
+SUR_ESTIME = 0.370
+
+# ⛔⛔ LE SEUIL DE L'OUTIL N'EST PAS LA REGLE D'ECRITURE (§ 7 de la note) : il crie a
+# 3,0 et la regle est ≤ 2,6. Entre les deux il y a une bande de 0,4 ou l'outil affiche
+# un ✅ sur un bloc hors regle. On nomme donc la regle, pour pouvoir en parler.
+SEUIL_REGLE = 2.6
 
 
 def marges_par_clip(script):
@@ -471,14 +538,21 @@ def main(tous=False):
     total, fautes = 0, []
     ecrans_vus, ecrans_tot, manques = 0, 0, []
     etiquettes, figures_seules = 0, []
+    # ⛔⛔ CE QUE CE MODE NE REGARDE PAS, et qu'il taisait jusqu'au 01/12 : les blocs du
+    # DERNIER écran de chaque épisode, qui n'a pas de borne de fin. Voir le long
+    # commentaire dans `mesurer`. On les compte pour pouvoir le DIRE.
+    toutes_bornes, n_bornes = [], 0
     for cle, script, voix in EPISODES:
         res, err = mesurer(cle, script, voix)
         if err:
             print(f"⛔ {cle} {script:28} {err}")
             continue
-        lignes, vus, tous_ecrans, figs, n_fig = res
+        lignes, vus, tous_ecrans, figs, n_fig, b_hautes = res
         muets = sorted(tous_ecrans - vus - set(figs))
         n_ec, n_tot = len(vus), len(tous_ecrans)
+        if b_hautes:
+            toutes_bornes.append((cle, b_hautes))
+            n_bornes += len(b_hautes)
         ecrans_vus += n_ec; ecrans_tot += n_tot
         etiquettes += n_fig
         if figs:
@@ -512,6 +586,41 @@ def main(tous=False):
               f"{', '.join(fs)}")
     print(f"          COUVERTURE : {couv}/{ecrans_tot} ecrans rendus compte "
           f"(texte mesure ou figure seule).")
+    # ⛔⛔ ET CE QU'IL N'A PAS REGARDE, DIT AVEC SON COMPTE. Sans cette ligne, le
+    # « 0 bloc au-dessus du seuil sur 465 blocs » du 01/12 cachait 16 blocs jamais lus,
+    # et l'ecart avec les 481 blocs du mode PAROLE n'avait aucune explication ecrite.
+    # ⭐⭐ LES BLOCS DU DERNIER ECRAN : MAJORES, PAS SAUTES, ET PAS NON PLUS
+    # MESURES. Le dernier ecran d'un episode n'a pas de borne de fin (la ligne `ECRAN`
+    # suivante n'existe pas), donc son debit ne se MESURE pas. Jusqu'au 01/12 l'outil
+    # les sautait EN SILENCE : « 0 bloc au-dessus du seuil sur 465 blocs » cachait
+    # 16 blocs jamais regardes, et l'ecart avec les 481 du mode PAROLE n'avait aucune
+    # explication ecrite.
+    # ⭐ Ce qu'on en dit maintenant est un MAJORANT sur, et le mot compte : la formule
+    # « WAV + marge + RESPIRATION - SUR_ESTIME » est une borne INFERIEURE de la duree,
+    # donc mots / duree est une borne SUPERIEURE du debit. Et un majorant suffit a
+    # repondre a la seule question posee : ce bloc depasse-t-il 2,6 mots/s ?
+    if n_bornes:
+        majores = [b for _, bl in toutes_bornes for b in bl if b[4] is not None]
+        sans_wav = [(c, b) for c, bl in toutes_bornes for b in bl if b[4] is None]
+        pire_maj = max((b[4] for b in majores), default=None)
+        print(f"          ⛔ {n_bornes} bloc(s) NON MESURABLE(S) sur "
+              f"{len(toutes_bornes)} episode(s) : DERNIER ecran, pas de borne de fin.")
+        if majores:
+            print(f"             ⭐ MAJORES, et c'est suffisant : debit maximal "
+                  f"possible {pire_maj:.2f} mots/s sur les {len(majores)},")
+            print(f"             donc {sum(1 for b in majores if b[4] > SEUIL_REGLE)} "
+                  f"peut depasser la REGLE de {SEUIL_REGLE} (et "
+                  f"{sum(1 for b in majores if b[4] > SEUIL)} le seuil de {SEUIL}).")
+            print("             majorant = mots / (WAV + marge + RESPIRATION - "
+                  f"{SUR_ESTIME} s), la derniere valeur etant le pire")
+            print("             sur-dimensionnement MESURE de cette formule contre les "
+                  "152 ecrans a deux bornes.")
+            pire = max(majores, key=lambda b: b[4])
+            print(f"             le pire : {pire[0]} {pire[2]} mots en >= "
+                  f"{pire[3]:.2f} s « {pire[5]} »")
+        for cle, b in sans_wav:
+            print(f"             ⛔ {cle} {b[0]} : AUCUN WAV, donc meme pas majore "
+                  "-- ce bloc n'est pas couvert.")
     for cle, muets in manques:
         print(f"  ⚠️ {cle} : {len(muets)} ecran(s) SANS AUCUN TEXTE MESURE — "
               f"{', '.join(muets)}")
@@ -607,7 +716,74 @@ def etalonner():
     return 1
 
 
+def etalon_majorants():
+    """⛔⛔ LE « 0 PEUT DEPASSER LA REGLE » DU MODE REEL EST UN VERDICT, DONC IL DOIT
+    ETRE VU BASCULER. Il porte sur les 16 blocs du dernier ecran, ceux qu'on ne mesure
+    pas mais qu'on MAJORE (voir `mesurer`). Un verdict qu'on n'a jamais vu tomber de
+    l'autre cote ne se distingue pas d'une ligne decorative.
+
+    ⭐ On ne fabrique AUCUNE fausse mesure : on deplace le SEUIL de la regle sous le
+    majorant reel (0,67 mots/s), et la ligne doit compter les 16. Puis on retire les
+    WAV de vue, et elle doit dire qu'elle ne majore plus rien -- l'autre moitie du
+    verdict, celle qui dit « ce bloc n'est PAS couvert » au lieu de se taire.
+    """
+    import contextlib
+    import io
+    global SEUIL_REGLE, SONS
+    ok = rate = 0
+
+    def cas(libelle, motif, present=True):
+        nonlocal ok, rate
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            main(False)
+        vu = motif in buf.getvalue()
+        if vu == present:
+            ok += 1
+            print(f"  ✅ {libelle}")
+        else:
+            rate += 1
+            print(f"  ⛔ {libelle} — motif « {motif} » "
+                  f"{'absent' if present else 'present'}")
+
+    print("=== ETALON DES MAJORANTS DU DERNIER ECRAN ===\n")
+    print("--- 1. l'etat reel : le majorant est sous la regle, et la ligne le dit ---")
+    cas("les 16 sont annonces NON MESURABLES", "16 bloc(s) NON MESURABLE(S)")
+    cas("et MAJORES, avec leur pire majorant", "debit maximal possible 0.67 mots/s")
+    cas("et le verdict est 0 au-dessus de la regle", "donc 0 peut depasser la REGLE")
+
+    print("\n--- 2. REGLE abaissee sous le majorant reel : le verdict doit BASCULER ---")
+    garde_regle = SEUIL_REGLE
+    SEUIL_REGLE = 0.5          # 0,67 > 0,5, donc les 16 deviennent suspects
+    try:
+        cas("le verdict compte maintenant les 16", "donc 16 peut depasser la REGLE")
+        cas("et il ne dit plus 0", "donc 0 peut depasser la REGLE", present=False)
+    finally:
+        SEUIL_REGLE = garde_regle
+
+    print("\n--- 3. WAV hors de vue : il doit REFUSER de majorer, et le DIRE ---")
+    garde_sons = SONS
+    SONS = RACINE / "public" / "sons-qui-n-existe-pas"
+    try:
+        cas("il nomme les blocs non couverts", "AUCUN WAV, donc meme pas majore")
+        cas("et il n'annonce plus de majorant", "debit maximal possible", present=False)
+    finally:
+        SONS = garde_sons
+
+    print("\n--- 4. CONTRE-EPREUVE : tout est revenu en place ---")
+    cas("le majorant reel est de nouveau 0.67", "debit maximal possible 0.67 mots/s")
+    cas("et le verdict est de nouveau 0", "donc 0 peut depasser la REGLE")
+
+    print(f"\nETALON : {ok} cas au vert sur {ok + rate}")
+    if rate:
+        print("⛔ L'ETALON NE PASSE PAS : ne pas se fier au « 0 peut depasser » de cet "
+              "instrument.")
+    return 0 if rate == 0 else 1
+
+
 if __name__ == "__main__":
+    if "--etalon-majorants" in sys.argv:
+        sys.exit(etalon_majorants())
     if "--etalonner" in sys.argv:
         sys.exit(etalonner())
     if "--muet" in sys.argv:
