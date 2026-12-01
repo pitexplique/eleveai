@@ -483,7 +483,14 @@ export default function DashboardEleveClient() {
               href="/coach-ia/maths"
               className="inline-flex items-center gap-2 rounded-full bg-indigo-600 px-5 py-3 text-sm font-black text-white shadow-lg transition hover:bg-indigo-500"
             >
-              🎯 Faire des exercices
+              🎯 Aller au coach
+            </Link>
+            {/* 01/12/2026 — Frédéric : « Aller au coach ou page d'accueil ». */}
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-5 py-3 text-sm font-black text-indigo-700 shadow-sm transition hover:bg-indigo-50"
+            >
+              🏠 Page d&apos;accueil
             </Link>
             <p className="hidden text-sm font-semibold text-slate-600 sm:block">
               Le Coach, ce sont des milliers d&apos;exercices corrigés, notion par notion.
