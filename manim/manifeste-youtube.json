@@ -136225,6 +136225,3746 @@
         "transports",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-fin-cp-longueur-mots",
+      "pas_avant": "2027-12-02",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_lexique",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-paysage-miniature.png",
+      "titre": "Les serpents du jardin : long, court, près, loin — Ti Margo — épisode 1 · Maths CP",
+      "accroche": "Dans le jardin, j'ai 2 serpents en jouet. Ils n'ont pas la même taille. Regarde bien !\n\nDans cette vidéo :\n• long ou court, c'est pour la taille\n• près ou loin, c'est pour la place\n• je compare en regardant bien\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_lexique&display=simple\n\n🦎 Épisode 1 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les serpents du jardin"
+        ],
+        [
+          "00:10",
+          "Long ou court ? · Près ou loin ? · La taille, la place"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "00:55",
+          "Question 2"
+        ],
+        [
+          "01:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "long",
+        "court",
+        "près",
+        "loin",
+        "serpents",
+        "écharpes",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "Quel crayon est le plus court ?",
+          "choix": [
+            "le crayon moyen",
+            "le crayon très court",
+            "le crayon long"
+          ],
+          "reponse": 1,
+          "explication": "Le crayon B s'arrête le premier. C'est le plus court."
+        },
+        {
+          "t": "00:55",
+          "question": "Qui est le plus loin de la niche ?",
+          "choix": [
+            "le chien",
+            "l'oiseau",
+            "le chat"
+          ],
+          "reponse": 2,
+          "explication": "Le chat est tout au fond. C'est lui le plus loin de la niche. Le chien, lui, est tout près."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-longueur-mots-short",
+      "pas_avant": "2027-12-02",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_lexique",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-longueur-mots",
+      "fichier": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-short.mp4",
+      "miniature": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-short-miniature.png",
+      "titre": "Les écharpes de l'hiver : long, court, près, loin — CP #Shorts",
+      "accroche": "Il fait froid. Je veux l'écharpe la plus longue !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quelle maison est près de l'école ? Celle du bas, ou celle de la colline ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_lexique&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #cp",
+      "tags": [
+        "long",
+        "court",
+        "près",
+        "loin",
+        "serpents",
+        "écharpes",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Il fait froid. Je veux l'écharpe la plus longue ! Quelle écharpe est la plus longue ?",
+          "choix": [
+            "la rouge",
+            "la bleue",
+            "elles sont pareilles"
+          ],
+          "reponse": 0,
+          "explication": "La rouge dépasse : c'est la plus longue. Bien au chaud !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-longueur-comparer",
+      "pas_avant": "2027-12-03",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_comparer",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-paysage-miniature.png",
+      "titre": "Les crayons de la trousse : j'aligne d'abord — Ti Margo — épisode 2 · Maths CP",
+      "accroche": "Mon crayon bleu et mon crayon rouge. Lequel est le plus long ? Le bleu a l'air plus long…\n\nDans cette vidéo :\n• pour comparer, j'aligne d'abord les 2 bouts\n• je regarde qui dépasse\n• je peux ranger du plus court au plus long\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_comparer&display=simple\n\n🦎 Épisode 2 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les crayons de la trousse"
+        ],
+        [
+          "00:10",
+          "J'aligne les deux bouts · Qui dépasse ? · Du plus court au plus long"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des longueurs",
+        "aligner",
+        "ranger",
+        "crayons",
+        "tambour",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "Les rubans sont bien alignés. Lequel est le plus long ?",
+          "choix": [
+            "le jaune",
+            "le vert",
+            "ils sont pareils"
+          ],
+          "reponse": 0,
+          "explication": "Ils partent du même endroit, et le jaune dépasse. Le jaune est le plus long."
+        },
+        {
+          "t": "01:03",
+          "question": "Attention, ces pailles ne sont pas alignées ! Laquelle est vraiment la plus longue ?",
+          "choix": [
+            "la violette",
+            "elles sont pareilles",
+            "l'orange"
+          ],
+          "reponse": 2,
+          "explication": "J'aligne les pailles au même départ. C'est l'orange qui dépasse. La violette me trompait !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-longueur-comparer-short",
+      "pas_avant": "2027-12-03",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-longueur-comparer",
+      "fichier": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-short.mp4",
+      "miniature": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-short-miniature.png",
+      "titre": "Les baguettes du tambour : j'aligne d'abord — CP #Shorts",
+      "accroche": "Mes 2 baguettes de tambour. La marron a l'air plus longue…\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : range les serpents du plus court au plus long. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #cp",
+      "tags": [
+        "comparer des longueurs",
+        "aligner",
+        "ranger",
+        "crayons",
+        "tambour",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Mes 2 baguettes de tambour. La marron a l'air plus longue… Comment savoir laquelle est la plus longue ?",
+          "choix": [
+            "c'est la marron",
+            "je dois les aligner",
+            "c'est la blanche"
+          ],
+          "reponse": 1,
+          "explication": "J'aligne d'abord. Et voilà : elles sont pareilles !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-bandelette",
+      "pas_avant": "2027-12-04",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_mesurer_unite",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-paysage-miniature.png",
+      "titre": "La bandelette de papier : mesurer avec une bandelette — Ti Margo — épisode 3 · Maths CP",
+      "accroche": "La table et le banc ne bougent pas. Lequel est le plus long ? Je ne peux pas les mettre côte à côte…\n\nDans cette vidéo :\n• je pose la bandelette bout à bout, sans laisser de trou\n• je compte\n• le plus grand nombre, c'est le plus long\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_mesurer_unite&display=simple\n\n🦎 Épisode 3 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "La bandelette de papier"
+        ],
+        [
+          "00:10",
+          "La table : 4 bandelettes"
+        ],
+        [
+          "00:22",
+          "Le banc : 6 bandelettes · 6, plus que 4"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:11",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "mesurer",
+        "reporter une unité",
+        "bandelette",
+        "bout à bout",
+        "trombones",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Le tapis mesure 5 bandelettes. La porte mesure 3 bandelettes. Qui est le plus long ?",
+          "choix": [
+            "la porte",
+            "ils sont pareils",
+            "le tapis"
+          ],
+          "reponse": 2,
+          "explication": "5 bandelettes, c'est plus que 3. Le tapis est le plus long."
+        },
+        {
+          "t": "01:11",
+          "question": "Qui mesure bien ?",
+          "choix": [
+            "Inès",
+            "Léo",
+            "les deux"
+          ],
+          "reponse": 0,
+          "explication": "Inès pose sa bandelette bout à bout, sans trou. Léo laisse des trous : il se trompe !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-bandelette-short",
+      "pas_avant": "2027-12-04",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_mesurer_unite",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-bandelette",
+      "fichier": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-short.mp4",
+      "miniature": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-short-miniature.png",
+      "titre": "Les trombones : mesurer avec une bandelette — CP #Shorts",
+      "accroche": "Je mesure mon livre avec des trombones, bout à bout.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la gomme mesure 2 trombones, la trousse 5. Laquelle est la plus longue ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_mesurer_unite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #cp",
+      "tags": [
+        "mesurer",
+        "reporter une unité",
+        "bandelette",
+        "bout à bout",
+        "trombones",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Je mesure mon livre avec des trombones, bout à bout. Combien de trombones pour la longueur du livre ?",
+          "choix": [
+            "6",
+            "7",
+            "8"
+          ],
+          "reponse": 1,
+          "explication": "1, 2, 3, 4, 5, 6, 7. Mon livre mesure 7 trombones !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-regle",
+      "pas_avant": "2027-12-05",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_regle",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-paysage-miniature.png",
+      "titre": "La règle de l'écolier : je pars du 0 — Ti Margo — épisode 4 · Maths CP",
+      "accroche": "Voici ma règle. Elle a des petits traits, et des nombres : 0, 1, 2… Elle compte en centimètres.\n\nDans cette vidéo :\n• je pose le bout sur le 0\n• je lis le nombre où l'objet finit\n• j'écris c, m, pour centimètres\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_regle&display=simple\n\n🦎 Épisode 4 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "La règle de l'écolier"
+        ],
+        [
+          "00:11",
+          "Je pars du 0 · Où finit le crayon ? · Les centimètres : cm"
+        ],
+        [
+          "00:33",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "règle",
+        "centimètre",
+        "mesurer avec la règle",
+        "partir du 0",
+        "chenille",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:33",
+          "question": "La clé part du 0. Combien mesure-t-elle ?",
+          "choix": [
+            "5 cm",
+            "4 cm",
+            "3 cm"
+          ],
+          "reponse": 1,
+          "explication": "La clé finit au 4. Elle mesure 4 cm."
+        },
+        {
+          "t": "01:06",
+          "question": "Attention, ce ruban ne part pas du 0 ! Il va du 1 au 6. Combien mesure-t-il ?",
+          "choix": [
+            "5 cm",
+            "6 cm",
+            "7 cm"
+          ],
+          "reponse": 0,
+          "explication": "Je ramène le ruban au 0 : il finit au 5. Ou je compte les espaces : 1, 2, 3, 4, 5. 5 cm !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-regle-short",
+      "pas_avant": "2027-12-05",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_regle",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-regle",
+      "fichier": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-short.mp4",
+      "miniature": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-short-miniature.png",
+      "titre": "La chenille sur la règle : je pars du 0 — CP #Shorts",
+      "accroche": "Une chenille s'est couchée sur ma règle. Elle part du 0.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien mesure ce pinceau ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_regle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #cp",
+      "tags": [
+        "règle",
+        "centimètre",
+        "mesurer avec la règle",
+        "partir du 0",
+        "chenille",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Une chenille s'est couchée sur ma règle. Elle part du 0. Combien mesure la chenille ?",
+          "choix": [
+            "10 cm",
+            "8 cm",
+            "9 cm"
+          ],
+          "reponse": 2,
+          "explication": "Elle part du 0 et finit au 9. 9 cm !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-metre-cm",
+      "pas_avant": "2027-12-06",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_m_cm",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-paysage-miniature.png",
+      "titre": "Le mètre de la menuisière : 1 m = 100 cm — Ti Margo — épisode 5 · Maths CP",
+      "accroche": "Ma règle est petite. Pour mesurer une grande porte, la menuisière a 1 m !\n\nDans cette vidéo :\n• les petites longueurs en centimètres\n• les grandes en mètres\n• 1 m = 100 cm\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_m_cm&display=simple\n\n🦎 Épisode 5 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le mètre de la menuisière"
+        ],
+        [
+          "00:15",
+          "1 m = 100 cm · Centimètres ou mètres ?"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "01:04",
+          "Question 2"
+        ],
+        [
+          "01:35",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "mètre",
+        "centimètre",
+        "1 m = 100 cm",
+        "menuisière",
+        "canne à sucre",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "Ma trousse mesure plutôt combien ?",
+          "choix": [
+            "2 cm",
+            "1 m",
+            "20 cm"
+          ],
+          "reponse": 2,
+          "explication": "2 cm, c'est une gomme. 1 m, c'est une table. Ma trousse, c'est 20 cm."
+        },
+        {
+          "t": "01:04",
+          "question": "Et la porte de la classe ?",
+          "choix": [
+            "2 cm",
+            "2 m",
+            "20 cm"
+          ],
+          "reponse": 1,
+          "explication": "La porte, c'est grand : 2 m. 2 mètres rubans, l'un au-dessus de l'autre."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-metre-cm-short",
+      "pas_avant": "2027-12-06",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_m_cm",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-metre-cm",
+      "fichier": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-short.mp4",
+      "miniature": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-short-miniature.png",
+      "titre": "La canne à sucre : 1 m = 100 cm — CP #Shorts",
+      "accroche": "J'ai mesuré une canne à sucre. Elle fait 2 m !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un lit se mesure en mètres ou en centimètres ? Et un timbre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_m_cm&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #cp",
+      "tags": [
+        "mètre",
+        "centimètre",
+        "1 m = 100 cm",
+        "menuisière",
+        "canne à sucre",
+        "longueurs",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "J'ai mesuré une canne à sucre. Elle fait 2 m ! 2 m, c'est combien de centimètres ?",
+          "choix": [
+            "200 cm",
+            "2 cm",
+            "20 cm"
+          ],
+          "reponse": 0,
+          "explication": "1 m, 100 cm. 2 m, 100 et encore 100 : 200 cm !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-longueur-defi",
+      "pas_avant": "2027-12-07",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_defi",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-paysage-miniature.png",
+      "titre": "Les défis du ruban : défis des longueurs — Ti Margo — épisode 6 · Maths CP",
+      "accroche": "Aujourd'hui, 3 défis de longueurs. Prépare ta règle !\n\nDans cette vidéo :\n• je lis la règle à partir du 0\n• ce qui dépasse, c'est l'écart\n• 1 m = 100 cm\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_defi&display=simple\n\n🦎 Épisode 6 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les défis du ruban"
+        ],
+        [
+          "00:16",
+          "8 − 5 = 3 cm de plus · Défi 2 : un trait de 6 cm"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:12",
+          "Question 2"
+        ],
+        [
+          "01:46",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "longueurs",
+        "écart",
+        "tracer un trait",
+        "escargots",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "La ficelle mesure 9 cm. Le fil, 4 cm. La ficelle a combien de plus ?",
+          "choix": [
+            "5 cm",
+            "4 cm",
+            "13 cm"
+          ],
+          "reponse": 0,
+          "explication": "9 − 4, 5. La ficelle a 5 cm de plus."
+        },
+        {
+          "t": "01:12",
+          "question": "Un bâton d'un mètre, un bâton de 100 cm. Lequel est le plus long ?",
+          "choix": [
+            "celui d'un mètre",
+            "ils sont pareils",
+            "celui de cent centimètres"
+          ],
+          "reponse": 1,
+          "explication": "1 m = 100 cm. Les 2 bâtons sont pareils !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-longueur-defi-short",
+      "pas_avant": "2027-12-07",
+      "notionId": "longueur",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_longueur_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-longueur-defi",
+      "fichier": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-short.mp4",
+      "miniature": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-short-miniature.png",
+      "titre": "La course des escargots : défis des longueurs — CP #Shorts",
+      "accroche": "Course d'escargots ! Ils sont partis du 0.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : sur ta règle, tu traces un trait de 10 cm. Tu pars de quel nombre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #cp",
+      "tags": [
+        "défi",
+        "longueurs",
+        "écart",
+        "tracer un trait",
+        "escargots",
+        "mesure",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Course d'escargots ! Ils sont partis du 0. Le jaune est au 7, le rose au 4. Le jaune a combien d'avance ?",
+          "choix": [
+            "11 cm",
+            "4 cm",
+            "3 cm"
+          ],
+          "reponse": 2,
+          "explication": "Du 4 au 7 : 3 cases. 3 cm d'avance !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-sur-sous",
+      "pas_avant": "2027-12-08",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_vocabulaire",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-paysage-miniature.png",
+      "titre": "Le chat de la chambre : sur, sous, entre, devant, derrière — Ti Margo — épisode 7 · Maths CP",
+      "accroche": "Mon chat aime se cacher dans ma chambre. Où est-il ?\n\nDans cette vidéo :\n• sur, c'est au-dessus et posé\n• sous, c'est en dessous\n• entre, c'est au milieu de 2\n• et devant, derrière\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_vocabulaire&display=simple\n\n🦎 Épisode 7 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le chat de la chambre"
+        ],
+        [
+          "00:13",
+          "Entre · Devant, derrière"
+        ],
+        [
+          "00:26",
+          "Question 1"
+        ],
+        [
+          "00:55",
+          "Question 2"
+        ],
+        [
+          "01:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "sur",
+        "sous",
+        "entre",
+        "devant",
+        "derrière",
+        "se repérer",
+        "chat",
+        "ballon",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:26",
+          "question": "Qui est sous l'étagère ?",
+          "choix": [
+            "la poupée",
+            "l'ours",
+            "la balle"
+          ],
+          "reponse": 2,
+          "explication": "La balle est en dessous de l'étagère. Elle est sous l'étagère."
+        },
+        {
+          "t": "00:55",
+          "question": "Lina, Tom et Awa sont en rang. Qui est entre les 2 autres ?",
+          "choix": [
+            "Tom",
+            "Lina",
+            "Awa"
+          ],
+          "reponse": 0,
+          "explication": "Tom a Lina d'un côté, et Awa de l'autre. Il est entre les 2."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-sur-sous-short",
+      "pas_avant": "2027-12-08",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_vocabulaire",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-sur-sous",
+      "fichier": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-short.mp4",
+      "miniature": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-short-miniature.png",
+      "titre": "Le ballon caché : sur, sous, entre, devant, derrière — CP #Shorts",
+      "accroche": "J'ai perdu mon ballon dans le jardin. Je le vois un peu…\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : l'oiseau est sur la branche. Et le chat, il est où par rapport à l'arbre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_vocabulaire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #reperage #cp",
+      "tags": [
+        "sur",
+        "sous",
+        "entre",
+        "devant",
+        "derrière",
+        "se repérer",
+        "chat",
+        "ballon",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "J'ai perdu mon ballon dans le jardin. Je le vois un peu… Où est mon ballon ?",
+          "choix": [
+            "sur le banc",
+            "derrière le buisson",
+            "sous l'arbre"
+          ],
+          "reponse": 1,
+          "explication": "Le buisson le cache : il est derrière le buisson. Trouvé !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-gauche-droite",
+      "pas_avant": "2027-12-09",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_gauche_droite",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-paysage-miniature.png",
+      "titre": "Mes deux mains : ma gauche, ma droite — Ti Margo — épisode 8 · Maths CP",
+      "accroche": "Je me tourne, comme toi. Maintenant, ma gauche est du même côté que ta gauche.\n\nDans cette vidéo :\n• je connais ma droite et ma gauche\n• une rangée se lit de gauche à droite\n• face à face, les côtés s'inversent : je me mets à la place de l'autre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_gauche_droite&display=simple\n\n🦎 Épisode 8 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Mes deux mains"
+        ],
+        [
+          "00:16",
+          "Ma main gauche · À gauche, à droite, entre"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "00:56",
+          "Question 2"
+        ],
+        [
+          "01:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "gauche",
+        "droite",
+        "latéralité",
+        "face à face",
+        "balles",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "Quel animal est tout à droite ?",
+          "choix": [
+            "le chien",
+            "le lapin",
+            "le chat"
+          ],
+          "reponse": 1,
+          "explication": "Tout au bout, du côté droit : le lapin."
+        },
+        {
+          "t": "00:56",
+          "question": "Noah me fait face. Il lève la main de ce côté. C'est sa main droite, ou sa main gauche ?",
+          "choix": [
+            "je ne peux pas savoir",
+            "c'est sa droite",
+            "c'est sa gauche"
+          ],
+          "reponse": 2,
+          "explication": "Je me mets à sa place, dans le même sens que lui. C'est sa main gauche ! Quand on se fait face, nos côtés sont inversés."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-gauche-droite-short",
+      "pas_avant": "2027-12-09",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_gauche_droite",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-gauche-droite",
+      "fichier": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-short.mp4",
+      "miniature": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-short-miniature.png",
+      "titre": "Le ballon de mon ami : ma gauche, ma droite — CP #Shorts",
+      "accroche": "Je suis tourné comme toi. 2 balles : une rouge, une bleue.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quelle tasse est tout à gauche ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_gauche_droite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #reperage #cp",
+      "tags": [
+        "gauche",
+        "droite",
+        "latéralité",
+        "face à face",
+        "balles",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je suis tourné comme toi. 2 balles : une rouge, une bleue. Quelle balle est à ma droite ?",
+          "choix": [
+            "la rouge",
+            "la bleue",
+            "les deux"
+          ],
+          "reponse": 0,
+          "explication": "Ma main droite attrape la balle rouge. Elle est à ma droite !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-plan-classe",
+      "pas_avant": "2027-12-10",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_quadrillage",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-paysage-miniature.png",
+      "titre": "Le plan de la classe : se repérer sur un plan — Ti Margo — épisode 9 · Maths CP",
+      "accroche": "Voici ma classe. Et si je la regardais d'en haut, comme un oiseau ?\n\nDans cette vidéo :\n• un plan, c'est la classe vue d'en haut\n• je cherche des repères : le tableau, la porte, la fenêtre\n• et j'utilise près, loin, entre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_quadrillage&display=simple\n\n🦎 Épisode 9 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le plan de la classe"
+        ],
+        [
+          "00:20",
+          "Ma table sur le plan · Une cachette sur le plan"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:29",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "plan",
+        "plan de la classe",
+        "se repérer",
+        "doudou",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "La table de Jade est près du tableau, et près de la porte. C'est laquelle ?",
+          "choix": [
+            "la table de devant, côté porte",
+            "la table du milieu",
+            "la table du fond, côté fenêtre"
+          ],
+          "reponse": 0,
+          "explication": "Elle est devant, près du tableau, et du côté de la porte."
+        },
+        {
+          "t": "01:03",
+          "question": "La gomme est tombée entre les 2 tables du milieu. Où est-elle sur le plan ?",
+          "choix": [
+            "la case A",
+            "la case B",
+            "la case C"
+          ],
+          "reponse": 2,
+          "explication": "Entre les 2 tables du milieu : c'est là !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-plan-classe-short",
+      "pas_avant": "2027-12-10",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_quadrillage",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-plan-classe",
+      "fichier": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-short.mp4",
+      "miniature": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-short-miniature.png",
+      "titre": "Le doudou caché : se repérer sur un plan — CP #Shorts",
+      "accroche": "Mon petit frère a caché mon doudou. Il m'a fait un plan !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : sur ce plan, où est caché le ballon ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_quadrillage&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #reperage #cp",
+      "tags": [
+        "plan",
+        "plan de la classe",
+        "se repérer",
+        "doudou",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Mon petit frère a caché mon doudou. Il m'a fait un plan ! D'après le plan, où est mon doudou ?",
+          "choix": [
+            "sous l'armoire",
+            "au pied du lit",
+            "près de la porte"
+          ],
+          "reponse": 1,
+          "explication": "L'étoile est au pied du lit. Le voilà !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-deplacement",
+      "pas_avant": "2027-12-11",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_deplacement",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-paysage-miniature.png",
+      "titre": "Le chemin de la tortue : décrire un déplacement — Ti Margo — épisode 10 · Maths CP",
+      "accroche": "Ma tortue veut sa salade. Je vais lui dire le chemin, case par case.\n\nDans cette vidéo :\n• je compte les cases\n• je dis la direction : vers la droite, la gauche, le haut, le bas\n• j'avance étape par étape\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_deplacement&display=simple\n\n🦎 Épisode 10 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le chemin de la tortue"
+        ],
+        [
+          "00:14",
+          "2 cases vers le haut · Je dis mon chemin"
+        ],
+        [
+          "00:27",
+          "Question 1"
+        ],
+        [
+          "00:56",
+          "Question 2"
+        ],
+        [
+          "01:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "déplacement",
+        "quadrillage",
+        "vers la droite",
+        "vers le haut",
+        "tortue",
+        "souris",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:27",
+          "question": "La tortue avance de 2 cases vers la droite, puis d'une case vers le haut. Où arrive-t-elle ?",
+          "choix": [
+            "la case A",
+            "la case B",
+            "la case C"
+          ],
+          "reponse": 2,
+          "explication": "2 vers la droite, un vers le haut. Elle arrive en C."
+        },
+        {
+          "t": "00:56",
+          "question": "Quel est le chemin du poussin ?",
+          "choix": [
+            "3 cases vers le haut",
+            "4 cases vers le haut",
+            "4 cases vers la droite"
+          ],
+          "reponse": 1,
+          "explication": "1, 2, 3, 4 : 4 cases vers le haut."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-deplacement-short",
+      "pas_avant": "2027-12-11",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_deplacement",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-deplacement",
+      "fichier": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-short.mp4",
+      "miniature": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-short-miniature.png",
+      "titre": "La souris et le fromage : décrire un déplacement — CP #Shorts",
+      "accroche": "Ma souris a faim. Le fromage est sur sa ligne.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dis le chemin du chien jusqu'à son os. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #reperage #cp",
+      "tags": [
+        "déplacement",
+        "quadrillage",
+        "vers la droite",
+        "vers le haut",
+        "tortue",
+        "souris",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Ma souris a faim. Le fromage est sur sa ligne. Quel chemin pour aller au fromage ?",
+          "choix": [
+            "5 cases vers la droite",
+            "5 cases vers le haut",
+            "4 cases vers la droite"
+          ],
+          "reponse": 0,
+          "explication": "1, 2, 3, 4, 5, vers la droite. Miam !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-assemblage",
+      "pas_avant": "2027-12-12",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_assemblage",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-paysage-miniature.png",
+      "titre": "La tour de cubes : reproduire un assemblage — Ti Margo — épisode 11 · Maths CP",
+      "accroche": "Mon amie a construit ce modèle. Je veux faire le même !\n\nDans cette vidéo :\n• je regarde bien le modèle\n• je compte les cubes et je repère les couleurs\n• je construis du bas vers le haut\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_assemblage&display=simple\n\n🦎 Épisode 11 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "La tour de cubes"
+        ],
+        [
+          "00:14",
+          "D'abord le bas · Puis le haut"
+        ],
+        [
+          "00:27",
+          "Question 1"
+        ],
+        [
+          "00:54",
+          "Question 2"
+        ],
+        [
+          "01:20",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "assemblage",
+        "cubes",
+        "reproduire un modèle",
+        "tour",
+        "train",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:27",
+          "question": "Combien de cubes dans ce modèle ?",
+          "choix": [
+            "3",
+            "4",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "2 en bas, 2 en haut. 4 cubes !"
+        },
+        {
+          "t": "00:54",
+          "question": "Quelle copie est pareille au modèle ?",
+          "choix": [
+            "le cube à droite sur le pavé",
+            "le cube à gauche sur le pavé",
+            "le cube sous le pavé"
+          ],
+          "reponse": 0,
+          "explication": "Le cube rouge est sur le pavé, du côté droit. Comme le modèle !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-assemblage-short",
+      "pas_avant": "2027-12-12",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_assemblage",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-assemblage",
+      "fichier": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-short.mp4",
+      "miniature": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-short-miniature.png",
+      "titre": "Le petit train de cubes : reproduire un assemblage — CP #Shorts",
+      "accroche": "J'ai fait un petit train en cubes, avec sa cheminée !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de cubes pour faire la même chose ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_assemblage&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #reperage #cp",
+      "tags": [
+        "assemblage",
+        "cubes",
+        "reproduire un modèle",
+        "tour",
+        "train",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "J'ai fait un petit train en cubes, avec sa cheminée ! Combien de cubes pour mon train ?",
+          "choix": [
+            "5",
+            "7",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "5 cubes en bas, et un pour la cheminée. 6 cubes !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-reperage-defi",
+      "pas_avant": "2027-12-13",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_defi",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-paysage-miniature.png",
+      "titre": "La chasse au trésor : défi de repérage — Ti Margo — épisode 12 · Maths CP",
+      "accroche": "Une chasse au trésor ! Il faut bien se repérer.\n\nDans cette vidéo :\n• j'utilise les mots de la place : sur, sous, entre, derrière\n• je suis le chemin case par case\n• et je vérifie à la fin\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_defi&display=simple\n\n🦎 Épisode 12 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "La chasse au trésor"
+        ],
+        [
+          "00:12",
+          "Indice 2 : le chemin · Le trésor !"
+        ],
+        [
+          "00:24",
+          "Question 1"
+        ],
+        [
+          "00:52",
+          "Question 2"
+        ],
+        [
+          "01:21",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "repérage",
+        "chasse au trésor",
+        "indices",
+        "chaton",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:24",
+          "question": "Quel coquillage est entre le blanc et le jaune ?",
+          "choix": [
+            "le bleu",
+            "le rose",
+            "le blanc"
+          ],
+          "reponse": 0,
+          "explication": "Le bleu a le blanc d'un côté, le jaune de l'autre."
+        },
+        {
+          "t": "00:52",
+          "question": "Le chat va une case vers la droite, puis 2 cases vers le haut. Où arrive-t-il ?",
+          "choix": [
+            "la case A",
+            "la case B",
+            "la case C"
+          ],
+          "reponse": 1,
+          "explication": "Une vers la droite, 2 vers le haut. Il arrive en B !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-reperage-defi-short",
+      "pas_avant": "2027-12-13",
+      "notionId": "reperage",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_reperage_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-reperage-defi",
+      "fichier": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-short.mp4",
+      "miniature": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-short-miniature.png",
+      "titre": "Le chaton perdu : défi de repérage — CP #Shorts",
+      "accroche": "Mon chaton dort. Mon papa me dit : il est sous le canapé, à gauche de la lampe.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel livre est entre les 2 autres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #reperage #cp",
+      "tags": [
+        "défi",
+        "repérage",
+        "chasse au trésor",
+        "indices",
+        "chaton",
+        "repérage dans l'espace",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Mon chaton dort. Mon papa me dit : il est sous le canapé, à gauche de la lampe. Où dort mon chaton ?",
+          "choix": [
+            "sur le canapé",
+            "dans le panier",
+            "sous le canapé, à gauche de la lampe"
+          ],
+          "reponse": 2,
+          "explication": "Sous le canapé, et à gauche de la lampe. Chut, il dort !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-figures",
+      "pas_avant": "2027-12-14",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_reconnaitre",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-paysage-miniature.png",
+      "titre": "Les formes du goûter : disque, carré, rectangle, triangle — Ti Margo — épisode 13 · Maths CP",
+      "accroche": "Mon goûter a plein de formes. Tu les connais ?\n\nDans cette vidéo :\n• le disque est tout rond\n• je reconnais le carré, le rectangle et le triangle\n• une figure tournée garde son nom\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_reconnaitre&display=simple\n\n🦎 Épisode 13 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les formes du goûter"
+        ],
+        [
+          "00:13",
+          "Le carré, le rectangle · Le triangle"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "00:53",
+          "Question 2"
+        ],
+        [
+          "01:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "figures",
+        "disque",
+        "carré",
+        "rectangle",
+        "triangle",
+        "cerf-volant",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "Où est le triangle ?",
+          "choix": [
+            "un disque",
+            "un triangle",
+            "un rectangle"
+          ],
+          "reponse": 1,
+          "explication": "3 côtés : 1, 2, 3. C'est le triangle."
+        },
+        {
+          "t": "00:53",
+          "question": "Cette figure est penchée. Qu'est-ce que c'est ?",
+          "choix": [
+            "un triangle",
+            "un rectangle",
+            "un carré"
+          ],
+          "reponse": 2,
+          "explication": "Je la tourne : 4 côtés pareils. C'est un carré, même penché !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-figures-short",
+      "pas_avant": "2027-12-14",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-figures",
+      "fichier": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-short.mp4",
+      "miniature": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-short-miniature.png",
+      "titre": "Le cerf-volant : disque, carré, rectangle, triangle — CP #Shorts",
+      "accroche": "Voici mon cerf-volant. Il est fait de formes !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de triangles sur la queue de mon cerf-volant ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #geometrie #cp",
+      "tags": [
+        "figures",
+        "disque",
+        "carré",
+        "rectangle",
+        "triangle",
+        "cerf-volant",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Voici mon cerf-volant. Il est fait de formes ! La forme jaune au milieu, c'est quoi ?",
+          "choix": [
+            "un disque",
+            "un carré",
+            "un triangle"
+          ],
+          "reponse": 0,
+          "explication": "Elle est toute ronde, sans coin. C'est un disque !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-cotes-sommets",
+      "pas_avant": "2027-12-15",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_decrire",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-paysage-miniature.png",
+      "titre": "Les côtés et les sommets : compter côtés et sommets — Ti Margo — épisode 14 · Maths CP",
+      "accroche": "Une coccinelle se promène sur mon triangle. Elle suit le bord…\n\nDans cette vidéo :\n• un côté, c'est un trait droit du bord\n• un sommet, c'est une pointe\n• le triangle en a 3, le carré et le rectangle 4\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_decrire&display=simple\n\n🦎 Épisode 14 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les côtés et les sommets"
+        ],
+        [
+          "00:15",
+          "Les sommets · Le carré : 4 et 4"
+        ],
+        [
+          "00:27",
+          "Question 1"
+        ],
+        [
+          "00:56",
+          "Question 2"
+        ],
+        [
+          "01:19",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "côtés",
+        "sommets",
+        "triangle",
+        "carré",
+        "figures",
+        "panneau",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:27",
+          "question": "Combien de sommets a ce rectangle ?",
+          "choix": [
+            "3",
+            "5",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "1, 2, 3, 4. 4 sommets !"
+        },
+        {
+          "t": "00:56",
+          "question": "Quelle figure a 3 côtés ?",
+          "choix": [
+            "un triangle",
+            "un carré",
+            "un rectangle"
+          ],
+          "reponse": 0,
+          "explication": "1, 2, 3 côtés : c'est le triangle."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-cotes-sommets-short",
+      "pas_avant": "2027-12-15",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_decrire",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-cotes-sommets",
+      "fichier": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-short.mp4",
+      "miniature": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-short-miniature.png",
+      "titre": "Le panneau de la route : compter côtés et sommets — CP #Shorts",
+      "accroche": "Je m'arrête devant ce panneau. Il a une drôle de forme.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de sommets a cette fenêtre carrée ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_decrire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #geometrie #cp",
+      "tags": [
+        "côtés",
+        "sommets",
+        "triangle",
+        "carré",
+        "figures",
+        "panneau",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Je m'arrête devant ce panneau. Il a une drôle de forme. Combien de côtés a ce panneau ?",
+          "choix": [
+            "4",
+            "3",
+            "5"
+          ],
+          "reponse": 1,
+          "explication": "1, 2, 3 côtés. C'est un triangle !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-solides",
+      "pas_avant": "2027-12-16",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_solide_reconnaitre",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-paysage-miniature.png",
+      "titre": "Le coffre à jouets : cube, pavé, boule… — Ti Margo — épisode 15 · Maths CP",
+      "accroche": "Dans mon coffre à jouets, il y a des solides. On les sort ?\n\nDans cette vidéo :\n• la boule roule partout\n• le cube a des faces carrées pareilles, le pavé est plus long\n• le cône a une pointe, le cylindre roule tout droit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_solide_reconnaitre&display=simple\n\n🦎 Épisode 15 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le coffre à jouets"
+        ],
+        [
+          "00:14",
+          "Le cube, le pavé · Le cône, le cylindre"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:01",
+          "Question 2"
+        ],
+        [
+          "01:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "solides",
+        "cube",
+        "pavé",
+        "boule",
+        "cône",
+        "cylindre",
+        "jouets",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "Le ballon de foot, c'est quel solide ?",
+          "choix": [
+            "une boule",
+            "un cube",
+            "un pavé"
+          ],
+          "reponse": 0,
+          "explication": "Il est tout rond, il roule partout. C'est une boule."
+        },
+        {
+          "t": "01:01",
+          "question": "La boîte de mouchoirs, c'est quel solide ?",
+          "choix": [
+            "une boule",
+            "un cube",
+            "un pavé"
+          ],
+          "reponse": 2,
+          "explication": "Elle est longue, avec des faces rectangles. C'est un pavé."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-solides-short",
+      "pas_avant": "2027-12-16",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_solide_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-solides",
+      "fichier": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-short.mp4",
+      "miniature": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-short-miniature.png",
+      "titre": "Les courses : cube, pavé, boule… — CP #Shorts",
+      "accroche": "Dans le sac de courses, il y a une surprise : un dé !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : l'orange, c'est quel solide ? Et la brique de lait ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_solide_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #geometrie #cp",
+      "tags": [
+        "solides",
+        "cube",
+        "pavé",
+        "boule",
+        "cône",
+        "cylindre",
+        "jouets",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Dans le sac de courses, il y a une surprise : un dé ! Le dé, c'est quel solide ?",
+          "choix": [
+            "une boule",
+            "un cube",
+            "un cône"
+          ],
+          "reponse": 1,
+          "explication": "Toutes ses faces sont des carrés pareils. C'est un cube !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-faces",
+      "pas_avant": "2027-12-17",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_solide_faces",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-paysage-miniature.png",
+      "titre": "Les faces du dé : les faces des solides — Ti Margo — épisode 16 · Maths CP",
+      "accroche": "Mon dé a des côtés tout plats. On les appelle des faces.\n\nDans cette vidéo :\n• une face, c'est un côté tout plat du solide\n• le cube a 6 faces carrées\n• le pavé a 6 faces rectangles\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_solide_faces&display=simple\n\n🦎 Épisode 16 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les faces du dé"
+        ],
+        [
+          "00:15",
+          "Le cube : 6 faces carrées · Le pavé : 6 faces rectangles"
+        ],
+        [
+          "00:28",
+          "Question 1"
+        ],
+        [
+          "00:54",
+          "Question 2"
+        ],
+        [
+          "01:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "faces",
+        "cube",
+        "pavé",
+        "solides",
+        "dé",
+        "boîte",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "Combien de faces a ce dé ?",
+          "choix": [
+            "6",
+            "4",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "Je le déplie : 6 faces carrées."
+        },
+        {
+          "t": "00:54",
+          "question": "Les faces de cette boîte de céréales, ce sont quelles figures ?",
+          "choix": [
+            "des disques",
+            "des rectangles",
+            "des triangles"
+          ],
+          "reponse": 1,
+          "explication": "Ses faces sont des rectangles. C'est un pavé."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-faces-short",
+      "pas_avant": "2027-12-17",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_solide_faces",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-faces",
+      "fichier": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-short.mp4",
+      "miniature": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-short-miniature.png",
+      "titre": "La boîte à chaussures : les faces des solides — CP #Shorts",
+      "accroche": "Je peins ma boîte à chaussures. Une couleur par face !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : les faces de ce cube, ce sont des carrés ou des triangles ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_solide_faces&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #geometrie #cp",
+      "tags": [
+        "faces",
+        "cube",
+        "pavé",
+        "solides",
+        "dé",
+        "boîte",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Je peins ma boîte à chaussures. Une couleur par face ! Combien de couleurs me faut-il, une par face ?",
+          "choix": [
+            "4",
+            "5",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "Dessus, dessous, devant, derrière, et les 2 bouts. 6 faces, 6 couleurs !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-alignement",
+      "pas_avant": "2027-12-18",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_alignement",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-paysage-miniature.png",
+      "titre": "Les cailloux alignés : des points alignés ? — Ti Margo — épisode 17 · Maths CP",
+      "accroche": "Mes 3 cailloux sont-ils bien en ligne ? Ils en ont l'air…\n\nDans cette vidéo :\n• alignés, c'est sur une même ligne droite\n• mes yeux peuvent se tromper\n• alors je vérifie avec la règle\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_alignement&display=simple\n\n🦎 Épisode 17 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cailloux alignés"
+        ],
+        [
+          "00:15",
+          "Pas alignés ! · Maintenant, alignés"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "00:54",
+          "Question 2"
+        ],
+        [
+          "01:29",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "alignement",
+        "points alignés",
+        "règle",
+        "cailloux",
+        "fourmis",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "Dans quel groupe les 3 points sont-ils alignés ?",
+          "choix": [
+            "les points rouges",
+            "les points bleus",
+            "les points verts"
+          ],
+          "reponse": 2,
+          "explication": "La règle touche les 3 points. Ils sont alignés."
+        },
+        {
+          "t": "00:54",
+          "question": "Ces 3 points ont l'air alignés. Que faire ?",
+          "choix": [
+            "je dis oui",
+            "je vérifie avec la règle",
+            "je ne peux pas savoir"
+          ],
+          "reponse": 1,
+          "explication": "Je vérifie avec la règle. Tu vois ? Le point du milieu dépasse : ils ne sont pas alignés !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-alignement-short",
+      "pas_avant": "2027-12-18",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_alignement",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-alignement",
+      "fichier": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-short.mp4",
+      "miniature": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-short-miniature.png",
+      "titre": "Les trois fourmis : des points alignés ? — CP #Shorts",
+      "accroche": "3 fourmis se sont arrêtées sur ma feuille. Je pose ma règle.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : ces 3 coccinelles sont-elles alignées ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_alignement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #geometrie #cp",
+      "tags": [
+        "alignement",
+        "points alignés",
+        "règle",
+        "cailloux",
+        "fourmis",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "3 fourmis se sont arrêtées sur ma feuille. Je pose ma règle. La règle touche les 3 fourmis. Elles sont…",
+          "choix": [
+            "alignées",
+            "pas alignées",
+            "je ne sais pas"
+          ],
+          "reponse": 0,
+          "explication": "La règle les touche toutes les 3. Elles sont alignées !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-tracer",
+      "pas_avant": "2027-12-19",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_tracer",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-paysage-miniature.png",
+      "titre": "Le quadrillage magique : tracer sur un quadrillage — Ti Margo — épisode 18 · Maths CP",
+      "accroche": "Sur mon quadrillage, j'ai commencé un carré. Il manque des côtés !\n\nDans cette vidéo :\n• je suis les lignes du quadrillage\n• je compte les carreaux\n• je trace avec ma règle\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_tracer&display=simple\n\n🦎 Épisode 18 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le quadrillage magique"
+        ],
+        [
+          "00:15",
+          "Je trace avec la règle · Mon carré est fini"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:27",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tracer",
+        "quadrillage",
+        "compléter une figure",
+        "carré",
+        "règle",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "Le côté qui manque est en face du côté court. Combien de carreaux ?",
+          "choix": [
+            "2 carreaux",
+            "4 carreaux",
+            "3 carreaux"
+          ],
+          "reponse": 0,
+          "explication": "En face du côté court, un côté pareil : 2 carreaux."
+        },
+        {
+          "t": "01:03",
+          "question": "Quelle copie est pareille au modèle ?",
+          "choix": [
+            "la copie A",
+            "la copie B",
+            "la copie C"
+          ],
+          "reponse": 1,
+          "explication": "Ses sommets sont sur les mêmes carreaux que le modèle."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-tracer-short",
+      "pas_avant": "2027-12-19",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_tracer",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-tracer",
+      "fichier": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-short.mp4",
+      "miniature": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-short-miniature.png",
+      "titre": "La maison à finir : tracer sur un quadrillage — CP #Shorts",
+      "accroche": "Ma maison n'a pas de toit !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de côtés a le mur carré de ma maison ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_tracer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #geometrie #cp",
+      "tags": [
+        "tracer",
+        "quadrillage",
+        "compléter une figure",
+        "carré",
+        "règle",
+        "géométrie",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:05",
+          "question": "Ma maison n'a pas de toit ! Quelle figure je trace pour le toit ?",
+          "choix": [
+            "un disque",
+            "un carré",
+            "un triangle"
+          ],
+          "reponse": 2,
+          "explication": "2 traits qui se rejoignent en pointe, sur le mur : un triangle. Un beau toit !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-geometrie-defi",
+      "pas_avant": "2027-12-20",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_defi",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-paysage-miniature.png",
+      "titre": "Les défis des formes : défi de géométrie — Ti Margo — épisode 19 · Maths CP",
+      "accroche": "Défis de formes ! Figures et solides, tout se mélange.\n\nDans cette vidéo :\n• une figure, je la décris avec ses côtés et ses sommets\n• un solide, avec ses faces\n• je compte pour être sûr\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_defi&display=simple\n\n🦎 Épisode 19 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les défis des formes"
+        ],
+        [
+          "00:16",
+          "Défi 2 : le cylindre · Défi 3 : le cube"
+        ],
+        [
+          "00:28",
+          "Question 1"
+        ],
+        [
+          "00:59",
+          "Question 2"
+        ],
+        [
+          "01:28",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "géométrie",
+        "devinettes",
+        "figures",
+        "solides",
+        "robot",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "J'ai 3 côtés et 3 sommets. Qui suis-je ?",
+          "choix": [
+            "un carré",
+            "un disque",
+            "un triangle"
+          ],
+          "reponse": 2,
+          "explication": "3 côtés, 3 sommets. C'est le triangle !"
+        },
+        {
+          "t": "00:59",
+          "question": "Je roule partout, et je n'ai aucune face plate. Qui suis-je ?",
+          "choix": [
+            "une boule",
+            "un pavé",
+            "un cube"
+          ],
+          "reponse": 0,
+          "explication": "Elle roule partout : c'est la boule."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "espace"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-geometrie-defi-short",
+      "pas_avant": "2027-12-20",
+      "notionId": "figures_solides",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_figure_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-geometrie-defi",
+      "fichier": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-short.mp4",
+      "miniature": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-short-miniature.png",
+      "titre": "Le robot en formes : défi de géométrie — CP #Shorts",
+      "accroche": "J'ai dessiné un robot avec des formes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la tête du robot, c'est quelle figure ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #geometrie #cp",
+      "tags": [
+        "défi",
+        "géométrie",
+        "devinettes",
+        "figures",
+        "solides",
+        "robot",
+        "figures et solides",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "J'ai dessiné un robot avec des formes. Les roues du robot, ce sont quelles figures ?",
+          "choix": [
+            "des triangles",
+            "des disques",
+            "des carrés"
+          ],
+          "reponse": 1,
+          "explication": "Toutes rondes : ce sont des disques. Le robot roule !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "espace"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-tableau",
+      "pas_avant": "2027-12-21",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_lire_tableau",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-paysage-miniature.png",
+      "titre": "Les fruits préférés : lire un tableau — Ti Margo — épisode 20 · Maths CP",
+      "accroche": "J'ai fait une enquête dans ma classe : quel est ton fruit préféré ?\n\nDans cette vidéo :\n• un tableau range les réponses\n• je suis la ligne du doigt\n• je lis le nombre au bout de la ligne\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_lire_tableau&display=simple\n\n🦎 Épisode 20 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les fruits préférés"
+        ],
+        [
+          "00:16",
+          "Je suis la ligne · 6 enfants : la fraise"
+        ],
+        [
+          "00:26",
+          "Question 1"
+        ],
+        [
+          "00:53",
+          "Question 2"
+        ],
+        [
+          "01:21",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tableau",
+        "lire un tableau",
+        "données",
+        "fruits",
+        "ferme",
+        "tableaux et diagrammes",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:26",
+          "question": "Combien d'enfants préfèrent la banane ?",
+          "choix": [
+            "7",
+            "4",
+            "2"
+          ],
+          "reponse": 1,
+          "explication": "Je suis la ligne de la banane : 4 enfants."
+        },
+        {
+          "t": "00:53",
+          "question": "Quel fruit a 2 enfants ?",
+          "choix": [
+            "la pomme",
+            "la fraise",
+            "le kiwi"
+          ],
+          "reponse": 2,
+          "explication": "Je cherche le 2, et je regarde sa ligne : le kiwi."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-tableau-short",
+      "pas_avant": "2027-12-21",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_lire_tableau",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-tableau",
+      "fichier": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-short.mp4",
+      "miniature": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-short-miniature.png",
+      "titre": "Les animaux de la ferme : lire un tableau — CP #Shorts",
+      "accroche": "À la ferme, le fermier a compté ses animaux dans un tableau.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de moutons à la ferme ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_lire_tableau&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #cp",
+      "tags": [
+        "tableau",
+        "lire un tableau",
+        "données",
+        "fruits",
+        "ferme",
+        "tableaux et diagrammes",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "À la ferme, le fermier a compté ses animaux dans un tableau. Combien de poules ?",
+          "choix": [
+            "8",
+            "3",
+            "5"
+          ],
+          "reponse": 0,
+          "explication": "Je suis la ligne des poules : 8 poules !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-barres",
+      "pas_avant": "2027-12-22",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_barres",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-paysage-miniature.png",
+      "titre": "Les jeux de la récré : le diagramme en barres — Ti Margo — épisode 21 · Maths CP",
+      "accroche": "À la récré, à quoi joue-t-on ? J'ai fait une enquête.\n\nDans cette vidéo :\n• une barre par réponse\n• je lis le nombre en face du haut de la barre\n• plus la barre est haute, plus il y a d'enfants\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_barres&display=simple\n\n🦎 Épisode 21 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les jeux de la récré"
+        ],
+        [
+          "00:16",
+          "Du haut de la barre · Je compte les traits"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "00:58",
+          "Question 2"
+        ],
+        [
+          "01:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "diagramme en barres",
+        "lire un diagramme",
+        "données",
+        "récré",
+        "couleurs",
+        "tableaux et diagrammes",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "Combien d'enfants jouent aux billes ?",
+          "choix": [
+            "3",
+            "4",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "Du haut de la barre, tout droit : 3 enfants."
+        },
+        {
+          "t": "00:58",
+          "question": "Quel jeu a la barre la plus haute ?",
+          "choix": [
+            "la corde",
+            "le ballon",
+            "les billes"
+          ],
+          "reponse": 1,
+          "explication": "La barre du ballon monte le plus haut : 7 enfants."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-barres-short",
+      "pas_avant": "2027-12-22",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_barres",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-barres",
+      "fichier": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-short.mp4",
+      "miniature": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-short-miniature.png",
+      "titre": "Les couleurs préférées : le diagramme en barres — CP #Shorts",
+      "accroche": "Les couleurs préférées de ma classe, en diagramme !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quelle couleur a la barre la plus petite ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_barres&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #cp",
+      "tags": [
+        "diagramme en barres",
+        "lire un diagramme",
+        "données",
+        "récré",
+        "couleurs",
+        "tableaux et diagrammes",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Les couleurs préférées de ma classe, en diagramme ! Combien d'enfants préfèrent le bleu ?",
+          "choix": [
+            "6",
+            "7",
+            "8"
+          ],
+          "reponse": 2,
+          "explication": "Du haut de la barre bleue, tout droit : 8 enfants !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-double-entree",
+      "pas_avant": "2027-12-23",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_completer_tableau",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-paysage-miniature.png",
+      "titre": "Les formes et les couleurs : le tableau à double entrée — Ti Margo — épisode 22 · Maths CP",
+      "accroche": "Dans ma boîte, des jetons ronds et carrés, rouges et bleus. Je les range !\n\nDans cette vidéo :\n• un tableau à double entrée a 2 entrées : en haut et à gauche\n• je suis la ligne et la colonne\n• je lis la case où elles se croisent\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_completer_tableau&display=simple\n\n🦎 Épisode 22 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les formes et les couleurs"
+        ],
+        [
+          "00:17",
+          "La ligne et la colonne · Le tableau complet"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:33",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tableau à double entrée",
+        "ligne",
+        "colonne",
+        "formes",
+        "chaussettes",
+        "tableaux et diagrammes",
+        "données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Que dessiner dans la case du point d'interrogation ?",
+          "choix": [
+            "un triangle jaune",
+            "un disque vert",
+            "un triangle vert"
+          ],
+          "reponse": 2,
+          "explication": "La ligne du triangle, la colonne du vert. Un triangle vert !"
+        },
+        {
+          "t": "01:06",
+          "question": "Combien de disques bleus ?",
+          "choix": [
+            "2",
+            "5",
+            "3"
+          ],
+          "reponse": 1,
+          "explication": "La ligne du disque, la colonne du bleu. 5 disques bleus."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-double-entree-short",
+      "pas_avant": "2027-12-23",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_completer_tableau",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-double-entree",
+      "fichier": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-short.mp4",
+      "miniature": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-short-miniature.png",
+      "titre": "Les chaussettes : le tableau à double entrée — CP #Shorts",
+      "accroche": "Je range mes chaussettes dans un tableau.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de chaussettes rouges rayées ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_completer_tableau&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #cp",
+      "tags": [
+        "tableau à double entrée",
+        "ligne",
+        "colonne",
+        "formes",
+        "chaussettes",
+        "tableaux et diagrammes",
+        "données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:05",
+          "question": "Je range mes chaussettes dans un tableau. Combien de chaussettes bleues à pois ?",
+          "choix": [
+            "4",
+            "1",
+            "3"
+          ],
+          "reponse": 0,
+          "explication": "La ligne des bleues, la colonne à pois : 4 chaussettes !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-le-plus-le-moins",
+      "pas_avant": "2027-12-24",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_interpreter",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-paysage-miniature.png",
+      "titre": "Le goûter de la classe : le plus, le moins, autant — Ti Margo — épisode 23 · Maths CP",
+      "accroche": "Qu'est-ce qu'on mange au goûter ? Voici le diagramme de ma classe.\n\nDans cette vidéo :\n• le plus, c'est la barre la plus haute\n• le moins, la plus basse\n• autant, c'est la même hauteur\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_interpreter&display=simple\n\n🦎 Épisode 23 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le goûter de la classe"
+        ],
+        [
+          "00:15",
+          "Le moins · Autant"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "00:59",
+          "Question 2"
+        ],
+        [
+          "01:30",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "le plus",
+        "le moins",
+        "autant",
+        "diagramme",
+        "goûter",
+        "glaces",
+        "tableaux et diagrammes",
+        "données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "Quel animal est choisi le moins ?",
+          "choix": [
+            "le chat",
+            "le lapin",
+            "le poisson"
+          ],
+          "reponse": 1,
+          "explication": "La barre du lapin est la plus basse. C'est le moins choisi."
+        },
+        {
+          "t": "00:59",
+          "question": "Quels sports ont autant d'enfants ?",
+          "choix": [
+            "le vélo et la danse",
+            "le foot et le judo",
+            "le vélo et le foot"
+          ],
+          "reponse": 0,
+          "explication": "Le vélo et la danse : même hauteur, 4 enfants chacun. Autant !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-le-plus-le-moins-short",
+      "pas_avant": "2027-12-24",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_interpreter",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-le-plus-le-moins",
+      "fichier": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-short.mp4",
+      "miniature": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-short-miniature.png",
+      "titre": "Les glaces de l'été : le plus, le moins, autant — CP #Shorts",
+      "accroche": "Le marchand de glaces a fait un diagramme.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : y a-t-il plus de glaces à la vanille ou à la fraise ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_interpreter&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #cp",
+      "tags": [
+        "le plus",
+        "le moins",
+        "autant",
+        "diagramme",
+        "goûter",
+        "glaces",
+        "tableaux et diagrammes",
+        "données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Le marchand de glaces a fait un diagramme. Quelle glace est vendue le plus ?",
+          "choix": [
+            "la vanille",
+            "la fraise",
+            "le chocolat"
+          ],
+          "reponse": 2,
+          "explication": "La barre du chocolat est la plus haute. Le chocolat, c'est le plus !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-donnees-defi",
+      "pas_avant": "2027-12-25",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_defi",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-paysage-miniature.png",
+      "titre": "L'enquête des bâtons : des bâtons au diagramme — Ti Margo — épisode 24 · Maths CP",
+      "accroche": "Défi d'enquête ! Pour chaque réponse, je trace un bâton.\n\nDans cette vidéo :\n• un paquet de bâtons, c'est 5\n• je compte les paquets, puis les bâtons seuls\n• la différence, c'est ce qui dépasse\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_defi&display=simple\n\n🦎 Épisode 24 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "L'enquête des bâtons"
+        ],
+        [
+          "00:16",
+          "5, puis 6, 7 · La barre monte au 7"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "01:01",
+          "Question 2"
+        ],
+        [
+          "01:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "bâtons",
+        "paquets de cinq",
+        "diagramme",
+        "enquête",
+        "instruments",
+        "tableaux et diagrammes",
+        "données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "2 paquets de bâtons, combien d'enfants ?",
+          "choix": [
+            "10",
+            "2",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "Un paquet, 5. 2 paquets, 5 et encore 5 : 10. Pas 2 !"
+        },
+        {
+          "t": "01:01",
+          "question": "Combien d'enfants de plus à pied qu'à vélo ?",
+          "choix": [
+            "3",
+            "6",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "La barre à pied dépasse de 4 carreaux. 7 − 3, 4 enfants de plus."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-donnees-defi-short",
+      "pas_avant": "2027-12-25",
+      "notionId": "donnees",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_donnees_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-donnees-defi",
+      "fichier": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-short.mp4",
+      "miniature": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-short-miniature.png",
+      "titre": "Le défi du diagramme : des bâtons au diagramme — CP #Shorts",
+      "accroche": "Quel instrument préfère ma classe ? Défi !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'enfants préfèrent le piano ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #donnees #cp",
+      "tags": [
+        "défi",
+        "bâtons",
+        "paquets de cinq",
+        "diagramme",
+        "enquête",
+        "instruments",
+        "tableaux et diagrammes",
+        "données",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Quel instrument préfère ma classe ? Défi ! Quels instruments ont autant d'enfants ?",
+          "choix": [
+            "le piano et la flûte",
+            "la flûte et la guitare",
+            "le tambour et le piano"
+          ],
+          "reponse": 1,
+          "explication": "La flûte et la guitare montent à 6 toutes les 2. Autant !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-instructions",
+      "pas_avant": "2027-12-26",
+      "notionId": "algorithmique",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_algo_instruction",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-paysage-miniature.png",
+      "titre": "Les cartes du robot : suivre des instructions — Ti Margo — épisode 25 · Maths CP",
+      "accroche": "Voici mon robot. Il obéit à des cartes. Il les lit dans l'ordre, une par une.\n\nDans cette vidéo :\n• je lis les cartes dans l'ordre, une par une\n• tourner, c'est pivoter sur place\n• si je change l'ordre, je change le chemin\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_instruction&display=simple\n\n🦎 Épisode 25 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cartes du robot"
+        ],
+        [
+          "00:15",
+          "Carte 2 : tourne à droite · Carte 3 : avance d'1"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "00:59",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "instructions",
+        "suivre des consignes",
+        "robot",
+        "cartes",
+        "danse",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "Le robot regarde vers le haut. Carte : avance de 3 cases. Où arrive-t-il ?",
+          "choix": [
+            "la case A",
+            "la case B",
+            "la case C"
+          ],
+          "reponse": 2,
+          "explication": "1, 2, 3 cases tout droit. Il arrive en C."
+        },
+        {
+          "t": "00:59",
+          "question": "La pomme est à droite du robot. Quelle suite de cartes l'y amène ?",
+          "choix": [
+            "tourne, puis avance",
+            "avance, puis tourne",
+            "les deux"
+          ],
+          "reponse": 0,
+          "explication": "Il tourne d'abord, puis il avance : la pomme ! Avec l'autre ordre, il monte, et il rate la pomme. L'ordre des cartes compte !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "espace"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-instructions-short",
+      "pas_avant": "2027-12-26",
+      "notionId": "algorithmique",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_algo_instruction",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-instructions",
+      "fichier": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-short.mp4",
+      "miniature": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-short-miniature.png",
+      "titre": "Le robot danseur : suivre des instructions — CP #Shorts",
+      "accroche": "Mon robot danse. Il suit ses 3 cartes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si le robot tourne 2 fois à droite, il regarde vers où ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_instruction&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cp",
+      "tags": [
+        "instructions",
+        "suivre des consignes",
+        "robot",
+        "cartes",
+        "danse",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Mon robot danse. Il suit ses 3 cartes. Avance d'une case, tourne à gauche, avance d'une case. Où arrive-t-il ?",
+          "choix": [
+            "la case A",
+            "la case B",
+            "la case C"
+          ],
+          "reponse": 1,
+          "explication": "Une case vers le haut, il tourne à gauche, une case. Il arrive en B !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "espace"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-coder",
+      "pas_avant": "2027-12-27",
+      "notionId": "algorithmique",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_algo_deplacement",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-paysage-miniature.png",
+      "titre": "Le robot jardinier : coder un déplacement — Ti Margo — épisode 26 · Maths CP",
+      "accroche": "Mon robot jardinier doit aller chercher l'arrosoir. Je vais écrire son chemin avec des flèches.\n\nDans cette vidéo :\n• une flèche, c'est une case\n• la flèche montre la direction\n• j'écris les flèches dans l'ordre du chemin\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_deplacement&display=simple\n\n🦎 Épisode 26 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le robot jardinier"
+        ],
+        [
+          "00:10",
+          "Une flèche, une case · J'écris le code · Je relis mon code"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:37",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "coder",
+        "flèches",
+        "déplacement codé",
+        "robot",
+        "lapin",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Quel code mène le hérisson à la pomme ?",
+          "choix": [
+            "haut, haut, droite",
+            "droite, droite, haut",
+            "droite, haut, haut"
+          ],
+          "reponse": 1,
+          "explication": "2 cases vers la droite, une vers le haut. La pomme !"
+        },
+        {
+          "t": "01:07",
+          "question": "Avec ce code, l'oiseau avance de combien de cases ?",
+          "choix": [
+            "3",
+            "5",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "Une flèche, une case. 4 flèches, 4 cases."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-coder-short",
+      "pas_avant": "2027-12-27",
+      "notionId": "algorithmique",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_algo_deplacement",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-coder",
+      "fichier": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-short.mp4",
+      "miniature": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-short-miniature.png",
+      "titre": "Le lapin et la carotte : coder un déplacement — CP #Shorts",
+      "accroche": "Mon lapin veut sa carotte. Écrivons son code !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : écris le code du chat jusqu'à sa pelote, avec des flèches. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cp",
+      "tags": [
+        "coder",
+        "flèches",
+        "déplacement codé",
+        "robot",
+        "lapin",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Mon lapin veut sa carotte. Écrivons son code ! Quel code pour aller à la carotte ?",
+          "choix": [
+            "haut, haut, haut",
+            "droite, droite, droite",
+            "haut, haut"
+          ],
+          "reponse": 0,
+          "explication": "3 flèches vers le haut, 3 cases. Miam !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-suite-rang",
+      "pas_avant": "2027-12-28",
+      "notionId": "algorithmique",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_algo_suite_logique",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-paysage-miniature.png",
+      "titre": "Les perles du collier : une suite qui se répète — Ti Margo — épisode 27 · Maths CP",
+      "accroche": "Je fais un collier. Rouge, bleue, rouge, bleue… Ça se répète !\n\nDans cette vidéo :\n• je trouve le motif qui se répète\n• je compte bien combien il a de dessins\n• je continue la suite jusqu'au rang demandé\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_suite_logique&display=simple\n\n🦎 Épisode 27 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les perles du collier"
+        ],
+        [
+          "00:15",
+          "Je numérote · La huitième perle"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "01:02",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "suite logique",
+        "motif",
+        "rang",
+        "collier",
+        "drapeaux",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "Soleil, lune, soleil, lune… Quel est le septième dessin ?",
+          "choix": [
+            "un soleil",
+            "une lune",
+            "une étoile"
+          ],
+          "reponse": 0,
+          "explication": "1, 2, 3, 4, 5, 6… 7 : un soleil."
+        },
+        {
+          "t": "01:02",
+          "question": "Attention, ici le motif a 3 formes : triangle, disque, carré. Quelle est la huitième forme ?",
+          "choix": [
+            "un triangle",
+            "un carré",
+            "un disque"
+          ],
+          "reponse": 2,
+          "explication": "Le motif a 3 formes. Je continue : 7, triangle. 8, disque !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-suite-rang-short",
+      "pas_avant": "2027-12-28",
+      "notionId": "algorithmique",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_algo_suite_logique",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-suite-rang",
+      "fichier": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-short.mp4",
+      "miniature": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-short-miniature.png",
+      "titre": "Les drapeaux de la fête : une suite qui se répète — CP #Shorts",
+      "accroche": "Ma guirlande de fête : vert, jaune, vert, jaune…\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : chat, chien, chat, chien. Quel est le onzième animal ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_suite_logique&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cp",
+      "tags": [
+        "suite logique",
+        "motif",
+        "rang",
+        "collier",
+        "drapeaux",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Ma guirlande de fête : vert, jaune, vert, jaune… Quel est le dixième drapeau ?",
+          "choix": [
+            "vert",
+            "jaune",
+            "rouge"
+          ],
+          "reponse": 1,
+          "explication": "Je compte : 8 drapeaux, puis 9, vert. 10, jaune !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-algo-defi",
+      "pas_avant": "2027-12-29",
+      "notionId": "algorithmique",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_algo_defi",
+      "type": "longue",
+      "fichier": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-paysage.mp4",
+      "miniature": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-paysage-miniature.png",
+      "titre": "Le défi du robot : défi d'instructions — Ti Margo — épisode 28 · Maths CP",
+      "accroche": "Défi du robot : aller au drapeau sans marcher dans la flaque !\n\nDans cette vidéo :\n• je regarde d'abord les obstacles\n• j'écris le code dans l'ordre\n• puis je le suis du doigt pour vérifier\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_defi&display=simple\n\n🦎 Épisode 28 de la série Les maths du CP de Ti Margo d'EleveAI, en CP.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le défi du robot"
+        ],
+        [
+          "00:15",
+          "Mon code · 5 flèches"
+        ],
+        [
+          "00:28",
+          "Question 1"
+        ],
+        [
+          "00:59",
+          "Question 2"
+        ],
+        [
+          "01:37",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "code",
+        "robot",
+        "algorithme",
+        "code secret",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "Quel code mène le chien à sa balle ?",
+          "choix": [
+            "droite, haut, haut",
+            "haut, droite, droite",
+            "droite, droite, haut"
+          ],
+          "reponse": 0,
+          "explication": "Une case vers la droite, 2 vers le haut. La balle !"
+        },
+        {
+          "t": "00:59",
+          "question": "Le robot suit droite, droite, droite, haut. Il s'arrête juste sous le drapeau. Que manque-t-il ?",
+          "choix": [
+            "une flèche droite",
+            "une flèche haut",
+            "rien, le code est bon"
+          ],
+          "reponse": 1,
+          "explication": "Il lui manque une case vers le haut. J'ajoute une flèche haut : gagné !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "espace"
+      ]
+    },
+    {
+      "id": "margo-fin-cp-algo-defi-short",
+      "pas_avant": "2027-12-29",
+      "notionId": "algorithmique",
+      "classe": "cp",
+      "ceinture": "blanche",
+      "serie": "Maths CP",
+      "microId": "cp_algo_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fin-cp-algo-defi",
+      "fichier": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-short.mp4",
+      "miniature": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-short-miniature.png",
+      "titre": "Le code secret : défi d'instructions — CP #Shorts",
+      "accroche": "Un code secret pour trouver la clé : haut, droite, droite, haut.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec le code droite, droite, bas, combien de cases le pion avance-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #cp",
+      "tags": [
+        "défi",
+        "code",
+        "robot",
+        "algorithme",
+        "code secret",
+        "algorithmique",
+        "programmation",
+        "codage",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CP",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Un code secret pour trouver la clé : haut, droite, droite, haut. Où mène le code secret ?",
+          "choix": [
+            "la case A",
+            "la case B",
+            "la case C"
+          ],
+          "reponse": 2,
+          "explication": "Haut, droite, droite, haut. La clé est en C. Le coffre s'ouvre !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "espace"
+      ]
     }
   ]
 }

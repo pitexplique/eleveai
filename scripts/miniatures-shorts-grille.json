@@ -3256,5 +3256,620 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-fin-cp-longueur-mots-short": {
+    "question": [
+      "Une écharpe rouge,",
+      "une écharpe bleue :"
+    ],
+    "accroche": "LAQUELLE EST LA PLUS LONGUE ?",
+    "calcul": [
+      [
+        "la rouge ?",
+        "jaune",
+        125
+      ],
+      [
+        "la bleue ?",
+        "jaune",
+        125
+      ],
+      [
+        "elles sont pareilles ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-longueur-comparer-short": {
+    "question": [
+      "Mes 2 baguettes",
+      "de tambour :"
+    ],
+    "accroche": "LAQUELLE EST LA PLUS LONGUE ?",
+    "calcul": [
+      [
+        "c'est la marron ?",
+        "jaune",
+        125
+      ],
+      [
+        "je dois les aligner ?",
+        "jaune",
+        125
+      ],
+      [
+        "c'est la blanche ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-bandelette-short": {
+    "question": [
+      "Mon livre,",
+      "mesuré en trombones :"
+    ],
+    "accroche": "COMBIEN DE TROMBONES ?",
+    "calcul": [
+      [
+        "6 ? 7 ? 8 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-regle-short": {
+    "question": [
+      "Une chenille",
+      "sur ma règle :"
+    ],
+    "accroche": "COMBIEN MESURE-T-ELLE ?",
+    "calcul": [
+      [
+        "10 cm ?",
+        "jaune",
+        125
+      ],
+      [
+        "8 cm ?",
+        "jaune",
+        125
+      ],
+      [
+        "9 cm ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-metre-cm-short": {
+    "question": [
+      "Ma canne à sucre",
+      "fait 2 m :"
+    ],
+    "accroche": "COMBIEN DE CENTIMÈTRES ?",
+    "calcul": [
+      [
+        "200 cm ?",
+        "jaune",
+        125
+      ],
+      [
+        "2 cm ?",
+        "jaune",
+        125
+      ],
+      [
+        "20 cm ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-longueur-defi-short": {
+    "question": [
+      "Le jaune au 7,",
+      "le rose au 4 :"
+    ],
+    "accroche": "COMBIEN D'AVANCE ?",
+    "calcul": [
+      [
+        "11 cm ?",
+        "jaune",
+        125
+      ],
+      [
+        "4 cm ?",
+        "jaune",
+        125
+      ],
+      [
+        "3 cm ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-sur-sous-short": {
+    "question": [
+      "Mon ballon",
+      "est caché :"
+    ],
+    "accroche": "OÙ EST-IL ?",
+    "calcul": [
+      [
+        "sur le banc ?",
+        "jaune",
+        125
+      ],
+      [
+        "derrière le buisson ?",
+        "jaune",
+        125
+      ],
+      [
+        "sous l'arbre ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-gauche-droite-short": {
+    "question": [
+      "Une balle rouge,",
+      "une balle bleue :"
+    ],
+    "accroche": "LAQUELLE EST À MA DROITE ?",
+    "calcul": [
+      [
+        "la rouge ?",
+        "jaune",
+        125
+      ],
+      [
+        "la bleue ?",
+        "jaune",
+        125
+      ],
+      [
+        "les deux ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-plan-classe-short": {
+    "question": [
+      "Mon doudou est caché,",
+      "j'ai un plan :"
+    ],
+    "accroche": "OÙ EST MON DOUDOU ?",
+    "calcul": [
+      [
+        "sous l'armoire ?",
+        "jaune",
+        125
+      ],
+      [
+        "au pied du lit ?",
+        "jaune",
+        125
+      ],
+      [
+        "près de la porte ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-deplacement-short": {
+    "question": [
+      "Ma souris a faim,",
+      "le fromage est là :"
+    ],
+    "accroche": "QUEL CHEMIN ?",
+    "calcul": [
+      [
+        "5 cases vers la droite ?",
+        "jaune",
+        125
+      ],
+      [
+        "5 cases vers le haut ?",
+        "jaune",
+        125
+      ],
+      [
+        "4 cases vers la droite ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-assemblage-short": {
+    "question": [
+      "Mon petit train",
+      "en cubes :"
+    ],
+    "accroche": "COMBIEN DE CUBES ?",
+    "calcul": [
+      [
+        "5 ? 7 ? 6 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-reperage-defi-short": {
+    "question": [
+      "Sous le canapé,",
+      "à gauche de la lampe :"
+    ],
+    "accroche": "OÙ DORT MON CHATON ?",
+    "calcul": [
+      [
+        "sur le canapé ?",
+        "jaune",
+        125
+      ],
+      [
+        "dans le panier ?",
+        "jaune",
+        125
+      ],
+      [
+        "sous le canapé,",
+        "jaune",
+        125
+      ],
+      [
+        "à gauche de la lampe ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-figures-short": {
+    "question": [
+      "Mon cerf-volant,",
+      "la forme jaune :"
+    ],
+    "accroche": "C'EST QUOI ?",
+    "calcul": [
+      [
+        "un disque ?",
+        "jaune",
+        125
+      ],
+      [
+        "un carré ?",
+        "jaune",
+        125
+      ],
+      [
+        "un triangle ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-cotes-sommets-short": {
+    "question": [
+      "Ce panneau",
+      "de la route :"
+    ],
+    "accroche": "COMBIEN DE CÔTÉS ?",
+    "calcul": [
+      [
+        "4 ? 3 ? 5 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-solides-short": {
+    "question": [
+      "Dans le sac",
+      "de courses, un dé :"
+    ],
+    "accroche": "C'EST QUEL SOLIDE ?",
+    "calcul": [
+      [
+        "une boule ?",
+        "jaune",
+        125
+      ],
+      [
+        "un cube ?",
+        "jaune",
+        125
+      ],
+      [
+        "un cône ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-faces-short": {
+    "question": [
+      "Une couleur",
+      "par face :"
+    ],
+    "accroche": "COMBIEN DE COULEURS ?",
+    "calcul": [
+      [
+        "4 ? 5 ? 6 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-alignement-short": {
+    "question": [
+      "La règle touche",
+      "les 3 fourmis :"
+    ],
+    "accroche": "ALIGNÉES ?",
+    "calcul": [
+      [
+        "alignées ?",
+        "jaune",
+        125
+      ],
+      [
+        "pas alignées ?",
+        "jaune",
+        125
+      ],
+      [
+        "je ne sais pas ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-tracer-short": {
+    "question": [
+      "Ma maison",
+      "n'a pas de toit :"
+    ],
+    "accroche": "QUELLE FIGURE ?",
+    "calcul": [
+      [
+        "un disque ?",
+        "jaune",
+        125
+      ],
+      [
+        "un carré ?",
+        "jaune",
+        125
+      ],
+      [
+        "un triangle ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-geometrie-defi-short": {
+    "question": [
+      "Mon robot",
+      "en formes :"
+    ],
+    "accroche": "LES ROUES, QUELLES FIGURES ?",
+    "calcul": [
+      [
+        "des triangles ?",
+        "jaune",
+        125
+      ],
+      [
+        "des disques ?",
+        "jaune",
+        125
+      ],
+      [
+        "des carrés ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-tableau-short": {
+    "question": [
+      "Les animaux",
+      "de la ferme :"
+    ],
+    "accroche": "COMBIEN DE POULES ?",
+    "calcul": [
+      [
+        "8 ? 3 ? 5 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-barres-short": {
+    "question": [
+      "Les couleurs",
+      "préférées :"
+    ],
+    "accroche": "COMBIEN POUR LE BLEU ?",
+    "calcul": [
+      [
+        "6 ? 7 ? 8 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-double-entree-short": {
+    "question": [
+      "Mes chaussettes",
+      "dans un tableau :"
+    ],
+    "accroche": "COMBIEN DE BLEUES À POIS ?",
+    "calcul": [
+      [
+        "4 ? 1 ? 3 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-le-plus-le-moins-short": {
+    "question": [
+      "Le diagramme",
+      "des glaces :"
+    ],
+    "accroche": "LAQUELLE LE PLUS ?",
+    "calcul": [
+      [
+        "la vanille ?",
+        "jaune",
+        125
+      ],
+      [
+        "la fraise ?",
+        "jaune",
+        125
+      ],
+      [
+        "le chocolat ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-donnees-defi-short": {
+    "question": [
+      "Les instruments",
+      "préférés :"
+    ],
+    "accroche": "LESQUELS AUTANT ?",
+    "calcul": [
+      [
+        "le piano et la flûte ?",
+        "jaune",
+        125
+      ],
+      [
+        "la flûte et la guitare ?",
+        "jaune",
+        125
+      ],
+      [
+        "le tambour et le piano ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-instructions-short": {
+    "question": [
+      "Mon robot danse,",
+      "il suit 3 cartes :"
+    ],
+    "accroche": "OÙ ARRIVE-T-IL ?",
+    "calcul": [
+      [
+        "A ? B ? C ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-coder-short": {
+    "question": [
+      "Mon lapin",
+      "veut sa carotte :"
+    ],
+    "accroche": "QUEL CODE ?",
+    "calcul": [
+      [
+        "haut, haut, haut ?",
+        "jaune",
+        125
+      ],
+      [
+        "droite, droite, droite ?",
+        "jaune",
+        125
+      ],
+      [
+        "haut, haut ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-suite-rang-short": {
+    "question": [
+      "Vert, jaune,",
+      "vert, jaune…"
+    ],
+    "accroche": "LE 10e DRAPEAU ?",
+    "calcul": [
+      [
+        "vert ?",
+        "jaune",
+        125
+      ],
+      [
+        "jaune ?",
+        "jaune",
+        125
+      ],
+      [
+        "rouge ?",
+        "jaune",
+        125
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fin-cp-algo-defi-short": {
+    "question": [
+      "Haut, droite,",
+      "droite, haut :"
+    ],
+    "accroche": "OÙ MÈNE LE CODE ?",
+    "calcul": [
+      [
+        "A ? B ? C ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
