@@ -173,6 +173,14 @@ export default function SignInClient({
   // à l'étape profil, tout bascule dès qu'on clique « Élève ».
   const tu = typeUtilisateur === "eleve";
   const T = (formeTu: string, formeVous: string) => (tu ? formeTu : formeVous);
+  // Les messages du serveur (/api/code-6-chiffres) sont écrits au « vous » :
+  // un élève les lit au « tu » (01/12/2026).
+  const auTu = (m: string) =>
+    tu ? m.replace(/Réessayez/g, "Réessaie").replace(/Essayez/g, "Essaie").replace(/Vérifiez/g, "Vérifie") : m;
+  // ⭐ 01/12/2026 — UNE ÉTAPE DE MOINS. Quand l'adresse dit déjà qui l'on est
+  // (?mode=eleve du mur des 10 questions, ?type=…), « Je suis » est replié en
+  // une ligne « Je suis : Élève · Changer » au lieu de 4 boutons à relire.
+  const [profilDepuisUrl, setProfilDepuisUrl] = useState(false);
 
   // ---------------------------
   // UI feedback
@@ -209,10 +217,14 @@ export default function SignInClient({
     const t = params.get("type");
     if (t === "prof" || t === "parent" || t === "eleve" || t === "perso") {
       setTypeUtilisateur(t);
+      setProfilDepuisUrl(true);
     }
     // Les boutons « Se connecter » des pages élèves (tableau de bord élève,
     // espace parents, atelier vidéo) envoient ?mode=eleve : on parle au « tu ».
-    if (!t && params.get("mode") === "eleve") setTypeUtilisateur("eleve");
+    if (!t && params.get("mode") === "eleve") {
+      setTypeUtilisateur("eleve");
+      setProfilDepuisUrl(true);
+    }
     if (params.get("from") === "kit") {
       setFromKit(true);
       // Le kit de survie s'adresse aux lycéens : profil élève pré-sélectionné.
@@ -248,6 +260,15 @@ export default function SignInClient({
     const suite = params.get("next") ?? params.get("redirect");
     if (suite && suite.startsWith("/") && !suite.startsWith("//")) {
       setDestination(suite);
+      // ⭐ 01/12/2026 — LA CLASSE DÉJÀ CONNUE. L'élève qui vient du coach
+      // (/coach/serie?classe=6e…) n'a pas à la redire à l'étape profil : on la
+      // pré-coche, il peut toujours en changer.
+      try {
+        const c = new URL(suite, window.location.origin).searchParams.get("classe");
+        if (c && CLASSE_OPTIONS.some((o) => o.value === c)) setClasse(c);
+      } catch {
+        /* adresse illisible : rien à pré-cocher */
+      }
     }
   }, []);
 
@@ -618,7 +639,7 @@ export default function SignInClient({
         const r = await appelCode6(emailToUse, pin, true);
         if (!r?.ok || r.etat !== "pret") {
           setPin("");
-          setErrorMsg(r?.error ?? T("Erreur inattendue. Réessaie.", "Erreur inattendue. Réessayez."));
+          setErrorMsg(r?.error ? auTu(r.error) : T("Erreur inattendue. Réessaie.", "Erreur inattendue. Réessayez."));
           return;
         }
       }
@@ -654,7 +675,7 @@ export default function SignInClient({
       const r = await appelCode6(emailToUse, pin, false);
       if (!r?.ok) {
         setPin("");
-        setErrorMsg(r?.error ?? T("Erreur inattendue. Réessaie.", "Erreur inattendue. Réessayez."));
+        setErrorMsg(r?.error ? auTu(r.error) : T("Erreur inattendue. Réessaie.", "Erreur inattendue. Réessayez."));
         return;
       }
       if (r.etat === "choisir" || r.etat === "nouveau") {
@@ -923,7 +944,7 @@ export default function SignInClient({
                   <p className="text-sm font-bold text-slate-900">
                     🌺 Vous venez du cahier de vacances&nbsp;?
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-600">
+                  <p className="mt-0.5 text-sm text-slate-600">
                     Créez un compte <span className="font-semibold">gratuit</span>{" "}
                     pour suivre votre enfant et être prévenu·e des nouveautés
                     (nouveaux cahiers, coach, dictée du jour…).
@@ -938,7 +959,7 @@ export default function SignInClient({
                     <p className="text-sm font-bold text-slate-900">
                       {T("Pour t’inscrire, ton email suffit 👇", "Pour vous inscrire, votre email suffit 👇")}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-600">
+                    <p className="mt-0.5 text-sm text-slate-600">
                       {T(
                         "Puis tu choisis ton code à 6 chiffres, sans attendre de mail.",
                         "Puis vous choisissez votre code à 6 chiffres, sans attendre de mail."
@@ -950,7 +971,7 @@ export default function SignInClient({
                     <p className="text-sm font-bold text-slate-900">
                       Inscription et connexion, au même endroit 👇
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-600">
+                    <p className="mt-0.5 text-sm text-slate-600">
                       {T(
                         "Déjà un compte : ton email, puis ton code à 6 chiffres. Première fois : tu choisis ton code à 6 chiffres, sans attendre de mail.",
                         "Déjà un compte : votre email, puis votre code à 6 chiffres. Première fois : vous choisissez votre code à 6 chiffres, sans attendre de mail."
@@ -1012,10 +1033,10 @@ export default function SignInClient({
                 )}
 
                 {!modePin && errorMsg && (
-                  <p className="text-xs text-red-600">{errorMsg}</p>
+                  <p className="text-sm font-semibold text-red-600">{errorMsg}</p>
                 )}
                 {!modePin && feedback && (
-                  <p className="text-xs text-emerald-600">{feedback}</p>
+                  <p className="text-sm text-emerald-600">{feedback}</p>
                 )}
               </form>
               )}
@@ -1026,7 +1047,7 @@ export default function SignInClient({
                   onSubmit={handlePinLogin}
                   className="mt-4 space-y-3 rounded-lg bg-emerald-50 p-3 border border-emerald-200"
                 >
-                  <p className="text-xs font-semibold text-emerald-800 uppercase">
+                  <p className="text-sm font-semibold text-emerald-800 uppercase">
                     {etapePin === "nouveau"
                       ? T("Nouveau compte : retape ton code", "Nouveau compte : retapez votre code")
                       : etapePin === "choisir"
@@ -1049,7 +1070,7 @@ export default function SignInClient({
                     </p>
                   )}
                   {etapePin === "nouveau" && (
-                    <p className="text-[11px] text-emerald-700">
+                    <p className="text-[13px] text-emerald-700">
                       {T(
                         "Pas encore de compte pour cette adresse. Retape le code que tu viens de choisir : il servira à chaque connexion.",
                         "Pas encore de compte pour cette adresse. Retapez le code que vous venez de choisir : il servira à chaque connexion."
@@ -1057,7 +1078,7 @@ export default function SignInClient({
                     </p>
                   )}
                   {etapePin === "choisir" && (
-                    <p className="text-[11px] text-emerald-700">
+                    <p className="text-[13px] text-emerald-700">
                       {T(
                         "Ton compte n’a pas encore de code à 6 chiffres. Retape celui que tu viens de choisir : il servira à chaque connexion.",
                         "Votre compte n’a pas encore de code à 6 chiffres. Retapez celui que vous venez de choisir : il servira à chaque connexion."
@@ -1087,12 +1108,12 @@ export default function SignInClient({
                             : "Se connecter"}
                   </button>
 
-                  {errorMsg && <p className="text-xs text-red-600">{errorMsg}</p>}
+                  {errorMsg && <p className="text-sm font-semibold text-red-600">{errorMsg}</p>}
                   {feedback && (
-                    <p className="text-xs text-emerald-600">{feedback}</p>
+                    <p className="text-sm text-emerald-600">{feedback}</p>
                   )}
 
-                  <details className="rounded-lg bg-white p-2 text-xs text-slate-700 border border-emerald-200">
+                  <details className="rounded-lg bg-white p-2 text-sm text-slate-700 border border-emerald-200">
                     <summary className="cursor-pointer text-center font-semibold text-emerald-700 underline">
                       Identifiant / code oublié
                     </summary>
@@ -1122,7 +1143,7 @@ export default function SignInClient({
                     type="button"
                     onClick={resetEmailFlow}
                     disabled={loading}
-                    className="w-full text-center text-xs text-slate-500 underline"
+                    className="w-full text-center text-sm text-slate-500 underline"
                   >
                     Changer d’email
                   </button>
@@ -1135,10 +1156,10 @@ export default function SignInClient({
                   onSubmit={handleChoisirPin}
                   className="mt-4 space-y-3 rounded-lg bg-emerald-50 p-3 border border-emerald-200"
                 >
-                  <p className="text-xs font-semibold text-emerald-800 uppercase">
+                  <p className="text-sm font-semibold text-emerald-800 uppercase">
                     {T("Choisis ton code à 6 chiffres", "Choisissez votre code à 6 chiffres")}
                   </p>
-                  <p className="text-[11px] text-emerald-700">
+                  <p className="text-[13px] text-emerald-700">
                     {T(
                       "La prochaine fois : ton email, puis ce code. Plus besoin d’attendre le mail.",
                       "La prochaine fois : votre email, puis ce code. Plus besoin d’attendre le mail."
@@ -1164,13 +1185,13 @@ export default function SignInClient({
                     onClick={() =>
                       routeEmailProfile(choisirPin.profile, choisirPin.token)
                     }
-                    className="w-full text-center text-xs text-slate-500 underline"
+                    className="w-full text-center text-sm text-slate-500 underline"
                   >
                     Plus tard
                   </button>
-                  {errorMsg && <p className="text-xs text-red-600">{errorMsg}</p>}
+                  {errorMsg && <p className="text-sm font-semibold text-red-600">{errorMsg}</p>}
                   {feedback && (
-                    <p className="text-xs text-emerald-600">{feedback}</p>
+                    <p className="text-sm text-emerald-600">{feedback}</p>
                   )}
                 </form>
               )}
@@ -1181,12 +1202,12 @@ export default function SignInClient({
                   onSubmit={handleOtpSubmit}
                   className="mt-4 space-y-3 rounded-lg bg-emerald-50 p-3 border border-emerald-200"
                 >
-                  <p className="text-xs font-semibold text-emerald-800 uppercase">
+                  <p className="text-sm font-semibold text-emerald-800 uppercase">
                     Entrer le code reçu par email
                   </p>
 
                   {sentEmail && (
-                    <p className="text-[11px] text-emerald-700">
+                    <p className="text-[13px] text-emerald-700">
                       Code envoyé à{" "}
                       <span className="font-semibold">{sentEmail}</span>
                     </p>
@@ -1239,10 +1260,10 @@ export default function SignInClient({
                   </div>
 
                   {errorMsg && (
-                    <p className="text-[11px] text-red-600">{errorMsg}</p>
+                    <p className="text-sm font-semibold text-red-600">{errorMsg}</p>
                   )}
                   {feedback && (
-                    <p className="text-[11px] text-emerald-700">{feedback}</p>
+                    <p className="text-[13px] text-emerald-700">{feedback}</p>
                   )}
                 </form>
               )}
@@ -1253,11 +1274,11 @@ export default function SignInClient({
                   onSubmit={handleProfileSubmit}
                   className="mt-4 space-y-3 rounded-lg bg-emerald-50 p-3 border border-emerald-200"
                 >
-                  <p className="text-xs font-semibold text-emerald-800 uppercase">
+                  <p className="text-sm font-semibold text-emerald-800 uppercase">
                     {T("Bienvenue ! Complète ton profil", "Bienvenue ! Complétez votre profil")}
                   </p>
                   {pendingAuth?.email && (
-                    <p className="text-[11px] text-emerald-700">
+                    <p className="text-[13px] text-emerald-700">
                       Compte créé pour{" "}
                       <span className="font-semibold">{pendingAuth.email}</span>
                     </p>
@@ -1279,7 +1300,24 @@ export default function SignInClient({
                     />
                   </div>
 
-                  {pendingAuth?.email !== ADMIN_EMAIL && (
+                  {pendingAuth?.email !== ADMIN_EMAIL && profilDepuisUrl && (
+                    <p className="text-sm text-slate-800">
+                      <span className="font-medium">Je suis :</span>{" "}
+                      <span className="font-bold">
+                        {PROFILE_OPTIONS.find((o) => o.value === typeUtilisateur)?.label ?? "Adulte / personnel"}
+                      </span>{" "}
+                      ·{" "}
+                      <button
+                        type="button"
+                        onClick={() => setProfilDepuisUrl(false)}
+                        disabled={loading}
+                        className="font-semibold text-emerald-700 underline"
+                      >
+                        Changer
+                      </button>
+                    </p>
+                  )}
+                  {pendingAuth?.email !== ADMIN_EMAIL && !profilDepuisUrl && (
                     <div className="space-y-2">
                       <label className="text-sm font-medium text-slate-800">
                         Je suis
@@ -1298,7 +1336,7 @@ export default function SignInClient({
                                 setErrorMsg(null);
                               }}
                               disabled={loading}
-                              className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                              className={`rounded-lg border px-3 py-2 text-left text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                                 active
                                   ? "border-emerald-500 bg-white text-emerald-800"
                                   : "border-emerald-200 bg-white/60 text-slate-700 hover:border-emerald-400"
@@ -1330,7 +1368,7 @@ export default function SignInClient({
                               type="button"
                               onClick={() => setClasse(option.value)}
                               disabled={loading}
-                              className={`rounded-lg border px-2 py-1.5 text-center text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                              className={`rounded-lg border px-2 py-1.5 text-center text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                                 active
                                   ? "border-emerald-500 bg-white text-emerald-800"
                                   : "border-emerald-200 bg-white/60 text-slate-700 hover:border-emerald-400"
@@ -1341,13 +1379,13 @@ export default function SignInClient({
                           );
                         })}
                       </div>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[13px] text-slate-500">
                         Pour te proposer directement les exercices de ton niveau.
                       </p>
                     </div>
                   )}
 
-                  <label className="flex items-start gap-2 text-xs text-slate-700">
+                  <label className="flex items-start gap-2 text-sm text-slate-700">
                     <input
                       type="checkbox"
                       checked={accepteCgv}
@@ -1380,7 +1418,7 @@ export default function SignInClient({
                     )}
                   </label>
 
-                  <label className="flex items-start gap-2 text-xs text-slate-700">
+                  <label className="flex items-start gap-2 text-sm text-slate-700">
                     <input
                       type="checkbox"
                       checked={accepteNewsletter}
@@ -1405,10 +1443,10 @@ export default function SignInClient({
                   </button>
 
                   {errorMsg && (
-                    <p className="text-[11px] text-red-600">{errorMsg}</p>
+                    <p className="text-sm font-semibold text-red-600">{errorMsg}</p>
                   )}
                   {feedback && (
-                    <p className="text-[11px] text-emerald-700">{feedback}</p>
+                    <p className="text-[13px] text-emerald-700">{feedback}</p>
                   )}
                 </form>
               )}
@@ -1459,7 +1497,7 @@ export default function SignInClient({
                 <h2 className="text-sm font-semibold text-slate-900">
                   Connexion établissement
                 </h2>
-                <p className="mt-1 text-xs text-slate-600">
+                <p className="mt-1 text-sm text-slate-600">
                   Tape le code établissement et ton code utilisateur.
                 </p>
 
@@ -1531,8 +1569,8 @@ export default function SignInClient({
                     {loadingEtab ? "Vérification..." : "Se connecter (établissement)"}
                   </button>
 
-                  {errorEtab && <p className="text-xs text-red-600">{errorEtab}</p>}
-                  {feedbackEtab && <p className="text-xs text-emerald-600">{feedbackEtab}</p>}
+                  {errorEtab && <p className="text-sm font-semibold text-red-600">{errorEtab}</p>}
+                  {feedbackEtab && <p className="text-sm text-emerald-600">{feedbackEtab}</p>}
                 </form>
               </div>
               )}
