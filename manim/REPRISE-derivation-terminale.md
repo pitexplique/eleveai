@@ -2278,3 +2278,151 @@ moment où j'ai posé la table**, puisque le second ambigu de E3 y est maintenan
 ⭐ Quatrième fois le 01/12 : **un étalon qui attend un compte ABSOLU se couple à l'état
 de son échantillon.** Corrigé en « ≥ 1 », avec la raison écrite sur place — parce que le
 prochain qui lira ce seuil se demandera pourquoi il n'est pas 2.
+
+---
+
+# ⭐⭐⭐ 14. UNE RÈGLE GÉNÉRALE : UN ÉTALON NE SE SERT JAMAIS D'UNE SÉRIE VIVANTE COMME CAS DE TEST
+
+> ⛔ **Ce § n'est pas un rapport de garde, c'est une règle.** Elle vaut pour les quatre
+> séries de terminale et pour toutes celles qui viendront. Elle a été payée **quatre
+> fois le 01/12/2026**, par quatre instruments différents, et chaque fois la même chose
+> s'est produite. Demandée par le chef d'orchestre sous cette forme : *« assure-toi que
+> ce soit écrit comme une règle générale, pas comme quatre réparations »*.
+
+## 14.1 LA RÈGLE
+
+**Un étalon qui prend l'état réel du dépôt pour cas de test cesse de tester le jour où
+le dépôt change.** Et il ne s'arrête pas en silence : il se met au **rouge**, en
+accusant l'instrument qu'il était censé défendre — ou il reste au **vert** pour une
+raison qui n'a plus rien à voir avec ce qu'il vérifiait.
+
+⭐⭐ **Un étalon FABRIQUE sa faute.** Une copie hors dépôt qu'on ampute, un seuil qu'on
+déplace, une table dont on retire une ligne, une source qu'on cache. Il la fabrique
+**à partir de l'état du jour**, jamais à partir d'un défaut qu'il espère trouver dans
+le dépôt.
+
+⛔⛔ **Et c'est la même famille que tout ce qui a été trouvé ce jour-là** : un instrument
+qui **suppose** au lieu de **regarder**. `SERRE` supposait qu'un socle l'émettait. Le
+tableau d'état supposait cinq familles sur quatorze. `familles-marqueurs.py` supposait la
+forme d'une garde. Un étalon couplé suppose que son décor ne bougera pas.
+
+## 14.2 LES QUATRE CAS, COMME PREUVE — ET ILS N'ONT PAS LA MÊME TÊTE
+
+| | l'étalon | ce qu'il prenait pour décor | ce qui a changé | ce qu'il s'est mis à dire |
+|---|---|---|---|---|
+| 1 | `etalon-dry-derivation.sh` | le motif littéral **« AUDIT-AVANCE 1 »** | les marques sont arrivées : la base est passée de 0 à 3 | ⛔ « la garde n'a PAS crié » — faux, elle avait compté 4 |
+| 2 | `ordre-ancres-derivation.py` | le **silence sur tout** après correction | E3 porte encore un ambigu réel, non corrigé | ⛔ « il crie à tort » — c'est l'attente qui était fausse |
+| 3 | `familles-marqueurs.py` | le **trou du logarithme** | le trou a été bouché à 13:30 (9/9) | ⛔ **8 cas au vert sur 10** pendant que les 4 séries étaient à n/n |
+| 4 | `ordre-ancres-derivation.py` | le seuil **« ≥ 2 ambigus »** sur E3 | j'ai posé `LUS_ET_CLOS`, le 2ᵈ ambigu est devenu déclaré | ⛔ aurait dit « reste muet sur une faute réelle » |
+
+⭐ **Deux formes, et il faut les reconnaître toutes les deux** :
+
+- **le COMPTE ABSOLU** (cas 1 et 4) : l'étalon attend « famille = 1 », « ≥ 2 défauts ».
+  Il est couplé à la **base** de son échantillon. ⭐ Le remède est un helper
+  d'**incrément** : mesurer la base sur l'état intact, injecter, vérifier **base + 1**.
+  C'est `essai_incr` dans `etalon-dry-derivation.sh`.
+- **le DÉFAUT EMPRUNTÉ** (cas 2 et 3) : l'étalon se sert d'un vrai défaut d'une vraie
+  série comme fixture. Il est couplé à la **réparation** de ce défaut. ⭐ Le remède est
+  de **fabriquer** : `familles-marqueurs.py` copie `dry-derivation.sh` hors du dépôt et
+  retire `AUDIT-AVANCE` de sa table `FAM_A_LIRE` — la famille reste émise par le code
+  **et** présente dans les journaux, donc le trou est réel et il a un coût mesurable
+  (35 marqueurs).
+
+## 14.3 ⭐ LE TEST À APPLIQUER À UN ÉTALON, ET IL TIENT EN UNE QUESTION
+
+> **« Si quelqu'un répare le défaut sur lequel ce cas s'appuie, que dit mon étalon ? »**
+
+- *« Il reste vert »* → le cas ne teste plus rien, et personne ne le saura.
+- *« Il devient rouge »* → il accusera l'instrument, et on apprendra à ne plus le croire.
+- *« Il ne peut pas être réparé, je le fabrique »* → ✅ c'est le bon.
+
+⛔ Et le corollaire, qui vaut pour les chiffres autant que pour les étalons : **quand un
+instrument contredit un état qu'on croit sain, l'une des deux choses est fausse — et ce
+n'est pas toujours l'état.** Les quatre fois, c'était l'étalon.
+
+⭐⭐ **Un étalon au rouge sur un état sain est plus coûteux qu'un étalon absent** :
+il apprend au lecteur suivant à ignorer la ligne rouge. C'est exactement la leçon du faux
+témoin (§ 10.9), retournée — et son pendant, découvert le même jour, est l'instrument
+**toujours rouge** : `ordre-ancres-derivation.py` sortait un échec sur un état lu et
+déclaré sain, jusqu'à ce que `LUS_ET_CLOS` déclare les cinq ambigus **avec leur raison
+écrite**. **Un témoin qui crie toujours acquitte aussi sûrement qu'un témoin qui se tait
+toujours.**
+
+⚠️ Et une table d'acquittement est elle-même une liste tenue à la main à côté d'un
+registre : `LUS_ET_CLOS` est donc surveillée, et une déclaration qui ne désigne plus
+aucune ancre fait crier l'instrument.
+
+## 14.4 ⛔⛔ ET L'INCIDENT DE COMMIT DU 01/12, AVEC SA CAUSE — PARCE QU'ELLE EST ORGANISATIONNELLE
+
+**Ce qui s'est passé.** Mon commit `b84f46dcb`, annoncé « le § 13.6 » et rien d'autre, a
+emporté le **§ 12.0 de `derivation-hd`** (la trouvaille sur la planche de contact qui
+rate deux écrans par paysage) alors qu'il était **en cours d'écriture, non commité**,
+plus une retouche d'une ligne du § 12.
+⭐ **Rien n'a été perdu** : tout est dans le commit, mot pour mot, et les 12 corrections
+de `derivation-hd` sont bien dans `7070cf3a3` — revérifié par le chef. Ce qui était faux,
+c'est le **message**, et un message qui sous-décrit son commit coûte le temps du prochain
+qui cherche d'où vient une ligne. Rectifié par `43f762c66`, **sans amender** : une autre
+session peut avoir déjà lu cet historique, donc on corrige le registre par un commit de
+plus.
+
+### LA CAUSE TECHNIQUE, ET C'EST UN FAUX GARDE
+Ma commande était :
+```
+git status --porcelain -- <la note> && cat >> <la note> && git add <la note> && git commit
+```
+⛔⛔ **`git status --porcelain` rend 0 même quand il imprime des lignes.** Il ne dit pas
+« le fichier est propre », il dit « j'ai regardé ». La chaîne `&&` a donc continué pendant
+que le ` M` s'affichait **sous mes yeux** : j'ai lu le signal, la machine ne l'a pas lu.
+⭐ **Les gardes justes**, et ils rendent un code :
+```
+git diff --quiet -- <fichier>              # code 1 si le fichier est modifie
+git diff --quiet --cached -- <fichier>     # code 1 si quelque chose est deja indexe
+test -z "$(git status --porcelain -- <fichier>)"
+```
+⭐⭐ Et la maison le disait déjà sous un autre nom : **un code de sortie n'est pas une
+mesure** (§ 10.8, leçon n° 5 — le dry run détaché par `&` qui rend 0 et meurt à
+mi-course). Ici c'est l'inverse exact et la même faute : **un code de sortie pris pour
+une mesure qu'il ne fait pas.**
+
+### ⭐⭐ LA CAUSE ORGANISATIONNELLE, ET C'EST ELLE QUI COMPTE
+**Deux sessions écrivaient le même dépôt, et aucune des deux ne savait que l'autre
+écrivait.** Le chef a lancé `derivation-hd` sur les planches et les HD en me croyant
+arrêtée à 65 % ; j'ai repris à 36 %. Il l'a nommé lui-même : une faute d'organisation,
+pas une faute de session.
+⛔ **Ce qui ne protège pas** : la bonne volonté, les territoires de fichiers annoncés
+dans un brief, et la lecture attentive d'un `git status`. Les trois étaient en place.
+⭐ **Ce qui protège** :
+1. **Une seule session écrit une série à la fois**, et le passage de l'une à l'autre est
+   un **geste explicite du chef** — on ne le déduit pas d'un pourcentage de contexte
+   supposé ;
+2. **un garde qui rend un code** devant toute écriture d'un fichier partagé (§ 14.4) ;
+3. ⭐ **l'ajout pur** (`cat >> fichier`) pour une note que plusieurs sessions
+   enrichissent : il n'ouvre pas le fichier en lecture, donc il ne peut pas le
+   **tronquer**. ⛔ C'est la relecture-réécriture qui a coûté 2 605 lignes à ce projet,
+   et c'est pour ça que les § 11, 13 et celui-ci sont des **appends** et que les deux
+   lignes ⏳ du § 12.4 n'ont **pas** été raturées.
+   ⚠️ Mais l'ajout pur ne protège **que de la troncature** : il ne dit pas si quelqu'un
+   d'autre a du travail non commité dans le fichier. Les deux gardes vont ensemble.
+
+## 14.5 CE QUE CETTE SESSION LAISSE, ET ELLE S'ARRÊTE LÀ
+
+**`derivation-hd` est seule sur cette série** à partir de maintenant : elle corrige,
+relit et rend. ⛔ Plus aucune écriture de ma part dans `manim/scripts/terminale/der_*`,
+plus aucun commit après celui-ci.
+⭐ **Aucune session fille** n'a été démarrée par cette garde — vérifié par
+`list_sessions {"linked": true}` : aucune ligne ne porte mon identifiant en `startedBy`.
+Rien ne tourne pour moi.
+
+Les six commits de cette seconde moitié de garde :
+
+| commit | ce qu'il porte |
+|---|---|
+| `14f175dbe` | l'étalon de `familles-marqueurs.py` fabrique son trou (8/10 → 11/11) |
+| `222745c61` | les 16 blocs du dernier écran : **majorés** à 0,67 mots/s, 481/481 couverts |
+| `74ab0db12` | `--muet` devient `--bornes` (ancien nom accepté, mais il prévient) |
+| `2ba690447` | le § 13 |
+| `fed3a722b` | `LUS_ET_CLOS` : les 5 ambigus déclarés avec leur **raison**, et la table surveillée |
+| `b84f46dcb` · `43f762c66` | le § 13.6, et la rectification de registre |
+
+⛔ **Rien n'est poussé** (50 commits d'avance sur `origin/poste2`), rien sur R2, aucune
+clé dans `lib/videos/videos-r2.json`, aucune ligne de coach, rien sur YouTube.
