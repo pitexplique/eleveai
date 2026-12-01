@@ -646,6 +646,7 @@ recopié d'un rapport de fille** (§ 10.6). Les commandes sont au § 10.6 et au 
 |---|---|---|
 | les écrans des 16 journaux de dry run | **168/168** | 8 paysages à 15 + 8 shorts à 6 |
 | BORD · SERRE · AUDIT-AVANCE · ABSENT · RETARD | **0 · 0 · 0 · 0 · 0** | les 16 journaux |
+| ⛔⛔ **RECOUVREMENT · PLACE · HORS-FENETRE** | **2 · 5 · 1 — PAS zéro** | voir le § 9.1ter |
 | temps de lecture, ⭐ contre la **RÈGLE** de 2,6 et non le seuil de 3,0 | **0 bloc**, pire **2,52** | **481 blocs · 168/168 écrans** |
 | ancres `au_mot`/`au_fin` dans leur clip | **0 faute** · 478 ancres + 136 de socle | **16/16 épisodes lus** |
 | `controler-maths-derivation.py` | **0 faute · 1 183 contrôles RECALCULÉS** | **16/16 épisodes** |
@@ -665,6 +666,86 @@ se comparent maintenant terme à terme, et chaque lettre a été confrontée à 
 ⛔⛔ **ET LE MODE, SANS QUOI LE DÉBIT NE VEUT RIEN DIRE** (§ 7) : mode PAROLE, **0 WAV,
 0 marque**. Ce n'est pas le débit du film sonorisé. **La mesure qui compte reste à refaire
 juste après les WAV, avant le premier HD.**
+
+### ⛔⛔⛔ 9.1ter LE TABLEAU D'ÉTAT COMPTAIT CINQ FAMILLES, LE SOCLE EN ÉMET NEUF
+
+⛔⛔ **C'est la faute la plus coûteuse de la journée, et elle a traversé TOUS les
+rapports.** Toute la journée, l'état de la série a été annoncé « 0 défaut » — par les deux
+filles d'écriture et par celui qui tient cette note — en comptant **cinq** familles :
+`BORD`, `SERRE`, `AUDIT-ABSENT`, `AUDIT-AVANCE`, `AUDIT-RETARD`. **Le socle en émet au
+moins neuf** : il sait aussi dire `RECOUVREMENT`, `PLACE`, `HORS-FENETRE` et
+`HORS-CADRE`, et **aucun de ces quatre n'était dans une colonne du tableau**. Ils
+n'étaient donc ni comptés, ni lus, ni rapportés — et ils étaient dans les journaux depuis
+06:51.
+
+⭐ Mesuré, ancré en début de ligne, sur les 16 journaux :
+
+| marqueur | compte | ce que c'est |
+|---|---|---|
+| `AUDIT-TARD` | **82** | informatif : révélation carte par carte sur un écran de question |
+| `PLACE` | **5** | l'étiquette a été posée à l'essai n° k sur n |
+| ⛔⛔ `RECOUVREMENT` | **2** | **aucune place n'était libre : le texte est posé PAR-DESSUS** |
+| ⛔ `HORS-FENETRE` | **1** | la courbe sort du cadre |
+
+**Et E2 en porte sept sur huit** (`der_somme_produit_quotient.py`, écrit par la première
+session d'écriture, arrêtée) :
+
+```
+e2:71   RECOUVREMENT etiq_courbe « C » : aucune des 5 places n'est libre (cote reduit ?)
+e2:73   PLACE 01-situation etiq_courbe « C » : essai n° 5/5
+e2:120  PLACE 02-idee triangle_dy « +6 € » : essai n° 2/3
+e2:132  PLACE 02-idee triangle_dx « +1 » : essai n° 3/3
+e2:134  RECOUVREMENT triangle_dy « +4 € » : aucune des 3 places n'est libre (cote reduit ?)
+e2:136  PLACE 02-idee triangle_dy « +4 € » : essai n° 3/3
+e2:354  HORS-FENETRE 05-appliquer : la courbe sort de [0 ; 12] sur 1/60, au pire f(4,00) = 13,45
+```
+
+Le huitième est sur S5 : `PLACE 01-image etiq_courbe « 4x − x² » : essai n° 2/6` — essai 2
+sur 6, des options restaient, donc informatif. ⭐ **Lire un `PLACE` c'est lire k ET n** :
+`5/5` et `3/3` veulent dire que le placeur était à bout, `2/3` et `2/6` non.
+
+⚠️⚠️ **Et le § 6.1 disait exactement le contraire de ce que fait le socle** : « rien ne
+surveille un texte écrit par-dessus une courbe ». **C'est faux — `RECOUVREMENT` le
+surveille, il a parlé deux fois, et c'est le tableau qui ne l'écoutait pas.** La famille
+que le § 6.1 nomme la plus fréquente (24 des 31 défauts de la série voisine) avait donc un
+garde-fou qui criait dans le vide.
+
+⏳ **Confié à `der-e6-e8`** : les deux `RECOUVREMENT`, le `HORS-FENETRE` et les trois
+`PLACE` à bout, dans le seul fichier `der_somme_produit_quotient.py`. ⚠️ Avec l'ordre de
+remesurer `HORS-FENETRE` et `BORD` **ensemble** : E2 a déjà payé deux `BORD` parce que des
+graduations à 3 caractères ne tenaient pas là où celles à 1 caractère tenaient, donc
+élargir la fenêtre peut réveiller le bord.
+
+### ⛔⛔ ET DEUX INSTRUMENTS JETABLES QUI ONT MENTI, DONT UN QUI A RENDU UN ZÉRO FAUX
+
+**1. Un `grep` non ancré sur-compte.** `grep -oE "BORD"` sur les journaux rend un `BORD`
+qui n'existe pas : c'est le mot **« D'ABORD »** dans le texte de E3
+(`"g∘f :  f agit D'ABORD"`). ⭐ **Ancrer le `^`**, toujours — le § 6 le disait déjà pour le
+sous-comptage, il vaut aussi pour le sur-comptage.
+
+**2. Un script jetable a rendu « 0 BORD · 0 SERRE » en ne lisant RIEN.** Le
+récapitulatif par épisode (`ecrans 15/15 bords 0 serre 0 …`) est imprimé sur la SORTIE
+STANDARD du dry run, **il n'est pas dans le journal `.txt`**. Un script qui cherchait
+`ecrans\s+(\d+)/(\d+)` dans le `.txt` ne trouvait donc jamais rien, et tous ses
+compteurs valaient 0 par défaut. ⛔⛔ **La première version avait un repli
+(`txt.count("ECRAN")`) qui rendait le bon 168/168 — par la branche de secours, pendant que
+la branche principale ne matchait rien.** Le nombre était juste et le chemin était mort :
+c'est une « mesure juste, phrase fausse » parfaite, et c'est la deuxième version, écrite
+SANS repli, qui a rendu un 0 franc et a tout révélé.
+⭐⭐ **La leçon : un repli qui rattrape une mesure cache que la mesure ne marche pas.**
+⭐ Et les écrans, eux, se comptent bien dans le journal : `grep -cE "^ECRAN"` donne
+**168/168** sur les 16.
+
+### ⚠️ ET UN PIÈGE D'EXÉCUTION : UN DRY RUN DÉTACHÉ PAR `&` EST TUÉ À MI-COURSE
+
+Lancer `nohup bash -c '… dry-derivation.sh e5' &` rend **immédiatement, code 0**, la
+notification annonce « completed », et le Manim est tué en route. Mesuré : le `.log` s'est
+arrêté à 07:56:42 à moitié écrit, et **le `.txt` n'a jamais été produit**. ⭐ Les deux
+shorts lancés de la même façon avaient survécu — ils finissent en quelques dizaines de
+secondes, un paysage non. ⛔ **Un dry run se lance sans `&` et sans `nohup`.**
+⭐⭐ Et c'est l'instrument de fraîcheur qui a protégé la mesure : il a continué à signaler
+`e5` comme périmé, parce que le `.txt` n'était pas là. Un code de sortie n'est pas une
+mesure.
 
 ### ⭐⭐ ET DEUX CHOSES QUE LA SÉRIE A APPRISES EN SE FAISANT MESURER
 
