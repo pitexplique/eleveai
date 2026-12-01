@@ -100,12 +100,23 @@ class BancVisuelLimites(EcransLim):
                         grad_y=(1, 2, 3))
         self.add(titre, G, G.cf)
         print(f"ECRAN 02-couloir t={self.renderer.time:.2f}", flush=True)
+        # ⛔⛔ ON AJOUTE ET ON RETIRE L'OBJET **RENDU**, JAMAIS UN MORCEAU, et ce
+        # banc l'a appris a ses depens : ma premiere version faisait
+        # `FadeOut(C.bande)` puis `FadeIn(C2.bande)`. Resultat mesure a l'image : la
+        # bande ambre et la droite y = 3 ont SURVECU a l'ecran suivant.
+        # ⭐ La cause, et elle est dans la docstring de `_g_inscrire` : `g_effacer`
+        # cherche l'objet INSCRIT (`C`, `C2`) dans ce qui est a l'ecran. Si la scene
+        # ne tient qu'un enfant, l'objet inscrit n'y est pas -- et `Scene.remove` d'un
+        # enfant RESTRUCTURE la liste de la scene, ce qui retire le parent au passage.
+        # ⛔ Les deux regles du socle (« ajoute l'objet rendu », « pas de FadeOut a la
+        # main sur un morceau ») ne sont donc pas des conventions : elles sont ce qui
+        # fait marcher l'effacement.
         C = self.g_couloir(G, 3.0, 0.25)
         self._jouer("couloir-plein", [FadeIn(C)], 0.6)
         self.wait(0.8)
-        self.play(FadeOut(C.bande), run_time=0.3)
+        self.play(FadeOut(C), run_time=0.3)
         C2 = self.g_couloir(G, 3.0, 0.25, depuis=4.0)
-        self._jouer("couloir-depuis", [FadeIn(C2.bande)], 0.6)
+        self._jouer("couloir-depuis", [FadeIn(C2)], 0.6)
         self.wait(0.8)
         self.play(*self.g_effacer(G), FadeOut(titre), run_time=0.4)
 

@@ -61,6 +61,12 @@
 # la DÉRIVÉE (`g_fp`, `g_tangente`, `g_secante`, `g_triangle_pente`,
 # `_g_bornes_droite`, `rect_produit`, `chaine`). Elle est JETÉE du socle paysage aussi.
 #
+# ⭐⭐ LES DEUX CORRECTIONS DU 01/12 (la lecture en deux temps, et `g_effacer` qui
+# ne peut plus ne rien faire en silence) sont dans `lim_ecrans.py` et profitent
+# aux shorts par emprunt : `g_marcheur` et `g_effacer` sont les MÊMES objets.
+# ⛔ Elles ont été posées APRÈS avoir regardé l'image, et avant le premier
+# épisode — voir l'en-tête de `lim_ecrans.py`.
+#
 # ⛔⛔ « ⩽ » et « ⩾ » SORTENT EN CARRÉ VIDE : écrire « ≤ » et « ≥ ». `t` les refuse.
 # ⛔ TROIS cartes, jamais quatre : `zip("ABC", choix)` tronque en silence.
 

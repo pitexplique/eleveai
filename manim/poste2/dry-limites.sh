@@ -122,10 +122,18 @@ MARQUES_EXIGEES="${MARQUES_EXIGEES:-0}"
 #   HORS-CADRE   — un dessin sort du cadre (`g_fleche_infini`, `tab_limites`)
 #   AMBIGU       — un extrait present deux fois : `find` vise la 1re, l'objet avance
 #   BAS          — le bloc descend sous −2,15 : il mordra Ti-Margo
+#   ⭐ EFFACEMENT-VIDE — NEUVE DANS CETTE SERIE, et elle ne ressemble a aucune
+#     autre : les six ci-dessus disent « un objet est au mauvais endroit », celle-ci
+#     dit « UN GESTE N'A RIEN FAIT ». `g_effacer(G)` a rendu une liste VIDE alors
+#     que le repere portait des objets inscrits — donc `self.play(*[])` n'a rien
+#     efface, et l'ecran suivant herite de tout. ⛔ Cause mesuree le 01/12 : un
+#     episode qui fait `self.add(G)` au lieu de `self.add(G.ax, G.etiq, G.cf)`.
+#     ⭐⭐ Un garde qui ne regarde rien doit se TAIRE ; un geste qui ne fait rien
+#     doit CRIER. C'est la seule famille de cette table qui porte la seconde regle.
 # ⚠️ BAS vit dans `EcransLim.sous()`. Un bloc qui ne passe pas par `sous()` — TOUS
 # ceux des shorts — n'est jamais mesure, et BAS rend 0 pour eux. Son zero sur un short
 # ne vaut donc rien, et c'est ecrit ici pour qu'on ne le lise pas comme un quitus.
-FAM_DEFAUT="BORD AUDIT-ABSENT RECOUVREMENT HORS-CADRE AMBIGU BAS"
+FAM_DEFAUT="BORD AUDIT-ABSENT RECOUVREMENT HORS-CADRE AMBIGU BAS EFFACEMENT-VIDE"
 # Les A LIRE — pas un defaut en soi, mais aucune ne se lit sans son contexte :
 #   HORS-FENETRE — une courbe, un marcheur, un couloir ou un mur sort du cadre.
 #                  ⚠️ `print` et non exception : sortir est PARFOIS VOULU (on prefere

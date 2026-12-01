@@ -73,6 +73,28 @@
 # le dry run ni l'audit ne voient un tofu. `EcransLim.t` les REFUSE. Les bons sont
 # « ≤ » (U+2264) et « ≥ » (U+2265).
 #
+# ⭐⭐⭐ DEUX CORRECTIONS POSÉES LE 01/12/2026 **APRÈS AVOIR REGARDÉ L'IMAGE**, et
+# avant le premier épisode — c'est-à-dire au seul moment où elles étaient possibles.
+# Le socle GÈLE dès qu'un épisode est mesuré sur lui : la série voisine a nommé quatre
+# causes de défauts et n'a pu en corriger AUCUNE, parce que seize planches étaient
+# déjà regardées.
+#   1. ⛔ `LectureEnDeuxTemps` — les deux lectures d'un marcheur ne MORPHENT plus.
+#      Mesuré : à mi-course, « 2,5 » → « 2,667 » s'affichait « 2⸳ϵ⸗ⅰ ». Pas un chiffre
+#      qui se déforme : un TEXTE CORROMPU, à côté d'un nombre, sur une vidéo de maths.
+#      ⭐ Et la cause n'est pas l'alignement des longueurs (« 2,5 » → « 2,6 », même
+#      nombre de glyphes, sortait aussi en moignon) : c'est l'interpolation point à
+#      point du CONTOUR. La durée d'un pas n'a pas bougé.
+#   2. ⛔ `g_effacer` ne peut plus ne rien faire EN SILENCE. Elle cherchait dans
+#      `self.mobjects`, la liste de PREMIER NIVEAU : un épisode qui fait `self.add(G)`
+#      — le geste naturel pour un VGroup rendu — n'effaçait RIEN. Elle lit maintenant
+#      la FAMILLE de la scène, et elle CRIE `EFFACEMENT-VIDE` si elle sort à vide.
+# ⚠️ Les deux ont été REVUES à l'image sur le banc visuel après correction.
+# ⛔ La mesure, la prédiction écrite AVANT et l'écart : `manim/poste2/.prediction-marcheur.txt`.
+# ⭐ Le banc qui les exerce sans rendre : `manim/poste2/banc-objets-limites.py`.
+# ⭐ Celui qui les montre à l'image : `manim/poste2/banc_visuel_limites.py` +
+#   `manim/poste2/images-morphe-limites.sh` (il vise le MILIEU d'un `play`, ce
+#   qu'aucune planche de contact ne sait faire).
+#
 # ⚠️ LES MARQUES N'EXISTENT PAS ENCORE, ET LE SOCLE LE DIT À CHAQUE RENDU.
 # `dire()` imprime une bannière au premier clip. Une planche faite sans marques est
 # bonne pour juger la MISE EN PAGE ; elle ne dit RIEN de la synchronisation.
@@ -124,6 +146,79 @@ PI = np.pi
 # étiquettes se lisent séparément. ⛔ Le baisser fait revenir des collisions que la
 # planche montrera et que l'instrument ne dira plus.
 ECART = 0.16
+
+
+class LectureEnDeuxTemps(Animation):
+    """⭐⭐ LA LECTURE D'UN MARCHEUR CHANGE EN DEUX TEMPS : elle s'efface, puis la
+    nouvelle parait a sa place. ⛔ JAMAIS de valeur intermediaire a l'ecran.
+
+    ⛔⛔ POURQUOI, ET C'EST MESURE A L'IMAGE (01/12/2026, avant le premier episode).
+    La premiere version de `g_marcheur.vers()` faisait `Transform(e, n)` sur les deux
+    lectures. Rendu du banc visuel, images extraites AU MILIEU du `play` et regardees
+    au zoom : « 2 » -> « 2,5 » donne « 2ɔ » a mi-course, « 2,5 » -> « 2,667 » donne
+    « 2⸳ϵ⸗ⅰ », « 2,625 » -> « 2,636 » donne « 2,6 » suivi de deux eclats informes.
+    ⛔ Ce n'est pas un chiffre qui se deforme : ca se lit comme un TEXTE CORROMPU, sur
+    une video de maths, a cote d'un nombre. Un eleve qui met pause la lit un bug.
+
+    ⭐⭐ ET LA CAUSE N'EST PAS CELLE QU'ON CROIT, ce qui est tout l'interet d'avoir
+    regarde : ce n'est PAS le changement de nombre de glyphes. Mesure en comptant les
+    sous-objets : « 2,5 » -> « 2,6 » fait 3 glyphes -> 3 glyphes, MEME longueur, et
+    sort quand meme en « 2, ▪ » — un moignon. La cause est l'INTERPOLATION POINT A
+    POINT DU CONTOUR d'un glyphe vers un autre : un chiffre qui se deforme en un autre
+    chiffre passe par une tache, toujours. L'alignement des longueurs n'ajoute que des
+    fragments detaches par-dessus.
+    ⚠️ Ma prediction, ecrite avant le rendu, attendait « un 6 bave, pas un signe de
+    bug ». La mesure dit pire. C'est l'ECART entre les deux qui valait le rendu —
+    `manim/poste2/.prediction-marcheur.txt` garde les deux.
+
+    ⭐ CE QU'ELLE PRESERVE, et chacun de ces points est une contrainte, pas un detail :
+      · LA DUREE TOTALE NE CHANGE PAS. Un pas dure ce qu'il durait : la disparition
+        prend la premiere moitie, l'apparition la seconde. ⛔ Les ecrans qui portent un
+        marcheur gardent donc exactement leur temps de lecture ;
+      · L'IDENTITE DU MOBJECT NE CHANGE PAS. On ne remplace pas `e` par `n` : on fait
+        `e.become(n)` A OPACITE NULLE, au milieu, quand rien n'est visible. Donc `e`
+        reste celui qui est inscrit dans `M`, dans `G.courbes` et dans `G.etiquettes`,
+        et aucun des trois registres n'a a etre mis a jour. Un `ReplacementTransform`
+        les aurait laisses pointer sur un objet mort ;
+      · RIEN N'EST RETIRE DE LA SCENE. `FadeOut` appelle `Scene.remove`, qui RESTRUCTURE
+        la liste de la scene quand on retire l'enfant d'un groupe present — c'est
+        exactement le defaut que la correction n° 2 de ce socle attrape. On ne touche
+        donc qu'a l'OPACITE.
+
+    ⚠️ `rate_func=linear` et le fondu lisse a la main : la courbe `smooth` est appliquee
+    a CHAQUE moitie separement, sinon la disparition serait brusque au depart et
+    l'apparition brusque a l'arrivee.
+    ⏳ CANDIDATE POUR LE JOUR OU LE SOCLE ROUVRE, ecrite ici pour qu'elle ne se perde
+    pas : une lecture qui RECOMPTE la vraie valeur a chaque image (`DecimalNumber` +
+    `add_updater`) serait plus belle ET plus juste — c'est la pedagogie meme du
+    chapitre, un nombre qui court vers sa limite. ⛔ Refusee le 01/12 pour une raison
+    mesurable : `DecimalNumber` impose un nombre de decimales FIXE, donc « 2,60 » la
+    ou toute la serie ecrit « 2,6 ». Changer le format des nombres sur douze episodes
+    sur la foi d'un seul banc ne se fait pas.
+    """
+
+    def __init__(self, mobject, cible, **kwargs):
+        self._cible = cible
+        self._depart = mobject.copy()
+        self._pose = False
+        kwargs.setdefault("rate_func", linear)
+        super().__init__(mobject, **kwargs)
+
+    def interpolate_mobject(self, alpha):
+        # ⚠️ `alpha` est deja passe par `rate_func`, qui est `linear` ici : c'est donc
+        # bien la fraction du pas, et le lissage est fait ci-dessous, par moitie.
+        if alpha < 0.5:
+            if self._pose:                      # un `play` rejoue (rare, mais vu)
+                self.mobject.become(self._depart)
+                self._pose = False
+            part = 1.0 - alpha / 0.5
+        else:
+            if not self._pose:
+                # ⭐ LE SEUL INSTANT OU LA VALEUR CHANGE : opacite 0, rien a l'ecran.
+                self.mobject.become(self._cible)
+                self._pose = True
+            part = (alpha - 0.5) / 0.5
+        self.mobject.set_opacity(smooth(part))
 
 
 class EcransLim(AuditSynchro, MotsCales, Notion6e):
@@ -693,25 +788,81 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
 
     def g_effacer(self, G):
         """Les animations qui effacent TOUT le graphe — axes, graduations, courbes et
-        ÉTIQUETTES.
+        ÉTIQUETTES. ⛔ Et elle CRIE quand elle n'efface rien.
 
         ⛔⛔ POURQUOI CETTE MÉTHODE EXISTE : `graphe()` rend un `VGroup(ax, etiq)` dont
         les courbes et les étiquettes sont des ATTRIBUTS, pas des enfants. `FadeOut(G)`
         n'efface donc QUE les axes, et les courbes restent à l'écran sans un mot — la
         série du logarithme l'a payé sur sa planche de E1 `04b`, où trois blocs de
         réponse s'écrivaient par-dessus les courbes de la question.
-        ⭐ Et elle n'oublie PAS les étiquettes : c'était le piège n° 1 de ce socle-là
-        (§ 19.6 de sa note), qui a laissé un « ln » orphelin flotter sur E4 `04b`
-        parce que chaque épisode le contournait à la main — et **un contournement par
-        épisode est un contournement qu'un épisode oubliera**."""
+        ⭐ Et elle n'oublie PAS les étiquettes : c'était le piège n° 1 de ce socle-là,
+        qui a laissé un « ln » orphelin flotter sur E4 `04b` parce que chaque épisode
+        le contournait à la main — et **un contournement par épisode est un
+        contournement qu'un épisode oubliera**.
+
+        ⛔⛔⛔ ET LA CORRECTION DU 01/12, MESURÉE À L'IMAGE AVANT LE PREMIER ÉPISODE.
+        La version recopiée testait `m not in self.mobjects` : la liste de PREMIER
+        NIVEAU de la scène. Or `graphe()` REND un VGroup, et `self.add(G)` est le
+        geste naturel pour un VGroup rendu — auquel cas `G.ax` et `G.etiq` ne sont PAS
+        dans `self.mobjects` (seul `G` y est), les quatre tests échouent, la liste
+        rendue est **vide**, et `self.play(*[])` n'efface **rien, sans un mot**.
+        ⚠️ Mesure : mon propre banc visuel est tombé dedans au premier geste. Son
+        écran 3 portait les graduations des DEUX repères superposées (« 3 3 »,
+        « 4 5 ») et la bande ambre de l'écran 2.
+        ⭐ Pourquoi la série voisine ne l'a jamais vu : ses huit épisodes font tous
+        `self.add(G.ax, G.etiq, G.cf)` ou `Create(G.ax), FadeIn(G.etiq)` — les
+        MORCEAUX. Compté : 12 sites sur 8 fichiers, **zéro `self.add(G)`**. La
+        convention n'était écrite nulle part, et rien ne la faisait respecter.
+        ⛔ C'est la cause n° 1 des douze défauts visuels de la dérivation sous un autre
+        visage, et `_g_inscrire` ne la couvre PAS : elle garantit que l'objet est dans
+        le REGISTRE, pas que la scène le tienne au bon niveau.
+
+        ⭐⭐ LES DEUX MOITIÉS DU REMÈDE :
+          1. on cherche l'objet dans la FAMILLE de la scène, pas dans sa liste de
+             premier niveau — `FadeOut` d'un enfant d'un groupe présent fonctionne ;
+          2. et **quand elle ne rend AUCUNE animation alors que `G` porte des objets,
+             elle CRIE** (`EFFACEMENT-VIDE`), en disant combien d'objets elle a
+             regardés et combien elle a trouvés à l'écran. Un garde qui ne regarde
+             rien doit se taire ; **un geste qui ne fait rien doit crier.**
+        ⛔ Et JAMAIS DEUX FOIS : un objet dont un ANCÊTRE est lui aussi dans la liste
+        n'est pas effacé séparément (le marcheur `M` est dans `G.courbes` et ses deux
+        lectures dans `G.etiquettes` — sans ce test, elles prendraient deux `FadeOut`).
+        ⚠️ Le test d'ancêtre est en n², et c'est assumé : n passe rarement dix.
+        """
         objets = [G.ax, G.etiq] + list(getattr(G, "courbes", [])) \
             + list(getattr(G, "etiquettes", []))
-        vus, sortie = set(), []
+        # dédoublonnage par identité, en gardant l'ordre
+        vus, uniques = set(), []
         for m in objets:
-            if id(m) in vus or m not in self.mobjects:
+            if m is not None and id(m) not in vus:
+                vus.add(id(m))
+                uniques.append(m)
+
+        # ⭐ LA FAMILLE DE LA SCÈNE : tout ce qui est réellement affiché, à quelque
+        # niveau que ce soit. C'est la correction : `self.mobjects` seul ne voit que
+        # le premier niveau.
+        a_lecran = set()
+        for m in self.mobjects:
+            a_lecran.update(id(f) for f in m.get_family())
+
+        familles = {id(m): {id(f) for f in m.get_family()} for m in uniques}
+
+        sortie, trouves = [], 0
+        for m in uniques:
+            if id(m) not in a_lecran:
                 continue
-            vus.add(id(m))
+            trouves += 1
+            # un ANCÊTRE déjà dans la liste l'emporte : on ne l'efface pas deux fois
+            if any(k != id(m) and id(m) in fam for k, fam in familles.items()):
+                continue
             sortie.append(FadeOut(m))
+
+        if uniques and not sortie:
+            print(f"EFFACEMENT-VIDE {getattr(self, '_cle_voix', '?')} : "
+                  f"g_effacer n'efface RIEN — {len(uniques)} objet(s) inscrit(s) sur "
+                  f"ce repere, {trouves} trouve(s) a l'ecran. L'episode a sans doute "
+                  f"fait `self.add(G)` au lieu de `self.add(G.ax, G.etiq, G.cf)`, ou "
+                  f"le repere n'a jamais ete affiche.", flush=True)
         return sortie
 
     def _dans_cadre(self, mob, marge=0.18):
@@ -1016,13 +1167,16 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
             donc il reste celui qui est inscrit dans `M`, dans `G.courbes` et dans
             `G.etiquettes`. Un `ReplacementTransform` laisserait trois registres
             pointer sur un objet mort.
-            ⏳⏳ ET CE QUI N'A PAS ÉTÉ VU À L'IMAGE, ÉCRIT ICI POUR QU'ON LE REGARDE
-            AU PREMIER `-ql` : `Transform` entre deux textes de longueurs
-            différentes (« 2,5 » → « 2,667 ») morphe glyphe par glyphe, et la maison
-            n'a jamais mesuré à quoi ça ressemble. **Le socle a été exercé sans rendu
-            (banc d'essai : 32 essais, 0 KO) — ce point-là demande l'œil.** Si le
-            morphe est illisible, le remède est dans le SOCLE (deux temps : effacer
-            puis reposer), pas dans un épisode."""
+            ✅✅ ET LES DEUX LECTURES, ELLES, NE MORPHENT PAS : elles passent par
+            `LectureEnDeuxTemps` (voir en tête de fichier). Le morphe a été REGARDÉ à
+            mi-course le 01/12, avant le premier épisode, et il se lit comme un texte
+            CORROMPU — pas comme un chiffre qui change. ⛔ La durée d'un pas n'a pas
+            bougé pour autant : la disparition prend la première moitié, l'apparition
+            la seconde.
+            ⭐ Ce qui garde son mouvement continu, et c'est voulu : le point, son
+            chemin sur la courbe, et les deux pointillés. C'est le geste de la série.
+            Les pointillés ont été regardés aussi : ils morphent proprement (un
+            `DashedLine` vers un autre `DashedLine`, pas un contour de glyphe)."""
             if x is None:
                 if M.i + 1 >= len(M.xs):
                     raise ValueError(
@@ -1073,7 +1227,11 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
                     # marcheur. Mesuré au banc d'essai : sans la ligne, les trois pas
                     # rendaient tous `etiq_y.original_text == '2,5'`.
                     e.original_text = n.original_text
-                    anims.append(Transform(e, n, run_time=run_time))
+                    # ⭐⭐ DEUX TEMPS, PAS UN MORPHE — voir `LectureEnDeuxTemps` en
+                    # tete de fichier : le morphe a ete REGARDE a mi-course et il se
+                    # lit comme un texte corrompu. Meme duree, meme identite d'objet,
+                    # aucune valeur intermediaire a l'ecran.
+                    anims.append(LectureEnDeuxTemps(e, n, run_time=run_time))
             M.x = x
             return anims
 

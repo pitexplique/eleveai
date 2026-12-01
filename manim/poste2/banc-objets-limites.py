@@ -184,6 +184,27 @@ dedans = [o in G7.courbes for o in objets]
 vaut("inscription dans G.courbes", lambda: "%s — G.courbes = %d entrees (1 courbe + 4)"
      % (dedans, len(G7.courbes)) if all(dedans) else 1 / 0)
 
+print("=== 8. g_effacer : il TROUVE, et il CRIE quand il n'efface rien ===")
+# ⛔⛔ C'est la correction du 01/12, et elle ne se voit QU'ICI sans rendre : la version
+# recopiee testait `m not in self.mobjects`, la liste de PREMIER NIVEAU. Un episode qui
+# fait `self.add(G)` -- le geste naturel pour un VGroup rendu -- mettait les axes
+# ENFANTS de G, donc aucun des quatre n'etait trouve, la liste rendue etait vide, et
+# `self.play(*[])` n'effacait rien SANS UN MOT.
+G8 = plan()
+M8 = E.g_marcheur(G8, [1, 3])
+C8 = E.g_couloir(G8, 3, 0.2)
+E.mobjects = [G8, M8, C8]          # ⭐ le groupe, PAS ses morceaux
+vaut("g_effacer trouve dans la FAMILLE de la scene",
+     lambda: "%d animation(s) sur %d objet(s) inscrits"
+     % (len(E.g_effacer(G8)), 2 + len(G8.courbes) + len(G8.etiquettes)))
+vaut("g_effacer n'efface JAMAIS deux fois",
+     lambda: "%d animation(s) : M et ses 2 lectures = 1 seul FadeOut"
+     % len(E.g_effacer(G8))
+     if len(E.g_effacer(G8)) <= 2 + len(G8.courbes) + len(G8.etiquettes) - 2 else 1 / 0)
+E.mobjects = []                     # rien a l'ecran : le geste ne fait RIEN
+vaut("g_effacer sur une scene VIDE rend une liste vide",
+     lambda: "%d animation(s) (voir EFFACEMENT-VIDE ci-dessus)" % len(E.g_effacer(G8)))
+
 print()
 print("BANC %s : %d essais OK, %d KO" % (CIBLE, len(ok), len(ko)))
 for n, m in ko:

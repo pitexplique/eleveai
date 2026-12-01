@@ -35,7 +35,11 @@ set -u
 
 JOURNAL="${1:-manim/poste2/banc-visuel-limites.txt}"
 MP4="${MP4:-manim/scripts/terminale/media-lim-banc/videos/banc_visuel_limites/480p15/BancVisuelLimites.mp4}"
-SORTIE="${SORTIE:-images-morphe-limites}"
+# ⚠️ SOUS `manim/poste2/`, ET PAS A LA RACINE DU DEPOT : la premiere version
+# sortait `images-morphe-limites/` a la racine, ou d'autres sessions travaillent.
+# ⛔ Je ne touche pas a `.gitignore` : c'est un fichier partage, hors de mon
+# territoire. Ranger la sortie chez moi regle le probleme sans y toucher.
+SORTIE="${SORTIE:-manim/poste2/images-morphe-limites}"
 FFMPEG="${FFMPEG:-/c/ffmpeg/bin/ffmpeg}"
 FFPROBE="${FFPROBE:-/c/ffmpeg/bin/ffprobe}"
 # ⭐ La fenetre du ZOOM, MESUREE SUR L'IMAGE et non devinee : le repere du banc est

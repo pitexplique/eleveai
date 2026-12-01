@@ -196,7 +196,7 @@ echo ' ETALON DE LA GARDE dry-limites.sh — journal FABRIQUE, aucun emprunt'
 echo " a une serie vivante (§ 14 de REPRISE-derivation-terminale.md)."
 echo "====================================================================="
 echo
-echo "--- 1. LES SIX DEFAUTS FRANCS : la garde doit CRIER sur chacun ---"
+echo "--- 1. LES SEPT DEFAUTS FRANCS : la garde doit CRIER sur chacun ---"
 essai "BORD → A CORRIGER" \
   'BORD 02-idee etiq x[-6.80, -0.20] y[1.00, 1.40]' \
   'A CORRIGER.*BORD=1'
@@ -215,6 +215,15 @@ essai "AMBIGU (socle SHORT) → A CORRIGER" \
 essai "BAS → A CORRIGER" \
   'BAS sous() : le bloc descend a -2.40, sous −2,15 — il mordra Ti-Margo' \
   'A CORRIGER.*BAS=1'
+# ⭐⭐ EFFACEMENT-VIDE : LA FAMILLE NEUVE DU 01/12, et la seule de la table qui
+# dise « UN GESTE N'A RIEN FAIT » au lieu de « un objet est au mauvais endroit ».
+# ⛔ Elle gagne ses DEUX cas comme les autres : vue crier, et vue COMPTER.
+essai "EFFACEMENT-VIDE → A CORRIGER" \
+  "EFFACEMENT-VIDE terminale-lim-reference : g_effacer n'efface RIEN — 13 objet(s) inscrit(s) sur ce repere, 0 trouve(s) a l'ecran" \
+  'A CORRIGER.*EFFACEMENT-VIDE=1'
+essai "EFFACEMENT-VIDE → compte dans le total des defauts francs" \
+  "EFFACEMENT-VIDE terminale-lim-reference : g_effacer n'efface RIEN — 13 objet(s) inscrit(s) sur ce repere, 0 trouve(s) a l'ecran" \
+  '1 defaut\(s\) franc\(s\)'
 
 echo
 echo "--- 2. LES QUATRE « A LIRE » : comptees, SANS basculer l'etat ---"
@@ -379,7 +388,7 @@ echo "--- 11. LE COMPTE DE FAMILLES LUES, ET LE DENOMINATEUR ---"
 # ⛔⛔ C'est l'absence de ce compte qui a laisse le trou invisible une journee entiere.
 dest=$(poser e1)
 sortie=$(JOURNAUX="$BANC" RELIRE=1 bash "$GARDE" e1 2>&1)
-juger "le recapitulatif annonce les familles lues" "$sortie" 'LES FAMILLES LUES : 15 sur 15'
+juger "le recapitulatif annonce les familles lues" "$sortie" 'LES FAMILLES LUES : 16 sur 16'
 juger "il dit pourquoi SERRE n'est pas declaree" "$sortie" "SERRE n'est PAS declaree"
 juger "il confronte la table au CODE, avec son denominateur" "$sortie" \
   'fichier\(s\) de source lu\(s\).*famille\(s\) trouvee'
@@ -405,7 +414,7 @@ if [ "$rate" -ne 0 ]; then
   echo "====================================================================="
   exit 1
 fi
-echo " ✅ La garde a ete VUE crier sur les 15 familles declarees, vue se taire sur un"
+echo " ✅ La garde a ete VUE crier sur les 16 familles declarees, vue se taire sur un"
 echo "    etat intact, vue refuser de replier sur zero quand elle ne lit rien, et son"
 echo "    garde MARQUES a ete vu desarme PUIS rearme."
 echo " ⭐ Et son journal est FABRIQUE : aucun cas ne depend de l'etat d'une serie"
