@@ -1,0 +1,16 @@
+{
+  "00-garde": "Le tour d'un disque est proportionnel à son diamètre. Double le diamètre, et le tour double.",
+  "01-situation": "Voici Sami. Il est mécanicien. Il répare des vélos et des trottinettes. Il mesure le tour de chaque roue avec un mètre ruban.",
+  "02-mesures": "Une roue de 20 centimètres de diamètre : son tour mesure environ 62 virgule 8 centimètres. Une roue de 40 centimètres : environ 125 virgule 6 centimètres. Le diamètre a doublé, le tour aussi.",
+  "03-tableau": "Dans un tableau : diamètre 20, tour 62 virgule 8. Diamètre 40, tour 125 virgule 6. Diamètre 60, tour 188 virgule 4. C'est un tableau de proportionnalité.",
+  "04-coefficient": "Divise le tour par le diamètre : 62 virgule 8 divisé par 20, environ 3 virgule 14. Pour toutes les roues, on trouve le même nombre, un peu plus de 3. Ce nombre s'appelle pi.",
+  "05-question": "Question ! Le diamètre d'un disque double. Que devient son tour ? A : il augmente de 2. B : il ne change pas. C : il double. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. Le tour est proportionnel au diamètre : diamètre fois 2, tour fois 2.",
+  "06-piege": "Attention au piège ! Si on ajoute 10 centimètres au diamètre, on n'ajoute pas 10 centimètres au tour. On ajoute environ 31 virgule 4 centimètres : 3 virgule 14 fois plus.",
+  "07-question": "Question ! Une petite roue a un diamètre de 20 centimètres, une grande roue de 60 centimètres. Le tour de la grande vaut… A : 3 fois le tour de la petite. B : 40 centimètres de plus. C : 2 fois le tour de la petite. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. 60, c'est 3 fois 20. Le diamètre est multiplié par 3 : le tour aussi.",
+  "08-defi": "À toi de jouer ! Une roue de 2 centimètres de diamètre a un tour de 6 virgule 28 centimètres. Quel diamètre donne un tour de 18 virgule 84 centimètres ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 18 virgule 84, c'est 3 fois 6 virgule 28. Le tour est multiplié par 3 : le diamètre aussi. 2 fois 3, 6 centimètres.",
+  "09-finale": "Ce que tu as appris. Le tour d'un disque est proportionnel à son diamètre. Diamètre doublé : tour doublé. Le coefficient est toujours le même nombre, pi, environ 3 virgule 14.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

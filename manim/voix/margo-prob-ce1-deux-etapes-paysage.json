@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je fais la tournée avec Lou, la factrice. Dans sa sacoche, soixante lettres. Elle en distribue vingt dans la première rue, puis quinze dans la deuxième. Combien de lettres reste-t-il ?",
+  "01-etape1": "Étape un : la première rue. Soixante moins vingt, quarante.",
+  "02-etape2": "Étape deux : je pars de quarante. Quarante moins quinze, vingt-cinq.",
+  "03-deux": "L'histoire change deux fois : je calcule deux fois. Le résultat de l'étape un sert à l'étape deux. Il reste vingt-cinq lettres !",
+  "04-question": "Question ! Au bureau de poste, vingt-huit colis. Un camion en apporte quatorze. Puis Lou en charge trente dans sa voiture. Combien de colis restent au bureau ? A : quarante-deux. B : douze. C : soixante-douze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Étape un : vingt-huit plus quatorze, quarante-deux. Étape deux : quarante-deux moins trente, douze colis. A, on s'est arrêté trop tôt !",
+  "05-question": "Question ! Lou a quarante-cinq timbres. Elle en vend douze, puis elle en reçoit vingt. Combien de timbres a-t-elle ? A : treize. B : soixante-dix-sept. C : cinquante-trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Étape un : quarante-cinq moins douze, trente-trois. Étape deux : trente-trois plus vingt, cinquante-trois timbres.",
+  "06-appris": "Quand l'histoire change deux fois, je calcule en deux étapes. Le résultat de la première sert à la deuxième.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

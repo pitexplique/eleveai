@@ -119,7 +119,9 @@ export type ComparatorName =
   | "expression_equivalente"
   | "expression_developpee"
   | "expression_reduite"
-  | "expression_factorisee";
+  | "expression_factorisee"
+  // ⭐ 26/11/2026 — la VALEUR compte : « 2e^(-1) » vaut « 2/e » (pavé du lycée, touche eˣ).
+  | "valeur_exacte";
 
 export type QuestionTheme =
   | "neutral"
@@ -189,6 +191,9 @@ export type TutorQuestionOption = {
   audioSrc?: string;
   choiceDiagnostics?: ChoiceDiagnostic[];
   saisie?: SaisieReponse;
+  /** ⭐ 28/11/2026 — DICTÉE : le mot (ou la phrase) que la voix DIT sans l'écrire.
+   *  Le coach le prononce avant l'énoncé et sur le bouton « Écoute le mot ». */
+  aDicter?: string;
   meta: QuestionVariantMeta;
 };
 
@@ -408,6 +413,11 @@ export type StartTutorV4Input = {
   seenQuestionIds?: string[];
   /** Les micros cochées par le prof (voir `TutorSessionV4.microsAutorisees`). */
   microsAutorisees?: string[];
+  /**
+   * ⭐ 25/11/2026 — Le dernier niveau atteint par série, gardé par le client
+   * (memoireNiveaux.ts) : la séance repart de là au lieu du niveau 1.
+   */
+  niveauxParMicro?: Record<string, number>;
 };
 
 export type StartTutorV4Response = {
@@ -543,6 +553,9 @@ export type TutorGeneratedQuestionV4 = {
   canvas?: CanvasFigure;
   choiceDiagnostics?: ChoiceDiagnostic[];
   saisie?: SaisieReponse;
+  /** ⭐ 28/11/2026 — DICTÉE : le mot (ou la phrase) que la voix DIT sans l'écrire.
+   *  Le coach le prononce avant l'énoncé et sur le bouton « Écoute le mot ». */
+  aDicter?: string;
 };
 
 export type TutorBankItemFixedV4 = {
@@ -566,6 +579,9 @@ export type TutorBankItemFixedV4 = {
   audioSrc?: string;
   choiceDiagnostics?: ChoiceDiagnostic[];
   saisie?: SaisieReponse;
+  /** ⭐ 28/11/2026 — DICTÉE : le mot (ou la phrase) que la voix DIT sans l'écrire.
+   *  Le coach le prononce avant l'énoncé et sur le bouton « Écoute le mot ». */
+  aDicter?: string;
 };
 
 export type TutorBankItemTemplateV4 = {

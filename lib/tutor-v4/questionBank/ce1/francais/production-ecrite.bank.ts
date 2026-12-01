@@ -1010,7 +1010,7 @@ export const productionEcriteBank: TutorBankItemV4[] = [
       const r = randomChoice(RELECTURES);
       const autres = RELECTURES.filter((x) => x.quoi !== r.quoi).map((x) => x.quoi);
       return {
-        text: `En te relisant, tu fais ceci : ${r.comment}.\n\nQu'est-ce que tu vérifies ?`,
+        text: `En te relisant, tu te dis : « ${r.comment.charAt(0).toUpperCase() + r.comment.slice(1)}. »\n\nQu'est-ce que tu vérifies ?`,
         format: "qcm" as const,
         choices: makeChoices(r.quoi, autres),
         expected: [r.quoi],

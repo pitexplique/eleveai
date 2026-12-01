@@ -1,0 +1,16 @@
+{
+  "00-garde": "Distance entre deux points. Trois écritures à ne pas confondre : la droite, le segment, et la longueur.",
+  "01-situation": "Voici Léa. Elle est géomètre. Elle plante des bornes aux coins d'un terrain. Puis elle mesure la distance entre deux bornes, en ligne droite.",
+  "02-droite": "Deux bornes, A et B. La droite A B s'écrit avec des parenthèses. Elle passe par A et par B, et elle ne s'arrête jamais. On ne peut pas la mesurer.",
+  "03-segment": "Le segment A B s'écrit avec des crochets. C'est le morceau de droite qui va de A à B. Il a deux bouts : A et B.",
+  "04-longueur": "A B, sans rien autour, c'est un nombre : la longueur du segment. Léa mesure : A B égale 50 mètres. C'est la distance entre A et B.",
+  "05-question": "Question ! Le segment A B mesure 7 centimètres. Comment l'écrire ? A : avec des crochets. B : sans rien autour. C : avec des parenthèses. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. Une longueur est un nombre : on écrit A B, sans crochets. A B égale 7 centimètres.",
+  "06-piege": "Attention au piège ! Avec des crochets, A B égale 7 centimètres, c'est faux. Les crochets désignent le dessin du segment. Sans rien autour, c'est sa longueur.",
+  "07-question": "Question ! Qu'est-ce que la distance entre deux points A et B ? A : la longueur du segment A B. B : la longueur de la droite A B. C : n'importe quel chemin de A à B. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. La distance entre A et B, c'est la longueur du segment A B : en ligne droite. Une droite, elle, n'a pas de longueur.",
+  "08-defi": "À toi de jouer ! Léa place une borne C sur le segment A B. A C égale 20 mètres et A B égale 50 mètres. Combien mesure C B ? Mets pause, et cherche !",
+  "08b-correction": "Correction. C est sur le segment A B : A C plus C B égale A B. 20 plus 30 égale 50. Donc C B égale 30 mètres.",
+  "09-finale": "Ce que tu as appris. Avec des parenthèses : la droite, sans fin. Avec des crochets : le segment. A B tout seul : sa longueur, la distance entre A et B.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

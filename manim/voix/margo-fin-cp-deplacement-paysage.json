@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ma tortue veut sa salade. Je vais lui dire le chemin, case par case.",
+  "01-droite": "D'abord, trois cases vers la droite : une, deux, trois.",
+  "02-haut": "Puis deux cases vers le haut : une, deux. Elle arrive à sa salade !",
+  "03-dire": "Mon chemin : trois cases vers la droite, puis deux cases vers le haut.",
+  "04-question": "Question ! La tortue avance de deux cases vers la droite, puis d'une case vers le haut. Où arrive-t-elle ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux vers la droite, un vers le haut. Elle arrive en C.",
+  "05-question": "Question ! Quel est le chemin du poussin ? A : trois cases vers le haut. B : quatre cases vers le haut. C : quatre cases vers la droite. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Un, deux, trois, quatre : quatre cases vers le haut.",
+  "06-appris": "Je compte les cases. Je dis la direction : vers la droite, la gauche, le haut, le bas. J'avance étape par étape.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

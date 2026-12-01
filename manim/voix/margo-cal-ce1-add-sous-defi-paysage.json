@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je prends le bus. Il y a trente-quatre passagers. Au premier arrêt, douze descendent et huit montent. Combien de passagers maintenant ?",
+  "01-etape1": "Étape un : douze descendent. Trente-quatre moins douze, vingt-deux.",
+  "02-etape2": "Étape deux : huit montent. Vingt-deux plus huit, trente.",
+  "03-resultat": "Il y a trente passagers. Je fais une étape à la fois, dans l'ordre de l'histoire.",
+  "04-question": "Question ! Dans mon jardin, cinquante tulipes. J'en cueille quinze, puis j'en plante vingt. Combien de tulipes ? A : quatre-vingt-cinq. B : quarante-cinq. C : cinquante-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cinquante moins quinze, trente-cinq. Trente-cinq plus vingt, cinquante-cinq tulipes !",
+  "05-question": "Question ! Ana a quarante-cinq billes. Noé en a dix-huit de moins. Combien de billes ont-ils à eux deux ? A : soixante-trois. B : soixante-douze. C : vingt-sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Noé : quarante-cinq moins dix-huit, vingt-sept. À eux deux : quarante-cinq plus vingt-sept, soixante-douze billes !",
+  "06-appris": "Je lis toute l'histoire. Je fais une étape à la fois. Je vérifie que ma réponse a du sens.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

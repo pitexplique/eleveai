@@ -1,0 +1,16 @@
+{
+  "00-garde": "Construire une médiatrice. À l'équerre, au compas, ou par pliage.",
+  "01-situation": "Voici Rayan. Il est jardinier. Entre deux arbres, A et B, il trace une allée. Elle doit passer au milieu, à angle droit.",
+  "02-equerre": "Première méthode : la règle graduée et l'équerre. A B mesure 8 centimètres. Avec la règle, on place le milieu M, à 4 centimètres de A. Avec l'équerre, on trace la perpendiculaire en M.",
+  "03-compas": "Deuxième méthode : le compas. On l'écarte de plus de la moitié de A B. On trace un arc depuis A, puis un arc depuis B, avec le même écartement. Les arcs se coupent en 2 points. On les relie : c'est la médiatrice. Dans le jardin, Rayan fait pareil avec une corde.",
+  "04-pliage": "Troisième méthode : le pliage. On plie la feuille pour poser A sur B. Le pli est la médiatrice.",
+  "05-question": "Question ! Au compas, pourquoi garder le même écartement depuis A et depuis B ? A : pour avoir des points à égale distance de A et de B. B : pour que les arcs soient jolis. C : pour ne pas abîmer la feuille. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. L'écartement du compas, c'est une distance. Le même écartement donne des points à la même distance de A et de B. Ces points sont sur la médiatrice.",
+  "06-piege": "Attention au piège ! A B mesure 8 centimètres. Avec un écartement de 3 centimètres, moins que la moitié, les arcs ne se coupent pas. Il faut plus de 4 centimètres.",
+  "07-question": "Question ! A B mesure 10 centimètres. Quel écartement de compas convient pour tracer sa médiatrice ? A : 3 centimètres. B : 7 centimètres. C : 4 centimètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. Il faut plus de la moitié : 10 divisé par 2, 5. Seul 7 centimètres dépasse 5.",
+  "08-defi": "À toi de jouer ! Les arbres A et B sont à 12 mètres l'un de l'autre. Rayan trace la médiatrice avec l'équerre. À combien de mètres de A pose-t-il l'équerre ? Mets pause, et cherche !",
+  "08b-correction": "Correction. L'équerre se pose au milieu de A B : 12 divisé par 2, 6 mètres de A.",
+  "09-finale": "Ce que tu as appris. Trois méthodes. La règle et l'équerre, au milieu. Le compas, avec le même écartement, plus grand que la moitié. Ou le pliage, A sur B.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

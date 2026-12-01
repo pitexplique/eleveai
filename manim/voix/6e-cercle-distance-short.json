@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Biscotte la chèvre est attachée avec une corde de 4 mètres. J'ai posé mon sandwich à 6 mètres du piquet.",
+  "01-calculer": "Elle va à 4 mètres devant… et 4 mètres derrière… 4 plus 4, 8 mètres. Elle va l'atteindre !",
+  "02-question": "Question ! Le sandwich est à 6 mètres du piquet. Avec 4 mètres de corde, Biscotte peut-elle l'atteindre ? A : oui, 4 plus 4 égale 8. B : oui, si elle tire fort. C : non, 6 est plus grand que 4. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Biscotte va jusqu'à 4 mètres du piquet, dans toutes les directions : c'est le rayon. Le sandwich, à 6 mètres, est hors du disque.",
+  "03-ouf": "Ouf, mon sandwich est sauvé ! Mais pas mon chapeau, à 3 mètres…",
+  "04-commentaire": "À toi : avec une corde de 5 mètres, quelle est la plus grande distance entre deux brins d'herbe que Biscotte peut brouter ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

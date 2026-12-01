@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon robot danse. Il suit ses trois cartes.",
+  "01-question": "Question ! Avance d'une case, tourne à gauche, avance d'une case. Où arrive-t-il ? A, B, ou C ? Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Une case vers le haut, il tourne à gauche, une case. Il arrive en B !",
+  "02-commentaire": "À toi : si le robot tourne deux fois à droite, il regarde vers où ? Dis-le à voix haute, ou réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

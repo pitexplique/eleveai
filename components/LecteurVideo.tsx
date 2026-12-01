@@ -270,6 +270,47 @@ const COUPE_PAR_VIDEO: Record<string, number> = {
   "premiere-prop-evo-compensation-short": 4.7,
   "stmg-prop-evo-compensation": 8.4,
   "stmg-prop-evo-compensation-short": 4.7,
+  // Série graphiques 1re (automatismes, 24/11/2026) : manim/passe_graphiques_1re.py coupes
+  "premiere-graph-appartenance": 8.3,
+  "stmg-graph-appartenance": 8.3,
+  "premiere-graph-variations": 8.4,
+  "stmg-graph-variations": 8.4,
+  "premiere-graph-croissance": 8.4,
+  "premiere-graph-croissance-short": 4.69,
+  "premiere-graph-histogramme": 8.4,
+  // Dessins animés CP nombres entiers, PAYSAGES (26/11 ; les shorts gardent l'ancienne fin) : nouvelle fin « Entraîne-toi sur éleveai point f r, ou sur YouTube :
+  // éleveai neuf sept quatre ! » (6,1 s) + 1,5 s d'écran. Sur le site, on s'arrête après « point f r » (« r » à 2,14 s,
+  // « ou » à 2,65 s du clip de fin) : 7,6 − 2,55 = 5,05 s.
+  "cp-entier-denombre": 5.05,
+  "cp-entier-rang": 5.05,
+  "cp-entier-collection": 5.05,
+  // Paires 4 à 6 (série cp-entier2, 26/11) : même fin, paysages ET shorts (clip de fin 6,1 s + 1,5 s d'écran) : 5,05 s aussi.
+  "cp-entier-comparer": 5.05,
+  "cp-entier-comparer-short": 5.05,
+  "cp-entier-dizaine": 5.05,
+  "cp-entier-dizaine-short": 5.05,
+  "cp-entier-droite": 5.05,
+  "cp-entier-droite-short": 5.05,
+  // Short CP durées « Le gâteau tout mou » refait le 26/11 avec la nouvelle fin (clip de fin 6,1 s + 0,5 s, mp4 de 62,07 s).
+  // Mesuré dans le mp4 : pause entre « point f r » et « ou » de 57,96 à 58,11 s ; 62,07 − 4,05 = 58,02 s, au milieu.
+  "cp-duree-defi-short": 4.05,
+  // Dessins animés CP suites de nombres (26/11), paysages ET shorts : nouvelle fin (clip de fin 6,1 s + 1,5 s d'écran).
+  // Mesuré dans chaque mp4 (silencedetect) : pause entre « point f r » et « ou » de 5,10 à 4,95 s avant la fin ; milieu 5,03 s.
+  "cp-suite-avant": 5.03,
+  "cp-suite-arriere": 5.03,
+  "cp-suite-pas": 5.03,
+  "cp-suite-pas-short": 5.03,
+  "cp-suite-completer": 5.03,
+  "cp-suite-defi": 5.03,
+  "cp-suite-defi-short": 5.03,
+  // Série exponentielle Tle (26/11), 6 paysages : mesuré dans chaque mp4 HD (silencedetect), pause entre
+  // « point f r » et « ou » de 4,99 à 4,83 s avant la fin ; milieu 4,91 s.
+  "terminale-exp-definition": 4.91,
+  "terminale-exp-proprietes": 4.91,
+  "terminale-exp-deriver": 4.91,
+  "terminale-exp-equation-inequation": 4.91,
+  "terminale-exp-limite": 4.91,
+  "terminale-exp-defi": 4.91,
 };
 
 type Props = Omit<VideoHTMLAttributes<HTMLVideoElement>, "autoPlay" | "onPlay"> & {

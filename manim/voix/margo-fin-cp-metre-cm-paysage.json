@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Ma règle est petite. Pour mesurer une grande porte, la menuisière a un mètre !",
+  "01-metre": "Ce ruban mesure un mètre. Un mètre, ça s'écrit m.",
+  "02-cent": "Dans un mètre, il y a cent centimètres. Un mètre égale cent centimètres.",
+  "03-choisir": "Pour les petites choses, j'utilise les centimètres. Pour les grandes, les mètres.",
+  "04-question": "Question ! Ma trousse mesure plutôt combien ? A : deux centimètres. B : un mètre. C : vingt centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Deux centimètres, c'est une gomme. Un mètre, c'est une table. Ma trousse, c'est vingt centimètres.",
+  "05-question": "Question ! Et la porte de la classe ? A : deux centimètres. B : deux mètres. C : vingt centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! La porte, c'est grand : deux mètres. Deux mètres rubans, l'un au-dessus de l'autre.",
+  "06-appris": "Les petites longueurs en centimètres. Les grandes en mètres. Un mètre égale cent centimètres.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

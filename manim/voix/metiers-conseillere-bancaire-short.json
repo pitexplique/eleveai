@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Sofia, conseillère bancaire. Une jeune cliente place mille euros, à quatre pour cent par an. Elle me demande : dans combien d'années j'aurai deux mille euros ?",
+  "01-calcul": "Chaque année, le capital est multiplié par un virgule zéro quatre. Au bout de n années : mille fois un virgule zéro quatre puissance n. Je cherche, au tableur, la première année où l'on dépasse deux mille euros.",
+  "02-question": "Question ! Au bout de combien d'années le capital a-t-il doublé ? A : dix-huit ans. B : vingt-cinq ans. C : cinquante ans. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Au bout de dix-sept ans : environ mille neuf cent quarante-huit euros. Au bout de dix-huit ans : environ deux mille vingt-six euros. Dix-huit ans, pas vingt-cinq : les intérêts rapportent, eux aussi, des intérêts.",
+  "03-metier": "Conseillère bancaire : un BTS ou une licence, et on aide les familles à épargner, à acheter un logement, à éviter les pièges du crédit.",
+  "04-commentaire": "À toi : à huit pour cent par an, au bout de combien d'années le capital dépasse-t-il le double ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

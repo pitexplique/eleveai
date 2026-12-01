@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Yanis, plombier. Je pose le tuyau d'évacuation d'un évier, jusqu'à la colonne, à quatre mètres. Trop plat, l'eau stagne ; trop penché, l'eau file et laisse les déchets. Il faut une pente entre un et trois pour cent.",
+  "01-calcul": "Une pente de deux pour cent, c'est un coefficient directeur de zéro virgule zéro deux : quand j'avance d'un mètre, le tuyau descend de deux centimètres. Sa hauteur est une fonction affine de la distance.",
+  "02-question": "Question ! Sur quatre mètres, avec une pente de deux pour cent, de combien le tuyau doit-il descendre ? A : deux centimètres. B : quatre-vingts centimètres. C : huit centimètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Quatre fois deux centimètres : huit centimètres. Je pose mon niveau, je règle mes colliers, et l'eau s'écoule toute seule.",
+  "03-metier": "Plombier : un CAP, puis un brevet professionnel, et on installe des salles de bains, des chauffe-eau, des pompes à chaleur. Le niveau à bulle et le calcul, toujours ensemble.",
+  "04-commentaire": "À toi : un tuyau de cinq mètres descend de quinze centimètres. Quelle est sa pente, en pour cent ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

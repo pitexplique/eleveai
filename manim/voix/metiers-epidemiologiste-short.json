@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Karim, épidémiologiste. Une maladie touche une personne sur cent. Un test la détecte chez quatre-vingt-dix pour cent des malades, mais il est aussi positif chez dix pour cent des personnes saines. Ton test est positif. Es-tu sûrement malade ?",
+  "01-calcul": "Prenons mille personnes. Dix sont malades : neuf ont un test positif. Neuf cent quatre-vingt-dix sont saines : quatre-vingt-dix-neuf ont quand même un test positif. En tout, cent huit tests positifs.",
+  "02-question": "Question ! Parmi les cent huit tests positifs, quelle part est vraiment malade ? A : quatre-vingt-dix pour cent. B : environ huit pour cent. C : environ cinquante pour cent. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Neuf sur cent huit : environ huit pour cent. Ne confonds pas « positif sachant malade », quatre-vingt-dix pour cent, et « malade sachant positif ». C'est pour ça qu'on fait un second test.",
+  "03-metier": "Épidémiologiste : des études de médecine, de pharmacie ou de statistiques, et on suit les épidémies pour protéger des pays entiers.",
+  "04-commentaire": "À toi : parmi ces mille personnes, combien ont un test négatif ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

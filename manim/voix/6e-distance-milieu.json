@@ -1,0 +1,16 @@
+{
+  "00-garde": "Le milieu d'un segment. Sur le segment, et à la même distance des deux bouts.",
+  "01-situation": "Voici Nora. Elle est urbaniste. Elle place un arrêt de bus entre deux quartiers, A et B, pour que personne ne marche plus que l'autre.",
+  "02-definition": "Le milieu M du segment A B remplit deux conditions. Un : M est sur le segment. Deux : M A égale M B.",
+  "03-calcul": "La rue A B mesure 800 mètres. Le milieu est à la moitié : 800 divisé par 2, 400 mètres. M A égale M B égale 400 mètres.",
+  "04-construire": "Sur ta feuille : mesure le segment, divise par 2, et place le point. A B égale 9 centimètres ? Le milieu est à 4 virgule 5 centimètres de A.",
+  "05-question": "Question ! M est le milieu de A B, et A B égale 12 centimètres. Combien mesure A M ? A : 24 centimètres. B : 12 centimètres. C : 6 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. Le milieu coupe le segment en deux moitiés : 12 divisé par 2, 6 centimètres.",
+  "06-piege": "Attention au piège ! Ici, P A égale P B égale 5 centimètres. Mais P est au-dessus du segment : ce n'est pas le milieu. Le milieu doit être sur le segment.",
+  "07-question": "Question ! M est le milieu de A B, et A M égale 4 virgule 5 centimètres. Combien mesure A B ? A : 9 centimètres. B : 4 virgule 5 centimètres. C : 2 virgule 25 centimètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. A B, c'est deux fois A M : 4 virgule 5 plus 4 virgule 5, 9 centimètres.",
+  "08-defi": "À toi de jouer ! Sur la rue A B, l'arrêt est à 350 mètres de A et à 450 mètres de B. Est-ce le milieu ? Sinon, de combien de mètres faut-il le déplacer ? Mets pause, et cherche !",
+  "08b-correction": "Correction. A B égale 350 plus 450, 800 mètres. Le milieu est à 400 mètres de A. L'arrêt est à 350 : ce n'est pas le milieu. Il faut le déplacer de 50 mètres vers B.",
+  "09-finale": "Ce que tu as appris. Le milieu M de A B est sur le segment, et M A égale M B. Pour le trouver, on divise la longueur par 2. Deux distances égales ne suffisent pas : il faut aussi être sur le segment.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

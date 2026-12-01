@@ -472,6 +472,24 @@ export const RESSOURCES: RessourceEleveAI[] = [
     accepteNotion: "maths",
   },
   {
+    // ☀️ « UNE NOTION PAR JOUR AVEC TI MARGO » (29/11/2026, Frédéric :
+    // « rajouter notion du jour du CP à la terminale […] dans ressources.ts »,
+    // « pour que ça marche dans la barre de recherche »). Adaptée de Yangcong :
+    // la vidéo, puis le coach de la micro, puis le short en défi. ~10 minutes.
+    // `validee` : c'est lui qui la demande en ligne et dans la recherche.
+    id: "notion-du-jour",
+    titre: "La notion du jour avec Ti Margo",
+    promesse: "Une notion par jour : une vidéo, quelques questions, un défi. Environ 10 minutes.",
+    url: "/notion-du-jour",
+    niveaux: ["cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "seconde", "premiere", "terminale", "parent", "prof"],
+    matiere: "maths",
+    notions: ["*"],
+    motsCles: ["notion du jour", "une notion par jour", "ti margo", "dessin animé", "10 minutes", "rituel"],
+    intentions: ["rituel", "comprendre", "entrainer"],
+    type: "rituel",
+    statut: "validee",
+  },
+  {
     id: "coach-francais",
     titre: "Le coach français",
     promesse: "Repérer l'erreur d'abord, corriger ensuite.",

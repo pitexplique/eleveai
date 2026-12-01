@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Mon gâteau rond fait 20 centimètres de diamètre. Je coupe une bande de chocolat pour faire le tour : 2 fois 20, 40 centimètres.",
+  "01-entourer": "J'entoure… Il manque un gros morceau !",
+  "02-question": "Question ! Quelle longueur de bande faut-il pour faire le tour ? Prends pi égal à 3 virgule 14. A : 40 centimètres. B : 23 virgule 14 centimètres. C : 62 virgule 8 centimètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! P égale pi fois d : 3 virgule 14 fois 20, 62 virgule 8 centimètres. Un peu plus de 3 fois le diamètre, pas 2 fois !",
+  "03-ouf": "62 virgule 8 centimètres… Le tour est parfait. Et le morceau en trop, je peux le manger ?",
+  "04-commentaire": "À toi : un gâteau a un rayon de 5 centimètres. Quelle longueur de bande faut-il pour son tour ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

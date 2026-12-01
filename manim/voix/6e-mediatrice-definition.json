@@ -1,0 +1,16 @@
+{
+  "00-garde": "La médiatrice d'un segment. Deux conditions à la fois : perpendiculaire, et par le milieu.",
+  "01-situation": "Voici Elsa. Elle est charpentière. Elle pose une poutre de 6 mètres. Elle veut un poteau pile au milieu, et bien droit.",
+  "02-milieu": "La poutre, c'est le segment A B. Son milieu M est à 3 mètres de A, et à 3 mètres de B.",
+  "03-perpendiculaire": "Le poteau part de M. Il fait un angle droit avec la poutre. On dit qu'il est perpendiculaire au segment A B.",
+  "04-definition": "La droite perpendiculaire au segment, et qui passe par son milieu, s'appelle la médiatrice du segment A B. C'est une droite : elle ne s'arrête jamais.",
+  "05-question": "Question ! Une droite passe par le milieu de A B, mais sans angle droit. Est-ce la médiatrice de A B ? A : oui, elle passe par le milieu. B : non, il manque l'angle droit. C : oui, si elle coupe le segment. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. Passer par le milieu ne suffit pas. Il faut aussi l'angle droit.",
+  "06-piege": "Attention au piège ! Ici, la droite fait un angle droit avec A B. Mais elle coupe la poutre à 2 mètres de A. Ce n'est pas le milieu : ce n'est pas la médiatrice.",
+  "07-question": "Question ! Combien un segment a-t-il de médiatrices ? A : une seule. B : deux. C : autant qu'on veut. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Un segment a un seul milieu. En ce point, une seule droite fait un angle droit avec lui. Donc une seule médiatrice.",
+  "08-defi": "À toi de jouer ! La médiatrice du segment A B coupe ce segment en M. A M égale 4 virgule 5 centimètres. Combien mesure A B ? Mets pause, et cherche !",
+  "08b-correction": "Correction. La médiatrice passe par le milieu : M est le milieu de A B. A B égale 2 fois 4 virgule 5, 9 centimètres.",
+  "09-finale": "Ce que tu as appris. La médiatrice d'un segment est une droite. Elle est perpendiculaire au segment, et elle passe par son milieu. Il faut les deux conditions.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

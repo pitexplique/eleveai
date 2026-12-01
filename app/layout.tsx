@@ -17,6 +17,8 @@ import BanniereCrpe from "@/components/accueil/BanniereCrpe";
 import Footer from "@/components/Footer";
 import MasqueSurEmbed from "@/components/MasqueSurEmbed";
 import { EleveProvider } from "@/context/EleveContext";
+// ⛔ 25/11/2026 — fenêtre de bienvenue DÉBRANCHÉE (voir plus bas, après <EcrireAuProf />).
+// import BienvenueEleve from "@/components/BienvenueEleve";
 import MasqueSurGuide from "@/components/MasqueSurGuide";
 import EcrireAuProf from "@/components/EcrireAuProf";
 import PageViewTracker from "@/components/PageViewTracker";
@@ -327,9 +329,27 @@ export default function RootLayout({
       ...(PRIX_PUBLICS ? { offers: [
         {
           "@type": "Offer",
-          name: "Famille — par foyer, autant d'enfants que vous voulez",
+          name: "Élève — un enfant (27/11/2026)",
           description:
-            "Toutes les classes, du CP à la Terminale, sur une seule adresse courriel : les questions sans limite, le bilan chaque semaine et tout l'historique. Sans aide par l'IA. Sans engagement.",
+            "Un enfant, toutes les classes du CP à la Terminale : les questions sans limite, le bilan chaque semaine et tout l'historique. Sans aide par l'IA. Sans engagement.",
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: OFFRE.eleve,
+            priceCurrency: "EUR",
+            billingDuration: 1,
+            billingIncrement: 1,
+            unitCode: "MON",
+          },
+          availability: VENTE.ouverte
+            ? "https://schema.org/InStock"
+            : "https://schema.org/PreOrder",
+          url: `${SITE_URL}/tarifs#eleve`,
+        },
+        {
+          "@type": "Offer",
+          name: "Famille — jusqu'à 3 enfants (27/11/2026)",
+          description:
+            "Jusqu'à 3 enfants, toutes les classes du CP à la Terminale, sur une seule adresse courriel : les questions sans limite, le bilan chaque semaine et tout l'historique. Sans aide par l'IA. Sans engagement.",
           priceSpecification: {
             "@type": "UnitPriceSpecification",
             price: OFFRE.famille,
@@ -421,6 +441,16 @@ export default function RootLayout({
               <Footer />
             </MasqueSurGuide>
             <EcrireAuProf />
+            {/* ⛔ 25/11/2026 — Frédéric : « on peut enlever la fenêtre de bienvenue,
+                ça fait doublon » : l'accueil est en nuage depuis le 24/11 au soir
+                (components/accueil/NuageAccueil.tsx), l'élève voyait un nuage
+                PAR-DESSUS l'autre. Le message du prof reste en haut de l'accueil
+                et dans /dashboard-eleve (Cockpit et Jardin).
+                Pour la remettre : décommenter l'import en haut du fichier et
+                la ligne ci-dessous (components/BienvenueEleve.tsx et
+                lib/conseilTiMargo.ts sont gardés ; la page de connexion pose
+                toujours la marque `marquerBienvenue`).
+            <BienvenueEleve /> */}
           </MasqueSurEmbed>
         </EleveProvider>
 

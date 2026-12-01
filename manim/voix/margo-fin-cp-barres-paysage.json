@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! À la récré, à quoi joue-t-on ? J'ai fait une enquête.",
+  "01-diagramme": "Voici un diagramme en barres. Une barre par jeu. Plus la barre est haute, plus il y a d'enfants.",
+  "02-lire": "Pour lire, je pars du haut de la barre, et je vais tout droit jusqu'aux nombres. La corde : cinq enfants.",
+  "03-compter": "Je peux aussi compter les petits traits : un, deux, trois, quatre, cinq.",
+  "04-question": "Question ! Combien d'enfants jouent aux billes ? A : trois. B : quatre. C : six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Du haut de la barre, tout droit : trois enfants.",
+  "05-question": "Question ! Quel jeu a la barre la plus haute ? A : la corde. B : le ballon. C : les billes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! La barre du ballon monte le plus haut : sept enfants.",
+  "06-appris": "Une barre par réponse. Je lis le nombre en face du haut de la barre. Plus la barre est haute, plus il y a d'enfants.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

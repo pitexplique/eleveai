@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! J'aide le pâtissier. Il range ses biscuits par sachets de vingt-cinq. Il a quatre sachets. Combien de biscuits ?",
+  "01-compter25": "Je compte de vingt-cinq en vingt-cinq : vingt-cinq, cinquante, soixante-quinze, cent. Quatre sachets, cent biscuits !",
+  "02-doubles": "Je connais aussi des doubles par cœur. Le double de vingt-cinq, cinquante. Le double de quarante-cinq, quatre-vingt-dix. Le double de trois cents, six cents.",
+  "03-moities": "Et les moitiés : la moitié de cinquante, vingt-cinq. La moitié de six cents, trois cents.",
+  "04-question": "Question ! Le double de trente-cinq ? A : soixante. B : soixante-dix. C : trente-sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Le double de trente, soixante. Le double de cinq, dix. Soixante plus dix, soixante-dix !",
+  "05-question": "Question ! Trois sachets de vingt-cinq biscuits. Combien de biscuits ? A : cinquante. B : vingt-huit. C : soixante-quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Vingt-cinq, cinquante, soixante-quinze. Soixante-quinze biscuits !",
+  "06-appris": "Je compte de vingt-cinq en vingt-cinq. Je connais des doubles par cœur. Et les moitiés qui vont avec.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

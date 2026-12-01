@@ -8,6 +8,15 @@ import {
   estMatiere,
 } from "@/lib/tutor-v4/combinaisons";
 
+function lireNiveaux(brut: unknown): Record<string, number> | undefined {
+  if (!brut || typeof brut !== "object" || Array.isArray(brut)) return undefined;
+  const propre: Record<string, number> = {};
+  for (const [micro, niveau] of Object.entries(brut as Record<string, unknown>).slice(0, 300)) {
+    if (typeof niveau === "number" && niveau >= 1 && niveau <= 5) propre[micro] = niveau;
+  }
+  return propre;
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -67,6 +76,8 @@ export async function POST(req: NextRequest) {
       microsAutorisees: Array.isArray(micros)
         ? micros.filter((v: unknown): v is string => typeof v === "string").slice(0, 50)
         : undefined,
+      /* Le dernier niveau atteint par série (25/11/2026) : que des nombres. */
+      niveauxParMicro: lireNiveaux(body.niveauxParMicro),
     });
 
     return NextResponse.json(result);

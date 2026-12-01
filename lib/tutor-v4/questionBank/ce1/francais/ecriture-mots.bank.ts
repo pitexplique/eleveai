@@ -295,7 +295,9 @@ export const ecritureMotsBank: TutorBankItemV4[] = [
     generate: () => {
       const m = randomChoice(MOTS_COURANTS);
       return {
-        text: `Comment s'écrit le mot qui veut dire « ${m.sens} » ?`,
+        /* ⭐ 28/11/2026 — une VRAIE dictée : le coach dit le mot (`aDicter`). */
+        text: `🔊 Écoute le mot. Il veut dire « ${m.sens} ». Comment s'écrit-il ?`,
+        aDicter: m.mot,
         format: "qcm" as const,
         choices: makeChoices(m.mot, m.faux),
         expected: [m.mot],
@@ -359,7 +361,9 @@ export const ecritureMotsBank: TutorBankItemV4[] = [
     generate: () => {
       const m = randomChoice(IRREGULIERS);
       return {
-        text: `Comment s'écrit le mot qui veut dire « ${m.sens} » ?`,
+        /* ⭐ 28/11/2026 — une VRAIE dictée : le coach dit le mot (`aDicter`). */
+        text: `🔊 Écoute le mot. Il veut dire « ${m.sens} ». Comment s'écrit-il ?`,
+        aDicter: m.mot,
         format: "qcm" as const,
         choices: makeChoices(m.mot, m.faux),
         expected: [m.mot],

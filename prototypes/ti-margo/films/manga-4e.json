@@ -1,0 +1,7 @@
+{
+  "voix": "manga-4e-{ep}-short",
+  "sons": "public/sons/manga-4e-{ep}-short",
+  "sortie": "manim/sorties/manga-4e/{num}-4e-{ep}",
+  "nom": "eleveai-maths-manga-4e-{ep}-short",
+  "episodes": { "certain": "01" }
+}

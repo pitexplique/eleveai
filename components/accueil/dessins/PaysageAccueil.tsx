@@ -6,7 +6,11 @@
 // n'apparaît que sur ordinateur, pour ne pas gêner le titre sur téléphone.
 
 /** Le bas : collines, rivière, voilier, barres, droite graduée. */
-export function CollinesAccueil({ className = "" }: { className?: string }) {
+// 29/11, Frédéric (« fais les points 1 à 3 ») : sur l'accueil CEO, la carte de
+// la courbe passait derrière la bande des chiffres et n'en dépassait qu'une
+// languette blanche vide ; sur téléphone, la coque orange du voilier dépassait
+// de même sous la bande → `sousLaBande` retire les deux là, les autres accueils les gardent.
+export function CollinesAccueil({ className = "", sousLaBande = false }: { className?: string; sousLaBande?: boolean }) {
   return (
     <svg
       viewBox="0 0 1600 260"
@@ -36,19 +40,19 @@ export function CollinesAccueil({ className = "" }: { className?: string }) {
       </g>
 
       {/* Le voilier : une voile en triangle rectangle */}
-      <g transform="translate(760 108)">
+      {!sousLaBande && <g transform="translate(760 108)">
         <path d="M40 0 L40 68 L84 68 Z" fill="#ffffff" stroke="#0f766e" strokeWidth="3" strokeLinejoin="round" />
         <path d="M34 12 L34 68 L6 68 Z" fill="#fde68a" stroke="#0f766e" strokeWidth="3" strokeLinejoin="round" />
         <rect x="40" y="58" width="10" height="10" fill="none" stroke="#0f766e" strokeWidth="2" />
         <path d="M0 74 L100 74 L86 92 L14 92 Z" fill="#f97316" />
-      </g>
+      </g>}
 
       {/* Une courbe, sur la colline de droite */}
-      <g transform="translate(1130 60)">
+      {!sousLaBande && <g transform="translate(1130 60)">
         <rect x="0" y="0" width="120" height="90" rx="10" fill="#ffffff" stroke="#93c5fd" strokeWidth="3" />
         <path d="M10 45 H110 M60 8 V82" stroke="#bfdbfe" strokeWidth="2" />
         <path d="M14 70 C 40 70, 45 20, 60 20 S 85 70, 106 70" stroke="#2563eb" strokeWidth="4" fill="none" strokeLinecap="round" />
-      </g>
+      </g>}
 
       {/* La droite graduée, au pied de la colline de droite */}
       <g transform="translate(1300 228)">

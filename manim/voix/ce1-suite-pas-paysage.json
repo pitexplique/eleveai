@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Un kangourou saute le long d'une règle géante. Il fait toujours le même saut. De combien ?",
+  "01-pas": "Il passe par trente-cinq, quarante, quarante-cinq, cinquante. De trente-cinq à quarante : cinq. Le pas, c'est cinq.",
+  "02-astuce": "Pour trouver le pas, je regarde deux nombres voisins. De combien on avance ? Ou de combien on recule ?",
+  "03-question": "Question ! Cent quatre-vingts, cent quatre-vingt-deux, cent quatre-vingt-quatre, cent quatre-vingt-six. Quel est le pas ? A : un. B : deux. C : quatre. Mets pause, et choisis !",
+  "03b-reponse": "Réponse B ! De cent quatre-vingts à cent quatre-vingt-deux, on avance de deux.",
+  "04-question": "Question ! Cent vingt, deux cent vingt, trois cent vingt. Quel est le pas ? A : un. B : dix. C : cent. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le chiffre des centaines augmente de un. On avance de cent.",
+  "05-appris": "Le pas, c'est le saut entre deux nombres voisins. Je le trouve, puis je continue la suite.",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

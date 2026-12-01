@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter, useParams, useSearchParams } from "next/navigation";
 import {
   getNotionOptions,
@@ -24,17 +24,16 @@ import {
 import TexteMath from "@/components/fiches/TexteMath";
 import { displayParamForClasse } from "@/lib/tutor-v4/displayMode";
 import { normaliser } from "@/lib/matrice/normaliser";
-import FloatingCoach from "@/components/FloatingCoach";
-import BoiteAOutils from "@/components/BoiteAOutils";
 import { useEleve } from "@/context/EleveContext";
 import Link from "next/link";
 import SelecteurPays from "@/components/SelecteurPays";
-import { BookOpen, Camera, ChevronRight, Network, PencilLine, Play } from "lucide-react";
+import { BookOpen, Camera, ChevronRight, Loader2, Network, PencilLine, Play } from "lucide-react";
 import { ficheExercicesHrefPourCoach } from "@/lib/fiches-exercices/registre";
 import { estShortVideo } from "@/lib/videos/lienVideo";
 import LienVideoModal from "@/components/LienVideoModal";
 import { ficheClasseSource, ficheHrefPourCoach, libelleClasse } from "@/lib/fiches/registre";
-import { useNotionsPliees } from "@/components/coach/useNotionsPliees";import { track } from "@vercel/analytics";
+import { useNotionsPliees } from "@/components/coach/useNotionsPliees";
+import VisiteGuidee, { BoutonVisiteGuidee } from "@/components/coach/VisiteGuidee";import { track } from "@vercel/analytics";
 
 /* ⭐ 13/09/2026 — LA COLONNE SE LIT DE LA TERMINALE AU CP (Frédéric : « plutôt
    que de démarrer sur CP et aller vers adulte, je préfère inversé »).
@@ -444,6 +443,22 @@ export default function CoachIA() {
     );
   }, [searchParams, classes, defaultClasse, classeEleve, matiere]);
 
+  // Téléphone : la liste des classes repliée quand la classe est déjà connue
+  // (`?classe=` ou élève connecté). `null` = pas encore touché par l'élève.
+  const [classesOuvertes, setClassesOuvertes] = useState<boolean | null>(null);
+  const classeDejaConnue = Boolean(searchParams.get("classe") || classeEleve);
+  const listeClassesOuverte = classesOuvertes ?? !classeDejaConnue;
+
+  /* ⭐ 26/11/2026 — Frédéric : « s'il est envoyé directement par la page
+     d'accueil, la barre latérale coach doit disparaître comme sur le
+     téléphone ». L'accueil pose `?from=accueil` sur ses liens de classe
+     (convention déjà mesurée dans `pages_vues`). Sur ordinateur, la colonne
+     des quinze classes est alors cachée et la ligne « Ta classe : 4e ·
+     Changer » du téléphone s'affiche aussi : « Changer » rouvre la colonne.
+     ⛔ Les autres entrées (menu, prof, liens directs) gardent la colonne. */
+  const depuisAccueil = searchParams.get("from") === "accueil" && classeDejaConnue;
+  const barreCachee = depuisAccueil && !listeClassesOuverte;
+
   const notionOptions = getNotionOptions(classe, matiere);
   const notionMicroMap = getNotionMicroMap(classe, matiere);
   const microLabels = getMicroLabelMap(classe, matiere);
@@ -611,16 +626,29 @@ export default function CoachIA() {
     });
   }
 
+  /* ⭐ 26/11/2026 — LE CLIC SUR GO SE VOIT TOUT DE SUITE (Frédéric : « on
+     améliore l'expérience utilisateur »). Entre le clic et l'écran du tutor,
+     la page restait figée plusieurs secondes : rien ne disait à l'élève que
+     ça partait, et il recliquait. `useTransition` garde la trace du départ :
+     le GO (ou la ligne) cliqué tourne jusqu'à l'arrivée. Le tutor est aussi
+     préchargé dès l'ouverture du coach, pour que son code soit déjà là. */
+  const [enRoute, partir] = useTransition();
+  const [cible, setCible] = useState<string | null>(null);
+  useEffect(() => {
+    router.prefetch("/coach/serie");
+  }, [router]);
+
   function handleClick(notionId: string, microId: string) {
+    setCible(`${notionId}|${microId}`);
     const cochees = microsCochees[notionId] ?? [];
     // Une micro hors de la sélection ouverte à la main : la sélection ne suit pas.
     const avecSelection = cochees.length > 0 && cochees.includes(microId);
     const micros = avecSelection
       ? `&micros=${encodeURIComponent(cochees.join(","))}`
       : "";
-    router.push(
-      `/coach/serie?classe=${encodeURIComponent(classe)}&matiere=${encodeURIComponent(matiere)}&notion=${encodeURIComponent(notionId)}&microId=${encodeURIComponent(microId)}${micros}&${displayParamForClasse(classe)}`
-    );
+    partir(() => router.push(
+      `/coach/serie?classe=${encodeURIComponent(classe)}&matiere=${encodeURIComponent(matiere)}&notion=${encodeURIComponent(notionId)}&microId=${encodeURIComponent(microId)}${micros}&${displayParamForClasse(classe)}${depuisAccueil ? "&from=accueil" : ""}`
+    ));
   }
 
   // ⭐ LA CLASSE CHOISIE S'ÉCRIT DANS L'ADRESSE (18/08/2026).
@@ -644,6 +672,7 @@ export default function CoachIA() {
        quittée, pour voir aussi les allers-retours. */
     track("coach_classe", { matiere, classe: item, depuis: classe });
     setClasse(item);
+    setClassesOuvertes(false);
     const params = new URLSearchParams(searchParams.toString());
     params.set("classe", item);
     router.replace(`/coach-ia/${matiere}?${params.toString()}`, {
@@ -683,7 +712,10 @@ export default function CoachIA() {
             force un ascenseur permanent, `scrollbar-width:thin` le garde
             discret : on VOIT qu'il reste des classes plus bas. */}
         <aside
-          className="sticky hidden w-28 shrink-0 overflow-y-auto overscroll-contain border-r border-slate-200 bg-white [scrollbar-color:theme(colors.slate.300)_transparent] [scrollbar-width:thin] md:flex md:flex-col md:items-center md:gap-2 md:py-4"
+          className={[
+            "sticky hidden w-28 shrink-0 overflow-y-auto overscroll-contain border-r border-slate-200 bg-white [scrollbar-color:theme(colors.slate.300)_transparent] [scrollbar-width:thin]",
+            barreCachee ? "" : "md:flex md:flex-col md:items-center md:gap-2 md:py-4",
+          ].join(" ")}
           style={{
             top: hauteurHeader,
             height: `calc(100dvh - ${hauteurHeader}px)`,
@@ -759,6 +791,10 @@ export default function CoachIA() {
               </div>
 
               <div className="flex flex-wrap gap-2">
+                {/* 26/11/2026 — Frédéric : « met un chips lance l'animation ». En
+                    tête de la rangée : relance la visite guidée de Ti Margo
+                    (components/coach/VisiteGuidee.tsx). */}
+                <BoutonVisiteGuidee />
                 <span className="rounded-full border border-orange-300 bg-white px-4 py-2 text-sm font-semibold text-orange-600">
                   {totalNotions} notions
                 </span>
@@ -844,6 +880,7 @@ export default function CoachIA() {
                 🔍
               </span>
               <input
+                data-visite="recherche"
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -903,7 +940,34 @@ export default function CoachIA() {
                 sélecteur d'année STMG : les deux boutons qui changent ce que la
                 liste contient sont maintenant voisins, au lieu d'encadrer le
                 titre. */}
-            <div className="mt-5 space-y-2 md:hidden">
+            {/* ⭐ 25/11/2026 — Frédéric : « corrige le défaut par téléphone ».
+                Arrivé avec SA classe (lien de l'accueil `?classe=`, ou élève
+                connecté), l'élève voyait d'abord les quinze classes et devait
+                défiler pour trouver ses notions. La liste se replie alors en
+                une ligne « Ta classe : 4e · Changer » ; elle reste ouverte
+                pour qui n'a encore rien choisi. */}
+            {!listeClassesOuverte ? (
+              <div className={`mt-5 flex items-center gap-2 ${barreCachee ? "" : "md:hidden"}`}>
+                <span className="text-sm font-bold text-slate-600">Ta classe :</span>
+                <span
+                  className={[
+                    "rounded-full border px-4 py-2 text-sm font-bold",
+                    getClasseBadgeColor(classe, true),
+                  ].join(" ")}
+                >
+                  {getClasseNavLabel(classe)}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setClassesOuvertes(true)}
+                  aria-expanded={false}
+                  className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-100"
+                >
+                  Changer ▾
+                </button>
+              </div>
+            ) : null}
+            <div className={`mt-5 space-y-2 md:hidden ${listeClassesOuverte ? "" : "hidden"}`}>
               {groupes.map((groupe) => (
                 <div key={groupe.titre ?? "tous"} className="flex flex-wrap items-center gap-2">
                   {groupe.titre && (
@@ -1054,7 +1118,7 @@ export default function CoachIA() {
                          le manifeste est vide ; le composant et le script de
                          capture restent — rebrancher, c'est relancer la
                          capture PUIS remettre le composant ici. */
-                      <article key={notionId} className="@container relative">
+                      <article key={notionId} data-visite="bloc" className="@container relative">
                         {/* ⭐ 21/09/2026 — « ça fait un peu fouillis non ».
                             Tout était dans UN flex-wrap : les boutons partaient
                             à la ligne là où la place manquait, donc à un
@@ -1142,6 +1206,8 @@ export default function CoachIA() {
                             onClick={() =>
                               handleClick(notionId, (microsCochees[notionId] ?? [])[0] ?? micros[0])
                             }
+                            data-visite="go"
+                            aria-busy={enRoute && cible?.startsWith(`${notionId}|`) ? true : undefined}
                             aria-label={`Commencer : ${libelleNotion(notionId)}`}
                             title={
                               microsCochees[notionId]?.length
@@ -1150,7 +1216,11 @@ export default function CoachIA() {
                             }
                             className={[CASE_GO, "rounded-full bg-green-600 font-black tracking-wide text-white shadow-sm transition hover:bg-green-700"].join(" ")}
                           >
-                            GO
+                            {enRoute && cible?.startsWith(`${notionId}|`) ? (
+                              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                            ) : (
+                              "GO"
+                            )}
                             {microsCochees[notionId]?.length ? (
                               <span className="rounded-full bg-white/25 px-1 text-[10px]">
                                 {microsCochees[notionId].length}
@@ -1173,6 +1243,7 @@ export default function CoachIA() {
                               href={exercicesHref}
                               className={[CASE_EXERCICES, BOUTON_SECONDAIRE].join(" ")}
                               title="La feuille d'exercices corrigés de cette notion"
+                              data-visite="exercices"
                             >
                               <PencilLine className="h-3.5 w-3.5 text-amber-600" />
                               Exercices
@@ -1202,6 +1273,7 @@ export default function CoachIA() {
                               href={`/cartes-mentales/maths/${classe}/${notionId}`}
                               className={[CASE_CM, BOUTON_SECONDAIRE].join(" ")}
                               title="La carte mentale de cette notion, à imprimer"
+                              data-visite="cm"
                             >
                               <Network className="h-3.5 w-3.5 text-teal-600" />
                               CM
@@ -1250,6 +1322,9 @@ export default function CoachIA() {
                                 <span className="underline-offset-2 group-hover:underline">
                                   <TexteMath>{microLabelsMath[microId] || microId}</TexteMath>
                                 </span>
+                                {enRoute && cible === `${notionId}|${microId}` ? (
+                                  <Loader2 className="ml-auto mt-0.5 h-4 w-4 shrink-0 animate-spin text-green-700" aria-hidden="true" />
+                                ) : null}
                                 {microId.includes("defis") && (
                                   <span className="ml-1 rounded-full bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-600">
                                     défi
@@ -1322,8 +1397,13 @@ export default function CoachIA() {
         </section>
       </div>
 
-      <FloatingCoach />
-      {matiere === "maths" && <BoiteAOutils />}
+      {/* ⛔ 26/11/2026 — Frédéric : « enlève le chips demander à l'IA ».
+          « Demande à l'IA » (FloatingCoach) n'est plus monté sur le coach,
+          comme sur le tutor depuis le 12/11 (décision du 22/11 : aucune IA).
+          ⛔ 26/11/2026 — et la calculatrice non plus : « calculatrice qui n'a
+          rien à faire » (Frédéric). Elle flottait par-dessus la liste des
+          notions ; elle reste dans les exercices (tutor), où elle sert. */}
+      <VisiteGuidee />
     </main>
   );
 }

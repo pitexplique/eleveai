@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis en cuisine avec Hugo, le cuisinier. Il prépare des samoussas : trois plateaux de dix. Puis il en fait encore sept. Combien de samoussas en tout ?",
+  "01-etape1": "Étape un : les plateaux, tous pareils. Trois fois dix, trente.",
+  "02-etape2": "Étape deux : j'ajoute les sept. Trente plus sept, trente-sept samoussas.",
+  "03-deux": "Une multiplication, puis une addition : deux étapes. Le résultat de la première sert à la deuxième.",
+  "04-question": "Question ! Hugo achète quatre filets de cinq oignons. Il en utilise six. Combien d'oignons lui reste-t-il ? A : quatorze. B : vingt. C : quinze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Étape un : quatre fois cinq, vingt. Étape deux : vingt moins six, quatorze oignons. B, c'était seulement la première étape !",
+  "05-question": "Question ! Pour le dessert, deux boîtes de six œufs, et trois œufs en plus. Combien d'œufs ? A : onze. B : quinze. C : trente-six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Étape un : deux fois six, douze. Étape deux : douze plus trois, quinze œufs.",
+  "06-appris": "Des groupes pareils, et quelque chose en plus ou en moins ? Je multiplie d'abord. Puis j'ajoute, ou j'enlève.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

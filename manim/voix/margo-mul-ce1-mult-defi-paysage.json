@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Pour le pique-nique, j'achète trois paquets de six yaourts. Nous sommes vingt enfants. Est-ce assez ?",
+  "01-calcul": "Trois fois six, dix-huit yaourts.",
+  "02-comparer": "Dix-huit, c'est moins que vingt. Il en manque deux !",
+  "03-solution": "J'achète un paquet de plus : quatre fois six, vingt-quatre. Cette fois, c'est assez !",
+  "04-question": "Question ! Deux boîtes de cinq gâteaux, et une boîte de dix gâteaux. Combien de gâteaux ? A : vingt. B : quinze. C : dix-sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Deux fois cinq, dix. Plus dix, vingt gâteaux !",
+  "05-question": "Question ! Six enfants ont chacun deux ballons. Trois ballons s'envolent. Combien en reste-t-il ? A : onze. B : quinze. C : neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Six fois deux, douze. Douze moins trois, neuf ballons !",
+  "06-appris": "Quand les groupes sont pareils, je multiplie. Puis j'ajoute ou je retire. Je vérifie avec l'histoire.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

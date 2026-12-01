@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sur mon étagère, des rangées de dix pots. J'ai trente-sept pots de confiture. Combien en faut-il pour arriver à quarante ?",
+  "01-regard": "Je regarde la dernière rangée : sept pots. Il manque des pots pour la remplir.",
+  "02-ami": "Sept et trois sont des amis de dix. Il manque trois pots.",
+  "03-calcul": "Trente-sept plus trois, quarante. Trois pots à ajouter !",
+  "04-question": "Question ! Vingt-quatre plus combien égale trente ? A : quatre. B : seize. C : six. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre et six, amis de dix. Vingt-quatre plus six, trente.",
+  "05-question": "Question ! J'ai lu cinquante-huit pages. Combien encore pour arriver à soixante ? A : deux. B : huit. C : douze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Huit et deux, amis de dix. Cinquante-huit plus deux, soixante.",
+  "06-appris": "Pour aller à la dizaine du dessus, je regarde les unités. Je cherche leur ami de dix.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

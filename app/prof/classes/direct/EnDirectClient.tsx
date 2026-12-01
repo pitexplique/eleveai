@@ -5,9 +5,9 @@
 // aller voir (trois erreurs de suite sur le même micro).
 // Les gestes viennent de /api/activite (supabase/activite_eleve.sql).
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useEleve } from "@/context/EleveContext";
+import { OngletsClasse, ChoisirUneClasse, ConnecteToiProf, ErreurProf, useCodeClasse } from "@/components/prof/OutilsClasse";
 import { MarkdownMath } from "@/components/MarkdownMath";
 
 type Geste = {
@@ -111,7 +111,8 @@ const COULEURS = {
 };
 
 export default function EnDirectClient() {
-  const { eleve: user } = useEleve();
+  const { eleve: user, pret } = useEleve();
+  const codeUrl = useCodeClasse();
   const token = user?.token ?? null;
   const [donnees, setDonnees] = useState<Donnees | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -152,8 +153,11 @@ export default function EnDirectClient() {
     };
   }, [token]);
 
-  if (!user) return <p className="p-8">Connecte-toi pour suivre ta classe.</p>;
-  if (erreur) return <p className="p-8 text-red-700">{erreur}</p>;
+  if (!pret) return <p className="p-8 text-slate-500">Chargement…</p>;
+
+  if (!user) return <ConnecteToiProf texte="Connecte-toi pour suivre ta classe." />;
+  if (codeUrl === "") return <ChoisirUneClasse page="direct" token={token} />;
+  if (erreur) return <ErreurProf message={erreur} />;
   if (!donnees) return <p className="p-8 text-slate-500">Chargement…</p>;
 
   const maintenant = new Date(donnees.maintenant).getTime();
@@ -168,12 +172,7 @@ export default function EnDirectClient() {
       <div className="mx-auto max-w-6xl px-4 py-8">
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex-1">
-            <Link
-              href="/prof/classes"
-              className="text-sm font-semibold text-slate-600 hover:underline"
-            >
-              ← Mes classes
-            </Link>
+            <OngletsClasse code={codeUrl ?? ""} actif="direct" />
             <h1 className="text-3xl font-black text-slate-900">
               {donnees.classe.nom_classe} — en direct
             </h1>
@@ -183,6 +182,29 @@ export default function EnDirectClient() {
             les 15 s
           </p>
         </div>
+
+        {/* ⭐ 24/11 — personne n'a encore commencé : on dit au prof quoi
+            projeter, au lieu d'une grille de tuiles grises. */}
+        {tuiles.length > 0 && tuiles.every((t) => t.etat === "rien") && (
+          <section className="mt-6 rounded-2xl border-2 border-violet-200 bg-white p-5">
+            <p className="text-lg font-black">Personne n&apos;a encore commencé. Pour lancer la séance :</p>
+            <ol className="mt-2 space-y-1 font-semibold text-slate-700">
+              <li>
+                1. Les élèves vont sur <span className="font-mono font-bold">eleveai.fr</span> → Connexion → «
+                Connexion établissement », avec le code de la classe{" "}
+                <span className="rounded-lg bg-slate-900 px-2 py-0.5 font-mono text-xl font-black tracking-wider text-white">
+                  {donnees.classe.code_etablissement}
+                </span>{" "}
+                et leur carte.
+              </li>
+              <li>
+                2. Ils ouvrent le coach sur la notion du jour (dans le coach, tu peux cocher les séries puis copier
+                le « 🔗 Lien élèves »).
+              </li>
+              <li>3. Leurs tuiles passent au vert ici, toutes les 15 secondes.</li>
+            </ol>
+          </section>
+        )}
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {tuiles.map((t) => {

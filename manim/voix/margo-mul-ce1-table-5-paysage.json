@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! La biologiste marine compte des étoiles de mer. Chaque étoile a cinq bras. Il y a quatre étoiles. Combien de bras ?",
+  "01-bonds": "De cinq en cinq : cinq, dix, quinze, vingt.",
+  "02-resultat": "Quatre fois cinq, vingt bras.",
+  "03-finit": "Dans la table de cinq, les résultats finissent par cinq ou par zéro.",
+  "04-question": "Question ! Sept fois cinq ? A : trente-cinq. B : douze. C : trente. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Cinq, dix, quinze, vingt, vingt-cinq, trente, trente-cinq.",
+  "05-question": "Question ! Lequel est dans la table de cinq ? A : vingt-trois. B : quarante. C : dix-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quarante finit par zéro. Huit fois cinq, quarante.",
+  "06-appris": "Je compte de cinq en cinq. Les résultats finissent par cinq ou par zéro. Quatre fois cinq, vingt.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

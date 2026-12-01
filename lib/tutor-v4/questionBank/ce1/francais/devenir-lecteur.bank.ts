@@ -998,7 +998,7 @@ export const devenirLecteurBank: TutorBankItemV4[] = [
       const g = randomChoice(GESTES_EMPRUNT);
       const bon = RAISONS_EMPRUNT[g.raison];
       return {
-        text: `À la bibliothèque, un lecteur décide de ${g.geste}.\n\nPourquoi est-ce une bonne idée ?`,
+        text: `À la bibliothèque, un lecteur décide ${/^[aeéèêiouy]/i.test(g.geste) ? "d'" : "de "}${g.geste}.\n\nPourquoi est-ce une bonne idée ?`,
         format: "qcm" as const,
         choices: makeChoices(bon, TOUTES_RAISONS),
         expected: [bon],

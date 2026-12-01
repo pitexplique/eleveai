@@ -1805,7 +1805,7 @@ export const oralEtLecteurBank: TutorBankItemV4[] = [
         .slice(0, 3)
         .map((x) => x.situation);
       return {
-        text: `À la bibliothèque, le bon geste est : ${l.bon}.\n\nDans quel moment ?`,
+        text: `À la bibliothèque, ${l.bon}.\n\nC'est pour quel moment ?`,
         format: "qcm" as const,
         choices: makeChoices(l.situation, autres),
         expected: [l.situation],

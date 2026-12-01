@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Une coccinelle se promène sur mon triangle. Elle suit le bord…",
+  "01-cotes": "Chaque trait droit du bord, c'est un côté. Un, deux, trois : trois côtés.",
+  "02-sommets": "Chaque pointe, là où deux côtés se rencontrent, c'est un sommet. Trois sommets.",
+  "03-carre": "Le carré a quatre côtés, et quatre sommets.",
+  "04-question": "Question ! Combien de sommets a ce rectangle ? A : trois. B : cinq. C : quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un, deux, trois, quatre. Quatre sommets !",
+  "05-question": "Question ! Quelle figure a trois côtés ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Un, deux, trois côtés : c'est le triangle.",
+  "06-appris": "Un côté, c'est un trait droit du bord. Un sommet, c'est une pointe. Le triangle en a trois, le carré et le rectangle quatre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

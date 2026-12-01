@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je joue aux dominos. Sur celui-ci, trois points d'un côté, cinq points de l'autre. Combien de points ?",
+  "01-calcul": "Trois plus cinq, huit. Ça, je le sais par cœur !",
+  "02-tourner": "Je tourne le domino. Cinq plus trois, huit aussi. C'est le même domino !",
+  "03-retour": "Dans l'autre sens : huit, je cache les trois points. Il en reste cinq. Huit moins trois, cinq.",
+  "04-question": "Question ! Un domino : quatre points et deux points. Combien en tout ? A : huit. B : six. C : deux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quatre plus deux, six. Et deux plus quatre, six aussi !",
+  "05-question": "Question ! Ce domino a sept points. Je cache un côté : je vois quatre points. Combien sous ma main ? A : onze. B : quatre. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre plus trois, sept. Alors sept moins quatre, trois points.",
+  "06-appris": "Je connais mes tables par cœur. Trois plus cinq, c'est cinq plus trois. Et huit moins trois, c'est cinq.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

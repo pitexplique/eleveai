@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Bastien, scaphandrier. Je répare la coque d'un navire, sous l'eau. Plus je descends, plus l'eau appuie sur moi. En surface, la pression vaut un bar. Elle augmente d'un bar tous les dix mètres.",
+  "01-calcul": "La pression P est une fonction affine de la profondeur x : P de x égale a x plus b. b vaut un : la pression en surface. a vaut zéro virgule un : un bar de plus pour dix mètres. Donc P de x égale zéro virgule un x, plus un.",
+  "02-question": "Question ! Quelle est la pression à trente-cinq mètres ? A : trois virgule cinq bars. B : quatre virgule cinq bars. C : trente-six bars. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Zéro virgule un fois trente-cinq, plus un : quatre virgule cinq bars. Mon air est comprimé : je le consomme quatre fois et demie plus vite qu'en surface. Je calcule ma réserve avant de plonger.",
+  "03-metier": "Scaphandrier : une formation et un certificat de plongée professionnelle, et on travaille dans les ports, sur les barrages, sur les éoliennes en mer.",
+  "04-commentaire": "À toi : à quelle profondeur la pression vaut-elle trois bars ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -336,7 +336,8 @@ export const orthographeLexicaleBank: TutorBankItemV4[] = [
         .slice(0, 2)
         .map((x) => x.avecSS);
       return {
-        text: `Comment s'écrit le mot qui veut dire « ${sens} » ?`,
+        text: `🔊 Écoute le mot. Il veut dire « ${sens} ». Comment s'écrit-il ?`,
+        aDicter: bon,
         format: "qcm" as const,
         choices: makeChoices(bon, [versSS ? p.avecS : p.avecSS, ...autres]),
         expected: [bon],

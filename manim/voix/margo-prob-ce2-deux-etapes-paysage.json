@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis avec Léa, l'électricienne. Dans sa camionnette, deux cents ampoules. Elle en pose soixante dans une école, puis quatre-vingts dans un gymnase. Combien lui en reste-t-il ?",
+  "01-etape1": "Étape un : l'école. Deux cents moins soixante, cent quarante.",
+  "02-etape2": "Étape deux : je pars de cent quarante. Cent quarante moins quatre-vingts, soixante ampoules.",
+  "03-autre": "Une autre façon : j'ajoute d'abord ce qu'elle pose. Soixante plus quatre-vingts, cent quarante. Deux cents moins cent quarante, soixante. Même réponse !",
+  "04-question": "Question ! Léa a cent vingt mètres de câble. Elle en achète cinquante, puis elle en utilise quatre-vingt-dix. Combien de mètres lui reste-t-il ? A : quatre-vingts. B : cent soixante-dix. C : deux cent soixante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Étape un : cent vingt plus cinquante, cent soixante-dix. Étape deux : cent soixante-dix moins quatre-vingt-dix, quatre-vingts mètres. B, on s'est arrêté trop tôt !",
+  "05-question": "Question ! Le matin, Léa pose quarante-cinq prises. L'après-midi, vingt-cinq de plus que le matin. Combien de prises dans la journée ? A : soixante-dix. B : quatre-vingt-dix. C : cent quinze. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Étape un, l'après-midi : quarante-cinq plus vingt-cinq, soixante-dix. Étape deux, la journée : quarante-cinq plus soixante-dix, cent quinze prises. A, c'était seulement l'après-midi !",
+  "06-appris": "Je cherche ce que je dois savoir d'abord. Je le calcule : c'est l'étape un. Puis je m'en sers : c'est l'étape deux.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

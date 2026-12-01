@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Maëlle, architecte. Je dessine une charpente en bois. Deux poutres partent du même point. Pour faire fabriquer la pièce en métal qui les relie, il me faut l'angle entre elles. Sur mon plan en trois dimensions, elles suivent les vecteurs u, deux, un, deux, et v, deux, moins deux, un.",
+  "01-calcul": "Produit scalaire : deux fois deux, plus un fois moins deux, plus deux fois un : quatre. Les deux normes valent trois : racine de quatre plus un plus quatre, et racine de quatre plus quatre plus un. Le cosinus de l'angle, c'est le produit scalaire divisé par le produit des normes.",
+  "02-question": "Question ! Combien vaut le cosinus de l'angle ? A : quatre sur six. B : quatre sur neuf. C : quatre sur trois. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Quatre divisé par trois fois trois : quatre neuvièmes. À la calculatrice : un angle d'environ soixante-quatre degrés. Je l'écris sur le plan, et l'atelier fabrique la pièce.",
+  "03-metier": "Architecte : cinq ans d'école d'architecture, et on imagine des maisons, des écoles, des gares. Beau, solide, et calculé.",
+  "04-commentaire": "À toi : une troisième poutre suit le vecteur w, deux, zéro, un. Combien vaut u scalaire w ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

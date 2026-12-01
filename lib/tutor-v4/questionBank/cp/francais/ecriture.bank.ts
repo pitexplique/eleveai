@@ -658,7 +658,10 @@ export const ecritureBank: TutorBankItemV4[] = [
     generate: () => {
       const m = randomChoice(MOTS_DICTEE);
       return {
-        text: `On te dicte le mot qui veut dire : ${m.indice}. Comment s'écrit-il ?`,
+        /* ⭐ 28/11/2026 — une VRAIE dictée : le coach dit le mot (`aDicter`),
+           l'indice de sens reste pour qui n'a pas le son. */
+        text: `🔊 Écoute le mot. Indice : ${m.indice}. Comment s'écrit-il ?`,
+        aDicter: m.mot,
         format: "qcm" as const,
         choices: makeChoices(m.mot, m.faux),
         expected: [m.mot],
@@ -727,7 +730,10 @@ export const ecritureBank: TutorBankItemV4[] = [
       const autresLettres = ["t", "d", "s", "c", "g"].filter((l) => l !== m.lettre);
       const faux = [sansLettre, `${sansLettre}${autresLettres[0]}`, `${sansLettre}${autresLettres[1]}`];
       return {
-        text: `On te dicte « ${m.mot} ». On n'entend pas la dernière lettre. Comment l'écris-tu ?`,
+        /* ⛔ 28/11/2026 — l'énoncé ÉCRIVAIT le mot à trouver. Le coach le DIT
+           (`aDicter`) ; l'écrit donne le mot de la famille, qui est la méthode. */
+        text: `🔊 Écoute le mot. On n'entend pas sa dernière lettre. Pense à « ${m.famille} ». Comment l'écris-tu ?`,
+        aDicter: m.mot,
         format: "qcm" as const,
         choices: makeChoices(m.mot, faux),
         expected: [m.mot],
@@ -762,7 +768,10 @@ export const ecritureBank: TutorBankItemV4[] = [
       const sansPoint = p.slice(0, -1);
       const sansRien = sansMaj.slice(0, -1);
       return {
-        text: `On te dicte : « ${p} »\n\nQuelle écriture est correcte ?`,
+        /* ⛔ 28/11/2026 — la phrase dictée était ÉCRITE dans l'énoncé : la réponse
+           était sous les yeux. Le coach la DIT (`aDicter`). */
+        text: `🔊 Écoute la phrase.\n\nQuelle écriture est correcte ?`,
+        aDicter: p,
         format: "qcm" as const,
         choices: shuffle([p, sansMaj, sansPoint, sansRien]),
         expected: [p],
@@ -833,7 +842,10 @@ export const ecritureBank: TutorBankItemV4[] = [
     generate: () => {
       const s = randomChoice(SONS_ECRITS);
       return {
-        text: `On te dicte « ${s.mot} ». ${s.ou.charAt(0).toUpperCase()}${s.ou.slice(1)}, on entend le son ${s.son}.\n\nAvec quelles lettres l'écris-tu ici ?`,
+        /* ⛔ 28/11/2026 — le mot ÉCRIT dans l'énoncé montrait ses propres lettres.
+           Le coach le DIT (`aDicter`), et le dessin le montre. */
+        text: `🔊 Écoute le mot. ${s.ou.charAt(0).toUpperCase()}${s.ou.slice(1)}, on entend le son ${s.son}.\n\nAvec quelles lettres l'écris-tu ?`,
+        aDicter: s.mot,
         format: "qcm" as const,
         choices: makeChoices(s.bon, s.faux),
         expected: [s.bon],
@@ -862,7 +874,8 @@ export const ecritureBank: TutorBankItemV4[] = [
     generate: () => {
       const p = randomChoice(PHRASES_MOT);
       return {
-        text: `On te dicte : « ${p.phrase.replace("___", "…")} »\n\nComment écris-tu le mot qui manque ?`,
+        text: `🔊 Écoute la phrase : « ${p.phrase.replace("___", "…")} »\n\nComment écris-tu le mot qui manque ?`,
+        aDicter: p.phrase.replace("___", p.mot),
         format: "qcm" as const,
         choices: makeChoices(p.mot, p.faux),
         expected: [p.mot],

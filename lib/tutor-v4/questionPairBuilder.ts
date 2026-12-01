@@ -86,6 +86,7 @@ function materializeBankItem(
   audioSrc?: string;
   choiceDiagnostics?: ChoiceDiagnostic[];
   saisie?: TutorQuestionOption["saisie"];
+  aDicter?: string;
   difficulty: number;
 } {
   if (item.kind === "fixed") {
@@ -119,6 +120,7 @@ function materializeBankItem(
       audioSrc: item.audioSrc,
       choiceDiagnostics: item.choiceDiagnostics,
       saisie: item.saisie,
+      aDicter: item.aDicter,
       difficulty: item.difficulty,
     };
   }
@@ -156,6 +158,7 @@ function materializeBankItem(
     canvas: generated.canvas,
     choiceDiagnostics: generated.choiceDiagnostics,
     saisie: generated.saisie,
+    aDicter: generated.aDicter,
     difficulty: item.difficulty,
   };
 }
@@ -249,6 +252,7 @@ function toTutorQuestionOption(
     audioSrc: q.audioSrc,
     choiceDiagnostics: q.choiceDiagnostics,
     saisie: q.saisie,
+    aDicter: q.aDicter,
     meta: {
       familyId: inferFamilyId(item),
       theme: inferTheme(q.text),

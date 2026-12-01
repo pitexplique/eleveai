@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Clara, maçonne. Je coule un escalier en béton pour monter deux mètres quatre-vingt-huit. Pour un escalier confortable, la loi de Blondel : deux fois la hauteur d'une marche, plus sa profondeur, le giron, font environ soixante-trois centimètres.",
+  "01-calcul": "Je veux seize marches. Hauteur d'une marche : deux cent quatre-vingt-huit divisé par seize, dix-huit centimètres. Le giron g est mon inconnue : deux fois dix-huit, plus g, égale soixante-trois.",
+  "02-question": "Question ! Combien vaut le giron g ? A : vingt-sept centimètres. B : quarante-cinq centimètres. C : trente-six centimètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Soixante-trois moins trente-six : vingt-sept centimètres. Avec des marches de dix-huit sur vingt-sept, on monte sans se fatiguer, et sans trébucher.",
+  "03-metier": "Maçonne : un CAP ou un bac pro, et on bâtit des maisons, des écoles, des ponts. Ce qu'on construit tient des dizaines d'années.",
+  "04-commentaire": "À toi : des marches de dix-sept centimètres de haut. Quel giron, avec la même loi ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

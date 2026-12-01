@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je plie une feuille en deux, encore et encore. Combien de couches de papier ?",
+  "01-multiplier": "Deux couches, quatre, huit, seize. À chaque pliage, le nombre de couches double. La règle : multiplier par deux.",
+  "02-diviser": "Cinquante mille, cinq mille, cinq cents. Ici, la règle : diviser par dix. Je la vérifie sur chaque paire de nombres.",
+  "03-question": "Question ! Quatre, douze, trente-six, cent huit. Quelle est la règle ? A : multiplier par trois. B : ajouter huit. C : multiplier par deux. Mets pause, et choisis !",
+  "03b-reponse": "Réponse A ! Quatre fois trois, douze. Douze fois trois, trente-six. On multiplie par trois.",
+  "04-question": "Question ! Sept mille, sept cents, soixante-dix, sept. Quelle est la règle ? A : enlever six mille trois cents. B : diviser par deux. C : diviser par dix. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Sept mille divisé par dix : sept cents. Puis soixante-dix, puis sept.",
+  "05-appris": "La règle peut ajouter, enlever, multiplier ou diviser. Je la teste sur toutes les paires de nombres.",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

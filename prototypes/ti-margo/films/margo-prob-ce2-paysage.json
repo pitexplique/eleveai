@@ -1,0 +1,19 @@
+{
+  "format": "paysage",
+  "voix": "margo-prob-ce2-{ep}-paysage",
+  "sons": "public/sons/margo-prob-ce2-{ep}-paysage",
+  "sortie": "manim/sorties/margo-prob/{num}-ce2-{ep}",
+  "nom": "eleveai-maths-margo-prob-ce2-{ep}-paysage",
+  "episodes": {
+    "operation": "01",
+    "une-etape": "02",
+    "comparaison": "03",
+    "deux-etapes": "04",
+    "trois-etapes": "05",
+    "fois-plus": "06",
+    "tableau": "07",
+    "schema": "08",
+    "verifier": "09",
+    "defi": "10"
+  }
+}

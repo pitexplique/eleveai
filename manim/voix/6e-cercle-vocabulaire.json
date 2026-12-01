@@ -1,0 +1,16 @@
+{
+  "00-garde": "Le vocabulaire du cercle. Centre, rayon, diamètre, et la différence entre un cercle et un disque.",
+  "01-situation": "Voici Jade. Elle est pizzaïola. Elle étale une pizza bien ronde. Pour la couper en parts égales, elle part toujours du centre.",
+  "02-centre-rayon": "Le centre O est au milieu de la pizza. Un rayon va du centre jusqu'au bord. Ici, le rayon mesure 15 centimètres. Tous les rayons ont la même longueur.",
+  "03-diametre": "Un diamètre traverse la pizza en passant par le centre. Il vaut deux rayons : 15 plus 15, 30 centimètres. Le diamètre est le double du rayon.",
+  "04-cercle-disque": "Le cercle, c'est seulement le bord : la croûte. Le disque, c'est toute la surface, avec la garniture.",
+  "05-question": "Question ! Un cercle a un rayon de 4 centimètres. Combien mesure son diamètre ? A : 8 centimètres. B : 2 centimètres. C : 4 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. Le diamètre est le double du rayon : 4 fois 2, 8 centimètres.",
+  "06-piege": "Attention au piège ! Pour un cercle de diamètre 10 centimètres, on n'écarte pas le compas de 10. On l'écarte du rayon : 10 divisé par 2, 5 centimètres.",
+  "07-question": "Question ! Un segment joint deux points du cercle en passant par le centre. Comment s'appelle-t-il ? A : un rayon. B : un diamètre. C : un arc. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. Il passe par le centre et touche le cercle des deux côtés : c'est un diamètre. Un rayon s'arrête au centre.",
+  "08-defi": "À toi de jouer ! Jade a un plateau rond de 36 centimètres de diamètre. Elle veut tracer un cercle de la même taille au compas. De combien écarte-t-elle son compas ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Le compas s'écarte du rayon, la moitié du diamètre : 36 divisé par 2, 18 centimètres.",
+  "09-finale": "Ce que tu as appris. Le centre est au milieu. Le rayon va du centre au bord. Le diamètre passe par le centre et vaut deux rayons. Le cercle est le bord, le disque toute la surface.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis en forêt avec Anna, la forestière. Cette année, elle plante six chênes. Elle plante trois fois plus de sapins. Combien de sapins ?",
+  "01-dessin": "Trois fois plus : je dessine la barre des chênes. Pour les sapins, la même barre, trois fois.",
+  "02-calcul": "Trois fois six, dix-huit sapins.",
+  "03-piege": "Attention ! Trois fois plus, ce n'est pas trois de plus. Six plus trois, neuf : c'est faux. Trois fois six, dix-huit : c'est juste !",
+  "04-question": "Question ! Anna voit quatre cerfs. Elle voit cinq fois plus d'oiseaux. Combien d'oiseaux ? A : neuf. B : quatre. C : vingt. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Cinq fois plus : cinq fois quatre, vingt oiseaux. A, c'était cinq de plus : ce n'est pas ça !",
+  "05-question": "Question ! Anna ramasse vingt pommes de pin. C'est deux fois plus que moi. Combien en ai-je ramassé ? A : quarante. B : dix. C : dix-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! C'est Anna qui en a le plus. Moi, j'en ai deux fois moins. Vingt divisé par deux, dix. Je vérifie : deux fois dix, vingt.",
+  "06-appris": "Trois fois plus, je multiplie par trois. Trois de plus, j'ajoute trois. Je dessine les barres pour ne pas me tromper.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

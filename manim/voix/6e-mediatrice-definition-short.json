@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je fabrique une bascule ! La planche mesure 2 mètres. Je pose le support à 1 mètre du bout… mais tout penché.",
+  "01-tester": "Il est au milieu ! Alors c'est la médiatrice, non ?",
+  "02-question": "Question ! Le support passe par le milieu de la planche, mais il est penché. Est-ce la médiatrice ? A : oui, il est au milieu. B : oui, il touche la planche. C : non, il manque l'angle droit. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! La médiatrice passe par le milieu ET fait un angle droit. Un support penché, ce n'est pas la médiatrice !",
+  "03-ouf": "Je le redresse… Angle droit, au milieu. Et hop, ça bascule !",
+  "04-commentaire": "À toi : la médiatrice coupe un segment de 12 centimètres. À combien de chaque bout passe-t-elle ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Défi du robot : aller au drapeau sans marcher dans la flaque !",
+  "01-chemin": "Si le robot monte tout de suite, il tombe dans la flaque. Il faut d'abord aller à droite.",
+  "02-code": "Mon code : deux cases vers la droite, puis trois vers le haut. Il évite la flaque !",
+  "03-compter": "Cinq flèches : pas trop longues, mon code est simple.",
+  "04-question": "Question ! Quel code mène le chien à sa balle ? A : droite, haut, haut. B : haut, droite, droite. C : droite, droite, haut. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Une case vers la droite, deux vers le haut. La balle !",
+  "05-question": "Question ! Le robot suit droite, droite, droite, haut. Il s'arrête juste sous le drapeau. Que manque-t-il ? A : une flèche droite. B : une flèche haut. C : rien, le code est bon. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Il lui manque une case vers le haut. J'ajoute une flèche haut : gagné !",
+  "06-appris": "Je regarde d'abord les obstacles. J'écris le code dans l'ordre. Puis je le suis du doigt pour vérifier.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

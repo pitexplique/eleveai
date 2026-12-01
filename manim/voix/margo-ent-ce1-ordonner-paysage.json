@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! J'aide Sacha, la déménageuse. Les cartons ont des numéros. Il faut les ranger dans le camion, du plus petit au plus grand.",
+  "01-croissant": "Du plus petit au plus grand : c'est l'ordre croissant, comme une plante qui croît, qui grandit.",
+  "02-methode": "Je regarde d'abord les centaines, puis les dizaines, puis les unités. Cent vingt-cinq, cent cinquante-deux, deux cent quinze, deux cent cinquante et un.",
+  "03-decroissant": "Pour vider le camion, on fait l'inverse : du plus grand au plus petit. C'est l'ordre décroissant.",
+  "04-question": "Question ! Quelle file est rangée dans l'ordre croissant ? A : trois cent quarante, trois cent quatre, quatre cent trente. B : trois cent quatre, trois cent quarante, quatre cent trente. C : quatre cent trente, trois cent quarante, trois cent quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Trois cent quatre, trois cent quarante, quatre cent trente : du plus petit au plus grand.",
+  "05-question": "Question ! Dans l'ordre décroissant, quel carton vient en premier ? A : huit cent dix-neuf. B : quatre-vingt-dix-huit. C : cent quatre-vingt-dix-huit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Décroissant : je commence par le plus grand. Huit cent dix-neuf a huit centaines.",
+  "06-appris": "Croissant : du plus petit au plus grand. Décroissant : du plus grand au plus petit. Je compare les centaines, puis les dizaines, puis les unités.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

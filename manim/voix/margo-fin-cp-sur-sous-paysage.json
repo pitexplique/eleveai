@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mon chat aime se cacher dans ma chambre. Où est-il ?",
+  "01-sur-sous": "Le chat est sur le lit. Hop, maintenant, il est sous la table.",
+  "02-entre": "Le voilà entre les deux coussins : un coussin de chaque côté.",
+  "03-devant-derriere": "Il est devant la chaise. Et maintenant, derrière le rideau : je vois juste sa queue !",
+  "04-question": "Question ! Qui est sous l'étagère ? A : la poupée. B : l'ours. C : la balle. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! La balle est en dessous de l'étagère. Elle est sous l'étagère.",
+  "05-question": "Question ! Lina, Tom et Awa sont en rang. Qui est entre les deux autres ? A : Tom. B : Lina. C : Awa. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Tom a Lina d'un côté, et Awa de l'autre. Il est entre les deux.",
+  "06-appris": "Sur, c'est au-dessus et posé. Sous, c'est en dessous. Entre, c'est au milieu de deux. Et devant, derrière.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

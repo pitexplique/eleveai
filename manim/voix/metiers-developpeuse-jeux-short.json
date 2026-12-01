@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Lina, je crée des jeux vidéo. Dans mon jeu, un garde regarde droit devant lui. Le héros approche. Le garde peut-il le voir ? L'ordinateur, lui, ne voit rien : il ne connaît que des coordonnées.",
+  "01-calcul": "Le garde regarde dans la direction du vecteur u, de coordonnées trois et un. Le héros est au bout du vecteur v, de coordonnées moins deux et quatre. Produit scalaire : trois fois moins deux, plus un fois quatre.",
+  "02-question": "Question ! Combien vaut u scalaire v ? A : moins deux. B : moins six. C : dix. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Moins six plus quatre : moins deux. C'est négatif : le héros est derrière le garde, il ne le voit pas ! Positif, il serait devant lui.",
+  "03-metier": "Développeuse de jeux vidéo : un BUT informatique ou une école de jeu vidéo, et chaque regard, chaque saut, chaque collision, c'est du calcul.",
+  "04-commentaire": "À toi : le héros passe au bout du vecteur un, moins trois. Combien vaut u scalaire v ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -102,6 +102,7 @@ import {
   lireQuestionsVues,
   retenirQuestionVue,
 } from "@/lib/tutor-v4/memoireQuestions";
+import { lireNiveauxGardes, retenirNiveau } from "@/lib/tutor-v4/memoireNiveaux";
 // La leçon écrite est retirée du tutor : elle se construisait sur les items
 // `fixed` et rendait mal. En attendant de revoir le principe, l'aide passe par
 // l'explication IA proposée sur l'écran d'erreur (`CoachErrorHelp`).
@@ -114,6 +115,13 @@ import ReactionDessin, {
   type TypeReaction,
 } from "./ReactionDessin";
 import PaveNumerique from "./PaveNumerique";
+import PaveLycee from "./PaveLycee";
+import { clavierReponse, paveLycee } from "@/lib/tutor-v4/paveNumerique";
+import {
+  LIMITE_QUESTIONS_OFFERTES,
+  compterQuestionOfferte,
+  questionsOffertesEpuisees,
+} from "@/lib/tutor-v4/questionsOffertes";
 import BoutonVideoCompetence from "./BoutonVideoCompetence";
 
 const CYCLE_2_COACH = new Set(["cp", "ce1", "ce2"]);
@@ -124,6 +132,7 @@ import {
   buildReadableQuestion,
   speechLangForMatiere,
   textePourLaVoix,
+  type SpeechLang,
 } from "./ListenButton";
 import AudioBoost from "@/components/AudioBoost";
 /* La fiche de cours de la notion, quand elle existe. Le coach l'affiche déjà à
@@ -139,7 +148,7 @@ import AQuoiCaSert from "./AQuoiCaSert";
 import Image from "next/image";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import EtatEnregistrementSeance, { ChoixSeance, type EtatAuto } from "./EtatEnregistrementSeance";
+import EtatEnregistrementSeance, { ChoixSeance, REPONSES_AVANT_INVITATION, type EtatAuto } from "./EtatEnregistrementSeance";
 
 type StartResponse = StartTutorV4Response;
 type AnswerResponse = AnswerTutorV4Response;
@@ -587,13 +596,115 @@ function nouvelIdSeance(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+/* ⭐ 25/11/2026 — LA SÉANCE SURVIT AU RECHARGEMENT. Un téléphone verrouillé ou
+   une page rechargée remettait tout à zéro : Questions, Score et Points
+   repartaient de 0, et de petites notes (« 1/1 = 20 ») s'empilaient dans
+   « Mes notes ». La séance en cours est gardée dans l'onglet (sessionStorage,
+   30 min) avec son seance_id : startSession la reprend, et /api/resultats
+   remplace la même ligne au lieu d'en créer une autre. */
+const CLE_SEANCE_EN_COURS = "tutorv4-seance-en-cours";
+
+type SeanceEnCours = {
+  at: number;
+  cle: string;
+  seanceId: string;
+  microId: string | null;
+  results: boolean[];
+  earnedPoints: number;
+  possiblePoints: number;
+  elapsed: number;
+  microScores: Record<string, MicroScore>;
+  microStatuses: Record<string, MicroStatus>;
+  aReviser: RevisionFocus[];
+  entrainement: boolean;
+};
+
+function cleSeanceEnCours(classe: string, matiere: string, notion: string) {
+  return `${classe}|${matiere}|${notion}`;
+}
+
+function lireSeanceEnCours(): SeanceEnCours | null {
+  try {
+    const brut = sessionStorage.getItem(CLE_SEANCE_EN_COURS);
+    const seance = brut ? (JSON.parse(brut) as SeanceEnCours) : null;
+    if (!seance || !Array.isArray(seance.results) || !seance.seanceId) return null;
+    if (Date.now() - seance.at > DUREE_SEANCE_A_REPRENDRE_MS) return null;
+    return seance;
+  } catch {
+    return null;
+  }
+}
+
+function effacerSeanceEnCours() {
+  try {
+    sessionStorage.removeItem(CLE_SEANCE_EN_COURS);
+  } catch {
+    /* Stockage indisponible : rien à effacer. */
+  }
+}
+
+/* ⭐ 25/11/2026 — LE MUR DES 10 QUESTIONS OFFERTES (Frédéric : « après 10
+   questions il doit s'inscrire »). Visiteur sans compte seulement : la 10e
+   réponse est corrigée, la 11e ouvre cette fenêtre. */
+function MurQuestionsOffertes() {
+  // Après l'inscription ou la connexion, retour ici : la séance gardée dans
+  // l'onglet (30 min) repart avec ses compteurs.
+  const [retour, setRetour] = useState("");
+  useEffect(() => {
+    setRetour(`&next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+  }, []);
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mur-questions-offertes-titre"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-4 print:hidden"
+    >
+      <div className="w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl ring-4 ring-lime-400">
+        <Image
+          src="/ti-margo/animations/bravo.png"
+          alt="Ti Margo qui applaudit"
+          width={160}
+          height={160}
+          className="mx-auto h-32 w-32 object-contain"
+        />
+        <h2 id="mur-questions-offertes-titre" className="mt-3 text-2xl font-black text-emerald-800">
+          Bravo, tu as fait tes {LIMITE_QUESTIONS_OFFERTES} questions offertes aujourd&apos;hui&nbsp;!
+        </h2>
+        <p className="mt-2 text-lg font-semibold text-slate-700">Crée ton compte pour continuer.</p>
+        <p className="mt-1 text-sm font-bold text-slate-500">Ta séance est gardée : tu la retrouves juste après.</p>
+        <div className="mt-5 flex flex-col gap-3">
+          <Link
+            href={`/auth/signin?mode=eleve&inscription=1${retour}`}
+            className="rounded-full bg-emerald-600 px-6 py-3 text-lg font-black text-white shadow hover:bg-emerald-700"
+          >
+            Créer mon compte
+          </Link>
+          <Link
+            href={`/auth/signin?mode=eleve${retour}`}
+            className="rounded-full bg-white px-6 py-3 text-lg font-black text-emerald-800 ring-2 ring-emerald-600 hover:bg-emerald-50"
+          >
+            Se connecter
+          </Link>
+          <Link href="/accueil" className="mt-1 text-sm font-semibold text-slate-500 underline hover:text-slate-700">
+            Revenir à l&apos;accueil
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function TutorV4Page() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
 
-  const eleveContext = useEleve() as unknown as { eleve?: EleveSession | null };
+  const eleveContext = useEleve() as unknown as { eleve?: EleveSession | null; pret?: boolean };
   const eleve = eleveContext.eleve ?? null;
+  // Visiteur sans compte (session lue, personne de connecté) : 10 questions par jour.
+  const visiteur = Boolean(eleveContext.pret) && !eleve;
+  const [murOffert, setMurOffert] = useState(false);
 
   /* ⭐ CE QUE L'ADRESSE DEMANDE, LU UNE SEULE FOIS ET SANS REPLI MUET.
      `ok: false` = le coach ne sait pas servir cette paire ; la page le dit
@@ -637,6 +748,8 @@ export default function TutorV4Page() {
   // Mode « affichage classe » : agrandit énoncé + réponses pour la projection
   // (plus besoin de zoomer le navigateur).
   const [classBoard, setClassBoard] = useState(false);
+  // ⭐ 25/11/2026 — téléphone : outils secondaires repliés derrière « ⋯ ».
+  const [outilsOuverts, setOutilsOuverts] = useState(false);
   // Micro-compétences repliées : on n'affiche le détail qu'au clic.
   const [expandedMicroId, setExpandedMicroId] = useState<string | null>(null);
   /* ⭐ 30/10/2026 — LES MICROS DU CONTRÔLE. Frédéric : « lors du contrôle j'ai
@@ -651,6 +764,12 @@ export default function TutorV4Page() {
   const hasInitializedFromUrl = useRef(false);
   const hasStartedFromUrl = useRef(false);
 const initialMicroIdRef = useRef<string | null>(null);
+/* La séance gardée dans l'onglet (rechargement, téléphone verrouillé) : lue
+   une fois à l'arrivée, consommée par le prochain startSession. */
+const repriseRef = useRef<SeanceEnCours | null | undefined>(undefined);
+if (repriseRef.current === undefined) {
+  repriseRef.current = typeof window === "undefined" ? null : lireSeanceEnCours();
+}
 const initialMicrosRef = useRef<string[] | null>(null);
 const initialUrlClasseRef = useRef<Classe | null>(null);
 const initialUrlNotionRef = useRef<string | null>(null);
@@ -715,6 +834,19 @@ function scrollToPageTop() {
         bandeau.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
+    }
+
+    /* ⭐ 24/11/2026 — LE MODE SIMPLE N'A PAS DE BANDEAU. Remonter à 0 y
+       cachait la question suivante sur téléphone : à 375×812, l'énoncé
+       arrivait vers 590 px et « Valider » sous l'écran, l'élève devait
+       redescendre à chaque question. On cale donc la carte de la question
+       (où s'écrit « Bonne réponse : … ») en haut de l'écran, sur téléphone
+       seulement (moins de 640 px de large) ; sur ordinateur, le haut de page
+       montre déjà la question. */
+    const carte = document.querySelector<HTMLElement>("[data-carte-question]");
+    if (!bandeau && carte && window.innerWidth < 640) {
+      carte.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
@@ -804,6 +936,15 @@ function forceScrollTopOnArrival() {
     useState<VisibleProgress | null>(null);
 
   const [sessionResults, setSessionResults] = useState<boolean[]>([]);
+
+  /* ⭐ NIVEAU GARDÉ (25/11/2026) — après chaque réponse, le niveau où l'élève
+     en est sur la série en cours. Pas au démarrage (rien n'a été joué) : on
+     n'écrase pas le niveau d'hier par celui de départ. */
+  const microNiveau = pair?.microId;
+  useEffect(() => {
+    if (!microNiveau || sessionResults.length === 0) return;
+    retenirNiveau(classe, matiere, microNiveau, recommendedStar);
+  }, [classe, matiere, microNiveau, recommendedStar, sessionResults.length]);
   const [earnedPoints, setEarnedPoints] = useState(0);
   const [possiblePoints, setPossiblePoints] = useState(0);
   const [lastResult, setLastResult] = useState<{
@@ -837,25 +978,83 @@ function forceScrollTopOnArrival() {
      devient le Coach sonore. `?sonore=1` dans l'adresse l'allume (et le
      retient) : le lien qu'un prof donne à l'élève qui lit mal ouvre
      directement en sonore. `?sonore=0` l'éteint. */
-  const [autoRead, setAutoRead] = useState(false);
+  /* ⭐ 28/11/2026 — SON ALLUMÉ PAR DÉFAUT DU CP AU CE2. Frédéric, après le
+     test avec un enfant de 6 ans (27/11) : les petits lisent encore mal, le
+     coach doit parler tout de suite. Ordre de priorité :
+       1. `?sonore=1` / `?sonore=0` dans l'adresse (retenu, comme avant) ;
+       2. le choix de l'élève (bouton), mémorisé dans localStorage ;
+       3. à défaut, le défaut de la classe : allumé en CP, CE1, CE2, coupé
+          ailleurs.
+     ⛔ Le défaut n'est JAMAIS écrit dans localStorage : sinon un CE2 qui passe
+     sur une notion de CM1 (ou un frère au CM1 sur le même ordinateur)
+     hériterait d'un son qu'il n'a pas demandé. Seuls l'adresse et le bouton
+     écrivent. `choixSonore` = null tant que personne n'a choisi. */
+  const [choixSonore, setChoixSonore] = useState<"1" | "0" | null>(null);
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const oral = new URLSearchParams(window.location.search).get("sonore");
-    if (oral === "1" || oral === "0") {
-      window.localStorage.setItem("tutorv4-auto-read", oral);
-    }
-    setAutoRead(window.localStorage.getItem("tutorv4-auto-read") === "1");
-  }, []);
-  function toggleAutoRead() {
-    setAutoRead((v) => {
-      const next = !v;
-      if (typeof window !== "undefined") {
-        window.localStorage.setItem("tutorv4-auto-read", next ? "1" : "0");
+    try {
+      const oral = new URLSearchParams(window.location.search).get("sonore");
+      if (oral === "1" || oral === "0") {
+        window.localStorage.setItem("tutorv4-auto-read", oral);
       }
-      if (!next) stopSpeak();
-      return next;
-    });
+      const garde = window.localStorage.getItem("tutorv4-auto-read");
+      if (garde === "1" || garde === "0") setChoixSonore(garde);
+    } catch {
+      /* localStorage indisponible : on garde le défaut de la classe. */
+    }
+  }, []);
+  const sonoreParDefaut = CYCLE_2_COACH.has(classe);
+  const autoRead =
+    urlInitDone && (choixSonore === null ? sonoreParDefaut : choixSonore === "1");
+  function toggleAutoRead() {
+    const next = !autoRead;
+    try {
+      window.localStorage.setItem("tutorv4-auto-read", next ? "1" : "0");
+    } catch {
+      /* ignore : le choix vaut pour cette page. */
+    }
+    setChoixSonore(next ? "1" : "0");
+    if (!next) {
+      lecturEnAttenteRef.current = "";
+      stopSpeak();
+    }
   }
+
+  /* ⛔ AUTOPLAY. Chrome refuse `speechSynthesis.speak()` tant que la page n'a
+     reçu aucun geste (clic, touche) : un CP qui ouvre le coach depuis un lien
+     ou un favori n'entendrait pas la première question, et rien ne le dirait.
+     Sans geste encore, on garde le texte et on le lit au PREMIER geste, une
+     seule fois. Si une nouvelle lecture part entre-temps, elle remplace celle
+     en attente (pas de double lecture). */
+  const lecturEnAttenteRef = useRef("");
+  const lecturEnAttenteLangRef = useRef<SpeechLang>("fr");
+  function lireOuAttendre(texte: string, lang: SpeechLang = "fr") {
+    const activation = (navigator as Navigator & {
+      userActivation?: { hasBeenActive: boolean };
+    }).userActivation;
+    if (activation && !activation.hasBeenActive) {
+      lecturEnAttenteRef.current = texte;
+      lecturEnAttenteLangRef.current = lang;
+      return;
+    }
+    lecturEnAttenteRef.current = "";
+    speakText(texte, lang);
+  }
+  useEffect(() => {
+    if (!autoRead) return;
+    function auPremierGeste() {
+      const texte = lecturEnAttenteRef.current;
+      lecturEnAttenteRef.current = "";
+      if (texte) speakText(texte, lecturEnAttenteLangRef.current);
+    }
+    const opts = { once: true, capture: true } as const;
+    window.addEventListener("pointerdown", auPremierGeste, opts);
+    window.addEventListener("keydown", auPremierGeste, opts);
+    return () => {
+      window.removeEventListener("pointerdown", auPremierGeste, opts);
+      window.removeEventListener("keydown", auPremierGeste, opts);
+    };
+  }, [autoRead]);
 
   // Langue de lecture : anglais/espagnol → voix cible, le reste → français.
   const speechLang = speechLangForMatiere(matiere);
@@ -869,7 +1068,7 @@ function forceScrollTopOnArrival() {
     if (!autoRead || wrongAnswerPanelOpen || !currentQuestion) return;
     const verdict = verdictOralRef.current;
     verdictOralRef.current = "";
-    speakText(
+    lireOuAttendre(
       verdict + buildReadableQuestion(currentQuestion, speechLang),
       speechLang,
     );
@@ -882,7 +1081,7 @@ function forceScrollTopOnArrival() {
     const expected = reponseAffichee(currentQuestion.expected ?? []);
     const { brief } = extractConclusion(explanationText);
     // Lu par la voix française : les formules passent en mots.
-    speakText(textePourLaVoix(`Pas tout à fait. La bonne réponse était : ${expected}. ${brief}`));
+    lireOuAttendre(textePourLaVoix(`Pas tout à fait. La bonne réponse était : ${expected}. ${brief}`));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoRead, wrongAnswerPanelOpen]);
 
@@ -992,8 +1191,29 @@ useEffect(() => {
 useEffect(() => {
   if (!urlInitDone) return;
   if (hasStartedFromUrl.current) return;
-  if (!initialMicroIdRef.current && !initialMicrosRef.current) return;
   if (!notion) return;
+  /* L'adresse ne suit pas le changement de notion : rechargée, la page rouvre
+     la 1re notion. Si l'adresse n'impose ni notion ni micro, on revient à la
+     notion de la séance gardée (même classe, même matière). */
+  const prefixeReprise = `${classe}|${matiere}|`;
+  const notionReprise = repriseRef.current?.cle.startsWith(prefixeReprise)
+    ? repriseRef.current.cle.slice(prefixeReprise.length)
+    : null;
+  if (
+    notionReprise &&
+    notionReprise !== notion &&
+    notionOptions.includes(notionReprise) &&
+    !initialUrlNotionRef.current &&
+    !initialMicroIdRef.current &&
+    !initialMicrosRef.current
+  ) {
+    setNotion(notionReprise);
+    return;
+  }
+  // Une séance en cours sur cette notion (page rechargée) repart seule.
+  const repriseIci =
+    repriseRef.current?.cle === cleSeanceEnCours(classe, matiere, notion);
+  if (!initialMicroIdRef.current && !initialMicrosRef.current && !repriseIci) return;
 
   hasStartedFromUrl.current = true;
   void startSession(initialMicroIdRef.current ?? undefined);
@@ -1383,14 +1603,34 @@ function continueAfterExplanation() {
     // sans attendre la mise à jour d'état (changement de notion par le prof).
     const activeNotion = notionOverride ?? notion;
     if (!activeNotion) return;
+    if (visiteur && questionsOffertesEpuisees()) {
+      setMurOffert(true);
+      return;
+    }
     // Les micros cochées appartiennent à LEUR notion : ailleurs, toute la notion.
     const microsSeance =
       activeNotion === notion ? microsChoisisRef.current ?? undefined : undefined;
 
+    // Séance gardée dans l'onglet pour CETTE notion, de moins de 30 min : on la
+    // reprend (mêmes compteurs, même seance_id). Sinon elle est oubliée.
+    const gardee = repriseRef.current;
+    repriseRef.current = null;
+    const reprendre =
+      gardee &&
+      gardee.cle === cleSeanceEnCours(classe, matiere, activeNotion) &&
+      Date.now() - gardee.at < DUREE_SEANCE_A_REPRENDRE_MS
+        ? gardee
+        : null;
+    if (!reprendre) effacerSeanceEnCours();
+    const microCible = targetMicroId ?? reprendre?.microId ?? undefined;
+
     try {
       // La séance qui se termine part avant d'être remise à zéro.
       enregistrerEnSilenceRef.current();
-      seanceIdRef.current = nouvelIdSeance();
+      seanceIdRef.current = reprendre ? reprendre.seanceId : nouvelIdSeance();
+      chronoRef.current.garde = reprendre ? reprendre.elapsed : 0;
+      // Reprise : 0 aussi. Le dernier envoi a pu se perdre au rechargement ;
+      // la sortie suivante renvoie le cumul (même seance_id, même ligne).
       dernierEnregistreRef.current = 0;
       setEtatAuto(null);
       setBusy(true);
@@ -1409,7 +1649,23 @@ function continueAfterExplanation() {
       resetWrongAnswerFlow();
       resetMicroStatusesForNotion(activeNotion);
       initMicroScoresForNotion(activeNotion);
-      setActiveMicroId(targetMicroId ?? null);
+      setActiveMicroId(microCible ?? null);
+      if (reprendre) {
+        setSessionResults(reprendre.results);
+        setEarnedPoints(reprendre.earnedPoints);
+        setPossiblePoints(reprendre.possiblePoints);
+        setMicroScores((prev) => ({ ...prev, ...reprendre.microScores }));
+        // « current » est redonné plus bas à la série servie.
+        setMicroStatuses((prev) => {
+          const suite = { ...prev };
+          Object.entries(reprendre.microStatuses ?? {}).forEach(([id, statut]) => {
+            if (statut !== "current") suite[id] = statut;
+          });
+          return suite;
+        });
+        setAReviserList(reprendre.aReviser ?? []);
+        setEntrainement(!!reprendre.entrainement);
+      }
 
       const res = await fetch("/api/coach/start", {
         method: "POST",
@@ -1418,12 +1674,14 @@ function continueAfterExplanation() {
           classe,
           matiere,
           notion: activeNotion,
-          microId: targetMicroId,
+          microId: microCible,
           micros: microsSeance,
           displayMode,
           /* Ce que cet élève a déjà vu, gardé d'une séance à l'autre : sans
              cela le coach lui reposerait les questions d'hier. */
           seenQuestionIds: lireQuestionsVues(classe, matiere),
+          /* Le dernier niveau atteint par série (25/11/2026) : on repart de là. */
+          niveauxParMicro: lireNiveauxGardes(classe, matiere),
         }),
       });
 
@@ -1450,7 +1708,8 @@ function continueAfterExplanation() {
       setMode(typed.mode);
       setRecommendedStar(typed.recommendedStar);
       setVisibleProgress(typed.visibleProgress);
-      setSessionStartedAt(Date.now());
+      // Reprise : le chrono continue là où il en était.
+      setSessionStartedAt(Date.now() - (reprendre ? reprendre.elapsed * 1000 : 0));
       setNotion(typed.pair.notionId);
       setActiveMicroId(typed.pair.microId);
 
@@ -1505,9 +1764,15 @@ function continueAfterExplanation() {
   // écrivait donc un identifiant technique — `fractions_rationnelles` — que le
   // filtre compare aux libellés affichés : il ne matche rien, et la liste des
   // notions revenait VIDE. Frédéric, 18/08 : « laisse le champ vide au retour ».
+  //
+  // ⭐ 26/11/2026 — ET LE MARQUEUR DE L'ACCUEIL. Arrivé de l'accueil
+  // (`from=accueil`, transmis par le GO du coach), l'élève retrouve au retour
+  // le coach SANS la colonne des classes, comme à l'aller. Lu une seule fois à
+  // l'arrivée : changer de notion réécrit l'adresse du tutor.
+  const [depuisAccueil] = useState(() => searchParams.get("from") === "accueil");
   function retourCoach() {
     router.push(
-      `/coach-ia/${matiere}?classe=${encodeURIComponent(classe)}`,
+      `/coach-ia/${matiere}?classe=${encodeURIComponent(classe)}${depuisAccueil ? "&from=accueil" : ""}`,
     );
   }
 
@@ -1614,6 +1879,11 @@ function continueAfterExplanation() {
       return;
     }
 
+    if (visiteur && questionsOffertesEpuisees()) {
+      setMurOffert(true);
+      return;
+    }
+
     const finalAnswer = (submittedAnswer ?? answer).trim();
 
     if (!finalAnswer) {
@@ -1658,11 +1928,27 @@ function continueAfterExplanation() {
           return;
         }
 
+        /* ⭐ 24/11/2026 — Séance perdue côté serveur : le serveur répond
+           404 « Session introuvable » (on passe ici, pas dans le catch).
+           On relance une séance sur la même micro. */
+        if (/Session introuvable/i.test(message)) {
+          setSelectedOptionId(null);
+          setAnswer("");
+          // Les compteurs continuent : on reprend la séance gardée dans l'onglet.
+          repriseRef.current = lireSeanceEnCours();
+          await startSession(activeMicroId ?? undefined);
+          setFeedback("Le coach a fait une pause. On repart avec une nouvelle question !");
+          return;
+        }
+
         setFeedback(data?.error ?? "Erreur pendant la correction.");
         return;
       }
 
       const typed = data as AnswerResponse;
+
+      // Réponse corrigée : elle compte dans les questions offertes du visiteur.
+      if (visiteur) compterQuestionOfferte();
 
       // Remédiation : on a été rerouté vers un prérequis → on le note « à réviser ».
       if (typed.aReviser) {
@@ -1846,9 +2132,24 @@ function continueAfterExplanation() {
         }
       }
     } catch (error) {
-      setFeedback(
-        error instanceof Error ? error.message : "Erreur pendant la correction."
-      );
+      const message = error instanceof Error ? error.message : "";
+      /* ⭐ 24/11/2026 — SÉANCE PERDUE CÔTÉ SERVEUR (expirée après 30 min sans
+         réponse, ou serveur redémarré). L'élève restait devant « Session
+         introuvable » et une réponse qui tournait sans fin : rien à cliquer.
+         On relance une séance sur la même micro, avec une phrase qu'un élève
+         de 6e comprend. */
+      if (/Session introuvable/i.test(message)) {
+        setSelectedOptionId(null);
+        setAnswer("");
+        submitInFlightRef.current = false;
+        setBusy(false);
+        repriseRef.current = lireSeanceEnCours();
+        void startSession(activeMicroId ?? undefined).then(() =>
+          setFeedback("Le coach a fait une pause. On repart avec une nouvelle question !")
+        );
+        return;
+      }
+      setFeedback(message || "Erreur pendant la correction.");
     } finally {
       setBusy(false);
       submitInFlightRef.current = false;
@@ -1884,6 +2185,49 @@ function handleInputKeyDown(
   // /api/resultats remplace la version précédente, jamais de doublon.
   const seanceIdRef = useRef<string>(nouvelIdSeance());
   const dernierEnregistreRef = useRef(0);
+
+  // La séance en cours est gardée dans l'onglet après chaque réponse (voir
+  // CLE_SEANCE_EN_COURS) : un rechargement la reprend avec ses compteurs.
+  // Le chrono se lit à l'heure de l'écriture. Pendant une reprise, avant que
+  // le serveur réponde, il n'a pas encore redémarré : on garde le temps repris.
+  const chronoRef = useRef<{ depart: number | null; garde: number }>({ depart: null, garde: 0 });
+  chronoRef.current.depart = sessionStartedAt;
+  useEffect(() => {
+    if (sessionResults.length === 0 || !notion) return;
+    const seance: SeanceEnCours = {
+      at: Date.now(),
+      cle: cleSeanceEnCours(classe, matiere, notion),
+      seanceId: seanceIdRef.current,
+      microId: activeMicroId,
+      results: sessionResults,
+      earnedPoints,
+      possiblePoints,
+      elapsed: chronoRef.current.depart
+        ? Math.floor((Date.now() - chronoRef.current.depart) / 1000)
+        : chronoRef.current.garde,
+      microScores,
+      microStatuses,
+      aReviser: aReviserList,
+      entrainement,
+    };
+    try {
+      sessionStorage.setItem(CLE_SEANCE_EN_COURS, JSON.stringify(seance));
+    } catch {
+      /* Stockage indisponible : la séance continue, sans reprise possible. */
+    }
+  }, [
+    sessionResults,
+    earnedPoints,
+    possiblePoints,
+    microScores,
+    microStatuses,
+    aReviserList,
+    entrainement,
+    classe,
+    matiere,
+    notion,
+    activeMicroId,
+  ]);
 
   function contenuSeance() {
     return {
@@ -2218,6 +2562,7 @@ function handleInputKeyDown(
                 explanation={explanationText}
                 onContinue={continueAfterExplanation}
                 coach={coachContext}
+                boutonFlottant
               />
             ) : null
           }
@@ -2259,6 +2604,7 @@ function handleInputKeyDown(
           onInputKeyDown={handleInputKeyDown}
           etatEnregistrement={etatEnregistrement()}
           choixSeance={choixSeance(true)}
+          bravoResultats={!!eleve && etatAuto === "ok" && nbTentatives >= REPONSES_AVANT_INVITATION}
         />
         {/* ⭐ 27/10/2026 — Frédéric : « la calculatrice à gauche », « Question
             suivante » là où était « Demande à l'IA » (en bas à droite, les élèves
@@ -2275,6 +2621,7 @@ function handleInputKeyDown(
         ) : null}
         {/* ⛔ 12/11/2026 — Frédéric : « Demande à l'IA » retiré du coach (simple et
             complet) ; l'aide passe par « Ti Margo t’explique ton erreur ». */}
+        {murOffert ? <MurQuestionsOffertes /> : null}
       </>
     );
   }
@@ -2288,6 +2635,7 @@ function handleInputKeyDown(
     data-cycle={CYCLE_2_COACH.has(classe) ? "2" : undefined}
     className="min-h-screen bg-[#f3f4f6] px-2 py-3 sm:px-4 sm:py-6"
   >
+    {murOffert ? <MurQuestionsOffertes /> : null}
     <div className="mx-auto max-w-7xl">
        {remediationBanner}
       {/* ⛔ 10/11/2026 — plus de bandeau « Dis-nous ce que tu aimes » ici.
@@ -2312,25 +2660,30 @@ function handleInputKeyDown(
               Classe : 5e · Mode simple »), elle ne dit rien de la notion, et
               elle coûtait 60 px sur les 500 d'un aperçu. Ce sont les commandes
               du tutor, pas l'exercice — et l'aperçu promet l'exercice. */}
+          {/* ⭐ 25/11/2026 — SUR TÉLÉPHONE, UNE LIGNE : Retour, Coach sonore,
+              « ⋯ » (parcours élève du 24/11 : il fallait défiler pour voir la
+              question). « ⋯ » déplie Classe, Mode simple, Affichage classe, les
+              notions et le bandeau Mission. Les `order-*` ne jouent que sous
+              640 px : sur PC l'ordre et l'affichage restent ceux d'avant. */}
           <section
-            className="flex flex-col gap-2 sm:flex-row sm:items-center"
+            className="flex flex-wrap items-center gap-2 sm:flex-nowrap"
             data-hors-apercu=""
           >
             <button
               onClick={retourCoach}
               className="flex items-center justify-center rounded-2xl bg-orange-500 px-4 py-2.5 text-sm font-black text-white shadow hover:bg-orange-600"
             >
-              ← Retour Coach
+              ← Retour<span className="hidden sm:inline">&nbsp;Coach</span>
             </button>
 
-            <div className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-center text-sm font-black text-slate-800 shadow-sm">
+            <div className={`${outilsOuverts ? "" : "hidden"} order-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-center text-sm font-black text-slate-800 shadow-sm sm:order-none sm:block`}>
               Classe : {classe}
             </div>
 
             <button
               type="button"
               onClick={() => choisirMode("simple")}
-              className="rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-center text-sm font-black text-slate-800 shadow-sm hover:bg-slate-50"
+              className={`${outilsOuverts ? "" : "hidden"} order-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-center text-sm font-black text-slate-800 shadow-sm hover:bg-slate-50 sm:order-none sm:block`}
             >
               Mode simple
             </button>
@@ -2340,7 +2693,7 @@ function handleInputKeyDown(
               type="button"
               onClick={() => setClassBoard((v) => !v)}
               aria-pressed={classBoard}
-              className={`rounded-2xl border px-4 py-2.5 text-center text-sm font-black shadow-sm ${
+              className={`${outilsOuverts ? "" : "hidden"} order-3 rounded-2xl border px-4 py-2.5 text-center text-sm font-black shadow-sm sm:order-none sm:block ${
                 classBoard
                   ? "border-indigo-500 bg-indigo-600 text-white hover:bg-indigo-500"
                   : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
@@ -2355,7 +2708,7 @@ function handleInputKeyDown(
               onClick={toggleAutoRead}
               aria-pressed={autoRead}
               title="Le coach lit à voix haute les questions, les réponses possibles et les corrections"
-              className={`rounded-2xl border px-4 py-2.5 text-center text-sm font-black shadow-sm ${
+              className={`order-1 ml-auto rounded-2xl border sm:order-none sm:ml-0 px-4 py-2.5 text-center text-sm font-black shadow-sm ${
                 autoRead
                   ? "border-sky-600 bg-sky-600 text-white hover:bg-sky-500"
                   : "border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100"
@@ -2366,7 +2719,21 @@ function handleInputKeyDown(
 
             {/* Navigation rapide entre notions : ◀ ▶ (ou flèches clavier),
                 et le changement démarre directement une mission. */}
-            <div className="flex min-w-0 flex-1 items-stretch gap-2">
+            <button
+              type="button"
+              onClick={() => setOutilsOuverts((v) => !v)}
+              aria-expanded={outilsOuverts}
+              aria-label={outilsOuverts ? "Masquer les autres outils" : "Autres outils : mode, affichage, notions"}
+              className={`order-2 rounded-2xl border px-4 py-2.5 text-sm font-black shadow-sm sm:hidden ${
+                outilsOuverts
+                  ? "border-slate-700 bg-slate-800 text-white"
+                  : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
+              }`}
+            >
+              <span aria-hidden="true" className="inline-block min-w-[1.25rem] text-lg leading-5">{outilsOuverts ? "✕" : "⋯"}</span>
+            </button>
+
+            <div className={`${outilsOuverts ? "flex" : "hidden"} order-3 w-full min-w-0 flex-none items-stretch gap-2 sm:order-none sm:flex sm:w-auto sm:flex-1`}>
               <button
                 type="button"
                 onClick={() => shiftNotion(-1)}
@@ -2414,7 +2781,7 @@ function handleInputKeyDown(
               bogue du 27/08, quand le script cachait la balise `header` en bloc
               et échouait sur chaque notion sans dire pourquoi. */}
           <header
-            className="overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-lg sm:rounded-[28px]"
+            className={`${outilsOuverts ? "" : "hidden"} overflow-hidden rounded-[24px] border border-slate-200 bg-white shadow-lg sm:block sm:rounded-[28px]`}
             data-hors-apercu=""
           >
             <div className="bg-gradient-to-r from-indigo-600 via-sky-600 to-cyan-500 px-4 py-4 text-white sm:px-6">
@@ -2426,7 +2793,8 @@ function handleInputKeyDown(
                     MODE MISSION
                   </div>
                   <h1 className="text-xl font-black tracking-tight sm:text-2xl">
-                    Tutor {matiere === "francais" ? "Français" : "Maths"} V4
+                    {/* 24/11/2026 : plus « Tutor … V4 » (nom de version, vu par les élèves). */}
+                    Le Coach · {matiere === "francais" ? "Français" : "Maths"}
                   </h1>
                   <div className="hidden flex-wrap items-center gap-2 sm:flex">
                     <GamePill>
@@ -2719,6 +3087,19 @@ function handleInputKeyDown(
                     </div>
                   ) : null}
 
+                  {currentQuestion.aDicter ? (
+                    /* ⭐ 28/11/2026 — la DICTÉE : le mot se dit, il ne s'écrit pas. */
+                    <div className="mb-5 flex justify-center">
+                      <button
+                        type="button"
+                        onClick={() => speakText(currentQuestion.aDicter ?? "", "fr", { rate: 0.8 })}
+                        className="rounded-2xl border-2 border-sky-300 bg-sky-50 px-5 py-3 text-lg font-bold text-sky-700 shadow-sm hover:bg-sky-100"
+                      >
+                        🔊 Écoute le mot
+                      </button>
+                    </div>
+                  ) : null}
+
                   {currentQuestion.canvas ? (
                     <div className="mb-5 overflow-x-auto rounded-2xl bg-slate-50 p-3">
                       <ReactionDessin
@@ -2773,6 +3154,18 @@ function handleInputKeyDown(
                       </div>
                     </div>
                   ) : currentQuestion.format === "short" &&
+                    paveLycee(classe, currentQuestion.expected[0]) ? (
+                    /* ⭐ 26/11/2026 — le pavé du lycée (« − », « eˣ »). Voir PaveLycee.tsx. */
+                    <PaveLycee
+                      key={currentQuestion.id}
+                      exp={paveLycee(classe, currentQuestion.expected[0])?.exp ?? false}
+                      saisie={answer}
+                      setSaisie={setAnswer}
+                      onEnvoyer={(reponse) => void handleQcmClick(reponse)}
+                      disabled={busy || wrongAnswerPanelOpen}
+                      grand={classBoard}
+                    />
+                  ) : currentQuestion.format === "short" &&
                     currentQuestion.saisie === "pave" ? (
                     /* ⭐ 14/11/2026 — le pavé numérique enfant (façon IXL) :
                        on clique, on ne tape pas. Voir PaveNumerique.tsx. */
@@ -2820,6 +3213,11 @@ function handleInputKeyDown(
                         value={answer}
                         onChange={(e) => setAnswer(e.target.value)}
                         onKeyDown={handleInputKeyDown}
+                        // Réponse = un nombre : clavier chiffres avec la virgule
+                        // (voir clavierReponse, parcours élève du 24/11).
+                        inputMode={clavierReponse(currentQuestion.expected[0])}
+                        enterKeyHint="send"
+                        autoComplete="off"
                         placeholder="Ta réponse..."
                         disabled={busy || wrongAnswerPanelOpen}
                         className={`w-full rounded-2xl border border-slate-300 bg-white px-4 py-4 text-slate-900 ${boardInputClass}`}
@@ -2922,6 +3320,21 @@ function handleInputKeyDown(
                   {lienCopie ? "✓ Lien copié" : "🔗 Lien élèves"}
                 </button>
               </div>
+              {/* 📤 24/11 — le prof envoie CETTE séance (micros cochées) à sa
+                  classe : « Mes classes » s'ouvre avec la séance prête. */}
+              {eleve?.type_utilisateur === "prof" && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    router.push(
+                      `/prof/classes?seance=${encodeURIComponent(adresseAvecMicros("simple"))}&titre=${encodeURIComponent(notion ? notionLabel(notion, classe, matiere) : "exercices du coach")}`
+                    )
+                  }
+                  className="mt-2 block w-full rounded-xl bg-violet-700 px-2 py-2 text-center text-xs font-black text-white shadow hover:bg-violet-800"
+                >
+                  📤 Envoyer à ma classe
+                </button>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -3056,7 +3469,15 @@ function extractConclusion(explanation: string): {
   const full = (explanation || "").trim();
   const m = full.match(/Conclusion\s*:\s*([\s\S]*)$/i);
   // Les banques écrivent « Conclusion : c'est 5. » : seule, la phrase garde sa majuscule.
-  const conclusion = m ? m[1].trim() : full;
+  let conclusion = m ? m[1].trim() : full;
+  /* ⚠️ 24/11/2026 — ~500 explications de 6e finissent par « Conclusion : on
+     garde la réponse obtenue. » : seule, la phrase ne dit rien à l'élève qui
+     s'est trompé. On montre alors le paragraphe « Calcul : … », qui contient
+     le vrai raisonnement (« Cent vingt-trois signifie 100 + 20 + 3… »). */
+  if (/^on garde la réponse obtenue\.?$/i.test(conclusion)) {
+    const calcul = full.match(/Calcul\s*:\s*([\s\S]*?)\n\s*\n\s*Conclusion/i);
+    if (calcul && calcul[1].trim()) conclusion = calcul[1].trim();
+  }
   const brief = conclusion.charAt(0).toUpperCase() + conclusion.slice(1);
   return { brief, full, hasMore: full.length > 0 && conclusion !== full };
 }
@@ -3286,12 +3707,15 @@ function WrongAnswerPanel({
   explanation,
   onContinue,
   coach,
+  boutonFlottant = false,
 }: {
   question: TutorQuestionOption;
   userAnswer: string;
   explanation: string;
   onContinue: () => void;
   coach?: CoachContext;
+  /** Mode simple : « Question suivante → » flotte déjà en bas à droite. */
+  boutonFlottant?: boolean;
 }) {
   const [showDetail, setShowDetail] = useState(false);
 
@@ -3425,7 +3849,10 @@ function WrongAnswerPanel({
         />
       ) : null}
 
-      <div className="flex justify-center">
+      {/* ⚠️ 24/11/2026 — en mode simple, le bouton flottant suffit : sur
+          téléphone, les deux « Question suivante » se chevauchaient en bas
+          de l'écran. Sur ordinateur, celui-ci reste (le flottant est loin). */}
+      <div className={boutonFlottant ? "hidden justify-center sm:flex" : "flex justify-center"}>
         <ContinueButton onClick={onContinue} />
       </div>
     </div>

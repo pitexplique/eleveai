@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! C'est la course de la ville ! Un stand d'eau attend les coureurs tous les deux kilomètres et demi.",
+  "01-decimaux": "Les stands sont à deux virgule cinq, cinq, sept virgule cinq, dix kilomètres. On ajoute deux virgule cinq à chaque fois.",
+  "02-grands": "Avec les grands nombres, c'est pareil. Cent vingt mille, cent quarante mille, cent soixante mille : on ajoute vingt mille.",
+  "03-question": "Question ! Zéro virgule cinq, un, un virgule cinq, deux… Et après ? A : deux virgule un. B : deux virgule cinq. C : trois. Mets pause, et choisis !",
+  "03b-reponse": "Réponse B ! On ajoute zéro virgule cinq : deux virgule cinq.",
+  "04-question": "Question ! Quatre-vingt-dix mille, quatre-vingt-cinq mille, quatre-vingt mille… Et après ? A : soixante-quinze mille. B : soixante-dix-neuf mille. C : quatre-vingt-cinq mille. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! On enlève cinq mille à chaque fois : soixante-quinze mille.",
+  "05-appris": "Avec des décimaux ou des grands nombres, je cherche l'écart. Je l'ajoute, ou je l'enlève, et je continue.",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

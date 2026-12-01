@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Fatou, la maçonne, monte un mur de huit rangées. Lundi, elle monte trois huitièmes du mur. Mardi, deux huitièmes.",
+  "01-ajouter": "Combien en tout ? Ce sont des huitièmes : je compte les parts. Trois plus deux, cinq.",
+  "02-ecrire": "Trois huitièmes plus deux huitièmes, cinq huitièmes. Le dénominateur ne bouge pas !",
+  "03-enlever": "Et si elle défait une rangée ? Cinq huitièmes moins un huitième, quatre huitièmes.",
+  "04-question": "Question ! Un quart plus deux quarts ? A : trois huitièmes. B : deux quarts. C : trois quarts. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un quart plus deux quarts : trois quarts. On ajoute les numérateurs, pas les dénominateurs !",
+  "05-question": "Question ! Quatre cinquièmes moins un cinquième ? A : cinq cinquièmes. B : trois cinquièmes. C : quatre dixièmes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quatre parts moins une part : trois cinquièmes.",
+  "06-appris": "Même dénominateur : j'ajoute ou j'enlève les numérateurs. Le dénominateur reste le même.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

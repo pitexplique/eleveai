@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je joue aux cartes. J'ai un huit et un sept. Combien de points ?",
+  "01-dix": "Mon astuce : je fais dix. Huit plus deux, dix. Il reste cinq : dix plus cinq, quinze.",
+  "02-deux-sens": "Je connais huit plus sept, quinze. Alors je connais aussi : quinze moins sept, huit. Et quinze moins huit, sept.",
+  "03-trou": "Et huit plus combien égale quinze ? Sept ! Une table d'addition se lit dans les deux sens.",
+  "04-question": "Question ! Neuf plus six ? A : quatorze. B : quinze. C : treize. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Neuf plus un, dix. Il reste cinq : dix plus cinq, quinze.",
+  "05-question": "Question ! Seize moins neuf ? A : sept. B : vingt-cinq. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je pense à la table : neuf plus sept, seize. Alors seize moins neuf, sept.",
+  "06-appris": "Je passe par dix. Je connais mes tables d'addition. Et je les lis dans les deux sens.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

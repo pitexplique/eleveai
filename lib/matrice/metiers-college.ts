@@ -115,9 +115,11 @@ export const METIERS_6E: Record<string, LienMetier[]> = {
     M("technicien-energie", "calcule l'aire du toit disponible pour poser des panneaux solaires.", V),
   ],
   distance_segment: [
-    F("geometre", "mesure la distance entre deux bornes d'un terrain."),
-    M("telepilote", "place son drone au milieu du terrain à filmer."),
-    F("urbaniste", "place un arrêt de bus au milieu de la rue, entre deux quartiers."),
+    // `V` sur les quatre : série vidéo DISTANCES 6e (lot 1 de « 6e fin », 01/12/2026), un métier par épisode.
+    F("geometre", "mesure la distance entre deux bornes d'un terrain.", V),
+    F("urbaniste", "place un arrêt de bus au milieu de la rue, entre deux quartiers.", V),
+    M("livreur", "compare la ligne droite et le détour par un autre point : le détour n'est jamais plus court.", V),
+    M("telepilote", "place son drone au milieu du terrain à filmer.", V),
   ],
   mediatrice_segment: [
     M("urbaniste", "cherche l'endroit à même distance de deux villages pour bâtir l'école."),
@@ -135,8 +137,13 @@ export const METIERS_6E: Record<string, LienMetier[]> = {
     F("logisticien", "place un entrepôt à la même distance de trois magasins."),
   ],
   cercle_disque: [
-    M("mecanicien", "sait qu'une roue de 70 cm de diamètre avance d'environ 2,2 m à chaque tour."),
-    F("patissier", "calcule le tour d'un moule de 24 cm pour la bande de chocolat."),
+    // `V` sur six : série vidéo CERCLE 6e (lot 1 de « 6e fin », 01/12/2026), un métier par épisode.
+    F("pizzaiolo", "coupe la pizza en parts égales en partant toujours du centre.", V),
+    M("agriculteur", "sait que son arroseur mouille tous les points à 5 m ou moins : un disque.", V),
+    F("eleveur", "attache sa chèvre à un piquet : elle broute dans un disque de rayon la corde.", V),
+    M("mecanicien", "sait qu'une roue de 70 cm de diamètre avance d'environ 2,2 m à chaque tour.", V),
+    F("patissier", "calcule le tour d'un moule de 24 cm pour la bande de chocolat.", V),
+    M("ouvrier-tp", "pose la bordure d'un rond-point de 20 m de diamètre : 62,8 m.", V),
     F("astronome", "suit l'orbite presque circulaire d'un satellite autour de la Terre."),
   ],
   duree_temps: [

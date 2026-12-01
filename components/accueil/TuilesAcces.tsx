@@ -1,0 +1,49 @@
+// LES 8 ACCÈS DIRECTS en tuiles pastel façon Canva (30/11/2026).
+// Sur l'accueil, sous le bandeau du coach ; sur le tableau de bord élève, au-dessus de la
+// moyenne (Frédéric, 30/11 : « il faut mettre ces mêmes pastels au-dessus de la moyenne
+// des élèves sur le tableau de bord »). Une seule liste pour les deux pages.
+
+import Link from "next/link";
+import { ClipboardList, FileText, PenLine, PlayCircle, Puzzle, Sun, Tornado, Zap } from "lucide-react";
+
+/* Les accès directs. 29/11, Frédéric : « mes élèves vont pas retrouver toutes les
+   notions du coach, les exercices interactifs, les simulateurs » → la ligne monte
+   dans le haut de page, sous les deux boutons, et TOUT y est (notion du jour,
+   simulateurs et dictée ajoutés). */
+export const ACCES_DIRECTS = [
+  { href: "/notion-du-jour", label: "La notion du jour", Icone: Sun, couleur: "text-amber-500", fond: "bg-amber-100" },
+  { href: "/fiches-exercices", label: "Exercices interactifs", Icone: FileText, couleur: "text-sky-600", fond: "bg-sky-100" },
+  { href: "/video", label: "Vidéos", Icone: PlayCircle, couleur: "text-rose-600", fond: "bg-rose-100" },
+  { href: "/simulateurs", label: "Simulateurs", Icone: Tornado, couleur: "text-emerald-600", fond: "bg-emerald-100" },
+  { href: "/enigmes-maths", label: "Énigmes", Icone: Puzzle, couleur: "text-violet-700", fond: "bg-violet-100" },
+  { href: "/automatismes-maths", label: "Automatismes", Icone: Zap, couleur: "text-orange-500", fond: "bg-orange-100" },
+  { href: "/parcours", label: "Évalue-toi", Icone: ClipboardList, couleur: "text-indigo-600", fond: "bg-indigo-100" },
+  { href: "/dictee-du-jour", label: "La dictée", Icone: PenLine, couleur: "text-teal-700", fond: "bg-teal-100" },
+];
+
+export default function TuilesAcces({ className = "" }: { className?: string }) {
+  return (
+    <nav aria-label="Accès directs" className={className}>
+      {/* 30/11 : façon Canva (« Explorez les modèles », capture de Frédéric) : tuile pastel,
+          le nom à gauche, une grande icône sur une carte inclinée à droite. */}
+      <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+        {ACCES_DIRECTS.map(({ href, label, Icone, couleur, fond }, i) => (
+          <li key={href}>
+            <Link
+              href={href}
+              className={`group relative flex h-14 items-center overflow-hidden rounded-2xl pl-3 pr-12 text-[13px] font-black leading-tight text-slate-800 transition hover:-translate-y-0.5 hover:shadow-md sm:h-20 sm:pl-4 sm:pr-20 sm:text-base ${fond}`}
+            >
+              {label}
+              <span
+                aria-hidden
+                className={`absolute -bottom-1 right-1.5 flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-md transition group-hover:rotate-0 sm:right-3 sm:h-16 sm:w-16 ${i % 2 ? "rotate-6" : "-rotate-6"}`}
+              >
+                <Icone className={`h-6 w-6 sm:h-9 sm:w-9 ${couleur}`} />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis de distances. Des milieux dans des milieux, et des points alignés.",
+  "01-situation": "Voici Noah. Il est télépilote de drone. Il filme un terrain de foot de A à B, et il place son drone au-dessus de points bien précis.",
+  "02-emboites": "Le terrain A B mesure 100 mètres. M est le milieu de A B : A M égale 50 mètres. N est le milieu de M B : M N égale 25 mètres. Donc A N égale 50 plus 25, 75 mètres.",
+  "03-alignes": "Trois points sont alignés si l'un est sur le segment des deux autres. Le test : la plus grande distance égale la somme des deux autres.",
+  "04-exemple": "Trois villages. De Saint-Pierre au Tampon : 12 kilomètres. Du Tampon à Saint-Joseph : 25 kilomètres. De Saint-Pierre à Saint-Joseph : 33 kilomètres. 12 plus 25, 37 : ce n'est pas 33. Ils ne sont pas alignés.",
+  "05-question": "Question ! A B égale 20 centimètres. M est le milieu de A B, et N le milieu de M B. Combien mesure A N ? A : 10 centimètres. B : 5 centimètres. C : 15 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. A M égale 10, M N égale 5. A N égale 10 plus 5, 15 centimètres.",
+  "06-piege": "Attention au piège ! N est le milieu de M B, pas de A B. A N n'est pas la moitié de A B. On avance étape par étape : A M, puis M N.",
+  "07-question": "Question ! E F égale 4 centimètres, F G égale 6 centimètres, et E G égale 10 centimètres. Les points E, F et G sont-ils alignés ? A : non, jamais. B : oui, F est sur le segment E G. C : on ne peut pas savoir. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. 4 plus 6 égale 10 : E F plus F G égale E G. F est sur le segment E G : les trois points sont alignés.",
+  "08-defi": "À toi de jouer ! Le terrain A B mesure 80 mètres. M est le milieu de A B. N est le milieu de A M. P est le milieu de N M. Combien mesure A P ? Mets pause, et cherche !",
+  "08b-correction": "Correction. A M égale 40. N est le milieu de A M : A N égale 20. P est le milieu de N M : N P égale 10. A P égale 20 plus 10, 30 mètres.",
+  "09-finale": "Ce que tu as appris. Des milieux emboîtés : on avance étape par étape, une moitié à la fois. Trois points sont alignés quand la plus grande distance égale la somme des deux autres.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

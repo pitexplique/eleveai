@@ -1,0 +1,7 @@
+{
+  "voix": "margo-ado-{ep}",
+  "sons": "public/sons/margo-ado-{ep}",
+  "sortie": "manim/sorties/margo-ado/{num}-{ep}",
+  "nom": "essai-margo-ado-{ep}",
+  "episodes": { "croquis": "00" }
+}

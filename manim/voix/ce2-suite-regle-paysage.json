@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Je construis un escalier de cubes. Combien de cubes à chaque marche ? Je cherche la règle.",
+  "01-ajouter": "Quatre, huit, douze, seize cubes. De quatre à huit : quatre de plus. Pareil ensuite. La règle : ajouter quatre.",
+  "02-doubler": "Trois, six, douze, vingt-quatre. Les écarts grandissent ! Trois fois deux : six. Six fois deux : douze. La règle : multiplier par deux.",
+  "03-question": "Question ! Deux mille cinq cents, deux mille, mille cinq cents, mille. Quelle est la règle ? A : ajouter cinq cents. B : enlever cinq cents. C : enlever cinquante. Mets pause, et choisis !",
+  "03b-reponse": "Réponse B ! Les nombres descendent de cinq cents à chaque fois. La règle : enlever cinq cents.",
+  "04-question": "Question ! Cinq, dix, vingt, quarante. Quelle est la règle ? A : multiplier par deux. B : ajouter cinq. C : ajouter dix. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Cinq fois deux : dix. Dix fois deux : vingt. On double à chaque fois.",
+  "05-appris": "Pour trouver la règle, je compare deux nombres voisins. Ajouter, enlever, ou doubler ? Je vérifie sur tous les nombres.",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

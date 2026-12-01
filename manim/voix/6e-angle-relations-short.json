@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je croise deux bâtons. Un angle fait 50 degrés. L'angle juste en face doit faire 130 degrés, pour que ça fasse 180 !",
+  "01-mesurer": "Je mesure en face… 50 degrés ! Mon rapporteur est cassé ?",
+  "02-question": "Question ! Deux bâtons se croisent. Un angle fait 50 degrés. Combien mesure l'angle en face ? A : 130 degrés. B : 180 degrés. C : 50 degrés. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Les angles face à face sont opposés par le sommet : ils sont égaux. 130 degrés, c'est l'angle d'à côté : 50 plus 130, 180.",
+  "03-ouf": "Ouf, mon rapporteur marche ! C'est moi qui m'étais emmêlé les bâtons.",
+  "04-commentaire": "À toi : deux droites se coupent, et un angle mesure 65 degrés. Combien mesure l'angle d'à côté ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

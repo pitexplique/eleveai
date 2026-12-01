@@ -9,6 +9,8 @@ import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import { useEleve } from "@/context/EleveContext";
 import AvatarRond from "@/components/AvatarRond";
+import { classeDuJourDepuis } from "@/lib/notion-du-jour-regle";
+import BlocMessageClasse, { type SeanceAEnvoyer } from "@/components/messages-classe/BlocMessageClasse";
 import { FREE_CLASSES_PER_TEACHER } from "@/lib/tarifs";
 
 type EleveClasse = {
@@ -47,13 +49,37 @@ const NIVEAUX: { v: string; l: string }[] = [
 ];
 
 export default function MesClassesClient() {
-  const { eleve: user } = useEleve();
+  const { eleve: user, pret } = useEleve();
   const token = user?.token ?? null;
 
   const [classes, setClasses] = useState<Classe[] | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [ouverte, setOuverte] = useState<string | null>(null);
   const [envoi, setEnvoi] = useState(false);
+  // ⭐ 24/11 — compte e-mail qui n'est pas (encore) un compte prof : on le dit
+  // tout de suite, au lieu de laisser remplir le formulaire pour un refus.
+  const [refusProf, setRefusProf] = useState(false);
+  // ⭐ 24/11 — le prof de chaque semaine vient pour SES classes : le
+  // formulaire « Nouvelle classe » se replie dès qu'il en a une.
+  const [formOuvert, setFormOuvert] = useState(false);
+  // 📤 24/11 — séance préparée dans le coach (« 📤 Envoyer à ma classe ») :
+  // ?seance=<chemin du coach>&titre=<notion>. Le bloc message monte en haut.
+  const [seance, setSeance] = useState<SeanceAEnvoyer | null>(null);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const lien = q.get("seance") ?? "";
+    if (lien.startsWith("/coach") && !lien.includes("//")) {
+      setSeance({ lien, titre: (q.get("titre") ?? "").slice(0, 120) || "exercices du coach" });
+    }
+  }, []);
+  useEffect(() => {
+    const lire = () => {
+      if (window.location.hash === "#nouvelle-classe") setFormOuvert(true);
+    };
+    lire();
+    window.addEventListener("hashchange", lire);
+    return () => window.removeEventListener("hashchange", lire);
+  }, []);
 
   const [etablissement, setEtablissement] = useState("");
   // ⭐ 27/10/2026 — Frédéric : « l'élève devrait taper 3 lettres max », « on peut
@@ -76,6 +102,8 @@ export default function MesClassesClient() {
     nbEleves <= 40;
 
   const charger = useCallback(async () => {
+    // Session pas encore lue (premier rendu) : on attend, sans message d'erreur.
+    if (!pret) return;
     if (!token) {
       setErreur(SANS_JETON);
       setClasses([]);
@@ -86,20 +114,22 @@ export default function MesClassesClient() {
     });
     const d = await res.json().catch(() => ({}));
     if (!res.ok || !d?.ok) {
+      setRefusProf(res.status === 403);
       setErreur(d?.error ?? "Impossible de charger tes classes.");
       setClasses([]);
       return;
     }
+    setRefusProf(false);
     setErreur(null);
     setClasses(d.classes ?? []);
     if (d.classes?.[0] && !etablissement)
       setEtablissement(d.classes[0].etablissement);
-  }, [token, etablissement]);
+  }, [token, etablissement, pret]);
 
   useEffect(() => {
     charger();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token]);
+  }, [token, pret]);
 
   async function creer(e: FormEvent) {
     e.preventDefault();
@@ -131,6 +161,7 @@ export default function MesClassesClient() {
         return;
       }
       setNomClasse("");
+      setFormOuvert(false);
       setOuverte(d.code_etablissement);
       await charger();
     } catch {
@@ -153,6 +184,16 @@ export default function MesClassesClient() {
     const d = await res.json().catch(() => ({}));
     if (!res.ok || !d?.ok) setErreur(d?.error ?? "Modification impossible.");
     await charger();
+  }
+
+  // ⭐ 24/11 : avant, un prof connecté voyait une seconde la page
+  // « Créer mon compte prof » (session pas encore lue).
+  if (!pret) {
+    return (
+      <main className="min-h-screen bg-slate-50 px-4 py-12 text-slate-500">
+        <p className="mx-auto max-w-4xl">Chargement…</p>
+      </main>
+    );
   }
 
   if (!user) {
@@ -205,7 +246,7 @@ export default function MesClassesClient() {
         {/* ⭐ 19/11/2026 : les classes offertes, dites en clair (sans prix).
             La limite n'agit pas tant que la vente est fermée
             (LIMITE_CLASSES_ACTIVE) : on ne parle que de ce qui reste. */}
-        {classes !== null && classes.length < FREE_CLASSES_PER_TEACHER && (
+        {!refusProf && classes !== null && classes.length < FREE_CLASSES_PER_TEACHER && (
           <p className="mt-3 inline-block rounded-full bg-violet-50 px-4 py-1.5 text-sm font-bold text-violet-900 ring-1 ring-violet-200">
             {classes.length === 0
               ? `Tes ${FREE_CLASSES_PER_TEACHER} classes sont offertes.`
@@ -213,149 +254,44 @@ export default function MesClassesClient() {
           </p>
         )}
 
-        {/* ⭐ 19/11/2026 — « ET MAINTENANT ? » Une fois la classe créée, le prof
-            ne savait pas quoi faire. Trois étapes, vers les outils qui existent. */}
-        {classes && classes.length > 0 && (
-          <section className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
-            <h2 className="text-lg font-black text-slate-900">Et maintenant ?</h2>
-            <ol className="mt-3 grid gap-3 sm:grid-cols-3">
-              <li className="rounded-xl bg-white p-4 ring-1 ring-violet-100">
-                <p className="font-black text-violet-800">1. Imprimer les cartes</p>
-                <p className="mt-1 text-sm text-slate-600">Un code et un mot de passe par élève, à distribuer.</p>
-                <Link href={`/prof/cartes?code=${encodeURIComponent(classes[0].code_etablissement)}`} className="mt-2 inline-block text-sm font-bold text-violet-800 underline">
-                  Les cartes de {classes[0].nom_classe}
-                </Link>
-              </li>
-              <li className="rounded-xl bg-white p-4 ring-1 ring-violet-100">
-                <p className="font-black text-violet-800">2. Projeter, puis entraîner</p>
-                <p className="mt-1 text-sm text-slate-600">20 min de cours, 25 min de coach et vidéos, 10 min de synthèse.</p>
-                <span className="mt-2 flex flex-wrap gap-x-3 text-sm font-bold">
-                  <Link href="/seances" className="text-violet-800 underline">Exemples de séances</Link>
-                  <Link href="/enigmes-maths" className="text-violet-800 underline">Énigmes à projeter</Link>
-                </span>
-              </li>
-              <li className="rounded-xl bg-white p-4 ring-1 ring-violet-100">
-                <p className="font-black text-violet-800">3. Suivre, en classe et le soir</p>
-                <p className="mt-1 text-sm text-slate-600">En direct pendant la séance, puis le bulletin : les notes à copier dans Pronote.</p>
-                <span className="mt-2 flex flex-wrap gap-x-3 text-sm font-bold">
-                  <Link href={`/prof/classes/direct?code=${encodeURIComponent(classes[0].code_etablissement)}`} className="text-violet-800 underline">En direct</Link>
-                  <Link href={`/prof/classes/bulletin?code=${encodeURIComponent(classes[0].code_etablissement)}`} className="text-violet-800 underline">Bulletin</Link>
-                </span>
-              </li>
-            </ol>
-          </section>
-        )}
 
-        {erreur && (
+        {erreur && !refusProf && (
           <p className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {erreur}
           </p>
         )}
 
-        <form
-          id="nouvelle-classe"
-          onSubmit={creer}
-          className="mt-6 scroll-mt-24 grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2"
-        >
-          <h2 className="text-lg font-black text-slate-900 sm:col-span-2">
-            Nouvelle classe
-          </h2>
-          <label className="space-y-1 text-sm font-semibold text-slate-800">
-            Établissement
-            <input
-              required
-              value={etablissement}
-              onChange={(e) => setEtablissement(e.target.value)}
-              placeholder="Collège Saint-Joseph"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
-            />
-          </label>
-          <label className="space-y-1 text-sm font-semibold text-slate-800">
-            Sigle (5 lettres au plus)
-            <input
-              value={sigle}
-              onChange={(e) => setSigle(e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 5))}
-              placeholder="CSJ"
-              maxLength={5}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono font-normal uppercase"
-            />
-            <span className="block text-xs font-normal text-slate-500">
-              Le code que tapent les élèves commence par lui : {(sigle || "CSJ") + "6A"}. Vide : les initiales de
-              l&apos;établissement.
-            </span>
-          </label>
-          <label className="space-y-1 text-sm font-semibold text-slate-800">
-            Nom de la classe
-            <input
-              required
-              value={nomClasse}
-              onChange={(e) => setNomClasse(e.target.value)}
-              placeholder="6e A"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
-            />
-          </label>
-          <label className="space-y-1 text-sm font-semibold text-slate-800">
-            Niveau
-            <select
-              value={niveau}
-              onChange={(e) => setNiveau(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
-            >
-              {NIVEAUX.map((n) => (
-                <option key={n.v} value={n.v}>
-                  {n.l}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="space-y-1 text-sm font-semibold text-slate-800">
-            Nombre d&apos;élèves
-            <input
-              type="number"
-              min={1}
-              max={40}
-              required
-              value={nbEleves}
-              onChange={(e) => setNbEleves(Number(e.target.value))}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
-            />
-          </label>
-          <div className="flex flex-col justify-end gap-1.5">
-            {/* 28/10 (Frédéric) : gris tant qu'il manque un champ, en
-                surbrillance quand tout est rempli, roue pendant la création. */}
-            <button
-              type="submit"
-              disabled={!complet || envoi}
-              aria-busy={envoi}
-              className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-bold transition ${
-                envoi
-                  ? "cursor-wait bg-emerald-600 text-white"
-                  : complet
-                    ? "bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 ring-4 ring-emerald-200 hover:bg-emerald-500"
-                    : "cursor-not-allowed bg-slate-200 text-slate-500"
-              }`}
-            >
-              {envoi && (
-                <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" stroke="currentColor" strokeOpacity="0.3" strokeWidth="4" />
-                  <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-                </svg>
-              )}
-              {envoi ? "Création de la classe…" : "Créer la classe"}
-            </button>
-            {!complet && !envoi && (
-              <span className="text-center text-xs text-slate-500">
-                Remplis l&apos;établissement, le nom de la classe et le nombre d&apos;élèves (1 à 40).
-              </span>
-            )}
+        {refusProf && (
+          <section className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">
+            <h2 className="text-lg font-black">Ton compte n&apos;est pas encore un compte prof</h2>
+            <p className="mt-2 text-sm">{erreur}</p>
+            <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold">
+              <Link href="/contact" className="rounded-xl bg-amber-600 px-4 py-2 text-white hover:bg-amber-500">
+                Faire valider mon compte prof
+              </Link>
+              <Link
+                href="/auth/signin?type=prof&inscription=1&next=/prof/classes"
+                className="rounded-xl border border-amber-400 bg-white px-4 py-2 text-amber-900 hover:bg-amber-100"
+              >
+                Utiliser mon adresse académique
+              </Link>
+            </div>
+          </section>
+        )}
+
+
+        {/* 📤 Une séance arrive du coach : on l'envoie d'abord, en haut. */}
+        {!!classes?.length && seance && (
+          <div className="mt-6">
+            <BlocMessageClasse token={token} seance={seance} />
           </div>
-        </form>
+        )}
 
         <section className="mt-8 space-y-4">
           {classes === null && <p className="text-slate-500">Chargement…</p>}
           {classes?.length === 0 && !erreur && (
             <p className="text-slate-500">
-              Pas encore de classe. Crée la première ci-dessus.
+              Pas encore de classe. Crée la première ci-dessous.
             </p>
           )}
           {classes?.map((c) => (
@@ -364,15 +300,25 @@ export default function MesClassesClient() {
               className="rounded-2xl border border-slate-200 bg-white shadow-sm"
             >
               <header className="flex flex-wrap items-center gap-3 p-5">
-                <div className="flex-1">
-                  <h2 className="text-xl font-black text-slate-900">
-                    {c.nom_classe}
-                  </h2>
-                  <p className="text-sm text-slate-600">
-                    {c.etablissement} · {c.eleves.length} élèves · code de la
-                    classe{" "}
-                    <span className="font-mono font-black text-slate-900">
+                {/* ⭐ 24/11 : le code de la classe est ce que les élèves tapent :
+                    il se lit de loin (projeté), sur sa propre ligne. */}
+                <div className="flex w-full flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <h2 className="text-xl font-black text-slate-900">
+                      {c.nom_classe}
+                    </h2>
+                    <p className="text-sm text-slate-600">
+                      {c.etablissement} · {c.eleves.length} élèves
+                    </p>
+                  </div>
+                  <p className="text-right text-xs font-semibold text-slate-500">
+                    Code de la classe
+                    <span className="ml-2 inline-block rounded-lg bg-slate-900 px-3 py-1 align-middle font-mono text-xl font-black tracking-wider text-white">
                       {c.code_etablissement}
+                    </span>
+                    <span className="mt-1 block">
+                      Les élèves se connectent sur <span className="font-mono font-bold text-slate-700">eleveai.fr</span> →
+                      Connexion → « Connexion établissement »
                     </span>
                   </p>
                 </div>
@@ -381,6 +327,27 @@ export default function MesClassesClient() {
                   className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-500"
                 >
                   🟢 En direct
+                </Link>
+                {/* ☀️ 29/11 — la notion du jour de CE niveau, en grand au tableau
+                    (mode « projeter » : gros texte, pas de carnet). */}
+                {classeDuJourDepuis(c.niveau) && (
+                  <a
+                    href={`/notion-du-jour?classe=${classeDuJourDepuis(c.niveau)}&projeter=1`}
+                    target="_blank"
+                    rel="noopener"
+                    className="rounded-xl border border-amber-300 bg-amber-100 px-4 py-2 text-sm font-bold text-amber-950 hover:bg-amber-200"
+                    title="S'ouvre dans un nouvel onglet, prêt à projeter"
+                  >
+                    ☀️ Projeter la notion du jour
+                  </a>
+                )}
+                {/* ⭐ 24/11 — choisir (cocher) les exercices du coach pour CE niveau. */}
+                <Link
+                  href={`/coach-ia/maths?classe=${encodeURIComponent(c.niveau)}`}
+                  className="rounded-xl border border-violet-300 bg-violet-50 px-4 py-2 text-sm font-bold text-violet-900 hover:bg-violet-100"
+                  title="Dans le coach, déplie une notion et coche les séries de la séance, puis « Lien élèves »"
+                >
+                  🎯 Exercices du coach
                 </Link>
                 <Link
                   href={`/prof/classes/bilan?code=${encodeURIComponent(c.code_etablissement)}`}
@@ -497,6 +464,160 @@ export default function MesClassesClient() {
             </article>
           ))}
         </section>
+
+        {/* ⭐ 19/11/2026 — « ET MAINTENANT ? » Une fois la classe créée, le prof
+            ne savait pas quoi faire. Trois étapes, vers les outils qui existent. */}
+        {classes && classes.length > 0 && (
+          <section className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/60 p-5">
+            <h2 className="text-lg font-black text-slate-900">Et maintenant ?</h2>
+            <ol className="mt-3 grid gap-3 sm:grid-cols-3">
+              <li className="rounded-xl bg-white p-4 ring-1 ring-violet-100">
+                <p className="font-black text-violet-800">1. Imprimer les cartes</p>
+                <p className="mt-1 text-sm text-slate-600">Un code et un mot de passe par élève, à distribuer.</p>
+                <Link href={`/prof/cartes?code=${encodeURIComponent(classes[0].code_etablissement)}`} className="mt-2 inline-block text-sm font-bold text-violet-800 underline">
+                  Les cartes de {classes[0].nom_classe}
+                </Link>
+              </li>
+              <li className="rounded-xl bg-white p-4 ring-1 ring-violet-100">
+                <p className="font-black text-violet-800">2. Projeter, puis entraîner</p>
+                <p className="mt-1 text-sm text-slate-600">20 min de cours, 25 min de coach et vidéos, 10 min de synthèse.</p>
+                <span className="mt-2 flex flex-wrap gap-x-3 text-sm font-bold">
+                  <Link href="/seances" className="text-violet-800 underline">Exemples de séances</Link>
+                  <Link href="/enigmes-maths" className="text-violet-800 underline">Énigmes à projeter</Link>
+                </span>
+              </li>
+              <li className="rounded-xl bg-white p-4 ring-1 ring-violet-100">
+                <p className="font-black text-violet-800">3. Suivre, en classe et le soir</p>
+                <p className="mt-1 text-sm text-slate-600">En direct pendant la séance, puis le bulletin : les notes à copier dans Pronote.</p>
+                <span className="mt-2 flex flex-wrap gap-x-3 text-sm font-bold">
+                  <Link href={`/prof/classes/direct?code=${encodeURIComponent(classes[0].code_etablissement)}`} className="text-violet-800 underline">En direct</Link>
+                  <Link href={`/prof/classes/bulletin?code=${encodeURIComponent(classes[0].code_etablissement)}`} className="text-violet-800 underline">Bulletin</Link>
+                </span>
+              </li>
+            </ol>
+          </section>
+        )}
+
+        {/* ✉️ Message à la classe (24/11/2026) ; key : se recharge après une création. */}
+        {!!classes?.length && !seance && (
+          <div className="mt-8">
+            <BlocMessageClasse key={classes.length} token={token} />
+          </div>
+        )}
+
+
+        {/* Nouvelle classe : ouvert d'office tant qu'il n'y a pas de classe. */}
+        {!refusProf && classes !== null && (
+          <div id="nouvelle-classe" className="mt-6 scroll-mt-24">
+            {classes && classes.length > 0 && !formOuvert ? (
+              <button
+                type="button"
+                onClick={() => setFormOuvert(true)}
+                className="rounded-xl border-2 border-dashed border-violet-300 bg-white px-5 py-3 font-bold text-violet-800 hover:bg-violet-50"
+              >
+                + Créer une autre classe
+              </button>
+            ) : (
+            <form
+              onSubmit={creer}
+              className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2"
+            >
+              <h2 className="text-lg font-black text-slate-900 sm:col-span-2">
+                Nouvelle classe
+              </h2>
+              <label className="space-y-1 text-sm font-semibold text-slate-800">
+                Établissement
+                <input
+                  required
+                  value={etablissement}
+                  onChange={(e) => setEtablissement(e.target.value)}
+                  placeholder="Collège Saint-Joseph"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
+                />
+              </label>
+              <label className="space-y-1 text-sm font-semibold text-slate-800">
+                Sigle (5 lettres au plus)
+                <input
+                  value={sigle}
+                  onChange={(e) => setSigle(e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 5))}
+                  placeholder="CSJ"
+                  maxLength={5}
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono font-normal uppercase"
+                />
+                <span className="block text-xs font-normal text-slate-500">
+                  Le code que tapent les élèves commence par lui : {(sigle || "CSJ") + "6A"}. Vide : les initiales de
+                  l&apos;établissement.
+                </span>
+              </label>
+              <label className="space-y-1 text-sm font-semibold text-slate-800">
+                Nom de la classe
+                <input
+                  required
+                  value={nomClasse}
+                  onChange={(e) => setNomClasse(e.target.value)}
+                  placeholder="6e A"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
+                />
+              </label>
+              <label className="space-y-1 text-sm font-semibold text-slate-800">
+                Niveau
+                <select
+                  value={niveau}
+                  onChange={(e) => setNiveau(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
+                >
+                  {NIVEAUX.map((n) => (
+                    <option key={n.v} value={n.v}>
+                      {n.l}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="space-y-1 text-sm font-semibold text-slate-800">
+                Nombre d&apos;élèves
+                <input
+                  type="number"
+                  min={1}
+                  max={40}
+                  required
+                  value={nbEleves}
+                  onChange={(e) => setNbEleves(Number(e.target.value))}
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"
+                />
+              </label>
+              <div className="flex flex-col justify-end gap-1.5">
+                {/* 28/10 (Frédéric) : gris tant qu'il manque un champ, en
+                    surbrillance quand tout est rempli, roue pendant la création. */}
+                <button
+                  type="submit"
+                  disabled={!complet || envoi}
+                  aria-busy={envoi}
+                  className={`flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-bold transition ${
+                    envoi
+                      ? "cursor-wait bg-emerald-600 text-white"
+                      : complet
+                        ? "bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 ring-4 ring-emerald-200 hover:bg-emerald-500"
+                        : "cursor-not-allowed bg-slate-200 text-slate-500"
+                  }`}
+                >
+                  {envoi && (
+                    <svg className="h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeOpacity="0.3" strokeWidth="4" />
+                      <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                    </svg>
+                  )}
+                  {envoi ? "Création de la classe…" : "Créer la classe"}
+                </button>
+                {!complet && !envoi && (
+                  <span className="text-center text-xs text-slate-500">
+                    Remplis l&apos;établissement, le nom de la classe et le nombre d&apos;élèves (1 à 40).
+                  </span>
+                )}
+              </div>
+            </form>
+            )}
+          </div>
+        )}
       </div>
     </main>
   );

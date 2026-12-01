@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis de médiatrice. Un point à égale distance de trois points, et le triangle isocèle.",
+  "01-situation": "Voici Bastien. Il est sapeur-pompier. On veut construire une caserne à la même distance de trois villages, A, B et C. Où la placer ?",
+  "02-deux": "À égale distance de A et de B : sur la médiatrice de A B. À égale distance de B et de C : sur la médiatrice de B C. La caserne est au croisement. On l'appelle O.",
+  "03-trois": "Alors O A égale O B, et O B égale O C. Donc O A égale O C : O est aussi sur la médiatrice de A C. Les trois médiatrices se croisent au même point.",
+  "04-isocele": "Autre défi. Le triangle A B C est isocèle en A : A B égale A C. Alors A est sur la médiatrice de B C. C'est la droite qui passe par A et par le milieu de B C.",
+  "05-question": "Question ! O A, O B et O C mesurent tous 5 kilomètres. Sur combien des médiatrices du triangle A B C est le point O ? A : une seule. B : deux. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. O est à égale distance de A et B, de B et C, et de A et C. Il est sur les trois médiatrices.",
+  "06-piege": "Attention au piège ! Si les trois villages sont sur une même ligne droite, les médiatrices sont parallèles. Elles ne se croisent jamais : aucun point n'est à égale distance des trois.",
+  "07-question": "Question ! Le triangle E F G est isocèle en E. Le point E est-il sur la médiatrice de F G ? A : non, seul le milieu de F G y est. B : oui, car E F égale E G. C : on ne peut pas savoir. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. Isocèle en E : E F égale E G. E est à égale distance de F et de G, donc sur la médiatrice de F G.",
+  "08-defi": "À toi de jouer ! La caserne O est à égale distance des trois villages. Elle est à 6 kilomètres du village A. Le camion part de O, va en B, puis revient en O. Combien de kilomètres fait-il ? Mets pause, et cherche !",
+  "08b-correction": "Correction. O B égale O A, 6 kilomètres. Aller et retour : 6 plus 6, 12 kilomètres.",
+  "09-finale": "Ce que tu as appris. Pour être à égale distance de trois points, on trace deux médiatrices : elles se croisent au bon point. Dans un triangle isocèle en A, le sommet A est sur la médiatrice de la base.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

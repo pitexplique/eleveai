@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Le jardinier a planté quarante-trois salades. Un lapin gourmand en mange neuf ! Combien en reste-t-il ?",
+  "01-astuce": "Retirer neuf, c'est presque retirer dix. Mon astuce : je retire dix, puis j'ajoute un.",
+  "02-calcul": "Quarante-trois moins dix, trente-trois. Plus un, trente-quatre.",
+  "03-pourquoi": "Pourquoi plus un ? J'ai retiré dix : un de trop. Alors je le rends ! Quarante-trois moins neuf, trente-quatre.",
+  "04-question": "Question ! Soixante et un moins neuf ? A : cinquante. B : cinquante-deux. C : cinquante et un. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Soixante et un moins dix, cinquante et un. Plus un, cinquante-deux.",
+  "05-question": "Question ! Pour quatre-vingt-cinq moins neuf, que fais-je ? A : moins dix, puis moins un. B : plus dix, puis moins un. C : moins dix, puis plus un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre-vingt-cinq moins dix, soixante-quinze. Plus un, soixante-seize.",
+  "06-appris": "Pour retirer neuf, je retire dix. Puis je rends un.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

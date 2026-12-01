@@ -1,0 +1,26 @@
+{
+  "voix": "margo-cal-ce1-{ep}-short",
+  "sons": "public/sons/margo-cal-ce1-{ep}-short",
+  "sortie": "manim/sorties/margo-cal-ce1/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-cal-ce1-{ep}-short",
+  "episodes": {
+    "add-posee": "01",
+    "sous-posee": "02",
+    "terme-manquant": "03",
+    "estimer": "04",
+    "add-sous-defi": "05",
+    "tables-add": "06",
+    "tables-mult": "07",
+    "faits-mult": "08",
+    "doubles-moities": "09",
+    "complements": "10",
+    "dizaines-centaines": "11",
+    "fois-10": "12",
+    "ajouter-9": "13",
+    "soustraire-9": "14",
+    "soustraire-petit": "15",
+    "moitie-pair": "16",
+    "decomposer": "17",
+    "calcul-defi": "18"
+  }
+}

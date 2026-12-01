@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis chez Yasmine, la couturière. Elle a quarante boutons. Elle en coud quinze sur une veste. Combien de boutons lui reste-t-il ?",
+  "01-calcul": "Je calcule. Quarante moins quinze, vingt-cinq.",
+  "02-unite": "Vingt-cinq… vingt-cinq quoi ? Vingt-cinq boutons ! Le nombre seul ne suffit pas.",
+  "03-phrase": "Je réponds par une phrase. Je reprends les mots de la question. Il lui reste vingt-cinq boutons.",
+  "04-question": "Question ! Yasmine a un ruban de quatre-vingts centimètres. Elle en utilise trente. Quelle est la bonne réponse ? A : il reste cinquante rubans. B : il reste cinquante centimètres de ruban. C : elle a utilisé cinquante centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Quatre-vingts moins trente, cinquante. On mesure le ruban : l'unité, ce sont des centimètres.",
+  "05-question": "Question ! Une robe coûte trente euros. Un foulard coûte huit euros. Une cliente achète les deux. Quelle est la bonne réponse ? A : elle paie trente-huit euros. B : trente-huit. C : elle paie trente-huit robes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Trente plus huit, trente-huit. Une phrase, et la bonne unité : des euros.",
+  "06-appris": "Après le calcul, j'écris une phrase. Elle reprend les mots de la question, et elle dit l'unité.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

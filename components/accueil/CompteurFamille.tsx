@@ -18,7 +18,7 @@ const LIENS_OFFRE = true;
 const CARTE_CADEAU = false;
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, GraduationCap, Gift, PlayCircle, Users } from "lucide-react";
+import { ArrowRight, GraduationCap, Gift, PlayCircle, Users, Mail, PenLine, Target } from "lucide-react";
 import { CAP_VIDEOS, ECHEANCE_CAP, etatCompteurVideos } from "@/lib/videos/compteur";
 import { EXERCICES, visiteursDeLaSemaine } from "@/lib/accueil/chiffres-semaine";
 import CompteurReponsesCoach from "@/components/coach/CompteurReponsesCoach";
@@ -43,7 +43,9 @@ function Ligne({ children, couleur }: { children: React.ReactNode; couleur: stri
   );
 }
 
-/** La preuve : questions en direct, animations, visiteurs, exercices. */
+/** La preuve : questions en direct, vidéos, visiteurs, exercices.
+ *  29/11, Frédéric : « Mets « vidéos » » (au lieu de « animations », choisi le 21/11 :
+ *  le compte inclut les vidéos Manim, et un parent pense « vidéos »). */
 export function BandeChiffres() {
   const c = etatCompteurVideos();
   const cap = CAP_VIDEOS.toLocaleString("fr-FR");
@@ -59,13 +61,36 @@ export function BandeChiffres() {
       <p className="sr-only">En chiffres</p>
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <CompteurReponsesCoach chiffre className="sm:!items-center sm:!text-center [&>dd]:!text-2xl sm:[&>dd]:!text-3xl sm:[&>dt]:!text-sm" />
-        {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "animations")}
+        {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "vidéos")}
         {visiteurs !== null && chiffre(visiteurs.toLocaleString("fr-FR"), "visiteurs par semaine")}
         {chiffre(EXERCICES.exercices.toLocaleString("fr-FR"), "exercices de maths")}
       </dl>
       <p className="mt-3 border-t border-slate-100 pt-2 text-center text-sm font-bold text-slate-700">
         🌙 Des élèves s&apos;entraînent le soir, et parfois même le matin avant l&apos;école.
       </p>
+    </div>
+  );
+}
+
+/** L'APERÇU DU BILAN DU DIMANCHE (29/11 soir, « oui, les 3 » : le parent paie et veut
+ *  VOIR le bilan avant de s'inscrire). Mêmes rubriques que le vrai courriel
+ *  (lib/suivi/courriel.ts : « Cette semaine », « À revoir » avec « x justes sur y »,
+ *  « Acquis récemment », la notion du jour). ⛔ Un EXEMPLE, écrit comme tel : prénom et
+ *  chiffres inventés, jamais présentés comme un vrai élève. */
+function ApercuBilan() {
+  return (
+    <div className="mt-3 rounded-xl bg-sky-50 p-3 text-sm text-slate-700 ring-1 ring-sky-200" aria-label="Exemple de bilan de la semaine">
+      <p className="flex items-baseline justify-between gap-2">
+        <span className="flex items-center gap-1.5 font-black text-slate-900"><Mail className="h-4 w-4 text-sky-700" aria-hidden="true" /> La semaine de Léa, CE2</span>
+        <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-sky-800 ring-1 ring-sky-200">exemple</span>
+      </p>
+      {/* 29/11 soir, Frédéric : « il manque résultats envoyés par email ». Vrai : le compte
+          rendu part le dimanche (vercel.json → /api/suivi/compte-rendu/envoi). */}
+      <p className="mt-0.5 text-xs font-bold text-sky-800">Les résultats, envoyés aux parents par e‑mail chaque dimanche</p>
+      <p className="mt-1.5"><span className="font-black">Cette semaine :</span> 4 jours, 62 questions, 81 % de réponses justes.</p>
+      <p className="mt-1"><span className="font-black text-amber-700">À revoir :</span> la soustraction posée avec retenue (3 justes sur 5).</p>
+      <p className="mt-1"><span className="font-black text-emerald-700">Acquis :</span> les doubles et les moitiés.</p>
+      {/* ⛔ 29/11 soir, Frédéric : « on enlève Singapour et Corée » → plus de ligne « Corée » ici. */}
     </div>
   );
 }
@@ -92,6 +117,7 @@ export function EncartsFamilleProf() {
           <Ligne couleur="text-sky-700">Ce qu&apos;ils ont compris, ce qu&apos;il faut revoir</Ligne>
           <Ligne couleur="text-sky-700">Un bilan chaque semaine par courriel</Ligne>
         </ul>
+        <ApercuBilan />
         {/* Le bouton, calé en bas : aligné d'un encart à l'autre.
             23/11, Frédéric : « enlève tarifs de 10 euros sur la page d'accueil
             et remplace par s'inscrire plutôt que voir tarifs » → aucun prix
@@ -99,7 +125,7 @@ export function EncartsFamilleProf() {
         <div className="mt-auto pt-4">
           {PRIX_SUR_ACCUEIL && (
             <p className="mb-3 text-lg font-black text-slate-900">
-              {montant(OFFRE.famille)} par mois, <span className="whitespace-nowrap">tous vos enfants</span>
+              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">du CP à la Terminale</span>
             </p>
           )}
           <Link
@@ -121,7 +147,37 @@ export function EncartsFamilleProf() {
           <Ligne couleur="text-violet-700">Les exercices se corrigent tout seuls</Ligne>
           <Ligne couleur="text-violet-700">En salle info, chaque élève en direct</Ligne>
           <Ligne couleur="text-violet-700">Le bulletin prêt à copier dans Pronote</Ligne>
+          {/* 29/11 soir : ce que Frédéric fait lui-même en début de cours (bouton « Projeter la
+              notion du jour » de /prof/classes). */}
+          <Ligne couleur="text-violet-700">La notion du jour à projeter en début de cours</Ligne>
         </ul>
+        {/* 29/11 soir, Frédéric (demande d'un prof) : « il faudrait mettre le triptyque »,
+            celui de la notion du jour (/accueil/une-notion-par-jour) : vidéo, coach, défi. */}
+        <p className="mt-4 text-sm font-black text-slate-900">En classe, une notion en 3 temps</p>
+        {/* 29/11 soir, Frédéric : « je n'ai pas copié l'Asie, mais ça montre aux gens que cette
+            pédagogie fonctionne ». ⛔ Pas « N°1 en Chine » (c'est Yangcong, pas nous) ni
+            « pédagogie chinoise » : une PREUVE vraie, sans prétendre à un rang. */}
+        <p className="mt-0.5 text-xs font-bold text-slate-500">
+          Le déroulé des plateformes de maths les plus utilisées en Asie.
+        </p>
+        <ol className="mt-2 grid grid-cols-3 gap-2">
+          {[
+            { Icone: PlayCircle, titre: "Je regarde", texte: "La vidéo, projetée au tableau" },
+            { Icone: PenLine, titre: "Je m'entraîne", texte: "Le coach, chacun à son niveau" },
+            { Icone: Target, titre: "Je relève le défi", texte: "Un short qui finit par une question" },
+          ].map((p, i) => (
+            <li key={p.titre} className="rounded-xl bg-violet-50 p-2 text-center ring-1 ring-violet-200">
+              {/* 29/11 soir, Frédéric : « peut-être avec 3 icônes » → icônes lucide, plus les emojis. */}
+              <span aria-hidden="true" className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-violet-700 text-white shadow-sm">
+                <p.Icone className="h-6 w-6" />
+              </span>
+              <p className="mt-1.5 text-xs font-black leading-tight text-violet-800">
+                {i + 1}. {p.titre}
+              </p>
+              <p className="mt-1 text-xs font-bold leading-snug text-slate-600">{p.texte}</p>
+            </li>
+          ))}
+        </ol>
         {/* 22/11 : le Menu du jour a quitté l'accueil pour le tableau de bord du prof ; ici, la séance type. */}
         <Link href="/seances" className="mt-2 inline-flex items-center gap-1 self-start text-sm font-black text-violet-800 underline">
           Voir une séance en classe
@@ -229,7 +285,7 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
               </li>
             </ul>
             {/* ⭐ 22/11/2026 — LE MODÈLE DU 22/11 (note modele-tarifaire-22-11) :
-                Famille 10 €/mois, autant d'enfants qu'on veut, toutes les classes,
+                Famille 10 €/mois (27/11 : Élève 4,95 €, Famille 7,95 € jusqu'à 3 enfants), toutes les classes,
                 sans IA. Fini le « Suivi » à 7,95 €, les aides de Ti Margo comptées
                 et le « gratuit pour commencer ». ⛔ Prix venus de lib/tarifs.ts. */}
             <p className="mt-1.5 text-sm font-black text-sky-800">Vous savez où ils en sont :</p>
@@ -246,7 +302,7 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
               ))}
             </ul>
             <p className="mt-2 text-base font-black text-slate-900">
-              {montant(OFFRE.famille)} par mois, <span className="whitespace-nowrap">tous vos enfants</span>
+              dès {montant(OFFRE.eleve)} par mois, <span className="whitespace-nowrap">du CP à la Terminale</span>
             </p>
             <p className="text-xs font-bold text-slate-600">
               Du CP à la Terminale, un seul compte. Ouverture {OUVERTURE_SUIVI}.
@@ -378,7 +434,7 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
                 (le même que le pied de page, jamais un chiffre tapé). */}
             {/* 21/11, Frédéric : « le chiffre questions répondues en premier ». */}
             <CompteurReponsesCoach chiffre />
-            {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "animations")}
+            {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "vidéos")}
             {visiteurs !== null && chiffre(visiteurs.toLocaleString("fr-FR"), "visiteurs par semaine")}
             {chiffre(EXERCICES.exercices.toLocaleString("fr-FR"), "exercices de maths")}
           </dl>

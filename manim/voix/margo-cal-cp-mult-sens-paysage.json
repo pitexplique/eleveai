@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Trois vélos sont garés. Chaque vélo a deux roues. Combien de roues en tout ?",
+  "01-groupes": "Je vois trois groupes pareils. Deux roues, deux roues, deux roues.",
+  "02-addition": "Je peux ajouter : deux plus deux plus deux, six.",
+  "03-fois": "C'est trois fois deux. Trois fois deux, six roues. Fois veut dire : des groupes pareils.",
+  "04-question": "Question ! Quatre vases, avec trois fleurs dans chaque vase. Quelle écriture ? A : quatre plus trois. B : trois plus trois plus trois. C : trois plus trois plus trois plus trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre vases, alors quatre fois trois. Trois plus trois plus trois plus trois, douze fleurs.",
+  "05-question": "Question ! Deux mains, cinq doigts sur chaque main. Quel calcul ? A : deux plus cinq. B : deux fois cinq. C : cinq fois cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Deux groupes de cinq doigts. Deux fois cinq, c'est cinq plus cinq, dix doigts !",
+  "06-appris": "Quand les groupes sont pareils, je dis fois. Trois fois deux, c'est deux plus deux plus deux.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

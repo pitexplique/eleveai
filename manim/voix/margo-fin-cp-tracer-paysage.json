@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sur mon quadrillage, j'ai commencé un carré. Il manque des côtés !",
+  "01-compter": "Je compte les carreaux d'un côté : un, deux, trois. Trois carreaux.",
+  "02-tracer": "Un carré a ses quatre côtés pareils. Je trace les deux autres côtés, trois carreaux chacun, avec ma règle.",
+  "03-fini": "Mon carré est fini ! Je suis les lignes du quadrillage, et je compte les carreaux.",
+  "04-question": "Question ! Le côté qui manque est en face du côté court. Combien de carreaux ? A : deux carreaux. B : quatre carreaux. C : trois carreaux. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! En face du côté court, un côté pareil : deux carreaux.",
+  "05-question": "Question ! Quelle copie est pareille au modèle ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Ses sommets sont sur les mêmes carreaux que le modèle.",
+  "06-appris": "Je suis les lignes du quadrillage. Je compte les carreaux. Je trace avec ma règle.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

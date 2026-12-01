@@ -1,4 +1,4 @@
-// L'ACCUEIL « COMME UN CEO » (22/11/2026) — maquette sur /accueil/nouvelle.
+// L'ACCUEIL « COMME UN CEO » (22/11/2026) — monté par /accueil depuis le 29/11 (« j'aimais bien l'ancien accueil »), aussi sur /accueil/nouvelle.
 //
 // Frédéric : « refais la page d'accueil comme un CEO » (sa formule du 21/11 pour
 // les encarts Famille et Prof). Le bénéfice d'abord, la preuve ensuite, un appel
@@ -16,7 +16,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Roboto_Slab } from "next/font/google";
-import { ArrowRight, ClipboardList, FileText, PlayCircle, Puzzle, Zap } from "lucide-react";
+import BandeauNoel from "@/components/accueil/BandeauNoel";
+import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
+import TuilesAcces from "@/components/accueil/TuilesAcces";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
 import { toutesLesVideos } from "@/lib/videos/r2";
@@ -65,16 +67,109 @@ const PASTILLE: Record<string, string> = {
   seconde: "2de", premiere: "1re", "premiere-spe": "1re", "terminale-spe": "Tle", stmg: "STMG",
 };
 
-/* Les accès directs (ordre du 21/11), passés en une ligne discrète sous les classes. */
-const ACCES_DIRECTS = [
-  { href: "/enigmes-maths", label: "Slide énigme", Icone: Puzzle, couleur: "text-violet-700" },
-  { href: "/video", label: "Vidéos", Icone: PlayCircle, couleur: "text-rose-600" },
-  { href: "/fiches-exercices", label: "Exercices interactifs", Icone: FileText, couleur: "text-sky-600" },
-  { href: "/automatismes-maths", label: "Automatismes", Icone: Zap, couleur: "text-amber-500" },
-  { href: "/parcours", label: "Évaluez-vous", Icone: ClipboardList, couleur: "text-violet-700" },
-];
+
 
 export default function AccueilCeo() {
+  // PHRASE_ESSAI = « 10 questions offertes chaque jour, sans compte. Les fiches… »
+  const [essai, ...libres] = PHRASE_ESSAI.split(". ");
+
+  return (
+    // ⛔ Fond blanc forcé (23/10, « on voit rien ») : la page garde ses couleurs en mode sombre.
+    <div className="min-h-screen bg-white text-slate-900 [color-scheme:light]">
+      {/* ⛔ La recherche des téléphones (23/10) : l'en-tête masque la sienne sous 640 px. */}
+      <div className="border-b border-slate-200 bg-white px-3 py-2 sm:hidden">
+        <RechercheEntete variante="page" />
+      </div>
+
+      {/* 1. LE BÉNÉFICE, ET UN SEUL APPEL */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-50">
+        <CollinesAccueil sousLaBande className="absolute inset-x-0 bottom-0 h-[150px] w-full sm:h-[200px]" />
+        <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:pb-14 sm:pt-12">
+          <div className="mx-auto flex max-w-4xl items-center justify-center gap-3 sm:gap-6">
+            <Image
+              src="/cahier-vacances/ti-margo-cahier-sac-a-dos.png"
+              alt="Ti Margo, le caméléon des dessins animés d'EleveAI"
+              width={1122}
+              height={1402}
+              priority
+              sizes="160px"
+              className="h-24 w-auto shrink-0 sm:h-36 lg:h-44"
+            />
+            <div className="min-w-0 text-left">
+              <h1 className={`${slab.className} text-[1.7rem] font-bold leading-tight text-teal-800 sm:text-5xl lg:text-6xl`}>
+                {/* 24/11, Frédéric : « On va progresser ensemble en mathématiques chaque jour ? »
+                    → « Progressons ensemble » (il a choisi). */}
+                Progressons ensemble en maths, <span className="whitespace-nowrap text-sky-700">chaque jour.</span>
+              </h1>
+              <p className="mt-3 text-base font-bold text-slate-700 sm:text-xl">
+                {/* 29/11 : tutoiement (« lui », on ne savait pas qui c'était). */}
+                Le coach trouve ce qui te manque et t&apos;entraîne là-dessus, avec les{" "}
+                <span className="text-orange-600">dessins animés de Ti Margo</span>. Du CP à la Terminale.
+              </p>
+            </div>
+          </div>
+
+          {/* 29/11 soir, Frédéric : « avant on avait ça et ça envoyait direct au coach » →
+              le bandeau vert « Le coach : choisis ta classe » remplace « Accéder au coach »
+              et « Choisir ma classe » (ses deux liens du bas font le même travail). */}
+          <CoachChoisisTaClasse className="mx-auto mt-6 max-w-5xl sm:mt-7" />
+          {/* ⭐ 30/11, Frédéric : « les élèves et moi ne voyons pas la ligne notion, exercices,
+              vidéos » (petites pastilles grises, SOUS les vignettes, sous la ligne de flottaison)
+              → de vraies TUILES, juste sous le bandeau du coach : 2 par ligne sur téléphone,
+              4 par ligne sur PC. La notion du jour reste, dessous. */}
+          <TuilesAcces className="mx-auto mt-4 max-w-5xl" />
+          <p className="mt-3 text-center text-sm font-bold text-slate-600">
+            <span className="font-black text-emerald-800">{essai}.</span> {libres.join(". ")}
+          </p>
+
+          {/* ⛔ 30/11, Frédéric : « il faut enlever les vidéos notion du jour sur la page d'accueil »
+              (avis CEO : elles concurrençaient le coach et doublaient la tuile « La notion du jour »).
+              Les 3 vignettes par cycle (29/11) sont retirées ; CYCLES_DU_JOUR aussi. */}
+
+          {/* 2. LA PREUVE, TOUT DE SUITE */}
+          <div className="mt-5 sm:mt-8">
+            <BandeChiffres />
+          </div>
+
+          {/* 🎄 Noël : seulement le petit bandeau du calendrier de l'Avent (s'efface seul après le 6 janvier).
+              29/11, Frédéric doute du fond de nuit étoilée : il n'est plus monté sur l'accueil.
+              29/11 soir (« correctif 4 et 5 ») : SOUS les chiffres, pour que la preuve remonte sur téléphone. */}
+          <BandeauNoel />
+        </div>
+      </section>
+
+      <main className="mx-auto max-w-6xl px-4 pb-16">
+        {/* 3. FAMILLE À GAUCHE, PROF À DROITE */}
+        <section className="mt-10" aria-label="Pour les familles et les professeurs">
+          <EncartsFamilleProf />
+        </section>
+
+        {/* 4. CHOISIS TA CLASSE */}
+        <section id="classes" className="mt-14 scroll-mt-24">
+          <ChoisisTaClasse />
+        </section>
+
+        {/* 5. QUI EST DERRIÈRE — une ligne, sans promesse qu'on ne tient pas. */}
+        <section className="mx-auto mt-14 flex max-w-3xl items-center gap-4 rounded-2xl bg-slate-50 p-4 sm:p-5">
+          <Image
+            src="/images/avatar-frederic-visage.webp"
+            alt="Frédéric"
+            width={96}
+            height={96}
+            className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-teal-200"
+          />
+          <p className="font-bold text-slate-700">
+            Fait par Frédéric, professeur de maths à La Réunion, testé chaque semaine avec ses élèves.
+            <span className="mt-1 block font-normal italic text-slate-500">Epsilon engendre l’infini : un détail peut tout changer.</span>
+          </p>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+/** « Choisis ta classe » : le titre et les cartes (aussi montés par /accueil-2). */
+export function ChoisisTaClasse() {
   const notions = listerToutesLesNotions().filter((n) => n.matiere === "maths");
   const videos = toutesLesVideos().filter((v) => v.vignette);
   const nbVideos = (dossier: string) => videos.filter((v) => v.fichier.split("/")[0] === dossier).length;
@@ -93,149 +188,55 @@ export default function AccueilCeo() {
     };
   }).filter((c) => c.micros > 0);
 
-  // PHRASE_ESSAI = « 10 questions offertes chaque jour, sans compte. Les fiches… »
-  const [essai, ...libres] = PHRASE_ESSAI.split(". ");
-
   return (
-    // ⛔ Fond blanc forcé (23/10, « on voit rien ») : la page garde ses couleurs en mode sombre.
-    <div className="min-h-screen bg-white text-slate-900 [color-scheme:light]">
-      {/* ⛔ La recherche des téléphones (23/10) : l'en-tête masque la sienne sous 640 px. */}
-      <div className="border-b border-slate-200 bg-white px-3 py-2 sm:hidden">
-        <RechercheEntete variante="page" />
-      </div>
-
-      {/* 1. LE BÉNÉFICE, ET UN SEUL APPEL */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-50">
-        <CollinesAccueil className="absolute inset-x-0 bottom-0 h-[150px] w-full sm:h-[200px]" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-8 sm:pb-14 sm:pt-12">
-          <div className="mx-auto flex max-w-4xl items-center justify-center gap-3 sm:gap-6">
-            <Image
-              src="/cahier-vacances/ti-margo-cahier-sac-a-dos.png"
-              alt="Ti Margo, le caméléon des dessins animés d'EleveAI"
-              width={1122}
-              height={1402}
-              priority
-              sizes="160px"
-              className="h-24 w-auto shrink-0 sm:h-36 lg:h-44"
-            />
-            <div className="min-w-0 text-left">
-              <h1 className={`${slab.className} text-[1.7rem] font-bold leading-tight text-teal-800 sm:text-5xl lg:text-6xl`}>
-                Votre enfant progresse en maths, <span className="whitespace-nowrap text-sky-700">chaque jour.</span>
-              </h1>
-              <p className="mt-3 text-base font-bold text-slate-700 sm:text-xl">
-                Le coach trouve ce qui lui manque et l&apos;entraîne là-dessus, avec les{" "}
-                <span className="text-orange-600">dessins animés de Ti Margo</span>. Du CP à la Terminale.
-              </p>
+    <>
+    {/* 29/11 soir (« oui, les 3 ») : le bandeau vert du haut fait déjà choisir la classe ;
+        son lien « Tout ce qu'il y a dans ma classe ↓ » arrive ici → même mots, plus de doublon. */}
+    <h2 className="text-center text-3xl font-black sm:text-4xl">Tout ce qu&apos;il y a dans ta classe</h2>
+    <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {cartes.map((c) => {
+        const t = CYCLE[cycleDe(c.slug)];
+        return (
+          <div key={c.slug} className={`relative rounded-lg border ${t.bord} bg-white px-5 pb-4 pt-5`}>
+            <div className="flex items-center gap-3">
+              <span className={`flex h-11 min-w-11 items-center justify-center rounded-full px-2 text-sm font-black ${t.pastille}`}>
+                {PASTILLE[c.slug] ?? c.label}
+              </span>
+              <Link href={`/coach-ia/maths?classe=${c.slug}&from=accueil`} className={`text-2xl font-black hover:underline ${t.titre}`}>
+                {c.label}
+              </Link>
+            </div>
+            <p className="mt-3 min-h-[3rem] text-slate-700">{c.apercu.join(", ")}, et plus.</p>
+            <div className="mt-3 grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-1 whitespace-nowrap border-t border-slate-200 pt-3 text-sm font-bold">
+              <Link href={`/coach-ia/maths?classe=${c.slug}&from=accueil`} className="text-sky-700 hover:underline">
+                S&apos;entraîner ›
+              </Link>
+              {c.videos > 0 && (
+                <>
+                  <Link href={`/video?classe=${DOSSIER_VIDEO[c.slug] ?? c.slug}`} className="text-sky-700 hover:underline">
+                    {c.videos} vidéos ›
+                  </Link>
+                </>
+              )}
+              {c.exercices > 0 && (
+                <>
+                  <Link href={`/fiches-exercices?classe=maths-${c.slug}`} className="text-sky-700 hover:underline">
+                    {c.exercices.toLocaleString("fr-FR")} exercices interactifs ›
+                  </Link>
+                </>
+              )}
+              {c.enigmes > 0 && (
+                <>
+                  <Link href={`/enigmes-maths/${c.slug}`} className="text-sky-700 hover:underline">
+                    {c.enigmes} énigmes ›
+                  </Link>
+                </>
+              )}
             </div>
           </div>
-
-          <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <Link
-              href="/coach-ia/maths"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal-700 px-9 py-4 text-xl font-black text-white shadow-lg hover:bg-teal-800 sm:w-auto"
-            >
-              {/* 23/11, Frédéric : « remplace essayer gratuitement par Accéder aux coachs
-                  ou trouve une autre formule ». */}
-              Accéder au coach <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Link>
-            <Link
-              href="#classes"
-              className="inline-flex w-full items-center justify-center rounded-full bg-white px-7 py-4 text-lg font-black text-teal-800 shadow ring-2 ring-teal-600 hover:bg-teal-50 sm:w-auto"
-            >
-              Choisir ma classe
-            </Link>
-          </div>
-          <p className="mt-3 text-center text-sm font-bold text-slate-600">
-            <span className="font-black text-emerald-800">{essai}.</span> {libres.join(". ")}
-          </p>
-
-          {/* 2. LA PREUVE, TOUT DE SUITE */}
-          <div className="mt-8">
-            <BandeChiffres />
-          </div>
-        </div>
-      </section>
-
-      <main className="mx-auto max-w-6xl px-4 pb-16">
-        {/* 3. FAMILLE À GAUCHE, PROF À DROITE */}
-        <section className="mt-10" aria-label="Pour les familles et les professeurs">
-          <EncartsFamilleProf />
-        </section>
-
-        {/* 4. CHOISIS TA CLASSE */}
-        <section id="classes" className="mt-14 scroll-mt-24">
-          {/* 22/11, Frédéric : « mets les chips avant Choisis ta classe ». */}
-          <p className="text-center text-sm font-bold text-slate-500">Va directement à :</p>
-          <div className="mb-10 mt-2 flex flex-wrap justify-center gap-2">
-            {ACCES_DIRECTS.map(({ href, label, Icone, couleur }) => (
-              <Link key={href} href={href} className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-slate-800 shadow-sm ring-1 ring-slate-200 hover:ring-teal-400">
-                <Icone className={`h-4 w-4 ${couleur}`} aria-hidden />
-                {label}
-              </Link>
-            ))}
-          </div>
-          <h2 className="text-center text-3xl font-black sm:text-4xl">Choisis ta classe</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {cartes.map((c) => {
-              const t = CYCLE[cycleDe(c.slug)];
-              return (
-                <div key={c.slug} className={`relative rounded-lg border ${t.bord} bg-white px-5 pb-4 pt-5`}>
-                  <div className="flex items-center gap-3">
-                    <span className={`flex h-11 min-w-11 items-center justify-center rounded-full px-2 text-sm font-black ${t.pastille}`}>
-                      {PASTILLE[c.slug] ?? c.label}
-                    </span>
-                    <Link href={`/coach-ia/maths?classe=${c.slug}`} className={`text-2xl font-black hover:underline ${t.titre}`}>
-                      {c.label}
-                    </Link>
-                  </div>
-                  <p className="mt-3 min-h-[3rem] text-slate-700">{c.apercu.join(", ")}, et plus.</p>
-                  <div className="mt-3 grid grid-cols-[auto_auto] justify-between gap-x-3 gap-y-1 whitespace-nowrap border-t border-slate-200 pt-3 text-sm font-bold">
-                    <Link href={`/coach-ia/maths?classe=${c.slug}`} className="text-sky-700 hover:underline">
-                      S&apos;entraîner ›
-                    </Link>
-                    {c.videos > 0 && (
-                      <>
-                        <Link href={`/video?classe=${DOSSIER_VIDEO[c.slug] ?? c.slug}`} className="text-sky-700 hover:underline">
-                          {c.videos} vidéos ›
-                        </Link>
-                      </>
-                    )}
-                    {c.exercices > 0 && (
-                      <>
-                        <Link href={`/fiches-exercices?classe=maths-${c.slug}`} className="text-sky-700 hover:underline">
-                          {c.exercices.toLocaleString("fr-FR")} exercices interactifs ›
-                        </Link>
-                      </>
-                    )}
-                    {c.enigmes > 0 && (
-                      <>
-                        <Link href={`/enigmes-maths/${c.slug}`} className="text-sky-700 hover:underline">
-                          {c.enigmes} énigmes ›
-                        </Link>
-                      </>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-        </section>
-
-        {/* 5. QUI EST DERRIÈRE — une ligne, sans promesse qu'on ne tient pas. */}
-        <section className="mx-auto mt-14 flex max-w-3xl items-center gap-4 rounded-2xl bg-slate-50 p-4 sm:p-5">
-          <Image
-            src="/images/avatar-frederic-visage.webp"
-            alt="Frédéric"
-            width={96}
-            height={96}
-            className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-teal-200"
-          />
-          <p className="font-bold text-slate-700">
-            Fait par Frédéric, professeur de maths à La Réunion. Il le corrige chaque semaine avec ses élèves.
-          </p>
-        </section>
-      </main>
+        );
+      })}
     </div>
+    </>
   );
 }

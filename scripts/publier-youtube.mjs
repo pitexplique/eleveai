@@ -595,12 +595,16 @@ function playlistsDe(v, m) {
   if (v.film) return ["Animation 3D maths"]; // nom donné par Frédéric, 06/11
   if (/^cp/.test(k) && v.serie === "La belle écriture") return ["La belle écriture pour les droitiers"];
   const par = {
+    // 28/11 : premiers dessins animés CP envoyés par l'API (Ti Margo, problèmes) : sans cette ligne, ils partaient dans « Maths seconde ».
+    cp: ["Maths CP"], ce1: ["Maths CE1"], ce2: ["Maths CE2"],
     cm1: ["Maths CM1"], cm2: ["Maths CM2"],
     "6e": ["Maths 6e", CRPE], "5e": ["Maths 5e", CRPE], "4e": ["Maths 4e", CRPE], "3e": ["Maths 3e", CRPE],
     seconde: ["Maths seconde"],
     premiere: ["Maths 1re et STMG"], "premiere-commun": ["Maths 1re et STMG"], stmg: ["Maths 1re et STMG"],
     "premiere-spe": ["Maths Première spécialité"],
     terminale: ["Maths terminale spé"], "terminale-spe": ["Maths terminale spé"],
+    // 25/11 : les annonces pour les futurs professeurs des écoles (stage CRPE).
+    crpe: [CRPE],
     bases: ["LES BASES"], actu: ["Les maths en vrai"], "maths-en-vrai": ["Les maths en vrai"], "974": ["Les maths en vrai"],
   };
   // 06/11 : la vidéo sert aussi une classe voisine (`aussi`, ou une jumelle qui

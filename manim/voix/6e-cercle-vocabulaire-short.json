@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je dessine une pizza géante de 30 centimètres de diamètre. J'écarte mon compas de 30 centimètres !",
+  "01-tracer": "Je tourne… Oh là là, elle déborde de la feuille !",
+  "02-question": "Question ! Pour un cercle de 30 centimètres de diamètre, de combien écarter le compas ? A : 15 centimètres. B : 30 centimètres. C : 60 centimètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Le compas s'écarte du rayon, la moitié du diamètre : 30 divisé par 2, 15 centimètres.",
+  "03-ouf": "15 centimètres… Une pizza parfaite, et elle tient sur la feuille !",
+  "04-commentaire": "À toi : un cercle a un rayon de 7 centimètres. Combien mesure son diamètre ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

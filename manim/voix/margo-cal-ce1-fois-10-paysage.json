@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! J'aide à l'épicerie. Chaque carton contient dix bouteilles. J'ai six cartons. Combien de bouteilles ?",
+  "01-six-dizaines": "Six fois dix : six paquets de dix. Six dizaines ! Soixante bouteilles.",
+  "02-tableau": "Et vingt-trois fois dix ? Chaque unité devient une dizaine. Chaque dizaine devient une centaine.",
+  "03-resultat": "Deux dizaines deviennent deux centaines. Trois unités deviennent trois dizaines. Vingt-trois fois dix, deux cent trente.",
+  "04-question": "Question ! Huit fois dix ? A : quatre-vingts. B : huit cents. C : dix-huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Huit unités deviennent huit dizaines. Huit fois dix, quatre-vingts !",
+  "05-question": "Question ! Quarante-cinq fois dix ? A : quatre cent cinq. B : cinquante-cinq. C : quatre cent cinquante. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Quatre dizaines deviennent quatre centaines. Cinq unités deviennent cinq dizaines. Quatre cent cinquante !",
+  "06-appris": "Fois dix : chaque unité devient une dizaine. Chaque dizaine devient une centaine. Vingt-trois fois dix, deux cent trente.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

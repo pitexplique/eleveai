@@ -1,0 +1,10 @@
+{
+  "00-nolan": "Regardez bien : je lance le dé, et je fais six. C'est certain !",
+  "01-quoi": "Quoi ?! Deux ?!",
+  "02-margo": "Raté, Nolan ! Lancer un dé, c'est une expérience aléatoire : on ne peut pas prévoir le résultat. Les issues possibles : un, deux, trois, quatre, cinq, six. Obtenir six, c'est possible, mais pas certain !",
+  "03-question": "Question ! Quel événement est certain ? A : obtenir un nombre plus petit que sept. B : obtenir six. C : obtenir sept. Mets pause, et choisis !",
+  "03b-reponse": "Réponse A ! Toutes les issues, de un à six, sont plus petites que sept : c'est certain. Obtenir sept, c'est impossible !",
+  "04-declic": "Ah ! Certain, possible, impossible… J'ai compris !",
+  "05-commentaire": "À toi : avec ce dé, l'événement « obtenir un nombre pair », combien a-t-il d'issues ? Réponds en commentaire !",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

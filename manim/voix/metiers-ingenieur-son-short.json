@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je suis Théo, ingénieur du son. Ce soir, concert. Une enceinte envoie quatre-vingt-dix décibels au premier rang. J'en ajoute une deuxième, identique. Cent quatre-vingts décibels ?",
+  "01-calcul": "Non ! Le niveau sonore se calcule avec le logarithme décimal : L égale dix fois log de I sur I zéro. Deux enceintes, c'est une intensité multipliée par deux. Le niveau augmente de dix fois log de deux.",
+  "02-question": "Question ! Dix fois log de deux vaut environ… A : vingt décibels. B : zéro virgule trois décibel. C : trois décibels. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Log de deux vaut environ zéro virgule trois ; fois dix : environ trois décibels. Deux enceintes : quatre-vingt-treize décibels, pas cent quatre-vingts ! Le logarithme change une multiplication en addition.",
+  "03-metier": "Ingénieur du son : un BTS audiovisuel ou une école de son, et on règle des concerts, des films, des jeux vidéo. Sans abîmer les oreilles du public.",
+  "04-commentaire": "À toi : dix enceintes identiques, à quatre-vingt-dix décibels chacune. Quel niveau en tout ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon robot compte jusqu'à mille. Neuf cent quatre-vingt-dix-sept, neuf cent quatre-vingt-dix-huit, neuf cent quatre-vingt-dix-neuf… Il bloque !",
+  "01-question": "Question ! Aide le robot. Quel nombre vient après neuf cent quatre-vingt-dix-neuf ? A : neuf cent quatre-vingt-dix. B : mille. C : neuf cent dix. Mets pause, et choisis !",
+  "01b-reponse": "Réponse B ! Un de plus que neuf cent quatre-vingt-dix-neuf : mille. Le robot danse !",
+  "02-commentaire": "À toi : cinq cent deux, cinq cent un, cinq cents… Et après ? Réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

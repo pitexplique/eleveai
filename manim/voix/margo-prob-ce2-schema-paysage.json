@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis chez Léna, qui fait de la confiture. Elle a rempli cent quatre-vingts pots : abricot, fraise et prune. Soixante d'abricot, cinquante de fraise. Combien de pots de prune ?",
+  "01-barre": "Je fais un schéma. Une grande barre : le tout, cent quatre-vingts pots.",
+  "02-parts": "En dessous, trois parts : soixante, cinquante, et un point d'interrogation.",
+  "03-calcul": "J'ajoute les parts connues. Soixante plus cinquante, cent dix. Puis cent quatre-vingts moins cent dix, soixante-dix pots de prune.",
+  "04-question": "Question ! Léna remplit trois cartons de quarante pots. Combien de pots ? Le schéma : trois parts pareilles de quarante. Quel calcul ? A : quarante plus trois. B : quarante moins trois. C : trois fois quarante. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Trois parts pareilles : je multiplie. Trois fois quarante, cent vingt pots.",
+  "05-question": "Question ! Léna a cent pots. Elle en vend soixante-cinq. Combien lui en reste-t-il ? Où je mets le point d'interrogation ? A : sur une part. B : sur le tout. C : nulle part. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Le tout, cent, je le connais. Je cherche une part. Cent moins soixante-cinq, trente-cinq pots.",
+  "06-appris": "Le tout en haut, les parts en dessous. Le point d'interrogation me dit quoi chercher. Des parts pareilles ? Je multiplie.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

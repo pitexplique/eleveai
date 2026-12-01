@@ -101,6 +101,13 @@
 // 👉 LE CONTENU VIT DANS ./AccueilCeo.tsx. Le Menu du jour est parti dans
 // /dashboard-prof. RETOUR ARRIÈRE = UNE LIGNE : `<AccueilSuivi offresFamille
 // compteur="barre" />` (le fichier reste sur le disque, avec son import).
+// ☁️ 24/11/2026 — BASCULE vers l'accueil en NUAGE (Frédéric : « Oui, bascule »).
+// RETOUR ARRIÈRE : `import AccueilCeo from "./AccueilCeo";` et
+// `return <AccueilCeo />;` plus bas (l'accueil CEO reste sur /accueil/nouvelle).
+// ⭐ 29/11/2026 — RETOUR AU CEO. Frédéric : « j'aimais bien l'ancien accueil »,
+// « réfléchis en tant que CEO ». Tous les accès montent sous les deux boutons ;
+// plus de nuit de Noël (seulement le bandeau de l'Avent). Le nuage reste sur
+// /accueil-2. RETOUR ARRIÈRE : importer ./AccueilNuage et `return <AccueilNuage />;`.
 import AccueilCeo from "./AccueilCeo";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import AccueilSuivi from "./AccueilSuivi";

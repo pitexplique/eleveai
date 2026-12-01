@@ -1,0 +1,16 @@
+{
+  "00-garde": "Problèmes de médiatrice. Le milieu d'une corde, et le centre perdu d'un cercle.",
+  "01-situation": "Voici Camille. Elle est archéologue. Elle trouve un morceau d'assiette ronde, très ancienne. Pour dessiner l'assiette entière, il lui faut son centre.",
+  "02-corde": "Une corde est un segment qui joint deux points du cercle, P et Q. Le centre O est à la même distance de P et de Q : ce sont deux rayons. Donc O est sur la médiatrice de la corde P Q.",
+  "03-milieu": "Si on connaît le centre, on trace à l'équerre la perpendiculaire à P Q qui passe par O. C'est la médiatrice : elle coupe la corde en son milieu.",
+  "04-centre": "Si le centre est perdu, on prend 3 points du bord : A, B et C. On trace la médiatrice de A B, puis celle de B C. Le centre est là où elles se croisent.",
+  "05-question": "Question ! P Q est une corde d'un cercle de centre O. Pourquoi O est-il sur la médiatrice de P Q ? A : parce que O est sur la corde. B : parce que O P égale O Q : deux rayons. C : parce que P Q est un diamètre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. O P et O Q sont deux rayons : ils ont la même longueur. O est à égale distance de P et de Q, donc sur la médiatrice.",
+  "06-piege": "Attention au piège ! Une seule médiatrice ne suffit pas. Le centre est sur cette droite, mais où ? Il faut une deuxième médiatrice pour le trouver.",
+  "07-question": "Question ! Pour retrouver le centre perdu d'un cercle, combien de médiatrices de cordes faut-il tracer, au minimum ? A : une. B : trois. C : deux. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Deux médiatrices suffisent : elles se croisent en un seul point, le centre.",
+  "08-defi": "À toi de jouer ! Camille trace deux médiatrices de cordes. Elles se croisent en O. Elle mesure O A égale 12 centimètres, avec A sur le bord. Quel était le diamètre de l'assiette ? Mets pause, et cherche !",
+  "08b-correction": "Correction. O est le centre, et A est sur le bord : O A est un rayon, 12 centimètres. Le diamètre vaut deux rayons : 12 plus 12, 24 centimètres.",
+  "09-finale": "Ce que tu as appris. Le centre d'un cercle est sur la médiatrice de chaque corde. Avec le centre et l'équerre, on trouve le milieu d'une corde. Sans le centre, on trace deux médiatrices : elles se croisent au centre.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

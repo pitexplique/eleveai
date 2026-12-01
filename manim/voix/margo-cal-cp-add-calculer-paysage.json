@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je ramasse des coquillages. Dans mon seau, six. J'en trouve encore trois. Combien en ai-je ?",
+  "01-grand": "Pour calculer six plus trois, je garde le grand nombre dans ma tête : six.",
+  "02-avance": "Puis j'avance de trois : sept, huit, neuf.",
+  "03-resultat": "Six plus trois égale neuf. Neuf coquillages !",
+  "04-question": "Question ! Un chat a deux pelotes de laine. On lui en donne sept. Combien de pelotes ? A : cinq. B : neuf. C : huit. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Je pars du grand nombre, sept. J'avance de deux : huit, neuf. Neuf pelotes !",
+  "05-question": "Question ! Cinq voitures rouges et quatre voitures bleues. Combien de voitures ? A : huit. B : un. C : neuf. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Je pars de cinq. J'avance de quatre : six, sept, huit, neuf. Neuf voitures !",
+  "06-appris": "Je pars du grand nombre. J'avance du petit nombre, un par un. Je dis le dernier nombre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

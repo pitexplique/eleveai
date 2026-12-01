@@ -1,0 +1,9 @@
+{
+  "00-accroche": "J'ai trouvé une vieille roue cassée. Je trace la médiatrice d'une corde. Le centre, c'est le milieu de ma droite !",
+  "01-chercher": "Je pose le compas là… Le cercle ne colle pas du tout !",
+  "02-question": "Question ! Avec une seule médiatrice de corde, peut-on trouver le centre ? A : non, il faut une deuxième médiatrice. B : oui, au milieu de la droite. C : oui, sur la corde. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Le centre est sur la médiatrice, mais on ne sait pas où. Une deuxième médiatrice la croise pile au centre.",
+  "03-ouf": "Deux cordes, deux médiatrices… Elles se croisent ici. Le cercle colle parfaitement !",
+  "04-commentaire": "À toi : le centre est à 30 centimètres du bord de la roue. Quel est son diamètre ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

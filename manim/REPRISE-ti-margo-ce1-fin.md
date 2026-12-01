@@ -1,0 +1,57 @@
+# REPRISE — Ti Margo, FIN DU CE1 (90 micros, 180 vidéos), par lots — commencé le 30/11/2026
+
+Décision du 30/11 (mémoire `priorite-poste1-cp-6e.md`) : le poste 1 finit toutes les micros du CP à la 6e en dessin animé Ti Margo. Pas de planche manga.
+Inventaire : `node scripts/inventaire-videos-cm-college.cjs ce1` → 147 micros, 57 finies, 90 sans paysage ni short.
+Déjà branchés (ne pas refaire) : calcul CE1, multiplication CE1, suites CE1, problèmes CE1.
+Modèles : `REPRISE-ti-margo-problemes-ce1-ce2.md`, `REPRISE-ti-margo-ce1-calcul.md`, mémoire `serie-calcul-ce1-ti-margo.md`.
+
+## Les lots
+| Lot | Domaine | Micros | Nb | Script | Séries | Dates YouTube |
+|---|---|---|---|---|---|---|
+| 1 | Nombres entiers ≤ 1 000 | `ce1_entier_*` | 13 | `SCRIPTS-ti-margo-ce1-nombres.md` | `margo-ent-ce1[-paysage]` | 30/12/2027 → 11/01/2028 (réservé) |
+| 2 | Fractions | `ce1_fraction_*` | 13 | `SCRIPTS-ti-margo-ce1-fractions.md` | `margo-fra-ce1[-paysage]` | 22/01 → 03/02/2028 (réservé ; 12/01 → 21/01 = 6e fin) |
+| 3 | Longueurs + masses | `ce1_longueur_*`, `ce1_masse_soupeser`, `ce1_masse_comparer` | 11 | | | |
+| 4 | Durées + ordinaux | `ce1_duree_*`, `ce1_ordinal_*` | 13 | | | |
+| 5 | Repérage + droites et segments | `ce1_espace_*`, `ce1_reperage_*`, `ce1_droite_*` | 13 | | | |
+| 6 | Figures planes et angles | `ce1_figure_*`, `ce1_angle_*` | 10 | | | |
+| 7 | Solides + algorithmique | `ce1_solide_*`, `ce1_algo_*` | 10 | | | |
+| 8 | Données | `ce1_donnees_*` | 7 | | | |
+
+Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/dates-youtube-reservees.md` AVANT de brancher
+(le CP fin a pris 02/12 → 29/12/2027 le 30/11 ; d'autres séries peuvent réserver entre deux lots : relire le fichier à chaque lot).
+
+## La chaîne (par lot), comme pour les problèmes CE1-CE2
+1. Voix dans `manim/SCRIPTS-ti-margo-ce1-<domaine>.md` → collées EN ENTIER à Frédéric → STOP jusqu'à son « go ».
+2. JSON `manim/voix/margo-<abr>-ce1-<ep>-{paysage,short}.json` (adapter `side-session-notes/local_fff498f8-…/prob/md2json.py`),
+   WAV : `powershell -NoProfile -File scripts/generer-voix.ps1 -Fichier <json> -Debit -6`, instants `python scripts/ti-margo-cues.py <série> <ep>`.
+3. Socle commité PAR CHEMIN (JSON, WAV, cues, séries `films/<série>.json`, dessins communs).
+4. Filles par paquets (4-6 micros chacune), relève à 65-70 % de contexte ; consignes et état dans `side-session-notes/local_fff498f8-…/ce1-fin/`.
+5. HD : UNE à la fois sur tout le poste, sous le verrou noclobber `side-session-notes/local_b3fb1aff-…/hd-verrou.txt` ; rien sous 2,5 Go libres.
+   Relecture image par image (compteur visible, rien de rogné), miniatures gabarit A des shorts.
+6. Branchement : vignettes, R2 `ce1/maths/ti-margo/<num>-ce1-<ep>/`, manifeste + videos-r2 + bilans en « index = HEAD + nos clés »,
+   puis `node scripts/brancher-videos-coach.mjs --ecrire --id …` (notion_ressources). Prévenir le chef d'orchestre (local_fff498f8).
+7. Pendant le rendu d'un lot, écrire les voix du suivant.
+
+## État
+- [x] 30/11 : inventaire, 8 lots définis, voix du lot 1 écrites (39 questions : 13 A / 13 B / 13 C, vérifié par script), SOUMISES à Frédéric.
+  Plage YouTube du lot 1 réservée : 30/12/2027 → 11/01/2028. ⛔ Aucun WAV ni rendu avant son « go ».
+- [x] 30/11 : lot 1 « go » de Frédéric. Socle 9298e9402 (26 JSON, 195 WAV, instants, séries `margo-ent-ce1[-paysage]`).
+  Notes, consignes, durées, hd.sh, md2json-ent.py : `side-session-notes/local_fff498f8-…/ce1-fin/`.
+- [ ] Lot 1 : trois filles (01-04, 05-08, 09-13) PROPOSÉES en cartes (l'app refusait de les lancer : 5 sessions déjà au travail) :
+  task_023e36f3, task_fb7ab6b0, task_56e03439 → Frédéric les lance d'un clic, ou la mère `start_session` avec `proposal_id`.
+  ↳ 30/11 16 h : filles 01-04 (local_7c5688f0) et 05-08 (local_3187c942) AU TRAVAIL ; 09-13 (local_12c365a3) EN PAUSE (2 filles au plus),
+    à relancer quand l'une des deux a fini. Mère relevée : local_38684568. Branchement préparé dans `ce1-fin/branchement/`
+    (lire_script, extraire, instants, entrees, brancher, finir : copie adaptée de `prob/branchement/` ; R2 `ce1/maths/ti-margo/<num>-ce1-<ep>/`, notion `nombre_entier`).
+  Avancement : `ce1-fin/filles-etat-lot1.md`. Puis branchement (recette `prob/reprise-mere.md` § Branchement, scripts `prob/branchement/`).
+- [x] 01/12 04 h : LOT 1 FINI ET BRANCHÉ. 26/26 HD relues (correctifs 19f666fb0, eb8c9d82b, b778f6703, ecfcb7439, HD refaites et relues ;
+  13 défi a8bbfe261 par la relève 09-13). Gabarit A des 13 shorts, 26 vignettes, R2 `ce1/maths/ti-margo/01-ce1-denombrer` → `13-ce1-defi`
+  (78 fichiers, `rclone check` sans différence). Manifeste + videos-r2 + bilans + grille : 26 clés `margo-ent-ce1-<ep>[-short]`, dates 30/12/2027 → 11/01/2028.
+  Coach : 26 lignes notion_ressources (`brancher-videos-coach.mjs --ecrire`). Rien poussé.
+- [x] 30/11 : voix du lot 2 (fractions, 13 micros, 13 A / 13 B / 13 C) écrites, SOUMISES à Frédéric. ⛔ Aucun WAV avant son « go ».
+  Ensuite : adapter `ce1-fin/md2json-ent.py` (script fractions, préfixe `margo-fra-ce1`), voix.sh, séries, socle, filles.
+- [x] 01/12 : lot 2 « go » de Frédéric. Socle (26 JSON, 195 WAV ignorés, instants, séries `margo-fra-ce1[-paysage]`, sorties `manim/sorties/margo-fra/`,
+  dessins communs `films/margo-dessins-ce1-fractions.js` : fractionE EMPILÉE, disquePartsE, bandePartsE, grillePartsE).
+  Outils : `ce1-fin/md2json-fra.py`, `voix-fra.sh`, `durees-wav-fra.json`, `consignes-filles-lot2.md` ; avancement `filles-etat-lot2.md`.
+- [ ] Lot 2 : deux filles (01-06, 07-13), puis relecture des HD et branchement (copie de `ce1-fin/branchement/`, notion `fraction`, dates 22/01 → 03/02/2028).
+
+⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.

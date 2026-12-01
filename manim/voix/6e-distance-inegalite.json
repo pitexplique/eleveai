@@ -1,0 +1,16 @@
+{
+  "00-garde": "Le plus court chemin. Pourquoi la ligne droite gagne toujours.",
+  "01-situation": "Voici Malik. Il est livreur à vélo. Il part du point A et livre au point B. Passer par le point C, c'est plus court ou plus long ?",
+  "02-detour": "En ligne droite, A B égale 5 kilomètres. Par C : A C égale 3 kilomètres, puis C B égale 4 kilomètres. 3 plus 4, 7 kilomètres. Le détour est plus long.",
+  "03-regle": "Pour n'importe quel point C, A C plus C B est plus grand que A B, ou égal. Le segment A B est le plus court chemin.",
+  "04-egalite": "Et quand est-ce égal ? A C plus C B égale A B seulement si C est sur le segment A B. Alors, il n'y a aucun détour.",
+  "05-question": "Question ! A C égale 5 centimètres, C B égale 7 centimètres, et A B égale 12 centimètres. Où est le point C ? A : hors du segment A B. B : sur le segment A B. C : impossible à dire. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. 5 plus 7 égale 12 : A C plus C B égale A B. Donc C est sur le segment.",
+  "06-piege": "Attention au piège ! A C égale 5 centimètres, C B égale 7 centimètres, mais A B égale 10 centimètres. 5 plus 7, 12 : ce n'est pas 10. Donc C n'est pas sur le segment : il fait un détour.",
+  "07-question": "Question ! En ligne droite, de A à B, il y a 6 kilomètres. Par C, Malik fait 4 kilomètres, puis 5 kilomètres. Combien de kilomètres en plus ? A : 9 kilomètres. B : 1 kilomètre. C : 3 kilomètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Par C : 4 plus 5, 9 kilomètres. 9 moins 6, 3 kilomètres en plus.",
+  "08-defi": "À toi de jouer ! A C égale 2 kilomètres et C B égale 3 kilomètres. Malik dit : A B égale 6 kilomètres. Est-ce possible ? Mets pause, et cherche !",
+  "08b-correction": "Correction. A B est le plus court chemin : il ne peut pas dépasser A C plus C B. 2 plus 3, 5 kilomètres. A B égale 6, c'est impossible.",
+  "09-finale": "Ce que tu as appris. A C plus C B est toujours plus grand que A B, ou égal. C'est égal seulement si C est sur le segment A B. La ligne droite est le plus court chemin.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

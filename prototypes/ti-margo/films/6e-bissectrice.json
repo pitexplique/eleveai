@@ -1,0 +1,7 @@
+{
+  "voix": "6e-bissectrice-{ep}-short",
+  "sons": "public/sons/6e-bissectrice-{ep}-short",
+  "sortie": "manim/sorties/6e/maths/bissectrice/{num}-{ep}",
+  "nom": "eleveai-maths-6e-bissectrice-{ep}-short",
+  "episodes": { "definition": "01", "construire": "02", "probleme": "03", "defi": "04" }
+}

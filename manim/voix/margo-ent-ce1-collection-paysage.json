@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis chez Yasmine, la fleuriste. Une cliente veut quarante-six roses. Comment les préparer, sans se tromper ?",
+  "01-chiffres": "Je lis le nombre. Le quatre, ce sont quatre dizaines : quatre bouquets de dix. Le six, ce sont six roses seules.",
+  "02-construire": "Quatre bouquets de dix : quarante. Et six roses : quarante-six. C'est prêt !",
+  "03-centaine": "Pour cent trente-deux roses ? Un grand seau de cent, trois bouquets de dix, et deux roses seules.",
+  "04-question": "Question ! Pour soixante-quinze tulipes, que faut-il ? A : cinq bouquets de dix, et sept tulipes. B : soixante-quinze bouquets. C : sept bouquets de dix, et cinq tulipes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Sept dizaines, cinq unités. Sept bouquets de dix, et cinq tulipes : soixante-quinze.",
+  "05-question": "Question ! Yasmine veut soixante marguerites. Elle a déjà quatre bouquets de dix. Combien de bouquets de dix lui manque-t-il ? A : deux. B : dix. C : six. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Soixante, c'est six bouquets de dix. Elle en a quatre : il en manque deux.",
+  "06-appris": "Pour préparer une collection, je lis les chiffres. Les dizaines disent combien de paquets de dix. Les unités disent combien d'objets seuls.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

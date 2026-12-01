@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! J'aide le fleuriste. Il fait des bouquets de cinq roses. Il fait quatre bouquets. Combien de roses ?",
+  "01-paquets": "Quatre bouquets de cinq roses : c'est quatre fois cinq. Cinq, dix, quinze, vingt.",
+  "02-table": "Quatre fois cinq égale vingt. C'est la table de cinq.",
+  "03-deux-sens": "Dans l'autre sens : cinq fois quatre, vingt aussi. Et dans vingt, combien de fois cinq ? Quatre fois.",
+  "04-question": "Question ! Un tricycle a trois roues. Combien de roues pour six tricycles ? A : neuf. B : dix-huit. C : quinze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Six fois trois. Trois, six, neuf, douze, quinze, dix-huit. Dix-huit roues !",
+  "05-question": "Question ! Quatre fois combien égale vingt-huit ? A : sept. B : six. C : vingt-quatre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! La table de quatre : quatre, huit, douze, seize, vingt, vingt-quatre, vingt-huit. Sept fois. Quatre fois sept, vingt-huit !",
+  "06-appris": "Quatre fois cinq, c'est cinq plus cinq plus cinq plus cinq. Je récite mes tables. Et quatre fois cinq, c'est pareil que cinq fois quatre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

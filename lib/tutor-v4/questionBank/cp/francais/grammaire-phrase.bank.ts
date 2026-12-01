@@ -32,6 +32,17 @@
 
 import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
 
+
+/** ⛔ 28/11/2026 — « comment est le fleur », « le letchis » : l'énoncé mettait
+ *  « le » devant tous les noms. L'article suit désormais le nom de la phrase. */
+function leNom(det: string, nom: string): string {
+  const d = det.toLowerCase();
+  const pluriel = ["les", "des", "ces", "mes", "tes", "ses", "nos", "vos", "leurs"].includes(d) || /[sx]$/.test(nom) && !["la", "le", "un", "une", "ma", "ta", "sa", "mon", "ton", "son"].includes(d);
+  if (pluriel) return `sont les ${nom}`;
+  if (/^[aeéèêiîoôuh]/i.test(nom)) return `est l'${nom}`;
+  return ["la", "une", "ma", "ta", "sa", "cette"].includes(d) ? `est la ${nom}` : `est le ${nom}`;
+}
+
 function randomChoice<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)];
 }
@@ -757,7 +768,7 @@ export const grammairePhraseBank: TutorBankItemV4[] = [
     generate: () => {
       const p = randomChoice(PHRASES);
       return {
-        text: `Dans « ${p.phrase} », quel mot dit COMMENT est le ${p.nom} ?`,
+        text: `Dans « ${p.phrase} », quel mot dit COMMENT ${leNom(p.det, p.nom)} ?`,
         format: "qcm" as const,
         choices: makeChoices(p.adj, [p.det, p.nom, p.verbe]),
         expected: [p.adj],
@@ -1001,7 +1012,7 @@ export const grammairePhraseBank: TutorBankItemV4[] = [
       const mots = p.phrase.replace(/\.$/, "").split(" ");
       const premier = mots[0];
       return {
-        text: `Ces mots forment une phrase, mais ils sont mal rangés :\n\n${shuffle(mots).map((m) => `« ${m} »`).join(", ")}\n\nQuel mot se place en premier ?`,
+        text: `Ces mots forment une phrase, mais ils sont mal rangés :\n\n${shuffle(mots).map((m) => `« ${m} »`).join(", ")}.\n\nQuel mot se place en premier ?`,
         format: "qcm" as const,
         choices: shuffle(mots),
         expected: [premier],

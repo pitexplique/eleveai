@@ -1,0 +1,11 @@
+{
+  "00-accroche": "Salut ! Mes temps au cent mètres : quinze virgule deux secondes, quatorze virgule huit, quatorze virgule cinq. Je progresse !",
+  "01-decroissante": "Les temps descendent : la suite est décroissante. Et pourtant, je cours de plus en plus vite !",
+  "02-regle": "Croissante : chaque nombre est plus grand que le précédent. Une seule descente, et elle n'est plus croissante.",
+  "03-question": "Question ! Zéro virgule cinq, zéro virgule quarante-cinq, zéro virgule quatre, zéro virgule trente-cinq. Cette suite est… A : croissante. B : décroissante. C : ni l'une ni l'autre. Mets pause, et choisis !",
+  "03b-reponse": "Réponse B ! Zéro virgule quarante-cinq est plus petit que zéro virgule cinq. Chaque nombre baisse : décroissante.",
+  "04-question": "Question ! Trois virgule neuf, trois virgule quatre-vingt-dix-neuf, quatre, quatre virgule un. Cette suite est… A : croissante. B : décroissante. C : ni l'une ni l'autre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Trois virgule quatre-vingt-dix-neuf est juste en dessous de quatre. Chaque nombre monte : croissante.",
+  "05-appris": "Pour comparer des décimaux, je regarde chiffre par chiffre après la virgule. Puis je compare chaque nombre au précédent.",
+  "06-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

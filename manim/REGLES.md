@@ -3,9 +3,17 @@
 Une notion = une banque (source de vérité) = une fiche = **une vidéo**.
 Cette procédure est la jumelle de la procédure fiches : même point de départ (la banque), même nommage (le notionId), même standard qualité (montrer, pas raconter).
 
-## ⛔ La phrase de fin (Frédéric, 19/10/2026 ; pouce, commentaire et cloche ajoutés le 05/11/2026)
+## ⛔ La phrase de fin (Frédéric, 19/10/2026 ; pouce, commentaire et cloche ajoutés le 05/11/2026 ; ⛔⛔ PAYSAGES ET SHORTS changés le 26/11/2026)
 
-Toute NOUVELLE voix finit par la clé `…-abonne` exactement ainsi :
+**⛔⛔ RÈGLE ACTUELLE, 26/11/2026 : paysage ET short finissent par « eleveai.fr ou YouTube @eleveai974 ».** Frédéric : « On laisse juste Entraîne-toi sur eleveai.fr ou youtube @eleveai974, mémorise pour les autres vidéos » ; puis, pour les shorts, « pour la fin des shorts mettre » + la capture de la fin des paysages, et il l'a confirmé (« Comme les paysages »), après avoir hésité dans la journée.
+
+- **Voix (clé `…-abonne`), paysage comme short :** « Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! »
+- **Écran :** « Entraîne-toi sur » + « eleveai.fr » (encadré), puis « ou sur YouTube » + « @eleveai974 », avec Ti Margo pouce levé en dessous. Plus de pouce, de commentaire, d'abonne-toi ni de cloche.
+- Dans un short, la question « Réponds en commentaire ! » juste avant la fin reste.
+- Appliqué en premier aux 3 paysages CP nombres entiers (26/11) ; les 3 shorts CP nombres entiers gardent l'ancienne fin. Les vidéos déjà en ligne gardent leur fin : on ne les refait pas sans son accord.
+- ⏳ `manim/fin_commune.py` (`ecran_fin`) et la fin Ti Margo (`prototypes/ti-margo/short.js`, `#fin`) écrivent encore l'ancienne fin. En attendant qu'on les change, chaque nouveau film doit surcharger son écran de fin. Il faut aussi recaler la coupe du lecteur (`COUPE_PAR_VIDEO`, `components/LecteurVideo.tsx`).
+
+*Règle du 05/11 (remplacée le 26/11 pour toutes les NOUVELLES vidéos ; reste celle des vidéos déjà rendues) :* la voix finit par la clé `…-abonne` exactement ainsi :
 
 - **Paysage :** « Entraîne-toi sur éleveai point f r. Et si ça t'a aidé : mets un pouce, laisse un commentaire, abonne-toi et active la cloche ! »
 - **Short :** « Entraîne-toi sur éleveai point f r. Mets un pouce, abonne-toi et active la cloche ! » (le commentaire est déjà demandé juste avant, par la question « Réponds en commentaire ».)
@@ -92,6 +100,7 @@ Frédéric, 11/10/2026 : « à partir de maintenant il faudrait que apparaisse u
 
 Directive de Frédéric, 07/11/2026 : « on va créer paysage normalement et short en mode dessin animé ». Les 6e ont adoré le film du mur, les 4e l'ont apprécié.
 
+- **⛔⛔ CP → CM2 : la PAYSAGE aussi en dessin animé (Frédéric, 28/11/2026 : « jusqu'au CM2 on va faire pareil : tout en dessin animé paysage et short »).** Du CP au CM2, chaque micro a sa paysage ET son short, tous deux en dessin animé. Modèle : séries monnaie Idriss et nombres entiers CP (`prototypes/ti-margo/films/`). Les paysages Manim CP → CM2 déjà faites restent en ligne POUR COMPARER (Frédéric, 28/11) : ne pas les retirer. En 6e et au-delà, rien ne change. **Questions-pauses : 8 s de compte à rebours** dans ces vidéos CP → CM2 (Frédéric, 28/11 : « 8 secondes on garde aussi ! ») ; les films déjà faits gardent leurs 5 s.
 - **⛔⛔ Quelles classes (Frédéric, 09/11/2026) :** le short en dessin animé, c'est pour la **6e, la 5e et les classes en dessous** (CP à CM2). À partir de la **4e** (4e, 3e, lycée), le short reste en **Manim**, avec ses règles habituelles (défi, ceinture, question-pause, question en commentaire). Les shorts en dessin animé déjà faits en 4e ou au-dessus restent tels quels.
 - **Paysage :** rien ne change (Manim, méthode, pièges, défi corrigé).
 - **Short :** film Ti Margo 3D, fait avec le socle commun (`prototypes/ti-margo/LISEZ-MOI.md`, `scripts/ti-margo-short.mjs`) : on ne copie plus de page entière. Même personnage et même style à tous les âges ; seul son jeu s'adapte à la classe.
@@ -100,6 +109,16 @@ Directive de Frédéric, 07/11/2026 : « on va créer paysage normalement et sho
 - **Shorts Manim déjà rendus ou en ligne :** on les garde, sans les refaire.
 - **⛔ Miniature (Frédéric, 08/11/2026) :** toute miniature de short en dessin animé porte la mention **« Dessin animé »** dans le bandeau du bas (choix de Frédéric le 08/11, à la place de « Film d'animation 3D », qui reste celle des films Ti Margo 3D à part). Elle est posée par `window.tiMargoMiniature` dans le fichier commun de la série (`prototypes/ti-margo/films/<serie>.js`, classe `cv`) : toute nouvelle série la reprend. Un short sans cette mention n'est pas envoyé.
 - **⛔ Miniature : GABARIT A, tout dans la zone sûre (Frédéric, 18/11/2026 : « gabarit A », puis « c'est ok »).** L'onglet Shorts de la chaîne montre chaque short dans une carte 2:3 : sur le PNG 1080 × 1920, il **coupe 150 px en haut et 150 px en bas** (mesuré le 18/11). Tout ce qui compte tient donc entre **y = 215 et y = 1700**. Le gabarit A comprend : la question dans une carte blanche en haut, le calcul en très gros sur une ardoise, l'échelle des ceintures, Ti Margo en petit médaillon et la pastille « Dessin animé ». Il est produit par `python scripts/miniatures-shorts-grille.py [filtre] --planche`, à partir de l'entrée du short dans `scripts/miniatures-shorts-grille.json`. Le script réécrit la miniature du manifeste et garde l'ancienne sous `-avant-grille.png`. ⚠️ Relancer `ti-margo-short.mjs … miniature` remet l'ancien style : il faut alors relancer ce script. Une fois le short en ligne, on repose la miniature avec `node scripts/publier-youtube.mjs --miniatures <id>`. Sans cela, la grille montre une image prise dans la vidéo (`oar2`), parfois noire. Les miniatures des shorts Manim (style « cahier ») tenaient déjà dans la zone sûre.
+- **⛔ Miniatures des shorts : la relecture du 28/11/2026 (Frédéric : « on corrige tous les points »).**
+  - **« TU PARIES ? » n'est pas obligatoire** (Frédéric, 28/11). C'est la ligne orange par défaut de la carte du gabarit A, mais une question qui colle mieux à la situation la remplace (« TU PRENDS QUOI ? » du restaurant, 111 vues) : champ `accroche` de `scripts/miniatures-shorts-grille.json`.
+  - **L'affirmation fausse et chiffrée en gros** (« 1 centime doublé 20 fois = 40 c ? ») : c'est ce qui fait les vues. Pas une liste d'étapes, pas un simple nom de thème.
+  - **La miniature pose la même question que le titre.** Un titre sur l'hypoténuse avec une miniature « Bonne résolution 2027 » trompe celui qui clique.
+  - **La ceinture sans légende**, dans une bande fine : la ceinture du jour, grandie et en couleur, suffit (`echelle()` ne l'écrit plus ; la légende faisait 5 px dans la grille).
+  - **Sous-titres d'au moins 46 px**, jamais rétrécis sous 40 (`miniature_short.py`).
+  - **Pas de jaune sur le papier blanc** : il devient or foncé dans `miniature_short.py` ; ailleurs, orange.
+  - **Rien ne doit chevaucher le titre** (lettre d'une figure, trait) : on regarde la miniature avant de l'envoyer.
+  - **Titres : « … — 6e #Shorts »**, plus jamais « #maths #6e » (21 titres harmonisés le 28/11).
+  - **Avant d'envoyer, chercher le titre sur la chaîne** : le 28/11, deux shorts étaient en ligne en double (tangram, « 2x + 3x = 15 »).
 
 ### ⛔ Le short CEINTURE BLANCHE : la règle
 

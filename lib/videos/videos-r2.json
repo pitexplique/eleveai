@@ -22065,5 +22065,851 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=distance_segment&microId=distance_defi&display=simple"
+ },
+ "margo-ent-ce1-denombrer": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-paysage-miniature.vignette.webp",
+  "titre": "Les œufs de l'éleveuse : des paquets de 10 pour compter — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_denombrer&display=simple"
+ },
+ "margo-ent-ce1-denombrer-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-denombrer/eleveai-maths-margo-ent-ce1-denombrer-short-miniature.vignette.webp",
+  "titre": "Les billes en sachets : des paquets de 10 pour compter — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_denombrer&display=simple"
+ },
+ "margo-ent-ce1-lire-ecrire": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-paysage-miniature.vignette.webp",
+  "titre": "Les numéros du peintre : lire et écrire jusqu'à 1 000 — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_lire_ecrire&display=simple"
+ },
+ "margo-ent-ce1-lire-ecrire-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-lire-ecrire/eleveai-maths-margo-ent-ce1-lire-ecrire-short-miniature.vignette.webp",
+  "titre": "Le numéro de la dernière porte : lire et écrire jusqu'à 1 000 — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_lire_ecrire&display=simple"
+ },
+ "margo-ent-ce1-collection": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-paysage-miniature.vignette.webp",
+  "titre": "Les roses de la fleuriste : préparer le bon nombre — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_construire_collection&display=simple"
+ },
+ "margo-ent-ce1-collection-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-collection/eleveai-maths-margo-ent-ce1-collection-short-miniature.vignette.webp",
+  "titre": "Les crayons de la classe : préparer le bon nombre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_construire_collection&display=simple"
+ },
+ "margo-ent-ce1-centaines": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-paysage-miniature.vignette.webp",
+  "titre": "Les cubes de la fabricante de jouets : dizaines et centaines — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_centaines&display=simple"
+ },
+ "margo-ent-ce1-centaines-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-centaines/eleveai-maths-margo-ent-ce1-centaines-short-miniature.vignette.webp",
+  "titre": "Le grand bac de cubes : dizaines et centaines — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_centaines&display=simple"
+ },
+ "margo-ent-ce1-ecritures": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-paysage-miniature.vignette.webp",
+  "titre": "Les pommes de l'arboriculteur : un nombre, plusieurs écritures — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_representations&display=simple"
+ },
+ "margo-ent-ce1-ecritures-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-ecritures/eleveai-maths-margo-ent-ce1-ecritures-short-miniature.vignette.webp",
+  "titre": "Le message de mamie : un nombre, plusieurs écritures — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_representations&display=simple"
+ },
+ "margo-ent-ce1-position": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-paysage-miniature.vignette.webp",
+  "titre": "Les cadenas du serrurier : la place du chiffre — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_valeur_position&display=simple"
+ },
+ "margo-ent-ce1-position-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-position/eleveai-maths-margo-ent-ce1-position-short-miniature.vignette.webp",
+  "titre": "Le code de mon vélo : la place du chiffre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_valeur_position&display=simple"
+ },
+ "margo-ent-ce1-decomposer": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-paysage-miniature.vignette.webp",
+  "titre": "Les tuiles de la couvreuse : décomposer un nombre — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_decomposer&display=simple"
+ },
+ "margo-ent-ce1-decomposer-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-decomposer/eleveai-maths-margo-ent-ce1-decomposer-short-miniature.vignette.webp",
+  "titre": "Les tickets de la fête : décomposer un nombre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_decomposer&display=simple"
+ },
+ "margo-ent-ce1-comparer": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les sardines des deux bateaux : comparer avec <, > et = — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_comparer&display=simple"
+ },
+ "margo-ent-ce1-comparer-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-comparer/eleveai-maths-margo-ent-ce1-comparer-short-miniature.vignette.webp",
+  "titre": "Les pommes de pin : comparer avec <, > et = — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_comparer&display=simple"
+ },
+ "margo-ent-ce1-expressions": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-paysage-miniature.vignette.webp",
+  "titre": "Le manège de la foraine : supérieur, inférieur, entre — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_expressions&display=simple"
+ },
+ "margo-ent-ce1-expressions-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-expressions/eleveai-maths-margo-ent-ce1-expressions-short-miniature.vignette.webp",
+  "titre": "Le nombre mystère : supérieur, inférieur, entre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_expressions&display=simple"
+ },
+ "margo-ent-ce1-encadrer": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-paysage-miniature.vignette.webp",
+  "titre": "Les piquets de la clôture : encadrer et intercaler — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_encadrer&display=simple"
+ },
+ "margo-ent-ce1-encadrer-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-encadrer/eleveai-maths-margo-ent-ce1-encadrer-short-miniature.vignette.webp",
+  "titre": "La page qui manque : encadrer et intercaler — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_encadrer&display=simple"
+ },
+ "margo-ent-ce1-ordonner": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-paysage-miniature.vignette.webp",
+  "titre": "Les cartons de la déménageuse : ranger dans l'ordre — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_ordonner&display=simple"
+ },
+ "margo-ent-ce1-ordonner-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-ordonner/eleveai-maths-margo-ent-ce1-ordonner-short-miniature.vignette.webp",
+  "titre": "L'âge des tortues : ranger dans l'ordre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_ordonner&display=simple"
+ },
+ "margo-ent-ce1-droite": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-paysage-miniature.vignette.webp",
+  "titre": "Le ruban du charpentier : la demi-droite graduée — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_droite&display=simple"
+ },
+ "margo-ent-ce1-droite-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-droite/eleveai-maths-margo-ent-ce1-droite-short-miniature.vignette.webp",
+  "titre": "Les sauts de la grenouille : la demi-droite graduée — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_droite&display=simple"
+ },
+ "margo-ent-ce1-defi": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-paysage-miniature.vignette.webp",
+  "titre": "Les défis de la pâtissière : le défi des nombres — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_defi&display=simple"
+ },
+ "margo-ent-ce1-defi-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-defi/eleveai-maths-margo-ent-ce1-defi-short-miniature.vignette.webp",
+  "titre": "Les cerises du gâteau : le défi des nombres — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_entier_defi&display=simple"
+ },
+ "6e-cercle-vocabulaire": {
+  "fichier": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire.mp4",
+  "poster": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire.png",
+  "vignette": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire.vignette.webp",
+  "titre": "Centre, rayon, diamètre : le vocabulaire du cercle — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_vocabulaire&display=simple"
+ },
+ "6e-cercle-vocabulaire-short": {
+  "fichier": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire-short.mp4",
+  "poster": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire-short-miniature.png",
+  "vignette": "6e/maths/cercle/01-vocabulaire/eleveai-maths-6e-cercle-vocabulaire-short-miniature.vignette.webp",
+  "titre": "Pizza de 30 cm : j'écarte le compas de 30 ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_vocabulaire&display=simple"
+ },
+ "6e-cercle-ensemble": {
+  "fichier": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble.mp4",
+  "poster": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble.png",
+  "vignette": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble.vignette.webp",
+  "titre": "Le cercle et le disque : tout se joue sur la distance au centre — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_ensemble&display=simple"
+ },
+ "6e-cercle-ensemble-short": {
+  "fichier": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble-short.mp4",
+  "poster": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble-short-miniature.png",
+  "vignette": "6e/maths/cercle/02-ensemble/eleveai-maths-6e-cercle-ensemble-short-miniature.vignette.webp",
+  "titre": "À 3 m pile de l'arroseur : mouillé ou pas ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_ensemble&display=simple"
+ },
+ "6e-cercle-distance": {
+  "fichier": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance.mp4",
+  "poster": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance.png",
+  "vignette": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance.vignette.webp",
+  "titre": "Problèmes de distances à un point : jusqu'où peut-on aller ? — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_distance&display=simple"
+ },
+ "6e-cercle-distance-short": {
+  "fichier": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance-short.mp4",
+  "poster": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance-short-miniature.png",
+  "vignette": "6e/maths/cercle/03-distance/eleveai-maths-6e-cercle-distance-short-miniature.vignette.webp",
+  "titre": "Corde de 4 m, sandwich à 6 m : la chèvre l'attrape ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_distance&display=simple"
+ },
+ "6e-cercle-proportionnel": {
+  "fichier": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel.mp4",
+  "poster": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel.png",
+  "vignette": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel.vignette.webp",
+  "titre": "Le tour d'un disque est proportionnel à son diamètre — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_proportionnel&display=simple"
+ },
+ "6e-cercle-proportionnel-short": {
+  "fichier": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel-short.mp4",
+  "poster": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel-short-miniature.png",
+  "vignette": "6e/maths/cercle/04-proportionnel/eleveai-maths-6e-cercle-proportionnel-short-miniature.vignette.webp",
+  "titre": "Roue de 10 cm = 31,4 cm de tour. Et une roue de 20 cm ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_proportionnel&display=simple"
+ },
+ "6e-cercle-perimetre": {
+  "fichier": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre.mp4",
+  "poster": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre.png",
+  "vignette": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre.vignette.webp",
+  "titre": "Le périmètre d'un disque : P = π × d — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_perimetre&display=simple"
+ },
+ "6e-cercle-perimetre-short": {
+  "fichier": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre-short.mp4",
+  "poster": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre-short-miniature.png",
+  "vignette": "6e/maths/cercle/05-perimetre/eleveai-maths-6e-cercle-perimetre-short-miniature.vignette.webp",
+  "titre": "Gâteau de 20 cm : 40 cm de chocolat, ça suffit ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_perimetre&display=simple"
+ },
+ "6e-cercle-defi": {
+  "fichier": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi.mp4",
+  "poster": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi.png",
+  "vignette": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi.vignette.webp",
+  "titre": "Défis du cercle : roues, rond-point et demi-cercles — épisode 6 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_defi&display=simple"
+ },
+ "6e-cercle-defi-short": {
+  "fichier": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi-short.mp4",
+  "poster": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi-short-miniature.png",
+  "vignette": "6e/maths/cercle/06-defi/eleveai-maths-6e-cercle-defi-short-miniature.vignette.webp",
+  "titre": "Roue de 50 cm : combien de tours pour 157 m ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_disque&microId=cercle_defi&display=simple"
+ },
+ "margo-fin-cp-longueur-mots": {
+  "fichier": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-paysage.mp4",
+  "poster": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-paysage-miniature.vignette.webp",
+  "titre": "Les serpents du jardin : long, court, près, loin — Ti Margo — épisode 1 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_lexique&display=simple"
+ },
+ "margo-fin-cp-longueur-mots-short": {
+  "fichier": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-short.mp4",
+  "poster": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/01-cp-longueur-mots/eleveai-maths-margo-fin-cp-longueur-mots-short-miniature.vignette.webp",
+  "titre": "Les écharpes de l'hiver : long, court, près, loin — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_lexique&display=simple"
+ },
+ "margo-fin-cp-longueur-comparer": {
+  "fichier": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-paysage.mp4",
+  "poster": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les crayons de la trousse : j'aligne d'abord — Ti Margo — épisode 2 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_comparer&display=simple"
+ },
+ "margo-fin-cp-longueur-comparer-short": {
+  "fichier": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-short.mp4",
+  "poster": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/02-cp-longueur-comparer/eleveai-maths-margo-fin-cp-longueur-comparer-short-miniature.vignette.webp",
+  "titre": "Les baguettes du tambour : j'aligne d'abord — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_comparer&display=simple"
+ },
+ "margo-fin-cp-bandelette": {
+  "fichier": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-paysage.mp4",
+  "poster": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-paysage-miniature.vignette.webp",
+  "titre": "La bandelette de papier : mesurer avec une bandelette — Ti Margo — épisode 3 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_mesurer_unite&display=simple"
+ },
+ "margo-fin-cp-bandelette-short": {
+  "fichier": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-short.mp4",
+  "poster": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/03-cp-bandelette/eleveai-maths-margo-fin-cp-bandelette-short-miniature.vignette.webp",
+  "titre": "Les trombones : mesurer avec une bandelette — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_mesurer_unite&display=simple"
+ },
+ "margo-fin-cp-regle": {
+  "fichier": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-paysage.mp4",
+  "poster": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-paysage-miniature.vignette.webp",
+  "titre": "La règle de l'écolier : je pars du 0 — Ti Margo — épisode 4 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_regle&display=simple"
+ },
+ "margo-fin-cp-regle-short": {
+  "fichier": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-short.mp4",
+  "poster": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/04-cp-regle/eleveai-maths-margo-fin-cp-regle-short-miniature.vignette.webp",
+  "titre": "La chenille sur la règle : je pars du 0 — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_regle&display=simple"
+ },
+ "margo-fin-cp-metre-cm": {
+  "fichier": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-paysage.mp4",
+  "poster": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-paysage-miniature.vignette.webp",
+  "titre": "Le mètre de la menuisière : 1 m = 100 cm — Ti Margo — épisode 5 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_m_cm&display=simple"
+ },
+ "margo-fin-cp-metre-cm-short": {
+  "fichier": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-short.mp4",
+  "poster": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/05-cp-metre-cm/eleveai-maths-margo-fin-cp-metre-cm-short-miniature.vignette.webp",
+  "titre": "La canne à sucre : 1 m = 100 cm — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_m_cm&display=simple"
+ },
+ "margo-fin-cp-longueur-defi": {
+  "fichier": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-paysage.mp4",
+  "poster": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-paysage-miniature.vignette.webp",
+  "titre": "Les défis du ruban : défis des longueurs — Ti Margo — épisode 6 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_defi&display=simple"
+ },
+ "margo-fin-cp-longueur-defi-short": {
+  "fichier": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-short.mp4",
+  "poster": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/06-cp-longueur-defi/eleveai-maths-margo-fin-cp-longueur-defi-short-miniature.vignette.webp",
+  "titre": "La course des escargots : défis des longueurs — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=longueur&microId=cp_longueur_defi&display=simple"
+ },
+ "margo-fin-cp-sur-sous": {
+  "fichier": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-paysage.mp4",
+  "poster": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-paysage-miniature.vignette.webp",
+  "titre": "Le chat de la chambre : sur, sous, entre, devant, derrière — Ti Margo — épisode 7 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_vocabulaire&display=simple"
+ },
+ "margo-fin-cp-sur-sous-short": {
+  "fichier": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-short.mp4",
+  "poster": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/07-cp-sur-sous/eleveai-maths-margo-fin-cp-sur-sous-short-miniature.vignette.webp",
+  "titre": "Le ballon caché : sur, sous, entre, devant, derrière — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_vocabulaire&display=simple"
+ },
+ "margo-fin-cp-gauche-droite": {
+  "fichier": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-paysage.mp4",
+  "poster": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-paysage-miniature.vignette.webp",
+  "titre": "Mes deux mains : ma gauche, ma droite — Ti Margo — épisode 8 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_gauche_droite&display=simple"
+ },
+ "margo-fin-cp-gauche-droite-short": {
+  "fichier": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-short.mp4",
+  "poster": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/08-cp-gauche-droite/eleveai-maths-margo-fin-cp-gauche-droite-short-miniature.vignette.webp",
+  "titre": "Le ballon de mon ami : ma gauche, ma droite — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_gauche_droite&display=simple"
+ },
+ "margo-fin-cp-plan-classe": {
+  "fichier": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-paysage.mp4",
+  "poster": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-paysage-miniature.vignette.webp",
+  "titre": "Le plan de la classe : se repérer sur un plan — Ti Margo — épisode 9 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_quadrillage&display=simple"
+ },
+ "margo-fin-cp-plan-classe-short": {
+  "fichier": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-short.mp4",
+  "poster": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/09-cp-plan-classe/eleveai-maths-margo-fin-cp-plan-classe-short-miniature.vignette.webp",
+  "titre": "Le doudou caché : se repérer sur un plan — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_quadrillage&display=simple"
+ },
+ "margo-fin-cp-deplacement": {
+  "fichier": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-paysage.mp4",
+  "poster": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-paysage-miniature.vignette.webp",
+  "titre": "Le chemin de la tortue : décrire un déplacement — Ti Margo — épisode 10 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_deplacement&display=simple"
+ },
+ "margo-fin-cp-deplacement-short": {
+  "fichier": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-short.mp4",
+  "poster": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/10-cp-deplacement/eleveai-maths-margo-fin-cp-deplacement-short-miniature.vignette.webp",
+  "titre": "La souris et le fromage : décrire un déplacement — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_deplacement&display=simple"
+ },
+ "margo-fin-cp-assemblage": {
+  "fichier": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-paysage.mp4",
+  "poster": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-paysage-miniature.vignette.webp",
+  "titre": "La tour de cubes : reproduire un assemblage — Ti Margo — épisode 11 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_assemblage&display=simple"
+ },
+ "margo-fin-cp-assemblage-short": {
+  "fichier": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-short.mp4",
+  "poster": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/11-cp-assemblage/eleveai-maths-margo-fin-cp-assemblage-short-miniature.vignette.webp",
+  "titre": "Le petit train de cubes : reproduire un assemblage — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_assemblage&display=simple"
+ },
+ "margo-fin-cp-reperage-defi": {
+  "fichier": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-paysage.mp4",
+  "poster": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-paysage-miniature.vignette.webp",
+  "titre": "La chasse au trésor : défi de repérage — Ti Margo — épisode 12 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_defi&display=simple"
+ },
+ "margo-fin-cp-reperage-defi-short": {
+  "fichier": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-short.mp4",
+  "poster": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/12-cp-reperage-defi/eleveai-maths-margo-fin-cp-reperage-defi-short-miniature.vignette.webp",
+  "titre": "Le chaton perdu : défi de repérage — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=reperage&microId=cp_reperage_defi&display=simple"
+ },
+ "margo-fin-cp-figures": {
+  "fichier": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-paysage.mp4",
+  "poster": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-paysage-miniature.vignette.webp",
+  "titre": "Les formes du goûter : disque, carré, rectangle, triangle — Ti Margo — épisode 13 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_reconnaitre&display=simple"
+ },
+ "margo-fin-cp-figures-short": {
+  "fichier": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-short.mp4",
+  "poster": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/13-cp-figures/eleveai-maths-margo-fin-cp-figures-short-miniature.vignette.webp",
+  "titre": "Le cerf-volant : disque, carré, rectangle, triangle — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_reconnaitre&display=simple"
+ },
+ "margo-fin-cp-cotes-sommets": {
+  "fichier": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-paysage.mp4",
+  "poster": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-paysage-miniature.vignette.webp",
+  "titre": "Les côtés et les sommets : compter côtés et sommets — Ti Margo — épisode 14 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_decrire&display=simple"
+ },
+ "margo-fin-cp-cotes-sommets-short": {
+  "fichier": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-short.mp4",
+  "poster": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/14-cp-cotes-sommets/eleveai-maths-margo-fin-cp-cotes-sommets-short-miniature.vignette.webp",
+  "titre": "Le panneau de la route : compter côtés et sommets — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_decrire&display=simple"
+ },
+ "margo-fin-cp-solides": {
+  "fichier": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-paysage.mp4",
+  "poster": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-paysage-miniature.vignette.webp",
+  "titre": "Le coffre à jouets : cube, pavé, boule… — Ti Margo — épisode 15 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_solide_reconnaitre&display=simple"
+ },
+ "margo-fin-cp-solides-short": {
+  "fichier": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-short.mp4",
+  "poster": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/15-cp-solides/eleveai-maths-margo-fin-cp-solides-short-miniature.vignette.webp",
+  "titre": "Les courses : cube, pavé, boule… — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_solide_reconnaitre&display=simple"
+ },
+ "margo-fin-cp-faces": {
+  "fichier": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-paysage.mp4",
+  "poster": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-paysage-miniature.vignette.webp",
+  "titre": "Les faces du dé : les faces des solides — Ti Margo — épisode 16 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_solide_faces&display=simple"
+ },
+ "margo-fin-cp-faces-short": {
+  "fichier": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-short.mp4",
+  "poster": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/16-cp-faces/eleveai-maths-margo-fin-cp-faces-short-miniature.vignette.webp",
+  "titre": "La boîte à chaussures : les faces des solides — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_solide_faces&display=simple"
+ },
+ "margo-fin-cp-alignement": {
+  "fichier": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-paysage.mp4",
+  "poster": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-paysage-miniature.vignette.webp",
+  "titre": "Les cailloux alignés : des points alignés ? — Ti Margo — épisode 17 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_alignement&display=simple"
+ },
+ "margo-fin-cp-alignement-short": {
+  "fichier": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-short.mp4",
+  "poster": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/17-cp-alignement/eleveai-maths-margo-fin-cp-alignement-short-miniature.vignette.webp",
+  "titre": "Les trois fourmis : des points alignés ? — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_alignement&display=simple"
+ },
+ "margo-fin-cp-tracer": {
+  "fichier": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-paysage.mp4",
+  "poster": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-paysage-miniature.vignette.webp",
+  "titre": "Le quadrillage magique : tracer sur un quadrillage — Ti Margo — épisode 18 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_tracer&display=simple"
+ },
+ "margo-fin-cp-tracer-short": {
+  "fichier": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-short.mp4",
+  "poster": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/18-cp-tracer/eleveai-maths-margo-fin-cp-tracer-short-miniature.vignette.webp",
+  "titre": "La maison à finir : tracer sur un quadrillage — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_tracer&display=simple"
+ },
+ "margo-fin-cp-geometrie-defi": {
+  "fichier": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-paysage.mp4",
+  "poster": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-paysage-miniature.vignette.webp",
+  "titre": "Les défis des formes : défi de géométrie — Ti Margo — épisode 19 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_defi&display=simple"
+ },
+ "margo-fin-cp-geometrie-defi-short": {
+  "fichier": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-short.mp4",
+  "poster": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/19-cp-geometrie-defi/eleveai-maths-margo-fin-cp-geometrie-defi-short-miniature.vignette.webp",
+  "titre": "Le robot en formes : défi de géométrie — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=figures_solides&microId=cp_figure_defi&display=simple"
+ },
+ "margo-fin-cp-tableau": {
+  "fichier": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-paysage.mp4",
+  "poster": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-paysage-miniature.vignette.webp",
+  "titre": "Les fruits préférés : lire un tableau — Ti Margo — épisode 20 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_lire_tableau&display=simple"
+ },
+ "margo-fin-cp-tableau-short": {
+  "fichier": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-short.mp4",
+  "poster": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/20-cp-tableau/eleveai-maths-margo-fin-cp-tableau-short-miniature.vignette.webp",
+  "titre": "Les animaux de la ferme : lire un tableau — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_lire_tableau&display=simple"
+ },
+ "margo-fin-cp-barres": {
+  "fichier": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-paysage.mp4",
+  "poster": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-paysage-miniature.vignette.webp",
+  "titre": "Les jeux de la récré : le diagramme en barres — Ti Margo — épisode 21 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_barres&display=simple"
+ },
+ "margo-fin-cp-barres-short": {
+  "fichier": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-short.mp4",
+  "poster": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/21-cp-barres/eleveai-maths-margo-fin-cp-barres-short-miniature.vignette.webp",
+  "titre": "Les couleurs préférées : le diagramme en barres — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_barres&display=simple"
+ },
+ "margo-fin-cp-double-entree": {
+  "fichier": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-paysage.mp4",
+  "poster": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-paysage-miniature.vignette.webp",
+  "titre": "Les formes et les couleurs : le tableau à double entrée — Ti Margo — épisode 22 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_completer_tableau&display=simple"
+ },
+ "margo-fin-cp-double-entree-short": {
+  "fichier": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-short.mp4",
+  "poster": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/22-cp-double-entree/eleveai-maths-margo-fin-cp-double-entree-short-miniature.vignette.webp",
+  "titre": "Les chaussettes : le tableau à double entrée — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_completer_tableau&display=simple"
+ },
+ "margo-fin-cp-le-plus-le-moins": {
+  "fichier": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-paysage.mp4",
+  "poster": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-paysage-miniature.vignette.webp",
+  "titre": "Le goûter de la classe : le plus, le moins, autant — Ti Margo — épisode 23 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_interpreter&display=simple"
+ },
+ "margo-fin-cp-le-plus-le-moins-short": {
+  "fichier": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-short.mp4",
+  "poster": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/23-cp-le-plus-le-moins/eleveai-maths-margo-fin-cp-le-plus-le-moins-short-miniature.vignette.webp",
+  "titre": "Les glaces de l'été : le plus, le moins, autant — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_interpreter&display=simple"
+ },
+ "margo-fin-cp-donnees-defi": {
+  "fichier": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-paysage.mp4",
+  "poster": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-paysage-miniature.vignette.webp",
+  "titre": "L'enquête des bâtons : des bâtons au diagramme — Ti Margo — épisode 24 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_defi&display=simple"
+ },
+ "margo-fin-cp-donnees-defi-short": {
+  "fichier": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-short.mp4",
+  "poster": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/24-cp-donnees-defi/eleveai-maths-margo-fin-cp-donnees-defi-short-miniature.vignette.webp",
+  "titre": "Le défi du diagramme : des bâtons au diagramme — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=donnees&microId=cp_donnees_defi&display=simple"
+ },
+ "margo-fin-cp-instructions": {
+  "fichier": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-paysage.mp4",
+  "poster": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-paysage-miniature.vignette.webp",
+  "titre": "Les cartes du robot : suivre des instructions — Ti Margo — épisode 25 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_instruction&display=simple"
+ },
+ "margo-fin-cp-instructions-short": {
+  "fichier": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-short.mp4",
+  "poster": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/25-cp-instructions/eleveai-maths-margo-fin-cp-instructions-short-miniature.vignette.webp",
+  "titre": "Le robot danseur : suivre des instructions — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_instruction&display=simple"
+ },
+ "margo-fin-cp-coder": {
+  "fichier": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-paysage.mp4",
+  "poster": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-paysage-miniature.vignette.webp",
+  "titre": "Le robot jardinier : coder un déplacement — Ti Margo — épisode 26 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_deplacement&display=simple"
+ },
+ "margo-fin-cp-coder-short": {
+  "fichier": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-short.mp4",
+  "poster": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/26-cp-coder/eleveai-maths-margo-fin-cp-coder-short-miniature.vignette.webp",
+  "titre": "Le lapin et la carotte : coder un déplacement — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_deplacement&display=simple"
+ },
+ "margo-fin-cp-suite-rang": {
+  "fichier": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-paysage.mp4",
+  "poster": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-paysage-miniature.vignette.webp",
+  "titre": "Les perles du collier : une suite qui se répète — Ti Margo — épisode 27 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_suite_logique&display=simple"
+ },
+ "margo-fin-cp-suite-rang-short": {
+  "fichier": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-short.mp4",
+  "poster": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/27-cp-suite-rang/eleveai-maths-margo-fin-cp-suite-rang-short-miniature.vignette.webp",
+  "titre": "Les drapeaux de la fête : une suite qui se répète — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_suite_logique&display=simple"
+ },
+ "margo-fin-cp-algo-defi": {
+  "fichier": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-paysage.mp4",
+  "poster": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-paysage-miniature.png",
+  "vignette": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-paysage-miniature.vignette.webp",
+  "titre": "Le défi du robot : défi d'instructions — Ti Margo — épisode 28 · Maths CP",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_defi&display=simple"
+ },
+ "margo-fin-cp-algo-defi-short": {
+  "fichier": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-short.mp4",
+  "poster": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-short-miniature.png",
+  "vignette": "cp/maths/ti-margo/28-cp-algo-defi/eleveai-maths-margo-fin-cp-algo-defi-short-miniature.vignette.webp",
+  "titre": "Le code secret : défi d'instructions — CP #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_defi&display=simple"
  }
 }
