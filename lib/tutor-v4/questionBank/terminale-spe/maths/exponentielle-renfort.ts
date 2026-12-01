@@ -91,8 +91,11 @@ function expl(definition: string, methode: string, calcul: string, conclusion: s
 /** Écriture usuelle : « (x)e^x » → « xe^x », « (3)e » → « 3e », « 1e^x » → « e^x », « 1x^2 » → « x^2 ». */
 function propre(s: string) {
   return s
-    .replace(/\((-?x)\)e/g, "$1e")
-    .replace(/\((-?\d+(?:\{,\}\d+)?)\)e/g, "$1e")
+    // Après un signe, « - (-x)e » garde ses parenthèses : sinon « - -xe » (01/12/2026).
+    .replace(/(?<![-+]\s?)\((-?x)\)e/g, "$1e")
+    .replace(/\((x)\)e/g, "$1e")
+    .replace(/(?<![-+]\s?)\((-?\d+(?:\{,\}\d+)?)\)e/g, "$1e")
+    .replace(/\((\d+(?:\{,\}\d+)?)\)e/g, "$1e")
     .replace(/(^|[^\d}])1e\^/g, "$1e^")
     .replace(/(^|[^\d}])1x/g, "$1x");
 }

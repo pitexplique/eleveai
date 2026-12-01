@@ -331,12 +331,14 @@ function sitDe(): Sit {
   }
   const t = ri(Math.ceil(F / 2) + 1, F); // numéros ≥ t : gros gain
   const u = ri(2, t - 1); // numéros de u à t − 1 : petit gain
+  // « compris entre 5 et 5 » quand u = t − 1 : on dit alors « s'il vaut 5 » (01/12/2026).
+  const milieu = u === t - 1 ? `s'il vaut ${u}` : `s'il est compris entre ${u} et ${t - 1}`;
   const intro =
     `On lance ${nomDe}. Si le numéro est supérieur ou égal à ${t}, on gagne ${a} € ; ` +
-    `s'il est compris entre ${u} et ${t - 1}, on gagne ${b} € ; sinon, on ne gagne rien.`;
+    `${milieu}, on gagne ${b} € ; sinon, on ne gagne rien.`;
   return sit(intro, pick(["le gain, en euros", "la somme gagnée, en euros"]), [
     { v: a, n: F - t + 1, ev: `le numéro obtenu est supérieur ou égal à ${t}` },
-    { v: b, n: t - u, ev: `le numéro obtenu est compris entre ${u} et ${t - 1}` },
+    { v: b, n: t - u, ev: u === t - 1 ? `le numéro obtenu vaut ${u}` : `le numéro obtenu est compris entre ${u} et ${t - 1}` },
     { v: 0, n: u - 1, ev: `le numéro obtenu est inférieur ou égal à ${u - 1}` },
   ], { argent: true });
 }
@@ -1373,7 +1375,7 @@ function intEquitable(): Q {
   const bon = eG.n === 0 ? EQUI : eG.n > 0 ? FAV : DEFAV;
   const donneE = Math.random() < 0.5;
   return {
-    text: `${pres(base, { loi: base.donnee })} ${phraseMise(mise)} On note $G$ le gain algébrique (gain moins mise).${donneE ? ` On a calculé $E(${base.L}) = ${tx(eX)}$.` : ""} ${pick(["Ce jeu est-il équitable ?", "Le jeu est-il équitable pour le joueur ?", "Que dire de ce jeu ?"])}`,
+    text: `${pres(base, { loi: base.donnee })} ${phraseMise(mise)} On note $G$ le gain algébrique (gain moins mise).${donneE ? ` On a calculé $E(${base.L}) = ${tx(eX)}$.` : ""} ${pick(["Ce jeu est-il équitable ?", "Le jeu est-il équitable pour le joueur ?", "Ce jeu est-il équitable ? Que peut-on en dire ?"])}`,
     format: "qcm",
     canvas: base.donnee ? tableau(base) : undefined,
     ...qcmS(bon, [EQUI, FAV, DEFAV, SIGMA_PIEGE]),

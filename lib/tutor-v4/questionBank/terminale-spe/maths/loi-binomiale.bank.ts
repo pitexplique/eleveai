@@ -1331,7 +1331,7 @@ export const loiBinomialeBank: TutorBankItemV4[] = [
     comparator: "mcq_exact",
     hint: "$X$ ne peut pas dépasser $3$ : l'événement est certain.",
     explanation: exp(
-      "$X$ prend ses valeurs dans $\\{0,1,2,3\\}$.",
+      "$X$ prend ses valeurs dans $\\{0\\,;1\\,;2\\,;3\\}$.",
       "L'événement $\\{X \\le 3\\}$ est donc certain.",
       "$P(X \\le 3) = 1$.",
       "$P(X \\le 3) = 1$."

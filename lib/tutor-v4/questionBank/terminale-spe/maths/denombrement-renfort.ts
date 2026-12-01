@@ -653,7 +653,7 @@ function genMixte() {
       `Une étudiante choisit une seule langue (l’une de ${a} langues européennes ou l’une de ${b} langues asiatiques), puis l’un de ${c} niveaux. Combien d’inscriptions possibles ?`,
       `Un client loue soit l’une de ${a} voitures, soit l’un de ${b} utilitaires, pour l’une de ${c} durées. Combien de locations possibles ?`,
       `Un musicien joue un morceau classique parmi ${a} OU un morceau de jazz parmi ${b}, puis un bis parmi ${c}. Combien de programmes ?`,
-    ]), v, expl("un premier choix fait de deux cas disjoints (OU), PUIS un second choix (ET).", "principe additif pour le premier choix, multiplicatif ensuite.", `$(${a} + ${b}) \\times ${c} = ${v}$.`, `il y a $${v}$ repas.`));
+    ]), v, expl("un premier choix fait de deux cas disjoints (OU), PUIS un second choix (ET).", "principe additif pour le premier choix, multiplicatif ensuite.", `$(${a} + ${b}) \\times ${c} = ${v}$.`, `il y a $${v}$ possibilités.`));
   }
   if (t === 2) {
     const v = a + b * c;
@@ -671,7 +671,7 @@ function genMixte() {
       `Au self, on prend soit un plat unique parmi ${a}, soit une entrée parmi ${b} avec un dessert parmi ${c}. Combien de plateaux ?`,
       `Un serveur informatique est protégé soit par l’une de ${a} clés uniques, soit par l’un de ${b} mots de passe combiné à l’un de ${c} codes SMS. Combien de façons de se connecter ?`,
       `Un parfumeur vend soit l’un de ${a} parfums tout prêts, soit un mélange d’une note de tête parmi ${b} et d’une note de fond parmi ${c}. Combien de parfums ?`,
-    ]), v, expl("deux cas disjoints : un choix unique OU (un choix ET un autre).", "on multiplie dans le second cas puis on additionne.", `$${a} + ${b} \\times ${c} = ${v}$.`, `il y a $${v}$ tenues.`));
+    ]), v, expl("deux cas disjoints : un choix unique OU (un choix ET un autre).", "on multiplie dans le second cas puis on additionne.", `$${a} + ${b} \\times ${c} = ${v}$.`, `il y a $${v}$ possibilités.`));
   }
   if (t === 4) {
     const v = a * b + c * d;

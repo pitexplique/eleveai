@@ -793,14 +793,14 @@ function genMedicament() {
   const ex = expl(
     "la concentration baisse le plus vite là où $C'$ est minimale, c’est-à-dire au point d’inflexion.",
     "on étudie le signe de $C''$.",
-    `$C''(t) = ${n(a * k)}e^{${ek}}(${n(k)}t - 2)$ s’annule en changeant de signe en $t = ${n(ti)}$.`,
+    `$C''(t) = ${n(a * k)}e^{${ek}}(${k === 1 ? "" : n(k)}t - 2)$ s’annule en changeant de signe en $t = ${n(ti)}$.`,
     `point d’inflexion à $t = ${n(ti)}$ h ; $C$ est concave sur $[0\\,;${n(ti)}]$ et convexe sur $[${n(ti)}\\,;+\\infty[$.`
   );
   const t = randomInt(1, 2);
   if (t === 1)
-    return court(`Pour suivre un traitement, ${qui} modélise la concentration d’un médicament dans le sang par $C(t) = ${a}te^{${ek}}$ ($t$ en heures). On admet que $C''(t) = ${n(a * k)}e^{${ek}}(${n(k)}t - 2)$. À quel instant la concentration diminue-t-elle le plus vite ?`, ti, ex);
+    return court(`Pour suivre un traitement, ${qui} modélise la concentration d’un médicament dans le sang par $C(t) = ${a}te^{${ek}}$ ($t$ en heures). On admet que $C''(t) = ${n(a * k)}e^{${ek}}(${k === 1 ? "" : n(k)}t - 2)$. À quel instant la concentration diminue-t-elle le plus vite ?`, ti, ex);
   return qcm(
-    `${qui[0].toUpperCase() + qui.slice(1)} modélise la concentration d’un médicament par $C(t) = ${a}te^{${ek}}$ ($t \\ge 0$ en heures), avec $C''(t) = ${n(a * k)}e^{${ek}}(${n(k)}t - 2)$. Sur quel intervalle $C$ est-elle convexe ?`,
+    `${qui[0].toUpperCase() + qui.slice(1)} modélise la concentration d’un médicament par $C(t) = ${a}te^{${ek}}$ ($t \\ge 0$ en heures), avec $C''(t) = ${n(a * k)}e^{${ek}}(${k === 1 ? "" : n(k)}t - 2)$. Sur quel intervalle $C$ est-elle convexe ?`,
     droite(ti),
     [ferme(0, ti), "$[0\\,;+\\infty[$", droite(ti / 2)],
     ex

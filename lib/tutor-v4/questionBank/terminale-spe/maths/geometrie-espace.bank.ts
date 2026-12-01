@@ -1395,12 +1395,12 @@ export const geometrieEspaceBank: TutorBankItemV4[] = [
     text: "Une droite de vecteur directeur $\\vec{u}(2\\,;0\\,;0)$ et un plan de vecteur normal $\\vec{n}(0\\,;0\\,;1)$. Que vaut $\\vec{u} \\cdot \\vec{n}$, et que peut-on en déduire ?",
     format: "qcm",
     choices: [
-      "$0$ : la droite est parallèle au plan",
+      "$0$ : la droite est parallèle au plan (ou incluse dedans)",
       "$2$ : la droite est sécante",
       "$0$ : la droite est perpendiculaire",
       "$1$ : la droite est incluse",
     ],
-    expected: ["$0$ : la droite est parallèle au plan"],
+    expected: ["$0$ : la droite est parallèle au plan (ou incluse dedans)"],
     comparator: "mcq_exact",
     hint: "$\\vec{u} \\cdot \\vec{n} = 2 \\times 0 + 0 + 0$.",
     explanation: exp(

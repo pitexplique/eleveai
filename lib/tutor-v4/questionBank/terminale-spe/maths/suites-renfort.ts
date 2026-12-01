@@ -1221,7 +1221,7 @@ function genDefiSeuilGeo() {
   return court(
     `${sit.f(u0, p)} On a $u_n = ${u0} \\times ${n(q)}^n$. ${pick(["Quel est le plus petit entier $n$ tel que", "À partir de combien d'étapes a-t-on", "Pour quelle plus petite valeur de $n$ a-t-on"])} $u_n ${sit.hausse ? ">" : "<"} ${n(S)}$ ?`,
     k,
-    expl(`la suite est ${sit.hausse ? "croissante" : "décroissante"} (raison ${n(q)}).`, "on calcule les termes (ou on résout avec le logarithme : $n \\ln q$…).", `$u_{${k - 1}} \\approx ${fr(rond(u0 * q ** (k - 1), 1))}$ et $u_{${k}} \\approx ${fr(rond(u0 * q ** k, 1))}$.`, `le plus petit entier est $n = ${k}$.`)
+    expl(`la suite est ${sit.hausse ? "croissante" : "décroissante"} (raison ${n(q)}).`, "on calcule les termes (ou on résout avec le logarithme : $n \\ln q$…).", `$u_{${k - 1}} \\approx ${n(rond(u0 * q ** (k - 1), 1))}$ et $u_{${k}} \\approx ${n(rond(u0 * q ** k, 1))}$.`, `le plus petit entier est $n = ${k}$.`)
   );
 }
 
