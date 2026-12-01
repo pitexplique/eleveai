@@ -1061,7 +1061,7 @@ il lit des sources et des journaux déjà écrits. Étalon : **10 cas sur 10**.
 | série | familles de SIGNAL **lues / émises** | sources · journaux lus | non lues | **tombé dedans** |
 |---|---|---|---|---|
 | **dérivation** | ✅ **11 / 11** | 19 · 16 | — | — |
-| **logarithme** ⚠️ en production | ⛔ **5 / 9** | 15 · 12 | `AMBIGU` · `BAS` · `RECOUVREMENT` · `VALEUR-AXE` | ⛔ **3 marqueurs** |
+| **logarithme** ⚠️ en production | ⛔ **5 / 9** | 15 · 12 | `AMBIGU` · `BAS` · `RECOUVREMENT` · `VALEUR-AXE` | ⛔ **3 marqueurs** — ✅ **tous lus et clos**, aucun défaut |
 | **sinus-cosinus** | ⛔ **6 / 8** | 11 · 8 | `AMBIGU` · `BAS` | ✅ **0** sur 8 journaux |
 | **TVI** | ✅ **5 / 5** | 6 · 5 | — | — |
 
@@ -1070,12 +1070,30 @@ il lit des sources et des journaux déjà écrits. Étalon : **10 cas sur 10**.
 | | lecture | pourquoi |
 |---|---|---|
 | `VALEUR-AXE` ×2 (`e1-ln_definition`, `e4-ln_equation_inequation`) | **informatifs** | « essai n° **2/4** » : deux places restaient, et `ln_ecrans.py:889` n'ajoute son « ⚠️ DE L AUTRE COTE DE L AXE » qu'à partir de l'essai 3 — il ne l'a pas ajouté |
-| ⏳ **`BAS` ×1** (`e1-ln_definition`) | ⛔ **POINT OUVERT, série en production** | « le bloc descend à **−2,77**, sous −2,15 — **il mordra Ti-Margo SI sa droite dépasse 5,3** ». ⚠️ **Le journal ne dit PAS si la condition est remplie** : il donne la hauteur, pas la largeur |
+| ✅ **`BAS` ×1** (`e1-ln_definition`) | ✅ **CLOS le 01/12 — la condition n'est PAS remplie** | « le bloc descend à **−2,77**, sous −2,15 — il mordra Ti-Margo **SI sa droite dépasse 5,3** ». ⭐ Sa droite s'arrête à **≈ −4,2** (21 % de la largeur) contre les **5,3** annoncés (87 %) : **plus de neuf unités** le séparent de Ti-Margo, qui est à l'extrême droite. **Aucun contact.** |
 
-⛔⛔ **Et ce `BAS` ne se corrige pas ici** : la décision de retoucher une vidéo déjà vue par
-des élèves appartient au chef, qui la prendra **quand on saura si la condition est
-remplie**. ⏳ Le savoir coûterait **un seul `-ql` de `e1-ln_definition` regardé à l'image**
-— ⛔ mais pas sans sa parole.
+#### ✅✅ ET IL A ÉTÉ TRANCHÉ SANS RIEN RENDRE — PAR L'IMAGE QUI EXISTAIT DÉJÀ
+
+⭐⭐ **La planche n'a pas été refaite : c'est le HD EN PRODUCTION qui a répondu.** Il porte
+les mêmes instants que le dry run (écart mesuré **0,34 s**), et le journal situait le
+marqueur entre `07b-reponse` (t = 301,33) et `08-rediger` (t = 336,27) — trois images
+extraites à **310, 320 et 330 s** ont suffi.
+
+**Ce que l'image montre** : le bloc est « une horizontale, même très basse, coupe ln en UN
+seul point », posé en bas à gauche sous le graphe, sur trois lignes courtes. Sa droite
+s'arrête à **≈ −4,2** en unités Manim, soit **21 %** de la largeur de l'écran, là où le
+socle annonçait la morsure à partir de **5,3** — **87 %**. Ti-Margo est à l'extrême droite,
+à côté des propositions : **plus de neuf unités** séparent les deux.
+✅ **Aucun contact, rien à corriger sur une vidéo que des élèves regardent.**
+
+⭐⭐ **ET C'EST UNE MÉTHODE, PAS SEULEMENT UN RÉSULTAT — à garder pour le prochain
+marqueur conditionnel :** un marqueur qui dit « X **SI** Y » ne se tranche **ni par son
+seuil, ni par un re-rendu**, mais par **l'image déjà rendue**. Le journal donnait la
+hauteur et pas la largeur ; le chemin le plus court n'était pas une planche neuve, c'était
+le HD qu'on avait déjà.
+⚠️ **Et il n'a rien coûté QUE parce que le journal était resté sur le disque.** Ce sont les
+traces gardées qui permettent de rejuger plus tard — c'est l'argument qui vaut mieux que
+« on ne sait jamais » pour ne pas faire le ménage dans `dry-*/`.
 
 #### ⛔⛔ ET LA FAUTE QUI AVAIT CACHÉ CES TROIS MARQUEURS : UN REPLI, ENCORE
 
