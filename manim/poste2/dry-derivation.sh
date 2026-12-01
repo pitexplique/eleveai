@@ -39,6 +39,16 @@
 #                  le bloc part trop tot.
 #   AUDIT-TARD   — un nombre ecrit apres son dernier dit. Informatif, pas un defaut.
 export PYTHONIOENCODING=utf-8
+# ⛔⛔ DEUX MANIM A LA FOIS DANS LE MEME --media_dir CORROMPENT LE CACHE TEXTE->SVG,
+# et c'est mesure (§ 20.5 de REPRISE-logarithme-terminale.md) : ParseError « no element
+# found » dans Text(), l'episode sort a 5 ecrans sur 15 -- un ECHEC FRANC qu'on peut
+# prendre pour un defaut du code. C'est vrai ENTRE series (media_dir differents) et
+# ⛔ FAUX A L'INTERIEUR d'une serie.
+# ⭐ Deux sessions ecrivent cette serie en parallele : chacune pose donc son propre
+# suffixe de media_dir, et aucune ne marche sur le cache de l'autre.
+#     MEDIA_SUFFIXE=-a bash manim/poste2/dry-derivation.sh e4
+# ⚠️ Les JOURNAUX, eux, restent partages (dry-derivation/<tag>-<script>.txt) : un nom
+# par episode, donc aucun conflit -- et c'est ce que lit le temps de lecture.
 cd "$(dirname "$0")/../.." || exit 1
 set -u
 CIBLE="${1:-}"
@@ -88,7 +98,7 @@ for couple in "der_formules:DerFormules:15:e1" \
   [ "$attendu" = 6 ] && RES="-r 480,854"
   AUDIT=1 BORDS=1 python -m manim render -ql $RES --disable_caching --dry_run \
     "manim/scripts/terminale/$script.py" "$scene" \
-    --media_dir manim/scripts/terminale/media-der > "$brut" 2>&1
+    --media_dir "manim/scripts/terminale/media-der${MEDIA_SUFFIXE:-}" > "$brut" 2>&1
   code=$?
   tr "\r" "\n" < "$brut" > "$txt"
   ecrans=$(grep -c "^ECRAN " "$txt")
