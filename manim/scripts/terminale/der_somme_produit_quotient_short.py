@@ -75,9 +75,17 @@ class DerSommeProduitQuotientShort(ShortDer):
 
         # ⭐ LA LÉGENDE EST SOUS LA FIGURE, pas dedans (piège n° 3 du 9:16).
         self.au_fin("u prime v plus u v prime")
+        # ⛔⛔ LA LEGENDE SE POSE SOUS LA FIGURE, MESUREE — pas a une ordonnee fixe.
+        # A −1,80 elle laissait 0,43 d'unite au bloc suivant, qui devait se reduire a
+        # 61 % pour tenir au-dessus de Ti-Margo. ⭐ Ici, contrairement aux quatre
+        # autres shorts, les deux blocs doivent coexister : le second nomme le COIN de
+        # la figure que le premier vient d'expliquer. On prend donc la place AU-DESSUS,
+        # qui existe (le bas de la boite est vers −0,4), au lieu de serrer en dessous.
         g = self.para([("2 bandes,", ORANGE_RETENUE),
                        ("donc 2 termes :", ORANGE_RETENUE),
                        ("(u v)′ = u ′v + u v ′", VERT_OK)], -1.80, fs=30)
+        g.shift(UP * max(0.0, (float(boite.base.get_bottom()[1]) - 0.30)
+                         - float(g.get_top()[1])))
         self.lettres(g)
         self.play(FadeIn(g, shift=UP * 0.12), run_time=0.5)
         # ⭐⭐ LE COIN EST L'ERREUR DU CHAPITRE, ET ON LE MONTRE EN LE DÉSIGNANT.

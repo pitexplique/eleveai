@@ -173,17 +173,34 @@ class DerDefiShort(ShortDer):
             return mob
 
         bas = min(float(c.get_bottom()[1]) for c in cartes)
+        toit = bas - 0.22
         self.au_fin("fois 1 moins x")
         g1 = descendre(self.para([("f ′(x) = e^(−x)(1 − x)", VERT_OK),
                                   ("= 0  en  x = 1", VERT_OK)], -1.90, fs=26),
-                       bas - 0.22)
+                       toit)
         self.lettres(g1)
         self.play(FadeIn(g1), run_time=0.4)
         self.au_mot("Ni l'une ni l'autre ne s'annule jamais")
+        # ⛔⛔ LE SECOND BLOC REMPLACE LE PREMIER, IL NE S'EMPILE PAS DESSOUS — et
+        # c'est une MESURE qui l'impose, pas un gout. La bande libre sous les cartes,
+        # mesurée au dry run sur les cinq shorts, vaut **0,04 à 0,46 unité** une fois
+        # le premier bloc posé. Empiler le second dedans demandait de le réduire à
+        # **11 %, 14 %, 19 %, 61 % et 74 %** : à ce point-là ce n'est plus un texte,
+        # c'est une trace. Et le laisser à sa taille le faisait descendre à −3,48,
+        # chez Ti-Margo.
+        # ⭐ Les deux blocs sont SÉQUENTIELS dans la voix — l'explication, puis la
+        # réfutation des deux autres cartes. Les montrer l'un APRÈS l'autre, à la même
+        # place, ne coûte **aucun mot** et rend les deux lisibles. ⛔ C'est le seul
+        # arbitrage qui ne demande ni de couper du texte ni de rapetisser : les deux
+        # choses que cette maison refuse.
+        # ⚠️ C'est un choix d'écriture, et il est réversible : si on veut les deux à
+        # l'écran en même temps, il faut libérer de la place AU-DESSUS (effacer les
+        # cartes perdantes), pas en dessous — il n'y en a pas.
+        self.play(FadeOut(g1), run_time=0.25)
         g2 = descendre(self.para([("A et C ne s'annulent jamais :", ROUGE_ERREUR),
                                   ("donc pas de sommet", ROUGE_ERREUR)], -2.70,
                                  fs=22),
-                       float(g1.get_bottom()[1]) - 0.16)
+                       toit)
         self.play(FadeIn(g2), run_time=0.4)
         self.attendre_voix(marge=0.4)
 
