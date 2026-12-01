@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Un produit, une exponentielle, et un sommet. Trois choses, et il n'en faut pas une de plus pour trouver le maximum.",
+  "01-image": "Voici la courbe de x fois e puissance moins x, en bleu. Elle monte, puis elle redescend, et elle s'écrase vers zéro. Son sommet se lit sur le dessin : il est en x égale 1, et la tangente ambre y est parfaitement horizontale. La valeur du maximum vaut 1 sur e, c'est-à-dire environ 0,37. Voilà ce que le dessin donne. Mais le dessin ne démontre rien : pour justifier, il faut la dérivée, et c'est un produit avec une exponentielle. C'est exactement la question qui vient.",
+  "02-question": "Question ! Pour f de x égale x fois e puissance moins x, f prime de x vaut : A : e puissance moins x, elle est sa propre dérivée. B : e puissance moins x, fois 1 moins x. C : moins e puissance moins x, on garde juste le moins. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B. C'est un produit : la dérivée de x est 1, donc on obtient e puissance moins x, plus x fois la dérivée de e puissance moins x, qui vaut moins e puissance moins x. On factorise, et il reste e puissance moins x, fois 1 moins x. Elle s'annule bien en x égale 1, exactement là où le dessin montrait le sommet. La carte A oublie le second terme, et la carte C garde le moins sans garder le reste. Ni l'une ni l'autre ne s'annule jamais : une dérivée qui ne s'annule pas n'a pas de sommet.",
+  "03-commentaire": "Et pour aller plus loin. Le minimum de x fois e puissance x, où est-il ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}
