@@ -184,7 +184,7 @@ class CercleProportionnel6e(PaysageCercle6e):
             self.play(FadeIn(m, scale=1.3), run_time=0.3)
         # trois roues sous le tableau, de diamètres 20, 40 et 60
         K = 0.03
-        rs = VGroup(*[roue(d * K / 2, P(x, -1.55), 8) for d, x in ((20, 1.0), (40, 3.225), (60, 5.475))])
+        rs = VGroup(*[roue(d * K / 2, P(x, -1.42), 8) for d, x in ((20, 1.0), (40, 3.225), (60, 5.2))])   # la roue de 60 touchait Ti-Margo
         self.play(LaggedStart(*[FadeIn(r, scale=0.6) for r in rs], lag_ratio=0.3), run_time=0.6)
         self.au_mot("C'est un tableau de proportionnalité")
         l = self.bloc(["C'est un tableau", "de proportionnalité."], 38, VERT_OK)

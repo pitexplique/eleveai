@@ -351,7 +351,7 @@ class CercleVocabulaire6e(PaysageCercle6e):
         self.col(l2, 1.45, xl)
         self.play(FadeIn(l2, shift=UP * 0.1), Indicate(d, color=DIAM_C, scale_factor=1.04), run_time=0.4)
         self.au_mot("36 divisé par 2")
-        l3 = self.ligne([("36 ÷ 2", BLEU_D), ("= 18 cm", VERT_OK)], 48, buff=0.3)
+        l3 = self.ligne([("36 ÷ 2", BLEU_D), ("= 18 cm", VERT_OK)], 48, buff=0.45)   # à 0,3 on lisait « 2= »
         self.col(l3, 0.4, xl)
         self.play(FadeIn(l3[0], scale=1.2), run_time=0.3)
         self.au_mot("18 centimètres")
