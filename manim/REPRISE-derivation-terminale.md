@@ -595,6 +595,66 @@ comme ça d'emblée.
    un épisode dont on a oublié `fichier_marques` rendrait avec des `au_mot` ESTIMÉS, le
    dry run ne mesurerait plus rien, et rien ne le dirait.
 
+### ⭐⭐⭐ 9.1bis LES SEIZE SONT ÉCRITS ET MESURÉS — 01/12/2026, ÉTAT FINAL DE L'ÉCRITURE
+
+⛔ **Tout ce qui suit est mesuré sur l'état final par celui qui tient cette note, pas
+recopié d'un rapport de fille** (§ 10.6). Les commandes sont au § 10.6 et au § 6.
+
+| ce qu'on mesure | le chiffre | **sur combien** |
+|---|---|---|
+| les écrans des 16 journaux de dry run | **168/168** | 8 paysages à 15 + 8 shorts à 6 |
+| BORD · SERRE · AUDIT-AVANCE · ABSENT · RETARD | **0 · 0 · 0 · 0 · 0** | les 16 journaux |
+| temps de lecture, ⭐ contre la **RÈGLE** de 2,6 et non le seuil de 3,0 | **0 bloc**, pire **2,52** | **481 blocs · 168/168 écrans** |
+| ancres `au_mot`/`au_fin` dans leur clip | **0 faute** · 478 ancres + 136 de socle | **16/16 épisodes lus** |
+| `controler-maths-derivation.py` | **0 faute · 1 183 contrôles RECALCULÉS** | **16/16 épisodes** |
+| · dont dérivées par différence centrée à h = 1e-6 | 193 | les 16, écrits ou non |
+| · dont valeurs annoncées à l'élève, recalculées | **117** | **16/16 fichiers de voix couverts** |
+| · dont caractères non-ASCII interrogés dans la police | **42 distincts** | **32 fichiers** |
+| ⭐⭐ place de la bonne réponse, RECOMPTÉE sur les scènes | **A = 8 · B = 8 · C = 8** | **24 questions trouvées** |
+| `fraicheur-derivation.py` | **0 journal périmé** | **16/16 paires** |
+
+⭐⭐ **ET LE § 4.5 EST ENFIN UN CONSTAT** : le recompte sur les scènes donne exactement
+A = 8 · B = 8 · C = 8 sur **24 questions écrites contre 24 annoncées**. Les deux comptes
+se comparent maintenant terme à terme, et chaque lettre a été confrontée à sa case.
+
+**Les étalons des quatre instruments, tous vus crier :** ancres **6/6** · temps de lecture
+**6/6** · contrôleur de contenu **15/15** · fraîcheur **7/7**.
+
+⛔⛔ **ET LE MODE, SANS QUOI LE DÉBIT NE VEUT RIEN DIRE** (§ 7) : mode PAROLE, **0 WAV,
+0 marque**. Ce n'est pas le débit du film sonorisé. **La mesure qui compte reste à refaire
+juste après les WAV, avant le premier HD.**
+
+### ⭐⭐ ET DEUX CHOSES QUE LA SÉRIE A APPRISES EN SE FAISANT MESURER
+
+**1. Un journal de dry run plus vieux que sa scène décrit un souvenir.** Les 28 journaux
+ont été datés un par un : **deux étaient périmés** — `e6` avait sa scène modifiée 30 s
+après son dry run, `s2` sa voix 15 s après. Et les marges des autres allaient de **7 s** à
+1 107 s : tout le monde lance le dry run, puis continue d'éditer. ⛔ Aucun instrument ne
+le voyait : `dry-derivation.sh` récapitule les journaux sans regarder leur âge, les deux
+autres relisent les scènes et ignorent les journaux. D'où
+**`manim/poste2/fraicheur-derivation.py`** (commit `4b62e7e4b`), qui date les 16 paires
+journal / scène / voix **et les deux socles**.
+⭐⭐ Et son contrôle de socle, ajouté en l'attendant muet, a trouvé **`s1`** : son journal
+précédait de 106 s la modification de `der_ecrans_short.py`, donc son `6/6` et son
+`0 BORD` décrivaient le socle **d'avant `rect_produit`**. Les trois (`e6`, `s1`, `s2`) ont
+été remesurés ; il reste **0 périmé sur 16**.
+⚠️ Et deux passages de cet instrument à 30 s d'écart se sont contredits sur `s2`, parce
+que son journal s'écrivait entre les deux : **un chiffre pris pendant que des sessions
+écrivent porte l'heure de sa mesure, ou il ne vaut rien.** Ce n'était pas une faute de
+l'outil.
+
+**2. Les journaux de dry run ne sont ni suivis ni ignorés, et c'est voulu.**
+`manim/poste2/dry-derivation/` sort en `??` pour toutes les sessions. ⛔ Ils ne sont PAS
+dans `.gitignore` — vérifié : `git check-ignore` sur un fichier du dossier ne rend rien,
+et aucun commit ne les a jamais suivis. ⚠️ **Et `git check-ignore -v` sur le chemin AVEC
+un slash final rend un faux positif**, en désignant une ligne VIDE du `.gitignore`
+(`.gitignore:147:`) : c'est `git status`, qui les donnait en `??`, qui a démenti. ⭐ Deux
+instruments qui se contredisent, voilà ce qui a sauvé la lecture.
+⛔ **Décision : on n'y touche pas.** Les `media-*`, eux, SONT ignorés, donc la maison a
+bien une convention et les journaux y échappent — mais `.gitignore` est un fichier
+partagé, hors du territoire de cette série, et le poste 1 fusionne. ⏳ Une ligne à
+proposer à qui tient `.gitignore`, pas à prendre soi-même.
+
 ### 9.2 Ce qui reste, dans l'ordre exact
 
 1. ✅ **E1, E2, E3 et S1, S2, S3 sont faits** — l'état mesuré est au § 9.1.
