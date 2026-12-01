@@ -100,6 +100,30 @@ def angle_nom(a, o, b, fs=36, couleur=WHITE, chapeau=None):
     return hors_audit(r)
 
 
+def chapeauter(m, noms=("xOy", "xOz", "zOy", "yOz", "zOx", "xOt", "tOy")):
+    """Pose le chapeau (large) sur chaque nom d'angle de trois lettres trouvé dans un Text (questions, choix,
+    phrases écrites en texte simple). Le chapeau est ajouté AU Text : il bouge et s'efface avec lui."""
+    if not isinstance(m, Text) or getattr(m, "_chapeau", False):
+        return m
+    s = m.original_text.replace(" ", "")
+    if len(s) != len(m.submobjects):
+        return m
+    for nom in noms:
+        i = s.find(nom)
+        while i >= 0:
+            ch = m.submobjects[i:i + 3]
+            xg, xd = ch[0].get_left()[0] + 0.01, ch[-1].get_right()[0] - 0.01
+            hh = max(c.get_top()[1] for c in ch)
+            h = max(0.08, m.font_size / 36 * 0.15)
+            cap = VMobject(stroke_color=ch[1].get_fill_color(), stroke_width=max(2.0, 3.2 * m.font_size / 36))
+            cap.set_points_as_corners([P(xg, hh + 0.06), P((xg + xd) / 2, hh + 0.06 + h), P(xd, hh + 0.06)])
+            cap._pas_audit = cap.sans_synchro = True
+            m.add(cap)
+            i = s.find(nom, i + 3)
+    m._chapeau = True
+    return m
+
+
 def dd_nom(o, z, fs=36, couleur=BISSEC_C):
     """« [Oz) » : une demi-droite d'origine O. Hors audit."""
     return hors_audit(Text(f"[{o}{z})", font_size=fs, color=couleur, weight=BOLD))
@@ -291,6 +315,18 @@ class PaysageBissectrice6e(PaysageCercle6e):
     """La base des 5 paysages bissectrice + angles : celle du cercle 6e (questions au fil des lignes,
     Ti-Margo évitée, fin du 26/11, CHAP), ceinture verte (bleue pour bissectrice_defi)."""
     ceinture = "verte"
+
+    def t(self, *a, **k):
+        """Tout texte écrit par la scène reçoit le chapeau sur ses noms d'angle (xOy, xOz…)."""
+        return chapeauter(super().t(*a, **k))
+
+    def _disposer_q(self, question, choix, phrase):
+        r = super()._disposer_q(question, choix, phrase)
+        for g in r:
+            if isinstance(g, Mobject):
+                for f in g.get_family():
+                    chapeauter(f)
+        return r
 
     def lig(self, items, fs=34, buff=0.16):
         """Une ligne de morceaux (textes et angle_nom), alignés sur la base des textes."""
