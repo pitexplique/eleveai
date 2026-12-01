@@ -254,6 +254,7 @@ class ShortDer(AuditSynchro, MotsCales, Short6e):
     g_secante = EcransDer.g_secante
     g_triangle_pente = EcransDer.g_triangle_pente
     chaine = EcransDer.chaine
+    rect_produit = EcransDer.rect_produit
     _chevauche = EcransDer._chevauche
 
     # ⛔⛔ `_dans_cadre` N'EST PAS EMPRUNTÉ — voir l'en-tête du fichier. Celui du socle

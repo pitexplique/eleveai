@@ -919,6 +919,59 @@ class EcransDer(AuditSynchro, MotsCales, Notion6e):
                                 0.12, "triangle_dy", hors_audit=True)
         return VGroup(g, g.etiq_h, g.etiq_v)
 
+    def rect_produit(self, u=2.0, v=1.4, du=0.55, dv=0.42, centre=(-3.6, -0.3),
+                     k=1.25, fs=24):
+        """⭐⭐ LE RECTANGLE QUI GRANDIT — la règle du produit, VUE avant d'être écrite.
+
+        Un rectangle de côtés u et v a pour aire u × v. Quand u gagne un peu et v
+        gagne un peu, l'aire gagne **DEUX bandes** — u′v à droite, uv′ en haut — plus
+        un petit carré de coin qui disparaît. C'est pour ça que (uv)′ a deux termes,
+        et c'est la seule façon de le faire comprendre sans démonstration.
+
+        Adressable : `R.base`, `R.bande_u` (la bande de droite), `R.bande_v` (celle du
+        haut), `R.coin`, `R.cotes` (les quatre étiquettes), `R.etiq_u`, `R.etiq_v`.
+        ⛔ Chaque morceau est nommé : un `play` sur un glyphe pris au hasard dans un
+        groupe est un défaut déjà payé trois fois dans la maison.
+        ⚠️ `k` met tout à l'échelle de l'écran — les longueurs sont en unités Manim,
+        pas en unités de données : ce dessin n'est pas un graphe, il n'a pas de repère,
+        et c'est voulu. Un rectangle posé dans un repère obligerait à graduer des axes
+        qui ne disent rien ici.
+        """
+        x0, y0 = centre[0] - k * (u + du) / 2, centre[1] - k * (v + dv) / 2
+        U, V, DU, DV = k * u, k * v, k * du, k * dv
+
+        def rect(ax, ay, w, h, coul, op):
+            return Polygon(P(ax, ay), P(ax + w, ay), P(ax + w, ay + h), P(ax, ay + h),
+                           stroke_width=0, fill_color=coul, fill_opacity=op)
+
+        base = rect(x0, y0, U, V, BLEU_CALCUL, 0.30)
+        bande_u = rect(x0 + U, y0, DU, V, ORANGE_RETENUE, 0.45)
+        bande_v = rect(x0, y0 + V, U, DV, VIOLET_ACCENT, 0.45)
+        coin = rect(x0 + U, y0 + V, DU, DV, GREY_B, 0.35)
+        cadre = Polygon(P(x0, y0), P(x0 + U + DU, y0), P(x0 + U + DU, y0 + V + DV),
+                        P(x0, y0 + V + DV), stroke_color=GREY_A, stroke_width=2,
+                        fill_opacity=0)
+        g = VGroup(base, bande_u, bande_v, coin, cadre)
+        g.base, g.bande_u, g.bande_v, g.coin, g.cadre = (base, bande_u, bande_v,
+                                                         coin, cadre)
+        g.etiq_u = self._lisible(self.t("u", fs, BLEU_CALCUL)).next_to(
+            base, DOWN, buff=0.12)
+        g.etiq_v = self._lisible(self.t("v", fs, BLEU_CALCUL)).next_to(
+            base, LEFT, buff=0.12)
+        g.etiq_du = self._lisible(self.t("u′", fs, ORANGE_RETENUE)).next_to(
+            bande_u, DOWN, buff=0.12)
+        g.etiq_dv = self._lisible(self.t("v′", fs, VIOLET_ACCENT)).next_to(
+            bande_v, LEFT, buff=0.12)
+        g.cotes = VGroup(g.etiq_u, g.etiq_v, g.etiq_du, g.etiq_dv)
+        # ⛔ Les quatre lettres sont des étiquettes de FIGURE : elles sortent de
+        # l'audit, comme les graduations d'un axe. La voix dit « un rectangle de côtés
+        # u et v », elle n'énonce pas un nombre.
+        self.lettres(g.cotes)
+        if not self._dans_cadre(VGroup(g, g.cotes)):
+            print(f"HORS-CADRE rect_produit : le rectangle sort du cadre "
+                  f"(k = {k}) — reduire k", flush=True)
+        return VGroup(g, g.cotes)
+
     def chaine(self, etapes, y=0.0, x=-3.55, larg=6.2, fs=26, buff=0.28):
         """UNE CHAÎNE DE MACHINES : des valeurs et des boîtes, reliées par des flèches.
 
