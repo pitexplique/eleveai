@@ -288,6 +288,15 @@ function scoreOn20(bonnes: number, questions: number) {
 
 /** La bonne réponse à montrer : « 90° ou 90 ou 90 ° ou 90 degrés » est une seule réponse, écrite
  *  de plusieurs façons que le correcteur accepte. Deux vraies réponses restent toutes les deux. */
+/** ⭐ 01/12/2026 — une réponse tapée au pavé du lycée (« -3e^(-5) », touche eˣ)
+ *  s'affichait telle quelle : chapeau et parenthèses. On la compose en
+ *  puissance, sans rien changer à la correction. */
+function paveEnMath(s: string): string {
+  const t = String(s);
+  if (t.includes("$") || !/e\^\(/.test(t)) return t;
+  return `$${t.replace(/e\^\(([^()]*)\)/g, "e^{$1}").replace(/,/g, "{,}")}$`;
+}
+
 function reponseAffichee(expected: string[]): string {
   const vues = new Set<string>();
   return expected
@@ -297,6 +306,7 @@ function reponseAffichee(expected: string[]): string {
       vues.add(cle);
       return true;
     })
+    .map(paveEnMath)
     .join(" ou ");
 }
 
@@ -3831,7 +3841,7 @@ function WrongAnswerPanel({
             composé à du LaTeX brut ne compare rien. */}
         {userAnswer ? (
           <div className="mt-3 text-sm font-semibold text-slate-400">
-            Ta réponse : <MarkdownMath inline>{userAnswer}</MarkdownMath>
+            Ta réponse : <MarkdownMath inline>{paveEnMath(userAnswer)}</MarkdownMath>
           </div>
         ) : null}
       </div>

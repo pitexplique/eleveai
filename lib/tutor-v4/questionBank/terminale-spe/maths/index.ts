@@ -1,7 +1,8 @@
 // lib/tutor-v4/question-banks/maths/terminale-spe/index.ts
 
 import { tenir375 } from "@/lib/tutor-v4/questionBank/tenir-375";
-import type { TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import type { ComparatorName, TutorBankItemV4 } from "@/lib/tutor-v4/types";
+import { compareAnswer } from "@/lib/tutor/evaluation/comparators";
 import { fonctionReciproqueBank } from "./fonction-reciproque.bank";
 import { exposantsFractionnairesBank } from "./exposants-fractionnaires.bank";
 import { logExpBaseABank } from "./log-exp-base-a.bank";
@@ -43,7 +44,39 @@ import { integrationPartiesBank } from "./integration-parties.bank";
 import { integralesEncadrementBank } from "./integrales-encadrement.bank";
 import { sinusCosinusBank } from "./sinus-cosinus.bank";
 
-export const mathsTerminaleSpeQuestionBank: TutorBankItemV4[] = [
+/* ⛔ LA BONNE RÉPONSE S'AFFICHE UNE FOIS (01/12/2026). L'écran de correction
+   joint TOUT `expected` par « ou » : on lisait « 0,045 ou 0.045 ou 4,5 % ou
+   4,5% ou 9/200 », point décimal compris. Une variante que le comparateur
+   accepte déjà à partir des précédentes n'apprend rien à l'élève : elle quitte
+   `expected`. La correction ne change pas — chaque variante retirée est, par
+   construction, acceptée par celles qui restent. Les QCM ne sont pas touchés
+   (corrigés au texte exact). */
+function sansVariantesRedondantes(e: string[], c: ComparatorName): string[] {
+  const gardees: string[] = [];
+  for (const v of e) {
+    if (!gardees.length || !compareAnswer({ comparator: c, answer: String(v), expected: gardees })) gardees.push(v);
+  }
+  return gardees;
+}
+function uneReponseAffichee(banque: TutorBankItemV4[]): TutorBankItemV4[] {
+  return banque.map((item) => {
+    if (item.kind === "fixed") {
+      if (item.format === "qcm" || !item.expected || item.expected.length < 2) return item;
+      return { ...item, expected: sansVariantesRedondantes(item.expected, item.comparator) };
+    }
+    const generate = item.generate;
+    return {
+      ...item,
+      generate: (...a: Parameters<typeof generate>) => {
+        const q = generate(...a);
+        if (q.format === "qcm" || !q.expected || q.expected.length < 2) return q;
+        return { ...q, expected: sansVariantesRedondantes(q.expected, q.comparator) };
+      },
+    };
+  });
+}
+
+export const mathsTerminaleSpeQuestionBank: TutorBankItemV4[] = uneReponseAffichee([
   ...suitesBank,
   ...limitesSuitesBank,
   ...limitesFonctionsBank,
@@ -80,7 +113,7 @@ export const mathsTerminaleSpeQuestionBank: TutorBankItemV4[] = [
   ...tenir375(asymptotesSymetriesBank),
   ...tenir375(gaucheDroiteApproximationBank),
   ...tenir375(equadiffSecondOrdreBank),
-];
+]);
 
 export function getMathTerminaleSpeQuestionBank(args?: {
   notionId?: string | null;
