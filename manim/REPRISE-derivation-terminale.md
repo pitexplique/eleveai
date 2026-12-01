@@ -1,0 +1,402 @@
+# Série « Dérivation et variations » — terminale spé
+
+> **Écriture seulement.** ⛔ Aucun WAV, aucun rendu HD, aucune mise en ligne, aucun
+> `git push`. Tout est sur `poste2`, en local.
+>
+> ⭐⭐ **COMMENCE PAR LE § 1 (le pourquoi), LE § 3 (les règles) ET LE § 4 (le
+> manifeste).** Le § 9 dit l'état exact à la minute où cette note a été refermée.
+
+---
+
+## 1. Le trou, mesuré — et c'est lui qui a choisi ce chantier
+
+En terminale spé, **147 micro-compétences existent, 83 ont une vidéo, et 72 renvois de
+remédiation tombent dans le vide** : quand un élève échoue, le coach le renvoie vers un
+prérequis qui n'a rien à lui montrer.
+
+La notion `derivation_fonction` concentre à elle seule **15 de ces 72 renvois** :
+
+| micro | renvois qui tombent dedans |
+|---|---|
+| `derivation_variation` | **5** |
+| `derivation_formules` | **5** |
+| `derivation_composee` | **3** |
+| `derivation_tangente` | **2** |
+
+⭐ **Et trois de ces renvois viennent des séries livrées cette semaine** : `ln_deriver`
+et `exp_deriver` ont `derivation_composee` pour prérequis, et il est vide. C'est pour ça
+que cette série passe **avant** les équations différentielles, qui ne débloquent aucun
+renvoi.
+
+⭐ **Donc l'ordre d'arbitrage, si le temps manque : E5 (`derivation_variation`), E1
+(`derivation_formules`), E4 (`derivation_composee`) d'abord.** Les trois plus demandés
+en remédiation.
+
+---
+
+## 2. Le patron à suivre, et il est à côté
+
+`manim/REPRISE-logarithme-terminale.md` (3 659 lignes) porte la méthode complète de la
+série livrée ce matin (12 vidéos, 58 min 35 s, en ligne et branchées au coach). ⛔ Ne la
+relis pas en entier : les § **7.4** (les titres), **7.5** (trois propositions), **19**
+et **20** (l'état final, les quatre défauts corrigés, les pièges de socle) suffisent, et
+`manim/scripts/terminale/ln_definition.py` est la forme exacte d'un épisode qui marche.
+
+L'ordre des 8 épisodes **est lu** dans
+`lib/tutor-v4/knowledge/maths/terminale-spe/microSkills.ts`, où chaque micro déclare son
+prérequis — ce n'est pas un choix de style :
+
+```
+derivation_formules → derivation_somme_produit_quotient → derivation_composee
+                    → derivation_variation → derivation_optimisation → derivation_defi
+composee_ecrire (prérequis vide, mais il précède derivation_composee dans le sens)
+derivation_tangente ← derivation_formules
+```
+
+---
+
+## 3. Les règles qui ne se discutent pas
+
+1. ⛔⛔ **TROIS propositions par question, jamais quatre.** `q_tete` boucle sur
+   `zip("ABC", choix)` et **`zip` tronque en silence** : une quatrième carte ne serait
+   jamais affichée et rien ne le dirait. `q_montrer_choix` va de même chercher `"A : "`,
+   `"B : "`, `"C : "` dans le texte de la voix — un `D : ` ne serait jamais cherché.
+2. ⭐⭐ **≤ 2,6 mots/s de temps de lecture par bloc, visé DÈS L'ÉCRITURE.** Hier, 8 blocs
+   de la série du logarithme étaient au-dessus de 3,0 et il a fallu refaire **6 épisodes
+   en HD** pour les corriger. L'outil est
+   `manim/poste2/temps-de-lecture-derivation.py`.
+3. ⛔⛔ **On allonge le temps, on ne raccourcit JAMAIS le texte.** Hier matin, 616 mots
+   sur 1 431 ont été coupés pour tenir une durée, et le domaine `]0 ; +∞[` a disparu de
+   l'**énoncé** d'une question. Aucun instrument ne l'a vu. Si un bloc est long, il
+   reste long.
+4. ⛔ **`≤` et `≥`** (U+2264 / U+2265). Les variantes `⩽` et `⩾` (U+2A7D / U+2A7E) **ne
+   se rendent pas** — carré vide, et ni le dry run ni l'audit ne voient un tofu. Le
+   socle les REFUSE.
+5. ⭐ **Les titres sont des questions concrètes**, pas des intitulés de leçon, et chaque
+   épisode a une situation réelle. L'accroche paraît à l'écran vers 8 s.
+6. ⭐ **Le contre-contrôle du titre et de l'accroche** : ni l'un ni l'autre ne contient
+   la réponse d'une question de l'épisode. Fait pour les huit, § 4.3.
+7. ⭐ **La `RESPIRATION = 0.7` du socle du logarithme est gardée telle quelle.** Elle a
+   été posée le 30/11 par décision de Frédéric, sur une mesure (108 écrans sur 126 se
+   fermaient entre 0,2 et 0,6 s après la dernière syllabe), et elle coûte ~11 s par
+   paysage. ⛔ Ce n'est pas un réglage à ajuster.
+8. ⛔ **Les entiers s'écrivent en chiffres, les fractions en MOTS dans la voix** (« un
+   demi », « un sur x ») : l'écran écrit `1/2`, la voix dit « un demi ».
+9. ⭐ **Les chapitres de réponse nomment le GESTE, jamais le verdict** : ils partent
+   verbatim dans la description YouTube, et « Réponse : 5 » se lirait sans ouvrir la
+   vidéo.
+10. ⭐ **`02-idee` traite un AUTRE cas que `04-question` et que `07-question`**, et **le
+    paysage ne rejoue jamais l'exemple de son short**. ⛔ Aucun instrument ne le voit :
+    table de contrôle au § 4.4.
+
+---
+
+## 4. LE MANIFESTE DES 16 ÉPISODES
+
+### 4.1 La décision de visuel, prise AVANT le premier épisode
+
+⭐⭐ **CE QUE LA SÉRIE DOIT FAIRE COMPRENDRE : la dérivée n'est pas une formule, c'est UN
+NOMBRE QU'ON LIT SUR UN DESSIN — la pente de la tangente.** Tant que l'élève n'a pas vu
+ce nombre se lire, « f ′(x) = 2x » n'est qu'une recette. D'où l'objet central du socle,
+`g_triangle_pente` : **on avance de 1 vers la droite, on regarde de combien on monte, et
+CE nombre est la dérivée.** Les formules (E1) sont alors des raccourcis pour un nombre
+déjà vu.
+
+C'est l'équivalent, pour ce chapitre, du MIROIR de la série du logarithme : un seul
+geste visuel, repris d'un épisode à l'autre avec une marche de plus à chaque fois.
+
+**LE CODE COULEUR, et il tient les seize épisodes :**
+
+| couleur | ce qu'elle porte |
+|---|---|
+| bleu (`BLEU_CALCUL`) | la courbe de f — ce qu'on observe |
+| **ambre** (`ORANGE_RETENUE`) | **la tangente, la pente, f ′ — c'est la DÉRIVÉE, vue** |
+| violet (`VIOLET_ACCENT`) | la sécante (la pente MOYENNE), et la courbe de f ′ |
+| vert (`VERT_OK`) | le résultat juste, le trajet parcouru |
+| rouge (`ROUGE_ERREUR`) | l'erreur, le piège |
+| gris pointillé | les constructions de lecture (pointillés, niveaux) |
+
+⛔ **ET LA DÉCISION QUI VA AVEC, écrite une fois pour toutes : ce socle n'impose PAS
+l'orthonormalité.** `miroir()` de la série du logarithme LÈVE si les deux échelles
+diffèrent, parce qu'une symétrie par y = x n'y ressemblerait plus. Ici le propos est une
+PENTE, et une pente n'est pas un angle : « +1 à droite, +4 en haut » se lit sur un
+repère non orthonormé exactement comme sur un repère carré, **pourvu que les deux côtés
+du triangle portent leur valeur écrite** — et `g_triangle_pente` les écrit toujours.
+⚠️ La contrepartie, et elle est absolue : **la série ne dit JAMAIS « la tangente fait
+45° », ni « regarde l'angle ».** Elle dit toujours un nombre.
+⭐ Le § 19.2 de la note du logarithme nomme le prix de l'autre choix : imposer une
+contrainte là où elle ne sert pas coûte les trois quarts de la figure, et c'est « une
+figure exacte qui ne montre rien » sous une forme qu'aucun instrument ne nomme.
+
+### 4.2 Le gabarit — 15 clips pour un paysage, 6 pour un short
+
+**Paysage** (16:9, ceinture VERTE) : `00-garde` · `01-situation` · `02-idee` ·
+`03-theoreme` · `04-question` · `04b-reponse` · `05-appliquer` · `06-piege` ·
+`07-question` · `07b-reponse` · `08-rediger` · `09-defi` · `09b-correction` ·
+`10-finale` · `11-abonne`.
+
+**Short** (9:16, 1080×1920, ceinture BLANCHE) : `00-accroche` · `01-image` ·
+`02-question` · `02b-reponse` · `03-commentaire` · `04-abonne`.
+
+⭐ **Trois lignes de question à l'écran au MAXIMUM** — à quatre, le bas des cartes
+descend sur Ti Margo et lui coupe la tête.
+⭐ **La question dit à l'écran exactement ce que la voix dit, mot pour mot.**
+⭐ Un `04-question` finit par « Mets pause, et choisis ! », un `09-defi` par « Mets
+pause, et cherche ! » : c'est sur ces mots que l'écran bascule.
+
+### 4.3 Les huit titres, les huit accroches, et leur contre-contrôle
+
+| | micro | titre (la question concrète) | accroche (vers 8 s) | centre d'intérêt |
+|---|---|---|---|---|
+| **E1** | `derivation_formules` | **« À quelle vitesse, pile à cet instant ? »** | une courbe, un instant, un seul nombre | `voitures-motos` |
+| **E2** | `derivation_somme_produit_quotient` | **« Un sandwich de plus, combien de bénéfice en plus ? »** | trois opérations, trois règles | `argent-budget` |
+| **E3** | `composee_ecrire` | **« Et si on échange les deux étapes ? »** | deux étapes, deux ordres possibles | `jeux-video` |
+| **E4** | `derivation_composee` | **« Combien de degrés perd-il par heure ? »** | deux pentes, et une seule question | `meteo-climat` |
+| **E5** | `derivation_variation` | **« À quel kilomètre ça commence à descendre ? »** | le signe d'un nombre, et le sens d'une courbe | `course-trail` |
+| **E6** | `derivation_tangente` | **« Il quitte la vague : dans quelle direction ? »** | une droite, et un seul point de contact | `surf` |
+| **E7** | `derivation_optimisation` | **« 40 m de grillage, quelle surface au maximum ? »** | une quantité à rendre la plus grande possible | `nature-ecologie` |
+| **E8** | `derivation_defi` | **« À quel instant le son est-il le plus fort ? »** | un exercice de bac, du début à la fin | `musique` |
+
+**LE CONTRE-CONTRÔLE, fait un par un** — aucun titre ni aucune accroche ne contient la
+réponse d'une des deux questions-pauses de son épisode :
+
+| | réponse de `04` | réponse de `07` | le titre les contient-il ? | l'accroche ? |
+|---|---|---|---|---|
+| E1 | `5x⁴` | `1/(2√x)` | non | non |
+| E2 | `2x ln x + x` | `−1/x²` | non | non |
+| E3 | `12` | `1 et 2` | non | non — ⚠️ « l'ordre n'est pas un détail » avait été écarté : c'était la réponse de `04` ET de `07` |
+| E4 | `3e^(3x)` | `6x(x² + 1)²` | non | non — ⚠️ « deux pentes qui se multiplient » écarté : c'est l'idée de `02-idee`, pas une réponse de question, mais il annonçait le geste trop tôt |
+| E5 | `est décroissante` | `[2 ; +∞[` | non | non |
+| E6 | `f ′(a)` | `y = 3x − 2` | non | non |
+| E7 | `f ′(x) = 0` | `x = 3` | non | non — ⚠️ « le sommet, et comment on le trouve » écarté : il nommait le geste de `04` |
+| E8 | `le produit et la composée` | `positif puis négatif` | non | non |
+
+### 4.4 Les cas traités, écran par écran — ⛔ AUCUN INSTRUMENT NE LE VÉRIFIE
+
+Règle : `02-idee` traite un AUTRE cas que `04` et que `07`, et le paysage ne rejoue
+jamais l'exemple de son short.
+
+| | `02-idee` | `04-question` | `05-appliquer` | `07-question` | `09-defi` | le short |
+|---|---|---|---|---|---|---|
+| E1 | d(t) = t², sécantes → tangente en t = 1 | (x⁵)′ | d′(3) = 6 m/s | (√x)′ | 3x⁴ − 5x + 2 ; 2eˣ + ln x | (1/x)′, triangle sur √x en 1 |
+| E2 | la SOMME : B = R − C | (x² ln x)′ | le coût moyen C(x)/x | ((2x+1)/x)′ | (x²+1)(x−3) ; x/(x+1) | (x eˣ)′, le rectangle |
+| E3 | +3 puis au carré, x = 2 | f∘g(1) avec 2x et x+5 | décomposer (3x+1)⁴ | (ln x)² et ln(x²) en e | g∘f(3), f∘g(3), (2x−5)³ | ×2 puis +1 sur 5 ; g∘f(1) avec 3x et x+2 |
+| E4 | la chaîne altitude → température | (e^(3x))′ | ((2x+1)⁵)′ | ((x²+1)³)′ | e^(−2x) ; √(4x+1) | les engrenages du vélo ; (ln 5x)′ |
+| E5 | les deux tangentes du trail, km 2 et km 5 | le théorème, f ′ < 0 | le tableau de a(x) | x² − 4x | x³ − 3x sur [−2 ; 2] | 4x − x² ; f ′(3) = 0 change de signe |
+| E6 | la trajectoire x²/4 en x = 2 | le coefficient directeur | x² en a = 3 | x³ en a = 1 | 1/x en 2, puis la parallèle | √x en a = 4 ; f(2) = 5, f ′(2) = −3 |
+| E7 | le petit enclos x(6 − x) | on résout f ′(x) = 0 | l'enclos 40 m : x(40 − 2x) | x² − 6x + 10 sur [0 ; 5] | la boîte, plaque de 12 cm | le ballon −5t² + 10t |
+| E8 | la tangente en 0 : y = 5t | quelles règles pour 5t e^(−t/2) | le tableau de v | le signe de v ′ | (x − 1)eˣ sur [−2 ; 2] | x e^(−x) |
+
+### 4.5 ⭐ La place de la bonne réponse
+
+⛔ **Elle n'est pas tirée au sort, elle est RÉPARTIE À LA MAIN et comptée** — une place
+tirée à chaque écriture donne, sur 24 questions, des paquets que l'élève sent.
+
+| | `04` | `07` | | short |
+|---|---|---|---|---|
+| E1 | **B** | **A** | S1 | **B** |
+| E2 | **B** | **C** | S2 | **C** |
+| E3 | **A** | **C** | S3 | **A** |
+| E4 | **C** | **B** | S4 | **C** |
+| E5 | **B** | **C** | S5 | **A** |
+| E6 | **B** | **A** | S6 | **C** |
+| E7 | **B** | **A** | S7 | **A** |
+| E8 | **A** | **C** | S8 | **B** |
+
+**Compte : A = 8 · B = 8 · C = 8**, sur 24 questions. ⭐ Mesuré sur l'état final par
+`manim/poste2/controler-derivation.py`, pas compté à la main une seconde fois.
+
+### 4.6 ⭐ La devinabilité par la LONGUEUR
+
+Le piège : si la bonne réponse est systématiquement la plus longue, l'élève gagne sans
+rien savoir. ⭐ **Dans cette série la bonne réponse est, presque partout, la PLUS
+COURTE** — et ce n'est pas un hasard de rédaction : les deux leurres portent leur
+**fausse justification**, celle qu'un élève écrit vraiment (« x⁴ : on baisse juste
+l'exposant », « 2, on dérive le haut et le bas séparément », « 3(x² + 1)², sans
+l'intérieur »). Un leurre qui porte sa raison est un meilleur leurre **et** il est plus
+long que la bonne réponse.
+⛔ Et ce que la mesure ne voit pas : elle compte des caractères, pas de la plausibilité.
+Un leurre court et absurde reste un mauvais leurre même quand la longueur est bonne.
+
+---
+
+## 5. Le socle — ce qui est neuf, et ce qui est repris
+
+Deux fichiers, **recopiés** de `ln_ecrans.py` (1 245 l.) et `ln_ecrans_short.py`
+(413 l.) :
+
+| fichier | lignes | ce qu'il est |
+|---|---|---|
+| `manim/scripts/terminale/der_ecrans.py` | 1 144 | le socle des 8 paysages |
+| `manim/scripts/terminale/der_ecrans_short.py` | 440 | le socle des 8 shorts |
+
+⛔⛔ **POURQUOI RECOPIÉS ET NON IMPORTÉS, et ici il y a une raison de plus que la
+convention :** `ln_ecrans.py` sert les douze épisodes de la série du logarithme, **en
+production depuis ce matin**. Un rendu lit son socle À L'IMPORT : modifier celui-là
+changerait ce que servent douze vidéos en ligne, **sans un mot**.
+
+**Ce qui est JETÉ** (un socle qui garde ce qu'il ne sert pas ment sur ce qu'il fait) :
+toute la boîte à MIROIR — `miroir`, `m_reflechir`, `m_rebond`, `m_bout_a_bout`,
+`m_triangle_pente`, `m_asymptote`, `m_demi_droite`, `m_effacer`, `m_etiq_courbe`,
+`m_valeur_axe`, `m_pt_nomme`, `m_pt`.
+
+**Ce qui est NEUF :**
+
+| méthode | ce qu'elle fait, et le garde-fou qu'elle porte |
+|---|---|
+| `graphe(f, xr, yr, …, fp=, trace=)` | le repère et la courbe, adressables (`G.ax`, `G.etiq`, `G.cf`). ⛔⛔ Garde `HORS-FENETRE` : **une courbe qui sort de la fenêtre ne le dit à personne** — un SVG coupe sans un mot, `BORDS=1` ne surveille que les objets inscrits, et une courbe tronquée reste une courbe. On échantillonne 60 points et on CRIE le dépassement avec sa valeur. ⚠️ `print`, pas d'exception : sortir du cadre est parfois voulu |
+| `g_fp(G, a)` | f ′(a). ⛔ Si `G.fp` est absente c'est un taux centré : il sert à DESSINER, **jamais à afficher un nombre** (un taux sur 1e−5 donne 0,4999999 là où l'écran doit écrire 0,5) |
+| `g_tangente(G, a, demi=)` | ⛔⛔ **BORNÉE À LA FENÊTRE, et c'est le défaut que la série aurait payé seize fois** : dès que la pente dépasse (yᵐᵃˣ − yᵐⁱⁿ)/(2·demi), la tangente sort du cadre. En paysage ça fait un trait qui traverse la colonne de droite ; en 9:16 ça arrive pour une pente de **2** |
+| `g_secante(G, a, h)` | la pente MOYENNE, celle qui devient la tangente quand h → 0. Prolongée un peu de chaque côté, sinon elle ressemble à une corde |
+| ⭐⭐ `g_triangle_pente(G, a, dx=)` | **le geste de la série.** Adressable (`T.h`, `T.v`, `T.etiq_h`, `T.etiq_v`). Les deux côtés portent leur valeur écrite — c'est ce qui autorise le repère non orthonormé. ⚠️ `texte_dy=` à la main dès que le nombre n'est pas rond |
+| `chaine(etapes, y=)` | deux machines à la suite : l'objet de E3. ⚠️ Largeur bornée à **6,2**, mesurée : `BORDS=1` a sorti `x[−6,80 ; −0,20]` pour une marge qui s'arrête à 6,68 |
+| ⭐⭐ `_g_etiq` | **UNE SEULE poseuse d'étiquette pour les quatre.** Le socle du logarithme portait la même logique à TROIS endroits avec trois niveaux de rigueur, et sa note le résume : « c'est toujours le moins rigoureux qui décide de ce qu'on voit à l'écran » (§ 20.4, le piège qui a mordu DEUX fois) |
+| `g_etiq_courbe`, `g_pt`, `g_pt_nomme`, `g_valeur_axe`, `g_frontiere`, `g_effacer` | les quatre poseuses et l'effacement complet (axes + courbes + **étiquettes** : le piège n° 1 du socle voisin, qui laissait un « ln » orphelin flotter sur E4 `04b`) |
+
+### 5.1 ⛔⛔ UNE CORRECTION QUE CE SOCLE FAIT ET QUE CELUI DONT IL EST RECOPIÉ NE FAIT PAS
+
+`ln_ecrans_short.py` fait `_dans_cadre = EcransLn._dans_cadre`. Or ce test porte des
+bornes **écrites en dur** : `±7,1` en x et `±4,0` en y, qui sont celles du **16:9**. En
+9:16 le cadre fait 4,5 d'unités de large : la marge utile s'arrête à **x = ±2,115**.
+**Une étiquette posée à x = 3 passait donc le test « dans le cadre » tout en étant HORS
+de l'image**, et un SVG coupe ce qui dépasse sans un mot.
+
+⭐ `der_ecrans_short.py` le RÉÉCRIT sur `bord_x` / `bord_y`, qui lisent le cadre réel.
+⚠️⚠️ **Le même emprunt existe dans `ln_ecrans_short.py` et dans
+`trigo_ecrans_short.py`.** ⛔ **HORS DE MON PÉRIMÈTRE : signalé au chef, PAS corrigé
+ici** — ces deux socles servent des séries en production, et une correction de socle
+périme toutes leurs planches.
+⚠️ Ce qui les a sauvés jusqu'ici : leurs étiquettes sont posées près de l'origine, donc
+le défaut dormait. Il se réveille au premier repère décentré.
+
+---
+
+## 6. Les instruments, et la commande exacte
+
+```
+# un dry run — ⚠️ écrire dans un fichier et ÉCLATER LES RETOURS CHARIOT, sinon le
+# grep ancré SOUS-COMPTE (il tombe sur les barres de progression de Manim)
+bash manim/poste2/dry-derivation.sh            # les seize
+bash manim/poste2/dry-derivation.sh paysages   # les 8 paysages
+bash manim/poste2/dry-derivation.sh shorts     # les 8 shorts
+bash manim/poste2/dry-derivation.sh e5         # un seul, par son TAG
+#   ⚠️ un argument inconnu REFUSE (code 2) au lieu de ne rien faire et d'imprimer
+#      le récapitulatif des VIEUX journaux — défaut payé par la série voisine.
+
+# le temps de lecture
+python -X utf8 manim/poste2/temps-de-lecture-derivation.py
+python -X utf8 manim/poste2/temps-de-lecture-derivation.py --tous
+python -X utf8 manim/poste2/temps-de-lecture-derivation.py --etalonner   # il doit CRIER
+```
+
+⛔⛔ **LE `--media_dir` N'EST PAS CELUI DE LA SÉRIE DU LOGARITHME, ET C'EST MESURÉ
+AILLEURS :** deux Manim à la fois **dans le même `--media_dir`** corrompent le cache
+texte→SVG (`ParseError: no element found`, et l'épisode sort à 5 écrans sur 15 — un
+échec franc qu'on peut prendre pour un défaut du code ; § 20.5 de la note du
+logarithme). Cette série rend donc dans `manim/scripts/terminale/media-der`.
+⭐ C'est vrai **entre séries** (media_dir différents) et ⛔ **faux à l'intérieur d'une
+série** : un seul Manim à la fois par `media_dir`.
+
+### 6.1 ⛔⛔ CE QU'AUCUN DE CES INSTRUMENTS NE VOIT
+
+- **Les RECOUVREMENTS.** C'est de loin la famille la plus fréquente : 24 des 31 défauts
+  de la série du logarithme étaient un texte posé sur un autre objet, ou une figure
+  exacte qui ne montre rien. `BORDS=1` surveille ce qui *dépasse*, `SERRE` ce qui se
+  *touche parmi les étiquettes enregistrées* ; **rien ne surveille un texte écrit
+  par-dessus une courbe, une carte ou un autre texte.** Seule l'image le sort, et trois
+  fois il a fallu le **zoom** et non la vignette.
+- ⛔⛔ **LA PLANCHE NE MONTRE PAS TOUS LES ÉCRANS, ET ELLE NE LE DIT PAS.** Un écran de
+  RÉPONSE hérite de la figure et des cartes de sa question, donc il n'est pas détecté
+  comme un écran neuf : **les écrans de QUESTION ne sont jamais sur une planche.** Il
+  faut les extraire soi-même à l'instant donné par la ligne `ECRAN` du dry run.
+- **La plausibilité d'un leurre**, et **qu'un écran ne donne pas sa propre réponse** :
+  aucun instrument ne lit une intention. Vérifié à la main au § 4.4.
+- **Que l'énoncé d'une question dit ce que le manifeste dit.** C'est par là que le
+  domaine `]0 ; +∞[` a disparu d'un énoncé dans la série voisine. **Ce contrôle manque
+  toujours.**
+- ⛔ **Le temps de lecture SANS WAV** : voir le § 7, qui dit le MODE de la mesure.
+
+---
+
+## 7. ⭐⭐ LE TEMPS DE LECTURE — ET LE CHIFFRE N'A DE SENS QU'AVEC SON MODE
+
+`manim/poste2/temps-de-lecture-derivation.py` est recopié de
+`temps-de-lecture-logarithme.py`. ⛔⛔ **ET IL EST LANCÉ ICI DANS UN MODE QUI N'EST PAS
+CELUI DE LA SÉRIE VOISINE, ce qui doit être dit avant tout chiffre :**
+
+| | la série du logarithme | ICI |
+|---|---|---|
+| WAV | **oui**, les 12 | **non**, aucun |
+| marques | oui, 7 172 | non |
+| l'instant d'un bloc | celui de son repère dans la voix | **0, l'ouverture de son écran** (`instant()` rend 0,0 faute de marques) |
+| la durée d'un écran | la voix + les marges | **la somme de ses animations** (`_duree_voix` est nul, donc `au_mot` n'attend rien) |
+
+⭐ **Donc le débit mesuré ici n'est PAS le débit du film sonorisé**, et il ne s'y compare
+pas. Les deux effets jouent en sens contraire — les écrans sont 4 à 5 fois plus courts
+(ce qui fait monter le débit), mais chaque bloc est daté de l'ouverture de son écran et
+non de son repère (ce qui le fait baisser).
+⛔ **Un zéro obtenu dans ce mode ne blanchit donc pas la série.** Il dit que les textes
+sont **courts dès l'écriture**, ce qui est l'objectif n° 2 du § 3 ; la mesure qui compte
+reste à refaire **juste après les WAV, avant le premier HD** (§ 19.5 de la note du
+logarithme : sans WAV les bornes `ECRAN` sont 60 à 70 % trop courtes).
+⭐⭐ **Et la leçon de la série sinus sur cet outil, qui vaut plus que le chiffre :** il
+annonçait « 0 bloc » sur quatre shorts **en n'ayant rien regardé**, puis « 9 écrans sur
+15 » couverts tout en affichant un ✅. **Devant un zéro, demander d'abord « sur
+combien ? »** — c'est pourquoi le § 9 donne toujours les deux nombres.
+
+---
+
+## 8. ⛔ CE QUI N'EXISTE PAS, ET QU'IL NE FAUT PAS CROIRE FAIT
+
+- **0 WAV, 0 marque, 0 rendu HD, 0 planche regardée à l'image.**
+- **0 fichier sur R2, 0 clé dans `lib/videos/videos-r2.json`, 0 ligne de coach.**
+- **Rien n'est poussé.** Tout est sur `poste2`, en local.
+- ⛔⛔ **Les écrans de QUESTION n'ont été regardés sur AUCUN épisode** (la planche ne les
+  montre jamais : c'est exactement là qu'était le seul défaut visuel de la série du
+  logarithme, un « 3exp » sorti au zoom ×4).
+
+---
+
+## 9. L'ÉTAT EXACT — ⭐⭐ COMMENCE PAR ICI
+
+> ⚠️ Cette section est tenue au fil de l'eau. Les chiffres sont **mesurés sur l'état
+> final**, jamais repris d'un journal de travail.
+
+### 9.1 Ce qui est fait, et mesuré
+
+**Les deux socles** — commit `78170eed8`.
+`der_ecrans.py` (1 144 l.) et `der_ecrans_short.py` (440 l.), exercés une fois par un
+banc d'essai jetable (une scène paysage et une scène short qui appellent `graphe`,
+`g_tangente`, `g_triangle_pente`, `g_secante`, `g_pt_nomme`, `g_valeur_axe`,
+`g_frontiere`, `g_etiq_courbe`, `chaine`, `tab_variations`) :
+
+- **16:9 : 4 écrans, 0 BORD, 0 SERRE, 0 RECOUVREMENT, 0 PLACE** (toutes les étiquettes
+  ont trouvé leur place par défaut) ;
+- **9:16 : 3 écrans, 0 BORD, 0 SERRE, 0 RECOUVREMENT, 0 PLACE** ;
+- le garde `HORS-FENETRE` a **parlé** sur un tracé volontairement débordant
+  (`f(2,30) = 5,29` pour une fenêtre à 5,2) — ⭐ l'instrument a été vu crier avant qu'on
+  croie son silence ;
+- ⛔ `chaine` a été corrigée sur cette mesure : largeur 6,6 → **6,2**.
+- ⛔ Le banc d'essai est **supprimé** : un fichier jetable qui reste devient un fichier
+  qu'on croit utile.
+
+### 9.2 Ce qui reste, dans l'ordre exact
+
+1. **E1 à E8**, paysage par paysage : la voix (`manim/voix/terminale-der-*.json`), puis
+   la scène, puis un dry run, puis le temps de lecture. ⛔ Jamais un lot.
+2. **S1 à S8**, les shorts. ⚠️ `-r 480,854` au rendu, et Manim range dans `854p15` (il
+   nomme d'après la HAUTEUR).
+3. **Le dry run des seize**, et le temps de lecture sur les seize.
+4. ⏳ **Puis, et seulement sur la parole du chef** : les voix à faire valider, les WAV
+   (⛔⛔ `-Debit -6` AUX DEUX ÉTAPES — à la génération du WAV *et* à celle des marques,
+   sinon les marques datent une autre voix que le WAV, tous les `au_mot` glissent et
+   aucun outil ne le dit), les planches, les HD un par un.
+
+### 9.3 Les commits
+
+| commit | ce qu'il porte |
+|---|---|
+| `78170eed8` | les deux socles (`der_ecrans.py`, `der_ecrans_short.py`) |
+
+⛔ **Par chemin explicite, jamais `git add -A`** : plusieurs sessions travaillent dans ce
+dépôt en même temps.

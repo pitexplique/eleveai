@@ -722,7 +722,7 @@ class EcransDer(AuditSynchro, MotsCales, Notion6e):
         return False
 
     def _g_etiq(self, G, texte, ancre, essais, color=WHITE, fs=24, buff=0.14,
-                quoi="etiq"):
+                quoi="etiq", hors_audit=False):
         """LA POSEUSE D'ÉTIQUETTE DE LA SÉRIE — et il n'y en a qu'une.
 
         Elle essaie les places de `essais` dans l'ordre, garde la PREMIÈRE qui est
@@ -740,6 +740,21 @@ class EcransDer(AuditSynchro, MotsCales, Notion6e):
         `dire()` vient de vider tout registre porté par la scène. La bonne portée
         n'est ni l'appel ni l'écran, c'est LE REPÈRE."""
         t = self._lisible(self.t(texte, fs, color))
+        # ⛔⛔ UN NOMBRE QU'ON LIT SUR UNE FIGURE SORT DE L'AUDIT, ET C'EST UNE
+        # INCOHÉRENCE DU SOCLE VOISIN QUI EST CORRIGÉE ICI. `AUDIT=1` cherche chaque
+        # nombre affiché dans le TEXTE de la voix. Une valeur posée sur un axe, ou le
+        # « +1 » d'un triangle de pente, est un nombre qu'on LIT — exactement comme
+        # une graduation, qui est `sans_audit` depuis toujours.
+        # ⚠️ Et dans le socle du logarithme la MÊME étiquette était auditée ou non
+        # selon le hasard : `m_valeur_axe` RECOLORE la graduation quand l'axe porte
+        # déjà cette valeur (donc elle rend un objet `sans_audit`), et en pose une
+        # neuve sinon (donc auditée). Mesuré sur E1 de cette série : `05-appliquer`
+        # criait `AUDIT-ABSENT « 3 »` parce que la voix dit « à la troisième seconde »
+        # et l'écran écrit « 3 » — un faux positif que rien ne distinguait d'un vrai.
+        # ⭐ `lettres()` et pas `sans_audit()` : `AUDIT_TOUT=1` les rend visibles, donc
+        # l'inventaire de ce que l'audit ne couvre pas reste possible.
+        if hors_audit:
+            self.lettres(t)
         for i, d in enumerate(essais):
             b = buff if not isinstance(d, tuple) else d[1]
             dd = d if not isinstance(d, tuple) else d[0]
@@ -810,7 +825,8 @@ class EcransDer(AuditSynchro, MotsCales, Notion6e):
         ecart = 0.46 if axe == "x" else 0.62
         d1, d2 = (DOWN, UP) if axe == "x" else (LEFT, RIGHT)
         essais = [(d1, 0.16), (d1, 0.16 + ecart), (d2, 0.16), (d2, 0.16 + ecart)]
-        return self._g_etiq(G, texte, ancre, essais, color, fs, 0.16, "valeur_axe")
+        return self._g_etiq(G, texte, ancre, essais, color, fs, 0.16, "valeur_axe",
+                            hors_audit=True)
 
     def g_frontiere(self, G, axe, v, color=JAUNE_TITRE, sw=3):
         """La droite x = v ou y = v, en pointillés, et INSCRITE au registre des
@@ -898,9 +914,9 @@ class EcransDer(AuditSynchro, MotsCales, Notion6e):
         t_h = texte_dx if texte_dx is not None else f"+{self.nombre(dx)}"
         t_v = texte_dy if texte_dy is not None else self.nombre(round(dy, 4))
         g.etiq_h = self._g_etiq(G, t_h, hh, [DOWN, (DOWN, 0.42), UP], color, fs,
-                                0.12, "triangle_dx")
+                                0.12, "triangle_dx", hors_audit=True)
         g.etiq_v = self._g_etiq(G, t_v, vv, [RIGHT, (RIGHT, 0.42), LEFT], color, fs,
-                                0.12, "triangle_dy")
+                                0.12, "triangle_dy", hors_audit=True)
         return VGroup(g, g.etiq_h, g.etiq_v)
 
     def chaine(self, etapes, y=0.0, x=-3.55, larg=6.2, fs=26, buff=0.28):
