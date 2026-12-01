@@ -756,14 +756,51 @@ produit aucune image, et les six dégagements qu'elle a calculés (400 points pa
 boîtes mesurées dans la police) sont **du calcul, pas de l'œil**. ⭐ Deux étiquettes
 frôlent **leur propre** courbe (« +4 € » à 0,068, « R » à 0,000), ce qui est le rôle de
 `g_etiq_courbe` — liseré noir et `z_index 10` — donc nommé et laissé, pas tu.
-⏳ **Une planche `-ql` des deux écrans `01-situation` et `02-idee` a été AUTORISÉE** à
-`der-e6-e8`, suffixe `-b`, ⛔ **`-ql` seulement, aucun HD, aucun WAV** : elle regarde un
-écran qu'elle vient de refaire, elle ne déverrouille pas l'étape D. Les cinq questions
-posées, à regarder **au ZOOM et pas à la vignette** : le triangle rouge est-il sur la
-courbe rouge ; les quatre étiquettes des deux triangles se lisent-elles séparément ; le
-« +4 € » est-il lisible ; l'écart des deux courbes se voit-il comme une soustraction de
-pentes ; et le « C » de `01-situation` est-il dégagé de « R : 6x ».
-⛔⛔ **SON RAPPORT TOMBERA DANS LE VIDE** (§ 10.8) : va le chercher chez elle.
+### ✅✅ LA PLANCHE A ÉTÉ RENDUE ET REGARDÉE — LES CINQ POINTS SONT OUI
+
+Planche `-ql` des deux écrans, suffixe `-b`, par une scène jetable **hors dépôt** qui
+n'appelait que `situation()` et `idee()`. ⛔ Aucun fichier suivi touché, aucun HD, aucun
+WAV, rien de poussé — vérifié ici : `git status` propre sur le territoire, 0 journal
+périmé sur 16, aucun commit après `7eb1b0209` et `6ab6fa3f2`.
+
+1. ✅ à **×4** : l'hypoténuse du triangle bleu EST la droite bleue, celle du rouge EST la
+   courbe rouge. **La figure fausse est réparée, et c'est l'image qui le dit.**
+2. ✅ les quatre étiquettes des deux triangles se lisent séparément, aucune ne mord un
+   trait qui n'est pas le sien.
+3. ✅ à **×9** : la courbe passe au-dessus de « +4 € » avec un noir franc entre elle et les
+   glyphes ; elle frôle le coin de la boîte, pas les caractères — le liseré n'a pas eu à
+   travailler.
+4. ✅ **et c'est ce qui marche le mieux** : les deux triangles alignés verticalement, le
+   même « +1 », et le vertical bleu visiblement plus haut que le rouge. *La soustraction
+   des pentes se voit sans qu'on l'explique.*
+5. ✅ « C » est loin de « R : 6x », dans le couloir entre les deux courbes.
+
+### ⏳⏳ A. UN DÉFAUT PRÉ-EXISTANT QUE LA PLANCHE A SORTI, ET QUI RESTE OUVERT
+
+⛔ **« R : 6x » de `01-situation` est TRAVERSÉ PAR LA COURBE ROUGE** — confirmé à ×8 : le
+trait coupe le label sur le deux-points et **se lit comme une barre oblique**. Lisible
+grâce au liseré, mais pas propre.
+⛔⛔ **Aucun instrument ne peut le voir** : `_g_etiq` ne compare qu'aux TEXTES, et
+l'étiquette est passée à l'essai n° **1** — donc pas de `PLACE`, pas de `RECOUVREMENT`,
+rien. ⭐ **PRÉ-EXISTANT** (x = 50 depuis 06:51), il n'était dans aucun des 7 marqueurs, et
+il n'a **pas** été corrigé : l'ordre était de nommer sans corriger à l'œil. ⏳ **À trancher
+par celui qui tient la note**, avant le HD de E2.
+
+### ⛔⛔ B. ET LE CALCUL DE DÉGAGEMENT A ÉTÉ RETIRÉ EN PARTIE — LA SEPTIÈME DU JOUR
+
+`der-e6-e8` **retire elle-même** un de ses six chiffres : son calcul avait mis « C » du
+**mauvais côté de sa courbe**. Elle l'annonçait SOUS la courbe des coûts à 0,197 ;
+**l'image le montre AU-DESSUS, dans le couloir.** La cause : elle avait modélisé
+`next_to(point, DOWN+RIGHT, buff)` comme un décalage de `buff` + demi-boîte, **et ce n'est
+pas ça pour une direction diagonale sur un POINT**.
+⭐ La conclusion tenait — « C » est dégagé, l'image le prouve — mais **le nombre décrivait
+une place que le socle n'a pas choisie**. ⛔ **Des six dégagements, seuls les quatre des
+étiquettes de triangle valent** : leurs ancres sont des SEGMENTS, et l'image les confirme.
+⭐⭐ **LA LEÇON, ET C'EST LA MEILLEURE DE LA JOURNÉE : un calcul qui MODÉLISE le placement
+du socle au lieu de le lui DEMANDER est une seconde implémentation — et deux
+implémentations divergent en silence.** Le dégagement se mesure sur le mobject que le socle
+a réellement posé, ou il ne se mesure pas. C'est exactement ce que la planche a tranché, et
+c'est pour ça qu'elle valait son rendu.
 
 ### ⛔⛔ ET DEUX INSTRUMENTS JETABLES QUI ONT MENTI, DONT UN QUI A RENDU UN ZÉRO FAUX
 
@@ -1044,6 +1081,10 @@ repaiera sinon :
    réparé un débordement et créé une tangente de 0,24 de large que rien ne voit.
 5. ⛔⛔ **Un code de sortie n'est pas une mesure.** Le dry run détaché par `&` rend 0 et
    meurt à mi-course.
+6. ⛔⛔ **Un calcul qui MODÉLISE le socle au lieu de le lui demander est une seconde
+   implémentation, et deux implémentations divergent en silence.** Le dégagement de « C »
+   était du bon ordre de grandeur et du MAUVAIS CÔTÉ de la courbe (§ 9.1ter, B) : seule
+   l'image l'a tranché. **Un dégagement se mesure sur le mobject que le socle a posé.**
 ⭐ **Et ce qui a sauvé chaque fois : un SECOND instrument qui contredit le premier.**
 `git status` contre `git check-ignore`, la fraîcheur contre le code de sortie, la version
 sans repli contre la version avec.
