@@ -415,7 +415,10 @@ class CercleDistance6e(PaysageCercle6e):
         na = point_nomme(A, "A", CENTRE_C, DOWN, 32)[1]
         nb = point_nomme(B, "B", CENTRE_C, DOWN, 32)[1]
         ca, cb = A + RIGHT * 4 * u, B + LEFT * 4 * u
-        ga, gb = chevre(0.55, vers=RIGHT).move_to(ca + UP * 0.08), chevre(0.55, vers=LEFT).move_to(cb + UP * 0.08)
+        # (01/12) chaque chèvre AU BOUT de sa corde, le museau sur le bout : 2 m de vide entre les museaux (NON)
+        ga, gb = chevre(0.55, vers=RIGHT), chevre(0.55, vers=LEFT)
+        ga.shift(ca - np.array([ga.get_right()[0], ga.get_center()[1], 0]) + UP * 0.08)
+        gb.shift(cb - np.array([gb.get_left()[0], gb.get_center()[1], 0]) + UP * 0.08)
         ra = Line(A, ca, color=CORDE_C, stroke_width=4)
         rb = Line(B, cb, color=CORDE_C, stroke_width=4)
         return VGroup(pa, pb), VGroup(na, nb), VGroup(ra, rb), VGroup(ga, gb)

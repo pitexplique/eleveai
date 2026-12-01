@@ -358,7 +358,7 @@ class CercleVocabulaire6e(PaysageCercle6e):
         e18 = etiquette_seg("18 cm", c, c + RIGHT * 2.1, 30, RAYON_C, cote=1, buff=0.2)
         self.play(FadeIn(l3[1], shift=UP * 0.1), FadeIn(e18, scale=1.3), run_time=0.35)
         self.insister(l3[1], 1.15, 0.25)
-        tracer_au_compas(self, c, 2.1, BORD_C, run_time=1.6, h=1.7)
+        tracer_au_compas(self, c, 2.1, BORD_C, run_time=1.6, h=1.1)  # h=1.7 : le manche sortait en haut (HD 158,5 s)
         self.attendre_voix()
 
     # ── 09 : ce que tu as appris ────────────────────────────────────────────

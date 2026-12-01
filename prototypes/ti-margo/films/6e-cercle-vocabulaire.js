@@ -78,7 +78,7 @@ FILMS['vocabulaire']=function(outils){
       if(T>=r15c+.3) ecrire(c,'le rayon !',VO_XR,280,72,CE_RAYON);
       const u=Math.max(0,Math.min(1,(T-r15c)/(ouf-.2-r15c)));
       centreCraie(c,VO_CX,VO_CY,'','#f08c00');
-      if(T>=r15){ segCraie(c,VO_CX,VO_CY,VO_CX+210,VO_CY,1,VO_RAYON,11); ecrire(c,'15 cm',VO_CX+105,VO_CY-44,62,VO_RAYON); }
+      if(T>=r15){ segCraie(c,VO_CX,VO_CY,VO_CX+210,VO_CY,1,VO_RAYON,11); ecrire(c,'15 cm',VO_CX+105,VO_CY+50,62,VO_RAYON); } /* sous le rayon : au-dessus, les branches du compas le barraient */
       voCercle(c,210,u,13); if(T>=r15c&&T<ouf-.15) compasCraie(c,VO_CX,VO_CY,210,u*2*Math.PI,180);
       tab.maj(); return; }
     /* ouf : la pizza parfaite tient sur la feuille */

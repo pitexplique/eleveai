@@ -166,10 +166,12 @@ class CercleProportionnel6e(PaysageCercle6e):
         tit = self.t("Dans un tableau :", 44, JAUNE_TITRE).move_to(P(0, 2.9))
         ys = [1.4, 0.2]
         g = VGroup()
-        cadre = VGroup(*[Line(P(-3.6, y), P(6.6, y), color="#64748b", stroke_width=3) for y in (2.0, 0.8, -0.4)],
-                       *[Line(P(x, 2.0), P(x, -0.4), color="#64748b", stroke_width=3) for x in (-3.6, -0.1, 2.1, 4.35, 6.6)])
-        h1 = hors_audit(self.t("Diamètre (cm)", 34, DIAM_C)).move_to(P(-1.85, ys[0]))
-        h2 = hors_audit(self.t("Tour (cm)", 34, TOUR_C)).move_to(P(-1.85, ys[1]))
+        # (01/12, relecture HD) 1re colonne élargie (-4.4 au lieu de -3.6) et en-têtes en 32 :
+        # « Diamètre (cm) » touchait les deux traits de sa case
+        cadre = VGroup(*[Line(P(-4.4, y), P(6.6, y), color="#64748b", stroke_width=3) for y in (2.0, 0.8, -0.4)],
+                       *[Line(P(x, 2.0), P(x, -0.4), color="#64748b", stroke_width=3) for x in (-4.4, -0.1, 2.1, 4.35, 6.6)])
+        h1 = hors_audit(self.t("Diamètre (cm)", 32, DIAM_C)).move_to(P(-2.25, ys[0]))
+        h2 = hors_audit(self.t("Tour (cm)", 32, TOUR_C)).move_to(P(-2.25, ys[1]))
         self.play(Write(tit), Create(cadre), FadeIn(h1), FadeIn(h2), run_time=0.4)
         cases = [("diamètre 20", "20", 1, 0, DIAM_C), ("tour 62,8", "62,8", 1, 1, TOUR_C),
                  ("Diamètre 40", "40", 2, 0, DIAM_C), ("tour 125,6", "125,6", 2, 1, TOUR_C),

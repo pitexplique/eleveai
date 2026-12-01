@@ -268,7 +268,23 @@ class PaysageCercle6e(PaysageAire6eG):
     def _disposer_q(self, question, choix, phrase):
         r = super()._disposer_q(question, choix, phrase)
         self._q_courante = r[1]
+        self._eviter_mascotte(r[2], r[3], r[5])
         return r
+
+    def _eviter_mascotte(self, *mobs, marge=0.18):
+        """(01/12, relecture HD) Une carte ou « Mets pause » qui mord sur Ti-Margo (coin bas-droit) :
+        réduite par son bord gauche, jusqu'à 0,18 de la mascotte. Rien ne bouge s'il n'y a pas de contact."""
+        ms = [m for m in self.mobjects if isinstance(m, MascotteMargouillat)]
+        if not ms:
+            return
+        mg = ms[0]
+        for g in mobs:
+            if g is None or not len(g.get_family()) or g.width < 1e-3:
+                continue
+            recouvre = g.get_bottom()[1] < mg.get_top()[1] + 0.05
+            if recouvre and g.get_right()[0] > mg.get_left()[0] - marge:
+                k = (mg.get_left()[0] - marge - g.get_left()[0]) / g.width
+                g.scale(max(0.7, k), about_edge=UL)
 
     def poser_lignes(self, mob, anim="fade", run_time=0.4):
         hooks = self._q_hooks
@@ -281,6 +297,14 @@ class PaysageCercle6e(PaysageAire6eG):
             if i in hooks:
                 hooks[i](self)
         return mob
+
+    def pause_defi(self, y=-2.05, marge=2.0):
+        """« Mets pause, et cherche ! » dans la colonne, sans toucher Ti-Margo (relecture HD du 01/12, C3)."""
+        self.au_mot("Mets pause")
+        p = self.col(self.t("Mets pause, et cherche !", 32, ORANGE_RETENUE), y)
+        self._eviter_mascotte(p, marge=0.3)
+        self.play(Write(p), run_time=0.8)
+        self.attendre_voix(marge=marge)
 
     def question_cercle(self, *a, hooks=None, **kw):
         """question_gauche + hooks {i: f(scene)} : f joué juste après la i-ème ligne de la question (-1 : avant)."""

@@ -328,9 +328,11 @@ class CercleEnsemble6e(PaysageCercle6e):
         n = pt(c, r * 4 / 5, 0.35)
         sn = seg(c, n, WHITE, 5)
         dn = point_nomme(n, "N", WHITE, UR, 30)
-        e4 = etiquette_seg("4 cm", c, n, 26, WHITE, cote=-1, buff=0.1)
+        # (01/12) les étiquettes loin du centre : « 4 cm » au-dessus de ON, vers N ; « 5 cm » vers le bord
+        e4 = etiquette_seg("4 cm", c + (n - c) * 0.3, n, 26, WHITE, cote=1, buff=0.12)
         r5 = seg(c, pt(c, r, PI * 1.2), RAYON_C, 5)
-        e5 = etiquette_seg("5 cm", c, pt(c, r, PI * 1.2), 26, RAYON_C, cote=-1, buff=0.1)
+        e5 = etiquette_seg("5 cm", c + (pt(c, r, PI * 1.2) - c) * 0.4, pt(c, r, PI * 1.2), 26, RAYON_C, cote=-1,
+                           buff=0.1)
 
         def h0(sc):
             sc.play(FadeIn(dq), Create(cer), FadeIn(o), run_time=0.4)
