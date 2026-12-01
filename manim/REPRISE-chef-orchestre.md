@@ -225,3 +225,65 @@ d'écrire.
   C'est exactement la faute n° 9 du § 3, prise à l'avance.
 - ⚠️ La série « dérivation » a arrêté ses 8 shorts avant le HD pour la même raison, et la
   réponse n'est **toujours pas venue**.
+
+### LES 12 VOIX SONT SYNTHÉTISÉES — remesuré par le chef, 21 h 40
+
+⭐ Tout ce qui suit est **recompté par moi**, et chaque instrument est **posé dans le dépôt**
+(`manim/poste2/chef-*.py`) pour que la mesure reste rejouable le jour où l'outil se révèle faux.
+
+| mesure | valeur | portée et mode |
+|---|---|---|
+| durée de parole | **4 727,2 s = 78 min 47 s** | **126 WAV lus sur 126**, module `wave` (frames/framerate), pas une estimation |
+| écart à l'étalon hérité | **−5,6 %**, les 12 du même côté (−3,5 % à −8,7 %) | contre 0,411 s/mot venu d'une **autre** série |
+| ⭐ étalon **de cette série** | **0,388 s/mot** | ⛔ dispersion ~5 % : il ne prédit pas un fichier, et **ne se transporte pas** |
+| marques | **11 347**, **12 empreintes md5 distinctes sur 12** | 126 clips confrontés à la durée réelle de LEUR WAV |
+| dernière marque / durée du WAV | min **0,753** · moy **0,944** · max **0,985** | **0 clip au-dessus de 1,000**, 0 marque négative, 0 série non croissante |
+| `fichier_marques` | **12 scènes sur 12**, `None` sur les 2 seuls socles | lu dans la source |
+
+⭐⭐ **LA PRÉDICTION ÉTAIT FAUSSE SUR LE SIGNE, ET C'EST POUR ÇA QU'ELLE SERVAIT.** Elle
+annonçait, **écrite avant la synthèse**, des voix 0 à 8 % **plus longues** (« une série pleine
+de nombres lus en toutes lettres prend plus de temps »). La mesure les donne **5,6 % plus
+courtes** : le moteur lit « plus l'infini » **plus vite** que trois mots ordinaires, parce que
+ce sont des mots courts et attendus. Sans la prédiction écrite d'avance, 4 727 s aurait paru
+normal et le raisonnement faux serait resté. ⭐ C'est la règle du § 3 qui a payé.
+
+### ⏳ LA SEULE QUESTION QUI ATTEND FRÉDÉRIC — posée sur une MESURE
+`reference-short` 110,5 s (1:50) et `operations-short` 111,4 s (1:51) tiennent le plafond de
+118 s. **4 dépassent : `infini` +5,8 s · `defi` +24,7 s · `point` +25,7 s · `asymptote`
++49,2 s — 105,3 s à retirer.**
+- **Mon ordre, pris sans lui** : la série **avance sur 8 vidéos** (6 paysages + 2 shorts
+  conformes) jusqu'aux planches et aux 126 écrans regardés ; **les 4 shorts s'arrêtent avant
+  leur planche**, parce qu'une coupe de texte les ferait refaire.
+- ⭐ Ce qui change par rapport à la dérivation, dont les 8 shorts attendent encore : la question
+  part sur une **mesure**, sur 4 shorts nommés avec leur dépassement exact.
+
+### ⛔⛔ LA DIXIÈME FAUTE, ET ELLE A LA MÊME FORME QUE LES NEUF
+
+**51 outils sur 99 mouraient EN IMPRIMANT.** `sys.stdout.encoding` vaut **`cp1252`** sur cette
+machine : un `print` de `⏳`, `⛔` ou `⭐` lève une `UnicodeEncodeError`. ⛔ `PYTHONIOENCODING`
+n'y change rien, `python -I` l'ignore ; il faut `-X utf8` ou `sys.stdout.reconfigure`.
+
+⭐⭐ **Et ces glyphes vivent dans la branche qui ANNONCE UNE FAUTE.** Un outil qui n'a rien à
+dire survit ; **celui qui trouve quelque chose meurt** — par une trace d'erreur, pas par un
+verdict. C'est pour ça que le seul contrôle arithmétique des limites paraissait muet : son
+rapport s'arrêtait **au milieu de la ligne « table VIDE »**.
+- Corrigé pour les limites seules (`e18b15ec1`). ⛔ **Les 50 autres ne sont PAS touchés** :
+  `controler-maths-derivation.py`, `-logarithme`, `-sinus-cosinus`, `-continuite-tvi` et les
+  dix `mesure-*espace*` servent des séries **déjà rendues**, et la maison recopie un outil au
+  lieu de le modifier. `manim/poste2/chef-glyphes-console.py` les liste, 101 fichiers lus
+  sur 101.
+- ⏳ **`controler-maths-limites.py` va maintenant au bout, sort en 1, et ses trois tables
+  restent VIDES** : 0 valeur recalculée sur 12 voix, **0 des 18 places** de bonne réponse
+  confrontée, 0 des 6 titres. ⭐ **Il le dit lui-même et nomme ses 12 trous** — c'est ce qui le
+  met du bon côté. Les remplir attend une session (carte `task_c1554062`). 19 cas sur 19 ont
+  été confrontés à la main ; ⛔ **ça ne remplace pas l'instrument.**
+
+### LES INSTRUMENTS DU CHEF, ET CE QUE CHACUN NE VOIT PAS
+| outil | ce qu'il dit | son étalon |
+|---|---|---|
+| `chef-durees-limites.py` | 126 WAV lus sur 126, durée, écart, plafond | — |
+| `chef-marques-limites.py` | 11 347 marques, md5, rapport à la durée du WAV | ✅ 2 fautes injectées (marque à +1000 s, clip désordonné), **2 trouvées** · ⛔ **ne dit PAS** si une marque tombe sur le bon mot |
+| `chef-questions-limites.py` | 18 questions à l'`ast`, 12 fichiers lus sur 12 | — |
+| `chef-mots-limites.py` | 12 184 mots, 126 clés, glyphes interdits | — |
+| `chef-glyphes-console.py` | 101 fichiers lus sur 101, 50 touchés | ⛔ **lit le source**, ne voit pas un glyphe construit à l'exécution |
+| `chef-commentaire-dans-continuation.py` | 59 `.sh` lus, 6 030 lignes, 0 cas | ✅ étalonné sur la version d'avant `f124d6345` : il y retrouve le cas, ligne 96 |
