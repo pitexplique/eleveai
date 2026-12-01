@@ -29,7 +29,28 @@ le meilleur rendement du programme, presque le double de n'importe quelle autre 
 | `limite_fonction_operations` | **4** |
 | `limite_fonction_point` | **3** |
 | `limite_fonction_asymptote` | **2** |
-| les deux autres | 1 + 1 |
+| `limite_fonction_reference` | 1 |
+| `limite_fonction_infini` | 1 |
+| `limite_fonction_defi` | 0 |
+
+⭐⭐ **ET CES ONZE SONT REMESURÉS ICI, AVEC LEUR DÉNOMINATEUR ET LEUR MODE**, parce
+qu'un chiffre repris d'un brief est un souvenir :
+`lib/tutor-v4/knowledge/maths/terminale-spe/microSkills.ts`, **147 micros lus sur 147**
+(comptés trois fois : `notionId:` → 147, `id:` → 147, et la lecture ligne à ligne → 147)
+et **147 lignes `prerequis` lues sur 147**. Résultat : **11 renvois tombent dans
+`limite_fonction`, sur 165 renvois de prérequis dans tout le programme de terminale
+spé** — soit **un renvoi sur quinze du programme, pour 6 micros sur 147**.
+⚠️ **Le MODE, et il compte** : ce comptage est celui des **renvois déclarés dans le
+fichier**, qui est local et vérifiable. La part « 91 micros ont une vidéo, donc 55 de
+ces renvois tombent dans le VIDE » dépend de la table `notion_ressources` (Supabase),
+**qui ne se lit pas depuis ce poste** : elle vient de la mesure du chef et elle est
+citée comme telle, pas remesurée. ⛔ Ne pas l'écrire ailleurs comme si elle avait été
+remesurée ici.
+⚠️ Et une première version de ce comptage a lu **146 micros sur 147** (un bloc dont
+l'accolade de fin n'a pas la forme attendue par l'expression régulière) : le total
+était le même par chance. ⭐ C'est le compte imprimé qui a montré le trou, pas le
+total — **un instrument qui ne dit pas combien il a regardé ne peut pas être pris en
+défaut.**
 
 ⭐ `limite_suite` a déjà ses 12 vidéos ; `limite_fonction` n'en a **aucune**, alors
 qu'elle est prérequis de l'étude d'asymptotes, de la continuité, et de `ln_limite`
