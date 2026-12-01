@@ -11,8 +11,8 @@
 // ⛔ Gratuit, rien à vendre : ça se projette en classe.
 //
 // 👉 AJOUTER UNE FÊTE : une entrée dans FETES. Sans défis (`defis: []`), la page
-//    s'affiche quand même, avec « défis en préparation ». Noël et le 20 décembre
-//    vivent dans le calendrier de l'Avent (/noel) : ici, ils ne font que renvoyer.
+//    s'affiche quand même, avec « défis en préparation ». Noël vit dans le
+//    calendrier de l'Avent (/noel) : ici, il ne fait que renvoyer. Fèt Kaf a sa page (01/12).
 
 import type { Question, Niveau } from "@/lib/noel/calendrier";
 
@@ -58,11 +58,86 @@ export const FETES: Fete[] = [
     nom: "Fèt Kaf, le 20 décembre",
     emoji: "🥁",
     date: "2026-12-20",
-    dateTexte: "Le dimanche 20 décembre 2026 (jour 20 du calendrier)",
-    intro: "La Réunion fête la liberté : l'abolition de l'esclavage le 20 décembre 1848, avec le maloya et des repas partagés.",
+    dateTexte: "Le dimanche 20 décembre 2026, jour férié à La Réunion",
+    intro:
+      "Le 20 décembre 1848, la fin de l'esclavage a été proclamée à La Réunion. Chaque année, l'île fête la liberté : du maloya, des kabars (des fêtes en musique) et des repas partagés. Le défi du jour 20 du calendrier de l'Avent en parle aussi.",
     degrade: "from-[#3b1d0f] to-[#7c3a12]",
-    lien: "/noel",
-    defis: [],
+    // 01/12, Frédéric : « il y a /fetes/nouvel-an-chinois mais pas Fèt Kaf » → sa page à elle
+    // (avant, elle renvoyait seulement à /noel).
+    defis: [
+      {
+        titre: "Le maloya",
+        emoji: "🥁",
+        questions: {
+          ecole: {
+            enonce: "Au kabar, 6 musiciens jouent du maloya. 3 autres arrivent avec leurs kayambs. Combien de musiciens jouent maintenant ?",
+            choix: ["3", "10", "9"],
+            bonne: 2,
+            solution: "6 + 3 = 9. Maintenant, 9 musiciens jouent.",
+          },
+          cm: {
+            enonce: "Un morceau de maloya dure 4 min 30 s. Le groupe en joue 6 à la suite. Combien de temps joue-t-il ?",
+            choix: ["27 min", "24 min 30 s", "25 min"],
+            bonne: 0,
+            solution: "6 × 4 min = 24 min et 6 × 30 s = 180 s = 3 min. En tout : 24 + 3 = 27 min.",
+          },
+          college: {
+            enonce: "Le kayamb est un cadre rectangulaire de 40 cm sur 25 cm. Quelle est son aire en dm² ?",
+            choix: ["10 dm²", "100 dm²", "1 000 dm²"],
+            bonne: 0,
+            solution: "40 cm = 4 dm et 25 cm = 2,5 dm. Aire : 4 × 2,5 = 10 dm² (c'est aussi 40 × 25 = 1 000 cm²).",
+          },
+        },
+      },
+      {
+        titre: "Le repas partagé",
+        emoji: "🍛",
+        questions: {
+          ecole: {
+            enonce: "Pour le repas, on prépare 3 marmites de cari. Chaque marmite sert 5 personnes. Combien de personnes peuvent manger ?",
+            choix: ["8", "15", "35"],
+            bonne: 1,
+            solution: "5 + 5 + 5 = 15 (ou 3 × 5 = 15). 15 personnes peuvent manger.",
+          },
+          cm: {
+            enonce: "Pour le kabar, on a 150 samoussas. On les range sur des plateaux de 12. Combien de plateaux faut-il pour tous les ranger ?",
+            choix: ["12", "15", "13"],
+            bonne: 2,
+            solution: "150 ÷ 12 = 12, il reste 6. Les 6 derniers samoussas ont besoin d'un plateau de plus : 12 + 1 = 13 plateaux.",
+          },
+          college: {
+            enonce: "En cuisant, le riz pèse environ 2,5 fois plus lourd. Pour obtenir 5 kg de riz cuit, combien de riz cru faut-il ?",
+            choix: ["12,5 kg", "2,5 kg", "2 kg"],
+            bonne: 2,
+            solution: "Riz cru × 2,5 = 5 kg, donc riz cru = 5 ÷ 2,5 = 2 kg.",
+          },
+        },
+      },
+      {
+        titre: "Le 20 décembre",
+        emoji: "📅",
+        questions: {
+          ecole: {
+            enonce: "La fête a lieu le 20 décembre. Aujourd'hui, nous sommes le 15 décembre. Dans combien de jours est la fête ?",
+            choix: ["5", "35", "4"],
+            bonne: 0,
+            solution: "De 15 à 20, on avance de 5. La fête est dans 5 jours.",
+          },
+          cm: {
+            enonce: "En 1848, environ 62 000 personnes sont devenues libres à La Réunion. Comment s'écrit ce nombre en lettres ?",
+            choix: ["six mille deux cents", "soixante-deux mille", "six cent vingt mille"],
+            bonne: 1,
+            solution: "62 000 = 62 milliers : soixante-deux mille.",
+          },
+          college: {
+            enonce: "Le 20 décembre 2026 est un dimanche. Quel jour de la semaine sera le 20 décembre 2027 ?",
+            choix: ["dimanche", "lundi", "mardi"],
+            bonne: 1,
+            solution: "2027 n'est pas bissextile : 365 jours = 52 semaines et 1 jour (52 × 7 = 364). On avance d'un jour : lundi.",
+          },
+        },
+      },
+    ],
   },
   {
     slug: "nouvel-an-chinois",
