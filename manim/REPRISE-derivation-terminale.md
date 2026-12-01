@@ -1,9 +1,14 @@
 # Série « Dérivation et variations » — terminale spé
 
-> **Écriture seulement.** ⛔ Aucun WAV, aucun rendu HD, aucune mise en ligne, aucun
-> `git push`. Tout est sur `poste2`, en local.
+> **Les 16 WAV et leurs marques sont FAITS** (01/12, § 11). ⛔ 0 planche, 0 rendu HD,
+> aucune mise en ligne, aucun `git push`. Tout est sur `poste2`, en local.
 >
-> ⭐⭐ **COMMENCE PAR LE § 10** : il porte le mandat (la série va de bout en bout, une
+> ⭐⭐⭐ **COMMENCE PAR LE § 11** (quatrième relève) : il porte l'état mesuré du jour
+> des WAV, et il PÉRIME des chiffres des § 9.1bis / 9.1quater — tous les
+> « AUDIT-AVANCE 0 » et « RETARD 0 », qui étaient deux faux témoins, et le pire
+> débit de lecture, qui était une prédiction sans WAV.
+>
+> ⭐⭐ **PUIS LE § 10** : il porte le mandat (la série va de bout en bout, une
 > session fille par étape), les interdits à passer en entier à chaque fille, les deux
 > pièges de cette organisation, et **la règle de relève à 65 % de contexte, qui est un
 > ordre**. Ensuite le § 4 (le manifeste) et le § 9 (l'état mesuré). Le § 1 dit le
@@ -1503,3 +1508,313 @@ A = 8 · B = 8 · C = 8, la fraîcheur contre mon propre dry run sur E2.
    pour l'étape D (les voix à faire valider). ⛔ Rien de la suite ne part avant.
 5. ⭐ **Et appliquer la règle de relève à soi-même** (§ 10.1) : à 65 %, on s'arrête, on
    écrit, on commite, on passe la main.
+
+---
+
+# ⭐⭐⭐ 11. QUATRIÈME RELÈVE (01/12, ~12:20 → ~13:10) — LES WAV SONT FAITS
+
+> ⛔ **Lis ce § 11 AVANT le § 10.7** : il est le plus récent, et il périme plusieurs
+> chiffres des § 9.1bis / 9.1quater — nommément **tous** les « AUDIT-AVANCE 0 » et
+> « RETARD 0 », et le pire débit de lecture.
+
+**Le verrou de l'étape D est LEVÉ.** Frédéric a tranché : les voix partent sans
+relecture préalable. Commits `7480d5764` et `565a64a8e`.
+
+## 11.1 CE QUI EST FAIT, ET MESURÉ PAR MOI
+
+| ce qu'on mesure | le chiffre | **sur combien** |
+|---|---|---|
+| WAV | **168 clips**, `public/sons/terminale-der-*` | 8 × 15 + 8 × 6 |
+| durée de parole, à `ffprobe` | **5 511,67 s = 1 h 31 min 51,7 s** | les 168 |
+| · contre-mesure par le module `wave` (frames/rate) | 5 511,67 s, **écart 0,000 s** | les 16 épisodes |
+| fichiers de marques | **16**, **13 586 marques**, 16 empreintes md5 distinctes | 16/16 |
+| rapport « dernière marque / durée du WAV » | min **0,745** · moyenne **0,929** · **max 0,986** | **168 clips**, jamais > 1 |
+| `fichier_marques` posé | **16 scènes** (les deux socles gardent leur `None`) | 16/16 |
+| dry run des 16, **AVEC marques** | **0 défaut franc** · **36 lignes à lire** | **168/168 écrans · 14 familles lues sur 14 émises** |
+| · le détail | BORD 0 · AUDIT-ABSENT 0 · RECOUVREMENT 0 · HORS-CADRE 0 · AMBIGU 0 · BAS 0 · HORS-FENETRE 0 · **RETARD 0** | les 16 journaux |
+| · les 36 à lire | **35 `AUDIT-AVANCE`** + 1 `PLACE` « 2/6 » (informatif, S5) | voir § 11.3 |
+| ⭐⭐ temps de lecture, **MODE RÉEL** | **pire 2,20 mots/s** | **465 blocs · 168/168 écrans** |
+| ancres | 0 faute · 478 `au_mot`/`au_fin` + 136 de socle | 16/16 épisodes |
+| contrôleur de contenu | 0 faute · 1 183 contrôles recalculés | 16/16 épisodes |
+| fraîcheur | **0 journal périmé** | 16/16 paires |
+| ⭐ ancres dans l'ordre de la voix (instrument NEUF) | **0 en arrière** · 5 ambigus, **lus, 0 défaut** | 415 ancres littérales · 104 clips |
+
+**Les étalons, tous vus crier :** marques (vu crier à −18 **et** à +25) · `dry-derivation.sh`
+**34/34** (28/29 avant, voir § 11.4) · ordre des ancres **3/3** · ancres **6/6** ·
+contrôleur **15/15** · temps de lecture **16 cas réels**.
+
+### ⭐⭐ ET LE MODE, PARCE QUE LE DÉBIT N'A DE SENS QU'AVEC LUI (§ 7)
+**Le 2,20 est le MODE RÉEL** : `temps-de-lecture-derivation.py --muet`, qui lit les
+bornes `ECRAN` d'un dry run — et ce dry run a tourné **avec les marques**, donc ces
+bornes sont celles du film sonorisé. ⭐ Vérifié avant de le croire : la dernière borne
+`ECRAN` de chaque journal suit la somme des WAV de l'épisode (e1 : 504,73 s de borne
+pour 481,73 s de WAV, l'écart étant les 14 marges + respirations).
+
+⛔⛔ **Le nom `--muet` de ce mode est devenu FAUX** : il décrivait un dry run sans WAV.
+C'est aujourd'hui le seul mode qui mesure le film. Le mode par défaut (`main_parole`)
+reste une **prédiction** sur un débit constant de 2,529 mots/s, et c'est lui qui rendait
+le **2,52** des § 9.1bis/quater. ⏳ Renommer l'option est une bonne idée et je ne l'ai
+pas faite : elle est citée dans des commentaires et dans cette note.
+
+⭐ Les deux chiffres, côte à côte : **mode PAROLE 2,52 sur 481 blocs** · **mode RÉEL
+2,20 sur 465 blocs**. Les deux sont sous la **RÈGLE** de 2,6, pas seulement sous le
+seuil de 3,0 de l'outil.
+
+⚠️ 481 contre 465 : le mode réel mesure **16 blocs de moins**, un par épisode. Je ne
+suis pas allé voir lequel. ⏳ À regarder par la suivante — un dénominateur qui bouge
+sans qu'on sache pourquoi est exactement ce que cette note reproche aux autres.
+
+## 11.2 ⭐⭐⭐ LE MOTEUR QUANTIFIE LE DÉBIT, ET ÇA RENVERSE LA LECTURE DE LA RÈGLE
+
+La règle « **`-Debit -6` AUX DEUX ÉTAPES** » est partout dans cette note et dans celle
+du logarithme, avec la bonne raison : `generer-voix.ps1` a pour défaut **−18**,
+`marques_dump.ps1` **−10**, et deux débits différents font glisser tous les `au_mot`
+**en silence**. ⭐ Je l'ai étalonnée, et la mesure dit quelque chose que personne
+n'avait écrit. **Sept synthèses du MÊME clip de 505 caractères par `generer-voix.ps1` :**
+
+| `-Debit` | −6 | −8 | −10 | −12 | −14 | **−16** | **−18** |
+|---|---|---|---|---|---|---|---|
+| durée du WAV | 37,770 s | 37,770 | 37,770 | 37,770 | 37,770 | **42,168** | **42,168** |
+
+**Il y a donc des PALIERS, et une frontière entre −14 et −16.** Trois conséquences :
+
+1. ⭐ **L'accident le PLUS probable ne fait RIEN.** Oublier `-Debit -6` sur
+   `marques_dump.ps1` le fait retomber à **−10**, qui est le **même palier** que −6 :
+   la même voix, les mêmes cues. Mesuré : les marques de `der_defi` prises à −6 et à
+   −10 ont le **même md5** (`620aa5a3…`), aux 1 543 marques près.
+2. ⛔ **L'accident qui fait mal est l'autre** : oublier `-Debit -6` sur
+   `generer-voix.ps1`, qui retombe à **−18**, de l'autre côté de la frontière. Le WAV
+   s'allonge de 11,6 % sans que les marques bougent.
+3. ⛔⛔ **ET C'EST UN PIÈGE D'ÉTALONNAGE.** Un étalon fabriqué à −10 laisse
+   l'instrument **MUET** — mesuré, **0 cri sur 21 clips de deux épisodes** — et on en
+   conclurait qu'il dort. Il n'y avait **rien à voir**. ⭐ **Étalonner à −18** (ou à
+   +25) : vu crier les deux fois.
+
+⚠️ **La règle reste entière** : elle ne devient pas facultative parce que deux valeurs
+partagent un palier. Elle est juste **moins fragile d'un côté et aussi fragile
+qu'annoncé de l'autre**. Tout est écrit dans le bandeau de
+`manim/poste2/verifier-marques-derivation.py`.
+
+⚠️ **Et j'ai failli lire cette mesure à l'envers.** Voyant les md5 identiques entre
+−6 et −10, ma première hypothèse a été « mon `-Debit -6` n'a pas pris, PowerShell
+avale l'argument négatif » — c'est-à-dire la catastrophe exacte que la tâche nommait.
+⭐ Ce qui l'a tranché : `-Debit:-6` (liaison explicite par deux-points) rend le **même**
+fichier, et le WAV réel de `01-image` fait **37,770 s** — le palier de −6 — et non les
+42,168 s du défaut −18. **Deux mesures contre une hypothèse.**
+
+## 11.3 ⛔⛔⛔ DEUX FAUX TÉMOINS DE PLUS, DE L'ESPÈCE DE `SERRE`
+
+Les § 9.1bis et 9.1quater annoncent **« AUDIT-AVANCE 0 »** et **« RETARD 0 »** sur
+16/16. Les deux chiffres ne valaient **rien**, et pour la raison la plus pure :
+
+- **`AUDIT-AVANCE` est structurellement muet sans marques.** `canvas_proportion.py:481`
+  calcule `tps[0] = max(marques avant i, ou 0.0) + _debut_voix`. Sans marques la liste
+  est vide, donc `tps[0] = _debut_voix`, et `t0` lui est **toujours** supérieur : le
+  test `t0 < tps[0] − 0,06` ne peut jamais être vrai.
+- **`RETARD` de même** : `au_mot` de `proba_bin_defi.py:91` sort par
+  `return super().au_mot(...)` **avant** son `print` quand il n'y a pas de marques, et
+  `au_pos` de `der_ecrans.py:1100` ne crie que `if self._marques()`.
+
+⭐ **Avec les marques, du premier coup : 35 `AUDIT-AVANCE` et 2 `RETARD`.**
+
+### ⭐⭐ ET LE SECOND INSTRUMENT QUI DIT SI C'EST GRAVE : LA SÉRIE VOISINE, EN LIGNE
+⛔ Avant de crier au défaut, j'ai mesuré les journaux du **LOGARITHME** — 12 vidéos
+**que des élèves regardent depuis ce matin**, marques chargées :
+
+| | AUDIT-AVANCE | RETARD | épisodes | **par épisode** |
+|---|---|---|---|---|
+| **logarithme** ⚠️ en production | **24** | 5 (de 0,41 à 1,39 s) | 12 | **2,00** |
+| **dérivation** | **35** | 2 → **0 après correction** | 16 | **2,19** |
+
+✅ **Donc 35 `AUDIT-AVANCE` n'est PAS une régression : c'est l'état d'une série
+livrée.** La cause est structurelle et lisible dans la liste : 26 des 35 sont sur un
+clip de **question** (`04-question`, `07-question`, `02-question`), où l'énoncé
+s'affiche **en bloc** pendant que la voix le lit sur 3 à 6 s. Le plus gros écart est
+`e7 05-appliquer « 40 » (« Les 40 mètres de Léa ») 18,54 s`.
+
+⭐ **Et le socle nomme déjà le remède** : la docstring de `au_fin`
+(`der_ecrans.py:1105`) raconte que la série analyse en avait **163** faute de ce helper,
+et que la série espace en a réparé 35 sur 40 avec lui. ⏳ **Décision à prendre par la
+suivante, pas par moi** : baisser les 35 avec `au_fin` est un chantier d'écriture sur
+11 épisodes, et la série voisine a été livrée avec le même taux. ⛔ Ce n'est pas un
+bloqueur pour les planches ni pour les HD.
+
+### ⛔⛔ LES 2 `RETARD`, EUX, ÉTAIENT DE VRAIES FAUTES — ET DE LA MÊME FORME
+**Une ancre qui regarde en arrière.** Corrigées toutes les deux, et remesuré : **0
+`RETARD` sur les 16**.
+
+1. **E3 `03-theoreme`, RETARD 26,07 s.** `au_fin("c'est g")` est **ambigu** : l'extrait
+   est dans le clip **deux fois** — pos **36** (« g rond f de x, c'est g de f de x »,
+   la définition) et pos **545** (« Puis on met à la puissance 4 : c'est g », la
+   décomposition). `au_fin` prend `n = 1`, donc la première : la chaîne visait 4,13 s
+   de clip quand la voix en était à 30 s, et `au_pos` n'attend pas un instant déjà
+   passé — **la chaîne paraissait sur « DÉCOMPOSER », 18 s avant son mot.**
+   → `self.au_fin("c'est g", 2)`.
+2. **E7 `07b-reponse`, RETARD 4,48 s.** Les deux ancres étaient dans le **désordre de
+   la voix** : le graphe sur un mot de la position **210**, puis la ligne d'algèbre sur
+   un mot de la **146**. → les deux blocs remis dans l'ordre que la voix dicte.
+   ⭐ `g1` ne dépend pas de `G` (il se place sur ses propres coordonnées), donc le
+   remonter ne change **que son instant**, pas sa place à l'écran.
+
+### ⭐ L'INSTRUMENT NEUF — `manim/poste2/ordre-ancres-derivation.py`
+Une faute trouvée **deux fois le même jour** mérite un instrument. Il lit les sources et
+les voix, **ne rend aucun Manim**, et mesure les deux formes : l'**extrait ambigu**
+(`n = 1` sur un extrait présent plusieurs fois) et l'**ancre en arrière** (deux ancres
+d'un même clip dans le désordre). Étalon **3/3**, les deux fautes réelles refabriquées
+dans une copie hors dépôt et **vues rougir**.
+
+⚠️⚠️ **Et `AMBIGU`, le garde du socle, ne couvre PAS ce cas.** Son seul `print` est dans
+`der_ecrans_short.py:216`, sur `au_mot`. Donc **rien sur les 8 paysages**, et **rien sur
+`au_fin` nulle part**. Son zéro dans la ligne du dry run ne regarde pas les paysages —
+c'est un troisième faux témoin, plus discret que les deux autres parce que la famille
+EST émise, mais par le socle de l'autre format.
+
+⛔ **Je n'ai pas touché au socle** : seize épisodes y sont mesurés, et une correction de
+socle périme leurs seize journaux. ⏳ Brancher un garde d'ambiguïté sur `au_mot` **et**
+`au_fin` du socle paysage est le candidat propre, pour le jour où le socle repart.
+
+### ✅ ET LES 5 EXTRAITS AMBIGUS RESTANTS SONT CLOS — LUS UN PAR UN
+L'instrument en trouve **5** sur les 16. ⛔ Un instrument signale des **candidats**, pas
+des verdicts : j'ai mesuré sur les marques l'écart entre l'instant **pris** (1ʳᵉ
+occurrence) et celui de la 2ᵈᵉ, puis lu le texte de la voix.
+
+| | écart | lecture |
+|---|---|---|
+| E2 `03-theoreme` « de hauteur v » | +3,11 s | 1ʳᵉ bonne (« bande de largeur u ′ et de hauteur v ») |
+| E2 `04b-reponse` « fois 1 sur x » | +2,89 s | 1ʳᵉ bonne |
+| ⚠️ E2 `09b-correction` « v prime vaut 1 » | **+22,05 s** | **1ʳᵉ bonne** : elle tombe sur le PREMIER exercice (« u ′ vaut 2x, et v ′ vaut 1 »), qui est justement celui que l'écran affiche |
+| E3 `06-piege` « doit être positif ou nul » | +3,00 s | 1ʳᵉ bonne |
+| S2 `01-image` « sa hauteur est v » | +5,65 s | 1ʳᵉ bonne |
+
+✅ **0 défaut sur 5.** ⭐ Le cas à +22 s est celui qui compte : l'écart était énorme et
+la lecture a quand même dit « rien à corriger ». **Un gros chiffre n'est pas un défaut,
+et seule la lecture du texte le dit.**
+
+## 11.4 LES DEUX GARDES « MARQUES », REMIS EN ÉCHEC — ET L'ÉTALON QUI A ROUGI
+
+Le § 9.1 point 3 l'exigeait « dans le même geste que la pose de `fichier_marques` » :
+fait. `dry-derivation.sh` :
+
+- « SANS MARQUES » et « aucune bannière MARQUES » (paysages) redeviennent un **échec** ;
+- ⭐⭐ **avec un COMPTEUR** (`nb_marques`) et sa ligne de récapitulatif. ⛔ Sans lui, un
+  garde qui ne nourrit aucun compteur laisse le résumé annoncer « 0 défaut » pendant
+  qu'une ligne est rouge — la faute du 01/12 sous sa forme la plus pure ;
+- ⭐⭐ **l'état se COMPOSE** (`SANS-MARQUES+A CORRIGER`) **au lieu de s'écraser.** Ma
+  première version posait `etat="ECHEC(…)"` tout court, après la ligne « A CORRIGER » :
+  un épisode à la fois sans marques **et** avec un RECOUVREMENT ne montrait plus que le
+  premier. *Optimiser une mesure en en cassant une autre*, leçon n° 4, et je l'ai
+  refaite ;
+- ⭐ **le short n'a pas d'angle mort** : son socle n'imprime que la bannière négative,
+  mais `dire()` l'imprime au PREMIER écran — donc un short à 6 ECRAN qui ne porte pas
+  « SANS MARQUES » a forcément chargé ses marques, et le garde « écrans ≠ attendu »
+  ferme l'autre moitié.
+
+### ⛔⛔ ET `etalon-dry-derivation.sh` A ROUGI SUR UN CAS QUI N'ÉTAIT PAS LE MIEN
+Le cas « AUDIT-AVANCE → compté » attendait le motif littéral **« AUDIT-AVANCE 1 »**.
+C'était juste tant que le journal source en portait **zéro** — et il en portait zéro
+**parce qu'il n'y avait aucune marque**. Le jour des WAV, e1 est passé à 3 et l'étalon
+a crié : **ce n'est pas la garde qui avait changé, c'est sa BASE.**
+
+⭐⭐ **Un étalon qui attend un compte ABSOLU est couplé à l'état de son échantillon.**
+D'où `essai_incr`, qui mesure la base sur le journal intact puis vérifie **base + 1**.
+C'est « devant un zéro, demander d'abord sur combien » appliqué à un étalon.
+L'étalon passe de **28/29 à 34/34**, avec quatre cas neufs sur les gardes MARQUES.
+
+⚠️ **Trois fautes de ma main dans ce seul fichier, et elles méritent leur ligne** :
+`local src` non affecté sous `set -u` (le message désignait la ligne du `cp`, pas celle
+du `case` — j'ai cherché au mauvais endroit) ; des `\n` devenus **littéraux** dans un
+patch Python, qui ont écrasé trois appels sur **une seule ligne** (`$tag` valait alors
+`\n`, et rien ne matchait) ; et une contre-épreuve qui exigeait le silence sur **tout**
+au lieu de porter sur ce que j'avais corrigé. ⭐ Les trois ont été trouvées par
+l'étalon lui-même ou par `bash -n`, aucune par relecture.
+
+## 11.5 ⚠️ LES 9 ⚠️ DU CONVERTISSEUR, MESURÉS ET CLOS
+
+`cues2marques-espace.py` a imprimé **9 avertissements** sur 4 épisodes (« `0,05 `
+introuvable dans le texte », « saut de 155 caractères : marque en trop », sur `0,05`,
+`256`, `400`, `200`, `150`). ⛔ Ne pas les lire comme des marques perdues sans mesurer.
+
+**Mesuré** : pour chaque couple (clip, jeton), **toutes** les occurrences du jeton dans
+le texte ont **leur propre marque** — 1/1, 2/2, 4/4, 3/3, 3/3, 1/1. Les cues jetées
+étaient les **sur-émissions WinRT** (3 cues par décimale, double émission
+« nombre + mot »), pas des mots. **0 mot sans marque.**
+
+⭐ Et même si un mot en perdait une, `au_mot` prend « la dernière marque à ou avant la
+position » : l'objet reculerait d'un mot, il ne se désynchroniserait pas en cascade.
+
+## 11.6 ⛔ CE QUI N'EST PAS FAIT, ET QU'IL NE FAUT PAS CROIRE FAIT
+
+- ⛔ **0 planche `-ql`, 0 écran regardé à l'image, 0 HD.** L'étape F et l'étape G du
+  § 10.4 sont **entières**. ⚠️ Et les cinq contrôles ne disent **rien** de l'image :
+  c'est sur un short que le texte sort du cadre sans un mot.
+- ⛔ **Le PORTAGE de la garde élargie dans `dry-logarithme.sh`, `dry-sinus-cosinus.sh`
+  et `dry-tvi.sh` n'est PAS fait** (§ 9.1quinquies, « ce qui reste à faire »). Le chef
+  l'a demandé comme tâche de second plan et je ne l'ai pas prise : les WAV ont ouvert
+  trois chantiers de mesure qui ont rempli la garde. ⭐ Le modèle reste
+  `manim/poste2/dry-derivation.sh` + `etalon-dry-derivation.sh`, et
+  `familles-marqueurs.py` dit où on en est (dérivation ✅ 11/11 · logarithme ⛔ 5/9 ·
+  sinus-cosinus ⛔ 6/8 · TVI ✅ 5/5). ⛔ **Lecture seule sur ces trois séries : leurs
+  CONTRÔLEURS, jamais une scène, jamais un socle, jamais un contenu.** Et ⭐ `SERRE` y
+  est un faux témoin : le brancher sur ce qui est réellement émis, ou le retirer du
+  tableau.
+- ⛔ **Rien n'est poussé.** Rien sur R2, aucune clé dans `lib/videos/videos-r2.json`,
+  aucune ligne dans `notion_ressources`, rien sur YouTube.
+- ⏳ Les 35 `AUDIT-AVANCE` (§ 11.3) : **une décision, pas un défaut.**
+- ⏳ Les 16 blocs d'écart entre les deux modes du temps de lecture (§ 11.1).
+- ⏳ Renommer `--muet`, dont le nom est devenu faux (§ 11.1).
+
+## 11.7 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE EXACT
+
+1. **Lire ce § 11, puis le § 10 (le mandat et les interdits), puis le § 4 (le
+   manifeste).** Les § 9.1bis et 9.1quater sont de l'HISTOIRE : leurs chiffres de débit
+   et leurs zéros d'AUDIT-AVANCE/RETARD ne valent plus.
+2. ⛔ **Remesurer soi-même** avant d'écrire un chiffre (§ 10.6), plus les deux neufs :
+
+```
+python -X utf8 manim/poste2/verifier-marques-derivation.py
+python -X utf8 manim/poste2/ordre-ancres-derivation.py
+python -X utf8 manim/poste2/ordre-ancres-derivation.py --etalon
+RELIRE=1 bash manim/poste2/dry-derivation.sh          # sans relancer Manim
+bash manim/poste2/etalon-dry-derivation.sh            # doit rendre 34/34
+python -X utf8 manim/poste2/temps-de-lecture-derivation.py --muet   # le MODE REEL
+python -X utf8 manim/poste2/fraicheur-derivation.py
+```
+
+3. **ÉTAPE F — les 16 planches `-ql`**, recopier `planches-logarithme.sh` en
+   `planches-derivation.sh`. ⛔ **Une seule fille rend à la fois** ; `media_dir` =
+   `manim/scripts/terminale/media-der`. ⚠️ Un short se rend en `-r 480,854` et Manim le
+   range dans **`854p15`**. ⛔⛔ **La planche ne montre JAMAIS un écran de QUESTION** :
+   les 16 s'extraient à `ffmpeg -ss` depuis la ligne `ECRAN` du dry run, **et au ZOOM,
+   pas à la vignette**.
+4. **ÉTAPE F bis — REGARDER chaque planche à l'image**, avant tout HD.
+   ⭐ Et trois défauts connus que seule l'image sortira, déjà nommés dans cette note :
+   `g_tangente` borne la tangente **symétriquement** (§ 9.1, 1quater — une tangente de
+   0,24 de large est plausible à tous les instruments) ; `pile()` rapetisse un bloc de
+   gauche en silence (1sexies) ; et une étiquette **traversée par une courbe** n'est vue
+   par personne (§ 6.1).
+5. **ÉTAPE G — les 16 HD, UN PAR UN.** ⛔ Jamais un lot. Le verrou
+   `%TEMP%/eleveai-rendu-hd.lock` ne se force ni ne se contourne. Cinq contrôles entre
+   chaque, et ⛔⛔ **la fraîcheur porte sur le `-ql` AUTANT que sur le HD**.
+6. ⏳ **La tâche de second plan** (§ 11.6) pendant les rendus.
+7. ⭐ **Et la règle de relève à soi-même** (§ 10.1) : à 65 %, on s'arrête, on écrit, on
+   commite, on prévient le chef — qui est le seul à pouvoir démarrer la remplaçante.
+
+## 11.8 ⭐⭐ LES QUATRE LEÇONS DE CETTE GARDE
+
+1. ⛔⛔ **Un garde conditionné à une donnée absente rend un zéro qui ressemble à une
+   bonne nouvelle.** `AUDIT-AVANCE`, `RETARD` et `au_pos` étaient tous les trois muets
+   **par construction** faute de marques, et leurs zéros ont traversé trois relèves.
+   C'est `SERRE` une troisième fois, et la forme est toujours la même : **un témoin qui
+   ne regarde rien doit se taire, pas acquitter.** ⭐ Le signe à chercher : un `print`
+   derrière un `if`, et la condition qui n'est jamais vraie dans l'état du jour.
+2. ⭐⭐ **La série voisine EN PRODUCTION est l'étalon le moins cher qui existe.** Devant
+   35 `AUDIT-AVANCE`, la question n'était pas « est-ce beaucoup ? » mais « combien en a
+   la série que Frédéric a livrée ? ». Réponse en une commande : 24 sur 12 épisodes.
+   **Un chiffre sans point de comparaison n'est pas une mesure, c'est une impression.**
+3. ⭐⭐ **Un étalon qui attend un compte ABSOLU est couplé à l'état de son
+   échantillon** — et il rougit le jour où l'échantillon change, en accusant la garde.
+4. ⛔⛔ **Mon premier réflexe devant les md5 identiques a été la catastrophe, et c'était
+   faux.** « Le `-Debit -6` n'a pas pris » était l'hypothèse la plus coûteuse et la plus
+   disponible ; la vraie réponse était un **palier du moteur**. ⭐ Ce qui l'a tranché
+   n'est pas la relecture du script, c'est d'avoir fait **varier le réglage et mesuré la
+   sortie** — sept fois.
