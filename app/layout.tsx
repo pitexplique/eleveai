@@ -13,6 +13,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import DevBanner from "@/components/DevBanner";
 import Header from "@/components/Header";
+import RetourAccueilHubs from "@/components/RetourAccueilHubs";
 import BanniereCrpe from "@/components/accueil/BanniereCrpe";
 import Footer from "@/components/Footer";
 import MasqueSurEmbed from "@/components/MasqueSurEmbed";
@@ -423,6 +424,7 @@ export default function RootLayout({
                 ⛔ 19/11 : RETIRÉ à nouveau (Frédéric : « enlève le bandeau journal de
                 la page d'accueil »). Pour le remettre : <BandeauJournal />. */}
             <Header />
+            <RetourAccueilHubs />
           </MasqueSurEmbed>
 
           {children}
