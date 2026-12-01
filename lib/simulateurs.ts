@@ -24,6 +24,7 @@ export type Machine = {
 
 export const MACHINES: Machine[] = [
   // ── En vrai, à La Réunion ──────────────────────────────────────────────────
+  { href: "/simulateur-aid-el-fitr", emoji: "🌙", nom: "Le plateau du partage (Aïd el-Fitr)", notion: "Pose les gâteaux sur le plateau et partage-les : compter, division avec reste, fractions, pourcentages, proportionnalité.", cta: "Partager les gâteaux", image: "/images/plateau-partage.svg", groupe: "reel", date: "2026-12-01" },
   { href: "/simulateur-pere-noel", emoji: "🛷", nom: "Le traîneau du Père Noël", notion: "Pose ses 5 arrêts autour de la Terre : additions, enfants × cadeaux, fuseaux horaires, vitesse = distance ÷ temps.", cta: "Lancer le traîneau", image: "/images/traineau-pere-noel.svg", groupe: "reel", date: "2026-11-27" },
   { href: "/simulateur-cyclone", emoji: "🌀", nom: "Dans l'œil du cyclone", notion: "Trace sa route : temps = distance ÷ vitesse, et les alertes de l'île.", cta: "Lancer ton cyclone", image: "/images/cyclone-simulateur.webp", groupe: "reel", date: "2026-07-18" },
   { href: "/simulateur-sucre", emoji: "🏭", nom: "L'usine à sucre", notion: "Du champ de canne au sucre et à la lumière : rendements et proportions.", cta: "Faire tourner l'usine", image: "/images/usine-sucre.webp", groupe: "reel", date: "2026-07-18" },

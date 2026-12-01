@@ -46,6 +46,19 @@ export default async function FetePage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
       <main className="mx-auto max-w-4xl px-4 pb-16">
+        {f.simulateur && (
+          <Link
+            href={f.simulateur.href}
+            className="group mx-auto mb-6 flex max-w-3xl items-center gap-4 rounded-3xl bg-amber-300 p-4 text-[#0f1d3a] shadow-lg transition hover:-translate-y-0.5 sm:p-5"
+          >
+            <span className="text-4xl" aria-hidden="true">🎮</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-lg font-black sm:text-xl">Le simulateur : {f.simulateur.nom}</span>
+              <span className="block text-sm font-semibold sm:text-base">{f.simulateur.texte}</span>
+            </span>
+            <span className="text-2xl font-black transition group-hover:translate-x-1" aria-hidden="true">→</span>
+          </Link>
+        )}
         <DefisFete defis={f.defis} />
       </main>
     </div>

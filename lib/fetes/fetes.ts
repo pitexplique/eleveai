@@ -38,6 +38,8 @@ export type Fete = {
   degrade: string;
   /** Une page à part existe déjà (Noël, 20 décembre) : on y renvoie. */
   lien?: string;
+  /** Un simulateur de la fête (l'élève agit sur le dessin), montré en tête de page. */
+  simulateur?: { href: string; nom: string; texte: string };
   defis: DefiFete[];
 };
 
@@ -232,7 +234,87 @@ export const FETES: Fete[] = [
     intro:
       "L'Aïd el-Fitr marque la fin du mois de ramadan. À La Réunion comme ailleurs, c'est une fête de partage : on rend visite à la famille, on partage des gâteaux, et les enfants reçoivent des cadeaux.",
     degrade: "from-[#06373a] to-[#0f766e]",
-    defis: [],
+    simulateur: {
+      href: "/simulateur-aid-el-fitr",
+      nom: "Le plateau du partage",
+      texte: "Pose les gâteaux sur le plateau, partage-les entre les familles, et calcule.",
+    },
+    // 01/12, Frédéric : « fais aussi la page Aïd el-Fitr ». Le partage, les visites, la lune :
+    // jamais de rite ni de prière.
+    defis: [
+      {
+        titre: "Les gâteaux du partage",
+        emoji: "🍪",
+        questions: {
+          ecole: {
+            enonce: "Pour l'Aïd, Yasmine prépare des gâteaux. Elle met 4 gâteaux dans chaque boîte et remplit 5 boîtes. Combien de gâteaux en tout ?",
+            choix: ["9", "20", "45"],
+            bonne: 1,
+            solution: "4 + 4 + 4 + 4 + 4 = 20 (ou 5 × 4 = 20). Yasmine a préparé 20 gâteaux.",
+          },
+          cm: {
+            enonce: "Une recette demande 250 g de semoule pour 20 gâteaux. Combien de semoule faut-il pour 60 gâteaux ?",
+            choix: ["750 g", "500 g", "1 kg"],
+            bonne: 0,
+            solution: "60 gâteaux, c'est 3 fois 20 gâteaux. Il faut 3 × 250 = 750 g de semoule.",
+          },
+          college: {
+            enonce: "Une famille prépare 84 gâteaux et en offre les 3/7 aux voisins. Combien de gâteaux offre-t-elle ?",
+            choix: ["36", "21", "28"],
+            bonne: 0,
+            solution: "Un septième de 84 : 84 ÷ 7 = 12. Trois septièmes : 3 × 12 = 36 gâteaux.",
+          },
+        },
+      },
+      {
+        titre: "Les visites en famille",
+        emoji: "🚗",
+        questions: {
+          ecole: {
+            enonce: "Le jour de l'Aïd, Ilyès rend visite à 3 cousins le matin et à 4 cousins l'après-midi. Combien de cousins voit-il ?",
+            choix: ["7", "1", "12"],
+            bonne: 0,
+            solution: "3 + 4 = 7. Ilyès voit 7 cousins dans la journée.",
+          },
+          cm: {
+            enonce: "La famille part à 9 h 45 et roule 1 h 20 pour aller chez les grands-parents. À quelle heure arrive-t-elle ?",
+            choix: ["10 h 65", "11 h 05", "10 h 05"],
+            bonne: 1,
+            solution: "9 h 45 + 1 h = 10 h 45, puis + 20 min = 11 h 05 (10 h 65 n'existe pas : 60 min font 1 h).",
+          },
+          college: {
+            enonce: "Pour aller chez les grands-parents, la famille roule 54 km en 45 min. Quelle est sa vitesse moyenne ?",
+            choix: ["54 km/h", "81 km/h", "72 km/h"],
+            bonne: 2,
+            solution: "45 min = 0,75 h. Vitesse : 54 ÷ 0,75 = 72 km/h (ou : 54 km en 3 quarts d'heure, 18 km par quart d'heure, 4 × 18 = 72 km en une heure).",
+          },
+        },
+      },
+      {
+        titre: "Le calendrier de la lune",
+        emoji: "🌙",
+        questions: {
+          ecole: {
+            enonce: "Il y a 7 jours dans une semaine. L'Aïd est dans 2 semaines. Dans combien de jours est la fête ?",
+            choix: ["9", "27", "14"],
+            bonne: 2,
+            solution: "7 + 7 = 14. La fête est dans 14 jours.",
+          },
+          cm: {
+            enonce: "Un mois de la lune dure environ 29 jours et demi. Combien de jours font environ 2 mois de la lune ?",
+            choix: ["58", "61", "59"],
+            bonne: 2,
+            solution: "29 + 29 = 58, et une demi-journée + une demi-journée = 1 jour. 58 + 1 = 59 jours.",
+          },
+          college: {
+            enonce: "Une année de la lune compte environ 354 jours, contre 365 pour notre calendrier : l'Aïd arrive donc environ 11 jours plus tôt chaque année. En 2027, il tombe vers le 9 mars. Vers quelle date tombera-t-il en 2028 ?",
+            choix: ["vers le 20 mars", "vers le 27 février", "vers le 9 mars"],
+            bonne: 1,
+            solution: "365 − 354 = 11 jours plus tôt. Le 9 mars moins 9 jours donne le 29 février (2028 est bissextile), moins encore 2 jours : vers le 27 février.",
+          },
+        },
+      },
+    ],
   },
   {
     slug: "dipavali",

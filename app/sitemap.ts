@@ -335,6 +335,9 @@ const ROUTES: RouteConfig[] = [
   // 28/11 : « Ti Margo fête toutes les fêtes de l'île » (les squelettes sans défis n'y sont pas).
   { path: "/fetes", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-11-28") },
   { path: "/fetes/nouvel-an-chinois", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-11-28") },
+  { path: "/fetes/fet-kaf", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
+  { path: "/fetes/aid-el-fitr", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
+  { path: "/simulateur-aid-el-fitr", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
   { path: "/simulateur-pere-noel", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-11-28") },
   { path: "/simulateur-cyclone", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },
   { path: "/simulateur-sucre", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },
