@@ -163,3 +163,65 @@ Elle appartient au chef d'orchestre, et elle part **sur la parole de Frédéric*
 | respiration 0,7 s, 8 blocs denses, marqueur `BAS` clos | `manim/REPRISE-logarithme-terminale.md` |
 | série en cours | `manim/REPRISE-limites-terminale.md` |
 | outils de contrôle | `manim/poste2/` (`dry-*.sh`, `etalon-dry-*.sh`, `ecrans-*.sh`, `temps-de-lecture-*.py`, `familles-marqueurs.py`, `brancher-coach-*.mjs`) |
+
+---
+
+## 7. RELÈVE DU 01/12, 20 h 50 — CE QUE LE CHEF SUIVANT A REMESURÉ LUI-MÊME
+
+⭐ Rien ici n'est recopié du § 2 : tout est recompté sur l'état final, et chaque chiffre
+porte sa **portée** et son **mode**.
+
+### ⛔⛔ LE PIÈGE QUI A FAILLI COÛTER UNE DEMI-JOURNÉE : LE FIL DES RAPPORTS EST COUPÉ
+**Les rapports de fin de tour d'une fille arrivent dans la session QUI L'A DÉMARRÉE**, pas
+dans celle qui occupe le poste. Une relève **ne transporte pas les notifications en vol** :
+`limites-fonctions` et ses trois filles (`lim-socle`, `lim-e1-e3`, `lim-e4-e6`) rapportaient
+encore au chef du 27/11, qui ne lit plus rien. Tout paraissait calme ; la série avait fini
+d'écrire.
+
+- ⭐⭐ **Ne te fie JAMAIS au silence.** Va demander son état à chaque fille par
+  `SendMessage`, et **vérifie sur le disque et dans git** plutôt que d'attendre un message.
+- ⭐ Dis à chaque fille, dès ton premier mot, que **c'est à toi qu'elle rapporte maintenant**.
+- ⚠️ **Cela vaudra pour ton successeur** : les filles que TU auras démarrées rapporteront chez
+  toi, pas chez lui. Écris-le dans ta propre passation.
+
+### ÉTAT REMESURÉ (20 h 50, mode indiqué pour chaque chiffre)
+
+| mesure | valeur | comment |
+|---|---|---|
+| `HEAD` de `poste2` | `8eebb2f7e` | +2 commits depuis `4bed7083e` |
+| à pousser | **10 commits** | `git rev-list --count --no-merges origin/poste2..HEAD` |
+| retard sur `main` | **15 commits** | `--no-merges HEAD..origin/main` |
+| registre | **2 579 clés** sur `origin/main` ET sur notre copie | **0 clé manquante, 0 en plus** — notre copie est à jour, un ajout posé dessus n'effacerait rien |
+| dont `terminale-ln-` / `terminale-der-` | **12 / 16** | comptées sur `origin/main` |
+| séries en ligne | **28 URL appelées, 28 en 200** | les 12 + 16, liste entière tirée du registre, pas un échantillon |
+| verrou HD | **libre**, et **0 process python** | ⚠️ le rendu d'une fille n'est plus en cours |
+
+### LA SÉRIE « LIMITES » A FINI SON ÉCRITURE — vérifié, pas rapporté
+- **6 épisodes / 12 vidéos / 12 fichiers de scène** `lim_*.py` (+ 2 de socle `lim_ecrans*`,
+  recopiés de `der_ecrans*`). ⛔ Le rapport de la fille disait « 12 épisodes, 24 fichiers » :
+  **c'est un doublement**, et il est faux.
+- **5 542 lignes** par `wc -l` sur les 12 fichiers de scène à `8eebb2f7e` (le rapport disait
+  5 692 ; écart de 150 non expliqué, portée probablement différente).
+- **12 184 mots de voix** — ✅ confirmé à l'unité : **12 fichiers lus sur 12**, `126 clés`
+  (15 par paysage, 6 par short), **0 glyphe interdit**.
+- **18 questions** lues à l'`ast` au niveau module, **12 fichiers de scène lus sur 12** :
+  **3 propositions partout**, **A=6 · B=6 · C=6**, et les 6 motifs correspondent ligne par
+  ligne à la table du manifeste (E1 `B·A·C` → E6 `C·A·B`). **0 écart.**
+- **Les 12 dry runs sont FINIS** (dernier fichier à 20:45), **12 `Rendered` sur 12**,
+  **126 écrans** marqués — ⭐ **le même compte que les 126 clés de voix : deux instruments
+  indépendants qui tombent d'accord**. **0 motif d'erreur sur l'INTÉGRALITÉ** des 12 fichiers
+  (pas un `tail`), avec un grep **étalonné sur un faux log** (2 sur le faux, 0 sur un sain)
+  avant de servir.
+
+### ⏳ LA DÉCISION QUI ATTEND FRÉDÉRIC, ET ELLE EST ÉCRITE AVANT LA MESURE
+`manim/poste2/.prediction-durees-limites.txt` (committé **avant** toute synthèse) prédit que
+**4 shorts sur 6 dépassent le plafond de 1 min 58** (118 s) — jusqu'à +58 s sur
+`lim-asymptote` — soit ~142 s à retirer sur 848 s prédites, à l'étalon de **0,411 s/mot**.
+- ⛔⛔ La règle mord : **« on allonge le temps, on ne raccourcit JAMAIS le texte »**. Tenir le
+  plafond exige donc une **décision explicite de Frédéric**.
+- ⛔ Et la question ne monte **qu'après la mesure réelle sur les WAV**, pas sur la prédiction :
+  l'étalon de 0,411 s/mot vient de **56 mesures faites sur une AUTRE série**, et la fille
+  prédit elle-même qu'il **sous-estime** ces voix pleines de symboles lus en toutes lettres.
+  C'est exactement la faute n° 9 du § 3, prise à l'avance.
+- ⚠️ La série « dérivation » a arrêté ses 8 shorts avant le HD pour la même raison, et la
+  réponse n'est **toujours pas venue**.
