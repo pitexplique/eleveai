@@ -69,6 +69,41 @@ CLE_FIXE = _anc.CLE_FIXE
 nom_voix_de = _anc.nom_voix_de
 
 
+# =====================================================================================
+# ⭐⭐ LES AMBIGUS LUS ET CLOS — ⛔ ET POURQUOI CETTE TABLE EXISTE
+# =====================================================================================
+# Un extrait ambigu est un CANDIDAT, pas un verdict : `n = 1` prend la premiere
+# occurrence, et la premiere est parfois la bonne. Sans table, cet instrument sortait
+# un echec sur un etat qu'on avait lu et declare sain -- et **un instrument toujours
+# rouge ne se lit plus.** C'est le pendant du faux temoin : un temoin qui crie toujours
+# acquitte aussi surement qu'un temoin qui se tait toujours.
+#
+# ⛔⛔ CE QUI EST EXIGE POUR ENTRER ICI, et c'est la seule chose qui rende la table
+# honnete : la RAISON, ecrite, de pourquoi la premiere occurrence est la bonne. Pas
+# « verifie », pas « OK » -- la phrase de la voix qui le prouve.
+# ⚠️ Et l'ECART mesure sur les marques, parce qu'il dit ce qu'on risquait : c'est
+# l'instant de la 2e occurrence moins celui de la 1re.
+# ⭐ Les cinq ci-dessous ont ete lus un par un le 01/12/2026 (§ 13 / § 11.3 de
+# `manim/REPRISE-derivation-terminale.md`). Le cas a +22,05 s est celui qui compte : un
+# gros ecart n'est pas un defaut, et seule la lecture du texte le dit.
+#
+# ⛔ Une ambiguite qui n'est PAS ici fait toujours crier l'instrument. C'est tout
+# l'interet : un sixieme cas se voit, parce que les cinq ne font plus de bruit.
+LUS_ET_CLOS = {
+    ("der_somme_produit_quotient", "03-theoreme", "de hauteur v"):
+        "+3,11 s — 1re bonne : « bande de largeur u prime et de hauteur v »",
+    ("der_somme_produit_quotient", "04b-reponse", "fois 1 sur x"):
+        "+2,89 s — 1re bonne : « x au carre fois 1 sur x »",
+    ("der_somme_produit_quotient", "09b-correction", "v prime vaut 1"):
+        "+22,05 s — 1re bonne : elle tombe sur le PREMIER exercice "
+        "(« u prime vaut 2 x, et v prime vaut 1 »), qui est celui que l'ecran affiche",
+    ("der_composee_ecrire", "06-piege", "doit être positif ou nul"):
+        "+3,00 s — 1re bonne : « L'interieur doit etre positif ou nul »",
+    ("der_somme_produit_quotient_short", "01-image", "sa hauteur est v"):
+        "+5,65 s — 1re bonne : « sa largeur est u prime, sa hauteur est v »",
+}
+
+
 def ancres_avec_n(arbre):
     """(clip, methode, ligne, genre, extrait, n) en ORDRE DE SOURCE, avec le n.
 
@@ -105,7 +140,7 @@ def ancres_avec_n(arbre):
 def controler(dossier_scenes=SCENES, dossier_voix=VOIX, episodes=None, bavard=True):
     eps = episodes if episodes is not None else EPISODES
     n_lues = n_clips = 0
-    amb, des, hors = [], [], []
+    amb, des, hors, clos = [], [], [], []
     for nom in eps:
         f = dossier_scenes / f"{nom}.py"
         if not f.exists():
@@ -128,7 +163,14 @@ def controler(dossier_scenes=SCENES, dossier_voix=VOIX, episodes=None, bavard=Tr
             if not occ:
                 continue              # l'autre instrument le dit deja, et mieux
             if len(occ) > 1 and nn == 1:
-                amb.append((nom, clip, ligne, genre, extrait, len(occ), occ))
+                # ⭐ un ambigu DECLARE lu et clos ne crie plus, mais il reste
+                # COMPTE et affiche avec sa raison : un instrument dit tout ce
+                # qu'il a vu, et ne cache pas ce qu'il a decide de taire.
+                raison = LUS_ET_CLOS.get((nom, clip, extrait))
+                if raison:
+                    clos.append((nom, clip, ligne, genre, extrait, len(occ), raison))
+                else:
+                    amb.append((nom, clip, ligne, genre, extrait, len(occ), occ))
             i = occ[min(nn, len(occ)) - 1]
             # ⭐ `au_fin` attend la FIN de l'extrait, `au_mot` son DEBUT : la position
             # comparable n'est donc pas la meme pour les deux.
@@ -161,13 +203,36 @@ def controler(dossier_scenes=SCENES, dossier_voix=VOIX, episodes=None, bavard=Tr
             for nom, clip, ligne, genre, e, p2, p1, e1 in des:
                 print(f"   {nom}:{ligne} {clip} {genre}(« {e[:34]} ») vise la position "
                       f"{p2}, apres une ancre deja a {p1} (« {e1[:26]} »)")
-        if not amb and not des and not hors:
-            print(f"\n✅ 0 extrait ambigu et 0 ancre en arriere, sur {n_lues} ancres "
-                  f"litterales et {n_clips} clips.")
-        elif amb or des:
-            print(f"\n⛔ {len(amb)} ambigue(s) + {len(des)} en arriere, "
-                  f"sur {n_lues} ancres.")
-    return len(amb), len(des), len(hors)
+        if clos:
+            print(f"\n✅ {len(clos)} ambigu(s) DECLARE(S) LUS ET CLOS — comptes, "
+                  "affiches, et ils ne font plus crier :")
+            for nom, clip, ligne, genre, e, kk, raison in clos:
+                print(f"   {nom}:{ligne} {clip} {genre}(« {e[:34]} ») : "
+                      f"{kk} occurrences")
+                print(f"      → {raison}")
+        # ⛔⛔ UNE DECLARATION QUI NE DESIGNE PLUS RIEN EST UNE LISTE TENUE A LA
+        # MAIN A COTE D'UN REGISTRE, et ce projet a paye trois fois cette forme.
+        # Si un extrait declare clos est reecrit, sa ligne devient un acquittement
+        # qui ne regarde plus rien -- donc on le CRIE au lieu de le laisser dormir.
+        vus_clos = {(n, c, e) for n, c, _l, _g, e, _k, _r in clos}
+        orphelines = sorted(set(LUS_ET_CLOS) - vus_clos)
+        if orphelines:
+            print(f"\n⛔⛔ {len(orphelines)} DECLARATION(S) DE LUS_ET_CLOS QUI NE "
+                  "DESIGNE(NT) PLUS AUCUNE ANCRE AMBIGUE :")
+            for n, c, e in orphelines:
+                print(f"   {n} {c} « {e[:40]} » — extrait reecrit, ou son "
+                      "ambiguite a disparu.")
+            print("   ⭐ Retire la ligne : un acquittement qui ne regarde rien "
+                  "est un faux temoin.")
+        if not amb and not des and not hors and not orphelines:
+            print(f"\n✅ 0 ambigu NEUF et 0 ancre en arriere, sur {n_lues} "
+                  f"ancres litterales et {n_clips} clips")
+            print(f"   ({len(clos)} ambigu(s) declare(s) lus et clos, ci-dessus.)")
+        elif amb or des or orphelines:
+            print(f"\n⛔ {len(amb)} ambigu(s) NEUF(S) + {len(des)} en arriere + "
+                  f"{len(orphelines)} declaration(s) orpheline(s), sur {n_lues} "
+                  f"ancres ({len(clos)} declare(s) clos).")
+    return len(amb), len(des), len(hors) + len(orphelines)
 
 
 def etalon():
@@ -190,8 +255,14 @@ def etalon():
         t = f.read_text(encoding="utf-8")
         assert avec_n in t, "E3 n'est plus dans l'etat corrige : etalon a revoir"
         f.write_text(t.replace(avec_n, sans_n), encoding="utf-8")
+        # ⚠️ `>= 1` et non `>= 2` : depuis que `LUS_ET_CLOS` existe, le second ambigu de
+        # E3 (`06-piege`, « doit etre positif ou nul ») est DECLARE clos et ne compte
+        # plus comme neuf. Seul « c'est g », qui n'est pas declare, doit crier.
+        # ⛔ Mon premier seuil etait 2, et il est devenu faux le jour ou j'ai pose la
+        # table -- un etalon qui attend un compte ABSOLU est couple a l'etat de son
+        # echantillon, et c'est la quatrieme fois de la journee.
         print("--- 1. l'extrait AMBIGU de E3, remis tel qu'il etait ---")
-        if controler(s, VOIX, ["der_composee_ecrire"])[0] >= 2:
+        if controler(s, VOIX, ["der_composee_ecrire"])[0] >= 1:
             ok += 1
             print("\n  ✅ vu rougir")
         else:
@@ -229,11 +300,42 @@ def etalon():
         if n_des == 0:
             ok += 1
             print(f"\n  ✅ 0 ancre en arriere sur l'etat corrige "
-                  f"(et {n_amb} ambigue(s) restante(s), connue(s) et ouverte(s))")
+                  f"({n_amb} ambigu(s) NEUF(S) ; les declares clos ne comptent pas)")
         else:
             rate += 1
             print("\n  ⛔ il voit encore une ancre en arriere : la correction n'a "
                   "pas pris")
+
+        # ── 4. la TABLE elle-meme doit etre surveillee
+        # ⛔⛔ UNE TABLE D'ACQUITTEMENT EST UNE LISTE TENUE A LA MAIN A COTE D'UN
+        # REGISTRE : si un extrait declare clos est reecrit, sa ligne acquitte une
+        # ancre qui n'existe plus. Ce projet a paye TROIS fois cette forme, donc la
+        # garde contre l'orpheline doit etre vue crier comme les autres.
+        print("\n--- 4. une DECLARATION ORPHELINE doit faire crier ---")
+        garde = dict(LUS_ET_CLOS)
+        LUS_ET_CLOS[("der_composee_ecrire", "03-theoreme",
+                     "un extrait qui n'existe nulle part")] = "ligne de test"
+        try:
+            n_amb, n_des, n_hors = controler(SCENES, VOIX, ["der_composee_ecrire"])
+            if n_hors >= 1:
+                ok += 1
+                print("\n  ✅ vu rougir sur une declaration qui ne designe plus rien")
+            else:
+                rate += 1
+                print("\n  ⛔ RESTE MUET : un acquittement orphelin dormirait")
+        finally:
+            LUS_ET_CLOS.clear()
+            LUS_ET_CLOS.update(garde)
+
+        print("\n--- 5. CONTRE-EPREUVE : la table remise, il se tait ---")
+        n_amb, n_des, n_hors = controler(SCENES, VOIX, None)
+        if (n_amb, n_des, n_hors) == (0, 0, 0):
+            ok += 1
+            print("\n  ✅ 0 ambigu neuf, 0 en arriere, 0 orpheline sur les 16")
+        else:
+            rate += 1
+            print(f"\n  ⛔ il crie sur l'etat courant : {n_amb} neuf(s), {n_des} en "
+                  f"arriere, {n_hors} orpheline(s)/absente(s)")
     finally:
         shutil.rmtree(banc, ignore_errors=True)
     print(f"\n{ok} cas au vert sur {ok + rate}.")
