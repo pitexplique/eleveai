@@ -39,6 +39,7 @@ production ; la decision de toucher a l'une d'elles appartient au chef d'orchest
 """
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -284,12 +285,50 @@ def etalon():
     cas("derivation intacte -> aucune famille non lue", base,
         "FAMILLE(S) EMISE(S) ET NON LUE(S)", present=False)
     cas("derivation intacte -> il donne ses denominateurs", base, "journaux lus")
-    print("--- et il doit VOIR un trou reel la ou il y en a un ---")
-    cas("logarithme -> il nomme ses familles non lues", SERIES["logarithme"],
-        "FAMILLE(S) EMISE(S) ET NON LUE(S)")
-    cas("logarithme -> il sort ce qui est tombe dedans", SERIES["logarithme"],
-        "MARQUEUR(S) TOMBE(S) DANS LE TROU")
+    print("--- et il doit VOIR un trou FABRIQUE, et nommer ce qui tombe dedans ---")
+    # ⛔⛔ CES DEUX CAS PRENAIENT LE LOGARITHME POUR ECHANTILLON, et ils sont devenus
+    # FAUX le 01/12 vers 13:30 : le trou du logarithme a ete BOUCHE (il lit maintenant
+    # 9 familles de signal sur 9). L'etalon ne trouvait donc plus de trou, et il
+    # accusait l'instrument. Mesure a 14:05 : « 8 cas au vert sur 10 » pendant que les
+    # QUATRE series etaient a n/n -- donc un etalon au rouge sur un etat sain, ce qui
+    # se lit comme « ne te fie pas a son zero ».
+    # ⭐⭐ LA LECON, ET ELLE A DEJA ETE PAYEE DEUX FOIS LE MEME JOUR : un etalon qui
+    # s'appuie sur l'etat d'une serie VIVANTE est couple a cet etat, et il rougit le
+    # jour ou quelqu'un repare la chose qu'il prenait pour decor. Le meme accident a
+    # frappe `etalon-dry-derivation.sh`, dont un cas attendait « AUDIT-AVANCE 1 » alors
+    # que ce 1 n'etait qu'une base de zero due a l'absence de marques.
+    # ⭐ Un etalon FABRIQUE sa faute. Ici : on copie la garde de la derivation HORS du
+    # depot et on retire `AUDIT-AVANCE` de sa table. La famille reste emise par le code
+    # ET presente dans les journaux (35 lignes au 01/12), donc le trou est reel et il a
+    # un cout mesurable -- les deux cas ont de quoi se declencher.
+    # ⚠️ On ne touche a AUCUNE garde du depot : la copie est dans un dossier temporaire
+    # que `TemporaryDirectory` efface, et le `cfg` la designe par un chemin ABSOLU
+    # (`RACINE / chemin_absolu` rend le chemin absolu, c'est la regle de pathlib).
+    with tempfile.TemporaryDirectory(prefix="etalon-familles-") as tmp:
+        src = RACINE / base["garde"]
+        avant = 'FAM_A_LIRE="HORS-FENETRE RETARD PLACE AUDIT-AVANCE"'
+        apres = 'FAM_A_LIRE="HORS-FENETRE RETARD PLACE"'
+        t = src.read_text(encoding="utf-8", errors="replace")
+        if avant not in t:
+            # ⛔ On ne fait PAS semblant : si l'echantillon a change, l'etalon le dit
+            # et compte deux echecs, au lieu de sauter les cas en silence.
+            print(f"  ⛔ l'echantillon a change : la table FAM_A_LIRE de "
+                  f"{base['garde']} ne porte plus AUDIT-AVANCE — ETALON A REVOIR")
+            print("  ⛔ (les deux cas du trou fabrique n'ont PAS pu etre joues)")
+            rate += 2
+        else:
+            borgne = Path(tmp) / "garde-borgne.sh"
+            borgne.write_text(t.replace(avant, apres), encoding="utf-8")
+            trou = {**base, "garde": str(borgne)}
+            cas("garde rendue BORGNE -> il nomme la famille non lue", trou,
+                "FAMILLE(S) EMISE(S) ET NON LUE(S)")
+            cas("garde rendue BORGNE -> il sort ce qui est tombe dedans", trou,
+                "MARQUEUR(S) TOMBE(S) DANS LE TROU")
+            cas("garde rendue BORGNE -> et aucun ✅ ne sort", trou,
+                "toutes les familles de signal emises sont lues", present=False)
     print(f"\nETALON : {ok} cas au vert sur {ok + rate}")
+    if rate:
+        print("⛔ L'ETALON NE PASSE PAS : ne pas se fier au n/n de cet instrument.")
     return 0 if rate == 0 else 1
 
 
