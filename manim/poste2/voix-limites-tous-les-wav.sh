@@ -92,11 +92,28 @@ for ligne in $EPISODES; do
     attente=$((attente+1)); continue
   fi
   echo "--- $voix -> $marques"
+  # ⛔⛔ `voix-lim-`, ET C'ETAIT `voix-der-` A LA RECOPIE. Un journal de durees
+  # ecrit sous le nom de la serie voisine se range a cote des siens, et c'est
+  # le genre de collision qu'aucun outil ne signale : le fichier existe, il se
+  # lit, et il parle d'une AUTRE serie.
+  #
+  # ⛔⛔⛔ ET CE COMMENTAIRE ETAIT *A L'INTERIEUR* DE LA COMMANDE, entre le `\` de
+  # continuation et sa redirection. MESURE sur un banc d'essai le 01/12/2026, en
+  # refaisant les deux formes cote a cote :
+  #   · la sortie de la synthese partait a L'ECRAN, pas dans le journal ;
+  #   · le journal etait cree VIDE -- 0 octet, pour les 12 ;
+  #   · et surtout `|| { echecs=... }` ne testait plus LA SYNTHESE mais une simple
+  #     redirection, qui reussit toujours. Une synthese en echec aurait donc ete
+  #     comptee comme un succes, et le script aurait annonce « 12 produit(s),
+  #     0 echec(s) » en n'ayant RIEN produit.
+  # ⛔ Et `bash -n` dit « syntaxe OK » : un `#` colle a une continuation est du bash
+  #   parfaitement valide -- il commente la fin de la LIGNE LOGIQUE, redirection
+  #   comprise. Seule l'EXECUTION le dit, et c'est la regle de la maison :
+  #   un generateur se verifie a l'execution, pas a la lecture.
+  # ⭐ Un commentaire qui documentait une correction a donc casse le garde qui
+  #   l'entourait. Les commentaires se mettent AU-DESSUS de la commande, jamais
+  #   entre un `\` et la suite.
   powershell -NoProfile -File scripts/generer-voix.ps1 -Fichier "manim/voix/$voix.json" -Debit -6 \
-    # ⛔⛔ `voix-lim-`, ET C'ETAIT `voix-der-` A LA RECOPIE. Un journal de durees
-    # ecrit sous le nom de la serie voisine se range a cote des siens, et c'est
-    # le genre de collision qu'aucun outil ne signale : le fichier existe, il se
-    # lit, et il parle d'une AUTRE serie.
     > "manim/poste2/voix-lim-$voix.durees.txt" 2>&1 \
     || { echo "  ERREUR synthese (voir manim/poste2/voix-lim-$voix.durees.txt)"; echecs=$((echecs+1)); continue; }
   powershell -NoProfile -File scripts/marques_dump.ps1 -Fichier "manim/voix/$voix.json" \
