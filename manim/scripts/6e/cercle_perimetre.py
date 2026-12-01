@@ -154,7 +154,7 @@ class CerclePerimetre6e(PaysageCercle6e):
         c, r = P(-3.6, 0.2), 2.0
         xl = 0.3
         cer = bord(c, r, BORD_C, 7)
-        o = centre_pt(c, sens=DL)
+        o = centre_pt(c, sens=UL)   # en bas à gauche, « O » cachait « 10 cm »
         self.add(disque(c, r, DISQUE_C, 0.2), cer, o)
         self.au_mot("Si on connaît le rayon")
         l1 = self.bloc(["Avec le rayon :", "on le double d'abord."], 38, RAYON_C)
@@ -330,7 +330,7 @@ class CerclePerimetre6e(PaysageCercle6e):
         self.add(gateau(r, c), bande(c, r * 1.04, 14))
         self.au_mot("On cherche le nombre")
         l1 = self.bloc(["On cherche le nombre qui,", "multiplié par 3,14,", "donne 31,4."], 36)
-        self.col(l1, 2.25, xl)
+        self.col(l1, 1.75, xl)   # col centre le bloc : à 2,25 il touchait « Correction »
         self.play(FadeIn(l1[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("multiplié par 3,14")
         self.play(FadeIn(l1[1], shift=UP * 0.1), run_time=0.3)
