@@ -32,8 +32,14 @@
 # ⛔⛔ Écrire « ≤ » et « ≥ », jamais « ⩽ » ni « ⩾ » : le socle les REFUSE, et ils
 #   sortiraient en carré vide sans que le dry run ni l'audit le disent.
 #
-# ⚠️⚠️ UN CHIFFRE DU MANIFESTE A ÉTÉ RECALCULÉ, ET C'EST LE SEUL ÉCART ASSUMÉ :
-#   le § 4.4 annonce « a ′ = 180 » au km 2. Or a ′(x) = −30x² + 120x, donc
+# ⚠️⚠️ UN CHIFFRE DU BRIEF D'ÉCRITURE A ÉTÉ RECALCULÉ, ET C'EST LE SEUL ÉCART ASSUMÉ :
+#   ⛔ CE COMMENTAIRE A D'ABORD ÉCRIT « le § 4.4 annonce a ′ = 180 ». C'ÉTAIT FAUX, ET
+#   LA FAUTE ÉTAIT LA SOURCE, PAS LE CALCUL : le § 4.4 n'a jamais annoncé 180 (`grep`
+#   ne le trouve nulle part dans la note, et `git log -S"180"` ne rend que le commit qui
+#   l'a démenti). Le chiffre venait du BRIEF D'ÉCRITURE de cette scène, et de lui seul.
+#   ⭐ Qui aurait relu cette ligne serait allé chercher dans la note un § qui ne dit pas
+#   ça. Nommer une source sans la relire coûte le temps du lecteur suivant.
+#   Le brief annonçait « a ′ = 180 » au km 2. Or a ′(x) = −30x² + 120x, donc
 #   a ′(2) = −120 + 240 = **120**, et 180 est hors d'atteinte pour cette dérivée (son
 #   maximum sur [0 ; 6] vaut 120, atteint justement en 2). Le PROPOS du manifeste est
 #   intact — a ′(2) > 0, donc ça monte encore — seul le nombre change. ⭐ a ′(5) = −150,
