@@ -2125,44 +2125,122 @@ compter, pas que la garde lit. Et il écrivait ce témoin **dans les vrais journ
    complète est imprimée à la fin de `dry-tvi.sh`, les plus fréquents d'abord.
    ⛔ **Personne ne l'a encore lue.** Reclasser la famille ne la lit pas.
 
+## ✅ 12.3bis LES 12 DÉFAUTS SONT CORRIGÉS ET RELUS (01/12, ~15:00 → ~16:00)
+
+**Le chef a tranché : correction ici, par la session qui a regardé.** Sa raison vaut
+d'être gardée — *passer la main coûterait la seule chose qui ne se transmet pas, le
+regard déjà posé sur les 168 écrans ; une description écrite d'un défaut visuel perd
+toujours quelque chose.*
+
+**La boucle imposée, et elle n'est pas négociable : corriger → refaire le `-ql` →
+RELIRE ses écrans → et seulement alors le HD.** ⛔ Jamais « je corrige les dix, puis je
+relis tout » : une correction d'encombrement en crée souvent une autre à côté, et c'est
+arrivé **deux fois** ce jour-là.
+
+| | état | mesuré |
+|---|---|---|
+| les 12 défauts francs | ✅ **corrigés et relus à l'image** | 16/16 épisodes re-mesurés |
+| le mineur `BAS` de s2 | ✅ corrigé | Ti-Margo ne mord plus |
+| dry run des 16 | **0 défaut franc · 14/14 familles · 168/168 écrans** | après correction |
+| ⏳ 3 étiquettes traversées par leur courbe | **non corrigées, nommées** | e6 `06`, e8 `01`, e8 `04` |
+
+### ⛔⛔ DEUX CORRECTIONS ONT ÉCHOUÉ, ET LES DEUX L'ONT DIT
+1. **Les cinq shorts.** Descendre les blocs sous les cartes les a fait passer **sous le
+   plancher** (−3,18 à −3,48) ou toucher celui du dessus. Le garde a CRIÉ.
+   ⭐ Puis la mesure a donné le vrai chiffre : la bande libre sous les cartes vaut
+   **0,04 · 0,09 · 0,12 · 0,43 · 0,46 unité**. Y empiler le second bloc demandait de le
+   réduire à **11 %, 14 %, 19 %, 61 % et 74 %** — à ce point-là ce n'est plus un texte.
+   **Les deux versions, la défectueuse et la mienne, étaient deux symptômes du même
+   fait : il n'y a pas de place en dessous.**
+   ⭐ **Le second bloc REMPLACE donc le premier** : ils sont séquentiels dans la voix,
+   donc les montrer l'un après l'autre ne coûte **aucun mot** et les rend lisibles. Et
+   vérifié à l'image : **la bonne réponse reste sur sa carte surlignée**, donc le bloc
+   remplacé ne coûte rien à ce que l'élève emporte.
+   ⏳ **Si on veut les deux ensemble, il faut libérer de la place AU-DESSUS** (effacer
+   les cartes perdantes), pas en dessous. **C'est de la pédagogie, pas de la mise en
+   page** — décision ouverte.
+2. ⛔⛔ **e8 n'a pas rendu pendant une demi-heure sans que je le voie.** Itérer un
+   `VGroup` rend ses ENFANTS, et c'est le GROUPE qui est dans `self.mobjects` : le
+   filtre vidait la liste et `play()` sans animation lève `ValueError`. La scène
+   s'arrêtait à **10 écrans sur 15**.
+   ⛔ **Et j'avais passé tout le lot dans un `tail -40`** : code de sortie 0, dernières
+   lignes vertes, un épisode entier manquant au milieu. *Un code de sortie n'est pas une
+   mesure — une sortie tronquée non plus.* ⭐ Seul le **compte d'écrans** du dry run l'a
+   attrapé : une scène qui s'arrête au dixième rend un MP4 parfaitement valide,
+   simplement plus court.
+
+### ⚠️⚠️ ET MA PREMIÈRE LECTURE DES 168 ÉCRANS AVAIT MANQUÉ UN DÉFAUT
+`e6 04b` : à 854×480 je l'avais lu comme « le texte va jusqu'au bord ». **Au zoom ×8,
+son « va » se pose sur le bord de la carte A** — 12 pixels d'encre rouge dans la bande
+des cartes, lignes y 182-193.
+⭐⭐ **Mesuré sur l'image plutôt que généralisé** : le code porte **42 `xmax` littéraux**
+au-delà du bord des cartes, sur les 8 paysages — et sur les **24 écrans de réponse, UN
+SEUL déborde vraiment**. `gauche()` ne réduit que si le texte est plus large, donc les
+41 autres sont des candidats qui ne se réaliseront jamais. Les « corriger » aurait
+périmé deux HD déjà faits pour une image identique.
+⛔ **Un instrument rend des candidats, la lecture rend des verdicts** — et une lecture à
+854×480 ne rend pas de verdict sur un recouvrement de douze pixels.
+
+## ⏳ 12.3ter L'ÉTAT DES HD, ÉPISODE PAR ÉPISODE — ⭐ C'EST LE TABLEAU À REPRENDRE
+
+⛔ **Un HD de paysage prend environ une heure** (e2 : 69 min pour 9 min 36 de vidéo).
+Les huit paysages représentent donc une bonne journée de machine, et **le verrou est
+partagé avec les autres séries** : un HD d'ici attend derrière un HD de sinus-cosinus,
+et c'est voulu.
+
+| | écrit | relu à l'image | HD | les cinq contrôles |
+|---|---|---|---|---|
+| **e1** `der_formules` | ✅ corrigé (2) | ✅ | ✅ | **5/5** · 515,10 s vs 514,73 (0,37) · 1920×1080 · queue +2,05 · 0 bord |
+| **e2** `der_somme_produit_quotient` | ✅ sans défaut | ✅ | ✅ | **5/5** · 577,23 s vs 576,86 (0,37) · 1920×1080 · queue +2,07 · 0 bord |
+| **e3** `der_composee_ecrire` | ✅ sans défaut | ✅ | ⏳ **en cours** | — |
+| **e4** `der_composee` | ✅ corrigé (1) | ✅ | ⛔ à faire | — |
+| **e5** `der_variation` | ✅ sans défaut | ✅ | ⛔ à faire | — |
+| **e6** `der_tangente` | ✅ corrigé (2) | ✅ | ⛔ à faire | — |
+| **e7** `der_optimisation` | ✅ corrigé (2) | ✅ | ⛔ à faire | — |
+| **e8** `der_defi` | ✅ corrigé (3) | ✅ | ⛔ à faire | — |
+| **s1 → s8** | ✅ corrigés (5 épisodes) | ✅ | ⛔⛔ **INTERDIT** | voir § 12.4 |
+
+⭐ **L'écart `-ql` / HD est stable à 0,37 s** sur les deux premiers : c'est l'arrondi au
+cadre entre 15 et 60 images/s, et il donne un repère — un écart qui s'en écarterait
+nettement, sans atteindre les 2 s de tolérance, mériterait qu'on regarde pourquoi.
+
 ## 12.4 ⛔⛔ CE QUI N'EST PAS FAIT, ET QU'IL NE FAUT PAS CROIRE FAIT
 
-- ⛔⛔ **0 HD. L'étape G n'est pas commencée, et elle est BLOQUÉE** : un HD fabriqué à
-  partir d'un écran qui porte un défaut visuel est un HD à refaire. 10 épisodes sur 16
-  en portent au moins un. Le verrou `%TEMP%/eleveai-rendu-hd.lock` **n'a jamais été
-  pris** par cette session.
-- ⛔ **Les 12 défauts ne sont PAS corrigés.** Les corriger est un travail d'**écriture**
-  sur les épisodes `der_*`, et **chaque correction périme la planche de son épisode** :
-  il faut refaire le `-ql`, relire les écrans touchés, puis seulement le HD.
-  ⚠️ **La question est partie au chef, elle n'a pas de réponse à l'heure où j'écris.**
+- ⛔⛔ **LES HD DE SHORTS SONT INTERDITS, ET CE N'EST PAS TECHNIQUE.** Frédéric veut
+  plafonner les shorts à **1 min 58**. Mesure du chef : **six sur huit dépassent**
+  (jusqu'à 2 min 27), il faudrait retirer **111 s** alors que le silence disponible est
+  de **78 s** — tenir le plafond veut dire couper **~244 mots**. ⛔ **Sa réponse n'est
+  pas venue.** Si c'est « coupe », les shorts repartent à l'écriture et leurs planches
+  seront à refaire : un HD fait maintenant serait à jeter. **Les 8 shorts s'arrêtent
+  après leur planche relue — elle l'est.**
+- ⏳ **Les HD de paysages, eux, partent.** Voir le tableau du § 12.3ter pour l'état exact.
 - ⛔ **Rien n'est poussé.** Rien sur R2, aucune clé dans `lib/videos/videos-r2.json`,
   aucune ligne dans `notion_ressources`, rien sur YouTube.
-- ⏳ Le `BAS` de `e1-ln_definition` (série **en production**) — décision du chef.
-- ⏳ Les 64 `AUDIT-AVANCE` de TVI, 12,8 par épisode contre 2,0 chez la voisine : **à lire**.
-- ⏳ Les 35 `AUDIT-AVANCE` de la dérivation (§ 11.3) : toujours une décision, pas un défaut.
+- ⏳ Les 3 étiquettes traversées par leur propre courbe : cosmétiques, **décision**.
+- ⏳ Les 64 `AUDIT-AVANCE` de TVI (§ 12.3) : **chantier du chef**, à lire.
+- ⏳ Les 35 `AUDIT-AVANCE` de la dérivation (§ 11.3) : une décision, pas un défaut.
 - ⏳ Les 16 blocs d'écart entre les deux modes du temps de lecture (§ 11.1).
-- ⏳ Renommer `--muet`, dont le nom est devenu faux (§ 11.1).
+- ⏳ ⚠️ **Les séries voisines n'ont jamais eu leurs écrans de question regardés** non
+  plus (§ 12.0) : `ecrans-derivation.sh` se recopie en dix minutes. **Décision du chef.**
 
 ## 12.5 ⛔ LE PROCHAIN GESTE, DANS L'ORDRE EXACT
 
-1. **Lire ce § 12, puis le § 11, puis le § 10** (le mandat et les interdits), puis le § 4.
-2. ⛔ **Demander au chef où en est la décision sur les 12 défauts visuels.** Rien de
-   l'étape G ne part avant : ni planche refaite, ni HD.
-3. **Si la réponse est « corrige »** : les 12 sont listés au § 12.1 avec leur écran. Les
-   corriger épisode par épisode, puis **pour chaque épisode touché** :
-   `bash manim/poste2/planches-derivation.sh <tag>` (refait le `-ql` **et** ses écrans de
-   question), puis `bash manim/poste2/ecrans-derivation.sh <tag>`, puis **regarder les
-   15 (ou 6) images**. ⛔ Les deux scripts refusent un MP4 ou un journal périmé : c'est
-   la garde qui empêche de comparer un HD à un souvenir.
-4. **ÉTAPE G — les 16 HD, UN PAR UN**, et seulement sur des épisodes dont les écrans ont
-   été revus propres. ⛔ Jamais un lot. Le verrou ne se force ni ne se contourne.
-   Cinq contrôles entre chaque : durée contre la planche (tolérance 2 s), résolution,
-   piste audio et sa queue, fraîcheur (**sur le `-ql` AUTANT que sur le HD**), bords.
-   ⚠️ **Un short fait 1080×1920 et sort dans `…/1920p60/`** — le dossier porte la
-   HAUTEUR. Un contrôle qui attend 1920×1080 en dur criera huit fois sur des fichiers
-   justes.
-5. ⭐ **Et la règle de relève à soi-même** (§ 10.1) : à 65 %, on s'arrête, on écrit, on
-   commite, on prévient le chef — qui est le seul à pouvoir démarrer la remplaçante.
+1. **Lire le § 12.0 (la trouvaille), puis le § 12.1bis (les quatre causes), puis le
+   § 12.3ter (l'état des HD).** Le reste est de l'histoire utile mais pas urgente.
+2. ⛔ **Reprendre la chaîne des HD de PAYSAGES là où le § 12.3ter l'arrête**, un par un :
+   `bash manim/poste2/hd-derivation.sh <tag>` puis
+   `python -X utf8 manim/poste2/controler-hd-derivation.py <tag>`.
+   ⚠️ **Compter environ une heure par paysage** (e2 : 69 min pour 9 min 36 de vidéo).
+   ⛔ Jamais un lot, et le verrou ne se force ni ne se contourne.
+3. ⛔ **Aucun HD de short** tant que le chef n'a pas rendu la parole de Frédéric.
+4. ⭐ **Si un épisode doit être recorrigé** : corriger → `dry-derivation.sh <tag>` →
+   `planches-derivation.sh <tag>` → `ecrans-derivation.sh <tag>` → **regarder les
+   images** → HD. Les scripts refusent un MP4 ou un journal périmé, c'est voulu.
+5. ⛔ **Et ne jamais tronquer la sortie d'un lot.** Capturer dans un fichier, puis
+   grepper les codes de sortie ET les lignes d'état. La demi-heure perdue sur e8 vient
+   de là.
+6. ⭐ **La règle de relève** (§ 10.1) : à 65 %, on s'arrête, on écrit, on commite, on
+   prévient le chef.
 
 ## 12.6 ⭐⭐ LES QUATRE LEÇONS DE CETTE GARDE
 
