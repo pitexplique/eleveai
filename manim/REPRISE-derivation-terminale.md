@@ -344,8 +344,24 @@ série** : un seul Manim à la fois par `media_dir`.
   ⛔⛔ **Mais une étiquette passée à l'essai n° 1 et TRAVERSÉE par une courbe n'est vue
   par personne** : `_g_etiq` ne compare qu'aux TEXTES, pas aux tracés. Mesuré le 01/12
   sur E2 `01-situation` (« R : 6x » coupé par la courbe rouge, lu comme une barre
-  oblique) : ni `PLACE`, ni `RECOUVREMENT`, ni `BORD` — **seule l'image le sort**, et
-  trois fois il a fallu le **zoom** et non la vignette.
+  oblique) : ni `PLACE`, ni `RECOUVREMENT`, ni `BORD` — **aucune des douze familles**, et
+  ⛔ **un zéro rendu par un instrument aveugle au défaut vaut autant AVANT qu'APRÈS la
+  correction** : l'étiquette passait déjà à l'essai n° 1 quand elle était coupée. **Seule
+  l'image le sort**, et trois fois il a fallu le **zoom** et non la vignette.
+  ⏳ **LE CANDIDAT SOCLE, pour le jour où il repart — et ⛔ PAS dans la version naïve :**
+  `_g_etiq` doit tester la place contre les **courbes** de `G.courbes` autant que contre
+  `G.etiquettes`, en échantillonnant chaque courbe sur la largeur de la boîte et en
+  rejetant un essai dès qu'un point y tombe — ⛔⛔ **mais en EXCLUANT la courbe que
+  l'étiquette nomme**, sinon `g_etiq_courbe` ne trouverait plus jamais de place : poser le
+  nom d'une courbe SUR elle **est son travail**, et c'est le liseré noir et le `z_index
+  10` qui le rendent lisible.
+  ⭐⭐ **C'est `der-e6-e8` qui a corrigé sa propre première formulation sur ce point, et
+  la différence est tout le sujet** : brancher le test sur toutes les courbes sans
+  exception ferait crier le socle sur son comportement voulu, et **on aurait remplacé un
+  angle mort par un instrument qui crie partout — donc qu'on ne lit plus.** La mesure du
+  mobject posé le dit en deux lignes : « R » traverse la recette (voulu) et dégage
+  **0,183** des coûts (le vrai contrôle) ; « C » traverse les coûts (voulu) et dégage
+  **0,220** de la recette.
 - ⛔⛔ **LA PLANCHE NE MONTRE PAS TOUS LES ÉCRANS, ET ELLE NE LE DIT PAS.** Un écran de
   RÉPONSE hérite de la figure et des cartes de sa question, donc il n'est pas détecté
   comme un écran neuf : **les écrans de QUESTION ne sont jamais sur une planche.** Il
@@ -803,11 +819,20 @@ par celui qui tient la note**, avant le HD de E2.
 
 ### ⛔⛔ B. ET LE CALCUL DE DÉGAGEMENT A ÉTÉ RETIRÉ EN PARTIE — LA SEPTIÈME DU JOUR
 
-`der-e6-e8` **retire elle-même** un de ses six chiffres : son calcul avait mis « C » du
-**mauvais côté de sa courbe**. Elle l'annonçait SOUS la courbe des coûts à 0,197 ;
-**l'image le montre AU-DESSUS, dans le couloir.** La cause : elle avait modélisé
-`next_to(point, DOWN+RIGHT, buff)` comme un décalage de `buff` + demi-boîte, **et ce n'est
-pas ça pour une direction diagonale sur un POINT**.
+`der-e6-e8` **retire elle-même** un de ses six chiffres — ⚠️ **et elle l'a retiré DEUX
+FOIS, la seconde allant plus loin que la première.** La cause est la même : elle avait
+modélisé `next_to(point, DOWN+RIGHT, buff)` comme un décalage de `buff` + demi-boîte, **et
+ce n'est pas ça pour une direction diagonale sur un POINT**.
+
+| ce qu'elle a annoncé | puis corrigé | puis mesuré sur le mobject POSÉ |
+|---|---|---|
+| « C » **sous** la courbe des coûts, à **0,197** | « C » **au-dessus**, dans le couloir | ⭐ « C » est **POSÉE DESSUS**, comme « R » — et le seul chiffre utile est **0,220**, son dégagement contre l'**autre** courbe |
+
+⛔⛔ **Le premier chiffre était donc faux de deux façons — de côté ET de valeur — et la
+première rectification n'en corrigeait qu'une.** ⭐ Ce qui a fini par trancher n'est pas un
+raisonnement plus fin : c'est d'avoir **lu le mobject que le socle avait posé** au lieu de
+modéliser ce qu'il allait poser. `g_etiq_courbe` pose le nom d'une courbe SUR elle — donc
+« dessus » n'était pas un défaut à expliquer, c'était le comportement à constater.
 ⭐ La conclusion tenait — « C » est dégagé, l'image le prouve — mais **le nombre décrivait
 une place que le socle n'a pas choisie**. ⛔ **Des six dégagements, seuls les quatre des
 étiquettes de triangle valent** : leurs ancres sont des SEGMENTS, et l'image les confirme.
@@ -816,6 +841,85 @@ du socle au lieu de le lui DEMANDER est une seconde implémentation — et deux
 implémentations divergent en silence.** Le dégagement se mesure sur le mobject que le socle
 a réellement posé, ou il ne se mesure pas. C'est exactement ce que la planche a tranché, et
 c'est pour ça qu'elle valait son rendu.
+
+### ✅✅ 9.1ter-bis « R : 6x » EST CORRIGÉ ET VU À L'IMAGE — E2 EST FINI (01/12, 08:31)
+
+Le défaut laissé ouvert au § A ci-dessus a été **tranché par la troisième relève** (c'est
+une correction dans un territoire, pas une décision de série : elle n'est pas montée au
+chef) et corrigé par `der-e6-e8`, commit **`681d265b3`**, un seul fichier, **voix non
+touchée**.
+
+#### ⭐⭐ ET CE N'ÉTAIT PAS UN DÉPLACEMENT : AUCUNE ABSCISSE NE SAUVAIT L'ÉTIQUETTE
+
+C'est démontré, pas essayé. Le socle pose la boîte en haut à droite de (a ; 6a), donc elle
+couvre x ∈ [a + 1,5 ; a + 13,9] sandwichs en démarrant 10,9 € au-dessus de la droite : il
+faudrait **C(a + largeur) < 6a + 10,9**. Avec « R : 6x » (boîte de **1,0** unité) cela
+s'écrit `0,05a² − 2,61a + 71,6 < 0`, **de discriminant −3003 : vrai pour AUCUN a.** Les
+deux courbes ne s'écartent jamais de plus de 35 € (0,39 unité, en x = 40) et la boîte en
+demandait 0,37.
+⭐ **Le levier était donc la LARGEUR, pas la place.** L'étiquette devient « **R** » seule
+(0,26 unité) : la même inéquation devient `a² − 70,6a + 893 < 0`, vraie de x = 16,5 à
+x = 54,1, et on pose à **x = 40**, là où l'écart est maximal. ⛔ Rien n'est perdu :
+« R(x) = 6x » est écrit en toutes lettres dans la colonne, et `02-idee` nommait déjà cette
+courbe « R ».
+
+#### LA PREUVE, ET ELLE EST UNE IMAGE — PAS UN COMPTEUR
+
+⛔⛔ **Le dry run ne prouve RIEN ici, et les deux sessions en sont d'accord.** Mon propre
+« 0 sur les douze familles » (dry run de 08:35:26, suffixe `-r3`) ne dit que ceci :
+*aucun marqueur neuf n'est apparu*. L'étiquette passait à l'essai n° 1 **avant** la
+correction aussi, donc le même zéro sortait d'un état fautif.
+
+Ce qui prouve, c'est le zoom ×8 sur une planche `-ql` rendue **après** la modification, et
+la chaîne d'horodatage a été donnée pour qu'elle soit vérifiable :
+
+```
+source  der_somme_produit_quotient.py  modifiee 08:29:51
+video   PlancheE2b.mp4                 rendue   08:31:08   <- APRES la modif
+image   e2b-01-situation.png                    08:31:11
+zoom x8 zoom-01b-R.png                          08:31:12
+git diff HEAD -- der_somme_produit_quotient.py  : vide
+```
+
+Ce que l'image montre : la droite **bleue** — *sa propre courbe* — passe en travers du
+« R », ce qui est **voulu** (`g_etiq_courbe`, liseré noir, `z_index 10`) ; et la courbe
+**rouge** passe entièrement en dessous et à droite, « un couloir noir franc large d'environ
+la hauteur du R ». Avant, ce même trait coupait le label sur le deux-points.
+
+#### L'ÉTAT DE E2, REMESURÉ PAR CELUI QUI TIENT CETTE NOTE
+
+| | | sur combien |
+|---|---|---|
+| écrans | **15/15** | 1 journal |
+| les sept défauts francs | **0** (BORD · AUDIT-ABSENT · RECOUVREMENT · HORS-CADRE · AMBIGU · BAS · SERRE) | 12 familles lues |
+| les quatre à lire | **0** (HORS-FENETRE · RETARD · PLACE · AUDIT-AVANCE) | idem |
+| `AUDIT-TARD` | **7**, et non 8 — ⭐ **un de moins, et c'est cohérent** : « R : 6x » portait un « 6 » audité, « R » ne porte plus de chiffre | informatif |
+| temps de lecture | **2,52**, inchangé — `g_etiq_courbe` est dans `ETIQUETTES_DE_FIGURE`, ses chaînes sont écartées de la lecture | 51 blocs · 15/15 écrans |
+| fraîcheur | **0 journal périmé sur 16** | 16 paires |
+
+⭐ **Et `der-e6-e8` a rendu sans toucher à rien de partagé**, en utilisant le levier neuf :
+`MEDIA_SUFFIXE=-b` **et** `JOURNAUX=<dossier jetable hors dépôt>`, donc `dry-derivation/`
+est resté intact pendant le dry run des seize. C'est exactement ce pour quoi ce levier a
+été ajouté.
+
+### ⚠️⚠️ ET UNE FAUSSE ALERTE QUI MÉRITE SA LIGNE : « BUSY » N'EST PAS UN ÉTAT
+
+`der-e6-e8` a signalé — de bonne foi, et c'était le seul risque réel qu'elle voyait —
+**deux relais vivants et occupés en même temps**, donc deux Manim dans le même `media_dir`
+et deux dry runs écrivant l'un par-dessus l'autre dans les journaux partagés. ⛔ **C'était
+faux**, et vérifié de deux façons :
+· `list_sessions` : **toutes** les sessions de la famille sont à l'arrêt, et
+`derivation-reprise` s'est arrêtée à **08:18:30** — mon dry run a commencé à **08:26:13** ;
+· le dry run a rendu **168/168 écrans** : un cache corrompu sort un épisode « à 5 écrans
+sur 15 », pas à 15.
+⭐ **La cause de l'erreur, et c'est elle qui est utile** : elle a lu « busy » dans un
+`ListAgents`, qui est un **instantané** — pas un état qui dure. Entre sa lecture et mon
+rendu, la session avait fini. ⛔ **Un « busy » lu dans une liste ne dit pas qu'un Manim
+tourne** : ce qui le dit, c'est `tasklist | grep python` au moment de lancer, et c'est ce
+qui a été fait avant chacun des deux dry runs (0 processus les deux fois).
+⚠️ **Mais la prudence, elle, était juste** : elle a pris un suffixe et détourné ses
+journaux au lieu de supposer. **Une fausse alerte qui coûte un suffixe ne coûte rien ; une
+vraie qu'on ignore coûte un épisode à 5 écrans sur 15.**
 
 ### ⭐⭐⭐ 9.1quater LA GARDE LIT LES DOUZE FAMILLES, ET LES SEIZE SONT REMESURÉS
 ### (01/12, dry run de 08:26:13 à 08:30:58 — troisième relève, suffixe `-r3`)
@@ -1263,17 +1367,22 @@ La troisième session à tenir cette note s'arrête ici, à la règle du § 10.1
 - ✅ **Le § 6.1 ne porte plus sa phrase fausse**, et le trou des voisines est mesuré sans
   être corrigé (§ 9.1quinquies).
 
-### ⚠️ CE QUI EST EN VOL
-**`der-e6-e8` (`local_0795fe06-223c-47af-b482-b23cc28e957d`)** corrige « R : 6x » de E2
-`01-situation` sur mon ordre — une étiquette traversée par une courbe, qu'**aucun
-instrument ne peut voir**. ⭐ Son journal `e2` est donc **périmé exprès** depuis 08:29:51 :
-c'est le seul des seize, et il est **à remesurer quand elle rend**.
-⛔⛔ **Elle rapporte à une session arrêtée** (`local_3fb33443-…`) : son rapport tombera
-dans le vide. **Va lui demander ses chiffres directement** (`SendMessage` vers son id) et
-**remesure** — `RELIRE=1 bash manim/poste2/dry-derivation.sh e2` suffit si son journal est
-frais, sinon un dry run de `e2` seul dans **ton** `MEDIA_SUFFIXE`.
+### ✅ CE QUI ÉTAIT EN VOL EST RETOMBÉ — ⛔ PLUS RIEN NE TOURNE
+**`der-e6-e8` (`local_0795fe06-223c-47af-b482-b23cc28e957d`) a fini** : « R : 6x » est
+corrigé (`681d265b3`), vérifié **à l'image** au zoom ×8, et je l'ai remesuré moi-même
+(§ 9.1ter-bis). Son journal `e2` est de nouveau à jour : **0 périmé sur 16**. Elle est
+**idle**, elle ne tient plus rien, et elle a reçu l'ordre de ne **rien** lancer.
 ⚠️ Et je lui ai retiré le droit d'écrire dans cette note : **elle te rapporte, tu écris.**
-Deux sessions sur un même fichier le tronquent l'une pour l'autre sans un mot.
+Deux sessions sur un même fichier le tronquent l'une pour l'autre sans un mot — ce projet
+a déjà perdu 2 605 lignes comme ça.
+⭐ **Les trois PNG de sa planche sont dans SON scratchpad**, hors dépôt : si tu as besoin
+de revoir `01-situation` ou `02-idee` à l'image, c'est à elle qu'on redemande un chemin —
+⛔ et pas un rendu neuf, qui coûterait le verrou pour rien.
+### ⛔ LA SEULE SESSION ACTIVE DE LA FAMILLE, C'EST CELLE QUI TIENT CETTE NOTE
+Vérifié par `list_sessions` : les onze autres sont à l'arrêt, chef compris. ⛔ **Et ton
+propre identifiant ne se lit QUE par `get_session` avec `self`** — la deuxième relève
+avait donné aux filles l'UUID lu dans le chemin de son dossier de travail, qui n'était pas
+le sien (§ 10.5). Celui de la troisième est `local_27b20fd8-15bc-4d11-b2c1-dd3207db3dfb`.
 
 ### ⛔ LE VERROU OÙ TOUT S'ARRÊTE, ET IL N'A PAS BOUGÉ
 **L'étape D du § 10.4 : les voix doivent-elles passer par Frédéric avant les WAV ?** La
