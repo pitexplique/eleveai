@@ -81,6 +81,7 @@ export const METIERS = {
   "dessinateur-projeteur": { f: "dessinatrice-projeteuse", m: "dessinateur-projeteur", centres: ["art-design", "technologie-ia"], etudes: "bac+2", ligne: "dessine les plans précis d'un bâtiment ou d'une machine." },
   geometre: { f: "géomètre-topographe", m: "géomètre-topographe", centres: ["histoire-geographie", "sciences"], etudes: "bac+2", ligne: "mesure les terrains et trace leurs limites." },
   cartographe: { f: "cartographe", m: "cartographe", centres: ["histoire-geographie"], etudes: "bac+3", ligne: "dessine les cartes." },
+  "ouvrier-tp": { f: "ouvrière des travaux publics", m: "ouvrier des travaux publics", centres: ["transports"], etudes: "CAP", ligne: "construit les routes, les ronds-points et les trottoirs." },
   macon: { f: "maçonne", m: "maçon", centres: ["art-design"], etudes: "CAP", ligne: "construit les murs et les fondations." },
   carreleur: { f: "carreleuse", m: "carreleur", centres: ["art-design"], etudes: "CAP", ligne: "pose le carrelage des sols et des murs." },
   menuisier: { f: "menuisière", m: "menuisier", centres: ["art-design"], etudes: "CAP", ligne: "fabrique des meubles, des portes et des fenêtres en bois." },
@@ -135,6 +136,7 @@ export const METIERS = {
 
   // ─── Cuisine et commerce ─────────────────────────────────────────────────
   boulanger: { f: "boulangère", m: "boulanger", centres: ["cuisine"], etudes: "CAP", ligne: "fait le pain chaque matin." },
+  pizzaiolo: { f: "pizzaïola", m: "pizzaïolo", centres: ["cuisine"], etudes: "CAP", ligne: "étale, garnit et cuit les pizzas au four." },
   patissier: { f: "pâtissière", m: "pâtissier", centres: ["cuisine"], etudes: "CAP", ligne: "prépare les gâteaux et les desserts." },
   cuisinier: { f: "cheffe cuisinière", m: "chef cuisinier", centres: ["cuisine"], etudes: "CAP", ligne: "invente et prépare les plats d'un restaurant." },
   vendeur: { f: "vendeuse", m: "vendeur", centres: ["argent-budget"], etudes: "bac pro", ligne: "conseille les clients et tient la caisse." },
