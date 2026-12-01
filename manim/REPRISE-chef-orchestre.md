@@ -455,3 +455,59 @@ Ma **première** version de `chef-rapetisse-socles.py` ne cherchait que dans `ma
 a rendu **6 socles** — en ratant `trigo_ecrans*` et `analyse_ecrans.py`, **qui vivent dans
 `manim/poste2`**. ⭐⭐ **Un socle non lu est un socle déclaré sain**, et j'aurais conclu
 « sinus et TVI sont hors de cause ». Portée élargie à tout `manim/` : 6 → **10**.
+
+### ⛔⛔⛔ LE MOTIF, AVEC SES PREUVES : UNE NOTE ÉCRITE À L'ENDROIT DU DANGER SE LIT COMME UN GARDE
+
+Trois docstrings de ces socles ont été prises en flagrant délit **le même soir** : `sous()`,
+`col()` puis `pose()` énoncent la règle **juste au-dessus du code qui la viole**. La fille a eu
+raison d'en faire un motif. Je l'ai **compté**, et le dossier est pire que le motif.
+
+`manim/poste2/chef-note-qui-promet-une-mesure.py` cherche les fonctions dont une note **promet
+une vigilance** (« en silence », « on le mesure », « sans un mot », « rien ne le dit »…) et dont
+le corps **n'appelle ni `print` ni garde**. ⚠️ Famille **à lire**, pas un verdict : il imprime la
+phrase pour qu'un humain tranche.
+**1 686 fichiers lus sur 1 686 · 29 168 fonctions · 220 notes qui promettent · 152 sans témoin.**
+
+#### LA PREUVE QUI TRANCHE : LA MÊME PHRASE, MOT POUR MOT, DANS CINQ SOCLES
+> « La réduction est SILENCIEUSE à l'image — c'est elle qui a fait tomber une question à 19 px
+> dans la série espace. **Quand on l'évite, on le mesure.** »
+
+Cette docstring de `pose()` est dans **`trigo_ecrans_short.py`, `der_ecrans_short.py`,
+`espace_commun_short.py`, `ln_ecrans_short.py`** et `lim_ecrans_short.py`. ⛔⛔ **Dans les cinq,
+la mesure n'a jamais été posée** — seul celui des limites l'a, depuis ce soir.
+
+#### ET LE DÉFAUT N'EST PAS UNE HYPOTHÈSE : IL A DÉJÀ ÉTÉ TROUVÉ, DEUX FOIS
+`manim/REPRISE-espace-terminale.md` § des défauts le décrit **à l'identique**, sur une série
+**en ligne** :
+- **défaut n° 3, « Une question à 19 px »** : `col()` réduit le bloc entier à la largeur de sa
+  ligne la plus longue — tout tombait à 0,61 ;
+- **défaut n° 4, « La CONCLUSION d'un écran devenue son plus petit texte »**.
+
+⭐⭐ C'est **exactement** la phrase de ce soir : la ligne qui porte la raison devient la plus
+petite. Donc ce défaut a été **trouvé, mesuré et écrit deux fois** (espace, puis limites), sa
+leçon a été **recopiée dans cinq socles**, et **le garde n'a jamais été posé dans aucun**.
+
+⭐⭐⭐ **LA LEÇON, ET ELLE VAUT PLUS QUE LE DÉFAUT :** une note placée à l'endroit du danger
+**dispense le lecteur suivant de vérifier**. Elle ressemble tellement à un garde qu'on la compte
+comme tel. ⛔ **Un garde se pose dans le code, pas dans un commentaire** — et une note qui décrit
+un danger doit nommer **l'instrument qui le mesure**, ou dire qu'il n'y en a pas.
+
+### CE QUE LE GARDE A SORTI SUR LES LIMITES, ET CE QU'IL FAUT EN LIRE
+| | `RAPETISSE` | étendue des facteurs | défauts |
+|---|---|---|---|
+| 6 paysages | **66** (3·5·6·18·17·17) | **0,35 → 0,85** | **2**, et ce sont les **deux extrêmes** (0,35 et 0,41) |
+| 6 shorts | **25** (4·3·5·5·5·3) | 0,66 → 0,85 | **0** — facteurs **serrés** |
+
+⭐⭐ **Ce n'est donc pas le compte qui fait le défaut, c'est l'ÉTENDUE.** Les trois cartes d'une
+question qui rapetissent **ensemble** ne gênent personne ; deux blocs voisins rapetissés
+**différemment**, si. Le contrôle à écrire lit le **contraste entre voisins**, pas le nombre.
+- ✅ Vérifié par moi : `lim_ecrans.py` n'a **plus aucun** site muet. Il reste `entete` dans le
+  socle short, ⭐ **muet par DÉCISION** — le badge de ceinture s'ajuste volontairement à 70 % du
+  cadre, le garde y criait « 0,37 » sur les six shorts, et **la raison est écrite dans le socle
+  avec sa mesure**. ⭐ « Un témoin qui crie sur du voulu s'apprend à être ignoré », et il aurait
+  entraîné à sauter les 25 lignes qui portent du vrai texte.
+- ⚠️ Les 12 planches et les 102 PNG sont **périmés** par les corrections de socle : ils sont
+  refaits avant de regarder la suite. **7 écrans regardés sur 102, 2 défauts**, tous deux
+  `RAPETISSE`, tous deux **invisibles aux 16 familles de marqueurs** d'alors.
+- ⏳ La prédiction écrite avant la première image **n'avait pas prévu cette famille** : c'est
+  l'écart le plus instructif de la soirée.
