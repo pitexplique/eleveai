@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Deux machines, deux ordres possibles. Et le résultat n'est pas le même, même avec des nombres tout simples.",
+  "01-image": "Je prends 5. Première chaîne : je multiplie par 2, ce qui donne 10, puis j'ajoute 1, ce qui donne 11. Deuxième chaîne : les mêmes deux machines, mais dans l'autre ordre. J'ajoute 1, ce qui donne 6, puis je multiplie par 2, ce qui donne 12. Onze et douze. Un seul point d'écart, mais un écart quand même, et c'est tout ce qu'il faut pour qu'une réponse soit comptée fausse. Alors retiens la règle d'écriture : celle qui agit en premier s'écrit tout à droite, et on lit donc de droite à gauche.",
+  "02-question": "Question ! On prend f de x égale 3 x, et g de x égale x plus 2. Combien vaut g rond f de 1 ? A : 5. B : 9, on applique g avant f. C : 3, on s'arrête à f. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A. g rond f : c'est f qui agit d'abord. f de 1 vaut 3 fois 1, soit 3. Puis g ajoute 2, et on obtient 5. La carte B a inversé l'ordre : elle a calculé g de 1 égale 3, puis f de 3 égale 9. Et la carte C s'est arrêtée à f, au milieu du chemin. Le réflexe qui ne trompe jamais : on part de la droite, et on avance vers la gauche.",
+  "03-commentaire": "Et h de x égale racine de x plus 1, tu la décomposes comment ? Dis-le en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+}
