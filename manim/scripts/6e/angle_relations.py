@@ -307,7 +307,7 @@ class AngleRelations6e(PaysageBissectrice6e):
         self.au_mot("Combien mesurent les 3 autres")
         q = self.bloc(["Combien mesurent", "les 3 autres ?"], 40, JAUNE_TITRE)
         self.col(q, 0.0, xl)
-        qs = VGroup(etiq_angle("?", o, 15, 165, 1.3, 36, JAUNE_TITRE), etiq_angle("?", o, 165, 195, 1.6, 36, JAUNE_TITRE),
+        qs = VGroup(etiq_angle("?", o, 15, 165, 1.3, 36, JAUNE_TITRE), etiq_angle("?", o, 165, 195, 1.1, 32, JAUNE_TITRE),
                     etiq_angle("?", o, 195, 345, 1.3, 36, JAUNE_TITRE))
         self.play(FadeIn(q, shift=UP * 0.1), LaggedStart(*[FadeIn(x, scale=1.3) for x in qs], lag_ratio=0.2),
                   run_time=0.6)
@@ -326,8 +326,8 @@ class AngleRelations6e(PaysageBissectrice6e):
         self.au_mot("L'angle opposé")
         l1 = self.ligne([("L'angle opposé :", WHITE), ("30°.", ANG1_C)], 34)
         self.col(l1, 2.2, xl)
-        a3 = angle_marque(o, 165, 195, 1.0, ANG1_C, 0.45)
-        e3 = etiq_angle("30°", o, 165, 195, 1.6, 28, ANG1_C)
+        a3 = angle_marque(o, 165, 195, 0.6, ANG1_C, 0.45)
+        e3 = etiq_angle("30°", o, 165, 195, 1.1, 24, ANG1_C)
         self.play(FadeIn(l1, shift=UP * 0.1), FadeIn(a3), FadeIn(e3), run_time=0.45)
         self.au_mot("Les deux angles voisins")
         l2 = self.bloc(["Les deux voisins sont", "supplémentaires :"], 34)
