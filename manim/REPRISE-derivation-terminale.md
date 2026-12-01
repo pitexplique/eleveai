@@ -211,11 +211,23 @@ tirée à chaque écriture donne, sur 24 questions, des paquets que l'élève se
 01/12 au matin, « mesuré sur l'état final par `manim/poste2/controler-derivation.py` ».
 **Ce fichier n'existe pas**, et il n'a jamais existé : `ls` ne rend rien. La phrase était
 donc un souvenir déguisé en mesure, et c'est la faute que ce projet paie en boucle.
-⭐ L'outil est en cours d'écriture sous son vrai nom de famille,
-`manim/poste2/controler-maths-derivation.py` (la convention de terminale est de recopier
-`controler-maths-logarithme.py`, jamais de l'importer). ⛔ **Tant que son chiffre n'est
-pas écrit ici, le tableau ci-dessus est une INTENTION d'écriture, pas un constat** — et
-le compte réel peut en différer.
+✅ **L'outil existe depuis le 01/12 et il a rendu son chiffre** :
+`manim/poste2/controler-maths-derivation.py`, commit `6bc6cbac6`, recopié de
+`controler-maths-logarithme.py` (la convention de terminale est de recopier, jamais
+d'importer ni de modifier l'outil d'une série déjà servie).
+
+**Ce qu'il recompte sur les scènes réelles, et le compte À NE PAS CONFONDRE** :
+
+| | le compte | sur combien |
+|---|---|---|
+| **recompté sur les scènes écrites** | **A = 5 · B = 5 · C = 5** | **15 questions trouvées** |
+| le tableau ci-dessus, additionné | A = 8 · B = 8 · C = 8 | 24 places **annoncées** |
+
+⛔⛔ **Les deux ne se comparent PAS terme à terme** — 15 questions écrites contre 24
+annoncées — et l'outil le dit lui-même au lieu de laisser croire à un écart. Ce qu'il
+vérifie vraiment, c'est **chaque lettre écrite confrontée une à une à sa case du
+§ 4.5** : à ce jour aucune ne s'en écarte. ⭐ Le total A = 8 · B = 8 · C = 8 ne devient un
+CONSTAT que le jour où les 24 questions existent ; d'ici là il reste une intention.
 
 ### 4.6 ⭐ La devinabilité par la LONGUEUR
 
@@ -350,6 +362,21 @@ non de son repère (ce qui le fait baisser).
 sont **courts dès l'écriture**, ce qui est l'objectif n° 2 du § 3 ; la mesure qui compte
 reste à refaire **juste après les WAV, avant le premier HD** (§ 19.5 de la note du
 logarithme : sans WAV les bornes `ECRAN` sont 60 à 70 % trop courtes).
+### ⛔⛔ LE SEUIL DE L'INSTRUMENT (3,0) N'EST PAS LA RÈGLE D'ÉCRITURE (2,6)
+
+`temps-de-lecture-derivation.py` crie à **3,0 mots/s**. La règle du § 3, point 2, est
+**≤ 2,6 mots/s visé dès l'écriture**. ⛔⛔ **Entre les deux il y a une bande de 0,4 où
+l'outil affiche un ✅ sur un bloc hors règle, et personne ne le voit.**
+
+C'est arrivé le 01/12 : **E5 `06-piege`, `der_variation.py` ligne 454, 23 mots en 8,71 s
+= 2,64 mots/s** — pire bloc des dix épisodes écrits, et l'outil le donnait en ✅. Les
+neuf autres épisodes sont entre 1,19 et 2,52, donc sous la règle.
+
+⭐ **Donc on ne lit jamais le ✅ de cet instrument comme « conforme » : il dit « sous
+3,0 ».** La conformité à 2,6 se lit sur le CHIFFRE, pas sur la pastille. ⏳ Et la bonne
+correction du jour où on y touchera est de baisser le seuil à 2,6 **et de refaire
+crier l'étalon**, pas de se fier à l'œil.
+
 ⭐⭐ **Et la leçon de la série sinus sur cet outil, qui vaut plus que le chiffre :** il
 annonçait « 0 bloc » sur quatre shorts **en n'ayant rien regardé**, puis « 9 écrans sur
 15 » couverts tout en affichant un ✅. **Devant un zéro, demander d'abord « sur
@@ -421,10 +448,36 @@ la somme de ses animations. ⛔ Ce n'est **pas** le débit du film sonorisé et 
 compare pas. La mesure qui compte reste à refaire **juste après les WAV, avant le premier
 HD**.
 
-⚠️ **Les dix autres épisodes n'ont AUCUN fichier sur le disque** à cette heure :
-`temps-de-lecture-derivation.py` les nomme un par un « pas de voix
-(`terminale-der-composee.json`) », etc. Les deux filles d'écriture tournaient encore ;
-aucun rendu Manim n'était en vol (0 processus Python), et le verrou HD était libre.
+### ⭐⭐ ET REMESURÉ UNE SECONDE FOIS LE MÊME JOUR, À 10/16 ÉPISODES
+
+Les deux filles d'écriture ont livré E5, S5, E6 et S6 entre-temps. ⚠️ **Le disque bougeait
+pendant la mesure** : deux passages du contrôleur à quelques secondes d'écart ont rendu
+695 puis 712 contrôles, 9 puis 10 scènes, 14 puis 15 questions — `der_tangente_short.py`
+est apparu entre les deux. ⭐ Ce n'est pas une incohérence de l'instrument, c'est un état
+qui change : **un chiffre mesuré pendant que des filles écrivent porte l'heure de sa
+mesure, ou il ne vaut rien.**
+
+| | écrans | blocs | pire débit |
+|---|---|---|---|
+| **E5** `der_variation` | **15/15** | 49 | **2,64** ⚠️ hors règle, voir § 7 |
+| **E6** `der_tangente` | **15/15** | 54 | **1,34** |
+| **S5** `der_variation_short` | **6/6** | 11 | **1,51** |
+| **S6** `der_tangente_short` | **6/6** | 9 | **1,19** |
+| **la série entière** | **105/105** | **298** | **2,64** |
+
+| instrument | ce qu'il rend | **sur combien** |
+|---|---|---|
+| `temps-de-lecture-derivation.py` | 0 bloc au-dessus de 3,0 ⚠️ mais 1 au-dessus de 2,6 | **298 blocs · 105/105 écrans** |
+| `controler-maths-derivation.py` | **0 faute** · 193 dérivées recalculées à h = 1e-6, 15 questions, 40 valeurs de voix | **712 contrôles · 10/16 épisodes** |
+| `controler-maths-derivation.py --etalon` | chaque faute a sonné, l'état intact est resté muet, le parcours complet rend un code non nul | **11 cas sur 11** |
+
+⛔ **Les six qui manquent encore : E4, S4, E7, S7, E8, S8.** ⚠️ E4 n'est pas écrit alors
+que E5 l'est : `der-e4-e5` a écrit son second épisode avant son premier, et la raison lui
+a été demandée.
+
+⚠️ Les deux filles d'écriture tournaient encore ; aucun rendu Manim n'était en vol
+(0 processus Python) au premier état, le verrou HD était libre, et `media-der-a/` montre
+que `der-e4-e5` a bien rendu dans son suffixe sans marcher sur personne.
 
 ### ⭐⭐ LE LEVIER DES BLOCS TROP RAPIDES : AJOUTER DE LA VOIX, JAMAIS COUPER L'ÉCRAN
 
