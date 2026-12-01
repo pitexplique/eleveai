@@ -75,7 +75,7 @@ class CerclePerimetre6e(PaysageCercle6e):
         b = bande(c, r * 1.04, 16)
         self.play(Create(b), run_time=1.4)
         self.au_mot("Quelle longueur de bande")
-        q = self.bloc(["Quelle longueur", "de bande ?"], 34, JAUNE_TITRE).move_to(P(4.85, 0.3))
+        q = self.bloc(["Quelle longueur", "de bande ?"], 30, JAUNE_TITRE).move_to(P(4.6, 0.3))
         self.play(FadeIn(q, shift=UP * 0.1), Indicate(b, color=JAUNE_TITRE, scale_factor=1.03), run_time=0.6)
         self.attendre_voix()
 
