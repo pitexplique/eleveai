@@ -372,6 +372,25 @@ C'est arrivé le 01/12 : **E5 `06-piege`, `der_variation.py` ligne 454, 23 mots 
 = 2,64 mots/s** — pire bloc des dix épisodes écrits, et l'outil le donnait en ✅. Les
 neuf autres épisodes sont entre 1,19 et 2,52, donc sous la règle.
 
+### ⛔⛔ ET LE MÊME PIÈGE DANS L'AUTRE INSTRUMENT : « 14 VOIX OUVERTES » N'EN COUVRE QUE 6
+
+`controler-maths-derivation.py` conclut « **14 voix ouvertes, 40 valeurs annoncées à
+l'élève vérifiées une à une** ». C'est vrai au mot et faux à la lecture. Sa table
+`VALEURS_VOIX` est tenue à la main, et ses entrées comptées par fichier donnent :
+**11 pour E1, 8 pour E5, 8 pour E2, 7 pour E3, 4 pour S3, 2 pour S1 — soit six fichiers
+de voix sur quatorze.** E4, E6, E7 et sept shorts n'ont **aucune** valeur recalculée.
+
+⭐⭐ **C'est la forme la plus coûteuse d'un bon instrument : 0 faute en ne lisant pas ce
+qu'on croit qu'il lit.** Le 40 est le nombre d'entrées de la table, pas le nombre de
+valeurs que l'élève entend. ⏳ Demandé à `der-controleur` : la ligne doit dire
+« 6/14 fichiers couverts », et la table doit grossir — ⛔ en comptant NON COUVERTE toute
+valeur non recalculable, jamais en l'inventant.
+
+⭐ **En revanche les 193 dérivées sont bien les seize épisodes** : ce contrôle porte sur
+ce que le manifeste ANNONCE, pas sur les fichiers, donc E8 et S8 sont déjà sous
+surveillance arithmétique avant d'être écrits. Son compteur constant est voulu, et c'est
+écrit dans son code.
+
 ⭐ **Donc on ne lit jamais le ✅ de cet instrument comme « conforme » : il dit « sous
 3,0 ».** La conformité à 2,6 se lit sur le CHIFFRE, pas sur la pastille. ⏳ Et la bonne
 correction du jour où on y touchera est de baisser le seuil à 2,6 **et de refaire
@@ -479,6 +498,36 @@ a été demandée.
 (0 processus Python) au premier état, le verrou HD était libre, et `media-der-a/` montre
 que `der-e4-e5` a bien rendu dans son suffixe sans marcher sur personne.
 
+### ⭐⭐ ET TROISIÈME MESURE DU MÊME JOUR, À 14/16 — ⛔ IL NE MANQUE QUE E8 ET S8
+
+`der-e4-e5` a livré E4 et S4 (`1bde8d26a`) et corrigé E5 ; `der-e6-e8` a livré E6, S6
+(`382298886`) puis E7, S7 (`c279054f7`). **Remesuré par moi, pas recopié de leurs
+rapports :**
+
+| | écrans | blocs | pire débit | | écrans | blocs | pire débit |
+|---|---|---|---|---|---|---|---|
+| **E1** | 15/15 | 45 | 1,76 | **S1** | 6/6 | 9 | 1,98 |
+| **E2** | 15/15 | 51 | **2,52** | **S2** | 6/6 | 9 | 1,50 |
+| **E3** | 15/15 | 50 | **2,52** | **S3** | 6/6 | 11 | 1,62 |
+| **E4** | 15/15 | 50 | 1,93 | **S4** | 6/6 | 12 | 1,92 |
+| **E5** | 15/15 | 49 | 2,11 | **S5** | 6/6 | 11 | 1,51 |
+| **E6** | 15/15 | 54 | 1,34 | **S6** | 6/6 | 9 | 1,19 |
+| **E7** | 15/15 | 52 | 2,27 | **S7** | 6/6 | 9 | 1,62 |
+| **E8** | ⛔ absent | | | **S8** | ⛔ absent | | |
+
+⭐⭐ **ET LE CONTRÔLE CONTRE LA RÈGLE, PAS CONTRE LE SEUIL** (voir § 7) : **0 bloc
+au-dessus de 2,6 mots/s, sur 421 blocs et 147/147 écrans**, pire bloc de toute la série
+**2,52**. ⭐ C'est la première fois que la série est conforme à la RÈGLE et pas seulement
+au seuil de l'outil — et ça s'est joué sur le levier du § 9.1 appliqué deux fois : le
+`06-piege` de E5 est passé de **2,64 à 2,11** et le `02b-reponse` de S4 de **2,81 à
+1,92**, par une phrase de FIN ajoutée à la voix, ⛔ sans qu'un seul mot soit coupé.
+
+| instrument | ce qu'il rend | **sur combien** |
+|---|---|---|
+| `temps-de-lecture-derivation.py` | **0 bloc au-dessus de 2,6**, pire 2,52 | **421 blocs · 147/147 écrans** |
+| `controler-maths-derivation.py` | **0 faute** · 193 dérivées, 21 questions, 40 valeurs de voix | **893 contrôles · 14/16 épisodes** |
+| place A/B/C recomptée sur les scènes | **A = 7 · B = 7 · C = 7** | **21 questions trouvées** |
+
 ### ⭐⭐ LE LEVIER DES BLOCS TROP RAPIDES : AJOUTER DE LA VOIX, JAMAIS COUPER L'ÉCRAN
 
 Sept blocs sont sortis au-dessus de 3,0 mots/s à la première mesure, et **les sept
@@ -506,6 +555,37 @@ comme ça d'emblée.
 ### ⛔ Ce qui reste ouvert dans le socle, et qui appartient à la suivante
 
 1. ⏳ **`chaine` et `rect_produit` ne rendent pas la même forme** (voir ci-dessus).
+1bis. ⭐⭐ **UN TOFU SE MESURE : CINQ SUBMOBJECTS CONTRE UN** — et la liste des glyphes
+   autorisés du § 3 est tenue à la main, donc muette sur tout caractère neuf. Mesuré par
+   `der-e4-e5` le 01/12, en écrivant E4 qui avait besoin de cinq glyphes hors liste
+   (`ᵘ`, `ˣ`, `ⁿ`, `⁻`, `°`) :
+   · un **tofu** est un rectangle de remplacement contenant les 4 chiffres hexadécimaux
+     du code, donc `Text("⩽")` rend **5 submobjects** (le rectangle, puis `2 A 7 D`) ;
+   · un **vrai glyphe** rend **1 submobject** — `≤`, `ᵘ`, `ˣ`, `ⁿ`, `⁻`, `°`, `³`, `⟹`,
+     `→`, `∘`, `≠`, `ℝ` sont tous vérifiés à 1 ;
+   · ⛔⛔ **le compte de POINTS ne suffit pas** : le rectangle du tofu fait 20 points, et
+     `⁻`, qui est BON, en fait 20 aussi ;
+   · ⛔ on teste **un caractère à la fois** : `Text("eᵘ")` rend 2 submobjects pour 2
+     caractères, ce qui a l'air bon, mais `Text("e⩽")` en rendrait 6 pour 2.
+   ⭐ **Et ni le dry run, ni `BORDS=1`, ni l'audit ne voient un tofu** : un carré vide
+   n'est ni un bord, ni un nombre, ni une ancre manquante. Il est plausible à tous les
+   instruments.
+   ⭐⭐ **DÉCISION TRANCHÉE LE 01/12 : le garde-fou NE VA PAS DANS LE SOCLE.** Quatorze
+   épisodes y sont mesurés et une correction de socle périmerait toutes leurs planches à
+   quelques jours des HD. ⛔ Un contrôle qui MESURE appartient à un instrument, pas à un
+   socle : il est demandé à `controler-maths-derivation.py`, qui ramasse les caractères
+   non-ASCII des 16 scènes et des 16 voix et crie au-delà d'un submobject.
+   ⚠️ Et il écrit dans un `media_dir` à lui (`media-der-ctrl`) : construire un `Text`
+   fait tourner Manim, et `media-der`, `media-der-a`, `media-der-b` sont pris.
+
+1ter. ⭐ **`a′(2) = 120`, et 180 est hors d'atteinte** — vérifié : avec
+   `a′(x) = −30x² + 120x`, `a′(2) = 120`, et le maximum de `a′` sur `[0 ; 6]` est
+   justement 120, en x = 2. E5 écrit 120 et son propos est intact (`a′(2) > 0`).
+   ⚠️ `der-e4-e5` a signalé le chiffre 180 comme venant du § 4.4 : **il n'y est pas** —
+   `grep` ne le trouve nulle part dans cette note, il était dans son brief seul. ⭐ Rien
+   à corriger ici, et c'est justement ce qu'un rapport de fille ne prouve pas (§ 10.6) :
+   la faute était réelle, sa LOCALISATION était fausse.
+
 2. ⏳ **`_dans_cadre` emprunté avec les bornes du 16:9** dans `ln_ecrans_short.py` et
    `trigo_ecrans_short.py` — corrigé ICI, ⛔ **pas là-bas** (séries en production).
    Signalé au chef.
