@@ -237,3 +237,21 @@ les PNG sous les yeux :
 3. Les 9 defauts sont SIGNALES, aucun n'est repare. Les sources de
    `manim/scripts/` n'ont pas ete touchees. Le seul fichier que j'ai ecrit
    dans le depot est ce releve et ma prediction.
+
+--------------------------------------------------------------------------
+⚠️⚠️ UNE CHOSE QUI N'EST PAS DANS MON PERIMETRE, MAIS QUI EST UNE MESURE
+--------------------------------------------------------------------------
+Les horodatages, releves apres la relecture :
+  lim_operations.py   modifie a 16:52:36  ·  e2-*.png rendus a 18:08  -> FRAIS
+  lim_infini.py       modifie a 17:36:55  ·  e3-*.png rendus a 18:08  -> FRAIS
+  lim_reference.py    modifie a 18:32:18  ·  e1-*.png rendus a 18:31:49
+⛔⛔ LES PNG DE E1 SONT PLUS VIEUX QUE LEUR SOURCE DE 29 SECONDES. Et
+`git status` donne `lim_reference.py` MODIFIE et non commite. Donc la session
+qui relit e1 a l'image regarde un rendu qui precede la derniere ecriture de sa
+scene : ce qu'elle y verra ne dit rien de l'etat actuel du fichier, dans un
+sens comme dans l'autre.
+⛔ Je n'y touche pas : ce n'est ni mon fichier, ni mes images, ni ma session.
+Je le signale parce qu'un releve dont le socle a bouge APRES le rendu n'est
+pas un releve, et que personne d'autre n'est place pour le voir.
+MES DEUX EPISODES, EUX, SONT FRAIS : les 30 ecrans que je viens de relire ont
+ete rendus apres la derniere modification de leurs deux sources.
