@@ -548,3 +548,55 @@ d'épisodes disjoints : `e1` à la session (elle y écrit), `e2`-`e3`, `e4`-`e5`
 pas** (un défaut se signale, il ne se répare pas) · **même relevé** que la session,
 avec le voisin à retrouver et son dénominateur · **les fautes de mathématiques
 recalculées**, pas relues — le seul défaut qu'aucun instrument ne verra jamais.
+
+---
+
+## ⛔ Addendum 19:05 — mes deux erreurs sur le « 100 fois », et le prix exact du remède
+
+### 1. Le nombre faux était à l'ÉCRAN, pas dans la voix
+
+La voix disait déjà juste : « E puissance moins 10 est encore **plus de cent fois**
+plus petit ». C'est l'écran qui portait « 100 fois ». **Un désaccord écran/voix, pas
+un nombre faux** — donc correction à l'écran seul et **zéro WAV**. Mon diagnostic
+nommait la mauvaise moitié du couple ; le remède retenu était le bon par chance.
+
+### 2. ⛔⛔ Et j'ai ensuite accusé l'audit d'une panne qu'il n'a jamais commise
+
+Les douze journaux portent **0 `AUDIT-ABSENT`**, et la logique de
+`canvas_proportion.py:456` aurait dû crier sur « 100 » absent de la voix. J'en ai
+conclu qu'il était aveugle — **en datant le journal sur l'heure du commit**
+(18:17:38), postérieure.
+
+Faux, et c'est **ma propre leçon de 17 h 40 refaite dans l'heure** : `git commit` ne
+touche pas les mtimes.
+
+    lim_reference.py  ecrit a  18:15:39
+    journal e1        ecrit a  18:16:04
+
+Le journal mesure donc l'état **corrigé**, où plus aucun chiffre ne figure sur cet
+écran. **Son zéro est juste, l'audit n'a rien manqué** — et j'ai failli écrire le
+contraire dans le dépôt. ⭐ Avant d'accuser un outil, le dater au **mtime** : une
+accusation d'instrument demande plus de rigueur qu'un chiffre, parce qu'elle fait
+perdre confiance dans ce qui mesure.
+
+### Le prix exact du remède, mesuré
+
+L'audit écrit/dit ne cherche que des **chiffres** (`_NB = \d+(?:,\d+)?`) : une
+quantité en **lettres** lui est invisible. Compté sur les douze épisodes —
+
+    textes d_ecran portant une QUANTITE en lettres, sans aucun chiffre : 1
+       lim_reference.py   [e⁻¹⁰ : plus de cent fois plus petit]
+
+**Exactement un, et c'est celui que mon ordre a créé.** Le prix est donc un écran
+sorti de la portée de l'audit. ⭐ **Il vaut la peine** : l'écran et la voix disent
+maintenant la même chose, et un accord de sens vaut mieux qu'une couverture par un
+instrument qui ne lit que des chiffres. On n'y touche plus — remettre « 100 »
+recréerait le désaccord, « 148 » contredirait la voix.
+
+### ⛔ Signalé, NON réparé : l'audit ne normalise pas les nombres en lettres
+
+Le remède de fond serait que l'audit lise « cent » comme 100. Mais
+`canvas_proportion.py` est importé par **97 fichiers sur 13 séries** (`der`, `ln`,
+`espace`, `suites`, `proba`, `exp`, `convexite`, `denombrement`…), dont des dizaines
+**en ligne**. **Hors de mon territoire d'écriture : je le signale, je ne le répare
+pas.** Décision à prendre hors de cette série.
