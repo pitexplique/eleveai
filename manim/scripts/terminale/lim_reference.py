@@ -538,10 +538,30 @@ class LimReference(EcransLim):
                          xmax=XMAX_G)
         self.play(FadeIn(ch))
         self.au_fin("cela ne s'arrête pas")
+        # ⛔ DE L'AIR ENTRE LES DEUX BLOCS, ET C'EST UNE REGRESSION DE MON PROPRE
+        # TRAVAIL (02/12). En passant le bloc du dessus a PLEINE TAILLE sur 4 lignes
+        # — il sortait a 0,66 —, je l'ai fait COLLER a celui-ci : « s'arrêter » (vert)
+        # se lisait comme la premiere ligne du bloc des racines (bleu).
+        # ⭐⭐ J'ai echange un probleme de TAILLE contre un probleme d'ESPACEMENT, et
+        # aucun instrument ne voit le second : pas de `BAS` (le bloc ne descend pas
+        # assez), pas de `RECOUVREMENT` (ils ne se chevauchent pas). Cause 4, forme
+        # douce. ⛔ Une correction se remesure A L'IMAGE, sinon elle en cree une autre.
         g = self.gauche(self.pile([self.t("e⁻¹ ≈ 0,37", 34, BLEU_CALCUL),
                                    self.t("e⁻⁵ ≈ 0,0067", 34, BLEU_CALCUL),
-                                   self.t("e⁻¹⁰ : 100 fois plus petit", 30,
-                                          BLEU_CALCUL)], 0), 1.1, xmax=XMAX_G)
+                                   # ⛔⛔ « 100 fois » SOUS-ESTIMAIT DE 33 % : le
+                                   # rapport e⁻⁵/e⁻¹⁰ vaut e⁵ = 148,41.
+                                   # ⭐⭐ ET CE N'ETAIT PAS UN NOMBRE FAUX, C'ETAIT UN
+                                   # DESACCORD ECRAN/VOIX : la voix dit depuis le
+                                   # debut « encore PLUS DE CENT fois plus petit »,
+                                   # qui est exact. Seul l'ecran sous-estimait, et la
+                                   # regle du § 4.2 est que l'ecran dit ce que la voix
+                                   # dit, mot pour mot.
+                                   # ⭐ Donc la correction est a l'ECRAN seul : aucun
+                                   # WAV, aucune marque, aucune re-synthese. Trouve en
+                                   # allant lire la voix au lieu de supposer qu'elle
+                                   # repetait l'ecran.
+                                   self.t("e⁻¹⁰ : plus de cent fois plus petit", 28,
+                                          BLEU_CALCUL)], 0), 0.85, xmax=XMAX_G)
         self.lettres(g)
         self.play(FadeIn(g))
         self.au_mot("toujours strictement positive")
