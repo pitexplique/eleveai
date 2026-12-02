@@ -79,9 +79,25 @@ from charte import *
 # ⭐ Les deux leurres portent leur FAUSSE JUSTIFICATION, celle qu'un élève écrit
 # vraiment, donc la bonne réponse est la PLUS COURTE des trois (§ 4.6) : un leurre qui
 # porte sa raison est un meilleur leurre ET il est plus long.
+# ⛔ LE LEURRE B TIENT SUR UNE SEULE LIGNE, ET C'EST MESURÉ. Sur deux lignes
+# (« −∞ d'un côté, / +∞ de l'autre »), sa carte était PLUS HAUTE que ses deux
+# voisines — le seul cas sur les 18 questions de la série. Un élève élimine alors ce
+# leurre SANS LIRE, et passe de 1 chance sur 3 à 1 sur 2. ⭐ L'erreur visée est
+# intacte : donner DEUX valeurs de signes contraires là où le carré du dénominateur
+# en impose une seule.
+#
+# ⛔⛔ ET LA PREMIÈRE VERSION DE CETTE CORRECTION A CASSÉ LA QUESTION, EN SILENCE :
+# le commentaire avait été écrit À L'INTÉRIEUR de la liste, juste après
+# `("−∞ et +∞",)`. Il a avalé la VIRGULE, et la liste est devenue
+# `[("0",), ("−∞ et +∞",) ("+∞",)]` — Python y lit un APPEL de tuple, qui aurait levé
+# `TypeError: 'tuple' object is not callable` au rendu.
+# ⭐⭐ `ast.parse` répondait « syntaxe OK » : c'est la leçon du `bash -n` de cette
+# nuit, repayée dans un autre langage. **Un commentaire se met AU-DESSUS, jamais au
+# milieu d'une structure.** Ce qui l'a trouvée : le compteur du vérificateur, qui
+# annonçait « 17 questions lues sur 18 » — le zéro portait sur un échantillon dont
+# la seule question qui comptait était absente.
 Q04 = (["La limite de 1/(x − 2)²", "quand x tend vers 2 vaut :"],
-       [("0",), ("−∞ d'un côté,", "+∞ de l'autre"),
-        ("+∞",)],
+       [("0",), ("−∞ et +∞",), ("+∞",)],
        {"fs_enonce": 32}, "C")
 
 Q07 = (["La limite de 3/(x − 1)", "quand x tend vers 1⁻ vaut :"],
