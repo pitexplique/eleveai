@@ -1606,13 +1606,41 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
                           for l, c in zip("ABC", choix)]).arrange(DOWN, buff=0.16)
         self.col(cartes, 0, xl)
         cartes.align_to(P(0, q.get_bottom()[1] - 0.3), UP)
-        pause = self.col(self.t("Mets pause, et choisis !", 32, ORANGE_RETENUE),
-                         cartes.get_bottom()[1] - 0.45, xl)
-        if pause.width < 3.5:
+        # ⛔⛔ LE REPLI SUR DEUX LIGNES SE DECIDE SUR LE RAPETISSEMENT, PAS SUR UN
+        # SEUIL DE LARGEUR (02/12/2026). Il ne se declenchait que `if pause.width <
+        # 3.5` — c'est-a-dire APRES que `col()` ait deja rapetisse, et seulement si le
+        # rapetissement avait ete severe. Entre les deux, une phrase a 0,70 passait :
+        # mesuree sur `e5 04-question` et `e5 07-question`, la phrase rituelle
+        # sortait a **70 % de sa taille** sans que ce repli ne la voie.
+        # ⭐⭐ On compare donc la largeur NATURELLE a celle qui sort de `col()` : tout
+        # rapetissement, meme leger, bascule sur deux lignes. La phrase garde ses mots
+        # — ⛔ on ne raccourcit pas une phrase rituelle, elle est identique dans les
+        # 18 questions de la serie et un eleve la reconnait sans la lire.
+        # ⭐ Et deux lignes la rendent plus ETROITE, donc le garde Ti-Margo de `col()`
+        # (bas sous −1,95 ET droite au-dela de 5,3) ne se declenche plus : c'est la
+        # largeur qui le declenchait, pas la hauteur.
+        # ⛔⛔⛔ ET LE TEST SE FAIT AVANT TOUT APPEL A `col()`, PAS APRES — PARCE QUE
+        # `col()` CRIE AVANT DE RENDRE LA MAIN. Ma premiere version appelait `col()`,
+        # comparait les largeurs, puis remplacait l'objet par la version deux lignes.
+        # Le rendu final etait bon, mais `RAPETISSE` avait DEJA imprime son alarme sur
+        # un objet qu'on jetait : **un instrument qui crie sur un objet abandonne est
+        # un faux temoin**, et je venais d'en fabriquer un en reparant autre chose.
+        # ⭐ On calcule donc la place AVANT de poser : `col()` centre en y puis aligne
+        # a gauche sur `xl`, donc le bas vaut y − h/2 et la droite xl + w. Les deux
+        # conditions de `col()` sont reproduites ici, et rien n'est pose pour rien.
+        brut = self.t("Mets pause, et choisis !", 32, ORANGE_RETENUE)
+        _y = cartes.get_bottom()[1] - 0.45
+        _bas = _y - float(brut.height) / 2
+        _droite = xl + float(brut.width)
+        if _droite > BORD_X or (_bas < -1.95 and _droite > 5.3):
             pause = VGroup(self.t("Mets pause,", 32, ORANGE_RETENUE),
                            self.t("et choisis !", 32, ORANGE_RETENUE))
             pause.arrange(DOWN, aligned_edge=LEFT, buff=0.08)
             pause.move_to(P(0, cartes.get_bottom()[1] - 0.2), aligned_edge=UP).align_to(P(xl, 0), LEFT)
+        else:
+            # ⭐ Une seule ligne, et elle TIENT : `col()` ne rapetissera pas, donc
+            # aucune alarme ne sera imprimee pour rien.
+            pause = self.col(brut, _y, xl)
         return tete, q, cartes, pause, rebours
 
     def choix2(self, l1, l2, fs=28):
