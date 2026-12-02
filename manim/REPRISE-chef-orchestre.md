@@ -826,3 +826,61 @@ sont **nommément interdits**, parce qu'une autre session y écrit.
 `RAPETISSE` en tête de liste et ses repères chiffrés (2,17× illisible · 1,95× et 1,51× francs ·
 1,37× lisible), que la session précédente **n'avait pas** en commençant — c'est pour ça qu'elle
 avait regardé 15 écrans sans la voir.
+
+---
+
+## 15. ⛔⛔ UNE COUPE DE 134 MOTS SUR UNE PAROLE QUI NE M'EST PAS PARVENUE
+
+`limites-fonctions` a allégé les 31 cartes des 18 questions et refait les 12 WAV, en invoquant
+une décision de Frédéric : *« dans les QCM mets les réponses au choix, pas l'explication »*.
+⚠️ **Cette parole ne m'est jamais parvenue.** Elle a pu lui être dite directement — il parle aux
+sessions — mais ⛔⛔ **je ne la tiens pas pour acquise, parce qu'elle a servi à COUPER DU TEXTE**,
+contre la règle debout de la maison : *« on allonge le temps, on ne raccourcit JAMAIS le texte »*.
+⭐ Le précédent est écrit : **616 mots coupés un matin avaient fait disparaître un domaine de
+l'ÉNONCÉ d'une question, invisible à tout instrument.**
+
+### ⭐ CE QUE J'AI VÉRIFIÉ AVANT TOUT JUGEMENT — ET LA FAUTE CATASTROPHIQUE N'A PAS EU LIEU
+Comparaison élément par élément de `8391a22f5` (avant) à l'état actuel, **18 questions
+comparées sur 18** :
+
+| | résultat |
+|---|---|
+| **énoncés changés** | ✅ **0 sur 18** |
+| propositions par question | ✅ **3 → 3** partout |
+| lettre de la bonne réponse | ✅ **aucune déplacée** (A=6 · B=6 · C=6) |
+| **doublons** parmi les 3 cartes | ✅ **0** |
+| mots de voix | **12 050**, contre **12 184** avant → ⚠️ **−134 net** |
+
+⚠️ Elle annonce « 149 mots retirés » et « +25 ajoutés », ce qui donnerait −124. **Je mesure
+−134**, sur 12 fichiers lus sur 12 et 126 clés. L'écart de 10 n'est pas expliqué ; **le chiffre
+à retenir est le net mesuré.**
+
+### ⭐⭐ ET LA DÉCISION, SI ELLE EST DE LUI, EST MEILLEURE QUE NOTRE REMÈDE
+Nous allions modifier `carte_choix()` : une correction de **socle**, qui déplace des pixels,
+périme les planches **et concerne les 16 vidéos de dérivation déjà en ligne**. ⭐ **Des cartes
+courtes ne rapetissent pas** : il n'y a plus rien à corriger dans le socle, et le défaut se
+règle par le **contenu**. Mesuré après coup : **la bonne réponse n'est la plus courte que sur
+1 question sur 18** (contre 17 avant), et cette unique exception est un écart d'**un seul
+caractère** — à cette taille, aucune carte ne rapetisse, donc aucun indice.
+
+⚠️ **Une exception à surveiller** : sur `lim_point Q04`, un leurre déclaré volontairement long
+(27 caractères) cohabite avec deux cartes de 1 et 2 caractères. L'indice s'inverse — **la seule
+petite carte est un leurre** —, ce qui permet d'en éliminer un à la taille. Moins grave que
+l'inverse, mais c'est un indice.
+
+### ⭐⭐ ET SON PROPRE ALLÉGEMENT A SORTI UN DÉFAUT FRANC, ATTRAPÉ PAR UN GARDE
+En retirant « le haut est de degré **2** », elle a supprimé **le seul « 2 » que la voix
+prononçait**, alors que l'écran montre encore la courbe `(2x + 1)/x`. `AUDIT-ABSENT` a crié.
+⭐⭐ **Et il avait raison au-delà de la coïncidence** : ce « 2 » ne couvrait cette courbe que
+**par hasard**. La situation réelle, vraie **avant comme après**, est qu'un écran de question
+montrait la courbe d'une **autre fonction** que celle de la question, **sans que la voix la
+nomme**. ⭐ Remède : **on ALLONGE** — la voix nomme la courbe et sa limite, **+25 mots**,
+épisode re-synthétisé, `AUDIT-ABSENT` revenu à **0**.
+⛔⛔ Le réflexe inverse — poser `sans_audit` sur l'étiquette — aurait **fait taire le garde** au
+lieu de corriger l'écran. **C'est la tentation à nommer : un garde qui crie se corrige en
+réparant ce qu'il montre, jamais en le bâillonnant.**
+
+### ⏳ CE QUI EST VRAIMENT PÉRIMÉ, CETTE FOIS
+Les **12 planches et les 102 écrans** le sont pour de bon : le **contenu** a changé, donc les
+pixels aussi. ⭐ Contrairement au § 13, où un garde ne faisait qu'imprimer. **Et ça se mesure au
+`md5sum`, ça ne se suppose pas** — dans les deux sens.
