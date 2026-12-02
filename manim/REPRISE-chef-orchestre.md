@@ -730,3 +730,69 @@ dit aussi ce qu'il ne voit pas : un changement dans `charte.py` ou `mascotte.py`
 extraits le 01/12 à 21 h 12-13, **valides** pour la raison ci-dessus, et 45 le 02/12 à 15 h 42.
 On m'a rapporté « 15 écrans sur 45 » : **45 est le lot du jour, pas la série.** Le compte juste
 est **15 sur 102**, donc **87 restants**.
+
+---
+
+## 14. ⛔⛔⛔ LA BONNE RÉPONSE EST RENDUE **PLUS GROSSE** QUE LES LEURRES — DÉRIVATION, EN LIGNE
+
+**Trouvé à l'œil sur un écran par `limites-fonctions`, puis mesuré par elle, puis remesuré par
+moi sur la taille RENDUE — celle que l'élève voit.**
+
+### LA MÉCANIQUE : DEUX BONNES DÉCISIONS QUI SE COMBINENT MAL
+1. ⭐ Le **§ 4.6** fait **délibérément** de la bonne réponse la **plus COURTE** — parce que les
+   deux leurres portent leur *fausse justification*, et qu'un leurre qui porte sa raison est un
+   meilleur leurre. **C'est juste.**
+2. ⭐ `carte_choix()` **rapetisse** le texte qui dépasse la carte. **C'est juste aussi.**
+
+**La carte courte reste en grand, les deux longues rétrécissent : la bonne réponse devient la
+seule grande carte de l'écran.** ⛔⛔ **Un élève peut répondre sans lire.**
+
+### LA MESURE — ⭐ ET LE HASARD DONNERAIT 33 %
+| série | questions | bonne = la + courte | bonne **rendue** la + grande | état |
+|---|---|---|---|---|
+| **dérivation** | 24 | **21 · 87 %** | **20 sur 24 · 83 %** | ⚠️⚠️ **EN LIGNE** |
+| **limites** | 18 | **17 · 94 %** | pas encore rendue | en écriture |
+| logarithme | 18 | 3 · 16 % | — | en ligne, **sain** |
+| sinus-cosinus | 12 | **1 · 8 %** | — | en ligne, **sain** |
+| continuité-TVI | 10 | **1 · 10 %** | — | en ligne, **sain** |
+
+⭐⭐ **Seules DEUX séries appliquent le § 4.6**, et ce sont les deux touchées. Les trois autres
+sont **au niveau du hasard**. ⛔ **Ce n'est donc ni une fatalité du format, ni un défaut de
+`carte_choix` : c'est la règle, et elle seule.**
+⛔ Sur **12 écrans**, la bonne réponse est la **seule carte à pleine taille**, les deux leurres
+rapetissés — dont `der-somme-produit-quotient 07-question`, où les deux leurres tombent à
+32,0 px pendant que la bonne reste intacte.
+⭐ Portée : 24 questions lues sur 24 à l'`ast` dans 16 fichiers, et 23 écrans de question
+confrontés à leur taille rendue dans les journaux des 65. `manim/poste2/chef-devinable-a-la-taille.py`.
+
+### ⛔⛔ POURQUOI AUCUN INSTRUMENT NE POUVAIT LE VOIR — TROIS RAISONS DISTINCTES
+- le dry run compte des **familles de marqueurs** : la taille d'une carte n'en est pas une ;
+- `controler-maths-*` vérifie **la LETTRE** (A=6 · B=6 · C=6, parfait) — **jamais la taille** ;
+- ⛔⛔ **et le § 4.6 DÉCLARE CE FAIT COMME UNE QUALITÉ** : « dans cette série la bonne réponse
+  est, presque partout, la PLUS COURTE — et ce n'est pas un hasard de rédaction ». Il raisonnait
+  sur la longueur **lue** ; il n'a jamais envisagé que le rendu convertisse la longueur en
+  **TAILLE**.
+
+⭐⭐⭐ **C'EST LE MOTIF DE LA JOURNÉE SOUS SA PIRE FORME. Une note qui déclare un fait SAIN
+dispense tout le monde de le regarder.** Après trois docstrings qui énoncent la règle au-dessus
+du code qui la viole (§ 8), voici une note qui **recommande** ce qui s'avère être le défaut.
+
+### LE REMÈDE, ET IL NE COUPE AUCUN TEXTE
+Donner aux trois cartes d'une même question **la même taille rendue** : un `fs` commun calculé
+sur la plus longue, ou `carte_choix` qui mesure les trois **ensemble** avant de poser la
+première. ⛔ C'est une correction de **socle**, et contrairement au garde `RAPETISSE` elle
+**déplace des pixels** : elle périme donc **vraiment** les planches, et le `md5sum` le dira.
+
+### LES DEUX DÉCISIONS, ET UNE SEULE EST À NOUS
+- ✅ **Les limites : corrigées MAINTENANT, et c'est mon ordre.** 24 écrans regardés à perdre
+  aujourd'hui, contre **12 rendus HD** si on attend. La relecture reprend à zéro après.
+- ⏳ **La dérivation : à FRÉDÉRIC.** Ses 16 HD sont faits **et en ligne**. Publier en l'état,
+  c'est 20 questions sur 24 devinables à la taille ; corriger, c'est **16 rendus à refaire**.
+  ⛔ Aucune retouche de notre part sans sa parole.
+
+### ⭐ ET LA MESURE QUI ÉVITE DE RE-RENDRE POUR RIEN
+`limites-fonctions` a mesuré **45 md5 identiques sur 45** avant/après ses gardes : **un garde
+qui n'imprime qu'une ligne ne périme pas une planche.** ⭐⭐ Devant une correction qu'on croit
+diagnostique, on ne re-rend pas une heure et on ne suppose pas : **on mesure au `md5sum`**, ça
+coûte quelques secondes. C'est cette mesure qui m'a permis de lui dire que ses 12 planches
+étaient à jour (§ 13).
