@@ -244,9 +244,9 @@ class MediatriceConstruire6e(PaysageMediatrice6e):
 
         self.question_cercle("05-question", "05b-reponse",
                              ["Au compas, pourquoi garder", "le même écartement", "depuis A et depuis B ?"],
-                             [self.choix2("pour des points à égale", "distance de A et de B"),
-                              self.choix("pour que les arcs soient jolis", 26),
-                              self.choix("pour ne pas abîmer la feuille", 26)], 0,
+                             [self.choixn(["pour des points", "à égale distance", "de A et de B"], 26, 0.03),
+                              self.choix2("pour que les arcs", "soient jolis", 26),
+                              self.choix2("pour ne pas", "abîmer la feuille", 26)], 0,   # même taille, place pour ✓ (relecture HD 02/12)
                              ["L'écartement est une distance.", "Même écartement : même", "distance de A et de B.",
                               "Ces points sont", "sur la médiatrice."],
                              -0.85, mot_q="Au compas", hooks={0: h0, 1: h1}, autres_r=apres)
@@ -295,7 +295,7 @@ class MediatriceConstruire6e(PaysageMediatrice6e):
         a, b = P(-5.3, 1.4), P(-5.3 + 10 * u, 1.4)
         r = 7 * u
         fab = VGroup(segment(a, b, sw=7), point(a, "A", DL, 28), point(b, "B", DR, 28))
-        e10 = etiquette_seg("10 cm", a, b, 26, SEG_C, cote=-1, buff=0.42).shift(LEFT * 0.7)
+        e10 = etiquette_seg("10 cm", a, b, 26, SEG_C, cote=-1, buff=0.42).shift(RIGHT * 0.85)   # entre M et B (relecture HD 02/12 : à gauche, la médiatrice le traversait)
 
         def h0(sc):
             sc.play(FadeIn(fab), FadeIn(e10), run_time=0.35)

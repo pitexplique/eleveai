@@ -94,7 +94,7 @@ FILMS['definition']=function(outils){
   qd('Question !');
   const phraseQ=[qd('Le support passe par le milieu'),qd('de la planche, mais il est penché.'),qd('Est-ce la médiatrice ?')];
   const tq=k=>mq(k)-q;
-  const choix=[['oui, il est au milieu',tq(18),tq(22)],['oui, il touche la planche',tq(24),tq(28)],['non, il manque l’angle droit',tq(30),tq(34)]];
+  const choix=[['oui, il est au milieu',tq(18),tq(22)],['oui, il touche la planche',tq(24),tq(28)],['non, il manque l’angle droit',tq(30),tq(34)]];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   dr.jusque('La'); const rep=[dr('La médiatrice passe par le milieu'),dr('ET fait un angle droit !')];
   groupes.push(

@@ -81,12 +81,12 @@ FILMS['construire']=function(outils){
 
   const a0=dit('00-accroche'), a1=dit('01-tracer'), a3=dit('03-ouf'), a4=dit('04-commentaire'), qd=dit('02-question'), dr=dit('02b-reponse');
   const groupes=[
-    groupe(acc+.1,finTitre,330,62,a0('Je trace la médiatrice'),a0('d’un segment de 10 centimètres.')),
+    groupe(acc+.1,finTitre,330,54,a0('Je trace la médiatrice'),a0('d’un segment de 10 centimètres.')),  /* 54 : sur 2 lignes, la carte ne touche plus les yeux (relecture HD 02/12) */
     ...suiteDe(tra,60,62,[a0('J’écarte mon compas'),a0('de 3 centimètres.')]),
     ...suiteDe(q,60,62,[a1('Un arc depuis A,'),a1('un arc depuis B…')],[a1('Ils ne se touchent pas !')])
   ];
   qd('Question !');
-  const phraseQ=[qd('Pour un segment de 10 centimètres,'),qd('quel écartement faut-il ?')];
+  const phraseQ=[qd('Pour un segment de 10 centimètres,'),qd('quel écartement faut-il ?')];
   const tq=k=>mq(k)-q;
   const choix=[['3 cm',tq(11),tq(12)],['plus de 5 cm',tq(14),tq(17)],['1 cm',tq(19),tq(20)]];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];

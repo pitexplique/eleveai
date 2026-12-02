@@ -124,13 +124,13 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         l2 = self.ligne([("PA", WHITE), ("= 7 km", MIL_C)], 42)
         self.col(l2, -0.35, xl)
         sa = pointille(p, a)
-        e1 = etiquette_seg("7 km", p, a, 30, MIL_C, cote=-1, buff=0.3)
+        e1 = etiquette_seg("7 km", p, a, 30, MIL_C, cote=-1, buff=0.72)   # (relecture HD 02/12 : sur le pointillé)
         self.play(Create(sa), FadeIn(l2, shift=UP * 0.1), FadeIn(e1), run_time=0.5)
         self.au_mot("Alors P B")
         l3 = self.ligne([("Alors PB", WHITE), ("= 7 km", MIL_C), ("aussi.", WHITE)], 42)
         self.col(l3, -1.35, xl)
         sb = pointille(p, b)
-        e2 = etiquette_seg("7 km", p, b, 30, MIL_C, cote=1, buff=0.3)
+        e2 = etiquette_seg("7 km", p, b, 30, MIL_C, cote=1, buff=0.72)
         self.play(Create(sb), FadeIn(l3, shift=UP * 0.1), FadeIn(e2), run_time=0.5)
         self.insister(l3[1], 1.15, 0.25)
         self.attendre_voix()
@@ -213,7 +213,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         p = m + UP * 2.4
         pp = point(p, "P", RIGHT, 30)
         sa, sb = pointille(p, a), pointille(p, b, JAUNE_TITRE)
-        e5 = etiquette_seg("5 cm", p, a, 26, MIL_C, cote=-1, buff=0.25)
+        e5 = etiquette_seg("5 cm", p, a, 26, MIL_C, cote=-1, buff=0.62)   # (relecture HD 02/12 : sur le pointillé)
         qm = etiquette_seg("?", p, b, 32, JAUNE_TITRE, cote=1, buff=0.25)
 
         def h0(sc):
@@ -226,7 +226,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
             sc.play(Create(sb), FadeIn(qm), run_time=0.35)
 
         def apres(sc):
-            e = etiquette_seg("5 cm", p, b, 26, MIL_C, cote=1, buff=0.25)
+            e = etiquette_seg("5 cm", p, b, 26, MIL_C, cote=1, buff=0.62)
             sc.play(FadeOut(qm), FadeIn(e), sb.animate.set_color(MIL_C), run_time=0.4)
 
         self.question_cercle("05-question", "05b-reponse",
@@ -279,8 +279,8 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         fab = VGroup(segment(a, b, sw=7), point(a, "A", DOWN, 28), point(b, "B", DOWN, 28))
         pn = point(n, "N", RIGHT, 30)
         sa, sb = pointille(n, a), pointille(n, b)
-        e1 = etiquette_seg("6 cm", n, a, 24, MIL_C, cote=-1, buff=0.22)
-        e2 = etiquette_seg("6 cm", n, b, 24, MIL_C, cote=1, buff=0.22)
+        e1 = etiquette_seg("6 cm", n, a, 24, MIL_C, cote=-1, buff=0.58)   # (relecture HD 02/12 : sur le pointillé)
+        e2 = etiquette_seg("6 cm", n, b, 24, MIL_C, cote=1, buff=0.58)
 
         def h0(sc):
             sc.play(FadeIn(fab), FadeIn(pn), Create(sa), FadeIn(e1), run_time=0.45)
@@ -327,7 +327,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         l2 = self.ligne([("KA", WHITE), ("= 4 cm", MIL_C)], 42)
         self.col(l2, 1.15, xl)
         sa = segment(k, a, MIL_C, 6)
-        e4 = etiquette_seg("4 cm", k, a, 28, MIL_C, cote=-1, buff=0.25)
+        e4 = etiquette_seg("4 cm", k, a, 28, MIL_C, cote=-1, buff=0.6)   # (relecture HD 02/12 : sur le segment)
         self.play(Create(sa), FadeIn(l2, shift=UP * 0.1), FadeIn(e4), run_time=0.45)
         self.au_mot("3 centimètres")
         l3 = self.ligne([("AB", WHITE), ("= 3 cm", SEG_C)], 42)
@@ -347,7 +347,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         tit = self.t("Correction", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.35)
         a, b, k, fig = self.fig_defi()
-        self.add(fig, segment(k, a, MIL_C, 6), etiquette_seg("4 cm", k, a, 28, MIL_C, cote=-1, buff=0.25),
+        self.add(fig, segment(k, a, MIL_C, 6), etiquette_seg("4 cm", k, a, 28, MIL_C, cote=-1, buff=0.6),
                  etiquette_seg("3 cm", a, b, 28, SEG_C, cote=-1, buff=0.45).shift(RIGHT * 0.72))
         xl = 0.4
         self.au_mot("K est sur la médiatrice")
@@ -360,7 +360,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         self.play(FadeIn(l2[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("4 centimètres")
         sb = segment(k, b, MIL_C, 6)
-        e4b = etiquette_seg("4 cm", k, b, 28, MIL_C, cote=1, buff=0.25)
+        e4b = etiquette_seg("4 cm", k, b, 28, MIL_C, cote=1, buff=0.6)
         self.play(FadeIn(l2[1], shift=UP * 0.1), Create(sb), FadeIn(e4b), run_time=0.4)
         self.au_mot("Le périmètre")
         l3 = self.t("Le périmètre :", 36)
