@@ -511,3 +511,76 @@ question qui rapetissent **ensemble** ne gênent personne ; deux blocs voisins r
   `RAPETISSE`, tous deux **invisibles aux 16 familles de marqueurs** d'alors.
 - ⏳ La prédiction écrite avant la première image **n'avait pas prévu cette famille** : c'est
   l'écart le plus instructif de la soirée.
+
+---
+
+## 9. ⭐⭐ LA FRONTIÈRE ENTRE DEUX SESSIONS SE DÉFINIT PAR LES FICHIERS **ÉCRITS**
+
+⛔ Pas par les sujets. **Un sujet se partage, un fichier non.** Deux sessions peuvent lire les
+mêmes fichiers autant qu'elles veulent ; elles n'en écrivent jamais un seul en commun.
+
+**Avant de lancer ou de relancer une session, liste ce qu'elle va ÉCRIRE** et compare-le à ce
+que les autres écrivent déjà — ⛔ pas à ce qu'elles « font », qui est trop vague pour trancher.
+Le 01/12, deux sessions se sont marché dessus parce qu'un chef avait lancé les HD sans arrêter
+les voix, croyant que l'autre avait passé la main : un commit a emporté le travail en cours de
+l'autre. Rien n'a été perdu **parce qu'elle l'a vu, nommé et rectifié** — c'est de la chance,
+pas de la méthode.
+
+### LE CAS DU 02/12, ET COMMENT IL A ÉTÉ ÉVITÉ PAR CONSTRUCTION
+On m'a dit « pose le garde `RAPETISSE` dans les cinq socles ». ⛔ Deux des socles concernés
+(`lim_ecrans.py`, `lim_ecrans_short.py`) appartiennent à `limites-fonctions`, **qui y écrivait
+au même moment**.
+⭐⭐ **Je n'ai posé aucun garde, et c'était mieux que de choisir un territoire** :
+`manim/poste2/chef-sonde-rapetisse.py` emballe `Mobject.scale_to_fit_width` **de Manim** puis
+délègue à sa ligne de commande. **Elle n'écrit dans aucun socle, donc la collision est nulle par
+construction** — et elle voit **plus** qu'un garde posé méthode par méthode, parce qu'elle
+attrape tous les sites, y compris ceux qu'on n'a pas pensé à lister.
+⭐ **La bonne question n'est pas « quel territoire je prends », c'est « puis-je mesurer sans
+écrire ».**
+
+---
+
+## 10. ⚠️⚠️ CHANTIER OUVERT, LE PLUS GROS : `RAPETISSE` SUR LES SÉRIES EN LIGNE
+
+**Autorisé par Frédéric le 02/12 : mesurer. ⛔ Ne rien corriger.** Une retouche sur une vidéo que
+des élèves regardent lui revient, défaut par défaut, en sachant ce que coûtent un re-rendu et une
+remise en ligne.
+
+### CE QUI DÉCIDE
+Sur les limites, le garde sort **66 alarmes sur les paysages** (⚠️ et **22 pour le seul e6** une
+fois les retours chariot éclatés — voir plus bas) et **25 sur les shorts**, et ⭐⭐ **les 2 défauts
+vus à l'œil sont les DEUX EXTRÊMES de l'étendue**. Il y a donc des dizaines de cas entre les deux
+que **personne n'a jamais regardés**. Un texte rapetissé ne lève aucune erreur, ne casse rien,
+reste lisible à l'œil d'un adulte sur grand écran — et devient **illisible pour un élève sur un
+téléphone**, où passent **40 % du trafic**. Et c'est **la ligne qui porte la raison** qui rétrécit.
+
+### LA PORTÉE EXACTE, MESURÉE — 65 des 71, et les 6 autres sont NOMMÉES
+`manim/poste2/chef-inventaire-scenes-socles.py`, filiation résolue au point fixe, confrontée au
+registre d'`origin/main` : **66 scènes au registre**, dont **65 des 71** clés des cinq séries.
+⛔ **Les 6 manquantes sont nommées, pas oubliées** : `terminale-continuite-tvi` et ses
+5 shorts descendent de `gabarit_sixieme.py`, **une génération plus ancienne** — mesuré : ce
+gabarit n'a **qu'UN seul** site de rapetissement (`tableau_num`), pas la famille
+`t`/`col`/`sous`/`pose`. ⭐ **La famille des trois chemins est née avec la génération
+`*_ecrans*`** ; elle ne remonte pas au collège.
+
+| socle | en ligne | ce que la sonde a déjà mesuré |
+|---|---|---|
+| `EcransAnalyse` | 5 | ✅ les 5 |
+| `EcransDer` | 8 | en cours |
+| `EcransEspace` | 12 | en cours |
+| `EcransLn` | 6 | en cours |
+| `EcransTrigo` | 4 | en cours |
+| `ShortDer` / `ShortEspace` / `ShortLn` / `ShortTrigo` | 8 / 13 / 6 / 4 | ⏳ seconde moitié |
+
+### ⛔⛔ LA FAUTE DE COMPTE À NE PAS REFAIRE : LES RETOURS CHARIOT
+Manim termine ses barres de progression par un **retour chariot**, et **les lignes du socle
+collées derrière ne sont PAS comptées par un `grep` ancré en début de ligne**. Mon premier
+relevé donnait **19 contre 22** et j'ai failli l'écrire comme un trou dans le garde d'une fille.
+⛔ `dry-limites.sh` **le documente** et je ne l'avais pas appliqué. **Tout comptage sur un journal
+de Manim passe d'abord par `tr '\r' '\n'`.**
+
+### CE QUE LE RAPPORT DEVRA PORTER, ET CE N'EST PAS LE NOMBRE D'ALARMES
+Par série : **combien d'écrans mesurés sur combien listés**, le facteur de chacun, puis une
+colonne de lecture — **cosmétique · gênant · illisible sur un téléphone**. ⭐ C'est cette
+dernière colonne qui sert à décider. Et ⛔ **dire ce qui n'a pas pu être mesuré** : une série
+qu'on n'a pas pu rendre se **nomme**, elle ne se devine pas.

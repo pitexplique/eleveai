@@ -8,9 +8,25 @@ import ast, json, pathlib, subprocess, sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 R = pathlib.Path(__file__).resolve().parents[2]
-SOCLES = {"EcransLn", "EcransLnShort", "EcransDer", "EcransDerShort", "EcransTrigo",
-          "EcransTrigoShort", "EcransAnalyse", "EcransEspace", "EspaceCommunShort",
-          "EcransLim", "EcransLimShort"}
+# ⛔⛔ LES NOMS DES SOCLES SE LISENT, ILS NE SE DEVINENT PAS. Une premiere version les
+# ecrivait a la main (« EcransDerShort »...) : la maison appelle ces classes ,
+# , , . Resultat : 35 scenes au lieu de 71, et les
+# 36 shorts declares inexistants. ⭐ Un nom invente est un nom non mesure.
+FICHIERS_SOCLES = sorted(
+    [p for p in (R / "manim").rglob("*_ecrans*.py")
+     if "media" not in p.parts and ".claude" not in p.parts]
+    + [R / "manim" / "scripts" / "terminale" / "espace_commun_short.py"])
+SOCLES = set()
+for _p in FICHIERS_SOCLES:
+    try:
+        for _c in ast.walk(ast.parse(_p.read_text(encoding="utf-8-sig"))):
+            if isinstance(_c, ast.ClassDef):
+                SOCLES.add(_c.name)
+    except Exception as _e:
+        print(f"   FAUTE socle illisible {_p.name} : {type(_e).__name__}")
+print(f"fichiers de socle lus : {len(FICHIERS_SOCLES)}  |  classes de socle : "
+      f"{len(SOCLES)} -> {', '.join(sorted(SOCLES))}")
+
 reg = set(json.loads(subprocess.run(
     ["git", "-C", str(R), "show", "origin/main:lib/videos/videos-r2.json"],
     capture_output=True, text=True, encoding="utf-8").stdout))
