@@ -1,0 +1,239 @@
+RELECTURE A L'IMAGE DE E2 ET E3 — 02/12/2026
+============================================
+⛔ PORTEE : 30 ecrans relus sur 30 LIVRABLES (e2-01..e2-15, e3-01..e3-15).
+   Aucun ecran manquant, aucun saute. Les PNG etaient deja extraits dans
+   `ecrans-limites/`, pleine image, 854 x 480. Je n'ai lance AUCUN rendu.
+   ⛔ Je n'ai touche ni a e1-*, ni a e4/e5/e6-*, ni aux shorts.
+   ⛔ RIEN N'EST CORRIGE : aucune source modifiee, aucun commit sur une scene.
+   Les mesures de pixels sont faites sur le PNG (seuil d'encre somme RVB > 90).
+
+ETAT : 9 defauts retenus (3 FRANCS, 4 MINEURS, 1 A TRANCHER, 1 A LIRE),
+       + 2 nits mesures, sur 30 ecrans.
+⭐ LES 9 SONT INVISIBLES AUX MARQUEURS : le dry run rend 0 defaut franc et
+   17 familles sur 17 sur ces memes fichiers. Aucun n'etait de son ressort.
+MA PREDICTION, ecrite avant la premiere image (`.prediction-e2-e3.txt`) :
+   5 defauts dont 1 franc. Trouve : 8 + 1 a lire, dont 3 francs.
+   ⚠️ Les deux familles que j'avais mises en tete (etiquette traversee, blocs
+   de tailles differentes) sont bien la. Ce que je n'avais PAS prevu, et qui
+   est le defaut n° 1, c'est une COTE BARREE PAR SON PROPRE AXE.
+
+--------------------------------------------------------------------------
+LES TROIS FRANCS
+--------------------------------------------------------------------------
+
+⛔ FRANC 1 — e3-03-02-idee : la valeur « 1 » est BARREE par l'axe des
+   abscisses, et se lit « −1 ».
+   CE QU'ON VOIT : la lecture en ordonnee du marcheur (« 1 », en violet, a
+   gauche de l'axe) est traversee de part en part par le trait blanc de l'axe
+   des abscisses, qui deborde de 29 px a gauche de l'axe des ordonnees. Le
+   chiffre et le trait fusionnent : l'oeil lit un signe moins colle au 1.
+   MESURE : ligne y = 341, l'encre va de x = 72 a x = 372 sans interruption,
+   sauf aux 6 px du glyphe (x 86..92). L'axe des ordonnees est a x = 101 :
+   le trait passe donc 29 px A GAUCHE de lui, exactement sous l'etiquette.
+   CAUSE : S(10) = 100/10² = 1 sur une echelle qui monte a ~110. La valeur
+   JUSTE (1) tombe a 1 % de la hauteur, c'est-a-dire PILE sur l'axe. Ce n'est
+   pas une faute de calcul : c'est une cote posee la ou il n'y a pas la place.
+   VOISIN A RETROUVER : le point violet a l'extreme droite de la courbe, sur
+   l'axe, sous l'etiquette bleue « 100/d² ». L'etiquette « −1 » est a l'autre
+   bout de la meme ligne, a gauche, au ras du bord gauche de l'image.
+   ⛔ Aucun instrument : les deux objets sont dans le cadre (BORDS muet), et
+   RECOUVREMENT ne compare que des TEXTES entre eux, jamais un texte et un
+   trait. C'est la cause 4, dans sa forme dure : elle change le SIGNE.
+
+⛔ FRANC 2 — e2-08-06-piege : dans l'etiquette « x² − x », la cote pointillee
+   traverse le signe moins, qui peut se lire « + ».
+   CE QU'ON VOIT : l'etiquette de courbe « x² − x » est posee a cheval sur la
+   cote verticale en pointilles violets du marcheur (x = 4). Le pointille
+   tombe exactement sur le tiret du moins et forme une croix. A la vitesse de
+   lecture d'une video, « x² − x » peut se lire « x² + x ». Et la courbe bleue
+   barre en plus le « x » de « x² », en diagonale.
+   ⛔ LA GRAVITE N'EST PAS ESTHETIQUE : c'est l'ecran du PIEGE de l'episode,
+   celui ou l'eleve doit retenir que x² − x ne vaut pas 0. Si le moins se lit
+   plus, la demonstration perd son objet.
+   VOISIN A RETROUVER : juste au-dessus et a droite, le point violet a
+   (4 ; 12), au bout du pointille ; et a gauche, la graduation « 12 » violette.
+   ⚠️ Sur e2-03-02-idee, la MEME construction donne « x² + 3 » traverse au
+   meme endroit — la, le pointille tombe sur un « + », donc la lecture reste
+   juste : c'est le MINEUR 2 ci-dessous. Les deux viennent du meme geste.
+
+⛔ FRANC 3 — e3-04-03-theoreme, e3-11-08-rediger, e3-14-10-finale (TROIS
+   ecrans) : « ln x/x » est une notation ambigue, et sa MAUVAISE lecture donne
+   la meme valeur que la bonne.
+   CE QU'ON VOIT : la croissance comparee est ecrite en ligne, sans barre de
+   fraction ni parentheses : « ln x/x  →  0 ». Un eleve de terminale lit tres
+   bien ln(x/x), qui vaut ln 1 = 0 — donc 0, LA MEME VALEUR QUE CELLE QUI EST
+   AFFICHEE. L'erreur de lecture est donc invisible dans le resultat, et elle
+   detruit le sens : la legende a cote dit « le logarithme perd », ce qui ne
+   veut plus rien dire si le rapport vaut 1.
+   ⚠️ Et la voix dit la meme chose : « logarithme de x sur x tend vers 0 »
+   (e3 `03-theoreme` et `10-finale`), « logarithme de x divise par x » ailleurs.
+   L'ambiguite est donc A L'ECRAN ET DANS LA VOIX, aux memes endroits.
+   ⭐ Le voisin de droite, « eˣ/x », n'a pas le probleme : eˣ est un bloc.
+   VOISIN A RETROUVER : derniere ligne verte de `03-theoreme`, sous « les
+   croissances comparees, par coeur : », juste a droite de « → 0 » et avant
+   « le logarithme perd » ; ligne 5 de `08-rediger` ; fin de la ligne 5 de
+   `10-finale`, celle au rond bleu « 5 ».
+   ⛔ Aucun instrument : `controler-maths-limites.py` a sa table VALEURS_VOIX
+   vide, et de toute facon aucun outil ne juge une NOTATION.
+
+--------------------------------------------------------------------------
+LES QUATRE MINEURS
+--------------------------------------------------------------------------
+
+⚠️ MINEUR 1 — e3-07-05-appliquer : le couloir ambre passe DEVANT l'axe des
+   abscisses et rogne le haut des graduations « 10 » et « 20 ».
+   CE QU'ON VOIT : la bande brune opaque (le couloir autour de L = 0, tracee
+   depuis x = 8) recouvre le trait de l'axe, ses marques de graduation, et
+   mord sur le sommet des deux etiquettes « 10 » (blanche) et « 20 » (violette)
+   qui sont juste dessous.
+   ⭐ C'EST EXACTEMENT LE MINEUR QUE LA MERE A RELEVE SUR e1-02-idee
+   (`.relecture-102-limites.txt`, ligne 30). Deuxieme occurrence mesuree : le
+   remede z-index qu'elle envisageait n'est donc pas un cas isole, il
+   concerne au moins deux episodes. ⛔ C'est du SOCLE : une decision, pas un
+   geste a chaud, et surtout pas le mien.
+   VOISIN A RETROUVER : le point violet a (20 ; 0,256), pose sur le bord droit
+   de la bande ; a gauche, l'etiquette « 0,256 » hors du repere.
+
+⚠️ MINEUR 2 — e2-03-02-idee : l'etiquette « x² + 3 » est traversee par sa
+   courbe ET par la cote pointillee.
+   CE QU'ON VOIT : la courbe bleue barre le « x » en diagonale ; le pointille
+   violet de x = 5 tombe sur le « + ». La lecture reste juste (un plus barre
+   verticalement reste un plus), d'ou le classement mineur.
+   VOISIN A RETROUVER : immediatement sous le point violet a (5 ; 28), entre
+   la graduation « 4 » et la graduation violette « 5 ».
+
+⚠️ MINEUR 3 — e3-08-06-piege : l'etiquette « (x² + 1)/(x + 1) » est touchee
+   par la cote pointillee et barree par la courbe.
+   CE QU'ON VOIT : le pointille violet de x = 10 passe entre la parenthese
+   fermante et la barre de fraction, en mordant sur la parenthese ; et la
+   courbe bleue traverse « (x² » en diagonale a gauche. Lisible, mais la barre
+   de fraction et le trait vertical se confondent une fraction de seconde.
+   VOISIN A RETROUVER : sous le point violet a (10 ; 9,182), a mi-hauteur
+   entre la graduation « 5 » et la graduation violette « 10 ».
+
+⚠️ MINEUR 4 — e2-11-08-rediger ET e3-11-08-rediger : dans un meme bloc, les
+   lignes n'ont pas le meme corps. Rapetissement silencieux.
+   MESURE (hauteur du corps des minuscules, en px sur le PNG) :
+     e2-11 : ligne 1 = 15 px · ligne 3 = 13 px · ligne 4 = 12 px  -> 1,25x
+     e3-11 : ligne 3 = 12 px · les quatre autres = 14 px          -> 1,17x
+   Dans les deux cas, c'est la ligne la PLUS LONGUE qui a ete rapetissee, en
+   silence, par `t(larg=)`. L'ecart est reel et se voit quand on empile les
+   lignes ; il est loin du 2,17x que le chef a fait corriger sur e6, donc je
+   ne le monte pas en franc — mais `08-rediger` est l'ecran que l'eleve
+   RECOPIE, et ses lignes sont censees etre des pairs.
+   VOISIN A RETROUVER : e2-11, la ligne « devant une forme indeterminee :
+   FACTORISER ou SIMPLIFIER » comparee a la premiere, « on calcule chaque
+   morceau... » ; e3-11, la ligne « degres egaux -> rapport des coefficients de
+   plus haut degre », entre deux lignes « degre du haut ... » plus grandes.
+
+--------------------------------------------------------------------------
+UN POINT A TRANCHER — ET C'EST MOI QUE J'ACCUSE
+--------------------------------------------------------------------------
+
+⭐ e3-05-04-question : la figure de rappel ecarte une carte sans connaissance.
+   CE QU'ON VOIT : pendant qu'on demande la limite de (3x² − x)/(x² + 1) avec
+   les cartes +∞ / 3 / 0, l'ecran montre a gauche la courbe de (2x + 1)/x qui
+   s'aplatit sur un niveau, le niveau y = 2 trace en pointille ambre, et la
+   graduation « 2 » mise en ORANGE sur l'axe. Legende : « le rappel de tout a
+   l'heure ».
+   ⛔ Un eleve qui ne sait rien voit « une fraction de polynomes s'aplatit sur
+   une valeur finie non nulle » : cela elimine la carte A (+∞) et la carte C
+   (0) d'un seul coup d'oeil, et il reste la bonne reponse.
+   ⭐ C'est MON arbitrage d'ecriture, assume et documente dans l'en-tete de
+   `lim_infini.py` : je ne voulais pas tracer la fonction interrogee (sa
+   courbe donnerait 3 a l'oeil), et j'ai mis un rappel du GESTE sur une AUTRE
+   fonction. L'image montre que le rappel en dit plus que je ne croyais.
+   Je ne le repare pas : c'est une decision de contenu. Trois sorties
+   possibles, de la moins chere a la plus chere : retirer le pointille et la
+   graduation orange en gardant la courbe · retirer toute la figure et ne
+   garder que la legende · garder tel quel en l'assumant comme une aide.
+
+--------------------------------------------------------------------------
+UN POINT A LIRE
+--------------------------------------------------------------------------
+
+ℹ️ e2-01-00-garde et e3-01-00-garde affichent la MOITIE du titre du § 4.3.
+   A l'ecran : « le score s'emballe-t-il aussi ? » et « son signal arrive-t-il
+   encore ? ». Au § 4.3 : « Deux compteurs s'emballent : le score aussi ? » et
+   « La sonde s'eloigne : son signal arrive-t-il encore ? ».
+   ⭐ C'est UNIFORME sur mes trois episodes (e1 porte « quelle taille fait ta
+   part ? », moitie de « Il arrive encore des invites : ... ») : la garde
+   affiche la question seule, la premiere moitie etant jouee par l'image de
+   `01-situation`. Si les titres du § 4.3 sont les titres YOUTUBE, rien n'est
+   casse et le contre-controle tient (aucune des deux moities ne contient la
+   reponse d'une question-pause). S'ils devaient etre a l'ecran mot pour mot,
+   les trois gardes sont courtes. ⛔ La table TITRES de
+   `controler-maths-limites.py` est vide : aucun instrument ne tranche.
+   ⭐ Je ne touche a rien : c'est la question du chef.
+
+--------------------------------------------------------------------------
+DEUX NITS, MESURES, A JETER SI LE CHEF VEUT
+--------------------------------------------------------------------------
+· e2-04-03-theoreme, colonne de droite : les quatre formes sont presentees
+  comme quatre pairs, mais « ∞ − ∞ » n'a que 10 px d'encre contre 20, 21 et
+  21 px pour « 0 × ∞ », « ∞/∞ » et « 0/0 ». ⛔ VERIFIE AVANT DE CONCLURE : le
+  CORPS est le meme (le glyphe ∞ mesure 13 x 8 px dans la ligne rouge comme
+  dans la ligne blanche d'a cote). Ce n'est donc PAS un rapetissement : le ∞
+  est simplement une lettre de hauteur d'x. Rien a reparer sans toucher la
+  police. ⚠️ En revanche la 2e colonne du bloc 2 x 2 n'est pas alignee :
+  « 0 × ∞ » commence a x = 676 et « 0/0 » a x = 664.
+· e3-12-09-defi : le mot « quand » mesure 19 px sur le defi 1 et 21 px sur le
+  defi 2 (10 %), les deux defis etant des pairs. Sur e2-12, les deux lignes
+  sont a la meme taille (20-21 px) : la comparaison est faite.
+
+--------------------------------------------------------------------------
+CE QUE J'AVAIS PREDIT ET QUI N'EXISTE PAS
+--------------------------------------------------------------------------
+· e2-02-01-situation (le HUD de jeu, mon seul ecran dessine a la main, que
+  j'avais donne comme candidat n° 1 au defaut franc) : RIEN n'est pose sur
+  rien. Les trois cadres, leurs libelles et la colonne de droite sont nets.
+· e2-04-03-theoreme : la table tient dans la hauteur offerte, le titre ne
+  descend pas dedans, et les rangs rouges ont le MEME corps que les blancs.
+· Les quatre ecrans de reponse (e2-06, e2-10, e3-06, e3-10) : la figure de la
+  question a bien ete EFFACEE avant de tracer. La regle de l'heritage tient
+  sur les quatre.
+
+--------------------------------------------------------------------------
+LES MATHEMATIQUES, RECALCULEES ET NON RELUES
+--------------------------------------------------------------------------
+FAUTES DE MATHEMATIQUES : 0, sur 18 valeurs recalculees (script `python -I`,
+pas une lecture). Le detail, pour qu'on puisse me contredire :
+  e2-03   5² + 3 = 28
+  e2-07   (3 − 1)(2 + 1) = 6 · (3 − 1/4)(2 + 4) = 16,5 · (3 − 1/8)(2 + 8) = 28,75
+  e2-08   4² − 4 = 12
+  e2-10   100 − √100 = 90 · 10 000 − 100 = 9 900 · 1 000 000 − 1 000 = 999 000
+  e2-13   (1/x) × x² = x -> +∞ · (x + 1)(1/x − 2) : +∞ × (−2) = −∞
+  e3-02   100/1² = 100 · 100/2² = 25
+  e3-03   100/10² = 1 · (2x + 1)/x = 2 + 1/x -> 2
+  e3-06   (3x² − x)/(x² + 1) = (3 − 1/x)/(1 + 1/x²) -> 3/1 = 3
+  e3-07   (5·20 + 2)/(20² − 1) = 102/399 = 0,25564 -> affiche 0,256
+  e3-08   (10² + 1)/(10 + 1) = 101/11 = 9,1818 -> affiche 9,182
+  e3-10   (2x + 3)/(x − 4) en −10 ; −100 ; −1 000 = 1,2143 ; 1,8942 ; 1,9890
+          -> affiches ≈ 1,21 ; ≈ 1,89 ; ≈ 1,99
+  e3-13   coefficients 1 et 2 -> 1/2 · e²⁰ = 485 165 195 > 485 000 000 · 20² = 400
+⭐ Les trois arrondis annonces (0,256 · 9,182 · e²⁰ > 485 000 000) sont JUSTES
+  dans le sens ou ils sont annonces. ⛔ Et « ln x/x » n'est pas dans cette
+  liste : ce n'est pas une valeur fausse, c'est une NOTATION ambigue (FRANC 3).
+
+AUTRE CHOSE QUE J'AI VERIFIEE A L'IMAGE, parce que c'est gratuit quand on a
+les PNG sous les yeux :
+· TROIS cartes sur les quatre ecrans de question. Jamais quatre.
+· La place de la bonne reponse, lue sur la carte VERTE : e2 -> A puis C,
+  e3 -> B puis C. Conforme au § 4.5.
+· « Mets pause, et choisis ! » est present sur les quatre ecrans de question.
+  ⭐ Il est ABSENT des deux `09-defi`, a l'ecran — et c'est normal : le socle
+  ne l'ecrit que dans `q_tete`, et le § 4.2 dit que « Mets pause, et cherche ! »
+  est le mot de la VOIX sur lequel l'ecran bascule. Verifie dans la source.
+· Aucun texte ne touche Ti-Margo. Le plus proche est la ligne 5 de
+  e2-14-10-finale : elle s'arrete a x = 741, la mascotte commence a x = 761.
+
+--------------------------------------------------------------------------
+⛔ CE QUE CETTE RELECTURE NE DIT PAS
+--------------------------------------------------------------------------
+1. Elle porte sur 30 ecrans de E2 et E3. Elle ne dit RIEN de E1, de E4, de E5,
+   de E6 ni d'aucun short : je n'ai pas ouvert leurs images.
+2. Elle lit des PNG fixes. Elle ne voit donc ni les transitions, ni ce qui
+   reste a l'ecran entre deux clips, ni la synchronisation avec la voix.
+3. Les 9 defauts sont SIGNALES, aucun n'est repare. Les sources de
+   `manim/scripts/` n'ont pas ete touchees. Le seul fichier que j'ai ecrit
+   dans le depot est ce releve et ma prediction.
