@@ -384,3 +384,60 @@ cette faute ne pourra plus être rapportée comme une mesure.
 
 ⛔ **Règle** : quand une note consigne une faute pour la deuxième fois, ne pas en
 écrire une troisième — **poser un refus**.
+
+---
+
+## ✅ Addendum 18:20 — L3 et L6 vérifiés, et d'où vient vraiment le « 102 »
+
+**L6**, appelé nu : `ECRANS ATTENDUS : 126 au total, lus sur les CLES DE VOIX de
+12 fichier(s) sur 12`, puis `PERIMES : 0 · INCOMPLETS : 0`, **code 0**. La source du
+nombre est imprimée avec lui, et ⭐ **sans repli silencieux** : un fichier de voix
+illisible met 0 et refuse, au lieu de retomber sur 15/6.
+
+**L3**, mesuré sur les journaux :
+
+    e1 04b-reponse col()   0,66  ->  plus aucune alarme
+    e6 04-question col()   0,69  ->  0,84
+
+**Mes comptes** : **52 alarmes, 16 sous 0,75** (la session dit 53 et 17 — du
+mouvement, pas une contradiction : j'ai mesuré après son dernier rendu).
+
+### ⭐ Le « 102 » n'est pas un trou de 24 écrans
+
+PNG comptés et confrontés aux durées de voix :
+
+| | voix | PNG | |
+|---|---|---|---|
+| e1…e6 | — | **15 sur 15** chacun | = 90 |
+| s1 reference | 105,8 s | 6 | retenu |
+| s2 operations | 106,5 s | 6 | retenu |
+| s3 infini | 118,8 s | **0** | ⛔ gelé |
+| s4 point | 139,6 s | **0** | ⛔ gelé |
+| s5 asymptote | 164,7 s | **0** | ⛔ gelé |
+| s6 defi | 141,4 s | **0** | ⛔ gelé |
+
+**Les quatre shorts sans planche sont exactement les quatre gelés au-dessus de
+118 s.** Donc 102 = **6 × 15 + 2 × 6** = la totalité des **huit** vidéos du
+périmètre. Rien n'est sauté. Confirmé par un chemin indépendant de celui de la
+session.
+
+⚠️ **La correction qui reste** : le dénominateur de la porte vaut douze épisodes
+(126) alors que la livraison en fait huit (102). Dans le compte rendu de relecture,
+les deux vont se télescoper et fabriquer 24 angles morts imaginaires. À nommer une
+fois : « 102 relus sur 102 livrables, les 24 autres appartiennent aux 4 shorts gelés
+hors périmètre ». **Un dénominateur sans son périmètre fabrique un trou qui n'existe
+pas.**
+
+### ⭐⭐ Et la leçon de L3 corrige MON instrument
+
+> « La plus large n'est pas celle qui a le plus de caractères quand les corps
+> diffèrent. »
+
+20 caractères en `fs=38` contre 26 en `fs=32` : c'est la **courte** qui fixait
+l'échelle du bloc. La session avait coupé la longue, et le facteur n'a pas bougé
+d'un centième. **Mon propre contrôle de devinabilité comparait des longueurs de
+chaînes** : je le savais imparfait, je ne le savais pas **nul** à corps mélangés.
+
+⛔ **Demander la cote à l'objet, jamais la supposer** — `mob.width`, pas `len()`.
+C'est le `larg=4.1` écrit en dur sous une autre forme, et nous l'avons refait tous
+les deux le même jour.
