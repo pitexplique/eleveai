@@ -264,8 +264,12 @@ class PaysageMediatrice6e(PaysageCercle6e):
 
     def choix2(self, a, b, fs=28):
         """Un choix sur deux lignes (trop long pour la carte sur une seule) : recopie de cercle_ensemble.py."""
-        g = VGroup(Text(a, font_size=fs, color=WHITE), Text(b, font_size=fs, color=WHITE)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.08)
+        return self.choixn([a, b], fs)
+
+    def choixn(self, lignes, fs=28, buff=0.08):
+        """Un choix sur 2 ou 3 lignes COURTES (relecture HD du 02/12) : aucune carte n'est rétrécie, les trois
+        choix gardent la même taille, et la coche de la bonne réponse a sa place à droite."""
+        g = VGroup(*[Text(s, font_size=fs, color=WHITE) for s in lignes]).arrange(DOWN, aligned_edge=LEFT, buff=buff)
         for m in g:
             m._bloc = True
         return hors_audit(g)

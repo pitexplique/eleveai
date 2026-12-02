@@ -123,13 +123,14 @@ class MediatriceDefinition6e(PaysageMediatrice6e):
         self.ecran("03-perpendiculaire")
         a, b, fab = self.fig_ab(1.6)
         m = (a + b) / 2
-        mm = milieu_pt(a, b, "M", DL, 40)
+        mm = milieu_pt(a, b, "M", UL, 40)   # M au-dessus : le poteau (sous le segment) ne le touche pas
         self.add(fab, mm, codage_moities(a, b))
         self.au_mot("Le poteau part de M")
         pot = poteau(m, m + DOWN * 3.4, 0.34)
         self.play(GrowFromEdge(pot, UP), run_time=0.7)
+        self.bring_to_front(mm)
         self.au_mot("angle droit")
-        ad = angle_droit(m, RIGHT, DOWN, 0.42)
+        ad = angle_droit(m + RIGHT * 0.17, RIGHT, DOWN, 0.42)   # collé au bord droit du poteau
         l1 = self.t("un angle droit", 40, WHITE).move_to(P(3.9, 0.2))
         self.play(Create(ad), FadeIn(l1, shift=UP * 0.1), run_time=0.45)
         self.play(Indicate(ad, color=WHITE, scale_factor=1.5), run_time=0.45)
@@ -216,8 +217,8 @@ class MediatriceDefinition6e(PaysageMediatrice6e):
         a, b = P(-6.0, 0.4), P(-6.0 + 6 * u, 0.4)
         pied = a + RIGHT * 2 * u
         m = (a + b) / 2
-        fab = VGroup(poutre(a, b, 0.3).set_opacity(0.35), segment(a, b), point(a, "A", DOWN, 36),
-                     point(b, "B", DOWN, 36))
+        fab = VGroup(poutre(a, b, 0.3).set_opacity(0.35), segment(a, b), point(a, "A", UP, 36),
+                     point(b, "B", UP, 36))   # A et B au-dessus : l'accolade « 2 m » (dessous) ne les touche pas
         self.add(fab)
         xl = 0.2
         self.au_mot("fait un angle droit")
@@ -232,7 +233,7 @@ class MediatriceDefinition6e(PaysageMediatrice6e):
         self.col(l2, 1.4, xl)
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.35)
         self.au_mot("2 mètres de A")
-        g2 = accolade(a, pied, "2 m", DOWN, 32, FAUX_C, buff=0.5)
+        g2 = accolade(a, pied + LEFT * 0.1, "2 m", DOWN, 32, FAUX_C, buff=0.5)
         l2b = self.t("à 2 m de A.", 40, FAUX_C)
         self.col(l2b, 0.75, xl)
         self.play(FadeIn(g2), FadeIn(l2b, shift=UP * 0.1), run_time=0.45)
@@ -278,7 +279,7 @@ class MediatriceDefinition6e(PaysageMediatrice6e):
     def fig_defi(self):
         a, b = P(-6.0, -0.3), P(-1.2, -0.3)
         m = (a + b) / 2
-        fab = VGroup(segment(a, b), point(a, "A", DOWN, 36), point(b, "B", DOWN, 36))
+        fab = VGroup(segment(a, b), point(a, "A", UP, 36), point(b, "B", UP, 36))   # A, B au-dessus (accolade dessous)
         med = Line(m + DOWN * 0.7, m + UP * 2.4, stroke_color=MED_C, stroke_width=7)
         ad = angle_droit(m, RIGHT, UP, 0.32)
         mm = milieu_pt(a, b, "M", DR, 34)
@@ -300,7 +301,7 @@ class MediatriceDefinition6e(PaysageMediatrice6e):
         self.au_mot("4,5")
         l2 = self.ligne([("AM", WHITE), ("= 4,5 cm", MIL_C)], 44)
         self.col(l2, 0.7, xl)
-        g = accolade(a, m, "4,5 cm", DOWN, 30, MIL_C, buff=0.55)
+        g = accolade(a, m + LEFT * 0.1, "4,5 cm", DOWN, 30, MIL_C, buff=0.55)
         self.play(FadeIn(l2, shift=UP * 0.1), FadeIn(g), run_time=0.45)
         self.au_mot("Combien mesure")
         q = self.t("Combien mesure AB ?", 40, JAUNE_TITRE)
@@ -313,7 +314,7 @@ class MediatriceDefinition6e(PaysageMediatrice6e):
         tit = self.t("Correction", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.35)
         a, b, m, fig = self.fig_defi()
-        self.add(fig, accolade(a, m, "4,5 cm", DOWN, 30, MIL_C, buff=0.55))
+        self.add(fig, accolade(a, m + LEFT * 0.1, "4,5 cm", DOWN, 30, MIL_C, buff=0.55))
         xl = 0.4
         self.au_mot("La médiatrice passe")
         l1 = self.bloc(["La médiatrice passe", "par le milieu :"], 36, MED_C)

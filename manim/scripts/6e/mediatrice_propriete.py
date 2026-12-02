@@ -295,8 +295,8 @@ class MediatricePropriete6e(PaysageMediatrice6e):
 
         self.question_cercle("07-question", "07b-reponse",
                              ["NA = 6 cm", "et NB = 6 cm.", "Que peut-on dire", "du point N ?"],
-                             [self.choix2("il est sur la", "médiatrice de [AB]"), self.choix("c'est le milieu de [AB]", 26),
-                              self.choix("on ne peut rien dire", 26)], 0,
+                             [self.choixn(["il est sur la", "médiatrice", "de [AB]"], 26, 0.03), self.choix2("c'est le milieu", "de [AB]", 26),
+                              self.choix2("on ne peut", "rien dire", 26)], 0,
                              ["N est à égale distance", "de A et de B : il est", "sur la médiatrice.",
                               "Pas forcément au milieu !"],
                              -1.2, mot_q="N A", hooks={0: h0, 1: h1}, autres_r=apres)
@@ -332,7 +332,8 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         self.au_mot("3 centimètres")
         l3 = self.ligne([("AB", WHITE), ("= 3 cm", SEG_C)], 42)
         self.col(l3, 0.2, xl)
-        e3 = etiquette_seg("3 cm", a, b, 28, SEG_C, cote=-1, buff=0.45)
+        # « 3 cm » entre M et B : la médiatrice (en M) ne le traverse plus (relecture HD du 02/12)
+        e3 = etiquette_seg("3 cm", a, b, 28, SEG_C, cote=-1, buff=0.45).shift(RIGHT * 0.72)
         self.play(FadeIn(l3, shift=UP * 0.1), FadeIn(e3), run_time=0.4)
         self.au_mot("Quel est le périmètre")
         q = self.bloc(["Quel est le périmètre", "du triangle ABK ?"], 38, JAUNE_TITRE)
@@ -347,7 +348,7 @@ class MediatricePropriete6e(PaysageMediatrice6e):
         self.play(Write(tit), run_time=0.35)
         a, b, k, fig = self.fig_defi()
         self.add(fig, segment(k, a, MIL_C, 6), etiquette_seg("4 cm", k, a, 28, MIL_C, cote=-1, buff=0.25),
-                 etiquette_seg("3 cm", a, b, 28, SEG_C, cote=-1, buff=0.45))
+                 etiquette_seg("3 cm", a, b, 28, SEG_C, cote=-1, buff=0.45).shift(RIGHT * 0.72))
         xl = 0.4
         self.au_mot("K est sur la médiatrice")
         l1 = self.t("K est sur la médiatrice :", 34, MED_C)

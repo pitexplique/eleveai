@@ -117,7 +117,7 @@ class MediatriceConstruire6e(PaysageMediatrice6e):
         rg = regle(a, b, u, dy=-0.45)
         self.play(FadeIn(rg, shift=UP * 0.2), run_time=0.5)
         self.au_mot("on place le milieu M")
-        mm = milieu_pt(a, b, "M", UR, 34)
+        mm = milieu_pt(a, b, "M", UL, 34)   # à gauche : l'équerre se pose à droite de M
         self.play(FadeIn(mm, scale=1.5), run_time=0.35)
         self.au_mot("4 centimètres de A")
         l2 = self.ligne([("AM", WHITE), ("= 4 cm", MIL_C)], 40)
@@ -262,7 +262,7 @@ class MediatriceConstruire6e(PaysageMediatrice6e):
         self.au_mot("8 centimètres")
         l1 = self.ligne([("AB", WHITE), ("= 8 cm", SEG_C)], 38)
         self.col(l1, 2.0, xl)
-        g8 = accolade(a, b, "8 cm", DOWN, 30, SEG_C, buff=0.65)
+        g8 = accolade(a, b, "8 cm", DOWN, 30, SEG_C, buff=1.75)   # sous les arcs (ils descendent à 1,6)
         self.play(FadeIn(fab), FadeIn(l1, shift=UP * 0.1), FadeIn(g8), run_time=0.45)
         self.au_mot("Avec un écartement")
         l2 = self.ligne([("Avec un écartement de", ARC_C), ("3 cm", FAUX_C)], 36)

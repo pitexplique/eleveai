@@ -228,7 +228,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
 
         self.question_cercle("05-question", "05b-reponse",
                              ["[PQ] est une corde d'un", "cercle de centre O. Pourquoi O", "est-il sur la médiatrice de [PQ] ?"],
-                             [self.choix2("parce que O est", "sur la corde"), self.choix2("parce que OP = OQ :", "deux rayons"),
+                             [self.choix2("parce que O est", "sur la corde"), self.choixn(["parce que", "OP = OQ :", "deux rayons"]),
                               self.choix2("parce que [PQ]", "est un diamètre")], 1,
                              ["OP et OQ : deux rayons,", "la même longueur. O est", "à égale distance de P et Q :",
                               "sur la médiatrice."],
@@ -290,6 +290,14 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
                              -0.25, mot_q="Pour retrouver", hooks={0: h0}, autres_r=apres)
 
     # ── 08 : le défi (OA = 12 cm, le diamètre) ──────────────────────────────
+    def lab_defi(self, s, c, d, couleur, fs=26):
+        """Une mesure posée à c + d, sur un fond sombre (relecture HD du 02/12 : « 12 cm » était sur l'anneau de
+        l'assiette et touchait A, « 24 cm » sur la médiatrice rose). Places calculées hors des traits."""
+        t = Text(s, font_size=fs, color=couleur, weight=BOLD).move_to(c + P(*d))
+        bg = RoundedRectangle(width=t.width + 0.16, height=t.height + 0.12, corner_radius=0.06, fill_color="#0b1120",
+                              fill_opacity=0.82, stroke_width=0).move_to(t)
+        return hors_audit(VGroup(bg, t))
+
     def fig_defi(self):
         c, r = P(-3.6, -0.5), 2.2
         a, b, cc = pt(c, r, 2.75), pt(c, r, 1.6), pt(c, r, 0.45)
@@ -316,7 +324,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         self.au_mot("12 centimètres")
         pa = point(a, "A", LEFT, 34)
         oa = seg(c, a, RAYON_C, 7)
-        e12 = etiquette_seg("12 cm", c, a, 28, RAYON_C, cote=-1, buff=0.3)
+        e12 = self.lab_defi("12 cm", c, (-1.08, -0.18), RAYON_C)
         l3 = self.ligne([("OA", WHITE), ("= 12 cm", RAYON_C)], 42)
         self.col(l3, 0.3, xl)
         self.play(FadeIn(pa), Create(oa), FadeIn(e12), FadeIn(l3, shift=UP * 0.1), run_time=0.5)
@@ -335,7 +343,9 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         tit = self.t("Correction", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.35)
         c, r, a, g = self.fig_defi()
-        self.add(g, centre_pt(c, "O", sens=RIGHT), point(a, "A", LEFT, 34))
+        o = centre_pt(c, "O", sens=DOWN)
+        o[1].move_to(c + P(0.03, -0.62))   # O sous le centre, entre les deux médiatrices : le diamètre ne le barre pas
+        self.add(g, o, point(a, "A", LEFT, 34))
         xl = 0.4
         self.au_mot("O est le centre")
         l1 = self.bloc(["O est le centre,", "et A est sur le bord :"], 34, CENTRE_C)
@@ -347,7 +357,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         oa = seg(c, a, RAYON_C, 7)
         self.play(FadeIn(l2[0], shift=UP * 0.1), Create(oa), run_time=0.4)
         self.au_mot("12 centimètres")
-        self.play(FadeIn(l2[1], shift=UP * 0.1), FadeIn(etiquette_seg("12 cm", c, a, 28, RAYON_C, cote=-1, buff=0.3)),
+        self.play(FadeIn(l2[1], shift=UP * 0.1), FadeIn(self.lab_defi("12 cm", c, (-1.08, -0.18), RAYON_C)),
                   run_time=0.3)
         self.au_mot("Le diamètre vaut deux rayons")
         l3 = self.t("Le diamètre vaut deux rayons :", 34, DIAM_C)
@@ -360,7 +370,7 @@ class MediatriceProbleme6e(PaysageMediatrice6e):
         self.col(l4, -0.75, xl)
         self.play(FadeIn(l4[0], scale=1.2), run_time=0.3)
         self.au_mot("24 centimètres")
-        e24 = etiquette_seg("24 cm", c, 2 * c - a, 30, DIAM_C, cote=-1, buff=0.3)
+        e24 = self.lab_defi("24 cm", c, (2.95, -1.12), DIAM_C, 28)   # au bout du diamètre, hors des médiatrices
         self.play(FadeIn(l4[1], shift=UP * 0.1), FadeIn(e24), run_time=0.35)
         self.insister(l4[1], 1.15, 0.25)
         self.attendre_voix()
