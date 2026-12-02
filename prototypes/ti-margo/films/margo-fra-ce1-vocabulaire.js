@@ -62,7 +62,7 @@ FILMS['vocabulaire']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse B !');
-  const rep1=[rd(`Le dénominateur est en bas${NB6}:`),phraseE(`6${NB6}parts égales.`,[tSixR,mr('égales')])];
+  const rep1=[rd('Le dénominateur'),rd(`est en bas${NB6}:`),phraseE(`6${NB6}parts égales.`,[tSixR,mr('égales')])];
 
   poserMiniature(outils,tSixiemes0+.8,'Le<br>dénominateur ?',ardoiseMini([['4 cases sur 6','#ffd43b']]));
   return { clips,FIN,titre:'Les cases du jeu',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',

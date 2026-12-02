@@ -129,7 +129,7 @@ FILMS['unitaires']=function(outils){
   qb('Question !'); const phrase2=[qb('Comment écrit-on un dixième ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   ra('Réponse B !'); const rep1=[phraseE(`8${NBp5}parts égales${NBp5}:`,[tHuit1,mr1('égales')]),ra.jusque('une')("une part, c'est un huitième.")];
-  rb('Réponse A !'); const rep2=[rb(`Une part, en haut${NBp5};`),phraseE(`10${NBp5}parts égales, en bas.`,[tDix2r,mr2('égales'),mr2('en',2),mr2('bas')])];
+  rb('Réponse A !'); const rep2=[rb('Une part,'),rb(`en haut${NBp5};`),phraseE(`10${NBp5}parts égales,`,[tDix2r,mr2('égales')]),phraseE('en bas.',[mr2('en',2),mr2('bas')])];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,

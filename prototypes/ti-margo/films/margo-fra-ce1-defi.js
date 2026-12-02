@@ -76,11 +76,11 @@ FILMS['defi']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Combien de parts dois-je prendre ?')];
+  qd('Question !'); const phraseQ=[qd('Combien de parts'),qd('dois-je prendre ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse C !');
-  const rep1=rd('La moitié de dix parts, c\'est cinq parts.'), rep2=rd('Cinq dixièmes, un demi !');
+  const rep1=rd('La moitié de dix parts, c\'est cinq parts.'), rep2=rd('Cinq dixièmes,'), rep3=rd('un demi !');
 
   const miniPizza=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
     Array.from({length:10},(_,i)=>{ const a0=-Math.PI/2+i*Math.PI/5, a1=a0+Math.PI/5, P=(a)=>`${(165+100*Math.cos(a)).toFixed(1)} ${(125+100*Math.sin(a)).toFixed(1)}`;
@@ -91,7 +91,7 @@ FILMS['defi']=function(outils){
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['2',tq('A'),tq('deux')],['10',tq('B'),tq('dix')],['5',tq('C'),tq('cinq')]],
-      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[rep1,rep2],suite:[] },
+      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[rep1,rep2,rep3],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

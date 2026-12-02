@@ -66,7 +66,7 @@ FILMS['representer']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rep1=phraseE(`Le numérateur, 5${NBSP}:`,[mr('Le'),tNum,tCinqR]);
-  const rep2=phraseE(`je colorie 5${NBSP}bandes sur 6.`,[mr('je'),tColorieR,mr('cinq',2),tSurR,tSixR]);
+  const rep2=phraseE('je colorie',[mr('je'),tColorieR]), rep3=phraseE(`5${NBSP}bandes sur 6.`,[mr('cinq',2),tSurR,tSixR]);
 
   const miniDrapeau=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
     [0,1,2,3,4,5].map(i=>`<rect x="${30+i*30}" y="55" width="30" height="140" fill="${i<5?'#4dabf7':'#fff'}" stroke="#343a40" stroke-width="4"/>`).join('')+
@@ -77,7 +77,7 @@ FILMS['representer']=function(outils){
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:0,tBon:tA-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['5',tq('A'),tq('cinq')],['6',tq('B'),tq('six')],['1',tq('C'),tq('une')]],
-      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[rep1,rep2],suite:[] },
+      tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:[rep1,rep2,rep3],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

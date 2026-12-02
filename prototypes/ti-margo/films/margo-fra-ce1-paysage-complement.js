@@ -144,7 +144,7 @@ FILMS['complement']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Paul a récolté deux cinquièmes des salades.'),qa('Combien reste-t-il à récolter ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Il a arrosé cinq huitièmes du champ.'),qb('Combien reste-t-il à arroser ?')];
+  qb('Question !'); const phrase2=[qb('Il a arrosé'),qb('cinq huitièmes'),qb('du champ.'),qb('Combien reste-t-il à arroser ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse C !');
@@ -153,7 +153,7 @@ FILMS['complement']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[[fracH(3,5),tqa('A',3),tqa('cinquièmes',2)],[fracH(2,5),tqa('B'),tqa('cinquièmes',3)],[fracH(5,5),tqa('C'),tqa('cinquièmes',4)]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],
-      reponse:[ra('Cinq cinquièmes, c\'est tout.'),ra('Il en a récolté deux ; il en reste trois.')],suite:[] },
+      reponse:[ra('Cinq cinquièmes, c\'est tout.'),ra('Il en a'),ra('récolté deux ;'),ra('il en reste trois.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[fracH(5,8),tqb('A',3),tqb('huitièmes',2)],[fracH(8,5),tqb('B'),tqb('cinquièmes')],[fracH(3,8),tqb('C'),tqb('huitièmes',3)]],

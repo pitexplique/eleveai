@@ -133,7 +133,7 @@ FILMS['tiers']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question'), ra=dit('04b-reponse'), rb=dit('05b-reponse');
   qa('Question !'); const phrase1=[qa('Sur quelle planche la part coloriée'),qa('est-elle un tiers ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[phraseE(`Noé utilise 2${NBp4}morceaux.`,[mq2('Noé'),mq2('utilise'),tDeuxQ2]),qb.jusque('Quelle')('Quelle part de la planche'),qb('a-t-il utilisée ?')];
+  qb('Question !'); const phrase2=[phraseE(`Noé utilise 2${NBp4}morceaux.`,[mq2('Noé'),mq2('utilise'),tDeuxQ2]),qb.jusque('Quelle')('Quelle part de la planche a-t-il utilisée ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   ra('Réponse C !'); const rep1=[phraseE(`3${NBp4}parts égales, une coloriée${NBp4}:`,[mr1('Trois'),mr1('égales'),mr1('une'),mr1('coloriée')]),ra.jusque('un')('un tiers.')];
   rb('Réponse B !'); const rep2=[phraseE(`2${NBp4}parts sur 3${NBp4}parts égales${NBp4}:`,[tDeux2,mr2('sur'),tTrois2r,mr2('égales')]),phraseE('deux tiers.',[tDeux2b,mr2('tiers')])];

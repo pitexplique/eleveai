@@ -148,7 +148,7 @@ FILMS['representer']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Quel dessin montre deux quarts ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[phraseE('Deux tiers d\'une porte :',[tDeuxQ2,tTiersQ2,mq2('d\'une'),tPorte2]),qb.jusque('Combien')('Combien de bandes doit-elle peindre ?')];
+  qb('Question !'); const phrase2=[phraseE('Deux tiers',[tDeuxQ2,tTiersQ2]),phraseE('d\'une porte :',[mq2('d\'une'),tPorte2]),qb.jusque('Combien')('Combien de bandes doit-elle peindre ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[

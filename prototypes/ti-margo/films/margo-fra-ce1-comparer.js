@@ -60,7 +60,7 @@ FILMS['comparer']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse C !');
   const rep1=rd('Neuf dixièmes est plus grand que sept dixièmes :');
-  const rep2=phraseE(`9${NBSP}bandes, c'est plus que 7${NBSP}!`,[tNeufR2,mr('c\'est'),mr('plus',2),mr('que',2),tSeptR2]);
+  const rep2=phraseE(`9${NBSP}bandes,`,[tNeufR2]), rep3=phraseE(`c'est plus que 7${NBSP}!`,[mr('c\'est'),mr('plus',2),mr('que',2),tSeptR2]);
 
   const miniMurs=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
     [0,1].map(k=>Array.from({length:10},(_,i)=>`<rect x="${30+i*27}" y="${45+k*95}" width="27" height="70" fill="${i<(k?9:7)?(k?'#4dabf7':'#ff922b'):'#fff'}" stroke="#495057" stroke-width="3"/>`).join('')).join('')+`</svg>`;
@@ -70,7 +70,7 @@ FILMS['comparer']=function(outils){
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,
       phrase:phraseQ,pause:pauseQ,
       choix:[['moi',tq('A',2),tq('moi')],['c\'est pareil',tq('B'),tq('pareil')],['ma sœur',tq('C'),tq('sœur')]],
-      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[rep1,rep2],suite:[] },
+      tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:[rep1,rep2,rep3],suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;

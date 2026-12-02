@@ -69,7 +69,7 @@ FILMS['unitaires']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse C !');
-  const rep1=[phraseE(`6${NB5}parts égales, une pour moi${NB5}:`,[tSixR,mr('égales'),mr('une'),mr('pour'),tMoi]),rd.jusque('un')('un sixième.')];
+  const rep1=[phraseE(`6${NB5}parts égales,`,[tSixR,mr('égales')]),phraseE(`une pour moi${NB5}:`,[mr('une'),mr('pour'),tMoi]),rd.jusque('un')('un sixième.')];
 
   poserMiniature(outils,tDonne0+1,'Quelle part<br>de la galette ?',ardoiseMini([['un sixième ?','#ffd43b'],['un huitième ?','#ffd43b']]));
   return { clips,FIN,titre:'La galette en six',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
