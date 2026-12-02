@@ -584,3 +584,56 @@ Par série : **combien d'écrans mesurés sur combien listés**, le facteur de c
 colonne de lecture — **cosmétique · gênant · illisible sur un téléphone**. ⭐ C'est cette
 dernière colonne qui sert à décider. Et ⛔ **dire ce qui n'a pas pu être mesuré** : une série
 qu'on n'a pas pu rendre se **nomme**, elle ne se devine pas.
+
+---
+
+## 11. ⛔⛔⛔ 26 BOUTONS VIDÉO MORTS SUR LES FRACTIONS DU CE1 — EN PRODUCTION
+
+**Signalé par la session des silences du coach, et REMESURÉ de bout en bout par moi.**
+C'est le seul défaut grave de tout le coach, et il touche des enfants de 7 ans.
+
+### CE QUE J'AI MESURÉ MOI-MÊME, AVEC SON ÉTALON
+1. **La production sert bien ces boutons** : `/api/notion-videos?matiere=maths&classe=ce1`
+   rend **170 lignes de vidéo**, dont **26 `margo-fra-ce1-*`**, sur **13 micros** de
+   fractions (`ce1_fraction_partage`, `_demi`, `_quart`, `_tiers`, `_unitaires`,
+   `_representer`, `_vocabulaire`, `_comparer_meme_denominateur`,
+   `_comparer_unitaires`, `_complement_1`, `_additionner`, `_inferieure_1`, `_defi`) —
+   **un paysage et un short chacun**.
+2. **Les 26 URL rendent 404**, appelées une par une sur `www.eleveai.fr`. ⭐ **Étalonné** :
+   `terminale-ln-limite` rend **200**, une clé inventée rend **404** — ma mesure distingue.
+3. **Les clés n'existent nulle part** : **0 sur 26** au registre d'`origin/main` ET dans la
+   copie de travail. ⭐ Et **aucune clé `margo-fra-` n'existe du tout**, alors que 234
+   `margo-*` sont au registre.
+4. **La portée est BORNÉE** : `manim/poste2/chef-boutons-video-morts.py` interroge la
+   production sur **44 paires classe × matière sur 44** et lit **2 512 lignes de vidéo** :
+   **26 boutons morts, tous dans `ce1/maths`, et aucun ailleurs.**
+
+### ⛔ LA CAUSE, ET ELLE EST DANS L'ORDRE DE LA CHAÎNE
+Les **26 voix existent** (`manim/voix/margo-fra-ce1-*-{paysage,short}.json`), les notes aussi
+(`manim/REPRISE-ti-margo-ce1-fin.md` lot 2 « Fractions », `manim/SCRIPTS-ti-margo-ce1-fractions.md`).
+Mais **0 MP4**, **0 clé au registre**. ⭐⭐ **Le coach a été branché AVANT que les vidéos
+existent** — exactement l'inverse du § 4 : `notion_ressources` en **TOUT DERNIER**. Les trois
+gardes de `brancher-coach-*.mjs` appellent les URL **dans le processus d'écriture** et auraient
+refusé ; une autre voie a donc été employée.
+
+### ⛔⛔ DONC « DÉPLOYER LE REGISTRE » N'EST PAS UNE OPTION
+Il n'y a rien à déployer : la vidéo n'existe pas. Les deux seules issues sont
+**(a) retirer les 26 lignes de `notion_ressources`** — le bouton disparaît, l'enfant ne voit
+plus rien de cassé — ou **(b) finir le rendu des 26 vidéos**.
+⛔ **C'est une série du POSTE 1**, sur une autre machine, et une écriture dans la base de
+production. **Rien de tout cela n'est à moi** : Frédéric décide et transmet.
+
+### CE QUE LE RESTE DU COACH DIT, ET CE QU'IL NE DIT PAS
+Le reste est sain, et chaque zéro porte son dénominateur (démarrage, formats, replis, micros
+vides). ⚠️ Mais trois choses ne sont **pas** des bugs et ne doivent pas être lues comme telles :
+- ⛔ **`notion_ressources` n'a AUCUNE ligne de français** : les **1 019 micros** du coach de
+  français n'ont **aucun bouton vidéo**. Ce n'est pas une panne, c'est un **chantier non
+  commencé** — et un tableau « 0 bouton mort » dirait le contraire.
+- **18 items de `cm1/maths`** sont rangés sous `multiplication_table`, micro déclarée
+  **seulement au CM2** : aucun élève de CM1 ne les atteindra.
+- La ligne `premiere-spe/maths · exponentielle_etude`, signalée le **27/11**, est **toujours**
+  mal rangée.
+
+⭐ Et deux avertissements du 27/11 sont **périmés, à ne plus propager** : le correctif des
+42 micros (champ `short` servi par l'API) **est en ligne**, et le repli de CLASSE au fil
+d'Ariane **est corrigé et déployé**.
