@@ -788,10 +788,14 @@ de la note voisine avait fait pour `RECOUVREMENT`, déclaré orphelin alors qu'i
 ### ⏳⏳ 9.8 LES ÉCRANS REGARDÉS — 12 SUR 45, ET CE QUE ÇA A DONNÉ (02/12, ~00:15)
 
 ⛔ **La portée d'abord, parce qu'un compte sans son dénominateur ne vaut rien :**
-**12 écrans regardés à l'image sur les 45** de E4, E5, E6 — et **0 sur les 57** de
+**15 écrans regardés à l'image sur les 45** de E4, E5, E6 — et **0 sur les 57** de
 E1, E2, E3, S1, S2 (proposés à une fille, `task_0f927d8c`).
-**Lesquels** : E4 `02-idee` · `04b` · `07-question` · `07b` · `09b` (5) · E5 `04b` ·
-`06-piege` · `09b` (3) · E6 `04b` · `06-piege` · `07b` · `09b` (4).
+**Lesquels** : E4 `02-idee` · `04b` · `07-question` · `07b` · `09b` (5) · E5
+`01-situation` · `04b` · `06-piege` · `07b` · `09b` (5) · E6 `02-idee` · `04b` ·
+`06-piege` · `07b` · `09b` (5).
+⏳ **Les 30 restants** : les `00-garde`, `03-theoreme`, `05-appliquer`, `08-rediger`,
+`09-defi`, `10-finale`, `11-abonne` des trois, plus `01-situation` de E4/E6,
+`07-question` de E5/E6 et `04-question` des trois.
 ⭐ Choisis parce que la série voisine avait **10 de ses 12 défauts sur des écrans de
 réponse** : c'est l'échantillon à plus fort rendement, **pas** un échantillon complet.
 
@@ -877,7 +881,7 @@ diagnostique, et c'est l'auteur qui se trompait — pas la planche.
 | WAV | ✅ **126 clips**, 4 727,1 s | 126 |
 | fichiers de marques | ✅ **12**, 11 347 marques, 0 faute | 12 |
 | planches `-ql` | ✅ **12**, puis E4/E5/E6 refaites | 12 |
-| écrans regardés à l'image | ⏳ **12** (3 francs, 3 mineurs) | 102 autorisés sur 126 |
+| écrans regardés à l'image | ⏳ **15** (3 francs, 3 mineurs) | 102 autorisés sur 126 |
 | HD | ⏳ 0 | 12 |
 
 ---
