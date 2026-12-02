@@ -259,14 +259,14 @@ export const exercicesSectionsSolides3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On coupe un concombre en rondelles, bien droit, perpendiculairement à sa longueur. On l'assimile à un cylindre.\na) La rondelle est-elle la section plane ? Sinon, qu'est-ce que la section ?\nb) Combien de dimensions a une section plane ?\nc) Quelle est la forme de la section ?",
+            "On coupe un concombre en rondelles, bien droit, perpendiculairement à sa longueur. On l'assimile à un cylindre.\na) La rondelle est-elle la section plane ?\nb) Si ce n'est pas la rondelle, qu'est-ce que la section ?\nc) Combien de dimensions a une section plane ?\nd) Quelle est la forme de la section ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
-            { question: "b)", attendu: ["2", "deux"] },
-            { question: "c)", attendu: ["disque", "un disque"] },
+            { question: "c)", attendu: ["2", "deux"] },
+            { question: "d)", attendu: ["disque", "un disque"] },
           ],
           correction:
-            "a) Non. La rondelle a une épaisseur : c'est un petit cylindre, un solide. La section, c'est la FACE que le couteau vient de créer, la surface plate qu'on voit sur la rondelle.\nb) Une section est une figure plane : deux dimensions, comme une figure tracée sur une feuille. Elle n'a pas d'épaisseur.\nc) Le couteau est perpendiculaire à la longueur, donc parallèle à la base du cylindre. La section est un disque, de même rayon que le concombre.\n⛔ Le piège : confondre la tranche (un solide) et la section (une figure plane). On mesure une section en cm ou en cm², jamais en cm³.\nRéponse : la section est la face coupée, un disque, figure plane à deux dimensions.",
+            "a) Non. La rondelle a une épaisseur : c'est un petit cylindre, un solide.\nb) La section, c'est la FACE que le couteau vient de créer, la surface plate qu'on voit sur la rondelle.\nc) Une section est une figure plane : deux dimensions, comme une figure tracée sur une feuille. Elle n'a pas d'épaisseur.\nd) Le couteau est perpendiculaire à la longueur, donc parallèle à la base du cylindre. La section est un disque, de même rayon que le concombre.\n⛔ Le piège : confondre la tranche (un solide) et la section (une figure plane). On mesure une section en cm ou en cm², jamais en cm³.\nRéponse : a) non ; b) la section est la face coupée ; c) deux dimensions, c'est une figure plane ; d) un disque.",
           schema: coupe("cylindre", "parallele_base", "la face coupée : un disque, figure plane"),
           micros: ["section_reconnaitre"],
         },
@@ -305,15 +305,15 @@ export const exercicesSectionsSolides3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une meule de comté est un cylindre de $70$ cm de diamètre et de $10$ cm de hauteur.\na) Le fromager la coupe en deux meules plus fines, par un plan parallèle à ses faces rondes. Quelle est la section ?\nb) Il la coupe ensuite en deux moitiés, par un plan vertical qui passe par l'axe. Quelle est la section ? Donner ses dimensions.",
+            "Une meule de comté est un cylindre de $70$ cm de diamètre et de $10$ cm de hauteur.\na) Le fromager la coupe en deux meules plus fines, par un plan parallèle à ses faces rondes. Quelle est la section ?\nb) Donner le rayon de cette section.\nc) Il la coupe ensuite en deux moitiés, par un plan vertical qui passe par l'axe. Quelle est la section ?\nd) Donner les dimensions de cette nouvelle section.",
           reponses: [
             { question: "a)", attendu: ["disque", "un disque"] },
-            { question: "a) rayon", attendu: "35" },
-            { question: "b)", attendu: ["rectangle", "un rectangle"] },
-            { question: "b) dim", attendu: "70 ; 10" },
+            { question: "b)", attendu: "35" },
+            { question: "c)", attendu: ["rectangle", "un rectangle"] },
+            { question: "d)", attendu: "70 ; 10" },
           ],
           correction:
-            "a) Le plan est parallèle à la base du cylindre : la section est un disque, de même rayon que la meule. Le rayon est la moitié du diamètre : $70 \\div 2 = 35$ cm.\nb) Cette fois le plan contient l'axe : la section est un RECTANGLE. Sa largeur traverse toute la meule en passant par le centre, c'est le diamètre, $70$ cm. Sa hauteur est celle de la meule, $10$ cm.\n⛔ Le piège : dire « un disque » parce que la meule est ronde. Coupé parallèlement à son axe, un cylindre donne un rectangle.\nRéponse : a) un disque de rayon $35$ cm ; b) un rectangle de $70$ cm sur $10$ cm.",
+            "a) Le plan est parallèle à la base du cylindre : la section est un disque, de même rayon que la meule.\nb) Le rayon est la moitié du diamètre : $70 \\div 2 = 35$ cm.\nc) Cette fois le plan contient l'axe : la section est un RECTANGLE.\nd) Sa largeur traverse toute la meule en passant par le centre, c'est le diamètre, $70$ cm. Sa hauteur est celle de la meule, $10$ cm.\n⛔ Le piège : dire « un disque » parce que la meule est ronde. Coupé parallèlement à son axe, un cylindre donne un rectangle.\nRéponse : a) un disque ; b) $35$ cm ; c) un rectangle ; d) $70$ cm sur $10$ cm.",
           schema: ensemble(
             coupe("cylindre", "parallele_axe", "coupe par un plan contenant l'axe"),
             rectangles([{ l: 70, h: 10, bas: "70 cm (le diamètre)", cote: "10 cm" }]),
@@ -400,17 +400,17 @@ export const exercicesSectionsSolides3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "$ABCDEFGH$ est un cube d'arête $4$ cm. On le coupe par le plan qui contient les arêtes $[AE]$ et $[CG]$.\na) Quelle est la nature de la section $ACGE$ ?\nb) Calculer la valeur exacte de $AC$, puis son arrondi au centième.\nc) La section est-elle un carré ?\nd) Calculer son aire, arrondie au centième.",
+            "$ABCDEFGH$ est un cube d'arête $4$ cm. On le coupe par le plan qui contient les arêtes $[AE]$ et $[CG]$.\na) Quelle est la nature de la section $ACGE$ ?\nb) Calculer la valeur exacte de $AC$.\nc) Donner l'arrondi de $AC$ au centième.\nd) La section est-elle un carré ?\ne) Calculer son aire, arrondie au centième.",
           reponses: [
             { question: "a)", attendu: ["rectangle", "un rectangle"] },
-            { question: "b) exact", attendu: "√(32)" },
-            { question: "b) arr.", attendu: "5,66", tolerance: 0.005 },
-            { question: "c)", attendu: ["non", "faux"] },
-            { question: "d)", attendu: "22,63", tolerance: 0.005 },
+            { question: "b)", attendu: "√(32)" },
+            { question: "c)", attendu: "5,66", tolerance: 0.005 },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "22,63", tolerance: 0.005 },
           ],
           figure: coupe("cube", "diagonale", "le plan contient les arêtes [AE] et [CG]"),
           correction:
-            "a) Les arêtes $[AE]$ et $[CG]$ sont verticales, parallèles et de même longueur $4$ cm. La section $ACGE$ a deux côtés verticaux et deux côtés $[AC]$ et $[EG]$ qui sont les diagonales du fond et du dessus : c'est un RECTANGLE.\nb) $[AC]$ est la diagonale du carré $ABCD$. Le triangle $ABC$ est rectangle en $B$ : $AC^2 = AB^2 + BC^2 = 16 + 16 = 32$. Donc $AC = \\sqrt{32} \\approx 5{,}66$ cm.\nc) Non : ses côtés mesurent $4$ cm et environ $5{,}66$ cm.\nd) L'aire d'un rectangle, c'est longueur × largeur : $4 \\times \\sqrt{32} \\approx 22{,}63$ cm².\n⛔ Le piège : croire que toute section d'un cube est un carré. Parallèlement à une face, oui ; par deux arêtes opposées, c'est un rectangle plus long que haut.\nRéponse : un rectangle de $4$ cm sur $\\sqrt{32} \\approx 5{,}66$ cm, d'aire environ $22{,}63$ cm².",
+            "a) Les arêtes $[AE]$ et $[CG]$ sont verticales, parallèles et de même longueur $4$ cm. La section $ACGE$ a deux côtés verticaux et deux côtés $[AC]$ et $[EG]$ qui sont les diagonales du fond et du dessus : c'est un RECTANGLE.\nb) $[AC]$ est la diagonale du carré $ABCD$. Le triangle $ABC$ est rectangle en $B$ : $AC^2 = AB^2 + BC^2 = 16 + 16 = 32$. Donc $AC = \\sqrt{32}$ cm.\nc) $AC \\approx 5{,}66$ cm.\nd) Non : ses côtés mesurent $4$ cm et environ $5{,}66$ cm.\ne) L'aire d'un rectangle, c'est longueur × largeur : $4 \\times \\sqrt{32} \\approx 22{,}63$ cm².\n⛔ Le piège : croire que toute section d'un cube est un carré. Parallèlement à une face, oui ; par deux arêtes opposées, c'est un rectangle plus long que haut.\nRéponse : un rectangle de $4$ cm sur $\\sqrt{32} \\approx 5{,}66$ cm, d'aire environ $22{,}63$ cm².",
           schema: ensemble(
             triangle(
               { A: [0, 0], B: [4, 0], C: [4, 4] },
@@ -422,15 +422,15 @@ export const exercicesSectionsSolides3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une boîte à chaussures est un pavé droit de $33$ cm de long, $20$ cm de large et $12$ cm de haut. On la coupe par un plan parallèle à la face de $20$ cm sur $12$ cm.\na) Quelle est la nature de la section ? Ses dimensions ?\nb) Calculer la longueur de sa diagonale, arrondie au centième.\nc) Calculer son aire.",
+            "Une boîte à chaussures est un pavé droit de $33$ cm de long, $20$ cm de large et $12$ cm de haut. On la coupe par un plan parallèle à la face de $20$ cm sur $12$ cm.\na) Quelle est la nature de la section ?\nb) Quelles sont les dimensions de la section ?\nc) Calculer la longueur de sa diagonale, arrondie au centième.\nd) Calculer son aire.",
           reponses: [
             { question: "a)", attendu: ["rectangle", "un rectangle"] },
-            { question: "a) dim", attendu: "20 ; 12" },
-            { question: "b)", attendu: "23,32", tolerance: 0.005 },
-            { question: "c)", attendu: "240" },
+            { question: "b)", attendu: "20 ; 12" },
+            { question: "c)", attendu: "23,32", tolerance: 0.005 },
+            { question: "d)", attendu: "240" },
           ],
           correction:
-            "a) Le plan est parallèle à une face : la section est un rectangle identique à cette face, de $20$ cm sur $12$ cm.\nb) La diagonale partage le rectangle en deux triangles rectangles. Par Pythagore : $d^2 = 20^2 + 12^2 = 400 + 144 = 544$. Donc $d = \\sqrt{544} \\approx 23{,}32$ cm.\nc) $20 \\times 12 = 240$ cm².\n⛔ Le piège : écrire $d = 20 + 12 = 32$ cm. Une diagonale est toujours plus courte que la somme des deux côtés : j'additionne les CARRÉS, puis je prends la racine.\nRéponse : un rectangle de $20$ cm sur $12$ cm, de diagonale environ $23{,}32$ cm et d'aire $240$ cm².",
+            "a) Le plan est parallèle à une face : la section est un rectangle identique à cette face.\nb) Elle mesure donc $20$ cm sur $12$ cm.\nc) La diagonale partage le rectangle en deux triangles rectangles. Par Pythagore : $d^2 = 20^2 + 12^2 = 400 + 144 = 544$. Donc $d = \\sqrt{544} \\approx 23{,}32$ cm.\nd) $20 \\times 12 = 240$ cm².\n⛔ Le piège : écrire $d = 20 + 12 = 32$ cm. Une diagonale est toujours plus courte que la somme des deux côtés : j'additionne les CARRÉS, puis je prends la racine.\nRéponse : a) un rectangle ; b) $20$ cm sur $12$ cm ; c) une diagonale d'environ $23{,}32$ cm ; d) une aire de $240$ cm².",
           schema: ensemble(
             coupe("pave_droit", "parallele_face", "le plan est parallèle à une face"),
             rectangles([{ l: 20, h: 12, bas: "20 cm", cote: "12 cm", diag: "≈ 23,32 cm" }]),
@@ -490,18 +490,18 @@ export const exercicesSectionsSolides3e: FicheExercicesData = {
         },
         {
           enonce:
-            "$SABCD$ est une pyramide de hauteur $12$ cm, dont la base $ABCD$ est un carré de $9$ cm de côté. On la coupe par un plan parallèle à la base, situé à $8$ cm AU-DESSUS de la base.\na) À quelle distance du sommet est ce plan ?\nb) Quelle est la nature de la section ? Calculer son côté.\nc) Calculer l'aire de la base et celle de la section. Combien de fois la section est-elle plus petite ?",
+            "$SABCD$ est une pyramide de hauteur $12$ cm, dont la base $ABCD$ est un carré de $9$ cm de côté. On la coupe par un plan parallèle à la base, situé à $8$ cm AU-DESSUS de la base.\na) À quelle distance du sommet est ce plan ?\nb) Quelle est la nature de la section ?\nc) Calculer le côté de la section.\nd) Calculer l'aire de la base et celle de la section.\ne) Combien de fois l'aire de la section est-elle plus petite que celle de la base ?",
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: ["carré", "un carré"] },
-            { question: "b) côté", attendu: "3" },
-            { question: "c) base", attendu: "81" },
-            { question: "c) sect.", attendu: "9" },
-            { question: "c) fois", attendu: "9" },
+            { question: "c)", attendu: "3" },
+            { question: "d) base", attendu: "81" },
+            { question: "d) sect.", attendu: "9" },
+            { question: "e)", attendu: "9" },
           ],
           figure: coupe("pyramide", "parallele_base", "le plan est parallèle à la base"),
           correction:
-            "a) Le sommet est à $12$ cm de la base, le plan à $8$ cm de la base : il est à $12 - 8 = 4$ cm du sommet.\nb) La section est une réduction de la base, donc un carré. $k = 4 \\div 12 = \\dfrac{1}{3}$, et son côté vaut $9 \\times \\dfrac{1}{3} = 3$ cm.\nc) Aire de la base : $9 \\times 9 = 81$ cm². Aire de la section : $3 \\times 3 = 9$ cm². $81 \\div 9 = 9$ : la section est $9$ fois plus petite en aire, alors que son côté n'est que $3$ fois plus petit.\n⛔ Le piège : prendre $k = 8 \\div 12$. Les $8$ cm sont comptés depuis la BASE ; le coefficient se compte depuis le sommet.\nRéponse : à $4$ cm du sommet ; un carré de $3$ cm de côté ; $81$ cm² contre $9$ cm², $9$ fois moins.",
+            "a) Le sommet est à $12$ cm de la base, le plan à $8$ cm de la base : il est à $12 - 8 = 4$ cm du sommet.\nb) La section est une réduction de la base, donc un carré.\nc) $k = 4 \\div 12 = \\dfrac{1}{3}$, et son côté vaut $9 \\times \\dfrac{1}{3} = 3$ cm.\nd) Aire de la base : $9 \\times 9 = 81$ cm². Aire de la section : $3 \\times 3 = 9$ cm².\ne) $81 \\div 9 = 9$ : la section est $9$ fois plus petite en aire, alors que son côté n'est que $3$ fois plus petit.\n⛔ Le piège : prendre $k = 8 \\div 12$. Les $8$ cm sont comptés depuis la BASE ; le coefficient se compte depuis le sommet.\nRéponse : a) à $4$ cm du sommet ; b) un carré ; c) de $3$ cm de côté ; d) $81$ cm² et $9$ cm² ; e) $9$ fois moins.",
           schema: ensemble(
             profil(9, 12, 4, { base: "9 cm", H: "12 cm", h: "4 cm", coupe: "3 cm" }),
             rectangles([
@@ -586,7 +586,7 @@ export const exercicesSectionsSolides3e: FicheExercicesData = {
         {
           titre: "Le parallèle de Paris",
           enonce:
-            "On assimile la Terre à une boule de centre $O$ et de rayon $6\\,371$ km. Le parallèle qui passe par Paris est le bord de la section de la Terre par un plan parallèle à l'équateur, situé à environ $4\\,797$ km du centre.\na) Quelle est la nature de cette section ?\nb) Calculer son rayon, arrondi au kilomètre.\nc) Calculer la longueur du parallèle de Paris, arrondie au kilomètre.\nd) L'équateur est la section par le plan qui passe par $O$. Calculer sa longueur. Pourquoi est-ce le plus long des parallèles ?",
+            "On assimile la Terre à une boule de centre $O$ et de rayon $6\\,371$ km. Le parallèle qui passe par Paris est le bord de la section de la Terre par un plan parallèle à l'équateur, situé à environ $4\\,797$ km du centre.\na) Quelle est la nature de cette section ?\nb) Calculer son rayon, arrondi au kilomètre.\nc) Calculer la longueur du parallèle de Paris, arrondie au kilomètre.\nd) L'équateur est la section par le plan qui passe par $O$. Calculer sa longueur.\ne) Pourquoi l'équateur est-il le plus long des parallèles ?",
           reponses: [
             { question: "a)", attendu: ["disque", "un disque"] },
             { question: "b)", attendu: "4193", tolerance: 0.5 },
@@ -594,7 +594,7 @@ export const exercicesSectionsSolides3e: FicheExercicesData = {
             { question: "d)", attendu: "40030", tolerance: 0.5 },
           ],
           correction:
-            "a) Toute section d'une boule est un disque : ici un disque de centre $H$, sur l'axe des pôles. Le parallèle en est le bord, un cercle.\nb) Dans le triangle $OHM$ rectangle en $H$ : $r^2 = 6\\,371^2 - 4\\,797^2 = 40\\,589\\,641 - 23\\,011\\,209 = 17\\,578\\,432$. Donc $r = \\sqrt{17\\,578\\,432} \\approx 4\\,193$ km.\nc) La longueur d'un cercle est $2 \\times \\pi \\times r$ : $2 \\times \\pi \\times 4\\,192{,}66 \\approx 26\\,343$ km.\nd) Pour l'équateur, $d = 0$ et $r = 6\\,371$ km : $2 \\times \\pi \\times 6\\,371 \\approx 40\\,030$ km. Plus le plan s'éloigne du centre, plus $d$ grandit et plus $r^2 = R^2 - d^2$ diminue : le plan qui passe par le centre donne le plus grand rayon.\n⛔ Le piège : calculer le parallèle de Paris avec $6\\,371$ km. Ce rayon-là n'est que celui de l'équateur.\nRéponse : un disque de rayon environ $4\\,193$ km ; le parallèle de Paris mesure environ $26\\,343$ km, l'équateur $40\\,030$ km.",
+            "a) Toute section d'une boule est un disque : ici un disque de centre $H$, sur l'axe des pôles. Le parallèle en est le bord, un cercle.\nb) Dans le triangle $OHM$ rectangle en $H$ : $r^2 = 6\\,371^2 - 4\\,797^2 = 40\\,589\\,641 - 23\\,011\\,209 = 17\\,578\\,432$. Donc $r = \\sqrt{17\\,578\\,432} \\approx 4\\,193$ km.\nc) La longueur d'un cercle est $2 \\times \\pi \\times r$ : $2 \\times \\pi \\times 4\\,192{,}66 \\approx 26\\,343$ km.\nd) Pour l'équateur, $d = 0$ et $r = 6\\,371$ km : $2 \\times \\pi \\times 6\\,371 \\approx 40\\,030$ km.\ne) Plus le plan s'éloigne du centre, plus $d$ grandit et plus $r^2 = R^2 - d^2$ diminue : le plan qui passe par le centre donne le plus grand rayon.\n⛔ Le piège : calculer le parallèle de Paris avec $6\\,371$ km. Ce rayon-là n'est que celui de l'équateur.\nRéponse : un disque de rayon environ $4\\,193$ km ; le parallèle de Paris mesure environ $26\\,343$ km, l'équateur $40\\,030$ km.",
           schema: ensemble(
             cercleCoupe(6371, 4797, { d: "4 797", r: "≈ 4 193", R: "6 371" }),
             triangle(
@@ -627,15 +627,15 @@ export const exercicesSectionsSolides3e: FicheExercicesData = {
         {
           titre: "La perche dans le conteneur",
           enonce:
-            "L'intérieur d'un conteneur maritime de $20$ pieds est un pavé droit de $5{,}90$ m de long, $2{,}35$ m de large et $2{,}39$ m de haut. Un déménageur veut y ranger une perche rigide de $6{,}5$ m.\na) Peut-il la poser à plat sur le plancher, en diagonale ?\nb) On coupe le conteneur par le plan vertical qui contient deux arêtes verticales opposées. Quelle est la nature de la section ? Donner ses dimensions.\nc) La perche tient-elle en biais dans cette section ?",
+            "L'intérieur d'un conteneur maritime de $20$ pieds est un pavé droit de $5{,}90$ m de long, $2{,}35$ m de large et $2{,}39$ m de haut. Un déménageur veut y ranger une perche rigide de $6{,}5$ m.\na) Peut-il la poser à plat sur le plancher, en diagonale ?\nb) On coupe le conteneur par le plan vertical qui contient deux arêtes verticales opposées. Quelle est la nature de la section ?\nc) Donner les dimensions de cette section.\nd) La perche tient-elle en biais dans cette section ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
             { question: "b)", attendu: ["rectangle", "un rectangle"] },
-            { question: "b) dim", attendu: "6,35 ; 2,39", tolerance: 0.005 },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "6,35 ; 2,39", tolerance: 0.005 },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) La plus grande longueur du plancher est sa diagonale. Par Pythagore : $5{,}90^2 + 2{,}35^2 = 34{,}81 + 5{,}522\\,5 = 40{,}332\\,5$, donc la diagonale mesure $\\sqrt{40{,}332\\,5} \\approx 6{,}35$ m. C'est moins que $6{,}5$ m : la perche ne tient pas à plat.\nb) Les deux arêtes sont verticales, parallèles, de $2{,}39$ m. La section est un RECTANGLE : sa largeur est la diagonale du plancher, environ $6{,}35$ m, sa hauteur $2{,}39$ m.\nc) Dans ce rectangle, la plus grande longueur est sa diagonale : $40{,}332\\,5 + 2{,}39^2 = 40{,}332\\,5 + 5{,}712\\,1 = 46{,}044\\,6$, donc elle mesure $\\sqrt{46{,}044\\,6} \\approx 6{,}79$ m. $6{,}5 < 6{,}79$ : la perche tient en biais.\n⛔ Le piège : arrondir $6{,}35$ trop tôt, ou additionner les longueurs. Je garde $40{,}332\\,5$ exact d'un calcul à l'autre.\nRéponse : non à plat (environ $6{,}35$ m), oui en biais dans la section de $6{,}35$ m sur $2{,}39$ m (environ $6{,}79$ m).",
+            "a) La plus grande longueur du plancher est sa diagonale. Par Pythagore : $5{,}90^2 + 2{,}35^2 = 34{,}81 + 5{,}522\\,5 = 40{,}332\\,5$, donc la diagonale mesure $\\sqrt{40{,}332\\,5} \\approx 6{,}35$ m. C'est moins que $6{,}5$ m : la perche ne tient pas à plat.\nb) Les deux arêtes sont verticales, parallèles, de $2{,}39$ m. La section est un RECTANGLE.\nc) Sa largeur est la diagonale du plancher, environ $6{,}35$ m, sa hauteur $2{,}39$ m.\nd) Dans ce rectangle, la plus grande longueur est sa diagonale : $40{,}332\\,5 + 2{,}39^2 = 40{,}332\\,5 + 5{,}712\\,1 = 46{,}044\\,6$, donc elle mesure $\\sqrt{46{,}044\\,6} \\approx 6{,}79$ m. $6{,}5 < 6{,}79$ : la perche tient en biais.\n⛔ Le piège : arrondir $6{,}35$ trop tôt, ou additionner les longueurs. Je garde $40{,}332\\,5$ exact d'un calcul à l'autre.\nRéponse : non à plat (environ $6{,}35$ m), oui en biais dans la section de $6{,}35$ m sur $2{,}39$ m (environ $6{,}79$ m).",
           schema: ensemble(
             coupe("pave_droit", "diagonale", "le plan contient deux arêtes verticales opposées"),
             triangle(

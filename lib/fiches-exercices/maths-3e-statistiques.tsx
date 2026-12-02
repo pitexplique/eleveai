@@ -71,32 +71,32 @@ export const exercicesStatistiques3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une équipe de football a joué une saison. Le tableau donne le nombre de buts qu'elle a marqués à chaque match.\na) Combien de matchs a-t-elle marqué exactement $1$ but ?\nb) Combien de matchs a-t-elle joués en tout ?\nc) Combien de matchs avec au moins $2$ buts ? Quelle fréquence, en pourcentage ?\nd) Quelle est la fréquence des matchs sans but ?",
+            "Une équipe de football a joué une saison. Le tableau donne le nombre de buts qu'elle a marqués à chaque match.\na) Combien de matchs a-t-elle marqué exactement $1$ but ?\nb) Combien de matchs a-t-elle joués en tout ?\nc) Combien de matchs avec au moins $2$ buts ?\nd) Quelle est la fréquence de ces matchs, en pourcentage ?\ne) Quelle est la fréquence des matchs sans but ?",
           reponses: [
             { question: "a)", attendu: "8" },
             { question: "b)", attendu: "25" },
             { question: "c)", attendu: "13" },
-            { question: "c) %", attendu: "52" },
-            { question: "d)", attendu: ["16%", "0,16"] },
+            { question: "d)", attendu: "52" },
+            { question: "e)", attendu: ["16%", "0,16"] },
           ],
           figure: tableau(["Buts", "0", "1", "2", "3", "4"], ["Matchs", 4, 8, 7, 4, 2]),
           correction:
-            "a) Je lis la colonne « $1$ but » : $8$ matchs.\nb) L'effectif total est la somme de la ligne des effectifs : $4 + 8 + 7 + 4 + 2 = 25$ matchs.\nc) Au moins $2$ buts, c'est $2$, $3$ ou $4$ buts : $7 + 4 + 2 = 13$ matchs. Fréquence : $\\dfrac{13}{25} = 0{,}52$, soit $52$ %.\nd) $\\dfrac{4}{25} = 0{,}16$, soit $16$ %.\n⛔ Le piège : diviser par $5$, le nombre de colonnes. La fréquence se calcule sur l'effectif TOTAL, les $25$ matchs.\nRéponse : $8$ matchs ; $25$ matchs ; $13$ matchs, soit $52$ % ; $16$ % sans but.",
+            "a) Je lis la colonne « $1$ but » : $8$ matchs.\nb) L'effectif total est la somme de la ligne des effectifs : $4 + 8 + 7 + 4 + 2 = 25$ matchs.\nc) Au moins $2$ buts, c'est $2$, $3$ ou $4$ buts : $7 + 4 + 2 = 13$ matchs.\nd) Fréquence : $\\dfrac{13}{25} = 0{,}52$, soit $52$ %.\ne) $\\dfrac{4}{25} = 0{,}16$, soit $16$ %.\n⛔ Le piège : diviser par $5$, le nombre de colonnes. La fréquence se calcule sur l'effectif TOTAL, les $25$ matchs.\nRéponse : a) $8$ matchs ; b) $25$ matchs ; c) $13$ matchs ; d) $52$ % ; e) $16$ % sans but.",
           schema: diagramme("batons", [{ label: "0 but", value: 4 }, { label: "1", value: 8 }, { label: "2", value: 7 }, { label: "3", value: 4 }, { label: "4", value: 2 }], 1),
           micros: ["stat_lire_tableau", "stat_effectif_frequence"],
         },
         {
           enonce:
-            "Le diagramme donne la hauteur de pluie tombée en moyenne chaque mois à Paris (station de Montsouris, normales 1991-2020 de Météo-France, arrondies au millimètre).\na) Quel est le mois le plus pluvieux ? Le plus sec ?\nb) Combien de mois reçoivent plus de $55$ mm ?\nc) Quelle hauteur de pluie tombe en juillet ?",
+            "Le diagramme donne la hauteur de pluie tombée en moyenne chaque mois à Paris (station de Montsouris, normales 1991-2020 de Météo-France, arrondies au millimètre).\na) Quel est le mois le plus pluvieux ?\nb) Quel est le mois le plus sec ?\nc) Combien de mois reçoivent plus de $55$ mm ?\nd) Quelle hauteur de pluie tombe en juillet ?",
           reponses: [
-            { question: "a) pluv.", attendu: "mai" },
-            { question: "a) sec", attendu: "février" },
-            { question: "b)", attendu: "4" },
-            { question: "c)", attendu: "59" },
+            { question: "a)", attendu: "mai" },
+            { question: "b)", attendu: "février" },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: "59" },
           ],
           figure: diagramme("barres", [{ label: "Jan", value: 48 }, { label: "Fév", value: 42 }, { label: "Mar", value: 45 }, { label: "Avr", value: 46 }, { label: "Mai", value: 69 }, { label: "Jun", value: 51 }, { label: "Jul", value: 59 }, { label: "Aoû", value: 58 }, { label: "Sep", value: 45 }, { label: "Oct", value: 55 }, { label: "Nov", value: 54 }, { label: "Déc", value: 62 }]),
           correction:
-            "a) Je cherche la barre la plus haute : mai, avec $69$ mm. La plus basse : février, avec $42$ mm.\nb) Je passe les barres en revue et je garde celles qui dépassent $55$ : mai ($69$), juillet ($59$), août ($58$) et décembre ($62$). Cela fait $4$ mois.\nc) Je lis le haut de la barre de juillet : $59$ mm.\n⛔ Le piège au b) : compter octobre. Il reçoit $55$ mm tout juste, et « plus de $55$ » exclut $55$.\n⭐ Surprise : à Paris, le mois le plus sec n'est pas en été, c'est février.\nRéponse : mai ($69$ mm) et février ($42$ mm) ; $4$ mois ; $59$ mm.",
+            "a) Je cherche la barre la plus haute : mai, avec $69$ mm.\nb) Je cherche la barre la plus basse : février, avec $42$ mm.\nc) Je passe les barres en revue et je garde celles qui dépassent $55$ : mai ($69$), juillet ($59$), août ($58$) et décembre ($62$). Cela fait $4$ mois.\nd) Je lis le haut de la barre de juillet : $59$ mm.\n⛔ Le piège au c) : compter octobre. Il reçoit $55$ mm tout juste, et « plus de $55$ » exclut $55$.\n⭐ Surprise : à Paris, le mois le plus sec n'est pas en été, c'est février.\nRéponse : a) mai ($69$ mm) ; b) février ($42$ mm) ; c) $4$ mois ; d) $59$ mm.",
           schema: diagramme("barres", [{ label: "Jan", value: 48 }, { label: "Fév", value: 42 }, { label: "Mar", value: 45 }, { label: "Avr", value: 46 }, { label: "Mai", value: 69 }, { label: "Jun", value: 51 }, { label: "Jul", value: 59 }, { label: "Aoû", value: 58 }, { label: "Sep", value: 45 }, { label: "Oct", value: 55 }, { label: "Nov", value: 54 }, { label: "Déc", value: 62 }], 4),
           micros: ["stat_lire_graphique"],
         },
@@ -200,31 +200,31 @@ export const exercicesStatistiques3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Reprendre les hauteurs de pluie de Paris de l'exercice 2, en mm, de janvier à décembre : $48$, $42$, $45$, $46$, $69$, $51$, $59$, $58$, $45$, $55$, $54$, $62$.\na) Calculer la hauteur de pluie sur l'année, puis la moyenne par mois, au dixième.\nb) Déterminer la médiane.\nc) Moyenne et médiane sont-elles proches ? Qu'est-ce que cela dit de la série ?",
+            "Reprendre les hauteurs de pluie de Paris de l'exercice 2, en mm, de janvier à décembre : $48$, $42$, $45$, $46$, $69$, $51$, $59$, $58$, $45$, $55$, $54$, $62$.\na) Calculer la hauteur de pluie sur l'année.\nb) Calculer la moyenne par mois, au dixième.\nc) Déterminer la médiane.\nd) Moyenne et médiane sont-elles proches ?\ne) Qu'est-ce que cela dit de la série ?",
           reponses: [
-            { question: "a) total", attendu: "634", unite: "mm" },
-            { question: "a) moy.", attendu: "52,8", tolerance: 0.05, unite: "mm" },
-            { question: "b)", attendu: "52,5", unite: "mm" },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "634", unite: "mm" },
+            { question: "b)", attendu: "52,8", tolerance: 0.05, unite: "mm" },
+            { question: "c)", attendu: "52,5", unite: "mm" },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Total : $48 + 42 + 45 + 46 + 69 + 51 + 59 + 58 + 45 + 55 + 54 + 62 = 634$ mm. Moyenne : $\\dfrac{634}{12} \\approx 52{,}8$ mm par mois.\nb) Je range : $42$, $45$, $45$, $46$, $48$, $51$, $54$, $55$, $58$, $59$, $62$, $69$. $12$ valeurs, un nombre pair : la médiane est la moyenne des $6^e$ et $7^e$ valeurs, $\\dfrac{51 + 54}{2} = 52{,}5$ mm.\nc) $52{,}8$ et $52{,}5$ sont très proches : aucun mois n'est extrême, la pluie est bien répartie sur l'année. Ici, moyenne et médiane racontent la même histoire.\n⛔ Le piège au b) : prendre la $6^e$ valeur seule, $51$. Avec $12$ valeurs, il y a DEUX valeurs centrales.\nRéponse : $634$ mm par an, environ $52{,}8$ mm par mois en moyenne, médiane $52{,}5$ mm.",
+            "a) Total : $48 + 42 + 45 + 46 + 69 + 51 + 59 + 58 + 45 + 55 + 54 + 62 = 634$ mm.\nb) Moyenne : $\\dfrac{634}{12} \\approx 52{,}8$ mm par mois.\nc) Je range : $42$, $45$, $45$, $46$, $48$, $51$, $54$, $55$, $58$, $59$, $62$, $69$. $12$ valeurs, un nombre pair : la médiane est la moyenne des $6^e$ et $7^e$ valeurs, $\\dfrac{51 + 54}{2} = 52{,}5$ mm.\nd) $52{,}8$ et $52{,}5$ sont très proches.\ne) Aucun mois n'est extrême, la pluie est bien répartie sur l'année. Ici, moyenne et médiane racontent la même histoire.\n⛔ Le piège au c) : prendre la $6^e$ valeur seule, $51$. Avec $12$ valeurs, il y a DEUX valeurs centrales.\nRéponse : a) $634$ mm par an ; b) environ $52{,}8$ mm par mois en moyenne ; c) médiane $52{,}5$ mm ; d) oui ; e) la pluie est bien répartie sur l'année.",
           schema: diagramme("barres", [{ label: "Fév", value: 42 }, { label: "Mar", value: 45 }, { label: "Sep", value: 45 }, { label: "Avr", value: 46 }, { label: "Jan", value: 48 }, { label: "Jun", value: 51 }, { label: "Nov", value: 54 }, { label: "Oct", value: 55 }, { label: "Aoû", value: 58 }, { label: "Jul", value: 59 }, { label: "Déc", value: 62 }, { label: "Mai", value: 69 }, { label: "Méd.", value: 52.5 }], 12),
           micros: ["stat_moyenne", "stat_mediane", "stat_interpreter"],
         },
         {
           enonce:
-            "Le diagramme donne le nombre de livres lus pendant l'été par les élèves d'une classe.\na) Combien d'élèves ont lu exactement $2$ livres ? Combien d'élèves compte la classe ?\nb) Calculer le nombre moyen de livres lus.\nc) Déterminer la médiane.\nd) Quelle est la fréquence des élèves qui ont lu au moins $3$ livres ?",
+            "Le diagramme donne le nombre de livres lus pendant l'été par les élèves d'une classe.\na) Combien d'élèves ont lu exactement $2$ livres ?\nb) Combien d'élèves compte la classe ?\nc) Calculer le nombre moyen de livres lus.\nd) Déterminer la médiane.\ne) Quelle est la fréquence des élèves qui ont lu au moins $3$ livres ?",
           reponses: [
-            { question: "a) 2", attendu: "8" },
-            { question: "a) total", attendu: "30" },
-            { question: "b)", attendu: "1,9" },
-            { question: "c)", attendu: "2" },
-            { question: "d)", attendu: ["30%", "0,3"] },
+            { question: "a)", attendu: "8" },
+            { question: "b)", attendu: "30" },
+            { question: "c)", attendu: "1,9" },
+            { question: "d)", attendu: "2" },
+            { question: "e)", attendu: ["30%", "0,3"] },
           ],
           figure: diagramme("batons", [{ label: "0 livre", value: 4 }, { label: "1", value: 9 }, { label: "2", value: 8 }, { label: "3", value: 5 }, { label: "4", value: 3 }, { label: "5", value: 1 }]),
           correction:
-            "a) Je lis le haut du bâton « $2$ » : $8$ élèves. Effectif total : $4 + 9 + 8 + 5 + 3 + 1 = 30$ élèves.\nb) Chaque valeur compte autant de fois que son effectif : $0 \\times 4 + 1 \\times 9 + 2 \\times 8 + 3 \\times 5 + 4 \\times 3 + 5 \\times 1 = 0 + 9 + 16 + 15 + 12 + 5 = 57$, et $\\dfrac{57}{30} = 1{,}9$ livre.\nc) $30$ valeurs : la médiane est la moyenne des $15^e$ et $16^e$. J'additionne les effectifs au fur et à mesure : $4$, $13$, $21$… Les rangs $14$ à $21$ ont lu $2$ livres : la $15^e$ et la $16^e$ valeur valent $2$, donc la médiane est $2$.\nd) Au moins $3$ livres : $5 + 3 + 1 = 9$ élèves, et $\\dfrac{9}{30} = 0{,}3$, soit $30$ %.\n⛔ Le piège au c) : prendre la valeur du plus haut bâton, $1$, ou le milieu de l'axe. La médiane se cherche dans les RANGS, avec les effectifs cumulés.\nRéponse : $8$ élèves sur $30$ ; $1{,}9$ livre en moyenne ; médiane $2$ ; $30$ %.",
+            "a) Je lis le haut du bâton « $2$ » : $8$ élèves.\nb) Effectif total : $4 + 9 + 8 + 5 + 3 + 1 = 30$ élèves.\nc) Chaque valeur compte autant de fois que son effectif : $0 \\times 4 + 1 \\times 9 + 2 \\times 8 + 3 \\times 5 + 4 \\times 3 + 5 \\times 1 = 0 + 9 + 16 + 15 + 12 + 5 = 57$, et $\\dfrac{57}{30} = 1{,}9$ livre.\nd) $30$ valeurs : la médiane est la moyenne des $15^e$ et $16^e$. J'additionne les effectifs au fur et à mesure : $4$, $13$, $21$… Les rangs $14$ à $21$ ont lu $2$ livres : la $15^e$ et la $16^e$ valeur valent $2$, donc la médiane est $2$.\ne) Au moins $3$ livres : $5 + 3 + 1 = 9$ élèves, et $\\dfrac{9}{30} = 0{,}3$, soit $30$ %.\n⛔ Le piège au d) : prendre la valeur du plus haut bâton, $1$, ou le milieu de l'axe. La médiane se cherche dans les RANGS, avec les effectifs cumulés.\nRéponse : a) $8$ élèves ; b) $30$ élèves ; c) $1{,}9$ livre en moyenne ; d) médiane $2$ ; e) $30$ %.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {tableau(["Livres", "0", "1", "2", "3", "4", "5"], ["Effectif cumulé", 4, 13, 21, 26, 29, 30])}
@@ -235,7 +235,7 @@ export const exercicesStatistiques3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Deux basketteuses ont joué les cinq mêmes matchs. Points marqués :\nInès : $14$, $16$, $15$, $17$, $13$ ;\nMaya : $5$, $28$, $9$, $25$, $8$.\na) Calculer la moyenne de chacune.\nb) Calculer l'étendue de chacune.\nc) L'entraîneuse cherche une joueuse sur qui compter à chaque match. Laquelle choisir ? Justifier.",
+            "Deux basketteuses ont joué les cinq mêmes matchs. Points marqués :\nInès : $14$, $16$, $15$, $17$, $13$ ;\nMaya : $5$, $28$, $9$, $25$, $8$.\na) Calculer la moyenne de chacune.\nb) Calculer l'étendue de chacune.\nc) L'entraîneuse cherche une joueuse sur qui compter à chaque match. Laquelle choisir ?\nd) Justifier ce choix.",
           reponses: [
             { question: "a) Inès", attendu: "15" },
             { question: "a) Maya", attendu: "15" },
@@ -244,7 +244,7 @@ export const exercicesStatistiques3e: FicheExercicesData = {
             { question: "c)", attendu: "Inès" },
           ],
           correction:
-            "a) Inès : $\\dfrac{14 + 16 + 15 + 17 + 13}{5} = \\dfrac{75}{5} = 15$. Maya : $\\dfrac{5 + 28 + 9 + 25 + 8}{5} = \\dfrac{75}{5} = 15$. La même moyenne.\nb) Inès : $17 - 13 = 4$ points. Maya : $28 - 5 = 23$ points.\nc) La moyenne ne les distingue pas ; l'étendue, si. Les scores d'Inès sont serrés entre $13$ et $17$ ; ceux de Maya vont de $5$ à $28$. Pour compter sur une joueuse à CHAQUE match, je choisis Inès, la plus régulière.\n⭐ Maya reste utile : elle peut faire un très gros match. Mais on ne sait jamais lequel.\n⛔ Le piège : conclure « elles se valent » en ne regardant que la moyenne.\nRéponse : même moyenne, $15$ points ; étendues $4$ et $23$ ; je choisis Inès.",
+            "a) Inès : $\\dfrac{14 + 16 + 15 + 17 + 13}{5} = \\dfrac{75}{5} = 15$. Maya : $\\dfrac{5 + 28 + 9 + 25 + 8}{5} = \\dfrac{75}{5} = 15$. La même moyenne.\nb) Inès : $17 - 13 = 4$ points. Maya : $28 - 5 = 23$ points.\nc) Je choisis Inès.\nd) La moyenne ne les distingue pas ; l'étendue, si. Les scores d'Inès sont serrés entre $13$ et $17$ ; ceux de Maya vont de $5$ à $28$. Pour compter sur une joueuse à CHAQUE match, il faut la plus régulière : Inès.\n⭐ Maya reste utile : elle peut faire un très gros match. Mais on ne sait jamais lequel.\n⛔ Le piège : conclure « elles se valent » en ne regardant que la moyenne.\nRéponse : a) même moyenne, $15$ points ; b) étendues $4$ et $23$ ; c) je choisis Inès ; d) c'est la plus régulière.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {diagramme("barres", [{ label: "Inès 1", value: 14 }, { label: "2", value: 16 }, { label: "3", value: 15 }, { label: "4", value: 17 }, { label: "5", value: 13 }, { label: "Moy.", value: 15 }], 5)}
@@ -265,16 +265,16 @@ export const exercicesStatistiques3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Pendant dix jours d'août, une station météo relève la pluie tombée chaque jour, en mm : $0$, $2$, $0$, $1$, $3$, $0$, $85$, $2$, $1$, $0$. Le septième jour, un orage a éclaté.\na) Calculer la moyenne et la médiane.\nb) Combien de jours ont reçu plus que la moyenne ?\nc) Quel indicateur décrit le mieux « une journée ordinaire » ? Lequel permet de retrouver la quantité d'eau tombée en tout ?",
+            "Pendant dix jours d'août, une station météo relève la pluie tombée chaque jour, en mm : $0$, $2$, $0$, $1$, $3$, $0$, $85$, $2$, $1$, $0$. Le septième jour, un orage a éclaté.\na) Calculer la moyenne et la médiane.\nb) Combien de jours ont reçu plus que la moyenne ?\nc) Quel indicateur décrit le mieux « une journée ordinaire » ?\nd) Quel indicateur permet de retrouver la quantité d'eau tombée en tout ?",
           reponses: [
             { question: "a) moy.", attendu: "9,4", unite: "mm" },
             { question: "a) méd.", attendu: "1", unite: "mm" },
             { question: "b)", attendu: "1" },
-            { question: "c) jour", attendu: ["médiane", "la médiane"] },
-            { question: "c) total", attendu: ["moyenne", "la moyenne"] },
+            { question: "c)", attendu: ["médiane", "la médiane"] },
+            { question: "d)", attendu: ["moyenne", "la moyenne"] },
           ],
           correction:
-            "a) Somme : $0 + 2 + 0 + 1 + 3 + 0 + 85 + 2 + 1 + 0 = 94$ mm. Moyenne : $\\dfrac{94}{10} = 9{,}4$ mm.\nJe range : $0$, $0$, $0$, $0$, $1$, $1$, $2$, $2$, $3$, $85$. $10$ valeurs : la médiane est la moyenne des $5^e$ et $6^e$, $\\dfrac{1 + 1}{2} = 1$ mm.\nb) Un seul jour dépasse $9{,}4$ mm : le jour de l'orage. Les neuf autres sont en dessous.\nc) Une journée ordinaire : la MÉDIANE, $1$ mm. L'orage tire la moyenne vers le haut, pas la médiane, qui ne regarde que les rangs.\nLe total d'eau, lui, se retrouve avec la MOYENNE : $9{,}4 \\times 10 = 94$ mm, comme si l'eau était répartie également sur les dix jours.\n⛔ Le piège : dire « il a plu environ $9$ mm par jour ». Aucun jour n'a ressemblé à ça.\nRéponse : moyenne $9{,}4$ mm, médiane $1$ mm ; un seul jour au-dessus de la moyenne.",
+            "a) Somme : $0 + 2 + 0 + 1 + 3 + 0 + 85 + 2 + 1 + 0 = 94$ mm. Moyenne : $\\dfrac{94}{10} = 9{,}4$ mm.\nJe range : $0$, $0$, $0$, $0$, $1$, $1$, $2$, $2$, $3$, $85$. $10$ valeurs : la médiane est la moyenne des $5^e$ et $6^e$, $\\dfrac{1 + 1}{2} = 1$ mm.\nb) Un seul jour dépasse $9{,}4$ mm : le jour de l'orage. Les neuf autres sont en dessous.\nc) Une journée ordinaire : la MÉDIANE, $1$ mm. L'orage tire la moyenne vers le haut, pas la médiane, qui ne regarde que les rangs.\nd) Le total d'eau, lui, se retrouve avec la MOYENNE : $9{,}4 \\times 10 = 94$ mm, comme si l'eau était répartie également sur les dix jours.\n⛔ Le piège : dire « il a plu environ $9$ mm par jour ». Aucun jour n'a ressemblé à ça.\nRéponse : a) moyenne $9{,}4$ mm, médiane $1$ mm ; b) un seul jour au-dessus de la moyenne ; c) la médiane ; d) la moyenne.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {diagramme("barres", [{ label: "J1", value: 0 }, { label: "J2", value: 2 }, { label: "J3", value: 0 }, { label: "J4", value: 1 }, { label: "J5", value: 3 }, { label: "J6", value: 0 }, { label: "J7", value: 85 }, { label: "J8", value: 2 }, { label: "J9", value: 1 }, { label: "J10", value: 0 }], 6)}
@@ -356,18 +356,20 @@ export const exercicesStatistiques3e: FicheExercicesData = {
         {
           titre: "Le salaire « moyen » de l'entreprise",
           enonce:
-            "Une entreprise affiche dans un tableur les salaires mensuels nets de ses $20$ personnes, dont deux dirigeants.\na) Vérifier l'effectif total.\nb) Calculer le salaire moyen.\nc) Déterminer le salaire médian.\nd) Combien de personnes gagnent moins que le salaire moyen ?\ne) Une annonce d'embauche affiche le salaire moyen. Est-ce faux ? Est-ce honnête ? Quel nombre serait plus parlant ?\nf) Les deux dirigeants s'augmentent de $1\\,000$ € chacun. Que deviennent la moyenne et la médiane ?",
+            "Une entreprise affiche dans un tableur les salaires mensuels nets de ses $20$ personnes, dont deux dirigeants.\na) Vérifier l'effectif total.\nb) Calculer le salaire moyen.\nc) Déterminer le salaire médian.\nd) Combien de personnes gagnent moins que le salaire moyen ?\ne) Une annonce d'embauche affiche le salaire moyen. Est-ce faux ?\nf) Est-ce honnête d'afficher ce salaire moyen ?\ng) Quel nombre serait plus parlant ?\nh) Les deux dirigeants s'augmentent de $1\\,000$ € chacun. Que deviennent la moyenne et la médiane ?",
           reponses: [
             { question: "a)", attendu: "20" },
             { question: "b)", attendu: "2640" },
             { question: "c)", attendu: "2050" },
             { question: "d)", attendu: "16" },
-            { question: "f) moy.", attendu: "2740" },
-            { question: "f) méd.", attendu: "2050" },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "g)", attendu: ["médiane", "la médiane", "salaire médian", "le salaire médian", "2050"] },
+            { question: "h) moy.", attendu: "2740" },
+            { question: "h) méd.", attendu: "2050" },
           ],
           figure: tableau(["Salaire net (€)", "1 900", "2 200", "2 800", "7 500"], ["Effectif", 10, 6, 2, 2]),
           correction:
-            "a) $10 + 6 + 2 + 2 = 20$ personnes.\nb) Chaque salaire compte autant de fois que son effectif : $1\\,900 \\times 10 + 2\\,200 \\times 6 + 2\\,800 \\times 2 + 7\\,500 \\times 2 = 19\\,000 + 13\\,200 + 5\\,600 + 15\\,000 = 52\\,800$ €. Moyenne : $\\dfrac{52\\,800}{20} = 2\\,640$ €.\nc) $20$ salaires, un nombre pair : la médiane est la moyenne des $10^e$ et $11^e$. Rangs $1$ à $10$ : $1\\,900$ € ; rangs $11$ à $16$ : $2\\,200$ €. Médiane : $\\dfrac{1\\,900 + 2\\,200}{2} = 2\\,050$ €.\nd) $10 + 6 = 16$ personnes sur $20$ gagnent moins que $2\\,640$ €, soit $80$ %.\ne) Ce n'est pas faux : la moyenne vaut bien $2\\,640$ €. Mais quatre personnes sur cinq gagnent moins ; ce sont les deux dirigeants qui tirent la moyenne. Le salaire médian, $2\\,050$ €, dit mieux ce que gagne un salarié ordinaire.\nf) Le total augmente de $2\\,000$ € : la moyenne devient $\\dfrac{54\\,800}{20} = 2\\,740$ €. La médiane ne regarde que les rangs $10$ et $11$ : elle reste $2\\,050$ €.\n⛔ Le piège au b) : la moyenne des quatre salaires du tableau, $\\dfrac{1\\,900 + 2\\,200 + 2\\,800 + 7\\,500}{4} = 3\\,600$ €, comme s'il y avait autant de dirigeants que d'employés.\nRéponse : moyenne $2\\,640$ €, médiane $2\\,050$ € ; l'augmentation des dirigeants ajoute $100$ € à la moyenne et rien à la médiane.",
+            "a) $10 + 6 + 2 + 2 = 20$ personnes.\nb) Chaque salaire compte autant de fois que son effectif : $1\\,900 \\times 10 + 2\\,200 \\times 6 + 2\\,800 \\times 2 + 7\\,500 \\times 2 = 19\\,000 + 13\\,200 + 5\\,600 + 15\\,000 = 52\\,800$ €. Moyenne : $\\dfrac{52\\,800}{20} = 2\\,640$ €.\nc) $20$ salaires, un nombre pair : la médiane est la moyenne des $10^e$ et $11^e$. Rangs $1$ à $10$ : $1\\,900$ € ; rangs $11$ à $16$ : $2\\,200$ €. Médiane : $\\dfrac{1\\,900 + 2\\,200}{2} = 2\\,050$ €.\nd) $10 + 6 = 16$ personnes sur $20$ gagnent moins que $2\\,640$ €, soit $80$ %.\ne) Ce n'est pas faux : la moyenne vaut bien $2\\,640$ €.\nf) Ce n'est pas très honnête : quatre personnes sur cinq gagnent moins ; ce sont les deux dirigeants qui tirent la moyenne.\ng) Le salaire médian, $2\\,050$ €, dit mieux ce que gagne un salarié ordinaire.\nh) Le total augmente de $2\\,000$ € : la moyenne devient $\\dfrac{54\\,800}{20} = 2\\,740$ €. La médiane ne regarde que les rangs $10$ et $11$ : elle reste $2\\,050$ €.\n⛔ Le piège au b) : la moyenne des quatre salaires du tableau, $\\dfrac{1\\,900 + 2\\,200 + 2\\,800 + 7\\,500}{4} = 3\\,600$ €, comme s'il y avait autant de dirigeants que d'employés.\nRéponse : b) moyenne $2\\,640$ € ; c) médiane $2\\,050$ € ; e) non ; f) pas vraiment ; g) le salaire médian ; h) l'augmentation des dirigeants ajoute $100$ € à la moyenne et rien à la médiane.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {tableau(["Salaire net (€)", "1 900", "2 200", "2 800", "7 500"], ["Salaire × effectif", "19 000", "13 200", "5 600", "15 000"])}
@@ -379,12 +381,12 @@ export const exercicesStatistiques3e: FicheExercicesData = {
         {
           titre: "Le portrait-robot",
           enonce:
-            "On cherche cinq notes, des nombres entiers entre $0$ et $20$.\na) Trouver cinq notes dont la moyenne est $12$, la médiane $14$ et l'étendue $10$.\nb) Est-ce possible avec une moyenne de $12$, une médiane de $14$ et une étendue de $4$ ? Justifier.",
+            "On cherche cinq notes, des nombres entiers entre $0$ et $20$.\na) Trouver cinq notes dont la moyenne est $12$, la médiane $14$ et l'étendue $10$.\nb) Est-ce possible avec une moyenne de $12$, une médiane de $14$ et une étendue de $4$ ?\nc) Justifier la réponse.",
           reponses: [
             { question: "b)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Je traduis chaque contrainte. Moyenne $12$ sur $5$ notes : un total de $12 \\times 5 = 60$. Médiane $14$ : la $3^e$ note rangée vaut $14$. Étendue $10$ : la plus grande note dépasse la plus petite de $10$.\nJ'essaie une plus petite note de $6$, donc une plus grande de $16$ : $6$, ?, $14$, ?, $16$. Il reste $60 - 6 - 14 - 16 = 24$ pour les deux notes manquantes, l'une entre $6$ et $14$, l'autre entre $14$ et $16$ : $10$ et $14$ conviennent.\nUne solution : $6$, $10$, $14$, $14$, $16$. Je vérifie : $6 + 10 + 14 + 14 + 16 = 60$, médiane $14$, étendue $16 - 6 = 10$.\nb) Non. La médiane est $14$, donc la plus grande note vaut au moins $14$, et avec une étendue de $4$ la plus petite vaut au moins $14 - 4 = 10$. Les deux notes du bas valent donc au moins $10$, les trois du haut au moins $14$ : le total vaut au moins $10 + 10 + 14 + 14 + 14 = 62$, plus que $60$.\n⛔ Le piège : chercher au hasard. Je pars des contraintes : le total d'abord, puis la note du milieu, puis les extrêmes.\nRéponse : par exemple $6$, $10$, $14$, $14$, $16$ ; au b), c'est impossible.",
+            "a) Je traduis chaque contrainte. Moyenne $12$ sur $5$ notes : un total de $12 \\times 5 = 60$. Médiane $14$ : la $3^e$ note rangée vaut $14$. Étendue $10$ : la plus grande note dépasse la plus petite de $10$.\nJ'essaie une plus petite note de $6$, donc une plus grande de $16$ : $6$, ?, $14$, ?, $16$. Il reste $60 - 6 - 14 - 16 = 24$ pour les deux notes manquantes, l'une entre $6$ et $14$, l'autre entre $14$ et $16$ : $10$ et $14$ conviennent.\nUne solution : $6$, $10$, $14$, $14$, $16$. Je vérifie : $6 + 10 + 14 + 14 + 16 = 60$, médiane $14$, étendue $16 - 6 = 10$.\nb) Non.\nc) La médiane est $14$, donc la plus grande note vaut au moins $14$, et avec une étendue de $4$ la plus petite vaut au moins $14 - 4 = 10$. Les deux notes du bas valent donc au moins $10$, les trois du haut au moins $14$ : le total vaut au moins $10 + 10 + 14 + 14 + 14 = 62$, plus que $60$.\n⛔ Le piège : chercher au hasard. Je pars des contraintes : le total d'abord, puis la note du milieu, puis les extrêmes.\nRéponse : a) par exemple $6$, $10$, $14$, $14$, $16$ ; b) c'est impossible ; c) le total vaudrait au moins $62$, plus que $60$.",
           schema: diagramme("barres", [{ label: "N1", value: 6 }, { label: "N2", value: 10 }, { label: "N3", value: 14 }, { label: "N4", value: 14 }, { label: "N5", value: 16 }, { label: "Moy.", value: 12 }], 2),
           micros: ["stat_moyenne", "stat_mediane", "stat_etendue", "stat_defi"],
         },

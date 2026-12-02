@@ -410,16 +410,16 @@ export const exercicesRelatifNombre5e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Voici les températures relevées à 8 h pendant une semaine de février, dans une ville de l'est de la France.\na) Quel jour a-t-il fait le plus froid ? Le plus chaud ?\nb) Quels jours la température était-elle en dessous de zéro ?\nc) Range les cinq températures dans l'ordre décroissant.",
+            "Voici les températures relevées à 8 h pendant une semaine de février, dans une ville de l'est de la France.\na) Quel jour a-t-il fait le plus froid ?\nb) Quel jour a-t-il fait le plus chaud ?\nc) Quels jours la température était-elle en dessous de zéro ?\nd) Range les cinq températures dans l'ordre décroissant.",
           reponses: [
-            { question: "a) froid", attendu: ["mercredi"] },
-            { question: "a) chaud", attendu: ["mardi"] },
-            { question: "b)", attendu: "lundi ; mercredi ; vendredi" },
-            { question: "c)", attendu: ["2 > 0 > -1,5 > -3 > -6", "2 ; 0 ; -1,5 ; -3 ; -6"], exact: true },
+            { question: "a)", attendu: ["mercredi"] },
+            { question: "b)", attendu: ["mardi"] },
+            { question: "c)", attendu: "lundi ; mercredi ; vendredi" },
+            { question: "d)", attendu: ["2 > 0 > -1,5 > -3 > -6", "2 ; 0 ; -1,5 ; -3 ; -6"], exact: true },
           ],
           figure: tableau(["jour", "lun.", "mar.", "mer.", "jeu.", "ven."], ["°C", -3, 2, -6, 0, -1.5], true),
           correction:
-            "Je place les cinq températures sur un axe vertical, comme un thermomètre : plus c'est haut, plus il fait chaud.\na) La plus basse est $-6$ °C : le mercredi est le jour le plus froid. La plus haute est $2$ °C : le mardi est le plus chaud.\nb) En dessous de zéro, ce sont les négatifs : lundi ($-3$ °C), mercredi ($-6$ °C) et vendredi ($-1{,}5$ °C). Jeudi, à $0$ °C, il ne faisait ni au-dessus ni en dessous de zéro.\nc) Décroissant : du plus grand au plus petit, du haut vers le bas du thermomètre.\n⛔ Le piège : écrire $-1{,}5$ avant $0$. Zéro est plus grand que tous les négatifs.\nRéponse : $2 > 0 > -1{,}5 > -3 > -6$.",
+            "Je place les cinq températures sur un axe vertical, comme un thermomètre : plus c'est haut, plus il fait chaud.\na) La plus basse est $-6$ °C : le mercredi est le jour le plus froid.\nb) La plus haute est $2$ °C : le mardi est le plus chaud.\nc) En dessous de zéro, ce sont les négatifs : lundi ($-3$ °C), mercredi ($-6$ °C) et vendredi ($-1{,}5$ °C). Jeudi, à $0$ °C, il ne faisait ni au-dessus ni en dessous de zéro.\nd) Décroissant : du plus grand au plus petit, du haut vers le bas du thermomètre.\n⛔ Le piège : écrire $-1{,}5$ avant $0$. Zéro est plus grand que tous les négatifs.\nRéponse : a) le mercredi ; b) le mardi ; c) lundi, mercredi et vendredi ; d) $2 > 0 > -1{,}5 > -3 > -6$.",
           schema: axeVertical(-7, 3, 1, [
             { value: 2, label: "mar. 2" },
             { value: 0, label: "jeu. 0", color: NOIR },
@@ -601,15 +601,15 @@ export const exercicesRelatifNombre5e: FicheExercicesData = {
         {
           titre: "L'ascenseur",
           enonce:
-            "Dans un immeuble, les étages vont du troisième sous-sol, l'étage $-3$, au huitième étage, l'étage $+8$. Le rez-de-chaussée est l'étage $0$.\nSamir prend l'ascenseur au deuxième sous-sol. Il monte de $6$ étages, puis il redescend de $7$ étages.\na) À quel étage arrive-t-il après la montée ? Et à la fin ?\nb) Son amie Inès habite à l'étage opposé à l'étage de départ de Samir. Quel est cet étage ?\nc) À la fin, qui est le plus loin du rez-de-chaussée : Samir ou Inès ?",
+            "Dans un immeuble, les étages vont du troisième sous-sol, l'étage $-3$, au huitième étage, l'étage $+8$. Le rez-de-chaussée est l'étage $0$.\nSamir prend l'ascenseur au deuxième sous-sol. Il monte de $6$ étages, puis il redescend de $7$ étages.\na) À quel étage arrive-t-il après la montée ?\nb) À quel étage arrive-t-il à la fin ?\nc) Son amie Inès habite à l'étage opposé à l'étage de départ de Samir. Quel est cet étage ?\nd) À la fin, qui est le plus loin du rez-de-chaussée : Samir ou Inès ?",
           reponses: [
-            { question: "a) mont.", attendu: "4" },
-            { question: "a) fin", attendu: "-3" },
-            { question: "b)", attendu: "2" },
-            { question: "c)", attendu: ["Samir"] },
+            { question: "a)", attendu: "4" },
+            { question: "b)", attendu: "-3" },
+            { question: "c)", attendu: "2" },
+            { question: "d)", attendu: ["Samir"] },
           ],
           correction:
-            "a) Je compte les étages un par un sur l'axe, sans oublier le rez-de-chaussée.\nDépart : $-2$. Six étages vers le haut : $-1$, $0$, $1$, $2$, $3$, $4$. Après la montée, Samir est au quatrième étage, l'étage $4$.\nSept étages vers le bas depuis $4$ : $3$, $2$, $1$, $0$, $-1$, $-2$, $-3$. À la fin, il est au troisième sous-sol, l'étage $-3$.\nb) L'opposé de $-2$ est $2$ : Inès habite au deuxième étage.\nc) Samir est à $3$ étages du rez-de-chaussée, Inès à $2$ étages. Samir est le plus loin.\n⛔ Le piège : oublier le rez-de-chaussée en comptant, et arriver au troisième étage au lieu du quatrième. L'étage $0$ est un étage comme les autres.",
+            "a) Je compte les étages un par un sur l'axe, sans oublier le rez-de-chaussée.\nDépart : $-2$. Six étages vers le haut : $-1$, $0$, $1$, $2$, $3$, $4$. Après la montée, Samir est au quatrième étage, l'étage $4$.\nb) Sept étages vers le bas depuis $4$ : $3$, $2$, $1$, $0$, $-1$, $-2$, $-3$. À la fin, il est au troisième sous-sol, l'étage $-3$.\nc) L'opposé de $-2$ est $2$ : Inès habite au deuxième étage.\nd) Samir est à $3$ étages du rez-de-chaussée, Inès à $2$ étages. Samir est le plus loin.\n⛔ Le piège : oublier le rez-de-chaussée en comptant, et arriver au troisième étage au lieu du quatrième. L'étage $0$ est un étage comme les autres.",
           schema: axeVertical(-3, 8, 1, [
             { value: 4, label: "montée : 4", color: VERT },
             { value: 2, label: "Inès : 2" },
@@ -642,7 +642,7 @@ export const exercicesRelatifNombre5e: FicheExercicesData = {
         {
           titre: "La coupe d'une île",
           enonce:
-            "Voici une petite île vue en coupe : le sommet est à $320$ m au-dessus de la mer, le phare à $35$ m au-dessus, la plage au niveau de la mer, un récif à $8$ m sous la mer et une épave à $45$ m sous la mer.\na) Écris chaque altitude avec un nombre relatif.\nb) Range-les de la plus basse à la plus haute.\nc) Léo affirme : « $-45$ est plus grand que $-8$, puisque $45$ est plus grand que $8$. » Explique son erreur.\nd) Une plongeuse descend à une profondeur égale à la hauteur du phare. Écris son altitude. Est-elle plus bas que le récif ? Que l'épave ?",
+            "Voici une petite île vue en coupe : le sommet est à $320$ m au-dessus de la mer, le phare à $35$ m au-dessus, la plage au niveau de la mer, un récif à $8$ m sous la mer et une épave à $45$ m sous la mer.\na) Écris chaque altitude avec un nombre relatif.\nb) Range-les de la plus basse à la plus haute.\nc) Léo affirme : « $-45$ est plus grand que $-8$, puisque $45$ est plus grand que $8$. » Explique son erreur.\nd) Une plongeuse descend à une profondeur égale à la hauteur du phare. Écris son altitude.\ne) La plongeuse est-elle plus bas que le récif ?\nf) La plongeuse est-elle plus bas que l'épave ?",
           reponses: [
             { question: "a) som.", attendu: "320" },
             { question: "a) phare", attendu: "35" },
@@ -650,12 +650,12 @@ export const exercicesRelatifNombre5e: FicheExercicesData = {
             { question: "a) récif", attendu: "-8" },
             { question: "a) épave", attendu: "-45" },
             { question: "b)", attendu: ["-45 < -8 < 0 < 35 < 320", "-45 ; -8 ; 0 ; 35 ; 320"], exact: true },
-            { question: "d) alt.", attendu: "-35" },
-            { question: "d) récif", attendu: ["oui", "vrai"] },
-            { question: "d) épave", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "-35" },
+            { question: "e)", attendu: ["oui", "vrai"] },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Au-dessus de la mer : positif ; au-dessous : négatif. Sommet $+320$ m ; phare $+35$ m ; plage $0$ m ; récif $-8$ m ; épave $-45$ m.\nb) De la plus basse à la plus haute, c'est l'ordre croissant : $-45 < -8 < 0 < 35 < 320$.\nc) Léo compare les distances à zéro, pas les nombres. L'épave, à $45$ m sous la mer, est plus BAS que le récif : $-45 < -8$. Pour des négatifs, le plus loin de zéro est le plus petit.\nd) Elle descend de $35$ m sous la mer : son altitude est $-35$ m, l'opposé de celle du phare.\n$-35 < -8$ : elle est plus bas que le récif. $-35 > -45$ : elle est moins bas que l'épave.\n⭐ Contrôle sur l'axe : la plongeuse est entre le récif et l'épave.",
+            "a) Au-dessus de la mer : positif ; au-dessous : négatif. Sommet $+320$ m ; phare $+35$ m ; plage $0$ m ; récif $-8$ m ; épave $-45$ m.\nb) De la plus basse à la plus haute, c'est l'ordre croissant : $-45 < -8 < 0 < 35 < 320$.\nc) Léo compare les distances à zéro, pas les nombres. L'épave, à $45$ m sous la mer, est plus BAS que le récif : $-45 < -8$. Pour des négatifs, le plus loin de zéro est le plus petit.\nd) Elle descend de $35$ m sous la mer : son altitude est $-35$ m, l'opposé de celle du phare.\ne) $-35 < -8$ : elle est plus bas que le récif.\nf) $-35 > -45$ : elle est moins bas que l'épave.\n⭐ Contrôle sur l'axe : la plongeuse est entre le récif et l'épave.",
           schema: axeVertical(-100, 350, 50, [
             { value: 320, label: "sommet +320" },
             { value: 35, label: "phare +35" },

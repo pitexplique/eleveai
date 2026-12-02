@@ -147,14 +147,14 @@ export const exercicesExpoFonctionPremiere: FicheExercicesData = {
           micros: ["expo_fct_calculer"],
         },
         {
-          enonce: "a) Calculer $2^{\\frac{1}{2}} \\times 2^{\\frac{1}{2}}$ avec la propriété $a^x \\times a^y = a^{x+y}$. En déduire une autre écriture de $2^{\\frac{1}{2}}$.\nb) Calculer $4^{1{,}5}$ sans calculatrice.",
+          enonce: "a) Calculer $2^{\\frac{1}{2}} \\times 2^{\\frac{1}{2}}$ avec la propriété $a^x \\times a^y = a^{x+y}$.\nb) En déduire une autre écriture de $2^{\\frac{1}{2}}$.\nc) Calculer $4^{1{,}5}$ sans calculatrice.",
           reponses: [
-            { question: "a) produit", attendu: "2" },
-            { question: "a) écriture", attendu: ["√(2)", "√2"], exact: true },
-            { question: "b)", attendu: "8" },
+            { question: "a)", attendu: "2" },
+            { question: "b)", attendu: ["√(2)", "√2"], exact: true },
+            { question: "c)", attendu: "8" },
           ],
           correction:
-            "a) $2^{\\frac{1}{2}} \\times 2^{\\frac{1}{2}} = 2^{\\frac{1}{2} + \\frac{1}{2}} = 2^1 = 2$.\n$2^{\\frac{1}{2}}$ est donc le nombre positif dont le carré vaut $2$ : $2^{\\frac{1}{2}} = \\sqrt{2} \\approx 1{,}414$.\nb) $1{,}5 = 1 + 0{,}5$, donc $4^{1{,}5} = 4^1 \\times 4^{0{,}5} = 4 \\times \\sqrt{4} = 4 \\times 2 = 8$.\n⚠️ $4^{1{,}5}$ n'est pas $4 \\times 1{,}5 = 6$.",
+            "a) $2^{\\frac{1}{2}} \\times 2^{\\frac{1}{2}} = 2^{\\frac{1}{2} + \\frac{1}{2}} = 2^1 = 2$.\nb) $2^{\\frac{1}{2}}$ est donc le nombre positif dont le carré vaut $2$ : $2^{\\frac{1}{2}} = \\sqrt{2} \\approx 1{,}414$.\nc) $1{,}5 = 1 + 0{,}5$, donc $4^{1{,}5} = 4^1 \\times 4^{0{,}5} = 4 \\times \\sqrt{4} = 4 \\times 2 = 8$.\n⚠️ $4^{1{,}5}$ n'est pas $4 \\times 1{,}5 = 6$.",
           micros: ["expo_fct_exposant_fractionnaire", "expo_fct_proprietes"],
         },
       ],
@@ -175,14 +175,14 @@ export const exercicesExpoFonctionPremiere: FicheExercicesData = {
         {
           titre: "Des levures qui triplent",
           enonce:
-            "Dans une cuve, une population de levures est multipliée par $3$ toutes les heures (modèle). Au départ, on compte $1$ million de levures. Au bout de $x$ heures, il y en a $f(x) = 3^x$ millions.\na) Compléter le tableau (au centième).\nb) Que signifie $f(1{,}5)$ ? Tracer l'allure de la courbe de $f$.\nc) Montrer, sans calculatrice, que $f(0{,}5) = \\sqrt{3}$.",
+            "Dans une cuve, une population de levures est multipliée par $3$ toutes les heures (modèle). Au départ, on compte $1$ million de levures. Au bout de $x$ heures, il y en a $f(x) = 3^x$ millions.\na) Compléter le tableau (au centième).\nb) Que signifie $f(1{,}5)$ ?\nc) Tracer l'allure de la courbe de $f$.\nd) Montrer, sans calculatrice, que $f(0{,}5) = \\sqrt{3}$.",
           figure: tableau(["x (heures)", "0", "0,5", "1", "1,5", "2"], ["f(x)", "1", "?", "3", "?", "9"]),
           reponses: [
             { question: "a) f(0,5)", attendu: "1,73", tolerance: 0.01 },
             { question: "a) f(1,5)", attendu: "5,20", tolerance: 0.01 },
           ],
           correction:
-            "a) $f(0{,}5) = 3^{0{,}5} \\approx 1{,}73$ et $f(1{,}5) = 3^{1{,}5} \\approx 5{,}20$.\nb) $f(1{,}5) \\approx 5{,}20$ : au bout d'une heure et demie, il y a environ $5{,}2$ millions de levures.\nOn place les points du tableau et on les relie par une courbe : la fonction est définie pour tous les $x \\geq 0$, pas seulement pour les heures entières.\nc) $f(0{,}5) \\times f(0{,}5) = 3^{0{,}5 + 0{,}5} = 3^1 = 3$ : $f(0{,}5)$ est le nombre positif dont le carré vaut $3$, soit $\\sqrt{3}$.\n⚠️ En une demi-heure, les levures ne sont pas multipliées par $1{,}5$, la moitié de $3$, mais par $\\sqrt{3} \\approx 1{,}73$.",
+            "a) $f(0{,}5) = 3^{0{,}5} \\approx 1{,}73$ et $f(1{,}5) = 3^{1{,}5} \\approx 5{,}20$.\nb) $f(1{,}5) \\approx 5{,}20$ : au bout d'une heure et demie, il y a environ $5{,}2$ millions de levures.\nc) On place les points du tableau et on les relie par une courbe : la fonction est définie pour tous les $x \\geq 0$, pas seulement pour les heures entières.\nd) $f(0{,}5) \\times f(0{,}5) = 3^{0{,}5 + 0{,}5} = 3^1 = 3$ : $f(0{,}5)$ est le nombre positif dont le carré vaut $3$, soit $\\sqrt{3}$.\n⚠️ En une demi-heure, les levures ne sont pas multipliées par $1{,}5$, la moitié de $3$, mais par $\\sqrt{3} \\approx 1{,}73$.",
           schema: repere([-1, 3, -1, 10], [{ pts: [[0, 1], [0.25, 1.32], [0.5, 1.73], [0.75, 2.28], [1, 3], [1.25, 3.95], [1.5, 5.2], [1.75, 6.84], [2, 9]] }], [
             { x: 0.5, y: 1.73 },
             { x: 1.5, y: 5.2 },
@@ -192,43 +192,43 @@ export const exercicesExpoFonctionPremiere: FicheExercicesData = {
         {
           titre: "Le prix d'un abonnement",
           enonce:
-            "Un abonnement de transport coûte $600$ € par an aujourd'hui. On prévoit une hausse de $3$ % par an (modèle).\na) Parmi $P(x) = 600 + 3x$, $P(x) = 600 \\times 1{,}03^x$ et $P(x) = 600 \\times 3^x$, quelle fonction donne le prix au bout de $x$ années ?\nb) Calculer $P(4)$ et $P(2{,}5)$ au centime. Que représente $P(2{,}5)$ ?",
+            "Un abonnement de transport coûte $600$ € par an aujourd'hui. On prévoit une hausse de $3$ % par an (modèle).\na) Parmi $P(x) = 600 + 3x$, $P(x) = 600 \\times 1{,}03^x$ et $P(x) = 600 \\times 3^x$, quelle fonction donne le prix au bout de $x$ années ?\nb) Calculer $P(4)$ et $P(2{,}5)$ au centime.\nc) Que représente $P(2{,}5)$ ?",
           reponses: [
             { question: "a)", attendu: "600×1,03^x" },
             { question: "b) P(4)", attendu: "675,31", tolerance: 0.01 },
             { question: "b) P(2,5)", attendu: "646,02", tolerance: 0.01 },
           ],
           correction:
-            "a) $+3$ % par an, c'est multiplier par $1{,}03$ chaque année : $P(x) = 600 \\times 1{,}03^x$.\n$600 + 3x$ ajoute $3$ €, pas $3$ %. $600 \\times 3^x$ triplerait le prix chaque année.\nb) $P(4) = 600 \\times 1{,}03^4 \\approx 675{,}31$ €.\n$P(2{,}5) = 600 \\times 1{,}03^{2{,}5} \\approx 646{,}02$ € : le prix au bout de deux ans et demi, si la hausse se fait progressivement au fil des mois.\n⭐ Une suite ne donnait le prix qu'aux années entières ; la fonction le donne à tout moment.",
+            "a) $+3$ % par an, c'est multiplier par $1{,}03$ chaque année : $P(x) = 600 \\times 1{,}03^x$.\n$600 + 3x$ ajoute $3$ €, pas $3$ %. $600 \\times 3^x$ triplerait le prix chaque année.\nb) $P(4) = 600 \\times 1{,}03^4 \\approx 675{,}31$ €.\n$P(2{,}5) = 600 \\times 1{,}03^{2{,}5} \\approx 646{,}02$ €.\nc) $P(2{,}5)$ est le prix au bout de deux ans et demi, si la hausse se fait progressivement au fil des mois.\n⭐ Une suite ne donnait le prix qu'aux années entières ; la fonction le donne à tout moment.",
           schema: ecranSeulement(tableau(["année", "0", "1", "2", "2,5", "3"], ["prix (€)", 600, 618, 636.54, 646.02, 655.64])),
           micros: ["expo_fct_reconnaitre", "expo_fct_calculer"],
         },
         {
           titre: "Un médicament dans le sang",
           enonce:
-            "Après une injection, la concentration d'un médicament dans le sang, en mg/L, est $C(x) = 20 \\times 0{,}75^x$, où $x$ est le temps en heures (modèle).\na) Calculer $C(0)$, $C(1)$ et $C(2)$. Interpréter $C(0)$.\nb) Montrer que $C(x + 1) = 0{,}75 \\times C(x)$. Que signifie cette égalité ?\nc) Calculer $C(0{,}5)$ au centième.",
+            "Après une injection, la concentration d'un médicament dans le sang, en mg/L, est $C(x) = 20 \\times 0{,}75^x$, où $x$ est le temps en heures (modèle).\na) Calculer $C(0)$, $C(1)$ et $C(2)$.\nb) Interpréter $C(0)$.\nc) Montrer que $C(x + 1) = 0{,}75 \\times C(x)$.\nd) Que signifie cette égalité ?\ne) Calculer $C(0{,}5)$ au centième.",
           reponses: [
             { question: "a) C(0)", attendu: "20" },
             { question: "a) C(1)", attendu: "15" },
             { question: "a) C(2)", attendu: "11,25" },
-            { question: "c)", attendu: "17,32", tolerance: 0.01 },
+            { question: "e)", attendu: "17,32", tolerance: 0.01 },
           ],
           correction:
-            "a) $C(0) = 20$ : la concentration juste après l'injection, $20$ mg/L. $C(1) = 20 \\times 0{,}75 = 15$ ; $C(2) = 20 \\times 0{,}5625 = 11{,}25$.\nb) $C(x + 1) = 20 \\times 0{,}75^{x+1} = 20 \\times 0{,}75^x \\times 0{,}75 = 0{,}75 \\times C(x)$.\nChaque heure, la concentration est multipliée par $0{,}75$ : elle baisse de $25$ % par heure.\nc) $C(0{,}5) = 20 \\times 0{,}75^{0{,}5} \\approx 17{,}32$ mg/L.\n⚠️ En une demi-heure, elle ne baisse pas de $12{,}5$ %, la moitié de $25$ % : $\\dfrac{17{,}32}{20} \\approx 0{,}866$, soit une baisse d'environ $13{,}4$ %.",
+            "a) $C(0) = 20$ ; $C(1) = 20 \\times 0{,}75 = 15$ ; $C(2) = 20 \\times 0{,}5625 = 11{,}25$.\nb) $C(0) = 20$ : c'est la concentration juste après l'injection, $20$ mg/L.\nc) $C(x + 1) = 20 \\times 0{,}75^{x+1} = 20 \\times 0{,}75^x \\times 0{,}75 = 0{,}75 \\times C(x)$.\nd) Chaque heure, la concentration est multipliée par $0{,}75$ : elle baisse de $25$ % par heure.\ne) $C(0{,}5) = 20 \\times 0{,}75^{0{,}5} \\approx 17{,}32$ mg/L.\n⚠️ En une demi-heure, elle ne baisse pas de $12{,}5$ %, la moitié de $25$ % : $\\dfrac{17{,}32}{20} \\approx 0{,}866$, soit une baisse d'environ $13{,}4$ %.",
           schema: tableau(["heures", "0", "0,5", "1", "2"], ["C (mg/L)", 20, 17.32, 15, 11.25]),
           micros: ["expo_fct_calculer", "expo_fct_proprietes"],
         },
         {
           titre: "Une population qui double",
           enonce:
-            "En 1950, un pays compte $10$ millions d'habitants ; sa population augmente de $2$ % par an (modèle). Au bout de $x$ années, elle vaut $P(x) = 10 \\times 1{,}02^x$ millions.\na) Calculer $P(35)$ au dixième. Que remarque-t-on ?\nb) Sans calculatrice, en écrivant $1{,}02^{70} = 1{,}02^{35} \\times 1{,}02^{35}$, estimer $P(70)$. En quelle année est-on ?\nc) Vérifier à la calculatrice.",
+            "En 1950, un pays compte $10$ millions d'habitants ; sa population augmente de $2$ % par an (modèle). Au bout de $x$ années, elle vaut $P(x) = 10 \\times 1{,}02^x$ millions.\na) Calculer $P(35)$ au dixième.\nb) Que remarque-t-on sur la population au bout de $35$ ans ?\nc) Sans calculatrice, en écrivant $1{,}02^{70} = 1{,}02^{35} \\times 1{,}02^{35}$, estimer $P(70)$.\nd) À quelle année correspond $P(70)$ ?\ne) Vérifier $P(70)$ à la calculatrice.",
           reponses: [
             { question: "a)", attendu: "20,0", tolerance: 0.1 },
-            { question: "b) P(70)", attendu: "40" },
-            { question: "b) année", attendu: "2020" },
+            { question: "c)", attendu: "40" },
+            { question: "d)", attendu: "2020" },
           ],
           correction:
-            "a) $P(35) = 10 \\times 1{,}02^{35} \\approx 20{,}0$ millions : la population a doublé en $35$ ans.\nb) $1{,}02^{35} \\approx 2$, donc $1{,}02^{70} = 1{,}02^{35} \\times 1{,}02^{35} \\approx 2 \\times 2 = 4$.\n$P(70) \\approx 10 \\times 4 = 40$ millions, en $1950 + 70 = 2020$.\nc) $10 \\times 1{,}02^{70} \\approx 40{,}0$. ✔️\n⭐ Doubler en $35$ ans, puis encore doubler en $35$ ans : on a multiplié par $4$, pas par $3$.\n⚠️ $2$ % par an pendant $70$ ans ne font pas $140$ % : c'est environ $300$ % de hausse.",
+            "a) $P(35) = 10 \\times 1{,}02^{35} \\approx 20{,}0$ millions.\nb) La population a doublé en $35$ ans.\nc) $1{,}02^{35} \\approx 2$, donc $1{,}02^{70} = 1{,}02^{35} \\times 1{,}02^{35} \\approx 2 \\times 2 = 4$.\n$P(70) \\approx 10 \\times 4 = 40$ millions.\nd) $1950 + 70 = 2020$.\ne) $10 \\times 1{,}02^{70} \\approx 40{,}0$. ✔️\n⭐ Doubler en $35$ ans, puis encore doubler en $35$ ans : on a multiplié par $4$, pas par $3$.\n⚠️ $2$ % par an pendant $70$ ans ne font pas $140$ % : c'est environ $300$ % de hausse.",
           schema: diagramme("barres", [
             { label: "1950", value: 10 },
             { label: "1985", value: 20 },
@@ -239,40 +239,40 @@ export const exercicesExpoFonctionPremiere: FicheExercicesData = {
         {
           titre: "Une chaîne vidéo de trail",
           enonce:
-            "Les abonnés d'une chaîne vidéo consacrée au trail doublent tous les $4$ mois (modèle). On cherche le coefficient multiplicateur MENSUEL $a$, supposé constant.\na) Expliquer pourquoi $a^4 = 2$. En déduire $a = 2^{\\frac{1}{4}}$, et en donner une valeur approchée au millième.\nb) Quel est le taux d'évolution mensuel ?\nc) Un fan pense : « Ils doublent en $4$ mois, donc c'est $+25$ % par mois. » Qu'en penser ?",
+            "Les abonnés d'une chaîne vidéo consacrée au trail doublent tous les $4$ mois (modèle). On cherche le coefficient multiplicateur MENSUEL $a$, supposé constant.\na) Expliquer pourquoi $a^4 = 2$.\nb) En déduire que $a = 2^{\\frac{1}{4}}$.\nc) Donner une valeur approchée de $a$ au millième.\nd) Quel est le taux d'évolution mensuel ?\ne) Un fan pense : « Ils doublent en $4$ mois, donc c'est $+25$ % par mois. » Qu'en penser ?",
           reponses: [
-            { question: "a)", attendu: "1,189", tolerance: 0.001 },
-            { question: "b)", attendu: ["+18,9 %", "18,9 %"] },
+            { question: "c)", attendu: "1,189", tolerance: 0.001 },
+            { question: "d)", attendu: ["+18,9 %", "18,9 %"] },
           ],
           correction:
-            "a) En $4$ mois, on multiplie $4$ fois par $a$ : $a \\times a \\times a \\times a = a^4$. Ce coefficient vaut $2$ : $a^4 = 2$.\n$a$ est le nombre positif dont la puissance $4$ vaut $2$ : $a = 2^{\\frac{1}{4}} \\approx 1{,}189$.\nb) $1{,}189 = 1 + 0{,}189$ : environ $+18{,}9$ % par mois.\nc) $1{,}25^4 \\approx 2{,}44$ : avec $+25$ % par mois, on ferait bien plus que doubler.\n⚠️ Diviser $100$ % par $4$ ne donne pas le taux mensuel : les hausses se multiplient.\nSur le tableau, avec $1\\,000$ abonnés au départ : ils doublent tous les $4$ mois.",
+            "a) En $4$ mois, on multiplie $4$ fois par $a$ : $a \\times a \\times a \\times a = a^4$. Ce coefficient vaut $2$ : $a^4 = 2$.\nb) $a$ est le nombre positif dont la puissance $4$ vaut $2$ : $a = 2^{\\frac{1}{4}}$.\nc) $a = 2^{\\frac{1}{4}} \\approx 1{,}189$.\nd) $1{,}189 = 1 + 0{,}189$ : environ $+18{,}9$ % par mois.\ne) $1{,}25^4 \\approx 2{,}44$ : avec $+25$ % par mois, on ferait bien plus que doubler.\n⚠️ Diviser $100$ % par $4$ ne donne pas le taux mensuel : les hausses se multiplient.\nSur le tableau, avec $1\\,000$ abonnés au départ : ils doublent tous les $4$ mois.",
           schema: ecranSeulement(tableau(["mois", "0", "4", "8", "12"], ["abonnés", 1000, 2000, 4000, 8000])),
           micros: ["expo_fct_exposant_fractionnaire", "expo_fct_calculer"],
         },
         {
           titre: "Des pucerons sur un rosier",
           enonce:
-            "Le tableau donne le nombre de pucerons sur un rosier, en milliers, en fonction du temps $x$ en semaines (modèle).\na) Montrer qu'on peut modéliser ce nombre par $f(x) = 5 \\times 3^x$.\nb) Calculer $f(0{,}5)$ au dixième. Interpréter.\nc) Que vaudrait $f(4)$ ? Pourquoi le jardinier a-t-il intérêt à agir vite ?",
+            "Le tableau donne le nombre de pucerons sur un rosier, en milliers, en fonction du temps $x$ en semaines (modèle).\na) Montrer qu'on peut modéliser ce nombre par $f(x) = 5 \\times 3^x$.\nb) Calculer $f(0{,}5)$ au dixième.\nc) Interpréter ce résultat.\nd) Que vaudrait $f(4)$ ?\ne) Pourquoi le jardinier a-t-il intérêt à agir vite ?",
           figure: tableau(["x (semaines)", "0", "1", "2", "3"], ["pucerons (milliers)", 5, 15, 45, 135]),
           reponses: [
             { question: "b)", attendu: "8,7", tolerance: 0.1 },
-            { question: "c)", attendu: "405" },
+            { question: "d)", attendu: "405" },
           ],
           correction:
-            "a) $f(0) = 5 \\times 3^0 = 5$ ; $f(1) = 15$ ; $f(2) = 5 \\times 9 = 45$ ; $f(3) = 5 \\times 27 = 135$ : ce sont les valeurs du tableau.\nOn passe d'une semaine à la suivante en multipliant par $3$ : c'est bien une exponentielle de base $3$.\nb) $f(0{,}5) = 5 \\times 3^{0{,}5} = 5\\sqrt{3} \\approx 8{,}7$ milliers, soit environ $8\\,660$ pucerons au bout d'une demi-semaine.\n⚠️ À la demi-semaine, on n'est pas « à mi-chemin » entre $5$ et $15$, soit $10$ : on a multiplié par $\\sqrt{3} \\approx 1{,}73$.\nc) $f(4) = 5 \\times 81 = 405$ milliers de pucerons. Chaque semaine d'attente TRIPLE le problème.",
+            "a) $f(0) = 5 \\times 3^0 = 5$ ; $f(1) = 15$ ; $f(2) = 5 \\times 9 = 45$ ; $f(3) = 5 \\times 27 = 135$ : ce sont les valeurs du tableau.\nOn passe d'une semaine à la suivante en multipliant par $3$ : c'est bien une exponentielle de base $3$.\nb) $f(0{,}5) = 5 \\times 3^{0{,}5} = 5\\sqrt{3} \\approx 8{,}7$ milliers.\nc) Il y a environ $8\\,660$ pucerons au bout d'une demi-semaine.\n⚠️ À la demi-semaine, on n'est pas « à mi-chemin » entre $5$ et $15$, soit $10$ : on a multiplié par $\\sqrt{3} \\approx 1{,}73$.\nd) $f(4) = 5 \\times 81 = 405$ milliers de pucerons.\ne) Chaque semaine d'attente TRIPLE le problème.",
           micros: ["expo_fct_reconnaitre", "expo_fct_calculer", "expo_fct_exposant_fractionnaire"],
         },
         {
           titre: "Un lac qui se dépollue",
           enonce:
-            "Après la fermeture d'une usine, la concentration d'un polluant dans un lac diminue de $10$ % par an (modèle). Elle vaut $C(x) = 80 \\times 0{,}9^x$ microgrammes par litre au bout de $x$ années.\na) Calculer $C(2)$ et $C(5)$ au dixième.\nb) Montrer que $C(x + 2) = 0{,}81 \\times C(x)$. Que signifie cette égalité ?\nc) Calculer $C(0{,}5)$ au dixième. La concentration a-t-elle baissé de $5$ % en six mois ?",
+            "Après la fermeture d'une usine, la concentration d'un polluant dans un lac diminue de $10$ % par an (modèle). Elle vaut $C(x) = 80 \\times 0{,}9^x$ microgrammes par litre au bout de $x$ années.\na) Calculer $C(2)$ et $C(5)$ au dixième.\nb) Montrer que $C(x + 2) = 0{,}81 \\times C(x)$.\nc) Que signifie cette égalité ?\nd) Calculer $C(0{,}5)$ au dixième.\ne) La concentration a-t-elle baissé de $5$ % en six mois ?",
           reponses: [
             { question: "a) C(2)", attendu: "64,8", tolerance: 0.1 },
             { question: "a) C(5)", attendu: "47,2", tolerance: 0.1 },
-            { question: "c)", attendu: "75,9", tolerance: 0.1 },
+            { question: "d)", attendu: "75,9", tolerance: 0.1 },
           ],
           correction:
-            "a) $C(2) = 80 \\times 0{,}81 = 64{,}8$ ; $C(5) = 80 \\times 0{,}9^5 \\approx 47{,}2$ µg/L.\nb) $C(x + 2) = 80 \\times 0{,}9^{x+2} = 80 \\times 0{,}9^x \\times 0{,}9^2 = 0{,}81 \\times C(x)$.\nEn deux ans, quelle que soit la date de départ, la concentration baisse de $19$ %.\n⚠️ Pas de $20$ % : $0{,}9 \\times 0{,}9 = 0{,}81$.\nc) $C(0{,}5) = 80 \\times 0{,}9^{0{,}5} \\approx 75{,}9$ µg/L. $\\dfrac{75{,}9}{80} \\approx 0{,}949$ : une baisse d'environ $5{,}1$ %, un peu plus que $5$ %.\nSur le dessin, la concentration est en dizaines de µg/L.",
+            "a) $C(2) = 80 \\times 0{,}81 = 64{,}8$ ; $C(5) = 80 \\times 0{,}9^5 \\approx 47{,}2$ µg/L.\nb) $C(x + 2) = 80 \\times 0{,}9^{x+2} = 80 \\times 0{,}9^x \\times 0{,}9^2 = 0{,}81 \\times C(x)$.\nc) En deux ans, quelle que soit la date de départ, la concentration baisse de $19$ %.\n⚠️ Pas de $20$ % : $0{,}9 \\times 0{,}9 = 0{,}81$.\nd) $C(0{,}5) = 80 \\times 0{,}9^{0{,}5} \\approx 75{,}9$ µg/L.\ne) $\\dfrac{75{,}9}{80} \\approx 0{,}949$ : une baisse d'environ $5{,}1$ %, un peu plus que $5$ %.\nSur le dessin, la concentration est en dizaines de µg/L.",
           schema: repere([-1, 7, -1, 9], [{ pts: [[0, 8], [1, 7.2], [2, 6.48], [3, 5.83], [4, 5.25], [5, 4.72], [6, 4.25]] }], [
             { x: 2, y: 6.48 },
             { x: 5, y: 4.72 },
@@ -315,32 +315,33 @@ export const exercicesExpoFonctionPremiere: FicheExercicesData = {
         {
           titre: "Un taux par mois",
           enonce:
-            "Une banque affiche un placement à $4$ % par an. On cherche le taux MENSUEL équivalent : celui qui, appliqué $12$ fois, donne $+4$ %.\na) Soit $a$ le coefficient mensuel. Justifier que $a^{12} = 1{,}04$, puis que $a = 1{,}04^{\\frac{1}{12}}$.\nb) Calculer $a$ à $0{,}00001$ près. Quel est le taux mensuel, en % ?\nc) Un client pense que le taux mensuel est de $\\dfrac{4}{12}$ %. Que donneraient $12$ mois à ce taux ?\nd) Pour $10\\,000$ € placés, quel capital au bout de $18$ mois ?",
+            "Une banque affiche un placement à $4$ % par an. On cherche le taux MENSUEL équivalent : celui qui, appliqué $12$ fois, donne $+4$ %.\na) Soit $a$ le coefficient mensuel. Justifier que $a^{12} = 1{,}04$.\nb) En déduire que $a = 1{,}04^{\\frac{1}{12}}$.\nc) Calculer $a$ à $0{,}00001$ près.\nd) Quel est le taux mensuel, en % ?\ne) Un client pense que le taux mensuel est de $\\dfrac{4}{12}$ %. Que donneraient $12$ mois à ce taux ?\nf) Pour $10\\,000$ € placés, quel capital au bout de $18$ mois ?",
           reponses: [
-            { question: "b) a", attendu: "1,00327", tolerance: 0.00001 },
-            { question: "b) taux", attendu: ["0,327 %", "+0,327 %"] },
-            { question: "c)", attendu: ["+4,07 %", "4,07 %"] },
-            { question: "d)", attendu: "10 605,96", tolerance: 0.01 },
+            { question: "c)", attendu: "1,00327", tolerance: 0.00001 },
+            { question: "d)", attendu: ["0,327 %", "+0,327 %"] },
+            { question: "e)", attendu: ["+4,07 %", "4,07 %"] },
+            { question: "f)", attendu: "10 605,96", tolerance: 0.01 },
           ],
           correction:
-            "a) Douze mois de suite, on multiplie par $a$ : $a^{12}$. Ce coefficient doit être celui de l'année, $1{,}04$.\n$a$ est le nombre positif dont la puissance $12$ vaut $1{,}04$ : $a = 1{,}04^{\\frac{1}{12}}$.\nb) $a \\approx 1{,}00327$ : un taux mensuel d'environ $0{,}327$ %.\nc) $\\dfrac{4}{12} \\approx 0{,}333$ % par mois : $1{,}00333^{12} \\approx 1{,}0407$, soit environ $+4{,}07$ % sur l'année. C'est un peu trop.\n⚠️ Diviser le taux annuel par $12$ surestime : les hausses mensuelles se multiplient, elles ne s'additionnent pas.\nd) $18$ mois, c'est $1{,}5$ an : $10\\,000 \\times 1{,}04^{1{,}5} \\approx 10\\,605{,}96$ €.\n⭐ Avec les mois, on trouve la même chose : $a^{18} = a^{12} \\times a^{6}$, soit $1{,}04 \\times 1{,}04^{0{,}5}$.",
+            "a) Douze mois de suite, on multiplie par $a$ : $a^{12}$. Ce coefficient doit être celui de l'année, $1{,}04$.\nb) $a$ est le nombre positif dont la puissance $12$ vaut $1{,}04$ : $a = 1{,}04^{\\frac{1}{12}}$.\nc) $a \\approx 1{,}00327$.\nd) $1{,}00327 = 1 + 0{,}00327$ : un taux mensuel d'environ $0{,}327$ %.\ne) $\\dfrac{4}{12} \\approx 0{,}333$ % par mois : $1{,}00333^{12} \\approx 1{,}0407$, soit environ $+4{,}07$ % sur l'année. C'est un peu trop.\n⚠️ Diviser le taux annuel par $12$ surestime : les hausses mensuelles se multiplient, elles ne s'additionnent pas.\nf) $18$ mois, c'est $1{,}5$ an : $10\\,000 \\times 1{,}04^{1{,}5} \\approx 10\\,605{,}96$ €.\n⭐ Avec les mois, on trouve la même chose : $a^{18} = a^{12} \\times a^{6}$, soit $1{,}04 \\times 1{,}04^{0{,}5}$.",
           schema: tableau(["mois", "0", "6", "12", "18"], ["capital (€)", 10000, 10198.04, 10400, 10605.96]),
           micros: ["expo_fct_exposant_fractionnaire", "expo_fct_proprietes", "expo_fct_calculer"],
         },
         {
           titre: "Un écran de plomb",
           enonce:
-            "Un rayonnement traverse une plaque de plomb. On admet (modèle) que chaque centimètre de plomb laisse passer la moitié du rayonnement qui l'atteint : la fraction qui traverse une épaisseur de $x$ cm est $f(x) = 0{,}5^x$.\na) De quel type de fonction s'agit-il ? Calculer $f(1)$, $f(2)$ et $f(3)$.\nb) En utilisant $f(0{,}5) \\times f(0{,}5) = f(1)$, calculer $f(0{,}5)$ au millième. Un demi-centimètre arrête-t-il un quart du rayonnement ?\nc) En déduire $f(1{,}5)$ sans calculatrice, puis vérifier.\nd) Tracer l'allure de la courbe de $f$ sur l'intervalle $[0 ; 4]$.",
+            "Un rayonnement traverse une plaque de plomb. On admet (modèle) que chaque centimètre de plomb laisse passer la moitié du rayonnement qui l'atteint : la fraction qui traverse une épaisseur de $x$ cm est $f(x) = 0{,}5^x$.\na) De quel type de fonction s'agit-il ?\nb) Calculer $f(1)$, $f(2)$ et $f(3)$.\nc) En utilisant $f(0{,}5) \\times f(0{,}5) = f(1)$, calculer $f(0{,}5)$ au millième.\nd) Un demi-centimètre de plomb arrête-t-il un quart du rayonnement ?\ne) En déduire $f(1{,}5)$ sans calculatrice.\nf) Vérifier ce résultat à la calculatrice.\ng) Tracer l'allure de la courbe de $f$ sur l'intervalle $[0 ; 4]$.",
           reponses: [
-            { question: "a) type", attendu: ["exponentielle", "fonction exponentielle"] },
-            { question: "a) f(1)", attendu: "0,5" },
-            { question: "a) f(2)", attendu: "0,25" },
-            { question: "a) f(3)", attendu: "0,125" },
-            { question: "b)", attendu: "0,707", tolerance: 0.001 },
-            { question: "c)", attendu: "0,354", tolerance: 0.001 },
+            { question: "a)", attendu: ["exponentielle", "fonction exponentielle"] },
+            { question: "b) f(1)", attendu: "0,5" },
+            { question: "b) f(2)", attendu: "0,25" },
+            { question: "b) f(3)", attendu: "0,125" },
+            { question: "c)", attendu: "0,707", tolerance: 0.001 },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "0,354", tolerance: 0.001 },
           ],
           correction:
-            "a) C'est une fonction exponentielle, de base $0{,}5$. $f(1) = 0{,}5$ ; $f(2) = 0{,}25$ ; $f(3) = 0{,}125$.\nb) $f(0{,}5) \\times f(0{,}5) = 0{,}5$ : $f(0{,}5) = \\sqrt{0{,}5} \\approx 0{,}707$. Un demi-centimètre laisse passer environ $70{,}7$ % du rayonnement : il en arrête environ $29{,}3$ %, plus qu'un quart.\n⚠️ Le « bon sens » dirait : un demi-centimètre fait la moitié de l'effet, donc $75$ % passent. C'est faux : l'effet se MULTIPLIE, il ne se partage pas.\nc) $f(1{,}5) = f(1) \\times f(0{,}5) \\approx 0{,}5 \\times 0{,}707 \\approx 0{,}354$. La calculatrice donne $0{,}5^{1{,}5} \\approx 0{,}354$. ✔️\nd) Sur le dessin, les fractions sont en dixièmes : la courbe part de $10$, passe par $5$ en $x = 1$, et descend de moins en moins vite.",
+            "a) C'est une fonction exponentielle, de base $0{,}5$.\nb) $f(1) = 0{,}5$ ; $f(2) = 0{,}25$ ; $f(3) = 0{,}125$.\nc) $f(0{,}5) \\times f(0{,}5) = 0{,}5$ : $f(0{,}5) = \\sqrt{0{,}5} \\approx 0{,}707$.\nd) Non. Un demi-centimètre laisse passer environ $70{,}7$ % du rayonnement : il en arrête environ $29{,}3$ %, plus qu'un quart.\n⚠️ Le « bon sens » dirait : un demi-centimètre fait la moitié de l'effet, donc $75$ % passent. C'est faux : l'effet se MULTIPLIE, il ne se partage pas.\ne) $f(1{,}5) = f(1) \\times f(0{,}5) \\approx 0{,}5 \\times 0{,}707 \\approx 0{,}354$.\nf) La calculatrice donne $0{,}5^{1{,}5} \\approx 0{,}354$. ✔️\ng) Sur le dessin, les fractions sont en dixièmes : la courbe part de $10$, passe par $5$ en $x = 1$, et descend de moins en moins vite.",
           schema: repere([-1, 5, -1, 11], [{ pts: [[0, 10], [0.5, 7.07], [1, 5], [1.5, 3.54], [2, 2.5], [2.5, 1.77], [3, 1.25], [3.5, 0.88], [4, 0.63]] }], [
             { x: 0.5, y: 7.07 },
             { x: 1, y: 5 },
@@ -350,16 +351,16 @@ export const exercicesExpoFonctionPremiere: FicheExercicesData = {
         {
           titre: "Le yaourt maison",
           enonce:
-            "Pour faire du yaourt, on ajoute des bactéries au lait. Dans ce modèle, leur nombre est multiplié par $8$ en $3$ heures, toujours au même rythme. Au départ, on en compte $1$ million par mL.\na) Soit $a$ le coefficient multiplicateur horaire. Justifier que $a^3 = 8$ et en déduire $a$.\nb) On note $N(x) = a^x$ le nombre de bactéries, en millions par mL, au bout de $x$ heures. Calculer $N(0{,}5)$ et $N(2{,}5)$ au centième.\nc) Montrer que $N(x + 1) = 2 \\times N(x)$ et interpréter.\nd) Au bout de combien de temps y a-t-il $4$ millions de bactéries par mL ? $32$ millions ?",
+            "Pour faire du yaourt, on ajoute des bactéries au lait. Dans ce modèle, leur nombre est multiplié par $8$ en $3$ heures, toujours au même rythme. Au départ, on en compte $1$ million par mL.\na) Soit $a$ le coefficient multiplicateur horaire. Justifier que $a^3 = 8$.\nb) En déduire $a$.\nc) On note $N(x) = a^x$ le nombre de bactéries, en millions par mL, au bout de $x$ heures. Calculer $N(0{,}5)$ et $N(2{,}5)$ au centième.\nd) Montrer que $N(x + 1) = 2 \\times N(x)$.\ne) Interpréter cette égalité.\nf) Au bout de combien de temps y a-t-il $4$ millions de bactéries par mL ?\ng) Au bout de combien de temps y a-t-il $32$ millions de bactéries par mL ?",
           reponses: [
-            { question: "a)", attendu: "2" },
-            { question: "b) N(0,5)", attendu: "1,41", tolerance: 0.01 },
-            { question: "b) N(2,5)", attendu: "5,66", tolerance: 0.01 },
-            { question: "d) 4 millions", attendu: "2" },
-            { question: "d) 32 millions", attendu: "5" },
+            { question: "b)", attendu: "2" },
+            { question: "c) N(0,5)", attendu: "1,41", tolerance: 0.01 },
+            { question: "c) N(2,5)", attendu: "5,66", tolerance: 0.01 },
+            { question: "f)", attendu: "2" },
+            { question: "g)", attendu: "5" },
           ],
           correction:
-            "a) En $3$ heures, on multiplie trois fois par $a$ : $a^3 = 8$. Donc $a = 8^{\\frac{1}{3}} = 2$, car $2^3 = 8$.\nb) $N(x) = 2^x$. $N(0{,}5) = \\sqrt{2} \\approx 1{,}41$ et $N(2{,}5) = 2^2 \\times 2^{0{,}5} = 4\\sqrt{2} \\approx 5{,}66$ millions par mL.\nc) $N(x + 1) = 2^{x+1} = 2^x \\times 2 = 2 \\times N(x)$ : le nombre de bactéries double chaque heure.\nd) $2^2 = 4$ : au bout de $2$ heures. $2^5 = 32$ : au bout de $5$ heures.\n⚠️ En $3$ heures, on multiplie par $8$, mais pas par $\\dfrac{8}{3}$ chaque heure : $\\left(\\dfrac{8}{3}\\right)^3 \\approx 19$, bien trop.",
+            "a) En $3$ heures, on multiplie trois fois par $a$ : $a^3 = 8$.\nb) Donc $a = 8^{\\frac{1}{3}} = 2$, car $2^3 = 8$.\nc) $N(x) = 2^x$. $N(0{,}5) = \\sqrt{2} \\approx 1{,}41$ et $N(2{,}5) = 2^2 \\times 2^{0{,}5} = 4\\sqrt{2} \\approx 5{,}66$ millions par mL.\nd) $N(x + 1) = 2^{x+1} = 2^x \\times 2 = 2 \\times N(x)$.\ne) Le nombre de bactéries double chaque heure.\nf) $2^2 = 4$ : au bout de $2$ heures.\ng) $2^5 = 32$ : au bout de $5$ heures.\n⚠️ En $3$ heures, on multiplie par $8$, mais pas par $\\dfrac{8}{3}$ chaque heure : $\\left(\\dfrac{8}{3}\\right)^3 \\approx 19$, bien trop.",
           schema: repere([-1, 4, -1, 9], [{ pts: [[0, 1], [0.5, 1.41], [1, 2], [1.5, 2.83], [2, 4], [2.5, 5.66], [3, 8]] }], [
             { x: 2, y: 4 },
             { x: 2.5, y: 5.66 },
@@ -369,17 +370,17 @@ export const exercicesExpoFonctionPremiere: FicheExercicesData = {
         {
           titre: "Un village qui se vide",
           enonce:
-            "Au XXe siècle, l'exode rural vide de nombreux villages. Un village compte $1\\,200$ habitants en 1950 ; on modélise sa population, $x$ années après 1950, par $P(x) = 1\\,200 \\times 0{,}98^x$.\na) Quelle évolution annuelle ce modèle traduit-il ?\nb) Calculer $P(10)$, $P(30)$ et $P(50)$ à l'unité. À quelles années correspondent-ils ?\nc) Montrer que $P(x + 10) \\approx 0{,}817 \\times P(x)$. Que perd le village à chaque décennie ?\nd) Le maire dit : « Nous perdons $2$ % par an : en $50$ ans, cela fait $100$ %, il ne restera personne. » A-t-il raison ?",
+            "Au XXe siècle, l'exode rural vide de nombreux villages. Un village compte $1\\,200$ habitants en 1950 ; on modélise sa population, $x$ années après 1950, par $P(x) = 1\\,200 \\times 0{,}98^x$.\na) Quelle évolution annuelle ce modèle traduit-il ?\nb) Calculer $P(10)$, $P(30)$ et $P(50)$ à l'unité.\nc) À quelles années correspondent ces trois valeurs ?\nd) Montrer que $P(x + 10) \\approx 0{,}817 \\times P(x)$.\ne) Quelle part de ses habitants le village perd-il à chaque décennie ?\nf) Le maire dit : « Nous perdons $2$ % par an : en $50$ ans, cela fait $100$ %, il ne restera personne. » A-t-il raison ?",
           reponses: [
             { question: "a)", attendu: ["-2 %", "baisse de 2 %"] },
             { question: "b) P(10)", attendu: "980", tolerance: 1 },
             { question: "b) P(30)", attendu: "655", tolerance: 1 },
             { question: "b) P(50)", attendu: "437", tolerance: 1 },
-            { question: "c)", attendu: ["-18,3 %", "18,3 %"] },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["-18,3 %", "18,3 %"] },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $0{,}98 = 1 - 0{,}02$ : la population baisse de $2$ % par an.\nb) $P(10) \\approx 980$ (en 1960) ; $P(30) \\approx 655$ (en 1980) ; $P(50) \\approx 437$ habitants (en 2000).\nc) $P(x + 10) = 1\\,200 \\times 0{,}98^x \\times 0{,}98^{10} = 0{,}98^{10} \\times P(x)$, et $0{,}98^{10} \\approx 0{,}817$.\nÀ chaque décennie, le village perd environ $18{,}3$ % de ses habitants.\nd) Non. $\\dfrac{P(50)}{1\\,200} = 0{,}98^{50} \\approx 0{,}364$ : il reste environ $36$ % des habitants.\n⚠️ Les pourcentages de baisse ne s'additionnent pas : chaque année, on perd $2$ % de ce qui RESTE. Dans le modèle, la population ne tombe jamais à $0$.",
+            "a) $0{,}98 = 1 - 0{,}02$ : la population baisse de $2$ % par an.\nb) $P(10) \\approx 980$ ; $P(30) \\approx 655$ ; $P(50) \\approx 437$ habitants.\nc) $1950 + 10 = 1960$, $1950 + 30 = 1980$, $1950 + 50 = 2000$ : ce sont les populations de 1960, 1980 et 2000.\nd) $P(x + 10) = 1\\,200 \\times 0{,}98^x \\times 0{,}98^{10} = 0{,}98^{10} \\times P(x)$, et $0{,}98^{10} \\approx 0{,}817$.\ne) $0{,}817 = 1 - 0{,}183$ : à chaque décennie, le village perd environ $18{,}3$ % de ses habitants.\nf) Non. $\\dfrac{P(50)}{1\\,200} = 0{,}98^{50} \\approx 0{,}364$ : il reste environ $36$ % des habitants.\n⚠️ Les pourcentages de baisse ne s'additionnent pas : chaque année, on perd $2$ % de ce qui RESTE. Dans le modèle, la population ne tombe jamais à $0$.",
           schema: diagramme("barres", [
             { label: "1950", value: 1200 },
             { label: "1960", value: 980 },

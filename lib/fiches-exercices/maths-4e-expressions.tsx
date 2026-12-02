@@ -297,15 +297,15 @@ export const exercicesExpressions4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On donne l'expression $E = 8x^2 - x + 6$.\na) Combien a-t-elle de termes ? Les écrire, chacun avec son signe.\nb) Quel est le coefficient de $x^2$ ? Celui de $x$ ?\nc) Quel est le terme constant ?\nd) Réécrire $E$ en remettant tous les signes $\\times$.",
+            "On donne l'expression $E = 8x^2 - x + 6$.\na) Combien a-t-elle de termes ?\nb) Écrire chaque terme de $E$, avec son signe.\nc) Quel est le coefficient de $x^2$ ?\nd) Quel est le coefficient de $x$ ?\ne) Quel est le terme constant ?\nf) Réécrire $E$ en remettant tous les signes $\\times$.",
           reponses: [
             { question: "a)", attendu: "3" },
-            { question: "b) x²", attendu: "8" },
-            { question: "b) x", attendu: "-1" },
-            { question: "c)", attendu: "6" },
+            { question: "c)", attendu: "8" },
+            { question: "d)", attendu: "-1" },
+            { question: "e)", attendu: "6" },
           ],
           correction:
-            "Un terme est un morceau séparé des autres par un $+$ ou un $-$ ; je garde le signe avec lui.\na) Trois termes : $8x^2$, $-x$ et $6$.\nb) Le coefficient est le nombre écrit devant la lettre. Devant $x^2$, c'est $8$. Devant $x$, seul le signe est écrit : $-x$ veut dire $-1 \\times x$, donc le coefficient de $x$ est $-1$.\nc) Le terme constant est $6$ : il ne contient pas de $x$.\nd) $E = 8 \\times x \\times x - 1 \\times x + 6$.\n⭐ Je vérifie avec $x = 2$ : $8 \\times 2 \\times 2 - 1 \\times 2 + 6 = 32 - 2 + 6 = 36$.\n⛔ Le piège : dire que le coefficient de $x$ est $0$, ou $1$. Quand aucun nombre n'est écrit, le coefficient est $1$ ; ici, le signe moins en fait $-1$.\nRéponse : trois termes ; coefficients $8$ et $-1$ ; terme constant $6$.",
+            "Un terme est un morceau séparé des autres par un $+$ ou un $-$ ; je garde le signe avec lui.\na) Trois termes.\nb) Les termes sont $8x^2$, $-x$ et $6$.\nc) Le coefficient est le nombre écrit devant la lettre. Devant $x^2$, c'est $8$.\nd) Devant $x$, seul le signe est écrit : $-x$ veut dire $-1 \\times x$, donc le coefficient de $x$ est $-1$.\ne) Le terme constant est $6$ : il ne contient pas de $x$.\nf) $E = 8 \\times x \\times x - 1 \\times x + 6$.\n⭐ Je vérifie avec $x = 2$ : $8 \\times 2 \\times 2 - 1 \\times 2 + 6 = 32 - 2 + 6 = 36$.\n⛔ Le piège : dire que le coefficient de $x$ est $0$, ou $1$. Quand aucun nombre n'est écrit, le coefficient est $1$ ; ici, le signe moins en fait $-1$.\nRéponse : a) trois termes ; b) $8x^2$, $-x$ et $6$ ; c) coefficient $8$ ; d) coefficient $-1$ ; e) terme constant $6$.",
           schema: tableau(["terme", "8x²", "−x", "6"], ["coefficient", 8, -1, "sans x"]),
           micros: ["litteral_expression_comprendre"],
         },
@@ -421,28 +421,28 @@ export const exercicesExpressions4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un rectangle a pour longueur $x + 5$ et pour largeur $x$, en centimètres.\na) Écrire son périmètre comme la somme de ses quatre côtés, puis réduire.\nb) Écrire son aire sous la forme d'un produit.\nc) Calculer le périmètre et l'aire pour $x = 3$.",
+            "Un rectangle a pour longueur $x + 5$ et pour largeur $x$, en centimètres.\na) Écrire son périmètre comme la somme de ses quatre côtés.\nb) Réduire cette somme.\nc) Écrire son aire sous la forme d'un produit.\nd) Calculer le périmètre pour $x = 3$.\ne) Calculer l'aire pour $x = 3$.",
           reponses: [
-            { question: "a)", attendu: ["4x+10", "10+4x"], exact: true },
-            { question: "b)", attendu: ["(x+5)×x", "x(x+5)", "(x+5)x", "x×(x+5)", "x(5+x)", "(5+x)x", "(5+x)×x", "x×(5+x)"], exact: true },
-            { question: "c) P", attendu: "22" },
-            { question: "c) A", attendu: "24" },
+            { question: "b)", attendu: ["4x+10", "10+4x"], exact: true },
+            { question: "c)", attendu: ["(x+5)×x", "x(x+5)", "(x+5)x", "x×(x+5)", "x(5+x)", "(5+x)x", "(5+x)×x", "x×(5+x)"], exact: true },
+            { question: "d)", attendu: "22" },
+            { question: "e)", attendu: "24" },
           ],
           correction:
-            "a) Le périmètre est le tour du rectangle : j'ajoute ses quatre côtés, deux longueurs et deux largeurs.\n$P = x + 5 + x + x + 5 + x$. Je regroupe : les $x$ font $4x$, les nombres $5 + 5 = 10$. Donc $P = 4x + 10$.\nb) L'aire est longueur × largeur : $A = (x + 5) \\times x$. Les parenthèses sont obligatoires : c'est toute la longueur qui est multipliée.\nc) Pour $x = 3$ : $P = 4 \\times 3 + 10 = 22$ cm et $A = (3 + 5) \\times 3 = 24$ cm².\n⭐ Contrôle avec le dessin, fait pour $x = 3$ : le rectangle mesure $8$ cm sur $3$ cm ; $8 + 3 + 8 + 3 = 22$ et $8 \\times 3 = 24$.\n⛔ Le piège : écrire $A = x + 5 \\times x$, sans parenthèses. Pour $x = 3$, on calculerait $3 + 15 = 18$ au lieu de $24$.\nRéponse : $P = 4x + 10$ ; $A = (x + 5) \\times x$ ; pour $x = 3$, $22$ cm et $24$ cm².",
+            "a) Le périmètre est le tour du rectangle : j'ajoute ses quatre côtés, deux longueurs et deux largeurs.\n$P = x + 5 + x + x + 5 + x$.\nb) Je regroupe : les $x$ font $4x$, les nombres $5 + 5 = 10$. Donc $P = 4x + 10$.\nc) L'aire est longueur × largeur : $A = (x + 5) \\times x$. Les parenthèses sont obligatoires : c'est toute la longueur qui est multipliée.\nd) Pour $x = 3$ : $P = 4 \\times 3 + 10 = 22$ cm.\ne) Pour $x = 3$ : $A = (3 + 5) \\times 3 = 24$ cm².\n⭐ Contrôle avec le dessin, fait pour $x = 3$ : le rectangle mesure $8$ cm sur $3$ cm ; $8 + 3 + 8 + 3 = 22$ et $8 \\times 3 = 24$.\n⛔ Le piège : écrire $A = x + 5 \\times x$, sans parenthèses. Pour $x = 3$, on calculerait $3 + 15 = 18$ au lieu de $24$.\nRéponse : $P = 4x + 10$ ; $A = (x + 5) \\times x$ ; pour $x = 3$, $22$ cm et $24$ cm².",
           schema: rect([["x + 5", 8]], ["x", 3], 3),
           micros: ["litteral_expression_traduire", "litteral_expression_reduire", "litteral_expression_substituer"],
         },
         {
           enonce:
-            "Un triangle a trois côtés de longueurs $x$, $2x$ et $x + 4$, en centimètres.\na) Exprimer son périmètre en fonction de $x$, et réduire.\nb) Calculer le périmètre pour $x = 3$, de deux façons.\nc) Calculer le périmètre pour $x = 4{,}5$.",
+            "Un triangle a trois côtés de longueurs $x$, $2x$ et $x + 4$, en centimètres.\na) Exprimer son périmètre en fonction de $x$.\nb) Réduire cette expression.\nc) Calculer le périmètre pour $x = 3$, de deux façons.\nd) Calculer le périmètre pour $x = 4{,}5$.",
           reponses: [
-            { question: "a)", attendu: ["4x+4", "4+4x"], exact: true },
-            { question: "b)", attendu: "16" },
-            { question: "c)", attendu: "22" },
+            { question: "b)", attendu: ["4x+4", "4+4x"], exact: true },
+            { question: "c)", attendu: "16" },
+            { question: "d)", attendu: "22" },
           ],
           correction:
-            "a) J'ajoute les trois côtés : $P = x + 2x + x + 4$. Les $x$ : $1 + 2 + 1 = 4$, donc $4x$. Le nombre : $4$. Donc $x + 2x + x + 4 = 4x + 4$.\nb) Avec la forme réduite : $4 \\times 3 + 4 = 16$ cm. Avec les côtés : ils mesurent $3$, $6$ et $7$ cm, et $3 + 6 + 7 = 16$ cm. Les deux calculs concordent.\nc) $4 \\times 4{,}5 + 4 = 18 + 4 = 22$ cm.\n⛔ Le piège : compter le $x$ seul pour zéro, et trouver $3x + 4$. Un $x$ tout seul, c'est $1x$. Pour $x = 3$, $3x + 4$ donnerait $13$ cm, pas $16$.\n⛔ Autre piège : réduire $4x + 4$ en $8x$. $4x$ et $4$ ne sont pas semblables.\nRéponse : $P = 4x + 4$ ; $16$ cm pour $x = 3$ ; $22$ cm pour $x = 4{,}5$.",
+            "a) J'ajoute les trois côtés : $P = x + 2x + x + 4$.\nb) Les $x$ : $1 + 2 + 1 = 4$, donc $4x$. Le nombre : $4$. Donc $x + 2x + x + 4 = 4x + 4$.\nc) Avec la forme réduite : $4 \\times 3 + 4 = 16$ cm. Avec les côtés : ils mesurent $3$, $6$ et $7$ cm, et $3 + 6 + 7 = 16$ cm. Les deux calculs concordent.\nd) $4 \\times 4{,}5 + 4 = 18 + 4 = 22$ cm.\n⛔ Le piège : compter le $x$ seul pour zéro, et trouver $3x + 4$. Un $x$ tout seul, c'est $1x$. Pour $x = 3$, $3x + 4$ donnerait $13$ cm, pas $16$.\n⛔ Autre piège : réduire $4x + 4$ en $8x$. $4x$ et $4$ ne sont pas semblables.\nRéponse : $P = 4x + 4$ ; $16$ cm pour $x = 3$ ; $22$ cm pour $x = 4{,}5$.",
           schema: avecLegende(triangle({ A: [0, 0], B: [7, 0], C: [1.5714, 2.5555] }, { cotes: { AB: "x + 4", BC: "2x", CA: "x" } }), "dessiné à l'échelle pour x = 3 : côtés de 3, 6 et 7 cm"),
           micros: ["litteral_expression_traduire", "litteral_expression_reduire", "litteral_expression_substituer"],
         },
@@ -461,28 +461,29 @@ export const exercicesExpressions4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une salle d'escalade propose deux formules.\nFormule A : une carte d'adhésion à $25$ € par an, puis $7$ € la séance.\nFormule B : $11$ € la séance, sans adhésion.\nOn note $n$ le nombre de séances dans l'année.\na) Écrire le prix payé avec chaque formule, en fonction de $n$.\nb) Calculer les deux prix pour $5$ séances, puis pour $8$ séances.\nc) Léna prévoit une séance par semaine pendant $12$ semaines. Quelle formule doit-elle choisir ?",
+            "Une salle d'escalade propose deux formules.\nFormule A : une carte d'adhésion à $25$ € par an, puis $7$ € la séance.\nFormule B : $11$ € la séance, sans adhésion.\nOn note $n$ le nombre de séances dans l'année.\na) Écrire le prix payé avec chaque formule, en fonction de $n$.\nb) Calculer les deux prix pour $5$ séances.\nc) Calculer les deux prix pour $8$ séances.\nd) Léna prévoit une séance par semaine pendant $12$ semaines. Quelle formule doit-elle choisir ?",
           reponses: [
             { question: "a) A", attendu: "25 + 7n" },
             { question: "a) B", attendu: "11n" },
-            { question: "b) 5", attendu: "60 ; 55" },
-            { question: "b) 8", attendu: "81 ; 88" },
-            { question: "c)", attendu: ["A", "formule A", "la formule A"] },
+            { question: "b)", attendu: "60 ; 55" },
+            { question: "c)", attendu: "81 ; 88" },
+            { question: "d)", attendu: ["A", "formule A", "la formule A"] },
           ],
           correction:
-            "a) Avec la formule A, je paie $25$ € une seule fois, plus $7$ € pour chacune des $n$ séances : $A = 25 + 7n$. Avec la formule B : $B = 11n$.\nb) Pour $n = 5$ : $A = 25 + 7 \\times 5 = 60$ € et $B = 11 \\times 5 = 55$ €. La formule B est moins chère.\nPour $n = 8$ : $A = 25 + 7 \\times 8 = 81$ € et $B = 11 \\times 8 = 88$ €. Cette fois, c'est la formule A.\nc) Pour $n = 12$ : $A = 25 + 7 \\times 12 = 109$ € et $B = 11 \\times 12 = 132$ €. Léna choisit la formule A, et économise $23$ €.\n⛔ Le piège : écrire $A = 32n$, en additionnant $25$ et $7$. L'adhésion se paie UNE fois, elle n'est pas multipliée par le nombre de séances : $25$ et $7n$ ne sont pas semblables.\nRéponse : $A = 25 + 7n$ et $B = 11n$ ; $60$ € et $55$ € pour $5$ séances, $81$ € et $88$ € pour $8$ ; pour $12$ séances, la formule A.",
+            "a) Avec la formule A, je paie $25$ € une seule fois, plus $7$ € pour chacune des $n$ séances : $A = 25 + 7n$. Avec la formule B : $B = 11n$.\nb) Pour $n = 5$ : $A = 25 + 7 \\times 5 = 60$ € et $B = 11 \\times 5 = 55$ €. La formule B est moins chère.\nc) Pour $n = 8$ : $A = 25 + 7 \\times 8 = 81$ € et $B = 11 \\times 8 = 88$ €. Cette fois, c'est la formule A.\nd) Pour $n = 12$ : $A = 25 + 7 \\times 12 = 109$ € et $B = 11 \\times 12 = 132$ €. Léna choisit la formule A, et économise $23$ €.\n⛔ Le piège : écrire $A = 32n$, en additionnant $25$ et $7$. L'adhésion se paie UNE fois, elle n'est pas multipliée par le nombre de séances : $25$ et $7n$ ne sont pas semblables.\nRéponse : $A = 25 + 7n$ et $B = 11n$ ; $60$ € et $55$ € pour $5$ séances, $81$ € et $88$ € pour $8$ ; pour $12$ séances, la formule A.",
           schema: grille(["séances", "5", "8", "12"], [["25 + 7n", 60, 81, 109], ["11n", 55, 88, 132]]),
           micros: ["litteral_expression_traduire", "litteral_expression_substituer"],
         },
         {
           enonce:
-            "On donne $A = 7x - 3 + 2x^2 - 9x + 10 - x^2$.\na) Réduire $A$.\nb) Calculer $A$ pour $x = 2$, d'abord avec l'expression de départ, puis avec la forme réduite.\nc) Pourquoi est-il plus prudent de réduire avant de calculer ?",
+            "On donne $A = 7x - 3 + 2x^2 - 9x + 10 - x^2$.\na) Réduire $A$.\nb) Calculer $A$ pour $x = 2$ avec l'expression de départ.\nc) Calculer $A$ pour $x = 2$ avec la forme réduite.\nd) Pourquoi est-il plus prudent de réduire avant de calculer ?",
           reponses: [
             { question: "a)", attendu: ["x^2-2x+7"], exact: true },
             { question: "b)", attendu: "7" },
+            { question: "c)", attendu: "7" },
           ],
           correction:
-            "a) Je range chaque terme dans sa famille, AVEC le signe écrit devant lui.\nLes $x^2$ : $2x^2 - x^2 = x^2$.\nLes $x$ : $7x - 9x = -2x$.\nLes nombres : $-3 + 10 = 7$.\nDonc $A = x^2 - 2x + 7$.\nb) Avec l'expression de départ : $7 \\times 2 - 3 + 2 \\times 2^2 - 9 \\times 2 + 10 - 2^2 = 14 - 3 + 8 - 18 + 10 - 4 = 7$.\nAvec la forme réduite : $2^2 - 2 \\times 2 + 7 = 4 - 4 + 7 = 7$. Même résultat : la réduction est juste.\nc) La forme réduite a trois termes au lieu de six : deux fois moins d'occasions de se tromper de signe.\n⛔ Le piège : perdre le signe moins devant $9x$ ou devant $x^2$, et trouver $3x^2 + 16x + 7$. Un terme emporte TOUJOURS le signe écrit devant lui.\nRéponse : $A = x^2 - 2x + 7$ ; $A = 7$ pour $x = 2$.",
+            "a) Je range chaque terme dans sa famille, AVEC le signe écrit devant lui.\nLes $x^2$ : $2x^2 - x^2 = x^2$.\nLes $x$ : $7x - 9x = -2x$.\nLes nombres : $-3 + 10 = 7$.\nDonc $A = x^2 - 2x + 7$.\nb) Avec l'expression de départ : $7 \\times 2 - 3 + 2 \\times 2^2 - 9 \\times 2 + 10 - 2^2 = 14 - 3 + 8 - 18 + 10 - 4 = 7$.\nc) Avec la forme réduite : $2^2 - 2 \\times 2 + 7 = 4 - 4 + 7 = 7$. Même résultat : la réduction est juste.\nd) La forme réduite a trois termes au lieu de six : deux fois moins d'occasions de se tromper de signe.\n⛔ Le piège : perdre le signe moins devant $9x$ ou devant $x^2$, et trouver $3x^2 + 16x + 7$. Un terme emporte TOUJOURS le signe écrit devant lui.\nRéponse : $A = x^2 - 2x + 7$ ; $A = 7$ pour $x = 2$.",
           schema: grille(["famille", "les termes", "réduit"], [["x²", "2x² et −x²", "x²"], ["x", "7x et −9x", "−2x"], ["nombres", "−3 et 10", "7"]]),
           micros: ["litteral_expression_reduire", "litteral_expression_substituer", "litteral_expression_comprendre"],
         },
@@ -503,31 +504,31 @@ export const exercicesExpressions4e: FicheExercicesData = {
         },
         {
           enonce:
-            "La figure est un rectangle découpé en trois morceaux : deux carrés de côté $x$, et un rectangle de côtés $x$ et $3$, en mètres.\na) Écrire la longueur du grand rectangle, puis son périmètre, et réduire.\nb) Écrire l'aire de chaque morceau, puis l'aire totale, et réduire.\nc) Calculer le périmètre et l'aire pour $x = 4$.",
+            "La figure est un rectangle découpé en trois morceaux : deux carrés de côté $x$, et un rectangle de côtés $x$ et $3$, en mètres.\na) Écrire la longueur du grand rectangle.\nb) Écrire son périmètre en fonction de $x$.\nc) Réduire ce périmètre.\nd) Écrire l'aire de chaque morceau.\ne) Écrire l'aire totale comme la somme des trois morceaux.\nf) Réduire cette aire totale.\ng) Calculer le périmètre pour $x = 4$.\nh) Calculer l'aire pour $x = 4$.",
           reponses: [
-            { question: "a) L", attendu: "2x + 3" },
-            { question: "a) P", attendu: ["6x+6", "6+6x"], exact: true },
-            { question: "b)", attendu: ["2x^2+3x", "3x+2x^2"], exact: true },
-            { question: "c) P", attendu: "30" },
-            { question: "c) A", attendu: "44" },
+            { question: "a)", attendu: "2x + 3" },
+            { question: "c)", attendu: ["6x+6", "6+6x"], exact: true },
+            { question: "f)", attendu: ["2x^2+3x", "3x+2x^2"], exact: true },
+            { question: "g)", attendu: "30" },
+            { question: "h)", attendu: "44" },
           ],
           figure: rect([["x", 4], ["x", 4], ["3", 3]], ["x", 4], 4),
           correction:
-            "a) La longueur est faite de trois morceaux mis bout à bout : $x + x + 3 = 2x + 3$. La largeur est $x$.\nLe périmètre ajoute les quatre côtés : $2x + 3 + x + 2x + 3 + x = 6x + 6$.\nb) Chaque carré a pour aire $x \\times x = x^2$ ; le petit rectangle, $3 \\times x = 3x$.\nL'aire totale est la somme des trois : $x^2 + x^2 + 3x = 2x^2 + 3x$.\nc) Pour $x = 4$ : $P = 6 \\times 4 + 6 = 30$ m et $A = 2 \\times 4^2 + 3 \\times 4 = 32 + 12 = 44$ m².\n⭐ Contrôle : pour $x = 4$, le grand rectangle mesure $11$ m sur $4$ m ; $11 + 4 + 11 + 4 = 30$ et $11 \\times 4 = 44$.\n⛔ Le piège au b) : réduire $2x^2 + 3x$ en $5x^2$, ou en $5x$. Les carrés et le petit rectangle n'ont pas la même forme : $x^2$ et $x$ sont deux familles.\nRéponse : $P = 6x + 6$ ; $A = 2x^2 + 3x$ ; pour $x = 4$, $30$ m et $44$ m².",
+            "a) La longueur est faite de trois morceaux mis bout à bout : $x + x + 3 = 2x + 3$. La largeur est $x$.\nb) Le périmètre ajoute les quatre côtés : $P = 2x + 3 + x + 2x + 3 + x$.\nc) Je regroupe : $P = 6x + 6$.\nd) Chaque carré a pour aire $x \\times x = x^2$ ; le petit rectangle, $3 \\times x = 3x$.\ne) L'aire totale est la somme des trois : $A = x^2 + x^2 + 3x$.\nf) Je regroupe : $A = 2x^2 + 3x$.\ng) Pour $x = 4$ : $P = 6 \\times 4 + 6 = 30$ m.\nh) Pour $x = 4$ : $A = 2 \\times 4^2 + 3 \\times 4 = 32 + 12 = 44$ m².\n⭐ Contrôle : pour $x = 4$, le grand rectangle mesure $11$ m sur $4$ m ; $11 + 4 + 11 + 4 = 30$ et $11 \\times 4 = 44$.\n⛔ Le piège au f) : réduire $2x^2 + 3x$ en $5x^2$, ou en $5x$. Les carrés et le petit rectangle n'ont pas la même forme : $x^2$ et $x$ sont deux familles.\nRéponse : $P = 6x + 6$ ; $A = 2x^2 + 3x$ ; pour $x = 4$, $30$ m et $44$ m².",
           schema: rect([["x", 4], ["x", 4], ["3", 3]], ["x", 4], 4, ["x²", "x²", "3x"]),
           micros: ["litteral_expression_comprendre", "litteral_expression_reduire", "litteral_expression_substituer"],
         },
         {
           enonce:
-            "Léo a $x$ ans. Sa sœur a $3$ ans de plus que lui. Son père a le triple de l'âge de Léo. Sa grand-mère a le double de l'âge du père, moins $4$ ans.\na) Exprimer l'âge de chacun en fonction de $x$, en réduisant.\nb) Exprimer la somme des quatre âges, et la réduire.\nc) Léo a $12$ ans. Calculer chaque âge, puis la somme, de deux façons.",
+            "Léo a $x$ ans. Sa sœur a $3$ ans de plus que lui. Son père a le triple de l'âge de Léo. Sa grand-mère a le double de l'âge du père, moins $4$ ans.\na) Exprimer l'âge de chacun en fonction de $x$, en réduisant.\nb) Exprimer la somme des quatre âges.\nc) Réduire cette somme.\nd) Léo a $12$ ans. Calculer l'âge de chacun.\ne) Calculer la somme des quatre âges, de deux façons.",
           reponses: [
             { question: "a)", attendu: "x ; x + 3 ; 3x ; 6x - 4" },
-            { question: "b)", attendu: ["11x-1", "-1+11x"], exact: true },
-            { question: "c) âges", attendu: "12 ; 15 ; 36 ; 68" },
-            { question: "c) somme", attendu: "131" },
+            { question: "c)", attendu: ["11x-1", "-1+11x"], exact: true },
+            { question: "d)", attendu: "12 ; 15 ; 36 ; 68" },
+            { question: "e)", attendu: "131" },
           ],
           correction:
-            "a) Je traduis chaque phrase, mot à mot.\nLéo : $x$. Sa sœur, « $3$ ans de plus » : $x + 3$. Son père, « le triple » : $3x$.\nSa grand-mère, « le double de l'âge du père, moins $4$ » : $2 \\times 3x - 4 = 6x - 4$.\nb) $x + x + 3 + 3x + 6x - 4 = 11x - 1$ : les $x$ font $1 + 1 + 3 + 6 = 11$, les nombres $3 - 4 = -1$.\nc) Pour $x = 12$ : Léo a $12$ ans, sa sœur $15$ ans, son père $36$ ans, sa grand-mère $6 \\times 12 - 4 = 68$ ans.\nLa somme : $12 + 15 + 36 + 68 = 131$, et avec la forme réduite $11 \\times 12 - 1 = 131$. Les deux calculs concordent.\n⛔ Le piège : traduire « $3$ ans de plus » par $3x$. « De plus » ajoute : la sœur n'a pas trois fois l'âge de Léo. Avec $3x$, elle aurait $36$ ans au lieu de $15$.\nRéponse : $x$, $x + 3$, $3x$, $6x - 4$ ; la somme vaut $11x - 1$, soit $131$ ans pour $x = 12$.",
+            "a) Je traduis chaque phrase, mot à mot.\nLéo : $x$. Sa sœur, « $3$ ans de plus » : $x + 3$. Son père, « le triple » : $3x$.\nSa grand-mère, « le double de l'âge du père, moins $4$ » : $2 \\times 3x - 4 = 6x - 4$.\nb) La somme des quatre âges : $x + (x + 3) + 3x + (6x - 4)$.\nc) Je regroupe : $x + x + 3 + 3x + 6x - 4 = 11x - 1$ : les $x$ font $1 + 1 + 3 + 6 = 11$, les nombres $3 - 4 = -1$.\nd) Pour $x = 12$ : Léo a $12$ ans, sa sœur $15$ ans, son père $36$ ans, sa grand-mère $6 \\times 12 - 4 = 68$ ans.\ne) La somme : $12 + 15 + 36 + 68 = 131$, et avec la forme réduite $11 \\times 12 - 1 = 131$. Les deux calculs concordent.\n⛔ Le piège : traduire « $3$ ans de plus » par $3x$. « De plus » ajoute : la sœur n'a pas trois fois l'âge de Léo. Avec $3x$, elle aurait $36$ ans au lieu de $15$.\nRéponse : $x$, $x + 3$, $3x$, $6x - 4$ ; la somme vaut $11x - 1$, soit $131$ ans pour $x = 12$.",
           schema: tableau(["pour x = 12", "Léo : x", "sœur : x + 3", "père : 3x", "grand-mère : 6x − 4", "somme : 11x − 1"], ["âge", 12, 15, 36, 68, 131], true),
           micros: ["litteral_expression_traduire", "litteral_expression_reduire", "litteral_expression_substituer"],
         },
@@ -547,71 +548,71 @@ export const exercicesExpressions4e: FicheExercicesData = {
         {
           titre: "Le cœur du sportif",
           enonce:
-            "Pour régler l'intensité d'un entraînement, on estime la fréquence cardiaque maximale, en battements par minute, à partir de l'âge $a$ en années. Deux formules sont utilisées :\n• la formule classique : $F = 220 - a$ ;\n• la formule de Tanaka : $T = 208 - 0{,}7a$.\na) Calculer $F$ et $T$ pour une élève de $14$ ans.\nb) Calculer $F$ et $T$ pour $a = 20$, $a = 40$ et $a = 60$.\nc) Pour quel âge du tableau les deux formules donnent-elles le même résultat ? Laquelle donne le plus grand nombre avant cet âge ? Et après ?",
+            "Pour régler l'intensité d'un entraînement, on estime la fréquence cardiaque maximale, en battements par minute, à partir de l'âge $a$ en années. Deux formules sont utilisées :\n• la formule classique : $F = 220 - a$ ;\n• la formule de Tanaka : $T = 208 - 0{,}7a$.\na) Calculer $F$ et $T$ pour une élève de $14$ ans.\nb) Calculer $F$ et $T$ pour $a = 20$, $a = 40$ et $a = 60$.\nc) Pour quel âge du tableau les deux formules donnent-elles le même résultat ?\nd) Avant cet âge, quelle formule donne le plus grand nombre ?\ne) Après cet âge, quelle formule donne le plus grand nombre ?",
           reponses: [
             { question: "a) F", attendu: "206" },
             { question: "a) T", attendu: "198,2" },
             { question: "b) 20", attendu: "200 ; 194" },
             { question: "b) 40", attendu: "180 ; 180" },
             { question: "b) 60", attendu: "160 ; 166" },
-            { question: "c) âge", attendu: "40" },
-            { question: "c) avant", attendu: ["classique", "la formule classique", "F"] },
-            { question: "c) après", attendu: ["Tanaka", "la formule de Tanaka", "T"] },
+            { question: "c)", attendu: "40" },
+            { question: "d)", attendu: ["classique", "la formule classique", "F"] },
+            { question: "e)", attendu: ["Tanaka", "la formule de Tanaka", "T"] },
           ],
           correction:
-            "a) Je remplace $a$ par $14$, en remettant le signe $\\times$ dans $0{,}7a$.\n$F = 220 - 14 = 206$ battements par minute.\n$T = 208 - 0{,}7 \\times 14 = 208 - 9{,}8 = 198{,}2$ battements par minute.\nb) Pour $a = 20$ : $F = 220 - 20 = 200$ et $T = 208 - 0{,}7 \\times 20 = 208 - 14 = 194$.\nPour $a = 40$ : $F = 220 - 40 = 180$ et $T = 208 - 0{,}7 \\times 40 = 208 - 28 = 180$.\nPour $a = 60$ : $F = 220 - 60 = 160$ et $T = 208 - 0{,}7 \\times 60 = 208 - 42 = 166$.\nc) À $40$ ans, les deux formules donnent $180$. Avant $40$ ans, la formule classique donne le plus grand nombre ; après, c'est celle de Tanaka.\n⛔ Le piège : calculer $208 - 0{,}7$ d'abord, puis multiplier par $14$. On trouverait plus de $2\\,900$ battements par minute, un cœur impossible. La multiplication $0{,}7 \\times 14$ passe AVANT la soustraction.\nRéponse : pour $14$ ans, $F = 206$ et $T = 198{,}2$ ; les deux formules s'accordent à $40$ ans, avec $180$ battements par minute.",
+            "a) Je remplace $a$ par $14$, en remettant le signe $\\times$ dans $0{,}7a$.\n$F = 220 - 14 = 206$ battements par minute.\n$T = 208 - 0{,}7 \\times 14 = 208 - 9{,}8 = 198{,}2$ battements par minute.\nb) Pour $a = 20$ : $F = 220 - 20 = 200$ et $T = 208 - 0{,}7 \\times 20 = 208 - 14 = 194$.\nPour $a = 40$ : $F = 220 - 40 = 180$ et $T = 208 - 0{,}7 \\times 40 = 208 - 28 = 180$.\nPour $a = 60$ : $F = 220 - 60 = 160$ et $T = 208 - 0{,}7 \\times 60 = 208 - 42 = 166$.\nc) À $40$ ans, les deux formules donnent $180$.\nd) Avant $40$ ans, la formule classique donne le plus grand nombre : pour $20$ ans, $200 > 194$.\ne) Après $40$ ans, c'est celle de Tanaka : pour $60$ ans, $166 > 160$.\n⛔ Le piège : calculer $208 - 0{,}7$ d'abord, puis multiplier par $14$. On trouverait plus de $2\\,900$ battements par minute, un cœur impossible. La multiplication $0{,}7 \\times 14$ passe AVANT la soustraction.\nRéponse : a) pour $14$ ans, $F = 206$ et $T = 198{,}2$ ; c) les deux formules s'accordent à $40$ ans, avec $180$ battements par minute ; d) avant, la formule classique ; e) après, celle de Tanaka.",
           schema: grille(["âge", "20", "40", "60"], [["220 − a", 200, 180, 160], ["208 − 0,7a", 194, 180, 166]]),
           micros: ["litteral_expression_substituer", "litteral_expression_defi"],
         },
         {
           titre: "Des carrés en allumettes",
           enonce:
-            "Avec des allumettes, on construit une rangée de carrés collés les uns aux autres, comme sur la figure.\na) Combien faut-il d'allumettes pour $4$ carrés ? Pour $5$ carrés ?\nb) Pour $n$ carrés, Tom propose $4n$ allumettes et Inès propose $3n + 1$. Qui a raison ? Expliquer d'où vient l'expression juste.\nc) Combien faut-il d'allumettes pour une rangée de $50$ carrés ?\nd) Avec exactement $100$ allumettes, combien de carrés construit-on ?",
+            "Avec des allumettes, on construit une rangée de carrés collés les uns aux autres, comme sur la figure.\na) Combien faut-il d'allumettes pour $4$ carrés ?\nb) Combien faut-il d'allumettes pour $5$ carrés ?\nc) Pour $n$ carrés, Tom propose $4n$ allumettes et Inès propose $3n + 1$. Qui a raison ?\nd) Expliquer d'où vient l'expression juste.\ne) Combien faut-il d'allumettes pour une rangée de $50$ carrés ?\nf) Avec exactement $100$ allumettes, combien de carrés construit-on ?",
           reponses: [
-            { question: "a) 4", attendu: "13" },
-            { question: "a) 5", attendu: "16" },
-            { question: "b)", attendu: ["Inès", "3n + 1"] },
-            { question: "c)", attendu: "151" },
-            { question: "d)", attendu: "33" },
+            { question: "a)", attendu: "13" },
+            { question: "b)", attendu: "16" },
+            { question: "c)", attendu: ["Inès", "3n + 1"] },
+            { question: "e)", attendu: "151" },
+            { question: "f)", attendu: "33" },
           ],
           figure: allumettes([[1, 4], [2, 7], [3, 10]]),
           correction:
-            "a) Je compte sur la figure : $4$ allumettes pour $1$ carré, $7$ pour $2$, $10$ pour $3$. Chaque carré ajouté en demande $3$ de plus, car il partage un côté avec le précédent. Donc $13$ allumettes pour $4$ carrés, et $16$ pour $5$.\nb) Inès a raison. Il y a $1$ allumette tout à gauche, puis chaque carré en ajoute $3$ : en haut, en bas et à droite. Pour $n$ carrés : $1 + 3n$, c'est-à-dire $3n + 1$.\nTom compte $4$ allumettes par carré, mais il compte deux fois chaque côté commun. Pour $n = 2$ : $4 \\times 2 = 8$, alors que la figure en montre $7$.\nc) Pour $n = 50$ : $3 \\times 50 + 1 = 151$ allumettes.\nd) Je remonte le calcul : j'enlève l'allumette de gauche, $100 - 1 = 99$, puis je fais des paquets de $3$ : $99 \\div 3 = 33$. Vérification : $3 \\times 33 + 1 = 100$.\n⛔ Le piège : donner raison à Tom après avoir essayé $n = 1$ seulement, car $4 \\times 1 = 4$ et $3 \\times 1 + 1 = 4$. Un essai qui marche ne prouve rien ; celui de $n = 2$ les départage.\nRéponse : $13$ et $16$ allumettes ; Inès a raison, $3n + 1$ ; $151$ allumettes pour $50$ carrés ; $33$ carrés avec $100$ allumettes.",
+            "a) Je compte sur la figure : $4$ allumettes pour $1$ carré, $7$ pour $2$, $10$ pour $3$. Chaque carré ajouté en demande $3$ de plus, car il partage un côté avec le précédent. Donc $13$ allumettes pour $4$ carrés.\nb) Encore $3$ de plus : $16$ allumettes pour $5$ carrés.\nc) Inès a raison.\nd) Il y a $1$ allumette tout à gauche, puis chaque carré en ajoute $3$ : en haut, en bas et à droite. Pour $n$ carrés : $1 + 3n$, c'est-à-dire $3n + 1$.\nTom compte $4$ allumettes par carré, mais il compte deux fois chaque côté commun. Pour $n = 2$ : $4 \\times 2 = 8$, alors que la figure en montre $7$.\ne) Pour $n = 50$ : $3 \\times 50 + 1 = 151$ allumettes.\nf) Je remonte le calcul : j'enlève l'allumette de gauche, $100 - 1 = 99$, puis je fais des paquets de $3$ : $99 \\div 3 = 33$. Vérification : $3 \\times 33 + 1 = 100$.\n⛔ Le piège : donner raison à Tom après avoir essayé $n = 1$ seulement, car $4 \\times 1 = 4$ et $3 \\times 1 + 1 = 4$. Un essai qui marche ne prouve rien ; celui de $n = 2$ les départage.\nRéponse : a) $13$ allumettes ; b) $16$ allumettes ; c) Inès a raison ; d) $1$ allumette à gauche, puis $3$ par carré : $3n + 1$ ; e) $151$ allumettes pour $50$ carrés ; f) $33$ carrés avec $100$ allumettes.",
           schema: tableau(["carrés", "1", "2", "3", "4", "5"], ["allumettes", 4, 7, 10, 13, 16]),
           micros: ["litteral_expression_traduire", "litteral_expression_substituer", "litteral_expression_defi"],
         },
         {
           titre: "Trois entiers qui se suivent",
           enonce:
-            "Maé choisit trois nombres entiers qui se suivent, comme $8$, $9$ et $10$, et les additionne.\na) Faire le calcul pour $8$, $9$, $10$, puis pour $30$, $31$, $32$. Comparer chaque somme au nombre du milieu.\nb) On note $n$ le plus petit des trois. Écrire les deux suivants, puis leur somme à tous les trois, et la réduire.\nc) Montrer que cette somme est toujours le triple du nombre du milieu.\nd) Trois entiers qui se suivent ont pour somme $72$. Quels sont-ils ?",
+            "Maé choisit trois nombres entiers qui se suivent, comme $8$, $9$ et $10$, et les additionne.\na) Calculer $8 + 9 + 10$.\nb) Calculer $30 + 31 + 32$.\nc) Comparer chaque somme au nombre du milieu.\nd) On note $n$ le plus petit des trois. Écrire les deux suivants en fonction de $n$.\ne) Écrire la somme des trois nombres en fonction de $n$.\nf) Réduire cette somme.\ng) Montrer que cette somme est toujours le triple du nombre du milieu.\nh) Trois entiers qui se suivent ont pour somme $72$. Quels sont-ils ?",
           reponses: [
-            { question: "a) 1", attendu: "27" },
-            { question: "a) 2", attendu: "93" },
-            { question: "b)", attendu: ["3n+3", "3+3n"], exact: true },
-            { question: "d)", attendu: "23 ; 24 ; 25" },
+            { question: "a)", attendu: "27" },
+            { question: "b)", attendu: "93" },
+            { question: "f)", attendu: ["3n+3", "3+3n"], exact: true },
+            { question: "h)", attendu: "23 ; 24 ; 25" },
           ],
           correction:
-            "a) $8 + 9 + 10 = 27$, et $27 = 3 \\times 9$. $30 + 31 + 32 = 93$, et $93 = 3 \\times 31$. Les deux fois, la somme est le triple du nombre du milieu.\nb) Si le premier est $n$, les suivants sont $n + 1$ et $n + 2$. Leur somme : $n + n + 1 + n + 2 = 3n + 3$.\nc) Le nombre du milieu est $n + 1$. Son triple, c'est lui ajouté trois fois : $n + 1 + n + 1 + n + 1 = 3n + 3$. C'est la même expression que la somme du b) : la propriété est vraie pour TOUS les entiers, pas seulement pour ceux qu'on a essayés.\nd) La somme est le triple du nombre du milieu : le milieu vaut $72 \\div 3 = 24$. Les trois entiers sont $23$, $24$ et $25$, et $23 + 24 + 25 = 72$.\n⛔ Le piège : conclure dès le a) que « c'est toujours vrai ». Deux essais montrent deux exemples ; seul le calcul avec la lettre $n$ couvre tous les entiers d'un coup.\n⛔ Autre piège : appeler les trois nombres $n$, $m$ et $p$. Trois lettres différentes désignent trois nombres quelconques, qui ne se suivent pas forcément.\nRéponse : la somme vaut $3n + 3$, le triple du nombre du milieu $n + 1$ ; les entiers cherchés sont $23$, $24$ et $25$.",
+            "a) $8 + 9 + 10 = 27$.\nb) $30 + 31 + 32 = 93$.\nc) $27 = 3 \\times 9$ et $93 = 3 \\times 31$ : les deux fois, la somme est le triple du nombre du milieu.\nd) Si le premier est $n$, les suivants sont $n + 1$ et $n + 2$.\ne) Leur somme : $n + (n + 1) + (n + 2)$.\nf) Je réduis : $n + n + 1 + n + 2 = 3n + 3$.\ng) Le nombre du milieu est $n + 1$. Son triple, c'est lui ajouté trois fois : $n + 1 + n + 1 + n + 1 = 3n + 3$. C'est la même expression que la somme du f) : la propriété est vraie pour TOUS les entiers, pas seulement pour ceux qu'on a essayés.\nh) La somme est le triple du nombre du milieu : le milieu vaut $72 \\div 3 = 24$. Les trois entiers sont $23$, $24$ et $25$, et $23 + 24 + 25 = 72$.\n⛔ Le piège : conclure dès le c) que « c'est toujours vrai ». Deux essais montrent deux exemples ; seul le calcul avec la lettre $n$ couvre tous les entiers d'un coup.\n⛔ Autre piège : appeler les trois nombres $n$, $m$ et $p$. Trois lettres différentes désignent trois nombres quelconques, qui ne se suivent pas forcément.\nRéponse : la somme vaut $3n + 3$, le triple du nombre du milieu $n + 1$ ; les entiers cherchés sont $23$, $24$ et $25$.",
           schema: grille(["les trois entiers", "leur somme"], [["8 + 9 + 10", "27 = 3 × 9"], ["30 + 31 + 32", "93 = 3 × 31"], ["23 + 24 + 25", "72 = 3 × 24"]]),
           micros: ["litteral_expression_traduire", "litteral_expression_reduire", "litteral_expression_defi"],
         },
         {
           titre: "L'eau de la douche",
           enonce:
-            "Une pomme de douche classique débite environ $12$ litres d'eau par minute ; une pomme de douche économe, environ $6$ litres par minute.\na) Écrire le volume d'eau utilisé pendant une douche de $t$ minutes, avec chaque pomme.\nb) Calculer ces volumes pour une douche de $5$ minutes, puis de $10$ minutes. Un bain demande environ $150$ litres : une douche classique de $15$ minutes en utilise-t-elle plus ou moins ?\nc) Une famille prend $4$ douches de $5$ minutes par jour. Écrire, en fonction du nombre $j$ de jours, l'eau utilisée avec chaque pomme, puis l'économie réalisée, en réduisant.\nd) Calculer l'économie sur une année de $365$ jours.",
+            "Une pomme de douche classique débite environ $12$ litres d'eau par minute ; une pomme de douche économe, environ $6$ litres par minute.\na) Écrire le volume d'eau utilisé pendant une douche de $t$ minutes, avec chaque pomme.\nb) Calculer ces volumes pour une douche de $5$ minutes.\nc) Calculer ces volumes pour une douche de $10$ minutes.\nd) Un bain demande environ $150$ litres : une douche classique de $15$ minutes en utilise-t-elle plus ou moins ?\ne) Une famille prend $4$ douches de $5$ minutes par jour. Écrire, en fonction du nombre $j$ de jours, l'eau utilisée avec chaque pomme.\nf) Écrire l'économie réalisée en $j$ jours, en réduisant.\ng) Calculer l'économie sur une année de $365$ jours.",
           reponses: [
             { question: "a) clas.", attendu: "12t" },
             { question: "a) éco.", attendu: "6t" },
-            { question: "b) 5", attendu: "60 ; 30" },
-            { question: "b) 10", attendu: "120 ; 60" },
-            { question: "b) bain", attendu: ["plus", "davantage"] },
-            { question: "c) clas.", attendu: "240j" },
-            { question: "c) éco.", attendu: "120j" },
-            { question: "c) gain", attendu: "120j" },
-            { question: "d)", attendu: "43800" },
+            { question: "b)", attendu: "60 ; 30" },
+            { question: "c)", attendu: "120 ; 60" },
+            { question: "d)", attendu: ["plus", "davantage"] },
+            { question: "e) clas.", attendu: "240j" },
+            { question: "e) éco.", attendu: "120j" },
+            { question: "f)", attendu: "120j" },
+            { question: "g)", attendu: "43800" },
           ],
           correction:
-            "a) Chaque minute ajoute le même volume. Pour $t$ minutes, la pomme classique utilise $12t$ litres, la pomme économe $6t$ litres.\nb) Pour $t = 5$ : $12 \\times 5 = 60$ L et $6 \\times 5 = 30$ L. Pour $t = 10$ : $12 \\times 10 = 120$ L et $6 \\times 10 = 60$ L.\nUne douche classique de $15$ minutes : $12 \\times 15 = 180$ L, c'est plus qu'un bain de $150$ L.\nc) Chaque jour, la famille se douche $4 \\times 5 = 20$ minutes. En $j$ jours, avec la pomme classique : $20 \\times 12j = 240j$ litres ; avec la pomme économe : $20 \\times 6j = 120j$ litres.\nL'économie est la différence : $240j - 120j = 120j$ litres.\nd) Pour $j = 365$ : $120 \\times 365 = 43\\,800$ L, soit près de $44$ m³ d'eau (un mètre cube, c'est $1\\,000$ L).\n⛔ Le piège au c) : additionner $4 + 5 + 12 = 21$ au lieu de multiplier. Quatre douches de cinq minutes, c'est $4 \\times 5$ minutes, et chaque minute coûte $12$ litres.\nRéponse : $12t$ et $6t$ litres ; $60$ L et $30$ L pour $5$ minutes, $120$ L et $60$ L pour $10$ minutes ; l'économie vaut $120j$ litres, soit $43\\,800$ L en un an.",
+            "a) Chaque minute ajoute le même volume. Pour $t$ minutes, la pomme classique utilise $12t$ litres, la pomme économe $6t$ litres.\nb) Pour $t = 5$ : $12 \\times 5 = 60$ L et $6 \\times 5 = 30$ L.\nc) Pour $t = 10$ : $12 \\times 10 = 120$ L et $6 \\times 10 = 60$ L.\nd) Une douche classique de $15$ minutes : $12 \\times 15 = 180$ L, c'est plus qu'un bain de $150$ L.\ne) Chaque jour, la famille se douche $4 \\times 5 = 20$ minutes. En $j$ jours, avec la pomme classique : $20 \\times 12j = 240j$ litres ; avec la pomme économe : $20 \\times 6j = 120j$ litres.\nf) L'économie est la différence : $240j - 120j = 120j$ litres.\ng) Pour $j = 365$ : $120 \\times 365 = 43\\,800$ L, soit près de $44$ m³ d'eau (un mètre cube, c'est $1\\,000$ L).\n⛔ Le piège au e) : additionner $4 + 5 + 12 = 21$ au lieu de multiplier. Quatre douches de cinq minutes, c'est $4 \\times 5$ minutes, et chaque minute coûte $12$ litres.\nRéponse : $12t$ et $6t$ litres ; $60$ L et $30$ L pour $5$ minutes, $120$ L et $60$ L pour $10$ minutes ; l'économie vaut $120j$ litres, soit $43\\,800$ L en un an.",
           schema: grille(["douche de", "5 min", "10 min", "15 min"], [["12t", 60, 120, 180], ["6t", 30, 60, 90]]),
           micros: ["litteral_expression_traduire", "litteral_expression_substituer", "litteral_expression_reduire"],
         },

@@ -373,7 +373,7 @@ export const exercicesDroiteCm2: FicheExercicesData = {
         },
         {
           enonce:
-            "Les droites a, b et c coupent la droite (d).\na) Laquelle est perpendiculaire à (d) ? Vérifie avec ton équerre. Écris sa lettre.\nb) La droite b coupe-t-elle (d) ? Réponds oui ou non.\nc) La droite b est-elle perpendiculaire à (d) ? Réponds oui ou non.",
+            "Les droites a, b et c coupent la droite (d).\na) Avec ton équerre, trouve la droite perpendiculaire à (d). Écris sa lettre.\nb) La droite b coupe-t-elle (d) ? Réponds oui ou non.\nc) La droite b est-elle perpendiculaire à (d) ? Réponds oui ou non.",
           figure: fig({
             w: 10,
             h: 7,
@@ -587,7 +587,7 @@ export const exercicesDroiteCm2: FicheExercicesData = {
         },
         {
           enonce:
-            "On veut tracer la perpendiculaire à (d) qui passe par A.\na) Par quel autre point passe-t-elle : P, Q ou R ? Vérifie avec l'équerre.\nb) Sur cette perpendiculaire, quand on avance de 1 carreau vers la droite, de combien de carreaux descend-on ?",
+            "On veut tracer la perpendiculaire à (d) qui passe par A.\na) Avec l'équerre, trouve par quel autre point elle passe : P, Q ou R.\nb) Sur cette perpendiculaire, quand on avance de 1 carreau vers la droite, de combien de carreaux descend-on ?",
           figure: fig({
             w: 10,
             h: 7,

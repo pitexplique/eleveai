@@ -62,16 +62,16 @@ export const exercicesStatistiquesSeconde: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Voici les notes d'un contrôle.\na) Combien d'élèves ont passé le contrôle ?\nb) Combien ont eu au moins $12$ ?\nc) Quelle est la fréquence de la note $12$ ? Et celle des notes d'au moins $12$ ?",
+          enonce: "Voici les notes d'un contrôle.\na) Combien d'élèves ont passé le contrôle ?\nb) Combien ont eu au moins $12$ ?\nc) Quelle est la fréquence de la note $12$ ?\nd) Quelle est la fréquence des notes d'au moins $12$ ?",
           figure: tableau(["Note", "8", "10", "12", "14", "16"], ["Effectif", 3, 5, 8, 6, 3]),
           reponses: [
             { question: "a)", attendu: "25" },
             { question: "b)", attendu: "17" },
-            { question: "c) note 12", attendu: "0,32" },
-            { question: "c) au moins 12", attendu: "0,68" },
+            { question: "c)", attendu: "0,32" },
+            { question: "d)", attendu: "0,68" },
           ],
           correction:
-            "a) L'effectif total est la somme des effectifs : $3 + 5 + 8 + 6 + 3 = 25$ élèves.\nb) Au moins $12$, c'est $12$, $14$ ou $16$ : $8 + 6 + 3 = 17$ élèves.\nc) Fréquence de $12$ : $\\dfrac{8}{25} = 0{,}32$, soit $32$ %. Fréquence des notes d'au moins $12$ : $\\dfrac{17}{25} = 0{,}68$, soit $68$ %.\n⛔ Le piège au a) : répondre $5$, le nombre de notes différentes. On compte les ÉLÈVES, donc les effectifs.",
+            "a) L'effectif total est la somme des effectifs : $3 + 5 + 8 + 6 + 3 = 25$ élèves.\nb) Au moins $12$, c'est $12$, $14$ ou $16$ : $8 + 6 + 3 = 17$ élèves.\nc) Fréquence de $12$ : $\\dfrac{8}{25} = 0{,}32$, soit $32$ %.\nd) Fréquence des notes d'au moins $12$ : $\\dfrac{17}{25} = 0{,}68$, soit $68$ %.\n⛔ Le piège au a) : répondre $5$, le nombre de notes différentes. On compte les ÉLÈVES, donc les effectifs.",
           schema: diagramme("batons", [{ label: "8", value: 3 }, { label: "10", value: 5 }, { label: "12", value: 8 }, { label: "14", value: 6 }, { label: "16", value: 3 }], 2),
           micros: ["stat_lire_serie", "stat_frequence"],
         },
@@ -202,17 +202,17 @@ export const exercicesStatistiquesSeconde: FicheExercicesData = {
           micros: ["stat_ecart_type"],
         },
         {
-          enonce: "Deux archers tirent cinq flèches chacun. Points obtenus : archer A : $7$, $8$, $8$, $9$, $8$ ; archer B : $10$, $5$, $10$, $6$, $9$.\na) Calculer la moyenne de chacun.\nb) Calculer l'écart type de chacun, arrondi au centième.\nc) Lequel est le plus régulier ? Lequel choisir pour une épreuve où il faut éviter le mauvais tir ?",
+          enonce: "Deux archers tirent cinq flèches chacun. Points obtenus : archer A : $7$, $8$, $8$, $9$, $8$ ; archer B : $10$, $5$, $10$, $6$, $9$.\na) Calculer la moyenne de chacun.\nb) Calculer l'écart type de chacun, arrondi au centième.\nc) Lequel des deux archers est le plus régulier ?\nd) Lequel choisir pour une épreuve où il faut éviter le mauvais tir ?",
           reponses: [
             { question: "a) A", attendu: "8" },
             { question: "a) B", attendu: "8" },
             { question: "b) A", attendu: "0,63", tolerance: 0.01 },
             { question: "b) B", attendu: "2,10", tolerance: 0.01 },
-            { question: "c) le plus régulier", attendu: ["A", "l'archer A"] },
-            { question: "c) le choix", attendu: ["A", "l'archer A"] },
+            { question: "c)", attendu: ["A", "l'archer A"] },
+            { question: "d)", attendu: ["A", "l'archer A"] },
           ],
           correction:
-            "a) A : $\\dfrac{7 + 8 + 8 + 9 + 8}{5} = \\dfrac{40}{5} = 8$. B : $\\dfrac{10 + 5 + 10 + 6 + 9}{5} = \\dfrac{40}{5} = 8$. Même moyenne.\nb) A : écarts $-1$, $0$, $0$, $1$, $0$ ; carrés $1$, $0$, $0$, $1$, $0$ ; variance $\\dfrac{2}{5} = 0{,}4$ ; écart type $\\sqrt{0{,}4} \\approx 0{,}63$.\nB : écarts $2$, $-3$, $2$, $-2$, $1$ ; carrés $4$, $9$, $4$, $4$, $1$ ; variance $\\dfrac{22}{5} = 4{,}4$ ; écart type $\\sqrt{4{,}4} \\approx 2{,}10$.\nc) L'archer A a un écart type plus de trois fois plus petit : il est bien plus RÉGULIER. Pour éviter le mauvais tir, on choisit A.\n⭐ La moyenne seule ne les distinguait pas. C'est la dispersion qui dit la différence.",
+            "a) A : $\\dfrac{7 + 8 + 8 + 9 + 8}{5} = \\dfrac{40}{5} = 8$. B : $\\dfrac{10 + 5 + 10 + 6 + 9}{5} = \\dfrac{40}{5} = 8$. Même moyenne.\nb) A : écarts $-1$, $0$, $0$, $1$, $0$ ; carrés $1$, $0$, $0$, $1$, $0$ ; variance $\\dfrac{2}{5} = 0{,}4$ ; écart type $\\sqrt{0{,}4} \\approx 0{,}63$.\nB : écarts $2$, $-3$, $2$, $-2$, $1$ ; carrés $4$, $9$, $4$, $4$, $1$ ; variance $\\dfrac{22}{5} = 4{,}4$ ; écart type $\\sqrt{4{,}4} \\approx 2{,}10$.\nc) L'archer A a un écart type plus de trois fois plus petit : il est bien plus RÉGULIER.\nd) Pour éviter le mauvais tir, on choisit A, le plus régulier.\n⭐ La moyenne seule ne les distinguait pas. C'est la dispersion qui dit la différence.",
           schema: boite(
             [
               { label: "A", min: 7, q1: 8, mediane: 8, q3: 8, max: 9 },
@@ -305,21 +305,21 @@ export const exercicesStatistiquesSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "Le PDG dans la moyenne",
-          enonce: "Une petite entreprise compte $11$ personnes. Salaires mensuels nets : $4$ salariés à $1\\,800$ €, $3$ à $1\\,900$ €, $2$ à $2\\,100$ €, $1$ à $2\\,500$ €, et le PDG à $12\\,000$ €.\na) Calculer le salaire moyen, à l'euro près.\nb) Déterminer le salaire médian.\nc) Le PDG annonce : « chez nous, on gagne en moyenne près de $2\\,900$ € ». Est-ce faux ? Est-ce honnête ?\nd) Recalculer la moyenne et la médiane sans le PDG. Que remarque-t-on ?",
+          enonce: "Une petite entreprise compte $11$ personnes. Salaires mensuels nets : $4$ salariés à $1\\,800$ €, $3$ à $1\\,900$ €, $2$ à $2\\,100$ €, $1$ à $2\\,500$ €, et le PDG à $12\\,000$ €.\na) Calculer le salaire moyen, à l'euro près.\nb) Déterminer le salaire médian.\nc) Le PDG annonce : « chez nous, on gagne en moyenne près de $2\\,900$ € ». Cette phrase est-elle fausse ?\nd) Cette phrase est-elle honnête ?\ne) Recalculer la moyenne sans le PDG.\nf) Recalculer la médiane sans le PDG.\ng) Que remarque-t-on par rapport au a) et au b) ?",
           reponses: [
             { question: "a)", attendu: "2873", tolerance: 1 },
             { question: "b)", attendu: "1900" },
-            { question: "d) moyenne", attendu: "1960" },
-            { question: "d) médiane", attendu: "1900" },
+            { question: "e)", attendu: "1960" },
+            { question: "f)", attendu: "1900" },
           ],
           correction:
-            "a) Total : $4 \\times 1\\,800 + 3 \\times 1\\,900 + 2 \\times 2\\,100 + 2\\,500 + 12\\,000 = 7\\,200 + 5\\,700 + 4\\,200 + 2\\,500 + 12\\,000 = 31\\,600$ €. Moyenne : $\\dfrac{31\\,600}{11} \\approx 2\\,873$ €.\nb) $11$ salaires rangés : la médiane est le $6^e$. Les rangs $1$ à $4$ sont à $1\\,800$, les rangs $5$ à $7$ à $1\\,900$ : la médiane est $1\\,900$ €.\nc) Ce n'est pas faux : la moyenne vaut bien environ $2\\,873$ €. Mais dix personnes sur onze gagnent moins de $2\\,873$ € ; c'est le salaire du PDG qui tire la moyenne vers le haut. La médiane, $1\\,900$ €, décrit mieux le salarié ordinaire.\nd) Sans le PDG : moyenne $\\dfrac{19\\,600}{10} = 1\\,960$ €, médiane $1\\,900$ € (moyenne des $5^e$ et $6^e$, tous deux à $1\\,900$).\nLa moyenne perd plus de $900$ €, la médiane ne bouge pas : elle RÉSISTE aux valeurs extrêmes.\n⭐ C'est pour cela qu'on parle souvent de salaire MÉDIAN : en France aussi, le salaire moyen est au-dessus du salaire médian.",
+            "a) Total : $4 \\times 1\\,800 + 3 \\times 1\\,900 + 2 \\times 2\\,100 + 2\\,500 + 12\\,000 = 7\\,200 + 5\\,700 + 4\\,200 + 2\\,500 + 12\\,000 = 31\\,600$ €. Moyenne : $\\dfrac{31\\,600}{11} \\approx 2\\,873$ €.\nb) $11$ salaires rangés : la médiane est le $6^e$. Les rangs $1$ à $4$ sont à $1\\,800$, les rangs $5$ à $7$ à $1\\,900$ : la médiane est $1\\,900$ €.\nc) Ce n'est pas faux : la moyenne vaut bien environ $2\\,873$ €.\nd) Ce n'est pas honnête : dix personnes sur onze gagnent moins de $2\\,873$ € ; c'est le salaire du PDG qui tire la moyenne vers le haut. La médiane, $1\\,900$ €, décrit mieux le salarié ordinaire.\ne) Sans le PDG, la moyenne vaut $\\dfrac{19\\,600}{10} = 1\\,960$ €.\nf) Sans le PDG, la médiane vaut $1\\,900$ € (moyenne des $5^e$ et $6^e$, tous deux à $1\\,900$).\ng) La moyenne perd plus de $900$ €, la médiane ne bouge pas : elle RÉSISTE aux valeurs extrêmes.\n⭐ C'est pour cela qu'on parle souvent de salaire MÉDIAN : en France aussi, le salaire moyen est au-dessus du salaire médian.",
           schema: diagramme("batons", [{ label: "1 800", value: 4 }, { label: "1 900", value: 3 }, { label: "2 100", value: 2 }, { label: "2 500", value: 1 }, { label: "12 000", value: 1 }], 1),
           micros: ["stat_moyenne", "stat_mediane_quartiles", "stat_interpreter"],
         },
         {
           titre: "Deux climats, une même moyenne",
-          enonce: "Voici les températures moyennes de chaque mois, de janvier à décembre, dans deux villes (en °C, arrondies). Ville A, au bord de l'océan : $7$, $7$, $9$, $10$, $13$, $15$, $17$, $17$, $15$, $12$, $9$, $7$. Ville B, au cœur du continent : $1$, $3$, $7$, $11$, $16$, $20$, $22$, $21$, $17$, $12$, $6$, $2$.\na) Calculer la température moyenne annuelle de chaque ville.\nb) Déterminer, pour chacune, la médiane, $Q_1$, $Q_3$ et l'écart interquartile.\nc) Tracer les deux diagrammes en boîte sur un même axe, puis décrire les deux climats en une phrase chacun.",
+          enonce: "Voici les températures moyennes de chaque mois, de janvier à décembre, dans deux villes (en °C, arrondies). Ville A, au bord de l'océan : $7$, $7$, $9$, $10$, $13$, $15$, $17$, $17$, $15$, $12$, $9$, $7$. Ville B, au cœur du continent : $1$, $3$, $7$, $11$, $16$, $20$, $22$, $21$, $17$, $12$, $6$, $2$.\na) Calculer la température moyenne annuelle de chaque ville.\nb) Déterminer, pour chacune, la médiane, $Q_1$, $Q_3$ et l'écart interquartile.\nc) Tracer les deux diagrammes en boîte sur un même axe.\nd) Décrire le climat de chaque ville en une phrase.",
           reponses: [
             { question: "a) A", attendu: "11,5" },
             { question: "a) B", attendu: "11,5" },
@@ -333,7 +333,7 @@ export const exercicesStatistiquesSeconde: FicheExercicesData = {
             { question: "b) B écart interquartile", attendu: "14" },
           ],
           correction:
-            "a) Ville A : la somme des douze mois vaut $138$, et $\\dfrac{138}{12} = 11{,}5$ °C. Ville B : la somme vaut aussi $138$, donc $11{,}5$ °C. La même moyenne.\nb) On range. A : $7$, $7$, $7$, $9$, $9$, $10$, $12$, $13$, $15$, $15$, $17$, $17$. B : $1$, $2$, $3$, $6$, $7$, $11$, $12$, $16$, $17$, $20$, $21$, $22$.\nRangs : médiane entre la $6^e$ et la $7^e$ valeur, $Q_1$ la $3^e$, $Q_3$ la $9^e$.\nA : médiane $\\dfrac{10 + 12}{2} = 11$, $Q_1 = 7$, $Q_3 = 15$, écart interquartile $8$.\nB : médiane $\\dfrac{11 + 12}{2} = 11{,}5$, $Q_1 = 3$, $Q_3 = 17$, écart interquartile $14$.\nc) Même centre, mais la boîte de B est presque deux fois plus large : ses températures s'étalent de $1$ à $22$ °C, celles de A de $7$ à $17$ °C seulement.\nVille A : un climat doux toute l'année, l'océan amortit les saisons. Ville B : des hivers froids et des étés chauds, un climat CONTINENTAL.\n⭐ Avec la moyenne seule, on aurait dit « même climat ». C'est l'exemple même de la phrase du chapitre : un seul nombre ne résume jamais une série.",
+            "a) Ville A : la somme des douze mois vaut $138$, et $\\dfrac{138}{12} = 11{,}5$ °C. Ville B : la somme vaut aussi $138$, donc $11{,}5$ °C. La même moyenne.\nb) On range. A : $7$, $7$, $7$, $9$, $9$, $10$, $12$, $13$, $15$, $15$, $17$, $17$. B : $1$, $2$, $3$, $6$, $7$, $11$, $12$, $16$, $17$, $20$, $21$, $22$.\nRangs : médiane entre la $6^e$ et la $7^e$ valeur, $Q_1$ la $3^e$, $Q_3$ la $9^e$.\nA : médiane $\\dfrac{10 + 12}{2} = 11$, $Q_1 = 7$, $Q_3 = 15$, écart interquartile $8$.\nB : médiane $\\dfrac{11 + 12}{2} = 11{,}5$, $Q_1 = 3$, $Q_3 = 17$, écart interquartile $14$.\nc) Même centre, mais la boîte de B est presque deux fois plus large : ses températures s'étalent de $1$ à $22$ °C, celles de A de $7$ à $17$ °C seulement.\nd) Ville A : un climat doux toute l'année, l'océan amortit les saisons. Ville B : des hivers froids et des étés chauds, un climat CONTINENTAL.\n⭐ Avec la moyenne seule, on aurait dit « même climat ». C'est l'exemple même de la phrase du chapitre : un seul nombre ne résume jamais une série.",
           schema: boite(
             [
               { label: "A", min: 7, q1: 7, mediane: 11, q3: 15, max: 17 },
@@ -345,17 +345,17 @@ export const exercicesStatistiquesSeconde: FicheExercicesData = {
         },
         {
           titre: "La machine à paquets de pâtes",
-          enonce: "Une machine remplit des paquets de pâtes de $500$ g. Pour la contrôler, on pèse $10$ paquets, en grammes : $498$, $502$, $501$, $497$, $500$, $503$, $499$, $500$, $502$, $498$. La machine est jugée bien réglée si la masse moyenne est entre $499$ g et $501$ g ET si l'écart type est inférieur à $2$ g.\na) Calculer la masse moyenne.\nb) Calculer l'écart type, arrondi au centième.\nc) La machine est-elle bien réglée ?\nd) Le lendemain, un défaut ajoute $4$ g à chaque paquet. Sans refaire les calculs, que deviennent la moyenne et l'écart type ? Faut-il intervenir ?",
+          enonce: "Une machine remplit des paquets de pâtes de $500$ g. Pour la contrôler, on pèse $10$ paquets, en grammes : $498$, $502$, $501$, $497$, $500$, $503$, $499$, $500$, $502$, $498$. La machine est jugée bien réglée si la masse moyenne est entre $499$ g et $501$ g ET si l'écart type est inférieur à $2$ g.\na) Calculer la masse moyenne.\nb) Calculer l'écart type, arrondi au centième.\nc) La machine est-elle bien réglée ?\nd) Le lendemain, un défaut ajoute $4$ g à chaque paquet. Sans refaire les calculs, que devient la moyenne ?\ne) Sans refaire les calculs, que devient l'écart type ?\nf) Faut-il intervenir ?",
           reponses: [
             { question: "a)", attendu: "500" },
             { question: "b)", attendu: "1,90", tolerance: 0.01 },
             { question: "c)", attendu: ["oui", "vrai"] },
-            { question: "d) moyenne", attendu: "504" },
-            { question: "d) écart type", attendu: "1,90", tolerance: 0.01 },
-            { question: "d) intervenir", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "504" },
+            { question: "e)", attendu: "1,90", tolerance: 0.01 },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) La somme vaut $5\\,000$ g, donc la moyenne est $\\dfrac{5\\,000}{10} = 500$ g.\nb) Écarts à $500$ : $-2$, $2$, $1$, $-3$, $0$, $3$, $-1$, $0$, $2$, $-2$. Carrés : $4$, $4$, $1$, $9$, $0$, $9$, $1$, $0$, $4$, $4$, de somme $36$.\nVariance : $\\dfrac{36}{10} = 3{,}6$. Écart type : $\\sqrt{3{,}6} \\approx 1{,}90$ g.\nc) La moyenne, $500$ g, est entre $499$ et $501$ ; l'écart type, $1{,}90$ g, est inférieur à $2$ g. La machine est bien réglée.\nd) Chaque masse augmente de $4$ g : la moyenne passe à $504$ g, l'écart type reste $1{,}90$ g. La machine reste aussi RÉGULIÈRE, mais elle est DÉCALÉE : la moyenne sort de l'intervalle, il faut la régler.\n⭐ Les deux critères surveillent deux défauts différents : un mauvais réglage (la moyenne) et un manque de précision (l'écart type).",
+            "a) La somme vaut $5\\,000$ g, donc la moyenne est $\\dfrac{5\\,000}{10} = 500$ g.\nb) Écarts à $500$ : $-2$, $2$, $1$, $-3$, $0$, $3$, $-1$, $0$, $2$, $-2$. Carrés : $4$, $4$, $1$, $9$, $0$, $9$, $1$, $0$, $4$, $4$, de somme $36$.\nVariance : $\\dfrac{36}{10} = 3{,}6$. Écart type : $\\sqrt{3{,}6} \\approx 1{,}90$ g.\nc) La moyenne, $500$ g, est entre $499$ et $501$ ; l'écart type, $1{,}90$ g, est inférieur à $2$ g. La machine est bien réglée.\nd) Chaque masse augmente de $4$ g : la moyenne passe à $504$ g.\ne) Les écarts à la moyenne ne changent pas : l'écart type reste $1{,}90$ g. La machine reste aussi RÉGULIÈRE.\nf) Oui : la machine est DÉCALÉE, la moyenne sort de l'intervalle, il faut la régler.\n⭐ Les deux critères surveillent deux défauts différents : un mauvais réglage (la moyenne) et un manque de précision (l'écart type).",
           schema: diagramme("batons", [{ label: "497", value: 1 }, { label: "498", value: 2 }, { label: "499", value: 1 }, { label: "500", value: 2 }, { label: "501", value: 1 }, { label: "502", value: 2 }, { label: "503", value: 1 }], 3),
           micros: ["stat_moyenne", "stat_ecart_type", "stat_linearite_moyenne", "stat_interpreter"],
         },

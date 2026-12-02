@@ -619,16 +619,16 @@ export const exercicesPerimetres4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un rectangle mesure $5{,}5$ cm sur $3{,}5$ cm. On l'agrandit : toutes ses longueurs sont multipliées par $3$.\na) Calculer les dimensions du nouveau rectangle.\nb) Calculer les deux périmètres. Par combien le périmètre est-il multiplié ?",
+            "Un rectangle mesure $5{,}5$ cm sur $3{,}5$ cm. On l'agrandit : toutes ses longueurs sont multipliées par $3$.\na) Calculer les dimensions du nouveau rectangle.\nb) Calculer les deux périmètres.\nc) Par combien le périmètre est-il multiplié ?",
           reponses: [
             { question: "a) long", attendu: "16,5" },
             { question: "a) larg", attendu: "10,5" },
             { question: "b) avant", attendu: "18" },
             { question: "b) après", attendu: "54" },
-            { question: "b) ×", attendu: "3" },
+            { question: "c)", attendu: "3" },
           ],
           correction:
-            "a) $5{,}5 \\times 3 = 16{,}5$ cm et $3{,}5 \\times 3 = 10{,}5$ cm.\nb) Avant : $2 \\times (5{,}5 + 3{,}5) = 2 \\times 9 = 18$ cm. Après : $2 \\times (16{,}5 + 10{,}5) = 2 \\times 27 = 54$ cm.\nEt $54 \\div 18 = 3$ : le périmètre est multiplié par $3$, comme chaque côté. C'est normal : le périmètre est une SOMME de côtés, et chaque côté a été multiplié par $3$.\n⭐ L'aire, elle, n'obéit pas à la même règle : elle passe de $19{,}25$ cm² à $173{,}25$ cm², elle est multipliée par $9$.\n⛔ Le piège : AJOUTER $3$ au lieu de multiplier. Le rectangle de $8{,}5$ cm sur $6{,}5$ cm n'a plus la même forme, et son tour fait $30$ cm.\nRéponse : $16{,}5$ cm sur $10{,}5$ cm ; $18$ cm puis $54$ cm, le périmètre est multiplié par $3$.",
+            "a) $5{,}5 \\times 3 = 16{,}5$ cm et $3{,}5 \\times 3 = 10{,}5$ cm.\nb) Avant : $2 \\times (5{,}5 + 3{,}5) = 2 \\times 9 = 18$ cm. Après : $2 \\times (16{,}5 + 10{,}5) = 2 \\times 27 = 54$ cm.\nc) $54 \\div 18 = 3$ : le périmètre est multiplié par $3$, comme chaque côté. C'est normal : le périmètre est une SOMME de côtés, et chaque côté a été multiplié par $3$.\n⭐ L'aire, elle, n'obéit pas à la même règle : elle passe de $19{,}25$ cm² à $173{,}25$ cm², elle est multipliée par $9$.\n⛔ Le piège : AJOUTER $3$ au lieu de multiplier. Le rectangle de $8{,}5$ cm sur $6{,}5$ cm n'a plus la même forme, et son tour fait $30$ cm.\nRéponse : $16{,}5$ cm sur $10{,}5$ cm ; $18$ cm puis $54$ cm, le périmètre est multiplié par $3$.",
           schema: plan({
             unite: "cm",
             morceaux: [
@@ -793,19 +793,19 @@ export const exercicesPerimetres4e: FicheExercicesData = {
         {
           titre: "Le flocon de neige",
           enonce:
-            "On part d'un triangle équilatéral de $27$ cm de côté (étape 0). À chaque étape, on coupe chaque segment du contour en trois parts égales, et on remplace la part du milieu par deux segments de même longueur, qui forment une pointe vers l'extérieur.\na) Calculer le périmètre à l'étape 0.\nb) À l'étape 1, combien le contour a-t-il de segments, et de quelle longueur ? Calculer le périmètre.\nc) Même question aux étapes 2 et 3.\nd) Par combien le périmètre est-il multiplié à chaque étape ? En déduire le périmètre à l'étape 4.",
+            "On part d'un triangle équilatéral de $27$ cm de côté (étape 0). À chaque étape, on coupe chaque segment du contour en trois parts égales, et on remplace la part du milieu par deux segments de même longueur, qui forment une pointe vers l'extérieur.\na) Calculer le périmètre à l'étape 0.\nb) À l'étape 1, combien le contour a-t-il de segments ?\nc) À l'étape 1, quelle est la longueur de chaque segment ?\nd) Calculer le périmètre à l'étape 1.\ne) Calculer le périmètre à l'étape 2.\nf) Calculer le périmètre à l'étape 3.\ng) Par combien le périmètre est-il multiplié à chaque étape ?\nh) En déduire le périmètre à l'étape 4.",
           reponses: [
             { question: "a)", attendu: "81" },
-            { question: "b) nb", attendu: "12" },
-            { question: "b) long", attendu: "9" },
-            { question: "b) P", attendu: "108" },
-            { question: "c) P2", attendu: "144" },
-            { question: "c) P3", attendu: "192" },
-            { question: "d) ×", attendu: "4/3" },
-            { question: "d) P4", attendu: "256" },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: "9" },
+            { question: "d)", attendu: "108" },
+            { question: "e)", attendu: "144" },
+            { question: "f)", attendu: "192" },
+            { question: "g)", attendu: "4/3" },
+            { question: "h)", attendu: "256" },
           ],
           correction:
-            "a) Trois côtés de $27$ cm : $3 \\times 27 = 81$ cm.\nb) Chaque côté devient $4$ segments de $27 \\div 3 = 9$ cm : j'en enlève un (le milieu), j'en ajoute deux (la pointe). Le contour a $3 \\times 4 = 12$ segments : $12 \\times 9 = 108$ cm.\nc) Étape 2 : $12 \\times 4 = 48$ segments de $9 \\div 3 = 3$ cm, soit $48 \\times 3 = 144$ cm. Étape 3 : $48 \\times 4 = 192$ segments de $1$ cm, soit $192$ cm.\nd) À chaque étape, chaque segment est remplacé par $4$ segments trois fois plus courts : le périmètre est multiplié par $\\dfrac{4}{3}$. Je vérifie : $81 \\times \\dfrac{4}{3} = 108$. À l'étape 4 : $192 \\times \\dfrac{4}{3} = 256$ cm.\n⭐ La figure reste toujours dans le même cadre, et pourtant son tour grandit sans fin. C'est le « paradoxe de la côte » : plus on mesure une côte rocheuse de près, plus elle paraît longue.\n⛔ Le piège : croire que le tour ne change pas, puisqu'on enlève un segment de $9$ cm pour en mettre deux de $9$ cm. On enlève UN segment et on en ajoute DEUX : chaque côté gagne $9$ cm, $81 + 3 \\times 9 = 108$.\nRéponse : $81$ cm, $108$ cm, $144$ cm, $192$ cm, puis $256$ cm à l'étape 4 ; le périmètre est multiplié par $\\dfrac{4}{3}$ à chaque étape.",
+            "a) Trois côtés de $27$ cm : $3 \\times 27 = 81$ cm.\nb) Chaque côté devient $4$ segments : j'en enlève un (le milieu), j'en ajoute deux (la pointe). Le contour a $3 \\times 4 = 12$ segments.\nc) Chaque segment mesure $27 \\div 3 = 9$ cm.\nd) $12 \\times 9 = 108$ cm.\ne) Étape 2 : $12 \\times 4 = 48$ segments de $9 \\div 3 = 3$ cm, soit $48 \\times 3 = 144$ cm.\nf) Étape 3 : $48 \\times 4 = 192$ segments de $1$ cm, soit $192$ cm.\ng) À chaque étape, chaque segment est remplacé par $4$ segments trois fois plus courts : le périmètre est multiplié par $\\dfrac{4}{3}$. Je vérifie : $81 \\times \\dfrac{4}{3} = 108$.\nh) À l'étape 4 : $192 \\times \\dfrac{4}{3} = 256$ cm.\n⭐ La figure reste toujours dans le même cadre, et pourtant son tour grandit sans fin. C'est le « paradoxe de la côte » : plus on mesure une côte rocheuse de près, plus elle paraît longue.\n⛔ Le piège : croire que le tour ne change pas, puisqu'on enlève un segment de $9$ cm pour en mettre deux de $9$ cm. On enlève UN segment et on en ajoute DEUX : chaque côté gagne $9$ cm, $81 + 3 \\times 9 = 108$.\nRéponse : a) $81$ cm ; b) $12$ segments ; c) de $9$ cm ; d) $108$ cm ; e) $144$ cm ; f) $192$ cm ; g) le périmètre est multiplié par $\\dfrac{4}{3}$ à chaque étape ; h) $256$ cm à l'étape 4.",
           schema: deux(
             plan({
               unite: "cm",

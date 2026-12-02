@@ -187,21 +187,21 @@ export const exercicesDerPolynomePremiere: FicheExercicesData = {
         {
           titre: "Le coût marginal",
           enonce:
-            "Un artisan fabrique $q$ objets par semaine. Son coût, en euros, est $C(q) = 0{,}5q^2 + 10q + 200$.\na) Calculer $C'(q)$, puis $C'(20)$.\nb) Que signifie $C'(20)$ ?\nc) Calculer $C(21) - C(20)$ et comparer.",
+            "Un artisan fabrique $q$ objets par semaine. Son coût, en euros, est $C(q) = 0{,}5q^2 + 10q + 200$.\na) Calculer $C'(q)$.\nb) Calculer $C'(20)$.\nc) Que signifie $C'(20)$ ?\nd) Calculer $C(21) - C(20)$.\ne) Comparer ce résultat avec $C'(20)$.",
           reponses: [
-            { question: "a) C'(q)", attendu: ["q + 10", "C'(q) = q + 10"] },
-            { question: "a) C'(20)", attendu: "30" },
-            { question: "c)", attendu: "30,5" },
+            { question: "a)", attendu: ["q + 10", "C'(q) = q + 10"] },
+            { question: "b)", attendu: "30" },
+            { question: "d)", attendu: "30,5" },
           ],
           correction:
-            "a) $C'(q) = 0{,}5 \\times 2q + 10 = q + 10$, donc $C'(20) = 30$.\nb) Quand l'artisan fabrique déjà $20$ objets, en fabriquer un de plus coûte environ $30$ € : c'est le coût marginal.\nc) $C(20) = 200 + 200 + 200 = 600$ et $C(21) = 220{,}5 + 210 + 200 = 630{,}5$, donc $C(21) - C(20) = 30{,}5$.\nLe coût du $21$ᵉ objet est $30{,}50$ € : le coût marginal en donne une très bonne valeur approchée.\n⚠️ Les $200$ € de frais fixes disparaissent à la dérivation : ils se paient quel que soit le nombre d'objets.\n⭐ Le tableau : d'une ligne à l'autre, le coût augmente de $30{,}5$ puis de $31{,}5$ € ; le coût marginal suit $q + 10$.",
+            "a) $C'(q) = 0{,}5 \\times 2q + 10 = q + 10$.\nb) $C'(20) = 20 + 10 = 30$.\nc) Quand l'artisan fabrique déjà $20$ objets, en fabriquer un de plus coûte environ $30$ € : c'est le coût marginal.\nd) $C(20) = 200 + 200 + 200 = 600$ et $C(21) = 220{,}5 + 210 + 200 = 630{,}5$, donc $C(21) - C(20) = 30{,}5$.\ne) Le coût du $21$ᵉ objet est $30{,}50$ € : le coût marginal en donne une très bonne valeur approchée.\n⚠️ Les $200$ € de frais fixes disparaissent à la dérivation : ils se paient quel que soit le nombre d'objets.\n⭐ Le tableau : d'une ligne à l'autre, le coût augmente de $30{,}5$ puis de $31{,}5$ € ; le coût marginal suit $q + 10$.",
           schema: ecranSeulement(tableau(["q (objets)", "20", "21", "22"], ["C(q) (€)", 600, 630.5, 662])),
           micros: ["der_derivee_somme", "der_derivee_degre2", "der_calculer_nombre_derive"],
         },
         {
           titre: "Le sentier de montagne",
           enonce:
-            "L'altitude d'un sentier, en centaines de mètres, est $h(x) = -0{,}25x^3 + 1{,}5x^2 + 2$, où $x$ est la distance parcourue en kilomètres ($0 \\leqslant x \\leqslant 6$). Les tangentes en $A$ et en $S$ sont tracées.\na) Calculer $h'(x)$.\nb) Calculer $h'(2)$ et $h'(4)$, et vérifier sur les tangentes.\nc) Calculer $h'(5)$. La descente après le sommet est-elle plus raide que la montée en $A$ ?",
+            "L'altitude d'un sentier, en centaines de mètres, est $h(x) = -0{,}25x^3 + 1{,}5x^2 + 2$, où $x$ est la distance parcourue en kilomètres ($0 \\leqslant x \\leqslant 6$). Les tangentes en $A$ et en $S$ sont tracées.\na) Calculer $h'(x)$.\nb) Calculer $h'(2)$ et $h'(4)$.\nc) Vérifier ces deux valeurs sur les tangentes.\nd) Calculer $h'(5)$.\ne) La descente au kilomètre $5$ est-elle plus raide que la montée en $A$ ?",
           figure: repere(
             [-1, 7, -1, 11],
             [{ p: [-0.25, 1.5, 0, 2] }, { q: [0, 3, 0], couleur: ORANGE }, { q: [0, 0, 10], couleur: ORANGE }],
@@ -216,11 +216,11 @@ export const exercicesDerPolynomePremiere: FicheExercicesData = {
             { question: "a)", attendu: ["-0,75x^2 + 3x", "h'(x) = -0,75x^2 + 3x"] },
             { question: "b) h'(2)", attendu: "3" },
             { question: "b) h'(4)", attendu: "0" },
-            { question: "c) h'(5)", attendu: "-3,75" },
-            { question: "c) plus raide ?", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "-3,75" },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $h'(x) = -0{,}25 \\times 3x^2 + 1{,}5 \\times 2x = -0{,}75x^2 + 3x$.\nb) $h'(2) = -0{,}75 \\times 4 + 6 = 3$ : la tangente en $A$ monte bien de $3$ par pas. ✔️\n$h'(4) = -0{,}75 \\times 16 + 12 = 0$ : la tangente en $S$ est bien horizontale. ✔️\nc) $h'(5) = -0{,}75 \\times 25 + 15 = -3{,}75$.\nEn valeur absolue, $3{,}75 > 3$ : la descente au kilomètre $5$ est plus raide que la montée en $A$. Elle descend de $375$ m par kilomètre, une pente de $37{,}5$ %.\n⚠️ $-0{,}75 \\times 25 = -18{,}75$ : on calcule $x^2$ d'abord, puis on multiplie.",
+            "a) $h'(x) = -0{,}25 \\times 3x^2 + 1{,}5 \\times 2x = -0{,}75x^2 + 3x$.\nb) $h'(2) = -0{,}75 \\times 4 + 6 = 3$ et $h'(4) = -0{,}75 \\times 16 + 12 = 0$.\nc) La tangente en $A$ monte bien de $3$ par pas. ✔️ La tangente en $S$ est bien horizontale. ✔️\nd) $h'(5) = -0{,}75 \\times 25 + 15 = -3{,}75$.\ne) En valeur absolue, $3{,}75 > 3$ : la descente au kilomètre $5$ est plus raide que la montée en $A$. Elle descend de $375$ m par kilomètre, une pente de $37{,}5$ %.\n⚠️ $-0{,}75 \\times 25 = -18{,}75$ : on calcule $x^2$ d'abord, puis on multiplie.",
           micros: ["der_derivee_degre3", "der_calculer_nombre_derive"],
         },
         {
@@ -241,15 +241,15 @@ export const exercicesDerPolynomePremiere: FicheExercicesData = {
         {
           titre: "Le lancer du poids",
           enonce:
-            "La hauteur d'un poids lancé par une athlète, en mètres, est $h(x) = -0{,}05x^2 + 0{,}75x + 2$, où $x$ est la distance horizontale parcourue, en mètres.\na) Calculer $h'(x)$.\nb) Calculer $h'(0)$ et $h'(10)$. Que disent leurs signes ?\nc) Pour quelle valeur de $x$ a-t-on $h'(x) = 0$ ? Que se passe-t-il en ce point ?",
+            "La hauteur d'un poids lancé par une athlète, en mètres, est $h(x) = -0{,}05x^2 + 0{,}75x + 2$, où $x$ est la distance horizontale parcourue, en mètres.\na) Calculer $h'(x)$.\nb) Calculer $h'(0)$ et $h'(10)$.\nc) Que disent les signes de $h'(0)$ et de $h'(10)$ ?\nd) Pour quelle valeur de $x$ a-t-on $h'(x) = 0$ ?\ne) Que se passe-t-il en ce point ?",
           reponses: [
             { question: "a)", attendu: ["-0,1x + 0,75", "h'(x) = -0,1x + 0,75"] },
             { question: "b) h'(0)", attendu: "0,75" },
             { question: "b) h'(10)", attendu: "-0,25" },
-            { question: "c)", attendu: "7,5" },
+            { question: "d)", attendu: "7,5" },
           ],
           correction:
-            "a) $h'(x) = -0{,}05 \\times 2x + 0{,}75 = -0{,}1x + 0{,}75$.\nb) $h'(0) = 0{,}75$ : au départ, la trajectoire monte, avec une pente de $0{,}75$.\n$h'(10) = -1 + 0{,}75 = -0{,}25$ : à $10$ m, le poids redescend.\nc) $-0{,}1x + 0{,}75 = 0$ donne $x = 7{,}5$ : à $7{,}5$ m, la trajectoire est horizontale. Le poids est au plus haut, à $h(7{,}5) = 4{,}8125$ m, soit environ $4{,}8$ m.\n⚠️ $x$ est une DISTANCE, pas un temps : $h'(x)$ est la pente de la trajectoire, pas une vitesse.\n⭐ Le tableau de signes de $h'(x)$ : la trajectoire monte jusqu'à $7{,}5$ m, puis redescend.",
+            "a) $h'(x) = -0{,}05 \\times 2x + 0{,}75 = -0{,}1x + 0{,}75$.\nb) $h'(0) = 0{,}75$ et $h'(10) = -1 + 0{,}75 = -0{,}25$.\nc) $h'(0) > 0$ : au départ, la trajectoire monte, avec une pente de $0{,}75$. $h'(10) < 0$ : à $10$ m, le poids redescend.\nd) $-0{,}1x + 0{,}75 = 0$ donne $x = 7{,}5$.\ne) À $7{,}5$ m, la trajectoire est horizontale. Le poids est au plus haut, à $h(7{,}5) = 4{,}8125$ m, soit environ $4{,}8$ m.\n⚠️ $x$ est une DISTANCE, pas un temps : $h'(x)$ est la pente de la trajectoire, pas une vitesse.\n⭐ Le tableau de signes de $h'(x)$ : la trajectoire monte jusqu'à $7{,}5$ m, puis redescend.",
           schema: ecranSeulement(tableauSignes(["0", "$7{,}5$", "15"], [["$h'(x)$", ["+", "-"], ["0"]]])),
           micros: ["der_derivee_produit_reel", "der_derivee_degre2", "der_calculer_nombre_derive"],
         },
@@ -271,23 +271,23 @@ export const exercicesDerPolynomePremiere: FicheExercicesData = {
         {
           titre: "Le four qui chauffe",
           enonce:
-            "On allume un four. Sa température, en °C, est $T(t) = -0{,}5t^2 + 20t + 20$, où $t$ est le temps en minutes ($0 \\leqslant t \\leqslant 20$).\na) Calculer $T'(t)$.\nb) Calculer $T'(0)$, $T'(10)$ et $T'(20)$. Que représentent ces nombres ?\nc) Quelle est la température du four au bout de $20$ minutes ?",
+            "On allume un four. Sa température, en °C, est $T(t) = -0{,}5t^2 + 20t + 20$, où $t$ est le temps en minutes ($0 \\leqslant t \\leqslant 20$).\na) Calculer $T'(t)$.\nb) Calculer $T'(0)$, $T'(10)$ et $T'(20)$.\nc) Que représentent ces trois nombres ?\nd) Quelle est la température du four au bout de $20$ minutes ?",
           reponses: [
             { question: "a)", attendu: ["-t + 20", "T'(t) = -t + 20"] },
             { question: "b) T'(0)", attendu: "20" },
             { question: "b) T'(10)", attendu: "10" },
             { question: "b) T'(20)", attendu: "0" },
-            { question: "c)", attendu: "220" },
+            { question: "d)", attendu: "220" },
           ],
           correction:
-            "a) $T'(t) = -0{,}5 \\times 2t + 20 = -t + 20$.\nb) $T'(0) = 20$ ; $T'(10) = 10$ ; $T'(20) = 0$.\nCe sont des vitesses de chauffe, en °C par minute : au départ, le four gagne $20$ °C par minute ; à $10$ min, $10$ °C par minute ; à $20$ min, il ne chauffe plus.\nc) $T(20) = -0{,}5 \\times 400 + 400 + 20 = 220$ °C : la température demandée est atteinte, le thermostat la maintient.\n⚠️ $T'(20) = 0$ ne veut pas dire que le four est froid : il est à $220$ °C, mais sa température ne CHANGE plus.",
+            "a) $T'(t) = -0{,}5 \\times 2t + 20 = -t + 20$.\nb) $T'(0) = 20$ ; $T'(10) = 10$ ; $T'(20) = 0$.\nc) Ce sont des vitesses de chauffe, en °C par minute : au départ, le four gagne $20$ °C par minute ; à $10$ min, $10$ °C par minute ; à $20$ min, il ne chauffe plus.\nd) $T(20) = -0{,}5 \\times 400 + 400 + 20 = 220$ °C : la température demandée est atteinte, le thermostat la maintient.\n⚠️ $T'(20) = 0$ ne veut pas dire que le four est froid : il est à $220$ °C, mais sa température ne CHANGE plus.",
           schema: ecranSeulement(tableau(["t (min)", "0", "10", "20"], ["T′(t) (°C/min)", 20, 10, 0])),
           micros: ["der_derivee_degre2", "der_calculer_nombre_derive"],
         },
         {
           titre: "La rampe de skate",
           enonce:
-            "Le profil d'une rampe de skate, en mètres, est $h(x) = 0{,}5x^3 - 1{,}5x^2 + 2$, où $x$ est la distance horizontale en mètres. Le skateur part du point $D$.\na) Calculer $h'(x)$.\nb) Calculer $h'(0)$, $h'(1)$ et $h'(2)$, et les retrouver sur le dessin.\nc) Calculer $h'(3)$. Que fait la rampe après $B$ ?",
+            "Le profil d'une rampe de skate, en mètres, est $h(x) = 0{,}5x^3 - 1{,}5x^2 + 2$, où $x$ est la distance horizontale en mètres. Le skateur part du point $D$.\na) Calculer $h'(x)$.\nb) Calculer $h'(0)$, $h'(1)$ et $h'(2)$.\nc) Retrouver ces trois valeurs sur le dessin.\nd) Calculer $h'(3)$.\ne) Que fait la rampe après $B$ ?",
           figure: repere([-1, 4, -2, 5], [{ p: [0.5, -1.5, 0, 2] }, { q: [0, -1.5, 2.5], couleur: ORANGE }], [
             { x: 0, y: 2, label: "D" },
             { x: 1, y: 1, label: "A" },
@@ -298,10 +298,10 @@ export const exercicesDerPolynomePremiere: FicheExercicesData = {
             { question: "b) h'(0)", attendu: "0" },
             { question: "b) h'(1)", attendu: "-1,5" },
             { question: "b) h'(2)", attendu: "0" },
-            { question: "c)", attendu: "4,5" },
+            { question: "d)", attendu: "4,5" },
           ],
           correction:
-            "a) $h'(x) = 0{,}5 \\times 3x^2 - 1{,}5 \\times 2x = 1{,}5x^2 - 3x$.\nb) $h'(0) = 0$ : le skateur part à plat, en haut de la rampe, en $D$.\n$h'(1) = 1{,}5 - 3 = -1{,}5$ : en $A$, la rampe descend ; la tangente orange descend de $1{,}5$ par pas.\n$h'(2) = 6 - 6 = 0$ : en $B$, c'est le creux de la rampe, à plat, au niveau du sol.\nc) $h'(3) = 13{,}5 - 9 = 4{,}5$ : après $B$, la rampe remonte, et de plus en plus raide.\n⚠️ $1{,}5 \\times 2^2 = 6$, et non $1{,}5 \\times 2 \\times 2 \\times 2$ : le carré porte sur $x$, pas sur le coefficient.",
+            "a) $h'(x) = 0{,}5 \\times 3x^2 - 1{,}5 \\times 2x = 1{,}5x^2 - 3x$.\nb) $h'(0) = 0$ ; $h'(1) = 1{,}5 - 3 = -1{,}5$ ; $h'(2) = 6 - 6 = 0$.\nc) $h'(0) = 0$ : le skateur part à plat, en haut de la rampe, en $D$.\n$h'(1) = -1{,}5$ : en $A$, la rampe descend ; la tangente orange descend de $1{,}5$ par pas.\n$h'(2) = 0$ : en $B$, c'est le creux de la rampe, à plat, au niveau du sol.\nd) $h'(3) = 13{,}5 - 9 = 4{,}5$.\ne) Après $B$, la rampe remonte, et de plus en plus raide.\n⚠️ $1{,}5 \\times 2^2 = 6$, et non $1{,}5 \\times 2 \\times 2 \\times 2$ : le carré porte sur $x$, pas sur le coefficient.",
           micros: ["der_derivee_degre3", "der_derivee_produit_reel", "der_calculer_nombre_derive"],
         },
       ],
@@ -321,37 +321,37 @@ export const exercicesDerPolynomePremiere: FicheExercicesData = {
         {
           titre: "Une épidémie de grippe",
           enonce:
-            "Pendant une épidémie de grippe, le nombre de malades dans une ville, $t$ jours après le premier cas, est modélisé par $N(t) = -t^3 + 15t^2 + 100$, pour $t$ entre $0$ et $14$. La courbe donne ce nombre en centaines.\na) Calculer $N'(t)$.\nb) Calculer $N'(2)$, $N'(5)$ et $N'(8)$. Que représentent ces nombres ?\nc) Calculer $N'(10)$. Que se passe-t-il le jour $10$ ? Lire le nombre de malades ce jour-là.\nd) Le jour $8$, il y a plus de malades que le jour $5$. L'épidémie progresse-t-elle plus vite pour autant ?",
+            "Pendant une épidémie de grippe, le nombre de malades dans une ville, $t$ jours après le premier cas, est modélisé par $N(t) = -t^3 + 15t^2 + 100$, pour $t$ entre $0$ et $14$. La courbe donne ce nombre en centaines.\na) Calculer $N'(t)$.\nb) Calculer $N'(2)$, $N'(5)$ et $N'(8)$.\nc) Que représentent ces trois nombres ?\nd) Calculer $N'(10)$.\ne) Que se passe-t-il le jour $10$ ?\nf) Lire le nombre de malades le jour $10$.\ng) Le jour $8$, il y a plus de malades que le jour $5$. L'épidémie progresse-t-elle plus vite pour autant ?",
           figure: repere([-1, 13, -1, 7], [{ p: [-0.01, 0.15, 0, 1] }], [{ x: 10, y: 6, label: "P" }], undefined, true),
           reponses: [
             { question: "a)", attendu: ["-3t^2 + 30t", "N'(t) = -3t^2 + 30t"] },
             { question: "b) N'(2)", attendu: "48" },
             { question: "b) N'(5)", attendu: "75" },
             { question: "b) N'(8)", attendu: "48" },
-            { question: "c) N'(10)", attendu: "0" },
-            { question: "c) malades", attendu: "600" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "0" },
+            { question: "f)", attendu: "600" },
+            { question: "g)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $N'(t) = -3t^2 + 15 \\times 2t = -3t^2 + 30t$.\nb) $N'(2) = -12 + 60 = 48$ ; $N'(5) = -75 + 150 = 75$ ; $N'(8) = -192 + 240 = 48$.\nCe sont des vitesses, en malades PAR JOUR : le jour $5$, l'épidémie gagne environ $75$ malades par jour.\nc) $N'(10) = -300 + 300 = 0$ : l'épidémie ne progresse plus. C'est le pic $P$, avec $600$ malades.\nd) Non : $N(8) = 548$ et $N(5) = 350$, mais $N'(8) = 48 < N'(5) = 75$. L'épidémie ralentit déjà, c'est le signe que le pic approche.\n⚠️ Au pic, $N'(10) = 0$ et pourtant il n'y a jamais eu autant de malades : la vitesse est nulle, pas le nombre.",
+            "a) $N'(t) = -3t^2 + 15 \\times 2t = -3t^2 + 30t$.\nb) $N'(2) = -12 + 60 = 48$ ; $N'(5) = -75 + 150 = 75$ ; $N'(8) = -192 + 240 = 48$.\nc) Ce sont des vitesses, en malades PAR JOUR : le jour $5$, l'épidémie gagne environ $75$ malades par jour.\nd) $N'(10) = -300 + 300 = 0$.\ne) L'épidémie ne progresse plus : c'est le pic $P$.\nf) Au pic $P$, on lit $6$ centaines, soit $600$ malades.\ng) Non : $N(8) = 548$ et $N(5) = 350$, mais $N'(8) = 48 < N'(5) = 75$. L'épidémie ralentit déjà, c'est le signe que le pic approche.\n⚠️ Au pic, $N'(10) = 0$ et pourtant il n'y a jamais eu autant de malades : la vitesse est nulle, pas le nombre.",
           micros: ["der_derivee_degre3", "der_calculer_nombre_derive", "der_derivee_produit_reel"],
         },
         {
           titre: "La coopérative de confitures",
           enonce:
-            "Une coopérative fabrique $x$ milliers de pots de confiture par mois, avec $0 \\leqslant x \\leqslant 10$. Son bénéfice mensuel, en centaines d'euros, est $B(x) = -x^3 + 12x^2 - 21x - 10$.\na) Calculer $B'(x)$.\nb) Calculer $B'(1)$, $B'(4)$, $B'(7)$ et $B'(9)$.\nc) Quand la coopérative fabrique $4\\,000$ pots, que rapporte, environ, un millier de pots de plus ? Et quand elle en fabrique $9\\,000$ ?\nd) Vérifier la réponse c) en calculant $B(5) - B(4)$.",
+            "Une coopérative fabrique $x$ milliers de pots de confiture par mois, avec $0 \\leqslant x \\leqslant 10$. Son bénéfice mensuel, en centaines d'euros, est $B(x) = -x^3 + 12x^2 - 21x - 10$.\na) Calculer $B'(x)$.\nb) Calculer $B'(1)$, $B'(4)$, $B'(7)$ et $B'(9)$.\nc) Quand la coopérative fabrique $4\\,000$ pots, que rapporte, environ, un millier de pots de plus ?\nd) Quand elle en fabrique $9\\,000$, que rapporte, environ, un millier de pots de plus ?\ne) Vérifier la réponse c) en calculant $B(5) - B(4)$.",
           reponses: [
             { question: "a)", attendu: ["-3x^2 + 24x - 21", "B'(x) = -3x^2 + 24x - 21"] },
             { question: "b) B'(1)", attendu: "0" },
             { question: "b) B'(4)", attendu: "27" },
             { question: "b) B'(7)", attendu: "0" },
             { question: "b) B'(9)", attendu: "-48" },
-            { question: "c) 4 000 pots (€)", attendu: "2700" },
-            { question: "c) 9 000 pots (€)", attendu: ["-4800", "4800"] },
-            { question: "d)", attendu: "26" },
+            { question: "c) en €", attendu: "2700" },
+            { question: "d) en €", attendu: ["-4800", "4800"] },
+            { question: "e)", attendu: "26" },
           ],
           correction:
-            "a) $B'(x) = -3x^2 + 12 \\times 2x - 21 = -3x^2 + 24x - 21$.\nb) $B'(1) = -3 + 24 - 21 = 0$ ; $B'(4) = -48 + 96 - 21 = 27$ ; $B'(7) = -147 + 168 - 21 = 0$ ; $B'(9) = -243 + 216 - 21 = -48$.\nc) À $4\\,000$ pots, un millier de plus rapporte environ $27$ centaines d'euros, soit $2\\,700$ €.\nÀ $9\\,000$ pots, un millier de plus fait PERDRE environ $4\\,800$ € : il faut payer des heures supplémentaires, et les pots se vendent mal.\nd) $B(4) = -64 + 192 - 84 - 10 = 34$ et $B(5) = -125 + 300 - 105 - 10 = 60$ : $B(5) - B(4) = 26$, tout près de $27$. ✔️\n⭐ $B'(1) = 0$ et $B'(7) = 0$ : ce sont les deux productions où le bénéfice cesse de baisser ou de monter. On les retrouvera dans la feuille des variations.",
+            "a) $B'(x) = -3x^2 + 12 \\times 2x - 21 = -3x^2 + 24x - 21$.\nb) $B'(1) = -3 + 24 - 21 = 0$ ; $B'(4) = -48 + 96 - 21 = 27$ ; $B'(7) = -147 + 168 - 21 = 0$ ; $B'(9) = -243 + 216 - 21 = -48$.\nc) À $4\\,000$ pots, un millier de plus rapporte environ $27$ centaines d'euros, soit $2\\,700$ €.\nd) À $9\\,000$ pots, un millier de plus fait PERDRE environ $4\\,800$ € : il faut payer des heures supplémentaires, et les pots se vendent mal.\ne) $B(4) = -64 + 192 - 84 - 10 = 34$ et $B(5) = -125 + 300 - 105 - 10 = 60$ : $B(5) - B(4) = 26$, tout près de $27$. ✔️\n⭐ $B'(1) = 0$ et $B'(7) = 0$ : ce sont les deux productions où le bénéfice cesse de baisser ou de monter. On les retrouvera dans la feuille des variations.",
           schema: tableau(["x (milliers)", "1", "4", "7", "9"], ["B′(x)", 0, 27, 0, -48]),
           micros: ["der_derivee_degre3", "der_calculer_nombre_derive", "der_derivee_produit_reel", "der_derivee_somme"],
         },
@@ -375,19 +375,19 @@ export const exercicesDerPolynomePremiere: FicheExercicesData = {
         {
           titre: "La balle lancée vers le haut",
           enonce:
-            "On lance une balle verticalement vers le haut, depuis une hauteur de $1{,}5$ m. Sa hauteur, en mètres, est $h(t) = -5t^2 + 20t + 1{,}5$, où $t$ est le temps en secondes.\na) Calculer $v(t) = h'(t)$, la vitesse de la balle.\nb) Calculer $v(0)$, $v(1)$, $v(2)$ et $v(3)$. Que signifie le signe de $v(t)$ ?\nc) À quel instant la balle est-elle au plus haut ? À quelle hauteur ?\nd) Calculer $v'(t)$. Que représente ce nombre en physique ?",
+            "On lance une balle verticalement vers le haut, depuis une hauteur de $1{,}5$ m. Sa hauteur, en mètres, est $h(t) = -5t^2 + 20t + 1{,}5$, où $t$ est le temps en secondes.\na) Calculer $v(t) = h'(t)$, la vitesse de la balle.\nb) Calculer $v(0)$, $v(1)$, $v(2)$ et $v(3)$.\nc) Que signifie le signe de $v(t)$ ?\nd) À quel instant la balle est-elle au plus haut ?\ne) À quelle hauteur la balle est-elle alors ?\nf) Calculer $v'(t)$.\ng) Que représente $v'(t)$ en physique ?",
           reponses: [
             { question: "a)", attendu: ["-10t + 20", "v(t) = -10t + 20"] },
             { question: "b) v(0)", attendu: "20" },
             { question: "b) v(1)", attendu: "10" },
             { question: "b) v(2)", attendu: "0" },
             { question: "b) v(3)", attendu: "-10" },
-            { question: "c) instant", attendu: "2" },
-            { question: "c) hauteur", attendu: "21,5" },
-            { question: "d)", attendu: ["-10", "v'(t) = -10"] },
+            { question: "d)", attendu: "2" },
+            { question: "e)", attendu: "21,5" },
+            { question: "f)", attendu: ["-10", "v'(t) = -10"] },
           ],
           correction:
-            "a) $v(t) = -5 \\times 2t + 20 = -10t + 20$.\nb) $v(0) = 20$ m/s ; $v(1) = 10$ m/s ; $v(2) = 0$ ; $v(3) = -10$ m/s.\n$v(t) > 0$ : la balle monte. $v(t) < 0$ : elle redescend.\nc) Au plus haut, la balle s'arrête un instant : $v(2) = 0$. Elle y est à $h(2) = -20 + 40 + 1{,}5 = 21{,}5$ m.\nd) $v'(t) = -10$ : la vitesse perd $10$ m/s chaque seconde. C'est l'effet de la pesanteur, qui freine la montée puis accélère la chute.\n⚠️ À $t = 2$, la vitesse est nulle, mais la balle est à $21{,}5$ m : ne pas confondre la hauteur et la vitesse.",
+            "a) $v(t) = -5 \\times 2t + 20 = -10t + 20$.\nb) $v(0) = 20$ m/s ; $v(1) = 10$ m/s ; $v(2) = 0$ ; $v(3) = -10$ m/s.\nc) $v(t) > 0$ : la balle monte. $v(t) < 0$ : elle redescend.\nd) Au plus haut, la balle s'arrête un instant : $v(2) = 0$, donc à $t = 2$ s.\ne) Elle y est à $h(2) = -20 + 40 + 1{,}5 = 21{,}5$ m.\nf) $v'(t) = -10$.\ng) La vitesse perd $10$ m/s chaque seconde. C'est l'effet de la pesanteur, qui freine la montée puis accélère la chute.\n⚠️ À $t = 2$, la vitesse est nulle, mais la balle est à $21{,}5$ m : ne pas confondre la hauteur et la vitesse.",
           schema: tableau(["t (s)", "0", "1", "2", "3"], ["v(t) (m/s)", 20, 10, 0, -10]),
           micros: ["der_derivee_degre2", "der_calculer_nombre_derive", "der_derivee_produit_reel", "der_derivee_somme"],
         },

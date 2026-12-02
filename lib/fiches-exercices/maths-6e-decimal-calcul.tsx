@@ -612,25 +612,25 @@ export const exercicesDecimalCalcul6e: FicheExercicesData = {
           micros: ["decimal_calcul_defi", "decimal_multiplier"],
         },
         {
-          enonce: "Au relais $4 \\times 100$ m, les quatre coureurs font $11{,}8$ s, puis $12{,}05$ s, puis $11{,}6$ s, puis $12{,}3$ s.\na) Quel est le temps de l'équipe ?\nb) Le record du collège est $48{,}2$ s. L'équipe l'a-t-elle battu ? De combien ?",
+          enonce: "Au relais $4 \\times 100$ m, les quatre coureurs font $11{,}8$ s, puis $12{,}05$ s, puis $11{,}6$ s, puis $12{,}3$ s.\na) Quel est le temps de l'équipe ?\nb) Le record du collège est $48{,}2$ s. L'équipe l'a-t-elle battu ?\nc) De combien de secondes l'équipe a-t-elle battu le record ?",
           reponses: [
             { question: "a)", attendu: "47,75" },
             { question: "b)", attendu: ["oui"] },
-            { question: "b) écart", attendu: "0,45" },
+            { question: "c)", attendu: "0,45" },
           ],
           correction:
-            "a) Je pose virgule sous virgule, avec deux chiffres après la virgule.\n$11{,}80 + 12{,}05 = 23{,}85$. Puis $23{,}85 + 11{,}60 = 35{,}45$.\nPuis $35{,}45 + 12{,}30 = 47{,}75$. L'équipe court en $47{,}75$ s.\nb) Le plus petit temps gagne. $47{,}75 < 48{,}2$ : le record est battu.\n$48{,}20 - 47{,}75 = 0{,}45$ s.\n⛔ Le piège : poser $12{,}05$ décalé, avec le $5$ sous les dixièmes.\nRéponse : a) $47{,}75$ s ; b) oui, de $0{,}45$ s.",
+            "a) Je pose virgule sous virgule, avec deux chiffres après la virgule.\n$11{,}80 + 12{,}05 = 23{,}85$. Puis $23{,}85 + 11{,}60 = 35{,}45$.\nPuis $35{,}45 + 12{,}30 = 47{,}75$. L'équipe court en $47{,}75$ s.\nb) Le plus petit temps gagne. $47{,}75 < 48{,}2$ : le record est battu.\nc) $48{,}20 - 47{,}75 = 0{,}45$ s.\n⛔ Le piège : poser $12{,}05$ décalé, avec le $5$ sous les dixièmes.\nRéponse : a) $47{,}75$ s ; b) oui ; c) de $0{,}45$ s.",
           schema: ecranSeulement(posee("+", ["11,80", "12,05", "11,60", "12,30"], "47,75")),
           micros: ["decimal_additionner"],
         },
         {
-          enonce: "Une ficelle de $10$ m est coupée en $8$ morceaux égaux.\na) Combien mesure chaque morceau ?\nb) Et si on la coupe en $3$ morceaux égaux ? Que remarques-tu ?\nc) Donne alors une valeur arrondie au centième.",
+          enonce: "Une ficelle de $10$ m est coupée en $8$ morceaux égaux.\na) Combien mesure chaque morceau ?\nb) On coupe maintenant la ficelle en $3$ morceaux égaux. Pose la division $10 \\div 3$.\nc) Que remarques-tu sur le quotient de $10 \\div 3$ ?\nd) Donne une valeur arrondie au centième de la longueur d'un morceau.",
           reponses: [
             { question: "a)", attendu: "1,25" },
-            { question: "c)", attendu: "3,33", tolerance: 0.005 },
+            { question: "d)", attendu: "3,33", tolerance: 0.005 },
           ],
           correction:
-            "a) Je pose $10 \\div 8$. Je continue après la virgule.\n$10 \\div 8 = 1$, il reste $2$. $20 \\div 8 = 2$, il reste $4$. $40 \\div 8 = 5$, il reste $0$.\nChaque morceau mesure $1{,}25$ m.\nb) $10 \\div 3 = 3$, il reste $1$. Puis encore $10 \\div 3 = 3$, il reste $1$. Et ainsi de suite.\nLe quotient s'écrit $3{,}333\\ldots$ : il ne s'arrête jamais.\nc) Au centième : je regarde les millièmes, $3$. Je garde $3{,}33$ m.\n⭐ Contrôle du a) : $8 \\times 1{,}25 = 10$.\n⛔ Le piège : croire qu'une division finit toujours par tomber juste. $10 \\div 3$ ne tombe jamais juste.\nRéponse : a) $1{,}25$ m ; b) le quotient ne s'arrête pas ; c) environ $3{,}33$ m.",
+            "a) Je pose $10 \\div 8$. Je continue après la virgule.\n$10 \\div 8 = 1$, il reste $2$. $20 \\div 8 = 2$, il reste $4$. $40 \\div 8 = 5$, il reste $0$.\nChaque morceau mesure $1{,}25$ m.\nb) $10 \\div 3 = 3$, il reste $1$. Puis encore $10 \\div 3 = 3$, il reste $1$. Et ainsi de suite.\nc) Le quotient s'écrit $3{,}333\\ldots$ : il ne s'arrête jamais.\nd) Au centième : je regarde les millièmes, $3$. Je garde $3{,}33$ m.\n⭐ Contrôle du a) : $8 \\times 1{,}25 = 10$.\n⛔ Le piège : croire qu'une division finit toujours par tomber juste. $10 \\div 3$ ne tombe jamais juste.\nRéponse : a) $1{,}25$ m ; b) $3{,}333\\ldots$ ; c) le quotient ne s'arrête pas ; d) environ $3{,}33$ m.",
           schema: potence("10,00", "8", "1,25", [
             { texte: "20", fin: 2 },
             { texte: "40", fin: 3 },
@@ -711,17 +711,17 @@ export const exercicesDecimalCalcul6e: FicheExercicesData = {
         },
         {
           titre: "L'eau de la douche",
-          enonce: "Dans cet exercice, une douche normale utilise $12{,}5$ L d'eau par minute. Avec un pommeau économe, elle utilise $7{,}5$ L par minute. Nora se douche $8$ minutes par jour.\na) Combien de litres utilise-t-elle avec la douche normale ? Avec le pommeau économe ?\nb) Combien de litres économise-t-elle par jour ?\nc) Et en $30$ jours ?\nd) $1\\,000$ L d'eau coûtent $4$ €. Combien coûte $1$ L ? Combien économise-t-elle en $30$ jours ?",
+          enonce: "Dans cet exercice, une douche normale utilise $12{,}5$ L d'eau par minute. Avec un pommeau économe, elle utilise $7{,}5$ L par minute. Nora se douche $8$ minutes par jour.\na) Combien de litres utilise-t-elle avec la douche normale ?\nb) Combien de litres utilise-t-elle avec le pommeau économe ?\nc) Combien de litres économise-t-elle par jour ?\nd) Combien de litres économise-t-elle en $30$ jours ?\ne) $1\\,000$ L d'eau coûtent $4$ €. Combien coûte $1$ L ?\nf) Combien d'argent économise-t-elle en $30$ jours ?",
           reponses: [
-            { question: "a) norm.", attendu: "100", unite: "L" },
-            { question: "a) éco.", attendu: "60", unite: "L" },
-            { question: "b)", attendu: "40", unite: "L" },
-            { question: "c)", attendu: "1200" },
-            { question: "d) 1 L", attendu: "0,004" },
-            { question: "d) 30 j", attendu: "4,8" },
+            { question: "a)", attendu: "100", unite: "L" },
+            { question: "b)", attendu: "60", unite: "L" },
+            { question: "c)", attendu: "40", unite: "L" },
+            { question: "d)", attendu: "1200" },
+            { question: "e)", attendu: "0,004" },
+            { question: "f)", attendu: "4,8" },
           ],
           correction:
-            "a) Normale : $12{,}5 \\times 8 = 100$ L. Économe : $7{,}5 \\times 8 = 60$ L.\nb) $100 - 60 = 40$ L par jour.\nc) $40 \\times 30 = 1\\,200$ L en $30$ jours.\nd) $1$ L coûte $4 \\div 1\\,000$, soit $4 \\times 0{,}001 = 0{,}004$ €.\nPour $1\\,200$ L, je calcule $1\\,200 \\times 4 = 4\\,800$.\nTrois chiffres après la virgule : $4{,}800$, soit $4{,}8$ €.\n⭐ Contrôle : $1\\,200$ L, c'est un peu plus que $1\\,000$ L. Cela coûte un peu plus que $4$ €.\n⛔ Le piège du d) : écrire $4\\,800$ €. Un litre d'eau coûte bien moins qu'un centime.\nRéponse : a) $100$ L et $60$ L ; b) $40$ L ; c) $1\\,200$ L ; d) $0{,}004$ € par litre, et $4{,}8$ € en $30$ jours.",
+            "a) Normale : $12{,}5 \\times 8 = 100$ L.\nb) Économe : $7{,}5 \\times 8 = 60$ L.\nc) $100 - 60 = 40$ L par jour.\nd) $40 \\times 30 = 1\\,200$ L en $30$ jours.\ne) $1$ L coûte $4 \\div 1\\,000$, soit $4 \\times 0{,}001 = 0{,}004$ €.\nf) Pour $1\\,200$ L, je calcule $1\\,200 \\times 4 = 4\\,800$.\nTrois chiffres après la virgule : $4{,}800$, soit $4{,}8$ €.\n⭐ Contrôle : $1\\,200$ L, c'est un peu plus que $1\\,000$ L. Cela coûte un peu plus que $4$ €.\n⛔ Le piège du f) : écrire $4\\,800$ €. Un litre d'eau coûte bien moins qu'un centime.\nRéponse : a) $100$ L ; b) $60$ L ; c) $40$ L ; d) $1\\,200$ L ; e) $0{,}004$ € par litre ; f) $4{,}8$ € en $30$ jours.",
           schema: table(["douche", "par minute", "en 8 min"], [
             ["normale", "12,5 L", "100 L"],
             ["économe", "7,5 L", "60 L"],

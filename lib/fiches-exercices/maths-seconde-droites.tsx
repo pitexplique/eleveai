@@ -108,14 +108,14 @@ export const exercicesDroitesSeconde: FicheExercicesData = {
           micros: ["droite_vecteur_directeur"],
         },
         {
-          enonce: "Soit $d$ la droite d'équation $3x - 2y - 4 = 0$.\na) Le point $A(2\\,;\\,1)$ est-il sur $d$ ? Et le point $B(0\\,;\\,2)$ ?\nb) Le point $C$ de $d$ a pour abscisse $4$. Calculer son ordonnée.",
+          enonce: "Soit $d$ la droite d'équation $3x - 2y - 4 = 0$.\na) Le point $A(2\\,;\\,1)$ est-il sur $d$ ?\nb) Le point $B(0\\,;\\,2)$ est-il sur $d$ ?\nc) Le point $C$ de $d$ a pour abscisse $4$. Calculer son ordonnée.",
           reponses: [
-            { question: "a) A", attendu: ["oui", "vrai"] },
-            { question: "a) B", attendu: ["non", "faux"] },
-            { question: "b)", attendu: "4" },
+            { question: "a)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "4" },
           ],
           correction:
-            "a) On remplace $x$ et $y$ par les coordonnées du point : le point est sur $d$ si l'on obtient $0$.\n$A$ : $3 \\times 2 - 2 \\times 1 - 4 = 0$ : $A$ est sur $d$.\n$B$ : $3 \\times 0 - 2 \\times 2 - 4 = -8$ : $B$ n'est PAS sur $d$.\nb) $3 \\times 4 - 2y - 4 = 0$, soit $8 - 2y = 0$, donc $y = 4$. Ainsi $C(4\\,;\\,4)$.\n⛔ Le piège au a) : conclure « $B$ est sur $d$ » parce qu'on a trouvé un nombre. Il faut trouver EXACTEMENT $0$.",
+            "a) On remplace $x$ et $y$ par les coordonnées du point : le point est sur $d$ si l'on obtient $0$.\n$A$ : $3 \\times 2 - 2 \\times 1 - 4 = 0$ : $A$ est sur $d$.\nb) $B$ : $3 \\times 0 - 2 \\times 2 - 4 = -8$ : $B$ n'est PAS sur $d$.\nc) $3 \\times 4 - 2y - 4 = 0$, soit $8 - 2y = 0$, donc $y = 4$. Ainsi $C(4\\,;\\,4)$.\n⛔ Le piège au b) : conclure « $B$ est sur $d$ » parce qu'on a trouvé un nombre. Il faut trouver EXACTEMENT $0$.",
           schema: droites([-2, 6], [{ a: 3, b: -2, c: -4 }], [{ x: 2, y: 1, label: "A" }, { x: 0, y: 2, label: "B" }, { x: 4, y: 4, label: "C" }]),
           micros: ["droite_equation_cartesienne"],
         },
@@ -299,16 +299,16 @@ export const exercicesDroitesSeconde: FicheExercicesData = {
         },
         {
           titre: "Le point d'équilibre du triangle",
-          enonce: "On découpe un triangle de carton $ABC$, avec $A(1\\,;\\,6)$, $B(7\\,;\\,8)$ et $C(5\\,;\\,2)$ (unité : le cm). Il tient en équilibre sur la pointe d'un crayon en un seul point : son centre de gravité $G$, où se coupent les MÉDIANES (chaque médiane joint un sommet au milieu du côté opposé).\na) Calculer les coordonnées des milieux $I$ de $[BC]$ et $J$ de $[AC]$.\nb) Déterminer une équation cartésienne de la médiane $(AI)$, puis de la médiane $(BJ)$.\nc) Calculer les coordonnées de $G$, intersection de $(AI)$ et $(BJ)$.\nd) Comparer avec $\\left(\\dfrac{x_A + x_B + x_C}{3}\\,;\\,\\dfrac{y_A + y_B + y_C}{3}\\right)$.",
+          enonce: "On découpe un triangle de carton $ABC$, avec $A(1\\,;\\,6)$, $B(7\\,;\\,8)$ et $C(5\\,;\\,2)$ (unité : le cm). Il tient en équilibre sur la pointe d'un crayon en un seul point : son centre de gravité $G$, où se coupent les MÉDIANES (chaque médiane joint un sommet au milieu du côté opposé).\na) Calculer les coordonnées des milieux $I$ de $[BC]$ et $J$ de $[AC]$.\nb) Déterminer une équation cartésienne de la médiane $(AI)$.\nc) Déterminer une équation cartésienne de la médiane $(BJ)$.\nd) Calculer les coordonnées de $G$, intersection de $(AI)$ et $(BJ)$.\ne) Comparer avec $\\left(\\dfrac{x_A + x_B + x_C}{3}\\,;\\,\\dfrac{y_A + y_B + y_C}{3}\\right)$.",
           reponses: [
             { question: "a) I", attendu: ["(6 ; 5)", "I(6 ; 5)"], ordre: true },
             { question: "a) J", attendu: ["(3 ; 4)", "J(3 ; 4)"], ordre: true },
-            { question: "b) (AI)", attendu: "x + 5y - 31 = 0" },
-            { question: "b) (BJ)", attendu: "x - y + 1 = 0" },
-            { question: "c)", attendu: ["(13/3 ; 16/3)", "G(13/3 ; 16/3)"], ordre: true },
+            { question: "b)", attendu: "x + 5y - 31 = 0" },
+            { question: "c)", attendu: "x - y + 1 = 0" },
+            { question: "d)", attendu: ["(13/3 ; 16/3)", "G(13/3 ; 16/3)"], ordre: true },
           ],
           correction:
-            "a) $I\\left(\\dfrac{7 + 5}{2}\\,;\\,\\dfrac{8 + 2}{2}\\right)$, soit $I(6\\,;\\,5)$ ; $J\\left(\\dfrac{1 + 5}{2}\\,;\\,\\dfrac{6 + 2}{2}\\right)$, soit $J(3\\,;\\,4)$.\nb) $(AI)$ : $\\vec{AI}\\,(5\\,;\\,-1)$, et $(x - 1) \\times (-1) - (y - 6) \\times 5 = 0$, soit $-x + 1 - 5y + 30 = 0$ : $x + 5y - 31 = 0$.\n$(BJ)$ : $\\vec{BJ}\\,(-4\\,;\\,-4)$, colinéaire à $(1\\,;\\,1)$. $(x - 7) \\times 1 - (y - 8) \\times 1 = 0$ : $x - y + 1 = 0$.\nc) De la seconde : $x = y - 1$. Dans la première : $y - 1 + 5y - 31 = 0$, soit $6y = 32$, donc $y = \\dfrac{16}{3}$ et $x = \\dfrac{13}{3}$. Ainsi $G\\left(\\dfrac{13}{3}\\,;\\,\\dfrac{16}{3}\\right)$, environ $(4{,}33\\,;\\,5{,}33)$.\nd) $\\dfrac{1 + 7 + 5}{3} = \\dfrac{13}{3}$ et $\\dfrac{6 + 8 + 2}{3} = \\dfrac{16}{3}$ : c'est le même point. Le centre de gravité est la MOYENNE des trois sommets.\n⭐ La troisième médiane passe aussi par $G$ : les trois médianes d'un triangle sont CONCOURANTES.",
+            "a) $I\\left(\\dfrac{7 + 5}{2}\\,;\\,\\dfrac{8 + 2}{2}\\right)$, soit $I(6\\,;\\,5)$ ; $J\\left(\\dfrac{1 + 5}{2}\\,;\\,\\dfrac{6 + 2}{2}\\right)$, soit $J(3\\,;\\,4)$.\nb) $(AI)$ : $\\vec{AI}\\,(5\\,;\\,-1)$, et $(x - 1) \\times (-1) - (y - 6) \\times 5 = 0$, soit $-x + 1 - 5y + 30 = 0$ : $x + 5y - 31 = 0$.\nc) $(BJ)$ : $\\vec{BJ}\\,(-4\\,;\\,-4)$, colinéaire à $(1\\,;\\,1)$. $(x - 7) \\times 1 - (y - 8) \\times 1 = 0$ : $x - y + 1 = 0$.\nd) De la seconde : $x = y - 1$. Dans la première : $y - 1 + 5y - 31 = 0$, soit $6y = 32$, donc $y = \\dfrac{16}{3}$ et $x = \\dfrac{13}{3}$. Ainsi $G\\left(\\dfrac{13}{3}\\,;\\,\\dfrac{16}{3}\\right)$, environ $(4{,}33\\,;\\,5{,}33)$.\ne) $\\dfrac{1 + 7 + 5}{3} = \\dfrac{13}{3}$ et $\\dfrac{6 + 8 + 2}{3} = \\dfrac{16}{3}$ : c'est le même point. Le centre de gravité est la MOYENNE des trois sommets.\n⭐ La troisième médiane passe aussi par $G$ : les trois médianes d'un triangle sont CONCOURANTES.",
           schema: droites(
             [-1, 9],
             [{ a: 1, b: 5, c: -31, couleur: ORANGE }, { a: 1, b: -1, c: 1, couleur: VERT }],
@@ -323,14 +323,14 @@ export const exercicesDroitesSeconde: FicheExercicesData = {
         },
         {
           titre: "Le bateau et le rocher",
-          enonce: "Sur une carte marine graduée en milles, un bateau part de $P(1\\,;\\,1)$ en suivant le cap $\\vec{u}\\,(3\\,;\\,2)$. La côte est la droite d'équation $x + y - 12 = 0$, et un rocher affleure en $R(4\\,;\\,3)$.\na) Déterminer une équation cartésienne de la trajectoire du bateau.\nb) En quel point touche-t-il la côte ? Montrer que c'est le port $Q(7\\,;\\,5)$.\nc) Le rocher est-il sur sa route ?\nd) Le capitaine passe d'abord par $S(4\\,;\\,1)$, puis vise le port. Déterminer une équation de $(SQ)$ et vérifier que le rocher est évité.",
+          enonce: "Sur une carte marine graduée en milles, un bateau part de $P(1\\,;\\,1)$ en suivant le cap $\\vec{u}\\,(3\\,;\\,2)$. La côte est la droite d'équation $x + y - 12 = 0$, et un rocher affleure en $R(4\\,;\\,3)$.\na) Déterminer une équation cartésienne de la trajectoire du bateau.\nb) Montrer que le bateau touche la côte au port $Q(7\\,;\\,5)$.\nc) Le rocher est-il sur sa route ?\nd) Le capitaine passe d'abord par $S(4\\,;\\,1)$, puis vise le port. Déterminer une équation de $(SQ)$.\ne) Vérifier que le rocher n'est pas sur la droite $(SQ)$.",
           reponses: [
             { question: "a)", attendu: "2x - 3y + 1 = 0" },
             { question: "c)", attendu: ["oui", "vrai"] },
             { question: "d)", attendu: "4x - 3y - 13 = 0" },
           ],
           correction:
-            "a) $M(x\\,;\\,y)$ est sur la trajectoire si $\\vec{PM}\\,(x - 1\\,;\\,y - 1)$ et $\\vec{u}\\,(3\\,;\\,2)$ sont colinéaires : $2(x - 1) - 3(y - 1) = 0$, soit $2x - 3y + 1 = 0$.\nb) On résout $\\begin{cases} 2x - 3y + 1 = 0 \\\\ x + y - 12 = 0 \\end{cases}$. De la seconde, $x = 12 - y$ ; dans la première : $24 - 2y - 3y + 1 = 0$, soit $5y = 25$, $y = 5$ et $x = 7$. C'est bien $Q(7\\,;\\,5)$.\nc) $2 \\times 4 - 3 \\times 3 + 1 = 0$ : le rocher est EXACTEMENT sur la route. Danger !\nd) $\\vec{SQ}\\,(3\\,;\\,4)$ : $4(x - 4) - 3(y - 1) = 0$, soit $4x - 3y - 13 = 0$. Pour $R$ : $4 \\times 4 - 3 \\times 3 - 13 = -6 \\neq 0$ : le rocher n'est plus sur la route.\n⭐ Le premier cap est tout droit mais passe sur le rocher ; le détour par $S$ l'évite.\n⛔ Le piège au c) : répondre « presque » en regardant la carte. Le calcul donne $0$ : le rocher est dessus, pas à côté.",
+            "a) $M(x\\,;\\,y)$ est sur la trajectoire si $\\vec{PM}\\,(x - 1\\,;\\,y - 1)$ et $\\vec{u}\\,(3\\,;\\,2)$ sont colinéaires : $2(x - 1) - 3(y - 1) = 0$, soit $2x - 3y + 1 = 0$.\nb) On résout $\\begin{cases} 2x - 3y + 1 = 0 \\\\ x + y - 12 = 0 \\end{cases}$. De la seconde, $x = 12 - y$ ; dans la première : $24 - 2y - 3y + 1 = 0$, soit $5y = 25$, $y = 5$ et $x = 7$. C'est bien $Q(7\\,;\\,5)$.\nc) $2 \\times 4 - 3 \\times 3 + 1 = 0$ : le rocher est EXACTEMENT sur la route. Danger !\nd) $\\vec{SQ}\\,(3\\,;\\,4)$ : $4(x - 4) - 3(y - 1) = 0$, soit $4x - 3y - 13 = 0$.\ne) Pour $R$ : $4 \\times 4 - 3 \\times 3 - 13 = -6 \\neq 0$ : le rocher n'est plus sur la route.\n⭐ Le premier cap est tout droit mais passe sur le rocher ; le détour par $S$ l'évite.\n⛔ Le piège au c) : répondre « presque » en regardant la carte. Le calcul donne $0$ : le rocher est dessus, pas à côté.",
           schema: droites(
             [-1, 9],
             [{ a: 2, b: -3, c: 1 }, { a: 1, b: 1, c: -12, couleur: VERT }, { a: 4, b: -3, c: -13, couleur: ORANGE }],

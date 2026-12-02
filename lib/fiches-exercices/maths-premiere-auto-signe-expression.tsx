@@ -172,10 +172,10 @@ export const exercicesAutoSigneExpressionPremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "La courbe ci-dessous représente la fonction $f(x) = (x + 1)(x - 3)$.\na) Lire les abscisses des points où la courbe coupe l'axe des abscisses. Les retrouver par le calcul.\nb) Lire sur le dessin le signe de $f(x)$, puis le justifier par la règle des signes.",
+            "La courbe ci-dessous représente la fonction $f(x) = (x + 1)(x - 3)$.\na) Lire les abscisses des points où la courbe coupe l'axe des abscisses. Les retrouver par le calcul.\nb) Lire sur le dessin le signe de $f(x)$.\nc) Justifier ce signe par la règle des signes.",
           figure: repere([-3, 5, -5, 6], [{ q: [1, -2, -3] }], [], undefined, true),
           correction:
-            "a) Sur le dessin, la courbe coupe l'axe en $-1$ et en $3$.\nPar le calcul : $(x + 1)(x - 3) = 0$ quand $x + 1 = 0$ ou $x - 3 = 0$, soit $x = -1$ ou $x = 3$.\nb) La courbe est SOUS l'axe entre $-1$ et $3$ : $f(x) < 0$. Elle est au-dessus à l'extérieur : $f(x) > 0$.\nJustification : entre $-1$ et $3$, $x + 1$ est positif et $x - 3$ est négatif. Un produit de signes contraires est négatif.\n⭐ Le dessin et le calcul disent la même chose. Le calcul donne les valeurs EXACTES ; le dessin aide à ne pas se tromper de sens.",
+            "a) Sur le dessin, la courbe coupe l'axe en $-1$ et en $3$.\nPar le calcul : $(x + 1)(x - 3) = 0$ quand $x + 1 = 0$ ou $x - 3 = 0$, soit $x = -1$ ou $x = 3$.\nb) La courbe est SOUS l'axe entre $-1$ et $3$ : $f(x) < 0$. Elle est au-dessus à l'extérieur : $f(x) > 0$.\nc) Entre $-1$ et $3$, $x + 1$ est positif et $x - 3$ est négatif. Un produit de signes contraires est négatif.\n⭐ Le dessin et le calcul disent la même chose. Le calcul donne les valeurs EXACTES ; le dessin aide à ne pas se tromper de sens.",
           schema: tableauSignes(["−∞", "−1", "3", "+∞"], [
             ["$x + 1$", ["-", "+", "+"], ["0", ""]],
             ["$x - 3$", ["-", "-", "+"], ["", "0"]],
@@ -189,14 +189,14 @@ export const exercicesAutoSigneExpressionPremiere: FicheExercicesData = {
         {
           titre: "Le prix qui fait tout perdre",
           enonce:
-            "Un vendeur de sweat-shirts observe que, s'il les vend $x$ euros pièce, il en vend $60 - 2x$ par semaine. Sa recette est donc $R(x) = x(60 - 2x)$ euros.\na) Pour quels prix la recette est-elle nulle ? Expliquer chaque réponse par une phrase.\nb) Calculer $R(10)$ et $R(20)$.",
+            "Un vendeur de sweat-shirts observe que, s'il les vend $x$ euros pièce, il en vend $60 - 2x$ par semaine. Sa recette est donc $R(x) = x(60 - 2x)$ euros.\na) Pour quels prix la recette est-elle nulle ?\nb) Expliquer chaque réponse par une phrase.\nc) Calculer $R(10)$ et $R(20)$.",
           correction:
-            "a) $R(x)$ est un produit : il est nul quand $x = 0$ ou quand $60 - 2x = 0$.\n$60 - 2x = 0$ donne $2x = 60$, soit $x = 30$.\nÀ $0$ €, il donne ses sweat-shirts : la recette est nulle.\nÀ $30$ €, il en vend $60 - 60 = 0$ : personne n'achète, la recette est nulle aussi.\nb) $R(10) = 10 \\times (60 - 20) = 10 \\times 40 = 400$ €.\n$R(20) = 20 \\times (60 - 40) = 20 \\times 20 = 400$ €.\n⭐ Deux prix très différents, la même recette : vendre beaucoup pas cher, ou moins mais plus cher.",
+            "a) $R(x)$ est un produit : il est nul quand $x = 0$ ou quand $60 - 2x = 0$.\n$60 - 2x = 0$ donne $2x = 60$, soit $x = 30$.\nb) À $0$ €, il donne ses sweat-shirts : la recette est nulle.\nÀ $30$ €, il en vend $60 - 60 = 0$ : personne n'achète, la recette est nulle aussi.\nc) $R(10) = 10 \\times (60 - 20) = 10 \\times 40 = 400$ €.\n$R(20) = 20 \\times (60 - 40) = 20 \\times 20 = 400$ €.\n⭐ Deux prix très différents, la même recette : vendre beaucoup pas cher, ou moins mais plus cher.",
           schema: tableau(["prix (€)", "0", "10", "20", "30"], ["recette (€)", 0, 400, 400, 0]),
           reponses: [
             { question: "a)", attendu: "0 ; 30" },
-            { question: "b) R(10)", attendu: "400" },
-            { question: "b) R(20)", attendu: "400" },
+            { question: "c) R(10)", attendu: "400" },
+            { question: "c) R(20)", attendu: "400" },
           ],
           micros: ["auto_alg_produit_nul"],
         },
@@ -265,9 +265,9 @@ export const exercicesAutoSigneExpressionPremiere: FicheExercicesData = {
         {
           titre: "Le prix du billet",
           enonce:
-            "Une association organise un concert. D'après son étude, si le billet coûte $p$ euros, son bénéfice est $B(p) = (p - 5)(25 - p)$ centaines d'euros (modèle).\na) Pour quels prix le bénéfice est-il nul ?\nb) Dresser le tableau de signes de $B(p)$ pour $p$ entre $0$ et $30$.\nc) Pour quels prix l'association gagne-t-elle de l'argent ?\nd) Calculer $B(10)$, $B(15)$ et $B(20)$. Quel prix conseiller ?",
+            "Une association organise un concert. D'après son étude, si le billet coûte $p$ euros, son bénéfice est $B(p) = (p - 5)(25 - p)$ centaines d'euros (modèle).\na) Pour quels prix le bénéfice est-il nul ?\nb) Dresser le tableau de signes de $B(p)$ pour $p$ entre $0$ et $30$.\nc) Pour quels prix l'association gagne-t-elle de l'argent ?\nd) Calculer $B(10)$, $B(15)$ et $B(20)$.\ne) Parmi ces trois prix, lequel conseiller ?",
           correction:
-            "a) Produit nul : $p - 5 = 0$ ou $25 - p = 0$, soit $p = 5$ ou $p = 25$.\nb) $p - 5$ est négatif avant $5$, positif après (coefficient $1$).\n$25 - p$ est positif avant $25$, négatif après (coefficient $-1$).\nRègle des signes : $B(p)$ est négatif entre $0$ et $5$, positif entre $5$ et $25$, négatif entre $25$ et $30$.\nc) L'association gagne de l'argent pour un billet entre $5$ € et $25$ € (bornes exclues).\nd) $B(10) = 5 \\times 15 = 75$, $B(15) = 10 \\times 10 = 100$, $B(20) = 15 \\times 5 = 75$.\nSoit $7\\,500$ €, $10\\,000$ € et $7\\,500$ € : parmi ces trois prix, on conseille $15$ €.\n⭐ Trop bon marché, on ne couvre pas les frais ; trop cher, la salle se vide. Le bon prix est entre les deux racines.",
+            "a) Produit nul : $p - 5 = 0$ ou $25 - p = 0$, soit $p = 5$ ou $p = 25$.\nb) $p - 5$ est négatif avant $5$, positif après (coefficient $1$).\n$25 - p$ est positif avant $25$, négatif après (coefficient $-1$).\nRègle des signes : $B(p)$ est négatif entre $0$ et $5$, positif entre $5$ et $25$, négatif entre $25$ et $30$.\nc) L'association gagne de l'argent pour un billet entre $5$ € et $25$ € (bornes exclues).\nd) $B(10) = 5 \\times 15 = 75$, $B(15) = 10 \\times 10 = 100$, $B(20) = 15 \\times 5 = 75$.\nSoit $7\\,500$ €, $10\\,000$ € et $7\\,500$ €.\ne) Le bénéfice le plus grand est obtenu à $15$ € : parmi ces trois prix, on conseille $15$ €.\n⭐ Trop bon marché, on ne couvre pas les frais ; trop cher, la salle se vide. Le bon prix est entre les deux racines.",
           schema: (
             <>
               {tableauSignes(["0", "5", "25", "30"], [
@@ -288,16 +288,16 @@ export const exercicesAutoSigneExpressionPremiere: FicheExercicesData = {
             { question: "d) B(10)", attendu: "75" },
             { question: "d) B(15)", attendu: "100" },
             { question: "d) B(20)", attendu: "75" },
-            { question: "d) prix conseillé", attendu: "15 €" },
+            { question: "e)", attendu: "15 €" },
           ],
           micros: ["auto_alg_produit_nul", "auto_alg_signe_factorisee"],
         },
         {
           titre: "Excédent ou déficit ?",
           enonce:
-            "Dans un modèle, le solde commercial d'un pays (ses exportations moins ses importations) vaut $s(t) = (t - 3)(t - 8)$ milliards d'euros, $t$ années après 2010, pour $t$ entre $0$ et $11$.\na) Calculer $s(0)$. En 2010, le pays était-il en excédent ou en déficit ?\nb) En quelles années le solde est-il nul ?\nc) Dresser le tableau de signes de $s(t)$. Pendant quelle période le pays est-il en déficit ?",
+            "Dans un modèle, le solde commercial d'un pays (ses exportations moins ses importations) vaut $s(t) = (t - 3)(t - 8)$ milliards d'euros, $t$ années après 2010, pour $t$ entre $0$ et $11$.\na) Calculer $s(0)$.\nb) En 2010, le pays était-il en excédent ou en déficit ?\nc) En quelles années le solde est-il nul ?\nd) Dresser le tableau de signes de $s(t)$.\ne) Pendant quelle période le pays est-il en déficit ?",
           correction:
-            "a) $s(0) = (0 - 3)(0 - 8) = (-3) \\times (-8) = 24$. Le solde est positif : en 2010, le pays était en EXCÉDENT de $24$ milliards.\nb) Produit nul : $t = 3$ ou $t = 8$, soit en $2013$ et en $2018$.\nc) Les deux facteurs ont un coefficient positif : négatifs avant leur racine, positifs après.\nAvant $3$ : $(-) \\times (-) = +$. Entre $3$ et $8$ : $(+) \\times (-) = -$. Après $8$ : $(+) \\times (+) = +$.\nLe pays est en déficit entre 2013 et 2018, puis revient en excédent.\n⭐ Sur la courbe, le déficit se voit : c'est le moment où elle passe SOUS l'axe.\n⚠️ $s(0) = 24$ : $(-3) \\times (-8)$ est POSITIF. Moins par moins donne plus.",
+            "a) $s(0) = (0 - 3)(0 - 8) = (-3) \\times (-8) = 24$.\nb) Le solde est positif : en 2010, le pays était en EXCÉDENT de $24$ milliards.\nc) Produit nul : $t = 3$ ou $t = 8$, soit en $2013$ et en $2018$.\nd) Les deux facteurs ont un coefficient positif : négatifs avant leur racine, positifs après.\nAvant $3$ : $(-) \\times (-) = +$. Entre $3$ et $8$ : $(+) \\times (-) = -$. Après $8$ : $(+) \\times (+) = +$.\ne) Le pays est en déficit entre 2013 et 2018, puis revient en excédent.\n⭐ Sur la courbe, le déficit se voit : c'est le moment où elle passe SOUS l'axe.\n⚠️ $s(0) = 24$ : $(-3) \\times (-8)$ est POSITIF. Moins par moins donne plus.",
           schema: (
             <>
               {tableauSignes(["0", "3", "8", "11"], [
@@ -309,19 +309,19 @@ export const exercicesAutoSigneExpressionPremiere: FicheExercicesData = {
             </>
           ),
           reponses: [
-            { question: "a) s(0)", attendu: "24" },
-            { question: "a)", attendu: ["excédent", "en excédent"] },
-            { question: "b)", attendu: "2013 ; 2018" },
-            { question: "c) déficit", attendu: ["]3 ; 8[", "]2013 ; 2018[", "entre 2013 et 2018", "de 2013 à 2018"] },
+            { question: "a)", attendu: "24" },
+            { question: "b)", attendu: ["excédent", "en excédent"] },
+            { question: "c)", attendu: "2013 ; 2018" },
+            { question: "e)", attendu: ["]3 ; 8[", "]2013 ; 2018[", "entre 2013 et 2018", "de 2013 à 2018"] },
           ],
           micros: ["auto_alg_produit_nul", "auto_alg_signe_factorisee"],
         },
         {
           titre: "Deux offres d'électricité",
           enonce:
-            "Deux fournisseurs proposent (tarifs inventés) : offre $A$, $150$ € d'abonnement par an plus $0{,}20$ € par kWh ; offre $B$, $90$ € d'abonnement plus $0{,}25$ € par kWh.\na) Calculer le coût de chaque offre pour $1\\,000$ kWh consommés dans l'année.\nb) Pour $x$ kWh, exprimer $A(x)$, $B(x)$, puis la différence $D(x) = A(x) - B(x)$.\nc) Étudier le signe de $D(x)$. Quelle offre conseiller, selon la consommation ?",
+            "Deux fournisseurs proposent (tarifs inventés) : offre $A$, $150$ € d'abonnement par an plus $0{,}20$ € par kWh ; offre $B$, $90$ € d'abonnement plus $0{,}25$ € par kWh.\na) Calculer le coût de chaque offre pour $1\\,000$ kWh consommés dans l'année.\nb) Pour $x$ kWh, exprimer $A(x)$, $B(x)$, puis la différence $D(x) = A(x) - B(x)$.\nc) Étudier le signe de $D(x)$.\nd) Quelle offre conseiller, selon la consommation ?",
           correction:
-            "a) $A$ : $150 + 0{,}20 \\times 1\\,000 = 150 + 200 = 350$ €. $B$ : $90 + 0{,}25 \\times 1\\,000 = 90 + 250 = 340$ €.\nb) $A(x) = 150 + 0{,}2x$ et $B(x) = 90 + 0{,}25x$.\n$D(x) = 150 + 0{,}2x - 90 - 0{,}25x = 60 - 0{,}05x$.\nc) Racine : $0{,}05x = 60$, soit $x = \\dfrac{60}{0{,}05} = \\dfrac{6\\,000}{5} = 1\\,200$.\nLe coefficient $-0{,}05$ est négatif : $D(x)$ est positif avant $1\\,200$, négatif après.\n$D(x) > 0$ veut dire « $A$ coûte plus cher que $B$ ».\nConclusion : en dessous de $1\\,200$ kWh par an, choisir $B$ ; au-dessus, choisir $A$.\n⭐ Pour diviser par $0{,}05$, on multiplie le haut et le bas par $100$.",
+            "a) $A$ : $150 + 0{,}20 \\times 1\\,000 = 150 + 200 = 350$ €. $B$ : $90 + 0{,}25 \\times 1\\,000 = 90 + 250 = 340$ €.\nb) $A(x) = 150 + 0{,}2x$ et $B(x) = 90 + 0{,}25x$.\n$D(x) = 150 + 0{,}2x - 90 - 0{,}25x = 60 - 0{,}05x$.\nc) Racine : $0{,}05x = 60$, soit $x = \\dfrac{60}{0{,}05} = \\dfrac{6\\,000}{5} = 1\\,200$.\nLe coefficient $-0{,}05$ est négatif : $D(x)$ est positif avant $1\\,200$, négatif après.\nd) $D(x) > 0$ veut dire « $A$ coûte plus cher que $B$ ».\nConclusion : en dessous de $1\\,200$ kWh par an, choisir $B$ ; au-dessus, choisir $A$.\n⭐ Pour diviser par $0{,}05$, on multiplie le haut et le bas par $100$.",
           schema: tableau(["consommation (kWh)", "800", "1 200", "1 600"], ["A − B (€)", 20, 0, -20]),
           reponses: [
             { question: "a) offre A", attendu: "350 €" },
@@ -336,15 +336,15 @@ export const exercicesAutoSigneExpressionPremiere: FicheExercicesData = {
         {
           titre: "Le marché des fraises",
           enonce:
-            "Sur un marché, quand le kilo de fraises coûte $p$ euros, les clients veulent acheter $D(p) = 50 - p$ kilos (la demande), et les producteurs veulent vendre $O(p) = 2p - 10$ kilos (l'offre), pour $p$ entre $5$ et $50$ (modèle).\na) Montrer que $D(p) - O(p) = 60 - 3p$, puis étudier son signe.\nb) Pour quels prix manque-t-il des fraises ?\nc) Quel est le prix d'équilibre ? Combien de kilos s'échangent alors, et quelle est la recette des producteurs ?",
+            "Sur un marché, quand le kilo de fraises coûte $p$ euros, les clients veulent acheter $D(p) = 50 - p$ kilos (la demande), et les producteurs veulent vendre $O(p) = 2p - 10$ kilos (l'offre), pour $p$ entre $5$ et $50$ (modèle).\na) Montrer que $D(p) - O(p) = 60 - 3p$.\nb) Étudier le signe de $60 - 3p$.\nc) Pour quels prix manque-t-il des fraises ?\nd) Quel est le prix d'équilibre ?\ne) Combien de kilos s'échangent à ce prix ?\nf) Quelle est alors la recette des producteurs ?",
           correction:
-            "a) $D(p) - O(p) = 50 - p - (2p - 10) = 50 - p - 2p + 10 = 60 - 3p$.\n⚠️ Le moins devant la parenthèse change TOUS les signes : $-(2p - 10) = -2p + 10$.\nRacine : $3p = 60$, soit $p = 20$. Le coefficient $-3$ est négatif : positif avant $20$, négatif après.\nb) Il manque des fraises quand la demande dépasse l'offre, donc quand $D(p) - O(p) > 0$ : pour un prix inférieur à $20$ €.\nc) À $20$ €, la différence est nulle : l'offre égale la demande. C'est le prix d'équilibre.\nOn échange $D(20) = 50 - 20 = 30$ kilos (et $O(20) = 40 - 10 = 30$ : ✔️).\nRecette : $20 \\times 30 = 600$ €.\n⭐ Au-dessus de $20$ €, il reste des fraises invendues : les prix ont tendance à baisser. En dessous, elles manquent : ils ont tendance à monter.",
+            "a) $D(p) - O(p) = 50 - p - (2p - 10) = 50 - p - 2p + 10 = 60 - 3p$.\n⚠️ Le moins devant la parenthèse change TOUS les signes : $-(2p - 10) = -2p + 10$.\nb) Racine : $3p = 60$, soit $p = 20$. Le coefficient $-3$ est négatif : positif avant $20$, négatif après.\nc) Il manque des fraises quand la demande dépasse l'offre, donc quand $D(p) - O(p) > 0$ : pour un prix inférieur à $20$ €.\nd) À $20$ €, la différence est nulle : l'offre égale la demande. C'est le prix d'équilibre.\ne) On échange $D(20) = 50 - 20 = 30$ kilos (et $O(20) = 40 - 10 = 30$ : ✔️).\nf) Recette : $20 \\times 30 = 600$ €.\n⭐ Au-dessus de $20$ €, il reste des fraises invendues : les prix ont tendance à baisser. En dessous, elles manquent : ils ont tendance à monter.",
           schema: tableauSignes(["5", "20", "50"], [["$60 - 3p$", ["+", "-"], ["0"]]], "p"),
           reponses: [
-            { question: "b)", attendu: ["p < 20", "[5 ; 20[", "]5 ; 20["] },
-            { question: "c) prix d'équilibre", attendu: "20 €" },
-            { question: "c) quantité", attendu: "30", unite: "kg" },
-            { question: "c) recette", attendu: "600 €" },
+            { question: "c)", attendu: ["p < 20", "[5 ; 20[", "]5 ; 20["] },
+            { question: "d)", attendu: "20 €" },
+            { question: "e)", attendu: "30", unite: "kg" },
+            { question: "f)", attendu: "600 €" },
           ],
           micros: ["auto_alg_signe_premier_degre"],
         },

@@ -255,10 +255,11 @@ export const exercicesAires4e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Sur ce quadrillage, chaque carreau est un carré de $1$ cm de côté.\na) Combien de carreaux la figure recouvre-t-elle ? Quelle est son aire ?\nb) Léo annonce $22$. Qu'a-t-il mesuré ?",
+          enonce: "Sur ce quadrillage, chaque carreau est un carré de $1$ cm de côté.\na) Combien de carreaux la figure recouvre-t-elle ?\nb) Quelle est l'aire de la figure ?\nc) Léo annonce $22$. Qu'a-t-il mesuré ?",
           reponses: [
             { question: "a)", attendu: "18" },
-            { question: "b)", attendu: ["périmètre", "le périmètre"] },
+            { question: "b)", attendu: "18" },
+            { question: "c)", attendu: ["périmètre", "le périmètre"] },
           ],
           figure: plan("cm", [
             { grille: [0, 0, 6, 5] },
@@ -266,7 +267,7 @@ export const exercicesAires4e: FicheExercicesData = {
             { cote: [[0, 0], [1, 0]], label: "1 cm" },
           ]),
           correction:
-            "Une aire, c'est le nombre de carrés unités qui recouvrent la figure, sans trou ni chevauchement.\na) Je découpe la figure en deux rectangles de carreaux. En bas : $2$ rangées de $6$ carreaux, soit $2 \\times 6 = 12$. En haut à gauche : $3$ rangées de $2$ carreaux, soit $3 \\times 2 = 6$. En tout : $12 + 6 = 18$ carreaux.\nChaque carreau a une aire de $1$ cm², donc l'aire de la figure vaut $18$ cm².\nb) Léo a suivi le bord : $6 + 2 + 4 + 3 + 2 + 5 = 22$. C'est le PÉRIMÈTRE, une longueur en cm, pas une aire.\n⛔ Le piège : compter le tour au lieu de l'intérieur. Le tour se mesure en cm, la surface en cm².\nRéponse : $18$ carreaux, soit une aire de $18$ cm² ; Léo a mesuré le périmètre, $22$ cm.",
+            "Une aire, c'est le nombre de carrés unités qui recouvrent la figure, sans trou ni chevauchement.\na) Je découpe la figure en deux rectangles de carreaux. En bas : $2$ rangées de $6$ carreaux, soit $2 \\times 6 = 12$. En haut à gauche : $3$ rangées de $2$ carreaux, soit $3 \\times 2 = 6$. En tout : $12 + 6 = 18$ carreaux.\nb) Chaque carreau a une aire de $1$ cm², donc l'aire de la figure vaut $18$ cm².\nc) Léo a suivi le bord : $6 + 2 + 4 + 3 + 2 + 5 = 22$. C'est le PÉRIMÈTRE, une longueur en cm, pas une aire.\n⛔ Le piège : compter le tour au lieu de l'intérieur. Le tour se mesure en cm, la surface en cm².\nRéponse : a) $18$ carreaux ; b) une aire de $18$ cm² ; c) Léo a mesuré le périmètre, $22$ cm.",
           schema: plan("cm", [
             { grille: [0, 0, 6, 5] },
             { poly: [[0, 0], [6, 0], [6, 2], [0, 2]], fond: "bleu" },
@@ -523,15 +524,15 @@ export const exercicesAires4e: FicheExercicesData = {
           micros: ["aire_triangle"],
         },
         {
-          enonce: "On carrelle le sol d'une pièce rectangulaire de $4$ m sur $3$ m avec des carreaux carrés de $50$ cm de côté.\na) Calculer l'aire de la pièce en m², puis en cm².\nb) Calculer l'aire d'un carreau en cm².\nc) Combien faut-il de carreaux, sans compter les chutes ?",
+          enonce: "On carrelle le sol d'une pièce rectangulaire de $4$ m sur $3$ m avec des carreaux carrés de $50$ cm de côté.\na) Calculer l'aire de la pièce en m².\nb) Convertir cette aire en cm².\nc) Calculer l'aire d'un carreau en cm².\nd) Combien faut-il de carreaux, sans compter les chutes ?",
           reponses: [
-            { question: "a) m²", attendu: "12", unite: "m²" },
-            { question: "a) cm²", attendu: "120000", unite: "cm²" },
-            { question: "b)", attendu: "2500", unite: "cm²" },
-            { question: "c)", attendu: "48" },
+            { question: "a)", attendu: "12", unite: "m²" },
+            { question: "b)", attendu: "120000", unite: "cm²" },
+            { question: "c)", attendu: "2500", unite: "cm²" },
+            { question: "d)", attendu: "48" },
           ],
           correction:
-            "a) $\\mathcal{A} = 4 \\times 3 = 12$ m². Un mètre carré est un carré de $100$ cm sur $100$ cm : $1$ m² $= 100 \\times 100 = 10\\,000$ cm². Donc $12$ m² $= 120\\,000$ cm².\nb) Un carreau est un carré : $\\mathcal{A} = 50 \\times 50 = 2\\,500$ cm².\nc) $120\\,000 \\div 2\\,500 = 48$ carreaux.\n⭐ Contrôle par les longueurs : $400 \\div 50 = 8$ carreaux sur la longueur, $300 \\div 50 = 6$ sur la largeur, et $8 \\times 6 = 48$. Le quadrillage du dessin les montre.\n⛔ Le piège : convertir avec $100$ au lieu de $10\\,000$ : $12$ m² deviendraient $1\\,200$ cm², moins qu'un seul carreau ! Ou diviser l'aire par une longueur, $12 \\div 0{,}5 = 24$.\nRéponse : $12$ m² $= 120\\,000$ cm² ; $2\\,500$ cm² par carreau ; $48$ carreaux.",
+            "a) $\\mathcal{A} = 4 \\times 3 = 12$ m².\nb) Un mètre carré est un carré de $100$ cm sur $100$ cm : $1$ m² $= 100 \\times 100 = 10\\,000$ cm². Donc $12$ m² $= 120\\,000$ cm².\nc) Un carreau est un carré : $\\mathcal{A} = 50 \\times 50 = 2\\,500$ cm².\nd) $120\\,000 \\div 2\\,500 = 48$ carreaux.\n⭐ Contrôle par les longueurs : $400 \\div 50 = 8$ carreaux sur la longueur, $300 \\div 50 = 6$ sur la largeur, et $8 \\times 6 = 48$. Le quadrillage du dessin les montre.\n⛔ Le piège : convertir avec $100$ au lieu de $10\\,000$ : $12$ m² deviendraient $1\\,200$ cm², moins qu'un seul carreau ! Ou diviser l'aire par une longueur, $12 \\div 0{,}5 = 24$.\nRéponse : $12$ m² $= 120\\,000$ cm² ; $2\\,500$ cm² par carreau ; $48$ carreaux.",
           schema: plan("m", [
             { grille: [0, 0, 4, 3], pas: 0.5 },
             { poly: [[0, 0], [4, 0], [4, 3], [0, 3]], fond: "bleu" },
@@ -678,16 +679,16 @@ export const exercicesAires4e: FicheExercicesData = {
         {
           titre: "Le champ des deux sœurs",
           enonce:
-            "Deux sœurs héritent d'un champ triangulaire. Un côté, le long de la route, mesure $120$ m ; le sommet opposé est à $80$ m de la route.\na) Calculer l'aire du champ en m², puis en hectares.\nb) Lina propose de couper le champ en ligne droite, du sommet jusqu'au MILIEU du côté de la route. Les deux parts ont-elles la même aire ?\nc) Sarah propose plutôt une clôture parallèle à la route, à mi-chemin du sommet, donc à $40$ m de la route. Calculer l'aire de la part du haut. Ce partage est-il juste ?",
+            "Deux sœurs héritent d'un champ triangulaire. Un côté, le long de la route, mesure $120$ m ; le sommet opposé est à $80$ m de la route.\na) Calculer l'aire du champ en m².\nb) Convertir cette aire en hectares.\nc) Lina propose de couper le champ en ligne droite, du sommet jusqu'au MILIEU du côté de la route. Les deux parts ont-elles la même aire ?\nd) Sarah propose plutôt une clôture parallèle à la route, à mi-chemin du sommet, donc à $40$ m de la route. Calculer l'aire de la part du haut.\ne) Le partage de Sarah est-il juste ?",
           reponses: [
-            { question: "a) m²", attendu: "4800", unite: "m²" },
-            { question: "a) ha", attendu: "0,48", unite: "ha" },
-            { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c) aire", attendu: "1200" },
-            { question: "c) juste", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "4800", unite: "m²" },
+            { question: "b)", attendu: "0,48", unite: "ha" },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "1200" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) La base est le côté de la route, $120$ m, et la hauteur la distance du sommet à la route, $80$ m : $\\mathcal{A} = \\dfrac{120 \\times 80}{2} = 4\\,800$ m².\nUn hectare est un carré de $100$ m de côté, soit $10\\,000$ m² : $4\\,800 \\div 10\\,000 = 0{,}48$ ha.\nb) Chaque part est un triangle de base $120 \\div 2 = 60$ m et de MÊME hauteur $80$ m (même sommet, même route) : $\\dfrac{60 \\times 80}{2} = 2\\,400$ m² chacune. Oui, ce partage est juste : $2\\,400 + 2\\,400 = 4\\,800$.\nc) La part du haut est un petit triangle. Sa base, la clôture, relie les milieux des deux autres côtés : elle mesure la moitié de $120$ m, soit $60$ m. Sa hauteur est ce qui reste au-dessus de la clôture, $80 - 40 = 40$ m : $\\dfrac{60 \\times 40}{2} = 1\\,200$ m².\nLa part du bas : $4\\,800 - 1\\,200 = 3\\,600$ m², trois fois plus. Ce partage n'est pas juste.\n⛔ Le piège : croire que couper à mi-hauteur coupe l'aire en deux. En haut, le champ est étroit : la moitié de la hauteur ne porte qu'un quart de la surface.\nRéponse : $4\\,800$ m², soit $0{,}48$ ha ; la coupe de Lina donne deux parts de $2\\,400$ m² ; la clôture de Sarah donne $1\\,200$ m² et $3\\,600$ m², un partage injuste.",
+            "a) La base est le côté de la route, $120$ m, et la hauteur la distance du sommet à la route, $80$ m : $\\mathcal{A} = \\dfrac{120 \\times 80}{2} = 4\\,800$ m².\nb) Un hectare est un carré de $100$ m de côté, soit $10\\,000$ m² : $4\\,800 \\div 10\\,000 = 0{,}48$ ha.\nc) Chaque part est un triangle de base $120 \\div 2 = 60$ m et de MÊME hauteur $80$ m (même sommet, même route) : $\\dfrac{60 \\times 80}{2} = 2\\,400$ m² chacune. Oui, ce partage est juste : $2\\,400 + 2\\,400 = 4\\,800$.\nd) La part du haut est un petit triangle. Sa base, la clôture, relie les milieux des deux autres côtés : elle mesure la moitié de $120$ m, soit $60$ m. Sa hauteur est ce qui reste au-dessus de la clôture, $80 - 40 = 40$ m : $\\dfrac{60 \\times 40}{2} = 1\\,200$ m².\ne) La part du bas : $4\\,800 - 1\\,200 = 3\\,600$ m², trois fois plus. Ce partage n'est pas juste.\n⛔ Le piège : croire que couper à mi-hauteur coupe l'aire en deux. En haut, le champ est étroit : la moitié de la hauteur ne porte qu'un quart de la surface.\nRéponse : $4\\,800$ m², soit $0{,}48$ ha ; la coupe de Lina donne deux parts de $2\\,400$ m² ; la clôture de Sarah donne $1\\,200$ m² et $3\\,600$ m², un partage injuste.",
           schema: deux(
             plan("m", [
               { poly: [[0, 0], [60, 0], [40, 80]], fond: "bleu" },

@@ -351,7 +351,7 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
         {
           titre: "Le plan d'entraînement",
           enonce:
-            "Pour préparer un semi-marathon, Hugo court $20$ km la première semaine, puis augmente sa distance de $10$ % chaque semaine. La colonne B est arrondie au centième.\na) Quelle formule écrire en B3 ?\nb) À partir de quelle semaine court-il plus de $30$ km ?\nc) Quelle formule écrire en B8 pour la distance totale des six semaines ? Que vaut-elle ?",
+            "Pour préparer un semi-marathon, Hugo court $20$ km la première semaine, puis augmente sa distance de $10$ % chaque semaine. La colonne B est arrondie au centième.\na) Quelle formule écrire en B3 ?\nb) À partir de quelle semaine court-il plus de $30$ km ?\nc) Quelle formule écrire en B8 pour la distance totale des six semaines ?\nd) Que vaut cette distance totale ?",
           figure: feuille([
             ["Semaine", "Distance (km)"],
             [1, 20],
@@ -362,19 +362,19 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
             [6, 32.21],
           ]),
           correction:
-            "a) $+10$ % : on multiplie par $1{,}1$. En B3 : « =B2*1,1 ». $20 \\times 1{,}1 = 22$.\nb) Semaine $5$ : $29{,}28$ km, pas encore. Semaine $6$ : $32{,}21$ km. C'est à partir de la semaine $6$.\nc) En B8 : « =SOMME(B2:B7) ».\nElle vaut $20 + 22 + 24{,}2 + 26{,}62 + 29{,}28 + 32{,}21 = 154{,}31$ km.\n⚠️ La SOMME va de B2 à B7 : B1 contient le titre, et B8 est la cellule du total elle-même.",
+            "a) $+10$ % : on multiplie par $1{,}1$. En B3 : « =B2*1,1 ». $20 \\times 1{,}1 = 22$.\nb) Semaine $5$ : $29{,}28$ km, pas encore. Semaine $6$ : $32{,}21$ km. C'est à partir de la semaine $6$.\nc) En B8 : « =SOMME(B2:B7) ».\nd) Elle vaut $20 + 22 + 24{,}2 + 26{,}62 + 29{,}28 + 32{,}21 = 154{,}31$ km.\n⚠️ La SOMME va de B2 à B7 : B1 contient le titre, et B8 est la cellule du total elle-même.",
           reponses: [
             { question: "a)", attendu: ["=B2*1,1", "=B2*1,10", "=B2*1.1", "=B2*1.10"], exact: true },
             { question: "b)", attendu: ["6","semaine 6"] },
-            { question: "c) formule", attendu: ["=SOMME(B2:B7)", "=B2+B3+B4+B5+B6+B7"], exact: true },
-            { question: "c) valeur", attendu: "154,31" },
+            { question: "c)", attendu: ["=SOMME(B2:B7)", "=B2+B3+B4+B5+B6+B7"], exact: true },
+            { question: "d)", attendu: "154,31" },
           ],
           micros: ["info_tableur_ecrire_formule", "info_tableur_exploiter_colonne"],
         },
         {
           titre: "L'énergie d'une journée",
           enonce:
-            "En physique, l'énergie consommée par un appareil, en wattheures (Wh), vaut sa puissance en watts multipliée par sa durée d'utilisation en heures. Une famille note sa journée dans une feuille de calcul.\na) Que calcule la formule de D2, affichée dans la barre ? Vérifier la valeur affichée.\nb) On recopie D2 jusqu'en D5. Quelles valeurs apparaissent ?\nc) Quelle formule écrire en D6 pour le total ? Le convertir en kWh.\nd) Au prix de $0{,}25$ € le kWh (prix d'un modèle), combien coûte cette journée ?",
+            "En physique, l'énergie consommée par un appareil, en wattheures (Wh), vaut sa puissance en watts multipliée par sa durée d'utilisation en heures. Une famille note sa journée dans une feuille de calcul.\na) Que calcule la formule de D2, affichée dans la barre ?\nb) Vérifier la valeur affichée en D2.\nc) On recopie D2 jusqu'en D5. Quelles valeurs apparaissent ?\nd) Quelle formule écrire en D6 pour le total ?\ne) Convertir ce total en kWh.\nf) Au prix de $0{,}25$ € le kWh (prix d'un modèle), combien coûte cette journée ?",
           figure: feuille(
             [
               ["Appareil", "Puissance (W)", "Durée (h)", "Énergie (Wh)"],
@@ -387,21 +387,21 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
             { surligne: ["D2"], barre: ["D2", "=B2*C2"] },
           ),
           correction:
-            "a) « =B2*C2 » multiplie la puissance par la durée : c'est l'énergie, $E = P \\times t$. Pour le four : $2\\,000 \\times 0{,}5 = 1\\,000$ Wh.\nb) Recopiée vers le bas, la formule devient « =B3*C3 », « =B4*C4 », « =B5*C5 ».\nLave-linge : $1\\,000 \\times 1{,}5 = 1\\,500$ Wh. Ordinateur : $50 \\times 6 = 300$ Wh. Box : $10 \\times 24 = 240$ Wh.\nc) En D6 : « =SOMME(D2:D5) ». Total : $1\\,000 + 1\\,500 + 300 + 240 = 3\\,040$ Wh, soit $3{,}04$ kWh.\nd) $3{,}04 \\times 0{,}25 = 0{,}76$ € pour la journée.\n⭐ La petite box, allumée $24$ h sur $24$, consomme presque autant que l'ordinateur : la durée compte autant que la puissance.",
+            "a) « =B2*C2 » multiplie la puissance par la durée : c'est l'énergie, $E = P \\times t$.\nb) Pour le four : $2\\,000 \\times 0{,}5 = 1\\,000$ Wh.\nc) Recopiée vers le bas, la formule devient « =B3*C3 », « =B4*C4 », « =B5*C5 ».\nLave-linge : $1\\,000 \\times 1{,}5 = 1\\,500$ Wh. Ordinateur : $50 \\times 6 = 300$ Wh. Box : $10 \\times 24 = 240$ Wh.\nd) En D6 : « =SOMME(D2:D5) ». Total : $1\\,000 + 1\\,500 + 300 + 240 = 3\\,040$ Wh.\ne) $3\\,040$ Wh, soit $3{,}04$ kWh.\nf) $3{,}04 \\times 0{,}25 = 0{,}76$ € pour la journée.\n⭐ La petite box, allumée $24$ h sur $24$, consomme presque autant que l'ordinateur : la durée compte autant que la puissance.",
           reponses: [
-            { question: "b) (D3 ; D4 ; D5)", attendu: "1500 ; 300 ; 240", ordre: true },
-            { question: "c) formule", attendu: ["=SOMME(D2:D5)", "=D2+D3+D4+D5"], exact: true },
-            { question: "c) en kWh", attendu: "3,04" },
-            { question: "d)", attendu: "0,76 €" },
+            { question: "c) (D3 ; D4 ; D5)", attendu: "1500 ; 300 ; 240", ordre: true },
+            { question: "d)", attendu: ["=SOMME(D2:D5)", "=D2+D3+D4+D5"], exact: true },
+            { question: "e)", attendu: "3,04" },
+            { question: "f)", attendu: "0,76 €" },
           ],
           micros: ["info_tableur_comprendre_formule", "info_tableur_ecrire_formule", "info_tableur_lire"],
         },
         {
           titre: "Hors taxes, toutes taxes",
           enonce:
-            "Un commerçant tape ses prix hors taxes (HT) dans la colonne B. En C2, il écrit « =B2*1,2 », et en D2, « =C2-B2 ».\na) Que calculent C2 et D2 ? Donner leurs valeurs pour un prix HT de $45$ €.\nb) Un client ne connaît que le prix TTC, écrit en C3 : $54$ €. Quelle formule écrire en B3 pour retrouver le prix HT ?",
+            "Un commerçant tape ses prix hors taxes (HT) dans la colonne B. En C2, il écrit « =B2*1,2 », et en D2, « =C2-B2 ».\na) Que calculent C2 et D2 ?\nb) Donner les valeurs de C2 et de D2 pour un prix HT de $45$ €.\nc) Un client ne connaît que le prix TTC, écrit en C3 : $54$ €. Quelle formule écrire en B3 pour retrouver le prix HT ?",
           correction:
-            "a) « =B2*1,2 » ajoute $20$ % au prix HT : c'est le prix toutes taxes comprises (TTC), avec une TVA à $20$ %. $45 \\times 1{,}2 = 54$ €.\n« =C2-B2 » est la différence TTC moins HT : le montant de la TVA. $54 - 45 = 9$ €.\nb) Pour revenir en arrière, on DIVISE par le même coefficient : en B3, « =C3/1,2 ». $\\dfrac{54}{1{,}2} = 45$ €.\n⚠️ « =C3*0,8 » donnerait $43{,}20$ € : enlever $20$ % n'annule pas une hausse de $20$ %.",
+            "a) « =B2*1,2 » ajoute $20$ % au prix HT : c'est le prix toutes taxes comprises (TTC), avec une TVA à $20$ %.\n« =C2-B2 » est la différence TTC moins HT : le montant de la TVA.\nb) C2 : $45 \\times 1{,}2 = 54$ €. D2 : $54 - 45 = 9$ €.\nc) Pour revenir en arrière, on DIVISE par le même coefficient : en B3, « =C3/1,2 ». $\\dfrac{54}{1{,}2} = 45$ €.\n⚠️ « =C3*0,8 » donnerait $43{,}20$ € : enlever $20$ % n'annule pas une hausse de $20$ %.",
           schema: ecranSeulement(
             feuille(
               [
@@ -412,16 +412,16 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
             ),
           ),
           reponses: [
-            { question: "a) C2", attendu: "54" },
-            { question: "a) D2", attendu: "9" },
-            { question: "b)", attendu: ["=C3/1,2", "=C3/1.2"], exact: true },
+            { question: "b) C2", attendu: "54" },
+            { question: "b) D2", attendu: "9" },
+            { question: "c)", attendu: ["=C3/1,2", "=C3/1.2"], exact: true },
           ],
           micros: ["info_tableur_comprendre_formule", "info_tableur_ecrire_formule"],
         },
         {
           titre: "La formule qui ne suit pas",
           enonce:
-            "Un abonnement coûte $1\\,000$ € en $2024$ et augmente de $3$ % par an. En B3, Tom a écrit « =1000*1,03 », puis il a recopié la formule vers le bas.\na) Pourquoi la colonne affiche-t-elle toujours $1\\,030$ ?\nb) Quelle formule aurait-il dû écrire en B3 ? Quels prix aurait-il obtenus, au centime près ?",
+            "Un abonnement coûte $1\\,000$ € en $2024$ et augmente de $3$ % par an. En B3, Tom a écrit « =1000*1,03 », puis il a recopié la formule vers le bas.\na) Pourquoi la colonne affiche-t-elle toujours $1\\,030$ ?\nb) Quelle formule aurait-il dû écrire en B3 ?\nc) Quels prix aurait-il obtenus, au centime près ?",
           figure: feuille(
             [
               ["Année", "Prix (€)"],
@@ -433,10 +433,10 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
             { surligne: ["B5"], barre: ["B5", "=1000*1,03"] },
           ),
           correction:
-            "a) La formule ne contient aucune référence de cellule : juste deux NOMBRES. Recopiée, elle reste « =1000*1,03 » partout, et affiche partout $1\\,030$.\nLa barre de formule le montre : en B5, on lit encore « =1000*1,03 ».\nb) Il fallait écrire « =B2*1,03 » : recopiée, elle devient « =B3*1,03 », « =B4*1,03 », et chaque année part de la précédente.\nPrix obtenus : $1\\,030$ € en $2025$, $1\\,060{,}90$ € en $2026$, $1\\,092{,}73$ € en $2027$.\n⭐ Une formule de tableur doit dire « la cellule du DESSUS », pas « le nombre que j'ai lu dedans ».",
+            "a) La formule ne contient aucune référence de cellule : juste deux NOMBRES. Recopiée, elle reste « =1000*1,03 » partout, et affiche partout $1\\,030$.\nLa barre de formule le montre : en B5, on lit encore « =1000*1,03 ».\nb) Il fallait écrire « =B2*1,03 » : recopiée, elle devient « =B3*1,03 », « =B4*1,03 », et chaque année part de la précédente.\nc) Prix obtenus : $1\\,030$ € en $2025$, $1\\,060{,}90$ € en $2026$, $1\\,092{,}73$ € en $2027$.\n⭐ Une formule de tableur doit dire « la cellule du DESSUS », pas « le nombre que j'ai lu dedans ».",
           reponses: [
-            { question: "b) formule", attendu: ["=B2*1,03", "=B2*1.03"], exact: true },
-            { question: "b) prix (2025 ; 2026 ; 2027)", attendu: "1030 ; 1060,90 ; 1092,73", ordre: true },
+            { question: "b)", attendu: ["=B2*1,03", "=B2*1.03"], exact: true },
+            { question: "c) prix (2025 ; 2026 ; 2027)", attendu: "1030 ; 1060,90 ; 1092,73", ordre: true },
           ],
           micros: ["info_tableur_comprendre_formule", "info_tableur_ecrire_formule"],
         },
@@ -500,7 +500,7 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
         {
           titre: "Diviser ses émissions par deux",
           enonce:
-            "Une entreprise émet $800$ tonnes de CO₂ par an. Elle décide de les réduire de $10$ % chaque année. La colonne B est arrondie à la tonne.\na) Quelle formule écrire en B3 ?\nb) À partir de quelle année émet-elle moins de la moitié de ses émissions de départ ?\nc) Une autre entreprise, partie aussi de $800$ t, baisse de $80$ tonnes par an. Quelle formule écrirait-elle en C3 ? Quand atteint-elle la moitié ?\nd) Quel diagramme choisir pour comparer les deux évolutions ?",
+            "Une entreprise émet $800$ tonnes de CO₂ par an. Elle décide de les réduire de $10$ % chaque année. La colonne B est arrondie à la tonne.\na) Quelle formule écrire en B3 ?\nb) À partir de quelle année émet-elle moins de la moitié de ses émissions de départ ?\nc) Une autre entreprise, partie aussi de $800$ t, baisse de $80$ tonnes par an. Quelle formule écrirait-elle en C3 ?\nd) Quand cette entreprise atteint-elle la moitié de ses émissions de départ ?\ne) Quel diagramme choisir pour comparer les deux évolutions ?",
           figure: feuille([
             ["Année", "CO₂ (t)"],
             [0, 800],
@@ -514,7 +514,7 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
             [8, 344],
           ]),
           correction:
-            "a) $-10$ % par an : on multiplie par $0{,}9$. En B3 : « =B2*0,9 ». $800 \\times 0{,}9 = 720$.\nb) La moitié de $800$, c'est $400$. Année $6$ : $425$ t, encore au-dessus. Année $7$ : $383$ t. C'est à partir de l'année $7$.\nc) Baisser de $80$ t, c'est SOUSTRAIRE : en C3, « =C2-80 ». Au bout de $n$ ans, il reste $800 - 80n$ tonnes.\n$800 - 80n = 400$ donne $n = 5$ : la moitié est atteinte à l'année $5$, deux ans plus tôt.\nd) Deux évolutions dans le temps : deux courbes sur le même graphique (les années en abscisse).\nSur le dessin, en centaines de tonnes : la baisse de $10$ % (bleu) ralentit, la baisse de $80$ t (orange) est une droite.\n⭐ $-10$ % enlève $80$ t la première année, puis de moins en moins : la même promesse au départ, deux chemins très différents.",
+            "a) $-10$ % par an : on multiplie par $0{,}9$. En B3 : « =B2*0,9 ». $800 \\times 0{,}9 = 720$.\nb) La moitié de $800$, c'est $400$. Année $6$ : $425$ t, encore au-dessus. Année $7$ : $383$ t. C'est à partir de l'année $7$.\nc) Baisser de $80$ t, c'est SOUSTRAIRE : en C3, « =C2-80 ». Au bout de $n$ ans, il reste $800 - 80n$ tonnes.\nd) $800 - 80n = 400$ donne $n = 5$ : la moitié est atteinte à l'année $5$, deux ans plus tôt.\ne) Deux évolutions dans le temps : deux courbes sur le même graphique (les années en abscisse).\nSur le dessin, en centaines de tonnes : la baisse de $10$ % (bleu) ralentit, la baisse de $80$ t (orange) est une droite.\n⭐ $-10$ % enlève $80$ t la première année, puis de moins en moins : la même promesse au départ, deux chemins très différents.",
           schema: repere(
             [-1, 9, -1, 9],
             [
@@ -527,16 +527,16 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: ["=B2*0,9", "=B2*0,90", "=B2*0.9", "=B2*0.90"], exact: true },
             { question: "b)", attendu: ["7","année 7"] },
-            { question: "c) formule", attendu: ["=C2-80"], exact: true },
-            { question: "c) année", attendu: ["5","année 5"] },
-            { question: "d)", attendu: ["courbe","une courbe","courbes","deux courbes"] },
+            { question: "c)", attendu: ["=C2-80"], exact: true },
+            { question: "d)", attendu: ["5","année 5"] },
+            { question: "e)", attendu: ["courbe","une courbe","courbes","deux courbes"] },
           ],
           micros: ["info_tableur_ecrire_formule", "info_tableur_exploiter_colonne", "info_tableur_diagramme"],
         },
         {
           titre: "Une ville de la révolution industrielle",
           enonce:
-            "Dans un modèle, une ville industrielle compte $20\\,000$ habitants en $1820$, et sa population augmente de $20$ % à chaque décennie : les usines attirent les habitants des campagnes. La colonne B est arrondie à l'unité.\na) Quelle formule a-t-on écrite en A3, puis en B3, avant de les recopier vers le bas ?\nb) En quelle année la population a-t-elle doublé pour la première fois ?\nc) Quelle est la hausse, en nombre d'habitants, entre $1860$ et $1870$ ? Comparer à celle entre $1820$ et $1830$.\nd) Quel diagramme choisir pour montrer cette croissance ?",
+            "Dans un modèle, une ville industrielle compte $20\\,000$ habitants en $1820$, et sa population augmente de $20$ % à chaque décennie : les usines attirent les habitants des campagnes. La colonne B est arrondie à l'unité.\na) Quelle formule a-t-on écrite en A3, puis en B3, avant de les recopier vers le bas ?\nb) En quelle année la population a-t-elle doublé pour la première fois ?\nc) Quelle est la hausse, en nombre d'habitants, entre $1860$ et $1870$ ?\nd) Comparer cette hausse à celle entre $1820$ et $1830$.\ne) Quel diagramme choisir pour montrer cette croissance ?",
           figure: feuille([
             ["Année", "Habitants"],
             [1820, 20000],
@@ -547,21 +547,21 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
             [1870, 49766],
           ]),
           correction:
-            "a) Les années avancent de $10$ en $10$ : en A3, « =A2+10 ». La population est multipliée par $1{,}2$ : en B3, « =B2*1,2 ».\nb) Doubler, c'est dépasser $40\\,000$. En $1850$ : $34\\,560$, pas encore. En $1860$ : $41\\,472$. La population a doublé en $1860$, en $40$ ans.\nc) Entre $1860$ et $1870$ : $49\\,766 - 41\\,472 = 8\\,294$ habitants de plus. Entre $1820$ et $1830$ : $24\\,000 - 20\\,000 = 4\\,000$.\nLe même $+20$ % ajoute deux fois plus d'habitants, parce qu'il s'applique à une ville deux fois plus grande.\nd) Une évolution dans le temps : une courbe, avec les années en abscisse.\n⭐ C'est l'exode rural de la révolution industrielle : les villes-usines grossissent de plus en plus vite.\n⚠️ Deux formules, deux gestes : on AJOUTE $10$ aux années, on MULTIPLIE la population par $1{,}2$.",
+            "a) Les années avancent de $10$ en $10$ : en A3, « =A2+10 ». La population est multipliée par $1{,}2$ : en B3, « =B2*1,2 ».\nb) Doubler, c'est dépasser $40\\,000$. En $1850$ : $34\\,560$, pas encore. En $1860$ : $41\\,472$. La population a doublé en $1860$, en $40$ ans.\nc) Entre $1860$ et $1870$ : $49\\,766 - 41\\,472 = 8\\,294$ habitants de plus.\nd) Entre $1820$ et $1830$ : $24\\,000 - 20\\,000 = 4\\,000$.\nLe même $+20$ % ajoute deux fois plus d'habitants, parce qu'il s'applique à une ville deux fois plus grande.\ne) Une évolution dans le temps : une courbe, avec les années en abscisse.\n⭐ C'est l'exode rural de la révolution industrielle : les villes-usines grossissent de plus en plus vite.\n⚠️ Deux formules, deux gestes : on AJOUTE $10$ aux années, on MULTIPLIE la population par $1{,}2$.",
           reponses: [
             { question: "a) A3", attendu: ["=A2+10", "=10+A2"], exact: true },
             { question: "a) B3", attendu: ["=B2*1,2", "=B2*1,20", "=B2*1.2", "=B2*1.20"], exact: true },
             { question: "b)", attendu: "1860" },
-            { question: "c) 1860-1870", attendu: "8294" },
-            { question: "c) 1820-1830", attendu: "4000" },
-            { question: "d)", attendu: ["courbe","une courbe","courbes","deux courbes"] },
+            { question: "c)", attendu: "8294" },
+            { question: "d) 1820-1830", attendu: "4000" },
+            { question: "e)", attendu: ["courbe","une courbe","courbes","deux courbes"] },
           ],
           micros: ["info_tableur_ecrire_formule", "info_tableur_exploiter_colonne", "info_tableur_diagramme"],
         },
         {
           titre: "Le classement du tournoi",
           enonce:
-            "Dans un tournoi de football, une victoire (V) rapporte $3$ points, un nul (N) $1$ point, une défaite (D) aucun. Chaque équipe a joué $9$ matchs.\na) Que calcule la formule de E2 ? La recopier pour les autres équipes.\nb) Quelle équipe a le plus de victoires ? Laquelle a le plus de points ?\nc) Quel diagramme choisir pour comparer les points des quatre équipes ?",
+            "Dans un tournoi de football, une victoire (V) rapporte $3$ points, un nul (N) $1$ point, une défaite (D) aucun. Chaque équipe a joué $9$ matchs.\na) Que calcule la formule de E2 ? La recopier pour les autres équipes.\nb) Quelle équipe a le plus de victoires ?\nc) Quelle équipe a le plus de points ?\nd) Quel diagramme choisir pour comparer les points des quatre équipes ?",
           figure: feuille(
             [
               ["Équipe", "V", "N", "D", "Points"],
@@ -573,7 +573,7 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
             { surligne: ["E2"], barre: ["E2", "=3*B2+C2"] },
           ),
           correction:
-            "a) « =3*B2+C2 » : $3$ points par victoire, plus $1$ point par nul. Les défaites ne rapportent rien : la colonne D n'y est pas.\nRecopiée vers le bas : « =3*B3+C3 », et ainsi de suite.\nLions : $3 \\times 5 + 2 = 17$. Aigles : $3 \\times 5 + 4 = 19$. Loups : $3 \\times 6 + 0 = 18$. Ours : $3 \\times 3 + 3 = 12$.\nb) Les Loups ont le plus de victoires ($6$), mais ce sont les Aigles qui ont le plus de points ($19$) : leurs $4$ nuls valent plus que la victoire d'écart.\nc) Quatre équipes à comparer : un diagramme en barres.\n✔️ Chaque ligne fait bien $9$ matchs : $5 + 2 + 2 = 9$, $5 + 4 + 0 = 9$, $6 + 0 + 3 = 9$, $3 + 3 + 3 = 9$.",
+            "a) « =3*B2+C2 » : $3$ points par victoire, plus $1$ point par nul. Les défaites ne rapportent rien : la colonne D n'y est pas.\nRecopiée vers le bas : « =3*B3+C3 », et ainsi de suite.\nLions : $3 \\times 5 + 2 = 17$. Aigles : $3 \\times 5 + 4 = 19$. Loups : $3 \\times 6 + 0 = 18$. Ours : $3 \\times 3 + 3 = 12$.\nb) Les Loups ont le plus de victoires ($6$).\nc) Ce sont les Aigles qui ont le plus de points ($19$) : leurs $4$ nuls valent plus que la victoire d'écart.\nd) Quatre équipes à comparer : un diagramme en barres.\n✔️ Chaque ligne fait bien $9$ matchs : $5 + 2 + 2 = 9$, $5 + 4 + 0 = 9$, $6 + 0 + 3 = 9$, $3 + 3 + 3 = 9$.",
           schema: ecranSeulement(
             diagramme("barres", [
               { label: "Lions", value: 17 },
@@ -584,16 +584,16 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "a) points (Lions ; Aigles ; Loups ; Ours)", attendu: "17 ; 19 ; 18 ; 12", ordre: true },
-            { question: "b) victoires", attendu: "Loups" },
-            { question: "b) points", attendu: "Aigles" },
-            { question: "c)", attendu: ["barres","diagramme en barres","un diagramme en barres"] },
+            { question: "b)", attendu: "Loups" },
+            { question: "c)", attendu: "Aigles" },
+            { question: "d)", attendu: ["barres","diagramme en barres","un diagramme en barres"] },
           ],
           micros: ["info_tableur_comprendre_formule", "info_tableur_ecrire_formule", "info_tableur_diagramme"],
         },
         {
           titre: "Le compteur d'eau",
           enonce:
-            "Une famille relève le compteur d'eau de sa maison le $1^{er}$ de chaque mois. La colonne B donne l'index du compteur, en m³ ; la colonne C, la consommation du mois écoulé.\na) Que calcule la formule de C3 ? La recopier jusqu'en C8.\nb) Quel mois a-t-on le plus consommé ? Pourquoi, à votre avis ?\nc) Quelle est la consommation totale ? Donner deux formules possibles.\nd) L'eau coûte $4$ € le m³ (prix d'un modèle). Quelle formule écrire en D3 pour le coût du mois ? Quel est le coût total ?\ne) Quel diagramme choisir pour comparer les mois ?",
+            "Une famille relève le compteur d'eau de sa maison le $1^{er}$ de chaque mois. La colonne B donne l'index du compteur, en m³ ; la colonne C, la consommation du mois écoulé.\na) Que calcule la formule de C3 ? La recopier jusqu'en C8.\nb) Quel mois a-t-on le plus consommé ?\nc) Pourquoi, à votre avis, consomme-t-on plus ce mois-là ?\nd) Quelle est la consommation totale ?\ne) Donner deux formules possibles pour ce total.\nf) L'eau coûte $4$ € le m³ (prix d'un modèle). Quelle formule écrire en D3 pour le coût du mois ?\ng) Quel est le coût total ?\nh) Quel diagramme choisir pour comparer les mois ?",
           figure: feuille(
             [
               ["Relevé", "Index (m³)", "Conso (m³)"],
@@ -608,7 +608,7 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
             { surligne: ["C3"], barre: ["C3", "=B3-B2"] },
           ),
           correction:
-            "a) « =B3-B2 » : l'index d'un relevé moins celui du relevé précédent, c'est ce qu'on a consommé entre les deux. Recopiée : « =B4-B3 », … jusqu'à « =B8-B7 ».\nb) Le plus grand nombre de la colonne C est $18$ m³, entre le $1^{er}$ juin et le $1^{er}$ juillet : c'est le mois de juin. On arrose le jardin, on se douche plus souvent.\nc) « =SOMME(C3:C8) », ou « =B8-B2 » : $1\\,280 - 1\\,200 = 80$ m³. Les deux donnent $10 + 9 + 12 + 14 + 17 + 18 = 80$.\nd) En D3 : « =C3*4 ». Coût total : $80 \\times 4 = 320$ €.\ne) Six mois à comparer : un diagramme en barres.\n⚠️ Le compteur CUMULE : l'index ne dit pas ce qu'on a consommé dans le mois. C'est la DIFFÉRENCE de deux index qui le dit.",
+            "a) « =B3-B2 » : l'index d'un relevé moins celui du relevé précédent, c'est ce qu'on a consommé entre les deux. Recopiée : « =B4-B3 », … jusqu'à « =B8-B7 ».\nb) Le plus grand nombre de la colonne C est $18$ m³, entre le $1^{er}$ juin et le $1^{er}$ juillet : c'est le mois de juin.\nc) On arrose le jardin, on se douche plus souvent.\nd) $1\\,280 - 1\\,200 = 80$ m³.\ne) « =SOMME(C3:C8) », ou « =B8-B2 ». Les deux donnent $10 + 9 + 12 + 14 + 17 + 18 = 80$.\nf) En D3 : « =C3*4 ».\ng) Coût total : $80 \\times 4 = 320$ €.\nh) Six mois à comparer : un diagramme en barres.\n⚠️ Le compteur CUMULE : l'index ne dit pas ce qu'on a consommé dans le mois. C'est la DIFFÉRENCE de deux index qui le dit.",
           schema: ecranSeulement(
             diagramme("barres", [
               { label: "janv.", value: 10 },
@@ -621,11 +621,11 @@ export const exercicesInfoTableurPremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "b)", attendu: "juin" },
-            { question: "c) total", attendu: "80" },
-            { question: "c) une formule", attendu: ["=SOMME(C3:C8)", "=B8-B2", "=C3+C4+C5+C6+C7+C8"], exact: true },
-            { question: "d) formule", attendu: ["=C3*4", "=4*C3"], exact: true },
-            { question: "d) coût total", attendu: "320 €" },
-            { question: "e)", attendu: ["barres","diagramme en barres","un diagramme en barres"] },
+            { question: "d)", attendu: "80" },
+            { question: "e) une formule", attendu: ["=SOMME(C3:C8)", "=B8-B2", "=C3+C4+C5+C6+C7+C8"], exact: true },
+            { question: "f)", attendu: ["=C3*4", "=4*C3"], exact: true },
+            { question: "g)", attendu: "320 €" },
+            { question: "h)", attendu: ["barres","diagramme en barres","un diagramme en barres"] },
           ],
           micros: ["info_tableur_lire", "info_tableur_comprendre_formule", "info_tableur_ecrire_formule", "info_tableur_exploiter_colonne", "info_tableur_diagramme"],
         },

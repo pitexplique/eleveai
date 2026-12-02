@@ -322,14 +322,14 @@ export const exercicesMediatriceSegment6e: FicheExercicesData = {
           micros: ["mediatrice_propriete", "mediatrice_construire"],
         },
         {
-          enonce: "Un cercle a pour centre $O$. La corde $[PQ]$ mesure $6$ cm.\nOn trace la perpendiculaire à $(PQ)$ qui passe par $O$. Elle coupe $[PQ]$ en $M$.\na) Pourquoi $O$ est-il sur la médiatrice de $[PQ]$ ?\nb) Que représente le point $M$ ? Combien mesure $PM$ ?",
+          enonce: "Un cercle a pour centre $O$. La corde $[PQ]$ mesure $6$ cm.\nOn trace la perpendiculaire à $(PQ)$ qui passe par $O$. Elle coupe $[PQ]$ en $M$.\na) Pourquoi $O$ est-il sur la médiatrice de $[PQ]$ ?\nb) Que représente le point $M$ ?\nc) Combien mesure $PM$ ?",
           reponses: [
-            { question: "b) M", attendu: ["le milieu de [PQ]", "milieu de [PQ]", "le milieu", "milieu"], exact: true },
-            { question: "b) PM", attendu: "3" },
+            { question: "b)", attendu: ["le milieu de [PQ]", "milieu de [PQ]", "le milieu", "milieu"], exact: true },
+            { question: "c)", attendu: "3" },
           ],
           figure: geo({ cercles: [{ centre: [0, 0], rayon: 5 }], segs: [{ de: [-3, -4], vers: [3, -4] }, { de: [0, 0.8], vers: [0, -5.6], couleur: VERT, pointilles: true }], points: [{ en: [0, 0], nom: "O", vers: "droite" }, { en: [-3, -4], nom: "P", vers: "bg" }, { en: [3, -4], nom: "Q", vers: "bd" }, { en: [0, -4], nom: "M", vers: "hd" }], droits: [{ en: [0, -4], a: [3, -4], b: [0, 0] }] }),
           correction:
-            "a) $OP$ et $OQ$ sont deux rayons du cercle : $OP = OQ$.\nDonc $O$ est sur la médiatrice de $[PQ]$.\nb) La médiatrice est la perpendiculaire à $(PQ)$ qui passe par $O$. C'est la droite tracée.\nElle coupe $[PQ]$ en son milieu : $M$ est le milieu de $[PQ]$.\n$PM = 6 \\div 2 = 3$ cm.\n⭐ Avec une simple équerre, on trouve le milieu d'une corde.\n⛔ Le piège : croire que $M$ tombe au hasard. La perpendiculaire par le centre tombe TOUJOURS au milieu.\nRéponse : a) car $OP = OQ$ ; b) le milieu de $[PQ]$, et $PM = 3$ cm.",
+            "a) $OP$ et $OQ$ sont deux rayons du cercle : $OP = OQ$.\nDonc $O$ est sur la médiatrice de $[PQ]$.\nb) La médiatrice est la perpendiculaire à $(PQ)$ qui passe par $O$. C'est la droite tracée.\nElle coupe $[PQ]$ en son milieu : $M$ est le milieu de $[PQ]$.\nc) $PM = 6 \\div 2 = 3$ cm.\n⭐ Avec une simple équerre, on trouve le milieu d'une corde.\n⛔ Le piège : croire que $M$ tombe au hasard. La perpendiculaire par le centre tombe TOUJOURS au milieu.\nRéponse : a) car $OP = OQ$ ; b) le milieu de $[PQ]$ ; c) $PM = 3$ cm.",
           micros: ["mediatrice_probleme"],
         },
         {
@@ -364,15 +364,15 @@ export const exercicesMediatriceSegment6e: FicheExercicesData = {
           micros: ["mediatrice_probleme"],
         },
         {
-          enonce: "Le triangle $RST$ est isocèle en $R$ : $RS = RT = 5$ cm, et $ST = 6$ cm.\na) $R$ est-il sur la médiatrice de $[ST]$ ? Pourquoi ?\nb) Cette médiatrice coupe $[ST]$ en $H$. Combien mesure $SH$ ?\nc) Quel angle font les droites $(RH)$ et $(ST)$ ?",
+          enonce: "Le triangle $RST$ est isocèle en $R$ : $RS = RT = 5$ cm, et $ST = 6$ cm.\na) $R$ est-il sur la médiatrice de $[ST]$ ?\nb) Justifie ta réponse au a).\nc) Cette médiatrice coupe $[ST]$ en $H$. Combien mesure $SH$ ?\nd) Quel angle font les droites $(RH)$ et $(ST)$ ?",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "3" },
-            { question: "c)", attendu: ["droit", "un angle droit", "angle droit", "90°"], exact: true },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: ["droit", "un angle droit", "angle droit", "90°"], exact: true },
           ],
           figure: geo({ segs: [{ de: [0, 0], vers: [6, 0] }, { de: [0, 0], vers: [3, 4] }, { de: [3, 4], vers: [6, 0] }], points: [{ en: [0, 0], nom: "S", vers: "gauche" }, { en: [6, 0], nom: "T", vers: "droite" }, { en: [3, 4], nom: "R" }], codes: [{ de: [0, 0], vers: [3, 4], n: 1 }, { de: [6, 0], vers: [3, 4], n: 1 }] }),
           correction:
-            "a) Oui. $RS = RT$ : $R$ est à égale distance de $S$ et de $T$.\nb) La médiatrice passe par le milieu de $[ST]$ : $H$ est ce milieu.\n$SH = 6 \\div 2 = 3$ cm.\nc) La médiatrice est perpendiculaire à $[ST]$ : elles font un angle droit.\n⭐ Dans un triangle isocèle, la médiatrice de la base passe par le sommet principal.\n⛔ Le piège : chercher $H$ ailleurs qu'au milieu de la base.\nRéponse : a) oui ; b) $SH = 3$ cm ; c) un angle droit.",
+            "a) Oui.\nb) $RS = RT$ : $R$ est à égale distance de $S$ et de $T$.\nc) La médiatrice passe par le milieu de $[ST]$ : $H$ est ce milieu.\n$SH = 6 \\div 2 = 3$ cm.\nd) La médiatrice est perpendiculaire à $[ST]$ : elles font un angle droit.\n⭐ Dans un triangle isocèle, la médiatrice de la base passe par le sommet principal.\n⛔ Le piège : chercher $H$ ailleurs qu'au milieu de la base.\nRéponse : a) oui ; b) car $RS = RT$ ; c) $SH = 3$ cm ; d) un angle droit.",
           schema: ecranSeulement(geo({ segs: [{ de: [0, 0], vers: [6, 0] }, { de: [0, 0], vers: [3, 4] }, { de: [3, 4], vers: [6, 0] }, { de: [3, 4.6], vers: [3, -0.8], couleur: VERT, pointilles: true }], points: [{ en: [0, 0], nom: "S", vers: "gauche" }, { en: [6, 0], nom: "T", vers: "droite" }, { en: [3, 4], nom: "R", vers: "hd" }, { en: [3, 0], nom: "H", couleur: ORANGE, vers: "bd" }], codes: [{ de: [0, 0], vers: [3, 0], n: 2 }, { de: [3, 0], vers: [6, 0], n: 2 }], droits: [{ en: [3, 0], a: [6, 0], b: [3, 4] }] })),
           micros: ["mediatrice_defi", "mediatrice_definition"],
         },
@@ -404,7 +404,7 @@ export const exercicesMediatriceSegment6e: FicheExercicesData = {
         {
           titre: "Le gymnase",
           enonce:
-            "Trois écoles $A$, $B$ et $C$ ne sont pas alignées.\nLa ville veut un gymnase $O$ à la même distance des trois écoles.\na) Sur quelle droite doit être $O$ pour que $OA = OB$ ?\nb) Et pour que $OB = OC$ ?\nc) Construis $O$.\nd) La médiatrice de $[AC]$ passe-t-elle aussi par $O$ ? Pourquoi ?",
+            "Trois écoles $A$, $B$ et $C$ ne sont pas alignées.\nLa ville veut un gymnase $O$ à la même distance des trois écoles.\na) Sur quelle droite doit être $O$ pour que $OA = OB$ ?\nb) Et pour que $OB = OC$ ?\nc) Construis $O$.\nd) La médiatrice de $[AC]$ passe-t-elle aussi par $O$ ?\ne) Justifie ta réponse au d).",
           reponses: [
             { question: "a)", attendu: ["la médiatrice de [AB]", "médiatrice de [AB]"], exact: true },
             { question: "b)", attendu: ["la médiatrice de [BC]", "médiatrice de [BC]"], exact: true },
@@ -412,7 +412,7 @@ export const exercicesMediatriceSegment6e: FicheExercicesData = {
           ],
           figure: geo({ points: [{ en: [0, 0], nom: "A", vers: "gauche" }, { en: [8, 0], nom: "B", vers: "droite" }, { en: [2, 6], nom: "C" }], segs: [{ de: [0, 0], vers: [8, 0], couleur: GRIS, pointilles: true }, { de: [8, 0], vers: [2, 6], couleur: GRIS, pointilles: true }, { de: [2, 6], vers: [0, 0], couleur: GRIS, pointilles: true }] }),
           correction:
-            "a) $OA = OB$ : $O$ est sur la médiatrice de $[AB]$.\nb) $OB = OC$ : $O$ est sur la médiatrice de $[BC]$.\nc) Je trace ces deux médiatrices. $O$ est leur point commun.\nd) Oui. $OA = OB$ et $OB = OC$. Donc $OA = OC$.\nAlors $O$ est aussi sur la médiatrice de $[AC]$ : les trois médiatrices se coupent en $O$.\n⭐ Sur le plan, $OA$, $OB$ et $OC$ ont la même longueur.\n⛔ Le piège : chercher un point « au milieu » des trois écoles, à l'œil. Seules les médiatrices donnent le bon point.\nRéponse : $O$ est le point commun des médiatrices ; oui, celle de $[AC]$ y passe aussi.",
+            "a) $OA = OB$ : $O$ est sur la médiatrice de $[AB]$.\nb) $OB = OC$ : $O$ est sur la médiatrice de $[BC]$.\nc) Je trace ces deux médiatrices. $O$ est leur point commun.\nd) Oui.\ne) $OA = OB$ et $OB = OC$. Donc $OA = OC$.\nAlors $O$ est aussi sur la médiatrice de $[AC]$ : les trois médiatrices se coupent en $O$.\n⭐ Sur le plan, $OA$, $OB$ et $OC$ ont la même longueur.\n⛔ Le piège : chercher un point « au milieu » des trois écoles, à l'œil. Seules les médiatrices donnent le bon point.\nRéponse : $O$ est le point commun des médiatrices ; oui, celle de $[AC]$ y passe aussi, car $OA = OC$.",
           schema: ecranSeulement(geo({ points: [{ en: [0, 0], nom: "A", vers: "gauche" }, { en: [8, 0], nom: "B", vers: "droite" }, { en: [2, 6], nom: "C" }, { en: [4, 2], nom: "O", couleur: ORANGE, vers: "droite" }], segs: [{ de: [0, 0], vers: [8, 0], couleur: GRIS, pointilles: true }, { de: [8, 0], vers: [2, 6], couleur: GRIS, pointilles: true }, { de: [2, 6], vers: [0, 0], couleur: GRIS, pointilles: true }, { de: [4, -1], vers: [4, 6.5], couleur: VERT }, { de: [2.5, 0.5], vers: [6.5, 4.5], couleur: VERT }, { de: [0.1, 3.3], vers: [5.5, 1.5], couleur: VERT }] })),
           micros: ["mediatrice_defi", "mediatrice_probleme"],
         },

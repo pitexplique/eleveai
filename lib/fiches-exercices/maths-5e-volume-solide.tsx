@@ -494,12 +494,12 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un aquarium a la forme d'un pavé droit : $60$ cm de long, $30$ cm de large et $40$ cm de haut (mesures intérieures).\na) Calcule son volume en cm³, puis en litres.\nb) On le remplit d'eau jusqu'à $5$ cm du bord. Quel volume d'eau contient-il, en litres ?\nc) On le remplit avec un seau de $9$ L. Combien de seaux faut-il ?",
+            "Un aquarium a la forme d'un pavé droit : $60$ cm de long, $30$ cm de large et $40$ cm de haut (mesures intérieures).\na) Calcule son volume en cm³.\nb) Écris ce volume en litres.\nc) On le remplit d'eau jusqu'à $5$ cm du bord. Quel volume d'eau contient-il, en litres ?\nd) On le remplit avec un seau de $9$ L. Combien de seaux faut-il ?",
           reponses: [
-            { question: "a) cm³", attendu: "72000", unite: "cm³" },
-            { question: "a) L", attendu: "72", unite: "L" },
-            { question: "b)", attendu: "63" },
-            { question: "c)", attendu: "7" },
+            { question: "a)", attendu: "72000", unite: "cm³" },
+            { question: "b)", attendu: "72", unite: "L" },
+            { question: "c)", attendu: "63" },
+            { question: "d)", attendu: "7" },
           ],
           figure: prisme([[0, 0], [60, 0], [60, 40], [0, 40]], 30, {
             niveau: 35,
@@ -510,7 +510,7 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
             ],
           }),
           correction:
-            "a) $60 \\times 30 \\times 40 = 72\\,000$ cm³.\nDans $1$ L, il y a $1\\,000$ cm³ : $72\\,000 \\div 1\\,000 = 72$ L.\nb) L'eau forme elle aussi un pavé, de même fond mais moins haut : $40 - 5 = 35$ cm.\n$60 \\times 30 \\times 35 = 63\\,000$ cm³, soit $63$ L.\nc) $63 \\div 9 = 7$ seaux.\n⛔ Le piège du b) : enlever $5$ L au lieu de $5$ cm de hauteur. Les $5$ cm vides du haut forment une couche de $60 \\times 30 \\times 5 = 9\\,000$ cm³, soit $9$ L : $72 - 9 = 63$ L, on retombe juste.\nRéponse : a) $72\\,000$ cm³, soit $72$ L ; b) $63$ L ; c) $7$ seaux.",
+            "a) $60 \\times 30 \\times 40 = 72\\,000$ cm³.\nb) Dans $1$ L, il y a $1\\,000$ cm³ : $72\\,000 \\div 1\\,000 = 72$ L.\nc) L'eau forme elle aussi un pavé, de même fond mais moins haut : $40 - 5 = 35$ cm.\n$60 \\times 30 \\times 35 = 63\\,000$ cm³, soit $63$ L.\nd) $63 \\div 9 = 7$ seaux.\n⛔ Le piège du c) : enlever $5$ L au lieu de $5$ cm de hauteur. Les $5$ cm vides du haut forment une couche de $60 \\times 30 \\times 5 = 9\\,000$ cm³, soit $9$ L : $72 - 9 = 63$ L, on retombe juste.\nRéponse : a) $72\\,000$ cm³ ; b) $72$ L ; c) $63$ L ; d) $7$ seaux.",
           micros: ["volume_pave", "volume_unite"],
         },
         {
@@ -528,12 +528,12 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une tente a la forme d'un prisme droit couché. Sa base est un triangle (en orange) de $1{,}6$ m de large au sol et de $1{,}2$ m de haut. La tente mesure $2$ m de long.\na) Calcule l'aire du triangle.\nb) Calcule le volume de la tente en m³, puis en litres.\nc) Le modèle pour trois personnes a le même triangle, mais il mesure $3$ m de long. Quel est son volume ?",
+            "Une tente a la forme d'un prisme droit couché. Sa base est un triangle (en orange) de $1{,}6$ m de large au sol et de $1{,}2$ m de haut. La tente mesure $2$ m de long.\na) Calcule l'aire du triangle.\nb) Calcule le volume de la tente en m³.\nc) Écris ce volume en litres.\nd) Le modèle pour trois personnes a le même triangle, mais il mesure $3$ m de long. Quel est son volume ?",
           reponses: [
             { question: "a)", attendu: "0,96" },
-            { question: "b) m³", attendu: "1,92", unite: "m³" },
-            { question: "b) L", attendu: "1920", unite: "L" },
-            { question: "c)", attendu: "2,88" },
+            { question: "b)", attendu: "1,92", unite: "m³" },
+            { question: "c)", attendu: "1920", unite: "L" },
+            { question: "d)", attendu: "2,88" },
           ],
           figure: prisme([[0, 0], [1.6, 0], [0.8, 1.2]], 2, {
             base: true,
@@ -545,7 +545,7 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
             ],
           }),
           correction:
-            "a) $1{,}6 \\times 1{,}2 \\div 2 = 1{,}92 \\div 2 = 0{,}96$ m².\nb) La base du prisme est le triangle, et la « hauteur » du prisme est la longueur de la tente, $2$ m : la distance entre les deux triangles.\n$0{,}96 \\times 2 = 1{,}92$ m³.\n$1$ m³ $= 1\\,000$ L, donc $1{,}92$ m³ $= 1\\,920$ L.\nc) Même base, longueur $3$ m : $0{,}96 \\times 3 = 2{,}88$ m³.\n⛔ Le piège : oublier le ÷ 2 du triangle, et trouver $1{,}6 \\times 1{,}2 \\times 2 = 3{,}84$ m³, le volume d'une boîte deux fois trop grande.\nRéponse : a) $0{,}96$ m² ; b) $1{,}92$ m³, soit $1\\,920$ L ; c) $2{,}88$ m³.",
+            "a) $1{,}6 \\times 1{,}2 \\div 2 = 1{,}92 \\div 2 = 0{,}96$ m².\nb) La base du prisme est le triangle, et la « hauteur » du prisme est la longueur de la tente, $2$ m : la distance entre les deux triangles.\n$0{,}96 \\times 2 = 1{,}92$ m³.\nc) $1$ m³ $= 1\\,000$ L, donc $1{,}92$ m³ $= 1\\,920$ L.\nd) Même base, longueur $3$ m : $0{,}96 \\times 3 = 2{,}88$ m³.\n⛔ Le piège : oublier le ÷ 2 du triangle, et trouver $1{,}6 \\times 1{,}2 \\times 2 = 3{,}84$ m³, le volume d'une boîte deux fois trop grande.\nRéponse : a) $0{,}96$ m² ; b) $1{,}92$ m³ ; c) $1\\,920$ L ; d) $2{,}88$ m³.",
           micros: ["volume_prisme", "volume_unite"],
         },
         {
@@ -567,12 +567,12 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un nichoir à oiseaux est formé d'un pavé droit surmonté d'un toit en prisme droit. Vu de face, c'est une « maison » : $24$ cm de large, des murs de $25$ cm, et le haut du toit à $9$ cm au-dessus des murs. Le nichoir mesure $20$ cm de profondeur.\na) Calcule le volume de la partie pavé.\nb) Calcule le volume du toit.\nc) Déduis-en le volume du nichoir, en cm³ puis en litres.",
+            "Un nichoir à oiseaux est formé d'un pavé droit surmonté d'un toit en prisme droit. Vu de face, c'est une « maison » : $24$ cm de large, des murs de $25$ cm, et le haut du toit à $9$ cm au-dessus des murs. Le nichoir mesure $20$ cm de profondeur.\na) Calcule le volume de la partie pavé.\nb) Calcule le volume du toit.\nc) Déduis-en le volume du nichoir, en cm³.\nd) Écris ce volume en litres.",
           reponses: [
             { question: "a)", attendu: "12000" },
             { question: "b)", attendu: "2160" },
-            { question: "c) cm³", attendu: "14160", unite: "cm³" },
-            { question: "c) L", attendu: "14,16", unite: "L" },
+            { question: "c)", attendu: "14160", unite: "cm³" },
+            { question: "d)", attendu: "14,16", unite: "L" },
           ],
           figure: prisme([[0, 0], [24, 0], [24, 25], [12, 34], [0, 25]], 20, {
             traits: [
@@ -587,20 +587,20 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
             ],
           }),
           correction:
-            "a) Le pavé : $24 \\times 25 \\times 20 = 12\\,000$ cm³.\nb) Le toit est un prisme droit. Sa base est le triangle de devant, de base $24$ cm et de hauteur $9$ cm ; sa « hauteur » de prisme est la profondeur, $20$ cm.\nL'aire du triangle : $24 \\times 9 \\div 2 = 216 \\div 2 = 108$ cm². Le volume du toit : $108 \\times 20 = 2\\,160$ cm³.\nc) Le volume d'un assemblage est la somme des volumes : $12\\,000 + 2\\,160 = 14\\,160$ cm³.\nEn litres : $14\\,160 \\div 1\\,000 = 14{,}16$ L.\n⭐ Autre chemin : tout le nichoir est UN prisme, dont la base est la « maison » de devant. Son aire : $600 + 108 = 708$ cm², et $708 \\times 20 = 14\\,160$ cm³. Les deux chemins se rejoignent.\n⛔ Le piège : oublier le ÷ 2 du toit, et compter un toit de $4\\,320$ cm³.\nRéponse : $12\\,000$ cm³ ; $2\\,160$ cm³ ; $14\\,160$ cm³, soit $14{,}16$ L.",
+            "a) Le pavé : $24 \\times 25 \\times 20 = 12\\,000$ cm³.\nb) Le toit est un prisme droit. Sa base est le triangle de devant, de base $24$ cm et de hauteur $9$ cm ; sa « hauteur » de prisme est la profondeur, $20$ cm.\nL'aire du triangle : $24 \\times 9 \\div 2 = 216 \\div 2 = 108$ cm². Le volume du toit : $108 \\times 20 = 2\\,160$ cm³.\nc) Le volume d'un assemblage est la somme des volumes : $12\\,000 + 2\\,160 = 14\\,160$ cm³.\nd) En litres : $14\\,160 \\div 1\\,000 = 14{,}16$ L.\n⭐ Autre chemin : tout le nichoir est UN prisme, dont la base est la « maison » de devant. Son aire : $600 + 108 = 708$ cm², et $708 \\times 20 = 14\\,160$ cm³. Les deux chemins se rejoignent.\n⛔ Le piège : oublier le ÷ 2 du toit, et compter un toit de $4\\,320$ cm³.\nRéponse : a) $12\\,000$ cm³ ; b) $2\\,160$ cm³ ; c) $14\\,160$ cm³ ; d) $14{,}16$ L.",
           micros: ["volume_assemblage", "volume_prisme"],
         },
         {
           enonce:
-            "Une piscine a la forme d'un pavé droit de $10$ m de long, $4$ m de large et $1{,}5$ m de profondeur.\na) Calcule son volume en m³.\nb) Combien de litres d'eau faut-il pour la remplir ?\nc) Un tuyau d'arrosage débite $15$ L par minute. Combien de minutes faut-il pour la remplir ? Et combien d'heures, environ ?",
+            "Une piscine a la forme d'un pavé droit de $10$ m de long, $4$ m de large et $1{,}5$ m de profondeur.\na) Calcule son volume en m³.\nb) Combien de litres d'eau faut-il pour la remplir ?\nc) Un tuyau d'arrosage débite $15$ L par minute. Combien de minutes faut-il pour la remplir ?\nd) Environ combien d'heures faut-il pour la remplir avec ce tuyau ?",
           reponses: [
             { question: "a)", attendu: "60", unite: "m³" },
             { question: "b)", attendu: "60000", unite: "L" },
-            { question: "c) min", attendu: "4000" },
-            { question: "c) h", attendu: "67", tolerance: 0.5 },
+            { question: "c)", attendu: "4000" },
+            { question: "d)", attendu: "67", tolerance: 0.5 },
           ],
           correction:
-            "a) $10 \\times 4 \\times 1{,}5 = 40 \\times 1{,}5 = 60$ m³.\nb) $1$ m³ $= 1\\,000$ L, donc $60$ m³ $= 60\\,000$ L.\nc) Chaque minute apporte $15$ L : $60\\,000 \\div 15 = 4\\,000$ minutes.\nUne heure a $60$ minutes : $4\\,000 \\div 60 \\approx 66{,}7$ heures, presque trois jours sans s'arrêter.\n⛔ Le piège : diviser les m³ par $15$, $60 \\div 15 = 4$ minutes. Le débit est en litres : il faut d'abord convertir les m³ en litres.\nRéponse : $60$ m³, soit $60\\,000$ L ; $4\\,000$ minutes, environ $67$ heures.",
+            "a) $10 \\times 4 \\times 1{,}5 = 40 \\times 1{,}5 = 60$ m³.\nb) $1$ m³ $= 1\\,000$ L, donc $60$ m³ $= 60\\,000$ L.\nc) Chaque minute apporte $15$ L : $60\\,000 \\div 15 = 4\\,000$ minutes.\nd) Une heure a $60$ minutes : $4\\,000 \\div 60 \\approx 66{,}7$ heures, presque trois jours sans s'arrêter.\n⛔ Le piège : diviser les m³ par $15$, $60 \\div 15 = 4$ minutes. Le débit est en litres : il faut d'abord convertir les m³ en litres.\nRéponse : a) $60$ m³ ; b) $60\\,000$ L ; c) $4\\,000$ minutes ; d) environ $67$ heures.",
           schema: ecranSeulement(
             prisme([[0, 0], [10, 0], [10, 1.5], [0, 1.5]], 4, {
               niveau: 1.5,
@@ -615,32 +615,32 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Deux vases cylindriques. Le vase A a un rayon de $3$ cm et une hauteur de $10$ cm. Le vase B a un rayon de $4$ cm et une hauteur de $6$ cm. On prend $\\pi \\approx 3{,}14$.\na) Sans calculer, lequel semble le plus grand ?\nb) Calcule le volume de chaque vase.\nc) Lequel contient le plus d'eau ? De combien ?",
+            "Deux vases cylindriques. Le vase A a un rayon de $3$ cm et une hauteur de $10$ cm. Le vase B a un rayon de $4$ cm et une hauteur de $6$ cm. On prend $\\pi \\approx 3{,}14$.\na) Sans calculer, lequel semble le plus grand ?\nb) Calcule le volume de chaque vase.\nc) Lequel contient le plus d'eau ?\nd) De combien de cm³ ce vase contient-il plus que l'autre ?",
           reponses: [
             { question: "b) A", attendu: "282,6" },
             { question: "b) B", attendu: "301,44" },
-            { question: "c) vase", attendu: ["B", "le vase B"] },
-            { question: "c) écart", attendu: ["18,84", "19"], tolerance: 0.2 },
+            { question: "c)", attendu: ["B", "le vase B"] },
+            { question: "d)", attendu: ["18,84", "19"], tolerance: 0.2 },
           ],
           figure: cylindres([
             { r: 3, h: 10, rayon: "3 cm", hauteur: "10 cm", nom: "A" },
             { r: 4, h: 6, rayon: "4 cm", hauteur: "6 cm", nom: "B" },
           ]),
           correction:
-            "a) A est plus haut : on a envie de dire A. Mais B est plus large, et le rayon compte deux fois dans l'aire du fond.\nb) A : aire du fond $3{,}14 \\times 3 \\times 3 = 28{,}26$ cm², volume $28{,}26 \\times 10 = 282{,}6$ cm³.\nB : aire du fond $3{,}14 \\times 4 \\times 4 = 50{,}24$ cm², volume $50{,}24 \\times 6 = 301{,}44$ cm³.\nc) $301{,}44 > 282{,}6$ : c'est B qui contient le plus, de $301{,}44 - 282{,}6 = 18{,}84$ cm³.\n⛔ Le piège : ne regarder que la hauteur. Le rayon est multiplié deux fois (rayon × rayon) : un rayon un peu plus grand pèse lourd.\nRéponse : B contient environ $301$ cm³, contre $283$ cm³ pour A : environ $19$ cm³ de plus.",
+            "a) A est plus haut : on a envie de dire A. Mais B est plus large, et le rayon compte deux fois dans l'aire du fond.\nb) A : aire du fond $3{,}14 \\times 3 \\times 3 = 28{,}26$ cm², volume $28{,}26 \\times 10 = 282{,}6$ cm³.\nB : aire du fond $3{,}14 \\times 4 \\times 4 = 50{,}24$ cm², volume $50{,}24 \\times 6 = 301{,}44$ cm³.\nc) $301{,}44 > 282{,}6$ : c'est B qui contient le plus.\nd) $301{,}44 - 282{,}6 = 18{,}84$ cm³.\n⛔ Le piège : ne regarder que la hauteur. Le rayon est multiplié deux fois (rayon × rayon) : un rayon un peu plus grand pèse lourd.\nRéponse : a) A semble plus grand ; b) A : $282{,}6$ cm³, B : $301{,}44$ cm³ ; c) le vase B ; d) environ $19$ cm³ de plus.",
           micros: ["volume_cylindre", "volume_defi"],
         },
         {
           enonce:
-            "Une barre de chocolat a la forme d'un prisme droit. Sa base est un triangle de $4$ cm de côté à la base et de $3$ cm de hauteur. Son volume est $126$ cm³.\na) Calcule l'aire du triangle.\nb) Quelle est la longueur de la barre ?\nc) La barre est partagée en $7$ morceaux identiques. Quel est le volume d'un morceau ? Et sa longueur ?",
+            "Une barre de chocolat a la forme d'un prisme droit. Sa base est un triangle de $4$ cm de côté à la base et de $3$ cm de hauteur. Son volume est $126$ cm³.\na) Calcule l'aire du triangle.\nb) Quelle est la longueur de la barre ?\nc) La barre est partagée en $7$ morceaux identiques. Quel est le volume d'un morceau ?\nd) Quelle est la longueur d'un morceau ?",
           reponses: [
             { question: "a)", attendu: "6" },
             { question: "b)", attendu: "21" },
-            { question: "c) vol.", attendu: "18" },
-            { question: "c) long.", attendu: "3" },
+            { question: "c)", attendu: "18" },
+            { question: "d)", attendu: "3" },
           ],
           correction:
-            "a) $4 \\times 3 \\div 2 = 12 \\div 2 = 6$ cm².\nb) Volume = aire de la base × longueur, donc $6 \\times$ longueur $= 126$. Je défais la multiplication : $126 \\div 6 = 21$ cm.\nc) $126 \\div 7 = 18$ cm³ par morceau. Chaque morceau garde la même base de $6$ cm² : sa longueur est $18 \\div 6 = 3$ cm. Et $21 \\div 7 = 3$ cm aussi.\n⛔ Le piège du b) : diviser le volume par $4 \\times 3 = 12$, en oubliant le ÷ 2. On trouverait $10{,}5$ cm, une barre deux fois trop courte.\nRéponse : a) $6$ cm² ; b) $21$ cm ; c) $18$ cm³ et $3$ cm par morceau.",
+            "a) $4 \\times 3 \\div 2 = 12 \\div 2 = 6$ cm².\nb) Volume = aire de la base × longueur, donc $6 \\times$ longueur $= 126$. Je défais la multiplication : $126 \\div 6 = 21$ cm.\nc) $126 \\div 7 = 18$ cm³ par morceau.\nd) Chaque morceau garde la même base de $6$ cm² : sa longueur est $18 \\div 6 = 3$ cm. Et $21 \\div 7 = 3$ cm aussi.\n⛔ Le piège du b) : diviser le volume par $4 \\times 3 = 12$, en oubliant le ÷ 2. On trouverait $10{,}5$ cm, une barre deux fois trop courte.\nRéponse : a) $6$ cm² ; b) $21$ cm ; c) $18$ cm³ par morceau ; d) $3$ cm par morceau.",
           schema: ecranSeulement(
             prisme([[0, 0], [4, 0], [2, 3]], 21, {
               base: true,
@@ -671,18 +671,18 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
         {
           titre: "Le récupérateur d'eau de pluie",
           enonce:
-            "Une cuve de récupération d'eau de pluie est un cylindre de $0{,}4$ m de rayon et de $1$ m de haut. On prend $\\pi \\approx 3{,}14$.\na) Calcule l'aire du fond de la cuve, en m².\nb) Calcule le volume de la cuve en m³, puis en litres.\nc) La cuve contient déjà $100$ L. Un orage y envoie $450$ L. Va-t-elle déborder ? De combien de litres ?\nd) Une fois la cuve pleine, combien d'arrosoirs de $10$ L peut-on remplir entièrement ?",
+            "Une cuve de récupération d'eau de pluie est un cylindre de $0{,}4$ m de rayon et de $1$ m de haut. On prend $\\pi \\approx 3{,}14$.\na) Calcule l'aire du fond de la cuve, en m².\nb) Calcule le volume de la cuve en m³.\nc) Écris ce volume en litres.\nd) La cuve contient déjà $100$ L. Un orage y envoie $450$ L. Va-t-elle déborder ?\ne) De combien de litres la cuve déborde-t-elle ?\nf) Une fois la cuve pleine, combien d'arrosoirs de $10$ L peut-on remplir entièrement ?",
           reponses: [
             { question: "a)", attendu: "0,5024", unite: "m²" },
-            { question: "b) m³", attendu: "0,5024", unite: "m³" },
-            { question: "b) L", attendu: "502,4", unite: "L" },
-            { question: "c)", attendu: ["oui", "vrai"] },
-            { question: "c) L", attendu: ["47,6", "48"], tolerance: 0.5, unite: "L" },
-            { question: "d)", attendu: "50" },
+            { question: "b)", attendu: "0,5024", unite: "m³" },
+            { question: "c)", attendu: "502,4", unite: "L" },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["47,6", "48"], tolerance: 0.5, unite: "L" },
+            { question: "f)", attendu: "50" },
           ],
           figure: cylindres([{ r: 0.4, h: 1, rayon: "0,4 m", hauteur: "1 m" }]),
           correction:
-            "a) Aire du disque : $\\pi \\times$ rayon $\\times$ rayon, soit environ $3{,}14 \\times 0{,}4 \\times 0{,}4$. Or $0{,}4 \\times 0{,}4 = 0{,}16$, donc l'aire vaut environ $3{,}14 \\times 0{,}16 = 0{,}5024$ m².\nb) Volume : $0{,}5024 \\times 1 = 0{,}5024$ m³. Et $1$ m³ $= 1\\,000$ L, donc la cuve contient environ $502{,}4$ L.\nc) $100 + 450 = 550$ L arrivent dans la cuve. Or $550 > 502{,}4$ : elle déborde, d'environ $550 - 502{,}4 = 47{,}6$ L.\nd) $502{,}4 \\div 10 = 50{,}24$ : on remplit $50$ arrosoirs entiers, et il reste un fond.\n⛔ Le piège : calculer $0{,}4 \\times 0{,}4 = 1{,}6$. Des dixièmes fois des dixièmes donnent des centièmes : $0{,}16$.\nRéponse : a) environ $0{,}5024$ m² ; b) environ $0{,}5$ m³, soit $502{,}4$ L ; c) oui, d'environ $48$ L ; d) $50$ arrosoirs.",
+            "a) Aire du disque : $\\pi \\times$ rayon $\\times$ rayon, soit environ $3{,}14 \\times 0{,}4 \\times 0{,}4$. Or $0{,}4 \\times 0{,}4 = 0{,}16$, donc l'aire vaut environ $3{,}14 \\times 0{,}16 = 0{,}5024$ m².\nb) Volume : $0{,}5024 \\times 1 = 0{,}5024$ m³.\nc) $1$ m³ $= 1\\,000$ L, donc la cuve contient environ $502{,}4$ L.\nd) $100 + 450 = 550$ L arrivent dans la cuve. Or $550 > 502{,}4$ : elle déborde.\ne) $550 - 502{,}4 = 47{,}6$ L : elle déborde d'environ $47{,}6$ L.\nf) $502{,}4 \\div 10 = 50{,}24$ : on remplit $50$ arrosoirs entiers, et il reste un fond.\n⛔ Le piège : calculer $0{,}4 \\times 0{,}4 = 1{,}6$. Des dixièmes fois des dixièmes donnent des centièmes : $0{,}16$.\nRéponse : a) environ $0{,}5024$ m² ; b) environ $0{,}5$ m³ ; c) $502{,}4$ L ; d) oui ; e) d'environ $48$ L ; f) $50$ arrosoirs.",
           micros: ["volume_cylindre", "volume_unite", "volume_defi"],
         },
         {
@@ -712,13 +712,13 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
         {
           titre: "Le gâteau à deux étages",
           enonce:
-            "Un pâtissier prépare un gâteau à deux étages : deux cylindres posés l'un sur l'autre. L'étage du bas a un diamètre de $24$ cm et une hauteur de $8$ cm ; celui du haut, un diamètre de $16$ cm et une hauteur de $6$ cm. On prend $\\pi \\approx 3{,}14$.\na) Calcule le volume de chaque étage, arrondi au cm³.\nb) Calcule le volume du gâteau, en cm³ puis en litres.\nc) Le gâteau est coupé en $16$ parts égales. Quel est le volume d'une part, environ ?",
+            "Un pâtissier prépare un gâteau à deux étages : deux cylindres posés l'un sur l'autre. L'étage du bas a un diamètre de $24$ cm et une hauteur de $8$ cm ; celui du haut, un diamètre de $16$ cm et une hauteur de $6$ cm. On prend $\\pi \\approx 3{,}14$.\na) Calcule le volume de chaque étage, arrondi au cm³.\nb) Calcule le volume du gâteau, en cm³.\nc) Écris ce volume en litres.\nd) Le gâteau est coupé en $16$ parts égales. Quel est le volume d'une part, environ ?",
           reponses: [
             { question: "a) bas", attendu: "3617", tolerance: 0.5 },
             { question: "a) haut", attendu: "1206", tolerance: 0.5 },
-            { question: "b) cm³", attendu: "4823", tolerance: 0.5, unite: "cm³" },
-            { question: "b) L", attendu: "4,8", tolerance: 0.05, unite: "L" },
-            { question: "c)", attendu: "301", tolerance: 0.5 },
+            { question: "b)", attendu: "4823", tolerance: 0.5, unite: "cm³" },
+            { question: "c)", attendu: "4,8", tolerance: 0.05, unite: "L" },
+            { question: "d)", attendu: "301", tolerance: 0.5 },
           ],
           figure: cylindres(
             [
@@ -728,7 +728,7 @@ export const exercicesVolumeSolide5e: FicheExercicesData = {
             true,
           ),
           correction:
-            "a) Les rayons sont les moitiés des diamètres : $24 \\div 2 = 12$ cm et $16 \\div 2 = 8$ cm.\nÉtage du bas : aire du fond $3{,}14 \\times 12 \\times 12 = 452{,}16$ cm², volume $452{,}16 \\times 8 = 3\\,617{,}28$ cm³, soit environ $3\\,617$ cm³.\nÉtage du haut : aire du fond $3{,}14 \\times 8 \\times 8 = 200{,}96$ cm², volume $200{,}96 \\times 6 = 1\\,205{,}76$ cm³, soit environ $1\\,206$ cm³.\nb) Le volume d'un assemblage est la somme des volumes : $3\\,617{,}28 + 1\\,205{,}76 = 4\\,823{,}04$ cm³, soit environ $4\\,823$ cm³.\nEn litres : $4\\,823 \\div 1\\,000 \\approx 4{,}8$ L.\nc) $4\\,823 \\div 16 \\approx 301$ cm³ par part.\n⛔ Le piège : calculer avec les diamètres. On trouverait des volumes quatre fois trop grands : près de $20$ L de gâteau !\nRéponse : a) environ $3\\,617$ cm³ et $1\\,206$ cm³ ; b) environ $4\\,823$ cm³, soit $4{,}8$ L ; c) environ $301$ cm³ par part.",
+            "a) Les rayons sont les moitiés des diamètres : $24 \\div 2 = 12$ cm et $16 \\div 2 = 8$ cm.\nÉtage du bas : aire du fond $3{,}14 \\times 12 \\times 12 = 452{,}16$ cm², volume $452{,}16 \\times 8 = 3\\,617{,}28$ cm³, soit environ $3\\,617$ cm³.\nÉtage du haut : aire du fond $3{,}14 \\times 8 \\times 8 = 200{,}96$ cm², volume $200{,}96 \\times 6 = 1\\,205{,}76$ cm³, soit environ $1\\,206$ cm³.\nb) Le volume d'un assemblage est la somme des volumes : $3\\,617{,}28 + 1\\,205{,}76 = 4\\,823{,}04$ cm³, soit environ $4\\,823$ cm³.\nc) En litres : $4\\,823 \\div 1\\,000 \\approx 4{,}8$ L.\nd) $4\\,823 \\div 16 \\approx 301$ cm³ par part.\n⛔ Le piège : calculer avec les diamètres. On trouverait des volumes quatre fois trop grands : près de $20$ L de gâteau !\nRéponse : a) environ $3\\,617$ cm³ et $1\\,206$ cm³ ; b) environ $4\\,823$ cm³ ; c) $4{,}8$ L ; d) environ $301$ cm³ par part.",
           micros: ["volume_assemblage", "volume_cylindre", "volume_unite"],
         },
         {

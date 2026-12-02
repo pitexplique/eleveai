@@ -76,7 +76,7 @@ export const exercicesDonneesFiltresStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une assistante RH extrait du fichier du personnel les 10 salariés d'une agence (modèle). L'ancienneté est en années.\na) Applique le filtre « Service = Commercial ». Quels salariés restent ? Combien sont-ils ?\nb) Applique le filtre « Ancienneté ≥ 5 ». Combien de salariés restent ?\nc) Applique le filtre « Télétravail = oui ». Combien de salariés restent ?",
+            "Une assistante RH extrait du fichier du personnel les 10 salariés d'une agence (modèle). L'ancienneté est en années.\na) Applique le filtre « Service = Commercial ». Quels salariés restent ?\nb) Combien de salariés restent avec ce filtre ?\nc) Applique le filtre « Ancienneté ≥ 5 ». Combien de salariés restent ?\nd) Applique le filtre « Télétravail = oui ». Combien de salariés restent ?",
           figure: grille(["Nom", "Service", "Ancienneté", "Télétravail"], [
             ["Alice", "Commercial", 3, "oui"],
             ["Bruno", "Compta", 12, "non"],
@@ -91,11 +91,12 @@ export const exercicesDonneesFiltresStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: ["Alice ; Chloé ; Emma ; Hugo", "Alice, Chloé, Emma et Hugo", "Alice, Chloé, Emma, Hugo"] },
-            { question: "b)", attendu: "6" },
-            { question: "c)", attendu: "5" },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: "6" },
+            { question: "d)", attendu: "5" },
           ],
           correction:
-            "Je lis la colonne du critère, ligne par ligne, et je coche les lignes gardées.\na) Colonne « Service » : Alice, Chloé, Emma et Hugo. 4 salariés.\nb) Colonne « Ancienneté », 5 compris : Bruno, Chloé, Emma, Farid, Gaëlle et Jules. 6 salariés.\nc) Colonne « Télétravail » : Alice, Emma, Farid, Hugo et Jules. 5 salariés.\n⛔ Le piège au b) : oublier Farid. « ≥ 5 » se lit « supérieur OU ÉGAL à 5 » : ses 5 ans comptent.\nRéponse : a) Alice, Chloé, Emma et Hugo, 4 salariés ; b) 6 ; c) 5.",
+            "Je lis la colonne du critère, ligne par ligne, et je coche les lignes gardées.\na) Colonne « Service » : Alice, Chloé, Emma et Hugo.\nb) 4 salariés.\nc) Colonne « Ancienneté », 5 compris : Bruno, Chloé, Emma, Farid, Gaëlle et Jules. 6 salariés.\nd) Colonne « Télétravail » : Alice, Emma, Farid, Hugo et Jules. 5 salariés.\n⛔ Le piège au c) : oublier Farid. « ≥ 5 » se lit « supérieur OU ÉGAL à 5 » : ses 5 ans comptent.\nRéponse : a) Alice, Chloé, Emma et Hugo ; b) 4 ; c) 6 ; d) 5.",
           micros: ["don_filtre_sous_ensemble"],
         },
         {
@@ -274,7 +275,7 @@ export const exercicesDonneesFiltresStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une chargée d'aménagement du territoire étudie les 13 régions de France métropolitaine : ont-elles une façade maritime, et combien de départements comptent-elles ?\na) Applique le filtre « Façade = oui ET Départements ≥ 10 ». Quelles régions restent ?\nb) Combien de régions répondent au filtre « Départements ≥ 10 OU Façade = non » ?\nc) Combien répondent au filtre « NON (Façade = oui) » ? Combien de départements comptent-elles en tout ?",
+            "Une chargée d'aménagement du territoire étudie les 13 régions de France métropolitaine : ont-elles une façade maritime, et combien de départements comptent-elles ?\na) Applique le filtre « Façade = oui ET Départements ≥ 10 ». Quelles régions restent ?\nb) Combien de régions répondent au filtre « Départements ≥ 10 OU Façade = non » ?\nc) Combien de régions répondent au filtre « NON (Façade = oui) » ?\nd) Combien de départements ces régions comptent-elles en tout ?",
           figure: grille(["Région", "Façade", "Départements"], [
             ["Auvergne-Rhône-Alpes", "non", 12],
             ["Bourgogne-Franche-Comté", "non", 8],
@@ -293,10 +294,11 @@ export const exercicesDonneesFiltresStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: ["Nouvelle-Aquitaine ; Occitanie", "Nouvelle-Aquitaine et Occitanie"] },
             { question: "b)", attendu: "7" },
-            { question: "c)", attendu: "5 ; 44", ordre: true },
+            { question: "c)", attendu: "5" },
+            { question: "d)", attendu: "44" },
           ],
           correction:
-            "a) Au moins 10 départements : Auvergne-Rhône-Alpes, Grand Est, Nouvelle-Aquitaine et Occitanie. Parmi elles, avec une façade : Nouvelle-Aquitaine et Occitanie.\nb) Au moins 10 départements : 4 régions. Sans façade : Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Grand Est et Île-de-France, soit 5. Dans les deux listes : Auvergne-Rhône-Alpes et Grand Est. $4 + 5 - 2 = 7$ régions.\nc) Les 5 régions sans façade. Leurs départements : $12 + 8 + 6 + 10 + 8 = 44$.\n⛔ Le piège au b) : répondre 9, en comptant deux fois Auvergne-Rhône-Alpes et le Grand Est.\nRéponse : a) Nouvelle-Aquitaine et Occitanie ; b) 7 ; c) 5 régions, 44 départements.",
+            "a) Au moins 10 départements : Auvergne-Rhône-Alpes, Grand Est, Nouvelle-Aquitaine et Occitanie. Parmi elles, avec une façade : Nouvelle-Aquitaine et Occitanie.\nb) Au moins 10 départements : 4 régions. Sans façade : Auvergne-Rhône-Alpes, Bourgogne-Franche-Comté, Centre-Val de Loire, Grand Est et Île-de-France, soit 5. Dans les deux listes : Auvergne-Rhône-Alpes et Grand Est. $4 + 5 - 2 = 7$ régions.\nc) Les 5 régions sans façade.\nd) Leurs départements : $12 + 8 + 6 + 10 + 8 = 44$.\n⛔ Le piège au b) : répondre 9, en comptant deux fois Auvergne-Rhône-Alpes et le Grand Est.\nRéponse : a) Nouvelle-Aquitaine et Occitanie ; b) 7 ; c) 5 régions ; d) 44 départements.",
           micros: ["don_filtre_sous_ensemble", "don_filtre_et", "don_filtre_ou", "don_filtre_non"],
         },
         {
@@ -345,7 +347,7 @@ export const exercicesDonneesFiltresStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une community manager a interrogé 500 jeunes de 15 à 24 ans (modèle) : utilisent-ils Instagram, TikTok ?\na) Combien répondent au filtre « Instagram ET TikTok » ?\nb) Au filtre « Instagram OU TikTok » ? Vérifie par le contraire.\nc) Un stagiaire trouve 550 pour le b). Pourquoi est-ce impossible ?\nd) Combien utilisent exactement un des deux réseaux ?",
+            "Une community manager a interrogé 500 jeunes de 15 à 24 ans (modèle) : utilisent-ils Instagram, TikTok ?\na) Combien répondent au filtre « Instagram ET TikTok » ?\nb) Combien répondent au filtre « Instagram OU TikTok » ?\nc) Vérifie ce nombre par le contraire.\nd) Un stagiaire trouve 550 pour le b). Pourquoi est-ce impossible ?\ne) Combien utilisent exactement un des deux réseaux ?",
           figure: croise(["", "TikTok", "Pas TikTok", "Total"], [
             ["Instagram", 180, 120, 300],
             ["Pas Instagram", 70, 130, 200],
@@ -354,10 +356,11 @@ export const exercicesDonneesFiltresStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "180" },
             { question: "b)", attendu: "370" },
-            { question: "d)", attendu: "190" },
+            { question: "c)", attendu: "370" },
+            { question: "e)", attendu: "190" },
           ],
           correction:
-            "a) La case « Instagram » et « TikTok » : 180 jeunes.\nb) $300 + 250 - 180 = 370$ jeunes. Le contraire : ni Instagram, ni TikTok, la case 130. $500 - 130 = 370$.\nc) 550 dépasse les 500 jeunes interrogés : le stagiaire a fait $300 + 250$ sans retirer les 180 qui utilisent les deux.\nd) Instagram sans TikTok, 120, plus TikTok sans Instagram, 70 : $120 + 70 = 190$. Autre chemin : $370 - 180 = 190$.\n⛔ Le piège : un OU plus grand que le total. C'est le signe qu'on a compté deux fois la case commune.\nRéponse : a) 180 ; b) 370 ; c) on ne peut pas dépasser 500 ; d) 190.",
+            "a) La case « Instagram » et « TikTok » : 180 jeunes.\nb) $300 + 250 - 180 = 370$ jeunes.\nc) Le contraire : ni Instagram, ni TikTok, la case 130. $500 - 130 = 370$.\nd) 550 dépasse les 500 jeunes interrogés : le stagiaire a fait $300 + 250$ sans retirer les 180 qui utilisent les deux.\ne) Instagram sans TikTok, 120, plus TikTok sans Instagram, 70 : $120 + 70 = 190$. Autre chemin : $370 - 180 = 190$.\n⛔ Le piège : un OU plus grand que le total. C'est le signe qu'on a compté deux fois la case commune.\nRéponse : a) 180 ; b) 370 ; c) $500 - 130 = 370$ ; d) on ne peut pas dépasser 500 ; e) 190.",
           micros: ["don_filtre_et", "don_filtre_ou"],
         },
         {
@@ -471,15 +474,16 @@ export const exercicesDonneesFiltresStmg: FicheExercicesData = {
         {
           titre: "Les saisonniers du parc",
           enonce:
-            "Le recruteur d'un parc d'attractions a reçu 200 candidatures pour l'été (modèle). 110 candidats parlent anglais, 60 ont le BAFA, et 35 ont les deux.\na) Le poste d'animateur demande l'anglais ET le BAFA. Combien de candidats peuvent l'occuper ?\nb) Le poste d'accueil demande l'anglais OU le BAFA. Combien de candidats ?\nc) Combien de candidats répondent au filtre « BAFA ET NON Anglais » ?\nd) Combien de candidats n'ont ni l'un ni l'autre ? Vérifie avec le b).",
+            "Le recruteur d'un parc d'attractions a reçu 200 candidatures pour l'été (modèle). 110 candidats parlent anglais, 60 ont le BAFA, et 35 ont les deux.\na) Le poste d'animateur demande l'anglais ET le BAFA. Combien de candidats peuvent l'occuper ?\nb) Le poste d'accueil demande l'anglais OU le BAFA. Combien de candidats ?\nc) Combien de candidats répondent au filtre « BAFA ET NON Anglais » ?\nd) Combien de candidats n'ont ni l'un ni l'autre ?\ne) Vérifie ce nombre avec le b).",
           reponses: [
             { question: "a)", attendu: "35" },
             { question: "b)", attendu: "135" },
             { question: "c)", attendu: "25" },
             { question: "d)", attendu: "65" },
+            { question: "e)", attendu: "65" },
           ],
           correction:
-            "a) Les deux à la fois : 35 candidats.\nb) $110 + 60 - 35 = 135$ candidats.\nc) Les titulaires du BAFA, sauf ceux qui parlent aussi anglais : $60 - 35 = 25$ candidats.\nd) Anglais sans BAFA : $110 - 35 = 75$. Ni l'un ni l'autre : $200 - 35 - 75 - 25 = 65$ candidats.\nContrôle : $200 - 135 = 65$. Les deux chemins donnent 65.\n⛔ Le piège au b) : $110 + 60 = 170$. Les 35 candidats qui ont les deux seraient comptés deux fois.\nRéponse : a) 35 ; b) 135 ; c) 25 ; d) 65.",
+            "a) Les deux à la fois : 35 candidats.\nb) $110 + 60 - 35 = 135$ candidats.\nc) Les titulaires du BAFA, sauf ceux qui parlent aussi anglais : $60 - 35 = 25$ candidats.\nd) Anglais sans BAFA : $110 - 35 = 75$. Ni l'un ni l'autre : $200 - 35 - 75 - 25 = 65$ candidats.\ne) Contrôle : $200 - 135 = 65$. Les deux chemins donnent 65.\n⛔ Le piège au b) : $110 + 60 = 170$. Les 35 candidats qui ont les deux seraient comptés deux fois.\nRéponse : a) 35 ; b) 135 ; c) 25 ; d) 65 ; e) $200 - 135 = 65$.",
           schema: ecranSeulement(
             croise(["", "BAFA", "Pas de BAFA", "Total"], [
               ["Anglais", 35, 75, 110],

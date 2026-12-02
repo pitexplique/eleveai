@@ -72,13 +72,13 @@ export const exercicesEchantillonnageSeconde: FicheExercicesData = {
           micros: ["echantillon_fluctuation"],
         },
         {
-          enonce: "On lance un dé équilibré et on note la fréquence du $6$. Sur $10$ lancers, on trouve $0{,}1$ ; sur $100$ lancers, $0{,}19$ ; sur $10\\,000$ lancers, $0{,}1646$.\na) Quelle est la probabilité d'obtenir $6$ ?\nb) Laquelle des trois fréquences est la meilleure estimation de cette probabilité ? Pourquoi ?",
+          enonce: "On lance un dé équilibré et on note la fréquence du $6$. Sur $10$ lancers, on trouve $0{,}1$ ; sur $100$ lancers, $0{,}19$ ; sur $10\\,000$ lancers, $0{,}1646$.\na) Quelle est la probabilité d'obtenir $6$ ?\nb) Laquelle des trois fréquences est la meilleure estimation de cette probabilité ?\nc) Pourquoi cette fréquence est-elle la meilleure estimation ?",
           reponses: [
             { question: "a)", attendu: "1/6" },
             { question: "b)", attendu: "0,1646" },
           ],
           correction:
-            "a) Le dé est équilibré : $P(6) = \\dfrac{1}{6} \\approx 0{,}1667$.\nb) Celle des $10\\,000$ lancers, $0{,}1646$ : d'après la loi des grands nombres, plus l'échantillon est grand, plus la fréquence se rapproche de la probabilité.\n⭐ Sur $10$ lancers, obtenir $0{,}1$ ou $0{,}3$ n'a rien d'anormal : un petit échantillon fluctue beaucoup.",
+            "a) Le dé est équilibré : $P(6) = \\dfrac{1}{6} \\approx 0{,}1667$.\nb) Celle des $10\\,000$ lancers, $0{,}1646$.\nc) D'après la loi des grands nombres, plus l'échantillon est grand, plus la fréquence se rapproche de la probabilité.\n⭐ Sur $10$ lancers, obtenir $0{,}1$ ou $0{,}3$ n'a rien d'anormal : un petit échantillon fluctue beaucoup.",
           schema: diagramme("barres", [{ label: "10 lancers", value: 0.1 }, { label: "100", value: 0.19 }, { label: "10 000", value: 0.1646 }, { label: "Proba 1/6", value: 0.167 }], 3),
           micros: ["echantillon_loi_grands_nombres"],
         },
@@ -167,14 +167,14 @@ export const exercicesEchantillonnageSeconde: FicheExercicesData = {
           micros: ["echantillon_fluctuation"],
         },
         {
-          enonce: "Avant une élection à deux candidats, un sondage auprès de $1\\,000$ personnes tirées au hasard donne $52$ % pour le candidat A. Le journal titre : « A va gagner ». On suppose que les deux candidats sont en réalité à égalité ($p = 0{,}5$).\na) Calculer l'intervalle de fluctuation pour $n = 1\\,000$.\nb) Le résultat du sondage est-il compatible avec une égalité ? Le titre est-il justifié ?",
+          enonce: "Avant une élection à deux candidats, un sondage auprès de $1\\,000$ personnes tirées au hasard donne $52$ % pour le candidat A. Le journal titre : « A va gagner ». On suppose que les deux candidats sont en réalité à égalité ($p = 0{,}5$).\na) Calculer l'intervalle de fluctuation pour $n = 1\\,000$.\nb) Le résultat du sondage est-il compatible avec une égalité ?\nc) Le titre du journal est-il justifié ?",
           reponses: [
             { question: "a)", attendu: "[0,468 ; 0,532]", tolerance: 0.006 },
-            { question: "b) compatible ?", attendu: ["oui", "vrai"] },
-            { question: "b) titre justifié ?", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $\\dfrac{1}{\\sqrt{1\\,000}} \\approx 0{,}032$ : l'intervalle est environ $[0{,}468\\,;\\,0{,}532]$.\nb) $0{,}52$ est DANS l'intervalle : même si les candidats étaient à égalité, un sondage de $1\\,000$ personnes donnerait souvent $52$ %. Le résultat est compatible avec une égalité, et le titre n'est pas justifié.\n⭐ Les $3$ points de fluctuation, c'est ce que les instituts appellent la « marge d'erreur » : un écart de $52$ à $48$ est à l'intérieur.",
+            "a) $\\dfrac{1}{\\sqrt{1\\,000}} \\approx 0{,}032$ : l'intervalle est environ $[0{,}468\\,;\\,0{,}532]$.\nb) $0{,}52$ est DANS l'intervalle : même si les candidats étaient à égalité, un sondage de $1\\,000$ personnes donnerait souvent $52$ %. Le résultat est compatible avec une égalité.\nc) Le titre n'est pas justifié : le sondage ne permet pas de savoir qui va gagner.\n⭐ Les $3$ points de fluctuation, c'est ce que les instituts appellent la « marge d'erreur » : un écart de $52$ à $48$ est à l'intérieur.",
           schema: intervalles(0.4, 0.6, [{ de: 0.468, a: 0.532, deInclus: true, aInclus: true, label: "si égalité", color: BLEU }], 0.05, [{ value: 0.52, label: "sondage : 0,52", color: VERT }]),
           micros: ["echantillon_interpreter", "echantillon_fluctuation"],
         },
@@ -190,13 +190,13 @@ export const exercicesEchantillonnageSeconde: FicheExercicesData = {
           micros: ["simulation_frequence", "echantillon_interpreter"],
         },
         {
-          enonce: "On simule quatre séries de $1\\,000$ lancers d'un dé équilibré. Fréquences du $6$ obtenues : $0{,}177$ ; $0{,}153$ ; $0{,}158$ ; $0{,}155$.\na) Calculer l'intervalle de fluctuation autour de $p = \\dfrac{1}{6}$.\nb) Les quatre fréquences y sont-elles ? Que montre cette expérience ?",
+          enonce: "On simule quatre séries de $1\\,000$ lancers d'un dé équilibré. Fréquences du $6$ obtenues : $0{,}177$ ; $0{,}153$ ; $0{,}158$ ; $0{,}155$.\na) Calculer l'intervalle de fluctuation autour de $p = \\dfrac{1}{6}$.\nb) Les quatre fréquences sont-elles dans cet intervalle ?\nc) Que montre cette expérience ?",
           reponses: [
             { question: "a)", attendu: "[0,135 ; 0,198]", tolerance: 0.006 },
             { question: "b)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $\\dfrac{1}{6} \\approx 0{,}167$ et $\\dfrac{1}{\\sqrt{1\\,000}} \\approx 0{,}032$ : l'intervalle est environ $[0{,}135\\,;\\,0{,}198]$.\nb) Oui : les quatre fréquences sont entre $0{,}135$ et $0{,}198$.\nElles FLUCTUENT (de $0{,}153$ à $0{,}177$) mais restent toutes près de $\\dfrac{1}{6}$ : sur $1\\,000$ lancers, la loi des grands nombres est déjà bien visible.\n⭐ Sur $10$ lancers, on aurait vu des fréquences de $0$ ou de $0{,}4$.",
+            "a) $\\dfrac{1}{6} \\approx 0{,}167$ et $\\dfrac{1}{\\sqrt{1\\,000}} \\approx 0{,}032$ : l'intervalle est environ $[0{,}135\\,;\\,0{,}198]$.\nb) Oui : les quatre fréquences sont entre $0{,}135$ et $0{,}198$.\nc) Elles FLUCTUENT (de $0{,}153$ à $0{,}177$) mais restent toutes près de $\\dfrac{1}{6}$ : sur $1\\,000$ lancers, la loi des grands nombres est déjà bien visible.\n⭐ Sur $10$ lancers, on aurait vu des fréquences de $0$ ou de $0{,}4$.",
           schema: diagramme("barres", [{ label: "Série 1", value: 0.177 }, { label: "Série 2", value: 0.153 }, { label: "Série 3", value: 0.158 }, { label: "Série 4", value: 0.155 }, { label: "1/6", value: 0.167 }], 4),
           micros: ["echantillon_fluctuation", "echantillon_loi_grands_nombres"],
         },
@@ -257,13 +257,13 @@ export const exercicesEchantillonnageSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "La marge d'erreur d'un sondage",
-          enonce: "Un institut interroge $1\\,000$ personnes au hasard : $48$ % pour B, $52$ % pour A.\na) Calculer $\\dfrac{1}{\\sqrt{n}}$ et l'exprimer en points de pourcentage : c'est l'ordre de grandeur de la « marge d'erreur ».\nb) Écrire, pour chaque candidat, l'intervalle « score annoncé plus ou moins la marge ». Que remarque-t-on ?\nc) Combien de personnes faudrait-il interroger pour une marge de $1$ point ?",
+          enonce: "Un institut interroge $1\\,000$ personnes au hasard : $48$ % pour B, $52$ % pour A.\na) Calculer $\\dfrac{1}{\\sqrt{n}}$ et l'exprimer en points de pourcentage : c'est l'ordre de grandeur de la « marge d'erreur ».\nb) Écrire, pour chaque candidat, l'intervalle « score annoncé plus ou moins la marge ».\nc) Que remarque-t-on en comparant ces deux intervalles ?\nd) Combien de personnes faudrait-il interroger pour une marge de $1$ point ?",
           reponses: [
             { question: "a)", attendu: "0,032", tolerance: 0.001 },
-            { question: "c)", attendu: "10000" },
+            { question: "d)", attendu: "10000" },
           ],
           correction:
-            "a) $\\dfrac{1}{\\sqrt{1\\,000}} \\approx 0{,}032$, soit environ $3$ points.\nb) A : de $49$ % à $55$ % ; B : de $45$ % à $51$ %. Les deux intervalles se CHEVAUCHENT (entre $49$ et $51$ %) : le sondage ne permet pas de dire qui est en tête.\nc) Il faut $\\dfrac{1}{\\sqrt{n}} = 0{,}01$, soit $\\sqrt{n} = 100$, donc $n = 10\\,000$ personnes : dix fois plus pour une marge trois fois plus petite.\n⭐ Voilà pourquoi les sondages se font presque tous sur environ $1\\,000$ personnes : au-delà, gagner en précision coûte très cher.",
+            "a) $\\dfrac{1}{\\sqrt{1\\,000}} \\approx 0{,}032$, soit environ $3$ points.\nb) A : de $49$ % à $55$ % ; B : de $45$ % à $51$ %.\nc) Les deux intervalles se CHEVAUCHENT (entre $49$ et $51$ %) : le sondage ne permet pas de dire qui est en tête.\nd) Il faut $\\dfrac{1}{\\sqrt{n}} = 0{,}01$, soit $\\sqrt{n} = 100$, donc $n = 10\\,000$ personnes : dix fois plus pour une marge trois fois plus petite.\n⭐ Voilà pourquoi les sondages se font presque tous sur environ $1\\,000$ personnes : au-delà, gagner en précision coûte très cher.",
           schema: intervalles(40, 60, [{ de: 49, a: 55, deInclus: true, aInclus: true, label: "A : 52 ± 3", color: BLEU }, { de: 45, a: 51, deInclus: true, aInclus: true, label: "B : 48 ± 3", color: ORANGE }], 2),
           micros: ["echantillon_interpreter", "echantillon_fluctuation"],
         },

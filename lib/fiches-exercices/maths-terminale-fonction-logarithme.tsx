@@ -204,26 +204,26 @@ export const exercicesFonctionLogarithmeTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Soit $f(x) = x - \\ln x$ sur $]0 ; +\\infty[$.\na) Déterminer la limite de $f$ en $0$, puis en $+\\infty$ en factorisant par $x$.\nb) Étudier les variations de $f$.\nc) En déduire que $\\ln x < x$ pour tout $x > 0$.",
+            "Soit $f(x) = x - \\ln x$ sur $]0 ; +\\infty[$.\na) Déterminer la limite de $f$ en $0$.\nb) Déterminer la limite de $f$ en $+\\infty$, en factorisant par $x$.\nc) Étudier les variations de $f$.\nd) En déduire que $\\ln x < x$ pour tout $x > 0$.",
           reponses: [
-            { question: "a) en 0", attendu: ["+∞", "∞"] },
-            { question: "a) en +∞", attendu: ["+∞", "∞"] },
+            { question: "a)", attendu: ["+∞", "∞"] },
+            { question: "b)", attendu: ["+∞", "∞"] },
           ],
           correction:
-            "a) En $0$ : $x \\to 0$ et $-\\ln x \\to +\\infty$. Donc $f(x) \\to +\\infty$.\nEn $+\\infty$ : $f(x) = x\\left(1 - \\dfrac{\\ln x}{x}\\right)$. Or $\\dfrac{\\ln x}{x} \\to 0$ : la parenthèse tend vers $1$, et $f(x) \\to +\\infty$.\nb) $f'(x) = 1 - \\dfrac{1}{x} = \\dfrac{x - 1}{x}$. Sur $]0 ; +\\infty[$, $x > 0$ : le signe est celui de $x - 1$.\n$f$ décroît sur $]0 ; 1]$ et croît sur $[1 ; +\\infty[$. Minimum : $f(1) = 1 - 0 = 1$.\nc) Pour tout $x > 0$, $f(x) \\geqslant 1 > 0$, soit $x - \\ln x > 0$ : $\\ln x < x$.\n⚠️ En $+\\infty$, « $\\infty - \\infty$ » est indéterminée : c'est la factorisation qui conclut.\n⭐ Le tableau : deux flèches qui partent de $+\\infty$ et y retournent, avec un creux à $1$.",
+            "a) En $0$ : $x \\to 0$ et $-\\ln x \\to +\\infty$. Donc $f(x) \\to +\\infty$.\nb) En $+\\infty$ : $f(x) = x\\left(1 - \\dfrac{\\ln x}{x}\\right)$. Or $\\dfrac{\\ln x}{x} \\to 0$ : la parenthèse tend vers $1$, et $f(x) \\to +\\infty$.\nc) $f'(x) = 1 - \\dfrac{1}{x} = \\dfrac{x - 1}{x}$. Sur $]0 ; +\\infty[$, $x > 0$ : le signe est celui de $x - 1$.\n$f$ décroît sur $]0 ; 1]$ et croît sur $[1 ; +\\infty[$. Minimum : $f(1) = 1 - 0 = 1$.\nd) Pour tout $x > 0$, $f(x) \\geqslant 1 > 0$, soit $x - \\ln x > 0$ : $\\ln x < x$.\n⚠️ En $+\\infty$, « $\\infty - \\infty$ » est indéterminée : c'est la factorisation qui conclut.\n⭐ Le tableau : deux flèches qui partent de $+\\infty$ et y retournent, avec un creux à $1$.",
           schema: tableauVariations(["0", "1", "+∞"], ["+∞", "1", "+∞"]),
           micros: ["ln_deriver", "ln_limite"],
         },
         {
           enonce:
-            "Soit $f(x) = \\ln(x^2 - 4x + 5)$.\na) Montrer que $x^2 - 4x + 5 = (x - 2)^2 + 1$. En déduire que $f$ est définie sur $\\mathbb{R}$.\nb) Calculer $f'(x)$ et dresser les variations de $f$.\nc) Déterminer les limites de $f$ en $-\\infty$ et $+\\infty$.",
+            "Soit $f(x) = \\ln(x^2 - 4x + 5)$.\na) Montrer que $x^2 - 4x + 5 = (x - 2)^2 + 1$.\nb) En déduire que $f$ est définie sur $\\mathbb{R}$.\nc) Calculer $f'(x)$.\nd) Dresser le tableau de variations de $f$.\ne) Déterminer les limites de $f$ en $-\\infty$ et $+\\infty$.",
           reponses: [
-            { question: "b)", attendu: ["(2x-4)/(x^2-4x+5)", "f'(x) = (2x-4)/(x^2-4x+5)"] },
-            { question: "c) en -∞", attendu: ["+∞", "∞"] },
-            { question: "c) en +∞", attendu: ["+∞", "∞"] },
+            { question: "c)", attendu: ["(2x-4)/(x^2-4x+5)", "f'(x) = (2x-4)/(x^2-4x+5)"] },
+            { question: "e) en -∞", attendu: ["+∞", "∞"] },
+            { question: "e) en +∞", attendu: ["+∞", "∞"] },
           ],
           correction:
-            "a) $(x - 2)^2 + 1 = x^2 - 4x + 4 + 1 = x^2 - 4x + 5$. C'est une somme d'un carré et de $1$ : c'est toujours $\\geqslant 1 > 0$.\nDonc $\\ln(x^2 - 4x + 5)$ existe pour tout réel $x$.\nb) $f = \\ln u$ avec $u(x) = x^2 - 4x + 5$ : $f'(x) = \\dfrac{2x - 4}{x^2 - 4x + 5}$, du signe de $2x - 4$.\n$f$ décroît sur $]-\\infty ; 2]$ et croît sur $[2 ; +\\infty[$. Minimum : $f(2) = \\ln 1 = 0$.\nc) $x^2 - 4x + 5 \\to +\\infty$ en $\\pm\\infty$, et $\\ln X \\to +\\infty$ quand $X \\to +\\infty$ : les deux limites valent $+\\infty$.\n⚠️ Le signe de $f'$ se lit sur le numérateur SEULEMENT parce que le dénominateur est positif. On le justifie.\n⭐ Sur le dessin : la courbe est symétrique par rapport à la droite $x = 2$, et touche l'axe au point rouge $(2 ; 0)$.",
+            "a) $(x - 2)^2 + 1 = x^2 - 4x + 4 + 1 = x^2 - 4x + 5$.\nb) C'est une somme d'un carré et de $1$ : c'est toujours $\\geqslant 1 > 0$.\nDonc $\\ln(x^2 - 4x + 5)$ existe pour tout réel $x$.\nc) $f = \\ln u$ avec $u(x) = x^2 - 4x + 5$ : $f'(x) = \\dfrac{2x - 4}{x^2 - 4x + 5}$, du signe de $2x - 4$.\nd) $f$ décroît sur $]-\\infty ; 2]$ et croît sur $[2 ; +\\infty[$. Minimum : $f(2) = \\ln 1 = 0$.\ne) $x^2 - 4x + 5 \\to +\\infty$ en $\\pm\\infty$, et $\\ln X \\to +\\infty$ quand $X \\to +\\infty$ : les deux limites valent $+\\infty$.\n⚠️ Le signe de $f'$ se lit sur le numérateur SEULEMENT parce que le dénominateur est positif. On le justifie.\n⭐ Sur le dessin : la courbe est symétrique par rapport à la droite $x = 2$, et touche l'axe au point rouge $(2 ; 0)$.",
           schema: repere([-1, 5, -1, 3], [{ pts: echantillon((x) => Math.log(x * x - 4 * x + 5), -1, 5) }], [{ x: 2, y: 0, label: "" }]),
           micros: ["ln_deriver"],
         },
@@ -294,22 +294,22 @@ export const exercicesFonctionLogarithmeTerminale: FicheExercicesData = {
         {
           titre: "Le bénéfice d'un atelier",
           enonce:
-            "Un atelier fabrique $x$ centaines d'objets, avec $x \\in ]0 ; 13]$. Son bénéfice, en milliers d'euros, est $B(x) = 10x - 4x\\ln x$.\na) Déterminer la limite de $B$ en $0$.\nb) Montrer que $B'(x) = 6 - 4\\ln x$.\nc) Étudier les variations de $B$. Quelle production donne le bénéfice maximal ? Combien vaut-il ?\nd) À partir de quelle production l'atelier perd-il de l'argent ?",
+            "Un atelier fabrique $x$ centaines d'objets, avec $x \\in ]0 ; 13]$. Son bénéfice, en milliers d'euros, est $B(x) = 10x - 4x\\ln x$.\na) Déterminer la limite de $B$ en $0$.\nb) Montrer que $B'(x) = 6 - 4\\ln x$.\nc) Étudier les variations de $B$.\nd) Quelle production donne le bénéfice maximal ?\ne) Combien vaut ce bénéfice maximal ?\nf) À partir de quelle production l'atelier perd-il de l'argent ?",
           reponses: [
             { question: "a)", attendu: "0" },
-            { question: "c) production (en centaines)", attendu: "e^(1.5)", tolerance: 0.011 },
-            { question: "c) maximum (en milliers d'€)", attendu: "4e^(1.5)", tolerance: 0.011 },
-            { question: "d) (en centaines)", attendu: "e^(2.5)", tolerance: 0.011 },
+            { question: "d) (en centaines)", attendu: "e^(1.5)", tolerance: 0.011 },
+            { question: "e) (en milliers d'€)", attendu: "4e^(1.5)", tolerance: 0.011 },
+            { question: "f) (en centaines)", attendu: "e^(2.5)", tolerance: 0.011 },
           ],
           correction:
-            "a) $10x \\to 0$ et, par croissance comparée, $x\\ln x \\to 0$. Donc $B(x) \\to 0$.\nb) $(x\\ln x)' = \\ln x + 1$, donc $B'(x) = 10 - 4(\\ln x + 1) = 6 - 4\\ln x$.\nc) $B'(x) \\geqslant 0 \\iff \\ln x \\leqslant 1{,}5 \\iff x \\leqslant \\mathrm{e}^{1{,}5} \\approx 4{,}48$.\n$B$ croît sur $]0 ; \\mathrm{e}^{1{,}5}]$ et décroît sur $[\\mathrm{e}^{1{,}5} ; 13]$.\nMaximum : $B(\\mathrm{e}^{1{,}5}) = \\mathrm{e}^{1{,}5}(10 - 4 \\times 1{,}5)$ $= 4\\mathrm{e}^{1{,}5} \\approx 17{,}93$, soit environ $17\\,930$ € pour $448$ objets.\nd) $B(x) = x(10 - 4\\ln x)$ et $x > 0$ : $B(x) < 0 \\iff \\ln x > 2{,}5 \\iff x > \\mathrm{e}^{2{,}5} \\approx 12{,}18$.\nAu-delà de $1\\,218$ objets environ, l'atelier perd de l'argent.\n⚠️ En c), le maximum se calcule avec la valeur EXACTE $\\mathrm{e}^{1{,}5}$, où $\\ln x = 1{,}5$ : c'est ce qui simplifie le calcul.\n⭐ Sur le dessin, une graduation vaut $2$ milliers d'euros : les points rouges sont le sommet $(4{,}48 ; 8{,}96)$ et le passage à zéro en $12{,}18$.",
+            "a) $10x \\to 0$ et, par croissance comparée, $x\\ln x \\to 0$. Donc $B(x) \\to 0$.\nb) $(x\\ln x)' = \\ln x + 1$, donc $B'(x) = 10 - 4(\\ln x + 1) = 6 - 4\\ln x$.\nc) $B'(x) \\geqslant 0 \\iff \\ln x \\leqslant 1{,}5 \\iff x \\leqslant \\mathrm{e}^{1{,}5} \\approx 4{,}48$.\n$B$ croît sur $]0 ; \\mathrm{e}^{1{,}5}]$ et décroît sur $[\\mathrm{e}^{1{,}5} ; 13]$.\nd) Le bénéfice est maximal pour $x = \\mathrm{e}^{1{,}5} \\approx 4{,}48$, soit environ $448$ objets.\ne) Maximum : $B(\\mathrm{e}^{1{,}5}) = \\mathrm{e}^{1{,}5}(10 - 4 \\times 1{,}5)$ $= 4\\mathrm{e}^{1{,}5} \\approx 17{,}93$, soit environ $17\\,930$ €.\nf) $B(x) = x(10 - 4\\ln x)$ et $x > 0$ : $B(x) < 0 \\iff \\ln x > 2{,}5 \\iff x > \\mathrm{e}^{2{,}5} \\approx 12{,}18$.\nAu-delà de $1\\,218$ objets environ, l'atelier perd de l'argent.\n⚠️ En e), le maximum se calcule avec la valeur EXACTE $\\mathrm{e}^{1{,}5}$, où $\\ln x = 1{,}5$ : c'est ce qui simplifie le calcul.\n⭐ Sur le dessin, une graduation vaut $2$ milliers d'euros : les points rouges sont le sommet $(4{,}48 ; 8{,}96)$ et le passage à zéro en $12{,}18$.",
           schema: repere([-1, 14, -1, 10], [{ pts: echantillon((x) => (10 * x - 4 * x * Math.log(x)) / 2, 0.05, 13, -1, 10) }], [{ x: 4.48, y: 8.96, label: "" }, { x: 12.18, y: 0, label: "" }], undefined, true),
           micros: ["ln_deriver", "ln_limite", "ln_equation_inequation", "ln_defi"],
         },
         {
           titre: "Les oiseaux de la réserve",
           enonce:
-            "Une réserve compte $1\\,000$ oiseaux en 2025. Chaque année, $15$ % disparaissent, puis on en réintroduit $60$. On note $u_n$ le nombre d'oiseaux en $2025 + n$ : $u_0 = 1\\,000$ et $u_{n+1} = 0{,}85u_n + 60$.\na) On pose $v_n = u_n - 400$. Montrer que $(v_n)$ est géométrique.\nb) En déduire $u_n$ en fonction de $n$ et sa limite.\nc) Déterminer par le calcul l'année où la population passe sous $450$ oiseaux.\nd) Que renvoie la fonction seuil() ci-dessous ? Est-ce cohérent ?",
+            "Une réserve compte $1\\,000$ oiseaux en 2025. Chaque année, $15$ % disparaissent, puis on en réintroduit $60$. On note $u_n$ le nombre d'oiseaux en $2025 + n$ : $u_0 = 1\\,000$ et $u_{n+1} = 0{,}85u_n + 60$.\na) On pose $v_n = u_n - 400$. Montrer que $(v_n)$ est géométrique.\nb) En déduire $u_n$ en fonction de $n$ et sa limite.\nc) Déterminer par le calcul l'année où la population passe sous $450$ oiseaux.\nd) Que renvoie la fonction seuil() ci-dessous ?\ne) Ce résultat est-il cohérent avec celui du c) ?",
           reponses: [
             { question: "b) un", attendu: "400+600*0.85^n" },
             { question: "b) limite", attendu: "400" },
@@ -318,37 +318,37 @@ export const exercicesFonctionLogarithmeTerminale: FicheExercicesData = {
           ],
           figure: programme(["def seuil():", "    n = 0", "    u = 1000", "    while u >= 450:", "        u = 0.85*u + 60", "        n = n + 1", "    return n"]),
           correction:
-            "a) $v_{n+1} = 0{,}85u_n + 60 - 400 = 0{,}85u_n - 340$.\nOn factorise : $v_{n+1} = 0{,}85(u_n - 400) = 0{,}85v_n$.\n$(v_n)$ est géométrique de raison $0{,}85$, de premier terme $v_0 = 600$.\nb) $v_n = 600 \\times 0{,}85^n$, donc $u_n = 400 + 600 \\times 0{,}85^n$.\n$0 < 0{,}85 < 1$ : $0{,}85^n \\to 0$ et $\\lim u_n = 400$. La population se stabilise vers $400$ oiseaux.\nc) $u_n < 450 \\iff 600 \\times 0{,}85^n < 50 \\iff 0{,}85^n < \\dfrac{1}{12}$.\n$\\iff n\\ln 0{,}85 < -\\ln 12 \\iff n > \\dfrac{\\ln 12}{-\\ln 0{,}85} \\approx 15{,}3$, car $\\ln 0{,}85 < 0$.\nDonc $n = 16$ : la population passe sous $450$ en $2041$.\nd) La boucle calcule les termes tant qu'ils restent $\\geqslant 450$ : elle renvoie $16$. C'est cohérent avec c) : $u_{15} \\approx 452{,}4$ et $u_{16} \\approx 444{,}6$.\n⚠️ En c), diviser par $\\ln 0{,}85$, négatif, RETOURNE l'inégalité.\n⭐ Sur le dessin, une graduation vaut $100$ oiseaux : les points descendent vers la droite $y = 4$, c'est-à-dire $400$ oiseaux.",
+            "a) $v_{n+1} = 0{,}85u_n + 60 - 400 = 0{,}85u_n - 340$.\nOn factorise : $v_{n+1} = 0{,}85(u_n - 400) = 0{,}85v_n$.\n$(v_n)$ est géométrique de raison $0{,}85$, de premier terme $v_0 = 600$.\nb) $v_n = 600 \\times 0{,}85^n$, donc $u_n = 400 + 600 \\times 0{,}85^n$.\n$0 < 0{,}85 < 1$ : $0{,}85^n \\to 0$ et $\\lim u_n = 400$. La population se stabilise vers $400$ oiseaux.\nc) $u_n < 450 \\iff 600 \\times 0{,}85^n < 50 \\iff 0{,}85^n < \\dfrac{1}{12}$.\n$\\iff n\\ln 0{,}85 < -\\ln 12 \\iff n > \\dfrac{\\ln 12}{-\\ln 0{,}85} \\approx 15{,}3$, car $\\ln 0{,}85 < 0$.\nDonc $n = 16$ : la population passe sous $450$ en $2041$.\nd) La boucle calcule les termes tant qu'ils restent $\\geqslant 450$ : elle renvoie $16$.\ne) C'est cohérent avec c) : $u_{15} \\approx 452{,}4$ et $u_{16} \\approx 444{,}6$.\n⚠️ En c), diviser par $\\ln 0{,}85$, négatif, RETOURNE l'inégalité.\n⭐ Sur le dessin, une graduation vaut $100$ oiseaux : les points descendent vers la droite $y = 4$, c'est-à-dire $400$ oiseaux.",
           schema: repere([-1, 9, -1, 11], [], termes(0, [10, 9.1, 8.34, 7.68, 7.13, 6.66, 6.26, 5.92, 5.63]), 4, true),
           micros: ["ln_equation_inequation", "ln_defi"],
         },
         {
           titre: "Qui a raison : e puissance π ou π puissance e ?",
           enonce:
-            "Deux élèves se disputent. Léa affirme que $\\mathrm{e}^{\\pi} > \\pi^{\\mathrm{e}}$, Tom affirme le contraire. On étudie $f(x) = \\dfrac{\\ln x}{x}$ sur $]0 ; +\\infty[$.\na) Déterminer les limites de $f$ en $0$ et en $+\\infty$.\nb) Montrer que $f'(x) = \\dfrac{1 - \\ln x}{x^2}$ et dresser le tableau de variations.\nc) Pour $a > 0$ et $b > 0$, montrer que $a^b > b^a \\iff f(a) > f(b)$.\nd) Qui a raison ? Et pourquoi a-t-on $2^4 = 4^2$ ?",
+            "Deux élèves se disputent. Léa affirme que $\\mathrm{e}^{\\pi} > \\pi^{\\mathrm{e}}$, Tom affirme le contraire. On étudie $f(x) = \\dfrac{\\ln x}{x}$ sur $]0 ; +\\infty[$.\na) Déterminer les limites de $f$ en $0$ et en $+\\infty$.\nb) Montrer que $f'(x) = \\dfrac{1 - \\ln x}{x^2}$.\nc) Dresser le tableau de variations de $f$.\nd) Pour $a > 0$ et $b > 0$, montrer que $a^b > b^a \\iff f(a) > f(b)$.\ne) Qui a raison ?\nf) Pourquoi a-t-on $2^4 = 4^2$ ?",
           reponses: [
             { question: "a) en 0", attendu: "-∞" },
             { question: "a) en +∞", attendu: "0" },
-            { question: "d)", attendu: ["Léa", "Léa a raison"] },
+            { question: "e)", attendu: ["Léa", "Léa a raison"] },
           ],
           correction:
-            "a) En $0$ : $\\ln x \\to -\\infty$ et $\\dfrac{1}{x} \\to +\\infty$ : $f(x) \\to -\\infty$. En $+\\infty$ : $f(x) \\to 0$ (croissance comparée).\nb) Quotient : $f'(x) = \\dfrac{\\dfrac{1}{x} \\times x - \\ln x \\times 1}{x^2} = \\dfrac{1 - \\ln x}{x^2}$, du signe de $1 - \\ln x$.\n$1 - \\ln x \\geqslant 0 \\iff x \\leqslant \\mathrm{e}$. $f$ croît sur $]0 ; \\mathrm{e}]$, décroît ensuite. Maximum : $f(\\mathrm{e}) = \\dfrac{1}{\\mathrm{e}} \\approx 0{,}37$.\nc) $\\ln$ est croissante : $a^b > b^a \\iff b\\ln a > a\\ln b$. On divise par $ab > 0$ : $\\iff \\dfrac{\\ln a}{a} > \\dfrac{\\ln b}{b}$.\nd) $f$ atteint son maximum en $\\mathrm{e}$, et $\\pi \\neq \\mathrm{e}$ : $f(\\mathrm{e}) > f(\\pi)$. D'après c), $\\mathrm{e}^{\\pi} > \\pi^{\\mathrm{e}}$ : Léa a raison.\nEn effet, $\\mathrm{e}^{\\pi} \\approx 23{,}14$ et $\\pi^{\\mathrm{e}} \\approx 22{,}46$.\nEt $f(4) = \\dfrac{\\ln 4}{4} = \\dfrac{2\\ln 2}{4} = \\dfrac{\\ln 2}{2} = f(2)$ : d'où $2^4 = 4^2$.\n⚠️ Les deux nombres sont proches : une intuition « à l'œil » ne tranche pas. C'est l'étude de fonction qui décide.\n⭐ Le tableau : $f$ monte de $-\\infty$ jusqu'à $0{,}37$ en $\\mathrm{e}$, puis redescend vers $0$. Le sommet est en $\\mathrm{e}$, et aucun autre nombre ne l'atteint.",
+            "a) En $0$ : $\\ln x \\to -\\infty$ et $\\dfrac{1}{x} \\to +\\infty$ : $f(x) \\to -\\infty$. En $+\\infty$ : $f(x) \\to 0$ (croissance comparée).\nb) Quotient : $f'(x) = \\dfrac{\\dfrac{1}{x} \\times x - \\ln x \\times 1}{x^2} = \\dfrac{1 - \\ln x}{x^2}$, du signe de $1 - \\ln x$.\nc) $1 - \\ln x \\geqslant 0 \\iff x \\leqslant \\mathrm{e}$. $f$ croît sur $]0 ; \\mathrm{e}]$, décroît ensuite. Maximum : $f(\\mathrm{e}) = \\dfrac{1}{\\mathrm{e}} \\approx 0{,}37$.\nd) $\\ln$ est croissante : $a^b > b^a \\iff b\\ln a > a\\ln b$. On divise par $ab > 0$ : $\\iff \\dfrac{\\ln a}{a} > \\dfrac{\\ln b}{b}$.\ne) $f$ atteint son maximum en $\\mathrm{e}$, et $\\pi \\neq \\mathrm{e}$ : $f(\\mathrm{e}) > f(\\pi)$. D'après d), $\\mathrm{e}^{\\pi} > \\pi^{\\mathrm{e}}$ : Léa a raison.\nEn effet, $\\mathrm{e}^{\\pi} \\approx 23{,}14$ et $\\pi^{\\mathrm{e}} \\approx 22{,}46$.\nf) $f(4) = \\dfrac{\\ln 4}{4} = \\dfrac{2\\ln 2}{4} = \\dfrac{\\ln 2}{2} = f(2)$ : d'où $2^4 = 4^2$.\n⚠️ Les deux nombres sont proches : une intuition « à l'œil » ne tranche pas. C'est l'étude de fonction qui décide.\n⭐ Le tableau : $f$ monte de $-\\infty$ jusqu'à $0{,}37$ en $\\mathrm{e}$, puis redescend vers $0$. Le sommet est en $\\mathrm{e}$, et aucun autre nombre ne l'atteint.",
           schema: tableauVariations(["0", "e", "+∞"], ["−∞", "0,37", "0"]),
           micros: ["ln_deriver", "ln_limite", "ln_proprietes", "ln_defi"],
         },
         {
           titre: "Le bruit de l'atelier",
           enonce:
-            "Le niveau sonore, en décibels (dB), d'un bruit d'intensité $I$ est $L = 10\\log\\dfrac{I}{I_0}$, où $I_0$ est une intensité de référence et $\\log x = \\dfrac{\\ln x}{\\ln 10}$. Une machine seule produit $70$ dB. Avec $n$ machines identiques, l'intensité est multipliée par $n$.\na) Montrer que $n$ machines produisent $L_n = 70 + 10\\log n$ dB.\nb) Quel est le niveau avec deux machines ? avec quatre ?\nc) Combien faut-il de machines pour atteindre $80$ dB ?\nd) On admet que l'intensité est divisée par $4$ quand on s'éloigne deux fois plus. De combien baisse le niveau ?\ne) Combien de machines au plus pour rester sous $85$ dB ?",
+            "Le niveau sonore, en décibels (dB), d'un bruit d'intensité $I$ est $L = 10\\log\\dfrac{I}{I_0}$, où $I_0$ est une intensité de référence et $\\log x = \\dfrac{\\ln x}{\\ln 10}$. Une machine seule produit $70$ dB. Avec $n$ machines identiques, l'intensité est multipliée par $n$.\na) Montrer que $n$ machines produisent $L_n = 70 + 10\\log n$ dB.\nb) Quel est le niveau avec deux machines ?\nc) Quel est le niveau avec quatre machines ?\nd) Combien faut-il de machines pour atteindre $80$ dB ?\ne) On admet que l'intensité est divisée par $4$ quand on s'éloigne deux fois plus. De combien baisse le niveau ?\nf) Combien de machines au plus pour rester sous $85$ dB ?",
           reponses: [
-            { question: "b) deux machines", attendu: "70+10log(2)", tolerance: 0.051 },
-            { question: "b) quatre machines", attendu: "70+20log(2)", tolerance: 0.051 },
-            { question: "c)", attendu: "10" },
-            { question: "d)", attendu: "10log(4)", tolerance: 0.051 },
-            { question: "e)", attendu: "31" },
+            { question: "b)", attendu: "70+10log(2)", tolerance: 0.051 },
+            { question: "c)", attendu: "70+20log(2)", tolerance: 0.051 },
+            { question: "d)", attendu: "10" },
+            { question: "e)", attendu: "10log(4)", tolerance: 0.051 },
+            { question: "f)", attendu: "31" },
           ],
           correction:
-            "a) $L_n = 10\\log\\dfrac{nI}{I_0} = 10\\left(\\log n + \\log\\dfrac{I}{I_0}\\right) = 10\\log n + 70$.\nb) $L_2 = 70 + 10\\log 2 \\approx 73{,}0$ dB. $L_4 = 70 + 20\\log 2 \\approx 76{,}0$ dB.\nc) $70 + 10\\log n = 80 \\iff \\log n = 1 \\iff n = 10$ : dix machines.\nd) $10\\log\\dfrac{I}{4I_0} = L - 10\\log 4$. Le niveau baisse de $10\\log 4 \\approx 6{,}0$ dB.\ne) $70 + 10\\log n < 85 \\iff \\log n < 1{,}5 \\iff n < 10^{1{,}5} \\approx 31{,}6$. Au plus $31$ machines.\n⚠️ Deux machines ne font pas $140$ dB : doubler l'intensité ajoute seulement $3$ dB. Le logarithme transforme le produit en somme.\n⭐ Sur le dessin : la courbe de $10\\log x$ (le niveau au-dessus de $70$ dB) passe par les points rouges $3$, $6$ et $10$ pour $2$, $4$ et $10$ machines. Chaque doublement ajoute la même hauteur.",
+            "a) $L_n = 10\\log\\dfrac{nI}{I_0} = 10\\left(\\log n + \\log\\dfrac{I}{I_0}\\right) = 10\\log n + 70$.\nb) $L_2 = 70 + 10\\log 2 \\approx 73{,}0$ dB.\nc) $L_4 = 70 + 20\\log 2 \\approx 76{,}0$ dB.\nd) $70 + 10\\log n = 80 \\iff \\log n = 1 \\iff n = 10$ : dix machines.\ne) $10\\log\\dfrac{I}{4I_0} = L - 10\\log 4$. Le niveau baisse de $10\\log 4 \\approx 6{,}0$ dB.\nf) $70 + 10\\log n < 85 \\iff \\log n < 1{,}5 \\iff n < 10^{1{,}5} \\approx 31{,}6$. Au plus $31$ machines.\n⚠️ Deux machines ne font pas $140$ dB : doubler l'intensité ajoute seulement $3$ dB. Le logarithme transforme le produit en somme.\n⭐ Sur le dessin : la courbe de $10\\log x$ (le niveau au-dessus de $70$ dB) passe par les points rouges $3$, $6$ et $10$ pour $2$, $4$ et $10$ machines. Chaque doublement ajoute la même hauteur.",
           schema: repere([-1, 13, -1, 12], [{ pts: echantillon((x) => 10 * Math.log10(x), 1, 13) }], [{ x: 2, y: 3.01, label: "" }, { x: 4, y: 6.02, label: "" }, { x: 10, y: 10, label: "" }], undefined, true),
           micros: ["ln_proprietes", "ln_equation_inequation", "ln_defi"],
         },

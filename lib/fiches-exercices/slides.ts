@@ -30,7 +30,7 @@ const ETOILES: Record<NiveauExercice, string> = { 1: "★", 2: "★★", 3: "★
 const lignesDe = (texte: string) => texte.split("\n").map((l) => l.trim()).filter(Boolean);
 
 /** « a) … », « b) … » : la lettre d'une sous-question, ou null. */
-const lettreDe = (ligne: string) => ligne.match(/^([a-h])\)\s/)?.[1] ?? null;
+const lettreDe = (ligne: string) => ligne.match(/^([a-l])\)\s/)?.[1] ?? null;
 
 /**
  * Découpe un texte en préambule (les lignes avant la première sous-question)
@@ -92,7 +92,7 @@ function slidesDunExercice(
   const parties = correction.parties.map((p) => ({ ...p, lignes: [p.lignes[0]] }));
   correction.parties.forEach((p) => {
     for (const ligne of p.lignes.slice(1)) {
-      const cible = /^(⛔|⭐|⚠️)/.test(ligne) ? ligne.match(/\bau ([a-h])\)/)?.[1] : null;
+      const cible = /^(⛔|⭐|⚠️)/.test(ligne) ? ligne.match(/\bau ([a-l])\)/)?.[1] : null;
       const dest = parties.find((q) => q.lettre === cible) ?? parties.find((q) => q.lettre === p.lettre)!;
       dest.lignes.push(ligne);
     }

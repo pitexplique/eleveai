@@ -99,7 +99,7 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une analyste financière présente le chiffre d'affaires trimestriel d'une jeune entreprise en 2025, en milliers d'euros (modèle).\na) Par quel nombre l'axe commence-t-il ? De combien en combien va-t-il ?\nb) Quel est le chiffre d'affaires du 3e trimestre ?\nc) Sur le dessin, la barre de T4 paraît combien de fois plus haute que celle de T1 ?\nd) En réalité, de quel pourcentage le chiffre d'affaires a-t-il augmenté de T1 à T4 ? Arrondis au dixième.",
+            "Une analyste financière présente le chiffre d'affaires trimestriel d'une jeune entreprise en 2025, en milliers d'euros (modèle).\na) Par quel nombre l'axe commence-t-il ?\nb) De combien en combien l'axe va-t-il ?\nc) Quel est le chiffre d'affaires du 3e trimestre ?\nd) Sur le dessin, la barre de T4 paraît combien de fois plus haute que celle de T1 ?\ne) En réalité, de quel pourcentage le chiffre d'affaires a-t-il augmenté de T1 à T4 ? Arrondis au dixième.",
           figure: barres([
             { label: "T1", value: 420 },
             { label: "T2", value: 440 },
@@ -107,13 +107,14 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
             { label: "T4", value: 480 },
           ], { pas: 20, debut: 400, unite: "milliers d'€" }),
           reponses: [
-            { question: "a)", attendu: "400 ; 20", ordre: true },
-            { question: "b)", attendu: ["450", "450 000"] },
-            { question: "c)", attendu: "4" },
-            { question: "d)", attendu: "14,3 %", tolerance: 0.001 },
+            { question: "a)", attendu: "400" },
+            { question: "b)", attendu: "20" },
+            { question: "c)", attendu: ["450", "450 000"] },
+            { question: "d)", attendu: "4" },
+            { question: "e)", attendu: "14,3 %", tolerance: 0.001 },
           ],
           correction:
-            "a) L'axe commence à 400, pas à 0 : il est TRONQUÉ. Il va de 20 en 20.\nb) La barre de T3 s'arrête au milieu, entre 440 et 460 : 450 milliers d'euros, soit 450 000 €.\nc) Sur le dessin, chaque barre part de 400. T1 monte de $420 - 400 = 20$, T4 de $480 - 400 = 80$. $80 \\div 20 = 4$ : elle paraît 4 fois plus haute.\nd) $\\dfrac{480 - 420}{420} = \\dfrac{60}{420} \\approx 0{,}1429$, soit une hausse d'environ 14,3 %.\n⛔ Le piège : juger à l'œil. L'axe tronqué fait croire à un chiffre d'affaires multiplié par 4 ; il a augmenté d'environ 14,3 %.\nRéponse : a) 400, de 20 en 20 ; b) 450 milliers d'euros ; c) 4 fois ; d) environ 14,3 %.",
+            "a) L'axe commence à 400, pas à 0 : il est TRONQUÉ.\nb) Il va de 20 en 20.\nc) La barre de T3 s'arrête au milieu, entre 440 et 460 : 450 milliers d'euros, soit 450 000 €.\nd) Sur le dessin, chaque barre part de 400. T1 monte de $420 - 400 = 20$, T4 de $480 - 400 = 80$. $80 \\div 20 = 4$ : elle paraît 4 fois plus haute.\ne) $\\dfrac{480 - 420}{420} = \\dfrac{60}{420} \\approx 0{,}1429$, soit une hausse d'environ 14,3 %.\n⛔ Le piège : juger à l'œil. L'axe tronqué fait croire à un chiffre d'affaires multiplié par 4 ; il a augmenté d'environ 14,3 %.\nRéponse : a) 400 ; b) de 20 en 20 ; c) 450 milliers d'euros ; d) 4 fois ; e) environ 14,3 %.",
           micros: ["auto_stat_lire_graphique"],
         },
         {
@@ -158,28 +159,29 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une contrôleuse de gestion sociale résume les salaires mensuels nets des salariés d'une PME par un diagramme en boîte, en euros (modèle).\na) Quelle est la médiane ? Que signifie-t-elle ?\nb) Quels sont les quartiles ? Calcule l'écart interquartile.\nc) Calcule l'étendue des salaires.\nd) Vrai ou faux : « Au moins un quart des salariés gagne 2500 € ou plus. »",
+            "Une contrôleuse de gestion sociale résume les salaires mensuels nets des salariés d'une PME par un diagramme en boîte, en euros (modèle).\na) Quelle est la médiane ?\nb) Que signifie cette médiane pour les salaires ?\nc) Quels sont les quartiles ?\nd) Calcule l'écart interquartile.\ne) Calcule l'étendue des salaires.\nf) Vrai ou faux : « Au moins un quart des salariés gagne 2500 € ou plus. »",
           figure: boite([{ min: 1500, q1: 1750, mediane: 2000, q3: 2500, max: 4000 }], { min: 1000, max: 4500, step: 500 }),
           reponses: [
             { question: "a)", attendu: "2000 €" },
-            { question: "b)", attendu: "1750 ; 2500 ; 750", ordre: true },
-            { question: "c)", attendu: "2500 €" },
-            { question: "d)", attendu: ["vrai", "oui"] },
+            { question: "c)", attendu: "1750 ; 2500", ordre: true },
+            { question: "d)", attendu: "750 €" },
+            { question: "e)", attendu: "2500 €" },
+            { question: "f)", attendu: ["vrai", "oui"] },
           ],
           correction:
-            "a) La médiane, le trait du milieu de la boîte : 2000 €. Au moins la moitié des salariés gagne 2000 € ou moins, et au moins la moitié 2000 € ou plus.\nb) Q1 = 1750 € et Q3 = 2500 €. Écart interquartile : $2500 - 1750 = 750$ €.\nc) $4000 - 1500 = 2500$ €.\nd) Q3 = 2500 € : au moins 25 % des valeurs sont supérieures ou égales à Q3. Vrai.\nDe même, au moins un quart des salariés gagne 1750 € ou moins (Q1).\n⛔ Le piège : croire que la boîte donne la moyenne, ou le nombre de salariés. Elle donne cinq valeurs et des parts « au moins 25 %, 50 %, 75 % ».\nRéponse : a) 2000 € ; b) 1750 € et 2500 €, écart interquartile 750 € ; c) 2500 € ; d) vrai.",
+            "a) La médiane, le trait du milieu de la boîte : 2000 €.\nb) Au moins la moitié des salariés gagne 2000 € ou moins, et au moins la moitié 2000 € ou plus.\nc) Q1 = 1750 € et Q3 = 2500 €.\nd) Écart interquartile : $2500 - 1750 = 750$ €.\ne) $4000 - 1500 = 2500$ €.\nf) Q3 = 2500 € : au moins 25 % des valeurs sont supérieures ou égales à Q3. Vrai.\nDe même, au moins un quart des salariés gagne 1750 € ou moins (Q1).\n⛔ Le piège : croire que la boîte donne la moyenne, ou le nombre de salariés. Elle donne cinq valeurs et des parts « au moins 25 %, 50 %, 75 % ».\nRéponse : a) 2000 € ; b) au moins la moitié gagne 2000 € ou moins, au moins la moitié 2000 € ou plus ; c) 1750 € et 2500 € ; d) 750 € ; e) 2500 € ; f) vrai.",
           micros: ["auto_stat_boite"],
         },
         {
           enonce:
-            "Une géographe étudie le nombre de départements des 13 régions de France métropolitaine. Rangés dans l'ordre croissant, ce sont :\n2, 4, 5, 5, 5, 6, 6, 8, 8, 10, 12, 12, 13.\na) Quelle est la médiane de cette série ?\nb) Détermine le premier et le troisième quartile.\nc) Calcule l'écart interquartile, puis dessine le diagramme en boîte.",
+            "Une géographe étudie le nombre de départements des 13 régions de France métropolitaine. Rangés dans l'ordre croissant, ce sont :\n2, 4, 5, 5, 5, 6, 6, 8, 8, 10, 12, 12, 13.\na) Quelle est la médiane de cette série ?\nb) Détermine le premier et le troisième quartile.\nc) Calcule l'écart interquartile.\nd) Dessine le diagramme en boîte.",
           reponses: [
             { question: "a)", attendu: "6" },
             { question: "b)", attendu: "5 ; 10", ordre: true },
             { question: "c)", attendu: "5" },
           ],
           correction:
-            "La série compte 13 valeurs, déjà rangées.\na) 13 est impair : la médiane est la valeur du milieu, la 7e. Médiane : 6 départements.\nb) Q1 : $13 \\div 4 = 3{,}25$, j'arrondis au rang supérieur, la 4e valeur : Q1 = 5.\nQ3 : $3 \\times 13 \\div 4 = 9{,}75$, la 10e valeur : Q3 = 10.\nc) Écart interquartile : $10 - 5 = 5$ départements. Min 2 (la Corse), max 13 (l'Occitanie).\n⛔ Le piège au b) : prendre la 3e valeur pour Q1. Le rang de Q1 est le premier entier supérieur ou égal à $13 \\div 4$ : c'est 4.\nRéponse : a) 6 ; b) Q1 = 5, Q3 = 10 ; c) 5, et la boîte ci-dessous.",
+            "La série compte 13 valeurs, déjà rangées.\na) 13 est impair : la médiane est la valeur du milieu, la 7e. Médiane : 6 départements.\nb) Q1 : $13 \\div 4 = 3{,}25$, j'arrondis au rang supérieur, la 4e valeur : Q1 = 5.\nQ3 : $3 \\times 13 \\div 4 = 9{,}75$, la 10e valeur : Q3 = 10.\nc) Écart interquartile : $10 - 5 = 5$ départements.\nd) Min 2 (la Corse), Q1 = 5, médiane 6, Q3 = 10, max 13 (l'Occitanie).\n⛔ Le piège au b) : prendre la 3e valeur pour Q1. Le rang de Q1 est le premier entier supérieur ou égal à $13 \\div 4$ : c'est 4.\nRéponse : a) 6 ; b) Q1 = 5, Q3 = 10 ; c) 5 ; d) la boîte ci-dessous.",
           schema: ecranSeulement(boite([{ min: 2, q1: 5, mediane: 6, q3: 10, max: 13 }], { min: 0, max: 14, step: 2 })),
           micros: ["auto_stat_boite"],
         },
@@ -248,13 +250,14 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un architecte veut comparer, dans un diagramme en barres, les hauteurs de cinq tours (arrondies au mètre) : Burj Khalifa 828 m, Shanghai Tower 632 m, One World Trade Center 541 m, tour Eiffel 330 m, tour Montparnasse 210 m.\na) Avec l'échelle « 1 cm pour 100 m », quelle hauteur de barre dessine-t-il pour chaque tour ?\nb) Sa feuille ne laisse que 6 cm de haut. Parmi les échelles « 1 cm pour 100 m », « 1 cm pour 150 m » et « 1 cm pour 200 m », lesquelles permettent de tout dessiner ? Laquelle donne les plus grandes barres ?\nc) Avec cette échelle, quelle est la hauteur de la barre de la tour Eiffel ?",
+            "Un architecte veut comparer, dans un diagramme en barres, les hauteurs de cinq tours (arrondies au mètre) : Burj Khalifa 828 m, Shanghai Tower 632 m, One World Trade Center 541 m, tour Eiffel 330 m, tour Montparnasse 210 m.\na) Avec l'échelle « 1 cm pour 100 m », quelle hauteur de barre dessine-t-il pour chaque tour ?\nb) Sa feuille ne laisse que 6 cm de haut. Parmi les échelles « 1 cm pour 100 m », « 1 cm pour 150 m » et « 1 cm pour 200 m », lesquelles permettent de tout dessiner ?\nc) Parmi ces échelles, laquelle donne les plus grandes barres ?\nd) Avec cette échelle, quelle est la hauteur de la barre de la tour Eiffel ?",
           reponses: [
             { question: "a)", attendu: "8,28 ; 6,32 ; 5,41 ; 3,3 ; 2,1", ordre: true },
-            { question: "c)", attendu: "2,2 cm" },
+            { question: "c)", attendu: ["1 cm pour 150 m", "150"] },
+            { question: "d)", attendu: "2,2 cm" },
           ],
           correction:
-            "a) 1 cm pour 100 m : je divise chaque hauteur par 100.\nBurj Khalifa 8,28 cm ; Shanghai Tower 6,32 cm ; One World Trade Center 5,41 cm ; tour Eiffel 3,3 cm ; tour Montparnasse 2,1 cm.\nb) Seule la plus haute compte : 828 m.\n1 cm pour 100 m : 8,28 cm, trop haut. 1 cm pour 150 m : $828 \\div 150 = 5{,}52$ cm, cela tient. 1 cm pour 200 m : $828 \\div 200 = 4{,}14$ cm, cela tient aussi.\nLes deux dernières conviennent ; « 1 cm pour 150 m » donne les plus grandes barres, donc la lecture la plus précise.\nc) $330 \\div 150 = 2{,}2$ cm.\n⛔ Le piège au b) : choisir l'échelle d'après la tour Eiffel ou une tour moyenne. C'est la plus haute barre qui décide.\nRéponse : a) 8,28 ; 6,32 ; 5,41 ; 3,3 et 2,1 cm ; b) 1 cm pour 150 m ou pour 200 m, la première est la meilleure ; c) 2,2 cm.",
+            "a) 1 cm pour 100 m : je divise chaque hauteur par 100.\nBurj Khalifa 8,28 cm ; Shanghai Tower 6,32 cm ; One World Trade Center 5,41 cm ; tour Eiffel 3,3 cm ; tour Montparnasse 2,1 cm.\nb) Seule la plus haute compte : 828 m.\n1 cm pour 100 m : 8,28 cm, trop haut. 1 cm pour 150 m : $828 \\div 150 = 5{,}52$ cm, cela tient. 1 cm pour 200 m : $828 \\div 200 = 4{,}14$ cm, cela tient aussi.\nLes deux dernières conviennent.\nc) « 1 cm pour 150 m » donne les plus grandes barres, donc la lecture la plus précise.\nd) $330 \\div 150 = 2{,}2$ cm.\n⛔ Le piège au b) : choisir l'échelle d'après la tour Eiffel ou une tour moyenne. C'est la plus haute barre qui décide.\nRéponse : a) 8,28 ; 6,32 ; 5,41 ; 3,3 et 2,1 cm ; b) 1 cm pour 150 m et 1 cm pour 200 m ; c) 1 cm pour 150 m ; d) 2,2 cm.",
           schema: ecranSeulement(
             barres([
               { label: "Burj", value: 828 },
@@ -288,7 +291,7 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "La responsable relation client d'un opérateur de télécoms montre l'évolution du pourcentage de clients satisfaits (modèle).\na) Par quel nombre l'axe commence-t-il ? Quel est son pas ?\nb) Quel est le pourcentage de clients satisfaits en 2024 ?\nc) De combien de points a-t-il progressé de 2022 à 2025 ?\nd) Sur le dessin, la barre de 2025 paraît combien de fois plus haute que celle de 2022 ?\ne) En réalité, par combien le pourcentage a-t-il été multiplié ? Arrondis au centième.",
+            "La responsable relation client d'un opérateur de télécoms montre l'évolution du pourcentage de clients satisfaits (modèle).\na) Par quel nombre l'axe commence-t-il ?\nb) Quel est le pas de l'axe ?\nc) Quel est le pourcentage de clients satisfaits en 2024 ?\nd) De combien de points a-t-il progressé de 2022 à 2025 ?\ne) Sur le dessin, la barre de 2025 paraît combien de fois plus haute que celle de 2022 ?\nf) En réalité, par combien le pourcentage a-t-il été multiplié ? Arrondis au centième.",
           figure: barres([
             { label: "2022", value: 84 },
             { label: "2023", value: 86 },
@@ -296,31 +299,32 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
             { label: "2025", value: 90 },
           ], { pas: 2, debut: 80, unite: "% de satisfaits" }),
           reponses: [
-            { question: "a)", attendu: "80 ; 2", ordre: true },
-            { question: "b)", attendu: "87 %" },
-            { question: "c)", attendu: "6" },
-            { question: "d)", attendu: "2,5" },
-            { question: "e)", attendu: "1,07", tolerance: 0.01 },
+            { question: "a)", attendu: "80" },
+            { question: "b)", attendu: "2" },
+            { question: "c)", attendu: "87 %" },
+            { question: "d)", attendu: "6" },
+            { question: "e)", attendu: "2,5" },
+            { question: "f)", attendu: "1,07", tolerance: 0.01 },
           ],
           correction:
-            "a) L'axe commence à 80 et va de 2 en 2 : il est tronqué.\nb) La barre de 2024 s'arrête au milieu, entre 86 et 88 : 87 %.\nc) $90 - 84 = 6$ points.\nd) Au-dessus de 80, la barre de 2022 monte de $84 - 80 = 4$, celle de 2025 de $90 - 80 = 10$. $10 \\div 4 = 2{,}5$ : elle paraît 2,5 fois plus haute.\ne) $90 \\div 84 \\approx 1{,}07$. Le pourcentage a été multiplié par 1,07 environ.\n⛔ Le piège : dire « la satisfaction a été multipliée par 2,5 ». C'est l'effet de l'axe qui commence à 80.\nRéponse : a) 80, de 2 en 2 ; b) 87 % ; c) 6 points ; d) 2,5 fois ; e) environ 1,07.",
+            "a) L'axe commence à 80 : il est tronqué.\nb) Il va de 2 en 2.\nc) La barre de 2024 s'arrête au milieu, entre 86 et 88 : 87 %.\nd) $90 - 84 = 6$ points.\ne) Au-dessus de 80, la barre de 2022 monte de $84 - 80 = 4$, celle de 2025 de $90 - 80 = 10$. $10 \\div 4 = 2{,}5$ : elle paraît 2,5 fois plus haute.\nf) $90 \\div 84 \\approx 1{,}07$. Le pourcentage a été multiplié par 1,07 environ.\n⛔ Le piège : dire « la satisfaction a été multipliée par 2,5 ». C'est l'effet de l'axe qui commence à 80.\nRéponse : a) 80 ; b) de 2 en 2 ; c) 87 % ; d) 6 points ; e) 2,5 fois ; f) environ 1,07.",
           micros: ["auto_stat_lire_graphique"],
         },
         {
           enonce:
-            "Une acheteuse compare les délais de livraison, en heures, de deux transporteurs A et B sur 200 colis chacun (modèle).\na) Quelle est la médiane de chacun ? Que remarques-tu ?\nb) Calcule l'écart interquartile et l'étendue de chacun.\nc) Vrai ou faux : « Au moins 75 % des colis de B arrivent en 60 heures au plus. »\nd) Quel transporteur est le plus régulier ? Justifie.",
+            "Une acheteuse compare les délais de livraison, en heures, de deux transporteurs A et B sur 200 colis chacun (modèle).\na) Quelle est la médiane de chacun ?\nb) Que remarques-tu en comparant ces deux médianes ?\nc) Calcule l'écart interquartile et l'étendue de chacun.\nd) Vrai ou faux : « Au moins 75 % des colis de B arrivent en 60 heures au plus. »\ne) Quel transporteur est le plus régulier ?\nf) Justifie ta réponse.",
           figure: boite([
             { label: "A", min: 20, q1: 35, mediane: 50, q3: 70, max: 120 },
             { label: "B", min: 30, q1: 40, mediane: 50, q3: 60, max: 72 },
           ], { min: 10, max: 130, step: 10 }),
           reponses: [
             { question: "a)", attendu: "50" },
-            { question: "b)", attendu: "35 ; 100 ; 20 ; 42", ordre: true },
-            { question: "c)", attendu: ["vrai", "oui"] },
-            { question: "d)", attendu: "B" },
+            { question: "c)", attendu: "35 ; 100 ; 20 ; 42", ordre: true },
+            { question: "d)", attendu: ["vrai", "oui"] },
+            { question: "e)", attendu: "B" },
           ],
           correction:
-            "a) A : médiane 50 h. B : médiane 50 h. Les deux transporteurs ont la même médiane : la moitié des colis arrive en 50 heures au plus, chez l'un comme chez l'autre.\nb) A : écart interquartile $70 - 35 = 35$ h, étendue $120 - 20 = 100$ h.\nB : écart interquartile $60 - 40 = 20$ h, étendue $72 - 30 = 42$ h.\nc) Q3 de B vaut 60 : au moins 75 % des colis de B arrivent en 60 heures au plus. Vrai.\nd) B : son écart interquartile (20 h contre 35 h) et son étendue (42 h contre 100 h) sont plus petits. Ses délais sont plus resserrés.\n⛔ Le piège au d) : départager par la médiane. Elle est la même ; la régularité se lit sur la LARGEUR de la boîte.\nRéponse : a) 50 h pour les deux ; b) A : 35 h et 100 h, B : 20 h et 42 h ; c) vrai ; d) B.",
+            "a) A : médiane 50 h. B : médiane 50 h.\nb) Les deux transporteurs ont la même médiane : la moitié des colis arrive en 50 heures au plus, chez l'un comme chez l'autre.\nc) A : écart interquartile $70 - 35 = 35$ h, étendue $120 - 20 = 100$ h.\nB : écart interquartile $60 - 40 = 20$ h, étendue $72 - 30 = 42$ h.\nd) Q3 de B vaut 60 : au moins 75 % des colis de B arrivent en 60 heures au plus. Vrai.\ne) B.\nf) L'écart interquartile de B (20 h contre 35 h) et son étendue (42 h contre 100 h) sont plus petits. Ses délais sont plus resserrés.\n⛔ Le piège au e) : départager par la médiane. Elle est la même ; la régularité se lit sur la LARGEUR de la boîte.\nRéponse : a) 50 h pour les deux ; b) la même médiane ; c) A : 35 h et 100 h, B : 20 h et 42 h ; d) vrai ; e) B ; f) sa boîte est plus étroite et son étendue plus petite.",
           micros: ["auto_stat_boite"],
         },
         {
@@ -379,7 +383,7 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un primeur affiche le prix au kilogramme de cinq fruits (modèle).\na) De combien en combien l'axe est-il gradué ? Quel est le prix du kilo de kiwis ?\nb) Une cliente achète 2 kg de pommes et 1,5 kg de figues. Combien paie-t-elle ?\nc) Combien de fois le kilo de figues est-il plus cher que le kilo de pommes ?",
+            "Un primeur affiche le prix au kilogramme de cinq fruits (modèle).\na) De combien en combien l'axe est-il gradué ?\nb) Quel est le prix du kilo de kiwis ?\nc) Une cliente achète 2 kg de pommes et 1,5 kg de figues. Combien paie-t-elle ?\nd) Combien de fois le kilo de figues est-il plus cher que le kilo de pommes ?",
           figure: barres([
             { label: "Pomme", value: 2.5 },
             { label: "Poire", value: 3 },
@@ -388,12 +392,13 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
             { label: "Figue", value: 7.5 },
           ], { pas: 1, unite: "€ le kilo" }),
           reponses: [
-            { question: "a)", attendu: "1 ; 4,5", ordre: true },
-            { question: "b)", attendu: "16,25 €" },
-            { question: "c)", attendu: "3" },
+            { question: "a)", attendu: "1" },
+            { question: "b)", attendu: "4,5" },
+            { question: "c)", attendu: "16,25 €" },
+            { question: "d)", attendu: "3" },
           ],
           correction:
-            "a) L'axe va de 1 en 1. La barre du kiwi s'arrête au milieu, entre 4 et 5 : 4,50 € le kilo.\nb) Pomme : au milieu, entre 2 et 3, soit 2,50 €. Figue : au milieu, entre 7 et 8, soit 7,50 €.\n$2 \\times 2{,}5 + 1{,}5 \\times 7{,}5 = 5 + 11{,}25 = 16{,}25$ €.\nc) $7{,}5 \\div 2{,}5 = 3$ : trois fois plus cher.\n⛔ Le piège au a) : lire 4 ou 5. Une barre entre deux graduations vaut le nombre du milieu, ici 4,5.\nRéponse : a) de 1 en 1, 4,50 € ; b) 16,25 € ; c) 3 fois.",
+            "a) L'axe va de 1 en 1.\nb) La barre du kiwi s'arrête au milieu, entre 4 et 5 : 4,50 € le kilo.\nc) Pomme : au milieu, entre 2 et 3, soit 2,50 €. Figue : au milieu, entre 7 et 8, soit 7,50 €.\n$2 \\times 2{,}5 + 1{,}5 \\times 7{,}5 = 5 + 11{,}25 = 16{,}25$ €.\nd) $7{,}5 \\div 2{,}5 = 3$ : trois fois plus cher.\n⛔ Le piège au b) : lire 4 ou 5. Une barre entre deux graduations vaut le nombre du milieu, ici 4,5.\nRéponse : a) de 1 en 1 ; b) 4,50 € ; c) 16,25 € ; d) 3 fois.",
           micros: ["auto_stat_lire_graphique", "auto_stat_graphique_donnees"],
         },
       ],
@@ -413,7 +418,7 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
         {
           titre: "Le tableau de bord du semestre",
           enonce:
-            "La contrôleuse de gestion d'une PME présente le chiffre d'affaires mensuel du premier semestre 2026, en milliers d'euros (modèle). L'objectif du semestre était de 330 milliers d'euros.\na) Quel est le chiffre d'affaires de mars ? D'avril ?\nb) Calcule le chiffre d'affaires du semestre. L'objectif est-il atteint ?\nc) Calcule le chiffre d'affaires mensuel moyen, arrondi au dixième.\nd) Calcule le taux d'évolution du chiffre d'affaires de janvier à juin, en pourcentage arrondi au dixième.",
+            "La contrôleuse de gestion d'une PME présente le chiffre d'affaires mensuel du premier semestre 2026, en milliers d'euros (modèle). L'objectif du semestre était de 330 milliers d'euros.\na) Quel est le chiffre d'affaires de mars ?\nb) Quel est le chiffre d'affaires d'avril ?\nc) Calcule le chiffre d'affaires du semestre.\nd) L'objectif du semestre est-il atteint ?\ne) Calcule le chiffre d'affaires mensuel moyen, arrondi au dixième.\nf) Calcule le taux d'évolution du chiffre d'affaires de janvier à juin, en pourcentage arrondi au dixième.",
           figure: barres([
             { label: "Jan", value: 45 },
             { label: "Fév", value: 50 },
@@ -423,19 +428,21 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
             { label: "Juin", value: 70 },
           ], { pas: 10, unite: "milliers d'€" }),
           reponses: [
-            { question: "a)", attendu: "40 ; 55", ordre: true },
-            { question: "b)", attendu: "325" },
-            { question: "c)", attendu: "54,2", tolerance: 0.1 },
-            { question: "d)", attendu: "55,6 %", tolerance: 0.001 },
+            { question: "a)", attendu: "40" },
+            { question: "b)", attendu: "55" },
+            { question: "c)", attendu: "325" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "54,2", tolerance: 0.1 },
+            { question: "f)", attendu: "55,6 %", tolerance: 0.001 },
           ],
           correction:
-            "a) L'axe va de 10 en 10. Mars : sur la ligne 40, soit 40 milliers d'euros. Avril : au milieu, entre 50 et 60, soit 55.\nb) Janvier est au milieu, entre 40 et 50, soit 45 ; mai au milieu, entre 60 et 70, soit 65.\n$45 + 50 + 40 + 55 + 65 + 70 = 325$ milliers d'euros. C'est moins que 330 : l'objectif est manqué de $330 - 325 = 5$ milliers d'euros.\nc) $325 \\div 6 \\approx 54{,}2$ milliers d'euros par mois.\nd) $\\dfrac{70 - 45}{45} = \\dfrac{25}{45} \\approx 0{,}5556$, soit une hausse d'environ 55,6 %.\n⛔ Le piège au d) : diviser par 70, la valeur d'arrivée. Un taux d'évolution se calcule sur la valeur de DÉPART.\nRéponse : a) 40 et 55 milliers d'euros ; b) 325, objectif manqué de 5 ; c) environ 54,2 ; d) environ 55,6 %.",
+            "a) L'axe va de 10 en 10. Mars : sur la ligne 40, soit 40 milliers d'euros.\nb) Avril : au milieu, entre 50 et 60, soit 55.\nc) Janvier est au milieu, entre 40 et 50, soit 45 ; mai au milieu, entre 60 et 70, soit 65.\n$45 + 50 + 40 + 55 + 65 + 70 = 325$ milliers d'euros.\nd) C'est moins que 330 : l'objectif est manqué de $330 - 325 = 5$ milliers d'euros.\ne) $325 \\div 6 \\approx 54{,}2$ milliers d'euros par mois.\nf) $\\dfrac{70 - 45}{45} = \\dfrac{25}{45} \\approx 0{,}5556$, soit une hausse d'environ 55,6 %.\n⛔ Le piège au f) : diviser par 70, la valeur d'arrivée. Un taux d'évolution se calcule sur la valeur de DÉPART.\nRéponse : a) 40 milliers d'euros ; b) 55 milliers d'euros ; c) 325 milliers d'euros ; d) non, objectif manqué de 5 ; e) environ 54,2 ; f) environ 55,6 %.",
           micros: ["auto_stat_lire_graphique", "auto_stat_graphique_donnees"],
         },
         {
           titre: "Le sondage et son diagramme",
           enonce:
-            "Une chargée d'études d'un institut de sondage a interrogé 400 habitants sur leur façon d'aller au travail (modèle). Son diagramme circulaire est juste. Son tableau, lui, contient une erreur : voiture 180, transports en commun 120, vélo 60, marche 50.\na) À partir du diagramme, calcule l'effectif de chaque réponse.\nb) Quel nombre du tableau est faux ? Comment pouvait-on le voir sans le diagramme ?\nc) Quel est l'angle du secteur du vélo ?",
+            "Une chargée d'études d'un institut de sondage a interrogé 400 habitants sur leur façon d'aller au travail (modèle). Son diagramme circulaire est juste. Son tableau, lui, contient une erreur : voiture 180, transports en commun 120, vélo 60, marche 50.\na) À partir du diagramme, calcule l'effectif de chaque réponse.\nb) Quel nombre du tableau est faux ?\nc) Comment pouvait-on voir cette erreur sans le diagramme ?\nd) Quel est l'angle du secteur du vélo ?",
           figure: camembert([
             { label: "Voiture", value: 45 },
             { label: "Transports", value: 30 },
@@ -445,31 +452,31 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "180 ; 120 ; 60 ; 40", ordre: true },
             { question: "b)", attendu: ["marche", "la marche"] },
-            { question: "c)", attendu: "54°" },
+            { question: "d)", attendu: "54°" },
           ],
           correction:
-            "a) Voiture : $0{,}45 \\times 400 = 180$. Transports : $0{,}3 \\times 400 = 120$. Vélo : $0{,}15 \\times 400 = 60$. Marche : $0{,}1 \\times 400 = 40$.\nb) La marche : 40 et non 50.\nSans le diagramme : $180 + 120 + 60 + 50 = 410$, plus que les 400 personnes interrogées.\nc) $0{,}15 \\times 360 = 54$°.\n⛔ Le piège : contrôler les pourcentages sans contrôler le total des effectifs. Un tableau se vérifie TOUJOURS par sa somme.\nRéponse : a) 180, 120, 60 et 40 ; b) la marche, 40 au lieu de 50 ; c) 54°.",
+            "a) Voiture : $0{,}45 \\times 400 = 180$. Transports : $0{,}3 \\times 400 = 120$. Vélo : $0{,}15 \\times 400 = 60$. Marche : $0{,}1 \\times 400 = 40$.\nb) La marche : 40 et non 50.\nc) Sans le diagramme : $180 + 120 + 60 + 50 = 410$, plus que les 400 personnes interrogées.\nd) $0{,}15 \\times 360 = 54$°.\n⛔ Le piège : contrôler les pourcentages sans contrôler le total des effectifs. Un tableau se vérifie TOUJOURS par sa somme.\nRéponse : a) 180, 120, 60 et 40 ; b) la marche, 40 au lieu de 50 ; c) le total fait 410 et non 400 ; d) 54°.",
           micros: ["auto_stat_diagrammes_usuels", "auto_stat_graphique_donnees"],
         },
         {
           titre: "L'attente aux urgences",
           enonce:
-            "Une cadre de santé a relevé le temps d'attente, en minutes, de 12 patients arrivés aux urgences un soir (modèle). Rangés dans l'ordre croissant :\n10, 15, 20, 25, 30, 30, 35, 45, 50, 60, 90, 120.\na) Calcule la médiane.\nb) Détermine Q1 et Q3.\nc) Dessine le diagramme en boîte, puis calcule l'écart interquartile.\nd) L'hôpital vise « au moins la moitié des patients pris en charge en 30 minutes au plus ». Est-ce le cas ce soir ?",
+            "Une cadre de santé a relevé le temps d'attente, en minutes, de 12 patients arrivés aux urgences un soir (modèle). Rangés dans l'ordre croissant :\n10, 15, 20, 25, 30, 30, 35, 45, 50, 60, 90, 120.\na) Calcule la médiane.\nb) Détermine Q1 et Q3.\nc) Dessine le diagramme en boîte.\nd) Calcule l'écart interquartile.\ne) L'hôpital vise « au moins la moitié des patients pris en charge en 30 minutes au plus ». Est-ce le cas ce soir ?",
           reponses: [
             { question: "a)", attendu: "32,5" },
             { question: "b)", attendu: "20 ; 50", ordre: true },
-            { question: "c)", attendu: "30" },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "30" },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) 12 valeurs : la médiane est entre la 6e et la 7e, 30 et 35. $(30 + 35) \\div 2 = 32{,}5$ minutes.\nb) Q1 : $12 \\div 4 = 3$, la 3e valeur : Q1 = 20. Q3 : $3 \\times 12 \\div 4 = 9$, la 9e valeur : Q3 = 50.\nc) Min 10, Q1 20, médiane 32,5, Q3 50, max 120. Écart interquartile : $50 - 20 = 30$ minutes.\nd) Patients pris en charge en 30 minutes au plus : 10, 15, 20, 25, 30 et 30, soit 6 sur 12, la moitié pile. Oui, l'objectif est atteint de justesse.\n⭐ La médiane, 32,5, dépasse pourtant 30 : avec un nombre pair de valeurs, elle tombe entre la 6e valeur (30) et la 7e (35).\n⛔ Le piège au a) : prendre la 6e valeur, 30. Avec un nombre PAIR de valeurs, la médiane est la moyenne des deux valeurs du milieu.\nRéponse : a) 32,5 min ; b) Q1 = 20, Q3 = 50 ; c) 30 min ; d) oui, 6 patients sur 12.",
+            "a) 12 valeurs : la médiane est entre la 6e et la 7e, 30 et 35. $(30 + 35) \\div 2 = 32{,}5$ minutes.\nb) Q1 : $12 \\div 4 = 3$, la 3e valeur : Q1 = 20. Q3 : $3 \\times 12 \\div 4 = 9$, la 9e valeur : Q3 = 50.\nc) Min 10, Q1 20, médiane 32,5, Q3 50, max 120.\nd) Écart interquartile : $50 - 20 = 30$ minutes.\ne) Patients pris en charge en 30 minutes au plus : 10, 15, 20, 25, 30 et 30, soit 6 sur 12, la moitié pile. Oui, l'objectif est atteint de justesse.\n⭐ La médiane, 32,5, dépasse pourtant 30 : avec un nombre pair de valeurs, elle tombe entre la 6e valeur (30) et la 7e (35).\n⛔ Le piège au a) : prendre la 6e valeur, 30. Avec un nombre PAIR de valeurs, la médiane est la moyenne des deux valeurs du milieu.\nRéponse : a) 32,5 min ; b) Q1 = 20, Q3 = 50 ; c) la boîte de 10 à 120, avec 20 ; 32,5 ; 50 ; d) 30 min ; e) oui, 6 patients sur 12.",
           schema: ecranSeulement(boite([{ min: 10, q1: 20, mediane: 32.5, q3: 50, max: 120 }], { min: 0, max: 130, step: 10 })),
           micros: ["auto_stat_boite", "auto_stat_graphique_donnees"],
         },
         {
           titre: "La publicité trompeuse",
           enonce:
-            "Une inspectrice de la répression des fraudes examine une publicité. La marque B y affirme : « Trois fois plus de clients satisfaits que chez A ! » Voici son graphique (modèle).\na) Lis le pourcentage de clients satisfaits de A et de B.\nb) Sur le dessin, la barre de B paraît combien de fois plus haute que celle de A ?\nc) Combien de points d'écart y a-t-il en réalité ? Par combien le pourcentage de A est-il multiplié pour obtenir celui de B ? Arrondis au centième.\nd) La phrase de la publicité est-elle honnête ?",
+            "Une inspectrice de la répression des fraudes examine une publicité. La marque B y affirme : « Trois fois plus de clients satisfaits que chez A ! » Voici son graphique (modèle).\na) Lis le pourcentage de clients satisfaits de A et de B.\nb) Sur le dessin, la barre de B paraît combien de fois plus haute que celle de A ?\nc) Combien de points d'écart y a-t-il en réalité ?\nd) Par combien le pourcentage de A est-il multiplié pour obtenir celui de B ? Arrondis au centième.\ne) La phrase de la publicité est-elle honnête ?",
           figure: barres([
             { label: "Marque A", value: 92 },
             { label: "Marque B", value: 96 },
@@ -477,11 +484,12 @@ export const exercicesAutoDonneesGraphiquesStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "92 % ; 96 %", ordre: true },
             { question: "b)", attendu: "3" },
-            { question: "c)", attendu: "4 ; 1,04", tolerance: 0.01, ordre: true },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: "1,04", tolerance: 0.01 },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) L'axe commence à 90 et va de 1 en 1. A : 92 %. B : 96 %.\nb) Au-dessus de 90 : A monte de $92 - 90 = 2$, B de $96 - 90 = 6$. $6 \\div 2 = 3$ : la barre de B paraît 3 fois plus haute.\nc) $96 - 92 = 4$ points. $96 \\div 92 \\approx 1{,}04$ : le pourcentage n'est multiplié que par 1,04 environ.\nd) Non. Le « trois fois plus » vient de l'axe qui commence à 90. Redessiné à partir de 0, les deux barres sont presque égales.\n⛔ Le piège : croire le dessin. Je lis TOUJOURS le premier nombre de l'axe avant de comparer des hauteurs.\nRéponse : a) 92 % et 96 % ; b) 3 fois ; c) 4 points, environ 1,04 ; d) non, l'axe est tronqué.",
+            "a) L'axe commence à 90 et va de 1 en 1. A : 92 %. B : 96 %.\nb) Au-dessus de 90 : A monte de $92 - 90 = 2$, B de $96 - 90 = 6$. $6 \\div 2 = 3$ : la barre de B paraît 3 fois plus haute.\nc) $96 - 92 = 4$ points.\nd) $96 \\div 92 \\approx 1{,}04$ : le pourcentage n'est multiplié que par 1,04 environ.\ne) Non. Le « trois fois plus » vient de l'axe qui commence à 90. Redessiné à partir de 0, les deux barres sont presque égales.\n⛔ Le piège : croire le dessin. Je lis TOUJOURS le premier nombre de l'axe avant de comparer des hauteurs.\nRéponse : a) 92 % et 96 % ; b) 3 fois ; c) 4 points ; d) environ 1,04 ; e) non, l'axe est tronqué.",
           schema: ecranSeulement(
             barres([
               { label: "Marque A", value: 92 },

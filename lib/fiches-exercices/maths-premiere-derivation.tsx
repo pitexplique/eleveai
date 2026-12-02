@@ -324,16 +324,16 @@ export const exercicesDerivationPremiereSpe: FicheExercicesData = {
         {
           titre: "La pierre qui tombe de la falaise",
           enonce:
-            "Une pierre se détache du haut d'une falaise de $80$ m. On néglige la résistance de l'air : au bout de $t$ secondes, elle est tombée de $d(t) = 5t^2$ mètres.\na) Calculer sa vitesse moyenne entre $t = 1$ et $t = 3$.\nb) En revenant à la définition, calculer sa vitesse à l'instant $t = 2$.\nc) Au bout de combien de temps touche-t-elle le sol, et à quelle vitesse ? Donner cette vitesse en km/h.",
+            "Une pierre se détache du haut d'une falaise de $80$ m. On néglige la résistance de l'air : au bout de $t$ secondes, elle est tombée de $d(t) = 5t^2$ mètres.\na) Calculer sa vitesse moyenne entre $t = 1$ et $t = 3$.\nb) En revenant à la définition, calculer sa vitesse à l'instant $t = 2$.\nc) Au bout de combien de temps touche-t-elle le sol ?\nd) À quelle vitesse, en m/s, touche-t-elle le sol ?\ne) Convertir cette vitesse en km/h.",
           reponses: [
             { question: "a)", attendu: "20" },
             { question: "b)", attendu: "20" },
-            { question: "c) temps", attendu: "4" },
-            { question: "c) vitesse (m/s)", attendu: "40" },
-            { question: "c) vitesse (km/h)", attendu: "144" },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: "40" },
+            { question: "e)", attendu: "144" },
           ],
           correction:
-            "a) $d(1) = 5$ et $d(3) = 45$. Vitesse moyenne : $\\dfrac{45 - 5}{3 - 1} = \\dfrac{40}{2} = 20$ m/s.\nb) $d(2 + h) = 5(4 + 4h + h^2) = 20 + 20h + 5h^2$, et $d(2) = 20$.\n$\\dfrac{d(2 + h) - d(2)}{h} = \\dfrac{20h + 5h^2}{h} = 20 + 5h$, qui tend vers $20$ quand $h$ tend vers $0$.\nÀ $t = 2$ s, la pierre tombe à $20$ m/s.\n⭐ Même nombre qu'en a), et ce n'est pas un hasard : pour une fonction du second degré, la vitesse au MILIEU d'un intervalle égale la vitesse moyenne sur cet intervalle.\nc) Elle touche le sol quand $d(t) = 80$ : $5t^2 = 80$, $t^2 = 16$, donc $t = 4$ s (un temps est positif).\n$d'(t) = 10t$, donc $d'(4) = 40$ m/s.\nEn km/h : $40 \\times 3{,}6 = 144$ km/h.\n⚠️ $d'(t)$ est en mètres PAR SECONDE : pour passer en km/h, on multiplie par $3{,}6$, on ne divise pas.",
+            "a) $d(1) = 5$ et $d(3) = 45$. Vitesse moyenne : $\\dfrac{45 - 5}{3 - 1} = \\dfrac{40}{2} = 20$ m/s.\nb) $d(2 + h) = 5(4 + 4h + h^2) = 20 + 20h + 5h^2$, et $d(2) = 20$.\n$\\dfrac{d(2 + h) - d(2)}{h} = \\dfrac{20h + 5h^2}{h} = 20 + 5h$, qui tend vers $20$ quand $h$ tend vers $0$.\nÀ $t = 2$ s, la pierre tombe à $20$ m/s.\n⭐ Même nombre qu'en a), et ce n'est pas un hasard : pour une fonction du second degré, la vitesse au MILIEU d'un intervalle égale la vitesse moyenne sur cet intervalle.\nc) Elle touche le sol quand $d(t) = 80$ : $5t^2 = 80$, $t^2 = 16$, donc $t = 4$ s (un temps est positif).\nd) $d'(t) = 10t$, donc $d'(4) = 40$ m/s.\ne) En km/h : $40 \\times 3{,}6 = 144$ km/h.\n⚠️ $d'(t)$ est en mètres PAR SECONDE : pour passer en km/h, on multiplie par $3{,}6$, on ne divise pas.",
           // Pas de courbe : le repère gradue chaque entier, et 80 m en demandent 80.
           schema: tableau(["t (s)", "0", "1", "2", "3", "4"], ["d(t) (m)", 0, 5, 20, 45, 80]),
           micros: ["der_interpreter", "der_nombre_derive", "der_definition"],
@@ -341,15 +341,15 @@ export const exercicesDerivationPremiereSpe: FicheExercicesData = {
         {
           titre: "Une planche de skate de plus",
           enonce:
-            "Un atelier fabrique des planches de skate. Fabriquer $q$ planches par jour coûte $C(q) = q^2 + 50q + 1000$ euros.\na) Calculer $C'(q)$, puis $C'(20)$.\nb) Calculer le coût réel de la 21ᵉ planche, $C(21) - C(20)$. Comparer.\nc) Chaque planche est vendue $130$ euros. Tant qu'une planche de plus coûte moins qu'elle ne rapporte, l'atelier a intérêt à produire davantage. Jusqu'à combien de planches par jour ?",
+            "Un atelier fabrique des planches de skate. Fabriquer $q$ planches par jour coûte $C(q) = q^2 + 50q + 1000$ euros.\na) Calculer $C'(q)$.\nb) Calculer $C'(20)$.\nc) Calculer le coût réel de la 21ᵉ planche, $C(21) - C(20)$.\nd) Comparer ce coût réel à $C'(20)$.\ne) Chaque planche est vendue $130$ euros. Tant qu'une planche de plus coûte moins qu'elle ne rapporte, l'atelier a intérêt à produire davantage. Jusqu'à combien de planches par jour ?",
           reponses: [
-            { question: "a) C'(q)", attendu: "2q+50" },
-            { question: "a) C'(20)", attendu: "90" },
-            { question: "b)", attendu: "91" },
-            { question: "c)", attendu: "40" },
+            { question: "a)", attendu: "2q+50" },
+            { question: "b)", attendu: "90" },
+            { question: "c)", attendu: "91" },
+            { question: "e)", attendu: "40" },
           ],
           correction:
-            "a) $C'(q) = 2q + 50$, donc $C'(20) = 90$. Le coût marginal à $20$ planches est de $90$ euros par planche.\nb) $C(20) = 400 + 1000 + 1000 = 2400$ et $C(21) = 441 + 1050 + 1000 = 2491$.\nLa 21ᵉ planche coûte donc $2491 - 2400 = 91$ euros : presque exactement $C'(20)$.\n⭐ C'est le sens du nombre dérivé en économie : $C'(q)$ donne, à peu près, le coût d'UNE planche de plus.\nc) On veut $C'(q) < 130$ : $2q + 50 < 130$, soit $2q < 80$, donc $q < 40$.\nEn dessous de $40$ planches par jour, une planche de plus rapporte plus qu'elle ne coûte : l'atelier a intérêt à monter jusqu'à $40$ planches par jour.\n⚠️ On compare le coût d'une planche DE PLUS au prix de vente, pas le coût TOTAL : $2400$ euros pour $20$ planches ne se compare pas à $130$.",
+            "a) $C'(q) = 2q + 50$.\nb) $C'(20) = 40 + 50 = 90$. Le coût marginal à $20$ planches est de $90$ euros par planche.\nc) $C(20) = 400 + 1000 + 1000 = 2400$ et $C(21) = 441 + 1050 + 1000 = 2491$.\nLa 21ᵉ planche coûte donc $2491 - 2400 = 91$ euros.\nd) $91$ euros, c'est presque exactement $C'(20) = 90$ euros.\n⭐ C'est le sens du nombre dérivé en économie : $C'(q)$ donne, à peu près, le coût d'UNE planche de plus.\ne) On veut $C'(q) < 130$ : $2q + 50 < 130$, soit $2q < 80$, donc $q < 40$.\nEn dessous de $40$ planches par jour, une planche de plus rapporte plus qu'elle ne coûte : l'atelier a intérêt à monter jusqu'à $40$ planches par jour.\n⚠️ On compare le coût d'une planche DE PLUS au prix de vente, pas le coût TOTAL : $2400$ euros pour $20$ planches ne se compare pas à $130$.",
           schema: tableau(["q", "20", "21", "40"], ["C'(q) (€)", 90, 92, 130]),
           micros: ["der_interpreter", "der_operations"],
         },
@@ -379,16 +379,16 @@ export const exercicesDerivationPremiereSpe: FicheExercicesData = {
         {
           titre: "Un médicament dans le sang",
           enonce:
-            "Après une injection, la concentration d'un médicament dans le sang est $C(t) = \\dfrac{10t}{t^2 + 1}$ (en mg/L), où $t \\geqslant 0$ est le temps en heures.\na) Montrer que $C'(t) = \\dfrac{10(1 - t^2)}{(t^2 + 1)^2}$.\nb) Calculer $C'(0)$ et donner l'équation de la tangente à l'origine. Que signifie ce nombre ?\nc) Calculer $C'(1)$ et $C(1)$. Que se passe-t-il au bout d'une heure ?\nd) Calculer $C'(2)$ et l'interpréter.",
+            "Après une injection, la concentration d'un médicament dans le sang est $C(t) = \\dfrac{10t}{t^2 + 1}$ (en mg/L), où $t \\geqslant 0$ est le temps en heures.\na) Montrer que $C'(t) = \\dfrac{10(1 - t^2)}{(t^2 + 1)^2}$.\nb) Calculer $C'(0)$.\nc) Donner l'équation de la tangente à l'origine.\nd) Que signifie le nombre $C'(0)$ ?\ne) Calculer $C'(1)$ et $C(1)$.\nf) Que se passe-t-il au bout d'une heure ?\ng) Calculer $C'(2)$.\nh) Interpréter ce résultat.",
           reponses: [
-            { question: "b) C'(0)", attendu: "10" },
-            { question: "b) tangente", attendu: "y = 10t" },
-            { question: "c) C'(1)", attendu: "0" },
-            { question: "c) C(1)", attendu: "5" },
-            { question: "d) C'(2)", attendu: "-1,2" },
+            { question: "b)", attendu: "10" },
+            { question: "c)", attendu: "y = 10t" },
+            { question: "e) C'(1)", attendu: "0" },
+            { question: "e) C(1)", attendu: "5" },
+            { question: "g)", attendu: "-1,2" },
           ],
           correction:
-            "a) $u(t) = 10t$, $u'(t) = 10$ ; $v(t) = t^2 + 1$, $v'(t) = 2t$.\n$C'(t) = \\dfrac{10(t^2 + 1) - 10t \\times 2t}{(t^2 + 1)^2} = \\dfrac{10 - 10t^2}{(t^2 + 1)^2} = \\dfrac{10(1 - t^2)}{(t^2 + 1)^2}$.\nb) $C'(0) = \\dfrac{10}{1} = 10$. Comme $C(0) = 0$, la tangente à l'origine est $y = 10t$.\nJuste après l'injection, la concentration monte à la vitesse de $10$ mg/L par heure.\nc) $C'(1) = 0$ et $C(1) = \\dfrac{10}{2} = 5$ mg/L. La tangente est horizontale : la concentration cesse de monter. Elle atteint $5$ mg/L au bout d'une heure, puis commence à baisser.\nd) $C'(2) = \\dfrac{10(1 - 4)}{25} = -\\dfrac{30}{25} = -1{,}2$.\nDeux heures après l'injection, la concentration BAISSE, à la vitesse de $1{,}2$ mg/L par heure : le corps élimine le médicament.\n⚠️ Un nombre dérivé négatif ne veut pas dire que la concentration est négative : elle vaut $C(2) = 4$ mg/L. Il dit qu'elle DIMINUE.",
+            "a) $u(t) = 10t$, $u'(t) = 10$ ; $v(t) = t^2 + 1$, $v'(t) = 2t$.\n$C'(t) = \\dfrac{10(t^2 + 1) - 10t \\times 2t}{(t^2 + 1)^2} = \\dfrac{10 - 10t^2}{(t^2 + 1)^2} = \\dfrac{10(1 - t^2)}{(t^2 + 1)^2}$.\nb) $C'(0) = \\dfrac{10}{1} = 10$.\nc) Comme $C(0) = 0$, la tangente à l'origine est $y = 10t$.\nd) Juste après l'injection, la concentration monte à la vitesse de $10$ mg/L par heure.\ne) $C'(1) = 0$ et $C(1) = \\dfrac{10}{2} = 5$ mg/L.\nf) La tangente est horizontale : la concentration cesse de monter. Elle atteint $5$ mg/L au bout d'une heure, puis commence à baisser.\ng) $C'(2) = \\dfrac{10(1 - 4)}{25} = -\\dfrac{30}{25} = -1{,}2$.\nh) Deux heures après l'injection, la concentration BAISSE, à la vitesse de $1{,}2$ mg/L par heure : le corps élimine le médicament.\n⚠️ Un nombre dérivé négatif ne veut pas dire que la concentration est négative : elle vaut $C(2) = 4$ mg/L. Il dit qu'elle DIMINUE.",
           schema: repere(
             [-1, 6, -1, 7],
             [

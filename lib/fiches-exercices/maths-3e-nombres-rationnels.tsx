@@ -312,17 +312,17 @@ export const exercicesRationnels3e: FicheExercicesData = {
         {
           titre: "Quatre stations dans le froid",
           enonce:
-            "Une nuit d'hiver, quatre stations météo de montagne relèvent la température : A : $-3{,}5$ °C ; B : $-\\dfrac{10}{3}$ °C ; C : $-\\dfrac{15}{4}$ °C ; D : $-\\dfrac{7}{2}$ °C.\na) Écris les températures de C et de D en écriture décimale.\nb) Que remarques-tu pour A et D ?\nc) Donne une valeur approchée au centième de la température de B. Son écriture décimale s'arrête-t-elle ? Est-ce un rationnel ?\nd) Range les stations de la plus froide à la moins froide.",
+            "Une nuit d'hiver, quatre stations météo de montagne relèvent la température : A : $-3{,}5$ °C ; B : $-\\dfrac{10}{3}$ °C ; C : $-\\dfrac{15}{4}$ °C ; D : $-\\dfrac{7}{2}$ °C.\na) Écris les températures de C et de D en écriture décimale.\nb) Que remarques-tu pour A et D ?\nc) Donne une valeur approchée au centième de la température de B.\nd) L'écriture décimale de la température de B s'arrête-t-elle ?\ne) La température de B est-elle un nombre rationnel ?\nf) Range les stations de la plus froide à la moins froide.",
           reponses: [
             { question: "a) C", attendu: "-3,75" },
             { question: "a) D", attendu: "-3,5" },
             { question: "c)", attendu: "-3,33", tolerance: 0.005 },
-            { question: "c) fin ?", attendu: ["non", "faux"] },
-            { question: "c) rat.", attendu: ["oui", "vrai"] },
-            { question: "d)", attendu: ["C;A;D;B", "C;D;A;B"], exact: true },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["oui", "vrai"] },
+            { question: "f)", attendu: ["C;A;D;B", "C;D;A;B"], exact: true },
           ],
           correction:
-            "a) $\\dfrac{15}{4} = 15 \\div 4 = 3{,}75$, donc C : $-3{,}75$ °C. $\\dfrac{7}{2} = 3{,}5$, donc D : $-3{,}5$ °C.\nb) A et D affichent la même température : $-3{,}5 = -\\dfrac{7}{2}$. Deux écritures, un seul nombre.\nc) $10 \\div 3 = 3{,}333\\ldots$ sans fin : $-\\dfrac{10}{3} \\approx -3{,}33$. L'écriture décimale ne s'arrête pas, mais $-\\dfrac{10}{3}$ est un quotient d'entiers : c'est un rationnel.\nd) Chez les négatifs, le plus froid est le plus loin de zéro. Les distances à zéro : C $3{,}75$ ; A et D $3{,}5$ ; B $3{,}333\\ldots$\nRéponse : de la plus froide à la moins froide, C ($-3{,}75$ °C), puis A et D à égalité ($-3{,}5$ °C), puis B ($-\\dfrac{10}{3}$ °C).\n⛔ Le piège : croire B la plus froide parce que $10$ est le plus grand numérateur. On compare des nombres, pas leurs morceaux.",
+            "a) $\\dfrac{15}{4} = 15 \\div 4 = 3{,}75$, donc C : $-3{,}75$ °C. $\\dfrac{7}{2} = 3{,}5$, donc D : $-3{,}5$ °C.\nb) A et D affichent la même température : $-3{,}5 = -\\dfrac{7}{2}$. Deux écritures, un seul nombre.\nc) $10 \\div 3 = 3{,}333\\ldots$ : $-\\dfrac{10}{3} \\approx -3{,}33$.\nd) La division $10 \\div 3$ ne tombe jamais juste : l'écriture décimale ne s'arrête pas.\ne) Pourtant $-\\dfrac{10}{3}$ est un quotient d'entiers : c'est un rationnel.\nf) Chez les négatifs, le plus froid est le plus loin de zéro. Les distances à zéro : C $3{,}75$ ; A et D $3{,}5$ ; B $3{,}333\\ldots$\nRéponse : f) de la plus froide à la moins froide, C ($-3{,}75$ °C), puis A et D à égalité ($-3{,}5$ °C), puis B ($-\\dfrac{10}{3}$ °C).\n⛔ Le piège : croire B la plus froide parce que $10$ est le plus grand numérateur. On compare des nombres, pas leurs morceaux.",
           schema: intervalles(-4, -3, [{ de: -3.75, a: -3.333, deInclus: true, aInclus: true, label: "les quatre relevés", color: BLEU }], 0.25, [
             { value: -3.75, label: "C", color: ORANGE },
             { value: -3.5, label: "A = D", color: ORANGE },
@@ -333,12 +333,13 @@ export const exercicesRationnels3e: FicheExercicesData = {
         {
           titre: "Rien entre 0,99 et 1 ?",
           enonce:
-            "Léo affirme : « Entre $0{,}99$ et $1$, il n'y a aucun nombre. »\na) Donne un nombre décimal compris strictement entre $0{,}99$ et $1$.\nb) Écris-le sous forme de fraction irréductible.\nc) Calcule le nombre situé exactement au milieu de ta réponse et de $1$.\nd) Léo a-t-il raison ? Peut-on continuer ainsi ?",
+            "Léo affirme : « Entre $0{,}99$ et $1$, il n'y a aucun nombre. »\na) Donne un nombre décimal compris strictement entre $0{,}99$ et $1$.\nb) Écris-le sous forme de fraction irréductible.\nc) Calcule le nombre situé exactement au milieu de ta réponse et de $1$.\nd) Léo a-t-il raison ?\ne) Peut-on continuer ainsi à trouver des nombres entre $0{,}99$ et $1$, sans fin ?",
           reponses: [
             { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) J'ajoute un zéro : $0{,}99 = 0{,}990$ et $1 = 1{,}000$. Entre les deux, par exemple $0{,}995$. Réponse : $0{,}99 < 0{,}995 < 1$.\nb) $0{,}995 = \\dfrac{995}{1\\,000}$. $995$ et $1\\,000$ sont divisibles par $5$ : $\\dfrac{995}{1\\,000} = \\dfrac{199}{200}$. $199$ est premier : c'est irréductible. Réponse : $0{,}995 = \\dfrac{199}{200}$.\nc) Le milieu de deux nombres, c'est leur demi-somme : $\\left(\\dfrac{199}{200} + 1\\right) \\times \\dfrac{1}{2} = \\dfrac{399}{200} \\times \\dfrac{1}{2} = \\dfrac{399}{400}$. Réponse : le milieu est $\\dfrac{399}{400} = 0{,}9975$.\nd) Le milieu de deux rationnels différents est encore un rationnel, et on peut recommencer sans fin.\nRéponse : Léo a tort ; entre $0{,}99$ et $1$, il y a une infinité de rationnels.\n⛔ Le piège : penser que $0{,}99$ et $1$ sont « voisins ». Sur la droite, aucun nombre n'a de voisin immédiat.",
+            "a) J'ajoute un zéro : $0{,}99 = 0{,}990$ et $1 = 1{,}000$. Entre les deux, par exemple $0{,}995$. Réponse : $0{,}99 < 0{,}995 < 1$.\nb) $0{,}995 = \\dfrac{995}{1\\,000}$. $995$ et $1\\,000$ sont divisibles par $5$ : $\\dfrac{995}{1\\,000} = \\dfrac{199}{200}$. $199$ est premier : c'est irréductible. Réponse : $0{,}995 = \\dfrac{199}{200}$.\nc) Le milieu de deux nombres, c'est leur demi-somme : $\\left(\\dfrac{199}{200} + 1\\right) \\times \\dfrac{1}{2} = \\dfrac{399}{200} \\times \\dfrac{1}{2} = \\dfrac{399}{400}$. Réponse : le milieu est $\\dfrac{399}{400} = 0{,}9975$.\nd) Non : $0{,}995$ et $\\dfrac{399}{400}$ sont entre $0{,}99$ et $1$. Léo a tort.\ne) Oui : le milieu de deux rationnels différents est encore un rationnel, et on peut recommencer sans fin.\nRéponse : d) Léo a tort ; e) oui, entre $0{,}99$ et $1$, il y a une infinité de rationnels.\n⛔ Le piège : penser que $0{,}99$ et $1$ sont « voisins ». Sur la droite, aucun nombre n'a de voisin immédiat.",
           schema: intervalles(0.98, 1.01, [{ de: 0.99, a: 1, deInclus: false, aInclus: false, label: "entre 0,99 et 1", color: BLEU }], 0.01, [
             { value: 0.995, label: "0,995", color: ORANGE },
             { value: 0.9975, label: "399/400", color: ORANGE },

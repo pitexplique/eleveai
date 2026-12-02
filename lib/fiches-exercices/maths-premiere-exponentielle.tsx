@@ -260,10 +260,10 @@ export const exercicesExponentiellePremiere: FicheExercicesData = {
         {
           titre: "Un maximum",
           enonce:
-            "Soit $f(x) = (2x + 4)\\,e^{-x}$, définie sur $\\mathbb{R}$.\na) Calculer $f'(x)$ et montrer que $f'(x) = -2(x + 1)\\,e^{-x}$.\nb) Étudier le signe de $f'(x)$.\nc) Donner les variations de $f$.\nd) En déduire l'extremum de $f$.",
-          reponses: [{ question: "d)", attendu: "2e", tolerance: 0.01 }],
+            "Soit $f(x) = (2x + 4)\\,e^{-x}$, définie sur $\\mathbb{R}$.\na) Calculer $f'(x)$.\nb) Montrer que $f'(x) = -2(x + 1)\\,e^{-x}$.\nc) Étudier le signe de $f'(x)$.\nd) Donner les variations de $f$.\ne) En déduire l'extremum de $f$.",
+          reponses: [{ question: "e)", attendu: "2e", tolerance: 0.01 }],
           correction:
-            "a) Produit $uv$ avec $u = 2x + 4$, $u' = 2$, $v = e^{-x}$, $v' = -e^{-x}$ (règle $\\left(e^{at}\\right)' = a\\,e^{at}$ avec $a = -1$).\n$f'(x) = u'v + uv' = 2\\,e^{-x} + (2x + 4)(-e^{-x})$.\nOn factorise par $e^{-x}$ : $f'(x) = e^{-x}\\,(2 - 2x - 4) = (-2x - 2)\\,e^{-x}$.\nOn sort le $-2$ : $f'(x) = -2(x + 1)\\,e^{-x}$.\nb) $e^{-x} > 0$ et $-2 < 0$ : le signe de $f'(x)$ est l'opposé de celui de $x + 1$.\n$x + 1 > 0 \\Leftrightarrow x > -1$. Donc $f'(x) > 0$ si $x < -1$, $f'(-1) = 0$, et $f'(x) < 0$ si $x > -1$.\nc) $f$ est croissante sur $]-\\infty \\,;\\, -1]$ et décroissante sur $[-1 \\,;\\, +\\infty[$.\nd) $f'$ s'annule en $-1$ en passant du $+$ au $-$ : $f$ a un maximum en $x = -1$.\nIl vaut $f(-1) = (-2 + 4)\\,e^{1} = 2e \\approx 5{,}44$.",
+            "a) Produit $uv$ avec $u = 2x + 4$, $u' = 2$, $v = e^{-x}$, $v' = -e^{-x}$ (règle $\\left(e^{at}\\right)' = a\\,e^{at}$ avec $a = -1$).\n$f'(x) = u'v + uv' = 2\\,e^{-x} + (2x + 4)(-e^{-x})$.\nb) On factorise par $e^{-x}$ : $f'(x) = e^{-x}\\,(2 - 2x - 4) = (-2x - 2)\\,e^{-x}$.\nOn sort le $-2$ : $f'(x) = -2(x + 1)\\,e^{-x}$.\nc) $e^{-x} > 0$ et $-2 < 0$ : le signe de $f'(x)$ est l'opposé de celui de $x + 1$.\n$x + 1 > 0 \\Leftrightarrow x > -1$. Donc $f'(x) > 0$ si $x < -1$, $f'(-1) = 0$, et $f'(x) < 0$ si $x > -1$.\nd) $f$ est croissante sur $]-\\infty \\,;\\, -1]$ et décroissante sur $[-1 \\,;\\, +\\infty[$.\ne) $f'$ s'annule en $-1$ en passant du $+$ au $-$ : $f$ a un maximum en $x = -1$.\nIl vaut $f(-1) = (-2 + 4)\\,e^{1} = 2e \\approx 5{,}44$.",
           // ⛔ Le signe, pas les variations : f(x) tend vers 0 en +∞ par
           // croissance comparée, et les limites ne sont pas au programme de 1re.
           schema: tableauSignes(["−∞", -1, "+∞"], "f ′(x)", ["+", "-"]),
@@ -272,13 +272,13 @@ export const exercicesExponentiellePremiere: FicheExercicesData = {
         {
           titre: "Croissante parce que $e^{x} > 0$ ?",
           enonce:
-            "Soit $f(x) = (x - 3)\\,e^{x}$, définie sur $\\mathbb{R}$.\na) Montrer que $f'(x) = (x - 2)\\,e^{x}$.\nb) Donner les variations de $f$ et préciser son extremum.\nc) Un élève écrit : « $f$ est croissante sur $\\mathbb{R}$ car $e^{x} > 0$ ». Vrai ou faux ? Expliquer.",
+            "Soit $f(x) = (x - 3)\\,e^{x}$, définie sur $\\mathbb{R}$.\na) Montrer que $f'(x) = (x - 2)\\,e^{x}$.\nb) Donner les variations de $f$.\nc) Préciser l'extremum de $f$.\nd) Un élève écrit : « $f$ est croissante sur $\\mathbb{R}$ car $e^{x} > 0$ ». Vrai ou faux ?\ne) Expliquer la réponse.",
           reponses: [
-            { question: "b) minimum", attendu: "-e^2", tolerance: 0.01 },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "c) minimum", attendu: "-e^2", tolerance: 0.01 },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $u = x - 3$, $u' = 1$, $v = e^{x}$, $v' = e^{x}$.\n$f'(x) = u'v + uv' = e^{x} + (x - 3)\\,e^{x}$.\nOn factorise par $e^{x}$ : $f'(x) = e^{x}\\,(1 + x - 3) = (x - 2)\\,e^{x}$.\nb) $e^{x} > 0$, donc $f'(x)$ a le signe de $x - 2$ : négatif si $x < 2$, nul en $2$, positif si $x > 2$.\n$f$ est décroissante sur $]-\\infty \\,;\\, 2]$ et croissante sur $[2 \\,;\\, +\\infty[$.\nElle a un minimum en $x = 2$ : $f(2) = (2 - 3)\\,e^{2} = -e^{2} \\approx -7{,}39$.\nc) Faux. $e^{x} > 0$ dit seulement que $f'$ a le signe de $x - 2$, et $x - 2$ est négatif avant $2$. L'exponentielle ne décide jamais du signe : c'est l'autre facteur qui commande. D'ailleurs $f(0) = -3$ et $f(2) \\approx -7{,}4$ : $f$ a bien diminué entre $0$ et $2$.",
+            "a) $u = x - 3$, $u' = 1$, $v = e^{x}$, $v' = e^{x}$.\n$f'(x) = u'v + uv' = e^{x} + (x - 3)\\,e^{x}$.\nOn factorise par $e^{x}$ : $f'(x) = e^{x}\\,(1 + x - 3) = (x - 2)\\,e^{x}$.\nb) $e^{x} > 0$, donc $f'(x)$ a le signe de $x - 2$ : négatif si $x < 2$, nul en $2$, positif si $x > 2$.\n$f$ est décroissante sur $]-\\infty \\,;\\, 2]$ et croissante sur $[2 \\,;\\, +\\infty[$.\nc) Elle a un minimum en $x = 2$ : $f(2) = (2 - 3)\\,e^{2} = -e^{2} \\approx -7{,}39$.\nd) Faux.\ne) $e^{x} > 0$ dit seulement que $f'$ a le signe de $x - 2$, et $x - 2$ est négatif avant $2$. L'exponentielle ne décide jamais du signe : c'est l'autre facteur qui commande. D'ailleurs $f(0) = -3$ et $f(2) \\approx -7{,}4$ : $f$ a bien diminué entre $0$ et $2$.",
           // ⭐ Le tableau qui répond à la question c) : le MOINS occupe tout
           // l'intervalle avant 2, alors que l'exponentielle y est positive.
           schema: tableauSignes(["−∞", 2, "+∞"], "f ′(x)", ["-", "+"]),
@@ -287,16 +287,16 @@ export const exercicesExponentiellePremiere: FicheExercicesData = {
         {
           titre: "Le cari refroidit",
           enonce:
-            "Un cari sort du feu. Sa température, en degrés, au bout de $t$ minutes est $T(t) = 25 + 70\\,e^{-0{,}2t}$.\na) Quelle est la température à la sortie du feu ?\nb) Calculer $T'(t)$ et en déduire le sens de variation de $T$.\nc) Montrer que la température ne descend jamais sous $25$ °C. Que représente ce nombre ?\nd) Quelle est la température au bout de $10$ minutes ? (arrondir au dixième)",
+            "Un cari sort du feu. Sa température, en degrés, au bout de $t$ minutes est $T(t) = 25 + 70\\,e^{-0{,}2t}$.\na) Quelle est la température à la sortie du feu ?\nb) Calculer $T'(t)$.\nc) En déduire le sens de variation de $T$.\nd) Montrer que la température ne descend jamais sous $25$ °C.\ne) Que représentent ces $25$ °C ?\nf) Quelle est la température au bout de $10$ minutes ? (arrondir au dixième)",
           reponses: [
             { question: "a)", attendu: "95" },
-            { question: "b) T′(t)", attendu: "-14e^(-0,2t)" },
-            { question: "b) sens", attendu: ["décroissante", "strictement décroissante"] },
-            { question: "d)", attendu: ["34,5", "25+70e^(-2)"], tolerance: 0.1 },
+            { question: "b)", attendu: "-14e^(-0,2t)" },
+            { question: "c)", attendu: ["décroissante", "strictement décroissante"] },
+            { question: "f)", attendu: ["34,5", "25+70e^(-2)"], tolerance: 0.1 },
           ],
           correction:
-            "a) À $t = 0$ : $T(0) = 25 + 70\\,e^{0} = 25 + 70 \\times 1 = 95$ °C.\nb) Le $25$ est une constante, sa dérivée est $0$. Pour $70\\,e^{-0{,}2t}$, on applique $\\left(e^{at}\\right)' = a\\,e^{at}$ avec $a = -0{,}2$ : $T'(t) = 70 \\times (-0{,}2)\\,e^{-0{,}2t} = -14\\,e^{-0{,}2t}$.\n$e^{-0{,}2t} > 0$ et $-14 < 0$, donc $T'(t) < 0$ pour tout $t$ : $T$ est strictement décroissante. Le cari refroidit, sans jamais se réchauffer.\nc) $T(t) - 25 = 70\\,e^{-0{,}2t}$, et une exponentielle est toujours strictement positive. Donc $T(t) > 25$ pour tout $t$. Les $25$ °C sont la température de la cuisine : le plat s'en approche sans jamais passer dessous.\nd) $T(10) = 25 + 70\\,e^{-2} \\approx 25 + 70 \\times 0{,}135 \\approx 25 + 9{,}5 = 34{,}5$ °C.",
-          // Les deux valeurs du tableau sont celles des questions a) et d).
+            "a) À $t = 0$ : $T(0) = 25 + 70\\,e^{0} = 25 + 70 \\times 1 = 95$ °C.\nb) Le $25$ est une constante, sa dérivée est $0$. Pour $70\\,e^{-0{,}2t}$, on applique $\\left(e^{at}\\right)' = a\\,e^{at}$ avec $a = -0{,}2$ : $T'(t) = 70 \\times (-0{,}2)\\,e^{-0{,}2t} = -14\\,e^{-0{,}2t}$.\nc) $e^{-0{,}2t} > 0$ et $-14 < 0$, donc $T'(t) < 0$ pour tout $t$ : $T$ est strictement décroissante. Le cari refroidit, sans jamais se réchauffer.\nd) $T(t) - 25 = 70\\,e^{-0{,}2t}$, et une exponentielle est toujours strictement positive. Donc $T(t) > 25$ pour tout $t$.\ne) Les $25$ °C sont la température de la cuisine : le plat s'en approche sans jamais passer dessous.\nf) $T(10) = 25 + 70\\,e^{-2} \\approx 25 + 70 \\times 0{,}135 \\approx 25 + 9{,}5 = 34{,}5$ °C.",
+          // Les deux valeurs du tableau sont celles des questions a) et f).
           schema: tableauVariations([0, 10], ["-"], [95, "34,5"], {
             derivee: "T ′(t)",
             fonction: "T(t)",
@@ -307,18 +307,18 @@ export const exercicesExponentiellePremiere: FicheExercicesData = {
         {
           titre: "Des bactéries qui se multiplient",
           enonce:
-            "Dans une boîte, le nombre de bactéries au bout de $t$ heures est $N(t) = 200\\,e^{0{,}5t}$.\na) Combien de bactéries y a-t-il au départ ? Au bout de $2$ heures ? (arrondir à l'unité)\nb) Calculer $N'(t)$ et en déduire le sens de variation de $N$.\nc) On relève le nombre de bactéries toutes les heures : $v_{n} = N(n)$. Montrer que $(v_{n})$ est une suite géométrique et donner sa raison.\nd) Par combien le nombre de bactéries est-il multiplié à chaque heure ? (arrondir au centième)",
+            "Dans une boîte, le nombre de bactéries au bout de $t$ heures est $N(t) = 200\\,e^{0{,}5t}$.\na) Combien de bactéries y a-t-il au départ ?\nb) Combien de bactéries y a-t-il au bout de $2$ heures ? (arrondir à l'unité)\nc) Calculer $N'(t)$.\nd) En déduire le sens de variation de $N$.\ne) On relève le nombre de bactéries toutes les heures : $v_{n} = N(n)$. Montrer que $(v_{n})$ est une suite géométrique.\nf) Donner la raison de la suite $(v_{n})$.\ng) Par combien le nombre de bactéries est-il multiplié à chaque heure ? (arrondir au centième)",
           reponses: [
-            { question: "a) au départ", attendu: "200" },
-            { question: "a) au bout de 2 h", attendu: ["544", "200e"], tolerance: 0.5 },
-            { question: "b) N′(t)", attendu: "100e^(0,5t)" },
-            { question: "b) sens", attendu: ["croissante", "strictement croissante"] },
-            { question: "c) raison", attendu: "e^(0,5)" },
-            { question: "d)", attendu: ["1,65", "e^(0,5)"], tolerance: 0.01 },
+            { question: "a)", attendu: "200" },
+            { question: "b)", attendu: ["544", "200e"], tolerance: 0.5 },
+            { question: "c)", attendu: "100e^(0,5t)" },
+            { question: "d)", attendu: ["croissante", "strictement croissante"] },
+            { question: "f)", attendu: "e^(0,5)" },
+            { question: "g)", attendu: ["1,65", "e^(0,5)"], tolerance: 0.01 },
           ],
           correction:
-            "a) $N(0) = 200\\,e^{0} = 200$ bactéries. $N(2) = 200\\,e^{1} = 200e \\approx 200 \\times 2{,}718 \\approx 544$ bactéries.\nb) $N'(t) = 200 \\times 0{,}5\\,e^{0{,}5t} = 100\\,e^{0{,}5t}$. C'est strictement positif ($100 > 0$ et $e^{0{,}5t} > 0$), donc $N$ est strictement croissante : les bactéries se multiplient.\nc) $v_{n} = 200\\,e^{0{,}5n}$. On écrit le terme suivant : $v_{n + 1} = 200\\,e^{0{,}5(n + 1)} = 200\\,e^{0{,}5n + 0{,}5}$.\nUn produit d'exponentielles : $e^{0{,}5n + 0{,}5} = e^{0{,}5n} \\times e^{0{,}5}$, donc $v_{n + 1} = 200\\,e^{0{,}5n} \\times e^{0{,}5} = v_{n} \\times e^{0{,}5}$.\nChaque terme s'obtient en multipliant le précédent par le même nombre : $(v_{n})$ est géométrique, de raison $q = e^{0{,}5}$ et de premier terme $v_{0} = 200$.\nd) $e^{0{,}5} \\approx 1{,}65$ : le nombre de bactéries est multiplié par $1{,}65$ environ chaque heure. Au bout de deux heures : $\\times 1{,}65^{2} \\approx 2{,}72 = e$, ce qu'on retrouve avec $N(2) = 200e$.",
-          // Les deux valeurs du tableau sont celles de la question a).
+            "a) $N(0) = 200\\,e^{0} = 200$ bactéries.\nb) $N(2) = 200\\,e^{1} = 200e \\approx 200 \\times 2{,}718 \\approx 544$ bactéries.\nc) $N'(t) = 200 \\times 0{,}5\\,e^{0{,}5t} = 100\\,e^{0{,}5t}$.\nd) C'est strictement positif ($100 > 0$ et $e^{0{,}5t} > 0$), donc $N$ est strictement croissante : les bactéries se multiplient.\ne) $v_{n} = 200\\,e^{0{,}5n}$. On écrit le terme suivant : $v_{n + 1} = 200\\,e^{0{,}5(n + 1)} = 200\\,e^{0{,}5n + 0{,}5}$.\nUn produit d'exponentielles : $e^{0{,}5n + 0{,}5} = e^{0{,}5n} \\times e^{0{,}5}$, donc $v_{n + 1} = 200\\,e^{0{,}5n} \\times e^{0{,}5} = v_{n} \\times e^{0{,}5}$.\nChaque terme s'obtient en multipliant le précédent par le même nombre : $(v_{n})$ est géométrique.\nf) Sa raison est $q = e^{0{,}5}$, et son premier terme $v_{0} = 200$.\ng) $e^{0{,}5} \\approx 1{,}65$ : le nombre de bactéries est multiplié par $1{,}65$ environ chaque heure. Au bout de deux heures : $\\times 1{,}65^{2} \\approx 2{,}72 = e$, ce qu'on retrouve avec $N(2) = 200e$.",
+          // Les deux valeurs du tableau sont celles des questions a) et b).
           schema: tableauVariations([0, 2], ["+"], [200, 544], {
             derivee: "N ′(t)",
             fonction: "N(t)",

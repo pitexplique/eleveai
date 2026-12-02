@@ -135,12 +135,13 @@ export const exercicesRacineCarree3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Le chiffre des unités d'un carré parfait n'est jamais $2$, $3$, $7$ ou $8$.\na) Vérifier cette règle sur les carrés des entiers de $0$ à $9$.\nb) Parmi $2\\,023$ ; $1\\,764$ ; $578$ ; $3\\,600$, lesquels peuvent être des carrés parfaits ? Le sont-ils ?",
+            "Le chiffre des unités d'un carré parfait n'est jamais $2$, $3$, $7$ ou $8$.\na) Vérifier cette règle sur les carrés des entiers de $0$ à $9$.\nb) Parmi $2\\,023$ ; $1\\,764$ ; $578$ ; $3\\,600$, lesquels peuvent être des carrés parfaits ?\nc) Parmi ces nombres possibles, lesquels sont vraiment des carrés parfaits ?",
           reponses: [
             { question: "b)", attendu: "1764 ; 3600" },
+            { question: "c)", attendu: "1764 ; 3600" },
           ],
           correction:
-            "a) Le chiffre des unités d'un carré ne dépend que du chiffre des unités du nombre. Les carrés de $0$ à $9$ sont $0$, $1$, $4$, $9$, $16$, $25$, $36$, $49$, $64$, $81$ : ils finissent par $0$, $1$, $4$, $5$, $6$ ou $9$. Jamais par $2$, $3$, $7$ ou $8$.\nb) $2\\,023$ finit par $3$ et $578$ finit par $8$ : ils ne peuvent pas être des carrés parfaits, sans aucun calcul.\n$1\\,764$ et $3\\,600$ passent le test. Je cherche leur racine : $42^2 = 1\\,764$ et $60^2 = 3\\,600$.\n⛔ Le piège : croire que le test suffit dans l'autre sens. Finir par $1$ ne prouve rien : $41$ finit par $1$ et n'est pas un carré parfait.\nRéponse : $1\\,764 = 42^2$ et $3\\,600 = 60^2$ sont des carrés parfaits ; $2\\,023$ et $578$ n'en sont pas.",
+            "a) Le chiffre des unités d'un carré ne dépend que du chiffre des unités du nombre. Les carrés de $0$ à $9$ sont $0$, $1$, $4$, $9$, $16$, $25$, $36$, $49$, $64$, $81$ : ils finissent par $0$, $1$, $4$, $5$, $6$ ou $9$. Jamais par $2$, $3$, $7$ ou $8$.\nb) $2\\,023$ finit par $3$ et $578$ finit par $8$ : ils ne peuvent pas être des carrés parfaits, sans aucun calcul. Seuls $1\\,764$ et $3\\,600$ passent le test.\nc) Je cherche leur racine : $42^2 = 1\\,764$ et $60^2 = 3\\,600$.\n⛔ Le piège : croire que le test suffit dans l'autre sens. Finir par $1$ ne prouve rien : $41$ finit par $1$ et n'est pas un carré parfait.\nRéponse : b) seuls $1\\,764$ et $3\\,600$ peuvent l'être, $2\\,023$ et $578$ non ; c) $1\\,764 = 42^2$ et $3\\,600 = 60^2$ sont des carrés parfaits.",
           micros: ["entier_racine_carre_parfait"],
         },
         {
@@ -349,15 +350,15 @@ export const exercicesRacineCarree3e: FicheExercicesData = {
         {
           titre: "Deux hectares",
           enonce:
-            "Un hectare, c'est une aire de $10\\,000$ m².\na) Un champ carré mesure un hectare. Quelle est la longueur de son côté ?\nb) Un champ carré mesure deux hectares. Encadrer son côté entre deux entiers consécutifs, puis en donner une valeur arrondie au mètre.\nc) L'aire a doublé. Le côté a-t-il doublé ?",
+            "Un hectare, c'est une aire de $10\\,000$ m².\na) Un champ carré mesure un hectare. Quelle est la longueur de son côté ?\nb) Un champ carré mesure deux hectares. Encadrer son côté entre deux entiers consécutifs.\nc) Donner une valeur de ce côté arrondie au mètre.\nd) L'aire a doublé. Le côté a-t-il doublé ?",
           reponses: [
             { question: "a)", attendu: "100" },
-            { question: "b) enc.", attendu: "141 ; 142" },
-            { question: "b) arr.", attendu: "141", tolerance: 0.5 },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "141 ; 142" },
+            { question: "c)", attendu: "141", tolerance: 0.5 },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Le côté $c$ vérifie $c^2 = 10\\,000$. Or $100^2 = 10\\,000$, donc $c = \\sqrt{10\\,000} = 100$ m.\nb) Cette fois $c^2 = 20\\,000$, donc $c = \\sqrt{20\\,000}$. Ce n'est pas un carré parfait. J'encadre : $141^2 = 19\\,881$ et $142^2 = 20\\,164$, donc $141 < \\sqrt{20\\,000} < 142$.\nPour arrondir, je teste le milieu : $141{,}5^2 = 20\\,022{,}25$, plus que $20\\,000$. Donc $\\sqrt{20\\,000} < 141{,}5$ : au mètre, le côté mesure environ $141$ m.\nc) Non : le côté passe de $100$ m à environ $141$ m. Il est multiplié par environ $1{,}41$, pas par $2$.\n⛔ Le piège : croire qu'une aire double donne un côté double. Un côté de $200$ m donnerait $200^2 = 40\\,000$ m², soit QUATRE hectares.\nRéponse : le côté mesure $100$ m pour un hectare, environ $141$ m pour deux.",
+            "a) Le côté $c$ vérifie $c^2 = 10\\,000$. Or $100^2 = 10\\,000$, donc $c = \\sqrt{10\\,000} = 100$ m.\nb) Cette fois $c^2 = 20\\,000$, donc $c = \\sqrt{20\\,000}$. Ce n'est pas un carré parfait. J'encadre : $141^2 = 19\\,881$ et $142^2 = 20\\,164$, donc $141 < \\sqrt{20\\,000} < 142$.\nc) Pour arrondir, je teste le milieu : $141{,}5^2 = 20\\,022{,}25$, plus que $20\\,000$. Donc $\\sqrt{20\\,000} < 141{,}5$ : au mètre, le côté mesure environ $141$ m.\nd) Non : le côté passe de $100$ m à environ $141$ m. Il est multiplié par environ $1{,}41$, pas par $2$.\n⛔ Le piège : croire qu'une aire double donne un côté double. Un côté de $200$ m donnerait $200^2 = 40\\,000$ m², soit QUATRE hectares.\nRéponse : le côté mesure $100$ m pour un hectare, environ $141$ m pour deux.",
           schema: carres([
             { cote: 100, aire: "1 ha", coteTexte: "100 m" },
             { cote: 141.42, aire: "2 ha", coteTexte: "≈ 141 m" },

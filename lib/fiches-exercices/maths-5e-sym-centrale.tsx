@@ -249,16 +249,16 @@ export const exercicesSymCentrale5e: FicheExercicesData = {
           micros: ["sym_centrale_figure"],
         },
         {
-          enonce: "Sur une figure, $O$ est le milieu du segment $[AB]$. On utilise la symétrie de centre $O$.\na) Quelle est l'image du point $O$ ?\nb) Quelle est l'image de $A$ ? Celle de $B$ ?\nc) Quelle est l'image du segment $[AB]$ ?\nd) Un point autre que $O$ peut-il rester à sa place ?",
+          enonce: "Sur une figure, $O$ est le milieu du segment $[AB]$. On utilise la symétrie de centre $O$.\na) Quelle est l'image du point $O$ ?\nb) Quelle est l'image de $A$ ?\nc) Quelle est l'image de $B$ ?\nd) Quelle est l'image du segment $[AB]$ ?\ne) Un point autre que $O$ peut-il rester à sa place ?",
           reponses: [
             { question: "a)", attendu: ["O"] },
-            { question: "b) de A", attendu: ["B"] },
-            { question: "b) de B", attendu: ["A"] },
-            { question: "c)", attendu: ["[AB]", "[BA]", "le segment [AB]", "lui-même"] },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["B"] },
+            { question: "c)", attendu: ["A"] },
+            { question: "d)", attendu: ["[AB]", "[BA]", "le segment [AB]", "lui-même"] },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Le demi-tour tourne autour de $O$ : $O$ ne bouge pas. Son image est $O$ lui-même. On dit que $O$ est invariant.\nb) $O$ est le milieu de $[AB]$ : c'est exactement ce qui veut dire « $B$ est l'image de $A$ ». Donc l'image de $A$ est $B$, et l'image de $B$ est $A$.\nc) Les deux bouts s'échangent : l'image du segment $[AB]$ est le segment $[BA]$, c'est-à-dire lui-même.\nd) Non. Un point $M$ différent de $O$ part de l'autre côté de $O$ : il change de place. Le centre est le SEUL point invariant.\n⛔ Le piège au c) : chercher un autre segment. Le segment entier se retrouve sur lui-même, dans l'autre sens.\nRéponse : a) $O$ ; b) $B$ et $A$ ; c) $[AB]$ lui-même ; d) non.",
+            "a) Le demi-tour tourne autour de $O$ : $O$ ne bouge pas. Son image est $O$ lui-même. On dit que $O$ est invariant.\nb) $O$ est le milieu de $[AB]$ : c'est exactement ce qui veut dire « $B$ est l'image de $A$ ». Donc l'image de $A$ est $B$.\nc) De même, l'image de $B$ est $A$.\nd) Les deux bouts s'échangent : l'image du segment $[AB]$ est le segment $[BA]$, c'est-à-dire lui-même.\ne) Non. Un point $M$ différent de $O$ part de l'autre côté de $O$ : il change de place. Le centre est le SEUL point invariant.\n⛔ Le piège au d) : chercher un autre segment. Le segment entier se retrouve sur lui-même, dans l'autre sens.\nRéponse : a) $O$ ; b) $B$ ; c) $A$ ; d) $[AB]$ lui-même ; e) non.",
           schema: ecranSeulement(grille([0, 10], [{ pts: [[2, 3], [8, 7]] }], [{ en: [2, 3], nom: "A" }, { en: [5, 5], nom: "O", vers: "bd" }, { en: [8, 7], nom: "B" }])),
           micros: ["sym_centrale_propriete"],
         },
@@ -303,45 +303,45 @@ export const exercicesSymCentrale5e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Sur le quadrillage, le quadrilatère $ABCD$ a la forme d'une flèche.\na) Construis son image $A'B'C'D'$ par la symétrie de centre $O$, et donne les coordonnées des sommets.\nb) Vers où pointe la flèche image ?\nc) Sans mesurer, compare $A'B'$ et $AB$, puis $\\widehat{A'D'C'}$ et $\\widehat{ADC}$.",
+            "Sur le quadrillage, le quadrilatère $ABCD$ a la forme d'une flèche.\na) Construis son image $A'B'C'D'$ par la symétrie de centre $O$.\nb) Donne les coordonnées des sommets de $A'B'C'D'$.\nc) Vers où pointe la flèche image ?\nd) Sans mesurer, compare $A'B'$ et $AB$.\ne) Sans mesurer, compare $\\widehat{A'D'C'}$ et $\\widehat{ADC}$.",
           reponses: [
-            { question: "a) A'", attendu: "(9 ; 4)" },
-            { question: "a) B'", attendu: "(6 ; 3)" },
-            { question: "a) C'", attendu: "(9 ; 1)" },
-            { question: "a) D'", attendu: "(8 ; 3)" },
-            { question: "b)", attendu: ["gauche", "vers la gauche", "à gauche"] },
+            { question: "b) A'", attendu: "(9 ; 4)" },
+            { question: "b) B'", attendu: "(6 ; 3)" },
+            { question: "b) C'", attendu: "(9 ; 1)" },
+            { question: "b) D'", attendu: "(8 ; 3)" },
+            { question: "c)", attendu: ["gauche", "vers la gauche", "à gauche"] },
           ],
           figure: grille([0, 10], [{ pts: [[1, 6], [4, 7], [1, 9], [2, 7]] }], [{ en: [1, 6], nom: "A", vers: "bd" }, { en: [4, 7], nom: "B", vers: "droite" }, { en: [1, 9], nom: "C" }, { en: [2, 7], nom: "D", vers: "hd" }, { en: [5, 5], nom: "O" }]),
           correction:
-            "a) Pour chaque sommet, je lis le trajet jusqu'à $O$ et je le refais depuis $O$.\n$A(1\\,;\\,6)$ : $4$ à droite, $1$ en bas. Donc $A'(9\\,;\\,4)$.\n$B(4\\,;\\,7)$ : $1$ à droite, $2$ en bas. Donc $B'(6\\,;\\,3)$.\n$C(1\\,;\\,9)$ : $4$ à droite, $4$ en bas. Donc $C'(9\\,;\\,1)$.\n$D(2\\,;\\,7)$ : $3$ à droite, $2$ en bas. Donc $D'(8\\,;\\,3)$.\nb) La flèche $ABCD$ pointe vers la droite : sa pointe est $B$. La pointe $B'$ de l'image est à GAUCHE : la flèche image pointe vers la gauche.\nc) La symétrie centrale conserve les longueurs et les angles : $A'B' = AB$ et $\\widehat{A'D'C'} = \\widehat{ADC}$.\n⛔ Le piège au b) : croire que l'image pointe du même côté, comme si elle avait glissé. Un demi-tour retourne la direction.\nRéponse : $A'(9\\,;\\,4)$, $B'(6\\,;\\,3)$, $C'(9\\,;\\,1)$ et $D'(8\\,;\\,3)$ ; la flèche image pointe vers la gauche.",
+            "a) Pour chaque sommet, je lis le trajet jusqu'à $O$ et je le refais depuis $O$. Puis je relie les quatre images.\nb) $A(1\\,;\\,6)$ : $4$ à droite, $1$ en bas. Donc $A'(9\\,;\\,4)$.\n$B(4\\,;\\,7)$ : $1$ à droite, $2$ en bas. Donc $B'(6\\,;\\,3)$.\n$C(1\\,;\\,9)$ : $4$ à droite, $4$ en bas. Donc $C'(9\\,;\\,1)$.\n$D(2\\,;\\,7)$ : $3$ à droite, $2$ en bas. Donc $D'(8\\,;\\,3)$.\nc) La flèche $ABCD$ pointe vers la droite : sa pointe est $B$. La pointe $B'$ de l'image est à GAUCHE : la flèche image pointe vers la gauche.\nd) La symétrie centrale conserve les longueurs : $A'B' = AB$.\ne) Elle conserve aussi les angles : $\\widehat{A'D'C'} = \\widehat{ADC}$.\n⛔ Le piège au c) : croire que l'image pointe du même côté, comme si elle avait glissé. Un demi-tour retourne la direction.\nRéponse : b) $A'(9\\,;\\,4)$, $B'(6\\,;\\,3)$, $C'(9\\,;\\,1)$ et $D'(8\\,;\\,3)$ ; c) la flèche image pointe vers la gauche ; d) $A'B' = AB$ ; e) $\\widehat{A'D'C'} = \\widehat{ADC}$.",
           schema: ecranSeulement(grille([0, 10], [{ pts: [[1, 6], [4, 7], [1, 9], [2, 7]] }, { pts: [[9, 4], [6, 3], [9, 1], [8, 3]], couleur: ORANGE }], [{ en: [1, 6], nom: "A", vers: "bd" }, { en: [4, 7], nom: "B", vers: "droite" }, { en: [1, 9], nom: "C" }, { en: [2, 7], nom: "D", vers: "hd" }, { en: [5, 5], nom: "O" }, { en: [9, 4], nom: "A'", couleur: ORANGE, vers: "hg" }, { en: [6, 3], nom: "B'", couleur: ORANGE, vers: "gauche" }, { en: [9, 1], nom: "C'", couleur: ORANGE, vers: "hd" }, { en: [8, 3], nom: "D'", couleur: ORANGE, vers: "bg" }])),
           micros: ["sym_centrale_figure", "sym_centrale_propriete"],
         },
         {
           enonce:
-            "Dans le triangle $ABC$, le point $O$ est le milieu du côté $[AB]$.\na) Quelles sont les images de $A$ et de $B$ par la symétrie de centre $O$ ?\nb) Construis $C'$, l'image de $C$, et donne ses coordonnées.\nc) Quelle est l'image du triangle $ABC$ ?\nd) Les segments $[AB]$ et $[CC']$ ont le même milieu. Quelle est la nature du quadrilatère $ACBC'$ ?",
+            "Dans le triangle $ABC$, le point $O$ est le milieu du côté $[AB]$.\na) Quelles sont les images de $A$ et de $B$ par la symétrie de centre $O$ ?\nb) Construis $C'$, l'image de $C$.\nc) Donne les coordonnées de $C'$.\nd) Quelle est l'image du triangle $ABC$ ?\ne) Les segments $[AB]$ et $[CC']$ ont le même milieu. Quelle est la nature du quadrilatère $ACBC'$ ?",
           reponses: [
             { question: "a) de A", attendu: ["B"] },
             { question: "a) de B", attendu: ["A"] },
-            { question: "b)", attendu: "(2 ; 1)" },
-            { question: "c)", attendu: ["BAC'", "ABC'", "le triangle BAC'", "le triangle ABC'"] },
-            { question: "d)", attendu: ["parallélogramme", "un parallélogramme"] },
+            { question: "c)", attendu: "(2 ; 1)" },
+            { question: "d)", attendu: ["BAC'", "ABC'", "le triangle BAC'", "le triangle ABC'"] },
+            { question: "e)", attendu: ["parallélogramme", "un parallélogramme"] },
           ],
           figure: grille([0, 10], [{ pts: [[1, 4], [5, 6], [4, 9]] }], [{ en: [1, 4], nom: "A", vers: "bg" }, { en: [5, 6], nom: "B", vers: "droite" }, { en: [4, 9], nom: "C" }, { en: [3, 5], nom: "O", vers: "bd" }]),
           correction:
-            "a) $O$ est le milieu de $[AB]$ : l'image de $A$ est $B$, et l'image de $B$ est $A$.\nb) De $C$ à $O$ : $1$ à gauche, $4$ en bas. Encore une fois depuis $O$ : $C'(2\\,;\\,1)$.\nc) L'image du triangle $ABC$ est le triangle $BAC'$ : il a le côté $[AB]$ en commun avec lui.\nd) Un quadrilatère dont les diagonales ont le même milieu est un parallélogramme. Ici, les diagonales de $ACBC'$ sont $[AB]$ et $[CC']$, de milieu $O$ : $ACBC'$ est un parallélogramme, de centre $O$.\n⛔ Le piège au a) : chercher l'image de $A$ loin de la figure. Quand le centre est au milieu de $[AB]$, $A$ et $B$ échangent leurs places.\nRéponse : a) $B$ et $A$ ; b) $C'(2\\,;\\,1)$ ; c) le triangle $BAC'$ ; d) un parallélogramme.",
+            "a) $O$ est le milieu de $[AB]$ : l'image de $A$ est $B$, et l'image de $B$ est $A$.\nb) De $C$ à $O$ : $1$ à gauche, $4$ en bas. Je refais ce trajet depuis $O$ et je place $C'$.\nc) $C'(2\\,;\\,1)$.\nd) L'image du triangle $ABC$ est le triangle $BAC'$ : il a le côté $[AB]$ en commun avec lui.\ne) Un quadrilatère dont les diagonales ont le même milieu est un parallélogramme. Ici, les diagonales de $ACBC'$ sont $[AB]$ et $[CC']$, de milieu $O$ : $ACBC'$ est un parallélogramme, de centre $O$.\n⛔ Le piège au a) : chercher l'image de $A$ loin de la figure. Quand le centre est au milieu de $[AB]$, $A$ et $B$ échangent leurs places.\nRéponse : a) $B$ et $A$ ; c) $C'(2\\,;\\,1)$ ; d) le triangle $BAC'$ ; e) un parallélogramme.",
           schema: ecranSeulement(grille([0, 10], [{ pts: [[1, 4], [5, 6], [4, 9]] }, { pts: [[5, 6], [1, 4], [2, 1]], couleur: ORANGE }, { pts: [[4, 9], [2, 1]], couleur: GRIS, pointilles: true }], [{ en: [1, 4], nom: "A", vers: "bg" }, { en: [5, 6], nom: "B", vers: "droite" }, { en: [4, 9], nom: "C" }, { en: [3, 5], nom: "O", vers: "hg" }, { en: [2, 1], nom: "C'", couleur: ORANGE, vers: "droite" }])),
           micros: ["sym_centrale_figure", "sym_centrale_propriete", "sym_centrale_defi"],
         },
         {
-          enonce: "La droite $(d)$ passe par $P(1\\,;\\,2)$ et $Q(3\\,;\\,6)$. On utilise la symétrie de centre $O(5\\,;\\,5)$.\na) Construis $P'$ et $Q'$, puis la droite $(d')$, image de $(d)$.\nb) Que peux-tu dire des droites $(d)$ et $(d')$ ?",
+          enonce: "La droite $(d)$ passe par $P(1\\,;\\,2)$ et $Q(3\\,;\\,6)$. On utilise la symétrie de centre $O(5\\,;\\,5)$.\na) Construis $P'$ et $Q'$.\nb) Construis la droite $(d')$, image de $(d)$.\nc) Que peux-tu dire des droites $(d)$ et $(d')$ ?",
           reponses: [
             { question: "a) P'", attendu: "(9 ; 8)" },
             { question: "a) Q'", attendu: "(7 ; 4)" },
-            { question: "b)", attendu: ["parallèles", "elles sont parallèles"] },
+            { question: "c)", attendu: ["parallèles", "elles sont parallèles"] },
           ],
           correction:
-            "a) Pour construire l'image d'une droite, il suffit des images de deux de ses points.\nDe $P$ à $O$ : $4$ à droite, $3$ en haut. Donc $P'(9\\,;\\,8)$.\nDe $Q$ à $O$ : $2$ à droite, $1$ en bas. Donc $Q'(7\\,;\\,4)$.\n$(d')$ est la droite $(P'Q')$.\nb) Sur $(d)$, de $P$ à $Q$ : $2$ à droite, $4$ en haut. Sur $(d')$, de $Q'$ à $P'$ : $2$ à droite, $4$ en haut aussi. Les deux droites montent de la même façon : elles sont parallèles.\n⭐ C'est une propriété : l'image d'une droite par une symétrie centrale est une droite PARALLÈLE.\n⛔ Le piège : dessiner $(d')$ comme un reflet qui croiserait $(d)$. Elle ne la croise jamais : elle lui est parallèle.\nRéponse : a) $P'(9\\,;\\,8)$ et $Q'(7\\,;\\,4)$ ; b) $(d)$ et $(d')$ sont parallèles.",
+            "a) Pour construire l'image d'une droite, il suffit des images de deux de ses points.\nDe $P$ à $O$ : $4$ à droite, $3$ en haut. Donc $P'(9\\,;\\,8)$.\nDe $Q$ à $O$ : $2$ à droite, $1$ en bas. Donc $Q'(7\\,;\\,4)$.\nb) $(d')$ est la droite $(P'Q')$ : je trace la droite qui passe par $P'$ et $Q'$.\nc) Sur $(d)$, de $P$ à $Q$ : $2$ à droite, $4$ en haut. Sur $(d')$, de $Q'$ à $P'$ : $2$ à droite, $4$ en haut aussi. Les deux droites montent de la même façon : elles sont parallèles.\n⭐ C'est une propriété : l'image d'une droite par une symétrie centrale est une droite PARALLÈLE.\n⛔ Le piège : dessiner $(d')$ comme un reflet qui croiserait $(d)$. Elle ne la croise jamais : elle lui est parallèle.\nRéponse : a) $P'(9\\,;\\,8)$ et $Q'(7\\,;\\,4)$ ; b) $(d') = (P'Q')$ ; c) $(d)$ et $(d')$ sont parallèles.",
           schema: ecranSeulement(grille([0, 10], [{ pts: [[0.5, 1], [4.5, 9]] }, { pts: [[5.5, 1], [9.5, 9]], couleur: ORANGE }, { pts: [[1, 2], [9, 8]], couleur: GRIS, pointilles: true }, { pts: [[3, 6], [7, 4]], couleur: GRIS, pointilles: true }], [{ en: [1, 2], nom: "P", vers: "droite" }, { en: [3, 6], nom: "Q", vers: "gauche" }, { en: [5, 5], nom: "O", vers: "haut" }, { en: [9, 8], nom: "P'", couleur: ORANGE, vers: "gauche" }, { en: [7, 4], nom: "Q'", couleur: ORANGE, vers: "droite" }], { textes: [{ en: [2.6, 8.6], t: "(d)", couleur: BLEU }, { en: [8, 1.4], t: "(d')", couleur: ORANGE }] })),
           micros: ["sym_centrale_propriete", "sym_centrale_figure"],
         },
@@ -357,32 +357,32 @@ export const exercicesSymCentrale5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Les points $E(1\\,;\\,3)$, $F(2\\,;\\,5)$ et $G(3\\,;\\,7)$ sont alignés. Le cercle bleu a pour centre $F$ et pour rayon $1{,}5$ carreau. On utilise la symétrie de centre $O(5\\,;\\,4)$.\na) Construis les images $E'$, $F'$ et $G'$ et donne leurs coordonnées.\nb) Les points $E'$, $F'$ et $G'$ sont-ils alignés ?\nc) Quelle est l'image du cercle bleu ?",
+            "Les points $E(1\\,;\\,3)$, $F(2\\,;\\,5)$ et $G(3\\,;\\,7)$ sont alignés. Le cercle bleu a pour centre $F$ et pour rayon $1{,}5$ carreau. On utilise la symétrie de centre $O(5\\,;\\,4)$.\na) Construis les images $E'$, $F'$ et $G'$.\nb) Donne les coordonnées de $E'$, $F'$ et $G'$.\nc) Les points $E'$, $F'$ et $G'$ sont-ils alignés ?\nd) Quelle est l'image du cercle bleu ?",
           reponses: [
-            { question: "a) E'", attendu: "(9 ; 5)" },
-            { question: "a) F'", attendu: "(8 ; 3)" },
-            { question: "a) G'", attendu: "(7 ; 1)" },
-            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "b) E'", attendu: "(9 ; 5)" },
+            { question: "b) F'", attendu: "(8 ; 3)" },
+            { question: "b) G'", attendu: "(7 ; 1)" },
+            { question: "c)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) De $E$ à $O$ : $4$ à droite, $1$ en haut. Donc $E'(9\\,;\\,5)$.\nDe $F$ à $O$ : $3$ à droite, $1$ en bas. Donc $F'(8\\,;\\,3)$.\nDe $G$ à $O$ : $2$ à droite, $3$ en bas. Donc $G'(7\\,;\\,1)$.\nb) Oui : de $G'$ à $F'$, $1$ à droite et $2$ en haut ; de $F'$ à $E'$, encore $1$ à droite et $2$ en haut. Les trois points sont sur une même droite : la symétrie centrale conserve l'alignement.\nc) Le cercle est fait des points à $1{,}5$ carreau de $F$. Leurs images sont à $1{,}5$ carreau de $F'$ : l'image est le cercle de centre $F'$ et de rayon $1{,}5$ carreau.\n⛔ Le piège au c) : garder $F$ comme centre du cercle image. Le centre du cercle bouge comme les autres points ; c'est le rayon qui est conservé.\nRéponse : a) $E'(9\\,;\\,5)$, $F'(8\\,;\\,3)$, $G'(7\\,;\\,1)$ ; b) oui ; c) le cercle de centre $F'$ et de rayon $1{,}5$ carreau.",
+            "a) Pour chaque point, je lis le trajet jusqu'à $O$ et je le refais depuis $O$.\nb) De $E$ à $O$ : $4$ à droite, $1$ en haut. Donc $E'(9\\,;\\,5)$.\nDe $F$ à $O$ : $3$ à droite, $1$ en bas. Donc $F'(8\\,;\\,3)$.\nDe $G$ à $O$ : $2$ à droite, $3$ en bas. Donc $G'(7\\,;\\,1)$.\nc) Oui : de $G'$ à $F'$, $1$ à droite et $2$ en haut ; de $F'$ à $E'$, encore $1$ à droite et $2$ en haut. Les trois points sont sur une même droite : la symétrie centrale conserve l'alignement.\nd) Le cercle est fait des points à $1{,}5$ carreau de $F$. Leurs images sont à $1{,}5$ carreau de $F'$ : l'image est le cercle de centre $F'$ et de rayon $1{,}5$ carreau.\n⛔ Le piège au d) : garder $F$ comme centre du cercle image. Le centre du cercle bouge comme les autres points ; c'est le rayon qui est conservé.\nRéponse : b) $E'(9\\,;\\,5)$, $F'(8\\,;\\,3)$, $G'(7\\,;\\,1)$ ; c) oui ; d) le cercle de centre $F'$ et de rayon $1{,}5$ carreau.",
           schema: ecranSeulement(grille([0, 10], [{ pts: [[1, 3], [3, 7]], couleur: GRIS }, { pts: [[9, 5], [7, 1]], couleur: GRIS }], [{ en: [1, 3], nom: "E", vers: "gauche" }, { en: [2, 5], nom: "F", vers: "droite" }, { en: [3, 7], nom: "G", vers: "hd" }, { en: [5, 4], nom: "O", vers: "haut" }, { en: [9, 5], nom: "E'", couleur: ORANGE, vers: "hd" }, { en: [8, 3], nom: "F'", couleur: ORANGE, vers: "gauche" }, { en: [7, 1], nom: "G'", couleur: ORANGE, vers: "gauche" }], { cercles: [{ centre: [2, 5], rayon: 1.5 }, { centre: [8, 3], rayon: 1.5, couleur: ORANGE }] })),
           micros: ["sym_centrale_propriete", "sym_centrale_point"],
         },
         {
-          enonce: "Léo a construit l'image $A'B'C'$ du triangle $ABC$ par la symétrie de centre $O$. Il a fait UNE erreur.\na) Quel point est mal placé ? Justifie.\nb) Où aurait-il dû le placer ?",
+          enonce: "Léo a construit l'image $A'B'C'$ du triangle $ABC$ par la symétrie de centre $O$. Il a fait UNE erreur.\na) Quel point est mal placé ?\nb) Justifie ta réponse.\nc) Où aurait-il dû le placer ?",
           reponses: [
             { question: "a)", attendu: ["C'", "le point C'"] },
-            { question: "b)", attendu: "(7 ; 5)" },
+            { question: "c)", attendu: "(7 ; 5)" },
           ],
           figure: grille([0, 10], [{ pts: [[2, 7], [4, 8], [3, 5]] }, { pts: [[8, 3], [6, 2], [7, 6]], couleur: ORANGE }], [{ en: [2, 7], nom: "A", vers: "hg" }, { en: [4, 8], nom: "B" }, { en: [3, 5], nom: "C", vers: "bg" }, { en: [5, 5], nom: "O", vers: "haut" }, { en: [8, 3], nom: "A'", couleur: ORANGE, vers: "bd" }, { en: [6, 2], nom: "B'", couleur: ORANGE, vers: "bg" }, { en: [7, 6], nom: "C'", couleur: ORANGE }]),
           correction:
-            "Pour chaque point, je vérifie que $O$ est bien le MILIEU du segment qui le relie à son image.\n$A(2\\,;\\,7)$ et $A'(8\\,;\\,3)$ : de $A$ à $O$, $3$ à droite et $2$ en bas ; de $O$ à $A'$, pareil. Juste.\n$B(4\\,;\\,8)$ et $B'(6\\,;\\,2)$ : de $B$ à $O$, $1$ à droite et $3$ en bas ; de $O$ à $B'$, pareil. Juste.\n$C(3\\,;\\,5)$ et $C'(7\\,;\\,6)$ : de $C$ à $O$, $2$ à droite et $0$ en haut ; de $O$ à $C'$, $2$ à droite mais $1$ en haut. Faux : $O$ n'est pas le milieu de $[CC']$.\nb) Depuis $O$, il fallait refaire $2$ à droite et $0$ en haut : $C'(7\\,;\\,5)$.\n⛔ Le piège : juger à l'œil que le triangle image « a l'air retourné ». Un point décalé d'un carreau se voit à peine : je vérifie chaque milieu.\nRéponse : a) $C'$ ; b) en $(7\\,;\\,5)$.",
+            "a) C'est $C'$ qui est mal placé.\nb) Pour chaque point, je vérifie que $O$ est bien le MILIEU du segment qui le relie à son image.\n$A(2\\,;\\,7)$ et $A'(8\\,;\\,3)$ : de $A$ à $O$, $3$ à droite et $2$ en bas ; de $O$ à $A'$, pareil. Juste.\n$B(4\\,;\\,8)$ et $B'(6\\,;\\,2)$ : de $B$ à $O$, $1$ à droite et $3$ en bas ; de $O$ à $B'$, pareil. Juste.\n$C(3\\,;\\,5)$ et $C'(7\\,;\\,6)$ : de $C$ à $O$, $2$ à droite et $0$ en haut ; de $O$ à $C'$, $2$ à droite mais $1$ en haut. Faux : $O$ n'est pas le milieu de $[CC']$.\nc) Depuis $O$, il fallait refaire $2$ à droite et $0$ en haut : $C'(7\\,;\\,5)$.\n⛔ Le piège : juger à l'œil que le triangle image « a l'air retourné ». Un point décalé d'un carreau se voit à peine : je vérifie chaque milieu.\nRéponse : a) $C'$ ; b) $O$ n'est pas le milieu de $[CC']$ ; c) en $(7\\,;\\,5)$.",
           schema: ecranSeulement(grille([0, 10], [{ pts: [[2, 7], [4, 8], [3, 5]] }, { pts: [[8, 3], [6, 2], [7, 5]], couleur: ORANGE }, { pts: [[3, 5], [7, 5]], couleur: GRIS, pointilles: true }], [{ en: [2, 7], nom: "A", vers: "hg" }, { en: [4, 8], nom: "B" }, { en: [3, 5], nom: "C", vers: "bg" }, { en: [5, 5], nom: "O", vers: "haut" }, { en: [8, 3], nom: "A'", couleur: ORANGE, vers: "bd" }, { en: [6, 2], nom: "B'", couleur: ORANGE, vers: "bg" }, { en: [7, 5], nom: "C'", couleur: ORANGE }])),
           micros: ["sym_centrale_reconnaitre", "sym_centrale_point", "sym_centrale_defi"],
         },
         {
-          enonce: "Le triangle orange $P'Q'R'$ est l'image du triangle bleu $PQR$ par une symétrie centrale.\na) Trouve le centre $O$ de la symétrie et donne ses coordonnées.\nb) Vérifie avec un deuxième point.",
+          enonce: "Le triangle orange $P'Q'R'$ est l'image du triangle bleu $PQR$ par une symétrie centrale.\na) Trouve les coordonnées du centre $O$ de la symétrie.\nb) Vérifie avec un deuxième point.",
           reponses: [
             { question: "a)", attendu: "(5 ; 5,5)" },
           ],
@@ -421,67 +421,69 @@ export const exercicesSymCentrale5e: FicheExercicesData = {
         {
           titre: "Le terrain de football",
           enonce:
-            "Sur le plan, un carreau représente $10$ m. Le terrain est un rectangle de $100$ m sur $60$ m (un modèle) ; son centre $O$ est le point du coup d'envoi. Le règlement place chaque point de penalty à $11$ m de la ligne de but.\na) Le terrain a-t-il un centre de symétrie ? Lequel ?\nb) Quelle est l'image du coin $K$ par la symétrie de centre $O$ ?\nc) Le point de penalty $P$ est à $11$ m de la ligne de but de gauche. Quelle est son image $P'$ ? Calcule la distance $PP'$.\nd) Un joueur est en $M$. Où est le joueur placé « en miroir » par rapport au centre ?",
+            "Sur le plan, un carreau représente $10$ m. Le terrain est un rectangle de $100$ m sur $60$ m (un modèle) ; son centre $O$ est le point du coup d'envoi. Le règlement place chaque point de penalty à $11$ m de la ligne de but.\na) Le terrain a-t-il un centre de symétrie ?\nb) Quel est ce centre de symétrie ?\nc) Quelle est l'image du coin $K$ par la symétrie de centre $O$ ?\nd) Le point de penalty $P$ est à $11$ m de la ligne de but de gauche. Quelle est son image $P'$ ?\ne) Calcule la distance $PP'$.\nf) Un joueur est en $M$. Où est le joueur placé « en miroir » par rapport au centre ?",
           reponses: [
-            { question: "a)", attendu: ["O", "le point O", "oui, le point O"] },
-            { question: "b)", attendu: "(11 ; 9)" },
-            { question: "c) PP'", attendu: "78" },
-            { question: "d)", attendu: "(8 ; 4)" },
+            { question: "a)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["O", "le point O"] },
+            { question: "c)", attendu: "(11 ; 9)" },
+            { question: "e)", attendu: "78" },
+            { question: "f)", attendu: "(8 ; 4)" },
           ],
           figure: grille([0, 12], [{ pts: [[1, 3], [11, 3], [11, 9], [1, 9]], couleur: VERT }, { pts: [[6, 3], [6, 9]], couleur: VERT }], [{ en: [6, 6], nom: "O", vers: "bd" }, { en: [1, 3], nom: "K", vers: "bg" }, { en: [2.1, 6], nom: "P", vers: "droite" }, { en: [4, 8], nom: "M", couleur: BLEU }]),
           correction:
-            "a) Oui : un rectangle a pour centre de symétrie le point où se croisent ses diagonales. C'est $O$, le point du coup d'envoi.\nb) De $K$ à $O$ : $5$ carreaux à droite et $3$ en haut. Encore une fois depuis $O$ : j'arrive au coin opposé, $K'(11\\,;\\,9)$.\nc) Le demi-tour envoie la ligne de but de gauche sur celle de droite : $P'$ est l'autre point de penalty, à $11$ m de la ligne de but de droite.\n$PP' = 100 - 11 - 11 = 78$ m.\nd) De $M$ à $O$ : $2$ carreaux à droite et $2$ en bas. Encore une fois depuis $O$ : $M'(8\\,;\\,4)$. Les deux joueurs sont à la même distance du centre, de part et d'autre.\n⛔ Le piège au c) : calculer $100 - 11 = 89$ m, en oubliant que $P'$ est lui aussi à $11$ m de SA ligne de but.\nRéponse : a) oui, le point $O$ ; b) $K'(11\\,;\\,9)$ ; c) l'autre point de penalty, et $PP' = 78$ m ; d) en $M'(8\\,;\\,4)$.",
+            "a) Oui : un rectangle a un centre de symétrie.\nb) C'est le point où se croisent ses diagonales : $O$, le point du coup d'envoi.\nc) De $K$ à $O$ : $5$ carreaux à droite et $3$ en haut. Encore une fois depuis $O$ : j'arrive au coin opposé, $K'(11\\,;\\,9)$.\nd) Le demi-tour envoie la ligne de but de gauche sur celle de droite : $P'$ est l'autre point de penalty, à $11$ m de la ligne de but de droite.\ne) $PP' = 100 - 11 - 11 = 78$ m.\nf) De $M$ à $O$ : $2$ carreaux à droite et $2$ en bas. Encore une fois depuis $O$ : $M'(8\\,;\\,4)$. Les deux joueurs sont à la même distance du centre, de part et d'autre.\n⛔ Le piège au e) : calculer $100 - 11 = 89$ m, en oubliant que $P'$ est lui aussi à $11$ m de SA ligne de but.\nRéponse : a) oui ; b) le point $O$ ; c) $K'(11\\,;\\,9)$ ; d) l'autre point de penalty ; e) $PP' = 78$ m ; f) en $M'(8\\,;\\,4)$.",
           schema: ecranSeulement(grille([0, 12], [{ pts: [[1, 3], [11, 3], [11, 9], [1, 9]], couleur: VERT }, { pts: [[6, 3], [6, 9]], couleur: VERT }, { pts: [[1, 3], [11, 9]], couleur: GRIS, pointilles: true }, { pts: [[4, 8], [8, 4]], couleur: GRIS, pointilles: true }], [{ en: [6, 6], nom: "O", vers: "droite" }, { en: [1, 3], nom: "K", vers: "bg" }, { en: [11, 9], nom: "K'", couleur: ORANGE, vers: "hd" }, { en: [2.1, 6], nom: "P", vers: "droite" }, { en: [9.9, 6], nom: "P'", couleur: ORANGE, vers: "gauche" }, { en: [4, 8], nom: "M", couleur: BLEU }, { en: [8, 4], nom: "M'", couleur: ORANGE }])),
           micros: ["sym_centrale_reconnaitre", "sym_centrale_point", "sym_centrale_propriete", "sym_centrale_defi"],
         },
         {
           titre: "Les dominos",
           enonce:
-            "Un jeu de dominos classique contient $28$ dominos, du double-blanc ($0$ et $0$) au double-six. Chaque moitié porte de $0$ à $6$ points, disposés comme sur un dé. Voici le domino $3$-$5$ et son centre $O$.\na) La face à $3$ points a-t-elle un centre de symétrie ? Et la face à $5$ points ?\nb) Le domino $3$-$5$ est-il sa propre image par la symétrie de centre $O$ ?\nc) Quels dominos restent les mêmes après un demi-tour ?\nd) Combien y en a-t-il dans le jeu ?",
+            "Un jeu de dominos classique contient $28$ dominos, du double-blanc ($0$ et $0$) au double-six. Chaque moitié porte de $0$ à $6$ points, disposés comme sur un dé. Voici le domino $3$-$5$ et son centre $O$.\na) La face à $3$ points a-t-elle un centre de symétrie ?\nb) La face à $5$ points a-t-elle un centre de symétrie ?\nc) Le domino $3$-$5$ est-il sa propre image par la symétrie de centre $O$ ?\nd) Quels dominos restent les mêmes après un demi-tour ?\ne) Combien de ces dominos y a-t-il dans le jeu ?",
           reponses: [
-            { question: "a) le 3", attendu: ["oui", "vrai"] },
-            { question: "a) le 5", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: ["les doubles", "doubles"] },
-            { question: "d)", attendu: "7" },
+            { question: "a)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["les doubles", "doubles"] },
+            { question: "e)", attendu: "7" },
           ],
           figure: grille([0, 10], [{ pts: [[3, 1], [7, 1], [7, 9], [3, 9]], couleur: ENCRE }, { pts: [[3, 5], [7, 5]], couleur: ENCRE }], [{ en: [4, 2], nom: "" }, { en: [5, 3], nom: "" }, { en: [6, 4], nom: "" }, { en: [4, 6], nom: "" }, { en: [6, 6], nom: "" }, { en: [5, 7], nom: "" }, { en: [4, 8], nom: "" }, { en: [6, 8], nom: "" }, { en: [5, 5], nom: "O", couleur: ORANGE, vers: "droite" }]),
           correction:
-            "a) Oui pour les deux : le point du milieu est un centre de symétrie. Les $3$ points sont en diagonale, symétriques deux à deux autour de celui du milieu ; pour le $5$, les quatre coins s'échangent deux à deux.\nb) Je fais le demi-tour autour de $O$ : la moitié du bas passe en haut, et la moitié du haut passe en bas. Le $3$ se retrouve en haut et le $5$ en bas : c'est le domino $5$-$3$, pas le même dessin. Non.\nc) Pour que le domino ne change pas, il faut le même nombre de points sur les deux moitiés : ce sont les doubles.\nd) Les doubles vont du double-blanc au double-six : $0$, $1$, $2$, $3$, $4$, $5$ et $6$. Il y en a $7$.\n⛔ Le piège au b) : ne regarder qu'une moitié. Chaque moitié est bien symétrique, mais le demi-tour échange les DEUX moitiés.\nRéponse : a) oui et oui ; b) non ; c) les doubles ; d) $7$.",
+            "a) Oui : le point du milieu est un centre de symétrie. Les $3$ points sont en diagonale, symétriques deux à deux autour de celui du milieu.\nb) Oui : le point du milieu est aussi un centre de symétrie. Les quatre coins s'échangent deux à deux.\nc) Je fais le demi-tour autour de $O$ : la moitié du bas passe en haut, et la moitié du haut passe en bas. Le $3$ se retrouve en haut et le $5$ en bas : c'est le domino $5$-$3$, pas le même dessin. Non.\nd) Pour que le domino ne change pas, il faut le même nombre de points sur les deux moitiés : ce sont les doubles.\ne) Les doubles vont du double-blanc au double-six : $0$, $1$, $2$, $3$, $4$, $5$ et $6$. Il y en a $7$.\n⛔ Le piège au c) : ne regarder qu'une moitié. Chaque moitié est bien symétrique, mais le demi-tour échange les DEUX moitiés.\nRéponse : a) oui ; b) oui ; c) non ; d) les doubles ; e) $7$.",
           micros: ["sym_centrale_reconnaitre", "sym_centrale_defi"],
         },
         {
           titre: "Le parallélogramme caché",
           enonce:
-            "On donne $A(2\\,;\\,2)$, $B(6\\,;\\,3)$ et $C(7\\,;\\,7)$. Le point $O$ est le milieu de $[AC]$.\na) Donne les coordonnées de $O$.\nb) Construis $D$, l'image de $B$ par la symétrie de centre $O$, et donne ses coordonnées.\nc) Quelle est l'image de $A$ ? Déduis-en l'image du segment $[AB]$, puis compare $AB$ et $CD$, et les droites $(AB)$ et $(CD)$.\nd) Quelle est la nature de $ABCD$ ?",
+            "On donne $A(2\\,;\\,2)$, $B(6\\,;\\,3)$ et $C(7\\,;\\,7)$. Le point $O$ est le milieu de $[AC]$.\na) Donne les coordonnées de $O$.\nb) Construis $D$, l'image de $B$ par la symétrie de centre $O$.\nc) Donne les coordonnées de $D$.\nd) Quelle est l'image de $A$ ?\ne) Déduis-en l'image du segment $[AB]$.\nf) Compare les longueurs $AB$ et $CD$.\ng) Compare les droites $(AB)$ et $(CD)$.\nh) Quelle est la nature de $ABCD$ ?",
           reponses: [
             { question: "a)", attendu: "(4,5 ; 4,5)" },
-            { question: "b)", attendu: "(3 ; 6)" },
-            { question: "c) de A", attendu: ["C"] },
-            { question: "d)", attendu: ["parallélogramme", "un parallélogramme"] },
+            { question: "c)", attendu: "(3 ; 6)" },
+            { question: "d)", attendu: ["C"] },
+            { question: "e)", attendu: ["[CD]", "CD", "[DC]", "DC"] },
+            { question: "h)", attendu: ["parallélogramme", "un parallélogramme"] },
           ],
           figure: grille([0, 10], [{ pts: [[2, 2], [6, 3], [7, 7]], ouvert: true }, { pts: [[2, 2], [7, 7]], couleur: GRIS, pointilles: true }], [{ en: [2, 2], nom: "A", vers: "bg" }, { en: [6, 3], nom: "B", vers: "bd" }, { en: [7, 7], nom: "C" }, { en: [4.5, 4.5], nom: "O", vers: "hg" }]),
           correction:
-            "a) De $A$ à $C$ : $5$ à droite et $5$ en haut. La moitié : $2{,}5$ et $2{,}5$. Donc $O(4{,}5\\,;\\,4{,}5)$.\nb) De $B$ à $O$ : $1{,}5$ à gauche et $1{,}5$ en haut. Encore une fois depuis $O$ : $D(3\\,;\\,6)$.\nc) $O$ est le milieu de $[AC]$ : l'image de $A$ est $C$. L'image de $B$ est $D$. Donc l'image du segment $[AB]$ est le segment $[CD]$.\nLa symétrie centrale conserve les longueurs : $CD = AB$. Et l'image d'une droite est une droite parallèle : $(CD)$ est parallèle à $(AB)$.\nd) De même, $[BC]$ a pour image $[DA]$. Les côtés opposés de $ABCD$ sont parallèles deux à deux : $ABCD$ est un parallélogramme, de centre $O$.\n⛔ Le piège au b) : placer $D$ « à l'œil » pour fermer la figure. C'est la symétrie qui le place exactement, et qui prouve la nature.\nRéponse : a) $O(4{,}5\\,;\\,4{,}5)$ ; b) $D(3\\,;\\,6)$ ; c) $C$, puis $[CD]$, avec $CD = AB$ et $(CD)$ parallèle à $(AB)$ ; d) un parallélogramme.",
+            "a) De $A$ à $C$ : $5$ à droite et $5$ en haut. La moitié : $2{,}5$ et $2{,}5$. Donc $O(4{,}5\\,;\\,4{,}5)$.\nb) De $B$ à $O$ : $1{,}5$ à gauche et $1{,}5$ en haut. Je refais ce trajet depuis $O$ et je place $D$.\nc) $D(3\\,;\\,6)$.\nd) $O$ est le milieu de $[AC]$ : l'image de $A$ est $C$.\ne) L'image de $B$ est $D$. Donc l'image du segment $[AB]$ est le segment $[CD]$.\nf) La symétrie centrale conserve les longueurs : $CD = AB$.\ng) L'image d'une droite est une droite parallèle : $(CD)$ est parallèle à $(AB)$.\nh) De même, $[BC]$ a pour image $[DA]$. Les côtés opposés de $ABCD$ sont parallèles deux à deux : $ABCD$ est un parallélogramme, de centre $O$.\n⛔ Le piège au b) : placer $D$ « à l'œil » pour fermer la figure. C'est la symétrie qui le place exactement, et qui prouve la nature.\nRéponse : a) $O(4{,}5\\,;\\,4{,}5)$ ; c) $D(3\\,;\\,6)$ ; d) $C$ ; e) $[CD]$ ; f) $CD = AB$ ; g) $(CD)$ est parallèle à $(AB)$ ; h) un parallélogramme.",
           schema: ecranSeulement(grille([0, 10], [{ pts: [[2, 2], [6, 3], [7, 7]], ouvert: true }, { pts: [[7, 7], [3, 6], [2, 2]], couleur: ORANGE, ouvert: true }, { pts: [[2, 2], [7, 7]], couleur: GRIS, pointilles: true }, { pts: [[6, 3], [3, 6]], couleur: GRIS, pointilles: true }], [{ en: [2, 2], nom: "A", vers: "bg" }, { en: [6, 3], nom: "B", vers: "bd" }, { en: [7, 7], nom: "C" }, { en: [3, 6], nom: "D", couleur: ORANGE, vers: "hg" }, { en: [4.5, 4.5], nom: "O", vers: "droite" }])),
           micros: ["sym_centrale_point", "sym_centrale_propriete", "sym_centrale_defi"],
         },
         {
           titre: "Le logo",
           enonce:
-            "Un logo est formé du triangle $ABC$ et de son image $A'B'C'$ par la symétrie de centre $O$. Sur le quadrillage, un carreau fait $1$ cm.\na) Construis $A'B'C'$ et donne les coordonnées de ses sommets.\nb) Calcule l'aire du triangle $ABC$, puis l'aire totale du logo.\nc) Quelle est la mesure de l'angle $\\widehat{B'A'C'}$ ?\nd) On mesure $OC = 5$ cm. Combien mesure $CC'$ ?",
+            "Un logo est formé du triangle $ABC$ et de son image $A'B'C'$ par la symétrie de centre $O$. Sur le quadrillage, un carreau fait $1$ cm.\na) Construis $A'B'C'$.\nb) Donne les coordonnées des sommets de $A'B'C'$.\nc) Calcule l'aire du triangle $ABC$.\nd) Calcule l'aire totale du logo.\ne) Quelle est la mesure de l'angle $\\widehat{B'A'C'}$ ?\nf) On mesure $OC = 5$ cm. Combien mesure $CC'$ ?",
           reponses: [
-            { question: "a) A'", attendu: "(8 ; 4)" },
-            { question: "a) B'", attendu: "(6 ; 4)" },
-            { question: "a) C'", attendu: "(8 ; 1)" },
-            { question: "b) ABC", attendu: "3" },
-            { question: "b) logo", attendu: "6" },
-            { question: "c)", attendu: "90" },
-            { question: "d)", attendu: "10" },
+            { question: "b) A'", attendu: "(8 ; 4)" },
+            { question: "b) B'", attendu: "(6 ; 4)" },
+            { question: "b) C'", attendu: "(8 ; 1)" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "6" },
+            { question: "e)", attendu: "90" },
+            { question: "f)", attendu: "10" },
           ],
           figure: grille([0, 10], [{ pts: [[2, 6], [4, 6], [2, 9]] }], [{ en: [2, 6], nom: "A", vers: "bg" }, { en: [4, 6], nom: "B", vers: "bd" }, { en: [2, 9], nom: "C", vers: "hd" }, { en: [5, 5], nom: "O", vers: "bd" }]),
           correction:
-            "a) De $A(2\\,;\\,6)$ à $O$ : $3$ à droite et $1$ en bas. Donc $A'(8\\,;\\,4)$.\nDe $B(4\\,;\\,6)$ à $O$ : $1$ à droite et $1$ en bas. Donc $B'(6\\,;\\,4)$.\nDe $C(2\\,;\\,9)$ à $O$ : $3$ à droite et $4$ en bas. Donc $C'(8\\,;\\,1)$.\nb) $ABC$ est rectangle en $A$, avec $AB = 2$ cm et $AC = 3$ cm. C'est la moitié d'un rectangle de $2$ cm sur $3$ cm : son aire est $2 \\times 3 \\div 2 = 3$ cm².\nL'image a la même aire : le logo mesure $3 + 3 = 6$ cm².\nc) L'angle $\\widehat{BAC}$ est droit, et la symétrie centrale conserve les angles : $\\widehat{B'A'C'} = 90°$.\nd) $O$ est le milieu de $[CC']$ : $CC' = 2 \\times 5 = 10$ cm.\n⛔ Le piège au b) : oublier de doubler. Le logo est fait de DEUX triangles de même aire.\nRéponse : a) $A'(8\\,;\\,4)$, $B'(6\\,;\\,4)$ et $C'(8\\,;\\,1)$ ; b) $3$ cm², puis $6$ cm² ; c) $90°$ ; d) $CC' = 10$ cm.",
+            "a) Pour chaque sommet, je lis le trajet jusqu'à $O$ et je le refais depuis $O$. Puis je relie les trois images.\nb) De $A(2\\,;\\,6)$ à $O$ : $3$ à droite et $1$ en bas. Donc $A'(8\\,;\\,4)$.\nDe $B(4\\,;\\,6)$ à $O$ : $1$ à droite et $1$ en bas. Donc $B'(6\\,;\\,4)$.\nDe $C(2\\,;\\,9)$ à $O$ : $3$ à droite et $4$ en bas. Donc $C'(8\\,;\\,1)$.\nc) $ABC$ est rectangle en $A$, avec $AB = 2$ cm et $AC = 3$ cm. C'est la moitié d'un rectangle de $2$ cm sur $3$ cm : son aire est $2 \\times 3 \\div 2 = 3$ cm².\nd) L'image a la même aire : le logo mesure $3 + 3 = 6$ cm².\ne) L'angle $\\widehat{BAC}$ est droit, et la symétrie centrale conserve les angles : $\\widehat{B'A'C'} = 90°$.\nf) $O$ est le milieu de $[CC']$ : $CC' = 2 \\times 5 = 10$ cm.\n⛔ Le piège au d) : oublier de doubler. Le logo est fait de DEUX triangles de même aire.\nRéponse : b) $A'(8\\,;\\,4)$, $B'(6\\,;\\,4)$ et $C'(8\\,;\\,1)$ ; c) $3$ cm² ; d) $6$ cm² ; e) $90°$ ; f) $CC' = 10$ cm.",
           schema: ecranSeulement(grille([0, 10], [{ pts: [[2, 6], [4, 6], [2, 9]] }, { pts: [[8, 4], [6, 4], [8, 1]], couleur: ORANGE }, { pts: [[2, 9], [8, 1]], couleur: GRIS, pointilles: true }], [{ en: [2, 6], nom: "A", vers: "bg" }, { en: [4, 6], nom: "B", vers: "bd" }, { en: [2, 9], nom: "C", vers: "hd" }, { en: [5, 5], nom: "O", vers: "droite" }, { en: [8, 4], nom: "A'", couleur: ORANGE, vers: "hd" }, { en: [6, 4], nom: "B'", couleur: ORANGE, vers: "bd" }, { en: [8, 1], nom: "C'", couleur: ORANGE, vers: "bd" }])),
           micros: ["sym_centrale_figure", "sym_centrale_propriete", "sym_centrale_defi"],
         },

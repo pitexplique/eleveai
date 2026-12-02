@@ -273,9 +273,9 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
         },
         {
           enonce:
-            "Sur le diagramme circulaire du budget mensuel d'un étudiant, le secteur « Logement » mesure $144°$ et le secteur « Courses » $90°$. Son budget est de $800$ € par mois.\na) Quelle part du budget va au logement ? aux courses ?\nb) Combien d'euros cela représente-t-il ?",
+            "Sur le diagramme circulaire du budget mensuel d'un étudiant, le secteur « Logement » mesure $144°$ et le secteur « Courses » $90°$. Son budget est de $800$ € par mois.\na) Quelle part du budget va au logement ?\nb) Quelle part du budget va aux courses ?\nc) Combien d'euros ces deux parts représentent-elles ?",
           correction:
-            "a) Le tour complet, $360°$, c'est $100$ % du budget.\nLogement : $\\dfrac{144}{360} = 0{,}4$, soit $40$ %. Courses : $\\dfrac{90}{360} = 0{,}25$, soit $25$ %.\nb) Logement : $0{,}4 \\times 800 = 320$ €. Courses : $0{,}25 \\times 800 = 200$ €.\n⭐ Un angle droit, $90°$, c'est toujours un quart du disque.",
+            "a) Le tour complet, $360°$, c'est $100$ % du budget.\nLogement : $\\dfrac{144}{360} = 0{,}4$, soit $40$ %.\nb) Courses : $\\dfrac{90}{360} = 0{,}25$, soit $25$ %.\nc) Logement : $0{,}4 \\times 800 = 320$ €. Courses : $0{,}25 \\times 800 = 200$ €.\n⭐ Un angle droit, $90°$, c'est toujours un quart du disque.",
           schema: ecranSeulement(
             diagramme("camembert", [
               { label: "Logement", value: 40 },
@@ -285,16 +285,16 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
             ]),
           ),
           reponses: [
-            { question: "a) logement", attendu: "40 %" },
-            { question: "a) courses", attendu: "25 %" },
-            { question: "b) logement", attendu: "320 €" },
-            { question: "b) courses", attendu: "200 €" },
+            { question: "a)", attendu: "40 %" },
+            { question: "b)", attendu: "25 %" },
+            { question: "c) logement", attendu: "320 €" },
+            { question: "c) courses", attendu: "200 €" },
           ],
           micros: ["info_rep_circulaire"],
         },
         {
           enonce:
-            "Ce diagramme semi-circulaire représente les $200$ sièges d'une assemblée régionale (modèle), répartis entre quatre groupes.\na) Quelle part des sièges a le groupe $A$ ?\nb) Quel angle mesure son secteur ? Et celui du groupe $D$ ?",
+            "Ce diagramme semi-circulaire représente les $200$ sièges d'une assemblée régionale (modèle), répartis entre quatre groupes.\na) Quelle part des sièges a le groupe $A$ ?\nb) Quel angle mesure le secteur du groupe $A$ ?\nc) Quel angle mesure le secteur du groupe $D$ ?",
           figure: demiCercle([
             { label: "Groupe A", value: 90 },
             { label: "Groupe B", value: 60 },
@@ -302,11 +302,11 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
             { label: "Groupe D", value: 20 },
           ]),
           correction:
-            "a) $\\dfrac{90}{200} = 0{,}45$ : $45$ % des sièges.\nb) Sur un DEMI-disque, $100$ % valent $180°$, donc $1$ % vaut $1{,}8°$.\nGroupe $A$ : $45 \\times 1{,}8 = 81°$.\nGroupe $D$ : $\\dfrac{20}{200} = 10$ %, soit $10 \\times 1{,}8 = 18°$.\n⚠️ Avec $3{,}6°$, on trouverait $162°$ : c'est l'angle d'un disque ENTIER.",
+            "a) $\\dfrac{90}{200} = 0{,}45$ : $45$ % des sièges.\nb) Sur un DEMI-disque, $100$ % valent $180°$, donc $1$ % vaut $1{,}8°$.\nGroupe $A$ : $45 \\times 1{,}8 = 81°$.\nc) Groupe $D$ : $\\dfrac{20}{200} = 10$ %, soit $10 \\times 1{,}8 = 18°$.\n⚠️ Avec $3{,}6°$, on trouverait $162°$ : c'est l'angle d'un disque ENTIER.",
           reponses: [
             { question: "a)", attendu: "45 %" },
-            { question: "b) groupe A", attendu: "81°" },
-            { question: "b) groupe D", attendu: "18°" },
+            { question: "b)", attendu: "81°" },
+            { question: "c)", attendu: "18°" },
           ],
           micros: ["info_rep_circulaire"],
         },
@@ -432,7 +432,7 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
         {
           titre: "L'électricité d'un pays",
           enonce:
-            "Le diagramme donne la répartition de la production d'électricité d'un pays (modèle) en $2000$ et en $2020$. La production totale était de $400$ TWh en $2000$ et de $500$ TWh en $2020$.\na) Quelle part de l'électricité était renouvelable en $2000$ ? en $2020$ ?\nb) Calculer la production renouvelable, en TWh, à chaque date.\nc) La part du nucléaire n'a pas changé. Sa production non plus ?\nd) Commenter.",
+            "Le diagramme donne la répartition de la production d'électricité d'un pays (modèle) en $2000$ et en $2020$. La production totale était de $400$ TWh en $2000$ et de $500$ TWh en $2020$.\na) Quelle part de l'électricité était renouvelable en $2000$ ?\nb) Quelle part de l'électricité était renouvelable en $2020$ ?\nc) Calculer la production renouvelable, en TWh, à chaque date.\nd) La part du nucléaire n'a pas changé. Sa production non plus ?\ne) Commenter.",
           figure: barresCroisees(
             ["2000", "2020"],
             [
@@ -444,22 +444,22 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
             " %",
           ),
           correction:
-            "a) $10$ % en $2000$, $20$ % en $2020$ : la part a doublé.\nb) $2000$ : $0{,}1 \\times 400 = 40$ TWh. $2020$ : $0{,}2 \\times 500 = 100$ TWh.\nLa production renouvelable a été multipliée par $\\dfrac{100}{40} = 2{,}5$.\nc) Non : $0{,}4 \\times 400 = 160$ TWh, puis $0{,}4 \\times 500 = 200$ TWh. Même part, mais d'un total plus grand.\nd) La part du renouvelable double, et sa production fait plus que doubler, car la production totale a augmenté.\n⚠️ Un diagramme à $100$ % cache le total : il faut le connaître pour parler de quantités.",
+            "a) $10$ % en $2000$.\nb) $20$ % en $2020$ : la part a doublé.\nc) $2000$ : $0{,}1 \\times 400 = 40$ TWh. $2020$ : $0{,}2 \\times 500 = 100$ TWh.\nLa production renouvelable a été multipliée par $\\dfrac{100}{40} = 2{,}5$.\nd) Non : $0{,}4 \\times 400 = 160$ TWh, puis $0{,}4 \\times 500 = 200$ TWh. Même part, mais d'un total plus grand.\ne) La part du renouvelable double, et sa production fait plus que doubler, car la production totale a augmenté.\n⚠️ Un diagramme à $100$ % cache le total : il faut le connaître pour parler de quantités.",
           reponses: [
-            { question: "a) 2000", attendu: "10 %" },
-            { question: "a) 2020", attendu: "20 %" },
-            { question: "b) 2000", attendu: "40" },
-            { question: "b) 2020", attendu: "100" },
-            { question: "c)", attendu: ["non","faux"] },
+            { question: "a)", attendu: "10 %" },
+            { question: "b)", attendu: "20 %" },
+            { question: "c) 2000", attendu: "40" },
+            { question: "c) 2020", attendu: "100" },
+            { question: "d)", attendu: ["non","faux"] },
           ],
           micros: ["info_rep_barres", "info_rep_commenter"],
         },
         {
           titre: "L'énergie d'une maison",
           enonce:
-            "Une maison consomme $15\\,000$ kWh d'énergie par an (modèle) : $7\\,500$ kWh pour le chauffage, $3\\,000$ kWh pour l'eau chaude, et le reste pour les autres usages électriques (éclairage, appareils…).\na) Quelle représentation montre le mieux comment se partage cette énergie ?\nb) Calculer la part de chaque usage, puis l'angle de son secteur.",
+            "Une maison consomme $15\\,000$ kWh d'énergie par an (modèle) : $7\\,500$ kWh pour le chauffage, $3\\,000$ kWh pour l'eau chaude, et le reste pour les autres usages électriques (éclairage, appareils…).\na) Quelle représentation montre le mieux comment se partage cette énergie ?\nb) Calculer la part de chaque usage.\nc) Calculer l'angle du secteur de chaque usage.",
           correction:
-            "a) Un diagramme circulaire : un tout ($15\\,000$ kWh) partagé en trois usages.\nb) Autres usages : $15\\,000 - 7\\,500 - 3\\,000 = 4\\,500$ kWh.\nChauffage : $\\dfrac{7\\,500}{15\\,000} = 0{,}5$, soit $50$ %, et $0{,}5 \\times 360 = 180°$.\nEau chaude : $\\dfrac{3\\,000}{15\\,000} = 0{,}2$, soit $20$ %, et $0{,}2 \\times 360 = 72°$.\nAutres : $\\dfrac{4\\,500}{15\\,000} = 0{,}3$, soit $30$ %, et $0{,}3 \\times 360 = 108°$.\n✔️ $180 + 72 + 108 = 360°$.\n⭐ Le chauffage prend la moitié du disque : c'est là qu'une meilleure isolation économise le plus.",
+            "a) Un diagramme circulaire : un tout ($15\\,000$ kWh) partagé en trois usages.\nb) Autres usages : $15\\,000 - 7\\,500 - 3\\,000 = 4\\,500$ kWh.\nChauffage : $\\dfrac{7\\,500}{15\\,000} = 0{,}5$, soit $50$ %.\nEau chaude : $\\dfrac{3\\,000}{15\\,000} = 0{,}2$, soit $20$ %.\nAutres : $\\dfrac{4\\,500}{15\\,000} = 0{,}3$, soit $30$ %.\nc) Chauffage : $0{,}5 \\times 360 = 180°$. Eau chaude : $0{,}2 \\times 360 = 72°$. Autres : $0{,}3 \\times 360 = 108°$.\n✔️ $180 + 72 + 108 = 360°$.\n⭐ Le chauffage prend la moitié du disque : c'est là qu'une meilleure isolation économise le plus.",
           schema: ecranSeulement(
             diagramme("camembert", [
               { label: "Chauffage", value: 50 },
@@ -470,18 +470,18 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
           reponses: [
             { question: "a)", attendu: ["circulaire","diagramme circulaire","camembert"] },
             { question: "b) chauffage", attendu: "50 %" },
-            { question: "b) chauffage (angle)", attendu: "180°" },
             { question: "b) eau chaude", attendu: "20 %" },
-            { question: "b) eau chaude (angle)", attendu: "72°" },
             { question: "b) autres", attendu: "30 %" },
-            { question: "b) autres (angle)", attendu: "108°" },
+            { question: "c) chauffage", attendu: "180°" },
+            { question: "c) eau chaude", attendu: "72°" },
+            { question: "c) autres", attendu: "108°" },
           ],
           micros: ["info_rep_circulaire", "info_rep_choisir"],
         },
         {
           titre: "Venir au lycée",
           enonce:
-            "Le diagramme donne, en EFFECTIFS, le moyen de transport des élèves de deux lycées : un lycée urbain de $600$ élèves, un lycée rural de $200$ élèves (modèle).\na) Combien d'élèves du lycée rural viennent en bus ?\nb) Un élève affirme : « Le bus est plus utilisé au lycée urbain. » Est-ce vrai en effectif ? en proportion ?\nc) Quelle représentation aurait mieux permis de comparer les deux lycées ?",
+            "Le diagramme donne, en EFFECTIFS, le moyen de transport des élèves de deux lycées : un lycée urbain de $600$ élèves, un lycée rural de $200$ élèves (modèle).\na) Combien d'élèves du lycée rural viennent en bus ?\nb) Un élève affirme : « Le bus est plus utilisé au lycée urbain. » Est-ce vrai en effectif ?\nc) Cette affirmation est-elle vraie en proportion ?\nd) Quelle représentation aurait mieux permis de comparer les deux lycées ?",
           figure: barresCroisees(
             ["Urbain", "Rural"],
             [
@@ -491,7 +491,7 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
             ],
           ),
           correction:
-            "a) Barre bleue du groupe « Rural » : $140$ élèves.\nb) En effectif, oui : $300 > 140$.\nEn proportion, non : urbain $\\dfrac{300}{600} = 0{,}5$, soit $50$ % ; rural $\\dfrac{140}{200} = 0{,}7$, soit $70$ %.\nAu lycée rural, le bus est proportionnellement le plus utilisé.\nc) Des barres empilées à $100$ % : urbain $50$ / $30$ / $20$ %, rural $70$ / $5$ / $25$ %.\n⚠️ Des barres en effectifs favorisent toujours le plus gros groupe.",
+            "a) Barre bleue du groupe « Rural » : $140$ élèves.\nb) En effectif, oui : $300 > 140$.\nc) En proportion, non : urbain $\\dfrac{300}{600} = 0{,}5$, soit $50$ % ; rural $\\dfrac{140}{200} = 0{,}7$, soit $70$ %.\nAu lycée rural, le bus est proportionnellement le plus utilisé.\nd) Des barres empilées à $100$ % : urbain $50$ / $30$ / $20$ %, rural $70$ / $5$ / $25$ %.\n⚠️ Des barres en effectifs favorisent toujours le plus gros groupe.",
           schema: ecranSeulement(
             barresCroisees(
               ["Urbain", "Rural"],
@@ -506,9 +506,9 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
           ),
           reponses: [
             { question: "a)", attendu: "140" },
-            { question: "b) en effectif", attendu: ["oui","vrai"] },
-            { question: "b) en proportion", attendu: ["non","faux"] },
-            { question: "c)", attendu: ["barres empilées à 100 %","barres empilées","diagramme en barres empilées à 100 %","empilées à 100 %"] },
+            { question: "b)", attendu: ["oui","vrai"] },
+            { question: "c)", attendu: ["non","faux"] },
+            { question: "d)", attendu: ["barres empilées à 100 %","barres empilées","diagramme en barres empilées à 100 %","empilées à 100 %"] },
           ],
           micros: ["info_rep_choisir", "info_rep_commenter", "info_rep_barres"],
         },
@@ -535,7 +535,7 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
         {
           titre: "Les vélos électriques",
           enonce:
-            "Un magasin a vendu des vélos électriques et classiques. Les ventes sont données en CENTAINES de vélos (modèle).\na) Combien de vélos le magasin a-t-il vendus en $2024$ ?\nb) Quelle part des ventes étaient des vélos électriques en $2022$ ? en $2024$ ?\nc) Commenter l'évolution.",
+            "Un magasin a vendu des vélos électriques et classiques. Les ventes sont données en CENTAINES de vélos (modèle).\na) Combien de vélos le magasin a-t-il vendus en $2024$ ?\nb) Quelle part des ventes étaient des vélos électriques en $2022$ ?\nc) Quelle part des ventes étaient des vélos électriques en $2024$ ?\nd) Commenter l'évolution.",
           figure: barresCroisees(
             ["2022", "2023", "2024"],
             [
@@ -545,20 +545,20 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
             "empilees",
           ),
           correction:
-            "a) La barre de $2024$ : $6 + 4 = 10$ centaines, soit $1\\,000$ vélos.\nb) $2022$ : $\\dfrac{2}{8} = 0{,}25$, soit $25$ %. $2024$ : $\\dfrac{6}{10} = 0{,}6$, soit $60$ %.\nc) Les ventes totales augmentent : $800$, $900$, puis $1\\,000$ vélos.\nLes ventes d'électriques triplent ($200$ puis $600$), celles des classiques baissent ($600$ puis $400$).\nEn $2024$, plus de la moitié des vélos vendus sont électriques.\n⭐ Ces barres empilées ne sont PAS à $100$ % : leur hauteur montre aussi le total.",
+            "a) La barre de $2024$ : $6 + 4 = 10$ centaines, soit $1\\,000$ vélos.\nb) $2022$ : $\\dfrac{2}{8} = 0{,}25$, soit $25$ %.\nc) $2024$ : $\\dfrac{6}{10} = 0{,}6$, soit $60$ %.\nd) Les ventes totales augmentent : $800$, $900$, puis $1\\,000$ vélos.\nLes ventes d'électriques triplent ($200$ puis $600$), celles des classiques baissent ($600$ puis $400$).\nEn $2024$, plus de la moitié des vélos vendus sont électriques.\n⭐ Ces barres empilées ne sont PAS à $100$ % : leur hauteur montre aussi le total.",
           reponses: [
             { question: "a)", attendu: ["1000","10 centaines"] },
-            { question: "b) 2022", attendu: "25 %" },
-            { question: "b) 2024", attendu: "60 %" },
+            { question: "b)", attendu: "25 %" },
+            { question: "c)", attendu: "60 %" },
           ],
           micros: ["info_rep_barres", "info_rep_commenter"],
         },
         {
           titre: "Le camembert impossible",
           enonce:
-            "Dans une classe, $40$ % des élèves font du football, $35$ % de la natation et $50$ % du vélo. Un élève veut représenter ces données par un diagramme circulaire.\na) Additionner les trois pourcentages. Que remarque-t-on ?\nb) Pourquoi le diagramme circulaire est-il impossible ? Que choisir à la place ?",
+            "Dans une classe, $40$ % des élèves font du football, $35$ % de la natation et $50$ % du vélo. Un élève veut représenter ces données par un diagramme circulaire.\na) Additionner les trois pourcentages. Que remarque-t-on ?\nb) Pourquoi le diagramme circulaire est-il impossible ?\nc) Quel diagramme choisir à la place ?",
           correction:
-            "a) $40 + 35 + 50 = 125$ %. On dépasse $100$ %.\nb) Un élève peut pratiquer plusieurs sports : il est compté plusieurs fois. Les trois pourcentages ne sont pas les parts d'un même tout.\nOr un diagramme circulaire partage UN tout : ses parts font toujours $100$ %.\nOn choisit un diagramme en barres : une barre par sport, chacune lue séparément.\n⛔ Un diagramme circulaire exige des catégories qui ne se chevauchent pas, et qui font le tout.",
+            "a) $40 + 35 + 50 = 125$ %. On dépasse $100$ %.\nb) Un élève peut pratiquer plusieurs sports : il est compté plusieurs fois. Les trois pourcentages ne sont pas les parts d'un même tout.\nOr un diagramme circulaire partage UN tout : ses parts font toujours $100$ %.\nc) On choisit un diagramme en barres : une barre par sport, chacune lue séparément.\n⛔ Un diagramme circulaire exige des catégories qui ne se chevauchent pas, et qui font le tout.",
           schema: ecranSeulement(
             diagramme("barres", [
               { label: "Football", value: 40 },
@@ -612,9 +612,9 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
         {
           titre: "Le mix électrique de deux pays",
           enonce:
-            "Deux pays imaginaires produisent leur électricité ainsi (modèle).\nPays $A$ : $500$ TWh en tout, dont $100$ TWh renouvelables, $350$ TWh nucléaires, $50$ TWh fossiles.\nPays $B$ : $600$ TWh en tout, dont $240$ TWh renouvelables, $60$ TWh nucléaires, $300$ TWh fossiles.\na) Quelle représentation choisir pour comparer la RÉPARTITION de leur production ?\nb) Calculer les pourcentages, et construire cette représentation.\nc) Quel pays produit le plus d'électricité renouvelable, en TWh ? en part ?\nd) Quel pays dépend le plus des énergies fossiles ?",
+            "Deux pays imaginaires produisent leur électricité ainsi (modèle).\nPays $A$ : $500$ TWh en tout, dont $100$ TWh renouvelables, $350$ TWh nucléaires, $50$ TWh fossiles.\nPays $B$ : $600$ TWh en tout, dont $240$ TWh renouvelables, $60$ TWh nucléaires, $300$ TWh fossiles.\na) Quelle représentation choisir pour comparer la RÉPARTITION de leur production ?\nb) Calculer les pourcentages de chaque source, pour chaque pays.\nc) Construire cette représentation.\nd) Quel pays produit le plus d'électricité renouvelable, en TWh ?\ne) Quel pays a la plus grande part d'électricité renouvelable ?\nf) Quel pays dépend le plus des énergies fossiles ?",
           correction:
-            "a) Deux barres empilées à $100$ % : les deux totaux sont différents, on compare des répartitions.\nb) Pays $A$ : $\\dfrac{100}{500} = 0{,}2$ ; $\\dfrac{350}{500} = 0{,}7$ ; $\\dfrac{50}{500} = 0{,}1$. Soit $20$ %, $70$ %, $10$ %.\nPays $B$ : $\\dfrac{240}{600} = 0{,}4$ ; $\\dfrac{60}{600} = 0{,}1$ ; $\\dfrac{300}{600} = 0{,}5$. Soit $40$ %, $10$ %, $50$ %.\nc) Le pays $B$, dans les deux sens : $240$ TWh contre $100$, et $40$ % contre $20$ %.\nd) Le pays $B$ : la moitié de son électricité ($50$ %, $300$ TWh) vient des fossiles, contre $10$ % pour $A$.\n⭐ Le pays $B$ est à la fois le plus « vert » et le plus « fossile » : c'est le nucléaire qui fait la différence.",
+            "a) Deux barres empilées à $100$ % : les deux totaux sont différents, on compare des répartitions.\nb) Pays $A$ : $\\dfrac{100}{500} = 0{,}2$ ; $\\dfrac{350}{500} = 0{,}7$ ; $\\dfrac{50}{500} = 0{,}1$. Soit $20$ %, $70$ %, $10$ %.\nPays $B$ : $\\dfrac{240}{600} = 0{,}4$ ; $\\dfrac{60}{600} = 0{,}1$ ; $\\dfrac{300}{600} = 0{,}5$. Soit $40$ %, $10$ %, $50$ %.\nc) Deux barres de même hauteur ($100$ %), chacune découpée selon ces pourcentages : voir le dessin.\nd) Le pays $B$ : $240$ TWh contre $100$.\ne) Encore le pays $B$ : $40$ % contre $20$ %.\nf) Le pays $B$ : la moitié de son électricité ($50$ %, $300$ TWh) vient des fossiles, contre $10$ % pour $A$.\n⭐ Le pays $B$ est à la fois le plus « vert » et le plus « fossile » : c'est le nucléaire qui fait la différence.",
           schema: barresCroisees(
             ["Pays A", "Pays B"],
             [
@@ -629,8 +629,9 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
             { question: "a)", attendu: ["barres empilées à 100 %","barres empilées","diagramme en barres empilées à 100 %","empilées à 100 %"] },
             { question: "b) pays A (renouv. ; nucl. ; fossiles)", attendu: "20 % ; 70 % ; 10 %", ordre: true },
             { question: "b) pays B (renouv. ; nucl. ; fossiles)", attendu: "40 % ; 10 % ; 50 %", ordre: true },
-            { question: "c)", attendu: ["B","pays B"] },
             { question: "d)", attendu: ["B","pays B"] },
+            { question: "e)", attendu: ["B","pays B"] },
+            { question: "f)", attendu: ["B","pays B"] },
           ],
           micros: ["info_rep_choisir", "info_rep_barres", "info_rep_commenter"],
         },
@@ -692,9 +693,9 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
         {
           titre: "L'hémicycle",
           enonce:
-            "Une assemblée de $300$ sièges (modèle) compte quatre groupes : $A$ a $120$ sièges, $B$ en a $90$, $C$ $60$ et $D$ $30$.\na) Calculer la part de chaque groupe, puis l'angle de son secteur dans un diagramme semi-circulaire.\nb) Une loi est votée à la majorité absolue : au moins $151$ voix. Quelles alliances de DEUX groupes peuvent la voter ?\nc) Un journaliste écrit : « $A$ et $D$ ensemble ont la moitié des sièges, ils font voter ce qu'ils veulent. » Qu'en penser ?",
+            "Une assemblée de $300$ sièges (modèle) compte quatre groupes : $A$ a $120$ sièges, $B$ en a $90$, $C$ $60$ et $D$ $30$.\na) Calculer la part de chaque groupe.\nb) Calculer l'angle du secteur de chaque groupe dans un diagramme semi-circulaire.\nc) Une loi est votée à la majorité absolue : au moins $151$ voix. Quelles alliances de DEUX groupes peuvent la voter ?\nd) Un journaliste écrit : « $A$ et $D$ ensemble ont la moitié des sièges, ils font voter ce qu'ils veulent. » Qu'en penser ?",
           correction:
-            "a) $A$ : $\\dfrac{120}{300} = 0{,}4$, soit $40$ %, et $40 \\times 1{,}8 = 72°$.\n$B$ : $30$ %, soit $54°$. $C$ : $20$ %, soit $36°$. $D$ : $10$ %, soit $18°$.\n✔️ $72 + 54 + 36 + 18 = 180°$.\nb) $A + B = 210$ et $A + C = 180$ : ces deux alliances ont la majorité.\n$A + D = 150$ et $B + C = 150$ : c'est la moitié, pas la majorité. $B + D = 120$ et $C + D = 90$ : non plus.\nc) Il a tort : $150$ voix sur $300$, c'est exactement la moitié. La majorité absolue demande au moins $151$ voix.\n⭐ Sur un hémicycle, la majorité se voit : il faut dépasser la verticale du milieu, à $90°$.",
+            "a) $A$ : $\\dfrac{120}{300} = 0{,}4$, soit $40$ %. $B$ : $30$ %. $C$ : $20$ %. $D$ : $10$ %.\nb) Un demi-disque fait $180°$, donc $1$ % vaut $1{,}8°$. $A$ : $40 \\times 1{,}8 = 72°$. $B$ : $54°$. $C$ : $36°$. $D$ : $18°$.\n✔️ $72 + 54 + 36 + 18 = 180°$.\nc) $A + B = 210$ et $A + C = 180$ : ces deux alliances ont la majorité.\n$A + D = 150$ et $B + C = 150$ : c'est la moitié, pas la majorité. $B + D = 120$ et $C + D = 90$ : non plus.\nd) Il a tort : $150$ voix sur $300$, c'est exactement la moitié. La majorité absolue demande au moins $151$ voix.\n⭐ Sur un hémicycle, la majorité se voit : il faut dépasser la verticale du milieu, à $90°$.",
           schema: ecranSeulement(
             demiCercle([
               { label: "Groupe A", value: 120 },
@@ -705,8 +706,8 @@ export const exercicesInfoRepresentationsCroiseesPremiere: FicheExercicesData = 
           ),
           reponses: [
             { question: "a) parts (A ; B ; C ; D)", attendu: "40 % ; 30 % ; 20 % ; 10 %", ordre: true },
-            { question: "a) angles (A ; B ; C ; D)", attendu: "72 ; 54 ; 36 ; 18", ordre: true },
-            { question: "b)", attendu: ["A+B ; A+C","AB ; AC"] },
+            { question: "b) angles (A ; B ; C ; D)", attendu: "72 ; 54 ; 36 ; 18", ordre: true },
+            { question: "c)", attendu: ["A+B ; A+C","AB ; AC"] },
           ],
           micros: ["info_rep_circulaire", "info_rep_commenter"],
         },

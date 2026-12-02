@@ -77,15 +77,15 @@ export const exercicesFractionMixteCm2: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Pour la fête, Yanis coupe des pizzas en 4 parts égales. Les invités mangent les parts bleues.\na) Combien de quarts de pizza sont mangés ?\nb) Combien de pizzas entières ? Combien de quarts en plus ?\nc) Complète : $\\dfrac{7}{4} = 1 + \\dfrac{\\ldots}{4}$.",
+          enonce: "Pour la fête, Yanis coupe des pizzas en 4 parts égales. Les invités mangent les parts bleues.\na) Combien de quarts de pizza sont mangés ?\nb) Combien de pizzas entières sont mangées ?\nc) Combien de quarts sont mangés en plus ?\nd) Complète : $\\dfrac{7}{4} = 1 + \\dfrac{\\ldots}{4}$.",
           figure: deuxDisques([4, 4], [3, 4], false),
           correction:
-            "a) Je compte les parts bleues : 4 dans la première pizza, 3 dans la deuxième. 4 + 3 = 7 quarts : $\\dfrac{7}{4}$.\nb) 4 quarts font une pizza entière : $\\dfrac{4}{4} = 1$. Il reste 3 quarts en plus.\nc) $\\dfrac{7}{4} = 1 + \\dfrac{3}{4}$.\n⛔ Le piège : croire qu'une fraction est toujours plus petite que 1. $\\dfrac{7}{4}$, c'est plus d'une pizza !\nRéponse : a) 7 quarts ; b) 1 pizza et 3 quarts ; c) $\\dfrac{7}{4} = 1 + \\dfrac{3}{4}$.",
+            "a) Je compte les parts bleues : 4 dans la première pizza, 3 dans la deuxième. 4 + 3 = 7 quarts : $\\dfrac{7}{4}$.\nb) 4 quarts font une pizza entière : $\\dfrac{4}{4} = 1$.\nc) Il reste 3 quarts en plus.\nd) $\\dfrac{7}{4} = 1 + \\dfrac{3}{4}$.\n⛔ Le piège : croire qu'une fraction est toujours plus petite que 1. $\\dfrac{7}{4}$, c'est plus d'une pizza !\nRéponse : a) 7 quarts ; b) 1 pizza ; c) 3 quarts ; d) $\\dfrac{7}{4} = 1 + \\dfrac{3}{4}$.",
           reponses: [
             { question: "a)", attendu: "7" },
-            { question: "b) pizzas", attendu: "1" },
-            { question: "b) quarts", attendu: "3" },
+            { question: "b)", attendu: "1" },
             { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "3" },
           ],
           micros: ["fraction_mixte_ecrire"],
         },
@@ -402,16 +402,16 @@ export const exercicesFractionMixteCm2: FicheExercicesData = {
         },
         {
           titre: "Les rubans de la couturière",
-          enonce: "Zoé, couturière, a $3 + \\dfrac{2}{5}$ mètres de ruban. Elle le coupe en morceaux de $\\dfrac{1}{5}$ de mètre.\na) Combien de morceaux obtient-elle ?\nb) Écris la longueur du ruban avec une seule fraction.\nc) Elle coud 12 morceaux sur une robe. Écris cette longueur « entier + fraction ».\nd) Combien de morceaux lui restent ? Quelle longueur cela fait-il ?",
+          enonce: "Zoé, couturière, a $3 + \\dfrac{2}{5}$ mètres de ruban. Elle le coupe en morceaux de $\\dfrac{1}{5}$ de mètre.\na) Combien de morceaux obtient-elle ?\nb) Écris la longueur du ruban avec une seule fraction.\nc) Elle coud 12 morceaux sur une robe. Écris cette longueur « entier + fraction ».\nd) Combien de morceaux lui restent ?\ne) Quelle longueur de ruban lui reste-t-il ?",
           figure: barres([{ d: 5, label: "ruban", parts: [17], fois: 4 }]),
           correction:
-            "a) 1 mètre = 5 morceaux. 3 mètres = 3 × 5 = 15 morceaux. Et 2 de plus : 15 + 2 = 17 morceaux.\nb) $3 + \\dfrac{2}{5} = \\dfrac{17}{5}$ mètres.\nc) 12 morceaux : $\\dfrac{12}{5}$ m. Et 2 × 5 = 10 : $\\dfrac{12}{5} = \\dfrac{10}{5} + \\dfrac{2}{5} = 2 + \\dfrac{2}{5}$ m.\nd) 17 − 12 = 5 morceaux. $\\dfrac{5}{5} = 1$ : il reste 1 mètre.\n⛔ Le piège du a) : répondre 5 morceaux (3 + 2). Chaque mètre entier donne 5 morceaux.\nRéponse : a) 17 ; b) $\\dfrac{17}{5}$ ; c) $2 + \\dfrac{2}{5}$ m ; d) 5 morceaux, 1 mètre.",
+            "a) 1 mètre = 5 morceaux. 3 mètres = 3 × 5 = 15 morceaux. Et 2 de plus : 15 + 2 = 17 morceaux.\nb) $3 + \\dfrac{2}{5} = \\dfrac{17}{5}$ mètres.\nc) 12 morceaux : $\\dfrac{12}{5}$ m. Et 2 × 5 = 10 : $\\dfrac{12}{5} = \\dfrac{10}{5} + \\dfrac{2}{5} = 2 + \\dfrac{2}{5}$ m.\nd) 17 − 12 = 5 morceaux.\ne) $\\dfrac{5}{5} = 1$ : il reste 1 mètre.\n⛔ Le piège du a) : répondre 5 morceaux (3 + 2). Chaque mètre entier donne 5 morceaux.\nRéponse : a) 17 ; b) $\\dfrac{17}{5}$ ; c) $2 + \\dfrac{2}{5}$ m ; d) 5 morceaux ; e) 1 mètre.",
           reponses: [
             { question: "a)", attendu: "17" },
             { question: "b)", attendu: "17/5", exact: true },
             { question: "c)", attendu: "2+2/5", exact: true },
-            { question: "d) morceaux", attendu: "5" },
-            { question: "d) mètres", attendu: "1" },
+            { question: "d)", attendu: "5" },
+            { question: "e)", attendu: "1" },
           ],
           micros: ["fraction_mixte_regrouper", "fraction_mixte_ecrire"],
         },

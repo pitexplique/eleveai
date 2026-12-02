@@ -233,13 +233,14 @@ export const exercicesPropProportionnalite6e: FicheExercicesData = {
           micros: ["prop_table"],
         },
         {
-          enonce: "$3$ paquets de biscuits contiennent $24$ biscuits. Tous les paquets sont pareils.\na) Calcule le coefficient qui fait passer des paquets aux biscuits. Que veut dire ce nombre ?\nb) Combien de biscuits dans $5$ paquets ? Dans $7$ paquets ?",
+          enonce: "$3$ paquets de biscuits contiennent $24$ biscuits. Tous les paquets sont pareils.\na) Calcule le coefficient qui fait passer des paquets aux biscuits.\nb) Que veut dire ce coefficient ?\nc) Combien de biscuits y a-t-il dans $5$ paquets ?\nd) Combien de biscuits y a-t-il dans $7$ paquets ?",
           reponses: [
             { question: "a)", attendu: "8" },
-            { question: "b)", attendu: "40 ; 56" },
+            { question: "c)", attendu: "40" },
+            { question: "d)", attendu: "56" },
           ],
           correction:
-            "a) Je divise les biscuits par les paquets : $24 \\div 3 = 8$.\nLe coefficient est $8$ : il y a $8$ biscuits dans UN paquet.\nb) Je multiplie par $8$ : $5 \\times 8 = 40$ et $7 \\times 8 = 56$.\n⛔ Le piège : diviser dans l'autre sens, $3 \\div 24$. Je cherche des biscuits PAR paquet : les biscuits sont en premier.\nRéponse : le coefficient est $8$ ; $40$ biscuits et $56$ biscuits.",
+            "a) Je divise les biscuits par les paquets : $24 \\div 3 = 8$. Le coefficient est $8$.\nb) Il y a $8$ biscuits dans UN paquet.\nc) Je multiplie par $8$ : $5 \\times 8 = 40$.\nd) Je multiplie par $8$ : $7 \\times 8 = 56$.\n⛔ Le piège : diviser dans l'autre sens, $3 \\div 24$. Je cherche des biscuits PAR paquet : les biscuits sont en premier.\nRéponse : a) le coefficient est $8$ ; b) $8$ biscuits dans un paquet ; c) $40$ biscuits ; d) $56$ biscuits.",
           schema: ecranSeulement(tableauCoef(["Paquets", "Biscuits"], ["3", "5", "7"], ["24", "!40", "!56"], "8")),
           micros: ["prop_coeff"],
         },
@@ -300,11 +301,11 @@ export const exercicesPropProportionnalite6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Pour louer un vélo, il y a deux tarifs.\nTarif A : $4$ € par heure.\nTarif B : $5$ € pour le casque, puis $3$ € par heure.\na) Complète le tableau.\nb) Quel tarif est proportionnel à la durée ?\nc) Quel tarif choisir pour $4$ h ? Pour $6$ h ?",
+          enonce: "Pour louer un vélo, il y a deux tarifs.\nTarif A : $4$ € par heure.\nTarif B : $5$ € pour le casque, puis $3$ € par heure.\na) Complète le tableau.\nb) Quel tarif est proportionnel à la durée ?\nc) Quel tarif choisir pour $4$ h ?\nd) Quel tarif choisir pour $6$ h ?",
           reponses: [
             { question: "b)", attendu: ["A", "tarif A", "le tarif A"] },
-            { question: "c) 4 h", attendu: ["A", "tarif A", "le tarif A"] },
-            { question: "c) 6 h", attendu: ["B", "tarif B", "le tarif B"] },
+            { question: "c)", attendu: ["A", "tarif A", "le tarif A"] },
+            { question: "d)", attendu: ["B", "tarif B", "le tarif B"] },
           ],
           figure: table(["Durée", "Tarif A (€)", "Tarif B (€)"], [
             ["1 h", "?", "?"],
@@ -313,7 +314,7 @@ export const exercicesPropProportionnalite6e: FicheExercicesData = {
             ["6 h", "?", "?"],
           ]),
           correction:
-            "a) Tarif A : je multiplie les heures par $4$. $1 \\times 4 = 4$ ; $2 \\times 4 = 8$ ; $4 \\times 4 = 16$ ; $6 \\times 4 = 24$.\nTarif B : $5$ € de casque, plus $3$ € par heure. $5 + 3 = 8$ ; $5 + 6 = 11$ ; $5 + 12 = 17$ ; $5 + 18 = 23$.\nb) Le tarif A est proportionnel : je multiplie toujours par $4$.\nLe tarif B ne l'est pas : $1$ h coûte $8$ €, mais $2$ h ne coûtent pas $16$ €. Le casque casse la proportionnalité.\nc) Pour $4$ h : A coûte $16$ €, B coûte $17$ €. Je choisis A.\nPour $6$ h : A coûte $24$ €, B coûte $23$ €. Je choisis B.\n⛔ Le piège : croire qu'un tarif est toujours le meilleur. Ça dépend de la durée.\nRéponse : A est proportionnel ; A pour $4$ h, B pour $6$ h.",
+            "a) Tarif A : je multiplie les heures par $4$. $1 \\times 4 = 4$ ; $2 \\times 4 = 8$ ; $4 \\times 4 = 16$ ; $6 \\times 4 = 24$.\nTarif B : $5$ € de casque, plus $3$ € par heure. $5 + 3 = 8$ ; $5 + 6 = 11$ ; $5 + 12 = 17$ ; $5 + 18 = 23$.\nb) Le tarif A est proportionnel : je multiplie toujours par $4$.\nLe tarif B ne l'est pas : $1$ h coûte $8$ €, mais $2$ h ne coûtent pas $16$ €. Le casque casse la proportionnalité.\nc) Pour $4$ h : A coûte $16$ €, B coûte $17$ €. Je choisis A.\nd) Pour $6$ h : A coûte $24$ €, B coûte $23$ €. Je choisis B.\n⛔ Le piège : croire qu'un tarif est toujours le meilleur. Ça dépend de la durée.\nRéponse : b) A est proportionnel ; c) A pour $4$ h ; d) B pour $6$ h.",
           schema: ecranSeulement(table(["Durée", "Tarif A (€)", "Tarif B (€)"], [
             ["1 h", "4", "8"],
             ["2 h", "8", "11"],
@@ -366,15 +367,15 @@ export const exercicesPropProportionnalite6e: FicheExercicesData = {
           micros: ["prop_unite", "prop_direct"],
         },
         {
-          enonce: "On accroche des masses à un ressort. L'allongement du ressort est proportionnel à la masse.\na) Trouve l'allongement pour $300$ g, puis pour $50$ g.\nb) Le ressort s'allonge de $7$ cm. Quelle masse a-t-on accrochée ?",
+          enonce: "On accroche des masses à un ressort. L'allongement du ressort est proportionnel à la masse.\na) Trouve l'allongement pour $300$ g.\nb) Trouve l'allongement pour $50$ g.\nc) Le ressort s'allonge de $7$ cm. Quelle masse a-t-on accrochée ?",
           reponses: [
-            { question: "a) 300 g", attendu: "6" },
-            { question: "a) 50 g", attendu: "1" },
-            { question: "b)", attendu: "350" },
+            { question: "a)", attendu: "6" },
+            { question: "b)", attendu: "1" },
+            { question: "c)", attendu: "350" },
           ],
           figure: tableau(["Masse (g)", "100", "300", "50", "?"], ["Allongement (cm)", "2", "?", "?", "7"], true),
           correction:
-            "a) $300$ g, c'est $3$ fois $100$ g : $3 \\times 2 = 6$ cm.\n$50$ g, c'est la moitié de $100$ g : $2 \\div 2 = 1$ cm.\nb) $7$ cm, c'est $6$ cm plus $1$ cm. J'additionne les deux colonnes : $300 + 50 = 350$ g.\n⭐ Contrôle : $350$ g, c'est $3{,}5$ fois $100$ g, et $3{,}5 \\times 2 = 7$ cm.\n⛔ Le piège : additionner deux colonnes, mais pas les bonnes. Je cherche celles dont les allongements font $7$.\nRéponse : $6$ cm ; $1$ cm ; $350$ g.",
+            "a) $300$ g, c'est $3$ fois $100$ g : $3 \\times 2 = 6$ cm.\nb) $50$ g, c'est la moitié de $100$ g : $2 \\div 2 = 1$ cm.\nc) $7$ cm, c'est $6$ cm plus $1$ cm. J'additionne les deux colonnes : $300 + 50 = 350$ g.\n⭐ Contrôle : $350$ g, c'est $3{,}5$ fois $100$ g, et $3{,}5 \\times 2 = 7$ cm.\n⛔ Le piège : additionner deux colonnes, mais pas les bonnes. Je cherche celles dont les allongements font $7$.\nRéponse : a) $6$ cm ; b) $1$ cm ; c) $350$ g.",
           schema: ecranSeulement(table(["Masse", "Allongement"], [
             ["100 g", "2 cm"],
             ["300 g", "6 cm"],
@@ -384,39 +385,40 @@ export const exercicesPropProportionnalite6e: FicheExercicesData = {
           micros: ["prop_table"],
         },
         {
-          enonce: "$2$ kg de bananes coûtent $3{,}60$ €.\na) Quel est le prix d'un kilogramme ? C'est le coefficient.\nb) Combien coûtent $3$ kg ? Et $5$ kg ?\nc) Avec $9$ €, combien de kilogrammes de bananes peut-on acheter ?",
+          enonce: "$2$ kg de bananes coûtent $3{,}60$ €.\na) Quel est le prix d'un kilogramme ? C'est le coefficient.\nb) Combien coûtent $3$ kg de bananes ?\nc) Combien coûtent $5$ kg de bananes ?\nd) Avec $9$ €, combien de kilogrammes de bananes peut-on acheter ?",
           reponses: [
             { question: "a)", attendu: "1,8" },
-            { question: "b)", attendu: "5,4 ; 9" },
-            { question: "c)", attendu: "5", unite: "kg" },
+            { question: "b)", attendu: "5,4" },
+            { question: "c)", attendu: "9" },
+            { question: "d)", attendu: "5", unite: "kg" },
           ],
           correction:
-            "a) Je passe à l'unité : $3{,}60 \\div 2 = 1{,}80$. Un kilogramme coûte $1{,}80$ €.\nb) $3 \\times 1{,}80 = 5{,}40$ € et $5 \\times 1{,}80 = 9$ €.\nc) $9$ €, c'est le prix de $5$ kg : je l'ai trouvé au b).\n⭐ Autre chemin : je remonte des euros vers les kilogrammes, je divise. $9 \\div 1{,}80 = 5$.\n⛔ Le piège : prendre $3{,}60$ € pour le prix d'un kilogramme. C'est le prix de $2$ kg.\nRéponse : $1{,}80$ € ; $5{,}40$ € et $9$ € ; $5$ kg.",
+            "a) Je passe à l'unité : $3{,}60 \\div 2 = 1{,}80$. Un kilogramme coûte $1{,}80$ €.\nb) $3 \\times 1{,}80 = 5{,}40$ €.\nc) $5 \\times 1{,}80 = 9$ €.\nd) $9$ €, c'est le prix de $5$ kg : je l'ai trouvé au c).\n⭐ Autre chemin : je remonte des euros vers les kilogrammes, je divise. $9 \\div 1{,}80 = 5$.\n⛔ Le piège : prendre $3{,}60$ € pour le prix d'un kilogramme. C'est le prix de $2$ kg.\nRéponse : a) $1{,}80$ € ; b) $5{,}40$ € ; c) $9$ € ; d) $5$ kg.",
           schema: ecranSeulement(tableauCoef(["Bananes (kg)", "Prix (€)"], ["2", "1", "3", "5"], ["3,60", "!1,80", "!5,40", "!9"], "1,8")),
           micros: ["prop_coeff", "prop_unite"],
         },
         {
-          enonce: "Un escargot avance toujours à la même allure : $6$ cm en $4$ minutes (un modèle).\na) De combien avance-t-il en $1$ minute ?\nb) En $10$ minutes ?\nc) En $1$ heure ? Donne la réponse en cm, puis en m.",
+          enonce: "Un escargot avance toujours à la même allure : $6$ cm en $4$ minutes (un modèle).\na) De combien avance-t-il en $1$ minute ?\nb) De combien avance-t-il en $10$ minutes ?\nc) De combien avance-t-il en $1$ heure, en cm ?\nd) Écris cette distance en m.",
           reponses: [
             { question: "a)", attendu: "1,5" },
             { question: "b)", attendu: "15" },
-            { question: "c) cm", attendu: "90", unite: "cm" },
-            { question: "c) m", attendu: "0,9", unite: "m" },
+            { question: "c)", attendu: "90", unite: "cm" },
+            { question: "d)", attendu: "0,9", unite: "m" },
           ],
           correction:
-            "a) Je passe à l'unité : $6 \\div 4 = 1{,}5$. Il avance de $1{,}5$ cm en une minute.\nb) $10 \\times 1{,}5 = 15$ cm.\nc) $1$ heure, c'est $60$ minutes. $60 \\times 1{,}5 = 90$ cm.\nEt $90$ cm $= 0{,}9$ m : moins d'un mètre en une heure !\n⛔ Le piège du c) : calculer avec $1$ au lieu de $60$. L'allure est donnée en MINUTES : je mets l'heure en minutes.\nRéponse : $1{,}5$ cm ; $15$ cm ; $90$ cm, soit $0{,}9$ m.",
+            "a) Je passe à l'unité : $6 \\div 4 = 1{,}5$. Il avance de $1{,}5$ cm en une minute.\nb) $10 \\times 1{,}5 = 15$ cm.\nc) $1$ heure, c'est $60$ minutes. $60 \\times 1{,}5 = 90$ cm.\nd) $90$ cm $= 0{,}9$ m : moins d'un mètre en une heure !\n⛔ Le piège du c) : calculer avec $1$ au lieu de $60$. L'allure est donnée en MINUTES : je mets l'heure en minutes.\nRéponse : a) $1{,}5$ cm ; b) $15$ cm ; c) $90$ cm ; d) $0{,}9$ m.",
           schema: ecranSeulement(tableauCoef(["Durée (min)", "Distance (cm)"], ["4", "1", "10", "60"], ["6", "!1,5", "!15", "!90"], "1,5")),
           micros: ["prop_unite", "prop_direct"],
         },
         {
-          enonce: "Un jardinier tond une pelouse en $60$ minutes. Léna dit : « Avec $2$ jardiniers, il faudra $120$ minutes. C'est proportionnel ! »\na) A-t-elle raison ?\nb) Les jardiniers travaillent au même rythme. Combien de temps faut-il à $2$ jardiniers ? À $3$ jardiniers ?",
+          enonce: "Un jardinier tond une pelouse en $60$ minutes. Léna dit : « Avec $2$ jardiniers, il faudra $120$ minutes. C'est proportionnel ! »\na) A-t-elle raison ?\nb) Les jardiniers travaillent au même rythme. Combien de temps faut-il à $2$ jardiniers ?\nc) Combien de temps faut-il à $3$ jardiniers ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
-            { question: "b) 2", attendu: "30" },
-            { question: "b) 3", attendu: "20" },
+            { question: "b)", attendu: "30" },
+            { question: "c)", attendu: "20" },
           ],
           correction:
-            "a) Non. Avec plus de jardiniers, on va plus VITE : le temps diminue, il ne double pas.\nb) À $2$, chacun tond la moitié de la pelouse : $60 \\div 2 = 30$ minutes.\nÀ $3$, chacun tond un tiers : $60 \\div 3 = 20$ minutes.\nQuand les jardiniers doublent, le temps est divisé par $2$ : ce n'est pas proportionnel.\n⛔ Le piège : « plus de jardiniers, donc plus de temps ». Je me demande toujours si le résultat a du sens.\nRéponse : Léna a tort ; $30$ minutes à $2$, $20$ minutes à $3$.",
+            "a) Non. Avec plus de jardiniers, on va plus VITE : le temps diminue, il ne double pas.\nb) À $2$, chacun tond la moitié de la pelouse : $60 \\div 2 = 30$ minutes.\nc) À $3$, chacun tond un tiers : $60 \\div 3 = 20$ minutes.\nQuand les jardiniers doublent, le temps est divisé par $2$ : ce n'est pas proportionnel.\n⛔ Le piège : « plus de jardiniers, donc plus de temps ». Je me demande toujours si le résultat a du sens.\nRéponse : a) Léna a tort ; b) $30$ minutes à $2$ ; c) $20$ minutes à $3$.",
           schema: table(["Jardiniers", "Durée"], [
             ["1", "60 min"],
             ["2", "30 min"],
@@ -454,27 +456,30 @@ export const exercicesPropProportionnalite6e: FicheExercicesData = {
         },
         {
           titre: "La roue du vélo",
-          enonce: "Quand la roue du vélo de Sami fait un tour, le vélo avance de $2$ m.\na) De combien avance le vélo en $10$ tours ? En $50$ tours ? En $500$ tours ?\nb) Combien de tours de roue pour faire $1$ km ?\nc) Un soir, la roue a fait $3\\,500$ tours. Quelle distance Sami a-t-il parcourue, en km ?",
+          enonce: "Quand la roue du vélo de Sami fait un tour, le vélo avance de $2$ m.\na) De combien avance le vélo en $10$ tours ?\nb) De combien avance le vélo en $50$ tours ?\nc) De combien avance le vélo en $500$ tours ?\nd) Combien de tours de roue pour faire $1$ km ?\ne) Un soir, la roue a fait $3\\,500$ tours. Quelle distance Sami a-t-il parcourue, en km ?",
           reponses: [
-            { question: "a)", attendu: "20 ; 100 ; 1000" },
-            { question: "b)", attendu: "500" },
-            { question: "c)", attendu: "7", unite: "km" },
+            { question: "a)", attendu: "20" },
+            { question: "b)", attendu: "100" },
+            { question: "c)", attendu: "1000" },
+            { question: "d)", attendu: "500" },
+            { question: "e)", attendu: "7", unite: "km" },
           ],
           correction:
-            "a) Le coefficient est $2$ : je multiplie les tours par $2$.\n$10 \\times 2 = 20$ m ; $50 \\times 2 = 100$ m ; $500 \\times 2 = 1\\,000$ m.\nb) $1$ km $= 1\\,000$ m. C'est la réponse du a) : il faut $500$ tours.\nc) $3\\,500 \\times 2 = 7\\,000$ m, soit $7$ km.\n⛔ Le piège du b) : chercher « $1$ km » sans le convertir en mètres. Le coefficient est en mètres.\nRéponse : $20$ m, $100$ m, $1\\,000$ m ; $500$ tours ; $7$ km.",
+            "Le coefficient est $2$ : je multiplie les tours par $2$.\na) $10 \\times 2 = 20$ m.\nb) $50 \\times 2 = 100$ m.\nc) $500 \\times 2 = 1\\,000$ m.\nd) $1$ km $= 1\\,000$ m. C'est la réponse du c) : il faut $500$ tours.\ne) $3\\,500 \\times 2 = 7\\,000$ m, soit $7$ km.\n⛔ Le piège du d) : chercher « $1$ km » sans le convertir en mètres. Le coefficient est en mètres.\nRéponse : a) $20$ m ; b) $100$ m ; c) $1\\,000$ m ; d) $500$ tours ; e) $7$ km.",
           schema: tableauCoef(["Tours", "Distance (m)"], ["1", "10", "50", "500", "3 500"], ["2", "!20", "!100", "!1 000", "!7 000"], "2"),
           micros: ["prop_coeff", "prop_direct"],
         },
         {
           titre: "Le plein d'essence",
-          enonce: "À la station, l'essence coûte $1{,}80$ € le litre (un modèle).\na) Combien coûtent $10$ L ? Et $45$ L ?\nb) Avec $27$ €, combien de litres peut-on mettre ?\nc) La voiture consomme $5$ L pour faire $100$ km. Avec les litres du b), combien de kilomètres peut-elle faire ?",
+          enonce: "À la station, l'essence coûte $1{,}80$ € le litre (un modèle).\na) Combien coûtent $10$ L d'essence ?\nb) Combien coûtent $45$ L d'essence ?\nc) Avec $27$ €, combien de litres peut-on mettre ?\nd) La voiture consomme $5$ L pour faire $100$ km. Avec les litres du c), combien de kilomètres peut-elle faire ?",
           reponses: [
-            { question: "a)", attendu: "18 ; 81" },
-            { question: "b)", attendu: "15", unite: "L" },
-            { question: "c)", attendu: "300", unite: "km" },
+            { question: "a)", attendu: "18" },
+            { question: "b)", attendu: "81" },
+            { question: "c)", attendu: "15", unite: "L" },
+            { question: "d)", attendu: "300", unite: "km" },
           ],
           correction:
-            "a) Le coefficient est $1{,}80$ : le prix d'UN litre.\n$10 \\times 1{,}80 = 18$ € et $45 \\times 1{,}80 = 81$ €.\nb) Je remonte des euros vers les litres : je divise. $27 \\div 1{,}80 = 15$ L.\n⭐ Contrôle : $15 \\times 1{,}80 = 27$.\nc) $15$ L, c'est $3$ fois $5$ L. La voiture roule $3$ fois $100$ km : $3 \\times 100 = 300$ km.\n⛔ Le piège du b) : multiplier $27$ par $1{,}80$. Je cherche des litres : je divise.\nRéponse : $18$ € et $81$ € ; $15$ L ; $300$ km.",
+            "Le coefficient est $1{,}80$ : le prix d'UN litre.\na) $10 \\times 1{,}80 = 18$ €.\nb) $45 \\times 1{,}80 = 81$ €.\nc) Je remonte des euros vers les litres : je divise. $27 \\div 1{,}80 = 15$ L.\n⭐ Contrôle : $15 \\times 1{,}80 = 27$.\nd) $15$ L, c'est $3$ fois $5$ L. La voiture roule $3$ fois $100$ km : $3 \\times 100 = 300$ km.\n⛔ Le piège du c) : multiplier $27$ par $1{,}80$. Je cherche des litres : je divise.\nRéponse : a) $18$ € ; b) $81$ € ; c) $15$ L ; d) $300$ km.",
           schema: tableauCoef(["Essence (L)", "Prix (€)"], ["1", "10", "45", "!15"], ["1,80", "!18", "!81", "27"], "1,8"),
           micros: ["prop_coeff", "prop_direct", "prop_defi"],
         },

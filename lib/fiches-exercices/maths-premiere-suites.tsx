@@ -258,32 +258,33 @@ export const exercicesSuitesPremiere: FicheExercicesData = {
         {
           titre: "La suite auxiliaire",
           enonce:
-            "Soit $(u_n)$ définie par $u_0 = 10$ et $u_{n+1} = 0{,}8\\,u_n + 6$. On pose $v_n = u_n - 30$.\na) Calculer $u_1$ et $u_2$.\nb) Montrer que $(v_n)$ est géométrique. Donner sa raison et $v_0$.\nc) Exprimer $v_n$, puis $u_n$, en fonction de $n$.\nd) Vers quelle valeur $u_n$ s'approche-t-elle ?",
+            "Soit $(u_n)$ définie par $u_0 = 10$ et $u_{n+1} = 0{,}8\\,u_n + 6$. On pose $v_n = u_n - 30$.\na) Calculer $u_1$ et $u_2$.\nb) Montrer que $(v_n)$ est géométrique.\nc) Donner la raison de $(v_n)$ et son premier terme $v_0$.\nd) Exprimer $v_n$ en fonction de $n$.\ne) Exprimer $u_n$ en fonction de $n$.\nf) Vers quelle valeur $u_n$ s'approche-t-elle ?",
           reponses: [
             { question: "a) u₁", attendu: "14" },
             { question: "a) u₂", attendu: "17,2" },
-            { question: "b) raison", attendu: "0,8" },
-            { question: "b) v₀", attendu: "-20" },
-            { question: "c) vₙ", attendu: "-20×0,8^n" },
-            { question: "c) uₙ", attendu: "-20×0,8^n+30" },
-            { question: "d)", attendu: "30" },
+            { question: "c) raison", attendu: "0,8" },
+            { question: "c) v₀", attendu: "-20" },
+            { question: "d)", attendu: "-20×0,8^n" },
+            { question: "e)", attendu: "-20×0,8^n+30" },
+            { question: "f)", attendu: "30" },
           ],
           correction:
-            "a) $u_1 = 0{,}8 \\times 10 + 6 = 14$, puis $u_2 = 0{,}8 \\times 14 + 6 = 17{,}2$.\nb) On part de $v_{n+1} = u_{n+1} - 30$ et on remplace $u_{n+1}$ :\n$v_{n+1} = 0{,}8\\,u_n + 6 - 30 = 0{,}8\\,u_n - 24$.\nOn factorise pour faire réapparaître $u_n - 30$ : comme $0{,}8 \\times 30 = 24$, on écrit\n$v_{n+1} = 0{,}8\\,(u_n - 30) = 0{,}8\\,v_n$.\nChaque terme s'obtient en multipliant le précédent par $0{,}8$ : $(v_n)$ est géométrique de raison $0{,}8$.\nSon premier terme est $v_0 = u_0 - 30 = 10 - 30 = -20$.\nc) Pour une suite géométrique, $v_n = v_0 \\times q^{n}$, donc $v_n = -20 \\times 0{,}8^{n}$.\nOn revient à $u$ : comme $v_n = u_n - 30$, on a $u_n = v_n + 30$, soit $u_n = -20 \\times 0{,}8^{n} + 30$.\nVérification avec $n = 1$ : $-20 \\times 0{,}8 + 30 = -16 + 30 = 14$, c'est bien $u_1$. ✔️\nd) Comme $0 < 0{,}8 < 1$, le nombre $0{,}8^{n}$ devient de plus en plus petit et s'approche de $0$.\nDonc $u_n$ s'approche de $30$, sans jamais l'atteindre.\n⛔ L'oubli classique est de s'arrêter à $v_n$. La question porte sur $u_n$ : il faut toujours faire le chemin du retour.",
+            "a) $u_1 = 0{,}8 \\times 10 + 6 = 14$, puis $u_2 = 0{,}8 \\times 14 + 6 = 17{,}2$.\nb) On part de $v_{n+1} = u_{n+1} - 30$ et on remplace $u_{n+1}$ :\n$v_{n+1} = 0{,}8\\,u_n + 6 - 30 = 0{,}8\\,u_n - 24$.\nOn factorise pour faire réapparaître $u_n - 30$ : comme $0{,}8 \\times 30 = 24$, on écrit\n$v_{n+1} = 0{,}8\\,(u_n - 30) = 0{,}8\\,v_n$.\nChaque terme s'obtient en multipliant le précédent par $0{,}8$ : $(v_n)$ est géométrique.\nc) Sa raison est $0{,}8$, et son premier terme est $v_0 = u_0 - 30 = 10 - 30 = -20$.\nd) Pour une suite géométrique, $v_n = v_0 \\times q^{n}$, donc $v_n = -20 \\times 0{,}8^{n}$.\ne) On revient à $u$ : comme $v_n = u_n - 30$, on a $u_n = v_n + 30$, soit $u_n = -20 \\times 0{,}8^{n} + 30$.\nVérification avec $n = 1$ : $-20 \\times 0{,}8 + 30 = -16 + 30 = 14$, c'est bien $u_1$. ✔️\nf) Comme $0 < 0{,}8 < 1$, le nombre $0{,}8^{n}$ devient de plus en plus petit et s'approche de $0$.\nDonc $u_n$ s'approche de $30$, sans jamais l'atteindre.\n⛔ L'oubli classique est de s'arrêter à $v_n$. La question porte sur $u_n$ : il faut toujours faire le chemin du retour.",
           schema: frise([10, 14, "17,2", "19,76"], ["×0,8 +6", "×0,8 +6", "×0,8 +6"], "u(n+1) = 0,8u(n) + 6"),
           micros: ["suite_auxiliaire", "suite_limite"],
         },
         {
           titre: "Une espèce protégée",
           enonce:
-            "Une population de $800$ oiseaux augmente de $6\\,\\%$ par an.\na) Quelle suite modélise cette population ? Donner sa raison.\nb) Combien d'oiseaux dans $10$ ans ? (arrondir à l'unité)\nc) À partir de quelle année la population dépasse-t-elle $1500$ oiseaux ?",
+            "Une population de $800$ oiseaux augmente de $6\\,\\%$ par an.\na) Quel type de suite modélise cette population ?\nb) Donner la raison de cette suite.\nc) Combien d'oiseaux dans $10$ ans ? (arrondir à l'unité)\nd) À partir de quelle année la population dépasse-t-elle $1500$ oiseaux ?",
           reponses: [
-            { question: "a) raison", attendu: "1,06" },
-            { question: "b)", attendu: "1433", tolerance: 0.5 },
-            { question: "c)", attendu: "11" },
+            { question: "a)", attendu: ["géométrique", "une suite géométrique"] },
+            { question: "b)", attendu: "1,06" },
+            { question: "c)", attendu: "1433", tolerance: 0.5 },
+            { question: "d)", attendu: "11" },
           ],
           correction:
-            "a) Augmenter de $6\\,\\%$, c'est multiplier par $1{,}06$. La suite est GÉOMÉTRIQUE, de raison $1{,}06$ et de premier terme $u_0 = 800$.\nSon terme général est $u_n = 800 \\times 1{,}06^{n}$.\nb) $u_{10} = 800 \\times 1{,}06^{10} \\approx 800 \\times 1{,}7908 \\approx 1433$ oiseaux.\nc) On calcule les termes un par un jusqu'à dépasser $1500$.\nAu bout de $10$ ans : environ $1433$ oiseaux, ce n'est pas assez.\nAu bout de $11$ ans : $800 \\times 1{,}06^{11} \\approx 1519$ oiseaux.\nLa population dépasse $1500$ oiseaux à partir de la $11^{e}$ année.\n⚠️ Une population se compte en entiers : on arrondit le résultat, mais jamais les calculs intermédiaires.",
+            "a) Augmenter de $6\\,\\%$, c'est multiplier par $1{,}06$ : la suite est GÉOMÉTRIQUE, de premier terme $u_0 = 800$.\nb) Sa raison est $1{,}06$. Son terme général est $u_n = 800 \\times 1{,}06^{n}$.\nc) $u_{10} = 800 \\times 1{,}06^{10} \\approx 800 \\times 1{,}7908 \\approx 1433$ oiseaux.\nd) On calcule les termes un par un jusqu'à dépasser $1500$.\nAu bout de $10$ ans : environ $1433$ oiseaux, ce n'est pas assez.\nAu bout de $11$ ans : $800 \\times 1{,}06^{11} \\approx 1519$ oiseaux.\nLa population dépasse $1500$ oiseaux à partir de la $11^{e}$ année.\n⚠️ Une population se compte en entiers : on arrondit le résultat, mais jamais les calculs intermédiaires.",
           micros: ["suite_evolution", "suite_algorithme"],
         },
         {
@@ -316,10 +317,14 @@ export const exercicesSuitesPremiere: FicheExercicesData = {
         {
           titre: "Lire un tableau",
           enonce:
-            "On relève les premiers termes d'une suite :\n$u_0 = 100$, $u_1 = 70$, $u_2 = 55$, $u_3 = 47{,}5$.\na) Cette suite est-elle arithmétique ? géométrique ? Justifier.\nb) Vérifier que $u_{n+1} = 0{,}5\\,u_n + 20$.\nc) On pose $v_n = u_n - 40$. Montrer que $(v_n)$ est géométrique.\nd) Vers quelle valeur la suite s'approche-t-elle ?",
-          reponses: [{ question: "d)", attendu: "40" }],
+            "On relève les premiers termes d'une suite :\n$u_0 = 100$, $u_1 = 70$, $u_2 = 55$, $u_3 = 47{,}5$.\na) Cette suite est-elle arithmétique ?\nb) Cette suite est-elle géométrique ?\nc) Justifier ces deux réponses.\nd) Vérifier que $u_{n+1} = 0{,}5\\,u_n + 20$.\ne) On pose $v_n = u_n - 40$. Montrer que $(v_n)$ est géométrique.\nf) Vers quelle valeur la suite s'approche-t-elle ?",
+          reponses: [
+            { question: "a)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: "40" },
+          ],
           correction:
-            "a) On teste les deux.\nDifférences : $70 - 100 = -30$, puis $55 - 70 = -15$. Elles ne sont pas égales : la suite n'est pas arithmétique.\nQuotients : $\\dfrac{70}{100} = 0{,}7$, puis $\\dfrac{55}{70} \\approx 0{,}786$. Ils ne sont pas égaux non plus : elle n'est pas géométrique.\nb) On teste la relation sur les termes connus.\n$0{,}5 \\times 100 + 20 = 70$, c'est bien $u_1$.\n$0{,}5 \\times 70 + 20 = 55$, c'est bien $u_2$.\n$0{,}5 \\times 55 + 20 = 47{,}5$, c'est bien $u_3$. ✔️\nc) $v_{n+1} = u_{n+1} - 40 = 0{,}5\\,u_n + 20 - 40 = 0{,}5\\,u_n - 20$.\nComme $0{,}5 \\times 40 = 20$, on factorise : $v_{n+1} = 0{,}5\\,(u_n - 40) = 0{,}5\\,v_n$.\n$(v_n)$ est donc géométrique de raison $0{,}5$, avec $v_0 = 100 - 40 = 60$.\nd) L'écart à $40$ est divisé par $2$ à chaque étape : il devient de plus en plus petit.\nLa suite s'approche donc de $40$.\n⭐ Une suite qui n'est ni arithmétique ni géométrique n'est pas pour autant hors de portée : la suite auxiliaire la ramène à une géométrique, la seule dont on sache tout dire.",
+            "a) Non.\nb) Non.\nc) On teste les deux.\nDifférences : $70 - 100 = -30$, puis $55 - 70 = -15$. Elles ne sont pas égales : la suite n'est pas arithmétique.\nQuotients : $\\dfrac{70}{100} = 0{,}7$, puis $\\dfrac{55}{70} \\approx 0{,}786$. Ils ne sont pas égaux non plus : elle n'est pas géométrique.\nd) On teste la relation sur les termes connus.\n$0{,}5 \\times 100 + 20 = 70$, c'est bien $u_1$.\n$0{,}5 \\times 70 + 20 = 55$, c'est bien $u_2$.\n$0{,}5 \\times 55 + 20 = 47{,}5$, c'est bien $u_3$. ✔️\ne) $v_{n+1} = u_{n+1} - 40 = 0{,}5\\,u_n + 20 - 40 = 0{,}5\\,u_n - 20$.\nComme $0{,}5 \\times 40 = 20$, on factorise : $v_{n+1} = 0{,}5\\,(u_n - 40) = 0{,}5\\,v_n$.\n$(v_n)$ est donc géométrique de raison $0{,}5$, avec $v_0 = 100 - 40 = 60$.\nf) L'écart à $40$ est divisé par $2$ à chaque étape : il devient de plus en plus petit.\nLa suite s'approche donc de $40$.\n⭐ Une suite qui n'est ni arithmétique ni géométrique n'est pas pour autant hors de portée : la suite auxiliaire la ramène à une géométrique, la seule dont on sache tout dire.",
           schema: frise([100, 70, 55, "47,5", "43,75"], ["×0,5 +20", "×0,5 +20", "×0,5 +20", "×0,5 +20"], "vers 40 ?"),
           micros: ["suite_registres", "suite_auxiliaire", "suite_limite"],
         },

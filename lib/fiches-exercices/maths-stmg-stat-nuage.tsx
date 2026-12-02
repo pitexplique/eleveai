@@ -209,7 +209,7 @@ export const exercicesStatNuageStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une exploitante de cinéma étudie les entrées en salle en France, de 2015 à 2024, en millions (source : CNC). En 2019, il y a eu 213,3 millions d'entrées ; en 2024, 181,3 millions.\na) Quelle année représente le point $P$ ? Que s'est-il passé cette année-là ?\nb) De 2015 à 2019, le nuage est-il croissant, décroissant, ou sans tendance ?\nc) Combien d'entrées manque-t-il en 2024 pour retrouver le niveau de 2019 ?",
+            "Une exploitante de cinéma étudie les entrées en salle en France, de 2015 à 2024, en millions (source : CNC). En 2019, il y a eu 213,3 millions d'entrées ; en 2024, 181,3 millions.\na) Quelle année représente le point $P$ ?\nb) Que s'est-il passé dans les cinémas cette année-là ?\nc) De 2015 à 2019, le nuage est-il croissant, décroissant, ou sans tendance ?\nd) Combien d'entrées manque-t-il en 2024 pour retrouver le niveau de 2019 ?",
           figure: nuage([2015, 2024, 1, 0, 250, 50], [
             { x: 2015, y: 205.4 },
             { x: 2016, y: 213.2 },
@@ -224,11 +224,11 @@ export const exercicesStatNuageStmg: FicheExercicesData = {
           ], { noms: ["année", "entrées (millions)"] }),
           reponses: [
             { question: "a)", attendu: "2020" },
-            { question: "b)", attendu: ["sans tendance", "aucune tendance", "ni croissant ni décroissant"] },
-            { question: "c)", attendu: "32" },
+            { question: "c)", attendu: ["sans tendance", "aucune tendance", "ni croissant ni décroissant"] },
+            { question: "d)", attendu: "32" },
           ],
           correction:
-            "a) $P$ est le sixième point en partant de 2015 : l'année 2020. Les salles ont été fermées une grande partie de l'année, à cause de l'épidémie de Covid-19.\nb) De 2015 à 2019, les cinq points restent à la même hauteur, entre 200 et 250 millions : ni hausse ni baisse. Le nuage est sans tendance.\nc) $213{,}3 - 181{,}3 = 32$ millions d'entrées.\n⭐ Un point isolé comme $P$ s'explique par un événement : on le signale avant de décrire la tendance.\n⛔ Le piège : dire que la fréquentation baisse « en tendance » depuis 2015. La chute vient d'une seule année, et le nuage remonte ensuite.\nRéponse : a) 2020, les salles fermées ; b) sans tendance ; c) 32 millions.",
+            "a) $P$ est le sixième point en partant de 2015 : l'année 2020.\nb) Les salles ont été fermées une grande partie de l'année, à cause de l'épidémie de Covid-19.\nc) De 2015 à 2019, les cinq points restent à la même hauteur, entre 200 et 250 millions : ni hausse ni baisse. Le nuage est sans tendance.\nd) $213{,}3 - 181{,}3 = 32$ millions d'entrées.\n⭐ Un point isolé comme $P$ s'explique par un événement : on le signale avant de décrire la tendance.\n⛔ Le piège : dire que la fréquentation baisse « en tendance » depuis 2015. La chute vient d'une seule année, et le nuage remonte ensuite.\nRéponse : a) 2020 ; b) les salles ont fermé ; c) sans tendance ; d) 32 millions.",
           micros: ["statT_nuage_lire", "statT_nuage_tendance"],
         },
         {
@@ -246,7 +246,7 @@ export const exercicesStatNuageStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un médecin du sport mesure la fréquence cardiaque maximale (FC max, en battements par minute) de cinq patients d'âges différents.\na) Quelle est la FC max du patient de 40 ans ?\nb) Celle du patient de 30 ans ?\nc) Décris la tendance du nuage.\nd) Une formule courante estime la FC max par « 220 − âge ». Que donne-t-elle à 30 ans ? Compare à la mesure.",
+            "Un médecin du sport mesure la fréquence cardiaque maximale (FC max, en battements par minute) de cinq patients d'âges différents.\na) Quelle est la FC max du patient de 40 ans ?\nb) Celle du patient de 30 ans ?\nc) Décris la tendance du nuage.\nd) Une formule courante estime la FC max par « 220 − âge ». Que donne-t-elle à 30 ans ?\ne) Compare ce résultat à la mesure.",
           figure: nuage([10, 70, 10, 150, 210, 10], [
             { x: 20, y: 200 },
             { x: 30, y: 195 },
@@ -260,7 +260,7 @@ export const exercicesStatNuageStmg: FicheExercicesData = {
             { question: "d)", attendu: "190" },
           ],
           correction:
-            "a) Le point d'abscisse 40 est sur la ligne 180 : 180 battements par minute.\nb) Le point d'abscisse 30 est au milieu, entre 190 et 200 : 195 battements par minute.\nc) « Quand l'âge augmente, la FC max a tendance à diminuer ; les points se rapprochent d'une droite. »\nd) $220 - 30 = 190$. La mesure, 195, dépasse la formule de $195 - 190 = 5$ battements : la formule donne un ordre de grandeur, pas la valeur exacte de chacun.\n⛔ Le piège au b) : lire 190 ou 200, la ligne voisine. Le point est entre les deux lignes : c'est le nombre du milieu.\nRéponse : a) 180 ; b) 195 ; c) décroissante ; d) 190, soit 5 de moins que la mesure.",
+            "a) Le point d'abscisse 40 est sur la ligne 180 : 180 battements par minute.\nb) Le point d'abscisse 30 est au milieu, entre 190 et 200 : 195 battements par minute.\nc) « Quand l'âge augmente, la FC max a tendance à diminuer ; les points se rapprochent d'une droite. »\nd) $220 - 30 = 190$.\ne) La mesure, 195, dépasse la formule de $195 - 190 = 5$ battements : la formule donne un ordre de grandeur, pas la valeur exacte de chacun.\n⛔ Le piège au b) : lire 190 ou 200, la ligne voisine. Le point est entre les deux lignes : c'est le nombre du milieu.\nRéponse : a) 180 ; b) 195 ; c) décroissante ; d) 190 ; e) 5 de moins que la mesure.",
           micros: ["statT_nuage_lire", "statT_nuage_tendance"],
         },
       ],
@@ -280,12 +280,13 @@ export const exercicesStatNuageStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une conseillère commerciale automobile suit la part des voitures neuves 100 % électriques dans les ventes en France (source : AVERE-France).\n2019 : 1,9 % ; 2020 : 6,7 % ; 2021 : 9,8 % ; 2022 : 13,3 % ; 2023 : 16,8 % ; 2024 : 16,9 %.\nOn note $x$ le rang de l'année (2019 a le rang 1) et $y$ la part, en %.\na) Écris les coordonnées des six points.\nb) Calcule les coordonnées du point moyen $G$.\nc) Construis le nuage et place $G$.\nd) Décris la tendance. Quelle année casse le rythme ?",
+            "Une conseillère commerciale automobile suit la part des voitures neuves 100 % électriques dans les ventes en France (source : AVERE-France).\n2019 : 1,9 % ; 2020 : 6,7 % ; 2021 : 9,8 % ; 2022 : 13,3 % ; 2023 : 16,8 % ; 2024 : 16,9 %.\nOn note $x$ le rang de l'année (2019 a le rang 1) et $y$ la part, en %.\na) Écris les coordonnées des six points.\nb) Calcule les coordonnées du point moyen $G$.\nc) Construis le nuage.\nd) Place $G$ sur le nuage.\ne) Décris la tendance.\nf) Quelle année casse le rythme ?",
           reponses: [
             { question: "b)", attendu: ["(3,5 ; 10,9)", "G(3,5 ; 10,9)"], ordre: true },
+            { question: "f)", attendu: "2024" },
           ],
           correction:
-            "a) $(1 ; 1{,}9)$, $(2 ; 6{,}7)$, $(3 ; 9{,}8)$, $(4 ; 13{,}3)$, $(5 ; 16{,}8)$, $(6 ; 16{,}9)$.\nb) $\\bar{x} = \\dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = \\dfrac{21}{6} = 3{,}5$.\n$\\bar{y} = (1{,}9 + 6{,}7 + 9{,}8 + 13{,}3 + 16{,}8 + 16{,}9) \\div 6 = \\dfrac{65{,}4}{6} = 10{,}9$.\nDonc $G(3{,}5 ; 10{,}9)$.\nc) Le nuage est dessiné ci-dessous, $G$ en orange.\nd) Les hausses : $4{,}8$ ; $3{,}1$ ; $3{,}5$ ; $3{,}5$ ; $0{,}1$ point.\n« Quand les années passent, la part des voitures électriques a tendance à augmenter ; de 2020 à 2023, les points se rapprochent d'une droite. » En 2024, la hausse n'est que de $0{,}1$ point : le rythme se casse.\n⭐ Avec les rangs, $\\bar{x} = 3{,}5$ tombe au milieu de 2021 et 2022.\n⛔ Le piège au d) : dire que la part baisse en 2024. Elle monte encore, de $0{,}1$ point : c'est la HAUSSE qui ralentit.\nRéponse : b) $G(3{,}5 ; 10{,}9)$ ; d) croissante, cassée en 2024.",
+            "a) $(1 ; 1{,}9)$, $(2 ; 6{,}7)$, $(3 ; 9{,}8)$, $(4 ; 13{,}3)$, $(5 ; 16{,}8)$, $(6 ; 16{,}9)$.\nb) $\\bar{x} = \\dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = \\dfrac{21}{6} = 3{,}5$.\n$\\bar{y} = (1{,}9 + 6{,}7 + 9{,}8 + 13{,}3 + 16{,}8 + 16{,}9) \\div 6 = \\dfrac{65{,}4}{6} = 10{,}9$.\nDonc $G(3{,}5 ; 10{,}9)$.\nc) Le nuage est dessiné ci-dessous.\nd) $G$ est le point orange.\ne) Les hausses : $4{,}8$ ; $3{,}1$ ; $3{,}5$ ; $3{,}5$ ; $0{,}1$ point.\n« Quand les années passent, la part des voitures électriques a tendance à augmenter ; de 2020 à 2023, les points se rapprochent d'une droite. »\nf) En 2024, la hausse n'est que de $0{,}1$ point : le rythme se casse.\n⭐ Avec les rangs, $\\bar{x} = 3{,}5$ tombe au milieu de 2021 et 2022.\n⛔ Le piège au f) : dire que la part baisse en 2024. Elle monte encore, de $0{,}1$ point : c'est la HAUSSE qui ralentit.\nRéponse : b) $G(3{,}5 ; 10{,}9)$ ; e) croissante ; f) 2024.",
           schema: ecranSeulement(
             nuage([0, 7, 1, 0, 20, 4], [
               { x: 1, y: 1.9 },
@@ -355,7 +356,7 @@ export const exercicesStatNuageStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un agronome teste des doses d'engrais sur des parcelles de blé. En abscisse, l'engrais en dizaines de kg par hectare ; en ordonnée, le rendement en quintaux par hectare. Les rendements relevés, de 0 à 12 : 40 ; 52 ; 60 ; 66 ; 69 ; 70 ; 70.\na) Calcule les hausses successives du rendement.\nb) Le nuage est-il croissant ? Ses points se rapprochent-ils d'une droite ?\nc) En doublant l'engrais de 4 à 8, double-t-on le rendement ?",
+            "Un agronome teste des doses d'engrais sur des parcelles de blé. En abscisse, l'engrais en dizaines de kg par hectare ; en ordonnée, le rendement en quintaux par hectare. Les rendements relevés, de 0 à 12 : 40 ; 52 ; 60 ; 66 ; 69 ; 70 ; 70.\na) Calcule les hausses successives du rendement.\nb) Le nuage est-il croissant ?\nc) Ses points se rapprochent-ils d'une droite ?\nd) En doublant l'engrais de 4 à 8, double-t-on le rendement ?",
           figure: nuage([0, 12, 2, 35, 75, 5], [
             { x: 0, y: 40 },
             { x: 2, y: 52 },
@@ -367,21 +368,23 @@ export const exercicesStatNuageStmg: FicheExercicesData = {
           ], { noms: ["engrais (dizaines de kg/ha)", "rendement (q/ha)"] }),
           reponses: [
             { question: "a)", attendu: "12 ; 8 ; 6 ; 3 ; 1 ; 0", ordre: true },
+            { question: "b)", attendu: ["oui", "vrai"] },
             { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $52 - 40 = 12$ ; $60 - 52 = 8$ ; $66 - 60 = 6$ ; $69 - 66 = 3$ ; $70 - 69 = 1$ ; $70 - 70 = 0$.\nb) Le nuage est croissant : le rendement ne baisse jamais. Mais les hausses fondent, de 12 à 0 : les points dessinent une courbe qui s'aplatit, pas une droite.\nc) Non. À 4, le rendement est 60 ; à 8, il est 69. $60 \\times 2 = 120$, bien loin de 69.\n⭐ Au-delà d'une certaine dose, l'engrais ne sert plus : il coûte, et il pollue les sols.\n⛔ Le piège : dire « croissant, donc presque aligné ». Croissant dit que les points montent ; aligné dit qu'ils montent toujours du même pas.\nRéponse : a) 12, 8, 6, 3, 1, 0 ; b) croissant, mais pas proche d'une droite ; c) non.",
+            "a) $52 - 40 = 12$ ; $60 - 52 = 8$ ; $66 - 60 = 6$ ; $69 - 66 = 3$ ; $70 - 69 = 1$ ; $70 - 70 = 0$.\nb) Le nuage est croissant : le rendement ne baisse jamais.\nc) Non. Les hausses fondent, de 12 à 0 : les points dessinent une courbe qui s'aplatit, pas une droite.\nd) Non. À 4, le rendement est 60 ; à 8, il est 69. $60 \\times 2 = 120$, bien loin de 69.\n⭐ Au-delà d'une certaine dose, l'engrais ne sert plus : il coûte, et il pollue les sols.\n⛔ Le piège : dire « croissant, donc presque aligné ». Croissant dit que les points montent ; aligné dit qu'ils montent toujours du même pas.\nRéponse : a) 12, 8, 6, 3, 1, 0 ; b) oui, croissant ; c) non ; d) non.",
           micros: ["statT_nuage_tendance"],
         },
         {
           enonce:
-            "Une responsable des ressources humaines compare les heures de formation suivies par six employés et leurs erreurs de saisie dans le mois.\nHeures : 0, 5, 10, 15, 20, 25. Erreurs : 42, 38, 33, 30, 24, 21.\na) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nb) Construis le nuage et place $G$.\nc) Décris la tendance.\nd) En moyenne, combien d'erreurs en moins pour 5 heures de formation de plus ?",
+            "Une responsable des ressources humaines compare les heures de formation suivies par six employés et leurs erreurs de saisie dans le mois.\nHeures : 0, 5, 10, 15, 20, 25. Erreurs : 42, 38, 33, 30, 24, 21.\na) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nb) Construis le nuage.\nc) Place $G$ sur le nuage.\nd) Décris la tendance.\ne) En moyenne, combien d'erreurs en moins pour 5 heures de formation de plus ?",
           reponses: [
             { question: "a)", attendu: ["(12,5 ; 31,3)", "G(12,5 ; 31,3)"], tolerance: 0.1, ordre: true },
-            { question: "d)", attendu: ["4,2", "-4,2"], tolerance: 0.1 },
+            { question: "e)", attendu: ["4,2", "-4,2"], tolerance: 0.1 },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{0 + 5 + 10 + 15 + 20 + 25}{6} = \\dfrac{75}{6} = 12{,}5$.\n$\\bar{y} = \\dfrac{42 + 38 + 33 + 30 + 24 + 21}{6} = \\dfrac{188}{6} \\approx 31{,}3$.\nDonc $G(12{,}5 ; 31{,}3)$.\nb) Le nuage est dessiné ci-dessous, $G$ en orange.\nc) « Quand les heures de formation augmentent, les erreurs ont tendance à diminuer ; les points se rapprochent d'une droite. »\nd) De 0 à 25 heures, soit 5 pas de 5 heures : $21 - 42 = -21$ erreurs. $-21 \\div 5 = -4{,}2$ : environ 4,2 erreurs de moins.\n⛔ Le piège au a) : arrondir $\\bar{y}$ à 31. L'énoncé demande le dixième : $31{,}3$.\nRéponse : a) $G(12{,}5 ; 31{,}3)$ ; c) décroissante ; d) environ 4,2 erreurs de moins.",
+            "a) $\\bar{x} = \\dfrac{0 + 5 + 10 + 15 + 20 + 25}{6} = \\dfrac{75}{6} = 12{,}5$.\n$\\bar{y} = \\dfrac{42 + 38 + 33 + 30 + 24 + 21}{6} = \\dfrac{188}{6} \\approx 31{,}3$.\nDonc $G(12{,}5 ; 31{,}3)$.\nb) Le nuage est dessiné ci-dessous.\nc) $G$ est le point orange.\nd) « Quand les heures de formation augmentent, les erreurs ont tendance à diminuer ; les points se rapprochent d'une droite. »\ne) De 0 à 25 heures, soit 5 pas de 5 heures : $21 - 42 = -21$ erreurs. $-21 \\div 5 = -4{,}2$ : environ 4,2 erreurs de moins.\n⛔ Le piège au a) : arrondir $\\bar{y}$ à 31. L'énoncé demande le dixième : $31{,}3$.\nRéponse : a) $G(12{,}5 ; 31{,}3)$ ; d) décroissante ; e) environ 4,2 erreurs de moins.",
           schema: ecranSeulement(
             nuage([0, 30, 5, 15, 45, 5], [
               { x: 0, y: 42 },
@@ -553,14 +556,14 @@ export const exercicesStatNuageStmg: FicheExercicesData = {
         {
           titre: "Le prix d'une gourde",
           enonce:
-            "Une chargée d'études de marché a vendu une gourde à six prix différents, dans six magasins semblables, pendant un mois.\nPrix (€) : 8, 10, 12, 14, 16, 18. Ventes (centaines) : 52, 47, 41, 37, 30, 25.\na) Construis le nuage de points.\nb) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nc) Décris la tendance. En moyenne, combien de centaines de gourdes perd-on par euro de plus ?\nd) La recette est prix × nombre de gourdes vendues. Calcule-la pour chaque prix. Quel prix rapporte le plus ?",
+            "Une chargée d'études de marché a vendu une gourde à six prix différents, dans six magasins semblables, pendant un mois.\nPrix (€) : 8, 10, 12, 14, 16, 18. Ventes (centaines) : 52, 47, 41, 37, 30, 25.\na) Construis le nuage de points.\nb) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nc) Décris la tendance du nuage.\nd) En moyenne, combien de centaines de gourdes perd-on par euro de plus ?\ne) La recette est prix × nombre de gourdes vendues. Calcule-la pour chaque prix.\nf) Quel prix rapporte le plus ?",
           reponses: [
             { question: "b)", attendu: ["(13 ; 38,7)", "G(13 ; 38,7)"], tolerance: 0.1, ordre: true },
-            { question: "c)", attendu: ["-2,7", "2,7"], tolerance: 0.1 },
-            { question: "d)", attendu: "14 €" },
+            { question: "d)", attendu: ["-2,7", "2,7"], tolerance: 0.1 },
+            { question: "f)", attendu: "14 €" },
           ],
           correction:
-            "a) Six points, de $(8 ; 52)$ à $(18 ; 25)$ : le nuage est dessiné ci-dessous.\nb) $\\bar{x} = \\dfrac{8 + 10 + 12 + 14 + 16 + 18}{6} = \\dfrac{78}{6} = 13$.\n$\\bar{y} = \\dfrac{52 + 47 + 41 + 37 + 30 + 25}{6} = \\dfrac{232}{6} \\approx 38{,}7$. Donc $G(13 ; 38{,}7)$.\nc) « Quand le prix augmente, les ventes ont tendance à diminuer ; les points se rapprochent d'une droite. »\nDe 8 € à 18 €, soit 10 € de plus : $25 - 52 = -27$ centaines. $-27 \\div 10 = -2{,}7$ : environ 2,7 centaines de gourdes perdues par euro.\nd) 52 centaines, ce sont 5 200 gourdes. $8 \\times 5\\,200 = 41\\,600$ € ; $10 \\times 4\\,700 = 47\\,000$ € ; $12 \\times 4\\,100 = 49\\,200$ € ; $14 \\times 3\\,700 = 51\\,800$ € ; $16 \\times 3\\,000 = 48\\,000$ € ; $18 \\times 2\\,500 = 45\\,000$ €.\nLe prix de 14 € rapporte le plus : 51 800 €.\n⛔ Le piège au d) : choisir 8 €, le prix qui vend le plus de gourdes. Vendre beaucoup n'est pas gagner le plus.\nRéponse : b) $G(13 ; 38{,}7)$ ; c) décroissante, $-2{,}7$ centaines par euro ; d) 14 €.",
+            "a) Six points, de $(8 ; 52)$ à $(18 ; 25)$ : le nuage est dessiné ci-dessous.\nb) $\\bar{x} = \\dfrac{8 + 10 + 12 + 14 + 16 + 18}{6} = \\dfrac{78}{6} = 13$.\n$\\bar{y} = \\dfrac{52 + 47 + 41 + 37 + 30 + 25}{6} = \\dfrac{232}{6} \\approx 38{,}7$. Donc $G(13 ; 38{,}7)$.\nc) « Quand le prix augmente, les ventes ont tendance à diminuer ; les points se rapprochent d'une droite. »\nd) De 8 € à 18 €, soit 10 € de plus : $25 - 52 = -27$ centaines. $-27 \\div 10 = -2{,}7$ : environ 2,7 centaines de gourdes perdues par euro.\ne) 52 centaines, ce sont 5 200 gourdes. $8 \\times 5\\,200 = 41\\,600$ € ; $10 \\times 4\\,700 = 47\\,000$ € ; $12 \\times 4\\,100 = 49\\,200$ € ; $14 \\times 3\\,700 = 51\\,800$ € ; $16 \\times 3\\,000 = 48\\,000$ € ; $18 \\times 2\\,500 = 45\\,000$ €.\nf) Le prix de 14 € rapporte le plus : 51 800 €.\n⛔ Le piège au f) : choisir 8 €, le prix qui vend le plus de gourdes. Vendre beaucoup n'est pas gagner le plus.\nRéponse : b) $G(13 ; 38{,}7)$ ; c) décroissante ; d) $-2{,}7$ centaines par euro ; e) de 41 600 € à 51 800 € ; f) 14 €.",
           schema: ecranSeulement(
             nuage([6, 20, 2, 20, 55, 5], [
               { x: 8, y: 52 },

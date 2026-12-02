@@ -177,12 +177,12 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "La courbe tracée est celle d'une fonction $f$, solution d'une équation $y' = ay$, avec sa tangente au point d'abscisse $0$.\na) Lire $f(0)$ et $f'(0)$.\nb) En déduire $a$, puis l'expression de $f(x)$.",
+            "La courbe tracée est celle d'une fonction $f$, solution d'une équation $y' = ay$, avec sa tangente au point d'abscisse $0$.\na) Lire $f(0)$ et $f'(0)$.\nb) En déduire $a$.\nc) En déduire l'expression de $f(x)$.",
           reponses: [
             { question: "a) f(0)", attendu: "2" },
             { question: "a) f'(0)", attendu: "1" },
-            { question: "b) a", attendu: "0.5" },
-            { question: "b) f(x)", attendu: "2e^(0.5x)" },
+            { question: "b)", attendu: "0.5" },
+            { question: "c)", attendu: "2e^(0.5x)" },
           ],
           figure: repere(
             [-3, 3, -1, 5],
@@ -190,7 +190,7 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
             [{ x: 0, y: 2, label: "" }],
           ),
           correction:
-            "a) La courbe passe par $(0 ; 2)$ : $f(0) = 2$. La tangente orange passe par $(0 ; 2)$ et $(-2 ; 0)$ : sa pente vaut $\\dfrac{2 - 0}{0 - (-2)} = 1$, donc $f'(0) = 1$.\nb) En $x = 0$, l'équation donne $f'(0) = a f(0)$, soit $1 = 2a$ : $a = 0{,}5$.\nLes solutions de $y' = 0{,}5y$ sont les $C\\mathrm{e}^{0{,}5x}$, et $f(0) = C = 2$. Donc $f(x) = 2\\mathrm{e}^{0{,}5x}$.\n⚠️ $a$ n'est pas la pente de la tangente : c'est la pente DIVISÉE par la valeur, $a = \\dfrac{f'(0)}{f(0)}$.\n⭐ Sur le dessin : la tangente coupe l'axe des abscisses en $-2$. Pour une solution de $y' = 0{,}5y$, elle le coupe toujours deux unités à gauche du point de contact : c'est $-\\dfrac{1}{a}$.",
+            "a) La courbe passe par $(0 ; 2)$ : $f(0) = 2$. La tangente orange passe par $(0 ; 2)$ et $(-2 ; 0)$ : sa pente vaut $\\dfrac{2 - 0}{0 - (-2)} = 1$, donc $f'(0) = 1$.\nb) En $x = 0$, l'équation donne $f'(0) = a f(0)$, soit $1 = 2a$ : $a = 0{,}5$.\nc) Les solutions de $y' = 0{,}5y$ sont les $C\\mathrm{e}^{0{,}5x}$, et $f(0) = C = 2$. Donc $f(x) = 2\\mathrm{e}^{0{,}5x}$.\n⚠️ $a$ n'est pas la pente de la tangente : c'est la pente DIVISÉE par la valeur, $a = \\dfrac{f'(0)}{f(0)}$.\n⭐ Sur le dessin : la tangente coupe l'axe des abscisses en $-2$. Pour une solution de $y' = 0{,}5y$, elle le coupe toujours deux unités à gauche du point de contact : c'est $-\\dfrac{1}{a}$.",
           micros: ["equadiff_reconnaitre", "equadiff_y_prime_ay"],
         },
         {
@@ -261,7 +261,7 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Un café servi à $80$ °C refroidit dans une pièce à $20$ °C. Sa température $\\theta(t)$, en °C, $t$ minutes après, vérifie la loi de refroidissement de Newton : $\\theta' = -0{,}1(\\theta - 20)$, avec $\\theta(0) = 80$.\na) Écrire l'équation sous la forme $y' = ay + b$.\nb) Déterminer $\\theta(t)$.\nc) Au bout de combien de temps le café est-il à $40$ °C ?\nd) Quelle est la limite de $\\theta(t)$ ? Interpréter.",
+            "Un café servi à $80$ °C refroidit dans une pièce à $20$ °C. Sa température $\\theta(t)$, en °C, $t$ minutes après, vérifie la loi de refroidissement de Newton : $\\theta' = -0{,}1(\\theta - 20)$, avec $\\theta(0) = 80$.\na) Écrire l'équation sous la forme $y' = ay + b$.\nb) Déterminer $\\theta(t)$.\nc) Au bout de combien de temps le café est-il à $40$ °C ?\nd) Quelle est la limite de $\\theta(t)$ ?\ne) Interpréter cette limite.",
           reponses: [
             { question: "a) a", attendu: "-0.1" },
             { question: "a) b", attendu: "2" },
@@ -270,21 +270,21 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
             { question: "d)", attendu: "20" },
           ],
           correction:
-            "a) $\\theta' = -0{,}1\\theta + 2$ : $a = -0{,}1$ et $b = 2$.\nb) $-\\dfrac{b}{a} = 20$ : $\\theta(t) = C\\mathrm{e}^{-0{,}1t} + 20$. $\\theta(0) = C + 20 = 80$ donne $C = 60$.\nDonc $\\theta(t) = 20 + 60\\mathrm{e}^{-0{,}1t}$.\nc) $20 + 60\\mathrm{e}^{-0{,}1t} = 40$ équivaut à $\\mathrm{e}^{-0{,}1t} = \\dfrac{1}{3}$, soit $t = 10\\ln 3 \\approx 11$ min.\nd) $\\mathrm{e}^{-0{,}1t} \\to 0$, donc $\\theta(t) \\to 20$ : le café finit à la température de la pièce.\n⚠️ C'est l'ÉCART $\\theta - 20$ qui décroît comme une exponentielle, pas la température elle-même : elle ne tend pas vers $0$ °C.\n⚠️ Sur le dessin, une graduation horizontale vaut $5$ min et une verticale $10$ °C.\n⭐ Sur le dessin : la courbe part de $80$ °C et s'aplatit sur la droite $y = 2$ ($20$ °C). Elle coupe la droite $y = 4$ ($40$ °C) au point rouge, vers $2{,}2$ graduations, soit $11$ min.",
+            "a) $\\theta' = -0{,}1\\theta + 2$ : $a = -0{,}1$ et $b = 2$.\nb) $-\\dfrac{b}{a} = 20$ : $\\theta(t) = C\\mathrm{e}^{-0{,}1t} + 20$. $\\theta(0) = C + 20 = 80$ donne $C = 60$.\nDonc $\\theta(t) = 20 + 60\\mathrm{e}^{-0{,}1t}$.\nc) $20 + 60\\mathrm{e}^{-0{,}1t} = 40$ équivaut à $\\mathrm{e}^{-0{,}1t} = \\dfrac{1}{3}$, soit $t = 10\\ln 3 \\approx 11$ min.\nd) $\\mathrm{e}^{-0{,}1t} \\to 0$, donc $\\theta(t) \\to 20$.\ne) Le café finit à la température de la pièce.\n⚠️ C'est l'ÉCART $\\theta - 20$ qui décroît comme une exponentielle, pas la température elle-même : elle ne tend pas vers $0$ °C.\n⚠️ Sur le dessin, une graduation horizontale vaut $5$ min et une verticale $10$ °C.\n⭐ Sur le dessin : la courbe part de $80$ °C et s'aplatit sur la droite $y = 2$ ($20$ °C). Elle coupe la droite $y = 4$ ($40$ °C) au point rouge, vers $2{,}2$ graduations, soit $11$ min.",
           schema: repere([-1, 8, -1, 9], [{ pts: echantillon((x) => 2 + 6 * Math.exp(-0.5 * x), 0, 8) }], [{ x: 2.2, y: 4, label: "" }], [2, 4]),
           micros: ["equadiff_y_prime_ay_b", "equadiff_condition_initiale", "equadiff_reconnaitre"],
         },
         {
           enonce:
-            "On charge un condensateur à travers une résistance, sous une tension $E = 5$ V. La tension $u(t)$ à ses bornes, en volts, $t$ millisecondes après la fermeture de l'interrupteur, vérifie $2u' + u = 5$ et $u(0) = 0$. La constante $\\tau = 2$ ms est le temps caractéristique du circuit.\na) Déterminer $u(t)$.\nb) Calculer $u(\\tau)$. Quel pourcentage de $E$ est atteint ?\nc) Au bout de combien de temps le condensateur est-il chargé à $99$ % ? Comparer à $5\\tau$.",
+            "On charge un condensateur à travers une résistance, sous une tension $E = 5$ V. La tension $u(t)$ à ses bornes, en volts, $t$ millisecondes après la fermeture de l'interrupteur, vérifie $2u' + u = 5$ et $u(0) = 0$. La constante $\\tau = 2$ ms est le temps caractéristique du circuit.\na) Déterminer $u(t)$.\nb) Calculer $u(\\tau)$.\nc) Quel pourcentage de $E$ la tension atteint-elle alors ?\nd) Au bout de combien de temps le condensateur est-il chargé à $99$ % ?\ne) Comparer cette durée à $5\\tau$.",
           reponses: [
             { question: "a)", attendu: "5(1-e^(-0.5t))" },
-            { question: "b) u(τ)", attendu: "3.16", tolerance: 0.011 },
-            { question: "b) %", attendu: "63", tolerance: 0.5 },
-            { question: "c)", attendu: "2ln(100)", tolerance: 0.05 },
+            { question: "b)", attendu: "3.16", tolerance: 0.011 },
+            { question: "c)", attendu: "63", tolerance: 0.5 },
+            { question: "d)", attendu: "2ln(100)", tolerance: 0.05 },
           ],
           correction:
-            "a) On divise par $2$ : $u' = -0{,}5u + 2{,}5$. $-\\dfrac{b}{a} = 5$ : $u(t) = C\\mathrm{e}^{-0{,}5t} + 5$.\n$u(0) = C + 5 = 0$, donc $C = -5$ et $u(t) = 5(1 - \\mathrm{e}^{-0{,}5t})$.\nb) $u(2) = 5(1 - \\mathrm{e}^{-1}) \\approx 3{,}16$ V, soit environ $63$ % de $E$.\nc) $u(t) = 4{,}95$ équivaut à $\\mathrm{e}^{-0{,}5t} = 0{,}01$, soit $t = 2\\ln(100) \\approx 9{,}2$ ms.\nC'est environ $4{,}6\\tau$ : un peu moins que les $5\\tau$ de la règle des physiciens.\n⚠️ On divise d'abord par $2$ : l'équation $2u' + u = 5$ donne $a = -0{,}5$, pas $a = -1$.\n⭐ Sur le dessin : la tension monte vite, puis s'aplatit sous la droite $y = 5$. Le point rouge marque $t = \\tau$, où $63$ % de la charge est faite.",
+            "a) On divise par $2$ : $u' = -0{,}5u + 2{,}5$. $-\\dfrac{b}{a} = 5$ : $u(t) = C\\mathrm{e}^{-0{,}5t} + 5$.\n$u(0) = C + 5 = 0$, donc $C = -5$ et $u(t) = 5(1 - \\mathrm{e}^{-0{,}5t})$.\nb) $u(2) = 5(1 - \\mathrm{e}^{-1}) \\approx 3{,}16$ V.\nc) Cela fait environ $63$ % de $E$.\nd) $u(t) = 4{,}95$ équivaut à $\\mathrm{e}^{-0{,}5t} = 0{,}01$, soit $t = 2\\ln(100) \\approx 9{,}2$ ms.\ne) C'est environ $4{,}6\\tau$ : un peu moins que les $5\\tau$ de la règle des physiciens.\n⚠️ On divise d'abord par $2$ : l'équation $2u' + u = 5$ donne $a = -0{,}5$, pas $a = -1$.\n⭐ Sur le dessin : la tension monte vite, puis s'aplatit sous la droite $y = 5$. Le point rouge marque $t = \\tau$, où $63$ % de la charge est faite.",
           schema: repere([-1, 12, -1, 6], [{ pts: echantillon((t) => 5 - 5 * Math.exp(-0.5 * t), 0, 12) }], [{ x: 2, y: 3.16, label: "" }], 5, true),
           micros: ["equadiff_y_prime_ay_b", "equadiff_condition_initiale"],
         },
@@ -304,15 +304,15 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "On considère $(E)$ : $y' = 2y - 4x$.\na) Déterminer les réels $m$ et $p$ tels que $g(x) = mx + p$ soit solution de $(E)$.\nb) Montrer que $y$ est solution de $(E)$ si, et seulement si, $y - g$ est solution de $y' = 2y$.\nc) En déduire les solutions de $(E)$, puis celle qui vérifie $y(0) = 0$.",
+            "On considère $(E)$ : $y' = 2y - 4x$.\na) Déterminer les réels $m$ et $p$ tels que $g(x) = mx + p$ soit solution de $(E)$.\nb) Montrer que $y$ est solution de $(E)$ si, et seulement si, $y - g$ est solution de $y' = 2y$.\nc) En déduire les solutions de $(E)$.\nd) Déterminer la solution de $(E)$ qui vérifie $y(0) = 0$.",
           reponses: [
             { question: "a) m", attendu: "2" },
             { question: "a) p", attendu: "1" },
-            { question: "c) solutions", attendu: ["Ce^(2x)+2x+1", "2x+1+Ce^(2x)"] },
-            { question: "c) y(0) = 0", attendu: "-e^(2x)+2x+1" },
+            { question: "c)", attendu: ["Ce^(2x)+2x+1", "2x+1+Ce^(2x)"] },
+            { question: "d)", attendu: "-e^(2x)+2x+1" },
           ],
           correction:
-            "a) $g' = m$. On veut $m = 2(mx + p) - 4x$ pour tout $x$, soit $m = (2m - 4)x + 2p$.\nLe coefficient de $x$ doit être nul : $2m - 4 = 0$, donc $m = 2$. Puis $m = 2p$ : $p = 1$. Donc $g(x) = 2x + 1$.\nb) Comme $g' = 2g - 4x$ : $y' = 2y - 4x$ équivaut à $y' - g' = 2y - 2g$, c'est-à-dire $(y - g)' = 2(y - g)$.\nc) $y - g = C\\mathrm{e}^{2x}$ : les solutions sont les $y(x) = C\\mathrm{e}^{2x} + 2x + 1$.\n$y(0) = C + 1 = 0$ donne $C = -1$ : $y(x) = -\\mathrm{e}^{2x} + 2x + 1$.\n⚠️ En a), « pour tout $x$ » : on identifie les coefficients. Une seule valeur de $x$ ne suffirait pas.\n⭐ Sur le dessin : la solution orange colle à la droite $y = 2x + 1$ vers la gauche, puis s'en écarte brutalement : $-\\mathrm{e}^{2x}$ l'emporte quand $x$ grandit.",
+            "a) $g' = m$. On veut $m = 2(mx + p) - 4x$ pour tout $x$, soit $m = (2m - 4)x + 2p$.\nLe coefficient de $x$ doit être nul : $2m - 4 = 0$, donc $m = 2$. Puis $m = 2p$ : $p = 1$. Donc $g(x) = 2x + 1$.\nb) Comme $g' = 2g - 4x$ : $y' = 2y - 4x$ équivaut à $y' - g' = 2y - 2g$, c'est-à-dire $(y - g)' = 2(y - g)$.\nc) $y - g = C\\mathrm{e}^{2x}$ : les solutions sont les $y(x) = C\\mathrm{e}^{2x} + 2x + 1$.\nd) $y(0) = C + 1 = 0$ donne $C = -1$ : $y(x) = -\\mathrm{e}^{2x} + 2x + 1$.\n⚠️ En a), « pour tout $x$ » : on identifie les coefficients. Une seule valeur de $x$ ne suffirait pas.\n⭐ Sur le dessin : la solution orange colle à la droite $y = 2x + 1$ vers la gauche, puis s'en écarte brutalement : $-\\mathrm{e}^{2x}$ l'emporte quand $x$ grandit.",
           schema: ecranSeulement(
             repere([-3, 2, -4, 4], [{ q: [0, 2, 1] }, { pts: echantillon((x) => -Math.exp(2 * x) + 2 * x + 1, -3, 2, -4, 4), couleur: ORANGE }]),
           ),
@@ -320,29 +320,29 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Après un accident, un polluant se déverse dans un étang. On modélise la masse $q(t)$ de polluant dans l'étang, en kg, $t$ jours après, par $q' + q = 10\\mathrm{e}^{-t}$ et $q(0) = 0$.\na) Vérifier que $g(t) = 10t\\,\\mathrm{e}^{-t}$ est solution de l'équation.\nb) En déduire toutes les solutions, puis $q(t)$.\nc) Quand la masse de polluant est-elle maximale ? Quelle est cette masse ?",
+            "Après un accident, un polluant se déverse dans un étang. On modélise la masse $q(t)$ de polluant dans l'étang, en kg, $t$ jours après, par $q' + q = 10\\mathrm{e}^{-t}$ et $q(0) = 0$.\na) Vérifier que $g(t) = 10t\\,\\mathrm{e}^{-t}$ est solution de l'équation.\nb) En déduire toutes les solutions de l'équation.\nc) Déterminer $q(t)$.\nd) Quand la masse de polluant est-elle maximale ?\ne) Quelle est cette masse maximale ?",
           reponses: [
-            { question: "b) solutions", attendu: ["Ce^(-t)+10te^(-t)", "10te^(-t)+Ce^(-t)", "(C+10t)e^(-t)", "(10t+C)e^(-t)"] },
-            { question: "b) q(t)", attendu: "10te^(-t)" },
-            { question: "c) temps", attendu: "1" },
-            { question: "c) masse", attendu: "10e^(-1)", tolerance: 0.011 },
+            { question: "b)", attendu: ["Ce^(-t)+10te^(-t)", "10te^(-t)+Ce^(-t)", "(C+10t)e^(-t)", "(10t+C)e^(-t)"] },
+            { question: "c)", attendu: "10te^(-t)" },
+            { question: "d)", attendu: "1" },
+            { question: "e)", attendu: "10e^(-1)", tolerance: 0.011 },
           ],
           correction:
-            "a) $g'(t) = 10\\mathrm{e}^{-t} - 10t\\,\\mathrm{e}^{-t}$. Donc $g'(t) + g(t) = 10\\mathrm{e}^{-t}$ : $g$ est solution.\nb) L'équation s'écrit $q' = -q + 10\\mathrm{e}^{-t}$. Les solutions sont $g$ plus celles de $y' = -y$ : $q(t) = C\\mathrm{e}^{-t} + 10t\\,\\mathrm{e}^{-t}$.\n$q(0) = C = 0$ : $q(t) = 10t\\,\\mathrm{e}^{-t}$ ; c'est $g$ elle-même.\nc) $q'(t) = 10(1 - t)\\mathrm{e}^{-t}$, du signe de $1 - t$ : $q$ croît sur $[0 ; 1]$, puis décroît.\nLe maximum est atteint au bout d'un jour : $q(1) = 10\\mathrm{e}^{-1} \\approx 3{,}68$ kg.\n⚠️ Ici le second membre n'est pas constant : la formule $C\\mathrm{e}^{at} - \\dfrac{b}{a}$ ne s'applique PAS. On passe par la solution particulière.\n⭐ Sur le dessin : la masse monte tant que l'apport l'emporte, culmine au point rouge après un jour, puis l'étang élimine plus qu'il ne reçoit.",
+            "a) $g'(t) = 10\\mathrm{e}^{-t} - 10t\\,\\mathrm{e}^{-t}$. Donc $g'(t) + g(t) = 10\\mathrm{e}^{-t}$ : $g$ est solution.\nb) L'équation s'écrit $q' = -q + 10\\mathrm{e}^{-t}$. Les solutions sont $g$ plus celles de $y' = -y$ : $q(t) = C\\mathrm{e}^{-t} + 10t\\,\\mathrm{e}^{-t}$.\nc) $q(0) = C = 0$ : $q(t) = 10t\\,\\mathrm{e}^{-t}$ ; c'est $g$ elle-même.\nd) $q'(t) = 10(1 - t)\\mathrm{e}^{-t}$, du signe de $1 - t$ : $q$ croît sur $[0 ; 1]$, puis décroît.\nLe maximum est atteint au bout d'un jour.\ne) $q(1) = 10\\mathrm{e}^{-1} \\approx 3{,}68$ kg.\n⚠️ Ici le second membre n'est pas constant : la formule $C\\mathrm{e}^{at} - \\dfrac{b}{a}$ ne s'applique PAS. On passe par la solution particulière.\n⭐ Sur le dessin : la masse monte tant que l'apport l'emporte, culmine au point rouge après un jour, puis l'étang élimine plus qu'il ne reçoit.",
           schema: repere([-1, 7, -1, 5], [{ pts: echantillon((t) => 10 * t * Math.exp(-t), 0, 7) }], [{ x: 1, y: 3.68, label: "" }]),
           micros: ["equadiff_solution_particuliere", "equadiff_condition_initiale"],
         },
         {
           enonce:
-            "Une épargnante place son argent à intérêts composés en continu, au taux de $3$ % par an, et verse régulièrement $1\\,200$ euros par an. Son capital $K(t)$, en euros, $t$ années après l'ouverture, vérifie $K' = 0{,}03K + 1\\,200$ et $K(0) = 0$.\na) Déterminer $K(t)$.\nb) Calculer le capital au bout de $10$ ans, à l'euro près. Quelle part vient des intérêts ?\nc) Que devient $K(t)$ quand $t$ tend vers $+\\infty$ ?",
+            "Une épargnante place son argent à intérêts composés en continu, au taux de $3$ % par an, et verse régulièrement $1\\,200$ euros par an. Son capital $K(t)$, en euros, $t$ années après l'ouverture, vérifie $K' = 0{,}03K + 1\\,200$ et $K(0) = 0$.\na) Déterminer $K(t)$.\nb) Calculer le capital au bout de $10$ ans, à l'euro près.\nc) Quelle part de ce capital vient des intérêts ?\nd) Que devient $K(t)$ quand $t$ tend vers $+\\infty$ ?",
           reponses: [
             { question: "a)", attendu: "40000(e^(0.03t)-1)" },
-            { question: "b) capital", attendu: "13994", tolerance: 1 },
-            { question: "b) intérêts", attendu: "1994", tolerance: 1 },
-            { question: "c)", attendu: ["+∞", "∞"] },
+            { question: "b)", attendu: "13994", tolerance: 1 },
+            { question: "c)", attendu: "1994", tolerance: 1 },
+            { question: "d)", attendu: ["+∞", "∞"] },
           ],
           correction:
-            "a) $-\\dfrac{b}{a} = -\\dfrac{1\\,200}{0{,}03} = -40\\,000$ : $K(t) = C\\mathrm{e}^{0{,}03t} - 40\\,000$.\n$K(0) = C - 40\\,000 = 0$ : $C = 40\\,000$, et $K(t) = 40\\,000(\\mathrm{e}^{0{,}03t} - 1)$.\nb) $K(10) = 40\\,000(\\mathrm{e}^{0{,}3} - 1) \\approx 13\\,994$ euros. Elle a versé $12\\,000$ euros : les intérêts rapportent environ $1\\,994$ euros.\nc) $0{,}03 > 0$, donc $\\mathrm{e}^{0{,}03t} \\to +\\infty$ et $K(t) \\to +\\infty$.\n⚠️ Ici $a > 0$ : les solutions s'ÉLOIGNENT de la solution constante $-40\\,000$. Il n'y a pas d'équilibre.\n⭐ Sur le dessin (une graduation verticale vaut $5\\,000$ euros) : la courbe bleue du capital passe au-dessus de la droite grise des versements cumulés. L'écart entre les deux, ce sont les intérêts.",
+            "a) $-\\dfrac{b}{a} = -\\dfrac{1\\,200}{0{,}03} = -40\\,000$ : $K(t) = C\\mathrm{e}^{0{,}03t} - 40\\,000$.\n$K(0) = C - 40\\,000 = 0$ : $C = 40\\,000$, et $K(t) = 40\\,000(\\mathrm{e}^{0{,}03t} - 1)$.\nb) $K(10) = 40\\,000(\\mathrm{e}^{0{,}3} - 1) \\approx 13\\,994$ euros.\nc) Elle a versé $12\\,000$ euros : les intérêts rapportent environ $1\\,994$ euros.\nd) $0{,}03 > 0$, donc $\\mathrm{e}^{0{,}03t} \\to +\\infty$ et $K(t) \\to +\\infty$.\n⚠️ Ici $a > 0$ : les solutions s'ÉLOIGNENT de la solution constante $-40\\,000$. Il n'y a pas d'équilibre.\n⭐ Sur le dessin (une graduation verticale vaut $5\\,000$ euros) : la courbe bleue du capital passe au-dessus de la droite grise des versements cumulés. L'écart entre les deux, ce sont les intérêts.",
           schema: ecranSeulement(
             repere(
               [-1, 13, -1, 5],
@@ -356,11 +356,11 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "La courbe tracée est celle d'une solution $f$ d'une équation $y' = ay + b$. On lit : $f(0) = 1$, la tangente en $0$ a pour pente $1$, et la courbe s'approche de la droite $y = 3$ en $+\\infty$.\na) Justifier que $-\\dfrac{b}{a} = 3$. En déduire une relation entre $a$ et $b$.\nb) Avec la tangente en $0$, trouver $a$ et $b$.\nc) En déduire $f(x)$.",
+            "La courbe tracée est celle d'une solution $f$ d'une équation $y' = ay + b$. On lit : $f(0) = 1$, la tangente en $0$ a pour pente $1$, et la courbe s'approche de la droite $y = 3$ en $+\\infty$.\na) Justifier que $-\\dfrac{b}{a} = 3$.\nb) En déduire une relation entre $a$ et $b$.\nc) Avec la tangente en $0$, trouver $a$ et $b$.\nd) En déduire $f(x)$.",
           reponses: [
-            { question: "b) a", attendu: "-0.5" },
-            { question: "b) b", attendu: "1.5" },
-            { question: "c)", attendu: "3-2e^(-0.5x)" },
+            { question: "c) a", attendu: "-0.5" },
+            { question: "c) b", attendu: "1.5" },
+            { question: "d)", attendu: "3-2e^(-0.5x)" },
           ],
           figure: repere(
             [-2, 7, -1, 4],
@@ -369,7 +369,7 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
             3,
           ),
           correction:
-            "a) Les solutions sont les $C\\mathrm{e}^{ax} - \\dfrac{b}{a}$. $f$ n'est pas constante ($C \\neq 0$) et a une limite finie : il faut $a < 0$, et alors $f \\to -\\dfrac{b}{a}$.\nDonc $-\\dfrac{b}{a} = 3$, soit $b = -3a$.\nb) En $0$ : $f'(0) = a f(0) + b$, soit $1 = a - 3a = -2a$. Donc $a = -0{,}5$ et $b = 1{,}5$.\nc) $f(x) = C\\mathrm{e}^{-0{,}5x} + 3$ et $f(0) = C + 3 = 1$ : $C = -2$. Donc $f(x) = 3 - 2\\mathrm{e}^{-0{,}5x}$.\nVérification : $f'(x) = \\mathrm{e}^{-0{,}5x}$, et $f'(0) = 1$.\n⚠️ Avec $a > 0$, $C\\mathrm{e}^{ax}$ partirait vers l'infini : une limite finie impose $a < 0$.\n⭐ Sur le dessin : la tangente orange en $(0 ; 1)$ a pour pente $1$, et la courbe se couche sur la droite $y = 3$, la solution constante.",
+            "a) Les solutions sont les $C\\mathrm{e}^{ax} - \\dfrac{b}{a}$. $f$ n'est pas constante ($C \\neq 0$) et a une limite finie : il faut $a < 0$, et alors $f \\to -\\dfrac{b}{a}$.\nDonc $-\\dfrac{b}{a} = 3$.\nb) On en déduit $b = -3a$.\nc) En $0$ : $f'(0) = a f(0) + b$, soit $1 = a - 3a = -2a$. Donc $a = -0{,}5$ et $b = 1{,}5$.\nd) $f(x) = C\\mathrm{e}^{-0{,}5x} + 3$ et $f(0) = C + 3 = 1$ : $C = -2$. Donc $f(x) = 3 - 2\\mathrm{e}^{-0{,}5x}$.\nVérification : $f'(x) = \\mathrm{e}^{-0{,}5x}$, et $f'(0) = 1$.\n⚠️ Avec $a > 0$, $C\\mathrm{e}^{ax}$ partirait vers l'infini : une limite finie impose $a < 0$.\n⭐ Sur le dessin : la tangente orange en $(0 ; 1)$ a pour pente $1$, et la courbe se couche sur la droite $y = 3$, la solution constante.",
           micros: ["equadiff_reconnaitre", "equadiff_y_prime_ay_b"],
         },
       ],
@@ -389,31 +389,31 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
         {
           titre: "Une espèce réintroduite",
           enonce:
-            "On réintroduit une espèce dans une réserve. Sa population $y(t)$, en centaines d'individus, $t$ années après, vérifie $y' = 0{,}05y(10 - y)$ et $y(0) = 1$. On admet que $y(t) > 0$ pour tout $t \\geqslant 0$.\na) Cette équation est-elle de la forme $y' = ay + b$ ?\nb) On pose $z = \\dfrac{1}{y}$. Montrer que $z' = -0{,}5z + 0{,}05$.\nc) En déduire $z(t)$, puis montrer que $y(t) = \\dfrac{10}{1 + 9\\mathrm{e}^{-0{,}5t}}$.\nd) Déterminer la limite de $y(t)$. Interpréter.\ne) Au bout de combien de temps la population atteint-elle $500$ individus ?",
+            "On réintroduit une espèce dans une réserve. Sa population $y(t)$, en centaines d'individus, $t$ années après, vérifie $y' = 0{,}05y(10 - y)$ et $y(0) = 1$. On admet que $y(t) > 0$ pour tout $t \\geqslant 0$.\na) Cette équation est-elle de la forme $y' = ay + b$ ?\nb) On pose $z = \\dfrac{1}{y}$. Montrer que $z' = -0{,}5z + 0{,}05$.\nc) En déduire $z(t)$.\nd) Montrer que $y(t) = \\dfrac{10}{1 + 9\\mathrm{e}^{-0{,}5t}}$.\ne) Déterminer la limite de $y(t)$.\nf) Interpréter cette limite.\ng) Au bout de combien de temps la population atteint-elle $500$ individus ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
-            { question: "c) z(t)", attendu: "0.9e^(-0.5t)+0.1" },
-            { question: "d)", attendu: "10" },
-            { question: "e)", attendu: "2ln(9)", tolerance: 0.05 },
+            { question: "c)", attendu: "0.9e^(-0.5t)+0.1" },
+            { question: "e)", attendu: "10" },
+            { question: "g)", attendu: "2ln(9)", tolerance: 0.05 },
           ],
           correction:
-            "a) Non : $y' = 0{,}5y - 0{,}05y^2$ contient $y^2$. On ne sait pas la résoudre directement.\nb) $z' = -\\dfrac{y'}{y^2} = -\\dfrac{0{,}5y - 0{,}05y^2}{y^2}$ $= -\\dfrac{0{,}5}{y} + 0{,}05$.\nDonc $z' = -0{,}5z + 0{,}05$.\nc) $-\\dfrac{b}{a} = \\dfrac{0{,}05}{0{,}5} = 0{,}1$ : $z(t) = C\\mathrm{e}^{-0{,}5t} + 0{,}1$. Et $z(0) = \\dfrac{1}{y(0)} = 1$, donc $C = 0{,}9$.\n$y(t) = \\dfrac{1}{0{,}9\\mathrm{e}^{-0{,}5t} + 0{,}1}$. On multiplie en haut et en bas par $10$ : $y(t) = \\dfrac{10}{1 + 9\\mathrm{e}^{-0{,}5t}}$.\nd) $\\mathrm{e}^{-0{,}5t} \\to 0$, donc $y(t) \\to 10$. La population se stabilise vers $1\\,000$ individus : c'est ce que la réserve peut nourrir.\ne) $y(t) = 5$ équivaut à $1 + 9\\mathrm{e}^{-0{,}5t} = 2$, soit $\\mathrm{e}^{-0{,}5t} = \\dfrac{1}{9}$, et $t = 2\\ln 9 \\approx 4{,}4$ ans.\n⚠️ La condition initiale se transforme elle aussi : $z(0) = \\dfrac{1}{y(0)}$. Ici elle vaut $1$ parce que $y(0) = 1$ ; avec $y(0) = 2$, ce serait $0{,}5$.\n⭐ Sur le dessin : la courbe en S part lentement, s'accélère jusqu'au point rouge (la moitié, $500$ individus), puis ralentit et se couche sur la droite $y = 10$.",
+            "a) Non : $y' = 0{,}5y - 0{,}05y^2$ contient $y^2$. On ne sait pas la résoudre directement.\nb) $z' = -\\dfrac{y'}{y^2} = -\\dfrac{0{,}5y - 0{,}05y^2}{y^2}$ $= -\\dfrac{0{,}5}{y} + 0{,}05$.\nDonc $z' = -0{,}5z + 0{,}05$.\nc) $-\\dfrac{b}{a} = \\dfrac{0{,}05}{0{,}5} = 0{,}1$ : $z(t) = C\\mathrm{e}^{-0{,}5t} + 0{,}1$. Et $z(0) = \\dfrac{1}{y(0)} = 1$, donc $C = 0{,}9$.\nd) $y(t) = \\dfrac{1}{0{,}9\\mathrm{e}^{-0{,}5t} + 0{,}1}$. On multiplie en haut et en bas par $10$ : $y(t) = \\dfrac{10}{1 + 9\\mathrm{e}^{-0{,}5t}}$.\ne) $\\mathrm{e}^{-0{,}5t} \\to 0$, donc $y(t) \\to 10$.\nf) La population se stabilise vers $1\\,000$ individus : c'est ce que la réserve peut nourrir.\ng) $y(t) = 5$ équivaut à $1 + 9\\mathrm{e}^{-0{,}5t} = 2$, soit $\\mathrm{e}^{-0{,}5t} = \\dfrac{1}{9}$, et $t = 2\\ln 9 \\approx 4{,}4$ ans.\n⚠️ La condition initiale se transforme elle aussi : $z(0) = \\dfrac{1}{y(0)}$. Ici elle vaut $1$ parce que $y(0) = 1$ ; avec $y(0) = 2$, ce serait $0{,}5$.\n⭐ Sur le dessin : la courbe en S part lentement, s'accélère jusqu'au point rouge (la moitié, $500$ individus), puis ralentit et se couche sur la droite $y = 10$.",
           schema: repere([-1, 14, -1, 11], [{ pts: echantillon((t) => 10 / (1 + 9 * Math.exp(-0.5 * t)), 0, 14) }], [{ x: 4.39, y: 5, label: "" }], 10, true),
           micros: ["equadiff_defi", "equadiff_reconnaitre", "equadiff_y_prime_ay_b", "equadiff_condition_initiale"],
         },
         {
           titre: "Une perfusion",
           enonce:
-            "Un patient reçoit un médicament par perfusion, à raison de $4$ mg par heure ; son organisme en élimine $20$ % par heure. La quantité $q(t)$ de médicament dans le sang, en mg, vérifie $q' = -0{,}2q + 4$, avec $q(0) = 0$. Le médicament est efficace au-dessus de $15$ mg.\na) Déterminer $q(t)$.\nb) Au bout de combien de temps le médicament devient-il efficace ?\nc) On arrête la perfusion au bout de $10$ heures. Ensuite, $q' = -0{,}2q$. Calculer $q(10)$, puis exprimer $q(t)$ pour $t \\geqslant 10$.\nd) Pendant combien de temps, en tout, le médicament est-il efficace ?",
+            "Un patient reçoit un médicament par perfusion, à raison de $4$ mg par heure ; son organisme en élimine $20$ % par heure. La quantité $q(t)$ de médicament dans le sang, en mg, vérifie $q' = -0{,}2q + 4$, avec $q(0) = 0$. Le médicament est efficace au-dessus de $15$ mg.\na) Déterminer $q(t)$.\nb) Au bout de combien de temps le médicament devient-il efficace ?\nc) On arrête la perfusion au bout de $10$ heures. Ensuite, $q' = -0{,}2q$. Calculer $q(10)$.\nd) Exprimer $q(t)$ pour $t \\geqslant 10$.\ne) Pendant combien de temps, en tout, le médicament est-il efficace ?",
           reponses: [
             { question: "a)", attendu: "20(1-e^(-0.2t))" },
             { question: "b)", attendu: "5ln(4)", tolerance: 0.011 },
-            { question: "c) q(10)", attendu: "20(1-e^(-2))", tolerance: 0.011 },
-            { question: "c) q(t)", attendu: "20(1-e^(-2))e^(-0.2(t-10))", tolerance: 0.05 },
-            { question: "d)", attendu: ["3.78", "3h47", "3h47min"], tolerance: 0.011 },
+            { question: "c)", attendu: "20(1-e^(-2))", tolerance: 0.011 },
+            { question: "d)", attendu: "20(1-e^(-2))e^(-0.2(t-10))", tolerance: 0.05 },
+            { question: "e)", attendu: ["3.78", "3h47", "3h47min"], tolerance: 0.011 },
           ],
           correction:
-            "a) $-\\dfrac{b}{a} = \\dfrac{4}{0{,}2} = 20$ : $q(t) = C\\mathrm{e}^{-0{,}2t} + 20$. $q(0) = C + 20 = 0$, donc $q(t) = 20(1 - \\mathrm{e}^{-0{,}2t})$.\nb) $q(t) = 15$ équivaut à $\\mathrm{e}^{-0{,}2t} = 0{,}25$, soit $t = 5\\ln 4 \\approx 6{,}93$ h.\nc) $q(10) = 20(1 - \\mathrm{e}^{-2}) \\approx 17{,}29$ mg.\nPour $t \\geqslant 10$ : $q(t) = K\\mathrm{e}^{-0{,}2t}$, et la condition en $10$ donne $K\\mathrm{e}^{-2} = q(10)$.\nDonc $q(t) = q(10)\\,\\mathrm{e}^{-0{,}2(t - 10)}$.\nd) Pour $t \\geqslant 10$, $q(t) = 15$ équivaut à $\\mathrm{e}^{-0{,}2(t - 10)} = \\dfrac{15}{q(10)}$, soit $t = 10 + 5\\ln\\left(\\dfrac{q(10)}{15}\\right) \\approx 10{,}71$ h.\nLe médicament est efficace de $6{,}93$ h à $10{,}71$ h : environ $3{,}78$ h, soit $3$ h $47$ min.\n⚠️ Après l'arrêt, la condition initiale est en $t = 10$, pas en $0$ : on n'écrit pas $q(t) = q(10)\\mathrm{e}^{-0{,}2t}$.\n⭐ Sur le dessin (une graduation verticale vaut $5$ mg) : la courbe monte vers $20$ mg, puis redescend après $10$ h. La partie au-dessus de la droite $y = 3$ ($15$ mg) est la période efficace, entre les deux points rouges.",
+            "a) $-\\dfrac{b}{a} = \\dfrac{4}{0{,}2} = 20$ : $q(t) = C\\mathrm{e}^{-0{,}2t} + 20$. $q(0) = C + 20 = 0$, donc $q(t) = 20(1 - \\mathrm{e}^{-0{,}2t})$.\nb) $q(t) = 15$ équivaut à $\\mathrm{e}^{-0{,}2t} = 0{,}25$, soit $t = 5\\ln 4 \\approx 6{,}93$ h.\nc) $q(10) = 20(1 - \\mathrm{e}^{-2}) \\approx 17{,}29$ mg.\nd) Pour $t \\geqslant 10$ : $q(t) = K\\mathrm{e}^{-0{,}2t}$, et la condition en $10$ donne $K\\mathrm{e}^{-2} = q(10)$.\nDonc $q(t) = q(10)\\,\\mathrm{e}^{-0{,}2(t - 10)}$.\ne) Pour $t \\geqslant 10$, $q(t) = 15$ équivaut à $\\mathrm{e}^{-0{,}2(t - 10)} = \\dfrac{15}{q(10)}$, soit $t = 10 + 5\\ln\\left(\\dfrac{q(10)}{15}\\right) \\approx 10{,}71$ h.\nLe médicament est efficace de $6{,}93$ h à $10{,}71$ h : environ $3{,}78$ h, soit $3$ h $47$ min.\n⚠️ Après l'arrêt, la condition initiale est en $t = 10$, pas en $0$ : on n'écrit pas $q(t) = q(10)\\mathrm{e}^{-0{,}2t}$.\n⭐ Sur le dessin (une graduation verticale vaut $5$ mg) : la courbe monte vers $20$ mg, puis redescend après $10$ h. La partie au-dessus de la droite $y = 3$ ($15$ mg) est la période efficace, entre les deux points rouges.",
           schema: repere(
             [-1, 14, -1, 5],
             [{ pts: echantillon((t) => (t <= 10 ? 4 * (1 - Math.exp(-0.2 * t)) : 4 * (1 - Math.exp(-2)) * Math.exp(-0.2 * (t - 10))), 0, 14) }],
@@ -452,14 +452,14 @@ export const exercicesEquationDifferentielleTerminale: FicheExercicesData = {
         {
           titre: "Une maison sans chauffage",
           enonce:
-            "Un matin, le chauffage d'une maison tombe en panne. Dehors, la température monte : elle vaut $10 + t$ degrés, $t$ heures après $6$ h. La température intérieure $\\theta(t)$, en °C, vérifie $\\theta' = -0{,}5\\big(\\theta - (10 + t)\\big)$, avec $\\theta(0) = 20$.\na) Vérifier que $g(t) = t + 8$ est une solution de l'équation.\nb) En déduire $\\theta(t)$.\nc) Étudier les variations de $\\theta$ sur $[0 ; 10]$. Quelle est la température intérieure la plus basse, et à quelle heure ?\nd) Comparer $\\theta(t)$ à la température extérieure quand $t$ devient grand.",
+            "Un matin, le chauffage d'une maison tombe en panne. Dehors, la température monte : elle vaut $10 + t$ degrés, $t$ heures après $6$ h. La température intérieure $\\theta(t)$, en °C, vérifie $\\theta' = -0{,}5\\big(\\theta - (10 + t)\\big)$, avec $\\theta(0) = 20$.\na) Vérifier que $g(t) = t + 8$ est une solution de l'équation.\nb) En déduire $\\theta(t)$.\nc) Étudier les variations de $\\theta$ sur $[0 ; 10]$.\nd) Quelle est la température intérieure la plus basse ?\ne) À quelle heure est-elle atteinte ?\nf) Comparer $\\theta(t)$ à la température extérieure quand $t$ devient grand.",
           reponses: [
             { question: "b)", attendu: "12e^(-0.5t)+t+8" },
-            { question: "c) minimum", attendu: "10+2ln(6)", tolerance: 0.05 },
-            { question: "c) heure", attendu: ["9 h 35", "9h35", "9:35", "9h35min"] },
+            { question: "d)", attendu: "10+2ln(6)", tolerance: 0.05 },
+            { question: "e)", attendu: ["9 h 35", "9h35", "9:35", "9h35min"] },
           ],
           correction:
-            "a) $g'(t) = 1$. Et $-0{,}5\\big(t + 8 - 10 - t\\big) = -0{,}5 \\times (-2) = 1$ : $g$ est solution.\nb) L'équation s'écrit $\\theta' = -0{,}5\\theta + 5 + 0{,}5t$. Les solutions sont $g$ plus celles de $y' = -0{,}5y$ : $\\theta(t) = C\\mathrm{e}^{-0{,}5t} + t + 8$.\n$\\theta(0) = C + 8 = 20$ donne $C = 12$ : $\\theta(t) = 12\\mathrm{e}^{-0{,}5t} + t + 8$.\nc) $\\theta'(t) = -6\\mathrm{e}^{-0{,}5t} + 1$. $\\theta'(t) \\geqslant 0$ équivaut à $\\mathrm{e}^{-0{,}5t} \\leqslant \\dfrac{1}{6}$, soit $t \\geqslant 2\\ln 6 \\approx 3{,}58$.\n$\\theta$ décroît sur $[0 ; 2\\ln 6]$, puis croît. Le minimum vaut $\\theta(2\\ln 6) = 2 + 2\\ln 6 + 8 \\approx 13{,}6$ °C, vers $9$ h $35$.\nd) $\\theta(t) - (t + 8) = 12\\mathrm{e}^{-0{,}5t} \\to 0$ : la température intérieure finit par valoir la température extérieure moins $2$ °C. La maison suit le dehors avec deux heures de retard.\n⚠️ Le second membre dépend de $t$ : il n'y a PAS de solution constante, et la formule $-\\dfrac{b}{a}$ ne s'applique pas. On passe par $g$.\n⭐ Sur le dessin (une graduation verticale vaut $2$ °C) : la courbe bleue de l'intérieur descend jusqu'au point rouge, puis rejoint la droite orange $y = \\dfrac{t + 8}{2}$, juste sous la droite grise de l'extérieur.",
+            "a) $g'(t) = 1$. Et $-0{,}5\\big(t + 8 - 10 - t\\big) = -0{,}5 \\times (-2) = 1$ : $g$ est solution.\nb) L'équation s'écrit $\\theta' = -0{,}5\\theta + 5 + 0{,}5t$. Les solutions sont $g$ plus celles de $y' = -0{,}5y$ : $\\theta(t) = C\\mathrm{e}^{-0{,}5t} + t + 8$.\n$\\theta(0) = C + 8 = 20$ donne $C = 12$ : $\\theta(t) = 12\\mathrm{e}^{-0{,}5t} + t + 8$.\nc) $\\theta'(t) = -6\\mathrm{e}^{-0{,}5t} + 1$. $\\theta'(t) \\geqslant 0$ équivaut à $\\mathrm{e}^{-0{,}5t} \\leqslant \\dfrac{1}{6}$, soit $t \\geqslant 2\\ln 6 \\approx 3{,}58$.\n$\\theta$ décroît sur $[0 ; 2\\ln 6]$, puis croît.\nd) Le minimum vaut $\\theta(2\\ln 6) = 2 + 2\\ln 6 + 8 \\approx 13{,}6$ °C.\ne) Il est atteint pour $t = 2\\ln 6 \\approx 3{,}58$, soit $3$ h $35$ après $6$ h : vers $9$ h $35$.\nf) $\\theta(t) - (t + 8) = 12\\mathrm{e}^{-0{,}5t} \\to 0$ : la température intérieure finit par valoir la température extérieure moins $2$ °C. La maison suit le dehors avec deux heures de retard.\n⚠️ Le second membre dépend de $t$ : il n'y a PAS de solution constante, et la formule $-\\dfrac{b}{a}$ ne s'applique pas. On passe par $g$.\n⭐ Sur le dessin (une graduation verticale vaut $2$ °C) : la courbe bleue de l'intérieur descend jusqu'au point rouge, puis rejoint la droite orange $y = \\dfrac{t + 8}{2}$, juste sous la droite grise de l'extérieur.",
           schema: repere(
             [-1, 11, -1, 11],
             [

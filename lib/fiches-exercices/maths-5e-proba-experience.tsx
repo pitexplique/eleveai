@@ -303,7 +303,7 @@ export const exercicesProbaExperience5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un sac contient $7$ billes vertes, $5$ jaunes et $3$ noires, toutes de même taille. On tire une bille au hasard.\na) Combien y a-t-il d'issues possibles ?\nb) Calcule la probabilité de tirer une bille verte, puis jaune, puis noire.\nc) Simplifie les fractions quand c'est possible.",
+            "Un sac contient $7$ billes vertes, $5$ jaunes et $3$ noires, toutes de même taille. On tire une bille au hasard.\na) Combien y a-t-il d'issues possibles ?\nb) Calcule la probabilité de tirer chaque couleur : verte, jaune et noire.\nc) Simplifie les fractions quand c'est possible.",
           reponses: [
             { question: "a)", attendu: "15" },
             { question: "b) verte", attendu: "7/15" },
@@ -362,16 +362,16 @@ export const exercicesProbaExperience5e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On tire au hasard une carte parmi $20$ cartes numérotées de $1$ à $20$.\na) Combien y a-t-il d'issues ? Sont-elles équiprobables ?\nb) Quelle est la probabilité de tirer un multiple de $5$ ?\nc) Quelle est la probabilité de tirer un nombre à deux chiffres ?\nd) Quelle est la probabilité de tirer un nombre qui se termine par $7$ ?",
+            "On tire au hasard une carte parmi $20$ cartes numérotées de $1$ à $20$.\na) Combien y a-t-il d'issues ?\nb) Ces issues sont-elles équiprobables ?\nc) Quelle est la probabilité de tirer un multiple de $5$ ?\nd) Quelle est la probabilité de tirer un nombre à deux chiffres ?\ne) Quelle est la probabilité de tirer un nombre qui se termine par $7$ ?",
           reponses: [
-            { question: "a) nb", attendu: "20" },
-            { question: "a) équi.", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "1/5" },
-            { question: "c)", attendu: "11/20" },
-            { question: "d)", attendu: "1/10" },
+            { question: "a)", attendu: "20" },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "1/5" },
+            { question: "d)", attendu: "11/20" },
+            { question: "e)", attendu: "1/10" },
           ],
           correction:
-            "a) Chaque carte est une issue : $20$ issues. On tire au hasard, donc elles ont toutes la même chance.\nb) Les multiples de $5$ : $5$, $10$, $15$ et $20$. $P = \\dfrac{4}{20} = \\dfrac{1}{5}$.\nc) Les nombres à deux chiffres vont de $10$ à $20$ : $11$ cartes. $P = \\dfrac{11}{20}$.\nd) Se terminent par $7$ : $7$ et $17$. $P = \\dfrac{2}{20} = \\dfrac{1}{10}$.\n⛔ Le piège au c) : compter de $10$ à $20$ comme $10$ nombres. Avec $10$ ET $20$, il y en a $20 - 10 + 1 = 11$.\nRéponse : a) $20$ issues équiprobables ; b) $\\dfrac{1}{5}$ ; c) $\\dfrac{11}{20}$ ; d) $\\dfrac{1}{10}$.",
+            "a) Chaque carte est une issue : $20$ issues.\nb) On tire au hasard, donc elles ont toutes la même chance : elles sont équiprobables.\nc) Les multiples de $5$ : $5$, $10$, $15$ et $20$. $P = \\dfrac{4}{20} = \\dfrac{1}{5}$.\nd) Les nombres à deux chiffres vont de $10$ à $20$ : $11$ cartes. $P = \\dfrac{11}{20}$.\ne) Se terminent par $7$ : $7$ et $17$. $P = \\dfrac{2}{20} = \\dfrac{1}{10}$.\n⛔ Le piège au d) : compter de $10$ à $20$ comme $10$ nombres. Avec $10$ ET $20$, il y en a $20 - 10 + 1 = 11$.\nRéponse : a) $20$ issues ; b) oui ; c) $\\dfrac{1}{5}$ ; d) $\\dfrac{11}{20}$ ; e) $\\dfrac{1}{10}$.",
           schema: ecranSeulement(
             billes([{ label: "1", couleur: GRIS }, { label: "2", couleur: GRIS }, { label: "3", couleur: GRIS }, { label: "4", couleur: GRIS }, { label: "5", couleur: ORANGE }, { label: "6", couleur: GRIS }, { label: "7", couleur: GRIS }, { label: "8", couleur: GRIS }, { label: "9", couleur: GRIS }, { label: "10", couleur: ORANGE }, { label: "11", couleur: GRIS }, { label: "12", couleur: GRIS }, { label: "13", couleur: GRIS }, { label: "14", couleur: GRIS }, { label: "15", couleur: ORANGE }, { label: "16", couleur: GRIS }, { label: "17", couleur: GRIS }, { label: "18", couleur: GRIS }, { label: "19", couleur: GRIS }, { label: "20", couleur: ORANGE }]),
           ),
@@ -379,18 +379,18 @@ export const exercicesProbaExperience5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Cette roue est partagée en $10$ secteurs égaux : J pour jaune, V pour violet, O pour orange.\na) Les $10$ secteurs sont-ils équiprobables ? Et les trois couleurs ?\nb) Calcule la probabilité de chaque couleur, en fraction puis en décimal.\nc) Quelle couleur a le plus de chances de sortir ?",
+            "Cette roue est partagée en $10$ secteurs égaux : J pour jaune, V pour violet, O pour orange.\na) Les $10$ secteurs sont-ils équiprobables ?\nb) Les trois couleurs sont-elles équiprobables ?\nc) Calcule la probabilité de chaque couleur, en fraction puis en décimal.\nd) Quelle couleur a le plus de chances de sortir ?",
           reponses: [
-            { question: "a) sect.", attendu: ["oui", "vrai"] },
-            { question: "a) coul.", attendu: ["non", "faux"] },
-            { question: "b) J", attendu: "1/2" },
-            { question: "b) V", attendu: "3/10" },
-            { question: "b) O", attendu: "1/5" },
-            { question: "c)", attendu: ["jaune", "le jaune", "J"] },
+            { question: "a)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c) J", attendu: "1/2" },
+            { question: "c) V", attendu: "3/10" },
+            { question: "c) O", attendu: "1/5" },
+            { question: "d)", attendu: ["jaune", "le jaune", "J"] },
           ],
           figure: roue([{ label: "J", poids: 1, couleur: JAUNE }, { label: "V", poids: 1, couleur: VIOLET }, { label: "J", poids: 1, couleur: JAUNE }, { label: "O", poids: 1, couleur: ORANGE }, { label: "J", poids: 1, couleur: JAUNE }, { label: "V", poids: 1, couleur: VIOLET }, { label: "J", poids: 1, couleur: JAUNE }, { label: "O", poids: 1, couleur: ORANGE }, { label: "J", poids: 1, couleur: JAUNE }, { label: "V", poids: 1, couleur: VIOLET }]),
           correction:
-            "a) Les secteurs sont égaux : chacun a la même chance, $\\dfrac{1}{10}$. Mais les couleurs n'ont pas le même nombre de secteurs : elles ne sont pas équiprobables.\nb) Je compte les secteurs de chaque couleur.\nJaune : $5$ secteurs, $P = \\dfrac{5}{10} = \\dfrac{1}{2} = 0{,}5$.\nViolet : $3$ secteurs, $P = \\dfrac{3}{10} = 0{,}3$.\nOrange : $2$ secteurs, $P = \\dfrac{2}{10} = \\dfrac{1}{5} = 0{,}2$.\nc) Le jaune, qui a le plus de secteurs.\n⭐ Contrôle : $0{,}5 + 0{,}3 + 0{,}2 = 1$.\n⛔ Le piège : « trois couleurs, donc une chance sur trois chacune ». Ce sont les SECTEURS qui ont la même chance, pas les couleurs.\nRéponse : jaune $\\dfrac{1}{2}$, violet $\\dfrac{3}{10}$, orange $\\dfrac{1}{5}$ ; c'est le jaune.",
+            "a) Les secteurs sont égaux : chacun a la même chance, $\\dfrac{1}{10}$.\nb) Mais les couleurs n'ont pas le même nombre de secteurs : elles ne sont pas équiprobables.\nc) Je compte les secteurs de chaque couleur.\nJaune : $5$ secteurs, $P = \\dfrac{5}{10} = \\dfrac{1}{2} = 0{,}5$.\nViolet : $3$ secteurs, $P = \\dfrac{3}{10} = 0{,}3$.\nOrange : $2$ secteurs, $P = \\dfrac{2}{10} = \\dfrac{1}{5} = 0{,}2$.\nd) Le jaune, qui a le plus de secteurs.\n⭐ Contrôle : $0{,}5 + 0{,}3 + 0{,}2 = 1$.\n⛔ Le piège : « trois couleurs, donc une chance sur trois chacune ». Ce sont les SECTEURS qui ont la même chance, pas les couleurs.\nRéponse : a) oui ; b) non ; c) jaune $\\dfrac{1}{2}$, violet $\\dfrac{3}{10}$, orange $\\dfrac{1}{5}$ ; d) le jaune.",
           micros: ["proba_equiprobabilite", "proba_calculer"],
         },
         {
@@ -411,66 +411,66 @@ export const exercicesProbaExperience5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans un tiroir, il y a $5$ chaussettes noires, $4$ blanches et $3$ rayées. Karim en prend une au hasard, dans le noir.\na) Combien y a-t-il d'issues possibles ?\nb) Calcule la probabilité de prendre une chaussette noire, puis blanche, puis rayée.\nc) Donne un événement certain et un événement impossible pour cette expérience.\nd) Quelle est la probabilité de ne pas prendre une chaussette noire ?",
+            "Dans un tiroir, il y a $5$ chaussettes noires, $4$ blanches et $3$ rayées. Karim en prend une au hasard, dans le noir.\na) Combien y a-t-il d'issues possibles ?\nb) Calcule la probabilité de prendre chaque couleur : noire, blanche et rayée.\nc) Donne un événement certain pour cette expérience.\nd) Donne un événement impossible pour cette expérience.\ne) Quelle est la probabilité de ne pas prendre une chaussette noire ?",
           reponses: [
             { question: "a)", attendu: "12" },
             { question: "b) noire", attendu: "5/12" },
             { question: "b) blanc", attendu: "1/3" },
             { question: "b) rayée", attendu: "1/4" },
-            { question: "d)", attendu: "7/12" },
+            { question: "e)", attendu: "7/12" },
           ],
           correction:
-            "a) Chaque chaussette est une issue : $5 + 4 + 3 = 12$ issues, toutes avec la même chance.\nb) $P(\\text{noire}) = \\dfrac{5}{12}$ ; $P(\\text{blanche}) = \\dfrac{4}{12} = \\dfrac{1}{3}$ ; $P(\\text{rayée}) = \\dfrac{3}{12} = \\dfrac{1}{4}$.\nc) Certain : « prendre une chaussette noire, blanche ou rayée » : toutes les issues le réalisent, sa probabilité est $1$.\nImpossible : « prendre une chaussette rouge » : aucune issue ne le réalise, sa probabilité est $0$.\nd) Pas noire : blanche ou rayée, $4 + 3 = 7$ chaussettes. $P = \\dfrac{7}{12}$.\n⭐ Contrôle : $\\dfrac{5}{12} + \\dfrac{7}{12} = 1$.\n⛔ Le piège au d) : répondre $\\dfrac{1}{3}$ en ne pensant qu'aux blanches. « Pas noire » réunit TOUTES les autres chaussettes.\nRéponse : a) $12$ issues ; b) $\\dfrac{5}{12}$, $\\dfrac{1}{3}$ et $\\dfrac{1}{4}$ ; d) $\\dfrac{7}{12}$.",
+            "a) Chaque chaussette est une issue : $5 + 4 + 3 = 12$ issues, toutes avec la même chance.\nb) $P(\\text{noire}) = \\dfrac{5}{12}$ ; $P(\\text{blanche}) = \\dfrac{4}{12} = \\dfrac{1}{3}$ ; $P(\\text{rayée}) = \\dfrac{3}{12} = \\dfrac{1}{4}$.\nc) Certain : « prendre une chaussette noire, blanche ou rayée » : toutes les issues le réalisent, sa probabilité est $1$.\nd) Impossible : « prendre une chaussette rouge » : aucune issue ne le réalise, sa probabilité est $0$.\ne) Pas noire : blanche ou rayée, $4 + 3 = 7$ chaussettes. $P = \\dfrac{7}{12}$.\n⭐ Contrôle : $\\dfrac{5}{12} + \\dfrac{7}{12} = 1$.\n⛔ Le piège au e) : répondre $\\dfrac{1}{3}$ en ne pensant qu'aux blanches. « Pas noire » réunit TOUTES les autres chaussettes.\nRéponse : a) $12$ issues ; b) $\\dfrac{5}{12}$, $\\dfrac{1}{3}$ et $\\dfrac{1}{4}$ ; c) « prendre une chaussette noire, blanche ou rayée » ; d) « prendre une chaussette rouge » ; e) $\\dfrac{7}{12}$.",
           schema: ecranSeulement(billes([{ label: "N", couleur: NOIR }, { label: "N", couleur: NOIR }, { label: "N", couleur: NOIR }, { label: "N", couleur: NOIR }, { label: "N", couleur: NOIR }, { label: "B", couleur: BLANC }, { label: "B", couleur: BLANC }, { label: "B", couleur: BLANC }, { label: "B", couleur: BLANC }, { label: "R", couleur: ORANGE }, { label: "R", couleur: ORANGE }, { label: "R", couleur: ORANGE }])),
           micros: ["proba_vocabulaire", "proba_issue", "proba_calculer", "proba_defi"],
         },
         {
           enonce:
-            "À la fête de l'école, deux stands proposent une roue. Les secteurs d'une même roue sont égaux ; on gagne sur un secteur G.\na) Quelle est la probabilité de gagner avec la roue A ? Avec la roue B ?\nb) Écris ces deux probabilités en nombre décimal, arrondi au centième si besoin.\nc) Quelle roue vaut-il mieux choisir ?\nd) Léo préfère la roue A « parce qu'elle a moins de secteurs perdants ». A-t-il raison ?",
+            "À la fête de l'école, deux stands proposent une roue. Les secteurs d'une même roue sont égaux ; on gagne sur un secteur G.\na) Quelle est la probabilité de gagner avec la roue A ?\nb) Quelle est la probabilité de gagner avec la roue B ?\nc) Écris ces deux probabilités en nombre décimal, arrondi au centième si besoin.\nd) Quelle roue vaut-il mieux choisir ?\ne) Léo préfère la roue A « parce qu'elle a moins de secteurs perdants ». A-t-il raison ?",
           reponses: [
-            { question: "a) A", attendu: "1/3" },
-            { question: "a) B", attendu: "3/8" },
-            { question: "b) A", attendu: "0,33", tolerance: 0.005 },
-            { question: "b) B", attendu: ["0,375", "0,38"], tolerance: 0.005 },
-            { question: "c)", attendu: ["B", "roue B", "la roue B"] },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "1/3" },
+            { question: "b)", attendu: "3/8" },
+            { question: "c) A", attendu: "0,33", tolerance: 0.005 },
+            { question: "c) B", attendu: ["0,375", "0,38"], tolerance: 0.005 },
+            { question: "d)", attendu: ["B", "roue B", "la roue B"] },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           figure: deux(
             nomme("Roue A", roue([{ label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }])),
             nomme("Roue B", roue([{ label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }, { label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }, { label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }])),
           ),
           correction:
-            "a) Roue A : $3$ secteurs égaux, dont $1$ gagnant. $P_A = \\dfrac{1}{3}$.\nRoue B : $8$ secteurs égaux, dont $3$ gagnants. $P_B = \\dfrac{3}{8}$.\nb) $1 \\div 3 \\approx 0{,}33$ et $3 \\div 8 = 0{,}375 \\approx 0{,}38$.\nc) $0{,}375 > 0{,}33$ : la roue B donne un peu plus de chances de gagner.\nd) Non. La roue A a moins de secteurs perdants ($2$ contre $5$), mais aussi moins de secteurs en tout. On compare des PROBABILITÉS, pas des nombres de secteurs.\n⛔ Le piège : comparer $1$ et $3$ secteurs gagnants, ou $2$ et $5$ perdants. Il faut diviser par le nombre de secteurs de CHAQUE roue.\nRéponse : $P_A = \\dfrac{1}{3} \\approx 0{,}33$ ; $P_B = \\dfrac{3}{8} = 0{,}375$ ; la roue B.",
+            "a) Roue A : $3$ secteurs égaux, dont $1$ gagnant. $P_A = \\dfrac{1}{3}$.\nb) Roue B : $8$ secteurs égaux, dont $3$ gagnants. $P_B = \\dfrac{3}{8}$.\nc) $1 \\div 3 \\approx 0{,}33$ et $3 \\div 8 = 0{,}375 \\approx 0{,}38$.\nd) $0{,}375 > 0{,}33$ : la roue B donne un peu plus de chances de gagner.\ne) Non. La roue A a moins de secteurs perdants ($2$ contre $5$), mais aussi moins de secteurs en tout. On compare des PROBABILITÉS, pas des nombres de secteurs.\n⛔ Le piège : comparer $1$ et $3$ secteurs gagnants, ou $2$ et $5$ perdants. Il faut diviser par le nombre de secteurs de CHAQUE roue.\nRéponse : a) $P_A = \\dfrac{1}{3}$ ; b) $P_B = \\dfrac{3}{8}$ ; c) $0{,}33$ et $0{,}375$ ; d) la roue B ; e) non.",
           micros: ["proba_calculer", "proba_equiprobabilite", "proba_defi"],
         },
         {
           enonce:
-            "Pour la sortie de fin d'année, on tire au sort la destination parmi cinq papiers : musée, zoo, parc, plage, château.\na) Écris les issues de l'expérience. Sont-elles équiprobables ?\nb) E est l'événement « une sortie en plein air » : zoo, parc ou plage. Calcule sa probabilité.\nc) F est l'événement « le nom de la sortie contient la lettre a ». Quelles issues le réalisent ? Calcule sa probabilité.\nd) L'événement « aller au cinéma » est-il possible ?",
+            "Pour la sortie de fin d'année, on tire au sort la destination parmi cinq papiers : musée, zoo, parc, plage, château.\na) Écris les issues de l'expérience.\nb) Ces issues sont-elles équiprobables ?\nc) E est l'événement « une sortie en plein air » : zoo, parc ou plage. Calcule sa probabilité.\nd) F est l'événement « le nom de la sortie contient la lettre a ». Quelles issues le réalisent ?\ne) Calcule la probabilité de l'événement F.\nf) L'événement « aller au cinéma » est-il possible ?",
           reponses: [
-            { question: "a) liste", attendu: "musée ; zoo ; parc ; plage ; château" },
-            { question: "a) équi.", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "3/5" },
-            { question: "c) liste", attendu: "parc ; plage ; château" },
-            { question: "c) P(F)", attendu: "3/5" },
-            { question: "d)", attendu: ["non", "impossible"] },
+            { question: "a)", attendu: "musée ; zoo ; parc ; plage ; château" },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "3/5" },
+            { question: "d)", attendu: "parc ; plage ; château" },
+            { question: "e)", attendu: "3/5" },
+            { question: "f)", attendu: ["non", "impossible"] },
           ],
           correction:
-            "a) Les issues sont les $5$ destinations : musée, zoo, parc, plage et château. Les papiers sont tirés au hasard : elles ont toutes la même chance, $\\dfrac{1}{5}$.\nb) E est réalisé par $3$ issues : zoo, parc et plage. $P(E) = \\dfrac{3}{5}$.\nc) Je relis chaque mot : parc, plage et château contiennent un a ; musée et zoo, non. $P(F) = \\dfrac{3}{5}$.\nd) Aucun papier ne porte « cinéma » : l'événement est impossible, sa probabilité est $0$.\n⭐ E et F ont la même probabilité, mais pas les mêmes issues : zoo réalise E et pas F ; château réalise F et pas E.\n⛔ Le piège au c) : oublier château, où le a porte un accent circonflexe. â, c'est bien la lettre a.\nRéponse : a) $5$ issues équiprobables ; b) $P(E) = \\dfrac{3}{5}$ ; c) parc, plage, château, et $P(F) = \\dfrac{3}{5}$ ; d) non, il est impossible.",
+            "a) Les issues sont les $5$ destinations : musée, zoo, parc, plage et château.\nb) Les papiers sont tirés au hasard : elles ont toutes la même chance, $\\dfrac{1}{5}$.\nc) E est réalisé par $3$ issues : zoo, parc et plage. $P(E) = \\dfrac{3}{5}$.\nd) Je relis chaque mot : parc, plage et château contiennent un a ; musée et zoo, non.\ne) $3$ issues sur $5$ : $P(F) = \\dfrac{3}{5}$.\nf) Aucun papier ne porte « cinéma » : l'événement est impossible, sa probabilité est $0$.\n⭐ E et F ont la même probabilité, mais pas les mêmes issues : zoo réalise E et pas F ; château réalise F et pas E.\n⛔ Le piège au d) : oublier château, où le a porte un accent circonflexe. â, c'est bien la lettre a.\nRéponse : a) musée, zoo, parc, plage, château ; b) oui ; c) $P(E) = \\dfrac{3}{5}$ ; d) parc, plage, château ; e) $P(F) = \\dfrac{3}{5}$ ; f) non, il est impossible.",
           schema: ecranSeulement(tableauProba(["destination", "E", "F"], [["musée", "non", "non"], ["zoo", "oui", "non"], ["parc", "oui", "oui"], ["plage", "oui", "oui"], ["château", "non", "oui"]], [[1, 1], [2, 1], [3, 1], [2, 2], [3, 2], [4, 2]])),
           micros: ["proba_issue", "proba_vocabulaire"],
         },
         {
           enonce:
-            "On choisit au hasard un mois de l'année, en tirant son nom dans un chapeau. On prend une année qui n'est pas bissextile.\na) Combien y a-t-il d'issues ?\nb) Quelle est la probabilité de tirer un mois de $31$ jours ? Un mois de $30$ jours ? Février ?\nc) Vérifie que la somme de ces trois probabilités vaut $1$. Pourquoi ?\nd) Quelle est la probabilité de tirer un mois dont le nom finit par « bre » ?",
+            "On choisit au hasard un mois de l'année, en tirant son nom dans un chapeau. On prend une année qui n'est pas bissextile.\na) Combien y a-t-il d'issues ?\nb) Quelle est la probabilité de tirer un mois de $31$ jours ?\nc) Quelle est la probabilité de tirer un mois de $30$ jours ?\nd) Quelle est la probabilité de tirer février ?\ne) Vérifie que la somme de ces trois probabilités vaut $1$.\nf) Pourquoi cette somme vaut-elle $1$ ?\ng) Quelle est la probabilité de tirer un mois dont le nom finit par « bre » ?",
           reponses: [
             { question: "a)", attendu: "12" },
-            { question: "b) 31 j", attendu: "7/12" },
-            { question: "b) 30 j", attendu: "1/3" },
-            { question: "b) févr.", attendu: "1/12" },
-            { question: "d)", attendu: "1/3" },
+            { question: "b)", attendu: "7/12" },
+            { question: "c)", attendu: "1/3" },
+            { question: "d)", attendu: "1/12" },
+            { question: "g)", attendu: "1/3" },
           ],
           correction:
-            "a) Les $12$ mois sont les issues, et chaque papier a la même chance.\nb) $31$ jours : janvier, mars, mai, juillet, août, octobre et décembre. $P = \\dfrac{7}{12}$.\n$30$ jours : avril, juin, septembre et novembre. $P = \\dfrac{4}{12} = \\dfrac{1}{3}$.\nFévrier est seul : $P = \\dfrac{1}{12}$.\nc) $\\dfrac{7}{12} + \\dfrac{4}{12} + \\dfrac{1}{12}$ $= \\dfrac{12}{12} = 1$. Chaque mois est dans un groupe et un seul : les trois groupes réunissent toutes les issues.\nd) Septembre, octobre, novembre et décembre : $P = \\dfrac{4}{12} = \\dfrac{1}{3}$.\n⛔ Le piège au b) : oublier que juillet ET août ont tous les deux $31$ jours. Je compte sur les bosses de mes poings : chaque bosse est un mois de $31$ jours.\nRéponse : a) $12$ issues ; b) $\\dfrac{7}{12}$, $\\dfrac{1}{3}$ et $\\dfrac{1}{12}$ ; d) $\\dfrac{1}{3}$.",
+            "a) Les $12$ mois sont les issues, et chaque papier a la même chance.\nb) $31$ jours : janvier, mars, mai, juillet, août, octobre et décembre. $P = \\dfrac{7}{12}$.\nc) $30$ jours : avril, juin, septembre et novembre. $P = \\dfrac{4}{12} = \\dfrac{1}{3}$.\nd) Février est seul : $P = \\dfrac{1}{12}$.\ne) $\\dfrac{7}{12} + \\dfrac{4}{12} + \\dfrac{1}{12}$ $= \\dfrac{12}{12} = 1$.\nf) Chaque mois est dans un groupe et un seul : les trois groupes réunissent toutes les issues.\ng) Septembre, octobre, novembre et décembre : $P = \\dfrac{4}{12} = \\dfrac{1}{3}$.\n⛔ Le piège au b) : oublier que juillet ET août ont tous les deux $31$ jours. Je compte sur les bosses de mes poings : chaque bosse est un mois de $31$ jours.\nRéponse : a) $12$ issues ; b) $\\dfrac{7}{12}$ ; c) $\\dfrac{1}{3}$ ; d) $\\dfrac{1}{12}$ ; e) $\\dfrac{12}{12} = 1$ ; f) chaque mois est dans un seul groupe ; g) $\\dfrac{1}{3}$.",
           schema: ecranSeulement(
             tableauProba(["mois", "jours"], [["janvier", "31"], ["février", "28"], ["mars", "31"], ["avril", "30"], ["mai", "31"], ["juin", "30"], ["juillet", "31"], ["août", "31"], ["septembre", "30"], ["octobre", "31"], ["novembre", "30"], ["décembre", "31"]], [[0, 1], [2, 1], [4, 1], [6, 1], [7, 1], [9, 1], [11, 1]]),
           ),
@@ -478,16 +478,16 @@ export const exercicesProbaExperience5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Emma prépare un sac de $12$ billes pour un jeu. Elle veut que la probabilité de tirer une bille rouge soit $\\dfrac{1}{4}$, celle de tirer une bleue $\\dfrac{1}{2}$, et que les autres billes soient vertes.\na) Combien de billes rouges doit-elle mettre ? De billes bleues ?\nb) Combien de vertes ? Quelle est la probabilité de tirer une verte ?\nc) Pourrait-elle obtenir les mêmes probabilités avec $10$ billes ?",
+            "Emma prépare un sac de $12$ billes pour un jeu. Elle veut que la probabilité de tirer une bille rouge soit $\\dfrac{1}{4}$, celle de tirer une bleue $\\dfrac{1}{2}$, et que les autres billes soient vertes.\na) Combien de billes rouges doit-elle mettre ?\nb) Combien de billes bleues doit-elle mettre ?\nc) Combien de billes vertes y aura-t-il ?\nd) Quelle est la probabilité de tirer une bille verte ?\ne) Pourrait-elle obtenir les mêmes probabilités avec $10$ billes ?",
           reponses: [
-            { question: "a) rouge", attendu: "3" },
-            { question: "a) bleue", attendu: "6" },
-            { question: "b) verte", attendu: "3" },
-            { question: "b) P", attendu: "1/4" },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "3" },
+            { question: "b)", attendu: "6" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "1/4" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Un quart des $12$ billes doit être rouge : $12 \\div 4 = 3$ rouges.\nLa moitié des $12$ billes doit être bleue : $12 \\div 2 = 6$ bleues.\nb) Il reste $12 - 3 - 6 = 3$ vertes. $P(\\text{verte}) = \\dfrac{3}{12} = \\dfrac{1}{4}$.\n⭐ Contrôle : $\\dfrac{3}{12} + \\dfrac{6}{12} + \\dfrac{3}{12} = 1$.\nc) Il faudrait $10 \\div 4 = 2{,}5$ billes rouges : on ne coupe pas une bille en deux. Avec $10$ billes, c'est impossible.\n⛔ Le piège au a) : mettre $1$ rouge et $2$ bleues, en recopiant les fractions. Avec $12$ billes, $P(\\text{rouge})$ vaudrait alors $\\dfrac{1}{12}$, pas $\\dfrac{1}{4}$.\nRéponse : a) $3$ rouges et $6$ bleues ; b) $3$ vertes et $\\dfrac{1}{4}$ ; c) non.",
+            "a) Un quart des $12$ billes doit être rouge : $12 \\div 4 = 3$ rouges.\nb) La moitié des $12$ billes doit être bleue : $12 \\div 2 = 6$ bleues.\nc) Il reste $12 - 3 - 6 = 3$ vertes.\nd) $P(\\text{verte}) = \\dfrac{3}{12} = \\dfrac{1}{4}$.\n⭐ Contrôle : $\\dfrac{3}{12} + \\dfrac{6}{12} + \\dfrac{3}{12} = 1$.\ne) Il faudrait $10 \\div 4 = 2{,}5$ billes rouges : on ne coupe pas une bille en deux. Avec $10$ billes, c'est impossible.\n⛔ Le piège aux a) et b) : mettre $1$ rouge et $2$ bleues, en recopiant les fractions. Avec $12$ billes, $P(\\text{rouge})$ vaudrait alors $\\dfrac{1}{12}$, pas $\\dfrac{1}{4}$.\nRéponse : a) $3$ rouges ; b) $6$ bleues ; c) $3$ vertes ; d) $\\dfrac{1}{4}$ ; e) non.",
           schema: billes([{ couleur: ROUGE }, { couleur: ROUGE }, { couleur: ROUGE }, { couleur: BLEU }, { couleur: BLEU }, { couleur: BLEU }, { couleur: BLEU }, { couleur: BLEU }, { couleur: BLEU }, { couleur: VERT }, { couleur: VERT }, { couleur: VERT }]),
           micros: ["proba_defi"],
         },
@@ -508,68 +508,68 @@ export const exercicesProbaExperience5e: FicheExercicesData = {
         {
           titre: "Le sac du Scrabble",
           enonce:
-            "Dans le Scrabble en français, le sac contient $102$ jetons : $100$ lettres et $2$ jokers blancs. Parmi eux, il y a $15$ E, $9$ A, $8$ I, $6$ O, $6$ U et $1$ Y ; les autres lettres sont des consonnes (règle officielle du jeu). On pioche un jeton au hasard dans le sac bien mélangé.\na) Combien y a-t-il d'issues possibles ?\nb) Quelle est la probabilité de piocher un E ? Un joker ?\nc) Quelle est la probabilité de piocher une voyelle (A, E, I, O, U ou Y) ? Donne aussi un arrondi au centième.\nd) Le Scrabble français n'a aucun jeton Ç. Quelle est la probabilité de piocher un Ç ? Comment appelle-t-on cet événement ?",
+            "Dans le Scrabble en français, le sac contient $102$ jetons : $100$ lettres et $2$ jokers blancs. Parmi eux, il y a $15$ E, $9$ A, $8$ I, $6$ O, $6$ U et $1$ Y ; les autres lettres sont des consonnes (règle officielle du jeu). On pioche un jeton au hasard dans le sac bien mélangé.\na) Combien y a-t-il d'issues possibles ?\nb) Quelle est la probabilité de piocher un E ?\nc) Quelle est la probabilité de piocher un joker ?\nd) Quelle est la probabilité de piocher une voyelle (A, E, I, O, U ou Y) ? Donne aussi un arrondi au centième.\ne) Le Scrabble français n'a aucun jeton Ç. Quelle est la probabilité de piocher un Ç ?\nf) Comment appelle-t-on l'événement « piocher un Ç » ?",
           reponses: [
             { question: "a)", attendu: "102" },
-            { question: "b) E", attendu: "5/34" },
-            { question: "b) joker", attendu: "1/51" },
-            { question: "c)", attendu: ["15/34", "0,44"], tolerance: 0.005 },
-            { question: "d) P", attendu: "0" },
-            { question: "d) nom", attendu: ["impossible", "événement impossible"] },
+            { question: "b)", attendu: "5/34" },
+            { question: "c)", attendu: "1/51" },
+            { question: "d)", attendu: ["15/34", "0,44"], tolerance: 0.005 },
+            { question: "e)", attendu: "0" },
+            { question: "f)", attendu: ["impossible", "événement impossible"] },
           ],
           figure: tableau(["jeton", "E", "A", "I", "O", "U", "Y"], ["nombre", 15, 9, 8, 6, 6, 1], true),
           correction:
-            "a) Chaque jeton est une issue : $102$ issues, qui ont toutes la même chance puisque le sac est bien mélangé.\nb) $15$ jetons E sur $102$ : $P(\\text{E}) = \\dfrac{15}{102} = \\dfrac{5}{34} \\approx 0{,}15$.\n$2$ jokers sur $102$ : $P(\\text{joker}) = \\dfrac{2}{102} = \\dfrac{1}{51}$.\nc) Les voyelles : $15 + 9 + 8 + 6 + 6 + 1 = 45$ jetons. $P = \\dfrac{45}{102} = \\dfrac{15}{34} \\approx 0{,}44$.\nd) Aucun jeton ne porte Ç : l'événement est impossible, sa probabilité est $0$.\n⛔ Le piège au b) : diviser par $26$, le nombre de lettres de l'alphabet. Les lettres n'ont pas toutes le même nombre de jetons : je divise par le nombre de JETONS.\nRéponse : a) $102$ ; b) $\\dfrac{5}{34}$ et $\\dfrac{1}{51}$ ; c) $\\dfrac{15}{34} \\approx 0{,}44$ ; d) $0$, c'est un événement impossible.",
+            "a) Chaque jeton est une issue : $102$ issues, qui ont toutes la même chance puisque le sac est bien mélangé.\nb) $15$ jetons E sur $102$ : $P(\\text{E}) = \\dfrac{15}{102} = \\dfrac{5}{34} \\approx 0{,}15$.\nc) $2$ jokers sur $102$ : $P(\\text{joker}) = \\dfrac{2}{102} = \\dfrac{1}{51}$.\nd) Les voyelles : $15 + 9 + 8 + 6 + 6 + 1 = 45$ jetons. $P = \\dfrac{45}{102} = \\dfrac{15}{34} \\approx 0{,}44$.\ne) Aucun jeton ne porte Ç : sa probabilité est $0$.\nf) C'est un événement impossible.\n⛔ Le piège aux b) et c) : diviser par $26$, le nombre de lettres de l'alphabet. Les lettres n'ont pas toutes le même nombre de jetons : je divise par le nombre de JETONS.\nRéponse : a) $102$ ; b) $\\dfrac{5}{34}$ ; c) $\\dfrac{1}{51}$ ; d) $\\dfrac{15}{34} \\approx 0{,}44$ ; e) $0$ ; f) un événement impossible.",
           micros: ["proba_vocabulaire", "proba_issue", "proba_calculer"],
         },
         {
           titre: "La roue de la kermesse",
           enonce:
-            "Pour une kermesse, Lila prépare une roue de $12$ secteurs égaux. Elle colorie en vert les secteurs gagnants.\na) Combien de secteurs verts faut-il pour que la probabilité de gagner soit $\\dfrac{1}{4}$ ? Pour qu'elle soit $\\dfrac{1}{3}$ ?\nb) Elle colorie finalement $4$ secteurs en vert. Quelle est la probabilité de perdre ?\nc) Peut-elle obtenir une probabilité de gagner égale à $\\dfrac{1}{5}$ avec cette roue ? Pourquoi ?\nd) Combien de secteurs faudrait-il au minimum à une roue pour pouvoir obtenir $\\dfrac{1}{4}$, $\\dfrac{1}{3}$ et aussi $\\dfrac{1}{5}$ ?",
+            "Pour une kermesse, Lila prépare une roue de $12$ secteurs égaux. Elle colorie en vert les secteurs gagnants.\na) Combien de secteurs verts faut-il pour que la probabilité de gagner soit $\\dfrac{1}{4}$ ?\nb) Combien de secteurs verts faut-il pour que la probabilité de gagner soit $\\dfrac{1}{3}$ ?\nc) Elle colorie finalement $4$ secteurs en vert. Quelle est la probabilité de perdre ?\nd) Peut-elle obtenir une probabilité de gagner égale à $\\dfrac{1}{5}$ avec cette roue ?\ne) Justifie ta réponse.\nf) Combien de secteurs faudrait-il au minimum à une roue pour pouvoir obtenir $\\dfrac{1}{4}$, $\\dfrac{1}{3}$ et aussi $\\dfrac{1}{5}$ ?",
           reponses: [
-            { question: "a) 1/4", attendu: "3" },
-            { question: "a) 1/3", attendu: "4" },
-            { question: "b)", attendu: "2/3" },
-            { question: "c)", attendu: ["non", "faux"] },
-            { question: "d)", attendu: "60" },
+            { question: "a)", attendu: "3" },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: "2/3" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: "60" },
           ],
           correction:
-            "a) Pour $\\dfrac{1}{4}$ : un quart des $12$ secteurs, $12 \\div 4 = 3$ secteurs verts. Pour $\\dfrac{1}{3}$ : $12 \\div 3 = 4$ secteurs verts.\nb) $4$ secteurs gagnants, donc $12 - 4 = 8$ perdants. $P(\\text{perdre}) = \\dfrac{8}{12} = \\dfrac{2}{3}$.\n⭐ Contrôle : $\\dfrac{4}{12} + \\dfrac{8}{12} = 1$.\nc) Non : il faudrait $12 \\div 5 = 2{,}4$ secteurs verts. On ne colorie pas un morceau de secteur : ils doivent rester égaux.\nd) Le nombre de secteurs doit se partager en quarts, en tiers ET en cinquièmes : c'est un multiple de $4$, de $3$ et de $5$. Le plus petit est $60$.\n⛔ Le piège au c) : colorier $2$ secteurs et croire obtenir un cinquième. $\\dfrac{2}{12} = \\dfrac{1}{6}$, ce n'est pas $\\dfrac{1}{5}$.\nRéponse : a) $3$, puis $4$ ; b) $\\dfrac{2}{3}$ ; c) non ; d) $60$ secteurs.",
+            "a) Pour $\\dfrac{1}{4}$ : un quart des $12$ secteurs, $12 \\div 4 = 3$ secteurs verts.\nb) Pour $\\dfrac{1}{3}$ : $12 \\div 3 = 4$ secteurs verts.\nc) $4$ secteurs gagnants, donc $12 - 4 = 8$ perdants. $P(\\text{perdre}) = \\dfrac{8}{12} = \\dfrac{2}{3}$.\n⭐ Contrôle : $\\dfrac{4}{12} + \\dfrac{8}{12} = 1$.\nd) Non.\ne) Il faudrait $12 \\div 5 = 2{,}4$ secteurs verts. On ne colorie pas un morceau de secteur : ils doivent rester égaux.\nf) Le nombre de secteurs doit se partager en quarts, en tiers ET en cinquièmes : c'est un multiple de $4$, de $3$ et de $5$. Le plus petit est $60$.\n⛔ Le piège au d) : colorier $2$ secteurs et croire obtenir un cinquième. $\\dfrac{2}{12} = \\dfrac{1}{6}$, ce n'est pas $\\dfrac{1}{5}$.\nRéponse : a) $3$ ; b) $4$ ; c) $\\dfrac{2}{3}$ ; d) non ; e) il faudrait $2{,}4$ secteurs verts ; f) $60$ secteurs.",
           schema: roue([{ label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }, { label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }, { label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }, { label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }]),
           micros: ["proba_defi", "proba_calculer", "proba_equiprobabilite"],
         },
         {
           titre: "Les oiseaux bagués",
           enonce:
-            "Dans une réserve naturelle, un ornithologue a bagué $40$ oiseaux cette année (relevé imaginé pour l'exercice). Le diagramme donne le nombre d'oiseaux bagués de chaque espèce. Il tire au hasard la fiche d'un oiseau bagué.\na) Quelle est la probabilité que ce soit une mésange ? Écris-la en fraction simplifiée, en décimal, puis en pourcentage.\nb) Quelle est la probabilité que ce soit un hibou ? Que ce ne soit pas une mésange ?\nc) L'an prochain, il bague $10$ mésanges de plus, et aucun autre oiseau. La probabilité de tirer une mésange augmente-t-elle ? Calcule-la.",
+            "Dans une réserve naturelle, un ornithologue a bagué $40$ oiseaux cette année (relevé imaginé pour l'exercice). Le diagramme donne le nombre d'oiseaux bagués de chaque espèce. Il tire au hasard la fiche d'un oiseau bagué.\na) Quelle est la probabilité que ce soit une mésange ? Écris-la en fraction simplifiée, en décimal, puis en pourcentage.\nb) Quelle est la probabilité que ce soit un hibou ?\nc) Quelle est la probabilité que ce ne soit pas une mésange ?\nd) L'an prochain, il bague $10$ mésanges de plus, et aucun autre oiseau. La probabilité de tirer une mésange augmente-t-elle ?\ne) Calcule la nouvelle probabilité de tirer une mésange.",
           reponses: [
             { question: "a)", attendu: ["9/20", "45 %"] },
-            { question: "b) hibou", attendu: ["1/10", "10 %"] },
-            { question: "b) pas M", attendu: ["11/20", "55 %"] },
-            { question: "c) augm.", attendu: ["oui", "vrai"] },
-            { question: "c) P", attendu: ["0,56", "56 %"] },
+            { question: "b)", attendu: ["1/10", "10 %"] },
+            { question: "c)", attendu: ["11/20", "55 %"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["0,56", "56 %"] },
           ],
           figure: diagramme("barres", [{ label: "mésange", value: 18 }, { label: "merle", value: 12 }, { label: "pic", value: 6 }, { label: "hibou", value: 4 }]),
           correction:
-            "a) Les $40$ fiches ont la même chance : $40$ issues. $18$ fiches de mésange : $P = \\dfrac{18}{40} = \\dfrac{9}{20} = 0{,}45$, soit $45$ %.\nb) $P(\\text{hibou}) = \\dfrac{4}{40} = \\dfrac{1}{10} = 0{,}1$.\nPas une mésange : $40 - 18 = 22$ fiches. $P = \\dfrac{22}{40} = \\dfrac{11}{20} = 0{,}55$.\nc) Il y a maintenant $18 + 10 = 28$ mésanges, sur $40 + 10 = 50$ oiseaux. $P = \\dfrac{28}{50} = 0{,}56$, soit $56$ %. Elle augmente : de $45$ % à $56$ %.\n⛔ Le piège au c) : calculer $\\dfrac{28}{40}$ en gardant l'ancien total. Les $10$ nouvelles mésanges font aussi grandir le nombre d'oiseaux.\nRéponse : a) $\\dfrac{9}{20} = 0{,}45$, soit $45$ % ; b) $\\dfrac{1}{10}$ et $\\dfrac{11}{20}$ ; c) oui, elle passe à $0{,}56$.",
+            "a) Les $40$ fiches ont la même chance : $40$ issues. $18$ fiches de mésange : $P = \\dfrac{18}{40} = \\dfrac{9}{20} = 0{,}45$, soit $45$ %.\nb) $P(\\text{hibou}) = \\dfrac{4}{40} = \\dfrac{1}{10} = 0{,}1$.\nc) Pas une mésange : $40 - 18 = 22$ fiches. $P = \\dfrac{22}{40} = \\dfrac{11}{20} = 0{,}55$.\nd) Oui : la part des mésanges grandit.\ne) Il y a maintenant $18 + 10 = 28$ mésanges, sur $40 + 10 = 50$ oiseaux. $P = \\dfrac{28}{50} = 0{,}56$, soit $56$ %. Elle augmente : de $45$ % à $56$ %.\n⛔ Le piège au e) : calculer $\\dfrac{28}{40}$ en gardant l'ancien total. Les $10$ nouvelles mésanges font aussi grandir le nombre d'oiseaux.\nRéponse : a) $\\dfrac{9}{20} = 0{,}45$, soit $45$ % ; b) $\\dfrac{1}{10}$ ; c) $\\dfrac{11}{20}$ ; d) oui ; e) $0{,}56$, soit $56$ %.",
           micros: ["proba_calculer", "proba_defi"],
         },
         {
           titre: "Le dé de Tom",
           enonce:
-            "Tom fabrique un dé à $6$ faces avec un patron de cube en carton. Il veut que la probabilité d'obtenir $1$ soit $\\dfrac{1}{2}$, celle d'obtenir $2$ soit $\\dfrac{1}{3}$, et celle d'obtenir $3$ soit $\\dfrac{1}{6}$.\na) Combien de faces doivent porter chaque nombre ? Dessine le patron avec ses nombres.\nb) Les faces du dé sont-elles équiprobables ? Et les nombres $1$, $2$ et $3$ ?\nc) Quelle est la probabilité d'obtenir un nombre impair ?\nd) Comment appelle-t-on l'événement « obtenir $4$ » ? Et l'événement « obtenir moins de $4$ » ?",
+            "Tom fabrique un dé à $6$ faces avec un patron de cube en carton. Il veut que la probabilité d'obtenir $1$ soit $\\dfrac{1}{2}$, celle d'obtenir $2$ soit $\\dfrac{1}{3}$, et celle d'obtenir $3$ soit $\\dfrac{1}{6}$.\na) Combien de faces doivent porter chaque nombre ?\nb) Dessine le patron avec ses nombres.\nc) Les faces du dé sont-elles équiprobables ?\nd) Les nombres $1$, $2$ et $3$ sont-ils équiprobables ?\ne) Quelle est la probabilité d'obtenir un nombre impair ?\nf) Comment appelle-t-on l'événement « obtenir $4$ » ?\ng) Comment appelle-t-on l'événement « obtenir moins de $4$ » ?",
           reponses: [
             { question: "a) le 1", attendu: "3" },
             { question: "a) le 2", attendu: "2" },
             { question: "a) le 3", attendu: "1" },
-            { question: "b) faces", attendu: ["oui", "vrai"] },
-            { question: "b) nomb.", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "2/3" },
-            { question: "d) 4", attendu: ["impossible"] },
-            { question: "d) < 4", attendu: ["certain"] },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "2/3" },
+            { question: "f)", attendu: ["impossible"] },
+            { question: "g)", attendu: ["certain"] },
           ],
           correction:
-            "a) Les $6$ faces du cube ont la même chance. La moitié des $6$ faces porte le $1$ : $3$ faces. Le tiers des $6$ faces porte le $2$ : $2$ faces. Le sixième des $6$ faces porte le $3$ : $1$ face.\n⭐ Contrôle : $3 + 2 + 1 = 6$ faces.\nb) Les faces, oui : le cube est régulier, chaque face a une chance sur $6$. Les nombres, non : le $1$ est sur trois faces, le $3$ sur une seule.\nc) Impair : $1$ ou $3$, soit $3 + 1 = 4$ faces. $P = \\dfrac{4}{6} = \\dfrac{2}{3}$.\nd) Aucune face ne porte $4$ : « obtenir $4$ » est impossible, sa probabilité est $0$. Toutes les faces portent moins de $4$ : « obtenir moins de $4$ » est certain, sa probabilité est $1$.\n⛔ Le piège au a) : mettre un seul $1$ « puisque c'est un demi ». $\\dfrac{1}{2}$ est la part des faces, pas un nombre de faces.\nRéponse : a) trois faces $1$, deux faces $2$, une face $3$ ; b) les faces oui, les nombres non ; c) $\\dfrac{2}{3}$ ; d) impossible, puis certain.",
+            "a) Les $6$ faces du cube ont la même chance. La moitié des $6$ faces porte le $1$ : $3$ faces. Le tiers des $6$ faces porte le $2$ : $2$ faces. Le sixième des $6$ faces porte le $3$ : $1$ face.\n⭐ Contrôle : $3 + 2 + 1 = 6$ faces.\nb) Sur le patron, j'écris $1$ sur trois faces, $2$ sur deux faces et $3$ sur la dernière face.\nc) Les faces, oui : le cube est régulier, chaque face a une chance sur $6$.\nd) Les nombres, non : le $1$ est sur trois faces, le $3$ sur une seule.\ne) Impair : $1$ ou $3$, soit $3 + 1 = 4$ faces. $P = \\dfrac{4}{6} = \\dfrac{2}{3}$.\nf) Aucune face ne porte $4$ : « obtenir $4$ » est impossible, sa probabilité est $0$.\ng) Toutes les faces portent moins de $4$ : « obtenir moins de $4$ » est certain, sa probabilité est $1$.\n⛔ Le piège au a) : mettre un seul $1$ « puisque c'est un demi ». $\\dfrac{1}{2}$ est la part des faces, pas un nombre de faces.\nRéponse : a) trois faces $1$, deux faces $2$, une face $3$ ; b) $1$ sur trois faces, $2$ sur deux faces, $3$ sur une face ; c) oui ; d) non ; e) $\\dfrac{2}{3}$ ; f) impossible ; g) certain.",
           schema: patron(["1", "2", "1", "3", "2", "1"]),
           micros: ["proba_defi", "proba_issue", "proba_vocabulaire", "proba_equiprobabilite"],
         },

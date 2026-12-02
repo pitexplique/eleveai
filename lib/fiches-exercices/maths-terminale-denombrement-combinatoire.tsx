@@ -65,7 +65,7 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Pour s'habiller, Léo choisit un t-shirt parmi $3$, puis un pantalon parmi $2$, puis une paire de chaussures parmi $2$.\na) Combien de tenues t-shirt + pantalon peut-il former ? Faire un arbre.\nb) Combien de tenues complètes, avec les chaussures ?\nc) Il a aussi $4$ combinaisons (une seule pièce), qui remplacent le t-shirt ET le pantalon. Combien de tenues complètes en tout ?",
+            "Pour s'habiller, Léo choisit un t-shirt parmi $3$, puis un pantalon parmi $2$, puis une paire de chaussures parmi $2$.\na) À l'aide d'un arbre, combien de tenues t-shirt + pantalon peut-il former ?\nb) Combien de tenues complètes, avec les chaussures ?\nc) Il a aussi $4$ combinaisons (une seule pièce), qui remplacent le t-shirt ET le pantalon. Combien de tenues complètes en tout ?",
           reponses: [
             { question: "a)", attendu: "6" },
             { question: "b)", attendu: "12" },
@@ -101,16 +101,16 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "a) De combien de façons peut-on ranger les lettres A, B, C ? Faire l'arbre.\nb) De combien de façons peut-on ranger $6$ livres différents sur une étagère ?\nc) Combien d'anagrammes a le mot MATHS (les cinq lettres sont différentes) ?\nd) Que vaut $0!$ ? Et $\\dfrac{10!}{8!}$ ?",
+            "a) À l'aide d'un arbre, de combien de façons peut-on ranger les lettres A, B, C ?\nb) De combien de façons peut-on ranger $6$ livres différents sur une étagère ?\nc) Combien d'anagrammes a le mot MATHS (les cinq lettres sont différentes) ?\nd) Que vaut $0!$ ?\ne) Que vaut $\\dfrac{10!}{8!}$ ?",
           reponses: [
             { question: "a)", attendu: "6" },
             { question: "b)", attendu: "720" },
             { question: "c)", attendu: "120" },
-            { question: "d) 0!", attendu: "1" },
-            { question: "d) 10!/8!", attendu: "90" },
+            { question: "d)", attendu: "1" },
+            { question: "e)", attendu: "90" },
           ],
           correction:
-            "a) $3$ choix pour la première place, $2$ pour la deuxième, et la dernière lettre est imposée : $3 \\times 2 \\times 1 = 3! = 6$.\nb) $6! = 6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1 = 720$ rangements.\nc) Une anagramme est une permutation des $5$ lettres : $5! = 120$.\nd) Par convention, $0! = 1$.\n$\\dfrac{10!}{8!} = \\dfrac{10 \\times 9 \\times 8!}{8!} = 90$ : on simplifie sans calculer $10!$.\n⚠️ À chaque place, il reste une lettre de MOINS : $3$, puis $2$, puis $1$. Ce n'est pas $3 \\times 3 \\times 3$, qui permettrait AAA.\n⭐ Sur le dessin : chaque première lettre a deux suites, et la troisième lettre est forcée. On lit les $6$ mots au bout des branches.",
+            "a) $3$ choix pour la première place, $2$ pour la deuxième, et la dernière lettre est imposée : $3 \\times 2 \\times 1 = 3! = 6$.\nb) $6! = 6 \\times 5 \\times 4 \\times 3 \\times 2 \\times 1 = 720$ rangements.\nc) Une anagramme est une permutation des $5$ lettres : $5! = 120$.\nd) Par convention, $0! = 1$.\ne) $\\dfrac{10!}{8!} = \\dfrac{10 \\times 9 \\times 8!}{8!} = 90$ : on simplifie sans calculer $10!$.\n⚠️ À chaque place, il reste une lettre de MOINS : $3$, puis $2$, puis $1$. Ce n'est pas $3 \\times 3 \\times 3$, qui permettrait AAA.\n⭐ Sur le dessin : chaque première lettre a deux suites, et la troisième lettre est forcée. On lit les $6$ mots au bout des branches.",
           schema: arbre([
             { label: "A", enfants: [{ label: "ABC" }, { label: "ACB" }] },
             { label: "B", enfants: [{ label: "BAC" }, { label: "BCA" }] },
@@ -185,13 +185,13 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Soit $E = \\{a ; b ; c ; d\\}$.\na) Écrire toutes les parties de $E$ à $2$ éléments. Combien y en a-t-il ?\nb) Combien $E$ a-t-il de parties en tout (y compris l'ensemble vide et $E$ lui-même) ?\nc) Vérifier que la somme des nombres de la ligne $4$ du triangle de Pascal donne le même résultat.",
+            "Soit $E = \\{a ; b ; c ; d\\}$.\na) Écrire toutes les parties de $E$ à $2$ éléments.\nb) Combien y a-t-il de parties de $E$ à $2$ éléments ?\nc) Combien $E$ a-t-il de parties en tout (y compris l'ensemble vide et $E$ lui-même) ?\nd) Vérifier que la somme des nombres de la ligne $4$ du triangle de Pascal donne le même résultat.",
           reponses: [
-            { question: "a)", attendu: "6" },
-            { question: "b)", attendu: "16" },
+            { question: "b)", attendu: "6" },
+            { question: "c)", attendu: "16" },
           ],
           correction:
-            "a) $\\{a ; b\\}$, $\\{a ; c\\}$, $\\{a ; d\\}$, $\\{b ; c\\}$, $\\{b ; d\\}$, $\\{c ; d\\}$ : il y en a $6 = \\dbinom{4}{2}$.\nb) Pour former une partie, on décide pour chaque élément : dedans ou dehors. $2$ choix, $4$ fois : $2^4 = 16$ parties.\nc) Ligne $4$ : $1 + 4 + 6 + 4 + 1 = 16$.\nC'est normal : on compte les parties selon leur nombre d'éléments, de $0$ à $4$.\n⚠️ Ne pas oublier l'ensemble vide ($1$ partie à $0$ élément) ni $E$ lui-même ($1$ partie à $4$ éléments).\n⭐ Sur le dessin : le nombre de parties de chaque taille. La somme fait $2^4$.",
+            "a) $\\{a ; b\\}$, $\\{a ; c\\}$, $\\{a ; d\\}$, $\\{b ; c\\}$, $\\{b ; d\\}$, $\\{c ; d\\}$.\nb) Il y en a $6 = \\dbinom{4}{2}$.\nc) Pour former une partie, on décide pour chaque élément : dedans ou dehors. $2$ choix, $4$ fois : $2^4 = 16$ parties.\nd) Ligne $4$ : $1 + 4 + 6 + 4 + 1 = 16$.\nC'est normal : on compte les parties selon leur nombre d'éléments, de $0$ à $4$.\n⚠️ Ne pas oublier l'ensemble vide ($1$ partie à $0$ élément) ni $E$ lui-même ($1$ partie à $4$ éléments).\n⭐ Sur le dessin : le nombre de parties de chaque taille. La somme fait $2^4$.",
           schema: ecranSeulement(tableau(["taille", "0", "1", "2", "3", "4"], ["parties", 1, 4, 6, 4, 1])),
           micros: ["denombrement_coefficient_binomial", "denombrement_pascal"],
         },
@@ -238,43 +238,43 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Un site impose des mots de passe de $8$ signes, choisis parmi les $26$ lettres minuscules et les $10$ chiffres.\na) Combien de mots de passe possibles ?\nb) Combien contiennent au moins un chiffre ? Quelle proportion ?\nc) Un ordinateur teste un milliard de mots de passe par seconde. Combien de temps lui faut-il, au plus, pour tous les essayer ?\nd) Même question si l'on ajoute les $26$ majuscules.",
+            "Un site impose des mots de passe de $8$ signes, choisis parmi les $26$ lettres minuscules et les $10$ chiffres.\na) Combien de mots de passe possibles ?\nb) Combien contiennent au moins un chiffre ?\nc) Quelle proportion des mots de passe contient au moins un chiffre ?\nd) Un ordinateur teste un milliard de mots de passe par seconde. Combien de temps lui faut-il, au plus, pour tous les essayer ?\ne) Même question si l'on ajoute les $26$ majuscules.",
           reponses: [
             { question: "a)", attendu: "36^8", tolerance: 10000000000 },
-            { question: "b) nombre", attendu: "36^8-26^8", tolerance: 10000000000 },
-            { question: "b) proportion", attendu: "(36^8-26^8)/36^8", tolerance: 0.0011 },
-            { question: "c) (en s)", attendu: "36^8/10^9", tolerance: 1.1 },
-            { question: "d) (en s)", attendu: "62^8/10^9", tolerance: 1000 },
+            { question: "b)", attendu: "36^8-26^8", tolerance: 10000000000 },
+            { question: "c)", attendu: "(36^8-26^8)/36^8", tolerance: 0.0011 },
+            { question: "d) (en s)", attendu: "36^8/10^9", tolerance: 1.1 },
+            { question: "e) (en s)", attendu: "62^8/10^9", tolerance: 1000 },
           ],
           correction:
-            "a) $36$ signes, $8$ places, répétitions permises : $36^8 \\approx 2{,}82 \\times 10^{12}$.\nb) Sans aucun chiffre : $26^8 \\approx 2{,}09 \\times 10^{11}$.\nAu moins un chiffre : $36^8 - 26^8 \\approx 2{,}61 \\times 10^{12}$, soit environ $92{,}6$ % des mots de passe.\nc) $\\dfrac{2{,}82 \\times 10^{12}}{10^9} \\approx 2\\,821$ secondes : environ $47$ minutes.\nd) $62$ signes : $62^8 \\approx 2{,}18 \\times 10^{14}$, soit environ $218\\,000$ s, plus de $60$ heures.\n⚠️ Ajouter des signes ne fait pas un peu plus de mots : $62^8$ est environ $77$ fois $36^8$, car le rapport $\\dfrac{62}{36}$ est élevé à la puissance $8$.\n⭐ Sur le dessin : le nombre de mots de passe explose avec le nombre de signes.",
+            "a) $36$ signes, $8$ places, répétitions permises : $36^8 \\approx 2{,}82 \\times 10^{12}$.\nb) Sans aucun chiffre : $26^8 \\approx 2{,}09 \\times 10^{11}$.\nAu moins un chiffre : $36^8 - 26^8 \\approx 2{,}61 \\times 10^{12}$.\nc) $\\dfrac{36^8 - 26^8}{36^8} \\approx 0{,}926$, soit environ $92{,}6$ % des mots de passe.\nd) $\\dfrac{2{,}82 \\times 10^{12}}{10^9} \\approx 2\\,821$ secondes : environ $47$ minutes.\ne) $62$ signes : $62^8 \\approx 2{,}18 \\times 10^{14}$, soit environ $218\\,000$ s, plus de $60$ heures.\n⚠️ Ajouter des signes ne fait pas un peu plus de mots : $62^8$ est environ $77$ fois $36^8$, car le rapport $\\dfrac{62}{36}$ est élevé à la puissance $8$.\n⭐ Sur le dessin : le nombre de mots de passe explose avec le nombre de signes.",
           schema: ecranSeulement(tableau(["signes", "26", "36", "62"], ["mots de 8", "2,09 × 10¹¹", "2,82 × 10¹²", "2,18 × 10¹⁴"])),
           micros: ["denombrement_produit_somme", "denombrement_reconnaitre"],
         },
         {
           enonce:
-            "Un livreur va du point A $(0 ; 0)$ au point B $(4 ; 3)$ en suivant les rues d'un quartier en damier. Il ne fait que des pas d'une unité vers la droite (D) ou vers le haut (H). Le dessin montre un trajet, DDHDHHD, et le point P $(2 ; 1)$.\na) Combien de pas fait chaque trajet ? Combien de D, combien de H ?\nb) Combien de trajets différents de A à B ?\nc) Combien passent par P ? Quelle est la probabilité qu'un trajet choisi au hasard passe par P ?",
+            "Un livreur va du point A $(0 ; 0)$ au point B $(4 ; 3)$ en suivant les rues d'un quartier en damier. Il ne fait que des pas d'une unité vers la droite (D) ou vers le haut (H). Le dessin montre un trajet, DDHDHHD, et le point P $(2 ; 1)$.\na) Combien de pas fait chaque trajet ?\nb) Combien de pas D chaque trajet contient-il ?\nc) Combien de pas H chaque trajet contient-il ?\nd) Combien y a-t-il de trajets différents de A à B ?\ne) Combien de ces trajets passent par P ?\nf) Quelle est la probabilité qu'un trajet choisi au hasard passe par P ?",
           reponses: [
-            { question: "a) pas", attendu: "7" },
-            { question: "a) D", attendu: "4" },
-            { question: "a) H", attendu: "3" },
-            { question: "b)", attendu: "35" },
-            { question: "c) trajets", attendu: "18" },
-            { question: "c) probabilité", attendu: "18/35", tolerance: 0.0011 },
+            { question: "a)", attendu: "7" },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "35" },
+            { question: "e)", attendu: "18" },
+            { question: "f)", attendu: "18/35", tolerance: 0.0011 },
           ],
           figure: repere([-1, 5, -1, 4], [{ pts: [[0, 0], [2, 0], [2, 1], [3, 1], [3, 3], [4, 3]], couleur: ORANGE }], [{ x: 0, y: 0, label: "" }, { x: 4, y: 3, label: "" }, { x: 2, y: 1, label: "" }]),
           correction:
-            "a) Pour aller de $(0 ; 0)$ à $(4 ; 3)$, il faut $4$ pas D et $3$ pas H : $7$ pas en tout, dans n'importe quel ordre.\nb) Un trajet est un mot de $7$ lettres avec $4$ D et $3$ H. Il suffit de choisir les $3$ places des H parmi les $7$.\n$\\dbinom{7}{3} = \\dfrac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$ trajets.\nc) De A à P : $2$ D et $1$ H, soit $\\dbinom{3}{1} = 3$ trajets. De P à B : $2$ D et $2$ H, soit $\\dbinom{4}{2} = 6$ trajets.\nPrincipe multiplicatif : $3 \\times 6 = 18$ trajets passent par P.\nProbabilité : $\\dfrac{18}{35} \\approx 0{,}514$.\n⚠️ On choisit les places des H, et les D prennent les autres. Choisir aussi les places des D compterait deux fois la même chose.\n⭐ Sur le dessin : le trajet orange passe par P. Il fait bien $4$ pas vers la droite et $3$ vers le haut.",
+            "a) Pour aller de $(0 ; 0)$ à $(4 ; 3)$, il faut $4 + 3 = 7$ pas en tout, dans n'importe quel ordre.\nb) L'abscisse passe de $0$ à $4$ : $4$ pas D.\nc) L'ordonnée passe de $0$ à $3$ : $3$ pas H.\nd) Un trajet est un mot de $7$ lettres avec $4$ D et $3$ H. Il suffit de choisir les $3$ places des H parmi les $7$.\n$\\dbinom{7}{3} = \\dfrac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$ trajets.\ne) De A à P : $2$ D et $1$ H, soit $\\dbinom{3}{1} = 3$ trajets. De P à B : $2$ D et $2$ H, soit $\\dbinom{4}{2} = 6$ trajets.\nPrincipe multiplicatif : $3 \\times 6 = 18$ trajets passent par P.\nf) Probabilité : $\\dfrac{18}{35} \\approx 0{,}514$.\n⚠️ On choisit les places des H, et les D prennent les autres. Choisir aussi les places des D compterait deux fois la même chose.\n⭐ Sur le dessin : le trajet orange passe par P. Il fait bien $4$ pas vers la droite et $3$ vers le haut.",
           micros: ["denombrement_coefficient_binomial", "denombrement_reconnaitre"],
         },
         {
           enonce:
-            "Démonstrations du cours. Soit $E$ un ensemble à $n$ éléments.\na) Montrer que $\\dbinom{n}{k} = \\dbinom{n}{n-k}$, en associant à chaque partie son complémentaire.\nb) On fixe un élément $a$ de $E$. En triant les parties à $k + 1$ éléments selon qu'elles contiennent $a$ ou non, montrer la relation de Pascal $\\dbinom{n+1}{k+1} = \\dbinom{n}{k} + \\dbinom{n}{k+1}$ (ici $E$ a $n + 1$ éléments).\nc) Montrer que $E$ a $2^n$ parties, et en déduire la somme des nombres de la ligne $n$ du triangle.",
+            "Démonstrations du cours. Soit $E$ un ensemble à $n$ éléments.\na) Montrer que $\\dbinom{n}{k} = \\dbinom{n}{n-k}$, en associant à chaque partie son complémentaire.\nb) On fixe un élément $a$ de $E$. En triant les parties à $k + 1$ éléments selon qu'elles contiennent $a$ ou non, montrer la relation de Pascal $\\dbinom{n+1}{k+1} = \\dbinom{n}{k} + \\dbinom{n}{k+1}$ (ici $E$ a $n + 1$ éléments).\nc) Montrer que $E$ a $2^n$ parties.\nd) En déduire la somme des nombres de la ligne $n$ du triangle de Pascal.",
           reponses: [
-            { question: "c) somme", attendu: "2^n" },
+            { question: "d)", attendu: "2^n" },
           ],
           correction:
-            "a) Choisir les $k$ éléments qu'on garde, c'est choisir les $n - k$ qu'on laisse. L'application « partie ↦ complémentaire » associe à chaque partie à $k$ éléments une unique partie à $n - k$ éléments, et inversement.\nLes deux ensembles de parties ont donc le même nombre d'éléments : $\\dbinom{n}{k} = \\dbinom{n}{n-k}$.\nb) $E$ a $n + 1$ éléments, dont $a$. Une partie à $k + 1$ éléments contient $a$, ou ne le contient pas : deux cas sans recouvrement.\nSi elle contient $a$, il reste $k$ éléments à choisir parmi les $n$ autres : $\\dbinom{n}{k}$ parties.\nSinon, ses $k + 1$ éléments sont pris parmi les $n$ autres : $\\dbinom{n}{k+1}$ parties.\nPrincipe additif : $\\dbinom{n+1}{k+1} = \\dbinom{n}{k} + \\dbinom{n}{k+1}$.\nc) Chaque élément est dans la partie ou non : $2$ choix, $n$ fois, soit $2^n$ parties.\nEn les triant par taille, de $0$ à $n$ : $\\dbinom{n}{0} + \\dbinom{n}{1} + \\cdots + \\dbinom{n}{n} = 2^n$.\n⚠️ Un exemple ne démontre pas : on raisonne pour $n$ et $k$ quelconques. Les nombres servent seulement à vérifier.\n⭐ Sur le dessin (ligne $5$) : la symétrie $1$, $5$, $10$ | $10$, $5$, $1$, et la somme $32 = 2^5$.",
+            "a) Choisir les $k$ éléments qu'on garde, c'est choisir les $n - k$ qu'on laisse. L'application « partie ↦ complémentaire » associe à chaque partie à $k$ éléments une unique partie à $n - k$ éléments, et inversement.\nLes deux ensembles de parties ont donc le même nombre d'éléments : $\\dbinom{n}{k} = \\dbinom{n}{n-k}$.\nb) $E$ a $n + 1$ éléments, dont $a$. Une partie à $k + 1$ éléments contient $a$, ou ne le contient pas : deux cas sans recouvrement.\nSi elle contient $a$, il reste $k$ éléments à choisir parmi les $n$ autres : $\\dbinom{n}{k}$ parties.\nSinon, ses $k + 1$ éléments sont pris parmi les $n$ autres : $\\dbinom{n}{k+1}$ parties.\nPrincipe additif : $\\dbinom{n+1}{k+1} = \\dbinom{n}{k} + \\dbinom{n}{k+1}$.\nc) Chaque élément est dans la partie ou non : $2$ choix, $n$ fois, soit $2^n$ parties.\nd) En les triant par taille, de $0$ à $n$ : $\\dbinom{n}{0} + \\dbinom{n}{1} + \\cdots + \\dbinom{n}{n} = 2^n$.\n⚠️ Un exemple ne démontre pas : on raisonne pour $n$ et $k$ quelconques. Les nombres servent seulement à vérifier.\n⭐ Sur le dessin (ligne $5$) : la symétrie $1$, $5$, $10$ | $10$, $5$, $1$, et la somme $32 = 2^5$.",
           schema: ecranSeulement(tableau(["k", "0", "1", "2", "3", "4", "5"], ["ligne 5", 1, 5, 10, 10, 5, 1])),
           micros: ["denombrement_pascal", "denombrement_coefficient_binomial"],
         },
@@ -300,14 +300,14 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Une urne contient $5$ boules rouges et $3$ boules vertes, dessinées ci-dessous. On tire $3$ boules.\na) Tirage simultané : combien de tirages ? Quelle est la probabilité d'obtenir exactement $2$ rouges ?\nb) Tirage successif sans remise : combien de tirages ? Même probabilité ?\nc) Tirage successif avec remise : combien de tirages ? Même probabilité ?",
+            "Une urne contient $5$ boules rouges et $3$ boules vertes, dessinées ci-dessous. On tire $3$ boules.\na) Tirage simultané : combien de tirages possibles ?\nb) Pour un tirage simultané, quelle est la probabilité d'obtenir exactement $2$ rouges ?\nc) Tirage successif sans remise : combien de tirages possibles ?\nd) Pour un tirage successif sans remise, quelle est la probabilité d'obtenir exactement $2$ rouges ?\ne) Tirage successif avec remise : combien de tirages possibles ?\nf) Pour un tirage successif avec remise, quelle est la probabilité d'obtenir exactement $2$ rouges ?",
           reponses: [
-            { question: "a) tirages", attendu: "56" },
-            { question: "a) probabilité", attendu: "15/28", tolerance: 0.0011 },
-            { question: "b) tirages", attendu: "336" },
-            { question: "b) probabilité", attendu: "15/28", tolerance: 0.0011 },
-            { question: "c) tirages", attendu: "512" },
-            { question: "c) probabilité", attendu: "225/512", tolerance: 0.0011 },
+            { question: "a)", attendu: "56" },
+            { question: "b)", attendu: "15/28", tolerance: 0.0011 },
+            { question: "c)", attendu: "336" },
+            { question: "d)", attendu: "15/28", tolerance: 0.0011 },
+            { question: "e)", attendu: "512" },
+            { question: "f)", attendu: "225/512", tolerance: 0.0011 },
           ],
           figure: billes([
             { label: "R", couleur: "#dc2626" },
@@ -320,7 +320,7 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
             { label: "V", couleur: "#16a34a" },
           ]),
           correction:
-            "a) Simultané : l'ordre ne compte pas, c'est une partie de $3$ boules parmi $8$. $\\dbinom{8}{3} = 56$ tirages.\n$2$ rouges parmi $5$ et $1$ verte parmi $3$ : $\\dbinom{5}{2} \\times \\dbinom{3}{1} = 30$. $P = \\dfrac{30}{56} = \\dfrac{15}{28} \\approx 0{,}536$.\nb) Successif sans remise : l'ordre compte. $8 \\times 7 \\times 6 = 336$ tirages.\nLa verte peut sortir en 1re, 2e ou 3e position ($3$ places), puis $5 \\times 4$ rouges et $3$ vertes : $3 \\times 5 \\times 4 \\times 3 = 180$.\n$P = \\dfrac{180}{336} = \\dfrac{15}{28}$ : la même probabilité.\nc) Avec remise : $8^3 = 512$ tirages. Favorables : $3 \\times 5 \\times 5 \\times 3 = 225$. $P = \\dfrac{225}{512} \\approx 0{,}439$.\n⭐ En b), compter avec ordre ou sans ordre donne la même probabilité, POURVU qu'on compte les cas favorables et les cas possibles de la même façon.\n⚠️ Avec remise, la probabilité change : une boule tirée peut ressortir.\n⭐ Sur le dessin : $5$ rouges et $3$ vertes, $8$ boules en tout.",
+            "a) Simultané : l'ordre ne compte pas, c'est une partie de $3$ boules parmi $8$. $\\dbinom{8}{3} = 56$ tirages.\nb) $2$ rouges parmi $5$ et $1$ verte parmi $3$ : $\\dbinom{5}{2} \\times \\dbinom{3}{1} = 30$. $P = \\dfrac{30}{56} = \\dfrac{15}{28} \\approx 0{,}536$.\nc) Successif sans remise : l'ordre compte. $8 \\times 7 \\times 6 = 336$ tirages.\nd) La verte peut sortir en 1re, 2e ou 3e position ($3$ places), puis $5 \\times 4$ rouges et $3$ vertes : $3 \\times 5 \\times 4 \\times 3 = 180$.\n$P = \\dfrac{180}{336} = \\dfrac{15}{28}$ : la même probabilité.\ne) Avec remise : $8^3 = 512$ tirages.\nf) Favorables : $3 \\times 5 \\times 5 \\times 3 = 225$. $P = \\dfrac{225}{512} \\approx 0{,}439$.\n⭐ En d), compter avec ordre ou sans ordre donne la même probabilité, POURVU qu'on compte les cas favorables et les cas possibles de la même façon.\n⚠️ Avec remise, la probabilité change : une boule tirée peut ressortir.\n⭐ Sur le dessin : $5$ rouges et $3$ vertes, $8$ boules en tout.",
           micros: ["denombrement_reconnaitre", "denombrement_arrangement_combinaison", "denombrement_produit_somme"],
         },
         {
@@ -378,7 +378,7 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
         {
           titre: "Le jeu de tirage",
           enonce:
-            "Dans un jeu, une grille consiste à cocher $5$ numéros parmi $30$, puis un numéro « chance » parmi $5$. Le tirage désigne $5$ bons numéros et un numéro chance, au hasard.\na) Combien de grilles différentes ?\nb) Quelle est la probabilité de gagner le gros lot (les $5$ bons numéros et le bon numéro chance) ?\nc) Quelle est la probabilité d'avoir exactement $3$ bons numéros parmi les $5$ cochés ?\nd) Quelle est la probabilité d'avoir au moins un bon numéro ?\ne) Vérifier que $\\dbinom{5}{0}\\dbinom{25}{5} + \\dbinom{5}{1}\\dbinom{25}{4} + \\cdots + \\dbinom{5}{5}\\dbinom{25}{0} = \\dbinom{30}{5}$, et expliquer pourquoi.",
+            "Dans un jeu, une grille consiste à cocher $5$ numéros parmi $30$, puis un numéro « chance » parmi $5$. Le tirage désigne $5$ bons numéros et un numéro chance, au hasard.\na) Combien de grilles différentes ?\nb) Quelle est la probabilité de gagner le gros lot (les $5$ bons numéros et le bon numéro chance) ?\nc) Quelle est la probabilité d'avoir exactement $3$ bons numéros parmi les $5$ cochés ?\nd) Quelle est la probabilité d'avoir au moins un bon numéro ?\ne) Vérifier que $\\dbinom{5}{0}\\dbinom{25}{5} + \\dbinom{5}{1}\\dbinom{25}{4} + \\cdots + \\dbinom{5}{5}\\dbinom{25}{0} = \\dbinom{30}{5}$.\nf) Expliquer pourquoi cette égalité est vraie.",
           reponses: [
             { question: "a)", attendu: "712530" },
             { question: "b)", attendu: "1/712530", tolerance: 1e-7 },
@@ -386,7 +386,7 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
             { question: "d)", attendu: "1-53130/142506", tolerance: 0.0011 },
           ],
           correction:
-            "a) $\\dbinom{30}{5} = 142\\,506$ choix des numéros, PUIS $5$ numéros chance : $142\\,506 \\times 5 = 712\\,530$ grilles.\nb) Une seule grille gagne : $P = \\dfrac{1}{712\\,530} \\approx 1{,}4 \\times 10^{-6}$.\nc) On choisit $3$ numéros parmi les $5$ bons, et $2$ parmi les $25$ mauvais : $\\dbinom{5}{3} \\times \\dbinom{25}{2} = 10 \\times 300 = 3\\,000$.\n$P = \\dfrac{3\\,000}{142\\,506} \\approx 0{,}021$.\nd) Aucun bon numéro : $\\dbinom{25}{5} = 53\\,130$ choix. $P = 1 - \\dfrac{53\\,130}{142\\,506} \\approx 0{,}627$.\ne) Les termes valent $53\\,130$ ; $63\\,250$ ; $23\\,000$ ; $3\\,000$ ; $125$ ; $1$, et leur somme fait $142\\,506$.\nC'est normal : chaque grille de $5$ numéros a un nombre de bons numéros entre $0$ et $5$. On a compté toutes les grilles, triées selon ce nombre.\n⚠️ En c) et d), le numéro chance ne compte pas : on raisonne sur les $\\dbinom{30}{5}$ choix de numéros, pas sur les $712\\,530$ grilles.\n⭐ Sur le dessin : la loi du nombre de bons numéros. Avoir $0$ ou $1$ bon numéro, c'est plus de $80$ % des cas.",
+            "a) $\\dbinom{30}{5} = 142\\,506$ choix des numéros, PUIS $5$ numéros chance : $142\\,506 \\times 5 = 712\\,530$ grilles.\nb) Une seule grille gagne : $P = \\dfrac{1}{712\\,530} \\approx 1{,}4 \\times 10^{-6}$.\nc) On choisit $3$ numéros parmi les $5$ bons, et $2$ parmi les $25$ mauvais : $\\dbinom{5}{3} \\times \\dbinom{25}{2} = 10 \\times 300 = 3\\,000$.\n$P = \\dfrac{3\\,000}{142\\,506} \\approx 0{,}021$.\nd) Aucun bon numéro : $\\dbinom{25}{5} = 53\\,130$ choix. $P = 1 - \\dfrac{53\\,130}{142\\,506} \\approx 0{,}627$.\ne) Les termes valent $53\\,130$ ; $63\\,250$ ; $23\\,000$ ; $3\\,000$ ; $125$ ; $1$, et leur somme fait $142\\,506$.\nf) C'est normal : chaque grille de $5$ numéros a un nombre de bons numéros entre $0$ et $5$. On a compté toutes les grilles, triées selon ce nombre.\n⚠️ En c) et d), le numéro chance ne compte pas : on raisonne sur les $\\dbinom{30}{5}$ choix de numéros, pas sur les $712\\,530$ grilles.\n⭐ Sur le dessin : la loi du nombre de bons numéros. Avoir $0$ ou $1$ bon numéro, c'est plus de $80$ % des cas.",
           schema: diagramme("barres", [
             { label: "0", value: 0.373 },
             { label: "1", value: 0.444 },
@@ -400,13 +400,13 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
         {
           titre: "La planche de Galton",
           enonce:
-            "Une bille tombe sur une planche de $6$ rangées de clous. À chaque clou, elle part à gauche ou à droite, avec la même probabilité, indépendamment. Elle finit dans l'une des cases numérotées de $0$ à $6$ : le numéro de la case est son nombre de rebonds à droite.\na) Combien de chemins la bille peut-elle suivre ?\nb) Combien de chemins mènent à la case $k$ ? Faire le lien avec le triangle de Pascal.\nc) Calculer la probabilité de chaque case.\nd) Pourquoi le nombre de chemins vers un clou est-il la somme des nombres de chemins vers les deux clous au-dessus ?",
+            "Une bille tombe sur une planche de $6$ rangées de clous. À chaque clou, elle part à gauche ou à droite, avec la même probabilité, indépendamment. Elle finit dans l'une des cases numérotées de $0$ à $6$ : le numéro de la case est son nombre de rebonds à droite.\na) Combien de chemins la bille peut-elle suivre ?\nb) Combien de chemins mènent à la case $k$ ?\nc) Faire le lien entre ces nombres de chemins et le triangle de Pascal.\nd) Calculer la probabilité de chaque case.\ne) Pourquoi le nombre de chemins vers un clou est-il la somme des nombres de chemins vers les deux clous au-dessus ?",
           reponses: [
             { question: "a)", attendu: "64" },
-            { question: "c) cases 0 à 6", attendu: "1/64 ; 6/64 ; 15/64 ; 20/64 ; 15/64 ; 6/64 ; 1/64", tolerance: 0.0011, ordre: true },
+            { question: "d) cases 0 à 6", attendu: "1/64 ; 6/64 ; 15/64 ; 20/64 ; 15/64 ; 6/64 ; 1/64", tolerance: 0.0011, ordre: true },
           ],
           correction:
-            "a) $6$ rebonds, chacun gauche ou droite : $2^6 = 64$ chemins, tous de probabilité $\\left(\\dfrac{1}{2}\\right)^6 = \\dfrac{1}{64}$.\nb) Un chemin vers la case $k$ comporte $k$ rebonds à droite parmi les $6$ : on choisit leurs places, $\\dbinom{6}{k}$ chemins.\nCe sont les nombres de la ligne $6$ du triangle : $1$, $6$, $15$, $20$, $15$, $6$, $1$. Leur somme fait bien $64$.\nc) $P(\\text{case } k) = \\dfrac{1}{64}\\dbinom{6}{k}$. Case $3$ : $\\dfrac{20}{64} = 0{,}3125$. Cases $2$ et $4$ : $\\dfrac{15}{64} \\approx 0{,}234$.\nCases $1$ et $5$ : $\\dfrac{6}{64} \\approx 0{,}094$. Cases $0$ et $6$ : $\\dfrac{1}{64} \\approx 0{,}016$.\nd) Pour arriver à un clou, la bille vient forcément du clou en haut à gauche ou du clou en haut à droite, jamais des deux : on additionne. C'est la relation de Pascal.\n⭐ Le numéro de case suit la loi binomiale $\\mathcal{B}(6 ; 0{,}5)$ : son espérance vaut $3$, la case du milieu.\n⚠️ Les cases ne sont PAS équiprobables : ce sont les chemins qui le sont, et il y en a $20$ vers la case $3$ contre $1$ vers la case $0$.\n⭐ Sur le dessin : le nombre de chemins vers chaque case, sur $64$. La cloche est symétrique autour de la case $3$ ; on divise par $64$ pour lire les probabilités.",
+            "a) $6$ rebonds, chacun gauche ou droite : $2^6 = 64$ chemins, tous de probabilité $\\left(\\dfrac{1}{2}\\right)^6 = \\dfrac{1}{64}$.\nb) Un chemin vers la case $k$ comporte $k$ rebonds à droite parmi les $6$ : on choisit leurs places, $\\dbinom{6}{k}$ chemins.\nc) Ce sont les nombres de la ligne $6$ du triangle : $1$, $6$, $15$, $20$, $15$, $6$, $1$. Leur somme fait bien $64$.\nd) $P(\\text{case } k) = \\dfrac{1}{64}\\dbinom{6}{k}$. Case $3$ : $\\dfrac{20}{64} = 0{,}3125$. Cases $2$ et $4$ : $\\dfrac{15}{64} \\approx 0{,}234$.\nCases $1$ et $5$ : $\\dfrac{6}{64} \\approx 0{,}094$. Cases $0$ et $6$ : $\\dfrac{1}{64} \\approx 0{,}016$.\ne) Pour arriver à un clou, la bille vient forcément du clou en haut à gauche ou du clou en haut à droite, jamais des deux : on additionne. C'est la relation de Pascal.\n⭐ Le numéro de case suit la loi binomiale $\\mathcal{B}(6 ; 0{,}5)$ : son espérance vaut $3$, la case du milieu.\n⚠️ Les cases ne sont PAS équiprobables : ce sont les chemins qui le sont, et il y en a $20$ vers la case $3$ contre $1$ vers la case $0$.\n⭐ Sur le dessin : le nombre de chemins vers chaque case, sur $64$. La cloche est symétrique autour de la case $3$ ; on divise par $64$ pour lire les probabilités.",
           schema: diagramme("barres", [
             { label: "0", value: 1 },
             { label: "1", value: 6 },
@@ -421,14 +421,14 @@ export const exercicesDenombrementCombinatoireTerminale: FicheExercicesData = {
         {
           titre: "Les anniversaires",
           enonce:
-            "Dans une classe de $n$ élèves, on s'intéresse aux dates d'anniversaire. On suppose que l'année a $365$ jours, tous équiprobables, et que les dates des élèves sont indépendantes.\na) Combien de listes de dates d'anniversaire sont possibles pour les $n$ élèves ?\nb) Combien de ces listes ont des dates toutes différentes ?\nc) En déduire la probabilité $p_n$ qu'au moins deux élèves aient le même anniversaire.\nd) Calculer $p_{23}$ et $p_{30}$. Interpréter.",
+            "Dans une classe de $n$ élèves, on s'intéresse aux dates d'anniversaire. On suppose que l'année a $365$ jours, tous équiprobables, et que les dates des élèves sont indépendantes.\na) Combien de listes de dates d'anniversaire sont possibles pour les $n$ élèves ?\nb) Combien de ces listes ont des dates toutes différentes ?\nc) En déduire la probabilité $p_n$ qu'au moins deux élèves aient le même anniversaire.\nd) Calculer $p_{23}$ et $p_{30}$.\ne) Interpréter ces deux résultats.",
           reponses: [
             { question: "a)", attendu: "365^n" },
             { question: "d) p23", attendu: "0.507", tolerance: 0.0011 },
             { question: "d) p30", attendu: "0.706", tolerance: 0.0011 },
           ],
           correction:
-            "a) Chaque élève a $365$ dates possibles, et deux élèves peuvent avoir la même : $365^n$ listes.\nb) Dates toutes différentes : $365$ choix pour le premier élève, $364$ pour le deuxième… C'est un arrangement : $365 \\times 364 \\times \\cdots \\times (365 - n + 1)$.\nc) « Au moins deux élèves ont le même anniversaire » est le contraire de « toutes les dates sont différentes ».\n$p_n = 1 - \\dfrac{365 \\times 364 \\times \\cdots \\times (365 - n + 1)}{365^n}$.\nd) À la calculatrice : $p_{23} \\approx 0{,}507$ et $p_{30} \\approx 0{,}706$.\nDès $23$ élèves, il y a plus d'une chance sur deux que deux élèves fêtent leur anniversaire le même jour ; dans une classe de $30$, plus de sept chances sur dix.\n⚠️ On pense souvent « $23$ sur $365$, c'est peu ». Mais on compare des PAIRES d'élèves : avec $23$ élèves, il y a $\\dbinom{23}{2} = 253$ paires.\n⚠️ En a), les répétitions sont permises ; en b), non. C'est toute la différence entre $365^n$ et l'arrangement.\n⭐ Sur le dessin (une graduation = $10$ élèves) : la courbe de $p_n$ passe la droite $y = 0{,}5$ à $n = 23$, et frôle $1$ dès $60$ élèves.",
+            "a) Chaque élève a $365$ dates possibles, et deux élèves peuvent avoir la même : $365^n$ listes.\nb) Dates toutes différentes : $365$ choix pour le premier élève, $364$ pour le deuxième… C'est un arrangement : $365 \\times 364 \\times \\cdots \\times (365 - n + 1)$.\nc) « Au moins deux élèves ont le même anniversaire » est le contraire de « toutes les dates sont différentes ».\n$p_n = 1 - \\dfrac{365 \\times 364 \\times \\cdots \\times (365 - n + 1)}{365^n}$.\nd) À la calculatrice : $p_{23} \\approx 0{,}507$ et $p_{30} \\approx 0{,}706$.\ne) Dès $23$ élèves, il y a plus d'une chance sur deux que deux élèves fêtent leur anniversaire le même jour ; dans une classe de $30$, plus de sept chances sur dix.\n⚠️ On pense souvent « $23$ sur $365$, c'est peu ». Mais on compare des PAIRES d'élèves : avec $23$ élèves, il y a $\\dbinom{23}{2} = 253$ paires.\n⚠️ En a), les répétitions sont permises ; en b), non. C'est toute la différence entre $365^n$ et l'arrangement.\n⭐ Sur le dessin (une graduation = $10$ élèves) : la courbe de $p_n$ passe la droite $y = 0{,}5$ à $n = 23$, et frôle $1$ dès $60$ élèves.",
           schema: repere(
             [-1, 7, -1, 2],
             [{ pts: [[0, 0], [0.5, 0.027], [1, 0.117], [1.5, 0.253], [2, 0.411], [2.5, 0.569], [3, 0.706], [3.5, 0.814], [4, 0.891], [4.5, 0.941], [5, 0.97], [5.5, 0.986], [6, 0.994]] }],

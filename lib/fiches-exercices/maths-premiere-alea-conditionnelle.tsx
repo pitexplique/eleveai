@@ -123,14 +123,14 @@ export const exercicesAleaConditionnellePremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "On lance un dé équilibré. On note $A$ : « le résultat est pair » et $B$ : « on obtient $6$ ».\na) Calculer $P(B)$.\nb) On apprend que le résultat est pair. Quelle est alors la probabilité d'avoir obtenu $6$ ? Écrire cette probabilité avec la notation du cours.",
+            "On lance un dé équilibré. On note $A$ : « le résultat est pair » et $B$ : « on obtient $6$ ».\na) Calculer $P(B)$.\nb) On apprend que le résultat est pair. Quelle est alors la probabilité d'avoir obtenu $6$ ?\nc) Écrire cette probabilité avec la notation du cours.",
           figure: de([2, 4, 6]),
           reponses: [
             { question: "a)", attendu: "1/6" },
             { question: "b)", attendu: "1/3" },
           ],
           correction:
-            "a) Six faces équiprobables, une seule donne $6$ : $P(B) = \\dfrac{1}{6}$.\nb) « Sachant que le résultat est pair » : il ne reste que les trois faces surlignées, $2$, $4$ et $6$.\nUne seule donne $6$ : $P_A(B) = \\dfrac{1}{3}$.\n⭐ Savoir que $A$ est réalisé RÉDUIT l'univers : on passe de six issues à trois.\n⚠️ L'information a changé la probabilité : de $\\dfrac{1}{6}$ à $\\dfrac{1}{3}$.",
+            "a) Six faces équiprobables, une seule donne $6$ : $P(B) = \\dfrac{1}{6}$.\nb) « Sachant que le résultat est pair » : il ne reste que les trois faces surlignées, $2$, $4$ et $6$.\nUne seule donne $6$ : la probabilité vaut $\\dfrac{1}{3}$.\nc) On la note $P_A(B) = \\dfrac{1}{3}$ : « probabilité de $B$ sachant $A$ ».\n⭐ Savoir que $A$ est réalisé RÉDUIT l'univers : on passe de six issues à trois.\n⚠️ L'information a changé la probabilité : de $\\dfrac{1}{6}$ à $\\dfrac{1}{3}$.",
           micros: ["alea_cond_reconnaitre", "alea_cond_notation"],
         },
         {
@@ -162,29 +162,29 @@ export const exercicesAleaConditionnellePremiere: FicheExercicesData = {
         {
           titre: "Le festival et les gobelets",
           enonce:
-            "À l'entrée d'un festival, on interroge $500$ festivaliers : sont-ils venus en train ou en voiture ? ont-ils pris le gobelet réutilisable ou un gobelet jetable ? On choisit un festivalier au hasard ; $T$ : « venu en train », $G$ : « gobelet réutilisable ».\na) Calculer $P(G)$.\nb) Calculer $P_T(G)$, puis la probabilité de prendre le gobelet réutilisable sachant qu'on est venu en voiture.\nc) Calculer $P_G(T)$ et l'écrire par une phrase.",
+            "À l'entrée d'un festival, on interroge $500$ festivaliers : sont-ils venus en train ou en voiture ? ont-ils pris le gobelet réutilisable ou un gobelet jetable ? On choisit un festivalier au hasard ; $T$ : « venu en train », $G$ : « gobelet réutilisable ».\na) Calculer $P(G)$.\nb) Calculer $P_T(G)$.\nc) Calculer la probabilité de prendre le gobelet réutilisable sachant qu'on est venu en voiture.\nd) Calculer $P_G(T)$.\ne) Traduire ce résultat par une phrase.",
           figure: tableauProba(["", "Gobelet", "Jetable", "Total"], [["Train", "180", "20", "200"], ["Voiture", "150", "150", "300"], ["Total", "330", "170", "500"]]),
           reponses: [
             { question: "a)", attendu: "0,66" },
-            { question: "b) P(G sachant T)", attendu: "0,9" },
-            { question: "b) sachant voiture", attendu: "0,5" },
-            { question: "c)", attendu: "6/11", tolerance: 0.01 },
+            { question: "b)", attendu: "0,9" },
+            { question: "c)", attendu: "0,5" },
+            { question: "d)", attendu: "6/11", tolerance: 0.01 },
           ],
           correction:
-            "a) Parmi tous les festivaliers : $P(G) = \\dfrac{330}{500} = 0{,}66$.\nb) Parmi les $200$ venus en train : $P_T(G) = \\dfrac{180}{200} = 0{,}9$.\nParmi les $300$ venus en voiture : $\\dfrac{150}{300} = 0{,}5$.\nc) Parmi les $330$ qui ont pris le gobelet : $P_G(T) = \\dfrac{180}{330} = \\dfrac{6}{11} \\approx 0{,}55$.\n« Parmi les festivaliers au gobelet réutilisable, environ $55$ % sont venus en train. »\n⛔ $P_T(G) = 0{,}9$ et $P_G(T) \\approx 0{,}55$ : même case, $180$, deux dénominateurs.",
+            "a) Parmi tous les festivaliers : $P(G) = \\dfrac{330}{500} = 0{,}66$.\nb) Parmi les $200$ venus en train : $P_T(G) = \\dfrac{180}{200} = 0{,}9$.\nc) Parmi les $300$ venus en voiture : $\\dfrac{150}{300} = 0{,}5$.\nd) Parmi les $330$ qui ont pris le gobelet : $P_G(T) = \\dfrac{180}{330} = \\dfrac{6}{11} \\approx 0{,}55$.\ne) « Parmi les festivaliers au gobelet réutilisable, environ $55$ % sont venus en train. »\n⛔ $P_T(G) = 0{,}9$ et $P_G(T) \\approx 0{,}55$ : même case, $180$, deux dénominateurs.",
           micros: ["alea_cond_tableau", "alea_cond_notation"],
         },
         {
           titre: "Les abeilles et les pesticides",
           enonce:
-            "Un apiculteur suit $400$ ruches pendant un hiver (modèle). $160$ sont dans une zone sans pesticide, et $144$ d'entre elles survivent. Les $240$ autres sont en zone de grandes cultures, et $180$ survivent. On choisit une ruche au hasard ; $B$ : « zone sans pesticide », $S$ : « la colonie survit ».\na) Construire le tableau croisé des effectifs.\nb) Calculer $P_B(S)$ et $P_{\\overline{B}}(S)$.\nc) Calculer $P_S(B)$. Pourquoi est-elle plus petite que $\\dfrac{1}{2}$, alors qu'on survit mieux en zone sans pesticide ?",
+            "Un apiculteur suit $400$ ruches pendant un hiver (modèle). $160$ sont dans une zone sans pesticide, et $144$ d'entre elles survivent. Les $240$ autres sont en zone de grandes cultures, et $180$ survivent. On choisit une ruche au hasard ; $B$ : « zone sans pesticide », $S$ : « la colonie survit ».\na) Construire le tableau croisé des effectifs.\nb) Calculer $P_B(S)$.\nc) Calculer $P_{\\overline{B}}(S)$.\nd) Calculer $P_S(B)$.\ne) Pourquoi $P_S(B)$ est-elle plus petite que $\\dfrac{1}{2}$, alors qu'on survit mieux en zone sans pesticide ?",
           reponses: [
-            { question: "b) P(S sachant B)", attendu: "0,9" },
-            { question: "b) P(S sachant B̄)", attendu: "0,75" },
-            { question: "c)", attendu: "4/9", tolerance: 0.01 },
+            { question: "b)", attendu: "0,9" },
+            { question: "c)", attendu: "0,75" },
+            { question: "d)", attendu: "4/9", tolerance: 0.01 },
           ],
           correction:
-            "a) Sans pesticide : $144$ survivent, $160 - 144 = 16$ meurent. Grandes cultures : $180$ survivent, $60$ meurent. Survivantes : $324$ ; mortes : $76$.\nb) Parmi les $160$ ruches sans pesticide : $P_B(S) = \\dfrac{144}{160} = 0{,}9$.\nParmi les $240$ autres : $P_{\\overline{B}}(S) = \\dfrac{180}{240} = 0{,}75$.\nc) Parmi les $324$ survivantes : $P_S(B) = \\dfrac{144}{324} = \\dfrac{4}{9} \\approx 0{,}44$.\nC'est que la zone sans pesticide compte MOINS de ruches ($160$ sur $400$) : même en survivant mieux, elles restent minoritaires parmi les survivantes.\n⚠️ $P_S(B)$ dit d'où viennent les survivantes ; $P_B(S)$ dit si l'on survit bien. C'est $P_B(S)$ qui juge la zone.",
+            "a) Sans pesticide : $144$ survivent, $160 - 144 = 16$ meurent. Grandes cultures : $180$ survivent, $60$ meurent. Survivantes : $324$ ; mortes : $76$.\nb) Parmi les $160$ ruches sans pesticide : $P_B(S) = \\dfrac{144}{160} = 0{,}9$.\nc) Parmi les $240$ autres : $P_{\\overline{B}}(S) = \\dfrac{180}{240} = 0{,}75$.\nd) Parmi les $324$ survivantes : $P_S(B) = \\dfrac{144}{324} = \\dfrac{4}{9} \\approx 0{,}44$.\ne) C'est que la zone sans pesticide compte MOINS de ruches ($160$ sur $400$) : même en survivant mieux, elles restent minoritaires parmi les survivantes.\n⚠️ $P_S(B)$ dit d'où viennent les survivantes ; $P_B(S)$ dit si l'on survit bien. C'est $P_B(S)$ qui juge la zone.",
           schema: tableauProba(["", "Survit", "Meurt", "Total"], [["Sans pesticide", "144", "16", "160"], ["Cultures", "180", "60", "240"], ["Total", "324", "76", "400"]], [[0, 1], [0, 3]]),
           micros: ["alea_cond_tableau", "alea_cond_notation"],
         },
@@ -200,16 +200,16 @@ export const exercicesAleaConditionnellePremiere: FicheExercicesData = {
         {
           titre: "Les tirs au but",
           enonce:
-            "L'entraîneur d'un gardien de but a noté $60$ tirs au but qu'il a affrontés : tir à sa gauche ou à sa droite, arrêté ou marqué. On choisit un tir au hasard ; $G$ : « tir à gauche du gardien », $A$ : « tir arrêté ».\na) Calculer $P_G(A)$ et $P_D(A)$, où $D$ : « tir à droite ».\nb) Un tireur veut marquer. De quel côté doit-il tirer ?\nc) Calculer $P_A(G)$. Un commentateur en conclut : « il arrête presque tout à gauche, il faut tirer à droite ». Son raisonnement est-il bon ?",
+            "L'entraîneur d'un gardien de but a noté $60$ tirs au but qu'il a affrontés : tir à sa gauche ou à sa droite, arrêté ou marqué. On choisit un tir au hasard ; $G$ : « tir à gauche du gardien », $A$ : « tir arrêté ».\na) Calculer $P_G(A)$.\nb) Calculer $P_D(A)$, où $D$ : « tir à droite ».\nc) Un tireur veut marquer. De quel côté doit-il tirer ?\nd) Calculer $P_A(G)$.\ne) Un commentateur en conclut : « il arrête presque tout à gauche, il faut tirer à droite ». Son raisonnement est-il bon ?",
           figure: tableauProba(["", "Arrêté", "Marqué", "Total"], [["Gauche", "9", "27", "36"], ["Droite", "3", "21", "24"], ["Total", "12", "48", "60"]]),
           reponses: [
-            { question: "a) P(A sachant G)", attendu: "0,25" },
-            { question: "a) P(A sachant D)", attendu: "0,125" },
-            { question: "b)", attendu: ["droite", "à droite"] },
-            { question: "c) P(G sachant A)", attendu: "0,75" },
+            { question: "a)", attendu: "0,25" },
+            { question: "b)", attendu: "0,125" },
+            { question: "c)", attendu: ["droite", "à droite"] },
+            { question: "d)", attendu: "0,75" },
           ],
           correction:
-            "a) Parmi les $36$ tirs à gauche : $P_G(A) = \\dfrac{9}{36} = 0{,}25$.\nParmi les $24$ tirs à droite : $P_D(A) = \\dfrac{3}{24} = 0{,}125$.\nb) À droite, le gardien arrête un tir sur huit ; à gauche, un sur quatre. Il faut tirer à droite.\nc) Parmi les $12$ tirs arrêtés : $P_A(G) = \\dfrac{9}{12} = 0{,}75$.\nLa conclusion est la bonne, mais pas le raisonnement. $P_A(G)$ est grand aussi parce que les tireurs visent plus souvent sa gauche ($36$ tirs sur $60$).\n⛔ Pour choisir un côté, il faut « arrêté SACHANT le côté », pas « le côté SACHANT arrêté ».",
+            "a) Parmi les $36$ tirs à gauche : $P_G(A) = \\dfrac{9}{36} = 0{,}25$.\nb) Parmi les $24$ tirs à droite : $P_D(A) = \\dfrac{3}{24} = 0{,}125$.\nc) À droite, le gardien arrête un tir sur huit ; à gauche, un sur quatre. Il faut tirer à droite.\nd) Parmi les $12$ tirs arrêtés : $P_A(G) = \\dfrac{9}{12} = 0{,}75$.\ne) La conclusion est la bonne, mais pas le raisonnement. $P_A(G)$ est grand aussi parce que les tireurs visent plus souvent sa gauche ($36$ tirs sur $60$).\n⛔ Pour choisir un côté, il faut « arrêté SACHANT le côté », pas « le côté SACHANT arrêté ».",
           micros: ["alea_cond_tableau", "alea_cond_notation"],
         },
         {
@@ -229,15 +229,15 @@ export const exercicesAleaConditionnellePremiere: FicheExercicesData = {
         {
           titre: "Les capteurs du laboratoire",
           enonce:
-            "Un laboratoire de physique achète $200$ capteurs de température : $120$ chez le fournisseur $A$ et $80$ chez le fournisseur $B$. Au contrôle, on compare chaque capteur à un thermomètre de référence : $6$ capteurs de $A$ et $12$ capteurs de $B$ donnent une mesure hors tolérance. On choisit un capteur au hasard ; $D$ : « le capteur est défaillant ».\na) Calculer $P_A(D)$ et $P_B(D)$. Quel fournisseur est le plus fiable ?\nb) Un capteur est défaillant. Quelle est la probabilité qu'il vienne de $A$ ?",
+            "Un laboratoire de physique achète $200$ capteurs de température : $120$ chez le fournisseur $A$ et $80$ chez le fournisseur $B$. Au contrôle, on compare chaque capteur à un thermomètre de référence : $6$ capteurs de $A$ et $12$ capteurs de $B$ donnent une mesure hors tolérance. On choisit un capteur au hasard ; $D$ : « le capteur est défaillant ».\na) Calculer $P_A(D)$.\nb) Calculer $P_B(D)$.\nc) Quel fournisseur est le plus fiable ?\nd) Un capteur est défaillant. Quelle est la probabilité qu'il vienne de $A$ ?",
           reponses: [
-            { question: "a) P(D sachant A)", attendu: "0,05" },
-            { question: "a) P(D sachant B)", attendu: "0,15" },
-            { question: "a) le plus fiable", attendu: ["A", "le fournisseur A"] },
-            { question: "b)", attendu: "1/3" },
+            { question: "a)", attendu: "0,05" },
+            { question: "b)", attendu: "0,15" },
+            { question: "c)", attendu: ["A", "le fournisseur A"] },
+            { question: "d)", attendu: "1/3" },
           ],
           correction:
-            "a) Parmi les $120$ capteurs de $A$ : $P_A(D) = \\dfrac{6}{120} = 0{,}05$.\nParmi les $80$ capteurs de $B$ : $P_B(D) = \\dfrac{12}{80} = 0{,}15$.\n$A$ est le plus fiable : $5$ % de défaillants contre $15$ %.\nb) Défaillants : $6 + 12 = 18$. Parmi eux, $6$ viennent de $A$ : $P_D(A) = \\dfrac{6}{18} = \\dfrac{1}{3}$.\n⚠️ $P_A(D)$ juge le fournisseur ; $P_D(A)$ dit d'où vient une panne. Ce sont deux questions différentes.",
+            "a) Parmi les $120$ capteurs de $A$ : $P_A(D) = \\dfrac{6}{120} = 0{,}05$.\nb) Parmi les $80$ capteurs de $B$ : $P_B(D) = \\dfrac{12}{80} = 0{,}15$.\nc) $A$ est le plus fiable : $5$ % de défaillants contre $15$ %.\nd) Défaillants : $6 + 12 = 18$. Parmi eux, $6$ viennent de $A$ : $P_D(A) = \\dfrac{6}{18} = \\dfrac{1}{3}$.\n⚠️ $P_A(D)$ juge le fournisseur ; $P_D(A)$ dit d'où vient une panne. Ce sont deux questions différentes.",
           schema: ecranSeulement(tableauProba(["", "Défaillant", "Conforme", "Total"], [["A", "6", "114", "120"], ["B", "12", "68", "80"], ["Total", "18", "182", "200"]], [[0, 1], [0, 3], [1, 1], [1, 3]])),
           micros: ["alea_cond_tableau", "alea_cond_notation"],
         },
@@ -262,7 +262,7 @@ export const exercicesAleaConditionnellePremiere: FicheExercicesData = {
         {
           titre: "La roue de la kermesse",
           enonce:
-            "Une roue de kermesse a huit secteurs de même taille : quatre rouges et quatre bleus. G veut dire gagné, P perdu. On fait tourner la roue ; $R$ : « le secteur est rouge », $G$ : « gagner ».\na) Calculer $P(G)$.\nb) Un ami voit que la roue s'arrête sur du rouge. Quelle est alors la probabilité d'avoir gagné ? Quelle phrase de l'énoncé annonce une probabilité conditionnelle ?\nc) Calculer $P_G(R)$.",
+            "Une roue de kermesse a huit secteurs de même taille : quatre rouges et quatre bleus. G veut dire gagné, P perdu. On fait tourner la roue ; $R$ : « le secteur est rouge », $G$ : « gagner ».\na) Calculer $P(G)$.\nb) Un ami voit que la roue s'arrête sur du rouge. Quelle est alors la probabilité d'avoir gagné ?\nc) Quelle phrase de l'énoncé annonce une probabilité conditionnelle ?\nd) Calculer $P_G(R)$.",
           figure: roue([
             { label: "G", poids: 1, couleur: "#dc2626" },
             { label: "G", poids: 1, couleur: "#dc2626" },
@@ -276,10 +276,10 @@ export const exercicesAleaConditionnellePremiere: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "3/8" },
             { question: "b)", attendu: "1/2" },
-            { question: "c)", attendu: "2/3" },
+            { question: "d)", attendu: "2/3" },
           ],
           correction:
-            "a) Huit secteurs équiprobables, trois gagnants : $P(G) = \\dfrac{3}{8}$.\nb) « Il voit que la roue s'arrête sur du rouge » : on SAIT que $R$ est réalisé. C'est $P_R(G)$.\nParmi les $4$ secteurs rouges, $2$ sont gagnants : $P_R(G) = \\dfrac{2}{4} = \\dfrac{1}{2}$.\nc) Parmi les $3$ secteurs gagnants, $2$ sont rouges : $P_G(R) = \\dfrac{2}{3}$.\n⭐ Une probabilité conditionnelle n'est pas toujours annoncée par « parmi » : ici, c'est une INFORMATION reçue (« il voit que… »).",
+            "a) Huit secteurs équiprobables, trois gagnants : $P(G) = \\dfrac{3}{8}$.\nb) On SAIT que $R$ est réalisé : on cherche $P_R(G)$.\nParmi les $4$ secteurs rouges, $2$ sont gagnants : $P_R(G) = \\dfrac{2}{4} = \\dfrac{1}{2}$.\nc) La phrase « Un ami voit que la roue s'arrête sur du rouge » : on SAIT que $R$ est réalisé. C'est $P_R(G)$.\nd) Parmi les $3$ secteurs gagnants, $2$ sont rouges : $P_G(R) = \\dfrac{2}{3}$.\n⭐ Une probabilité conditionnelle n'est pas toujours annoncée par « parmi » : ici, c'est une INFORMATION reçue (« il voit que… »).",
           micros: ["alea_cond_reconnaitre", "alea_cond_notation"],
         },
       ],
@@ -299,16 +299,16 @@ export const exercicesAleaConditionnellePremiere: FicheExercicesData = {
         {
           titre: "Les randonneurs et la météo",
           enonce:
-            "Au départ d'un sentier de haute montagne, un gardien de refuge interroge $500$ randonneurs (modèle) : ont-ils lu le bulletin météo avant de partir ? ont-ils fait demi-tour ? On choisit un randonneur au hasard ; $M$ : « a lu la météo », $D$ : « a fait demi-tour ».\na) Calculer $P_M(D)$ et $P_{\\overline{M}}(D)$. Comparer.\nb) Calculer $P_D(M)$ et l'écrire par une phrase.\nc) Le gardien affirme : « plus de la moitié des demi-tours sont faits par des randonneurs qui n'ont pas lu la météo ». A-t-il raison ?",
+            "Au départ d'un sentier de haute montagne, un gardien de refuge interroge $500$ randonneurs (modèle) : ont-ils lu le bulletin météo avant de partir ? ont-ils fait demi-tour ? On choisit un randonneur au hasard ; $M$ : « a lu la météo », $D$ : « a fait demi-tour ».\na) Calculer $P_M(D)$.\nb) Calculer $P_{\\overline{M}}(D)$.\nc) Comparer ces deux probabilités.\nd) Calculer $P_D(M)$.\ne) Traduire ce résultat par une phrase.\nf) Le gardien affirme : « plus de la moitié des demi-tours sont faits par des randonneurs qui n'ont pas lu la météo ». A-t-il raison ?",
           figure: tableauProba(["", "Demi-tour", "Continue", "Total"], [["Météo lue", "35", "315", "350"], ["Pas lue", "45", "105", "150"], ["Total", "80", "420", "500"]]),
           reponses: [
-            { question: "a) P(D sachant M)", attendu: "0,1" },
-            { question: "a) P(D sachant M̄)", attendu: "0,3" },
-            { question: "b)", attendu: "7/16", tolerance: 0.01 },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "0,1" },
+            { question: "b)", attendu: "0,3" },
+            { question: "d)", attendu: "7/16", tolerance: 0.01 },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Parmi les $350$ qui ont lu la météo : $P_M(D) = \\dfrac{35}{350} = 0{,}1$.\nParmi les $150$ autres : $P_{\\overline{M}}(D) = \\dfrac{45}{150} = 0{,}3$.\nSans bulletin, on fait trois fois plus souvent demi-tour : on découvre le mauvais temps en chemin.\nb) Parmi les $80$ demi-tours : $P_D(M) = \\dfrac{35}{80} = \\dfrac{7}{16} \\approx 0{,}44$. « Parmi les randonneurs qui ont fait demi-tour, environ $44$ % avaient lu la météo. »\nc) Parmi les $80$ demi-tours, $45$ n'avaient pas lu la météo : $\\dfrac{45}{80} \\approx 0{,}56$. Oui, un peu plus de la moitié.\n⚠️ Ils ne sont pourtant que $150$ sur $500$ : c'est leur taux de demi-tour, $0{,}3$, qui les rend majoritaires parmi les demi-tours.",
+            "a) Parmi les $350$ qui ont lu la météo : $P_M(D) = \\dfrac{35}{350} = 0{,}1$.\nb) Parmi les $150$ autres : $P_{\\overline{M}}(D) = \\dfrac{45}{150} = 0{,}3$.\nc) Sans bulletin, on fait trois fois plus souvent demi-tour : on découvre le mauvais temps en chemin.\nd) Parmi les $80$ demi-tours : $P_D(M) = \\dfrac{35}{80} = \\dfrac{7}{16} \\approx 0{,}44$.\ne) « Parmi les randonneurs qui ont fait demi-tour, environ $44$ % avaient lu la météo. »\nf) Parmi les $80$ demi-tours, $45$ n'avaient pas lu la météo : $\\dfrac{45}{80} \\approx 0{,}56$. Oui, un peu plus de la moitié.\n⚠️ Ils ne sont pourtant que $150$ sur $500$ : c'est leur taux de demi-tour, $0{,}3$, qui les rend majoritaires parmi les demi-tours.",
           micros: ["alea_cond_tableau", "alea_cond_notation"],
         },
         {
@@ -334,16 +334,16 @@ export const exercicesAleaConditionnellePremiere: FicheExercicesData = {
         {
           titre: "Les tortues marines",
           enonce:
-            "Sur une plage de ponte, une association surveille $200$ nids de tortues marines (modèle). $120$ nids sont protégés par un grillage contre les prédateurs, et $102$ d'entre eux éclosent. Parmi les $80$ nids non protégés, $48$ éclosent. On choisit un nid au hasard ; $P$ : « nid protégé », $E$ : « le nid éclot ».\na) Construire le tableau croisé des effectifs.\nb) Calculer $P_P(E)$ et $P_{\\overline{P}}(E)$. Le grillage semble-t-il utile ?\nc) Calculer $P_E(P)$ et $P_{\\overline{E}}(P)$, et les écrire par une phrase.",
+            "Sur une plage de ponte, une association surveille $200$ nids de tortues marines (modèle). $120$ nids sont protégés par un grillage contre les prédateurs, et $102$ d'entre eux éclosent. Parmi les $80$ nids non protégés, $48$ éclosent. On choisit un nid au hasard ; $P$ : « nid protégé », $E$ : « le nid éclot ».\na) Construire le tableau croisé des effectifs.\nb) Calculer $P_P(E)$.\nc) Calculer $P_{\\overline{P}}(E)$.\nd) Le grillage semble-t-il utile ?\ne) Calculer $P_E(P)$.\nf) Calculer $P_{\\overline{E}}(P)$.\ng) Traduire les résultats des questions e) et f) par une phrase chacun.",
           reponses: [
-            { question: "b) P(E sachant P)", attendu: "0,85" },
-            { question: "b) P(E sachant P̄)", attendu: "0,6" },
-            { question: "b) utile ?", attendu: ["oui", "vrai"] },
-            { question: "c) P(P sachant E)", attendu: "0,68" },
-            { question: "c) P(P sachant Ē)", attendu: "0,36" },
+            { question: "b)", attendu: "0,85" },
+            { question: "c)", attendu: "0,6" },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: "0,68" },
+            { question: "f)", attendu: "0,36" },
           ],
           correction:
-            "a) Protégés : $102$ éclosent, $18$ non. Non protégés : $48$ éclosent, $32$ non. Éclos : $150$ ; pas éclos : $50$.\nb) Parmi les $120$ nids protégés : $P_P(E) = \\dfrac{102}{120} = 0{,}85$.\nParmi les $80$ autres : $P_{\\overline{P}}(E) = \\dfrac{48}{80} = 0{,}6$.\nOui : $85$ % d'éclosions avec grillage, $60$ % sans.\nc) Parmi les $150$ nids éclos : $P_E(P) = \\dfrac{102}{150} = 0{,}68$. « $68$ % des nids éclos étaient protégés. »\nParmi les $50$ nids qui n'ont pas éclos : $P_{\\overline{E}}(P) = \\dfrac{18}{50} = 0{,}36$. « $36$ % des échecs étaient protégés. »\n⭐ C'est b) qui juge le grillage : on compare deux groupes de nids, chacun sur son propre total.",
+            "a) Protégés : $102$ éclosent, $18$ non. Non protégés : $48$ éclosent, $32$ non. Éclos : $150$ ; pas éclos : $50$.\nb) Parmi les $120$ nids protégés : $P_P(E) = \\dfrac{102}{120} = 0{,}85$.\nc) Parmi les $80$ autres : $P_{\\overline{P}}(E) = \\dfrac{48}{80} = 0{,}6$.\nd) Oui : $85$ % d'éclosions avec grillage, $60$ % sans.\ne) Parmi les $150$ nids éclos : $P_E(P) = \\dfrac{102}{150} = 0{,}68$.\nf) Parmi les $50$ nids qui n'ont pas éclos : $P_{\\overline{E}}(P) = \\dfrac{18}{50} = 0{,}36$.\ng) « $68$ % des nids éclos étaient protégés. » « $36$ % des échecs étaient protégés. »\n⭐ Ce sont b) et c) qui jugent le grillage : on compare deux groupes de nids, chacun sur son propre total.",
           schema: tableauProba(["", "Éclos", "Pas éclos", "Total"], [["Protégé", "102", "18", "120"], ["Non protégé", "48", "32", "80"], ["Total", "150", "50", "200"]], [[0, 1], [1, 1]]),
           micros: ["alea_cond_tableau", "alea_cond_notation"],
         },

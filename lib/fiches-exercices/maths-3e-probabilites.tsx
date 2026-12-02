@@ -75,12 +75,12 @@ export const exercicesProbabilites3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une roue est partagée en $8$ secteurs de même taille, numérotés de $1$ à $8$. On la fait tourner et on lit le numéro devant le repère.\na) Pourquoi est-ce une expérience aléatoire ? Quelles sont ses issues ?\nb) Pour chaque événement, dire s'il est impossible, certain ou ni l'un ni l'autre, et donner les issues qui le réalisent.\n$A$ : « obtenir $9$ » ; $B$ : « obtenir un nombre inférieur ou égal à $8$ » ; $C$ : « obtenir $5$ » ; $D$ : « obtenir un multiple de $3$ ».\nc) Lequel est un événement élémentaire ?",
+            "Une roue est partagée en $8$ secteurs de même taille, numérotés de $1$ à $8$. On la fait tourner et on lit le numéro devant le repère.\na) Pourquoi est-ce une expérience aléatoire ?\nb) Quelles sont les issues de cette expérience ?\nc) Pour chaque événement, dire s'il est impossible, certain ou ni l'un ni l'autre, et donner les issues qui le réalisent.\n$A$ : « obtenir $9$ » ; $B$ : « obtenir un nombre inférieur ou égal à $8$ » ; $C$ : « obtenir $5$ » ; $D$ : « obtenir un multiple de $3$ ».\nd) Lequel est un événement élémentaire ?",
           reponses: [
-            { question: "c)", attendu: "C" },
+            { question: "d)", attendu: "C" },
           ],
           correction:
-            "a) Je connais tous les résultats possibles, mais je ne peux pas prévoir lequel sortira : c'est une expérience aléatoire. Ses issues sont les $8$ numéros, de $1$ à $8$.\nb) $A$ : aucun secteur ne porte le $9$, aucune issue ne le réalise. $A$ est IMPOSSIBLE : $P(A) = 0$.\n$B$ : les $8$ issues le réalisent. $B$ est CERTAIN : $P(B) = 1$.\n$C$ : une seule issue, le $5$.\n$D$ : les multiples de $3$ sur la roue sont $3$ et $6$ : deux issues.\nc) $C$ est réalisé par une seule issue : c'est un événement élémentaire.\n⛔ Le piège au $D$ : oublier le $6$, ou compter le $9$, qui n'est pas sur la roue.\nRéponse : $A$ impossible, $B$ certain, $C$ élémentaire, $D$ réalisé par $3$ et $6$.",
+            "a) Je connais tous les résultats possibles, mais je ne peux pas prévoir lequel sortira : c'est une expérience aléatoire.\nb) Ses issues sont les $8$ numéros, de $1$ à $8$.\nc) $A$ : aucun secteur ne porte le $9$, aucune issue ne le réalise. $A$ est IMPOSSIBLE : $P(A) = 0$.\n$B$ : les $8$ issues le réalisent. $B$ est CERTAIN : $P(B) = 1$.\n$C$ : une seule issue, le $5$.\n$D$ : les multiples de $3$ sur la roue sont $3$ et $6$ : deux issues.\nd) $C$ est réalisé par une seule issue : c'est un événement élémentaire.\n⛔ Le piège au $D$ : oublier le $6$, ou compter le $9$, qui n'est pas sur la roue.\nRéponse : b) les numéros de $1$ à $8$ ; c) $A$ impossible, $B$ certain, $C$ réalisé par $5$, $D$ réalisé par $3$ et $6$ ; d) $C$ est élémentaire.",
           schema: roue([{ label: "1", poids: 1, couleur: R }, { label: "2", poids: 1, couleur: B }, { label: "3", poids: 1, couleur: V }, { label: "4", poids: 1, couleur: J }, { label: "5", poids: 1, couleur: R }, { label: "6", poids: 1, couleur: B }, { label: "7", poids: 1, couleur: V }, { label: "8", poids: 1, couleur: J }]),
           micros: ["proba_vocabulaire", "proba_issue"],
         },
@@ -116,14 +116,14 @@ export const exercicesProbabilites3e: FicheExercicesData = {
         },
         {
           enonce:
-            "On lance un dé équilibré à six faces. $A$ : « obtenir un diviseur de $6$ » ; $B$ : « obtenir un nombre premier ».\na) Donner les issues qui réalisent $A$, puis celles qui réalisent $B$.\nb) Quelles issues réalisent $A$ et $B$ à la fois ?\nc) Décrire par une phrase l'événement réalisé par les issues $1$, $3$ et $5$.",
+            "On lance un dé équilibré à six faces. $A$ : « obtenir un diviseur de $6$ » ; $B$ : « obtenir un nombre premier ».\na) Donner les issues qui réalisent $A$.\nb) Donner les issues qui réalisent $B$.\nc) Quelles issues réalisent $A$ et $B$ à la fois ?\nd) Décrire par une phrase l'événement réalisé par les issues $1$, $3$ et $5$.",
           reponses: [
-            { question: "a) A", attendu: "1 ; 2 ; 3 ; 6" },
-            { question: "a) B", attendu: "2 ; 3 ; 5" },
-            { question: "b)", attendu: "2 ; 3" },
+            { question: "a)", attendu: "1 ; 2 ; 3 ; 6" },
+            { question: "b)", attendu: "2 ; 3 ; 5" },
+            { question: "c)", attendu: "2 ; 3" },
           ],
           correction:
-            "a) Les diviseurs de $6$ sont les nombres qui divisent $6$ exactement : $1$, $2$, $3$ et $6$. $A$ est réalisé par $4$ issues.\nUn nombre premier a exactement deux diviseurs, $1$ et lui-même : sur le dé, ce sont $2$, $3$ et $5$. $B$ est réalisé par $3$ issues.\nb) Je cherche les issues présentes dans les deux listes : $2$ et $3$.\nc) $1$, $3$ et $5$ sont les nombres impairs du dé : c'est l'événement « obtenir un nombre impair ».\n⛔ Le piège au a) : oublier $1$ et $6$ parmi les diviseurs de $6$ — ou compter $1$ comme premier, alors qu'il n'a qu'un seul diviseur.\nRéponse : $A$ : $1$, $2$, $3$, $6$ ; $B$ : $2$, $3$, $5$ ; les deux à la fois : $2$ et $3$.",
+            "a) Les diviseurs de $6$ sont les nombres qui divisent $6$ exactement : $1$, $2$, $3$ et $6$. $A$ est réalisé par $4$ issues.\nb) Un nombre premier a exactement deux diviseurs, $1$ et lui-même : sur le dé, ce sont $2$, $3$ et $5$. $B$ est réalisé par $3$ issues.\nc) Je cherche les issues présentes dans les deux listes : $2$ et $3$.\nd) $1$, $3$ et $5$ sont les nombres impairs du dé : c'est l'événement « obtenir un nombre impair ».\n⛔ Le piège aux a) et b) : oublier $1$ et $6$ parmi les diviseurs de $6$ — ou compter $1$ comme premier, alors qu'il n'a qu'un seul diviseur.\nRéponse : $A$ : $1$, $2$, $3$, $6$ ; $B$ : $2$, $3$, $5$ ; les deux à la fois : $2$ et $3$.",
           schema: de([1, 2, 3, 6]),
           micros: ["proba_evenement"],
         },
@@ -196,14 +196,14 @@ export const exercicesProbabilites3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On lance deux dés équilibrés et on additionne les deux nombres.\na) Construire le tableau des sommes. Combien a-t-il de cases ?\nb) Calculer la probabilité d'obtenir une somme de $7$, puis une somme de $2$.\nc) Nina dit : « les sommes vont de $2$ à $12$, elles ont toutes la même chance ». Qu'en penser ?",
+            "On lance deux dés équilibrés et on additionne les deux nombres.\na) Construire le tableau des sommes.\nb) Combien ce tableau a-t-il de cases ?\nc) Calculer la probabilité d'obtenir une somme de $7$.\nd) Calculer la probabilité d'obtenir une somme de $2$.\ne) Nina dit : « les sommes vont de $2$ à $12$, elles ont toutes la même chance ». Qu'en penser ?",
           reponses: [
-            { question: "a)", attendu: "36" },
-            { question: "b) P(7)", attendu: "1/6" },
-            { question: "b) P(2)", attendu: "1/36" },
+            { question: "b)", attendu: "36" },
+            { question: "c)", attendu: "1/6" },
+            { question: "d)", attendu: "1/36" },
           ],
           correction:
-            "a) Je croise le premier dé (lignes) et le second (colonnes) : $6 \\times 6 = 36$ cases. Ce sont les CASES qui sont équiprobables, $\\dfrac{1}{36}$ chacune.\nb) La somme $7$ occupe $6$ cases : $1 + 6$, $2 + 5$, $3 + 4$, $4 + 3$, $5 + 2$ et $6 + 1$. $P(7) = \\dfrac{6}{36} = \\dfrac{1}{6}$.\nLa somme $2$ n'occupe qu'une case, $1 + 1$ : $P(2) = \\dfrac{1}{36}$.\nc) Nina se trompe : $7$ est SIX fois plus probable que $2$. Les $11$ sommes ne sont pas équiprobables.\n⛔ Le piège : répondre $\\dfrac{1}{11}$ pour chaque somme. On compte les $36$ cases, pas les $11$ sommes.\nRéponse : $P(7) = \\dfrac{1}{6}$ et $P(2) = \\dfrac{1}{36}$.",
+            "a) Je croise le premier dé (lignes) et le second (colonnes), et j'écris la somme dans chaque case.\nb) Le tableau a $6 \\times 6 = 36$ cases. Ce sont les CASES qui sont équiprobables, $\\dfrac{1}{36}$ chacune.\nc) La somme $7$ occupe $6$ cases : $1 + 6$, $2 + 5$, $3 + 4$, $4 + 3$, $5 + 2$ et $6 + 1$. $P(7) = \\dfrac{6}{36} = \\dfrac{1}{6}$.\nd) La somme $2$ n'occupe qu'une case, $1 + 1$ : $P(2) = \\dfrac{1}{36}$.\ne) Nina se trompe : $7$ est SIX fois plus probable que $2$. Les $11$ sommes ne sont pas équiprobables.\n⛔ Le piège : répondre $\\dfrac{1}{11}$ pour chaque somme. On compte les $36$ cases, pas les $11$ sommes.\nRéponse : $P(7) = \\dfrac{1}{6}$ et $P(2) = \\dfrac{1}{36}$.",
           schema: tableauProba(
             ["+", "1", "2", "3", "4", "5", "6"],
             [
@@ -236,14 +236,14 @@ export const exercicesProbabilites3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Même urne ($3$ boules bleues et $1$ rouge), mais cette fois on ne remet PAS la première boule avant de tirer la seconde.\na) Construire l'arbre des tirages.\nb) Calculer la probabilité de tirer deux boules bleues.\nc) Quelle est la probabilité de tirer deux boules rouges ? Comment appelle-t-on un tel événement ?\nd) Comparer avec l'exercice précédent.",
+            "Même urne ($3$ boules bleues et $1$ rouge), mais cette fois on ne remet PAS la première boule avant de tirer la seconde.\na) Construire l'arbre des tirages.\nb) Calculer la probabilité de tirer deux boules bleues.\nc) Quelle est la probabilité de tirer deux boules rouges ?\nd) Comment appelle-t-on un événement comme « tirer deux boules rouges » ici ?\ne) Comparer avec l'exercice précédent.",
           reponses: [
             { question: "b)", attendu: "1/2" },
             { question: "c)", attendu: "0" },
-            { question: "c) nom", attendu: ["impossible", "événement impossible"] },
+            { question: "d)", attendu: ["impossible", "événement impossible"] },
           ],
           correction:
-            "a) Au premier tirage : bleue $\\dfrac{3}{4}$, rouge $\\dfrac{1}{4}$. Au second, il ne reste que $3$ boules. Après une bleue : $2$ bleues et $1$ rouge, donc $\\dfrac{2}{3}$ et $\\dfrac{1}{3}$. Après la rouge : $3$ bleues, donc bleue $\\dfrac{3}{3} = 1$ et rouge $0$.\nb) $P(BB) = \\dfrac{3}{4} \\times \\dfrac{2}{3} = \\dfrac{6}{12} = \\dfrac{1}{2}$.\nc) Il n'y a qu'une rouge : une fois sortie, elle ne peut pas ressortir. $P(RR) = \\dfrac{1}{4} \\times 0 = 0$ : c'est un événement IMPOSSIBLE.\nd) Avec remise, $P(BB) = \\dfrac{9}{16}$ ; sans remise, $\\dfrac{1}{2} = \\dfrac{8}{16}$. Sans remise, deux bleues sont un peu moins probables : la première bleue sortie en laisse moins.\n⛔ Le piège au a) : garder $\\dfrac{3}{4}$ au second tirage. Sans remise, l'urne a CHANGÉ : il faut recompter.\nRéponse : $P(BB) = \\dfrac{1}{2}$ et $P(RR) = 0$.",
+            "a) Au premier tirage : bleue $\\dfrac{3}{4}$, rouge $\\dfrac{1}{4}$. Au second, il ne reste que $3$ boules. Après une bleue : $2$ bleues et $1$ rouge, donc $\\dfrac{2}{3}$ et $\\dfrac{1}{3}$. Après la rouge : $3$ bleues, donc bleue $\\dfrac{3}{3} = 1$ et rouge $0$.\nb) $P(BB) = \\dfrac{3}{4} \\times \\dfrac{2}{3} = \\dfrac{6}{12} = \\dfrac{1}{2}$.\nc) Il n'y a qu'une rouge : une fois sortie, elle ne peut pas ressortir. $P(RR) = \\dfrac{1}{4} \\times 0 = 0$.\nd) Sa probabilité vaut $0$ : c'est un événement IMPOSSIBLE.\ne) Avec remise, $P(BB) = \\dfrac{9}{16}$ ; sans remise, $\\dfrac{1}{2} = \\dfrac{8}{16}$. Sans remise, deux bleues sont un peu moins probables : la première bleue sortie en laisse moins.\n⛔ Le piège au a) : garder $\\dfrac{3}{4}$ au second tirage. Sans remise, l'urne a CHANGÉ : il faut recompter.\nRéponse : b) $P(BB) = \\dfrac{1}{2}$ ; c) $P(RR) = 0$ ; d) c'est un événement impossible.",
           schema: arbre([
             { label: "B", proba: "3/4", enfants: [{ label: "B", proba: "2/3" }, { label: "R", proba: "1/3" }] },
             { label: "R", proba: "1/4", enfants: [{ label: "B", proba: "1" }, { label: "R", proba: "0" }] },
@@ -252,16 +252,16 @@ export const exercicesProbabilites3e: FicheExercicesData = {
         },
         {
           enonce:
-            "À la fête foraine, une roue de loterie a un secteur « gagné » de $120°$ et un secteur « perdu » de $240°$. On la fait tourner deux fois.\na) Quelle est la probabilité de « gagné » en un tour ?\nb) Construire l'arbre des deux tours.\nc) Calculer la probabilité de gagner deux fois, puis celle de gagner exactement une fois.\nd) Calculer la probabilité de ne jamais gagner.",
+            "À la fête foraine, une roue de loterie a un secteur « gagné » de $120°$ et un secteur « perdu » de $240°$. On la fait tourner deux fois.\na) Quelle est la probabilité de « gagné » en un tour ?\nb) Construire l'arbre des deux tours.\nc) Calculer la probabilité de gagner deux fois.\nd) Calculer la probabilité de gagner exactement une fois.\ne) Calculer la probabilité de ne jamais gagner.",
           reponses: [
             { question: "a)", attendu: "1/3" },
-            { question: "c) 2×", attendu: "1/9" },
-            { question: "c) 1×", attendu: "4/9" },
+            { question: "c)", attendu: "1/9" },
             { question: "d)", attendu: "4/9" },
+            { question: "e)", attendu: "4/9" },
           ],
           figure: roue([{ label: "gagné 120°", poids: 120, couleur: V }, { label: "perdu 240°", poids: 240, couleur: R }]),
           correction:
-            "a) La probabilité est proportionnelle à l'angle : $P(G) = \\dfrac{120}{360} = \\dfrac{1}{3}$, et $P(\\text{perdu}) = \\dfrac{240}{360} = \\dfrac{2}{3}$.\nb) Chaque tour est une nouvelle épreuve, avec les mêmes probabilités : l'arbre porte $\\dfrac{1}{3}$ et $\\dfrac{2}{3}$ à chaque nœud.\nc) $P(GG) = \\dfrac{1}{3} \\times \\dfrac{1}{3} = \\dfrac{1}{9}$.\nExactement une fois : deux chemins, G puis P et P puis G. $\\dfrac{1}{3} \\times \\dfrac{2}{3} + \\dfrac{2}{3} \\times \\dfrac{1}{3} = \\dfrac{2}{9} + \\dfrac{2}{9} = \\dfrac{4}{9}$.\nd) $P(PP) = \\dfrac{2}{3} \\times \\dfrac{2}{3} = \\dfrac{4}{9}$.\n⭐ Contrôle : $\\dfrac{1}{9} + \\dfrac{4}{9} + \\dfrac{4}{9} = 1$.\n⛔ Le piège au c) : oublier un des deux chemins de « exactement une fois ». Gagner au premier tour ou au second, ce sont deux issues différentes.\nRéponse : $\\dfrac{1}{9}$ ; $\\dfrac{4}{9}$ ; $\\dfrac{4}{9}$.",
+            "a) La probabilité est proportionnelle à l'angle : $P(G) = \\dfrac{120}{360} = \\dfrac{1}{3}$, et $P(\\text{perdu}) = \\dfrac{240}{360} = \\dfrac{2}{3}$.\nb) Chaque tour est une nouvelle épreuve, avec les mêmes probabilités : l'arbre porte $\\dfrac{1}{3}$ et $\\dfrac{2}{3}$ à chaque nœud.\nc) $P(GG) = \\dfrac{1}{3} \\times \\dfrac{1}{3} = \\dfrac{1}{9}$.\nd) Exactement une fois : deux chemins, G puis P et P puis G. $\\dfrac{1}{3} \\times \\dfrac{2}{3} + \\dfrac{2}{3} \\times \\dfrac{1}{3} = \\dfrac{2}{9} + \\dfrac{2}{9} = \\dfrac{4}{9}$.\ne) $P(PP) = \\dfrac{2}{3} \\times \\dfrac{2}{3} = \\dfrac{4}{9}$.\n⭐ Contrôle : $\\dfrac{1}{9} + \\dfrac{4}{9} + \\dfrac{4}{9} = 1$.\n⛔ Le piège au d) : oublier un des deux chemins de « exactement une fois ». Gagner au premier tour ou au second, ce sont deux issues différentes.\nRéponse : $\\dfrac{1}{9}$ ; $\\dfrac{4}{9}$ ; $\\dfrac{4}{9}$.",
           schema: arbre([
             { label: "G", proba: "1/3", enfants: [{ label: "G", proba: "1/3" }, { label: "P", proba: "2/3" }] },
             { label: "P", proba: "2/3", enfants: [{ label: "G", proba: "1/3" }, { label: "P", proba: "2/3" }] },
@@ -270,14 +270,14 @@ export const exercicesProbabilites3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Yanis lance un dé $50$ fois. Le $1$ sort $7$ fois, le $2$ sort $9$ fois, le $3$ sort $8$ fois, le $4$ sort $6$ fois, le $5$ sort $8$ fois et le $6$ sort $12$ fois.\na) Calculer la fréquence d'apparition du $6$.\nb) Si le dé est équilibré, quelle est la probabilité d'obtenir $6$ ? En donner une valeur approchée au centième.\nc) Yanis conclut : « mon dé est truqué ». Peut-on l'affirmer ? Que faudrait-il faire ?",
+            "Yanis lance un dé $50$ fois. Le $1$ sort $7$ fois, le $2$ sort $9$ fois, le $3$ sort $8$ fois, le $4$ sort $6$ fois, le $5$ sort $8$ fois et le $6$ sort $12$ fois.\na) Calculer la fréquence d'apparition du $6$.\nb) Si le dé est équilibré, quelle est la probabilité d'obtenir $6$ ? En donner une valeur approchée au centième.\nc) Yanis conclut : « mon dé est truqué ». Peut-on l'affirmer ?\nd) Que faudrait-il faire pour savoir si le dé est truqué ?",
           reponses: [
             { question: "a)", attendu: "0,24" },
             { question: "b)", attendu: "0,17", tolerance: 0.005 },
             { question: "c)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Fréquence = effectif ÷ effectif total : $\\dfrac{12}{50} = 0{,}24$.\nb) Six faces équiprobables : $P(6) = \\dfrac{1}{6} \\approx 0{,}17$.\nc) Non. La fréquence est ce qu'on a OBSERVÉ sur $50$ lancers ; la probabilité est ce qu'on attend en théorie. Sur si peu de lancers, la fréquence varie beaucoup autour de la probabilité.\nIl faudrait lancer le dé des milliers de fois : si la fréquence du $6$ restait loin de $0{,}17$, on pourrait soupçonner le dé.\n⛔ Le piège : confondre fréquence et probabilité. La fréquence change d'une série de lancers à l'autre ; la probabilité, non.\nRéponse : fréquence $0{,}24$, probabilité $\\dfrac{1}{6} \\approx 0{,}17$ ; $50$ lancers ne suffisent pas pour conclure.",
+            "a) Fréquence = effectif ÷ effectif total : $\\dfrac{12}{50} = 0{,}24$.\nb) Six faces équiprobables : $P(6) = \\dfrac{1}{6} \\approx 0{,}17$.\nc) Non. La fréquence est ce qu'on a OBSERVÉ sur $50$ lancers ; la probabilité est ce qu'on attend en théorie. Sur si peu de lancers, la fréquence varie beaucoup autour de la probabilité.\nd) Il faudrait lancer le dé des milliers de fois : si la fréquence du $6$ restait loin de $0{,}17$, on pourrait soupçonner le dé.\n⛔ Le piège : confondre fréquence et probabilité. La fréquence change d'une série de lancers à l'autre ; la probabilité, non.\nRéponse : a) fréquence $0{,}24$ ; b) probabilité $\\dfrac{1}{6} \\approx 0{,}17$ ; c) non, $50$ lancers ne suffisent pas pour conclure ; d) lancer le dé des milliers de fois.",
           schema: diagramme("barres", [{ label: "1", value: 7 }, { label: "2", value: 9 }, { label: "3", value: 8 }, { label: "4", value: 6 }, { label: "5", value: 8 }, { label: "6", value: 12 }], 5),
           micros: ["proba_vocabulaire", "proba_equiprobabilite"],
         },
@@ -368,13 +368,14 @@ export const exercicesProbabilites3e: FicheExercicesData = {
         {
           titre: "Le week-end pluvieux",
           enonce:
-            "Le bulletin météo annonce une probabilité de pluie de $30$ % pour samedi et de $60$ % pour dimanche. On suppose que le temps d'un jour ne dépend pas de celui de la veille.\na) Que signifie « $30$ % de probabilité de pluie » ?\nb) Construire l'arbre des deux jours.\nc) Calculer la probabilité qu'il ne pleuve ni samedi ni dimanche.\nd) Calculer la probabilité qu'il pleuve au moins un des deux jours. Est-ce $0{,}3 + 0{,}6$ ?",
+            "Le bulletin météo annonce une probabilité de pluie de $30$ % pour samedi et de $60$ % pour dimanche. On suppose que le temps d'un jour ne dépend pas de celui de la veille.\na) Que signifie « $30$ % de probabilité de pluie » ?\nb) Construire l'arbre des deux jours.\nc) Calculer la probabilité qu'il ne pleuve ni samedi ni dimanche.\nd) Calculer la probabilité qu'il pleuve au moins un des deux jours.\ne) Cette probabilité est-elle égale à $0{,}3 + 0{,}6$ ?",
           reponses: [
             { question: "c)", attendu: "0,28" },
             { question: "d)", attendu: "0,72" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Sur un grand nombre de jours annoncés à $30$ %, il pleut environ $3$ jours sur $10$. Ce n'est pas « il pleuvra $30$ % de la journée ».\nb) Samedi : pluie $0{,}3$, sec $0{,}7$. Dimanche, après chacune des deux branches : pluie $0{,}6$, sec $0{,}4$.\nc) Le chemin « sec puis sec » : $0{,}7 \\times 0{,}4 = 0{,}28$.\nd) C'est le contraire du c) : $1 - 0{,}28 = 0{,}72$.\nCe n'est pas $0{,}3 + 0{,}6 = 0{,}9$ : cette somme compte deux fois le cas où il pleut les DEUX jours, de probabilité $0{,}3 \\times 0{,}6 = 0{,}18$.\n⛔ Le piège : ajouter les probabilités des deux jours. Avec $60$ % et $70$ %, on trouverait $1{,}3$ : absurde.\nRéponse : $0{,}28$ sans pluie du tout, $0{,}72$ avec au moins un jour de pluie.",
+            "a) Sur un grand nombre de jours annoncés à $30$ %, il pleut environ $3$ jours sur $10$. Ce n'est pas « il pleuvra $30$ % de la journée ».\nb) Samedi : pluie $0{,}3$, sec $0{,}7$. Dimanche, après chacune des deux branches : pluie $0{,}6$, sec $0{,}4$.\nc) Le chemin « sec puis sec » : $0{,}7 \\times 0{,}4 = 0{,}28$.\nd) C'est le contraire du c) : $1 - 0{,}28 = 0{,}72$.\ne) Non, ce n'est pas $0{,}3 + 0{,}6 = 0{,}9$ : cette somme compte deux fois le cas où il pleut les DEUX jours, de probabilité $0{,}3 \\times 0{,}6 = 0{,}18$.\n⛔ Le piège : ajouter les probabilités des deux jours. Avec $60$ % et $70$ %, on trouverait $1{,}3$ : absurde.\nRéponse : $0{,}28$ sans pluie du tout, $0{,}72$ avec au moins un jour de pluie.",
           schema: arbre([
             { label: "Pluie", proba: "0,3", enfants: [{ label: "Pluie", proba: "0,6" }, { label: "Sec", proba: "0,4" }] },
             { label: "Sec", proba: "0,7", enfants: [{ label: "Pluie", proba: "0,6" }, { label: "Sec", proba: "0,4" }] },
@@ -384,15 +385,15 @@ export const exercicesProbabilites3e: FicheExercicesData = {
         {
           titre: "Deux donneurs de sang",
           enonce:
-            "En France, $42$ % des personnes sont du groupe sanguin O (Établissement français du sang). Un centre de collecte reçoit deux donneurs choisis au hasard, indépendamment l'un de l'autre.\na) Construire l'arbre (O ou « non O » pour chaque donneur).\nb) Calculer la probabilité que les deux soient du groupe O.\nc) Calculer la probabilité qu'aucun ne soit du groupe O, puis qu'au moins un le soit.\nd) Calculer la probabilité qu'exactement un des deux soit du groupe O.",
+            "En France, $42$ % des personnes sont du groupe sanguin O (Établissement français du sang). Un centre de collecte reçoit deux donneurs choisis au hasard, indépendamment l'un de l'autre.\na) Construire l'arbre (O ou « non O » pour chaque donneur).\nb) Calculer la probabilité que les deux soient du groupe O.\nc) Calculer la probabilité qu'aucun ne soit du groupe O.\nd) Calculer la probabilité qu'au moins un des deux soit du groupe O.\ne) Calculer la probabilité qu'exactement un des deux soit du groupe O.",
           reponses: [
             { question: "b)", attendu: "0,1764" },
-            { question: "c) aucun", attendu: "0,3364" },
-            { question: "c) ≥ 1", attendu: "0,6636" },
-            { question: "d)", attendu: "0,4872" },
+            { question: "c)", attendu: "0,3364" },
+            { question: "d)", attendu: "0,6636" },
+            { question: "e)", attendu: "0,4872" },
           ],
           correction:
-            "a) Pour chaque donneur : O avec $0{,}42$, non O avec $1 - 0{,}42 = 0{,}58$.\nb) $P(\\text{O et O}) = 0{,}42 \\times 0{,}42 = 0{,}1764$.\nc) Aucun : $0{,}58 \\times 0{,}58 = 0{,}3364$. Au moins un, c'est le contraire : $1 - 0{,}3364 = 0{,}6636$.\nd) Deux chemins : $0{,}42 \\times 0{,}58 + 0{,}58 \\times 0{,}42 = 0{,}2436 + 0{,}2436 = 0{,}4872$.\n⭐ Contrôle : $0{,}1764 + 0{,}4872 + 0{,}3364 = 1$.\n⛔ Le piège au b) : répondre $0{,}42$, comme pour un seul donneur. Il faut que le premier soit O, PUIS que le second le soit aussi : je multiplie, et la probabilité baisse.\nRéponse : $0{,}1764$ ; $0{,}3364$ et $0{,}6636$ ; $0{,}4872$.",
+            "a) Pour chaque donneur : O avec $0{,}42$, non O avec $1 - 0{,}42 = 0{,}58$.\nb) $P(\\text{O et O}) = 0{,}42 \\times 0{,}42 = 0{,}1764$.\nc) Aucun : $0{,}58 \\times 0{,}58 = 0{,}3364$.\nd) Au moins un, c'est le contraire : $1 - 0{,}3364 = 0{,}6636$.\ne) Deux chemins : $0{,}42 \\times 0{,}58 + 0{,}58 \\times 0{,}42 = 0{,}2436 + 0{,}2436 = 0{,}4872$.\n⭐ Contrôle : $0{,}1764 + 0{,}4872 + 0{,}3364 = 1$.\n⛔ Le piège au b) : répondre $0{,}42$, comme pour un seul donneur. Il faut que le premier soit O, PUIS que le second le soit aussi : je multiplie, et la probabilité baisse.\nRéponse : $0{,}1764$ ; $0{,}3364$ et $0{,}6636$ ; $0{,}4872$.",
           schema: arbre([
             { label: "O", proba: "0,42", enfants: [{ label: "O", proba: "0,42" }, { label: "non O", proba: "0,58" }] },
             { label: "non O", proba: "0,58", enfants: [{ label: "O", proba: "0,42" }, { label: "non O", proba: "0,58" }] },
@@ -402,14 +403,14 @@ export const exercicesProbabilites3e: FicheExercicesData = {
         {
           titre: "Le jeu est-il équitable ?",
           enonce:
-            "Alice et Bruno lancent deux dés équilibrés et font la somme. Alice gagne si la somme vaut $6$, $7$ ou $8$ ; sinon, c'est Bruno.\na) Bruno proteste : « Alice n'a que $3$ sommes sur $11$, c'est moi qui suis avantagé ». Calculer la probabilité qu'Alice gagne.\nb) Le jeu est-il équitable ? Qui est avantagé ?\nc) Proposer une règle qui donne à Alice et à Bruno exactement la même chance, et le prouver.",
+            "Alice et Bruno lancent deux dés équilibrés et font la somme. Alice gagne si la somme vaut $6$, $7$ ou $8$ ; sinon, c'est Bruno.\na) Bruno proteste : « Alice n'a que $3$ sommes sur $11$, c'est moi qui suis avantagé ». Calculer la probabilité qu'Alice gagne.\nb) Le jeu est-il équitable ?\nc) Qui est avantagé ?\nd) Proposer une règle qui donne à Alice et à Bruno exactement la même chance, et le prouver.",
           reponses: [
             { question: "a)", attendu: "4/9" },
             { question: "b)", attendu: ["non", "faux"] },
-            { question: "b) qui", attendu: "Bruno" },
+            { question: "c)", attendu: "Bruno" },
           ],
           correction:
-            "a) Je compte les cases du tableau des $36$ issues : la somme $6$ occupe $5$ cases, la somme $7$ en occupe $6$, la somme $8$ en occupe $5$. $5 + 6 + 5 = 16$ cases : $P(\\text{Alice}) = \\dfrac{16}{36} = \\dfrac{4}{9}$.\nb) $P(\\text{Bruno}) = 1 - \\dfrac{16}{36} = \\dfrac{20}{36} = \\dfrac{5}{9}$. Bruno gagne un peu plus souvent : le jeu n'est pas équitable, mais l'écart est bien plus petit que Bruno ne le croit.\nc) Par exemple : Alice gagne si la somme est PAIRE. Une somme est paire quand les deux dés sont tous deux pairs ou tous deux impairs : $3 \\times 3 + 3 \\times 3 = 18$ cases, et $\\dfrac{18}{36} = \\dfrac{1}{2}$.\n⛔ Le piège au a) : calculer $\\dfrac{3}{11}$. Les sommes du milieu occupent bien plus de cases que $2$ ou $12$ : on compte les $36$ cases, pas les $11$ sommes.\nRéponse : $P(\\text{Alice}) = \\dfrac{4}{9}$ ; Bruno est avantagé ; « somme paire » rend le jeu équitable.",
+            "a) Je compte les cases du tableau des $36$ issues : la somme $6$ occupe $5$ cases, la somme $7$ en occupe $6$, la somme $8$ en occupe $5$. $5 + 6 + 5 = 16$ cases : $P(\\text{Alice}) = \\dfrac{16}{36} = \\dfrac{4}{9}$.\nb) $P(\\text{Bruno}) = 1 - \\dfrac{16}{36} = \\dfrac{20}{36} = \\dfrac{5}{9}$, différent de $\\dfrac{4}{9}$ : le jeu n'est pas équitable.\nc) Bruno gagne un peu plus souvent : c'est lui qui est avantagé, mais l'écart est bien plus petit qu'il ne le croit.\nd) Par exemple : Alice gagne si la somme est PAIRE. Une somme est paire quand les deux dés sont tous deux pairs ou tous deux impairs : $3 \\times 3 + 3 \\times 3 = 18$ cases, et $\\dfrac{18}{36} = \\dfrac{1}{2}$.\n⛔ Le piège au a) : calculer $\\dfrac{3}{11}$. Les sommes du milieu occupent bien plus de cases que $2$ ou $12$ : on compte les $36$ cases, pas les $11$ sommes.\nRéponse : a) $P(\\text{Alice}) = \\dfrac{4}{9}$ ; b) non ; c) Bruno est avantagé ; d) « somme paire » rend le jeu équitable.",
           // Les 16 cases d'Alice (somme 6, 7 ou 8), surlignées.
           schema: tableauProba(
             ["+", "1", "2", "3", "4", "5", "6"],

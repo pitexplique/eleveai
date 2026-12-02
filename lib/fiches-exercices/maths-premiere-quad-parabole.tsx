@@ -195,21 +195,21 @@ export const exercicesQuadParabolePremiere: FicheExercicesData = {
         {
           titre: "La fabrique de vélos",
           enonce:
-            "Une petite fabrique produit $x$ centaines de vélos par an ($0 \\leqslant x \\leqslant 10$). Son bénéfice, en milliers d'euros, est $B(x) = -x^2 + 10x - 16$.\na) Calculer $B(0)$. Que représente ce nombre ?\nb) Calculer $B(5)$.\nc) Lire sur la courbe les quantités pour lesquelles le bénéfice est nul, puis vérifier que $B(x) = -(x - 2)(x - 8)$ s'annule bien pour ces valeurs.",
+            "Une petite fabrique produit $x$ centaines de vélos par an ($0 \\leqslant x \\leqslant 10$). Son bénéfice, en milliers d'euros, est $B(x) = -x^2 + 10x - 16$.\na) Calculer $B(0)$.\nb) Que représente ce nombre ?\nc) Calculer $B(5)$.\nd) Lire sur la courbe les quantités pour lesquelles le bénéfice est nul.\ne) Vérifier que $B(x) = -(x - 2)(x - 8)$ s'annule bien pour ces valeurs.",
           figure: parabole([-1, 10, -3, 10], [{ q: [-1, 10, -16] }], [{ x: 2, y: 0 }, { x: 8, y: 0 }], { grand: true }),
           reponses: [
             { question: "a)", attendu: "-16" },
-            { question: "b)", attendu: "9" },
-            { question: "c)", attendu: "2 ; 8" },
+            { question: "c)", attendu: "9" },
+            { question: "d)", attendu: "2 ; 8" },
           ],
           correction:
-            "a) $B(0) = -16$ : sans rien vendre, la fabrique perd $16\\,000$ €. Ce sont ses frais fixes (loyer, machines).\n⭐ $B(0)$ est toujours le nombre $c$ : ici $-16$, là où la courbe coupe l'axe vertical, sous le dessin qui s'arrête à $-3$.\nb) $B(5) = -5^2 + 10 \\times 5 - 16 = -25 + 50 - 16 = 9$ : pour $500$ vélos, le bénéfice est de $9\\,000$ €.\nc) La courbe coupe l'axe horizontal en $2$ et en $8$.\n$B(2) = -(2 - 2)(2 - 8) = 0$ et $B(8) = -(8 - 2)(8 - 8) = 0$ ✔️.\nEntre $200$ et $800$ vélos, la courbe est au-dessus de l'axe : la fabrique gagne de l'argent.\n⚠️ $-5^2 = -25$ : le carré porte sur $5$ seulement, le signe moins reste devant.",
+            "a) $B(0) = -16$.\n⭐ $B(0)$ est toujours le nombre $c$ : ici $-16$, là où la courbe coupe l'axe vertical, sous le dessin qui s'arrête à $-3$.\nb) Sans rien vendre, la fabrique perd $16\\,000$ € : ce sont ses frais fixes (loyer, machines).\nc) $B(5) = -5^2 + 10 \\times 5 - 16 = -25 + 50 - 16 = 9$ : pour $500$ vélos, le bénéfice est de $9\\,000$ €.\nd) La courbe coupe l'axe horizontal en $2$ et en $8$.\ne) $B(2) = -(2 - 2)(2 - 8) = 0$ et $B(8) = -(8 - 2)(8 - 8) = 0$ ✔️.\nEntre $200$ et $800$ vélos, la courbe est au-dessus de l'axe : la fabrique gagne de l'argent.\n⚠️ $-5^2 = -25$ : le carré porte sur $5$ seulement, le signe moins reste devant.",
           micros: ["quad_role_c", "quad_image_calculer", "quad_lire_racines_courbe"],
         },
         {
           titre: "L'arche d'un pont",
           enonce:
-            "Pour aménager une route, une commune fait construire un pont dont l'arche a la forme d'une parabole. On la modélise par $h(x) = -0{,}5x^2 + 8$, où $x$ est la distance au milieu de l'arche et $h(x)$ la hauteur, en mètres.\na) Quelle est la hauteur de l'arche en son milieu ?\nb) Calculer $h(2)$ et $h(-2)$.\nc) Lire sur le dessin la largeur de l'arche au sol, puis la vérifier avec $h(x) = -0{,}5(x - 4)(x + 4)$.",
+            "Pour aménager une route, une commune fait construire un pont dont l'arche a la forme d'une parabole. On la modélise par $h(x) = -0{,}5x^2 + 8$, où $x$ est la distance au milieu de l'arche et $h(x)$ la hauteur, en mètres.\na) Quelle est la hauteur de l'arche en son milieu ?\nb) Calculer $h(2)$ et $h(-2)$.\nc) Lire sur le dessin la largeur de l'arche au sol.\nd) Vérifier cette largeur avec $h(x) = -0{,}5(x - 4)(x + 4)$.",
           figure: parabole([-5, 5, -1, 9], [{ q: [-0.5, 0, 8] }]),
           reponses: [
             { question: "a)", attendu: "8" },
@@ -218,7 +218,7 @@ export const exercicesQuadParabolePremiere: FicheExercicesData = {
             { question: "c)", attendu: "8" },
           ],
           correction:
-            "a) Au milieu, $x = 0$ : $h(0) = 8$. L'arche culmine à $8$ m. C'est le nombre $c$.\nb) $h(2) = -0{,}5 \\times 2^2 + 8 = -2 + 8 = 6$, et $h(-2) = -0{,}5 \\times (-2)^2 + 8 = 6$ : $6$ m à $2$ m du milieu, de chaque côté.\nc) La courbe coupe l'axe en $-4$ et en $4$ : l'arche mesure $4 - (-4) = 8$ m de large au sol.\nVérification : $h(4) = -0{,}5(4 - 4)(4 + 4) = 0$ et $h(-4) = -0{,}5(-4 - 4)(-4 + 4) = 0$ ✔️.\n⚠️ La largeur n'est pas $4$ m : l'arche va de $-4$ à $4$, soit $8$ m.",
+            "a) Au milieu, $x = 0$ : $h(0) = 8$. L'arche culmine à $8$ m. C'est le nombre $c$.\nb) $h(2) = -0{,}5 \\times 2^2 + 8 = -2 + 8 = 6$, et $h(-2) = -0{,}5 \\times (-2)^2 + 8 = 6$ : $6$ m à $2$ m du milieu, de chaque côté.\nc) La courbe coupe l'axe en $-4$ et en $4$ : l'arche mesure $4 - (-4) = 8$ m de large au sol.\nd) Vérification : $h(4) = -0{,}5(4 - 4)(4 + 4) = 0$ et $h(-4) = -0{,}5(-4 - 4)(-4 + 4) = 0$ ✔️.\n⚠️ La largeur n'est pas $4$ m : l'arche va de $-4$ à $4$, soit $8$ m.",
           micros: ["quad_role_c", "quad_image_calculer", "quad_lire_racines_courbe"],
         },
         {
@@ -237,36 +237,36 @@ export const exercicesQuadParabolePremiere: FicheExercicesData = {
         {
           titre: "Deux antennes paraboliques",
           enonce:
-            "Le profil de deux antennes paraboliques est modélisé par $y = 0{,}25x^2$ pour l'antenne A et par $y = 0{,}5x^2$ pour l'antenne B ($x$ et $y$ en décimètres). Leur bord est en $x = 4$ et en $x = -4$.\na) Calculer la profondeur de chaque antenne à son bord.\nb) Laquelle est la plus creuse ? Quel coefficient le dit ?",
+            "Le profil de deux antennes paraboliques est modélisé par $y = 0{,}25x^2$ pour l'antenne A et par $y = 0{,}5x^2$ pour l'antenne B ($x$ et $y$ en décimètres). Leur bord est en $x = 4$ et en $x = -4$.\na) Calculer la profondeur de chaque antenne à son bord.\nb) Laquelle est la plus creuse ?\nc) Quel coefficient permet de le savoir ?",
           reponses: [
             { question: "a) A", attendu: "4" },
             { question: "a) B", attendu: "8" },
             { question: "b)", attendu: ["B", "antenne B", "l'antenne B"] },
           ],
           correction:
-            "a) Antenne A : $0{,}25 \\times 4^2 = 0{,}25 \\times 16 = 4$ dm. Antenne B : $0{,}5 \\times 4^2 = 0{,}5 \\times 16 = 8$ dm.\nb) B est deux fois plus creuse : son coefficient $a = 0{,}5$ est le double de celui de A.\n⭐ Pour une même largeur, plus $a$ est grand, plus la parabole est serrée, et plus l'antenne est profonde.\n⭐ Le bord est au même niveau en $x = 4$ et en $x = -4$, puisque $(-4)^2 = 4^2$.",
+            "a) Antenne A : $0{,}25 \\times 4^2 = 0{,}25 \\times 16 = 4$ dm. Antenne B : $0{,}5 \\times 4^2 = 0{,}5 \\times 16 = 8$ dm.\nb) B est deux fois plus creuse.\nc) Le coefficient $a$ : celui de B, $0{,}5$, est le double de celui de A.\n⭐ Pour une même largeur, plus $a$ est grand, plus la parabole est serrée, et plus l'antenne est profonde.\n⭐ Le bord est au même niveau en $x = 4$ et en $x = -4$, puisque $(-4)^2 = 4^2$.",
           schema: ecranSeulement(parabole([-5, 5, -1, 9], [{ q: [0.25, 0, 0] }, { q: [0.5, 0, 0], couleur: ORANGE }], [{ x: 4, y: 4 }, { x: 4, y: 8 }])),
           micros: ["quad_role_a", "quad_image_calculer"],
         },
         {
           titre: "Le saut du dauphin",
           enonce:
-            "Un dauphin saute hors de l'eau. On modélise sa trajectoire par $h(x) = -0{,}5(x - 1)(x - 5)$, où $x$ est la distance horizontale et $h(x)$ la hauteur au-dessus de l'eau, en mètres.\na) Lire sur le dessin où le dauphin sort de l'eau et où il y replonge. Le retrouver par le calcul.\nb) Quelle est la longueur du saut ?\nc) Calculer $h(3)$ et $h(0)$. Que signifie le signe de $h(0)$ ?",
+            "Un dauphin saute hors de l'eau. On modélise sa trajectoire par $h(x) = -0{,}5(x - 1)(x - 5)$, où $x$ est la distance horizontale et $h(x)$ la hauteur au-dessus de l'eau, en mètres.\na) Lire sur le dessin où le dauphin sort de l'eau et où il y replonge.\nb) Retrouver ces deux valeurs par le calcul.\nc) Quelle est la longueur du saut ?\nd) Calculer $h(3)$ et $h(0)$.\ne) Que signifie le signe de $h(0)$ ?",
           figure: parabole([-1, 6, -3, 3], [{ q: [-0.5, 3, -2.5] }]),
           reponses: [
             { question: "a)", attendu: "1 ; 5" },
-            { question: "b)", attendu: "4" },
-            { question: "c) h(3)", attendu: "2" },
-            { question: "c) h(0)", attendu: "-2,5" },
+            { question: "c)", attendu: "4" },
+            { question: "d) h(3)", attendu: "2" },
+            { question: "d) h(0)", attendu: "-2,5" },
           ],
           correction:
-            "a) La courbe coupe l'axe (la surface de l'eau) en $1$ et en $5$.\nPar le calcul : $h(x) = 0$ quand $x - 1 = 0$ ou $x - 5 = 0$, soit $x = 1$ ou $x = 5$. Le facteur $-0{,}5$ ne s'annule jamais.\nb) Le saut mesure $5 - 1 = 4$ m.\nc) $h(3) = -0{,}5 \\times 2 \\times (-2) = 2$ : au milieu du saut, le dauphin est à $2$ m au-dessus de l'eau.\n$h(0) = -0{,}5 \\times (-1) \\times (-5) = -2{,}5$ : c'est négatif, le dauphin est SOUS l'eau, à $2{,}5$ m de profondeur. Il prend son élan.\n⚠️ Trois facteurs négatifs dans $h(0)$ : un nombre IMPAIR de facteurs négatifs donne un produit négatif.",
+            "a) La courbe coupe l'axe (la surface de l'eau) en $1$ et en $5$.\nb) $h(x) = 0$ quand $x - 1 = 0$ ou $x - 5 = 0$, soit $x = 1$ ou $x = 5$. Le facteur $-0{,}5$ ne s'annule jamais.\nc) Le saut mesure $5 - 1 = 4$ m.\nd) $h(3) = -0{,}5 \\times 2 \\times (-2) = 2$ : au milieu du saut, le dauphin est à $2$ m au-dessus de l'eau.\n$h(0) = -0{,}5 \\times (-1) \\times (-5) = -2{,}5$.\ne) $h(0)$ est négatif : le dauphin est SOUS l'eau, à $2{,}5$ m de profondeur. Il prend son élan.\n⚠️ Trois facteurs négatifs dans $h(0)$ : un nombre IMPAIR de facteurs négatifs donne un produit négatif.",
           micros: ["quad_lire_racines_courbe", "quad_image_calculer"],
         },
         {
           titre: "La distance de freinage",
           enonce:
-            "Sur route sèche, on modélise la distance de freinage d'une voiture, en mètres, par $d(v) = 0{,}005v^2$, où $v$ est la vitesse en km/h.\na) Calculer $d(50)$, $d(100)$ et $d(130)$.\nb) Quand la vitesse double, de $50$ à $100$ km/h, par combien la distance de freinage est-elle multipliée ?\nc) Sur route mouillée, le modèle devient $d(v) = 0{,}008v^2$. Calculer la distance de freinage à $100$ km/h. Quel coefficient a changé ?",
+            "Sur route sèche, on modélise la distance de freinage d'une voiture, en mètres, par $d(v) = 0{,}005v^2$, où $v$ est la vitesse en km/h.\na) Calculer $d(50)$, $d(100)$ et $d(130)$.\nb) Quand la vitesse double, de $50$ à $100$ km/h, par combien la distance de freinage est-elle multipliée ?\nc) Sur route mouillée, le modèle devient $d(v) = 0{,}008v^2$. Calculer la distance de freinage à $100$ km/h.\nd) Quel coefficient du modèle a changé ?",
           reponses: [
             { question: "a) d(50)", attendu: "12,5" },
             { question: "a) d(100)", attendu: "50" },
@@ -275,23 +275,25 @@ export const exercicesQuadParabolePremiere: FicheExercicesData = {
             { question: "c)", attendu: "80" },
           ],
           correction:
-            "a) $d(50) = 0{,}005 \\times 2\\,500 = 12{,}5$ m ; $d(100) = 0{,}005 \\times 10\\,000 = 50$ m ; $d(130) = 0{,}005 \\times 16\\,900 = 84{,}5$ m.\nb) $\\dfrac{50}{12{,}5} = 4$ : la distance est multipliée par $4$, pas par $2$.\nC'est l'effet du carré : $(2v)^2 = 4v^2$.\nc) $0{,}008 \\times 10\\,000 = 80$ m, soit $30$ m de plus que sur route sèche.\nSeul le coefficient $a$ a changé, de $0{,}005$ à $0{,}008$ : la parabole est plus serrée, elle monte plus vite.\n⭐ En physique, l'énergie cinétique d'une voiture est proportionnelle au carré de sa vitesse : c'est cette énergie que les freins doivent dissiper.\n⚠️ « Deux fois plus vite, deux fois plus loin » est faux : c'est QUATRE fois plus loin.",
+            "a) $d(50) = 0{,}005 \\times 2\\,500 = 12{,}5$ m ; $d(100) = 0{,}005 \\times 10\\,000 = 50$ m ; $d(130) = 0{,}005 \\times 16\\,900 = 84{,}5$ m.\nb) $\\dfrac{50}{12{,}5} = 4$ : la distance est multipliée par $4$, pas par $2$.\nC'est l'effet du carré : $(2v)^2 = 4v^2$.\nc) $0{,}008 \\times 10\\,000 = 80$ m, soit $30$ m de plus que sur route sèche.\nd) Seul le coefficient $a$ a changé, de $0{,}005$ à $0{,}008$ : la parabole est plus serrée, elle monte plus vite.\n⭐ En physique, l'énergie cinétique d'une voiture est proportionnelle au carré de sa vitesse : c'est cette énergie que les freins doivent dissiper.\n⚠️ « Deux fois plus vite, deux fois plus loin » est faux : c'est QUATRE fois plus loin.",
           schema: tableau(["v (km/h)", "50", "100", "130"], ["d, route sèche (m)", 12.5, 50, 84.5]),
           micros: ["quad_image_calculer", "quad_role_a"],
         },
         {
           titre: "Le tunnel de serre",
           enonce:
-            "La bâche d'un tunnel de serre, pour cultiver des légumes, a une section en forme de parabole d'expression $f(x) = ax^2 + c$ (en mètres), représentée ci-dessous.\na) Lire la hauteur au centre. Que vaut $c$ ?\nb) Lire où la bâche touche le sol. Quelle est la largeur de la serre ?\nc) En utilisant $f(2) = 0$, trouver $a$.\nd) Écrire $f(x)$ sous forme factorisée.",
+            "La bâche d'un tunnel de serre, pour cultiver des légumes, a une section en forme de parabole d'expression $f(x) = ax^2 + c$ (en mètres), représentée ci-dessous.\na) Lire la hauteur au centre.\nb) Que vaut $c$ ?\nc) Lire où la bâche touche le sol.\nd) Quelle est la largeur de la serre ?\ne) En utilisant $f(2) = 0$, trouver $a$.\nf) Écrire $f(x)$ sous forme factorisée.",
           figure: parabole([-3, 3, -2, 5], [{ q: [-1, 0, 4] }], [{ x: -2, y: 0 }, { x: 2, y: 0 }, { x: 0, y: 4 }]),
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: "4" },
-            { question: "c)", attendu: "-1" },
-            { question: "d)", attendu: ["-(x+2)(x-2)", "-(x-2)(x+2)", "-1(x+2)(x-2)", "-1(x-2)(x+2)"], exact: true },
+            { question: "c)", attendu: "-2 ; 2" },
+            { question: "d)", attendu: "4" },
+            { question: "e)", attendu: "-1" },
+            { question: "f)", attendu: ["-(x+2)(x-2)", "-(x-2)(x+2)", "-1(x+2)(x-2)", "-1(x-2)(x+2)"], exact: true },
           ],
           correction:
-            "a) Le sommet est sur l'axe vertical, à la hauteur $4$ : $f(0) = c = 4$.\nb) La courbe touche le sol en $-2$ et en $2$ : la serre mesure $4$ m de large.\nc) $f(2) = 0$ s'écrit $a \\times 2^2 + 4 = 0$, soit $4a = -4$, donc $a = -1$.\nAinsi $f(x) = -x^2 + 4$.\nd) Avec ses racines $-2$ et $2$, et $a = -1$ : $f(x) = -(x + 2)(x - 2)$.\n✔️ $-(x + 2)(x - 2) = -(x^2 - 4) = -x^2 + 4$.\n⚠️ $a$ est négatif : la parabole est tournée vers le bas, comme toute voûte.",
+            "a) Le sommet est sur l'axe vertical, à la hauteur $4$ m.\nb) $f(0) = c$, donc $c = 4$.\nc) La courbe touche le sol en $-2$ et en $2$.\nd) La serre mesure $2 - (-2) = 4$ m de large.\ne) $f(2) = 0$ s'écrit $a \\times 2^2 + 4 = 0$, soit $4a = -4$, donc $a = -1$.\nAinsi $f(x) = -x^2 + 4$.\nf) Avec ses racines $-2$ et $2$, et $a = -1$ : $f(x) = -(x + 2)(x - 2)$.\n✔️ $-(x + 2)(x - 2) = -(x^2 - 4) = -x^2 + 4$.\n⚠️ $a$ est négatif : la parabole est tournée vers le bas, comme toute voûte.",
           micros: ["quad_associer_parabole", "quad_role_c", "quad_lire_racines_courbe"],
         },
       ],
@@ -311,48 +313,50 @@ export const exercicesQuadParabolePremiere: FicheExercicesData = {
         {
           titre: "Le trébuchet",
           enonce:
-            "Au Moyen Âge, le trébuchet est une machine de siège qui lance des boulets de pierre. Dans une reconstitution, la trajectoire d'un boulet est modélisée par $h(x) = -0{,}25(x + 1)(x - 7)$, où $x$ est la distance horizontale parcourue et $h(x)$ la hauteur, toutes deux en dizaines de mètres ($x \\geqslant 0$).\na) Calculer $h(0)$. À quelle hauteur le boulet est-il lâché ?\nb) Calculer $h(2)$ et $h(4)$. Que remarque-t-on ?\nc) À quelle distance le boulet touche-t-il le sol ? Pourquoi écarte-t-on l'une des deux racines ?\nd) Développer $h(x)$. Le signe du coefficient de $x^2$ est-il cohérent avec le dessin ?",
+            "Au Moyen Âge, le trébuchet est une machine de siège qui lance des boulets de pierre. Dans une reconstitution, la trajectoire d'un boulet est modélisée par $h(x) = -0{,}25(x + 1)(x - 7)$, où $x$ est la distance horizontale parcourue et $h(x)$ la hauteur, toutes deux en dizaines de mètres ($x \\geqslant 0$).\na) Calculer $h(0)$.\nb) À quelle hauteur, en mètres, le boulet est-il lâché ?\nc) Calculer $h(2)$ et $h(4)$.\nd) Que remarque-t-on en comparant $h(2)$ et $h(4)$ ?\ne) À quelle distance le boulet touche-t-il le sol ?\nf) Pourquoi écarte-t-on l'une des deux racines ?\ng) Développer $h(x)$.\nh) Le signe du coefficient de $x^2$ est-il cohérent avec le dessin ?",
           figure: parabole([-2, 8, -1, 5], [{ q: [-0.25, 1.5, 1.75] }]),
           reponses: [
-            { question: "a)", attendu: ["1,75", "17,5 m"] },
-            { question: "b) h(2)", attendu: "3,75" },
-            { question: "b) h(4)", attendu: "3,75" },
-            { question: "c)", attendu: ["70 m", "7"] },
-            { question: "d)", attendu: ["-0,25x^2+1,5x+1,75"], exact: true },
+            { question: "a)", attendu: "1,75" },
+            { question: "b)", attendu: ["17,5", "17,5 m"] },
+            { question: "c) h(2)", attendu: "3,75" },
+            { question: "c) h(4)", attendu: "3,75" },
+            { question: "e)", attendu: ["70 m", "7"] },
+            { question: "g)", attendu: ["-0,25x^2+1,5x+1,75"], exact: true },
+            { question: "h)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $h(0) = -0{,}25 \\times 1 \\times (-7) = 1{,}75$ : le boulet est lâché à $1{,}75$ dizaine de mètres, soit $17{,}5$ m de haut.\nb) $h(2) = -0{,}25 \\times 3 \\times (-5) = 3{,}75$ et $h(4) = -0{,}25 \\times 5 \\times (-3) = 3{,}75$ : la même hauteur, $37{,}5$ m.\nLa trajectoire est symétrique : $2$ et $4$ sont à égale distance de $3$.\nc) $h(x) = 0$ pour $x = -1$ ou $x = 7$. Une distance parcourue est positive : on écarte $-1$.\nLe boulet touche le sol à $7$ dizaines de mètres, soit $70$ m.\nd) $(x + 1)(x - 7) = x^2 - 7x + x - 7 = x^2 - 6x - 7$, donc $h(x) = -0{,}25x^2 + 1{,}5x + 1{,}75$.\n$a = -0{,}25 < 0$ : parabole tournée vers le bas, comme sur le dessin.\n✔️ Le nombre $c = 1{,}75$ redonne bien $h(0)$.\n⚠️ Les unités : $7$ sur l'axe, c'est $70$ m. On répond toujours dans l'unité de la question.",
+            "a) $h(0) = -0{,}25 \\times 1 \\times (-7) = 1{,}75$.\nb) Le boulet est lâché à $1{,}75$ dizaine de mètres, soit $17{,}5$ m de haut.\nc) $h(2) = -0{,}25 \\times 3 \\times (-5) = 3{,}75$ et $h(4) = -0{,}25 \\times 5 \\times (-3) = 3{,}75$.\nd) La même hauteur, $37{,}5$ m : la trajectoire est symétrique, $2$ et $4$ sont à égale distance de $3$.\ne) $h(x) = 0$ pour $x = -1$ ou $x = 7$. Le boulet touche le sol à $7$ dizaines de mètres, soit $70$ m.\nf) Une distance parcourue est positive : on écarte $-1$.\ng) $(x + 1)(x - 7) = x^2 - 7x + x - 7 = x^2 - 6x - 7$, donc $h(x) = -0{,}25x^2 + 1{,}5x + 1{,}75$.\nh) Oui : $a = -0{,}25 < 0$, parabole tournée vers le bas, comme sur le dessin.\n✔️ Le nombre $c = 1{,}75$ redonne bien $h(0)$.\n⚠️ Les unités : $7$ sur l'axe, c'est $70$ m. On répond toujours dans l'unité de la question.",
           micros: ["quad_image_calculer", "quad_lire_racines_courbe", "quad_role_a", "quad_role_c"],
         },
         {
           titre: "Le miel de l'apiculteur",
           enonce:
-            "Un apiculteur vend ses pots de miel au marché. S'il fixe le prix à $x$ euros ($0 \\leqslant x \\leqslant 10$), il en vend $100 - 10x$ par saison.\na) À $4$ € le pot, combien de pots vend-il ? Quelle est sa recette ?\nb) Montrer que la recette est $R(x) = -10x^2 + 100x$.\nc) Calculer $R(6)$. Comparer avec la recette à $4$ €.\nd) Vérifier que $R(x) = -10x(x - 10)$, et en déduire les prix pour lesquels la recette est nulle. Expliquer chacun.\ne) La parabole est-elle tournée vers le haut ou vers le bas ? Qu'est-ce que cela annonce ?",
+            "Un apiculteur vend ses pots de miel au marché. S'il fixe le prix à $x$ euros ($0 \\leqslant x \\leqslant 10$), il en vend $100 - 10x$ par saison.\na) À $4$ € le pot, combien de pots vend-il ?\nb) Quelle est sa recette à $4$ € le pot ?\nc) Montrer que la recette est $R(x) = -10x^2 + 100x$.\nd) Calculer $R(6)$.\ne) Comparer $R(6)$ avec la recette à $4$ €.\nf) Vérifier que $R(x) = -10x(x - 10)$.\ng) En déduire les prix pour lesquels la recette est nulle.\nh) Expliquer pourquoi la recette est nulle pour chacun de ces deux prix.\ni) La parabole est-elle tournée vers le haut ou vers le bas ?\nj) Qu'est-ce que cela annonce pour la recette ?",
           reponses: [
-            { question: "a) pots", attendu: "60" },
-            { question: "a) recette", attendu: "240" },
-            { question: "c)", attendu: "240" },
-            { question: "d)", attendu: "0 ; 10" },
-            { question: "e)", attendu: ["bas", "vers le bas", "tournée vers le bas"] },
+            { question: "a)", attendu: "60" },
+            { question: "b)", attendu: "240" },
+            { question: "d)", attendu: "240" },
+            { question: "g)", attendu: "0 ; 10" },
+            { question: "i)", attendu: ["bas", "vers le bas", "tournée vers le bas"] },
           ],
           correction:
-            "a) $100 - 10 \\times 4 = 60$ pots, pour une recette de $4 \\times 60 = 240$ €.\nb) Recette = prix × nombre de pots : $R(x) = x(100 - 10x) = 100x - 10x^2 = -10x^2 + 100x$.\nc) $R(6) = -10 \\times 36 + 600 = 240$ € : la même recette qu'à $4$ €, avec $40$ pots à $6$ €.\nd) $-10x(x - 10) = -10x^2 + 100x$ ✔️. $R(x) = 0$ pour $x = 0$ ou $x = 10$.\nÀ $0$ €, il donne son miel : aucune recette. À $10$ €, plus personne n'achète : $100 - 10 \\times 10 = 0$ pot.\ne) $a = -10 < 0$ : la parabole est tournée vers le bas. La recette monte, puis redescend : un prix la rend la plus grande. Sur le dessin (en centaines d'euros), c'est $5$ €, pour $250$ €.\n⭐ Entre deux prix de même recette, $4$ € et $6$ €, le meilleur prix est au milieu.",
+            "a) $100 - 10 \\times 4 = 60$ pots.\nb) Recette : $4 \\times 60 = 240$ €.\nc) Recette = prix × nombre de pots : $R(x) = x(100 - 10x) = 100x - 10x^2 = -10x^2 + 100x$.\nd) $R(6) = -10 \\times 36 + 600 = 240$ €.\ne) C'est la même recette qu'à $4$ €, avec $40$ pots à $6$ €.\nf) $-10x(x - 10) = -10x^2 + 100x$ ✔️.\ng) $R(x) = 0$ pour $x = 0$ ou $x = 10$.\nh) À $0$ €, il donne son miel : aucune recette. À $10$ €, plus personne n'achète : $100 - 10 \\times 10 = 0$ pot.\ni) $a = -10 < 0$ : la parabole est tournée vers le bas.\nj) La recette monte, puis redescend : un prix la rend la plus grande. Sur le dessin (en centaines d'euros), c'est $5$ €, pour $250$ €.\n⭐ Entre deux prix de même recette, $4$ € et $6$ €, le meilleur prix est au milieu.",
           schema: ecranSeulement(parabole([-1, 11, -1, 4], [{ q: [-0.1, 1, 0] }], [{ x: 4, y: 2.4 }, { x: 6, y: 2.4 }], { grand: true })),
           micros: ["quad_associer_parabole", "quad_image_calculer", "quad_lire_racines_courbe", "quad_role_a"],
         },
         {
           titre: "Une chute, sur Terre et sur la Lune",
           enonce:
-            "On lâche une pierre du haut d'une falaise de $20$ m. Sa hauteur, en mètres, $t$ secondes après, est modélisée par $h(t) = -5t^2 + 20$.\na) Que vaut $h(0)$ ? Quel nombre de l'expression le donne ?\nb) Calculer $h(1)$ et $h(2)$. Au bout de combien de temps la pierre touche-t-elle le sol ?\nc) Vérifier que $h(t) = -5(t - 2)(t + 2)$. Pourquoi ne garde-t-on qu'une racine ?\nd) Sur la Lune, où la pesanteur est environ six fois plus faible, le modèle devient $h(t) = -0{,}8t^2 + 20$. Calculer $h(5)$. Que conclure ?",
+            "On lâche une pierre du haut d'une falaise de $20$ m. Sa hauteur, en mètres, $t$ secondes après, est modélisée par $h(t) = -5t^2 + 20$.\na) Que vaut $h(0)$ ?\nb) Quel nombre de l'expression donne $h(0)$ ?\nc) Calculer $h(1)$ et $h(2)$.\nd) Au bout de combien de temps la pierre touche-t-elle le sol ?\ne) Vérifier que $h(t) = -5(t - 2)(t + 2)$.\nf) Pourquoi ne garde-t-on qu'une racine ?\ng) Sur la Lune, où la pesanteur est environ six fois plus faible, le modèle devient $h(t) = -0{,}8t^2 + 20$. Calculer $h(5)$.\nh) Que peut-on conclure de ce calcul ?",
           reponses: [
             { question: "a)", attendu: "20" },
-            { question: "b) h(1)", attendu: "15" },
-            { question: "b) h(2)", attendu: "0" },
-            { question: "b) durée", attendu: "2" },
-            { question: "d)", attendu: "0" },
+            { question: "c) h(1)", attendu: "15" },
+            { question: "c) h(2)", attendu: "0" },
+            { question: "d)", attendu: "2" },
+            { question: "g)", attendu: "0" },
           ],
           correction:
-            "a) $h(0) = 20$ : la pierre part de $20$ m. C'est le nombre $c$.\nb) $h(1) = -5 + 20 = 15$ et $h(2) = -5 \\times 4 + 20 = 0$ : la pierre touche le sol au bout de $2$ secondes.\nc) $-5(t - 2)(t + 2) = -5(t^2 - 4) = -5t^2 + 20$ ✔️. Les racines sont $2$ et $-2$, mais un temps écoulé depuis le lâcher est positif : on garde $t = 2$.\nd) $h(5) = -0{,}8 \\times 25 + 20 = -20 + 20 = 0$ : sur la Lune, la chute dure $5$ secondes.\nSeul $a$ a changé, de $-5$ à $-0{,}8$ : la parabole est plus ouverte, la pierre tombe moins vite. Le tableau le montre : à $2$ s, elle est encore à $16{,}8$ m.\n⭐ Le rapport $\\dfrac{5}{0{,}8} = 6{,}25$ : on retrouve à peu près le « six fois plus faible ».\n⚠️ En une seconde, la pierre ne tombe que de $5$ m sur Terre ; elle accélère ensuite.",
+            "a) $h(0) = 20$ : la pierre part de $20$ m.\nb) C'est le nombre $c$.\nc) $h(1) = -5 + 20 = 15$ et $h(2) = -5 \\times 4 + 20 = 0$.\nd) $h(2) = 0$ : la pierre touche le sol au bout de $2$ secondes.\ne) $-5(t - 2)(t + 2) = -5(t^2 - 4) = -5t^2 + 20$ ✔️.\nf) Les racines sont $2$ et $-2$, mais un temps écoulé depuis le lâcher est positif : on garde $t = 2$.\ng) $h(5) = -0{,}8 \\times 25 + 20 = -20 + 20 = 0$.\nh) Sur la Lune, la chute dure $5$ secondes. Seul $a$ a changé, de $-5$ à $-0{,}8$ : la parabole est plus ouverte, la pierre tombe moins vite. Le tableau le montre : à $2$ s, elle est encore à $16{,}8$ m.\n⭐ Le rapport $\\dfrac{5}{0{,}8} = 6{,}25$ : on retrouve à peu près le « six fois plus faible ».\n⚠️ En une seconde, la pierre ne tombe que de $5$ m sur Terre ; elle accélère ensuite.",
           schema: tableau(["t (s)", "0", "1", "2", "5"], ["h sur la Lune (m)", 20, 19.2, 16.8, 0]),
           micros: ["quad_role_c", "quad_role_a", "quad_image_calculer", "quad_lire_racines_courbe"],
         },

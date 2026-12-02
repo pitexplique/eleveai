@@ -192,14 +192,14 @@ export const exercicesLinSuiteTermeGeneralPremiere: FicheExercicesData = {
         {
           titre: "Des petites lignes de train rouvertes",
           enonce:
-            "Une région rouvre des petites lignes de train : $80$ km de voies sont rouverts en 2025, puis $15$ km de plus chaque année (chiffres d'un modèle). On note $u_n$ la longueur de voies rouvertes, en km, l'année $2025 + n$.\na) Exprimer $u_n$ en fonction de $n$.\nb) Quel est le sens de variation de la suite ? Était-ce prévisible ?\nc) Calculer $u_6$ et interpréter le résultat.\nd) Représenter les termes $u_0$ à $u_4$.",
+            "Une région rouvre des petites lignes de train : $80$ km de voies sont rouverts en 2025, puis $15$ km de plus chaque année (chiffres d'un modèle). On note $u_n$ la longueur de voies rouvertes, en km, l'année $2025 + n$.\na) Exprimer $u_n$ en fonction de $n$.\nb) Quel est le sens de variation de la suite ?\nc) Ce sens de variation était-il prévisible ?\nd) Calculer $u_6$.\ne) Interpréter ce résultat.\nf) Représenter les termes $u_0$ à $u_4$.",
           reponses: [
             { question: "a)", attendu: "80 + 15n" },
             { question: "b)", attendu: ["croissante"] },
-            { question: "c)", attendu: "170" },
+            { question: "d)", attendu: "170" },
           ],
           correction:
-            "a) $u_0 = 80$ et $r = 15$ : $u_n = 80 + 15n$.\nb) $r = 15 > 0$ : la suite est croissante. C'était prévisible : chaque année, on rouvre des voies, on n'en ferme pas.\nc) $u_6 = 80 + 15 \\times 6 = 170$ : en 2031, $170$ km de voies seront rouverts.\nd) Termes : $80$ ; $95$ ; $110$ ; $125$ ; $140$. Sur le dessin (en dizaines de km), les points sont alignés et montent d'un carreau et demi par an.\n⚠️ 2031, c'est le rang $6$ : ni $7$, ni $2031$.",
+            "a) $u_0 = 80$ et $r = 15$ : $u_n = 80 + 15n$.\nb) $r = 15 > 0$ : la suite est croissante.\nc) Oui, c'était prévisible : chaque année, on rouvre des voies, on n'en ferme pas.\nd) $u_6 = 80 + 15 \\times 6 = 170$.\ne) En 2031, $170$ km de voies seront rouverts.\nf) Termes : $80$ ; $95$ ; $110$ ; $125$ ; $140$. Sur le dessin (en dizaines de km), les points sont alignés et montent d'un carreau et demi par an.\n⚠️ 2031, c'est le rang $6$ : ni $7$, ni $2031$.",
           schema: repere([-1, 5, -1, 15], [], [
             { x: 0, y: 8, label: "" },
             { x: 1, y: 9.5, label: "" },
@@ -212,16 +212,16 @@ export const exercicesLinSuiteTermeGeneralPremiere: FicheExercicesData = {
         {
           titre: "Les hérissons d'un parc",
           enonce:
-            "Dans un parc, on compte $150$ hérissons en 2024, et ce nombre diminue de $12$ chaque année (chiffres d'un modèle). On note $u_n$ le nombre de hérissons l'année $2024 + n$.\na) Exprimer $u_n$ en fonction de $n$ et donner le sens de variation.\nb) Calculer $u_5$ et $u_{10}$, et les interpréter.\nc) Ce modèle peut-il durer $15$ ans ?",
+            "Dans un parc, on compte $150$ hérissons en 2024, et ce nombre diminue de $12$ chaque année (chiffres d'un modèle). On note $u_n$ le nombre de hérissons l'année $2024 + n$.\na) Exprimer $u_n$ en fonction de $n$.\nb) Donner le sens de variation de la suite.\nc) Calculer $u_5$ et $u_{10}$.\nd) Interpréter ces deux résultats.\ne) Ce modèle peut-il durer $15$ ans ?",
           reponses: [
-            { question: "a) uₙ", attendu: "150 - 12n" },
-            { question: "a) sens", attendu: ["décroissante"] },
-            { question: "b) u₅", attendu: "90" },
-            { question: "b) u₁₀", attendu: "30" },
-            { question: "c)", attendu: ["non"] },
+            { question: "a)", attendu: "150 - 12n" },
+            { question: "b)", attendu: ["décroissante"] },
+            { question: "c) u₅", attendu: "90" },
+            { question: "c) u₁₀", attendu: "30" },
+            { question: "e)", attendu: ["non"] },
           ],
           correction:
-            "a) $u_0 = 150$ et $r = -12$ : $u_n = 150 - 12n$. La raison est négative : la suite est décroissante, la population diminue.\nb) $u_5 = 150 - 12 \\times 5 = 90$ : en 2029, il resterait $90$ hérissons.\n$u_{10} = 150 - 12 \\times 10 = 30$ : en 2034, il n'en resterait que $30$.\nc) $u_{15} = 150 - 12 \\times 15 = -30$ : un nombre négatif d'animaux n'a pas de sens. Le modèle cesse d'être valable avant 2039.\n⭐ Une suite arithmétique décroissante finit toujours par devenir négative : dans la réalité, quelque chose change avant.",
+            "a) $u_0 = 150$ et $r = -12$ : $u_n = 150 - 12n$.\nb) La raison est négative : la suite est décroissante, la population diminue.\nc) $u_5 = 150 - 12 \\times 5 = 90$ et $u_{10} = 150 - 12 \\times 10 = 30$.\nd) En 2029, il resterait $90$ hérissons ; en 2034, il n'en resterait que $30$.\ne) $u_{15} = 150 - 12 \\times 15 = -30$ : un nombre négatif d'animaux n'a pas de sens. Le modèle cesse d'être valable avant 2039.\n⭐ Une suite arithmétique décroissante finit toujours par devenir négative : dans la réalité, quelque chose change avant.",
           schema: tableau(["année", "2024", "2029", "2034", "2039"], ["hérissons", 150, 90, 30, -30]),
           micros: ["lin_suite_explicite", "lin_suite_variation", "lin_suite_interpreter"],
         },
@@ -249,44 +249,44 @@ export const exercicesLinSuiteTermeGeneralPremiere: FicheExercicesData = {
         {
           titre: "Le loyer d'un local",
           enonce:
-            "Un commerçant loue un local. Le loyer mensuel est de $600$ € la première année, puis augmente de $25$ € chaque année (chiffres d'un modèle). On note $u_n$ le loyer mensuel de la $n$-ième année, donc $u_1 = 600$.\na) Exprimer $u_n$ en fonction de $n$.\nb) Calculer $u_{10}$ et interpréter.\nc) Que représente $u_{10} - u_1$ ?",
+            "Un commerçant loue un local. Le loyer mensuel est de $600$ € la première année, puis augmente de $25$ € chaque année (chiffres d'un modèle). On note $u_n$ le loyer mensuel de la $n$-ième année, donc $u_1 = 600$.\na) Exprimer $u_n$ en fonction de $n$.\nb) Calculer $u_{10}$.\nc) Interpréter ce résultat.\nd) Que représente $u_{10} - u_1$ ?",
           reponses: [
             { question: "a)", attendu: "575 + 25n" },
             { question: "b)", attendu: "825" },
-            { question: "c)", attendu: "225" },
+            { question: "d)", attendu: "225" },
           ],
           correction:
-            "a) La suite commence à $u_1$ : $u_n = 600 + (n - 1) \\times 25$, soit $u_n = 575 + 25n$.\n✔️ $575 + 25 \\times 1 = 600$ : on retrouve $u_1$.\nb) $u_{10} = 575 + 25 \\times 10 = 825$ : la dixième année, le loyer est de $825$ € par mois.\nc) $u_{10} - u_1 = 825 - 600 = 225$ : c'est la hausse du loyer mensuel en $9$ ans, soit $9 \\times 25$.\n⚠️ De la première à la dixième année, il y a $9$ hausses, pas $10$.",
+            "a) La suite commence à $u_1$ : $u_n = 600 + (n - 1) \\times 25$, soit $u_n = 575 + 25n$.\n✔️ $575 + 25 \\times 1 = 600$ : on retrouve $u_1$.\nb) $u_{10} = 575 + 25 \\times 10 = 825$.\nc) La dixième année, le loyer est de $825$ € par mois.\nd) $u_{10} - u_1 = 825 - 600 = 225$ : c'est la hausse du loyer mensuel en $9$ ans, soit $9 \\times 25$.\n⚠️ De la première à la dixième année, il y a $9$ hausses, pas $10$.",
           schema: ecranSeulement(tableau(["année n", "1", "2", "3", "10"], ["loyer (€)", 600, 625, 650, 825])),
           micros: ["lin_suite_explicite", "lin_suite_interpreter"],
         },
         {
           titre: "Deux réservoirs pendant une canicule",
           enonce:
-            "Pendant une canicule, le réservoir A d'une commune contient $u_n = 900 - 35n$ m³ d'eau au bout de $n$ jours ; le réservoir B, alimenté par une source, contient $v_n = 300 + 25n$ m³ (chiffres d'un modèle). Le dessin montre, en centaines de m³, les droites qui portent les termes des deux suites : A en bleu, B en orange.\na) Donner le sens de variation de chaque suite, puis le traduire par une phrase.\nb) Calculer $u_{10}$ et $v_{10}$. Que remarque-t-on ?\nc) Lire sur le dessin quel réservoir contient le plus d'eau au bout de $12$ jours.",
+            "Pendant une canicule, le réservoir A d'une commune contient $u_n = 900 - 35n$ m³ d'eau au bout de $n$ jours ; le réservoir B, alimenté par une source, contient $v_n = 300 + 25n$ m³ (chiffres d'un modèle). Le dessin montre, en centaines de m³, les droites qui portent les termes des deux suites : A en bleu, B en orange.\na) Donner le sens de variation de chaque suite.\nb) Traduire chaque sens de variation par une phrase.\nc) Calculer $u_{10}$ et $v_{10}$.\nd) Que remarque-t-on en comparant $u_{10}$ et $v_{10}$ ?\ne) Lire sur le dessin quel réservoir contient le plus d'eau au bout de $12$ jours.",
           figure: repere([-1, 13, -1, 10], [{ q: [0, -0.35, 9] }, { q: [0, 0.25, 3], couleur: ORANGE }], [], undefined, true),
           reponses: [
             { question: "a) u", attendu: ["décroissante"] },
             { question: "a) v", attendu: ["croissante"] },
-            { question: "b) u₁₀", attendu: "550" },
-            { question: "b) v₁₀", attendu: "550" },
-            { question: "c)", attendu: ["B", "réservoir B"] },
+            { question: "c) u₁₀", attendu: "550" },
+            { question: "c) v₁₀", attendu: "550" },
+            { question: "e)", attendu: ["B", "réservoir B"] },
           ],
           correction:
-            "a) $u$ a pour raison $-35 < 0$ : elle est décroissante, le réservoir A perd $35$ m³ par jour.\n$v$ a pour raison $25 > 0$ : elle est croissante, le réservoir B gagne $25$ m³ par jour.\nb) $u_{10} = 900 - 35 \\times 10 = 550$ et $v_{10} = 300 + 25 \\times 10 = 550$ : au bout de $10$ jours, les deux réservoirs contiennent autant d'eau.\nc) Après le croisement des droites, au rang $10$, la droite orange passe au-dessus de la bleue : au bout de $12$ jours, c'est B qui contient le plus d'eau.\n✔️ $u_{12} = 900 - 35 \\times 12 = 480$ et $v_{12} = 300 + 25 \\times 12 = 600$.",
+            "a) $u$ a pour raison $-35 < 0$ : elle est décroissante. $v$ a pour raison $25 > 0$ : elle est croissante.\nb) Le réservoir A perd $35$ m³ par jour ; le réservoir B gagne $25$ m³ par jour.\nc) $u_{10} = 900 - 35 \\times 10 = 550$ et $v_{10} = 300 + 25 \\times 10 = 550$.\nd) Au bout de $10$ jours, les deux réservoirs contiennent autant d'eau.\ne) Après le croisement des droites, au rang $10$, la droite orange passe au-dessus de la bleue : au bout de $12$ jours, c'est B qui contient le plus d'eau.\n✔️ $u_{12} = 900 - 35 \\times 12 = 480$ et $v_{12} = 300 + 25 \\times 12 = 600$.",
           micros: ["lin_suite_variation", "lin_suite_interpreter", "lin_suite_graphique"],
         },
         {
           titre: "Un ressort",
           enonce:
-            "En physique, on accroche des masses de $100$ g à un ressort. Sans masse, il mesure $4{,}5$ cm ; chaque masse l'allonge de $0{,}8$ cm (modèle valable tant qu'on n'abîme pas le ressort). On note $u_n$ sa longueur, en cm, avec $n$ masses accrochées.\na) Exprimer $u_n$ en fonction de $n$. Quel est le sens de variation ?\nb) Quelle est la longueur avec $10$ masses, c'est-à-dire $1$ kg ?\nc) Représenter les termes $u_0$ à $u_5$.",
+            "En physique, on accroche des masses de $100$ g à un ressort. Sans masse, il mesure $4{,}5$ cm ; chaque masse l'allonge de $0{,}8$ cm (modèle valable tant qu'on n'abîme pas le ressort). On note $u_n$ sa longueur, en cm, avec $n$ masses accrochées.\na) Exprimer $u_n$ en fonction de $n$.\nb) Quel est le sens de variation de la suite ?\nc) Quelle est la longueur avec $10$ masses, c'est-à-dire $1$ kg ?\nd) Représenter les termes $u_0$ à $u_5$.",
           reponses: [
-            { question: "a) uₙ", attendu: "4,5 + 0,8n" },
-            { question: "a) sens", attendu: ["croissante"] },
-            { question: "b)", attendu: "12,5" },
+            { question: "a)", attendu: "4,5 + 0,8n" },
+            { question: "b)", attendu: ["croissante"] },
+            { question: "c)", attendu: "12,5" },
           ],
           correction:
-            "a) $u_0 = 4{,}5$ et $r = 0{,}8$ : $u_n = 4{,}5 + 0{,}8n$. La raison est positive : la suite est croissante, le ressort s'allonge.\nb) $u_{10} = 4{,}5 + 0{,}8 \\times 10 = 12{,}5$ : avec $1$ kg, le ressort mesure $12{,}5$ cm.\nc) Termes : $4{,}5$ ; $5{,}3$ ; $6{,}1$ ; $6{,}9$ ; $7{,}7$ ; $8{,}5$. Les points sont alignés.\n⭐ C'est la loi des ressorts : l'allongement est proportionnel à la masse accrochée. Ici, $0{,}8 \\times 10 = 8$ cm d'allongement pour $1$ kg.\n⚠️ $12{,}5$ cm est la LONGUEUR du ressort ; son ALLONGEMENT n'est que de $8$ cm.",
+            "a) $u_0 = 4{,}5$ et $r = 0{,}8$ : $u_n = 4{,}5 + 0{,}8n$.\nb) La raison est positive : la suite est croissante, le ressort s'allonge.\nc) $u_{10} = 4{,}5 + 0{,}8 \\times 10 = 12{,}5$ : avec $1$ kg, le ressort mesure $12{,}5$ cm.\nd) Termes : $4{,}5$ ; $5{,}3$ ; $6{,}1$ ; $6{,}9$ ; $7{,}7$ ; $8{,}5$. Les points sont alignés.\n⭐ C'est la loi des ressorts : l'allongement est proportionnel à la masse accrochée. Ici, $0{,}8 \\times 10 = 8$ cm d'allongement pour $1$ kg.\n⚠️ $12{,}5$ cm est la LONGUEUR du ressort ; son ALLONGEMENT n'est que de $8$ cm.",
           schema: ecranSeulement(repere([-1, 6, -1, 10], [{ q: [0, 0.8, 4.5], couleur: GRIS }], [
             { x: 0, y: 4.5, label: "" },
             { x: 1, y: 5.3, label: "" },
@@ -300,13 +300,13 @@ export const exercicesLinSuiteTermeGeneralPremiere: FicheExercicesData = {
         {
           titre: "Moins de papier au bureau",
           enonce:
-            "Une entreprise réduit sa consommation de papier. Le nombre de ramettes utilisées le mois $n$ est modélisé par $u_n = 60 - 4n$.\na) Donner le sens de variation de la suite, puis le traduire.\nb) Représenter les termes $u_0$ à $u_5$.\nc) Calculer $u_{12}$ et l'interpréter.",
+            "Une entreprise réduit sa consommation de papier. Le nombre de ramettes utilisées le mois $n$ est modélisé par $u_n = 60 - 4n$.\na) Donner le sens de variation de la suite.\nb) Traduire ce sens de variation par une phrase.\nc) Représenter les termes $u_0$ à $u_5$.\nd) Calculer $u_{12}$.\ne) Interpréter ce résultat.",
           reponses: [
             { question: "a)", attendu: ["décroissante"] },
-            { question: "c)", attendu: "12" },
+            { question: "d)", attendu: "12" },
           ],
           correction:
-            "a) $u_n = 60 + n \\times (-4)$ : raison $-4 < 0$, la suite est décroissante. Chaque mois, on utilise $4$ ramettes de moins que le mois d'avant.\nb) Termes : $60$ ; $56$ ; $52$ ; $48$ ; $44$ ; $40$. Sur le dessin (en dizaines de ramettes), les points descendent régulièrement.\nc) $u_{12} = 60 - 4 \\times 12 = 12$ : un an plus tard, l'entreprise n'utiliserait plus que $12$ ramettes par mois.",
+            "a) $u_n = 60 + n \\times (-4)$ : raison $-4 < 0$, la suite est décroissante.\nb) Chaque mois, on utilise $4$ ramettes de moins que le mois d'avant.\nc) Termes : $60$ ; $56$ ; $52$ ; $48$ ; $44$ ; $40$. Sur le dessin (en dizaines de ramettes), les points descendent régulièrement.\nd) $u_{12} = 60 - 4 \\times 12 = 12$.\ne) Un an plus tard, l'entreprise n'utiliserait plus que $12$ ramettes par mois.",
           schema: repere([-1, 6, -1, 7], [], [
             { x: 0, y: 6, label: "" },
             { x: 1, y: 5.6, label: "" },
@@ -320,13 +320,13 @@ export const exercicesLinSuiteTermeGeneralPremiere: FicheExercicesData = {
         {
           titre: "Le compteur d'un car scolaire",
           enonce:
-            "Le compteur kilométrique d'un car scolaire affiche $32\\,000$ km à la rentrée. Chaque jour de classe, le car parcourt $180$ km. On note $u_n$ le kilométrage après $n$ jours de classe.\na) Exprimer $u_n$ en fonction de $n$.\nb) Que signifie $u_{n+1} - u_n = 180$ ?\nc) On compte $160$ jours de classe dans l'année (chiffre d'un modèle). Calculer $u_{160}$ et interpréter.",
+            "Le compteur kilométrique d'un car scolaire affiche $32\\,000$ km à la rentrée. Chaque jour de classe, le car parcourt $180$ km. On note $u_n$ le kilométrage après $n$ jours de classe.\na) Exprimer $u_n$ en fonction de $n$.\nb) Que signifie $u_{n+1} - u_n = 180$ ?\nc) On compte $160$ jours de classe dans l'année (chiffre d'un modèle). Calculer $u_{160}$.\nd) Interpréter ce résultat.",
           reponses: [
             { question: "a)", attendu: "32000 + 180n" },
             { question: "c)", attendu: "60800" },
           ],
           correction:
-            "a) $u_0 = 32\\,000$ et $r = 180$ : $u_n = 32\\,000 + 180n$.\nb) C'est la raison : chaque jour de classe ajoute $180$ km au compteur.\nc) $u_{160} = 32\\,000 + 180 \\times 160 = 60\\,800$ : à la fin de l'année, le compteur affiche $60\\,800$ km.\n⚠️ Le car n'a pas roulé $60\\,800$ km cette année : il en a roulé $180 \\times 160 = 28\\,800$. Le reste était déjà au compteur.",
+            "a) $u_0 = 32\\,000$ et $r = 180$ : $u_n = 32\\,000 + 180n$.\nb) C'est la raison : chaque jour de classe ajoute $180$ km au compteur.\nc) $u_{160} = 32\\,000 + 180 \\times 160 = 60\\,800$.\nd) À la fin de l'année, le compteur affiche $60\\,800$ km.\n⚠️ Le car n'a pas roulé $60\\,800$ km cette année : il en a roulé $180 \\times 160 = 28\\,800$. Le reste était déjà au compteur.",
           schema: ecranSeulement(tableau(["jours n", "0", "1", "2", "160"], ["compteur (km)", "32 000", "32 180", "32 360", "60 800"])),
           micros: ["lin_suite_explicite", "lin_suite_interpreter"],
         },
@@ -347,17 +347,17 @@ export const exercicesLinSuiteTermeGeneralPremiere: FicheExercicesData = {
         {
           titre: "Une zone humide restaurée",
           enonce:
-            "Une zone humide, refuge pour les oiseaux migrateurs, couvre $12$ hectares en 2020. Grâce à des travaux, elle gagne $3$ hectares par an (chiffres d'un modèle). On note $u_n$ sa surface, en hectares, l'année $2020 + n$.\na) Donner $u_0$ et la raison, puis exprimer $u_n$ en fonction de $n$.\nb) Quel est le sens de variation de $u$ ?\nc) Représenter les termes $u_0$ à $u_4$ dans un repère.\nd) Calculer $u_{10}$ et interpréter.\ne) Que représente $u_{10} - u_5$ ?",
+            "Une zone humide, refuge pour les oiseaux migrateurs, couvre $12$ hectares en 2020. Grâce à des travaux, elle gagne $3$ hectares par an (chiffres d'un modèle). On note $u_n$ sa surface, en hectares, l'année $2020 + n$.\na) Donner $u_0$ et la raison.\nb) Exprimer $u_n$ en fonction de $n$.\nc) Quel est le sens de variation de $u$ ?\nd) Représenter les termes $u_0$ à $u_4$ dans un repère.\ne) Calculer $u_{10}$.\nf) Interpréter ce résultat.\ng) Que représente $u_{10} - u_5$ ?",
           reponses: [
             { question: "a) u₀", attendu: "12" },
             { question: "a) raison", attendu: "3" },
-            { question: "a) uₙ", attendu: "12 + 3n" },
-            { question: "b)", attendu: ["croissante"] },
-            { question: "d)", attendu: "42" },
-            { question: "e)", attendu: "15" },
+            { question: "b)", attendu: "12 + 3n" },
+            { question: "c)", attendu: ["croissante"] },
+            { question: "e)", attendu: "42" },
+            { question: "g)", attendu: "15" },
           ],
           correction:
-            "a) $u_0 = 12$ et $r = 3$ : $u_n = 12 + 3n$.\nb) $r = 3 > 0$ : la suite est croissante, la zone humide s'agrandit.\nc) Termes : $12$ ; $15$ ; $18$ ; $21$ ; $24$. Sur le dessin (un carreau pour $3$ ha), les points montent d'un carreau par an, alignés.\nd) $u_{10} = 12 + 3 \\times 10 = 42$ : en 2030, la zone humide couvrirait $42$ hectares.\ne) $u_5 = 12 + 3 \\times 5 = 27$, et $u_{10} - u_5 = 42 - 27 = 15$ : c'est la surface gagnée entre 2025 et 2030, soit $5$ fois $3$ ha.",
+            "a) $u_0 = 12$ et $r = 3$.\nb) $u_n = 12 + 3n$.\nc) $r = 3 > 0$ : la suite est croissante, la zone humide s'agrandit.\nd) Termes : $12$ ; $15$ ; $18$ ; $21$ ; $24$. Sur le dessin (un carreau pour $3$ ha), les points montent d'un carreau par an, alignés.\ne) $u_{10} = 12 + 3 \\times 10 = 42$.\nf) En 2030, la zone humide couvrirait $42$ hectares.\ng) $u_5 = 12 + 3 \\times 5 = 27$, et $u_{10} - u_5 = 42 - 27 = 15$ : c'est la surface gagnée entre 2025 et 2030, soit $5$ fois $3$ ha.",
           schema: repere([-1, 5, -1, 9], [{ q: [0, 1, 4], couleur: GRIS }], [
             { x: 0, y: 4, label: "" },
             { x: 1, y: 5, label: "" },
@@ -370,29 +370,30 @@ export const exercicesLinSuiteTermeGeneralPremiere: FicheExercicesData = {
         {
           titre: "Le 400 m",
           enonce:
-            "Une athlète court le $400$ m. Son entraîneur modélise son temps, en secondes, après $n$ semaines d'entraînement par $u_n = 75 - 0{,}5n$, pour un programme de $12$ semaines.\na) Quel est le sens de variation de $u$ ? Est-ce une bonne nouvelle pour l'athlète ?\nb) Calculer son temps après $4$, $8$ et $12$ semaines.\nc) Que donnerait le modèle pour $n = 150$ ? Conclure.",
+            "Une athlète court le $400$ m. Son entraîneur modélise son temps, en secondes, après $n$ semaines d'entraînement par $u_n = 75 - 0{,}5n$, pour un programme de $12$ semaines.\na) Quel est le sens de variation de $u$ ?\nb) Ce sens de variation est-il une bonne nouvelle pour l'athlète ?\nc) Calculer son temps après $4$, $8$ et $12$ semaines.\nd) Que donnerait le modèle pour $n = 150$ ?\ne) Que peut-on en conclure sur ce modèle ?",
           reponses: [
             { question: "a)", attendu: ["décroissante"] },
-            { question: "b) u₄ ; u₈ ; u₁₂", attendu: "73 ; 71 ; 69", ordre: true },
-            { question: "c)", attendu: "0" },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c) u₄ ; u₈ ; u₁₂", attendu: "73 ; 71 ; 69", ordre: true },
+            { question: "d)", attendu: "0" },
           ],
           correction:
-            "a) Raison $-0{,}5 < 0$ : la suite est décroissante. Son temps baisse d'une demi-seconde par semaine : c'est un PROGRÈS.\nb) $u_4 = 75 - 0{,}5 \\times 4 = 73$ ; $u_8 = 75 - 0{,}5 \\times 8 = 71$ ; $u_{12} = 75 - 0{,}5 \\times 12 = 69$. Après $12$ semaines, elle court le $400$ m en $69$ secondes.\nc) $u_{150} = 75 - 0{,}5 \\times 150 = 0$ : un $400$ m en $0$ seconde, c'est impossible.\nLe modèle ne vaut que pour la durée du programme : les progrès finissent toujours par ralentir.\n⚠️ En sport, un temps qui DÉCROÎT est une amélioration : décroissante ne veut pas dire « moins bien ».",
+            "a) Raison $-0{,}5 < 0$ : la suite est décroissante.\nb) Oui : son temps baisse d'une demi-seconde par semaine : c'est un PROGRÈS.\nc) $u_4 = 75 - 0{,}5 \\times 4 = 73$ ; $u_8 = 75 - 0{,}5 \\times 8 = 71$ ; $u_{12} = 75 - 0{,}5 \\times 12 = 69$. Après $12$ semaines, elle court le $400$ m en $69$ secondes.\nd) $u_{150} = 75 - 0{,}5 \\times 150 = 0$ : un $400$ m en $0$ seconde, c'est impossible.\ne) Le modèle ne vaut que pour la durée du programme : les progrès finissent toujours par ralentir.\n⚠️ En sport, un temps qui DÉCROÎT est une amélioration : décroissante ne veut pas dire « moins bien ».",
           schema: tableau(["semaines n", "0", "4", "8", "12"], ["temps (s)", 75, 73, 71, 69]),
           micros: ["lin_suite_variation", "lin_suite_interpreter"],
         },
         {
           titre: "Réduire les émissions de CO₂",
           enonce:
-            "Une entreprise émet $480$ tonnes de CO₂ en 2024 et s'engage à réduire ses émissions de $40$ tonnes chaque année (chiffres d'un modèle). On note $u_n$ les émissions, en tonnes, l'année $2024 + n$.\na) Exprimer $u_n$ en fonction de $n$ et donner le sens de variation.\nb) Calculer $u_6$. Que remarque-t-on ?\nc) En quelle année les émissions seraient-elles nulles ? Vérifier avec la formule.",
+            "Une entreprise émet $480$ tonnes de CO₂ en 2024 et s'engage à réduire ses émissions de $40$ tonnes chaque année (chiffres d'un modèle). On note $u_n$ les émissions, en tonnes, l'année $2024 + n$.\na) Exprimer $u_n$ en fonction de $n$.\nb) Donner le sens de variation de la suite.\nc) Calculer $u_6$.\nd) Que remarque-t-on en comparant $u_6$ et $u_0$ ?\ne) En quelle année les émissions seraient-elles nulles ?\nf) Vérifier ce résultat avec la formule.",
           reponses: [
-            { question: "a) uₙ", attendu: "480 - 40n" },
-            { question: "a) sens", attendu: ["décroissante"] },
-            { question: "b)", attendu: "240" },
-            { question: "c)", attendu: "2036" },
+            { question: "a)", attendu: "480 - 40n" },
+            { question: "b)", attendu: ["décroissante"] },
+            { question: "c)", attendu: "240" },
+            { question: "e)", attendu: "2036" },
           ],
           correction:
-            "a) $u_0 = 480$ et $r = -40$ : $u_n = 480 - 40n$. La raison est négative : la suite est décroissante, les émissions baissent.\nb) $u_6 = 480 - 40 \\times 6 = 240$ : en 2030, les émissions auraient été divisées par deux.\nc) Il faut retirer $480$ tonnes par paquets de $40$ : $\\dfrac{480}{40} = 12$ ans, soit en 2036. Vérification : $u_{12} = 480 - 40 \\times 12 = 0$.\nSur le dessin (en centaines de tonnes, un point tous les deux ans), les points descendent régulièrement jusqu'à l'axe horizontal.\n⭐ Divisées par deux en $6$ ans, annulées en $6$ ans de plus : dans une baisse linéaire, chaque année retire la même quantité.",
+            "a) $u_0 = 480$ et $r = -40$ : $u_n = 480 - 40n$.\nb) La raison est négative : la suite est décroissante, les émissions baissent.\nc) $u_6 = 480 - 40 \\times 6 = 240$.\nd) $240 = \\dfrac{480}{2}$ : en 2030, les émissions auraient été divisées par deux.\ne) Il faut retirer $480$ tonnes par paquets de $40$ : $\\dfrac{480}{40} = 12$ ans, soit en 2036.\nf) $u_{12} = 480 - 40 \\times 12 = 0$.\nSur le dessin (en centaines de tonnes, un point tous les deux ans), les points descendent régulièrement jusqu'à l'axe horizontal.\n⭐ Divisées par deux en $6$ ans, annulées en $6$ ans de plus : dans une baisse linéaire, chaque année retire la même quantité.",
           schema: repere([-1, 13, -1, 6], [], [
             { x: 0, y: 4.8, label: "" },
             { x: 2, y: 4, label: "" },
@@ -407,17 +408,17 @@ export const exercicesLinSuiteTermeGeneralPremiere: FicheExercicesData = {
         {
           titre: "Une flotte qui passe à l'électrique",
           enonce:
-            "Une entreprise de livraison possède $1\\,400$ véhicules. En 2025, $400$ sont électriques ; chaque année, elle remplace $30$ véhicules thermiques par des électriques (chiffres d'un modèle). On note $e_n$ et $t_n$ les nombres de véhicules électriques et thermiques l'année $2025 + n$.\na) Exprimer $e_n$ et $t_n$ en fonction de $n$. Donner le sens de variation de chaque suite.\nb) Que vaut $e_n + t_n$ ? Pourquoi ?\nc) En quelle année y aura-t-il autant de véhicules électriques que thermiques ?",
+            "Une entreprise de livraison possède $1\\,400$ véhicules. En 2025, $400$ sont électriques ; chaque année, elle remplace $30$ véhicules thermiques par des électriques (chiffres d'un modèle). On note $e_n$ et $t_n$ les nombres de véhicules électriques et thermiques l'année $2025 + n$.\na) Exprimer $e_n$ et $t_n$ en fonction de $n$.\nb) Donner le sens de variation de chaque suite.\nc) Que vaut $e_n + t_n$ ?\nd) Pourquoi cette somme ne change-t-elle pas ?\ne) En quelle année y aura-t-il autant de véhicules électriques que thermiques ?",
           reponses: [
             { question: "a) eₙ", attendu: "400 + 30n" },
             { question: "a) tₙ", attendu: "1000 - 30n" },
-            { question: "a) sens de e", attendu: ["croissante"] },
-            { question: "a) sens de t", attendu: ["décroissante"] },
-            { question: "b)", attendu: "1400" },
-            { question: "c)", attendu: "2035" },
+            { question: "b) sens de e", attendu: ["croissante"] },
+            { question: "b) sens de t", attendu: ["décroissante"] },
+            { question: "c)", attendu: "1400" },
+            { question: "e)", attendu: "2035" },
           ],
           correction:
-            "a) $e_n = 400 + 30n$ : raison $30 > 0$, suite croissante.\n$t_0 = 1\\,400 - 400 = 1\\,000$ et $t_n = 1\\,000 - 30n$ : raison $-30 < 0$, suite décroissante.\nb) $e_n + t_n = 400 + 30n + 1\\,000 - 30n = 1\\,400$ : le total ne change pas, chaque véhicule électrique en remplace un thermique.\nc) Autant des deux, c'est $700$ chacun, la moitié de $1\\,400$. $e_n = 700$ quand $30n = 300$, soit $n = 10$ : en 2035.\n✔️ $e_{10} = 400 + 30 \\times 10 = 700$ et $t_{10} = 1\\,000 - 30 \\times 10 = 700$.\nSur le dessin (en centaines), les droites qui portent les termes se croisent au rang $10$, à la hauteur $7$.\n⭐ Deux raisons opposées, $30$ et $-30$ : l'écart entre les deux suites diminue de $60$ chaque année.",
+            "a) $e_n = 400 + 30n$. $t_0 = 1\\,400 - 400 = 1\\,000$ et $t_n = 1\\,000 - 30n$.\nb) $(e_n)$ : raison $30 > 0$, suite croissante. $(t_n)$ : raison $-30 < 0$, suite décroissante.\nc) $e_n + t_n = 400 + 30n + 1\\,000 - 30n = 1\\,400$.\nd) Le total ne change pas : chaque véhicule électrique en remplace un thermique.\ne) Autant des deux, c'est $700$ chacun, la moitié de $1\\,400$. $e_n = 700$ quand $30n = 300$, soit $n = 10$ : en 2035.\n✔️ $e_{10} = 400 + 30 \\times 10 = 700$ et $t_{10} = 1\\,000 - 30 \\times 10 = 700$.\nSur le dessin (en centaines), les droites qui portent les termes se croisent au rang $10$, à la hauteur $7$.\n⭐ Deux raisons opposées, $30$ et $-30$ : l'écart entre les deux suites diminue de $60$ chaque année.",
           schema: repere([-1, 13, -1, 11], [{ q: [0, 0.3, 4] }, { q: [0, -0.3, 10], couleur: ORANGE }], [{ x: 10, y: 7, label: "" }], undefined, true),
           micros: ["lin_suite_explicite", "lin_suite_variation"],
         },

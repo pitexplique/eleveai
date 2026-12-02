@@ -146,7 +146,7 @@ export const exercicesVecteursSeconde: FicheExercicesData = {
           micros: ["vecteur_egalite", "vecteur_coordonnees"],
         },
         {
-          enonce: "Sur le quadrillage, on a placé $A$ et $B$.\na) Placer le point $M$ tel que $\\vec{AM} = 2\\vec{AB}$.\nb) Placer le point $N$ tel que $\\vec{AN} = -\\vec{AB}$.\nc) Placer le point $P$ tel que $\\vec{BP} = \\vec{AB}$. Que remarque-t-on ?",
+          enonce: "Sur le quadrillage, on a placé $A$ et $B$.\na) Placer le point $M$ tel que $\\vec{AM} = 2\\vec{AB}$.\nb) Placer le point $N$ tel que $\\vec{AN} = -\\vec{AB}$.\nc) Placer le point $P$ tel que $\\vec{BP} = \\vec{AB}$.\nd) Que remarque-t-on sur le point $P$ ?",
           figure: vecteurs([-1, 8], [{ de: [3, 2], vers: [5, 3] }], [{ x: 3, y: 2, label: "A" }, { x: 5, y: 3, label: "B" }]),
           reponses: [
             { question: "a) M", attendu: ["(7 ; 4)", "M(7 ; 4)"], ordre: true },
@@ -154,7 +154,7 @@ export const exercicesVecteursSeconde: FicheExercicesData = {
             { question: "c) P", attendu: ["(7 ; 4)", "P(7 ; 4)"], ordre: true },
           ],
           correction:
-            "$\\vec{AB}$ : $2$ carreaux vers la droite, $1$ vers le haut.\na) $2\\vec{AB}$ : $4$ vers la droite, $2$ vers le haut. On part de $A$ : $M$ est en $(7\\,;\\,4)$.\nb) $-\\vec{AB}$ : $2$ vers la gauche, $1$ vers le bas. On part de $A$ : $N$ est en $(1\\,;\\,1)$.\nc) On part de $B$ et on refait le déplacement $\\vec{AB}$ : on arrive en $(7\\,;\\,4)$. C'est le point $M$ : $P = M$.\n⭐ C'est normal : $\\vec{AM} = 2\\vec{AB}$ veut dire que $B$ est le MILIEU de $[AM]$. Et $A$ est le milieu de $[NB]$.\n⛔ Le piège au c) : partir de $A$. Le vecteur $\\vec{BP}$ part de $B$.",
+            "$\\vec{AB}$ : $2$ carreaux vers la droite, $1$ vers le haut.\na) $2\\vec{AB}$ : $4$ vers la droite, $2$ vers le haut. On part de $A$ : $M$ est en $(7\\,;\\,4)$.\nb) $-\\vec{AB}$ : $2$ vers la gauche, $1$ vers le bas. On part de $A$ : $N$ est en $(1\\,;\\,1)$.\nc) On part de $B$ et on refait le déplacement $\\vec{AB}$ : on arrive en $(7\\,;\\,4)$.\nd) C'est le point $M$ : $P = M$.\n⭐ C'est normal : $\\vec{AM} = 2\\vec{AB}$ veut dire que $B$ est le MILIEU de $[AM]$. Et $A$ est le milieu de $[NB]$.\n⛔ Le piège au c) : partir de $A$. Le vecteur $\\vec{BP}$ part de $B$.",
           schema: vecteurs(
             [-1, 8],
             [
@@ -177,15 +177,15 @@ export const exercicesVecteursSeconde: FicheExercicesData = {
           micros: ["vecteur_colinearite"],
         },
         {
-          enonce: "Soit $\\vec{u}\\,(-5\\,;\\,12)$.\na) Calculer $\\|\\vec{u}\\|$.\nb) Calculer les coordonnées de $3\\vec{u}$, puis sa norme.\nc) Sans calcul, quelle est la norme de $-2\\vec{u}$ ?",
+          enonce: "Soit $\\vec{u}\\,(-5\\,;\\,12)$.\na) Calculer $\\|\\vec{u}\\|$.\nb) Calculer les coordonnées de $3\\vec{u}$.\nc) Calculer la norme de $3\\vec{u}$.\nd) Sans calcul, quelle est la norme de $-2\\vec{u}$ ?",
           reponses: [
             { question: "a)", attendu: "13" },
-            { question: "b) coordonnées", attendu: "(-15 ; 36)", ordre: true },
-            { question: "b) norme", attendu: "39" },
-            { question: "c)", attendu: "26" },
+            { question: "b)", attendu: "(-15 ; 36)", ordre: true },
+            { question: "c)", attendu: "39" },
+            { question: "d)", attendu: "26" },
           ],
           correction:
-            "a) $\\|\\vec{u}\\| = \\sqrt{(-5)^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13$.\nb) $3\\vec{u}\\,(-15\\,;\\,36)$, et $\\|3\\vec{u}\\| = \\sqrt{225 + 1\\,296} = \\sqrt{1\\,521} = 39$. C'est $3 \\times 13$.\nc) Multiplier un vecteur par $-2$ double sa longueur et retourne son sens : $\\|-2\\vec{u}\\| = 2 \\times 13 = 26$.\n⛔ Le piège au a) : écrire $-5^2 = -25$. C'est $(-5)^2 = 25$, un carré est positif.\n⛔ Le piège au c) : répondre $-26$. Une norme est une LONGUEUR, jamais négative.",
+            "a) $\\|\\vec{u}\\| = \\sqrt{(-5)^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13$.\nb) $3\\vec{u}\\,(-15\\,;\\,36)$.\nc) $\\|3\\vec{u}\\| = \\sqrt{225 + 1\\,296} = \\sqrt{1\\,521} = 39$. C'est $3 \\times 13$.\nd) Multiplier un vecteur par $-2$ double sa longueur et retourne son sens : $\\|-2\\vec{u}\\| = 2 \\times 13 = 26$.\n⛔ Le piège au a) : écrire $-5^2 = -25$. C'est $(-5)^2 = 25$, un carré est positif.\n⛔ Le piège au d) : répondre $-26$. Une norme est une LONGUEUR, jamais négative.",
           micros: ["vecteur_norme", "vecteur_produit_reel"],
         },
       ],
@@ -255,17 +255,17 @@ export const exercicesVecteursSeconde: FicheExercicesData = {
           micros: ["vecteur_colinearite"],
         },
         {
-          enonce: "Soit $A(-3\\,;\\,-2)$, $B(1\\,;\\,1)$, $C(4\\,;\\,-3)$ et $D(0\\,;\\,-6)$.\na) Montrer que $ABCD$ est un parallélogramme.\nb) Calculer $AB$ et $AD$. Que peut-on en déduire ?\nc) Calculer les longueurs des diagonales $AC$ et $BD$. Conclure sur la nature exacte de $ABCD$.",
+          enonce: "Soit $A(-3\\,;\\,-2)$, $B(1\\,;\\,1)$, $C(4\\,;\\,-3)$ et $D(0\\,;\\,-6)$.\na) Montrer que $ABCD$ est un parallélogramme.\nb) Calculer $AB$ et $AD$.\nc) Qu'en déduit-on sur la nature de $ABCD$ ?\nd) Calculer les longueurs des diagonales $AC$ et $BD$.\ne) Quelle est la nature exacte de $ABCD$ ?",
           reponses: [
             { question: "b) AB", attendu: "5" },
             { question: "b) AD", attendu: "5" },
-            { question: "b) nature", attendu: "losange" },
-            { question: "c) AC", attendu: "√(50)" },
-            { question: "c) BD", attendu: "√(50)" },
-            { question: "c) nature", attendu: "carré" },
+            { question: "c)", attendu: "losange" },
+            { question: "d) AC", attendu: "√(50)" },
+            { question: "d) BD", attendu: "√(50)" },
+            { question: "e)", attendu: "carré" },
           ],
           correction:
-            "a) $\\vec{AB}\\,(4\\,;\\,3)$ et $\\vec{DC}\\,(4 - 0\\,;\\,-3 - (-6))$, soit $(4\\,;\\,3)$. $\\vec{AB} = \\vec{DC}$ : $ABCD$ est un parallélogramme.\nb) $AB = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5$. $\\vec{AD}\\,(3\\,;\\,-4)$ et $AD = \\sqrt{9 + 16} = 5$. Un parallélogramme qui a deux côtés consécutifs égaux est un LOSANGE.\nc) $\\vec{AC}\\,(7\\,;\\,-1)$, $AC = \\sqrt{49 + 1} = \\sqrt{50}$. $\\vec{BD}\\,(-1\\,;\\,-7)$, $BD = \\sqrt{1 + 49} = \\sqrt{50}$. Des diagonales de même longueur font un RECTANGLE.\nUn losange qui est aussi un rectangle : $ABCD$ est un CARRÉ.\n⛔ Le piège au c) : s'arrêter à « losange ». Chaque propriété prouvée s'ajoute aux autres.",
+            "a) $\\vec{AB}\\,(4\\,;\\,3)$ et $\\vec{DC}\\,(4 - 0\\,;\\,-3 - (-6))$, soit $(4\\,;\\,3)$. $\\vec{AB} = \\vec{DC}$ : $ABCD$ est un parallélogramme.\nb) $AB = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5$. $\\vec{AD}\\,(3\\,;\\,-4)$ et $AD = \\sqrt{9 + 16} = 5$.\nc) Un parallélogramme qui a deux côtés consécutifs égaux est un LOSANGE.\nd) $\\vec{AC}\\,(7\\,;\\,-1)$, $AC = \\sqrt{49 + 1} = \\sqrt{50}$. $\\vec{BD}\\,(-1\\,;\\,-7)$, $BD = \\sqrt{1 + 49} = \\sqrt{50}$.\ne) Des diagonales de même longueur font un RECTANGLE. Un losange qui est aussi un rectangle : $ABCD$ est un CARRÉ.\n⛔ Le piège au e) : s'arrêter à « losange ». Chaque propriété prouvée s'ajoute aux autres.",
           schema: vecteurs(
             [-7, 5],
             [
@@ -320,16 +320,16 @@ export const exercicesVecteursSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "Le bac et le courant",
-          enonce: "Un bac traverse une rivière de $1$ km de large, du sud vers le nord. Dans un repère où l'unité est le km/h, son moteur le pousse à la vitesse $\\vec{u}\\,(0\\,;\\,4)$ ; le courant l'entraîne vers l'est à la vitesse $\\vec{v}\\,(3\\,;\\,0)$.\na) Calculer les coordonnées de la vitesse réelle $\\vec{u} + \\vec{v}$, puis sa norme.\nb) La traversée dure un quart d'heure. De combien le bac est-il dérivé vers l'est à l'arrivée ?\nc) Le pilote veut arriver juste en face. Son moteur donne toujours $5$ km/h, mais il peut l'orienter : $\\vec{w}\\,(a\\,;\\,b)$. Quel vecteur $\\vec{w}$ doit-il choisir pour que $\\vec{w} + \\vec{v}$ pointe droit vers le nord ?\nd) Combien de temps dure alors la traversée ?",
+          enonce: "Un bac traverse une rivière de $1$ km de large, du sud vers le nord. Dans un repère où l'unité est le km/h, son moteur le pousse à la vitesse $\\vec{u}\\,(0\\,;\\,4)$ ; le courant l'entraîne vers l'est à la vitesse $\\vec{v}\\,(3\\,;\\,0)$.\na) Calculer les coordonnées de la vitesse réelle $\\vec{u} + \\vec{v}$.\nb) Calculer la norme de cette vitesse réelle.\nc) La traversée dure un quart d'heure. De combien le bac est-il dérivé vers l'est à l'arrivée ?\nd) Le pilote veut arriver juste en face. Son moteur donne toujours $5$ km/h, mais il peut l'orienter : $\\vec{w}\\,(a\\,;\\,b)$. Quel vecteur $\\vec{w}$ doit-il choisir pour que $\\vec{w} + \\vec{v}$ pointe droit vers le nord ?\ne) Combien de temps dure alors la traversée ?",
           reponses: [
-            { question: "a) coordonnées", attendu: "(3 ; 4)", ordre: true },
-            { question: "a) norme", attendu: "5" },
-            { question: "b)", attendu: ["0,75", "750 m"] },
-            { question: "c)", attendu: "(-3 ; 4)", ordre: true },
-            { question: "d)", attendu: ["15 min", "1/4 h"] },
+            { question: "a)", attendu: "(3 ; 4)", ordre: true },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: ["0,75", "750 m"] },
+            { question: "d)", attendu: "(-3 ; 4)", ordre: true },
+            { question: "e)", attendu: ["15 min", "1/4 h"] },
           ],
           correction:
-            "a) $\\vec{u} + \\vec{v}\\,(0 + 3\\,;\\,4 + 0)$, soit $(3\\,;\\,4)$. Sa norme : $\\sqrt{9 + 16} = \\sqrt{25} = 5$ km/h.\nb) En un quart d'heure, le courant pousse de $3 \\times \\dfrac{1}{4} = 0{,}75$ km vers l'est. Le bac arrive à $750$ m en aval du point d'en face.\nc) Pour aller droit au nord, la première coordonnée de $\\vec{w} + \\vec{v}$ doit être nulle : $a + 3 = 0$, donc $a = -3$. Le moteur doit viser un peu vers l'ouest, CONTRE le courant.\nEt $\\|\\vec{w}\\| = 5$ : $(-3)^2 + b^2 = 25$, donc $b^2 = 16$ et $b = 4$ (le bac avance vers le nord). Ainsi $\\vec{w}\\,(-3\\,;\\,4)$.\nd) $\\vec{w} + \\vec{v}\\,(0\\,;\\,4)$ : le bac avance à $4$ km/h vers le nord. Pour $1$ km, il faut $\\dfrac{1}{4}$ h, soit $15$ minutes.\n⭐ Au a), le bac va à $5$ km/h, plus vite que son moteur seul ; il met pourtant autant de temps à traverser. Seule la partie nord de la vitesse le rapproche de l'autre rive.\n⛔ Le piège au c) : viser droit au nord. Le courant dérive le bac quoi qu'il fasse, il faut le compenser.",
+            "a) $\\vec{u} + \\vec{v}\\,(0 + 3\\,;\\,4 + 0)$, soit $(3\\,;\\,4)$.\nb) Sa norme : $\\sqrt{9 + 16} = \\sqrt{25} = 5$ km/h.\nc) En un quart d'heure, le courant pousse de $3 \\times \\dfrac{1}{4} = 0{,}75$ km vers l'est. Le bac arrive à $750$ m en aval du point d'en face.\nd) Pour aller droit au nord, la première coordonnée de $\\vec{w} + \\vec{v}$ doit être nulle : $a + 3 = 0$, donc $a = -3$. Le moteur doit viser un peu vers l'ouest, CONTRE le courant.\nEt $\\|\\vec{w}\\| = 5$ : $(-3)^2 + b^2 = 25$, donc $b^2 = 16$ et $b = 4$ (le bac avance vers le nord). Ainsi $\\vec{w}\\,(-3\\,;\\,4)$.\ne) $\\vec{w} + \\vec{v}\\,(0\\,;\\,4)$ : le bac avance à $4$ km/h vers le nord. Pour $1$ km, il faut $\\dfrac{1}{4}$ h, soit $15$ minutes.\n⭐ Au b), le bac va à $5$ km/h, plus vite que son moteur seul ; il met pourtant autant de temps à traverser. Seule la partie nord de la vitesse le rapproche de l'autre rive.\n⛔ Le piège au d) : viser droit au nord. Le courant dérive le bac quoi qu'il fasse, il faut le compenser.",
           // La vitesse du moteur, puis le courant au bout : leur somme en orange.
           schema: vecteurs(
             [-1, 5],
@@ -367,15 +367,15 @@ export const exercicesVecteursSeconde: FicheExercicesData = {
         },
         {
           titre: "Deux chevaux et un tronc",
-          enonce: "En forêt, deux chevaux de trait tirent un tronc par deux cordes. Dans un repère dont l'axe des abscisses suit le chemin, l'unité étant $100$ newtons (N), leurs forces sont $\\vec{F_1}\\,(3\\,;\\,4)$ et $\\vec{F_2}\\,(3\\,;\\,-4)$.\na) Calculer la force de chaque cheval, en newtons.\nb) Calculer les coordonnées de la force totale $\\vec{F_1} + \\vec{F_2}$, puis sa valeur en newtons. Dans quelle direction le tronc est-il tiré ?\nc) Deux chevaux de $500$ N chacun ne tirent donc pas à $1\\,000$ N. Pourquoi ? Que faudrait-il pour atteindre $1\\,000$ N ?\nd) Le tronc avance à vitesse constante : le frottement du sol $\\vec{F}$ compense exactement les deux chevaux, $\\vec{F_1} + \\vec{F_2} + \\vec{F} = \\vec{0}$. Donner les coordonnées de $\\vec{F}$.",
+          enonce: "En forêt, deux chevaux de trait tirent un tronc par deux cordes. Dans un repère dont l'axe des abscisses suit le chemin, l'unité étant $100$ newtons (N), leurs forces sont $\\vec{F_1}\\,(3\\,;\\,4)$ et $\\vec{F_2}\\,(3\\,;\\,-4)$.\na) Calculer la force de chaque cheval, en newtons.\nb) Calculer les coordonnées de la force totale $\\vec{F_1} + \\vec{F_2}$.\nc) Calculer la valeur de cette force totale, en newtons.\nd) Dans quelle direction le tronc est-il tiré ?\ne) Deux chevaux de $500$ N chacun ne tirent donc pas à $1\\,000$ N. Pourquoi ?\nf) Que faudrait-il pour atteindre $1\\,000$ N ?\ng) Le tronc avance à vitesse constante : le frottement du sol $\\vec{F}$ compense exactement les deux chevaux, $\\vec{F_1} + \\vec{F_2} + \\vec{F} = \\vec{0}$. Donner les coordonnées de $\\vec{F}$.",
           reponses: [
             { question: "a)", attendu: "500" },
-            { question: "b) coordonnées", attendu: "(6 ; 0)", ordre: true },
-            { question: "b) valeur", attendu: "600" },
-            { question: "d)", attendu: "(-6 ; 0)", ordre: true },
+            { question: "b)", attendu: "(6 ; 0)", ordre: true },
+            { question: "c)", attendu: "600" },
+            { question: "g)", attendu: "(-6 ; 0)", ordre: true },
           ],
           correction:
-            "a) $\\|\\vec{F_1}\\| = \\sqrt{9 + 16} = 5$, soit $500$ N. Et $\\|\\vec{F_2}\\| = \\sqrt{9 + 16} = 5$ aussi : $500$ N.\nb) $\\vec{F_1} + \\vec{F_2}\\,(6\\,;\\,0)$, de norme $6$ : $600$ N, tout droit le long du chemin. Les deux tractions de côté, $4$ et $-4$, s'annulent.\nc) Les normes ne s'additionnent pas : chaque cheval tire un peu de côté, et cette part est perdue. Pour atteindre $1\\,000$ N, il faudrait deux cordes PARALLÈLES au chemin : $(5\\,;\\,0) + (5\\,;\\,0) = (10\\,;\\,0)$.\nd) $\\vec{F} = -(\\vec{F_1} + \\vec{F_2})$, donc $\\vec{F}\\,(-6\\,;\\,0)$ : $600$ N vers l'arrière.\n⭐ C'est pour ça qu'on attelle les chevaux l'un derrière l'autre, ou côte à côte au plus près : l'écart des cordes coûte ici $400$ N.\n⛔ Le piège au b) : répondre $500 + 500 = 1\\,000$ N. On additionne les vecteurs, puis on prend la norme — jamais l'inverse.",
+            "a) $\\|\\vec{F_1}\\| = \\sqrt{9 + 16} = 5$, soit $500$ N. Et $\\|\\vec{F_2}\\| = \\sqrt{9 + 16} = 5$ aussi : $500$ N.\nb) $\\vec{F_1} + \\vec{F_2}\\,(6\\,;\\,0)$.\nc) Sa norme vaut $6$ : $600$ N.\nd) Tout droit, le long du chemin. Les deux tractions de côté, $4$ et $-4$, s'annulent.\ne) Les normes ne s'additionnent pas : chaque cheval tire un peu de côté, et cette part est perdue.\nf) Pour atteindre $1\\,000$ N, il faudrait deux cordes PARALLÈLES au chemin : $(5\\,;\\,0) + (5\\,;\\,0) = (10\\,;\\,0)$.\ng) $\\vec{F} = -(\\vec{F_1} + \\vec{F_2})$, donc $\\vec{F}\\,(-6\\,;\\,0)$ : $600$ N vers l'arrière.\n⭐ C'est pour ça qu'on attelle les chevaux l'un derrière l'autre, ou côte à côte au plus près : l'écart des cordes coûte ici $400$ N.\n⛔ Le piège au c) : répondre $500 + 500 = 1\\,000$ N. On additionne les vecteurs, puis on prend la norme — jamais l'inverse.",
           schema: vecteurs(
             [-5, 7],
             [
@@ -389,16 +389,16 @@ export const exercicesVecteursSeconde: FicheExercicesData = {
         },
         {
           titre: "La rangée de vigne",
-          enonce: "Un vigneron plante une rangée de piquets bien droite. Dans un repère gradué en mètres, les deux premiers sont en $A(1\\,;\\,1)$ et $B(4\\,;\\,3)$.\na) Il veut planter un piquet $C$ sur la même rangée, au bord du chemin, là où l'abscisse vaut $10$. Calculer l'ordonnée de $C$.\nb) Un autre piquet a été planté en $D(13\\,;\\,8)$. Est-il dans l'alignement ?\nc) Il veut un piquet $M$ tel que $\\vec{AM} = \\dfrac{2}{3}\\vec{AC}$. Calculer ses coordonnées. Est-il sur la rangée ?\nd) Quel est l'écart entre deux piquets, de $A$ à $B$ ? Arrondir au cm.",
+          enonce: "Un vigneron plante une rangée de piquets bien droite. Dans un repère gradué en mètres, les deux premiers sont en $A(1\\,;\\,1)$ et $B(4\\,;\\,3)$.\na) Il veut planter un piquet $C$ sur la même rangée, au bord du chemin, là où l'abscisse vaut $10$. Calculer l'ordonnée de $C$.\nb) Un autre piquet a été planté en $D(13\\,;\\,8)$. Est-il dans l'alignement ?\nc) Il veut un piquet $M$ tel que $\\vec{AM} = \\dfrac{2}{3}\\vec{AC}$. Calculer ses coordonnées.\nd) Le piquet $M$ est-il sur la rangée ?\ne) Quel est l'écart entre deux piquets, de $A$ à $B$ ? Arrondir au cm.",
           reponses: [
             { question: "a)", attendu: "7" },
             { question: "b)", attendu: ["non", "faux"] },
-            { question: "c) M", attendu: ["(7 ; 5)", "M(7 ; 5)"], ordre: true },
-            { question: "c) sur la rangée ?", attendu: ["oui", "vrai"] },
-            { question: "d)", attendu: "3,61", tolerance: 0.01 },
+            { question: "c)", attendu: ["(7 ; 5)", "M(7 ; 5)"], ordre: true },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: "3,61", tolerance: 0.01 },
           ],
           correction:
-            "a) $\\vec{AB}\\,(3\\,;\\,2)$ et $\\vec{AC}\\,(9\\,;\\,y - 1)$. $C$ est sur la rangée si ces vecteurs sont colinéaires : $3(y - 1) - 2 \\times 9 = 0$, soit $3(y - 1) = 18$, $y - 1 = 6$, donc $y = 7$. Ainsi $C(10\\,;\\,7)$.\nb) $\\vec{AD}\\,(12\\,;\\,7)$ et $3 \\times 7 - 2 \\times 12 = 21 - 24 = -3$. Pas nul : $D$ n'est PAS aligné. Le bon piquet serait en $(13\\,;\\,9)$, car $3 \\times 8 - 2 \\times 12 = 0$.\nc) $\\vec{AC}\\,(9\\,;\\,6)$, donc $\\dfrac{2}{3}\\vec{AC}\\,(6\\,;\\,4)$. On part de $A$ : $M(1 + 6\\,;\\,1 + 4)$, soit $M(7\\,;\\,5)$. $\\vec{AM}$ est colinéaire à $\\vec{AC}$, et part de $A$ : $M$ est sur la rangée.\nd) $AB = \\sqrt{3^2 + 2^2} = \\sqrt{13} \\approx 3{,}61$ m.\n⭐ Et $\\vec{AC} = 3\\vec{AB}$ : $B$ est au tiers de la rangée, $M$ aux deux tiers. Avec un piquet tous les $\\vec{AB}$, $C$ est le quatrième.\n⛔ Le piège au b) : se fier à l'œil. Un mètre d'écart sur treize ne se voit pas sur le terrain, le déterminant le voit.",
+            "a) $\\vec{AB}\\,(3\\,;\\,2)$ et $\\vec{AC}\\,(9\\,;\\,y - 1)$. $C$ est sur la rangée si ces vecteurs sont colinéaires : $3(y - 1) - 2 \\times 9 = 0$, soit $3(y - 1) = 18$, $y - 1 = 6$, donc $y = 7$. Ainsi $C(10\\,;\\,7)$.\nb) $\\vec{AD}\\,(12\\,;\\,7)$ et $3 \\times 7 - 2 \\times 12 = 21 - 24 = -3$. Pas nul : $D$ n'est PAS aligné. Le bon piquet serait en $(13\\,;\\,9)$, car $3 \\times 8 - 2 \\times 12 = 0$.\nc) $\\vec{AC}\\,(9\\,;\\,6)$, donc $\\dfrac{2}{3}\\vec{AC}\\,(6\\,;\\,4)$. On part de $A$ : $M(1 + 6\\,;\\,1 + 4)$, soit $M(7\\,;\\,5)$.\nd) $\\vec{AM}$ est colinéaire à $\\vec{AC}$, et part de $A$ : $M$ est sur la rangée.\ne) $AB = \\sqrt{3^2 + 2^2} = \\sqrt{13} \\approx 3{,}61$ m.\n⭐ Et $\\vec{AC} = 3\\vec{AB}$ : $B$ est au tiers de la rangée, $M$ aux deux tiers. Avec un piquet tous les $\\vec{AB}$, $C$ est le quatrième.\n⛔ Le piège au b) : se fier à l'œil. Un mètre d'écart sur treize ne se voit pas sur le terrain, le déterminant le voit.",
           schema: vecteurs(
             [-1, 11],
             [

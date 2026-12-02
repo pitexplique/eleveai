@@ -288,13 +288,13 @@ export const exercicesTriangleFigure6e: FicheExercicesData = {
           micros: ["triangle_nommer"],
         },
         {
-          enonce: "Dans le triangle $MUR$ :\na) Quels sont les sommets ? Quels sont les côtés ?\nb) Quel côté est opposé au sommet $U$ ?\nc) Quel sommet est opposé au côté $[UR]$ ?",
+          enonce: "Observe le triangle $MUR$.\na) Quels sont les sommets du triangle $MUR$ ?\nb) Quels sont les côtés du triangle $MUR$ ?\nc) Quel côté est opposé au sommet $U$ ?\nd) Quel sommet est opposé au côté $[UR]$ ?",
           reponses: [
-            { question: "b)", attendu: ["[MR]", "MR", "[RM]", "RM"] },
-            { question: "c)", attendu: ["M"] },
+            { question: "c)", attendu: ["[MR]", "MR", "[RM]", "RM"] },
+            { question: "d)", attendu: ["M"] },
           ],
           correction:
-            "a) Les sommets sont les trois points : $M$, $U$ et $R$.\nLes côtés sont les trois segments : $[MU]$, $[UR]$ et $[MR]$.\nb) Le côté opposé à $U$ ne touche pas $U$. C'est $[MR]$.\nc) Le sommet opposé à $[UR]$ n'est pas sur ce côté. C'est $M$.\n⛔ Le piège : confondre sommet et côté. Un sommet est un POINT, un côté est un SEGMENT.\nRéponse : a) $M$, $U$, $R$ et $[MU]$, $[UR]$, $[MR]$ ; b) $[MR]$ ; c) $M$.",
+            "a) Les sommets sont les trois points : $M$, $U$ et $R$.\nb) Les côtés sont les trois segments : $[MU]$, $[UR]$ et $[MR]$.\nc) Le côté opposé à $U$ ne touche pas $U$. C'est $[MR]$.\nd) Le sommet opposé à $[UR]$ n'est pas sur ce côté. C'est $M$.\n⛔ Le piège : confondre sommet et côté. Un sommet est un POINT, un côté est un SEGMENT.\nRéponse : a) $M$, $U$, $R$ ; b) $[MU]$, $[UR]$, $[MR]$ ; c) $[MR]$ ; d) $M$.",
           schema: ecranSeulement(tri({ A: [0, 0], B: [5, 0], C: [3.5, 3] }, { noms: { A: "M", B: "U", C: "R" }, lignes: [{ de: [0, 0], vers: [3.5, 3], couleur: "orange" }] })),
           micros: ["triangle_sommet_cote"],
         },
@@ -492,16 +492,17 @@ export const exercicesTriangleFigure6e: FicheExercicesData = {
       exercices: [
         {
           titre: "Le panneau de danger",
-          enonce: "Un panneau « danger » est un triangle. Ses trois côtés mesurent $70$ cm. Les mesures sont des modèles.\na) Quelle est sa nature, selon ses côtés ?\nb) Calcule la longueur de sa bordure rouge, en cm puis en m.\nc) Mesure un de ses angles au rapporteur. Le triangle est-il rectangle, obtusangle ou aigu ?",
+          enonce: "Un panneau « danger » est un triangle. Ses trois côtés mesurent $70$ cm. Les mesures sont des modèles.\na) Quelle est sa nature, selon ses côtés ?\nb) Calcule la longueur de sa bordure rouge, en cm.\nc) Écris cette longueur en m.\nd) Mesure un de ses angles au rapporteur.\ne) Le triangle est-il rectangle, obtusangle ou aigu ?",
           reponses: [
             { question: "a)", attendu: ["équilatéral"] },
-            { question: "b) cm", attendu: "210", unite: "cm" },
-            { question: "b) m", attendu: "2,1", unite: "m" },
-            { question: "c)", attendu: ["aigu"] },
+            { question: "b)", attendu: "210", unite: "cm" },
+            { question: "c)", attendu: "2,1", unite: "m" },
+            { question: "d)", attendu: "60" },
+            { question: "e)", attendu: ["aigu"] },
           ],
           figure: tri({ A: [0, 0], B: [70, 0], C: [35, 60.6218] }, { cotes: { AB: "70 cm", BC: "70 cm", CA: "70 cm" }, egaux: ["AB", "BC", "CA"] }),
           correction:
-            "a) Trois côtés de $70$ cm : il est équilatéral.\nb) La bordure fait le tour : c'est le périmètre.\n$70 + 70 + 70 = 210$. La bordure mesure $210$ cm, soit $2{,}1$ m.\nc) Je mesure un angle : $60°$. Les trois angles sont pareils : $60°$ chacun.\n$60°$, c'est moins que $90°$ : trois angles aigus. Le triangle est aigu.\n⛔ Le piège au b) : répondre $70$ cm. C'est la longueur d'UN côté, pas du tour.\nRéponse : a) équilatéral ; b) $210$ cm, soit $2{,}1$ m ; c) aigu.",
+            "a) Trois côtés de $70$ cm : il est équilatéral.\nb) La bordure fait le tour : c'est le périmètre.\n$70 + 70 + 70 = 210$. La bordure mesure $210$ cm.\nc) $100$ cm $= 1$ m, donc $210$ cm $= 2{,}1$ m.\nd) Je mesure un angle : $60°$. Les trois angles sont pareils : $60°$ chacun.\ne) $60°$, c'est moins que $90°$ : trois angles aigus. Le triangle est aigu.\n⛔ Le piège au b) : répondre $70$ cm. C'est la longueur d'UN côté, pas du tour.\nRéponse : a) équilatéral ; b) $210$ cm ; c) $2{,}1$ m ; d) $60°$ ; e) aigu.",
           micros: ["triangle_type_cote", "triangle_type_angle", "triangle_defi"],
         },
         {
@@ -534,17 +535,17 @@ export const exercicesTriangleFigure6e: FicheExercicesData = {
         },
         {
           titre: "Le pavage",
-          enonce: "Le grand triangle $ABC$ est équilatéral, de côté $8$ cm. $I$, $J$ et $K$ sont les milieux de ses côtés.\nOn trace le triangle $IJK$ en orange.\na) Combien de triangles vois-tu en tout ?\nb) Quelle est la nature des petits triangles ?\nc) Calcule le périmètre d'un petit triangle, puis celui du grand.\nd) Léo additionne les périmètres des $4$ petits triangles. Trouve-t-il le périmètre du grand ?",
+          enonce: "Le grand triangle $ABC$ est équilatéral, de côté $8$ cm. $I$, $J$ et $K$ sont les milieux de ses côtés.\nOn trace le triangle $IJK$ en orange.\na) Combien de triangles vois-tu en tout ?\nb) Quelle est la nature des petits triangles ?\nc) Calcule le périmètre d'un petit triangle.\nd) Calcule le périmètre du grand triangle.\ne) Léo additionne les périmètres des $4$ petits triangles. Trouve-t-il le périmètre du grand ?",
           reponses: [
             { question: "a)", attendu: "5" },
             { question: "b)", attendu: ["équilatéraux", "équilatéral"] },
-            { question: "c) petit", attendu: "12" },
-            { question: "c) grand", attendu: "24" },
-            { question: "d)", attendu: ["non"] },
+            { question: "c)", attendu: "12" },
+            { question: "d)", attendu: "24" },
+            { question: "e)", attendu: ["non"] },
           ],
           figure: tri({ A: [0, 0], B: [8, 0], C: [4, 6.9282] }, { lignes: [{ de: [4, 0], vers: [6, 3.4641] }, { de: [6, 3.4641], vers: [2, 3.4641] }, { de: [2, 3.4641], vers: [4, 0] }], points: [{ en: [4, 0], nom: "I", vers: "bas" }, { en: [6, 3.4641], nom: "J", vers: "droite" }, { en: [2, 3.4641], nom: "K", vers: "gauche" }] }),
           correction:
-            "a) Il y a $4$ petits triangles : $AIK$, $IBJ$, $KJC$ et $IJK$.\nEt le grand triangle $ABC$. En tout : $5$ triangles.\nb) Chaque côté d'un petit triangle mesure la moitié de $8$ cm : $4$ cm.\nLes petits triangles ont trois côtés de $4$ cm : ils sont équilatéraux.\nc) Petit : $4 + 4 + 4 = 12$, soit $12$ cm. Grand : $8 + 8 + 8 = 24$, soit $24$ cm.\nd) Léo trouve $4 \\times 12 = 48$ cm. Ce n'est pas $24$ cm.\nLes côtés du triangle orange sont comptés deux fois, et ils sont à l'intérieur.\n⛔ Le piège : croire qu'on additionne des périmètres comme des morceaux. Le périmètre, c'est seulement le TOUR.\nRéponse : a) $5$ ; b) équilatéraux ; c) $12$ cm et $24$ cm ; d) non, il trouve $48$ cm.",
+            "a) Il y a $4$ petits triangles : $AIK$, $IBJ$, $KJC$ et $IJK$.\nEt le grand triangle $ABC$. En tout : $5$ triangles.\nb) Chaque côté d'un petit triangle mesure la moitié de $8$ cm : $4$ cm.\nLes petits triangles ont trois côtés de $4$ cm : ils sont équilatéraux.\nc) Petit : $4 + 4 + 4 = 12$, soit $12$ cm.\nd) Grand : $8 + 8 + 8 = 24$, soit $24$ cm.\ne) Léo trouve $4 \\times 12 = 48$ cm. Ce n'est pas $24$ cm.\nLes côtés du triangle orange sont comptés deux fois, et ils sont à l'intérieur.\n⛔ Le piège : croire qu'on additionne des périmètres comme des morceaux. Le périmètre, c'est seulement le TOUR.\nRéponse : a) $5$ ; b) équilatéraux ; c) $12$ cm ; d) $24$ cm ; e) non, il trouve $48$ cm.",
           micros: ["triangle_nommer", "triangle_type_cote", "triangle_defi"],
         },
       ],

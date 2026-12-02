@@ -516,28 +516,28 @@ export const exercicesVolumes3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une cuve de récupération d'eau de pluie est un cylindre de $1{,}2$ m de diamètre et $1{,}5$ m de haut.\na) Calculer son volume exact en m³, puis arrondi au millième.\nb) Combien de litres contient-elle pleine, arrondi au litre ?\nc) Elle est remplie aux trois quarts. Combien de litres contient-elle, arrondi au litre ?",
+            "Une cuve de récupération d'eau de pluie est un cylindre de $1{,}2$ m de diamètre et $1{,}5$ m de haut.\na) Calculer son volume exact en m³.\nb) Donner ce volume arrondi au millième.\nc) Combien de litres contient-elle pleine, arrondi au litre ?\nd) Elle est remplie aux trois quarts. Combien de litres contient-elle, arrondi au litre ?",
           reponses: [
-            { question: "a) exact", attendu: "0,54π" },
-            { question: "a) arr.", attendu: "1,696", tolerance: 0.0005, unite: "m³" },
-            { question: "b)", attendu: "1696", tolerance: 0.5, unite: "L" },
-            { question: "c)", attendu: "1272", tolerance: 0.5, unite: "L" },
+            { question: "a)", attendu: "0,54π" },
+            { question: "b)", attendu: "1,696", tolerance: 0.0005, unite: "m³" },
+            { question: "c)", attendu: "1696", tolerance: 0.5, unite: "L" },
+            { question: "d)", attendu: "1272", tolerance: 0.5, unite: "L" },
           ],
           correction:
-            "a) Rayon : $1{,}2 \\div 2 = 0{,}6$ m. Aire de la base : $\\pi \\times 0{,}6^2 = 0{,}36\\pi$ m². $V = 0{,}36\\pi \\times 1{,}5 = 0{,}54\\pi \\approx 1{,}696$ m³.\nb) $1$ m³ $= 1\\,000$ L : $0{,}54\\pi \\times 1\\,000 = 540\\pi \\approx 1\\,696$ L.\nc) $\\dfrac{3}{4} \\times 540\\pi = 405\\pi \\approx 1\\,272$ L. Je pars de la valeur exacte, pas de l'arrondi.\n⛔ Le piège : oublier de diviser le diamètre par $2$. Avec $1{,}2$ comme rayon, on trouverait $2{,}16\\pi \\approx 6{,}786$ m³, quatre fois trop.\nRéponse : $0{,}54\\pi \\approx 1{,}696$ m³ ; environ $1\\,696$ L pleine ; environ $1\\,272$ L aux trois quarts.",
+            "a) Rayon : $1{,}2 \\div 2 = 0{,}6$ m. Aire de la base : $\\pi \\times 0{,}6^2 = 0{,}36\\pi$ m². $V = 0{,}36\\pi \\times 1{,}5 = 0{,}54\\pi$ m³.\nb) $0{,}54\\pi \\approx 1{,}696$ m³.\nc) $1$ m³ $= 1\\,000$ L : $0{,}54\\pi \\times 1\\,000 = 540\\pi \\approx 1\\,696$ L.\nd) $\\dfrac{3}{4} \\times 540\\pi = 405\\pi \\approx 1\\,272$ L. Je pars de la valeur exacte, pas de l'arrondi.\n⛔ Le piège : oublier de diviser le diamètre par $2$. Avec $1{,}2$ comme rayon, on trouverait $2{,}16\\pi \\approx 6{,}786$ m³, quatre fois trop.\nRéponse : $0{,}54\\pi \\approx 1{,}696$ m³ ; environ $1\\,696$ L pleine ; environ $1\\,272$ L aux trois quarts.",
           schema: cylindre(0.6, 1.5, { r: "r = 0,6 m", h: "1,5 m" }),
           micros: ["volume_cylindre", "volume_unite"],
         },
         {
           enonce:
-            "Un ballon de football de taille 5, celle des matchs d'adultes, a une circonférence comprise entre $68$ et $70$ cm (Lois du jeu, loi 2). On prend $69$ cm.\na) Calculer son rayon, arrondi au centième.\nb) Calculer son volume, arrondi au cm³, puis en litres, arrondi au dixième.\nc) Un élève écrit $V = 4\\pi r^2$. Qu'a-t-il calculé ?",
+            "Un ballon de football de taille 5, celle des matchs d'adultes, a une circonférence comprise entre $68$ et $70$ cm (Lois du jeu, loi 2). On prend $69$ cm.\na) Calculer son rayon, arrondi au centième.\nb) Calculer son volume, arrondi au cm³.\nc) Convertir ce volume en litres, arrondi au dixième.\nd) Un élève écrit $V = 4\\pi r^2$. Qu'a-t-il calculé ?",
           reponses: [
             { question: "a)", attendu: "10,98", tolerance: 0.005 },
-            { question: "b) cm³", attendu: "5547", tolerance: 0.5, unite: "cm³" },
-            { question: "b) L", attendu: "5,5", tolerance: 0.05, unite: "L" },
+            { question: "b)", attendu: "5547", tolerance: 0.5, unite: "cm³" },
+            { question: "c)", attendu: "5,5", tolerance: 0.05, unite: "L" },
           ],
           correction:
-            "a) La circonférence est le tour du ballon, le périmètre d'un grand cercle : $2\\pi r = 69$. Donc $r = \\dfrac{69}{2\\pi} \\approx 10{,}98$ cm.\nb) $V = \\dfrac{4}{3}\\pi r^3$. Je tape $r$ avec la valeur gardée par la calculatrice, pas avec l'arrondi : $V \\approx 5\\,547$ cm³. Comme $1\\,000$ cm³ $= 1$ L, $V \\approx 5{,}5$ L.\nc) $4\\pi r^2 \\approx 1\\,515$ : c'est l'AIRE du cuir du ballon, en cm², pas son volume. Il manque le cube du rayon, et le facteur $\\dfrac{1}{3}$.\n⛔ Le piège : prendre $69$ cm pour le diamètre, ou pour le rayon. La circonférence fait le tour : je la divise par $2\\pi$ pour retrouver le rayon.\nRéponse : $r \\approx 10{,}98$ cm ; $V \\approx 5\\,547$ cm³, environ $5{,}5$ L.",
+            "a) La circonférence est le tour du ballon, le périmètre d'un grand cercle : $2\\pi r = 69$. Donc $r = \\dfrac{69}{2\\pi} \\approx 10{,}98$ cm.\nb) $V = \\dfrac{4}{3}\\pi r^3$. Je tape $r$ avec la valeur gardée par la calculatrice, pas avec l'arrondi : $V \\approx 5\\,547$ cm³.\nc) Comme $1\\,000$ cm³ $= 1$ L, $V \\approx 5{,}5$ L.\nd) $4\\pi r^2 \\approx 1\\,515$ : c'est l'AIRE du cuir du ballon, en cm², pas son volume. Il manque le cube du rayon, et le facteur $\\dfrac{1}{3}$.\n⛔ Le piège : prendre $69$ cm pour le diamètre, ou pour le rayon. La circonférence fait le tour : je la divise par $2\\pi$ pour retrouver le rayon.\nRéponse : $r \\approx 10{,}98$ cm ; $V \\approx 5\\,547$ cm³, environ $5{,}5$ L.",
           schema: boule(10.98, { r: "r ≈ 10,98 cm", tour: "le tour : 69 cm" }),
           micros: ["volume_boule", "volume_unite"],
         },
@@ -555,15 +555,15 @@ export const exercicesVolumes3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un verre à cocktail est un cône, pointe en bas : $9$ cm de haut, ouverture de rayon $4{,}5$ cm. On y verse du jus jusqu'à $6$ cm de hauteur, mesurés depuis la pointe.\na) Calculer le volume du verre plein, arrondi au centième.\nb) Le jus forme un petit cône, réduction du grand. Quel est le coefficient $k$ ?\nc) En déduire le volume de jus, puis le vérifier par un calcul direct.\nd) Le verre semble rempli aux deux tiers. Quelle part de son volume contient-il vraiment ?",
+            "Un verre à cocktail est un cône, pointe en bas : $9$ cm de haut, ouverture de rayon $4{,}5$ cm. On y verse du jus jusqu'à $6$ cm de hauteur, mesurés depuis la pointe.\na) Calculer le volume du verre plein, arrondi au centième.\nb) Le jus forme un petit cône, réduction du grand. Quel est le coefficient $k$ ?\nc) En déduire le volume de jus.\nd) Vérifier ce volume par un calcul direct.\ne) Le verre semble rempli aux deux tiers. Quelle part de son volume contient-il vraiment ?",
           reponses: [
             { question: "a)", attendu: "190,85", tolerance: 0.005 },
             { question: "b)", attendu: "2/3" },
             { question: "c)", attendu: "56,55", tolerance: 0.005 },
-            { question: "d)", attendu: "8/27" },
+            { question: "e)", attendu: "8/27" },
           ],
           correction:
-            "a) $V = \\dfrac{1}{3} \\times \\pi \\times 4{,}5^2 \\times 9 = \\dfrac{1}{3} \\times 20{,}25\\pi \\times 9 = 60{,}75\\pi \\approx 190{,}85$ cm³.\nb) Les hauteurs se comptent depuis la pointe, le sommet commun des deux cônes : $k = 6 \\div 9 = \\dfrac{2}{3}$.\nc) Une réduction de rapport $k$ multiplie le volume par $k^3 = \\dfrac{2}{3} \\times \\dfrac{2}{3} \\times \\dfrac{2}{3} = \\dfrac{8}{27}$. Jus : $60{,}75\\pi \\times \\dfrac{8}{27} = 18\\pi \\approx 56{,}55$ cm³. Vérification : le petit cône a pour rayon $4{,}5 \\times \\dfrac{2}{3} = 3$ cm et pour hauteur $6$ cm, donc $\\dfrac{1}{3} \\times \\pi \\times 3^2 \\times 6 = 18\\pi$. Les deux chemins sont d'accord.\nd) $\\dfrac{8}{27} \\approx 0{,}296$ : moins de $30$ % du verre, alors qu'il semble plein aux deux tiers.\n⛔ Le piège : multiplier par $k = \\dfrac{2}{3}$ et trouver $40{,}5\\pi \\approx 127{,}23$ cm³. Le volume se réduit par $k^3$, pas par $k$ : le haut du verre, le plus large, contient presque tout.\nRéponse : $60{,}75\\pi \\approx 190{,}85$ cm³ ; $k = \\dfrac{2}{3}$ ; $18\\pi \\approx 56{,}55$ cm³ ; $\\dfrac{8}{27}$ du verre, moins de $30$ %.",
+            "a) $V = \\dfrac{1}{3} \\times \\pi \\times 4{,}5^2 \\times 9 = \\dfrac{1}{3} \\times 20{,}25\\pi \\times 9 = 60{,}75\\pi \\approx 190{,}85$ cm³.\nb) Les hauteurs se comptent depuis la pointe, le sommet commun des deux cônes : $k = 6 \\div 9 = \\dfrac{2}{3}$.\nc) Une réduction de rapport $k$ multiplie le volume par $k^3 = \\dfrac{2}{3} \\times \\dfrac{2}{3} \\times \\dfrac{2}{3} = \\dfrac{8}{27}$. Jus : $60{,}75\\pi \\times \\dfrac{8}{27} = 18\\pi \\approx 56{,}55$ cm³.\nd) Vérification : le petit cône a pour rayon $4{,}5 \\times \\dfrac{2}{3} = 3$ cm et pour hauteur $6$ cm, donc $\\dfrac{1}{3} \\times \\pi \\times 3^2 \\times 6 = 18\\pi$. Les deux chemins sont d'accord.\ne) $\\dfrac{8}{27} \\approx 0{,}296$ : moins de $30$ % du verre, alors qu'il semble plein aux deux tiers.\n⛔ Le piège : multiplier par $k = \\dfrac{2}{3}$ et trouver $40{,}5\\pi \\approx 127{,}23$ cm³. Le volume se réduit par $k^3$, pas par $k$ : le haut du verre, le plus large, contient presque tout.\nRéponse : $60{,}75\\pi \\approx 190{,}85$ cm³ ; $k = \\dfrac{2}{3}$ ; $18\\pi \\approx 56{,}55$ cm³ ; $\\dfrac{8}{27}$ du verre, moins de $30$ %.",
           schema: ensemble(
             avec(cone(4.5, 9, { r: "4,5 cm", h: "9 cm" }, { ech: ECH_VERRE, pointeEnBas: true, niveau: 6 }), "le verre, le jus en orange"),
             avec(cone(3, 6, { r: "3 cm", h: "6 cm" }, { ech: ECH_VERRE, pointeEnBas: true }), "le jus seul : k = 2/3, volume × 8/27"),
@@ -572,15 +572,15 @@ export const exercicesVolumes3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une cuve à eau est un pavé droit de $2{,}5$ m sur $2$ m sur $1{,}6$ m. Un bureau d'études en fait une maquette à l'échelle $\\dfrac{1}{20}$.\na) Calculer le volume de la vraie cuve, en m³ puis en litres.\nb) Par combien faut-il diviser ce volume pour obtenir celui de la maquette ?\nc) Combien de litres contient la maquette ? Vérifier en calculant ses dimensions.",
+            "Une cuve à eau est un pavé droit de $2{,}5$ m sur $2$ m sur $1{,}6$ m. Un bureau d'études en fait une maquette à l'échelle $\\dfrac{1}{20}$.\na) Calculer le volume de la vraie cuve, en m³.\nb) Convertir ce volume en litres.\nc) Par combien faut-il diviser ce volume pour obtenir celui de la maquette ?\nd) Combien de litres contient la maquette ?\ne) Vérifier ce résultat en calculant les dimensions de la maquette.",
           reponses: [
-            { question: "a) m³", attendu: "8", unite: "m³" },
-            { question: "a) L", attendu: "8000", unite: "L" },
-            { question: "b)", attendu: "8000" },
-            { question: "c)", attendu: "1", unite: "L" },
+            { question: "a)", attendu: "8", unite: "m³" },
+            { question: "b)", attendu: "8000", unite: "L" },
+            { question: "c)", attendu: "8000" },
+            { question: "d)", attendu: "1", unite: "L" },
           ],
           correction:
-            "a) $V = 2{,}5 \\times 2 \\times 1{,}6 = 8$ m³, soit $8 \\times 1\\,000 = 8\\,000$ L.\nb) Toutes les longueurs sont divisées par $20$ : $k = \\dfrac{1}{20}$. Le volume est multiplié par $k^3 = \\dfrac{1}{20 \\times 20 \\times 20} = \\dfrac{1}{8\\,000}$ : on le divise par $8\\,000$.\nc) $8\\,000 \\div 8\\,000 = 1$ L. Vérification : la maquette mesure $250 \\div 20 = 12{,}5$ cm, $200 \\div 20 = 10$ cm et $160 \\div 20 = 8$ cm. $12{,}5 \\times 10 \\times 8 = 1\\,000$ cm³ $= 1$ dm³ $= 1$ L.\n⛔ Le piège : diviser le volume par $20$ et annoncer $400$ L pour une maquette qu'on tient dans une main.\nRéponse : $8$ m³, soit $8\\,000$ L ; on divise par $8\\,000$ ; la maquette contient $1$ L.",
+            "a) $V = 2{,}5 \\times 2 \\times 1{,}6 = 8$ m³.\nb) $8 \\times 1\\,000 = 8\\,000$ L.\nc) Toutes les longueurs sont divisées par $20$ : $k = \\dfrac{1}{20}$. Le volume est multiplié par $k^3 = \\dfrac{1}{20 \\times 20 \\times 20} = \\dfrac{1}{8\\,000}$ : on le divise par $8\\,000$.\nd) $8\\,000 \\div 8\\,000 = 1$ L.\ne) Vérification : la maquette mesure $250 \\div 20 = 12{,}5$ cm, $200 \\div 20 = 10$ cm et $160 \\div 20 = 8$ cm. $12{,}5 \\times 10 \\times 8 = 1\\,000$ cm³ $= 1$ dm³ $= 1$ L.\n⛔ Le piège : diviser le volume par $20$ et annoncer $400$ L pour une maquette qu'on tient dans une main.\nRéponse : a) $8$ m³ ; b) $8\\,000$ L ; c) on divise par $8\\,000$ ; d) la maquette contient $1$ L ; e) $1\\,000$ cm³, soit bien $1$ L.",
           schema: ensemble(
             avec(pave(2.5, 2, 1.6, { L: "2,5 m", l: "2 m", h: "1,6 m" }), "la cuve : 8 m³"),
             avec(pave(12.5, 10, 8, { L: "12,5 cm", l: "10 cm", h: "8 cm" }), "la maquette : 1 L (dessin agrandi)"),
@@ -589,15 +589,15 @@ export const exercicesVolumes3e: FicheExercicesData = {
         },
         {
           enonce:
-            "On compare trois solides : un cube de $6$ cm d'arête, un cylindre de $6$ cm de diamètre et $6$ cm de haut, une boule de $6$ cm de diamètre.\na) Calculer leurs volumes, en valeur exacte puis arrondis au centième.\nb) Les ranger du plus petit au plus grand.\nc) Quelle fraction du cylindre la boule occupe-t-elle ?",
+            "On compare trois solides : un cube de $6$ cm d'arête, un cylindre de $6$ cm de diamètre et $6$ cm de haut, une boule de $6$ cm de diamètre.\na) Calculer le volume du cube.\nb) Calculer le volume du cylindre, en valeur exacte puis arrondi au centième.\nc) Calculer le volume de la boule, en valeur exacte puis arrondi au centième.\nd) Ranger les trois solides du plus petit au plus grand volume.\ne) Quelle fraction du cylindre la boule occupe-t-elle ?",
           reponses: [
-            { question: "a) cube", attendu: "216" },
-            { question: "a) cyl.", attendu: "169,65", tolerance: 0.005 },
-            { question: "a) boule", attendu: "113,10", tolerance: 0.005 },
-            { question: "c)", attendu: "2/3" },
+            { question: "a)", attendu: "216" },
+            { question: "b)", attendu: "169,65", tolerance: 0.005 },
+            { question: "c)", attendu: "113,10", tolerance: 0.005 },
+            { question: "e)", attendu: "2/3" },
           ],
           correction:
-            "a) Cube : $V = 6^3 = 216$ cm³.\nCylindre : le rayon vaut $3$ cm, $V = \\pi \\times 3^2 \\times 6 = 54\\pi \\approx 169{,}65$ cm³.\nBoule : le rayon vaut $3$ cm, $V = \\dfrac{4}{3}\\pi \\times 3^3 = \\dfrac{4}{3} \\times 27\\pi = 36\\pi \\approx 113{,}10$ cm³.\nb) $36\\pi < 54\\pi < 216$ : la boule, puis le cylindre, puis le cube. Chacun tient dans le suivant.\nc) $\\dfrac{36\\pi}{54\\pi} = \\dfrac{2}{3}$ : la boule occupe les deux tiers du cylindre qui l'enferme. Archimède l'avait démontré, il y a plus de $2\\,000$ ans.\n⛔ Le piège : mettre $6$ dans les formules du cylindre et de la boule. C'est le diamètre ; le rayon vaut $3$.\nRéponse : $216$ cm³, $54\\pi \\approx 169{,}65$ cm³ et $36\\pi \\approx 113{,}10$ cm³ ; la boule, le cylindre, le cube ; les deux tiers.",
+            "a) Cube : $V = 6^3 = 216$ cm³.\nb) Cylindre : le rayon vaut $3$ cm, $V = \\pi \\times 3^2 \\times 6 = 54\\pi \\approx 169{,}65$ cm³.\nc) Boule : le rayon vaut $3$ cm, $V = \\dfrac{4}{3}\\pi \\times 3^3 = \\dfrac{4}{3} \\times 27\\pi = 36\\pi \\approx 113{,}10$ cm³.\nd) $36\\pi < 54\\pi < 216$ : la boule, puis le cylindre, puis le cube. Chacun tient dans le suivant.\ne) $\\dfrac{36\\pi}{54\\pi} = \\dfrac{2}{3}$ : la boule occupe les deux tiers du cylindre qui l'enferme. Archimède l'avait démontré, il y a plus de $2\\,000$ ans.\n⛔ Le piège : mettre $6$ dans les formules du cylindre et de la boule. C'est le diamètre ; le rayon vaut $3$.\nRéponse : $216$ cm³, $54\\pi \\approx 169{,}65$ cm³ et $36\\pi \\approx 113{,}10$ cm³ ; la boule, le cylindre, le cube ; les deux tiers.",
           schema: ensemble(
             avec(boule(3, { r: "3 cm" }, { ech: ECH_TRIO }), "36π ≈ 113,10 cm³"),
             avec(cylindre(3, 6, { r: "3 cm", h: "6 cm" }, { ech: ECH_TRIO }), "54π ≈ 169,65 cm³"),
@@ -637,14 +637,14 @@ export const exercicesVolumes3e: FicheExercicesData = {
         {
           titre: "La Terre et la Lune",
           enonce:
-            "On assimile la Terre et la Lune à deux boules. Rayon moyen de la Terre : $6\\,371$ km ; rayon moyen de la Lune : $1\\,737{,}4$ km (NASA).\na) Calculer le volume de la Terre, puis celui de la Lune, en km³, en écriture scientifique avec quatre chiffres significatifs.\nb) Combien de Lunes faudrait-il pour faire le volume de la Terre ?\nc) Retrouver ce résultat sans calculer aucun volume, avec le rapport des rayons.\nd) Un élève affirme : « le rayon de la Terre vaut environ $3{,}7$ fois celui de la Lune, donc la Terre contient $3{,}7$ Lunes ». Que lui répondre ?",
+            "On assimile la Terre et la Lune à deux boules. Rayon moyen de la Terre : $6\\,371$ km ; rayon moyen de la Lune : $1\\,737{,}4$ km (NASA).\na) Calculer le volume de la Terre, en km³, en écriture scientifique avec quatre chiffres significatifs.\nb) Calculer de la même façon le volume de la Lune.\nc) Combien de Lunes faudrait-il pour faire le volume de la Terre ?\nd) Retrouver ce résultat sans calculer aucun volume, avec le rapport des rayons.\ne) Un élève affirme : « le rayon de la Terre vaut environ $3{,}7$ fois celui de la Lune, donc la Terre contient $3{,}7$ Lunes ». Que lui répondre ?",
           reponses: [
-            { question: "a) Terre", attendu: ["1,083×10^12"], exact: true },
-            { question: "a) Lune", attendu: ["2,197×10^10"], exact: true },
-            { question: "b)", attendu: "49", tolerance: 0.5 },
+            { question: "a)", attendu: ["1,083×10^12"], exact: true },
+            { question: "b)", attendu: ["2,197×10^10"], exact: true },
+            { question: "c)", attendu: "49", tolerance: 0.5 },
           ],
           correction:
-            "a) $V = \\dfrac{4}{3}\\pi r^3$, avec le rayon au cube.\nTerre : $\\dfrac{4}{3}\\pi \\times 6\\,371^3 \\approx 1{,}083 \\times 10^{12}$ km³, plus de mille milliards de km³.\nLune : $\\dfrac{4}{3}\\pi \\times 1\\,737{,}4^3 \\approx 2{,}197 \\times 10^{10}$ km³.\nb) Je divise, avec les valeurs gardées par la calculatrice : $\\dfrac{V_T}{V_L} \\approx 49{,}3$. Il faudrait environ $49$ Lunes.\nc) Toutes les boules ont la même forme : la Terre est un agrandissement de la Lune, de rapport $k = 6\\,371 \\div 1\\,737{,}4 \\approx 3{,}667$. Le volume est multiplié par $k^3 \\approx 49{,}3$. Même résultat, sans $\\pi$ ni formule.\nd) Le rapport des RAYONS n'est pas celui des volumes. Le volume est multiplié par $k^3$, pas par $k$ : environ $49$ Lunes, pas $3{,}7$.\n⛔ Le piège : appliquer $k$ au volume. D'une longueur à un volume, il y a trois dimensions, donc un cube.\nRéponse : environ $1{,}083 \\times 10^{12}$ km³ et $2{,}197 \\times 10^{10}$ km³ ; environ $49$ Lunes, soit $k^3$ avec $k \\approx 3{,}667$.",
+            "a) $V = \\dfrac{4}{3}\\pi r^3$, avec le rayon au cube.\nTerre : $\\dfrac{4}{3}\\pi \\times 6\\,371^3 \\approx 1{,}083 \\times 10^{12}$ km³, plus de mille milliards de km³.\nb) Lune : $\\dfrac{4}{3}\\pi \\times 1\\,737{,}4^3 \\approx 2{,}197 \\times 10^{10}$ km³.\nc) Je divise, avec les valeurs gardées par la calculatrice : $\\dfrac{V_T}{V_L} \\approx 49{,}3$. Il faudrait environ $49$ Lunes.\nd) Toutes les boules ont la même forme : la Terre est un agrandissement de la Lune, de rapport $k = 6\\,371 \\div 1\\,737{,}4 \\approx 3{,}667$. Le volume est multiplié par $k^3 \\approx 49{,}3$. Même résultat, sans $\\pi$ ni formule.\ne) Le rapport des RAYONS n'est pas celui des volumes. Le volume est multiplié par $k^3$, pas par $k$ : environ $49$ Lunes, pas $3{,}7$.\n⛔ Le piège : appliquer $k$ au volume. D'une longueur à un volume, il y a trois dimensions, donc un cube.\nRéponse : environ $1{,}083 \\times 10^{12}$ km³ et $2{,}197 \\times 10^{10}$ km³ ; environ $49$ Lunes, soit $k^3$ avec $k \\approx 3{,}667$.",
           schema: ensemble(
             avec(boule(6371, { r: "6 371 km" }, { ech: ECH_TERRE_LUNE }), "la Terre"),
             avec(boule(1737.4, { r: "1 737,4 km" }, { ech: ECH_TERRE_LUNE }), "la Lune, à la même échelle"),
@@ -672,16 +672,16 @@ export const exercicesVolumes3e: FicheExercicesData = {
         {
           titre: "La boule de glace qui fond",
           enonce:
-            "Un cornet est un cône de $3$ cm de rayon et de $10$ cm de profondeur. On pose dessus une boule de glace de $3$ cm de rayon, sans rien mettre à l'intérieur du cornet.\na) Calculer le volume du cornet et celui de la boule, en valeur exacte puis arrondis au centième.\nb) La glace fond, et on admet que son volume ne change pas. Le cornet déborde-t-il ? De combien ?\nc) Quelle profondeur faudrait-il au cornet, avec le même rayon, pour contenir exactement la boule fondue ?",
+            "Un cornet est un cône de $3$ cm de rayon et de $10$ cm de profondeur. On pose dessus une boule de glace de $3$ cm de rayon, sans rien mettre à l'intérieur du cornet.\na) Calculer le volume du cornet, en valeur exacte puis arrondi au centième.\nb) Calculer le volume de la boule, en valeur exacte puis arrondi au centième.\nc) La glace fond, et on admet que son volume ne change pas. Le cornet déborde-t-il ?\nd) De combien de cm³ le cornet déborde-t-il ?\ne) Quelle profondeur faudrait-il au cornet, avec le même rayon, pour contenir exactement la boule fondue ?",
           reponses: [
-            { question: "a) cône", attendu: "94,25", tolerance: 0.005 },
-            { question: "a) boule", attendu: "113,10", tolerance: 0.005 },
-            { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "b) cm³", attendu: "18,85", tolerance: 0.005, unite: "cm³" },
-            { question: "c)", attendu: "12" },
+            { question: "a)", attendu: "94,25", tolerance: 0.005 },
+            { question: "b)", attendu: "113,10", tolerance: 0.005 },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "18,85", tolerance: 0.005, unite: "cm³" },
+            { question: "e)", attendu: "12" },
           ],
           correction:
-            "a) Cornet : $\\dfrac{1}{3} \\times \\pi \\times 3^2 \\times 10 = 30\\pi \\approx 94{,}25$ cm³.\nBoule : $\\dfrac{4}{3}\\pi \\times 3^3 = 36\\pi \\approx 113{,}10$ cm³.\nb) $36\\pi > 30\\pi$ : le cornet déborde, de $36\\pi - 30\\pi = 6\\pi \\approx 18{,}85$ cm³.\nc) Je cherche $h$ tel que $\\dfrac{1}{3} \\times 9\\pi \\times h = 36\\pi$, c'est-à-dire $3\\pi h = 36\\pi$, donc $h = 12$ cm.\n⛔ Le piège : oublier le tiers du cône. On trouverait $90\\pi$ pour le cornet, et on croirait qu'il peut contenir deux boules et demie.\nRéponse : $30\\pi \\approx 94{,}25$ cm³ et $36\\pi \\approx 113{,}10$ cm³ ; il déborde d'environ $18{,}85$ cm³ ; il faudrait $12$ cm de profondeur.",
+            "a) Cornet : $\\dfrac{1}{3} \\times \\pi \\times 3^2 \\times 10 = 30\\pi \\approx 94{,}25$ cm³.\nb) Boule : $\\dfrac{4}{3}\\pi \\times 3^3 = 36\\pi \\approx 113{,}10$ cm³.\nc) $36\\pi > 30\\pi$ : le cornet déborde.\nd) Il déborde de $36\\pi - 30\\pi = 6\\pi \\approx 18{,}85$ cm³.\ne) Je cherche $h$ tel que $\\dfrac{1}{3} \\times 9\\pi \\times h = 36\\pi$, c'est-à-dire $3\\pi h = 36\\pi$, donc $h = 12$ cm.\n⛔ Le piège : oublier le tiers du cône. On trouverait $90\\pi$ pour le cornet, et on croirait qu'il peut contenir deux boules et demie.\nRéponse : a) $30\\pi \\approx 94{,}25$ cm³ ; b) $36\\pi \\approx 113{,}10$ cm³ ; c) oui, il déborde ; d) d'environ $18{,}85$ cm³ ; e) il faudrait $12$ cm de profondeur.",
           schema: ensemble(
             avec(boule(3, { r: "3 cm" }, { ech: ECH_CORNET }), "la boule : 36π cm³"),
             avec(cone(3, 10, { r: "3 cm", h: "10 cm" }, { ech: ECH_CORNET, pointeEnBas: true }), "le cornet : 30π cm³"),

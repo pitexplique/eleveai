@@ -73,41 +73,41 @@ export const exercicesVariationsSeconde: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Voici la courbe d'une fonction $f$ définie sur $[-4\\,;\\,2]$.\na) Sur quel intervalle $f$ est-elle décroissante ? croissante ?\nb) Dresser son tableau de variations.",
+          enonce: "Voici la courbe d'une fonction $f$ définie sur $[-4\\,;\\,2]$.\na) Sur quel intervalle $f$ est-elle décroissante ?\nb) Sur quel intervalle $f$ est-elle croissante ?\nc) Dresser son tableau de variations.",
           reponses: [
-            { question: "a) décroissante", attendu: "[-4 ; -1]" },
-            { question: "a) croissante", attendu: "[-1 ; 2]" },
+            { question: "a)", attendu: "[-4 ; -1]" },
+            { question: "b)", attendu: "[-1 ; 2]" },
           ],
           figure: repere([-4, 2, -5, 6], COURBE_1),
           correction:
-            "a) On lit la courbe de gauche à droite : elle descend de $x = -4$ à $x = -1$, puis monte jusqu'à $x = 2$.\n$f$ est décroissante sur $[-4\\,;\\,-1]$ et croissante sur $[-1\\,;\\,2]$.\nb) En haut, les abscisses $-4$, $-1$ et $2$. En bas, les valeurs $f(-4) = 5$, $f(-1) = -4$ et $f(2) = 5$, reliées par une flèche qui descend puis une flèche qui monte.\n⛔ Le piège : écrire les ORDONNÉES dans la ligne du haut. En haut, ce sont les $x$ ; en bas, ce que vaut $f$.",
+            "a) On lit la courbe de gauche à droite : elle descend de $x = -4$ à $x = -1$, puis monte jusqu'à $x = 2$.\n$f$ est décroissante sur $[-4\\,;\\,-1]$.\nb) $f$ est croissante sur $[-1\\,;\\,2]$.\nc) En haut, les abscisses $-4$, $-1$ et $2$. En bas, les valeurs $f(-4) = 5$, $f(-1) = -4$ et $f(2) = 5$, reliées par une flèche qui descend puis une flèche qui monte.\n⛔ Le piège : écrire les ORDONNÉES dans la ligne du haut. En haut, ce sont les $x$ ; en bas, ce que vaut $f$.",
           schema: tableauVariations([-4, -1, 2], [5, -4, 5]),
           micros: ["variation_tableau"],
         },
         {
-          enonce: "Voici le tableau de variations d'une fonction $g$ définie sur $[-4\\,;\\,5]$.\na) Sur quel(s) intervalle(s) $g$ est-elle croissante ? décroissante ?\nb) Quel est le maximum de $g$ ? son minimum ? Où sont-ils atteints ?",
+          enonce: "Voici le tableau de variations d'une fonction $g$ définie sur $[-4\\,;\\,5]$.\na) Sur quel(s) intervalle(s) $g$ est-elle croissante ?\nb) Sur quel(s) intervalle(s) $g$ est-elle décroissante ?\nc) Quel est le maximum de $g$ ?\nd) En quelle valeur de $x$ ce maximum est-il atteint ?\ne) Quel est le minimum de $g$ ?\nf) En quelle valeur de $x$ ce minimum est-il atteint ?",
           reponses: [
-            { question: "a) croissante", attendu: "[0 ; 3]" },
-            { question: "a) décroissante", attendu: ["[-4 ; 0] ∪ [3 ; 5]", "[-4 ; 0] et [3 ; 5]"] },
-            { question: "b) max", attendu: "4" },
-            { question: "b) x du max", attendu: "3" },
-            { question: "b) min", attendu: "-3" },
-            { question: "b) x du min", attendu: "0" },
+            { question: "a)", attendu: "[0 ; 3]" },
+            { question: "b)", attendu: ["[-4 ; 0] ∪ [3 ; 5]", "[-4 ; 0] et [3 ; 5]"] },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: "3" },
+            { question: "e)", attendu: "-3" },
+            { question: "f)", attendu: "0" },
           ],
           figure: tableauVariations([-4, 0, 3, 5], [1, -3, 4, 2], "g"),
           correction:
-            "a) Une flèche qui monte : $g$ est croissante sur $[0\\,;\\,3]$.\nDes flèches qui descendent : $g$ est décroissante sur $[-4\\,;\\,0]$ et sur $[3\\,;\\,5]$.\nb) La plus grande valeur du tableau est $4$ : le maximum vaut $4$, atteint en $x = 3$. La plus petite est $-3$ : le minimum vaut $-3$, atteint en $x = 0$.\n⛔ Le piège : répondre « le maximum est $3$ ». $3$ dit OÙ (l'abscisse), $4$ dit COMBIEN (la valeur).",
+            "a) Une flèche qui monte : $g$ est croissante sur $[0\\,;\\,3]$.\nb) Des flèches qui descendent : $g$ est décroissante sur $[-4\\,;\\,0]$ et sur $[3\\,;\\,5]$.\nc) La plus grande valeur du tableau est $4$ : le maximum vaut $4$.\nd) Il est atteint en $x = 3$.\ne) La plus petite valeur du tableau est $-3$ : le minimum vaut $-3$.\nf) Il est atteint en $x = 0$.\n⛔ Le piège : répondre « le maximum est $3$ ». $3$ dit OÙ (l'abscisse), $4$ dit COMBIEN (la valeur).",
           micros: ["variation_tableau", "variation_extremum"],
         },
         {
-          enonce: "a) $f$ est croissante sur $[-5\\,;\\,5]$. Comparer $f(-3)$ et $f(1)$, puis $f(2{,}5)$ et $f(2{,}05)$.\nb) $g$ est décroissante sur $[0\\,;\\,10]$. Comparer $g(\\sqrt{2})$ et $g(1{,}5)$.",
+          enonce: "a) $f$ est croissante sur $[-5\\,;\\,5]$. Comparer $f(-3)$ et $f(1)$.\nb) Comparer $f(2{,}5)$ et $f(2{,}05)$.\nc) $g$ est décroissante sur $[0\\,;\\,10]$. Comparer $g(\\sqrt{2})$ et $g(1{,}5)$.",
           reponses: [
-            { question: "a) f(-3), f(1)", attendu: ["f(-3) < f(1)", "f(1) > f(-3)"] },
-            { question: "a) f(2,5), f(2,05)", attendu: ["f(2,05) < f(2,5)", "f(2,5) > f(2,05)"] },
-            { question: "b)", attendu: ["g(√(2)) > g(1,5)", "g(√2) > g(1,5)", "g(1,5) < g(√(2))", "g(1,5) < g(√2)"] },
+            { question: "a)", attendu: ["f(-3) < f(1)", "f(1) > f(-3)"] },
+            { question: "b)", attendu: ["f(2,05) < f(2,5)", "f(2,5) > f(2,05)"] },
+            { question: "c)", attendu: ["g(√(2)) > g(1,5)", "g(√2) > g(1,5)", "g(1,5) < g(√(2))", "g(1,5) < g(√2)"] },
           ],
           correction:
-            "a) $-3 < 1$, et $f$ croissante conserve l'ordre : $f(-3) < f(1)$.\n$2{,}05 < 2{,}5$ (on compare $2{,}05$ et $2{,}50$), donc $f(2{,}05) < f(2{,}5)$.\nb) $\\sqrt{2} \\approx 1{,}414$, donc $\\sqrt{2} < 1{,}5$. Mais $g$ décroissante INVERSE l'ordre : $g(\\sqrt{2}) > g(1{,}5)$.\n⛔ Le piège au a) : croire que $2{,}05 > 2{,}5$ parce que « $05$ » s'écrit avec plus de chiffres.",
+            "a) $-3 < 1$, et $f$ croissante conserve l'ordre : $f(-3) < f(1)$.\nb) $2{,}05 < 2{,}5$ (on compare $2{,}05$ et $2{,}50$), donc $f(2{,}05) < f(2{,}5)$.\nc) $\\sqrt{2} \\approx 1{,}414$, donc $\\sqrt{2} < 1{,}5$. Mais $g$ décroissante INVERSE l'ordre : $g(\\sqrt{2}) > g(1{,}5)$.\n⛔ Le piège au b) : croire que $2{,}05 > 2{,}5$ parce que « $05$ » s'écrit avec plus de chiffres.",
           micros: ["variation_croissance"],
         },
         {
@@ -137,13 +137,13 @@ export const exercicesVariationsSeconde: FicheExercicesData = {
           micros: ["variation_croissance"],
         },
         {
-          enonce: "La fonction $u$ est définie sur $[0\\,;\\,8]$. Elle est décroissante sur $[0\\,;\\,3]$ et croissante sur $[3\\,;\\,8]$, avec $u(0) = 5$, $u(3) = -1$ et $u(8) = 7$.\na) Dresser le tableau de variations de $u$.\nb) Quel est le minimum de $u$ ? son maximum ?",
+          enonce: "La fonction $u$ est définie sur $[0\\,;\\,8]$. Elle est décroissante sur $[0\\,;\\,3]$ et croissante sur $[3\\,;\\,8]$, avec $u(0) = 5$, $u(3) = -1$ et $u(8) = 7$.\na) Dresser le tableau de variations de $u$.\nb) Quel est le minimum de $u$ ?\nc) Quel est le maximum de $u$ ?",
           reponses: [
-            { question: "b) min", attendu: "-1" },
-            { question: "b) max", attendu: "7" },
+            { question: "b)", attendu: "-1" },
+            { question: "c)", attendu: "7" },
           ],
           correction:
-            "a) Trois abscisses en haut : $0$, $3$ et $8$. En bas, les valeurs $5$, $-1$ et $7$, avec une flèche qui descend puis une flèche qui monte.\nb) Le minimum vaut $-1$, atteint en $x = 3$, au fond du creux.\nPour le maximum, on compare les deux bords : $u(0) = 5$ et $u(8) = 7$. Le maximum vaut $7$, atteint en $x = 8$.\n⛔ Le piège au b) : oublier un des deux bords, et répondre $5$.",
+            "a) Trois abscisses en haut : $0$, $3$ et $8$. En bas, les valeurs $5$, $-1$ et $7$, avec une flèche qui descend puis une flèche qui monte.\nb) Le minimum vaut $-1$, atteint en $x = 3$, au fond du creux.\nc) Pour le maximum, on compare les deux bords : $u(0) = 5$ et $u(8) = 7$. Le maximum vaut $7$, atteint en $x = 8$.\n⛔ Le piège au c) : oublier un des deux bords, et répondre $5$.",
           schema: tableauVariations([0, 3, 8], [5, -1, 7], "u"),
           micros: ["variation_tableau", "variation_extremum"],
         },
@@ -285,15 +285,15 @@ export const exercicesVariationsSeconde: FicheExercicesData = {
           micros: ["variation_tableau", "variation_extremum", "variation_croissance"],
         },
         {
-          enonce: "Soit $g(x) = 2 - (x + 1)^2$, définie sur $[-4\\,;\\,2]$.\na) Montrer que $g(x) \\leqslant 2$ pour tout $x$, et en déduire le maximum de $g$.\nb) Calculer $g(-4)$ et $g(2)$.\nc) On admet que $g$ est croissante sur $[-4\\,;\\,-1]$ et décroissante sur $[-1\\,;\\,2]$. Dresser son tableau de variations, et donner son minimum.",
+          enonce: "Soit $g(x) = 2 - (x + 1)^2$, définie sur $[-4\\,;\\,2]$.\na) Montrer que $g(x) \\leqslant 2$ pour tout $x$.\nb) En déduire le maximum de $g$.\nc) Calculer $g(-4)$ et $g(2)$.\nd) On admet que $g$ est croissante sur $[-4\\,;\\,-1]$ et décroissante sur $[-1\\,;\\,2]$. Dresser son tableau de variations.\ne) Donner le minimum de $g$.",
           reponses: [
-            { question: "a) max", attendu: "2" },
-            { question: "b) g(-4)", attendu: "-7" },
-            { question: "b) g(2)", attendu: "-7" },
-            { question: "c) min", attendu: "-7" },
+            { question: "b)", attendu: "2" },
+            { question: "c) g(-4)", attendu: "-7" },
+            { question: "c) g(2)", attendu: "-7" },
+            { question: "e)", attendu: "-7" },
           ],
           correction:
-            "a) $(x + 1)^2 \\geqslant 0$, donc $-(x + 1)^2 \\leqslant 0$, et $2 - (x + 1)^2 \\leqslant 2$.\nLa valeur $2$ est atteinte quand le carré s'annule, en $x = -1$ : $g(-1) = 2$. Le maximum vaut $2$, atteint en $x = -1$.\nb) $g(-4) = 2 - (-3)^2 = 2 - 9 = -7$ et $g(2) = 2 - 3^2 = 2 - 9 = -7$.\nc) En haut : $-4$, $-1$, $2$. En bas : $-7$, $2$, $-7$. Le minimum vaut $-7$, atteint deux fois, en $x = -4$ et en $x = 2$.\n⛔ Le piège au a) : écrire $-(x + 1)^2 \\geqslant 0$. Multiplier par $-1$ retourne l'inégalité.",
+            "a) $(x + 1)^2 \\geqslant 0$, donc $-(x + 1)^2 \\leqslant 0$, et $2 - (x + 1)^2 \\leqslant 2$.\nb) La valeur $2$ est atteinte quand le carré s'annule, en $x = -1$ : $g(-1) = 2$. Le maximum vaut $2$, atteint en $x = -1$.\nc) $g(-4) = 2 - (-3)^2 = 2 - 9 = -7$ et $g(2) = 2 - 3^2 = 2 - 9 = -7$.\nd) En haut : $-4$, $-1$, $2$. En bas : $-7$, $2$, $-7$.\ne) Le minimum vaut $-7$, atteint deux fois, en $x = -4$ et en $x = 2$.\n⛔ Le piège au a) : écrire $-(x + 1)^2 \\geqslant 0$. Multiplier par $-1$ retourne l'inégalité.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {tableauVariations([-4, -1, 2], [-7, 2, -7], "g")}
@@ -303,14 +303,14 @@ export const exercicesVariationsSeconde: FicheExercicesData = {
           micros: ["variation_extremum", "variation_tableau"],
         },
         {
-          enonce: "Une fonction $f$ est croissante sur $[0\\,;\\,4]$, avec $f(0) = 1$ et $f(4) = 5$.\na) Que peut-on dire de $f(2)$ ?\nb) Vérifier que $u(x) = x + 1$ et $v(x) = 0{,}25x^2 + 1$ prennent les mêmes valeurs que $f$ en $0$ et en $4$. On admet qu'elles sont croissantes sur $[0\\,;\\,4]$.\nc) Calculer $u(2)$ et $v(2)$. Que peut-on en conclure ?",
+          enonce: "Une fonction $f$ est croissante sur $[0\\,;\\,4]$, avec $f(0) = 1$ et $f(4) = 5$.\na) Que peut-on dire de $f(2)$ ?\nb) Vérifier que $u(x) = x + 1$ et $v(x) = 0{,}25x^2 + 1$ prennent les mêmes valeurs que $f$ en $0$ et en $4$. On admet qu'elles sont croissantes sur $[0\\,;\\,4]$.\nc) Calculer $u(2)$ et $v(2)$.\nd) Que peut-on en conclure ?",
           reponses: [
             { question: "a)", attendu: ["1 < f(2) < 5", "]1 ; 5["] },
             { question: "c) u(2)", attendu: "3" },
             { question: "c) v(2)", attendu: "2" },
           ],
           correction:
-            "a) $0 < 2 < 4$ et $f$ croît : $f(0) < f(2) < f(4)$, soit $1 < f(2) < 5$. C'est TOUT ce qu'on peut dire.\nb) $u(0) = 1$ et $u(4) = 5$. De même $v(0) = 1$ et $v(4) = 0{,}25 \\times 16 + 1 = 5$.\nc) $u(2) = 3$ et $v(2) = 0{,}25 \\times 4 + 1 = 2$. Les deux fonctions ont le MÊME tableau de variations, et pas la même image de $2$.\nUn tableau de variations ne donne pas les valeurs entre ses bornes : il ne dit que le sens.\n⛔ Le piège au a) : répondre $f(2) = 3$, « au milieu ». Rien n'oblige la fonction à monter régulièrement.",
+            "a) $0 < 2 < 4$ et $f$ croît : $f(0) < f(2) < f(4)$, soit $1 < f(2) < 5$. C'est TOUT ce qu'on peut dire.\nb) $u(0) = 1$ et $u(4) = 5$. De même $v(0) = 1$ et $v(4) = 0{,}25 \\times 16 + 1 = 5$.\nc) $u(2) = 3$ et $v(2) = 0{,}25 \\times 4 + 1 = 2$.\nd) Les deux fonctions ont le MÊME tableau de variations, et pas la même image de $2$.\nUn tableau de variations ne donne pas les valeurs entre ses bornes : il ne dit que le sens.\n⛔ Le piège au a) : répondre $f(2) = 3$, « au milieu ». Rien n'oblige la fonction à monter régulièrement.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {tableauVariations([0, 4], [1, 5])}
@@ -335,11 +335,11 @@ export const exercicesVariationsSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "Le 100 m de Usain Bolt",
-          enonce: "Berlin, 2009 : Usain Bolt court le 100 m en $9{,}58$ s, record du monde toujours en vigueur. Le tableau donne le temps mis pour chaque tranche de $10$ m.\na) Calculer sa vitesse moyenne, en m/s, sur la première tranche, puis sur la tranche de $60$ à $70$ m. Arrondir au centième.\nb) Sur quelles tranches sa vitesse augmente-t-elle ? Justifier à partir des temps, sans tout calculer.\nc) Quelle est sa vitesse maximale, en km/h ?\nd) Que se passe-t-il sur les $30$ derniers mètres ?",
+          enonce: "Berlin, 2009 : Usain Bolt court le 100 m en $9{,}58$ s, record du monde toujours en vigueur. Le tableau donne le temps mis pour chaque tranche de $10$ m.\na) Calculer sa vitesse moyenne, en m/s, sur la première tranche, arrondie au centième.\nb) Calculer sa vitesse moyenne, en m/s, sur la tranche de $60$ à $70$ m, arrondie au centième.\nc) Sur quelles tranches sa vitesse augmente-t-elle ?\nd) Justifier la réponse à partir des temps, sans tout calculer.\ne) Quelle est sa vitesse maximale, en km/h ?\nf) Que se passe-t-il sur les $30$ derniers mètres ?",
           reponses: [
-            { question: "a) 1re tranche", attendu: "5,29", tolerance: 0.01 },
-            { question: "a) 60 à 70 m", attendu: "12,35", tolerance: 0.01 },
-            { question: "c)", attendu: "44,4", tolerance: 0.1 },
+            { question: "a)", attendu: "5,29", tolerance: 0.01 },
+            { question: "b)", attendu: "12,35", tolerance: 0.01 },
+            { question: "e)", attendu: "44,4", tolerance: 0.1 },
           ],
           figure: tableau(
             ["Tranche (m)", "0 à 10", "10 à 20", "20 à 30", "30 à 40", "40 à 50", "50 à 60", "60 à 70", "70 à 80", "80 à 90", "90 à 100"],
@@ -347,7 +347,7 @@ export const exercicesVariationsSeconde: FicheExercicesData = {
             "ecran",
           ),
           correction:
-            "a) Vitesse $=$ distance $\\div$ temps. Première tranche : $\\dfrac{10}{1{,}89} \\approx 5{,}29$ m/s. De $60$ à $70$ m : $\\dfrac{10}{0{,}81} \\approx 12{,}35$ m/s.\nb) Pour une même distance, plus le temps est COURT, plus la vitesse est grande : temps et vitesse varient en sens contraires.\nLes temps diminuent de $1{,}89$ s à $0{,}81$ s, de la première tranche à celle de $60$ à $70$ m : sa vitesse augmente sur toutes ces tranches.\nc) La vitesse est maximale sur la tranche de $60$ à $70$ m, celle du temps le plus court : $\\dfrac{10}{0{,}81} \\times 3{,}6 \\approx 44{,}4$ km/h.\nd) Les temps remontent : $0{,}82$ s, puis $0{,}83$ s deux fois. Sa vitesse diminue un peu : environ $12{,}20$ m/s, puis $12{,}05$ m/s. Même le recordman du monde ralentit à la fin.\n⭐ Sa vitesse CROÎT puis DÉCROÎT : elle a un maximum, entre $60$ et $70$ m.\n⛔ Le piège au b) : « le temps diminue, donc la vitesse diminue ». Temps et vitesse varient en sens CONTRAIRES.",
+            "a) Vitesse $=$ distance $\\div$ temps. Première tranche : $\\dfrac{10}{1{,}89} \\approx 5{,}29$ m/s.\nb) De $60$ à $70$ m : $\\dfrac{10}{0{,}81} \\approx 12{,}35$ m/s.\nc) Sa vitesse augmente sur toutes les tranches, de la première à celle de $60$ à $70$ m.\nd) Pour une même distance, plus le temps est COURT, plus la vitesse est grande : temps et vitesse varient en sens contraires.\nLes temps diminuent de $1{,}89$ s à $0{,}81$ s, de la première tranche à celle de $60$ à $70$ m : sa vitesse augmente sur toutes ces tranches.\ne) La vitesse est maximale sur la tranche de $60$ à $70$ m, celle du temps le plus court : $\\dfrac{10}{0{,}81} \\times 3{,}6 \\approx 44{,}4$ km/h.\nf) Les temps remontent : $0{,}82$ s, puis $0{,}83$ s deux fois. Sa vitesse diminue un peu : environ $12{,}20$ m/s, puis $12{,}05$ m/s. Même le recordman du monde ralentit à la fin.\n⭐ Sa vitesse CROÎT puis DÉCROÎT : elle a un maximum, entre $60$ et $70$ m.\n⛔ Le piège au c) : « le temps diminue, donc la vitesse diminue ». Temps et vitesse varient en sens CONTRAIRES.",
           // En abscisse, le numéro de la tranche ; en ordonnée, la vitesse en m/s.
           schema: repere([0, 10, -2, 14], [{ pts: [[1, 5.29], [2, 10.1], [3, 11.11], [4, 11.63], [5, 12.05], [6, 12.2], [7, 12.35], [8, 12.2], [9, 12.05], [10, 12.05]] }], [{ x: 7, y: 12.35 }]),
           micros: ["variation_croissance", "variation_extremum"],
@@ -366,34 +366,34 @@ export const exercicesVariationsSeconde: FicheExercicesData = {
         },
         {
           titre: "L'éolienne",
-          enonce: "La courbe donne la puissance $P(v)$ produite par une éolienne, en mégawatts (MW), selon la vitesse du vent $v$, en m/s. Au-delà de $25$ m/s (90 km/h), l'éolienne s'arrête pour ne pas casser.\na) Dresser le tableau de variations de $P$ sur $[0\\,;\\,25]$.\nb) Quelle est la puissance maximale ? Pour quelles vitesses du vent est-elle atteinte ?\nc) Comparer $P(5)$ et $P(8)$, puis $P(14)$ et $P(22)$.\nd) Quand le vent passe de $6$ à $12$ m/s, sa vitesse double. Que devient la puissance ?",
+          enonce: "La courbe donne la puissance $P(v)$ produite par une éolienne, en mégawatts (MW), selon la vitesse du vent $v$, en m/s. Au-delà de $25$ m/s (90 km/h), l'éolienne s'arrête pour ne pas casser.\na) Dresser le tableau de variations de $P$ sur $[0\\,;\\,25]$.\nb) Quelle est la puissance maximale ?\nc) Pour quelles vitesses du vent la puissance maximale est-elle atteinte ?\nd) Comparer $P(5)$ et $P(8)$.\ne) Comparer $P(14)$ et $P(22)$.\nf) Quand le vent passe de $6$ à $12$ m/s, sa vitesse double. Que devient la puissance ?",
           reponses: [
-            { question: "b) max", attendu: "3" },
-            { question: "b) vitesses", attendu: "[12 ; 25]" },
-            { question: "c) P(5), P(8)", attendu: ["P(5) < P(8)", "P(8) > P(5)"] },
-            { question: "c) P(14), P(22)", attendu: ["P(14) = P(22)", "P(22) = P(14)"] },
-            { question: "d)", attendu: ["6", "multipliée par 6"] },
+            { question: "b)", attendu: "3" },
+            { question: "c)", attendu: "[12 ; 25]" },
+            { question: "d)", attendu: ["P(5) < P(8)", "P(8) > P(5)"] },
+            { question: "e)", attendu: ["P(14) = P(22)", "P(22) = P(14)"] },
+            { question: "f)", attendu: ["6", "multipliée par 6"] },
           ],
           figure: repere([0, 25, -1, 4], EOLIENNE_19),
           correction:
-            "a) $P$ est constante, et nulle, sur $[0\\,;\\,3]$ : le vent est trop faible pour faire tourner les pales. Elle est croissante sur $[3\\,;\\,12]$, puis constante sur $[12\\,;\\,25]$, où elle vaut $3$ MW.\nb) Le maximum vaut $3$ MW, et il est atteint pour TOUTES les vitesses de $[12\\,;\\,25]$, pas en un seul point.\nc) $5$ et $8$ sont dans $[3\\,;\\,12]$, où $P$ croît : $P(5) < P(8)$. $14$ et $22$ sont dans $[12\\,;\\,25]$, où $P$ est constante : $P(14) = P(22) = 3$.\nd) $P(6) = 0{,}5$ et $P(12) = 3$ : la vitesse double, et la puissance est multipliée par $6$. Un vent deux fois plus fort donne bien plus que deux fois plus d'énergie.\n⛔ Le piège au b) : « le maximum est atteint en $12$ ». Il l'est en $12$, mais aussi en $20$ ou en $25$ : sur tout un intervalle.",
+            "a) $P$ est constante, et nulle, sur $[0\\,;\\,3]$ : le vent est trop faible pour faire tourner les pales. Elle est croissante sur $[3\\,;\\,12]$, puis constante sur $[12\\,;\\,25]$, où elle vaut $3$ MW.\nb) Le maximum vaut $3$ MW.\nc) Il est atteint pour TOUTES les vitesses de $[12\\,;\\,25]$, pas en un seul point.\nd) $5$ et $8$ sont dans $[3\\,;\\,12]$, où $P$ croît : $P(5) < P(8)$.\ne) $14$ et $22$ sont dans $[12\\,;\\,25]$, où $P$ est constante : $P(14) = P(22) = 3$.\nf) $P(6) = 0{,}5$ et $P(12) = 3$ : la vitesse double, et la puissance est multipliée par $6$. Un vent deux fois plus fort donne bien plus que deux fois plus d'énergie.\n⛔ Le piège au c) : « le maximum est atteint en $12$ ». Il l'est en $12$, mais aussi en $20$ ou en $25$ : sur tout un intervalle.",
           schema: tableauVariations([0, 3, 12, 25], [0, 0, 3, 3], "P", "v"),
           micros: ["variation_tableau", "variation_extremum", "variation_croissance"],
         },
         {
           titre: "La Terre et le Soleil",
-          enonce: "La distance entre la Terre et le Soleil change au cours de l'année. On note $d(t)$ cette distance, en millions de km, $t$ jours après le 3 janvier. Voici le tableau de variations de $d$ sur $[0\\,;\\,365]$.\na) Quand la Terre est-elle au plus près du Soleil ? au plus loin ?\nb) Comparer $d(30)$ et $d(90)$, puis $d(200)$ et $d(300)$.\nc) De combien la distance varie-t-elle au cours de l'année ? Et en pourcentage de la plus petite ?\nd) En France, c'est en janvier qu'il fait le plus froid. Qu'en conclure sur l'origine des saisons ?",
+          enonce: "La distance entre la Terre et le Soleil change au cours de l'année. On note $d(t)$ cette distance, en millions de km, $t$ jours après le 3 janvier. Voici le tableau de variations de $d$ sur $[0\\,;\\,365]$.\na) Quand la Terre est-elle au plus près du Soleil ?\nb) Quand la Terre est-elle au plus loin du Soleil ?\nc) Comparer $d(30)$ et $d(90)$.\nd) Comparer $d(200)$ et $d(300)$.\ne) De combien la distance varie-t-elle au cours de l'année ?\nf) Que représente cette variation en pourcentage de la plus petite distance ?\ng) En France, c'est en janvier qu'il fait le plus froid. Qu'en conclure sur l'origine des saisons ?",
           reponses: [
-            { question: "a) au plus près", attendu: ["0 ; 365", "3 janvier", "le 3 janvier"] },
-            { question: "a) au plus loin", attendu: ["183", "5 juillet", "le 5 juillet"] },
-            { question: "b) d(30), d(90)", attendu: ["d(30) < d(90)", "d(90) > d(30)"] },
-            { question: "b) d(200), d(300)", attendu: ["d(200) > d(300)", "d(300) < d(200)"] },
-            { question: "c) écart", attendu: "5" },
-            { question: "c) %", attendu: "3,4", tolerance: 0.05 },
+            { question: "a)", attendu: ["0 ; 365", "3 janvier", "le 3 janvier"] },
+            { question: "b)", attendu: ["183", "5 juillet", "le 5 juillet"] },
+            { question: "c)", attendu: ["d(30) < d(90)", "d(90) > d(30)"] },
+            { question: "d)", attendu: ["d(200) > d(300)", "d(300) < d(200)"] },
+            { question: "e)", attendu: "5" },
+            { question: "f)", attendu: "3,4", tolerance: 0.05 },
           ],
           figure: tableauVariations([0, 183, 365], ["147,1", "152,1", "147,1"], "d", "t"),
           correction:
-            "a) $d$ croît sur $[0\\,;\\,183]$, puis décroît. Le minimum, $147{,}1$ millions de km, est atteint en $t = 0$ (le 3 janvier) et en $t = 365$. Le maximum, $152{,}1$ millions de km, en $t = 183$, le 5 juillet.\nb) $30$ et $90$ sont dans $[0\\,;\\,183]$, où $d$ croît : $d(30) < d(90)$. $200$ et $300$ sont dans $[183\\,;\\,365]$, où $d$ décroît : $d(200) > d(300)$.\nc) $152{,}1 - 147{,}1 = 5$ millions de km. Rapporté à la plus petite distance : $\\dfrac{5}{147{,}1} \\approx 0{,}034$, soit environ $3{,}4$ %.\nd) C'est au début de janvier que la Terre est le PLUS PRÈS du Soleil, en plein hiver en France. La distance ne fait donc pas les saisons : elle ne varie que de $3$ %. Les saisons viennent de l'inclinaison de l'axe de la Terre.\n⭐ En Australie, janvier est l'été : le même jour, deux saisons opposées, à la même distance du Soleil.",
+            "a) $d$ croît sur $[0\\,;\\,183]$, puis décroît. Le minimum, $147{,}1$ millions de km, est atteint en $t = 0$ (le 3 janvier) et en $t = 365$.\nb) Le maximum, $152{,}1$ millions de km, est atteint en $t = 183$, le 5 juillet.\nc) $30$ et $90$ sont dans $[0\\,;\\,183]$, où $d$ croît : $d(30) < d(90)$.\nd) $200$ et $300$ sont dans $[183\\,;\\,365]$, où $d$ décroît : $d(200) > d(300)$.\ne) $152{,}1 - 147{,}1 = 5$ millions de km.\nf) Rapporté à la plus petite distance : $\\dfrac{5}{147{,}1} \\approx 0{,}034$, soit environ $3{,}4$ %.\ng) C'est au début de janvier que la Terre est le PLUS PRÈS du Soleil, en plein hiver en France. La distance ne fait donc pas les saisons : elle ne varie que de $3$ %. Les saisons viennent de l'inclinaison de l'axe de la Terre.\n⭐ En Australie, janvier est l'été : le même jour, deux saisons opposées, à la même distance du Soleil.",
           micros: ["variation_tableau", "variation_extremum", "variation_croissance"],
         },
       ],

@@ -466,14 +466,14 @@ export const exercicesAngleMesure6e: FicheExercicesData = {
           micros: ["angle_droit", "angle_comparer"],
         },
         {
-          enonce: "Trois demi-droites $[OA)$, $[OB)$ et $[OC)$ partent du point $O$.\nL'angle $\\widehat{AOB}$ mesure $34°$. L'angle $\\widehat{BOC}$ mesure $51°$.\n$[OB)$ est entre les deux autres.\na) Combien d'angles de sommet $O$ vois-tu ? Nomme-les.\nb) Combien mesure $\\widehat{AOC}$ ? Est-il aigu ou obtus ?",
+          enonce: "Trois demi-droites $[OA)$, $[OB)$ et $[OC)$ partent du point $O$.\nL'angle $\\widehat{AOB}$ mesure $34°$. L'angle $\\widehat{BOC}$ mesure $51°$.\n$[OB)$ est entre les deux autres.\na) Combien d'angles de sommet $O$ vois-tu ?\nb) Nomme ces angles.\nc) Combien mesure $\\widehat{AOC}$ ?\nd) L'angle $\\widehat{AOC}$ est-il aigu ou obtus ?",
           reponses: [
             { question: "a)", attendu: "3" },
-            { question: "b) AOC", attendu: "85" },
-            { question: "b) type", attendu: ["aigu"] },
+            { question: "c)", attendu: "85" },
+            { question: "d)", attendu: ["aigu"] },
           ],
           correction:
-            "a) Je prends les demi-droites deux par deux.\n$[OA)$ et $[OB)$ : $\\widehat{AOB}$. $[OB)$ et $[OC)$ : $\\widehat{BOC}$. $[OA)$ et $[OC)$ : $\\widehat{AOC}$.\nIl y a trois angles.\nb) $\\widehat{AOC}$ est fait des deux petits angles, côte à côte : $34 + 51 = 85$.\n$\\widehat{AOC} = 85°$. C'est moins que $90°$ : il est aigu.\n⛔ Le piège : ne voir que deux angles. Le grand angle $\\widehat{AOC}$ compte aussi.\nRéponse : a) trois : $\\widehat{AOB}$, $\\widehat{BOC}$, $\\widehat{AOC}$ ; b) $85°$, aigu.",
+            "a) Je prends les demi-droites deux par deux. Il y a trois angles.\nb) $[OA)$ et $[OB)$ : $\\widehat{AOB}$. $[OB)$ et $[OC)$ : $\\widehat{BOC}$. $[OA)$ et $[OC)$ : $\\widehat{AOC}$.\nc) $\\widehat{AOC}$ est fait des deux petits angles, côte à côte : $34 + 51 = 85$.\n$\\widehat{AOC} = 85°$.\nd) $85°$, c'est moins que $90°$ : il est aigu.\n⛔ Le piège : ne voir que deux angles. Le grand angle $\\widehat{AOC}$ compte aussi.\nRéponse : a) trois ; b) $\\widehat{AOB}$, $\\widehat{BOC}$, $\\widehat{AOC}$ ; c) $85°$ ; d) aigu.",
           schema: ecranSeulement(
             geo({ traits: [{ de: [0, 0], vers: [5, 0] }, { de: [0, 0], vers: [4.1452, 2.796] }, { de: [0, 0], vers: [0.4358, 4.981] }], arcs: [{ en: [0, 0], de: [5, 0], vers: [4.1452, 2.796], label: "34°", rayon: 44 }, { en: [0, 0], de: [4.1452, 2.796], vers: [0.4358, 4.981], label: "51°", rayon: 44 }, { en: [0, 0], de: [5, 0], vers: [0.4358, 4.981], label: "85°", plein: true, rayon: 20 }], points: [{ en: [0, 0], nom: "O", vers: "bas" }, { en: [5, 0], nom: "A", vers: "bas" }, { en: [4.1452, 2.796], nom: "B", vers: "hd" }, { en: [0.4358, 4.981], nom: "C", vers: "hg" }] }),
           ),

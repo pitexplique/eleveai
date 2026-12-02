@@ -145,15 +145,15 @@ export const exercicesQuadVariationsPremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "Voici le tableau de variations de $f(x) = -0{,}25(x - 4)^2 + 9$ sur $[0 ; 10]$.\na) Comparer $f(1)$ et $f(3)$, puis $f(5)$ et $f(8)$, sans calcul.\nb) Comparer $f(2)$ et $f(7)$, en utilisant la symétrie.",
+            "Voici le tableau de variations de $f(x) = -0{,}25(x - 4)^2 + 9$ sur $[0 ; 10]$.\na) Comparer $f(1)$ et $f(3)$, sans calcul.\nb) Comparer $f(5)$ et $f(8)$, sans calcul.\nc) Comparer $f(2)$ et $f(7)$, en utilisant la symétrie.",
           figure: tableauVariations([0, 4, 10], [5, 9, 0]),
           reponses: [
-            { question: "a) f(1) et f(3)", attendu: ["f(1) < f(3)","f(3) > f(1)"] },
-            { question: "a) f(5) et f(8)", attendu: ["f(5) > f(8)","f(8) < f(5)"] },
-            { question: "b)", attendu: ["f(2) > f(7)","f(7) < f(2)"] },
+            { question: "a)", attendu: ["f(1) < f(3)","f(3) > f(1)"] },
+            { question: "b)", attendu: ["f(5) > f(8)","f(8) < f(5)"] },
+            { question: "c)", attendu: ["f(2) > f(7)","f(7) < f(2)"] },
           ],
           correction:
-            "a) Sur $[0 ; 4]$, $f$ croît : $1 < 3$ donne $f(1) < f(3)$.\nSur $[4 ; 10]$, $f$ décroît : $5 < 8$ donne $f(5) > f(8)$.\nb) $2$ et $7$ sont de part et d'autre du sommet. $2$ est à $2$ unités de l'axe $x = 4$ : son symétrique est $6$, et $f(2) = f(6)$.\n$6 < 7$ dans la partie décroissante : $f(6) > f(7)$. Donc $f(2) > f(7)$.\n✔️ Contrôle : $f(2) = 8$ et $f(7) = 6{,}75$.",
+            "a) Sur $[0 ; 4]$, $f$ croît : $1 < 3$ donne $f(1) < f(3)$.\nb) Sur $[4 ; 10]$, $f$ décroît : $5 < 8$ donne $f(5) > f(8)$.\nc) $2$ et $7$ sont de part et d'autre du sommet. $2$ est à $2$ unités de l'axe $x = 4$ : son symétrique est $6$, et $f(2) = f(6)$.\n$6 < 7$ dans la partie décroissante : $f(6) > f(7)$. Donc $f(2) > f(7)$.\n✔️ Contrôle : $f(2) = 8$ et $f(7) = 6{,}75$.",
           micros: ["quad_comparer_images"],
         },
       ],
@@ -173,46 +173,46 @@ export const exercicesQuadVariationsPremiere: FicheExercicesData = {
         {
           titre: "Des sacs en toile recyclée",
           enonce:
-            "Un atelier fabrique $x$ centaines de sacs en toile recyclée par mois ($0 \\leqslant x \\leqslant 12$). Son bénéfice, en milliers d'euros, est $B(x) = -2(x - 2)(x - 10)$.\na) Déterminer l'axe de symétrie de la parabole.\nb) Dresser le tableau de variations de $B$ sur $[0 ; 12]$.\nc) Combien de sacs faut-il fabriquer pour un bénéfice maximal ? Quel est ce bénéfice ?",
+            "Un atelier fabrique $x$ centaines de sacs en toile recyclée par mois ($0 \\leqslant x \\leqslant 12$). Son bénéfice, en milliers d'euros, est $B(x) = -2(x - 2)(x - 10)$.\na) Déterminer l'axe de symétrie de la parabole.\nb) Dresser le tableau de variations de $B$ sur $[0 ; 12]$.\nc) Combien de sacs faut-il fabriquer pour un bénéfice maximal ?\nd) Quel est ce bénéfice maximal ?",
           reponses: [
             { question: "a)", attendu: ["x = 6","6"] },
-            { question: "c) sacs", attendu: ["600","6"] },
-            { question: "c) bénéfice", attendu: ["32000 €","32"] },
+            { question: "c)", attendu: ["600","6"] },
+            { question: "d)", attendu: ["32000 €","32"] },
           ],
           correction:
-            "a) Racines : $2$ et $10$. L'axe est la droite $x = \\dfrac{2 + 10}{2} = 6$.\nb) $a = -2 < 0$ : $B$ croît sur $[0 ; 6]$, puis décroît sur $[6 ; 12]$.\n$B(0) = -2 \\times (-2) \\times (-10) = -40$ ; $B(6) = -2 \\times 4 \\times (-4) = 32$ ; $B(12) = -2 \\times 10 \\times 2 = -40$.\nc) Le maximum est atteint en $x = 6$ : il faut fabriquer $600$ sacs par mois, pour un bénéfice de $32\\,000$ €.\n⚠️ $B(0) = -40$ : trois facteurs négatifs, le produit est négatif. Sans rien vendre, l'atelier perd $40\\,000$ €.",
+            "a) Racines : $2$ et $10$. L'axe est la droite $x = \\dfrac{2 + 10}{2} = 6$.\nb) $a = -2 < 0$ : $B$ croît sur $[0 ; 6]$, puis décroît sur $[6 ; 12]$.\n$B(0) = -2 \\times (-2) \\times (-10) = -40$ ; $B(6) = -2 \\times 4 \\times (-4) = 32$ ; $B(12) = -2 \\times 10 \\times 2 = -40$.\nc) Le maximum est atteint en $x = 6$ : il faut fabriquer $600$ sacs par mois.\nd) $B(6) = 32$ : le bénéfice maximal est de $32\\,000$ €.\n⚠️ $B(0) = -40$ : trois facteurs négatifs, le produit est négatif. Sans rien vendre, l'atelier perd $40\\,000$ €.",
           schema: tableauVariations([0, 6, 12], [-40, 32, -40], "B"),
           micros: ["quad_extremum", "quad_tableau_variations"],
         },
         {
           titre: "La zone de baignade",
           enonce:
-            "Pour aménager une plage sur un lac, une commune délimite une zone de baignade rectangulaire avec $40$ m de lignes de bouées, sur trois côtés : le quatrième côté est la plage. On note $x$ la longueur, en mètres, des deux côtés perpendiculaires à la plage.\na) Exprimer la longueur du côté parallèle à la plage, puis l'aire $A(x)$ de la zone.\nb) Montrer que $A(x) = -2x(x - 20)$, et dresser le tableau de variations de $A$ sur $[0 ; 20]$.\nc) Quelles dimensions donnent la plus grande zone ? Quelle est son aire ?",
+            "Pour aménager une plage sur un lac, une commune délimite une zone de baignade rectangulaire avec $40$ m de lignes de bouées, sur trois côtés : le quatrième côté est la plage. On note $x$ la longueur, en mètres, des deux côtés perpendiculaires à la plage.\na) Exprimer la longueur du côté parallèle à la plage.\nb) Exprimer l'aire $A(x)$ de la zone.\nc) Montrer que $A(x) = -2x(x - 20)$.\nd) Dresser le tableau de variations de $A$ sur $[0 ; 20]$.\ne) Quelles dimensions donnent la plus grande zone ?\nf) Quelle est l'aire de cette zone ?",
           reponses: [
-            { question: "a) côté parallèle", attendu: "40-2x" },
-            { question: "a) aire", attendu: "x(40-2x)" },
-            { question: "c) dimensions", attendu: "10 ; 20" },
-            { question: "c) aire", attendu: ["200 m²","200"] },
+            { question: "a)", attendu: "40-2x" },
+            { question: "b)", attendu: "x(40-2x)" },
+            { question: "e)", attendu: "10 ; 20" },
+            { question: "f)", attendu: ["200 m²","200"] },
           ],
           correction:
-            "a) Deux côtés de $x$ m utilisent $2x$ m de bouées : il reste $40 - 2x$ m pour le côté parallèle à la plage.\n$A(x) = x(40 - 2x)$.\nb) $x(40 - 2x) = 40x - 2x^2$, et $-2x(x - 20) = -2x^2 + 40x$ ✔️.\nRacines $0$ et $20$ : l'axe est $x = 10$. $a = -2 < 0$ : $A$ croît sur $[0 ; 10]$, puis décroît sur $[10 ; 20]$.\n$A(0) = 0$ ; $A(10) = 10 \\times 20 = 200$ ; $A(20) = 0$.\nc) La zone la plus grande mesure $10$ m sur $20$ m, pour une aire de $200$ m².\n⚠️ Ce n'est pas un carré : le côté de la plage ne consomme pas de bouées.",
+            "a) Deux côtés de $x$ m utilisent $2x$ m de bouées : il reste $40 - 2x$ m pour le côté parallèle à la plage.\nb) $A(x) = x(40 - 2x)$.\nc) $x(40 - 2x) = 40x - 2x^2$, et $-2x(x - 20) = -2x^2 + 40x$ ✔️.\nd) Racines $0$ et $20$ : l'axe est $x = 10$. $a = -2 < 0$ : $A$ croît sur $[0 ; 10]$, puis décroît sur $[10 ; 20]$.\n$A(0) = 0$ ; $A(10) = 10 \\times 20 = 200$ ; $A(20) = 0$.\ne) La zone la plus grande mesure $10$ m sur $20$ m.\nf) Son aire est $10 \\times 20 = 200$ m².\n⚠️ Ce n'est pas un carré : le côté de la plage ne consomme pas de bouées.",
           schema: tableauVariations([0, 10, 20], [0, 200, 0], "A"),
           micros: ["quad_extremum", "quad_tableau_variations"],
         },
         {
           titre: "La température d'une serre",
           enonce:
-            "Dans une serre, la température (en °C) entre $8$ h et $20$ h est modélisée par $T(h) = -0{,}5(h - 14)^2 + 30$, où $h$ est l'heure. Voici son tableau de variations.\na) Quelle est la température maximale, et à quelle heure ?\nb) Sans calcul, comparer $T(10)$ et $T(12)$, puis $T(15)$ et $T(19)$.\nc) Il fait plus chaud à $11$ h ou à $16$ h ? Justifier par la symétrie, puis vérifier.",
+            "Dans une serre, la température (en °C) entre $8$ h et $20$ h est modélisée par $T(h) = -0{,}5(h - 14)^2 + 30$, où $h$ est l'heure. Voici son tableau de variations.\na) Quelle est la température maximale ?\nb) À quelle heure ce maximum est-il atteint ?\nc) Sans calcul, comparer $T(10)$ et $T(12)$, puis $T(15)$ et $T(19)$.\nd) Il fait plus chaud à $11$ h ou à $16$ h ?\ne) Justifier cette réponse par la symétrie.\nf) Vérifier cette réponse par le calcul.",
           figure: tableauVariations([8, 14, 20], [12, 30, 12], "T", "h"),
           reponses: [
-            { question: "a) température", attendu: "30" },
-            { question: "a) heure", attendu: ["14 h","14"] },
-            { question: "b) T(10) et T(12)", attendu: ["T(10) < T(12)","T(12) > T(10)"] },
-            { question: "b) T(15) et T(19)", attendu: ["T(15) > T(19)","T(19) < T(15)"] },
-            { question: "c)", attendu: ["16 h","16"] },
+            { question: "a)", attendu: "30" },
+            { question: "b)", attendu: ["14 h","14"] },
+            { question: "c) T(10) et T(12)", attendu: ["T(10) < T(12)","T(12) > T(10)"] },
+            { question: "c) T(15) et T(19)", attendu: ["T(15) > T(19)","T(19) < T(15)"] },
+            { question: "d)", attendu: ["16 h","16"] },
           ],
           correction:
-            "a) Le sommet est $S(14 ; 30)$ : il fait au plus $30$ °C, à $14$ h.\nb) Avant $14$ h, $T$ croît : $10 < 12$ donne $T(10) < T(12)$.\nAprès $14$ h, $T$ décroît : $15 < 19$ donne $T(15) > T(19)$.\nc) $11$ h est à $3$ h avant le sommet ; son symétrique est $17$ h : $T(11) = T(17)$.\n$16 < 17$ dans la partie décroissante : $T(16) > T(17) = T(11)$. Il fait plus chaud à $16$ h.\n✔️ $T(11) = -4{,}5 + 30 = 25{,}5$ °C et $T(16) = -2 + 30 = 28$ °C.",
+            "a) Le sommet est $S(14 ; 30)$ : il fait au plus $30$ °C.\nb) Ce maximum est atteint à $14$ h.\nc) Avant $14$ h, $T$ croît : $10 < 12$ donne $T(10) < T(12)$.\nAprès $14$ h, $T$ décroît : $15 < 19$ donne $T(15) > T(19)$.\nd) À $16$ h.\ne) $11$ h est à $3$ h avant le sommet ; son symétrique est $17$ h : $T(11) = T(17)$.\n$16 < 17$ dans la partie décroissante : $T(16) > T(17) = T(11)$. Il fait plus chaud à $16$ h.\nf) $T(11) = -4{,}5 + 30 = 25{,}5$ °C et $T(16) = -2 + 30 = 28$ °C.",
           micros: ["quad_comparer_images", "quad_tableau_variations", "quad_extremum"],
         },
         {
@@ -232,23 +232,23 @@ export const exercicesQuadVariationsPremiere: FicheExercicesData = {
         {
           titre: "Consommer moins",
           enonce:
-            "La consommation d'une voiture, en litres pour $100$ km, est modélisée par $C(v) = 0{,}002(v - 80)^2 + 5$, où $v$ est la vitesse en km/h, entre $50$ et $130$.\na) À quelle vitesse la consommation est-elle la plus faible ? Combien vaut-elle ?\nb) Dresser le tableau de variations de $C$ sur $[50 ; 130]$.\nc) Sans calcul, comparer $C(90)$ et $C(110)$. Que valent $C(60)$ et $C(100)$ ?",
+            "La consommation d'une voiture, en litres pour $100$ km, est modélisée par $C(v) = 0{,}002(v - 80)^2 + 5$, où $v$ est la vitesse en km/h, entre $50$ et $130$.\na) À quelle vitesse la consommation est-elle la plus faible ?\nb) Combien vaut cette consommation minimale ?\nc) Dresser le tableau de variations de $C$ sur $[50 ; 130]$.\nd) Sans calcul, comparer $C(90)$ et $C(110)$.\ne) Que valent $C(60)$ et $C(100)$ ?",
           reponses: [
-            { question: "a) vitesse", attendu: ["80 km/h","80"] },
-            { question: "a) consommation", attendu: ["5 L","5"] },
-            { question: "c) C(90) et C(110)", attendu: ["C(90) < C(110)","C(110) > C(90)"] },
-            { question: "c) C(60)", attendu: "5,8" },
-            { question: "c) C(100)", attendu: "5,8" },
+            { question: "a)", attendu: ["80 km/h","80"] },
+            { question: "b)", attendu: ["5 L","5"] },
+            { question: "d)", attendu: ["C(90) < C(110)","C(110) > C(90)"] },
+            { question: "e) C(60)", attendu: "5,8" },
+            { question: "e) C(100)", attendu: "5,8" },
           ],
           correction:
-            "a) $0{,}002(v - 80)^2 \\geqslant 0$, donc $C(v) \\geqslant 5$, avec égalité pour $v = 80$. La consommation minimale est de $5$ L pour $100$ km, à $80$ km/h.\nb) $a = 0{,}002 > 0$ : $C$ décroît sur $[50 ; 80]$, puis croît sur $[80 ; 130]$.\n$C(50) = 0{,}002 \\times 900 + 5 = 6{,}8$ et $C(130) = 0{,}002 \\times 2\\,500 + 5 = 10$.\nc) $90$ et $110$ sont au-dessus de $80$, où $C$ croît : $C(90) < C(110)$.\n$60$ et $100$ sont à $20$ km/h de part et d'autre de $80$ : $C(60) = C(100) = 0{,}002 \\times 400 + 5 = 5{,}8$.\n⭐ Moins de carburant brûlé, c'est aussi moins de CO₂ rejeté : à $130$ km/h, ce modèle consomme deux fois plus qu'à $80$.",
+            "a) $0{,}002(v - 80)^2 \\geqslant 0$, donc $C(v) \\geqslant 5$, avec égalité pour $v = 80$ : la consommation est la plus faible à $80$ km/h.\nb) La consommation minimale est de $5$ L pour $100$ km.\nc) $a = 0{,}002 > 0$ : $C$ décroît sur $[50 ; 80]$, puis croît sur $[80 ; 130]$.\n$C(50) = 0{,}002 \\times 900 + 5 = 6{,}8$ et $C(130) = 0{,}002 \\times 2\\,500 + 5 = 10$.\nd) $90$ et $110$ sont au-dessus de $80$, où $C$ croît : $C(90) < C(110)$.\ne) $60$ et $100$ sont à $20$ km/h de part et d'autre de $80$ : $C(60) = C(100) = 0{,}002 \\times 400 + 5 = 5{,}8$.\n⭐ Moins de carburant brûlé, c'est aussi moins de CO₂ rejeté : à $130$ km/h, ce modèle consomme deux fois plus qu'à $80$.",
           schema: tableauVariations([50, 80, 130], [6.8, 5, 10], "C", "v"),
           micros: ["quad_extremum", "quad_tableau_variations", "quad_comparer_images"],
         },
         {
           titre: "Les visiteurs d'un parc national",
           enonce:
-            "Le nombre de visiteurs d'un parc national de montagne, en milliers par mois, est modélisé par $V(m) = -0{,}5(m - 7)^2 + 12$, où $m$ est le numéro du mois, de $3$ (mars) à $11$ (novembre). Voici sa courbe.\na) Lire le mois où la fréquentation est la plus forte, et le nombre de visiteurs ce mois-là.\nb) Dresser le tableau de variations de $V$ sur $[3 ; 11]$.\nc) Y a-t-il plus de visiteurs en mai ($m = 5$) ou en octobre ($m = 10$) ? Justifier, puis vérifier.",
+            "Le nombre de visiteurs d'un parc national de montagne, en milliers par mois, est modélisé par $V(m) = -0{,}5(m - 7)^2 + 12$, où $m$ est le numéro du mois, de $3$ (mars) à $11$ (novembre). Voici sa courbe.\na) Lire le mois où la fréquentation est la plus forte, et le nombre de visiteurs ce mois-là.\nb) Dresser le tableau de variations de $V$ sur $[3 ; 11]$.\nc) Y a-t-il plus de visiteurs en mai ($m = 5$) ou en octobre ($m = 10$) ?\nd) Justifier la réponse.\ne) Vérifier cette réponse par le calcul.",
           figure: parabole([2, 12, -1, 13], [{ q: [-0.5, 7, -12.5] }], [], { grand: true }),
           reponses: [
             { question: "a) mois", attendu: ["juillet","7"] },
@@ -256,21 +256,21 @@ export const exercicesQuadVariationsPremiere: FicheExercicesData = {
             { question: "c)", attendu: ["mai","5"] },
           ],
           correction:
-            "a) Le sommet est $S(7 ; 12)$ : c'est en juillet que le parc reçoit le plus de visiteurs, $12\\,000$.\nb) $a = -0{,}5 < 0$ : $V$ croît sur $[3 ; 7]$, puis décroît sur $[7 ; 11]$. $V(3) = -8 + 12 = 4$ et $V(11) = 4$.\nc) Mai est à $2$ mois avant juillet ; son symétrique est septembre ($m = 9$) : $V(5) = V(9)$.\n$9 < 10$ dans la partie décroissante : $V(10) < V(9) = V(5)$. Il y a plus de visiteurs en mai.\n✔️ $V(5) = 10$, soit $10\\,000$ visiteurs, et $V(10) = 7{,}5$, soit $7\\,500$.\n⭐ Pour un parc, ce sommet d'été guide l'aménagement : navettes, parkings, gardes en renfort.",
+            "a) Le sommet est $S(7 ; 12)$ : c'est en juillet que le parc reçoit le plus de visiteurs, $12\\,000$.\nb) $a = -0{,}5 < 0$ : $V$ croît sur $[3 ; 7]$, puis décroît sur $[7 ; 11]$. $V(3) = -8 + 12 = 4$ et $V(11) = 4$.\nc) En mai.\nd) Mai est à $2$ mois avant juillet ; son symétrique est septembre ($m = 9$) : $V(5) = V(9)$.\n$9 < 10$ dans la partie décroissante : $V(10) < V(9) = V(5)$. Il y a plus de visiteurs en mai.\ne) $V(5) = 10$, soit $10\\,000$ visiteurs, et $V(10) = 7{,}5$, soit $7\\,500$.\n⭐ Pour un parc, ce sommet d'été guide l'aménagement : navettes, parkings, gardes en renfort.",
           schema: ecranSeulement(tableauVariations([3, 7, 11], [4, 12, 4], "V", "m")),
           micros: ["quad_extremum", "quad_tableau_variations", "quad_comparer_images"],
         },
         {
           titre: "La location de vélos",
           enonce:
-            "Une ville loue des vélos à la journée. Au prix de $p$ euros ($0 \\leqslant p \\leqslant 30$), elle loue $120 - 4p$ vélos par jour.\na) Montrer que la recette journalière est $R(p) = -4p(p - 30)$.\nb) Quel prix rend la recette maximale ? Combien vaut-elle ?\nc) Dresser le tableau de variations de $R$ sur $[0 ; 30]$.\nd) Sans calcul, la recette est-elle plus grande à $10$ € ou à $25$ € ?",
+            "Une ville loue des vélos à la journée. Au prix de $p$ euros ($0 \\leqslant p \\leqslant 30$), elle loue $120 - 4p$ vélos par jour.\na) Montrer que la recette journalière est $R(p) = -4p(p - 30)$.\nb) Quel prix rend la recette maximale ?\nc) Combien vaut cette recette maximale ?\nd) Dresser le tableau de variations de $R$ sur $[0 ; 30]$.\ne) Sans calcul, la recette est-elle plus grande à $10$ € ou à $25$ € ?",
           reponses: [
-            { question: "b) prix", attendu: ["15 €","15"] },
-            { question: "b) recette", attendu: ["900 €","900"] },
-            { question: "d)", attendu: ["10 €","10"] },
+            { question: "b)", attendu: ["15 €","15"] },
+            { question: "c)", attendu: ["900 €","900"] },
+            { question: "e)", attendu: ["10 €","10"] },
           ],
           correction:
-            "a) Recette = prix × nombre de vélos : $R(p) = p(120 - 4p) = 120p - 4p^2$, et $-4p(p - 30) = -4p^2 + 120p$ ✔️.\nb) Racines $0$ et $30$ : l'axe est $p = 15$. $a = -4 < 0$ : c'est un maximum, $R(15) = 15 \\times 60 = 900$ €.\nc) $R$ croît sur $[0 ; 15]$, puis décroît sur $[15 ; 30]$ ; $R(0) = R(30) = 0$.\nd) $10$ est à $5$ € sous l'axe ; son symétrique est $20$ : $R(10) = R(20)$. $20 < 25$ dans la partie décroissante : $R(25) < R(20) = R(10)$.\nLa recette est plus grande à $10$ €. ✔️ $R(10) = 800$ € et $R(25) = 500$ €.",
+            "a) Recette = prix × nombre de vélos : $R(p) = p(120 - 4p) = 120p - 4p^2$, et $-4p(p - 30) = -4p^2 + 120p$ ✔️.\nb) Racines $0$ et $30$ : l'axe est $p = 15$. $a = -4 < 0$ : c'est un maximum, atteint à $15$ €.\nc) $R(15) = 15 \\times 60 = 900$ €.\nd) $R$ croît sur $[0 ; 15]$, puis décroît sur $[15 ; 30]$ ; $R(0) = R(30) = 0$.\ne) $10$ est à $5$ € sous l'axe ; son symétrique est $20$ : $R(10) = R(20)$. $20 < 25$ dans la partie décroissante : $R(25) < R(20) = R(10)$.\nLa recette est plus grande à $10$ €. ✔️ $R(10) = 800$ € et $R(25) = 500$ €.",
           schema: ecranSeulement(tableauVariations([0, 15, 30], [0, 900, 0], "R", "p")),
           micros: ["quad_extremum", "quad_tableau_variations", "quad_comparer_images"],
         },
@@ -322,16 +322,16 @@ export const exercicesQuadVariationsPremiere: FicheExercicesData = {
         {
           titre: "Pêcher sans vider la mer",
           enonce:
-            "Dans un modèle d'écologie des pêches, un stock de poissons de $N$ tonnes ($0 \\leqslant N \\leqslant 100$) se renouvelle chaque année de $G(N) = -0{,}005N(N - 100)$ tonnes. Si l'on pêche chaque année exactement $G(N)$ tonnes, le stock reste stable.\na) Que valent $G(0)$ et $G(100)$ ? Interpréter.\nb) Dresser le tableau de variations de $G$ sur $[0 ; 100]$. Quelle pêche annuelle maximale le stock peut-il supporter, et pour quelle taille de stock ?\nc) Sans calcul, le stock se renouvelle-t-il plus à $30$ tonnes ou à $80$ tonnes ?",
+            "Dans un modèle d'écologie des pêches, un stock de poissons de $N$ tonnes ($0 \\leqslant N \\leqslant 100$) se renouvelle chaque année de $G(N) = -0{,}005N(N - 100)$ tonnes. Si l'on pêche chaque année exactement $G(N)$ tonnes, le stock reste stable.\na) Que valent $G(0)$ et $G(100)$ ?\nb) Interpréter ces deux valeurs.\nc) Dresser le tableau de variations de $G$ sur $[0 ; 100]$.\nd) Quelle pêche annuelle maximale le stock peut-il supporter ?\ne) Pour quelle taille de stock cette pêche maximale est-elle possible ?\nf) Sans calcul, le stock se renouvelle-t-il plus à $30$ tonnes ou à $80$ tonnes ?",
           reponses: [
             { question: "a) G(0)", attendu: "0" },
             { question: "a) G(100)", attendu: "0" },
-            { question: "b) pêche maximale", attendu: ["12,5 t","12,5"] },
-            { question: "b) taille du stock", attendu: ["50 t","50"] },
-            { question: "c)", attendu: ["30 t","30","30 tonnes"] },
+            { question: "d)", attendu: ["12,5 t","12,5"] },
+            { question: "e)", attendu: ["50 t","50"] },
+            { question: "f)", attendu: ["30 t","30","30 tonnes"] },
           ],
           correction:
-            "a) $G(0) = 0$ : sans poissons, pas de naissances. $G(100) = 0$ : à $100$ tonnes, le milieu est saturé, le stock ne grandit plus.\nb) Racines $0$ et $100$ : l'axe est $N = 50$. $G(50) = -0{,}005 \\times 50 \\times (-50) = 12{,}5$. $a = -0{,}005 < 0$ : c'est un maximum.\n$G$ croît sur $[0 ; 50]$, puis décroît sur $[50 ; 100]$.\nLe stock supporte au plus $12{,}5$ tonnes de pêche par an, quand il compte $50$ tonnes.\nc) Le symétrique de $30$ par rapport à $50$ est $70$ : $G(30) = G(70)$. $70 < 80$ dans la partie décroissante : $G(80) < G(70) = G(30)$. Il se renouvelle plus à $30$ tonnes.\n✔️ $G(30) = 10{,}5$ t et $G(80) = 8$ t, comme sur le diagramme.\n⭐ Les biologistes appellent ce maximum le « rendement maximal durable ». Pêcher plus vide peu à peu la mer.",
+            "a) $G(0) = 0$ et $G(100) = 0$.\nb) $G(0) = 0$ : sans poissons, pas de naissances. $G(100) = 0$ : à $100$ tonnes, le milieu est saturé, le stock ne grandit plus.\nc) Racines $0$ et $100$ : l'axe est $N = 50$. $G(50) = -0{,}005 \\times 50 \\times (-50) = 12{,}5$. $a = -0{,}005 < 0$ : c'est un maximum.\n$G$ croît sur $[0 ; 50]$, puis décroît sur $[50 ; 100]$.\nd) Le stock supporte au plus $12{,}5$ tonnes de pêche par an.\ne) Ce maximum est atteint quand le stock compte $50$ tonnes.\nf) Le symétrique de $30$ par rapport à $50$ est $70$ : $G(30) = G(70)$. $70 < 80$ dans la partie décroissante : $G(80) < G(70) = G(30)$. Il se renouvelle plus à $30$ tonnes.\n✔️ $G(30) = 10{,}5$ t et $G(80) = 8$ t, comme sur le diagramme.\n⭐ Les biologistes appellent ce maximum le « rendement maximal durable ». Pêcher plus vide peu à peu la mer.",
           schema: et(
             ecranSeulement(tableauVariations([0, 50, 100], [0, 12.5, 0], "G", "N")),
             diagramme("barres", [
@@ -347,14 +347,14 @@ export const exercicesQuadVariationsPremiere: FicheExercicesData = {
         {
           titre: "Le prix de la salle d'escalade",
           enonce:
-            "Une salle d'escalade compte $500 - 10p$ abonnés quand l'abonnement mensuel coûte $p$ euros ($0 \\leqslant p \\leqslant 50$). Aujourd'hui, il coûte $20$ €.\na) Montrer que la recette mensuelle est $R(p) = -10p(p - 50)$.\nb) Dresser le tableau de variations de $R$ sur $[0 ; 50]$.\nc) Quel prix rend la recette maximale ? Combien la salle gagnerait-elle de plus qu'aujourd'hui ?\nd) Un gérant propose de passer à $32$ €. Sans calcul, la recette serait-elle meilleure qu'aujourd'hui ?",
+            "Une salle d'escalade compte $500 - 10p$ abonnés quand l'abonnement mensuel coûte $p$ euros ($0 \\leqslant p \\leqslant 50$). Aujourd'hui, il coûte $20$ €.\na) Montrer que la recette mensuelle est $R(p) = -10p(p - 50)$.\nb) Dresser le tableau de variations de $R$ sur $[0 ; 50]$.\nc) Quel prix rend la recette maximale ?\nd) Combien la salle gagnerait-elle de plus qu'aujourd'hui ?\ne) Un gérant propose de passer à $32$ €. Sans calcul, la recette serait-elle meilleure qu'aujourd'hui ?",
           reponses: [
-            { question: "c) prix", attendu: ["25 €","25"] },
-            { question: "c) gain en plus", attendu: ["250 €","250"] },
-            { question: "d)", attendu: ["non","faux"] },
+            { question: "c)", attendu: ["25 €","25"] },
+            { question: "d)", attendu: ["250 €","250"] },
+            { question: "e)", attendu: ["non","faux"] },
           ],
           correction:
-            "a) $R(p) = p(500 - 10p) = 500p - 10p^2$, et $-10p(p - 50) = -10p^2 + 500p$ ✔️.\nb) Racines $0$ et $50$ : l'axe est $p = 25$. $R(25) = 25 \\times 250 = 6\\,250$. $a = -10 < 0$ : $R$ croît sur $[0 ; 25]$, puis décroît sur $[25 ; 50]$ ; $R(0) = R(50) = 0$.\nc) La recette est maximale à $25$ € : $6\\,250$ € par mois. Aujourd'hui, $R(20) = 20 \\times 300 = 6\\,000$ € : la salle gagnerait $250$ € de plus.\nd) Le symétrique de $20$ par rapport à $25$ est $30$ : $R(20) = R(30)$. $30 < 32$ dans la partie décroissante : $R(32) < R(30) = R(20)$.\nNon : à $32$ €, la recette serait MOINS bonne qu'aujourd'hui. ✔️ $R(32) = 32 \\times 180 = 5\\,760$ €.\n⚠️ Monter les prix ne paie que jusqu'au sommet.",
+            "a) $R(p) = p(500 - 10p) = 500p - 10p^2$, et $-10p(p - 50) = -10p^2 + 500p$ ✔️.\nb) Racines $0$ et $50$ : l'axe est $p = 25$. $R(25) = 25 \\times 250 = 6\\,250$. $a = -10 < 0$ : $R$ croît sur $[0 ; 25]$, puis décroît sur $[25 ; 50]$ ; $R(0) = R(50) = 0$.\nc) La recette est maximale à $25$ € : $6\\,250$ € par mois.\nd) Aujourd'hui, $R(20) = 20 \\times 300 = 6\\,000$ € : la salle gagnerait $250$ € de plus.\ne) Le symétrique de $20$ par rapport à $25$ est $30$ : $R(20) = R(30)$. $30 < 32$ dans la partie décroissante : $R(32) < R(30) = R(20)$.\nNon : à $32$ €, la recette serait MOINS bonne qu'aujourd'hui. ✔️ $R(32) = 32 \\times 180 = 5\\,760$ €.\n⚠️ Monter les prix ne paie que jusqu'au sommet.",
           schema: tableauVariations([0, 25, 50], [0, 6250, 0], "R", "p"),
           micros: ["quad_extremum", "quad_tableau_variations", "quad_comparer_images"],
         },

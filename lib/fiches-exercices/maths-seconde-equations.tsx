@@ -142,16 +142,16 @@ export const exercicesEquationsSeconde: FicheExercicesData = {
           micros: ["inequation_resoudre"],
         },
         {
-          enonce: "a) Écrire sous forme d'intervalle : $x > -1$ ; $x \\leqslant 2{,}5$ ; $-3 < x \\leqslant 4$.\nb) Le nombre $4$ appartient-il à $]{-3}\\,;\\,4]$ ? Et à $]{-3}\\,;\\,4[$ ?",
+          enonce: "a) Écrire sous forme d'intervalle : $x > -1$ ; $x \\leqslant 2{,}5$ ; $-3 < x \\leqslant 4$.\nb) Le nombre $4$ appartient-il à $]{-3}\\,;\\,4]$ ?\nc) Le nombre $4$ appartient-il à $]{-3}\\,;\\,4[$ ?",
           reponses: [
             { question: "a) x > -1", attendu: "]-1 ; +∞[" },
             { question: "a) x ≤ 2,5", attendu: "]-∞ ; 2,5]" },
             { question: "a) -3 < x ≤ 4", attendu: "]-3 ; 4]" },
-            { question: "b) ]-3 ; 4]", attendu: ["oui", "vrai"] },
-            { question: "b) ]-3 ; 4[", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $x > -1$ : $]{-1}\\,;\\,+\\infty[$. Le $-1$ n'est pas compris, le crochet est à l'envers.\n$x \\leqslant 2{,}5$ : $]{-\\infty}\\,;\\,2{,}5]$. Du côté de l'infini, le crochet est toujours ouvert.\n$-3 < x \\leqslant 4$ : $]{-3}\\,;\\,4]$.\nb) $4$ appartient à $]{-3}\\,;\\,4]$, car le crochet est tourné vers $4$. Mais $4$ n'appartient pas à $]{-3}\\,;\\,4[$.\n⛔ Le piège : écrire $[-\\infty$. L'infini n'est pas un nombre qu'on atteint : son crochet est toujours ouvert.",
+            "a) $x > -1$ : $]{-1}\\,;\\,+\\infty[$. Le $-1$ n'est pas compris, le crochet est à l'envers.\n$x \\leqslant 2{,}5$ : $]{-\\infty}\\,;\\,2{,}5]$. Du côté de l'infini, le crochet est toujours ouvert.\n$-3 < x \\leqslant 4$ : $]{-3}\\,;\\,4]$.\nb) $4$ appartient à $]{-3}\\,;\\,4]$, car le crochet est tourné vers $4$.\nc) $4$ n'appartient pas à $]{-3}\\,;\\,4[$, car le crochet est tourné à l'opposé de $4$.\n⛔ Le piège : écrire $[-\\infty$. L'infini n'est pas un nombre qu'on atteint : son crochet est toujours ouvert.",
           schema: droite(-4, 5, 1, { de: -3, a: 4, deInclus: false, aInclus: true, label: "]−3 ; 4]" }),
           micros: ["inequation_intervalle"],
         },
@@ -322,15 +322,15 @@ export const exercicesEquationsSeconde: FicheExercicesData = {
         },
         {
           titre: "La course à rattraper",
-          enonce: "Sur une course de $10$ km, Tom part avec $2$ km d'avance et court à $9$ km/h. Léa part de la ligne de départ, en même temps, à $12$ km/h. Au bout de $t$ heures, Léa a parcouru $12t$ km et Tom se trouve à $2 + 9t$ km du départ.\na) Au bout de combien de temps Léa rattrape-t-elle Tom ? À quel kilomètre ?\nb) Qui franchit la ligne d'arrivée en premier ?\nc) Quelle avance faudrait-il donner à Tom pour qu'il gagne ?",
+          enonce: "Sur une course de $10$ km, Tom part avec $2$ km d'avance et court à $9$ km/h. Léa part de la ligne de départ, en même temps, à $12$ km/h. Au bout de $t$ heures, Léa a parcouru $12t$ km et Tom se trouve à $2 + 9t$ km du départ.\na) Au bout de combien de temps Léa rattrape-t-elle Tom ?\nb) À quel kilomètre Léa rattrape-t-elle Tom ?\nc) Qui franchit la ligne d'arrivée en premier ?\nd) Quelle avance faudrait-il donner à Tom pour qu'il gagne ?",
           reponses: [
-            { question: "a) durée", attendu: ["2/3", "40 min"] },
-            { question: "a) kilomètre", attendu: "8" },
-            { question: "b)", attendu: ["Léa", "Lea"] },
-            { question: "c)", attendu: "2,5" },
+            { question: "a)", attendu: ["2/3", "40 min"] },
+            { question: "b)", attendu: "8" },
+            { question: "c)", attendu: ["Léa", "Lea"] },
+            { question: "d)", attendu: "2,5" },
           ],
           correction:
-            "a) On résout $12t = 2 + 9t$ : $3t = 2$, donc $t = \\dfrac{2}{3}$ h, soit $40$ min. Léa a alors couru $12 \\times \\dfrac{2}{3} = 8$ km.\nb) Léa met $\\dfrac{10}{12}$ h, soit $50$ min. Tom doit courir $8$ km : $\\dfrac{8}{9}$ h, soit $53$ min $20$ s. Léa gagne.\nc) Avec une avance de $d$ km, Tom court $10 - d$ km en $\\dfrac{10 - d}{9}$ h. Il gagne si $\\dfrac{10 - d}{9} < \\dfrac{10}{12}$.\nOn multiplie par $9$ : $10 - d < 7{,}5$, donc $-d < -2{,}5$ et $d > 2{,}5$.\nIl faudrait donner à Tom plus de $2{,}5$ km d'avance.\n⭐ Léa rattrape Tom au kilomètre $8$, avant l'arrivée : c'est pour cela qu'elle gagne.",
+            "a) On résout $12t = 2 + 9t$ : $3t = 2$, donc $t = \\dfrac{2}{3}$ h, soit $40$ min.\nb) Léa a alors couru $12 \\times \\dfrac{2}{3} = 8$ km : elle rattrape Tom au kilomètre $8$.\nc) Léa met $\\dfrac{10}{12}$ h, soit $50$ min. Tom doit courir $8$ km : $\\dfrac{8}{9}$ h, soit $53$ min $20$ s. Léa gagne.\nd) Avec une avance de $d$ km, Tom court $10 - d$ km en $\\dfrac{10 - d}{9}$ h. Il gagne si $\\dfrac{10 - d}{9} < \\dfrac{10}{12}$.\nOn multiplie par $9$ : $10 - d < 7{,}5$, donc $-d < -2{,}5$ et $d > 2{,}5$.\nIl faudrait donner à Tom plus de $2{,}5$ km d'avance.\n⭐ Léa rattrape Tom au kilomètre $8$, avant l'arrivée : c'est pour cela qu'elle gagne.",
           micros: ["equation_probleme", "inequation_resoudre", "comparer_difference_quotient"],
         },
       ],

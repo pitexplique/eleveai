@@ -199,15 +199,15 @@ export const exercicesAlgorithmique3e: FicheExercicesData = {
         },
         {
           enonce:
-            "On suppose, pour l'exercice, qu'un glacier long de $3\\,000$ m recule de $12$ m chaque année à partir de 2026.\na) Que dit le lutin ?\nb) Combien de fois la boucle a-t-elle tourné ? Quelle est alors la longueur du glacier ?",
+            "On suppose, pour l'exercice, qu'un glacier long de $3\\,000$ m recule de $12$ m chaque année à partir de 2026.\na) Que dit le lutin ?\nb) Combien de fois la boucle a-t-elle tourné ?\nc) Quelle est alors la longueur du glacier ?",
           reponses: [
             { question: "a)", attendu: "2035" },
-            { question: "b) tours", attendu: "9" },
-            { question: "b) L", attendu: "2892" },
+            { question: "b)", attendu: "9" },
+            { question: "c)", attendu: "2892" },
           ],
           figure: programme(["mettre L à 3000", "mettre an à 2026", "répéter jusqu'à L < 2900", "  mettre L à L - 12", "  ajouter 1 à an", "dire an"]),
           correction:
-            "À chaque tour, le glacier perd $12$ m et l'année avance de $1$. La boucle s'arrête dès que L est plus petit que $2\\,900$.\nAprès $8$ tours : $3\\,000 - 8 \\times 12 = 2\\,904$. $2\\,904$ n'est pas plus petit que $2\\,900$ : la boucle continue.\nAprès $9$ tours : $3\\,000 - 9 \\times 12 = 2\\,892$, qui est plus petit que $2\\,900$ : la boucle s'arrête.\na) Réponse : le lutin dit $2035$.\nb) Réponse : la boucle a tourné $9$ fois, et le glacier mesure $2\\,892$ m.\n⛔ Le piège : diviser $100$ par $12$ et s'arrêter à $8$ tours. $8$ tours ne font que $96$ m de recul : il en faut un neuvième pour passer SOUS $2\\,900$.",
+            "À chaque tour, le glacier perd $12$ m et l'année avance de $1$. La boucle s'arrête dès que L est plus petit que $2\\,900$.\nAprès $8$ tours : $3\\,000 - 8 \\times 12 = 2\\,904$. $2\\,904$ n'est pas plus petit que $2\\,900$ : la boucle continue.\nAprès $9$ tours : $3\\,000 - 9 \\times 12 = 2\\,892$, qui est plus petit que $2\\,900$ : la boucle s'arrête.\na) Réponse : le lutin dit $2035$.\nb) Réponse : la boucle a tourné $9$ fois.\nc) Réponse : le glacier mesure alors $2\\,892$ m.\n⛔ Le piège : diviser $100$ par $12$ et s'arrêter à $8$ tours. $8$ tours ne font que $96$ m de recul : il en faut un neuvième pour passer SOUS $2\\,900$.",
           schema: trace(["tour", "L", "an"], [[1, 2988, 2027], [2, 2976, 2028], [3, 2964, 2029], [4, 2952, 2030], [5, 2940, 2031], [6, 2928, 2032], [7, 2916, 2033], [8, 2904, 2034], [9, 2892, 2035]]),
           micros: ["algo_variable_boucle"],
         },
@@ -256,32 +256,32 @@ export const exercicesAlgorithmique3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un parc naturel affiche ses tarifs avec ce programme.\na) Quel prix dit-il pour un visiteur de $8$ ans ? $12$ ans ? $64$ ans ? $65$ ans ?\nb) Le parc crée un tarif « de $12$ à $17$ ans inclus ». Écris la condition, avec des âges entiers.",
+            "Un parc naturel affiche ses tarifs avec ce programme.\na) Quel prix dit-il pour un visiteur de $8$ ans ?\nb) Quel prix dit-il pour un visiteur de $12$ ans ?\nc) Quel prix dit-il pour un visiteur de $64$ ans ?\nd) Quel prix dit-il pour un visiteur de $65$ ans ?\ne) Le parc crée un tarif « de $12$ à $17$ ans inclus ». Écris la condition, avec des âges entiers.",
           reponses: [
-            { question: "8 ans", attendu: "5" },
-            { question: "12 ans", attendu: "9" },
-            { question: "64 ans", attendu: "9" },
-            { question: "65 ans", attendu: "5" },
+            { question: "a)", attendu: "5" },
+            { question: "b)", attendu: "9" },
+            { question: "c)", attendu: "9" },
+            { question: "d)", attendu: "5" },
           ],
           figure: programme(["demander 'Âge ?'", "mettre a à réponse", "si a < 12 ou a > 64 alors", "  mettre prix à 5", "sinon", "  mettre prix à 9", "dire prix"]),
           correction:
-            "a) $8 < 12$ : la condition est vraie, prix $5$ €.\n$12$ : $12 < 12$ est faux et $12 > 64$ est faux, prix $9$ €.\n$64$ : $64 > 64$ est faux, prix $9$ €.\n$65$ : $65 > 64$ est vrai, prix $5$ €.\nRéponse : $5$ €, $9$ €, $9$ €, $5$ €.\nb) Il faut les deux à la fois, donc « et ». $12$ inclus, c'est « plus que $11$ » ; $17$ inclus, c'est « moins que $18$ ». Réponse : « a > 11 et a < 18 ».\n⛔ Le piège : écrire « a > 12 et a < 17 ». Les deux bornes, $12$ et $17$, seraient exclues.",
+            "a) $8 < 12$ : la condition est vraie, prix $5$ €.\nb) $12 < 12$ est faux et $12 > 64$ est faux, prix $9$ €.\nc) $64 < 12$ est faux et $64 > 64$ est faux, prix $9$ €.\nd) $65 > 64$ est vrai, prix $5$ €.\nRéponse : a) $5$ € ; b) $9$ € ; c) $9$ € ; d) $5$ €.\ne) Il faut les deux à la fois, donc « et ». $12$ inclus, c'est « plus que $11$ » ; $17$ inclus, c'est « moins que $18$ ». Réponse : « a > 11 et a < 18 ».\n⛔ Le piège : écrire « a > 12 et a < 17 ». Les deux bornes, $12$ et $17$, seraient exclues.",
           schema: trace(["âge", "a < 12", "a > 64", "prix (€)"], [[8, "vrai", "faux", 5], [12, "faux", "faux", 9], [64, "faux", "faux", 9], [65, "faux", "vrai", 5]]),
           micros: ["algo_condition_complexe"],
         },
         {
           enonce:
-            "a) Quel résultat donne ce programme avec $5$ ? Avec $-3$ ?\nb) Écris le résultat en fonction de $x$, puis développe-le.\nc) Quels nombres donnent $0$ ? Lesquels donnent $16$ ?",
+            "a) Quel résultat donne ce programme avec $5$ ?\nb) Quel résultat donne ce programme avec $-3$ ?\nc) Écris le résultat en fonction de $x$.\nd) Développe l'expression obtenue.\ne) Quels nombres donnent $0$ ?\nf) Quels nombres donnent $16$ ?",
           reponses: [
-            { question: "a) 5", attendu: "16" },
-            { question: "a) -3", attendu: "0" },
-            { question: "b)", attendu: ["x^2-9", "-9+x^2"], exact: true },
-            { question: "c) 0", attendu: "3 ; -3" },
-            { question: "c) 16", attendu: "5 ; -5" },
+            { question: "a)", attendu: "16" },
+            { question: "b)", attendu: "0" },
+            { question: "d)", attendu: ["x^2-9", "-9+x^2"], exact: true },
+            { question: "e)", attendu: "3 ; -3" },
+            { question: "f)", attendu: "5 ; -5" },
           ],
           figure: programme(["demander 'Nombre ?'", "mettre x à réponse", "mettre a à x - 3", "mettre b à x + 3", "mettre r à a * b", "dire r"]),
           correction:
-            "a) Avec $5$ : a vaut $2$, b vaut $8$, r vaut $2 \\times 8 = 16$. Avec $-3$ : a vaut $-6$, b vaut $0$, r vaut $0$. Réponse : $16$ et $0$.\nb) Le programme multiplie $x - 3$ par $x + 3$ : $(x - 3)(x + 3) = x^2 - 9$.\nc) $x^2 - 9 = 0$ donne $x^2 = 9$ : Réponse : $3$ et $-3$ donnent $0$.\n$x^2 - 9 = 16$ donne $x^2 = 25$ : Réponse : $5$ et $-5$ donnent $16$.\n⛔ Le piège : oublier la solution négative. $(-5)^2 = 25$, comme $5^2$.",
+            "a) Avec $5$ : a vaut $2$, b vaut $8$, r vaut $2 \\times 8 = 16$. Réponse : $16$.\nb) Avec $-3$ : a vaut $-6$, b vaut $0$, r vaut $0$. Réponse : $0$.\nc) Le programme multiplie $x - 3$ par $x + 3$. Réponse : $(x - 3)(x + 3)$.\nd) $(x - 3)(x + 3) = x^2 - 9$.\ne) $x^2 - 9 = 0$ donne $x^2 = 9$ : Réponse : $3$ et $-3$ donnent $0$.\nf) $x^2 - 9 = 16$ donne $x^2 = 25$ : Réponse : $5$ et $-5$ donnent $16$.\n⛔ Le piège : oublier la solution négative. $(-5)^2 = 25$, comme $5^2$.",
           schema: trace(["x", "a", "b", "r"], [[5, 2, 8, 16], ["−3", "−6", 0, 0]]),
           micros: ["algo_programme_calcul", "algo_generaliser"],
         },
@@ -344,28 +344,28 @@ export const exercicesAlgorithmique3e: FicheExercicesData = {
         {
           titre: "Le plan d'entraînement",
           enonce:
-            "Une coureuse prépare un trail : $3$ km la première semaine, puis $2$ km de plus chaque semaine. Le programme cherche la semaine où son total dépasse $100$ km.\na) Que dit le lutin ?\nb) Pourquoi la boucle ne s'arrête-t-elle pas à la semaine $9$ ?\nc) Montre que le total après $n$ semaines vaut $n(n + 2)$ km, sur les semaines $1$ à $4$, puis contrôle avec la semaine $10$.",
+            "Une coureuse prépare un trail : $3$ km la première semaine, puis $2$ km de plus chaque semaine. Le programme cherche la semaine où son total dépasse $100$ km.\na) Que dit le lutin ?\nb) Pourquoi la boucle ne s'arrête-t-elle pas à la semaine $9$ ?\nc) Montre que le total après $n$ semaines vaut $n(n + 2)$ km, sur les semaines $1$ à $4$.\nd) Contrôle cette formule avec la semaine $10$.",
           reponses: [
             { question: "a)", attendu: "10" },
           ],
           figure: programme(["mettre d à 3", "mettre total à 0", "mettre sem à 0", "répéter jusqu'à total > 100", "  ajouter 1 à sem", "  ajouter d à total", "  ajouter 2 à d", "dire sem"]),
           correction:
-            "a) Je suis la boucle tour par tour : les totaux sont $3$, $8$, $15$, $24$, $35$, $48$, $63$, $80$, $99$, $120$.\nLe total dépasse $100$ pour la première fois à la semaine $10$. Réponse : le lutin dit $10$.\nb) Après la semaine $9$, le total vaut $99$ : « total > 100 » est fausse, la boucle continue.\nc) Semaine $1$ : $1 \\times 3 = 3$. Semaine $2$ : $2 \\times 4 = 8$. Semaine $3$ : $3 \\times 5 = 15$. Semaine $4$ : $4 \\times 6 = 24$. Ce sont bien les totaux du tableau.\nContrôle : $10 \\times 12 = 120$. Réponse : après $10$ semaines, elle a couru $120$ km.\n⛔ Le piège : mettre « ajouter 2 à d » AVANT « ajouter d à total ». La première semaine compterait $5$ km au lieu de $3$.",
+            "a) Je suis la boucle tour par tour : les totaux sont $3$, $8$, $15$, $24$, $35$, $48$, $63$, $80$, $99$, $120$.\nLe total dépasse $100$ pour la première fois à la semaine $10$. Réponse : le lutin dit $10$.\nb) Après la semaine $9$, le total vaut $99$ : « total > 100 » est fausse, la boucle continue.\nc) Semaine $1$ : $1 \\times 3 = 3$. Semaine $2$ : $2 \\times 4 = 8$. Semaine $3$ : $3 \\times 5 = 15$. Semaine $4$ : $4 \\times 6 = 24$. Ce sont bien les totaux du tableau.\nd) Contrôle : $10 \\times 12 = 120$. Réponse : après $10$ semaines, elle a couru $120$ km.\n⛔ Le piège : mettre « ajouter 2 à d » AVANT « ajouter d à total ». La première semaine compterait $5$ km au lieu de $3$.",
           schema: trace(["sem", "total"], [[1, 3], [2, 8], [3, 15], [4, 24], [5, 35], [6, 48], [7, 63], [8, 80], [9, 99], [10, 120]]),
           micros: ["algo_variable_boucle", "algo_generaliser", "algo_defi"],
         },
         {
           titre: "Le nombre secret",
           enonce:
-            "Dans ce jeu, le lutin cache un nombre entier entre $1$ et $100$ (ici $37$) et répond à chaque essai.\na) Un joueur propose $50$, puis $25$, puis $37$. Que dit le lutin à chaque fois ? Que dit-il à la fin ?\nb) Un joueur propose toujours le milieu des nombres encore possibles. Montre que $7$ essais lui suffisent toujours.",
+            "Dans ce jeu, le lutin cache un nombre entier entre $1$ et $100$ (ici $37$) et répond à chaque essai. Un joueur propose $50$, puis $25$, puis $37$.\na) Que dit le lutin après l'essai $50$ ?\nb) Que dit le lutin après l'essai $25$ ?\nc) Que dit le lutin à la fin ?\nd) Un joueur propose toujours le milieu des nombres encore possibles. Montre que $7$ essais lui suffisent toujours.",
           reponses: [
-            { question: "a) 50", attendu: ["plus petit"] },
-            { question: "a) 25", attendu: ["plus grand"] },
-            { question: "a) fin", attendu: "3" },
+            { question: "a)", attendu: ["plus petit"] },
+            { question: "b)", attendu: ["plus grand"] },
+            { question: "c)", attendu: "3" },
           ],
           figure: programme(["mettre n à 37", "mettre essais à 0", "répéter jusqu'à réponse = n", "  demander 'Ton nombre ?'", "  ajouter 1 à essais", "  si réponse < n alors", "    dire 'plus grand'", "  sinon", "    si réponse > n alors", "      dire 'plus petit'", "dire essais"]),
           correction:
-            "a) $50$ : $50 < 37$ est faux, mais $50 > 37$ est vrai. Le lutin dit « plus petit ».\n$25$ : $25 < 37$ est vrai. Le lutin dit « plus grand ».\n$37$ : aucune des deux conditions n'est vraie, il ne dit rien ; « réponse = n » devient vraie, la boucle s'arrête.\nRéponse : « plus petit », « plus grand », puis $3$ (le nombre d'essais).\nb) Chaque essai raté garde au plus la moitié des nombres possibles : $100$, puis au plus $50$, $25$, $12$, $6$, $3$, $1$.\nAprès $6$ essais ratés, il ne reste qu'un nombre possible : le septième essai est le bon.\nRéponse : $7$ essais suffisent toujours.\n⭐ $6$ ne suffisent pas toujours : $6$ essais ne départagent que $2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 64$ cas, moins que $100$.\n⛔ Le piège : lire « plus grand » comme « ton essai est trop grand ». C'est le SECRET qui est plus grand que l'essai : il faut monter.",
+            "a) $50$ : $50 < 37$ est faux, mais $50 > 37$ est vrai. Le lutin dit « plus petit ».\nb) $25$ : $25 < 37$ est vrai. Le lutin dit « plus grand ».\nc) $37$ : aucune des deux conditions n'est vraie, il ne dit rien ; « réponse = n » devient vraie, la boucle s'arrête, et le lutin dit le nombre d'essais.\nRéponse : a) « plus petit » ; b) « plus grand » ; c) $3$ (le nombre d'essais).\nd) Chaque essai raté garde au plus la moitié des nombres possibles : $100$, puis au plus $50$, $25$, $12$, $6$, $3$, $1$.\nAprès $6$ essais ratés, il ne reste qu'un nombre possible : le septième essai est le bon.\nRéponse : $7$ essais suffisent toujours.\n⭐ $6$ ne suffisent pas toujours : $6$ essais ne départagent que $2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 64$ cas, moins que $100$.\n⛔ Le piège : lire « plus grand » comme « ton essai est trop grand ». C'est le SECRET qui est plus grand que l'essai : il faut monter.",
           schema: trace(["essai", "réponse", "le lutin dit"], [[1, 50, "plus petit"], [2, 25, "plus grand"], [3, 37, "3"]]),
           micros: ["algo_condition_complexe", "algo_variable_boucle", "algo_defi"],
         },

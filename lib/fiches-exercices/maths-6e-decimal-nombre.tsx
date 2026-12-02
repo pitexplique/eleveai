@@ -333,15 +333,16 @@ export const exercicesDecimalNombre6e: FicheExercicesData = {
           micros: ["decimal_encadrer"],
         },
         {
-          enonce: "Le grand carré est une unité. Il est coupé en $100$ petits carreaux.\na) Quelle fraction de l'unité est coloriée ?\nb) Écris ce nombre en décimal.\nc) Combien de colonnes pleines vois-tu ? Que vaut une colonne ?",
+          enonce: "Le grand carré est une unité. Il est coupé en $100$ petits carreaux.\na) Quelle fraction de l'unité est coloriée ?\nb) Écris ce nombre en décimal.\nc) Combien de colonnes pleines vois-tu ?\nd) Que vaut une colonne ?",
           reponses: [
             { question: "a)", attendu: ["62/100", "31/50"], exact: true },
             { question: "b)", attendu: ["0,62"], exact: true },
             { question: "c)", attendu: "6" },
+            { question: "d)", attendu: ["un dixième", "dixième", "0,1"] },
           ],
           figure: grille(62),
           correction:
-            "a) $62$ carreaux sur $100$ sont coloriés : $\\dfrac{62}{100}$.\nb) $62$ centièmes s'écrivent $0{,}62$.\nc) Je vois $6$ colonnes pleines. Une colonne fait $10$ carreaux : c'est un dixième.\nDonc $0{,}62$, c'est $6$ dixièmes et $2$ centièmes.\n⛔ Le piège : écrire $62$ ou $6{,}2$. Le carré entier vaut $1$. La partie coloriée est plus petite que $1$.\nRéponse : a) $\\dfrac{62}{100}$ ; b) $0{,}62$ ; c) $6$ colonnes, une colonne vaut un dixième.",
+            "a) $62$ carreaux sur $100$ sont coloriés : $\\dfrac{62}{100}$.\nb) $62$ centièmes s'écrivent $0{,}62$.\nc) Je vois $6$ colonnes pleines.\nd) Une colonne fait $10$ carreaux : c'est un dixième.\nDonc $0{,}62$, c'est $6$ dixièmes et $2$ centièmes.\n⛔ Le piège : écrire $62$ ou $6{,}2$. Le carré entier vaut $1$. La partie coloriée est plus petite que $1$.\nRéponse : a) $\\dfrac{62}{100}$ ; b) $0{,}62$ ; c) $6$ colonnes ; d) une colonne vaut un dixième.",
           micros: ["decimal_lire_ecrire", "decimal_rang"],
         },
         {
@@ -444,29 +445,30 @@ export const exercicesDecimalNombre6e: FicheExercicesData = {
           micros: ["decimal_comparer", "decimal_arrondir"],
         },
         {
-          enonce: "Le compteur d'un vélo affiche $17{,}35$ km.\na) Quelle est la partie entière ? La partie décimale ?\nb) Quel est le chiffre des dixièmes ? Celui des centièmes ?\nc) Écris ce nombre avec une fraction de dénominateur $100$.\nd) Décompose-le : unités, dixièmes, centièmes.",
+          enonce: "Le compteur d'un vélo affiche $17{,}35$ km.\na) Quelle est la partie entière de ce nombre ?\nb) Quelle est la partie décimale de ce nombre ?\nc) Quel est le chiffre des dixièmes ?\nd) Quel est le chiffre des centièmes ?\ne) Écris ce nombre avec une fraction de dénominateur $100$.\nf) Décompose-le : unités, dixièmes, centièmes.",
           reponses: [
-            { question: "a) ent.", attendu: "17" },
-            { question: "a) déc.", attendu: "0,35" },
-            { question: "b) dix.", attendu: "3" },
-            { question: "b) cent.", attendu: "5" },
-            { question: "c)", attendu: ["1735/100"], exact: true },
+            { question: "a)", attendu: "17" },
+            { question: "b)", attendu: "0,35" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "5" },
+            { question: "e)", attendu: ["1735/100"], exact: true },
           ],
           correction:
-            "a) La partie entière est $17$. La partie décimale vaut $35$ centièmes, soit $0{,}35$.\nb) Le chiffre des dixièmes est $3$. Celui des centièmes est $5$.\nc) $17{,}35$, c'est $1\\,735$ centièmes : $\\dfrac{1\\,735}{100}$.\nd) $17{,}35 = 17 + \\dfrac{3}{10} + \\dfrac{5}{100}$.\n⛔ Le piège du a) : dire que la partie décimale est $35$. Ce sont $35$ CENTIÈMES : $0{,}35$.\n⭐ Sur la demi-droite, $17{,}35$ est entre $17$ et $18$ : sa partie entière est $17$.\nRéponse : a) $17$ et $0{,}35$ ; b) $3$ et $5$ ; c) $\\dfrac{1\\,735}{100}$ ; d) $17 + \\dfrac{3}{10} + \\dfrac{5}{100}$.",
+            "a) La partie entière est $17$.\nb) La partie décimale vaut $35$ centièmes, soit $0{,}35$.\nc) Le chiffre des dixièmes est $3$.\nd) Le chiffre des centièmes est $5$.\ne) $17{,}35$, c'est $1\\,735$ centièmes : $\\dfrac{1\\,735}{100}$.\nf) $17{,}35 = 17 + \\dfrac{3}{10} + \\dfrac{5}{100}$.\n⛔ Le piège du b) : dire que la partie décimale est $35$. Ce sont $35$ CENTIÈMES : $0{,}35$.\n⭐ Sur la demi-droite, $17{,}35$ est entre $17$ et $18$ : sa partie entière est $17$.\nRéponse : a) $17$ ; b) $0{,}35$ ; c) $3$ ; d) $5$ ; e) $\\dfrac{1\\,735}{100}$ ; f) $17 + \\dfrac{3}{10} + \\dfrac{5}{100}$.",
           schema: ecranSeulement(demiDroite(17, 18, 0.05, [{ value: 17.35, label: "17,35 km" }], { nombres: 0.5 })),
           micros: ["decimal_lire_ecrire", "decimal_rang"],
         },
         {
-          enonce: "a) Encadre $8{,}63$ au dixième : entre deux nombres à un chiffre après la virgule.\nb) Duquel des deux est-il le plus proche ? Donne son arrondi au dixième.\nc) Même travail pour $0{,}952$ : encadre-le au dixième, puis arrondis-le au dixième.",
+          enonce: "a) Encadre $8{,}63$ au dixième : entre deux nombres à un chiffre après la virgule.\nb) Duquel des deux est-il le plus proche ?\nc) Donne l'arrondi de $8{,}63$ au dixième.\nd) Encadre $0{,}952$ au dixième.\ne) Arrondis $0{,}952$ au dixième.",
           reponses: [
             { question: "a)", attendu: "8,6 ; 8,7" },
             { question: "b)", attendu: "8,6" },
-            { question: "c) enc.", attendu: "0,9 ; 1" },
-            { question: "c) arr.", attendu: "1" },
+            { question: "c)", attendu: "8,6" },
+            { question: "d)", attendu: "0,9 ; 1" },
+            { question: "e)", attendu: "1" },
           ],
           correction:
-            "a) $8{,}63$ est entre $8{,}6$ et $8{,}7$ : $8{,}6 < 8{,}63 < 8{,}7$.\nb) Le milieu est $8{,}65$. $8{,}63$ est avant le milieu : il est plus près de $8{,}6$.\nSon arrondi au dixième est $8{,}6$.\nc) $0{,}952$ est entre $0{,}9$ et $1$ : $0{,}9 < 0{,}952 < 1$.\nLe chiffre des centièmes est $5$ : je monte. L'arrondi au dixième est $1{,}0$.\n⛔ Le piège du c) : écrire $0{,}10$ après $0{,}9$. Dix dixièmes font $1$.\nRéponse : a) $8{,}6 < 8{,}63 < 8{,}7$ ; b) $8{,}6$ ; c) $0{,}9 < 0{,}952 < 1$, arrondi $1{,}0$.",
+            "a) $8{,}63$ est entre $8{,}6$ et $8{,}7$ : $8{,}6 < 8{,}63 < 8{,}7$.\nb) Le milieu est $8{,}65$. $8{,}63$ est avant le milieu : il est plus près de $8{,}6$.\nc) Son arrondi au dixième est $8{,}6$.\nd) $0{,}952$ est entre $0{,}9$ et $1$ : $0{,}9 < 0{,}952 < 1$.\ne) Le chiffre des centièmes est $5$ : je monte. L'arrondi au dixième est $1{,}0$.\n⛔ Le piège du d) : écrire $0{,}10$ après $0{,}9$. Dix dixièmes font $1$.\nRéponse : a) $8{,}6 < 8{,}63 < 8{,}7$ ; b) $8{,}6$ ; c) $8{,}6$ ; d) $0{,}9 < 0{,}952 < 1$ ; e) $1{,}0$.",
           schema: ecranSeulement(
             demiDroite(8.6, 8.7, 0.01, [
               { value: 8.63, label: "8,63" },

@@ -494,15 +494,15 @@ export const exercicesReperage4e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Sur la droite graduée ci-dessous, seules les graduations $0$ et $3$ sont chiffrées.\na) Quelle est l'abscisse du point $K$ ? Celle du point $L$ ?\nb) Quelle est la distance $KL$ ?",
+          enonce: "Sur la droite graduée ci-dessous, seules les graduations $0$ et $3$ sont chiffrées.\na) Quelle est l'abscisse du point $K$ ?\nb) Quelle est l'abscisse du point $L$ ?\nc) Quelle est la distance $KL$ ?",
           reponses: [
-            { question: "a) K", attendu: "-9" },
-            { question: "a) L", attendu: "12" },
-            { question: "b)", attendu: "21" },
+            { question: "a)", attendu: "-9" },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: "21" },
           ],
           figure: graduee({ min: -12, max: 15, pas: 3, lus: [0, 3], points: [{ v: -9, nom: "K" }, { v: 12, nom: "L" }] }),
           correction:
-            "Je lis d'abord le pas : de $0$ à $3$, il y a une seule graduation d'écart. Chaque graduation vaut donc $3$.\na) $K$ est à gauche de l'origine, à $3$ graduations : $3 \\times 3 = 9$, et à gauche le signe est moins. L'abscisse de $K$ est $-9$.\n$L$ est à droite, à $4$ graduations : $4 \\times 3 = 12$. L'abscisse de $L$ est $12$.\nb) Je soustrais la plus petite abscisse à la plus grande : $KL = 12 - (-9) = 12 + 9 = 21$.\n⭐ Contrôle sur le dessin : de $K$ à $L$, il y a $7$ graduations de $3$, et $7 \\times 3 = 21$.\n⛔ Le piège : compter les graduations sans multiplier par le pas, et répondre $-3$ et $4$. Ici, une graduation vaut $3$, pas $1$.\nRéponse : $K$ a pour abscisse $-9$, $L$ a pour abscisse $12$, et $KL = 21$.",
+            "Je lis d'abord le pas : de $0$ à $3$, il y a une seule graduation d'écart. Chaque graduation vaut donc $3$.\na) $K$ est à gauche de l'origine, à $3$ graduations : $3 \\times 3 = 9$, et à gauche le signe est moins. L'abscisse de $K$ est $-9$.\nb) $L$ est à droite, à $4$ graduations : $4 \\times 3 = 12$. L'abscisse de $L$ est $12$.\nc) Je soustrais la plus petite abscisse à la plus grande : $KL = 12 - (-9) = 12 + 9 = 21$.\n⭐ Contrôle sur le dessin : de $K$ à $L$, il y a $7$ graduations de $3$, et $7 \\times 3 = 21$.\n⛔ Le piège : compter les graduations sans multiplier par le pas, et répondre $-3$ et $4$. Ici, une graduation vaut $3$, pas $1$.\nRéponse : a) $K$ a pour abscisse $-9$ ; b) $L$ a pour abscisse $12$ ; c) $KL = 21$.",
           schema: graduee({ min: -12, max: 15, pas: 3, lus: [-9, 0, 3, 12], points: [{ v: -9, nom: "K" }, { v: 12, nom: "L" }] }, "7 graduations de 3 entre K et L"),
           micros: ["abscisse_lire"],
         },
@@ -581,26 +581,27 @@ export const exercicesReperage4e: FicheExercicesData = {
           micros: ["repere_plan"],
         },
         {
-          enonce: "$ABCDEFGH$ est un pavé droit avec $AB = 6$, $AD = 2$ et $AE = 3$. Le repère a pour origine $A$ ; ses axes sont portés par $[AB]$, $[AD]$ et $[AE]$.\na) Quel sommet a pour coordonnées $(6\\,;\\,2\\,;\\,0)$ ? Et $(0\\,;\\,2\\,;\\,3)$ ?\nb) Donner les coordonnées de $F$.\nc) Combien de coordonnées nulles a le sommet $B$ ? Où est-il ?",
+          enonce: "$ABCDEFGH$ est un pavé droit avec $AB = 6$, $AD = 2$ et $AE = 3$. Le repère a pour origine $A$ ; ses axes sont portés par $[AB]$, $[AD]$ et $[AE]$.\na) Quel sommet a pour coordonnées $(6\\,;\\,2\\,;\\,0)$ ?\nb) Quel sommet a pour coordonnées $(0\\,;\\,2\\,;\\,3)$ ?\nc) Donner les coordonnées de $F$.\nd) Combien de coordonnées nulles a le sommet $B$ ?\ne) Sur quel axe se trouve le sommet $B$ ?",
           reponses: [
-            { question: "a) 1er", attendu: "C" },
-            { question: "a) 2e", attendu: "H" },
-            { question: "b) F", attendu: "(6 ; 0 ; 3)" },
-            { question: "c)", attendu: "2" },
+            { question: "a)", attendu: "C" },
+            { question: "b)", attendu: "H" },
+            { question: "c)", attendu: "(6 ; 0 ; 3)" },
+            { question: "d)", attendu: "2" },
+            { question: "e)", attendu: ["abscisses", "axe des abscisses", "l'axe des abscisses"] },
           ],
           correction:
-            "Je lis les trois nombres dans l'ordre : d'abord le long de $[AB]$, puis le long de $[AD]$ (vers le fond), enfin vers le haut, le long de $[AE]$.\na) $(6\\,;\\,2\\,;\\,0)$ : j'avance de $6$, tout $[AB]$, puis de $2$, toute la profondeur, sans monter. C'est le sommet $C$, au sol, derrière à droite.\n$(0\\,;\\,2\\,;\\,3)$ : je n'avance pas, je vais au fond de $2$, je monte de $3$. C'est le sommet $H$, en haut, derrière à gauche.\nb) $F$ est juste au-dessus de $B$ : $6$, puis $0$, puis $3$. Donc $F(6\\,;\\,0\\,;\\,3)$.\nc) $B(6\\,;\\,0\\,;\\,0)$ a deux coordonnées nulles : il est sur un axe, celui des abscisses.\n⛔ Le piège : lire $(0\\,;\\,2\\,;\\,3)$ dans le désordre, et chercher un point à $3$ de profondeur. Le pavé n'a que $2$ de profondeur : ce point serait dehors.\nRéponse : $C$ et $H$ ; $F(6\\,;\\,0\\,;\\,3)$ ; deux, $B$ est sur l'axe des abscisses.",
+            "Je lis les trois nombres dans l'ordre : d'abord le long de $[AB]$, puis le long de $[AD]$ (vers le fond), enfin vers le haut, le long de $[AE]$.\na) $(6\\,;\\,2\\,;\\,0)$ : j'avance de $6$, tout $[AB]$, puis de $2$, toute la profondeur, sans monter. C'est le sommet $C$, au sol, derrière à droite.\nb) $(0\\,;\\,2\\,;\\,3)$ : je n'avance pas, je vais au fond de $2$, je monte de $3$. C'est le sommet $H$, en haut, derrière à gauche.\nc) $F$ est juste au-dessus de $B$ : $6$, puis $0$, puis $3$. Donc $F(6\\,;\\,0\\,;\\,3)$.\nd) $B(6\\,;\\,0\\,;\\,0)$ a deux coordonnées nulles.\ne) Il est sur un axe, celui des abscisses.\n⛔ Le piège : lire $(0\\,;\\,2\\,;\\,3)$ dans le désordre, et chercher un point à $3$ de profondeur. Le pavé n'a que $2$ de profondeur : ce point serait dehors.\nRéponse : a) $C$ ; b) $H$ ; c) $F(6\\,;\\,0\\,;\\,3)$ ; d) deux ; e) $B$ est sur l'axe des abscisses.",
           schema: pave(6, 2, 3, ["AD", "CD", "DH"], { noms: true, axes: true }),
           micros: ["repere_espace"],
         },
         {
-          enonce: "a) Rio de Janeiro a pour coordonnées géographiques (23° S ; 43° O). Est-elle au nord ou au sud de l'équateur ? À l'est ou à l'ouest du méridien de Greenwich ?\nb) Parmi ces écritures, lesquelles ne désignent AUCUN lieu sur la Terre : (95° N ; 20° E), (40° S ; 170° O), (10° N ; 200° E), (0° ; 180°) ?",
+          enonce: "a) Rio de Janeiro a pour coordonnées géographiques (23° S ; 43° O). Est-elle au nord ou au sud de l'équateur ?\nb) Rio est-elle à l'est ou à l'ouest du méridien de Greenwich ?\nc) Parmi ces écritures, lesquelles ne désignent AUCUN lieu sur la Terre : (95° N ; 20° E), (40° S ; 170° O), (10° N ; 200° E), (0° ; 180°) ?",
           reponses: [
-            { question: "a) N/S", attendu: ["sud", "au sud"] },
-            { question: "a) E/O", attendu: ["ouest", "à l'ouest"] },
+            { question: "a)", attendu: ["sud", "au sud"] },
+            { question: "b)", attendu: ["ouest", "à l'ouest"] },
           ],
           correction:
-            "Le premier nombre est la LATITUDE, l'écart à l'équateur ; le second est la LONGITUDE, l'écart au méridien de Greenwich.\na) 23° S : Rio est au sud de l'équateur, dans l'hémisphère Sud. 43° O : elle est à l'ouest de Greenwich. Sur le dessin, les 23° sont un ANGLE mesuré au centre de la Terre, vers le Sud.\nb) Une latitude va de 0° à 90°, pas plus : au pôle, on ne peut pas aller plus au nord. (95° N ; 20° E) est impossible.\nUne longitude va de 0° à 180°, vers l'Est ou vers l'Ouest : 200° E est impossible (au-delà de 180°, on revient de l'autre côté, vers l'Ouest). (10° N ; 200° E) est impossible.\n(40° S ; 170° O) existe : c'est en plein océan Pacifique, à l'est de la Nouvelle-Zélande. (0° ; 180°) aussi : sur l'équateur, sur le méridien opposé à celui de Greenwich.\n⛔ Le piège : accepter 95° pour une latitude parce qu'une longitude peut dépasser 90°. La latitude s'arrête à 90° (le pôle), la longitude à 180°.\nRéponse : Rio est au sud de l'équateur et à l'ouest de Greenwich ; (95° N ; 20° E) et (10° N ; 200° E) sont impossibles.",
+            "Le premier nombre est la LATITUDE, l'écart à l'équateur ; le second est la LONGITUDE, l'écart au méridien de Greenwich.\na) 23° S : Rio est au sud de l'équateur, dans l'hémisphère Sud. Sur le dessin, les 23° sont un ANGLE mesuré au centre de la Terre, vers le Sud.\nb) 43° O : elle est à l'ouest de Greenwich.\nc) Une latitude va de 0° à 90°, pas plus : au pôle, on ne peut pas aller plus au nord. (95° N ; 20° E) est impossible.\nUne longitude va de 0° à 180°, vers l'Est ou vers l'Ouest : 200° E est impossible (au-delà de 180°, on revient de l'autre côté, vers l'Ouest). (10° N ; 200° E) est impossible.\n(40° S ; 170° O) existe : c'est en plein océan Pacifique, à l'est de la Nouvelle-Zélande. (0° ; 180°) aussi : sur l'équateur, sur le méridien opposé à celui de Greenwich.\n⛔ Le piège : accepter 95° pour une latitude parce qu'une longitude peut dépasser 90°. La latitude s'arrête à 90° (le pôle), la longitude à 180°.\nRéponse : a) Rio est au sud de l'équateur ; b) à l'ouest de Greenwich ; c) (95° N ; 20° E) et (10° N ; 200° E) sont impossibles.",
           schema: globe({ centre: -40, paralleles: [0], meridiens: [0], villes: [{ nom: "Rio", lat: -23, lon: -43, angle: true }] }, "en orange l'équateur, en vert le méridien de Greenwich"),
           micros: ["repere_terre"],
         },
@@ -620,18 +621,18 @@ export const exercicesReperage4e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "a) Sur la droite graduée ci-dessous, chaque unité est partagée en $5$ parts. Combien vaut une part ? Lire les abscisses de $A$, $B$ et $C$ en écriture décimale.\nb) Calculer la distance $AC$.\nc) Calculer l'abscisse du milieu $M$ de $[AC]$.",
+          enonce: "a) Sur la droite graduée ci-dessous, chaque unité est partagée en $5$ parts. Combien vaut une part ?\nb) Lire les abscisses de $A$, $B$ et $C$ en écriture décimale.\nc) Calculer la distance $AC$.\nd) Calculer l'abscisse du milieu $M$ de $[AC]$.",
           reponses: [
-            { question: "a) part", attendu: "0,2" },
-            { question: "a) A", attendu: "-0,6" },
-            { question: "a) B", attendu: "0,8" },
-            { question: "a) C", attendu: "1,4" },
-            { question: "b)", attendu: "2" },
-            { question: "c)", attendu: "0,4" },
+            { question: "a)", attendu: "0,2" },
+            { question: "b) A", attendu: "-0,6" },
+            { question: "b) B", attendu: "0,8" },
+            { question: "b) C", attendu: "1,4" },
+            { question: "c)", attendu: "2" },
+            { question: "d)", attendu: "0,4" },
           ],
           figure: graduee({ min: -1, max: 2, pas: 1, sous: 5, points: [{ v: -0.6, nom: "A" }, { v: 0.8, nom: "B" }, { v: 1.4, nom: "C" }] }),
           correction:
-            "a) Une unité partagée en $5$ : une part vaut $1 \\div 5 = 0{,}2$.\n$A$ est à $3$ parts à gauche de $0$ : $3 \\times 0{,}2 = 0{,}6$, donc son abscisse est $-0{,}6$.\n$B$ est à $4$ parts à droite : $4 \\times 0{,}2 = 0{,}8$.\n$C$ est à $2$ parts après $1$ : $1 + 2 \\times 0{,}2 = 1{,}4$.\nb) $AC = 1{,}4 - (-0{,}6) = 1{,}4 + 0{,}6 = 2$.\nc) Le milieu est à égale distance des deux bouts : son abscisse est la MOYENNE, $\\dfrac{-0{,}6 + 1{,}4}{2} = \\dfrac{0{,}8}{2} = 0{,}4$.\n⭐ Contrôle : de $A$ à $M$, $0{,}4 - (-0{,}6) = 1$ ; de $M$ à $C$, $1{,}4 - 0{,}4 = 1$. La moitié de $2$ de chaque côté.\n⛔ Le piège : lire chaque part comme un dixième, par habitude, et écrire $-0{,}3$ pour $A$. Ici l'unité a $5$ parts, pas $10$ : une part vaut $0{,}2$.\nRéponse : $A$, $B$ et $C$ ont pour abscisses $-0{,}6$, $0{,}8$ et $1{,}4$ ; $AC = 2$ ; $M$ a pour abscisse $0{,}4$.",
+            "a) Une unité partagée en $5$ : une part vaut $1 \\div 5 = 0{,}2$.\nb) $A$ est à $3$ parts à gauche de $0$ : $3 \\times 0{,}2 = 0{,}6$, donc son abscisse est $-0{,}6$.\n$B$ est à $4$ parts à droite : $4 \\times 0{,}2 = 0{,}8$.\n$C$ est à $2$ parts après $1$ : $1 + 2 \\times 0{,}2 = 1{,}4$.\nc) $AC = 1{,}4 - (-0{,}6) = 1{,}4 + 0{,}6 = 2$.\nd) Le milieu est à égale distance des deux bouts : son abscisse est la MOYENNE, $\\dfrac{-0{,}6 + 1{,}4}{2} = \\dfrac{0{,}8}{2} = 0{,}4$.\n⭐ Contrôle : de $A$ à $M$, $0{,}4 - (-0{,}6) = 1$ ; de $M$ à $C$, $1{,}4 - 0{,}4 = 1$. La moitié de $2$ de chaque côté.\n⛔ Le piège : lire chaque part comme un dixième, par habitude, et écrire $-0{,}3$ pour $A$. Ici l'unité a $5$ parts, pas $10$ : une part vaut $0{,}2$.\nRéponse : $A$, $B$ et $C$ ont pour abscisses $-0{,}6$, $0{,}8$ et $1{,}4$ ; $AC = 2$ ; $M$ a pour abscisse $0{,}4$.",
           schema: graduee({ min: -1, max: 2, pas: 1, sous: 5, points: [{ v: -0.6, nom: "A", texte: "A −0,6" }, { v: 0.8, nom: "B", texte: "B 0,8" }, { v: 1.4, nom: "C", texte: "C 1,4" }, { v: 0.4, nom: "M", texte: "M 0,4", couleur: ORANGE }] }, "une part vaut 0,2 ; M en orange"),
           micros: ["abscisse_lire", "repere_defi"],
         },
@@ -704,15 +705,15 @@ export const exercicesReperage4e: FicheExercicesData = {
           micros: ["repere_espace", "repere_defi"],
         },
         {
-          enonce: "New York a pour coordonnées géographiques (41° N ; 74° O), Naples (41° N ; 14° E) et Lima (12° S ; 77° O).\na) Que remarque-t-on sur les latitudes de New York et de Naples ?\nb) Laquelle de ces deux villes est la plus à l'est ?\nc) Quel écart de longitude sépare New York de Naples ?\nd) Lima est-elle au nord ou au sud de New York ? Quel écart de latitude les sépare ?",
+          enonce: "New York a pour coordonnées géographiques (41° N ; 74° O), Naples (41° N ; 14° E) et Lima (12° S ; 77° O).\na) Que remarque-t-on sur les latitudes de New York et de Naples ?\nb) Laquelle de ces deux villes est la plus à l'est ?\nc) Quel écart de longitude sépare New York de Naples ?\nd) Lima est-elle au nord ou au sud de New York ?\ne) Quel écart de latitude sépare Lima de New York ?",
           reponses: [
             { question: "b)", attendu: ["Naples"] },
             { question: "c)", attendu: "88" },
-            { question: "d) N/S", attendu: ["sud", "au sud"] },
-            { question: "d) écart", attendu: "53" },
+            { question: "d)", attendu: ["sud", "au sud"] },
+            { question: "e)", attendu: "53" },
           ],
           correction:
-            "a) Même latitude, 41° N : New York et Naples sont sur le même PARALLÈLE (en violet), à la même distance de l'équateur.\nb) Naples est à l'est de Greenwich (E), New York à l'ouest (O) : Naples est la plus à l'est.\nc) De New York jusqu'à Greenwich, il y a 74° ; de Greenwich jusqu'à Naples, 14° de plus, de l'autre côté. L'écart est $74 + 14 = 88$ degrés.\nd) Lima est au sud de l'équateur (S), New York au nord (N) : Lima est au sud de New York. De part et d'autre de l'équateur, j'additionne : $41 + 12 = 53$ degrés.\n⛔ Le piège au c) : calculer $74 - 14 = 60$, comme si les deux villes étaient du même côté de Greenwich. L'une est à l'Ouest, l'autre à l'Est : j'additionne.\nRéponse : le même parallèle ; Naples ; 88° de longitude ; Lima est au sud, à 53° de latitude de New York.",
+            "a) Même latitude, 41° N : New York et Naples sont sur le même PARALLÈLE (en violet), à la même distance de l'équateur.\nb) Naples est à l'est de Greenwich (E), New York à l'ouest (O) : Naples est la plus à l'est.\nc) De New York jusqu'à Greenwich, il y a 74° ; de Greenwich jusqu'à Naples, 14° de plus, de l'autre côté. L'écart est $74 + 14 = 88$ degrés.\nd) Lima est au sud de l'équateur (S), New York au nord (N) : Lima est au sud de New York.\ne) De part et d'autre de l'équateur, j'additionne : $41 + 12 = 53$ degrés.\n⛔ Le piège au c) : calculer $74 - 14 = 60$, comme si les deux villes étaient du même côté de Greenwich. L'une est à l'Ouest, l'autre à l'Est : j'additionne.\nRéponse : a) le même parallèle ; b) Naples ; c) 88° de longitude ; d) Lima est au sud de New York ; e) 53° de latitude les séparent.",
           schema: planisphere(
             [
               { nom: "Y", lat: 41, lon: -74 },
@@ -781,14 +782,14 @@ export const exercicesReperage4e: FicheExercicesData = {
       exercices: [
         {
           titre: "La course d'orientation",
-          enonce: "Sur la carte d'une course d'orientation, on a tracé un repère : l'axe des abscisses vers l'est, l'axe des ordonnées vers le nord, un carreau pour $100$ m. Le départ est en $D(-5\\,;\\,-3)$. La feuille de route de Léa dit : $400$ m vers le nord, $700$ m vers l'est, $600$ m vers le nord, $300$ m vers l'ouest.\na) La balise $K$ est atteinte après les deux premiers ordres. Donner ses coordonnées, puis celles de l'arrivée $A$.\nb) Quelle distance Léa a-t-elle parcourue ?\nc) Pour rentrer au départ, Léa ne veut donner que deux ordres : un vers l'est ou l'ouest, un vers le nord ou le sud. Lesquels ?",
+          enonce: "Sur la carte d'une course d'orientation, on a tracé un repère : l'axe des abscisses vers l'est, l'axe des ordonnées vers le nord, un carreau pour $100$ m. Le départ est en $D(-5\\,;\\,-3)$. La feuille de route de Léa dit : $400$ m vers le nord, $700$ m vers l'est, $600$ m vers le nord, $300$ m vers l'ouest.\na) La balise $K$ est atteinte après les deux premiers ordres. Donner ses coordonnées.\nb) Donner les coordonnées de l'arrivée $A$.\nc) Quelle distance Léa a-t-elle parcourue ?\nd) Pour rentrer au départ, Léa ne veut donner que deux ordres : un vers l'est ou l'ouest, un vers le nord ou le sud. Lesquels ?",
           reponses: [
-            { question: "a) K", attendu: "(2 ; 1)" },
-            { question: "a) A", attendu: "(-1 ; 7)" },
-            { question: "b)", attendu: ["2 km", "2000 m"] },
+            { question: "a)", attendu: "(2 ; 1)" },
+            { question: "b)", attendu: "(-1 ; 7)" },
+            { question: "c)", attendu: ["2 km", "2000 m"] },
           ],
           correction:
-            "Un carreau vaut $100$ m : $400$ m font $4$ carreaux. Le nord est vers le HAUT de la carte, dans le sens de l'axe des ordonnées : aller au nord AJOUTE à l'ordonnée. Aller à l'est ajoute à l'abscisse, aller à l'ouest en retire.\na) Départ $D(-5\\,;\\,-3)$. $4$ carreaux au nord : $-3 + 4 = 1$, on est en $(-5\\,;\\,1)$. $7$ carreaux à l'est : $-5 + 7 = 2$. La balise est $K(2\\,;\\,1)$.\nPuis $6$ au nord : $1 + 6 = 7$, on est en $(2\\,;\\,7)$. Puis $3$ à l'ouest : $2 - 3 = -1$. L'arrivée est $A(-1\\,;\\,7)$.\nb) $400 + 700 + 600 + 300 = 2\\,000$ m, soit $2$ km.\nc) De $A(-1\\,;\\,7)$ à $D(-5\\,;\\,-3)$ : l'abscisse passe de $-1$ à $-5$, soit $4$ carreaux vers l'ouest, $400$ m. L'ordonnée passe de $7$ à $-3$, soit $7 - (-3) = 10$ carreaux vers le sud, $1\\,000$ m.\n⭐ Le retour fait $1\\,400$ m, moins que l'aller : à l'aller, Léa a fait un détour vers l'est puis est revenue vers l'ouest.\n⛔ Le piège : compter le nord vers le bas, comme les lignes d'un écran. L'arrivée tomberait sous le départ, alors que Léa n'a fait que monter vers le nord.\nRéponse : $K(2\\,;\\,1)$ et $A(-1\\,;\\,7)$ ; $2$ km ; $400$ m vers l'ouest, puis $1\\,000$ m vers le sud.",
+            "Un carreau vaut $100$ m : $400$ m font $4$ carreaux. Le nord est vers le HAUT de la carte, dans le sens de l'axe des ordonnées : aller au nord AJOUTE à l'ordonnée. Aller à l'est ajoute à l'abscisse, aller à l'ouest en retire.\na) Départ $D(-5\\,;\\,-3)$. $4$ carreaux au nord : $-3 + 4 = 1$, on est en $(-5\\,;\\,1)$. $7$ carreaux à l'est : $-5 + 7 = 2$. La balise est $K(2\\,;\\,1)$.\nb) Puis $6$ au nord : $1 + 6 = 7$, on est en $(2\\,;\\,7)$. Puis $3$ à l'ouest : $2 - 3 = -1$. L'arrivée est $A(-1\\,;\\,7)$.\nc) $400 + 700 + 600 + 300 = 2\\,000$ m, soit $2$ km.\nd) De $A(-1\\,;\\,7)$ à $D(-5\\,;\\,-3)$ : l'abscisse passe de $-1$ à $-5$, soit $4$ carreaux vers l'ouest, $400$ m. L'ordonnée passe de $7$ à $-3$, soit $7 - (-3) = 10$ carreaux vers le sud, $1\\,000$ m.\n⭐ Le retour fait $1\\,400$ m, moins que l'aller : à l'aller, Léa a fait un détour vers l'est puis est revenue vers l'ouest.\n⛔ Le piège : compter le nord vers le bas, comme les lignes d'un écran. L'arrivée tomberait sous le départ, alors que Léa n'a fait que monter vers le nord.\nRéponse : $K(2\\,;\\,1)$ et $A(-1\\,;\\,7)$ ; $2$ km ; $400$ m vers l'ouest, puis $1\\,000$ m vers le sud.",
           schema: vecteurs(
             [-7, 9],
             [
@@ -816,17 +817,17 @@ export const exercicesReperage4e: FicheExercicesData = {
         },
         {
           titre: "Le Rubik's Cube",
-          enonce: "Le Rubik's Cube, inventé en 1974 par le Hongrois Ernő Rubik, est formé de $27$ petits cubes. On repère chacun par trois nombres (colonne ; rangée ; étage) : la colonne de gauche à droite, la rangée de l'avant vers l'arrière, l'étage de bas en haut, chacun valant $1$, $2$ ou $3$.\na) Quelles sont les coordonnées du petit cube caché au cœur, qu'on ne voit jamais ?\nb) Le cube $(2\\,;\\,1\\,;\\,2)$ est au centre de la face avant. Combien de petits cubes ont exactement DEUX coordonnées égales à $2$ ? Combien de couleurs montre chacun d'eux ?\nc) Les cubes des coins n'ont aucune coordonnée égale à $2$. Combien y en a-t-il ?\nd) Les autres sont les cubes d'arête. Combien y en a-t-il ? Combien de coordonnées égales à $2$ ont-ils ?",
+          enonce: "Le Rubik's Cube, inventé en 1974 par le Hongrois Ernő Rubik, est formé de $27$ petits cubes. On repère chacun par trois nombres (colonne ; rangée ; étage) : la colonne de gauche à droite, la rangée de l'avant vers l'arrière, l'étage de bas en haut, chacun valant $1$, $2$ ou $3$.\na) Quelles sont les coordonnées du petit cube caché au cœur, qu'on ne voit jamais ?\nb) Le cube $(2\\,;\\,1\\,;\\,2)$ est au centre de la face avant. Combien de petits cubes ont exactement DEUX coordonnées égales à $2$ ?\nc) Combien de couleurs montre chacun de ces cubes ?\nd) Les cubes des coins n'ont aucune coordonnée égale à $2$. Combien y en a-t-il ?\ne) Les autres sont les cubes d'arête. Combien y en a-t-il ?\nf) Combien de coordonnées égales à $2$ a chaque cube d'arête ?",
           reponses: [
             { question: "a)", attendu: "(2 ; 2 ; 2)" },
-            { question: "b) nb", attendu: "6" },
-            { question: "b) coul.", attendu: "1" },
-            { question: "c)", attendu: "8" },
-            { question: "d) nb", attendu: "12" },
-            { question: "d) coor.", attendu: "1" },
+            { question: "b)", attendu: "6" },
+            { question: "c)", attendu: "1" },
+            { question: "d)", attendu: "8" },
+            { question: "e)", attendu: "12" },
+            { question: "f)", attendu: "1" },
           ],
           correction:
-            "La valeur $2$ veut dire « au milieu » dans une direction ; $1$ ou $3$, « au bord ».\na) Le cube du cœur est au milieu dans les trois directions : $(2\\,;\\,2\\,;\\,2)$. Il ne touche aucune face.\nb) Deux coordonnées valent $2$, la troisième vaut $1$ ou $3$. Je choisis laquelle n'est pas $2$ ($3$ choix), puis sa valeur ($2$ choix) : $3 \\times 2 = 6$ cubes, un au centre de chaque face. Chacun ne montre qu'UNE couleur (en orange sur le dessin).\nc) Chaque coordonnée vaut $1$ ou $3$ : $2 \\times 2 \\times 2 = 8$ coins. Chacun montre TROIS couleurs (en rouge, le coin $(3\\,;\\,1\\,;\\,3)$).\nd) Il reste $27 - 1 - 6 - 8 = 12$ cubes d'arête. Ils ont exactement UNE coordonnée égale à $2$, et montrent deux couleurs (en violet, le cube $(2\\,;\\,1\\,;\\,3)$).\n⭐ Contrôle : une coordonnée égale à $2$ ($3$ choix), les deux autres à $1$ ou $3$ ($2 \\times 2 = 4$ choix) : $3 \\times 4 = 12$. Et les carrés colorés : $6 \\times 1 + 12 \\times 2 + 8 \\times 3 = 54$, soit $9$ par face.\n⛔ Le piège : compter $6 \\times 9 = 54$ petits cubes. Ce sont les CARRÉS colorés qu'on compte ainsi : un cube de coin porte trois carrés, il serait compté trois fois.\nRéponse : $(2\\,;\\,2\\,;\\,2)$ ; $6$ cubes, d'une seule couleur ; $8$ coins ; $12$ cubes d'arête, avec une seule coordonnée égale à $2$.",
+            "La valeur $2$ veut dire « au milieu » dans une direction ; $1$ ou $3$, « au bord ».\na) Le cube du cœur est au milieu dans les trois directions : $(2\\,;\\,2\\,;\\,2)$. Il ne touche aucune face.\nb) Deux coordonnées valent $2$, la troisième vaut $1$ ou $3$. Je choisis laquelle n'est pas $2$ ($3$ choix), puis sa valeur ($2$ choix) : $3 \\times 2 = 6$ cubes, un au centre de chaque face.\nc) Chacun ne montre qu'UNE couleur (en orange sur le dessin).\nd) Chaque coordonnée vaut $1$ ou $3$ : $2 \\times 2 \\times 2 = 8$ coins. Chacun montre TROIS couleurs (en rouge, le coin $(3\\,;\\,1\\,;\\,3)$).\ne) Il reste $27 - 1 - 6 - 8 = 12$ cubes d'arête.\nf) Ils ont exactement UNE coordonnée égale à $2$, et montrent deux couleurs (en violet, le cube $(2\\,;\\,1\\,;\\,3)$).\n⭐ Contrôle : une coordonnée égale à $2$ ($3$ choix), les deux autres à $1$ ou $3$ ($2 \\times 2 = 4$ choix) : $3 \\times 4 = 12$. Et les carrés colorés : $6 \\times 1 + 12 \\times 2 + 8 \\times 3 = 54$, soit $9$ par face.\n⛔ Le piège : compter $6 \\times 9 = 54$ petits cubes. Ce sont les CARRÉS colorés qu'on compte ainsi : un cube de coin porte trois carrés, il serait compté trois fois.\nRéponse : a) $(2\\,;\\,2\\,;\\,2)$ ; b) $6$ cubes ; c) une seule couleur chacun ; d) $8$ coins ; e) $12$ cubes d'arête ; f) une seule coordonnée égale à $2$.",
           schema: legendeSous(
             pave(3, 3, 3, ["AD", "CD", "DH"], { grille: true, boites: [{ de: [1, 0, 1], a: [2, 1, 2], couleur: ORANGE }, { de: [1, 0, 2], a: [2, 1, 3], couleur: VIOLET }, { de: [2, 0, 2], a: [3, 1, 3], couleur: ROUGE }] }),
             "orange (2 ; 1 ; 2) centre de face, violet (2 ; 1 ; 3) arête, rouge (3 ; 1 ; 3) coin",
@@ -835,15 +836,16 @@ export const exercicesReperage4e: FicheExercicesData = {
         },
         {
           titre: "Les toits des continents",
-          enonce: "Trois sommets célèbres, avec leurs coordonnées arrondies au degré et leur altitude : le mont Blanc (46° N ; 7° E), $4\\,806$ m ; le Kilimandjaro (3° S ; 37° E), $5\\,895$ m ; l'Aconcagua (33° S ; 70° O), $6\\,961$ m.\na) Lequel est dans l'hémisphère Nord ? Lesquels sont à l'est de Greenwich ? Lequel est le plus proche de l'équateur ?\nb) Quel écart de latitude sépare le mont Blanc du Kilimandjaro ?\nc) Un hélicoptère de secours survole le mont Blanc à $5\\,500$ m d'altitude. Pourquoi faut-il TROIS nombres pour le situer, alors que deux suffisent pour le sommet ? À combien de mètres au-dessus du sommet vole-t-il ?\nd) L'Everest est en (28° N ; 87° E). Un élève écrit : « Everest (87° N ; 28° E) ». Où serait ce point ?",
+          enonce: "Trois sommets célèbres, avec leurs coordonnées arrondies au degré et leur altitude : le mont Blanc (46° N ; 7° E), $4\\,806$ m ; le Kilimandjaro (3° S ; 37° E), $5\\,895$ m ; l'Aconcagua (33° S ; 70° O), $6\\,961$ m.\na) Lequel est dans l'hémisphère Nord ?\nb) Lesquels sont à l'est de Greenwich ?\nc) Lequel est le plus proche de l'équateur ?\nd) Quel écart de latitude sépare le mont Blanc du Kilimandjaro ?\ne) Un hélicoptère de secours survole le mont Blanc à $5\\,500$ m d'altitude. Pourquoi faut-il TROIS nombres pour le situer, alors que deux suffisent pour le sommet ?\nf) À combien de mètres au-dessus du sommet du mont Blanc l'hélicoptère vole-t-il ?\ng) L'Everest est en (28° N ; 87° E). Un élève écrit : « Everest (87° N ; 28° E) ». Où serait ce point ?",
           reponses: [
-            { question: "a) Nord", attendu: ["mont Blanc", "le mont Blanc"] },
-            { question: "a) équ.", attendu: ["Kilimandjaro", "le Kilimandjaro"] },
-            { question: "b)", attendu: "49" },
-            { question: "c)", attendu: "694", unite: "m" },
+            { question: "a)", attendu: ["mont Blanc", "le mont Blanc"] },
+            { question: "b)", attendu: ["mont Blanc et Kilimandjaro", "le mont Blanc et le Kilimandjaro", "Kilimandjaro et mont Blanc", "le Kilimandjaro et le mont Blanc"] },
+            { question: "c)", attendu: ["Kilimandjaro", "le Kilimandjaro"] },
+            { question: "d)", attendu: "49" },
+            { question: "f)", attendu: "694", unite: "m" },
           ],
           correction:
-            "a) La lettre de la latitude donne l'hémisphère : seul le mont Blanc (46° N ; 7° E) est au Nord. La lettre de la longitude dit l'est ou l'ouest : le mont Blanc et le Kilimandjaro (3° S ; 37° E) sont à l'est de Greenwich, l'Aconcagua (33° S ; 70° O) à l'ouest. Le plus proche de l'équateur est le Kilimandjaro, à 3° seulement.\nb) Le mont Blanc est à 46° au nord de l'équateur, le Kilimandjaro à 3° au sud : de part et d'autre, j'additionne. $46 + 3 = 49$ degrés.\nc) Le sommet est SUR la surface de la Terre : la latitude et la longitude suffisent, le relief donne le reste. L'hélicoptère, lui, peut quitter la surface : il faut un troisième nombre, son altitude. Il vole $5\\,500 - 4\\,806 = 694$ m au-dessus du sommet.\nd) (87° N ; 28° E) voudrait dire 87° au nord de l'équateur : à 3° seulement du pôle Nord, dans l'océan Arctique. Sur un méridien, 1° vaut environ 111 km : ce point est à $(90 - 87) \\times 111 = 333$ km environ du pôle, à des milliers de kilomètres de l'Himalaya.\n⛔ Le piège : inverser latitude et longitude. L'ordre est toujours (latitude ; longitude), et une latitude de 87° place le point presque au pôle.\nRéponse : le mont Blanc ; le mont Blanc et le Kilimandjaro ; le Kilimandjaro ; 49° ; il faut l'altitude, l'hélicoptère est 694 m au-dessus du sommet ; près du pôle Nord, dans l'océan Arctique.",
+            "a) La lettre de la latitude donne l'hémisphère : seul le mont Blanc (46° N ; 7° E) est au Nord.\nb) La lettre de la longitude dit l'est ou l'ouest : le mont Blanc et le Kilimandjaro (3° S ; 37° E) sont à l'est de Greenwich, l'Aconcagua (33° S ; 70° O) à l'ouest.\nc) Le plus proche de l'équateur est le Kilimandjaro, à 3° seulement.\nd) Le mont Blanc est à 46° au nord de l'équateur, le Kilimandjaro à 3° au sud : de part et d'autre, j'additionne. $46 + 3 = 49$ degrés.\ne) Le sommet est SUR la surface de la Terre : la latitude et la longitude suffisent, le relief donne le reste. L'hélicoptère, lui, peut quitter la surface : il faut un troisième nombre, son altitude.\nf) Il vole $5\\,500 - 4\\,806 = 694$ m au-dessus du sommet.\ng) (87° N ; 28° E) voudrait dire 87° au nord de l'équateur : à 3° seulement du pôle Nord, dans l'océan Arctique. Sur un méridien, 1° vaut environ 111 km : ce point est à $(90 - 87) \\times 111 = 333$ km environ du pôle, à des milliers de kilomètres de l'Himalaya.\n⛔ Le piège : inverser latitude et longitude. L'ordre est toujours (latitude ; longitude), et une latitude de 87° place le point presque au pôle.\nRéponse : a) le mont Blanc ; b) le mont Blanc et le Kilimandjaro ; c) le Kilimandjaro ; d) 49° ; e) il faut l'altitude ; f) l'hélicoptère est 694 m au-dessus du sommet ; g) près du pôle Nord, dans l'océan Arctique.",
           schema: planisphere(
             [
               { nom: "B", lat: 46, lon: 7 },

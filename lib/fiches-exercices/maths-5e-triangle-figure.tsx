@@ -326,14 +326,14 @@ export const exercicesTriangleFigure5e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Voici le triangle $RST$.\na) Quels sont ses sommets ? Ses côtés ?\nb) Quel est le côté opposé au sommet $R$ ?\nc) Quels côtés forment l'angle $\\widehat{RST}$ ?",
+          enonce: "Voici le triangle $RST$.\na) Quels sont ses sommets ?\nb) Quels sont ses côtés ?\nc) Quel est le côté opposé au sommet $R$ ?\nd) Quels côtés forment l'angle $\\widehat{RST}$ ?",
           reponses: [
-            { question: "b)", attendu: ["[ST]", "[TS]"] },
-            { question: "c)", attendu: ["[SR] ; [ST]", "[RS] ; [ST]", "[SR] ; [TS]", "[RS] ; [TS]"] },
+            { question: "c)", attendu: ["[ST]", "[TS]"] },
+            { question: "d)", attendu: ["[SR] ; [ST]", "[RS] ; [ST]", "[SR] ; [TS]", "[RS] ; [TS]"] },
           ],
           figure: tri({ A: [0, 0], B: [6, 0], C: [2.2, 3.4] }, { noms: { A: "R", B: "S", C: "T" } }),
           correction:
-            "a) Les sommets sont les trois points : $R$, $S$ et $T$. Les côtés sont les trois segments qui les relient : $[RS]$, $[ST]$ et $[TR]$.\nb) Le côté opposé à $R$ est celui qui NE touche PAS $R$ : c'est $[ST]$.\nc) L'angle $\\widehat{RST}$ a pour sommet $S$, la lettre du milieu. Ses côtés partent de $S$ : ce sont $[SR]$ et $[ST]$.\n⛔ Le piège au b) : répondre $[RS]$ ou $[RT]$. Ces côtés partent de $R$ ; le côté opposé est en face de lui.\nRéponse : a) $R$, $S$, $T$ et $[RS]$, $[ST]$, $[TR]$ ; b) $[ST]$ ; c) $[SR]$ et $[ST]$.",
+            "a) Les sommets sont les trois points : $R$, $S$ et $T$.\nb) Les côtés sont les trois segments qui les relient : $[RS]$, $[ST]$ et $[TR]$.\nc) Le côté opposé à $R$ est celui qui NE touche PAS $R$ : c'est $[ST]$.\nd) L'angle $\\widehat{RST}$ a pour sommet $S$, la lettre du milieu. Ses côtés partent de $S$ : ce sont $[SR]$ et $[ST]$.\n⛔ Le piège au c) : répondre $[RS]$ ou $[RT]$. Ces côtés partent de $R$ ; le côté opposé est en face de lui.\nRéponse : a) $R$, $S$, $T$ ; b) $[RS]$, $[ST]$, $[TR]$ ; c) $[ST]$ ; d) $[SR]$ et $[ST]$.",
           micros: ["triangle_reconnaitre"],
         },
         {
@@ -463,13 +463,14 @@ export const exercicesTriangleFigure5e: FicheExercicesData = {
           micros: ["triangle_construire", "triangle_reconnaitre"],
         },
         {
-          enonce: "Un triangle $ABC$ a deux angles connus : $\\widehat{B} = 72°$ et $\\widehat{A} = 36°$.\na) Calcule $\\widehat{C}$.\nb) Quelle est la nature du triangle ? Quels côtés sont égaux ?",
+          enonce: "Un triangle $ABC$ a deux angles connus : $\\widehat{B} = 72°$ et $\\widehat{A} = 36°$.\na) Calcule $\\widehat{C}$.\nb) Quelle est la nature du triangle ?\nc) Quels côtés de ce triangle sont égaux ?",
           reponses: [
             { question: "a)", attendu: "72" },
             { question: "b)", attendu: ["isocèle", "triangle isocèle", "isocèle en A"] },
+            { question: "c)", attendu: ["[AB] ; [AC]", "[AB] et [AC]", "AB et AC", "AB = AC"] },
           ],
           correction:
-            "a) $72 + 36 = 108$, et $180 - 108 = 72$. Donc $\\widehat{C} = 72°$.\nb) Les angles $\\widehat{B}$ et $\\widehat{C}$ sont égaux : le triangle est isocèle.\nLes deux côtés égaux partent du troisième sommet, $A$ : $AB = AC$.\n⛔ Le piège : croire que $[BC]$ fait partie des côtés égaux parce qu'il touche les deux angles égaux. C'est la BASE : les côtés égaux sont les deux autres.\nRéponse : a) $\\widehat{C} = 72°$ ; b) isocèle en $A$, avec $AB = AC$.",
+            "a) $72 + 36 = 108$, et $180 - 108 = 72$. Donc $\\widehat{C} = 72°$.\nb) Les angles $\\widehat{B}$ et $\\widehat{C}$ sont égaux : le triangle est isocèle.\nc) Les deux côtés égaux partent du troisième sommet, $A$ : $AB = AC$.\n⛔ Le piège : croire que $[BC]$ fait partie des côtés égaux parce qu'il touche les deux angles égaux. C'est la BASE : les côtés égaux sont les deux autres.\nRéponse : a) $\\widehat{C} = 72°$ ; b) isocèle en $A$ ; c) $AB = AC$.",
           schema: ecranSeulement(tri({ A: [1.5, 4.6165], B: [0, 0], C: [3, 0] }, { angles: { A: "36°", B: "72°", C: "72°" }, trouve: ["C"], egaux: ["AB", "CA"] })),
           micros: ["triangle_somme_angle", "triangle_nature"],
         },
@@ -536,17 +537,17 @@ export const exercicesTriangleFigure5e: FicheExercicesData = {
         {
           titre: "La tente",
           enonce:
-            "Vue de face, une tente a la forme d'un triangle $ABC$ : le sol $[AB]$ mesure $2{,}4$ m, les deux pans $[AC]$ et $[BC]$ mesurent $1{,}5$ m chacun. Les mesures sont des modèles.\na) Quelle est la nature du triangle $ABC$ ?\nb) Pourrait-on monter la tente avec deux pans de $1{,}1$ m ?\nc) On mesure $\\widehat{A} \\approx 37°$. Donne $\\widehat{B}$, puis $\\widehat{C}$.\nd) L'angle au sommet est-il aigu ou obtus ?",
+            "Vue de face, une tente a la forme d'un triangle $ABC$ : le sol $[AB]$ mesure $2{,}4$ m, les deux pans $[AC]$ et $[BC]$ mesurent $1{,}5$ m chacun. Les mesures sont des modèles.\na) Quelle est la nature du triangle $ABC$ ?\nb) Pourrait-on monter la tente avec deux pans de $1{,}1$ m ?\nc) On mesure $\\widehat{A} \\approx 37°$. Donne $\\widehat{B}$.\nd) Donne $\\widehat{C}$.\ne) L'angle au sommet est-il aigu ou obtus ?",
           reponses: [
             { question: "a)", attendu: ["isocèle", "triangle isocèle", "isocèle en C"] },
             { question: "b)", attendu: ["non", "faux"] },
-            { question: "c) B", attendu: "37" },
-            { question: "c) C", attendu: "106" },
-            { question: "d)", attendu: ["obtus"] },
+            { question: "c)", attendu: "37" },
+            { question: "d)", attendu: "106" },
+            { question: "e)", attendu: ["obtus"] },
           ],
           figure: tri({ A: [0, 0], B: [2.4, 0], C: [1.2, 0.9] }, { cotes: { AB: "2,4 m", BC: "1,5 m", CA: "1,5 m" }, angles: { A: "37°", C: "?" }, trouve: ["C"], egaux: ["BC", "CA"] }),
           correction:
-            "a) $AC = BC = 1{,}5$ m : deux côtés égaux, le triangle est isocèle en $C$.\nb) Avec deux pans de $1{,}1$ m : $1{,}1 + 1{,}1 = 2{,}2$, plus petit que $2{,}4$. Les pans ne se rejoindraient pas au-dessus du sol : impossible.\nc) Isocèle en $C$ : les angles à la base sont égaux, $\\widehat{B} \\approx 37°$.\nPuis $37 + 37 = 74$, et $180 - 74 = 106$ : $\\widehat{C} \\approx 106°$.\nd) $106°$ est plus grand que $90°$ : l'angle au sommet est obtus. La tente est large et basse.\n⛔ Le piège au b) : croire que des pans plus courts donnent seulement une tente plus basse. En dessous de $1{,}2$ m chacun, ils n'atteignent même plus le milieu du sol.\nRéponse : a) isocèle en $C$ ; b) non ; c) $\\widehat{B} \\approx 37°$ et $\\widehat{C} \\approx 106°$ ; d) obtus.",
+            "a) $AC = BC = 1{,}5$ m : deux côtés égaux, le triangle est isocèle en $C$.\nb) Avec deux pans de $1{,}1$ m : $1{,}1 + 1{,}1 = 2{,}2$, plus petit que $2{,}4$. Les pans ne se rejoindraient pas au-dessus du sol : impossible.\nc) Isocèle en $C$ : les angles à la base sont égaux, $\\widehat{B} \\approx 37°$.\nd) $37 + 37 = 74$, et $180 - 74 = 106$ : $\\widehat{C} \\approx 106°$.\ne) $106°$ est plus grand que $90°$ : l'angle au sommet est obtus. La tente est large et basse.\n⛔ Le piège au b) : croire que des pans plus courts donnent seulement une tente plus basse. En dessous de $1{,}2$ m chacun, ils n'atteignent même plus le milieu du sol.\nRéponse : a) isocèle en $C$ ; b) non ; c) $\\widehat{B} \\approx 37°$ ; d) $\\widehat{C} \\approx 106°$ ; e) obtus.",
           micros: ["triangle_nature", "triangle_inegalite", "triangle_somme_angle"],
         },
         {
@@ -566,34 +567,34 @@ export const exercicesTriangleFigure5e: FicheExercicesData = {
         {
           titre: "Le triangle d'or",
           enonce:
-            "Le triangle $ABC$ est isocèle en $A$, avec $\\widehat{BAC} = 36°$. Le segment $[BD]$ partage l'angle $\\widehat{ABC}$ en deux angles égaux, $x$ et $y$.\na) Calcule $\\widehat{ABC}$ et $\\widehat{ACB}$.\nb) Calcule $x$ et $y$.\nc) Calcule $\\widehat{BDC}$. Quelle est la nature du triangle $BDC$ ?\nd) Calcule $\\widehat{ADB}$. Quelle est la nature du triangle $ABD$ ?",
+            "Le triangle $ABC$ est isocèle en $A$, avec $\\widehat{BAC} = 36°$. Le segment $[BD]$ partage l'angle $\\widehat{ABC}$ en deux angles égaux, $x$ et $y$.\na) Calcule $\\widehat{ABC}$ et $\\widehat{ACB}$.\nb) Calcule $x$ et $y$.\nc) Calcule $\\widehat{BDC}$.\nd) Quelle est la nature du triangle $BDC$ ?\ne) Calcule $\\widehat{ADB}$.\nf) Quelle est la nature du triangle $ABD$ ?",
           reponses: [
             { question: "a) ABC", attendu: "72" },
             { question: "a) ACB", attendu: "72" },
             { question: "b) x", attendu: "36" },
             { question: "b) y", attendu: "36" },
-            { question: "c) BDC", attendu: "72" },
-            { question: "c) nat.", attendu: ["isocèle", "triangle isocèle", "isocèle en B"] },
-            { question: "d) ADB", attendu: "108" },
-            { question: "d) nat.", attendu: ["isocèle", "triangle isocèle", "isocèle en D"] },
+            { question: "c)", attendu: "72" },
+            { question: "d)", attendu: ["isocèle", "triangle isocèle", "isocèle en B"] },
+            { question: "e)", attendu: "108" },
+            { question: "f)", attendu: ["isocèle", "triangle isocèle", "isocèle en D"] },
           ],
           figure: tri({ A: [0, 3.0777], B: [-1, 0], C: [1, 0] }, { angles: { A: "36°" }, egaux: ["AB", "CA"], lignes: [{ de: [-1, 0], vers: [0.618, 1.1756], couleur: "orange" }], points: [{ en: [0.618, 1.1756], nom: "D", vers: "droite" }], libres: [{ en: [-1, 0], de: [1, 0], vers: [0.618, 1.1756], label: "x" }, { en: [-1, 0], de: [0.618, 1.1756], vers: [0, 3.0777], label: "y" }] }),
           correction:
-            "a) Isocèle en $A$ : $\\widehat{ABC} = \\widehat{ACB}$. Il reste $180 - 36 = 144$ degrés, partagés en deux : $144 \\div 2 = 72$. Donc $\\widehat{ABC} = \\widehat{ACB} = 72°$.\nb) $[BD]$ partage $72°$ en deux : $x = y = 72 \\div 2 = 36$, soit $36°$.\nc) Dans le triangle $BDC$ : $x + \\widehat{C} = 36 + 72 = 108$, donc $\\widehat{BDC} = 180 - 108 = 72$, soit $72°$.\nLes angles en $C$ et en $D$ sont égaux : $BDC$ est isocèle en $B$.\nd) $A$, $D$ et $C$ sont alignés : $\\widehat{ADB} = 180 - 72 = 108$, soit $108°$.\nDans $ABD$, les angles en $A$ et en $B$ mesurent tous les deux $36°$ : $ABD$ est isocèle en $D$.\n⛔ Le piège : ne voir qu'un triangle isocèle, le grand. La figure en cache DEUX autres, et c'est en calculant les angles qu'on les trouve.\nRéponse : a) $72°$ et $72°$ ; b) $x = y = 36°$ ; c) $72°$, $BDC$ isocèle en $B$ ; d) $108°$, $ABD$ isocèle en $D$.",
+            "a) Isocèle en $A$ : $\\widehat{ABC} = \\widehat{ACB}$. Il reste $180 - 36 = 144$ degrés, partagés en deux : $144 \\div 2 = 72$. Donc $\\widehat{ABC} = \\widehat{ACB} = 72°$.\nb) $[BD]$ partage $72°$ en deux : $x = y = 72 \\div 2 = 36$, soit $36°$.\nc) Dans le triangle $BDC$ : $x + \\widehat{C} = 36 + 72 = 108$, donc $\\widehat{BDC} = 180 - 108 = 72$, soit $72°$.\nd) Les angles en $C$ et en $D$ sont égaux : $BDC$ est isocèle en $B$.\ne) $A$, $D$ et $C$ sont alignés : $\\widehat{ADB} = 180 - 72 = 108$, soit $108°$.\nf) Dans $ABD$, les angles en $A$ et en $B$ mesurent tous les deux $36°$ : $ABD$ est isocèle en $D$.\n⛔ Le piège : ne voir qu'un triangle isocèle, le grand. La figure en cache DEUX autres, et c'est en calculant les angles qu'on les trouve.\nRéponse : a) $72°$ et $72°$ ; b) $x = y = 36°$ ; c) $72°$ ; d) $BDC$ isocèle en $B$ ; e) $108°$ ; f) $ABD$ isocèle en $D$.",
           micros: ["triangle_somme_angle", "triangle_nature", "triangle_defi"],
         },
         {
           titre: "Le bateau et les deux phares",
           enonce:
-            "Deux phares $A$ et $B$ sont à $6$ km l'un de l'autre sur une côte droite. Depuis $A$, on voit un bateau $C$ avec un angle $\\widehat{BAC} = 58°$ ; depuis $B$, avec un angle $\\widehat{ABC} = 64°$. Les mesures sont des modèles.\na) Calcule $\\widehat{ACB}$.\nb) Quelle est la nature du triangle $ABC$ ? Déduis-en, sans rien mesurer, la distance entre le bateau et le phare $B$.\nc) Construis le triangle à l'échelle $1$ cm pour $1$ km.\nd) Mesure $AC$ sur ta figure : à quelle distance du phare $A$ est le bateau ?",
+            "Deux phares $A$ et $B$ sont à $6$ km l'un de l'autre sur une côte droite. Depuis $A$, on voit un bateau $C$ avec un angle $\\widehat{BAC} = 58°$ ; depuis $B$, avec un angle $\\widehat{ABC} = 64°$. Les mesures sont des modèles.\na) Calcule $\\widehat{ACB}$.\nb) Quelle est la nature du triangle $ABC$ ?\nc) Déduis-en, sans rien mesurer, la distance entre le bateau et le phare $B$.\nd) Construis le triangle à l'échelle $1$ cm pour $1$ km.\ne) Mesure $AC$ sur ta figure : à quelle distance du phare $A$ est le bateau ?",
           reponses: [
             { question: "a)", attendu: "58" },
-            { question: "b) nat.", attendu: ["isocèle", "triangle isocèle", "isocèle en B"] },
-            { question: "b) BC", attendu: "6" },
-            { question: "d)", attendu: "6,4", tolerance: 0.1 },
+            { question: "b)", attendu: ["isocèle", "triangle isocèle", "isocèle en B"] },
+            { question: "c)", attendu: "6" },
+            { question: "e)", attendu: "6,4", tolerance: 0.1 },
           ],
           correction:
-            "a) $58 + 64 = 122$, et $180 - 122 = 58$. Donc $\\widehat{ACB} = 58°$.\nb) $\\widehat{A} = \\widehat{C} = 58°$ : le triangle est isocèle. Les côtés égaux partent de $B$, le sommet de l'angle différent : $BA = BC$.\nDonc $BC = 6$ km : le bateau est à $6$ km du phare $B$.\nc) Je trace $[AB]$ de $6$ cm, puis les angles de $58°$ en $A$ et de $64°$ en $B$. $C$ est au croisement des deux demi-droites.\nd) Je mesure $AC \\approx 6{,}4$ cm : le bateau est à environ $6{,}4$ km du phare $A$.\n⭐ Contrôle : $[AC]$ fait face au plus grand angle, $64°$ : c'est bien le plus grand côté.\n⛔ Le piège au b) : sortir la règle. Deux angles égaux donnent un triangle isocèle, et la longueur se déduit sans mesure.\nRéponse : a) $58°$ ; b) isocèle en $B$, $BC = 6$ km ; d) environ $6{,}4$ km.",
+            "a) $58 + 64 = 122$, et $180 - 122 = 58$. Donc $\\widehat{ACB} = 58°$.\nb) $\\widehat{A} = \\widehat{C} = 58°$ : le triangle est isocèle.\nc) Les côtés égaux partent de $B$, le sommet de l'angle différent : $BA = BC$.\nDonc $BC = 6$ km : le bateau est à $6$ km du phare $B$.\nd) Je trace $[AB]$ de $6$ cm, puis les angles de $58°$ en $A$ et de $64°$ en $B$. $C$ est au croisement des deux demi-droites.\ne) Je mesure $AC \\approx 6{,}4$ cm : le bateau est à environ $6{,}4$ km du phare $A$.\n⭐ Contrôle : $[AC]$ fait face au plus grand angle, $64°$ : c'est bien le plus grand côté.\n⛔ Le piège au c) : sortir la règle. Deux angles égaux donnent un triangle isocèle, et la longueur se déduit sans mesure.\nRéponse : a) $58°$ ; b) isocèle en $B$ ; c) $BC = 6$ km ; e) environ $6{,}4$ km.",
           schema: tri({ A: [0, 0], B: [6, 0], C: [3.3698, 5.3928] }, { cotes: { AB: "6 km", BC: "6 km" }, angles: { A: "58°", B: "64°", C: "58°" }, trouve: ["C"], egaux: ["AB", "BC"] }),
           micros: ["triangle_construire", "triangle_somme_angle", "triangle_nature", "triangle_defi"],
         },

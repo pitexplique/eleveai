@@ -171,15 +171,16 @@ export const exercicesAutoLectureGraphiqueStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "La responsable d'un musée regarde ce graphique (modèle) : sur l'axe horizontal, $x = 0$ représente l'année 2020 ; l'axe vertical compte les visiteurs en milliers.\na) Quelle année $x = 3$ représente-t-il ?\nb) Combien de visiteurs y a-t-il cette année-là ?\nc) Quelle est l'année du maximum, et combien y a-t-il alors de visiteurs ? Donne les deux nombres dans cet ordre.",
+            "La responsable d'un musée regarde ce graphique (modèle) : sur l'axe horizontal, $x = 0$ représente l'année 2020 ; l'axe vertical compte les visiteurs en milliers.\na) Quelle année $x = 3$ représente-t-il ?\nb) Combien de visiteurs y a-t-il cette année-là ?\nc) Quelle est l'année du maximum ?\nd) Combien y a-t-il de visiteurs l'année du maximum ?",
           figure: repere([-1, 7, -1, 9], [{ pts: [[0, 3], [1, 5], [2, 6], [3, 4], [4, 8], [5, 7]] }]),
           reponses: [
             { question: "a)", attendu: "2023" },
             { question: "b)", attendu: "4 000" },
-            { question: "c)", attendu: "2024 ; 8 000", ordre: true },
+            { question: "c)", attendu: "2024" },
+            { question: "d)", attendu: "8 000" },
           ],
           correction:
-            "a) $x = 0$ représente 2020 : $2020 + 3 = 2023$.\nb) Hauteur 4, en milliers : $4 \\times 1\\,000 = 4\\,000$ visiteurs.\nc) Le point le plus haut est au-dessus de $x = 4$, à la hauteur 8. C'est l'année $2020 + 4 = 2024$, avec $8 \\times 1\\,000 = 8\\,000$ visiteurs.\n⛔ Le piège au a) : répondre 3. L'axe ne compte pas les années depuis l'an 0 : on regarde ce que représente $x = 0$.\nRéponse : a) 2023 ; b) 4 000 ; c) 2024 ; 8 000.",
+            "a) $x = 0$ représente 2020 : $2020 + 3 = 2023$.\nb) Hauteur 4, en milliers : $4 \\times 1\\,000 = 4\\,000$ visiteurs.\nc) Le point le plus haut est au-dessus de $x = 4$. C'est l'année $2020 + 4 = 2024$.\nd) Ce point est à la hauteur 8 : $8 \\times 1\\,000 = 8\\,000$ visiteurs.\n⛔ Le piège au a) : répondre 3. L'axe ne compte pas les années depuis l'an 0 : on regarde ce que représente $x = 0$.\nRéponse : a) 2023 ; b) 4 000 ; c) 2024 ; d) 8 000.",
           micros: ["auto_fct_reperer_graphique"],
         },
         {

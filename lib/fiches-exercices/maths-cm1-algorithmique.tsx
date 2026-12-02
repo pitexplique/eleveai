@@ -614,7 +614,7 @@ export const exercicesAlgorithmiqueCm1: FicheExercicesData = {
         {
           titre: "Le plan de l'architecte",
           enonce:
-            "Samir est architecte. Il fait tracer le contour d'une pièce par le lutin. Le stylo est posé.\na) Combien de traits le lutin trace-t-il ?\nb) De combien de pas avance-t-il en tout ?\nc) La pièce est un rectangle. Quelle est sa longueur ? Et sa largeur ?\nd) Samir remplace « répéter 2 fois » par « répéter 4 fois ». De combien de pas le lutin avance-t-il alors ?",
+            "Samir est architecte. Il fait tracer le contour d'une pièce par le lutin. Le stylo est posé.\na) Combien de traits le lutin trace-t-il ?\nb) De combien de pas avance-t-il en tout ?\nc) La pièce est un rectangle. Quelle est sa longueur ?\nd) Quelle est la largeur de la pièce ?\ne) Samir remplace « répéter 2 fois » par « répéter 4 fois ». De combien de pas le lutin avance-t-il alors ?",
           figure: scratch([
             "quand drapeau vert cliqué",
             "stylo en position d'écriture",
@@ -625,13 +625,13 @@ export const exercicesAlgorithmiqueCm1: FicheExercicesData = {
             "  tourner à droite de 90°",
           ]),
           correction:
-            "Dans un tour de boucle : un trait de 80 pas, un quart de tour, un trait de 40 pas, un quart de tour.\na) 2 traits par tour, 2 tours : 2 × 2 = 4 traits.\nb) Un tour : 80 + 40 = 120 pas. Deux tours : 2 × 120 = 240 pas.\nc) Les côtés de 80 pas sont les longueurs, ceux de 40 pas les largeurs. Longueur : 80 pas. Largeur : 40 pas.\nd) 4 tours : 4 × 120 = 480 pas. Le lutin repasse deux fois sur le même rectangle.\n⛔ Le piège : lire la boucle une seule fois, et trouver 120 au b). Les 4 blocs DANS la boucle sont refaits 2 fois.\nRéponse : a) 4 traits ; b) 240 pas ; c) 80 pas et 40 pas ; d) 480 pas.",
+            "Dans un tour de boucle : un trait de 80 pas, un quart de tour, un trait de 40 pas, un quart de tour.\na) 2 traits par tour, 2 tours : 2 × 2 = 4 traits.\nb) Un tour : 80 + 40 = 120 pas. Deux tours : 2 × 120 = 240 pas.\nc) Les côtés de 80 pas sont les longueurs. Longueur : 80 pas.\nd) Les côtés de 40 pas sont les largeurs. Largeur : 40 pas.\ne) 4 tours : 4 × 120 = 480 pas. Le lutin repasse deux fois sur le même rectangle.\n⛔ Le piège : lire la boucle une seule fois, et trouver 120 au b). Les 4 blocs DANS la boucle sont refaits 2 fois.\nRéponse : a) 4 traits ; b) 240 pas ; c) 80 pas ; d) 40 pas ; e) 480 pas.",
           reponses: [
             { question: "a)", attendu: ["4", "4 traits"] },
             { question: "b)", attendu: ["240", "240 pas"] },
-            { question: "c) longueur", attendu: ["80", "80 pas"] },
-            { question: "c) largeur", attendu: ["40", "40 pas"] },
-            { question: "d)", attendu: ["480", "480 pas"] },
+            { question: "c)", attendu: ["80", "80 pas"] },
+            { question: "d)", attendu: ["40", "40 pas"] },
+            { question: "e)", attendu: ["480", "480 pas"] },
           ],
           micros: ["algo_programme", "algo_repetition", "algo_defi"],
         },

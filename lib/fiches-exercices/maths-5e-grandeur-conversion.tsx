@@ -560,16 +560,17 @@ export const exercicesGrandeurConversion5e: FicheExercicesData = {
       exercices: [
         {
           titre: "Le trail",
-          enonce: "Un trail compte trois étapes : $12{,}5$ km, puis $8\\,400$ m, puis $9{,}1$ km. Nora part à $7$ h $45$ et arrive à $11$ h $20$.\na) Quelle est la longueur totale du trail, en km ?\nb) Combien de temps a duré sa course, en heures et minutes, puis en minutes ?\nc) À chacun des $2$ ravitaillements, elle boit $3$ gobelets de $20$ cL. Quelle quantité d'eau a-t-elle bue, en L ?\nd) Le soir, sa montre affiche « $30\\,000$ » pour la distance. Dans quelle unité ? Est-ce cohérent ?",
+          enonce: "Un trail compte trois étapes : $12{,}5$ km, puis $8\\,400$ m, puis $9{,}1$ km. Nora part à $7$ h $45$ et arrive à $11$ h $20$.\na) Quelle est la longueur totale du trail, en km ?\nb) Combien de temps a duré sa course, en heures et minutes, puis en minutes ?\nc) À chacun des $2$ ravitaillements, elle boit $3$ gobelets de $20$ cL. Quelle quantité d'eau a-t-elle bue, en L ?\nd) Le soir, sa montre affiche « $30\\,000$ » pour la distance. Dans quelle unité ?\ne) Ce nombre est-il cohérent avec la longueur du trail ?",
           reponses: [
             { question: "a)", attendu: "30", unite: "km" },
             { question: "b) h min", attendu: ["3h35", "3h35min"] },
             { question: "b) min", attendu: "215" },
             { question: "c)", attendu: "1,2", unite: "L" },
-            { question: "d) unité", attendu: ["mètres", "mètre", "en mètres", "m"] },
+            { question: "d)", attendu: ["mètres", "mètre", "en mètres", "m"] },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Je mets tout en km : $8\\,400$ m $= 8{,}4$ km. Puis $12{,}5 + 8{,}4 + 9{,}1 = 30$ km.\nb) De $7$ h $45$ à $8$ h : $15$ min. De $8$ h à $11$ h : $3$ h. De $11$ h à $11$ h $20$ : $20$ min.\nEn tout : $3$ h et $15 + 20 = 35$ min, soit $3$ h $35$ min. En minutes : $3 \\times 60 + 35 = 215$ min.\nc) $2 \\times 3 = 6$ gobelets, et $6 \\times 20 = 120$ cL. Or $1$ L $= 100$ cL : $120$ cL $= 1{,}2$ L.\nd) $30$ km $= 30\\,000$ m : la montre compte en mètres, et c'est cohérent avec le a).\n⛔ Le piège du b) : poser $11{,}20 - 7{,}45 = 3{,}75$ et répondre « $3$ h $75$ min ». Un horaire se calcule par étapes, en passant par l'heure pile.\nRéponse : a) $30$ km ; b) $3$ h $35$ min, soit $215$ min ; c) $1{,}2$ L ; d) des mètres, c'est cohérent.",
+            "a) Je mets tout en km : $8\\,400$ m $= 8{,}4$ km. Puis $12{,}5 + 8{,}4 + 9{,}1 = 30$ km.\nb) De $7$ h $45$ à $8$ h : $15$ min. De $8$ h à $11$ h : $3$ h. De $11$ h à $11$ h $20$ : $20$ min.\nEn tout : $3$ h et $15 + 20 = 35$ min, soit $3$ h $35$ min. En minutes : $3 \\times 60 + 35 = 215$ min.\nc) $2 \\times 3 = 6$ gobelets, et $6 \\times 20 = 120$ cL. Or $1$ L $= 100$ cL : $120$ cL $= 1{,}2$ L.\nd) $30$ km $= 30\\,000$ m : la montre compte en mètres.\ne) Oui : $30\\,000$ m, ce sont bien les $30$ km trouvés au a).\n⛔ Le piège du b) : poser $11{,}20 - 7{,}45 = 3{,}75$ et répondre « $3$ h $75$ min ». Un horaire se calcule par étapes, en passant par l'heure pile.\nRéponse : a) $30$ km ; b) $3$ h $35$ min, soit $215$ min ; c) $1{,}2$ L ; d) des mètres ; e) oui.",
           schema: bande("3 h 35 min", [
             { valeur: 15, label: "15 min" },
             { valeur: 180, label: "3 h" },
@@ -597,17 +598,17 @@ export const exercicesGrandeurConversion5e: FicheExercicesData = {
         },
         {
           titre: "La sortie au musée",
-          enonce: "Une classe part en sortie à $8$ h $15$. Le trajet en car dure $1$ h $40$ min, la visite du musée $2$ h $30$ min, le pique-nique $50$ min et le retour $1$ h $40$ min.\na) À quelle heure commence la visite ? À quelle heure finit-elle ?\nb) À quelle heure la classe rentre-t-elle ?\nc) Combien de temps dure la sortie, en heures et minutes, puis en minutes ?\nd) Les parents attendent à $15$ h $30$. La classe est-elle à l'heure ?",
+          enonce: "Une classe part en sortie à $8$ h $15$. Le trajet en car dure $1$ h $40$ min, la visite du musée $2$ h $30$ min, le pique-nique $50$ min et le retour $1$ h $40$ min.\na) À quelle heure commence la visite ?\nb) À quelle heure finit la visite ?\nc) À quelle heure la classe rentre-t-elle ?\nd) Combien de temps dure la sortie, en heures et minutes, puis en minutes ?\ne) Les parents attendent à $15$ h $30$. La classe est-elle à l'heure ?",
           reponses: [
-            { question: "a) début", attendu: ["9h55"] },
-            { question: "a) fin", attendu: ["12h25"] },
-            { question: "b)", attendu: ["14h55"] },
-            { question: "c) h min", attendu: ["6h40", "6h40min"] },
-            { question: "c) min", attendu: "400" },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: ["9h55"] },
+            { question: "b)", attendu: ["12h25"] },
+            { question: "c)", attendu: ["14h55"] },
+            { question: "d) h min", attendu: ["6h40", "6h40min"] },
+            { question: "d) min", attendu: "400" },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $8$ h $15 + 1$ h $40$ : j'ajoute les heures, puis les minutes. $9$ h et $15 + 40 = 55$ min : la visite commence à $9$ h $55$.\n$9$ h $55 + 2$ h $30$ : $11$ h et $55 + 30 = 85$ min. Or $85$ min $= 1$ h $25$ min : la visite finit à $12$ h $25$.\nb) Pique-nique : $12$ h $25 + 50$ min $= 12$ h $75$ min $= 13$ h $15$. Retour : $13$ h $15 + 1$ h $40 = 14$ h $55$.\nc) $100 + 150 + 50 + 100 = 400$ min, et $400 = 6 \\times 60 + 40$ : $6$ h $40$ min.\n⭐ Contrôle : de $8$ h $15$ à $14$ h $55$, il y a bien $6$ h $40$ min.\nd) $14$ h $55$, c'est avant $15$ h $30$ : la classe arrive $35$ min en avance.\n⛔ Le piège : écrire « $11$ h $85$ ». Dès qu'on dépasse $59$ minutes, on ajoute une heure.\nRéponse : a) de $9$ h $55$ à $12$ h $25$ ; b) $14$ h $55$ ; c) $6$ h $40$ min, soit $400$ min ; d) oui, $35$ min en avance.",
+            "a) $8$ h $15 + 1$ h $40$ : j'ajoute les heures, puis les minutes. $9$ h et $15 + 40 = 55$ min : la visite commence à $9$ h $55$.\nb) $9$ h $55 + 2$ h $30$ : $11$ h et $55 + 30 = 85$ min. Or $85$ min $= 1$ h $25$ min : la visite finit à $12$ h $25$.\nc) Pique-nique : $12$ h $25 + 50$ min $= 12$ h $75$ min $= 13$ h $15$. Retour : $13$ h $15 + 1$ h $40 = 14$ h $55$.\nd) $100 + 150 + 50 + 100 = 400$ min, et $400 = 6 \\times 60 + 40$ : $6$ h $40$ min.\n⭐ Contrôle : de $8$ h $15$ à $14$ h $55$, il y a bien $6$ h $40$ min.\ne) $14$ h $55$, c'est avant $15$ h $30$ : la classe arrive $35$ min en avance.\n⛔ Le piège : écrire « $11$ h $85$ ». Dès qu'on dépasse $59$ minutes, on ajoute une heure.\nRéponse : a) $9$ h $55$ ; b) $12$ h $25$ ; c) $14$ h $55$ ; d) $6$ h $40$ min, soit $400$ min ; e) oui, $35$ min en avance.",
           schema: bande("6 h 40 min", [
             { valeur: 100, label: "1 h 40" },
             { valeur: 150, label: "2 h 30" },
@@ -618,16 +619,16 @@ export const exercicesGrandeurConversion5e: FicheExercicesData = {
         },
         {
           titre: "Les bouteilles en plastique",
-          enonce: "Léa boit $1{,}5$ L d'eau par jour.\na) Si elle boit des bouteilles de $50$ cL, combien en vide-t-elle par jour ? Et en un an de $365$ jours ?\nb) Une bouteille vide pèse $12$ g (un modèle). Quelle masse de plastique cela fait-il en un an, en kg ?\nc) Elle achète une gourde de $750$ mL. Combien de fois la remplit-elle chaque jour ?\nd) Son frère dit : « Ce plastique pèse $13$ g par an ». Est-ce possible ?",
+          enonce: "Léa boit $1{,}5$ L d'eau par jour.\na) Si elle boit des bouteilles de $50$ cL, combien en vide-t-elle par jour ?\nb) Combien de bouteilles de $50$ cL vide-t-elle en un an de $365$ jours ?\nc) Une bouteille vide pèse $12$ g (un modèle). Quelle masse de plastique cela fait-il en un an, en kg ?\nd) Elle achète une gourde de $750$ mL. Combien de fois la remplit-elle chaque jour ?\ne) Son frère dit : « Ce plastique pèse $13$ g par an ». Est-ce possible ?",
           reponses: [
-            { question: "a) jour", attendu: "3" },
-            { question: "a) an", attendu: "1095" },
-            { question: "b)", attendu: "13,14", unite: "kg" },
-            { question: "c)", attendu: "2" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "3" },
+            { question: "b)", attendu: "1095" },
+            { question: "c)", attendu: "13,14", unite: "kg" },
+            { question: "d)", attendu: "2" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Je mets tout en cL : $1{,}5$ L $= 150$ cL. Puis $150 \\div 50 = 3$ bouteilles par jour.\nEn un an : $3 \\times 365 = 1\\,095$ bouteilles.\nb) $1\\,095 \\times 12 = 13\\,140$ g. En kg : $13\\,140 \\div 1\\,000 = 13{,}14$ kg.\nc) $1{,}5$ L $= 1\\,500$ mL, et $1\\,500 \\div 750 = 2$ : elle remplit sa gourde $2$ fois par jour.\nd) Non : une seule bouteille pèse déjà $12$ g. Son frère a confondu les grammes et les kilogrammes : c'est environ $13$ kg.\n⭐ Plus de $13$ kg de plastique par an pour une seule personne : la gourde les évite presque tous.\n⛔ Le piège du c) : diviser $1{,}5$ par $750$. Les litres et les millilitres ne se divisent qu'une fois dans la même unité.\nRéponse : a) $3$ par jour, $1\\,095$ par an ; b) $13{,}14$ kg ; c) $2$ fois ; d) non, c'est environ $13$ kg.",
+            "a) Je mets tout en cL : $1{,}5$ L $= 150$ cL. Puis $150 \\div 50 = 3$ bouteilles par jour.\nb) En un an : $3 \\times 365 = 1\\,095$ bouteilles.\nc) $1\\,095 \\times 12 = 13\\,140$ g. En kg : $13\\,140 \\div 1\\,000 = 13{,}14$ kg.\nd) $1{,}5$ L $= 1\\,500$ mL, et $1\\,500 \\div 750 = 2$ : elle remplit sa gourde $2$ fois par jour.\ne) Non : une seule bouteille pèse déjà $12$ g. Son frère a confondu les grammes et les kilogrammes : c'est environ $13$ kg.\n⭐ Plus de $13$ kg de plastique par an pour une seule personne : la gourde les évite presque tous.\n⛔ Le piège du d) : diviser $1{,}5$ par $750$. Les litres et les millilitres ne se divisent qu'une fois dans la même unité.\nRéponse : a) $3$ par jour ; b) $1\\,095$ par an ; c) $13{,}14$ kg ; d) $2$ fois ; e) non, c'est environ $13$ kg.",
           schema: table(["Contenance", "en mL"], [
             ["à boire : 1,5 L", "1 500"],
             ["bouteille : 50 cL", "500"],

@@ -106,15 +106,15 @@ export const exercicesFractionCm2: FicheExercicesData = {
           micros: ["fraction_lire"],
         },
         {
-          enonce: "Pour son anniversaire, Chloé coupe une pizza en 8 parts égales. Ses amis mangent les parts bleues.\na) Quelle fraction de la pizza est mangée ?\nb) Quelle fraction reste ?\nc) Dans ta réponse au a), quel est le numérateur ? Et le dénominateur ?",
+          enonce: "Pour son anniversaire, Chloé coupe une pizza en 8 parts égales. Ses amis mangent les parts bleues.\na) Quelle fraction de la pizza est mangée ?\nb) Quelle fraction reste ?\nc) Dans ta réponse au a), quel est le numérateur ?\nd) Dans ta réponse au a), quel est le dénominateur ?",
           figure: disque(5, 8),
           correction:
-            "La pizza est coupée en 8 parts égales : le dénominateur est 8.\na) Je compte 5 parts bleues : $\\dfrac{5}{8}$ de la pizza est mangée.\nb) 8 − 5 = 3 parts restent : $\\dfrac{3}{8}$.\nc) Le numérateur, en haut, est 5. Le dénominateur, en bas, est 8.\n⭐ Je vérifie : 5 parts et 3 parts font 8 parts, toute la pizza. $\\dfrac{8}{8} = 1$.\n⛔ Le piège : écrire $\\dfrac{5}{3}$, les parts mangées sur les parts restantes. En bas, toujours TOUTES les parts.\nRéponse : a) $\\dfrac{5}{8}$ ; b) $\\dfrac{3}{8}$ ; c) numérateur 5, dénominateur 8.",
+            "La pizza est coupée en 8 parts égales : le dénominateur est 8.\na) Je compte 5 parts bleues : $\\dfrac{5}{8}$ de la pizza est mangée.\nb) 8 − 5 = 3 parts restent : $\\dfrac{3}{8}$.\nc) Le numérateur, en haut, est 5.\nd) Le dénominateur, en bas, est 8.\n⭐ Je vérifie : 5 parts et 3 parts font 8 parts, toute la pizza. $\\dfrac{8}{8} = 1$.\n⛔ Le piège : écrire $\\dfrac{5}{3}$, les parts mangées sur les parts restantes. En bas, toujours TOUTES les parts.\nRéponse : a) $\\dfrac{5}{8}$ ; b) $\\dfrac{3}{8}$ ; c) numérateur 5 ; d) dénominateur 8.",
           reponses: [
             { question: "a)", attendu: "5/8" },
             { question: "b)", attendu: "3/8" },
-            { question: "c) num.", attendu: "5" },
-            { question: "c) dén.", attendu: "8" },
+            { question: "c)", attendu: "5" },
+            { question: "d)", attendu: "8" },
           ],
           micros: ["fraction_lire", "fraction_representer"],
         },
@@ -228,9 +228,9 @@ export const exercicesFractionCm2: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Simplifier, c'est trouver une fraction égale avec des nombres plus petits.\na) Simplifie $\\dfrac{6}{8}$ en divisant le haut et le bas par 2.\nb) Simplifie $\\dfrac{10}{15}$, puis $\\dfrac{4}{12}$.\nc) Malik écrit : $\\dfrac{6}{8} = \\dfrac{3}{8}$. Il a divisé seulement le haut par 2. A-t-il raison ?",
+          enonce: "Simplifier, c'est trouver une fraction égale avec des nombres plus petits.\na) Simplifie $\\dfrac{6}{8}$ en divisant le haut et le bas par 2.\nb) Simplifie $\\dfrac{10}{15}$.\nc) Simplifie $\\dfrac{4}{12}$.\nd) Malik écrit : $\\dfrac{6}{8} = \\dfrac{3}{8}$. Il a divisé seulement le haut par 2. A-t-il raison ?",
           correction:
-            "Pour simplifier, je DIVISE le haut ET le bas par le même nombre.\na) 6 ÷ 2 = 3 et 8 ÷ 2 = 4. Donc $\\dfrac{6}{8} = \\dfrac{3}{4}$.\nb) 10 et 15 sont dans la table de 5 : 10 ÷ 5 = 2 et 15 ÷ 5 = 3. Donc $\\dfrac{10}{15} = \\dfrac{2}{3}$.\n4 et 12 sont dans la table de 4 : 4 ÷ 4 = 1 et 12 ÷ 4 = 3. Donc $\\dfrac{4}{12} = \\dfrac{1}{3}$.\nc) Non. $\\dfrac{3}{8}$, c'est la moitié de $\\dfrac{6}{8}$ : la quantité a changé. La bonne réponse est $\\dfrac{3}{4}$.\n⭐ Sur les barres, $\\dfrac{6}{8}$ et $\\dfrac{3}{4}$ ont la même longueur bleue.\n⛔ Le piège : diviser seulement le haut, ou seulement le bas. Le haut ET le bas, toujours.\nRéponse : a) $\\dfrac{3}{4}$ ; b) $\\dfrac{2}{3}$ et $\\dfrac{1}{3}$ ; c) non, $\\dfrac{6}{8} = \\dfrac{3}{4}$.",
+            "Pour simplifier, je DIVISE le haut ET le bas par le même nombre.\na) 6 ÷ 2 = 3 et 8 ÷ 2 = 4. Donc $\\dfrac{6}{8} = \\dfrac{3}{4}$.\nb) 10 et 15 sont dans la table de 5 : 10 ÷ 5 = 2 et 15 ÷ 5 = 3. Donc $\\dfrac{10}{15} = \\dfrac{2}{3}$.\nc) 4 et 12 sont dans la table de 4 : 4 ÷ 4 = 1 et 12 ÷ 4 = 3. Donc $\\dfrac{4}{12} = \\dfrac{1}{3}$.\nd) Non. $\\dfrac{3}{8}$, c'est la moitié de $\\dfrac{6}{8}$ : la quantité a changé. La bonne réponse est $\\dfrac{3}{4}$.\n⭐ Sur les barres, $\\dfrac{6}{8}$ et $\\dfrac{3}{4}$ ont la même longueur bleue.\n⛔ Le piège : diviser seulement le haut, ou seulement le bas. Le haut ET le bas, toujours.\nRéponse : a) $\\dfrac{3}{4}$ ; b) $\\dfrac{2}{3}$ ; c) $\\dfrac{1}{3}$ ; d) non, $\\dfrac{6}{8} = \\dfrac{3}{4}$.",
           schema: barres([
             { d: 8, label: "6/8", parts: [6] },
             { d: 4, label: "3/4", parts: [3] },
@@ -238,9 +238,9 @@ export const exercicesFractionCm2: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "3/4", exact: true },
-            { question: "b) 10/15", attendu: "2/3", exact: true },
-            { question: "b) 4/12", attendu: "1/3", exact: true },
-            { question: "c)", attendu: "non" },
+            { question: "b)", attendu: "2/3", exact: true },
+            { question: "c)", attendu: "1/3", exact: true },
+            { question: "d)", attendu: "non" },
           ],
           micros: ["fraction_equivalente", "fraction_defi"],
         },
@@ -362,38 +362,38 @@ export const exercicesFractionCm2: FicheExercicesData = {
       exercices: [
         {
           titre: "Le match de basket",
-          enonce: "Au basket, un match officiel (règles FIBA) dure 40 minutes. Il se joue en 4 quarts-temps de 10 minutes.\na) Quelle fraction du match dure un quart-temps ?\nb) Écris cette fraction en pourcentage.\nc) Après 3 quarts-temps, quelle fraction du match est jouée ? Combien de minutes ?\nd) Nora, l'arbitre, siffle la mi-temps après 2 quarts-temps. Écris $\\dfrac{2}{4}$ plus simplement.",
+          enonce: "Au basket, un match officiel (règles FIBA) dure 40 minutes. Il se joue en 4 quarts-temps de 10 minutes.\na) Quelle fraction du match dure un quart-temps ?\nb) Écris cette fraction en pourcentage.\nc) Après 3 quarts-temps, quelle fraction du match est jouée ?\nd) Après 3 quarts-temps, combien de minutes ont été jouées ?\ne) Nora, l'arbitre, siffle la mi-temps après 2 quarts-temps. Écris $\\dfrac{2}{4}$ plus simplement.",
           correction:
-            "a) Le match est partagé en 4 parts égales : un quart-temps, c'est $\\dfrac{1}{4}$ du match.\nb) $\\dfrac{1}{4} = \\dfrac{25}{100}$ : 25 % du match.\nc) 3 quarts-temps : $\\dfrac{3}{4}$ du match. 3 × 10 = 30 minutes. Et $\\dfrac{3}{4} = \\dfrac{75}{100}$ : 75 % du match.\nd) 2 ÷ 2 = 1 et 4 ÷ 2 = 2 : $\\dfrac{2}{4} = \\dfrac{1}{2}$. C'est la moitié du match : 20 minutes.\n⛔ Le piège du b) : écrire 4 %. Un quart, c'est 25 % : 25 + 25 + 25 + 25 = 100.\nRéponse : a) $\\dfrac{1}{4}$ ; b) 25 % ; c) $\\dfrac{3}{4}$, 30 minutes ; d) $\\dfrac{1}{2}$.",
+            "a) Le match est partagé en 4 parts égales : un quart-temps, c'est $\\dfrac{1}{4}$ du match.\nb) $\\dfrac{1}{4} = \\dfrac{25}{100}$ : 25 % du match.\nc) 3 quarts-temps : $\\dfrac{3}{4}$ du match. Et $\\dfrac{3}{4} = \\dfrac{75}{100}$ : 75 % du match.\nd) 3 × 10 = 30 minutes.\ne) 2 ÷ 2 = 1 et 4 ÷ 2 = 2 : $\\dfrac{2}{4} = \\dfrac{1}{2}$. C'est la moitié du match : 20 minutes.\n⛔ Le piège du b) : écrire 4 %. Un quart, c'est 25 % : 25 + 25 + 25 + 25 = 100.\nRéponse : a) $\\dfrac{1}{4}$ ; b) 25 % ; c) $\\dfrac{3}{4}$ ; d) 30 minutes ; e) $\\dfrac{1}{2}$.",
           schema: ecranSeulement(disque(3, 4)),
           reponses: [
             { question: "a)", attendu: "1/4" },
             { question: "b)", attendu: "25 %" },
-            { question: "c) fraction", attendu: "3/4" },
-            { question: "c) minutes", attendu: "30" },
-            { question: "d)", attendu: "1/2", exact: true },
+            { question: "c)", attendu: "3/4" },
+            { question: "d)", attendu: "30" },
+            { question: "e)", attendu: "1/2", exact: true },
           ],
           micros: ["fraction_defi", "fraction_decimale", "fraction_equivalente"],
         },
         {
           titre: "La fresque de la classe",
-          enonce: "Avec Awa, artiste peintre, la classe peint une fresque de 12 carreaux égaux : la mer, le sable, la forêt, et un carreau encore vide.\na) Écris la fraction de la fresque pour chaque partie.\nb) Simplifie la fraction de la mer, puis celle du sable.\nc) Écris la fraction de la mer en pourcentage.\nd) La mer et le sable ensemble couvrent-ils plus des $\\dfrac{3}{4}$ de la fresque ?",
+          enonce: "Avec Awa, artiste peintre, la classe peint une fresque de 12 carreaux égaux : la mer, le sable, la forêt, et un carreau encore vide.\na) Écris la fraction de la fresque pour chaque partie.\nb) Simplifie la fraction de la mer.\nc) Simplifie la fraction du sable.\nd) Écris la fraction de la mer en pourcentage.\ne) La mer et le sable ensemble couvrent-ils plus des $\\dfrac{3}{4}$ de la fresque ?",
           figure: carreaux(3, 4, [
             { n: 6, nom: "mer" },
             { n: 3, nom: "sable" },
             { n: 2, nom: "forêt" },
           ], "vide"),
           correction:
-            "a) Le tout, ce sont les 12 carreaux. Mer : $\\dfrac{6}{12}$ ; sable : $\\dfrac{3}{12}$ ; forêt : $\\dfrac{2}{12}$ ; vide : $\\dfrac{1}{12}$.\nb) 6 ÷ 6 = 1 et 12 ÷ 6 = 2 : $\\dfrac{6}{12} = \\dfrac{1}{2}$.\n3 ÷ 3 = 1 et 12 ÷ 3 = 4 : $\\dfrac{3}{12} = \\dfrac{1}{4}$.\nc) $\\dfrac{1}{2} = \\dfrac{50}{100}$ : 50 %.\nd) Ensemble : 6 + 3 = 9 carreaux, soit $\\dfrac{9}{12}$. Et $\\dfrac{3}{4} = \\dfrac{9}{12}$ (× 3 en haut et en bas). Pas plus : exactement les trois quarts.\n⛔ Le piège du a) : écrire $\\dfrac{6}{3}$ pour la mer, en comparant au sable. Une fraction de la fresque se rapporte au TOUT : les 12 carreaux.\nRéponse : a) $\\dfrac{6}{12}$, $\\dfrac{3}{12}$, $\\dfrac{2}{12}$, $\\dfrac{1}{12}$ ; b) $\\dfrac{1}{2}$ et $\\dfrac{1}{4}$ ; c) 50 % ; d) non, exactement $\\dfrac{3}{4}$.",
+            "a) Le tout, ce sont les 12 carreaux. Mer : $\\dfrac{6}{12}$ ; sable : $\\dfrac{3}{12}$ ; forêt : $\\dfrac{2}{12}$ ; vide : $\\dfrac{1}{12}$.\nb) 6 ÷ 6 = 1 et 12 ÷ 6 = 2 : $\\dfrac{6}{12} = \\dfrac{1}{2}$.\nc) 3 ÷ 3 = 1 et 12 ÷ 3 = 4 : $\\dfrac{3}{12} = \\dfrac{1}{4}$.\nd) $\\dfrac{1}{2} = \\dfrac{50}{100}$ : 50 %.\ne) Ensemble : 6 + 3 = 9 carreaux, soit $\\dfrac{9}{12}$. Et $\\dfrac{3}{4} = \\dfrac{9}{12}$ (× 3 en haut et en bas). Pas plus : exactement les trois quarts.\n⛔ Le piège du a) : écrire $\\dfrac{6}{3}$ pour la mer, en comparant au sable. Une fraction de la fresque se rapporte au TOUT : les 12 carreaux.\nRéponse : a) $\\dfrac{6}{12}$, $\\dfrac{3}{12}$, $\\dfrac{2}{12}$, $\\dfrac{1}{12}$ ; b) $\\dfrac{1}{2}$ ; c) $\\dfrac{1}{4}$ ; d) 50 % ; e) non, exactement $\\dfrac{3}{4}$.",
           reponses: [
             { question: "a) mer", attendu: "6/12" },
             { question: "a) sable", attendu: "3/12" },
             { question: "a) forêt", attendu: "2/12" },
             { question: "a) vide", attendu: "1/12" },
-            { question: "b) mer", attendu: "1/2", exact: true },
-            { question: "b) sable", attendu: "1/4", exact: true },
-            { question: "c)", attendu: "50 %" },
-            { question: "d)", attendu: "non" },
+            { question: "b)", attendu: "1/2", exact: true },
+            { question: "c)", attendu: "1/4", exact: true },
+            { question: "d)", attendu: "50 %" },
+            { question: "e)", attendu: "non" },
           ],
           micros: ["fraction_defi", "fraction_equivalente", "fraction_decimale"],
         },
@@ -419,20 +419,20 @@ export const exercicesFractionCm2: FicheExercicesData = {
         },
         {
           titre: "Le sac de billes",
-          enonce: "Lina a 20 billes, rangées par 5. Un quart des billes sont bleues. Deux cinquièmes sont orange. Les autres sont vertes.\na) Combien de billes bleues ?\nb) Combien de billes orange ?\nc) Combien de billes vertes ? Quelle fraction des billes ?\nd) Écris la part des billes vertes en pourcentage.",
+          enonce: "Lina a 20 billes, rangées par 5. Un quart des billes sont bleues. Deux cinquièmes sont orange. Les autres sont vertes.\na) Combien de billes bleues ?\nb) Combien de billes orange ?\nc) Combien de billes vertes ?\nd) Quelle fraction des billes sont vertes ?\ne) Écris la part des billes vertes en pourcentage.",
           figure: jetons(4, 5, [
             { n: 5, nom: "bleues" },
             { n: 8, nom: "orange" },
             { n: 7, nom: "vertes" },
           ]),
           correction:
-            "a) $\\dfrac{1}{4}$ de 20 : je partage 20 en 4 parts égales. 20 ÷ 4 = 5 billes bleues : une rangée sur quatre.\nb) $\\dfrac{2}{5}$ de 20 : je partage en 5 parts égales, 20 ÷ 5 = 4. J'en prends 2 : 2 × 4 = 8 billes orange.\nc) 20 − 5 − 8 = 7 billes vertes : $\\dfrac{7}{20}$ des billes.\nd) 20 × 5 = 100 : $\\dfrac{7}{20} = \\dfrac{35}{100}$, soit 35 %.\n⛔ Le piège du b) : calculer 20 ÷ 2. Je divise par le nombre du BAS, puis je multiplie par celui du HAUT.\nRéponse : a) 5 ; b) 8 ; c) 7, soit $\\dfrac{7}{20}$ ; d) 35 %.",
+            "a) $\\dfrac{1}{4}$ de 20 : je partage 20 en 4 parts égales. 20 ÷ 4 = 5 billes bleues : une rangée sur quatre.\nb) $\\dfrac{2}{5}$ de 20 : je partage en 5 parts égales, 20 ÷ 5 = 4. J'en prends 2 : 2 × 4 = 8 billes orange.\nc) 20 − 5 − 8 = 7 billes vertes.\nd) 7 billes sur 20 : $\\dfrac{7}{20}$ des billes.\ne) 20 × 5 = 100 : $\\dfrac{7}{20} = \\dfrac{35}{100}$, soit 35 %.\n⛔ Le piège du b) : calculer 20 ÷ 2. Je divise par le nombre du BAS, puis je multiplie par celui du HAUT.\nRéponse : a) 5 ; b) 8 ; c) 7 ; d) $\\dfrac{7}{20}$ ; e) 35 %.",
           reponses: [
             { question: "a)", attendu: "5" },
             { question: "b)", attendu: "8" },
-            { question: "c) nombre", attendu: "7" },
-            { question: "c) fraction", attendu: "7/20" },
-            { question: "d)", attendu: "35 %" },
+            { question: "c)", attendu: "7" },
+            { question: "d)", attendu: "7/20" },
+            { question: "e)", attendu: "35 %" },
           ],
           micros: ["fraction_defi", "fraction_representer", "fraction_decimale"],
         },

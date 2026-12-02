@@ -195,17 +195,17 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
         {
           titre: "Des degrés Celsius aux degrés Fahrenheit",
           enonce:
-            "En physique, on convertit une température $x$, en degrés Celsius, en degrés Fahrenheit par la fonction $f(x) = 1{,}8x + 32$.\na) Calculer $f(0)$ et $f(100)$. Que représentent ces deux températures ?\nb) Calculer le taux d'accroissement de $f$ entre $0$ et $100$. L'interpréter.\nc) $f$ est-elle croissante ? Était-ce prévisible ?\nd) Convertir $20$ °C, puis $-10$ °C.",
+            "En physique, on convertit une température $x$, en degrés Celsius, en degrés Fahrenheit par la fonction $f(x) = 1{,}8x + 32$.\na) Calculer $f(0)$ et $f(100)$.\nb) Que représentent ces deux températures ?\nc) Calculer le taux d'accroissement de $f$ entre $0$ et $100$.\nd) Interpréter ce taux.\ne) $f$ est-elle croissante ?\nf) Ce sens de variation était-il prévisible ?\ng) Convertir $20$ °C, puis $-10$ °C.",
           reponses: [
             { question: "a) f(0)", attendu: "32" },
             { question: "a) f(100)", attendu: "212" },
-            { question: "b)", attendu: "1,8" },
-            { question: "c)", attendu: ["oui", "croissante"] },
-            { question: "d) 20 °C", attendu: "68" },
-            { question: "d) -10 °C", attendu: "14" },
+            { question: "c)", attendu: "1,8" },
+            { question: "e)", attendu: ["oui", "croissante"] },
+            { question: "g) 20 °C", attendu: "68" },
+            { question: "g) -10 °C", attendu: "14" },
           ],
           correction:
-            "a) $f(0) = 32$ et $f(100) = 1{,}8 \\times 100 + 32 = 212$ : à la pression atmosphérique normale, l'eau gèle à $32$ °F et bout à $212$ °F.\nb) $\\dfrac{212 - 32}{100 - 0} = \\dfrac{180}{100} = 1{,}8$ : un degré Celsius de plus, c'est $1{,}8$ degré Fahrenheit de plus. C'est le coefficient directeur.\nc) $a = 1{,}8 > 0$ : $f$ est croissante. Normal : plus il fait chaud en Celsius, plus il fait chaud en Fahrenheit.\nd) $f(20) = 1{,}8 \\times 20 + 32 = 68$ °F et $f(-10) = 1{,}8 \\times (-10) + 32 = 14$ °F.\n⚠️ $f$ n'est pas linéaire : $0$ °C ne donne pas $0$ °F, et doubler une température en Celsius ne la double pas en Fahrenheit.\nSur le dessin (en dizaines de degrés sur les deux axes), la droite coupe l'axe vertical en $3{,}2$.",
+            "a) $f(0) = 32$ et $f(100) = 1{,}8 \\times 100 + 32 = 212$.\nb) À la pression atmosphérique normale, l'eau gèle à $0$ °C, soit $32$ °F, et bout à $100$ °C, soit $212$ °F.\nc) $\\dfrac{212 - 32}{100 - 0} = \\dfrac{180}{100} = 1{,}8$.\nd) Un degré Celsius de plus, c'est $1{,}8$ degré Fahrenheit de plus. C'est le coefficient directeur.\ne) $a = 1{,}8 > 0$ : $f$ est croissante.\nf) Oui : plus il fait chaud en Celsius, plus il fait chaud en Fahrenheit.\ng) $f(20) = 1{,}8 \\times 20 + 32 = 68$ °F et $f(-10) = 1{,}8 \\times (-10) + 32 = 14$ °F.\n⚠️ $f$ n'est pas linéaire : $0$ °C ne donne pas $0$ °F, et doubler une température en Celsius ne la double pas en Fahrenheit.\nSur le dessin (en dizaines de degrés sur les deux axes), la droite coupe l'axe vertical en $3{,}2$.",
           schema: repere([-2, 5, -1, 12], [{ q: [0, 1.8, 3.2] }], [
             { x: -1, y: 1.4, label: "" },
             { x: 0, y: 3.2, label: "" },
@@ -216,14 +216,14 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
         {
           titre: "Un arbre qui grandit",
           enonce:
-            "Un jeune chêne est planté dans un parc. On modélise sa hauteur, en mètres, par une fonction affine $h$ du temps $t$, en années : $h(2) = 3{,}1$ et $h(10) = 7{,}1$ (chiffres d'un modèle).\na) Calculer le taux d'accroissement de $h$ entre $2$ et $10$. Que représente-t-il ?\nb) En déduire l'expression de $h(t)$.\nc) Quelle était la hauteur de l'arbre à la plantation ?",
+            "Un jeune chêne est planté dans un parc. On modélise sa hauteur, en mètres, par une fonction affine $h$ du temps $t$, en années : $h(2) = 3{,}1$ et $h(10) = 7{,}1$ (chiffres d'un modèle).\na) Calculer le taux d'accroissement de $h$ entre $2$ et $10$.\nb) Que représente ce taux ?\nc) En déduire l'expression de $h(t)$.\nd) Quelle était la hauteur de l'arbre à la plantation ?",
           reponses: [
             { question: "a)", attendu: "0,5" },
-            { question: "b)", attendu: "h(t) = 0,5t + 2,1" },
-            { question: "c)", attendu: "2,1" },
+            { question: "c)", attendu: "h(t) = 0,5t + 2,1" },
+            { question: "d)", attendu: "2,1" },
           ],
           correction:
-            "a) $\\dfrac{7{,}1 - 3{,}1}{10 - 2} = \\dfrac{4}{8} = 0{,}5$ : l'arbre grandit de $0{,}5$ m, soit $50$ cm, par an.\nb) $h(t) = 0{,}5t + b$ et $h(2) = 3{,}1$ : $0{,}5 \\times 2 + b = 3{,}1$, donc $b = 3{,}1 - 1 = 2{,}1$. Ainsi $h(t) = 0{,}5t + 2{,}1$.\nc) À la plantation, $t = 0$ : $h(0) = 2{,}1$ m.\n✔️ $h(10) = 0{,}5 \\times 10 + 2{,}1 = 7{,}1$.\n⭐ $b$ n'est pas « rien » : c'est la hauteur du jeune arbre qu'on a planté.",
+            "a) $\\dfrac{7{,}1 - 3{,}1}{10 - 2} = \\dfrac{4}{8} = 0{,}5$.\nb) L'arbre grandit de $0{,}5$ m, soit $50$ cm, par an.\nc) $h(t) = 0{,}5t + b$ et $h(2) = 3{,}1$ : $0{,}5 \\times 2 + b = 3{,}1$, donc $b = 3{,}1 - 1 = 2{,}1$. Ainsi $h(t) = 0{,}5t + 2{,}1$.\nd) À la plantation, $t = 0$ : $h(0) = 2{,}1$ m.\n✔️ $h(10) = 0{,}5 \\times 10 + 2{,}1 = 7{,}1$.\n⭐ $b$ n'est pas « rien » : c'est la hauteur du jeune arbre qu'on a planté.",
           schema: repere([-1, 12, -1, 9], [{ q: [0, 0.5, 2.1] }], [
             { x: 2, y: 3.1, label: "" },
             { x: 10, y: 7.1, label: "" },
@@ -233,29 +233,29 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
         {
           titre: "Le coût de fabrication",
           enonce:
-            "Un atelier fabrique des tables en bois. Son coût de production, en euros, est une fonction affine $C$ du nombre $q$ de tables : $C(10) = 1\\,500$ et $C(30) = 2\\,300$ (chiffres d'un modèle).\na) Calculer le taux d'accroissement de $C$ entre $10$ et $30$. Que représente-t-il ?\nb) Déterminer $C(q)$. Que représente $C(0)$ ?\nc) La fonction $C$ est-elle croissante ?",
+            "Un atelier fabrique des tables en bois. Son coût de production, en euros, est une fonction affine $C$ du nombre $q$ de tables : $C(10) = 1\\,500$ et $C(30) = 2\\,300$ (chiffres d'un modèle).\na) Calculer le taux d'accroissement de $C$ entre $10$ et $30$.\nb) Que représente ce taux ?\nc) Déterminer $C(q)$.\nd) Que représente $C(0)$ ?\ne) La fonction $C$ est-elle croissante ?",
           reponses: [
             { question: "a)", attendu: "40" },
-            { question: "b)", attendu: "C(q) = 40q + 1100" },
-            { question: "c)", attendu: ["oui", "croissante"] },
+            { question: "c)", attendu: "C(q) = 40q + 1100" },
+            { question: "e)", attendu: ["oui", "croissante"] },
           ],
           correction:
-            "a) $\\dfrac{2\\,300 - 1\\,500}{30 - 10} = \\dfrac{800}{20} = 40$ : chaque table de plus coûte $40$ € à fabriquer.\nb) $C(q) = 40q + b$ et $C(10) = 1\\,500$ : $40 \\times 10 + b = 1\\,500$, donc $b = 1\\,100$. Ainsi $C(q) = 40q + 1\\,100$.\n$C(0) = 1\\,100$ : ce sont les coûts FIXES (atelier, machines), payés même sans rien fabriquer.\nc) $a = 40 > 0$ : $C$ est croissante, plus on fabrique, plus cela coûte.\n⚠️ Le coût moyen d'une table n'est pas $40$ € : pour $10$ tables, c'est $\\dfrac{1\\,500}{10} = 150$ € par table, car les coûts fixes sont partagés.",
+            "a) $\\dfrac{2\\,300 - 1\\,500}{30 - 10} = \\dfrac{800}{20} = 40$.\nb) Chaque table de plus coûte $40$ € à fabriquer.\nc) $C(q) = 40q + b$ et $C(10) = 1\\,500$ : $40 \\times 10 + b = 1\\,500$, donc $b = 1\\,100$. Ainsi $C(q) = 40q + 1\\,100$.\nd) $C(0) = 1\\,100$ : ce sont les coûts FIXES (atelier, machines), payés même sans rien fabriquer.\ne) $a = 40 > 0$ : $C$ est croissante, plus on fabrique, plus cela coûte.\n⚠️ Le coût moyen d'une table n'est pas $40$ € : pour $10$ tables, c'est $\\dfrac{1\\,500}{10} = 150$ € par table, car les coûts fixes sont partagés.",
           schema: ecranSeulement(tableau(["tables q", "0", "10", "20", "30"], ["coût (€)", "1 100", "1 500", "1 900", "2 300"])),
           micros: ["lin_affine_taux_accroissement", "lin_affine_expression", "lin_affine_variation"],
         },
         {
           titre: "Le réservoir d'une voiture",
           enonce:
-            "Une voiture part avec $50$ L d'essence. Le volume restant, en litres, après $d$ kilomètres, est modélisé par $V(d) = 50 - 0{,}06d$.\na) Quel est le sens de variation de $V$ ? Pourquoi ?\nb) Calculer le taux d'accroissement de $V$ entre $100$ et $500$. L'interpréter en litres aux $100$ km.\nc) Combien reste-t-il d'essence après $500$ km ?",
+            "Une voiture part avec $50$ L d'essence. Le volume restant, en litres, après $d$ kilomètres, est modélisé par $V(d) = 50 - 0{,}06d$.\na) Quel est le sens de variation de $V$ ?\nb) Pourquoi $V$ a-t-elle ce sens de variation ?\nc) Calculer le taux d'accroissement de $V$ entre $100$ et $500$. L'interpréter en litres aux $100$ km.\nd) Combien reste-t-il d'essence après $500$ km ?",
           reponses: [
             { question: "a)", attendu: ["décroissante"] },
-            { question: "b) taux", attendu: "-0,06" },
-            { question: "b) L aux 100 km", attendu: "6" },
-            { question: "c)", attendu: "20" },
+            { question: "c) taux", attendu: "-0,06" },
+            { question: "c) L aux 100 km", attendu: "6" },
+            { question: "d)", attendu: "20" },
           ],
           correction:
-            "a) $a = -0{,}06 < 0$ : $V$ est décroissante, le réservoir se vide en roulant.\nb) $V(100) = 50 - 0{,}06 \\times 100 = 44$ et $V(500) = 50 - 0{,}06 \\times 500 = 20$. Taux : $\\dfrac{20 - 44}{500 - 100} = \\dfrac{-24}{400} = -0{,}06$ L par km.\nLa voiture consomme $0{,}06 \\times 100 = 6$ litres aux $100$ km.\nc) $V(500) = 20$ : il reste $20$ L.\nSur le dessin (en centaines de km et en dizaines de litres), la droite descend et atteindrait l'axe horizontal vers $833$ km.\n⚠️ Le taux est NÉGATIF, car le volume baisse. La consommation, elle, se dit avec un nombre positif.",
+            "a) $V$ est décroissante.\nb) $a = -0{,}06 < 0$ : le réservoir se vide en roulant.\nc) $V(100) = 50 - 0{,}06 \\times 100 = 44$ et $V(500) = 50 - 0{,}06 \\times 500 = 20$. Taux : $\\dfrac{20 - 44}{500 - 100} = \\dfrac{-24}{400} = -0{,}06$ L par km.\nLa voiture consomme $0{,}06 \\times 100 = 6$ litres aux $100$ km.\nd) $V(500) = 20$ : il reste $20$ L.\nSur le dessin (en centaines de km et en dizaines de litres), la droite descend et atteindrait l'axe horizontal vers $833$ km.\n⚠️ Le taux est NÉGATIF, car le volume baisse. La consommation, elle, se dit avec un nombre positif.",
           schema: repere([-1, 9, -1, 6], [{ q: [0, -0.6, 5] }], [
             { x: 1, y: 4.4, label: "" },
             { x: 5, y: 2, label: "" },
@@ -278,15 +278,15 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
         {
           titre: "La batterie d'un téléphone",
           enonce:
-            "La charge de la batterie d'un téléphone, en %, est une fonction affine $B$ du temps $t$, en heures écoulées depuis 8 h. À 10 h, elle est de $76$ % ; à 14 h, de $52$ % (chiffres d'un modèle).\na) Calculer le taux d'accroissement de $B$ entre $t = 2$ et $t = 6$. L'interpréter.\nb) Déterminer $B(t)$. Quelle était la charge à 8 h ?\nc) Quelle charge ce modèle prévoit-il à 20 h ?",
+            "La charge de la batterie d'un téléphone, en %, est une fonction affine $B$ du temps $t$, en heures écoulées depuis 8 h. À 10 h, elle est de $76$ % ; à 14 h, de $52$ % (chiffres d'un modèle).\na) Calculer le taux d'accroissement de $B$ entre $t = 2$ et $t = 6$.\nb) Interpréter ce taux.\nc) Déterminer $B(t)$.\nd) Quelle était la charge à 8 h ?\ne) Quelle charge ce modèle prévoit-il à 20 h ?",
           reponses: [
             { question: "a)", attendu: "-6" },
-            { question: "b) B(t)", attendu: "B(t) = -6t + 88" },
-            { question: "b) charge à 8 h", attendu: "88" },
-            { question: "c)", attendu: "16" },
+            { question: "c)", attendu: "B(t) = -6t + 88" },
+            { question: "d)", attendu: "88" },
+            { question: "e)", attendu: "16" },
           ],
           correction:
-            "a) À 10 h, $t = 2$ ; à 14 h, $t = 6$. Taux : $\\dfrac{52 - 76}{6 - 2} = \\dfrac{-24}{4} = -6$ : la batterie perd $6$ points de pourcentage par heure.\nb) $B(t) = -6t + b$ et $B(2) = 76$ : $-6 \\times 2 + b = 76$, donc $b = 88$. Ainsi $B(t) = -6t + 88$ : à 8 h, la charge était de $88$ %.\nc) 20 h, c'est $t = 12$ : $B(12) = -6 \\times 12 + 88 = 16$ %.\n⚠️ $t$ compte les heures DEPUIS 8 h : 14 h, c'est $t = 6$, pas $t = 14$.\nSur le dessin (en dizaines de %), la droite descend d'un peu plus d'un demi-carreau par heure.",
+            "a) À 10 h, $t = 2$ ; à 14 h, $t = 6$. Taux : $\\dfrac{52 - 76}{6 - 2} = \\dfrac{-24}{4} = -6$.\nb) La batterie perd $6$ points de pourcentage par heure.\nc) $B(t) = -6t + b$ et $B(2) = 76$ : $-6 \\times 2 + b = 76$, donc $b = 88$. Ainsi $B(t) = -6t + 88$.\nd) À 8 h, $t = 0$ : $B(0) = 88$, la charge était de $88$ %.\ne) 20 h, c'est $t = 12$ : $B(12) = -6 \\times 12 + 88 = 16$ %.\n⚠️ $t$ compte les heures DEPUIS 8 h : 14 h, c'est $t = 6$, pas $t = 14$.\nSur le dessin (en dizaines de %), la droite descend d'un peu plus d'un demi-carreau par heure.",
           schema: repere([-1, 13, -1, 10], [{ q: [0, -0.6, 8.8] }], [
             { x: 2, y: 7.6, label: "" },
             { x: 6, y: 5.2, label: "" },
@@ -297,16 +297,16 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
         {
           titre: "La distance de freinage",
           enonce:
-            "Dans un modèle de sécurité routière, le tableau donne la distance de freinage d'une voiture sur route sèche selon sa vitesse.\na) Calculer le taux d'accroissement entre $0$ et $50$ km/h, puis entre $50$ et $100$ km/h.\nb) La distance de freinage est-elle une fonction affine de la vitesse ?\nc) Un élève prolonge la droite qui passe par les deux premiers points. Quelle distance prévoit-il à $100$ km/h ? Qu'en penser ?",
+            "Dans un modèle de sécurité routière, le tableau donne la distance de freinage d'une voiture sur route sèche selon sa vitesse.\na) Calculer le taux d'accroissement entre $0$ et $50$ km/h.\nb) Calculer le taux d'accroissement entre $50$ et $100$ km/h.\nc) La distance de freinage est-elle une fonction affine de la vitesse ?\nd) Un élève prolonge la droite qui passe par les deux premiers points. Quelle distance prévoit-il à $100$ km/h ?\ne) Que penser de cette prévision ?",
           figure: tableau(["vitesse (km/h)", "0", "50", "100"], ["freinage (m)", 0, 15, 60]),
           reponses: [
-            { question: "a) entre 0 et 50", attendu: "0,3" },
-            { question: "a) entre 50 et 100", attendu: "0,9" },
-            { question: "b)", attendu: ["non"] },
-            { question: "c)", attendu: "30" },
+            { question: "a)", attendu: "0,3" },
+            { question: "b)", attendu: "0,9" },
+            { question: "c)", attendu: ["non"] },
+            { question: "d)", attendu: "30" },
           ],
           correction:
-            "a) Entre $0$ et $50$ : $\\dfrac{15 - 0}{50 - 0} = 0{,}3$ m par km/h. Entre $50$ et $100$ : $\\dfrac{60 - 15}{100 - 50} = \\dfrac{45}{50} = 0{,}9$ m par km/h.\nb) Les deux taux sont différents : la distance de freinage n'est PAS une fonction affine de la vitesse.\nc) Avec un taux de $0{,}3$, il prévoit $0{,}3 \\times 100 = 30$ m, au lieu de $60$ m : il se trompe de moitié.\nSur le dessin (en dizaines), la courbe bleue se redresse et quitte la droite orange.\n⭐ En physique, la distance de freinage est proportionnelle au CARRÉ de la vitesse : rouler deux fois plus vite, c'est freiner sur une distance quatre fois plus longue.\n⚠️ Un modèle affine faux peut être dangereux : ici, il sous-estime la distance.",
+            "a) Entre $0$ et $50$ : $\\dfrac{15 - 0}{50 - 0} = 0{,}3$ m par km/h.\nb) Entre $50$ et $100$ : $\\dfrac{60 - 15}{100 - 50} = \\dfrac{45}{50} = 0{,}9$ m par km/h.\nc) Les deux taux sont différents : la distance de freinage n'est PAS une fonction affine de la vitesse.\nd) Avec un taux de $0{,}3$, il prévoit $0{,}3 \\times 100 = 30$ m.\ne) La vraie distance est $60$ m : il se trompe de moitié.\nSur le dessin (en dizaines), la courbe bleue se redresse et quitte la droite orange.\n⭐ En physique, la distance de freinage est proportionnelle au CARRÉ de la vitesse : rouler deux fois plus vite, c'est freiner sur une distance quatre fois plus longue.\n⚠️ Un modèle affine faux peut être dangereux : ici, il sous-estime la distance.",
           schema: repere([-1, 11, -1, 7], [{ q: [0.06, 0, 0] }, { pts: [[0, 0], [10, 3]], couleur: ORANGE }], [
             { x: 5, y: 1.5, label: "" },
             { x: 10, y: 6, label: "" },
@@ -316,14 +316,14 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
         {
           titre: "Un smartphone d'occasion",
           enonce:
-            "Le prix de revente d'un smartphone est modélisé par une fonction affine du temps $t$, en mois : $600$ € neuf, $420$ € au bout de $12$ mois (chiffres d'un modèle).\na) Déterminer l'expression $P(t)$.\nb) Quel est son sens de variation ? Interpréter le coefficient directeur.\nc) Au bout de combien de mois le modèle donne-t-il un prix nul ?",
+            "Le prix de revente d'un smartphone est modélisé par une fonction affine du temps $t$, en mois : $600$ € neuf, $420$ € au bout de $12$ mois (chiffres d'un modèle).\na) Déterminer l'expression $P(t)$.\nb) Quel est le sens de variation de $P$ ?\nc) Interpréter le coefficient directeur de $P$.\nd) Au bout de combien de mois le modèle donne-t-il un prix nul ?",
           reponses: [
             { question: "a)", attendu: "P(t) = -15t + 600" },
             { question: "b)", attendu: ["décroissante"] },
-            { question: "c)", attendu: "40" },
+            { question: "d)", attendu: "40" },
           ],
           correction:
-            "a) $P(0) = 600$, donc $b = 600$. $a = \\dfrac{420 - 600}{12 - 0} = \\dfrac{-180}{12} = -15$. Ainsi $P(t) = -15t + 600$.\nb) $a = -15 < 0$ : $P$ est décroissante. Le téléphone perd $15$ € de valeur par mois.\nc) $-15t + 600 = 0$ donne $t = \\dfrac{600}{15} = 40$ mois, un peu plus de trois ans.\n⭐ Dans la réalité, un téléphone garde souvent une petite valeur : le modèle affine s'arrête avant.",
+            "a) $P(0) = 600$, donc $b = 600$. $a = \\dfrac{420 - 600}{12 - 0} = \\dfrac{-180}{12} = -15$. Ainsi $P(t) = -15t + 600$.\nb) $a = -15 < 0$ : $P$ est décroissante.\nc) Le téléphone perd $15$ € de valeur par mois.\nd) $-15t + 600 = 0$ donne $t = \\dfrac{600}{15} = 40$ mois, un peu plus de trois ans.\n⭐ Dans la réalité, un téléphone garde souvent une petite valeur : le modèle affine s'arrête avant.",
           schema: ecranSeulement(repere([-1, 5, -1, 7], [{ q: [0, -1.5, 6] }], [
             { x: 1.2, y: 4.2, label: "" },
             { x: 4, y: 0, label: "" },
@@ -347,7 +347,7 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
         {
           titre: "La fréquence cardiaque maximale",
           enonce:
-            "En sport, on estime souvent la fréquence cardiaque maximale, en battements par minute, par la formule $F(x) = 220 - x$, où $x$ est l'âge en années. Pour un entraînement d'endurance, on vise $70$ % de ce maximum : $E(x) = 0{,}7 \\times (220 - x)$.\na) Calculer $F(16)$ et $E(16)$.\nb) Montrer que $E$ est une fonction affine : donner son coefficient directeur et son ordonnée à l'origine.\nc) Quel est le sens de variation de $F$ et de $E$ ? Interpréter.\nd) Calculer le taux d'accroissement de $E$ entre $20$ et $60$ ans.",
+            "En sport, on estime souvent la fréquence cardiaque maximale, en battements par minute, par la formule $F(x) = 220 - x$, où $x$ est l'âge en années. Pour un entraînement d'endurance, on vise $70$ % de ce maximum : $E(x) = 0{,}7 \\times (220 - x)$.\na) Calculer $F(16)$ et $E(16)$.\nb) Montrer que $E$ est une fonction affine : donner son coefficient directeur et son ordonnée à l'origine.\nc) Quel est le sens de variation de $F$ et de $E$ ?\nd) Interpréter ce sens de variation.\ne) Calculer le taux d'accroissement de $E$ entre $20$ et $60$ ans.",
           reponses: [
             { question: "a) F(16)", attendu: "204" },
             { question: "a) E(16)", attendu: ["142,8", "143"] },
@@ -355,10 +355,10 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
             { question: "b) ordonnée à l'origine", attendu: "154" },
             { question: "c) F", attendu: ["décroissante"] },
             { question: "c) E", attendu: ["décroissante"] },
-            { question: "d)", attendu: "-0,7" },
+            { question: "e)", attendu: "-0,7" },
           ],
           correction:
-            "a) $F(16) = 220 - 16 = 204$ battements par minute, et $E(16) = 0{,}7 \\times 204 = 142{,}8$, soit environ $143$.\nb) On développe : $E(x) = 0{,}7 \\times 220 - 0{,}7x = 154 - 0{,}7x$. C'est une fonction affine, avec $a = -0{,}7$ et $b = 154$.\nc) $F$ a pour coefficient directeur $-1$, et $E$ a pour coefficient directeur $-0{,}7$ : les deux sont décroissantes. Avec l'âge, le cœur bat moins vite à l'effort.\nd) $E(20) = 154 - 0{,}7 \\times 20 = 140$ et $E(60) = 154 - 0{,}7 \\times 60 = 112$. Taux : $\\dfrac{112 - 140}{60 - 20} = \\dfrac{-28}{40} = -0{,}7$. On retrouve le coefficient directeur.\n⭐ Le diagramme le montre : la fréquence visée baisse de $7$ battements tous les $10$ ans.\n⚠️ Cette formule est une estimation moyenne : d'une personne à l'autre, le vrai maximum varie.",
+            "a) $F(16) = 220 - 16 = 204$ battements par minute, et $E(16) = 0{,}7 \\times 204 = 142{,}8$, soit environ $143$.\nb) On développe : $E(x) = 0{,}7 \\times 220 - 0{,}7x = 154 - 0{,}7x$. C'est une fonction affine, avec $a = -0{,}7$ et $b = 154$.\nc) $F$ a pour coefficient directeur $-1$, et $E$ a pour coefficient directeur $-0{,}7$ : les deux sont décroissantes.\nd) Avec l'âge, le cœur bat moins vite à l'effort.\ne) $E(20) = 154 - 0{,}7 \\times 20 = 140$ et $E(60) = 154 - 0{,}7 \\times 60 = 112$. Taux : $\\dfrac{112 - 140}{60 - 20} = \\dfrac{-28}{40} = -0{,}7$. On retrouve le coefficient directeur.\n⭐ Le diagramme le montre : la fréquence visée baisse de $7$ battements tous les $10$ ans.\n⚠️ Cette formule est une estimation moyenne : d'une personne à l'autre, le vrai maximum varie.",
           schema: diagramme("barres", [
             { label: "20 ans", value: 140 },
             { label: "40 ans", value: 126 },
@@ -369,17 +369,18 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
         {
           titre: "Le salaire d'un commercial",
           enonce:
-            "Un commercial touche chaque mois un fixe de $1\\,400$ € et une commission de $5$ % du chiffre d'affaires $x$ qu'il réalise, en euros.\na) Exprimer son salaire $S(x)$. Est-ce une fonction affine ?\nb) Calculer $S(10\\,000)$ et $S(30\\,000)$, puis le taux d'accroissement entre ces deux valeurs. L'interpréter.\nc) Quel est le sens de variation de $S$ ?\nd) Quel chiffre d'affaires lui faut-il pour gagner $2\\,000$ € ?",
+            "Un commercial touche chaque mois un fixe de $1\\,400$ € et une commission de $5$ % du chiffre d'affaires $x$ qu'il réalise, en euros.\na) Exprimer son salaire $S(x)$.\nb) $S$ est-elle une fonction affine ?\nc) Calculer $S(10\\,000)$ et $S(30\\,000)$.\nd) Calculer le taux d'accroissement de $S$ entre $10\\,000$ et $30\\,000$.\ne) Interpréter ce taux.\nf) Quel est le sens de variation de $S$ ?\ng) Quel chiffre d'affaires lui faut-il pour gagner $2\\,000$ € ?",
           reponses: [
             { question: "a)", attendu: "S(x) = 0,05x + 1400" },
-            { question: "b) S(10 000)", attendu: "1900" },
-            { question: "b) S(30 000)", attendu: "2900" },
-            { question: "b) taux", attendu: "0,05" },
-            { question: "c)", attendu: ["croissante"] },
-            { question: "d)", attendu: "12000" },
+            { question: "b)", attendu: ["oui"] },
+            { question: "c) S(10 000)", attendu: "1900" },
+            { question: "c) S(30 000)", attendu: "2900" },
+            { question: "d)", attendu: "0,05" },
+            { question: "f)", attendu: ["croissante"] },
+            { question: "g)", attendu: "12000" },
           ],
           correction:
-            "a) $5$ % de $x$, c'est $0{,}05x$ : $S(x) = 0{,}05x + 1\\,400$. C'est une fonction affine, avec $a = 0{,}05$ et $b = 1\\,400$.\nb) $S(10\\,000) = 0{,}05 \\times 10\\,000 + 1\\,400 = 1\\,900$ et $S(30\\,000) = 0{,}05 \\times 30\\,000 + 1\\,400 = 2\\,900$.\nTaux : $\\dfrac{2\\,900 - 1\\,900}{30\\,000 - 10\\,000} = \\dfrac{1\\,000}{20\\,000} = 0{,}05$ : chaque euro vendu rapporte $5$ centimes, soit $5$ € pour $100$ € vendus.\nc) $a = 0{,}05 > 0$ : $S$ est croissante.\nd) $0{,}05x + 1\\,400 = 2\\,000$ donne $0{,}05x = 600$, donc $x = \\dfrac{600}{0{,}05} = 12\\,000$ €.\n⚠️ Le taux d'accroissement n'est pas le salaire : $0{,}05$, c'est ce que rapporte UN euro vendu de plus.\nSur le dessin (en dizaines de milliers d'euros de ventes, en milliers d'euros de salaire), la droite part de $1{,}4$.",
+            "a) $5$ % de $x$, c'est $0{,}05x$ : $S(x) = 0{,}05x + 1\\,400$.\nb) Oui, c'est une fonction affine, avec $a = 0{,}05$ et $b = 1\\,400$.\nc) $S(10\\,000) = 0{,}05 \\times 10\\,000 + 1\\,400 = 1\\,900$ et $S(30\\,000) = 0{,}05 \\times 30\\,000 + 1\\,400 = 2\\,900$.\nd) Taux : $\\dfrac{2\\,900 - 1\\,900}{30\\,000 - 10\\,000} = \\dfrac{1\\,000}{20\\,000} = 0{,}05$.\ne) Chaque euro vendu rapporte $5$ centimes, soit $5$ € pour $100$ € vendus.\nf) $a = 0{,}05 > 0$ : $S$ est croissante.\ng) $0{,}05x + 1\\,400 = 2\\,000$ donne $0{,}05x = 600$, donc $x = \\dfrac{600}{0{,}05} = 12\\,000$ €.\n⚠️ Le taux d'accroissement n'est pas le salaire : $0{,}05$, c'est ce que rapporte UN euro vendu de plus.\nSur le dessin (en dizaines de milliers d'euros de ventes, en milliers d'euros de salaire), la droite part de $1{,}4$.",
           schema: repere([-1, 4, -1, 4], [{ q: [0, 0.5, 1.4] }], [
             { x: 1, y: 1.9, label: "" },
             { x: 3, y: 2.9, label: "" },
@@ -409,17 +410,17 @@ export const exercicesLinAffinePremiere: FicheExercicesData = {
         {
           titre: "Une ville nouvelle",
           enonce:
-            "Une ville nouvelle est sortie de terre dans les années 1980. Le tableau donne sa population, en milliers d'habitants (chiffres d'un modèle). On note $P(x)$ la population, en milliers, $x$ années après 1990.\na) Calculer le taux d'accroissement de $P$ entre 1990 et 2000, puis entre 2000 et 2020. Que constate-t-on ?\nb) On suppose $P$ affine. Déterminer $P(x)$.\nc) Interpréter le coefficient directeur en habitants par an.\nd) Quelle population ce modèle prévoit-il en 2030 ?",
+            "Une ville nouvelle est sortie de terre dans les années 1980. Le tableau donne sa population, en milliers d'habitants (chiffres d'un modèle). On note $P(x)$ la population, en milliers, $x$ années après 1990.\na) Calculer le taux d'accroissement de $P$ entre 1990 et 2000.\nb) Calculer le taux d'accroissement de $P$ entre 2000 et 2020.\nc) Que constate-t-on en comparant ces deux taux ?\nd) On suppose $P$ affine. Déterminer $P(x)$.\ne) Interpréter le coefficient directeur en habitants par an.\nf) Quelle population ce modèle prévoit-il en 2030 ?",
           figure: tableau(["année", "1990", "2000", "2010", "2020"], ["habitants (milliers)", 4, 7, 10, 13]),
           reponses: [
-            { question: "a) 1990 → 2000", attendu: "0,3" },
-            { question: "a) 2000 → 2020", attendu: "0,3" },
-            { question: "b)", attendu: "P(x) = 0,3x + 4" },
-            { question: "c)", attendu: "300" },
-            { question: "d)", attendu: ["16000", "16"] },
+            { question: "a)", attendu: "0,3" },
+            { question: "b)", attendu: "0,3" },
+            { question: "d)", attendu: "P(x) = 0,3x + 4" },
+            { question: "e)", attendu: "300" },
+            { question: "f)", attendu: ["16000", "16"] },
           ],
           correction:
-            "a) Entre 1990 et 2000 : $\\dfrac{7 - 4}{10} = 0{,}3$. Entre 2000 et 2020 : $\\dfrac{13 - 7}{20} = \\dfrac{6}{20} = 0{,}3$. Le taux est le même, quels que soient les deux instants : c'est la marque d'une fonction affine.\nb) $a = 0{,}3$ et $b = P(0) = 4$ : $P(x) = 0{,}3x + 4$.\nc) $0{,}3$ millier d'habitants par an, ce sont $300$ habitants de plus chaque année.\nd) 2030, c'est $x = 40$ : $P(40) = 0{,}3 \\times 40 + 4 = 16$, soit $16\\,000$ habitants.\nSur le dessin (en dizaines d'années et en milliers d'habitants), les quatre points sont alignés.\n⚠️ Le taux entre 2000 et 2020 se divise par $20$ ans, pas par $10$.",
+            "a) Entre 1990 et 2000 : $\\dfrac{7 - 4}{10} = 0{,}3$.\nb) Entre 2000 et 2020 : $\\dfrac{13 - 7}{20} = \\dfrac{6}{20} = 0{,}3$.\nc) Le taux est le même, quels que soient les deux instants : c'est la marque d'une fonction affine.\nd) $a = 0{,}3$ et $b = P(0) = 4$ : $P(x) = 0{,}3x + 4$.\ne) $0{,}3$ millier d'habitants par an, ce sont $300$ habitants de plus chaque année.\nf) 2030, c'est $x = 40$ : $P(40) = 0{,}3 \\times 40 + 4 = 16$, soit $16\\,000$ habitants.\nSur le dessin (en dizaines d'années et en milliers d'habitants), les quatre points sont alignés.\n⚠️ Le taux entre 2000 et 2020 se divise par $20$ ans, pas par $10$.",
           schema: ecranSeulement(repere([-1, 4, -1, 14], [{ q: [0, 3, 4] }], [
             { x: 0, y: 4, label: "" },
             { x: 1, y: 7, label: "" },

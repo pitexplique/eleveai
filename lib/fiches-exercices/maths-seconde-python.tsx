@@ -287,41 +287,41 @@ export const exercicesPythonSeconde: FicheExercicesData = {
         },
         {
           titre: "Le CO₂ de l'atmosphère",
-          enonce: "À l'observatoire de Mauna Loa (Hawaï), la concentration moyenne de CO₂ dans l'air était d'environ $424$ ppm (parties par million) en 2024. On suppose qu'elle augmente de $2{,}5$ ppm par an.\na) En quelle année le programme prévoit-il le passage des $450$ ppm ?\nb) Quel est le type de co2 à la fin ? Pourquoi ?\nc) Que faut-il changer pour une hausse de $3$ ppm par an ? Quelle année obtient-on alors ?",
+          enonce: "À l'observatoire de Mauna Loa (Hawaï), la concentration moyenne de CO₂ dans l'air était d'environ $424$ ppm (parties par million) en 2024. On suppose qu'elle augmente de $2{,}5$ ppm par an.\na) En quelle année le programme prévoit-il le passage des $450$ ppm ?\nb) Quel est le type de co2 à la fin ?\nc) Pourquoi co2 a-t-il ce type à la fin ?\nd) Que faut-il changer pour une hausse de $3$ ppm par an ?\ne) Avec une hausse de $3$ ppm par an, quelle année le programme affiche-t-il ?",
           figure: programme(["co2 = 424", "annee = 2024", "while co2 < 450:", "    co2 = co2 + 2.5", "    annee = annee + 1", "print(annee)"]),
           reponses: [
             { question: "a)", attendu: "2035" },
-            { question: "c)", attendu: "2033" },
+            { question: "e)", attendu: "2033" },
           ],
           correction:
-            "a) Il faut monter de $450 - 424 = 26$ ppm. Au bout de $10$ ans, $424 + 25 = 449$ : encore sous $450$. Au bout de $11$ ans, $451{,}5$ : on sort.\nLe programme affiche $2035$.\nb) co2 valait l'entier $424$, mais on lui ajoute $2{,}5$ : il devient un float, « 451.5 ».\nc) On remplace « 2.5 » par « 3 ». Il faut alors $9$ ans ($424 + 27 = 451$) : le programme affiche $2033$.\n⭐ Le modèle ne dit rien de l'avenir réel : il dit ce qui arrive SI la hausse reste constante. En 2024, elle a d'ailleurs été plus forte que $2{,}5$ ppm.\n⛔ Le piège au a) : diviser, $\\dfrac{26}{2{,}5} = 10{,}4$, et répondre 2034. On compte des années entières, et $10$ ans ne suffisent pas.",
+            "a) Il faut monter de $450 - 424 = 26$ ppm. Au bout de $10$ ans, $424 + 25 = 449$ : encore sous $450$. Au bout de $11$ ans, $451{,}5$ : on sort.\nLe programme affiche $2035$.\nb) À la fin, co2 est un float : « 451.5 ».\nc) co2 valait l'entier $424$, mais on lui ajoute $2{,}5$ : il devient un float.\nd) On remplace « 2.5 » par « 3 ».\ne) Il faut alors $9$ ans ($424 + 27 = 451$) : le programme affiche $2033$.\n⭐ Le modèle ne dit rien de l'avenir réel : il dit ce qui arrive SI la hausse reste constante. En 2024, elle a d'ailleurs été plus forte que $2{,}5$ ppm.\n⛔ Le piège au a) : diviser, $\\dfrac{26}{2{,}5} = 10{,}4$, et répondre 2034. On compte des années entières, et $10$ ans ne suffisent pas.",
           schema: trace(["annee", "co2"], [[2024, 424], [2025, "426.5"], [2033, "446.5"], [2034, "449.0"], [2035, "451.5"]]),
           micros: ["python_boucle_non_bornee", "python_variable_affectation", "python_type_variable"],
         },
         {
           titre: "Deux dés : le 7 ou le 12 ?",
-          enonce: "On lance deux dés et on fait la somme. Ce programme compte, sur $36\\,000$ lancers, combien de fois on obtient $7$ et combien de fois $12$.\na) Compléter les deux lignes « if ».\nb) Quelles fréquences s'attend-on à trouver ? Justifier avec les $36$ issues possibles.\nc) Un joueur parie sur le $12$ « parce que c'est le plus gros ». A-t-il raison ?",
+          enonce: "On lance deux dés et on fait la somme. Ce programme compte, sur $36\\,000$ lancers, combien de fois on obtient $7$ et combien de fois $12$.\na) Compléter les deux lignes « if ».\nb) Quelles fréquences s'attend-on à trouver ?\nc) Justifier ces fréquences avec les $36$ issues possibles.\nd) Un joueur parie sur le $12$ « parce que c'est le plus gros ». A-t-il raison ?",
           figure: programme(["from random import randint", "sept = 0", "douze = 0", "for i in range(36000):", "    d1 = randint(1, 6)", "    d2 = randint(1, 6)", "    s = d1 + d2","    if ...:", "        sept = sept + 1", "    if ...:", "        douze = douze + 1", "print(sept, douze)"]),
           reponses: [
             { question: "b) le 7", attendu: "1/6" },
             { question: "b) le 12", attendu: "1/36" },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) « if s == 7: » et « if s == 12: » (deux « = » pour comparer).\nb) Deux dés donnent $6 \\times 6 = 36$ issues équiprobables. La somme $7$ en compte $6$ : (1 ; 6), (2 ; 5), (3 ; 4), (4 ; 3), (5 ; 2), (6 ; 1). La somme $12$ une seule : (6 ; 6).\nOn attend une fréquence proche de $\\dfrac{6}{36} = \\dfrac{1}{6}$ pour $7$, soit environ $6\\,000$ fois ; et proche de $\\dfrac{1}{36}$ pour $12$, soit environ $1\\,000$ fois.\nc) Non : le $7$ sort environ SIX fois plus souvent. Toutes les sommes ne sont pas équiprobables, même si chaque dé l'est.\n⛔ Le piège au b) : croire les onze sommes, de $2$ à $12$, également probables. Ce sont les $36$ COUPLES qui le sont.",
+            "a) « if s == 7: » et « if s == 12: » (deux « = » pour comparer).\nb) On attend une fréquence proche de $\\dfrac{1}{6}$ pour $7$, soit environ $6\\,000$ fois ; et proche de $\\dfrac{1}{36}$ pour $12$, soit environ $1\\,000$ fois.\nc) Deux dés donnent $6 \\times 6 = 36$ issues équiprobables. La somme $7$ en compte $6$ : (1 ; 6), (2 ; 5), (3 ; 4), (4 ; 3), (5 ; 2), (6 ; 1), d'où $\\dfrac{6}{36} = \\dfrac{1}{6}$. La somme $12$ une seule : (6 ; 6), d'où $\\dfrac{1}{36}$.\nd) Non : le $7$ sort environ SIX fois plus souvent. Toutes les sommes ne sont pas équiprobables, même si chaque dé l'est.\n⛔ Le piège au b) : croire les onze sommes, de $2$ à $12$, également probables. Ce sont les $36$ COUPLES qui le sont.",
           schema: diagramme("batons", [{ label: "2", value: 1 }, { label: "3", value: 2 }, { label: "4", value: 3 }, { label: "5", value: 4 }, { label: "6", value: 5 }, { label: "7", value: 6 }, { label: "8", value: 5 }, { label: "9", value: 4 }, { label: "10", value: 3 }, { label: "11", value: 2 }, { label: "12", value: 1 }], 5),
           micros: ["python_simulation", "python_boucle", "python_condition"],
         },
         {
           titre: "La racine de 2, pas à pas",
-          enonce: "On cherche $\\sqrt{2}$ sans la touche racine : on part de $1$ et on avance de $0{,}1$ tant que le carré reste sous $2$.\na) Faire la trace de x. Quel encadrement de $\\sqrt{2}$ obtient-on ?\nb) Python affiche en fait « 1.5000000000000004 ». Pourquoi pas « 1.5 » ?\nc) Que faut-il changer pour avoir un encadrement à $0{,}01$ près ? Python affiche alors « 1.4200000000000004 » : quel encadrement en déduit-on ?",
+          enonce: "On cherche $\\sqrt{2}$ sans la touche racine : on part de $1$ et on avance de $0{,}1$ tant que le carré reste sous $2$.\na) Faire la trace de x.\nb) Quel encadrement de $\\sqrt{2}$ obtient-on ?\nc) Python affiche en fait « 1.5000000000000004 ». Pourquoi pas « 1.5 » ?\nd) Que faut-il changer pour avoir un encadrement à $0{,}01$ près ?\ne) Python affiche alors « 1.4200000000000004 ». Quel encadrement de $\\sqrt{2}$ en déduit-on ?",
           figure: programme(["x = 1", "while x * x < 2:", "    x = x + 0.1", "print(x)"]),
           reponses: [
-            { question: "a)", attendu: "1,4 < √(2) < 1,5", ordre: true },
-            { question: "c)", attendu: "1,41 < √(2) < 1,42", ordre: true },
+            { question: "b)", attendu: "1,4 < √(2) < 1,5", ordre: true },
+            { question: "e)", attendu: "1,41 < √(2) < 1,42", ordre: true },
           ],
           correction:
-            "a) x vaut $1$, puis $1{,}1$ ; $1{,}2$ ; $1{,}3$ ; $1{,}4$ : leurs carrés, $1{,}21$ ; $1{,}44$ ; $1{,}69$ ; $1{,}96$, sont sous $2$. Avec $1{,}5$, le carré vaut $2{,}25$ : on sort.\n$1{,}4^2 < 2 < 1{,}5^2$, donc $1{,}4 < \\sqrt{2} < 1{,}5$.\nb) L'ordinateur calcule en BINAIRE, où $0{,}1$ ne s'écrit pas exactement (comme $\\dfrac{1}{3}$ en décimal). Chaque ajout garde une minuscule erreur, et elles s'accumulent : $1{,}5000000000000004$ au lieu de $1{,}5$.\nc) On remplace « 0.1 » par « 0.01 ». Le programme s'arrête au premier x dont le carré dépasse $2$, soit $1{,}42$ (à l'erreur près) : $1{,}41 < \\sqrt{2} < 1{,}42$.\n⭐ C'est un algorithme de BALAYAGE : plus le pas est petit, plus l'encadrement est fin — et plus la boucle tourne.\n⛔ Le piège au a) : répondre « $\\sqrt{2} \\approx 1{,}5$ ». Le programme donne la PREMIÈRE valeur trop grande : $\\sqrt{2}$ est juste avant.",
+            "a) x vaut $1$, puis $1{,}1$ ; $1{,}2$ ; $1{,}3$ ; $1{,}4$ : leurs carrés, $1{,}21$ ; $1{,}44$ ; $1{,}69$ ; $1{,}96$, sont sous $2$. Avec $1{,}5$, le carré vaut $2{,}25$ : on sort.\nb) $1{,}4^2 < 2 < 1{,}5^2$, donc $1{,}4 < \\sqrt{2} < 1{,}5$.\nc) L'ordinateur calcule en BINAIRE, où $0{,}1$ ne s'écrit pas exactement (comme $\\dfrac{1}{3}$ en décimal). Chaque ajout garde une minuscule erreur, et elles s'accumulent : $1{,}5000000000000004$ au lieu de $1{,}5$.\nd) On remplace « 0.1 » par « 0.01 ».\ne) Le programme s'arrête au premier x dont le carré dépasse $2$, soit $1{,}42$ (à l'erreur près) : $1{,}41 < \\sqrt{2} < 1{,}42$.\n⭐ C'est un algorithme de BALAYAGE : plus le pas est petit, plus l'encadrement est fin — et plus la boucle tourne.\n⛔ Le piège au b) : répondre « $\\sqrt{2} \\approx 1{,}5$ ». Le programme donne la PREMIÈRE valeur trop grande : $\\sqrt{2}$ est juste avant.",
           schema: trace(["x", "x * x", "< 2 ?"], [[1, 1, "oui"], ["1.1", "1.21", "oui"], ["1.2", "1.44", "oui"], ["1.3", "1.69", "oui"], ["1.4", "1.96", "oui"], ["1.5", "2.25", "non"]]),
           micros: ["python_boucle_non_bornee", "python_type_variable"],
         },

@@ -130,7 +130,7 @@ export const exercicesFonctions3e: FicheExercicesData = {
         },
         {
           enonce:
-            "La courbe donne la hauteur d'un ballon (en mètres) en fonction de la distance horizontale parcourue (en mètres). On note $h$ cette fonction.\na) De quelle hauteur le ballon part-il ?\nb) Lire $h(1)$.\nc) Quelle est l'image de $2$ par $h$ ? Que représente-t-elle ?",
+            "La courbe donne la hauteur d'un ballon (en mètres) en fonction de la distance horizontale parcourue (en mètres). On note $h$ cette fonction.\na) De quelle hauteur le ballon part-il ?\nb) Lire $h(1)$.\nc) Quelle est l'image de $2$ par $h$ ?\nd) Que représente cette image pour le ballon ?",
           reponses: [
             { question: "a)", attendu: "1" },
             { question: "b)", attendu: "4" },
@@ -138,7 +138,7 @@ export const exercicesFonctions3e: FicheExercicesData = {
           ],
           figure: repere([0, 4, -1, 7], [{ q: [-1, 4, 1] }]),
           correction:
-            "Pour lire une image, je pars de l'axe HORIZONTAL : je monte jusqu'à la courbe, puis je vais à l'horizontale jusqu'à l'axe vertical, où je lis le résultat.\na) Au départ, la distance vaut $0$. Je lis $h(0) = 1$ : le ballon part de $1$ m de haut.\nb) Je pars de $1$ sur l'axe horizontal, je monte jusqu'à la courbe, je lis $4$ sur l'axe vertical : $h(1) = 4$.\nc) Je pars de $2$ : $h(2) = 5$. C'est le point le plus haut de la courbe : le ballon monte à $5$ m quand il a parcouru $2$ m.\n⛔ Le piège au b) : partir de $1$ sur l'axe VERTICAL. On chercherait alors les antécédents de $1$, c'est-à-dire la question à l'envers.\nRéponse : $h(0) = 1$ ; $h(1) = 4$ ; $h(2) = 5$.",
+            "Pour lire une image, je pars de l'axe HORIZONTAL : je monte jusqu'à la courbe, puis je vais à l'horizontale jusqu'à l'axe vertical, où je lis le résultat.\na) Au départ, la distance vaut $0$. Je lis $h(0) = 1$ : le ballon part de $1$ m de haut.\nb) Je pars de $1$ sur l'axe horizontal, je monte jusqu'à la courbe, je lis $4$ sur l'axe vertical : $h(1) = 4$.\nc) Je pars de $2$ : $h(2) = 5$.\nd) C'est le point le plus haut de la courbe : le ballon monte à $5$ m quand il a parcouru $2$ m.\n⛔ Le piège au b) : partir de $1$ sur l'axe VERTICAL. On chercherait alors les antécédents de $1$, c'est-à-dire la question à l'envers.\nRéponse : a) $h(0) = 1$ ; b) $h(1) = 4$ ; c) $h(2) = 5$ ; d) la hauteur maximale du ballon, $5$ m.",
           schema: repere([0, 4, -1, 7], [{ q: [-1, 4, 1] }], [{ x: 0, y: 1 }, { x: 1, y: 4 }, { x: 2, y: 5, label: "sommet" }]),
           micros: ["fonction_image", "fonction_graphique"],
         },
@@ -167,17 +167,17 @@ export const exercicesFonctions3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Voici quatre fonctions : $f(x) = 4x$ ; $g(x) = 2x + 3$ ; $h(x) = x^2$ ; $k(x) = 5 - x$.\na) Lesquelles sont affines ? Lesquelles sont linéaires ?\nb) Calculer l'image de $0$ par chacune. Que remarque-t-on pour la fonction linéaire ?\nc) Pourquoi $h$ n'est-elle pas affine ?",
+            "Voici quatre fonctions : $f(x) = 4x$ ; $g(x) = 2x + 3$ ; $h(x) = x^2$ ; $k(x) = 5 - x$.\na) Lesquelles de ces fonctions sont affines ?\nb) Lesquelles sont linéaires ?\nc) Calculer l'image de $0$ par chacune.\nd) Que remarque-t-on pour la fonction linéaire ?\ne) Pourquoi $h$ n'est-elle pas affine ?",
           reponses: [
-            { question: "a) aff.", attendu: "f ; g ; k" },
-            { question: "a) lin.", attendu: "f" },
-            { question: "b) f(0)", attendu: "0" },
-            { question: "b) g(0)", attendu: "3" },
-            { question: "b) h(0)", attendu: "0" },
-            { question: "b) k(0)", attendu: "5" },
+            { question: "a)", attendu: "f ; g ; k" },
+            { question: "b)", attendu: "f" },
+            { question: "c) f(0)", attendu: "0" },
+            { question: "c) g(0)", attendu: "3" },
+            { question: "c) h(0)", attendu: "0" },
+            { question: "c) k(0)", attendu: "5" },
           ],
           correction:
-            "Une fonction affine s'écrit $x \\mapsto ax + b$ ; elle est linéaire quand, en plus, $b = 0$.\na) $f(x) = 4x$ : $a = 4$ et $b = 0$, elle est linéaire (donc aussi affine). $g(x) = 2x + 3$ : affine, avec $a = 2$ et $b = 3$. $k(x) = 5 - x = -x + 5$ : affine, avec $a = -1$ et $b = 5$. $h(x) = x^2$ n'est pas affine.\nb) $f(0) = 0$ ; $g(0) = 3$ ; $h(0) = 0$ ; $k(0) = 5$. Une fonction linéaire donne toujours $0$ pour $0$ : sa droite passe par l'origine.\nc) Dans $x^2$, $x$ est multiplié par lui-même : ce n'est pas « un nombre fois $x$, plus un nombre ». Sa courbe n'est pas une droite.\nSur le schéma : $f$ en bleu, $g$ en orange, $h$ en vert.\n⛔ Le piège : croire que $k$ n'est pas affine parce que le $x$ est à la fin. $5 - x$ s'écrit aussi $-x + 5$ : l'ordre ne change rien.\n⛔ Autre piège : $h(0) = 0$ ne suffit pas pour être linéaire, il faut d'abord être affine.\nRéponse : $f$, $g$ et $k$ sont affines ; seule $f$ est linéaire ; $h$ n'est ni l'une ni l'autre.",
+            "Une fonction affine s'écrit $x \\mapsto ax + b$ ; elle est linéaire quand, en plus, $b = 0$.\na) $f(x) = 4x$ : $a = 4$ et $b = 0$, elle est linéaire (donc aussi affine). $g(x) = 2x + 3$ : affine, avec $a = 2$ et $b = 3$. $k(x) = 5 - x = -x + 5$ : affine, avec $a = -1$ et $b = 5$. $h(x) = x^2$ n'est pas affine.\nb) Seule $f$ a $b = 0$ : seule $f$ est linéaire.\nc) $f(0) = 0$ ; $g(0) = 3$ ; $h(0) = 0$ ; $k(0) = 5$.\nd) Une fonction linéaire donne toujours $0$ pour $0$ : sa droite passe par l'origine.\ne) Dans $x^2$, $x$ est multiplié par lui-même : ce n'est pas « un nombre fois $x$, plus un nombre ». Sa courbe n'est pas une droite.\nSur le schéma : $f$ en bleu, $g$ en orange, $h$ en vert.\n⛔ Le piège : croire que $k$ n'est pas affine parce que le $x$ est à la fin. $5 - x$ s'écrit aussi $-x + 5$ : l'ordre ne change rien.\n⛔ Autre piège : $h(0) = 0$ ne suffit pas pour être linéaire, il faut d'abord être affine.\nRéponse : a) $f$, $g$ et $k$ sont affines ; b) seule $f$ est linéaire ; c) $0$, $3$, $0$ et $5$ ; d) la fonction linéaire donne $0$ pour $0$ ; e) $h$ n'est ni affine ni linéaire.",
           schema: repere([-2, 3, -2, 8], [{ q: [0, 4, 0] }, { q: [0, 2, 3], couleur: ORANGE }, { q: [1, 0, 0], couleur: VERT }], [{ x: 0, y: 0 }, { x: 0, y: 3 }]),
           micros: ["fonction_affine_lineaire"],
         },
@@ -197,18 +197,18 @@ export const exercicesFonctions3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Dans un village de montagne, un thermomètre enregistre la température (en °C) de minuit à midi. On note $T(x)$ la température $x$ heures après minuit.\na) Quelle température fait-il à minuit ? À $10$ h ?\nb) À quelles heures fait-il $-3$ °C ?\nc) Quelle est la température la plus basse ? À quelle heure ?\nd) Traduire par une phrase l'égalité $T(8) = 0$.\ne) Quelle est l'image de $12$ par $T$ ?",
+            "Dans un village de montagne, un thermomètre enregistre la température (en °C) de minuit à midi. On note $T(x)$ la température $x$ heures après minuit.\na) Quelle température fait-il à minuit ?\nb) Quelle température fait-il à $10$ h ?\nc) À quelles heures fait-il $-3$ °C ?\nd) Quelle est la température la plus basse ?\ne) À quelle heure la température est-elle la plus basse ?\nf) Traduire par une phrase l'égalité $T(8) = 0$.\ng) Quelle est l'image de $12$ par $T$ ?",
           reponses: [
-            { question: "a) 0 h", attendu: "-1" },
-            { question: "a) 10 h", attendu: "3" },
-            { question: "b)", attendu: ["4 ; 6", "4h ; 6h"] },
-            { question: "c) min", attendu: "-4" },
-            { question: "c) heure", attendu: ["5", "5h"] },
-            { question: "e)", attendu: "4" },
+            { question: "a)", attendu: "-1" },
+            { question: "b)", attendu: "3" },
+            { question: "c)", attendu: ["4 ; 6", "4h ; 6h"] },
+            { question: "d)", attendu: "-4" },
+            { question: "e)", attendu: ["5", "5h"] },
+            { question: "g)", attendu: "4" },
           ],
           figure: repere([0, 12, -6, 7], TEMPERATURE_9),
           correction:
-            "a) Je pars de $0$, puis de $10$, sur l'axe horizontal (les heures) et je lis sur l'axe vertical : $T(0) = -1$ et $T(10) = 3$. Il fait $-1$ °C à minuit et $3$ °C à $10$ h.\nb) Je pars de $-3$ sur l'axe VERTICAL et je trace l'horizontale : elle coupe la courbe en $x = 4$ et en $x = 6$. Il fait $-3$ °C à $4$ h et à $6$ h.\nc) Le point le plus bas de la courbe est $(5\\,;\\,-4)$ : le minimum est $-4$ °C, atteint à $5$ h.\nd) $T(8) = 0$ : à $8$ h, il fait $0$ °C. Autrement dit, $0$ est l'image de $8$, et $8$ est un antécédent de $0$.\ne) $T(12) = 4$ : l'image de $12$ est $4$, il fait $4$ °C à midi.\n⛔ Le piège au b) : répondre « $-3$ ». Le $-3$ est dans la question ; la réponse est une HEURE, lue sur l'axe horizontal.\nRéponse : $-1$ °C et $3$ °C ; à $4$ h et à $6$ h ; $-4$ °C à $5$ h ; $4$ °C à midi.",
+            "a) Je pars de $0$ sur l'axe horizontal (les heures) et je lis sur l'axe vertical : $T(0) = -1$. Il fait $-1$ °C à minuit.\nb) Je pars de $10$ sur l'axe horizontal : $T(10) = 3$. Il fait $3$ °C à $10$ h.\nc) Je pars de $-3$ sur l'axe VERTICAL et je trace l'horizontale : elle coupe la courbe en $x = 4$ et en $x = 6$. Il fait $-3$ °C à $4$ h et à $6$ h.\nd) Le point le plus bas de la courbe est $(5\\,;\\,-4)$ : le minimum est $-4$ °C.\ne) Ce point le plus bas est au-dessus de $5$ sur l'axe horizontal : le minimum est atteint à $5$ h.\nf) $T(8) = 0$ : à $8$ h, il fait $0$ °C. Autrement dit, $0$ est l'image de $8$, et $8$ est un antécédent de $0$.\ng) $T(12) = 4$ : l'image de $12$ est $4$, il fait $4$ °C à midi.\n⛔ Le piège au c) : répondre « $-3$ ». Le $-3$ est dans la question ; la réponse est une HEURE, lue sur l'axe horizontal.\nRéponse : a) $-1$ °C ; b) $3$ °C ; c) à $4$ h et à $6$ h ; d) $-4$ °C ; e) à $5$ h ; g) $4$ °C à midi.",
           schema: repere([0, 12, -6, 7], TEMPERATURE_9, [{ x: 4, y: -3 }, { x: 6, y: -3 }, { x: 5, y: -4 }, { x: 8, y: 0 }, { x: 10, y: 3 }], -3),
           micros: ["fonction_graphique", "fonction_image", "fonction_antecedent"],
         },
@@ -230,32 +230,32 @@ export const exercicesFonctions3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans un tableur, on a écrit des valeurs de $x$ dans la ligne 1, puis une formule dans la cellule B2, recopiée vers la droite.\na) Parmi ces trois formules, laquelle a été saisie en B2 ? « =2*B1 » ; « =B1*B1-2*B1 » ; « =B1*2+B1 ». Justifier.\nb) Compléter les deux cellules vides.\nc) Quelle est l'image de $10$ ?\nd) Lire dans le tableau les antécédents de $3$, puis ceux de $0$.",
+            "Dans un tableur, on a écrit des valeurs de $x$ dans la ligne 1, puis une formule dans la cellule B2, recopiée vers la droite.\na) Parmi ces trois formules, laquelle a été saisie en B2 ? « =2*B1 » ; « =B1*B1-2*B1 » ; « =B1*2+B1 ».\nb) Justifier ce choix.\nc) Compléter les deux cellules vides.\nd) Quelle est l'image de $10$ ?\ne) Lire dans le tableau les antécédents de $3$.\nf) Lire dans le tableau les antécédents de $0$.",
           reponses: [
-            { question: "b) f(1)", attendu: "-1" },
-            { question: "b) f(2)", attendu: "0" },
-            { question: "c)", attendu: "80" },
-            { question: "d) de 3", attendu: "-1 ; 3" },
-            { question: "d) de 0", attendu: "0 ; 2" },
+            { question: "c) f(1)", attendu: "-1" },
+            { question: "c) f(2)", attendu: "0" },
+            { question: "d)", attendu: "80" },
+            { question: "e)", attendu: "-1 ; 3" },
+            { question: "f)", attendu: "0 ; 2" },
           ],
           figure: tableau(["x", "−2", "−1", "0", "1", "2", "3"], ["f(x)", 8, 3, 0, "…", "…", 3]),
           correction:
-            "a) Je teste chaque formule sur la colonne de $-2$, qui doit donner $8$.\n« =2*B1 » donne $2 \\times (-2) = -4$ : non.\n« =B1*B1-2*B1 » donne $(-2) \\times (-2) - 2 \\times (-2) = 4 + 4 = 8$ : oui.\n« =B1*2+B1 » donne $(-2) \\times 2 + (-2) = -6$ : non.\nLa formule est « =B1*B1-2*B1 », c'est-à-dire $f(x) = x^2 - 2x$. Je contrôle sur une autre colonne : $3^2 - 2 \\times 3 = 9 - 6 = 3$. ✓\nb) $f(1) = 1 - 2 = -1$ et $f(2) = 4 - 4 = 0$.\nc) $f(10) = 10^2 - 2 \\times 10 = 100 - 20 = 80$.\nd) $3$ apparaît sous $-1$ et sous $3$ : ce sont ses antécédents. $0$ apparaît sous $0$ et sous $2$.\n⛔ Le piège au a) : tester seulement la colonne de $0$. Les trois formules y donnent $0$ : une seule colonne ne départage rien, il faut en choisir une qui les sépare.\nRéponse : « =B1*B1-2*B1 » ; $-1$ et $0$ ; $f(10) = 80$ ; $-1$ et $3$, puis $0$ et $2$.",
+            "a) C'est « =B1*B1-2*B1 ».\nb) Je teste chaque formule sur la colonne de $-2$, qui doit donner $8$.\n« =2*B1 » donne $2 \\times (-2) = -4$ : non.\n« =B1*B1-2*B1 » donne $(-2) \\times (-2) - 2 \\times (-2) = 4 + 4 = 8$ : oui.\n« =B1*2+B1 » donne $(-2) \\times 2 + (-2) = -6$ : non.\nLa formule est « =B1*B1-2*B1 », c'est-à-dire $f(x) = x^2 - 2x$. Je contrôle sur une autre colonne : $3^2 - 2 \\times 3 = 9 - 6 = 3$. ✓\nc) $f(1) = 1 - 2 = -1$ et $f(2) = 4 - 4 = 0$.\nd) $f(10) = 10^2 - 2 \\times 10 = 100 - 20 = 80$.\ne) $3$ apparaît sous $-1$ et sous $3$ : ce sont ses antécédents.\nf) $0$ apparaît sous $0$ et sous $2$.\n⛔ Le piège au b) : tester seulement la colonne de $0$. Les trois formules y donnent $0$ : une seule colonne ne départage rien, il faut en choisir une qui les sépare.\nRéponse : « =B1*B1-2*B1 » ; $-1$ et $0$ ; $f(10) = 80$ ; $-1$ et $3$, puis $0$ et $2$.",
           schema: tableau(["x", "−2", "−1", "0", "1", "2", "3"], ["f(x)", 8, 3, 0, -1, 0, 3]),
           micros: ["fonction_tableau", "fonction_image", "fonction_antecedent"],
         },
         {
           enonce:
-            "Programme de calcul : « Choisir un nombre. Lui ajouter $2$. Élever le résultat au carré. Soustraire $9$. » On note $f(x)$ le résultat obtenu avec le nombre $x$.\na) Calculer $f(1)$ et $f(-5)$. Que peut-on dire du nombre $0$ ?\nb) Calculer $f(0{,}5)$.\nc) Quel résultat obtient-on en choisissant $-2$ ?\nd) Peut-on obtenir $-10$ comme résultat ? Justifier.",
+            "Programme de calcul : « Choisir un nombre. Lui ajouter $2$. Élever le résultat au carré. Soustraire $9$. » On note $f(x)$ le résultat obtenu avec le nombre $x$.\na) Calculer $f(1)$ et $f(-5)$.\nb) Que peut-on dire du nombre $0$ ?\nc) Calculer $f(0{,}5)$.\nd) Quel résultat obtient-on en choisissant $-2$ ?\ne) Peut-on obtenir $-10$ comme résultat ?\nf) Justifier la réponse.",
           reponses: [
             { question: "a) f(1)", attendu: "0" },
             { question: "a) f(-5)", attendu: "0" },
-            { question: "b)", attendu: "-2,75" },
-            { question: "c)", attendu: "-9" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "-2,75" },
+            { question: "d)", attendu: "-9" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "Je suis le programme étape par étape : ajouter $2$, élever au carré, soustraire $9$. Donc $f(x) = (x + 2)^2 - 9$.\na) $f(1) = (1 + 2)^2 - 9 = 9 - 9 = 0$ et $f(-5) = (-5 + 2)^2 - 9 = 9 - 9 = 0$. Deux nombres différents donnent $0$ : $0$ a deux antécédents, $1$ et $-5$.\nb) $f(0{,}5) = (0{,}5 + 2)^2 - 9 = 6{,}25 - 9 = -2{,}75$.\nc) $f(-2) = (-2 + 2)^2 - 9 = 0 - 9 = -9$.\nd) Non. Un carré n'est jamais négatif : $(x + 2)^2$ vaut au moins $0$, donc le résultat vaut au moins $-9$. Le nombre $-10$ n'a aucun antécédent.\n⛔ Le piège au a) : écrire $(-3)^2 = -9$. Un nombre négatif multiplié par lui-même donne un nombre POSITIF : $(-3)^2 = 9$.\nRéponse : $f(1) = f(-5) = 0$ ; $f(0{,}5) = -2{,}75$ ; $f(-2) = -9$ ; $-10$ est impossible.",
+            "Je suis le programme étape par étape : ajouter $2$, élever au carré, soustraire $9$. Donc $f(x) = (x + 2)^2 - 9$.\na) $f(1) = (1 + 2)^2 - 9 = 9 - 9 = 0$ et $f(-5) = (-5 + 2)^2 - 9 = 9 - 9 = 0$.\nb) Deux nombres différents donnent $0$ : $0$ a deux antécédents, $1$ et $-5$.\nc) $f(0{,}5) = (0{,}5 + 2)^2 - 9 = 6{,}25 - 9 = -2{,}75$.\nd) $f(-2) = (-2 + 2)^2 - 9 = 0 - 9 = -9$.\ne) Non.\nf) Un carré n'est jamais négatif : $(x + 2)^2$ vaut au moins $0$, donc le résultat vaut au moins $-9$. Le nombre $-10$ n'a aucun antécédent.\n⛔ Le piège au a) : écrire $(-3)^2 = -9$. Un nombre négatif multiplié par lui-même donne un nombre POSITIF : $(-3)^2 = 9$.\nRéponse : a) $f(1) = f(-5) = 0$ ; b) $0$ a deux antécédents, $1$ et $-5$ ; c) $f(0{,}5) = -2{,}75$ ; d) $f(-2) = -9$ ; e) non, $-10$ est impossible.",
           schema: repere([-6, 2, -10, 4], [{ q: [1, 4, -5] }], [{ x: 1, y: 0 }, { x: -5, y: 0 }, { x: -2, y: -9, label: "−9" }]),
           micros: ["fonction_image", "fonction_antecedent", "fonction_defi"],
         },
@@ -276,12 +276,12 @@ export const exercicesFonctions3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Voici trois tableaux de valeurs, A, B et C.\na) Lequel est celui d'une fonction linéaire ? Donner sa formule.\nb) Montrer que le tableau B est celui d'une fonction affine, et trouver sa formule.\nc) Le tableau C est-il celui d'une fonction affine ?",
+            "Voici trois tableaux de valeurs, A, B et C.\na) Lequel est celui d'une fonction linéaire ?\nb) Donner la formule de cette fonction linéaire.\nc) Montrer que le tableau B est celui d'une fonction affine.\nd) Trouver la formule de la fonction du tableau B.\ne) Le tableau C est-il celui d'une fonction affine ?",
           reponses: [
             { question: "a)", attendu: ["A", "le tableau A"] },
-            { question: "a) form.", attendu: "3x" },
-            { question: "b)", attendu: "2x+2" },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "3x" },
+            { question: "d)", attendu: "2x+2" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           figure: (
             <div className="grid gap-2">
@@ -291,7 +291,7 @@ export const exercicesFonctions3e: FicheExercicesData = {
             </div>
           ),
           correction:
-            "a) Une fonction linéaire donne un tableau de proportionnalité : je divise chaque image par son $x$. Tableau A : $3 \\div 1 = 3$, $6 \\div 2 = 3$, $9 \\div 3 = 3$. Toujours $3$ : c'est la fonction linéaire $x \\mapsto 3x$.\nTableau B : $4 \\div 1 = 4$ mais $6 \\div 2 = 3$ : pas proportionnel, donc pas linéaire.\nb) Dans B, quand $x$ augmente de $1$, l'image augmente toujours de $2$ : $a = 2$. Je redescends d'un cran pour trouver l'image de $0$ : $4 - 2 = 2$, donc $b = 2$. La formule est $x \\mapsto 2x + 2$. Vérification : $2 \\times 3 + 2 = 8$. ✓\nc) Dans C, les images augmentent de $3$, puis de $5$ : le pas n'est pas constant, donc pas affine. C'est $x \\mapsto x^2$.\nSur le schéma : A en bleu passe par l'origine, B en orange coupe l'axe vertical en $2$, C en vert est courbe.\n⛔ Le piège : dire que B est linéaire parce qu'il « augmente régulièrement ». Augmenter d'un pas constant, c'est AFFINE ; être proportionnel, c'est LINÉAIRE — et la droite de B ne passe pas par l'origine.\nRéponse : A est linéaire, $x \\mapsto 3x$ ; B est affine, $x \\mapsto 2x + 2$ ; C n'est pas affine.",
+            "a) Une fonction linéaire donne un tableau de proportionnalité : je divise chaque image par son $x$. Tableau A : $3 \\div 1 = 3$, $6 \\div 2 = 3$, $9 \\div 3 = 3$. Toujours $3$ : A est le tableau d'une fonction linéaire.\nTableau B : $4 \\div 1 = 4$ mais $6 \\div 2 = 3$ : pas proportionnel, donc pas linéaire.\nb) Le quotient vaut toujours $3$ : c'est la fonction linéaire $x \\mapsto 3x$.\nc) Dans B, quand $x$ augmente de $1$, l'image augmente toujours de $2$ : le pas est constant, donc B est celui d'une fonction affine, avec $a = 2$.\nd) Je redescends d'un cran pour trouver l'image de $0$ : $4 - 2 = 2$, donc $b = 2$. La formule est $x \\mapsto 2x + 2$. Vérification : $2 \\times 3 + 2 = 8$. ✓\ne) Dans C, les images augmentent de $3$, puis de $5$ : le pas n'est pas constant, donc pas affine. C'est $x \\mapsto x^2$.\nSur le schéma : A en bleu passe par l'origine, B en orange coupe l'axe vertical en $2$, C en vert est courbe.\n⛔ Le piège : dire que B est linéaire parce qu'il « augmente régulièrement ». Augmenter d'un pas constant, c'est AFFINE ; être proportionnel, c'est LINÉAIRE — et la droite de B ne passe pas par l'origine.\nRéponse : A est linéaire, $x \\mapsto 3x$ ; B est affine, $x \\mapsto 2x + 2$ ; C n'est pas affine.",
           schema: repere(
             [-1, 4, -1, 10],
             [{ q: [0, 3, 0] }, { q: [0, 2, 2], couleur: ORANGE }, { q: [1, 0, 0], couleur: VERT }],
@@ -301,16 +301,16 @@ export const exercicesFonctions3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Soit $f(x) = x^2 - 6x + 10$.\na) Calculer $f(0)$, $f(3)$ et $f(6)$.\nb) Montrer que $f(x) = (x - 3)^2 + 1$.\nc) En déduire que $f(x)$ vaut toujours au moins $1$. Le nombre $0$ a-t-il un antécédent ?\nd) Trouver les antécédents de $5$.",
+            "Soit $f(x) = x^2 - 6x + 10$.\na) Calculer $f(0)$, $f(3)$ et $f(6)$.\nb) Montrer que $f(x) = (x - 3)^2 + 1$.\nc) En déduire que $f(x)$ vaut toujours au moins $1$.\nd) Le nombre $0$ a-t-il un antécédent ?\ne) Trouver les antécédents de $5$.",
           reponses: [
             { question: "a) f(0)", attendu: "10" },
             { question: "a) f(3)", attendu: "1" },
             { question: "a) f(6)", attendu: "10" },
-            { question: "c)", attendu: ["non", "faux"] },
-            { question: "d)", attendu: "1 ; 5" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "1 ; 5" },
           ],
           correction:
-            "a) $f(0) = 0 - 0 + 10 = 10$ ; $f(3) = 9 - 18 + 10 = 1$ ; $f(6) = 36 - 36 + 10 = 10$.\nb) Je développe avec l'identité $(a - b)^2 = a^2 - 2ab + b^2$ : $(x - 3)^2 + 1 = x^2 - 6x + 9 + 1 = x^2 - 6x + 10$. C'est bien $f(x)$.\nc) Un carré est toujours positif ou nul : $(x - 3)^2 \\geqslant 0$, donc $f(x) \\geqslant 1$. Le résultat ne descend jamais sous $1$ : $0$ n'a AUCUN antécédent. Et $1$ n'en a qu'un, $3$, le seul nombre qui annule $(x - 3)^2$.\nd) Je résous $(x - 3)^2 + 1 = 5$, soit $(x - 3)^2 = 4$. Deux nombres ont pour carré $4$ : $2$ et $-2$. Donc $x - 3 = 2$ ou $x - 3 = -2$, c'est-à-dire $x = 5$ ou $x = 1$. Vérification : $f(5) = 25 - 30 + 10 = 5$. ✓\n⛔ Le piège au d) : oublier $x - 3 = -2$ et ne trouver que $5$. Le nombre $5$ a DEUX antécédents : sur la courbe, l'horizontale $y = 5$ la coupe deux fois.\nRéponse : $10$, $1$ et $10$ ; $0$ n'a pas d'antécédent ; les antécédents de $5$ sont $1$ et $5$.",
+            "a) $f(0) = 0 - 0 + 10 = 10$ ; $f(3) = 9 - 18 + 10 = 1$ ; $f(6) = 36 - 36 + 10 = 10$.\nb) Je développe avec l'identité $(a - b)^2 = a^2 - 2ab + b^2$ : $(x - 3)^2 + 1 = x^2 - 6x + 9 + 1 = x^2 - 6x + 10$. C'est bien $f(x)$.\nc) Un carré est toujours positif ou nul : $(x - 3)^2 \\geqslant 0$, donc $f(x) \\geqslant 1$.\nd) Le résultat ne descend jamais sous $1$ : $0$ n'a AUCUN antécédent. Et $1$ n'en a qu'un, $3$, le seul nombre qui annule $(x - 3)^2$.\ne) Je résous $(x - 3)^2 + 1 = 5$, soit $(x - 3)^2 = 4$. Deux nombres ont pour carré $4$ : $2$ et $-2$. Donc $x - 3 = 2$ ou $x - 3 = -2$, c'est-à-dire $x = 5$ ou $x = 1$. Vérification : $f(5) = 25 - 30 + 10 = 5$. ✓\n⛔ Le piège au e) : oublier $x - 3 = -2$ et ne trouver que $5$. Le nombre $5$ a DEUX antécédents : sur la courbe, l'horizontale $y = 5$ la coupe deux fois.\nRéponse : $10$, $1$ et $10$ ; $0$ n'a pas d'antécédent ; les antécédents de $5$ sont $1$ et $5$.",
           schema: repere([-1, 7, -1, 11], [{ q: [1, -6, 10] }], [{ x: 3, y: 1, label: "minimum" }, { x: 1, y: 5 }, { x: 5, y: 5 }], 5),
           micros: ["fonction_defi", "fonction_image", "fonction_antecedent"],
         },
@@ -346,52 +346,52 @@ export const exercicesFonctions3e: FicheExercicesData = {
         {
           titre: "Le dégagement du gardien",
           enonce:
-            "Un gardien dégage le ballon. Sa hauteur (en mètres), $t$ secondes après le coup de pied, est $h(t) = -5t^2 + 15t$.\na) Calculer $h(1)$ et $h(2)$. Que remarque-t-on ?\nb) Au bout de combien de temps le ballon retombe-t-il au sol ?\nc) Le point le plus haut semble atteint à $1{,}5$ s. Calculer $h(1{,}5)$.\nd) Pendant combien de temps le ballon est-il à plus de $10$ m de haut ?",
+            "Un gardien dégage le ballon. Sa hauteur (en mètres), $t$ secondes après le coup de pied, est $h(t) = -5t^2 + 15t$.\na) Calculer $h(1)$ et $h(2)$.\nb) Que remarque-t-on en comparant ces deux hauteurs ?\nc) Au bout de combien de temps le ballon retombe-t-il au sol ?\nd) Le point le plus haut semble atteint à $1{,}5$ s. Calculer $h(1{,}5)$.\ne) Pendant combien de temps le ballon est-il à plus de $10$ m de haut ?",
           reponses: [
             { question: "a) h(1)", attendu: "10" },
             { question: "a) h(2)", attendu: "10" },
-            { question: "b)", attendu: "3" },
-            { question: "c)", attendu: "11,25" },
-            { question: "d)", attendu: "1" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "11,25" },
+            { question: "e)", attendu: "1" },
           ],
           figure: repere([0, 3, -2, 13], [{ q: [-5, 15, 0] }]),
           correction:
-            "a) Je remplace $t$ par le nombre : $h(1) = -5 \\times 1^2 + 15 \\times 1 = -5 + 15 = 10$ et $h(2) = -5 \\times 2^2 + 15 \\times 2 = -20 + 30 = 10$. Même hauteur, $10$ m, à $1$ s et à $2$ s : $10$ a deux antécédents, parce que le ballon monte puis redescend.\nb) Au sol, la hauteur vaut $0$ : je cherche les antécédents de $0$. $h(0) = 0$, c'est le coup de pied ; et $h(3) = -5 \\times 3^2 + 15 \\times 3 = -45 + 45 = 0$. Le ballon retombe au bout de $3$ s.\nc) $h(1{,}5) = -5 \\times 1{,}5^2 + 15 \\times 1{,}5 = -11{,}25 + 22{,}5 = 11{,}25$. Le ballon monte à $11{,}25$ m.\nd) Sur la courbe, le ballon est au-dessus de l'horizontale $y = 10$ entre $t = 1$ et $t = 2$ : pendant $1$ seconde.\n⛔ Le piège au a) : calculer $-5 \\times 1^2$ comme $(-5 \\times 1)^2 = 25$. Le carré porte sur $t$ seulement ; le $-5$ multiplie après.\nRéponse : $h(1) = h(2) = 10$ ; au sol au bout de $3$ s ; $11{,}25$ m au plus haut ; $1$ s au-dessus de $10$ m.",
+            "a) Je remplace $t$ par le nombre : $h(1) = -5 \\times 1^2 + 15 \\times 1 = -5 + 15 = 10$ et $h(2) = -5 \\times 2^2 + 15 \\times 2 = -20 + 30 = 10$.\nb) Même hauteur, $10$ m, à $1$ s et à $2$ s : $10$ a deux antécédents, parce que le ballon monte puis redescend.\nc) Au sol, la hauteur vaut $0$ : je cherche les antécédents de $0$. $h(0) = 0$, c'est le coup de pied ; et $h(3) = -5 \\times 3^2 + 15 \\times 3 = -45 + 45 = 0$. Le ballon retombe au bout de $3$ s.\nd) $h(1{,}5) = -5 \\times 1{,}5^2 + 15 \\times 1{,}5 = -11{,}25 + 22{,}5 = 11{,}25$. Le ballon monte à $11{,}25$ m.\ne) Sur la courbe, le ballon est au-dessus de l'horizontale $y = 10$ entre $t = 1$ et $t = 2$ : pendant $1$ seconde.\n⛔ Le piège au a) : calculer $-5 \\times 1^2$ comme $(-5 \\times 1)^2 = 25$. Le carré porte sur $t$ seulement ; le $-5$ multiplie après.\nRéponse : $h(1) = h(2) = 10$ ; au sol au bout de $3$ s ; $11{,}25$ m au plus haut ; $1$ s au-dessus de $10$ m.",
           schema: repere([0, 3, -2, 13], [{ q: [-5, 15, 0] }], [{ x: 1, y: 10 }, { x: 2, y: 10 }, { x: 1.5, y: 11.25 }, { x: 3, y: 0 }], 10),
           micros: ["fonction_image", "fonction_antecedent", "fonction_graphique"],
         },
         {
           titre: "La randonnée en boucle",
           enonce:
-            "Une randonnée en boucle fait $10$ km. La courbe donne l'altitude (axe vertical, en CENTAINES de mètres) en fonction de la distance parcourue (axe horizontal, en km). On note $A$ cette fonction.\na) Quelle est l'altitude du départ ? Et celle de l'arrivée ? Pourquoi est-ce logique ?\nb) Que vaut $A(4)$ ? Que représente ce point ?\nc) À quelles distances la randonneuse est-elle à $1\\,000$ m d'altitude ?\nd) Elle part à $8$ h et marche à $4$ km/h. À quelle heure passe-t-elle au sommet ?\ne) Calculer le dénivelé positif, c'est-à-dire le total des montées.",
+            "Une randonnée en boucle fait $10$ km. La courbe donne l'altitude (axe vertical, en CENTAINES de mètres) en fonction de la distance parcourue (axe horizontal, en km). On note $A$ cette fonction.\na) Quelle est l'altitude du départ ?\nb) Quelle est l'altitude de l'arrivée ?\nc) Pourquoi est-il logique que ces deux altitudes soient égales ?\nd) Que vaut $A(4)$ ?\ne) Que représente ce point de la courbe ?\nf) À quelles distances la randonneuse est-elle à $1\\,000$ m d'altitude ?\ng) Elle part à $8$ h et marche à $4$ km/h. À quelle heure passe-t-elle au sommet ?\nh) Calculer le dénivelé positif, c'est-à-dire le total des montées.",
           reponses: [
-            { question: "a) dép.", attendu: ["600", "6"] },
-            { question: "a) arr.", attendu: ["600", "6"] },
-            { question: "b)", attendu: ["11", "1100"] },
-            { question: "c)", attendu: "3 ; 5 ; 8" },
-            { question: "d)", attendu: ["9 h", "9"] },
-            { question: "e)", attendu: "600" },
+            { question: "a)", attendu: ["600", "6"] },
+            { question: "b)", attendu: ["600", "6"] },
+            { question: "d)", attendu: ["11", "1100"] },
+            { question: "f)", attendu: "3 ; 5 ; 8" },
+            { question: "g)", attendu: ["9 h", "9"] },
+            { question: "h)", attendu: "600" },
           ],
           figure: repere([0, 10, -1, 13], ALTITUDE_18),
           correction:
-            "⭐ L'axe vertical compte des centaines de mètres : $6$ sur l'axe, c'est $600$ m.\na) $A(0) = 6$ et $A(10) = 6$ : elle part et arrive à $600$ m. C'est une boucle, elle revient à son point de départ.\nb) $A(4) = 11$ : c'est le point le plus haut de la courbe, le sommet, à $1\\,100$ m, atteint au bout de $4$ km.\nc) $1\\,000$ m, c'est $10$ sur l'axe vertical. L'horizontale $y = 10$ coupe la courbe TROIS fois : en $x = 3$, $x = 5$ et $x = 8$. Elle est à $1\\,000$ m au kilomètre $3$ (en montant), au kilomètre $5$ (en redescendant) et au kilomètre $8$ (après une seconde montée).\nd) Le sommet est au kilomètre $4$. À $4$ km/h, parcourir $4$ km prend $1$ heure : elle y passe à $9$ h.\ne) Elle monte de $600$ m à $1\\,100$ m entre les kilomètres $0$ et $4$, soit $500$ m, puis de $900$ m à $1\\,000$ m entre les kilomètres $6$ et $8$, soit $100$ m. Dénivelé positif : $500 + 100 = 600$ m.\n⛔ Le piège au c) : s'arrêter aux deux premiers points. Ici $10$ a trois antécédents : je suis l'horizontale jusqu'au bout.\nRéponse : $600$ m au départ et à l'arrivée ; le sommet à $1\\,100$ m au kilomètre $4$ ; aux kilomètres $3$, $5$ et $8$ ; à $9$ h ; $600$ m de dénivelé positif.",
+            "⭐ L'axe vertical compte des centaines de mètres : $6$ sur l'axe, c'est $600$ m.\na) $A(0) = 6$ : elle part à $600$ m.\nb) $A(10) = 6$ : elle arrive à $600$ m.\nc) C'est une boucle : elle revient à son point de départ, donc à la même altitude.\nd) $A(4) = 11$.\ne) C'est le point le plus haut de la courbe, le sommet, à $1\\,100$ m, atteint au bout de $4$ km.\nf) $1\\,000$ m, c'est $10$ sur l'axe vertical. L'horizontale $y = 10$ coupe la courbe TROIS fois : en $x = 3$, $x = 5$ et $x = 8$. Elle est à $1\\,000$ m au kilomètre $3$ (en montant), au kilomètre $5$ (en redescendant) et au kilomètre $8$ (après une seconde montée).\ng) Le sommet est au kilomètre $4$. À $4$ km/h, parcourir $4$ km prend $1$ heure : elle y passe à $9$ h.\nh) Elle monte de $600$ m à $1\\,100$ m entre les kilomètres $0$ et $4$, soit $500$ m, puis de $900$ m à $1\\,000$ m entre les kilomètres $6$ et $8$, soit $100$ m. Dénivelé positif : $500 + 100 = 600$ m.\n⛔ Le piège au f) : s'arrêter aux deux premiers points. Ici $10$ a trois antécédents : je suis l'horizontale jusqu'au bout.\nRéponse : a) $600$ m au départ ; b) $600$ m à l'arrivée ; c) c'est une boucle ; d) $A(4) = 11$ ; e) le sommet, à $1\\,100$ m, au kilomètre $4$ ; f) aux kilomètres $3$, $5$ et $8$ ; g) à $9$ h ; h) $600$ m de dénivelé positif.",
           schema: repere([0, 10, -1, 13], ALTITUDE_18, [{ x: 3, y: 10 }, { x: 5, y: 10 }, { x: 8, y: 10 }, { x: 4, y: 11 }], 10),
           micros: ["fonction_graphique", "fonction_antecedent", "fonction_defi"],
         },
         {
           titre: "La boîte sans couvercle",
           enonce:
-            "Dans une feuille carrée de $12$ cm de côté, on découpe un carré de côté $x$ cm à chaque coin, puis on replie les bords : on obtient une boîte sans couvercle, de volume $V(x) = x(12 - 2x)^2$ en cm³.\na) Calculer $V(1)$, $V(2)$ et $V(3)$, puis compléter le tableau.\nb) Pourquoi $x$ doit-il rester inférieur à $6$ ?\nc) Parmi les valeurs du tableau, laquelle donne la plus grande boîte ?\nd) Combien de valeurs de $x$ donnent un volume de $108$ cm³ ?",
+            "Dans une feuille carrée de $12$ cm de côté, on découpe un carré de côté $x$ cm à chaque coin, puis on replie les bords : on obtient une boîte sans couvercle, de volume $V(x) = x(12 - 2x)^2$ en cm³.\na) Calculer $V(1)$, $V(2)$ et $V(3)$.\nb) Compléter le tableau avec ces trois volumes.\nc) Pourquoi $x$ doit-il rester inférieur à $6$ ?\nd) Parmi les valeurs du tableau, laquelle donne la plus grande boîte ?\ne) Combien de valeurs de $x$ donnent un volume de $108$ cm³ ?",
           reponses: [
-            { question: "V(1)", attendu: "100" },
-            { question: "V(2)", attendu: "128" },
-            { question: "V(3)", attendu: "108", unite: "cm³" },
-            { question: "c)", attendu: "2" },
+            { question: "a) V(1)", attendu: "100" },
+            { question: "a) V(2)", attendu: "128" },
+            { question: "a) V(3)", attendu: "108", unite: "cm³" },
             { question: "d)", attendu: "2" },
+            { question: "e)", attendu: "2" },
           ],
           figure: tableau(["x (cm)", "0", "1", "2", "3", "4", "5", "6"], ["V (cm³)", 0, "…", "…", "…", 64, 20, 0], true),
           correction:
-            "a) Je calcule la parenthèse, puis son carré, puis je multiplie par $x$.\n$V(1) = 1 \\times (12 - 2)^2 = 1 \\times 100 = 100$.\n$V(2) = 2 \\times (12 - 4)^2 = 2 \\times 64 = 128$.\n$V(3) = 3 \\times (12 - 6)^2 = 3 \\times 36 = 108$.\nb) Le fond de la boîte est un carré de côté $12 - 2x$ : à $x = 6$, il vaut $0$ et la boîte est aplatie ; au-delà, on découperait plus que la feuille.\nc) La plus grande valeur de la ligne des volumes est $128$, sous $x = 2$ : la plus grande boîte du tableau fait $128$ cm³.\nd) $V(3) = 108$ : $3$ est un antécédent. Mais $V(1) = 100$ et $V(2) = 128$ : en passant de $1$ à $2$, le volume passe par $108$. Il y a donc un deuxième antécédent de $108$, entre $1$ et $2$. Deux valeurs de $x$ conviennent.\nSur le schéma, l'axe vertical compte des DIZAINES de cm³ : l'horizontale à $10{,}8$, soit $108$ cm³, coupe la courbe deux fois.\n⛔ Le piège au a) : calculer $1 \\times 12 - 2^2$. La parenthèse d'abord : $12 - 2 \\times 1 = 10$, puis $10^2 = 100$.\nRéponse : $100$, $128$ et $108$ cm³ ; $x = 2$ donne la plus grande boîte du tableau ; deux valeurs de $x$ donnent $108$ cm³.",
+            "a) Je calcule la parenthèse, puis son carré, puis je multiplie par $x$.\n$V(1) = 1 \\times (12 - 2)^2 = 1 \\times 100 = 100$.\n$V(2) = 2 \\times (12 - 4)^2 = 2 \\times 64 = 128$.\n$V(3) = 3 \\times (12 - 6)^2 = 3 \\times 36 = 108$.\nb) Je reporte ces trois volumes dans le tableau : $100$, $128$ et $108$ sous $x = 1$, $2$ et $3$.\nc) Le fond de la boîte est un carré de côté $12 - 2x$ : à $x = 6$, il vaut $0$ et la boîte est aplatie ; au-delà, on découperait plus que la feuille.\nd) La plus grande valeur de la ligne des volumes est $128$, sous $x = 2$ : la plus grande boîte du tableau fait $128$ cm³.\ne) $V(3) = 108$ : $3$ est un antécédent. Mais $V(1) = 100$ et $V(2) = 128$ : en passant de $1$ à $2$, le volume passe par $108$. Il y a donc un deuxième antécédent de $108$, entre $1$ et $2$. Deux valeurs de $x$ conviennent.\nSur le schéma, l'axe vertical compte des DIZAINES de cm³ : l'horizontale à $10{,}8$, soit $108$ cm³, coupe la courbe deux fois.\n⛔ Le piège au a) : calculer $1 \\times 12 - 2^2$. La parenthèse d'abord : $12 - 2 \\times 1 = 10$, puis $10^2 = 100$.\nRéponse : $100$, $128$ et $108$ cm³ ; $x = 2$ donne la plus grande boîte du tableau ; deux valeurs de $x$ donnent $108$ cm³.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {tableau(["x (cm)", "0", "1", "2", "3", "4", "5", "6"], ["V (cm³)", 0, 100, 128, 108, 64, 20, 0], true)}
@@ -403,17 +403,17 @@ export const exercicesFonctions3e: FicheExercicesData = {
         {
           titre: "La crue après l'orage",
           enonce:
-            "Après un orage, on mesure la hauteur d'eau d'une rivière (en mètres) pendant $12$ heures. On note $H(t)$ la hauteur $t$ heures après le début de l'orage.\na) Que vaut $H(0)$ ? Quelle est la hauteur maximale, et quand est-elle atteinte ?\nb) Traduire par une phrase : $H(8) = 4$.\nc) Donner les antécédents de $6$.\nd) La vigilance crue est déclenchée quand l'eau atteint $5$ m. Combien de temps dure-t-elle ?\ne) Un journaliste écrit : « la rivière a mis autant de temps à monter qu'à redescendre ». Qu'en penser ?",
+            "Après un orage, on mesure la hauteur d'eau d'une rivière (en mètres) pendant $12$ heures. On note $H(t)$ la hauteur $t$ heures après le début de l'orage.\na) Que vaut $H(0)$ ?\nb) Quelle est la hauteur maximale ?\nc) Quand cette hauteur maximale est-elle atteinte ?\nd) Traduire par une phrase : $H(8) = 4$.\ne) Donner les antécédents de $6$.\nf) La vigilance crue est déclenchée quand l'eau atteint $5$ m. Combien de temps dure-t-elle ?\ng) Un journaliste écrit : « la rivière a mis autant de temps à monter qu'à redescendre ». Qu'en penser ?",
           reponses: [
-            { question: "a) H(0)", attendu: "1" },
-            { question: "a) max", attendu: "7" },
-            { question: "a) quand", attendu: ["4", "4h"] },
-            { question: "c)", attendu: "3 ; 5" },
-            { question: "d)", attendu: ["3,5", "3h30", "3h30min", "210min"] },
+            { question: "a)", attendu: "1" },
+            { question: "b)", attendu: "7" },
+            { question: "c)", attendu: ["4", "4h"] },
+            { question: "e)", attendu: "3 ; 5" },
+            { question: "f)", attendu: ["3,5", "3h30", "3h30min", "210min"] },
           ],
           figure: repere([0, 12, -1, 9], CRUE_20),
           correction:
-            "a) $H(0) = 1$ : au début, l'eau est à $1$ m. Le point le plus haut est $(4\\,;\\,7)$ : la hauteur maximale est $7$ m, atteinte $4$ h après le début de l'orage.\nb) $8$ heures après le début de l'orage, l'eau est à $4$ m de haut. $4$ est l'image de $8$, et $8$ un antécédent de $4$.\nc) L'horizontale $y = 6$ coupe la courbe en $t = 3$ et en $t = 5$ : les antécédents de $6$ sont $3$ et $5$.\nd) Je trace l'horizontale $y = 5$. Elle coupe la courbe en montée à $t = 2{,}5$ (à mi-chemin entre $4$ m à $2$ h et $6$ m à $3$ h), et en descente à $t = 6$. Entre les deux, l'eau est au-dessus de $5$ m : la vigilance dure $6 - 2{,}5 = 3{,}5$ heures, soit $3$ h $30$ min.\ne) La rivière monte de $t = 0$ à $t = 4$ : $4$ heures. Elle redescend à $1$ m de $t = 4$ à $t = 12$ : $8$ heures. Elle a mis deux fois plus de temps à redescendre : le journaliste se trompe.\n⛔ Le piège au d) : partir de $5$ sur l'axe horizontal. Le $5$ de la question est une HAUTEUR, en mètres : je pars de l'axe vertical, et je lis des heures.\nRéponse : $1$ m au départ et $7$ m au plus haut, à $4$ h ; les antécédents de $6$ sont $3$ et $5$ ; la vigilance dure $3$ h $30$ min ; la décrue dure deux fois plus longtemps que la montée.",
+            "a) $H(0) = 1$ : au début, l'eau est à $1$ m.\nb) Le point le plus haut est $(4\\,;\\,7)$ : la hauteur maximale est $7$ m.\nc) Ce maximum est atteint $4$ h après le début de l'orage.\nd) $8$ heures après le début de l'orage, l'eau est à $4$ m de haut. $4$ est l'image de $8$, et $8$ un antécédent de $4$.\ne) L'horizontale $y = 6$ coupe la courbe en $t = 3$ et en $t = 5$ : les antécédents de $6$ sont $3$ et $5$.\nf) Je trace l'horizontale $y = 5$. Elle coupe la courbe en montée à $t = 2{,}5$ (à mi-chemin entre $4$ m à $2$ h et $6$ m à $3$ h), et en descente à $t = 6$. Entre les deux, l'eau est au-dessus de $5$ m : la vigilance dure $6 - 2{,}5 = 3{,}5$ heures, soit $3$ h $30$ min.\ng) La rivière monte de $t = 0$ à $t = 4$ : $4$ heures. Elle redescend à $1$ m de $t = 4$ à $t = 12$ : $8$ heures. Elle a mis deux fois plus de temps à redescendre : le journaliste se trompe.\n⛔ Le piège au f) : partir de $5$ sur l'axe horizontal. Le $5$ de la question est une HAUTEUR, en mètres : je pars de l'axe vertical, et je lis des heures.\nRéponse : a) $1$ m au départ ; b) $7$ m au plus haut ; c) à $4$ h ; e) les antécédents de $6$ sont $3$ et $5$ ; f) la vigilance dure $3$ h $30$ min ; g) la décrue dure deux fois plus longtemps que la montée : le journaliste se trompe.",
           schema: repere([0, 12, -1, 9], CRUE_20, [{ x: 2.5, y: 5 }, { x: 6, y: 5 }, { x: 3, y: 6 }, { x: 5, y: 6 }, { x: 4, y: 7 }], [5, 6]),
           micros: ["fonction_graphique", "fonction_antecedent", "fonction_vocabulaire"],
         },

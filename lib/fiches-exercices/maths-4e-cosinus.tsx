@@ -161,24 +161,24 @@ export const exercicesCosinus4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Le triangle $RST$ est rectangle en $S$, avec $RS = 12$ cm, $ST = 5$ cm et $TR = 13$ cm.\na) Écrire $\\cos \\widehat{R}$ avec les noms des côtés, puis donner sa valeur au centième.\nb) Même travail pour $\\cos \\widehat{T}$.",
+            "Le triangle $RST$ est rectangle en $S$, avec $RS = 12$ cm, $ST = 5$ cm et $TR = 13$ cm.\na) Écrire $\\cos \\widehat{R}$ avec les noms des côtés.\nb) Donner la valeur de $\\cos \\widehat{R}$ au centième.\nc) Écrire $\\cos \\widehat{T}$ avec les noms des côtés.\nd) Donner la valeur de $\\cos \\widehat{T}$ au centième.",
           reponses: [
-            { question: "a)", attendu: "0,92", tolerance: 0.005 },
-            { question: "b)", attendu: "0,38", tolerance: 0.005 },
+            { question: "b)", attendu: "0,92", tolerance: 0.005 },
+            { question: "d)", attendu: "0,38", tolerance: 0.005 },
           ],
           correction:
-            "L'angle droit est en $S$ : l'hypoténuse est $[TR]$, $13$ cm.\na) Je me place en $R$ : le côté adjacent est $[RS]$.\n$\\cos \\widehat{R} = \\dfrac{RS}{TR} = \\dfrac{12}{13} \\approx 0{,}92$.\nb) Je me place en $T$ : l'adjacent change de côté, c'est maintenant $[ST]$.\n$\\cos \\widehat{T} = \\dfrac{ST}{TR} = \\dfrac{5}{13} \\approx 0{,}38$.\n⭐ Contrôle : les deux cosinus sont entre $0$ et $1$, et l'hypoténuse reste en bas dans les deux quotients.\n⛔ Le piège : garder l'adjacent de $\\widehat{R}$ pour calculer $\\cos \\widehat{T}$, et retrouver $0{,}92$. L'adjacent est une PLACE par rapport à l'angle : il bouge quand l'angle bouge.\nRéponse : $\\cos \\widehat{R} \\approx 0{,}92$ et $\\cos \\widehat{T} \\approx 0{,}38$.",
+            "L'angle droit est en $S$ : l'hypoténuse est $[TR]$, $13$ cm.\na) Je me place en $R$ : le côté adjacent est $[RS]$.\n$\\cos \\widehat{R} = \\dfrac{RS}{TR}$.\nb) $\\cos \\widehat{R} = \\dfrac{12}{13} \\approx 0{,}92$.\nc) Je me place en $T$ : l'adjacent change de côté, c'est maintenant $[ST]$.\n$\\cos \\widehat{T} = \\dfrac{ST}{TR}$.\nd) $\\cos \\widehat{T} = \\dfrac{5}{13} \\approx 0{,}38$.\n⭐ Contrôle : les deux cosinus sont entre $0$ et $1$, et l'hypoténuse reste en bas dans les deux quotients.\n⛔ Le piège : garder l'adjacent de $\\widehat{R}$ pour calculer $\\cos \\widehat{T}$, et retrouver $0{,}92$. L'adjacent est une PLACE par rapport à l'angle : il bouge quand l'angle bouge.\nRéponse : $\\cos \\widehat{R} \\approx 0{,}92$ et $\\cos \\widehat{T} \\approx 0{,}38$.",
           schema: triangle({ A: [0, 0], B: [11.2763, 4.1042], C: [9.5662, 8.8027] }, { noms: { A: "R", B: "S", C: "T" }, cotes: { AB: "adjacent 12 cm", BC: "5 cm", CA: "hyp. 13 cm" }, angles: { A: "R" }, droit: "B" }),
           micros: ["cos_cotes", "cos_definition"],
         },
         {
           enonce:
-            "Le triangle $EFG$ est rectangle en $F$, avec $EF = 15$ cm, $FG = 8$ cm et $GE = 17$ cm. Un élève écrit : « $\\cos \\widehat{E} = \\dfrac{17}{15} \\approx 1{,}13$ ».\na) Sans rien recalculer, pourquoi est-ce forcément faux ?\nb) Écrire le bon quotient et donner $\\cos \\widehat{E}$ au centième.",
+            "Le triangle $EFG$ est rectangle en $F$, avec $EF = 15$ cm, $FG = 8$ cm et $GE = 17$ cm. Un élève écrit : « $\\cos \\widehat{E} = \\dfrac{17}{15} \\approx 1{,}13$ ».\na) Sans rien recalculer, pourquoi est-ce forcément faux ?\nb) Écrire le bon quotient pour $\\cos \\widehat{E}$.\nc) Donner la valeur de $\\cos \\widehat{E}$ au centième.",
           reponses: [
-            { question: "b)", attendu: "0,88", tolerance: 0.005 },
+            { question: "c)", attendu: "0,88", tolerance: 0.005 },
           ],
           correction:
-            "a) L'hypoténuse est le plus long côté d'un triangle rectangle. Le côté adjacent est plus court qu'elle, donc le quotient adjacent sur hypoténuse est plus PETIT que $1$. Un cosinus de $1{,}13$ est impossible.\nb) L'angle droit est en $F$ : l'hypoténuse est $[GE]$, $17$ cm. Je me place en $E$ : le côté adjacent est $[EF]$, $15$ cm.\n$\\cos \\widehat{E} = \\dfrac{EF}{GE} = \\dfrac{15}{17} \\approx 0{,}88$.\n⛔ Le piège : renverser le quotient. L'adjacent est EN HAUT, l'hypoténuse EN BAS ; un résultat plus grand que $1$ est le signal qu'on les a échangés.\nRéponse : $\\cos \\widehat{E} \\approx 0{,}88$.",
+            "a) L'hypoténuse est le plus long côté d'un triangle rectangle. Le côté adjacent est plus court qu'elle, donc le quotient adjacent sur hypoténuse est plus PETIT que $1$. Un cosinus de $1{,}13$ est impossible.\nb) L'angle droit est en $F$ : l'hypoténuse est $[GE]$, $17$ cm. Je me place en $E$ : le côté adjacent est $[EF]$, $15$ cm.\n$\\cos \\widehat{E} = \\dfrac{EF}{GE}$.\nc) $\\cos \\widehat{E} = \\dfrac{15}{17} \\approx 0{,}88$.\n⛔ Le piège : renverser le quotient. L'adjacent est EN HAUT, l'hypoténuse EN BAS ; un résultat plus grand que $1$ est le signal qu'on les a échangés.\nRéponse : $\\cos \\widehat{E} \\approx 0{,}88$.",
           schema: triangle({ A: [0, 0], B: [14.3446, 4.3856], C: [12.0056, 12.036] }, { noms: { A: "E", B: "F", C: "G" }, cotes: { AB: "adjacent 15 cm", BC: "8 cm", CA: "hyp. 17 cm" }, angles: { A: "E" }, droit: "B" }),
           micros: ["cos_definition"],
         },
@@ -336,13 +336,13 @@ export const exercicesCosinus4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Le triangle $UVW$ est rectangle en $V$, avec $UV = 5{,}5$ cm et $WU = 12{,}5$ cm. Pour trouver un angle, un élève écrit : « $\\cos \\widehat{V} = \\dfrac{UV}{WU} = 0{,}44$ ».\na) Pourquoi cette égalité n'a-t-elle pas de sens ?\nb) De quel angle $0{,}44$ est-il vraiment le cosinus ? Calculer cet angle au dixième de degré.\nc) En déduire l'angle $\\widehat{W}$.",
+            "Le triangle $UVW$ est rectangle en $V$, avec $UV = 5{,}5$ cm et $WU = 12{,}5$ cm. Pour trouver un angle, un élève écrit : « $\\cos \\widehat{V} = \\dfrac{UV}{WU} = 0{,}44$ ».\na) Pourquoi cette égalité n'a-t-elle pas de sens ?\nb) De quel angle $0{,}44$ est-il vraiment le cosinus ?\nc) Calculer cet angle au dixième de degré.\nd) En déduire l'angle $\\widehat{W}$.",
           reponses: [
-            { question: "b)", attendu: "63,9", tolerance: 0.05 },
-            { question: "c)", attendu: "26,1", tolerance: 0.05 },
+            { question: "c)", attendu: "63,9", tolerance: 0.05 },
+            { question: "d)", attendu: "26,1", tolerance: 0.05 },
           ],
           correction:
-            "a) $\\widehat{V}$ est l'angle DROIT. Le cosinus se calcule pour un angle AIGU du triangle rectangle : en $V$, il n'y a pas d'adjacent à choisir, puisque l'hypoténuse est justement en face de $V$.\nb) L'hypoténuse est $[WU]$. Le côté $[UV]$ touche $U$ sans être l'hypoténuse : c'est le côté adjacent à $\\widehat{U}$. Donc $\\dfrac{UV}{WU} = \\dfrac{5{,}5}{12{,}5} = 0{,}44$ est $\\cos \\widehat{U}$, et $\\widehat{U} = \\cos^{-1}(0{,}44) \\approx 63{,}9°$.\nc) Les trois angles font $180°$, dont $90°$ en $V$ : $\\widehat{W} \\approx 90° - 63{,}9° = 26{,}1°$.\n⛔ Le piège : partir de l'angle droit. Je repère l'angle droit pour trouver l'hypoténuse, puis je me place TOUJOURS sur un angle aigu.\nRéponse : $0{,}44$ est $\\cos \\widehat{U}$ ; $\\widehat{U} \\approx 63{,}9°$ et $\\widehat{W} \\approx 26{,}1°$.",
+            "a) $\\widehat{V}$ est l'angle DROIT. Le cosinus se calcule pour un angle AIGU du triangle rectangle : en $V$, il n'y a pas d'adjacent à choisir, puisque l'hypoténuse est justement en face de $V$.\nb) L'hypoténuse est $[WU]$. Le côté $[UV]$ touche $U$ sans être l'hypoténuse : c'est le côté adjacent à $\\widehat{U}$. Donc $\\dfrac{UV}{WU} = \\dfrac{5{,}5}{12{,}5} = 0{,}44$ est $\\cos \\widehat{U}$.\nc) $\\widehat{U} = \\cos^{-1}(0{,}44) \\approx 63{,}9°$.\nd) Les trois angles font $180°$, dont $90°$ en $V$ : $\\widehat{W} \\approx 90° - 63{,}9° = 26{,}1°$.\n⛔ Le piège : partir de l'angle droit. Je repère l'angle droit pour trouver l'hypoténuse, puis je me place TOUJOURS sur un angle aigu.\nRéponse : b) $0{,}44$ est $\\cos \\widehat{U}$ ; c) $\\widehat{U} \\approx 63{,}9°$ ; d) $\\widehat{W} \\approx 26{,}1°$.",
           schema: triangle({ A: [0, 0], B: [5.4164, 0.9551], C: [3.4672, 12.0095] }, { noms: { A: "U", B: "V", C: "W" }, cotes: { AB: "adjacent 5,5 cm", CA: "hyp. 12,5 cm" }, angles: { A: "? ≈ 63,9°" }, droit: "B" }),
           micros: ["cos_cotes", "cos_calculer_angle"],
         },
@@ -377,14 +377,14 @@ export const exercicesCosinus4e: FicheExercicesData = {
         {
           titre: "Le voilier qui remonte au vent",
           enonce:
-            "Un voilier doit rejoindre une bouée à $12$ milles marins, exactement face au vent. Il ne peut pas avancer droit contre le vent : il remonte au mieux à $45°$ du vent, et fait donc deux bords égaux, en zigzag. Pour le premier bord, on note $D$ le départ, $V$ le point où il vire de bord et $M$ le point de l'axe du vent à la hauteur de $V$ : le triangle $DMV$ est rectangle en $M$, avec $DM = 6$ milles et $\\widehat{D} = 45°$.\na) Calculer la longueur $VD$ du premier bord, au centième de mille.\nb) Quelle distance le voilier parcourt-il en tout ? Combien de fois les $12$ milles en ligne droite ?\nc) Un équipier calcule $6 \\times \\cos 45°$. Pourquoi son résultat est-il forcément faux ?",
+            "Un voilier doit rejoindre une bouée à $12$ milles marins, exactement face au vent. Il ne peut pas avancer droit contre le vent : il remonte au mieux à $45°$ du vent, et fait donc deux bords égaux, en zigzag. Pour le premier bord, on note $D$ le départ, $V$ le point où il vire de bord et $M$ le point de l'axe du vent à la hauteur de $V$ : le triangle $DMV$ est rectangle en $M$, avec $DM = 6$ milles et $\\widehat{D} = 45°$.\na) Calculer la longueur $VD$ du premier bord, au centième de mille.\nb) Quelle distance le voilier parcourt-il en tout ?\nc) Cette distance fait combien de fois les $12$ milles de la ligne droite ?\nd) Un équipier calcule $6 \\times \\cos 45°$. Pourquoi son résultat est-il forcément faux ?",
           reponses: [
             { question: "a)", attendu: "8,49", tolerance: 0.005 },
-            { question: "b) dist", attendu: "16,97", tolerance: 0.005 },
-            { question: "b) fois", attendu: "1,41", tolerance: 0.005 },
+            { question: "b)", attendu: "16,97", tolerance: 0.005 },
+            { question: "c)", attendu: "1,41", tolerance: 0.005 },
           ],
           correction:
-            "Je me place en $D$. L'hypoténuse est le bord $[VD]$, le trajet réel. Le côté adjacent est $[DM]$, $6$ milles : le chemin gagné face au vent.\na) $\\cos \\widehat{D} = \\dfrac{DM}{VD}$, donc $\\cos 45° = \\dfrac{6}{VD}$. L'inconnue est en bas : $VD = \\dfrac{6}{\\cos 45°} \\approx 8{,}49$ milles.\nb) Deux bords égaux : $2 \\times VD \\approx 16{,}97$ milles. Et $16{,}97 \\div 12 \\approx 1{,}41$ : le voilier parcourt environ $1{,}41$ fois la ligne droite, soit $41$ % de plus.\nc) $6 \\times \\cos 45° \\approx 4{,}24$ milles : un bord plus court que les $6$ milles gagnés face au vent. L'hypoténuse serait plus courte que l'adjacent, c'est impossible.\n⛔ Le piège : multiplier par réflexe. Quand l'inconnue est l'hypoténuse, elle est EN BAS du quotient : je divise.\nRéponse : chaque bord mesure environ $8{,}49$ milles ; le voilier parcourt environ $16{,}97$ milles, $1{,}41$ fois la ligne droite.",
+            "Je me place en $D$. L'hypoténuse est le bord $[VD]$, le trajet réel. Le côté adjacent est $[DM]$, $6$ milles : le chemin gagné face au vent.\na) $\\cos \\widehat{D} = \\dfrac{DM}{VD}$, donc $\\cos 45° = \\dfrac{6}{VD}$. L'inconnue est en bas : $VD = \\dfrac{6}{\\cos 45°} \\approx 8{,}49$ milles.\nb) Deux bords égaux : $2 \\times VD \\approx 16{,}97$ milles.\nc) $16{,}97 \\div 12 \\approx 1{,}41$ : le voilier parcourt environ $1{,}41$ fois la ligne droite, soit $41$ % de plus.\nd) $6 \\times \\cos 45° \\approx 4{,}24$ milles : un bord plus court que les $6$ milles gagnés face au vent. L'hypoténuse serait plus courte que l'adjacent, c'est impossible.\n⛔ Le piège : multiplier par réflexe. Quand l'inconnue est l'hypoténuse, elle est EN BAS du quotient : je divise.\nRéponse : a) chaque bord mesure environ $8{,}49$ milles ; b) le voilier parcourt environ $16{,}97$ milles ; c) environ $1{,}41$ fois la ligne droite.",
           schema: triangle({ A: [0, 0], B: [6, 0], C: [6, 6] }, { noms: { A: "D", B: "M", C: "V" }, cotes: { AB: "adj. 6 milles", CA: "hyp. ? ≈ 8,49 milles" }, angles: { A: "45°" }, droit: "B" }),
           micros: ["cos_probleme", "cos_calculer_longueur"],
         },

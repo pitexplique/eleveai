@@ -170,10 +170,10 @@ export const exercicesAutoCoefficientMultiplicateurPremiere: FicheExercicesData 
         {
           titre: "Les soldes",
           enonce:
-            "Trois articles sont soldés. Le tableau donne leur prix avant les soldes. Le blouson est à $-40$ %, les baskets à $-20$ %, le T-shirt à $-60$ %.\na) Donner le coefficient de chaque remise.\nb) Calculer les prix soldés. Que remarque-t-on ?",
+            "Trois articles sont soldés. Le tableau donne leur prix avant les soldes. Le blouson est à $-40$ %, les baskets à $-20$ %, le T-shirt à $-60$ %.\na) Donner le coefficient de chaque remise.\nb) Calculer les prix soldés.\nc) Que remarque-t-on ?",
           figure: tableau(["article", "blouson", "baskets", "T-shirt"], ["prix avant (€)", 120, 90, 25]),
           correction:
-            "a) On garde ce qui reste : blouson $\\times 0{,}6$ ; baskets $\\times 0{,}8$ ; T-shirt $\\times 0{,}4$.\nb) Blouson : $120 \\times 0{,}6 = 72$ €. Baskets : $90 \\times 0{,}8 = 72$ €. Tee-shirt : $25 \\times 0{,}4 = 10$ €.\nLe blouson et les baskets coûtent le même prix une fois soldés, alors qu'ils avaient $30$ € d'écart.\n⚠️ La plus forte remise en pourcentage n'est pas la plus forte en euros : le T-shirt perd $60$ %, mais seulement $15$ €. Le blouson perd $40$ %, soit $48$ €.",
+            "a) On garde ce qui reste : blouson $\\times 0{,}6$ ; baskets $\\times 0{,}8$ ; T-shirt $\\times 0{,}4$.\nb) Blouson : $120 \\times 0{,}6 = 72$ €. Baskets : $90 \\times 0{,}8 = 72$ €. Tee-shirt : $25 \\times 0{,}4 = 10$ €.\nc) Le blouson et les baskets coûtent le même prix une fois soldés, alors qu'ils avaient $30$ € d'écart.\n⚠️ La plus forte remise en pourcentage n'est pas la plus forte en euros : le T-shirt perd $60$ %, mais seulement $15$ €. Le blouson perd $40$ %, soit $48$ €.",
           schema: diagramme("barres", [
             { label: "blouson", value: 72 },
             { label: "baskets", value: 72 },
@@ -244,21 +244,21 @@ export const exercicesAutoCoefficientMultiplicateurPremiere: FicheExercicesData 
         {
           titre: "Le chiffre d'affaires",
           enonce:
-            "La courbe donne le chiffre d'affaires d'une entreprise, en millions d'euros. L'abscisse $0$ correspond à 2020, $1$ à 2021, et ainsi de suite.\na) Lire le chiffre d'affaires en 2020 et en 2024.\nb) Entre ces deux dates, il a doublé. Par quel nombre a-t-il été multiplié ? Quel pourcentage de hausse cela fait-il ?\nc) L'entreprise prévoit $+25$ % pour 2025. Quel chiffre d'affaires prévoit-elle ?",
+            "La courbe donne le chiffre d'affaires d'une entreprise, en millions d'euros. L'abscisse $0$ correspond à 2020, $1$ à 2021, et ainsi de suite.\na) Lire le chiffre d'affaires en 2020 et en 2024.\nb) Entre ces deux dates, il a doublé. Par quel nombre a-t-il été multiplié ?\nc) Quel pourcentage de hausse ce doublement représente-t-il ?\nd) L'entreprise prévoit $+25$ % pour 2025. Quel chiffre d'affaires prévoit-elle ?",
           figure: repere([-1, 6, -1, 13], [{ pts: [[0, 4], [1, 5], [2, 6], [3, 6], [4, 8]] }], [
             { x: 0, y: 4, label: "2020" },
             { x: 4, y: 8, label: "2024" },
           ]),
           correction:
-            "a) En 2020 ($x = 0$), on lit $4$ millions d'euros. En 2024 ($x = 4$), on lit $8$ millions.\nb) Doubler, c'est multiplier par $2 = 1 + 1$ : une hausse de $100$ %.\nc) $+25$ % : coefficient $1{,}25$. $8 \\times 1{,}25 = 10$ millions d'euros.\nSur le dessin, le point de 2025 est $2$ carreaux au-dessus de celui de 2024.\n⚠️ $+100$ %, ce n'est pas « tout » : c'est « encore une fois autant ».",
+            "a) En 2020 ($x = 0$), on lit $4$ millions d'euros. En 2024 ($x = 4$), on lit $8$ millions.\nb) Doubler, c'est multiplier par $2$.\nc) $2 = 1 + 1$ : une hausse de $100$ %.\nd) $+25$ % : coefficient $1{,}25$. $8 \\times 1{,}25 = 10$ millions d'euros.\nSur le dessin, le point de 2025 est $2$ carreaux au-dessus de celui de 2024.\n⚠️ $+100$ %, ce n'est pas « tout » : c'est « encore une fois autant ».",
           schema: repere([-1, 6, -1, 13], [{ pts: [[0, 4], [1, 5], [2, 6], [3, 6], [4, 8]] }, { pts: [[4, 8], [5, 10]], couleur: ORANGE }], [
             { x: 5, y: 10, label: "2025" },
           ]),
           reponses: [
             { question: "a) 2020 ; 2024", attendu: "4 ; 8", ordre: true },
-            { question: "b) coefficient", attendu: "2" },
-            { question: "b) pourcentage", attendu: ["100 %", "+100 %"] },
-            { question: "c)", attendu: "10" },
+            { question: "b)", attendu: "2" },
+            { question: "c)", attendu: ["100 %", "+100 %"] },
+            { question: "d)", attendu: "10" },
           ],
           micros: ["auto_evo_valeur_finale", "auto_evo_additif_multiplicatif"],
         },
@@ -323,23 +323,23 @@ export const exercicesAutoCoefficientMultiplicateurPremiere: FicheExercicesData 
         {
           titre: "Le prix de l'immobilier",
           enonce:
-            "La courbe donne le prix moyen du mètre carré dans une ville, en milliers d'euros (chiffres d'un modèle). L'abscisse $0$ correspond à 2015, et $10$ à 2025.\na) Lire le prix du m² en 2015 et en 2025. Le prix a doublé : quel est le pourcentage de hausse ?\nb) Combien coûtait un appartement de $50$ m² en 2025 ?\nc) On prévoit une baisse de $5$ % en 2026. Quel serait le prix du m² ?\nd) En 2026, un vendeur annonce : « Après une baisse de $20$ %, mon appartement ne vaut plus que $240\\,000$ €. » Combien valait-il avant ?",
+            "La courbe donne le prix moyen du mètre carré dans une ville, en milliers d'euros (chiffres d'un modèle). L'abscisse $0$ correspond à 2015, et $10$ à 2025.\na) Lire le prix du m² en 2015 et en 2025.\nb) Le prix a doublé : quel est le pourcentage de hausse ?\nc) Combien coûtait un appartement de $50$ m² en 2025 ?\nd) On prévoit une baisse de $5$ % en 2026. Quel serait le prix du m² ?\ne) En 2026, un vendeur annonce : « Après une baisse de $20$ %, mon appartement ne vaut plus que $240\\,000$ €. » Combien valait-il avant ?",
           figure: repere([-1, 11, -1, 9], [{ pts: [[0, 3], [2, 3], [4, 4], [6, 4], [8, 5], [10, 6]] }], [
             { x: 0, y: 3, label: "" },
             { x: 10, y: 6, label: "2025" },
           ]),
           correction:
-            "a) En 2015 : $3$ milliers d'euros, soit $3\\,000$ € le m². En 2025 : $6\\,000$ € le m².\nDoubler, c'est multiplier par $2$ : une hausse de $100$ %.\nb) $50 \\times 6\\,000 = 300\\,000$ €.\nc) $-5$ % : coefficient $0{,}95$. $6\\,000 \\times 0{,}95 = 5\\,700$ € le m².\nd) Le prix d'avant, multiplié par $0{,}8$, donne $240\\,000$ €. Donc il vaut $\\dfrac{240\\,000}{0{,}8} = 300\\,000$ €.\n⭐ C'est le prix de la question b) : l'appartement a perdu $60\\,000$ €.\n⚠️ Ajouter $20$ % à $240\\,000$ € donnerait $288\\,000$ € : faux, on divise par $0{,}8$.",
+            "a) En 2015 : $3$ milliers d'euros, soit $3\\,000$ € le m². En 2025 : $6\\,000$ € le m².\nb) Doubler, c'est multiplier par $2$ : une hausse de $100$ %.\nc) $50 \\times 6\\,000 = 300\\,000$ €.\nd) $-5$ % : coefficient $0{,}95$. $6\\,000 \\times 0{,}95 = 5\\,700$ € le m².\ne) Le prix d'avant, multiplié par $0{,}8$, donne $240\\,000$ €. Donc il vaut $\\dfrac{240\\,000}{0{,}8} = 300\\,000$ €.\n⭐ C'est le prix de la question c) : l'appartement a perdu $60\\,000$ €.\n⚠️ Ajouter $20$ % à $240\\,000$ € donnerait $288\\,000$ € : faux, on divise par $0{,}8$.",
           schema: diagramme("barres", [
             { label: "2025", value: 6000 },
             { label: "2026 × 0,95", value: 5700 },
           ]),
           reponses: [
             { question: "a) 2015 ; 2025", attendu: "3 000 ; 6 000", ordre: true },
-            { question: "a) pourcentage", attendu: ["100 %", "+100 %"] },
-            { question: "b)", attendu: "300 000 €" },
-            { question: "c)", attendu: "5 700 €" },
-            { question: "d)", attendu: "300 000 €" },
+            { question: "b)", attendu: ["100 %", "+100 %"] },
+            { question: "c)", attendu: "300 000 €" },
+            { question: "d)", attendu: "5 700 €" },
+            { question: "e)", attendu: "300 000 €" },
           ],
           micros: ["auto_evo_additif_multiplicatif", "auto_evo_valeur_finale", "auto_evo_diminution", "auto_evo_valeur_initiale"],
         },
@@ -364,14 +364,14 @@ export const exercicesAutoCoefficientMultiplicateurPremiere: FicheExercicesData 
         {
           titre: "La population mondiale",
           enonce:
-            "Le diagramme donne la population mondiale, en milliards d'habitants, arrondie.\na) Entre 1950 et 1987, elle a doublé. Par quel nombre a-t-elle été multipliée ? Quel pourcentage de hausse cela représente-t-il ?\nb) Entre 1987 et 2022, elle a été multipliée par $1{,}6$. Traduire en pourcentage, et vérifier sur le diagramme.\nc) Retrouver la population de 1987 à partir de celle de 2022 et du coefficient $1{,}6$.\nd) Une projection prévoit encore $+25$ % d'ici la fin du siècle. Combien d'habitants cela ferait-il ?",
+            "Le diagramme donne la population mondiale, en milliards d'habitants, arrondie.\na) Entre 1950 et 1987, elle a doublé. Par quel nombre a-t-elle été multipliée ?\nb) Quel pourcentage de hausse ce doublement représente-t-il ?\nc) Entre 1987 et 2022, elle a été multipliée par $1{,}6$. Traduire en pourcentage, et vérifier sur le diagramme.\nd) Retrouver la population de 1987 à partir de celle de 2022 et du coefficient $1{,}6$.\ne) Une projection prévoit encore $+25$ % d'ici la fin du siècle. Combien d'habitants cela ferait-il ?",
           figure: diagramme("barres", [
             { label: "1950", value: 2.5 },
             { label: "1987", value: 5 },
             { label: "2022", value: 8 },
           ]),
           correction:
-            "a) Doubler, c'est multiplier par $2$ : $+100$ %. Sur le diagramme : $2{,}5 \\times 2 = 5$ milliards. ✔️\nb) $1{,}6 = 1 + 0{,}6$ : une hausse de $60$ %. Et $5 \\times 1{,}6 = 8$ milliards. ✔️\nc) On remonte le temps en divisant : $\\dfrac{8}{1{,}6} = \\dfrac{80}{16} = 5$ milliards.\nd) $+25$ % : coefficient $1{,}25$. $8 \\times 1{,}25 = 10$ milliards.\n⭐ En pourcentage, la hausse ralentit ($+100$ %, puis $+60$ % sur une durée semblable), même si l'on ajoute toujours des milliards d'habitants.\n⚠️ Une projection n'est pas une certitude : c'est un calcul fait sous une hypothèse.",
+            "a) Doubler, c'est multiplier par $2$. Sur le diagramme : $2{,}5 \\times 2 = 5$ milliards. ✔️\nb) Multiplier par $2$, c'est $+100$ %.\nc) $1{,}6 = 1 + 0{,}6$ : une hausse de $60$ %. Et $5 \\times 1{,}6 = 8$ milliards. ✔️\nd) On remonte le temps en divisant : $\\dfrac{8}{1{,}6} = \\dfrac{80}{16} = 5$ milliards.\ne) $+25$ % : coefficient $1{,}25$. $8 \\times 1{,}25 = 10$ milliards.\n⭐ En pourcentage, la hausse ralentit ($+100$ %, puis $+60$ % sur une durée semblable), même si l'on ajoute toujours des milliards d'habitants.\n⚠️ Une projection n'est pas une certitude : c'est un calcul fait sous une hypothèse.",
           schema: ecranSeulement(
             diagramme("barres", [
               { label: "2022", value: 8 },
@@ -379,11 +379,11 @@ export const exercicesAutoCoefficientMultiplicateurPremiere: FicheExercicesData 
             ]),
           ),
           reponses: [
-            { question: "a) coefficient", attendu: "2" },
-            { question: "a) pourcentage", attendu: ["100 %", "+100 %"] },
-            { question: "b)", attendu: ["60 %", "+60 %"] },
-            { question: "c)", attendu: "5" },
-            { question: "d)", attendu: "10" },
+            { question: "a)", attendu: "2" },
+            { question: "b)", attendu: ["100 %", "+100 %"] },
+            { question: "c)", attendu: ["60 %", "+60 %"] },
+            { question: "d)", attendu: "5" },
+            { question: "e)", attendu: "10" },
           ],
           micros: ["auto_evo_additif_multiplicatif", "auto_evo_valeur_initiale", "auto_evo_valeur_finale"],
         },

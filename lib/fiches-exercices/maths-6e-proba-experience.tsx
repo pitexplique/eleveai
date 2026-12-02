@@ -417,16 +417,16 @@ export const exercicesProbaExperience6e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On tire au hasard une carte parmi $12$ cartes. Elles sont numérotées de $1$ à $12$.\na) Combien y a-t-il d'issues ?\nb) Quelles cartes réalisent « un nombre à deux chiffres » ? Combien ?\nc) Quelles cartes réalisent « un multiple de $4$ » ?\nd) « Tirer un nombre plus petit que $13$ » : certain, possible ou impossible ?",
+            "On tire au hasard une carte parmi $12$ cartes. Elles sont numérotées de $1$ à $12$.\na) Combien y a-t-il d'issues ?\nb) Quelles cartes réalisent « un nombre à deux chiffres » ?\nc) Combien de cartes réalisent « un nombre à deux chiffres » ?\nd) Quelles cartes réalisent « un multiple de $4$ » ?\ne) « Tirer un nombre plus petit que $13$ » : certain, possible ou impossible ?",
           reponses: [
             { question: "a)", attendu: "12" },
-            { question: "b) quel.", attendu: "10 ; 11 ; 12" },
-            { question: "b) nb", attendu: "3" },
-            { question: "c)", attendu: "4 ; 8 ; 12" },
-            { question: "d)", attendu: ["certain"], exact: true },
+            { question: "b)", attendu: "10 ; 11 ; 12" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "4 ; 8 ; 12" },
+            { question: "e)", attendu: ["certain"], exact: true },
           ],
           correction:
-            "a) Chaque carte est une issue : $12$ issues.\nb) Les nombres à deux chiffres : $10$, $11$ et $12$. Cela fait $3$ cartes.\nc) Les multiples de $4$ : $4$, $8$ et $12$.\nd) Toutes les cartes sont plus petites que $13$ : l'événement est certain.\n⛔ Le piège au b) : oublier le $12$. Je relis la liste jusqu'au bout.\n⭐ La carte $12$ réalise b) ET c) : une issue peut réaliser deux événements.\nRéponse : a) $12$ ; b) $3$ cartes ; c) $4$, $8$, $12$ ; d) certain.",
+            "a) Chaque carte est une issue : $12$ issues.\nb) Les nombres à deux chiffres : $10$, $11$ et $12$.\nc) Cela fait $3$ cartes.\nd) Les multiples de $4$ : $4$, $8$ et $12$.\ne) Toutes les cartes sont plus petites que $13$ : l'événement est certain.\n⛔ Le piège au b) : oublier le $12$. Je relis la liste jusqu'au bout.\n⭐ La carte $12$ réalise b) ET d) : une issue peut réaliser deux événements.\nRéponse : a) $12$ ; b) $10$, $11$, $12$ ; c) $3$ cartes ; d) $4$, $8$, $12$ ; e) certain.",
           schema: ecranSeulement(
             billes([{ label: "1", couleur: GRIS }, { label: "2", couleur: GRIS }, { label: "3", couleur: GRIS }, { label: "4", couleur: GRIS }, { label: "5", couleur: GRIS }, { label: "6", couleur: GRIS }, { label: "7", couleur: GRIS }, { label: "8", couleur: GRIS }, { label: "9", couleur: GRIS }, { label: "10", couleur: ORANGE }, { label: "11", couleur: ORANGE }, { label: "12", couleur: ORANGE }]),
           ),
@@ -508,18 +508,18 @@ export const exercicesProbaExperience6e: FicheExercicesData = {
         },
         {
           enonce:
-            "À la fête de l'école, deux roues. Les secteurs d'une même roue sont égaux. On gagne sur un secteur G.\nLéa préfère la roue A : « Elle a plus de secteurs gagnants. »\na) Combien de chances de gagner avec la roue A ? Avec la roue B ?\nb) Léa a-t-elle raison ?",
+            "À la fête de l'école, deux roues. Les secteurs d'une même roue sont égaux. On gagne sur un secteur G.\nLéa préfère la roue A : « Elle a plus de secteurs gagnants. »\na) Combien de chances de gagner avec la roue A ?\nb) Combien de chances de gagner avec la roue B ?\nc) Léa a-t-elle raison ?",
           reponses: [
-            { question: "a) A", attendu: ["2 sur 6", "2/6"] },
-            { question: "a) B", attendu: ["1 sur 3", "1/3"] },
-            { question: "b)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: ["2 sur 6", "2/6"] },
+            { question: "b)", attendu: ["1 sur 3", "1/3"] },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           figure: deux(
             nomme("Roue A", roue([{ label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }, { label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }])),
             nomme("Roue B", roue([{ label: "G", poids: 1, couleur: VERT }, { label: "P", poids: 1, couleur: GRIS }, { label: "P", poids: 1, couleur: GRIS }])),
           ),
           correction:
-            "a) Roue A : $2$ secteurs G sur $6$. Donc $2$ chances sur $6$.\nRoue B : $1$ secteur G sur $3$. Donc $1$ chance sur $3$.\nb) Je fais le tour de la roue A : G-P-P, puis encore G-P-P.\nLa roue A, c'est deux fois la roue B ! Sur $3$ secteurs, $1$ seul est gagnant.\nDonc $2$ chances sur $6$, c'est comme $1$ chance sur $3$.\nLes deux roues donnent autant de chances. Léa a tort.\n⛔ Le piège : compter les secteurs gagnants sans regarder le total. La roue A a plus de gagnants, mais aussi plus de secteurs.\nRéponse : a) $2$ sur $6$ et $1$ sur $3$ ; b) non, c'est pareil.",
+            "a) Roue A : $2$ secteurs G sur $6$. Donc $2$ chances sur $6$.\nb) Roue B : $1$ secteur G sur $3$. Donc $1$ chance sur $3$.\nc) Je fais le tour de la roue A : G-P-P, puis encore G-P-P.\nLa roue A, c'est deux fois la roue B ! Sur $3$ secteurs, $1$ seul est gagnant.\nDonc $2$ chances sur $6$, c'est comme $1$ chance sur $3$.\nLes deux roues donnent autant de chances. Léa a tort.\n⛔ Le piège : compter les secteurs gagnants sans regarder le total. La roue A a plus de gagnants, mais aussi plus de secteurs.\nRéponse : a) $2$ sur $6$ ; b) $1$ sur $3$ ; c) non, c'est pareil.",
           micros: ["proba_comparer"],
         },
         {
@@ -550,16 +550,16 @@ export const exercicesProbaExperience6e: FicheExercicesData = {
         {
           titre: "La tombola de la kermesse",
           enonce:
-            "À la kermesse, on vend $50$ tickets, numérotés de $1$ à $50$. Les tickets gagnants sont ceux qui finissent par $0$.\na) Quels sont les tickets gagnants ? Combien sont-ils ?\nb) Tu achètes un ticket. Combien de chances sur $50$ de gagner ?\nc) Gagner est-il probable ou peu probable ? Et perdre ?\nd) Lina veut le ticket $25$ : « Il est au milieu, il a plus de chances. » Qu'en penses-tu ?",
+            "À la kermesse, on vend $50$ tickets, numérotés de $1$ à $50$. Les tickets gagnants sont ceux qui finissent par $0$.\na) Quels sont les tickets gagnants ?\nb) Combien y a-t-il de tickets gagnants ?\nc) Tu achètes un ticket. Combien de chances sur $50$ de gagner ?\nd) Gagner est-il probable ou peu probable ?\ne) Perdre est-il probable ou peu probable ?\nf) Lina veut le ticket $25$ : « Il est au milieu, il a plus de chances. » Qu'en penses-tu ?",
           reponses: [
-            { question: "a) quels", attendu: "10 ; 20 ; 30 ; 40 ; 50" },
-            { question: "a) nb", attendu: "5" },
-            { question: "b)", attendu: ["5 sur 50", "5/50", "5"] },
-            { question: "c) gagne", attendu: ["peu probable"], exact: true },
-            { question: "c) perd", attendu: ["très probable", "probable"], exact: true },
+            { question: "a)", attendu: "10 ; 20 ; 30 ; 40 ; 50" },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: ["5 sur 50", "5/50", "5"] },
+            { question: "d)", attendu: ["peu probable"], exact: true },
+            { question: "e)", attendu: ["très probable", "probable"], exact: true },
           ],
           correction:
-            "a) Les nombres qui finissent par $0$ : $10$, $20$, $30$, $40$, $50$. Il y a $5$ tickets gagnants.\nb) $5$ tickets gagnants sur $50$ : $5$ chances sur $50$.\nc) $5$ sur $50$, c'est $1$ sur $10$ : gagner est peu probable. Je le place près de $0$, à $0{,}1$.\nPerdre : $50 - 5 = 45$ chances sur $50$. C'est très probable : près de $1$, à $0{,}9$.\nd) Le $25$ finit par $5$, pas par $0$. Il est perdant à coup sûr !\nEt « au milieu » ne change rien : chaque ticket a la même chance d'être vendu.\n⛔ Le piège : croire qu'une place « au milieu » porte chance. Je vérifie la règle du jeu.\nRéponse : a) $5$ tickets ; b) $5$ sur $50$ ; c) peu probable, et perdre est très probable ; d) le $25$ perd.",
+            "a) Les nombres qui finissent par $0$ : $10$, $20$, $30$, $40$, $50$.\nb) Il y a $5$ tickets gagnants.\nc) $5$ tickets gagnants sur $50$ : $5$ chances sur $50$.\nd) $5$ sur $50$, c'est $1$ sur $10$ : gagner est peu probable. Je le place près de $0$, à $0{,}1$.\ne) Perdre : $50 - 5 = 45$ chances sur $50$. C'est très probable : près de $1$, à $0{,}9$.\nf) Le $25$ finit par $5$, pas par $0$. Il est perdant à coup sûr !\nEt « au milieu » ne change rien : chaque ticket a la même chance d'être vendu.\n⛔ Le piège : croire qu'une place « au milieu » porte chance. Je vérifie la règle du jeu.\nRéponse : a) $10$, $20$, $30$, $40$, $50$ ; b) $5$ tickets ; c) $5$ sur $50$ ; d) peu probable ; e) très probable ; f) le $25$ perd.",
           schema: echelle([{ label: "gagner", valeur: 0.1 }, { label: "perdre", valeur: 0.9 }]),
           micros: ["proba_estimer", "proba_vocabulaire", "proba_issue", "proba_defi"],
         },
@@ -578,18 +578,18 @@ export const exercicesProbaExperience6e: FicheExercicesData = {
         {
           titre: "Le sachet de bulbes",
           enonce:
-            "Un sachet contient $20$ bulbes de fleurs. À l'œil, ils sont tous pareils. Le diagramme donne le nombre de bulbes de chaque fleur. On plante un bulbe pris au hasard.\na) Combien y a-t-il d'issues ?\nb) Quelle fleur a le plus de chances de pousser ? Combien de chances sur $20$ ?\nc) Les tulipes ont-elles une chance sur deux ?\nd) « Obtenir une rose » : que dire ?\ne) Range les fleurs, de la moins probable à la plus probable.",
+            "Un sachet contient $20$ bulbes de fleurs. À l'œil, ils sont tous pareils. Le diagramme donne le nombre de bulbes de chaque fleur. On plante un bulbe pris au hasard.\na) Combien y a-t-il d'issues ?\nb) Quelle fleur a le plus de chances de pousser ?\nc) Combien de chances sur $20$ cette fleur a-t-elle de pousser ?\nd) Les tulipes ont-elles une chance sur deux ?\ne) « Obtenir une rose » : que dire ?\nf) Range les fleurs, de la moins probable à la plus probable.",
           reponses: [
             { question: "a)", attendu: "20" },
-            { question: "b) fleur", attendu: ["la tulipe", "tulipe", "les tulipes", "tulipes"], exact: true },
-            { question: "b) nb", attendu: ["10 sur 20", "10/20", "10"] },
-            { question: "c)", attendu: ["oui", "vrai"] },
-            { question: "d)", attendu: ["impossible"], exact: true },
-            { question: "e)", attendu: ["crocus, jonquille, tulipe", "crocus ; jonquille ; tulipe", "crocus, jonquilles, tulipes", "crocus ; jonquilles ; tulipes"], exact: true },
+            { question: "b)", attendu: ["la tulipe", "tulipe", "les tulipes", "tulipes"], exact: true },
+            { question: "c)", attendu: ["10 sur 20", "10/20", "10"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["impossible"], exact: true },
+            { question: "f)", attendu: ["crocus, jonquille, tulipe", "crocus ; jonquille ; tulipe", "crocus, jonquilles, tulipes", "crocus ; jonquilles ; tulipes"], exact: true },
           ],
           figure: barres([{ label: "tulipe", value: 10 }, { label: "jonquille", value: 6 }, { label: "crocus", value: 4 }]),
           correction:
-            "a) Chaque bulbe est une issue : $20$ issues.\nb) La barre la plus haute est la tulipe : $10$ bulbes. Donc $10$ chances sur $20$.\nc) La moitié de $20$ : $20 \\div 2 = 10$. Oui, une chance sur deux.\nd) Aucun bulbe de rose : c'est impossible.\ne) Crocus ($4$), jonquille ($6$), tulipe ($10$).\n⭐ Contrôle : $10 + 6 + 4 = 20$ bulbes.\n⛔ Le piège : croire que la fleur la plus probable a toujours une chance sur deux. Ici oui, car $10$ est la moitié de $20$. Il faut le vérifier.\nRéponse : a) $20$ ; b) la tulipe, $10$ sur $20$ ; c) oui ; d) impossible ; e) crocus, jonquille, tulipe.",
+            "a) Chaque bulbe est une issue : $20$ issues.\nb) La barre la plus haute est la tulipe : $10$ bulbes.\nc) $10$ bulbes de tulipe sur $20$ : $10$ chances sur $20$.\nd) La moitié de $20$ : $20 \\div 2 = 10$. Oui, une chance sur deux.\ne) Aucun bulbe de rose : c'est impossible.\nf) Crocus ($4$), jonquille ($6$), tulipe ($10$).\n⭐ Contrôle : $10 + 6 + 4 = 20$ bulbes.\n⛔ Le piège : croire que la fleur la plus probable a toujours une chance sur deux. Ici oui, car $10$ est la moitié de $20$. Il faut le vérifier.\nRéponse : a) $20$ ; b) la tulipe ; c) $10$ sur $20$ ; d) oui ; e) impossible ; f) crocus, jonquille, tulipe.",
           micros: ["proba_lire", "proba_comparer", "proba_issue"],
         },
         {

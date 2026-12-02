@@ -211,7 +211,7 @@ export const exercicesAleaArbreCalculPremiere: FicheExercicesData = {
         {
           titre: "L'élection à deux tours",
           enonce:
-            "Dans une élection à deux tours (modèle), au premier tour, un électeur a voté pour A, pour B, ou pour un autre candidat. Au second tour, il ne reste que A et B, et on suppose que tout le monde revote. L'arbre donne les reports de voix.\na) Calculer la probabilité qu'un électeur ait voté pour B au premier tour puis pour A au second.\nb) Quelle est la probabilité de voter A au second tour ? Qui gagne l'élection ?",
+            "Dans une élection à deux tours (modèle), au premier tour, un électeur a voté pour A, pour B, ou pour un autre candidat. Au second tour, il ne reste que A et B, et on suppose que tout le monde revote. L'arbre donne les reports de voix.\na) Calculer la probabilité qu'un électeur ait voté pour B au premier tour puis pour A au second.\nb) Quelle est la probabilité de voter A au second tour ?\nc) Qui gagne l'élection ?",
           figure: arbre([
             { label: "A", proba: "0,4", enfants: [{ label: "Vote A", proba: "0,95" }, { label: "Vote B", proba: "0,05" }] },
             { label: "B", proba: "0,35", enfants: [{ label: "Vote A", proba: "0,1" }, { label: "Vote B", proba: "0,9" }] },
@@ -219,22 +219,22 @@ export const exercicesAleaArbreCalculPremiere: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "0,035" },
-            { question: "b) P(Vote A)", attendu: "0,54" },
+            { question: "b)", attendu: "0,54" },
           ],
           correction:
-            "a) Le chemin « B puis Vote A » : $0{,}35 \\times 0{,}1 = 0{,}035$.\nb) Trois chemins mènent à « Vote A » : $0{,}4 \\times 0{,}95 = 0{,}38$ ; $0{,}035$ ; $0{,}25 \\times 0{,}5 = 0{,}125$.\n$P(\\text{Vote A}) = 0{,}38 + 0{,}035 + 0{,}125 = 0{,}54$.\nA l'emporte avec $54$ % des voix.\n⭐ En tête au premier tour avec $40$ %, A gagne grâce aux REPORTS : les électeurs des autres candidats se partagent.",
+            "a) Le chemin « B puis Vote A » : $0{,}35 \\times 0{,}1 = 0{,}035$.\nb) Trois chemins mènent à « Vote A » : $0{,}4 \\times 0{,}95 = 0{,}38$ ; $0{,}035$ ; $0{,}25 \\times 0{,}5 = 0{,}125$.\n$P(\\text{Vote A}) = 0{,}38 + 0{,}035 + 0{,}125 = 0{,}54$.\nc) A l'emporte avec $54$ % des voix.\n⭐ En tête au premier tour avec $40$ %, A gagne grâce aux REPORTS : les électeurs des autres candidats se partagent.",
           micros: ["alea_arbre_chemin", "alea_arbre_somme_chemins"],
         },
         {
           titre: "Les ampoules de la maison",
           enonce:
-            "Dans une maison, $60$ % des ampoules sont des LED, les autres sont halogènes. Dans l'année, une LED tombe en panne ($P$) avec la probabilité $0{,}02$ ; une halogène avec la probabilité $0{,}2$ (modèle).\na) Construire l'arbre et calculer $P(P)$.\nb) Compléter un tableau croisé pour $1\\,000$ ampoules.\nc) Parmi les ampoules en panne, combien sont des halogènes ? Qu'en conclure ?",
+            "Dans une maison, $60$ % des ampoules sont des LED, les autres sont halogènes. Dans l'année, une LED tombe en panne ($P$) avec la probabilité $0{,}02$ ; une halogène avec la probabilité $0{,}2$ (modèle).\na) Construire l'arbre pondéré.\nb) Calculer $P(P)$.\nc) Compléter un tableau croisé pour $1\\,000$ ampoules.\nd) Parmi les ampoules en panne, combien sont des halogènes ?\ne) Que peut-on en conclure sur les ampoules halogènes ?",
           reponses: [
-            { question: "a)", attendu: "0,092" },
-            { question: "c)", attendu: "80" },
+            { question: "b)", attendu: "0,092" },
+            { question: "d)", attendu: "80" },
           ],
           correction:
-            "a) LED puis panne : $0{,}6 \\times 0{,}02 = 0{,}012$. Halogène puis panne : $0{,}4 \\times 0{,}2 = 0{,}08$.\n$P(P) = 0{,}012 + 0{,}08 = 0{,}092$.\nb) LED : $600$ ampoules, dont $12$ en panne et $588$ non. Halogènes : $400$, dont $80$ en panne et $320$ non. En panne : $92$.\nc) $80$ des $92$ pannes viennent des halogènes, soit presque neuf sur dix.\n⭐ Une LED dure plus longtemps et consomme moins : remplacer les halogènes réduit les déchets ET la facture.",
+            "a) Premier niveau : LED $0{,}6$, halogène $0{,}4$. Derrière LED : $P$ $0{,}02$, non $P$ $0{,}98$. Derrière halogène : $P$ $0{,}2$, non $P$ $0{,}8$.\nb) LED puis panne : $0{,}6 \\times 0{,}02 = 0{,}012$. Halogène puis panne : $0{,}4 \\times 0{,}2 = 0{,}08$.\n$P(P) = 0{,}012 + 0{,}08 = 0{,}092$.\nc) LED : $600$ ampoules, dont $12$ en panne et $588$ non. Halogènes : $400$, dont $80$ en panne et $320$ non. En panne : $92$.\nd) $80$ des $92$ ampoules en panne sont des halogènes.\ne) Presque neuf pannes sur dix viennent des halogènes, qui ne font que $40$ % des ampoules.\n⭐ Une LED dure plus longtemps et consomme moins : remplacer les halogènes réduit les déchets ET la facture.",
           schema: ecranSeulement(
             arbre([
               { label: "LED", proba: "0,6", enfants: [{ label: "P → 0,012", proba: "0,02" }, { label: "non P", proba: "0,98" }] },
@@ -246,7 +246,7 @@ export const exercicesAleaArbreCalculPremiere: FicheExercicesData = {
         {
           titre: "Le biathlon",
           enonce:
-            "Une biathlète tire une série couchée puis une série debout. $C$ : « la série couchée est sans faute », $D$ : « la série debout est sans faute ». Après une série couchée sans faute, elle est plus confiante (modèle).\na) Calculer la probabilité qu'elle réussisse les deux séries sans faute.\nb) Calculer la probabilité qu'elle réussisse exactement une série sans faute.\nc) Calculer la probabilité qu'elle n'en réussisse aucune, et vérifier la somme des trois résultats.",
+            "Une biathlète tire une série couchée puis une série debout. $C$ : « la série couchée est sans faute », $D$ : « la série debout est sans faute ». Après une série couchée sans faute, elle est plus confiante (modèle).\na) Calculer la probabilité qu'elle réussisse les deux séries sans faute.\nb) Calculer la probabilité qu'elle réussisse exactement une série sans faute.\nc) Calculer la probabilité qu'elle n'en réussisse aucune.\nd) Vérifier que la somme des trois résultats vaut $1$.",
           figure: arbre([
             { label: "C", proba: "0,6", enfants: [{ label: "D", proba: "0,5" }, { label: "non D", proba: "0,5" }] },
             { label: "non C", proba: "0,4", enfants: [{ label: "D", proba: "0,3" }, { label: "non D", proba: "0,7" }] },
@@ -257,7 +257,7 @@ export const exercicesAleaArbreCalculPremiere: FicheExercicesData = {
             { question: "c)", attendu: "0,28" },
           ],
           correction:
-            "a) Le chemin « $C$ puis $D$ » : $0{,}6 \\times 0{,}5 = 0{,}3$.\nb) Deux chemins : « $C$ puis $\\overline{D}$ », $0{,}6 \\times 0{,}5 = 0{,}3$ ; « $\\overline{C}$ puis $D$ », $0{,}4 \\times 0{,}3 = 0{,}12$.\nExactement une : $0{,}3 + 0{,}12 = 0{,}42$.\nc) « $\\overline{C}$ puis $\\overline{D}$ » : $0{,}4 \\times 0{,}7 = 0{,}28$.\nVérification : $0{,}3 + 0{,}42 + 0{,}28 = 1$.\n⭐ Zéro, une ou deux séries sans faute : trois cas qui couvrent tout, donc leur somme vaut $1$.",
+            "a) Le chemin « $C$ puis $D$ » : $0{,}6 \\times 0{,}5 = 0{,}3$.\nb) Deux chemins : « $C$ puis $\\overline{D}$ », $0{,}6 \\times 0{,}5 = 0{,}3$ ; « $\\overline{C}$ puis $D$ », $0{,}4 \\times 0{,}3 = 0{,}12$.\nExactement une : $0{,}3 + 0{,}12 = 0{,}42$.\nc) « $\\overline{C}$ puis $\\overline{D}$ » : $0{,}4 \\times 0{,}7 = 0{,}28$.\nd) Vérification : $0{,}3 + 0{,}42 + 0{,}28 = 1$.\n⭐ Zéro, une ou deux séries sans faute : trois cas qui couvrent tout, donc leur somme vaut $1$.",
           micros: ["alea_arbre_chemin", "alea_arbre_somme_chemins"],
         },
         {
@@ -293,13 +293,13 @@ export const exercicesAleaArbreCalculPremiere: FicheExercicesData = {
         {
           titre: "Vivre seul",
           enonce:
-            "Un recensement (modèle) décrit $500$ habitants d'un quartier selon leur âge et le fait de vivre seul ($S$). On choisit un habitant au hasard.\na) Construire l'arbre pondéré qui commence par l'âge.\nb) Recalculer $P(S)$ avec l'arbre, et vérifier sur le tableau.",
+            "Un recensement (modèle) décrit $500$ habitants d'un quartier selon leur âge et le fait de vivre seul ($S$). On choisit un habitant au hasard.\na) Construire l'arbre pondéré qui commence par l'âge.\nb) Recalculer $P(S)$ avec l'arbre.\nc) Vérifier ce résultat sur le tableau.",
           figure: tableauProba(["", "Seul", "Pas seul", "Total"], [["Moins de 60", "60", "340", "400"], ["60 et plus", "40", "60", "100"], ["Total", "100", "400", "500"]]),
           reponses: [
             { question: "b)", attendu: "0,2" },
           ],
           correction:
-            "a) Premier niveau : « Moins de $60$ ans » $\\dfrac{400}{500} = 0{,}8$ ; « $60$ ans et plus » $0{,}2$.\nDeuxième niveau, sur chaque LIGNE : $P(S)$ sachant moins de $60$ ans $= \\dfrac{60}{400} = 0{,}15$ ; sachant $60$ ans et plus $= \\dfrac{40}{100} = 0{,}4$.\nb) $P(S) = 0{,}8 \\times 0{,}15 + 0{,}2 \\times 0{,}4 = 0{,}12 + 0{,}08 = 0{,}2$.\nSur le tableau : $\\dfrac{100}{500} = 0{,}2$. Les deux chemins donnent bien la colonne « Seul ».\n⭐ Les plus âgés sont peu nombreux mais vivent bien plus souvent seuls : c'est un enjeu des politiques du vieillissement.",
+            "a) Premier niveau : « Moins de $60$ ans » $\\dfrac{400}{500} = 0{,}8$ ; « $60$ ans et plus » $0{,}2$.\nDeuxième niveau, sur chaque LIGNE : $P(S)$ sachant moins de $60$ ans $= \\dfrac{60}{400} = 0{,}15$ ; sachant $60$ ans et plus $= \\dfrac{40}{100} = 0{,}4$.\nb) $P(S) = 0{,}8 \\times 0{,}15 + 0{,}2 \\times 0{,}4 = 0{,}12 + 0{,}08 = 0{,}2$.\nc) Sur le tableau : $\\dfrac{100}{500} = 0{,}2$. Les deux chemins donnent bien la colonne « Seul ».\n⭐ Les plus âgés sont peu nombreux mais vivent bien plus souvent seuls : c'est un enjeu des politiques du vieillissement.",
           schema: ecranSeulement(
             arbre([
               { label: "Moins de 60", proba: "0,8", enfants: [{ label: "S → 0,12", proba: "0,15" }, { label: "non S", proba: "0,85" }] },
@@ -311,12 +311,12 @@ export const exercicesAleaArbreCalculPremiere: FicheExercicesData = {
         {
           titre: "Les colis en retard",
           enonce:
-            "Un transporteur livre $50$ % de ses colis en ville, $30$ % en zone périurbaine et $20$ % à la campagne. Un colis arrive en retard ($R$) avec la probabilité $0{,}1$ en ville, $0{,}2$ en périurbain et $0{,}4$ à la campagne (modèle).\na) Construire l'arbre.\nb) Calculer $P(R)$.\nc) Quelle zone produit le plus de retards ? Le taux de retard le plus élevé ?",
+            "Un transporteur livre $50$ % de ses colis en ville, $30$ % en zone périurbaine et $20$ % à la campagne. Un colis arrive en retard ($R$) avec la probabilité $0{,}1$ en ville, $0{,}2$ en périurbain et $0{,}4$ à la campagne (modèle).\na) Construire l'arbre.\nb) Calculer $P(R)$.\nc) Quelle zone produit le plus de retards ?\nd) Quelle zone a le taux de retard le plus élevé ?",
           reponses: [
             { question: "b)", attendu: "0,19" },
           ],
           correction:
-            "a) Premier niveau : $0{,}5$, $0{,}3$, $0{,}2$. Derrière chaque zone : $R$ avec $0{,}1$, $0{,}2$, $0{,}4$, et $\\overline{R}$ avec le complément à $1$.\nb) Ville : $0{,}5 \\times 0{,}1 = 0{,}05$. Périurbain : $0{,}3 \\times 0{,}2 = 0{,}06$. Campagne : $0{,}2 \\times 0{,}4 = 0{,}08$.\n$P(R) = 0{,}05 + 0{,}06 + 0{,}08 = 0{,}19$.\nc) Le plus de retards : la campagne, avec $0{,}08$ sur $0{,}19$. Le taux le plus élevé : la campagne aussi, $0{,}4$.\n⚠️ Les deux ne vont pas toujours ensemble : un chemin dépend AUSSI de la première branche.",
+            "a) Premier niveau : $0{,}5$, $0{,}3$, $0{,}2$. Derrière chaque zone : $R$ avec $0{,}1$, $0{,}2$, $0{,}4$, et $\\overline{R}$ avec le complément à $1$.\nb) Ville : $0{,}5 \\times 0{,}1 = 0{,}05$. Périurbain : $0{,}3 \\times 0{,}2 = 0{,}06$. Campagne : $0{,}2 \\times 0{,}4 = 0{,}08$.\n$P(R) = 0{,}05 + 0{,}06 + 0{,}08 = 0{,}19$.\nc) Le plus de retards : la campagne, avec $0{,}08$ sur $0{,}19$.\nd) Le taux le plus élevé : la campagne aussi, $0{,}4$.\n⚠️ Les deux ne vont pas toujours ensemble : un chemin dépend AUSSI de la première branche.",
           schema: arbre([
             { label: "Ville", proba: "0,5", enfants: [{ label: "R → 0,05", proba: "0,1" }, { label: "non R", proba: "0,9" }] },
             { label: "Périurbain", proba: "0,3", enfants: [{ label: "R → 0,06", proba: "0,2" }, { label: "non R", proba: "0,8" }] },
@@ -340,22 +340,22 @@ export const exercicesAleaArbreCalculPremiere: FicheExercicesData = {
         {
           titre: "Le radar routier",
           enonce:
-            "Un radar mesure la vitesse des voitures grâce à l'effet Doppler, avec une petite incertitude. Sur une route (modèle), $10$ % des voitures sont en excès de vitesse ($E$). Le radar flashe ($F$) $95$ % des voitures en excès, et, à cause de l'incertitude, $1$ % des voitures en règle.\na) Construire l'arbre pondéré.\nb) Calculer $P(E \\cap F)$ et $P(\\overline{E} \\cap F)$, puis $P(F)$.\nc) Compléter un tableau croisé pour $10\\,000$ voitures.\nd) Parmi les voitures flashées, quelle part était vraiment en excès ?",
+            "Un radar mesure la vitesse des voitures grâce à l'effet Doppler, avec une petite incertitude. Sur une route (modèle), $10$ % des voitures sont en excès de vitesse ($E$). Le radar flashe ($F$) $95$ % des voitures en excès, et, à cause de l'incertitude, $1$ % des voitures en règle.\na) Construire l'arbre pondéré.\nb) Calculer $P(E \\cap F)$.\nc) Calculer $P(\\overline{E} \\cap F)$.\nd) En déduire $P(F)$.\ne) Compléter un tableau croisé pour $10\\,000$ voitures.\nf) Parmi les voitures flashées, quelle part était vraiment en excès ?",
           reponses: [
-            { question: "b) P(E ∩ F)", attendu: "0,095" },
-            { question: "b) P(Ē ∩ F)", attendu: "0,009" },
-            { question: "b) P(F)", attendu: "0,104" },
-            { question: "d)", attendu: "950/1040", tolerance: 0.01 },
+            { question: "b)", attendu: "0,095" },
+            { question: "c)", attendu: "0,009" },
+            { question: "d)", attendu: "0,104" },
+            { question: "f)", attendu: "950/1040", tolerance: 0.01 },
           ],
           correction:
-            "a) Premier niveau : $E$ $0{,}1$, $\\overline{E}$ $0{,}9$. Derrière $E$ : $F$ $0{,}95$, $\\overline{F}$ $0{,}05$. Derrière $\\overline{E}$ : $F$ $0{,}01$, $\\overline{F}$ $0{,}99$.\nb) $P(E \\cap F) = 0{,}1 \\times 0{,}95 = 0{,}095$ et $P(\\overline{E} \\cap F) = 0{,}9 \\times 0{,}01 = 0{,}009$.\n$P(F) = 0{,}095 + 0{,}009 = 0{,}104$.\nc) En excès : $1\\,000$, dont $950$ flashées. En règle : $9\\,000$, dont $90$ flashées. Flashées : $1\\,040$.\nd) Parmi les $1\\,040$ voitures flashées, $950$ étaient en excès : $\\dfrac{950}{1\\,040} \\approx 0{,}91$.\n⭐ Environ $9$ flashs sur $10$ sont justifiés. C'est pour tenir compte de l'incertitude de mesure qu'en France on retire une marge de quelques km/h à la vitesse relevée par un radar.",
+            "a) Premier niveau : $E$ $0{,}1$, $\\overline{E}$ $0{,}9$. Derrière $E$ : $F$ $0{,}95$, $\\overline{F}$ $0{,}05$. Derrière $\\overline{E}$ : $F$ $0{,}01$, $\\overline{F}$ $0{,}99$.\nb) $P(E \\cap F) = 0{,}1 \\times 0{,}95 = 0{,}095$.\nc) $P(\\overline{E} \\cap F) = 0{,}9 \\times 0{,}01 = 0{,}009$.\nd) $P(F) = 0{,}095 + 0{,}009 = 0{,}104$.\ne) En excès : $1\\,000$, dont $950$ flashées. En règle : $9\\,000$, dont $90$ flashées. Flashées : $1\\,040$.\nf) Parmi les $1\\,040$ voitures flashées, $950$ étaient en excès : $\\dfrac{950}{1\\,040} \\approx 0{,}91$.\n⭐ Environ $9$ flashs sur $10$ sont justifiés. C'est pour tenir compte de l'incertitude de mesure qu'en France on retire une marge de quelques km/h à la vitesse relevée par un radar.",
           schema: tableauProba(["Sur 10000", "Flash", "Pas flash", "Total"], [["Excès", "950", "50", "1000"], ["En règle", "90", "8910", "9000"], ["Total", "1040", "8960", "10000"]], [[0, 1], [2, 1]]),
           micros: ["alea_arbre_chemin", "alea_arbre_somme_chemins", "alea_arbre_vers_tableau"],
         },
         {
           titre: "Le choléra de Paris en 1832",
           enonce:
-            "En $1832$, une épidémie de choléra frappe Paris. On en fait un modèle : un habitant vit dans les quartiers du centre, très peuplés, dans les faubourgs, ou dans les quartiers de l'ouest, plus aisés ; l'arbre donne la probabilité de tomber malade ($M$) dans chacun.\na) Calculer $P(M)$.\nb) Compléter un tableau croisé pour $10\\,000$ habitants.\nc) Parmi les malades, quelle part vivait au centre ? Comparer à la part des habitants du centre.",
+            "En $1832$, une épidémie de choléra frappe Paris. On en fait un modèle : un habitant vit dans les quartiers du centre, très peuplés, dans les faubourgs, ou dans les quartiers de l'ouest, plus aisés ; l'arbre donne la probabilité de tomber malade ($M$) dans chacun.\na) Calculer $P(M)$.\nb) Compléter un tableau croisé pour $10\\,000$ habitants.\nc) Parmi les malades, quelle part vivait au centre ?\nd) Comparer cette part à la part des habitants qui vivent au centre.",
           figure: arbre([
             { label: "Centre", proba: "0,4", enfants: [{ label: "M", proba: "0,05" }, { label: "non M", proba: "0,95" }] },
             { label: "Faubourgs", proba: "0,35", enfants: [{ label: "M", proba: "0,03" }, { label: "non M", proba: "0,97" }] },
@@ -366,7 +366,7 @@ export const exercicesAleaArbreCalculPremiere: FicheExercicesData = {
             { question: "c)", attendu: "200/330", tolerance: 0.01 },
           ],
           correction:
-            "a) Trois chemins : $0{,}4 \\times 0{,}05 = 0{,}02$ ; $0{,}35 \\times 0{,}03 = 0{,}0105$ ; $0{,}25 \\times 0{,}01 = 0{,}0025$.\n$P(M) = 0{,}02 + 0{,}0105 + 0{,}0025 = 0{,}033$.\nb) Centre : $4\\,000$ habitants, $200$ malades. Faubourgs : $3\\,500$, $105$ malades. Ouest : $2\\,500$, $25$ malades. Malades : $330$.\nc) $\\dfrac{200}{330} \\approx 0{,}61$ : environ $61$ % des malades vivaient au centre, qui ne compte que $40$ % des habitants.\n⭐ Dans ce modèle, l'épidémie frappe plus fort là où l'on vit entassé : le choléra est aussi une question de géographie sociale.",
+            "a) Trois chemins : $0{,}4 \\times 0{,}05 = 0{,}02$ ; $0{,}35 \\times 0{,}03 = 0{,}0105$ ; $0{,}25 \\times 0{,}01 = 0{,}0025$.\n$P(M) = 0{,}02 + 0{,}0105 + 0{,}0025 = 0{,}033$.\nb) Centre : $4\\,000$ habitants, $200$ malades. Faubourgs : $3\\,500$, $105$ malades. Ouest : $2\\,500$, $25$ malades. Malades : $330$.\nc) $\\dfrac{200}{330} \\approx 0{,}61$ : environ $61$ % des malades vivaient au centre.\nd) Le centre ne compte que $40$ % des habitants : la part des malades y est bien plus forte.\n⭐ Dans ce modèle, l'épidémie frappe plus fort là où l'on vit entassé : le choléra est aussi une question de géographie sociale.",
           schema: ecranSeulement(tableauProba(["Sur 10000", "Malade", "Sain", "Total"], [["Centre", "200", "3800", "4000"], ["Faubourgs", "105", "3395", "3500"], ["Ouest", "25", "2475", "2500"], ["Total", "330", "9670", "10000"]], [[0, 1], [3, 1]])),
           micros: ["alea_arbre_chemin", "alea_arbre_somme_chemins", "alea_arbre_vers_tableau"],
         },
@@ -391,13 +391,13 @@ export const exercicesAleaArbreCalculPremiere: FicheExercicesData = {
         {
           titre: "Le frelon asiatique",
           enonce:
-            "Le frelon asiatique chasse les abeilles devant leurs ruches. Dans un rucher (modèle), $30$ % des ruches sont attaquées ($F$) pendant l'été. Une ruche attaquée passe l'hiver ($S$) avec la probabilité $0{,}5$ ; une ruche épargnée avec la probabilité $0{,}9$.\na) Construire l'arbre et calculer $P(S)$.\nb) Compléter un tableau croisé pour $200$ ruches.\nc) Parmi les ruches mortes, quelle part avait été attaquée ?",
+            "Le frelon asiatique chasse les abeilles devant leurs ruches. Dans un rucher (modèle), $30$ % des ruches sont attaquées ($F$) pendant l'été. Une ruche attaquée passe l'hiver ($S$) avec la probabilité $0{,}5$ ; une ruche épargnée avec la probabilité $0{,}9$.\na) Construire l'arbre pondéré.\nb) Calculer $P(S)$.\nc) Compléter un tableau croisé pour $200$ ruches.\nd) Parmi les ruches mortes, quelle part avait été attaquée ?",
           reponses: [
-            { question: "a)", attendu: "0,78" },
-            { question: "c)", attendu: "15/22", tolerance: 0.01 },
+            { question: "b)", attendu: "0,78" },
+            { question: "d)", attendu: "15/22", tolerance: 0.01 },
           ],
           correction:
-            "a) $F$ puis $S$ : $0{,}3 \\times 0{,}5 = 0{,}15$. $\\overline{F}$ puis $S$ : $0{,}7 \\times 0{,}9 = 0{,}63$.\n$P(S) = 0{,}15 + 0{,}63 = 0{,}78$.\nb) Attaquées : $60$ ruches, $30$ survivent et $30$ meurent. Épargnées : $140$, dont $126$ survivent et $14$ meurent. Mortes : $44$.\nc) $\\dfrac{30}{44} = \\dfrac{15}{22} \\approx 0{,}68$ : plus de deux ruches mortes sur trois avaient été attaquées.\n⭐ Les ruches attaquées ne sont que $30$ %, mais elles font la majorité des pertes : c'est là que l'apiculteur doit protéger en priorité.",
+            "a) Premier niveau : $F$ $0{,}3$, $\\overline{F}$ $0{,}7$. Derrière $F$ : $S$ $0{,}5$, $\\overline{S}$ $0{,}5$. Derrière $\\overline{F}$ : $S$ $0{,}9$, $\\overline{S}$ $0{,}1$.\nb) $F$ puis $S$ : $0{,}3 \\times 0{,}5 = 0{,}15$. $\\overline{F}$ puis $S$ : $0{,}7 \\times 0{,}9 = 0{,}63$.\n$P(S) = 0{,}15 + 0{,}63 = 0{,}78$.\nc) Attaquées : $60$ ruches, $30$ survivent et $30$ meurent. Épargnées : $140$, dont $126$ survivent et $14$ meurent. Mortes : $44$.\nd) $\\dfrac{30}{44} = \\dfrac{15}{22} \\approx 0{,}68$ : plus de deux ruches mortes sur trois avaient été attaquées.\n⭐ Les ruches attaquées ne sont que $30$ %, mais elles font la majorité des pertes : c'est là que l'apiculteur doit protéger en priorité.",
           schema: ecranSeulement(tableauProba(["Sur 200", "Survit", "Meurt", "Total"], [["Attaquée", "30", "30", "60"], ["Épargnée", "126", "14", "140"], ["Total", "156", "44", "200"]], [[0, 2], [2, 2]])),
           micros: ["alea_arbre_chemin", "alea_arbre_somme_chemins", "alea_arbre_vers_tableau"],
         },

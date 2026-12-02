@@ -431,9 +431,9 @@ export const exercicesAlgoProgrammation6e: FicheExercicesData = {
           micros: ["algo_figure", "algo_defi"],
         },
         {
-          enonce: "Nina veut tracer un carré de côté $30$.\nElle écrit : répéter 4 fois « avancer de 30 ».\na) Que trace son programme ?\nb) Quel bloc manque-t-il ? Où faut-il le mettre ?",
+          enonce: "Nina veut tracer un carré de côté $30$.\nElle écrit : répéter 4 fois « avancer de 30 ».\na) Que trace son programme ?\nb) Quel bloc manque-t-il ?\nc) Où faut-il mettre ce bloc ?",
           correction:
-            "a) Le lutin avance $4$ fois de $30$ pas, sans jamais tourner.\nIl trace un trait droit de $4 \\times 30 = 120$ pas.\nb) Il manque « tourner à gauche de 90° ».\nIl faut le mettre DANS la boucle, après « avancer de 30 ».\nAinsi, le lutin tourne à chaque coin.\n⛔ Le piège : mettre le « tourner » hors de la boucle. Il ne tournerait qu'une fois.\nRéponse : a) un trait de $120$ pas ; b) « tourner à gauche de 90° », dans la boucle.",
+            "a) Le lutin avance $4$ fois de $30$ pas, sans jamais tourner.\nIl trace un trait droit de $4 \\times 30 = 120$ pas.\nb) Il manque « tourner à gauche de 90° ».\nc) Il faut le mettre DANS la boucle, après « avancer de 30 ».\nAinsi, le lutin tourne à chaque coin.\n⛔ Le piège : mettre le « tourner » hors de la boucle. Il ne tournerait qu'une fois.\nRéponse : a) un trait de $120$ pas ; b) « tourner à gauche de 90° » ; c) dans la boucle.",
           schema: lutin([[[0, 0], [30, 0], [60, 0], [90, 0], [120, 0]], [[0, 0], [30, 0], [30, 30], [0, 30], [0, 0]]], "Nina en bleu, corrigé orange"),
           micros: ["algo_figure", "algo_lire_programme"],
         },

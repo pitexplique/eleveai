@@ -359,12 +359,12 @@ export const exercicesDureeTemps6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Voici les horaires de deux bus.\na) Combien de temps dure le trajet de la gare à la piscine ?\nb) Léa arrive à la gare à $7$ h $50$. Quel bus prend-elle ? Combien de temps attend-elle ?\nc) Ses cours commencent à $8$ h $30$. Arrive-t-elle à l'heure à l'école ?",
+          enonce: "Voici les horaires de deux bus.\na) Combien de temps dure le trajet de la gare à la piscine ?\nb) Léa arrive à la gare à $7$ h $50$. Quel bus prend-elle ?\nc) Combien de temps Léa attend-elle à la gare ?\nd) Ses cours commencent à $8$ h $30$. Arrive-t-elle à l'heure à l'école ?",
           reponses: [
             { question: "a)", attendu: "27" },
-            { question: "b) bus", attendu: ["B", "le bus B", "bus B"], exact: true },
-            { question: "b) att.", attendu: "25" },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["B", "le bus B", "bus B"], exact: true },
+            { question: "c)", attendu: "25" },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           figure: table(["Arrêt", "Bus A", "Bus B"], [
             ["Gare", "7 h 45", "8 h 15"],
@@ -372,7 +372,7 @@ export const exercicesDureeTemps6e: FicheExercicesData = {
             ["Piscine", "8 h 12", "8 h 42"],
           ]),
           correction:
-            "a) Bus A : de $7$ h $45$ à $8$ h $12$.\nDe $7$ h $45$ à $8$ h : $15$ min, puis $12$ min. En tout : $27$ min.\nb) Le bus A est parti à $7$ h $45$ : trop tôt. Elle prend le bus B, à $8$ h $15$.\nDe $7$ h $50$ à $8$ h $15$ : $10 + 15 = 25$ min d'attente.\nc) Le bus B arrive à l'école à $8$ h $28$. C'est $2$ min avant $8$ h $30$ : elle est à l'heure.\n⛔ Le piège : lire la ligne de la piscine au lieu de celle de l'école.\nRéponse : $27$ min ; le bus B, $25$ min d'attente ; oui, de justesse.",
+            "a) Bus A : de $7$ h $45$ à $8$ h $12$.\nDe $7$ h $45$ à $8$ h : $15$ min, puis $12$ min. En tout : $27$ min.\nb) Le bus A est parti à $7$ h $45$ : trop tôt. Elle prend le bus B, à $8$ h $15$.\nc) De $7$ h $50$ à $8$ h $15$ : $10 + 15 = 25$ min d'attente.\nd) Le bus B arrive à l'école à $8$ h $28$. C'est $2$ min avant $8$ h $30$ : elle est à l'heure.\n⛔ Le piège : lire la ligne de la piscine au lieu de celle de l'école.\nRéponse : a) $27$ min ; b) le bus B ; c) $25$ min d'attente ; d) oui, de justesse.",
           micros: ["duree_probleme", "duree_defi"],
         },
         {
@@ -534,17 +534,17 @@ export const exercicesDureeTemps6e: FicheExercicesData = {
         },
         {
           titre: "La randonnée au refuge",
-          enonce: "Une randonnée au refuge : montée $2{,}5$ h, pause $45$ min, descente $1{,}75$ h. Le départ est à $8$ h $50$.\na) Écris la montée et la descente en heures et minutes.\nb) À quelle heure arrive-t-on au refuge ? À quelle heure repart-on ?\nc) À quelle heure est-on de retour ?\nd) Il faut être rentré avant $16$ h. Avec combien d'avance ?",
+          enonce: "Une randonnée au refuge : montée $2{,}5$ h, pause $45$ min, descente $1{,}75$ h. Le départ est à $8$ h $50$.\na) Écris la montée et la descente en heures et minutes.\nb) À quelle heure arrive-t-on au refuge ?\nc) À quelle heure repart-on du refuge ?\nd) À quelle heure est-on de retour ?\ne) Il faut être rentré avant $16$ h. Avec combien d'avance ?",
           reponses: [
             { question: "a) mont.", attendu: ["2h30", "2h30min", "150min"], exact: true },
             { question: "a) desc.", attendu: ["1h45", "1h45min", "105min"], exact: true },
-            { question: "b) arr.", attendu: ["11h20", "11:20"], exact: true },
-            { question: "b) dép.", attendu: ["12h05", "12h5", "12:05"], exact: true },
-            { question: "c)", attendu: ["13h50", "13:50"], exact: true },
-            { question: "d)", attendu: ["2h10", "2h10min", "130min"], exact: true },
+            { question: "b)", attendu: ["11h20", "11:20"], exact: true },
+            { question: "c)", attendu: ["12h05", "12h5", "12:05"], exact: true },
+            { question: "d)", attendu: ["13h50", "13:50"], exact: true },
+            { question: "e)", attendu: ["2h10", "2h10min", "130min"], exact: true },
           ],
           correction:
-            "a) $2{,}5$ h $= 2$ h $30$ min.\n$1{,}75$ h $= 1$ h $45$ min, car $0{,}75$ h, ce sont trois quarts d'heure.\nb) $8$ h $50 + 2$ h $= 10$ h $50$. Puis $10$ h $50 + 30$ min $= 11$ h $20$.\nAprès la pause : $11$ h $20 + 45$ min $= 12$ h $05$.\nc) $12$ h $05 + 1$ h $45$ min $= 13$ h $50$.\nd) De $13$ h $50$ à $16$ h : $10$ min, puis $2$ h. Soit $2$ h $10$ min d'avance.\n⛔ Le piège : lire $1{,}75$ h comme $1$ h $75$ min.\nRéponse : a) $2$ h $30$ min et $1$ h $45$ min ; b) $11$ h $20$, puis $12$ h $05$.\nc) $13$ h $50$ ; d) $2$ h $10$ min d'avance.",
+            "a) $2{,}5$ h $= 2$ h $30$ min.\n$1{,}75$ h $= 1$ h $45$ min, car $0{,}75$ h, ce sont trois quarts d'heure.\nb) $8$ h $50 + 2$ h $= 10$ h $50$. Puis $10$ h $50 + 30$ min $= 11$ h $20$.\nc) Après la pause : $11$ h $20 + 45$ min $= 12$ h $05$.\nd) $12$ h $05 + 1$ h $45$ min $= 13$ h $50$.\ne) De $13$ h $50$ à $16$ h : $10$ min, puis $2$ h. Soit $2$ h $10$ min d'avance.\n⛔ Le piège : lire $1{,}75$ h comme $1$ h $75$ min.\nRéponse : a) $2$ h $30$ min et $1$ h $45$ min ; b) $11$ h $20$ ; c) $12$ h $05$ ; d) $13$ h $50$ ; e) $2$ h $10$ min d'avance.",
           schema: frise(["8 h 50", "11 h 20", "12 h 05", "13 h 50"], ["2 h 30", "45 min", "1 h 45"], "5 h"),
           micros: ["duree_decimale", "duree_probleme", "duree_defi"],
         },

@@ -97,15 +97,15 @@ export const exercicesAutoProbaLecturePremiere: FicheExercicesData = {
           micros: ["auto_proba_conditionnelle_lecture", "auto_proba_distinguer"],
         },
         {
-          enonce: "Le tableau donne directement des PROBABILITÉS.\na) Lire $P(A \\cap B)$ et $P(A)$.\nb) Calculer $P_A(B)$ puis $P_B(A)$.",
+          enonce: "Le tableau donne directement des PROBABILITÉS.\na) Lire $P(A \\cap B)$.\nb) Lire $P(A)$.\nc) Calculer $P_A(B)$.\nd) Calculer $P_B(A)$.",
           figure: tableauProba(["", "B", "non B", "Total"], [["A", "0,12", "0,28", "0,4"], ["non A", "0,24", "0,36", "0,6"], ["Total", "0,36", "0,64", "1"]]),
           correction:
-            "a) $P(A \\cap B)$ est la case au croisement de $A$ et de $B$ : $0{,}12$. $P(A)$ est le total de la ligne $A$ : $0{,}4$.\nb) $P_A(B) = \\dfrac{P(A \\cap B)}{P(A)} = \\dfrac{0{,}12}{0{,}4} = 0{,}3$.\n$P_B(A) = \\dfrac{P(A \\cap B)}{P(B)} = \\dfrac{0{,}12}{0{,}36} = \\dfrac{1}{3}$.\n⭐ Dans un tableau de probabilités, le total général vaut $1$ : la case se lit donc directement comme $P(A \\cap B)$.",
+            "a) $P(A \\cap B)$ est la case au croisement de $A$ et de $B$ : $0{,}12$.\nb) $P(A)$ est le total de la ligne $A$ : $0{,}4$.\nc) $P_A(B) = \\dfrac{P(A \\cap B)}{P(A)} = \\dfrac{0{,}12}{0{,}4} = 0{,}3$.\nd) $P_B(A) = \\dfrac{P(A \\cap B)}{P(B)} = \\dfrac{0{,}12}{0{,}36} = \\dfrac{1}{3}$.\n⭐ Dans un tableau de probabilités, le total général vaut $1$ : la case se lit donc directement comme $P(A \\cap B)$.",
           reponses: [
-            { question: "a) P(A ∩ B)", attendu: "0,12" },
-            { question: "a) P(A)", attendu: "0,4" },
-            { question: "b) P_A(B)", attendu: "0,3" },
-            { question: "b) P_B(A)", attendu: "1/3" },
+            { question: "a)", attendu: "0,12" },
+            { question: "b)", attendu: "0,4" },
+            { question: "c)", attendu: "0,3" },
+            { question: "d)", attendu: "1/3" },
           ],
           micros: ["auto_proba_intersection_tableau", "auto_proba_conditionnelle_lecture", "auto_proba_distinguer"],
         },
@@ -175,16 +175,16 @@ export const exercicesAutoProbaLecturePremiere: FicheExercicesData = {
       exercices: [
         {
           titre: "La compagnie aérienne",
-          enonce: "Une compagnie aérienne interroge $1\\,000$ clients : ont-ils acheté leur billet en agence ou sur internet, et sont-ils satisfaits ? On choisit un client au hasard.\na) Quelle est la probabilité qu'il ait acheté sur internet ET soit satisfait ?\nb) Parmi les clients d'internet, quelle est la probabilité d'être satisfait ? Et parmi ceux d'agence ?\nc) Quel canal donne les clients les plus souvent satisfaits ?\nd) Un client est satisfait. Quelle est la probabilité qu'il ait acheté sur internet ?",
+          enonce: "Une compagnie aérienne interroge $1\\,000$ clients : ont-ils acheté leur billet en agence ou sur internet, et sont-ils satisfaits ? On choisit un client au hasard.\na) Quelle est la probabilité qu'il ait acheté sur internet ET soit satisfait ?\nb) Parmi les clients d'internet, quelle est la probabilité d'être satisfait ?\nc) Parmi les clients d'agence, quelle est la probabilité d'être satisfait ?\nd) Quel canal donne les clients les plus souvent satisfaits ?\ne) Un client est satisfait. Quelle est la probabilité qu'il ait acheté sur internet ?",
           figure: tableauProba(["", "Satisfait", "Non satisfait", "Total"], [["Agence", "160", "40", "200"], ["Internet", "560", "240", "800"], ["Total", "720", "280", "1000"]]),
           correction:
-            "a) La case Internet × Satisfait : $\\dfrac{560}{1\\,000} = 0{,}56$.\nb) Internet : $\\dfrac{560}{800} = 0{,}7$. Agence : $\\dfrac{160}{200} = 0{,}8$.\nc) L'agence : $80$ % de satisfaits contre $70$ %.\n⚠️ Pourtant il y a bien plus de satisfaits sur internet ($560$ contre $160$) : c'est un NOMBRE, pas une proportion. Internet a quatre fois plus de clients.\nd) Parmi les $720$ satisfaits : $P_S(I) = \\dfrac{560}{720} = \\dfrac{7}{9} \\approx 0{,}78$.\n⭐ b) et d) utilisent la même case, $560$, avec deux dénominateurs : $800$ et $720$.",
+            "a) La case Internet × Satisfait : $\\dfrac{560}{1\\,000} = 0{,}56$.\nb) Internet : $\\dfrac{560}{800} = 0{,}7$.\nc) Agence : $\\dfrac{160}{200} = 0{,}8$.\nd) L'agence : $80$ % de satisfaits contre $70$ %.\n⚠️ Pourtant il y a bien plus de satisfaits sur internet ($560$ contre $160$) : c'est un NOMBRE, pas une proportion. Internet a quatre fois plus de clients.\ne) Parmi les $720$ satisfaits : $P_S(I) = \\dfrac{560}{720} = \\dfrac{7}{9} \\approx 0{,}78$.\n⭐ b) et e) utilisent la même case, $560$, avec deux dénominateurs : $800$ et $720$.",
           reponses: [
             { question: "a)", attendu: "0,56" },
-            { question: "b) internet", attendu: "0,7" },
-            { question: "b) agence", attendu: "0,8" },
-            { question: "c)", attendu: ["l'agence", "agence", "en agence"] },
-            { question: "d)", attendu: "7/9", tolerance: 0.006 },
+            { question: "b)", attendu: "0,7" },
+            { question: "c)", attendu: "0,8" },
+            { question: "d)", attendu: ["l'agence", "agence", "en agence"] },
+            { question: "e)", attendu: "7/9", tolerance: 0.006 },
           ],
           micros: ["auto_proba_intersection_tableau", "auto_proba_conditionnelle_lecture", "auto_proba_distinguer"],
         },
@@ -204,17 +204,17 @@ export const exercicesAutoProbaLecturePremiere: FicheExercicesData = {
         },
         {
           titre: "L'emploi des diplômés",
-          enonce: "Dans une région (modèle), $60$ % des jeunes sortis de formation ont un diplôme du supérieur ($S$). Parmi eux, $90$ % ont un emploi ($E$) trois ans après ; parmi les autres, $70$ %.\na) Construire l'arbre pondéré.\nb) Lire $P_S(E)$. Calculer $P(S \\cap E)$ et $P(\\overline{S} \\cap E)$.",
+          enonce: "Dans une région (modèle), $60$ % des jeunes sortis de formation ont un diplôme du supérieur ($S$). Parmi eux, $90$ % ont un emploi ($E$) trois ans après ; parmi les autres, $70$ %.\na) Construire l'arbre pondéré.\nb) Lire $P_S(E)$.\nc) Calculer $P(S \\cap E)$.\nd) Calculer $P(\\overline{S} \\cap E)$.",
           correction:
-            "a) Premier niveau : $P(S) = 0{,}6$, $P(\\overline{S}) = 0{,}4$. Deuxième niveau : $P_S(E) = 0{,}9$, $P_S(\\overline{E}) = 0{,}1$ ; $P_{\\overline{S}}(E) = 0{,}7$, $P_{\\overline{S}}(\\overline{E}) = 0{,}3$.\nb) $P_S(E) = 0{,}9$, lu sur la branche $S \\to E$.\n$P(S \\cap E) = 0{,}6 \\times 0{,}9 = 0{,}54$ et $P(\\overline{S} \\cap E) = 0{,}4 \\times 0{,}7 = 0{,}28$.\n⭐ « Parmi eux, $90$ % » va sur la branche derrière $S$ : c'est une probabilité sachant $S$.\n⚠️ $0{,}9$ n'est pas la part des jeunes qui ont un emploi : c'est la part PARMI les diplômés du supérieur.",
+            "a) Premier niveau : $P(S) = 0{,}6$, $P(\\overline{S}) = 0{,}4$. Deuxième niveau : $P_S(E) = 0{,}9$, $P_S(\\overline{E}) = 0{,}1$ ; $P_{\\overline{S}}(E) = 0{,}7$, $P_{\\overline{S}}(\\overline{E}) = 0{,}3$.\nb) $P_S(E) = 0{,}9$, lu sur la branche $S \\to E$.\nc) $P(S \\cap E) = 0{,}6 \\times 0{,}9 = 0{,}54$.\nd) $P(\\overline{S} \\cap E) = 0{,}4 \\times 0{,}7 = 0{,}28$.\n⭐ « Parmi eux, $90$ % » va sur la branche derrière $S$ : c'est une probabilité sachant $S$.\n⚠️ $0{,}9$ n'est pas la part des jeunes qui ont un emploi : c'est la part PARMI les diplômés du supérieur.",
           schema: arbre([
             { label: "S", proba: "0,6", enfants: [{ label: "E → 0,54", proba: "0,9" }, { label: "non E", proba: "0,1" }] },
             { label: "non S", proba: "0,4", enfants: [{ label: "E → 0,28", proba: "0,7" }, { label: "non E", proba: "0,3" }] },
           ]),
           reponses: [
-            { question: "b) P_S(E)", attendu: "0,9" },
-            { question: "b) P(S ∩ E)", attendu: "0,54" },
-            { question: "b) P(non S ∩ E)", attendu: "0,28" },
+            { question: "b)", attendu: "0,9" },
+            { question: "c)", attendu: "0,54" },
+            { question: "d)", attendu: "0,28" },
           ],
           micros: ["auto_proba_conditionnelle_lecture", "auto_proba_distinguer"],
         },
@@ -232,26 +232,26 @@ export const exercicesAutoProbaLecturePremiere: FicheExercicesData = {
         },
         {
           titre: "Le soir de l'élection",
-          enonce: "Un sondage réalisé à la sortie des urnes (modèle) donne trois phrases. On choisit un votant au hasard ; $J$ : « avoir moins de $35$ ans », $A$ : « avoir voté pour la candidate A ».\n« $30$ % des votants ont moins de $35$ ans. » « Parmi les moins de $35$ ans, $40$ % ont voté A. » « $25$ % des électeurs de A ont moins de $35$ ans. »\na) Traduire chaque phrase par une probabilité.\nb) Calculer $P(J \\cap A)$, puis en déduire $P(A)$.",
+          enonce: "Un sondage réalisé à la sortie des urnes (modèle) donne trois phrases. On choisit un votant au hasard ; $J$ : « avoir moins de $35$ ans », $A$ : « avoir voté pour la candidate A ».\n« $30$ % des votants ont moins de $35$ ans. » « Parmi les moins de $35$ ans, $40$ % ont voté A. » « $25$ % des électeurs de A ont moins de $35$ ans. »\na) Traduire chaque phrase par une probabilité.\nb) Calculer $P(J \\cap A)$.\nc) En déduire $P(A)$.",
           correction:
-            "a) $P(J) = 0{,}3$ ; « parmi les moins de $35$ ans » : $P_J(A) = 0{,}4$ ; « des électeurs de A » : $P_A(J) = 0{,}25$.\nb) $P(J \\cap A) = P(J) \\times P_J(A) = 0{,}3 \\times 0{,}4 = 0{,}12$.\nOr $P_A(J) = \\dfrac{P(J \\cap A)}{P(A)}$, donc $P(A) = \\dfrac{0{,}12}{0{,}25} = 0{,}48$.\nLa candidate A a obtenu environ $48$ % des voix.\n⭐ Les deux phrases conditionnelles ont servi DANS LES DEUX SENS : l'une pour trouver $P(J \\cap A)$, l'autre pour remonter à $P(A)$.",
+            "a) $P(J) = 0{,}3$ ; « parmi les moins de $35$ ans » : $P_J(A) = 0{,}4$ ; « des électeurs de A » : $P_A(J) = 0{,}25$.\nb) $P(J \\cap A) = P(J) \\times P_J(A) = 0{,}3 \\times 0{,}4 = 0{,}12$.\nc) Or $P_A(J) = \\dfrac{P(J \\cap A)}{P(A)}$, donc $P(A) = \\dfrac{0{,}12}{0{,}25} = 0{,}48$.\nLa candidate A a obtenu environ $48$ % des voix.\n⭐ Les deux phrases conditionnelles ont servi DANS LES DEUX SENS : l'une pour trouver $P(J \\cap A)$, l'autre pour remonter à $P(A)$.",
           reponses: [
-            { question: "b) P(J ∩ A)", attendu: "0,12" },
-            { question: "b) P(A)", attendu: "0,48" },
+            { question: "b)", attendu: "0,12" },
+            { question: "c)", attendu: "0,48" },
           ],
           micros: ["auto_proba_distinguer"],
         },
         {
           titre: "Le chômage et le diplôme",
-          enonce: "On a interrogé $400$ actifs (modèle). $160$ sont diplômés du supérieur, dont $8$ au chômage ; parmi les $240$ autres, $24$ sont au chômage. On choisit un actif au hasard ; $D$ : « diplômé du supérieur », $C$ : « au chômage ».\na) Calculer $P(D \\cap C)$.\nb) Calculer le taux de chômage des diplômés, $P_D(C)$, puis celui des autres.\nc) Un actif est au chômage. Quelle est la probabilité qu'il soit diplômé du supérieur ?",
+          enonce: "On a interrogé $400$ actifs (modèle). $160$ sont diplômés du supérieur, dont $8$ au chômage ; parmi les $240$ autres, $24$ sont au chômage. On choisit un actif au hasard ; $D$ : « diplômé du supérieur », $C$ : « au chômage ».\na) Calculer $P(D \\cap C)$.\nb) Calculer le taux de chômage des diplômés, $P_D(C)$.\nc) Calculer le taux de chômage des actifs non diplômés du supérieur.\nd) Un actif est au chômage. Quelle est la probabilité qu'il soit diplômé du supérieur ?",
           correction:
-            "a) $8$ actifs sont diplômés ET au chômage : $P(D \\cap C) = \\dfrac{8}{400} = 0{,}02$.\nb) Parmi les $160$ diplômés : $P_D(C) = \\dfrac{8}{160} = 0{,}05$. Parmi les $240$ autres : $\\dfrac{24}{240} = 0{,}1$.\nLe taux de chômage est deux fois plus faible chez les diplômés du supérieur.\nc) Chômeurs : $8 + 24 = 32$. Parmi eux, $8$ diplômés : $P_C(D) = \\dfrac{8}{32} = 0{,}25$.\n⛔ Le piège : $0{,}02$, $0{,}05$ et $0{,}25$ ont tous le même numérateur, $8$. Seul le dénominateur dit de qui on parle.",
+            "a) $8$ actifs sont diplômés ET au chômage : $P(D \\cap C) = \\dfrac{8}{400} = 0{,}02$.\nb) Parmi les $160$ diplômés : $P_D(C) = \\dfrac{8}{160} = 0{,}05$.\nc) Parmi les $240$ autres : $\\dfrac{24}{240} = 0{,}1$.\nLe taux de chômage est deux fois plus faible chez les diplômés du supérieur.\nd) Chômeurs : $8 + 24 = 32$. Parmi eux, $8$ diplômés : $P_C(D) = \\dfrac{8}{32} = 0{,}25$.\n⛔ Le piège : $0{,}02$, $0{,}05$ et $0{,}25$ ont tous le même numérateur, $8$. Seul le dénominateur dit de qui on parle.",
           schema: ecranSeulement(tableauProba(["", "En emploi", "Chômage", "Total"], [["Diplômés", "152", "8", "160"], ["Autres", "216", "24", "240"], ["Total", "368", "32", "400"]], [[0, 2], [0, 3], [2, 2]])),
           reponses: [
             { question: "a)", attendu: "0,02" },
-            { question: "b) diplômés", attendu: "0,05" },
-            { question: "b) autres", attendu: "0,1" },
-            { question: "c)", attendu: "0,25" },
+            { question: "b)", attendu: "0,05" },
+            { question: "c)", attendu: "0,1" },
+            { question: "d)", attendu: "0,25" },
           ],
           micros: ["auto_proba_intersection_tableau", "auto_proba_conditionnelle_lecture", "auto_proba_distinguer"],
         },
@@ -345,15 +345,15 @@ export const exercicesAutoProbaLecturePremiere: FicheExercicesData = {
         },
         {
           titre: "Ce qu'on dit, ce qu'on vote",
-          enonce: "Avant une élection (modèle), $55$ % des électeurs déclarent vouloir voter pour A ($D$). Le jour du vote, $80$ % d'entre eux votent vraiment A ($V$) ; parmi les autres électeurs, $10$ % votent finalement A.\na) Construire l'arbre, puis compléter un tableau sur $1\\,000$ électeurs.\nb) Calculer $P(D \\cap V)$ et $P(V)$. A obtient-il la majorité ?\nc) Parmi les électeurs de A, la part de ceux qui l'avaient annoncé dépasse-t-elle $90$ % ?",
+          enonce: "Avant une élection (modèle), $55$ % des électeurs déclarent vouloir voter pour A ($D$). Le jour du vote, $80$ % d'entre eux votent vraiment A ($V$) ; parmi les autres électeurs, $10$ % votent finalement A.\na) Construire l'arbre pondéré.\nb) Compléter un tableau sur $1\\,000$ électeurs.\nc) Calculer $P(D \\cap V)$.\nd) Calculer $P(V)$.\ne) A obtient-il la majorité ?\nf) Parmi les électeurs de A, la part de ceux qui l'avaient annoncé dépasse-t-elle $90$ % ?",
           correction:
-            "a) $P(D) = 0{,}55$, $P_D(V) = 0{,}8$ ; $P(\\overline{D}) = 0{,}45$, $P_{\\overline{D}}(V) = 0{,}1$.\nSur $1\\,000$ : $550$ l'annoncent, dont $0{,}8 \\times 550 = 440$ votent A et $110$ non. $450$ ne l'annoncent pas, dont $45$ votent A et $405$ non. Votes pour A : $485$.\nb) $P(D \\cap V) = \\dfrac{440}{1\\,000} = 0{,}44$ et $P(V) = \\dfrac{485}{1\\,000} = 0{,}485$.\nNon : $48{,}5$ % $< 50$ %, alors que $55$ % l'annonçaient.\nc) $P_V(D) = \\dfrac{440}{485}$. Or $90$ % de $485$ font $436{,}5$, et $440 > 436{,}5$ : oui, un peu plus de $90$ %.\n⭐ $P_D(V) = 0{,}8$ et $P_V(D) > 0{,}9$ : les électeurs de A l'avaient presque tous annoncé, mais tous ceux qui l'annonçaient ne l'ont pas voté.",
+            "a) $P(D) = 0{,}55$, $P_D(V) = 0{,}8$ ; $P(\\overline{D}) = 0{,}45$, $P_{\\overline{D}}(V) = 0{,}1$.\nb) Sur $1\\,000$ : $550$ l'annoncent, dont $0{,}8 \\times 550 = 440$ votent A et $110$ non. $450$ ne l'annoncent pas, dont $45$ votent A et $405$ non. Votes pour A : $485$.\nc) $P(D \\cap V) = \\dfrac{440}{1\\,000} = 0{,}44$.\nd) $P(V) = \\dfrac{485}{1\\,000} = 0{,}485$.\ne) Non : $48{,}5$ % $< 50$ %, alors que $55$ % l'annonçaient.\nf) $P_V(D) = \\dfrac{440}{485}$. Or $90$ % de $485$ font $436{,}5$, et $440 > 436{,}5$ : oui, un peu plus de $90$ %.\n⭐ $P_D(V) = 0{,}8$ et $P_V(D) > 0{,}9$ : les électeurs de A l'avaient presque tous annoncé, mais tous ceux qui l'annonçaient ne l'ont pas voté.",
           schema: tableauProba(["Sur 1000", "Vote A", "Autre vote", "Total"], [["Annonce A", "440", "110", "550"], ["N'annonce pas", "45", "405", "450"], ["Total", "485", "515", "1000"]], [[0, 1], [2, 1]]),
           reponses: [
-            { question: "b) P(D ∩ V)", attendu: "0,44" },
-            { question: "b) P(V)", attendu: "0,485" },
-            { question: "b) majorité ?", attendu: ["non", "faux", "impossible"] },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "0,44" },
+            { question: "d)", attendu: "0,485" },
+            { question: "e)", attendu: ["non", "faux", "impossible"] },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           micros: ["auto_proba_conditionnelle_lecture", "auto_proba_intersection_tableau", "auto_proba_distinguer"],
         },

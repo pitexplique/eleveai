@@ -73,14 +73,14 @@ export const exercicesLogiqueSeconde: FicheExercicesData = {
           micros: ["logique_appartenance_inclusion"],
         },
         {
-          enonce: "Soit $A = \\{2\\,;\\,4\\,;\\,6\\,;\\,8\\}$ et $B$ l'ensemble des nombres pairs compris entre $1$ et $10$.\na) Écrire $B$ en extension (en listant ses éléments).\nb) A-t-on $A \\subset B$ ? $B \\subset A$ ?",
+          enonce: "Soit $A = \\{2\\,;\\,4\\,;\\,6\\,;\\,8\\}$ et $B$ l'ensemble des nombres pairs compris entre $1$ et $10$.\na) Écrire $B$ en extension (en listant ses éléments).\nb) A-t-on $A \\subset B$ ?\nc) A-t-on $B \\subset A$ ?",
           reponses: [
             { question: "a) B", attendu: "2 ; 4 ; 6 ; 8 ; 10" },
-            { question: "b) A ⊂ B ?", attendu: ["oui", "vrai"] },
-            { question: "b) B ⊂ A ?", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $B = \\{2\\,;\\,4\\,;\\,6\\,;\\,8\\,;\\,10\\}$.\nb) Chaque élément de $A$ est dans $B$ : $A \\subset B$.\nMais $10 \\in B$ et $10 \\notin A$ : $B$ n'est PAS inclus dans $A$.\n⭐ Pour prouver $A \\subset B$, il faut vérifier TOUS les éléments de $A$ ; pour prouver que $B \\not\\subset A$, UN élément suffit.",
+            "a) $B = \\{2\\,;\\,4\\,;\\,6\\,;\\,8\\,;\\,10\\}$.\nb) Chaque élément de $A$ est dans $B$ : $A \\subset B$.\nc) $10 \\in B$ et $10 \\notin A$ : $B$ n'est PAS inclus dans $A$.\n⭐ Pour prouver $A \\subset B$, il faut vérifier TOUS les éléments de $A$ ; pour prouver que $B \\not\\subset A$, UN élément suffit.",
           schema: venn({ aSeul: [], commun: ["2", "4", "6", "8"], bSeul: ["10"] }),
           micros: ["logique_appartenance_inclusion"],
         },
@@ -189,26 +189,26 @@ export const exercicesLogiqueSeconde: FicheExercicesData = {
           micros: ["logique_union_intersection"],
         },
         {
-          enonce: "a) Écrire « $x \\in [1\\,;\\,4]$ » à l'aide de deux inégalités et d'un connecteur.\nb) En déduire la négation de « $x \\in [1\\,;\\,4]$ », puis l'ensemble des réels qui ne sont pas dans $[1\\,;\\,4]$.",
+          enonce: "a) Écrire « $x \\in [1\\,;\\,4]$ » à l'aide de deux inégalités et d'un connecteur.\nb) En déduire la négation de « $x \\in [1\\,;\\,4]$ ».\nc) Donner l'ensemble des réels qui ne sont pas dans $[1\\,;\\,4]$.",
           reponses: [
-            { question: "b) ensemble", attendu: "]-∞ ; 1[ ∪ ]4 ; +∞[" },
+            { question: "c)", attendu: "]-∞ ; 1[ ∪ ]4 ; +∞[" },
           ],
           correction:
-            "a) « $x \\geqslant 1$ ET $x \\leqslant 4$ ».\nb) La négation d'un « et » est un « ou » : « $x < 1$ OU $x > 4$ ».\nL'ensemble correspondant est $]-\\infty\\,;\\,1[\\, \\cup \\,]4\\,;\\,+\\infty[$.\n⛔ Le piège : « $x < 1$ ET $x > 4$ ». Aucun réel n'est à la fois plus petit que $1$ et plus grand que $4$ : on obtiendrait l'ensemble vide.",
+            "a) « $x \\geqslant 1$ ET $x \\leqslant 4$ ».\nb) La négation d'un « et » est un « ou » : « $x < 1$ OU $x > 4$ ».\nc) L'ensemble correspondant est $]-\\infty\\,;\\,1[\\, \\cup \\,]4\\,;\\,+\\infty[$.\n⛔ Le piège : « $x < 1$ ET $x > 4$ ». Aucun réel n'est à la fois plus petit que $1$ et plus grand que $4$ : on obtiendrait l'ensemble vide.",
           schema: intervalles(-1, 6, [{ de: 1, a: 4, deInclus: true, aInclus: true, label: "[1 ; 4]", color: BLEU }, { a: 1, aInclus: false, label: "négation", color: ORANGE }, { de: 4, deInclus: false, label: "négation", color: ORANGE }]),
           micros: ["logique_connecteurs", "logique_negation_contre_exemple"],
         },
         {
-          enonce: "L'univers est $E = \\{1\\,;\\,2\\,;\\,\\dots\\,;\\,20\\}$. $A$ est l'ensemble des multiples de $3$ de $E$, et $B$ celui des multiples de $5$.\na) Écrire $A$, $B$ et $A \\cap B$.\nb) Combien $A \\cup B$ a-t-il d'éléments ? Et son complémentaire dans $E$ ?",
+          enonce: "L'univers est $E = \\{1\\,;\\,2\\,;\\,\\dots\\,;\\,20\\}$. $A$ est l'ensemble des multiples de $3$ de $E$, et $B$ celui des multiples de $5$.\na) Écrire $A$, $B$ et $A \\cap B$.\nb) Combien $A \\cup B$ a-t-il d'éléments ?\nc) Combien d'éléments le complémentaire de $A \\cup B$ dans $E$ a-t-il ?",
           reponses: [
             { question: "a) A", attendu: "3 ; 6 ; 9 ; 12 ; 15 ; 18" },
             { question: "a) B", attendu: "5 ; 10 ; 15 ; 20" },
             { question: "a) A ∩ B", attendu: "15" },
-            { question: "b) A ∪ B", attendu: "9" },
-            { question: "b) complémentaire", attendu: "11" },
+            { question: "b)", attendu: "9" },
+            { question: "c)", attendu: "11" },
           ],
           correction:
-            "a) $A = \\{3\\,;\\,6\\,;\\,9\\,;\\,12\\,;\\,15\\,;\\,18\\}$, $B = \\{5\\,;\\,10\\,;\\,15\\,;\\,20\\}$, et $A \\cap B = \\{15\\}$ : les multiples de $15$.\nb) $6 + 4 - 1 = 9$ éléments : on retire $15$, compté deux fois. Le complémentaire de $A \\cup B$ en a $20 - 9 = 11$.\n⭐ C'est la même règle qu'en probabilités : pour une réunion, on ajoute, puis on retire ce qui a été compté deux fois.",
+            "a) $A = \\{3\\,;\\,6\\,;\\,9\\,;\\,12\\,;\\,15\\,;\\,18\\}$, $B = \\{5\\,;\\,10\\,;\\,15\\,;\\,20\\}$, et $A \\cap B = \\{15\\}$ : les multiples de $15$.\nb) $6 + 4 - 1 = 9$ éléments : on retire $15$, compté deux fois.\nc) Le complémentaire de $A \\cup B$ en a $20 - 9 = 11$.\n⭐ C'est la même règle qu'en probabilités : pour une réunion, on ajoute, puis on retire ce qui a été compté deux fois.",
           schema: venn({ aSeul: ["3 6 9", "12 18"], commun: ["15"], bSeul: ["5 10", "20"], dehors: ["11 autres"] }, { e: "E = {1 ; … ; 20}" }, "union"),
           micros: ["logique_union_intersection", "logique_appartenance_inclusion"],
         },
@@ -283,12 +283,12 @@ export const exercicesLogiqueSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "Le feu rouge",
-          enonce: "Le code de la route dit : « si le feu est rouge, alors je m'arrête ».\na) Énoncer la réciproque. Est-elle vraie ?\nb) Écrire la négation de la règle. Dans quelle situation l'automobiliste est-il en infraction ?\nc) Un policier voit une voiture passer sans s'arrêter. Que peut-il conclure sur le feu, si le conducteur respecte la règle ?",
+          enonce: "Le code de la route dit : « si le feu est rouge, alors je m'arrête ».\na) Énoncer la réciproque.\nb) Cette réciproque est-elle vraie ?\nc) Écrire la négation de la règle.\nd) Dans quelle situation l'automobiliste est-il en infraction ?\ne) Un policier voit une voiture passer sans s'arrêter. Que peut-il conclure sur le feu, si le conducteur respecte la règle ?",
           reponses: [
-            { question: "a) la réciproque est-elle vraie ?", attendu: ["faux", "non"] },
+            { question: "b)", attendu: ["faux", "non"] },
           ],
           correction:
-            "a) « Si je m'arrête, alors le feu est rouge. » FAUSSE : on s'arrête aussi à un stop, pour laisser passer un piéton, dans un bouchon.\nb) La règle est fausse seulement quand « le feu est rouge ET je ne m'arrête pas ». C'est la seule case d'infraction du tableau.\nc) Il ne s'est pas arrêté ; s'il respecte la règle, le feu ne pouvait PAS être rouge. « Si je ne m'arrête pas, alors le feu n'est pas rouge » dit la même chose que la règle : c'est sa CONTRAPOSÉE.\n⭐ La réciproque change le sens ; la contraposée le garde.",
+            "a) « Si je m'arrête, alors le feu est rouge. »\nb) Elle est FAUSSE : on s'arrête aussi à un stop, pour laisser passer un piéton, dans un bouchon.\nc) La règle est fausse seulement quand « le feu est rouge ET je ne m'arrête pas » : c'est sa négation.\nd) C'est la seule case d'infraction du tableau.\ne) Il ne s'est pas arrêté ; s'il respecte la règle, le feu ne pouvait PAS être rouge. « Si je ne m'arrête pas, alors le feu n'est pas rouge » dit la même chose que la règle : c'est sa CONTRAPOSÉE.\n⭐ La réciproque change le sens ; la contraposée le garde.",
           schema: tableauProba(["", "Je m'arrête", "Je passe"], [["Feu rouge", "règle respectée", "INFRACTION"], ["Feu pas rouge", "règle respectée", "règle respectée"]], [[0, 2]]),
           micros: ["logique_implication_reciproque", "logique_negation_contre_exemple", "logique_connecteurs"],
         },
@@ -305,29 +305,29 @@ export const exercicesLogiqueSeconde: FicheExercicesData = {
         },
         {
           titre: "La formule qui se trompe à 40",
-          enonce: "Le mathématicien Leonhard Euler a remarqué, au XVIIIᵉ siècle, que le nombre $n^2 + n + 41$ semble toujours premier.\na) Calculer ce nombre pour $n = 0$, $1$ et $2$. Sont-ils premiers ?\nb) On admet que c'est vrai pour tous les entiers de $0$ à $39$. Peut-on en conclure que c'est vrai pour tout entier naturel $n$ ?\nc) Calculer ce nombre pour $n = 40$. Conclure.",
+          enonce: "Le mathématicien Leonhard Euler a remarqué, au XVIIIᵉ siècle, que le nombre $n^2 + n + 41$ semble toujours premier.\na) Calculer ce nombre pour $n = 0$, $1$ et $2$.\nb) Ces trois nombres sont-ils premiers ?\nc) On admet que c'est vrai pour tous les entiers de $0$ à $39$. Peut-on en conclure que c'est vrai pour tout entier naturel $n$ ?\nd) Calculer ce nombre pour $n = 40$.\ne) Que peut-on conclure ?",
           reponses: [
-            { question: "a) n = 0, 1, 2", attendu: "41 ; 43 ; 47", ordre: true },
-            { question: "a) premiers ?", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "1681" },
+            { question: "a)", attendu: "41 ; 43 ; 47", ordre: true },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "1681" },
           ],
           correction:
-            "a) $41$, $43$ et $47$ : trois nombres premiers.\nb) Non : quarante exemples ne prouvent pas un « pour tout ». Il faudrait une démonstration.\nc) $40^2 + 40 + 41 = 1\\,600 + 40 + 41 = 1\\,681 = 41^2 = 41 \\times 41$ : ce n'est PAS un nombre premier.\n$n = 40$ est un contre-exemple : l'affirmation « pour tout entier naturel $n$, $n^2 + n + 41$ est premier » est fausse.\n⭐ Astuce pour le voir sans calcul : $40^2 + 40 + 41 = 40 \\times 41 + 41 = 41 \\times 41$.\n⛔ Le piège : s'arrêter aux premiers exemples. C'est exactement l'erreur que l'exercice veut faire toucher du doigt.",
+            "a) $41$, $43$ et $47$.\nb) Ce sont trois nombres premiers.\nc) Non : quarante exemples ne prouvent pas un « pour tout ». Il faudrait une démonstration.\nd) $40^2 + 40 + 41 = 1\\,600 + 40 + 41 = 1\\,681 = 41^2 = 41 \\times 41$ : ce n'est PAS un nombre premier.\ne) $n = 40$ est un contre-exemple : l'affirmation « pour tout entier naturel $n$, $n^2 + n + 41$ est premier » est fausse.\n⭐ Astuce pour le voir sans calcul : $40^2 + 40 + 41 = 40 \\times 41 + 41 = 41 \\times 41$.\n⛔ Le piège : s'arrêter aux premiers exemples. C'est exactement l'erreur que l'exercice veut faire toucher du doigt.",
           schema: trace(["n", "n² + n + 41", "premier ?"], [[0, 41, "oui"], [1, 43, "oui"], [2, 47, "oui"], [39, 1601, "oui"], [40, 1681, "NON : 41 × 41"]]),
           micros: ["logique_negation_contre_exemple"],
         },
         {
           titre: "L'aquarium pour deux espèces",
-          enonce: "Un poisson néon vit bien entre $22$ °C et $28$ °C ; un poisson disque entre $25$ °C et $30$ °C (bornes comprises). On note $N = [22\\,;\\,28]$ et $D = [25\\,;\\,30]$.\na) À quelles températures peut-on les garder ensemble ? Écrire l'ensemble avec $N$ et $D$.\nb) À quelles températures au moins l'une des deux espèces est-elle bien ?\nc) L'aquarium est réglé à $24$ °C. Pour chaque espèce, dire si $24 \\in N$, puis si $24 \\in D$.",
+          enonce: "Un poisson néon vit bien entre $22$ °C et $28$ °C ; un poisson disque entre $25$ °C et $30$ °C (bornes comprises). On note $N = [22\\,;\\,28]$ et $D = [25\\,;\\,30]$.\na) À quelles températures peut-on les garder ensemble ?\nb) Écrire cet ensemble avec $N$ et $D$.\nc) À quelles températures au moins l'une des deux espèces est-elle bien ?\nd) L'aquarium est réglé à $24$ °C. Pour chaque espèce, dire si $24 \\in N$, puis si $24 \\in D$.",
           reponses: [
             { question: "a)", attendu: "[25 ; 28]" },
-            { question: "b)", attendu: "[22 ; 30]" },
-            { question: "c) 24 ∈ N ?", attendu: ["oui", "vrai"] },
-            { question: "c) 24 ∈ D ?", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "[22 ; 30]" },
+            { question: "d) 24 ∈ N ?", attendu: ["oui", "vrai"] },
+            { question: "d) 24 ∈ D ?", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Il faut convenir aux DEUX : $N \\cap D = [25\\,;\\,28]$.\nb) Il suffit de convenir à l'une : $N \\cup D = [22\\,;\\,30]$.\nc) $24 \\in N$ : le néon va bien. $24 \\notin D$ : c'est trop froid pour le disque. Donc $24 \\notin N \\cap D$, mais $24 \\in N \\cup D$.\n⭐ Pour garder les deux espèces, on règle le chauffage entre $25$ et $28$ °C, par exemple à $26$ °C.",
+            "a) Il faut convenir aux DEUX : de $25$ °C à $28$ °C.\nb) $N \\cap D = [25\\,;\\,28]$.\nc) Il suffit de convenir à l'une : $N \\cup D = [22\\,;\\,30]$.\nd) $24 \\in N$ : le néon va bien. $24 \\notin D$ : c'est trop froid pour le disque. Donc $24 \\notin N \\cap D$, mais $24 \\in N \\cup D$.\n⭐ Pour garder les deux espèces, on règle le chauffage entre $25$ et $28$ °C, par exemple à $26$ °C.",
           schema: intervalles(20, 31, [{ de: 22, a: 28, deInclus: true, aInclus: true, label: "néon", color: BLEU }, { de: 25, a: 30, deInclus: true, aInclus: true, label: "disque", color: ORANGE }, { de: 25, a: 28, deInclus: true, aInclus: true, label: "les deux", color: VERT }]),
           micros: ["logique_union_intersection", "logique_appartenance_inclusion"],
         },

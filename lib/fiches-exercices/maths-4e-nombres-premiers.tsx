@@ -317,13 +317,13 @@ export const exercicesNombresPremiers4e: FicheExercicesData = {
           micros: ["premier_definition"],
         },
         {
-          enonce: "a) Pour savoir si $89$ est premier, quels nombres faut-il essayer comme diviseurs ? Pourquoi peut-on s'arrêter ?\nb) $89$ est-il premier ?",
+          enonce: "a) Pour savoir si $89$ est premier, quels nombres faut-il essayer comme diviseurs ?\nb) Pourquoi peut-on s'arrêter après ces essais ?\nc) $89$ est-il premier ?",
           reponses: [
             { question: "a)", attendu: "2 ; 3 ; 5 ; 7" },
-            { question: "b)", attendu: ["oui", "premier"] },
+            { question: "c)", attendu: ["oui", "premier"] },
           ],
           correction:
-            "a) J'essaie les nombres premiers $2$, $3$, $5$, $7$… tant que leur carré ne dépasse pas $89$. $7 \\times 7 = 49$ ne dépasse pas $89$, mais $11 \\times 11 = 121$ le dépasse : j'essaie $2$, $3$, $5$ et $7$, et je m'arrête.\nPourquoi : si $89$ s'écrivait $a \\times b$, l'un des deux facteurs vaudrait au plus $9$, car $10 \\times 10 = 100$ dépasse $89$. Et un nombre de $2$ à $9$ est divisible par $2$, $3$, $5$ ou $7$.\nb) Par $2$ : $89$ est impair, non. Par $3$ : $8 + 9 = 17$, pas dans la table de $3$, non. Par $5$ : il ne finit ni par $0$ ni par $5$, non. Par $7$ : $89 = 7 \\times 12 + 5$, reste $5$, non.\nAucun essai ne tombe juste : $89$ est premier.\n⛔ Le piège : essayer tous les nombres jusqu'à $88$. Quatre essais suffisent, parce que $11 \\times 11$ dépasse $89$.\nRéponse : on essaie $2$, $3$, $5$ et $7$ ; $89$ est premier.",
+            "a) J'essaie les nombres premiers $2$, $3$, $5$, $7$… tant que leur carré ne dépasse pas $89$. $7 \\times 7 = 49$ ne dépasse pas $89$, mais $11 \\times 11 = 121$ le dépasse : j'essaie $2$, $3$, $5$ et $7$, et je m'arrête.\nb) Si $89$ s'écrivait $a \\times b$, l'un des deux facteurs vaudrait au plus $9$, car $10 \\times 10 = 100$ dépasse $89$. Et un nombre de $2$ à $9$ est divisible par $2$, $3$, $5$ ou $7$.\nc) Par $2$ : $89$ est impair, non. Par $3$ : $8 + 9 = 17$, pas dans la table de $3$, non. Par $5$ : il ne finit ni par $0$ ni par $5$, non. Par $7$ : $89 = 7 \\times 12 + 5$, reste $5$, non.\nAucun essai ne tombe juste : $89$ est premier.\n⛔ Le piège : essayer tous les nombres jusqu'à $88$. Quatre essais suffisent, parce que $11 \\times 11$ dépasse $89$.\nRéponse : a) on essaie $2$, $3$, $5$ et $7$ ; b) l'un des deux facteurs vaudrait au plus $9$ ; c) $89$ est premier.",
           schema: grille(
             ["essai", "division", "reste"],
             [["2", "89 = 2 × 44 + 1", "1"], ["3", "89 = 3 × 29 + 2", "2"], ["5", "89 = 5 × 17 + 4", "4"], ["7", "89 = 7 × 12 + 5", "5"]],
@@ -372,12 +372,12 @@ export const exercicesNombresPremiers4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Tom et Inès décomposent $100$ avec un arbre. Tom commence par $100 = 4 \\times 25$, Inès par $100 = 10 \\times 10$.\na) Terminer les deux arbres.\nb) Écrire la décomposition obtenue par chacun. Que remarque-t-on ?",
+            "Tom et Inès décomposent $100$ avec un arbre. Tom commence par $100 = 4 \\times 25$, Inès par $100 = 10 \\times 10$.\na) Terminer les deux arbres.\nb) Écrire la décomposition obtenue par chacun.\nc) Que remarque-t-on ?",
           reponses: [
             { question: "b)", attendu: ["2^2×5^2", "2×2×5×5"], exact: true },
           ],
           correction:
-            "Dans un arbre, j'écris sous chaque nombre deux facteurs dont il est le produit, et je continue tant qu'un facteur n'est pas premier. Les facteurs premiers sont les feuilles de l'arbre.\na) Tom : $4 = 2 \\times 2$ et $25 = 5 \\times 5$. Inès : chaque $10$ donne $2 \\times 5$.\nb) Tom : $100 = 2 \\times 2 \\times 5 \\times 5$. Inès : $100 = 2 \\times 5 \\times 2 \\times 5$. En rangeant les facteurs, c'est la même écriture : $100 = 2^2 \\times 5^2$.\n⭐ Quel que soit le premier pas, on arrive à la même décomposition : elle est UNIQUE, à l'ordre des facteurs près.\n⛔ Le piège : s'arrêter à $100 = 10 \\times 10$. $10$ n'est pas premier ; l'arbre n'est fini que lorsque toutes ses feuilles sont des nombres premiers.\nRéponse : les deux arbres donnent $100 = 2^2 \\times 5^2$.",
+            "Dans un arbre, j'écris sous chaque nombre deux facteurs dont il est le produit, et je continue tant qu'un facteur n'est pas premier. Les facteurs premiers sont les feuilles de l'arbre.\na) Tom : $4 = 2 \\times 2$ et $25 = 5 \\times 5$. Inès : chaque $10$ donne $2 \\times 5$.\nb) Tom : $100 = 2 \\times 2 \\times 5 \\times 5$. Inès : $100 = 2 \\times 5 \\times 2 \\times 5$.\nc) En rangeant les facteurs, c'est la même écriture : $100 = 2^2 \\times 5^2$.\n⭐ Quel que soit le premier pas, on arrive à la même décomposition : elle est UNIQUE, à l'ordre des facteurs près.\n⛔ Le piège : s'arrêter à $100 = 10 \\times 10$. $10$ n'est pas premier ; l'arbre n'est fini que lorsque toutes ses feuilles sont des nombres premiers.\nRéponse : les deux arbres donnent $100 = 2^2 \\times 5^2$.",
           schema: deux(
             arbreFacteurs([100, [4, 2, 2], [25, 5, 5]], "Tom : 100 = 2² × 5²"),
             arbreFacteurs([100, [10, 2, 5], [10, 2, 5]], "Inès : 100 = 2² × 5²"),
@@ -501,14 +501,14 @@ export const exercicesNombresPremiers4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Mathis veut savoir si $143$ est premier. Il essaie $2$, $3$, $5$ et $7$ : aucun ne divise $143$. Il conclut : « $143$ est premier. »\na) Pourquoi ces quatre essais suffisent-ils pour un nombre plus petit que $100$, mais pas ici ?\nb) $143$ est-il premier ?\nc) $149$ est-il premier ? Jusqu'où faut-il essayer ?",
+            "Mathis veut savoir si $143$ est premier. Il essaie $2$, $3$, $5$ et $7$ : aucun ne divise $143$. Il conclut : « $143$ est premier. »\na) Pourquoi ces quatre essais suffisent-ils pour un nombre plus petit que $100$, mais pas ici ?\nb) $143$ est-il premier ?\nc) $149$ est-il premier ?\nd) Pour $149$, jusqu'à quel nombre premier faut-il essayer ?",
           reponses: [
             { question: "b)", attendu: ["non", "faux", "pas premier"] },
             { question: "c)", attendu: ["oui", "premier"] },
-            { question: "c) essai", attendu: "11" },
+            { question: "d)", attendu: "11" },
           ],
           correction:
-            "a) Les essais s'arrêtent quand le carré du nombre premier essayé dépasse le nombre testé. Pour un nombre plus petit que $100$, $11 \\times 11 = 121$ dépasse toujours : $2$, $3$, $5$ et $7$ suffisent. Mais $121$ ne dépasse pas $143$ : il faut aussi essayer $11$.\nb) Par $11$ : $143 = 11 \\times 13$. $143$ n'est pas premier.\nc) $11 \\times 11 = 121$ ne dépasse pas $149$, mais $13 \\times 13 = 169$ le dépasse : j'essaie $2$, $3$, $5$, $7$ et $11$.\nPar $2$ : impair. Par $3$ : $1 + 4 + 9 = 14$, non. Par $5$ : non. Par $7$ : $149 = 7 \\times 21 + 2$, non. Par $11$ : $149 = 11 \\times 13 + 6$, non.\nAucun essai ne tombe juste : $149$ est premier.\n⛔ Le piège : appliquer « $2$, $3$, $5$, $7$ » comme une recette. Elle ne vaut que jusqu'à $120$ ; au-delà, je continue tant que le carré de l'essai ne dépasse pas le nombre.\nRéponse : $143 = 11 \\times 13$ n'est pas premier ; $149$ est premier (essais jusqu'à $11$).",
+            "a) Les essais s'arrêtent quand le carré du nombre premier essayé dépasse le nombre testé. Pour un nombre plus petit que $100$, $11 \\times 11 = 121$ dépasse toujours : $2$, $3$, $5$ et $7$ suffisent. Mais $121$ ne dépasse pas $143$ : il faut aussi essayer $11$.\nb) Par $11$ : $143 = 11 \\times 13$. $143$ n'est pas premier.\nc) J'essaie $2$, $3$, $5$, $7$ et $11$ (le d) dit pourquoi).\nPar $2$ : impair. Par $3$ : $1 + 4 + 9 = 14$, non. Par $5$ : non. Par $7$ : $149 = 7 \\times 21 + 2$, non. Par $11$ : $149 = 11 \\times 13 + 6$, non.\nAucun essai ne tombe juste : $149$ est premier.\nd) $11 \\times 11 = 121$ ne dépasse pas $149$, mais $13 \\times 13 = 169$ le dépasse : j'essaie jusqu'à $11$.\n⛔ Le piège : appliquer « $2$, $3$, $5$, $7$ » comme une recette. Elle ne vaut que jusqu'à $120$ ; au-delà, je continue tant que le carré de l'essai ne dépasse pas le nombre.\nRéponse : b) $143 = 11 \\times 13$ n'est pas premier ; c) $149$ est premier ; d) essais jusqu'à $11$.",
           schema: grille(
             ["essai", "reste pour 143", "reste pour 149"],
             [["2", "1", "1"], ["3", "2", "2"], ["5", "3", "4"], ["7", "3", "2"], ["11", "0", "6"]],
@@ -518,16 +518,16 @@ export const exercicesNombresPremiers4e: FicheExercicesData = {
         },
         {
           enonce:
-            "a) Écrire les diviseurs de $4$, de $9$ et de $25$. Combien chacun en a-t-il ?\nb) Expliquer pourquoi le carré d'un nombre premier a toujours exactement trois diviseurs.\nc) Trouver tous les nombres jusqu'à $100$ qui ont exactement trois diviseurs.",
+            "a) Écrire les diviseurs de $4$, de $9$ et de $25$.\nb) Combien de diviseurs chacun de ces trois nombres a-t-il ?\nc) Expliquer pourquoi le carré d'un nombre premier a toujours exactement trois diviseurs.\nd) Trouver tous les nombres jusqu'à $100$ qui ont exactement trois diviseurs.",
           reponses: [
             { question: "a) 4", attendu: "1 ; 2 ; 4" },
             { question: "a) 9", attendu: "1 ; 3 ; 9" },
             { question: "a) 25", attendu: "1 ; 5 ; 25" },
-            { question: "a) nb", attendu: "3" },
-            { question: "c)", attendu: "4 ; 9 ; 25 ; 49" },
+            { question: "b)", attendu: "3" },
+            { question: "d)", attendu: "4 ; 9 ; 25 ; 49" },
           ],
           correction:
-            "a) Diviseurs de $4$ : $1$, $2$, $4$. De $9$ : $1$, $3$, $9$. De $25$ : $1$, $5$, $25$. Chacun en a trois.\nb) Si $p$ est premier, $p \\times p$ ne contient que le facteur $p$, deux fois. Un diviseur prend $p$ zéro, une ou deux fois : c'est $1$, $p$ ou $p \\times p$. Trois choix, donc trois diviseurs.\nc) Le nombre de diviseurs est un produit de « nombres de choix ». Pour obtenir $3$, qui est premier, il faut un seul facteur premier, présent deux fois : le nombre est le carré d'un nombre premier.\n$2 \\times 2 = 4$, $3 \\times 3 = 9$, $5 \\times 5 = 25$, $7 \\times 7 = 49$ ; puis $11 \\times 11 = 121$ dépasse $100$.\n⛔ Le piège : prendre n'importe quel carré. $16 = 2^4$ est un carré, mais il a cinq diviseurs : $1$, $2$, $4$, $8$ et $16$.\nRéponse : $4$, $9$, $25$ et $49$.",
+            "a) Diviseurs de $4$ : $1$, $2$, $4$. De $9$ : $1$, $3$, $9$. De $25$ : $1$, $5$, $25$.\nb) Chacun en a trois.\nc) Si $p$ est premier, $p \\times p$ ne contient que le facteur $p$, deux fois. Un diviseur prend $p$ zéro, une ou deux fois : c'est $1$, $p$ ou $p \\times p$. Trois choix, donc trois diviseurs.\nd) Le nombre de diviseurs est un produit de « nombres de choix ». Pour obtenir $3$, qui est premier, il faut un seul facteur premier, présent deux fois : le nombre est le carré d'un nombre premier.\n$2 \\times 2 = 4$, $3 \\times 3 = 9$, $5 \\times 5 = 25$, $7 \\times 7 = 49$ ; puis $11 \\times 11 = 121$ dépasse $100$.\n⛔ Le piège : prendre n'importe quel carré. $16 = 2^4$ est un carré, mais il a cinq diviseurs : $1$, $2$, $4$, $8$ et $16$.\nRéponse : $4$, $9$, $25$ et $49$.",
           schema: grille(
             ["nombre", "diviseurs", "combien"],
             [["4", "1, 2, 4", "3"], ["9", "1, 3, 9", "3"], ["25", "1, 5, 25", "3"], ["49", "1, 7, 49", "3"], ["16", "1, 2, 4, 8, 16", "5"]],
@@ -552,7 +552,7 @@ export const exercicesNombresPremiers4e: FicheExercicesData = {
         {
           titre: "Les cigales à cycle premier",
           enonce:
-            "En Amérique du Nord, certaines cigales passent $13$ ans ou $17$ ans sous terre, puis sortent toutes la même année. Des biologistes y voient une protection contre les prédateurs. Imaginons des prédateurs dont la population culmine tous les $2$, $3$, $4$, $5$ ou $6$ ans : si le cycle d'un prédateur DIVISE celui des cigales, il est au rendez-vous à chacune de leurs sorties.\na) Pour chaque cycle de $12$ à $18$ ans, donner sa décomposition en facteurs premiers, ou dire qu'il est premier.\nb) Pour chaque cycle, quels prédateurs sont au rendez-vous à chaque sortie ?\nc) Quels cycles échappent à tous ces prédateurs ? Qu'ont-ils en commun ?",
+            "En Amérique du Nord, certaines cigales passent $13$ ans ou $17$ ans sous terre, puis sortent toutes la même année. Des biologistes y voient une protection contre les prédateurs. Imaginons des prédateurs dont la population culmine tous les $2$, $3$, $4$, $5$ ou $6$ ans : si le cycle d'un prédateur DIVISE celui des cigales, il est au rendez-vous à chacune de leurs sorties.\na) Pour chaque cycle de $12$ à $18$ ans, donner sa décomposition en facteurs premiers, ou dire qu'il est premier.\nb) Pour chaque cycle, quels prédateurs sont au rendez-vous à chaque sortie ?\nc) Quels cycles échappent à tous ces prédateurs ?\nd) Qu'ont en commun les cycles qui échappent à tous les prédateurs ?",
           reponses: [
             { question: "a) 12", attendu: ["2^2×3", "2×2×3"], exact: true },
             { question: "a) 13", attendu: ["premier", "13"] },
@@ -569,9 +569,10 @@ export const exercicesNombresPremiers4e: FicheExercicesData = {
             { question: "b) 17", attendu: ["aucun", "aucune", "rien"] },
             { question: "b) 18", attendu: "2 ; 3 ; 6" },
             { question: "c)", attendu: "13 ; 17" },
+            { question: "d)", attendu: ["premiers", "nombres premiers", "ils sont premiers"] },
           ],
           correction:
-            "a) $12 = 2^2 \\times 3$ ; $13$ est premier ; $14 = 2 \\times 7$ ; $15 = 3 \\times 5$ ; $16 = 2^4$ ; $17$ est premier ; $18 = 2 \\times 3^2$.\nb) Un prédateur est au rendez-vous si son cycle divise celui des cigales, donc si ses facteurs premiers se trouvent dans la décomposition.\n$12$ : $2$, $3$, $4$ et $6$. $13$ : aucun. $14$ : $2$. $15$ : $3$ et $5$. $16$ : $2$ et $4$. $17$ : aucun. $18$ : $2$, $3$ et $6$.\nc) Seuls $13$ et $17$ n'ont aucun prédateur à chaque sortie. Ce sont les deux nombres premiers de la liste : leurs seuls diviseurs sont $1$ et eux-mêmes, donc aucun cycle de $2$ à $6$ ans ne peut les diviser.\n⛔ Le piège au b) : oublier $6$ pour $12$ ou pour $18$. $6 = 2 \\times 3$, et $2$ et $3$ sont tous deux dans $12$ et dans $18$.\nRéponse : $13$ et $17$, les deux nombres premiers entre $12$ et $18$, échappent à tous les prédateurs.",
+            "a) $12 = 2^2 \\times 3$ ; $13$ est premier ; $14 = 2 \\times 7$ ; $15 = 3 \\times 5$ ; $16 = 2^4$ ; $17$ est premier ; $18 = 2 \\times 3^2$.\nb) Un prédateur est au rendez-vous si son cycle divise celui des cigales, donc si ses facteurs premiers se trouvent dans la décomposition.\n$12$ : $2$, $3$, $4$ et $6$. $13$ : aucun. $14$ : $2$. $15$ : $3$ et $5$. $16$ : $2$ et $4$. $17$ : aucun. $18$ : $2$, $3$ et $6$.\nc) Seuls $13$ et $17$ n'ont aucun prédateur à chaque sortie.\nd) Ce sont les deux nombres premiers de la liste : leurs seuls diviseurs sont $1$ et eux-mêmes, donc aucun cycle de $2$ à $6$ ans ne peut les diviser.\n⛔ Le piège au b) : oublier $6$ pour $12$ ou pour $18$. $6 = 2 \\times 3$, et $2$ et $3$ sont tous deux dans $12$ et dans $18$.\nRéponse : c) $13$ et $17$ échappent à tous les prédateurs ; d) ce sont les deux nombres premiers entre $12$ et $18$.",
           schema: grille(
             ["cycle", "décomposition", "prédateurs"],
             [["12", "2² × 3", "2, 3, 4, 6"], ["13", "premier", "aucun"], ["14", "2 × 7", "2"], ["15", "3 × 5", "3, 5"], ["16", "2⁴", "2, 4"], ["17", "premier", "aucun"], ["18", "2 × 3²", "2, 3, 6"]],
@@ -582,13 +583,13 @@ export const exercicesNombresPremiers4e: FicheExercicesData = {
         {
           titre: "La photo du Tour de France",
           enonce:
-            "Au départ du Tour de France 2025, $23$ équipes de $8$ coureurs, soit $184$ coureurs, posent pour la photo. On les range en rectangle complet : au moins $2$ rangs, et plus de coureurs par rang que de rangs.\na) Décomposer $184$ en produit de facteurs premiers.\nb) Donner tous les rectangles possibles.\nc) Après deux abandons, il reste $182$ coureurs. Quels rectangles sont possibles ? Lequel est le plus proche d'un carré ?",
+            "Au départ du Tour de France 2025, $23$ équipes de $8$ coureurs, soit $184$ coureurs, posent pour la photo. On les range en rectangle complet : au moins $2$ rangs, et plus de coureurs par rang que de rangs.\na) Décomposer $184$ en produit de facteurs premiers.\nb) Donner tous les rectangles possibles.\nc) Après deux abandons, il reste $182$ coureurs. Quels rectangles sont possibles ?\nd) Parmi ces rectangles de $182$ coureurs, lequel est le plus proche d'un carré ?",
           reponses: [
             { question: "a)", attendu: ["2^3×23", "2×2×2×23"], exact: true },
-            { question: "c) carré", attendu: ["13×14", "14×13", "13 rangs de 14", "13 de 14"], exact: true },
+            { question: "d)", attendu: ["13×14", "14×13", "13 rangs de 14", "13 de 14"], exact: true },
           ],
           correction:
-            "a) $184 \\div 2 = 92$, $92 \\div 2 = 46$, $46 \\div 2 = 23$, et $23$ est premier. Donc $184 = 2^3 \\times 23$.\nb) Le nombre de rangs doit diviser $184$ : il se fabrique avec les facteurs $2$, $2$, $2$ et $23$. Avec plus de coureurs par rang que de rangs : $2$ rangs de $92$, $4$ rangs de $46$, $8$ rangs de $23$.\nJe m'arrête : $23$ rangs de $8$, c'est le dernier rectangle, tourné.\nc) $182 \\div 2 = 91$, $91 \\div 7 = 13$ : $182 = 2 \\times 7 \\times 13$. Les rangs possibles : $2$ rangs de $91$, $7$ rangs de $26$, $13$ rangs de $14$.\nLe plus proche d'un carré : $13$ rangs de $14$ coureurs.\n⛔ Le piège au b) : oublier $4$ rangs de $46$, en ne prenant que les facteurs premiers $2$ et $23$. Un nombre de rangs peut être un PRODUIT de facteurs premiers : $4 = 2 \\times 2$ et $8 = 2 \\times 2 \\times 2$.\nRéponse : $184 = 2^3 \\times 23$ ; $2$ rangs de $92$, $4$ de $46$ ou $8$ de $23$ ; avec $182$ coureurs, $2$ rangs de $91$, $7$ de $26$ ou $13$ de $14$, le plus proche d'un carré.",
+            "a) $184 \\div 2 = 92$, $92 \\div 2 = 46$, $46 \\div 2 = 23$, et $23$ est premier. Donc $184 = 2^3 \\times 23$.\nb) Le nombre de rangs doit diviser $184$ : il se fabrique avec les facteurs $2$, $2$, $2$ et $23$. Avec plus de coureurs par rang que de rangs : $2$ rangs de $92$, $4$ rangs de $46$, $8$ rangs de $23$.\nJe m'arrête : $23$ rangs de $8$, c'est le dernier rectangle, tourné.\nc) $182 \\div 2 = 91$, $91 \\div 7 = 13$ : $182 = 2 \\times 7 \\times 13$. Les rangs possibles : $2$ rangs de $91$, $7$ rangs de $26$, $13$ rangs de $14$.\nd) Le plus proche d'un carré : $13$ rangs de $14$ coureurs.\n⛔ Le piège au b) : oublier $4$ rangs de $46$, en ne prenant que les facteurs premiers $2$ et $23$. Un nombre de rangs peut être un PRODUIT de facteurs premiers : $4 = 2 \\times 2$ et $8 = 2 \\times 2 \\times 2$.\nRéponse : a) $184 = 2^3 \\times 23$ ; b) $2$ rangs de $92$, $4$ de $46$ ou $8$ de $23$ ; c) avec $182$ coureurs, $2$ rangs de $91$, $7$ de $26$ ou $13$ de $14$ ; d) $13$ rangs de $14$, le plus proche d'un carré.",
           schema: grille(
             ["coureurs", "rangs", "par rang"],
             [["184", "2", "92"], ["184", "4", "46"], ["184", "8", "23"], ["182", "2", "91"], ["182", "7", "26"], ["182", "13", "14"]],

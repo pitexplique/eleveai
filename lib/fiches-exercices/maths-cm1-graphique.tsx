@@ -512,7 +512,7 @@ export const exercicesGraphiqueCm1: FicheExercicesData = {
         },
         {
           enonce:
-            "À la kermesse, le stand de crêpes compte ses crêpes vendues à chaque heure.\na) À quelle heure a-t-on vendu le plus de crêpes ? Combien ?\nb) On réunit 14 h et 15 h. Font-elles plus que 16 h ?\nc) On réunit 17 h et 18 h. Combien de crêpes de plus qu'à 16 h ?\nd) Combien de crêpes en tout dans l'après-midi ?",
+            "À la kermesse, le stand de crêpes compte ses crêpes vendues à chaque heure.\na) À quelle heure a-t-on vendu le plus de crêpes ?\nb) Combien de crêpes a-t-on vendues à cette heure-là ?\nc) On réunit 14 h et 15 h. Font-elles plus que 16 h ?\nd) On réunit 17 h et 18 h. Combien de crêpes de plus qu'à 16 h ?\ne) Combien de crêpes en tout dans l'après-midi ?",
           figure: barres([
             { label: "14 h", value: 15 },
             { label: "15 h", value: 5 },
@@ -521,13 +521,13 @@ export const exercicesGraphiqueCm1: FicheExercicesData = {
             { label: "18 h", value: 20 },
           ], { pas: 5 }),
           correction:
-            "Une graduation vaut 5 crêpes. Je lis chaque barre.\n14 h : 15. 15 h : 5. 16 h : 25. 17 h : 10. 18 h : 20.\na) La barre la plus haute est celle de 16 h : 25 crêpes.\nb) 14 h et 15 h : 15 + 5 = 20 crêpes. 20 est plus petit que 25 : non.\nc) 17 h et 18 h : 10 + 20 = 30 crêpes. Puis 30 − 25 = 5 crêpes de plus.\nd) 15 + 5 + 25 + 10 + 20 = 75 crêpes.\n⛔ Le piège : comparer deux barres à une seule, à l'œil. J'additionne d'abord les deux barres, puis je compare.\nRéponse : a) à 16 h, 25 crêpes ; b) non ; c) 5 de plus ; d) 75 crêpes.",
+            "Une graduation vaut 5 crêpes. Je lis chaque barre.\n14 h : 15. 15 h : 5. 16 h : 25. 17 h : 10. 18 h : 20.\na) La barre la plus haute est celle de 16 h.\nb) À 16 h : 25 crêpes.\nc) 14 h et 15 h : 15 + 5 = 20 crêpes. 20 est plus petit que 25 : non.\nd) 17 h et 18 h : 10 + 20 = 30 crêpes. Puis 30 − 25 = 5 crêpes de plus.\ne) 15 + 5 + 25 + 10 + 20 = 75 crêpes.\n⛔ Le piège : comparer deux barres à une seule, à l'œil. J'additionne d'abord les deux barres, puis je compare.\nRéponse : a) à 16 h ; b) 25 crêpes ; c) non ; d) 5 de plus ; e) 75 crêpes.",
           reponses: [
-            { question: "a) heure", attendu: ["16 h", "16"] },
-            { question: "a) crêpes", attendu: "25" },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "5" },
-            { question: "d)", attendu: "75" },
+            { question: "a)", attendu: ["16 h", "16"] },
+            { question: "b)", attendu: "25" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "5" },
+            { question: "e)", attendu: "75" },
           ],
           micros: ["graphique_interpreter", "graphique_defi"],
         },

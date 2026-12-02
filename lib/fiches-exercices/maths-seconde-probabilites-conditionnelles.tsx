@@ -170,14 +170,14 @@ export const exercicesProbabilitesConditionnellesSeconde: FicheExercicesData = {
           micros: ["proba_arbre_chemins", "proba_conditionnelle", "proba_faux_positifs"],
         },
         {
-          enonce: "Dans une entreprise de $500$ salariés, $200$ ont moins de $30$ ans. Parmi eux, $60$ viennent à vélo ; parmi les autres, $45$.\na) Compléter le tableau croisé.\nb) Calculer la probabilité de venir à vélo, sachant qu'on a moins de $30$ ans, puis sachant qu'on a $30$ ans ou plus.\nc) Un salarié arrive à vélo. Quelle est la probabilité qu'il ait moins de $30$ ans ?",
+          enonce: "Dans une entreprise de $500$ salariés, $200$ ont moins de $30$ ans. Parmi eux, $60$ viennent à vélo ; parmi les autres, $45$.\na) Compléter le tableau croisé.\nb) Calculer la probabilité de venir à vélo, sachant qu'on a moins de $30$ ans.\nc) Calculer la probabilité de venir à vélo, sachant qu'on a $30$ ans ou plus.\nd) Un salarié arrive à vélo. Quelle est la probabilité qu'il ait moins de $30$ ans ?",
           reponses: [
-            { question: "b) moins de 30 ans", attendu: "0,3" },
-            { question: "b) 30 ans ou plus", attendu: "0,15" },
-            { question: "c)", attendu: "60/105", tolerance: 0.001 },
+            { question: "b)", attendu: "0,3" },
+            { question: "c)", attendu: "0,15" },
+            { question: "d)", attendu: "60/105", tolerance: 0.001 },
           ],
           correction:
-            "a) $30$ ans ou plus : $300$ salariés, dont $45$ à vélo et $255$ autrement. À vélo : $60 + 45 = 105$ en tout.\nb) $P_J(V) = \\dfrac{60}{200} = 0{,}3$ et $P_{\\overline{J}}(V) = \\dfrac{45}{300} = 0{,}15$ : les moins de $30$ ans viennent deux fois plus souvent à vélo.\nc) Parmi les $105$ cyclistes : $P_V(J) = \\dfrac{60}{105} \\approx 0{,}571$.\n⭐ Au c), on se place dans la COLONNE des cyclistes ; au b), dans les LIGNES des âges.",
+            "a) $30$ ans ou plus : $300$ salariés, dont $45$ à vélo et $255$ autrement. À vélo : $60 + 45 = 105$ en tout.\nb) $P_J(V) = \\dfrac{60}{200} = 0{,}3$.\nc) $P_{\\overline{J}}(V) = \\dfrac{45}{300} = 0{,}15$ : les moins de $30$ ans viennent deux fois plus souvent à vélo.\nd) Parmi les $105$ cyclistes : $P_V(J) = \\dfrac{60}{105} \\approx 0{,}571$.\n⭐ Au d), on se place dans la COLONNE des cyclistes ; au b) et au c), dans les LIGNES des âges.",
           schema: tableauProba(["", "Vélo", "Autre", "Total"], [["Moins de 30 ans", "60", "140", "200"], ["30 ans ou plus", "45", "255", "300"], ["Total", "105", "395", "500"]], [[0, 1], [2, 1]]),
           micros: ["proba_tableau_croise", "proba_faux_positifs"],
         },
@@ -234,13 +234,13 @@ export const exercicesProbabilitesConditionnellesSeconde: FicheExercicesData = {
           micros: ["proba_conditionnelle", "proba_faux_positifs"],
         },
         {
-          enonce: "Une urne contient $4$ boules rouges et $6$ bleues. On tire une boule, on ne la remet pas, puis on en tire une seconde.\na) Calculer la probabilité que la seconde soit rouge sachant que la première était rouge.\nb) Construire l'arbre, puis calculer la probabilité que la seconde boule soit rouge. Comparer avec la probabilité que la première le soit.",
+          enonce: "Une urne contient $4$ boules rouges et $6$ bleues. On tire une boule, on ne la remet pas, puis on en tire une seconde.\na) Calculer la probabilité que la seconde soit rouge sachant que la première était rouge.\nb) Construire l'arbre des deux tirages.\nc) Calculer la probabilité que la seconde boule soit rouge.\nd) Comparer ce résultat avec la probabilité que la première boule soit rouge.",
           reponses: [
             { question: "a)", attendu: "1/3" },
-            { question: "b)", attendu: "0,4" },
+            { question: "c)", attendu: "0,4" },
           ],
           correction:
-            "a) Après une rouge, il reste $3$ rouges sur $9$ boules : $P_{R_1}(R_2) = \\dfrac{3}{9} = \\dfrac{1}{3}$.\nb) Premier tirage : $P(R_1) = \\dfrac{4}{10}$, $P(B_1) = \\dfrac{6}{10}$. Après une bleue, il reste $4$ rouges sur $9$ : $P_{B_1}(R_2) = \\dfrac{4}{9}$.\n$P(R_2) = \\dfrac{4}{10} \\times \\dfrac{3}{9} + \\dfrac{6}{10} \\times \\dfrac{4}{9} = \\dfrac{12}{90} + \\dfrac{24}{90} = \\dfrac{36}{90} = 0{,}4$.\nC'est exactement $P(R_1) = 0{,}4$ !\n⭐ Sans savoir ce qu'est la première boule, la seconde a la même chance d'être rouge : tirer en deuxième n'avantage ni ne désavantage personne. C'est pour cela qu'un tirage au sort est équitable, dans l'ordre qu'on veut.",
+            "a) Après une rouge, il reste $3$ rouges sur $9$ boules : $P_{R_1}(R_2) = \\dfrac{3}{9} = \\dfrac{1}{3}$.\nb) Premier tirage : $P(R_1) = \\dfrac{4}{10}$, $P(B_1) = \\dfrac{6}{10}$. Après une bleue, il reste $4$ rouges sur $9$ : $P_{B_1}(R_2) = \\dfrac{4}{9}$.\nc) $P(R_2) = \\dfrac{4}{10} \\times \\dfrac{3}{9} + \\dfrac{6}{10} \\times \\dfrac{4}{9} = \\dfrac{12}{90} + \\dfrac{24}{90} = \\dfrac{36}{90} = 0{,}4$.\nd) C'est exactement $P(R_1) = 0{,}4$ !\n⭐ Sans savoir ce qu'est la première boule, la seconde a la même chance d'être rouge : tirer en deuxième n'avantage ni ne désavantage personne. C'est pour cela qu'un tirage au sort est équitable, dans l'ordre qu'on veut.",
           schema: arbre([{ label: "R1", proba: "4/10", enfants: [{ label: "R2", proba: "3/9" }, { label: "B2", proba: "6/9" }] }, { label: "B1", proba: "6/10", enfants: [{ label: "R2", proba: "4/9" }, { label: "B2", proba: "5/9" }] }]),
           micros: ["proba_arbre_pondere", "proba_arbre_chemins", "proba_conditionnelle"],
         },
@@ -277,12 +277,12 @@ export const exercicesProbabilitesConditionnellesSeconde: FicheExercicesData = {
         },
         {
           titre: "Le même test, chez des patients à risque",
-          enonce: "On utilise le test de l'exercice 17 dans un service où $20$ % des patients sont malades (mêmes $99$ % et $5$ %).\na) Compléter un tableau sur $10\\,000$ patients.\nb) Un patient est positif. Quelle est la probabilité qu'il soit malade ?\nc) Comparer avec l'exercice 17 et conclure.",
+          enonce: "On utilise le test de l'exercice 17 dans un service où $20$ % des patients sont malades (mêmes $99$ % et $5$ %).\na) Compléter un tableau sur $10\\,000$ patients.\nb) Un patient est positif. Quelle est la probabilité qu'il soit malade ?\nc) Comparer ce résultat avec celui de l'exercice 17.\nd) Que peut-on en conclure ?",
           reponses: [
             { question: "b)", attendu: "1980/2380", tolerance: 0.001 },
           ],
           correction:
-            "a) Malades : $2\\,000$, dont $0{,}99 \\times 2\\,000 = 1\\,980$ positifs et $20$ négatifs. Sains : $8\\,000$, dont $0{,}05 \\times 8\\,000 = 400$ positifs et $7\\,600$ négatifs. Positifs : $1\\,980 + 400 = 2\\,380$.\nb) $P_{+}(M) = \\dfrac{1\\,980}{2\\,380} \\approx 0{,}832$ : plus de huit chances sur dix.\nc) Même test, même fiabilité : $17$ % dans la population générale, $83$ % chez les patients à risque. La valeur d'un test positif dépend de la fréquence de la maladie dans le groupe testé.\n⭐ C'est pour cela qu'on ne dépiste pas tout le monde pour tout : on cible les groupes où la maladie est fréquente.",
+            "a) Malades : $2\\,000$, dont $0{,}99 \\times 2\\,000 = 1\\,980$ positifs et $20$ négatifs. Sains : $8\\,000$, dont $0{,}05 \\times 8\\,000 = 400$ positifs et $7\\,600$ négatifs. Positifs : $1\\,980 + 400 = 2\\,380$.\nb) $P_{+}(M) = \\dfrac{1\\,980}{2\\,380} \\approx 0{,}832$ : plus de huit chances sur dix.\nc) Même test, même fiabilité : $17$ % dans la population générale, $83$ % chez les patients à risque.\nd) La valeur d'un test positif dépend de la fréquence de la maladie dans le groupe testé.\n⭐ C'est pour cela qu'on ne dépiste pas tout le monde pour tout : on cible les groupes où la maladie est fréquente.",
           schema: tableauProba(["Sur 10 000", "Positif", "Négatif", "Total"], [["Malades", "1980", "20", "2000"], ["Sains", "400", "7600", "8000"], ["Total", "2380", "7620", "10000"]], [[0, 1], [2, 1]]),
           micros: ["proba_tableau_croise", "proba_faux_positifs"],
         },

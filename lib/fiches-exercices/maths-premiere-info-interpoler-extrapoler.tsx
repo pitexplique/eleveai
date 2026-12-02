@@ -253,7 +253,7 @@ export const exercicesInfoInterpolerExtrapolerPremiere: FicheExercicesData = {
         {
           titre: "Le plan d'entraînement",
           enonce:
-            "Une coureuse note la distance de sa sortie longue, en km, chaque semaine ($x$ : la semaine). La droite d'ajustement a pour équation $y = 1{,}5x + 4$.\na) Quelle distance le modèle donne-t-il pour la semaine $3$ ? Comparer au relevé.\nb) Que prévoit-il pour la semaine $8$ ?\nc) Et pour la semaine $20$ ? Commenter.",
+            "Une coureuse note la distance de sa sortie longue, en km, chaque semaine ($x$ : la semaine). La droite d'ajustement a pour équation $y = 1{,}5x + 4$.\na) Quelle distance le modèle donne-t-il pour la semaine $3$ ?\nb) Comparer ce résultat au relevé.\nc) Que prévoit le modèle pour la semaine $8$ ?\nd) Que prévoit le modèle pour la semaine $20$ ?\ne) Commenter cette dernière prévision.",
           figure: repere([-1, 7, -1, 14], [{ q: [0, 1.5, 4] }], [
             { x: 0, y: 4, label: "" },
             { x: 1, y: 6, label: "" },
@@ -264,34 +264,35 @@ export const exercicesInfoInterpolerExtrapolerPremiere: FicheExercicesData = {
             { x: 6, y: 13, label: "" },
           ], undefined, true),
           correction:
-            "a) La semaine $3$ est dans la plage des relevés : interpolation. $y = 1{,}5 \\times 3 + 4 = 8{,}5$ km, pour $8$ km relevés : un demi-kilomètre d'écart.\nb) Semaine $8$ : extrapolation proche. $y = 1{,}5 \\times 8 + 4 = 16$ km. C'est crédible.\nc) Semaine $20$ : $y = 1{,}5 \\times 20 + 4 = 34$ km, presque un marathon en sortie d'entraînement.\nUn corps ne progresse pas indéfiniment au même rythme : il faut des semaines de repos, et on se blesse à forcer. La prévision n'a plus de sens.\n⭐ Le modèle décrit ce qui S'EST passé ; il ne décide pas de ce qui se passera.",
+            "a) La semaine $3$ est dans la plage des relevés : interpolation. $y = 1{,}5 \\times 3 + 4 = 8{,}5$ km.\nb) Le relevé donne $8$ km : un demi-kilomètre d'écart.\nc) Semaine $8$ : extrapolation proche. $y = 1{,}5 \\times 8 + 4 = 16$ km. C'est crédible.\nd) Semaine $20$ : $y = 1{,}5 \\times 20 + 4 = 34$ km, presque un marathon en sortie d'entraînement.\ne) Un corps ne progresse pas indéfiniment au même rythme : il faut des semaines de repos, et on se blesse à forcer. La prévision n'a plus de sens.\n⭐ Le modèle décrit ce qui S'EST passé ; il ne décide pas de ce qui se passera.",
           reponses: [
             { question: "a)", attendu: "8,5 km" },
-            { question: "b)", attendu: "16 km" },
-            { question: "c)", attendu: "34 km" },
+            { question: "c)", attendu: "16 km" },
+            { question: "d)", attendu: "34 km" },
           ],
           micros: ["info_ajust_interpoler", "info_ajust_extrapoler", "info_ajust_limites"],
         },
         {
           titre: "Le marchand de glaces",
           enonce:
-            "Un marchand de glaces relève ses ventes selon la température de l'après-midi, entre $20$ °C et $32$ °C. Il les ajuste par $y = 15x - 150$ ($x$ en °C, $y$ : le nombre de glaces).\na) Estimer ses ventes à $26$ °C.\nb) Que prévoit le modèle à $5$ °C ?\nc) Et à $40$ °C ? Peut-on s'y fier ?",
+            "Un marchand de glaces relève ses ventes selon la température de l'après-midi, entre $20$ °C et $32$ °C. Il les ajuste par $y = 15x - 150$ ($x$ en °C, $y$ : le nombre de glaces).\na) Estimer ses ventes à $26$ °C.\nb) Que prévoit le modèle à $5$ °C ?\nc) Que prévoit le modèle à $40$ °C ?\nd) Peut-on se fier à cette prévision ?",
           figure: tableau(["température (°C)", "20", "24", "28", "32"], ["glaces vendues", 150, 200, 280, 330]),
           correction:
-            "a) $26$ °C est entre $20$ et $32$ : interpolation. $y = 15 \\times 26 - 150 = 390 - 150 = 240$ glaces.\nb) $5$ °C est hors de la plage : $y = 15 \\times 5 - 150 = 75 - 150 = -75$. Vendre $-75$ glaces, c'est impossible.\nc) $y = 15 \\times 40 - 150 = 600 - 150 = 450$ glaces. Le calcul marche, mais on n'a jamais observé une telle chaleur : par une canicule, les gens restent peut-être à l'ombre.\n⚠️ Extrapoler vers le bas comme vers le haut peut donner un résultat absurde : un nombre de glaces ne peut pas être négatif.",
+            "a) $26$ °C est entre $20$ et $32$ : interpolation. $y = 15 \\times 26 - 150 = 390 - 150 = 240$ glaces.\nb) $5$ °C est hors de la plage : $y = 15 \\times 5 - 150 = 75 - 150 = -75$. Vendre $-75$ glaces, c'est impossible.\nc) $y = 15 \\times 40 - 150 = 600 - 150 = 450$ glaces.\nd) Non : le calcul marche, mais on n'a jamais observé une telle chaleur : par une canicule, les gens restent peut-être à l'ombre.\n⚠️ Extrapoler vers le bas comme vers le haut peut donner un résultat absurde : un nombre de glaces ne peut pas être négatif.",
           reponses: [
             { question: "a)", attendu: "240" },
             { question: "b)", attendu: "-75" },
             { question: "c)", attendu: "450" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           micros: ["info_ajust_interpoler", "info_ajust_limites"],
         },
         {
           titre: "La casserole d'eau",
           enonce:
-            "En TP de physique, on chauffe de l'eau et on relève sa température toutes les deux minutes, pendant $6$ minutes. Les relevés sont ajustés par $y = 8x + 20$ ($x$ en minutes, $y$ en °C).\na) Estimer la température au bout de $5$ minutes.\nb) Que prévoit le modèle au bout de $15$ minutes ?\nc) Au bout de combien de minutes le modèle atteint-il $100$ °C ? Que se passe-t-il ensuite, en réalité ?",
+            "En TP de physique, on chauffe de l'eau et on relève sa température toutes les deux minutes, pendant $6$ minutes. Les relevés sont ajustés par $y = 8x + 20$ ($x$ en minutes, $y$ en °C).\na) Estimer la température au bout de $5$ minutes.\nb) Que prévoit le modèle au bout de $15$ minutes ?\nc) Au bout de combien de minutes le modèle atteint-il $100$ °C ?\nd) En réalité, que se passe-t-il ensuite ?",
           correction:
-            "a) $5$ est entre $0$ et $6$ : interpolation. $y = 8 \\times 5 + 20 = 40 + 20 = 60$ °C.\nb) $15$ minutes : extrapolation. $y = 8 \\times 15 + 20 = 120 + 20 = 140$ °C.\nc) $8x + 20 = 100$, donc $8x = 80$ et $x = 10$ minutes.\nEn réalité, sous la pression atmosphérique normale, l'eau bout à $100$ °C, et sa température reste à $100$ °C tant qu'elle bout. Les $140$ °C du modèle sont impossibles.\nSur le dessin, en dizaines de degrés : la droite des relevés, et le palier à $100$ °C où l'eau s'arrête.\n⭐ La physique impose une limite que la droite ignore : c'est le cas typique d'une extrapolation qui casse.",
+            "a) $5$ est entre $0$ et $6$ : interpolation. $y = 8 \\times 5 + 20 = 40 + 20 = 60$ °C.\nb) $15$ minutes : extrapolation. $y = 8 \\times 15 + 20 = 120 + 20 = 140$ °C.\nc) $8x + 20 = 100$, donc $8x = 80$ et $x = 10$ minutes.\nd) En réalité, sous la pression atmosphérique normale, l'eau bout à $100$ °C, et sa température reste à $100$ °C tant qu'elle bout. Les $140$ °C du modèle sont impossibles.\nSur le dessin, en dizaines de degrés : la droite des relevés, et le palier à $100$ °C où l'eau s'arrête.\n⭐ La physique impose une limite que la droite ignore : c'est le cas typique d'une extrapolation qui casse.",
           schema: repere([-1, 12, -1, 12], [{ q: [0, 0.8, 2] }], [
             { x: 0, y: 2, label: "" },
             { x: 2, y: 3.6, label: "" },
@@ -350,7 +351,7 @@ export const exercicesInfoInterpolerExtrapolerPremiere: FicheExercicesData = {
         {
           titre: "Le retour du lynx",
           enonce:
-            "Des lynx ont été réintroduits dans une forêt. Le nombre d'animaux, en dizaines, est relevé tous les deux ans pendant $8$ ans et ajusté par $y = 0{,}3x + 1$ ($x$ : les années depuis la réintroduction).\na) Estimer le nombre de lynx au bout de $5$ ans.\nb) Que prévoit le modèle au bout de $10$ ans ? de $50$ ans ?\nc) Les biologistes estiment que cette forêt ne peut pas nourrir plus d'environ $60$ lynx. Au bout de combien d'années le modèle dépasse-t-il cette limite ? Que penser de la prévision à $50$ ans ?",
+            "Des lynx ont été réintroduits dans une forêt. Le nombre d'animaux, en dizaines, est relevé tous les deux ans pendant $8$ ans et ajusté par $y = 0{,}3x + 1$ ($x$ : les années depuis la réintroduction).\na) Estimer le nombre de lynx au bout de $5$ ans.\nb) Que prévoit le modèle au bout de $10$ ans ?\nc) Que prévoit le modèle au bout de $50$ ans ?\nd) Les biologistes estiment que cette forêt ne peut pas nourrir plus d'environ $60$ lynx. Au bout de combien d'années le modèle dépasse-t-il cette limite ?\ne) Que penser de la prévision à $50$ ans ?",
           figure: repere([-1, 11, -1, 5], [{ q: [0, 0.3, 1] }], [
             { x: 0, y: 1, label: "" },
             { x: 2, y: 1.7, label: "" },
@@ -359,28 +360,28 @@ export const exercicesInfoInterpolerExtrapolerPremiere: FicheExercicesData = {
             { x: 8, y: 3.4, label: "" },
           ], undefined, true),
           correction:
-            "a) $5$ ans, entre $0$ et $8$ : interpolation. $y = 0{,}3 \\times 5 + 1 = 2{,}5$ dizaines, soit $25$ lynx.\nb) $10$ ans : extrapolation proche, $y = 0{,}3 \\times 10 + 1 = 4$ dizaines, soit $40$ lynx. Crédible.\n$50$ ans : extrapolation lointaine, $y = 0{,}3 \\times 50 + 1 = 16$ dizaines, soit $160$ lynx.\nc) $60$ lynx, c'est $6$ dizaines : $0{,}3x + 1 = 6$, donc $x = \\dfrac{5}{0{,}3} \\approx 16{,}7$ ans.\nAprès environ $17$ ans, le modèle dépasse ce que la forêt peut nourrir : les $160$ lynx à $50$ ans sont impossibles. La population va plafonner.\n⚠️ $y$ compte des DIZAINES de lynx : $2{,}5$ veut dire $25$ animaux.\n⭐ Dans la nature, une population ne grandit pas sans fin : la nourriture et l'espace finissent par manquer.",
+            "a) $5$ ans, entre $0$ et $8$ : interpolation. $y = 0{,}3 \\times 5 + 1 = 2{,}5$ dizaines, soit $25$ lynx.\nb) $10$ ans : extrapolation proche, $y = 0{,}3 \\times 10 + 1 = 4$ dizaines, soit $40$ lynx. Crédible.\nc) $50$ ans : extrapolation lointaine, $y = 0{,}3 \\times 50 + 1 = 16$ dizaines, soit $160$ lynx.\nd) $60$ lynx, c'est $6$ dizaines : $0{,}3x + 1 = 6$, donc $x = \\dfrac{5}{0{,}3} \\approx 16{,}7$ ans.\ne) Après environ $17$ ans, le modèle dépasse ce que la forêt peut nourrir : les $160$ lynx à $50$ ans sont impossibles. La population va plafonner.\n⚠️ $y$ compte des DIZAINES de lynx : $2{,}5$ veut dire $25$ animaux.\n⭐ Dans la nature, une population ne grandit pas sans fin : la nourriture et l'espace finissent par manquer.",
           reponses: [
             { question: "a)", attendu: ["25", "2,5"] },
-            { question: "b) 10 ans", attendu: ["40", "4"] },
-            { question: "b) 50 ans", attendu: ["160", "16"] },
-            { question: "c)", attendu: ["16,7", "17"], tolerance: 0.1 },
+            { question: "b)", attendu: ["40", "4"] },
+            { question: "c)", attendu: ["160", "16"] },
+            { question: "d)", attendu: ["16,7", "17"], tolerance: 0.1 },
           ],
           micros: ["info_ajust_interpoler", "info_ajust_extrapoler", "info_ajust_limites"],
         },
         {
           titre: "Les ventes d'un jeu vidéo",
           enonce:
-            "Un éditeur suit les ventes hebdomadaires d'un nouveau jeu vidéo, en milliers d'exemplaires, pendant $8$ semaines. Il les ajuste par la droite qui passe par la première et la dernière semaine.\na) Déterminer cette droite.\nb) Estimer les ventes de la semaine $5$, puis prévoir celles de la semaine $12$.\nc) Que prévoit le modèle pour la semaine $20$ ? Commenter.\nd) Quelle semaine le modèle annonce-t-il zéro vente ?",
+            "Un éditeur suit les ventes hebdomadaires d'un nouveau jeu vidéo, en milliers d'exemplaires, pendant $8$ semaines. Il les ajuste par la droite qui passe par la première et la dernière semaine.\na) Déterminer cette droite.\nb) Estimer les ventes de la semaine $5$.\nc) Prévoir les ventes de la semaine $12$.\nd) Que prévoit le modèle pour la semaine $20$ ?\ne) Commenter ce résultat.\nf) Quelle semaine le modèle annonce-t-il zéro vente ?",
           figure: tableau(["semaine", "1", "2", "4", "6", "8"], ["ventes (milliers)", 28, 27, 22, 18, 14]),
           correction:
-            "a) Les points $(1 ; 28)$ et $(8 ; 14)$ : $a = \\dfrac{14 - 28}{8 - 1} = \\dfrac{-14}{7} = -2$. $28 = -2 \\times 1 + b$, donc $b = 30$. La droite : $y = -2x + 30$.\nb) Semaine $5$ (interpolation) : $y = -2 \\times 5 + 30 = 20$, soit $20\\,000$ jeux.\nSemaine $12$ (extrapolation) : $y = -2 \\times 12 + 30 = 6$, soit $6\\,000$ jeux.\nc) Semaine $20$ : $y = -2 \\times 20 + 30 = -10$. Des ventes négatives, c'est absurde.\nd) $-2x + 30 = 0$ donne $x = 15$.\nEn réalité, les ventes d'un jeu ralentissent sans s'arrêter d'un coup : une promotion, une mise à jour les relancent. La droite ne sait pas « freiner ».\n⚠️ Un modèle qui DESCEND finit toujours par passer sous zéro : c'est le premier signe qu'on l'a poussé trop loin.",
+            "a) Les points $(1 ; 28)$ et $(8 ; 14)$ : $a = \\dfrac{14 - 28}{8 - 1} = \\dfrac{-14}{7} = -2$. $28 = -2 \\times 1 + b$, donc $b = 30$. La droite : $y = -2x + 30$.\nb) Semaine $5$ (interpolation) : $y = -2 \\times 5 + 30 = 20$, soit $20\\,000$ jeux.\nc) Semaine $12$ (extrapolation) : $y = -2 \\times 12 + 30 = 6$, soit $6\\,000$ jeux.\nd) Semaine $20$ : $y = -2 \\times 20 + 30 = -10$.\ne) Des ventes négatives, c'est absurde : on a poussé le modèle trop loin.\nf) $-2x + 30 = 0$ donne $x = 15$.\nEn réalité, les ventes d'un jeu ralentissent sans s'arrêter d'un coup : une promotion, une mise à jour les relancent. La droite ne sait pas « freiner ».\n⚠️ Un modèle qui DESCEND finit toujours par passer sous zéro : c'est le premier signe qu'on l'a poussé trop loin.",
           reponses: [
             { question: "a)", attendu: "-2x + 30" },
-            { question: "b) semaine 5", attendu: ["20", "20 000"] },
-            { question: "b) semaine 12", attendu: ["6", "6 000"] },
-            { question: "c)", attendu: "-10" },
-            { question: "d)", attendu: "15" },
+            { question: "b)", attendu: ["20", "20 000"] },
+            { question: "c)", attendu: ["6", "6 000"] },
+            { question: "d)", attendu: "-10" },
+            { question: "f)", attendu: "15" },
           ],
           micros: ["info_ajust_interpoler", "info_ajust_extrapoler", "info_ajust_limites"],
         },

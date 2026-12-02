@@ -91,14 +91,16 @@ export const exercicesPythagore3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Dans chaque triangle rectangle, nommer l'hypoténuse.\na) Le triangle $RST$ est rectangle en $S$.\nb) Le triangle $KLM$ est rectangle en $K$.\nc) Dans le triangle $UVW$, l'angle $\\widehat{W}$ est droit.\nd) L'hypoténuse est-elle toujours le côté « du bas » ? Toujours le plus long ?",
+            "Dans chaque triangle rectangle, nommer l'hypoténuse.\na) Le triangle $RST$ est rectangle en $S$.\nb) Le triangle $KLM$ est rectangle en $K$.\nc) Dans le triangle $UVW$, l'angle $\\widehat{W}$ est droit.\nd) L'hypoténuse est-elle toujours le côté « du bas » ?\ne) L'hypoténuse est-elle toujours le plus long côté ?",
           reponses: [
             { question: "a)", attendu: ["RT", "[RT]", "[TR]"] },
             { question: "b)", attendu: ["LM", "[LM]", "[ML]"] },
             { question: "c)", attendu: ["UV", "[UV]", "[VU]"] },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "L'hypoténuse est le côté OPPOSÉ à l'angle droit : celui qui ne touche pas son sommet. Je repère donc d'abord le sommet de l'angle droit, puis je prends le côté formé par les deux autres lettres.\na) L'angle droit est en $S$. Les deux autres sommets sont $R$ et $T$ : l'hypoténuse est $[RT]$.\nb) L'angle droit est en $K$ : l'hypoténuse est $[LM]$.\nc) L'angle droit est en $W$ : l'hypoténuse est $[UV]$.\nd) Pas toujours « en bas » : sur le dessin, $[RT]$ est penché, et c'est pourtant l'hypoténuse. En revanche, c'est TOUJOURS le plus long côté du triangle rectangle.\n⛔ Le piège : prendre le côté horizontal, ou le côté le plus « visible ». Seul l'angle droit décide.\nRéponse : $[RT]$ ; $[LM]$ ; $[UV]$ ; et l'hypoténuse est toujours le plus long côté.",
+            "L'hypoténuse est le côté OPPOSÉ à l'angle droit : celui qui ne touche pas son sommet. Je repère donc d'abord le sommet de l'angle droit, puis je prends le côté formé par les deux autres lettres.\na) L'angle droit est en $S$. Les deux autres sommets sont $R$ et $T$ : l'hypoténuse est $[RT]$.\nb) L'angle droit est en $K$ : l'hypoténuse est $[LM]$.\nc) L'angle droit est en $W$ : l'hypoténuse est $[UV]$.\nd) Pas toujours « en bas » : sur le dessin, $[RT]$ est penché, et c'est pourtant l'hypoténuse.\ne) Oui : c'est TOUJOURS le plus long côté du triangle rectangle.\n⛔ Le piège : prendre le côté horizontal, ou le côté le plus « visible ». Seul l'angle droit décide.\nRéponse : a) $[RT]$ ; b) $[LM]$ ; c) $[UV]$ ; d) non ; e) oui, l'hypoténuse est toujours le plus long côté.",
           schema: triangle({ A: [0, 0], B: [4, 2], C: [2, 6] }, { noms: { A: "R", B: "S", C: "T" }, cotes: { CA: "hypoténuse" }, droit: "B" }),
           micros: ["pythagore_reconnaitre"],
         },
@@ -250,14 +252,14 @@ export const exercicesPythagore3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un voilier quitte le port $P$. Il navigue $18$ milles marins plein nord jusqu'à une bouée $B$, puis $25$ milles plein est jusqu'à une île $I$.\na) Pourquoi le triangle $PBI$ est-il rectangle ? En quel sommet ?\nb) Calculer la distance $PI$ en ligne droite, au dixième de mille, en rédigeant.\nc) Un mille marin vaut $1\\,852$ m. Convertir $PI$ en kilomètres, au dixième.",
+            "Un voilier quitte le port $P$. Il navigue $18$ milles marins plein nord jusqu'à une bouée $B$, puis $25$ milles plein est jusqu'à une île $I$.\na) Pourquoi le triangle $PBI$ est-il rectangle ?\nb) En quel sommet le triangle $PBI$ est-il rectangle ?\nc) Calculer la distance $PI$ en ligne droite, au dixième de mille, en rédigeant.\nd) Un mille marin vaut $1\\,852$ m. Convertir $PI$ en kilomètres, au dixième.",
           reponses: [
-            { question: "a)", attendu: "B" },
-            { question: "b)", attendu: "30,8", tolerance: 0.05 },
-            { question: "c)", attendu: "57,1", tolerance: 0.05 },
+            { question: "b)", attendu: "B" },
+            { question: "c)", attendu: "30,8", tolerance: 0.05 },
+            { question: "d)", attendu: "57,1", tolerance: 0.05 },
           ],
           correction:
-            "a) Le nord et l'est sont perpendiculaires : le bateau tourne d'un quart de tour en $B$. Le triangle $PBI$ est rectangle en $B$, et son hypoténuse est $[PI]$.\nb) Dans le triangle $PBI$ rectangle en $B$, d'après le théorème de Pythagore, $PI^2 = PB^2 + BI^2 = 18^2 + 25^2 = 324 + 625 = 949$.\nDonc $PI = \\sqrt{949} \\approx 30{,}8$ milles.\n⭐ Contrôle : $30^2 = 900 < 949 < 961 = 31^2$.\nc) Je convertis la valeur de la calculatrice : $\\sqrt{949} \\times 1\\,852 \\approx 57\\,052$ m, soit environ $57{,}1$ km.\n⛔ Le piège au c) : convertir l'arrondi. $30{,}8 \\times 1\\,852 = 57\\,041{,}6$ m, soit $57{,}0$ km : le dixième change. J'arrondis toujours à la FIN.\nRéponse : l'île est à environ $30{,}8$ milles du port, soit $57{,}1$ km.",
+            "a) Le nord et l'est sont perpendiculaires : le bateau tourne d'un quart de tour.\nb) Ce quart de tour se fait en $B$ : le triangle $PBI$ est rectangle en $B$, et son hypoténuse est $[PI]$.\nc) Dans le triangle $PBI$ rectangle en $B$, d'après le théorème de Pythagore, $PI^2 = PB^2 + BI^2 = 18^2 + 25^2 = 324 + 625 = 949$.\nDonc $PI = \\sqrt{949} \\approx 30{,}8$ milles.\n⭐ Contrôle : $30^2 = 900 < 949 < 961 = 31^2$.\nd) Je convertis la valeur de la calculatrice : $\\sqrt{949} \\times 1\\,852 \\approx 57\\,052$ m, soit environ $57{,}1$ km.\n⛔ Le piège au d) : convertir l'arrondi. $30{,}8 \\times 1\\,852 = 57\\,041{,}6$ m, soit $57{,}0$ km : le dixième change. J'arrondis toujours à la FIN.\nRéponse : b) rectangle en $B$ ; c) l'île est à environ $30{,}8$ milles du port ; d) soit $57{,}1$ km.",
           schema: triangle({ A: [0, 0], B: [0, 18], C: [25, 18] }, { noms: { A: "P", B: "B", C: "I" }, cotes: { AB: "18 milles", BC: "25 milles", CA: "? ≈ 30,8 milles" }, droit: "B" }),
           micros: ["pythagore_calculer_hypotenuse", "pythagore_rediger"],
         },

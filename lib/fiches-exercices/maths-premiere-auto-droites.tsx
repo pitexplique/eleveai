@@ -181,38 +181,38 @@ export const exercicesAutoDroitesPremiere: FicheExercicesData = {
         {
           titre: "Deux taxis",
           enonce:
-            "Un premier taxi facture $3$ € de prise en charge, puis $1$ € par km. Un second ne facture rien au départ, mais $2$ € par km (chiffres d'un modèle).\na) Écrire les prix $T_1(x)$ et $T_2(x)$ pour $x$ km. Laquelle de ces fonctions est linéaire ?\nb) Expliquer comment tracer les deux droites.\nc) Pour quelles distances le second taxi est-il le moins cher ?",
+            "Un premier taxi facture $3$ € de prise en charge, puis $1$ € par km. Un second ne facture rien au départ, mais $2$ € par km (chiffres d'un modèle).\na) Écrire le prix $T_1(x)$ du premier taxi pour $x$ km.\nb) Écrire le prix $T_2(x)$ du second taxi pour $x$ km.\nc) Laquelle de ces deux fonctions est linéaire ?\nd) Expliquer comment tracer les deux droites.\ne) Pour quelles distances le second taxi est-il le moins cher ?",
           correction:
-            "a) $T_1(x) = x + 3$ : affine, $3$ € fixes plus $1$ € par km. $T_2(x) = 2x$ : linéaire, le prix est proportionnel à la distance.\nb) $T_1$ : on part de $(0 ; 3)$, on avance de $1$, on monte de $1$. $T_2$ : on part de l'origine, on avance de $1$, on monte de $2$.\nc) Les droites se croisent en $(3 ; 6)$ : pour $3$ km, les deux taxis coûtent $6$ €. Avant $3$ km, la droite de $T_2$ est en dessous : le second taxi est moins cher. Après, c'est le premier.\n✔️ $T_1(3) = 3 + 3 = 6$ et $T_2(3) = 2 \\times 3 = 6$.\n⚠️ On répond par des DISTANCES : « moins de $3$ km », pas « moins de $6$ € ».",
+            "a) $T_1(x) = x + 3$ : $3$ € fixes plus $1$ € par km.\nb) $T_2(x) = 2x$.\nc) $T_2$ est linéaire : le prix est proportionnel à la distance. $T_1$ est seulement affine.\nd) $T_1$ : on part de $(0 ; 3)$, on avance de $1$, on monte de $1$. $T_2$ : on part de l'origine, on avance de $1$, on monte de $2$.\ne) Les droites se croisent en $(3 ; 6)$ : pour $3$ km, les deux taxis coûtent $6$ €. Avant $3$ km, la droite de $T_2$ est en dessous : le second taxi est moins cher. Après, c'est le premier.\n✔️ $T_1(3) = 3 + 3 = 6$ et $T_2(3) = 2 \\times 3 = 6$.\n⚠️ On répond par des DISTANCES : « moins de $3$ km », pas « moins de $6$ € ».",
           schema: repere([-1, 6, -1, 11], [{ q: [0, 1, 3] }, { q: [0, 2, 0], couleur: ORANGE }], [
             { x: 0, y: 3, label: "" },
             { x: 0, y: 0, label: "" },
             { x: 3, y: 6, label: "3 km" },
           ], undefined, true),
           reponses: [
-            { question: "a) T1(x)", attendu: "x + 3" },
-            { question: "a) T2(x)", attendu: "2x" },
-            { question: "a) linéaire", attendu: ["T2", "T_2"] },
-            { question: "c)", attendu: ["moins de 3 km", "moins de 3", "x < 3"] },
+            { question: "a)", attendu: "x + 3" },
+            { question: "b)", attendu: "2x" },
+            { question: "c)", attendu: ["T2", "T_2"] },
+            { question: "e)", attendu: ["moins de 3 km", "moins de 3", "x < 3"] },
           ],
           micros: ["auto_fct_lineaire_affine", "auto_fct_tracer_droite"],
         },
         {
           titre: "La location de kayaks",
           enonce:
-            "La droite donne le prix d'une location de kayak, en euros, en fonction du nombre d'heures.\na) Lire l'ordonnée à l'origine et le coefficient directeur. Que signifient-ils ?\nb) En déduire l'équation réduite.\nc) Combien coûte une location de $8$ heures ?",
+            "La droite donne le prix d'une location de kayak, en euros, en fonction du nombre d'heures.\na) Lire l'ordonnée à l'origine.\nb) Lire le coefficient directeur.\nc) Que signifient ces deux nombres pour la location ?\nd) En déduire l'équation réduite.\ne) Combien coûte une location de $8$ heures ?",
           figure: repere([-1, 6, -1, 13], [{ q: [0, 2, 3] }], [], undefined, true),
           correction:
-            "a) La droite coupe l'axe vertical en $3$ : $b = 3$, les $3$ € payés au départ, même pour $0$ heure. Quand on avance d'une heure, elle monte de $2$ : $a = 2$, soit $2$ € par heure.\nb) $y = 2x + 3$.\nc) $2 \\times 8 + 3 = 19$ € : hors du dessin, l'équation prend le relais.\n⭐ Connaître l'équation d'une droite, c'est pouvoir calculer au-delà du graphique.",
+            "a) La droite coupe l'axe vertical en $3$ : $b = 3$.\nb) Quand on avance d'une heure, elle monte de $2$ : $a = 2$.\nc) $b = 3$ : les $3$ € payés au départ, même pour $0$ heure. $a = 2$ : $2$ € par heure.\nd) $y = 2x + 3$.\ne) $2 \\times 8 + 3 = 19$ € : hors du dessin, l'équation prend le relais.\n⭐ Connaître l'équation d'une droite, c'est pouvoir calculer au-delà du graphique.",
           schema: repere([-1, 6, -1, 13], [{ q: [0, 2, 3] }, { pts: [[0, 3], [1, 3], [1, 5]], couleur: ORANGE }], [
             { x: 0, y: 3, label: "b = 3" },
             { x: 1, y: 5, label: "" },
           ], undefined, true),
           reponses: [
-            { question: "a) ordonnée à l'origine", attendu: "3" },
-            { question: "a) coefficient directeur", attendu: "2" },
-            { question: "b)", attendu: "y = 2x + 3" },
-            { question: "c)", attendu: "19 €" },
+            { question: "a)", attendu: "3" },
+            { question: "b)", attendu: "2" },
+            { question: "d)", attendu: "y = 2x + 3" },
+            { question: "e)", attendu: "19 €" },
           ],
           micros: ["auto_fct_lire_equation_reduite"],
         },
@@ -237,9 +237,9 @@ export const exercicesAutoDroitesPremiere: FicheExercicesData = {
         {
           titre: "Une étape du Tour de France",
           enonce:
-            "Pendant une étape, un coureur roule à vitesse constante (chiffres d'un modèle). À $9$ h, il a parcouru $20$ km ; à $11$ h, $60$ km.\na) Calculer le coefficient directeur de la droite « distance en fonction de l'heure ». Que représente-t-il ?\nb) Quelle distance a-t-il parcourue à $10$ h ?\nc) À quelle heure est-il parti ?",
+            "Pendant une étape, un coureur roule à vitesse constante (chiffres d'un modèle). À $9$ h, il a parcouru $20$ km ; à $11$ h, $60$ km.\na) Calculer le coefficient directeur de la droite « distance en fonction de l'heure ».\nb) Que représente ce coefficient directeur ?\nc) Quelle distance a-t-il parcourue à $10$ h ?\nd) À quelle heure est-il parti ?",
           correction:
-            "a) $a = \\dfrac{60 - 20}{11 - 9} = \\dfrac{40}{2} = 20$ : $20$ km par heure, c'est sa VITESSE.\nb) À $10$ h, une heure après $9$ h : $20 + 20 = 40$ km.\nc) Il avait fait $20$ km à $9$ h, à $20$ km par heure : une heure plus tôt, à $8$ h, il était à $0$ km. Il est parti à $8$ h.\n⚠️ Même ordre en haut et en bas : $60 - 20$ sur $11 - 9$.",
+            "a) $a = \\dfrac{60 - 20}{11 - 9} = \\dfrac{40}{2} = 20$.\nb) $20$ km par heure : c'est sa VITESSE.\nc) À $10$ h, une heure après $9$ h : $20 + 20 = 40$ km.\nd) Il avait fait $20$ km à $9$ h, à $20$ km par heure : une heure plus tôt, à $8$ h, il était à $0$ km. Il est parti à $8$ h.\n⚠️ Même ordre en haut et en bas : $60 - 20$ sur $11 - 9$.",
           schema: ecranSeulement(repere([-1, 4, -1, 8], [{ q: [0, 2, 0] }, { pts: [[1, 2], [2, 2], [2, 4]], couleur: ORANGE }], [
             { x: 0, y: 0, label: "8 h" },
             { x: 1, y: 2, label: "9 h" },
@@ -247,22 +247,22 @@ export const exercicesAutoDroitesPremiere: FicheExercicesData = {
           ])),
           reponses: [
             { question: "a)", attendu: "20" },
-            { question: "b)", attendu: "40 km" },
-            { question: "c)", attendu: "8 h" },
+            { question: "c)", attendu: "40 km" },
+            { question: "d)", attendu: "8 h" },
           ],
           micros: ["auto_fct_coefficient_directeur"],
         },
         {
           titre: "La facture d'électricité",
           enonce:
-            "Le tableau donne le montant d'une facture d'électricité, en euros, selon la consommation, en centaines de kWh (chiffres d'un modèle).\na) La facture est-elle une fonction affine de la consommation ? Justifier.\nb) Donner son expression. Que représentent les deux nombres ?\nc) La facture est-elle proportionnelle à la consommation ?",
+            "Le tableau donne le montant d'une facture d'électricité, en euros, selon la consommation, en centaines de kWh (chiffres d'un modèle).\na) La facture est-elle une fonction affine de la consommation ?\nb) Justifier la réponse.\nc) Donner son expression.\nd) Que représentent les deux nombres de cette expression ?\ne) La facture est-elle proportionnelle à la consommation ?",
           figure: tableau(["consommation (centaines de kWh)", "0", "1", "2", "3"], ["facture (€)", 12, 37, 62, 87]),
           correction:
-            "a) Quand la consommation augmente de $1$, la facture augmente toujours de $25$ € : $37 - 12 = 62 - 37 = 87 - 62 = 25$. Des hausses égales : la fonction est affine.\nb) $f(x) = 25x + 12$ : $12$ € d'abonnement, payés même sans rien consommer, et $25$ € par centaine de kWh.\nc) Non : pour $0$ kWh, on paie $12$ €, pas $0$. Doubler la consommation ne double pas la facture : $f(2) = 62$, et non $2 \\times 37 = 74$.\n⚠️ Affine n'est pas proportionnel : il faut $b = 0$ pour être linéaire.",
+            "a) Oui.\nb) Quand la consommation augmente de $1$, la facture augmente toujours de $25$ € : $37 - 12 = 62 - 37 = 87 - 62 = 25$. Des hausses égales : la fonction est affine.\nc) $f(x) = 25x + 12$.\nd) $12$ € d'abonnement, payés même sans rien consommer, et $25$ € par centaine de kWh.\ne) Non : pour $0$ kWh, on paie $12$ €, pas $0$. Doubler la consommation ne double pas la facture : $f(2) = 62$, et non $2 \\times 37 = 74$.\n⚠️ Affine n'est pas proportionnel : il faut $b = 0$ pour être linéaire.",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "25x + 12" },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "25x + 12" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           micros: ["auto_fct_lineaire_affine", "auto_fct_lire_equation_reduite"],
         },
@@ -287,31 +287,31 @@ export const exercicesAutoDroitesPremiere: FicheExercicesData = {
         {
           titre: "Le prix d'une maison",
           enonce:
-            "Dans un village, une maison valait $120\\,000$ € en 2015 et $150\\,000$ € en 2021 (chiffres d'un modèle). On suppose une évolution affine.\na) Calculer le coefficient directeur, en euros par an.\nb) Quel prix ce modèle donne-t-il pour 2018 ? pour 2025 ?",
+            "Dans un village, une maison valait $120\\,000$ € en 2015 et $150\\,000$ € en 2021 (chiffres d'un modèle). On suppose une évolution affine.\na) Calculer le coefficient directeur, en euros par an.\nb) Quel prix ce modèle donne-t-il pour 2018 ?\nc) Quel prix ce modèle donne-t-il pour 2025 ?",
           correction:
-            "a) $a = \\dfrac{150\\,000 - 120\\,000}{2021 - 2015} = \\dfrac{30\\,000}{6} = 5\\,000$ : le prix monte de $5\\,000$ € par an.\nb) 2018 : $120\\,000 + 3 \\times 5\\,000 = 135\\,000$ €. 2025 : $150\\,000 + 4 \\times 5\\,000 = 170\\,000$ €.\n⭐ Une évolution affine ajoute la MÊME somme chaque année ; une évolution en pourcentage, non.\n⚠️ Calculer $150\\,000 - 120\\,000$ ne suffit pas : il faut encore diviser par le nombre d'années.",
+            "a) $a = \\dfrac{150\\,000 - 120\\,000}{2021 - 2015} = \\dfrac{30\\,000}{6} = 5\\,000$ : le prix monte de $5\\,000$ € par an.\nb) 2018 : $120\\,000 + 3 \\times 5\\,000 = 135\\,000$ €.\nc) 2025 : $150\\,000 + 4 \\times 5\\,000 = 170\\,000$ €.\n⭐ Une évolution affine ajoute la MÊME somme chaque année ; une évolution en pourcentage, non.\n⚠️ Calculer $150\\,000 - 120\\,000$ ne suffit pas : il faut encore diviser par le nombre d'années.",
           schema: ecranSeulement(tableau(["année", "2015", "2018", "2021", "2025"], ["prix (€)", "120 000", "135 000", "150 000", "170 000"])),
           reponses: [
             { question: "a)", attendu: "5 000 €" },
-            { question: "b) 2018", attendu: "135 000 €" },
-            { question: "b) 2025", attendu: "170 000 €" },
+            { question: "b)", attendu: "135 000 €" },
+            { question: "c)", attendu: "170 000 €" },
           ],
           micros: ["auto_fct_coefficient_directeur"],
         },
         {
           titre: "Une ville qui grandit",
           enonce:
-            "Une ville compte $4\\,000$ habitants en 2020 et gagne $500$ habitants par an (chiffres d'un modèle).\na) Écrire sa population $P(x)$, en milliers, $x$ années après 2020.\nb) Pour tracer la droite, quel point placer d'abord ? Comment dessiner la pente ?\nc) En quelle année la ville atteint-elle $7\\,000$ habitants ?",
+            "Une ville compte $4\\,000$ habitants en 2020 et gagne $500$ habitants par an (chiffres d'un modèle).\na) Écrire sa population $P(x)$, en milliers, $x$ années après 2020.\nb) Pour tracer la droite, quel point placer d'abord ?\nc) Comment dessiner la pente de la droite ?\nd) En quelle année la ville atteint-elle $7\\,000$ habitants ?",
           correction:
-            "a) $P(x) = 0{,}5x + 4$, en milliers : $4$ au départ, $+0{,}5$ par an.\nb) On place $(0 ; 4)$. Avancer d'un an et monter de $0{,}5$, c'est un demi-carreau : difficile à tracer. On avance plutôt de $2$ ans et on monte de $1$ : on arrive en $(2 ; 5)$.\nc) $0{,}5x + 4 = 7$ donne $0{,}5x = 3$, donc $x = 6$ : en 2026.\n⭐ Pour tracer une pente de $0{,}5$, on double tout : $2$ en avant, $1$ en haut.",
+            "a) $P(x) = 0{,}5x + 4$, en milliers : $4$ au départ, $+0{,}5$ par an.\nb) On place d'abord $(0 ; 4)$.\nc) Avancer d'un an et monter de $0{,}5$, c'est un demi-carreau : difficile à tracer. On avance plutôt de $2$ ans et on monte de $1$ : on arrive en $(2 ; 5)$.\nd) $0{,}5x + 4 = 7$ donne $0{,}5x = 3$, donc $x = 6$ : en 2026.\n⭐ Pour tracer une pente de $0{,}5$, on double tout : $2$ en avant, $1$ en haut.",
           schema: repere([-1, 8, -1, 9], [{ q: [0, 0.5, 4] }, { pts: [[0, 4], [2, 4], [2, 5]], couleur: ORANGE }], [
             { x: 0, y: 4, label: "" },
             { x: 6, y: 7, label: "2026" },
           ]),
           reponses: [
             { question: "a)", attendu: "0,5x + 4" },
-            { question: "b) premier point", attendu: "(0 ; 4)", ordre: true },
-            { question: "c)", attendu: ["2026", "en 2026"] },
+            { question: "b)", attendu: "(0 ; 4)", ordre: true },
+            { question: "d)", attendu: ["2026", "en 2026"] },
           ],
           micros: ["auto_fct_tracer_droite", "auto_fct_lire_equation_reduite"],
         },
@@ -332,10 +332,10 @@ export const exercicesAutoDroitesPremiere: FicheExercicesData = {
         {
           titre: "Le seuil de rentabilité d'un food-truck",
           enonce:
-            "Un food-truck vend des repas. En bleu, sa recette $R$ ; en orange, ses coûts $C$ ; en centaines d'euros, pour $x$ dizaines de repas par jour (chiffres d'un modèle).\na) Lire l'équation réduite de chaque droite. Laquelle représente une fonction linéaire ?\nb) Que représentent les nombres $4$ et $1$ de l'équation des coûts ?\nc) Pour combien de repas la recette couvre-t-elle exactement les coûts ?\nd) Écrire le bénéfice $B(x) = R(x) - C(x)$. Est-ce une fonction affine ?",
+            "Un food-truck vend des repas. En bleu, sa recette $R$ ; en orange, ses coûts $C$ ; en centaines d'euros, pour $x$ dizaines de repas par jour (chiffres d'un modèle).\na) Lire l'équation réduite de chaque droite.\nb) Laquelle de ces droites représente une fonction linéaire ?\nc) Que représentent les nombres $4$ et $1$ de l'équation des coûts ?\nd) Pour combien de repas la recette couvre-t-elle exactement les coûts ?\ne) Écrire le bénéfice $B(x) = R(x) - C(x)$ en fonction de $x$.\nf) Le bénéfice $B$ est-il une fonction affine ?",
           figure: repere([-1, 7, -1, 13], [{ q: [0, 2, 0] }, { q: [0, 1, 4], couleur: ORANGE }], [], undefined, true),
           correction:
-            "a) Bleue : elle passe par l'origine et monte de $2$ par unité : $R(x) = 2x$, une fonction linéaire. Orange : elle coupe l'axe vertical en $4$ et monte de $1$ : $C(x) = x + 4$.\nb) $4$ centaines d'euros de frais fixes par jour (emplacement, camion), payés même sans rien vendre ; puis $1$ centaine d'euros par dizaine de repas, soit $10$ € par repas.\nc) Les droites se croisent en $(4 ; 8)$ : pour $40$ repas, recette et coûts valent $800$ €.\nd) $B(x) = 2x - (x + 4) = x - 4$ : affine, avec $a = 1$ et $b = -4$. Le bénéfice est négatif avant $40$ repas, positif après.\n⭐ Le prix de vente se lit aussi : $R(x) = 2x$, soit $2$ centaines d'euros par dizaine de repas, $20$ € le repas.\n⚠️ Attention aux unités : $x = 4$, ce sont $40$ repas ; $8$ en ordonnée, ce sont $800$ €.",
+            "a) Bleue : elle passe par l'origine et monte de $2$ par unité : $R(x) = 2x$. Orange : elle coupe l'axe vertical en $4$ et monte de $1$ : $C(x) = x + 4$.\nb) La bleue, $R(x) = 2x$, passe par l'origine : c'est une fonction linéaire.\nc) $4$ centaines d'euros de frais fixes par jour (emplacement, camion), payés même sans rien vendre ; puis $1$ centaine d'euros par dizaine de repas, soit $10$ € par repas.\nd) Les droites se croisent en $(4 ; 8)$ : pour $40$ repas, recette et coûts valent $800$ €.\ne) $B(x) = 2x - (x + 4) = x - 4$.\nf) Oui : $B$ est affine, avec $a = 1$ et $b = -4$. Le bénéfice est négatif avant $40$ repas, positif après.\n⭐ Le prix de vente se lit aussi : $R(x) = 2x$, soit $2$ centaines d'euros par dizaine de repas, $20$ € le repas.\n⚠️ Attention aux unités : $x = 4$, ce sont $40$ repas ; $8$ en ordonnée, ce sont $800$ €.",
           schema: repere([-1, 7, -1, 13], [{ q: [0, 2, 0] }, { q: [0, 1, 4], couleur: ORANGE }, { pts: [[0, 4], [1, 4], [1, 5]], couleur: ORANGE }], [
             { x: 4, y: 8, label: "40 repas" },
             { x: 0, y: 4, label: "" },
@@ -343,66 +343,67 @@ export const exercicesAutoDroitesPremiere: FicheExercicesData = {
           reponses: [
             { question: "a) R(x)", attendu: "2x" },
             { question: "a) C(x)", attendu: "x + 4" },
-            { question: "a) linéaire", attendu: "R" },
-            { question: "c)", attendu: "40 repas" },
-            { question: "d) B(x)", attendu: "x - 4" },
-            { question: "d) affine ?", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: "R" },
+            { question: "d)", attendu: "40 repas" },
+            { question: "e)", attendu: "x - 4" },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           micros: ["auto_fct_lineaire_affine", "auto_fct_lire_equation_reduite"],
         },
         {
           titre: "La montée des eaux",
           enonce:
-            "Dans ce modèle, le niveau moyen de la mer dans un port vaut $0$ cm en 1990 (niveau de référence) et $6$ cm en 2020 ; on suppose une montée affine.\na) Calculer le coefficient directeur, en cm par an, puis en cm par décennie.\nb) Donner l'équation réduite, avec $x$ en décennies depuis 1990.\nc) Comment tracer la droite ?\nd) Si la tendance continuait, en quelle année le niveau atteindrait-il $10$ cm ?",
+            "Dans ce modèle, le niveau moyen de la mer dans un port vaut $0$ cm en 1990 (niveau de référence) et $6$ cm en 2020 ; on suppose une montée affine.\na) Calculer le coefficient directeur, en cm par an.\nb) Convertir ce coefficient directeur en cm par décennie.\nc) Donner l'équation réduite, avec $x$ en décennies depuis 1990.\nd) Comment tracer la droite ?\ne) Si la tendance continuait, en quelle année le niveau atteindrait-il $10$ cm ?",
           correction:
-            "a) $a = \\dfrac{6 - 0}{2020 - 1990} = \\dfrac{6}{30} = 0{,}2$ cm par an, soit $0{,}2 \\times 10 = 2$ cm par décennie.\nb) En décennies, $a = 2$ ; en 1990 ($x = 0$), le niveau vaut $0$, donc $b = 0$. L'équation est $y = 2x$ : une fonction linéaire.\nc) On part de l'origine ; on avance d'une décennie et on monte de $2$ cm.\nd) $2x = 10$ donne $x = 5$ : cinq décennies après 1990, en 2040.\n⚠️ Le coefficient directeur dépend de l'unité choisie en abscisse : $0{,}2$ par an, c'est $2$ par décennie.\n⭐ Un modèle affine suppose une montée régulière ; si elle s'accélère, la droite sous-estime l'avenir.",
+            "a) $a = \\dfrac{6 - 0}{2020 - 1990} = \\dfrac{6}{30} = 0{,}2$ cm par an.\nb) Une décennie dure $10$ ans : $0{,}2 \\times 10 = 2$ cm par décennie.\nc) En décennies, $a = 2$ ; en 1990 ($x = 0$), le niveau vaut $0$, donc $b = 0$. L'équation est $y = 2x$ : une fonction linéaire.\nd) On part de l'origine ; on avance d'une décennie et on monte de $2$ cm.\ne) $2x = 10$ donne $x = 5$ : cinq décennies après 1990, en 2040.\n⚠️ Le coefficient directeur dépend de l'unité choisie en abscisse : $0{,}2$ par an, c'est $2$ par décennie.\n⭐ Un modèle affine suppose une montée régulière ; si elle s'accélère, la droite sous-estime l'avenir.",
           schema: repere([-1, 7, -1, 14], [{ q: [0, 2, 0] }, { pts: [[0, 0], [1, 0], [1, 2]], couleur: ORANGE }], [
             { x: 3, y: 6, label: "" },
             { x: 5, y: 10, label: "2040" },
           ], undefined, true),
           reponses: [
-            { question: "a) par an", attendu: "0,2" },
-            { question: "a) par décennie", attendu: "2" },
-            { question: "b)", attendu: "y = 2x" },
-            { question: "d)", attendu: ["2040", "en 2040"] },
+            { question: "a)", attendu: "0,2" },
+            { question: "b)", attendu: "2" },
+            { question: "c)", attendu: "y = 2x" },
+            { question: "e)", attendu: ["2040", "en 2040"] },
           ],
           micros: ["auto_fct_coefficient_directeur", "auto_fct_lire_equation_reduite", "auto_fct_tracer_droite"],
         },
         {
           titre: "La croissance d'un plant de maïs",
           enonce:
-            "Un agriculteur mesure un plant de maïs : $20$ cm au jour $10$, $50$ cm au jour $20$, $90$ cm au jour $30$ (chiffres d'un modèle).\na) Calculer la vitesse de croissance entre les jours $10$ et $20$, puis entre les jours $20$ et $30$.\nb) La hauteur est-elle une fonction affine du temps ?\nc) Un modèle affine construit sur les jours $10$ et $20$ prévoirait quelle hauteur au jour $30$ ?",
+            "Un agriculteur mesure un plant de maïs : $20$ cm au jour $10$, $50$ cm au jour $20$, $90$ cm au jour $30$ (chiffres d'un modèle).\na) Calculer la vitesse de croissance entre les jours $10$ et $20$.\nb) Calculer la vitesse de croissance entre les jours $20$ et $30$.\nc) La hauteur est-elle une fonction affine du temps ?\nd) Un modèle affine construit sur les jours $10$ et $20$ prévoirait quelle hauteur au jour $30$ ?",
           correction:
-            "a) Entre les jours $10$ et $20$ : $\\dfrac{50 - 20}{20 - 10} = \\dfrac{30}{10} = 3$ cm par jour.\nEntre les jours $20$ et $30$ : $\\dfrac{90 - 50}{30 - 20} = \\dfrac{40}{10} = 4$ cm par jour.\nb) Les deux coefficients directeurs sont différents : les trois points ne sont pas alignés, la hauteur n'est pas une fonction affine du temps. La croissance accélère.\nc) Le modèle affine ajoute $3$ cm par jour : $50 + 3 \\times 10 = 80$ cm, au lieu des $90$ cm mesurés.\n⚠️ Deux points donnent toujours une droite : c'est le troisième qui dit si le modèle affine tient.\n⭐ Sur le dessin (une unité $= 10$ jours en abscisse, $10$ cm en ordonnée), la ligne bleue se redresse et quitte la droite orange.",
+            "a) Entre les jours $10$ et $20$ : $\\dfrac{50 - 20}{20 - 10} = \\dfrac{30}{10} = 3$ cm par jour.\nb) Entre les jours $20$ et $30$ : $\\dfrac{90 - 50}{30 - 20} = \\dfrac{40}{10} = 4$ cm par jour.\nc) Les deux coefficients directeurs sont différents : les trois points ne sont pas alignés, la hauteur n'est pas une fonction affine du temps. La croissance accélère.\nd) Le modèle affine ajoute $3$ cm par jour : $50 + 3 \\times 10 = 80$ cm, au lieu des $90$ cm mesurés.\n⚠️ Deux points donnent toujours une droite : c'est le troisième qui dit si le modèle affine tient.\n⭐ Sur le dessin (une unité $= 10$ jours en abscisse, $10$ cm en ordonnée), la ligne bleue se redresse et quitte la droite orange.",
           schema: repere([-1, 4, -2, 11], [{ pts: [[1, 2], [2, 5], [3, 9]] }, { q: [0, 3, -1], couleur: ORANGE }], [
             { x: 3, y: 9, label: "90 cm" },
             { x: 3, y: 8, label: "" },
           ], undefined, true),
           reponses: [
-            { question: "a) jours 10-20 ; jours 20-30", attendu: "3 ; 4", ordre: true },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "80 cm" },
+            { question: "a)", attendu: "3" },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "80 cm" },
           ],
           micros: ["auto_fct_coefficient_directeur", "auto_fct_lineaire_affine"],
         },
         {
           titre: "La carte de réduction",
           enonce:
-            "Une carte de réduction de train coûte $40$ € par an, et chaque trajet coûte alors $10$ €. Sans carte, un trajet coûte $15$ € (chiffres d'un modèle).\na) Exprimer le coût annuel $A(x)$ avec la carte et $S(x)$ sans carte, pour $x$ trajets. Laquelle de ces fonctions est linéaire ?\nb) En dizaines d'euros, donner pour chaque droite l'ordonnée à l'origine et le coefficient directeur.\nc) La droite de $A$ passe par $(2 ; 60)$ et $(6 ; 100)$, en euros. Retrouver son coefficient directeur à partir de ces deux points.\nd) À partir de combien de trajets la carte est-elle rentable ?",
+            "Une carte de réduction de train coûte $40$ € par an, et chaque trajet coûte alors $10$ €. Sans carte, un trajet coûte $15$ € (chiffres d'un modèle).\na) Exprimer le coût annuel $A(x)$ avec la carte, pour $x$ trajets.\nb) Exprimer le coût annuel $S(x)$ sans carte, pour $x$ trajets.\nc) Laquelle de ces deux fonctions est linéaire ?\nd) En dizaines d'euros, donner pour chaque droite l'ordonnée à l'origine et le coefficient directeur.\ne) La droite de $A$ passe par $(2 ; 60)$ et $(6 ; 100)$, en euros. Retrouver son coefficient directeur à partir de ces deux points.\nf) À partir de combien de trajets la carte est-elle rentable ?",
           correction:
-            "a) $A(x) = 10x + 40$ : $40$ € fixes et $10$ € par trajet. $S(x) = 15x$ : linéaire, le prix est proportionnel au nombre de trajets.\nb) En dizaines d'euros, la droite de $A$ coupe l'axe vertical en $4$ et monte de $1$ par trajet ; celle de $S$ part de l'origine et monte de $1{,}5$ par trajet.\nc) $\\dfrac{100 - 60}{6 - 2} = \\dfrac{40}{4} = 10$ € par trajet : c'est bien le prix d'un trajet avec la carte. ✔️ Et $10 \\times 2 + 40 = 60$.\nd) $10x + 40 = 15x$ donne $5x = 40$, donc $x = 8$ : pour $8$ trajets, les deux formules coûtent $120$ €. Au-delà de $8$ trajets, la droite de $A$ passe sous celle de $S$ : la carte est rentable.\n⚠️ Le point de croisement se lit en ABSCISSE : $8$ trajets, pas $12$ dizaines d'euros.\n⭐ Un coût fixe contre une économie à chaque usage : c'est le calcul de toute carte d'abonnement.",
+            "a) $A(x) = 10x + 40$ : $40$ € fixes et $10$ € par trajet.\nb) $S(x) = 15x$.\nc) $S$ est linéaire : le prix est proportionnel au nombre de trajets.\nd) En dizaines d'euros, la droite de $A$ coupe l'axe vertical en $4$ et monte de $1$ par trajet ; celle de $S$ part de l'origine et monte de $1{,}5$ par trajet.\ne) $\\dfrac{100 - 60}{6 - 2} = \\dfrac{40}{4} = 10$ € par trajet : c'est bien le prix d'un trajet avec la carte. ✔️ Et $10 \\times 2 + 40 = 60$.\nf) $10x + 40 = 15x$ donne $5x = 40$, donc $x = 8$ : pour $8$ trajets, les deux formules coûtent $120$ €. Au-delà de $8$ trajets, la droite de $A$ passe sous celle de $S$ : la carte est rentable.\n⚠️ Le point de croisement se lit en ABSCISSE : $8$ trajets, pas $12$ dizaines d'euros.\n⭐ Un coût fixe contre une économie à chaque usage : c'est le calcul de toute carte d'abonnement.",
           schema: repere([-1, 10, -1, 15], [{ q: [0, 1, 4] }, { q: [0, 1.5, 0], couleur: ORANGE }], [
             { x: 8, y: 12, label: "8 trajets" },
             { x: 0, y: 4, label: "" },
             { x: 0, y: 0, label: "" },
           ], undefined, true),
           reponses: [
-            { question: "a) A(x)", attendu: "10x + 40" },
-            { question: "a) S(x)", attendu: "15x" },
-            { question: "a) linéaire", attendu: "S" },
-            { question: "b) A : ordonnée à l'origine ; coefficient directeur", attendu: "4 ; 1", ordre: true },
-            { question: "b) S : ordonnée à l'origine ; coefficient directeur", attendu: "0 ; 1,5", ordre: true },
-            { question: "c)", attendu: "10" },
+            { question: "a)", attendu: "10x + 40" },
+            { question: "b)", attendu: "15x" },
+            { question: "c)", attendu: "S" },
+            { question: "d) A : ordonnée à l'origine ; coefficient directeur", attendu: "4 ; 1", ordre: true },
+            { question: "d) S : ordonnée à l'origine ; coefficient directeur", attendu: "0 ; 1,5", ordre: true },
+            { question: "e)", attendu: "10" },
           ],
           micros: ["auto_fct_lineaire_affine", "auto_fct_lire_equation_reduite", "auto_fct_coefficient_directeur"],
         },

@@ -143,14 +143,14 @@ export const exercicesQuadRacinesSignePremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "La courbe ci-dessous représente une fonction $f$ de degré $2$, et l'on sait que $f(0) = -4$.\na) Lire les racines de $f$.\nb) En déduire que $f(x) = a(x + 2)(x - 4)$, puis trouver $a$ grâce à $f(0) = -4$.",
+            "La courbe ci-dessous représente une fonction $f$ de degré $2$, et l'on sait que $f(0) = -4$.\na) Lire les racines de $f$.\nb) En déduire que $f(x) = a(x + 2)(x - 4)$.\nc) Trouver $a$ grâce à $f(0) = -4$.",
           figure: parabole([-3, 5, -5, 4], [{ q: [0.5, -1, -4] }], [{ x: -2, y: 0 }, { x: 4, y: 0 }]),
           reponses: [
             { question: "a)", attendu: "-2 ; 4" },
-            { question: "b) a", attendu: ["0,5","a = 0,5"] },
+            { question: "c)", attendu: ["0,5","a = 0,5"] },
           ],
           correction:
-            "a) La courbe coupe l'axe des abscisses en $-2$ et en $4$ : ce sont les racines.\nb) Racines $-2$ et $4$ : $f(x) = a(x - (-2))(x - 4) = a(x + 2)(x - 4)$.\n$f(0) = a \\times 2 \\times (-4) = -8a$. Or $f(0) = -4$ : $-8a = -4$, donc $a = 0{,}5$.\n$f(x) = 0{,}5(x + 2)(x - 4)$.\n✔️ $a = 0{,}5 > 0$ : la parabole est bien tournée vers le haut.\n⭐ Les racines donnent les facteurs ; UN autre point de la courbe donne $a$.",
+            "a) La courbe coupe l'axe des abscisses en $-2$ et en $4$ : ce sont les racines.\nb) Racines $-2$ et $4$ : $f(x) = a(x - (-2))(x - 4) = a(x + 2)(x - 4)$.\nc) $f(0) = a \\times 2 \\times (-4) = -8a$. Or $f(0) = -4$ : $-8a = -4$, donc $a = 0{,}5$.\n$f(x) = 0{,}5(x + 2)(x - 4)$.\n✔️ $a = 0{,}5 > 0$ : la parabole est bien tournée vers le haut.\n⭐ Les racines donnent les facteurs ; UN autre point de la courbe donne $a$.",
           micros: ["quad_ecrire_factorisee", "quad_racines_factorisee"],
         },
       ],
@@ -188,15 +188,15 @@ export const exercicesQuadRacinesSignePremiere: FicheExercicesData = {
         {
           titre: "Le saut de la grenouille",
           enonce:
-            "Une grenouille saute d'une pierre posée au niveau de l'eau, et retombe $10$ dm plus loin. Sa trajectoire est une parabole de coefficient $a = -0{,}1$ ; $x$ et $h(x)$ sont en décimètres, et le saut part de $x = 0$.\na) Quelles sont les racines de $h$ ? Écrire $h(x)$ sous forme factorisée.\nb) Vérifier que $h(x) = -0{,}1x^2 + x$.\nc) Quelle hauteur la grenouille atteint-elle au milieu de son saut ?",
+            "Une grenouille saute d'une pierre posée au niveau de l'eau, et retombe $10$ dm plus loin. Sa trajectoire est une parabole de coefficient $a = -0{,}1$ ; $x$ et $h(x)$ sont en décimètres, et le saut part de $x = 0$.\na) Quelles sont les racines de $h$ ?\nb) Écrire $h(x)$ sous forme factorisée.\nc) Vérifier que $h(x) = -0{,}1x^2 + x$.\nd) Quelle hauteur la grenouille atteint-elle au milieu de son saut ?",
           figure: parabole([-1, 11, -1, 4], [{ q: [-0.1, 1, 0] }], [], { grand: true }),
           reponses: [
-            { question: "a) racines", attendu: "0 ; 10" },
-            { question: "a) forme factorisée", attendu: ["-0,1x(x-10)","-0,1(x-10)x","-0,1(x-0)(x-10)"], exact: true },
-            { question: "c)", attendu: ["2,5 dm","2,5","25 cm"] },
+            { question: "a)", attendu: "0 ; 10" },
+            { question: "b)", attendu: ["-0,1x(x-10)","-0,1(x-10)x","-0,1(x-0)(x-10)"], exact: true },
+            { question: "d)", attendu: ["2,5 dm","2,5","25 cm"] },
           ],
           correction:
-            "a) Au départ et à l'arrivée, la hauteur est nulle : les racines sont $0$ et $10$.\n$h(x) = -0{,}1(x - 0)(x - 10) = -0{,}1x(x - 10)$.\nb) On développe : $-0{,}1x(x - 10) = -0{,}1x^2 + 0{,}1 \\times 10x = -0{,}1x^2 + x$ ✔️.\nc) Le milieu du saut est en $x = 5$ : $h(5) = -0{,}1 \\times 5 \\times (-5) = 2{,}5$ dm, soit $25$ cm.\n⚠️ Le facteur $x$ vient de la racine $0$ : $(x - 0) = x$. On ne l'oublie pas.",
+            "a) Au départ et à l'arrivée, la hauteur est nulle : les racines sont $0$ et $10$.\nb) $h(x) = -0{,}1(x - 0)(x - 10) = -0{,}1x(x - 10)$.\nc) On développe : $-0{,}1x(x - 10) = -0{,}1x^2 + 0{,}1 \\times 10x = -0{,}1x^2 + x$ ✔️.\nd) Le milieu du saut est en $x = 5$ : $h(5) = -0{,}1 \\times 5 \\times (-5) = 2{,}5$ dm, soit $25$ cm.\n⚠️ Le facteur $x$ vient de la racine $0$ : $(x - 0) = x$. On ne l'oublie pas.",
           micros: ["quad_ecrire_factorisee", "quad_verifier_developpee", "quad_racines_factorisee"],
         },
         {
@@ -242,12 +242,12 @@ export const exercicesQuadRacinesSignePremiere: FicheExercicesData = {
         {
           titre: "Le potager",
           enonce:
-            "Un jardinier entoure un potager rectangulaire de $24$ m de bordure en bois. Un côté mesure $x$ m ($0 \\leqslant x \\leqslant 12$), l'autre $12 - x$ m, et l'aire est $A(x) = x(12 - x)$. Il veut une aire d'au moins $20$ m².\na) Montrer que $A(x) - 20 = -(x - 2)(x - 10)$.\nb) Dresser le tableau de signes de $A(x) - 20$ sur $[0 ; 12]$.\nc) Résoudre $A(x) \\geqslant 20$ et conclure.",
+            "Un jardinier entoure un potager rectangulaire de $24$ m de bordure en bois. Un côté mesure $x$ m ($0 \\leqslant x \\leqslant 12$), l'autre $12 - x$ m, et l'aire est $A(x) = x(12 - x)$. Il veut une aire d'au moins $20$ m².\na) Montrer que $A(x) - 20 = -(x - 2)(x - 10)$.\nb) Dresser le tableau de signes de $A(x) - 20$ sur $[0 ; 12]$.\nc) Résoudre $A(x) \\geqslant 20$.\nd) Conclure pour le jardinier par une phrase.",
           reponses: [
             { question: "c)", attendu: ["[2 ; 10]","x ∈ [2 ; 10]"] },
           ],
           correction:
-            "a) $A(x) - 20 = 12x - x^2 - 20 = -x^2 + 12x - 20$. Et $-(x - 2)(x - 10) = -(x^2 - 12x + 20) = -x^2 + 12x - 20$ ✔️.\nb) Les facteurs $-1$, $x - 2$ et $x - 10$ donnent : négatif sur $[0 ; 2[$, positif sur $]2 ; 10[$, négatif sur $]10 ; 12]$, et nul en $2$ et en $10$.\nc) $A(x) \\geqslant 20$ équivaut à $A(x) - 20 \\geqslant 0$, soit $x \\in [2 ; 10]$ : les racines sont INCLUSES, car l'inégalité est large.\nLe côté doit mesurer entre $2$ m et $10$ m.\n⭐ Pour comparer $A(x)$ à $20$, on étudie le signe de la DIFFÉRENCE $A(x) - 20$.",
+            "a) $A(x) - 20 = 12x - x^2 - 20 = -x^2 + 12x - 20$. Et $-(x - 2)(x - 10) = -(x^2 - 12x + 20) = -x^2 + 12x - 20$ ✔️.\nb) Les facteurs $-1$, $x - 2$ et $x - 10$ donnent : négatif sur $[0 ; 2[$, positif sur $]2 ; 10[$, négatif sur $]10 ; 12]$, et nul en $2$ et en $10$.\nc) $A(x) \\geqslant 20$ équivaut à $A(x) - 20 \\geqslant 0$, soit $x \\in [2 ; 10]$ : les racines sont INCLUSES, car l'inégalité est large.\nd) Le côté doit mesurer entre $2$ m et $10$ m.\n⭐ Pour comparer $A(x)$ à $20$, on étudie le signe de la DIFFÉRENCE $A(x) - 20$.",
           schema: ecranSeulement(
             tableauSignes(["0", "2", "10", "12"], [
               ["$-1$", ["-", "-", "-"], ["", ""]],
@@ -275,14 +275,14 @@ export const exercicesQuadRacinesSignePremiere: FicheExercicesData = {
         {
           titre: "La trésorerie d'une jeune entreprise",
           enonce:
-            "La trésorerie d'une jeune entreprise, en milliers d'euros, $t$ mois après sa création, est modélisée par $S(t) = 0{,}5(t - 1)(t - 7)$, pour $t$ entre $0$ et $9$.\na) Lire sur la courbe les mois où la trésorerie est nulle, puis le retrouver par le calcul.\nb) Dresser le tableau de signes de $S(t)$ sur $[0 ; 9]$.\nc) Pendant combien de mois la trésorerie est-elle négative ?",
+            "La trésorerie d'une jeune entreprise, en milliers d'euros, $t$ mois après sa création, est modélisée par $S(t) = 0{,}5(t - 1)(t - 7)$, pour $t$ entre $0$ et $9$.\na) Lire sur la courbe les mois où la trésorerie est nulle.\nb) Retrouver ces mois par le calcul.\nc) Dresser le tableau de signes de $S(t)$ sur $[0 ; 9]$.\nd) Pendant combien de mois la trésorerie est-elle négative ?",
           figure: parabole([-1, 9, -5, 9], [{ q: [0.5, -4, 3.5] }], [], { grand: true }),
           reponses: [
             { question: "a)", attendu: "1 ; 7" },
-            { question: "c)", attendu: "6" },
+            { question: "d)", attendu: "6" },
           ],
           correction:
-            "a) La courbe coupe l'axe en $1$ et en $7$. Par le calcul : $S(t) = 0$ pour $t - 1 = 0$ ou $t - 7 = 0$, soit $t = 1$ ou $t = 7$.\nb) $0{,}5 > 0$ : $S(t)$ est positif sur $[0 ; 1[$, négatif sur $]1 ; 7[$, positif sur $]7 ; 9]$.\nc) La trésorerie est négative pendant $7 - 1 = 6$ mois : l'entreprise doit emprunter pour tenir jusqu'au septième mois.\n⭐ La courbe et le tableau disent la même chose : SOUS l'axe, c'est le « − » du tableau.",
+            "a) La courbe coupe l'axe en $1$ et en $7$.\nb) $S(t) = 0$ pour $t - 1 = 0$ ou $t - 7 = 0$, soit $t = 1$ ou $t = 7$.\nc) $0{,}5 > 0$ : $S(t)$ est positif sur $[0 ; 1[$, négatif sur $]1 ; 7[$, positif sur $]7 ; 9]$.\nd) La trésorerie est négative pendant $7 - 1 = 6$ mois : l'entreprise doit emprunter pour tenir jusqu'au septième mois.\n⭐ La courbe et le tableau disent la même chose : SOUS l'axe, c'est le « − » du tableau.",
           schema: ecranSeulement(
             tableauSignes(
               ["0", "1", "7", "9"],
@@ -323,15 +323,15 @@ export const exercicesQuadRacinesSignePremiere: FicheExercicesData = {
         {
           titre: "Le lob au football",
           enonce:
-            "Un joueur tente un lob. La hauteur du ballon, en mètres, est $h(x) = -0{,}05x(x - 20)$, où $x$ est la distance horizontale parcourue depuis la frappe, en mètres.\na) Où le ballon retombe-t-il ?\nb) Vérifier que $h(x) = -0{,}05x^2 + x$.\nc) Vérifier que $h(x) - 1{,}8 = -0{,}05(x - 2)(x - 18)$.\nd) Dresser le tableau de signes de $h(x) - 1{,}8$ sur $[0 ; 20]$. Sur quelle distance le ballon est-il à plus de $1{,}8$ m du sol ?\ne) Un défenseur placé à $3$ m du tireur touche le ballon jusqu'à $1{,}8$ m de haut. Peut-il l'intercepter ?",
+            "Un joueur tente un lob. La hauteur du ballon, en mètres, est $h(x) = -0{,}05x(x - 20)$, où $x$ est la distance horizontale parcourue depuis la frappe, en mètres.\na) Où le ballon retombe-t-il ?\nb) Vérifier que $h(x) = -0{,}05x^2 + x$.\nc) Vérifier que $h(x) - 1{,}8 = -0{,}05(x - 2)(x - 18)$.\nd) Dresser le tableau de signes de $h(x) - 1{,}8$ sur $[0 ; 20]$.\ne) Sur quelle distance le ballon est-il à plus de $1{,}8$ m du sol ?\nf) Un défenseur placé à $3$ m du tireur touche le ballon jusqu'à $1{,}8$ m de haut. Peut-il l'intercepter ?",
           reponses: [
             { question: "a)", attendu: ["20 m","20"] },
-            { question: "d) intervalle", attendu: ["]2 ; 18[","x ∈ ]2 ; 18["] },
-            { question: "d) distance", attendu: ["16 m","16"] },
-            { question: "e)", attendu: ["non","faux"] },
+            { question: "d) positif sur", attendu: ["]2 ; 18[","x ∈ ]2 ; 18["] },
+            { question: "e)", attendu: ["16 m","16"] },
+            { question: "f)", attendu: ["non","faux"] },
           ],
           correction:
-            "a) $h(x) = 0$ pour $x = 0$ (la frappe) ou $x = 20$ : le ballon retombe à $20$ m.\nb) $-0{,}05x(x - 20) = -0{,}05x^2 + 0{,}05 \\times 20x = -0{,}05x^2 + x$ ✔️.\nc) $-0{,}05(x - 2)(x - 18) = -0{,}05(x^2 - 20x + 36) = -0{,}05x^2 + x - 1{,}8$, et c'est bien $h(x) - 1{,}8$ ✔️.\nd) Le coefficient $-0{,}05$ est négatif : $h(x) - 1{,}8$ est positif ENTRE les racines $2$ et $18$.\nLe ballon est à plus de $1{,}8$ m pour $x \\in \\, ]2 ; 18[$ : sur $16$ m.\ne) $3$ est dans $]2 ; 18[$ : là, le ballon passe au-dessus de $1{,}8$ m. Le défenseur ne peut pas l'intercepter.\n✔️ $h(3) = -0{,}05 \\times 3 \\times (-17) = 2{,}55$ m.",
+            "a) $h(x) = 0$ pour $x = 0$ (la frappe) ou $x = 20$ : le ballon retombe à $20$ m.\nb) $-0{,}05x(x - 20) = -0{,}05x^2 + 0{,}05 \\times 20x = -0{,}05x^2 + x$ ✔️.\nc) $-0{,}05(x - 2)(x - 18) = -0{,}05(x^2 - 20x + 36) = -0{,}05x^2 + x - 1{,}8$, et c'est bien $h(x) - 1{,}8$ ✔️.\nd) Le coefficient $-0{,}05$ est négatif : $h(x) - 1{,}8$ est positif ENTRE les racines $2$ et $18$.\ne) Le ballon est à plus de $1{,}8$ m pour $x \\in \\, ]2 ; 18[$ : sur $18 - 2 = 16$ m.\nf) $3$ est dans $]2 ; 18[$ : là, le ballon passe au-dessus de $1{,}8$ m. Le défenseur ne peut pas l'intercepter.\n✔️ $h(3) = -0{,}05 \\times 3 \\times (-17) = 2{,}55$ m.",
           schema: tableauSignes(["0", "2", "18", "20"], [
             ["$-0{,}05$", ["-", "-", "-"], ["", ""]],
             ["$x - 2$", ["-", "+", "+"], ["0", ""]],
@@ -343,15 +343,15 @@ export const exercicesQuadRacinesSignePremiere: FicheExercicesData = {
         {
           titre: "Les paniers de la ferme bio",
           enonce:
-            "Une ferme maraîchère bio vend $x$ centaines de paniers de légumes par an ($0 \\leqslant x \\leqslant 12$). Son bénéfice, en milliers d'euros, est $B(x) = -0{,}5x^2 + 7x - 20$.\na) Vérifier que $B(x) = -0{,}5(x - 4)(x - 10)$.\nb) Donner les racines de $B$, et les repérer sur la courbe.\nc) Dresser le tableau de signes de $B(x)$ sur $[0 ; 12]$, puis résoudre $B(x) > 0$.\nd) Calculer $B(7)$ et interpréter.",
+            "Une ferme maraîchère bio vend $x$ centaines de paniers de légumes par an ($0 \\leqslant x \\leqslant 12$). Son bénéfice, en milliers d'euros, est $B(x) = -0{,}5x^2 + 7x - 20$.\na) Vérifier que $B(x) = -0{,}5(x - 4)(x - 10)$.\nb) Donner les racines de $B$.\nc) Repérer ces racines sur la courbe.\nd) Dresser le tableau de signes de $B(x)$ sur $[0 ; 12]$.\ne) Résoudre $B(x) > 0$.\nf) Calculer $B(7)$.\ng) Interpréter ce résultat.",
           figure: parabole([-1, 12, -4, 6], [{ q: [-0.5, 7, -20] }], [{ x: 4, y: 0 }, { x: 10, y: 0 }], { grand: true }),
           reponses: [
             { question: "b)", attendu: "4 ; 10" },
-            { question: "c)", attendu: ["]4 ; 10[","x ∈ ]4 ; 10["] },
-            { question: "d)", attendu: "4,5" },
+            { question: "e)", attendu: ["]4 ; 10[","x ∈ ]4 ; 10["] },
+            { question: "f)", attendu: "4,5" },
           ],
           correction:
-            "a) $(x - 4)(x - 10) = x^2 - 10x - 4x + 40 = x^2 - 14x + 40$, et $-0{,}5(x^2 - 14x + 40) = -0{,}5x^2 + 7x - 20$ ✔️.\nb) Les racines sont $4$ et $10$ : les deux points où la courbe coupe l'axe.\nc) Le coefficient $-0{,}5$ est négatif : $B(x)$ est négatif sur $[0 ; 4[$, positif sur $]4 ; 10[$, négatif sur $]10 ; 12]$.\n$B(x) > 0$ pour $x \\in \\, ]4 ; 10[$ : la ferme est bénéficiaire entre $400$ et $1\\,000$ paniers.\nd) $B(7) = -0{,}5 \\times 3 \\times (-3) = 4{,}5$ : pour $700$ paniers, le bénéfice est de $4\\,500$ €. C'est le sommet, au milieu des racines.\n⚠️ Le tableau de signes se fait sur la forme FACTORISÉE : sur $-0{,}5x^2 + 7x - 20$, on ne lit rien.",
+            "a) $(x - 4)(x - 10) = x^2 - 10x - 4x + 40 = x^2 - 14x + 40$, et $-0{,}5(x^2 - 14x + 40) = -0{,}5x^2 + 7x - 20$ ✔️.\nb) Les racines sont $4$ et $10$.\nc) Ce sont les deux points où la courbe coupe l'axe des abscisses.\nd) Le coefficient $-0{,}5$ est négatif : $B(x)$ est négatif sur $[0 ; 4[$, positif sur $]4 ; 10[$, négatif sur $]10 ; 12]$.\ne) $B(x) > 0$ pour $x \\in \\, ]4 ; 10[$ : la ferme est bénéficiaire entre $400$ et $1\\,000$ paniers.\nf) $B(7) = -0{,}5 \\times 3 \\times (-3) = 4{,}5$.\ng) Pour $700$ paniers, le bénéfice est de $4\\,500$ €. C'est le sommet, au milieu des racines.\n⚠️ Le tableau de signes se fait sur la forme FACTORISÉE : sur $-0{,}5x^2 + 7x - 20$, on ne lit rien.",
           schema: ecranSeulement(
             tableauSignes(["0", "4", "10", "12"], [
               ["$-0{,}5$", ["-", "-", "-"], ["", ""]],
@@ -365,14 +365,14 @@ export const exercicesQuadRacinesSignePremiere: FicheExercicesData = {
         {
           titre: "La crue",
           enonce:
-            "Pendant une crue, on mesure chaque jour l'écart $d(t)$ entre le niveau d'une rivière et sa cote d'alerte, en mètres ($d(t) > 0$ : la rivière est au-dessus de la cote). Elle franchit la cote d'alerte aux jours $2$ et $8$, et au jour $0$, elle est $1{,}6$ m en dessous.\na) On modélise $d$ par une fonction de degré $2$. Justifier que $d(t) = a(t - 2)(t - 8)$, puis trouver $a$.\nb) Vérifier que $d(t) = -0{,}1t^2 + t - 1{,}6$.\nc) Dresser le tableau de signes de $d(t)$ sur $[0 ; 10]$. Pendant combien de jours la rivière est-elle au-dessus de la cote d'alerte ?\nd) De combien la dépasse-t-elle au plus fort de la crue ?",
+            "Pendant une crue, on mesure chaque jour l'écart $d(t)$ entre le niveau d'une rivière et sa cote d'alerte, en mètres ($d(t) > 0$ : la rivière est au-dessus de la cote). Elle franchit la cote d'alerte aux jours $2$ et $8$, et au jour $0$, elle est $1{,}6$ m en dessous.\na) On modélise $d$ par une fonction de degré $2$. Justifier que $d(t) = a(t - 2)(t - 8)$.\nb) Trouver $a$.\nc) Vérifier que $d(t) = -0{,}1t^2 + t - 1{,}6$.\nd) Dresser le tableau de signes de $d(t)$ sur $[0 ; 10]$.\ne) Pendant combien de jours la rivière est-elle au-dessus de la cote d'alerte ?\nf) De combien la dépasse-t-elle au plus fort de la crue ?",
           reponses: [
-            { question: "a)", attendu: ["-0,1","a = -0,1"] },
-            { question: "c)", attendu: "6" },
-            { question: "d)", attendu: ["0,9 m","0,9"] },
+            { question: "b)", attendu: ["-0,1","a = -0,1"] },
+            { question: "e)", attendu: "6" },
+            { question: "f)", attendu: ["0,9 m","0,9"] },
           ],
           correction:
-            "a) $d$ s'annule en $2$ et en $8$ : ce sont ses racines, donc $d(t) = a(t - 2)(t - 8)$.\n$d(0) = a \\times (-2) \\times (-8) = 16a$. Or $d(0) = -1{,}6$ : $16a = -1{,}6$, donc $a = -0{,}1$.\nb) $-0{,}1(t - 2)(t - 8) = -0{,}1(t^2 - 10t + 16) = -0{,}1t^2 + t - 1{,}6$ ✔️.\nc) $a = -0{,}1 < 0$ : $d(t)$ est négatif sur $[0 ; 2[$, positif sur $]2 ; 8[$, négatif sur $]8 ; 10]$.\nLa rivière est au-dessus de la cote d'alerte entre le jour $2$ et le jour $8$ : pendant $6$ jours.\nd) Le plus fort de la crue est au milieu des racines, au jour $5$ : $d(5) = -0{,}1 \\times 3 \\times (-3) = 0{,}9$ m au-dessus de la cote.\n⭐ Connaître ces dates, c'est ce qui permet à une commune d'organiser l'évacuation, puis le retour.",
+            "a) $d$ s'annule en $2$ et en $8$ : ce sont ses racines, donc $d(t) = a(t - 2)(t - 8)$.\nb) $d(0) = a \\times (-2) \\times (-8) = 16a$. Or $d(0) = -1{,}6$ : $16a = -1{,}6$, donc $a = -0{,}1$.\nc) $-0{,}1(t - 2)(t - 8) = -0{,}1(t^2 - 10t + 16) = -0{,}1t^2 + t - 1{,}6$ ✔️.\nd) $a = -0{,}1 < 0$ : $d(t)$ est négatif sur $[0 ; 2[$, positif sur $]2 ; 8[$, négatif sur $]8 ; 10]$.\ne) La rivière est au-dessus de la cote d'alerte entre le jour $2$ et le jour $8$ : pendant $6$ jours.\nf) Le plus fort de la crue est au milieu des racines, au jour $5$ : $d(5) = -0{,}1 \\times 3 \\times (-3) = 0{,}9$ m au-dessus de la cote.\n⭐ Connaître ces dates, c'est ce qui permet à une commune d'organiser l'évacuation, puis le retour.",
           schema: tableauSignes(
             ["0", "2", "8", "10"],
             [
@@ -388,14 +388,14 @@ export const exercicesQuadRacinesSignePremiere: FicheExercicesData = {
         {
           titre: "Le club de sport",
           enonce:
-            "Un club de sport compte $x$ centaines d'abonnés ($0 \\leqslant x \\leqslant 12$). Sa recette annuelle est $R(x) = -x^2 + 14x$ et ses coûts sont $C(x) = 3x + 18$, en milliers d'euros. Le dessin montre $R$ (en bleu) et $C$ (en orange), en dizaines de milliers d'euros.\na) Montrer que le bénéfice $B(x) = R(x) - C(x)$ vaut $-x^2 + 11x - 18$, puis que $B(x) = -(x - 2)(x - 9)$.\nb) Pour quels nombres d'abonnés le bénéfice est-il nul ? Où le voit-on sur le dessin ?\nc) Dresser le tableau de signes de $B(x)$, et dire pour quels effectifs le club est bénéficiaire.",
+            "Un club de sport compte $x$ centaines d'abonnés ($0 \\leqslant x \\leqslant 12$). Sa recette annuelle est $R(x) = -x^2 + 14x$ et ses coûts sont $C(x) = 3x + 18$, en milliers d'euros. Le dessin montre $R$ (en bleu) et $C$ (en orange), en dizaines de milliers d'euros.\na) Montrer que le bénéfice $B(x) = R(x) - C(x)$ vaut $-x^2 + 11x - 18$.\nb) Montrer que $B(x) = -(x - 2)(x - 9)$.\nc) Pour quels nombres d'abonnés le bénéfice est-il nul ?\nd) Où voit-on ces valeurs sur le dessin ?\ne) Dresser le tableau de signes de $B(x)$.\nf) Pour quels effectifs le club est-il bénéficiaire ?",
           figure: parabole([-1, 12, -1, 6], [{ q: [-0.1, 1.4, 0] }, { q: [0, 0.3, 1.8], couleur: ORANGE }], [{ x: 2, y: 2.4 }, { x: 9, y: 4.5 }], { grand: true }),
           reponses: [
-            { question: "b)", attendu: "2 ; 9" },
-            { question: "c)", attendu: ["]2 ; 9[","x ∈ ]2 ; 9["] },
+            { question: "c)", attendu: "2 ; 9" },
+            { question: "f)", attendu: ["]2 ; 9[","x ∈ ]2 ; 9["] },
           ],
           correction:
-            "a) $B(x) = -x^2 + 14x - 3x - 18 = -x^2 + 11x - 18$.\nEt $-(x - 2)(x - 9) = -(x^2 - 11x + 18) = -x^2 + 11x - 18$ ✔️.\nb) $B(x) = 0$ pour $x = 2$ ou $x = 9$ : pour $200$ et $900$ abonnés, la recette couvre juste les coûts.\nSur le dessin, ce sont les deux points où la courbe bleue croise la droite orange.\nc) $-(x - 2)(x - 9)$ est négatif sur $[0 ; 2[$, positif sur $]2 ; 9[$, négatif sur $]9 ; 12]$.\nLe club est bénéficiaire entre $200$ et $900$ abonnés, là où la courbe de la recette passe AU-DESSUS de la droite des coûts.\n⚠️ $R(x) - C(x)$ : on soustrait TOUT le coût, $-(3x + 18) = -3x - 18$.",
+            "a) $B(x) = -x^2 + 14x - 3x - 18 = -x^2 + 11x - 18$.\nb) $-(x - 2)(x - 9) = -(x^2 - 11x + 18) = -x^2 + 11x - 18$ ✔️.\nc) $B(x) = 0$ pour $x = 2$ ou $x = 9$ : pour $200$ et $900$ abonnés, la recette couvre juste les coûts.\nd) Sur le dessin, ce sont les deux points où la courbe bleue croise la droite orange.\ne) $-(x - 2)(x - 9)$ est négatif sur $[0 ; 2[$, positif sur $]2 ; 9[$, négatif sur $]9 ; 12]$.\nf) Le club est bénéficiaire entre $200$ et $900$ abonnés, là où la courbe de la recette passe AU-DESSUS de la droite des coûts.\n⚠️ $R(x) - C(x)$ : on soustrait TOUT le coût, $-(3x + 18) = -3x - 18$.",
           schema: ecranSeulement(
             tableauSignes(["0", "2", "9", "12"], [
               ["$-1$", ["-", "-", "-"], ["", ""]],

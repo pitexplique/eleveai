@@ -129,11 +129,12 @@ export const exercicesLoiBinomialeTerminale: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On répète trois fois, de façon indépendante, une épreuve de Bernoulli de paramètre $p = 0{,}2$ (succès $S$, échec $E$). $X$ compte les succès.\na) Combien de chemins de l'arbre contiennent exactement deux succès ?\nb) Quelle est la probabilité de chacun de ces chemins ?\nc) En déduire $P(X = 2)$, puis $P(X = 0)$.",
+            "On répète trois fois, de façon indépendante, une épreuve de Bernoulli de paramètre $p = 0{,}2$ (succès $S$, échec $E$). $X$ compte les succès.\na) Combien de chemins de l'arbre contiennent exactement deux succès ?\nb) Quelle est la probabilité de chacun de ces chemins ?\nc) En déduire $P(X = 2)$.\nd) Calculer $P(X = 0)$.",
           reponses: [
             { question: "a)", attendu: "3" },
             { question: "b)", attendu: "0.032" },
-            { question: "c)", attendu: "0.096 ; 0.512", ordre: true },
+            { question: "c)", attendu: "0.096" },
+            { question: "d)", attendu: "0.512" },
           ],
           figure: arbre3([
             {
@@ -154,7 +155,7 @@ export const exercicesLoiBinomialeTerminale: FicheExercicesData = {
             },
           ]),
           correction:
-            "a) Deux succès et un échec : l'échec est au 1er, au 2e ou au 3e rang. Ce sont les chemins $SSE$, $SES$ et $ESS$ : il y en a $3$.\nb) Les épreuves sont indépendantes : on multiplie le long du chemin. Chacun porte deux fois $0{,}2$ et une fois $0{,}8$, dans un ordre différent.\nSa probabilité vaut $0{,}2^2 \\times 0{,}8 = 0{,}032$.\nc) $P(X = 2) = 3 \\times 0{,}032 = 0{,}096$.\n$X = 0$ correspond au seul chemin $EEE$ : $P(X = 0) = 0{,}8^3 = 0{,}512$.\n⚠️ Ne pas oublier le nombre de chemins : $0{,}032$ est la probabilité d'UN chemin, pas de l'événement $X = 2$.\n⭐ Sur le dessin : les feuilles $SSE$, $SES$, $ESS$ sont éparpillées dans l'arbre, mais leurs probabilités sont égales. Le $3$ est $\\binom{3}{2}$.",
+            "a) Deux succès et un échec : l'échec est au 1er, au 2e ou au 3e rang. Ce sont les chemins $SSE$, $SES$ et $ESS$ : il y en a $3$.\nb) Les épreuves sont indépendantes : on multiplie le long du chemin. Chacun porte deux fois $0{,}2$ et une fois $0{,}8$, dans un ordre différent.\nSa probabilité vaut $0{,}2^2 \\times 0{,}8 = 0{,}032$.\nc) $P(X = 2) = 3 \\times 0{,}032 = 0{,}096$.\nd) $X = 0$ correspond au seul chemin $EEE$ : $P(X = 0) = 0{,}8^3 = 0{,}512$.\n⚠️ Ne pas oublier le nombre de chemins : $0{,}032$ est la probabilité d'UN chemin, pas de l'événement $X = 2$.\n⭐ Sur le dessin : les feuilles $SSE$, $SES$, $ESS$ sont éparpillées dans l'arbre, mais leurs probabilités sont égales. Le $3$ est $\\binom{3}{2}$.",
           micros: ["binomiale_schema"],
         },
         {
@@ -188,14 +189,14 @@ export const exercicesLoiBinomialeTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "On lance $5$ fois une pièce équilibrée ; $X$ compte les piles. Le tableau donne le nombre de chemins de l'arbre qui mènent à $k$ piles.\na) Pourquoi tous les chemins ont-ils la même probabilité ? Laquelle ?\nb) Calculer $P(X = 3)$ et $P(X \\geqslant 4)$.",
+            "On lance $5$ fois une pièce équilibrée ; $X$ compte les piles. Le tableau donne le nombre de chemins de l'arbre qui mènent à $k$ piles.\na) Pourquoi tous les chemins ont-ils la même probabilité ?\nb) Quelle est la probabilité d'un chemin ?\nc) Calculer $P(X = 3)$ et $P(X \\geqslant 4)$.",
           reponses: [
-            { question: "a)", attendu: "1/32" },
-            { question: "b)", attendu: "10/32 ; 6/32", ordre: true },
+            { question: "b)", attendu: "1/32" },
+            { question: "c)", attendu: "10/32 ; 6/32", ordre: true },
           ],
           figure: tableau(["k", "0", "1", "2", "3", "4", "5"], ["chemins", "1", "5", "10", "10", "5", "1"]),
           correction:
-            "a) Chaque chemin est une suite de $5$ lancers indépendants. Pile et face ont la même probabilité $0{,}5$ : chaque chemin vaut $0{,}5^5 = \\dfrac{1}{32}$.\nb) $P(X = 3) = 10 \\times \\dfrac{1}{32} = \\dfrac{10}{32} = 0{,}3125$.\n$P(X \\geqslant 4) = P(X = 4) + P(X = 5) = \\dfrac{5 + 1}{32} = \\dfrac{6}{32} = 0{,}1875$.\n⚠️ Ce raccourci marche parce que $p = 0{,}5$. Si $p \\neq 0{,}5$, les chemins n'ont pas tous la même probabilité.\n⭐ Sur le tableau : ce sont les coefficients $\\binom{5}{k}$. Ils sont symétriques, et leur somme vaut $32 = 2^5$, le nombre total de chemins.",
+            "a) Chaque chemin est une suite de $5$ lancers indépendants. Pile et face ont la même probabilité $0{,}5$ : tous les chemins ont donc la même probabilité.\nb) Chaque chemin vaut $0{,}5^5 = \\dfrac{1}{32}$.\nc) $P(X = 3) = 10 \\times \\dfrac{1}{32} = \\dfrac{10}{32} = 0{,}3125$.\n$P(X \\geqslant 4) = P(X = 4) + P(X = 5) = \\dfrac{5 + 1}{32} = \\dfrac{6}{32} = 0{,}1875$.\n⚠️ Ce raccourci marche parce que $p = 0{,}5$. Si $p \\neq 0{,}5$, les chemins n'ont pas tous la même probabilité.\n⭐ Sur le tableau : ce sont les coefficients $\\binom{5}{k}$. Ils sont symétriques, et leur somme vaut $32 = 2^5$, le nombre total de chemins.",
           micros: ["binomiale_calculer"],
         },
         {
@@ -271,15 +272,15 @@ export const exercicesLoiBinomialeTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Un traitement guérit $80$ % des patients. On le donne à $12$ patients, qui réagissent indépendamment les uns des autres. $X$ compte les patients guéris.\na) Justifier que $X$ suit une loi binomiale et donner ses paramètres.\nb) Calculer $P(X = 12)$.\nc) Calculer $P(X \\geqslant 10)$.\nd) Calculer $E(X)$ et l'interpréter.",
+            "Un traitement guérit $80$ % des patients. On le donne à $12$ patients, qui réagissent indépendamment les uns des autres. $X$ compte les patients guéris.\na) Justifier que $X$ suit une loi binomiale.\nb) Donner les paramètres de cette loi.\nc) Calculer $P(X = 12)$.\nd) Calculer $P(X \\geqslant 10)$.\ne) Calculer $E(X)$.\nf) Interpréter ce résultat.",
           reponses: [
-            { question: "a)", attendu: ["B(12 ; 0.8)", "B(12 ; 0,8)", "12 ; 0.8", "n = 12 ; p = 0.8"], ordre: true },
-            { question: "b)", attendu: ["0.8^12", "0.0687"], tolerance: 0.00011 },
-            { question: "c)", attendu: "0.558", tolerance: 0.0011 },
-            { question: "d)", attendu: "9.6" },
+            { question: "b)", attendu: ["B(12 ; 0.8)", "B(12 ; 0,8)", "12 ; 0.8", "n = 12 ; p = 0.8"], ordre: true },
+            { question: "c)", attendu: ["0.8^12", "0.0687"], tolerance: 0.00011 },
+            { question: "d)", attendu: "0.558", tolerance: 0.0011 },
+            { question: "e)", attendu: "9.6" },
           ],
           correction:
-            "a) Pour chaque patient, deux issues : guéri (succès, $p = 0{,}8$) ou non. On répète $12$ fois, de façon identique et indépendante, et $X$ compte les succès : $X \\sim \\mathcal{B}(12 ; 0{,}8)$.\nb) $P(X = 12) = 0{,}8^{12} \\approx 0{,}0687$.\nc) $P(X = 10) = \\binom{12}{10} \\times 0{,}8^{10} \\times 0{,}2^2 \\approx 0{,}2835$, avec $\\binom{12}{10} = 66$.\n$P(X = 11) = 12 \\times 0{,}8^{11} \\times 0{,}2 \\approx 0{,}2062$.\n$P(X \\geqslant 10) = P(X = 10) + P(X = 11)$ $+ P(X = 12) \\approx 0{,}558$.\nd) $E(X) = 12 \\times 0{,}8 = 9{,}6$ : sur un grand nombre de groupes de $12$ patients, on compte en moyenne $9{,}6$ guérisons par groupe.\n⚠️ On n'observera jamais $9{,}6$ guérisons : l'espérance est une MOYENNE, pas une valeur possible de $X$.\n⚠️ En c), on garde les valeurs exactes jusqu'au bout : additionner les arrondis donnerait $0{,}5584$ au lieu de $0{,}5583$.\n⭐ Sur le dessin (de $4$ à $12$ guérisons) : $P(X \\geqslant 10)$, ce sont les trois barres de droite, à partir de celle en couleur.",
+            "a) Pour chaque patient, deux issues : guéri (succès, $p = 0{,}8$) ou non. On répète $12$ fois, de façon identique et indépendante, et $X$ compte les succès : $X$ suit une loi binomiale.\nb) Ses paramètres sont $n = 12$ et $p = 0{,}8$ : $X \\sim \\mathcal{B}(12 ; 0{,}8)$.\nc) $P(X = 12) = 0{,}8^{12} \\approx 0{,}0687$.\nd) $P(X = 10) = \\binom{12}{10} \\times 0{,}8^{10} \\times 0{,}2^2 \\approx 0{,}2835$, avec $\\binom{12}{10} = 66$.\n$P(X = 11) = 12 \\times 0{,}8^{11} \\times 0{,}2 \\approx 0{,}2062$.\n$P(X \\geqslant 10) = P(X = 10) + P(X = 11)$ $+ P(X = 12) \\approx 0{,}558$.\ne) $E(X) = 12 \\times 0{,}8 = 9{,}6$.\nf) Sur un grand nombre de groupes de $12$ patients, on compte en moyenne $9{,}6$ guérisons par groupe.\n⚠️ On n'observera jamais $9{,}6$ guérisons : l'espérance est une MOYENNE, pas une valeur possible de $X$.\n⚠️ En d), on garde les valeurs exactes jusqu'au bout : additionner les arrondis donnerait $0{,}5584$ au lieu de $0{,}5583$.\n⭐ Sur le dessin (de $4$ à $12$ guérisons) : $P(X \\geqslant 10)$, ce sont les trois barres de droite, à partir de celle en couleur.",
           schema: diagramme("barres", [{ label: "4", value: 0 }, { label: "5", value: 0 }, { label: "6", value: 2 }, { label: "7", value: 5 }, { label: "8", value: 13 }, { label: "9", value: 24 }, { label: "10", value: 28 }, { label: "11", value: 21 }, { label: "12", value: 7 }], 6),
           micros: ["binomiale_reconnaitre", "binomiale_calculer"],
         },
@@ -337,13 +338,13 @@ export const exercicesLoiBinomialeTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Un sac contient $10\\,000$ graines, dont $3$ % ne germent pas. On en prélève $50$ au hasard. $X$ compte les graines qui ne germent pas.\na) Le prélèvement est sans remise. Pourquoi peut-on quand même utiliser une loi binomiale ? Laquelle ?\nb) Calculer la probabilité que toutes les graines prélevées germent.\nc) Calculer la probabilité qu'au plus $2$ graines ne germent pas.",
+            "Un sac contient $10\\,000$ graines, dont $3$ % ne germent pas. On en prélève $50$ au hasard. $X$ compte les graines qui ne germent pas.\na) Le prélèvement est sans remise. Pourquoi peut-on quand même utiliser une loi binomiale ?\nb) Quelle loi binomiale suit $X$ ?\nc) Calculer la probabilité que toutes les graines prélevées germent.\nd) Calculer la probabilité qu'au plus $2$ graines ne germent pas.",
           reponses: [
-            { question: "b)", attendu: ["0.97^50", "0.218"], tolerance: 0.0011 },
-            { question: "c)", attendu: "0.811", tolerance: 0.0011 },
+            { question: "c)", attendu: ["0.97^50", "0.218"], tolerance: 0.0011 },
+            { question: "d)", attendu: "0.811", tolerance: 0.0011 },
           ],
           correction:
-            "a) Il y a $300$ graines stériles sur $10\\,000$. Même après en avoir retiré quelques-unes, la proportion reste presque $0{,}03$ : par exemple $\\dfrac{299}{9\\,999} \\approx 0{,}0299$.\nOn assimile donc le prélèvement à $50$ tirages avec remise : $X \\sim \\mathcal{B}(50 ; 0{,}03)$.\nb) « Toutes germent » veut dire $X = 0$ : $P(X = 0) = 0{,}97^{50} \\approx 0{,}218$.\nc) $P(X \\leqslant 2) \\approx 0{,}811$ (calculatrice).\n⚠️ Avec $50$ graines prélevées dans un sac de $60$, l'approximation serait fausse : elle demande un prélèvement petit devant la population.\n⭐ Sur le dessin : la barre de $1$, en couleur, est la plus haute ; en moyenne on attend $50 \\times 0{,}03 = 1{,}5$ graine stérile.",
+            "a) Il y a $300$ graines stériles sur $10\\,000$. Même après en avoir retiré quelques-unes, la proportion reste presque $0{,}03$ : par exemple $\\dfrac{299}{9\\,999} \\approx 0{,}0299$.\nOn assimile donc le prélèvement à $50$ tirages avec remise.\nb) $X \\sim \\mathcal{B}(50 ; 0{,}03)$.\nc) « Toutes germent » veut dire $X = 0$ : $P(X = 0) = 0{,}97^{50} \\approx 0{,}218$.\nd) $P(X \\leqslant 2) \\approx 0{,}811$ (calculatrice).\n⚠️ Avec $50$ graines prélevées dans un sac de $60$, l'approximation serait fausse : elle demande un prélèvement petit devant la population.\n⭐ Sur le dessin : la barre de $1$, en couleur, est la plus haute ; en moyenne on attend $50 \\times 0{,}03 = 1{,}5$ graine stérile.",
           schema: ecranSeulement(diagramme("barres", [{ label: "0", value: 22 }, { label: "1", value: 34 }, { label: "2", value: 26 }, { label: "3", value: 13 }, { label: "4", value: 5 }, { label: "5", value: 1 }, { label: "6", value: 0 }], 1)),
           micros: ["binomiale_reconnaitre", "binomiale_calculer"],
         },
@@ -375,15 +376,15 @@ export const exercicesLoiBinomialeTerminale: FicheExercicesData = {
         {
           titre: "Répondre au hasard",
           enonce:
-            "Un QCM compte $20$ questions à $4$ réponses, dont une seule est juste. Un candidat répond à tout au hasard. $X$ compte ses bonnes réponses.\na) Justifier que $X$ suit une loi binomiale et préciser ses paramètres.\nb) Calculer $E(X)$ et $\\sigma(X)$.\nc) Il faut $10$ bonnes réponses pour réussir. Calculer $P(X \\geqslant 10)$.\nd) Une bonne réponse rapporte $1$ point, une mauvaise en retire $a$. Exprimer la note $N$ en fonction de $X$, puis choisir $a$ pour que $E(N) = 0$.",
+            "Un QCM compte $20$ questions à $4$ réponses, dont une seule est juste. Un candidat répond à tout au hasard. $X$ compte ses bonnes réponses.\na) Justifier que $X$ suit une loi binomiale.\nb) Préciser les paramètres de cette loi.\nc) Calculer $E(X)$ et $\\sigma(X)$.\nd) Il faut $10$ bonnes réponses pour réussir. Calculer $P(X \\geqslant 10)$.\ne) Une bonne réponse rapporte $1$ point, une mauvaise en retire $a$. Exprimer la note $N$ en fonction de $X$.\nf) Choisir $a$ pour que $E(N) = 0$.",
           reponses: [
-            { question: "a)", attendu: ["B(20 ; 0.25)", "B(20 ; 1/4)", "B(20 ; 0,25)", "20 ; 0.25", "n = 20 ; p = 0.25"], ordre: true },
-            { question: "b)", attendu: "5 ; √(3.75)", ordre: true, tolerance: 0.011 },
-            { question: "c)", attendu: "0.0139", tolerance: 0.00011 },
-            { question: "d)", attendu: "1/3" },
+            { question: "b)", attendu: ["B(20 ; 0.25)", "B(20 ; 1/4)", "B(20 ; 0,25)", "20 ; 0.25", "n = 20 ; p = 0.25"], ordre: true },
+            { question: "c)", attendu: "5 ; √(3.75)", ordre: true, tolerance: 0.011 },
+            { question: "d)", attendu: "0.0139", tolerance: 0.00011 },
+            { question: "f)", attendu: "1/3" },
           ],
           correction:
-            "a) Chaque question est une épreuve de Bernoulli : succès « bonne réponse », $p = \\dfrac{1}{4}$. Le candidat répond au hasard, donc de façon indépendante, $20$ fois : $X \\sim \\mathcal{B}(20 ; 0{,}25)$.\nb) $E(X) = 20 \\times 0{,}25 = 5$ ; $V(X) = 5 \\times 0{,}75 = 3{,}75$ ; $\\sigma(X) = \\sqrt{3{,}75} \\approx 1{,}94$.\nc) $P(X \\geqslant 10) = 1 - P(X \\leqslant 9) \\approx 0{,}0139$ : un peu plus d'une chance sur cent.\nd) Il y a $X$ bonnes réponses et $20 - X$ mauvaises : $N = X - a(20 - X) = (1 + a)X - 20a$.\n$E(N) = (1 + a) \\times 5 - 20a = 5 - 15a$. Donc $E(N) = 0$ pour $a = \\dfrac{1}{3}$.\nAvec ce barème, répondre au hasard ne rapporte rien en moyenne.\n⚠️ $P(X \\geqslant 10) = 1 - P(X \\leqslant 9)$ : on retire tout ce qui est STRICTEMENT sous $10$.\n⭐ Sur le dessin : la loi culmine en $5$ (en couleur) ; les barres de $10$ et au-delà sont presque invisibles.",
+            "a) Chaque question est une épreuve de Bernoulli : succès « bonne réponse », $p = \\dfrac{1}{4}$. Le candidat répond au hasard, donc de façon indépendante, $20$ fois : $X$ suit une loi binomiale.\nb) Ses paramètres sont $n = 20$ et $p = 0{,}25$ : $X \\sim \\mathcal{B}(20 ; 0{,}25)$.\nc) $E(X) = 20 \\times 0{,}25 = 5$ ; $V(X) = 5 \\times 0{,}75 = 3{,}75$ ; $\\sigma(X) = \\sqrt{3{,}75} \\approx 1{,}94$.\nd) $P(X \\geqslant 10) = 1 - P(X \\leqslant 9) \\approx 0{,}0139$ : un peu plus d'une chance sur cent.\ne) Il y a $X$ bonnes réponses et $20 - X$ mauvaises : $N = X - a(20 - X) = (1 + a)X - 20a$.\nf) $E(N) = (1 + a) \\times 5 - 20a = 5 - 15a$. Donc $E(N) = 0$ pour $a = \\dfrac{1}{3}$.\nAvec ce barème, répondre au hasard ne rapporte rien en moyenne.\n⚠️ $P(X \\geqslant 10) = 1 - P(X \\leqslant 9)$ : on retire tout ce qui est STRICTEMENT sous $10$.\n⭐ Sur le dessin : la loi culmine en $5$ (en couleur) ; les barres de $10$ et au-delà sont presque invisibles.",
           schema: diagramme("barres", [{ label: "0", value: 0 }, { label: "1", value: 2 }, { label: "2", value: 7 }, { label: "3", value: 13 }, { label: "4", value: 19 }, { label: "5", value: 20 }, { label: "6", value: 17 }, { label: "7", value: 11 }, { label: "8", value: 6 }, { label: "9", value: 3 }, { label: "10", value: 1 }], 5),
           micros: ["binomiale_esperance_variance", "binomiale_defi"],
         },
@@ -427,14 +428,14 @@ export const exercicesLoiBinomialeTerminale: FicheExercicesData = {
         {
           titre: "L'avion en surréservation",
           enonce:
-            "Un avion a $150$ places. Chaque personne qui a acheté un billet se présente à l'embarquement avec la probabilité $0{,}92$, indépendamment des autres. La compagnie vend $158$ billets ; $X$ compte les passagers qui se présentent.\na) Quelle loi suit $X$ ? Calculer $E(X)$ et $\\sigma(X)$.\nb) Il y a surréservation si $X > 150$. Calculer sa probabilité.\nc) La compagnie accepte un risque de surréservation d'au plus $5$ %. Combien de billets peut-elle vendre au maximum ?",
+            "Un avion a $150$ places. Chaque personne qui a acheté un billet se présente à l'embarquement avec la probabilité $0{,}92$, indépendamment des autres. La compagnie vend $158$ billets ; $X$ compte les passagers qui se présentent.\na) Quelle loi suit $X$ ?\nb) Calculer $E(X)$ et $\\sigma(X)$.\nc) Il y a surréservation si $X > 150$. Calculer sa probabilité.\nd) La compagnie accepte un risque de surréservation d'au plus $5$ %. Combien de billets peut-elle vendre au maximum ?",
           reponses: [
-            { question: "a)", attendu: ["145.36 ; √(11.6288)", "B(158 ; 0.92) ; 145.36 ; √(11.6288)", "B(158 ; 0,92) ; 145,36 ; √(11,6288)"], ordre: true, tolerance: 0.011 },
-            { question: "b)", attendu: "0.058", tolerance: 0.0011 },
-            { question: "c)", attendu: "157" },
+            { question: "b)", attendu: ["145.36 ; √(11.6288)", "B(158 ; 0.92) ; 145.36 ; √(11.6288)", "B(158 ; 0,92) ; 145,36 ; √(11,6288)"], ordre: true, tolerance: 0.011 },
+            { question: "c)", attendu: "0.058", tolerance: 0.0011 },
+            { question: "d)", attendu: "157" },
           ],
           correction:
-            "a) $X \\sim \\mathcal{B}(158 ; 0{,}92)$. $E(X) = 158 \\times 0{,}92 = 145{,}36$.\n$V(X) = 145{,}36 \\times 0{,}08 \\approx 11{,}63$, donc $\\sigma(X) \\approx 3{,}41$.\nb) $P(X > 150) = 1 - P(X \\leqslant 150) \\approx 0{,}058$ (calculatrice).\nc) On refait le calcul en changeant le nombre de billets : $0{,}012$ pour $156$ billets, $0{,}028$ pour $157$, $0{,}058$ pour $158$.\nLe risque reste sous $5$ % jusqu'à $157$ billets : la compagnie peut en vendre $157$ au plus.\n⚠️ En moyenne, $145$ passagers se présentent, bien moins que $150$ : mais le risque vient des jours où beaucoup se présentent. $151$ passagers, c'est un peu plus d'un écart-type et demi au-dessus de la moyenne : ce n'est pas rare.\n⭐ Sur le tableau : chaque billet de plus fait plus que doubler le risque.",
+            "a) $X \\sim \\mathcal{B}(158 ; 0{,}92)$.\nb) $E(X) = 158 \\times 0{,}92 = 145{,}36$.\n$V(X) = 145{,}36 \\times 0{,}08 \\approx 11{,}63$, donc $\\sigma(X) \\approx 3{,}41$.\nc) $P(X > 150) = 1 - P(X \\leqslant 150) \\approx 0{,}058$ (calculatrice).\nd) On refait le calcul en changeant le nombre de billets : $0{,}012$ pour $156$ billets, $0{,}028$ pour $157$, $0{,}058$ pour $158$.\nLe risque reste sous $5$ % jusqu'à $157$ billets : la compagnie peut en vendre $157$ au plus.\n⚠️ En moyenne, $145$ passagers se présentent, bien moins que $150$ : mais le risque vient des jours où beaucoup se présentent. $151$ passagers, c'est un peu plus d'un écart-type et demi au-dessus de la moyenne : ce n'est pas rare.\n⭐ Sur le tableau : chaque billet de plus fait plus que doubler le risque.",
           schema: tableau(["billets", "156", "157", "158"], ["P(X > 150)", "0,012", "0,028", "0,058"]),
           micros: ["binomiale_intervalle", "binomiale_esperance_variance", "binomiale_defi"],
         },

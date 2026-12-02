@@ -279,14 +279,14 @@ export const exercicesReelsSeconde: FicheExercicesData = {
           micros: ["intervalle_representer", "intervalle_appartenance"],
         },
         {
-          enonce: "Un élève mesure un crayon et lit $12{,}4$ cm. Sa règle est précise au millimètre : la vraie longueur $L$ vérifie $|L - 12{,}4| \\leqslant 0{,}1$.\na) Écrire l'ensemble des valeurs possibles de $L$ sous forme d'intervalle.\nb) Le crayon peut-il mesurer $12{,}45$ cm ? Et $12{,}55$ cm ?",
+          enonce: "Un élève mesure un crayon et lit $12{,}4$ cm. Sa règle est précise au millimètre : la vraie longueur $L$ vérifie $|L - 12{,}4| \\leqslant 0{,}1$.\na) Écrire l'ensemble des valeurs possibles de $L$ sous forme d'intervalle.\nb) Le crayon peut-il mesurer $12{,}45$ cm ?\nc) Le crayon peut-il mesurer $12{,}55$ cm ?",
           reponses: [
             { question: "a)", attendu: "[12,3 ; 12,5]" },
-            { question: "b) 12,45 cm", attendu: ["vrai", "oui"] },
-            { question: "b) 12,55 cm", attendu: ["faux", "non"] },
+            { question: "b)", attendu: ["vrai", "oui"] },
+            { question: "c)", attendu: ["faux", "non"] },
           ],
           correction:
-            "a) $L$ est à moins de $0{,}1$ de $12{,}4$ : de $12{,}4 - 0{,}1 = 12{,}3$ à $12{,}4 + 0{,}1 = 12{,}5$, bornes comprises. $L \\in [12{,}3\\,;\\,12{,}5]$.\nb) $|12{,}45 - 12{,}4| = 0{,}05$, qui est bien $\\leqslant 0{,}1$ : c'est possible.\n$|12{,}55 - 12{,}4| = 0{,}15$, qui dépasse $0{,}1$ : c'est impossible.\n⭐ Une mesure n'est jamais un nombre exact : c'est un intervalle. La valeur absolue dit sa largeur.",
+            "a) $L$ est à moins de $0{,}1$ de $12{,}4$ : de $12{,}4 - 0{,}1 = 12{,}3$ à $12{,}4 + 0{,}1 = 12{,}5$, bornes comprises. $L \\in [12{,}3\\,;\\,12{,}5]$.\nb) $|12{,}45 - 12{,}4| = 0{,}05$, qui est bien $\\leqslant 0{,}1$ : c'est possible.\nc) $|12{,}55 - 12{,}4| = 0{,}15$, qui dépasse $0{,}1$ : c'est impossible.\n⭐ Une mesure n'est jamais un nombre exact : c'est un intervalle. La valeur absolue dit sa largeur.",
           micros: ["valeur_absolue_distance", "reels_encadrement"],
         },
         {
@@ -324,9 +324,9 @@ export const exercicesReelsSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "√2 n'est pas une fraction",
-          enonce: "On suppose que $\\sqrt{2} = \\dfrac{p}{q}$, avec $p$ et $q$ entiers positifs, et la fraction irréductible.\na) Montrer que $p^2 = 2q^2$. En déduire que $p^2$ est pair.\nb) On sait que le carré d'un nombre impair est impair. En déduire que $p$ est pair.\nc) On écrit $p = 2k$. Montrer que $q^2 = 2k^2$, puis que $q$ est pair.\nd) Conclure.",
+          enonce: "On suppose que $\\sqrt{2} = \\dfrac{p}{q}$, avec $p$ et $q$ entiers positifs, et la fraction irréductible.\na) Montrer que $p^2 = 2q^2$.\nb) En déduire que $p^2$ est pair.\nc) On sait que le carré d'un nombre impair est impair. En déduire que $p$ est pair.\nd) On écrit $p = 2k$. Montrer que $q^2 = 2k^2$.\ne) En déduire que $q$ est pair.\nf) Conclure.",
           correction:
-            "a) On élève au carré : $2 = \\dfrac{p^2}{q^2}$, donc $p^2 = 2q^2$. C'est $2$ fois un entier : $p^2$ est pair.\nb) Si $p$ était impair, $p^2$ serait impair. Or $p^2$ est pair : $p$ est donc pair.\nc) On remplace : $(2k)^2 = 2q^2$, donc $4k^2 = 2q^2$ et $q^2 = 2k^2$. Comme au a), $q^2$ est pair, puis $q$ est pair.\nd) $p$ et $q$ sont tous les deux pairs : la fraction $\\dfrac{p}{q}$ se simplifie par $2$. Or on l'avait supposée irréductible. C'est une contradiction.\nDonc $\\sqrt{2}$ ne peut pas s'écrire comme une fraction : il est dans $\\mathbb{R}$ mais pas dans $\\mathbb{Q}$.\n⭐ Cette preuve a plus de deux mille ans. Elle montre que la droite des nombres a des « trous » que les fractions ne remplissent pas.",
+            "a) On élève au carré : $2 = \\dfrac{p^2}{q^2}$, donc $p^2 = 2q^2$.\nb) $p^2$ vaut $2$ fois un entier : il est pair.\nc) Si $p$ était impair, $p^2$ serait impair. Or $p^2$ est pair : $p$ est donc pair.\nd) On remplace : $(2k)^2 = 2q^2$, donc $4k^2 = 2q^2$ et $q^2 = 2k^2$.\ne) Comme au b), $q^2$ est pair ; puis, comme au c), $q$ est pair.\nf) $p$ et $q$ sont tous les deux pairs : la fraction $\\dfrac{p}{q}$ se simplifie par $2$. Or on l'avait supposée irréductible. C'est une contradiction.\nDonc $\\sqrt{2}$ ne peut pas s'écrire comme une fraction : il est dans $\\mathbb{R}$ mais pas dans $\\mathbb{Q}$.\n⭐ Cette preuve a plus de deux mille ans. Elle montre que la droite des nombres a des « trous » que les fractions ne remplissent pas.",
           micros: ["reels_ensembles"],
         },
         {

@@ -391,15 +391,15 @@ export const exercicesArithmetique3e: FicheExercicesData = {
         },
         {
           enonce:
-            "a) Décomposer $72$ en produit de facteurs premiers.\nb) En déduire tous les diviseurs de $72$. Combien y en a-t-il ?\nc) $72$ est-il divisible par $16$ ?",
+            "a) Décomposer $72$ en produit de facteurs premiers.\nb) En déduire tous les diviseurs de $72$.\nc) Combien $72$ a-t-il de diviseurs ?\nd) $72$ est-il divisible par $16$ ?",
           reponses: [
             { question: "a)", attendu: ["2^3×3^2", "2×2×2×3×3"], exact: true },
-            { question: "b) liste", attendu: "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 9 ; 12 ; 18 ; 24 ; 36 ; 72" },
-            { question: "b) nb", attendu: "12" },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 9 ; 12 ; 18 ; 24 ; 36 ; 72" },
+            { question: "c)", attendu: "12" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $72 \\div 2 = 36$, $36 \\div 2 = 18$, $18 \\div 2 = 9$, $9 \\div 3 = 3$, $3 \\div 3 = 1$. Donc $72 = 2^3 \\times 3^2$.\nb) Un diviseur de $72$ est fait de facteurs pris dans $2^3 \\times 3^2$ : au plus trois $2$ et au plus deux $3$. Je les range par paires dont le produit vaut $72$ : $1 \\times 72$, $2 \\times 36$, $3 \\times 24$, $4 \\times 18$, $6 \\times 12$, $8 \\times 9$.\nLes diviseurs de $72$ sont $1$, $2$, $3$, $4$, $6$, $8$, $9$, $12$, $18$, $24$, $36$ et $72$ : il y en a $12$.\n⭐ Contrôle : $4$ choix pour le nombre de $2$ (de zéro à trois), $3$ choix pour le nombre de $3$ (de zéro à deux), et $4 \\times 3 = 12$.\nc) $16 = 2^4$ demande quatre $2$ ; $72$ n'en a que trois. Non.\n⛔ Le piège au b) : oublier $1$ et $72$. Tout nombre est divisible par $1$ et par lui-même.\nRéponse : $72 = 2^3 \\times 3^2$ ; il a $12$ diviseurs ; il n'est pas divisible par $16$.",
+            "a) $72 \\div 2 = 36$, $36 \\div 2 = 18$, $18 \\div 2 = 9$, $9 \\div 3 = 3$, $3 \\div 3 = 1$. Donc $72 = 2^3 \\times 3^2$.\nb) Un diviseur de $72$ est fait de facteurs pris dans $2^3 \\times 3^2$ : au plus trois $2$ et au plus deux $3$. Je les range par paires dont le produit vaut $72$ : $1 \\times 72$, $2 \\times 36$, $3 \\times 24$, $4 \\times 18$, $6 \\times 12$, $8 \\times 9$.\nLes diviseurs de $72$ sont $1$, $2$, $3$, $4$, $6$, $8$, $9$, $12$, $18$, $24$, $36$ et $72$.\nc) Je les compte : il y en a $12$.\n⭐ Contrôle : $4$ choix pour le nombre de $2$ (de zéro à trois), $3$ choix pour le nombre de $3$ (de zéro à deux), et $4 \\times 3 = 12$.\nd) $16 = 2^4$ demande quatre $2$ ; $72$ n'en a que trois. Non.\n⛔ Le piège au b) : oublier $1$ et $72$. Tout nombre est divisible par $1$ et par lui-même.\nRéponse : $72 = 2^3 \\times 3^2$ ; il a $12$ diviseurs ; il n'est pas divisible par $16$.",
           schema: grille(
             ["petit diviseur", "grand diviseur", "produit"],
             [["1", "72", "72"], ["2", "36", "72"], ["3", "24", "72"], ["4", "18", "72"], ["6", "12", "72"], ["8", "9", "72"]],
@@ -408,15 +408,15 @@ export const exercicesArithmetique3e: FicheExercicesData = {
         },
         {
           enonce:
-            "a) Écrire la liste des diviseurs de $48$, puis celle des diviseurs de $80$.\nb) Quels sont les diviseurs communs à $48$ et $80$ ? Quel est le plus grand ?\nc) Retrouver ce résultat avec les décompositions de $48$ et de $80$.",
+            "a) Écrire la liste des diviseurs de $48$.\nb) Écrire la liste des diviseurs de $80$.\nc) Quels sont les diviseurs communs à $48$ et $80$ ?\nd) Quel est le plus grand de ces diviseurs communs ?\ne) Retrouver ce plus grand diviseur commun avec les décompositions de $48$ et de $80$.",
           reponses: [
-            { question: "a) 48", attendu: "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 16 ; 24 ; 48" },
-            { question: "a) 80", attendu: "1 ; 2 ; 4 ; 5 ; 8 ; 10 ; 16 ; 20 ; 40 ; 80" },
-            { question: "b) comm.", attendu: "1 ; 2 ; 4 ; 8 ; 16" },
-            { question: "b) PGCD", attendu: "16" },
+            { question: "a)", attendu: "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 16 ; 24 ; 48" },
+            { question: "b)", attendu: "1 ; 2 ; 4 ; 5 ; 8 ; 10 ; 16 ; 20 ; 40 ; 80" },
+            { question: "c)", attendu: "1 ; 2 ; 4 ; 8 ; 16" },
+            { question: "d)", attendu: "16" },
           ],
           correction:
-            "a) Par paires : $48 = 1 \\times 48 = 2 \\times 24 = 3 \\times 16 = 4 \\times 12 = 6 \\times 8$. Diviseurs de $48$ : $1$, $2$, $3$, $4$, $6$, $8$, $12$, $16$, $24$, $48$.\n$80 = 1 \\times 80 = 2 \\times 40 = 4 \\times 20 = 5 \\times 16 = 8 \\times 10$. Diviseurs de $80$ : $1$, $2$, $4$, $5$, $8$, $10$, $16$, $20$, $40$, $80$.\nb) Les diviseurs communs sont $1$, $2$, $4$, $8$ et $16$. Le plus grand : $\\text{PGCD}(48 ; 80) = 16$.\nc) $48 = 2^4 \\times 3$ et $80 = 2^4 \\times 5$. En commun : $2^4 = 16$. Même résultat.\n⭐ Les diviseurs communs sont exactement les diviseurs du PGCD : $1$, $2$, $4$, $8$ et $16$ divisent tous $16$.\n⛔ Le piège : répondre $80$ ou $48$. $80$ ne divise pas $48$ : il est trop grand pour être un diviseur commun.\nRéponse : les diviseurs communs sont $1$, $2$, $4$, $8$, $16$ ; le PGCD vaut $16$.",
+            "a) Par paires : $48 = 1 \\times 48 = 2 \\times 24 = 3 \\times 16 = 4 \\times 12 = 6 \\times 8$. Diviseurs de $48$ : $1$, $2$, $3$, $4$, $6$, $8$, $12$, $16$, $24$, $48$.\nb) $80 = 1 \\times 80 = 2 \\times 40 = 4 \\times 20 = 5 \\times 16 = 8 \\times 10$. Diviseurs de $80$ : $1$, $2$, $4$, $5$, $8$, $10$, $16$, $20$, $40$, $80$.\nc) Les diviseurs communs sont $1$, $2$, $4$, $8$ et $16$.\nd) Le plus grand : $\\text{PGCD}(48 ; 80) = 16$.\ne) $48 = 2^4 \\times 3$ et $80 = 2^4 \\times 5$. En commun : $2^4 = 16$. Même résultat.\n⭐ Les diviseurs communs sont exactement les diviseurs du PGCD : $1$, $2$, $4$, $8$ et $16$ divisent tous $16$.\n⛔ Le piège : répondre $80$ ou $48$. $80$ ne divise pas $48$ : il est trop grand pour être un diviseur commun.\nRéponse : c) les diviseurs communs sont $1$, $2$, $4$, $8$, $16$ ; d) le plus grand, le PGCD, vaut $16$.",
           schema: grille(
             ["", "diviseurs"],
             [["de 48", "1, 2, 3, 4, 6, 8, 12, 16, 24, 48"], ["de 80", "1, 2, 4, 5, 8, 10, 16, 20, 40, 80"], ["communs", "1, 2, 4, 8, 16"]],
@@ -456,17 +456,17 @@ export const exercicesArithmetique3e: FicheExercicesData = {
         {
           titre: "Les sacs du ravitaillement",
           enonce:
-            "À l'arrivée d'un trail, les organisateurs préparent des sacs de ravitaillement tous identiques avec $210$ bouteilles d'eau et $294$ bananes, sans qu'il reste rien.\na) Peuvent-ils faire $35$ sacs ?\nb) Décomposer $210$ et $294$ en produits de facteurs premiers.\nc) Quel est le plus grand nombre de sacs possible ? Que contient alors chaque sac ?",
+            "À l'arrivée d'un trail, les organisateurs préparent des sacs de ravitaillement tous identiques avec $210$ bouteilles d'eau et $294$ bananes, sans qu'il reste rien.\na) Peuvent-ils faire $35$ sacs ?\nb) Décomposer $210$ et $294$ en produits de facteurs premiers.\nc) Quel est le plus grand nombre de sacs possible ?\nd) Combien de bouteilles d'eau contient alors chaque sac ?\ne) Combien de bananes contient alors chaque sac ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
             { question: "b) 210", attendu: ["2×3×5×7"], exact: true },
             { question: "b) 294", attendu: ["2×3×7^2", "2×3×7×7"], exact: true },
-            { question: "c) sacs", attendu: "42" },
-            { question: "c) eau", attendu: "5" },
-            { question: "c) ban.", attendu: "7" },
+            { question: "c)", attendu: "42" },
+            { question: "d)", attendu: "5" },
+            { question: "e)", attendu: "7" },
           ],
           correction:
-            "a) $210 = 35 \\times 6$ : les bouteilles se partagent. Mais $294 = 35 \\times 8 + 14$ : il resterait $14$ bananes. Non, $35$ sacs ne conviennent pas.\nb) $210 \\div 2 = 105$, $105 \\div 3 = 35$, $35 \\div 5 = 7$, $7 \\div 7 = 1$ : $210 = 2 \\times 3 \\times 5 \\times 7$.\n$294 \\div 2 = 147$, $147 \\div 3 = 49$, $49 \\div 7 = 7$, $7 \\div 7 = 1$ : $294 = 2 \\times 3 \\times 7^2$.\nc) Le nombre de sacs doit diviser $210$ ET $294$ ; le plus grand est leur PGCD. En commun : $2$, $3$ et un seul $7$, soit $\\text{PGCD}(210 ; 294) = 2 \\times 3 \\times 7 = 42$.\nChaque sac reçoit $210 \\div 42 = 5$ bouteilles et $294 \\div 42 = 7$ bananes.\n⭐ Contrôle : $42 \\times 5 = 210$ et $42 \\times 7 = 294$.\n⛔ Le piège : garder les deux $7$ de $294$. $210$ n'en a qu'un : $2 \\times 3 \\times 7^2 = 294$ ne divise pas $210$.\nRéponse : $42$ sacs au plus, avec $5$ bouteilles d'eau et $7$ bananes dans chacun.",
+            "a) $210 = 35 \\times 6$ : les bouteilles se partagent. Mais $294 = 35 \\times 8 + 14$ : il resterait $14$ bananes. Non, $35$ sacs ne conviennent pas.\nb) $210 \\div 2 = 105$, $105 \\div 3 = 35$, $35 \\div 5 = 7$, $7 \\div 7 = 1$ : $210 = 2 \\times 3 \\times 5 \\times 7$.\n$294 \\div 2 = 147$, $147 \\div 3 = 49$, $49 \\div 7 = 7$, $7 \\div 7 = 1$ : $294 = 2 \\times 3 \\times 7^2$.\nc) Le nombre de sacs doit diviser $210$ ET $294$ ; le plus grand est leur PGCD. En commun : $2$, $3$ et un seul $7$, soit $\\text{PGCD}(210 ; 294) = 2 \\times 3 \\times 7 = 42$.\nd) Chaque sac reçoit $210 \\div 42 = 5$ bouteilles.\ne) Chaque sac reçoit $294 \\div 42 = 7$ bananes.\n⭐ Contrôle : $42 \\times 5 = 210$ et $42 \\times 7 = 294$.\n⛔ Le piège : garder les deux $7$ de $294$. $210$ n'en a qu'un : $2 \\times 3 \\times 7^2 = 294$ ne divise pas $210$.\nRéponse : c) $42$ sacs au plus ; d) $5$ bouteilles d'eau par sac ; e) $7$ bananes par sac.",
           schema: echelles(
             { e: [[210, 2], [105, 3], [35, 5], [7, 7]], r: "210 = 2 × 3 × 5 × 7" },
             { e: [[294, 2], [147, 3], [49, 7], [7, 7]], r: "294 = 2 × 3 × 7²" },
@@ -505,17 +505,17 @@ export const exercicesArithmetique3e: FicheExercicesData = {
         {
           titre: "Les équipes du club",
           enonce:
-            "Un club omnisports compte $330$ licenciés. Sur le terrain, une équipe compte $5$ joueurs au basket, $7$ au handball, $11$ au football et $15$ au rugby à XV.\na) Décomposer $330$ en produit de facteurs premiers.\nb) Pour quels sports peut-on répartir tous les licenciés en équipes complètes, sans personne sur le banc ? Combien d'équipes ?\nc) Pour l'entraînement, on veut des groupes de même effectif, entre $20$ et $40$ personnes. Quelles tailles de groupe sont possibles ?",
+            "Un club omnisports compte $330$ licenciés. Sur le terrain, une équipe compte $5$ joueurs au basket, $7$ au handball, $11$ au football et $15$ au rugby à XV.\na) Décomposer $330$ en produit de facteurs premiers.\nb) Pour quels sports peut-on répartir tous les licenciés en équipes complètes, sans personne sur le banc ?\nc) Pour chacun de ces sports, combien d'équipes obtient-on ?\nd) Pour l'entraînement, on veut des groupes de même effectif, entre $20$ et $40$ personnes. Quelles tailles de groupe sont possibles ?",
           reponses: [
             { question: "a)", attendu: ["2×3×5×11"], exact: true },
-            { question: "b) sport", attendu: ["basket ; football ; rugby", "basket ; foot ; rugby"] },
-            { question: "b) bask.", attendu: "66" },
-            { question: "b) foot", attendu: "30" },
-            { question: "b) rugby", attendu: "22" },
-            { question: "c)", attendu: "22 ; 30 ; 33" },
+            { question: "b)", attendu: ["basket ; football ; rugby", "basket ; foot ; rugby"] },
+            { question: "c) bask.", attendu: "66" },
+            { question: "c) foot", attendu: "30" },
+            { question: "c) rugby", attendu: "22" },
+            { question: "d)", attendu: "22 ; 30 ; 33" },
           ],
           correction:
-            "a) $330 \\div 2 = 165$, $165 \\div 3 = 55$, $55 \\div 5 = 11$, $11 \\div 11 = 1$. Donc $330 = 2 \\times 3 \\times 5 \\times 11$.\nb) Une taille d'équipe convient si elle divise $330$, c'est-à-dire si ses facteurs se trouvent dans $2 \\times 3 \\times 5 \\times 11$.\nBasket : $5$ y est, et $330 = 5 \\times 66$ : $66$ équipes.\nHandball : $7$ n'y est pas, et $330 = 7 \\times 47 + 1$ : un licencié resterait sur le banc.\nFootball : $11$ y est, et $330 = 11 \\times 30$ : $30$ équipes.\nRugby : $15 = 3 \\times 5$, les deux facteurs y sont, et $330 = 15 \\times 22$ : $22$ équipes.\nc) Je cherche les diviseurs de $330$ entre $20$ et $40$, en assemblant ses facteurs : $2 \\times 11 = 22$, $2 \\times 3 \\times 5 = 30$, $3 \\times 11 = 33$. Les autres tombent en dehors : $15$ est trop petit, $55$ déjà trop grand.\n⛔ Le piège au b) : écarter $15$ parce qu'il n'est pas premier. Il suffit que ses facteurs, $3$ et $5$, soient tous les deux dans $330$.\nRéponse : basket ($66$ équipes), football ($30$) et rugby ($22$), mais pas le handball ; des groupes de $22$, $30$ ou $33$ personnes.",
+            "a) $330 \\div 2 = 165$, $165 \\div 3 = 55$, $55 \\div 5 = 11$, $11 \\div 11 = 1$. Donc $330 = 2 \\times 3 \\times 5 \\times 11$.\nb) Une taille d'équipe convient si elle divise $330$, c'est-à-dire si ses facteurs se trouvent dans $2 \\times 3 \\times 5 \\times 11$.\nBasket : $5$ y est, et $330 = 5 \\times 66$.\nHandball : $7$ n'y est pas, et $330 = 7 \\times 47 + 1$ : un licencié resterait sur le banc.\nFootball : $11$ y est, et $330 = 11 \\times 30$.\nRugby : $15 = 3 \\times 5$, les deux facteurs y sont, et $330 = 15 \\times 22$.\nc) Le quotient donne le nombre d'équipes : $66$ au basket, $30$ au football, $22$ au rugby.\nd) Je cherche les diviseurs de $330$ entre $20$ et $40$, en assemblant ses facteurs : $2 \\times 11 = 22$, $2 \\times 3 \\times 5 = 30$, $3 \\times 11 = 33$. Les autres tombent en dehors : $15$ est trop petit, $55$ déjà trop grand.\n⛔ Le piège au b) : écarter $15$ parce qu'il n'est pas premier. Il suffit que ses facteurs, $3$ et $5$, soient tous les deux dans $330$.\nRéponse : b) basket, football et rugby, mais pas le handball ; c) $66$ équipes de basket, $30$ de football, $22$ de rugby ; d) des groupes de $22$, $30$ ou $33$ personnes.",
           schema: grille(
             ["sport", "joueurs", "équipes"],
             [["basket", "5", "66"], ["handball", "7", "impossible"], ["football", "11", "30"], ["rugby à XV", "15", "22"]],

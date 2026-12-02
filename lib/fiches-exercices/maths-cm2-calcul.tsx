@@ -324,7 +324,7 @@ export const exercicesCalculCm2: FicheExercicesData = {
         },
         {
           titre: "La sortie au musée des sciences",
-          enonce: "Pour une sortie, l'école paie le car 1 285 €, les entrées 846 € et le goûter 179 €. Le budget est de 2 500 €.\na) Estime le total en arrondissant chaque prix à la centaine.\nb) Pose et calcule le total exact.\nc) Combien reste-t-il du budget ?\nd) Le budget suffit-il ? Réponds oui ou non.",
+          enonce: "Pour une sortie, l'école paie le car 1 285 €, les entrées 846 € et le goûter 179 €. Le budget est de 2 500 €.\na) Estime le total en arrondissant chaque prix à la centaine.\nb) Calcule le total exact, en posant l'addition.\nc) Combien reste-t-il du budget ?\nd) Le budget suffit-il ? Réponds oui ou non.",
           reponses: [
             { question: "a)", attendu: "2300" },
             { question: "b)", attendu: "2310" },

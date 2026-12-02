@@ -427,15 +427,15 @@ export const exercicesEntierNombre6e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une association a récolté $36\\,572$ bouchons en plastique pour les recycler.\na) Elle les met dans des sacs de $100$ bouchons. Combien de sacs pleins ? Combien de bouchons restent ?\nb) Les bouchons vont ensuite dans des cartons de $1\\,000$. Combien de cartons pleins ?\nc) Combien de bouchons manque-t-il pour remplir un carton de plus ?",
+            "Une association a récolté $36\\,572$ bouchons en plastique pour les recycler.\na) Elle les met dans des sacs de $100$ bouchons. Combien de sacs pleins remplit-elle ?\nb) Combien de bouchons restent hors des sacs ?\nc) Les bouchons vont ensuite dans des cartons de $1\\,000$. Combien de cartons pleins ?\nd) Combien de bouchons manque-t-il pour remplir un carton de plus ?",
           reponses: [
-            { question: "a) sacs", attendu: "365" },
-            { question: "a) reste", attendu: "72" },
-            { question: "b)", attendu: "36" },
-            { question: "c)", attendu: "428" },
+            { question: "a)", attendu: "365" },
+            { question: "b)", attendu: "72" },
+            { question: "c)", attendu: "36" },
+            { question: "d)", attendu: "428" },
           ],
           correction:
-            "a) Un sac de $100$ bouchons, c'est une centaine.\nJe cherche le nombre de centaines de $36\\,572$. Je lis jusqu'aux centaines : $365$.\nElle remplit $365$ sacs. Il reste $72$ bouchons.\nb) Un carton, c'est un millier. Le nombre de milliers est $36$ : $36$ cartons pleins.\nc) Après les cartons, il reste $572$ bouchons. Or $572 + 428 = 1\\,000$.\nIl manque $428$ bouchons.\n⛔ Le piège : répondre $5$ sacs au a). C'est le chiffre des centaines, pas leur nombre.\nRéponse : a) $365$ sacs, reste $72$ ; b) $36$ cartons ; c) $428$ bouchons.",
+            "a) Un sac de $100$ bouchons, c'est une centaine.\nJe cherche le nombre de centaines de $36\\,572$. Je lis jusqu'aux centaines : $365$.\nElle remplit $365$ sacs.\nb) $365$ sacs font $36\\,500$ bouchons. Il reste $72$ bouchons.\nc) Un carton, c'est un millier. Le nombre de milliers est $36$ : $36$ cartons pleins.\nd) Après les cartons, il reste $572$ bouchons. Or $572 + 428 = 1\\,000$.\nIl manque $428$ bouchons.\n⛔ Le piège : répondre $5$ sacs au a). C'est le chiffre des centaines, pas leur nombre.\nRéponse : a) $365$ sacs ; b) $72$ bouchons ; c) $36$ cartons ; d) $428$ bouchons.",
           schema: ecranSeulement(numeration(["36572"], { surligne: 2 })),
           micros: ["entier_rang", "entier_decomposer", "entier_defi"],
         },
@@ -533,7 +533,7 @@ export const exercicesEntierNombre6e: FicheExercicesData = {
         {
           titre: "Le comptage des oiseaux",
           enonce:
-            "Un week-end, des bénévoles comptent les oiseaux d'une réserve naturelle.\nÉtourneaux : $125\\,400$ ; mouettes : $12\\,540$ ; grues : $1\\,254$.\na) Écris le nombre de mouettes en lettres.\nb) Range les trois espèces, de la plus nombreuse à la moins nombreuse.\nc) Encadre le nombre d'étourneaux entre deux dizaines de mille qui se suivent.\nd) Combien y a-t-il de centaines dans $125\\,400$ ? Compare avec le nombre de grues.",
+            "Un week-end, des bénévoles comptent les oiseaux d'une réserve naturelle.\nÉtourneaux : $125\\,400$ ; mouettes : $12\\,540$ ; grues : $1\\,254$.\na) Écris le nombre de mouettes en lettres.\nb) Range les trois espèces, de la plus nombreuse à la moins nombreuse.\nc) Encadre le nombre d'étourneaux entre deux dizaines de mille qui se suivent.\nd) Combien y a-t-il de centaines dans $125\\,400$ ?\ne) Compare ce nombre de centaines avec le nombre de grues.",
           reponses: [
             { question: "a)", attendu: ["douze mille cinq cent quarante", "douze-mille-cinq-cent-quarante"], exact: true },
             { question: "b)", attendu: ["étourneaux, mouettes, grues", "les étourneaux, les mouettes, les grues", "étourneaux ; mouettes ; grues", "étourneaux > mouettes > grues"], exact: true },
@@ -541,23 +541,23 @@ export const exercicesEntierNombre6e: FicheExercicesData = {
             { question: "d)", attendu: "1254" },
           ],
           correction:
-            "a) $12\\,540$ : « douze » mille, puis « cinq cent quarante ».\nOn écrit : douze mille cinq cent quarante.\nb) $125\\,400$ a $6$ chiffres, $12\\,540$ en a $5$, et $1\\,254$ en a $4$.\n$125\\,400 > 12\\,540 > 1\\,254$ : les étourneaux, les mouettes, puis les grues.\nc) $120\\,000 < 125\\,400 < 130\\,000$.\nd) Je lis jusqu'à la colonne des centaines : $1\\,254$ centaines.\nC'est le nombre de grues ! Il y a $100$ fois plus d'étourneaux que de grues.\n⭐ Dans le tableau, les chiffres $1$, $2$, $5$, $4$ glissent d'un rang à chaque ligne.\n⛔ Le piège du c) : encadrer entre $125\\,000$ et $126\\,000$. Ce sont des milliers.",
+            "a) $12\\,540$ : « douze » mille, puis « cinq cent quarante ».\nOn écrit : douze mille cinq cent quarante.\nb) $125\\,400$ a $6$ chiffres, $12\\,540$ en a $5$, et $1\\,254$ en a $4$.\n$125\\,400 > 12\\,540 > 1\\,254$ : les étourneaux, les mouettes, puis les grues.\nc) $120\\,000 < 125\\,400 < 130\\,000$.\nd) Je lis jusqu'à la colonne des centaines : $1\\,254$ centaines.\ne) C'est le nombre de grues ! Il y a $100$ fois plus d'étourneaux que de grues.\n⭐ Dans le tableau, les chiffres $1$, $2$, $5$, $4$ glissent d'un rang à chaque ligne.\n⛔ Le piège du c) : encadrer entre $125\\,000$ et $126\\,000$. Ce sont des milliers.",
           schema: numeration(["125400", "12540", "1254"], { noms: ["étourneaux", "mouettes", "grues"] }),
           micros: ["entier_comparer", "entier_encadrer", "entier_rang", "entier_lire_ecrire"],
         },
         {
           titre: "Le compteur de la voiture",
           enonce:
-            "Le compteur d'une voiture affiche $28\\,997$ km.\na) Écris les cinq nombres qu'il va afficher ensuite, kilomètre après kilomètre.\nb) Quand il passe de $28\\,999$ à $29\\,000$, combien de chiffres changent ?\nc) Encadre $28\\,997$ entre deux milliers qui se suivent. Duquel est-il le plus proche ?\nd) Quel est le prochain nombre affiché qui a cinq chiffres identiques ?",
+            "Le compteur d'une voiture affiche $28\\,997$ km.\na) Écris les cinq nombres qu'il va afficher ensuite, kilomètre après kilomètre.\nb) Quand il passe de $28\\,999$ à $29\\,000$, combien de chiffres changent ?\nc) Encadre $28\\,997$ entre deux milliers qui se suivent.\nd) De quel millier $28\\,997$ est-il le plus proche ?\ne) Quel est le prochain nombre affiché qui a cinq chiffres identiques ?",
           reponses: [
             { question: "a)", attendu: "28998 ; 28999 ; 29000 ; 29001 ; 29002" },
             { question: "b)", attendu: ["4", "quatre"] },
-            { question: "c) enc.", attendu: ["28000 ; 29000", "28000 < 28997 < 29000"] },
-            { question: "c) proc.", attendu: "29000" },
-            { question: "d)", attendu: "33333" },
+            { question: "c)", attendu: ["28000 ; 29000", "28000 < 28997 < 29000"] },
+            { question: "d)", attendu: "29000" },
+            { question: "e)", attendu: "33333" },
           ],
           correction:
-            "a) J'ajoute $1$ à chaque fois : $28\\,998$, $28\\,999$, $29\\,000$, $29\\,001$, $29\\,002$.\nb) Les unités, les dizaines et les centaines passent de $9$ à $0$.\nLes milliers passent de $8$ à $9$. Quatre chiffres changent.\nc) $28\\,000 < 28\\,997 < 29\\,000$. Il est à $3$ km de $29\\,000$ : il en est le plus proche.\nd) Les nombres à cinq chiffres identiques : $11\\,111$, $22\\,222$, $33\\,333$…\nLe premier après $28\\,997$ est $33\\,333$.\n⛔ Le piège du d) : répondre $22\\,222$. Le compteur l'a déjà dépassé.\nRéponse : a) de $28\\,998$ à $29\\,002$ ; b) quatre ; c) $29\\,000$ ; d) $33\\,333$.",
+            "a) J'ajoute $1$ à chaque fois : $28\\,998$, $28\\,999$, $29\\,000$, $29\\,001$, $29\\,002$.\nb) Les unités, les dizaines et les centaines passent de $9$ à $0$.\nLes milliers passent de $8$ à $9$. Quatre chiffres changent.\nc) $28\\,000 < 28\\,997 < 29\\,000$.\nd) Il est à $3$ km de $29\\,000$ : il en est le plus proche.\ne) Les nombres à cinq chiffres identiques : $11\\,111$, $22\\,222$, $33\\,333$…\nLe premier après $28\\,997$ est $33\\,333$.\n⛔ Le piège du e) : répondre $22\\,222$. Le compteur l'a déjà dépassé.\nRéponse : a) de $28\\,998$ à $29\\,002$ ; b) quatre ; c) $28\\,000 < 28\\,997 < 29\\,000$ ; d) $29\\,000$ ; e) $33\\,333$.",
           schema: droiteRel(28995, 29005, 1, [
             { value: 28997, label: "départ", color: NOIR },
             { value: 29002, label: "après", color: VERT },

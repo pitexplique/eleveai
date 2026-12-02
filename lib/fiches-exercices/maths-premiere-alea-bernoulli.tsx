@@ -209,38 +209,38 @@ export const exercicesAleaBernoulliPremiere: FicheExercicesData = {
         {
           titre: "Le carbone 14",
           enonce:
-            "Le carbone 14 est radioactif : un noyau a une chance sur deux de se désintégrer en $5\\,730$ ans environ, sa demi-vie. On observe $3$ noyaux pendant $5\\,730$ ans, et on compte ceux qui se désintègrent.\na) Décrire l'épreuve de Bernoulli pour un noyau.\nb) Est-ce une répétition d'épreuves identiques et indépendantes ? Justifier.",
+            "Le carbone 14 est radioactif : un noyau a une chance sur deux de se désintégrer en $5\\,730$ ans environ, sa demi-vie. On observe $3$ noyaux pendant $5\\,730$ ans, et on compte ceux qui se désintègrent.\na) Décrire l'épreuve de Bernoulli pour un noyau.\nb) Est-ce une répétition d'épreuves identiques et indépendantes ?\nc) Justifier la réponse.",
           reponses: [
             { question: "a) p", attendu: "0,5" },
             { question: "b)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Pour un noyau : « se désintégrer pendant les $5\\,730$ ans » (succès) ou non. $p = 0{,}5$.\nb) Identiques : les trois noyaux sont du même élément, ils ont la même demi-vie, donc le même $p$.\nIndépendantes : un noyau se désintègre au hasard, sans tenir compte des autres.\nC'est une répétition de $n = 3$ épreuves de Bernoulli identiques et indépendantes, avec $p = 0{,}5$.\n⭐ C'est ce hasard régulier qui permet de dater un os ou un morceau de bois avec le carbone 14.\nL'arbre des deux premiers noyaux ($D$ : désintégré) recopie les mêmes branches : c'est la marque d'épreuves identiques et indépendantes.",
+            "a) Pour un noyau : « se désintégrer pendant les $5\\,730$ ans » (succès) ou non. $p = 0{,}5$.\nb) Oui.\nc) Identiques : les trois noyaux sont du même élément, ils ont la même demi-vie, donc le même $p$.\nIndépendantes : un noyau se désintègre au hasard, sans tenir compte des autres.\nC'est une répétition de $n = 3$ épreuves de Bernoulli identiques et indépendantes, avec $p = 0{,}5$.\n⭐ C'est ce hasard régulier qui permet de dater un os ou un morceau de bois avec le carbone 14.\nL'arbre des deux premiers noyaux ($D$ : désintégré) recopie les mêmes branches : c'est la marque d'épreuves identiques et indépendantes.",
           schema: ecranSeulement(arbre([{ label: "D1", proba: "0,5", enfants: [{ label: "D2", proba: "0,5" }, { label: "non D2", proba: "0,5" }] }, { label: "non D1", proba: "0,5", enfants: [{ label: "D2", proba: "0,5" }, { label: "non D2", proba: "0,5" }] }])),
           micros: ["alea_bern_repetition"],
         },
         {
           titre: "Le sondage dans une ville",
           enonce:
-            "Dans une ville de $100\\,000$ électeurs, $40\\,000$ votent pour la liste A (modèle). Un sondeur interroge des électeurs au hasard, sans jamais interroger deux fois la même personne : c'est un tirage sans remise.\na) Le premier électeur interrogé vote A. Quelle est la probabilité que le second vote A ? Comparer à un tirage avec remise.\nb) Peut-on considérer les réponses comme une répétition d'épreuves de Bernoulli indépendantes ?",
+            "Dans une ville de $100\\,000$ électeurs, $40\\,000$ votent pour la liste A (modèle). Un sondeur interroge des électeurs au hasard, sans jamais interroger deux fois la même personne : c'est un tirage sans remise.\na) Le premier électeur interrogé vote A. Quelle est la probabilité que le second vote A ?\nb) Comparer ce résultat à la probabilité obtenue avec un tirage avec remise.\nc) Peut-on considérer les réponses comme une répétition d'épreuves de Bernoulli indépendantes ?",
           reponses: [
             { question: "a)", attendu: "39999/99999", tolerance: 0.000001 },
-            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Après un électeur de A, il reste $39\\,999$ électeurs de A sur $99\\,999$ : $\\dfrac{39\\,999}{99\\,999} \\approx 0{,}399994$.\nAvec remise, ce serait exactement $\\dfrac{40\\,000}{100\\,000} = 0{,}4$.\nb) La différence est minuscule : on peut traiter ce tirage sans remise comme un tirage avec remise.\nLes réponses forment, en bonne approximation, une répétition d'épreuves de Bernoulli indépendantes, avec $p = 0{,}4$.\n⭐ C'est l'hypothèse qui fonde les sondages : on interroge peu de personnes dans une population immense.",
+            "a) Après un électeur de A, il reste $39\\,999$ électeurs de A sur $99\\,999$ : $\\dfrac{39\\,999}{99\\,999} \\approx 0{,}399994$.\nb) Avec remise, ce serait exactement $\\dfrac{40\\,000}{100\\,000} = 0{,}4$. La différence est minuscule.\nc) On peut traiter ce tirage sans remise comme un tirage avec remise.\nLes réponses forment, en bonne approximation, une répétition d'épreuves de Bernoulli indépendantes, avec $p = 0{,}4$.\n⭐ C'est l'hypothèse qui fonde les sondages : on interroge peu de personnes dans une population immense.",
           schema: tableau(["", "Avec remise", "Sans remise"], ["2e vote A si 1er vote A", "0,4", "≈ 0,399994"]),
           micros: ["alea_bern_avec_sans_remise"],
         },
         {
           titre: "Le sachet de graines",
           enonce:
-            "Un sachet contient $500$ graines de radis ; le fabricant annonce que $80$ % germent. Un jardinier sème $3$ graines prises au hasard dans le sachet, au même endroit du potager.\na) Décrire l'épreuve de Bernoulli pour une graine.\nb) Les trois épreuves sont-elles identiques ? indépendantes ? Discuter.",
+            "Un sachet contient $500$ graines de radis ; le fabricant annonce que $80$ % germent. Un jardinier sème $3$ graines prises au hasard dans le sachet, au même endroit du potager.\na) Décrire l'épreuve de Bernoulli pour une graine.\nb) Les trois épreuves sont-elles identiques ?\nc) Les trois épreuves sont-elles indépendantes ?",
           reponses: [
             { question: "a) p", attendu: "0,8" },
           ],
           correction:
-            "a) Pour une graine : « elle germe » (succès) ou non, avec $p = 0{,}8$.\nb) Les graines sont tirées sans remise, mais dans $500$ : la composition du sachet ne change presque pas. On peut les considérer comme identiques.\nIndépendance : elles sont semées au même endroit. Un coup de froid ou une sécheresse toucherait les trois ensemble : l'indépendance est une hypothèse, raisonnable si le sol et la météo sont bons.\n⭐ En pratique, on admet le modèle de Bernoulli, en sachant ce qu'il suppose.",
+            "a) Pour une graine : « elle germe » (succès) ou non, avec $p = 0{,}8$.\nb) Les graines sont tirées sans remise, mais dans $500$ : la composition du sachet ne change presque pas. On peut les considérer comme identiques.\nc) Indépendance : elles sont semées au même endroit. Un coup de froid ou une sécheresse toucherait les trois ensemble : l'indépendance est une hypothèse, raisonnable si le sol et la météo sont bons.\n⭐ En pratique, on admet le modèle de Bernoulli, en sachant ce qu'il suppose.",
           schema: ecranSeulement(
             arbre([
               { label: "G1", proba: "0,8", enfants: [{ label: "G2", proba: "0,8" }, { label: "non G2", proba: "0,2" }] },
@@ -292,14 +292,14 @@ export const exercicesAleaBernoulliPremiere: FicheExercicesData = {
         {
           titre: "Le jeu de dé",
           enonce:
-            "À un jeu, on lance $4$ fois un dé équilibré ; on gagne un point à chaque « $5$ » ou « $6$ ».\na) Décrire l'épreuve de Bernoulli.\nb) Justifier qu'il s'agit d'une répétition d'épreuves identiques et indépendantes, et donner $n$ et $p$.",
+            "À un jeu, on lance $4$ fois un dé équilibré ; on gagne un point à chaque « $5$ » ou « $6$ ».\na) Décrire l'épreuve de Bernoulli.\nb) Justifier qu'il s'agit d'une répétition d'épreuves identiques et indépendantes.\nc) Donner les paramètres $n$ et $p$ de cette répétition.",
           figure: de([5, 6]),
           reponses: [
             { question: "a) p", attendu: "1/3" },
-            { question: "b) n", attendu: "4" },
+            { question: "c) n", attendu: "4" },
           ],
           correction:
-            "a) Le succès : « obtenir $5$ ou $6$ ». Deux faces sur six : $p = \\dfrac{2}{6} = \\dfrac{1}{3}$. L'échec : $1 - \\dfrac{1}{3} = \\dfrac{2}{3}$.\nb) Même dé, même règle : chaque lancer a la même probabilité $\\dfrac{1}{3}$. Les lancers sont identiques.\nLe dé n'a pas de mémoire : ils sont indépendants.\nC'est une répétition de $n = 4$ épreuves de Bernoulli de paramètre $p = \\dfrac{1}{3}$.\n⭐ Le succès peut regrouper plusieurs faces : il suffit qu'il y ait deux issues, « succès » et « le reste ».",
+            "a) Le succès : « obtenir $5$ ou $6$ ». Deux faces sur six : $p = \\dfrac{2}{6} = \\dfrac{1}{3}$. L'échec : $1 - \\dfrac{1}{3} = \\dfrac{2}{3}$.\nb) Même dé, même règle : chaque lancer a la même probabilité $\\dfrac{1}{3}$. Les lancers sont identiques.\nLe dé n'a pas de mémoire : ils sont indépendants.\nc) C'est une répétition de $n = 4$ épreuves de Bernoulli de paramètre $p = \\dfrac{1}{3}$.\n⭐ Le succès peut regrouper plusieurs faces : il suffit qu'il y ait deux issues, « succès » et « le reste ».",
           micros: ["alea_bern_epreuve", "alea_bern_repetition"],
         },
       ],
@@ -318,14 +318,14 @@ export const exercicesAleaBernoulliPremiere: FicheExercicesData = {
         {
           titre: "Les conscrits du XIXᵉ siècle",
           enonce:
-            "Au XIXᵉ siècle, en France, une partie des jeunes hommes est désignée pour le service militaire par tirage au sort : chacun tire un numéro, et un « mauvais numéro » l'envoie à l'armée. Dans un canton (modèle), l'urne contient $100$ numéros, dont $30$ mauvais. Chaque conscrit garde le numéro qu'il a tiré.\na) Pour le premier conscrit, décrire l'épreuve de Bernoulli.\nb) Les tirages des conscrits successifs sont-ils indépendants ? Construire l'arbre des deux premiers tirages.\nc) Calculer la probabilité que les deux premiers conscrits tirent un mauvais numéro, et comparer au cas « avec remise ».",
+            "Au XIXᵉ siècle, en France, une partie des jeunes hommes est désignée pour le service militaire par tirage au sort : chacun tire un numéro, et un « mauvais numéro » l'envoie à l'armée. Dans un canton (modèle), l'urne contient $100$ numéros, dont $30$ mauvais. Chaque conscrit garde le numéro qu'il a tiré.\na) Pour le premier conscrit, décrire l'épreuve de Bernoulli.\nb) Les tirages des conscrits successifs sont-ils indépendants ?\nc) Construire l'arbre des deux premiers tirages.\nd) Calculer la probabilité que les deux premiers conscrits tirent un mauvais numéro.\ne) Comparer ce résultat au cas « avec remise ».",
           reponses: [
             { question: "a) p", attendu: "0,3" },
             { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "29/330", tolerance: 0.001 },
+            { question: "d)", attendu: "29/330", tolerance: 0.001 },
           ],
           correction:
-            "a) Succès (du point de vue de l'armée) : « tirer un mauvais numéro », avec $p = \\dfrac{30}{100} = 0{,}3$.\nb) Chacun garde son numéro : c'est un tirage SANS remise. Si le premier tire un mauvais numéro, il en reste $29$ sur $99$ ; sinon, il en reste $30$ sur $99$.\nLa probabilité du second dépend du premier : les tirages ne sont pas indépendants.\nc) $0{,}3 \\times \\dfrac{29}{99} = \\dfrac{29}{330} \\approx 0{,}088$. Avec remise, ce serait $0{,}3 \\times 0{,}3 = 0{,}09$.\n⭐ L'écart est petit, car l'urne contient $100$ numéros. Mais le principe compte : un numéro tiré n'est plus disponible pour les suivants.",
+            "a) Succès (du point de vue de l'armée) : « tirer un mauvais numéro », avec $p = \\dfrac{30}{100} = 0{,}3$.\nb) Chacun garde son numéro : c'est un tirage SANS remise. Si le premier tire un mauvais numéro, il en reste $29$ sur $99$ ; sinon, il en reste $30$ sur $99$.\nLa probabilité du second dépend du premier : les tirages ne sont pas indépendants.\nc) Premier niveau : mauvais $0{,}3$, bon $0{,}7$. Derrière « mauvais » : mauvais $\\dfrac{29}{99}$, bon $\\dfrac{70}{99}$. Derrière « bon » : mauvais $\\dfrac{30}{99}$, bon $\\dfrac{69}{99}$.\nd) $0{,}3 \\times \\dfrac{29}{99} = \\dfrac{29}{330} \\approx 0{,}088$.\ne) Avec remise, ce serait $0{,}3 \\times 0{,}3 = 0{,}09$ : un peu plus que $0{,}088$.\n⭐ L'écart est petit, car l'urne contient $100$ numéros. Mais le principe compte : un numéro tiré n'est plus disponible pour les suivants.",
           schema: arbre([
             { label: "Mauvais", proba: "0,3", enfants: [{ label: "Mauvais", proba: "29/99" }, { label: "Bon", proba: "70/99" }] },
             { label: "Bon", proba: "0,7", enfants: [{ label: "Mauvais", proba: "30/99" }, { label: "Bon", proba: "69/99" }] },
@@ -335,13 +335,13 @@ export const exercicesAleaBernoulliPremiere: FicheExercicesData = {
         {
           titre: "Le carton de thermocouples",
           enonce:
-            "Un laboratoire de physique reçoit un carton de $20$ thermocouples (des capteurs de température), dont $4$ sont défectueux ($D$). Un technicien en prend $2$ au hasard pour les tester.\na) Construire l'arbre des deux prélèvements.\nb) Calculer la probabilité que les deux soient défectueux.\nc) Le fournisseur affirme que $20$ % de sa production est défectueuse. Pour deux capteurs pris au hasard dans toute sa production, quelle serait cette probabilité ? Pourquoi le résultat diffère-t-il ?",
+            "Un laboratoire de physique reçoit un carton de $20$ thermocouples (des capteurs de température), dont $4$ sont défectueux ($D$). Un technicien en prend $2$ au hasard pour les tester.\na) Construire l'arbre des deux prélèvements.\nb) Calculer la probabilité que les deux soient défectueux.\nc) Le fournisseur affirme que $20$ % de sa production est défectueuse. Pour deux capteurs pris au hasard dans toute sa production, quelle serait cette probabilité ?\nd) Pourquoi ce résultat diffère-t-il de celui du b) ?",
           reponses: [
             { question: "b)", attendu: "3/95", tolerance: 0.001 },
             { question: "c)", attendu: "0,04" },
           ],
           correction:
-            "a) Premier : $D$ avec $\\dfrac{4}{20} = 0{,}2$. Si le premier est défectueux, il en reste $3$ sur $19$ ; sinon, $4$ sur $19$.\nb) $0{,}2 \\times \\dfrac{3}{19} = \\dfrac{3}{95} \\approx 0{,}032$.\nc) Dans une production immense, les prélèvements sont indépendants : $0{,}2 \\times 0{,}2 = 0{,}04$.\nLe carton ne contient que $20$ capteurs : un défectueux retiré fait nettement baisser la part des défectueux restants.\n⭐ Le même « $20$ % » donne deux modèles différents selon qu'on puise dans un petit carton ou dans une production entière.",
+            "a) Premier : $D$ avec $\\dfrac{4}{20} = 0{,}2$. Si le premier est défectueux, il en reste $3$ sur $19$ ; sinon, $4$ sur $19$.\nb) $0{,}2 \\times \\dfrac{3}{19} = \\dfrac{3}{95} \\approx 0{,}032$.\nc) Dans une production immense, les prélèvements sont indépendants : $0{,}2 \\times 0{,}2 = 0{,}04$.\nd) Le carton ne contient que $20$ capteurs : un défectueux retiré fait nettement baisser la part des défectueux restants.\n⭐ Le même « $20$ % » donne deux modèles différents selon qu'on puise dans un petit carton ou dans une production entière.",
           schema: arbre([
             { label: "D", proba: "0,2", enfants: [{ label: "D", proba: "3/19" }, { label: "non D", proba: "16/19" }] },
             { label: "non D", proba: "0,8", enfants: [{ label: "D", proba: "4/19" }, { label: "non D", proba: "15/19" }] },

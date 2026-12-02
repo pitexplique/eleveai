@@ -373,15 +373,15 @@ export const exercicesFactorisation4e: FicheExercicesData = {
           micros: ["litteral_factoriser_simple"],
         },
         {
-          enonce: "Quatre élèves ont factorisé $18x + 24$.\nInès : $2(9x + 12)$. Malo : $3(6x + 8)$. Yanis : $6(3x + 4)$. Léa : $1{,}5(12x + 16)$.\na) Développe chaque écriture. Sont-elles toutes égales à $18x + 24$ ?\nb) La consigne était « factorise ». Qui a vraiment terminé ? Pourquoi ?\nc) Factorise le plus possible : $20t - 30$, puis $24n + 16$.",
+          enonce: "Quatre élèves ont factorisé $18x + 24$.\nInès : $2(9x + 12)$. Malo : $3(6x + 8)$. Yanis : $6(3x + 4)$. Léa : $1{,}5(12x + 16)$.\na) Développe chaque écriture.\nb) Ces quatre écritures sont-elles toutes égales à $18x + 24$ ?\nc) La consigne était « factorise ». Qui a vraiment terminé ?\nd) Justifier la réponse au c).\ne) Factorise le plus possible $20t - 30$.\nf) Factorise le plus possible $24n + 16$.",
           reponses: [
-            { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: ["Yanis"] },
-            { question: "c) 1", attendu: ["10(2t-3)", "10(-3+2t)"], exact: true },
-            { question: "c) 2", attendu: ["8(3n+2)", "8(2+3n)"], exact: true },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["Yanis"] },
+            { question: "e)", attendu: ["10(2t-3)", "10(-3+2t)"], exact: true },
+            { question: "f)", attendu: ["8(3n+2)", "8(2+3n)"], exact: true },
           ],
           correction:
-            "a) Je développe : $2(9x + 12) = 18x + 24$ ; $3(6x + 8) = 18x + 24$ ; $6(3x + 4) = 18x + 24$ ; $1{,}5(12x + 16) = 18x + 24$. Les quatre écritures sont égales à $18x + 24$.\nb) « Factorise » veut dire : factorise LE PLUS POSSIBLE, avec le plus grand facteur commun entier. Dans $9x + 12$, il reste le facteur $3$ ; dans $6x + 8$, il reste $2$. Dans $3x + 4$, plus rien n'est commun : seul Yanis a terminé. Léa a pris un nombre décimal : on met en facteur un nombre entier, le plus grand qui divise $18$ et $24$, c'est-à-dire $6$.\nc) Le plus grand nombre qui divise $20$ et $30$ est $10$ : $20t - 30 = 10(2t - 3)$. Le plus grand nombre qui divise $24$ et $16$ est $8$ : $24n + 16 = 8(3n + 2)$.\n⛔ Le piège : s'arrêter au premier facteur trouvé, comme Inès avec $2$. Son écriture est juste, mais pas finie : je vérifie toujours que plus rien n'est commun dans la parenthèse.\nRéponse : a) oui, toutes ; b) seul Yanis, avec $6(3x + 4)$ ; c) $10(2t - 3)$ et $8(3n + 2)$.",
+            "a) Je développe : $2(9x + 12) = 18x + 24$ ; $3(6x + 8) = 18x + 24$ ; $6(3x + 4) = 18x + 24$ ; $1{,}5(12x + 16) = 18x + 24$.\nb) Les quatre écritures sont égales à $18x + 24$.\nc) Seul Yanis a terminé.\nd) « Factorise » veut dire : factorise LE PLUS POSSIBLE, avec le plus grand facteur commun entier. Dans $9x + 12$, il reste le facteur $3$ ; dans $6x + 8$, il reste $2$. Dans $3x + 4$, plus rien n'est commun. Léa a pris un nombre décimal : on met en facteur un nombre entier, le plus grand qui divise $18$ et $24$, c'est-à-dire $6$.\ne) Le plus grand nombre qui divise $20$ et $30$ est $10$ : $20t - 30 = 10(2t - 3)$.\nf) Le plus grand nombre qui divise $24$ et $16$ est $8$ : $24n + 16 = 8(3n + 2)$.\n⛔ Le piège : s'arrêter au premier facteur trouvé, comme Inès avec $2$. Son écriture est juste, mais pas finie : je vérifie toujours que plus rien n'est commun dans la parenthèse.\nRéponse : b) oui, toutes ; c) seul Yanis, avec $6(3x + 4)$ ; e) $10(2t - 3)$ ; f) $8(3n + 2)$.",
           schema: table(["écriture", "développée", "finie ?"], [
             ["2(9x + 12)", "18x + 24", "non"],
             ["3(6x + 8)", "18x + 24", "non"],
@@ -495,13 +495,13 @@ export const exercicesFactorisation4e: FicheExercicesData = {
           micros: ["litteral_factoriser_simple", "litteral_facteur_commun"],
         },
         {
-          enonce: "Un club de basket équipe ses $12$ joueuses. Pour chacune, il achète un maillot à $x$ € et une paire de chaussettes à $6$ €. Le trésorier écrit la dépense : $12x + 72$.\na) Que représentent $12x$ et $72$ ?\nb) Factorise $12x + 72$. Que représente la parenthèse ?\nc) Un maillot coûte $25$ €. Calcule la dépense avec chacune des deux écritures.",
+          enonce: "Un club de basket équipe ses $12$ joueuses. Pour chacune, il achète un maillot à $x$ € et une paire de chaussettes à $6$ €. Le trésorier écrit la dépense : $12x + 72$.\na) Que représentent $12x$ et $72$ ?\nb) Factorise $12x + 72$.\nc) Que représente la parenthèse de cette forme factorisée ?\nd) Un maillot coûte $25$ €. Calcule la dépense avec chacune des deux écritures.",
           reponses: [
             { question: "b)", attendu: ["12(x+6)", "12(6+x)"], exact: true },
-            { question: "c)", attendu: "372" },
+            { question: "d)", attendu: "372" },
           ],
           correction:
-            "a) $12x$, c'est $12$ maillots à $x$ € : le prix des maillots. $72$, c'est $12 \\times 6$ : le prix des $12$ paires de chaussettes.\nb) Le plus grand nombre qui divise $12$ et $72$ est $12$, car $72 = 12 \\times 6$. Donc $12x + 72 = 12(x + 6)$.\nLa parenthèse $x + 6$, c'est le prix de l'équipement d'UNE joueuse : un maillot et une paire de chaussettes.\nc) Avec la somme : $12 \\times 25 + 72 = 300 + 72 = 372$. Avec le produit : $12 \\times (25 + 6) = 12 \\times 31 = 372$. Les deux donnent $372$ €.\n⛔ Le piège du b) : mettre seulement $6$ en facteur, et écrire $6(2x + 12)$. C'est juste, mais $2x + 12$ a encore $2$ en commun ; et la parenthèse ne dit plus rien de la situation.\nRéponse : a) le prix des maillots et celui des chaussettes ; b) $12(x + 6)$, le prix pour une joueuse ; c) $372$ €.",
+            "a) $12x$, c'est $12$ maillots à $x$ € : le prix des maillots. $72$, c'est $12 \\times 6$ : le prix des $12$ paires de chaussettes.\nb) Le plus grand nombre qui divise $12$ et $72$ est $12$, car $72 = 12 \\times 6$. Donc $12x + 72 = 12(x + 6)$.\nc) La parenthèse $x + 6$, c'est le prix de l'équipement d'UNE joueuse : un maillot et une paire de chaussettes.\nd) Avec la somme : $12 \\times 25 + 72 = 300 + 72 = 372$. Avec le produit : $12 \\times (25 + 6) = 12 \\times 31 = 372$. Les deux donnent $372$ €.\n⛔ Le piège du b) : mettre seulement $6$ en facteur, et écrire $6(2x + 12)$. C'est juste, mais $2x + 12$ a encore $2$ en commun ; et la parenthèse ne dit plus rien de la situation.\nRéponse : a) le prix des maillots et celui des chaussettes ; b) $12(x + 6)$ ; c) le prix pour une joueuse ; d) $372$ €.",
           schema: rectangle("12", ["x", "6"], ["12x", "72"], "12x + 72 = 12(x + 6)"),
           micros: ["litteral_facteur_commun", "litteral_factoriser_simple"],
         },
@@ -519,15 +519,15 @@ export const exercicesFactorisation4e: FicheExercicesData = {
           micros: ["litteral_factoriser_simple", "litteral_factoriser_verifier"],
         },
         {
-          enonce: "Programme A : choisir un nombre ; le multiplier par $6$ ; ajouter $15$.\nProgramme B : choisir un nombre ; le multiplier par $2$ ; ajouter $5$ ; multiplier le résultat par $3$.\na) Applique les deux programmes à $4$, puis à $10$.\nb) On choisit un nombre $x$. Écris le résultat du programme A.\nc) Factorise ce résultat, et explique pourquoi les deux programmes donnent toujours le même nombre.",
+          enonce: "Programme A : choisir un nombre ; le multiplier par $6$ ; ajouter $15$.\nProgramme B : choisir un nombre ; le multiplier par $2$ ; ajouter $5$ ; multiplier le résultat par $3$.\na) Applique les deux programmes à $4$.\nb) Applique les deux programmes à $10$.\nc) On choisit un nombre $x$. Écris le résultat du programme A.\nd) Factorise ce résultat.\ne) Explique pourquoi les deux programmes donnent toujours le même nombre.",
           reponses: [
-            { question: "a) 4", attendu: "39 ; 39" },
-            { question: "a) 10", attendu: "75 ; 75" },
-            { question: "b)", attendu: "6x + 15" },
-            { question: "c)", attendu: ["3(2x+5)", "3(5+2x)"], exact: true },
+            { question: "a)", attendu: "39 ; 39" },
+            { question: "b)", attendu: "75 ; 75" },
+            { question: "c)", attendu: "6x + 15" },
+            { question: "d)", attendu: ["3(2x+5)", "3(5+2x)"], exact: true },
           ],
           correction:
-            "a) Avec $4$ : A donne $4 \\times 6 + 15 = 39$ ; B donne $(4 \\times 2 + 5) \\times 3 = 13 \\times 3 = 39$.\nAvec $10$ : A donne $10 \\times 6 + 15 = 75$ ; B donne $(10 \\times 2 + 5) \\times 3 = 25 \\times 3 = 75$.\nb) $x$ multiplié par $6$, puis $15$ de plus : $6x + 15$.\nc) $3$ divise $6$ et $15$ : $6x + 15 = 3(2x + 5)$. Or le programme B calcule exactement $3 \\times (2x + 5)$ : d'abord $2x + 5$, puis fois $3$. Les deux programmes donnent le même nombre, pour TOUT nombre $x$.\n⛔ Le piège : croire que les deux essais du a) prouvent la règle. Ils donnent une idée ; c'est la factorisation qui la prouve pour tous les nombres.\nRéponse : a) $39$ et $39$, puis $75$ et $75$ ; b) $6x + 15$ ; c) $6x + 15 = 3(2x + 5)$, c'est le programme B.",
+            "a) Avec $4$ : A donne $4 \\times 6 + 15 = 39$ ; B donne $(4 \\times 2 + 5) \\times 3 = 13 \\times 3 = 39$.\nb) Avec $10$ : A donne $10 \\times 6 + 15 = 75$ ; B donne $(10 \\times 2 + 5) \\times 3 = 25 \\times 3 = 75$.\nc) $x$ multiplié par $6$, puis $15$ de plus : $6x + 15$.\nd) $3$ divise $6$ et $15$ : $6x + 15 = 3(2x + 5)$.\ne) Or le programme B calcule exactement $3 \\times (2x + 5)$ : d'abord $2x + 5$, puis fois $3$. Les deux programmes donnent le même nombre, pour TOUT nombre $x$.\n⛔ Le piège : croire que les deux essais du a) et du b) prouvent la règle. Ils donnent une idée ; c'est la factorisation qui la prouve pour tous les nombres.\nRéponse : a) $39$ et $39$ ; b) $75$ et $75$ ; c) $6x + 15$ ; d) $3(2x + 5)$ ; e) $3(2x + 5)$, c'est le calcul du programme B.",
           schema: ecranSeulement(
             table(["x", "programme A", "programme B"], [
               ["4", "39", "39"],
@@ -592,67 +592,69 @@ export const exercicesFactorisation4e: FicheExercicesData = {
         {
           titre: "La fresque du collège",
           enonce:
-            "Des élèves peignent une fresque sur un mur de $3$ m de haut. Elle a trois panneaux côte à côte, de même hauteur : un de $x$ m de long, un de $2x$ m, et un de $4$ m.\na) Écris l'aire de chaque panneau, puis l'aire totale, réduite.\nb) Factorise l'aire totale. Que représente la parenthèse ?\nc) Pour $x = 2{,}5$, calcule la longueur de la fresque, puis son aire de deux façons.\nd) Un pot de peinture couvre $6$ m². Combien de pots faut-il pour $x = 2{,}5$ ?",
+            "Des élèves peignent une fresque sur un mur de $3$ m de haut. Elle a trois panneaux côte à côte, de même hauteur : un de $x$ m de long, un de $2x$ m, et un de $4$ m.\na) Écris l'aire de chaque panneau.\nb) Écris l'aire totale, réduite.\nc) Factorise l'aire totale.\nd) Que représente la parenthèse de cette forme factorisée ?\ne) Pour $x = 2{,}5$, calcule la longueur de la fresque.\nf) Pour $x = 2{,}5$, calcule l'aire de la fresque, de deux façons.\ng) Un pot de peinture couvre $6$ m². Combien de pots faut-il pour $x = 2{,}5$ ?",
           reponses: [
-            { question: "a) aires", attendu: "3x ; 6x ; 12" },
-            { question: "a) total", attendu: ["9x+12", "12+9x"], exact: true },
-            { question: "b)", attendu: ["3(3x+4)", "3(4+3x)"], exact: true },
-            { question: "c) L", attendu: "11,5" },
-            { question: "c) aire", attendu: "34,5" },
-            { question: "d)", attendu: "6" },
+            { question: "a)", attendu: "3x ; 6x ; 12" },
+            { question: "b)", attendu: ["9x+12", "12+9x"], exact: true },
+            { question: "c)", attendu: ["3(3x+4)", "3(4+3x)"], exact: true },
+            { question: "e)", attendu: "11,5" },
+            { question: "f)", attendu: "34,5" },
+            { question: "g)", attendu: "6" },
           ],
           figure: rectangle("3", ["x", "2x", "4"], ["?", "?", "?"]),
           correction:
-            "a) L'aire d'un rectangle, c'est hauteur × longueur. Les panneaux : $3 \\times x = 3x$ ; $3 \\times 2x = 6x$ ; $3 \\times 4 = 12$ (en m²). L'aire totale : $3x + 6x + 12 = 9x + 12$.\nb) $3$ divise $9$ et $12$ : $9x + 12 = 3(3x + 4)$. La hauteur est $3$ m, donc la parenthèse $3x + 4$ est la longueur totale de la fresque : $x + 2x + 4$.\nc) La longueur : $3 \\times 2{,}5 + 4 = 11{,}5$ m. L'aire avec la somme : $9 \\times 2{,}5 + 12 = 34{,}5$. Avec le produit : $3 \\times 11{,}5 = 34{,}5$. L'aire est $34{,}5$ m².\nd) $34{,}5 \\div 6 = 5{,}75$ : $5$ pots ne suffisent pas, il en faut $6$.\n⛔ Le piège du b) : lire $3x + 4$ comme une aire. C'est une longueur : l'aire, c'est $3$ fois cette longueur.\nRéponse : a) $3x$, $6x$ et $12$ ; $9x + 12$ ; b) $3(3x + 4)$, la longueur ; c) $11{,}5$ m et $34{,}5$ m² ; d) $6$ pots.",
+            "a) L'aire d'un rectangle, c'est hauteur × longueur. Les panneaux : $3 \\times x = 3x$ ; $3 \\times 2x = 6x$ ; $3 \\times 4 = 12$ (en m²).\nb) L'aire totale : $3x + 6x + 12 = 9x + 12$.\nc) $3$ divise $9$ et $12$ : $9x + 12 = 3(3x + 4)$.\nd) La hauteur est $3$ m, donc la parenthèse $3x + 4$ est la longueur totale de la fresque : $x + 2x + 4$.\ne) La longueur : $3 \\times 2{,}5 + 4 = 11{,}5$ m.\nf) L'aire avec la somme : $9 \\times 2{,}5 + 12 = 34{,}5$. Avec le produit : $3 \\times 11{,}5 = 34{,}5$. L'aire est $34{,}5$ m².\ng) $34{,}5 \\div 6 = 5{,}75$ : $5$ pots ne suffisent pas, il en faut $6$.\n⛔ Le piège du d) : lire $3x + 4$ comme une aire. C'est une longueur : l'aire, c'est $3$ fois cette longueur.\nRéponse : a) $3x$, $6x$ et $12$ ; b) $9x + 12$ ; c) $3(3x + 4)$ ; d) la longueur ; e) $11{,}5$ m ; f) $34{,}5$ m² ; g) $6$ pots.",
           micros: ["litteral_factoriser_simple", "litteral_factoriser_verifier"],
         },
         {
           titre: "Trois nombres qui se suivent",
           enonce:
-            "Hugo choisit trois nombres entiers qui se suivent, et les additionne.\na) Fais-le avec $8$, $9$ et $10$, puis avec $41$, $42$ et $43$. Divise chaque somme par $3$ : que remarques-tu ?\nb) On appelle $n$ le plus petit des trois nombres. Écris les deux autres, puis la somme, réduite.\nc) Factorise la somme. Explique pourquoi elle est toujours un multiple de $3$, et égale à $3$ fois le nombre du milieu.\nd) Trois nombres qui se suivent ont pour somme $132$. Lesquels ?",
+            "Hugo choisit trois nombres entiers qui se suivent, et les additionne.\na) Calcule les sommes $8 + 9 + 10$ et $41 + 42 + 43$.\nb) Divise chaque somme par $3$ : que remarques-tu ?\nc) On appelle $n$ le plus petit des trois nombres. Écris les deux autres en fonction de $n$.\nd) Écris la somme des trois nombres, réduite.\ne) Factorise cette somme.\nf) Explique pourquoi la somme est toujours un multiple de $3$.\ng) Explique pourquoi la somme est égale à $3$ fois le nombre du milieu.\nh) Trois nombres qui se suivent ont pour somme $132$. Lesquels ?",
           reponses: [
             { question: "a) 1", attendu: "27" },
             { question: "a) 2", attendu: "126" },
-            { question: "b)", attendu: ["3n+3", "3+3n"], exact: true },
-            { question: "c)", attendu: ["3(n+1)", "3(1+n)"], exact: true },
-            { question: "d)", attendu: "43 ; 44 ; 45" },
+            { question: "d)", attendu: ["3n+3", "3+3n"], exact: true },
+            { question: "e)", attendu: ["3(n+1)", "3(1+n)"], exact: true },
+            { question: "h)", attendu: "43 ; 44 ; 45" },
           ],
           correction:
-            "a) $8 + 9 + 10 = 27$ et $27 \\div 3 = 9$. $41 + 42 + 43 = 126$ et $126 \\div 3 = 42$. Chaque fois, la somme divisée par $3$ donne le nombre du milieu.\nb) Les deux autres sont $n + 1$ et $n + 2$. La somme : $n + n + 1 + n + 2 = 3n + 3$.\nc) $3n + 3 = 3(n + 1)$. C'est $3$ fois un nombre entier : un multiple de $3$. Et $n + 1$ est le nombre du milieu.\nLe dessin le montre : les trois barres et les trois carrés se rangent en $3$ paquets identiques d'une barre et d'un carré.\nd) $132 \\div 3 = 44$ : le nombre du milieu est $44$. Les nombres sont $43$, $44$ et $45$. Contrôle : $43 + 44 + 45 = 132$.\n⛔ Le piège : croire que deux exemples prouvent la règle. C'est la factorisation qui la prouve, pour tous les nombres $n$.\nRéponse : a) $27$ et $126$, le nombre du milieu ; b) $3n + 3$ ; c) $3(n + 1)$ ; d) $43$, $44$ et $45$.",
+            "a) $8 + 9 + 10 = 27$ et $41 + 42 + 43 = 126$.\nb) $27 \\div 3 = 9$ et $126 \\div 3 = 42$. Chaque fois, la somme divisée par $3$ donne le nombre du milieu.\nc) Les deux autres sont $n + 1$ et $n + 2$.\nd) La somme : $n + n + 1 + n + 2 = 3n + 3$.\ne) $3n + 3 = 3(n + 1)$.\nf) C'est $3$ fois un nombre entier : un multiple de $3$.\ng) $3(n + 1)$, c'est $3$ fois $n + 1$, et $n + 1$ est le nombre du milieu.\nLe dessin le montre : les trois barres et les trois carrés se rangent en $3$ paquets identiques d'une barre et d'un carré.\nh) $132 \\div 3 = 44$ : le nombre du milieu est $44$. Les nombres sont $43$, $44$ et $45$. Contrôle : $43 + 44 + 45 = 132$.\n⛔ Le piège : croire que deux exemples prouvent la règle. C'est la factorisation qui la prouve, pour tous les nombres $n$.\nRéponse : a) $27$ et $126$ ; b) le nombre du milieu ; d) $3n + 3$ ; e) $3(n + 1)$ ; h) $43$, $44$ et $45$.",
           schema: paquets("n", 3, 1, 1, "3n + 3 = 3 × (n + 1)"),
           micros: ["litteral_factoriser_simple", "litteral_factorisation_defi"],
         },
         {
           titre: "Le jardin agrandi",
           enonce:
-            "Un jardin carré a des côtés de $x$ m. On l'agrandit d'une bande de $3$ m de large, le long d'un de ses côtés, pour y planter des framboisiers.\na) Écris l'aire du carré, celle de la bande, puis l'aire totale.\nb) Factorise l'aire totale. Quelles sont les dimensions du nouveau jardin ?\nc) Pour $x = 12$, calcule l'aire totale avec les deux écritures.\nd) Écris le périmètre du nouveau jardin, puis factorise-le.",
+            "Un jardin carré a des côtés de $x$ m. On l'agrandit d'une bande de $3$ m de large, le long d'un de ses côtés, pour y planter des framboisiers.\na) Écris l'aire du carré.\nb) Écris l'aire de la bande.\nc) Écris l'aire totale du nouveau jardin.\nd) Factorise l'aire totale.\ne) Quelles sont les dimensions du nouveau jardin ?\nf) Pour $x = 12$, calcule l'aire totale avec les deux écritures.\ng) Écris le périmètre du nouveau jardin.\nh) Factorise ce périmètre.",
           reponses: [
-            { question: "a) carré", attendu: "x^2" },
-            { question: "a) bande", attendu: "3x" },
-            { question: "a) total", attendu: "x^2 + 3x" },
-            { question: "b)", attendu: ["x(x+3)", "x(3+x)", "(x+3)x", "(3+x)x"], exact: true },
-            { question: "c)", attendu: "180" },
-            { question: "d) P", attendu: ["4x+6", "6+4x"], exact: true },
-            { question: "d) fact.", attendu: ["2(2x+3)", "2(3+2x)"], exact: true },
+            { question: "a)", attendu: "x^2" },
+            { question: "b)", attendu: "3x" },
+            { question: "c)", attendu: "x^2 + 3x" },
+            { question: "d)", attendu: ["x(x+3)", "x(3+x)", "(x+3)x", "(3+x)x"], exact: true },
+            { question: "f)", attendu: "180" },
+            { question: "g)", attendu: ["4x+6", "6+4x"], exact: true },
+            { question: "h)", attendu: ["2(2x+3)", "2(3+2x)"], exact: true },
           ],
           correction:
-            "a) Le carré : $x \\times x = x^2$. La bande : un rectangle de $x$ m sur $3$ m, d'aire $3x$. L'aire totale : $x^2 + 3x$ (en m²).\nb) $x$ est dans les deux termes : $x^2 + 3x = x(x + 3)$. Le nouveau jardin est un rectangle de $x$ m sur $x + 3$ m : c'est ce que montre le dessin.\nc) Avec la somme : $12^2 + 3 \\times 12 = 144 + 36 = 180$. Avec le produit : $12 \\times (12 + 3) = 12 \\times 15 = 180$. L'aire est $180$ m².\nd) Le périmètre : $x + (x + 3) + x + (x + 3) = 4x + 6$. Puis $4x + 6 = 2(2x + 3)$ : c'est deux fois la somme de la largeur $x$ et de la longueur $x + 3$.\n⛔ Le piège du d) : écrire $4(x + 6)$. Le $4$ ne divise pas $6$ : le plus grand facteur commun de $4$ et de $6$ est $2$.\nRéponse : a) $x^2$, $3x$ et $x^2 + 3x$ ; b) $x(x + 3)$, un rectangle de $x$ m sur $x + 3$ m ; c) $180$ m² ; d) $4x + 6 = 2(2x + 3)$.",
+            "a) Le carré : $x \\times x = x^2$.\nb) La bande : un rectangle de $x$ m sur $3$ m, d'aire $3x$.\nc) L'aire totale : $x^2 + 3x$ (en m²).\nd) $x$ est dans les deux termes : $x^2 + 3x = x(x + 3)$.\ne) Le nouveau jardin est un rectangle de $x$ m sur $x + 3$ m : c'est ce que montre le dessin.\nf) Avec la somme : $12^2 + 3 \\times 12 = 144 + 36 = 180$. Avec le produit : $12 \\times (12 + 3) = 12 \\times 15 = 180$. L'aire est $180$ m².\ng) Le périmètre : $x + (x + 3) + x + (x + 3) = 4x + 6$.\nh) $4x + 6 = 2(2x + 3)$ : c'est deux fois la somme de la largeur $x$ et de la longueur $x + 3$.\n⛔ Le piège du h) : écrire $4(x + 6)$. Le $4$ ne divise pas $6$ : le plus grand facteur commun de $4$ et de $6$ est $2$.\nRéponse : a) $x^2$ ; b) $3x$ ; c) $x^2 + 3x$ ; d) $x(x + 3)$ ; e) un rectangle de $x$ m sur $x + 3$ m ; f) $180$ m² ; g) $4x + 6$ ; h) $2(2x + 3)$.",
           schema: rectangle("x", ["x", "3"], ["x²", "3x"], "x² + 3x = x(x + 3)"),
           micros: ["litteral_factoriser_simple", "litteral_factoriser_verifier"],
         },
         {
           titre: "Le relais solidaire",
           enonce:
-            "Pour une course solidaire, chaque équipe compte $4$ relayeurs. Chacun court la même distance : $x$ m sur la piste, puis $250$ m dans le parc.\na) Écris la distance parcourue par l'équipe de deux façons : développée, puis factorisée.\nb) Vérifie en développant.\nc) L'équipe parcourt $5\\,000$ m en tout. Quelle distance court chaque relayeur ? Combien de mètres sur la piste ?\nd) Mila écrit la distance $2(2x + 500)$. A-t-elle raison ? Sa factorisation est-elle finie ?",
+            "Pour une course solidaire, chaque équipe compte $4$ relayeurs. Chacun court la même distance : $x$ m sur la piste, puis $250$ m dans le parc.\na) Écris la distance parcourue par l'équipe sous forme développée.\nb) Écris cette distance sous forme factorisée.\nc) Vérifie en développant.\nd) L'équipe parcourt $5\\,000$ m en tout. Quelle distance court chaque relayeur ?\ne) Combien de mètres chaque relayeur court-il sur la piste ?\nf) Mila écrit la distance $2(2x + 500)$. A-t-elle raison ?\ng) La factorisation de Mila est-elle finie ?",
           reponses: [
-            { question: "a) dév.", attendu: ["4x+1000", "1000+4x"], exact: true },
-            { question: "a) fact.", attendu: ["4(x+250)", "4(250+x)"], exact: true },
-            { question: "c) relais", attendu: "1250", unite: "m" },
-            { question: "c) piste", attendu: "1000", unite: "m" },
+            { question: "a)", attendu: ["4x+1000", "1000+4x"], exact: true },
+            { question: "b)", attendu: ["4(x+250)", "4(250+x)"], exact: true },
+            { question: "d)", attendu: "1250", unite: "m" },
+            { question: "e)", attendu: "1000", unite: "m" },
+            { question: "f)", attendu: ["oui", "vrai"] },
+            { question: "g)", attendu: ["non", "faux"] },
           ],
           figure: bandes(4, ["x", "250"], "4 relayeurs : la même distance chacun"),
           correction:
-            "a) Chaque relayeur court $x + 250$ m, et ils sont $4$ : la distance est $4(x + 250)$. Développée : $4x + 1\\,000$.\nb) $4 \\times x + 4 \\times 250 = 4x + 1\\,000$ : c'est bien la même distance.\nc) Les $5\\,000$ m, c'est $4$ fois la distance d'un relayeur : $5\\,000 \\div 4 = 1\\,250$ m par relayeur. Sur la piste : $1\\,250 - 250 = 1\\,000$ m.\nd) $2(2x + 500) = 4x + 1\\,000$ : son écriture est juste. Mais $2x + 500$ a encore $2$ en commun : $2(2x + 500) = 4(x + 250)$. Sa factorisation n'est pas finie.\n⭐ Le dessin montre les $4$ bandes identiques : la factorisation fait voir ce qui se répète.\n⛔ Le piège du c) : enlever les $250$ m une seule fois, sur le total. Les $250$ m du parc reviennent pour CHAQUE relayeur.\nRéponse : a) $4x + 1\\,000$ et $4(x + 250)$ ; c) $1\\,250$ m par relayeur, dont $1\\,000$ m sur la piste ; d) juste, mais pas finie : $4(x + 250)$.",
+            "a) Les $4$ relayeurs courent chacun $x$ m sur la piste et $250$ m dans le parc : $4x$ m sur la piste et $4 \\times 250 = 1\\,000$ m dans le parc. Développée, la distance est $4x + 1\\,000$.\nb) Chaque relayeur court $x + 250$ m, et ils sont $4$ : factorisée, la distance est $4(x + 250)$.\nc) $4 \\times x + 4 \\times 250 = 4x + 1\\,000$ : c'est bien la même distance.\nd) Les $5\\,000$ m, c'est $4$ fois la distance d'un relayeur : $5\\,000 \\div 4 = 1\\,250$ m par relayeur.\ne) Sur la piste : $1\\,250 - 250 = 1\\,000$ m.\nf) $2(2x + 500) = 4x + 1\\,000$ : son écriture est juste.\ng) Mais $2x + 500$ a encore $2$ en commun : $2(2x + 500) = 4(x + 250)$. Sa factorisation n'est pas finie.\n⭐ Le dessin montre les $4$ bandes identiques : la factorisation fait voir ce qui se répète.\n⛔ Le piège du e) : enlever les $250$ m une seule fois, sur le total. Les $250$ m du parc reviennent pour CHAQUE relayeur.\nRéponse : a) $4x + 1\\,000$ ; b) $4(x + 250)$ ; d) $1\\,250$ m par relayeur ; e) dont $1\\,000$ m sur la piste ; f) oui, son écriture est juste ; g) non, elle n'est pas finie : $4(x + 250)$.",
           micros: ["litteral_factoriser_simple", "litteral_factoriser_verifier", "litteral_factorisation_defi"],
         },
       ],

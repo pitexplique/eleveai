@@ -361,25 +361,25 @@ export const exercicesAlgoConstruire5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans un jeu de course, le lutin doit dire « Bravo » puis « Médaille » seulement si le tour est bouclé en moins de $60$ secondes. Voici le programme d'Enzo.\na) Que dit le lutin pour $52$ s ? Pour $75$ s ?\nb) Où est l'erreur ? Corrige le programme.\nc) Que dit le programme corrigé pour $52$ s et pour $75$ s ?",
+            "Dans un jeu de course, le lutin doit dire « Bravo » puis « Médaille » seulement si le tour est bouclé en moins de $60$ secondes. Voici le programme d'Enzo.\na) Que dit le lutin pour $52$ s ?\nb) Que dit le lutin pour $75$ s ?\nc) Où est l'erreur ?\nd) Corrige le programme.\ne) Que dit le programme corrigé pour $52$ s et pour $75$ s ?",
           figure: scratch(["quand drapeau vert cliqué", "demander 'Temps ?'", "si réponse < 60 alors", "  dire 'Bravo'", "dire 'Médaille'"]),
           correction:
-            "a) $52 < 60$ est vrai : le lutin dit « Bravo », puis « Médaille ».\n$75 < 60$ est faux : « Bravo » est sauté, mais le lutin dit quand même « Médaille ».\nb) Le bloc « dire Médaille » est placé SOUS le « si », pas DEDANS : il s'exécute à chaque fois. Je le glisse dans le « si », juste sous « dire Bravo ».\nc) Avec $52$ : « Bravo », puis « Médaille ». Avec $75$ : le lutin ne dit rien.\n⛔ Le piège : croire qu'un bloc placé juste après le « si » en dépend. Seuls les blocs EMBRASSÉS par le « si » dépendent de la condition.\nRéponse : a) « Bravo » et « Médaille », puis « Médaille » seul ; c) « Bravo » et « Médaille », puis rien.",
+            "a) $52 < 60$ est vrai : le lutin dit « Bravo », puis « Médaille ».\nb) $75 < 60$ est faux : « Bravo » est sauté, mais le lutin dit quand même « Médaille ».\nc) Le bloc « dire Médaille » est placé SOUS le « si », pas DEDANS : il s'exécute à chaque fois.\nd) Je le glisse dans le « si », juste sous « dire Bravo ».\ne) Avec $52$ : « Bravo », puis « Médaille ». Avec $75$ : le lutin ne dit rien.\n⛔ Le piège : croire qu'un bloc placé juste après le « si » en dépend. Seuls les blocs EMBRASSÉS par le « si » dépendent de la condition.\nRéponse : a) « Bravo » et « Médaille » ; b) « Médaille » seul ; c) « dire Médaille » est sous le « si » ; d) glisser « dire Médaille » dans le « si » ; e) « Bravo » et « Médaille », puis rien.",
           schema: ecranSeulement(scratch(["quand drapeau vert cliqué", "demander 'Temps ?'", "si réponse < 60 alors", "  dire 'Bravo'", "  dire 'Médaille'"], 4)),
           micros: ["algo_test_condition"],
         },
         {
           enonce:
-            "Ce programme trace un carré.\na) Quelle est la longueur d'un côté ? Quel est le périmètre du carré ?\nb) Quel paramètre faut-il changer pour tracer un carré de côté $25$ ?\nc) On veut un carré dont le tour mesure $180$ pas. Quel nombre faut-il écrire, et dans quel bloc ?",
+            "Ce programme trace un carré.\na) Quelle est la longueur d'un côté ?\nb) Quel est le périmètre du carré ?\nc) Quel paramètre faut-il changer pour tracer un carré de côté $25$ ?\nd) On veut un carré dont le tour mesure $180$ pas. Quel nombre faut-il écrire, et dans quel bloc ?",
           reponses: [
-            { question: "a) côté", attendu: "60" },
-            { question: "a) P", attendu: "240" },
-            { question: "b)", attendu: "25" },
-            { question: "c)", attendu: "45" },
+            { question: "a)", attendu: "60" },
+            { question: "b)", attendu: "240" },
+            { question: "c)", attendu: "25" },
+            { question: "d)", attendu: "45" },
           ],
           figure: scratch(["quand drapeau vert cliqué", "stylo en position d'écriture", "répéter 4 fois", "  avancer de 60", "  tourner à gauche de 90°"]),
           correction:
-            "a) Le bloc « avancer de 60 » trace un côté : un côté mesure $60$ pas. La boucle le répète $4$ fois : le périmètre est $4 \\times 60 = 240$ pas.\nb) Seule la longueur change : « avancer de 60 » devient « avancer de 25 ». L'angle reste $90$° et la boucle reste « répéter 4 fois ».\nc) Les $4$ côtés se partagent les $180$ pas : $180 \\div 4 = 45$. J'écris « avancer de 45 ».\n⛔ Le piège : changer le « 4 » de la boucle pour changer la taille. Le nombre de tours donne le nombre de côtés, pas leur longueur.\nRéponse : a) $60$ pas et $240$ pas ; b) « avancer de 25 » ; c) « avancer de 45 ».",
+            "a) Le bloc « avancer de 60 » trace un côté : un côté mesure $60$ pas.\nb) La boucle le répète $4$ fois : le périmètre est $4 \\times 60 = 240$ pas.\nc) Seule la longueur change : « avancer de 60 » devient « avancer de 25 ». L'angle reste $90$° et la boucle reste « répéter 4 fois ».\nd) Les $4$ côtés se partagent les $180$ pas : $180 \\div 4 = 45$. J'écris « avancer de 45 ».\n⛔ Le piège : changer le « 4 » de la boucle pour changer la taille. Le nombre de tours donne le nombre de côtés, pas leur longueur.\nRéponse : a) $60$ pas ; b) $240$ pas ; c) « avancer de 25 » ; d) « avancer de 45 ».",
           schema: ecranSeulement(lutin([[[0, 0], [60, 0], [60, 60], [0, 60], [0, 0]], [[0, 0], [45, 0], [45, 45], [0, 45], [0, 0]]], "60 en bleu, 45 en orange", { cotes: 1 })),
           micros: ["algo_parametre"],
         },
@@ -438,15 +438,15 @@ export const exercicesAlgoConstruire5e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Voici un programme de calcul : choisir un nombre, le multiplier par $4$, puis soustraire $3$ au résultat.\na) Écris-le en blocs : le lutin demande le nombre, puis dit le résultat.\nb) Que dit le lutin avec $5$ ? Avec $2{,}5$ ?\nc) Le lutin a dit $45$. Quel nombre avait-on choisi ?\nd) Écris le calcul avec la lettre $n$ pour le nombre choisi.",
+            "Voici un programme de calcul : choisir un nombre, le multiplier par $4$, puis soustraire $3$ au résultat.\na) Écris-le en blocs : le lutin demande le nombre, puis dit le résultat.\nb) Que dit le lutin avec $5$ ?\nc) Que dit le lutin avec $2{,}5$ ?\nd) Le lutin a dit $45$. Quel nombre avait-on choisi ?\ne) Écris le calcul avec la lettre $n$ pour le nombre choisi.",
           reponses: [
-            { question: "b) 5", attendu: "17" },
-            { question: "b) 2,5", attendu: "7" },
-            { question: "c)", attendu: "12" },
-            { question: "d)", attendu: "4n-3" },
+            { question: "b)", attendu: "17" },
+            { question: "c)", attendu: "7" },
+            { question: "d)", attendu: "12" },
+            { question: "e)", attendu: "4n-3" },
           ],
           correction:
-            "a) Chaque étape du programme de calcul devient un bloc, dans le même ordre : « demander », « mettre n à réponse », « mettre n à n * 4 », « mettre n à n − 3 », « dire n ».\nb) Avec $5$ : $5 \\times 4 = 20$, puis $20 - 3 = 17$. Le lutin dit $17$.\nAvec $2{,}5$ : $2{,}5 \\times 4 = 10$, puis $10 - 3 = 7$. Le lutin dit $7$.\nc) Je défais à l'envers : $45 + 3 = 48$, puis $48 \\div 4 = 12$. On avait choisi $12$.\n⭐ Contrôle : $12 \\times 4 - 3 = 48 - 3 = 45$.\nd) Le calcul s'écrit $4 \\times n - 3$.\n⛔ Le piège : écrire « mettre n à n − 3 » AVANT la multiplication. Le lutin calculerait $(5 - 3) \\times 4 = 8$.\nRéponse : b) $17$ et $7$ ; c) $12$ ; d) $4 \\times n - 3$.",
+            "a) Chaque étape du programme de calcul devient un bloc, dans le même ordre : « demander », « mettre n à réponse », « mettre n à n * 4 », « mettre n à n − 3 », « dire n ».\nb) Avec $5$ : $5 \\times 4 = 20$, puis $20 - 3 = 17$. Le lutin dit $17$.\nc) Avec $2{,}5$ : $2{,}5 \\times 4 = 10$, puis $10 - 3 = 7$. Le lutin dit $7$.\nd) Je défais à l'envers : $45 + 3 = 48$, puis $48 \\div 4 = 12$. On avait choisi $12$.\n⭐ Contrôle : $12 \\times 4 - 3 = 48 - 3 = 45$.\ne) Le calcul s'écrit $4 \\times n - 3$.\n⛔ Le piège : écrire « mettre n à n − 3 » AVANT la multiplication. Le lutin calculerait $(5 - 3) \\times 4 = 8$.\nRéponse : b) $17$ ; c) $7$ ; d) $12$ ; e) $4 \\times n - 3$.",
           schema: scratch(["quand drapeau vert cliqué", "demander 'Nombre ?'", "mettre n à réponse", "mettre n à n * 4", "mettre n à n − 3", "dire n"]),
           micros: ["algo_formule_bloc"],
         },
@@ -482,16 +482,16 @@ export const exercicesAlgoConstruire5e: FicheExercicesData = {
         },
         {
           enonce:
-            "a) Quelle figure trace ce programme ? Le lutin revient-il à son point de départ ?\nb) Quelle est la longueur du tracé ?\nc) Modifie UN paramètre pour que chaque côté mesure $45$. Quelle longueur a alors le tracé ?\nd) Lina remplace « répéter 5 fois » par « répéter 4 fois », sans toucher à l'angle. Que se passe-t-il ?",
+            "a) Quelle figure trace ce programme ?\nb) Le lutin revient-il à son point de départ ?\nc) Quelle est la longueur du tracé ?\nd) Modifie UN paramètre pour que chaque côté mesure $45$. Quelle longueur a alors le tracé ?\ne) Lina remplace « répéter 5 fois » par « répéter 4 fois », sans toucher à l'angle. Que se passe-t-il ?",
           reponses: [
-            { question: "a) fig.", attendu: ["pentagone", "pentagone régulier", "un pentagone régulier"] },
-            { question: "départ", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "150" },
-            { question: "c)", attendu: "225" },
+            { question: "a)", attendu: ["pentagone", "pentagone régulier", "un pentagone régulier"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "150" },
+            { question: "d)", attendu: "225" },
           ],
           figure: scratch(["quand drapeau vert cliqué", "stylo en position d'écriture", "répéter 5 fois", "  avancer de 30", "  tourner à gauche de 72°"]),
           correction:
-            "a) La boucle fait $5$ côtés de $30$ pas. À chaque sommet, le lutin tourne de $72$° : en tout, $5 \\times 72 = 360$°, un tour complet. Il revient à son départ : c'est un pentagone régulier, $5$ côtés égaux.\nb) $5 \\times 30 = 150$ pas.\nc) Seul le paramètre de « avancer » change : « avancer de 45 ». Le tracé mesure alors $5 \\times 45 = 225$ pas.\nd) Avec $4$ tours, le lutin ne tourne que de $4 \\times 72 = 288$° en tout, et ne trace que $4$ côtés. Il manque le dernier côté : la figure reste ouverte.\n⛔ Le piège : croire qu'on change de figure en changeant UN seul nombre. Pour un carré, il faudrait changer les tours ET l'angle : « répéter 4 fois » et $90$°.\nRéponse : a) un pentagone régulier, oui ; b) $150$ pas ; c) « avancer de 45 », $225$ pas ; d) la figure reste ouverte.",
+            "a) La boucle fait $5$ côtés égaux de $30$ pas : c'est un pentagone régulier.\nb) À chaque sommet, le lutin tourne de $72$° : en tout, $5 \\times 72 = 360$°, un tour complet. Il revient à son départ.\nc) $5 \\times 30 = 150$ pas.\nd) Seul le paramètre de « avancer » change : « avancer de 45 ». Le tracé mesure alors $5 \\times 45 = 225$ pas.\ne) Avec $4$ tours, le lutin ne tourne que de $4 \\times 72 = 288$° en tout, et ne trace que $4$ côtés. Il manque le dernier côté : la figure reste ouverte.\n⛔ Le piège : croire qu'on change de figure en changeant UN seul nombre. Pour un carré, il faudrait changer les tours ET l'angle : « répéter 4 fois » et $90$°.\nRéponse : a) un pentagone régulier ; b) oui ; c) $150$ pas ; d) « avancer de 45 », $225$ pas ; e) la figure reste ouverte.",
           schema: ecranSeulement(
             pile(
               lutin([[[0, 0], [30, 0], [39.27, 28.53], [15, 46.17], [-9.27, 28.53], [0, 0]]], "5 tours : fermé", { cotes: 1 }),
@@ -529,13 +529,13 @@ export const exercicesAlgoConstruire5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Pour avoir la moyenne de deux notes a et b, on calcule : moyenne = (a + b) ÷ 2.\na) Écris le bloc « mettre moy à … » qui traduit la formule.\nb) Avec $12$ et $15$, que dit le lutin ?\nc) Samia a écrit « mettre moy à a + b / 2 ». Que dit son programme avec $12$ et $15$ ? Pourquoi ?",
+            "Pour avoir la moyenne de deux notes a et b, on calcule : moyenne = (a + b) ÷ 2.\na) Écris le bloc « mettre moy à … » qui traduit la formule.\nb) Avec $12$ et $15$, que dit le lutin ?\nc) Samia a écrit « mettre moy à a + b / 2 ». Que dit son programme avec $12$ et $15$ ?\nd) Pourquoi le programme de Samia ne donne-t-il pas la moyenne ?",
           reponses: [
             { question: "b)", attendu: "13,5" },
             { question: "c)", attendu: "19,5" },
           ],
           correction:
-            "a) La formule additionne d'abord les deux notes, PUIS divise par $2$ : il faut des parenthèses. Je traduis ÷ par / : « mettre moy à (a + b) / 2 ».\nb) $(12 + 15) \\div 2 = 27 \\div 2 = 13{,}5$. Le lutin dit $13{,}5$.\nc) Sans parenthèses, la machine divise d'abord : $15 \\div 2 = 7{,}5$, puis $12 + 7{,}5 = 19{,}5$. Le lutin dirait $19{,}5$ : une moyenne plus grande que les deux notes !\n⛔ Le piège : oublier les parenthèses. Celles de la formule doivent passer dans le bloc.\n⭐ Contrôle : une moyenne est toujours entre la plus petite et la plus grande note.\nRéponse : a) « mettre moy à (a + b) / 2 » ; b) $13{,}5$ ; c) $19{,}5$.",
+            "a) La formule additionne d'abord les deux notes, PUIS divise par $2$ : il faut des parenthèses. Je traduis ÷ par / : « mettre moy à (a + b) / 2 ».\nb) $(12 + 15) \\div 2 = 27 \\div 2 = 13{,}5$. Le lutin dit $13{,}5$.\nc) Sans parenthèses, la machine divise d'abord : $15 \\div 2 = 7{,}5$, puis $12 + 7{,}5 = 19{,}5$. Le lutin dirait $19{,}5$.\nd) Sans parenthèses, seul b est divisé par $2$ : on obtient une « moyenne » plus grande que les deux notes !\n⛔ Le piège : oublier les parenthèses. Celles de la formule doivent passer dans le bloc.\n⭐ Contrôle : une moyenne est toujours entre la plus petite et la plus grande note.\nRéponse : a) « mettre moy à (a + b) / 2 » ; b) $13{,}5$ ; c) $19{,}5$ ; d) il manque les parenthèses, la machine divise d'abord b par $2$.",
           schema: ecranSeulement(
             pile(
               scratch(["quand drapeau vert cliqué", "demander 'Note 1 ?'", "mettre a à réponse", "demander 'Note 2 ?'", "mettre b à réponse", "mettre moy à (a + b) / 2", "dire moy"], 5),
@@ -577,30 +577,30 @@ export const exercicesAlgoConstruire5e: FicheExercicesData = {
         {
           titre: "Le polygone à la demande",
           enonce:
-            "Ce programme demande un nombre de côtés n, puis trace un polygone régulier.\na) De combien de degrés le lutin tourne-t-il à chaque sommet si on répond $3$ ? $4$ ? $6$ ?\nb) Quel nombre faut-il répondre pour que le lutin tourne de $40$° ?\nc) Pourquoi le lutin revient-il toujours à son point de départ ?\nd) On répond $36$. Quelle est la longueur du tracé ? À quoi ressemble la figure ?",
+            "Ce programme demande un nombre de côtés n, puis trace un polygone régulier.\na) De combien de degrés le lutin tourne-t-il à chaque sommet si on répond $3$ ?\nb) De combien de degrés tourne-t-il à chaque sommet si on répond $4$ ?\nc) De combien de degrés tourne-t-il à chaque sommet si on répond $6$ ?\nd) Quel nombre faut-il répondre pour que le lutin tourne de $40$° ?\ne) Pourquoi le lutin revient-il toujours à son point de départ ?\nf) On répond $36$. Quelle est la longueur du tracé ?\ng) Avec $36$, à quoi ressemble la figure ?",
           reponses: [
-            { question: "a) 3", attendu: "120" },
-            { question: "a) 4", attendu: "90" },
-            { question: "a) 6", attendu: "60" },
-            { question: "b)", attendu: "9" },
-            { question: "d) L", attendu: "1440" },
-            { question: "d) forme", attendu: ["cercle", "un cercle", "presque un cercle"] },
+            { question: "a)", attendu: "120" },
+            { question: "b)", attendu: "90" },
+            { question: "c)", attendu: "60" },
+            { question: "d)", attendu: "9" },
+            { question: "f)", attendu: "1440" },
+            { question: "g)", attendu: ["cercle", "un cercle", "presque un cercle"] },
           ],
           figure: scratch(["quand drapeau vert cliqué", "demander 'Côtés ?'", "mettre n à réponse", "stylo en position d'écriture", "répéter n fois", "  avancer de 40", "  tourner à gauche de 360 / n"]),
           correction:
-            "a) Pour revenir à son départ, le lutin doit faire un tour complet, $360$°, en n virages égaux : chaque virage vaut $360 \\div n$.\nAvec $3$ : $360 \\div 3 = 120$°. Avec $4$ : $360 \\div 4 = 90$°. Avec $6$ : $360 \\div 6 = 60$°.\nb) Je cherche n pour que $360 \\div n = 40$ : $360 \\div 40 = 9$. Il faut répondre $9$ : le lutin trace un polygone à $9$ côtés.\nc) La boucle fait n virages de $360 \\div n$ degrés : en tout, le lutin tourne de $360$°, un tour complet. Et comme tous les côtés et tous les virages sont égaux, il retombe sur son départ.\nd) $36$ côtés de $40$ pas : $36 \\times 40 = 1\\,440$ pas. Avec $36$ petits virages de $10$°, la figure ressemble à un cercle.\n⛔ Le piège : croire qu'il faut un programme par figure. Le nombre de côtés est ici une ENTRÉE : le même programme trace toutes les figures.\nRéponse : a) $120$°, $90$° et $60$° ; b) $9$ ; d) $1\\,440$ pas, presque un cercle.",
+            "a) Pour revenir à son départ, le lutin doit faire un tour complet, $360$°, en n virages égaux : chaque virage vaut $360 \\div n$.\nAvec $3$ : $360 \\div 3 = 120$°.\nb) Avec $4$ : $360 \\div 4 = 90$°.\nc) Avec $6$ : $360 \\div 6 = 60$°.\nd) Je cherche n pour que $360 \\div n = 40$ : $360 \\div 40 = 9$. Il faut répondre $9$ : le lutin trace un polygone à $9$ côtés.\ne) La boucle fait n virages de $360 \\div n$ degrés : en tout, le lutin tourne de $360$°, un tour complet. Et comme tous les côtés et tous les virages sont égaux, il retombe sur son départ.\nf) $36$ côtés de $40$ pas : $36 \\times 40 = 1\\,440$ pas.\ng) Avec $36$ petits virages de $10$°, la figure ressemble à un cercle.\n⛔ Le piège : croire qu'il faut un programme par figure. Le nombre de côtés est ici une ENTRÉE : le même programme trace toutes les figures.\nRéponse : a) $120$° ; b) $90$° ; c) $60$° ; d) $9$ ; e) n virages de $360 \\div n$ degrés font un tour complet ; f) $1\\,440$ pas ; g) presque un cercle.",
           schema: lutin([[[0, 0], [40, 0], [20, 34.64], [0, 0]], [[0, 0], [40, 0], [60, 34.64], [40, 69.28], [0, 69.28], [-20, 34.64], [0, 0]]], "3 en bleu, 6 en orange", { cotes: 1, grille: 20 }),
           micros: ["algo_boucle", "algo_parametre", "algo_formule_bloc", "algo_construire_defi"],
         },
         {
           titre: "La serre automatique",
           enonce:
-            "Dans une serre, un capteur mesure la température. Le lutin doit dire « Ouvre » s'il fait plus de $28$ °C, et « Chauffe » s'il fait moins de $12$ °C. Sinon, il ne dit rien (seuils choisis pour l'exercice).\na) Écris le programme avec deux blocs « si … alors ».\nb) Que dit le lutin pour $31$ ; $20$ ; $8$ ; $28$ ?\nc) Pour des tomates, on veut ouvrir au-dessus de $26$ °C et chauffer sous $14$ °C. Quels blocs changes-tu ? Que dit alors le lutin pour $27$ et pour $13$ ?\nd) Peut-il arriver que le lutin dise les deux messages ? Pourquoi ?",
+            "Dans une serre, un capteur mesure la température. Le lutin doit dire « Ouvre » s'il fait plus de $28$ °C, et « Chauffe » s'il fait moins de $12$ °C. Sinon, il ne dit rien (seuils choisis pour l'exercice).\na) Écris le programme avec deux blocs « si … alors ».\nb) Que dit le lutin pour $31$ ; $20$ ; $8$ ; $28$ ?\nc) Pour des tomates, on veut ouvrir au-dessus de $26$ °C et chauffer sous $14$ °C. Quels blocs changes-tu ?\nd) Avec ces nouveaux réglages, que dit le lutin pour $27$ et pour $13$ ?\ne) Peut-il arriver que le lutin dise les deux messages ?\nf) Justifie ta réponse.",
           reponses: [
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Deux situations, deux conditions : un premier « si réponse > 28 alors » qui contient « dire Ouvre », puis, EN DESSOUS, un second « si réponse < 12 alors » qui contient « dire Chauffe ».\nb) $31 > 28$ : « Ouvre ». $20$ n'est ni plus grand que $28$, ni plus petit que $12$ : rien. $8 < 12$ : « Chauffe ». $28 > 28$ est faux, et $28 < 12$ aussi : rien.\nc) Seuls les paramètres des conditions changent : « si réponse > 26 alors » et « si réponse < 14 alors ». Pour $27$ : « Ouvre ». Pour $13$ : « Chauffe ».\nd) Non : une température ne peut pas être à la fois plus grande que $28$ et plus petite que $12$. Au plus une condition est vraie.\n⛔ Le piège : ranger le second « si » DANS le premier. Il ne serait testé que quand il fait plus de $28$ °C, et le lutin ne dirait jamais « Chauffe ».\nRéponse : b) « Ouvre », rien, « Chauffe », rien ; c) « Ouvre » et « Chauffe » ; d) non.",
+            "a) Deux situations, deux conditions : un premier « si réponse > 28 alors » qui contient « dire Ouvre », puis, EN DESSOUS, un second « si réponse < 12 alors » qui contient « dire Chauffe ».\nb) $31 > 28$ : « Ouvre ». $20$ n'est ni plus grand que $28$, ni plus petit que $12$ : rien. $8 < 12$ : « Chauffe ». $28 > 28$ est faux, et $28 < 12$ aussi : rien.\nc) Seuls les paramètres des conditions changent : « si réponse > 26 alors » et « si réponse < 14 alors ».\nd) Pour $27$ : « Ouvre ». Pour $13$ : « Chauffe ».\ne) Non.\nf) Une température ne peut pas être à la fois plus grande que $28$ et plus petite que $12$. Au plus une condition est vraie.\n⛔ Le piège : ranger le second « si » DANS le premier. Il ne serait testé que quand il fait plus de $28$ °C, et le lutin ne dirait jamais « Chauffe ».\nRéponse : b) « Ouvre », rien, « Chauffe », rien ; c) les deux conditions, « > 26 » et « < 14 » ; d) « Ouvre » et « Chauffe » ; e) non ; f) une température ne peut pas être à la fois au-dessus de $28$ et en dessous de $12$.",
           schema: pile(
             scratch(["quand drapeau vert cliqué", "demander 'Degrés ?'", "si réponse > 28 alors", "  dire 'Ouvre'", "si réponse < 12 alors", "  dire 'Chauffe'"]),
             ecranSeulement(trace(["°C", "le lutin dit"], [[31, "Ouvre"], [20, "rien"], [8, "Chauffe"], [28, "rien"]])),
@@ -636,18 +636,18 @@ export const exercicesAlgoConstruire5e: FicheExercicesData = {
         {
           titre: "Le feu tricolore",
           enonce:
-            "Un feu tricolore suit ce programme (durées choisies pour l'exercice).\na) Combien de secondes dure un cycle vert, orange, rouge ?\nb) Combien de temps dure tout le programme ? Combien de fois le lutin dit-il « Orange » ?\nc) On veut que le programme tourne pendant une heure exactement. Quel paramètre changer, et quelle valeur écrire ?\nd) Aux heures de pointe, le vert doit durer $45$ secondes, et le cycle rester d'une minute. Quels paramètres changer ?",
+            "Un feu tricolore suit ce programme (durées choisies pour l'exercice).\na) Combien de secondes dure un cycle vert, orange, rouge ?\nb) Combien de temps dure tout le programme ?\nc) Combien de fois le lutin dit-il « Orange » ?\nd) On veut que le programme tourne pendant une heure exactement. Quel paramètre changer, et quelle valeur écrire ?\ne) Aux heures de pointe, le vert doit durer $45$ secondes, et le cycle rester d'une minute. Quels paramètres changer ?",
           reponses: [
             { question: "a)", attendu: "60" },
-            { question: "b) durée", attendu: ["180", "3min"] },
-            { question: "Orange", attendu: "3" },
-            { question: "c)", attendu: ["60", "répéter 60 fois"] },
-            { question: "d) vert", attendu: "45" },
-            { question: "d) rouge", attendu: "12" },
+            { question: "b)", attendu: ["180", "3min"] },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: ["60", "répéter 60 fois"] },
+            { question: "e) vert", attendu: "45" },
+            { question: "e) rouge", attendu: "12" },
           ],
           figure: scratch(["quand drapeau vert cliqué", "répéter 3 fois", "  dire 'Vert'", "  attendre 30 secondes", "  dire 'Orange'", "  attendre 3 secondes", "  dire 'Rouge'", "  attendre 27 secondes"]),
           correction:
-            "a) Un tour de boucle, c'est un cycle : $30 + 3 + 27 = 60$ secondes, soit une minute.\nb) La boucle tourne $3$ fois : $3 \\times 60 = 180$ secondes, soit $3$ minutes. « Orange » est dit une fois par tour : $3$ fois.\nc) Une heure, c'est $60$ minutes, donc $60$ cycles d'une minute. Je change seulement le nombre de tours : « répéter 60 fois ».\nd) Le cycle doit garder $60$ secondes. Le vert ($45$ s) et l'orange ($3$ s) font $48$ s : il reste $60 - 48 = 12$ secondes de rouge. Je change « attendre 30 secondes » en « attendre 45 secondes », et « attendre 27 secondes » en « attendre 12 secondes ».\n⛔ Le piège : changer seulement le vert. Le cycle passerait à $45 + 3 + 27 = 75$ secondes, et les voitures de l'autre rue attendraient plus longtemps.\nRéponse : a) $60$ s ; b) $180$ s, et « Orange » $3$ fois ; c) « répéter 60 fois » ; d) $45$ s de vert et $12$ s de rouge.",
+            "a) Un tour de boucle, c'est un cycle : $30 + 3 + 27 = 60$ secondes, soit une minute.\nb) La boucle tourne $3$ fois : $3 \\times 60 = 180$ secondes, soit $3$ minutes.\nc) « Orange » est dit une fois par tour : $3$ fois.\nd) Une heure, c'est $60$ minutes, donc $60$ cycles d'une minute. Je change seulement le nombre de tours : « répéter 60 fois ».\ne) Le cycle doit garder $60$ secondes. Le vert ($45$ s) et l'orange ($3$ s) font $48$ s : il reste $60 - 48 = 12$ secondes de rouge. Je change « attendre 30 secondes » en « attendre 45 secondes », et « attendre 27 secondes » en « attendre 12 secondes ».\n⛔ Le piège : changer seulement le vert. Le cycle passerait à $45 + 3 + 27 = 75$ secondes, et les voitures de l'autre rue attendraient plus longtemps.\nRéponse : a) $60$ s ; b) $180$ s ; c) $3$ fois ; d) « répéter 60 fois » ; e) $45$ s de vert et $12$ s de rouge.",
           schema: ecranSeulement(trace(["couleur", "durée (s)"], [["Vert", 30], ["Orange", 3], ["Rouge", 27], ["un cycle", 60]])),
           micros: ["algo_boucle", "algo_parametre", "algo_construire_defi"],
         },

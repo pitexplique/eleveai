@@ -254,16 +254,16 @@ export const exercicesVisionEspace6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Ce solide est fait de cubes. Aucun cube ne flotte.\na) Combien de cubes y a-t-il à l'étage du bas ?\nb) Et au deuxième étage ? Et au troisième ?\nc) Combien de cubes y a-t-il en tout ?",
+          enonce: "Ce solide est fait de cubes. Aucun cube ne flotte.\na) Combien de cubes y a-t-il à l'étage du bas ?\nb) Combien de cubes y a-t-il au deuxième étage ?\nc) Combien de cubes y a-t-il au troisième étage ?\nd) Combien de cubes y a-t-il en tout ?",
           reponses: [
             { question: "a)", attendu: "9" },
-            { question: "b) 2e", attendu: "6" },
-            { question: "b) 3e", attendu: "3" },
-            { question: "c)", attendu: "18" },
+            { question: "b)", attendu: "6" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "18" },
           ],
           figure: cubes([{ h: [[2, 1, 1], [3, 2, 1], [3, 3, 2]] }]),
           correction:
-            "Je compte étage par étage, en partant du bas.\nÉtage du bas : $3$ rangées de $3$ cubes. $3 \\times 3 = 9$ cubes.\nDeuxième étage : je compte les piles de $2$ cubes ou plus. Il y en a $6$.\nTroisième étage : les piles de $3$ cubes. Il y en a $3$.\nEn tout : $9 + 6 + 3 = 18$ cubes.\n⛔ Le piège : compter les faces qu'on voit. Les cubes du bas, derrière, sont cachés.\nRéponse : a) $9$ ; b) $6$ et $3$ ; c) $18$ cubes.",
+            "Je compte étage par étage, en partant du bas.\na) Étage du bas : $3$ rangées de $3$ cubes. $3 \\times 3 = 9$ cubes.\nb) Deuxième étage : je compte les piles de $2$ cubes ou plus. Il y en a $6$.\nc) Troisième étage : les piles de $3$ cubes. Il y en a $3$.\nd) En tout : $9 + 6 + 3 = 18$ cubes.\n⛔ Le piège : compter les faces qu'on voit. Les cubes du bas, derrière, sont cachés.\nRéponse : a) $9$ ; b) $6$ ; c) $3$ ; d) $18$ cubes.",
           micros: ["vision_denombrer"],
         },
         {
@@ -317,15 +317,15 @@ export const exercicesVisionEspace6e: FicheExercicesData = {
           micros: ["vision_vues"],
         },
         {
-          enonce: "Ce pavé est dessiné en perspective cavalière.\na) Combien d'arêtes sont en traits pleins ?\nb) Combien sont en pointillés ? Pourquoi ?\nc) Quelle face est dessinée sans déformation ?",
+          enonce: "Ce pavé est dessiné en perspective cavalière.\na) Combien d'arêtes sont en traits pleins ?\nb) Combien d'arêtes sont en pointillés ?\nc) Pourquoi ces arêtes sont-elles en pointillés ?\nd) Quelle face est dessinée sans déformation ?",
           reponses: [
             { question: "a)", attendu: "9" },
             { question: "b)", attendu: "3" },
-            { question: "c)", attendu: ["ABCD", "la face ABCD"] },
+            { question: "d)", attendu: ["ABCD", "la face ABCD"] },
           ],
           figure: cavalier(4, 3, 2, { noms: true }),
           correction:
-            "Un pavé a $12$ arêtes.\na) Je compte les traits pleins : $9$ arêtes.\nb) Il reste $12 - 9 = 3$ arêtes, en pointillés : $[AE]$, $[EF]$ et $[EH]$.\nCe sont les arêtes cachées. On ne les voit pas de face.\nc) La face de devant, $ABCD$. C'est un vrai rectangle.\nLes autres faces sont penchées : leurs rectangles deviennent des parallélogrammes.\n⛔ Le piège : tracer les arêtes cachées en traits pleins. On ne sait plus ce qui est devant.\nRéponse : a) $9$ ; b) $3$, les arêtes cachées ; c) la face $ABCD$.",
+            "Un pavé a $12$ arêtes.\na) Je compte les traits pleins : $9$ arêtes.\nb) Il reste $12 - 9 = 3$ arêtes, en pointillés : $[AE]$, $[EF]$ et $[EH]$.\nc) Ce sont les arêtes cachées. On ne les voit pas de face.\nd) La face de devant, $ABCD$. C'est un vrai rectangle.\nLes autres faces sont penchées : leurs rectangles deviennent des parallélogrammes.\n⛔ Le piège : tracer les arêtes cachées en traits pleins. On ne sait plus ce qui est devant.\nRéponse : a) $9$ ; b) $3$ ; c) ce sont les arêtes cachées ; d) la face $ABCD$.",
           micros: ["vision_representation"],
         },
         {
@@ -385,14 +385,14 @@ export const exercicesVisionEspace6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Un escalier a $3$ marches : $1$, $2$ et $3$ cubes. Il a $2$ rangées pareilles.\na) Dessine sa vue de face. Combien de carreaux a-t-elle ?\nb) Combien de carreaux a sa vue de droite ?\nc) Combien de carreaux a sa vue de gauche ?",
+          enonce: "Un escalier a $3$ marches : $1$, $2$ et $3$ cubes. Il a $2$ rangées pareilles.\na) Dessine sa vue de face.\nb) Combien de carreaux a sa vue de face ?\nc) Combien de carreaux a sa vue de droite ?\nd) Combien de carreaux a sa vue de gauche ?",
           reponses: [
-            { question: "a)", attendu: "6" },
             { question: "b)", attendu: "6" },
             { question: "c)", attendu: "6" },
+            { question: "d)", attendu: "6" },
           ],
           correction:
-            "a) De face, je vois les marches : $1$, $2$ et $3$ carreaux.\n$1 + 2 + 3 = 6$ carreaux.\nb) De droite, je vois la plus haute marche : $3$ cubes de haut, $2$ rangées.\n$3 \\times 2 = 6$ carreaux, en rectangle.\nc) De gauche, je vois d'abord la petite marche. Mais les grandes, derrière, dépassent.\nJe vois donc aussi un rectangle de $6$ carreaux.\n⛔ Le piège : dessiner une seule marche à gauche. Une vue montre tout ce qui dépasse.\nRéponse : a) $6$ ; b) $6$ ; c) $6$.",
+            "a) De face, je vois les marches : $1$, $2$ et $3$ carreaux.\nb) $1 + 2 + 3 = 6$ carreaux.\nc) De droite, je vois la plus haute marche : $3$ cubes de haut, $2$ rangées.\n$3 \\times 2 = 6$ carreaux, en rectangle.\nd) De gauche, je vois d'abord la petite marche. Mais les grandes, derrière, dépassent.\nJe vois donc aussi un rectangle de $6$ carreaux.\n⛔ Le piège : dessiner une seule marche à gauche. Une vue montre tout ce qui dépasse.\nRéponse : a) trois marches de $1$, $2$ et $3$ carreaux ; b) $6$ ; c) $6$ ; d) $6$.",
           schema: ecranSeulement(
             cubes(
               [{ h: [[1, 2, 3], [1, 2, 3]] }],
@@ -441,15 +441,15 @@ export const exercicesVisionEspace6e: FicheExercicesData = {
           micros: ["vision_denombrer", "vision_defi"],
         },
         {
-          enonce: "On plie ce patron pour faire un cube.\na) Quelle face sera en face de A ?\nb) Et en face de B ? Et en face de C ?",
+          enonce: "On plie ce patron pour faire un cube.\na) Quelle face sera en face de A ?\nb) Quelle face sera en face de B ?\nc) Quelle face sera en face de C ?",
           reponses: [
             { question: "a)", attendu: ["D"] },
-            { question: "b) B", attendu: ["E"] },
-            { question: "b) C", attendu: ["F"] },
+            { question: "b)", attendu: ["E"] },
+            { question: "c)", attendu: ["F"] },
           ],
           figure: carreaux([{ nom: "patron", lignes: ["AB..", ".CD.", "..EF"] }]),
           correction:
-            "Je plie en pensée, carré par carré.\nA touche B. B touche C. Deux faces qui se touchent sont voisines, pas opposées.\nEn pliant, D vient se poser au-dessus de A.\nDe même, E se pose en face de B, et F en face de C.\n⭐ Dans cet escalier, une face est opposée à celle qui est deux cases plus loin.\n⛔ Le piège : choisir une face qui touche. Elle est voisine, pas en face.\nRéponse : a) D ; b) E en face de B, F en face de C.",
+            "Je plie en pensée, carré par carré.\nA touche B. B touche C. Deux faces qui se touchent sont voisines, pas opposées.\na) En pliant, D vient se poser au-dessus de A.\nb) De même, E se pose en face de B.\nc) Et F se pose en face de C.\n⭐ Dans cet escalier, une face est opposée à celle qui est deux cases plus loin.\n⛔ Le piège : choisir une face qui touche. Elle est voisine, pas en face.\nRéponse : a) D ; b) E ; c) F.",
           micros: ["vision_representation"],
         },
         {
@@ -478,15 +478,15 @@ export const exercicesVisionEspace6e: FicheExercicesData = {
           micros: ["vision_vues", "vision_representation"],
         },
         {
-          enonce: "Maé dessine un cube de $4$ cm de côté en perspective cavalière.\na) Quelle forme a la face de devant ? Quelle taille ?\nb) Elle trace les arêtes de biais plus courtes : $2$ cm. Le vrai cube a-t-il des arêtes de $2$ cm ?\nc) Combien d'arêtes seront en pointillés ?",
+          enonce: "Maé dessine un cube de $4$ cm de côté en perspective cavalière.\na) Quelle forme a la face de devant sur son dessin ?\nb) Combien mesure le côté de cette face sur son dessin ?\nc) Elle trace les arêtes de biais plus courtes : $2$ cm. Le vrai cube a-t-il des arêtes de $2$ cm ?\nd) Combien d'arêtes seront en pointillés ?",
           reponses: [
-            { question: "a) forme", attendu: ["carré", "un carré"] },
-            { question: "a) côté", attendu: "4" },
-            { question: "b)", attendu: ["non"] },
-            { question: "c)", attendu: "3" },
+            { question: "a)", attendu: ["carré", "un carré"] },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: ["non"] },
+            { question: "d)", attendu: "3" },
           ],
           correction:
-            "a) La face de devant est dessinée sans déformation. C'est un carré de $4$ cm de côté.\nb) Non. Toutes les arêtes du vrai cube mesurent $4$ cm.\nSur le dessin, les arêtes de biais sont raccourcies. Cela donne l'impression de profondeur.\nc) Un cube a $12$ arêtes. $3$ sont cachées : elles sont en pointillés.\n⛔ Le piège : mesurer une arête sur le dessin. Une arête de biais n'a pas sa vraie longueur.\nRéponse : a) un carré de $4$ cm ; b) non, toutes font $4$ cm ; c) $3$.",
+            "a) La face de devant est dessinée sans déformation. C'est un carré.\nb) Sans déformation, elle garde sa vraie taille : $4$ cm de côté.\nc) Non. Toutes les arêtes du vrai cube mesurent $4$ cm.\nSur le dessin, les arêtes de biais sont raccourcies. Cela donne l'impression de profondeur.\nd) Un cube a $12$ arêtes. $3$ sont cachées : elles sont en pointillés.\n⛔ Le piège : mesurer une arête sur le dessin. Une arête de biais n'a pas sa vraie longueur.\nRéponse : a) un carré ; b) $4$ cm ; c) non, toutes font $4$ cm ; d) $3$.",
           schema: ecranSeulement(cavalier(4, 4, 4, { cotes: { longueur: "4 cm", hauteur: "4 cm", profondeur: "4 cm" } })),
           micros: ["vision_representation"],
         },
@@ -570,16 +570,16 @@ export const exercicesVisionEspace6e: FicheExercicesData = {
         {
           titre: "Les caisses de l'entrepôt",
           enonce:
-            "Dans un entrepôt, des caisses cubiques sont empilées.\nLe plan donne le nombre de caisses de chaque pile. Le bas du plan est le devant.\na) Combien de caisses y a-t-il ?\nb) Un drone filme d'en haut. Combien de carreaux voit-il ?\nc) Une caméra filme de face. Dessine ce qu'elle voit. Combien de carreaux ?\nd) Une autre filme de droite. Combien de carreaux ?",
+            "Dans un entrepôt, des caisses cubiques sont empilées.\nLe plan donne le nombre de caisses de chaque pile. Le bas du plan est le devant.\na) Combien de caisses y a-t-il ?\nb) Un drone filme d'en haut. Combien de carreaux voit-il ?\nc) Une caméra filme de face. Dessine ce qu'elle voit.\nd) Combien de carreaux voit cette caméra ?\ne) Une autre caméra filme de droite. Combien de carreaux voit-elle ?",
           reponses: [
             { question: "a)", attendu: "25" },
             { question: "b)", attendu: "12" },
-            { question: "c)", attendu: "11" },
-            { question: "d)", attendu: "9" },
+            { question: "d)", attendu: "11" },
+            { question: "e)", attendu: "9" },
           ],
           figure: carreaux([{ nom: "plan", lignes: ["1232", "2231", "3321"] }]),
           correction:
-            "a) J'additionne ligne par ligne.\n$1 + 2 + 3 + 2 = 8$ ; $2 + 2 + 3 + 1 = 8$ ; $3 + 3 + 2 + 1 = 9$.\n$8 + 8 + 9 = 25$ caisses.\nb) D'en haut, chaque pile donne un carreau : $4 \\times 3 = 12$ carreaux.\nc) De face, je garde la plus haute pile de chaque colonne.\nColonnes : $3$, $3$, $3$ et $2$. Cela fait $3 + 3 + 3 + 2 = 11$ carreaux.\nd) De droite, je garde la plus haute pile de chaque ligne : $3$, $3$ et $3$.\n$3 \\times 3 = 9$ carreaux.\n⛔ Le piège : ne regarder que la ligne de devant. Les piles de derrière dépassent.\nRéponse : $25$ caisses ; $12$ ; $11$ ; $9$ carreaux.",
+            "a) J'additionne ligne par ligne.\n$1 + 2 + 3 + 2 = 8$ ; $2 + 2 + 3 + 1 = 8$ ; $3 + 3 + 2 + 1 = 9$.\n$8 + 8 + 9 = 25$ caisses.\nb) D'en haut, chaque pile donne un carreau : $4 \\times 3 = 12$ carreaux.\nc) De face, je garde la plus haute pile de chaque colonne.\nColonnes : $3$, $3$, $3$ et $2$.\nd) Cela fait $3 + 3 + 3 + 2 = 11$ carreaux.\ne) De droite, je garde la plus haute pile de chaque ligne : $3$, $3$ et $3$.\n$3 \\times 3 = 9$ carreaux.\n⛔ Le piège : ne regarder que la ligne de devant. Les piles de derrière dépassent.\nRéponse : a) $25$ caisses ; b) $12$ ; c) colonnes de $3$, $3$, $3$ et $2$ ; d) $11$ ; e) $9$ carreaux.",
           schema: ecranSeulement(
             carreaux([
               { nom: "face", lignes: ["###.", "####", "####"] },
@@ -591,18 +591,18 @@ export const exercicesVisionEspace6e: FicheExercicesData = {
         {
           titre: "Le dé à jouer",
           enonce:
-            "Sur un dé à jouer, deux faces opposées font toujours $7$ en tout.\nVoici le patron d'un dé. Trois faces n'ont pas encore leur nombre : R, S et T.\na) Quelle face sera en face de $1$ ? En face de $2$ ? En face de $3$ ?\nb) Quel nombre faut-il écrire sur R, sur S et sur T ?",
+            "Sur un dé à jouer, deux faces opposées font toujours $7$ en tout.\nVoici le patron d'un dé. Trois faces n'ont pas encore leur nombre : R, S et T.\na) Quelle face sera en face de $1$ ?\nb) Quelle face sera en face de $2$ ?\nc) Quelle face sera en face de $3$ ?\nd) Quel nombre faut-il écrire sur R, sur S et sur T ?",
           reponses: [
-            { question: "a) 1", attendu: ["T"] },
-            { question: "a) 2", attendu: ["R"] },
-            { question: "a) 3", attendu: ["S"] },
-            { question: "b) R", attendu: "5" },
-            { question: "b) S", attendu: "4" },
-            { question: "b) T", attendu: "6" },
+            { question: "a)", attendu: ["T"] },
+            { question: "b)", attendu: ["R"] },
+            { question: "c)", attendu: ["S"] },
+            { question: "d) R", attendu: "5" },
+            { question: "d) S", attendu: "4" },
+            { question: "d) T", attendu: "6" },
           ],
           figure: carreaux([{ nom: "patron du dé", lignes: [".1..", "23RS", ".T.."] }]),
           correction:
-            "a) Je plie en pensée.\nLes $4$ carrés de la ligne du milieu font le tour du dé.\nDans ce tour, $2$ est en face de R, et $3$ est en face de S.\nLe carré du haut et celui du bas ferment le dé : $1$ est en face de T.\nb) Deux faces opposées font $7$.\nR est en face de $2$ : $7 - 2 = 5$.\nS est en face de $3$ : $7 - 3 = 4$.\nT est en face de $1$ : $7 - 1 = 6$.\n⛔ Le piège : prendre une face voisine. $2$ et $3$ se touchent : ils ne sont pas opposés.\nRéponse : a) T en face de $1$, R en face de $2$, S en face de $3$ ; b) R : $5$, S : $4$, T : $6$.",
+            "Je plie en pensée.\nLes $4$ carrés de la ligne du milieu font le tour du dé.\nLe carré du haut et celui du bas ferment le dé.\na) Le haut et le bas se font face : $1$ est en face de T.\nb) Dans le tour, $2$ est en face de R.\nc) Dans le tour, $3$ est en face de S.\nd) Deux faces opposées font $7$.\nR est en face de $2$ : $7 - 2 = 5$.\nS est en face de $3$ : $7 - 3 = 4$.\nT est en face de $1$ : $7 - 1 = 6$.\n⛔ Le piège : prendre une face voisine. $2$ et $3$ se touchent : ils ne sont pas opposés.\nRéponse : a) T ; b) R ; c) S ; d) R : $5$, S : $4$, T : $6$.",
           micros: ["vision_representation", "vision_defi"],
         },
       ],

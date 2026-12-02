@@ -610,16 +610,16 @@ export const exercicesAirePerimetre6e: FicheExercicesData = {
         {
           titre: "La guirlande lumineuse",
           enonce:
-            "Nina veut faire le tour de sa fenêtre avec une guirlande de $5$ m.\nLa fenêtre est un rectangle de $90$ cm de large et $1{,}2$ m de haut.\na) Quel est le périmètre de la fenêtre, en cm puis en m ?\nb) La guirlande est-elle assez longue ? Combien en reste-t-il ?\nc) La porte-fenêtre mesure $90$ cm sur $2{,}1$ m. La guirlande suffit-elle ?",
+            "Nina veut faire le tour de sa fenêtre avec une guirlande de $5$ m.\nLa fenêtre est un rectangle de $90$ cm de large et $1{,}2$ m de haut.\na) Quel est le périmètre de la fenêtre, en cm puis en m ?\nb) La guirlande est-elle assez longue ?\nc) Combien de guirlande reste-t-il ?\nd) La porte-fenêtre mesure $90$ cm sur $2{,}1$ m. La guirlande suffit-elle ?",
           reponses: [
             { question: "a) cm", attendu: "420", unite: "cm" },
             { question: "a) m", attendu: "4,2", unite: "m" },
             { question: "b)", attendu: ["oui"] },
-            { question: "b) reste", attendu: ["80 cm", "0,8 m"] },
-            { question: "c)", attendu: ["non"] },
+            { question: "c)", attendu: ["80 cm", "0,8 m"] },
+            { question: "d)", attendu: ["non"] },
           ],
           correction:
-            "a) Je mets tout en cm : $1{,}2$ m $= 120$ cm.\n$90 + 120 = 210$ cm, puis $2 \\times 210 = 420$ cm, soit $4{,}2$ m.\nb) $4{,}2$ m, c'est moins que $5$ m : oui.\nIl reste $5 - 4{,}2 = 0{,}8$ m, soit $80$ cm.\nc) $2{,}1$ m $= 210$ cm.\n$90 + 210 = 300$ cm, puis $2 \\times 300 = 600$ cm, soit $6$ m.\n$6$ m, c'est plus que $5$ m : non. Il manque $1$ m.\n⛔ Le piège : oublier le « $2 \\times$ » et croire qu'il faut $3$ m.\nRéponse : a) $420$ cm, soit $4{,}2$ m ; b) oui, il reste $80$ cm ; c) non, il manque $1$ m.",
+            "a) Je mets tout en cm : $1{,}2$ m $= 120$ cm.\n$90 + 120 = 210$ cm, puis $2 \\times 210 = 420$ cm, soit $4{,}2$ m.\nb) $4{,}2$ m, c'est moins que $5$ m : oui.\nc) Il reste $5 - 4{,}2 = 0{,}8$ m, soit $80$ cm.\nd) $2{,}1$ m $= 210$ cm.\n$90 + 210 = 300$ cm, puis $2 \\times 300 = 600$ cm, soit $6$ m.\n$6$ m, c'est plus que $5$ m : non. Il manque $1$ m.\n⛔ Le piège : oublier le « $2 \\times$ » et croire qu'il faut $3$ m.\nRéponse : a) $420$ cm, soit $4{,}2$ m ; b) oui ; c) il reste $80$ cm ; d) non, il manque $1$ m.",
           schema: ecranSeulement(
             plan("cm", [
               { poly: [[0, 0], [90, 0], [90, 120], [0, 120]], fond: "bleu" },

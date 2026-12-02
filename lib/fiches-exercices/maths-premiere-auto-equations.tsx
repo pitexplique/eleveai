@@ -217,14 +217,14 @@ export const exercicesAutoEquationsPremiere: FicheExercicesData = {
         {
           titre: "Deux loueurs de voiture",
           enonce:
-            "Pour louer une voiture une journée, le loueur $A$ demande $40$ € plus $0{,}20$ € par km, le loueur $B$ demande $60$ € plus $0{,}10$ € par km.\na) Pour quel kilométrage les deux loueurs coûtent-ils le même prix ? Quel est ce prix ?\nb) Lequel choisir pour $300$ km ?",
+            "Pour louer une voiture une journée, le loueur $A$ demande $40$ € plus $0{,}20$ € par km, le loueur $B$ demande $60$ € plus $0{,}10$ € par km.\na) Pour quel kilométrage les deux loueurs coûtent-ils le même prix ?\nb) Quel est ce prix commun ?\nc) Quel loueur choisir pour $300$ km ?",
           correction:
-            "a) Soit $x$ le nombre de km. Prix chez $A$ : $40 + 0{,}2x$. Chez $B$ : $60 + 0{,}1x$.\nÉgalité : $40 + 0{,}2x = 60 + 0{,}1x$.\nOn retire $0{,}1x$ : $40 + 0{,}1x = 60$. On retire $40$ : $0{,}1x = 20$. On multiplie par $10$ : $x = 200$.\nPour $200$ km, les deux coûtent $40 + 0{,}2 \\times 200 = 80$ €.\nb) Pour $300$ km : $A$ coûte $40 + 60 = 100$ €, $B$ coûte $60 + 30 = 90$ €. On choisit $B$.\n⭐ Le graphique, en centaines de km et en dizaines d'euros : les droites se croisent en $(2\\,;\\,8)$, soit $200$ km et $80$ €. Avant, la bleue ($A$) est en dessous ; après, c'est l'orange ($B$).\n⚠️ Le piège : $0{,}1x = 20$ donne $x = 2$. Diviser par $0{,}1$, c'est multiplier par $10$.",
+            "a) Soit $x$ le nombre de km. Prix chez $A$ : $40 + 0{,}2x$. Chez $B$ : $60 + 0{,}1x$.\nÉgalité : $40 + 0{,}2x = 60 + 0{,}1x$.\nOn retire $0{,}1x$ : $40 + 0{,}1x = 60$. On retire $40$ : $0{,}1x = 20$. On multiplie par $10$ : $x = 200$.\nb) Pour $200$ km, les deux coûtent $40 + 0{,}2 \\times 200 = 80$ €.\nc) Pour $300$ km : $A$ coûte $40 + 60 = 100$ €, $B$ coûte $60 + 30 = 90$ €. On choisit $B$.\n⭐ Le graphique, en centaines de km et en dizaines d'euros : les droites se croisent en $(2\\,;\\,8)$, soit $200$ km et $80$ €. Avant, la bleue ($A$) est en dessous ; après, c'est l'orange ($B$).\n⚠️ Le piège : $0{,}1x = 20$ donne $x = 2$. Diviser par $0{,}1$, c'est multiplier par $10$.",
           schema: repere([-1, 5, -1, 12], [{ q: [0, 2, 4] }, { q: [0, 1, 6], couleur: ORANGE }], [{ x: 2, y: 8, label: "2 ; 8" }], undefined, true),
           reponses: [
-            { question: "a) kilométrage", attendu: "200 km" },
-            { question: "a) prix", attendu: "80 €" },
-            { question: "b)", attendu: ["B", "le loueur B"] },
+            { question: "a)", attendu: "200 km" },
+            { question: "b)", attendu: "80 €" },
+            { question: "c)", attendu: ["B", "le loueur B"] },
           ],
           micros: ["auto_alg_equation_premier_degre"],
         },
@@ -331,14 +331,14 @@ export const exercicesAutoEquationsPremiere: FicheExercicesData = {
         {
           titre: "Deux villes qui se rapprochent",
           enonce:
-            "Selon un modèle, la ville $A$ compte $50\\,000$ habitants et en gagne $1\\,000$ par an ; la ville $B$ compte $80\\,000$ habitants et en perd $500$ par an.\na) Dans combien d'années auront-elles la même population ? Laquelle ?\nb) À partir de quand $A$ sera-t-elle plus peuplée que $B$ ?",
+            "Selon un modèle, la ville $A$ compte $50\\,000$ habitants et en gagne $1\\,000$ par an ; la ville $B$ compte $80\\,000$ habitants et en perd $500$ par an.\na) Dans combien d'années auront-elles la même population ?\nb) Quelle sera alors cette population commune ?\nc) À partir de quand $A$ sera-t-elle plus peuplée que $B$ ?",
           correction:
-            "a) Au bout de $n$ années, $A$ compte $50\\,000 + 1\\,000n$ habitants et $B$ en compte $80\\,000 - 500n$.\nÉgalité : $50\\,000 + 1\\,000n = 80\\,000 - 500n$.\nOn ajoute $500n$ : $50\\,000 + 1\\,500n = 80\\,000$. On retire $50\\,000$ : $1\\,500n = 30\\,000$. On divise par $1\\,500$ : $n = 20$.\nAu bout de $20$ ans, les deux villes comptent $70\\,000$ habitants.\nb) $A$ dépasse $B$ quand $50\\,000 + 1\\,000n > 80\\,000 - 500n$, soit $1\\,500n > 30\\,000$, soit $n > 20$ : après $20$ ans.\n⭐ Le graphique, en décennies et en dizaines de milliers d'habitants : les droites se croisent en $(2\\,;\\,7)$. Après, la droite bleue ($A$) passe au-dessus.\n⚠️ Le piège : écrire $1\\,000n = 80\\,000 - 500n$, en oubliant les $50\\,000$ habitants de départ.",
+            "a) Au bout de $n$ années, $A$ compte $50\\,000 + 1\\,000n$ habitants et $B$ en compte $80\\,000 - 500n$.\nÉgalité : $50\\,000 + 1\\,000n = 80\\,000 - 500n$.\nOn ajoute $500n$ : $50\\,000 + 1\\,500n = 80\\,000$. On retire $50\\,000$ : $1\\,500n = 30\\,000$. On divise par $1\\,500$ : $n = 20$.\nb) Au bout de $20$ ans, les deux villes comptent $70\\,000$ habitants.\nc) $A$ dépasse $B$ quand $50\\,000 + 1\\,000n > 80\\,000 - 500n$, soit $1\\,500n > 30\\,000$, soit $n > 20$ : après $20$ ans.\n⭐ Le graphique, en décennies et en dizaines de milliers d'habitants : les droites se croisent en $(2\\,;\\,7)$. Après, la droite bleue ($A$) passe au-dessus.\n⚠️ Le piège : écrire $1\\,000n = 80\\,000 - 500n$, en oubliant les $50\\,000$ habitants de départ.",
           schema: repere([-1, 5, -1, 10], [{ q: [0, 1, 5] }, { q: [0, -0.5, 8], couleur: ORANGE }], [{ x: 2, y: 7, label: "2 ; 7" }], undefined, true),
           reponses: [
-            { question: "a) années", attendu: "20" },
-            { question: "a) population", attendu: "70 000" },
-            { question: "b)", attendu: ["n > 20", "après 20 ans", "plus de 20 ans", "au-delà de 20 ans"] },
+            { question: "a)", attendu: "20" },
+            { question: "b)", attendu: "70 000" },
+            { question: "c)", attendu: ["n > 20", "après 20 ans", "plus de 20 ans", "au-delà de 20 ans"] },
           ],
           micros: ["auto_alg_equation_premier_degre", "auto_alg_inequation"],
         },
@@ -360,9 +360,9 @@ export const exercicesAutoEquationsPremiere: FicheExercicesData = {
         {
           titre: "Le parc et sa clôture",
           enonce:
-            "Une ville veut aménager un parc carré de $4$ ha.\na) Quelle est la longueur de son côté, en mètres ?\nb) Sur un plan au $\\dfrac{1}{10\\,000}$, combien mesure ce côté ?\nc) La clôture coûte $15$ € le mètre, plus $500$ € pour le portail. Vérifier que la clôture du parc coûte $12\\,500$ €.\nd) Pour un autre parc carré, le devis de clôture s'élève à $9\\,500$ €. Quel est son côté ? Son aire, en hectares ?",
+            "Une ville veut aménager un parc carré de $4$ ha.\na) Quelle est la longueur de son côté, en mètres ?\nb) Sur un plan au $\\dfrac{1}{10\\,000}$, combien mesure ce côté ?\nc) La clôture coûte $15$ € le mètre, plus $500$ € pour le portail. Vérifier que la clôture du parc coûte $12\\,500$ €.\nd) Pour un autre parc carré, le devis de clôture s'élève à $9\\,500$ €. Quel est son côté ?\ne) Quelle est l'aire de cet autre parc, en hectares ?",
           correction:
-            "a) $4$ ha $= 40\\,000$ m². Soit $x$ le côté : $x^2 = 40\\,000$, donc $x = 200$ ou $x = -200$. Une longueur est positive : $200$ m.\nb) $200$ m $= 20\\,000$ cm, et $20\\,000 \\div 10\\,000 = 2$ cm.\nc) Périmètre : $4 \\times 200 = 800$ m. Coût : $800 \\times 15 + 500 = 12\\,000 + 500 = 12\\,500$ €. ✔️\nd) Le périmètre vaut $4x$, et le coût $15 \\times 4x + 500 = 60x + 500$.\nÉquation : $60x + 500 = 9\\,500$. On retire $500$ : $60x = 9\\,000$. On divise par $60$ : $x = 150$ m.\nAire : $150^2 = 22\\,500$ m², soit $2{,}25$ ha.\n⚠️ Le piège au d) : oublier le portail, et résoudre $60x = 9\\,500$.\n⭐ La balance : on enlève d'abord le prix fixe, puis on divise.",
+            "a) $4$ ha $= 40\\,000$ m². Soit $x$ le côté : $x^2 = 40\\,000$, donc $x = 200$ ou $x = -200$. Une longueur est positive : $200$ m.\nb) $200$ m $= 20\\,000$ cm, et $20\\,000 \\div 10\\,000 = 2$ cm.\nc) Périmètre : $4 \\times 200 = 800$ m. Coût : $800 \\times 15 + 500 = 12\\,000 + 500 = 12\\,500$ €. ✔️\nd) Le périmètre vaut $4x$, et le coût $15 \\times 4x + 500 = 60x + 500$.\nÉquation : $60x + 500 = 9\\,500$. On retire $500$ : $60x = 9\\,000$. On divise par $60$ : $x = 150$ m.\ne) Aire : $150^2 = 22\\,500$ m², soit $2{,}25$ ha.\n⚠️ Le piège au d) : oublier le portail, et résoudre $60x = 9\\,500$.\n⭐ La balance : on enlève d'abord le prix fixe, puis on divise.",
           schema: balance([
             { g: "60x + 500", d: "9500" },
             { g: "60x", d: "9000", op: "−500" },
@@ -371,8 +371,8 @@ export const exercicesAutoEquationsPremiere: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "200 m" },
             { question: "b)", attendu: "2 cm" },
-            { question: "d) côté", attendu: "150 m" },
-            { question: "d) aire", attendu: "2,25 ha" },
+            { question: "d)", attendu: "150 m" },
+            { question: "e)", attendu: "2,25 ha" },
           ],
           micros: ["auto_alg_equation_carre", "auto_alg_equation_premier_degre"],
         },

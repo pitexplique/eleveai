@@ -170,15 +170,15 @@ export const exercicesProduitScalairePremiere: FicheExercicesData = {
           micros: ["ps_orthogonalite"],
         },
         {
-          enonce: "On donne $\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 5$ et $\\vec{u} \\cdot \\vec{v} = 12$.\na) Calculer $\\|\\vec{u} + \\vec{v}\\|^2$, puis $\\|\\vec{u} + \\vec{v}\\|$ au centième.\nb) Calculer $\\|\\vec{u} - \\vec{v}\\|$ au centième.\nc) A-t-on $\\|\\vec{u} + \\vec{v}\\| = \\|\\vec{u}\\| + \\|\\vec{v}\\|$ ?",
+          enonce: "On donne $\\|\\vec{u}\\| = 4$, $\\|\\vec{v}\\| = 5$ et $\\vec{u} \\cdot \\vec{v} = 12$.\na) Calculer $\\|\\vec{u} + \\vec{v}\\|^2$.\nb) En déduire $\\|\\vec{u} + \\vec{v}\\|$ au centième.\nc) Calculer $\\|\\vec{u} - \\vec{v}\\|$ au centième.\nd) A-t-on $\\|\\vec{u} + \\vec{v}\\| = \\|\\vec{u}\\| + \\|\\vec{v}\\|$ ?",
           reponses: [
-            { question: "a) carré", attendu: "65" },
-            { question: "a) norme", attendu: ["8,06", "√(65)"], tolerance: 0.01 },
-            { question: "b)", attendu: ["4,12", "√(17)"], tolerance: 0.01 },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "65" },
+            { question: "b)", attendu: ["8,06", "√(65)"], tolerance: 0.01 },
+            { question: "c)", attendu: ["4,12", "√(17)"], tolerance: 0.01 },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "On développe comme une identité remarquable.\na) $\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2 = 16 + 24 + 25 = 65$, donc $\\|\\vec{u} + \\vec{v}\\| = \\sqrt{65} \\approx 8{,}06$.\nb) $\\|\\vec{u} - \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 - 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2 = 16 - 24 + 25 = 17$, donc $\\|\\vec{u} - \\vec{v}\\| = \\sqrt{17} \\approx 4{,}12$.\nc) Non : $\\|\\vec{u}\\| + \\|\\vec{v}\\| = 9$, et $\\sqrt{65} \\approx 8{,}06$. Les normes ne s'ajoutent pas, sauf pour deux vecteurs de même sens.\n⚠️ On n'oublie pas le double produit $2\\,\\vec{u} \\cdot \\vec{v}$, comme dans $(a + b)^2$.\n✔️ Le dessin : avec $\\vec{u}\\,(4\\,;\\,0)$ et $\\vec{v}\\,(3\\,;\\,4)$ (normes $4$ et $5$, produit $12$), la diagonale violette $\\vec{u} + \\vec{v}\\,(7\\,;\\,4)$ mesure bien $\\sqrt{49 + 16} = \\sqrt{65}$, et la flèche verte $\\vec{u} - \\vec{v}\\,(1\\,;\\,-4)$ mesure $\\sqrt{17}$.",
+            "On développe comme une identité remarquable.\na) $\\|\\vec{u} + \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2 = 16 + 24 + 25 = 65$.\nb) $\\|\\vec{u} + \\vec{v}\\| = \\sqrt{65} \\approx 8{,}06$.\nc) $\\|\\vec{u} - \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 - 2\\,\\vec{u} \\cdot \\vec{v} + \\|\\vec{v}\\|^2 = 16 - 24 + 25 = 17$, donc $\\|\\vec{u} - \\vec{v}\\| = \\sqrt{17} \\approx 4{,}12$.\nd) Non : $\\|\\vec{u}\\| + \\|\\vec{v}\\| = 9$, et $\\sqrt{65} \\approx 8{,}06$. Les normes ne s'ajoutent pas, sauf pour deux vecteurs de même sens.\n⚠️ On n'oublie pas le double produit $2\\,\\vec{u} \\cdot \\vec{v}$, comme dans $(a + b)^2$.\n✔️ Le dessin : avec $\\vec{u}\\,(4\\,;\\,0)$ et $\\vec{v}\\,(3\\,;\\,4)$ (normes $4$ et $5$, produit $12$), la diagonale violette $\\vec{u} + \\vec{v}\\,(7\\,;\\,4)$ mesure bien $\\sqrt{49 + 16} = \\sqrt{65}$, et la flèche verte $\\vec{u} - \\vec{v}\\,(1\\,;\\,-4)$ mesure $\\sqrt{17}$.",
           schema: ecranSeulement(
             vecteurs([-1, 8], [
               { de: [0, 0], vers: [4, 0] },
@@ -305,15 +305,15 @@ export const exercicesProduitScalairePremiere: FicheExercicesData = {
           micros: ["ps_proprietes", "ps_norme_somme", "ps_orthogonalite"],
         },
         {
-          enonce: "Un carreau de faïence est un carré $ABCD$ de côté $4$ dm ; $I$ est le milieu de $[BC]$. Le motif suit les segments $[AI]$ et $[BD]$.\na) Calculer $\\vec{AB} \\cdot \\vec{AI}$ par projection.\nb) Retrouver ce résultat avec les coordonnées, dans le repère d'origine $A$ où $B(4\\,;\\,0)$ et $D(0\\,;\\,4)$.\nc) Calculer $\\vec{AI} \\cdot \\vec{BD}$. Quelle méthode choisir ?\nd) Donner $\\vec{AC} \\cdot \\vec{BD}$ sans calcul.",
+          enonce: "Un carreau de faïence est un carré $ABCD$ de côté $4$ dm ; $I$ est le milieu de $[BC]$. Le motif suit les segments $[AI]$ et $[BD]$.\na) Calculer $\\vec{AB} \\cdot \\vec{AI}$ par projection.\nb) Retrouver ce résultat avec les coordonnées, dans le repère d'origine $A$ où $B(4\\,;\\,0)$ et $D(0\\,;\\,4)$.\nc) Quelle méthode choisir pour calculer $\\vec{AI} \\cdot \\vec{BD}$ ?\nd) Calculer $\\vec{AI} \\cdot \\vec{BD}$.\ne) Donner $\\vec{AC} \\cdot \\vec{BD}$ sans calcul.",
           reponses: [
             { question: "a)", attendu: "16" },
             { question: "b)", attendu: "16" },
-            { question: "c)", attendu: "-8" },
-            { question: "d)", attendu: "0" },
+            { question: "d)", attendu: "-8" },
+            { question: "e)", attendu: "0" },
           ],
           correction:
-            "a) Le côté $[BC]$ est perpendiculaire à $(AB)$ : le projeté de $I$ sur la droite $(AB)$ est $B$.\nDonc $\\vec{AB} \\cdot \\vec{AI} = \\vec{AB} \\cdot \\vec{AB} = AB^2 = 16$.\nb) $\\vec{AB}\\,(4\\,;\\,0)$ et $\\vec{AI}\\,(4\\,;\\,2)$ : $\\vec{AB} \\cdot \\vec{AI} = 16 + 0 = 16$. Le même résultat.\nc) Ici, pas de projection simple : on prend les coordonnées. $\\vec{BD}\\,(-4\\,;\\,4)$, donc $\\vec{AI} \\cdot \\vec{BD} = 4 \\times (-4) + 2 \\times 4 = -16 + 8 = -8$.\nd) Les diagonales d'un carré sont perpendiculaires : $\\vec{AC} \\cdot \\vec{BD} = 0$.\n⭐ Pour choisir : un angle droit visible, la projection ; un repère naturel, les coordonnées ; deux normes et un angle, le cosinus ; trois longueurs, la formule d'Al-Kashi.\n⚠️ Au c), le résultat est négatif : $\\vec{AI}$ (orange) et $\\vec{BD}$ (vert) font un angle obtus.",
+            "a) Le côté $[BC]$ est perpendiculaire à $(AB)$ : le projeté de $I$ sur la droite $(AB)$ est $B$.\nDonc $\\vec{AB} \\cdot \\vec{AI} = \\vec{AB} \\cdot \\vec{AB} = AB^2 = 16$.\nb) $\\vec{AB}\\,(4\\,;\\,0)$ et $\\vec{AI}\\,(4\\,;\\,2)$ : $\\vec{AB} \\cdot \\vec{AI} = 16 + 0 = 16$. Le même résultat.\nc) Ici, pas de projection simple : on prend les coordonnées.\nd) $\\vec{BD}\\,(-4\\,;\\,4)$, donc $\\vec{AI} \\cdot \\vec{BD} = 4 \\times (-4) + 2 \\times 4 = -16 + 8 = -8$.\ne) Les diagonales d'un carré sont perpendiculaires : $\\vec{AC} \\cdot \\vec{BD} = 0$.\n⭐ Pour choisir : un angle droit visible, la projection ; un repère naturel, les coordonnées ; deux normes et un angle, le cosinus ; trois longueurs, la formule d'Al-Kashi.\n⚠️ Au d), le résultat est négatif : $\\vec{AI}$ (orange) et $\\vec{BD}$ (vert) font un angle obtus.",
           schema: vecteurs(
             [-1, 5],
             [
@@ -329,15 +329,15 @@ export const exercicesProduitScalairePremiere: FicheExercicesData = {
           micros: ["ps_methode", "ps_projection", "ps_coordonnees"],
         },
         {
-          enonce: "On représente en coupe un panneau solaire par le segment $[AB]$, avec $A(0\\,;\\,0)$ et $B(4\\,;\\,3)$ (repère orthonormé, unité : le mètre). À midi, le vecteur $\\vec{s}\\,(-1\\,;\\,2)$ pointe vers le Soleil. On modélise la puissance reçue par $P = 400 \\cos\\theta$ (en watts), où $\\theta$ est l'angle entre $\\vec{s}$ et un vecteur normal au panneau.\na) Montrer que $\\vec{n}\\,(-3\\,;\\,4)$ est orthogonal au panneau.\nb) Calculer $\\cos\\theta$ (angle entre $\\vec{n}$ et $\\vec{s}$), puis $\\theta$ au dixième de degré.\nc) Quelle puissance reçoit le panneau ?\nd) Posé à plat, le panneau aurait pour vecteur normal $\\vec{j}\\,(0\\,;\\,1)$. Quelle puissance recevrait-il ? Conclure.",
+          enonce: "On représente en coupe un panneau solaire par le segment $[AB]$, avec $A(0\\,;\\,0)$ et $B(4\\,;\\,3)$ (repère orthonormé, unité : le mètre). À midi, le vecteur $\\vec{s}\\,(-1\\,;\\,2)$ pointe vers le Soleil. On modélise la puissance reçue par $P = 400 \\cos\\theta$ (en watts), où $\\theta$ est l'angle entre $\\vec{s}$ et un vecteur normal au panneau.\na) Montrer que $\\vec{n}\\,(-3\\,;\\,4)$ est orthogonal au panneau.\nb) Calculer $\\cos\\theta$ (angle entre $\\vec{n}$ et $\\vec{s}$).\nc) En déduire $\\theta$ au dixième de degré.\nd) Quelle puissance reçoit le panneau ?\ne) Posé à plat, le panneau aurait pour vecteur normal $\\vec{j}\\,(0\\,;\\,1)$. Quelle puissance recevrait-il ?\nf) Que peut-on conclure en comparant les deux puissances ?",
           reponses: [
-            { question: "b) cos θ", attendu: ["0,984", "11/(5√(5))"], tolerance: 0.001 },
-            { question: "b) θ", attendu: "10,3", tolerance: 0.1 },
-            { question: "c)", attendu: "394", tolerance: 1 },
-            { question: "d)", attendu: "358", tolerance: 1 },
+            { question: "b)", attendu: ["0,984", "11/(5√(5))"], tolerance: 0.001 },
+            { question: "c)", attendu: "10,3", tolerance: 0.1 },
+            { question: "d)", attendu: "394", tolerance: 1 },
+            { question: "e)", attendu: "358", tolerance: 1 },
           ],
           correction:
-            "a) $\\vec{AB}\\,(4\\,;\\,3)$ et $\\vec{n} \\cdot \\vec{AB} = -3 \\times 4 + 4 \\times 3 = 0$ : $\\vec{n}$ est orthogonal au panneau (en vert sur le dessin ; $\\vec{s}$ est en orange).\nb) $\\vec{n} \\cdot \\vec{s} = (-3) \\times (-1) + 4 \\times 2 = 11$, $\\|\\vec{n}\\| = \\sqrt{9 + 16} = 5$ et $\\|\\vec{s}\\| = \\sqrt{1 + 4} = \\sqrt{5}$.\n$\\cos\\theta = \\dfrac{11}{5\\sqrt{5}} \\approx 0{,}984$, donc $\\theta \\approx 10{,}3°$.\nc) $P = 400 \\times \\dfrac{11}{5\\sqrt{5}} \\approx 394$ W.\nd) $\\vec{j} \\cdot \\vec{s} = 2$ et $\\|\\vec{j}\\| = 1$ : $\\cos\\theta' = \\dfrac{2}{\\sqrt{5}} \\approx 0{,}894$, soit $\\theta' \\approx 26{,}6°$.\n$P' = 400 \\times \\dfrac{2}{\\sqrt{5}} \\approx 358$ W. À cette heure-là, incliner le panneau fait gagner environ $36$ W.\n⭐ Le panneau capte le mieux quand le Soleil est dans la direction de sa NORMALE : alors $\\cos\\theta = 1$.\n⚠️ L'angle utile est celui avec la normale $\\vec{n}$, pas avec le panneau : avec $\\vec{AB}$, on trouverait $\\cos = \\dfrac{2}{5\\sqrt{5}}$, presque $0$.",
+            "a) $\\vec{AB}\\,(4\\,;\\,3)$ et $\\vec{n} \\cdot \\vec{AB} = -3 \\times 4 + 4 \\times 3 = 0$ : $\\vec{n}$ est orthogonal au panneau (en vert sur le dessin ; $\\vec{s}$ est en orange).\nb) $\\vec{n} \\cdot \\vec{s} = (-3) \\times (-1) + 4 \\times 2 = 11$, $\\|\\vec{n}\\| = \\sqrt{9 + 16} = 5$ et $\\|\\vec{s}\\| = \\sqrt{1 + 4} = \\sqrt{5}$.\n$\\cos\\theta = \\dfrac{11}{5\\sqrt{5}} \\approx 0{,}984$.\nc) Avec la calculatrice, $\\theta \\approx 10{,}3°$.\nd) $P = 400 \\times \\dfrac{11}{5\\sqrt{5}} \\approx 394$ W.\ne) $\\vec{j} \\cdot \\vec{s} = 2$ et $\\|\\vec{j}\\| = 1$ : $\\cos\\theta' = \\dfrac{2}{\\sqrt{5}} \\approx 0{,}894$, soit $\\theta' \\approx 26{,}6°$.\n$P' = 400 \\times \\dfrac{2}{\\sqrt{5}} \\approx 358$ W.\nf) À cette heure-là, incliner le panneau fait gagner environ $36$ W.\n⭐ Le panneau capte le mieux quand le Soleil est dans la direction de sa NORMALE : alors $\\cos\\theta = 1$.\n⚠️ L'angle utile est celui avec la normale $\\vec{n}$, pas avec le panneau : avec $\\vec{AB}$, on trouverait $\\cos = \\dfrac{2}{5\\sqrt{5}}$, presque $0$.",
           schema: vecteurs([-3, 6], [
             { de: [0, 0], vers: [4, 3], pointe: false },
             { de: [2, 1.5], vers: [-0.4, 4.7], couleur: VERT },
@@ -389,17 +389,17 @@ export const exercicesProduitScalairePremiere: FicheExercicesData = {
         },
         {
           titre: "Deux avions sur l'écran radar",
-          enonce: "Un radar $R$ suit deux avions. À 10 h 00, l'avion $A$ est à $30$ km du radar, l'avion $B$ à $50$ km, et l'angle $\\widehat{ARB}$ mesure $60°$.\na) Calculer la distance $AB$ entre les deux avions, au dixième de km.\nb) Calculer $\\vec{RA} \\cdot \\vec{RB}$.\nc) À 10 h 02, $RA = 40$ km, $RB = 30$ km et $AB = 50$ km. Calculer $\\vec{RA} \\cdot \\vec{RB}$ à partir des trois longueurs, puis l'angle $\\widehat{ARB}$.\nd) Un contrôleur affirme : « À 10 h 02, le radar voit les deux avions dans des directions perpendiculaires. » A-t-il raison ?",
+          enonce: "Un radar $R$ suit deux avions. À 10 h 00, l'avion $A$ est à $30$ km du radar, l'avion $B$ à $50$ km, et l'angle $\\widehat{ARB}$ mesure $60°$.\na) Calculer la distance $AB$ entre les deux avions, au dixième de km.\nb) Calculer $\\vec{RA} \\cdot \\vec{RB}$.\nc) À 10 h 02, $RA = 40$ km, $RB = 30$ km et $AB = 50$ km. Calculer $\\vec{RA} \\cdot \\vec{RB}$ à partir des trois longueurs.\nd) En déduire l'angle $\\widehat{ARB}$ à 10 h 02.\ne) Un contrôleur affirme : « À 10 h 02, le radar voit les deux avions dans des directions perpendiculaires. » A-t-il raison ?",
           reponses: [
             { question: "a)", attendu: ["43,6", "10√(19)", "√(1900)"], tolerance: 0.1 },
             { question: "b)", attendu: "750" },
-            { question: "c) produit", attendu: "0" },
-            { question: "c) angle", attendu: "90" },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "0" },
+            { question: "d)", attendu: "90" },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           figure: triangle({ A: [0, 0], B: [30, 0], C: [25, 43.301] }, { noms: { A: "R", B: "A", C: "B" }, cotes: { AB: "30 km", CA: "50 km", BC: "?" }, angles: { A: "60°" } }),
           correction:
-            "a) Deux côtés et l'angle compris : Al-Kashi.\n$AB^2 = RA^2 + RB^2 - 2 \\times RA \\times RB \\times \\cos 60° = 900 + 2500 - 2 \\times 30 \\times 50 \\times \\dfrac{1}{2} = 3400 - 1500 = 1900$.\n$AB = \\sqrt{1900} = 10\\sqrt{19} \\approx 43{,}6$ km.\nb) $\\vec{RA} \\cdot \\vec{RB} = RA \\times RB \\times \\cos 60° = 30 \\times 50 \\times \\dfrac{1}{2} = 750$.\nc) Avec les trois longueurs : $\\vec{RA} \\cdot \\vec{RB} = \\dfrac{1}{2}\\left(RA^2 + RB^2 - AB^2\\right) = \\dfrac{1}{2}(1600 + 900 - 2500) = 0$.\nDonc $\\cos\\widehat{ARB} = 0$ et $\\widehat{ARB} = 90°$.\nd) Oui : un produit scalaire nul, c'est un angle droit. On le retrouve par la réciproque de Pythagore : $40^2 + 30^2 = 1600 + 900 = 2500 = 50^2$.\n⭐ Une même formule dans les deux sens : deux côtés et un angle donnent le troisième côté ; trois côtés donnent l'angle.\n⚠️ Le radar mesure des distances et des directions ; la distance ENTRE les avions, elle, se calcule.",
+            "a) Deux côtés et l'angle compris : Al-Kashi.\n$AB^2 = RA^2 + RB^2 - 2 \\times RA \\times RB \\times \\cos 60° = 900 + 2500 - 2 \\times 30 \\times 50 \\times \\dfrac{1}{2} = 3400 - 1500 = 1900$.\n$AB = \\sqrt{1900} = 10\\sqrt{19} \\approx 43{,}6$ km.\nb) $\\vec{RA} \\cdot \\vec{RB} = RA \\times RB \\times \\cos 60° = 30 \\times 50 \\times \\dfrac{1}{2} = 750$.\nc) Avec les trois longueurs : $\\vec{RA} \\cdot \\vec{RB} = \\dfrac{1}{2}\\left(RA^2 + RB^2 - AB^2\\right) = \\dfrac{1}{2}(1600 + 900 - 2500) = 0$.\nd) Donc $\\cos\\widehat{ARB} = 0$ et $\\widehat{ARB} = 90°$.\ne) Oui : un produit scalaire nul, c'est un angle droit. On le retrouve par la réciproque de Pythagore : $40^2 + 30^2 = 1600 + 900 = 2500 = 50^2$.\n⭐ Une même formule dans les deux sens : deux côtés et un angle donnent le troisième côté ; trois côtés donnent l'angle.\n⚠️ Le radar mesure des distances et des directions ; la distance ENTRE les avions, elle, se calcule.",
           schema: ecranSeulement(
             triangle({ A: [0, 0], B: [40, 0], C: [0, 30] }, { noms: { A: "R", B: "A", C: "B" }, droit: "A", cotes: { AB: "40 km", CA: "30 km", BC: "50 km" } }),
           ),
@@ -407,10 +407,10 @@ export const exercicesProduitScalairePremiere: FicheExercicesData = {
         },
         {
           titre: "Voir une fresque",
-          enonce: "Dans un musée, une fresque occupe un mur du point $A$ au point $B$, avec $AB = 8$ m. Dans un repère orthonormé (unité : le mètre) centré au milieu $I$ de $[AB]$, $A(-4\\,;\\,0)$ et $B(4\\,;\\,0)$.\na) Montrer que, pour tout point $M$, $\\vec{MA} \\cdot \\vec{MB} = MI^2 - 16$. (Écrire $\\vec{MA} = \\vec{MI} + \\vec{IA}$ et $\\vec{MB} = \\vec{MI} - \\vec{IA}$.)\nb) Décrire l'ensemble des points $M$ tels que $\\vec{MA} \\cdot \\vec{MB} = 0$.\nc) Une visiteuse est en $M(3\\,;\\,4)$. Calculer $\\vec{MA} \\cdot \\vec{MB}$ avec les coordonnées, puis vérifier avec a).\nd) Décrire l'ensemble des points $M$ tels que $\\vec{MA} \\cdot \\vec{MB} = 9$.\ne) Où doit se tenir un visiteur pour voir la fresque sous un angle $\\widehat{AMB}$ aigu ?",
+          enonce: "Dans un musée, une fresque occupe un mur du point $A$ au point $B$, avec $AB = 8$ m. Dans un repère orthonormé (unité : le mètre) centré au milieu $I$ de $[AB]$, $A(-4\\,;\\,0)$ et $B(4\\,;\\,0)$.\na) Montrer que, pour tout point $M$, $\\vec{MA} \\cdot \\vec{MB} = MI^2 - 16$. (Écrire $\\vec{MA} = \\vec{MI} + \\vec{IA}$ et $\\vec{MB} = \\vec{MI} - \\vec{IA}$.)\nb) Décrire l'ensemble des points $M$ tels que $\\vec{MA} \\cdot \\vec{MB} = 0$.\nc) Une visiteuse est en $M(3\\,;\\,4)$. Calculer $\\vec{MA} \\cdot \\vec{MB}$ avec les coordonnées.\nd) Vérifier ce résultat avec l'égalité du a).\ne) Décrire l'ensemble des points $M$ tels que $\\vec{MA} \\cdot \\vec{MB} = 9$.\nf) Où doit se tenir un visiteur pour voir la fresque sous un angle $\\widehat{AMB}$ aigu ?",
           reponses: [{ question: "c)", attendu: "9" }],
           correction:
-            "a) $I$ est le milieu de $[AB]$, donc $\\vec{IB} = -\\vec{IA}$ et $\\vec{MA} \\cdot \\vec{MB} = (\\vec{MI} + \\vec{IA}) \\cdot (\\vec{MI} - \\vec{IA})$.\nOn développe (bilinéarité) ; les termes croisés s'annulent (symétrie) : $\\vec{MA} \\cdot \\vec{MB} = MI^2 - IA^2 = MI^2 - 16$.\nb) $\\vec{MA} \\cdot \\vec{MB} = 0 \\iff MI^2 = 16 \\iff MI = 4$ : c'est le cercle de centre $I$ et de rayon $4$, le cercle de diamètre $[AB]$ (en orange).\nc) $\\vec{MA}\\,(-7\\,;\\,-4)$ et $\\vec{MB}\\,(1\\,;\\,-4)$ : $\\vec{MA} \\cdot \\vec{MB} = -7 + 16 = 9$.\nAvec a) : $MI^2 = 3^2 + 4^2 = 25$, et $25 - 16 = 9$. ✔️\nd) $\\vec{MA} \\cdot \\vec{MB} = 9 \\iff MI^2 = 25 \\iff MI = 5$ : le cercle de centre $I$ et de rayon $5$ (en vert). La visiteuse est dessus.\ne) L'angle $\\widehat{AMB}$ est aigu quand $\\cos\\widehat{AMB} > 0$, c'est-à-dire $\\vec{MA} \\cdot \\vec{MB} > 0$, soit $MI > 4$.\nIl faut se tenir à plus de $4$ m du milieu de la fresque : hors du cercle orange.\n⚠️ Sur le cercle orange, l'angle est DROIT ; à l'intérieur, il est obtus.\n⭐ Faire apparaître le milieu $I$ remplace un produit de deux vecteurs qui bougent par une seule distance, $MI$.",
+            "a) $I$ est le milieu de $[AB]$, donc $\\vec{IB} = -\\vec{IA}$ et $\\vec{MA} \\cdot \\vec{MB} = (\\vec{MI} + \\vec{IA}) \\cdot (\\vec{MI} - \\vec{IA})$.\nOn développe (bilinéarité) ; les termes croisés s'annulent (symétrie) : $\\vec{MA} \\cdot \\vec{MB} = MI^2 - IA^2 = MI^2 - 16$.\nb) $\\vec{MA} \\cdot \\vec{MB} = 0 \\iff MI^2 = 16 \\iff MI = 4$ : c'est le cercle de centre $I$ et de rayon $4$, le cercle de diamètre $[AB]$ (en orange).\nc) $\\vec{MA}\\,(-7\\,;\\,-4)$ et $\\vec{MB}\\,(1\\,;\\,-4)$ : $\\vec{MA} \\cdot \\vec{MB} = -7 + 16 = 9$.\nd) Avec a) : $MI^2 = 3^2 + 4^2 = 25$, et $25 - 16 = 9$. ✔️\ne) $\\vec{MA} \\cdot \\vec{MB} = 9 \\iff MI^2 = 25 \\iff MI = 5$ : le cercle de centre $I$ et de rayon $5$ (en vert). La visiteuse est dessus.\nf) L'angle $\\widehat{AMB}$ est aigu quand $\\cos\\widehat{AMB} > 0$, c'est-à-dire $\\vec{MA} \\cdot \\vec{MB} > 0$, soit $MI > 4$.\nIl faut se tenir à plus de $4$ m du milieu de la fresque : hors du cercle orange.\n⚠️ Sur le cercle orange, l'angle est DROIT ; à l'intérieur, il est obtus.\n⭐ Faire apparaître le milieu $I$ remplace un produit de deux vecteurs qui bougent par une seule distance, $MI$.",
           schema: droites(
             [-6, 6],
             [],
@@ -426,19 +426,19 @@ export const exercicesProduitScalairePremiere: FicheExercicesData = {
         },
         {
           titre: "Le téléski",
-          enonce: "Un téléski tire un skieur de $A$ à $B$ sur une piste droite. Dans un repère orthonormé (axe des abscisses horizontal, axe des ordonnées vertical, unité : le mètre), $A(0\\,;\\,0)$ et $B(360\\,;\\,150)$. Le travail d'une force constante $\\vec{F}$ sur ce trajet est $W = \\vec{F} \\cdot \\vec{AB}$ (en joules).\na) Calculer la longueur $AB$ de la montée et l'angle $\\alpha$ de la piste avec l'horizontale.\nb) Le poids est $\\vec{P}\\,(0\\,;\\,-700)$, en newtons. Calculer son travail.\nc) La traction de la perche est $\\vec{T}\\,(300\\,;\\,200)$. Calculer son travail, puis l'angle entre la perche et la piste.\nd) Le frottement de la neige est une force de $50$ N, dans le sens opposé au déplacement. Calculer son travail.\ne) La réaction de la neige est perpendiculaire à la piste. Quel est son travail ? Donner un vecteur qui a sa direction.\nf) Faire le total des travaux. Que peut-on en conclure ?",
+          enonce: "Un téléski tire un skieur de $A$ à $B$ sur une piste droite. Dans un repère orthonormé (axe des abscisses horizontal, axe des ordonnées vertical, unité : le mètre), $A(0\\,;\\,0)$ et $B(360\\,;\\,150)$. Le travail d'une force constante $\\vec{F}$ sur ce trajet est $W = \\vec{F} \\cdot \\vec{AB}$ (en joules).\na) Calculer la longueur $AB$ de la montée.\nb) Calculer l'angle $\\alpha$ de la piste avec l'horizontale.\nc) Le poids est $\\vec{P}\\,(0\\,;\\,-700)$, en newtons. Calculer son travail.\nd) La traction de la perche est $\\vec{T}\\,(300\\,;\\,200)$. Calculer son travail.\ne) Calculer l'angle entre la perche et la piste.\nf) Le frottement de la neige est une force de $50$ N, dans le sens opposé au déplacement. Calculer son travail.\ng) La réaction de la neige est perpendiculaire à la piste. Quel est son travail ?\nh) Donner un vecteur qui a la direction de la réaction de la neige.\ni) Faire le total des travaux.\nj) Que peut-on conclure de ce total ?",
           reponses: [
-            { question: "a) AB", attendu: "390" },
-            { question: "a) α", attendu: "22,6", tolerance: 0.1 },
-            { question: "b)", attendu: "-105000" },
-            { question: "c) travail", attendu: "138000" },
-            { question: "c) angle", attendu: "11,1", tolerance: 0.1 },
-            { question: "d)", attendu: "-19500" },
-            { question: "e)", attendu: "0" },
-            { question: "f)", attendu: "13500" },
+            { question: "a)", attendu: "390" },
+            { question: "b)", attendu: "22,6", tolerance: 0.1 },
+            { question: "c)", attendu: "-105000" },
+            { question: "d)", attendu: "138000" },
+            { question: "e)", attendu: "11,1", tolerance: 0.1 },
+            { question: "f)", attendu: "-19500" },
+            { question: "g)", attendu: "0" },
+            { question: "i)", attendu: "13500" },
           ],
           correction:
-            "a) $\\vec{AB}\\,(360\\,;\\,150)$ : $AB = \\sqrt{129\\,600 + 22\\,500} = \\sqrt{152\\,100} = 390$ m.\nAvec $\\vec{i}\\,(1\\,;\\,0)$ horizontal : $\\cos\\alpha = \\dfrac{\\vec{AB} \\cdot \\vec{i}}{AB} = \\dfrac{360}{390} = \\dfrac{12}{13}$, donc $\\alpha \\approx 22{,}6°$.\nb) Coordonnées : $W_P = 0 \\times 360 + (-700) \\times 150 = -105\\,000$ J. Négatif : le poids freine la montée.\nc) Coordonnées : $W_T = 300 \\times 360 + 200 \\times 150 = 108\\,000 + 30\\,000 = 138\\,000$ J.\n$\\|\\vec{T}\\| = \\sqrt{90\\,000 + 40\\,000} = \\sqrt{130\\,000} \\approx 360{,}6$ N, donc $\\cos\\beta = \\dfrac{138\\,000}{\\sqrt{130\\,000} \\times 390} \\approx 0{,}981$ et $\\beta \\approx 11{,}1°$.\nd) Normes et angle : la force et le déplacement font un angle de $180°$. $W_f = 50 \\times 390 \\times \\cos 180° = -19\\,500$ J.\ne) Force perpendiculaire au déplacement : $W_R = 0$ J, sans calcul.\nUn vecteur orthogonal à $\\vec{AB}$ : $(-150\\,;\\,360)$, car $360 \\times (-150) + 150 \\times 360 = 0$ ; plus simple, $(-5\\,;\\,12)$.\nf) Total : $138\\,000 - 105\\,000 - 19\\,500 + 0 = 13\\,500$ J.\nLe total est positif : en physique, cela veut dire que le skieur arrive en $B$ plus vite qu'il n'est parti de $A$.\nSur le dessin, les forces sont à une autre échelle que la piste : $\\vec{T}$ en orange, $\\vec{P}$ en violet, la direction de la réaction en vert.\n⭐ Une méthode par force : des coordonnées, la formule $xx' + yy'$ ; une norme et un angle, le cosinus ; un angle droit, zéro.\n⚠️ Pour le poids, $700 \\times 390$ serait faux : seule compte la montée de $150$ m, la part verticale du déplacement.",
+            "a) $\\vec{AB}\\,(360\\,;\\,150)$ : $AB = \\sqrt{129\\,600 + 22\\,500} = \\sqrt{152\\,100} = 390$ m.\nb) Avec $\\vec{i}\\,(1\\,;\\,0)$ horizontal : $\\cos\\alpha = \\dfrac{\\vec{AB} \\cdot \\vec{i}}{AB} = \\dfrac{360}{390} = \\dfrac{12}{13}$, donc $\\alpha \\approx 22{,}6°$.\nc) Coordonnées : $W_P = 0 \\times 360 + (-700) \\times 150 = -105\\,000$ J. Négatif : le poids freine la montée.\nd) Coordonnées : $W_T = 300 \\times 360 + 200 \\times 150 = 108\\,000 + 30\\,000 = 138\\,000$ J.\ne) $\\|\\vec{T}\\| = \\sqrt{90\\,000 + 40\\,000} = \\sqrt{130\\,000} \\approx 360{,}6$ N, donc $\\cos\\beta = \\dfrac{138\\,000}{\\sqrt{130\\,000} \\times 390} \\approx 0{,}981$ et $\\beta \\approx 11{,}1°$.\nf) Normes et angle : la force et le déplacement font un angle de $180°$. $W_f = 50 \\times 390 \\times \\cos 180° = -19\\,500$ J.\ng) Force perpendiculaire au déplacement : $W_R = 0$ J, sans calcul.\nh) Un vecteur orthogonal à $\\vec{AB}$ : $(-150\\,;\\,360)$, car $360 \\times (-150) + 150 \\times 360 = 0$ ; plus simple, $(-5\\,;\\,12)$.\ni) Total : $138\\,000 - 105\\,000 - 19\\,500 + 0 = 13\\,500$ J.\nj) Le total est positif : en physique, cela veut dire que le skieur arrive en $B$ plus vite qu'il n'est parti de $A$.\nSur le dessin, les forces sont à une autre échelle que la piste : $\\vec{T}$ en orange, $\\vec{P}$ en violet, la direction de la réaction en vert.\n⭐ Une méthode par force : des coordonnées, la formule $xx' + yy'$ ; une norme et un angle, le cosinus ; un angle droit, zéro.\n⚠️ Pour le poids, $700 \\times 390$ serait faux : seule compte la montée de $150$ m, la part verticale du déplacement.",
           schema: vecteurs(
             [-3, 5],
             [

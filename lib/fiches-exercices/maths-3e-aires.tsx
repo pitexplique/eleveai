@@ -267,13 +267,13 @@ export const exercicesAires3e: FicheExercicesData = {
           micros: ["aire_comprendre"],
         },
         {
-          enonce: "Un tableau blanc mesure $2{,}5$ m de long et $80$ cm de large.\na) Calculer son aire en m².\nb) Calculer son aire en cm², et vérifier que les deux réponses disent la même chose.",
+          enonce: "Un tableau blanc mesure $2{,}5$ m de long et $80$ cm de large.\na) Calculer son aire en m².\nb) Calculer son aire en cm².\nc) Vérifier que les deux réponses disent la même chose.",
           reponses: [
             { question: "a)", attendu: "2", unite: "m²" },
             { question: "b)", attendu: "20000", unite: "cm²" },
           ],
           correction:
-            "Avant de multiplier, je mets les deux longueurs dans la MÊME unité : une aire en m² demande des mètres, une aire en cm² des centimètres.\na) $80$ cm $= 0{,}8$ m, donc $\\mathcal{A} = 2{,}5 \\times 0{,}8 = 2$ m².\nb) $2{,}5$ m $= 250$ cm, donc $\\mathcal{A} = 250 \\times 80 = 20\\,000$ cm².\nContrôle : $2$ m² $= 2 \\times 10\\,000 = 20\\,000$ cm². Les deux calculs mesurent bien la même surface.\n⛔ Le piège : multiplier les nombres tels quels, $2{,}5 \\times 80 = 200$. Deux cents quoi ? Un mètre fois un centimètre n'est pas une unité d'aire : ce nombre ne veut rien dire.\nRéponse : $2$ m², soit $20\\,000$ cm².",
+            "Avant de multiplier, je mets les deux longueurs dans la MÊME unité : une aire en m² demande des mètres, une aire en cm² des centimètres.\na) $80$ cm $= 0{,}8$ m, donc $\\mathcal{A} = 2{,}5 \\times 0{,}8 = 2$ m².\nb) $2{,}5$ m $= 250$ cm, donc $\\mathcal{A} = 250 \\times 80 = 20\\,000$ cm².\nc) Contrôle : $2$ m² $= 2 \\times 10\\,000 = 20\\,000$ cm². Les deux calculs mesurent bien la même surface.\n⛔ Le piège : multiplier les nombres tels quels, $2{,}5 \\times 80 = 200$. Deux cents quoi ? Un mètre fois un centimètre n'est pas une unité d'aire : ce nombre ne veut rien dire.\nRéponse : $2$ m², soit $20\\,000$ cm².",
           schema: plan("cm", [
             { poly: [[0, 0], [250, 0], [250, 80], [0, 80]], fond: "bleu" },
             { cote: [[0, 0], [250, 0]], label: "2,5 m" },
@@ -492,14 +492,14 @@ export const exercicesAires3e: FicheExercicesData = {
           micros: ["aire_triangle", "aire_defi"],
         },
         {
-          enonce: "Sur un plan à l'échelle $\\dfrac{1}{200}$, un jardin rectangulaire mesure $6$ cm sur $5$ cm.\na) Calculer l'aire du jardin sur le plan.\nb) Par combien faut-il multiplier cette aire pour obtenir l'aire réelle ?\nc) En déduire l'aire réelle du jardin, en m². Vérifier avec les dimensions réelles.",
+          enonce: "Sur un plan à l'échelle $\\dfrac{1}{200}$, un jardin rectangulaire mesure $6$ cm sur $5$ cm.\na) Calculer l'aire du jardin sur le plan.\nb) Par combien faut-il multiplier cette aire pour obtenir l'aire réelle ?\nc) En déduire l'aire réelle du jardin, en m².\nd) Vérifier cette aire réelle avec les dimensions réelles du jardin.",
           reponses: [
             { question: "a)", attendu: "30" },
             { question: "b)", attendu: "40000" },
             { question: "c)", attendu: "120", unite: "m²" },
           ],
           correction:
-            "a) Sur le plan : $\\mathcal{A} = 6 \\times 5 = 30$ cm².\nb) L'échelle $\\dfrac{1}{200}$ veut dire que chaque longueur réelle est $200$ fois plus grande. C'est un agrandissement de rapport $k = 200$ : les aires sont multipliées par $k^2 = 200^2 = 40\\,000$.\nc) L'aire réelle vaut $30 \\times 40\\,000 = 1\\,200\\,000$ cm². Je convertis : $1$ m² $= 10\\,000$ cm², donc $1\\,200\\,000 \\div 10\\,000 = 120$ m².\nVérification par les longueurs : $6 \\times 200 = 1\\,200$ cm $= 12$ m et $5 \\times 200 = 1\\,000$ cm $= 10$ m, puis $12 \\times 10 = 120$ m². Les deux chemins se rejoignent.\n⛔ Le piège : multiplier l'aire par $200$ seulement, $30 \\times 200 = 6\\,000$ cm², soit $0{,}6$ m² : un jardin plus petit qu'un tapis de bain !\nRéponse : $30$ cm² sur le plan, une aire multipliée par $40\\,000$, et $120$ m² en vrai.",
+            "a) Sur le plan : $\\mathcal{A} = 6 \\times 5 = 30$ cm².\nb) L'échelle $\\dfrac{1}{200}$ veut dire que chaque longueur réelle est $200$ fois plus grande. C'est un agrandissement de rapport $k = 200$ : les aires sont multipliées par $k^2 = 200^2 = 40\\,000$.\nc) L'aire réelle vaut $30 \\times 40\\,000 = 1\\,200\\,000$ cm². Je convertis : $1$ m² $= 10\\,000$ cm², donc $1\\,200\\,000 \\div 10\\,000 = 120$ m².\nd) Vérification par les longueurs : $6 \\times 200 = 1\\,200$ cm $= 12$ m et $5 \\times 200 = 1\\,000$ cm $= 10$ m, puis $12 \\times 10 = 120$ m². Les deux chemins se rejoignent.\n⛔ Le piège : multiplier l'aire par $200$ seulement, $30 \\times 200 = 6\\,000$ cm², soit $0{,}6$ m² : un jardin plus petit qu'un tapis de bain !\nRéponse : $30$ cm² sur le plan, une aire multipliée par $40\\,000$, et $120$ m² en vrai.",
           schema: deux(
             plan("cm", [
               { poly: [[0, 0], [6, 0], [6, 5], [0, 5]], fond: "orange" },
@@ -590,16 +590,16 @@ export const exercicesAires3e: FicheExercicesData = {
         {
           titre: "Le terrain de football et la forêt",
           enonce:
-            "Un terrain de football de match international mesure $105$ m sur $68$ m.\na) Calculer son aire en m², puis en hectares.\nb) Un terrain de football fait-il un hectare ?\nc) En juillet 2022, les incendies de La Teste-de-Buch et de Landiras, en Gironde, ont brûlé environ $20\\,800$ ha de forêt. Combien de terrains de football cela représente-t-il ? Et combien de km² ?",
+            "Un terrain de football de match international mesure $105$ m sur $68$ m.\na) Calculer son aire en m².\nb) Convertir cette aire en hectares.\nc) Un terrain de football fait-il un hectare ?\nd) En juillet 2022, les incendies de La Teste-de-Buch et de Landiras, en Gironde, ont brûlé environ $20\\,800$ ha de forêt. Combien de terrains de football cela représente-t-il ?\ne) Combien de km² de forêt cela fait-il ?",
           reponses: [
-            { question: "a) m²", attendu: "7140", unite: "m²" },
-            { question: "a) ha", attendu: "0,714", unite: "ha" },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c) nb", attendu: "29000", tolerance: 200 },
-            { question: "c) km²", attendu: "208", unite: "km²" },
+            { question: "a)", attendu: "7140", unite: "m²" },
+            { question: "b)", attendu: "0,714", unite: "ha" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "29000", tolerance: 200 },
+            { question: "e)", attendu: "208", unite: "km²" },
           ],
           correction:
-            "a) Le terrain est un rectangle : $\\mathcal{A} = 105 \\times 68 = 7\\,140$ m².\nUn hectare est un carré de $100$ m de côté : $1$ ha $= 10\\,000$ m². Donc $7\\,140 \\div 10\\,000 = 0{,}714$ ha.\nb) Non : un terrain de football, c'est à peu près les trois quarts d'un hectare. Sur le dessin, le carré d'un hectare est à peine moins long que le terrain, mais bien plus large.\nc) Je divise la surface brûlée par celle d'un terrain, les deux en hectares : $20\\,800 \\div 0{,}714 \\approx 29\\,132$, soit environ $29\\,000$ terrains de football.\nEn km² : $1$ km² est un carré de $1\\,000$ m de côté, soit $1\\,000\\,000$ m² $= 100$ ha. Donc $20\\,800 \\div 100 = 208$ km², à peu près deux fois la surface de Paris.\n⛔ Le piège : diviser par $100$ au lieu de $10\\,000$ au a), et trouver $71{,}4$ ha pour un seul terrain : plus de soixante-dix hectares, c'est absurde. Entre m² et hectares, il y a $100 \\times 100$.\nRéponse : $7\\,140$ m², soit $0{,}714$ ha, moins d'un hectare ; la forêt brûlée représente environ $29\\,000$ terrains, soit $208$ km².",
+            "a) Le terrain est un rectangle : $\\mathcal{A} = 105 \\times 68 = 7\\,140$ m².\nb) Un hectare est un carré de $100$ m de côté : $1$ ha $= 10\\,000$ m². Donc $7\\,140 \\div 10\\,000 = 0{,}714$ ha.\nc) Non : un terrain de football, c'est à peu près les trois quarts d'un hectare. Sur le dessin, le carré d'un hectare est à peine moins long que le terrain, mais bien plus large.\nd) Je divise la surface brûlée par celle d'un terrain, les deux en hectares : $20\\,800 \\div 0{,}714 \\approx 29\\,132$, soit environ $29\\,000$ terrains de football.\ne) En km² : $1$ km² est un carré de $1\\,000$ m de côté, soit $1\\,000\\,000$ m² $= 100$ ha. Donc $20\\,800 \\div 100 = 208$ km², à peu près deux fois la surface de Paris.\n⛔ Le piège : diviser par $100$ au lieu de $10\\,000$ au b), et trouver $71{,}4$ ha pour un seul terrain : plus de soixante-dix hectares, c'est absurde. Entre m² et hectares, il y a $100 \\times 100$.\nRéponse : a) $7\\,140$ m² ; b) $0{,}714$ ha ; c) non, moins d'un hectare ; d) environ $29\\,000$ terrains ; e) $208$ km².",
           schema: plan("m", [
             { poly: [[0, 0], [105, 0], [105, 68], [0, 68]], fond: "vert" },
             { poly: [[115, 0], [215, 0], [215, 100], [115, 100]], fond: "bleu" },
@@ -615,16 +615,16 @@ export const exercicesAires3e: FicheExercicesData = {
         {
           titre: "Petite ou grande pizza ?",
           enonce:
-            "Une pizzeria vend deux tailles : la petite pizza fait $20$ cm de diamètre et coûte $9$ €, la grande fait $40$ cm de diamètre et coûte $24$ €.\na) Calculer l'aire de chaque pizza, au cm² près.\nb) Le diamètre est doublé : par combien l'aire est-elle multipliée ?\nc) Combien de petites pizzas faut-il pour avoir autant de pizza qu'une grande ? Qu'est-ce qui coûte le moins cher ?",
+            "Une pizzeria vend deux tailles : la petite pizza fait $20$ cm de diamètre et coûte $9$ €, la grande fait $40$ cm de diamètre et coûte $24$ €.\na) Calculer l'aire de chaque pizza, au cm² près.\nb) Le diamètre est doublé : par combien l'aire est-elle multipliée ?\nc) Combien de petites pizzas faut-il pour avoir autant de pizza qu'une grande ?\nd) Qu'est-ce qui coûte le moins cher : ces petites pizzas ou une grande ?",
           reponses: [
             { question: "a) pet.", attendu: "314", tolerance: 0.5 },
             { question: "a) gde", attendu: "1257", tolerance: 0.5 },
             { question: "b)", attendu: "4" },
-            { question: "c) nb", attendu: "4" },
-            { question: "c) moins", attendu: ["la grande", "grande", "la grande pizza"] },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: ["la grande", "grande", "la grande pizza"] },
           ],
           correction:
-            "a) Les rayons d'abord : $20 \\div 2 = 10$ cm et $40 \\div 2 = 20$ cm.\nPetite : $\\pi \\times 10^2 = 100\\pi \\approx 314$ cm². Grande : $\\pi \\times 20^2 = 400\\pi \\approx 1\\,257$ cm².\nb) $400\\pi \\div 100\\pi = 4$ : l'aire est multipliée par $4$. C'est un agrandissement de rapport $k = 2$, et les aires sont multipliées par $k^2 = 4$.\nc) Il faut $4$ petites pizzas pour avoir autant de pizza qu'une grande. Elles coûtent $4 \\times 9 = 36$ €, contre $24$ € pour la grande : la grande est bien plus avantageuse.\n⭐ Au centimètre carré : $9 \\div 314 \\approx 0{,}029$ € pour la petite, $24 \\div 1\\,257 \\approx 0{,}019$ € pour la grande.\n⛔ Le piège : croire qu'un diamètre deux fois plus grand donne deux fois plus de pizza, et prendre deux petites ($18$ €) « pour autant ». On n'aurait que la MOITIÉ d'une grande.\nRéponse : environ $314$ cm² et $1\\,257$ cm² ; l'aire est multipliée par $4$ ; il faut quatre petites pizzas ($36$ €), la grande à $24$ € est la meilleure affaire.",
+            "a) Les rayons d'abord : $20 \\div 2 = 10$ cm et $40 \\div 2 = 20$ cm.\nPetite : $\\pi \\times 10^2 = 100\\pi \\approx 314$ cm². Grande : $\\pi \\times 20^2 = 400\\pi \\approx 1\\,257$ cm².\nb) $400\\pi \\div 100\\pi = 4$ : l'aire est multipliée par $4$. C'est un agrandissement de rapport $k = 2$, et les aires sont multipliées par $k^2 = 4$.\nc) Il faut $4$ petites pizzas pour avoir autant de pizza qu'une grande.\nd) Ces $4$ petites pizzas coûtent $4 \\times 9 = 36$ €, contre $24$ € pour la grande : la grande est bien plus avantageuse.\n⭐ Au centimètre carré : $9 \\div 314 \\approx 0{,}029$ € pour la petite, $24 \\div 1\\,257 \\approx 0{,}019$ € pour la grande.\n⛔ Le piège : croire qu'un diamètre deux fois plus grand donne deux fois plus de pizza, et prendre deux petites ($18$ €) « pour autant ». On n'aurait que la MOITIÉ d'une grande.\nRéponse : a) environ $314$ cm² et $1\\,257$ cm² ; b) l'aire est multipliée par $4$ ; c) il faut quatre petites pizzas ; d) la grande à $24$ € coûte moins cher que quatre petites ($36$ €).",
           schema: plan("cm", [
             { disque: [20, 20, 20], fond: "orange" },
             { disque: [55, 10, 10], fond: "orange" },
@@ -662,17 +662,17 @@ export const exercicesAires3e: FicheExercicesData = {
         {
           titre: "Un champ de panneaux solaires",
           enonce:
-            "Un panneau solaire mesure environ $1{,}7$ m sur $1$ m.\na) Calculer l'aire d'un panneau en m², puis en cm².\nb) Une centrale solaire occupe un terrain rectangulaire de $250$ m sur $120$ m. Calculer son aire en m², puis en hectares.\nc) Les panneaux couvrent $40$ % du terrain : il faut des allées, et de l'espace pour que les rangées ne se fassent pas d'ombre. Combien de panneaux y a-t-il, au maximum ?\nd) Une seconde centrale a un terrain deux fois plus long ET deux fois plus large. Combien de panneaux peut-elle accueillir ?",
+            "Un panneau solaire mesure environ $1{,}7$ m sur $1$ m.\na) Calculer l'aire d'un panneau en m².\nb) Convertir l'aire d'un panneau en cm².\nc) Une centrale solaire occupe un terrain rectangulaire de $250$ m sur $120$ m. Calculer son aire en m².\nd) Convertir l'aire de ce terrain en hectares.\ne) Les panneaux couvrent $40$ % du terrain : il faut des allées, et de l'espace pour que les rangées ne se fassent pas d'ombre. Combien de panneaux y a-t-il, au maximum ?\nf) Une seconde centrale a un terrain deux fois plus long ET deux fois plus large. Combien de panneaux peut-elle accueillir ?",
           reponses: [
-            { question: "a) m²", attendu: "1,7", unite: "m²" },
-            { question: "a) cm²", attendu: "17000", unite: "cm²" },
-            { question: "b) m²", attendu: "30000", unite: "m²" },
-            { question: "b) ha", attendu: "3", unite: "ha" },
-            { question: "c)", attendu: "7058" },
-            { question: "d)", attendu: "28235" },
+            { question: "a)", attendu: "1,7", unite: "m²" },
+            { question: "b)", attendu: "17000", unite: "cm²" },
+            { question: "c)", attendu: "30000", unite: "m²" },
+            { question: "d)", attendu: "3", unite: "ha" },
+            { question: "e)", attendu: "7058" },
+            { question: "f)", attendu: "28235" },
           ],
           correction:
-            "a) $\\mathcal{A} = 1{,}7 \\times 1 = 1{,}7$ m². En cm² : $1{,}7 \\times 10\\,000 = 17\\,000$ cm² (ou $170 \\times 100 = 17\\,000$ cm²).\nb) $250 \\times 120 = 30\\,000$ m², soit $30\\,000 \\div 10\\,000 = 3$ ha.\nc) La surface couverte : $40$ % de $30\\,000$ m², c'est $0{,}4 \\times 30\\,000 = 12\\,000$ m². Chaque panneau occupe $1{,}7$ m² : $12\\,000 \\div 1{,}7 \\approx 7\\,058{,}8$. On ne pose pas un morceau de panneau : au maximum $7\\,058$ panneaux.\nd) Le terrain mesure $500$ m sur $240$ m : $500 \\times 240 = 120\\,000$ m², quatre fois plus que $30\\,000$ m². Longueur et largeur sont multipliées par $2$, donc l'aire par $2^2 = 4$. Surface couverte : $0{,}4 \\times 120\\,000 = 48\\,000$ m², et $48\\,000 \\div 1{,}7 \\approx 28\\,235{,}3$, soit $28\\,235$ panneaux au maximum.\n⛔ Le piège : répondre « deux fois plus de panneaux », environ $14\\,000$. Doubler les deux dimensions quadruple l'aire : sur le dessin, le petit terrain tient QUATRE fois dans le grand.\nRéponse : $1{,}7$ m² $= 17\\,000$ cm² par panneau ; $3$ ha ; au plus $7\\,058$ panneaux, et $28\\,235$ sur le terrain deux fois plus long et plus large.",
+            "a) $\\mathcal{A} = 1{,}7 \\times 1 = 1{,}7$ m².\nb) En cm² : $1{,}7 \\times 10\\,000 = 17\\,000$ cm² (ou $170 \\times 100 = 17\\,000$ cm²).\nc) $250 \\times 120 = 30\\,000$ m².\nd) $30\\,000 \\div 10\\,000 = 3$ ha.\ne) La surface couverte : $40$ % de $30\\,000$ m², c'est $0{,}4 \\times 30\\,000 = 12\\,000$ m². Chaque panneau occupe $1{,}7$ m² : $12\\,000 \\div 1{,}7 \\approx 7\\,058{,}8$. On ne pose pas un morceau de panneau : au maximum $7\\,058$ panneaux.\nf) Le terrain mesure $500$ m sur $240$ m : $500 \\times 240 = 120\\,000$ m², quatre fois plus que $30\\,000$ m². Longueur et largeur sont multipliées par $2$, donc l'aire par $2^2 = 4$. Surface couverte : $0{,}4 \\times 120\\,000 = 48\\,000$ m², et $48\\,000 \\div 1{,}7 \\approx 28\\,235{,}3$, soit $28\\,235$ panneaux au maximum.\n⛔ Le piège : répondre « deux fois plus de panneaux », environ $14\\,000$. Doubler les deux dimensions quadruple l'aire : sur le dessin, le petit terrain tient QUATRE fois dans le grand.\nRéponse : $1{,}7$ m² $= 17\\,000$ cm² par panneau ; $3$ ha ; au plus $7\\,058$ panneaux, et $28\\,235$ sur le terrain deux fois plus long et plus large.",
           schema: plan("m", [
             { poly: [[0, 0], [500, 0], [500, 240], [0, 240]], fond: "vert" },
             { poly: [[0, 0], [250, 0], [250, 120], [0, 120]], fond: "bleu" },

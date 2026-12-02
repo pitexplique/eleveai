@@ -184,7 +184,7 @@ export const exercicesLogApplicationsStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un technicien en médecine nucléaire utilise un modèle : un produit perd 8 % de son activité chaque jour.\na) À l'aide du tableau, calcule sa demi-vie, arrondie au dixième de jour.\nb) Au bout de combien de jours n'en reste-t-il plus que le quart ? Résous $0{,}92^x = 0{,}25$, arrondi au dixième.",
+            "Un technicien en médecine nucléaire utilise un modèle : un produit perd 8 % de son activité chaque jour.\na) À l'aide du tableau, calcule sa demi-vie, arrondie au dixième de jour.\nb) Résous $0{,}92^x = 0{,}25$, arrondi au dixième, pour trouver au bout de combien de jours il n'en reste plus que le quart.",
           figure: grille(["x", "0,25", "0,5", "0,8", "0,92"], [["log(x)", "−0,6021", "−0,3010", "−0,0969", "−0,0362"]]),
           reponses: [
             { question: "a)", attendu: "8,3", tolerance: 0.05 },

@@ -132,12 +132,12 @@ export const exercicesAleaConditionnelleCalculPremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "Un fabricant annonce : « notre test de dépistage détecte $99$ % des personnes malades ». On note $M$ : « être malade » et $T$ : « avoir un test positif ».\na) Traduire l'annonce par une probabilité conditionnelle.\nb) Un journal titre : « Test positif : $99$ % de risque d'être malade ». Quelle probabilité le journal annonce-t-il ? Est-ce la même ?",
+            "Un fabricant annonce : « notre test de dépistage détecte $99$ % des personnes malades ». On note $M$ : « être malade » et $T$ : « avoir un test positif ».\na) Traduire l'annonce par une probabilité conditionnelle.\nb) Un journal titre : « Test positif : $99$ % de risque d'être malade ». Quelle probabilité le journal annonce-t-il ?\nc) La probabilité annoncée par le journal est-elle la même que celle du fabricant ?",
           reponses: [
-            { question: "b) Est-ce la même ?", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) « Parmi les malades, $99$ % ont un test positif » : $P_M(T) = 0{,}99$.\nb) Le journal parle des personnes au test positif : il annonce $P_T(M) = 0{,}99$.\nCe n'est pas la même probabilité : l'indice a changé.\n⛔ C'est la confusion des faux positifs. $P_T(M)$ dépend aussi du nombre de malades dans la population : si la maladie est rare, la plupart des tests positifs viennent de personnes saines (exercices 9 et 15).\n⭐ Sur l'arbre : $0{,}99$ est sur la branche qui part de $M$. Pour $P_T(M)$, il manque la part des malades et la branche des personnes saines.",
+            "a) « Parmi les malades, $99$ % ont un test positif » : $P_M(T) = 0{,}99$.\nb) Le journal parle des personnes au test positif : il annonce $P_T(M) = 0{,}99$.\nc) Ce n'est pas la même probabilité : l'indice a changé.\n⛔ C'est la confusion des faux positifs. $P_T(M)$ dépend aussi du nombre de malades dans la population : si la maladie est rare, la plupart des tests positifs viennent de personnes saines (exercices 9 et 15).\n⭐ Sur l'arbre : $0{,}99$ est sur la branche qui part de $M$. Pour $P_T(M)$, il manque la part des malades et la branche des personnes saines.",
           schema: ecranSeulement(arbre([{ label: "M", proba: "?", enfants: [{ label: "T", proba: "0,99" }, { label: "non T", proba: "0,01" }] }, { label: "non M", proba: "?", enfants: [{ label: "T", proba: "?" }, { label: "non T", proba: "?" }] }])),
           micros: ["alea_cond_faux_positifs"],
         },
@@ -169,7 +169,7 @@ export const exercicesAleaConditionnelleCalculPremiere: FicheExercicesData = {
         {
           titre: "Le test de dépistage",
           enonce:
-            "Une maladie touche $2$ % de la population (modèle). Un test est positif chez $95$ % des malades, mais aussi chez $10$ % des personnes saines. On teste une personne au hasard ; $M$ : « être malade », $T$ : « test positif ».\na) Sur $10\\,000$ personnes, compléter un tableau d'effectifs.\nb) Lire $P_M(T)$ sur l'arbre.\nc) Calculer $P_T(M)$, au centième près. Interpréter.",
+            "Une maladie touche $2$ % de la population (modèle). Un test est positif chez $95$ % des malades, mais aussi chez $10$ % des personnes saines. On teste une personne au hasard ; $M$ : « être malade », $T$ : « test positif ».\na) Sur $10\\,000$ personnes, compléter un tableau d'effectifs.\nb) Lire $P_M(T)$ sur l'arbre.\nc) Calculer $P_T(M)$, au centième près.\nd) Interpréter ce résultat.",
           figure: arbre([
             { label: "M", proba: "0,02", enfants: [{ label: "T", proba: "0,95" }, { label: "non T", proba: "0,05" }] },
             { label: "non M", proba: "0,98", enfants: [{ label: "T", proba: "0,1" }, { label: "non T", proba: "0,9" }] },
@@ -179,7 +179,7 @@ export const exercicesAleaConditionnelleCalculPremiere: FicheExercicesData = {
             { question: "c)", attendu: "19/117", tolerance: 0.01 },
           ],
           correction:
-            "a) Malades : $0{,}02 \\times 10\\,000 = 200$, dont $0{,}95 \\times 200 = 190$ positifs et $10$ négatifs.\nSaines : $9\\,800$, dont $0{,}1 \\times 9\\,800 = 980$ positives (les faux positifs) et $8\\,820$ négatives.\nTests positifs : $190 + 980 = 1\\,170$.\nb) $P_M(T) = 0{,}95$, sur la branche $M \\to T$.\nc) Parmi les $1\\,170$ positifs, $190$ sont malades : $P_T(M) = \\dfrac{190}{1\\,170} = \\dfrac{19}{117} \\approx 0{,}16$.\nUn test positif ne correspond à un malade qu'environ une fois sur six.\n⛔ Les faux positifs ($980$) sont cinq fois plus nombreux que les vrais ($190$) : il y a tant de personnes saines que $10$ % d'entre elles pèsent plus que $95$ % des malades.",
+            "a) Malades : $0{,}02 \\times 10\\,000 = 200$, dont $0{,}95 \\times 200 = 190$ positifs et $10$ négatifs.\nSaines : $9\\,800$, dont $0{,}1 \\times 9\\,800 = 980$ positives (les faux positifs) et $8\\,820$ négatives.\nTests positifs : $190 + 980 = 1\\,170$.\nb) $P_M(T) = 0{,}95$, sur la branche $M \\to T$.\nc) Parmi les $1\\,170$ positifs, $190$ sont malades : $P_T(M) = \\dfrac{190}{1\\,170} = \\dfrac{19}{117} \\approx 0{,}16$.\nd) Un test positif ne correspond à un malade qu'environ une fois sur six.\n⛔ Les faux positifs ($980$) sont cinq fois plus nombreux que les vrais ($190$) : il y a tant de personnes saines que $10$ % d'entre elles pèsent plus que $95$ % des malades.",
           schema: tableauProba(["Sur 10000", "Positif", "Négatif", "Total"], [["Malade", "190", "10", "200"], ["Sain", "980", "8820", "9800"], ["Total", "1170", "8830", "10000"]], [[0, 1], [2, 1]]),
           micros: ["alea_cond_faux_positifs"],
         },
@@ -264,16 +264,16 @@ export const exercicesAleaConditionnelleCalculPremiere: FicheExercicesData = {
         {
           titre: "La maladie rare",
           enonce:
-            "Une maladie rare touche une personne sur $1\\,000$. Un test la détecte chez $99$ % des malades, mais il est aussi positif chez $2$ % des personnes saines. On imagine $100\\,000$ personnes testées.\na) Combien sont malades ? Combien de vrais positifs ?\nb) Combien de personnes saines ? Combien de faux positifs ?\nc) Calculer la probabilité d'être malade sachant que le test est positif, au centième près.",
+            "Une maladie rare touche une personne sur $1\\,000$. Un test la détecte chez $99$ % des malades, mais il est aussi positif chez $2$ % des personnes saines. On imagine $100\\,000$ personnes testées.\na) Combien de personnes sont malades ?\nb) Combien y a-t-il de vrais positifs ?\nc) Combien de personnes sont saines ?\nd) Combien y a-t-il de faux positifs ?\ne) Calculer la probabilité d'être malade sachant que le test est positif, au centième près.",
           reponses: [
-            { question: "a) malades", attendu: "100" },
-            { question: "a) vrais positifs", attendu: "99" },
-            { question: "b) saines", attendu: "99900" },
-            { question: "b) faux positifs", attendu: "1998" },
-            { question: "c)", attendu: "99/2097", tolerance: 0.01 },
+            { question: "a)", attendu: "100" },
+            { question: "b)", attendu: "99" },
+            { question: "c)", attendu: "99900" },
+            { question: "d)", attendu: "1998" },
+            { question: "e)", attendu: "99/2097", tolerance: 0.01 },
           ],
           correction:
-            "a) Malades : $\\dfrac{100\\,000}{1\\,000} = 100$. Vrais positifs : $0{,}99 \\times 100 = 99$.\nb) Saines : $99\\,900$. Faux positifs : $0{,}02 \\times 99\\,900 = 1\\,998$.\nc) Tests positifs : $99 + 1\\,998 = 2\\,097$. $P_T(M) = \\dfrac{99}{2\\,097} \\approx 0{,}05$.\nMoins d'un test positif sur vingt correspond à un malade.\n⛔ Le test est excellent pour $P_M(T) = 0{,}99$, et pourtant $P_T(M)$ est minuscule : la maladie est si rare que les faux positifs écrasent les vrais.\n⭐ C'est pourquoi on confirme toujours un test positif par un second examen.",
+            "a) Malades : $\\dfrac{100\\,000}{1\\,000} = 100$.\nb) Vrais positifs : $0{,}99 \\times 100 = 99$.\nc) Saines : $99\\,900$.\nd) Faux positifs : $0{,}02 \\times 99\\,900 = 1\\,998$.\ne) Tests positifs : $99 + 1\\,998 = 2\\,097$. $P_T(M) = \\dfrac{99}{2\\,097} \\approx 0{,}05$.\nMoins d'un test positif sur vingt correspond à un malade.\n⛔ Le test est excellent pour $P_M(T) = 0{,}99$, et pourtant $P_T(M)$ est minuscule : la maladie est si rare que les faux positifs écrasent les vrais.\n⭐ C'est pourquoi on confirme toujours un test positif par un second examen.",
           schema: diagramme("barres", [
             { label: "Vrais positifs", value: 99 },
             { label: "Faux positifs", value: 1998 },
@@ -310,21 +310,21 @@ export const exercicesAleaConditionnelleCalculPremiere: FicheExercicesData = {
         {
           titre: "Le test en période d'épidémie",
           enonce:
-            "Un test rapide est positif chez $80$ % des malades et chez $2$ % des personnes saines. Pendant une épidémie, $5$ % de la population est malade (modèle).\na) Sur $10\\,000$ personnes, compter les malades positifs et les faux positifs.\nb) En déduire $P(T)$, puis $P_T(M)$ au centième près.\nc) Hors épidémie, seulement $0{,}5$ % de la population est malade. Refaire le calcul de $P_T(M)$.\nd) Le même test, positif, a-t-il la même valeur dans les deux cas ?",
+            "Un test rapide est positif chez $80$ % des malades et chez $2$ % des personnes saines. Pendant une épidémie, $5$ % de la population est malade (modèle).\na) Sur $10\\,000$ personnes, compter les malades testés positifs.\nb) Sur ces $10\\,000$ personnes, compter les faux positifs.\nc) En déduire $P(T)$.\nd) En déduire $P_T(M)$, au centième près.\ne) Hors épidémie, seulement $0{,}5$ % de la population est malade. Refaire le calcul de $P_T(M)$.\nf) Le même test, positif, a-t-il la même valeur dans les deux cas ?",
           figure: arbre([
             { label: "M", proba: "0,05", enfants: [{ label: "T", proba: "0,8" }, { label: "non T", proba: "0,2" }] },
             { label: "non M", proba: "0,95", enfants: [{ label: "T", proba: "0,02" }, { label: "non T", proba: "0,98" }] },
           ]),
           reponses: [
-            { question: "a) malades positifs", attendu: "400" },
-            { question: "a) faux positifs", attendu: "190" },
-            { question: "b) P(T)", attendu: "0,059" },
-            { question: "b) P(M sachant T)", attendu: "40/59", tolerance: 0.01 },
-            { question: "c)", attendu: "40/239", tolerance: 0.01 },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "400" },
+            { question: "b)", attendu: "190" },
+            { question: "c)", attendu: "0,059" },
+            { question: "d)", attendu: "40/59", tolerance: 0.01 },
+            { question: "e)", attendu: "40/239", tolerance: 0.01 },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Malades : $500$, dont $0{,}8 \\times 500 = 400$ positifs. Saines : $9\\,500$, dont $0{,}02 \\times 9\\,500 = 190$ faux positifs.\nb) Positifs : $400 + 190 = 590$. $P(T) = \\dfrac{590}{10\\,000} = 0{,}059$.\n$P_T(M) = \\dfrac{400}{590} = \\dfrac{40}{59} \\approx 0{,}68$.\nc) Malades : $50$, dont $40$ positifs. Saines : $9\\,950$, dont $0{,}02 \\times 9\\,950 = 199$ faux positifs.\n$P_T(M) = \\dfrac{40}{40 + 199} = \\dfrac{40}{239} \\approx 0{,}17$.\nd) Non. Pendant l'épidémie, un positif est malade environ $2$ fois sur $3$ ; hors épidémie, environ $1$ fois sur $6$.\n⛔ $P_M(T)$ est une qualité du TEST ; $P_T(M)$ dépend AUSSI de la population testée.",
+            "a) Malades : $500$, dont $0{,}8 \\times 500 = 400$ positifs.\nb) Saines : $9\\,500$, dont $0{,}02 \\times 9\\,500 = 190$ faux positifs.\nc) Positifs : $400 + 190 = 590$. $P(T) = \\dfrac{590}{10\\,000} = 0{,}059$.\nd) $P_T(M) = \\dfrac{400}{590} = \\dfrac{40}{59} \\approx 0{,}68$.\ne) Malades : $50$, dont $40$ positifs. Saines : $9\\,950$, dont $0{,}02 \\times 9\\,950 = 199$ faux positifs.\n$P_T(M) = \\dfrac{40}{40 + 199} = \\dfrac{40}{239} \\approx 0{,}17$.\nf) Non. Pendant l'épidémie, un positif est malade environ $2$ fois sur $3$ ; hors épidémie, environ $1$ fois sur $6$.\n⛔ $P_M(T)$ est une qualité du TEST ; $P_T(M)$ dépend AUSSI de la population testée.",
           schema: diagramme("barres", [
             { label: "Épidémie (%)", value: 68 },
             { label: "Hors épidémie (%)", value: 17 },
@@ -334,7 +334,7 @@ export const exercicesAleaConditionnelleCalculPremiere: FicheExercicesData = {
         {
           titre: "L'iode radioactif",
           enonce:
-            "Un noyau d'iode 131 se désintègre au hasard ; sa demi-vie est d'environ $8$ jours. Le diagramme montre combien de noyaux, sur $1\\,000$ au départ, sont encore intacts après $8$, $16$ et $24$ jours. On choisit un noyau au hasard ; $S_8$ : « intact au jour $8$ », $S_{16}$ : « intact au jour $16$ », $S_{24}$ : « intact au jour $24$ ».\na) Lire $P(S_8)$, $P(S_{16})$ et $P(S_{24})$.\nb) Pourquoi a-t-on $S_8 \\cap S_{16} = S_{16}$ ?\nc) Calculer $P_{S_8}(S_{16})$, puis $P_{S_{16}}(S_{24})$.\nd) Interpréter : un noyau « vieillit »-il ?",
+            "Un noyau d'iode 131 se désintègre au hasard ; sa demi-vie est d'environ $8$ jours. Le diagramme montre combien de noyaux, sur $1\\,000$ au départ, sont encore intacts après $8$, $16$ et $24$ jours. On choisit un noyau au hasard ; $S_8$ : « intact au jour $8$ », $S_{16}$ : « intact au jour $16$ », $S_{24}$ : « intact au jour $24$ ».\na) Lire $P(S_8)$, $P(S_{16})$ et $P(S_{24})$.\nb) Pourquoi a-t-on $S_8 \\cap S_{16} = S_{16}$ ?\nc) Calculer $P_{S_8}(S_{16})$.\nd) Calculer $P_{S_{16}}(S_{24})$.\ne) Interpréter : un noyau « vieillit »-il ?",
           figure: diagramme("barres", [
             { label: "Jour 0", value: 1000 },
             { label: "Jour 8", value: 500 },
@@ -345,34 +345,34 @@ export const exercicesAleaConditionnelleCalculPremiere: FicheExercicesData = {
             { question: "a) P(S8)", attendu: "0,5" },
             { question: "a) P(S16)", attendu: "0,25" },
             { question: "a) P(S24)", attendu: "0,125" },
-            { question: "c) P(S16 sachant S8)", attendu: "0,5" },
-            { question: "c) P(S24 sachant S16)", attendu: "0,5" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "0,5" },
+            { question: "d)", attendu: "0,5" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $P(S_8) = \\dfrac{500}{1\\,000} = 0{,}5$, $P(S_{16}) = 0{,}25$ et $P(S_{24}) = 0{,}125$.\nb) Un noyau intact au jour $16$ était forcément intact au jour $8$ : une désintégration ne se défait pas.\nc) $P_{S_8}(S_{16}) = \\dfrac{P(S_8 \\cap S_{16})}{P(S_8)} = \\dfrac{0{,}25}{0{,}5} = 0{,}5$.\n$P_{S_{16}}(S_{24}) = \\dfrac{0{,}125}{0{,}25} = 0{,}5$.\nd) « Parmi les noyaux encore intacts, la moitié le restent $8$ jours de plus », quel que soit leur âge.\n⭐ Un noyau ne vieillit pas : ce qui lui est arrivé avant ne change pas son avenir. C'est ce qui définit la demi-vie.",
+            "a) $P(S_8) = \\dfrac{500}{1\\,000} = 0{,}5$, $P(S_{16}) = 0{,}25$ et $P(S_{24}) = 0{,}125$.\nb) Un noyau intact au jour $16$ était forcément intact au jour $8$ : une désintégration ne se défait pas.\nc) $P_{S_8}(S_{16}) = \\dfrac{P(S_8 \\cap S_{16})}{P(S_8)} = \\dfrac{0{,}25}{0{,}5} = 0{,}5$.\nd) $P_{S_{16}}(S_{24}) = \\dfrac{0{,}125}{0{,}25} = 0{,}5$.\ne) « Parmi les noyaux encore intacts, la moitié le restent $8$ jours de plus », quel que soit leur âge.\n⭐ Un noyau ne vieillit pas : ce qui lui est arrivé avant ne change pas son avenir. C'est ce qui définit la demi-vie.",
           micros: ["alea_cond_formule", "alea_cond_interpreter"],
         },
         {
           titre: "Le recrutement",
           enonce:
-            "Pour un poste, une entreprise reçoit des candidatures (modèle). $20$ % des candidats sont ingénieurs ($I$). Un ingénieur est embauché ($E$) avec la probabilité $0{,}3$ ; un autre candidat avec la probabilité $0{,}05$.\na) Calculer $P(I \\cap E)$ et $P(\\overline{I} \\cap E)$.\nb) Compléter le tableau des probabilités, et lire $P(E)$.\nc) Calculer $P_E(I)$.\nd) Un journaliste écrit : « dans cette entreprise, on embauche surtout des ingénieurs ». Un autre : « un ingénieur n'y est embauché que trois fois sur dix ». Qui a raison ?",
+            "Pour un poste, une entreprise reçoit des candidatures (modèle). $20$ % des candidats sont ingénieurs ($I$). Un ingénieur est embauché ($E$) avec la probabilité $0{,}3$ ; un autre candidat avec la probabilité $0{,}05$.\na) Calculer $P(I \\cap E)$.\nb) Calculer $P(\\overline{I} \\cap E)$.\nc) Compléter le tableau des probabilités.\nd) Lire $P(E)$ dans le tableau.\ne) Calculer $P_E(I)$.\nf) Un journaliste écrit : « dans cette entreprise, on embauche surtout des ingénieurs ». Un autre : « un ingénieur n'y est embauché que trois fois sur dix ». Qui a raison ?",
           reponses: [
-            { question: "a) P(I ∩ E)", attendu: "0,06" },
-            { question: "a) P(Ī ∩ E)", attendu: "0,04" },
-            { question: "b) P(E)", attendu: "0,1" },
-            { question: "c)", attendu: "0,6" },
-            { question: "d)", attendu: ["les deux", "les deux ont raison"] },
+            { question: "a)", attendu: "0,06" },
+            { question: "b)", attendu: "0,04" },
+            { question: "d)", attendu: "0,1" },
+            { question: "e)", attendu: "0,6" },
+            { question: "f)", attendu: ["les deux", "les deux ont raison"] },
           ],
           correction:
-            "a) $P(I \\cap E) = 0{,}2 \\times 0{,}3 = 0{,}06$ et $P(\\overline{I} \\cap E) = 0{,}8 \\times 0{,}05 = 0{,}04$.\nb) Ligne Ingénieur : $0{,}06$ et $0{,}14$, total $0{,}2$. Ligne Autre : $0{,}04$ et $0{,}76$, total $0{,}8$. Colonne Embauché : $P(E) = 0{,}06 + 0{,}04 = 0{,}1$.\nc) $P_E(I) = \\dfrac{0{,}06}{0{,}1} = 0{,}6$.\nd) Les deux. Le premier parle de $P_E(I) = 0{,}6$ : $60$ % des embauchés sont ingénieurs. Le second de $P_I(E) = 0{,}3$.\n⭐ Les ingénieurs ne sont que $20$ % des candidats, mais $60$ % des embauchés : leur chance est six fois plus grande ($0{,}3$ contre $0{,}05$).",
+            "a) $P(I \\cap E) = 0{,}2 \\times 0{,}3 = 0{,}06$.\nb) $P(\\overline{I} \\cap E) = 0{,}8 \\times 0{,}05 = 0{,}04$.\nc) Ligne Ingénieur : $0{,}06$ et $0{,}14$, total $0{,}2$. Ligne Autre : $0{,}04$ et $0{,}76$, total $0{,}8$.\nd) Colonne Embauché : $P(E) = 0{,}06 + 0{,}04 = 0{,}1$.\ne) $P_E(I) = \\dfrac{0{,}06}{0{,}1} = 0{,}6$.\nf) Les deux. Le premier parle de $P_E(I) = 0{,}6$ : $60$ % des embauchés sont ingénieurs. Le second de $P_I(E) = 0{,}3$.\n⭐ Les ingénieurs ne sont que $20$ % des candidats, mais $60$ % des embauchés : leur chance est six fois plus grande ($0{,}3$ contre $0{,}05$).",
           schema: tableauProba(["", "Embauché", "Pas embauché", "Total"], [["Ingénieur", "0,06", "0,14", "0,2"], ["Autre", "0,04", "0,76", "0,8"], ["Total", "0,1", "0,9", "1"]], [[0, 1], [2, 1]]),
           micros: ["alea_cond_intersection", "alea_cond_formule", "alea_cond_interpreter"],
         },
         {
           titre: "L'espérance de vie",
           enonce:
-            "Dans un pays (modèle), sur $100$ naissances, $90$ personnes atteignent $60$ ans, $60$ atteignent $80$ ans et $24$ atteignent $90$ ans. On choisit une personne au hasard à sa naissance ; $A_{60}$, $A_{80}$, $A_{90}$ : « atteindre $60$, $80$, $90$ ans ».\na) Pourquoi a-t-on $A_{60} \\cap A_{80} = A_{80}$ ?\nb) Une personne vient d'avoir $60$ ans. Quelle est la probabilité qu'elle atteigne $80$ ans ?\nc) Même question pour atteindre $90$ ans sachant qu'on a $80$ ans.\nd) Comparer $P(A_{80})$ et $P_{A_{60}}(A_{80})$, et expliquer la différence.",
+            "Dans un pays (modèle), sur $100$ naissances, $90$ personnes atteignent $60$ ans, $60$ atteignent $80$ ans et $24$ atteignent $90$ ans. On choisit une personne au hasard à sa naissance ; $A_{60}$, $A_{80}$, $A_{90}$ : « atteindre $60$, $80$, $90$ ans ».\na) Pourquoi a-t-on $A_{60} \\cap A_{80} = A_{80}$ ?\nb) Une personne vient d'avoir $60$ ans. Quelle est la probabilité qu'elle atteigne $80$ ans ?\nc) Même question pour atteindre $90$ ans sachant qu'on a $80$ ans.\nd) Comparer $P(A_{80})$ et $P_{A_{60}}(A_{80})$.\ne) Expliquer la différence entre ces deux probabilités.",
           figure: diagramme("barres", [
             { label: "60 ans", value: 90 },
             { label: "80 ans", value: 60 },
@@ -383,7 +383,7 @@ export const exercicesAleaConditionnelleCalculPremiere: FicheExercicesData = {
             { question: "c)", attendu: "0,4" },
           ],
           correction:
-            "a) Pour atteindre $80$ ans, il faut d'abord avoir atteint $60$ ans : $A_{80}$ est contenu dans $A_{60}$.\nb) $P_{A_{60}}(A_{80}) = \\dfrac{P(A_{80})}{P(A_{60})} = \\dfrac{0{,}6}{0{,}9} = \\dfrac{2}{3} \\approx 0{,}67$.\nc) $P_{A_{80}}(A_{90}) = \\dfrac{0{,}24}{0{,}6} = 0{,}4$.\nd) À la naissance, $P(A_{80}) = 0{,}6$ ; à $60$ ans, la probabilité monte à environ $0{,}67$.\nLa personne de $60$ ans a déjà « passé » les risques des soixante premières années : on ne compte plus ceux qui sont morts avant.\n⭐ C'est pourquoi les démographes calculent aussi une espérance de vie « à $60$ ans » : plus on avance en âge, plus l'âge qu'on peut espérer atteindre recule.",
+            "a) Pour atteindre $80$ ans, il faut d'abord avoir atteint $60$ ans : $A_{80}$ est contenu dans $A_{60}$.\nb) $P_{A_{60}}(A_{80}) = \\dfrac{P(A_{80})}{P(A_{60})} = \\dfrac{0{,}6}{0{,}9} = \\dfrac{2}{3} \\approx 0{,}67$.\nc) $P_{A_{80}}(A_{90}) = \\dfrac{0{,}24}{0{,}6} = 0{,}4$.\nd) À la naissance, $P(A_{80}) = 0{,}6$ ; à $60$ ans, la probabilité monte à environ $0{,}67$.\ne) La personne de $60$ ans a déjà « passé » les risques des soixante premières années : on ne compte plus ceux qui sont morts avant.\n⭐ C'est pourquoi les démographes calculent aussi une espérance de vie « à $60$ ans » : plus on avance en âge, plus l'âge qu'on peut espérer atteindre recule.",
           micros: ["alea_cond_formule", "alea_cond_interpreter"],
         },
       ],

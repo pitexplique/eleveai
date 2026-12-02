@@ -208,7 +208,7 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
         {
           titre: "La boulangerie bio",
           enonce:
-            "Une boulangerie bio note son chiffre d'affaires mensuel, en milliers d'euros, pendant ses six premiers mois ($x$ : le numéro du mois).\na) Un ajustement affine est-il pertinent ?\nb) Déterminer l'équation de la droite qui passe par les points des mois $1$ et $6$.\nc) Quel chiffre d'affaires le modèle donne-t-il pour le mois $4$ ? Comparer au relevé.",
+            "Une boulangerie bio note son chiffre d'affaires mensuel, en milliers d'euros, pendant ses six premiers mois ($x$ : le numéro du mois).\na) Un ajustement affine est-il pertinent ?\nb) Déterminer l'équation de la droite qui passe par les points des mois $1$ et $6$.\nc) Quel chiffre d'affaires le modèle donne-t-il pour le mois $4$ ?\nd) Comparer ce résultat au relevé.",
           figure: repere([-1, 7, -1, 8], [], [
             { x: 1, y: 4, label: "" },
             { x: 2, y: 5, label: "" },
@@ -218,7 +218,7 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
             { x: 6, y: 7, label: "" },
           ]),
           correction:
-            "a) Les points montent assez régulièrement et restent près d'une ligne droite : oui, l'ajustement affine est pertinent.\nb) On lit $(1 ; 4)$ et $(6 ; 7)$. $a = \\dfrac{7 - 4}{6 - 1} = \\dfrac{3}{5} = 0{,}6$.\nPuis $4 = 0{,}6 \\times 1 + b$, donc $b = 4 - 0{,}6 = 3{,}4$. L'équation est $y = 0{,}6x + 3{,}4$.\nc) $y = 0{,}6 \\times 4 + 3{,}4 = 2{,}4 + 3{,}4 = 5{,}8$ : le modèle donne $5\\,800$ €.\nLe relevé du mois $4$ est $6\\,000$ € : ce mois-là, la boulangerie a fait $200$ € de mieux que le modèle.\n⚠️ Le premier point est au mois $1$, pas au mois $0$ : $b$ n'est pas $4$, il faut le calculer.",
+            "a) Les points montent assez régulièrement et restent près d'une ligne droite : oui, l'ajustement affine est pertinent.\nb) On lit $(1 ; 4)$ et $(6 ; 7)$. $a = \\dfrac{7 - 4}{6 - 1} = \\dfrac{3}{5} = 0{,}6$.\nPuis $4 = 0{,}6 \\times 1 + b$, donc $b = 4 - 0{,}6 = 3{,}4$. L'équation est $y = 0{,}6x + 3{,}4$.\nc) $y = 0{,}6 \\times 4 + 3{,}4 = 2{,}4 + 3{,}4 = 5{,}8$ : le modèle donne $5\\,800$ €.\nd) Le relevé du mois $4$ est $6\\,000$ € : ce mois-là, la boulangerie a fait $200$ € de mieux que le modèle.\n⚠️ Le premier point est au mois $1$, pas au mois $0$ : $b$ n'est pas $4$, il faut le calculer.",
           schema: ecranSeulement(
             repere([-1, 7, -1, 8], [{ q: [0, 0.6, 3.4] }], [
               { x: 1, y: 4, label: "" },
@@ -239,28 +239,28 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
         {
           titre: "L'eau du lac",
           enonce:
-            "La température de l'eau d'un lac, relevée tous les sept jours en mai, est ajustée par la droite $y = 0{,}2x + 9{,}8$ ($x$ : le jour du mois ; $y$ en °C).\na) Que prévoit le modèle pour le $15$ mai ? Quel est l'écart avec le relevé ?\nb) Quel jour le modèle annonce-t-il une eau à $13{,}8$ °C ?\nc) Traduire le nombre $0{,}2$ par une phrase.",
+            "La température de l'eau d'un lac, relevée tous les sept jours en mai, est ajustée par la droite $y = 0{,}2x + 9{,}8$ ($x$ : le jour du mois ; $y$ en °C).\na) Que prévoit le modèle pour le $15$ mai ?\nb) Quel est l'écart entre cette prévision et le relevé ?\nc) Quel jour le modèle annonce-t-il une eau à $13{,}8$ °C ?\nd) Traduire le nombre $0{,}2$ par une phrase.",
           figure: tableau(["jour de mai", "1", "8", "15", "22", "29"], ["eau (°C)", 10, 11.5, 13, 14, 16]),
           correction:
-            "a) $y = 0{,}2 \\times 15 + 9{,}8 = 3 + 9{,}8 = 12{,}8$ °C. Le relevé du $15$ mai est $13$ °C : l'écart est de $0{,}2$ °C.\nb) On résout $0{,}2x + 9{,}8 = 13{,}8$ : $0{,}2x = 4$, donc $x = \\dfrac{4}{0{,}2} = 20$. C'est le $20$ mai.\nc) Selon le modèle, l'eau se réchauffe d'environ $0{,}2$ °C par jour, soit $1{,}4$ °C par semaine.\n⭐ Le modèle ne dit rien d'un jour précis de pluie ou de vent : il donne la TENDANCE du mois.",
+            "a) $y = 0{,}2 \\times 15 + 9{,}8 = 3 + 9{,}8 = 12{,}8$ °C.\nb) Le relevé du $15$ mai est $13$ °C : l'écart est de $0{,}2$ °C.\nc) On résout $0{,}2x + 9{,}8 = 13{,}8$ : $0{,}2x = 4$, donc $x = \\dfrac{4}{0{,}2} = 20$. C'est le $20$ mai.\nd) Selon le modèle, l'eau se réchauffe d'environ $0{,}2$ °C par jour, soit $1{,}4$ °C par semaine.\n⭐ Le modèle ne dit rien d'un jour précis de pluie ou de vent : il donne la TENDANCE du mois.",
           reponses: [
-            { question: "a) modèle", attendu: "12,8" },
-            { question: "a) écart", attendu: "0,2" },
-            { question: "b)", attendu: "20" },
+            { question: "a)", attendu: "12,8" },
+            { question: "b)", attendu: "0,2" },
+            { question: "c)", attendu: "20" },
           ],
           micros: ["info_ajust_equation"],
         },
         {
           titre: "Le pouls du coureur",
           enonce:
-            "Un coureur débutant mesure son pouls au repos, en battements par minute, toutes les deux semaines.\na) Déterminer l'équation de la droite qui passe par le premier et le dernier relevé.\nb) Que donne le modèle pour la semaine $2$ ? pour la semaine $4$ ? Comparer aux relevés.\nc) Que signifie le coefficient directeur ?",
+            "Un coureur débutant mesure son pouls au repos, en battements par minute, toutes les deux semaines.\na) Déterminer l'équation de la droite qui passe par le premier et le dernier relevé.\nb) Que donne le modèle pour la semaine $2$ ?\nc) Que donne le modèle pour la semaine $4$ ?\nd) Comparer ces deux valeurs aux relevés.\ne) Que signifie le coefficient directeur ?",
           figure: tableau(["semaine", "0", "2", "4", "6", "8"], ["pouls", 72, 70, 66, 63, 60]),
           correction:
-            "a) Les deux points : $(0 ; 72)$ et $(8 ; 60)$. $a = \\dfrac{60 - 72}{8 - 0} = \\dfrac{-12}{8} = -1{,}5$.\nLa droite passe par $(0 ; 72)$ : $b = 72$. L'équation est $y = -1{,}5x + 72$.\nb) Semaine $2$ : $-1{,}5 \\times 2 + 72 = 69$, pour $70$ relevé. Semaine $4$ : $-1{,}5 \\times 4 + 72 = 66$, exactement le relevé.\nc) Le pouls au repos baisse d'environ $1{,}5$ battement par minute chaque semaine : le cœur s'entraîne, il bat moins vite pour le même travail.\n⚠️ Le numérateur $60 - 72$ est NÉGATIF : oublier le signe donnerait une droite qui monte.",
+            "a) Les deux points : $(0 ; 72)$ et $(8 ; 60)$. $a = \\dfrac{60 - 72}{8 - 0} = \\dfrac{-12}{8} = -1{,}5$.\nLa droite passe par $(0 ; 72)$ : $b = 72$. L'équation est $y = -1{,}5x + 72$.\nb) Semaine $2$ : $-1{,}5 \\times 2 + 72 = 69$.\nc) Semaine $4$ : $-1{,}5 \\times 4 + 72 = 66$.\nd) Semaine $2$ : $69$, pour $70$ relevé. Semaine $4$ : $66$, exactement le relevé.\ne) Le pouls au repos baisse d'environ $1{,}5$ battement par minute chaque semaine : le cœur s'entraîne, il bat moins vite pour le même travail.\n⚠️ Le numérateur $60 - 72$ est NÉGATIF : oublier le signe donnerait une droite qui monte.",
           reponses: [
             { question: "a)", attendu: "-1,5x + 72" },
-            { question: "b) semaine 2", attendu: "69" },
-            { question: "b) semaine 4", attendu: "66" },
+            { question: "b)", attendu: "69" },
+            { question: "c)", attendu: "66" },
           ],
           micros: ["info_ajust_determiner", "info_ajust_equation"],
         },
@@ -320,7 +320,7 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
         {
           titre: "Les vélos partagés",
           enonce:
-            "Un service de vélos partagés compte ses locations, en milliers, chaque mois depuis son ouverture. Deux élèves proposent une droite d'ajustement : la bleue, $y = 1{,}6x + 1$, et l'orange, $y = 0{,}4x + 4$.\na) Calculer, pour chacune, la valeur donnée pour $x = 0$ et pour $x = 5$. Comparer aux relevés.\nb) Quelle droite choisir ?",
+            "Un service de vélos partagés compte ses locations, en milliers, chaque mois depuis son ouverture. Deux élèves proposent une droite d'ajustement : la bleue, $y = 1{,}6x + 1$, et l'orange, $y = 0{,}4x + 4$.\na) Calculer, pour chacune, la valeur donnée pour $x = 0$ et pour $x = 5$.\nb) Comparer ces valeurs aux relevés.\nc) Quelle droite choisir ?",
           figure: repere([-1, 6, -1, 10], [{ q: [0, 1.6, 1] }, { q: [0, 0.4, 4], couleur: ORANGE }], [
             { x: 0, y: 1, label: "" },
             { x: 1, y: 3, label: "" },
@@ -330,11 +330,11 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
             { x: 5, y: 9, label: "" },
           ], undefined, true),
           correction:
-            "a) La bleue : $1{,}6 \\times 0 + 1 = 1$ et $1{,}6 \\times 5 + 1 = 9$. Ce sont exactement les relevés, $1$ et $9$.\nL'orange : $0{,}4 \\times 0 + 4 = 4$ et $0{,}4 \\times 5 + 4 = 6$. Elle se trompe de $3$ milliers au début ET à la fin.\nb) On choisit la bleue : elle suit la direction du nuage, avec des points de part et d'autre tout du long.\nL'orange est trop plate : elle passe au-dessus des premiers points et au-dessous des derniers.\n⭐ Une bonne droite d'ajustement laisse des points des DEUX côtés, au début comme à la fin.",
+            "a) La bleue : $1{,}6 \\times 0 + 1 = 1$ et $1{,}6 \\times 5 + 1 = 9$.\nL'orange : $0{,}4 \\times 0 + 4 = 4$ et $0{,}4 \\times 5 + 4 = 6$.\nb) La bleue donne exactement les relevés, $1$ et $9$. L'orange se trompe de $3$ milliers au début ET à la fin.\nc) On choisit la bleue : elle suit la direction du nuage, avec des points de part et d'autre tout du long.\nL'orange est trop plate : elle passe au-dessus des premiers points et au-dessous des derniers.\n⭐ Une bonne droite d'ajustement laisse des points des DEUX côtés, au début comme à la fin.",
           reponses: [
             { question: "a) bleue", attendu: "1 ; 9", ordre: true },
             { question: "a) orange", attendu: "4 ; 6", ordre: true },
-            { question: "b)", attendu: ["bleue", "la bleue", "la droite bleue"] },
+            { question: "c)", attendu: ["bleue", "la bleue", "la droite bleue"] },
           ],
           micros: ["info_ajust_determiner", "info_ajust_equation"],
         },
@@ -381,7 +381,7 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
         {
           titre: "Les abeilles du jardin",
           enonce:
-            "Dans sept jardins, un club nature compte les massifs fleuris ($x$) et les abeilles observées en dix minutes ($y$, en dizaines).\na) Le nuage justifie-t-il un ajustement affine ?\nb) Déterminer l'équation de la droite qui passe par les points d'abscisses $1$ et $7$.\nc) Combien d'abeilles le modèle prévoit-il dans un jardin de $4$ massifs ? Comparer au relevé.\nd) Un jardin compte $95$ abeilles. Combien de massifs le modèle lui associe-t-il ?",
+            "Dans sept jardins, un club nature compte les massifs fleuris ($x$) et les abeilles observées en dix minutes ($y$, en dizaines).\na) Le nuage justifie-t-il un ajustement affine ?\nb) Déterminer l'équation de la droite qui passe par les points d'abscisses $1$ et $7$.\nc) Combien d'abeilles le modèle prévoit-il dans un jardin de $4$ massifs ?\nd) Comparer ce résultat au relevé.\ne) Un jardin compte $95$ abeilles. Combien de massifs le modèle lui associe-t-il ?",
           figure: repere([-1, 8, -1, 12], [], [
             { x: 1, y: 2, label: "" },
             { x: 2, y: 4, label: "" },
@@ -392,7 +392,7 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
             { x: 7, y: 11, label: "" },
           ], undefined, true),
           correction:
-            "a) Les points montent régulièrement, sans s'écarter d'une ligne droite : oui.\nb) Les points $(1 ; 2)$ et $(7 ; 11)$ : $a = \\dfrac{11 - 2}{7 - 1} = \\dfrac{9}{6} = 1{,}5$.\n$2 = 1{,}5 \\times 1 + b$, donc $b = 0{,}5$. L'équation est $y = 1{,}5x + 0{,}5$.\nc) $y = 1{,}5 \\times 4 + 0{,}5 = 6{,}5$ dizaines : $65$ abeilles. Le relevé en donne $60$ : $5$ de moins que le modèle.\nd) $95$ abeilles, c'est $9{,}5$ dizaines. $1{,}5x + 0{,}5 = 9{,}5$, donc $1{,}5x = 9$ et $x = 6$ massifs.\n⚠️ Les unités : $y$ compte des DIZAINES d'abeilles. Résoudre $1{,}5x + 0{,}5 = 95$ donnerait $63$ massifs, absurde.\n⭐ Le modèle ne dit pas que les fleurs « fabriquent » des abeilles : il dit que les deux vont ensemble.",
+            "a) Les points montent régulièrement, sans s'écarter d'une ligne droite : oui.\nb) Les points $(1 ; 2)$ et $(7 ; 11)$ : $a = \\dfrac{11 - 2}{7 - 1} = \\dfrac{9}{6} = 1{,}5$.\n$2 = 1{,}5 \\times 1 + b$, donc $b = 0{,}5$. L'équation est $y = 1{,}5x + 0{,}5$.\nc) $y = 1{,}5 \\times 4 + 0{,}5 = 6{,}5$ dizaines : $65$ abeilles.\nd) Le relevé en donne $60$ : $5$ de moins que le modèle.\ne) $95$ abeilles, c'est $9{,}5$ dizaines. $1{,}5x + 0{,}5 = 9{,}5$, donc $1{,}5x = 9$ et $x = 6$ massifs.\n⚠️ Les unités : $y$ compte des DIZAINES d'abeilles. Résoudre $1{,}5x + 0{,}5 = 95$ donnerait $63$ massifs, absurde.\n⭐ Le modèle ne dit pas que les fleurs « fabriquent » des abeilles : il dit que les deux vont ensemble.",
           schema: ecranSeulement(
             repere([-1, 8, -1, 12], [{ q: [0, 1.5, 0.5] }], [
               { x: 1, y: 2, label: "" },
@@ -408,7 +408,7 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
             { question: "a)", attendu: "oui" },
             { question: "b)", attendu: "1,5x + 0,5" },
             { question: "c)", attendu: ["65", "6,5"] },
-            { question: "d)", attendu: "6" },
+            { question: "e)", attendu: "6" },
           ],
           micros: ["info_ajust_pertinence", "info_ajust_determiner", "info_ajust_equation"],
         },
@@ -455,7 +455,7 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
         {
           titre: "Voiture électrique : vitesse et autonomie",
           enonce:
-            "Sur autoroute, on mesure l'autonomie d'une voiture électrique ($y$, en centaines de km) selon sa vitesse ($x$, en dizaines de km/h).\na) Un ajustement affine est-il pertinent ?\nb) Déterminer l'équation de la droite qui passe par le premier et le dernier point.\nc) Quelle autonomie le modèle donne-t-il à $90$ km/h ? Comparer au relevé.\nd) À quelle vitesse faut-il rouler, selon le modèle, pour parcourir $400$ km ?",
+            "Sur autoroute, on mesure l'autonomie d'une voiture électrique ($y$, en centaines de km) selon sa vitesse ($x$, en dizaines de km/h).\na) Un ajustement affine est-il pertinent ?\nb) Déterminer l'équation de la droite qui passe par le premier et le dernier point.\nc) Quelle autonomie le modèle donne-t-il à $90$ km/h ?\nd) Comparer ce résultat au relevé.\ne) À quelle vitesse faut-il rouler, selon le modèle, pour parcourir $400$ km ?",
           figure: repere([-1, 14, -1, 6], [], [
             { x: 5, y: 4.5, label: "" },
             { x: 7, y: 4.1, label: "" },
@@ -464,7 +464,7 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
             { x: 13, y: 2.5, label: "" },
           ], undefined, true),
           correction:
-            "a) Plus on roule vite, moins on va loin, et les points descendent à peu près en ligne droite : oui.\nb) Les points $(5 ; 4{,}5)$ et $(13 ; 2{,}5)$ : $a = \\dfrac{2{,}5 - 4{,}5}{13 - 5} = \\dfrac{-2}{8} = -0{,}25$.\n$4{,}5 = -0{,}25 \\times 5 + b$, donc $b = 4{,}5 + 1{,}25 = 5{,}75$. L'équation est $y = -0{,}25x + 5{,}75$.\nc) $90$ km/h, c'est $x = 9$ : $y = -2{,}25 + 5{,}75 = 3{,}5$, soit $350$ km. Le relevé donne $340$ km : $10$ km de moins.\nd) $400$ km, c'est $y = 4$. $-0{,}25x + 5{,}75 = 4$, donc $0{,}25x = 1{,}75$ et $x = 7$ : il faut rouler à $70$ km/h.\n⚠️ Deux changements d'unité : les vitesses sont en DIZAINES de km/h, les distances en CENTAINES de km.\n⭐ En physique, la résistance de l'air grandit vite avec la vitesse : rouler moins vite, c'est aller plus loin avec la même batterie.",
+            "a) Plus on roule vite, moins on va loin, et les points descendent à peu près en ligne droite : oui.\nb) Les points $(5 ; 4{,}5)$ et $(13 ; 2{,}5)$ : $a = \\dfrac{2{,}5 - 4{,}5}{13 - 5} = \\dfrac{-2}{8} = -0{,}25$.\n$4{,}5 = -0{,}25 \\times 5 + b$, donc $b = 4{,}5 + 1{,}25 = 5{,}75$. L'équation est $y = -0{,}25x + 5{,}75$.\nc) $90$ km/h, c'est $x = 9$ : $y = -2{,}25 + 5{,}75 = 3{,}5$, soit $350$ km.\nd) Le relevé donne $340$ km : $10$ km de moins.\ne) $400$ km, c'est $y = 4$. $-0{,}25x + 5{,}75 = 4$, donc $0{,}25x = 1{,}75$ et $x = 7$ : il faut rouler à $70$ km/h.\n⚠️ Deux changements d'unité : les vitesses sont en DIZAINES de km/h, les distances en CENTAINES de km.\n⭐ En physique, la résistance de l'air grandit vite avec la vitesse : rouler moins vite, c'est aller plus loin avec la même batterie.",
           schema: ecranSeulement(
             repere([-1, 14, -1, 6], [{ q: [0, -0.25, 5.75] }], [
               { x: 5, y: 4.5, label: "" },
@@ -478,7 +478,7 @@ export const exercicesInfoAjustementAffinePremiere: FicheExercicesData = {
             { question: "a)", attendu: "oui" },
             { question: "b)", attendu: "-0,25x + 5,75" },
             { question: "c)", attendu: ["350 km", "3,5"] },
-            { question: "d)", attendu: ["70 km/h", "7"] },
+            { question: "e)", attendu: ["70 km/h", "7"] },
           ],
           micros: ["info_ajust_pertinence", "info_ajust_determiner", "info_ajust_equation"],
         },

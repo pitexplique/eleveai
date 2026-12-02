@@ -90,10 +90,10 @@ export const exercicesArithmetiqueSeconde: FicheExercicesData = {
           micros: ["arith_multiple_diviseur"],
         },
         {
-          enonce: "a) $2\\,340$ est-il divisible par $2$ ? par $3$ ? par $4$ ? par $5$ ? par $9$ ?\nb) Même question pour $1\\,011$.",
+          enonce: "a) Par lesquels des nombres $2$, $3$, $4$, $5$ et $9$ le nombre $2\\,340$ est-il divisible ?\nb) Même question pour $1\\,011$.",
           reponses: [
-            { question: "a) divisible par", attendu: "2 ; 3 ; 4 ; 5 ; 9" },
-            { question: "b) divisible par", attendu: "3" },
+            { question: "a)", attendu: "2 ; 3 ; 4 ; 5 ; 9" },
+            { question: "b)", attendu: "3" },
           ],
           correction:
             "On utilise les critères : le dernier chiffre pour $2$ et $5$, les deux derniers pour $4$, la somme des chiffres pour $3$ et $9$.\na) $2\\,340$ finit par $0$ : divisible par $2$ et par $5$. Ses deux derniers chiffres forment $40 = 4 \\times 10$ : divisible par $4$. La somme de ses chiffres vaut $2 + 3 + 4 + 0 = 9$ : divisible par $3$ et par $9$.\nb) $1\\,011$ finit par $1$ : ni par $2$, ni par $4$, ni par $5$. La somme de ses chiffres vaut $3$ : divisible par $3$ ($1\\,011 = 3 \\times 337$), mais pas par $9$.\n⛔ Le piège : croire qu'un nombre divisible par $3$ l'est aussi par $9$. $1\\,011$ montre que non.",
@@ -140,14 +140,14 @@ export const exercicesArithmetiqueSeconde: FicheExercicesData = {
           micros: ["arith_fraction_irreductible"],
         },
         {
-          enonce: "$250$ élèves partent en sortie. Chaque car a $53$ places.\na) Écrire la division euclidienne de $250$ par $53$.\nb) Combien de cars faut-il ? Combien d'élèves dans le dernier car ?",
+          enonce: "$250$ élèves partent en sortie. Chaque car a $53$ places.\na) Écrire la division euclidienne de $250$ par $53$.\nb) Combien de cars faut-il ?\nc) Combien d'élèves y a-t-il dans le dernier car ?",
           reponses: [
             { question: "a)", attendu: ["250=53×4+38", "250=4×53+38", "53×4+38", "4×53+38"], exact: true },
-            { question: "b) cars", attendu: "5" },
-            { question: "b) dernier car", attendu: "38" },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: "38" },
           ],
           correction:
-            "a) $53 \\times 4 = 212$ et $250 - 212 = 38$. Donc $250 = 53 \\times 4 + 38$, avec un reste $38$ plus petit que $53$.\nb) $4$ cars pleins transportent $212$ élèves. Il en reste $38$ : il faut un $5$e car.\nIl faut $5$ cars, et le dernier transporte $38$ élèves.\n⛔ Le piège : répondre $4$ cars. Le quotient compte les cars PLEINS ; les $38$ élèves du reste ne restent pas sur le parking.",
+            "a) $53 \\times 4 = 212$ et $250 - 212 = 38$. Donc $250 = 53 \\times 4 + 38$, avec un reste $38$ plus petit que $53$.\nb) $4$ cars pleins transportent $212$ élèves. Il en reste $38$ : il faut un $5$e car. Il faut donc $5$ cars.\nc) Le dernier car transporte les $38$ élèves du reste.\n⛔ Le piège : répondre $4$ cars. Le quotient compte les cars PLEINS ; les $38$ élèves du reste ne restent pas sur le parking.",
           micros: ["arith_probleme"],
         },
         {
@@ -296,15 +296,15 @@ export const exercicesArithmetiqueSeconde: FicheExercicesData = {
         },
         {
           titre: "Les cigales de 13 et de 17 ans",
-          enonce: "En Amérique du Nord, certaines cigales vivent sous terre et ne sortent que tous les $13$ ans ; d'autres, tous les $17$ ans. En 2024, les deux espèces sont sorties la même année.\na) En quelle année ressortiront-elles ensemble ?\nb) En quelle année l'avaient-elles fait avant 2024 ?\nc) Un prédateur revient tous les $4$ ans. Tous les combien de temps rencontre-t-il une cigale à cycle de $12$ ans ? Et une cigale à cycle de $13$ ans ?\nd) Pourquoi un cycle de $13$ ou $17$ ans protège-t-il les cigales ?",
+          enonce: "En Amérique du Nord, certaines cigales vivent sous terre et ne sortent que tous les $13$ ans ; d'autres, tous les $17$ ans. En 2024, les deux espèces sont sorties la même année.\na) En quelle année ressortiront-elles ensemble ?\nb) En quelle année l'avaient-elles fait avant 2024 ?\nc) Un prédateur revient tous les $4$ ans. Tous les combien de temps rencontre-t-il une cigale à cycle de $12$ ans ?\nd) Tous les combien de temps ce prédateur rencontre-t-il une cigale à cycle de $13$ ans ?\ne) Pourquoi un cycle de $13$ ou $17$ ans protège-t-il les cigales ?",
           reponses: [
             { question: "a)", attendu: "2245" },
             { question: "b)", attendu: "1803" },
-            { question: "c) cycle de 12 ans", attendu: "12" },
-            { question: "c) cycle de 13 ans", attendu: "52" },
+            { question: "c)", attendu: "12" },
+            { question: "d)", attendu: "52" },
           ],
           correction:
-            "a) Les multiples de $17$ sont $17$, $34$, $51$… Aucun n'est un multiple de $13$ avant $13 \\times 17 = 221$ : c'est leur plus petit multiple commun. Elles ressortiront ensemble en $2024 + 221 = 2245$.\nb) $2024 - 221 = 1803$.\nc) Avec un cycle de $12$ ans : $12$ est un multiple de $4$, le prédateur est là à CHAQUE sortie, tous les $12$ ans.\nAvec un cycle de $13$ ans : $4$ et $13$ n'ont que $1$ comme diviseur commun, ils ne se croisent que tous les $4 \\times 13 = 52$ ans.\nd) $12$ a beaucoup de diviseurs : $1$, $2$, $3$, $4$, $6$ et $12$. $13$ n'en a que deux, $1$ et $13$, et $17$ aussi. Un prédateur à cycle court ne tombe donc presque jamais sur la sortie des cigales.\n⭐ Les cigales ne font aucun calcul : celles qui avaient ces cycles auraient été moins mangées, et ce sont elles qui ont survécu. C'est l'explication que proposent beaucoup de biologistes, et elle reste discutée.",
+            "a) Les multiples de $17$ sont $17$, $34$, $51$… Aucun n'est un multiple de $13$ avant $13 \\times 17 = 221$ : c'est leur plus petit multiple commun. Elles ressortiront ensemble en $2024 + 221 = 2245$.\nb) $2024 - 221 = 1803$.\nc) Avec un cycle de $12$ ans : $12$ est un multiple de $4$, le prédateur est là à CHAQUE sortie, tous les $12$ ans.\nd) Avec un cycle de $13$ ans : $4$ et $13$ n'ont que $1$ comme diviseur commun, ils ne se croisent que tous les $4 \\times 13 = 52$ ans.\ne) $12$ a beaucoup de diviseurs : $1$, $2$, $3$, $4$, $6$ et $12$. $13$ n'en a que deux, $1$ et $13$, et $17$ aussi. Un prédateur à cycle court ne tombe donc presque jamais sur la sortie des cigales.\n⭐ Les cigales ne font aucun calcul : celles qui avaient ces cycles auraient été moins mangées, et ce sont elles qui ont survécu. C'est l'explication que proposent beaucoup de biologistes, et elle reste discutée.",
           micros: ["arith_probleme"],
         },
       ],

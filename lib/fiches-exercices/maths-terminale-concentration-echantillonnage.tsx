@@ -104,20 +104,20 @@ export const exercicesConcentrationEchantillonnageTerminale: FicheExercicesData 
         },
         {
           enonce:
-            "Soit $X$ une variable aléatoire d'espérance $\\mu$ et d'écart type $\\sigma > 0$, et $k > 0$.\na) Montrer que $P(|X - \\mu| \\geqslant k\\sigma) \\leqslant \\dfrac{1}{k^2}$.\nb) Que donne cette inégalité pour $k = 2$ ? Pour $k = 3$ ? Pour $k = 1$ ?",
+            "Soit $X$ une variable aléatoire d'espérance $\\mu$ et d'écart type $\\sigma > 0$, et $k > 0$.\na) Montrer que $P(|X - \\mu| \\geqslant k\\sigma) \\leqslant \\dfrac{1}{k^2}$.\nb) Que donne cette inégalité pour $k = 2$ ?\nc) Que donne cette inégalité pour $k = 3$ ?\nd) Que donne cette inégalité pour $k = 1$ ?",
           reponses: [
-            { question: "b) k = 2", attendu: "1/4" },
-            { question: "b) k = 3", attendu: "1/9", tolerance: 0.0012 },
-            { question: "b) k = 1", attendu: "1" },
+            { question: "b)", attendu: "1/4" },
+            { question: "c)", attendu: "1/9", tolerance: 0.0012 },
+            { question: "d)", attendu: "1" },
           ],
           correction:
-            "a) Bienaymé-Tchebychev avec $\\delta = k\\sigma$ : $P(|X - \\mu| \\geqslant k\\sigma) \\leqslant \\dfrac{\\sigma^2}{k^2\\sigma^2} = \\dfrac{1}{k^2}$.\nb) $k = 2$ : s'écarter de $2$ écarts types ou plus arrive avec une probabilité d'au plus $\\dfrac{1}{4} = 0{,}25$.\n$k = 3$ : au plus $\\dfrac{1}{9} \\approx 0{,}11$.\n$k = 1$ : au plus $1$. C'est vrai, mais cela n'apprend rien.\n⚠️ L'inégalité vaut pour TOUTE loi : c'est sa force, et c'est pourquoi elle est souvent large.\n⭐ Sur le dessin : la courbe $y = \\dfrac{1}{x^2}$ ; les points marqués sont les majorants pour $k = 2$ et $k = 3$. Pour $k \\leqslant 1$, la courbe est au-dessus de la droite $y = 1$ : aucune information.",
+            "a) Bienaymé-Tchebychev avec $\\delta = k\\sigma$ : $P(|X - \\mu| \\geqslant k\\sigma) \\leqslant \\dfrac{\\sigma^2}{k^2\\sigma^2} = \\dfrac{1}{k^2}$.\nb) $k = 2$ : s'écarter de $2$ écarts types ou plus arrive avec une probabilité d'au plus $\\dfrac{1}{4} = 0{,}25$.\nc) $k = 3$ : au plus $\\dfrac{1}{9} \\approx 0{,}11$.\nd) $k = 1$ : au plus $1$. C'est vrai, mais cela n'apprend rien.\n⚠️ L'inégalité vaut pour TOUTE loi : c'est sa force, et c'est pourquoi elle est souvent large.\n⭐ Sur le dessin : la courbe $y = \\dfrac{1}{x^2}$ ; les points marqués sont les majorants pour $k = 2$ et $k = 3$. Pour $k \\leqslant 1$, la courbe est au-dessus de la droite $y = 1$ : aucune information.",
           schema: repere([-1, 6, -1, 2], [{ pts: echantillon((x) => 1 / (x * x), 0.7, 6, -1, 2) }], [{ x: 2, y: 0.25, label: "" }, { x: 3, y: 0.11, label: "" }], 1),
           micros: ["concentration_inegalite_bienayme"],
         },
         {
           enonce:
-            "$X$ suit la loi binomiale $\\mathcal{B}(100 ; 0{,}5)$ : c'est le nombre de piles en $100$ lancers d'une pièce équilibrée.\na) Calculer $E(X)$ et $V(X)$.\nb) Majorer $P(|X - 50| \\geqslant 10)$ avec l'inégalité de Bienaymé-Tchebychev.\nc) La calculatrice donne $P(X \\leqslant 40) \\approx 0{,}0284$. En déduire une valeur approchée de $P(|X - 50| \\geqslant 10)$, et comparer.",
+            "$X$ suit la loi binomiale $\\mathcal{B}(100 ; 0{,}5)$ : c'est le nombre de piles en $100$ lancers d'une pièce équilibrée.\na) Calculer $E(X)$ et $V(X)$.\nb) Majorer $P(|X - 50| \\geqslant 10)$ avec l'inégalité de Bienaymé-Tchebychev.\nc) La calculatrice donne $P(X \\leqslant 40) \\approx 0{,}0284$. En déduire une valeur approchée de $P(|X - 50| \\geqslant 10)$.\nd) Comparer cette valeur au majorant trouvé en b).",
           reponses: [
             { question: "a) E", attendu: "50" },
             { question: "a) V", attendu: "25" },
@@ -125,20 +125,20 @@ export const exercicesConcentrationEchantillonnageTerminale: FicheExercicesData 
             { question: "c)", attendu: "0.057", tolerance: 0.0011 },
           ],
           correction:
-            "a) $E(X) = 100 \\times 0{,}5 = 50$ et $V(X) = 100 \\times 0{,}5 \\times 0{,}5 = 25$.\nb) $P(|X - 50| \\geqslant 10) \\leqslant \\dfrac{25}{10^2} = 0{,}25$.\nc) $|X - 50| \\geqslant 10$ signifie $X \\leqslant 40$ ou $X \\geqslant 60$. Comme $p = 0{,}5$, la loi est symétrique : ces deux probabilités sont égales.\nDonc $P(|X - 50| \\geqslant 10) \\approx 2 \\times 0{,}0284 \\approx 0{,}057$.\nLa vraie probabilité est plus de quatre fois plus petite que le majorant.\n⚠️ L'inégalité n'est pas fausse : elle est GROSSIÈRE. Elle ne sert pas à calculer une probabilité, mais à garantir qu'elle est petite.\n⭐ Sur le diagramme (en %) : les deux classes des bords pèsent environ $3$ % chacune, loin des $25$ % autorisés.",
+            "a) $E(X) = 100 \\times 0{,}5 = 50$ et $V(X) = 100 \\times 0{,}5 \\times 0{,}5 = 25$.\nb) $P(|X - 50| \\geqslant 10) \\leqslant \\dfrac{25}{10^2} = 0{,}25$.\nc) $|X - 50| \\geqslant 10$ signifie $X \\leqslant 40$ ou $X \\geqslant 60$. Comme $p = 0{,}5$, la loi est symétrique : ces deux probabilités sont égales.\nDonc $P(|X - 50| \\geqslant 10) \\approx 2 \\times 0{,}0284 \\approx 0{,}057$.\nd) La vraie probabilité est plus de quatre fois plus petite que le majorant.\n⚠️ L'inégalité n'est pas fausse : elle est GROSSIÈRE. Elle ne sert pas à calculer une probabilité, mais à garantir qu'elle est petite.\n⭐ Sur le diagramme (en %) : les deux classes des bords pèsent environ $3$ % chacune, loin des $25$ % autorisés.",
           schema: diagramme("barres", [{ label: "≤ 40", value: 3 }, { label: "41 à 49", value: 43 }, { label: "50", value: 8 }, { label: "51 à 59", value: 43 }, { label: "≥ 60", value: 3 }]),
           micros: ["concentration_inegalite_bienayme"],
         },
         {
           enonce:
-            "Le temps de trajet quotidien d'un salarié, en minutes, a pour espérance $20$ et pour variance $4$ ; les trajets sont indépendants. On note $M_n$ le temps moyen sur $n$ jours.\na) Majorer $P(|M_{100} - 20| \\geqslant 0{,}5)$.\nb) Que devient ce majorant pour $400$ jours ? Pour $1\\,600$ jours ?",
+            "Le temps de trajet quotidien d'un salarié, en minutes, a pour espérance $20$ et pour variance $4$ ; les trajets sont indépendants. On note $M_n$ le temps moyen sur $n$ jours.\na) Majorer $P(|M_{100} - 20| \\geqslant 0{,}5)$.\nb) Que devient ce majorant pour $400$ jours ?\nc) Que devient ce majorant pour $1\\,600$ jours ?",
           reponses: [
             { question: "a)", attendu: "0.16" },
-            { question: "b) 400", attendu: "0.04" },
-            { question: "b) 1 600", attendu: "0.01" },
+            { question: "b)", attendu: "0.04" },
+            { question: "c)", attendu: "0.01" },
           ],
           correction:
-            "a) Inégalité de concentration avec $V = 4$, $n = 100$ et $\\delta = 0{,}5$ :\n$P(|M_{100} - 20| \\geqslant 0{,}5) \\leqslant \\dfrac{4}{100 \\times 0{,}25} = 0{,}16$.\nb) $n = 400$ : $\\dfrac{4}{400 \\times 0{,}25} = 0{,}04$. $n = 1\\,600$ : $\\dfrac{4}{1\\,600 \\times 0{,}25} = 0{,}01$.\nQuatre fois plus de jours : le majorant est divisé par $4$.\n⚠️ $\\delta^2 = 0{,}25$, pas $0{,}5$ : on n'oublie pas le carré.\n⭐ Le tableau montre le majorant qui fond quand $n$ grandit : la loi des grands nombres se prépare.",
+            "a) Inégalité de concentration avec $V = 4$, $n = 100$ et $\\delta = 0{,}5$ :\n$P(|M_{100} - 20| \\geqslant 0{,}5) \\leqslant \\dfrac{4}{100 \\times 0{,}25} = 0{,}16$.\nb) $n = 400$ : $\\dfrac{4}{400 \\times 0{,}25} = 0{,}04$.\nc) $n = 1\\,600$ : $\\dfrac{4}{1\\,600 \\times 0{,}25} = 0{,}01$.\nQuatre fois plus de jours : le majorant est divisé par $4$.\n⚠️ $\\delta^2 = 0{,}25$, pas $0{,}5$ : on n'oublie pas le carré.\n⭐ Le tableau montre le majorant qui fond quand $n$ grandit : la loi des grands nombres se prépare.",
           schema: ecranSeulement(tableau(["n", "100", "400", "1 600"], ["majorant", "0,16", "0,04", "0,01"])),
           micros: ["concentration_inegalite_concentration"],
         },
@@ -155,15 +155,15 @@ export const exercicesConcentrationEchantillonnageTerminale: FicheExercicesData 
         },
         {
           enonce:
-            "On lance $n$ fois une pièce équilibrée ; $F_n$ est la fréquence de pile. Le dessin donne, pour $n = 10$, $20$, …, $100$ (abscisse : $n$ en dizaines), la probabilité EXACTE que $F_n$ s'écarte de $0{,}5$ d'au moins $0{,}1$, calculée avec la loi binomiale.\na) Que montre le dessin ? Quel théorème l'annonce ?\nb) Vrai ou faux : « après $5$ piles de suite, face est plus probable au lancer suivant ».\nc) Vrai ou faux : « pour $n$ grand, $F_n$ vaut exactement $0{,}5$ ».",
+            "On lance $n$ fois une pièce équilibrée ; $F_n$ est la fréquence de pile. Le dessin donne, pour $n = 10$, $20$, …, $100$ (abscisse : $n$ en dizaines), la probabilité EXACTE que $F_n$ s'écarte de $0{,}5$ d'au moins $0{,}1$, calculée avec la loi binomiale.\na) Que montre le dessin ?\nb) Quel théorème l'annonce ?\nc) Vrai ou faux : « après $5$ piles de suite, face est plus probable au lancer suivant ».\nd) Vrai ou faux : « pour $n$ grand, $F_n$ vaut exactement $0{,}5$ ».",
           reponses: [
-            { question: "a) théorème", attendu: ["la loi des grands nombres", "loi des grands nombres"] },
-            { question: "b)", attendu: ["faux", "non"] },
+            { question: "b)", attendu: ["la loi des grands nombres", "loi des grands nombres"] },
             { question: "c)", attendu: ["faux", "non"] },
+            { question: "d)", attendu: ["faux", "non"] },
           ],
           figure: repere([-1, 11, -1, 1], [], termes(1, [0.75, 0.5, 0.36, 0.27, 0.2, 0.16, 0.12, 0.09, 0.07, 0.06]), undefined, true),
           correction:
-            "a) Les probabilités descendent : environ $0{,}75$ pour $n = 10$, $0{,}20$ pour $n = 50$, $0{,}06$ pour $n = 100$.\nC'est la loi des grands nombres : pour tout $\\delta > 0$, $P(|F_n - 0{,}5| \\geqslant \\delta)$ tend vers $0$.\nb) Faux : les lancers sont indépendants, la pièce n'a pas de mémoire. Face garde la probabilité $0{,}5$.\nc) Faux : pour $n$ impair, $F_n$ ne peut même pas valoir $0{,}5$. La loi dit seulement que les GRANDS écarts deviennent rares.\n⚠️ La loi des grands nombres ne « corrige » pas les écarts passés : elle les noie dans la masse des lancers suivants.\n⭐ Sur le dessin : les points tombent vers l'axe des abscisses, sans jamais l'atteindre.",
+            "a) Les probabilités descendent : environ $0{,}75$ pour $n = 10$, $0{,}20$ pour $n = 50$, $0{,}06$ pour $n = 100$.\nb) C'est la loi des grands nombres : pour tout $\\delta > 0$, $P(|F_n - 0{,}5| \\geqslant \\delta)$ tend vers $0$.\nc) Faux : les lancers sont indépendants, la pièce n'a pas de mémoire. Face garde la probabilité $0{,}5$.\nd) Faux : pour $n$ impair, $F_n$ ne peut même pas valoir $0{,}5$. La loi dit seulement que les GRANDS écarts deviennent rares.\n⚠️ La loi des grands nombres ne « corrige » pas les écarts passés : elle les noie dans la masse des lancers suivants.\n⭐ Sur le dessin : les points tombent vers l'axe des abscisses, sans jamais l'atteindre.",
           micros: ["concentration_loi_grands_nombres"],
         },
         {
@@ -345,29 +345,29 @@ export const exercicesConcentrationEchantillonnageTerminale: FicheExercicesData 
         {
           titre: "Pourquoi l'assurance tient",
           enonce:
-            "Une compagnie assure $n$ logements. Le coût annuel $X_i$ d'un logement, en €, a pour espérance $300$ et pour écart type $1\\,500$ ; les coûts sont indépendants. La cotisation est de $330$ € par logement. On note $M_n$ le coût moyen par logement.\na) Pourquoi l'écart type est-il si grand devant l'espérance ?\nb) Montrer que si $M_n \\geqslant 330$, alors $|M_n - 300| \\geqslant 30$.\nc) En déduire que la probabilité que la compagnie perde de l'argent est au plus $\\dfrac{2\\,500}{n}$.\nd) Calculer ce majorant pour $n = 10\\,000$ et pour $n = 100\\,000$. Combien de logements faut-il pour qu'il soit au plus $0{,}01$ ?\ne) Quel théorème explique que l'assurance « marche » ?",
+            "Une compagnie assure $n$ logements. Le coût annuel $X_i$ d'un logement, en €, a pour espérance $300$ et pour écart type $1\\,500$ ; les coûts sont indépendants. La cotisation est de $330$ € par logement. On note $M_n$ le coût moyen par logement.\na) Pourquoi l'écart type est-il si grand devant l'espérance ?\nb) Montrer que si $M_n \\geqslant 330$, alors $|M_n - 300| \\geqslant 30$.\nc) En déduire que la probabilité que la compagnie perde de l'argent est au plus $\\dfrac{2\\,500}{n}$.\nd) Calculer ce majorant pour $n = 10\\,000$ et pour $n = 100\\,000$.\ne) Combien de logements faut-il pour que ce majorant soit au plus $0{,}01$ ?\nf) Quel théorème explique que l'assurance « marche » ?",
           reponses: [
             { question: "d) 10 000", attendu: "0.25" },
             { question: "d) 100 000", attendu: "0.025" },
-            { question: "d) n", attendu: "250000" },
-            { question: "e)", attendu: ["la loi des grands nombres", "loi des grands nombres"] },
+            { question: "e)", attendu: "250000" },
+            { question: "f)", attendu: ["la loi des grands nombres", "loi des grands nombres"] },
           ],
           correction:
-            "a) La plupart des années, un logement ne coûte rien ; rarement, un sinistre coûte très cher. Ces rares gros montants écartent beaucoup les valeurs de la moyenne.\nb) Si $M_n \\geqslant 330$, alors $M_n - 300 \\geqslant 30 > 0$, donc $|M_n - 300| \\geqslant 30$.\nc) La compagnie perd de l'argent quand le coût moyen dépasse la cotisation : $M_n > 330$. D'après b), cet événement est inclus dans $|M_n - 300| \\geqslant 30$.\nInégalité de concentration : $P(|M_n - 300| \\geqslant 30) \\leqslant \\dfrac{1\\,500^2}{900n} = \\dfrac{2\\,500}{n}$.\nd) $n = 10\\,000$ : $0{,}25$. $n = 100\\,000$ : $0{,}025$.\n$\\dfrac{2\\,500}{n} \\leqslant 0{,}01$ donne $n \\geqslant 250\\,000$.\ne) La loi des grands nombres : plus la compagnie a de clients, plus le coût moyen se concentre autour de $300$ €. Ce qui est imprévisible pour UN logement devient presque certain pour des centaines de milliers.\n⚠️ $\\delta = 30$, l'écart entre la cotisation et l'espérance, pas $330$.\n⭐ Le tableau montre le majorant du risque de perte, divisé par $10$ quand les clients sont multipliés par $10$.",
+            "a) La plupart des années, un logement ne coûte rien ; rarement, un sinistre coûte très cher. Ces rares gros montants écartent beaucoup les valeurs de la moyenne.\nb) Si $M_n \\geqslant 330$, alors $M_n - 300 \\geqslant 30 > 0$, donc $|M_n - 300| \\geqslant 30$.\nc) La compagnie perd de l'argent quand le coût moyen dépasse la cotisation : $M_n > 330$. D'après b), cet événement est inclus dans $|M_n - 300| \\geqslant 30$.\nInégalité de concentration : $P(|M_n - 300| \\geqslant 30) \\leqslant \\dfrac{1\\,500^2}{900n} = \\dfrac{2\\,500}{n}$.\nd) $n = 10\\,000$ : $0{,}25$. $n = 100\\,000$ : $0{,}025$.\ne) $\\dfrac{2\\,500}{n} \\leqslant 0{,}01$ donne $n \\geqslant 250\\,000$.\nf) La loi des grands nombres : plus la compagnie a de clients, plus le coût moyen se concentre autour de $300$ €. Ce qui est imprévisible pour UN logement devient presque certain pour des centaines de milliers.\n⚠️ $\\delta = 30$, l'écart entre la cotisation et l'espérance, pas $330$.\n⭐ Le tableau montre le majorant du risque de perte, divisé par $10$ quand les clients sont multipliés par $10$.",
           schema: tableau(["n", "10 000", "100 000", "250 000"], ["majorant", "0,25", "0,025", "0,01"]),
           micros: ["concentration_defi", "concentration_inegalite_concentration", "concentration_loi_grands_nombres"],
         },
         {
           titre: "Calculer π au hasard",
           enonce:
-            "On tire un point au hasard dans le carré $[0 ; 1] \\times [0 ; 1]$ : ses coordonnées x et y sont indépendantes, de loi uniforme. On admet que la probabilité qu'il tombe dans le quart de disque $x^2 + y^2 \\leqslant 1$ est égale à son aire, $p = \\dfrac{\\pi}{4}$. On répète $n$ fois, de façon indépendante ; $F_n$ est la fréquence des points tombés dans le quart de disque.\na) Que renvoie estime(n) ? Justifier par la loi des grands nombres que ce nombre approche $\\pi$.\nb) Montrer que $P(|4F_n - \\pi| \\geqslant 0{,}04) \\leqslant \\dfrac{2\\,500}{n}$.\nc) Combien de points faut-il pour que ce majorant soit au plus $0{,}01$ ?\nd) Avec ce nombre de points, à quelle précision connaît-on $\\pi$ ? Commenter.",
+            "On tire un point au hasard dans le carré $[0 ; 1] \\times [0 ; 1]$ : ses coordonnées x et y sont indépendantes, de loi uniforme. On admet que la probabilité qu'il tombe dans le quart de disque $x^2 + y^2 \\leqslant 1$ est égale à son aire, $p = \\dfrac{\\pi}{4}$. On répète $n$ fois, de façon indépendante ; $F_n$ est la fréquence des points tombés dans le quart de disque.\na) Que renvoie estime(n) ?\nb) Justifier par la loi des grands nombres que ce nombre approche $\\pi$.\nc) Montrer que $P(|4F_n - \\pi| \\geqslant 0{,}04) \\leqslant \\dfrac{2\\,500}{n}$.\nd) Combien de points faut-il pour que ce majorant soit au plus $0{,}01$ ?\ne) Avec ce nombre de points, à quelle précision connaît-on $\\pi$ ? Commenter.",
           reponses: [
-            { question: "c)", attendu: "250000" },
-            { question: "d)", attendu: "0.04" },
+            { question: "d)", attendu: "250000" },
+            { question: "e)", attendu: "0.04" },
           ],
           figure: programme(["from random import random", "", "def estime(n):", "    k = 0", "    for i in range(n):", "        x = random()", "        y = random()", "        if x * x + y * y <= 1:", "            k = k + 1", "    return 4 * k / n"]),
           correction:
-            "a) Chaque passage tire un point ; k compte ceux du quart de disque. La fonction renvoie $4 \\times \\dfrac{k}{n} = 4F_n$.\nLoi des grands nombres : $F_n$ se concentre autour de $p = \\dfrac{\\pi}{4}$, donc $4F_n$ autour de $\\pi$.\nb) $|4F_n - \\pi| \\geqslant 0{,}04$ équivaut à $\\left|F_n - \\dfrac{\\pi}{4}\\right| \\geqslant 0{,}01$, en divisant par $4$.\n$V(F_n) = \\dfrac{p(1 - p)}{n} \\leqslant \\dfrac{1}{4n}$, et Bienaymé-Tchebychev donne le majorant $\\dfrac{1}{4n \\times 0{,}0001} = \\dfrac{2\\,500}{n}$.\nc) $\\dfrac{2\\,500}{n} \\leqslant 0{,}01$ donne $n \\geqslant 250\\,000$.\nd) Avec $250\\,000$ points, estime renvoie une valeur à moins de $0{,}04$ de $\\pi$ avec une probabilité d'au moins $99$ %.\nC'est lent : pour une décimale de plus ($\\delta$ divisé par $10$), il faut $100$ fois plus de points.\n⚠️ En b), on divise l'écart par $4$ : $0{,}04$ devient $0{,}01$, pas $0{,}16$.\n⭐ Sur le dessin : le quart de disque occupe $\\dfrac{\\pi}{4} \\approx 78{,}5$ % du carré ; c'est, à la longue, la part des points qui y tombent.",
+            "a) Chaque passage tire un point ; k compte ceux du quart de disque. La fonction renvoie $4 \\times \\dfrac{k}{n} = 4F_n$.\nb) Loi des grands nombres : $F_n$ se concentre autour de $p = \\dfrac{\\pi}{4}$, donc $4F_n$ autour de $\\pi$.\nc) $|4F_n - \\pi| \\geqslant 0{,}04$ équivaut à $\\left|F_n - \\dfrac{\\pi}{4}\\right| \\geqslant 0{,}01$, en divisant par $4$.\n$V(F_n) = \\dfrac{p(1 - p)}{n} \\leqslant \\dfrac{1}{4n}$, et Bienaymé-Tchebychev donne le majorant $\\dfrac{1}{4n \\times 0{,}0001} = \\dfrac{2\\,500}{n}$.\nd) $\\dfrac{2\\,500}{n} \\leqslant 0{,}01$ donne $n \\geqslant 250\\,000$.\ne) Avec $250\\,000$ points, estime renvoie une valeur à moins de $0{,}04$ de $\\pi$ avec une probabilité d'au moins $99$ %.\nC'est lent : pour une décimale de plus ($\\delta$ divisé par $10$), il faut $100$ fois plus de points.\n⚠️ En c), on divise l'écart par $4$ : $0{,}04$ devient $0{,}01$, pas $0{,}16$.\n⭐ Sur le dessin : le quart de disque occupe $\\dfrac{\\pi}{4} \\approx 78{,}5$ % du carré ; c'est, à la longue, la part des points qui y tombent.",
           schema: ecranSeulement(repere([-0.5, 1.5, -0.5, 1.5], [{ pts: echantillon((x) => Math.sqrt(1 - x * x), 0, 1) }, { pts: [[0, 1], [1, 1], [1, 0]], couleur: GRIS }])),
           micros: ["concentration_defi", "concentration_loi_grands_nombres", "concentration_fluctuation"],
         },

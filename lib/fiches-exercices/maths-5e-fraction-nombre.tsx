@@ -475,16 +475,16 @@ export const exercicesFractionNombre5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Trois classes de 5e ont voté pour la sortie de fin d'année. En 5e A, $18$ élèves sur $24$ veulent aller au musée des sciences ; en 5e B, $20$ sur $30$ ; en 5e C, $21$ sur $28$.\na) Pour chaque classe, écris la fraction des élèves qui veulent aller au musée, puis simplifie-la.\nb) Deux classes ont exactement la même proportion : lesquelles ?\nc) Dans quelle classe le musée a-t-il le moins de succès, en proportion ?",
+            "Trois classes de 5e ont voté pour la sortie de fin d'année. En 5e A, $18$ élèves sur $24$ veulent aller au musée des sciences ; en 5e B, $20$ sur $30$ ; en 5e C, $21$ sur $28$.\na) Pour chaque classe, écris la fraction des élèves qui veulent aller au musée.\nb) Simplifie chacune de ces trois fractions.\nc) Deux classes ont exactement la même proportion : lesquelles ?\nd) Dans quelle classe le musée a-t-il le moins de succès, en proportion ?",
           reponses: [
-            { question: "5e A", attendu: ["3/4"], exact: true },
-            { question: "5e B", attendu: ["2/3"], exact: true },
-            { question: "5e C", attendu: ["3/4"], exact: true },
-            { question: "b)", attendu: ["A et C", "5e A et 5e C", "la 5e A et la 5e C"] },
-            { question: "c)", attendu: ["5e B", "B", "la 5e B"] },
+            { question: "b) 5e A", attendu: ["3/4"], exact: true },
+            { question: "b) 5e B", attendu: ["2/3"], exact: true },
+            { question: "b) 5e C", attendu: ["3/4"], exact: true },
+            { question: "c)", attendu: ["A et C", "5e A et 5e C", "la 5e A et la 5e C"] },
+            { question: "d)", attendu: ["5e B", "B", "la 5e B"] },
           ],
           correction:
-            "a) 5e A : $\\dfrac{18}{24}$. Je divise par $6$ : $\\dfrac{18}{24} = \\dfrac{3}{4}$.\n5e B : $\\dfrac{20}{30}$. Je divise par $10$ : $\\dfrac{20}{30} = \\dfrac{2}{3}$.\n5e C : $\\dfrac{21}{28}$. Je divise par $7$ : $\\dfrac{21}{28} = \\dfrac{3}{4}$.\nb) La 5e A et la 5e C ont la même fraction simplifiée, $\\dfrac{3}{4}$ : même proportion, alors que leurs nombres d'élèves sont différents.\nc) Je compare $\\dfrac{2}{3}$ et $\\dfrac{3}{4}$ en douzièmes : $\\dfrac{2}{3} = \\dfrac{8}{12}$ et $\\dfrac{3}{4} = \\dfrac{9}{12}$. Donc $\\dfrac{2}{3} < \\dfrac{3}{4}$ : c'est en 5e B que le musée a le moins de succès.\n⛔ Le piège : répondre la 5e A, parce que $18$ est le plus petit nombre de votants. On compare des PARTS de classe : la 5e B a plus de votants pour le musée ($20$), mais dans une classe plus grande.\nRéponse : a) $\\dfrac{3}{4}$, $\\dfrac{2}{3}$, $\\dfrac{3}{4}$ ; b) la 5e A et la 5e C ; c) la 5e B.",
+            "a) 5e A : $\\dfrac{18}{24}$ ; 5e B : $\\dfrac{20}{30}$ ; 5e C : $\\dfrac{21}{28}$.\nb) 5e A : je divise par $6$, $\\dfrac{18}{24} = \\dfrac{3}{4}$.\n5e B : je divise par $10$, $\\dfrac{20}{30} = \\dfrac{2}{3}$.\n5e C : je divise par $7$, $\\dfrac{21}{28} = \\dfrac{3}{4}$.\nc) La 5e A et la 5e C ont la même fraction simplifiée, $\\dfrac{3}{4}$ : même proportion, alors que leurs nombres d'élèves sont différents.\nd) Je compare $\\dfrac{2}{3}$ et $\\dfrac{3}{4}$ en douzièmes : $\\dfrac{2}{3} = \\dfrac{8}{12}$ et $\\dfrac{3}{4} = \\dfrac{9}{12}$. Donc $\\dfrac{2}{3} < \\dfrac{3}{4}$ : c'est en 5e B que le musée a le moins de succès.\n⛔ Le piège : répondre la 5e A, parce que $18$ est le plus petit nombre de votants. On compare des PARTS de classe : la 5e B a plus de votants pour le musée ($20$), mais dans une classe plus grande.\nRéponse : a) $\\dfrac{18}{24}$, $\\dfrac{20}{30}$, $\\dfrac{21}{28}$ ; b) $\\dfrac{3}{4}$, $\\dfrac{2}{3}$, $\\dfrac{3}{4}$ ; c) la 5e A et la 5e C ; d) la 5e B.",
           schema: table(["classe", "fraction", "simplifiée"], [
             ["5e A", "18/24", "3/4"],
             ["5e B", "20/30", "2/3"],
@@ -493,16 +493,16 @@ export const exercicesFractionNombre5e: FicheExercicesData = {
           micros: ["fraction_simplifier", "fraction_egale", "fraction_comparer"],
         },
         {
-          enonce: "a) Donne l'opposé de $-\\dfrac{7}{10}$, de $\\dfrac{13}{4}$ et de $-\\dfrac{6}{6}$.\nb) Écris $-\\dfrac{7}{10}$ et son opposé en écriture décimale, puis place-les sur une droite graduée.\nc) Vrai ou faux : « l'opposé d'une fraction est toujours négatif » ?",
+          enonce: "a) Donne l'opposé de $-\\dfrac{7}{10}$, de $\\dfrac{13}{4}$ et de $-\\dfrac{6}{6}$.\nb) Écris $-\\dfrac{7}{10}$ et son opposé en écriture décimale.\nc) Place ces deux nombres sur une droite graduée.\nd) Vrai ou faux : « l'opposé d'une fraction est toujours négatif » ?",
           reponses: [
             { question: "a) 1", attendu: "7/10" },
             { question: "a) 2", attendu: "-13/4" },
             { question: "a) 3", attendu: "1" },
             { question: "b)", attendu: "-0,7 ; 0,7" },
-            { question: "c)", attendu: ["faux", "non"] },
+            { question: "d)", attendu: ["faux", "non"] },
           ],
           correction:
-            "a) Je change seulement le signe. L'opposé de $-\\dfrac{7}{10}$ est $\\dfrac{7}{10}$. L'opposé de $\\dfrac{13}{4}$ est $-\\dfrac{13}{4}$. Et $-\\dfrac{6}{6} = -1$ : son opposé est $1$.\nb) $\\dfrac{7}{10} = 0{,}7$, donc $-\\dfrac{7}{10} = -0{,}7$. Sur la droite, ils sont de part et d'autre de zéro, chacun à $7$ dixièmes de zéro.\nc) Faux : l'opposé de $-\\dfrac{7}{10}$ est $\\dfrac{7}{10}$, qui est positif.\n⛔ Le piège : prendre $\\dfrac{10}{7}$ pour l'opposé de $\\dfrac{7}{10}$. Retourner une fraction, ce n'est pas prendre son opposé.\nRéponse : a) $\\dfrac{7}{10}$ ; $-\\dfrac{13}{4}$ ; $1$ ; b) $-0{,}7$ et $0{,}7$ ; c) faux.",
+            "a) Je change seulement le signe. L'opposé de $-\\dfrac{7}{10}$ est $\\dfrac{7}{10}$. L'opposé de $\\dfrac{13}{4}$ est $-\\dfrac{13}{4}$. Et $-\\dfrac{6}{6} = -1$ : son opposé est $1$.\nb) $\\dfrac{7}{10} = 0{,}7$, donc $-\\dfrac{7}{10} = -0{,}7$.\nc) Sur la droite, ils sont de part et d'autre de zéro, chacun à $7$ dixièmes de zéro.\nd) Faux : l'opposé de $-\\dfrac{7}{10}$ est $\\dfrac{7}{10}$, qui est positif.\n⛔ Le piège : prendre $\\dfrac{10}{7}$ pour l'opposé de $\\dfrac{7}{10}$. Retourner une fraction, ce n'est pas prendre son opposé.\nRéponse : a) $\\dfrac{7}{10}$ ; $-\\dfrac{13}{4}$ ; $1$ ; b) $-0{,}7$ et $0{,}7$ ; c) de part et d'autre de zéro, à $7$ dixièmes de zéro ; d) faux.",
           schema: ecranSeulement(
             droiteRel(-1, 1, 0.1, [
               { value: -0.7, label: "−7/10", color: ROUGE },
@@ -551,14 +551,14 @@ export const exercicesFractionNombre5e: FicheExercicesData = {
           micros: ["fraction_egale", "fraction_defi"],
         },
         {
-          enonce: "On s'intéresse au nombre $\\dfrac{17}{4}$.\na) Écris-le comme une division, puis donne son écriture décimale.\nb) Entre quels nombres entiers consécutifs se trouve-t-il ?\nc) Complète : $\\dfrac{17}{4} = 4 + \\dfrac{\\ldots}{4}$.\nd) Place-le sur une droite graduée en quarts.",
+          enonce: "On s'intéresse au nombre $\\dfrac{17}{4}$.\na) Écris-le comme une division.\nb) Donne l'écriture décimale de $\\dfrac{17}{4}$.\nc) Entre quels nombres entiers consécutifs se trouve-t-il ?\nd) Complète : $\\dfrac{17}{4} = 4 + \\dfrac{\\ldots}{4}$.\ne) Place-le sur une droite graduée en quarts.",
           reponses: [
-            { question: "a)", attendu: "4,25" },
-            { question: "b)", attendu: "4 ; 5" },
-            { question: "c)", attendu: ["1", "1/4"] },
+            { question: "b)", attendu: "4,25" },
+            { question: "c)", attendu: "4 ; 5" },
+            { question: "d)", attendu: ["1", "1/4"] },
           ],
           correction:
-            "a) $\\dfrac{17}{4} = 17 \\div 4$. Je pose la division : $4 \\times 4 = 16$, il reste $1$, et $1 \\div 4 = 0{,}25$. Donc $\\dfrac{17}{4} = 4{,}25$.\nb) $4 < 4{,}25 < 5$ : il est entre $4$ et $5$.\nc) $4 = \\dfrac{16}{4}$, et il reste $\\dfrac{1}{4}$ : $\\dfrac{17}{4} = 4 + \\dfrac{1}{4}$.\nd) Chaque unité est coupée en $4$. Je compte $17$ quarts depuis zéro : $4$ unités entières ($16$ quarts), puis encore $1$ quart.\n⛔ Le piège : lire $\\dfrac{17}{4}$ comme « $17$ virgule $4$ ». La barre de fraction est une division, pas une virgule.\nRéponse : a) $17 \\div 4 = 4{,}25$ ; b) entre $4$ et $5$ ; c) $\\dfrac{1}{4}$.",
+            "a) $\\dfrac{17}{4} = 17 \\div 4$.\nb) Je pose la division : $4 \\times 4 = 16$, il reste $1$, et $1 \\div 4 = 0{,}25$. Donc $\\dfrac{17}{4} = 4{,}25$.\nc) $4 < 4{,}25 < 5$ : il est entre $4$ et $5$.\nd) $4 = \\dfrac{16}{4}$, et il reste $\\dfrac{1}{4}$ : $\\dfrac{17}{4} = 4 + \\dfrac{1}{4}$.\ne) Chaque unité est coupée en $4$. Je compte $17$ quarts depuis zéro : $4$ unités entières ($16$ quarts), puis encore $1$ quart.\n⛔ Le piège : lire $\\dfrac{17}{4}$ comme « $17$ virgule $4$ ». La barre de fraction est une division, pas une virgule.\nRéponse : a) $17 \\div 4$ ; b) $4{,}25$ ; c) entre $4$ et $5$ ; d) $\\dfrac{1}{4}$.",
           schema: droiteRel(3, 6, 0.25, [{ value: 4.25, label: "17/4" }], { nombres: 1, sauts: [{ de: 4, vers: 4.25, label: "1/4" }] }),
           micros: ["fraction_rationnel", "fraction_comparer"],
         },
@@ -603,18 +603,18 @@ export const exercicesFractionNombre5e: FicheExercicesData = {
         {
           titre: "Le jardin partagé",
           enonce:
-            "Un jardin partagé est découpé en $60$ parcelles identiques. La famille Martin en cultive $12$, la famille Diallo $15$ et l'école $20$. Le reste est une prairie fleurie.\na) Écris la part du jardin de chacun sous forme de fraction simplifiée.\nb) Qui cultive la plus grande part ? Justifie en comparant les fractions.\nc) Combien de parcelles la prairie occupe-t-elle ? Quelle fraction du jardin est-ce ? Peut-on la simplifier ?",
+            "Un jardin partagé est découpé en $60$ parcelles identiques. La famille Martin en cultive $12$, la famille Diallo $15$ et l'école $20$. Le reste est une prairie fleurie.\na) Écris la part du jardin de chacun sous forme de fraction simplifiée.\nb) Qui cultive la plus grande part ?\nc) Justifie ta réponse en comparant les fractions.\nd) Combien de parcelles la prairie occupe-t-elle ?\ne) Quelle fraction du jardin la prairie occupe-t-elle ?\nf) Peut-on simplifier cette fraction ?",
           reponses: [
             { question: "Martin", attendu: ["1/5"], exact: true },
             { question: "Diallo", attendu: ["1/4"], exact: true },
             { question: "école", attendu: ["1/3"], exact: true },
             { question: "b)", attendu: ["l'école", "école"] },
-            { question: "c) parc.", attendu: "13" },
-            { question: "c) frac.", attendu: ["13/60"], exact: true },
-            { question: "simplif.", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "13" },
+            { question: "e)", attendu: ["13/60"], exact: true },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Martin : $\\dfrac{12}{60}$, je divise par $12$ : $\\dfrac{12}{60} = \\dfrac{1}{5}$. Diallo : $\\dfrac{15}{60}$, je divise par $15$ : $\\dfrac{15}{60} = \\dfrac{1}{4}$. L'école : $\\dfrac{20}{60}$, je divise par $20$ : $\\dfrac{20}{60} = \\dfrac{1}{3}$.\nb) Les trois fractions ont le même numérateur, $1$. Un tiers est plus gros qu'un quart, lui-même plus gros qu'un cinquième : $\\dfrac{1}{5} < \\dfrac{1}{4} < \\dfrac{1}{3}$. C'est l'école qui cultive la plus grande part. Contrôle en parcelles : $12 < 15 < 20$.\nc) $12 + 15 + 20 = 47$ parcelles sont cultivées, donc la prairie en occupe $60 - 47 = 13$. C'est $\\dfrac{13}{60}$ du jardin.\nLes diviseurs de $13$ sont $1$ et $13$, et $60$ n'est pas dans la table de $13$ : $\\dfrac{13}{60}$ ne se simplifie pas.\n⛔ Le piège du b) : croire que $\\dfrac{1}{5}$ est la plus grande part parce que $5$ est le plus grand nombre. À numérateurs égaux, plus le dénominateur est grand, plus la part est petite.\nRéponse : a) $\\dfrac{1}{5}$, $\\dfrac{1}{4}$, $\\dfrac{1}{3}$ ; b) l'école ; c) $13$ parcelles, $\\dfrac{13}{60}$, qui ne se simplifie pas.",
+            "a) Martin : $\\dfrac{12}{60}$, je divise par $12$ : $\\dfrac{12}{60} = \\dfrac{1}{5}$. Diallo : $\\dfrac{15}{60}$, je divise par $15$ : $\\dfrac{15}{60} = \\dfrac{1}{4}$. L'école : $\\dfrac{20}{60}$, je divise par $20$ : $\\dfrac{20}{60} = \\dfrac{1}{3}$.\nb) C'est l'école qui cultive la plus grande part.\nc) Les trois fractions ont le même numérateur, $1$. Un tiers est plus gros qu'un quart, lui-même plus gros qu'un cinquième : $\\dfrac{1}{5} < \\dfrac{1}{4} < \\dfrac{1}{3}$. Contrôle en parcelles : $12 < 15 < 20$.\nd) $12 + 15 + 20 = 47$ parcelles sont cultivées, donc la prairie en occupe $60 - 47 = 13$.\ne) C'est $\\dfrac{13}{60}$ du jardin.\nf) Les diviseurs de $13$ sont $1$ et $13$, et $60$ n'est pas dans la table de $13$ : $\\dfrac{13}{60}$ ne se simplifie pas.\n⛔ Le piège du b) : croire que $\\dfrac{1}{5}$ est la plus grande part parce que $5$ est le plus grand nombre. À numérateurs égaux, plus le dénominateur est grand, plus la part est petite.\nRéponse : a) $\\dfrac{1}{5}$, $\\dfrac{1}{4}$, $\\dfrac{1}{3}$ ; b) l'école ; c) $\\dfrac{1}{5} < \\dfrac{1}{4} < \\dfrac{1}{3}$ ; d) $13$ parcelles ; e) $\\dfrac{13}{60}$ ; f) non.",
           schema: parcelles(6, 10, [
             { n: 12, color: BLEU, label: "Martin" },
             { n: 15, color: ORANGE, label: "Diallo" },
@@ -625,16 +625,17 @@ export const exercicesFractionNombre5e: FicheExercicesData = {
         {
           titre: "Les fractions de l'heure",
           enonce:
-            "Une heure compte $60$ minutes.\na) Quelle fraction de l'heure représentent $20$ minutes ? Simplifie-la.\nb) Même question pour $45$ minutes.\nc) Un film dure $90$ minutes. Écris sa durée en heures sous forme de fraction simplifiée, puis en écriture décimale.\nd) Léna affirme : « $1{,}3$ h, c'est $1$ h $30$ min. » A-t-elle raison ?",
+            "Une heure compte $60$ minutes.\na) Quelle fraction de l'heure représentent $20$ minutes ?\nb) Simplifie cette fraction.\nc) Quelle fraction simplifiée de l'heure représentent $45$ minutes ?\nd) Un film dure $90$ minutes. Écris sa durée en heures sous forme de fraction simplifiée.\ne) Écris cette durée en écriture décimale.\nf) Léna affirme : « $1{,}3$ h, c'est $1$ h $30$ min. » A-t-elle raison ?",
           reponses: [
-            { question: "a)", attendu: ["1/3"], exact: true },
-            { question: "b)", attendu: ["3/4"], exact: true },
-            { question: "c) frac.", attendu: ["3/2"], exact: true },
-            { question: "c) déc.", attendu: ["1,5"], exact: true },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: ["20/60"], exact: true },
+            { question: "b)", attendu: ["1/3"], exact: true },
+            { question: "c)", attendu: ["3/4"], exact: true },
+            { question: "d)", attendu: ["3/2"], exact: true },
+            { question: "e)", attendu: ["1,5"], exact: true },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $20$ minutes sur $60$ : $\\dfrac{20}{60}$. Je divise par $20$ : $\\dfrac{20}{60} = \\dfrac{1}{3}$. Vingt minutes, c'est un tiers d'heure.\nb) $\\dfrac{45}{60}$. Je divise par $15$ : $\\dfrac{45}{60} = \\dfrac{3}{4}$. Trois quarts d'heure, comme sur le cadran.\nc) $\\dfrac{90}{60}$. Je divise par $30$ : $\\dfrac{90}{60} = \\dfrac{3}{2}$. Et $3 \\div 2 = 1{,}5$ : le film dure $1{,}5$ h.\nd) Non. $1{,}3$ h, c'est $1$ h et $3$ dixièmes d'heure. Un dixième d'heure, c'est $60 \\div 10 = 6$ minutes, donc trois dixièmes font $18$ minutes : $1{,}3$ h, c'est $1$ h $18$ min. Et $1$ h $30$ min, c'est $1{,}5$ h, la durée du film.\n⛔ Le piège : lire les chiffres après la virgule comme des minutes. Une heure a $60$ minutes, pas $100$.\nRéponse : a) $\\dfrac{1}{3}$ ; b) $\\dfrac{3}{4}$ ; c) $\\dfrac{3}{2}$ h, soit $1{,}5$ h ; d) non, $1{,}3$ h, c'est $1$ h $18$ min.",
+            "a) $20$ minutes sur $60$ : $\\dfrac{20}{60}$.\nb) Je divise par $20$ : $\\dfrac{20}{60} = \\dfrac{1}{3}$. Vingt minutes, c'est un tiers d'heure.\nc) $\\dfrac{45}{60}$. Je divise par $15$ : $\\dfrac{45}{60} = \\dfrac{3}{4}$. Trois quarts d'heure, comme sur le cadran.\nd) $\\dfrac{90}{60}$. Je divise par $30$ : $\\dfrac{90}{60} = \\dfrac{3}{2}$.\ne) $3 \\div 2 = 1{,}5$ : le film dure $1{,}5$ h.\nf) Non. $1{,}3$ h, c'est $1$ h et $3$ dixièmes d'heure. Un dixième d'heure, c'est $60 \\div 10 = 6$ minutes, donc trois dixièmes font $18$ minutes : $1{,}3$ h, c'est $1$ h $18$ min. Et $1$ h $30$ min, c'est $1{,}5$ h, la durée du film.\n⛔ Le piège : lire les chiffres après la virgule comme des minutes. Une heure a $60$ minutes, pas $100$.\nRéponse : a) $\\dfrac{20}{60}$ ; b) $\\dfrac{1}{3}$ ; c) $\\dfrac{3}{4}$ ; d) $\\dfrac{3}{2}$ h ; e) $1{,}5$ h ; f) non, $1{,}3$ h, c'est $1$ h $18$ min.",
           schema: disque(9, 12, "45 min = 3/4 h"),
           micros: ["fraction_simplifier", "fraction_rationnel", "fraction_egale"],
         },

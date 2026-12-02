@@ -444,64 +444,64 @@ export const exercicesDistanceSegment6e: FicheExercicesData = {
         {
           titre: "Le raccourci du parc",
           enonce:
-            "Pour traverser un parc, Inès longe deux allées : $400$ m, puis $300$ m. Le coin est $C$.\nUn raccourci va tout droit de l'entrée $E$ à la sortie $S$.\na) Le raccourci est-il plus court que $700$ m ? Pourquoi ?\nb) Peut-il mesurer $90$ m ?\nc) Sur le plan, on mesure $500$ m. Combien de mètres Inès gagne-t-elle ?",
+            "Pour traverser un parc, Inès longe deux allées : $400$ m, puis $300$ m. Le coin est $C$.\nUn raccourci va tout droit de l'entrée $E$ à la sortie $S$.\na) Le raccourci est-il plus court que $700$ m ?\nb) Explique ta réponse au a).\nc) Le raccourci peut-il mesurer $90$ m ?\nd) Sur le plan, on mesure $500$ m. Combien de mètres Inès gagne-t-elle ?",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "200", unite: "m" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "200", unite: "m" },
           ],
           figure: geo({ segs: [{ de: [0, 0], vers: [400, 0], couleur: VERT }, { de: [400, 0], vers: [400, 300], couleur: VERT }, { de: [0, 0], vers: [400, 300], couleur: ORANGE, pointilles: true }], points: [{ en: [0, 0], nom: "E", vers: "gauche" }, { en: [400, 0], nom: "C", vers: "droite" }, { en: [400, 300], nom: "S", vers: "droite" }], cotes: [{ de: [0, 0], vers: [400, 0], t: "400 m", cote: -1 }, { de: [400, 0], vers: [400, 300], t: "300 m", cote: -1 }] }),
           correction:
-            "a) Oui. Le trajet par $C$ mesure $400 + 300 = 700$ m.\nLe raccourci est le segment $[ES]$ : c'est le chemin le plus court.\n$C$ n'est pas sur $[ES]$. Donc $ES$ est plus petit que $700$ m.\nb) Non. Je regarde un autre chemin : de $E$ à $C$ en passant par $S$.\nIl est plus long que le segment $[EC]$ : $ES + 300$ est plus grand que $400$.\nAvec $90$ m, on aurait $90 + 300 = 390$ m. C'est moins que $400$ m : impossible.\nc) $700 - 500 = 200$ m gagnés.\n⛔ Le piège au b) : croire qu'un raccourci peut être aussi court qu'on veut.\nIl mesure au moins $400 - 300 = 100$ m.\nRéponse : a) oui, moins de $700$ m ; b) non ; c) $200$ m.",
+            "a) Oui.\nb) Le trajet par $C$ mesure $400 + 300 = 700$ m.\nLe raccourci est le segment $[ES]$ : c'est le chemin le plus court.\n$C$ n'est pas sur $[ES]$. Donc $ES$ est plus petit que $700$ m.\nc) Non. Je regarde un autre chemin : de $E$ à $C$ en passant par $S$.\nIl est plus long que le segment $[EC]$ : $ES + 300$ est plus grand que $400$.\nAvec $90$ m, on aurait $90 + 300 = 390$ m. C'est moins que $400$ m : impossible.\nd) $700 - 500 = 200$ m gagnés.\n⛔ Le piège au c) : croire qu'un raccourci peut être aussi court qu'on veut.\nIl mesure au moins $400 - 300 = 100$ m.\nRéponse : a) oui, moins de $700$ m ; b) la ligne droite est le chemin le plus court ; c) non ; d) $200$ m.",
           micros: ["distance_inegalite", "distance_defi"],
         },
         {
           titre: "La ligne de tram",
           enonce:
-            "Trois stations de tram : $S_1$, $S_2$ et $S_3$.\n$S_1S_2 = 1{,}8$ km, $S_2S_3 = 2{,}7$ km et $S_1S_3 = 4{,}5$ km.\na) Les trois stations sont-elles alignées ? Justifie.\nb) On construit la station $S_4$ au milieu de $[S_1S_3]$. Calcule $S_1S_4$.\nc) Calcule la distance $S_2S_4$, en km puis en m.",
+            "Trois stations de tram : $S_1$, $S_2$ et $S_3$.\n$S_1S_2 = 1{,}8$ km, $S_2S_3 = 2{,}7$ km et $S_1S_3 = 4{,}5$ km.\na) Les trois stations sont-elles alignées ?\nb) Justifie ta réponse au a).\nc) On construit la station $S_4$ au milieu de $[S_1S_3]$. Calcule $S_1S_4$.\nd) Calcule la distance $S_2S_4$ en km.\ne) Écris cette distance en m.",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "2,25" },
-            { question: "c) km", attendu: "0,45", unite: "km" },
-            { question: "c) m", attendu: "450", unite: "m" },
+            { question: "c)", attendu: "2,25" },
+            { question: "d)", attendu: "0,45", unite: "km" },
+            { question: "e)", attendu: "450", unite: "m" },
           ],
           figure: geo({ segs: [{ de: [0, 0], vers: [4.5, 0], couleur: GRIS }], points: [{ en: [0, 0], nom: "S1" }, { en: [1.8, 0], nom: "S2" }, { en: [4.5, 0], nom: "S3" }], cotes: [{ de: [0, 0], vers: [1.8, 0], t: "1,8 km", cote: -1 }, { de: [1.8, 0], vers: [4.5, 0], t: "2,7 km", cote: -1 }] }),
           correction:
-            "a) $1{,}8 + 2{,}7 = 4{,}5$ km. C'est exactement $S_1S_3$.\nDonc $S_2$ est sur le segment $[S_1S_3]$ : les trois stations sont alignées.\nb) $S_1S_4 = 4{,}5 \\div 2 = 2{,}25$ km.\nc) Sur le segment, l'ordre est $S_1$, $S_2$, $S_4$, $S_3$.\n$S_2S_4 = 2{,}25 - 1{,}8 = 0{,}45$ km, soit $450$ m.\n⛔ Le piège au c) : ajouter au lieu de soustraire. $S_2$ et $S_4$ sont sur la même ligne, du même côté.\nRéponse : a) oui ; b) $2{,}25$ km ; c) $0{,}45$ km, soit $450$ m.",
+            "a) Oui.\nb) $1{,}8 + 2{,}7 = 4{,}5$ km. C'est exactement $S_1S_3$.\nDonc $S_2$ est sur le segment $[S_1S_3]$ : les trois stations sont alignées.\nc) $S_1S_4 = 4{,}5 \\div 2 = 2{,}25$ km.\nd) Sur le segment, l'ordre est $S_1$, $S_2$, $S_4$, $S_3$.\n$S_2S_4 = 2{,}25 - 1{,}8 = 0{,}45$ km.\ne) $1$ km $= 1\\,000$ m, donc $0{,}45$ km $= 450$ m.\n⛔ Le piège au d) : ajouter au lieu de soustraire. $S_2$ et $S_4$ sont sur la même ligne, du même côté.\nRéponse : a) oui ; b) $S_1S_2 + S_2S_3 = S_1S_3$ ; c) $2{,}25$ km ; d) $0{,}45$ km ; e) $450$ m.",
           schema: ecranSeulement(geo({ segs: [{ de: [0, 0], vers: [4.5, 0], couleur: GRIS }], points: [{ en: [0, 0], nom: "S1" }, { en: [1.8, 0], nom: "S2" }, { en: [2.25, 0], nom: "S4", couleur: ORANGE, vers: "bas" }, { en: [4.5, 0], nom: "S3" }], codes: [{ de: [0, 0], vers: [2.25, 0], n: 1 }, { de: [2.25, 0], vers: [4.5, 0], n: 1 }] })),
           micros: ["distance_inegalite", "distance_milieu", "distance_defi"],
         },
         {
           titre: "Le ruban plié",
           enonce:
-            "Un ruban mesure $1{,}2$ m, soit $120$ cm.\nOn le plie en deux, puis encore en deux. On le déplie : les plis font des marques.\na) Combien y a-t-il de marques ? Où sont-elles, depuis le bout gauche ?\nb) Combien mesure chaque morceau ?\nc) Si on plie encore une fois en deux, combien de morceaux obtient-on ? De quelle longueur ?",
+            "Un ruban mesure $1{,}2$ m, soit $120$ cm.\nOn le plie en deux, puis encore en deux. On le déplie : les plis font des marques.\na) Combien y a-t-il de marques ?\nb) Où sont les marques, depuis le bout gauche ?\nc) Combien mesure chaque morceau ?\nd) Si on plie encore une fois en deux, combien de morceaux obtient-on ?\ne) Après ce troisième pli, combien mesure chaque morceau ?",
           reponses: [
-            { question: "a) nb", attendu: "3" },
-            { question: "a) où", attendu: "30 ; 60 ; 90" },
-            { question: "b)", attendu: "30" },
-            { question: "c) nb", attendu: "8" },
-            { question: "c) long.", attendu: "15" },
+            { question: "a)", attendu: "3" },
+            { question: "b)", attendu: "30 ; 60 ; 90" },
+            { question: "c)", attendu: "30" },
+            { question: "d)", attendu: "8" },
+            { question: "e)", attendu: "15" },
           ],
           figure: geo({ segs: [{ de: [0, 0], vers: [120, 0], couleur: VIOLET }], points: [{ en: [0, 0], nom: "G" }, { en: [120, 0], nom: "D" }], cotes: [{ de: [0, 0], vers: [120, 0], t: "120 cm", cote: -1 }] }),
           correction:
-            "Le premier pli est au milieu : à $120 \\div 2 = 60$ cm.\nLe deuxième pli coupe chaque moitié en son milieu : à $30$ cm et à $90$ cm.\na) $3$ marques : à $30$ cm, $60$ cm et $90$ cm.\nb) $4$ morceaux égaux : $120 \\div 4 = 30$ cm chacun.\nc) Encore un pli : $8$ morceaux de $120 \\div 8 = 15$ cm.\n⛔ Le piège au a) : compter $4$ marques pour $4$ morceaux. Entre $4$ morceaux, il n'y a que $3$ plis.\nRéponse : a) $3$ marques, à $30$, $60$ et $90$ cm ; b) $30$ cm ; c) $8$ morceaux de $15$ cm.",
+            "Le premier pli est au milieu : à $120 \\div 2 = 60$ cm.\nLe deuxième pli coupe chaque moitié en son milieu : à $30$ cm et à $90$ cm.\na) $3$ marques.\nb) À $30$ cm, $60$ cm et $90$ cm.\nc) $4$ morceaux égaux : $120 \\div 4 = 30$ cm chacun.\nd) Encore un pli : $8$ morceaux.\ne) $120 \\div 8 = 15$ cm chacun.\n⛔ Le piège au a) : compter $4$ marques pour $4$ morceaux. Entre $4$ morceaux, il n'y a que $3$ plis.\nRéponse : a) $3$ marques ; b) à $30$, $60$ et $90$ cm ; c) $30$ cm ; d) $8$ morceaux ; e) $15$ cm.",
           schema: ecranSeulement(geo({ segs: [{ de: [0, 0], vers: [120, 0], couleur: VIOLET }], points: [{ en: [0, 0], nom: "G" }, { en: [30, 0], nom: "30", couleur: ORANGE }, { en: [60, 0], nom: "60", couleur: ORANGE }, { en: [90, 0], nom: "90", couleur: ORANGE }, { en: [120, 0], nom: "D" }], codes: [{ de: [0, 0], vers: [30, 0], n: 1 }, { de: [30, 0], vers: [60, 0], n: 1 }, { de: [60, 0], vers: [90, 0], n: 1 }, { de: [90, 0], vers: [120, 0], n: 1 }] })),
           micros: ["distance_milieu", "distance_defi"],
         },
         {
           titre: "La carte au trésor",
           enonce:
-            "Sur une carte, $1$ cm représente $20$ m.\nLe puits $P$ et l'arbre $A$ sont à $7$ cm l'un de l'autre. Le trésor $T$ est au milieu de $[PA]$.\na) Calcule $PT$ sur la carte, puis en vrai.\nb) Le rocher $R$ est à $2$ cm de $P$ et à $5$ cm de $A$. Est-il sur le segment $[PA]$ ?\nc) Calcule la distance $RT$ sur la carte, puis en vrai.",
+            "Sur une carte, $1$ cm représente $20$ m.\nLe puits $P$ et l'arbre $A$ sont à $7$ cm l'un de l'autre. Le trésor $T$ est au milieu de $[PA]$.\na) Calcule $PT$ sur la carte.\nb) Calcule la vraie distance $PT$, sur le terrain.\nc) Le rocher $R$ est à $2$ cm de $P$ et à $5$ cm de $A$. Est-il sur le segment $[PA]$ ?\nd) Calcule la distance $RT$ sur la carte.\ne) Calcule la vraie distance $RT$, sur le terrain.",
           reponses: [
-            { question: "a) carte", attendu: "3,5" },
-            { question: "a) vrai", attendu: "70" },
-            { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c) carte", attendu: "1,5" },
-            { question: "c) vrai", attendu: "30" },
+            { question: "a)", attendu: "3,5" },
+            { question: "b)", attendu: "70" },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "1,5" },
+            { question: "e)", attendu: "30" },
           ],
           figure: geo({ segs: [{ de: [0, 0], vers: [7, 0], couleur: GRIS, pointilles: true }], points: [{ en: [0, 0], nom: "P" }, { en: [2, 0], nom: "R" }, { en: [7, 0], nom: "A" }], cotes: [{ de: [0, 0], vers: [7, 0], t: "7 cm", cote: -1 }] }),
           correction:
-            "a) $PT = 7 \\div 2 = 3{,}5$ cm sur la carte.\nEn vrai : $3{,}5 \\times 20 = 70$ m.\nb) $PR + RA = 2 + 5 = 7$ cm. C'est exactement $PA$.\nDonc $R$ est sur le segment $[PA]$.\nc) Sur le segment, l'ordre est $P$, $R$, $T$, $A$.\n$RT = PT - PR = 3{,}5 - 2 = 1{,}5$ cm sur la carte.\nEn vrai : $1{,}5 \\times 20 = 30$ m.\n⛔ Le piège : oublier l'échelle. Sur la carte, ce sont des cm. Sur le terrain, des mètres.\nRéponse : a) $3{,}5$ cm, soit $70$ m ; b) oui ; c) $1{,}5$ cm, soit $30$ m.",
+            "a) $PT = 7 \\div 2 = 3{,}5$ cm sur la carte.\nb) En vrai : $3{,}5 \\times 20 = 70$ m.\nc) $PR + RA = 2 + 5 = 7$ cm. C'est exactement $PA$.\nDonc $R$ est sur le segment $[PA]$.\nd) Sur le segment, l'ordre est $P$, $R$, $T$, $A$.\n$RT = PT - PR = 3{,}5 - 2 = 1{,}5$ cm sur la carte.\ne) En vrai : $1{,}5 \\times 20 = 30$ m.\n⛔ Le piège : oublier l'échelle. Sur la carte, ce sont des cm. Sur le terrain, des mètres.\nRéponse : a) $3{,}5$ cm ; b) $70$ m ; c) oui ; d) $1{,}5$ cm ; e) $30$ m.",
           schema: ecranSeulement(geo({ segs: [{ de: [0, 0], vers: [7, 0], couleur: GRIS, pointilles: true }], points: [{ en: [0, 0], nom: "P" }, { en: [2, 0], nom: "R" }, { en: [3.5, 0], nom: "T", couleur: ORANGE }, { en: [7, 0], nom: "A" }], codes: [{ de: [0, 0], vers: [3.5, 0], n: 1 }, { de: [3.5, 0], vers: [7, 0], n: 1 }], cotes: [{ de: [0, 0], vers: [2, 0], t: "2 cm", cote: -1 }, { de: [3.5, 0], vers: [7, 0], t: "3,5 cm", cote: -1 }] })),
           micros: ["distance_definition", "distance_milieu", "distance_inegalite", "distance_defi"],
         },

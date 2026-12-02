@@ -144,13 +144,13 @@ export const exercicesAutoEquationsStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une technicienne surveille une cuve d'irrigation de $900$ litres qui perd $30$ litres par heure (modèle). La cuve doit garder au moins $300$ litres.\na) Écris le contenu de la cuve au bout de $x$ heures.\nb) Écris l'inéquation « la cuve garde au moins $300$ litres », puis résous-la. Écris le résultat sous la forme $x \\leqslant \\dots$ ou $x \\geqslant \\dots$",
+            "Une technicienne surveille une cuve d'irrigation de $900$ litres qui perd $30$ litres par heure (modèle). La cuve doit garder au moins $300$ litres.\na) Écris le contenu de la cuve au bout de $x$ heures.\nb) Écris l'inéquation « la cuve garde au moins $300$ litres ».\nc) Résous cette inéquation. Écris le résultat sous la forme $x \\leqslant \\dots$ ou $x \\geqslant \\dots$",
           reponses: [
             { question: "a)", attendu: "900 - 30x" },
-            { question: "b)", attendu: inferieurOuEgal("20") },
+            { question: "c)", attendu: inferieurOuEgal("20") },
           ],
           correction:
-            "a) On part de $900$ et on retire $30$ par heure : $900 - 30x$.\nb) L'inéquation est $900 - 30x \\geqslant 300$.\nOn enlève $900$ des deux côtés : $-30x \\geqslant -600$.\nOn divise par $-30$, un nombre négatif : le sens se retourne, $x \\leqslant 20$.\nLa cuve tient au plus $20$ heures.\n⛔ Le piège au b) : garder le sens et écrire $x \\geqslant 20$. Cela voudrait dire que la cuve est assez pleine seulement après $20$ heures, ce qui n'a pas de sens.\nRéponse : a) $900 - 30x$ ; b) $x \\leqslant 20$.",
+            "a) On part de $900$ et on retire $30$ par heure : $900 - 30x$.\nb) L'inéquation est $900 - 30x \\geqslant 300$.\nc) On enlève $900$ des deux côtés : $-30x \\geqslant -600$.\nOn divise par $-30$, un nombre négatif : le sens se retourne, $x \\leqslant 20$.\nLa cuve tient au plus $20$ heures.\n⛔ Le piège au c) : garder le sens et écrire $x \\geqslant 20$. Cela voudrait dire que la cuve est assez pleine seulement après $20$ heures, ce qui n'a pas de sens.\nRéponse : a) $900 - 30x$ ; b) $900 - 30x \\geqslant 300$ ; c) $x \\leqslant 20$.",
           micros: ["auto_alg_inequation"],
         },
         {
@@ -238,7 +238,7 @@ export const exercicesAutoEquationsStmg: FicheExercicesData = {
         {
           titre: "Le contrat d'électricité",
           enonce:
-            "Un conseiller en énergie compare deux contrats annuels (modèle), donnés dans le tableau.\na) Écris le coût du contrat A pour $x$ kWh.\nb) Pour combien de kWh les deux contrats coûtent-ils la même chose ?\nc) Écris l'inéquation « A coûte moins que B ou autant », puis résous-la. Écris le résultat sous la forme $x \\leqslant \\dots$ ou $x \\geqslant \\dots$\nd) Un foyer consomme $3\\,000$ kWh. Quel contrat doit-il choisir ? Écris A ou B.",
+            "Un conseiller en énergie compare deux contrats annuels (modèle), donnés dans le tableau.\na) Écris le coût du contrat A pour $x$ kWh.\nb) Pour combien de kWh les deux contrats coûtent-ils la même chose ?\nc) Écris l'inéquation « A coûte moins que B ou autant ».\nd) Résous cette inéquation. Écris le résultat sous la forme $x \\leqslant \\dots$ ou $x \\geqslant \\dots$\ne) Un foyer consomme $3\\,000$ kWh. Quel contrat doit-il choisir ? Écris A ou B.",
           figure: grille(["Contrat", "Abonnement", "Par kWh"], [
             ["A", "120 €", "0,20 €"],
             ["B", "180 €", "0,15 €"],
@@ -246,11 +246,11 @@ export const exercicesAutoEquationsStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "120 + 0,2x" },
             { question: "b)", attendu: "1 200 kWh" },
-            { question: "c)", attendu: inferieurOuEgal("1200") },
-            { question: "d)", attendu: ["B", "contrat B", "le contrat B"] },
+            { question: "d)", attendu: inferieurOuEgal("1200") },
+            { question: "e)", attendu: ["B", "contrat B", "le contrat B"] },
           ],
           correction:
-            "a) Abonnement + prix du kWh × nombre de kWh : $120 + 0{,}2x$.\nb) $120 + 0{,}20x = 180 + 0{,}15x$ donne $0{,}05x = 60$, donc $x = 60 \\div 0{,}05 = 1\\,200$.\nc) L'inéquation est $120 + 0{,}20x \\leqslant 180 + 0{,}15x$. Le même calcul donne $0{,}05x \\leqslant 60$. On divise par $0{,}05$, un nombre positif : $x \\leqslant 1\\,200$.\nd) $3\\,000$ dépasse $1\\,200$ : le contrat B est le moins cher.\nVérification : A coûte $120 + 0{,}2 \\times 3\\,000 = 720$ € et B coûte $180 + 0{,}15 \\times 3\\,000 = 630$ €. ✔\n⛔ Le piège au d) : choisir A parce que son abonnement est plus bas. Au-delà de $1\\,200$ kWh, c'est le prix du kWh qui décide.\nRéponse : a) $120 + 0{,}2x$ ; b) 1 200 kWh ; c) $x \\leqslant 1\\,200$ ; d) B.",
+            "a) Abonnement + prix du kWh × nombre de kWh : $120 + 0{,}2x$.\nb) $120 + 0{,}20x = 180 + 0{,}15x$ donne $0{,}05x = 60$, donc $x = 60 \\div 0{,}05 = 1\\,200$.\nc) L'inéquation est $120 + 0{,}20x \\leqslant 180 + 0{,}15x$.\nd) Le même calcul donne $0{,}05x \\leqslant 60$. On divise par $0{,}05$, un nombre positif : $x \\leqslant 1\\,200$.\ne) $3\\,000$ dépasse $1\\,200$ : le contrat B est le moins cher.\nVérification : A coûte $120 + 0{,}2 \\times 3\\,000 = 720$ € et B coûte $180 + 0{,}15 \\times 3\\,000 = 630$ €. ✔\n⛔ Le piège au e) : choisir A parce que son abonnement est plus bas. Au-delà de $1\\,200$ kWh, c'est le prix du kWh qui décide.\nRéponse : a) $120 + 0{,}2x$ ; b) 1 200 kWh ; c) $120 + 0{,}20x \\leqslant 180 + 0{,}15x$ ; d) $x \\leqslant 1\\,200$ ; e) B.",
           micros: ["auto_alg_equation_premier_degre", "auto_alg_inequation"],
         },
         {

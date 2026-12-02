@@ -407,16 +407,16 @@ export const exercicesEchelles4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un lac mesure $1$ km de long. On le cherche sur trois cartes : au $\\dfrac{1}{10\\,000}$, au $\\dfrac{1}{40\\,000}$ et au $\\dfrac{1}{200\\,000}$.\na) Quelle longueur, en cm, le lac a-t-il sur chaque carte ?\nb) Sur quelle carte paraît-il le plus grand ? Laquelle montre le plus de détails ?",
+            "Un lac mesure $1$ km de long. On le cherche sur trois cartes : au $\\dfrac{1}{10\\,000}$, au $\\dfrac{1}{40\\,000}$ et au $\\dfrac{1}{200\\,000}$.\na) Quelle longueur, en cm, le lac a-t-il sur chaque carte ?\nb) Sur quelle carte le lac paraît-il le plus grand ?\nc) Quelle carte montre le plus de détails ?",
           reponses: [
             { question: "a) 10k", attendu: "10", unite: "cm" },
             { question: "a) 40k", attendu: "2,5", unite: "cm" },
             { question: "a) 200k", attendu: "0,5", unite: "cm" },
-            { question: "b) grand", attendu: "1/10000" },
-            { question: "b) détail", attendu: "1/10000" },
+            { question: "b)", attendu: "1/10000" },
+            { question: "c)", attendu: "1/10000" },
           ],
           correction:
-            "a) Je convertis d'abord : $1$ km $= 100\\,000$ cm. Puis je vais vers la carte, donc je divise.\nAu $\\dfrac{1}{10\\,000}$ : $100\\,000 \\div 10\\,000 = 10$ cm.\nAu $\\dfrac{1}{40\\,000}$ : $100\\,000 \\div 40\\,000 = 2{,}5$ cm.\nAu $\\dfrac{1}{200\\,000}$ : $100\\,000 \\div 200\\,000 = 0{,}5$ cm.\nb) Le lac paraît le plus grand au $\\dfrac{1}{10\\,000}$ : la carte au PLUS PETIT dénominateur est celle qui montre le plus de détails.\n⛔ Le piège : croire qu'un grand nombre fait une grande carte. Plus le dénominateur est grand, plus la réalité a été réduite : au $\\dfrac{1}{200\\,000}$, le lac ne fait qu'un demi-centimètre.\nRéponse : $10$ cm, $2{,}5$ cm et $0{,}5$ cm ; la carte au $\\dfrac{1}{10\\,000}$ est la plus détaillée.",
+            "a) Je convertis d'abord : $1$ km $= 100\\,000$ cm. Puis je vais vers la carte, donc je divise.\nAu $\\dfrac{1}{10\\,000}$ : $100\\,000 \\div 10\\,000 = 10$ cm.\nAu $\\dfrac{1}{40\\,000}$ : $100\\,000 \\div 40\\,000 = 2{,}5$ cm.\nAu $\\dfrac{1}{200\\,000}$ : $100\\,000 \\div 200\\,000 = 0{,}5$ cm.\nb) Le lac paraît le plus grand au $\\dfrac{1}{10\\,000}$.\nc) La carte au PLUS PETIT dénominateur est celle qui montre le plus de détails.\n⛔ Le piège : croire qu'un grand nombre fait une grande carte. Plus le dénominateur est grand, plus la réalité a été réduite : au $\\dfrac{1}{200\\,000}$, le lac ne fait qu'un demi-centimètre.\nRéponse : a) $10$ cm, $2{,}5$ cm et $0{,}5$ cm ; b) le lac paraît le plus grand au $\\dfrac{1}{10\\,000}$ ; c) cette carte est aussi la plus détaillée.",
           schema: barres([{ label: "au 1/10 000 : 10 cm", cm: 10 }, { label: "au 1/40 000 : 2,5 cm", cm: 2.5 }, { label: "au 1/200 000 : 0,5 cm", cm: 0.5 }]),
           micros: ["echelle_comprendre", "echelle_distance_plan"],
         },
@@ -452,13 +452,13 @@ export const exercicesEchelles4e: FicheExercicesData = {
           micros: ["agrandissement_rapport"],
         },
         {
-          enonce: "Un triangle rectangle a des côtés de $12$ cm, $16$ cm et $20$ cm. On le réduit avec le rapport $\\dfrac{3}{4}$.\na) Calculer les longueurs des côtés du triangle réduit.\nb) Le triangle réduit est-il encore rectangle ? Pourquoi ?",
+          enonce: "Un triangle rectangle a des côtés de $12$ cm, $16$ cm et $20$ cm. On le réduit avec le rapport $\\dfrac{3}{4}$.\na) Calculer les longueurs des côtés du triangle réduit.\nb) Le triangle réduit est-il encore rectangle ?\nc) Justifier la réponse au b).",
           reponses: [
             { question: "a)", attendu: "9 ; 12 ; 15" },
             { question: "b)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Réduire avec le rapport $\\dfrac{3}{4}$, c'est multiplier chaque longueur par $\\dfrac{3}{4} = 0{,}75$.\n$12 \\times 0{,}75 = 9$ cm ; $16 \\times 0{,}75 = 12$ cm ; $20 \\times 0{,}75 = 15$ cm.\nb) Oui : une réduction change les longueurs, mais JAMAIS les angles. L'angle droit reste droit.\n⭐ Contrôle avec Pythagore : $9^2 + 12^2 = 81 + 144 = 225 = 15^2$.\n⛔ Le piège : enlever $3$ ou $4$ cm à chaque côté. Un rapport se MULTIPLIE : on n'enlève pas la même longueur partout, on garde les mêmes proportions.\nRéponse : $9$ cm, $12$ cm et $15$ cm ; le triangle réduit est rectangle, comme le modèle.",
+            "a) Réduire avec le rapport $\\dfrac{3}{4}$, c'est multiplier chaque longueur par $\\dfrac{3}{4} = 0{,}75$.\n$12 \\times 0{,}75 = 9$ cm ; $16 \\times 0{,}75 = 12$ cm ; $20 \\times 0{,}75 = 15$ cm.\nb) Oui.\nc) Une réduction change les longueurs, mais JAMAIS les angles. L'angle droit reste droit.\n⭐ Contrôle avec Pythagore : $9^2 + 12^2 = 81 + 144 = 225 = 15^2$.\n⛔ Le piège : enlever $3$ ou $4$ cm à chaque côté. Un rapport se MULTIPLIE : on n'enlève pas la même longueur partout, on garde les mêmes proportions.\nRéponse : a) $9$ cm, $12$ cm et $15$ cm ; b) le triangle réduit est rectangle ; c) une réduction garde les angles du modèle.",
           schema: dessin([{ pts: [[0, 0], [16, 0], [0, 12]], cotes: ["16 cm", "20 cm", "12 cm"], nom: "modèle", droit: 0 }, { pts: [[34, 0], [46, 0], [34, 9]], cotes: ["12 cm", "15 cm", "9 cm"], nom: "× 3/4", fond: "orange", droit: 0 }]),
           micros: ["agrandissement_rapport"],
         },
@@ -538,14 +538,14 @@ export const exercicesEchelles4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une photo mesure $10$ cm sur $15$ cm. On veut l'agrandir en poster, sans la déformer : la largeur du poster doit être de $40$ cm.\na) Quel est le rapport d'agrandissement ?\nb) Quelle sera la longueur du poster ?\nc) Léo propose d'ajouter $30$ cm à chaque côté. Quelles dimensions obtient-il ? Pourquoi sa photo sera-t-elle déformée ?",
+            "Une photo mesure $10$ cm sur $15$ cm. On veut l'agrandir en poster, sans la déformer : la largeur du poster doit être de $40$ cm.\na) Quel est le rapport d'agrandissement ?\nb) Quelle sera la longueur du poster ?\nc) Léo propose d'ajouter $30$ cm à chaque côté. Quelles dimensions obtient-il ?\nd) Pourquoi la photo de Léo sera-t-elle déformée ?",
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: "60" },
             { question: "c)", attendu: "40 ; 45" },
           ],
           correction:
-            "a) Je divise la nouvelle largeur par l'ancienne : $k = 40 \\div 10 = 4$.\nb) Toutes les longueurs sont multipliées par $4$ : $15 \\times 4 = 60$ cm.\nc) Léo obtient $10 + 30 = 40$ cm sur $15 + 30 = 45$ cm. Mais $45 \\div 15 = 3$, alors que $40 \\div 10 = 4$ : les deux côtés n'ont pas été multipliés par le même nombre. La photo est étirée en largeur, les visages sont élargis.\n⭐ Le signe : chez Léo, le poster est presque carré ($40$ sur $45$), alors que la photo est nettement plus longue que large.\n⛔ Le piège : ajouter la même longueur partout. Un agrandissement MULTIPLIE toutes les longueurs par le même nombre ; ajouter garde les écarts, pas la forme.\nRéponse : $k = 4$ ; le poster mesure $40$ cm sur $60$ cm ; Léo obtiendrait $40$ cm sur $45$ cm, une image déformée.",
+            "a) Je divise la nouvelle largeur par l'ancienne : $k = 40 \\div 10 = 4$.\nb) Toutes les longueurs sont multipliées par $4$ : $15 \\times 4 = 60$ cm.\nc) Léo obtient $10 + 30 = 40$ cm sur $15 + 30 = 45$ cm.\nd) $45 \\div 15 = 3$, alors que $40 \\div 10 = 4$ : les deux côtés n'ont pas été multipliés par le même nombre. La photo est étirée en largeur, les visages sont élargis.\n⭐ Le signe : chez Léo, le poster est presque carré ($40$ sur $45$), alors que la photo est nettement plus longue que large.\n⛔ Le piège : ajouter la même longueur partout. Un agrandissement MULTIPLIE toutes les longueurs par le même nombre ; ajouter garde les écarts, pas la forme.\nRéponse : a) $k = 4$ ; b) le poster mesure $40$ cm sur $60$ cm ; c) Léo obtiendrait $40$ cm sur $45$ cm ; d) ses deux côtés ne sont pas multipliés par le même nombre : l'image est déformée.",
           schema: deux(
             dessin([{ pts: [[0, 0], [10, 0], [10, 15], [0, 15]], cotes: ["10 cm", "", "", "15 cm"], nom: "photo" }, { pts: [[16, 0], [56, 0], [56, 60], [16, 60]], cotes: ["40 cm", "60 cm"], nom: "poster × 4", fond: "vert" }]),
             dessin([{ pts: [[0, 0], [10, 0], [10, 15], [0, 15]], cotes: ["10 cm", "", "", "15 cm"], nom: "photo" }, { pts: [[16, 0], [56, 0], [56, 45], [16, 45]], cotes: ["40 cm", "45 cm"], nom: "Léo : + 30 cm", fond: "orange" }]),
@@ -580,44 +580,44 @@ export const exercicesEchelles4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un logo carré est imprimé sur un tee-shirt : son aire est de $36$ cm². Sur une casquette, on imprime une réduction du même logo, d'aire $4$ cm².\na) Par combien l'aire a-t-elle été divisée ?\nb) Par combien les longueurs ont-elles été divisées ? Quel est le rapport de réduction ?\nc) Quelle est la longueur du côté de chaque logo ?",
+            "Un logo carré est imprimé sur un tee-shirt : son aire est de $36$ cm². Sur une casquette, on imprime une réduction du même logo, d'aire $4$ cm².\na) Par combien l'aire a-t-elle été divisée ?\nb) Par combien les longueurs ont-elles été divisées ?\nc) Quel est le rapport de réduction ?\nd) Quelle est la longueur du côté de chaque logo ?",
           reponses: [
             { question: "a)", attendu: "9" },
-            { question: "b) div.", attendu: "3" },
-            { question: "b) k", attendu: "1/3" },
-            { question: "c)", attendu: "6 ; 2" },
+            { question: "b)", attendu: "3" },
+            { question: "c)", attendu: "1/3" },
+            { question: "d)", attendu: "6 ; 2" },
           ],
           correction:
-            "a) $36 \\div 4 = 9$ : l'aire a été divisée par $9$.\nb) Les aires se multiplient par $k^2$ : je cherche le nombre qui, multiplié par lui-même, donne $9$. C'est $3$, car $3 \\times 3 = 9$. Les longueurs ont été divisées par $3$ : le rapport de réduction est $k = \\dfrac{1}{3}$.\nc) Grand logo : $6 \\times 6 = 36$, son côté mesure $6$ cm. Petit logo : $2 \\times 2 = 4$, son côté mesure $2$ cm. Et $6 \\div 3 = 2$ : c'est cohérent.\n⛔ Le piège : dire « l'aire est divisée par $9$, donc le rapport est $\\dfrac{1}{9}$ ». Le côté mesurerait $6 \\div 9 \\approx 0{,}67$ cm, et l'aire $0{,}67 \\times 0{,}67 \\approx 0{,}45$ cm², pas $4$.\nRéponse : l'aire est divisée par $9$, les longueurs par $3$ ; $k = \\dfrac{1}{3}$ ; les côtés mesurent $6$ cm et $2$ cm.",
+            "a) $36 \\div 4 = 9$ : l'aire a été divisée par $9$.\nb) Les aires se multiplient par $k^2$ : je cherche le nombre qui, multiplié par lui-même, donne $9$. C'est $3$, car $3 \\times 3 = 9$. Les longueurs ont été divisées par $3$.\nc) Diviser les longueurs par $3$, c'est les multiplier par $\\dfrac{1}{3}$ : le rapport de réduction est $k = \\dfrac{1}{3}$.\nd) Grand logo : $6 \\times 6 = 36$, son côté mesure $6$ cm. Petit logo : $2 \\times 2 = 4$, son côté mesure $2$ cm. Et $6 \\div 3 = 2$ : c'est cohérent.\n⛔ Le piège : dire « l'aire est divisée par $9$, donc le rapport est $\\dfrac{1}{9}$ ». Le côté mesurerait $6 \\div 9 \\approx 0{,}67$ cm, et l'aire $0{,}67 \\times 0{,}67 \\approx 0{,}45$ cm², pas $4$.\nRéponse : a) l'aire est divisée par $9$ ; b) les longueurs par $3$ ; c) $k = \\dfrac{1}{3}$ ; d) les côtés mesurent $6$ cm et $2$ cm.",
           schema: dessin([{ pts: [[0, 0], [6, 0], [6, 6], [0, 6]], cotes: ["6 cm", "", "", "6 cm"], nom: "36 cm²", grille: [3, 3] }, { pts: [[8, 0], [10, 0], [10, 2], [8, 2]], cotes: ["2 cm", "2 cm"], nom: "4 cm²", fond: "orange" }]),
           micros: ["agrandissement_aire", "agrandissement_rapport"],
         },
         {
           enonce:
-            "Une pelouse rectangulaire mesure $8$ m sur $5$ m. Pour la semer, on compte $30$ g de graines par m². On l'agrandit en multipliant ses deux dimensions par $1{,}5$.\na) Quelles sont les nouvelles dimensions ?\nb) Calculer l'aire de l'ancienne et de la nouvelle pelouse. Par combien l'aire a-t-elle été multipliée ?\nc) Quelle masse de graines faut-il pour la nouvelle pelouse ?",
+            "Une pelouse rectangulaire mesure $8$ m sur $5$ m. Pour la semer, on compte $30$ g de graines par m². On l'agrandit en multipliant ses deux dimensions par $1{,}5$.\na) Quelles sont les nouvelles dimensions ?\nb) Calculer l'aire de l'ancienne et de la nouvelle pelouse.\nc) Par combien l'aire a-t-elle été multipliée ?\nd) Quelle masse de graines faut-il pour la nouvelle pelouse ?",
           reponses: [
             { question: "a)", attendu: "12 ; 7,5" },
-            { question: "b) aires", attendu: "40 ; 90" },
-            { question: "b) ×", attendu: "2,25" },
-            { question: "c)", attendu: ["2,7", "2700"] },
+            { question: "b)", attendu: "40 ; 90" },
+            { question: "c)", attendu: "2,25" },
+            { question: "d)", attendu: ["2,7", "2700"] },
           ],
           correction:
-            "a) $8 \\times 1{,}5 = 12$ m et $5 \\times 1{,}5 = 7{,}5$ m.\nb) Ancienne : $8 \\times 5 = 40$ m². Nouvelle : $12 \\times 7{,}5 = 90$ m². $90 \\div 40 = 2{,}25$ : l'aire est multipliée par $2{,}25$, c'est $1{,}5 \\times 1{,}5 = 1{,}5^2$.\nc) Les graines se comptent à l'AIRE : $90 \\times 30 = 2\\,700$ g, soit $2{,}7$ kg.\n⭐ Autre chemin : l'ancienne pelouse demandait $40 \\times 30 = 1\\,200$ g ; avec le facteur $k^2$, $1\\,200 \\times 2{,}25 = 2\\,700$ g.\n⛔ Le piège : multiplier les graines par $1{,}5$, comme les longueurs : $1\\,200 \\times 1{,}5 = 1\\,800$ g. Il manquerait $900$ g de graines : un tiers de la pelouse resterait nu.\nRéponse : $12$ m sur $7{,}5$ m ; $40$ m² puis $90$ m², soit $2{,}25$ fois plus ; il faut $2{,}7$ kg de graines.",
+            "a) $8 \\times 1{,}5 = 12$ m et $5 \\times 1{,}5 = 7{,}5$ m.\nb) Ancienne : $8 \\times 5 = 40$ m². Nouvelle : $12 \\times 7{,}5 = 90$ m².\nc) $90 \\div 40 = 2{,}25$ : l'aire est multipliée par $2{,}25$, c'est $1{,}5 \\times 1{,}5 = 1{,}5^2$.\nd) Les graines se comptent à l'AIRE : $90 \\times 30 = 2\\,700$ g, soit $2{,}7$ kg.\n⭐ Autre chemin : l'ancienne pelouse demandait $40 \\times 30 = 1\\,200$ g ; avec le facteur $k^2$, $1\\,200 \\times 2{,}25 = 2\\,700$ g.\n⛔ Le piège : multiplier les graines par $1{,}5$, comme les longueurs : $1\\,200 \\times 1{,}5 = 1\\,800$ g. Il manquerait $900$ g de graines : un tiers de la pelouse resterait nu.\nRéponse : $12$ m sur $7{,}5$ m ; $40$ m² puis $90$ m², soit $2{,}25$ fois plus ; il faut $2{,}7$ kg de graines.",
           schema: dessin([{ pts: [[0, 0], [8, 0], [8, 5], [0, 5]], cotes: ["8 m", "", "", "5 m"], nom: "40 m²" }, { pts: [[11, 0], [23, 0], [23, 7.5], [11, 7.5]], cotes: ["12 m", "7,5 m"], nom: "90 m²", fond: "vert" }]),
           micros: ["agrandissement_aire"],
         },
         {
           enonce:
-            "Un aquarium a la forme d'un pavé droit de $40$ cm de long, $25$ cm de large et $30$ cm de haut.\na) Calculer son volume en cm³, puis en litres.\nb) Le magasin vend un modèle agrandi avec le rapport $2$. Quelles sont ses dimensions et son volume, en litres ?\nc) Le vendeur dit : « deux fois plus grand, donc deux fois plus d'eau ». A-t-il raison ?",
+            "Un aquarium a la forme d'un pavé droit de $40$ cm de long, $25$ cm de large et $30$ cm de haut.\na) Calculer son volume en cm³.\nb) Convertir ce volume en litres.\nc) Le magasin vend un modèle agrandi avec le rapport $2$. Quelles sont ses dimensions ?\nd) Quel est le volume du modèle agrandi, en litres ?\ne) Le vendeur dit : « deux fois plus grand, donc deux fois plus d'eau ». A-t-il raison ?",
           reponses: [
-            { question: "a) cm³", attendu: "30000", unite: "cm³" },
-            { question: "a) L", attendu: "30", unite: "L" },
-            { question: "b) dim.", attendu: "80 ; 50 ; 60" },
-            { question: "b) L", attendu: "240", unite: "L" },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "30000", unite: "cm³" },
+            { question: "b)", attendu: "30", unite: "L" },
+            { question: "c)", attendu: "80 ; 50 ; 60" },
+            { question: "d)", attendu: "240", unite: "L" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $40 \\times 25 \\times 30 = 30\\,000$ cm³. Comme $1$ L $= 1\\,000$ cm³, cela fait $30$ L.\nb) Chaque dimension est multipliée par $2$ : $80$ cm, $50$ cm et $60$ cm. Volume : $80 \\times 50 \\times 60 = 240\\,000$ cm³, soit $240$ L.\nc) Non : $240 \\div 30 = 8$. Le grand aquarium contient $8$ fois plus d'eau, car $2 \\times 2 \\times 2 = 2^3 = 8$.\n⛔ Le piège : croire le vendeur et prévoir $60$ L. Il manquerait $180$ L d'eau ; et $240$ L d'eau pèsent environ $240$ kg, que le meuble doit porter.\nRéponse : $30$ L ; $80$ cm, $50$ cm et $60$ cm pour $240$ L ; le vendeur a tort, il y a $8$ fois plus d'eau.",
+            "a) $40 \\times 25 \\times 30 = 30\\,000$ cm³.\nb) Comme $1$ L $= 1\\,000$ cm³, cela fait $30$ L.\nc) Chaque dimension est multipliée par $2$ : $80$ cm, $50$ cm et $60$ cm.\nd) Volume : $80 \\times 50 \\times 60 = 240\\,000$ cm³, soit $240$ L.\ne) Non : $240 \\div 30 = 8$. Le grand aquarium contient $8$ fois plus d'eau, car $2 \\times 2 \\times 2 = 2^3 = 8$.\n⛔ Le piège : croire le vendeur et prévoir $60$ L. Il manquerait $180$ L d'eau ; et $240$ L d'eau pèsent environ $240$ kg, que le meuble doit porter.\nRéponse : $30$ L ; $80$ cm, $50$ cm et $60$ cm pour $240$ L ; le vendeur a tort, il y a $8$ fois plus d'eau.",
           schema: paves([{ dims: [40, 25, 30], cotes: ["40 cm", "25 cm", "30 cm"], nom: "30 L" }, { dims: [80, 50, 60], cotes: ["80 cm", "50 cm", "60 cm"], nom: "240 L", grille: 2 }]),
           micros: ["agrandissement_volume"],
         },
@@ -638,66 +638,66 @@ export const exercicesEchelles4e: FicheExercicesData = {
         {
           titre: "Le marathon au bout d'une ficelle",
           enonce:
-            "Un marathon mesure $42{,}195$ km. Un club veut reporter le tracé de la course, déplié, sur une ficelle, à l'échelle d'une carte.\na) Convertir $42{,}195$ km en cm.\nb) Quelle longueur de ficelle faut-il pour une carte au $\\dfrac{1}{25\\,000}$ ? au $\\dfrac{1}{50\\,000}$ ? au $\\dfrac{1}{100\\,000}$ ? Arrondir au cm.\nc) La ficelle doit tenir sur une table de $50$ cm. Quelle carte choisir ?\nd) À quelle échelle la ficelle mesurerait-elle exactement $1$ m ?",
+            "Un marathon mesure $42{,}195$ km. Un club veut reporter le tracé de la course, déplié, sur une ficelle, à l'échelle d'une carte.\na) Convertir $42{,}195$ km en cm.\nb) Quelle longueur de ficelle faut-il pour une carte au $\\dfrac{1}{25\\,000}$ ? Arrondir au cm.\nc) Quelle longueur de ficelle faut-il pour une carte au $\\dfrac{1}{50\\,000}$ ? Arrondir au cm.\nd) Quelle longueur de ficelle faut-il pour une carte au $\\dfrac{1}{100\\,000}$ ? Arrondir au cm.\ne) La ficelle doit tenir sur une table de $50$ cm. Quelle carte choisir ?\nf) À quelle échelle la ficelle mesurerait-elle exactement $1$ m ?",
           reponses: [
             { question: "a)", attendu: "4219500", unite: "cm" },
-            { question: "b) 25k", attendu: "169", tolerance: 0.5 },
-            { question: "b) 50k", attendu: "84", tolerance: 0.5 },
-            { question: "b) 100k", attendu: "42", tolerance: 0.5 },
-            { question: "c)", attendu: "1/100000" },
-            { question: "d)", attendu: "1/42195" },
+            { question: "b)", attendu: "169", tolerance: 0.5 },
+            { question: "c)", attendu: "84", tolerance: 0.5 },
+            { question: "d)", attendu: "42", tolerance: 0.5 },
+            { question: "e)", attendu: "1/100000" },
+            { question: "f)", attendu: "1/42195" },
           ],
           correction:
-            "a) $1$ km $= 100\\,000$ cm, donc $42{,}195 \\times 100\\,000 = 4\\,219\\,500$ cm.\nb) Vers la carte, je divise par le dénominateur.\nAu $\\dfrac{1}{25\\,000}$ : $4\\,219\\,500 \\div 25\\,000 = 168{,}78$, environ $169$ cm.\nAu $\\dfrac{1}{50\\,000}$ : $4\\,219\\,500 \\div 50\\,000 = 84{,}39$, environ $84$ cm.\nAu $\\dfrac{1}{100\\,000}$ : $4\\,219\\,500 \\div 100\\,000 = 42{,}195$, environ $42$ cm.\nc) Seule la carte au $\\dfrac{1}{100\\,000}$ donne une ficelle plus courte que $50$ cm. Doubler le dénominateur divise la longueur par deux.\nd) Je veux $100$ cm de ficelle : $4\\,219\\,500 \\div 100 = 42\\,195$. L'échelle serait $\\dfrac{1}{42\\,195}$.\n⛔ Le piège : choisir la carte au plus petit dénominateur « parce qu'elle est plus précise ». Elle l'est, mais son tracé fait $1{,}69$ m : il ne tient pas sur la table.\nRéponse : $4\\,219\\,500$ cm ; environ $169$ cm, $84$ cm et $42$ cm ; il faut la carte au $\\dfrac{1}{100\\,000}$ ; à l'échelle $\\dfrac{1}{42\\,195}$, la ficelle mesurerait $1$ m.",
+            "a) $1$ km $= 100\\,000$ cm, donc $42{,}195 \\times 100\\,000 = 4\\,219\\,500$ cm.\nb) Vers la carte, je divise par le dénominateur. Au $\\dfrac{1}{25\\,000}$ : $4\\,219\\,500 \\div 25\\,000 = 168{,}78$, environ $169$ cm.\nc) Au $\\dfrac{1}{50\\,000}$, je divise aussi : $4\\,219\\,500 \\div 50\\,000 = 84{,}39$, environ $84$ cm.\nd) Au $\\dfrac{1}{100\\,000}$ : $4\\,219\\,500 \\div 100\\,000 = 42{,}195$, environ $42$ cm.\ne) Seule la carte au $\\dfrac{1}{100\\,000}$ donne une ficelle plus courte que $50$ cm. Doubler le dénominateur divise la longueur par deux.\nf) Je veux $100$ cm de ficelle : $4\\,219\\,500 \\div 100 = 42\\,195$. L'échelle serait $\\dfrac{1}{42\\,195}$.\n⛔ Le piège : choisir la carte au plus petit dénominateur « parce qu'elle est plus précise ». Elle l'est, mais son tracé fait $1{,}69$ m : il ne tient pas sur la table.\nRéponse : a) $4\\,219\\,500$ cm ; b) environ $169$ cm ; c) environ $84$ cm ; d) environ $42$ cm ; e) il faut la carte au $\\dfrac{1}{100\\,000}$ ; f) à l'échelle $\\dfrac{1}{42\\,195}$, la ficelle mesurerait $1$ m.",
           schema: barres([{ label: "au 1/25 000 : 169 cm", cm: 168.78 }, { label: "au 1/50 000 : 84 cm", cm: 84.39 }, { label: "au 1/100 000 : 42 cm", cm: 42.195 }], { cm: 50, label: "table : 50 cm" }),
           micros: ["echelle_distance_plan", "echelle_comprendre", "echelle_defi"],
         },
         {
           titre: "Le bassin olympique et le petit bassin",
           enonce:
-            "Un bassin olympique mesure $50$ m de long, $25$ m de large et $2$ m de profondeur. Une piscine de quartier a un bassin de $25$ m sur $12{,}5$ m, profond de $1$ m.\na) Montrer que le petit bassin est une réduction du grand. Quel est le rapport $k$ ?\nb) Calculer l'aire de la surface de l'eau de chaque bassin. Retrouver le rapport des aires avec $k$.\nc) Calculer le volume d'eau de chaque bassin. Retrouver le rapport des volumes avec $k$.\nd) Une bâche couvre exactement le petit bassin. Combien de bâches identiques faut-il pour couvrir le grand ?",
+            "Un bassin olympique mesure $50$ m de long, $25$ m de large et $2$ m de profondeur. Une piscine de quartier a un bassin de $25$ m sur $12{,}5$ m, profond de $1$ m.\na) Montrer que le petit bassin est une réduction du grand.\nb) Quel est le rapport $k$ de cette réduction ?\nc) Calculer l'aire de la surface de l'eau de chaque bassin.\nd) Retrouver le rapport des aires avec $k$.\ne) Calculer le volume d'eau de chaque bassin.\nf) Retrouver le rapport des volumes avec $k$.\ng) Une bâche couvre exactement le petit bassin. Combien de bâches identiques faut-il pour couvrir le grand ?",
           reponses: [
-            { question: "a)", attendu: "0,5" },
-            { question: "b) aires", attendu: "1250 ; 312,5" },
-            { question: "b) rapp.", attendu: "0,25" },
-            { question: "c) vol.", attendu: "2500 ; 312,5" },
-            { question: "c) rapp.", attendu: "0,125" },
-            { question: "d)", attendu: "4" },
+            { question: "b)", attendu: "0,5" },
+            { question: "c)", attendu: "1250 ; 312,5" },
+            { question: "d)", attendu: "0,25" },
+            { question: "e)", attendu: "2500 ; 312,5" },
+            { question: "f)", attendu: "0,125" },
+            { question: "g)", attendu: "4" },
           ],
           correction:
-            "a) Je divise chaque dimension du petit bassin par celle du grand : $25 \\div 50 = 0{,}5$ ; $12{,}5 \\div 25 = 0{,}5$ ; $1 \\div 2 = 0{,}5$. Les trois rapports sont égaux : c'est une réduction de rapport $k = 0{,}5$, c'est-à-dire $\\dfrac{1}{2}$.\nb) Grand : $50 \\times 25 = 1\\,250$ m². Petit : $25 \\times 12{,}5 = 312{,}5$ m². $312{,}5 \\div 1\\,250 = 0{,}25$, et $k^2 = 0{,}5 \\times 0{,}5 = 0{,}25$ : l'aire est divisée par $4$.\nc) Grand : $50 \\times 25 \\times 2 = 2\\,500$ m³. Petit : $25 \\times 12{,}5 \\times 1 = 312{,}5$ m³. $312{,}5 \\div 2\\,500 = 0{,}125$, et $k^3 = 0{,}5 \\times 0{,}5 \\times 0{,}5 = 0{,}125$ : le volume est divisé par $8$.\nd) Une bâche couvre une AIRE : il en faut $4$ pour le grand bassin, comme le montre le dessin.\n⭐ En litres, avec $1$ m³ $= 1\\,000$ L : le grand bassin contient $2\\,500\\,000$ L, le petit $312\\,500$ L.\n⛔ Le piège : croire qu'un bassin « deux fois plus petit » contient deux fois moins d'eau. Deux fois moins long, moins large ET moins profond : huit fois moins d'eau.\nRéponse : $k = 0{,}5$ ; $1\\,250$ m² et $312{,}5$ m², rapport $0{,}25$ ; $2\\,500$ m³ et $312{,}5$ m³, rapport $0{,}125$ ; il faut $4$ bâches.",
+            "a) Je divise chaque dimension du petit bassin par celle du grand : $25 \\div 50 = 0{,}5$ ; $12{,}5 \\div 25 = 0{,}5$ ; $1 \\div 2 = 0{,}5$. Les trois rapports sont égaux : c'est une réduction.\nb) Son rapport est $k = 0{,}5$, c'est-à-dire $\\dfrac{1}{2}$.\nc) Grand : $50 \\times 25 = 1\\,250$ m². Petit : $25 \\times 12{,}5 = 312{,}5$ m².\nd) $312{,}5 \\div 1\\,250 = 0{,}25$, et $k^2 = 0{,}5 \\times 0{,}5 = 0{,}25$ : l'aire est divisée par $4$.\ne) Grand : $50 \\times 25 \\times 2 = 2\\,500$ m³. Petit : $25 \\times 12{,}5 \\times 1 = 312{,}5$ m³.\nf) $312{,}5 \\div 2\\,500 = 0{,}125$, et $k^3 = 0{,}5 \\times 0{,}5 \\times 0{,}5 = 0{,}125$ : le volume est divisé par $8$.\ng) Une bâche couvre une AIRE : il en faut $4$ pour le grand bassin, comme le montre le dessin.\n⭐ En litres, avec $1$ m³ $= 1\\,000$ L : le grand bassin contient $2\\,500\\,000$ L, le petit $312\\,500$ L.\n⛔ Le piège : croire qu'un bassin « deux fois plus petit » contient deux fois moins d'eau. Deux fois moins long, moins large ET moins profond : huit fois moins d'eau.\nRéponse : $k = 0{,}5$ ; $1\\,250$ m² et $312{,}5$ m², rapport $0{,}25$ ; $2\\,500$ m³ et $312{,}5$ m³, rapport $0{,}125$ ; il faut $4$ bâches.",
           schema: dessin([{ pts: [[0, 0], [50, 0], [50, 25], [0, 25]], cotes: ["50 m", "", "", "25 m"], nom: "bassin olympique", grille: [2, 2] }, { pts: [[56, 0], [81, 0], [81, 12.5], [56, 12.5]], cotes: ["25 m", "12,5 m"], nom: "petit", fond: "orange" }]),
           micros: ["agrandissement_rapport", "agrandissement_aire", "agrandissement_volume", "echelle_defi"],
         },
         {
           titre: "Les grêlons",
           enonce:
-            "Un grêlon de $1$ cm de diamètre pèse environ $0{,}5$ g. Lors des orages violents, on ramasse des grêlons de $4$ cm, parfois de $8$ cm. On considère que tous les grêlons ont la même forme et sont faits de la même glace.\na) Un grêlon de $4$ cm est un agrandissement de celui de $1$ cm. Quel est le rapport $k$ ?\nb) Par combien son volume est-il multiplié ? En déduire sa masse.\nc) Même question pour un grêlon de $8$ cm.\nd) Le grêlon de $8$ cm n'est que deux fois plus large que celui de $4$ cm. Combien de fois plus lourd est-il ?",
+            "Un grêlon de $1$ cm de diamètre pèse environ $0{,}5$ g. Lors des orages violents, on ramasse des grêlons de $4$ cm, parfois de $8$ cm. On considère que tous les grêlons ont la même forme et sont faits de la même glace.\na) Un grêlon de $4$ cm est un agrandissement de celui de $1$ cm. Quel est le rapport $k$ ?\nb) Par combien son volume est-il multiplié ?\nc) En déduire sa masse.\nd) Par combien le volume d'un grêlon de $8$ cm est-il multiplié ?\ne) En déduire la masse du grêlon de $8$ cm.\nf) Le grêlon de $8$ cm n'est que deux fois plus large que celui de $4$ cm. Combien de fois plus lourd est-il ?",
           reponses: [
             { question: "a)", attendu: "4" },
-            { question: "b) ×", attendu: "64" },
-            { question: "b) g", attendu: "32", unite: "g" },
-            { question: "c) ×", attendu: "512" },
-            { question: "c) g", attendu: "256", unite: "g" },
-            { question: "d)", attendu: "8" },
+            { question: "b)", attendu: "64" },
+            { question: "c)", attendu: "32", unite: "g" },
+            { question: "d)", attendu: "512" },
+            { question: "e)", attendu: "256", unite: "g" },
+            { question: "f)", attendu: "8" },
           ],
           correction:
-            "a) $k = 4 \\div 1 = 4$ : toutes les longueurs sont multipliées par $4$.\nb) Le volume est multiplié par $k^3 = 4 \\times 4 \\times 4 = 64$. La glace est la même : la masse suit le volume, elle est aussi multipliée par $64$. $0{,}5 \\times 64 = 32$ g.\n⭐ Le dessin range chaque grêlon dans une boîte cubique : la grande boîte contient $4 \\times 4 \\times 4 = 64$ petites.\nc) $k = 8$, et $8^3 = 8 \\times 8 \\times 8 = 512$. Masse : $0{,}5 \\times 512 = 256$ g, plus qu'une plaquette de beurre de $250$ g.\nd) De $4$ cm à $8$ cm, le rapport n'est que $2$, mais la masse est multipliée par $2^3 = 8$ : $32 \\times 8 = 256$ g. Doubler la taille, c'est multiplier la masse par huit.\n⛔ Le piège : penser qu'un grêlon $4$ fois plus large pèse $4$ fois plus, soit $2$ g. Il pèse $32$ g : une masse se compte au VOLUME, avec $k^3$.\nRéponse : $k = 4$ ; volume et masse multipliés par $64$, soit $32$ g ; par $512$ pour $8$ cm, soit $256$ g ; $8$ fois plus lourd.",
+            "a) $k = 4 \\div 1 = 4$ : toutes les longueurs sont multipliées par $4$.\nb) Le volume est multiplié par $k^3 = 4 \\times 4 \\times 4 = 64$.\nc) La glace est la même : la masse suit le volume, elle est aussi multipliée par $64$. $0{,}5 \\times 64 = 32$ g.\n⭐ Le dessin range chaque grêlon dans une boîte cubique : la grande boîte contient $4 \\times 4 \\times 4 = 64$ petites.\nd) $k = 8$, et $8^3 = 8 \\times 8 \\times 8 = 512$.\ne) Masse : $0{,}5 \\times 512 = 256$ g, plus qu'une plaquette de beurre de $250$ g.\nf) De $4$ cm à $8$ cm, le rapport n'est que $2$, mais la masse est multipliée par $2^3 = 8$ : $32 \\times 8 = 256$ g. Doubler la taille, c'est multiplier la masse par huit.\n⛔ Le piège : penser qu'un grêlon $4$ fois plus large pèse $4$ fois plus, soit $2$ g. Il pèse $32$ g : une masse se compte au VOLUME, avec $k^3$.\nRéponse : $k = 4$ ; volume et masse multipliés par $64$, soit $32$ g ; par $512$ pour $8$ cm, soit $256$ g ; $8$ fois plus lourd.",
           schema: paves([{ dims: [1, 1, 1], cotes: ["1 cm", "", ""], nom: "0,5 g" }, { dims: [4, 4, 4], cotes: ["4 cm", "", ""], nom: "32 g", grille: 4 }]),
           micros: ["agrandissement_volume", "agrandissement_rapport", "echelle_defi"],
         },
         {
           titre: "La forêt qui disparaît",
           enonce:
-            "Entre août 2022 et juillet 2023, environ $9\\,000$ km² de forêt ont été détruits en Amazonie brésilienne. On veut représenter cette surface sur une carte au $\\dfrac{1}{1\\,000\\,000}$.\na) Que représente $1$ cm sur cette carte, en km ?\nb) Que représente un carré de $1$ cm de côté sur la carte ? Donner son aire réelle en km².\nc) Quelle aire, en cm², les $9\\,000$ km² occupent-ils sur la carte ? Donner la largeur d'un rectangle de $10$ cm de long qui la représente.\nd) Inès répond : « $1$ cm pour $10$ km, donc $9\\,000$ km² font $900$ cm² ». Quelle est son erreur ?",
+            "Entre août 2022 et juillet 2023, environ $9\\,000$ km² de forêt ont été détruits en Amazonie brésilienne. On veut représenter cette surface sur une carte au $\\dfrac{1}{1\\,000\\,000}$.\na) Que représente $1$ cm sur cette carte, en km ?\nb) Que représente un carré de $1$ cm de côté sur la carte ?\nc) Donner l'aire réelle de ce carré, en km².\nd) Quelle aire, en cm², les $9\\,000$ km² occupent-ils sur la carte ?\ne) Donner la largeur d'un rectangle de $10$ cm de long qui représente cette aire.\nf) Inès répond : « $1$ cm pour $10$ km, donc $9\\,000$ km² font $900$ cm² ». Quelle est son erreur ?",
           reponses: [
             { question: "a)", attendu: "10", unite: "km" },
-            { question: "b)", attendu: "100", unite: "km²" },
-            { question: "c) cm²", attendu: "90", unite: "cm²" },
-            { question: "c) larg.", attendu: "9" },
+            { question: "c)", attendu: "100", unite: "km²" },
+            { question: "d)", attendu: "90", unite: "cm²" },
+            { question: "e)", attendu: "9" },
           ],
           correction:
-            "a) $1$ cm représente $1\\,000\\,000$ cm. Je convertis : $1\\,000\\,000 \\div 100\\,000 = 10$ km.\nb) Chaque côté du carré représente $10$ km : c'est un carré de $10$ km sur $10$ km, d'aire $10 \\times 10 = 100$ km².\nc) Chaque cm² de carte vaut $100$ km², donc $9\\,000 \\div 100 = 90$ cm². Un rectangle de $10$ cm de long doit avoir une largeur de $90 \\div 10 = 9$ cm.\nd) Inès a divisé l'aire par $10$, le rapport des LONGUEURS. Une aire se divise par $10 \\times 10 = 100$. Sa carte montrerait une forêt détruite dix fois trop grande.\n⭐ Contrôle : $10$ cm sur la carte font $100$ km, $9$ cm font $90$ km, et $100 \\times 90 = 9\\,000$ km².\n⛔ Le piège : traiter une aire comme une longueur. Sur une carte, les aires se lisent avec le carré du rapport.\nRéponse : $1$ cm représente $10$ km ; $1$ cm² représente $100$ km² ; $90$ cm², par exemple un rectangle de $10$ cm sur $9$ cm ; Inès a oublié de mettre le rapport au carré.",
+            "a) $1$ cm représente $1\\,000\\,000$ cm. Je convertis : $1\\,000\\,000 \\div 100\\,000 = 10$ km.\nb) Chaque côté du carré représente $10$ km : c'est un carré de $10$ km sur $10$ km.\nc) Son aire réelle est $10 \\times 10 = 100$ km².\nd) Chaque cm² de carte vaut $100$ km², donc $9\\,000 \\div 100 = 90$ cm².\ne) Un rectangle de $10$ cm de long doit avoir une largeur de $90 \\div 10 = 9$ cm.\nf) Inès a divisé l'aire par $10$, le rapport des LONGUEURS. Une aire se divise par $10 \\times 10 = 100$. Sa carte montrerait une forêt détruite dix fois trop grande.\n⭐ Contrôle : $10$ cm sur la carte font $100$ km, $9$ cm font $90$ km, et $100 \\times 90 = 9\\,000$ km².\n⛔ Le piège : traiter une aire comme une longueur. Sur une carte, les aires se lisent avec le carré du rapport.\nRéponse : $1$ cm représente $10$ km ; $1$ cm² représente $100$ km² ; $90$ cm², par exemple un rectangle de $10$ cm sur $9$ cm ; Inès a oublié de mettre le rapport au carré.",
           schema: deux(
             dessin([{ pts: [[0, 0], [10, 0], [10, 10], [0, 10]], cotes: ["10 km", "", "", "10 km"], nom: "1 cm² de carte", grille: [10, 10] }]),
             dessin([{ pts: [[0, 0], [10, 0], [10, 9], [0, 9]], cotes: ["10 cm", "", "", "9 cm"], nom: "90 cm² : 9 000 km²", fond: "vert", grille: [10, 9] }]),

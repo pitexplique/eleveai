@@ -241,7 +241,7 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
         {
           titre: "Les salaires d'une entreprise",
           enonce:
-            "Le diagramme donne la répartition des $200$ salariés d'une entreprise selon leur salaire mensuel net, en milliers d'euros (modèle). Les classes ont toutes la même largeur, $500$ €.\na) Combien de salariés gagnent entre $2\\,000$ € et $2\\,500$ € ?\nb) Combien gagnent moins de $2\\,500$ € ? Quel pourcentage cela fait-il ?\nc) Quel pourcentage gagne au moins $3\\,000$ € ?\nd) Peut-on savoir combien de salariés gagnent exactement $2\\,200$ € ?",
+            "Le diagramme donne la répartition des $200$ salariés d'une entreprise selon leur salaire mensuel net, en milliers d'euros (modèle). Les classes ont toutes la même largeur, $500$ €.\na) Combien de salariés gagnent entre $2\\,000$ € et $2\\,500$ € ?\nb) Combien gagnent moins de $2\\,500$ € ?\nc) Quel pourcentage des salariés gagne moins de $2\\,500$ € ?\nd) Quel pourcentage gagne au moins $3\\,000$ € ?\ne) Peut-on savoir combien de salariés gagnent exactement $2\\,200$ € ?",
           figure: diagramme("barres", [
             { label: "1,5 à 2", value: 60 },
             { label: "2 à 2,5", value: 70 },
@@ -250,13 +250,13 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
             { label: "3,5 à 4", value: 10 },
           ]),
           correction:
-            "a) C'est la barre « $2$ à $2{,}5$ » : $70$ salariés.\nb) Moins de $2\\,500$ €, ce sont les deux premières barres : $60 + 70 = 130$ salariés.\nEn pourcentage : $\\dfrac{130}{200} = \\dfrac{65}{100} = 65$ %.\nc) Au moins $3\\,000$ €, ce sont les deux dernières barres : $20 + 10 = 30$ salariés, soit $\\dfrac{30}{200} = 15$ %.\nd) Non. Le graphique REGROUPE les salaires par classes : on sait que $70$ salariés sont entre $2\\,000$ et $2\\,500$ €, pas comment ils s'y répartissent.\n⚠️ Un graphique par classes perd le détail des valeurs : on ne peut pas le « dé-regrouper ».",
+            "a) C'est la barre « $2$ à $2{,}5$ » : $70$ salariés.\nb) Moins de $2\\,500$ €, ce sont les deux premières barres : $60 + 70 = 130$ salariés.\nc) En pourcentage : $\\dfrac{130}{200} = \\dfrac{65}{100} = 65$ %.\nd) Au moins $3\\,000$ €, ce sont les deux dernières barres : $20 + 10 = 30$ salariés, soit $\\dfrac{30}{200} = 15$ %.\ne) Non. Le graphique REGROUPE les salaires par classes : on sait que $70$ salariés sont entre $2\\,000$ et $2\\,500$ €, pas comment ils s'y répartissent.\n⚠️ Un graphique par classes perd le détail des valeurs : on ne peut pas le « dé-regrouper ».",
           reponses: [
             { question: "a)", attendu: "70" },
-            { question: "b) salariés", attendu: "130" },
-            { question: "b) %", attendu: "65 %" },
-            { question: "c)", attendu: "15 %" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "130" },
+            { question: "c)", attendu: "65 %" },
+            { question: "d)", attendu: "15 %" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           micros: ["auto_stat_lire_graphique", "auto_stat_graphique_donnees"],
         },
@@ -286,7 +286,7 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
         {
           titre: "Les loyers d'une ville",
           enonce:
-            "Chaque point du nuage est un appartement d'une ville : en abscisse, sa surface en DIZAINES de m² ; en ordonnée, son loyer mensuel en CENTAINES d'euros (modèle).\na) Quel est le loyer de l'appartement de $40$ m² ?\nb) Le loyer augmente-t-il avec la surface ?\nc) Calculer le loyer au m² de l'appartement de $20$ m², puis de celui de $60$ m². Que remarque-t-on ?",
+            "Chaque point du nuage est un appartement d'une ville : en abscisse, sa surface en DIZAINES de m² ; en ordonnée, son loyer mensuel en CENTAINES d'euros (modèle).\na) Quel est le loyer de l'appartement de $40$ m² ?\nb) Le loyer augmente-t-il avec la surface ?\nc) Calculer le loyer au m² de l'appartement de $20$ m².\nd) Calculer le loyer au m² de l'appartement de $60$ m².\ne) Que remarque-t-on en comparant ces deux loyers au m² ?",
           figure: repere([-1, 7, -1, 13], [], [
             { x: 2, y: 5 },
             { x: 3, y: 6 },
@@ -295,12 +295,12 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
             { x: 6, y: 12 },
           ]),
           correction:
-            "a) $40$ m², c'est $4$ dizaines : le point d'abscisse $4$ a pour ordonnée $8$. Le loyer est de $8$ centaines d'euros, soit $800$ €.\nb) Oui : plus on va à droite, plus les points montent. Les deux grandeurs varient dans le même sens.\nc) $20$ m² : le point $(2\\,;\\,5)$, donc $500$ €, et $\\dfrac{500}{20} = 25$ € le m².\n$60$ m² : le point $(6\\,;\\,12)$, donc $1\\,200$ €, et $\\dfrac{1\\,200}{60} = 20$ € le m².\nLe petit appartement coûte PLUS CHER au m².\n⚠️ On traduit les unités des axes avant de répondre : « $8$ » veut dire $800$ €.",
+            "a) $40$ m², c'est $4$ dizaines : le point d'abscisse $4$ a pour ordonnée $8$. Le loyer est de $8$ centaines d'euros, soit $800$ €.\nb) Oui : plus on va à droite, plus les points montent. Les deux grandeurs varient dans le même sens.\nc) $20$ m² : le point $(2\\,;\\,5)$, donc $500$ €, et $\\dfrac{500}{20} = 25$ € le m².\nd) $60$ m² : le point $(6\\,;\\,12)$, donc $1\\,200$ €, et $\\dfrac{1\\,200}{60} = 20$ € le m².\ne) Le petit appartement coûte PLUS CHER au m².\n⚠️ On traduit les unités des axes avant de répondre : « $8$ » veut dire $800$ €.",
           reponses: [
             { question: "a)", attendu: "800 €" },
             { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c) 20 m²", attendu: "25 €" },
-            { question: "c) 60 m²", attendu: "20 €" },
+            { question: "c)", attendu: "25 €" },
+            { question: "d)", attendu: "20 €" },
           ],
           micros: ["auto_stat_graphiques_usuels", "auto_stat_graphique_donnees"],
         },
@@ -372,7 +372,7 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
         {
           titre: "Une ville qui vieillit",
           enonce:
-            "Les deux tableaux donnent la répartition des habitants d'une ville par âge, en 1975 et en 2025 (modèle). La ville comptait $50\\,000$ habitants en 1975 et $60\\,000$ en 2025.\na) Calculer le nombre d'habitants de chaque tranche d'âge, en 1975 puis en 2025.\nb) Le nombre de personnes de $60$ ans et plus a-t-il doublé ?\nc) La part des $20$-$59$ ans n'a pas bougé. Leur nombre non plus ?\nd) Quel graphique permettrait de comparer les EFFECTIFS des deux années ?",
+            "Les deux tableaux donnent la répartition des habitants d'une ville par âge, en 1975 et en 2025 (modèle). La ville comptait $50\\,000$ habitants en 1975 et $60\\,000$ en 2025.\na) Calculer le nombre d'habitants de chaque tranche d'âge en 1975.\nb) Calculer le nombre d'habitants de chaque tranche d'âge en 2025.\nc) Le nombre de personnes de $60$ ans et plus a-t-il doublé ?\nd) La part des $20$-$59$ ans n'a pas bougé. Leur nombre non plus ?\ne) Quel graphique permettrait de comparer les EFFECTIFS des deux années ?",
           figure: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {tableau(["Âge", "0-19", "20-59", "60 et +"], ["1975 (%)", 35, 50, 15])}
@@ -380,7 +380,7 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
             </div>
           ),
           correction:
-            "a) 1975 : $1$ % de $50\\,000$, c'est $500$. Donc $35 \\times 500 = 17\\,500$ jeunes, $50 \\times 500 = 25\\,000$ adultes de $20$ à $59$ ans, $15 \\times 500 = 7\\,500$ personnes de $60$ ans et plus.\n2025 : $1$ % de $60\\,000$, c'est $600$. Donc $22 \\times 600 = 13\\,200$, $50 \\times 600 = 30\\,000$ et $28 \\times 600 = 16\\,800$.\n✔️ $17\\,500 + 25\\,000 + 7\\,500 = 50\\,000$ et $13\\,200 + 30\\,000 + 16\\,800 = 60\\,000$.\nb) Le double de $7\\,500$ est $15\\,000$, et $16\\,800 > 15\\,000$ : leur nombre a PLUS que doublé.\nc) Non : ils passent de $25\\,000$ à $30\\,000$. Même part, mais d'un total plus grand.\nd) Un diagramme en barres, avec pour chaque tranche deux barres côte à côte (1975 et 2025), en nombres d'habitants.\n⭐ Pendant ce temps, le nombre de jeunes a BAISSÉ, de $17\\,500$ à $13\\,200$ : la ville vieillit par les deux bouts.",
+            "a) 1975 : $1$ % de $50\\,000$, c'est $500$. Donc $35 \\times 500 = 17\\,500$ jeunes, $50 \\times 500 = 25\\,000$ adultes de $20$ à $59$ ans, $15 \\times 500 = 7\\,500$ personnes de $60$ ans et plus.\nb) 2025 : $1$ % de $60\\,000$, c'est $600$. Donc $22 \\times 600 = 13\\,200$, $50 \\times 600 = 30\\,000$ et $28 \\times 600 = 16\\,800$.\n✔️ $17\\,500 + 25\\,000 + 7\\,500 = 50\\,000$ et $13\\,200 + 30\\,000 + 16\\,800 = 60\\,000$.\nc) Le double de $7\\,500$ est $15\\,000$, et $16\\,800 > 15\\,000$ : leur nombre a PLUS que doublé.\nd) Non : ils passent de $25\\,000$ à $30\\,000$. Même part, mais d'un total plus grand.\ne) Un diagramme en barres, avec pour chaque tranche deux barres côte à côte (1975 et 2025), en nombres d'habitants.\n⭐ Pendant ce temps, le nombre de jeunes a BAISSÉ, de $17\\,500$ à $13\\,200$ : la ville vieillit par les deux bouts.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {tableau(["Âge", "0-19", "20-59", "60 et +"], ["1975 (hab.)", "17 500", "25 000", "7 500"])}
@@ -388,20 +388,20 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
             </div>
           ),
           reponses: [
-            { question: "a) 1975", attendu: "17500 ; 25000 ; 7500", ordre: true },
-            { question: "a) 2025", attendu: "13200 ; 30000 ; 16800", ordre: true },
-            { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c)", attendu: ["non", "faux"] },
-            { question: "d)", attendu: ["barres", "diagramme en barres", "un diagramme en barres"] },
+            { question: "a)", attendu: "17500 ; 25000 ; 7500", ordre: true },
+            { question: "b)", attendu: "13200 ; 30000 ; 16800", ordre: true },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["barres", "diagramme en barres", "un diagramme en barres"] },
           ],
           micros: ["auto_stat_graphique_donnees", "auto_stat_graphiques_usuels"],
         },
         {
           titre: "L'affiche électorale",
           enonce:
-            "Au premier tour d'une élection (modèle), le candidat A obtient $26$ % des suffrages exprimés et le candidat B $24$ %. Le camp de A publie un diagramme en barres dont l'axe vertical commence à $22$ %, avec $1$ cm par point de pourcentage.\na) Quelle hauteur a chaque barre sur l'affiche ?\nb) Combien de fois la barre de A paraît-elle plus haute que celle de B ?\nc) Il y a eu $50\\,000$ suffrages exprimés. Combien de voix pour chacun ? Quel écart ?\nd) A a-t-il vraiment « deux fois plus » de voix que B ? Combien en a-t-il de plus, en pourcentage des voix de B ?",
+            "Au premier tour d'une élection (modèle), le candidat A obtient $26$ % des suffrages exprimés et le candidat B $24$ %. Le camp de A publie un diagramme en barres dont l'axe vertical commence à $22$ %, avec $1$ cm par point de pourcentage.\na) Quelle hauteur a chaque barre sur l'affiche ?\nb) Combien de fois la barre de A paraît-elle plus haute que celle de B ?\nc) Il y a eu $50\\,000$ suffrages exprimés. Combien de voix A a-t-il obtenues ?\nd) Combien de voix B a-t-il obtenues ?\ne) Quel est l'écart de voix entre A et B ?\nf) A a-t-il vraiment « deux fois plus » de voix que B ?\ng) Combien de voix A a-t-il de plus que B, en pourcentage des voix de B ?",
           correction:
-            "a) L'axe part de $22$ : la barre de A mesure $26 - 22 = 4$ cm, celle de B $24 - 22 = 2$ cm.\nb) $4$ cm contre $2$ cm : la barre de A paraît DEUX fois plus haute.\nc) $1$ % de $50\\,000$, c'est $500$. A : $26 \\times 500 = 13\\,000$ voix. B : $24 \\times 500 = 12\\,000$ voix. L'écart est de $1\\,000$ voix.\nd) Non. $1\\,000$ voix de plus sur $12\\,000$, c'est $\\dfrac{1}{12}$, environ $8$ % de plus. Très loin du double.\n⛔ Le piège : un axe qui ne part pas de zéro exagère les écarts. Redessiné à partir de $0$, les deux barres ont presque la même hauteur.",
+            "a) L'axe part de $22$ : la barre de A mesure $26 - 22 = 4$ cm, celle de B $24 - 22 = 2$ cm.\nb) $4$ cm contre $2$ cm : la barre de A paraît DEUX fois plus haute.\nc) $1$ % de $50\\,000$, c'est $500$. A : $26 \\times 500 = 13\\,000$ voix.\nd) B : $24 \\times 500 = 12\\,000$ voix.\ne) L'écart est de $1\\,000$ voix.\nf) Non : loin de là.\ng) $1\\,000$ voix de plus sur $12\\,000$, c'est $\\dfrac{1}{12}$, environ $8$ % de plus. Très loin du double.\n⛔ Le piège : un axe qui ne part pas de zéro exagère les écarts. Redessiné à partir de $0$, les deux barres ont presque la même hauteur.",
           schema: diagramme("barres", [
             { label: "Candidat A (%)", value: 26 },
             { label: "Candidat B (%)", value: 24 },
@@ -410,18 +410,18 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
             { question: "a) A", attendu: "4 cm" },
             { question: "a) B", attendu: "2 cm" },
             { question: "b)", attendu: "2" },
-            { question: "c) A", attendu: "13000" },
-            { question: "c) B", attendu: "12000" },
-            { question: "c) écart", attendu: "1000" },
-            { question: "d)", attendu: ["non", "faux"] },
-            { question: "d) %", attendu: ["8 %", "8,3 %", "8,33 %", "1/12"] },
+            { question: "c)", attendu: "13000" },
+            { question: "d)", attendu: "12000" },
+            { question: "e)", attendu: "1000" },
+            { question: "f)", attendu: ["non", "faux"] },
+            { question: "g)", attendu: ["8 %", "8,3 %", "8,33 %", "1/12"] },
           ],
           micros: ["auto_stat_lire_graphique", "auto_stat_graphiques_usuels", "auto_stat_graphique_donnees"],
         },
         {
           titre: "Le budget d'un ménage",
           enonce:
-            "Un ménage dispose de $2\\,500$ € par mois. Le diagramme circulaire donne la part de chaque poste de dépense (modèle, en %).\na) Calculer le montant, en euros, de chaque poste.\nb) Le loyer augmente de $100$ €. Pour ne pas toucher à son épargne, le ménage réduit ses loisirs de $100$ €. Quelles sont les nouvelles parts du logement et des loisirs ?\nc) De combien de degrés le secteur « logement » grandit-il ?\nd) Un autre ménage gagne $5\\,000$ € et paie un loyer de $1\\,000$ €. Quelle est la part du logement dans son budget ? Comparer.",
+            "Un ménage dispose de $2\\,500$ € par mois. Le diagramme circulaire donne la part de chaque poste de dépense (modèle, en %).\na) Calculer le montant, en euros, de chaque poste.\nb) Le loyer augmente de $100$ €. Pour ne pas toucher à son épargne, le ménage réduit ses loisirs de $100$ €. Quelles sont les nouvelles parts du logement et des loisirs ?\nc) De combien de degrés le secteur « logement » grandit-il ?\nd) Un autre ménage gagne $5\\,000$ € et paie un loyer de $1\\,000$ €. Quelle est la part du logement dans son budget ?\ne) Comparer cette part à celle du premier ménage.",
           figure: diagramme("camembert", [
             // ⛔ Libellés courts : à 375 px, « Alimentation », « Transports » et
             // « Loisirs » se chevauchaient (mesuré le 28/09).
@@ -433,7 +433,7 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
             { label: "Autres", value: 20 },
           ]),
           correction:
-            "a) $1$ % de $2\\,500$ €, c'est $25$ €.\nLogement $28 \\times 25 = 700$ €, alimentation $400$ €, transports $350$ €, loisirs $300$ €, épargne $250$ €, autres $500$ €.\n✔️ $700 + 400 + 350 + 300 + 250 + 500 = 2\\,500$ €.\nb) Logement : $800$ €, soit $\\dfrac{800}{2\\,500} = \\dfrac{32}{100} = 32$ %. Loisirs : $200$ €, soit $\\dfrac{200}{2\\,500} = 8$ %.\nc) La part passe de $28$ % à $32$ % : $4$ points. Un point vaut $3{,}6°$, donc le secteur grandit de $4 \\times 3{,}6 = 14{,}4°$.\nd) $\\dfrac{1\\,000}{5\\,000} = 20$ %. Le loyer est plus élevé en euros, mais pèse MOINS dans le budget.\n⭐ Même dépense, poids différent : tout dépend du total. C'est pourquoi une hausse des loyers touche davantage les petits budgets.",
+            "a) $1$ % de $2\\,500$ €, c'est $25$ €.\nLogement $28 \\times 25 = 700$ €, alimentation $400$ €, transports $350$ €, loisirs $300$ €, épargne $250$ €, autres $500$ €.\n✔️ $700 + 400 + 350 + 300 + 250 + 500 = 2\\,500$ €.\nb) Logement : $800$ €, soit $\\dfrac{800}{2\\,500} = \\dfrac{32}{100} = 32$ %. Loisirs : $200$ €, soit $\\dfrac{200}{2\\,500} = 8$ %.\nc) La part passe de $28$ % à $32$ % : $4$ points. Un point vaut $3{,}6°$, donc le secteur grandit de $4 \\times 3{,}6 = 14{,}4°$.\nd) $\\dfrac{1\\,000}{5\\,000} = 20$ %.\ne) Le loyer est plus élevé en euros, mais pèse MOINS dans le budget.\n⭐ Même dépense, poids différent : tout dépend du total. C'est pourquoi une hausse des loyers touche davantage les petits budgets.",
           reponses: [
             { question: "a) logement", attendu: "700 €" },
             { question: "a) alimentation", attendu: "400 €" },
@@ -451,7 +451,7 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
         {
           titre: "Les journées de forte chaleur",
           enonce:
-            "Une station météo a compté, décennie par décennie, les jours où il a fait plus de $35$ °C (modèle, pas des relevés réels). La barre « 1970 » couvre les années 1970 à 1979, et ainsi de suite.\na) Combien de jours de forte chaleur dans les années 2000 ? Combien en moyenne par an ?\nb) Un élève affirme : « le nombre augmente de $10$ à chaque décennie ». A-t-il raison ?\nc) Combien de fois plus de jours dans les années 2010 que dans les années 1970 ?\nd) Sur les cinq décennies, les années 2010 représentent-elles plus d'un tiers des jours de forte chaleur ?",
+            "Une station météo a compté, décennie par décennie, les jours où il a fait plus de $35$ °C (modèle, pas des relevés réels). La barre « 1970 » couvre les années 1970 à 1979, et ainsi de suite.\na) Combien de jours de forte chaleur dans les années 2000 ?\nb) Combien de jours de forte chaleur cela fait-il en moyenne par an, dans les années 2000 ?\nc) Un élève affirme : « le nombre augmente de $10$ à chaque décennie ». A-t-il raison ?\nd) Combien de fois plus de jours dans les années 2010 que dans les années 1970 ?\ne) Sur les cinq décennies, les années 2010 représentent-elles plus d'un tiers des jours de forte chaleur ?",
           figure: diagramme("barres", [
             { label: "1970", value: 10 },
             { label: "1980", value: 10 },
@@ -460,14 +460,14 @@ export const exercicesAutoLireStatistiquesPremiere: FicheExercicesData = {
             { label: "2010", value: 50 },
           ]),
           correction:
-            "a) La barre « 2000 » : $30$ jours. Une décennie compte $10$ ans : $30 \\div 10 = 3$ jours par an en moyenne.\nb) On calcule les écarts d'une barre à la suivante : $10 - 10 = 0$, $20 - 10 = 10$, $30 - 20 = 10$, $50 - 30 = 20$.\nNon : l'augmentation n'est pas régulière, et elle s'ACCÉLÈRE à la fin.\nc) $\\dfrac{50}{10} = 5$ : cinq fois plus.\nd) Total : $10 + 10 + 20 + 30 + 50 = 120$ jours. Un tiers de $120$, c'est $40$, et $50 > 40$ : oui, plus d'un tiers.\n⭐ Une seule décennie sur cinq concentre plus du tiers des jours de forte chaleur.",
+            "a) La barre « 2000 » : $30$ jours.\nb) Une décennie compte $10$ ans : $30 \\div 10 = 3$ jours par an en moyenne.\nc) On calcule les écarts d'une barre à la suivante : $10 - 10 = 0$, $20 - 10 = 10$, $30 - 20 = 10$, $50 - 30 = 20$.\nNon : l'augmentation n'est pas régulière, et elle s'ACCÉLÈRE à la fin.\nd) $\\dfrac{50}{10} = 5$ : cinq fois plus.\ne) Total : $10 + 10 + 20 + 30 + 50 = 120$ jours. Un tiers de $120$, c'est $40$, et $50 > 40$ : oui, plus d'un tiers.\n⭐ Une seule décennie sur cinq concentre plus du tiers des jours de forte chaleur.",
           schema: tableau(["Décennie", "1980", "1990", "2000", "2010"], ["Écart avec la précédente", 0, 10, 10, 20]),
           reponses: [
-            { question: "a) jours", attendu: "30" },
-            { question: "a) par an", attendu: "3" },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "5" },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "30" },
+            { question: "b)", attendu: "3" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "5" },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           micros: ["auto_stat_lire_graphique", "auto_stat_graphiques_usuels", "auto_stat_graphique_donnees"],
         },

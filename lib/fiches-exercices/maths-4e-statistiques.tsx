@@ -395,20 +395,20 @@ export const exercicesStatistiques4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans une année qui n'est pas bissextile, les douze mois, de janvier à décembre, ont $31$, $28$, $31$, $30$, $31$, $30$, $31$, $31$, $30$, $31$, $30$ et $31$ jours.\na) Combien de mois ont $28$ jours ? $30$ jours ? $31$ jours ?\nb) Calculer le nombre moyen de jours par mois, arrondi au dixième.\nc) Déterminer la médiane et l'étendue.\nd) En 2028, année bissextile, février aura $29$ jours. Que deviennent la moyenne, la médiane et l'étendue ?",
+            "Dans une année qui n'est pas bissextile, les douze mois, de janvier à décembre, ont $31$, $28$, $31$, $30$, $31$, $30$, $31$, $31$, $30$, $31$, $30$ et $31$ jours.\na) Combien de mois ont $28$ jours ?\nb) Combien de mois ont $30$ jours ?\nc) Combien de mois ont $31$ jours ?\nd) Calculer le nombre moyen de jours par mois, arrondi au dixième.\ne) Déterminer la médiane.\nf) Déterminer l'étendue.\ng) En 2028, année bissextile, février aura $29$ jours. Que devient la moyenne ?\nh) En 2028, que devient la médiane ?\ni) En 2028, que devient l'étendue ?",
           reponses: [
-            { question: "a) 28 j", attendu: "1" },
-            { question: "a) 30 j", attendu: "4" },
-            { question: "a) 31 j", attendu: "7" },
-            { question: "b)", attendu: "30,4", tolerance: 0.05 },
-            { question: "c) méd.", attendu: "31" },
-            { question: "c) ét.", attendu: "3" },
-            { question: "d) moy.", attendu: "30,5", tolerance: 0.05 },
-            { question: "d) méd.", attendu: "31" },
-            { question: "d) ét.", attendu: "2" },
+            { question: "a)", attendu: "1" },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: "7" },
+            { question: "d)", attendu: "30,4", tolerance: 0.05 },
+            { question: "e)", attendu: "31" },
+            { question: "f)", attendu: "3" },
+            { question: "g)", attendu: "30,5", tolerance: 0.05 },
+            { question: "h)", attendu: "31" },
+            { question: "i)", attendu: "2" },
           ],
           correction:
-            "a) $1$ mois de $28$ jours (février), $4$ mois de $30$ jours (avril, juin, septembre, novembre) et $7$ mois de $31$ jours. Contrôle : $1 + 4 + 7 = 12$.\nb) Chaque durée compte autant de fois que son effectif : $28 \\times 1 + 30 \\times 4 + 31 \\times 7 = 28 + 120 + 217 = 365$, le nombre de jours de l'année. Moyenne : $\\dfrac{365}{12} \\approx 30{,}4$ jours.\nc) $12$ valeurs : la médiane est la moyenne des $6^e$ et $7^e$. J'additionne les effectifs dans l'ordre : $1$, puis $5$, puis $12$. Les rangs $6$ à $12$ ont $31$ jours : la $6^e$ et la $7^e$ valeur valent $31$, la médiane est $31$ jours. Étendue : $31 - 28 = 3$ jours.\nd) Le total passe à $366$ jours : moyenne $\\dfrac{366}{12} = 30{,}5$ jours. La médiane ne bouge pas, $31$ jours. L'étendue devient $31 - 29 = 2$ jours.\n⛔ Le piège au c) : répondre $30$, la valeur « du milieu » parmi $28$, $30$ et $31$. La médiane se cherche dans les RANGS des $12$ mois, pas parmi les $3$ valeurs différentes.\nRéponse : $30{,}4$ jours en moyenne, médiane $31$ jours, étendue $3$ jours ; en 2028 : $30{,}5$ jours, $31$ jours et $2$ jours.",
+            "a) $1$ mois de $28$ jours (février).\nb) $4$ mois de $30$ jours (avril, juin, septembre, novembre).\nc) $7$ mois de $31$ jours. Contrôle : $1 + 4 + 7 = 12$.\nd) Chaque durée compte autant de fois que son effectif : $28 \\times 1 + 30 \\times 4 + 31 \\times 7 = 28 + 120 + 217 = 365$, le nombre de jours de l'année. Moyenne : $\\dfrac{365}{12} \\approx 30{,}4$ jours.\ne) $12$ valeurs : la médiane est la moyenne des $6^e$ et $7^e$. J'additionne les effectifs dans l'ordre : $1$, puis $5$, puis $12$. Les rangs $6$ à $12$ ont $31$ jours : la $6^e$ et la $7^e$ valeur valent $31$, la médiane est $31$ jours.\nf) Étendue : $31 - 28 = 3$ jours.\ng) Le total passe à $366$ jours : moyenne $\\dfrac{366}{12} = 30{,}5$ jours.\nh) La médiane ne bouge pas, $31$ jours.\ni) L'étendue devient $31 - 29 = 2$ jours.\n⛔ Le piège au e) : répondre $30$, la valeur « du milieu » parmi $28$, $30$ et $31$. La médiane se cherche dans les RANGS des $12$ mois, pas parmi les $3$ valeurs différentes.\nRéponse : a) $1$ mois ; b) $4$ mois ; c) $7$ mois ; d) $30{,}4$ jours en moyenne ; e) médiane $31$ jours ; f) étendue $3$ jours ; g) en 2028, moyenne $30{,}5$ jours ; h) médiane $31$ jours ; i) étendue $2$ jours.",
           schema: (
             <div className={DEUX}>
               {grille(["Jours", "Mois", "Cumul", "Jours × mois"], [[28, 1, 1, 28], [30, 4, 5, 120], [31, 7, 12, 217], ["Total", 12, "", 365]], { total: true })}
@@ -469,7 +469,7 @@ export const exercicesStatistiques4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Mehdi note dans un tableur la durée de ses cinq trajets en bus de la semaine, en minutes : $14$, $9$, $81$, $11$, $13$. Il s'est trompé de touche : le $81$ était un $18$.\na) Calculer la moyenne, la médiane et l'étendue de la série fausse.\nb) Recommencer avec la série corrigée.\nc) Quel indicateur n'a pas bougé ? Pourquoi ?",
+            "Mehdi note dans un tableur la durée de ses cinq trajets en bus de la semaine, en minutes : $14$, $9$, $81$, $11$, $13$. Il s'est trompé de touche : le $81$ était un $18$.\na) Calculer la moyenne, la médiane et l'étendue de la série fausse.\nb) Recommencer avec la série corrigée.\nc) Quel indicateur n'a pas bougé ?\nd) Pourquoi cet indicateur n'a-t-il pas bougé ?",
           reponses: [
             { question: "a) moy.", attendu: "25,6" },
             { question: "a) méd.", attendu: "13" },
@@ -480,7 +480,7 @@ export const exercicesStatistiques4e: FicheExercicesData = {
             { question: "c)", attendu: ["la médiane", "médiane"] },
           ],
           correction:
-            "a) Série fausse : $14 + 9 + 81 + 11 + 13 = 128$, moyenne $\\dfrac{128}{5} = 25{,}6$ min. Rangée : $9$, $11$, $13$, $14$, $81$ : médiane $13$ min. Étendue : $81 - 9 = 72$ min.\nb) Série corrigée : $14 + 9 + 18 + 11 + 13 = 65$, moyenne $\\dfrac{65}{5} = 13$ min. Rangée : $9$, $11$, $13$, $14$, $18$ : médiane $13$ min. Étendue : $18 - 9 = 9$ min.\nc) La médiane n'a pas bougé : elle ne dépend que de la valeur du MILIEU, et le $81$ comme le $18$ restent à la dernière place. La moyenne et l'étendue, elles, utilisent la plus grande valeur : l'erreur les fausse.\n⛔ Le piège : croire qu'une seule faute de frappe ne change presque rien. Ici, elle double presque la moyenne et multiplie l'étendue par $8$.\nRéponse : série fausse : $25{,}6$ ; $13$ ; $72$. Série corrigée : $13$ ; $13$ ; $9$. Seule la médiane résiste à l'erreur.",
+            "a) Série fausse : $14 + 9 + 81 + 11 + 13 = 128$, moyenne $\\dfrac{128}{5} = 25{,}6$ min. Rangée : $9$, $11$, $13$, $14$, $81$ : médiane $13$ min. Étendue : $81 - 9 = 72$ min.\nb) Série corrigée : $14 + 9 + 18 + 11 + 13 = 65$, moyenne $\\dfrac{65}{5} = 13$ min. Rangée : $9$, $11$, $13$, $14$, $18$ : médiane $13$ min. Étendue : $18 - 9 = 9$ min.\nc) La médiane n'a pas bougé.\nd) Elle ne dépend que de la valeur du MILIEU, et le $81$ comme le $18$ restent à la dernière place. La moyenne et l'étendue, elles, utilisent la plus grande valeur : l'erreur les fausse.\n⛔ Le piège : croire qu'une seule faute de frappe ne change presque rien. Ici, elle double presque la moyenne et multiplie l'étendue par $8$.\nRéponse : a) série fausse : $25{,}6$ ; $13$ ; $72$ ; b) série corrigée : $13$ ; $13$ ; $9$ ; c) seule la médiane résiste à l'erreur ; d) elle ne dépend que de la valeur du milieu.",
           schema: (
             <div className={DEUX}>
               {barres([{ label: "T1", value: 14 }, { label: "T2", value: 9 }, { label: "T3", value: 81 }, { label: "T4", value: 11 }, { label: "T5", value: 13 }], { moyenne: 25.6, surligne: 2 })}
@@ -534,14 +534,15 @@ export const exercicesStatistiques4e: FicheExercicesData = {
         {
           titre: "Les huit planètes",
           enonce:
-            "Voici le diamètre des huit planètes du Système solaire, en milliers de km, arrondi à l'unité (NASA) : Mercure $5$, Vénus $12$, Terre $13$, Mars $7$, Jupiter $143$, Saturne $121$, Uranus $51$, Neptune $50$.\na) Calculer le diamètre moyen.\nb) Déterminer le diamètre médian.\nc) Calculer l'étendue.\nd) La moyenne ou la médiane décrivent-elles une planète « typique » ? Que faudrait-il dire plutôt ?",
+            "Voici le diamètre des huit planètes du Système solaire, en milliers de km, arrondi à l'unité (NASA) : Mercure $5$, Vénus $12$, Terre $13$, Mars $7$, Jupiter $143$, Saturne $121$, Uranus $51$, Neptune $50$.\na) Calculer le diamètre moyen.\nb) Déterminer le diamètre médian.\nc) Calculer l'étendue.\nd) La moyenne ou la médiane décrivent-elles une planète « typique » ?\ne) Que faudrait-il dire plutôt pour décrire ces planètes ?",
           reponses: [
             { question: "a)", attendu: "50,25" },
             { question: "b)", attendu: "31,5" },
             { question: "c)", attendu: "138" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $5 + 12 + 13 + 7 + 143 + 121 + 51 + 50 = 402$, et $\\dfrac{402}{8} = 50{,}25$ milliers de km, soit environ $50\\,000$ km.\nb) Je range : $5$, $7$, $12$, $13$, $50$, $51$, $121$, $143$. $8$ valeurs : la médiane est la moyenne des $4^e$ et $5^e$, $\\dfrac{13 + 50}{2} = 31{,}5$ milliers de km.\nc) $143 - 5 = 138$ milliers de km : Jupiter est presque $30$ fois plus large que Mercure.\nd) Non. La médiane, $31{,}5$, tombe dans le vide : aucune planète ne mesure entre $13$ et $50$ milliers de km. La série forme DEUX familles : quatre petites planètes rocheuses, de $5$ à $13$, et quatre géantes, de $50$ à $143$. Je décris plutôt chaque famille : $\\dfrac{5 + 7 + 12 + 13}{4} = 9{,}25$ pour les rocheuses, $\\dfrac{50 + 51 + 121 + 143}{4} = 91{,}25$ pour les géantes.\n⛔ Le piège : croire qu'un indicateur décrit toujours une valeur « typique ». Quand la série a deux groupes, la médiane tombe entre les deux.\nRéponse : moyenne $50{,}25$, médiane $31{,}5$, étendue $138$ (en milliers de km) ; il faut décrire les deux familles séparément.",
+            "a) $5 + 12 + 13 + 7 + 143 + 121 + 51 + 50 = 402$, et $\\dfrac{402}{8} = 50{,}25$ milliers de km, soit environ $50\\,000$ km.\nb) Je range : $5$, $7$, $12$, $13$, $50$, $51$, $121$, $143$. $8$ valeurs : la médiane est la moyenne des $4^e$ et $5^e$, $\\dfrac{13 + 50}{2} = 31{,}5$ milliers de km.\nc) $143 - 5 = 138$ milliers de km : Jupiter est presque $30$ fois plus large que Mercure.\nd) Non. La médiane, $31{,}5$, tombe dans le vide : aucune planète ne mesure entre $13$ et $50$ milliers de km.\ne) La série forme DEUX familles : quatre petites planètes rocheuses, de $5$ à $13$, et quatre géantes, de $50$ à $143$. Je décris plutôt chaque famille : $\\dfrac{5 + 7 + 12 + 13}{4} = 9{,}25$ pour les rocheuses, $\\dfrac{50 + 51 + 121 + 143}{4} = 91{,}25$ pour les géantes.\n⛔ Le piège : croire qu'un indicateur décrit toujours une valeur « typique ». Quand la série a deux groupes, la médiane tombe entre les deux.\nRéponse : a) moyenne $50{,}25$ ; b) médiane $31{,}5$ ; c) étendue $138$ (en milliers de km) ; d) non ; e) il faut décrire les deux familles séparément.",
           schema: (
             <div className={DEUX}>
               {rangee([5, 7, 12, 13, 50, 51, 121, 143], 31.5)}
@@ -553,21 +554,21 @@ export const exercicesStatistiques4e: FicheExercicesData = {
         {
           titre: "Deux toits solaires",
           enonce:
-            "Deux familles, dans deux régions différentes, ont installé les mêmes panneaux solaires. Voici leur production d'électricité, en kWh, chaque jour d'une même semaine de mai (du lundi au dimanche) :\nfamille A : $14$, $15$, $13$, $14$, $16$, $15$, $11$ ;\nfamille B : $18$, $6$, $19$, $17$, $5$, $18$, $15$.\na) Calculer la production de chaque famille sur la semaine, puis sa moyenne par jour.\nb) Déterminer la médiane de chaque série.\nc) Calculer l'étendue de chaque série.\nd) Quelle installation a la production la plus régulière ? Un jour « ordinaire », laquelle produit le plus ?",
+            "Deux familles, dans deux régions différentes, ont installé les mêmes panneaux solaires. Voici leur production d'électricité, en kWh, chaque jour d'une même semaine de mai (du lundi au dimanche) :\nfamille A : $14$, $15$, $13$, $14$, $16$, $15$, $11$ ;\nfamille B : $18$, $6$, $19$, $17$, $5$, $18$, $15$.\na) Calculer la production de chaque famille sur la semaine.\nb) Calculer la moyenne par jour de chaque famille.\nc) Déterminer la médiane de chaque série.\nd) Calculer l'étendue de chaque série.\ne) Quelle installation a la production la plus régulière ?\nf) Un jour « ordinaire », quelle installation produit le plus ?",
           reponses: [
-            { question: "A total", attendu: "98" },
-            { question: "A moy.", attendu: "14" },
-            { question: "B total", attendu: "98" },
-            { question: "B moy.", attendu: "14" },
+            { question: "a) A", attendu: "98" },
             { question: "b) A", attendu: "14" },
-            { question: "b) B", attendu: "17" },
-            { question: "c) A", attendu: "5" },
-            { question: "c) B", attendu: "14" },
-            { question: "d) régu.", attendu: ["A", "la famille A", "famille A"] },
-            { question: "d) ordi.", attendu: ["B", "la famille B", "famille B"] },
+            { question: "a) B", attendu: "98" },
+            { question: "b) B", attendu: "14" },
+            { question: "c) A", attendu: "14" },
+            { question: "c) B", attendu: "17" },
+            { question: "d) A", attendu: "5" },
+            { question: "d) B", attendu: "14" },
+            { question: "e)", attendu: ["A", "la famille A", "famille A"] },
+            { question: "f)", attendu: ["B", "la famille B", "famille B"] },
           ],
           correction:
-            "a) A : $14 + 15 + 13 + 14 + 16 + 15 + 11 = 98$ kWh, soit $\\dfrac{98}{7} = 14$ kWh par jour. B : $18 + 6 + 19 + 17 + 5 + 18 + 15 = 98$ kWh, soit $14$ kWh par jour aussi. Même total, même moyenne.\nb) A rangée : $11$, $13$, $14$, $14$, $15$, $15$, $16$ : médiane $14$ kWh. B rangée : $5$, $6$, $15$, $17$, $18$, $18$, $19$ : médiane $17$ kWh.\nc) A : $16 - 11 = 5$ kWh. B : $19 - 5 = 14$ kWh.\nd) La plus régulière est A : son étendue est bien plus petite. Mais un jour ordinaire, B produit plus : sa médiane, $17$ kWh, dépasse $14$. Ce sont deux jours très nuageux, à $5$ et $6$ kWh, qui font tomber sa moyenne.\n⛔ Le piège : conclure « les deux se valent » parce que les moyennes sont égales. La moyenne cache ici deux histoires différentes.\nRéponse : $98$ kWh, soit $14$ kWh par jour, pour les deux ; médianes $14$ et $17$ kWh ; étendues $5$ et $14$ kWh ; A est la plus régulière, B produit plus un jour ordinaire.",
+            "a) A : $14 + 15 + 13 + 14 + 16 + 15 + 11 = 98$ kWh. B : $18 + 6 + 19 + 17 + 5 + 18 + 15 = 98$ kWh.\nb) A : $\\dfrac{98}{7} = 14$ kWh par jour. B : $14$ kWh par jour aussi. Même total, même moyenne.\nc) A rangée : $11$, $13$, $14$, $14$, $15$, $15$, $16$ : médiane $14$ kWh. B rangée : $5$, $6$, $15$, $17$, $18$, $18$, $19$ : médiane $17$ kWh.\nd) A : $16 - 11 = 5$ kWh. B : $19 - 5 = 14$ kWh.\ne) La plus régulière est A : son étendue est bien plus petite.\nf) Mais un jour ordinaire, B produit plus : sa médiane, $17$ kWh, dépasse $14$. Ce sont deux jours très nuageux, à $5$ et $6$ kWh, qui font tomber sa moyenne.\n⛔ Le piège : conclure « les deux se valent » parce que les moyennes sont égales. La moyenne cache ici deux histoires différentes.\nRéponse : a) $98$ kWh pour les deux ; b) $14$ kWh par jour pour les deux ; c) médianes $14$ et $17$ kWh ; d) étendues $5$ et $14$ kWh ; e) A est la plus régulière ; f) B produit plus un jour ordinaire.",
           schema: (
             <div className={DEUX}>
               {barres([{ label: "Lu", value: 14 }, { label: "Ma", value: 15 }, { label: "Me", value: 13 }, { label: "Je", value: 14 }, { label: "Ve", value: 16 }, { label: "Sa", value: 15 }, { label: "Di", value: 11 }], { moyenne: 14, etendue: true })}
@@ -579,17 +580,17 @@ export const exercicesStatistiques4e: FicheExercicesData = {
         {
           titre: "Les cigognes du marais",
           enonce:
-            "Au printemps, un ornithologue compte chaque jour les cigognes posées dans un marais. Sur cinq jours, il en compte : $6$, $9$, $11$, $14$ et $15$.\na) Calculer la moyenne et la médiane.\nb) Combien de cigognes doit-il compter le sixième jour pour que la moyenne des six jours soit $12$ ?\nc) Avec ce sixième jour, quelle est la nouvelle médiane ?\nd) Quel nombre de cigognes, le sixième jour, laisserait la médiane à $11$ ? Y en a-t-il un seul ?",
+            "Au printemps, un ornithologue compte chaque jour les cigognes posées dans un marais. Sur cinq jours, il en compte : $6$, $9$, $11$, $14$ et $15$.\na) Calculer la moyenne.\nb) Déterminer la médiane.\nc) Combien de cigognes doit-il compter le sixième jour pour que la moyenne des six jours soit $12$ ?\nd) Avec ce sixième jour, quelle est la nouvelle médiane ?\ne) Quel nombre de cigognes, le sixième jour, laisserait la médiane à $11$ ?\nf) Ce nombre est-il le seul possible ?",
           reponses: [
-            { question: "a) moy.", attendu: "11" },
-            { question: "a) méd.", attendu: "11" },
-            { question: "b)", attendu: "17" },
-            { question: "c)", attendu: "12,5" },
-            { question: "d)", attendu: "11" },
-            { question: "d) seul?", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "11" },
+            { question: "b)", attendu: "11" },
+            { question: "c)", attendu: "17" },
+            { question: "d)", attendu: "12,5" },
+            { question: "e)", attendu: "11" },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $6 + 9 + 11 + 14 + 15 = 55$, et $\\dfrac{55}{5} = 11$. La série est déjà rangée : $5$ valeurs, la médiane est la $3^e$, $11$.\nb) Une moyenne de $12$ sur $6$ jours, c'est un total de $12 \\times 6 = 72$ cigognes. Il en a déjà compté $55$ : il faut $72 - 55 = 17$ cigognes le sixième jour.\nc) Je range : $6$, $9$, $11$, $14$, $15$, $17$. $6$ valeurs : la médiane est la moyenne des $3^e$ et $4^e$, $\\dfrac{11 + 14}{2} = 12{,}5$.\nd) Avec $6$ valeurs, la médiane est la moyenne des $3^e$ et $4^e$. Si le sixième nombre vaut $9$ ou moins, les deux valeurs du milieu sont $9$ et $11$ : médiane $10$. S'il vaut $14$ ou plus, ce sont $11$ et $14$ : médiane $12{,}5$. Entre les deux, les valeurs du milieu sont $11$ et ce nombre : il faut qu'il vaille $11$. Il n'y a donc qu'une possibilité : $11$ cigognes.\n⛔ Le piège au c) : garder l'ancienne médiane, $11$. Ajouter une valeur change le nombre de valeurs, donc le rang du milieu.\nRéponse : moyenne et médiane $11$ ; $17$ cigognes ; nouvelle médiane $12{,}5$ ; seul le nombre $11$ garde la médiane à $11$.",
+            "a) $6 + 9 + 11 + 14 + 15 = 55$, et $\\dfrac{55}{5} = 11$.\nb) La série est déjà rangée : $5$ valeurs, la médiane est la $3^e$, $11$.\nc) Une moyenne de $12$ sur $6$ jours, c'est un total de $12 \\times 6 = 72$ cigognes. Il en a déjà compté $55$ : il faut $72 - 55 = 17$ cigognes le sixième jour.\nd) Je range : $6$, $9$, $11$, $14$, $15$, $17$. $6$ valeurs : la médiane est la moyenne des $3^e$ et $4^e$, $\\dfrac{11 + 14}{2} = 12{,}5$.\ne) Avec $6$ valeurs, la médiane est la moyenne des $3^e$ et $4^e$. Si le sixième nombre vaut $9$ ou moins, les deux valeurs du milieu sont $9$ et $11$ : médiane $10$. S'il vaut $14$ ou plus, ce sont $11$ et $14$ : médiane $12{,}5$. Entre les deux, les valeurs du milieu sont $11$ et ce nombre : il faut qu'il vaille $11$.\nf) Il n'y a donc qu'une possibilité : $11$ cigognes.\n⛔ Le piège au d) : garder l'ancienne médiane, $11$. Ajouter une valeur change le nombre de valeurs, donc le rang du milieu.\nRéponse : a) moyenne $11$ ; b) médiane $11$ ; c) $17$ cigognes ; d) nouvelle médiane $12{,}5$ ; e) $11$ cigognes ; f) oui, seul le nombre $11$ garde la médiane à $11$.",
           schema: (
             <div className={DEUX}>
               {rangee([6, 9, 11, 14, 15, 17], 12.5)}
@@ -601,16 +602,16 @@ export const exercicesStatistiques4e: FicheExercicesData = {
         {
           titre: "Les randonnées oubliées",
           enonce:
-            "Pendant l'été, Chloé a fait quatre randonnées. Elle a oublié les distances, mais se souvient de trois résultats : la plus courte faisait $6$ km, la distance médiane est $10$ km et la distance moyenne $11$ km.\na) Quelle distance a-t-elle parcourue en tout ?\nb) Que vaut la somme des deux distances du milieu ?\nc) En déduire la plus longue randonnée, puis l'étendue.\nd) Proposer quatre distances possibles.\ne) Si les distances sont des nombres entiers de km, combien de séries sont possibles ?",
+            "Pendant l'été, Chloé a fait quatre randonnées. Elle a oublié les distances, mais se souvient de trois résultats : la plus courte faisait $6$ km, la distance médiane est $10$ km et la distance moyenne $11$ km.\na) Quelle distance a-t-elle parcourue en tout ?\nb) Que vaut la somme des deux distances du milieu ?\nc) En déduire la plus longue randonnée.\nd) Calculer l'étendue de la série.\ne) Proposer quatre distances possibles.\nf) Si les distances sont des nombres entiers de km, combien de séries sont possibles ?",
           reponses: [
             { question: "a)", attendu: "44" },
             { question: "b)", attendu: "20" },
-            { question: "c) long.", attendu: "18" },
-            { question: "c) ét.", attendu: "12" },
-            { question: "e)", attendu: "5" },
+            { question: "c)", attendu: "18" },
+            { question: "d)", attendu: "12" },
+            { question: "f)", attendu: "5" },
           ],
           correction:
-            "a) Une moyenne de $11$ km sur $4$ randonnées : $11 \\times 4 = 44$ km en tout.\nb) $4$ valeurs : la médiane est la moyenne des $2^e$ et $3^e$ distances rangées. Si leur moyenne vaut $10$, leur somme vaut $10 \\times 2 = 20$ km.\nc) La plus longue : $44 - 6 - 20 = 18$ km. Étendue : $18 - 6 = 12$ km.\nd) Il faut deux distances rangées entre $6$ et $18$, de somme $20$ : par exemple $8$ et $12$. Série : $6$, $8$, $12$, $18$. Je vérifie : $6 + 8 + 12 + 18 = 44$, et $\\dfrac{8 + 12}{2} = 10$.\ne) La $2^e$ distance vaut au moins $6$ (la plus courte) et au plus $10$ (sinon elle dépasserait la $3^e$, qui vaut $20$ moins elle). Cela fait $5$ séries : au milieu, $6$ et $14$, $7$ et $13$, $8$ et $12$, $9$ et $11$, ou $10$ et $10$.\n⛔ Le piège : chercher les quatre distances au hasard. Je pars du TOTAL, que donne la moyenne, puis de la somme du milieu, que donne la médiane : la plus longue tombe toute seule.\nRéponse : $44$ km ; $20$ km ; $18$ km et une étendue de $12$ km ; par exemple $6$, $8$, $12$, $18$ ; $5$ séries possibles.",
+            "a) Une moyenne de $11$ km sur $4$ randonnées : $11 \\times 4 = 44$ km en tout.\nb) $4$ valeurs : la médiane est la moyenne des $2^e$ et $3^e$ distances rangées. Si leur moyenne vaut $10$, leur somme vaut $10 \\times 2 = 20$ km.\nc) La plus longue : $44 - 6 - 20 = 18$ km.\nd) Étendue : $18 - 6 = 12$ km.\ne) Il faut deux distances rangées entre $6$ et $18$, de somme $20$ : par exemple $8$ et $12$. Série : $6$, $8$, $12$, $18$. Je vérifie : $6 + 8 + 12 + 18 = 44$, et $\\dfrac{8 + 12}{2} = 10$.\nf) La $2^e$ distance vaut au moins $6$ (la plus courte) et au plus $10$ (sinon elle dépasserait la $3^e$, qui vaut $20$ moins elle). Cela fait $5$ séries : au milieu, $6$ et $14$, $7$ et $13$, $8$ et $12$, $9$ et $11$, ou $10$ et $10$.\n⛔ Le piège : chercher les quatre distances au hasard. Je pars du TOTAL, que donne la moyenne, puis de la somme du milieu, que donne la médiane : la plus longue tombe toute seule.\nRéponse : $44$ km ; $20$ km ; $18$ km et une étendue de $12$ km ; par exemple $6$, $8$, $12$, $18$ ; $5$ séries possibles.",
           schema: (
             <div className={DEUX}>
               {rangee([6, 8, 12, 18], 10)}

@@ -517,9 +517,9 @@ export const exercicesInfoTableauCroisePremiere: FicheExercicesData = {
         {
           titre: "Le festival et les transports",
           enonce:
-            "Un festival de musique a accueilli $5\\,000$ festivaliers. $40$ % sont venus en voiture seule, $1\\,500$ en train, les autres en covoiturage. $2\\,000$ festivaliers habitent à moins de $50$ km ; parmi eux, $1\\,200$ sont venus en voiture seule et $300$ en train (modèle).\na) Combien sont venus en voiture seule ? en covoiturage ?\nb) Dresser le tableau croisé (distance × transport).\nc) Combien de festivaliers venus de $50$ km ou plus ont covoituré ?\nd) L'an prochain, des navettes de $60$ places iront chercher les festivaliers proches venus en voiture seule. Combien de navettes faut-il ?",
+            "Un festival de musique a accueilli $5\\,000$ festivaliers. $40$ % sont venus en voiture seule, $1\\,500$ en train, les autres en covoiturage. $2\\,000$ festivaliers habitent à moins de $50$ km ; parmi eux, $1\\,200$ sont venus en voiture seule et $300$ en train (modèle).\na) Combien sont venus en voiture seule ?\nb) Combien sont venus en covoiturage ?\nc) Dresser le tableau croisé (distance × transport).\nd) Combien de festivaliers venus de $50$ km ou plus ont covoituré ?\ne) L'an prochain, des navettes de $60$ places iront chercher les festivaliers proches venus en voiture seule. Combien de navettes faut-il ?",
           correction:
-            "a) Voiture seule : $0{,}4 \\times 5\\,000 = 2\\,000$. Covoiturage : $5\\,000 - 2\\,000 - 1\\,500 = 1\\,500$.\nb) Moins de $50$ km, covoiturage : $2\\,000 - 1\\,200 - 300 = 500$.\n$50$ km ou plus : $5\\,000 - 2\\,000 = 3\\,000$ festivaliers, dont voiture seule $2\\,000 - 1\\,200 = 800$ et train $1\\,500 - 300 = 1\\,200$.\nc) Covoiturage de loin : $1\\,500 - 500 = 1\\,000$.\n✔️ Ligne « 50 km ou plus » : $800 + 1\\,200 + 1\\,000 = 3\\,000$.\nd) $1\\,200 \\div 60 = 20$ navettes.\n⭐ Le tableau répond à des questions que l'énoncé ne posait pas directement : c'est pour cela qu'on le dresse.",
+            "a) Voiture seule : $0{,}4 \\times 5\\,000 = 2\\,000$.\nb) Covoiturage : $5\\,000 - 2\\,000 - 1\\,500 = 1\\,500$.\nc) Moins de $50$ km, covoiturage : $2\\,000 - 1\\,200 - 300 = 500$.\n$50$ km ou plus : $5\\,000 - 2\\,000 = 3\\,000$ festivaliers, dont voiture seule $2\\,000 - 1\\,200 = 800$ et train $1\\,500 - 300 = 1\\,200$.\nd) Covoiturage de loin : $1\\,500 - 500 = 1\\,000$.\n✔️ Ligne « 50 km ou plus » : $800 + 1\\,200 + 1\\,000 = 3\\,000$.\ne) $1\\,200 \\div 60 = 20$ navettes.\n⭐ Le tableau répond à des questions que l'énoncé ne posait pas directement : c'est pour cela qu'on le dresse.",
           schema: ecranSeulement(
             tableauProba(
               ["", "Voiture seule", "Train", "Covoiturage", "Total"],
@@ -531,10 +531,10 @@ export const exercicesInfoTableauCroisePremiere: FicheExercicesData = {
             ),
           ),
           reponses: [
-            { question: "a) voiture seule", attendu: "2 000" },
-            { question: "a) covoiturage", attendu: "1 500" },
-            { question: "c)", attendu: "1 000" },
-            { question: "d)", attendu: "20" },
+            { question: "a)", attendu: "2 000" },
+            { question: "b)", attendu: "1 500" },
+            { question: "d)", attendu: "1 000" },
+            { question: "e)", attendu: "20" },
           ],
           micros: ["info_tab_construire", "info_tab_completer", "info_tab_lire"],
         },

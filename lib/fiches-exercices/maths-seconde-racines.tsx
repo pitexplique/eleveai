@@ -160,15 +160,15 @@ export const exercicesRacinesSeconde: FicheExercicesData = {
           micros: ["racine_simplification"],
         },
         {
-          enonce: "a) Un élève écrit $\\sqrt{80} = 2\\sqrt{20}$. Est-ce juste ? Est-ce fini ?\nb) Simplifier $\\sqrt{300}$.",
+          enonce: "a) Un élève écrit $\\sqrt{80} = 2\\sqrt{20}$. Est-ce juste ?\nb) Le calcul de cet élève est-il fini ?\nc) Simplifier $\\sqrt{80}$ au maximum.\nd) Simplifier $\\sqrt{300}$.",
           reponses: [
-            { question: "a) Est-ce juste ?", attendu: ["oui", "vrai"] },
-            { question: "a) Est-ce fini ?", attendu: ["non", "faux"] },
-            { question: "a) √(80) simplifié", attendu: ["4√(5)", "4√5"], exact: true },
-            { question: "b)", attendu: ["10√(3)", "10√3"], exact: true },
+            { question: "a)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["4√(5)", "4√5"], exact: true },
+            { question: "d)", attendu: ["10√(3)", "10√3"], exact: true },
           ],
           correction:
-            "a) C'est juste : $80 = 4 \\times 20$, donc $\\sqrt{80} = 2\\sqrt{20}$. Mais ce n'est pas fini : $20 = 4 \\times 5$ contient encore un carré.\n$2\\sqrt{20} = 2 \\times 2\\sqrt{5} = 4\\sqrt{5}$.\nPlus rapide : on prend le PLUS GRAND carré. $80 = 16 \\times 5$, donc $\\sqrt{80} = 4\\sqrt{5}$ en une seule étape.\nb) $300 = 100 \\times 3$, donc $\\sqrt{300} = 10\\sqrt{3}$.\n⭐ On s'arrête quand le nombre sous la racine ne contient plus aucun carré parfait.",
+            "a) C'est juste : $80 = 4 \\times 20$, donc $\\sqrt{80} = 2\\sqrt{20}$.\nb) Ce n'est pas fini : $20 = 4 \\times 5$ contient encore un carré.\nc) $2\\sqrt{20} = 2 \\times 2\\sqrt{5} = 4\\sqrt{5}$.\nPlus rapide : on prend le PLUS GRAND carré. $80 = 16 \\times 5$, donc $\\sqrt{80} = 4\\sqrt{5}$ en une seule étape.\nd) $300 = 100 \\times 3$, donc $\\sqrt{300} = 10\\sqrt{3}$.\n⭐ On s'arrête quand le nombre sous la racine ne contient plus aucun carré parfait.",
           micros: ["racine_simplification"],
         },
         {
@@ -254,15 +254,15 @@ export const exercicesRacinesSeconde: FicheExercicesData = {
           micros: ["racine_produit"],
         },
         {
-          enonce: "On sait que $\\sqrt{5} \\approx 2{,}24$.\na) Quel est le signe de $2 - \\sqrt{5}$ ? Et celui de $3 - \\sqrt{5}$ ?\nb) En déduire $\\sqrt{\\left(2 - \\sqrt{5}\\right)^2}$ et $\\sqrt{\\left(3 - \\sqrt{5}\\right)^2}$, écrits sans racine du carré.",
+          enonce: "On sait que $\\sqrt{5} \\approx 2{,}24$.\na) Quel est le signe de $2 - \\sqrt{5}$ ?\nb) Quel est le signe de $3 - \\sqrt{5}$ ?\nc) En déduire $\\sqrt{\\left(2 - \\sqrt{5}\\right)^2}$ et $\\sqrt{\\left(3 - \\sqrt{5}\\right)^2}$, écrits sans racine du carré.",
           reponses: [
-            { question: "a) 2 - √(5)", attendu: ["négatif", "négatif strictement"] },
-            { question: "a) 3 - √(5)", attendu: ["positif", "positif strictement"] },
-            { question: "b) √((2 - √(5))^2)", attendu: ["√(5) - 2", "√5 - 2", "-2 + √(5)", "-2 + √5"], exact: true },
-            { question: "b) √((3 - √(5))^2)", attendu: ["3 - √(5)", "3 - √5", "-√(5) + 3", "-√5 + 3"], exact: true },
+            { question: "a)", attendu: ["négatif", "négatif strictement"] },
+            { question: "b)", attendu: ["positif", "positif strictement"] },
+            { question: "c) √((2 - √(5))^2)", attendu: ["√(5) - 2", "√5 - 2", "-2 + √(5)", "-2 + √5"], exact: true },
+            { question: "c) √((3 - √(5))^2)", attendu: ["3 - √(5)", "3 - √5", "-√(5) + 3", "-√5 + 3"], exact: true },
           ],
           correction:
-            "a) $2 - \\sqrt{5} \\approx 2 - 2{,}24 = -0{,}24$ : il est négatif. $3 - \\sqrt{5} \\approx 3 - 2{,}24 = 0{,}76$ : il est positif.\nb) On utilise $\\sqrt{x^2} = |x|$ : la racine du carré rend le nombre sans son signe.\n$2 - \\sqrt{5}$ est négatif, donc on prend son opposé : $\\sqrt{\\left(2 - \\sqrt{5}\\right)^2} = \\sqrt{5} - 2$.\n$3 - \\sqrt{5}$ est positif, donc il reste tel quel : $\\sqrt{\\left(3 - \\sqrt{5}\\right)^2} = 3 - \\sqrt{5}$.\n⛔ Le piège : répondre $2 - \\sqrt{5}$. Ce nombre est négatif, et une racine carrée ne l'est jamais.",
+            "a) $2 - \\sqrt{5} \\approx 2 - 2{,}24 = -0{,}24$ : il est négatif.\nb) $3 - \\sqrt{5} \\approx 3 - 2{,}24 = 0{,}76$ : il est positif.\nc) On utilise $\\sqrt{x^2} = |x|$ : la racine du carré rend le nombre sans son signe.\n$2 - \\sqrt{5}$ est négatif, donc on prend son opposé : $\\sqrt{\\left(2 - \\sqrt{5}\\right)^2} = \\sqrt{5} - 2$.\n$3 - \\sqrt{5}$ est positif, donc il reste tel quel : $\\sqrt{\\left(3 - \\sqrt{5}\\right)^2} = 3 - \\sqrt{5}$.\n⛔ Le piège : répondre $2 - \\sqrt{5}$. Ce nombre est négatif, et une racine carrée ne l'est jamais.",
           micros: ["racine_carre_de_a2"],
         },
         {
@@ -278,16 +278,16 @@ export const exercicesRacinesSeconde: FicheExercicesData = {
           micros: ["racine_somme", "racine_produit"],
         },
         {
-          enonce: "On étudie la fonction racine carrée, $f(x) = \\sqrt{x}$.\na) Calculer l'image de $1$, puis celle de $2{,}25$.\nb) Quel nombre a pour image $3$ ?\nc) Quelle est l'image de $-2$ ?\nd) Ranger $0{,}5$ ; $0{,}5^2$ et $\\sqrt{0{,}5}$ du plus petit au plus grand.",
+          enonce: "On étudie la fonction racine carrée, $f(x) = \\sqrt{x}$.\na) Calculer l'image de $1$.\nb) Calculer l'image de $2{,}25$.\nc) Quel nombre a pour image $3$ ?\nd) Quelle est l'image de $-2$ ?\ne) Ranger $0{,}5$ ; $0{,}5^2$ et $\\sqrt{0{,}5}$ du plus petit au plus grand.",
           reponses: [
-            { question: "a) f(1)", attendu: "1" },
-            { question: "a) f(2,25)", attendu: "1,5" },
-            { question: "b)", attendu: "9" },
-            { question: "c)", attendu: ["pas d'image", "aucune", "n'existe pas", "impossible"] },
-            { question: "d)", attendu: "0,5^2 < 0,5 < √(0,5)", ordre: true, tolerance: 0.01 },
+            { question: "a)", attendu: "1" },
+            { question: "b)", attendu: "1,5" },
+            { question: "c)", attendu: "9" },
+            { question: "d)", attendu: ["pas d'image", "aucune", "n'existe pas", "impossible"] },
+            { question: "e)", attendu: "0,5^2 < 0,5 < √(0,5)", ordre: true, tolerance: 0.01 },
           ],
           correction:
-            "a) $f(1) = \\sqrt{1} = 1$. Et $f(2{,}25) = \\sqrt{2{,}25} = 1{,}5$, car $1{,}5^2 = 2{,}25$.\nb) On cherche $x$ tel que $\\sqrt{x} = 3$. C'est $x = 3^2 = 9$.\nc) $-2$ n'a pas d'image : la courbe n'existe pas à gauche de zéro. Le domaine de $f$ est $[0\\,;\\,+\\infty[$.\nd) $0{,}5^2 = 0{,}25$ et $\\sqrt{0{,}5} \\approx 0{,}71$. Donc $0{,}5^2 < 0{,}5 < \\sqrt{0{,}5}$.\n⛔ Le piège au d) : croire que la racine rend toujours plus petit. Entre $0$ et $1$, c'est le contraire : la racine rend plus GRAND.",
+            "a) $f(1) = \\sqrt{1} = 1$.\nb) $f(2{,}25) = \\sqrt{2{,}25} = 1{,}5$, car $1{,}5^2 = 2{,}25$.\nc) On cherche $x$ tel que $\\sqrt{x} = 3$. C'est $x = 3^2 = 9$.\nd) $-2$ n'a pas d'image : la courbe n'existe pas à gauche de zéro. Le domaine de $f$ est $[0\\,;\\,+\\infty[$.\ne) $0{,}5^2 = 0{,}25$ et $\\sqrt{0{,}5} \\approx 0{,}71$. Donc $0{,}5^2 < 0{,}5 < \\sqrt{0{,}5}$.\n⛔ Le piège au e) : croire que la racine rend toujours plus petit. Entre $0$ et $1$, c'est le contraire : la racine rend plus GRAND.",
           schema: courbeRacine(),
           micros: ["racine_domaine"],
         },
@@ -318,17 +318,19 @@ export const exercicesRacinesSeconde: FicheExercicesData = {
         },
         {
           titre: "Un triangle rectangle ?",
-          enonce: "Dans un triangle $ABC$ : $AB = 2\\sqrt{3}$ cm, $BC = 3\\sqrt{3}$ cm et $AC = \\sqrt{39}$ cm.\na) Calculer $AB^2$, $BC^2$ et $AC^2$.\nb) Le triangle est-il rectangle ? Si oui, en quel sommet ?\nc) Calculer son périmètre exact. Peut-on le simplifier ?\nd) Calculer son aire.",
+          enonce: "Dans un triangle $ABC$ : $AB = 2\\sqrt{3}$ cm, $BC = 3\\sqrt{3}$ cm et $AC = \\sqrt{39}$ cm.\na) Calculer $AB^2$, $BC^2$ et $AC^2$.\nb) Le triangle est-il rectangle ?\nc) En quel sommet le triangle est-il rectangle ?\nd) Calculer son périmètre exact.\ne) Peut-on simplifier l'écriture de ce périmètre ?\nf) Calculer son aire.",
           reponses: [
             { question: "a) AB²", attendu: "12" },
             { question: "a) BC²", attendu: "27" },
             { question: "a) AC²", attendu: "39" },
-            { question: "b)", attendu: ["B", "en B", "rectangle en B", "oui, en B"] },
-            { question: "c)", attendu: ["5√(3) + √(39)", "5√3 + √39", "√(39) + 5√(3)", "√39 + 5√3", "5√(3) + √(39) cm", "5√3 + √39 cm"], exact: true },
-            { question: "d)", attendu: "9 cm²" },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["B", "en B", "rectangle en B", "oui, en B"] },
+            { question: "d)", attendu: ["5√(3) + √(39)", "5√3 + √39", "√(39) + 5√(3)", "√39 + 5√3", "5√(3) + √(39) cm", "5√3 + √39 cm"], exact: true },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: "9 cm²" },
           ],
           correction:
-            "a) $AB^2 = \\left(2\\sqrt{3}\\right)^2 = 4 \\times 3 = 12$. $BC^2 = \\left(3\\sqrt{3}\\right)^2 = 9 \\times 3 = 27$. $AC^2 = 39$.\nb) $AB^2 + BC^2 = 12 + 27 = 39 = AC^2$. D'après la réciproque du théorème de Pythagore, le triangle est rectangle en $B$, le sommet opposé au plus grand côté.\nc) $2\\sqrt{3} + 3\\sqrt{3} + \\sqrt{39} = 5\\sqrt{3} + \\sqrt{39}$ cm. On ne peut pas aller plus loin : $39 = 3 \\times 13$ ne contient aucun carré parfait, et les radicaux sont différents.\nd) Les côtés de l'angle droit sont $AB$ et $BC$. L'aire vaut $\\dfrac{AB \\times BC}{2} = \\dfrac{2\\sqrt{3} \\times 3\\sqrt{3}}{2} = \\dfrac{6 \\times 3}{2} = 9$ cm².\n⭐ Des longueurs avec des racines, et une aire entière : $\\sqrt{3} \\times \\sqrt{3} = 3$.",
+            "a) $AB^2 = \\left(2\\sqrt{3}\\right)^2 = 4 \\times 3 = 12$. $BC^2 = \\left(3\\sqrt{3}\\right)^2 = 9 \\times 3 = 27$. $AC^2 = 39$.\nb) $AB^2 + BC^2 = 12 + 27 = 39 = AC^2$. D'après la réciproque du théorème de Pythagore, le triangle est rectangle.\nc) Il est rectangle en $B$, le sommet opposé au plus grand côté.\nd) $2\\sqrt{3} + 3\\sqrt{3} + \\sqrt{39} = 5\\sqrt{3} + \\sqrt{39}$ cm.\ne) Non, on ne peut pas aller plus loin : $39 = 3 \\times 13$ ne contient aucun carré parfait, et les radicaux sont différents.\nf) Les côtés de l'angle droit sont $AB$ et $BC$. L'aire vaut $\\dfrac{AB \\times BC}{2} = \\dfrac{2\\sqrt{3} \\times 3\\sqrt{3}}{2} = \\dfrac{6 \\times 3}{2} = 9$ cm².\n⭐ Des longueurs avec des racines, et une aire entière : $\\sqrt{3} \\times \\sqrt{3} = 3$.",
           micros: ["racine_produit", "racine_somme"],
         },
         {
@@ -345,13 +347,13 @@ export const exercicesRacinesSeconde: FicheExercicesData = {
         },
         {
           titre: "Le secret de la feuille A4",
-          enonce: "Une feuille A4 mesure $21$ cm sur $29{,}7$ cm.\na) Calculer $\\dfrac{29{,}7}{21}$, arrondi au millième. Comparer avec $\\sqrt{2}$.\nb) On coupe une feuille de côtés $1$ et $\\sqrt{2}$ en deux, au milieu de son grand côté. Quels sont les côtés de chaque moitié ?\nc) Montrer que, pour une moitié, le grand côté divisé par le petit vaut encore $\\sqrt{2}$.\nd) Sur une photocopieuse, le bouton « A4 vers A3 » règle le zoom sur $141\\,\\%$. Pourquoi ce nombre ?",
+          enonce: "Une feuille A4 mesure $21$ cm sur $29{,}7$ cm.\na) Calculer $\\dfrac{29{,}7}{21}$, arrondi au millième.\nb) Comparer ce résultat avec $\\sqrt{2}$.\nc) On coupe une feuille de côtés $1$ et $\\sqrt{2}$ en deux, au milieu de son grand côté. Quels sont les côtés de chaque moitié ?\nd) Montrer que, pour une moitié, le grand côté divisé par le petit vaut encore $\\sqrt{2}$.\ne) Sur une photocopieuse, le bouton « A4 vers A3 » règle le zoom sur $141\\,\\%$. Pourquoi ce nombre ?",
           reponses: [
             { question: "a)", attendu: "1,414", tolerance: 0.001 },
-            { question: "b)", attendu: "1 ; √(2)/2" },
+            { question: "c)", attendu: "1 ; √(2)/2" },
           ],
           correction:
-            "a) $\\dfrac{29{,}7}{21} \\approx 1{,}414$. Et $\\sqrt{2} \\approx 1{,}414$ aussi : c'est $\\sqrt{2}$ au millième près.\nb) Le grand côté $\\sqrt{2}$ est coupé en deux. Chaque moitié mesure $1$ sur $\\dfrac{\\sqrt{2}}{2}$.\nc) Le grand côté est maintenant $1$, le petit $\\dfrac{\\sqrt{2}}{2}$. On calcule $1 \\div \\dfrac{\\sqrt{2}}{2} = \\dfrac{2}{\\sqrt{2}}$.\nOr $2 = \\sqrt{2} \\times \\sqrt{2}$, donc $\\dfrac{2}{\\sqrt{2}} = \\dfrac{\\sqrt{2} \\times \\sqrt{2}}{\\sqrt{2}} = \\sqrt{2}$.\nd) Une A3, c'est deux A4 côte à côte, et elle a la même forme. On passe donc de l'une à l'autre en multipliant chaque côté par $\\sqrt{2} \\approx 1{,}41$ : c'est le zoom de $141\\,\\%$.\n⭐ C'est la seule forme de feuille qui garde la même forme quand on la coupe en deux.",
+            "a) $\\dfrac{29{,}7}{21} \\approx 1{,}414$.\nb) $\\sqrt{2} \\approx 1{,}414$ aussi : c'est $\\sqrt{2}$ au millième près.\nc) Le grand côté $\\sqrt{2}$ est coupé en deux. Chaque moitié mesure $1$ sur $\\dfrac{\\sqrt{2}}{2}$.\nd) Le grand côté est maintenant $1$, le petit $\\dfrac{\\sqrt{2}}{2}$. On calcule $1 \\div \\dfrac{\\sqrt{2}}{2} = \\dfrac{2}{\\sqrt{2}}$.\nOr $2 = \\sqrt{2} \\times \\sqrt{2}$, donc $\\dfrac{2}{\\sqrt{2}} = \\dfrac{\\sqrt{2} \\times \\sqrt{2}}{\\sqrt{2}} = \\sqrt{2}$.\ne) Une A3, c'est deux A4 côte à côte, et elle a la même forme. On passe donc de l'une à l'autre en multipliant chaque côté par $\\sqrt{2} \\approx 1{,}41$ : c'est le zoom de $141\\,\\%$.\n⭐ C'est la seule forme de feuille qui garde la même forme quand on la coupe en deux.",
           micros: ["racine_calcul", "racine_produit"],
         },
       ],

@@ -340,7 +340,7 @@ export const exercicesFctInverseStmg: FicheExercicesData = {
         {
           titre: "Deux hyperboles à l'atelier",
           enonce:
-            "Une cheffe d'atelier compare deux commandes (modèle). Avec $x$ ouvriers, la durée en heures suit $f(x) = \\dfrac{k}{x}$ pour la commande n° 1 (la courbe qui passe par le point A), et $g(x) = \\dfrac{m}{x}$ pour la commande n° 2 (la courbe qui passe par le point B).\na) Lis les coordonnées de A et calcule $k$.\nb) Lis les coordonnées de B et calcule $m$.\nc) Calcule $f(4)$.\nd) Calcule $g(4)$.\ne) Pour un même nombre d'ouvriers, combien de fois la commande n° 2 est-elle plus longue ?",
+            "Une cheffe d'atelier compare deux commandes (modèle). Avec $x$ ouvriers, la durée en heures suit $f(x) = \\dfrac{k}{x}$ pour la commande n° 1 (la courbe qui passe par le point A), et $g(x) = \\dfrac{m}{x}$ pour la commande n° 2 (la courbe qui passe par le point B).\na) Lis les coordonnées du point A.\nb) Calcule $k$.\nc) Lis les coordonnées du point B.\nd) Calcule $m$.\ne) Calcule $f(4)$.\nf) Calcule $g(4)$.\ng) Pour un même nombre d'ouvriers, combien de fois la commande n° 2 est-elle plus longue ?",
           figure: repere(
             [-1, 13, -1, 13],
             [
@@ -352,14 +352,16 @@ export const exercicesFctInverseStmg: FicheExercicesData = {
             true,
           ),
           reponses: [
-            { question: "a)", attendu: "6" },
-            { question: "b)", attendu: "12" },
-            { question: "c)", attendu: "1,5 h" },
-            { question: "d)", attendu: "3 h" },
-            { question: "e)", attendu: "2" },
+            { question: "a)", attendu: "(2 ; 3)", ordre: true },
+            { question: "b)", attendu: "6" },
+            { question: "c)", attendu: "(3 ; 4)", ordre: true },
+            { question: "d)", attendu: "12" },
+            { question: "e)", attendu: "1,5 h" },
+            { question: "f)", attendu: "3 h" },
+            { question: "g)", attendu: "2" },
           ],
           correction:
-            "a) A a pour coordonnées $(2\\,;\\,3)$ : $k = 2 \\times 3 = 6$.\nb) B a pour coordonnées $(3\\,;\\,4)$ : $m = 3 \\times 4 = 12$.\nc) $f(4) = 6 \\div 4 = 1{,}5$ h.\nd) $g(4) = 12 \\div 4 = 3$ h.\ne) $3 \\div 1{,}5 = 2$ : la commande n° 2 est deux fois plus longue, car 12 est le double de 6.\n⛔ Le piège au a) : prendre l'ordonnée de A pour $k$. C'est le PRODUIT des deux coordonnées.\nRéponse : a) 6 ; b) 12 ; c) 1,5 h ; d) 3 h ; e) 2.",
+            "a) A a pour coordonnées $(2\\,;\\,3)$.\nb) $k = 2 \\times 3 = 6$.\nc) B a pour coordonnées $(3\\,;\\,4)$.\nd) $m = 3 \\times 4 = 12$.\ne) $f(4) = 6 \\div 4 = 1{,}5$ h.\nf) $g(4) = 12 \\div 4 = 3$ h.\ng) $3 \\div 1{,}5 = 2$ : la commande n° 2 est deux fois plus longue, car 12 est le double de 6.\n⛔ Le piège au b) : prendre l'ordonnée de A pour $k$. C'est le PRODUIT des deux coordonnées.\nRéponse : a) $(2\\,;\\,3)$ ; b) 6 ; c) $(3\\,;\\,4)$ ; d) 12 ; e) 1,5 h ; f) 3 h ; g) 2.",
           micros: ["fctT_inverse_courbe"],
         },
       ],

@@ -361,7 +361,7 @@ export const exercicesGraphiqueCm2: FicheExercicesData = {
         },
         {
           enonce:
-            "Une fromagère a vendu 40 fromages ce matin. Le diagramme circulaire montre les sortes de fromage.\na) Quel fromage occupe la moitié du disque ? Combien en a-t-elle vendu ?\nb) Le brie occupe le quart du disque. Combien de bries ?\nc) Combien de chèvres et de roqueforts en tout ?\nd) Elle a vendu 6 chèvres. Combien de roqueforts ?",
+            "Une fromagère a vendu 40 fromages ce matin. Le diagramme circulaire montre les sortes de fromage.\na) Quel fromage occupe la moitié du disque ?\nb) Combien de fromages de cette sorte a-t-elle vendus ?\nc) Le brie occupe le quart du disque. Combien de bries ?\nd) Combien de chèvres et de roqueforts en tout ?\ne) Elle a vendu 6 chèvres. Combien de roqueforts ?",
           figure: camembert([
             { label: "comté", value: 20 },
             { label: "chèvre", value: 6 },
@@ -369,7 +369,7 @@ export const exercicesGraphiqueCm2: FicheExercicesData = {
             { label: "roquefort", value: 4 },
           ], false),
           correction:
-            "Le disque entier, c'est les 40 fromages.\na) Le comté occupe la moitié du disque.\nLa moitié de 40 : 40 ÷ 2 = 20 comtés.\nb) Le quart de 40 : 40 ÷ 4 = 10 bries.\nc) J'enlève le comté et le brie : 40 − 20 − 10 = 10.\nIl reste 10 fromages : les chèvres et les roqueforts réunis.\nd) 10 − 6 = 4 roqueforts.\n⛔ Le piège : chercher un nombre sur le disque. Il n'y en a pas. Je pars du total, 40.\nRéponse : a) le comté, 20 ; b) 10 bries ; c) 10 fromages ; d) 4 roqueforts.",
+            "Le disque entier, c'est les 40 fromages.\na) Le comté occupe la moitié du disque.\nb) La moitié de 40 : 40 ÷ 2 = 20 comtés.\nc) Le quart de 40 : 40 ÷ 4 = 10 bries.\nd) J'enlève le comté et le brie : 40 − 20 − 10 = 10.\nIl reste 10 fromages : les chèvres et les roqueforts réunis.\ne) 10 − 6 = 4 roqueforts.\n⛔ Le piège : chercher un nombre sur le disque. Il n'y en a pas. Je pars du total, 40.\nRéponse : a) le comté ; b) 20 comtés ; c) 10 bries ; d) 10 fromages ; e) 4 roqueforts.",
           schema: ecranSeulement(
             camembert([
               { label: "comté", value: 20 },
@@ -379,11 +379,11 @@ export const exercicesGraphiqueCm2: FicheExercicesData = {
             ]),
           ),
           reponses: [
-            { question: "a) nom", attendu: ["comté", "le comté"] },
-            { question: "a) nb", attendu: "20" },
-            { question: "b)", attendu: "10" },
+            { question: "a)", attendu: ["comté", "le comté"] },
+            { question: "b)", attendu: "20" },
             { question: "c)", attendu: "10" },
-            { question: "d)", attendu: "4" },
+            { question: "d)", attendu: "10" },
+            { question: "e)", attendu: "4" },
           ],
           micros: ["graphique_lire"],
         },
@@ -553,7 +553,7 @@ export const exercicesGraphiqueCm2: FicheExercicesData = {
         },
         {
           enonce:
-            "Une maraîchère vend des paniers de légumes chaque semaine. Elle a commencé le diagramme. Il manque les semaines 3 et 4.\na) Combien de paniers la semaine 1 ? Et la semaine 2 ?\nb) Semaine 3 : 25 paniers. Semaine 4 : 45 paniers. Où s'arrête la barre de la semaine 4 ?\nA : sur la ligne 40.\nB : sur la ligne 50.\nC : au milieu, entre 40 et 50.\nc) Quelle semaine a-t-elle vendu le plus de paniers ?\nd) Combien de paniers en quatre semaines ?",
+            "Une maraîchère vend des paniers de légumes chaque semaine. Elle a commencé le diagramme. Il manque les semaines 3 et 4.\na) Combien de paniers la semaine 1 ?\nb) Combien de paniers la semaine 2 ?\nc) Semaine 3 : 25 paniers. Semaine 4 : 45 paniers. Où s'arrête la barre de la semaine 4 ?\nA : sur la ligne 40.\nB : sur la ligne 50.\nC : au milieu, entre 40 et 50.\nd) Quelle semaine a-t-elle vendu le plus de paniers ?\ne) Combien de paniers en quatre semaines ?",
           figure: barres([
             { label: "S1", value: 35 },
             { label: "S2", value: 40 },
@@ -561,7 +561,7 @@ export const exercicesGraphiqueCm2: FicheExercicesData = {
             { label: "S4", value: 45 },
           ], { pas: 10, manque: [2, 3], unite: "paniers" }),
           correction:
-            "L'axe va de 10 en 10.\na) La barre S1 s'arrête au milieu, entre 30 et 40 : 35 paniers.\nLa barre S2 s'arrête sur la ligne 40 : 40 paniers.\nb) 25 est au milieu, entre 20 et 30. La barre S3 s'arrête là.\n45 est au milieu, entre 40 et 50. La barre S4 s'arrête là : c'est la réponse C.\nc) Je compare 35, 40, 25 et 45. La semaine 4 gagne, avec 45 paniers.\nd) 35 + 40 + 25 + 45 = 145 paniers.\n⛔ Le piège au c) : choisir S2, la plus haute barre déjà dessinée. Je compare aussi les barres que j'ai ajoutées.\nRéponse : a) 35 et 40 ; b) C, au milieu entre 40 et 50 ; c) la semaine 4 ; d) 145 paniers.",
+            "L'axe va de 10 en 10.\na) La barre S1 s'arrête au milieu, entre 30 et 40 : 35 paniers.\nb) La barre S2 s'arrête sur la ligne 40 : 40 paniers.\nc) 25 est au milieu, entre 20 et 30. La barre S3 s'arrête là.\n45 est au milieu, entre 40 et 50. La barre S4 s'arrête là : c'est la réponse C.\nd) Je compare 35, 40, 25 et 45. La semaine 4 gagne, avec 45 paniers.\ne) 35 + 40 + 25 + 45 = 145 paniers.\n⛔ Le piège au d) : choisir S2, la plus haute barre déjà dessinée. Je compare aussi les barres que j'ai ajoutées.\nRéponse : a) 35 paniers ; b) 40 paniers ; c) C, au milieu entre 40 et 50 ; d) la semaine 4 ; e) 145 paniers.",
           schema: ecranSeulement(
             barres([
               { label: "S1", value: 35 },
@@ -571,11 +571,11 @@ export const exercicesGraphiqueCm2: FicheExercicesData = {
             ], { pas: 10, surligne: 3, unite: "paniers" }),
           ),
           reponses: [
-            { question: "a) S1", attendu: "35" },
-            { question: "a) S2", attendu: "40" },
-            { question: "b)", attendu: "C" },
-            { question: "c)", attendu: ["4", "S4"] },
-            { question: "d)", attendu: "145" },
+            { question: "a)", attendu: "35" },
+            { question: "b)", attendu: "40" },
+            { question: "c)", attendu: "C" },
+            { question: "d)", attendu: ["4", "S4"] },
+            { question: "e)", attendu: "145" },
           ],
           micros: ["graphique_lire", "graphique_completer"],
         },
@@ -638,7 +638,7 @@ export const exercicesGraphiqueCm2: FicheExercicesData = {
         },
         {
           enonce:
-            "Une mairie affiche ce diagramme : « Comment nos 50 employés viennent au travail ». Lis-le avec soin.\na) Combien d'employés viennent en voiture ? Et à vélo ?\nb) Combien viennent en bus ? Et à pied ?\nc) Calcule le total du diagramme.\nd) L'affiche dit « 50 employés ». Le diagramme est-il d'accord ?",
+            "Une mairie affiche ce diagramme : « Comment nos 50 employés viennent au travail ». Lis-le avec soin.\na) Combien d'employés viennent en voiture ?\nb) Combien d'employés viennent à vélo ?\nc) Combien d'employés viennent en bus ?\nd) Combien d'employés viennent à pied ?\ne) Calcule le total du diagramme.\nf) L'affiche dit « 50 employés ». Le diagramme est-il d'accord ?",
           figure: barres([
             { label: "voiture", value: 25 },
             { label: "vélo", value: 15 },
@@ -646,14 +646,14 @@ export const exercicesGraphiqueCm2: FicheExercicesData = {
             { label: "à pied", value: 10 },
           ], { pas: 10, unite: "employés" }),
           correction:
-            "L'axe va de 10 en 10.\na) La barre voiture s'arrête au milieu, entre 20 et 30 : 25.\nLa barre vélo s'arrête au milieu, entre 10 et 20 : 15.\nb) La barre bus s'arrête au milieu, entre 0 et 10 : 5.\nLa barre à pied est sur la ligne 10 : 10.\nc) 25 + 15 + 5 + 10 = 55 employés.\nd) Non. Le diagramme compte 55 employés. L'affiche en annonce 50.\nIl y a 55 − 50 = 5 employés de trop : une barre est fausse, ou bien le titre.\n⛔ Le piège : croire le titre sans vérifier. Je refais toujours l'addition.\nRéponse : a) 25 et 15 ; b) 5 et 10 ; c) 55 ; d) non, 5 de trop.",
+            "L'axe va de 10 en 10.\na) La barre voiture s'arrête au milieu, entre 20 et 30 : 25.\nb) La barre vélo s'arrête au milieu, entre 10 et 20 : 15.\nc) La barre bus s'arrête au milieu, entre 0 et 10 : 5.\nd) La barre à pied est sur la ligne 10 : 10.\ne) 25 + 15 + 5 + 10 = 55 employés.\nf) Non. Le diagramme compte 55 employés. L'affiche en annonce 50.\nIl y a 55 − 50 = 5 employés de trop : une barre est fausse, ou bien le titre.\n⛔ Le piège : croire le titre sans vérifier. Je refais toujours l'addition.\nRéponse : a) 25 ; b) 15 ; c) 5 ; d) 10 ; e) 55 ; f) non, 5 de trop.",
           reponses: [
-            { question: "a) voiture", attendu: "25" },
-            { question: "a) vélo", attendu: "15" },
-            { question: "b) bus", attendu: "5" },
-            { question: "b) à pied", attendu: "10" },
-            { question: "c)", attendu: "55" },
-            { question: "d)", attendu: "non" },
+            { question: "a)", attendu: "25" },
+            { question: "b)", attendu: "15" },
+            { question: "c)", attendu: "5" },
+            { question: "d)", attendu: "10" },
+            { question: "e)", attendu: "55" },
+            { question: "f)", attendu: "non" },
           ],
           micros: ["graphique_lire", "graphique_interpreter", "graphique_defi"],
         },
@@ -674,34 +674,34 @@ export const exercicesGraphiqueCm2: FicheExercicesData = {
         {
           titre: "La durée du jour",
           enonce:
-            "Une astronome étudie la durée du jour à Paris. C'est le temps entre le lever et le coucher du Soleil. Elle la note le 15 de chaque mois, arrondie à l'heure.\na) Combien d'heures dure le jour en janvier ?\nb) Combien d'heures en juin ? Combien d'heures de plus qu'en janvier ?\nc) D'un mois au suivant, quand le jour gagne-t-il le plus d'heures ?\nA : de février à mars, et de mars à avril, à égalité.\nB : seulement de février à mars.\nC : de mai à juin.\nd) Une journée entière dure 24 heures. En juin, fait-il jour plus de la moitié du temps ? Et en janvier ?",
+            "Une astronome étudie la durée du jour à Paris. C'est le temps entre le lever et le coucher du Soleil. Elle la note le 15 de chaque mois, arrondie à l'heure.\na) Combien d'heures dure le jour en janvier ?\nb) Combien d'heures dure le jour en juin ?\nc) En juin, combien d'heures de jour y a-t-il de plus qu'en janvier ?\nd) D'un mois au suivant, quand le jour gagne-t-il le plus d'heures ?\nA : de février à mars, et de mars à avril, à égalité.\nB : seulement de février à mars.\nC : de mai à juin.\ne) Une journée entière dure 24 heures. En juin, fait-il jour plus de la moitié du temps ?\nf) En janvier, fait-il jour plus de la moitié du temps ?",
           figure: courbe(["jan", "fév", "mar", "avr", "mai", "juin"], [9, 10, 12, 14, 15, 16], 2, { unite: "heures" }),
           correction:
-            "L'axe va de 2 en 2.\na) Le point de janvier est au milieu, entre 8 et 10. Je lis 9 heures.\nb) Le point de juin est sur la ligne 16 : 16 heures.\n16 − 9 = 7 heures de plus qu'en janvier.\nc) Le point de mai est au milieu, entre 14 et 16 : 15.\nJe calcule chaque gain. Janvier à février : 10 − 9 = 1. Février à mars : 12 − 10 = 2.\nMars à avril : 14 − 12 = 2. Avril à mai : 15 − 14 = 1. Mai à juin : 16 − 15 = 1.\nDeux gains sont à égalité, 2 heures chacun : de février à mars, et de mars à avril. C'est la réponse A.\nd) La moitié de 24 heures : 24 ÷ 2 = 12 heures.\nEn juin, 16 heures, c'est plus que 12 : oui.\nEn janvier, 9 heures, c'est moins que 12 : non. La nuit est plus longue que le jour.\n⭐ L'astronome le sait : le jour le plus long de l'année tombe vers le 21 juin.\n⛔ Le piège au c) : s'arrêter au premier gain de 2. Je relis toute la liste.\nRéponse : a) 9 heures ; b) 16 heures, 7 de plus ; c) A, de février à mars et de mars à avril ; d) oui en juin, non en janvier.",
+            "L'axe va de 2 en 2.\na) Le point de janvier est au milieu, entre 8 et 10. Je lis 9 heures.\nb) Le point de juin est sur la ligne 16 : 16 heures.\nc) 16 − 9 = 7 heures de plus qu'en janvier.\nd) Le point de mai est au milieu, entre 14 et 16 : 15.\nJe calcule chaque gain. Janvier à février : 10 − 9 = 1. Février à mars : 12 − 10 = 2.\nMars à avril : 14 − 12 = 2. Avril à mai : 15 − 14 = 1. Mai à juin : 16 − 15 = 1.\nDeux gains sont à égalité, 2 heures chacun : de février à mars, et de mars à avril. C'est la réponse A.\ne) La moitié de 24 heures : 24 ÷ 2 = 12 heures.\nEn juin, 16 heures, c'est plus que 12 : oui.\nf) En janvier, 9 heures, c'est moins que 12 : non. La nuit est plus longue que le jour.\n⭐ L'astronome le sait : le jour le plus long de l'année tombe vers le 21 juin.\n⛔ Le piège au d) : s'arrêter au premier gain de 2. Je relis toute la liste.\nRéponse : a) 9 heures ; b) 16 heures ; c) 7 heures de plus ; d) A, de février à mars et de mars à avril ; e) oui ; f) non.",
           reponses: [
             { question: "a)", attendu: "9" },
-            { question: "b) juin", attendu: "16" },
-            { question: "b) de plus", attendu: "7" },
-            { question: "c)", attendu: "A" },
-            { question: "d) juin", attendu: "oui" },
-            { question: "d) janvier", attendu: "non" },
+            { question: "b)", attendu: "16" },
+            { question: "c)", attendu: "7" },
+            { question: "d)", attendu: "A" },
+            { question: "e)", attendu: "oui" },
+            { question: "f)", attendu: "non" },
           ],
           micros: ["graphique_lire", "graphique_interpreter", "graphique_defi"],
         },
         {
           titre: "La rivière après l'orage",
           enonce:
-            "Un hydrologue surveille une rivière après un gros orage. Il relève la hauteur de l'eau toutes les deux heures, en centimètres. Au-dessus de 60 cm, la rivière peut déborder : c'est la ligne rouge.\na) Quelle est la hauteur de l'eau à 10 h ?\nb) À quelle heure l'eau est-elle la plus haute ? Combien ?\nc) Entre deux relevés qui se suivent, quand l'eau monte-t-elle le plus ?\nA : de 8 h à 10 h.\nB : de 12 h à 14 h.\nC : de 10 h à 12 h.\nd) Combien de relevés sont au-dessus de la ligne rouge ?\ne) À 18 h, de combien l'eau doit-elle encore baisser pour revenir à sa hauteur de 8 h ?",
+            "Un hydrologue surveille une rivière après un gros orage. Il relève la hauteur de l'eau toutes les deux heures, en centimètres. Au-dessus de 60 cm, la rivière peut déborder : c'est la ligne rouge.\na) Quelle est la hauteur de l'eau à 10 h ?\nb) À quelle heure l'eau est-elle la plus haute ?\nc) À cette heure-là, quelle est la hauteur de l'eau ?\nd) Entre deux relevés qui se suivent, quand l'eau monte-t-elle le plus ?\nA : de 8 h à 10 h.\nB : de 12 h à 14 h.\nC : de 10 h à 12 h.\ne) Combien de relevés sont au-dessus de la ligne rouge ?\nf) À 18 h, de combien l'eau doit-elle encore baisser pour revenir à sa hauteur de 8 h ?",
           figure: courbe(["8 h", "10 h", "12 h", "14 h", "16 h", "18 h"], [20, 35, 70, 80, 65, 45], 10, { unite: "cm", seuil: 60 }),
           correction:
-            "L'axe va de 10 en 10.\na) Le point de 10 h est au milieu, entre 30 et 40. Je lis 35 cm.\nb) Le point le plus haut est celui de 14 h : 80 cm.\nc) Je calcule chaque montée. De 8 h à 10 h : 35 − 20 = 15.\nDe 10 h à 12 h : 70 − 35 = 35. De 12 h à 14 h : 80 − 70 = 10.\nAprès 14 h, l'eau baisse. La plus forte montée est 35 cm, de 10 h à 12 h : la réponse C.\nd) Le point de 16 h est au milieu, entre 60 et 70 : 65.\nAu-dessus de 60 : 70 à 12 h, 80 à 14 h, 65 à 16 h. Cela fait 3 relevés.\ne) À 18 h, le point est au milieu, entre 40 et 50 : 45 cm. À 8 h : 20 cm.\n45 − 20 = 25 cm.\n⛔ Le piège au d) : oublier 16 h. Son point est entre deux lignes, mais bien au-dessus de la ligne rouge.\nRéponse : a) 35 cm ; b) à 14 h, 80 cm ; c) C, de 10 h à 12 h ; d) 3 relevés ; e) 25 cm.",
+            "L'axe va de 10 en 10.\na) Le point de 10 h est au milieu, entre 30 et 40. Je lis 35 cm.\nb) Le point le plus haut est celui de 14 h.\nc) À 14 h, l'eau est à 80 cm.\nd) Je calcule chaque montée. De 8 h à 10 h : 35 − 20 = 15.\nDe 10 h à 12 h : 70 − 35 = 35. De 12 h à 14 h : 80 − 70 = 10.\nAprès 14 h, l'eau baisse. La plus forte montée est 35 cm, de 10 h à 12 h : la réponse C.\ne) Le point de 16 h est au milieu, entre 60 et 70 : 65.\nAu-dessus de 60 : 70 à 12 h, 80 à 14 h, 65 à 16 h. Cela fait 3 relevés.\nf) À 18 h, le point est au milieu, entre 40 et 50 : 45 cm. À 8 h : 20 cm.\n45 − 20 = 25 cm.\n⛔ Le piège au e) : oublier 16 h. Son point est entre deux lignes, mais bien au-dessus de la ligne rouge.\nRéponse : a) 35 cm ; b) à 14 h ; c) 80 cm ; d) C, de 10 h à 12 h ; e) 3 relevés ; f) 25 cm.",
           reponses: [
             { question: "a)", attendu: "35" },
-            { question: "b) heure", attendu: "14 h" },
-            { question: "b) hauteur", attendu: "80" },
-            { question: "c)", attendu: "C" },
-            { question: "d)", attendu: "3" },
-            { question: "e)", attendu: "25" },
+            { question: "b)", attendu: "14 h" },
+            { question: "c)", attendu: "80" },
+            { question: "d)", attendu: "C" },
+            { question: "e)", attendu: "3" },
+            { question: "f)", attendu: "25" },
           ],
           micros: ["graphique_lire", "graphique_interpreter", "graphique_defi"],
         },

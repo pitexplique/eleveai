@@ -364,13 +364,13 @@ export const exercicesTableauCm1: FicheExercicesData = {
         },
         {
           enonce:
-            "La cantine compte les élèves qui mangent, deux jours de suite. Deux cases sont vides.\na) Combien de garçons le lundi ?\nb) Combien d'élèves en tout le mardi ?\nc) Le mardi, qui est le plus nombreux : les filles ou les garçons ? De combien ?",
+            "La cantine compte les élèves qui mangent, deux jours de suite. Deux cases sont vides.\na) Combien de garçons le lundi ?\nb) Combien d'élèves en tout le mardi ?\nc) Le mardi, qui est le plus nombreux : les filles ou les garçons ?\nd) Le mardi, combien d'élèves de plus compte ce groupe ?",
           figure: grille(["jour", "filles", "garçons", "total"], [
             ["lundi", "64", "?", "131"],
             ["mardi", "58", "70", "?"],
           ]),
           correction:
-            "Sur chaque ligne : filles + garçons = total.\na) Lundi : le total est 131, les filles sont 64. Garçons : 131 − 64 = 67.\nJe vérifie : 64 + 67 = 131.\nb) Mardi : 58 + 70 = 128 élèves.\nc) Mardi : 70 garçons et 58 filles. Les garçons sont plus nombreux : 70 − 58 = 12 de plus.\n⛔ Le piège : prendre la case « total » pour une case comme les autres. Le total n'est pas un groupe de plus : il réunit filles et garçons.\nRéponse : a) 67 garçons ; b) 128 élèves ; c) les garçons, 12 de plus.",
+            "Sur chaque ligne : filles + garçons = total.\na) Lundi : le total est 131, les filles sont 64. Garçons : 131 − 64 = 67.\nJe vérifie : 64 + 67 = 131.\nb) Mardi : 58 + 70 = 128 élèves.\nc) Mardi : 70 garçons et 58 filles. Les garçons sont plus nombreux.\nd) 70 − 58 = 12 garçons de plus.\n⛔ Le piège : prendre la case « total » pour une case comme les autres. Le total n'est pas un groupe de plus : il réunit filles et garçons.\nRéponse : a) 67 garçons ; b) 128 élèves ; c) les garçons ; d) 12 de plus.",
           schema: ecranSeulement(
             grille(["jour", "filles", "garçons", "total"], [
               ["lundi", "64", "67", "131"],
@@ -380,8 +380,8 @@ export const exercicesTableauCm1: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "67" },
             { question: "b)", attendu: "128" },
-            { question: "c) qui ?", attendu: ["les garçons", "garçons"] },
-            { question: "c) combien ?", attendu: ["12", "12 de plus"] },
+            { question: "c)", attendu: ["les garçons", "garçons"] },
+            { question: "d)", attendu: ["12", "12 de plus"] },
           ],
           micros: ["tableau_completer", "tableau_interpreter"],
         },
@@ -429,14 +429,14 @@ export const exercicesTableauCm1: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans une école, 26 élèves font du judo. Parmi eux, 11 sont des filles. 21 élèves font de la danse. Parmi eux, 17 sont des filles. Chaque élève fait un seul sport.\na) Combien de garçons font du judo ? Et de la danse ?\nb) Combien de filles en tout ?\nc) Combien de garçons en tout ?\nd) Combien d'élèves en tout ? Complète la ligne « total ».",
+            "Dans une école, 26 élèves font du judo. Parmi eux, 11 sont des filles. 21 élèves font de la danse. Parmi eux, 17 sont des filles. Chaque élève fait un seul sport.\na) Combien de garçons font du judo ?\nb) Combien de garçons font de la danse ?\nc) Combien de filles en tout ?\nd) Combien de garçons en tout ?\ne) Combien d'élèves en tout ?\nf) Complète la ligne « total » du tableau.",
           figure: grille(["sport", "filles", "garçons", "total"], [
             ["judo", "11", "?", "26"],
             ["danse", "17", "?", "21"],
             ["total", "?", "?", "?"],
           ], { total: true }),
           correction:
-            "Sur chaque ligne : filles + garçons = total.\na) Judo : 26 − 11 = 15 garçons. Danse : 21 − 17 = 4 garçons.\nb) Colonne « filles » : 11 + 17 = 28 filles.\nc) Colonne « garçons » : 15 + 4 = 19 garçons.\nd) Colonne « total » : 26 + 21 = 47 élèves.\nJe vérifie : 28 filles + 19 garçons = 47. Le tableau est juste.\n⛔ Le piège : mélanger les lignes et les colonnes. Une ligne, c'est un sport. Une colonne, c'est les filles ou les garçons.\nRéponse : a) 15 au judo, 4 à la danse ; b) 28 filles ; c) 19 garçons ; d) 47 élèves.",
+            "Sur chaque ligne : filles + garçons = total.\na) Judo : 26 − 11 = 15 garçons.\nb) Danse : 21 − 17 = 4 garçons.\nc) Colonne « filles » : 11 + 17 = 28 filles.\nd) Colonne « garçons » : 15 + 4 = 19 garçons.\ne) Colonne « total » : 26 + 21 = 47 élèves.\nf) Ligne « total » : 28 filles, 19 garçons, 47 élèves.\nJe vérifie : 28 filles + 19 garçons = 47. Le tableau est juste.\n⛔ Le piège : mélanger les lignes et les colonnes. Une ligne, c'est un sport. Une colonne, c'est les filles ou les garçons.\nRéponse : a) 15 au judo ; b) 4 à la danse ; c) 28 filles ; d) 19 garçons ; e) 47 élèves ; f) 28, 19 et 47.",
           schema: ecranSeulement(
             grille(["sport", "filles", "garçons", "total"], [
               ["judo", "11", "15", "26"],
@@ -445,11 +445,11 @@ export const exercicesTableauCm1: FicheExercicesData = {
             ], { total: true }),
           ),
           reponses: [
-            { question: "a) judo", attendu: "15" },
-            { question: "a) danse", attendu: "4" },
-            { question: "b)", attendu: "28" },
-            { question: "c)", attendu: "19" },
-            { question: "d)", attendu: "47" },
+            { question: "a)", attendu: "15" },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: "28" },
+            { question: "d)", attendu: "19" },
+            { question: "e)", attendu: "47" },
           ],
           micros: ["tableau_completer"],
         },
@@ -531,20 +531,20 @@ export const exercicesTableauCm1: FicheExercicesData = {
         {
           titre: "Les tortues de la biologiste",
           enonce:
-            "Une biologiste marine étudie les tortues de La Réunion. En plongée, elle compte les tortues vues devant trois plages.\na) Combien de tortues devant Saint-Leu en avril ?\nb) Combien de tortues en tout en mars ? Et en avril ?\nc) Devant quelle plage a-t-elle vu moins de tortues en avril qu'en mars ?\nd) Vrai ou faux : « En avril, il y a plus de tortues devant chaque plage. »",
+            "Une biologiste marine étudie les tortues de La Réunion. En plongée, elle compte les tortues vues devant trois plages.\na) Combien de tortues devant Saint-Leu en avril ?\nb) Combien de tortues en tout en mars ?\nc) Combien de tortues en tout en avril ?\nd) Devant quelle plage a-t-elle vu moins de tortues en avril qu'en mars ?\ne) Vrai ou faux : « En avril, il y a plus de tortues devant chaque plage. »",
           figure: grille(["plage", "mars", "avril"], [
             ["Saint-Leu", "23", "31"],
             ["Étang-Salé", "14", "9"],
             ["Grand Bois", "8", "15"],
           ]),
           correction:
-            "a) Ligne « Saint-Leu », colonne « avril » : je lis 31.\nb) Mars : 23 + 14 + 8 = 45 tortues. Avril : 31 + 9 + 15 = 55 tortues.\nc) Je compare les deux cases de chaque ligne.\nSaint-Leu : 23 puis 31, c'est plus. Grand Bois : 8 puis 15, c'est plus. Étang-Salé : 14 puis 9, c'est moins.\nC'est devant l'Étang-Salé : 14 − 9 = 5 tortues de moins.\nd) Faux. Le total monte, de 45 à 55. Mais devant l'Étang-Salé, le nombre baisse.\n⛔ Le piège au d) : regarder seulement le total. Un total qui monte ne dit pas que chaque case monte.\nRéponse : a) 31 tortues ; b) 45 en mars, 55 en avril ; c) l'Étang-Salé ; d) faux.",
+            "a) Ligne « Saint-Leu », colonne « avril » : je lis 31.\nb) Mars : 23 + 14 + 8 = 45 tortues.\nc) Avril : 31 + 9 + 15 = 55 tortues.\nd) Je compare les deux cases de chaque ligne.\nSaint-Leu : 23 puis 31, c'est plus. Grand Bois : 8 puis 15, c'est plus. Étang-Salé : 14 puis 9, c'est moins.\nC'est devant l'Étang-Salé : 14 − 9 = 5 tortues de moins.\ne) Faux. Le total monte, de 45 à 55. Mais devant l'Étang-Salé, le nombre baisse.\n⛔ Le piège au e) : regarder seulement le total. Un total qui monte ne dit pas que chaque case monte.\nRéponse : a) 31 tortues ; b) 45 en mars ; c) 55 en avril ; d) l'Étang-Salé ; e) faux.",
           reponses: [
             { question: "a)", attendu: "31" },
-            { question: "b) mars", attendu: "45" },
-            { question: "b) avril", attendu: "55" },
-            { question: "c)", attendu: ["l'Étang-Salé", "Étang-Salé", "l'Étang Salé", "Étang Salé"] },
-            { question: "d)", attendu: ["faux", "non"] },
+            { question: "b)", attendu: "45" },
+            { question: "c)", attendu: "55" },
+            { question: "d)", attendu: ["l'Étang-Salé", "Étang-Salé", "l'Étang Salé", "Étang Salé"] },
+            { question: "e)", attendu: ["faux", "non"] },
           ],
           micros: ["tableau_lire", "tableau_interpreter", "tableau_defi"],
         },
@@ -600,20 +600,20 @@ export const exercicesTableauCm1: FicheExercicesData = {
         {
           titre: "Les billets du festival",
           enonce:
-            "L'organisatrice d'un festival de musique compte les billets vendus. Il y a des billets enfants et des billets adultes.\na) Combien de billets vendus le samedi ?\nb) Combien de billets enfants en tout ? Et de billets adultes ?\nc) Combien de billets en tout, sur les trois jours ?\nd) Un journal écrit : « Plus de 2 000 billets vendus ! » A-t-il raison ?",
+            "L'organisatrice d'un festival de musique compte les billets vendus. Il y a des billets enfants et des billets adultes.\na) Combien de billets vendus le samedi ?\nb) Combien de billets enfants en tout ?\nc) Combien de billets adultes en tout ?\nd) Combien de billets en tout, sur les trois jours ?\ne) Un journal écrit : « Plus de 2 000 billets vendus ! » A-t-il raison ?",
           figure: grille(["jour", "enfants", "adultes"], [
             ["vendredi", "120", "340"],
             ["samedi", "210", "480"],
             ["dimanche", "260", "390"],
           ]),
           correction:
-            "a) Ligne « samedi » : 210 + 480 = 690 billets.\nb) Colonne « enfants » : 120 + 210 + 260 = 590 billets enfants.\nColonne « adultes » : 340 + 480 + 390 = 1 210 billets adultes.\nc) 590 + 1 210 = 1 800 billets.\nJe vérifie par les jours. Vendredi : 120 + 340 = 460. Samedi : 690. Dimanche : 260 + 390 = 650.\nEt 460 + 690 + 650 = 1 800. Je retrouve le même total.\nd) Non. 1 800 est plus petit que 2 000. Il manque 2 000 − 1 800 = 200 billets.\n⛔ Le piège : croire le journal sans calculer. Un grand nombre se vérifie, case par case.\nRéponse : a) 690 billets ; b) 590 enfants, 1 210 adultes ; c) 1 800 billets ; d) non.",
+            "a) Ligne « samedi » : 210 + 480 = 690 billets.\nb) Colonne « enfants » : 120 + 210 + 260 = 590 billets enfants.\nc) Colonne « adultes » : 340 + 480 + 390 = 1 210 billets adultes.\nd) 590 + 1 210 = 1 800 billets.\nJe vérifie par les jours. Vendredi : 120 + 340 = 460. Samedi : 690. Dimanche : 260 + 390 = 650.\nEt 460 + 690 + 650 = 1 800. Je retrouve le même total.\ne) Non. 1 800 est plus petit que 2 000. Il manque 2 000 − 1 800 = 200 billets.\n⛔ Le piège : croire le journal sans calculer. Un grand nombre se vérifie, case par case.\nRéponse : a) 690 billets ; b) 590 enfants ; c) 1 210 adultes ; d) 1 800 billets ; e) non.",
           reponses: [
             { question: "a)", attendu: "690" },
-            { question: "b) enfants", attendu: "590" },
-            { question: "b) adultes", attendu: "1210" },
-            { question: "c)", attendu: "1800" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "590" },
+            { question: "c)", attendu: "1210" },
+            { question: "d)", attendu: "1800" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           micros: ["tableau_completer", "tableau_interpreter", "tableau_defi"],
         },

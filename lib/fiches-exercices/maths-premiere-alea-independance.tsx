@@ -173,17 +173,17 @@ export const exercicesAleaIndependancePremiere: FicheExercicesData = {
         {
           titre: "Les lancers francs",
           enonce:
-            "Une basketteuse tire deux lancers francs. $R_1$ : « le premier est réussi », $R_2$ : « le second est réussi ».\na) Les évènements $R_1$ et $R_2$ sont-ils indépendants ? Justifier sur l'arbre.\nb) Calculer la probabilité qu'elle réussisse les deux lancers.",
+            "Une basketteuse tire deux lancers francs. $R_1$ : « le premier est réussi », $R_2$ : « le second est réussi ».\na) Les évènements $R_1$ et $R_2$ sont-ils indépendants ?\nb) Justifier la réponse sur l'arbre.\nc) Calculer la probabilité qu'elle réussisse les deux lancers.",
           figure: arbre([
             { label: "R1", proba: "0,8", enfants: [{ label: "R2", proba: "0,8" }, { label: "non R2", proba: "0,2" }] },
             { label: "non R1", proba: "0,2", enfants: [{ label: "R2", proba: "0,8" }, { label: "non R2", proba: "0,2" }] },
           ]),
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "0,64" },
+            { question: "c)", attendu: "0,64" },
           ],
           correction:
-            "a) Derrière $R_1$ comme derrière $\\overline{R_1}$, $R_2$ a la probabilité $0{,}8$.\nDonc $P(R_2) = 0{,}8 \\times 0{,}8 + 0{,}2 \\times 0{,}8 = 0{,}8$, et $P_{R_1}(R_2) = 0{,}8 = P(R_2)$ : indépendants.\nRéussir ou rater le premier ne change rien au second.\nb) Par l'indépendance : $P(R_1 \\cap R_2) = 0{,}8 \\times 0{,}8 = 0{,}64$.\n⭐ Dans ce modèle, chaque tir est un nouveau départ : un tir raté ne fait pas rater le suivant.",
+            "a) Oui.\nb) Derrière $R_1$ comme derrière $\\overline{R_1}$, $R_2$ a la probabilité $0{,}8$.\nDonc $P(R_2) = 0{,}8 \\times 0{,}8 + 0{,}2 \\times 0{,}8 = 0{,}8$, et $P_{R_1}(R_2) = 0{,}8 = P(R_2)$ : indépendants.\nRéussir ou rater le premier ne change rien au second.\nc) Par l'indépendance : $P(R_1 \\cap R_2) = 0{,}8 \\times 0{,}8 = 0{,}64$.\n⭐ Dans ce modèle, chaque tir est un nouveau départ : un tir raté ne fait pas rater le suivant.",
           micros: ["alea_indep_definition", "alea_indep_produit"],
         },
         {
@@ -205,7 +205,7 @@ export const exercicesAleaIndependancePremiere: FicheExercicesData = {
         {
           titre: "Le vote et la région",
           enonce:
-            "Un sondage (modèle) interroge $1\\,000$ électeurs du Nord et du Sud d'un pays. On choisit un électeur au hasard ; $N$ : « habite le Nord », $A$ : « vote pour la candidate A ».\na) Calculer $P(A)$, $P_N(A)$ et $P_{\\overline{N}}(A)$.\nb) $N$ et $A$ sont-ils indépendants ? Que signifie ce résultat ?",
+            "Un sondage (modèle) interroge $1\\,000$ électeurs du Nord et du Sud d'un pays. On choisit un électeur au hasard ; $N$ : « habite le Nord », $A$ : « vote pour la candidate A ».\na) Calculer $P(A)$, $P_N(A)$ et $P_{\\overline{N}}(A)$.\nb) $N$ et $A$ sont-ils indépendants ?\nc) Que signifie ce résultat pour le vote en faveur de A ?",
           figure: tableauProba(["", "Vote A", "Autre", "Total"], [["Nord", "180", "220", "400"], ["Sud", "270", "330", "600"], ["Total", "450", "550", "1000"]]),
           reponses: [
             { question: "a) P(A)", attendu: "0,45" },
@@ -214,13 +214,13 @@ export const exercicesAleaIndependancePremiere: FicheExercicesData = {
             { question: "b)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $P(A) = \\dfrac{450}{1\\,000} = 0{,}45$. $P_N(A) = \\dfrac{180}{400} = 0{,}45$. $P_{\\overline{N}}(A) = \\dfrac{270}{600} = 0{,}45$.\nb) $P_N(A) = P(A)$ : $N$ et $A$ sont indépendants.\n✔️ $P(N) \\times P(A) = 0{,}4 \\times 0{,}45 = 0{,}18$ et $P(N \\cap A) = \\dfrac{180}{1\\,000} = 0{,}18$.\n« Dans ce sondage, le vote pour A ne dépend pas de la région : $45$ % au Nord comme au Sud. »\n⭐ Une carte électorale de ce pays serait d'une seule couleur pour cette candidate.",
+            "a) $P(A) = \\dfrac{450}{1\\,000} = 0{,}45$. $P_N(A) = \\dfrac{180}{400} = 0{,}45$. $P_{\\overline{N}}(A) = \\dfrac{270}{600} = 0{,}45$.\nb) $P_N(A) = P(A)$ : $N$ et $A$ sont indépendants.\n✔️ $P(N) \\times P(A) = 0{,}4 \\times 0{,}45 = 0{,}18$ et $P(N \\cap A) = \\dfrac{180}{1\\,000} = 0{,}18$.\nc) « Dans ce sondage, le vote pour A ne dépend pas de la région : $45$ % au Nord comme au Sud. »\n⭐ Une carte électorale de ce pays serait d'une seule couleur pour cette candidate.",
           micros: ["alea_indep_definition", "alea_indep_justifier"],
         },
         {
           titre: "Le glacier et la météo",
           enonce:
-            "Un glacier a noté, sur $100$ jours d'été, le temps qu'il faisait et ses ventes (modèle). On choisit un jour au hasard ; $B$ : « beau temps », $V$ : « bonne vente ».\na) Calculer $P(V)$ et $P_B(V)$.\nb) $B$ et $V$ sont-ils indépendants ? Justifier aussi avec le produit.",
+            "Un glacier a noté, sur $100$ jours d'été, le temps qu'il faisait et ses ventes (modèle). On choisit un jour au hasard ; $B$ : « beau temps », $V$ : « bonne vente ».\na) Calculer $P(V)$ et $P_B(V)$.\nb) $B$ et $V$ sont-ils indépendants ?\nc) Justifier aussi la réponse avec le produit $P(B) \\times P(V)$.",
           figure: tableauProba(["", "Bonne vente", "Faible", "Total"], [["Beau temps", "48", "12", "60"], ["Mauvais", "8", "32", "40"], ["Total", "56", "44", "100"]]),
           reponses: [
             { question: "a) P(V)", attendu: "0,56" },
@@ -228,7 +228,7 @@ export const exercicesAleaIndependancePremiere: FicheExercicesData = {
             { question: "b)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $P(V) = \\dfrac{56}{100} = 0{,}56$. Parmi les $60$ jours de beau temps : $P_B(V) = \\dfrac{48}{60} = 0{,}8$.\nb) $P_B(V) = 0{,}8 \\neq 0{,}56$ : savoir qu'il fait beau change la probabilité d'une bonne vente. Ils ne sont pas indépendants.\nAvec le produit : $P(B) \\times P(V) = 0{,}6 \\times 0{,}56 = 0{,}336$, mais $P(B \\cap V) = 0{,}48$. Pas d'égalité.\n⭐ Sans surprise : les ventes de glaces DÉPENDENT de la météo. Le glacier a donc intérêt à regarder les prévisions avant de commander.",
+            "a) $P(V) = \\dfrac{56}{100} = 0{,}56$. Parmi les $60$ jours de beau temps : $P_B(V) = \\dfrac{48}{60} = 0{,}8$.\nb) $P_B(V) = 0{,}8 \\neq 0{,}56$ : savoir qu'il fait beau change la probabilité d'une bonne vente. Ils ne sont pas indépendants.\nc) Avec le produit : $P(B) \\times P(V) = 0{,}6 \\times 0{,}56 = 0{,}336$, mais $P(B \\cap V) = 0{,}48$. Pas d'égalité.\n⭐ Sans surprise : les ventes de glaces DÉPENDENT de la météo. Le glacier a donc intérêt à regarder les prévisions avant de commander.",
           micros: ["alea_indep_justifier"],
         },
         {
@@ -280,16 +280,16 @@ export const exercicesAleaIndependancePremiere: FicheExercicesData = {
         {
           titre: "Les registres de mariage",
           enonce:
-            "Pour mesurer l'instruction au XIXᵉ siècle, les historiens comptent les époux capables de signer le registre de leur mariage. On étudie $200$ mariages d'un canton vers $1870$ (modèle), soit $400$ époux. On choisit un époux au hasard ; $F$ : « c'est une femme », $S$ : « signe le registre ».\na) Calculer $P(S)$, $P_F(S)$ et $P_{\\overline{F}}(S)$.\nb) $F$ et $S$ sont-ils indépendants ? Interpréter.",
+            "Pour mesurer l'instruction au XIXᵉ siècle, les historiens comptent les époux capables de signer le registre de leur mariage. On étudie $200$ mariages d'un canton vers $1870$ (modèle), soit $400$ époux. On choisit un époux au hasard ; $F$ : « c'est une femme », $S$ : « signe le registre ».\na) Calculer $P(S)$.\nb) Calculer $P_F(S)$.\nc) Calculer $P_{\\overline{F}}(S)$.\nd) $F$ et $S$ sont-ils indépendants ?\ne) Interpréter ce résultat.",
           figure: tableauProba(["", "Signe", "Ne signe pas", "Total"], [["Hommes", "160", "40", "200"], ["Femmes", "120", "80", "200"], ["Total", "280", "120", "400"]]),
           reponses: [
-            { question: "a) P(S)", attendu: "0,7" },
-            { question: "a) P(S sachant F)", attendu: "0,6" },
-            { question: "a) P(S sachant F̄)", attendu: "0,8" },
-            { question: "b)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "0,7" },
+            { question: "b)", attendu: "0,6" },
+            { question: "c)", attendu: "0,8" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $P(S) = \\dfrac{280}{400} = 0{,}7$. $P_F(S) = \\dfrac{120}{200} = 0{,}6$. $P_{\\overline{F}}(S) = \\dfrac{160}{200} = 0{,}8$.\nb) $P_F(S) = 0{,}6 \\neq 0{,}7$ : pas indépendants.\nAvec le produit : $P(F) \\times P(S) = 0{,}5 \\times 0{,}7 = 0{,}35$, mais $P(F \\cap S) = \\dfrac{120}{400} = 0{,}3$.\n« Dans ce canton, savoir signer dépend du sexe : les femmes signent moins souvent que les hommes. »\n⭐ Les lois Ferry de $1881$-$1882$ rendent l'école primaire gratuite, obligatoire et laïque, pour les filles comme pour les garçons.",
+            "a) $P(S) = \\dfrac{280}{400} = 0{,}7$.\nb) $P_F(S) = \\dfrac{120}{200} = 0{,}6$.\nc) $P_{\\overline{F}}(S) = \\dfrac{160}{200} = 0{,}8$.\nd) $P_F(S) = 0{,}6 \\neq 0{,}7$ : pas indépendants.\nAvec le produit : $P(F) \\times P(S) = 0{,}5 \\times 0{,}7 = 0{,}35$, mais $P(F \\cap S) = \\dfrac{120}{400} = 0{,}3$.\ne) « Dans ce canton, savoir signer dépend du sexe : les femmes signent moins souvent que les hommes. »\n⭐ Les lois Ferry de $1881$-$1882$ rendent l'école primaire gratuite, obligatoire et laïque, pour les filles comme pour les garçons.",
           micros: ["alea_indep_justifier"],
         },
       ],
@@ -342,18 +342,18 @@ export const exercicesAleaIndependancePremiere: FicheExercicesData = {
         {
           titre: "Les cadres et la ville",
           enonce:
-            "Dans une région (modèle), on choisit un actif au hasard ; $U$ : « habite en zone urbaine », $C$ : « est cadre ».\na) Calculer $P(U)$ et $P(C)$. Si $U$ et $C$ étaient indépendants, combien de cadres urbains devrait-on compter ?\nb) $U$ et $C$ sont-ils indépendants ?\nc) Calculer $P_U(C)$ et $P_{\\overline{U}}(C)$, et interpréter.",
+            "Dans une région (modèle), on choisit un actif au hasard ; $U$ : « habite en zone urbaine », $C$ : « est cadre ».\na) Calculer $P(U)$.\nb) Calculer $P(C)$.\nc) Si $U$ et $C$ étaient indépendants, combien de cadres urbains devrait-on compter ?\nd) $U$ et $C$ sont-ils indépendants ?\ne) Calculer $P_U(C)$.\nf) Calculer $P_{\\overline{U}}(C)$.\ng) Interpréter les résultats des questions e) et f).",
           figure: tableauProba(["", "Cadre", "Non cadre", "Total"], [["Urbain", "150", "450", "600"], ["Rural", "50", "350", "400"], ["Total", "200", "800", "1000"]]),
           reponses: [
-            { question: "a) P(U)", attendu: "0,6" },
-            { question: "a) P(C)", attendu: "0,2" },
-            { question: "a) cadres urbains", attendu: "120" },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c) P(C sachant U)", attendu: "0,25" },
-            { question: "c) P(C sachant Ū)", attendu: "0,125" },
+            { question: "a)", attendu: "0,6" },
+            { question: "b)", attendu: "0,2" },
+            { question: "c)", attendu: "120" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "0,25" },
+            { question: "f)", attendu: "0,125" },
           ],
           correction:
-            "a) $P(U) = \\dfrac{600}{1\\,000} = 0{,}6$ et $P(C) = \\dfrac{200}{1\\,000} = 0{,}2$.\nSi indépendants : $P(U \\cap C) = 0{,}6 \\times 0{,}2 = 0{,}12$, soit $120$ cadres urbains sur $1\\,000$.\nb) On en compte $150$, pas $120$ : $U$ et $C$ ne sont pas indépendants.\nc) $P_U(C) = \\dfrac{150}{600} = 0{,}25$ et $P_{\\overline{U}}(C) = \\dfrac{50}{400} = 0{,}125$.\nUn urbain est deux fois plus souvent cadre qu'un rural.\n⭐ Les géographes parlent de métropolisation : les emplois les plus qualifiés se concentrent dans les grandes villes.",
+            "a) $P(U) = \\dfrac{600}{1\\,000} = 0{,}6$.\nb) $P(C) = \\dfrac{200}{1\\,000} = 0{,}2$.\nc) Si indépendants : $P(U \\cap C) = 0{,}6 \\times 0{,}2 = 0{,}12$, soit $120$ cadres urbains sur $1\\,000$.\nd) On en compte $150$, pas $120$ : $U$ et $C$ ne sont pas indépendants.\ne) $P_U(C) = \\dfrac{150}{600} = 0{,}25$.\nf) $P_{\\overline{U}}(C) = \\dfrac{50}{400} = 0{,}125$.\ng) Un urbain est deux fois plus souvent cadre qu'un rural.\n⭐ Les géographes parlent de métropolisation : les emplois les plus qualifiés se concentrent dans les grandes villes.",
           micros: ["alea_indep_justifier"],
         },
         {

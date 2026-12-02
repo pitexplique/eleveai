@@ -220,15 +220,15 @@ export const exercicesProbabilitesConditionnellesPremiere: FicheExercicesData = 
           micros: ["pc_independance"],
         },
         {
-          enonce: "On lance un dé équilibré à six faces. $A$ : « le résultat est pair » ; $B = \\{1 ; 3\\}$ ; $C = \\{1 ; 2\\}$.\na) $A$ et $B$ sont-ils incompatibles ? indépendants ?\nb) Même question pour $A$ et $C$.",
+          enonce: "On lance un dé équilibré à six faces. $A$ : « le résultat est pair » ; $B = \\{1 ; 3\\}$ ; $C = \\{1 ; 2\\}$.\na) $A$ et $B$ sont-ils incompatibles ?\nb) $A$ et $B$ sont-ils indépendants ?\nc) $A$ et $C$ sont-ils incompatibles ?\nd) $A$ et $C$ sont-ils indépendants ?",
           reponses: [
-            { question: "a) incompatibles ?", attendu: ["oui", "vrai"] },
-            { question: "a) indépendants ?", attendu: ["non", "faux"] },
-            { question: "b) incompatibles ?", attendu: ["non", "faux"] },
-            { question: "b) indépendants ?", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $A = \\{2 ; 4 ; 6\\}$ et $B = \\{1 ; 3\\}$ n'ont aucune face commune : $A \\cap B = \\varnothing$, ils sont INCOMPATIBLES.\nPourtant $P(A) \\times P(B) = \\dfrac{1}{2} \\times \\dfrac{1}{3} = \\dfrac{1}{6}$, alors que $P(A \\cap B) = 0$ : ils ne sont PAS indépendants.\nSi $B$ est réalisé, $A$ devient impossible : $B$ renseigne complètement sur $A$.\nb) $A \\cap C = \\{2\\}$ : ils ne sont pas incompatibles.\n$P(A \\cap C) = \\dfrac{1}{6}$ et $P(A) \\times P(C) = \\dfrac{1}{2} \\times \\dfrac{2}{6} = \\dfrac{1}{6}$ : ils sont indépendants.\n⛔ Le piège : croire qu'« incompatibles » et « indépendants » disent la même chose. C'est presque le contraire : deux événements incompatibles, de probabilités non nulles, ne sont jamais indépendants.",
+            "a) $A = \\{2 ; 4 ; 6\\}$ et $B = \\{1 ; 3\\}$ n'ont aucune face commune : $A \\cap B = \\varnothing$, ils sont INCOMPATIBLES.\nb) Pourtant $P(A) \\times P(B) = \\dfrac{1}{2} \\times \\dfrac{1}{3} = \\dfrac{1}{6}$, alors que $P(A \\cap B) = 0$ : ils ne sont PAS indépendants.\nSi $B$ est réalisé, $A$ devient impossible : $B$ renseigne complètement sur $A$.\nc) $A \\cap C = \\{2\\}$ : ils ne sont pas incompatibles.\nd) $P(A \\cap C) = \\dfrac{1}{6}$ et $P(A) \\times P(C) = \\dfrac{1}{2} \\times \\dfrac{2}{6} = \\dfrac{1}{6}$ : ils sont indépendants.\n⛔ Le piège : croire qu'« incompatibles » et « indépendants » disent la même chose. C'est presque le contraire : deux événements incompatibles, de probabilités non nulles, ne sont jamais indépendants.",
           schema: (
             <div className="grid min-w-0 grid-cols-1 gap-2">
               {venn({ aSeul: ["2", "4", "6"], commun: [], bSeul: ["1", "3"], dehors: ["5"] }, { a: "A", b: "B", e: "Dé" })}
@@ -369,16 +369,16 @@ export const exercicesProbabilitesConditionnellesPremiere: FicheExercicesData = 
         {
           titre: "Le test du nouveau-né",
           enonce:
-            "Une maladie touche $0{,}5$ % des nouveau-nés. Un test la détecte chez $98$ % des bébés malades, mais il est aussi positif chez $3$ % des bébés sains. $M$ : « le bébé est malade » ; $T$ : « le test est positif ».\na) Construire l'arbre et calculer $P(T)$.\nb) Le test d'un bébé est positif. Quelle est la probabilité qu'il soit malade ? Commenter.\nc) On refait un second test, et on admet que, pour un bébé donné, les deux tests se trompent de façon indépendante. Calculer la probabilité qu'un bébé malade ait deux tests positifs, puis celle d'un bébé sain.\nd) Les deux tests sont positifs. Quelle est maintenant la probabilité que le bébé soit malade ?",
+            "Une maladie touche $0{,}5$ % des nouveau-nés. Un test la détecte chez $98$ % des bébés malades, mais il est aussi positif chez $3$ % des bébés sains. $M$ : « le bébé est malade » ; $T$ : « le test est positif ».\na) Construire l'arbre pondéré.\nb) Calculer $P(T)$.\nc) Le test d'un bébé est positif. Quelle est la probabilité qu'il soit malade ?\nd) Commenter ce résultat.\ne) On refait un second test, et on admet que, pour un bébé donné, les deux tests se trompent de façon indépendante. Calculer la probabilité qu'un bébé malade ait deux tests positifs.\nf) Calculer la probabilité qu'un bébé sain ait deux tests positifs.\ng) Les deux tests sont positifs. Quelle est maintenant la probabilité que le bébé soit malade ?",
           reponses: [
-            { question: "a) P(T)", attendu: "0,03475" },
-            { question: "b)", attendu: "0,141", tolerance: 0.001 },
-            { question: "c) malade", attendu: "0,9604" },
-            { question: "c) sain", attendu: "0,0009" },
-            { question: "d)", attendu: "0,843", tolerance: 0.001 },
+            { question: "b)", attendu: "0,03475" },
+            { question: "c)", attendu: "0,141", tolerance: 0.001 },
+            { question: "e)", attendu: "0,9604" },
+            { question: "f)", attendu: "0,0009" },
+            { question: "g)", attendu: "0,843", tolerance: 0.001 },
           ],
           correction:
-            "a) $P(M) = 0{,}005$, $P(\\overline{M}) = 0{,}995$ ; $P_M(T) = 0{,}98$ ; $P_{\\overline{M}}(T) = 0{,}03$.\nFormule des probabilités totales : $P(T) = 0{,}005 \\times 0{,}98 + 0{,}995 \\times 0{,}03 = 0{,}0049 + 0{,}02985 = 0{,}03475$.\nb) $P_T(M) = \\dfrac{0{,}0049}{0{,}03475} \\approx 0{,}141$.\nSur $200\\,000$ bébés : $1\\,000$ malades, dont $980$ positifs ; $199\\,000$ sains, dont $5\\,970$ positifs. Seuls $980$ positifs sur $6\\,950$ sont malades.\nUn test positif ne veut donc pas dire « malade » : environ $1$ chance sur $7$. La maladie est rare, et les faux positifs sont six fois plus nombreux que les vrais.\nc) Deux épreuves indépendantes : on multiplie. Bébé malade : $0{,}98 \\times 0{,}98 = 0{,}9604$. Bébé sain : $0{,}03 \\times 0{,}03 = 0{,}0009$.\nd) Même raisonnement, avec « deux tests positifs » à la place de $T$ :\n$P(\\text{deux positifs}) = 0{,}005 \\times 0{,}9604 + 0{,}995 \\times 0{,}0009 = 0{,}004802 + 0{,}0008955 = 0{,}0056975$.\nLa probabilité d'être malade vaut alors $\\dfrac{0{,}004802}{0{,}0056975} \\approx 0{,}843$.\n⭐ De $14$ % à $84$ % : le second test fait le tri. C'est pourquoi un dépistage positif se CONFIRME toujours.\n⛔ Le piège au b) : répondre $98$ %. C'est $P_M(T)$, la qualité du test, pas la question des parents.",
+            "a) $P(M) = 0{,}005$, $P(\\overline{M}) = 0{,}995$ ; $P_M(T) = 0{,}98$ ; $P_{\\overline{M}}(T) = 0{,}03$.\nb) Formule des probabilités totales : $P(T) = 0{,}005 \\times 0{,}98 + 0{,}995 \\times 0{,}03 = 0{,}0049 + 0{,}02985 = 0{,}03475$.\nc) $P_T(M) = \\dfrac{0{,}0049}{0{,}03475} \\approx 0{,}141$.\nd) Sur $200\\,000$ bébés : $1\\,000$ malades, dont $980$ positifs ; $199\\,000$ sains, dont $5\\,970$ positifs. Seuls $980$ positifs sur $6\\,950$ sont malades.\nUn test positif ne veut donc pas dire « malade » : environ $1$ chance sur $7$. La maladie est rare, et les faux positifs sont six fois plus nombreux que les vrais.\ne) Deux épreuves indépendantes : on multiplie. Bébé malade : $0{,}98 \\times 0{,}98 = 0{,}9604$.\nf) Bébé sain : $0{,}03 \\times 0{,}03 = 0{,}0009$.\ng) Même raisonnement, avec « deux tests positifs » à la place de $T$ :\n$P(\\text{deux positifs}) = 0{,}005 \\times 0{,}9604 + 0{,}995 \\times 0{,}0009 = 0{,}004802 + 0{,}0008955 = 0{,}0056975$.\nLa probabilité d'être malade vaut alors $\\dfrac{0{,}004802}{0{,}0056975} \\approx 0{,}843$.\n⭐ De $14$ % à $84$ % : le second test fait le tri. C'est pourquoi un dépistage positif se CONFIRME toujours.\n⛔ Le piège au c) : répondre $98$ %. C'est $P_M(T)$, la qualité du test, pas la question des parents.",
           schema: (
             <div className="grid min-w-0 grid-cols-1 gap-2 print:grid-cols-2 print:items-start">
               {ecranSeulement(arbre([{ label: "M", proba: "0,005", chemin: true, enfants: [{ label: "T → 0,0049", proba: "0,98", chemin: true }, { label: "non T", proba: "0,02" }] }, { label: "non M", proba: "0,995", chemin: true, enfants: [{ label: "T → 0,02985", proba: "0,03", chemin: true }, { label: "non T", proba: "0,97" }] }]))}
@@ -410,15 +410,17 @@ export const exercicesProbabilitesConditionnellesPremiere: FicheExercicesData = 
         {
           titre: "La route et la météo",
           enonce:
-            "Sur une route de montagne, on modélise le temps d'un jour d'hiver : sec avec la probabilité $0{,}7$ (événement $S$), pluvieux avec $0{,}25$ ($H$), neigeux avec $0{,}05$ ($N$). La probabilité d'un accident dans la journée vaut $0{,}001$ par temps sec, $0{,}003$ sous la pluie et $0{,}01$ sous la neige. $A$ : « il y a un accident ».\na) $S$, $H$, $N$ forment-ils une partition ? Pourquoi ?\nb) Calculer $P(A)$.\nc) Un accident a eu lieu. Calculer la probabilité qu'il ait neigé, puis qu'il ait fait sec.\nd) Commenter : quel temps est le plus dangereux ? Par quel temps ont lieu la plupart des accidents ?",
+            "Sur une route de montagne, on modélise le temps d'un jour d'hiver : sec avec la probabilité $0{,}7$ (événement $S$), pluvieux avec $0{,}25$ ($H$), neigeux avec $0{,}05$ ($N$). La probabilité d'un accident dans la journée vaut $0{,}001$ par temps sec, $0{,}003$ sous la pluie et $0{,}01$ sous la neige. $A$ : « il y a un accident ».\na) $S$, $H$, $N$ forment-ils une partition ?\nb) Justifier la réponse.\nc) Calculer $P(A)$.\nd) Un accident a eu lieu. Calculer la probabilité qu'il ait neigé.\ne) Un accident a eu lieu. Calculer la probabilité qu'il ait fait sec.\nf) Quel temps est le plus dangereux ?\ng) Par quel temps ont lieu la plupart des accidents ?",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "0,00195" },
-            { question: "c) neige", attendu: "0,256", tolerance: 0.001 },
-            { question: "c) sec", attendu: "0,359", tolerance: 0.001 },
+            { question: "c)", attendu: "0,00195" },
+            { question: "d)", attendu: "0,256", tolerance: 0.001 },
+            { question: "e)", attendu: "0,359", tolerance: 0.001 },
+            { question: "f)", attendu: ["neige", "la neige"] },
+            { question: "g)", attendu: ["pluie", "la pluie"] },
           ],
           correction:
-            "a) Oui : chaque jour a un seul temps parmi les trois (le modèle l'impose), et $0{,}7 + 0{,}25 + 0{,}05 = 1$. Les trois événements sont deux à deux incompatibles et leur réunion est l'univers.\nb) Formule des probabilités totales, pour la partition $S$, $H$, $N$ :\n$P(A) = 0{,}7 \\times 0{,}001 + 0{,}25 \\times 0{,}003 + 0{,}05 \\times 0{,}01 = 0{,}0007 + 0{,}00075 + 0{,}0005 = 0{,}00195$.\nc) $P_A(N) = \\dfrac{0{,}0005}{0{,}00195} \\approx 0{,}256$ et $P_A(S) = \\dfrac{0{,}0007}{0{,}00195} \\approx 0{,}359$.\nd) Le plus dangereux est la neige : $P_N(A) = 0{,}01$, dix fois plus que par temps sec. Elle ne fait que $5$ % des jours, mais environ $26$ % des accidents.\nPourtant, le temps sec compte encore $36$ % des accidents, parce qu'il est de loin le plus fréquent. La pluie en fait environ $38$ % : c'est le plus gros morceau (diagramme, en %).\n⛔ Le piège : conclure du c) que le temps sec est « plus dangereux » que la neige. $P_A(S) > P_A(N)$ compare des parts d'accidents, pas des risques ; le risque, c'est $P_S(A) = 0{,}001$ contre $P_N(A) = 0{,}01$.",
+            "a) Oui.\nb) Chaque jour a un seul temps parmi les trois (le modèle l'impose), et $0{,}7 + 0{,}25 + 0{,}05 = 1$. Les trois événements sont deux à deux incompatibles et leur réunion est l'univers.\nc) Formule des probabilités totales, pour la partition $S$, $H$, $N$ :\n$P(A) = 0{,}7 \\times 0{,}001 + 0{,}25 \\times 0{,}003 + 0{,}05 \\times 0{,}01 = 0{,}0007 + 0{,}00075 + 0{,}0005 = 0{,}00195$.\nd) $P_A(N) = \\dfrac{0{,}0005}{0{,}00195} \\approx 0{,}256$.\ne) $P_A(S) = \\dfrac{0{,}0007}{0{,}00195} \\approx 0{,}359$.\nf) Le plus dangereux est la neige : $P_N(A) = 0{,}01$, dix fois plus que par temps sec. Elle ne fait que $5$ % des jours, mais environ $26$ % des accidents.\ng) Pourtant, le temps sec compte encore $36$ % des accidents, parce qu'il est de loin le plus fréquent. La pluie en fait environ $38$ % : c'est le plus gros morceau (diagramme, en %).\n⛔ Le piège : conclure des d) et e) que le temps sec est « plus dangereux » que la neige. $P_A(S) > P_A(N)$ compare des parts d'accidents, pas des risques ; le risque, c'est $P_S(A) = 0{,}001$ contre $P_N(A) = 0{,}01$.",
           schema: (
             <div className="grid min-w-0 grid-cols-1 gap-2">
               {arbre([{ label: "S", proba: "0,7", chemin: true, enfants: [{ label: "A → 0,0007", proba: "0,001", chemin: true }, { label: "non A", proba: "0,999" }] }, { label: "H", proba: "0,25", chemin: true, enfants: [{ label: "A → 0,00075", proba: "0,003", chemin: true }, { label: "non A", proba: "0,997" }] }, { label: "N", proba: "0,05", chemin: true, enfants: [{ label: "A → 0,0005", proba: "0,01", chemin: true }, { label: "non A", proba: "0,99" }] }])}

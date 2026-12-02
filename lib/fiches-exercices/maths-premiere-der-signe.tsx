@@ -193,27 +193,27 @@ export const exercicesDerSignePremiere: FicheExercicesData = {
         {
           titre: "Le bénéfice d'un maraîcher",
           enonce:
-            "Un maraîcher vend $x$ tonnes de tomates par saison, avec $0 \\leqslant x \\leqslant 6$. Son bénéfice $B(x)$, en milliers d'euros, a pour dérivée $B'(x) = -2x + 6$. La droite ci-dessous représente $B'$.\na) Étudier le signe de $B'(x)$, par le calcul puis sur le dessin.\nb) Pour quelles quantités le bénéfice augmente-t-il ? Combien de tonnes doit-il vendre pour que son bénéfice soit le plus grand possible ?",
+            "Un maraîcher vend $x$ tonnes de tomates par saison, avec $0 \\leqslant x \\leqslant 6$. Son bénéfice $B(x)$, en milliers d'euros, a pour dérivée $B'(x) = -2x + 6$. La droite ci-dessous représente $B'$.\na) Étudier le signe de $B'(x)$ par le calcul.\nb) Vérifier ce signe sur le dessin.\nc) Pour quelles quantités le bénéfice augmente-t-il ?\nd) Combien de tonnes doit-il vendre pour que son bénéfice soit le plus grand possible ?",
           figure: repere([-1, 7, -7, 7], [{ q: [0, -2, 6], couleur: ORANGE }], [{ x: 3, y: 0, label: "" }], undefined, true),
           reponses: [
             { question: "a) B'(x) = 0 pour x =", attendu: "3" },
-            { question: "b) tonnes", attendu: "3", unite: "t" },
+            { question: "d)", attendu: "3", unite: "t" },
           ],
           correction:
-            "a) $-2x + 6 > 0$ donne $-2x > -6$, donc $x < 3$ : on divise par $-2$, qui est négatif, et le sens de l'inégalité s'inverse.\n$B'(x)$ est positif sur $[0 ; 3[$, nul en $3$, négatif sur $]3 ; 6]$.\nSur le dessin, c'est la même chose : la droite de $B'$ est AU-DESSUS de l'axe avant $3$, en dessous après.\nb) Le bénéfice augmente tant que $B'(x) > 0$, c'est-à-dire jusqu'à $3$ tonnes ; ensuite, il diminue. Le bénéfice est le plus grand pour $3$ tonnes.\nAu-delà, chaque tonne de plus fait BAISSER le bénéfice : il faut par exemple payer des saisonniers en plus, ou brader les tomates.\n⛔ Le dessin est celui de $B'$, pas de $B$ : la droite descend, et pourtant $B$ augmente tant qu'elle est au-dessus de l'axe.",
+            "a) $-2x + 6 > 0$ donne $-2x > -6$, donc $x < 3$ : on divise par $-2$, qui est négatif, et le sens de l'inégalité s'inverse.\n$B'(x)$ est positif sur $[0 ; 3[$, nul en $3$, négatif sur $]3 ; 6]$.\nb) Sur le dessin, c'est la même chose : la droite de $B'$ est AU-DESSUS de l'axe avant $3$, en dessous après.\nc) Le bénéfice augmente tant que $B'(x) > 0$, c'est-à-dire jusqu'à $3$ tonnes ; ensuite, il diminue.\nd) Le bénéfice est le plus grand pour $3$ tonnes.\nAu-delà, chaque tonne de plus fait BAISSER le bénéfice : il faut par exemple payer des saisonniers en plus, ou brader les tomates.\n⛔ Le dessin est celui de $B'$, pas de $B$ : la droite descend, et pourtant $B$ augmente tant qu'elle est au-dessus de l'axe.",
           schema: tableauSignes(["0", "3", "6"], [["$B'(x)$", ["+", "-"], ["0"]]]),
           micros: ["der_signe_etudier"],
         },
         {
           titre: "La balle lancée",
           enonce:
-            "On lance une balle vers le haut. Sa vitesse verticale, en m/s, est $h'(t) = -10t + 15$, où $t$ est le temps en secondes ($0 \\leqslant t \\leqslant 3$).\na) Étudier le signe de $h'(t)$.\nb) Quand la balle monte-t-elle ? Quand redescend-elle ?\nc) À quel instant est-elle au plus haut ?",
+            "On lance une balle vers le haut. Sa vitesse verticale, en m/s, est $h'(t) = -10t + 15$, où $t$ est le temps en secondes ($0 \\leqslant t \\leqslant 3$).\na) Étudier le signe de $h'(t)$.\nb) Quand la balle monte-t-elle ?\nc) Quand la balle redescend-elle ?\nd) À quel instant est-elle au plus haut ?",
           reponses: [
             { question: "a) h'(t) = 0 pour t =", attendu: "1,5" },
-            { question: "c)", attendu: "1,5" },
+            { question: "d)", attendu: "1,5" },
           ],
           correction:
-            "a) $-10t + 15 > 0$ équivaut à $-10t > -15$, soit $t < 1{,}5$ : on divise par $-10$, le sens change.\n$h'(t)$ est positif sur $[0 ; 1{,}5[$, nul en $1{,}5$, négatif sur $]1{,}5 ; 3]$.\nb) Tant que $h'(t) > 0$, la hauteur augmente : la balle monte pendant $1{,}5$ s. Ensuite, elle redescend.\nc) Elle est au plus haut à $t = 1{,}5$ s, quand sa vitesse s'annule.\n⭐ En physique, la vitesse verticale change de signe au sommet de la trajectoire.",
+            "a) $-10t + 15 > 0$ équivaut à $-10t > -15$, soit $t < 1{,}5$ : on divise par $-10$, le sens change.\n$h'(t)$ est positif sur $[0 ; 1{,}5[$, nul en $1{,}5$, négatif sur $]1{,}5 ; 3]$.\nb) Tant que $h'(t) > 0$, la hauteur augmente : la balle monte pendant $1{,}5$ s.\nc) Ensuite, pour $t > 1{,}5$, $h'(t) < 0$ : elle redescend.\nd) Elle est au plus haut à $t = 1{,}5$ s, quand sa vitesse s'annule.\n⭐ En physique, la vitesse verticale change de signe au sommet de la trajectoire.",
           schema: ecranSeulement(tableauSignes(["0", "$1{,}5$", "3"], [["$h'(t)$", ["+", "-"], ["0"]]], "t")),
           micros: ["der_signe_etudier"],
         },
@@ -237,12 +237,12 @@ export const exercicesDerSignePremiere: FicheExercicesData = {
         {
           titre: "Le lac de barrage",
           enonce:
-            "Le niveau d'un lac de barrage, en mètres, est $h(t)$, où $t$ est le temps en mois depuis le 1ᵉʳ janvier ($0 \\leqslant t \\leqslant 12$). Dans un modèle, $h'(t) = (t - 2)(t - 9)$.\na) Dresser le tableau de signes de $h'(t)$ sur $[0 ; 12]$.\nb) Raconter l'année du lac : quand son niveau monte-t-il ? Quand baisse-t-il ?",
+            "Le niveau d'un lac de barrage, en mètres, est $h(t)$, où $t$ est le temps en mois depuis le 1ᵉʳ janvier ($0 \\leqslant t \\leqslant 12$). Dans un modèle, $h'(t) = (t - 2)(t - 9)$.\na) Dresser le tableau de signes de $h'(t)$ sur $[0 ; 12]$.\nb) Raconter l'année du lac : quand son niveau monte-t-il ?\nc) Quand le niveau du lac baisse-t-il ?",
           reponses: [
             { question: "a) h'(t) = 0 pour t =", attendu: "2 ; 9" },
           ],
           correction:
-            "a) $t - 2$ s'annule en $2$, $t - 9$ en $9$.\n$h'(t)$ est positif sur $[0 ; 2[$, négatif sur $]2 ; 9[$, positif sur $]9 ; 12]$.\nb) En janvier et février, le niveau monte : pluies d'hiver.\nDe début mars à début octobre, il baisse : moins de pluie, plus d'évaporation, l'eau part vers les turbines et les cultures.\nÀ partir d'octobre, il remonte avec les pluies d'automne.\n⚠️ $t = 2$, c'est la fin du deuxième mois, donc le début de mars : $t$ compte des mois ÉCOULÉS.",
+            "a) $t - 2$ s'annule en $2$, $t - 9$ en $9$.\n$h'(t)$ est positif sur $[0 ; 2[$, négatif sur $]2 ; 9[$, positif sur $]9 ; 12]$.\nb) En janvier et février, le niveau monte : pluies d'hiver.\nÀ partir d'octobre, il remonte avec les pluies d'automne.\nc) De début mars à début octobre, il baisse : moins de pluie, plus d'évaporation, l'eau part vers les turbines et les cultures.\n⚠️ $t = 2$, c'est la fin du deuxième mois, donc le début de mars : $t$ compte des mois ÉCOULÉS.",
           schema: ecranSeulement(
             tableauSignes(
               ["0", "2", "9", "12"],
@@ -295,13 +295,13 @@ export const exercicesDerSignePremiere: FicheExercicesData = {
         {
           titre: "Le panneau solaire",
           enonce:
-            "Un jour de printemps, la puissance produite par un panneau solaire est $P(t)$, en watts, où $t$ est l'heure ($6 \\leqslant t \\leqslant 20$). Dans un modèle, $P'(t) = -0{,}5t + 6{,}5$.\na) Étudier le signe de $P'(t)$ sur $[6 ; 20]$.\nb) Quand la puissance augmente-t-elle ? À quelle heure est-elle la plus forte ?",
+            "Un jour de printemps, la puissance produite par un panneau solaire est $P(t)$, en watts, où $t$ est l'heure ($6 \\leqslant t \\leqslant 20$). Dans un modèle, $P'(t) = -0{,}5t + 6{,}5$.\na) Étudier le signe de $P'(t)$ sur $[6 ; 20]$.\nb) Quand la puissance augmente-t-elle ?\nc) À quelle heure la puissance est-elle la plus forte ?",
           reponses: [
             { question: "a) P'(t) = 0 pour t =", attendu: "13" },
-            { question: "b) la plus forte à", attendu: "13" },
+            { question: "c)", attendu: "13" },
           ],
           correction:
-            "a) $-0{,}5t + 6{,}5 > 0$ équivaut à $-0{,}5t > -6{,}5$, soit $t < 13$ : on divise par $-0{,}5$, le sens change.\n$P'(t)$ est positif sur $[6 ; 13[$, nul en $13$, négatif sur $]13 ; 20]$.\nb) La puissance augmente de $6$ h à $13$ h, quand le soleil monte, puis elle diminue.\nElle est la plus forte à $13$ h, quand le soleil est au plus haut dans le ciel.\n⭐ En France, l'heure légale est en avance sur le soleil : le midi solaire tombe vers $13$ h ou $14$ h.",
+            "a) $-0{,}5t + 6{,}5 > 0$ équivaut à $-0{,}5t > -6{,}5$, soit $t < 13$ : on divise par $-0{,}5$, le sens change.\n$P'(t)$ est positif sur $[6 ; 13[$, nul en $13$, négatif sur $]13 ; 20]$.\nb) La puissance augmente de $6$ h à $13$ h, quand le soleil monte, puis elle diminue.\nc) Elle est la plus forte à $13$ h, quand le soleil est au plus haut dans le ciel.\n⭐ En France, l'heure légale est en avance sur le soleil : le midi solaire tombe vers $13$ h ou $14$ h.",
           schema: ecranSeulement(tableauSignes(["6", "13", "20"], [["$P'(t)$", ["+", "-"], ["0"]]], "t")),
           micros: ["der_signe_etudier"],
         },
@@ -388,12 +388,12 @@ export const exercicesDerSignePremiere: FicheExercicesData = {
         {
           titre: "Le climat d'une ville",
           enonce:
-            "Dans un modèle, la température moyenne d'une ville de France, en °C, est $T(m)$, où $m$ est le numéro du mois ($m = 1$ pour janvier, $1 \\leqslant m \\leqslant 12$). Sa dérivée est $T'(m) = -0{,}6m^2 + 4{,}8m - 4{,}2$.\na) Vérifier que $T'(m) = -0{,}6(m - 1)(m - 7)$.\nb) Dresser le tableau de signes de $T'(m)$ sur $[1 ; 12]$.\nc) Quand la température moyenne augmente-t-elle ? Quel est le mois le plus chaud ?",
+            "Dans un modèle, la température moyenne d'une ville de France, en °C, est $T(m)$, où $m$ est le numéro du mois ($m = 1$ pour janvier, $1 \\leqslant m \\leqslant 12$). Sa dérivée est $T'(m) = -0{,}6m^2 + 4{,}8m - 4{,}2$.\na) Vérifier que $T'(m) = -0{,}6(m - 1)(m - 7)$.\nb) Dresser le tableau de signes de $T'(m)$ sur $[1 ; 12]$.\nc) Quand la température moyenne augmente-t-elle ?\nd) Quel est le mois le plus chaud ?",
           reponses: [
-            { question: "c) mois le plus chaud", attendu: ["juillet", "7"] },
+            { question: "d)", attendu: ["juillet", "7"] },
           ],
           correction:
-            "a) $(m - 1)(m - 7) = m^2 - 8m + 7$, donc $-0{,}6(m - 1)(m - 7) = -0{,}6m^2 + 4{,}8m - 4{,}2$. ✔️\nb) Sur $]1 ; 12]$, $-0{,}6$ est négatif et $m - 1$ est positif ; $m - 7$ s'annule en $7$.\n$T'(m)$ est positif sur $]1 ; 7[$, nul en $7$, négatif sur $]7 ; 12]$.\nc) La température moyenne augmente de janvier à juillet, puis diminue jusqu'en décembre.\nLe mois le plus chaud est juillet ($m = 7$) ; janvier, en début d'intervalle, est le plus froid.\n⚠️ En $m = 1$, $T'(1) = 0$ aussi : c'est une BORNE de l'intervalle. On la place en tête du tableau, pas au milieu.",
+            "a) $(m - 1)(m - 7) = m^2 - 8m + 7$, donc $-0{,}6(m - 1)(m - 7) = -0{,}6m^2 + 4{,}8m - 4{,}2$. ✔️\nb) Sur $]1 ; 12]$, $-0{,}6$ est négatif et $m - 1$ est positif ; $m - 7$ s'annule en $7$.\n$T'(m)$ est positif sur $]1 ; 7[$, nul en $7$, négatif sur $]7 ; 12]$.\nc) La température moyenne augmente de janvier à juillet, puis diminue jusqu'en décembre.\nd) Le mois le plus chaud est juillet ($m = 7$) ; janvier, en début d'intervalle, est le plus froid.\n⚠️ En $m = 1$, $T'(1) = 0$ aussi : c'est une BORNE de l'intervalle. On la place en tête du tableau, pas au milieu.",
           schema: tableauSignes(
             ["1", "7", "12"],
             [
@@ -409,14 +409,14 @@ export const exercicesDerSignePremiere: FicheExercicesData = {
         {
           titre: "La flotte de trottinettes",
           enonce:
-            "Une entreprise loue $x$ centaines de trottinettes électriques dans une ville ($0 \\leqslant x \\leqslant 8$). La dérivée de son bénéfice est $B'(x) = -1{,}5x^2 + 12x - 18$.\na) Vérifier que $B'(x) = -1{,}5(x - 2)(x - 6)$.\nb) Dresser le tableau de signes de $B'(x)$ sur $[0 ; 8]$.\nc) L'entreprise a $400$ trottinettes. A-t-elle intérêt à en ajouter quelques-unes ? Et si elle en avait $700$ ?",
+            "Une entreprise loue $x$ centaines de trottinettes électriques dans une ville ($0 \\leqslant x \\leqslant 8$). La dérivée de son bénéfice est $B'(x) = -1{,}5x^2 + 12x - 18$.\na) Vérifier que $B'(x) = -1{,}5(x - 2)(x - 6)$.\nb) Dresser le tableau de signes de $B'(x)$ sur $[0 ; 8]$.\nc) L'entreprise a $400$ trottinettes. A-t-elle intérêt à en ajouter quelques-unes ?\nd) Si elle en avait $700$, aurait-elle intérêt à en ajouter quelques-unes ?",
           reponses: [
             { question: "b) B'(x) = 0 pour x =", attendu: "2 ; 6" },
-            { question: "c) 400", attendu: ["oui", "vrai"] },
-            { question: "c) 700", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $(x - 2)(x - 6) = x^2 - 8x + 12$, donc $-1{,}5(x - 2)(x - 6) = -1{,}5x^2 + 12x - 18$. ✔️\nb) $-1{,}5$ est négatif ; $x - 2$ s'annule en $2$, $x - 6$ en $6$.\n$B'(x)$ est négatif sur $[0 ; 2[$, positif sur $]2 ; 6[$, négatif sur $]6 ; 8]$.\nc) $400$ trottinettes : $x = 4$, et $B'(4) > 0$. Le bénéfice augmente : ajouter quelques trottinettes est rentable.\n$700$ trottinettes : $x = 7$, et $B'(7) < 0$. Le bénéfice diminue : il y en a trop, elles restent garées sans clients.\n⭐ Pour répondre, on n'a pas calculé $B'(4)$ : on a LU son signe dans le tableau.",
+            "a) $(x - 2)(x - 6) = x^2 - 8x + 12$, donc $-1{,}5(x - 2)(x - 6) = -1{,}5x^2 + 12x - 18$. ✔️\nb) $-1{,}5$ est négatif ; $x - 2$ s'annule en $2$, $x - 6$ en $6$.\n$B'(x)$ est négatif sur $[0 ; 2[$, positif sur $]2 ; 6[$, négatif sur $]6 ; 8]$.\nc) $400$ trottinettes : $x = 4$, et $B'(4) > 0$. Le bénéfice augmente : ajouter quelques trottinettes est rentable.\nd) $700$ trottinettes : $x = 7$, et $B'(7) < 0$. Le bénéfice diminue : il y en a trop, elles restent garées sans clients.\n⭐ Pour répondre, on n'a pas calculé $B'(4)$ : on a LU son signe dans le tableau.",
           schema: tableauSignes(["0", "2", "6", "8"], [
             ["$-1{,}5$", ["-", "-", "-"], ["", ""]],
             ["$x - 2$", ["-", "+", "+"], ["0", ""]],

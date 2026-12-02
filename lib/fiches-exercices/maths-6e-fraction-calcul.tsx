@@ -434,15 +434,17 @@ export const exercicesFractionCalcul6e: FicheExercicesData = {
           micros: ["fraction_additionner"],
         },
         {
-          enonce: "a) Calcule $6 \\times \\dfrac{2}{5}$, puis $\\dfrac{2}{5} \\times 6$. Que remarques-tu ?\nb) Ce résultat est-il plus grand que $1$ ? Écris-le sous la forme « entier + fraction ».\nc) Calcule $4 \\times \\dfrac{5}{12}$, puis simplifie le résultat.",
+          enonce: "a) Calcule $6 \\times \\dfrac{2}{5}$.\nb) Calcule $\\dfrac{2}{5} \\times 6$.\nc) Que remarques-tu ?\nd) Ce résultat est-il plus grand que $1$ ?\ne) Écris ce résultat sous la forme « entier + fraction ».\nf) Calcule $4 \\times \\dfrac{5}{12}$.\ng) Simplifie le résultat du f).",
           reponses: [
             { question: "a)", attendu: "12/5" },
-            { question: "b) > 1 ?", attendu: ["oui", "vrai"] },
-            { question: "b) forme", attendu: ["2 + 2/5"], exact: true },
-            { question: "c)", attendu: ["5/3"], exact: true },
+            { question: "b)", attendu: "12/5" },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["2 + 2/5"], exact: true },
+            { question: "f)", attendu: ["20/12", "5/3"], exact: true },
+            { question: "g)", attendu: ["5/3"], exact: true },
           ],
           correction:
-            "a) $6 \\times \\dfrac{2}{5} = \\dfrac{6 \\times 2}{5} = \\dfrac{12}{5}$. Et $\\dfrac{2}{5} \\times 6 = \\dfrac{12}{5}$ aussi.\nLes deux produits sont égaux : l'ordre ne compte pas.\nb) Le haut dépasse le bas : c'est plus grand que $1$.\n$10$ cinquièmes font $2$ unités. Il reste $2$ cinquièmes : $\\dfrac{12}{5} = 2 + \\dfrac{2}{5}$.\nc) $4 \\times \\dfrac{5}{12} = \\dfrac{20}{12}$. Je divise le haut et le bas par $4$ : $\\dfrac{20}{12} = \\dfrac{5}{3}$.\n⛔ Le piège : multiplier aussi le bas par $6$, et écrire $\\dfrac{12}{30}$.\nRéponse : a) $\\dfrac{12}{5}$ dans les deux cas ; b) oui, $2 + \\dfrac{2}{5}$ ; c) $\\dfrac{5}{3}$.",
+            "a) $6 \\times \\dfrac{2}{5} = \\dfrac{6 \\times 2}{5} = \\dfrac{12}{5}$.\nb) $\\dfrac{2}{5} \\times 6 = \\dfrac{2 \\times 6}{5} = \\dfrac{12}{5}$ aussi.\nc) Les deux produits sont égaux : l'ordre ne compte pas.\nd) Le haut dépasse le bas : c'est plus grand que $1$.\ne) $10$ cinquièmes font $2$ unités. Il reste $2$ cinquièmes : $\\dfrac{12}{5} = 2 + \\dfrac{2}{5}$.\nf) $4 \\times \\dfrac{5}{12} = \\dfrac{20}{12}$.\ng) Je divise le haut et le bas par $4$ : $\\dfrac{20}{12} = \\dfrac{5}{3}$.\n⛔ Le piège : multiplier aussi le bas par $6$, et écrire $\\dfrac{12}{30}$.\nRéponse : a) $\\dfrac{12}{5}$ ; b) $\\dfrac{12}{5}$ ; c) les deux produits sont égaux ; d) oui ; e) $2 + \\dfrac{2}{5}$ ; f) $\\dfrac{20}{12}$ ; g) $\\dfrac{5}{3}$.",
           schema: barres([
             { d: 5, label: "1", parts: [5] },
             { d: 5, label: "1", parts: [5] },
@@ -543,15 +545,15 @@ export const exercicesFractionCalcul6e: FicheExercicesData = {
           micros: ["fraction_additionner", "fraction_calcul_defi"],
         },
         {
-          enonce: "a) Sans calculer : $5 \\times \\dfrac{3}{4}$ est-il plus grand ou plus petit que $5$ ?\nb) Calcule-le, puis écris-le sous la forme « entier + fraction ».\nc) Et $4 \\times \\dfrac{7}{6}$ : plus grand ou plus petit que $4$ ?",
+          enonce: "a) Sans calculer : $5 \\times \\dfrac{3}{4}$ est-il plus grand ou plus petit que $5$ ?\nb) Calcule $5 \\times \\dfrac{3}{4}$.\nc) Écris ce résultat sous la forme « entier + fraction ».\nd) Sans calculer : $4 \\times \\dfrac{7}{6}$ est-il plus grand ou plus petit que $4$ ?",
           reponses: [
             { question: "a)", attendu: ["plus petit", "plus petit que 5"], exact: true },
-            { question: "b) calc.", attendu: "15/4" },
-            { question: "b) forme", attendu: ["3 + 3/4"], exact: true },
-            { question: "c)", attendu: ["plus grand", "plus grand que 4"], exact: true },
+            { question: "b)", attendu: "15/4" },
+            { question: "c)", attendu: ["3 + 3/4"], exact: true },
+            { question: "d)", attendu: ["plus grand", "plus grand que 4"], exact: true },
           ],
           correction:
-            "a) $\\dfrac{3}{4}$ est plus petit que $1$. Donc $5 \\times \\dfrac{3}{4}$ est plus petit que $5 \\times 1 = 5$.\nb) $5 \\times \\dfrac{3}{4} = \\dfrac{15}{4}$. Or $12$ quarts font $3$ unités : $\\dfrac{15}{4} = 3 + \\dfrac{3}{4}$. C'est bien moins que $5$.\nc) $\\dfrac{7}{6}$ est plus grand que $1$. Donc le produit est plus grand que $4$.\nJe vérifie : $4 \\times \\dfrac{7}{6} = \\dfrac{28}{6}$. Et $24$ sixièmes font $4$ : $\\dfrac{28}{6} = 4 + \\dfrac{4}{6}$.\n⛔ Le piège : croire qu'une multiplication agrandit toujours. Multiplier par une fraction plus petite que $1$ donne un résultat plus PETIT.\nRéponse : a) plus petit ; b) $\\dfrac{15}{4} = 3 + \\dfrac{3}{4}$ ; c) plus grand, $\\dfrac{28}{6} = 4 + \\dfrac{4}{6}$.",
+            "a) $\\dfrac{3}{4}$ est plus petit que $1$. Donc $5 \\times \\dfrac{3}{4}$ est plus petit que $5 \\times 1 = 5$.\nb) $5 \\times \\dfrac{3}{4} = \\dfrac{15}{4}$.\nc) $12$ quarts font $3$ unités : $\\dfrac{15}{4} = 3 + \\dfrac{3}{4}$. C'est bien moins que $5$.\nd) $\\dfrac{7}{6}$ est plus grand que $1$. Donc le produit est plus grand que $4$.\nJe vérifie : $4 \\times \\dfrac{7}{6} = \\dfrac{28}{6}$. Et $24$ sixièmes font $4$ : $\\dfrac{28}{6} = 4 + \\dfrac{4}{6}$.\n⛔ Le piège : croire qu'une multiplication agrandit toujours. Multiplier par une fraction plus petite que $1$ donne un résultat plus PETIT.\nRéponse : a) plus petit ; b) $\\dfrac{15}{4}$ ; c) $3 + \\dfrac{3}{4}$ ; d) plus grand, $\\dfrac{28}{6} = 4 + \\dfrac{4}{6}$.",
           schema: droiteRel(0, 5, 0.25, [{ value: 3.75, label: "15/4" }], { nombres: 1 }),
           micros: ["fraction_multiplier_entier", "fraction_calcul_defi"],
         },
@@ -658,15 +660,15 @@ export const exercicesFractionCalcul6e: FicheExercicesData = {
         },
         {
           titre: "L'argent de poche",
-          enonce: "Sofia a $60$ €. Elle dépense les $\\dfrac{2}{5}$ pour un livre. Elle dépense le quart pour une place de cinéma.\na) Combien coûte le livre ? Et la place ?\nb) Combien d'euros lui reste-t-il ?\nc) Quelle fraction de son argent lui reste-t-il ?",
+          enonce: "Sofia a $60$ €. Elle dépense les $\\dfrac{2}{5}$ pour un livre. Elle dépense le quart pour une place de cinéma.\na) Combien coûte le livre ?\nb) Combien coûte la place de cinéma ?\nc) Combien d'euros lui reste-t-il ?\nd) Quelle fraction de son argent lui reste-t-il ?",
           reponses: [
-            { question: "a) livre", attendu: "24" },
-            { question: "a) place", attendu: "15" },
-            { question: "b)", attendu: "21" },
-            { question: "c)", attendu: "7/20" },
+            { question: "a)", attendu: "24" },
+            { question: "b)", attendu: "15" },
+            { question: "c)", attendu: "21" },
+            { question: "d)", attendu: "7/20" },
           ],
           correction:
-            "a) Livre : $60 \\div 5 = 12$, puis $2 \\times 12 = 24$ €.\nPlace : $60 \\div 4 = 15$ €.\nb) Elle dépense $24 + 15 = 39$ €. Il lui reste $60 - 39 = 21$ €.\nc) $21$ € sur $60$ € : $\\dfrac{21}{60}$. Je divise le haut et le bas par $3$ : $\\dfrac{21}{60} = \\dfrac{7}{20}$.\n⭐ Sur le dessin, les $60$ € sont coupés en $20$ carreaux de $3$ €. Il reste $7$ carreaux.\n⭐ Autre chemin : $\\dfrac{2}{5} = \\dfrac{8}{20}$ et $\\dfrac{1}{4} = \\dfrac{5}{20}$. Elle dépense $\\dfrac{13}{20}$, il reste $\\dfrac{7}{20}$.\n⛔ Le piège du a) : diviser $60$ par $2$, le nombre du haut. Je divise par le nombre du BAS.\nRéponse : a) $24$ € et $15$ € ; b) $21$ € ; c) $\\dfrac{21}{60} = \\dfrac{7}{20}$.",
+            "a) Livre : $60 \\div 5 = 12$, puis $2 \\times 12 = 24$ €.\nb) Place : $60 \\div 4 = 15$ €.\nc) Elle dépense $24 + 15 = 39$ €. Il lui reste $60 - 39 = 21$ €.\nd) $21$ € sur $60$ € : $\\dfrac{21}{60}$. Je divise le haut et le bas par $3$ : $\\dfrac{21}{60} = \\dfrac{7}{20}$.\n⭐ Sur le dessin, les $60$ € sont coupés en $20$ carreaux de $3$ €. Il reste $7$ carreaux.\n⭐ Autre chemin : $\\dfrac{2}{5} = \\dfrac{8}{20}$ et $\\dfrac{1}{4} = \\dfrac{5}{20}$. Elle dépense $\\dfrac{13}{20}$, il reste $\\dfrac{7}{20}$.\n⛔ Le piège du a) : diviser $60$ par $2$, le nombre du haut. Je divise par le nombre du BAS.\nRéponse : a) $24$ € ; b) $15$ € ; c) $21$ € ; d) $\\dfrac{21}{60} = \\dfrac{7}{20}$.",
           schema: grille(4, 5, [
             { n: 8, nom: "livre" },
             { n: 5, nom: "ciné" },
@@ -675,15 +677,15 @@ export const exercicesFractionCalcul6e: FicheExercicesData = {
         },
         {
           titre: "L'arrosage",
-          enonce: "Chaque jour, on verse $\\dfrac{3}{10}$ L d'eau à une plante.\na) Quelle quantité d'eau reçoit-elle en $7$ jours ? Donne une fraction, puis un décimal.\nb) Est-ce plus ou moins que $2$ L ?\nc) Un arrosoir contient $5$ L. Pendant combien de jours entiers peut-on arroser la plante ?",
+          enonce: "Chaque jour, on verse $\\dfrac{3}{10}$ L d'eau à une plante.\na) Écris la quantité d'eau reçue en $7$ jours, avec une fraction.\nb) Écris cette quantité avec un nombre décimal.\nc) Est-ce plus ou moins que $2$ L ?\nd) Un arrosoir contient $5$ L. Pendant combien de jours entiers peut-on arroser la plante ?",
           reponses: [
-            { question: "a) frac", attendu: ["21/10"], exact: true },
-            { question: "a) déc", attendu: ["2,1"], exact: true },
-            { question: "b)", attendu: ["plus", "plus que 2 L"], exact: true },
-            { question: "c)", attendu: "16" },
+            { question: "a)", attendu: ["21/10"], exact: true },
+            { question: "b)", attendu: ["2,1"], exact: true },
+            { question: "c)", attendu: ["plus", "plus que 2 L"], exact: true },
+            { question: "d)", attendu: "16" },
           ],
           correction:
-            "a) $7 \\times \\dfrac{3}{10} = \\dfrac{21}{10}$ L, soit $2{,}1$ L.\nb) $2{,}1 > 2$ : un peu plus que $2$ L.\nc) $5$ L, ce sont $50$ dixièmes de litre. Chaque jour prend $3$ dixièmes.\n$16$ jours : $16 \\times \\dfrac{3}{10} = \\dfrac{48}{10} = 4{,}8$ L. Ça passe.\n$17$ jours : $17 \\times \\dfrac{3}{10} = \\dfrac{51}{10} = 5{,}1$ L. C'est trop.\nOn peut arroser pendant $16$ jours entiers.\n⛔ Le piège du a) : écrire $\\dfrac{21}{70}$. Sept jours donnent PLUS d'eau qu'un seul jour.\nRéponse : a) $\\dfrac{21}{10}$ L, soit $2{,}1$ L ; b) plus ; c) $16$ jours.",
+            "a) $7 \\times \\dfrac{3}{10} = \\dfrac{21}{10}$ L.\nb) $21$ dixièmes, c'est $2{,}1$. Donc $2{,}1$ L.\nc) $2{,}1 > 2$ : un peu plus que $2$ L.\nd) $5$ L, ce sont $50$ dixièmes de litre. Chaque jour prend $3$ dixièmes.\n$16$ jours : $16 \\times \\dfrac{3}{10} = \\dfrac{48}{10} = 4{,}8$ L. Ça passe.\n$17$ jours : $17 \\times \\dfrac{3}{10} = \\dfrac{51}{10} = 5{,}1$ L. C'est trop.\nOn peut arroser pendant $16$ jours entiers.\n⛔ Le piège du a) : écrire $\\dfrac{21}{70}$. Sept jours donnent PLUS d'eau qu'un seul jour.\nRéponse : a) $\\dfrac{21}{10}$ L ; b) $2{,}1$ L ; c) plus ; d) $16$ jours.",
           schema: ecranSeulement(
             table(["jours", "eau (L)", "en décimal"], [
               ["1", "3/10", "0,3"],

@@ -96,14 +96,14 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une responsable des stocks suit, pendant 10 semaines, le stock d'un produit en fin de semaine, en centaines d'unités. Elle l'ajuste par $y = -1{,}2x + 48$, où $x$ est le rang de la semaine.\na) Que prévoit le modèle pour la semaine 15 ? Est-ce une interpolation ou une extrapolation ?\nb) À partir de quelle semaine le stock passera-t-il sous 20 centaines, si la tendance continue ?",
+            "Une responsable des stocks suit, pendant 10 semaines, le stock d'un produit en fin de semaine, en centaines d'unités. Elle l'ajuste par $y = -1{,}2x + 48$, où $x$ est le rang de la semaine.\na) Que prévoit le modèle pour la semaine 15 ?\nb) Cette prévision est-elle une interpolation ou une extrapolation ?\nc) À partir de quelle semaine le stock passera-t-il sous 20 centaines, si la tendance continue ?",
           reponses: [
-            { question: "a) valeur", attendu: ["3 000", "30"] },
-            { question: "a) type", attendu: ["extrapolation", "une extrapolation"] },
-            { question: "b)", attendu: ["24", "semaine 24", "la semaine 24"] },
+            { question: "a)", attendu: ["3 000", "30"] },
+            { question: "b)", attendu: ["extrapolation", "une extrapolation"] },
+            { question: "c)", attendu: ["24", "semaine 24", "la semaine 24"] },
           ],
           correction:
-            "a) $y = -1{,}2 \\times 15 + 48 = -18 + 48 = 30$ centaines. Les données s'arrêtent à la semaine 10 : c'est une extrapolation.\nb) Je résous $-1{,}2x + 48 = 20$ : $-1{,}2x = -28$, donc $x = 28 \\div 1{,}2 \\approx 23{,}3$. Le stock passe sous 20 centaines à partir de la semaine 24.\n⛔ Le piège au b) : arrondir 23,3 à 23. En semaine 23, le modèle donne encore $-1{,}2 \\times 23 + 48 = 20{,}4$, au-dessus de 20.\nRéponse : a) 3 000 unités, extrapolation ; b) la semaine 24.",
+            "a) $y = -1{,}2 \\times 15 + 48 = -18 + 48 = 30$ centaines.\nb) Les données s'arrêtent à la semaine 10 : c'est une extrapolation.\nc) Je résous $-1{,}2x + 48 = 20$ : $-1{,}2x = -28$, donc $x = 28 \\div 1{,}2 \\approx 23{,}3$. Le stock passe sous 20 centaines à partir de la semaine 24.\n⛔ Le piège au c) : arrondir 23,3 à 23. En semaine 23, le modèle donne encore $-1{,}2 \\times 23 + 48 = 20{,}4$, au-dessus de 20.\nRéponse : a) 3 000 unités ; b) une extrapolation ; c) la semaine 24.",
           schema: ecranSeulement(
             nuage([0, 30, 5, 0, 50, 10], [], { noms: ["rang de la semaine", "stock (centaines)"], droites: [[-1.2, 48]], lectures: [{ x: 15 }, { y: 20 }] }),
           ),
@@ -216,13 +216,14 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Le démographe d'une mairie a ajusté la population de la commune de 2000 à 2020 par $y = 0{,}15x + 8{,}2$, où $x$ est le nombre d'années depuis 2000 et $y$ la population en milliers d'habitants.\na) Estime la population en 2012, puis en 2060.\nb) Laquelle des deux estimations est la plus fiable ? Pourquoi ?",
+            "Le démographe d'une mairie a ajusté la population de la commune de 2000 à 2020 par $y = 0{,}15x + 8{,}2$, où $x$ est le nombre d'années depuis 2000 et $y$ la population en milliers d'habitants.\na) Estime la population en 2012.\nb) Estime la population en 2060.\nc) Laquelle des deux estimations est la plus fiable ?\nd) Explique pourquoi cette estimation est plus fiable.",
           reponses: [
-            { question: "a)", attendu: ["10 000 ; 17 200", "10 ; 17,2"], ordre: true },
-            { question: "b)", attendu: "2012" },
+            { question: "a)", attendu: ["10 000", "10"] },
+            { question: "b)", attendu: ["17 200", "17,2"] },
+            { question: "c)", attendu: "2012" },
           ],
           correction:
-            "a) 2012 : $x = 12$, $y = 0{,}15 \\times 12 + 8{,}2 = 1{,}8 + 8{,}2 = 10$ milliers, soit 10 000 habitants.\n2060 : $x = 60$, $y = 0{,}15 \\times 60 + 8{,}2 = 9 + 8{,}2 = 17{,}2$ milliers, soit 17 200 habitants.\nb) 2012 : c'est une interpolation, entre 2000 et 2020, au milieu de valeurs observées. 2060 est une extrapolation à 40 ans de la dernière donnée : d'ici là, un nouveau quartier, la fermeture d'une usine ou le vieillissement peuvent tout changer.\n⛔ Le piège : croire qu'un calcul juste donne une prévision sûre. Le calcul est juste ; c'est l'hypothèse « la tendance continue » qui devient fragile.\nRéponse : a) 10 000 et 17 200 habitants ; b) 2012, une interpolation.",
+            "a) 2012 : $x = 12$, $y = 0{,}15 \\times 12 + 8{,}2 = 1{,}8 + 8{,}2 = 10$ milliers, soit 10 000 habitants.\nb) 2060 : $x = 60$, $y = 0{,}15 \\times 60 + 8{,}2 = 9 + 8{,}2 = 17{,}2$ milliers, soit 17 200 habitants.\nc) L'estimation de 2012.\nd) 2012 est une interpolation, entre 2000 et 2020, au milieu de valeurs observées. 2060 est une extrapolation à 40 ans de la dernière donnée : d'ici là, un nouveau quartier, la fermeture d'une usine ou le vieillissement peuvent tout changer.\n⛔ Le piège : croire qu'un calcul juste donne une prévision sûre. Le calcul est juste ; c'est l'hypothèse « la tendance continue » qui devient fragile.\nRéponse : a) 10 000 habitants ; b) 17 200 habitants ; c) 2012 ; d) c'est une interpolation, 2060 une extrapolation lointaine.",
           schema: ecranSeulement(
             nuage([0, 60, 10, 6, 20, 2], [], { noms: ["années depuis 2000", "population (milliers)"], droites: [[0.15, 8.2]], lectures: [{ x: 12 }, { x: 60 }] }),
           ),
@@ -245,7 +246,7 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une infirmière scolaire étudie la croissance des enfants avec les normes de l'OMS : la taille médiane des garçons de 3 à 6 ans. Sa calculatrice donne la droite des moindres carrés $y = 6{,}64x + 76{,}47$, où $x$ est l'âge en années et $y$ la taille en cm.\na) Estime la taille médiane à 4 ans et demi.\nb) Estime-la à 1 an. L'OMS donne 75,7 cm : que constates-tu ?\nc) Estime-la à 18 ans. Un homme adulte mesure en moyenne 1,76 m en France : qu'en penses-tu ?",
+            "Une infirmière scolaire étudie la croissance des enfants avec les normes de l'OMS : la taille médiane des garçons de 3 à 6 ans. Sa calculatrice donne la droite des moindres carrés $y = 6{,}64x + 76{,}47$, où $x$ est l'âge en années et $y$ la taille en cm.\na) Estime la taille médiane à 4 ans et demi.\nb) Estime-la à 1 an.\nc) L'OMS donne 75,7 cm à 1 an. De combien la droite se trompe-t-elle ?\nd) Estime-la à 18 ans.\ne) Un homme adulte mesure en moyenne 1,76 m en France. Que penser de l'estimation du d) ?",
           figure: grille(["âge (ans)", "taille (cm)"], [
             [3, 96.1],
             [4, 103.3],
@@ -255,10 +256,11 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "106,35", tolerance: 0.01, unite: "cm" },
             { question: "b)", attendu: "83,11", tolerance: 0.01, unite: "cm" },
-            { question: "c)", attendu: "196", tolerance: 1, unite: "cm" },
+            { question: "c)", attendu: "7,41", tolerance: 0.01, unite: "cm" },
+            { question: "d)", attendu: "196", tolerance: 1, unite: "cm" },
           ],
           correction:
-            "Les âges observés vont de 3 à 6 ans.\na) 4,5 est entre 3 et 6 : interpolation. $y = 6{,}64 \\times 4{,}5 + 76{,}47 = 29{,}88 + 76{,}47 = 106{,}35$ cm.\nb) 1 est avant 3 : extrapolation. $y = 6{,}64 \\times 1 + 76{,}47 = 83{,}11$ cm, contre 75,7 cm : la droite se trompe de $7{,}41$ cm. Avant 3 ans, un enfant grandit bien plus vite que 6,64 cm par an.\nc) $y = 6{,}64 \\times 18 + 76{,}47 = 119{,}52 + 76{,}47 = 195{,}99$, soit environ 196 cm, 20 cm de trop. La croissance s'arrête à l'adolescence : la droite, elle, ne s'arrête jamais.\n⛔ Le piège : croire qu'une droite qui colle parfaitement de 3 à 6 ans colle aussi en dehors. Elle ne décrit que la période observée.\nRéponse : a) $106{,}35$ cm ; b) $83{,}11$ cm, beaucoup trop ; c) environ 196 cm, absurde.",
+            "Les âges observés vont de 3 à 6 ans.\na) 4,5 est entre 3 et 6 : interpolation. $y = 6{,}64 \\times 4{,}5 + 76{,}47 = 29{,}88 + 76{,}47 = 106{,}35$ cm.\nb) 1 est avant 3 : extrapolation. $y = 6{,}64 \\times 1 + 76{,}47 = 83{,}11$ cm.\nc) $83{,}11 - 75{,}7 = 7{,}41$ : la droite se trompe de $7{,}41$ cm. Avant 3 ans, un enfant grandit bien plus vite que 6,64 cm par an.\nd) $y = 6{,}64 \\times 18 + 76{,}47 = 119{,}52 + 76{,}47 = 195{,}99$, soit environ 196 cm.\ne) C'est 20 cm de trop. La croissance s'arrête à l'adolescence : la droite, elle, ne s'arrête jamais.\n⛔ Le piège : croire qu'une droite qui colle parfaitement de 3 à 6 ans colle aussi en dehors. Elle ne décrit que la période observée.\nRéponse : a) $106{,}35$ cm ; b) $83{,}11$ cm ; c) $7{,}41$ cm de trop ; d) environ 196 cm ; e) absurde, 20 cm de trop.",
           micros: ["statT_interpoler", "statT_extrapoler", "statT_limites"],
         },
         {
@@ -284,7 +286,7 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un géographe ajuste la population mondiale de 1950 à 2020 (source : ONU) : 2,5 ; 3,0 ; 3,7 ; 4,4 ; 5,3 ; 6,1 ; 6,9 ; 7,8 milliards. On note $x$ le rang de la décennie (1950 a le rang 0). La calculatrice donne $y = 0{,}77x + 2{,}27$ (coefficients arrondis au centième).\na) Estime la population en 1995. L'ONU donne 5,7 milliards.\nb) Estime-la en 2050, puis en 2100.\nc) L'ONU prévoit environ 9,7 milliards en 2050 et 10,2 en 2100. Compare, et explique l'écart.",
+            "Un géographe ajuste la population mondiale de 1950 à 2020 (source : ONU) : 2,5 ; 3,0 ; 3,7 ; 4,4 ; 5,3 ; 6,1 ; 6,9 ; 7,8 milliards. On note $x$ le rang de la décennie (1950 a le rang 0). La calculatrice donne $y = 0{,}77x + 2{,}27$ (coefficients arrondis au centième).\na) Estime la population en 1995. L'ONU donne 5,7 milliards.\nb) Estime la population en 2050.\nc) Estime la population en 2100.\nd) L'ONU prévoit environ 9,7 milliards en 2050 et 10,2 en 2100. Compare ces prévisions aux estimations de la droite.\ne) Explique cet écart.",
           figure: nuage([0, 16, 2, 0, 16, 2], [
             { x: 0, y: 2.5 },
             { x: 1, y: 3 },
@@ -297,15 +299,16 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
           ], { noms: ["rang de la décennie", "population (milliards)"], droites: [[0.77, 2.27]] }),
           reponses: [
             { question: "a)", attendu: "5,74", tolerance: 0.01 },
-            { question: "b)", attendu: "9,97 ; 13,82", tolerance: 0.01, ordre: true },
+            { question: "b)", attendu: "9,97", tolerance: 0.01 },
+            { question: "c)", attendu: "13,82", tolerance: 0.01 },
           ],
           correction:
-            "Les rangs observés vont de 0 (1950) à 7 (2020).\na) 1995 : $x = 4{,}5$, interpolation. $y = 0{,}77 \\times 4{,}5 + 2{,}27 = 3{,}465 + 2{,}27 = 5{,}735$, soit environ $5{,}74$ milliards, tout près des 5,7 de l'ONU.\nb) 2050 : $x = 10$, $y = 0{,}77 \\times 10 + 2{,}27 = 9{,}97$ milliards. 2100 : $x = 15$, $y = 0{,}77 \\times 15 + 2{,}27 = 13{,}82$ milliards.\nc) En 2050, l'écart est de $9{,}97 - 9{,}7 = 0{,}27$ milliard ; en 2100, de $13{,}82 - 10{,}2 = 3{,}62$ milliards. La droite suppose que la population gagne toujours 770 millions par décennie ; or le nombre d'enfants par femme baisse partout, et la croissance ralentit.\n⛔ Le piège : prendre l'extrapolation pour une prévision. Les démographes de l'ONU ne prolongent pas une droite : ils étudient la natalité, la mortalité et les migrations.\nRéponse : a) environ 5,74 milliards ; b) 9,97 et 13,82 milliards ; c) la droite surestime, de plus en plus.",
+            "Les rangs observés vont de 0 (1950) à 7 (2020).\na) 1995 : $x = 4{,}5$, interpolation. $y = 0{,}77 \\times 4{,}5 + 2{,}27 = 3{,}465 + 2{,}27 = 5{,}735$, soit environ $5{,}74$ milliards, tout près des 5,7 de l'ONU.\nb) 2050 : $x = 10$, $y = 0{,}77 \\times 10 + 2{,}27 = 9{,}97$ milliards.\nc) 2100 : $x = 15$, $y = 0{,}77 \\times 15 + 2{,}27 = 13{,}82$ milliards.\nd) En 2050, l'écart est de $9{,}97 - 9{,}7 = 0{,}27$ milliard ; en 2100, de $13{,}82 - 10{,}2 = 3{,}62$ milliards : la droite surestime, de plus en plus.\ne) La droite suppose que la population gagne toujours 770 millions par décennie ; or le nombre d'enfants par femme baisse partout, et la croissance ralentit.\n⛔ Le piège : prendre l'extrapolation pour une prévision. Les démographes de l'ONU ne prolongent pas une droite : ils étudient la natalité, la mortalité et les migrations.\nRéponse : a) environ 5,74 milliards ; b) 9,97 milliards ; c) 13,82 milliards ; d) la droite surestime, de plus en plus ; e) la croissance ralentit.",
           micros: ["statT_interpoler", "statT_extrapoler", "statT_limites"],
         },
         {
           enonce:
-            "Une hydrologue compare, après six orages, la hauteur de pluie tombée, en mm, et le débit maximal d'une rivière, en m³/s. Sa droite d'ajustement : $y = 0{,}4x + 2$.\na) Lis sur le dessin le débit prévu pour 45 mm de pluie, puis vérifie par le calcul.\nb) Une alerte annonce 120 mm. Que prévoit la droite ?\nc) Quand le sol est déjà gorgé d'eau, il n'absorbe plus rien. La droite risque-t-elle de surestimer ou de sous-estimer le débit d'une très grosse pluie ?",
+            "Une hydrologue compare, après six orages, la hauteur de pluie tombée, en mm, et le débit maximal d'une rivière, en m³/s. Sa droite d'ajustement : $y = 0{,}4x + 2$.\na) Lis sur le dessin le débit prévu pour 45 mm de pluie.\nb) Vérifie ce débit par le calcul.\nc) Une alerte annonce 120 mm. Que prévoit la droite ?\nd) Quand le sol est déjà gorgé d'eau, il n'absorbe plus rien. La droite risque-t-elle de surestimer ou de sous-estimer le débit d'une très grosse pluie ?",
           figure: nuage([0, 60, 10, 0, 30, 5], [
             { x: 10, y: 6 },
             { x: 20, y: 10 },
@@ -316,11 +319,12 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
           ], { noms: ["pluie (mm)", "débit (m³/s)"], droites: [[0.4, 2]] }),
           reponses: [
             { question: "a)", attendu: "20" },
-            { question: "b)", attendu: "50" },
-            { question: "c)", attendu: ["sous-estimer", "sous estimer", "sous-estime", "sous estime"] },
+            { question: "b)", attendu: "20" },
+            { question: "c)", attendu: "50" },
+            { question: "d)", attendu: ["sous-estimer", "sous estimer", "sous-estime", "sous estime"] },
           ],
           correction:
-            "Les pluies observées vont de 10 à 50 mm.\na) Je monte de 45 jusqu'à la droite, puis je vais à l'axe vertical : 20 m³/s. Calcul : $0{,}4 \\times 45 + 2 = 18 + 2 = 20$ m³/s. Interpolation.\nb) $0{,}4 \\times 120 + 2 = 48 + 2 = 50$ m³/s. Extrapolation, bien au-delà de 50 mm.\nc) Elle risque de SOUS-estimer : sur un sol saturé, presque toute la pluie ruisselle jusqu'à la rivière, et le débit grimpe plus vite que la droite. Pour une alerte, l'hydrologue prévoit large.\n⛔ Le piège : lire 45 sur l'axe vertical. On part de 45 sur l'axe des pluies.\nRéponse : a) 20 m³/s ; b) 50 m³/s ; c) sous-estimer.",
+            "Les pluies observées vont de 10 à 50 mm.\na) Je monte de 45 jusqu'à la droite, puis je vais à l'axe vertical : 20 m³/s.\nb) $0{,}4 \\times 45 + 2 = 18 + 2 = 20$ m³/s. Interpolation.\nc) $0{,}4 \\times 120 + 2 = 48 + 2 = 50$ m³/s. Extrapolation, bien au-delà de 50 mm.\nd) Elle risque de SOUS-estimer : sur un sol saturé, presque toute la pluie ruisselle jusqu'à la rivière, et le débit grimpe plus vite que la droite. Pour une alerte, l'hydrologue prévoit large.\n⛔ Le piège : lire 45 sur l'axe vertical. On part de 45 sur l'axe des pluies.\nRéponse : a) 20 m³/s ; b) 20 m³/s ; c) 50 m³/s ; d) sous-estimer.",
           micros: ["statT_interpoler", "statT_extrapoler", "statT_limites"],
         },
         {
@@ -355,7 +359,7 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une technicienne de laboratoire dose un polluant dans l'eau. Elle mesure l'absorbance (la lumière absorbée) de cinq solutions de concentration connue, et la calculatrice donne la droite d'étalonnage $y = 0{,}0995x + 0{,}014$, où $x$ est la concentration en mg/L.\na) Un échantillon a une absorbance de 0,50. Estime sa concentration, au centième.\nb) Un autre a une absorbance de 1,20. Que donne la droite ? Que doit faire la technicienne ?\nc) Vérifie que la droite passe par le point moyen.",
+            "Une technicienne de laboratoire dose un polluant dans l'eau. Elle mesure l'absorbance (la lumière absorbée) de cinq solutions de concentration connue, et la calculatrice donne la droite d'étalonnage $y = 0{,}0995x + 0{,}014$, où $x$ est la concentration en mg/L.\na) Un échantillon a une absorbance de 0,50. Estime sa concentration, au centième.\nb) Un autre a une absorbance de 1,20. Quelle concentration donne la droite ?\nc) Que doit faire la technicienne avec cet échantillon ?\nd) Vérifie que la droite passe par le point moyen.",
           figure: grille(["concentration (mg/L)", "absorbance"], [
             [0, 0.02],
             [2, 0.21],
@@ -366,22 +370,23 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "4,88", tolerance: 0.01 },
             { question: "b)", attendu: "11,92", tolerance: 0.01 },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "Les concentrations étalons vont de 0 à 8 mg/L.\na) Je résous $0{,}0995x + 0{,}014 = 0{,}50$ : $0{,}0995x = 0{,}486$, donc $x = 0{,}486 \\div 0{,}0995 \\approx 4{,}88$ mg/L. Entre 0 et 8 : interpolation, fiable.\nb) $0{,}0995x = 1{,}186$, donc $x \\approx 11{,}92$ mg/L : au-delà de 8, extrapolation. À forte concentration, l'absorbance cesse d'être proportionnelle. Elle dilue l'échantillon (par exemple de moitié), le mesure à nouveau, puis multiplie le résultat par 2.\nc) $\\bar{x} = 4$ et $\\bar{y} = \\dfrac{0{,}02 + 0{,}21 + 0{,}4 + 0{,}62 + 0{,}81}{5} = \\dfrac{2{,}06}{5} = 0{,}412$. $0{,}0995 \\times 4 + 0{,}014 = 0{,}398 + 0{,}014 = 0{,}412$ : oui.\n⛔ Le piège au a) : remplacer $x$ par 0,50. Ici on connaît l'absorbance $y$, on cherche la concentration $x$.\nRéponse : a) environ 4,88 mg/L ; b) environ 11,92, à refaire après dilution ; c) oui.",
+            "Les concentrations étalons vont de 0 à 8 mg/L.\na) Je résous $0{,}0995x + 0{,}014 = 0{,}50$ : $0{,}0995x = 0{,}486$, donc $x = 0{,}486 \\div 0{,}0995 \\approx 4{,}88$ mg/L. Entre 0 et 8 : interpolation, fiable.\nb) $0{,}0995x = 1{,}186$, donc $x \\approx 11{,}92$ mg/L.\nc) C'est au-delà de 8 : une extrapolation. À forte concentration, l'absorbance cesse d'être proportionnelle. Elle dilue l'échantillon (par exemple de moitié), le mesure à nouveau, puis multiplie le résultat par 2.\nd) $\\bar{x} = 4$ et $\\bar{y} = \\dfrac{0{,}02 + 0{,}21 + 0{,}4 + 0{,}62 + 0{,}81}{5} = \\dfrac{2{,}06}{5} = 0{,}412$. $0{,}0995 \\times 4 + 0{,}014 = 0{,}398 + 0{,}014 = 0{,}412$ : oui.\n⛔ Le piège au a) : remplacer $x$ par 0,50. Ici on connaît l'absorbance $y$, on cherche la concentration $x$.\nRéponse : a) environ 4,88 mg/L ; b) environ 11,92 ; c) diluer, puis refaire la mesure ; d) oui.",
           micros: ["statT_interpoler", "statT_extrapoler", "statT_limites"],
         },
         {
           enonce:
-            "Un chef de rayon a testé des prix de 2 à 5 € pour un pack de jus de fruits. Il ajuste les ventes de la semaine par $y = -40x + 260$, où $x$ est le prix en euros.\na) Estime les ventes au prix de 3,50 €.\nb) Que donne la droite pour un pack gratuit ? Ce nombre a-t-il un sens ?\nc) Que donne-t-elle à 7 € ?",
+            "Un chef de rayon a testé des prix de 2 à 5 € pour un pack de jus de fruits. Il ajuste les ventes de la semaine par $y = -40x + 260$, où $x$ est le prix en euros.\na) Estime les ventes au prix de 3,50 €.\nb) Que donne la droite pour un pack gratuit ?\nc) Ce nombre a-t-il un sens ?\nd) Que donne la droite à 7 € ?",
           reponses: [
             { question: "a)", attendu: "120" },
             { question: "b)", attendu: "260" },
-            { question: "c)", attendu: "-20" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "-20" },
           ],
           correction:
-            "Les prix testés vont de 2 à 5 €.\na) $y = -40 \\times 3{,}5 + 260 = -140 + 260 = 120$ packs. Interpolation.\nb) $x = 0$ : $y = 260$ packs. Extrapolation jusqu'à un prix jamais testé : gratuit, le rayon serait vidé, bien au-delà de 260. L'ordonnée à l'origine n'a pas de sens ici.\nc) $y = -40 \\times 7 + 260 = -280 + 260 = -20$ packs : absurde. À 7 €, les ventes seraient faibles, mais pas négatives.\n⛔ Le piège : donner un sens à tous les nombres de l'équation. $b$ n'a de sens que si $x = 0$ est proche des données.\nRéponse : a) 120 packs ; b) 260, sans sens ; c) $-20$, absurde.",
+            "Les prix testés vont de 2 à 5 €.\na) $y = -40 \\times 3{,}5 + 260 = -140 + 260 = 120$ packs. Interpolation.\nb) $x = 0$ : $y = 260$ packs.\nc) Non. Extrapolation jusqu'à un prix jamais testé : gratuit, le rayon serait vidé, bien au-delà de 260. L'ordonnée à l'origine n'a pas de sens ici.\nd) $y = -40 \\times 7 + 260 = -280 + 260 = -20$ packs : absurde. À 7 €, les ventes seraient faibles, mais pas négatives.\n⛔ Le piège : donner un sens à tous les nombres de l'équation. $b$ n'a de sens que si $x = 0$ est proche des données.\nRéponse : a) 120 packs ; b) 260 ; c) non ; d) $-20$, absurde.",
           schema: ecranSeulement(
             nuage([0, 8, 1, -40, 280, 40], [], { noms: ["prix (€)", "ventes (packs)"], droites: [[-40, 260]], lectures: [{ x: 3.5 }] }),
           ),
@@ -404,7 +409,7 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
         {
           titre: "Le record du 100 m",
           enonce:
-            "Une journaliste sportive prépare un article : « Jusqu'où ira le record du 100 m ? ». Elle relève les records du monde masculins depuis 1968 (source : World Athletics). On note $x$ le nombre d'années depuis 1960 et $y$ le record en secondes. La calculatrice donne $y = -0{,}0079x + 10{,}09$ ($a$ arrondi au dix-millième, $b$ au centième).\na) Estime le record « de la tendance » en 1985. Quel était le vrai record cette année-là ?\nb) Estime-le en 2009. Compare au 9,58 s d'Usain Bolt.\nc) Estime-le en 2030.\nd) À partir de quelle année la droite passe-t-elle sous 9,5 s ?\ne) En quelle année la droite atteindrait-elle 0 seconde ? Conclus.",
+            "Une journaliste sportive prépare un article : « Jusqu'où ira le record du 100 m ? ». Elle relève les records du monde masculins depuis 1968 (source : World Athletics). On note $x$ le nombre d'années depuis 1960 et $y$ le record en secondes. La calculatrice donne $y = -0{,}0079x + 10{,}09$ ($a$ arrondi au dix-millième, $b$ au centième).\na) Estime le record « de la tendance » en 1985.\nb) Quel était le vrai record en 1985 ?\nc) Estime le record de la tendance en 2009.\nd) Compare ce record au 9,58 s d'Usain Bolt.\ne) Estime le record de la tendance en 2030.\nf) À partir de quelle année la droite passe-t-elle sous 9,5 s ?\ng) En quelle année la droite atteindrait-elle 0 seconde ?\nh) Cette année-là, un record de 0 seconde a-t-il un sens ?",
           figure: grille(["année", "record (s)", "sprinteur"], [
             [1968, 9.95, "Hines"],
             [1983, 9.93, "Smith"],
@@ -419,15 +424,16 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
             [2009, 9.58, "Bolt"],
           ]),
           reponses: [
-            { question: "a) tendance", attendu: "9,89", tolerance: 0.01 },
-            { question: "a) vrai record", attendu: "9,93" },
-            { question: "b)", attendu: "9,70", tolerance: 0.01 },
-            { question: "c)", attendu: "9,54", tolerance: 0.01 },
-            { question: "d)", attendu: "2035" },
-            { question: "e)", attendu: "3237", tolerance: 1 },
+            { question: "a)", attendu: "9,89", tolerance: 0.01 },
+            { question: "b)", attendu: "9,93" },
+            { question: "c)", attendu: "9,70", tolerance: 0.01 },
+            { question: "e)", attendu: "9,54", tolerance: 0.01 },
+            { question: "f)", attendu: "2035" },
+            { question: "g)", attendu: "3237", tolerance: 1 },
+            { question: "h)", attendu: ["non", "faux"] },
           ],
           correction:
-            "Les années observées vont de 1968 ($x = 8$) à 2009 ($x = 49$).\na) 1985 : $x = 25$, interpolation. $y = -0{,}0079 \\times 25 + 10{,}09 = -0{,}1975 + 10{,}09 \\approx 9{,}89$ s. Le vrai record était celui de Smith, 9,93 s, établi en 1983.\nb) 2009 : $x = 49$. $y = -0{,}0079 \\times 49 + 10{,}09 \\approx 9{,}70$ s. Bolt a couru en 9,58 s : 0,12 s plus vite que la tendance, un saut énorme pour un record.\nc) 2030 : $x = 70$, extrapolation. $y = -0{,}0079 \\times 70 + 10{,}09 = -0{,}553 + 10{,}09 \\approx 9{,}54$ s.\nd) Je résous $-0{,}0079x + 10{,}09 = 9{,}5$ : $0{,}0079x = 0{,}59$, donc $x = 0{,}59 \\div 0{,}0079 \\approx 74{,}7$. Sous 9,5 s à partir de 2035.\ne) $0{,}0079x = 10{,}09$ donne $x \\approx 1277$ : l'an 3237. Absurde : un être humain ne courra jamais 100 m en 0 seconde. Le corps humain a des limites ; le record baissera de moins en moins vite. La droite ne vaut qu'au voisinage des données.\n⛔ Le piège : présenter le c) ou le d) comme des prévisions. Ce sont des scénarios « si la tendance continue ».\nRéponse : a) 9,89 s, contre 9,93 ; b) 9,70 s, Bolt a 0,12 s d'avance ; c) 9,54 s ; d) 2035 ; e) l'an 3237, absurde.",
+            "Les années observées vont de 1968 ($x = 8$) à 2009 ($x = 49$).\na) 1985 : $x = 25$, interpolation. $y = -0{,}0079 \\times 25 + 10{,}09 = -0{,}1975 + 10{,}09 \\approx 9{,}89$ s.\nb) Le vrai record était celui de Smith, 9,93 s, établi en 1983.\nc) 2009 : $x = 49$. $y = -0{,}0079 \\times 49 + 10{,}09 \\approx 9{,}70$ s.\nd) Bolt a couru en 9,58 s : 0,12 s plus vite que la tendance, un saut énorme pour un record.\ne) 2030 : $x = 70$, extrapolation. $y = -0{,}0079 \\times 70 + 10{,}09 = -0{,}553 + 10{,}09 \\approx 9{,}54$ s.\nf) Je résous $-0{,}0079x + 10{,}09 = 9{,}5$ : $0{,}0079x = 0{,}59$, donc $x = 0{,}59 \\div 0{,}0079 \\approx 74{,}7$. Sous 9,5 s à partir de 2035.\ng) $0{,}0079x = 10{,}09$ donne $x \\approx 1277$ : l'an 3237.\nh) Non, c'est absurde : un être humain ne courra jamais 100 m en 0 seconde. Le corps humain a des limites ; le record baissera de moins en moins vite. La droite ne vaut qu'au voisinage des données.\n⛔ Le piège : présenter le e) ou le f) comme des prévisions. Ce sont des scénarios « si la tendance continue ».\nRéponse : a) 9,89 s ; b) 9,93 s ; c) 9,70 s ; d) Bolt a 0,12 s d'avance ; e) 9,54 s ; f) 2035 ; g) l'an 3237 ; h) non, c'est absurde.",
           schema: ecranSeulement(
             nuage([0, 80, 10, 9.4, 10, 0.1], [
               { x: 8, y: 9.95 },
@@ -448,7 +454,7 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
         {
           titre: "La start-up",
           enonce:
-            "Un business developer présente à des investisseurs le chiffre d'affaires de sa start-up sur ses six premiers trimestres. La calculatrice donne $y = 13{,}43x + 6{,}33$ (coefficients arrondis au centième), où $x$ est le rang du trimestre et $y$ le chiffre d'affaires en k€.\na) Calcule le point moyen et vérifie que la droite passe tout près.\nb) Que prévoit la droite pour le trimestre 12 ?\nc) À partir de quel trimestre la droite dépasse-t-elle 200 k€ ?\nd) Un investisseur dit : « Six trimestres, c'est peu pour prévoir trois ans. » Donne deux raisons qui lui donnent raison.",
+            "Un business developer présente à des investisseurs le chiffre d'affaires de sa start-up sur ses six premiers trimestres. La calculatrice donne $y = 13{,}43x + 6{,}33$ (coefficients arrondis au centième), où $x$ est le rang du trimestre et $y$ le chiffre d'affaires en k€.\na) Calcule le point moyen.\nb) Vérifie que la droite passe tout près de ce point.\nc) Que prévoit la droite pour le trimestre 12 ?\nd) À partir de quel trimestre la droite dépasse-t-elle 200 k€ ?\ne) Un investisseur dit : « Six trimestres, c'est peu pour prévoir trois ans. » Donne deux raisons qui lui donnent raison.",
           figure: grille(["trimestre", "CA (k€)"], [
             [1, 20],
             [2, 34],
@@ -459,11 +465,11 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "(3,5 ; 53,33)", tolerance: 0.01, ordre: true },
-            { question: "b)", attendu: "167,49", tolerance: 0.05 },
-            { question: "c)", attendu: "15" },
+            { question: "c)", attendu: "167,49", tolerance: 0.05 },
+            { question: "d)", attendu: "15" },
           ],
           correction:
-            "a) $\\bar{x} = 3{,}5$ et $\\bar{y} = \\dfrac{20 + 34 + 45 + 61 + 72 + 88}{6} = \\dfrac{320}{6} \\approx 53{,}33$. $13{,}43 \\times 3{,}5 + 6{,}33 = 47{,}005 + 6{,}33 = 53{,}335$ : tout près, à l'arrondi des coefficients près.\nb) Les trimestres observés vont de 1 à 6 ; 12 est au-delà : extrapolation. $y = 13{,}43 \\times 12 + 6{,}33 = 161{,}16 + 6{,}33 = 167{,}49$, soit environ 167,5 k€.\nc) Je résous $13{,}43x + 6{,}33 = 200$ : $13{,}43x = 193{,}67$, donc $x = 193{,}67 \\div 13{,}43 \\approx 14{,}42$. À partir du trimestre 15.\nd) Par exemple : un concurrent peut arriver et freiner les ventes ; une levée de fonds peut au contraire accélérer la croissance ; le marché peut saturer ; certaines ventes sont saisonnières. Six points ne disent rien de ces changements.\n⛔ Le piège au c) : répondre le trimestre 14. Au trimestre 14, la droite donne $13{,}43 \\times 14 + 6{,}33 = 194{,}35$, sous les 200 k€.\nRéponse : a) $G(3{,}5 ; 53{,}33)$ ; b) environ 167,5 k€ ; c) le trimestre 15 ; d) concurrence, levée de fonds, saturation.",
+            "a) $\\bar{x} = 3{,}5$ et $\\bar{y} = \\dfrac{20 + 34 + 45 + 61 + 72 + 88}{6} = \\dfrac{320}{6} \\approx 53{,}33$.\nb) $13{,}43 \\times 3{,}5 + 6{,}33 = 47{,}005 + 6{,}33 = 53{,}335$ : tout près, à l'arrondi des coefficients près.\nc) Les trimestres observés vont de 1 à 6 ; 12 est au-delà : extrapolation. $y = 13{,}43 \\times 12 + 6{,}33 = 161{,}16 + 6{,}33 = 167{,}49$, soit environ 167,5 k€.\nd) Je résous $13{,}43x + 6{,}33 = 200$ : $13{,}43x = 193{,}67$, donc $x = 193{,}67 \\div 13{,}43 \\approx 14{,}42$. À partir du trimestre 15.\ne) Par exemple : un concurrent peut arriver et freiner les ventes ; une levée de fonds peut au contraire accélérer la croissance ; le marché peut saturer ; certaines ventes sont saisonnières. Six points ne disent rien de ces changements.\n⛔ Le piège au d) : répondre le trimestre 14. Au trimestre 14, la droite donne $13{,}43 \\times 14 + 6{,}33 = 194{,}35$, sous les 200 k€.\nRéponse : a) $G(3{,}5 ; 53{,}33)$ ; b) la droite donne 53,335, tout près ; c) environ 167,5 k€ ; d) le trimestre 15 ; e) concurrence, levée de fonds, saturation.",
           schema: ecranSeulement(
             nuage([0, 16, 2, 0, 250, 50], [
               { x: 1, y: 20 },
@@ -510,7 +516,7 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
         {
           titre: "Les DVD du disquaire",
           enonce:
-            "Un disquaire compte les DVD vendus chaque année, en centaines. Il a perdu le chiffre de 2018. Les autres, de 2015 à 2021 : 2015 : 48 ; 2016 : 41 ; 2017 : 36 ; 2019 : 24 ; 2020 : 19 ; 2021 : 13. On note $x$ le nombre d'années depuis 2015. La calculatrice donne $y = -5{,}75x + 47{,}42$ (coefficients arrondis au centième).\na) Estime les ventes de 2018. Est-ce une interpolation ?\nb) Que prévoit la droite pour 2024 ?\nc) En quelle année la droite atteint-elle 0 ?\nd) Les ventes d'un produit en déclin baissent de moins en moins vite (il reste des collectionneurs). Que penser du b) et du c) ?",
+            "Un disquaire compte les DVD vendus chaque année, en centaines. Il a perdu le chiffre de 2018. Les autres, de 2015 à 2021 : 2015 : 48 ; 2016 : 41 ; 2017 : 36 ; 2019 : 24 ; 2020 : 19 ; 2021 : 13. On note $x$ le nombre d'années depuis 2015. La calculatrice donne $y = -5{,}75x + 47{,}42$ (coefficients arrondis au centième).\na) Estime les ventes de 2018.\nb) Cette estimation est-elle une interpolation ?\nc) Que prévoit la droite pour 2024 ?\nd) En quelle année la droite atteint-elle 0 ?\ne) Les ventes d'un produit en déclin baissent de moins en moins vite (il reste des collectionneurs). Que penser du c) et du d) ?",
           figure: nuage([0, 10, 1, -10, 50, 10], [
             { x: 0, y: 48 },
             { x: 1, y: 41 },
@@ -520,13 +526,13 @@ export const exercicesStatInterpolerStmg: FicheExercicesData = {
             { x: 6, y: 13 },
           ], { noms: ["années depuis 2015", "DVD (centaines)"], droites: [[-5.75, 47.42]] }),
           reponses: [
-            { question: "a) valeur", attendu: ["3 017", "30,17"] },
-            { question: "a) type", attendu: ["oui", "interpolation"] },
-            { question: "b)", attendu: "-4,33", tolerance: 0.01 },
-            { question: "c)", attendu: "2023" },
+            { question: "a)", attendu: ["3 017", "30,17"] },
+            { question: "b)", attendu: ["oui", "interpolation"] },
+            { question: "c)", attendu: "-4,33", tolerance: 0.01 },
+            { question: "d)", attendu: "2023" },
           ],
           correction:
-            "Les années observées vont de 2015 ($x = 0$) à 2021 ($x = 6$).\na) 2018 : $x = 3$, entre 0 et 6 : oui, interpolation. $y = -5{,}75 \\times 3 + 47{,}42 = -17{,}25 + 47{,}42 = 30{,}17$ centaines, soit environ 3 017 DVD.\nb) 2024 : $x = 9$, extrapolation. $y = -5{,}75 \\times 9 + 47{,}42 = -51{,}75 + 47{,}42 = -4{,}33$ centaines : des ventes négatives, absurde.\nc) $-5{,}75x + 47{,}42 = 0$ donne $x = 47{,}42 \\div 5{,}75 \\approx 8{,}25$ : au cours de 2023.\nd) Le b) est impossible, et le c) annonce une fin trop brutale : les ventes vont plutôt se stabiliser à un petit niveau. Une droite descend toujours au même rythme ; elle ne sait pas « freiner ».\n⛔ Le piège au a) : croire qu'on ne peut rien dire d'une année manquante. Entre deux années connues, l'interpolation est justement l'outil fiable.\nRéponse : a) environ 3 017 DVD, interpolation ; b) $-4{,}33$ centaines, absurde ; c) 2023 ; d) la droite ne vaut plus au-delà des données.",
+            "Les années observées vont de 2015 ($x = 0$) à 2021 ($x = 6$).\na) 2018 : $x = 3$. $y = -5{,}75 \\times 3 + 47{,}42 = -17{,}25 + 47{,}42 = 30{,}17$ centaines, soit environ 3 017 DVD.\nb) $x = 3$ est entre 0 et 6 : oui, c'est une interpolation.\nc) 2024 : $x = 9$, extrapolation. $y = -5{,}75 \\times 9 + 47{,}42 = -51{,}75 + 47{,}42 = -4{,}33$ centaines : des ventes négatives, absurde.\nd) $-5{,}75x + 47{,}42 = 0$ donne $x = 47{,}42 \\div 5{,}75 \\approx 8{,}25$ : au cours de 2023.\ne) Le c) est impossible, et le d) annonce une fin trop brutale : les ventes vont plutôt se stabiliser à un petit niveau. Une droite descend toujours au même rythme ; elle ne sait pas « freiner ».\n⛔ Le piège au a) : croire qu'on ne peut rien dire d'une année manquante. Entre deux années connues, l'interpolation est justement l'outil fiable.\nRéponse : a) environ 3 017 DVD ; b) oui, interpolation ; c) $-4{,}33$ centaines, absurde ; d) 2023 ; e) la droite ne vaut plus au-delà des données.",
           micros: ["statT_interpoler", "statT_extrapoler", "statT_limites"],
         },
       ],

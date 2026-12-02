@@ -271,19 +271,19 @@ export const exercicesFractionCm1: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Lucas et Maya ont deux tablettes de chocolat de même taille.\nLa tablette de Lucas a 4 barres : il en mange 3.\nLa tablette de Maya a 8 barres : elle en mange 6.\na) Écris la fraction de tablette mangée par chacun.\nb) Sur la tablette de Maya, regroupe les barres deux par deux. Combien de paquets en tout ? Combien de paquets mangés ?\nc) Qui a mangé le plus de chocolat ? A) autant l'un que l'autre B) Lucas C) Maya",
+          enonce: "Lucas et Maya ont deux tablettes de chocolat de même taille.\nLa tablette de Lucas a 4 barres : il en mange 3.\nLa tablette de Maya a 8 barres : elle en mange 6.\na) Écris la fraction de tablette mangée par chacun.\nb) Sur la tablette de Maya, regroupe les barres deux par deux. Combien de paquets en tout ?\nc) Sur la tablette de Maya, combien de ces paquets sont mangés ?\nd) Qui a mangé le plus de chocolat ? A) autant l'un que l'autre B) Lucas C) Maya",
           figure: barres([
             { d: 4, label: "Lucas", parts: [3] },
             { d: 8, label: "Maya", parts: [6] },
           ]),
           correction:
-            "a) Lucas : 3 barres sur 4, $\\dfrac{3}{4}$. Maya : 6 barres sur 8, $\\dfrac{6}{8}$.\nb) 8 barres regroupées deux par deux : 8 ÷ 2 = 4 paquets. 6 barres mangées : 6 ÷ 2 = 3 paquets mangés. Donc $\\dfrac{6}{8} = \\dfrac{3}{4}$.\nc) Les deux parties bleues ont la même longueur : ils ont mangé autant ! Réponse A.\n⭐ Simplifier, c'est cela : je divise le haut ET le bas par le même nombre. $\\dfrac{6 \\div 2}{8 \\div 2} = \\dfrac{3}{4}$.\n⛔ Le piège : dire que Maya a mangé plus « parce que 6 > 3 ». Ses barres sont deux fois plus petites.\nRéponse : a) $\\dfrac{3}{4}$ et $\\dfrac{6}{8}$ ; b) 4 paquets, 3 mangés ; c) A, autant : $\\dfrac{6}{8} = \\dfrac{3}{4}$.",
+            "a) Lucas : 3 barres sur 4, $\\dfrac{3}{4}$. Maya : 6 barres sur 8, $\\dfrac{6}{8}$.\nb) 8 barres regroupées deux par deux : 8 ÷ 2 = 4 paquets.\nc) 6 barres mangées : 6 ÷ 2 = 3 paquets mangés. Donc $\\dfrac{6}{8} = \\dfrac{3}{4}$.\nd) Les deux parties bleues ont la même longueur : ils ont mangé autant ! Réponse A.\n⭐ Simplifier, c'est cela : je divise le haut ET le bas par le même nombre. $\\dfrac{6 \\div 2}{8 \\div 2} = \\dfrac{3}{4}$.\n⛔ Le piège : dire que Maya a mangé plus « parce que 6 > 3 ». Ses barres sont deux fois plus petites.\nRéponse : a) $\\dfrac{3}{4}$ et $\\dfrac{6}{8}$ ; b) 4 paquets ; c) 3 paquets mangés ; d) A, autant : $\\dfrac{6}{8} = \\dfrac{3}{4}$.",
           reponses: [
             { question: "a) Lucas", attendu: "3/4", exact: true },
             { question: "a) Maya", attendu: "6/8", exact: true },
-            { question: "b) paquets", attendu: ["4", "4 paquets"] },
-            { question: "b) mangés", attendu: ["3", "3 paquets"] },
-            { question: "c)", attendu: ["A", "a) autant l'un que l'autre", "autant l'un que l'autre", "autant"] },
+            { question: "b)", attendu: ["4", "4 paquets"] },
+            { question: "c)", attendu: ["3", "3 paquets"] },
+            { question: "d)", attendu: ["A", "a) autant l'un que l'autre", "autant l'un que l'autre", "autant"] },
           ],
           micros: ["fraction_equivalente"],
         },
@@ -373,15 +373,15 @@ export const exercicesFractionCm1: FicheExercicesData = {
           micros: ["fraction_unite", "fraction_defi"],
         },
         {
-          enonce: "Trois élèves se trompent. Pour chacun, écris la bonne réponse.\na) Léna : « $\\dfrac{3}{4} = 3{,}4$. » Est-ce que $\\dfrac{3}{4}$ est plus petit ou plus grand que 1 ? Et 3,4 ?\nb) Sam : « $\\dfrac{1}{8}$ est plus grand que $\\dfrac{1}{4}$, car 8 > 4. » Compare avec $<$ ou $>$.\nc) Noé : « $\\dfrac{4}{100} = 0{,}4$. » Écris $\\dfrac{4}{100}$ avec une virgule.",
+          enonce: "Trois élèves se trompent. Pour chacun, écris la bonne réponse.\na) Léna : « $\\dfrac{3}{4} = 3{,}4$. » Est-ce que $\\dfrac{3}{4}$ est plus petit ou plus grand que 1 ?\nb) Le nombre 3,4 est-il plus petit ou plus grand que 1 ?\nc) Sam : « $\\dfrac{1}{8}$ est plus grand que $\\dfrac{1}{4}$, car 8 > 4. » Compare avec $<$ ou $>$.\nd) Noé : « $\\dfrac{4}{100} = 0{,}4$. » Écris $\\dfrac{4}{100}$ avec une virgule.",
           correction:
-            "a) 3 < 4 : $\\dfrac{3}{4}$ est plus petit que 1. Mais 3,4, c'est 3 unités et 4 dixièmes : plus grand que 1. Donc $\\dfrac{3}{4}$ n'est pas 3,4.\n⭐ Sur une grille de 100, trois quarts, ce sont 75 cases : $\\dfrac{3}{4} = \\dfrac{75}{100} = 0{,}75$.\nb) Couper en 8 fait des parts plus PETITES que couper en 4. Donc $\\dfrac{1}{8} < \\dfrac{1}{4}$.\nc) 4 centièmes : le 4 va au rang des centièmes. $\\dfrac{4}{100} = 0{,}04$. Et 0,4, ce sont 4 dixièmes : $\\dfrac{4}{10}$.\n⛔ Le piège de Léna : lire la barre de fraction comme une virgule.\n⛔ Le piège de Sam : un grand nombre en bas fait de PETITES parts.\nRéponse : a) $\\dfrac{3}{4}$ est plus petit que 1, et 3,4 plus grand ; b) $\\dfrac{1}{8} < \\dfrac{1}{4}$ ; c) 0,04.",
+            "a) 3 < 4 : $\\dfrac{3}{4}$ est plus petit que 1.\nb) 3,4, c'est 3 unités et 4 dixièmes : plus grand que 1. Donc $\\dfrac{3}{4}$ n'est pas 3,4.\n⭐ Sur une grille de 100, trois quarts, ce sont 75 cases : $\\dfrac{3}{4} = \\dfrac{75}{100} = 0{,}75$.\nc) Couper en 8 fait des parts plus PETITES que couper en 4. Donc $\\dfrac{1}{8} < \\dfrac{1}{4}$.\nd) 4 centièmes : le 4 va au rang des centièmes. $\\dfrac{4}{100} = 0{,}04$. Et 0,4, ce sont 4 dixièmes : $\\dfrac{4}{10}$.\n⛔ Le piège de Léna : lire la barre de fraction comme une virgule.\n⛔ Le piège de Sam : un grand nombre en bas fait de PETITES parts.\nRéponse : a) $\\dfrac{3}{4}$ est plus petit que 1 ; b) 3,4 est plus grand que 1 ; c) $\\dfrac{1}{8} < \\dfrac{1}{4}$ ; d) 0,04.",
           schema: ecranSeulement(comparer([1, 8], [1, 4])),
           reponses: [
-            { question: "a) 3/4", attendu: ["plus petit", "plus petit que 1", "< 1"] },
-            { question: "a) 3,4", attendu: ["plus grand", "plus grand que 1", "> 1"] },
-            { question: "b)", attendu: ["<", "1/8 < 1/4"] },
-            { question: "c)", attendu: "0,04", exact: true },
+            { question: "a)", attendu: ["plus petit", "plus petit que 1", "< 1"] },
+            { question: "b)", attendu: ["plus grand", "plus grand que 1", "> 1"] },
+            { question: "c)", attendu: ["<", "1/8 < 1/4"] },
+            { question: "d)", attendu: "0,04", exact: true },
           ],
           micros: ["fraction_decimale", "fraction_comparer", "fraction_defi"],
         },
@@ -420,19 +420,19 @@ export const exercicesFractionCm1: FicheExercicesData = {
       exercices: [
         {
           titre: "Le calendrier de l'imprimeuse",
-          enonce: "Jade est imprimeuse. Elle fabrique des calendriers.\nUne année a 12 mois. 4 mois ont 30 jours, 7 mois ont 31 jours. Février a 28 ou 29 jours.\na) Quelle fraction des mois a 30 jours ?\nb) Sur le dessin, les mois sont rangés en paquets de 4. Écris la fraction du a) plus simplement.\nc) Quelle fraction des mois a 31 jours ? Est-ce plus ou moins que la moitié des mois ?\nd) Quelle fraction des mois est février ?",
+          enonce: "Jade est imprimeuse. Elle fabrique des calendriers.\nUne année a 12 mois. 4 mois ont 30 jours, 7 mois ont 31 jours. Février a 28 ou 29 jours.\na) Quelle fraction des mois a 30 jours ?\nb) Sur le dessin, les mois sont rangés en paquets de 4. Écris la fraction du a) plus simplement.\nc) Quelle fraction des mois a 31 jours ?\nd) Les mois de 31 jours font-ils plus ou moins que la moitié des mois ?\ne) Quelle fraction des mois est février ?",
           figure: carreaux(3, 4, [
             { n: 4, nom: "30 j" },
             { n: 7, nom: "31 j" },
           ], "fév."),
           correction:
-            "Le tout, ce sont les 12 mois de l'année.\na) 4 mois sur 12 : $\\dfrac{4}{12}$.\nb) Je range les 12 mois en paquets de 4. 12 ÷ 4 = 3 paquets. Les mois de 30 jours font 1 paquet. $\\dfrac{4}{12} = \\dfrac{1}{3}$ : une rangée sur trois.\nc) 7 mois sur 12 : $\\dfrac{7}{12}$. La moitié de 12, c'est 6. Or 7 > 6 : c'est plus que la moitié.\nd) Février est 1 mois sur 12 : $\\dfrac{1}{12}$.\n⭐ Je vérifie : 4 + 7 + 1 = 12 mois.\n⛔ Le piège du b) : ENLEVER le même nombre en haut et en bas, par exemple 3, et trouver $\\dfrac{1}{9}$. Je regroupe en paquets égaux : je DIVISE le haut et le bas.\nRéponse : a) $\\dfrac{4}{12}$ ; b) $\\dfrac{1}{3}$ ; c) $\\dfrac{7}{12}$, plus que la moitié ; d) $\\dfrac{1}{12}$.",
+            "Le tout, ce sont les 12 mois de l'année.\na) 4 mois sur 12 : $\\dfrac{4}{12}$.\nb) Je range les 12 mois en paquets de 4. 12 ÷ 4 = 3 paquets. Les mois de 30 jours font 1 paquet. $\\dfrac{4}{12} = \\dfrac{1}{3}$ : une rangée sur trois.\nc) 7 mois sur 12 : $\\dfrac{7}{12}$.\nd) La moitié de 12, c'est 6. Or 7 > 6 : c'est plus que la moitié.\ne) Février est 1 mois sur 12 : $\\dfrac{1}{12}$.\n⭐ Je vérifie : 4 + 7 + 1 = 12 mois.\n⛔ Le piège du b) : ENLEVER le même nombre en haut et en bas, par exemple 3, et trouver $\\dfrac{1}{9}$. Je regroupe en paquets égaux : je DIVISE le haut et le bas.\nRéponse : a) $\\dfrac{4}{12}$ ; b) $\\dfrac{1}{3}$ ; c) $\\dfrac{7}{12}$ ; d) plus que la moitié ; e) $\\dfrac{1}{12}$.",
           reponses: [
             { question: "a)", attendu: "4/12", exact: true },
             { question: "b)", attendu: "1/3", exact: true },
-            { question: "c) fraction", attendu: "7/12" },
-            { question: "c) moitié", attendu: ["plus", "plus que la moitié", "plus de la moitié"] },
-            { question: "d)", attendu: "1/12" },
+            { question: "c)", attendu: "7/12" },
+            { question: "d)", attendu: ["plus", "plus que la moitié", "plus de la moitié"] },
+            { question: "e)", attendu: "1/12" },
           ],
           micros: ["fraction_lire", "fraction_equivalente", "fraction_comparer", "fraction_defi"],
         },
@@ -456,16 +456,17 @@ export const exercicesFractionCm1: FicheExercicesData = {
         },
         {
           titre: "Les planètes de l'astronome",
-          enonce: "Inès est astronome. Elle explique : 8 planètes tournent autour du Soleil. Les 4 plus proches du Soleil sont rocheuses : Mercure, Vénus, la Terre et Mars. Les 4 autres sont des géantes.\na) Quelle fraction des planètes est rocheuse ?\nb) Simplifie cette fraction.\nc) La Terre est la 3e planète en partant du Soleil. Quelle fraction des planètes est plus proche du Soleil que la Terre ? Simplifie-la.\nd) Écris la fraction du b) en centièmes, puis en pour cent.",
+          enonce: "Inès est astronome. Elle explique : 8 planètes tournent autour du Soleil. Les 4 plus proches du Soleil sont rocheuses : Mercure, Vénus, la Terre et Mars. Les 4 autres sont des géantes.\na) Quelle fraction des planètes est rocheuse ?\nb) Simplifie cette fraction.\nc) La Terre est la 3e planète en partant du Soleil. Quelle fraction des planètes est plus proche du Soleil que la Terre ?\nd) Simplifie la fraction du c).\ne) Écris la fraction du b) en centièmes.\nf) Écris cette fraction en pour cent.",
           correction:
-            "Le tout, ce sont les 8 planètes.\na) 4 planètes sur 8 : $\\dfrac{4}{8}$.\nb) 4, c'est la moitié de 8. Je regroupe en paquets de 4. J'ai 2 paquets, dont 1 rocheux. $\\dfrac{4}{8} = \\dfrac{1}{2}$.\nc) Avant la Terre, il y a Mercure et Vénus : 2 planètes sur 8, $\\dfrac{2}{8}$. En paquets de 2, j'ai 4 paquets, dont 1. $\\dfrac{2}{8} = \\dfrac{1}{4}$.\nd) La moitié de 100, c'est 50 : $\\dfrac{1}{2} = \\dfrac{50}{100}$, soit 50 %.\n⛔ Le piège du b) : croire que $\\dfrac{4}{8}$ est plus grand que $\\dfrac{1}{2}$ « parce que 4 et 8 sont plus grands ». Les deux fractions colorient la même part.\nRéponse : a) $\\dfrac{4}{8}$ ; b) $\\dfrac{1}{2}$ ; c) $\\dfrac{2}{8} = \\dfrac{1}{4}$ ; d) $\\dfrac{50}{100}$, soit 50 %.",
+            "Le tout, ce sont les 8 planètes.\na) 4 planètes sur 8 : $\\dfrac{4}{8}$.\nb) 4, c'est la moitié de 8. Je regroupe en paquets de 4. J'ai 2 paquets, dont 1 rocheux. $\\dfrac{4}{8} = \\dfrac{1}{2}$.\nc) Avant la Terre, il y a Mercure et Vénus : 2 planètes sur 8, $\\dfrac{2}{8}$.\nd) En paquets de 2, j'ai 4 paquets, dont 1. $\\dfrac{2}{8} = \\dfrac{1}{4}$.\ne) La moitié de 100, c'est 50 : $\\dfrac{1}{2} = \\dfrac{50}{100}$.\nf) $\\dfrac{50}{100}$, c'est 50 %.\n⛔ Le piège du b) : croire que $\\dfrac{4}{8}$ est plus grand que $\\dfrac{1}{2}$ « parce que 4 et 8 sont plus grands ». Les deux fractions colorient la même part.\nRéponse : a) $\\dfrac{4}{8}$ ; b) $\\dfrac{1}{2}$ ; c) $\\dfrac{2}{8}$ ; d) $\\dfrac{1}{4}$ ; e) $\\dfrac{50}{100}$ ; f) 50 %.",
           schema: ecranSeulement(carreaux(2, 4, [{ n: 4, nom: "roche" }], "géante")),
           reponses: [
             { question: "a)", attendu: "4/8", exact: true },
             { question: "b)", attendu: "1/2", exact: true },
-            { question: "c)", attendu: ["1/4", "2/8 = 1/4"], exact: true },
-            { question: "d) centièmes", attendu: "50/100", exact: true },
-            { question: "d) %", attendu: ["50 %", "50"] },
+            { question: "c)", attendu: ["2/8", "1/4"], exact: true },
+            { question: "d)", attendu: "1/4", exact: true },
+            { question: "e)", attendu: "50/100", exact: true },
+            { question: "f)", attendu: ["50 %", "50"] },
           ],
           micros: ["fraction_lire", "fraction_representer", "fraction_equivalente", "fraction_decimale", "fraction_defi"],
         },

@@ -284,15 +284,15 @@ export const exercicesDevfacSeconde: FicheExercicesData = {
         },
         {
           titre: "Le cadre photo",
-          enonce: "Une photo de $10$ cm sur $15$ cm est entourée d'un cadre de largeur $x$ cm, tout autour.\na) Expliquer pourquoi les dimensions extérieures sont $(10 + 2x)$ cm et $(15 + 2x)$ cm.\nb) Développer l'aire totale.\nc) En déduire l'aire du cadre seul, puis la factoriser.\nd) Calculer l'aire du cadre pour $x = 2{,}5$. Que remarque-t-on ?",
+          enonce: "Une photo de $10$ cm sur $15$ cm est entourée d'un cadre de largeur $x$ cm, tout autour.\na) Expliquer pourquoi les dimensions extérieures sont $(10 + 2x)$ cm et $(15 + 2x)$ cm.\nb) Développer l'aire totale.\nc) En déduire l'aire du cadre seul.\nd) Factoriser cette aire.\ne) Calculer l'aire du cadre pour $x = 2{,}5$.\nf) Que remarque-t-on ?",
           reponses: [
             { question: "b)", attendu: "4x^2 + 50x + 150", exact: true },
-            { question: "c) aire du cadre", attendu: "4x^2 + 50x", exact: true },
-            { question: "c) factorisée", attendu: ["2x(2x + 25)", "2x(25 + 2x)"], exact: true },
-            { question: "d)", attendu: "150 cm²" },
+            { question: "c)", attendu: "4x^2 + 50x", exact: true },
+            { question: "d)", attendu: ["2x(2x + 25)", "2x(25 + 2x)"], exact: true },
+            { question: "e)", attendu: "150 cm²" },
           ],
           correction:
-            "a) Le cadre ajoute $x$ de chaque côté : $x$ à gauche et $x$ à droite, soit $2x$ en tout. D'où $10 + 2x$ et $15 + 2x$.\nb) $(10 + 2x)(15 + 2x) = 150 + 20x + 30x + 4x^2 = 4x^2 + 50x + 150$.\nc) On retire la photo, $10 \\times 15 = 150$ cm² : le cadre seul mesure $4x^2 + 50x$ cm².\nLe facteur commun est $2x$ : $4x^2 + 50x = 2x(2x + 25)$.\nd) $2 \\times 2{,}5 \\times (2 \\times 2{,}5 + 25) = 5 \\times 30 = 150$ cm². C'est exactement l'aire de la photo.\n⭐ La forme factorisée rend le d) facile : deux facteurs simples au lieu de trois termes.\n⛔ Le piège au a) : écrire $10 + x$. Le cadre est des DEUX côtés de la photo.",
+            "a) Le cadre ajoute $x$ de chaque côté : $x$ à gauche et $x$ à droite, soit $2x$ en tout. D'où $10 + 2x$ et $15 + 2x$.\nb) $(10 + 2x)(15 + 2x) = 150 + 20x + 30x + 4x^2 = 4x^2 + 50x + 150$.\nc) On retire la photo, $10 \\times 15 = 150$ cm² : le cadre seul mesure $4x^2 + 50x$ cm².\nd) Le facteur commun est $2x$ : $4x^2 + 50x = 2x(2x + 25)$.\ne) $2 \\times 2{,}5 \\times (2 \\times 2{,}5 + 25) = 5 \\times 30 = 150$ cm².\nf) C'est exactement l'aire de la photo.\n⭐ La forme factorisée rend le e) facile : deux facteurs simples au lieu de trois termes.\n⛔ Le piège au a) : écrire $10 + x$. Le cadre est des DEUX côtés de la photo.",
           micros: ["devfac_developper_double", "devfac_facteur_commun"],
         },
         {

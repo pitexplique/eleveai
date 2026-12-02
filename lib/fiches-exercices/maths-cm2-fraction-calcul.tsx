@@ -236,47 +236,47 @@ export const exercicesFractionCalculCm2: FicheExercicesData = {
           micros: ["fraction_additionner", "fraction_produit_entier"],
         },
         {
-          enonce: "Omar, cuisinier, met $\\dfrac{3}{4}$ de litre de lait dans un gâteau.\na) Il fait 4 gâteaux. Écris le lait nécessaire avec un produit, puis calcule.\nb) Simplifie ce résultat.\nc) Pour 6 gâteaux, combien de litres ? Écris-le « entier + fraction », puis avec une virgule.",
+          enonce: "Omar, cuisinier, met $\\dfrac{3}{4}$ de litre de lait dans un gâteau.\na) Il fait 4 gâteaux. Écris le lait nécessaire avec un produit.\nb) Calcule ce produit.\nc) Simplifie ce résultat.\nd) Écris le lait pour 6 gâteaux sous la forme « entier + fraction ».\ne) Écris ce nombre de litres avec une virgule.",
           correction:
-            "a) $4 \\times \\dfrac{3}{4} = \\dfrac{3}{4} + \\dfrac{3}{4} + \\dfrac{3}{4} + \\dfrac{3}{4} = \\dfrac{12}{4}$.\nb) 3 × 4 = 12 : $\\dfrac{12}{4} = 3$. Il faut 3 litres.\nc) $6 \\times \\dfrac{3}{4} = \\dfrac{18}{4}$. 4 × 4 = 16 : $\\dfrac{18}{4} = 4 + \\dfrac{2}{4} = 4 + \\dfrac{1}{2} = 4{,}5$ litres.\n⛔ Le piège : $4 \\times \\dfrac{3}{4} = \\dfrac{12}{16}$. C'est moins d'un litre pour 4 gâteaux : impossible !\nRéponse : a) $\\dfrac{12}{4}$ ; b) 3 litres ; c) $4 + \\dfrac{1}{2}$, soit 4,5 litres.",
+            "a) 4 gâteaux de $\\dfrac{3}{4}$ de litre : $4 \\times \\dfrac{3}{4}$.\nb) $4 \\times \\dfrac{3}{4} = \\dfrac{3}{4} + \\dfrac{3}{4} + \\dfrac{3}{4} + \\dfrac{3}{4} = \\dfrac{12}{4}$.\nc) 3 × 4 = 12 : $\\dfrac{12}{4} = 3$. Il faut 3 litres.\nd) $6 \\times \\dfrac{3}{4} = \\dfrac{18}{4}$. 4 × 4 = 16 : $\\dfrac{18}{4} = 4 + \\dfrac{2}{4} = 4 + \\dfrac{1}{2}$ litres.\ne) $4 + \\dfrac{1}{2} = 4{,}5$ litres.\n⛔ Le piège : $4 \\times \\dfrac{3}{4} = \\dfrac{12}{16}$. C'est moins d'un litre pour 4 gâteaux : impossible !\nRéponse : a) $4 \\times \\dfrac{3}{4}$ ; b) $\\dfrac{12}{4}$ ; c) 3 litres ; d) $4 + \\dfrac{1}{2}$ litres ; e) 4,5 litres.",
           schema: barres([{ d: 4, label: "4 gâteaux", parts: [3, 3, 3, 3], fois: 3 }]),
           reponses: [
-            { question: "a)", attendu: "12/4" },
-            { question: "b)", attendu: "3" },
-            { question: "c) entier", attendu: "4+1/2", exact: true },
-            { question: "c) virgule", attendu: ["4,5", "4,50"], exact: true },
+            { question: "b)", attendu: "12/4" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "4+1/2", exact: true },
+            { question: "e)", attendu: ["4,5", "4,50"], exact: true },
           ],
           micros: ["fraction_produit_entier"],
         },
         {
-          enonce: "Dans une classe de 28 élèves, $\\dfrac{3}{4}$ des élèves viennent à pied. Les autres viennent en bus.\na) Combien d'élèves viennent à pied ?\nb) Combien viennent en bus ? Quelle fraction de la classe est-ce ?\nc) $\\dfrac{2}{7}$ des élèves ont un vélo. Combien sont-ils ?",
+          enonce: "Dans une classe de 28 élèves, $\\dfrac{3}{4}$ des élèves viennent à pied. Les autres viennent en bus.\na) Combien d'élèves viennent à pied ?\nb) Combien viennent en bus ?\nc) Quelle fraction de la classe vient en bus ?\nd) $\\dfrac{2}{7}$ des élèves ont un vélo. Combien sont-ils ?",
           correction:
-            "a) Je partage : 28 ÷ 4 = 7. Je prends 3 parts : 3 × 7 = 21 élèves à pied.\nb) 28 − 21 = 7 élèves en bus. C'est une part sur quatre : $\\dfrac{1}{4}$ de la classe.\nc) Je partage : 28 ÷ 7 = 4. Je prends 2 parts : 2 × 4 = 8 élèves ont un vélo.\n⛔ Le piège du a) : s'arrêter à 7. 7, c'est un quart ; il en faut trois.\nRéponse : a) 21 ; b) 7, soit $\\dfrac{1}{4}$ ; c) 8.",
+            "a) Je partage : 28 ÷ 4 = 7. Je prends 3 parts : 3 × 7 = 21 élèves à pied.\nb) 28 − 21 = 7 élèves en bus.\nc) 7 élèves sur 28, c'est une part sur quatre : $\\dfrac{1}{4}$ de la classe.\nd) Je partage : 28 ÷ 7 = 4. Je prends 2 parts : 2 × 4 = 8 élèves ont un vélo.\n⛔ Le piège du a) : s'arrêter à 7. 7, c'est un quart ; il en faut trois.\nRéponse : a) 21 ; b) 7 ; c) $\\dfrac{1}{4}$ ; d) 8.",
           schema: ecranSeulement(jetons(4, 7, [{ n: 21, nom: "à pied" }], "en bus")),
           reponses: [
             { question: "a)", attendu: "21" },
-            { question: "b) bus", attendu: "7" },
-            { question: "b) fraction", attendu: "1/4" },
-            { question: "c)", attendu: "8" },
+            { question: "b)", attendu: "7" },
+            { question: "c)", attendu: "1/4" },
+            { question: "d)", attendu: "8" },
           ],
           micros: ["fraction_quantite"],
         },
         {
-          enonce: "Lila a 20 € d'argent de poche.\na) Combien font $\\dfrac{1}{4}$ de 20 € ?\nb) Combien font 25 % de 20 € ?\nc) Elle dépense $\\dfrac{3}{4}$ de son argent. Combien d'euros ? Quel pourcentage ?\nd) Combien font 10 % de 20 € ?",
+          enonce: "Lila a 20 € d'argent de poche.\na) Combien font $\\dfrac{1}{4}$ de 20 € ?\nb) Combien font 25 % de 20 € ?\nc) Elle dépense $\\dfrac{3}{4}$ de son argent. Combien d'euros dépense-t-elle ?\nd) Quel pourcentage de son argent dépense-t-elle ?\ne) Combien font 10 % de 20 € ?",
           correction:
-            "a) 20 ÷ 4 = 5 : $\\dfrac{1}{4}$ de 20 €, c'est 5 €.\nb) 25 % = $\\dfrac{25}{100} = \\dfrac{1}{4}$. Donc 25 % de 20 €, c'est aussi 5 €.\nc) 3 × 5 = 15 € : $\\dfrac{3}{4}$ = 75 %.\nd) 10 % = $\\dfrac{10}{100} = \\dfrac{1}{10}$. 20 ÷ 10 = 2 €.\n⛔ Le piège du b) : répondre 25 €. 25 % n'est pas 25 euros : c'est 25 centièmes de la somme, un quart.\nRéponse : a) 5 € ; b) 5 € ; c) 15 €, 75 % ; d) 2 €.",
+            "a) 20 ÷ 4 = 5 : $\\dfrac{1}{4}$ de 20 €, c'est 5 €.\nb) 25 % = $\\dfrac{25}{100} = \\dfrac{1}{4}$. Donc 25 % de 20 €, c'est aussi 5 €.\nc) 3 × 5 = 15 €.\nd) $\\dfrac{3}{4}$ = 75 %.\ne) 10 % = $\\dfrac{10}{100} = \\dfrac{1}{10}$. 20 ÷ 10 = 2 €.\n⛔ Le piège du b) : répondre 25 €. 25 % n'est pas 25 euros : c'est 25 centièmes de la somme, un quart.\nRéponse : a) 5 € ; b) 5 € ; c) 15 € ; d) 75 % ; e) 2 €.",
           schema: ecranSeulement(cent(25)),
           reponses: [
             { question: "a)", attendu: "5 €" },
             { question: "b)", attendu: "5 €" },
-            { question: "c) €", attendu: "15 €" },
-            { question: "c) %", attendu: "75 %" },
-            { question: "d)", attendu: "2 €" },
+            { question: "c)", attendu: "15 €" },
+            { question: "d)", attendu: "75 %" },
+            { question: "e)", attendu: "2 €" },
           ],
           micros: ["fraction_quantite"],
         },
         {
-          enonce: "Mia court $\\dfrac{3}{8}$ de kilomètre, puis encore $\\dfrac{4}{8}$ de kilomètre.\na) Quelle distance a-t-elle courue ?\nb) Combien lui manque-t-il pour faire 1 km ?\nc) Elle court encore $\\dfrac{2}{8}$ de kilomètre. Quelle distance en tout ? Écris-la « entier + fraction ».",
+          enonce: "Mia court $\\dfrac{3}{8}$ de kilomètre, puis encore $\\dfrac{4}{8}$ de kilomètre.\na) Quelle distance a-t-elle courue ?\nb) Combien lui manque-t-il pour faire 1 km ?\nc) Elle court encore $\\dfrac{2}{8}$ de kilomètre. Écris la distance totale sous la forme « entier + fraction ».",
           figure: droiteRel(0, 1.25, 0.125, [], {
             sauts: [
               { de: 0, vers: 0.375, label: "3/8" },
@@ -294,9 +294,9 @@ export const exercicesFractionCalculCm2: FicheExercicesData = {
           micros: ["fraction_additionner"],
         },
         {
-          enonce: "Hugo joue du piano $\\dfrac{1}{4}$ d'heure par jour, 5 jours par semaine.\na) Écris la durée de la semaine avec un produit, puis calcule.\nb) Écris-la « entier + fraction ».\nc) Un quart d'heure dure 15 minutes. Combien de minutes en tout ? Écris-le en heures et minutes.",
+          enonce: "Hugo joue du piano $\\dfrac{1}{4}$ d'heure par jour, 5 jours par semaine.\na) Écris la durée de la semaine avec un produit.\nb) Calcule ce produit.\nc) Écris cette durée « entier + fraction ».\nd) Un quart d'heure dure 15 minutes. Combien de minutes en tout ?\ne) Écris cette durée en heures et minutes.",
           correction:
-            "a) $5 \\times \\dfrac{1}{4} = \\dfrac{5}{4}$ d'heure : 5 quarts d'heure.\nb) 4 quarts font une heure : $\\dfrac{5}{4} = 1 + \\dfrac{1}{4}$ heure.\nc) 5 × 15 = 75 minutes. 1 heure = 60 minutes, et 75 − 60 = 15 : 1 h 15 min.\n⛔ Le piège : compter 25 minutes pour un quart d'heure, en pensant à 0,25. Une heure a 60 minutes : 60 ÷ 4 = 15.\nRéponse : a) $\\dfrac{5}{4}$ d'heure ; b) $1 + \\dfrac{1}{4}$ heure ; c) 75 minutes, soit 1 h 15 min.",
+            "a) 5 jours de $\\dfrac{1}{4}$ d'heure : $5 \\times \\dfrac{1}{4}$.\nb) $5 \\times \\dfrac{1}{4} = \\dfrac{5}{4}$ d'heure : 5 quarts d'heure.\nc) 4 quarts font une heure : $\\dfrac{5}{4} = 1 + \\dfrac{1}{4}$ heure.\nd) 5 × 15 = 75 minutes.\ne) 1 heure = 60 minutes, et 75 − 60 = 15 : 1 h 15 min.\n⛔ Le piège : compter 25 minutes pour un quart d'heure, en pensant à 0,25. Une heure a 60 minutes : 60 ÷ 4 = 15.\nRéponse : a) $5 \\times \\dfrac{1}{4}$ ; b) $\\dfrac{5}{4}$ d'heure ; c) $1 + \\dfrac{1}{4}$ heure ; d) 75 minutes ; e) 1 h 15 min.",
           schema: ecranSeulement(
             droiteRel(0, 1.5, 0.25, [], {
               sauts: [
@@ -310,10 +310,10 @@ export const exercicesFractionCalculCm2: FicheExercicesData = {
             }),
           ),
           reponses: [
-            { question: "a)", attendu: "5/4" },
-            { question: "b)", attendu: "1+1/4", exact: true },
-            { question: "c) minutes", attendu: "75" },
-            { question: "c) h min", attendu: ["1h15", "1h15min"], exact: true },
+            { question: "b)", attendu: "5/4" },
+            { question: "c)", attendu: "1+1/4", exact: true },
+            { question: "d)", attendu: "75" },
+            { question: "e)", attendu: ["1h15", "1h15min"], exact: true },
           ],
           micros: ["fraction_produit_entier"],
         },
@@ -347,22 +347,22 @@ export const exercicesFractionCalculCm2: FicheExercicesData = {
       exercices: [
         {
           titre: "Le match de football",
-          enonce: "Un match de football dure 90 minutes, en deux mi-temps égales (Lois du jeu).\na) Quelle fraction du match dure une mi-temps ? Combien de minutes ?\nb) Inès, l'entraîneuse, fait jouer Théo pendant $\\dfrac{2}{3}$ du match. Combien de minutes ?\nc) Kenza joue la première mi-temps, puis $\\dfrac{1}{6}$ du match. Quelle fraction du match joue-t-elle ?\nd) Kenza joue-t-elle plus ou moins longtemps que Théo ?",
+          enonce: "Un match de football dure 90 minutes, en deux mi-temps égales (Lois du jeu).\na) Quelle fraction du match dure une mi-temps ?\nb) Combien de minutes dure une mi-temps ?\nc) Inès, l'entraîneuse, fait jouer Théo pendant $\\dfrac{2}{3}$ du match. Combien de minutes ?\nd) Kenza joue la première mi-temps, puis $\\dfrac{1}{6}$ du match. Quelle fraction du match joue-t-elle ?\ne) Kenza joue-t-elle plus ou moins longtemps que Théo ?",
           correction:
-            "a) 2 mi-temps égales : une mi-temps, c'est $\\dfrac{1}{2}$ du match. 90 ÷ 2 = 45 minutes.\nb) Je partage : 90 ÷ 3 = 30. Je prends 2 parts : 2 × 30 = 60 minutes.\nc) $\\dfrac{1}{2} = \\dfrac{3}{6}$. Donc $\\dfrac{1}{2} + \\dfrac{1}{6} = \\dfrac{3}{6} + \\dfrac{1}{6} = \\dfrac{4}{6}$. Je simplifie : $\\dfrac{4}{6} = \\dfrac{2}{3}$.\nd) Kenza joue $\\dfrac{2}{3}$ du match, comme Théo : autant, 60 minutes. Je vérifie : 45 + 15 = 60.\n⛔ Le piège du c) : $\\dfrac{1}{2} + \\dfrac{1}{6} = \\dfrac{2}{8}$. C'est moins qu'une mi-temps : impossible !\nRéponse : a) $\\dfrac{1}{2}$, 45 minutes ; b) 60 minutes ; c) $\\dfrac{2}{3}$ ; d) autant.",
+            "a) 2 mi-temps égales : une mi-temps, c'est $\\dfrac{1}{2}$ du match.\nb) 90 ÷ 2 = 45 minutes.\nc) Je partage : 90 ÷ 3 = 30. Je prends 2 parts : 2 × 30 = 60 minutes.\nd) $\\dfrac{1}{2} = \\dfrac{3}{6}$. Donc $\\dfrac{1}{2} + \\dfrac{1}{6} = \\dfrac{3}{6} + \\dfrac{1}{6} = \\dfrac{4}{6}$. Je simplifie : $\\dfrac{4}{6} = \\dfrac{2}{3}$.\ne) Kenza joue $\\dfrac{2}{3}$ du match, comme Théo : autant, 60 minutes. Je vérifie : 45 + 15 = 60.\n⛔ Le piège du d) : $\\dfrac{1}{2} + \\dfrac{1}{6} = \\dfrac{2}{8}$. C'est moins qu'une mi-temps : impossible !\nRéponse : a) $\\dfrac{1}{2}$ ; b) 45 minutes ; c) 60 minutes ; d) $\\dfrac{2}{3}$ ; e) autant.",
           schema: disque(2, 3),
           reponses: [
-            { question: "a) fraction", attendu: "1/2" },
-            { question: "a) minutes", attendu: "45" },
-            { question: "b)", attendu: "60" },
-            { question: "c)", attendu: "2/3" },
-            { question: "d)", attendu: ["autant", "autant que Théo"] },
+            { question: "a)", attendu: "1/2" },
+            { question: "b)", attendu: "45" },
+            { question: "c)", attendu: "60" },
+            { question: "d)", attendu: "2/3" },
+            { question: "e)", attendu: ["autant", "autant que Théo"] },
           ],
           micros: ["fraction_quantite", "fraction_additionner"],
         },
         {
           titre: "Les crêpes de la kermesse",
-          enonce: "Pour 12 crêpes, Ana verse $\\dfrac{1}{2}$ litre de lait. Pour la kermesse, elle fait 3 fois la recette.\na) Combien de litres de lait verse-t-elle ? Écris-le « entier + fraction ».\nb) Elle a acheté 2 litres. Combien de lait reste-t-il ?\nc) Combien de crêpes fait-elle ?\nd) $\\dfrac{1}{3}$ des crêpes sont au sucre. Combien de crêpes au sucre ?",
+          enonce: "Pour 12 crêpes, Ana verse $\\dfrac{1}{2}$ litre de lait. Pour la kermesse, elle fait 3 fois la recette.\na) Écris le lait qu'elle verse sous la forme « entier + fraction ».\nb) Elle a acheté 2 litres. Combien de lait reste-t-il ?\nc) Combien de crêpes fait-elle ?\nd) $\\dfrac{1}{3}$ des crêpes sont au sucre. Combien de crêpes au sucre ?",
           correction:
             "a) $3 \\times \\dfrac{1}{2} = \\dfrac{3}{2}$ litres. 2 demis font 1 : $\\dfrac{3}{2} = 1 + \\dfrac{1}{2}$ litre, soit 1,5 litre.\nb) $2 = \\dfrac{4}{2}$. $\\dfrac{4}{2} - \\dfrac{3}{2} = \\dfrac{1}{2}$ litre reste.\nc) 3 × 12 = 36 crêpes.\nd) 36 ÷ 3 = 12 crêpes au sucre.\n⛔ Le piège du a) : $3 \\times \\dfrac{1}{2} = \\dfrac{3}{6}$. Ce serait moins que pour une seule recette !\nRéponse : a) $1 + \\dfrac{1}{2}$ litre ; b) $\\dfrac{1}{2}$ litre ; c) 36 crêpes ; d) 12 crêpes.",
           schema: barres([{ d: 2, label: "lait", parts: [1, 1, 1], fois: 2 }]),

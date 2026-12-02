@@ -556,10 +556,11 @@ export const exercicesAireSurface6e: FicheExercicesData = {
         {
           titre: "Le carrelage de la salle de bain",
           enonce:
-            "Le sol d'une salle de bain est un rectangle de $2{,}4$ m sur $1{,}8$ m.\nOn le couvre de carreaux carrés de $30$ cm de côté.\na) Combien de carreaux dans une rangée ? Combien de rangées ?\nb) Combien de carreaux faut-il en tout ?\nc) Vérifie avec les aires : celle du sol et celle d'un carreau, en dm².",
+            "Le sol d'une salle de bain est un rectangle de $2{,}4$ m sur $1{,}8$ m.\nOn le couvre de carreaux carrés de $30$ cm de côté.\na) Combien de carreaux y a-t-il dans une rangée ?\nb) Combien de rangées de carreaux y a-t-il ?\nc) Combien de carreaux faut-il en tout ?\nd) Vérifie avec les aires : celle du sol et celle d'un carreau, en dm².",
           reponses: [
-            { question: "a)", attendu: "8 ; 6" },
-            { question: "b)", attendu: "48" },
+            { question: "a)", attendu: "8" },
+            { question: "b)", attendu: "6" },
+            { question: "c)", attendu: "48" },
           ],
           figure: plan("cm", [
             { grille: [0, 0, 240, 180], pas: 30 },
@@ -569,7 +570,7 @@ export const exercicesAireSurface6e: FicheExercicesData = {
             { cote: [[0, 180], [30, 180]], label: "30 cm" },
           ]),
           correction:
-            "a) Je mets tout en cm : $2{,}4$ m $= 240$ cm et $1{,}8$ m $= 180$ cm.\nUne rangée : $240 \\div 30 = 8$ carreaux.\nLes rangées : $180 \\div 30 = 6$ rangées.\nb) $8 \\times 6 = 48$ carreaux.\nc) Le sol : $2{,}4 \\times 1{,}8 = 4{,}32$ m², soit $432$ dm².\nUn carreau : $3$ dm sur $3$ dm, soit $3 \\times 3 = 9$ dm².\n$432 \\div 9 = 48$. On retrouve $48$ carreaux.\n⛔ Le piège : diviser $2{,}4$ par $30$. Les m et les cm ne se mélangent pas.\nRéponse : a) $8$ carreaux, $6$ rangées ; b) $48$ carreaux.",
+            "a) Je mets tout en cm : $2{,}4$ m $= 240$ cm et $1{,}8$ m $= 180$ cm.\nUne rangée : $240 \\div 30 = 8$ carreaux.\nb) Les rangées : $180 \\div 30 = 6$ rangées.\nc) $8 \\times 6 = 48$ carreaux.\nd) Le sol : $2{,}4 \\times 1{,}8 = 4{,}32$ m², soit $432$ dm².\nUn carreau : $3$ dm sur $3$ dm, soit $3 \\times 3 = 9$ dm².\n$432 \\div 9 = 48$. On retrouve $48$ carreaux.\n⛔ Le piège : diviser $2{,}4$ par $30$. Les m et les cm ne se mélangent pas.\nRéponse : a) $8$ carreaux ; b) $6$ rangées ; c) $48$ carreaux.",
           micros: ["aire_probleme", "aire_carre", "aire_rectangle"],
         },
         {

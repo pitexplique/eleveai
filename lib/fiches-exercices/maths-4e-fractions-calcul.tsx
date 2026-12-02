@@ -256,15 +256,15 @@ export const exercicesFractionsCalcul4e: FicheExercicesData = {
         },
         {
           enonce:
-            "On donne $x = -\\dfrac{5}{4}$.\na) Écris l'opposé de $x$, puis l'inverse de $x$.\nb) Vérifie tes deux réponses par un calcul.\nc) Quel nombre est égal à son opposé ? Quels nombres sont égaux à leur inverse ?",
+            "On donne $x = -\\dfrac{5}{4}$.\na) Écris l'opposé de $x$.\nb) Écris l'inverse de $x$.\nc) Vérifie par un calcul ta réponse au a).\nd) Vérifie par un calcul ta réponse au b).\ne) Quel nombre est égal à son opposé ?\nf) Quels nombres sont égaux à leur inverse ?",
           reponses: [
-            { question: "a) opp.", attendu: "5/4" },
-            { question: "a) inv.", attendu: "-4/5" },
-            { question: "c) opp.", attendu: "0" },
-            { question: "c) inv.", attendu: "1 ; -1" },
+            { question: "a)", attendu: "5/4" },
+            { question: "b)", attendu: "-4/5" },
+            { question: "e)", attendu: "0" },
+            { question: "f)", attendu: "1 ; -1" },
           ],
           correction:
-            "a) L'opposé : je change le signe. L'opposé de $-\\dfrac{5}{4}$ est $\\dfrac{5}{4}$.\nL'inverse : je retourne, et je GARDE le signe. L'inverse de $-\\dfrac{5}{4}$ est $-\\dfrac{4}{5}$.\nb) $-\\dfrac{5}{4} + \\dfrac{5}{4} = 0$ : c'est la marque de l'opposé.\n$-\\dfrac{5}{4} \\times \\left(-\\dfrac{4}{5}\\right) = \\dfrac{20}{20} = 1$ : c'est la marque de l'inverse.\nc) Un nombre égal à son opposé : seul $0$. Un nombre égal à son inverse : son carré vaut $1$, donc c'est $1$ ou $-1$.\n⛔ Le piège : écrire l'inverse $\\dfrac{4}{5}$. Alors $-\\dfrac{5}{4} \\times \\dfrac{4}{5} = -1$, pas $1$ : le signe s'est perdu.\nRéponse : l'opposé de $x$ est $\\dfrac{5}{4}$ et son inverse est $-\\dfrac{4}{5}$.",
+            "a) L'opposé : je change le signe. L'opposé de $-\\dfrac{5}{4}$ est $\\dfrac{5}{4}$.\nb) L'inverse : je retourne, et je GARDE le signe. L'inverse de $-\\dfrac{5}{4}$ est $-\\dfrac{4}{5}$.\nc) $-\\dfrac{5}{4} + \\dfrac{5}{4} = 0$ : c'est la marque de l'opposé.\nd) $-\\dfrac{5}{4} \\times \\left(-\\dfrac{4}{5}\\right) = \\dfrac{20}{20} = 1$ : c'est la marque de l'inverse.\ne) Un nombre égal à son opposé : seul $0$.\nf) Un nombre égal à son inverse : son carré vaut $1$, donc c'est $1$ ou $-1$.\n⛔ Le piège : écrire l'inverse $\\dfrac{4}{5}$. Alors $-\\dfrac{5}{4} \\times \\dfrac{4}{5} = -1$, pas $1$ : le signe s'est perdu.\nRéponse : a) l'opposé de $x$ est $\\dfrac{5}{4}$ ; b) son inverse est $-\\dfrac{4}{5}$ ; e) $0$ ; f) $1$ et $-1$.",
           schema: tableau(["", "x", "son opposé", "son inverse"], ["valeur", "−5/4", "5/4", "−4/5"]),
           micros: ["fraction_oppose", "fraction_inverse"],
         },
@@ -308,14 +308,15 @@ export const exercicesFractionsCalcul4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Léa écrit : $-\\dfrac{2}{3} + \\dfrac{2}{5} = \\dfrac{-2 + 2}{3 + 5} = 0$.\na) Pour que la somme de deux nombres fasse $0$, que doivent-ils être ? Est-ce le cas ici ?\nb) Calcule la somme correctement.\nc) Quel nombre faut-il ajouter à $-\\dfrac{2}{3}$ pour trouver vraiment $0$ ?",
+            "Léa écrit : $-\\dfrac{2}{3} + \\dfrac{2}{5} = \\dfrac{-2 + 2}{3 + 5} = 0$.\na) Pour que la somme de deux nombres fasse $0$, que doivent-ils être ?\nb) Les nombres $-\\dfrac{2}{3}$ et $\\dfrac{2}{5}$ sont-ils opposés ?\nc) Calcule correctement la somme $-\\dfrac{2}{3} + \\dfrac{2}{5}$.\nd) Quel nombre faut-il ajouter à $-\\dfrac{2}{3}$ pour trouver vraiment $0$ ?",
           reponses: [
             { question: "a)", attendu: ["opposés", "opposes"] },
-            { question: "b)", attendu: "-4/15" },
-            { question: "c)", attendu: "2/3" },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "-4/15" },
+            { question: "d)", attendu: "2/3" },
           ],
           correction:
-            "a) Deux nombres dont la somme fait $0$ sont OPPOSÉS : même distance à zéro, signes contraires. Or $\\dfrac{2}{3} \\approx 0{,}67$ et $\\dfrac{2}{5} = 0{,}4$ : les distances diffèrent. La somme ne peut pas faire $0$.\nb) Dénominateur commun $15$ : $-\\dfrac{2}{3} = -\\dfrac{10}{15}$ et $\\dfrac{2}{5} = \\dfrac{6}{15}$.\n$-\\dfrac{10}{15} + \\dfrac{6}{15} = -\\dfrac{4}{15}$.\nc) L'opposé de $-\\dfrac{2}{3}$, c'est-à-dire $\\dfrac{2}{3}$.\n⛔ Le piège : additionner les numérateurs ET les dénominateurs. Les numérateurs s'annulent, mais ils comptent des tiers d'un côté, des cinquièmes de l'autre : des parts de tailles différentes.\nRéponse : $-\\dfrac{2}{3} + \\dfrac{2}{5} = -\\dfrac{4}{15}$ ; pour trouver $0$, il faut ajouter $\\dfrac{2}{3}$.",
+            "a) Deux nombres dont la somme fait $0$ sont OPPOSÉS : même distance à zéro, signes contraires.\nb) Non : $\\dfrac{2}{3} \\approx 0{,}67$ et $\\dfrac{2}{5} = 0{,}4$ : les distances diffèrent. La somme ne peut pas faire $0$.\nc) Dénominateur commun $15$ : $-\\dfrac{2}{3} = -\\dfrac{10}{15}$ et $\\dfrac{2}{5} = \\dfrac{6}{15}$.\n$-\\dfrac{10}{15} + \\dfrac{6}{15} = -\\dfrac{4}{15}$.\nd) L'opposé de $-\\dfrac{2}{3}$, c'est-à-dire $\\dfrac{2}{3}$.\n⛔ Le piège : additionner les numérateurs ET les dénominateurs. Les numérateurs s'annulent, mais ils comptent des tiers d'un côté, des cinquièmes de l'autre : des parts de tailles différentes.\nRéponse : a) opposés ; b) non ; c) $-\\dfrac{2}{3} + \\dfrac{2}{5} = -\\dfrac{4}{15}$ ; d) pour trouver $0$, il faut ajouter $\\dfrac{2}{3}$.",
           schema: intervalles(-1, 0.5, [{ de: -0.667, a: -0.267, deInclus: true, aInclus: true, label: "on avance de 2/5", color: BLEU }], 0.25, [
             { value: -0.667, label: "−2/3", color: ORANGE },
             { value: -0.267, label: "−4/15", color: ORANGE },
@@ -391,16 +392,16 @@ export const exercicesFractionsCalcul4e: FicheExercicesData = {
         {
           titre: "La citerne du jardin",
           enonce:
-            "Pour arroser un jardin partagé, on remplit une citerne avec deux pompes. Seule, la pompe A la remplit en $3$ heures ; seule, la pompe B la remplit en $6$ heures.\na) Quelle fraction de la citerne chaque pompe remplit-elle en une heure ?\nb) Les deux pompes marchent ensemble. Quelle fraction de la citerne remplissent-elles en une heure ? En combien de temps la citerne est-elle pleine ?\nc) Une fuite viderait la citerne pleine en $12$ heures. Avec cette fuite, combien de temps faut-il aux deux pompes pour la remplir ? Donne la réponse en heures et minutes.",
+            "Pour arroser un jardin partagé, on remplit une citerne avec deux pompes. Seule, la pompe A la remplit en $3$ heures ; seule, la pompe B la remplit en $6$ heures.\na) Quelle fraction de la citerne chaque pompe remplit-elle en une heure ?\nb) Les deux pompes marchent ensemble. Quelle fraction de la citerne remplissent-elles en une heure ?\nc) Avec les deux pompes ensemble, en combien de temps la citerne est-elle pleine ?\nd) Une fuite viderait la citerne pleine en $12$ heures. Avec cette fuite, combien de temps faut-il aux deux pompes pour la remplir ? Donne la réponse en heures et minutes.",
           reponses: [
             { question: "a) A", attendu: "1/3" },
             { question: "a) B", attendu: "1/6" },
-            { question: "b) frac.", attendu: "1/2" },
-            { question: "b) durée", attendu: ["2h", "2", "120min"] },
-            { question: "c)", attendu: ["2h24", "2h24min", "144min"] },
+            { question: "b)", attendu: "1/2" },
+            { question: "c)", attendu: ["2h", "2", "120min"] },
+            { question: "d)", attendu: ["2h24", "2h24min", "144min"] },
           ],
           correction:
-            "a) En $3$ heures, la pompe A remplit $1$ citerne : en une heure, elle en remplit $\\dfrac{1}{3}$. De même, la pompe B remplit $\\dfrac{1}{6}$ de citerne par heure.\nb) Ensemble, leurs débits s'ajoutent : $\\dfrac{1}{3} + \\dfrac{1}{6} = \\dfrac{2}{6} + \\dfrac{1}{6} = \\dfrac{3}{6} = \\dfrac{1}{2}$ citerne par heure.\nCombien de fois $\\dfrac{1}{2}$ tient dans $1$ citerne : $1 \\div \\dfrac{1}{2} = 2$, l'inverse du débit. Réponse : ensemble, elles remplissent la citerne en $2$ heures.\nc) La fuite retire $\\dfrac{1}{12}$ de citerne par heure : $\\dfrac{1}{2} - \\dfrac{1}{12} = \\dfrac{6}{12} - \\dfrac{1}{12} = \\dfrac{5}{12}$ de citerne par heure.\nLe temps est l'inverse du débit : $1 \\div \\dfrac{5}{12} = \\dfrac{12}{5} = 2{,}4$ heures.\n$0{,}4$ heure, c'est $0{,}4 \\times 60 = 24$ minutes. Réponse : il faut $2$ h $24$ min.\n⛔ Le piège du b) : ajouter les durées, $3 + 6 = 9$ heures. À deux pompes, on va plus VITE qu'avec la plus rapide seule : moins de $3$ heures.\n⛔ Et au c) : lire $2{,}4$ h comme « $2$ h $40$ min ». Une heure a $60$ minutes, pas $100$.",
+            "a) En $3$ heures, la pompe A remplit $1$ citerne : en une heure, elle en remplit $\\dfrac{1}{3}$. De même, la pompe B remplit $\\dfrac{1}{6}$ de citerne par heure.\nb) Ensemble, leurs débits s'ajoutent : $\\dfrac{1}{3} + \\dfrac{1}{6} = \\dfrac{2}{6} + \\dfrac{1}{6} = \\dfrac{3}{6} = \\dfrac{1}{2}$ citerne par heure.\nc) Combien de fois $\\dfrac{1}{2}$ tient dans $1$ citerne : $1 \\div \\dfrac{1}{2} = 2$, l'inverse du débit. Réponse : ensemble, elles remplissent la citerne en $2$ heures.\nd) La fuite retire $\\dfrac{1}{12}$ de citerne par heure : $\\dfrac{1}{2} - \\dfrac{1}{12} = \\dfrac{6}{12} - \\dfrac{1}{12} = \\dfrac{5}{12}$ de citerne par heure.\nLe temps est l'inverse du débit : $1 \\div \\dfrac{5}{12} = \\dfrac{12}{5} = 2{,}4$ heures.\n$0{,}4$ heure, c'est $0{,}4 \\times 60 = 24$ minutes. Réponse : il faut $2$ h $24$ min.\n⛔ Le piège du c) : ajouter les durées, $3 + 6 = 9$ heures. À deux pompes, on va plus VITE qu'avec la plus rapide seule : moins de $3$ heures.\n⛔ Et au d) : lire $2{,}4$ h comme « $2$ h $40$ min ». Une heure a $60$ minutes, pas $100$.",
           schema: tableau(["débit", "A", "B", "A et B", "avec la fuite"], ["par heure", "1/3", "1/6", "1/2", "5/12"], true),
           micros: ["fraction_additionner", "fraction_inverse", "fraction_diviser", "fraction_defi"],
         },

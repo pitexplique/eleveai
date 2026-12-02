@@ -478,14 +478,14 @@ export const exercicesTriangles3e: FicheExercicesData = {
         },
         {
           enonce:
-            "On veut construire un triangle $ABC$ avec $AB = 8$ cm, $\\widehat{A} = 35°$ et $\\widehat{B} = 50°$.\na) Calculer $\\widehat{C}$. Quelle est la nature du triangle ?\nb) Décrire les étapes de la construction, à la règle et au rapporteur.\nc) Un camarade veut aussi imposer $\\widehat{C} = 90°$. Est-ce possible ?",
+            "On veut construire un triangle $ABC$ avec $AB = 8$ cm, $\\widehat{A} = 35°$ et $\\widehat{B} = 50°$.\na) Calculer $\\widehat{C}$.\nb) Quelle est la nature du triangle ?\nc) Décrire les étapes de la construction, à la règle et au rapporteur.\nd) Un camarade veut aussi imposer $\\widehat{C} = 90°$. Est-ce possible ?",
           reponses: [
             { question: "a)", attendu: "95" },
-            { question: "a) type", attendu: ["obtusangle", "obtusangle en C"] },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["obtusangle", "obtusangle en C"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $\\widehat{C} = 180° - 35° - 50° = 95°$. Un angle de plus de $90°$ : le triangle est obtusangle en $C$.\nb) Je trace le segment $[AB]$ de $8$ cm. Au rapporteur, je trace en $A$ une demi-droite qui fait $35°$ avec $[AB]$, puis en $B$ une demi-droite qui fait $50°$ avec $[BA]$, du MÊME côté. Elles se coupent en $C$.\nc) Non. Dès que $\\widehat{A}$ et $\\widehat{B}$ sont choisis, $\\widehat{C}$ est forcé : c'est $95°$. On ne choisit pas le troisième angle, on le calcule.\n⭐ Contrôle sur ma figure : je mesure $\\widehat{C}$ au rapporteur, je dois lire environ $95°$.\n⛔ Le piège au b) : tracer les deux demi-droites de part et d'autre de $[AB]$. Elles ne se couperaient jamais.\nRéponse : $\\widehat{C} = 95°$, le triangle est obtusangle ; un côté et ses deux angles suffisent à le construire.",
+            "a) $\\widehat{C} = 180° - 35° - 50° = 95°$.\nb) Un angle de plus de $90°$ : le triangle est obtusangle en $C$.\nc) Je trace le segment $[AB]$ de $8$ cm. Au rapporteur, je trace en $A$ une demi-droite qui fait $35°$ avec $[AB]$, puis en $B$ une demi-droite qui fait $50°$ avec $[BA]$, du MÊME côté. Elles se coupent en $C$.\nd) Non. Dès que $\\widehat{A}$ et $\\widehat{B}$ sont choisis, $\\widehat{C}$ est forcé : c'est $95°$. On ne choisit pas le troisième angle, on le calcule.\n⭐ Contrôle sur ma figure : je mesure $\\widehat{C}$ au rapporteur, je dois lire environ $95°$.\n⛔ Le piège au c) : tracer les deux demi-droites de part et d'autre de $[AB]$. Elles ne se couperaient jamais.\nRéponse : $\\widehat{C} = 95°$, le triangle est obtusangle ; un côté et ses deux angles suffisent à le construire.",
           schema: tri({ A: [0, 0], B: [8, 0], C: [5.039, 3.529] }, { cotes: { AB: "8 cm" }, angles: { A: "35°", B: "50°", C: "95°" }, trouve: ["C"] }),
           micros: ["triangle_construire", "triangle_angle"],
         },
@@ -508,16 +508,16 @@ export const exercicesTriangles3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un élève a deux équerres dans sa trousse.\na) La première a un angle droit, et ses deux côtés de l'angle droit ont la même longueur. Donner sa nature et ses trois angles.\nb) La seconde a un angle droit et un angle de $30°$. Calculer son troisième angle.\nc) En posant un angle de chaque équerre côte à côte, peut-on former un angle de $75°$ ? de $105°$ ?",
+            "Un élève a deux équerres dans sa trousse.\na) La première a un angle droit, et ses deux côtés de l'angle droit ont la même longueur. Donner sa nature et ses trois angles.\nb) La seconde a un angle droit et un angle de $30°$. Calculer son troisième angle.\nc) En posant un angle de chaque équerre côte à côte, peut-on former un angle de $75°$ ?\nd) De la même façon, peut-on former un angle de $105°$ ?",
           reponses: [
             { question: "a) type", attendu: ["rectangle isocèle", "isocèle rectangle"] },
             { question: "a) °", attendu: "90 ; 45 ; 45" },
             { question: "b)", attendu: "60" },
-            { question: "c) 75°", attendu: ["oui", "vrai"] },
-            { question: "c) 105°", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Deux côtés égaux : elle est isocèle. Un angle droit : elle est rectangle. C'est un triangle rectangle isocèle.\nSes deux angles à la base sont égaux et se partagent $180 - 90 = 90$ degrés : $90 \\div 2 = 45$. Ses angles : $90°$, $45°$ et $45°$.\nb) $180 - 90 - 30 = 60$ : le troisième angle mesure $60°$.\nc) $45 + 30 = 75$ et $45 + 60 = 105$ : les deux sont possibles.\n⛔ Le piège au a) : croire qu'un triangle rectangle ne peut pas être isocèle. Les familles se cumulent : ici, les deux côtés égaux sont ceux de l'angle droit.\nRéponse : a) rectangle isocèle, $90°$, $45°$ et $45°$ ; b) $60°$ ; c) oui pour les deux.",
+            "a) Deux côtés égaux : elle est isocèle. Un angle droit : elle est rectangle. C'est un triangle rectangle isocèle.\nSes deux angles à la base sont égaux et se partagent $180 - 90 = 90$ degrés : $90 \\div 2 = 45$. Ses angles : $90°$, $45°$ et $45°$.\nb) $180 - 90 - 30 = 60$ : le troisième angle mesure $60°$.\nc) $45 + 30 = 75$ : oui, c'est possible.\nd) $45 + 60 = 105$ : oui, c'est possible aussi.\n⛔ Le piège au a) : croire qu'un triangle rectangle ne peut pas être isocèle. Les familles se cumulent : ici, les deux côtés égaux sont ceux de l'angle droit.\nRéponse : a) rectangle isocèle, $90°$, $45°$ et $45°$ ; b) $60°$ ; c) oui ; d) oui.",
           schema: deux(
             tri({ A: [0, 0], B: [4, 0], C: [2, 2] }, { angles: { A: "45°", B: "45°" }, trouve: ["A", "B"], droit: "C", egaux: ["BC", "CA"] }),
             tri({ A: [0, 0], B: [4, 0], C: [3, 1.732] }, { angles: { A: "30°", B: "60°" }, trouve: ["B"], droit: "C" }),
@@ -526,36 +526,37 @@ export const exercicesTriangles3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans le triangle $ABC$, $\\widehat{A} = 45°$. On prolonge le côté $[AC]$ au-delà de $C$ : l'angle formé en $C$ par ce prolongement et le côté $[CB]$ mesure $120°$.\na) Calculer $\\widehat{ACB}$.\nb) Calculer $\\widehat{B}$.\nc) Comparer $120°$ et $\\widehat{A} + \\widehat{B}$. Est-ce un hasard ?",
+            "Dans le triangle $ABC$, $\\widehat{A} = 45°$. On prolonge le côté $[AC]$ au-delà de $C$ : l'angle formé en $C$ par ce prolongement et le côté $[CB]$ mesure $120°$.\na) Calculer $\\widehat{ACB}$.\nb) Calculer $\\widehat{B}$.\nc) Comparer $120°$ et $\\widehat{A} + \\widehat{B}$.\nd) Cette égalité est-elle un hasard ?",
           reponses: [
             { question: "a)", attendu: "60" },
             { question: "b)", attendu: "75" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) L'angle $\\widehat{ACB}$ et l'angle de $120°$ sont côte à côte sur la droite $(AC)$ : ensemble, ils forment un angle plat. $\\widehat{ACB} = 180° - 120° = 60°$.\nb) $\\widehat{B} = 180° - 45° - 60° = 75°$.\nc) $\\widehat{A} + \\widehat{B} = 45 + 75 = 120$ : exactement l'angle extérieur. Ce n'est pas un hasard : l'angle extérieur et $\\widehat{A} + \\widehat{B}$ complètent tous les deux $\\widehat{ACB}$ pour faire $180°$. Ils sont donc égaux, dans tout triangle.\n⛔ Le piège au a) : prendre $120°$ pour un angle du triangle. Il est DEHORS ; l'angle du triangle est son voisin.\nRéponse : $\\widehat{ACB} = 60°$ et $\\widehat{B} = 75°$ ; $45 + 75 = 120$, et c'est vrai dans tout triangle.",
+            "a) L'angle $\\widehat{ACB}$ et l'angle de $120°$ sont côte à côte sur la droite $(AC)$ : ensemble, ils forment un angle plat. $\\widehat{ACB} = 180° - 120° = 60°$.\nb) $\\widehat{B} = 180° - 45° - 60° = 75°$.\nc) $\\widehat{A} + \\widehat{B} = 45 + 75 = 120$ : exactement l'angle extérieur.\nd) Ce n'est pas un hasard : l'angle extérieur et $\\widehat{A} + \\widehat{B}$ complètent tous les deux $\\widehat{ACB}$ pour faire $180°$. Ils sont donc égaux, dans tout triangle.\n⛔ Le piège au a) : prendre $120°$ pour un angle du triangle. Il est DEHORS ; l'angle du triangle est son voisin.\nRéponse : $\\widehat{ACB} = 60°$ et $\\widehat{B} = 75°$ ; $45 + 75 = 120$, et c'est vrai dans tout triangle.",
           schema: tri({ A: [0, 0], B: [6, 0], C: [4.732, 4.732] }, { angles: { A: "45°", B: "75°", C: "60°" }, trouve: ["B", "C"], exterieur: { en: "C", depuis: "A", label: "120°" } }),
           micros: ["triangle_angle", "triangle_defi"],
         },
         {
           enonce:
-            "Sur le plan d'une ville, trois stations de tramway $A$, $B$ et $C$ vérifient $AB = 4$ km, $BC = 6$ km et $AC = 10$ km.\na) Ces trois longueurs forment-elles un vrai triangle ?\nb) Où se trouve la station $B$ ?\nc) Et si l'on avait $AC = 10{,}5$ km ? Et $AC = 9$ km ?",
+            "Sur le plan d'une ville, trois stations de tramway $A$, $B$ et $C$ vérifient $AB = 4$ km, $BC = 6$ km et $AC = 10$ km.\na) Ces trois longueurs forment-elles un vrai triangle ?\nb) Où se trouve la station $B$ ?\nc) Si l'on avait $AC = 10{,}5$ km, ces trois longueurs seraient-elles possibles ?\nd) Si l'on avait $AC = 9$ km, formeraient-elles un vrai triangle ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
-            { question: "c) 10,5", attendu: ["non", "impossible"] },
-            { question: "c) 9", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["non", "impossible"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) La plus grande longueur est $AC = 10$. $AB + BC = 4 + 6 = 10$ : la somme est ÉGALE au plus grand côté, pas plus grande. Le triangle est aplati.\nb) Passer par $B$ ne rallonge pas le trajet de $A$ à $C$ : $B$ est SUR le segment $[AC]$, à $4$ km de $A$. Les trois stations sont alignées.\nc) Avec $10{,}5$ : $4 + 6 = 10$ et $10 < 10{,}5$, impossible, même aplati. Avec $9$ : $10 > 9$, un vrai triangle existe.\n⛔ Le piège : conclure « égal, donc ça marche ». Un vrai triangle demande une inégalité STRICTE ; l'égalité, ce sont trois points alignés.\nRéponse : les stations sont alignées, $B$ est sur $[AC]$ ; $10{,}5$ km est impossible, $9$ km donne un vrai triangle.",
+            "a) La plus grande longueur est $AC = 10$. $AB + BC = 4 + 6 = 10$ : la somme est ÉGALE au plus grand côté, pas plus grande. Le triangle est aplati.\nb) Passer par $B$ ne rallonge pas le trajet de $A$ à $C$ : $B$ est SUR le segment $[AC]$, à $4$ km de $A$. Les trois stations sont alignées.\nc) Avec $10{,}5$ : $4 + 6 = 10$ et $10 < 10{,}5$, impossible, même aplati.\nd) Avec $9$ : $10 > 9$, un vrai triangle existe.\n⛔ Le piège : conclure « égal, donc ça marche ». Un vrai triangle demande une inégalité STRICTE ; l'égalité, ce sont trois points alignés.\nRéponse : a) non, les stations sont alignées ; b) $B$ est sur $[AC]$ ; c) $10{,}5$ km est impossible ; d) $9$ km donne un vrai triangle.",
           schema: longueurs([{ grand: 10, petits: [4, 6] }, { grand: 10.5, petits: [4, 6] }, { grand: 9, petits: [4, 6] }], "km"),
           micros: ["triangle_inegalite", "triangle_defi"],
         },
         {
-          enonce: "a) Un triangle isocèle a un angle de $110°$. Calculer ses deux autres angles.\nb) Un autre triangle isocèle a un angle de $54°$. Montrer qu'il y a DEUX triangles possibles, et donner leurs angles.",
+          enonce: "a) Un triangle isocèle a un angle de $110°$. Calculer ses deux autres angles.\nb) Un autre triangle isocèle a un angle de $54°$. Montrer qu'il y a DEUX triangles possibles.\nc) Donner les angles de chacun de ces deux triangles.",
           reponses: [
             { question: "a)", attendu: ["35", "35 ; 35"] },
           ],
           correction:
-            "a) Un angle de $110°$ ne peut pas être un angle à la base : il y en aurait deux, et $110 + 110 = 220$ dépasse $180$. C'est donc l'angle au sommet. Les deux angles à la base se partagent $180 - 110 = 70$ degrés : $70 \\div 2 = 35$ chacun.\nb) Premier cas : $54°$ est l'angle au sommet. Les angles à la base valent $(180 - 54) \\div 2 = 126 \\div 2 = 63$ degrés. Angles : $54°$, $63°$, $63°$.\nSecond cas : $54°$ est un angle à la base. L'autre angle à la base vaut aussi $54°$, et le sommet $180 - 54 - 54 = 72$ degrés. Angles : $54°$, $54°$, $72°$.\n⛔ Le piège au b) : ne voir qu'un cas. L'énoncé ne dit pas OÙ est l'angle de $54°$ : je teste les deux places.\nRéponse : a) $35°$ et $35°$ ; b) $54°$, $63°$, $63°$ ou bien $54°$, $54°$, $72°$.",
+            "a) Un angle de $110°$ ne peut pas être un angle à la base : il y en aurait deux, et $110 + 110 = 220$ dépasse $180$. C'est donc l'angle au sommet. Les deux angles à la base se partagent $180 - 110 = 70$ degrés : $70 \\div 2 = 35$ chacun.\nb) Premier cas : $54°$ est l'angle au sommet. Les angles à la base valent $(180 - 54) \\div 2 = 126 \\div 2 = 63$ degrés. Angles : $54°$, $63°$, $63°$.\nSecond cas : $54°$ est un angle à la base. L'autre angle à la base vaut aussi $54°$, et le sommet $180 - 54 - 54 = 72$ degrés.\nc) Premier triangle : $54°$, $63°$, $63°$. Second triangle : $54°$, $54°$, $72°$.\n⛔ Le piège au b) : ne voir qu'un cas. L'énoncé ne dit pas OÙ est l'angle de $54°$ : je teste les deux places.\nRéponse : a) $35°$ et $35°$ ; b) deux cas, selon la place de l'angle de $54°$ ; c) $54°$, $63°$, $63°$ ou bien $54°$, $54°$, $72°$.",
           schema: deux(
             tri({ A: [0, 0], B: [4, 0], C: [2, 3.925] }, { angles: { A: "63°", B: "63°", C: "54°" }, trouve: ["A", "B"], egaux: ["BC", "CA"] }),
             tri({ A: [0, 0], B: [4, 0], C: [2, 2.753] }, { angles: { A: "54°", B: "54°", C: "72°" }, trouve: ["B", "C"], egaux: ["BC", "CA"] }),
@@ -579,14 +580,15 @@ export const exercicesTriangles3e: FicheExercicesData = {
         {
           titre: "Le pont en treillis",
           enonce:
-            "Beaucoup de ponts métalliques portent une poutre en treillis « Warren », brevetée en 1848 : une rangée de triangles, pointe en haut puis pointe en bas, entre deux barres horizontales. Dans le modèle d'origine, tous les triangles sont équilatéraux.\na) Quel angle fait une barre oblique avec la barre du bas ?\nb) En un nœud de la barre du haut, trois angles sont côte à côte sous la barre, chacun pris dans un triangle différent. Calculer leur somme. Qu'en déduire pour la barre du haut ?\nc) Un ingénieur remplace les triangles équilatéraux par des triangles isocèles identiques, d'angle au sommet $50°$. Calculer leurs angles à la base, puis refaire le b).",
+            "Beaucoup de ponts métalliques portent une poutre en treillis « Warren », brevetée en 1848 : une rangée de triangles, pointe en haut puis pointe en bas, entre deux barres horizontales. Dans le modèle d'origine, tous les triangles sont équilatéraux.\na) Quel angle fait une barre oblique avec la barre du bas ?\nb) En un nœud de la barre du haut, trois angles sont côte à côte sous la barre, chacun pris dans un triangle différent. Calculer leur somme.\nc) Qu'en déduire pour la barre du haut ?\nd) Un ingénieur remplace les triangles équilatéraux par des triangles isocèles identiques, d'angle au sommet $50°$. Calculer leurs angles à la base.\ne) Avec ces nouveaux triangles, calculer la somme des trois angles en un nœud de la barre du haut.\nf) Qu'en déduire cette fois pour la barre du haut ?",
           reponses: [
             { question: "a)", attendu: "60" },
             { question: "b)", attendu: "180" },
-            { question: "c)", attendu: ["65", "65 ; 65"] },
+            { question: "d)", attendu: ["65", "65 ; 65"] },
+            { question: "e)", attendu: "180" },
           ],
           correction:
-            "a) Chaque triangle est équilatéral : ses trois angles mesurent $180 \\div 3 = 60$ degrés. La barre oblique fait $60°$ avec la barre du bas.\nb) Au nœud, je trouve l'angle d'un triangle pointe en bas, l'angle au sommet d'un triangle pointe en haut, puis l'angle d'un autre triangle pointe en bas : $60 + 60 + 60 = 180$. Trois angles côte à côte qui font $180°$ forment un angle plat : les morceaux de barre à gauche et à droite du nœud sont dans le prolongement l'un de l'autre. La barre du haut est bien droite.\nc) Angles à la base : $(180 - 50) \\div 2 = 130 \\div 2 = 65$ degrés chacun. Au nœud : un angle à la base, l'angle au sommet, un angle à la base, soit $65 + 50 + 65 = 180$. Encore un angle plat : la barre reste droite.\n⭐ Ce n'est pas un hasard : au nœud, je retrouve les trois angles d'UN triangle, dont la somme vaut toujours $180°$.\n⛔ Le piège au c) : croire que seuls les triangles équilatéraux s'emboîtent en ligne droite. Des triangles isocèles identiques, alternés, le font aussi.\nRéponse : $60°$ ; au nœud, la somme vaut $180°$ et la barre est droite ; avec $50°$ au sommet, les angles à la base valent $65°$ et la barre reste droite.",
+            "a) Chaque triangle est équilatéral : ses trois angles mesurent $180 \\div 3 = 60$ degrés. La barre oblique fait $60°$ avec la barre du bas.\nb) Au nœud, je trouve l'angle d'un triangle pointe en bas, l'angle au sommet d'un triangle pointe en haut, puis l'angle d'un autre triangle pointe en bas : $60 + 60 + 60 = 180$.\nc) Trois angles côte à côte qui font $180°$ forment un angle plat : les morceaux de barre à gauche et à droite du nœud sont dans le prolongement l'un de l'autre. La barre du haut est bien droite.\nd) Angles à la base : $(180 - 50) \\div 2 = 130 \\div 2 = 65$ degrés chacun.\ne) Au nœud : un angle à la base, l'angle au sommet, un angle à la base, soit $65 + 50 + 65 = 180$.\nf) Encore un angle plat : la barre reste droite.\n⭐ Ce n'est pas un hasard : au nœud, je retrouve les trois angles d'UN triangle, dont la somme vaut toujours $180°$.\n⛔ Le piège au f) : croire que seuls les triangles équilatéraux s'emboîtent en ligne droite. Des triangles isocèles identiques, alternés, le font aussi.\nRéponse : $60°$ ; au nœud, la somme vaut $180°$ et la barre est droite ; avec $50°$ au sommet, les angles à la base valent $65°$ et la barre reste droite.",
           schema: (
             <div className="grid gap-3">
               {treillis(1.732, ["60°", "60°", "60°"])}

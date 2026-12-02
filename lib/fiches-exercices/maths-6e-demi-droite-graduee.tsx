@@ -385,21 +385,21 @@ export const exercicesDemiDroiteGraduee6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Un sentier de $5$ km est dessiné comme une demi-droite graduée. Le départ est à l'origine. Chaque kilomètre est partagé en quatre.\na) Combien vaut une graduation, en km ? Écris-le en fraction, puis en décimal.\nb) À quelle distance du départ est le refuge ? Et la cascade ?\nc) Écris la distance du refuge avec une fraction.\nd) Quelle distance sépare le refuge de la cascade ?",
+          enonce: "Un sentier de $5$ km est dessiné comme une demi-droite graduée. Le départ est à l'origine. Chaque kilomètre est partagé en quatre.\na) Écris la valeur d'une graduation en km, avec une fraction.\nb) Écris cette valeur avec un nombre décimal.\nc) À quelle distance du départ est le refuge ?\nd) À quelle distance du départ est la cascade ?\ne) Écris la distance du refuge avec une fraction.\nf) Quelle distance sépare le refuge de la cascade ?",
           reponses: [
-            { question: "a) frac", attendu: ["1/4"], exact: true },
-            { question: "a) déc", attendu: ["0,25"], exact: true },
-            { question: "b) ref", attendu: "1,75" },
-            { question: "b) casc", attendu: "3,5" },
-            { question: "c)", attendu: ["7/4"], exact: true },
-            { question: "d)", attendu: "1,75" },
+            { question: "a)", attendu: ["1/4"], exact: true },
+            { question: "b)", attendu: ["0,25"], exact: true },
+            { question: "c)", attendu: "1,75" },
+            { question: "d)", attendu: "3,5" },
+            { question: "e)", attendu: ["7/4"], exact: true },
+            { question: "f)", attendu: "1,75" },
           ],
           figure: demiDroite(0, 5, 0.25, [
             { value: 1.75, label: "refuge" },
             { value: 3.5, label: "cascade" },
           ], { nombres: 1 }),
           correction:
-            "a) Chaque kilomètre est coupé en $4$. Une graduation vaut $\\dfrac{1}{4}$ km, soit $0{,}25$ km.\nb) Le refuge est $3$ graduations après $1$ : $1 + 3 \\times 0{,}25 = 1{,}75$ km.\nLa cascade est au milieu de $3$ et $4$ : $3{,}5$ km.\nc) De l'origine au refuge, je compte $7$ quarts : $\\dfrac{7}{4}$ km.\nd) Du refuge à la cascade, je compte $7$ graduations : $7 \\times 0{,}25 = 1{,}75$ km.\n⛔ Le piège : lire $1{,}3$ km pour le refuge. Une graduation vaut un quart, pas un dixième.\nRéponse : a) $\\dfrac{1}{4}$ km $= 0{,}25$ km ; b) $1{,}75$ km et $3{,}5$ km ; c) $\\dfrac{7}{4}$ km ; d) $1{,}75$ km.",
+            "a) Chaque kilomètre est coupé en $4$. Une graduation vaut $\\dfrac{1}{4}$ km.\nb) $\\dfrac{1}{4} = 1 \\div 4 = 0{,}25$. Une graduation vaut $0{,}25$ km.\nc) Le refuge est $3$ graduations après $1$ : $1 + 3 \\times 0{,}25 = 1{,}75$ km.\nd) La cascade est au milieu de $3$ et $4$ : $3{,}5$ km.\ne) De l'origine au refuge, je compte $7$ quarts : $\\dfrac{7}{4}$ km.\nf) Du refuge à la cascade, je compte $7$ graduations : $7 \\times 0{,}25 = 1{,}75$ km.\n⛔ Le piège : lire $1{,}3$ km pour le refuge. Une graduation vaut un quart, pas un dixième.\nRéponse : a) $\\dfrac{1}{4}$ km ; b) $0{,}25$ km ; c) $1{,}75$ km ; d) $3{,}5$ km ; e) $\\dfrac{7}{4}$ km ; f) $1{,}75$ km.",
           schema: ecranSeulement(
             demiDroite(0, 5, 0.25, [
               { value: 1.75, label: "refuge" },
@@ -518,15 +518,15 @@ export const exercicesDemiDroiteGraduee6e: FicheExercicesData = {
           micros: ["abscisse_lire", "abscisse_placer"],
         },
         {
-          enonce: "Un jardinier pose une clôture droite de $20$ m. Il plante un piquet au début et un à la fin. Il en plante d'autres entre les deux, tous les $4$ m.\na) En combien de parts égales la clôture est-elle partagée ?\nb) Combien de piquets plante-t-il en tout ?\nc) Il préfère un piquet tous les $2$ m. Combien de parts ? Combien de piquets ?",
+          enonce: "Un jardinier pose une clôture droite de $20$ m. Il plante un piquet au début et un à la fin. Il en plante d'autres entre les deux, tous les $4$ m.\na) En combien de parts égales la clôture est-elle partagée ?\nb) Combien de piquets plante-t-il en tout ?\nc) Il préfère un piquet tous les $2$ m. En combien de parts égales la clôture est-elle partagée ?\nd) Avec un piquet tous les $2$ m, combien de piquets plante-t-il en tout ?",
           reponses: [
             { question: "a)", attendu: "5" },
             { question: "b)", attendu: "6" },
-            { question: "c) parts", attendu: "10" },
-            { question: "c) piq.", attendu: "11" },
+            { question: "c)", attendu: "10" },
+            { question: "d)", attendu: "11" },
           ],
           correction:
-            "a) Je divise la longueur par l'écart : $20 \\div 4 = 5$ parts.\nb) Les piquets sont les traits : à $0$, $4$, $8$, $12$, $16$ et $20$ m.\nCela fait $6$ piquets : un de plus que de parts.\nc) $20 \\div 2 = 10$ parts. Donc $10 + 1 = 11$ piquets.\n⛔ Le piège : répondre $5$ piquets pour $5$ parts. Avec les deux bouts, il y a un piquet de plus que de parts.\nRéponse : a) $5$ parts ; b) $6$ piquets ; c) $10$ parts et $11$ piquets.",
+            "a) Je divise la longueur par l'écart : $20 \\div 4 = 5$ parts.\nb) Les piquets sont les traits : à $0$, $4$, $8$, $12$, $16$ et $20$ m.\nCela fait $6$ piquets : un de plus que de parts.\nc) $20 \\div 2 = 10$ parts.\nd) Un piquet de plus que de parts : $10 + 1 = 11$ piquets.\n⛔ Le piège : répondre $5$ piquets pour $5$ parts. Avec les deux bouts, il y a un piquet de plus que de parts.\nRéponse : a) $5$ parts ; b) $6$ piquets ; c) $10$ parts ; d) $11$ piquets.",
           schema: ecranSeulement(segmentGradue(20, 5, ["0", "4", "8", "12", "16", "20"], [], "m")),
           micros: ["abscisse_graduer"],
         },
@@ -567,36 +567,36 @@ export const exercicesDemiDroiteGraduee6e: FicheExercicesData = {
         },
         {
           titre: "Le ruban de la couturière",
-          enonce: "Samia a un ruban de $1$ m, soit $100$ cm. Elle veut le couper en $8$ morceaux égaux.\na) Combien mesure chaque morceau ?\nb) Elle marque chaque coupe au crayon. Combien de marques fait-elle ?\nc) À combien de centimètres du bout est la marque des $\\dfrac{3}{8}$ du ruban ? Et celle de la moitié ?\nd) Elle coupe $3$ morceaux. Quelle fraction du ruban reste-t-il ?",
+          enonce: "Samia a un ruban de $1$ m, soit $100$ cm. Elle veut le couper en $8$ morceaux égaux.\na) Combien mesure chaque morceau ?\nb) Elle marque chaque coupe au crayon. Combien de marques fait-elle ?\nc) À combien de centimètres du bout est la marque des $\\dfrac{3}{8}$ du ruban ?\nd) À combien de centimètres du bout est la marque de la moitié du ruban ?\ne) Elle coupe $3$ morceaux. Quelle fraction du ruban reste-t-il ?",
           reponses: [
             { question: "a)", attendu: "12,5" },
             { question: "b)", attendu: "7" },
-            { question: "c) 3/8", attendu: "37,5", unite: "cm" },
-            { question: "c) 1/2", attendu: "50", unite: "cm" },
-            { question: "d)", attendu: "5/8" },
+            { question: "c)", attendu: "37,5", unite: "cm" },
+            { question: "d)", attendu: "50", unite: "cm" },
+            { question: "e)", attendu: "5/8" },
           ],
           correction:
-            "a) Je divise la longueur par $8$ : $100 \\div 8 = 12{,}5$ cm.\nJe vérifie : $8 \\times 12{,}5 = 100$.\nb) Les deux bouts ne se coupent pas. Il faut $8 - 1 = 7$ marques.\nc) $\\dfrac{3}{8}$, ce sont $3$ morceaux : $3 \\times 12{,}5 = 37{,}5$ cm.\nLa moitié, c'est $\\dfrac{4}{8}$ : $4 \\times 12{,}5 = 50$ cm.\nd) Il reste $8 - 3 = 5$ morceaux. C'est $\\dfrac{5}{8}$ du ruban.\n⛔ Le piège : faire $8$ marques pour $8$ morceaux. Il y a une marque de moins que de morceaux.\nRéponse : a) $12{,}5$ cm ; b) $7$ marques ; c) $37{,}5$ cm et $50$ cm ; d) $\\dfrac{5}{8}$.",
+            "a) Je divise la longueur par $8$ : $100 \\div 8 = 12{,}5$ cm.\nJe vérifie : $8 \\times 12{,}5 = 100$.\nb) Les deux bouts ne se coupent pas. Il faut $8 - 1 = 7$ marques.\nc) $\\dfrac{3}{8}$, ce sont $3$ morceaux : $3 \\times 12{,}5 = 37{,}5$ cm.\nd) La moitié, c'est $\\dfrac{4}{8}$ : $4 \\times 12{,}5 = 50$ cm.\ne) Il reste $8 - 3 = 5$ morceaux. C'est $\\dfrac{5}{8}$ du ruban.\n⛔ Le piège : faire $8$ marques pour $8$ morceaux. Il y a une marque de moins que de morceaux.\nRéponse : a) $12{,}5$ cm ; b) $7$ marques ; c) $37{,}5$ cm ; d) $50$ cm ; e) $\\dfrac{5}{8}$.",
           schema: ecranSeulement(segmentGradue(100, 8, ["0", "", "", "3/8", "4/8", "", "", "", "1"], [{ cm: 37.5, label: "37,5 cm" }])),
           micros: ["abscisse_graduer", "abscisse_fraction"],
         },
         {
           titre: "Le saut en longueur",
-          enonce: "Au saut en longueur, on mesure les sauts en mètres. Voici un morceau de demi-droite graduée, de $4$ m à $6$ m.\na) Combien vaut une graduation ? Écris-le en m, puis en cm.\nb) Lis la longueur des sauts de Nina et de Kylian.\nc) Sofia saute $5{,}05$ m. Entre quelles graduations se place-t-elle ?\nd) Range les trois sauts, du plus long au plus court.\ne) Kylian vise $5{,}5$ m. Combien de centimètres lui manque-t-il ?",
+          enonce: "Au saut en longueur, on mesure les sauts en mètres. Voici un morceau de demi-droite graduée, de $4$ m à $6$ m.\na) Écris la valeur d'une graduation en m.\nb) Écris cette valeur en cm.\nc) Lis la longueur des sauts de Nina et de Kylian.\nd) Sofia saute $5{,}05$ m. Entre quelles graduations se place-t-elle ?\ne) Range les trois sauts, du plus long au plus court.\nf) Kylian vise $5{,}5$ m. Combien de centimètres lui manque-t-il ?",
           reponses: [
-            { question: "a) m", attendu: "0,1", unite: "m" },
-            { question: "a) cm", attendu: "10", unite: "cm" },
-            { question: "b)", attendu: "4,8 ; 5,3" },
-            { question: "c)", attendu: ["5 ; 5,1", "entre 5 et 5,1"] },
-            { question: "d)", attendu: ["Kylian, Sofia, Nina", "Kylian ; Sofia ; Nina", "Kylian > Sofia > Nina"], exact: true },
-            { question: "e)", attendu: "20", unite: "cm" },
+            { question: "a)", attendu: "0,1", unite: "m" },
+            { question: "b)", attendu: "10", unite: "cm" },
+            { question: "c)", attendu: "4,8 ; 5,3" },
+            { question: "d)", attendu: ["5 ; 5,1", "entre 5 et 5,1"] },
+            { question: "e)", attendu: ["Kylian, Sofia, Nina", "Kylian ; Sofia ; Nina", "Kylian > Sofia > Nina"], exact: true },
+            { question: "f)", attendu: "20", unite: "cm" },
           ],
           figure: demiDroite(4, 6, 0.1, [
             { value: 4.8, label: "Nina" },
             { value: 5.3, label: "Kylian" },
           ], { nombres: 0.5 }),
           correction:
-            "a) Entre $4$ et $4{,}5$, je compte $5$ cases. Une graduation vaut $0{,}5 \\div 5 = 0{,}1$ m, soit $10$ cm.\nb) Nina est $3$ graduations après $4{,}5$ : $4{,}8$ m.\nKylian est $3$ graduations après $5$ : $5{,}3$ m.\nc) $5{,}05$ est entre $5$ et $5{,}1$, au milieu. Il n'a pas de trait à lui.\nd) Le plus à droite est le plus long : $5{,}3 > 5{,}05 > 4{,}8$.\ne) De $5{,}3$ à $5{,}5$, je compte $2$ graduations : $2 \\times 10 = 20$ cm.\n⛔ Le piège : croire que $5{,}05$ bat $5{,}3$ parce qu'il a plus de chiffres. Sur la droite, Sofia est avant Kylian.\nRéponse : a) $0{,}1$ m $= 10$ cm ; b) $4{,}8$ m et $5{,}3$ m ; c) entre $5$ et $5{,}1$ ; d) Kylian, Sofia, Nina ; e) $20$ cm.",
+            "a) Entre $4$ et $4{,}5$, je compte $5$ cases. Une graduation vaut $0{,}5 \\div 5 = 0{,}1$ m.\nb) $1$ m $= 100$ cm, donc $0{,}1$ m $= 10$ cm.\nc) Nina est $3$ graduations après $4{,}5$ : $4{,}8$ m.\nKylian est $3$ graduations après $5$ : $5{,}3$ m.\nd) $5{,}05$ est entre $5$ et $5{,}1$, au milieu. Il n'a pas de trait à lui.\ne) Le plus à droite est le plus long : $5{,}3 > 5{,}05 > 4{,}8$.\nf) De $5{,}3$ à $5{,}5$, je compte $2$ graduations : $2 \\times 10 = 20$ cm.\n⛔ Le piège : croire que $5{,}05$ bat $5{,}3$ parce qu'il a plus de chiffres. Sur la droite, Sofia est avant Kylian.\nRéponse : a) $0{,}1$ m ; b) $10$ cm ; c) $4{,}8$ m et $5{,}3$ m ; d) entre $5$ et $5{,}1$ ; e) Kylian, Sofia, Nina ; f) $20$ cm.",
           schema: ecranSeulement(
             demiDroite(4, 6, 0.1, [
               { value: 4.8, label: "Nina" },

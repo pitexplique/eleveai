@@ -189,9 +189,9 @@ export const exercicesAutoProbaBasePremiere: FicheExercicesData = {
         },
         {
           titre: "Les deux dés",
-          enonce: "Dans un jeu de société, on lance deux dés équilibrés et on additionne les faces.\na) Combien y a-t-il d'issues ?\nb) Quelle est la probabilité d'obtenir une somme de $7$ ? de $12$ ?\nc) Quelle somme est la plus probable ?",
+          enonce: "Dans un jeu de société, on lance deux dés équilibrés et on additionne les faces.\na) Combien y a-t-il d'issues ?\nb) Quelle est la probabilité d'obtenir une somme de $7$ ?\nc) Quelle est la probabilité d'obtenir une somme de $12$ ?\nd) Quelle somme est la plus probable ?",
           correction:
-            "a) Chaque dé a $6$ faces : $6 \\times 6 = 36$ couples, tous équiprobables.\nb) Somme $7$ : $(1\\,;\\,6)$, $(2\\,;\\,5)$, $(3\\,;\\,4)$, $(4\\,;\\,3)$, $(5\\,;\\,2)$, $(6\\,;\\,1)$. $P = \\dfrac{6}{36} = \\dfrac{1}{6}$.\nSomme $12$ : seulement $(6\\,;\\,6)$. $P = \\dfrac{1}{36}$.\nc) Le $7$ : c'est la seule somme qui occupe toute une diagonale du tableau.\n⛔ Le piège : dire qu'il y a $11$ sommes possibles (de $2$ à $12$), donc $P(7) = \\dfrac{1}{11}$. Les $11$ sommes ne sont PAS équiprobables ; les $36$ couples, si.",
+            "a) Chaque dé a $6$ faces : $6 \\times 6 = 36$ couples, tous équiprobables.\nb) Somme $7$ : $(1\\,;\\,6)$, $(2\\,;\\,5)$, $(3\\,;\\,4)$, $(4\\,;\\,3)$, $(5\\,;\\,2)$, $(6\\,;\\,1)$. $P = \\dfrac{6}{36} = \\dfrac{1}{6}$.\nc) Somme $12$ : seulement $(6\\,;\\,6)$. $P = \\dfrac{1}{36}$.\nd) Le $7$ : c'est la seule somme qui occupe toute une diagonale du tableau.\n⛔ Le piège : dire qu'il y a $11$ sommes possibles (de $2$ à $12$), donc $P(7) = \\dfrac{1}{11}$. Les $11$ sommes ne sont PAS équiprobables ; les $36$ couples, si.",
           schema: tableauProba(
             ["", "1", "2", "3", "4", "5", "6"],
             [
@@ -206,9 +206,9 @@ export const exercicesAutoProbaBasePremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "a)", attendu: "36" },
-            { question: "b) somme 7", attendu: "1/6" },
-            { question: "b) somme 12", attendu: "1/36" },
-            { question: "c)", attendu: "7" },
+            { question: "b)", attendu: "1/6" },
+            { question: "c)", attendu: "1/36" },
+            { question: "d)", attendu: "7" },
           ],
           micros: ["auto_proba_equiprobabilite"],
         },
@@ -262,14 +262,14 @@ export const exercicesAutoProbaBasePremiere: FicheExercicesData = {
         },
         {
           titre: "Le dé truqué",
-          enonce: "Un dé cubique est truqué : les faces $1$ à $5$ ont la même probabilité $p$, et la face $6$ a une probabilité trois fois plus grande.\na) Calculer $p$.\nb) Quelle est la probabilité d'obtenir $6$ ? un nombre pair ?",
+          enonce: "Un dé cubique est truqué : les faces $1$ à $5$ ont la même probabilité $p$, et la face $6$ a une probabilité trois fois plus grande.\na) Calculer $p$.\nb) Quelle est la probabilité d'obtenir $6$ ?\nc) Quelle est la probabilité d'obtenir un nombre pair ?",
           correction:
-            "a) Les six faces font $1$ : $5p + 3p = 1$, donc $8p = 1$ et $p = \\dfrac{1}{8}$.\nb) $P(6) = 3 \\times \\dfrac{1}{8} = \\dfrac{3}{8}$.\nPair, c'est $2$, $4$ ou $6$ : $\\dfrac{1}{8} + \\dfrac{1}{8} + \\dfrac{3}{8} = \\dfrac{5}{8}$.\n⚠️ Le dé est truqué : $P(\\text{pair})$ n'est pas $\\dfrac{3}{6}$. On additionne les probabilités des issues, on ne les compte pas.",
+            "a) Les six faces font $1$ : $5p + 3p = 1$, donc $8p = 1$ et $p = \\dfrac{1}{8}$.\nb) $P(6) = 3 \\times \\dfrac{1}{8} = \\dfrac{3}{8}$.\nc) Pair, c'est $2$, $4$ ou $6$ : $\\dfrac{1}{8} + \\dfrac{1}{8} + \\dfrac{3}{8} = \\dfrac{5}{8}$.\n⚠️ Le dé est truqué : $P(\\text{pair})$ n'est pas $\\dfrac{3}{6}$. On additionne les probabilités des issues, on ne les compte pas.",
           schema: ecranSeulement(tableau(["Face", "1", "2", "3", "4", "5", "6"], ["Probabilité", "1/8", "1/8", "1/8", "1/8", "1/8", "3/8"])),
           reponses: [
             { question: "a)", attendu: "1/8" },
-            { question: "b) P(6)", attendu: "3/8" },
-            { question: "b) pair", attendu: "5/8" },
+            { question: "b)", attendu: "3/8" },
+            { question: "c)", attendu: "5/8" },
           ],
           micros: ["auto_proba_somme_issues", "auto_proba_encadrement"],
         },
@@ -300,7 +300,7 @@ export const exercicesAutoProbaBasePremiere: FicheExercicesData = {
       exercices: [
         {
           titre: "Le marché du travail",
-          enonce: "Le diagramme donne la situation des $20\\,000$ adultes d'une ville (modèle, en %). On interroge un adulte au hasard.\na) Quelle est la probabilité qu'il soit retraité ?\nb) Qu'il soit actif, c'est-à-dire en emploi ou au chômage ?\nc) Qu'il ne soit pas retraité ?\nd) Combien d'adultes sont au chômage ? Quelle est la probabilité d'interroger un chômeur ?\ne) Le taux de chômage se calcule parmi les ACTIFS seulement. Que vaut-il ?",
+          enonce: "Le diagramme donne la situation des $20\\,000$ adultes d'une ville (modèle, en %). On interroge un adulte au hasard.\na) Quelle est la probabilité qu'il soit retraité ?\nb) Qu'il soit actif, c'est-à-dire en emploi ou au chômage ?\nc) Qu'il ne soit pas retraité ?\nd) Combien d'adultes sont au chômage ?\ne) Quelle est la probabilité d'interroger un chômeur ?\nf) Le taux de chômage se calcule parmi les ACTIFS seulement. Que vaut-il ?",
           figure: diagramme("camembert", [
             { label: "En emploi", value: 45 },
             { label: "Au chômage", value: 5 },
@@ -308,20 +308,20 @@ export const exercicesAutoProbaBasePremiere: FicheExercicesData = {
             { label: "Autres inactifs", value: 20 },
           ]),
           correction:
-            "a) $P(\\text{retraité}) = 0{,}3$.\nb) En emploi OU au chômage : on additionne, $0{,}45 + 0{,}05 = 0{,}5$.\nc) Par le contraire : $1 - 0{,}3 = 0{,}7$.\n✔️ $0{,}45 + 0{,}05 + 0{,}2 = 0{,}7$.\nd) $5$ % de $20\\,000$ : $1\\,000$ chômeurs. $P(\\text{chômeur}) = 0{,}05$, une chance sur vingt.\ne) Les actifs sont $50$ % de $20\\,000$, soit $10\\,000$. Taux de chômage : $\\dfrac{1\\,000}{10\\,000} = 10$ %.\n⭐ $5$ % ou $10$ % : ce n'est pas la même population de référence. Ce « parmi les actifs » est une probabilité CONDITIONNELLE, le sujet de la feuille suivante.",
+            "a) $P(\\text{retraité}) = 0{,}3$.\nb) En emploi OU au chômage : on additionne, $0{,}45 + 0{,}05 = 0{,}5$.\nc) Par le contraire : $1 - 0{,}3 = 0{,}7$.\n✔️ $0{,}45 + 0{,}05 + 0{,}2 = 0{,}7$.\nd) $5$ % de $20\\,000$ : $1\\,000$ chômeurs.\ne) $P(\\text{chômeur}) = 0{,}05$, une chance sur vingt.\nf) Les actifs sont $50$ % de $20\\,000$, soit $10\\,000$. Taux de chômage : $\\dfrac{1\\,000}{10\\,000} = 10$ %.\n⭐ $5$ % ou $10$ % : ce n'est pas la même population de référence. Ce « parmi les actifs » est une probabilité CONDITIONNELLE, le sujet de la feuille suivante.",
           reponses: [
             { question: "a)", attendu: "0,3" },
             { question: "b)", attendu: "0,5" },
             { question: "c)", attendu: "0,7" },
-            { question: "d) nombre de chômeurs", attendu: "1 000" },
-            { question: "d) probabilité", attendu: "0,05" },
-            { question: "e)", attendu: "10 %" },
+            { question: "d)", attendu: "1 000" },
+            { question: "e)", attendu: "0,05" },
+            { question: "f)", attendu: "10 %" },
           ],
           micros: ["auto_proba_somme_issues", "auto_proba_contraire"],
         },
         {
           titre: "Les jurés d'assises",
-          enonce: "Les jurés d'assises sont tirés au sort sur les listes électorales. Une commune compte $2\\,000$ inscrits ; le diagramme les répartit par âge (modèle). On tire un nom au hasard.\na) Calculer la probabilité de chaque tranche d'âge. Vérifier leur somme.\nb) Quelle est la probabilité que le juré ait au moins $30$ ans ?\nc) Qu'il ait de $30$ à $64$ ans ?\nd) Un habitant affirme : « les $65$ ans et plus ont moins de chances d'être tirés que les $50$-$64$ ans ». A-t-il raison ?",
+          enonce: "Les jurés d'assises sont tirés au sort sur les listes électorales. Une commune compte $2\\,000$ inscrits ; le diagramme les répartit par âge (modèle). On tire un nom au hasard.\na) Calculer la probabilité de chaque tranche d'âge.\nb) Vérifier que la somme de ces probabilités vaut $1$.\nc) Quelle est la probabilité que le juré ait au moins $30$ ans ?\nd) Qu'il ait de $30$ à $64$ ans ?\ne) Un habitant affirme : « les $65$ ans et plus ont moins de chances d'être tirés que les $50$-$64$ ans ». A-t-il raison ?",
           figure: diagramme("barres", [
             { label: "18-29 ans", value: 300 },
             { label: "30-49", value: 700 },
@@ -329,18 +329,18 @@ export const exercicesAutoProbaBasePremiere: FicheExercicesData = {
             { label: "65 et +", value: 500 },
           ]),
           correction:
-            "a) Chaque inscrit a la même chance : on divise chaque effectif par $2\\,000$.\n$\\dfrac{300}{2\\,000} = 0{,}15$ ; $\\dfrac{700}{2\\,000} = 0{,}35$ ; $\\dfrac{500}{2\\,000} = 0{,}25$ ; $\\dfrac{500}{2\\,000} = 0{,}25$.\n✔️ $0{,}15 + 0{,}35 + 0{,}25 + 0{,}25 = 1$.\nb) Contraire de « moins de $30$ ans » : $1 - 0{,}15 = 0{,}85$.\nc) On additionne deux tranches : $0{,}35 + 0{,}25 = 0{,}6$.\nd) Non : les deux groupes comptent $500$ inscrits, ils ont la même probabilité, $0{,}25$.\n⭐ Un tirage au sort est équitable entre PERSONNES : un groupe a d'autant plus de chances qu'il est nombreux.",
+            "a) Chaque inscrit a la même chance : on divise chaque effectif par $2\\,000$.\n$\\dfrac{300}{2\\,000} = 0{,}15$ ; $\\dfrac{700}{2\\,000} = 0{,}35$ ; $\\dfrac{500}{2\\,000} = 0{,}25$ ; $\\dfrac{500}{2\\,000} = 0{,}25$.\nb) ✔️ $0{,}15 + 0{,}35 + 0{,}25 + 0{,}25 = 1$.\nc) Contraire de « moins de $30$ ans » : $1 - 0{,}15 = 0{,}85$.\nd) On additionne deux tranches : $0{,}35 + 0{,}25 = 0{,}6$.\ne) Non : les deux groupes comptent $500$ inscrits, ils ont la même probabilité, $0{,}25$.\n⭐ Un tirage au sort est équitable entre PERSONNES : un groupe a d'autant plus de chances qu'il est nombreux.",
           reponses: [
             { question: "a)", attendu: "0,15 ; 0,35 ; 0,25 ; 0,25", ordre: true },
-            { question: "b)", attendu: "0,85" },
-            { question: "c)", attendu: "0,6" },
-            { question: "d)", attendu: ["non", "faux", "impossible"] },
+            { question: "c)", attendu: "0,85" },
+            { question: "d)", attendu: "0,6" },
+            { question: "e)", attendu: ["non", "faux", "impossible"] },
           ],
           micros: ["auto_proba_equiprobabilite", "auto_proba_somme_issues", "auto_proba_contraire"],
         },
         {
           titre: "Le train de 7 h 42",
-          enonce: "On a observé un train régional pendant $200$ jours ; le diagramme donne le nombre de jours de chaque situation (modèle). On choisit un jour au hasard parmi ces $200$.\na) Calculer la probabilité de chaque situation. Vérifier leur somme.\nb) Quelle est la probabilité que le train ait circulé ?\nc) Qu'il ait été en retard, peu ou beaucoup ?\nd) Qu'il n'ait pas été à l'heure ? Vérifier de deux façons.\ne) L'opérateur affiche : « $98$ % de nos trains à l'heure ». Qu'en penser ?",
+          enonce: "On a observé un train régional pendant $200$ jours ; le diagramme donne le nombre de jours de chaque situation (modèle). On choisit un jour au hasard parmi ces $200$.\na) Calculer la probabilité de chaque situation.\nb) Vérifier que la somme de ces probabilités vaut $1$.\nc) Quelle est la probabilité que le train ait circulé ?\nd) Qu'il ait été en retard, peu ou beaucoup ?\ne) Qu'il n'ait pas été à l'heure ?\nf) Vérifier ce dernier résultat d'une autre façon.\ng) L'opérateur affiche : « $98$ % de nos trains à l'heure ». Qu'en penser ?",
           figure: diagramme("barres", [
             { label: "À l'heure", value: 150 },
             // ⛔ Libellés courts : à 375 px, « Retard < 15 min » chevauchait ses voisins.
@@ -349,27 +349,27 @@ export const exercicesAutoProbaBasePremiere: FicheExercicesData = {
             { label: "Supprimé", value: 4 },
           ]),
           correction:
-            "a) On divise par $200$ (diviser par $2$, puis par $100$) : $0{,}75$ ; $0{,}18$ ; $0{,}05$ ; $0{,}02$.\n✔️ $0{,}75 + 0{,}18 + 0{,}05 + 0{,}02 = 1$.\nb) Contraire de « supprimé » : $1 - 0{,}02 = 0{,}98$.\nc) $0{,}18 + 0{,}05 = 0{,}23$.\nd) Contraire de « à l'heure » : $1 - 0{,}75 = 0{,}25$.\n✔️ En additionnant : $0{,}18 + 0{,}05 + 0{,}02 = 0{,}25$.\ne) $98$ %, c'est la part des trains qui ont CIRCULÉ, pas de ceux qui étaient à l'heure : ceux-là ne font que $75$ %.\n⭐ Même série, deux chiffres très différents : tout dépend de l'évènement qu'on choisit d'afficher.",
+            "a) On divise par $200$ (diviser par $2$, puis par $100$) : $0{,}75$ ; $0{,}18$ ; $0{,}05$ ; $0{,}02$.\nb) ✔️ $0{,}75 + 0{,}18 + 0{,}05 + 0{,}02 = 1$.\nc) Contraire de « supprimé » : $1 - 0{,}02 = 0{,}98$.\nd) $0{,}18 + 0{,}05 = 0{,}23$.\ne) Contraire de « à l'heure » : $1 - 0{,}75 = 0{,}25$.\nf) ✔️ En additionnant les autres cas : $0{,}18 + 0{,}05 + 0{,}02 = 0{,}25$.\ng) $98$ %, c'est la part des trains qui ont CIRCULÉ, pas de ceux qui étaient à l'heure : ceux-là ne font que $75$ %.\n⭐ Même série, deux chiffres très différents : tout dépend de l'évènement qu'on choisit d'afficher.",
           reponses: [
             { question: "a)", attendu: "0,75 ; 0,18 ; 0,05 ; 0,02", ordre: true },
-            { question: "b)", attendu: "0,98" },
-            { question: "c)", attendu: "0,23" },
-            { question: "d)", attendu: "0,25" },
+            { question: "c)", attendu: "0,98" },
+            { question: "d)", attendu: "0,23" },
+            { question: "e)", attendu: "0,25" },
           ],
           micros: ["auto_proba_somme_issues", "auto_proba_contraire", "auto_proba_equiprobabilite"],
         },
         {
           titre: "La tombola",
-          enonce: "Une association vend $400$ billets de tombola à $2$ € pièce. Un seul billet gagne un vélo, $4$ billets gagnent un bon d'achat, $15$ billets gagnent une place de cinéma. On achète un billet.\na) Quelle est la probabilité de gagner le vélo ?\nb) De gagner un lot, quel qu'il soit ?\nc) De ne rien gagner ?\nd) Julie achète $10$ billets. Quelle probabilité a-t-elle de gagner le vélo ?\ne) Combien faudrait-il acheter de billets pour avoir une chance sur deux de gagner le vélo ? Combien cela coûterait-il ?",
+          enonce: "Une association vend $400$ billets de tombola à $2$ € pièce. Un seul billet gagne un vélo, $4$ billets gagnent un bon d'achat, $15$ billets gagnent une place de cinéma. On achète un billet.\na) Quelle est la probabilité de gagner le vélo ?\nb) De gagner un lot, quel qu'il soit ?\nc) De ne rien gagner ?\nd) Julie achète $10$ billets. Quelle probabilité a-t-elle de gagner le vélo ?\ne) Combien faudrait-il acheter de billets pour avoir une chance sur deux de gagner le vélo ?\nf) Combien coûteraient tous ces billets ?",
           correction:
-            "Les $400$ billets ont la même chance d'être tirés.\na) $P(\\text{vélo}) = \\dfrac{1}{400} = 0{,}0025$.\nb) $1 + 4 + 15 = 20$ billets gagnants : $\\dfrac{20}{400} = \\dfrac{1}{20} = 0{,}05$.\nc) Par le contraire : $1 - 0{,}05 = 0{,}95$.\nd) $10$ billets sur $400$ portent sa chance : $\\dfrac{10}{400} = \\dfrac{1}{40}$.\ne) Une chance sur deux, c'est $\\dfrac{200}{400}$ : il faut $200$ billets, soit $400$ €.\n⭐ L'association, elle, récolte $400 \\times 2 = 800$ € : c'est pour cela qu'une tombola rapporte.\n⚠️ Une probabilité si petite ($0{,}0025$) reste une probabilité : elle est bien entre $0$ et $1$.",
+            "Les $400$ billets ont la même chance d'être tirés.\na) $P(\\text{vélo}) = \\dfrac{1}{400} = 0{,}0025$.\nb) $1 + 4 + 15 = 20$ billets gagnants : $\\dfrac{20}{400} = \\dfrac{1}{20} = 0{,}05$.\nc) Par le contraire : $1 - 0{,}05 = 0{,}95$.\nd) $10$ billets sur $400$ portent sa chance : $\\dfrac{10}{400} = \\dfrac{1}{40}$.\ne) Une chance sur deux, c'est $\\dfrac{200}{400}$ : il faut $200$ billets.\nf) $200$ billets à $2$ € : $400$ €.\n⭐ L'association, elle, récolte $400 \\times 2 = 800$ € : c'est pour cela qu'une tombola rapporte.\n⚠️ Une probabilité si petite ($0{,}0025$) reste une probabilité : elle est bien entre $0$ et $1$.",
           reponses: [
             { question: "a)", attendu: ["1/400", "0,0025"] },
             { question: "b)", attendu: "0,05" },
             { question: "c)", attendu: "0,95" },
             { question: "d)", attendu: "1/40" },
-            { question: "e) billets", attendu: "200" },
-            { question: "e) coût", attendu: "400 €" },
+            { question: "e)", attendu: "200" },
+            { question: "f)", attendu: "400 €" },
           ],
           micros: ["auto_proba_equiprobabilite", "auto_proba_contraire", "auto_proba_encadrement"],
         },

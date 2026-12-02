@@ -184,16 +184,16 @@ export const exercicesExpoSeuilPremiere: FicheExercicesData = {
         {
           titre: "L'iode 131 à l'hôpital",
           enonce:
-            "L'iode 131, utilisé en médecine, a une demi-vie d'environ $8$ jours. Un flacon a une activité de $400$ unités (modèle).\na) Quelle activité reste-t-il au bout de $8$, $16$ et $24$ jours ?\nb) Au bout de combien de demi-vies entières l'activité est-elle passée sous $10$ % de l'activité de départ ? Combien de jours cela fait-il ?",
+            "L'iode 131, utilisé en médecine, a une demi-vie d'environ $8$ jours. Un flacon a une activité de $400$ unités (modèle).\na) Quelle activité reste-t-il au bout de $8$, $16$ et $24$ jours ?\nb) Au bout de combien de demi-vies entières l'activité est-elle passée sous $10$ % de l'activité de départ ?\nc) Combien de jours ces demi-vies représentent-elles ?",
           reponses: [
             { question: "a) 8 j", attendu: "200" },
             { question: "a) 16 j", attendu: "100" },
             { question: "a) 24 j", attendu: "50" },
-            { question: "b) demi-vies", attendu: "4" },
-            { question: "b) jours", attendu: "32" },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: "32" },
           ],
           correction:
-            "a) $8$ jours : une demi-vie, il reste $200$ unités. $16$ jours : deux demi-vies, $100$. $24$ jours : trois demi-vies, $50$.\nb) $10$ % de $400$, c'est $40$. Après $3$ demi-vies : $50$, encore au-dessus. Après $4$ demi-vies : $25$, en dessous.\nIl faut $4$ demi-vies, soit $4 \\times 8 = 32$ jours.\n⭐ En comptant les demi-vies, on trouve le seuil de tête : le premier $k$ tel que $2^k > 10$ est $4$, car $2^4 = 16$.\nSur le dessin, en centaines d'unités : un point par demi-vie, et la ligne des $40$ unités.",
+            "a) $8$ jours : une demi-vie, il reste $200$ unités. $16$ jours : deux demi-vies, $100$. $24$ jours : trois demi-vies, $50$.\nb) $10$ % de $400$, c'est $40$. Après $3$ demi-vies : $50$, encore au-dessus. Après $4$ demi-vies : $25$, en dessous.\nIl faut $4$ demi-vies.\nc) $4 \\times 8 = 32$ jours.\n⭐ En comptant les demi-vies, on trouve le seuil de tête : le premier $k$ tel que $2^k > 10$ est $4$, car $2^4 = 16$.\nSur le dessin, en centaines d'unités : un point par demi-vie, et la ligne des $40$ unités.",
           schema: repere([-1, 5, -1, 5], [], [
             { x: 0, y: 4 },
             { x: 1, y: 2 },
@@ -233,17 +233,17 @@ export const exercicesExpoSeuilPremiere: FicheExercicesData = {
         {
           titre: "Des amphibiens en danger",
           enonce:
-            "Une espèce d'amphibiens décline dans une zone humide : sa population, en centaines d'individus, vaut $P(x) = 5 \\times 0{,}9^x$ au bout de $x$ années (modèle). Les biologistes jugent la situation critique sous $250$ individus : c'est la ligne en pointillés.\na) Lire au bout de combien d'années la population passe sous le seuil critique.\nb) Vérifier par le calcul avec $P(6)$ et $P(7)$.\nc) En déduire une valeur approchée de la « demi-vie » de cette population. Que devient-elle au bout de deux demi-vies ?",
+            "Une espèce d'amphibiens décline dans une zone humide : sa population, en centaines d'individus, vaut $P(x) = 5 \\times 0{,}9^x$ au bout de $x$ années (modèle). Les biologistes jugent la situation critique sous $250$ individus : c'est la ligne en pointillés.\na) Lire au bout de combien d'années la population passe sous le seuil critique.\nb) Vérifier par le calcul avec $P(6)$ et $P(7)$.\nc) En déduire une valeur approchée de la « demi-vie » de cette population.\nd) Combien d'individus reste-t-il au bout de deux demi-vies ?",
           figure: repere([-1, 11, -1, 6], [{ pts: [[0, 5], [1, 4.5], [2, 4.05], [3, 3.65], [4, 3.28], [5, 2.95], [6, 2.66], [7, 2.39], [8, 2.15], [9, 1.94], [10, 1.74]] }], [], 2.5, true),
           reponses: [
             { question: "a)", attendu: "7" },
             { question: "b) P(6)", attendu: "2,66", tolerance: 0.01 },
             { question: "b) P(7)", attendu: "2,39", tolerance: 0.01 },
-            { question: "c) demi-vie", attendu: "6,6", tolerance: 0.1 },
-            { question: "c) 2 demi-vies", attendu: "125" },
+            { question: "c)", attendu: "6,6", tolerance: 0.1 },
+            { question: "d)", attendu: "125" },
           ],
           correction:
-            "a) $250$ individus, ce sont $2{,}5$ centaines. La courbe passe sous la ligne entre $x = 6$ et $x = 7$ : au bout de $7$ ans, la population est sous le seuil.\nb) $P(6) = 5 \\times 0{,}9^6 \\approx 2{,}66$ : encore au-dessus. $P(7) \\approx 2{,}39$ : en dessous. ✔️\nc) La population est divisée par $2$, de $500$ à $250$, en un peu plus de $6$ ans : sa demi-vie vaut environ $6{,}6$ ans. Au bout de deux demi-vies, environ $13$ ans, il en reste le quart : environ $125$ individus.\n⚠️ La population ne perd pas $10$ % de $500$, soit $50$ individus, chaque année : elle perd $10$ % de ce qui RESTE.",
+            "a) $250$ individus, ce sont $2{,}5$ centaines. La courbe passe sous la ligne entre $x = 6$ et $x = 7$ : au bout de $7$ ans, la population est sous le seuil.\nb) $P(6) = 5 \\times 0{,}9^6 \\approx 2{,}66$ : encore au-dessus. $P(7) \\approx 2{,}39$ : en dessous. ✔️\nc) La population est divisée par $2$, de $500$ à $250$, en un peu plus de $6$ ans : sa demi-vie vaut environ $6{,}6$ ans.\nd) Au bout de deux demi-vies, environ $13$ ans, il en reste le quart : environ $125$ individus.\n⚠️ La population ne perd pas $10$ % de $500$, soit $50$ individus, chaque année : elle perd $10$ % de ce qui RESTE.",
           micros: ["expo_seuil_graphique", "expo_demi_vie"],
         },
         {
@@ -277,15 +277,15 @@ export const exercicesExpoSeuilPremiere: FicheExercicesData = {
         {
           titre: "Quand reprendre le médicament ?",
           enonce:
-            "Un patient prend $100$ mg d'un médicament ; son organisme en élimine $30$ % par heure (modèle). La courbe donne la quantité restante, en dizaines de mg, au bout de $x$ heures. Le médecin prévoit une nouvelle prise quand il reste moins de $20$ mg : c'est la ligne en pointillés.\na) Lire au bout de combien de temps il faut reprendre le médicament.\nb) Vérifier en calculant la quantité restante au bout de $4$ h, puis de $5$ h.\nc) Pourquoi la courbe descend-elle de moins en moins vite ?",
+            "Un patient prend $100$ mg d'un médicament ; son organisme en élimine $30$ % par heure (modèle). La courbe donne la quantité restante, en dizaines de mg, au bout de $x$ heures. Le médecin prévoit une nouvelle prise quand il reste moins de $20$ mg : c'est la ligne en pointillés.\na) Lire au bout de combien de temps il faut reprendre le médicament.\nb) Calculer la quantité restante au bout de $4$ h.\nc) Calculer la quantité restante au bout de $5$ h.\nd) Ces deux calculs confirment-ils la lecture du a) ?\ne) Pourquoi la courbe descend-elle de moins en moins vite ?",
           figure: repere([-1, 7, -1, 11], [{ pts: [[0, 10], [0.5, 8.37], [1, 7], [1.5, 5.86], [2, 4.9], [2.5, 4.1], [3, 3.43], [3.5, 2.87], [4, 2.4], [4.5, 2.01], [5, 1.68], [5.5, 1.41], [6, 1.18]] }], [], 2, true),
           reponses: [
             { question: "a)", attendu: ["4,5", "4 h 30"], tolerance: 0.1 },
-            { question: "b) 4 h", attendu: "24,01", tolerance: 0.01 },
-            { question: "b) 5 h", attendu: "16,81", tolerance: 0.01 },
+            { question: "b)", attendu: "24,01", tolerance: 0.01 },
+            { question: "c)", attendu: "16,81", tolerance: 0.01 },
           ],
           correction:
-            "a) $20$ mg, ce sont $2$ dizaines. La courbe passe sous la ligne pour $x \\approx 4{,}5$ : au bout d'environ $4$ h $30$.\nb) $100 \\times 0{,}7^4 = 24{,}01$ mg, encore au-dessus ; $100 \\times 0{,}7^5 \\approx 16{,}81$ mg, en dessous. ✔️ Le seuil est franchi entre $4$ h et $5$ h.\nc) Chaque heure, l'organisme élimine $30$ % de ce qui RESTE : $30$ mg la première heure, puis $21$ mg, puis $14{,}7$ mg… de moins en moins.",
+            "a) $20$ mg, ce sont $2$ dizaines. La courbe passe sous la ligne pour $x \\approx 4{,}5$ : au bout d'environ $4$ h $30$.\nb) $100 \\times 0{,}7^4 = 24{,}01$ mg, encore au-dessus du seuil.\nc) $100 \\times 0{,}7^5 \\approx 16{,}81$ mg, en dessous du seuil.\nd) Oui ✔️ : le seuil est franchi entre $4$ h et $5$ h.\ne) Chaque heure, l'organisme élimine $30$ % de ce qui RESTE : $30$ mg la première heure, puis $21$ mg, puis $14{,}7$ mg… de moins en moins.",
           micros: ["expo_seuil_graphique"],
         },
       ],
@@ -305,15 +305,15 @@ export const exercicesExpoSeuilPremiere: FicheExercicesData = {
         {
           titre: "Dater avec le carbone 14",
           enonce:
-            "Le carbone 14 est radioactif ; sa demi-vie est d'environ $5\\,730$ ans. Un être vivant en contient une proportion constante ; à sa mort, il n'est plus renouvelé et se désintègre. Les archéologues s'en servent pour dater des os, du bois, des tissus.\na) Un os contient $25$ % du carbone 14 d'un os actuel. Estimer son âge.\nb) Même question pour un charbon de bois qui en contient $12{,}5$ %.\nc) Au bout de combien de demi-vies entières reste-t-il moins de $1$ % du carbone 14 ? Combien d'années cela fait-il ?\nd) Pourquoi cette méthode ne permet-elle pas de dater des os de dinosaures ?",
+            "Le carbone 14 est radioactif ; sa demi-vie est d'environ $5\\,730$ ans. Un être vivant en contient une proportion constante ; à sa mort, il n'est plus renouvelé et se désintègre. Les archéologues s'en servent pour dater des os, du bois, des tissus.\na) Un os contient $25$ % du carbone 14 d'un os actuel. Estimer son âge.\nb) Même question pour un charbon de bois qui en contient $12{,}5$ %.\nc) Au bout de combien de demi-vies entières reste-t-il moins de $1$ % du carbone 14 ?\nd) Combien d'années ces demi-vies représentent-elles ?\ne) Pourquoi cette méthode ne permet-elle pas de dater des os de dinosaures ?",
           reponses: [
             { question: "a)", attendu: "11 460" },
             { question: "b)", attendu: "17 190" },
-            { question: "c) demi-vies", attendu: "7" },
-            { question: "c) années", attendu: "40 110" },
+            { question: "c)", attendu: "7" },
+            { question: "d)", attendu: "40 110" },
           ],
           correction:
-            "a) $100$ %, puis $50$ %, puis $25$ % : deux demi-vies. Âge : environ $2 \\times 5\\,730 = 11\\,460$ ans.\nb) $12{,}5$ % : trois demi-vies, soit environ $3 \\times 5\\,730 = 17\\,190$ ans.\nc) Après $k$ demi-vies, il reste $\\dfrac{100}{2^k}$ %. Avec $2^6 = 64$ : $1{,}5625$ %, encore au-dessus de $1$ %. Avec $2^7 = 128$ : environ $0{,}78$ %. Il faut $7$ demi-vies, soit $7 \\times 5\\,730 = 40\\,110$ ans.\nd) Les dinosaures ont disparu il y a environ $66$ millions d'années : plus de $11\\,000$ demi-vies. Il ne reste pratiquement plus de carbone 14 à mesurer.\n⭐ Au-delà de quelques dizaines de milliers d'années, il faut d'autres méthodes de datation.",
+            "a) $100$ %, puis $50$ %, puis $25$ % : deux demi-vies. Âge : environ $2 \\times 5\\,730 = 11\\,460$ ans.\nb) $12{,}5$ % : trois demi-vies, soit environ $3 \\times 5\\,730 = 17\\,190$ ans.\nc) Après $k$ demi-vies, il reste $\\dfrac{100}{2^k}$ %. Avec $2^6 = 64$ : $1{,}5625$ %, encore au-dessus de $1$ %. Avec $2^7 = 128$ : environ $0{,}78$ %. Il faut $7$ demi-vies.\nd) $7 \\times 5\\,730 = 40\\,110$ ans.\ne) Les dinosaures ont disparu il y a environ $66$ millions d'années : plus de $11\\,000$ demi-vies. Il ne reste pratiquement plus de carbone 14 à mesurer.\n⭐ Au-delà de quelques dizaines de milliers d'années, il faut d'autres méthodes de datation.",
           schema: tableau(["demi-vies", "0", "1", "2", "3", "7"], ["carbone 14 (%)", 100, 50, 25, 12.5, 0.78]),
           micros: ["expo_demi_vie", "expo_seuil_calcul", "expo_seuil_tableau"],
         },
@@ -334,29 +334,30 @@ export const exercicesExpoSeuilPremiere: FicheExercicesData = {
         {
           titre: "La règle de 72",
           enonce:
-            "Les banquiers utilisent une « règle de $72$ » : un capital placé à $t$ % par an double en environ $\\dfrac{72}{t}$ années.\na) Un capital est placé à $4$ % par an. Au bout de combien d'années entières a-t-il doublé ? S'aider d'un tableau de valeurs de $1{,}04^n$.\nb) Même question à $6$ %, en testant $n = 11$ et $n = 12$.\nc) Comparer avec la règle de $72$.\nd) À $4$ %, au bout de combien d'années le capital est-il multiplié par $4$ ? Justifier sans calcul, puis vérifier.",
+            "Les banquiers utilisent une « règle de $72$ » : un capital placé à $t$ % par an double en environ $\\dfrac{72}{t}$ années.\na) Un capital est placé à $4$ % par an. Au bout de combien d'années entières a-t-il doublé ? S'aider d'un tableau de valeurs de $1{,}04^n$.\nb) Même question à $6$ %, en testant $n = 11$ et $n = 12$.\nc) Comparer avec la règle de $72$.\nd) À $4$ %, au bout de combien d'années le capital est-il multiplié par $4$ ?\ne) Justifier cette réponse sans calcul.\nf) Vérifier cette réponse à la calculatrice.",
           reponses: [
             { question: "a)", attendu: "18" },
             { question: "b)", attendu: "12" },
             { question: "d)", attendu: "36" },
           ],
           correction:
-            "a) $1{,}04^{17} \\approx 1{,}948$, sous $2$ ; $1{,}04^{18} \\approx 2{,}026$, au-dessus. Le capital a doublé au bout de $18$ ans.\nb) $1{,}06^{11} \\approx 1{,}898$ et $1{,}06^{12} \\approx 2{,}012$ : au bout de $12$ ans.\nc) La règle donne $\\dfrac{72}{4} = 18$ ans et $\\dfrac{72}{6} = 12$ ans : exactement nos résultats.\nd) Multiplier par $4$, c'est doubler deux fois : $2 \\times 18 = 36$ ans. En effet, $1{,}04^{36} = 1{,}04^{18} \\times 1{,}04^{18} \\approx 4{,}10$, alors que $1{,}04^{35} \\approx 3{,}95$.\n⚠️ La règle de $72$ est une approximation, pratique pour des taux de quelques pour cent.",
+            "a) $1{,}04^{17} \\approx 1{,}948$, sous $2$ ; $1{,}04^{18} \\approx 2{,}026$, au-dessus. Le capital a doublé au bout de $18$ ans.\nb) $1{,}06^{11} \\approx 1{,}898$ et $1{,}06^{12} \\approx 2{,}012$ : au bout de $12$ ans.\nc) La règle donne $\\dfrac{72}{4} = 18$ ans et $\\dfrac{72}{6} = 12$ ans : exactement nos résultats.\nd) Au bout de $36$ ans.\ne) Multiplier par $4$, c'est doubler deux fois : $2 \\times 18 = 36$ ans.\nf) $1{,}04^{36} = 1{,}04^{18} \\times 1{,}04^{18} \\approx 4{,}10$, alors que $1{,}04^{35} \\approx 3{,}95$.\n⚠️ La règle de $72$ est une approximation, pratique pour des taux de quelques pour cent.",
           schema: tableau(["années", "16", "17", "18"], ["1,04 puissance n", 1.873, 1.948, 2.026]),
           micros: ["expo_seuil_tableau", "expo_seuil_calcul", "expo_demi_vie"],
         },
         {
           titre: "Un glacier qui fond",
           enonce:
-            "Un glacier des Alpes couvre $10$ km² en 2025. On suppose (modèle) que sa surface diminue de $2$ % par an. La courbe donne sa surface, en km² ; l'abscisse compte les DÉCENNIES depuis 2025. La ligne en pointillés marque la moitié.\na) Exprimer la surface $s_n$ en l'année $2025 + n$.\nb) Lire au bout de combien de temps le glacier a perdu la moitié de sa surface.\nc) Trouver l'année en testant $n = 34$ et $n = 35$.\nd) Quelle surface peut-on prévoir en 2095, sans nouveau calcul de puissance ? Vérifier.",
+            "Un glacier des Alpes couvre $10$ km² en 2025. On suppose (modèle) que sa surface diminue de $2$ % par an. La courbe donne sa surface, en km² ; l'abscisse compte les DÉCENNIES depuis 2025. La ligne en pointillés marque la moitié.\na) Exprimer la surface $s_n$ en l'année $2025 + n$.\nb) Lire au bout de combien de temps le glacier a perdu la moitié de sa surface.\nc) Trouver l'année en testant $n = 34$ et $n = 35$.\nd) Quelle surface peut-on prévoir en 2095, sans nouveau calcul de puissance ?\ne) Vérifier ce résultat par le calcul.",
           figure: repere([-1, 5, -1, 11], [{ pts: [[0, 10], [0.5, 9.04], [1, 8.17], [1.5, 7.39], [2, 6.68], [2.5, 6.03], [3, 5.45], [3.5, 4.93], [4, 4.46]] }], [], 5, true),
           reponses: [
             { question: "a)", attendu: "10×0,98^n" },
             { question: "c)", attendu: "2060" },
             { question: "d)", attendu: "2,5", tolerance: 0.1 },
+            { question: "e)", attendu: "2,43", tolerance: 0.01 },
           ],
           correction:
-            "a) $s_n = 10 \\times 0{,}98^n$.\nb) La courbe passe sous la hauteur $5$ entre les abscisses $3$ et $3{,}5$ : entre $30$ et $35$ ans.\nc) $s_{34} \\approx 5{,}03$ km², encore au-dessus ; $s_{35} \\approx 4{,}93$ km², en dessous. C'est en $2025 + 35 = 2060$.\nd) 2095, c'est $70$ ans après 2025 : environ deux demi-vies de $35$ ans. Il resterait environ le quart : $2{,}5$ km².\n✔️ $s_{70} = 10 \\times 0{,}98^{70} \\approx 2{,}43$ km².\n⚠️ Dans le modèle, la surface ne s'annule jamais. En réalité, un glacier devenu trop petit peut disparaître : le modèle ne dit pas tout.",
+            "a) $s_n = 10 \\times 0{,}98^n$.\nb) La courbe passe sous la hauteur $5$ entre les abscisses $3$ et $3{,}5$ : entre $30$ et $35$ ans.\nc) $s_{34} \\approx 5{,}03$ km², encore au-dessus ; $s_{35} \\approx 4{,}93$ km², en dessous. C'est en $2025 + 35 = 2060$.\nd) 2095, c'est $70$ ans après 2025 : environ deux demi-vies de $35$ ans. Il resterait environ le quart : $2{,}5$ km².\ne) $s_{70} = 10 \\times 0{,}98^{70} \\approx 2{,}43$ km².\n⚠️ Dans le modèle, la surface ne s'annule jamais. En réalité, un glacier devenu trop petit peut disparaître : le modèle ne dit pas tout.",
           micros: ["expo_seuil_graphique", "expo_seuil_calcul", "expo_demi_vie"],
         },
       ],

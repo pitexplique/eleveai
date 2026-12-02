@@ -258,10 +258,10 @@ export const exercicesProportionnalite4e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Dans ce tableau, la série A et la série B donnent chacune un nombre pour chaque valeur de $x$.\na) La série A est-elle proportionnelle à $x$ ? Justifie.\nb) Même question pour la série B.",
+          enonce: "Dans ce tableau, la série A et la série B donnent chacune un nombre pour chaque valeur de $x$.\na) La série A est-elle proportionnelle à $x$ ?\nb) Justifie ta réponse au a).\nc) La série B est-elle proportionnelle à $x$ ?\nd) Justifie ta réponse au c).",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           figure: table(["x", "série A", "série B"], [
             ["3", "10,5", "7"],
@@ -269,7 +269,7 @@ export const exercicesProportionnalite4e: FicheExercicesData = {
             ["8", "28", "17"],
           ]),
           correction:
-            "Je divise chaque nombre de la série par la valeur de $x$ sur la même ligne. Proportionnel veut dire : le même quotient partout.\na) Série A : $10{,}5 \\div 3 = 3{,}5$ ; $17{,}5 \\div 5 = 3{,}5$ ; $28 \\div 8 = 3{,}5$. Les trois quotients sont égaux : la série A est proportionnelle à $x$, avec le coefficient $3{,}5$.\nb) Série B : $7 \\div 3 \\approx 2{,}33$ et $11 \\div 5 = 2{,}2$. Deux quotients différents suffisent : la série B n'est pas proportionnelle à $x$.\n⛔ Le piège : la série B est très RÉGULIÈRE (quand $x$ augmente de $2$, elle augmente de $4$), et pourtant elle n'est pas proportionnelle. Régulier ne veut pas dire proportionnel.\nRéponse : a) oui, coefficient $3{,}5$ ; b) non.",
+            "Je divise chaque nombre de la série par la valeur de $x$ sur la même ligne. Proportionnel veut dire : le même quotient partout.\na) Oui.\nb) Série A : $10{,}5 \\div 3 = 3{,}5$ ; $17{,}5 \\div 5 = 3{,}5$ ; $28 \\div 8 = 3{,}5$. Les trois quotients sont égaux : la série A est proportionnelle à $x$, avec le coefficient $3{,}5$.\nc) Non.\nd) Série B : $7 \\div 3 \\approx 2{,}33$ et $11 \\div 5 = 2{,}2$. Deux quotients différents suffisent : la série B n'est pas proportionnelle à $x$.\n⛔ Le piège : la série B est très RÉGULIÈRE (quand $x$ augmente de $2$, elle augmente de $4$), et pourtant elle n'est pas proportionnelle. Régulier ne veut pas dire proportionnel.\nRéponse : a) oui ; b) le même quotient partout, le coefficient $3{,}5$ ; c) non ; d) deux quotients différents.",
           schema: ecranSeulement(
             table(["x", "A ÷ x", "B ÷ x"], [
               ["3", "3,5", "2,33…"],
@@ -309,13 +309,14 @@ export const exercicesProportionnalite4e: FicheExercicesData = {
           micros: ["prop_table", "prop_coeff"],
         },
         {
-          enonce: "Un lot de $8$ piles coûte $9{,}60$ €. Le prix est proportionnel au nombre de piles.\na) Combien coûte une pile ?\nb) Combien coûtent $5$ piles ? Et $14$ piles ?",
+          enonce: "Un lot de $8$ piles coûte $9{,}60$ €. Le prix est proportionnel au nombre de piles.\na) Combien coûte une pile ?\nb) Combien coûtent $5$ piles ?\nc) Combien coûtent $14$ piles ?",
           reponses: [
             { question: "a)", attendu: "1,2" },
-            { question: "b)", attendu: "6 ; 16,8" },
+            { question: "b)", attendu: "6" },
+            { question: "c)", attendu: "16,8" },
           ],
           correction:
-            "Je reviens d'abord à l'unité : le prix d'UNE pile.\na) $9{,}60 \\div 8 = 1{,}2$. Une pile coûte $1{,}20$ €.\nb) $5 \\times 1{,}2 = 6$ et $14 \\times 1{,}2 = 16{,}8$.\n⭐ Contrôle : $14$ piles, c'est $8 + 5 + 1$ piles, et $9{,}60 + 6 + 1{,}20 = 16{,}80$.\n⛔ Le piège : chercher le prix de $5$ piles en enlevant $3$ € au prix du lot, « parce qu'il y a $3$ piles de moins ». Il faut passer par le prix d'une pile.\nRéponse : a) $1{,}20$ € ; b) $6$ € et $16{,}80$ €.",
+            "Je reviens d'abord à l'unité : le prix d'UNE pile.\na) $9{,}60 \\div 8 = 1{,}2$. Une pile coûte $1{,}20$ €.\nb) $5 \\times 1{,}2 = 6$. Cinq piles coûtent $6$ €.\nc) $14 \\times 1{,}2 = 16{,}8$. Quatorze piles coûtent $16{,}80$ €.\n⭐ Contrôle : $14$ piles, c'est $8 + 5 + 1$ piles, et $9{,}60 + 6 + 1{,}20 = 16{,}80$.\n⛔ Le piège : chercher le prix de $5$ piles en enlevant $3$ € au prix du lot, « parce qu'il y a $3$ piles de moins ». Il faut passer par le prix d'une pile.\nRéponse : a) $1{,}20$ € ; b) $6$ € ; c) $16{,}80$ €.",
           schema: ecranSeulement(
             table(["piles", "prix (€)"], [
               ["8", "9,60"],
@@ -397,13 +398,13 @@ export const exercicesProportionnalite4e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Un imprimeur fixe un prix proportionnel au nombre de flyers imprimés : $250$ flyers coûtent $35$ €.\na) Complète le tableau SANS calculer le coefficient, en additionnant ou en multipliant des colonnes.\nb) Calcule le coefficient, puis vérifie tes réponses.",
+          enonce: "Un imprimeur fixe un prix proportionnel au nombre de flyers imprimés : $250$ flyers coûtent $35$ €.\na) Complète le tableau SANS calculer le coefficient, en additionnant ou en multipliant des colonnes.\nb) Calcule le coefficient de proportionnalité.\nc) Vérifie tes réponses du a) avec ce coefficient.",
           reponses: [
             { question: "b)", attendu: "0,14" },
           ],
           figure: tableauCoef(["flyers", "prix (€)"], ["250", "500", "750", "1 250"], ["35", "…", "…", "…"], "?"),
           correction:
-            "a) $500$ flyers, c'est $2$ fois $250$ : $35 \\times 2 = 70$ €.\n$750 = 250 + 500$ : j'additionne les colonnes, $35 + 70 = 105$ €.\n$1\\,250 = 500 + 750$ : $70 + 105 = 175$ €.\nb) Le coefficient : $35 \\div 250 = 0{,}14$. Un flyer coûte $0{,}14$ €.\nVérification : $500 \\times 0{,}14 = 70$ ; $750 \\times 0{,}14 = 105$ ; $1\\,250 \\times 0{,}14 = 175$.\n⛔ Le piège : calculer le coefficient « à l'envers », $250 \\div 35 \\approx 7{,}14$. Le coefficient qui passe du haut au bas se calcule : bas divisé par haut.\nRéponse : $70$ €, $105$ € et $175$ € ; le coefficient est $0{,}14$.",
+            "a) $500$ flyers, c'est $2$ fois $250$ : $35 \\times 2 = 70$ €.\n$750 = 250 + 500$ : j'additionne les colonnes, $35 + 70 = 105$ €.\n$1\\,250 = 500 + 750$ : $70 + 105 = 175$ €.\nb) Le coefficient : $35 \\div 250 = 0{,}14$. Un flyer coûte $0{,}14$ €.\nc) Vérification : $500 \\times 0{,}14 = 70$ ; $750 \\times 0{,}14 = 105$ ; $1\\,250 \\times 0{,}14 = 175$.\n⛔ Le piège : calculer le coefficient « à l'envers », $250 \\div 35 \\approx 7{,}14$. Le coefficient qui passe du haut au bas se calcule : bas divisé par haut.\nRéponse : a) $70$ €, $105$ € et $175$ € ; b) le coefficient est $0{,}14$ ; c) on retrouve les trois prix du a).",
           schema: ecranSeulement(tableauCoef(["flyers", "prix (€)"], ["250", "500", "750", "1 250"], ["35", "!70", "!105", "!175"], "0,14")),
           micros: ["prop_table", "prop_coeff"],
         },
@@ -433,19 +434,19 @@ export const exercicesProportionnalite4e: FicheExercicesData = {
           micros: ["prop_probleme", "prop_coeff"],
         },
         {
-          enonce: "Pour louer un vélo, le tarif A coûte $3$ € l'heure. Le tarif B coûte $4$ € à la location, puis $2$ € l'heure. Le graphique donne le prix (en €) selon la durée (en heures) : la droite bleue pour A, la droite orange pour B.\na) Quel tarif est proportionnel à la durée ? Justifie avec le graphique.\nb) Pour quelle durée les deux tarifs coûtent-ils le même prix ? Quel est ce prix ?\nc) Pour une location de $6$ h, quel tarif choisir ?",
+          enonce: "Pour louer un vélo, le tarif A coûte $3$ € l'heure. Le tarif B coûte $4$ € à la location, puis $2$ € l'heure. Le graphique donne le prix (en €) selon la durée (en heures) : la droite bleue pour A, la droite orange pour B.\na) Quel tarif est proportionnel à la durée ?\nb) Justifie ta réponse au a) avec le graphique.\nc) Pour quelle durée les deux tarifs coûtent-ils le même prix ?\nd) Quel est alors ce prix commun ?\ne) Pour une location de $6$ h, quel tarif choisir ?",
           reponses: [
             { question: "a)", attendu: ["A", "tarif A", "le tarif A"] },
-            { question: "b) durée", attendu: "4" },
-            { question: "b) prix", attendu: "12" },
-            { question: "c)", attendu: ["B", "tarif B", "le tarif B"] },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: "12" },
+            { question: "e)", attendu: ["B", "tarif B", "le tarif B"] },
           ],
           figure: repere([-1, 7, -2, 13], [
             { pts: [[0, 0], [4.2, 12.6]] },
             { pts: [[0, 4], [4.5, 13]], couleur: ORANGE },
           ], [], undefined, true),
           correction:
-            "a) La droite bleue du tarif A passe par l'origine : le prix A est proportionnel à la durée, avec le coefficient $3$. La droite orange coupe l'axe vertical en $4$ : le prix B n'est pas proportionnel.\nb) Les droites se croisent au point $(4 ; 12)$. Je vérifie : tarif A, $4 \\times 3 = 12$ € ; tarif B, $4 + 4 \\times 2 = 12$ €. Pour $4$ h, les deux coûtent $12$ €.\nc) Tarif A : $6 \\times 3 = 18$ €. Tarif B : $4 + 6 \\times 2 = 16$ €. Je choisis le tarif B.\n⛔ Le piège : croire que le tarif proportionnel est toujours le moins cher. Il l'est pour une location courte ; après $4$ h, le tarif B gagne.\nRéponse : a) le tarif A ; b) $4$ h, pour $12$ € ; c) le tarif B, $16$ € au lieu de $18$ €.",
+            "a) Le tarif A.\nb) La droite bleue du tarif A passe par l'origine : le prix A est proportionnel à la durée, avec le coefficient $3$. La droite orange coupe l'axe vertical en $4$ : le prix B n'est pas proportionnel.\nc) Les droites se croisent au point $(4 ; 12)$ : la durée est $4$ h.\nd) Je vérifie : tarif A, $4 \\times 3 = 12$ € ; tarif B, $4 + 4 \\times 2 = 12$ €. Pour $4$ h, les deux coûtent $12$ €.\ne) Tarif A : $6 \\times 3 = 18$ €. Tarif B : $4 + 6 \\times 2 = 16$ €. Je choisis le tarif B.\n⛔ Le piège : croire que le tarif proportionnel est toujours le moins cher. Il l'est pour une location courte ; après $4$ h, le tarif B gagne.\nRéponse : a) le tarif A ; b) sa droite passe par l'origine ; c) $4$ h ; d) $12$ € ; e) le tarif B, $16$ € au lieu de $18$ €.",
           schema: ecranSeulement(repere([-1, 7, -2, 13], [
             { pts: [[0, 0], [4.2, 12.6]] },
             { pts: [[0, 4], [4.5, 13]], couleur: ORANGE },
@@ -525,13 +526,13 @@ export const exercicesProportionnalite4e: FicheExercicesData = {
         {
           titre: "La pâte à pain",
           enonce:
-            "Un boulanger prépare toujours sa pâte avec les mêmes proportions : pour $1\\,000$ g de farine, $650$ g d'eau, $18$ g de sel et $20$ g de levure (chiffres d'un modèle).\na) Il n'a que $455$ g d'eau. Quelle masse de farine doit-il prendre ? Et de sel, et de levure ?\nb) Quelle masse de pâte obtient-il avec $1\\,000$ g de farine ?\nc) Avec $5$ kg de farine, combien de pains de $350$ g peut-il façonner ?",
+            "Un boulanger prépare toujours sa pâte avec les mêmes proportions : pour $1\\,000$ g de farine, $650$ g d'eau, $18$ g de sel et $20$ g de levure (chiffres d'un modèle).\na) Il n'a que $455$ g d'eau. Quelle masse de farine doit-il prendre ?\nb) Avec ces $455$ g d'eau, quelle masse de sel doit-il prendre ?\nc) Avec ces $455$ g d'eau, quelle masse de levure doit-il prendre ?\nd) Quelle masse de pâte obtient-il avec $1\\,000$ g de farine ?\ne) Avec $5$ kg de farine, combien de pains de $350$ g peut-il façonner ?",
           reponses: [
-            { question: "farine", attendu: "700" },
-            { question: "sel", attendu: "12,6" },
-            { question: "levure", attendu: "14" },
-            { question: "b)", attendu: "1688" },
-            { question: "c)", attendu: "24" },
+            { question: "a)", attendu: "700" },
+            { question: "b)", attendu: "12,6" },
+            { question: "c)", attendu: "14" },
+            { question: "d)", attendu: "1688" },
+            { question: "e)", attendu: "24" },
           ],
           figure: table(["ingrédient", "pour 1 000 g", "avec 455 g d'eau"], [
             ["farine (g)", "1 000", "?"],
@@ -540,7 +541,7 @@ export const exercicesProportionnalite4e: FicheExercicesData = {
             ["levure (g)", "20", "?"],
           ]),
           correction:
-            "a) Le coefficient qui passe de la recette à sa pâte : $455 \\div 650 = 0{,}7$. Toutes les masses sont multipliées par $0{,}7$.\nFarine : $1\\,000 \\times 0{,}7 = 700$ g. Sel : $18 \\times 0{,}7 = 12{,}6$ g. Levure : $20 \\times 0{,}7 = 14$ g.\nb) J'additionne : $1\\,000 + 650 + 18 + 20 = 1\\,688$ g de pâte.\nc) $5$ kg, c'est $5\\,000$ g, donc $5$ fois la recette : $1\\,688 \\times 5 = 8\\,440$ g de pâte.\n$8\\,440 \\div 350 \\approx 24{,}1$. Il peut façonner $24$ pains entiers.\n⛔ Le piège du c) : oublier de convertir, et multiplier par $5$ en croyant avoir $5$ g de farine. Ou répondre $25$ pains : le $25$e n'aurait pas assez de pâte.\nRéponse : a) $700$ g de farine, $12{,}6$ g de sel, $14$ g de levure ; b) $1\\,688$ g ; c) $24$ pains.",
+            "a) Le coefficient qui passe de la recette à sa pâte : $455 \\div 650 = 0{,}7$. Toutes les masses sont multipliées par $0{,}7$.\nFarine : $1\\,000 \\times 0{,}7 = 700$ g.\nb) Sel : $18 \\times 0{,}7 = 12{,}6$ g.\nc) Levure : $20 \\times 0{,}7 = 14$ g.\nd) J'additionne : $1\\,000 + 650 + 18 + 20 = 1\\,688$ g de pâte.\ne) $5$ kg, c'est $5\\,000$ g, donc $5$ fois la recette : $1\\,688 \\times 5 = 8\\,440$ g de pâte.\n$8\\,440 \\div 350 \\approx 24{,}1$. Il peut façonner $24$ pains entiers.\n⛔ Le piège du e) : oublier de convertir, et multiplier par $5$ en croyant avoir $5$ g de farine. Ou répondre $25$ pains : le $25$e n'aurait pas assez de pâte.\nRéponse : a) $700$ g de farine ; b) $12{,}6$ g de sel ; c) $14$ g de levure ; d) $1\\,688$ g ; e) $24$ pains.",
           micros: ["prop_probleme", "prop_coeff", "prop_quatrieme"],
         },
         {
@@ -577,12 +578,12 @@ export const exercicesProportionnalite4e: FicheExercicesData = {
         {
           titre: "Les pompes du bassin",
           enonce:
-            "Pour vider un bassin, on utilise des pompes toutes identiques. Avec $1$ pompe, il faut $12$ h. Avec $2$ pompes, $6$ h. Avec $3$ pompes, $4$ h.\na) Combien de temps faut-il avec $4$ pompes ? Avec $6$ pompes ?\nb) La durée est-elle proportionnelle au nombre de pompes ? Justifie.\nc) Quel calcul donne toujours le même résultat, pour chaque colonne ?\nd) Combien de pompes faut-il pour vider le bassin en $1$ h $30$ min ?",
+            "Pour vider un bassin, on utilise des pompes toutes identiques. Avec $1$ pompe, il faut $12$ h. Avec $2$ pompes, $6$ h. Avec $3$ pompes, $4$ h.\na) Combien de temps faut-il avec $4$ pompes ?\nb) Combien de temps faut-il avec $6$ pompes ?\nc) La durée est-elle proportionnelle au nombre de pompes ?\nd) Justifie ta réponse au c).\ne) Quel calcul donne toujours le même résultat, pour chaque colonne ?\nf) Combien de pompes faut-il pour vider le bassin en $1$ h $30$ min ?",
           reponses: [
-            { question: "a) 4", attendu: "3" },
-            { question: "a) 6", attendu: "2" },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "d)", attendu: "8" },
+            { question: "a)", attendu: "3" },
+            { question: "b)", attendu: "2" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: "8" },
           ],
           figure: table(["pompes", "durée (h)"], [
             ["1", "12"],
@@ -592,7 +593,7 @@ export const exercicesProportionnalite4e: FicheExercicesData = {
             ["6", "?"],
           ]),
           correction:
-            "a) Deux fois plus de pompes vident deux fois plus vite. $4$ pompes, c'est $2$ fois $2$ pompes : $6 \\div 2 = 3$ h. $6$ pompes, c'est $2$ fois $3$ pompes : $4 \\div 2 = 2$ h.\nb) Non. Les quotients durée divisée par pompes valent $12$, $3$, $1{,}33…$ : ils ne sont pas égaux. Et quand le nombre de pompes augmente, la durée DIMINUE.\nc) Le PRODUIT pompes fois durée : $1 \\times 12 = 12$, $2 \\times 6 = 12$, $3 \\times 4 = 12$, $4 \\times 3 = 12$, $6 \\times 2 = 12$. Il faut toujours $12$ heures de travail d'une pompe.\nd) $1$ h $30$ min $= 1{,}5$ h. Je cherche le nombre de pompes qui, multiplié par $1{,}5$, donne $12$ : $12 \\div 1{,}5 = 8$ pompes.\n⛔ Le piège : utiliser un produit en croix, comme si la durée était proportionnelle au nombre de pompes. On trouverait « plus de pompes, plus de temps », ce qui n'a pas de sens.\nRéponse : a) $3$ h et $2$ h ; b) non ; c) le produit vaut toujours $12$ ; d) $8$ pompes.",
+            "a) Deux fois plus de pompes vident deux fois plus vite. $4$ pompes, c'est $2$ fois $2$ pompes : $6 \\div 2 = 3$ h.\nb) $6$ pompes, c'est $2$ fois $3$ pompes : $4 \\div 2 = 2$ h.\nc) Non.\nd) Les quotients durée divisée par pompes valent $12$, $3$, $1{,}33…$ : ils ne sont pas égaux. Et quand le nombre de pompes augmente, la durée DIMINUE.\ne) Le PRODUIT pompes fois durée : $1 \\times 12 = 12$, $2 \\times 6 = 12$, $3 \\times 4 = 12$, $4 \\times 3 = 12$, $6 \\times 2 = 12$. Il faut toujours $12$ heures de travail d'une pompe.\nf) $1$ h $30$ min $= 1{,}5$ h. Je cherche le nombre de pompes qui, multiplié par $1{,}5$, donne $12$ : $12 \\div 1{,}5 = 8$ pompes.\n⛔ Le piège : utiliser un produit en croix, comme si la durée était proportionnelle au nombre de pompes. On trouverait « plus de pompes, plus de temps », ce qui n'a pas de sens.\nRéponse : a) $3$ h ; b) $2$ h ; c) non ; d) les quotients ne sont pas égaux ; e) le produit vaut toujours $12$ ; f) $8$ pompes.",
           schema: repere([-1, 9, -1, 13], [{ pts: [[1, 12], [2, 6], [3, 4], [4, 3], [6, 2], [8, 1.5]], couleur: ORANGE }], [
             { x: 1, y: 12 },
             { x: 2, y: 6 },

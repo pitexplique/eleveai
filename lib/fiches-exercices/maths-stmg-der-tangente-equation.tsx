@@ -300,16 +300,17 @@ export const exercicesDerTangenteEquationStmg: FicheExercicesData = {
         {
           titre: "Le signal de l'enceinte",
           enonce:
-            "Une technicienne du son modélise un signal par $s(x) = x^3 - 3x^2 + 2$, où $x$ est le temps en millisecondes.\na) Donne l'expression de $s'(x)$.\nb) Calcule $s(1)$ et $s'(1)$. Donne les deux nombres dans cet ordre.\nc) Donne l'équation réduite de la tangente en 1.\nd) Le point M$(3\\,;-6)$ est-il sur cette tangente ? Réponds oui ou non.\ne) Donne l'équation de la tangente en 2.",
+            "Une technicienne du son modélise un signal par $s(x) = x^3 - 3x^2 + 2$, où $x$ est le temps en millisecondes.\na) Donne l'expression de $s'(x)$.\nb) Calcule $s(1)$.\nc) Calcule $s'(1)$.\nd) Donne l'équation réduite de la tangente en 1.\ne) Le point M$(3\\,;-6)$ est-il sur cette tangente ? Réponds oui ou non.\nf) Donne l'équation de la tangente en 2.",
           reponses: [
             { question: "a)", attendu: ["3x^2 - 6x", "s'(x) = 3x^2 - 6x"] },
-            { question: "b)", attendu: "0 ; -3", ordre: true },
-            { question: "c)", attendu: ["y = -3x + 3", "y = 3 - 3x"], exact: true },
-            { question: "d)", attendu: "oui" },
-            { question: "e)", attendu: "y = -2" },
+            { question: "b)", attendu: "0" },
+            { question: "c)", attendu: "-3" },
+            { question: "d)", attendu: ["y = -3x + 3", "y = 3 - 3x"], exact: true },
+            { question: "e)", attendu: "oui" },
+            { question: "f)", attendu: "y = -2" },
           ],
           correction:
-            "a) $s'(x) = 3x^2 - 6x$ : la constante 2 disparaît.\nb) $s(1) = 1 - 3 + 2 = 0$ et $s'(1) = 3 - 6 = -3$.\nc) $y = -3(x - 1) + 0 = -3x + 3$.\nd) $-3 \\times 3 + 3 = -6$ : oui.\ne) $s(2) = 8 - 12 + 2 = -2$ et $s'(2) = 12 - 12 = 0$. La tangente est horizontale : $y = -2$.\n⛔ Le piège au e) : écrire $y = 0$, en prenant le nombre dérivé pour l'image.\nRéponse : a) $3x^2 - 6x$ ; b) 0 ; $-3$ ; c) $y = -3x + 3$ ; d) oui ; e) $y = -2$.",
+            "a) $s'(x) = 3x^2 - 6x$ : la constante 2 disparaît.\nb) $s(1) = 1 - 3 + 2 = 0$.\nc) $s'(1) = 3 - 6 = -3$.\nd) $y = -3(x - 1) + 0 = -3x + 3$.\ne) $-3 \\times 3 + 3 = -6$ : oui.\nf) $s(2) = 8 - 12 + 2 = -2$ et $s'(2) = 12 - 12 = 0$. La tangente est horizontale : $y = -2$.\n⛔ Le piège au f) : écrire $y = 0$, en prenant le nombre dérivé pour l'image.\nRéponse : a) $3x^2 - 6x$ ; b) 0 ; c) $-3$ ; d) $y = -3x + 3$ ; e) oui ; f) $y = -2$.",
           micros: ["der_tg_equation_reduite", "der_tg_verifier_point"],
         },
       ],

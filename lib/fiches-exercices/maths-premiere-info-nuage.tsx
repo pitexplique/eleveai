@@ -228,9 +228,9 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
         {
           titre: "Le vent et l'éolienne",
           enonce:
-            "On a mesuré la puissance produite par une éolienne selon la vitesse du vent (modèle) : pour $10$, $20$, $30$, $40$ et $50$ km/h, elle produit $100$, $300$, $600$, $900$ et $1\\,100$ kW.\na) On gradue l'axe horizontal en dizaines de km/h, l'axe vertical en centaines de kW. Pourquoi ?\nb) Donner les coordonnées des cinq points, puis construire le nuage.\nc) Décrire la tendance.",
+            "On a mesuré la puissance produite par une éolienne selon la vitesse du vent (modèle) : pour $10$, $20$, $30$, $40$ et $50$ km/h, elle produit $100$, $300$, $600$, $900$ et $1\\,100$ kW.\na) On gradue l'axe horizontal en dizaines de km/h, l'axe vertical en centaines de kW. Pourquoi ?\nb) Donner les coordonnées des cinq points.\nc) Construire le nuage.\nd) Décrire la tendance.",
           correction:
-            "a) Sinon, il faudrait $50$ graduations sur un axe et $1\\,100$ sur l'autre : illisible. Avec ces unités, $x$ va de $1$ à $5$ et $y$ de $1$ à $11$.\nb) $(1 ; 1)$, $(2 ; 3)$, $(3 ; 6)$, $(4 ; 9)$, $(5 ; 11)$.\nc) Plus le vent est fort, plus l'éolienne produit : le nuage est croissant.\nMais les points ne sont pas tout à fait alignés : la puissance gagne $2$, puis $3$, $3$ et $2$ centaines de kW d'un point à l'autre.\n⭐ Une éolienne produit peu par vent faible : il faut un vent assez fort pour qu'elle soit utile.",
+            "a) Sinon, il faudrait $50$ graduations sur un axe et $1\\,100$ sur l'autre : illisible. Avec ces unités, $x$ va de $1$ à $5$ et $y$ de $1$ à $11$.\nb) $(1 ; 1)$, $(2 ; 3)$, $(3 ; 6)$, $(4 ; 9)$, $(5 ; 11)$.\nc) On place ces cinq points dans le repère.\nd) Plus le vent est fort, plus l'éolienne produit : le nuage est croissant.\nMais les points ne sont pas tout à fait alignés : la puissance gagne $2$, puis $3$, $3$ et $2$ centaines de kW d'un point à l'autre.\n⭐ Une éolienne produit peu par vent faible : il faut un vent assez fort pour qu'elle soit utile.",
           schema: ecranSeulement(
             repere([-1, 6, -1, 12], [], [
               { x: 1, y: 1 },
@@ -241,14 +241,14 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
             ], undefined, true),
           ),
           reponses: [
-            { question: "c)", attendu: ["croissante", "croissant"] },
+            { question: "d)", attendu: ["croissante", "croissant"] },
           ],
           micros: ["info_nuage_construire", "info_nuage_tendance"],
         },
         {
           titre: "La température de l'eau",
           enonce:
-            "Un plongeur mesure la température de l'eau d'un lac à différentes profondeurs. En abscisse, la profondeur en DIZAINES de mètres ; en ordonnée, la température en °C (modèle).\na) Décrire la tendance du nuage.\nb) Un point est isolé. Lequel ? Que dit-il ?\nc) Que penser de cette mesure ?",
+            "Un plongeur mesure la température de l'eau d'un lac à différentes profondeurs. En abscisse, la profondeur en DIZAINES de mètres ; en ordonnée, la température en °C (modèle).\na) Décrire la tendance du nuage.\nb) Un point est isolé. Lequel ?\nc) Que dit ce point isolé ?\nd) Que penser de cette mesure ?",
           figure: repere([-1, 7, -1, 14], [], [
             { x: 1, y: 13 },
             { x: 2, y: 12 },
@@ -258,7 +258,7 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
             { x: 6, y: 7 },
           ], undefined, true),
           correction:
-            "a) Plus on descend, plus l'eau est froide : le nuage est décroissant, presque aligné… sauf un point.\nb) Le point $P(4 ; 3)$ : à $40$ m de profondeur, l'eau serait à $3$ °C.\nc) Ses voisins donnent $10$ °C à $30$ m et $8$ °C à $50$ m : on attendrait environ $9$ °C à $40$ m.\nC'est très probablement une erreur de mesure (capteur, recopie), à vérifier avant d'utiliser les données.\n⚠️ On ne supprime pas un point isolé sans raison : on le signale, et on cherche pourquoi.",
+            "a) Plus on descend, plus l'eau est froide : le nuage est décroissant, presque aligné… sauf un point.\nb) Le point $P(4 ; 3)$.\nc) À $40$ m de profondeur, l'eau serait à $3$ °C.\nd) Ses voisins donnent $10$ °C à $30$ m et $8$ °C à $50$ m : on attendrait environ $9$ °C à $40$ m.\nC'est très probablement une erreur de mesure (capteur, recopie), à vérifier avant d'utiliser les données.\n⚠️ On ne supprime pas un point isolé sans raison : on le signale, et on cherche pourquoi.",
           reponses: [
             { question: "a)", attendu: ["décroissante", "décroissant"] },
             { question: "b)", attendu: ["(4 ; 3)", "P(4 ; 3)", "P"], ordre: true },
@@ -290,7 +290,7 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
         {
           titre: "Richesse et CO₂",
           enonce:
-            "Chaque point est un pays imaginaire : en abscisse, sa richesse par habitant, en DIZAINES de milliers de dollars ; en ordonnée, ses émissions de CO₂ par habitant, en tonnes par an (modèle).\na) Combien de pays émettent plus de $6$ tonnes par habitant ?\nb) Le pays le plus riche est-il le plus émetteur ?\nc) Comparer les pays d'abscisses $4$ et $5$. Que montre cet exemple ?\nd) Décrire la tendance.",
+            "Chaque point est un pays imaginaire : en abscisse, sa richesse par habitant, en DIZAINES de milliers de dollars ; en ordonnée, ses émissions de CO₂ par habitant, en tonnes par an (modèle).\na) Combien de pays émettent plus de $6$ tonnes par habitant ?\nb) Le pays le plus riche est-il le plus émetteur ?\nc) Comparer les pays d'abscisses $4$ et $5$.\nd) Que montre cet exemple sur la tendance d'un nuage ?\ne) Décrire la tendance.",
           figure: repere([-1, 7, -1, 13], [], [
             { x: 1, y: 2 },
             { x: 2, y: 4 },
@@ -300,18 +300,18 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
             { x: 6, y: 12 },
           ], undefined, true),
           correction:
-            "a) « Plus de $6$ » : les points d'ordonnées $9$, $8$ et $12$. Trois pays.\nb) Oui : le point le plus à droite, $(6 ; 12)$, est aussi le plus haut.\nc) Le pays d'abscisse $5$ est plus riche que celui d'abscisse $4$, mais il émet moins : $8$ tonnes contre $9$.\nUne tendance n'est pas une règle : elle vaut pour l'ensemble, pas pour chaque pays.\nd) Plus un pays est riche, plus il a tendance à émettre de CO₂ par habitant : le nuage est croissant.",
+            "a) « Plus de $6$ » : les points d'ordonnées $9$, $8$ et $12$. Trois pays.\nb) Oui : le point le plus à droite, $(6 ; 12)$, est aussi le plus haut.\nc) Le pays d'abscisse $5$ est plus riche que celui d'abscisse $4$, mais il émet moins : $8$ tonnes contre $9$.\nd) Une tendance n'est pas une règle : elle vaut pour l'ensemble, pas pour chaque pays.\ne) Plus un pays est riche, plus il a tendance à émettre de CO₂ par habitant : le nuage est croissant.",
           reponses: [
             { question: "a)", attendu: "3" },
             { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "d)", attendu: ["croissante", "croissant"] },
+            { question: "e)", attendu: ["croissante", "croissant"] },
           ],
           micros: ["info_nuage_lire", "info_nuage_tendance"],
         },
         {
           titre: "La croissance d'un arbre",
           enonce:
-            "Un forestier a mesuré des épicéas d'âges différents : en abscisse, l'âge en DIZAINES d'années ; en ordonnée, la hauteur en mètres (modèle).\na) De combien un épicéa grandit-il entre $10$ et $30$ ans ? entre $50$ et $80$ ans ?\nb) Décrire la tendance. Les points sont-ils alignés ?",
+            "Un forestier a mesuré des épicéas d'âges différents : en abscisse, l'âge en DIZAINES d'années ; en ordonnée, la hauteur en mètres (modèle).\na) De combien un épicéa grandit-il entre $10$ et $30$ ans ?\nb) De combien un épicéa grandit-il entre $50$ et $80$ ans ?\nc) Décrire la tendance.\nd) Les points sont-ils alignés ?",
           figure: repere([-1, 9, -1, 14], [], [
             { x: 1, y: 2 },
             { x: 2, y: 5 },
@@ -323,12 +323,12 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
             { x: 8, y: 13 },
           ], undefined, true),
           correction:
-            "a) De $10$ à $30$ ans : de $2$ à $8$ m, soit $6$ m. De $50$ à $80$ ans : de $11$ à $13$ m, soit $2$ m seulement, en plus de temps.\nb) Plus l'arbre est vieux, plus il est grand : le nuage est croissant.\nMais il n'est pas aligné : il monte vite au début, puis de moins en moins. Le nuage se courbe.\n⭐ « Croissant » ne veut pas dire « aligné » : un bon commentaire dit les deux choses.",
+            "a) De $10$ à $30$ ans : de $2$ à $8$ m, soit $6$ m.\nb) De $50$ à $80$ ans : de $11$ à $13$ m, soit $2$ m seulement, en plus de temps.\nc) Plus l'arbre est vieux, plus il est grand : le nuage est croissant.\nd) Non, il n'est pas aligné : il monte vite au début, puis de moins en moins. Le nuage se courbe.\n⭐ « Croissant » ne veut pas dire « aligné » : un bon commentaire dit les deux choses.",
           reponses: [
-            { question: "a) de 10 à 30 ans", attendu: "6 m" },
-            { question: "a) de 50 à 80 ans", attendu: "2 m" },
-            { question: "b) tendance", attendu: ["croissante", "croissant"] },
-            { question: "b) alignés ?", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "6 m" },
+            { question: "b)", attendu: "2 m" },
+            { question: "c)", attendu: ["croissante", "croissant"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           micros: ["info_nuage_tendance", "info_nuage_lire"],
         },
@@ -352,9 +352,9 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
         {
           titre: "La forêt et la densité des régions",
           enonce:
-            "Pour six régions imaginaires, on connaît la densité de population, en DIZAINES d'habitants par km², et la part du territoire couverte de forêt, en DIZAINES de % (modèle) : $(2 ; 6)$, $(3 ; 5)$, $(5 ; 4)$, $(6 ; 4)$, $(8 ; 3)$, $(10 ; 2)$.\na) Construire le nuage.\nb) Quelle est la région la plus boisée ? Donner sa densité et sa part de forêt.\nc) Décrire la tendance.\nd) Peut-on conclure que les habitants font disparaître la forêt ?",
+            "Pour six régions imaginaires, on connaît la densité de population, en DIZAINES d'habitants par km², et la part du territoire couverte de forêt, en DIZAINES de % (modèle) : $(2 ; 6)$, $(3 ; 5)$, $(5 ; 4)$, $(6 ; 4)$, $(8 ; 3)$, $(10 ; 2)$.\na) Construire le nuage.\nb) Quelle est la région la plus boisée ?\nc) Donner la densité et la part de forêt de cette région.\nd) Décrire la tendance.\ne) Peut-on conclure que les habitants font disparaître la forêt ?",
           correction:
-            "a) On place les six points, dans un grand repère (l'axe horizontal va jusqu'à $10$).\nb) Le point le plus haut, $(2 ; 6)$ : $20$ habitants par km², et $60$ % de forêt.\nc) Plus une région est densément peuplée, moins elle est boisée : le nuage est décroissant, presque aligné.\nd) Non, pas avec ce seul nuage. Les régions boisées sont peut-être des régions de montagne, où l'on s'installe moins.\n⛔ Un lien entre deux caractères n'est pas une cause.",
+            "a) On place les six points, dans un grand repère (l'axe horizontal va jusqu'à $10$).\nb) Le point le plus haut, $(2 ; 6)$.\nc) $20$ habitants par km², et $60$ % de forêt.\nd) Plus une région est densément peuplée, moins elle est boisée : le nuage est décroissant, presque aligné.\ne) Non, pas avec ce seul nuage. Les régions boisées sont peut-être des régions de montagne, où l'on s'installe moins.\n⛔ Un lien entre deux caractères n'est pas une cause.",
           schema: ecranSeulement(
             repere([-1, 11, -1, 7], [], [
               { x: 2, y: 6 },
@@ -367,8 +367,8 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "b)", attendu: ["(2 ; 6)"], ordre: true },
-            { question: "c)", attendu: ["décroissante", "décroissant"] },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["décroissante", "décroissant"] },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           micros: ["info_nuage_construire", "info_nuage_lire", "info_nuage_tendance"],
         },
@@ -410,13 +410,13 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
         {
           titre: "Le glacier qui recule",
           enonce:
-            "On a mesuré la longueur d'un glacier des Alpes tous les dix ans (modèle).\na) On prend pour abscisse $x$ le nombre de décennies écoulées depuis $1980$. Quelle est l'abscisse de $2010$ ?\nb) Construire le nuage.\nc) Décrire la tendance.\nd) De combien le glacier a-t-il reculé en tout ? en moyenne par décennie ?",
+            "On a mesuré la longueur d'un glacier des Alpes tous les dix ans (modèle).\na) On prend pour abscisse $x$ le nombre de décennies écoulées depuis $1980$. Quelle est l'abscisse de $2010$ ?\nb) Construire le nuage.\nc) Décrire la tendance.\nd) De combien le glacier a-t-il reculé en tout ?\ne) De combien le glacier a-t-il reculé en moyenne par décennie ?",
           figure: tableauProba(
             ["Année", "1980", "1990", "2000", "2010", "2020"],
             [["Longueur (km)", "12", "11", "10", "8", "7"]],
           ),
           correction:
-            "a) De $1980$ à $2010$, il s'est écoulé $3$ décennies : $x = 3$.\nb) Les points : $(0 ; 12)$, $(1 ; 11)$, $(2 ; 10)$, $(3 ; 8)$, $(4 ; 7)$.\nc) Le nuage est décroissant et presque aligné : le glacier raccourcit à chaque mesure.\nd) Recul total : $12 - 7 = 5$ km en $4$ décennies.\nEn moyenne : $5 \\div 4 = 1{,}25$ km par décennie.\n⭐ Choisir « le nombre de décennies » évite des abscisses à quatre chiffres : $0$ à $4$ au lieu de $1980$ à $2020$.",
+            "a) De $1980$ à $2010$, il s'est écoulé $3$ décennies : $x = 3$.\nb) Les points : $(0 ; 12)$, $(1 ; 11)$, $(2 ; 10)$, $(3 ; 8)$, $(4 ; 7)$.\nc) Le nuage est décroissant et presque aligné : le glacier raccourcit à chaque mesure.\nd) Recul total : $12 - 7 = 5$ km en $4$ décennies.\ne) En moyenne : $5 \\div 4 = 1{,}25$ km par décennie.\n⭐ Choisir « le nombre de décennies » évite des abscisses à quatre chiffres : $0$ à $4$ au lieu de $1980$ à $2020$.",
           schema: repere([-1, 5, -1, 13], [], [
             { x: 0, y: 12 },
             { x: 1, y: 11 },
@@ -427,8 +427,8 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "3" },
             { question: "c)", attendu: ["décroissante", "décroissant"] },
-            { question: "d) recul total", attendu: "5 km" },
-            { question: "d) par décennie", attendu: "1,25 km" },
+            { question: "d)", attendu: "5 km" },
+            { question: "e)", attendu: "1,25 km" },
           ],
           micros: ["info_nuage_construire", "info_nuage_lire", "info_nuage_tendance"],
         },
@@ -459,13 +459,13 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
         {
           titre: "Réviser, ça paie ?",
           enonce:
-            "Neuf élèves ont noté le temps passé à réviser un contrôle (en heures) et leur note (sur $10$).\na) Construire le nuage.\nb) Décrire la tendance.\nc) Un point est isolé. Lequel ? Quelle explication imaginer ?\nd) Tom dit : « Si je révise $8$ h, j'aurai $9$ sur $10$. » Qu'en penser ?",
+            "Neuf élèves ont noté le temps passé à réviser un contrôle (en heures) et leur note (sur $10$).\na) Construire le nuage.\nb) Décrire la tendance.\nc) Un point est isolé. Lequel ?\nd) Quelle explication imaginer pour ce point isolé ?\ne) Tom dit : « Si je révise $8$ h, j'aurai $9$ sur $10$. » Qu'en penser ?",
           figure: tableauProba(
             ["Heures", "1", "2", "2", "3", "4", "5", "6", "7", "8"],
             [["Note", "3", "4", "9", "4", "6", "7", "7", "8", "9"]],
           ),
           correction:
-            "a) Neuf points : $(1 ; 3)$, $(2 ; 4)$, $(2 ; 9)$, $(3 ; 4)$, $(4 ; 6)$, $(5 ; 7)$, $(6 ; 7)$, $(7 ; 8)$, $(8 ; 9)$.\nb) Plus on révise, meilleure est la note : le nuage est croissant, presque aligné.\nc) Le point $(2 ; 9)$ : $9$ sur $10$ avec seulement $2$ h de révision. Peut-être un élève qui avait déjà bien compris en classe.\nd) C'est une TENDANCE, pas une promesse : l'élève qui a révisé $8$ h a eu $9$, mais un autre pourrait avoir moins.\n⭐ Le nuage dit que réviser aide, en moyenne. Il ne prédit pas la note d'un élève précis.",
+            "a) Neuf points : $(1 ; 3)$, $(2 ; 4)$, $(2 ; 9)$, $(3 ; 4)$, $(4 ; 6)$, $(5 ; 7)$, $(6 ; 7)$, $(7 ; 8)$, $(8 ; 9)$.\nb) Plus on révise, meilleure est la note : le nuage est croissant, presque aligné.\nc) Le point $(2 ; 9)$ : $9$ sur $10$ avec seulement $2$ h de révision.\nd) Peut-être un élève qui avait déjà bien compris en classe.\ne) C'est une TENDANCE, pas une promesse : l'élève qui a révisé $8$ h a eu $9$, mais un autre pourrait avoir moins.\n⭐ Le nuage dit que réviser aide, en moyenne. Il ne prédit pas la note d'un élève précis.",
           schema: ecranSeulement(
             repere([-1, 9, -1, 11], [], [
               { x: 1, y: 3 },
@@ -488,9 +488,9 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
         {
           titre: "Les médecins des villes",
           enonce:
-            "Pour six villes d'un département (modèle) : $2\\,000$ habitants et $2$ médecins ; $4\\,000$ et $4$ ; $5\\,000$ et $3$ ; $8\\,000$ et $8$ ; $10\\,000$ et $10$ ; $12\\,000$ et $12$.\na) En prenant la population en milliers d'habitants, construire le nuage.\nb) Décrire la tendance. Combien de médecins pour $1\\,000$ habitants, à peu près ?\nc) Une ville est « sous-dotée ». Laquelle ? Justifier.",
+            "Pour six villes d'un département (modèle) : $2\\,000$ habitants et $2$ médecins ; $4\\,000$ et $4$ ; $5\\,000$ et $3$ ; $8\\,000$ et $8$ ; $10\\,000$ et $10$ ; $12\\,000$ et $12$.\na) En prenant la population en milliers d'habitants, construire le nuage.\nb) Décrire la tendance.\nc) Combien de médecins y a-t-il pour $1\\,000$ habitants, à peu près ?\nd) Une ville est « sous-dotée ». Laquelle ?\ne) Justifier la réponse.",
           correction:
-            "a) Les points : $(2 ; 2)$, $(4 ; 4)$, $(5 ; 3)$, $(8 ; 8)$, $(10 ; 10)$, $(12 ; 12)$, dans un grand repère.\nb) Plus une ville est peuplée, plus elle a de médecins : le nuage est croissant, et presque tous les points sont sur la droite $y = x$.\nCela fait environ $1$ médecin pour $1\\,000$ habitants.\nc) La ville de $5\\,000$ habitants : avec la tendance, elle devrait avoir environ $5$ médecins ; elle n'en a que $3$.\nSon point est nettement sous les autres.\n⭐ C'est ainsi qu'on repère un « désert médical » : un territoire en dessous de la tendance.",
+            "a) Les points : $(2 ; 2)$, $(4 ; 4)$, $(5 ; 3)$, $(8 ; 8)$, $(10 ; 10)$, $(12 ; 12)$, dans un grand repère.\nb) Plus une ville est peuplée, plus elle a de médecins : le nuage est croissant, et presque tous les points sont sur la droite $y = x$.\nc) Cela fait environ $1$ médecin pour $1\\,000$ habitants.\nd) La ville de $5\\,000$ habitants.\ne) Avec la tendance, elle devrait avoir environ $5$ médecins ; elle n'en a que $3$.\nSon point est nettement sous les autres.\n⭐ C'est ainsi qu'on repère un « désert médical » : un territoire en dessous de la tendance.",
           schema: ecranSeulement(
             repere([-1, 13, -1, 13], [], [
               { x: 2, y: 2 },
@@ -502,9 +502,9 @@ export const exercicesInfoNuagePremiere: FicheExercicesData = {
             ], undefined, true),
           ),
           reponses: [
-            { question: "b) tendance", attendu: ["croissante", "croissant"] },
-            { question: "b) médecins pour 1 000 hab.", attendu: "1" },
-            { question: "c)", attendu: ["5 000", "5000 habitants", "(5 ; 3)"], ordre: true },
+            { question: "b)", attendu: ["croissante", "croissant"] },
+            { question: "c)", attendu: "1" },
+            { question: "d)", attendu: ["5 000", "5000 habitants", "(5 ; 3)"], ordre: true },
           ],
           micros: ["info_nuage_construire", "info_nuage_lire", "info_nuage_tendance"],
         },

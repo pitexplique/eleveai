@@ -315,7 +315,7 @@ export const exercicesTrigonometriePremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "Voici la courbe de la fonction cosinus.\na) Lire $\\cos 0$ et $\\cos\\pi$ (on prendra $\\pi \\approx 3{,}14$).\nb) Sur $[0 ; 2\\pi]$, pour quelles valeurs de $x$ a-t-on $\\cos x = 0$ ?\nc) La courbe se répète. Au bout de combien ? Pourquoi ?",
+            "Voici la courbe de la fonction cosinus.\na) Lire $\\cos 0$ et $\\cos\\pi$ (on prendra $\\pi \\approx 3{,}14$).\nb) Sur $[0 ; 2\\pi]$, pour quelles valeurs de $x$ a-t-on $\\cos x = 0$ ?\nc) La courbe se répète. Au bout de combien ?\nd) Pourquoi la courbe se répète-t-elle ?",
           reponses: [
             { question: "a) cos 0", attendu: "1" },
             { question: "a) cos π", attendu: "-1" },
@@ -324,7 +324,7 @@ export const exercicesTrigonometriePremiere: FicheExercicesData = {
           ],
           figure: courbeCosinus(),
           correction:
-            "a) La courbe passe par $(0 ; 1)$ : $\\cos 0 = 1$. En $x \\approx 3{,}14$, elle est à son plus bas : $\\cos\\pi = -1$.\nb) La courbe coupe l'axe des abscisses deux fois sur $[0 ; 2\\pi]$ : vers $1{,}57$ et vers $4{,}71$.\nCe sont $\\dfrac{\\pi}{2}$ et $\\dfrac{3\\pi}{2}$. Sur le cercle, ce sont les points du haut et du bas, d'abscisse nulle.\nc) Le motif recommence au bout de $2\\pi \\approx 6{,}28$.\nC'est la périodicité : $x$ et $x + 2\\pi$ ont le même point image, donc le même cosinus.\n⭐ La courbe « déroule » le cercle : quand le point fait un tour, la courbe dessine une vague complète.",
+            "a) La courbe passe par $(0 ; 1)$ : $\\cos 0 = 1$. En $x \\approx 3{,}14$, elle est à son plus bas : $\\cos\\pi = -1$.\nb) La courbe coupe l'axe des abscisses deux fois sur $[0 ; 2\\pi]$ : vers $1{,}57$ et vers $4{,}71$.\nCe sont $\\dfrac{\\pi}{2}$ et $\\dfrac{3\\pi}{2}$. Sur le cercle, ce sont les points du haut et du bas, d'abscisse nulle.\nc) Le motif recommence au bout de $2\\pi \\approx 6{,}28$.\nd) C'est la périodicité : $x$ et $x + 2\\pi$ ont le même point image, donc le même cosinus.\n⭐ La courbe « déroule » le cercle : quand le point fait un tour, la courbe dessine une vague complète.",
           schema: cercle(
             [
               { angle: { n: 1, d: 2 }, couleur: BLEU },
@@ -372,9 +372,9 @@ export const exercicesTrigonometriePremiere: FicheExercicesData = {
         {
           titre: "Démontrer cos(π/3)",
           enonce:
-            "Démonstration (au programme). $M$ est le point image de $\\dfrac{\\pi}{3}$, $I$ le point $(1 ; 0)$ et $H$ le projeté de $M$ sur $(OI)$.\na) Montrer que le triangle $OIM$ est équilatéral.\nb) En déduire que $H$ est le milieu de $[OI]$, puis la valeur de $\\cos\\dfrac{\\pi}{3}$.\nc) En déduire $\\sin\\dfrac{\\pi}{3}$.",
+            "Démonstration (au programme). $M$ est le point image de $\\dfrac{\\pi}{3}$, $I$ le point $(1 ; 0)$ et $H$ le projeté de $M$ sur $(OI)$.\na) Montrer que le triangle $OIM$ est équilatéral.\nb) En déduire que $H$ est le milieu de $[OI]$.\nc) En déduire la valeur de $\\cos\\dfrac{\\pi}{3}$.\nd) En déduire $\\sin\\dfrac{\\pi}{3}$.",
           correction:
-            "a) $OI = OM = 1$ (deux rayons) : le triangle $OIM$ est isocèle en $O$.\nSon angle en $O$ vaut $\\dfrac{\\pi}{3}$, c'est-à-dire $60°$.\nLes deux autres angles sont égaux et font ensemble $180° - 60° = 120°$ : chacun vaut $60°$.\nTrois angles de $60°$ : le triangle est équilatéral.\nb) Dans un triangle équilatéral, la hauteur issue de $M$ est aussi une médiane : elle coupe $[OI]$ en son milieu.\nDonc $OH = \\dfrac{1}{2}$, et comme $\\cos\\dfrac{\\pi}{3}$ est l'abscisse de $M$, c'est-à-dire $OH$ : $\\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$.\nc) $\\sin^2\\dfrac{\\pi}{3} = 1 - \\left(\\dfrac{1}{2}\\right)^2 = \\dfrac{3}{4}$.\n$M$ est au-dessus de l'axe, donc $\\sin\\dfrac{\\pi}{3} > 0$ : $\\sin\\dfrac{\\pi}{3} = \\sqrt{\\dfrac{3}{4}} = \\dfrac{\\sqrt{3}}{2}$.\n⭐ Toute la table des valeurs remarquables sort de deux figures : le triangle équilatéral (ici) et le carré coupé en deux (exercice 15).",
+            "a) $OI = OM = 1$ (deux rayons) : le triangle $OIM$ est isocèle en $O$.\nSon angle en $O$ vaut $\\dfrac{\\pi}{3}$, c'est-à-dire $60°$.\nLes deux autres angles sont égaux et font ensemble $180° - 60° = 120°$ : chacun vaut $60°$.\nTrois angles de $60°$ : le triangle est équilatéral.\nb) Dans un triangle équilatéral, la hauteur issue de $M$ est aussi une médiane : elle coupe $[OI]$ en son milieu : $H$ est le milieu de $[OI]$.\nc) Donc $OH = \\dfrac{1}{2}$, et comme $\\cos\\dfrac{\\pi}{3}$ est l'abscisse de $M$, c'est-à-dire $OH$ : $\\cos\\dfrac{\\pi}{3} = \\dfrac{1}{2}$.\nd) $\\sin^2\\dfrac{\\pi}{3} = 1 - \\left(\\dfrac{1}{2}\\right)^2 = \\dfrac{3}{4}$.\n$M$ est au-dessus de l'axe, donc $\\sin\\dfrac{\\pi}{3} > 0$ : $\\sin\\dfrac{\\pi}{3} = \\sqrt{\\dfrac{3}{4}} = \\dfrac{\\sqrt{3}}{2}$.\n⭐ Toute la table des valeurs remarquables sort de deux figures : le triangle équilatéral (ici) et le carré coupé en deux (exercice 15).",
           schema: cercle([{ angle: { n: 1, d: 3 }, projections: true, arc: true, label: "M" }], { reperes: "quarts" }),
           micros: ["trig_valeurs", "trig_triangle_rectangle", "trig_cercle"],
         },
@@ -415,17 +415,17 @@ export const exercicesTrigonometriePremiere: FicheExercicesData = {
         {
           titre: "La marée",
           enonce:
-            "Dans un port de Bretagne, on modélise la hauteur d'eau (en mètres) par $h(t) = 5 + 3\\cos\\dfrac{\\pi t}{6}$, où $t$ est le temps en heures depuis la marée haute.\na) Calculer $h(0)$, $h(6)$ et $h(12)$. Interpréter.\nb) Montrer que $h(t + 12) = h(t)$. Que signifie ce résultat ?\nc) Calculer $h(2)$ et $h(8)$.\nd) Quelle est la hauteur d'eau au bout de $30$ heures ?",
+            "Dans un port de Bretagne, on modélise la hauteur d'eau (en mètres) par $h(t) = 5 + 3\\cos\\dfrac{\\pi t}{6}$, où $t$ est le temps en heures depuis la marée haute.\na) Calculer $h(0)$, $h(6)$ et $h(12)$.\nb) Interpréter ces trois valeurs.\nc) Montrer que $h(t + 12) = h(t)$.\nd) Que signifie ce résultat ?\ne) Calculer $h(2)$ et $h(8)$.\nf) Quelle est la hauteur d'eau au bout de $30$ heures ?",
           reponses: [
             { question: "a) h(0)", attendu: "8" },
             { question: "a) h(6)", attendu: "2" },
             { question: "a) h(12)", attendu: "8" },
-            { question: "c) h(2)", attendu: "6,5" },
-            { question: "c) h(8)", attendu: "3,5" },
-            { question: "d)", attendu: "2" },
+            { question: "e) h(2)", attendu: "6,5" },
+            { question: "e) h(8)", attendu: "3,5" },
+            { question: "f)", attendu: "2" },
           ],
           correction:
-            "a) $h(0) = 5 + 3\\cos 0 = 5 + 3 = 8$ m : c'est la marée haute.\n$h(6) = 5 + 3\\cos\\pi = 5 - 3 = 2$ m : la marée basse, six heures plus tard.\n$h(12) = 5 + 3\\cos(2\\pi) = 8$ m : de nouveau la marée haute.\nb) $h(t + 12) = 5 + 3\\cos\\dfrac{\\pi(t + 12)}{6} = 5 + 3\\cos\\left(\\dfrac{\\pi t}{6} + 2\\pi\\right)$.\nAjouter $2\\pi$ ne change pas le cosinus : $h(t + 12) = 5 + 3\\cos\\dfrac{\\pi t}{6} = h(t)$.\nLa hauteur d'eau se répète toutes les $12$ heures : $h$ est périodique de période $12$.\nc) $h(2) = 5 + 3\\cos\\dfrac{\\pi}{3} = 5 + 3 \\times \\dfrac{1}{2} = 6{,}5$ m.\n$h(8) = 5 + 3\\cos\\dfrac{4\\pi}{3}$. Or $\\dfrac{4\\pi}{3} = \\pi + \\dfrac{\\pi}{3}$, donc $\\cos\\dfrac{4\\pi}{3} = -\\dfrac{1}{2}$ et $h(8) = 5 - 1{,}5 = 3{,}5$ m.\nd) $h(30) = 5 + 3\\cos(5\\pi)$. $5\\pi = \\pi + 2 \\times 2\\pi$ : $\\cos(5\\pi) = \\cos\\pi = -1$.\n$h(30) = 2$ m : c'est une marée basse.\n⚠️ Un modèle simplifié : la vraie période d'une marée est d'environ $12$ h $25$ min.",
+            "a) $h(0) = 5 + 3\\cos 0 = 5 + 3 = 8$ m ; $h(6) = 5 + 3\\cos\\pi = 5 - 3 = 2$ m ; $h(12) = 5 + 3\\cos(2\\pi) = 8$ m.\nb) $h(0)$ : c'est la marée haute. $h(6)$ : la marée basse, six heures plus tard. $h(12)$ : de nouveau la marée haute.\nc) $h(t + 12) = 5 + 3\\cos\\dfrac{\\pi(t + 12)}{6} = 5 + 3\\cos\\left(\\dfrac{\\pi t}{6} + 2\\pi\\right)$.\nAjouter $2\\pi$ ne change pas le cosinus : $h(t + 12) = 5 + 3\\cos\\dfrac{\\pi t}{6} = h(t)$.\nd) La hauteur d'eau se répète toutes les $12$ heures : $h$ est périodique de période $12$.\ne) $h(2) = 5 + 3\\cos\\dfrac{\\pi}{3} = 5 + 3 \\times \\dfrac{1}{2} = 6{,}5$ m.\n$h(8) = 5 + 3\\cos\\dfrac{4\\pi}{3}$. Or $\\dfrac{4\\pi}{3} = \\pi + \\dfrac{\\pi}{3}$, donc $\\cos\\dfrac{4\\pi}{3} = -\\dfrac{1}{2}$ et $h(8) = 5 - 1{,}5 = 3{,}5$ m.\nf) $h(30) = 5 + 3\\cos(5\\pi)$. $5\\pi = \\pi + 2 \\times 2\\pi$ : $\\cos(5\\pi) = \\cos\\pi = -1$.\n$h(30) = 2$ m : c'est une marée basse.\n⚠️ Un modèle simplifié : la vraie période d'une marée est d'environ $12$ h $25$ min.",
           schema: cercle(
             [
               { angle: { n: 1, d: 3 }, projections: true, couleur: BLEU },

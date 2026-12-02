@@ -309,16 +309,16 @@ export const exercicesFractionCalcul5e: FicheExercicesData = {
         {
           titre: "La récolte de letchis",
           enonce:
-            "Un producteur de Saint-Benoît récolte $240$ kg de letchis. Il en vend les $\\dfrac{5}{8}$ au marché forain, puis il donne $\\dfrac{1}{3}$ DE CE QUI RESTE à sa famille.\na) Quelle masse de letchis vend-il au marché ?\nb) Quelle masse lui reste-t-il après le marché ?\nc) Quelle masse donne-t-il à sa famille ?\nd) Quelle masse garde-t-il ? Quelle fraction de la récolte cela représente-t-il ?",
+            "Un producteur de Saint-Benoît récolte $240$ kg de letchis. Il en vend les $\\dfrac{5}{8}$ au marché forain, puis il donne $\\dfrac{1}{3}$ DE CE QUI RESTE à sa famille.\na) Quelle masse de letchis vend-il au marché ?\nb) Quelle masse lui reste-t-il après le marché ?\nc) Quelle masse donne-t-il à sa famille ?\nd) Quelle masse garde-t-il ?\ne) Quelle fraction de la récolte garde-t-il ?",
           reponses: [
             { question: "a)", attendu: "150" },
             { question: "b)", attendu: "90" },
             { question: "c)", attendu: "30" },
-            { question: "d) masse", attendu: "60" },
-            { question: "d) frac.", attendu: "1/4" },
+            { question: "d)", attendu: "60" },
+            { question: "e)", attendu: "1/4" },
           ],
           correction:
-            "a) $\\dfrac{5}{8}$ de $240$ : un huitième vaut $240 \\div 8 = 30$ kg, donc cinq huitièmes valent $30 \\times 5 = 150$ kg. Il vend $150$ kg.\nb) $240 - 150 = 90$. Il lui reste $90$ kg.\nc) Il donne $\\dfrac{1}{3}$ de CES $90$ kg : $90 \\div 3 = 30$ kg.\nd) $90 - 30 = 60$. Il garde $60$ kg. Sur $240$ kg, cela fait $\\dfrac{60}{240}$, que je simplifie par $60$ : $\\dfrac{60}{240} = \\dfrac{1}{4}$. Il garde un quart de sa récolte.\n⛔ Le piège du c) : calculer $\\dfrac{1}{3}$ de $240$ (soit $80$ kg). L'énoncé dit « de ce qui reste » : la fraction se prend sur $90$ kg, pas sur la récolte entière.",
+            "a) $\\dfrac{5}{8}$ de $240$ : un huitième vaut $240 \\div 8 = 30$ kg, donc cinq huitièmes valent $30 \\times 5 = 150$ kg. Il vend $150$ kg.\nb) $240 - 150 = 90$. Il lui reste $90$ kg.\nc) Il donne $\\dfrac{1}{3}$ de CES $90$ kg : $90 \\div 3 = 30$ kg.\nd) $90 - 30 = 60$. Il garde $60$ kg.\ne) Sur $240$ kg, cela fait $\\dfrac{60}{240}$, que je simplifie par $60$ : $\\dfrac{60}{240} = \\dfrac{1}{4}$. Il garde un quart de sa récolte.\n⛔ Le piège du c) : calculer $\\dfrac{1}{3}$ de $240$ (soit $80$ kg). L'énoncé dit « de ce qui reste » : la fraction se prend sur $90$ kg, pas sur la récolte entière.",
           micros: ["fraction_quantite", "fraction_calcul_defi"],
         },
         {

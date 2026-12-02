@@ -89,14 +89,14 @@ export const exercicesSignesSeconde: FicheExercicesData = {
           micros: ["signes_premier_degre", "signes_resoudre_inequation"],
         },
         {
-          enonce: "Soit $h(x) = (x - 5)(x + 1)$.\na) Pour quelles valeurs chaque facteur s'annule-t-il ?\nb) Dans quel ordre les écrire en haut du tableau ? Combien y a-t-il de colonnes de signes ?\nc) Dresser le tableau de signes de $h$.",
+          enonce: "Soit $h(x) = (x - 5)(x + 1)$.\na) Pour quelles valeurs chaque facteur s'annule-t-il ?\nb) Dans quel ordre écrire ces valeurs en haut du tableau ?\nc) Combien y a-t-il de colonnes de signes ?\nd) Dresser le tableau de signes de $h$.",
           reponses: [
             { question: "a)", attendu: "5 ; -1" },
-            { question: "b) ordre", attendu: "-1 ; 5", ordre: true },
-            { question: "b) colonnes", attendu: "3" },
+            { question: "b)", attendu: "-1 ; 5", ordre: true },
+            { question: "c)", attendu: "3" },
           ],
           correction:
-            "a) $x - 5 = 0$ pour $x = 5$ ; $x + 1 = 0$ pour $x = -1$.\nb) Dans l'ordre CROISSANT : $-\\infty$, $-1$, $5$, $+\\infty$. Deux valeurs découpent TROIS colonnes.\nc) $x - 5$ : $-$, $-$, $+$ (il s'annule en $5$). $x + 1$ : $-$, $+$, $+$ (il s'annule en $-1$).\nOn applique la règle des signes, colonne par colonne : $h(x)$ est $+$, puis $-$, puis $+$, avec un $0$ sous $-1$ et sous $5$.\n⛔ Le piège au b) : écrire $5$ avant $-1$, dans l'ordre où on les a trouvées.",
+            "a) $x - 5 = 0$ pour $x = 5$ ; $x + 1 = 0$ pour $x = -1$.\nb) Dans l'ordre CROISSANT : $-\\infty$, $-1$, $5$, $+\\infty$.\nc) Deux valeurs découpent TROIS colonnes.\nd) $x - 5$ : $-$, $-$, $+$ (il s'annule en $5$). $x + 1$ : $-$, $+$, $+$ (il s'annule en $-1$).\nOn applique la règle des signes, colonne par colonne : $h(x)$ est $+$, puis $-$, puis $+$, avec un $0$ sous $-1$ et sous $5$.\n⛔ Le piège au b) : écrire $5$ avant $-1$, dans l'ordre où on les a trouvées.",
           schema: tableauSignes(["−∞", "−1", "5", "+∞"], [
             ["$x - 5$", ["-", "-", "+"], ["", "0"]],
             ["$x + 1$", ["-", "+", "+"], ["0", ""]],
@@ -116,12 +116,13 @@ export const exercicesSignesSeconde: FicheExercicesData = {
           micros: ["signes_produit", "signes_premier_degre"],
         },
         {
-          enonce: "Soit $g(x) = \\dfrac{2x - 1}{x + 4}$.\na) Quelle est la valeur interdite ?\nb) Dresser le tableau de signes de $g$. Où va la double barre ?",
+          enonce: "Soit $g(x) = \\dfrac{2x - 1}{x + 4}$.\na) Quelle est la valeur interdite ?\nb) Dresser le tableau de signes de $g$.\nc) Sous quelle valeur de $x$ place-t-on la double barre ?",
           reponses: [
             { question: "a)", attendu: "-4" },
+            { question: "c)", attendu: "-4" },
           ],
           correction:
-            "a) On annule le DÉNOMINATEUR : $x + 4 = 0$ pour $x = -4$. La valeur interdite est $-4$.\nb) Le numérateur s'annule en $\\dfrac{1}{2}$. En haut : $-\\infty$, $-4$, $\\dfrac{1}{2}$, $+\\infty$.\n$2x - 1$ : $-$, $-$, $+$. $x + 4$ : $-$, $+$, $+$.\nUn quotient suit la même règle des signes qu'un produit : $+$, $-$, $+$.\nSous $-4$, une DOUBLE BARRE : $g$ n'y existe pas. Sous $\\dfrac{1}{2}$, un $0$.\n⛔ Le piège : mettre un $0$ sous $-4$. On ne divise jamais par zéro : la valeur interdite n'a pas d'image.",
+            "a) On annule le DÉNOMINATEUR : $x + 4 = 0$ pour $x = -4$. La valeur interdite est $-4$.\nb) Le numérateur s'annule en $\\dfrac{1}{2}$. En haut : $-\\infty$, $-4$, $\\dfrac{1}{2}$, $+\\infty$.\n$2x - 1$ : $-$, $-$, $+$. $x + 4$ : $-$, $+$, $+$.\nUn quotient suit la même règle des signes qu'un produit : $+$, $-$, $+$. Sous $\\dfrac{1}{2}$, un $0$.\nc) Sous $-4$, une DOUBLE BARRE : $g$ n'y existe pas.\n⛔ Le piège : mettre un $0$ sous $-4$. On ne divise jamais par zéro : la valeur interdite n'a pas d'image.",
           schema: tableauSignes(["−∞", "−4", "$\\dfrac{1}{2}$", "+∞"], [
             ["$2x - 1$", ["-", "-", "+"], ["", "0"]],
             ["$x + 4$", ["-", "+", "+"], ["0", ""]],

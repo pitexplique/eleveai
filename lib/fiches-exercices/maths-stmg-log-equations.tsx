@@ -298,7 +298,7 @@ export const exercicesLogEquationsStmg: FicheExercicesData = {
         {
           titre: "Le tournoi d'e-sport",
           enonce:
-            "Une organisatrice prépare un tournoi d'e-sport à élimination directe (modèle) : à chaque tour, la moitié des joueurs est éliminée. Avec $n$ tours, on peut accueillir $2^n$ joueurs.\na) Combien faut-il de tours pour 64 joueurs ? Résous $2^n = 64$.\nb) Combien faut-il de tours au minimum pour accueillir 500 joueurs ? Trouve le plus petit entier $n$ tel que $2^n \\geqslant 500$.\nc) Après $k$ tours, il reste la proportion $0{,}5^k$ des joueurs. Trouve le plus petit entier $k$ tel que $0{,}5^k < 0{,}01$.\nd) Pour la phase de poules, elle veut $x$ poules de $x$ joueurs, soit $x^2 = 529$. Résous cette équation, avec $x > 0$.",
+            "Une organisatrice prépare un tournoi d'e-sport à élimination directe (modèle) : à chaque tour, la moitié des joueurs est éliminée. Avec $n$ tours, on peut accueillir $2^n$ joueurs.\na) Résous $2^n = 64$ pour trouver combien il faut de tours pour 64 joueurs.\nb) Trouve le plus petit entier $n$ tel que $2^n \\geqslant 500$ : c'est le nombre minimal de tours pour accueillir 500 joueurs.\nc) Après $k$ tours, il reste la proportion $0{,}5^k$ des joueurs. Trouve le plus petit entier $k$ tel que $0{,}5^k < 0{,}01$.\nd) Pour la phase de poules, elle veut $x$ poules de $x$ joueurs, soit $x^2 = 529$. Résous cette équation, avec $x > 0$.",
           figure: grille(["x", "0,01", "0,5", "2", "500"], [["log(x)", "−2", "−0,3010", "0,3010", "2,6990"]]),
           reponses: [
             { question: "a)", attendu: "6" },

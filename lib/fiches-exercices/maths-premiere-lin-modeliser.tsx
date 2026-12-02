@@ -194,14 +194,14 @@ export const exercicesLinModeliserPremiere: FicheExercicesData = {
         {
           titre: "Le covoiturage",
           enonce:
-            "Une application de covoiturage compte $2\\,400$ inscrits dans une ville et en gagne $180$ par mois (chiffres d'un modèle).\na) Justifier qu'une suite arithmétique convient. Donner son premier terme et sa raison.\nb) Combien d'inscrits un an plus tard ?\nc) Rédiger la réponse par une phrase.",
+            "Une application de covoiturage compte $2\\,400$ inscrits dans une ville et en gagne $180$ par mois (chiffres d'un modèle).\na) Justifier qu'une suite arithmétique convient.\nb) Donner le premier terme et la raison de cette suite.\nc) Combien d'inscrits un an plus tard ?\nd) Rédiger la réponse par une phrase.",
           reponses: [
-            { question: "a) premier terme", attendu: "2400" },
-            { question: "a) raison", attendu: "180" },
-            { question: "b)", attendu: "4560" },
+            { question: "b) premier terme", attendu: "2400" },
+            { question: "b) raison", attendu: "180" },
+            { question: "c)", attendu: "4560" },
           ],
           correction:
-            "a) Les inscrits se comptent chaque mois, et on en ajoute toujours $180$ : une suite arithmétique, $u_n = 2\\,400 + 180n$, avec $n$ le nombre de mois, $u_0 = 2\\,400$ et $r = 180$.\nb) Un an, c'est $n = 12$ : $u_{12} = 2\\,400 + 180 \\times 12 = 4\\,560$.\nc) « Un an plus tard, l'application compterait $4\\,560$ inscrits dans cette ville. »\nSur le dessin (en milliers d'inscrits, un point tous les deux mois), les points montent régulièrement.\n⚠️ Le conditionnel « compterait » rappelle que c'est une prévision du modèle.",
+            "a) Les inscrits se comptent chaque mois, et on en ajoute toujours $180$ : une suite arithmétique, $u_n = 2\\,400 + 180n$, avec $n$ le nombre de mois.\nb) $u_0 = 2\\,400$ et $r = 180$.\nc) Un an, c'est $n = 12$ : $u_{12} = 2\\,400 + 180 \\times 12 = 4\\,560$.\nd) « Un an plus tard, l'application compterait $4\\,560$ inscrits dans cette ville. »\nSur le dessin (en milliers d'inscrits, un point tous les deux mois), les points montent régulièrement.\n⚠️ Le conditionnel « compterait » rappelle que c'est une prévision du modèle.",
           schema: repere([-1, 13, -1, 5], [], [
             { x: 0, y: 2.4, label: "" },
             { x: 2, y: 2.76, label: "" },
@@ -216,22 +216,22 @@ export const exercicesLinModeliserPremiere: FicheExercicesData = {
         {
           titre: "Le remplissage d'un bassin",
           enonce:
-            "Un bassin de jardin contient $4$ m³ d'eau. On le remplit avec un débit constant de $1{,}5$ m³ par heure.\na) Suite ou fonction ? Justifier, puis écrire le modèle.\nb) Quel volume au bout de $6$ heures ?\nc) Le bassin contient au plus $13$ m³. Rédiger une phrase qui dit quand il est plein.",
+            "Un bassin de jardin contient $4$ m³ d'eau. On le remplit avec un débit constant de $1{,}5$ m³ par heure.\na) Suite ou fonction ?\nb) Justifier ce choix.\nc) Écrire le modèle.\nd) Quel volume au bout de $6$ heures ?\ne) Le bassin contient au plus $13$ m³. Rédiger une phrase qui dit quand il est plein.",
           reponses: [
-            { question: "a) suite ou fonction", attendu: ["fonction", "continu"] },
-            { question: "a) modèle", attendu: "V(t) = 1,5t + 4" },
-            { question: "b)", attendu: "13" },
-            { question: "c) heures", attendu: "6" },
+            { question: "a)", attendu: ["fonction", "continu"] },
+            { question: "c)", attendu: "V(t) = 1,5t + 4" },
+            { question: "d)", attendu: "13" },
+            { question: "e) heures", attendu: "6" },
           ],
           correction:
-            "a) Le volume change à chaque instant : une fonction du temps. $V(t) = 1{,}5t + 4$, avec $t$ en heures et $V$ en m³.\nb) $V(6) = 1{,}5 \\times 6 + 4 = 13$ m³.\nc) « Le bassin est plein au bout de $6$ heures de remplissage. »\nSur le dessin, la droite est tracée d'un trait continu, jusqu'à l'horizontale du bassin plein : le volume existe à tout instant, pas seulement toutes les heures.\n⭐ Continu : une droite. Discret : des points.",
+            "a) Une fonction du temps.\nb) Le volume change à chaque instant.\nc) $V(t) = 1{,}5t + 4$, avec $t$ en heures et $V$ en m³.\nd) $V(6) = 1{,}5 \\times 6 + 4 = 13$ m³.\ne) « Le bassin est plein au bout de $6$ heures de remplissage. »\nSur le dessin, la droite est tracée d'un trait continu, jusqu'à l'horizontale du bassin plein : le volume existe à tout instant, pas seulement toutes les heures.\n⭐ Continu : une droite. Discret : des points.",
           schema: repere([-1, 8, -1, 15], [{ q: [0, 1.5, 4] }], [{ x: 6, y: 13, label: "" }], 13, true),
           micros: ["lin_modele_choisir", "lin_modele_conclure", "lin_modele_reconnaitre"],
         },
         {
           titre: "Une piste cyclable",
           enonce:
-            "Le diagramme donne le nombre moyen de cyclistes par jour sur une piste cyclable (chiffres d'un modèle).\na) La croissance est-elle linéaire ?\nb) Proposer un modèle, avec $n$ le nombre d'années après 2019.\nc) Si la tendance se poursuit, combien de cyclistes par jour en 2026 ? Conclure par une phrase.",
+            "Le diagramme donne le nombre moyen de cyclistes par jour sur une piste cyclable (chiffres d'un modèle).\na) La croissance est-elle linéaire ?\nb) Proposer un modèle, avec $n$ le nombre d'années après 2019.\nc) Si la tendance se poursuit, combien de cyclistes par jour en 2026 ?\nd) Conclure par une phrase.",
           figure: diagramme("barres", [
             { label: "2019", value: 1200 },
             { label: "2020", value: 1500 },
@@ -244,35 +244,36 @@ export const exercicesLinModeliserPremiere: FicheExercicesData = {
             { question: "c)", attendu: "3300" },
           ],
           correction:
-            "a) $1\\,500 - 1\\,200 = 300$, $1\\,800 - 1\\,500 = 300$, $2\\,100 - 1\\,800 = 300$ : on ajoute toujours $300$. Oui, la croissance est linéaire.\nb) Une mesure par an : une suite arithmétique, $u_n = 1\\,200 + 300n$.\nc) 2026, c'est $n = 7$ : $u_7 = 1\\,200 + 300 \\times 7 = 3\\,300$.\n« Si la tendance se poursuit, $3\\,300$ cyclistes par jour emprunteront la piste en 2026. »\n⚠️ 2026, c'est le rang $7$ : on compte les années APRÈS 2019.",
+            "a) $1\\,500 - 1\\,200 = 300$, $1\\,800 - 1\\,500 = 300$, $2\\,100 - 1\\,800 = 300$ : on ajoute toujours $300$. Oui, la croissance est linéaire.\nb) Une mesure par an : une suite arithmétique, $u_n = 1\\,200 + 300n$.\nc) 2026, c'est $n = 7$ : $u_7 = 1\\,200 + 300 \\times 7 = 3\\,300$.\nd) « Si la tendance se poursuit, $3\\,300$ cyclistes par jour emprunteront la piste en 2026. »\n⚠️ 2026, c'est le rang $7$ : on compte les années APRÈS 2019.",
           micros: ["lin_modele_reconnaitre", "lin_modele_choisir", "lin_modele_conclure"],
         },
         {
           titre: "Un livret d'épargne",
           enonce:
-            "Un capital de $1\\,000$ € est placé à $4$ % par an. Le tableau donne son évolution.\na) La croissance est-elle linéaire ?\nb) Un élève propose le modèle $u_n = 1\\,000 + 40n$. Que prévoit-il pour $n = 2$ ? Est-ce juste ?\nc) Conclure : pourquoi ce modèle ne convient-il pas ?",
+            "Un capital de $1\\,000$ € est placé à $4$ % par an. Le tableau donne son évolution.\na) La croissance est-elle linéaire ?\nb) Un élève propose le modèle $u_n = 1\\,000 + 40n$. Que prévoit-il pour $n = 2$ ?\nc) Cette prévision est-elle juste ?\nd) Conclure : pourquoi ce modèle ne convient-il pas ?",
           figure: tableau(["année n", "0", "1", "2"], ["capital (€)", "1 000", "1 040", "1 081,60"]),
           reponses: [
             { question: "a)", attendu: ["non"] },
-            { question: "b) u₂", attendu: "1080" },
-            { question: "b) juste ?", attendu: ["non"] },
+            { question: "b)", attendu: "1080" },
+            { question: "c)", attendu: ["non"] },
           ],
           correction:
-            "a) Écarts : $1\\,040 - 1\\,000 = 40$, puis $1\\,081{,}60 - 1\\,040 = 41{,}60$. Ils ne sont pas égaux : la croissance n'est PAS linéaire.\nb) $u_2 = 1\\,000 + 40 \\times 2 = 1\\,080$ €, au lieu de $1\\,081{,}60$ € : le modèle se trompe, de peu pour l'instant.\nc) Chaque année, les $4$ % s'appliquent à un capital plus grand : les intérêts grandissent. Le bon calcul multiplie par $1{,}04$ chaque année : $1\\,000 \\times 1{,}04 \\times 1{,}04 = 1\\,081{,}60$.\n« Le modèle linéaire ne convient pas, car le capital augmente d'un pourcentage fixe, et non d'une somme fixe. »\n⚠️ Un pourcentage constant donne une croissance exponentielle, pas linéaire.",
+            "a) Écarts : $1\\,040 - 1\\,000 = 40$, puis $1\\,081{,}60 - 1\\,040 = 41{,}60$. Ils ne sont pas égaux : la croissance n'est PAS linéaire.\nb) $u_2 = 1\\,000 + 40 \\times 2 = 1\\,080$ €.\nc) Non : le tableau donne $1\\,081{,}60$ €. Le modèle se trompe, de peu pour l'instant.\nd) Chaque année, les $4$ % s'appliquent à un capital plus grand : les intérêts grandissent. Le bon calcul multiplie par $1{,}04$ chaque année : $1\\,000 \\times 1{,}04 \\times 1{,}04 = 1\\,081{,}60$.\n« Le modèle linéaire ne convient pas, car le capital augmente d'un pourcentage fixe, et non d'une somme fixe. »\n⚠️ Un pourcentage constant donne une croissance exponentielle, pas linéaire.",
           micros: ["lin_modele_reconnaitre", "lin_modele_choisir", "lin_modele_conclure"],
         },
         {
           titre: "Le recul d'une falaise",
           enonce:
-            "Sur une côte, une falaise recule sous l'effet de l'érosion. En 2025, son bord est à $50$ m d'un phare, et il recule de $0{,}3$ m par an (chiffres d'un modèle). On mesure la distance une fois par an.\na) Suite ou fonction ? Écrire le modèle.\nb) Quelle distance en 2055 ? Répondre par une phrase.\nc) Au bout de combien d'années le bord atteindrait-il le phare ? Ce modèle est-il fiable si loin ?",
+            "Sur une côte, une falaise recule sous l'effet de l'érosion. En 2025, son bord est à $50$ m d'un phare, et il recule de $0{,}3$ m par an (chiffres d'un modèle). On mesure la distance une fois par an.\na) Suite ou fonction ?\nb) Écrire le modèle.\nc) Quelle distance en 2055 ? Répondre par une phrase.\nd) Au bout de combien d'années le bord atteindrait-il le phare ?\ne) Ce modèle est-il fiable si loin dans le temps ?",
           reponses: [
-            { question: "a) suite ou fonction", attendu: ["suite", "discret"] },
-            { question: "a) modèle", attendu: "50 - 0,3n" },
-            { question: "b)", attendu: "41" },
-            { question: "c) années", attendu: "167", tolerance: 0.5 },
+            { question: "a)", attendu: ["suite", "discret"] },
+            { question: "b)", attendu: "50 - 0,3n" },
+            { question: "c)", attendu: "41" },
+            { question: "d)", attendu: "167", tolerance: 0.5 },
+            { question: "e)", attendu: ["non"] },
           ],
           correction:
-            "a) Une mesure par an : une suite. $u_n = 50 - 0{,}3n$, avec $n$ le nombre d'années après 2025 : suite arithmétique de raison $-0{,}3$.\nb) 2055, c'est $n = 30$ : $u_{30} = 50 - 0{,}3 \\times 30 = 41$. « En 2055, le bord de la falaise serait à $41$ m du phare. »\nc) $50 - 0{,}3n = 0$ donne $n = \\dfrac{50}{0{,}3} \\approx 167$ : dans environ $167$ ans. Si loin, le modèle n'est pas fiable : une tempête peut arracher plusieurs mètres d'un coup.\n⭐ En géographie, ce recul s'appelle le recul du trait de côte.",
+            "a) Une mesure par an : une suite.\nb) $u_n = 50 - 0{,}3n$, avec $n$ le nombre d'années après 2025 : suite arithmétique de raison $-0{,}3$.\nc) 2055, c'est $n = 30$ : $u_{30} = 50 - 0{,}3 \\times 30 = 41$. « En 2055, le bord de la falaise serait à $41$ m du phare. »\nd) $50 - 0{,}3n = 0$ donne $n = \\dfrac{50}{0{,}3} \\approx 167$ : dans environ $167$ ans.\ne) Non : si loin, le modèle n'est pas fiable : une tempête peut arracher plusieurs mètres d'un coup.\n⭐ En géographie, ce recul s'appelle le recul du trait de côte.",
           schema: ecranSeulement(tableau(["année", "2025", "2035", "2045", "2055"], ["distance (m)", 50, 47, 44, 41])),
           micros: ["lin_modele_choisir", "lin_modele_conclure"],
         },
@@ -288,14 +289,14 @@ export const exercicesLinModeliserPremiere: FicheExercicesData = {
         {
           titre: "Une coureuse à allure constante",
           enonce:
-            "En physique, un mouvement est uniforme quand la vitesse est constante. Une coureuse part de la borne du $2$e kilomètre d'une piste et court à $250$ m par minute.\na) Suite ou fonction ? Écrire la distance $d(t)$, en mètres, entre elle et le début de la piste au bout de $t$ minutes.\nb) Où est-elle au bout de $20$ minutes ? Répondre par une phrase.\nc) Pourquoi dit-on que c'est une croissance linéaire ?",
+            "En physique, un mouvement est uniforme quand la vitesse est constante. Une coureuse part de la borne du $2$e kilomètre d'une piste et court à $250$ m par minute.\na) Faut-il modéliser par une suite ou par une fonction ?\nb) Écrire la distance $d(t)$, en mètres, entre elle et le début de la piste au bout de $t$ minutes.\nc) Où est-elle au bout de $20$ minutes ? Répondre par une phrase.\nd) Pourquoi dit-on que c'est une croissance linéaire ?",
           reponses: [
-            { question: "a) suite ou fonction", attendu: ["fonction", "continu"] },
-            { question: "a) d(t)", attendu: "d(t) = 250t + 2000" },
-            { question: "b) en mètres", attendu: "7000" },
+            { question: "a)", attendu: ["fonction", "continu"] },
+            { question: "b)", attendu: "d(t) = 250t + 2000" },
+            { question: "c) en mètres", attendu: "7000" },
           ],
           correction:
-            "a) La distance existe à tout instant : une fonction. Elle part de $2\\,000$ m et ajoute $250$ m chaque minute : $d(t) = 250t + 2\\,000$.\nb) $d(20) = 250 \\times 20 + 2\\,000 = 7\\,000$. « Au bout de $20$ minutes, elle est à la borne du $7$e kilomètre. »\nc) Chaque minute ajoute la même distance, $250$ m : c'est une croissance linéaire. $250$ m par minute est sa vitesse, soit $15$ km/h.\nSur le dessin (en dizaines de minutes et en km), la droite part de $2$.\n⚠️ En $20$ minutes, elle a couru $5$ km, pas $7$ : elle était partie de la borne $2$.",
+            "a) La distance existe à tout instant : une fonction.\nb) Elle part de $2\\,000$ m et ajoute $250$ m chaque minute : $d(t) = 250t + 2\\,000$.\nc) $d(20) = 250 \\times 20 + 2\\,000 = 7\\,000$. « Au bout de $20$ minutes, elle est à la borne du $7$e kilomètre. »\nd) Chaque minute ajoute la même distance, $250$ m : c'est une croissance linéaire. $250$ m par minute est sa vitesse, soit $15$ km/h.\nSur le dessin (en dizaines de minutes et en km), la droite part de $2$.\n⚠️ En $20$ minutes, elle a couru $5$ km, pas $7$ : elle était partie de la borne $2$.",
           schema: repere([-1, 3, -1, 8], [{ q: [0, 2.5, 2] }], [{ x: 2, y: 7, label: "" }]),
           micros: ["lin_modele_choisir", "lin_modele_conclure", "lin_modele_reconnaitre"],
         },
@@ -336,16 +337,16 @@ export const exercicesLinModeliserPremiere: FicheExercicesData = {
         {
           titre: "Un troupeau de chèvres",
           enonce:
-            "Une fromagerie possède $45$ chèvres en 2025 et en ajoute $5$ chaque année. Chaque chèvre donne environ $800$ L de lait par an (chiffres d'un modèle).\na) Le nombre de chèvres suit-il une croissance linéaire ? Choisir un modèle et le justifier.\nb) Montrer que la production de lait, en litres, vaut $L_n = 36\\,000 + 4\\,000n$. Est-ce aussi une suite arithmétique ?\nc) En quelle année le troupeau atteindra-t-il $80$ chèvres ? Quelle production de lait cette année-là ?\nd) Rédiger une phrase de conclusion pour l'éleveur.",
+            "Une fromagerie possède $45$ chèvres en 2025 et en ajoute $5$ chaque année. Chaque chèvre donne environ $800$ L de lait par an (chiffres d'un modèle).\na) Le nombre de chèvres suit-il une croissance linéaire ?\nb) Choisir un modèle pour le nombre de chèvres, en le justifiant.\nc) Montrer que la production de lait, en litres, vaut $L_n = 36\\,000 + 4\\,000n$.\nd) La suite $(L_n)$ est-elle aussi une suite arithmétique ?\ne) En quelle année le troupeau atteindra-t-il $80$ chèvres ?\nf) Quelle sera la production de lait cette année-là ?\ng) Rédiger une phrase de conclusion pour l'éleveur.",
           reponses: [
-            { question: "a) linéaire ?", attendu: ["oui"] },
-            { question: "a) modèle", attendu: "45 + 5n" },
-            { question: "b) arithmétique ?", attendu: ["oui"] },
-            { question: "c) année", attendu: "2032" },
-            { question: "c) production (L)", attendu: "64000" },
+            { question: "a)", attendu: ["oui"] },
+            { question: "b)", attendu: "45 + 5n" },
+            { question: "d)", attendu: ["oui"] },
+            { question: "e)", attendu: "2032" },
+            { question: "f) production (L)", attendu: "64000" },
           ],
           correction:
-            "a) On ajoute toujours $5$ chèvres par an : croissance linéaire. On compte les chèvres une fois par an : une suite, $u_n = 45 + 5n$, avec $n$ le nombre d'années après 2025.\nb) $L_n = 800 \\times u_n = 800 \\times (45 + 5n) = 36\\,000 + 4\\,000n$. Oui : c'est une suite arithmétique de raison $4\\,000$ L.\nc) $45 + 5n = 80$ donne $5n = 35$, donc $n = 7$ : en 2032. Production : $L_7 = 36\\,000 + 4\\,000 \\times 7 = 64\\,000$ L.\nd) « Si le troupeau grandit de $5$ chèvres par an, il comptera $80$ chèvres en 2032, qui produiront environ $64\\,000$ litres de lait. »\nSur le dessin (en dizaines de chèvres), huit points alignés, de 2025 à 2032.\n⭐ Multiplier une suite arithmétique par un nombre donne encore une suite arithmétique.",
+            "a) On ajoute toujours $5$ chèvres par an : croissance linéaire.\nb) On compte les chèvres une fois par an : une suite, $u_n = 45 + 5n$, avec $n$ le nombre d'années après 2025.\nc) $L_n = 800 \\times u_n = 800 \\times (45 + 5n) = 36\\,000 + 4\\,000n$.\nd) Oui : c'est une suite arithmétique de raison $4\\,000$ L.\ne) $45 + 5n = 80$ donne $5n = 35$, donc $n = 7$ : en 2032.\nf) Production : $L_7 = 36\\,000 + 4\\,000 \\times 7 = 64\\,000$ L.\ng) « Si le troupeau grandit de $5$ chèvres par an, il comptera $80$ chèvres en 2032, qui produiront environ $64\\,000$ litres de lait. »\nSur le dessin (en dizaines de chèvres), huit points alignés, de 2025 à 2032.\n⭐ Multiplier une suite arithmétique par un nombre donne encore une suite arithmétique.",
           schema: repere([-1, 8, -1, 9], [], [
             { x: 0, y: 4.5, label: "" },
             { x: 1, y: 5, label: "" },
@@ -361,33 +362,33 @@ export const exercicesLinModeliserPremiere: FicheExercicesData = {
         {
           titre: "La charge d'un vélo électrique",
           enonce:
-            "La batterie d'un vélo électrique est chargée à $20$ %. Branchée sur le secteur, elle gagne $15$ points de pourcentage par heure (chiffres d'un modèle).\na) Suite ou fonction ? Écrire le modèle $B(t)$, avec $t$ en heures.\nb) Quelle charge au bout de $2$ heures ?\nc) Au bout de combien de temps est-elle pleine ? Donner la réponse en heures et minutes, dans une phrase.\nd) Que devient le modèle ensuite ?",
+            "La batterie d'un vélo électrique est chargée à $20$ %. Branchée sur le secteur, elle gagne $15$ points de pourcentage par heure (chiffres d'un modèle).\na) Faut-il modéliser par une suite ou par une fonction ?\nb) Écrire le modèle $B(t)$, avec $t$ en heures.\nc) Quelle charge au bout de $2$ heures ?\nd) Au bout de combien de temps est-elle pleine ? Donner la réponse en heures et minutes, dans une phrase.\ne) Que devient le modèle ensuite ?",
           reponses: [
-            { question: "a) suite ou fonction", attendu: ["fonction", "continu"] },
-            { question: "a) B(t)", attendu: "B(t) = 15t + 20" },
-            { question: "b)", attendu: "50" },
-            { question: "c)", attendu: ["5 h 20 min", "5 h 20", "5h20"] },
+            { question: "a)", attendu: ["fonction", "continu"] },
+            { question: "b)", attendu: "B(t) = 15t + 20" },
+            { question: "c)", attendu: "50" },
+            { question: "d)", attendu: ["5 h 20 min", "5 h 20", "5h20"] },
           ],
           correction:
-            "a) La charge augmente à chaque instant : une fonction. $B(t) = 15t + 20$, en %.\nb) $B(2) = 15 \\times 2 + 20 = 50$ %.\nc) $15t + 20 = 100$ donne $15t = 80$, donc $t = \\dfrac{80}{15} \\approx 5{,}33$ h. $0{,}33$ h, c'est un tiers d'heure, soit $20$ minutes.\n« La batterie est pleine au bout d'environ $5$ h $20$ min de charge. »\nd) Ensuite, la charge reste à $100$ % : sur le dessin (en dizaines de %), la droite franchit l'horizontale des $100$ %, et au-delà elle n'a plus de sens. Le modèle affine ne vaut que tant que la batterie n'est pas pleine.\n⚠️ $5{,}33$ h ne font pas $5$ h $33$ min : un tiers d'heure, ce sont $20$ minutes.",
+            "a) La charge augmente à chaque instant : une fonction.\nb) $B(t) = 15t + 20$, en %.\nc) $B(2) = 15 \\times 2 + 20 = 50$ %.\nd) $15t + 20 = 100$ donne $15t = 80$, donc $t = \\dfrac{80}{15} \\approx 5{,}33$ h. $0{,}33$ h, c'est un tiers d'heure, soit $20$ minutes.\n« La batterie est pleine au bout d'environ $5$ h $20$ min de charge. »\ne) Ensuite, la charge reste à $100$ % : sur le dessin (en dizaines de %), la droite franchit l'horizontale des $100$ %, et au-delà elle n'a plus de sens. Le modèle affine ne vaut que tant que la batterie n'est pas pleine.\n⚠️ $5{,}33$ h ne font pas $5$ h $33$ min : un tiers d'heure, ce sont $20$ minutes.",
           schema: repere([-1, 7, -1, 12], [{ q: [0, 1.5, 2] }], [{ x: 2, y: 5, label: "" }], 10, true),
           micros: ["lin_modele_choisir", "lin_modele_conclure"],
         },
         {
           titre: "Deux façons de réviser un loyer",
           enonce:
-            "Un loyer de $750$ € par mois peut être révisé chaque année de deux façons (chiffres d'un modèle) : contrat A, $15$ € de plus par an ; contrat B, $2$ % de plus par an.\na) Lequel des deux contrats donne une croissance linéaire ? Écrire son modèle.\nb) Calculer les loyers des deux contrats au bout de $1$ an, puis de $2$ ans. Que remarque-t-on ?\nc) Au bout de $10$ ans, le contrat B donne $750 \\times 1{,}02^{10} \\approx 914{,}25$ €. Comparer avec A et conclure par une phrase.",
+            "Un loyer de $750$ € par mois peut être révisé chaque année de deux façons (chiffres d'un modèle) : contrat A, $15$ € de plus par an ; contrat B, $2$ % de plus par an.\na) Lequel des deux contrats donne une croissance linéaire ?\nb) Écrire le modèle de ce contrat.\nc) Calculer les loyers des deux contrats au bout de $1$ an.\nd) Calculer les loyers des deux contrats au bout de $2$ ans.\ne) Que remarque-t-on ?\nf) Au bout de $10$ ans, le contrat B donne $750 \\times 1{,}02^{10} \\approx 914{,}25$ €. Calculer le loyer du contrat A au bout de $10$ ans.\ng) Comparer les deux contrats par une phrase de conclusion.",
           reponses: [
-            { question: "a) contrat linéaire", attendu: ["A", "contrat A"] },
-            { question: "a) modèle", attendu: "750 + 15n" },
-            { question: "b) A, 1 an", attendu: "765" },
-            { question: "b) B, 1 an", attendu: "765" },
-            { question: "b) A, 2 ans", attendu: "780" },
-            { question: "b) B, 2 ans", attendu: "780,30" },
-            { question: "c) A, 10 ans", attendu: "900" },
+            { question: "a)", attendu: ["A", "contrat A"] },
+            { question: "b)", attendu: "750 + 15n" },
+            { question: "c) A", attendu: "765" },
+            { question: "c) B", attendu: "765" },
+            { question: "d) A", attendu: "780" },
+            { question: "d) B", attendu: "780,30" },
+            { question: "f)", attendu: "900" },
           ],
           correction:
-            "a) A ajoute toujours $15$ € : croissance linéaire, $a_n = 750 + 15n$. B ajoute $2$ % d'un loyer qui grandit : pas linéaire.\nb) Au bout de $1$ an : A donne $750 + 15 = 765$ €, B donne $750 \\times 1{,}02 = 765$ € : égalité.\nAu bout de $2$ ans : A donne $750 + 15 \\times 2 = 780$ €, B donne $765 \\times 1{,}02 = 780{,}30$ €. B dépasse A de $0{,}30$ €.\nc) A : $750 + 15 \\times 10 = 900$ €, contre environ $914{,}25$ € pour B.\n« Au bout de $10$ ans, le contrat B coûterait environ $14$ € de plus par mois que le contrat A. »\n⭐ Au début, les deux modèles se confondent : c'est sur la durée qu'on voit la différence. Le tableau donne l'écart entre B et A.",
+            "a) A ajoute toujours $15$ € : croissance linéaire. B ajoute $2$ % d'un loyer qui grandit : pas linéaire.\nb) $a_n = 750 + 15n$.\nc) Au bout de $1$ an : A donne $750 + 15 = 765$ €, B donne $750 \\times 1{,}02 = 765$ €.\nd) Au bout de $2$ ans : A donne $750 + 15 \\times 2 = 780$ €, B donne $765 \\times 1{,}02 = 780{,}30$ €.\ne) Égalité au bout de $1$ an ; au bout de $2$ ans, B dépasse A de $0{,}30$ €.\nf) A : $750 + 15 \\times 10 = 900$ €, contre environ $914{,}25$ € pour B.\ng) « Au bout de $10$ ans, le contrat B coûterait environ $14$ € de plus par mois que le contrat A. »\n⭐ Au début, les deux modèles se confondent : c'est sur la durée qu'on voit la différence. Le tableau donne l'écart entre B et A.",
           schema: tableau(["années n", "1", "2", "10"], ["écart B − A (€)", 0, 0.3, 14.25]),
           micros: ["lin_modele_reconnaitre", "lin_modele_choisir", "lin_modele_conclure"],
         },

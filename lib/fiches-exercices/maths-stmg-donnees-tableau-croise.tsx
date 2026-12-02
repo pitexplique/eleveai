@@ -237,13 +237,13 @@ export const exercicesDonneesTableauCroiseStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une géomaticienne prépare une carte des 18 régions françaises : 13 en métropole et 5 en outre-mer. En métropole, 8 régions ont une façade maritime : Hauts-de-France, Normandie, Bretagne, Pays de la Loire, Nouvelle-Aquitaine, Occitanie, Provence-Alpes-Côte d'Azur et Corse. Les 5 régions d'outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte) ont toutes une façade maritime.\na) Dresse le tableau croisé situation × façade maritime, marges comprises.\nb) Combien de régions n'ont aucune façade maritime ? Nomme-les.\nc) Combien de régions, en tout, ont une façade maritime ?",
+            "Une géomaticienne prépare une carte des 18 régions françaises : 13 en métropole et 5 en outre-mer. En métropole, 8 régions ont une façade maritime : Hauts-de-France, Normandie, Bretagne, Pays de la Loire, Nouvelle-Aquitaine, Occitanie, Provence-Alpes-Côte d'Azur et Corse. Les 5 régions d'outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte) ont toutes une façade maritime.\na) Dresse le tableau croisé situation × façade maritime, marges comprises.\nb) Combien de régions n'ont aucune façade maritime ?\nc) Nomme les régions qui n'ont aucune façade maritime.\nd) Combien de régions, en tout, ont une façade maritime ?",
           reponses: [
             { question: "b)", attendu: "5" },
-            { question: "c)", attendu: "13" },
+            { question: "d)", attendu: "13" },
           ],
           correction:
-            "a) 2 lignes (métropole, outre-mer), 2 colonnes (façade maritime, sans façade), et les marges.\nMétropole avec façade : 8. Métropole sans façade : $13 - 8 = 5$.\nOutre-mer : 5 avec façade, 0 sans façade.\nLes colonnes : avec façade $8 + 5 = 13$ ; sans façade $5 + 0 = 5$. Total : $13 + 5 = 18$.\nb) La marge « Sans façade » : 5 régions, toutes en métropole : Grand Est, Île-de-France, Centre-Val de Loire, Bourgogne-Franche-Comté et Auvergne-Rhône-Alpes.\nc) La marge « Façade maritime » : 13 régions.\n⛔ Le piège au c) : répondre 8, en oubliant l'outre-mer. Une marge additionne toute sa colonne.\nRéponse : a) le tableau ci-dessous ; b) 5 régions ; c) 13 régions.",
+            "a) 2 lignes (métropole, outre-mer), 2 colonnes (façade maritime, sans façade), et les marges.\nMétropole avec façade : 8. Métropole sans façade : $13 - 8 = 5$.\nOutre-mer : 5 avec façade, 0 sans façade.\nLes colonnes : avec façade $8 + 5 = 13$ ; sans façade $5 + 0 = 5$. Total : $13 + 5 = 18$.\nb) La marge « Sans façade » : 5 régions, toutes en métropole.\nc) Ce sont les 5 régions de métropole absentes de la liste : Grand Est, Île-de-France, Centre-Val de Loire, Bourgogne-Franche-Comté et Auvergne-Rhône-Alpes.\nd) La marge « Façade maritime » : 13 régions.\n⛔ Le piège au d) : répondre 8, en oubliant l'outre-mer. Une marge additionne toute sa colonne.\nRéponse : a) le tableau ci-dessous ; b) 5 régions ; c) Grand Est, Île-de-France, Centre-Val de Loire, Bourgogne-Franche-Comté, Auvergne-Rhône-Alpes ; d) 13 régions.",
           schema: ecranSeulement(
             croise(["", "Façade maritime", "Sans façade", "Total"], [
               ["Métropole", 8, 5, 13],
@@ -317,7 +317,7 @@ export const exercicesDonneesTableauCroiseStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Le responsable d'un entrepôt reçoit ce tableau des colis expédiés en septembre (modèle), par transporteur. Un seul nombre est faux.\na) Vérifie chaque ligne, puis chaque colonne. Quel nombre est faux ? Corrige-le.\nb) Combien de colis le transporteur B a-t-il livrés en retard ?\nc) Combien de colis sont arrivés à l'heure, en tout ?",
+            "Le responsable d'un entrepôt reçoit ce tableau des colis expédiés en septembre (modèle), par transporteur. Un seul nombre est faux.\na) En vérifiant chaque ligne, puis chaque colonne, trouve le nombre faux.\nb) Corrige ce nombre.\nc) Combien de colis le transporteur B a-t-il livrés en retard ?\nd) Combien de colis sont arrivés à l'heure, en tout ?",
           figure: croise(["", "À l'heure", "En retard", "Total"], [
             ["Transporteur A", 460, 40, 500],
             ["Transporteur B", 270, 30, 300],
@@ -325,11 +325,12 @@ export const exercicesDonneesTableauCroiseStmg: FicheExercicesData = {
             ["Total", 915, 85, 1010],
           ]),
           reponses: [
-            { question: "b)", attendu: "30" },
-            { question: "c)", attendu: "915" },
+            { question: "b)", attendu: "1000" },
+            { question: "c)", attendu: "30" },
+            { question: "d)", attendu: "915" },
           ],
           correction:
-            "a) Les lignes : A $460 + 40 = 500$ ; B $270 + 30 = 300$ ; C $185 + 15 = 200$. Les trois sont justes.\nLes colonnes : à l'heure $460 + 270 + 185 = 915$ ; en retard $40 + 30 + 15 = 85$. Justes aussi.\nLe total général : par les lignes $500 + 300 + 200 = 1000$, par les colonnes $915 + 85 = 1000$. Le tableau écrit 1010 : c'est lui, le nombre faux. Il faut 1000.\nb) La case « Transporteur B » et « En retard » : 30 colis.\nc) La marge « À l'heure » : 915 colis.\n⛔ Le piège : ne vérifier que les lignes. Une erreur dans le coin ne se voit qu'en refaisant le total général par les deux chemins.\nRéponse : a) le total général, 1000 et non 1010 ; b) 30 ; c) 915.",
+            "a) Les lignes : A $460 + 40 = 500$ ; B $270 + 30 = 300$ ; C $185 + 15 = 200$. Les trois sont justes.\nLes colonnes : à l'heure $460 + 270 + 185 = 915$ ; en retard $40 + 30 + 15 = 85$. Justes aussi.\nLe total général : par les lignes $500 + 300 + 200 = 1000$, par les colonnes $915 + 85 = 1000$. Le tableau écrit 1010 : c'est lui, le nombre faux.\nb) Il faut 1000.\nc) La case « Transporteur B » et « En retard » : 30 colis.\nd) La marge « À l'heure » : 915 colis.\n⛔ Le piège : ne vérifier que les lignes. Une erreur dans le coin ne se voit qu'en refaisant le total général par les deux chemins.\nRéponse : a) le total général, 1010 ; b) 1000 ; c) 30 ; d) 915.",
           micros: ["don_tab_lire", "don_tab_completer"],
         },
         {

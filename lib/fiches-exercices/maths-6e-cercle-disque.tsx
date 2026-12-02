@@ -509,13 +509,13 @@ export const exercicesCercleDisque6e: FicheExercicesData = {
           micros: ["cercle_perimetre", "cercle_defi"],
         },
         {
-          enonce: "A, B et C sont sur le cercle de centre O. On sait que $OA = 4{,}5$ cm.\na) Combien mesurent $OB$ et $OC$ ?\nb) $[AB]$ passe par O. Comment s'appelle $[AB]$ ? Quelle est sa longueur ?\nc) $[AC]$ ne passe pas par O. Comment s'appelle $[AC]$ ? Est-il plus long que $[AB]$ ?",
+          enonce: "A, B et C sont sur le cercle de centre O. On sait que $OA = 4{,}5$ cm.\na) Combien mesurent $OB$ et $OC$ ?\nb) $[AB]$ passe par O. Comment s'appelle $[AB]$ ?\nc) Quelle est la longueur de $[AB]$ ?\nd) $[AC]$ ne passe pas par O. Comment s'appelle $[AC]$ ?\ne) $[AC]$ est-il plus long que $[AB]$ ?",
           reponses: [
             { question: "a)", attendu: "4,5" },
-            { question: "b) nom", attendu: ["un diamètre", "diamètre"] },
-            { question: "b) long.", attendu: "9" },
-            { question: "c) nom", attendu: ["une corde", "corde"] },
-            { question: "c) long?", attendu: ["non", "plus courte", "plus court"] },
+            { question: "b)", attendu: ["un diamètre", "diamètre"] },
+            { question: "c)", attendu: "9" },
+            { question: "d)", attendu: ["une corde", "corde"] },
+            { question: "e)", attendu: ["non", "plus courte", "plus court"] },
           ],
           figure: plan({
             ronds: [{ centre: [0, 0], r: 4.5 }],
@@ -531,16 +531,16 @@ export const exercicesCercleDisque6e: FicheExercicesData = {
             ],
           }),
           correction:
-            "a) Tous les points du cercle sont à la même distance du centre.\n$OB = OC = 4{,}5$ cm.\nb) $[AB]$ passe par le centre : c'est un diamètre.\n$AB = 4{,}5 \\times 2 = 9$ cm.\nc) $[AC]$ est une corde.\nUne corde est plus courte qu'un diamètre. Le diamètre est la plus longue des cordes.\n⛔ Le piège : mesurer OB à la règle. Le cercle suffit : $OB$ est un rayon.\nRéponse : a) $4{,}5$ cm chacun ; b) un diamètre, $9$ cm ; c) une corde, plus courte.",
+            "a) Tous les points du cercle sont à la même distance du centre.\n$OB = OC = 4{,}5$ cm.\nb) $[AB]$ passe par le centre : c'est un diamètre.\nc) $AB = 4{,}5 \\times 2 = 9$ cm.\nd) $[AC]$ est une corde.\ne) Non. Une corde est plus courte qu'un diamètre. Le diamètre est la plus longue des cordes.\n⛔ Le piège : mesurer OB à la règle. Le cercle suffit : $OB$ est un rayon.\nRéponse : a) $4{,}5$ cm chacun ; b) un diamètre ; c) $9$ cm ; d) une corde ; e) non, plus courte.",
           micros: ["cercle_vocabulaire", "cercle_ensemble"],
         },
         {
-          enonce: "La grande aiguille d'une horloge mesure $12$ cm.\nEn une heure, son bout fait un tour complet.\na) Quel est le rayon de ce cercle ? Et son diamètre ?\nb) Quelle distance parcourt le bout de l'aiguille en une heure ?\nc) Et en un quart d'heure ?",
+          enonce: "La grande aiguille d'une horloge mesure $12$ cm.\nEn une heure, son bout fait un tour complet.\na) Quel est le rayon de ce cercle ?\nb) Quel est le diamètre de ce cercle ?\nc) Quelle distance parcourt le bout de l'aiguille en une heure ?\nd) Quelle distance parcourt le bout de l'aiguille en un quart d'heure ?",
           reponses: [
-            { question: "a) rayon", attendu: "12" },
-            { question: "a) diam.", attendu: "24" },
-            { question: "b)", attendu: "75,36", tolerance: 0.05 },
-            { question: "c)", attendu: "18,84", tolerance: 0.05 },
+            { question: "a)", attendu: "12" },
+            { question: "b)", attendu: "24" },
+            { question: "c)", attendu: "75,36", tolerance: 0.05 },
+            { question: "d)", attendu: "18,84", tolerance: 0.05 },
           ],
           figure: plan({
             ronds: [{ centre: [0, 0], r: 12 }],
@@ -551,7 +551,7 @@ export const exercicesCercleDisque6e: FicheExercicesData = {
             segments: [{ de: [0, 0], a: [0, 12], label: "12 cm", vers: "d" }],
           }),
           correction:
-            "a) L'aiguille va du centre au bord : c'est un rayon, $12$ cm.\nLe diamètre vaut $12 \\times 2 = 24$ cm.\nb) En une heure, le bout fait un tour complet.\n$3{,}14 \\times 24 = 75{,}36$ cm.\nc) Un quart d'heure, c'est un quart de tour.\n$75{,}36 \\div 4 = 18{,}84$ cm.\n⛔ Le piège : prendre $12$ cm pour le diamètre. L'aiguille part du centre : c'est un rayon.\nRéponse : a) $12$ cm et $24$ cm ; b) environ $75{,}36$ cm ; c) environ $18{,}84$ cm.",
+            "a) L'aiguille va du centre au bord : c'est un rayon, $12$ cm.\nb) Le diamètre vaut $12 \\times 2 = 24$ cm.\nc) En une heure, le bout fait un tour complet.\n$3{,}14 \\times 24 = 75{,}36$ cm.\nd) Un quart d'heure, c'est un quart de tour.\n$75{,}36 \\div 4 = 18{,}84$ cm.\n⛔ Le piège : prendre $12$ cm pour le diamètre. L'aiguille part du centre : c'est un rayon.\nRéponse : a) $12$ cm ; b) $24$ cm ; c) environ $75{,}36$ cm ; d) environ $18{,}84$ cm.",
           micros: ["cercle_perimetre", "cercle_vocabulaire"],
         },
         {

@@ -275,28 +275,32 @@ export const exercicesAutoProportionStmg: FicheExercicesData = {
         {
           titre: "Le marathon",
           enonce:
-            "L'organisatrice d'un marathon compte 5 000 inscrits (modèle) : 30 % de femmes, le reste d'hommes. 80 % des femmes et 90 % des hommes ont franchi la ligne d'arrivée.\na) Combien de femmes et combien d'hommes sont inscrits ? Donne les deux nombres dans cet ordre.\nb) Combien de femmes et combien d'hommes sont arrivés ? Donne les deux nombres dans cet ordre.\nc) Quel pourcentage de tous les inscrits a franchi la ligne ?",
+            "L'organisatrice d'un marathon compte 5 000 inscrits (modèle) : 30 % de femmes, le reste d'hommes. 80 % des femmes et 90 % des hommes ont franchi la ligne d'arrivée.\na) Combien de femmes sont inscrites ?\nb) Combien d'hommes sont inscrits ?\nc) Combien de femmes sont arrivées ?\nd) Combien d'hommes sont arrivés ?\ne) Quel pourcentage de tous les inscrits a franchi la ligne ?",
           reponses: [
-            { question: "a)", attendu: "1 500 ; 3 500", ordre: true },
-            { question: "b)", attendu: "1 200 ; 3 150", ordre: true },
-            { question: "c)", attendu: "87 %" },
+            { question: "a)", attendu: "1 500" },
+            { question: "b)", attendu: "3 500" },
+            { question: "c)", attendu: "1 200" },
+            { question: "d)", attendu: "3 150" },
+            { question: "e)", attendu: "87 %" },
           ],
           correction:
-            "a) $5\\,000 \\times 0{,}3 = 1\\,500$ femmes, et $5\\,000 - 1\\,500 = 3\\,500$ hommes.\nb) $1\\,500 \\times 0{,}8 = 1\\,200$ femmes, et $3\\,500 \\times 0{,}9 = 3\\,150$ hommes.\nc) En tout, $1\\,200 + 3\\,150 = 4\\,350$ arrivants. $4\\,350 \\div 5\\,000 = 0{,}87$, soit 87 %.\n⛔ Le piège au c) : faire la moyenne de 80 % et 90 %, soit 85 %. Les hommes sont plus nombreux, ils pèsent plus lourd : on repasse par les effectifs.\nRéponse : a) 1 500 ; 3 500 ; b) 1 200 ; 3 150 ; c) 87 %.",
+            "a) $5\\,000 \\times 0{,}3 = 1\\,500$ femmes.\nb) $5\\,000 - 1\\,500 = 3\\,500$ hommes.\nc) $1\\,500 \\times 0{,}8 = 1\\,200$ femmes.\nd) $3\\,500 \\times 0{,}9 = 3\\,150$ hommes.\ne) En tout, $1\\,200 + 3\\,150 = 4\\,350$ arrivants. $4\\,350 \\div 5\\,000 = 0{,}87$, soit 87 %.\n⛔ Le piège au e) : faire la moyenne de 80 % et 90 %, soit 85 %. Les hommes sont plus nombreux, ils pèsent plus lourd : on repasse par les effectifs.\nRéponse : a) 1 500 ; b) 3 500 ; c) 1 200 ; d) 3 150 ; e) 87 %.",
           micros: ["auto_prop_calculer", "auto_prop_de_proportion"],
         },
         {
           titre: "Les invendus du magasin",
           enonce:
-            "Un magasin reçoit 1 200 produits frais dans la semaine (modèle). 15 % restent invendus. Parmi les invendus, 50 % sont donnés à une association, 30 % sont compostés, et le reste est jeté.\na) Combien de produits restent invendus ?\nb) Combien sont donnés ? compostés ? jetés ? Donne les trois nombres dans cet ordre.\nc) Quelle proportion des 1 200 produits est donnée ?\nd) Le responsable vise moins de 5 % de produits jetés sur l'ensemble. Quelle est cette proportion cette semaine ?",
+            "Un magasin reçoit 1 200 produits frais dans la semaine (modèle). 15 % restent invendus. Parmi les invendus, 50 % sont donnés à une association, 30 % sont compostés, et le reste est jeté.\na) Combien de produits restent invendus ?\nb) Combien de produits invendus sont donnés ?\nc) Combien de produits invendus sont compostés ?\nd) Combien de produits invendus sont jetés ?\ne) Quelle proportion des 1 200 produits est donnée ?\nf) Le responsable vise moins de 5 % de produits jetés sur l'ensemble. Quelle est cette proportion cette semaine ?",
           reponses: [
             { question: "a)", attendu: "180" },
-            { question: "b)", attendu: "90 ; 54 ; 36", ordre: true },
-            { question: "c)", attendu: "7,5 %" },
-            { question: "d)", attendu: "3 %" },
+            { question: "b)", attendu: "90" },
+            { question: "c)", attendu: "54" },
+            { question: "d)", attendu: "36" },
+            { question: "e)", attendu: "7,5 %" },
+            { question: "f)", attendu: "3 %" },
           ],
           correction:
-            "a) $1\\,200 \\times 0{,}15 = 180$ invendus.\nb) Le tout est maintenant 180. Donnés : $180 \\times 0{,}5 = 90$. Compostés : $180 \\times 0{,}3 = 54$. Jetés : $180 - 90 - 54 = 36$.\nc) $90 \\div 1\\,200 = 0{,}075$, soit 7,5 %.\nd) $36 \\div 1\\,200 = 0{,}03$, soit 3 % : l'objectif est atteint, car 3 % est moins que 5 %.\n⛔ Le piège au d) : répondre 20 %, la part des jetés parmi les invendus ($100 - 50 - 30$). La question porte sur les 1 200 produits.\nRéponse : a) 180 ; b) 90 ; 54 ; 36 ; c) 7,5 % ; d) 3 %.",
+            "a) $1\\,200 \\times 0{,}15 = 180$ invendus.\nb) Le tout est maintenant 180. Donnés : $180 \\times 0{,}5 = 90$.\nc) Compostés : $180 \\times 0{,}3 = 54$.\nd) Jetés : $180 - 90 - 54 = 36$.\ne) $90 \\div 1\\,200 = 0{,}075$, soit 7,5 %.\nf) $36 \\div 1\\,200 = 0{,}03$, soit 3 % : l'objectif est atteint, car 3 % est moins que 5 %.\n⛔ Le piège au f) : répondre 20 %, la part des jetés parmi les invendus ($100 - 50 - 30$). La question porte sur les 1 200 produits.\nRéponse : a) 180 ; b) 90 ; c) 54 ; d) 36 ; e) 7,5 % ; f) 3 %.",
           micros: ["auto_prop_appliquer", "auto_prop_de_proportion"],
         },
         {

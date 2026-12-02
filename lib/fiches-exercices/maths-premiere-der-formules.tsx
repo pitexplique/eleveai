@@ -192,12 +192,12 @@ export const exercicesDerFormulesPremiere: FicheExercicesData = {
         {
           titre: "Le train régional",
           enonce:
-            "Un train roule à allure régulière. Sa position sur la ligne, repérée par le point kilométrique, est $x(t) = 80t + 12$, en km, où $t$ est le temps en heures.\na) Calculer $x'(t)$.\nb) Que signifie ce nombre ?\nc) Que représente le $12$ ? Pourquoi disparaît-il ?",
+            "Un train roule à allure régulière. Sa position sur la ligne, repérée par le point kilométrique, est $x(t) = 80t + 12$, en km, où $t$ est le temps en heures.\na) Calculer $x'(t)$.\nb) Que signifie ce nombre ?\nc) Que représente le $12$ ?\nd) Pourquoi le $12$ disparaît-il quand on dérive ?",
           reponses: [
             { question: "a)", attendu: ["80", "x'(t) = 80"] },
           ],
           correction:
-            "a) $x(t) = 80t + 12$ est affine : $x'(t) = 80$.\nb) $x'(t)$ est une vitesse, en km PAR heure : le train roule à $80$ km/h, à tout instant.\nc) $12$ est la position du train au départ ($t = 0$), le point kilométrique $12$.\nIl disparaît à la dérivation : la vitesse ne dépend pas de l'endroit d'où l'on part.\n⭐ Dérivée constante, vitesse constante : les physiciens parlent de mouvement uniforme.\n⭐ Le tableau : chaque heure, la position augmente de $80$ km, quel que soit le départ.",
+            "a) $x(t) = 80t + 12$ est affine : $x'(t) = 80$.\nb) $x'(t)$ est une vitesse, en km PAR heure : le train roule à $80$ km/h, à tout instant.\nc) $12$ est la position du train au départ ($t = 0$), le point kilométrique $12$.\nd) Il disparaît à la dérivation : la vitesse ne dépend pas de l'endroit d'où l'on part.\n⭐ Dérivée constante, vitesse constante : les physiciens parlent de mouvement uniforme.\n⭐ Le tableau : chaque heure, la position augmente de $80$ km, quel que soit le départ.",
           schema: ecranSeulement(tableau(["t (h)", "0", "1", "2"], ["x(t) (km)", 12, 92, 172])),
           micros: ["der_derivee_identite"],
         },
@@ -217,74 +217,74 @@ export const exercicesDerFormulesPremiere: FicheExercicesData = {
         {
           titre: "La plaque qui se dilate",
           enonce:
-            "Une plaque de verre carrée chauffe au soleil et se dilate : son côté $x$, en cm, augmente un peu. Son aire est $A(x) = x^2$, en cm².\na) Calculer $A'(x)$, puis $A'(5)$.\nb) Le côté passe de $5$ cm à $5{,}1$ cm. Calculer l'augmentation exacte $A(5{,}1) - A(5)$, et la comparer avec $A'(5) \\times 0{,}1$.",
+            "Une plaque de verre carrée chauffe au soleil et se dilate : son côté $x$, en cm, augmente un peu. Son aire est $A(x) = x^2$, en cm².\na) Calculer $A'(x)$.\nb) Calculer $A'(5)$.\nc) Le côté passe de $5$ cm à $5{,}1$ cm. Calculer l'augmentation exacte $A(5{,}1) - A(5)$.\nd) Comparer cette augmentation avec $A'(5) \\times 0{,}1$.",
           reponses: [
-            { question: "a) A'(x)", attendu: ["2x", "A'(x) = 2x"] },
-            { question: "a) A'(5)", attendu: "10" },
-            { question: "b) exacte", attendu: "1,01" },
-            { question: "b) A'(5) × 0,1", attendu: "1" },
+            { question: "a)", attendu: ["2x", "A'(x) = 2x"] },
+            { question: "b)", attendu: "10" },
+            { question: "c)", attendu: "1,01" },
+            { question: "d) A'(5) × 0,1", attendu: "1" },
           ],
           correction:
-            "a) $A'(x) = 2x$, donc $A'(5) = 2 \\times 5 = 10$ cm² par cm.\nb) $A(5{,}1) - A(5) = 26{,}01 - 25 = 1{,}01$ cm².\nEt $A'(5) \\times 0{,}1 = 10 \\times 0{,}1 = 1$ cm² : c'est presque la même chose.\n⭐ Le carré grandit de deux bandes de $5$ cm sur $0{,}1$ cm, soit $1$ cm², plus un tout petit carré dans le coin, $0{,}1 \\times 0{,}1 = 0{,}01$ cm².\n⚠️ $5{,}1^2 = 26{,}01$, pas $25{,}1$ ni $25{,}01$.",
+            "a) $A'(x) = 2x$.\nb) $A'(5) = 2 \\times 5 = 10$ cm² par cm.\nc) $A(5{,}1) - A(5) = 26{,}01 - 25 = 1{,}01$ cm².\nd) $A'(5) \\times 0{,}1 = 10 \\times 0{,}1 = 1$ cm² : c'est presque la même chose.\n⭐ Le carré grandit de deux bandes de $5$ cm sur $0{,}1$ cm, soit $1$ cm², plus un tout petit carré dans le coin, $0{,}1 \\times 0{,}1 = 0{,}01$ cm².\n⚠️ $5{,}1^2 = 26{,}01$, pas $25{,}1$ ni $25{,}01$.",
           schema: ecranSeulement(tableau(["côté x (cm)", "5", "5,1", "5,2"], ["aire x² (cm²)", 25, 26.01, 27.04])),
           micros: ["der_derivee_carre_cube"],
         },
         {
           titre: "Le glaçon qui fond",
           enonce:
-            "Un glaçon a la forme d'un cube de côté $x$ cm. Son volume est $V(x) = x^3$, en cm³.\na) Calculer $V'(x)$, puis $V'(2)$.\nb) En fondant, le côté passe de $2$ cm à $1{,}9$ cm. Estimer la perte de volume avec $V'(2)$, puis la calculer exactement.",
+            "Un glaçon a la forme d'un cube de côté $x$ cm. Son volume est $V(x) = x^3$, en cm³.\na) Calculer $V'(x)$.\nb) Calculer $V'(2)$.\nc) En fondant, le côté passe de $2$ cm à $1{,}9$ cm. Estimer la perte de volume avec $V'(2)$.\nd) Calculer exactement cette perte de volume.",
           reponses: [
-            { question: "a) V'(x)", attendu: ["3x^2", "V'(x) = 3x^2"] },
-            { question: "a) V'(2)", attendu: "12" },
-            { question: "b) estimée", attendu: "1,2" },
-            { question: "b) exacte", attendu: "1,141" },
+            { question: "a)", attendu: ["3x^2", "V'(x) = 3x^2"] },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: "1,2" },
+            { question: "d)", attendu: "1,141" },
           ],
           correction:
-            "a) $V'(x) = 3x^2$, donc $V'(2) = 3 \\times 2^2 = 12$.\nb) Le côté diminue de $0{,}1$ : le volume diminue d'environ $12 \\times 0{,}1 = 1{,}2$ cm³.\nExactement : $V(2) - V(1{,}9) = 8 - 6{,}859 = 1{,}141$ cm³. L'estimation est bonne, à $0{,}06$ cm³ près.\n⭐ Sur le dessin, la tangente en $A(2 ; 8)$ monte de $12$ pour un pas de $1$ : le volume d'un cube réagit fort à son côté.\n⚠️ $3 \\times 2^2 = 12$, et non $(3 \\times 2)^2 = 36$ : on élève au carré AVANT de multiplier.",
+            "a) $V'(x) = 3x^2$.\nb) $V'(2) = 3 \\times 2^2 = 12$.\nc) Le côté diminue de $0{,}1$ : le volume diminue d'environ $12 \\times 0{,}1 = 1{,}2$ cm³.\nd) Exactement : $V(2) - V(1{,}9) = 8 - 6{,}859 = 1{,}141$ cm³. L'estimation est bonne, à $0{,}06$ cm³ près.\n⭐ Sur le dessin, la tangente en $A(2 ; 8)$ monte de $12$ pour un pas de $1$ : le volume d'un cube réagit fort à son côté.\n⚠️ $3 \\times 2^2 = 12$, et non $(3 \\times 2)^2 = 36$ : on élève au carré AVANT de multiplier.",
           schema: repere([-1, 3, -2, 9], [{ p: [1, 0, 0, 0] }, { q: [0, 12, -16], couleur: ORANGE }], [{ x: 2, y: 8, label: "A" }], undefined, true),
           micros: ["der_derivee_carre_cube"],
         },
         {
           titre: "La skieuse",
           enonce:
-            "Au départ d'une descente, la distance parcourue par une skieuse, en mètres, est $d(t) = t^2$, où $t$ est le temps en secondes ($0 \\leqslant t \\leqslant 10$).\na) Calculer $d'(t)$ : c'est sa vitesse, en m/s.\nb) Calculer sa vitesse à $5$ s, puis à $10$ s, en m/s puis en km/h.\nc) Quand le temps double, que devient la vitesse ? Et la distance ?",
+            "Au départ d'une descente, la distance parcourue par une skieuse, en mètres, est $d(t) = t^2$, où $t$ est le temps en secondes ($0 \\leqslant t \\leqslant 10$).\na) Calculer $d'(t)$ : c'est sa vitesse, en m/s.\nb) Calculer sa vitesse à $5$ s, en m/s.\nc) Convertir cette vitesse en km/h.\nd) Calculer sa vitesse à $10$ s, en m/s.\ne) Convertir cette vitesse en km/h.\nf) Quand le temps double, que devient la vitesse ?\ng) Quand le temps double, que devient la distance ?",
           reponses: [
             { question: "a)", attendu: ["2t", "d'(t) = 2t"] },
-            { question: "b) 5 s (m/s)", attendu: "10" },
-            { question: "b) 5 s (km/h)", attendu: "36" },
-            { question: "b) 10 s (m/s)", attendu: "20" },
-            { question: "b) 10 s (km/h)", attendu: "72" },
+            { question: "b)", attendu: "10" },
+            { question: "c)", attendu: "36" },
+            { question: "d)", attendu: "20" },
+            { question: "e)", attendu: "72" },
           ],
           correction:
-            "a) $d'(t) = 2t$.\nb) $d'(5) = 10$ m/s, soit $10 \\times 3{,}6 = 36$ km/h.\n$d'(10) = 20$ m/s, soit $20 \\times 3{,}6 = 72$ km/h.\nc) De $5$ à $10$ s, la vitesse DOUBLE : $10$ puis $20$ m/s.\nLa distance, elle, est multipliée par QUATRE : $d(5) = 25$ m et $d(10) = 100$ m.\n⭐ La distance suit $t^2$, la vitesse suit $2t$ : dériver fait descendre l'exposant.",
+            "a) $d'(t) = 2t$.\nb) $d'(5) = 10$ m/s.\nc) $10 \\times 3{,}6 = 36$ km/h.\nd) $d'(10) = 20$ m/s.\ne) $20 \\times 3{,}6 = 72$ km/h.\nf) De $5$ à $10$ s, la vitesse DOUBLE : $10$ puis $20$ m/s.\ng) La distance, elle, est multipliée par QUATRE : $d(5) = 25$ m et $d(10) = 100$ m.\n⭐ La distance suit $t^2$, la vitesse suit $2t$ : dériver fait descendre l'exposant.",
           schema: tableau(["t (s)", "0", "5", "10"], ["vitesse d′(t) (m/s)", 0, 10, 20]),
           micros: ["der_derivee_carre_cube"],
         },
         {
           titre: "La route du plateau",
           enonce:
-            "Une route traverse un plateau à $350$ m d'altitude, puis monte régulièrement vers un village. On note $x$ la distance horizontale parcourue dans chaque partie, en mètres.\n• Sur le plateau : $a(x) = 350$.\n• Dans la montée : $a(x) = 0{,}08x + 350$.\na) Calculer $a'(x)$ sur le plateau, puis dans la montée.\nb) Un panneau annonce une pente de $8$ %. Est-ce cohérent ?",
+            "Une route traverse un plateau à $350$ m d'altitude, puis monte régulièrement vers un village. On note $x$ la distance horizontale parcourue dans chaque partie, en mètres.\n• Sur le plateau : $a(x) = 350$.\n• Dans la montée : $a(x) = 0{,}08x + 350$.\na) Calculer $a'(x)$ sur le plateau.\nb) Calculer $a'(x)$ dans la montée.\nc) Un panneau annonce une pente de $8$ %. Est-ce cohérent ?",
           reponses: [
-            { question: "a) plateau", attendu: "0" },
-            { question: "a) montée", attendu: "0,08" },
-            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "0" },
+            { question: "b)", attendu: "0,08" },
+            { question: "c)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Sur le plateau, $a$ est constante : $a'(x) = 0$. La route est plate.\nDans la montée, $a$ est affine : la dérivée vaut $0{,}08$.\nb) La route monte de $0{,}08$ m par mètre parcouru, soit $8$ m pour $100$ m : c'est bien une pente de $8$ %.\n⚠️ Dans la montée, les $350$ m de départ disparaissent à la dérivation : la pente ne dépend pas de l'altitude, seulement de la façon dont elle change.",
+            "a) Sur le plateau, $a$ est constante : $a'(x) = 0$. La route est plate.\nb) Dans la montée, $a$ est affine : la dérivée vaut $0{,}08$.\nc) La route monte de $0{,}08$ m par mètre parcouru, soit $8$ m pour $100$ m : c'est bien une pente de $8$ %.\n⚠️ Dans la montée, les $350$ m de départ disparaissent à la dérivation : la pente ne dépend pas de l'altitude, seulement de la façon dont elle change.",
           schema: ecranSeulement(tableau(["mètres de montée", "0", "100", "200"], ["altitude (m)", 350, 358, 366])),
           micros: ["der_derivee_constante", "der_derivee_identite"],
         },
         {
           titre: "La course de taxi",
           enonce:
-            "Une course de taxi coûte $4$ € de prise en charge, plus $2$ € par kilomètre : pour $x$ km, elle coûte $P(x) = 2x + 4$ euros.\na) Calculer $P'(x)$. Que signifie ce nombre ?\nb) Que devient la prise en charge quand on dérive ? Pourquoi ?\nc) Pour une course de $10$ km, combien coûte un kilomètre de plus ? Et pour une course de $30$ km ?",
+            "Une course de taxi coûte $4$ € de prise en charge, plus $2$ € par kilomètre : pour $x$ km, elle coûte $P(x) = 2x + 4$ euros.\na) Calculer $P'(x)$.\nb) Que signifie ce nombre ?\nc) Que devient la prise en charge quand on dérive ?\nd) Pourquoi la prise en charge disparaît-elle quand on dérive ?\ne) Pour une course de $10$ km, combien coûte un kilomètre de plus ?\nf) Pour une course de $30$ km, combien coûte un kilomètre de plus ?",
           reponses: [
             { question: "a)", attendu: ["2", "P'(x) = 2"] },
-            { question: "c) 10 km", attendu: "2" },
-            { question: "c) 30 km", attendu: "2" },
+            { question: "e)", attendu: "2" },
+            { question: "f)", attendu: "2" },
           ],
           correction:
-            "a) $P'(x) = 2$ : chaque kilomètre de plus coûte $2$ €.\nb) La prise en charge est une constante : sa dérivée est $0$. Elle se paie une fois, au départ, et ne dépend pas de la distance.\nc) $2$ € dans les deux cas : la dérivée d'une fonction affine est la même partout.\n⚠️ Le prix d'une course de $10$ km est $P(10) = 24$ € ; le prix d'un kilomètre de PLUS est $2$ €. Ce ne sont pas les mêmes questions.\n⭐ Sur le dessin, la droite du prix part de $4$ (la prise en charge) ; l'escalier vert : un kilomètre de plus, $2$ € de plus.",
+            "a) $P'(x) = 2$.\nb) Chaque kilomètre de plus coûte $2$ €.\nc) La prise en charge est une constante : sa dérivée est $0$.\nd) Elle se paie une fois, au départ, et ne dépend pas de la distance.\ne) Pour $10$ km, un kilomètre de plus coûte $2$ €.\nf) Pour $30$ km aussi, $2$ € : la dérivée d'une fonction affine est la même partout.\n⚠️ Le prix d'une course de $10$ km est $P(10) = 24$ € ; le prix d'un kilomètre de PLUS est $2$ €. Ce ne sont pas les mêmes questions.\n⭐ Sur le dessin, la droite du prix part de $4$ (la prise en charge) ; l'escalier vert : un kilomètre de plus, $2$ € de plus.",
           schema: ecranSeulement(
             repere([-1, 5, -1, 14], [{ q: [0, 2, 4] }, { pts: [[1, 6], [2, 6], [2, 8]], couleur: VERT }], [{ x: 0, y: 4, label: "" }], undefined, true),
           ),
@@ -293,7 +293,7 @@ export const exercicesDerFormulesPremiere: FicheExercicesData = {
         {
           titre: "L'algue invasive",
           enonce:
-            "Deux modèles décrivent la surface envahie par une algue dans un lac, en m², au bout de $t$ semaines : $A_1(t) = t^2$ (courbe bleue) et $A_2(t) = t^3$ (courbe orange).\na) Calculer $A_1'(t)$ et $A_2'(t)$.\nb) Quel modèle grandit le plus vite à $t = 0{,}5$ ? Et à $t = 2$ ?\nc) Lire sur le dessin la surface envahie à $t = 2$ dans chaque modèle.",
+            "Deux modèles décrivent la surface envahie par une algue dans un lac, en m², au bout de $t$ semaines : $A_1(t) = t^2$ (courbe bleue) et $A_2(t) = t^3$ (courbe orange).\na) Calculer $A_1'(t)$ et $A_2'(t)$.\nb) Quel modèle grandit le plus vite à $t = 0{,}5$ ?\nc) Quel modèle grandit le plus vite à $t = 2$ ?\nd) Lire sur le dessin la surface envahie à $t = 2$ dans chaque modèle.",
           figure: repere([-1, 3, -1, 9], [{ q: [1, 0, 0] }, { p: [1, 0, 0, 0], couleur: ORANGE }], [
             { x: 2, y: 4, label: "" },
             { x: 2, y: 8, label: "" },
@@ -301,13 +301,13 @@ export const exercicesDerFormulesPremiere: FicheExercicesData = {
           reponses: [
             { question: "a) A₁'", attendu: ["2t", "A₁'(t) = 2t"] },
             { question: "a) A₂'", attendu: ["3t^2", "A₂'(t) = 3t^2"] },
-            { question: "b) t = 0,5", attendu: ["A₁", "A1", "A_1"] },
-            { question: "b) t = 2", attendu: ["A₂", "A2", "A_2"] },
-            { question: "c) A₁", attendu: "4" },
-            { question: "c) A₂", attendu: "8" },
+            { question: "b)", attendu: ["A₁", "A1", "A_1"] },
+            { question: "c)", attendu: ["A₂", "A2", "A_2"] },
+            { question: "d) A₁", attendu: "4" },
+            { question: "d) A₂", attendu: "8" },
           ],
           correction:
-            "a) $A_1'(t) = 2t$ et $A_2'(t) = 3t^2$.\nb) À $t = 0{,}5$ : $A_1'(0{,}5) = 2 \\times 0{,}5 = 1$ et $A_2'(0{,}5) = 3 \\times 0{,}5^2 = 0{,}75$. Le modèle $A_1$ grandit le plus vite.\nÀ $t = 2$ : $A_1'(2) = 2 \\times 2 = 4$ et $A_2'(2) = 3 \\times 2^2 = 12$. Le modèle $A_2$ grandit trois fois plus vite.\nc) À $t = 2$ : $4$ m² avec $A_1$, $8$ m² avec $A_2$.\n⚠️ $0{,}5^2 = 0{,}25$ : pour un nombre entre $0$ et $1$, le carré est plus PETIT que le nombre. C'est pourquoi le cube démarre plus lentement.\n⭐ Au début, le cube est en retard ; ensuite, il explose. C'est ce qui rend une invasion difficile à repérer à temps.",
+            "a) $A_1'(t) = 2t$ et $A_2'(t) = 3t^2$.\nb) À $t = 0{,}5$ : $A_1'(0{,}5) = 2 \\times 0{,}5 = 1$ et $A_2'(0{,}5) = 3 \\times 0{,}5^2 = 0{,}75$. Le modèle $A_1$ grandit le plus vite.\nc) À $t = 2$ : $A_1'(2) = 2 \\times 2 = 4$ et $A_2'(2) = 3 \\times 2^2 = 12$. Le modèle $A_2$ grandit trois fois plus vite.\nd) À $t = 2$ : $4$ m² avec $A_1$, $8$ m² avec $A_2$.\n⚠️ $0{,}5^2 = 0{,}25$ : pour un nombre entre $0$ et $1$, le carré est plus PETIT que le nombre. C'est pourquoi le cube démarre plus lentement.\n⭐ Au début, le cube est en retard ; ensuite, il explose. C'est ce qui rend une invasion difficile à repérer à temps.",
           micros: ["der_derivee_carre_cube"],
         },
       ],
@@ -356,7 +356,7 @@ export const exercicesDerFormulesPremiere: FicheExercicesData = {
         {
           titre: "Le cycliste et le scooter",
           enonce:
-            "Un cycliste roule à vitesse constante ; à côté de lui, un scooter démarre. Leurs distances au feu, en hectomètres ($1$ hm $= 100$ m), sont $c(t) = 2t + 1$ pour le cycliste et $s(t) = t^2$ pour le scooter, où $t$ est le temps en minutes.\na) Calculer $c'(t)$ et $s'(t)$.\nb) À quel instant ont-ils la même vitesse ? Donner cette vitesse en km/h.\nc) À $t = 3$, qui est devant ? Qui va le plus vite ?\nd) Sur le dessin, la droite verte est celle du cycliste ($C$) ; la droite orange est la tangente à la courbe du scooter ($S$) en $t = 1$. Pourquoi sont-elles parallèles ?",
+            "Un cycliste roule à vitesse constante ; à côté de lui, un scooter démarre. Leurs distances au feu, en hectomètres ($1$ hm $= 100$ m), sont $c(t) = 2t + 1$ pour le cycliste et $s(t) = t^2$ pour le scooter, où $t$ est le temps en minutes.\na) Calculer $c'(t)$ et $s'(t)$.\nb) À quel instant ont-ils la même vitesse ?\nc) Donner cette vitesse commune en km/h.\nd) À $t = 3$, qui est devant ?\ne) À $t = 3$, qui va le plus vite ?\nf) Sur le dessin, la droite verte est celle du cycliste ($C$) ; la droite orange est la tangente à la courbe du scooter ($S$) en $t = 1$. Pourquoi sont-elles parallèles ?",
           figure: repere(
             [-1, 4, -1, 10],
             [{ q: [1, 0, 0] }, { q: [0, 2, 1], couleur: VERT }, { q: [0, 2, -1], couleur: ORANGE }],
@@ -370,13 +370,13 @@ export const exercicesDerFormulesPremiere: FicheExercicesData = {
           reponses: [
             { question: "a) c'", attendu: ["2", "c'(t) = 2"] },
             { question: "a) s'", attendu: ["2t", "s'(t) = 2t"] },
-            { question: "b) instant", attendu: "1" },
-            { question: "b) km/h", attendu: "12" },
-            { question: "c) devant", attendu: ["le scooter", "scooter"] },
-            { question: "c) plus vite", attendu: ["le scooter", "scooter"] },
+            { question: "b)", attendu: "1" },
+            { question: "c)", attendu: "12" },
+            { question: "d)", attendu: ["le scooter", "scooter"] },
+            { question: "e)", attendu: ["le scooter", "scooter"] },
           ],
           correction:
-            "a) $c'(t) = 2$ : le cycliste roule toujours à $2$ hm par minute.\n$s'(t) = 2t$ : la vitesse du scooter augmente avec le temps.\nb) $2t = 2$ donne $t = 1$ : au bout d'une minute, ils roulent à la même vitesse.\n$2$ hm par minute, c'est $200$ m par minute, soit $200 \\times 60 = 12\\,000$ m par heure : $12$ km/h.\nc) $c(3) = 7$ et $s(3) = 9$ : le scooter est devant, à $900$ m contre $700$ m.\nSa vitesse : $s'(3) = 6$ hm par minute, soit $36$ km/h, contre $12$ km/h pour le cycliste. Le scooter va le plus vite.\nd) Deux droites de même coefficient directeur sont parallèles. La droite du cycliste a pour pente $2$ ; la tangente au scooter en $1$ a pour pente $s'(1) = 2 \\times 1 = 2$.\n⚠️ À $t = 1$, ils vont aussi vite, mais ils ne sont pas au même endroit : $c(1) = 3$ et $s(1) = 1$. Même vitesse ne veut pas dire même position.",
+            "a) $c'(t) = 2$ : le cycliste roule toujours à $2$ hm par minute.\n$s'(t) = 2t$ : la vitesse du scooter augmente avec le temps.\nb) $2t = 2$ donne $t = 1$ : au bout d'une minute, ils roulent à la même vitesse.\nc) $2$ hm par minute, c'est $200$ m par minute, soit $200 \\times 60 = 12\\,000$ m par heure : $12$ km/h.\nd) $c(3) = 7$ et $s(3) = 9$ : le scooter est devant, à $900$ m contre $700$ m.\ne) Sa vitesse : $s'(3) = 6$ hm par minute, soit $36$ km/h, contre $12$ km/h pour le cycliste. Le scooter va le plus vite.\nf) Deux droites de même coefficient directeur sont parallèles. La droite du cycliste a pour pente $2$ ; la tangente au scooter en $1$ a pour pente $s'(1) = 2 \\times 1 = 2$.\n⚠️ À $t = 1$, ils vont aussi vite, mais ils ne sont pas au même endroit : $c(1) = 3$ et $s(1) = 1$. Même vitesse ne veut pas dire même position.",
           micros: ["der_derivee_identite", "der_derivee_carre_cube"],
         },
         {
@@ -398,19 +398,19 @@ export const exercicesDerFormulesPremiere: FicheExercicesData = {
         {
           titre: "L'enclos des moutons",
           enonce:
-            "Un éleveur construit un enclos carré de côté $x$ mètres pour ses moutons. L'aire de l'enclos est $A(x) = x^2$, en m² ; la longueur de clôture est $L(x) = 4x$, en m ; le portail coûte $150$ €, quelle que soit la taille : $P(x) = 150$.\na) Calculer $A'(x)$, $L'(x)$ et $P'(x)$.\nb) Pour un enclos de $10$ m de côté, que gagne-t-on, environ, en allongeant le côté d'un mètre ? Combien faut-il de clôture en plus ? Le portail coûte-t-il plus cher ?\nc) Pour quel côté a-t-on $A'(x) = L'(x)$ ?\nd) Au-delà, un mètre de côté en plus apporte-t-il plus de m² d'herbe que de mètres de clôture ?",
+            "Un éleveur construit un enclos carré de côté $x$ mètres pour ses moutons. L'aire de l'enclos est $A(x) = x^2$, en m² ; la longueur de clôture est $L(x) = 4x$, en m ; le portail coûte $150$ €, quelle que soit la taille : $P(x) = 150$.\na) Calculer $A'(x)$, $L'(x)$ et $P'(x)$.\nb) Pour un enclos de $10$ m de côté, combien de m² d'herbe gagne-t-on, environ, en allongeant le côté d'un mètre ?\nc) Pour ce même allongement, combien faut-il de clôture en plus ?\nd) Le portail coûte-t-il plus cher ?\ne) Pour quel côté a-t-on $A'(x) = L'(x)$ ?\nf) Au-delà, un mètre de côté en plus apporte-t-il plus de m² d'herbe que de mètres de clôture ?",
           reponses: [
             { question: "a) A'", attendu: ["2x", "A'(x) = 2x"] },
             { question: "a) L'", attendu: ["4", "L'(x) = 4"] },
             { question: "a) P'", attendu: ["0", "P'(x) = 0"] },
-            { question: "b) herbe", attendu: "20" },
-            { question: "b) clôture", attendu: "4" },
-            { question: "b) portail", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "2" },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: "20" },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "2" },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $A'(x) = 2x$ ; $L'(x) = 4$ ; $P'(x) = 0$.\nb) $A'(10) = 20$ : environ $20$ m² d'herbe en plus (exactement $A(11) - A(10) = 121 - 100 = 21$).\n$L'(10) = 4$ : $4$ m de clôture en plus, un mètre par côté.\nLe portail ne coûte rien de plus : sa dérivée est nulle.\nc) $2x = 4$ donne $x = 2$.\nd) Oui : pour $x > 2$, on a $2x > 4$. Chaque mètre de côté ajoute plus de m² d'herbe que de mètres de clôture, et l'écart grandit avec l'enclos.\n⭐ Sur le dessin, la tangente orange à la parabole en $x = 2$ est parallèle à la droite verte de la clôture : même pente, $4$.\n⚠️ On ne compare pas $A(x)$ et $L(x)$, des m² et des m : on compare ce que rapporte un mètre DE PLUS.",
+            "a) $A'(x) = 2x$ ; $L'(x) = 4$ ; $P'(x) = 0$.\nb) $A'(10) = 20$ : environ $20$ m² d'herbe en plus (exactement $A(11) - A(10) = 121 - 100 = 21$).\nc) $L'(10) = 4$ : $4$ m de clôture en plus, un mètre par côté.\nd) Le portail ne coûte rien de plus : sa dérivée est nulle.\ne) $2x = 4$ donne $x = 2$.\nf) Oui : pour $x > 2$, on a $2x > 4$. Chaque mètre de côté ajoute plus de m² d'herbe que de mètres de clôture, et l'écart grandit avec l'enclos.\n⭐ Sur le dessin, la tangente orange à la parabole en $x = 2$ est parallèle à la droite verte de la clôture : même pente, $4$.\n⚠️ On ne compare pas $A(x)$ et $L(x)$, des m² et des m : on compare ce que rapporte un mètre DE PLUS.",
           schema: ecranSeulement(
             repere([-1, 5, -1, 10], [{ q: [1, 0, 0] }, { q: [0, 4, 0], couleur: VERT }, { q: [0, 4, -4], couleur: ORANGE }], [{ x: 2, y: 4, label: "" }], undefined, true),
           ),

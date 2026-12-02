@@ -370,14 +370,14 @@ export const exercicesThales3e: FicheExercicesData = {
         },
         {
           enonce:
-            "$M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. On donne $AM = 6$ cm, $MB = 4$ cm et $AN = 9$ cm.\na) Calculer $AB$.\nb) Calculer $AC$, puis $NC$.",
+            "$M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. On donne $AM = 6$ cm, $MB = 4$ cm et $AN = 9$ cm.\na) Calculer $AB$.\nb) Calculer $AC$.\nc) Calculer $NC$.",
           reponses: [
             { question: "a)", attendu: "10" },
-            { question: "b) AC", attendu: "15" },
-            { question: "b) NC", attendu: "6" },
+            { question: "b)", attendu: "15" },
+            { question: "c)", attendu: "6" },
           ],
           correction:
-            "a) $M$ est sur le segment $[AB]$ : $AB = AM + MB = 6 + 4 = 10$ cm.\nb) Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$, soit $\\dfrac{6}{10} = \\dfrac{9}{AC}$.\nProduit en croix : $AC = \\dfrac{10 \\times 9}{6} = 15$ cm.\nPuis $NC = AC - AN = 15 - 9 = 6$ cm.\n⛔ Le piège : écrire $\\dfrac{AM}{MB} = \\dfrac{AN}{AC}$, avec $MB = 4$. $[MB]$ n'est un côté d'aucun des deux triangles : chaque longueur du quotient part de $A$. Ce calcul donnerait $AC = \\dfrac{4 \\times 9}{6} = 6$ cm, plus court que $AN$ : absurde.\nRéponse : $AB = 10$ cm, $AC = 15$ cm et $NC = 6$ cm.",
+            "a) $M$ est sur le segment $[AB]$ : $AB = AM + MB = 6 + 4 = 10$ cm.\nb) Les droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$, soit $\\dfrac{6}{10} = \\dfrac{9}{AC}$.\nProduit en croix : $AC = \\dfrac{10 \\times 9}{6} = 15$ cm.\nc) $NC = AC - AN = 15 - 9 = 6$ cm.\n⛔ Le piège : écrire $\\dfrac{AM}{MB} = \\dfrac{AN}{AC}$, avec $MB = 4$. $[MB]$ n'est un côté d'aucun des deux triangles : chaque longueur du quotient part de $A$. Ce calcul donnerait $AC = \\dfrac{4 \\times 9}{6} = 6$ cm, plus court que $AN$ : absurde.\nRéponse : $AB = 10$ cm, $AC = 15$ cm et $NC = 6$ cm.",
           schema: thales({ A: [0, 0], B: [10, 0], C: [12, 9], M: [6, 0], N: [7.2, 5.4], cotes: { AM: "6 cm", MB: "4 cm", AN: "9 cm", NC: "6 cm" }, trouve: ["NC"] }),
           micros: ["thales_rapport", "thales_calculer_longueur"],
         },
@@ -465,15 +465,15 @@ export const exercicesThales3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans le triangle $ABC$, $M \\in [AB]$ et $N \\in [AC]$, avec $(MN) // (BC)$. On donne $AM = 4$ cm, $MB = 6$ cm, $AC = 12{,}5$ cm et $BC = 9$ cm.\na) Calculer $AN$, puis $NC$.\nb) Calculer $MN$.\nc) Calculer le périmètre du quadrilatère $MBCN$.",
+            "Dans le triangle $ABC$, $M \\in [AB]$ et $N \\in [AC]$, avec $(MN) // (BC)$. On donne $AM = 4$ cm, $MB = 6$ cm, $AC = 12{,}5$ cm et $BC = 9$ cm.\na) Calculer $AN$.\nb) Calculer $NC$.\nc) Calculer $MN$.\nd) Calculer le périmètre du quadrilatère $MBCN$.",
           reponses: [
-            { question: "a) AN", attendu: "5" },
-            { question: "a) NC", attendu: "7,5" },
-            { question: "b)", attendu: "3,6" },
-            { question: "c)", attendu: "26,1" },
+            { question: "a)", attendu: "5" },
+            { question: "b)", attendu: "7,5" },
+            { question: "c)", attendu: "3,6" },
+            { question: "d)", attendu: "26,1" },
           ],
           correction:
-            "a) D'abord la longueur du grand côté : $AB = AM + MB = 4 + 6 = 10$ cm.\nLes droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$, soit $\\dfrac{4}{10} = \\dfrac{AN}{12{,}5} = \\dfrac{MN}{9}$.\n$AN = \\dfrac{12{,}5 \\times 4}{10} = 5$ cm, puis $NC = 12{,}5 - 5 = 7{,}5$ cm.\nb) $MN = \\dfrac{9 \\times 4}{10} = 3{,}6$ cm.\nc) Le quadrilatère $MBCN$ a pour côtés $[MB]$, $[BC]$, $[CN]$ et $[NM]$ : $6 + 9 + 7{,}5 + 3{,}6 = 26{,}1$ cm.\n⛔ Le piège : mettre $MB = 6$ au dénominateur du premier quotient. Le quotient de Thalès, c'est $\\dfrac{AM}{AB}$, avec $AB = 10$.\nRéponse : $AN = 5$ cm, $NC = 7{,}5$ cm, $MN = 3{,}6$ cm, et le périmètre de $MBCN$ vaut $26{,}1$ cm.",
+            "a) D'abord la longueur du grand côté : $AB = AM + MB = 4 + 6 = 10$ cm.\nLes droites $(BM)$ et $(CN)$ sont sécantes en $A$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$, soit $\\dfrac{4}{10} = \\dfrac{AN}{12{,}5} = \\dfrac{MN}{9}$.\n$AN = \\dfrac{12{,}5 \\times 4}{10} = 5$ cm.\nb) $NC = 12{,}5 - 5 = 7{,}5$ cm.\nc) $MN = \\dfrac{9 \\times 4}{10} = 3{,}6$ cm.\nd) Le quadrilatère $MBCN$ a pour côtés $[MB]$, $[BC]$, $[CN]$ et $[NM]$ : $6 + 9 + 7{,}5 + 3{,}6 = 26{,}1$ cm.\n⛔ Le piège : mettre $MB = 6$ au dénominateur du premier quotient. Le quotient de Thalès, c'est $\\dfrac{AM}{AB}$, avec $AB = 10$.\nRéponse : $AN = 5$ cm, $NC = 7{,}5$ cm, $MN = 3{,}6$ cm, et le périmètre de $MBCN$ vaut $26{,}1$ cm.",
           schema: thales({ A: [0, 0], B: [10, 0], C: [8.7625, 8.91461], M: [4, 0], N: [3.505, 3.565844], cotes: { AM: "4 cm", MB: "6 cm", AC: "AC = 12,5 cm", BC: "9 cm", AN: "5 cm", MN: "3,6 cm" }, trouve: ["AN", "MN"] }),
           micros: ["thales_calculer_longueur", "thales_rediger"],
         },

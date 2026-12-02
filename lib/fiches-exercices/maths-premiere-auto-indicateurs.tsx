@@ -198,9 +198,9 @@ export const exercicesAutoIndicateursPremiere: FicheExercicesData = {
         },
         {
           titre: "Le service client",
-          enonce: "Voici la durée de $12$ appels à un service client, en minutes : $3$, $8$, $5$, $12$, $4$, $6$, $15$, $7$, $5$, $9$, $4$, $10$.\na) Déterminer la médiane, $Q_1$ et $Q_3$.\nb) Calculer l'écart interquartile, puis tracer le diagramme en boîte.",
+          enonce: "Voici la durée de $12$ appels à un service client, en minutes : $3$, $8$, $5$, $12$, $4$, $6$, $15$, $7$, $5$, $9$, $4$, $10$.\na) Déterminer la médiane, $Q_1$ et $Q_3$.\nb) Calculer l'écart interquartile.\nc) Tracer le diagramme en boîte.",
           correction:
-            "On range : $3$, $4$, $4$, $5$, $5$, $6$, $7$, $8$, $9$, $10$, $12$, $15$.\na) $12$ valeurs : la médiane est la moyenne des $6^e$ et $7^e$, $\\dfrac{6 + 7}{2} = 6{,}5$ minutes.\n$\\dfrac{12}{4} = 3$ : $Q_1$ est la $3^e$ valeur, $Q_1 = 4$. $\\dfrac{3 \\times 12}{4} = 9$ : $Q_3$ est la $9^e$ valeur, $Q_3 = 9$.\nb) $Q_3 - Q_1 = 9 - 4 = 5$ minutes : la moitié centrale des appels dure entre $4$ et $9$ minutes.\nLa boîte va de $4$ à $9$, les moustaches de $3$ à $15$.\n⚠️ La moustache de droite est longue : quelques appels durent beaucoup plus que les autres.",
+            "On range : $3$, $4$, $4$, $5$, $5$, $6$, $7$, $8$, $9$, $10$, $12$, $15$.\na) $12$ valeurs : la médiane est la moyenne des $6^e$ et $7^e$, $\\dfrac{6 + 7}{2} = 6{,}5$ minutes.\n$\\dfrac{12}{4} = 3$ : $Q_1$ est la $3^e$ valeur, $Q_1 = 4$. $\\dfrac{3 \\times 12}{4} = 9$ : $Q_3$ est la $9^e$ valeur, $Q_3 = 9$.\nb) $Q_3 - Q_1 = 9 - 4 = 5$ minutes : la moitié centrale des appels dure entre $4$ et $9$ minutes.\nc) La boîte va de $4$ à $9$, les moustaches de $3$ à $15$.\n⚠️ La moustache de droite est longue : quelques appels durent beaucoup plus que les autres.",
           schema: boite([{ min: 3, q1: 4, mediane: 6.5, q3: 9, max: 15 }], { min: 2, max: 16, step: 1 }),
           reponses: [
             { question: "a) médiane", attendu: "6,5" },
@@ -306,7 +306,7 @@ export const exercicesAutoIndicateursPremiere: FicheExercicesData = {
         },
         {
           titre: "Deux quartiers",
-          enonce: "Les boîtes donnent les loyers, en euros par m², des appartements de deux quartiers d'une ville (modèle).\na) Comparer les loyers médians.\nb) Comparer les écarts interquartiles, puis les étendues.\nc) Un étudiant cherche un loyer d'au plus $13$ € le m². Dans quel quartier est-il sûr de trouver le plus d'appartements en proportion ?\nd) Peut-on connaître le loyer moyen de chaque quartier ?",
+          enonce: "Les boîtes donnent les loyers, en euros par m², des appartements de deux quartiers d'une ville (modèle).\na) Comparer les loyers médians.\nb) Comparer les écarts interquartiles.\nc) Comparer les étendues.\nd) Un étudiant cherche un loyer d'au plus $13$ € le m². Dans quel quartier est-il sûr de trouver le plus d'appartements en proportion ?\ne) Peut-on connaître le loyer moyen de chaque quartier ?",
           figure: boite(
             [
               { label: "Nord", min: 8, q1: 10, mediane: 12, q3: 13, max: 20 },
@@ -315,21 +315,21 @@ export const exercicesAutoIndicateursPremiere: FicheExercicesData = {
             { min: 6, max: 22, step: 2 },
           ),
           correction:
-            "a) Même médiane, $12$ € le m² : la moitié des appartements de chaque quartier sont à $12$ € ou moins.\nb) Écarts interquartiles : Nord $13 - 10 = 3$, Sud $16 - 11 = 5$. Au centre, le Sud est plus dispersé.\nÉtendues : Nord $20 - 8 = 12$, Sud $18 - 9 = 9$. Aux extrêmes, c'est le Nord.\nc) Au Nord, $Q_3 = 13$ : au moins $75$ % des appartements sont à $13$ € ou moins.\nAu Sud, $13$ est entre la médiane et $Q_3$ : on est sûr d'au moins $50$ % seulement. C'est le Nord.\nd) Non : une boîte donne cinq nombres, jamais la moyenne.\n⭐ Même médiane, deux quartiers très différents : un seul nombre ne suffit pas.",
+            "a) Même médiane, $12$ € le m² : la moitié des appartements de chaque quartier sont à $12$ € ou moins.\nb) Écarts interquartiles : Nord $13 - 10 = 3$, Sud $16 - 11 = 5$. Au centre, le Sud est plus dispersé.\nc) Étendues : Nord $20 - 8 = 12$, Sud $18 - 9 = 9$. Aux extrêmes, c'est le Nord.\nd) Au Nord, $Q_3 = 13$ : au moins $75$ % des appartements sont à $13$ € ou moins.\nAu Sud, $13$ est entre la médiane et $Q_3$ : on est sûr d'au moins $50$ % seulement. C'est le Nord.\ne) Non : une boîte donne cinq nombres, jamais la moyenne.\n⭐ Même médiane, deux quartiers très différents : un seul nombre ne suffit pas.",
           reponses: [
             { question: "a) médiane", attendu: "12 €" },
             { question: "b) EI Nord", attendu: "3" },
             { question: "b) EI Sud", attendu: "5" },
-            { question: "b) étendue Nord", attendu: "12" },
-            { question: "b) étendue Sud", attendu: "9" },
-            { question: "c)", attendu: ["Nord", "le Nord"] },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "c) étendue Nord", attendu: "12" },
+            { question: "c) étendue Sud", attendu: "9" },
+            { question: "d)", attendu: ["Nord", "le Nord"] },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           micros: ["auto_stat_boites", "auto_stat_quartiles", "auto_stat_interpreter_indicateurs"],
         },
         {
           titre: "L'âge des salariés",
-          enonce: "Le diagramme donne la répartition par âge des $50$ salariés d'une entreprise (modèle), en classes de $10$ ans : de $20$ à $30$ ans, de $30$ à $40$ ans, etc.\na) Estimer l'âge moyen.\nb) Dans quelle classe se trouve l'âge médian ?\nc) Si personne ne part et personne n'arrive, quel sera l'âge moyen dans $10$ ans ?\nd) Quelle part des salariés a $50$ ans ou plus ? Pourquoi la direction s'y intéresse-t-elle ?",
+          enonce: "Le diagramme donne la répartition par âge des $50$ salariés d'une entreprise (modèle), en classes de $10$ ans : de $20$ à $30$ ans, de $30$ à $40$ ans, etc.\na) Estimer l'âge moyen.\nb) Dans quelle classe se trouve l'âge médian ?\nc) Si personne ne part et personne n'arrive, quel sera l'âge moyen dans $10$ ans ?\nd) Quelle part des salariés a $50$ ans ou plus ?\ne) Pourquoi la direction s'intéresse-t-elle à cette part ?",
           figure: diagramme("barres", [
             { label: "20-30 ans", value: 12 },
             { label: "30-40", value: 18 },
@@ -337,7 +337,7 @@ export const exercicesAutoIndicateursPremiere: FicheExercicesData = {
             { label: "50-60", value: 6 },
           ]),
           correction:
-            "a) Centres : $25$, $35$, $45$ et $55$ ans.\n$25 \\times 12 + 35 \\times 18 + 45 \\times 14 + 55 \\times 6 = 300 + 630 + 630 + 330 = 1\\,890$.\n$\\dfrac{1\\,890}{50} = 37{,}8$ ans (diviser par $50$, c'est multiplier par $2$ puis diviser par $100$).\nb) $50$ salariés : la médiane est entre le $25^e$ et le $26^e$. Effectifs cumulés : $12$, puis $30$. Ils sont dans la classe $[30\\,;\\,40[$.\nc) Chacun a $10$ ans de plus : la moyenne augmente aussi de $10$, soit environ $47{,}8$ ans.\nd) $\\dfrac{6}{50} = \\dfrac{12}{100} = 12$ %. Ce sont les prochains départs à la retraite : il faudra recruter ou former pour les remplacer.\n⚠️ Au a), c'est une ESTIMATION : on a remplacé chaque âge par le centre de sa classe.",
+            "a) Centres : $25$, $35$, $45$ et $55$ ans.\n$25 \\times 12 + 35 \\times 18 + 45 \\times 14 + 55 \\times 6 = 300 + 630 + 630 + 330 = 1\\,890$.\n$\\dfrac{1\\,890}{50} = 37{,}8$ ans (diviser par $50$, c'est multiplier par $2$ puis diviser par $100$).\nb) $50$ salariés : la médiane est entre le $25^e$ et le $26^e$. Effectifs cumulés : $12$, puis $30$. Ils sont dans la classe $[30\\,;\\,40[$.\nc) Chacun a $10$ ans de plus : la moyenne augmente aussi de $10$, soit environ $47{,}8$ ans.\nd) $\\dfrac{6}{50} = \\dfrac{12}{100} = 12$ %.\ne) Ce sont les prochains départs à la retraite : il faudra recruter ou former pour les remplacer.\n⚠️ Au a), c'est une ESTIMATION : on a remplacé chaque âge par le centre de sa classe.",
           reponses: [
             { question: "a)", attendu: "37,8" },
             { question: "b)", attendu: ["[30 ; 40[", "entre 30 et 40 ans", "entre 30 et 40", "de 30 à 40 ans", "30 à 40 ans"] },

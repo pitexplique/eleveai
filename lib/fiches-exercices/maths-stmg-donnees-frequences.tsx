@@ -95,14 +95,14 @@ export const exercicesDonneesFrequencesStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une orthophoniste prépare un jeu de lettres pour ses patients. L'alphabet français compte 26 lettres, dont 6 voyelles : a, e, i, o, u et y.\na) Quelle est la fréquence des voyelles dans l'alphabet ? Donne une fraction simplifiée, puis un pourcentage arrondi au dixième.\nb) Quelle est la fréquence des consonnes, en pourcentage arrondi au dixième ?",
+            "Une orthophoniste prépare un jeu de lettres pour ses patients. L'alphabet français compte 26 lettres, dont 6 voyelles : a, e, i, o, u et y.\na) Quelle est la fréquence des voyelles dans l'alphabet, en fraction simplifiée ?\nb) Quelle est la fréquence des voyelles, en pourcentage arrondi au dixième ?\nc) Quelle est la fréquence des consonnes, en pourcentage arrondi au dixième ?",
           reponses: [
-            { question: "a) fraction", attendu: "3/13", exact: true },
-            { question: "a) pourcentage", attendu: "23,1 %" },
-            { question: "b)", attendu: "76,9 %" },
+            { question: "a)", attendu: "3/13", exact: true },
+            { question: "b)", attendu: "23,1 %" },
+            { question: "c)", attendu: "76,9 %" },
           ],
           correction:
-            "La population de référence : les 26 lettres de l'alphabet.\na) $\\dfrac{6}{26} = \\dfrac{3}{13}$, en simplifiant par 2.\n$6 \\div 26 \\approx 0{,}2308$, soit environ 23,1 %.\nb) Les consonnes : $26 - 6 = 20$ lettres. $20 \\div 26 \\approx 0{,}7692$, soit environ 76,9 %.\nContrôle : $23{,}1 + 76{,}9 = 100$.\n⛔ Le piège : oublier le y. Il compte parmi les six voyelles de l'alphabet.\nRéponse : a) $\\dfrac{3}{13}$, environ 23,1 % ; b) environ 76,9 %.",
+            "La population de référence : les 26 lettres de l'alphabet.\na) $\\dfrac{6}{26} = \\dfrac{3}{13}$, en simplifiant par 2.\nb) $6 \\div 26 \\approx 0{,}2308$, soit environ 23,1 %.\nc) Les consonnes : $26 - 6 = 20$ lettres. $20 \\div 26 \\approx 0{,}7692$, soit environ 76,9 %.\nContrôle : $23{,}1 + 76{,}9 = 100$.\n⛔ Le piège : oublier le y. Il compte parmi les six voyelles de l'alphabet.\nRéponse : a) $\\dfrac{3}{13}$ ; b) environ 23,1 % ; c) environ 76,9 %.",
           schema: ecranSeulement(
             camembert([
               { label: "voyelles", value: 6 },
@@ -307,14 +307,15 @@ export const exercicesDonneesFrequencesStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un concepteur de jeux de société étudie le jeu de 52 cartes : 4 couleurs (cœur, carreau, trèfle, pique) de 13 cartes, dont 3 figures (roi, dame, valet) par couleur. Arrondis au dixième de pour cent.\na) Parmi les cœurs, quelle est la fréquence des figures ?\nb) Parmi les figures, quelle est la fréquence des cœurs ?\nc) Quelle est la fréquence des figures dans tout le jeu ?\nd) Compare a) et c). Que remarques-tu ?",
+            "Un concepteur de jeux de société étudie le jeu de 52 cartes : 4 couleurs (cœur, carreau, trèfle, pique) de 13 cartes, dont 3 figures (roi, dame, valet) par couleur. Arrondis au dixième de pour cent.\na) Parmi les cœurs, quelle est la fréquence des figures ?\nb) Parmi les figures, quelle est la fréquence des cœurs ?\nc) Quelle est la fréquence des figures dans tout le jeu ?\nd) Compare les fréquences du a) et du c).\ne) Savoir que la carte est un cœur change-t-il la part des figures ? Réponds oui ou non.",
           reponses: [
             { question: "a)", attendu: "23,1 %" },
             { question: "b)", attendu: "25 %" },
             { question: "c)", attendu: "23,1 %" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "Je range le jeu dans un tableau croisé : 4 lignes (les couleurs), 2 colonnes (figure ou non). Chaque ligne : 3 figures, 10 autres cartes, 13 en tout.\na) La ligne « Cœur », 13 cartes : $3 \\div 13 \\approx 0{,}2308$, soit environ 23,1 %.\nb) La colonne « Figure », $4 \\times 3 = 12$ cartes : $3 \\div 12 = 0{,}25$, soit 25 %.\nc) $12 \\div 52 \\approx 0{,}2308$, soit environ 23,1 %.\nd) Les deux fréquences sont égales : $\\dfrac{3}{13} = \\dfrac{12}{52}$. Savoir que la carte est un cœur ne change pas la part des figures.\n⛔ Le piège au b) : diviser par 52. « Parmi les figures » : le dénominateur est 12.\nRéponse : a) environ 23,1 % ; b) 25 % ; c) environ 23,1 % ; d) elles sont égales.",
+            "Je range le jeu dans un tableau croisé : 4 lignes (les couleurs), 2 colonnes (figure ou non). Chaque ligne : 3 figures, 10 autres cartes, 13 en tout.\na) La ligne « Cœur », 13 cartes : $3 \\div 13 \\approx 0{,}2308$, soit environ 23,1 %.\nb) La colonne « Figure », $4 \\times 3 = 12$ cartes : $3 \\div 12 = 0{,}25$, soit 25 %.\nc) $12 \\div 52 \\approx 0{,}2308$, soit environ 23,1 %.\nd) Les deux fréquences sont égales : $\\dfrac{3}{13} = \\dfrac{12}{52}$.\ne) Non : savoir que la carte est un cœur ne change pas la part des figures.\n⛔ Le piège au b) : diviser par 52. « Parmi les figures » : le dénominateur est 12.\nRéponse : a) environ 23,1 % ; b) 25 % ; c) environ 23,1 % ; d) elles sont égales ; e) non.",
           schema: ecranSeulement(
             croise(["", "Figure", "Autre carte", "Total"], [
               ["Cœur", 3, 10, 13],
@@ -351,7 +352,7 @@ export const exercicesDonneesFrequencesStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une agronome étudie 200 parcelles de vigne (modèle) : traitées ou non contre une maladie, malades ou saines. Une coopérative affirme : « 60 % des parcelles malades avaient été traitées : le traitement ne sert à rien. »\na) Vérifie le pourcentage de la coopérative.\nb) Parmi les parcelles traitées, quelle est la fréquence des parcelles malades ? Parmi les non traitées ?\nc) Le raisonnement de la coopérative est-il juste ?",
+            "Une agronome étudie 200 parcelles de vigne (modèle) : traitées ou non contre une maladie, malades ou saines. Une coopérative affirme : « 60 % des parcelles malades avaient été traitées : le traitement ne sert à rien. »\na) Vérifie le pourcentage de la coopérative.\nb) Parmi les parcelles traitées, quelle est la fréquence des parcelles malades ?\nc) Parmi les parcelles non traitées, quelle est la fréquence des parcelles malades ?\nd) Le raisonnement de la coopérative est-il juste ?",
           figure: croise(["", "Malade", "Saine", "Total"], [
             ["Traitée", 30, 120, 150],
             ["Non traitée", 20, 30, 50],
@@ -359,11 +360,12 @@ export const exercicesDonneesFrequencesStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "60 %" },
-            { question: "b)", attendu: "20 % ; 40 %", ordre: true },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "20 %" },
+            { question: "c)", attendu: "40 %" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) « Parmi les parcelles malades » : la colonne, 50 parcelles. $30 \\div 50 = 0{,}6$, soit 60 %. Le pourcentage est juste.\nb) Ligne « Traitée », 150 : $30 \\div 150 = 0{,}2$, soit 20 %.\nLigne « Non traitée », 50 : $20 \\div 50 = 0{,}4$, soit 40 %.\nc) Non. Une parcelle traitée tombe malade deux fois moins souvent (20 % contre 40 %). Si les malades sont surtout des parcelles traitées, c'est que presque toutes les parcelles sont traitées : 150 sur 200.\n⛔ Le piège : juger un traitement « parmi les malades ». Pour comparer, je calcule la fréquence des malades DANS chaque groupe.\nRéponse : a) 60 %, juste ; b) 20 % et 40 % ; c) non, le traitement divise par deux la fréquence de la maladie.",
+            "a) « Parmi les parcelles malades » : la colonne, 50 parcelles. $30 \\div 50 = 0{,}6$, soit 60 %. Le pourcentage est juste.\nb) Ligne « Traitée », 150 : $30 \\div 150 = 0{,}2$, soit 20 %.\nc) Ligne « Non traitée », 50 : $20 \\div 50 = 0{,}4$, soit 40 %.\nd) Non. Une parcelle traitée tombe malade deux fois moins souvent (20 % contre 40 %). Si les malades sont surtout des parcelles traitées, c'est que presque toutes les parcelles sont traitées : 150 sur 200.\n⛔ Le piège : juger un traitement « parmi les malades ». Pour comparer, je calcule la fréquence des malades DANS chaque groupe.\nRéponse : a) 60 %, juste ; b) 20 % ; c) 40 % ; d) non, le traitement divise par deux la fréquence de la maladie.",
           micros: ["don_freq_interpreter", "don_freq_conditionnelle"],
         },
         {
@@ -441,14 +443,15 @@ export const exercicesDonneesFrequencesStmg: FicheExercicesData = {
         {
           titre: "Les week-ends de 2026",
           enonce:
-            "La planificatrice d'un parc de loisirs prépare l'année 2026. Les quatre trimestres comptent 90, 91, 92 et 92 jours, et chacun compte exactement 26 jours de week-end (samedis et dimanches). Arrondis au dixième de pour cent.\na) Dresse le tableau croisé trimestre × type de jour, marges comprises.\nb) Parmi les jours du 1er trimestre, quelle est la fréquence des jours de week-end ? Parmi ceux du 3e trimestre ?\nc) Parmi les jours de week-end de l'année, quelle est la part du 1er trimestre ?\nd) Quelle est la fréquence des jours de week-end sur toute l'année ?",
+            "La planificatrice d'un parc de loisirs prépare l'année 2026. Les quatre trimestres comptent 90, 91, 92 et 92 jours, et chacun compte exactement 26 jours de week-end (samedis et dimanches). Arrondis au dixième de pour cent.\na) Dresse le tableau croisé trimestre × type de jour, marges comprises.\nb) Parmi les jours du 1er trimestre, quelle est la fréquence des jours de week-end ?\nc) Parmi les jours du 3e trimestre, quelle est la fréquence des jours de week-end ?\nd) Parmi les jours de week-end de l'année, quelle est la part du 1er trimestre ?\ne) Quelle est la fréquence des jours de week-end sur toute l'année ?",
           reponses: [
-            { question: "b)", attendu: "28,9 % ; 28,3 %", ordre: true },
-            { question: "c)", attendu: "25 %" },
-            { question: "d)", attendu: "28,5 %" },
+            { question: "b)", attendu: "28,9 %" },
+            { question: "c)", attendu: "28,3 %" },
+            { question: "d)", attendu: "25 %" },
+            { question: "e)", attendu: "28,5 %" },
           ],
           correction:
-            "a) Pour chaque trimestre, les jours de semaine : $90 - 26 = 64$ ; $91 - 26 = 65$ ; $92 - 26 = 66$ ; $92 - 26 = 66$.\nLes marges : $26 \\times 4 = 104$ jours de week-end, $64 + 65 + 66 + 66 = 261$ jours de semaine, et $104 + 261 = 365$ jours.\nb) 1er trimestre : $26 \\div 90 \\approx 0{,}2889$, soit environ 28,9 %. 3e trimestre : $26 \\div 92 \\approx 0{,}2826$, soit environ 28,3 %.\nc) La colonne « Week-end », 104 : $26 \\div 104 = 0{,}25$, soit 25 %.\nd) $104 \\div 365 \\approx 0{,}2849$, soit environ 28,5 %.\n⭐ Même effectif, 26, et pourtant des fréquences différentes : le dénominateur change d'un trimestre à l'autre.\n⛔ Le piège au c) : diviser 26 par 90. « Parmi les jours de week-end » : le dénominateur est la marge des week-ends, 104.\nRéponse : a) le tableau ci-dessous ; b) environ 28,9 % et 28,3 % ; c) 25 % ; d) environ 28,5 %.",
+            "a) Pour chaque trimestre, les jours de semaine : $90 - 26 = 64$ ; $91 - 26 = 65$ ; $92 - 26 = 66$ ; $92 - 26 = 66$.\nLes marges : $26 \\times 4 = 104$ jours de week-end, $64 + 65 + 66 + 66 = 261$ jours de semaine, et $104 + 261 = 365$ jours.\nb) 1er trimestre : $26 \\div 90 \\approx 0{,}2889$, soit environ 28,9 %.\nc) 3e trimestre : $26 \\div 92 \\approx 0{,}2826$, soit environ 28,3 %.\nd) La colonne « Week-end », 104 : $26 \\div 104 = 0{,}25$, soit 25 %.\ne) $104 \\div 365 \\approx 0{,}2849$, soit environ 28,5 %.\n⭐ Même effectif, 26, et pourtant des fréquences différentes : le dénominateur change d'un trimestre à l'autre.\n⛔ Le piège au d) : diviser 26 par 90. « Parmi les jours de week-end » : le dénominateur est la marge des week-ends, 104.\nRéponse : a) le tableau ci-dessous ; b) environ 28,9 % ; c) environ 28,3 % ; d) 25 % ; e) environ 28,5 %.",
           schema: ecranSeulement(
             croise(["", "Semaine", "Week-end", "Total"], [
               ["1er trimestre", 64, 26, 90],
@@ -463,7 +466,7 @@ export const exercicesDonneesFrequencesStmg: FicheExercicesData = {
         {
           titre: "Le plan de mobilité",
           enonce:
-            "Le responsable RSE d'une entreprise prépare son plan de mobilité. Il a interrogé les 400 salariés de ses deux sites (modèle) sur leur façon de venir travailler.\na) Quelle est la fréquence de la voiture seule parmi tous les salariés ?\nb) Parmi les salariés du site A ? Parmi ceux du site B ?\nc) L'objectif : au plus 40 % de voiture seule sur chaque site. Combien de salariés du site A doivent passer au covoiturage, au moins ?\nd) Une fois l'objectif atteint au site A, quelle sera la fréquence de la voiture seule parmi tous les salariés ?",
+            "Le responsable RSE d'une entreprise prépare son plan de mobilité. Il a interrogé les 400 salariés de ses deux sites (modèle) sur leur façon de venir travailler.\na) Quelle est la fréquence de la voiture seule parmi tous les salariés ?\nb) Quelle est la fréquence de la voiture seule parmi les salariés du site A ?\nc) Quelle est la fréquence de la voiture seule parmi les salariés du site B ?\nd) L'objectif : au plus 40 % de voiture seule sur chaque site. Combien de salariés du site A doivent passer au covoiturage, au moins ?\ne) Une fois l'objectif atteint au site A, quelle sera la fréquence de la voiture seule parmi tous les salariés ?",
           figure: croise(["", "Voiture seule", "Covoiturage", "Bus, vélo", "Total"], [
             ["Site A", 120, 30, 50, 200],
             ["Site B", 60, 20, 120, 200],
@@ -471,12 +474,13 @@ export const exercicesDonneesFrequencesStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "45 %" },
-            { question: "b)", attendu: "60 % ; 30 %", ordre: true },
-            { question: "c)", attendu: "40" },
-            { question: "d)", attendu: "35 %" },
+            { question: "b)", attendu: "60 %" },
+            { question: "c)", attendu: "30 %" },
+            { question: "d)", attendu: "40" },
+            { question: "e)", attendu: "35 %" },
           ],
           correction:
-            "a) La marge « Voiture seule » : $180 \\div 400 = 0{,}45$, soit 45 %.\nb) Site A, 200 salariés : $120 \\div 200 = 0{,}6$, soit 60 %. Site B : $60 \\div 200 = 0{,}3$, soit 30 %.\nc) Le site B atteint déjà l'objectif. Au site A : 40 % de 200, $0{,}4 \\times 200 = 80$ salariés au plus en voiture seule.\n$120 - 80 = 40$ salariés doivent passer au covoiturage.\nd) Voiture seule : $180 - 40 = 140$ salariés. $140 \\div 400 = 0{,}35$, soit 35 %.\n⛔ Le piège au c) : viser 40 % de 400, soit 160, et croire qu'il suffit de 20 changements. L'objectif est fixé PAR SITE : la population de référence est le site A, 200 salariés.\nRéponse : a) 45 % ; b) 60 % et 30 % ; c) 40 salariés ; d) 35 %.",
+            "a) La marge « Voiture seule » : $180 \\div 400 = 0{,}45$, soit 45 %.\nb) Site A, 200 salariés : $120 \\div 200 = 0{,}6$, soit 60 %.\nc) Site B : $60 \\div 200 = 0{,}3$, soit 30 %.\nd) Le site B atteint déjà l'objectif. Au site A : 40 % de 200, $0{,}4 \\times 200 = 80$ salariés au plus en voiture seule.\n$120 - 80 = 40$ salariés doivent passer au covoiturage.\ne) Voiture seule : $180 - 40 = 140$ salariés. $140 \\div 400 = 0{,}35$, soit 35 %.\n⛔ Le piège au d) : viser 40 % de 400, soit 160, et croire qu'il suffit de 20 changements. L'objectif est fixé PAR SITE : la population de référence est le site A, 200 salariés.\nRéponse : a) 45 % ; b) 60 % ; c) 30 % ; d) 40 salariés ; e) 35 %.",
           micros: ["don_freq_conditionnelle", "don_freq_marginale", "don_freq_completer"],
         },
       ],

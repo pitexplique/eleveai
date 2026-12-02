@@ -379,7 +379,7 @@ export const exercicesLongueurCm2: FicheExercicesData = {
           micros: ["longueur_estimer"],
         },
         {
-          enonce: "Sur la règle, la gomme ne commence pas au 0.\na) Sur quelle graduation commence la gomme ? Donne-la en cm.\nb) Combien de mm mesure la gomme ?\nc) Léo dit : « La gomme mesure 7,5 cm. » A-t-il raison ? Réponds oui ou non.",
+          enonce: "Sur la règle, la gomme ne commence pas au 0.\na) Sur quelle graduation, en cm, commence la gomme ?\nb) Combien de mm mesure la gomme ?\nc) Léo dit : « La gomme mesure 7,5 cm. » A-t-il raison ? Réponds oui ou non.",
           figure: regle(10, 2, 7.5, "gomme"),
           reponses: [
             { question: "a)", attendu: "2", unite: "cm" },

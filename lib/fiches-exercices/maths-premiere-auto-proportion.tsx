@@ -129,17 +129,17 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
           micros: ["auto_prop_calculer"],
         },
         {
-          enonce: "a) Écrire $\\dfrac{3}{4}$ en décimal, puis en pourcentage.\nb) Écrire $0{,}05$ en fraction irréductible, puis en pourcentage.\nc) Écrire $12$ % en décimal, puis en fraction irréductible.",
+          enonce: "a) Écrire $\\dfrac{3}{4}$ en décimal.\nb) Écrire $\\dfrac{3}{4}$ en pourcentage.\nc) Écrire $0{,}05$ en fraction irréductible.\nd) Écrire $0{,}05$ en pourcentage.\ne) Écrire $12$ % en décimal.\nf) Écrire $12$ % en fraction irréductible.",
           correction:
-            "a) $\\dfrac{3}{4} = \\dfrac{75}{100} = 0{,}75$, soit $75$ %.\nb) $0{,}05 = \\dfrac{5}{100} = \\dfrac{1}{20}$, soit $5$ %.\nc) $12$ % $= \\dfrac{12}{100} = 0{,}12$. On simplifie par $4$ : $\\dfrac{3}{25}$.\n⭐ Le passage par « sur $100$ » relie les trois écritures : un pourcentage EST une fraction de dénominateur $100$.",
+            "a) $\\dfrac{3}{4} = \\dfrac{75}{100} = 0{,}75$.\nb) $\\dfrac{75}{100}$, soit $75$ %.\nc) $0{,}05 = \\dfrac{5}{100} = \\dfrac{1}{20}$.\nd) $\\dfrac{5}{100}$, soit $5$ %.\ne) $12$ % $= \\dfrac{12}{100} = 0{,}12$.\nf) $\\dfrac{12}{100}$ : on simplifie par $4$, $\\dfrac{3}{25}$.\n⭐ Le passage par « sur $100$ » relie les trois écritures : un pourcentage EST une fraction de dénominateur $100$.",
           schema: tableau(["fraction", "3/4", "1/20", "3/25"], ["pourcentage", "75 %", "5 %", "12 %"]),
           reponses: [
-            { question: "a) décimal", attendu: "0,75" },
-            { question: "a) pourcentage", attendu: "75 %" },
-            { question: "b) fraction irréductible", attendu: "1/20", exact: true },
-            { question: "b) pourcentage", attendu: "5 %" },
-            { question: "c) décimal", attendu: "0,12" },
-            { question: "c) fraction irréductible", attendu: "3/25", exact: true },
+            { question: "a)", attendu: "0,75" },
+            { question: "b)", attendu: "75 %" },
+            { question: "c)", attendu: "1/20", exact: true },
+            { question: "d)", attendu: "5 %" },
+            { question: "e)", attendu: "0,12" },
+            { question: "f)", attendu: "3/25", exact: true },
           ],
           micros: ["auto_prop_formes"],
         },
@@ -230,25 +230,26 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
         {
           titre: "La participation",
           enonce:
-            "Dans une commune, $1\\,200$ personnes sont inscrites sur les listes électorales. Le jour du vote, $900$ votent (chiffres de modèle).\na) Calculer le taux de participation, en fraction puis en pourcentage.\nb) Quel est le taux d'abstention ?",
+            "Dans une commune, $1\\,200$ personnes sont inscrites sur les listes électorales. Le jour du vote, $900$ votent (chiffres de modèle).\na) Calculer le taux de participation, sous forme de fraction irréductible.\nb) Écrire ce taux de participation en pourcentage.\nc) Quel est le taux d'abstention ?",
           correction:
-            "a) La partie : $900$ votants. Le tout : $1\\,200$ inscrits.\n$\\dfrac{900}{1\\,200} = \\dfrac{9}{12} = \\dfrac{3}{4} = 0{,}75$, soit $75$ %.\nb) Les abstentionnistes sont les autres inscrits : $100$ % $- 75$ % $= 25$ %.\n✔️ En nombre : $1\\,200 - 900 = 300$, et $\\dfrac{300}{1\\,200} = \\dfrac{1}{4}$.\n⭐ Participation et abstention se partagent les inscrits : elles font $100$ % à elles deux.",
+            "a) La partie : $900$ votants. Le tout : $1\\,200$ inscrits.\n$\\dfrac{900}{1\\,200} = \\dfrac{9}{12} = \\dfrac{3}{4}$.\nb) $\\dfrac{3}{4} = 0{,}75$, soit $75$ %.\nc) Les abstentionnistes sont les autres inscrits : $100$ % $- 75$ % $= 25$ %.\n✔️ En nombre : $1\\,200 - 900 = 300$, et $\\dfrac{300}{1\\,200} = \\dfrac{1}{4}$.\n⭐ Participation et abstention se partagent les inscrits : elles font $100$ % à elles deux.",
           schema: diagramme("camembert", [
             { label: "Votants", value: 75 },
             { label: "Abstention", value: 25 },
           ]),
           reponses: [
-            { question: "a)", attendu: "75 %" },
-            { question: "b)", attendu: "25 %" },
+            { question: "a)", attendu: "3/4" },
+            { question: "b)", attendu: "75 %" },
+            { question: "c)", attendu: "25 %" },
           ],
           micros: ["auto_prop_calculer", "auto_prop_formes"],
         },
         {
           titre: "Le budget d'un ménage",
           enonce:
-            "Un ménage dispose de $2\\,000$ € par mois. Il consacre $30$ % au logement, $15$ % à l'alimentation et $12$ % aux transports (modèle).\na) Calculer chacune de ces dépenses.\nb) Combien reste-t-il pour le reste du budget ? Quel pourcentage ?",
+            "Un ménage dispose de $2\\,000$ € par mois. Il consacre $30$ % au logement, $15$ % à l'alimentation et $12$ % aux transports (modèle).\na) Calculer chacune de ces dépenses.\nb) Combien reste-t-il pour le reste du budget ?\nc) Quel pourcentage du budget ce reste représente-t-il ?",
           correction:
-            "a) $10$ % de $2\\,000$ € valent $200$ €, et $1$ % vaut $20$ €.\nLogement : $30$ % $= 3 \\times 200 = 600$ €.\nAlimentation : $15$ % $= 200 + 100 = 300$ €.\nTransports : $12$ % $= 200 + 2 \\times 20 = 240$ €.\nb) $600 + 300 + 240 = 1\\,140$ €. Il reste $2\\,000 - 1\\,140 = 860$ €.\nEn pourcentage : $100 - 30 - 15 - 12 = 43$ %. ✔️ $43$ % de $2\\,000$ € $= 860$ €.",
+            "a) $10$ % de $2\\,000$ € valent $200$ €, et $1$ % vaut $20$ €.\nLogement : $30$ % $= 3 \\times 200 = 600$ €.\nAlimentation : $15$ % $= 200 + 100 = 300$ €.\nTransports : $12$ % $= 200 + 2 \\times 20 = 240$ €.\nb) $600 + 300 + 240 = 1\\,140$ €. Il reste $2\\,000 - 1\\,140 = 860$ €.\nc) En pourcentage : $100 - 30 - 15 - 12 = 43$ %. ✔️ $43$ % de $2\\,000$ € $= 860$ €.",
           schema: ecranSeulement(
             diagramme("barres", [
               // ⛔ Libellés courts : à 375 px, « Alimentation » chevauchait ses voisins.
@@ -262,8 +263,8 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
             { question: "a) logement", attendu: "600 €" },
             { question: "a) alimentation", attendu: "300 €" },
             { question: "a) transports", attendu: "240 €" },
-            { question: "b) reste", attendu: "860 €" },
-            { question: "b) pourcentage", attendu: "43 %" },
+            { question: "b)", attendu: "860 €" },
+            { question: "c)", attendu: "43 %" },
           ],
           micros: ["auto_prop_appliquer"],
         },
@@ -319,9 +320,9 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
         {
           titre: "La parité chez les cadres",
           enonce:
-            "Une entreprise compte $250$ salariés, dont $100$ femmes. Parmi ses $20$ cadres, il y a $6$ femmes.\na) Calculer la proportion de femmes dans l'entreprise, puis parmi les cadres.\nb) Les femmes sont-elles autant représentées chez les cadres que dans l'entreprise ?",
+            "Une entreprise compte $250$ salariés, dont $100$ femmes. Parmi ses $20$ cadres, il y a $6$ femmes.\na) Calculer la proportion de femmes dans l'entreprise.\nb) Calculer la proportion de femmes parmi les cadres.\nc) Les femmes sont-elles autant représentées chez les cadres que dans l'entreprise ?",
           correction:
-            "a) Dans l'entreprise : $\\dfrac{100}{250} = \\dfrac{2}{5} = 40$ %.\nParmi les cadres : $\\dfrac{6}{20} = \\dfrac{3}{10} = 30$ %.\nb) Non : $30$ % $< 40$ %. Les femmes sont moins représentées chez les cadres que dans l'entreprise.\n⚠️ Comparer $100$ et $6$ ne veut rien dire : les deux groupes n'ont pas la même taille. On compare des PROPORTIONS.",
+            "a) Dans l'entreprise : $\\dfrac{100}{250} = \\dfrac{2}{5} = 40$ %.\nb) Parmi les cadres : $\\dfrac{6}{20} = \\dfrac{3}{10} = 30$ %.\nc) Non : $30$ % $< 40$ %. Les femmes sont moins représentées chez les cadres que dans l'entreprise.\n⚠️ Comparer $100$ et $6$ ne veut rien dire : les deux groupes n'ont pas la même taille. On compare des PROPORTIONS.",
           schema: ecranSeulement(
             diagramme("barres", [
               { label: "Tous (%)", value: 40 },
@@ -329,18 +330,18 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
             ]),
           ),
           reponses: [
-            { question: "a) entreprise", attendu: "40 %" },
-            { question: "a) cadres", attendu: "30 %" },
-            { question: "b)", attendu: ["non", "faux", "impossible"] },
+            { question: "a)", attendu: "40 %" },
+            { question: "b)", attendu: "30 %" },
+            { question: "c)", attendu: ["non", "faux", "impossible"] },
           ],
           micros: ["auto_prop_calculer"],
         },
         {
           titre: "Le sondage",
           enonce:
-            "Un sondage (modèle) interroge $1\\,200$ personnes sur un projet d'éoliennes. $0{,}45$ des personnes sont pour, $\\dfrac{2}{5}$ sont contre, et $15$ % sont sans avis.\na) Écrire les trois proportions en pourcentage.\nb) Vérifier que tout le monde a été compté.\nc) Combien de personnes sont pour ? contre ? sans avis ?",
+            "Un sondage (modèle) interroge $1\\,200$ personnes sur un projet d'éoliennes. $0{,}45$ des personnes sont pour, $\\dfrac{2}{5}$ sont contre, et $15$ % sont sans avis.\na) Écrire les trois proportions en pourcentage.\nb) Vérifier que tout le monde a été compté.\nc) Combien de personnes sont pour ?\nd) Combien de personnes sont contre ?\ne) Combien de personnes sont sans avis ?",
           correction:
-            "a) $0{,}45 = 45$ % ; $\\dfrac{2}{5} = \\dfrac{4}{10} = 40$ % ; $15$ %.\nb) $45 + 40 + 15 = 100$ % : tout le monde est compté.\nc) $10$ % de $1\\,200$ font $120$.\nPour : $45$ % $= 4 \\times 120 + 60 = 540$. Contre : $40$ % $= 4 \\times 120 = 480$. Sans avis : $15$ % $= 120 + 60 = 180$.\n✔️ $540 + 480 + 180 = 1\\,200$.\n⭐ Trois écritures différentes, une seule façon de les additionner : les ramener toutes en pourcentage.",
+            "a) $0{,}45 = 45$ % ; $\\dfrac{2}{5} = \\dfrac{4}{10} = 40$ % ; $15$ %.\nb) $45 + 40 + 15 = 100$ % : tout le monde est compté.\nc) $10$ % de $1\\,200$ font $120$. Pour : $45$ % $= 4 \\times 120 + 60 = 540$.\nd) Contre : $40$ % $= 4 \\times 120 = 480$.\ne) Sans avis : $15$ % $= 120 + 60 = 180$.\n✔️ $540 + 480 + 180 = 1\\,200$.\n⭐ Trois écritures différentes, une seule façon de les additionner : les ramener toutes en pourcentage.",
           schema: diagramme("camembert", [
             { label: "Pour", value: 45 },
             { label: "Contre", value: 40 },
@@ -348,9 +349,9 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "45 % ; 40 % ; 15 %", ordre: true },
-            { question: "c) pour", attendu: "540" },
-            { question: "c) contre", attendu: "480" },
-            { question: "c) sans avis", attendu: "180" },
+            { question: "c)", attendu: "540" },
+            { question: "d)", attendu: "480" },
+            { question: "e)", attendu: "180" },
           ],
           micros: ["auto_prop_formes", "auto_prop_appliquer"],
         },
@@ -382,9 +383,9 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
         {
           titre: "Une élection municipale",
           enonce:
-            "Une commune compte $2\\,000$ inscrits (chiffres de modèle). La participation est de $60$ %. Parmi les votants, $5$ % votent blanc ou nul ; les autres votes sont les suffrages exprimés.\na) Combien de personnes ont voté ?\nb) Combien de votes blancs ou nuls ? Combien de suffrages exprimés ?\nc) La liste $A$ obtient $55$ % des exprimés, la liste $B$ $30$ %, la liste $C$ le reste. Quel pourcentage pour $C$ ? Combien de voix pour chaque liste ?\nd) Quelle proportion des INSCRITS a voté pour la liste $A$ ?",
+            "Une commune compte $2\\,000$ inscrits (chiffres de modèle). La participation est de $60$ %. Parmi les votants, $5$ % votent blanc ou nul ; les autres votes sont les suffrages exprimés.\na) Combien de personnes ont voté ?\nb) Combien de votes blancs ou nuls ?\nc) Combien de suffrages exprimés ?\nd) La liste $A$ obtient $55$ % des exprimés, la liste $B$ $30$ %, la liste $C$ le reste. Quel pourcentage pour $C$ ?\ne) Combien de voix obtient chaque liste ?\nf) Quelle proportion des INSCRITS a voté pour la liste $A$ ?",
           correction:
-            "a) $60$ % de $2\\,000$ : $10$ % font $200$, donc $60$ % font $1\\,200$ votants.\nb) $5$ % de $1\\,200$ : $10$ % font $120$, donc $5$ % font $60$ votes blancs ou nuls.\nExprimés : $1\\,200 - 60 = 1\\,140$.\nc) $C$ : $100 - 55 - 30 = 15$ %.\n$A$ : $55$ % de $1\\,140$ $= 570 + 57 = 627$ voix ($50$ % plus $5$ %).\n$B$ : $30$ % de $1\\,140$ $= 3 \\times 114 = 342$ voix. $C$ : $15$ % $= 114 + 57 = 171$ voix.\n✔️ $627 + 342 + 171 = 1\\,140$.\nd) $\\dfrac{627}{2\\,000} = \\dfrac{313{,}5}{1\\,000} = 0{,}3135$, soit environ $31$ % des inscrits.\n⭐ La liste qui gagne avec $55$ % des exprimés a été choisie par moins d'un inscrit sur trois : tout dépend du tout choisi.",
+            "a) $60$ % de $2\\,000$ : $10$ % font $200$, donc $60$ % font $1\\,200$ votants.\nb) $5$ % de $1\\,200$ : $10$ % font $120$, donc $5$ % font $60$ votes blancs ou nuls.\nc) Exprimés : $1\\,200 - 60 = 1\\,140$.\nd) $C$ : $100 - 55 - 30 = 15$ %.\ne) $A$ : $55$ % de $1\\,140$ $= 570 + 57 = 627$ voix ($50$ % plus $5$ %).\n$B$ : $30$ % de $1\\,140$ $= 3 \\times 114 = 342$ voix. $C$ : $15$ % $= 114 + 57 = 171$ voix.\n✔️ $627 + 342 + 171 = 1\\,140$.\nf) $\\dfrac{627}{2\\,000} = \\dfrac{313{,}5}{1\\,000} = 0{,}3135$, soit environ $31$ % des inscrits.\n⭐ La liste qui gagne avec $55$ % des exprimés a été choisie par moins d'un inscrit sur trois : tout dépend du tout choisi.",
           schema: diagramme("barres", [
             { label: "Inscrits", value: 2000 },
             { label: "Votants", value: 1200 },
@@ -393,22 +394,22 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "1 200" },
-            { question: "b) blancs ou nuls", attendu: "60" },
-            { question: "b) exprimés", attendu: "1 140" },
-            { question: "c) pourcentage de C", attendu: "15 %" },
-            { question: "c) voix de A", attendu: "627" },
-            { question: "c) voix de B", attendu: "342" },
-            { question: "c) voix de C", attendu: "171" },
-            { question: "d)", attendu: ["31 %", "0,3135"], tolerance: 0.006 },
+            { question: "b)", attendu: "60" },
+            { question: "c)", attendu: "1 140" },
+            { question: "d)", attendu: "15 %" },
+            { question: "e) voix de A", attendu: "627" },
+            { question: "e) voix de B", attendu: "342" },
+            { question: "e) voix de C", attendu: "171" },
+            { question: "f)", attendu: ["31 %", "0,3135"], tolerance: 0.006 },
           ],
           micros: ["auto_prop_appliquer", "auto_prop_calculer", "auto_prop_formes"],
         },
         {
           titre: "L'empreinte carbone",
           enonce:
-            "Dans un modèle arrondi, l'empreinte carbone d'une personne est de $10$ tonnes de CO₂ par an, réparties ainsi : transports $30$ %, alimentation $25$ %, logement $20$ %, biens et services $25$ %.\na) Calculer chaque part en tonnes, et vérifier le total.\nb) Un objectif souvent cité est d'environ $2$ tonnes par personne. Quel pourcentage de l'empreinte actuelle cela représente-t-il ? De combien de pour cent faudrait-il la réduire ?\nc) Supprimer TOUS les transports suffirait-il ?",
+            "Dans un modèle arrondi, l'empreinte carbone d'une personne est de $10$ tonnes de CO₂ par an, réparties ainsi : transports $30$ %, alimentation $25$ %, logement $20$ %, biens et services $25$ %.\na) Calculer chaque part en tonnes.\nb) Vérifier que le total de ces parts vaut bien $10$ tonnes.\nc) Un objectif souvent cité est d'environ $2$ tonnes par personne. Quel pourcentage de l'empreinte actuelle cela représente-t-il ?\nd) De combien de pour cent faudrait-il réduire l'empreinte actuelle pour atteindre cet objectif ?\ne) Supprimer TOUS les transports suffirait-il ?",
           correction:
-            "a) $10$ % de $10$ t, c'est $1$ t.\nTransports $3$ t, alimentation $2{,}5$ t, logement $2$ t, biens et services $2{,}5$ t.\n✔️ $3 + 2{,}5 + 2 + 2{,}5 = 10$ t.\nb) $\\dfrac{2}{10} = 0{,}2 = 20$ %. Il faudrait la réduire de $100 - 20 = 80$ %.\nc) Sans les transports, il resterait $10 - 3 = 7$ t : bien plus que $2$ t. Non, il faut agir sur tous les postes.\n⭐ Un pourcentage de réduction se lit sur ce qu'on RETIRE ; le pourcentage restant, sur ce qu'on garde.",
+            "a) $10$ % de $10$ t, c'est $1$ t.\nTransports $3$ t, alimentation $2{,}5$ t, logement $2$ t, biens et services $2{,}5$ t.\nb) ✔️ $3 + 2{,}5 + 2 + 2{,}5 = 10$ t.\nc) $\\dfrac{2}{10} = 0{,}2 = 20$ %.\nd) Il faudrait la réduire de $100 - 20 = 80$ %.\ne) Sans les transports, il resterait $10 - 3 = 7$ t : bien plus que $2$ t. Non, il faut agir sur tous les postes.\n⭐ Un pourcentage de réduction se lit sur ce qu'on RETIRE ; le pourcentage restant, sur ce qu'on garde.",
           schema: diagramme("barres", [
             { label: "Trajets", value: 3 },
             { label: "Repas", value: 2.5 },
@@ -420,9 +421,9 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
             { question: "a) alimentation", attendu: "2,5 t" },
             { question: "a) logement", attendu: "2 t" },
             { question: "a) biens et services", attendu: "2,5 t" },
-            { question: "b) pourcentage", attendu: "20 %" },
-            { question: "b) réduction", attendu: "80 %" },
-            { question: "c)", attendu: ["non", "faux", "impossible"] },
+            { question: "c)", attendu: "20 %" },
+            { question: "d)", attendu: "80 %" },
+            { question: "e)", attendu: ["non", "faux", "impossible"] },
           ],
           micros: ["auto_prop_appliquer"],
         },
@@ -449,9 +450,9 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
         {
           titre: "Le prix d'un litre de carburant",
           enonce:
-            "Dans un modèle arrondi, un litre de carburant coûte $1{,}80$ €, qui se partagent en : taxes $50$ %, production du carburant $30$ %, transport et distribution $20$ %.\na) Écrire chaque part en fraction irréductible, puis calculer son montant.\nb) Un automobiliste fait un plein de $40$ litres. Combien paie-t-il ? Combien de taxes ?\nc) Le prix monte à $2$ € le litre, et les taxes restent à $0{,}90$ € par litre. Quelle part du prix représentent-elles maintenant ?",
+            "Dans un modèle arrondi, un litre de carburant coûte $1{,}80$ €, qui se partagent en : taxes $50$ %, production du carburant $30$ %, transport et distribution $20$ %.\na) Écrire chaque part en fraction irréductible.\nb) Calculer le montant de chaque part, en euros.\nc) Un automobiliste fait un plein de $40$ litres. Combien paie-t-il ?\nd) Combien de taxes ce plein contient-il ?\ne) Le prix monte à $2$ € le litre, et les taxes restent à $0{,}90$ € par litre. Quelle part du prix représentent-elles maintenant ?",
           correction:
-            "a) Taxes : $50$ % $= \\dfrac{1}{2}$, soit $1{,}80 \\div 2 = 0{,}90$ €.\nProduction : $30$ % $= \\dfrac{3}{10}$, soit $3 \\times 0{,}18 = 0{,}54$ €.\nDistribution : $20$ % $= \\dfrac{1}{5}$, soit $1{,}80 \\div 5 = 0{,}36$ €.\n✔️ $0{,}90 + 0{,}54 + 0{,}36 = 1{,}80$ €.\nb) Le plein : $40 \\times 1{,}80 = 72$ €. Les taxes : la moitié, $36$ €.\nc) $\\dfrac{0{,}90}{2} = 0{,}45$, soit $45$ %.\n⭐ Les taxes n'ont pas bougé en euros, mais leur PART a baissé : le tout a grandi.",
+            "a) Taxes : $50$ % $= \\dfrac{1}{2}$. Production : $30$ % $= \\dfrac{3}{10}$. Distribution : $20$ % $= \\dfrac{1}{5}$.\nb) Taxes : $1{,}80 \\div 2 = 0{,}90$ €. Production : $3 \\times 0{,}18 = 0{,}54$ €. Distribution : $1{,}80 \\div 5 = 0{,}36$ €.\n✔️ $0{,}90 + 0{,}54 + 0{,}36 = 1{,}80$ €.\nc) Le plein : $40 \\times 1{,}80 = 72$ €.\nd) Les taxes : la moitié, $36$ €.\ne) $\\dfrac{0{,}90}{2} = 0{,}45$, soit $45$ %.\n⭐ Les taxes n'ont pas bougé en euros, mais leur PART a baissé : le tout a grandi.",
           schema: ecranSeulement(
             barre(
               [
@@ -463,15 +464,15 @@ export const exercicesAutoProportionPremiere: FicheExercicesData = {
             ),
           ),
           reponses: [
-            { question: "a) taxes : fraction", attendu: "1/2", exact: true },
-            { question: "a) taxes : montant", attendu: "0,90 €" },
-            { question: "a) production : fraction", attendu: "3/10", exact: true },
-            { question: "a) production : montant", attendu: "0,54 €" },
-            { question: "a) distribution : fraction", attendu: "1/5", exact: true },
-            { question: "a) distribution : montant", attendu: "0,36 €" },
-            { question: "b) plein", attendu: "72 €" },
-            { question: "b) taxes", attendu: "36 €" },
-            { question: "c)", attendu: "45 %" },
+            { question: "a) taxes", attendu: "1/2", exact: true },
+            { question: "a) production", attendu: "3/10", exact: true },
+            { question: "a) distribution", attendu: "1/5", exact: true },
+            { question: "b) taxes", attendu: "0,90 €" },
+            { question: "b) production", attendu: "0,54 €" },
+            { question: "b) distribution", attendu: "0,36 €" },
+            { question: "c)", attendu: "72 €" },
+            { question: "d)", attendu: "36 €" },
+            { question: "e)", attendu: "45 %" },
           ],
           micros: ["auto_prop_formes", "auto_prop_appliquer", "auto_prop_calculer"],
         },

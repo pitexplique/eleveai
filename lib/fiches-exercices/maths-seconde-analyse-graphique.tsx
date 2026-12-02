@@ -185,16 +185,16 @@ export const exercicesAnalyseGraphiqueSeconde: FicheExercicesData = {
           micros: ["graph_image", "graph_antecedent", "graph_tableau_signes", "graph_tableau_variations", "graph_resoudre_inequation"],
         },
         {
-          enonce: "Un food-truck ouvre en janvier. On note $B(t)$ son bénéfice mensuel, en centaines d'euros, $t$ mois après l'ouverture ($0 \\leqslant t \\leqslant 8$).\na) Lire $B(0)$ et l'interpréter.\nb) Résoudre $B(t) = 0$. Que se passe-t-il ce mois-là ?\nc) Dresser le tableau de signes de $B$ et l'interpréter.\nd) Dresser le tableau de variations de $B$. Quel est le meilleur mois, et combien rapporte-t-il ?",
+          enonce: "Un food-truck ouvre en janvier. On note $B(t)$ son bénéfice mensuel, en centaines d'euros, $t$ mois après l'ouverture ($0 \\leqslant t \\leqslant 8$).\na) Lire $B(0)$ et l'interpréter.\nb) Résoudre $B(t) = 0$.\nc) Que se passe-t-il ce mois-là ?\nd) Dresser le tableau de signes de $B$ et l'interpréter.\ne) Dresser le tableau de variations de $B$.\nf) Quel est le meilleur mois ?\ng) Combien rapporte-t-il ?",
           reponses: [
             { question: "a)", attendu: "-3" },
             { question: "b)", attendu: "3" },
-            { question: "d) mois", attendu: "6" },
-            { question: "d) bénéfice", attendu: "300" },
+            { question: "f)", attendu: "6" },
+            { question: "g)", attendu: "300" },
           ],
           figure: courbe("FOOD", [-1, 9, -4, 4]),
           correction:
-            "a) $B(0) = -3$ : le premier mois, le food-truck PERD $300$ euros (le matériel, le stock…).\nb) La courbe coupe l'axe en $t = 3$ : $S = \\{3\\}$. Au 3e mois, le food-truck ne gagne ni ne perd rien : c'est le « point mort ».\nc) Première ligne : $0$, $3$, $8$. Signes : $-$ avant $3$, $0$ en $3$, $+$ après. Le food-truck perd de l'argent les trois premiers mois, puis en gagne.\nd) La courbe monte jusqu'en $t = 6$ puis redescend. Valeurs : $B(0) = -3$, $B(6) = 3$, $B(8) = 1$.\nLe meilleur mois est le 6e : $300$ euros de bénéfice.\n⛔ Le piège au c) : écrire « $-$ » après $6$ parce que la courbe descend. Elle descend, mais reste au-dessus de l'axe : le bénéfice baisse, il reste POSITIF.",
+            "a) $B(0) = -3$ : le premier mois, le food-truck PERD $300$ euros (le matériel, le stock…).\nb) La courbe coupe l'axe en $t = 3$ : $S = \\{3\\}$.\nc) Au 3e mois, le food-truck ne gagne ni ne perd rien : c'est le « point mort ».\nd) Première ligne : $0$, $3$, $8$. Signes : $-$ avant $3$, $0$ en $3$, $+$ après. Le food-truck perd de l'argent les trois premiers mois, puis en gagne.\ne) La courbe monte jusqu'en $t = 6$ puis redescend. Valeurs : $B(0) = -3$, $B(6) = 3$, $B(8) = 1$.\nf) Le meilleur mois est le 6e.\ng) Ce mois-là, il rapporte $300$ euros de bénéfice.\n⛔ Le piège au d) : écrire « $-$ » après $6$ parce que la courbe descend. Elle descend, mais reste au-dessus de l'axe : le bénéfice baisse, il reste POSITIF.",
           schema: (
             <>
               {tableauSignes(["0", "3", "8"], [["$B(t)$", ["-", "+"], ["0"]]], "t")}
@@ -217,18 +217,18 @@ export const exercicesAnalyseGraphiqueSeconde: FicheExercicesData = {
           micros: ["graph_resoudre_inequation"],
         },
         {
-          enonce: "On ne connaît pas la courbe de $f$, seulement son tableau de variations sur $[-3\\,;\\,5]$ :\nen première ligne $-3$, $0$, $3$, $5$ ; $f$ monte de $-1$ à $4$, descend de $4$ à $-2$, puis monte de $-2$ à $1$.\na) Quels sont le maximum et le minimum de $f$ ?\nb) Combien de solutions a l'équation $f(x) = 0$ ? Et $f(x) = 3$ ? Et $f(x) = 5$ ?\nc) Comparer $f(1)$ et $f(2)$, sans les connaître.",
+          enonce: "On ne connaît pas la courbe de $f$, seulement son tableau de variations sur $[-3\\,;\\,5]$ :\nen première ligne $-3$, $0$, $3$, $5$ ; $f$ monte de $-1$ à $4$, descend de $4$ à $-2$, puis monte de $-2$ à $1$.\na) Quels sont le maximum et le minimum de $f$ ?\nb) Combien de solutions a l'équation $f(x) = 0$ ?\nc) Combien de solutions a l'équation $f(x) = 3$ ?\nd) Combien de solutions a l'équation $f(x) = 5$ ?\ne) Comparer $f(1)$ et $f(2)$, sans les connaître.",
           reponses: [
             { question: "a) max", attendu: "4" },
             { question: "a) min", attendu: "-2" },
-            { question: "b) f(x) = 0", attendu: "3" },
-            { question: "b) f(x) = 3", attendu: "2" },
-            { question: "b) f(x) = 5", attendu: ["0", "aucune"] },
-            { question: "c)", attendu: ["f(1) > f(2)", "f(2) < f(1)"] },
+            { question: "b)", attendu: "3" },
+            { question: "c)", attendu: "2" },
+            { question: "d)", attendu: ["0", "aucune"] },
+            { question: "e)", attendu: ["f(1) > f(2)", "f(2) < f(1)"] },
           ],
           figure: tableauVariations([-3, 0, 3, 5], [-1, 4, -2, 1], "f"),
           correction:
-            "a) Le maximum est $4$, atteint en $0$. Le minimum est $-2$, atteint en $3$ (on compare aussi les bornes : $-1$ et $1$ ne sont pas plus petits).\nb) $f(x) = 0$ : sur $[-3\\,;\\,0]$, $f$ passe de $-1$ à $4$, donc par $0$ une fois ; sur $[0\\,;\\,3]$, de $4$ à $-2$, une fois ; sur $[3\\,;\\,5]$, de $-2$ à $1$, une fois. TROIS solutions.\n$f(x) = 3$ : une fois sur $[-3\\,;\\,0]$, une fois sur $[0\\,;\\,3]$, jamais sur $[3\\,;\\,5]$ où $f$ ne dépasse pas $1$. DEUX solutions.\n$f(x) = 5$ : $5$ dépasse le maximum $4$. AUCUNE solution.\nc) $1$ et $2$ sont dans $[0\\,;\\,3]$, où $f$ DESCEND : quand $x$ augmente, $f(x)$ diminue. Donc $f(1) > f(2)$.\n⭐ Une fonction qui descend renverse l'ordre ; une fonction qui monte le conserve.",
+            "a) Le maximum est $4$, atteint en $0$. Le minimum est $-2$, atteint en $3$ (on compare aussi les bornes : $-1$ et $1$ ne sont pas plus petits).\nb) $f(x) = 0$ : sur $[-3\\,;\\,0]$, $f$ passe de $-1$ à $4$, donc par $0$ une fois ; sur $[0\\,;\\,3]$, de $4$ à $-2$, une fois ; sur $[3\\,;\\,5]$, de $-2$ à $1$, une fois. TROIS solutions.\nc) $f(x) = 3$ : une fois sur $[-3\\,;\\,0]$, une fois sur $[0\\,;\\,3]$, jamais sur $[3\\,;\\,5]$ où $f$ ne dépasse pas $1$. DEUX solutions.\nd) $f(x) = 5$ : $5$ dépasse le maximum $4$. AUCUNE solution.\ne) $1$ et $2$ sont dans $[0\\,;\\,3]$, où $f$ DESCEND : quand $x$ augmente, $f(x)$ diminue. Donc $f(1) > f(2)$.\n⭐ Une fonction qui descend renverse l'ordre ; une fonction qui monte le conserve.",
           micros: ["graph_tableau_variations", "graph_resoudre_equation"],
         },
         {
@@ -248,16 +248,16 @@ export const exercicesAnalyseGraphiqueSeconde: FicheExercicesData = {
           micros: ["graph_tableau_signes", "graph_tableau_variations"],
         },
         {
-          enonce: "À Saint-Malo, on note $H(t)$ la hauteur de la mer par rapport à son niveau moyen, en mètres, $t$ heures après minuit ($0 \\leqslant t \\leqslant 12$).\na) À quelle heure la marée est-elle basse ? Quelle est alors la hauteur ?\nb) Résoudre $H(t) < 0$ et l'interpréter.\nc) Dresser le tableau de signes de $H$.\nd) Un voilier ne peut quitter le port que si $H(t) \\geqslant 1$. Pendant quelles heures le peut-il ?",
+          enonce: "À Saint-Malo, on note $H(t)$ la hauteur de la mer par rapport à son niveau moyen, en mètres, $t$ heures après minuit ($0 \\leqslant t \\leqslant 12$).\na) À quelle heure la marée est-elle basse ?\nb) Quelle est la hauteur de la mer à marée basse ?\nc) Résoudre $H(t) < 0$ et l'interpréter.\nd) Dresser le tableau de signes de $H$.\ne) Un voilier ne peut quitter le port que si $H(t) \\geqslant 1$. Pendant quelles heures le peut-il ?",
           reponses: [
-            { question: "a) heure", attendu: "7" },
-            { question: "a) hauteur", attendu: "-3" },
-            { question: "b)", attendu: "]4 ; 10[" },
-            { question: "d)", attendu: "[0 ; 3] ∪ [11 ; 12]" },
+            { question: "a)", attendu: "7" },
+            { question: "b)", attendu: "-3" },
+            { question: "c)", attendu: "]4 ; 10[" },
+            { question: "e)", attendu: "[0 ; 3] ∪ [11 ; 12]" },
           ],
           figure: courbe("MAREE", [-1, 13, -4, 5], true),
           correction:
-            "a) Le point le plus bas de la courbe est en $t = 7$ : marée basse à 7 h, avec $H(7) = -3$, soit 3 mètres SOUS le niveau moyen.\nb) La courbe est sous l'axe entre $4$ et $10$, exclus : $S = ]4\\,;\\,10[$. De 4 h à 10 h, la mer est sous son niveau moyen.\nc) Première ligne : $0$, $4$, $10$, $12$. Signes : $+$, $0$, $-$, $0$, $+$.\nd) On trace $y = 1$ : elle coupe la courbe en $3$ et en $11$. On garde la courbe sur ou au-dessus : $S = [0\\,;\\,3] \\,\\cup\\, [11\\,;\\,12]$. Le voilier peut sortir de minuit à 3 h, puis de 11 h à midi.\n⛔ Le piège au d) : oublier le morceau $[11\\,;\\,12]$, au bout du graphique.",
+            "a) Le point le plus bas de la courbe est en $t = 7$ : marée basse à 7 h.\nb) $H(7) = -3$ : la mer est alors 3 mètres SOUS le niveau moyen.\nc) La courbe est sous l'axe entre $4$ et $10$, exclus : $S = ]4\\,;\\,10[$. De 4 h à 10 h, la mer est sous son niveau moyen.\nd) Première ligne : $0$, $4$, $10$, $12$. Signes : $+$, $0$, $-$, $0$, $+$.\ne) On trace $y = 1$ : elle coupe la courbe en $3$ et en $11$. On garde la courbe sur ou au-dessus : $S = [0\\,;\\,3] \\,\\cup\\, [11\\,;\\,12]$. Le voilier peut sortir de minuit à 3 h, puis de 11 h à midi.\n⛔ Le piège au e) : oublier le morceau $[11\\,;\\,12]$, au bout du graphique.",
           schema: (
             <>
               {tableauSignes(["0", "4", "10", "12"], [["$H(t)$", ["+", "-", "+"], ["0", "0"]]], "t")}
@@ -306,15 +306,15 @@ export const exercicesAnalyseGraphiqueSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "Une maison solaire",
-          enonce: "Une maison a des panneaux solaires. On note $B(t)$ la production moins la consommation, en kilowatts, $t$ heures après 6 h ($0 \\leqslant t \\leqslant 12$). Quand $B(t) > 0$, la maison produit plus qu'elle ne consomme.\na) Lire $B(6)$ et l'interpréter.\nb) Résoudre $B(t) = 0$. À quelles heures cela correspond-il ?\nc) Dresser le tableau de signes de $B$ et l'interpréter.\nd) Dresser le tableau de variations de $B$.\ne) Le chauffe-eau se met en marche quand le surplus atteint au moins $2$ kW. Pendant combien de temps fonctionne-t-il ?",
+          enonce: "Une maison a des panneaux solaires. On note $B(t)$ la production moins la consommation, en kilowatts, $t$ heures après 6 h ($0 \\leqslant t \\leqslant 12$). Quand $B(t) > 0$, la maison produit plus qu'elle ne consomme.\na) Lire $B(6)$ et l'interpréter.\nb) Résoudre $B(t) = 0$.\nc) À quelles heures cela correspond-il ?\nd) Dresser le tableau de signes de $B$ et l'interpréter.\ne) Dresser le tableau de variations de $B$.\nf) Le chauffe-eau se met en marche quand le surplus atteint au moins $2$ kW. Pendant combien de temps fonctionne-t-il ?",
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: "2 ; 10" },
-            { question: "e)", attendu: "4" },
+            { question: "f)", attendu: "4" },
           ],
           figure: courbe("SOLAIRE", [-1, 13, -3, 5], true),
           correction:
-            "a) $B(6) = 4$ : à midi, la maison produit $4$ kW de plus qu'elle ne consomme.\nb) La courbe coupe l'axe en $t = 2$ et $t = 10$ : $S = \\{2\\,;\\,10\\}$, c'est-à-dire 8 h et 16 h.\nc) Première ligne : $0$, $2$, $10$, $12$. Signes : $-$, $0$, $+$, $0$, $-$. Entre 8 h et 16 h, la maison produit plus qu'elle ne consomme ; le matin tôt et le soir, elle consomme plus.\nd) La courbe monte jusqu'en $t = 6$, puis redescend. Valeurs : $B(0) = -2$, $B(6) = 4$, $B(12) = -2$.\ne) On résout $B(t) \\geqslant 2$ : la droite $y = 2$ coupe la courbe en $4$ et en $8$. $S = [4\\,;\\,8]$, de 10 h à 14 h : le chauffe-eau fonctionne pendant $4$ heures.",
+            "a) $B(6) = 4$ : à midi, la maison produit $4$ kW de plus qu'elle ne consomme.\nb) La courbe coupe l'axe en $t = 2$ et $t = 10$ : $S = \\{2\\,;\\,10\\}$.\nc) $t = 2$ et $t = 10$, c'est-à-dire 8 h et 16 h.\nd) Première ligne : $0$, $2$, $10$, $12$. Signes : $-$, $0$, $+$, $0$, $-$. Entre 8 h et 16 h, la maison produit plus qu'elle ne consomme ; le matin tôt et le soir, elle consomme plus.\ne) La courbe monte jusqu'en $t = 6$, puis redescend. Valeurs : $B(0) = -2$, $B(6) = 4$, $B(12) = -2$.\nf) On résout $B(t) \\geqslant 2$ : la droite $y = 2$ coupe la courbe en $4$ et en $8$. $S = [4\\,;\\,8]$, de 10 h à 14 h : le chauffe-eau fonctionne pendant $4$ heures.",
           schema: (
             <>
               {tableauSignes(["0", "2", "10", "12"], [["$B(t)$", ["-", "+", "-"], ["0", "0"]]], "t")}
@@ -325,32 +325,32 @@ export const exercicesAnalyseGraphiqueSeconde: FicheExercicesData = {
         },
         {
           titre: "Une crue",
-          enonce: "Après de fortes pluies, on note $N(t)$ l'écart entre le niveau d'une rivière et son niveau habituel, en mètres, $t$ jours plus tard ($0 \\leqslant t \\leqslant 9$).\na) Quel est le niveau le plus haut atteint, et quel jour ?\nb) La vigilance « crue » est déclenchée tant que $N(t) \\geqslant 2$. Résoudre cette inéquation. Combien de jours dure la vigilance ?\nc) Quels jours l'écart vaut-il exactement $3$ mètres ?\nd) Dresser le tableau de variations de $N$.",
+          enonce: "Après de fortes pluies, on note $N(t)$ l'écart entre le niveau d'une rivière et son niveau habituel, en mètres, $t$ jours plus tard ($0 \\leqslant t \\leqslant 9$).\na) Quel est le niveau le plus haut atteint, et quel jour ?\nb) La vigilance « crue » est déclenchée tant que $N(t) \\geqslant 2$. Résoudre cette inéquation.\nc) Combien de jours dure la vigilance ?\nd) Quels jours l'écart vaut-il exactement $3$ mètres ?\ne) Dresser le tableau de variations de $N$.",
           reponses: [
             { question: "a) niveau", attendu: "4" },
             { question: "a) jour", attendu: "5" },
-            { question: "b) S", attendu: "[3 ; 7]" },
-            { question: "b) durée", attendu: "4" },
-            { question: "c)", attendu: "4 ; 6" },
+            { question: "b)", attendu: "[3 ; 7]" },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: "4 ; 6" },
           ],
           figure: courbe("CRUE", [-1, 10, -2, 5]),
           correction:
-            "a) Le sommet de la courbe est en $t = 5$ : $N(5) = 4$. Le 5e jour, la rivière est $4$ mètres au-dessus de son niveau habituel.\nb) La droite $y = 2$ coupe la courbe en $3$ et en $7$ ; entre les deux, la courbe est au-dessus. Inégalité large : $S = [3\\,;\\,7]$. La vigilance dure du jour 3 au jour 7, soit $4$ jours.\nc) On cherche les antécédents de $3$ : la droite $y = 3$ coupe la courbe en $4$ et en $6$. Le 4e jour en montant, le 6e en redescendant.\nd) Première ligne : $0$, $5$, $9$. Valeurs : $N(0) = -1$, $N(5) = 4$, $N(9) = 0$. La courbe monte, puis descend.\n⛔ Le piège au b) : compter $5$ jours en comptant les nombres $3$, $4$, $5$, $6$, $7$. La DURÉE est la longueur de l'intervalle : $7 - 3 = 4$.",
+            "a) Le sommet de la courbe est en $t = 5$ : $N(5) = 4$. Le 5e jour, la rivière est $4$ mètres au-dessus de son niveau habituel.\nb) La droite $y = 2$ coupe la courbe en $3$ et en $7$ ; entre les deux, la courbe est au-dessus. Inégalité large : $S = [3\\,;\\,7]$.\nc) La vigilance dure du jour 3 au jour 7, soit $4$ jours.\nd) On cherche les antécédents de $3$ : la droite $y = 3$ coupe la courbe en $4$ et en $6$. Le 4e jour en montant, le 6e en redescendant.\ne) Première ligne : $0$, $5$, $9$. Valeurs : $N(0) = -1$, $N(5) = 4$, $N(9) = 0$. La courbe monte, puis descend.\n⛔ Le piège au c) : compter $5$ jours en comptant les nombres $3$, $4$, $5$, $6$, $7$. La DURÉE est la longueur de l'intervalle : $7 - 3 = 4$.",
           schema: tableauVariations([0, 5, 9], [-1, 4, 0], "N", "t"),
           micros: ["graph_image", "graph_resoudre_inequation", "graph_antecedent", "graph_tableau_variations"],
         },
         {
           titre: "Le compte d'un étudiant",
-          enonce: "Une étudiante suit son compte en banque. On note $S(t)$ le solde, en centaines d'euros, $t$ mois après le 1er septembre ($0 \\leqslant t \\leqslant 10$).\na) Lire $S(0)$.\nb) Le compte est « à découvert » quand $S(t) < 0$. Pendant combien de mois l'est-il ?\nc) Dresser le tableau de variations de $S$. Quel est le découvert le plus profond ?\nd) La banque facture des frais quand le découvert atteint au moins $100$ euros, c'est-à-dire quand $S(t) \\leqslant -1$. Résoudre cette inéquation.",
+          enonce: "Une étudiante suit son compte en banque. On note $S(t)$ le solde, en centaines d'euros, $t$ mois après le 1er septembre ($0 \\leqslant t \\leqslant 10$).\na) Lire $S(0)$.\nb) Le compte est « à découvert » quand $S(t) < 0$. Pendant combien de mois l'est-il ?\nc) Dresser le tableau de variations de $S$.\nd) Quel est le découvert le plus profond ?\ne) La banque facture des frais quand le découvert atteint au moins $100$ euros, c'est-à-dire quand $S(t) \\leqslant -1$. Résoudre cette inéquation.",
           reponses: [
             { question: "a)", attendu: "3" },
             { question: "b)", attendu: "4" },
-            { question: "c)", attendu: ["-2", "200"] },
-            { question: "d)", attendu: "[4 ; 6]" },
+            { question: "d)", attendu: ["-2", "200"] },
+            { question: "e)", attendu: "[4 ; 6]" },
           ],
           figure: courbe("COMPTE", [-1, 11, -3, 4], true),
           correction:
-            "a) $S(0) = 3$ : $300$ euros au 1er septembre.\nb) La courbe est sous l'axe entre $3$ et $7$, exclus (le solde y vaut $0$) : $S = ]3\\,;\\,7[$. Le découvert dure $7 - 3 = 4$ mois.\nc) Première ligne : $0$, $5$, $10$. Valeurs : $3$, $-2$, $3$. La courbe descend jusqu'en $t = 5$, puis remonte.\nLe découvert le plus profond est $-2$, soit $200$ euros, au 5e mois (en février).\nd) La droite $y = -1$ coupe la courbe en $4$ et en $6$ ; entre les deux, la courbe est en dessous. Inégalité large : $[4\\,;\\,6]$. Les frais tombent de janvier à mars.",
+            "a) $S(0) = 3$ : $300$ euros au 1er septembre.\nb) La courbe est sous l'axe entre $3$ et $7$, exclus (le solde y vaut $0$) : $S = ]3\\,;\\,7[$. Le découvert dure $7 - 3 = 4$ mois.\nc) Première ligne : $0$, $5$, $10$. Valeurs : $3$, $-2$, $3$. La courbe descend jusqu'en $t = 5$, puis remonte.\nd) Le découvert le plus profond est $-2$, soit $200$ euros, au 5e mois (en février).\ne) La droite $y = -1$ coupe la courbe en $4$ et en $6$ ; entre les deux, la courbe est en dessous. Inégalité large : $[4\\,;\\,6]$. Les frais tombent de janvier à mars.",
           schema: tableauVariations([0, 5, 10], [3, -2, 3], "S", "t"),
           micros: ["graph_image", "graph_resoudre_inequation", "graph_tableau_variations"],
         },

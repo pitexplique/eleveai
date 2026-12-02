@@ -91,7 +91,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une analyste en cybersécurité compte les tentatives d'intrusion sur le réseau d'une entreprise, en CENTAINES, pendant six mois : 3 ; 5 ; 8 ; 13 ; 21 ; 34.\na) Calcule les hausses d'un mois au suivant.\nb) Un ajustement affine est-il pertinent ? Justifie.",
+            "Une analyste en cybersécurité compte les tentatives d'intrusion sur le réseau d'une entreprise, en CENTAINES, pendant six mois : 3 ; 5 ; 8 ; 13 ; 21 ; 34.\na) Calcule les hausses d'un mois au suivant.\nb) Un ajustement affine est-il pertinent ?\nc) Justifie ta réponse.",
           figure: nuage([0, 7, 1, 0, 35, 5], [
             { x: 1, y: 3 },
             { x: 2, y: 5 },
@@ -105,7 +105,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
             { question: "b)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $5 - 3 = 2$ ; $8 - 5 = 3$ ; $13 - 8 = 5$ ; $21 - 13 = 8$ ; $34 - 21 = 13$.\nb) Non. Les hausses grandissent à chaque mois, de 2 à 13 : le nuage se courbe vers le haut. Une droite passerait au-dessus des points du milieu et sous les points des bords.\n⛔ Le piège : dire « le nuage monte, donc une droite convient ». Monter ne suffit pas : il faut monter du même pas.\nRéponse : a) 2, 3, 5, 8, 13 ; b) non, le nuage se courbe.",
+            "a) $5 - 3 = 2$ ; $8 - 5 = 3$ ; $13 - 8 = 5$ ; $21 - 13 = 8$ ; $34 - 21 = 13$.\nb) Non.\nc) Les hausses grandissent à chaque mois, de 2 à 13 : le nuage se courbe vers le haut. Une droite passerait au-dessus des points du milieu et sous les points des bords.\n⛔ Le piège : dire « le nuage monte, donc une droite convient ». Monter ne suffit pas : il faut monter du même pas.\nRéponse : a) 2, 3, 5, 8, 13 ; b) non ; c) le nuage se courbe.",
           micros: ["statT_ajust_pertinence"],
         },
         {
@@ -240,7 +240,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une ingénieure du climat étudie la concentration de CO₂ dans l'air, mesurée à l'observatoire de Mauna Loa (moyennes annuelles, source : NOAA). On note $x$ le rang de la décennie (1960 a le rang 0, 1970 le rang 1…) et $y$ la concentration en ppm.\na) Calcule les hausses d'une décennie à la suivante. Un ajustement affine est-il pertinent ?\nb) Calcule les coordonnées du point moyen $G$. Arrondis $\\bar{y}$ au dixième.\nc) Lina trace la droite $d$ qui passe par les points de 1960 et de 2020. Trouve son équation ; arrondis $a$ au dixième.\nd) La droite $d$ passe-t-elle par $G$ ?\ne) Écris l'équation de la droite $d'$ de même coefficient directeur qui passe par $G$. Que donne-t-elle pour 2020 ?",
+            "Une ingénieure du climat étudie la concentration de CO₂ dans l'air, mesurée à l'observatoire de Mauna Loa (moyennes annuelles, source : NOAA). On note $x$ le rang de la décennie (1960 a le rang 0, 1970 le rang 1…) et $y$ la concentration en ppm.\na) Calcule les hausses d'une décennie à la suivante.\nb) Un ajustement affine est-il pertinent ?\nc) Calcule les coordonnées du point moyen $G$. Arrondis $\\bar{y}$ au dixième.\nd) Lina trace la droite $d$ qui passe par les points de 1960 et de 2020. Trouve son équation ; arrondis $a$ au dixième.\ne) La droite $d$ passe-t-elle par $G$ ?\nf) Écris l'équation de la droite $d'$ de même coefficient directeur qui passe par $G$.\ng) Quelle concentration la droite $d'$ donne-t-elle pour 2020 ?",
           figure: grille(["année", "CO₂ (ppm)"], [
             [1960, 316.9],
             [1970, 325.7],
@@ -252,13 +252,14 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "8,8 ; 13,1 ; 15,6 ; 15,3 ; 20,2 ; 24,3", ordre: true },
-            { question: "b)", attendu: ["(3 ; 358,5)", "G(3 ; 358,5)"], tolerance: 0.1, ordre: true },
-            { question: "c)", attendu: "y = 16,2x + 316,9", tolerance: 0.1 },
-            { question: "d)", attendu: ["non", "faux"] },
-            { question: "e)", attendu: "y = 16,2x + 309,9", tolerance: 0.1 },
+            { question: "c)", attendu: ["(3 ; 358,5)", "G(3 ; 358,5)"], tolerance: 0.1, ordre: true },
+            { question: "d)", attendu: "y = 16,2x + 316,9", tolerance: 0.1 },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: "y = 16,2x + 309,9", tolerance: 0.1 },
+            { question: "g)", attendu: "407,1", tolerance: 0.1, unite: "ppm" },
           ],
           correction:
-            "a) $8{,}8$ ; $13{,}1$ ; $15{,}6$ ; $15{,}3$ ; $20{,}2$ ; $24{,}3$ ppm. Les hausses grandissent : le nuage se courbe un peu. Une droite reste une approximation acceptable sur ces 60 ans, mais elle va s'écarter des points récents.\nb) $\\bar{x} = \\dfrac{0 + 1 + 2 + 3 + 4 + 5 + 6}{7} = 3$ et $\\bar{y} = \\dfrac{2509{,}6}{7} \\approx 358{,}5$. Donc $G(3 ; 358{,}5)$.\nc) $a = \\dfrac{414{,}2 - 316{,}9}{6 - 0} = \\dfrac{97{,}3}{6} \\approx 16{,}2$. Pour $x = 0$, $y = 316{,}9$ : $b = 316{,}9$. Donc $d$ : $y = 16{,}2x + 316{,}9$.\nd) Pour $x = 3$ : $16{,}2 \\times 3 + 316{,}9 = 365{,}5$. Or $\\bar{y} \\approx 358{,}5$ : $d$ passe 7 ppm au-dessus de $G$. Non.\ne) $b = 358{,}5 - 16{,}2 \\times 3 = 358{,}5 - 48{,}6 = 309{,}9$. Donc $d'$ : $y = 16{,}2x + 309{,}9$.\nPour 2020 ($x = 6$) : $16{,}2 \\times 6 + 309{,}9 = 407{,}1$ ppm, contre 414,2 mesurés : 7,1 ppm d'écart. Le CO₂ monte de plus en plus vite.\n⛔ Le piège au c) : croire qu'une droite qui passe par deux points du nuage est une bonne droite d'ajustement. Elle doit passer au milieu de TOUS les points, donc par $G$.\nRéponse : b) $G(3 ; 358{,}5)$ ; c) $y = 16{,}2x + 316{,}9$ ; d) non ; e) $y = 16{,}2x + 309{,}9$, soit $407{,}1$ ppm en 2020.",
+            "a) $8{,}8$ ; $13{,}1$ ; $15{,}6$ ; $15{,}3$ ; $20{,}2$ ; $24{,}3$ ppm.\nb) Les hausses grandissent : le nuage se courbe un peu. Une droite reste une approximation acceptable sur ces 60 ans, mais elle va s'écarter des points récents.\nc) $\\bar{x} = \\dfrac{0 + 1 + 2 + 3 + 4 + 5 + 6}{7} = 3$ et $\\bar{y} = \\dfrac{2509{,}6}{7} \\approx 358{,}5$. Donc $G(3 ; 358{,}5)$.\nd) $a = \\dfrac{414{,}2 - 316{,}9}{6 - 0} = \\dfrac{97{,}3}{6} \\approx 16{,}2$. Pour $x = 0$, $y = 316{,}9$ : $b = 316{,}9$. Donc $d$ : $y = 16{,}2x + 316{,}9$.\ne) Pour $x = 3$ : $16{,}2 \\times 3 + 316{,}9 = 365{,}5$. Or $\\bar{y} \\approx 358{,}5$ : $d$ passe 7 ppm au-dessus de $G$. Non.\nf) $b = 358{,}5 - 16{,}2 \\times 3 = 358{,}5 - 48{,}6 = 309{,}9$. Donc $d'$ : $y = 16{,}2x + 309{,}9$.\ng) Pour 2020 ($x = 6$) : $16{,}2 \\times 6 + 309{,}9 = 407{,}1$ ppm, contre 414,2 mesurés : 7,1 ppm d'écart. Le CO₂ monte de plus en plus vite.\n⛔ Le piège au d) : croire qu'une droite qui passe par deux points du nuage est une bonne droite d'ajustement. Elle doit passer au milieu de TOUS les points, donc par $G$.\nRéponse : a) 8,8 ; 13,1 ; 15,6 ; 15,3 ; 20,2 ; 24,3 ppm ; b) oui, à peu près ; c) $G(3 ; 358{,}5)$ ; d) $y = 16{,}2x + 316{,}9$ ; e) non ; f) $y = 16{,}2x + 309{,}9$ ; g) $407{,}1$ ppm.",
           schema: ecranSeulement(
             nuage([0, 7, 1, 300, 420, 20], [
               { x: 0, y: 316.9 },
@@ -274,7 +275,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Le responsable du service après-vente d'une marque d'électroménager compare, mois par mois, les ventes (en centaines d'appareils) et les appels reçus (en dizaines). Le mois $S$, un serveur informatique est tombé en panne.\nVentes : 2, 3, 4, 5, 6, 7, 8. Appels : 5, 7, 8, 19, 12, 13, 15.\na) Quel est le point $S$ ? Faut-il le garder pour ajuster le nuage ?\nb) Sans $S$, calcule les coordonnées du point moyen $G$.\nc) Écris l'équation de la droite qui passe par $G$ avec le coefficient directeur $1{,}7$.\nd) Combien d'appels prévoir un mois à 900 appareils vendus ?",
+            "Le responsable du service après-vente d'une marque d'électroménager compare, mois par mois, les ventes (en centaines d'appareils) et les appels reçus (en dizaines). Le mois $S$, un serveur informatique est tombé en panne.\nVentes : 2, 3, 4, 5, 6, 7, 8. Appels : 5, 7, 8, 19, 12, 13, 15.\na) Quel est le point $S$ ?\nb) Faut-il garder le point $S$ pour ajuster le nuage ?\nc) Sans $S$, calcule les coordonnées du point moyen $G$.\nd) Écris l'équation de la droite qui passe par $G$ avec le coefficient directeur $1{,}7$.\ne) Combien d'appels prévoir un mois à 900 appareils vendus ?",
           figure: nuage([0, 9, 1, 0, 20, 4], [
             { x: 2, y: 5 },
             { x: 3, y: 7 },
@@ -285,23 +286,25 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
             { x: 8, y: 15 },
           ], { noms: ["ventes (centaines)", "appels (dizaines)"] }),
           reponses: [
-            { question: "b)", attendu: ["(5 ; 10)", "G(5 ; 10)"], ordre: true },
-            { question: "c)", attendu: "y = 1,7x + 1,5" },
-            { question: "d)", attendu: "168", tolerance: 1 },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["(5 ; 10)", "G(5 ; 10)"], ordre: true },
+            { question: "d)", attendu: "y = 1,7x + 1,5" },
+            { question: "e)", attendu: "168", tolerance: 1 },
           ],
           correction:
-            "a) $S(5 ; 19)$ : 190 appels, bien plus que ses voisins. Ces appels viennent de la panne, pas des ventes : on écarte $S$.\nb) $\\bar{x} = \\dfrac{2 + 3 + 4 + 6 + 7 + 8}{6} = \\dfrac{30}{6} = 5$ et $\\bar{y} = \\dfrac{5 + 7 + 8 + 12 + 13 + 15}{6} = \\dfrac{60}{6} = 10$. Donc $G(5 ; 10)$.\nc) $b = 10 - 1{,}7 \\times 5 = 10 - 8{,}5 = 1{,}5$. Donc $y = 1{,}7x + 1{,}5$.\nd) 900 appareils, ce sont 9 centaines : $y = 1{,}7 \\times 9 + 1{,}5 = 16{,}8$ dizaines, soit environ 168 appels.\n⛔ Le piège au b) : garder $S$ dans la moyenne. On trouverait $\\bar{y} \\approx 11{,}3$ : la panne tirerait toute la droite vers le haut.\nRéponse : a) $S(5 ; 19)$, on l'écarte ; b) $G(5 ; 10)$ ; c) $y = 1{,}7x + 1{,}5$ ; d) environ 168 appels.",
+            "a) $S(5 ; 19)$ : 190 appels, bien plus que ses voisins.\nb) Non. Ces appels viennent de la panne, pas des ventes : on écarte $S$.\nc) $\\bar{x} = \\dfrac{2 + 3 + 4 + 6 + 7 + 8}{6} = \\dfrac{30}{6} = 5$ et $\\bar{y} = \\dfrac{5 + 7 + 8 + 12 + 13 + 15}{6} = \\dfrac{60}{6} = 10$. Donc $G(5 ; 10)$.\nd) $b = 10 - 1{,}7 \\times 5 = 10 - 8{,}5 = 1{,}5$. Donc $y = 1{,}7x + 1{,}5$.\ne) 900 appareils, ce sont 9 centaines : $y = 1{,}7 \\times 9 + 1{,}5 = 16{,}8$ dizaines, soit environ 168 appels.\n⛔ Le piège au c) : garder $S$ dans la moyenne. On trouverait $\\bar{y} \\approx 11{,}3$ : la panne tirerait toute la droite vers le haut.\nRéponse : a) $S(5 ; 19)$ ; b) non, on l'écarte ; c) $G(5 ; 10)$ ; d) $y = 1{,}7x + 1{,}5$ ; e) environ 168 appels.",
           micros: ["statT_ajust_pertinence", "statT_ajust_au_juge", "statT_ajust_calculer"],
         },
         {
           enonce:
-            "Une agente de voyages compare la distance d'un trajet en train, en centaines de km, et le prix moyen du billet, en euros.\nDistance : 2, 3, 4, 5, 6, 7, 8. Prix : 35, 44, 52, 62, 70, 81, 90.\nElle trace au jugé la droite $d$ : $y = 9x + 17$.\na) Calcule les coordonnées du point moyen $G$. La droite $d$ passe-t-elle par $G$ ?\nb) Combien de points sont au-dessus de $d$, en dessous, ou dessus ?\nc) Avec $d$, estime le prix d'un trajet de 550 km.\nd) Que représente le nombre 17 ?",
+            "Une agente de voyages compare la distance d'un trajet en train, en centaines de km, et le prix moyen du billet, en euros.\nDistance : 2, 3, 4, 5, 6, 7, 8. Prix : 35, 44, 52, 62, 70, 81, 90.\nElle trace au jugé la droite $d$ : $y = 9x + 17$.\na) Calcule les coordonnées du point moyen $G$.\nb) La droite $d$ passe-t-elle par $G$ ?\nc) Combien de points sont au-dessus de $d$, en dessous, ou dessus ?\nd) Avec $d$, estime le prix d'un trajet de 550 km.\ne) Que représente le nombre 17 ?",
           reponses: [
             { question: "a)", attendu: ["(5 ; 62)", "G(5 ; 62)"], ordre: true },
-            { question: "c)", attendu: "66,5 €" },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "66,5 €" },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{2 + 3 + 4 + 5 + 6 + 7 + 8}{7} = \\dfrac{35}{7} = 5$ et $\\bar{y} = \\dfrac{35 + 44 + 52 + 62 + 70 + 81 + 90}{7} = \\dfrac{434}{7} = 62$. Donc $G(5 ; 62)$.\nPour $x = 5$ : $9 \\times 5 + 17 = 62$. Oui, $d$ passe par $G$.\nb) La droite donne 35, 44, 53, 62, 71, 80 et 89. Je compare aux prix : 3 points sur la droite, 2 en dessous (52 et 70), 2 au-dessus (81 et 90). La droite est bien équilibrée.\nc) 550 km, c'est $x = 5{,}5$ : $y = 9 \\times 5{,}5 + 17 = 66{,}5$ €.\nd) Pour $x = 0$, $y = 17$ : la part du prix qui ne dépend pas de la distance, environ 17 €.\n⛔ Le piège au c) : remplacer $x$ par 550. L'axe compte en centaines de km.\nRéponse : a) $G(5 ; 62)$, oui ; b) 2 au-dessus, 2 en dessous, 3 dessus ; c) 66,5 € ; d) une part fixe de 17 €.",
+            "a) $\\bar{x} = \\dfrac{2 + 3 + 4 + 5 + 6 + 7 + 8}{7} = \\dfrac{35}{7} = 5$ et $\\bar{y} = \\dfrac{35 + 44 + 52 + 62 + 70 + 81 + 90}{7} = \\dfrac{434}{7} = 62$. Donc $G(5 ; 62)$.\nb) Pour $x = 5$ : $9 \\times 5 + 17 = 62$. Oui, $d$ passe par $G$.\nc) La droite donne 35, 44, 53, 62, 71, 80 et 89. Je compare aux prix : 3 points sur la droite, 2 en dessous (52 et 70), 2 au-dessus (81 et 90). La droite est bien équilibrée.\nd) 550 km, c'est $x = 5{,}5$ : $y = 9 \\times 5{,}5 + 17 = 66{,}5$ €.\ne) Pour $x = 0$, $y = 17$ : la part du prix qui ne dépend pas de la distance, environ 17 €.\n⛔ Le piège au d) : remplacer $x$ par 550. L'axe compte en centaines de km.\nRéponse : a) $G(5 ; 62)$ ; b) oui ; c) 2 au-dessus, 2 en dessous, 3 dessus ; d) 66,5 € ; e) une part fixe de 17 €.",
           schema: ecranSeulement(
             nuage([0, 9, 1, 30, 100, 10], [
               { x: 2, y: 35 },
@@ -317,7 +320,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans un cabinet d'expertise comptable, deux stagiaires ajustent au jugé le temps de saisie mensuel, en heures, selon le nombre de factures, en centaines. Léa trace $d_1$ (bleue) : $y = 2{,}8x + 5{,}2$. Tom trace $d_2$ (verte) : $y = 2x + 9$.\nFactures : 1, 2, 3, 4, 5, 6. Heures : 8, 11, 13, 17, 19, 22.\na) Calcule les coordonnées du point moyen $G$.\nb) Quelle droite passe par $G$ ?\nc) Compare la droite de Tom aux mesures pour 100 et pour 600 factures. Que lui reproches-tu ?\nd) Avec la droite de Léa, estime le temps de saisie pour 450 factures.",
+            "Dans un cabinet d'expertise comptable, deux stagiaires ajustent au jugé le temps de saisie mensuel, en heures, selon le nombre de factures, en centaines. Léa trace $d_1$ (bleue) : $y = 2{,}8x + 5{,}2$. Tom trace $d_2$ (verte) : $y = 2x + 9$.\nFactures : 1, 2, 3, 4, 5, 6. Heures : 8, 11, 13, 17, 19, 22.\na) Calcule les coordonnées du point moyen $G$.\nb) Quelle droite passe par $G$ ?\nc) Compare la droite de Tom aux mesures pour 100 et pour 600 factures.\nd) Que reproches-tu à la droite de Tom ?\ne) Avec la droite de Léa, estime le temps de saisie pour 450 factures.",
           figure: nuage([0, 7, 1, 4, 24, 4], [
             { x: 1, y: 8 },
             { x: 2, y: 11 },
@@ -329,10 +332,10 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: ["(3,5 ; 15)", "G(3,5 ; 15)"], ordre: true },
             { question: "b)", attendu: ["Léa", "celle de Léa", "d1", "d_1", "d₁"] },
-            { question: "d)", attendu: "17,8" },
+            { question: "e)", attendu: "17,8" },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3{,}5$ et $\\bar{y} = \\dfrac{8 + 11 + 13 + 17 + 19 + 22}{6} = \\dfrac{90}{6} = 15$. Donc $G(3{,}5 ; 15)$.\nb) Léa : $2{,}8 \\times 3{,}5 + 5{,}2 = 9{,}8 + 5{,}2 = 15$, c'est $G$. Tom : $2 \\times 3{,}5 + 9 = 16$, il passe au-dessus.\nc) Pour $x = 1$, Tom donne $2 \\times 1 + 9 = 11$ heures au lieu de 8 ; pour $x = 6$, $2 \\times 6 + 9 = 21$ au lieu de 22. Sa droite est trop haute à gauche, trop basse à droite : elle ne monte pas assez vite.\nd) $x = 4{,}5$ : $y = 2{,}8 \\times 4{,}5 + 5{,}2 = 12{,}6 + 5{,}2 = 17{,}8$ heures.\n⛔ Le piège : juger une droite sur un seul point. On regarde $G$, puis les deux bouts du nuage.\nRéponse : a) $G(3{,}5 ; 15)$ ; b) celle de Léa ; c) pente trop faible ; d) 17,8 heures.",
+            "a) $\\bar{x} = \\dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3{,}5$ et $\\bar{y} = \\dfrac{8 + 11 + 13 + 17 + 19 + 22}{6} = \\dfrac{90}{6} = 15$. Donc $G(3{,}5 ; 15)$.\nb) Léa : $2{,}8 \\times 3{,}5 + 5{,}2 = 9{,}8 + 5{,}2 = 15$, c'est $G$. Tom : $2 \\times 3{,}5 + 9 = 16$, il passe au-dessus.\nc) Pour $x = 1$, Tom donne $2 \\times 1 + 9 = 11$ heures au lieu de 8 ; pour $x = 6$, $2 \\times 6 + 9 = 21$ au lieu de 22.\nd) Sa droite est trop haute à gauche, trop basse à droite : elle ne monte pas assez vite.\ne) $x = 4{,}5$ : $y = 2{,}8 \\times 4{,}5 + 5{,}2 = 12{,}6 + 5{,}2 = 17{,}8$ heures.\n⛔ Le piège : juger une droite sur un seul point. On regarde $G$, puis les deux bouts du nuage.\nRéponse : a) $G(3{,}5 ; 15)$ ; b) celle de Léa ; c) trop haute à 100, trop basse à 600 ; d) pente trop faible ; e) 17,8 heures.",
           micros: ["statT_ajust_au_juge", "statT_ajust_calculer"],
         },
         {
@@ -367,7 +370,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une ingénieure environnement suit les émissions de CO₂ d'une usine, en kilotonnes, selon le rang de l'année depuis le début d'un plan de réduction. Elle a tracé une droite d'ajustement.\na) Lis deux points de la droite sur des nœuds du quadrillage, et trouve son équation.\nb) Que prévoit la droite pour l'année de rang 12 ?\nc) À partir de quel rang les émissions passent-elles sous 50 kilotonnes ?",
+            "Une ingénieure environnement suit les émissions de CO₂ d'une usine, en kilotonnes, selon le rang de l'année depuis le début d'un plan de réduction. Elle a tracé une droite d'ajustement.\na) Lis deux points de la droite sur des nœuds du quadrillage.\nb) Trouve l'équation de la droite.\nc) Que prévoit la droite pour l'année de rang 12 ?\nd) À partir de quel rang les émissions passent-elles sous 50 kilotonnes ?",
           figure: nuage([0, 12, 2, 10, 90, 10], [
             { x: 1, y: 76 },
             { x: 2, y: 69 },
@@ -379,24 +382,25 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
             { x: 8, y: 41 },
           ], { noms: ["rang de l'année", "CO₂ (kt)"], droites: [[-5, 80]] }),
           reponses: [
-            { question: "a)", attendu: "y = -5x + 80" },
-            { question: "b)", attendu: "20" },
-            { question: "c)", attendu: "7" },
+            { question: "b)", attendu: "y = -5x + 80" },
+            { question: "c)", attendu: "20" },
+            { question: "d)", attendu: "7" },
           ],
           correction:
-            "a) La droite passe par $(0 ; 80)$ et par $(10 ; 30)$.\n$a = \\dfrac{30 - 80}{10 - 0} = \\dfrac{-50}{10} = -5$ et $b = 80$. Donc $y = -5x + 80$.\nb) $y = -5 \\times 12 + 80 = -60 + 80 = 20$ kilotonnes.\nc) Je résous $-5x + 80 = 50$ : $-5x = -30$, donc $x = 6$. Au-delà du rang 6, la droite passe sous 50 : à partir du rang 7.\n⛔ Le piège au a) : oublier le signe moins. La droite descend : son coefficient directeur est négatif.\nRéponse : a) $y = -5x + 80$ ; b) 20 kt ; c) à partir du rang 7.",
+            "a) La droite passe par $(0 ; 80)$ et par $(10 ; 30)$.\nb) $a = \\dfrac{30 - 80}{10 - 0} = \\dfrac{-50}{10} = -5$ et $b = 80$. Donc $y = -5x + 80$.\nc) $y = -5 \\times 12 + 80 = -60 + 80 = 20$ kilotonnes.\nd) Je résous $-5x + 80 = 50$ : $-5x = -30$, donc $x = 6$. Au-delà du rang 6, la droite passe sous 50 : à partir du rang 7.\n⛔ Le piège au b) : oublier le signe moins. La droite descend : son coefficient directeur est négatif.\nRéponse : a) $(0 ; 80)$ et $(10 ; 30)$ ; b) $y = -5x + 80$ ; c) 20 kt ; d) à partir du rang 7.",
           micros: ["statT_ajust_equation", "statT_ajust_calculer"],
         },
         {
           enonce:
-            "Une conseillère en rénovation énergétique a relevé, sur des maisons semblables isolées de 0 à 30 cm, la consommation de chauffage en kWh par mois. Elle l'ajuste par $y = -12x + 450$, où $x$ est l'épaisseur d'isolant en cm.\na) Que donne le modèle pour 20 cm d'isolant ?\nb) Quelle épaisseur faut-il pour descendre sous 300 kWh par mois ?\nc) Que donne le modèle pour 40 cm ? Qu'en penses-tu ?",
+            "Une conseillère en rénovation énergétique a relevé, sur des maisons semblables isolées de 0 à 30 cm, la consommation de chauffage en kWh par mois. Elle l'ajuste par $y = -12x + 450$, où $x$ est l'épaisseur d'isolant en cm.\na) Que donne le modèle pour 20 cm d'isolant ?\nb) Quelle épaisseur faut-il pour descendre sous 300 kWh par mois ?\nc) Que donne le modèle pour 40 cm ?\nd) Une consommation de chauffage peut-elle avoir cette valeur ?",
           reponses: [
             { question: "a)", attendu: "210" },
             { question: "b)", attendu: "12,5", unite: "cm" },
             { question: "c)", attendu: "-30" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $y = -12 \\times 20 + 450 = -240 + 450 = 210$ kWh par mois.\nb) Je résous $-12x + 450 = 300$ : $-12x = -150$, donc $x = 12{,}5$. Il faut plus de 12,5 cm d'isolant.\nc) $y = -12 \\times 40 + 450 = -480 + 450 = -30$ kWh : une consommation négative, c'est absurde. L'ajustement n'a été fait qu'entre 0 et 30 cm : au-delà, la droite ne décrit plus rien.\n⛔ Le piège au c) : croire le modèle partout. Une droite d'ajustement ne vaut que là où on a des mesures.\nRéponse : a) 210 kWh ; b) plus de 12,5 cm ; c) $-30$ kWh, absurde.",
+            "a) $y = -12 \\times 20 + 450 = -240 + 450 = 210$ kWh par mois.\nb) Je résous $-12x + 450 = 300$ : $-12x = -150$, donc $x = 12{,}5$. Il faut plus de 12,5 cm d'isolant.\nc) $y = -12 \\times 40 + 450 = -480 + 450 = -30$ kWh.\nd) Non : une consommation négative, c'est absurde. L'ajustement n'a été fait qu'entre 0 et 30 cm : au-delà, la droite ne décrit plus rien.\n⛔ Le piège au d) : croire le modèle partout. Une droite d'ajustement ne vaut que là où on a des mesures.\nRéponse : a) 210 kWh ; b) plus de 12,5 cm ; c) $-30$ kWh ; d) non, c'est absurde.",
           schema: ecranSeulement(
             nuage([0, 40, 5, 0, 500, 100], [], { noms: ["isolant (cm)", "chauffage (kWh/mois)"], droites: [[-12, 450]], lectures: [{ x: 20 }, { y: 300 }] }),
           ),
@@ -419,7 +423,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
         {
           titre: "Le food truck",
           enonce:
-            "Le gérant d'un food truck relève, sur sept jours de marché, la température maximale et le nombre de repas vendus. Il veut prévoir ses achats.\na) Construis le nuage. Un ajustement affine est-il pertinent ?\nb) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nc) Il choisit la droite de coefficient directeur $2{,}5$ qui passe par $G$. Trouve son équation ; arrondis $b$ à l'unité.\nd) Combien de repas prévoir un jour à 26 °C ?\ne) À partir de quelle température la droite prévoit-elle 95 repas ?",
+            "Le gérant d'un food truck relève, sur sept jours de marché, la température maximale et le nombre de repas vendus. Il veut prévoir ses achats.\na) Construis le nuage.\nb) Un ajustement affine est-il pertinent ?\nc) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nd) Il choisit la droite de coefficient directeur $2{,}5$ qui passe par $G$. Trouve son équation ; arrondis $b$ à l'unité.\ne) Combien de repas prévoir un jour à 26 °C ?\nf) À partir de quelle température la droite prévoit-elle 95 repas ?",
           figure: grille(["température (°C)", "repas vendus"], [
             [15, 62],
             [18, 70],
@@ -430,13 +434,14 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
             [30, 100],
           ]),
           reponses: [
-            { question: "b)", attendu: ["(22,7 ; 81,7)", "G(22,7 ; 81,7)"], tolerance: 0.1, ordre: true },
-            { question: "c)", attendu: "y = 2,5x + 25" },
-            { question: "d)", attendu: "90" },
-            { question: "e)", attendu: "28" },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["(22,7 ; 81,7)", "G(22,7 ; 81,7)"], tolerance: 0.1, ordre: true },
+            { question: "d)", attendu: "y = 2,5x + 25" },
+            { question: "e)", attendu: "90" },
+            { question: "f)", attendu: "28" },
           ],
           correction:
-            "a) Sept points, de $(15 ; 62)$ à $(30 ; 100)$ : ils montent et se rapprochent d'une droite. Oui, un ajustement affine est pertinent.\nb) $\\bar{x} = \\dfrac{15 + 18 + 20 + 23 + 25 + 28 + 30}{7} = \\dfrac{159}{7} \\approx 22{,}7$ et $\\bar{y} = \\dfrac{62 + 70 + 74 + 83 + 88 + 95 + 100}{7} = \\dfrac{572}{7} \\approx 81{,}7$. Donc $G(22{,}7 ; 81{,}7)$.\nc) $b = 81{,}7 - 2{,}5 \\times 22{,}7 = 81{,}7 - 56{,}75 = 24{,}95$, soit environ 25. Donc $y = 2{,}5x + 25$.\nd) $y = 2{,}5 \\times 26 + 25 = 65 + 25 = 90$ repas.\ne) Je résous $2{,}5x + 25 = 95$ : $2{,}5x = 70$, donc $x = 70 \\div 2{,}5 = 28$ °C.\n⭐ Le coefficient $2{,}5$ se lit : un degré de plus, deux à trois repas de plus.\n⛔ Le piège au c) : arrondir $\\bar{x}$ à 23 avant de calculer $b$. On trouverait $81{,}7 - 57{,}5 = 24{,}2$, puis 24 : l'arrondi se fait à la fin.\nRéponse : b) $G(22{,}7 ; 81{,}7)$ ; c) $y = 2{,}5x + 25$ ; d) 90 repas ; e) 28 °C.",
+            "a) Sept points, de $(15 ; 62)$ à $(30 ; 100)$ : le nuage est dessiné ci-dessous.\nb) Les points montent et se rapprochent d'une droite. Oui, un ajustement affine est pertinent.\nc) $\\bar{x} = \\dfrac{15 + 18 + 20 + 23 + 25 + 28 + 30}{7} = \\dfrac{159}{7} \\approx 22{,}7$ et $\\bar{y} = \\dfrac{62 + 70 + 74 + 83 + 88 + 95 + 100}{7} = \\dfrac{572}{7} \\approx 81{,}7$. Donc $G(22{,}7 ; 81{,}7)$.\nd) $b = 81{,}7 - 2{,}5 \\times 22{,}7 = 81{,}7 - 56{,}75 = 24{,}95$, soit environ 25. Donc $y = 2{,}5x + 25$.\ne) $y = 2{,}5 \\times 26 + 25 = 65 + 25 = 90$ repas.\nf) Je résous $2{,}5x + 25 = 95$ : $2{,}5x = 70$, donc $x = 70 \\div 2{,}5 = 28$ °C.\n⭐ Le coefficient $2{,}5$ se lit : un degré de plus, deux à trois repas de plus.\n⛔ Le piège au d) : arrondir $\\bar{x}$ à 23 avant de calculer $b$. On trouverait $81{,}7 - 57{,}5 = 24{,}2$, puis 24 : l'arrondi se fait à la fin.\nRéponse : a) le nuage ci-dessous ; b) oui ; c) $G(22{,}7 ; 81{,}7)$ ; d) $y = 2{,}5x + 25$ ; e) 90 repas ; f) 28 °C.",
           schema: ecranSeulement(
             nuage([10, 35, 5, 50, 110, 10], [
               { x: 15, y: 62 },
@@ -453,7 +458,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
         {
           titre: "La masse salariale d'une PME",
           enonce:
-            "Un contrôleur de gestion compare six PME d'un même secteur : leur effectif et leur masse salariale annuelle (salaires et cotisations), en milliers d'euros.\na) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nb) Il ajuste le nuage par la droite de coefficient directeur 40 qui passe par $G$. Montre que $b = \\dfrac{5630 - 5600}{6}$, puis écris l'équation.\nc) Que représente le nombre 40 ?\nd) Quelle masse salariale la droite donne-t-elle pour une PME de 35 salariés ?\ne) Une PME a un budget de 1 300 k€ pour ses salaires. Combien de salariés peut-elle employer, au plus ?",
+            "Un contrôleur de gestion compare six PME d'un même secteur : leur effectif et leur masse salariale annuelle (salaires et cotisations), en milliers d'euros.\na) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nb) Il ajuste le nuage par la droite de coefficient directeur 40 qui passe par $G$. Montre que $b = \\dfrac{5630 - 5600}{6}$.\nc) Écris l'équation de cette droite.\nd) Que représente le nombre 40 ?\ne) Quelle masse salariale la droite donne-t-elle pour une PME de 35 salariés ?\nf) Une PME a un budget de 1 300 k€ pour ses salaires. Combien de salariés peut-elle employer, au plus ?",
           figure: grille(["effectif", "masse salariale (k€)"], [
             [10, 420],
             [15, 610],
@@ -464,12 +469,12 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: ["(23,3 ; 938,3)", "G(23,3 ; 938,3)"], tolerance: 0.1, ordre: true },
-            { question: "b)", attendu: "y = 40x + 5" },
-            { question: "d)", attendu: "1 405" },
-            { question: "e)", attendu: "32" },
+            { question: "c)", attendu: "y = 40x + 5" },
+            { question: "e)", attendu: "1 405" },
+            { question: "f)", attendu: "32" },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{10 + 15 + 20 + 25 + 30 + 40}{6} = \\dfrac{140}{6} \\approx 23{,}3$ et $\\bar{y} = (420 + 610 + 800 + 1010 + 1180 + 1610) \\div 6 = \\dfrac{5630}{6} \\approx 938{,}3$. Donc $G(23{,}3 ; 938{,}3)$.\nb) $b = \\bar{y} - 40 \\times \\bar{x} = \\dfrac{5630}{6} - 40 \\times \\dfrac{140}{6} = \\dfrac{5630 - 5600}{6} = 5$. Donc $y = 40x + 5$.\nc) Un salarié de plus, c'est environ 40 k€ de plus par an : le coût moyen d'un salarié pour l'entreprise.\nd) $y = 40 \\times 35 + 5 = 1405$ k€.\ne) Je résous $40x + 5 = 1300$ : $40x = 1295$, donc $x = 1295 \\div 40 = 32{,}375$. Au plus 32 salariés.\n⛔ Le piège au b) : calculer $b$ avec les valeurs arrondies, $938{,}3 - 40 \\times 23{,}3 = 6{,}3$. Avec les fractions exactes, on trouve 5.\n⛔ Le piège au e) : arrondir 32,375 à 33. Avec 33 salariés, on dépasse le budget.\nRéponse : a) $G(23{,}3 ; 938{,}3)$ ; b) $y = 40x + 5$ ; d) 1 405 k€ ; e) 32 salariés.",
+            "a) $\\bar{x} = \\dfrac{10 + 15 + 20 + 25 + 30 + 40}{6} = \\dfrac{140}{6} \\approx 23{,}3$ et $\\bar{y} = (420 + 610 + 800 + 1010 + 1180 + 1610) \\div 6 = \\dfrac{5630}{6} \\approx 938{,}3$. Donc $G(23{,}3 ; 938{,}3)$.\nb) $b = \\bar{y} - 40 \\times \\bar{x} = \\dfrac{5630}{6} - 40 \\times \\dfrac{140}{6} = \\dfrac{5630 - 5600}{6} = 5$.\nc) Donc $y = 40x + 5$.\nd) Un salarié de plus, c'est environ 40 k€ de plus par an : le coût moyen d'un salarié pour l'entreprise.\ne) $y = 40 \\times 35 + 5 = 1405$ k€.\nf) Je résous $40x + 5 = 1300$ : $40x = 1295$, donc $x = 1295 \\div 40 = 32{,}375$. Au plus 32 salariés.\n⛔ Le piège au b) : calculer $b$ avec les valeurs arrondies, $938{,}3 - 40 \\times 23{,}3 = 6{,}3$. Avec les fractions exactes, on trouve 5.\n⛔ Le piège au f) : arrondir 32,375 à 33. Avec 33 salariés, on dépasse le budget.\nRéponse : a) $G(23{,}3 ; 938{,}3)$ ; b) $b = 5$ ; c) $y = 40x + 5$ ; d) le coût d'un salarié de plus, 40 k€ ; e) 1 405 k€ ; f) 32 salariés.",
           schema: ecranSeulement(
             nuage([0, 45, 5, 0, 1800, 300], [
               { x: 10, y: 420 },
@@ -485,7 +490,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
         {
           titre: "Le festival",
           enonce:
-            "La directrice d'un festival de musique compare, sur six éditions, le nombre d'artistes programmés et le nombre de spectateurs, en milliers.\nArtistes : 4, 6, 8, 10, 12, 14. Spectateurs : 9, 12, 16, 18, 23, 25.\na) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nb) Elle trace la droite qui passe par le premier et le dernier point du nuage. Trouve son équation.\nc) Cette droite passe-t-elle près de $G$ ? Peut-elle servir de droite d'ajustement au jugé ?\nd) Combien de spectateurs prévoit-elle avec 16 artistes ?\ne) Combien d'artistes faut-il programmer pour attendre 20 000 spectateurs ?",
+            "La directrice d'un festival de musique compare, sur six éditions, le nombre d'artistes programmés et le nombre de spectateurs, en milliers.\nArtistes : 4, 6, 8, 10, 12, 14. Spectateurs : 9, 12, 16, 18, 23, 25.\na) Calcule les coordonnées du point moyen $G$. Arrondis au dixième.\nb) Elle trace la droite qui passe par le premier et le dernier point du nuage. Trouve son équation.\nc) Cette droite passe-t-elle près de $G$ ?\nd) Cette droite peut-elle servir de droite d'ajustement au jugé ?\ne) Combien de spectateurs prévoit-elle avec 16 artistes ?\nf) Combien d'artistes faut-il programmer pour attendre 20 000 spectateurs ?",
           figure: nuage([2, 16, 2, 4, 28, 4], [
             { x: 4, y: 9 },
             { x: 6, y: 12 },
@@ -498,11 +503,12 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
             { question: "a)", attendu: ["(9 ; 17,2)", "G(9 ; 17,2)"], tolerance: 0.1, ordre: true },
             { question: "b)", attendu: "y = 1,6x + 2,6" },
             { question: "c)", attendu: ["oui", "vrai"] },
-            { question: "d)", attendu: ["28,2", "28 200"] },
-            { question: "e)", attendu: "11" },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["28,2", "28 200"] },
+            { question: "f)", attendu: "11" },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{4 + 6 + 8 + 10 + 12 + 14}{6} = \\dfrac{54}{6} = 9$ et $\\bar{y} = \\dfrac{9 + 12 + 16 + 18 + 23 + 25}{6} = \\dfrac{103}{6} \\approx 17{,}2$. Donc $G(9 ; 17{,}2)$.\nb) Elle passe par $(4 ; 9)$ et $(14 ; 25)$ : $a = \\dfrac{25 - 9}{14 - 4} = \\dfrac{16}{10} = 1{,}6$ et $b = 9 - 1{,}6 \\times 4 = 9 - 6{,}4 = 2{,}6$. Donc $y = 1{,}6x + 2{,}6$.\nc) Pour $x = 9$ : $1{,}6 \\times 9 + 2{,}6 = 17$, à $0{,}2$ de $\\bar{y}$. Oui, elle passe tout près de $G$ : elle convient au jugé.\nd) $y = 1{,}6 \\times 16 + 2{,}6 = 28{,}2$ milliers, soit environ 28 200 spectateurs.\ne) Je résous $1{,}6x + 2{,}6 = 20$ : $1{,}6x = 17{,}4$, donc $x = 17{,}4 \\div 1{,}6 = 10{,}875$. Il faut programmer 11 artistes.\n⛔ Le piège au e) : arrondir 10,875 à 10. Avec 10 artistes, la droite prévoit moins de 20 000 spectateurs.\nRéponse : a) $G(9 ; 17{,}2)$ ; b) $y = 1{,}6x + 2{,}6$ ; c) oui ; d) environ 28 200 ; e) 11 artistes.",
+            "a) $\\bar{x} = \\dfrac{4 + 6 + 8 + 10 + 12 + 14}{6} = \\dfrac{54}{6} = 9$ et $\\bar{y} = \\dfrac{9 + 12 + 16 + 18 + 23 + 25}{6} = \\dfrac{103}{6} \\approx 17{,}2$. Donc $G(9 ; 17{,}2)$.\nb) Elle passe par $(4 ; 9)$ et $(14 ; 25)$ : $a = \\dfrac{25 - 9}{14 - 4} = \\dfrac{16}{10} = 1{,}6$ et $b = 9 - 1{,}6 \\times 4 = 9 - 6{,}4 = 2{,}6$. Donc $y = 1{,}6x + 2{,}6$.\nc) Pour $x = 9$ : $1{,}6 \\times 9 + 2{,}6 = 17$, à $0{,}2$ de $\\bar{y}$. Oui, elle passe tout près de $G$.\nd) Oui : elle convient au jugé.\ne) $y = 1{,}6 \\times 16 + 2{,}6 = 28{,}2$ milliers, soit environ 28 200 spectateurs.\nf) Je résous $1{,}6x + 2{,}6 = 20$ : $1{,}6x = 17{,}4$, donc $x = 17{,}4 \\div 1{,}6 = 10{,}875$. Il faut programmer 11 artistes.\n⛔ Le piège au f) : arrondir 10,875 à 10. Avec 10 artistes, la droite prévoit moins de 20 000 spectateurs.\nRéponse : a) $G(9 ; 17{,}2)$ ; b) $y = 1{,}6x + 2{,}6$ ; c) oui ; d) oui ; e) environ 28 200 ; f) 11 artistes.",
           schema: ecranSeulement(
             nuage([2, 16, 2, 4, 28, 4], [
               { x: 4, y: 9 },
@@ -518,7 +524,7 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
         {
           titre: "La voiture électrique",
           enonce:
-            "Une ingénieure en mobilité électrique mesure la consommation d'une voiture électrique, en kWh pour 100 km, à cinq vitesses stabilisées.\na) Calcule les hausses de consommation d'une vitesse à la suivante.\nb) Un collègue trace la droite qui passe par les points à 50 et à 130 km/h. Trouve son équation.\nc) Que donne cette droite à 90 km/h ? Compare à la mesure.\nd) Calcule le point moyen $G$. La droite passe-t-elle par $G$ ?\ne) Un ajustement affine est-il pertinent ici ?",
+            "Une ingénieure en mobilité électrique mesure la consommation d'une voiture électrique, en kWh pour 100 km, à cinq vitesses stabilisées.\na) Calcule les hausses de consommation d'une vitesse à la suivante.\nb) Un collègue trace la droite qui passe par les points à 50 et à 130 km/h. Trouve son équation.\nc) Que donne cette droite à 90 km/h ?\nd) Compare ce résultat à la mesure.\ne) Calcule le point moyen $G$.\nf) La droite passe-t-elle par $G$ ?\ng) Un ajustement affine est-il pertinent ici ?",
           figure: grille(["vitesse (km/h)", "conso (kWh/100 km)"], [
             [50, 12],
             [70, 14],
@@ -530,10 +536,11 @@ export const exercicesStatAjustementStmg: FicheExercicesData = {
             { question: "a)", attendu: "2 ; 3 ; 4 ; 5", ordre: true },
             { question: "b)", attendu: "y = 0,175x + 3,25" },
             { question: "c)", attendu: "19" },
-            { question: "d)", attendu: ["(90 ; 18)", "G(90 ; 18)"], ordre: true },
+            { question: "e)", attendu: ["(90 ; 18)", "G(90 ; 18)"], ordre: true },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $14 - 12 = 2$ ; $17 - 14 = 3$ ; $21 - 17 = 4$ ; $26 - 21 = 5$ kWh.\nb) $a = \\dfrac{26 - 12}{130 - 50} = \\dfrac{14}{80} = 0{,}175$ et $b = 12 - 0{,}175 \\times 50 = 12 - 8{,}75 = 3{,}25$. Donc $y = 0{,}175x + 3{,}25$.\nc) $y = 0{,}175 \\times 90 + 3{,}25 = 15{,}75 + 3{,}25 = 19$ kWh, contre 17 mesurés : la droite surestime de 2 kWh.\nd) $\\bar{x} = \\dfrac{50 + 70 + 90 + 110 + 130}{5} = 90$ et $\\bar{y} = \\dfrac{12 + 14 + 17 + 21 + 26}{5} = \\dfrac{90}{5} = 18$. $G(90 ; 18)$ ; la droite donne 19 en 90 : elle passe au-dessus de $G$.\ne) Peu pertinent : les hausses grandissent, de 2 à 5, le nuage se courbe. La résistance de l'air croît beaucoup plus vite que la vitesse.\n⛔ Le piège : conclure « affine » parce que la consommation augmente avec la vitesse. Elle augmente de plus en plus vite.\nRéponse : b) $y = 0{,}175x + 3{,}25$ ; c) 19 au lieu de 17 ; d) $G(90 ; 18)$, non ; e) peu pertinent.",
+            "a) $14 - 12 = 2$ ; $17 - 14 = 3$ ; $21 - 17 = 4$ ; $26 - 21 = 5$ kWh.\nb) $a = \\dfrac{26 - 12}{130 - 50} = \\dfrac{14}{80} = 0{,}175$ et $b = 12 - 0{,}175 \\times 50 = 12 - 8{,}75 = 3{,}25$. Donc $y = 0{,}175x + 3{,}25$.\nc) $y = 0{,}175 \\times 90 + 3{,}25 = 15{,}75 + 3{,}25 = 19$ kWh.\nd) 19 kWh contre 17 mesurés : la droite surestime de 2 kWh.\ne) $\\bar{x} = \\dfrac{50 + 70 + 90 + 110 + 130}{5} = 90$ et $\\bar{y} = \\dfrac{12 + 14 + 17 + 21 + 26}{5} = \\dfrac{90}{5} = 18$. $G(90 ; 18)$.\nf) Non : la droite donne 19 en 90, elle passe au-dessus de $G$.\ng) Peu pertinent : les hausses grandissent, de 2 à 5, le nuage se courbe. La résistance de l'air croît beaucoup plus vite que la vitesse.\n⛔ Le piège : conclure « affine » parce que la consommation augmente avec la vitesse. Elle augmente de plus en plus vite.\nRéponse : b) $y = 0{,}175x + 3{,}25$ ; c) 19 ; d) 2 kWh de plus que les 17 mesurés ; e) $G(90 ; 18)$ ; f) non ; g) peu pertinent.",
           schema: ecranSeulement(
             nuage([40, 140, 20, 8, 28, 4], [
               { x: 50, y: 12 },

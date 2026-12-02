@@ -176,30 +176,30 @@ export const exercicesProbabilites4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On lance un dé équilibré à $12$ faces, numérotées de $1$ à $12$, et on lit la face du dessus.\na) Pourquoi est-ce une expérience aléatoire ? Combien a-t-elle d'issues ?\nb) Quelles issues réalisent l'événement $A$ : « obtenir un multiple de $5$ » ?\nc) L'événement « obtenir $7$ » est-il élémentaire ? Comment appelle-t-on l'événement « obtenir $13$ » ?",
+            "On lance un dé équilibré à $12$ faces, numérotées de $1$ à $12$, et on lit la face du dessus.\na) Pourquoi est-ce une expérience aléatoire ?\nb) Combien cette expérience a-t-elle d'issues ?\nc) Quelles issues réalisent l'événement $A$ : « obtenir un multiple de $5$ » ?\nd) L'événement « obtenir $7$ » est-il élémentaire ?\ne) Comment appelle-t-on l'événement « obtenir $13$ » ?",
           reponses: [
-            { question: "a)", attendu: "12" },
-            { question: "b)", attendu: "5 ; 10" },
-            { question: "c) élém", attendu: ["oui", "vrai"] },
-            { question: "c) 13", attendu: ["impossible"] },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: "5 ; 10" },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["impossible"] },
           ],
           correction:
-            "a) Je connais tous les résultats possibles, mais je ne peux pas savoir à l'avance lequel sortira : c'est une expérience aléatoire. Ses issues sont les nombres de $1$ à $12$ : $12$ issues.\nb) Je cherche les multiples de $5$ qui sont sur le dé : $5$ et $10$. $A$ est réalisé par $2$ issues.\nc) « Obtenir $7$ » n'est réalisé que par une seule issue : c'est un événement élémentaire.\nAucune face ne porte $13$ : aucune issue ne réalise cet événement, il est IMPOSSIBLE et sa probabilité vaut $0$.\n⛔ Le piège au b) : oublier le $10$, ou compter $15$, qui n'est pas sur le dé. Je cherche les multiples PARMI les issues.\nRéponse : $12$ issues ; $A$ est réalisé par $5$ et $10$ ; « obtenir $13$ » est impossible.",
+            "a) Je connais tous les résultats possibles, mais je ne peux pas savoir à l'avance lequel sortira : c'est une expérience aléatoire.\nb) Ses issues sont les nombres de $1$ à $12$ : $12$ issues.\nc) Je cherche les multiples de $5$ qui sont sur le dé : $5$ et $10$. $A$ est réalisé par $2$ issues.\nd) « Obtenir $7$ » n'est réalisé que par une seule issue : c'est un événement élémentaire.\ne) Aucune face ne porte $13$ : aucune issue ne réalise cet événement, il est IMPOSSIBLE et sa probabilité vaut $0$.\n⛔ Le piège au c) : oublier le $10$, ou compter $15$, qui n'est pas sur le dé. Je cherche les multiples PARMI les issues.\nRéponse : a) on ne peut pas savoir à l'avance la face qui sortira ; b) $12$ issues ; c) $A$ est réalisé par $5$ et $10$ ; d) oui, « obtenir $7$ » est élémentaire ; e) « obtenir $13$ » est impossible.",
           // Les 12 faces rangées par quatre ; les multiples de 5 surlignés.
           schema: tableauProba(["Rangée", "a", "b", "c", "d"], [["1re", "1", "2", "3", "4"], ["2e", "5", "6", "7", "8"], ["3e", "9", "10", "11", "12"]], [[1, 1], [2, 2]]),
           micros: ["proba_vocabulaire", "proba_issue"],
         },
         {
           enonce:
-            "On écrit chaque lettre du mot PARAPLUIE sur un jeton, on met les $9$ jetons dans un sac et on en tire un au hasard.\na) Combien y a-t-il de cas possibles ? Quelles lettres peut-on obtenir ?\nb) Calculer la probabilité de tirer la lettre A, puis celle de tirer la lettre R.\nc) Calculer la probabilité de tirer une voyelle.",
+            "On écrit chaque lettre du mot PARAPLUIE sur un jeton, on met les $9$ jetons dans un sac et on en tire un au hasard.\na) Combien y a-t-il de cas possibles ?\nb) Quelles lettres peut-on obtenir ?\nc) Calculer la probabilité de tirer la lettre A.\nd) Calculer la probabilité de tirer la lettre R.\ne) Calculer la probabilité de tirer une voyelle.",
           reponses: [
             { question: "a)", attendu: "9" },
-            { question: "b) A", attendu: "2/9" },
-            { question: "b) R", attendu: "1/9" },
-            { question: "c)", attendu: "5/9" },
+            { question: "c)", attendu: "2/9" },
+            { question: "d)", attendu: "1/9" },
+            { question: "e)", attendu: "5/9" },
           ],
           correction:
-            "a) Chaque JETON est un cas possible : $9$ cas, qui ont tous la même chance puisqu'on tire au hasard. On peut obtenir les lettres P, A, R, L, U, I et E : $7$ lettres différentes, mais le P et le A sont écrits sur deux jetons chacun.\nb) Deux jetons portent un A : $P(\\text{A}) = \\dfrac{2}{9}$. Un seul porte le R : $P(\\text{R}) = \\dfrac{1}{9}$.\nc) Les voyelles sont A, A, U, I et E : $5$ jetons. $P(\\text{voyelle}) = \\dfrac{5}{9}$.\n⛔ Le piège : diviser par $7$, le nombre de lettres différentes. Les lettres n'ont pas toutes la même chance ; ce sont les $9$ jetons qui l'ont.\nRéponse : $9$ cas possibles ; $P(\\text{A}) = \\dfrac{2}{9}$, $P(\\text{R}) = \\dfrac{1}{9}$ et $P(\\text{voyelle}) = \\dfrac{5}{9}$.",
+            "a) Chaque JETON est un cas possible : $9$ cas, qui ont tous la même chance puisqu'on tire au hasard.\nb) On peut obtenir les lettres P, A, R, L, U, I et E : $7$ lettres différentes, mais le P et le A sont écrits sur deux jetons chacun.\nc) Deux jetons portent un A : $P(\\text{A}) = \\dfrac{2}{9}$.\nd) Un seul porte le R : $P(\\text{R}) = \\dfrac{1}{9}$.\ne) Les voyelles sont A, A, U, I et E : $5$ jetons. $P(\\text{voyelle}) = \\dfrac{5}{9}$.\n⛔ Le piège : diviser par $7$, le nombre de lettres différentes. Les lettres n'ont pas toutes la même chance ; ce sont les $9$ jetons qui l'ont.\nRéponse : a) $9$ cas possibles ; b) P, A, R, L, U, I et E ; c) $P(\\text{A}) = \\dfrac{2}{9}$ ; d) $P(\\text{R}) = \\dfrac{1}{9}$ ; e) $P(\\text{voyelle}) = \\dfrac{5}{9}$.",
           // Les voyelles en orange, les consonnes en gris.
           schema: billes([{ label: "P", couleur: G }, { label: "A", couleur: O }, { label: "R", couleur: G }, { label: "A", couleur: O }, { label: "P", couleur: G }, { label: "L", couleur: G }, { label: "U", couleur: O }, { label: "I", couleur: O }, { label: "E", couleur: O }]),
           micros: ["proba_issue", "proba_equiprobabilite", "proba_calculer_fraction"],
@@ -300,7 +300,7 @@ export const exercicesProbabilites4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Sur un cycle de $100$ secondes, un feu tricolore reste $45$ s au vert, $3$ s à l'orange et $52$ s au rouge. Un cycliste arrive au feu à un instant pris au hasard.\na) Calculer la probabilité qu'il arrive au vert, à l'orange, puis au rouge.\nb) Calculer de deux façons la probabilité qu'il n'arrive PAS au vert.\nc) Écrire ces probabilités en pourcentage.",
+            "Sur un cycle de $100$ secondes, un feu tricolore reste $45$ s au vert, $3$ s à l'orange et $52$ s au rouge. Un cycliste arrive au feu à un instant pris au hasard.\na) Calculer la probabilité qu'il arrive à chaque couleur : au vert, à l'orange et au rouge.\nb) Calculer de deux façons la probabilité qu'il n'arrive PAS au vert.\nc) Écrire ces probabilités en pourcentage.",
           reponses: [
             { question: "a) vert", attendu: "0,45" },
             { question: "a) orang", attendu: "0,03" },
@@ -332,67 +332,67 @@ export const exercicesProbabilites4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un paquet contient $25$ bonbons de même forme : $10$ à la fraise, $9$ au citron et $6$ à la menthe. Sans regarder, Inès en prend un.\na) Combien y a-t-il de cas possibles ? Les trois goûts ont-ils la même chance ?\nb) Calculer la probabilité de chaque goût, en fraction puis en pourcentage.\nc) Ranger les goûts du plus probable au moins probable, puis vérifier que les trois probabilités font $1$.",
+            "Un paquet contient $25$ bonbons de même forme : $10$ à la fraise, $9$ au citron et $6$ à la menthe. Sans regarder, Inès en prend un.\na) Combien y a-t-il de cas possibles ?\nb) Les trois goûts ont-ils la même chance ?\nc) Calculer la probabilité de chaque goût, sous forme de fraction.\nd) Écrire chacune de ces probabilités en pourcentage.\ne) Ranger les goûts du plus probable au moins probable.\nf) Vérifier que les trois probabilités font $1$.",
           reponses: [
-            { question: "a) cas", attendu: "25" },
-            { question: "a) même", attendu: ["non", "faux"] },
-            { question: "b) frais", attendu: "2/5" },
-            { question: "b) citr", attendu: "9/25" },
-            { question: "b) menth", attendu: "6/25" },
+            { question: "a)", attendu: "25" },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c) frais", attendu: "2/5" },
+            { question: "c) citr", attendu: "9/25" },
+            { question: "c) menth", attendu: "6/25" },
           ],
           correction:
-            "a) Chaque BONBON est un cas possible : $25$ cas, qui ont tous la même chance. Les goûts, eux, ne sont pas équiprobables : il y a plus de bonbons à la fraise.\nb) $P(\\text{fraise}) = \\dfrac{10}{25} = \\dfrac{2}{5} = 0{,}4$, soit $40$ %.\n$P(\\text{citron}) = \\dfrac{9}{25} = 0{,}36$, soit $36$ %.\n$P(\\text{menthe}) = \\dfrac{6}{25} = 0{,}24$, soit $24$ %.\nc) $0{,}4 > 0{,}36 > 0{,}24$ : la fraise, puis le citron, puis la menthe.\n⭐ Contrôle : $0{,}4 + 0{,}36 + 0{,}24 = 1$.\n⛔ Le piège : diviser par $3$, le nombre de goûts. Je divise par le nombre de BONBONS, $25$.\nRéponse : fraise $\\dfrac{2}{5}$ ($40$ %), citron $\\dfrac{9}{25}$ ($36$ %), menthe $\\dfrac{6}{25}$ ($24$ %).",
+            "a) Chaque BONBON est un cas possible : $25$ cas, qui ont tous la même chance.\nb) Les goûts, eux, ne sont pas équiprobables : il y a plus de bonbons à la fraise.\nc) $P(\\text{fraise}) = \\dfrac{10}{25} = \\dfrac{2}{5}$ ; $P(\\text{citron}) = \\dfrac{9}{25}$ ; $P(\\text{menthe}) = \\dfrac{6}{25}$.\nd) $\\dfrac{2}{5} = 0{,}4$, soit $40$ % ; $\\dfrac{9}{25} = 0{,}36$, soit $36$ % ; $\\dfrac{6}{25} = 0{,}24$, soit $24$ %.\ne) $0{,}4 > 0{,}36 > 0{,}24$ : la fraise, puis le citron, puis la menthe.\nf) $0{,}4 + 0{,}36 + 0{,}24 = 1$.\n⛔ Le piège : diviser par $3$, le nombre de goûts. Je divise par le nombre de BONBONS, $25$.\nRéponse : a) $25$ cas ; b) non ; c) et d) fraise $\\dfrac{2}{5}$ ($40$ %), citron $\\dfrac{9}{25}$ ($36$ %), menthe $\\dfrac{6}{25}$ ($24$ %) ; e) la fraise, puis le citron, puis la menthe ; f) la somme fait bien $1$.",
           schema: billes([{ couleur: R }, { couleur: R }, { couleur: R }, { couleur: R }, { couleur: R }, { couleur: R }, { couleur: R }, { couleur: R }, { couleur: R }, { couleur: R }, { couleur: J }, { couleur: J }, { couleur: J }, { couleur: J }, { couleur: J }, { couleur: J }, { couleur: J }, { couleur: J }, { couleur: J }, { couleur: V }, { couleur: V }, { couleur: V }, { couleur: V }, { couleur: V }, { couleur: V }]),
           micros: ["proba_issue", "proba_calculer_fraction", "proba_convertir", "proba_comparer"],
         },
         {
           enonce:
-            "On lance un dé équilibré à $8$ faces, numérotées de $1$ à $8$.\na) Calculer la probabilité des événements $A$ : « obtenir un diviseur de $8$ » et $B$ : « obtenir un multiple de $3$ ».\nb) Calculer la probabilité de $C$ : « obtenir plus de $8$ », puis de $D$ : « obtenir au plus $8$ ». Comment appelle-t-on ces deux événements ?\nc) Décrire l'événement contraire de $A$ et calculer sa probabilité.",
+            "On lance un dé équilibré à $8$ faces, numérotées de $1$ à $8$.\na) Calculer la probabilité des événements $A$ : « obtenir un diviseur de $8$ » et $B$ : « obtenir un multiple de $3$ ».\nb) Calculer la probabilité de $C$ : « obtenir plus de $8$ ».\nc) Calculer la probabilité de $D$ : « obtenir au plus $8$ ».\nd) Comment appelle-t-on ces deux événements ?\ne) Décrire l'événement contraire de $A$.\nf) Calculer la probabilité de l'événement contraire de $A$.",
           reponses: [
             { question: "a) A", attendu: "1/2" },
             { question: "a) B", attendu: "1/4" },
-            { question: "b) C", attendu: "0" },
-            { question: "b) D", attendu: "1" },
-            { question: "b) nom C", attendu: ["impossible"] },
-            { question: "b) nom D", attendu: ["certain"] },
-            { question: "c)", attendu: "1/2" },
+            { question: "b)", attendu: "0" },
+            { question: "c)", attendu: "1" },
+            { question: "d) C", attendu: ["impossible"] },
+            { question: "d) D", attendu: ["certain"] },
+            { question: "f)", attendu: "1/2" },
           ],
           correction:
-            "Les $8$ faces ont la même chance : je compte les faces favorables et je divise par $8$.\na) Les diviseurs de $8$ sont les nombres qui divisent $8$ exactement : $1$, $2$, $4$ et $8$. $P(A) = \\dfrac{4}{8} = \\dfrac{1}{2}$.\nLes multiples de $3$ sur le dé : $3$ et $6$. $P(B) = \\dfrac{2}{8} = \\dfrac{1}{4}$.\nb) Aucune face ne dépasse $8$ : $P(C) = 0$, $C$ est impossible. Toutes les faces valent au plus $8$ : $P(D) = 1$, $D$ est certain.\nc) Le contraire de $A$ est « obtenir un nombre qui ne divise pas $8$ », réalisé par $3$, $5$, $6$ et $7$. $P = 1 - \\dfrac{1}{2} = \\dfrac{1}{2}$.\n⛔ Le piège au a) : oublier $1$ et $8$ parmi les diviseurs de $8$. Tout nombre est divisible par $1$ et par lui-même.\nRéponse : $P(A) = \\dfrac{1}{2}$ ; $P(B) = \\dfrac{1}{4}$ ; $P(C) = 0$ ; $P(D) = 1$ ; contraire de $A$ : $\\dfrac{1}{2}$.",
+            "Les $8$ faces ont la même chance : je compte les faces favorables et je divise par $8$.\na) Les diviseurs de $8$ sont les nombres qui divisent $8$ exactement : $1$, $2$, $4$ et $8$. $P(A) = \\dfrac{4}{8} = \\dfrac{1}{2}$.\nLes multiples de $3$ sur le dé : $3$ et $6$. $P(B) = \\dfrac{2}{8} = \\dfrac{1}{4}$.\nb) Aucune face ne dépasse $8$ : $P(C) = 0$.\nc) Toutes les faces valent au plus $8$ : $P(D) = 1$.\nd) $C$ est un événement impossible, $D$ un événement certain.\ne) Le contraire de $A$ est « obtenir un nombre qui ne divise pas $8$ », réalisé par $3$, $5$, $6$ et $7$.\nf) $P = 1 - \\dfrac{1}{2} = \\dfrac{1}{2}$.\n⛔ Le piège au a) : oublier $1$ et $8$ parmi les diviseurs de $8$. Tout nombre est divisible par $1$ et par lui-même.\nRéponse : $P(A) = \\dfrac{1}{2}$ ; $P(B) = \\dfrac{1}{4}$ ; $P(C) = 0$ ; $P(D) = 1$ ; contraire de $A$ : $\\dfrac{1}{2}$.",
           schema: tableauProba(["Face", "Divise 8", "Multiple de 3"], [["1", "oui", "non"], ["2", "oui", "non"], ["3", "non", "oui"], ["4", "oui", "non"], ["5", "non", "non"], ["6", "non", "oui"], ["7", "non", "non"], ["8", "oui", "non"]], [[0, 1], [1, 1], [3, 1], [7, 1]]),
           micros: ["proba_evenement", "proba_calculer_fraction"],
         },
         {
           enonce:
-            "Une roue de loterie est partagée en quatre secteurs : bleu ($90°$), rouge ($60°$), vert ($120°$) et jaune ($90°$).\na) Lou affirme : « quatre couleurs, donc une chance sur quatre pour chacune ». A-t-elle raison ?\nb) Calculer la probabilité de chaque couleur.\nc) Quelle couleur est la plus probable ? Laquelle est la moins probable ?",
+            "Une roue de loterie est partagée en quatre secteurs : bleu ($90°$), rouge ($60°$), vert ($120°$) et jaune ($90°$).\na) Lou affirme : « quatre couleurs, donc une chance sur quatre pour chacune ». A-t-elle raison ?\nb) Calculer la probabilité de chaque couleur.\nc) Quelle couleur est la plus probable ?\nd) Quelle couleur est la moins probable ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
             { question: "b) bleu", attendu: "1/4" },
             { question: "b) rouge", attendu: "1/6" },
             { question: "b) vert", attendu: "1/3" },
             { question: "b) jaune", attendu: "1/4" },
-            { question: "c) plus", attendu: ["vert"] },
-            { question: "c) moins", attendu: ["rouge"] },
+            { question: "c)", attendu: ["vert"] },
+            { question: "d)", attendu: ["rouge"] },
           ],
           figure: roue([{ label: "bleu", poids: 90, couleur: B }, { label: "rouge", poids: 60, couleur: R }, { label: "vert", poids: 120, couleur: V }, { label: "jaune", poids: 90, couleur: J }]),
           correction:
-            "a) Non : les secteurs n'ont pas la même taille, donc les couleurs n'ont pas la même chance. Elle n'a raison que pour le bleu et le jaune, qui font chacun un quart du tour.\nb) Un tour complet fait $360°$ ; la probabilité d'une couleur est l'angle de son secteur divisé par $360$.\n$P(\\text{bleu}) = \\dfrac{90}{360} = \\dfrac{1}{4}$ ; $P(\\text{rouge}) = \\dfrac{60}{360} = \\dfrac{1}{6}$ ; $P(\\text{vert}) = \\dfrac{120}{360} = \\dfrac{1}{3}$ ; $P(\\text{jaune}) = \\dfrac{90}{360} = \\dfrac{1}{4}$.\nc) Le plus grand secteur donne la plus grande probabilité : le vert est le plus probable, le rouge le moins probable.\n⭐ Contrôle : $\\dfrac{3}{12} + \\dfrac{2}{12} + \\dfrac{4}{12} + \\dfrac{3}{12} = 1$.\n⛔ Le piège : compter les couleurs sans regarder les secteurs. « Une chance sur quatre » suppose quatre secteurs égaux.\nRéponse : vert $\\dfrac{1}{3}$, bleu et jaune $\\dfrac{1}{4}$, rouge $\\dfrac{1}{6}$ ; le vert est le plus probable.",
+            "a) Non : les secteurs n'ont pas la même taille, donc les couleurs n'ont pas la même chance. Elle n'a raison que pour le bleu et le jaune, qui font chacun un quart du tour.\nb) Un tour complet fait $360°$ ; la probabilité d'une couleur est l'angle de son secteur divisé par $360$.\n$P(\\text{bleu}) = \\dfrac{90}{360} = \\dfrac{1}{4}$ ; $P(\\text{rouge}) = \\dfrac{60}{360} = \\dfrac{1}{6}$ ; $P(\\text{vert}) = \\dfrac{120}{360} = \\dfrac{1}{3}$ ; $P(\\text{jaune}) = \\dfrac{90}{360} = \\dfrac{1}{4}$.\nc) Le plus grand secteur donne la plus grande probabilité : le vert est le plus probable.\nd) Le plus petit secteur donne la plus petite probabilité : le rouge est le moins probable.\n⭐ Contrôle : $\\dfrac{3}{12} + \\dfrac{2}{12} + \\dfrac{4}{12} + \\dfrac{3}{12} = 1$.\n⛔ Le piège : compter les couleurs sans regarder les secteurs. « Une chance sur quatre » suppose quatre secteurs égaux.\nRéponse : a) non ; b) vert $\\dfrac{1}{3}$, bleu et jaune $\\dfrac{1}{4}$, rouge $\\dfrac{1}{6}$ ; c) le vert est le plus probable ; d) le rouge est le moins probable.",
           schema: tableauProba(["Couleur", "Angle", "Probabilité"], [["bleu", "90°", "1/4"], ["rouge", "60°", "1/6"], ["vert", "120°", "1/3"], ["jaune", "90°", "1/4"], ["total", "360°", "1"]], [[2, 2]]),
           micros: ["proba_equiprobabilite", "proba_comparer"],
         },
         {
           enonce:
-            "Pour la kermesse du collège, on vend $200$ tickets de tombola. Un seul ticket gagne le gros lot, $15$ tickets gagnent un petit lot, les autres ne gagnent rien. Léo achète un ticket.\na) Calculer la probabilité qu'il gagne le gros lot, puis un petit lot. Donner chaque résultat en décimal et en pourcentage.\nb) Calculer la probabilité qu'il gagne quelque chose.\nc) En déduire la probabilité qu'il ne gagne rien.",
+            "Pour la kermesse du collège, on vend $200$ tickets de tombola. Un seul ticket gagne le gros lot, $15$ tickets gagnent un petit lot, les autres ne gagnent rien. Léo achète un ticket.\na) Calculer la probabilité qu'il gagne le gros lot. Donner le résultat en décimal et en pourcentage.\nb) Calculer la probabilité qu'il gagne un petit lot. Donner le résultat en décimal et en pourcentage.\nc) Calculer la probabilité qu'il gagne quelque chose.\nd) En déduire la probabilité qu'il ne gagne rien.",
           reponses: [
-            { question: "a) gros", attendu: "0,005" },
-            { question: "a) gros%", attendu: "0,5" },
-            { question: "a) petit", attendu: "0,075" },
-            { question: "a) pet%", attendu: "7,5" },
-            { question: "b)", attendu: "0,08" },
-            { question: "c)", attendu: "0,92" },
+            { question: "a)", attendu: "0,005" },
+            { question: "a) %", attendu: "0,5" },
+            { question: "b)", attendu: "0,075" },
+            { question: "b) %", attendu: "7,5" },
+            { question: "c)", attendu: "0,08" },
+            { question: "d)", attendu: "0,92" },
           ],
           correction:
-            "Les $200$ tickets ont la même chance : je divise le nombre de tickets favorables par $200$.\na) $P(\\text{gros lot}) = \\dfrac{1}{200} = 0{,}005$, soit $0{,}5$ %.\n$P(\\text{petit lot}) = \\dfrac{15}{200} = 0{,}075$, soit $7{,}5$ %.\nb) Gagner quelque chose : $1 + 15 = 16$ tickets. $P = \\dfrac{16}{200} = 0{,}08$, soit $8$ %.\nc) « Ne rien gagner » est le contraire de « gagner quelque chose » : $1 - 0{,}08 = 0{,}92$, soit $92$ %.\n⭐ Contrôle en comptant : $200 - 16 = 184$ tickets perdants, et $\\dfrac{184}{200} = 0{,}92$.\n⛔ Le piège au a) : écrire $0{,}5$ pour $\\dfrac{1}{200}$. $0{,}5$, c'est une chance sur deux ; $0{,}5$ %, une chance sur deux cents.\nRéponse : $0{,}005$ ($0{,}5$ %) ; $0{,}075$ ($7{,}5$ %) ; $0{,}08$ ; $0{,}92$, soit $92$ %.",
+            "Les $200$ tickets ont la même chance : je divise le nombre de tickets favorables par $200$.\na) $P(\\text{gros lot}) = \\dfrac{1}{200} = 0{,}005$, soit $0{,}5$ %.\nb) $P(\\text{petit lot}) = \\dfrac{15}{200} = 0{,}075$, soit $7{,}5$ %.\nc) Gagner quelque chose : $1 + 15 = 16$ tickets. $P = \\dfrac{16}{200} = 0{,}08$, soit $8$ %.\nd) « Ne rien gagner » est le contraire de « gagner quelque chose » : $1 - 0{,}08 = 0{,}92$, soit $92$ %.\n⭐ Contrôle en comptant : $200 - 16 = 184$ tickets perdants, et $\\dfrac{184}{200} = 0{,}92$.\n⛔ Le piège au a) : écrire $0{,}5$ pour $\\dfrac{1}{200}$. $0{,}5$, c'est une chance sur deux ; $0{,}5$ %, une chance sur deux cents.\nRéponse : $0{,}005$ ($0{,}5$ %) ; $0{,}075$ ($7{,}5$ %) ; $0{,}08$ ; $0{,}92$, soit $92$ %.",
           schema: tableauProba(["Ticket", "Nombre", "Probabilité", "Pourcentage"], [["gros lot", "1", "0,005", "0,5 %"], ["petit lot", "15", "0,075", "7,5 %"], ["perdant", "184", "0,92", "92 %"], ["total", "200", "1", "100 %"]], [[2, 3]]),
           micros: ["proba_calculer_fraction", "proba_convertir", "proba_evenement"],
         },
@@ -413,28 +413,28 @@ export const exercicesProbabilites4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans une classe de $25$ élèves, $14$ sont des filles. $9$ élèves font du sport en club, dont $5$ filles. On choisit un élève au hasard pour représenter la classe au cross du collège.\na) Construire le tableau des effectifs (filles, garçons ; en club, pas en club).\nb) Calculer la probabilité que l'élève choisi soit une fille, puis qu'il fasse du sport en club.\nc) Calculer la probabilité que ce soit un garçon qui fait du sport en club. L'écrire en pourcentage.",
+            "Dans une classe de $25$ élèves, $14$ sont des filles. $9$ élèves font du sport en club, dont $5$ filles. On choisit un élève au hasard pour représenter la classe au cross du collège.\na) Construire le tableau des effectifs (filles, garçons ; en club, pas en club).\nb) Calculer la probabilité que l'élève choisi soit une fille.\nc) Calculer la probabilité que l'élève choisi fasse du sport en club.\nd) Calculer la probabilité que ce soit un garçon qui fait du sport en club. L'écrire en pourcentage.",
           reponses: [
-            { question: "b) fille", attendu: "0,56" },
-            { question: "b) club", attendu: "0,36" },
-            { question: "c)", attendu: "4/25" },
-            { question: "c) %", attendu: "16" },
+            { question: "b)", attendu: "0,56" },
+            { question: "c)", attendu: "0,36" },
+            { question: "d)", attendu: "4/25" },
+            { question: "d) %", attendu: "16" },
           ],
           correction:
-            "a) Garçons : $25 - 14 = 11$. En club : $5$ filles, donc $9 - 5 = 4$ garçons. Pas en club : $14 - 5 = 9$ filles et $11 - 4 = 7$ garçons, soit $16$ élèves.\nb) Chaque élève a la même chance d'être choisi : $25$ cas possibles. $P(\\text{fille}) = \\dfrac{14}{25} = 0{,}56$ et $P(\\text{en club}) = \\dfrac{9}{25} = 0{,}36$.\nc) Un garçon en club : $4$ élèves. $P = \\dfrac{4}{25} = 0{,}16$, soit $16$ %.\n⛔ Le piège au c) : diviser par $11$, le nombre de garçons. On choisit un élève parmi les $25$ de la classe : le dénominateur est $25$.\nRéponse : $P(\\text{fille}) = 0{,}56$ ; $P(\\text{en club}) = 0{,}36$ ; un garçon en club : $\\dfrac{4}{25}$, soit $16$ %.",
+            "a) Garçons : $25 - 14 = 11$. En club : $5$ filles, donc $9 - 5 = 4$ garçons. Pas en club : $14 - 5 = 9$ filles et $11 - 4 = 7$ garçons, soit $16$ élèves.\nb) Chaque élève a la même chance d'être choisi : $25$ cas possibles. $P(\\text{fille}) = \\dfrac{14}{25} = 0{,}56$.\nc) $P(\\text{en club}) = \\dfrac{9}{25} = 0{,}36$.\nd) Un garçon en club : $4$ élèves. $P = \\dfrac{4}{25} = 0{,}16$, soit $16$ %.\n⛔ Le piège au d) : diviser par $11$, le nombre de garçons. On choisit un élève parmi les $25$ de la classe : le dénominateur est $25$.\nRéponse : $P(\\text{fille}) = 0{,}56$ ; $P(\\text{en club}) = 0{,}36$ ; un garçon en club : $\\dfrac{4}{25}$, soit $16$ %.",
           schema: tableauProba(["", "En club", "Pas en club", "Total"], [["Filles", "5", "9", "14"], ["Garçons", "4", "7", "11"], ["Total", "9", "16", "25"]], [[1, 1]]),
           micros: ["proba_issue", "proba_calculer_fraction", "proba_convertir"],
         },
         {
           enonce:
-            "Un sac contient $5$ jetons : $3$ jaunes et $2$ noirs. Nina a calculé des probabilités, mais certaines sont impossibles : $\\dfrac{5}{3}$ ; $0{,}6$ ; $-0{,}4$ ; $120$ % ; $\\dfrac{2}{5}$.\na) Lesquels de ces nombres ne peuvent PAS être des probabilités ? Pourquoi ?\nb) Retrouver la probabilité de tirer un jeton jaune, puis un jeton noir.\nc) D'où vient sans doute l'erreur $\\dfrac{5}{3}$ ?",
+            "Un sac contient $5$ jetons : $3$ jaunes et $2$ noirs. Nina a calculé des probabilités, mais certaines sont impossibles : $\\dfrac{5}{3}$ ; $0{,}6$ ; $-0{,}4$ ; $120$ % ; $\\dfrac{2}{5}$.\na) Lesquels de ces nombres ne peuvent PAS être des probabilités ?\nb) Justifier la réponse au a).\nc) Retrouver la probabilité de tirer un jeton jaune.\nd) Retrouver la probabilité de tirer un jeton noir.\ne) D'où vient sans doute l'erreur $\\dfrac{5}{3}$ ?",
           reponses: [
             { question: "a)", attendu: "5/3 ; -0,4 ; 120 %" },
-            { question: "b) jaune", attendu: "0,6" },
-            { question: "b) noir", attendu: "0,4" },
+            { question: "c)", attendu: "0,6" },
+            { question: "d)", attendu: "0,4" },
           ],
           correction:
-            "a) Une probabilité est toujours comprise entre $0$ (impossible) et $1$ (certain). $\\dfrac{5}{3} \\approx 1{,}67$ dépasse $1$ ; $-0{,}4$ est négatif ; $120$ %, c'est $1{,}2$, qui dépasse $1$. Ces trois nombres ne sont PAS des probabilités.\nb) $3$ jaunes sur $5$ jetons : $P(\\text{jaune}) = \\dfrac{3}{5} = 0{,}6$. $2$ noirs sur $5$ : $P(\\text{noir}) = \\dfrac{2}{5} = 0{,}4$.\n⭐ Contrôle : $0{,}6 + 0{,}4 = 1$.\nc) Nina a divisé le nombre TOTAL de jetons par le nombre de jaunes, $5 \\div 3$ : le quotient est renversé. On divise les cas favorables par les cas possibles, jamais l'inverse.\n⛔ Le piège : ne pas contrôler son résultat. Une probabilité plus grande que $1$, ou négative, signale toujours une erreur de calcul.\nRéponse : $\\dfrac{5}{3}$, $-0{,}4$ et $120$ % sont impossibles ; $P(\\text{jaune}) = 0{,}6$ et $P(\\text{noir}) = 0{,}4$.",
+            "a) $\\dfrac{5}{3}$, $-0{,}4$ et $120$ %.\nb) Une probabilité est toujours comprise entre $0$ (impossible) et $1$ (certain). $\\dfrac{5}{3} \\approx 1{,}67$ dépasse $1$ ; $-0{,}4$ est négatif ; $120$ %, c'est $1{,}2$, qui dépasse $1$. Ces trois nombres ne sont PAS des probabilités.\nc) $3$ jaunes sur $5$ jetons : $P(\\text{jaune}) = \\dfrac{3}{5} = 0{,}6$.\nd) $2$ noirs sur $5$ : $P(\\text{noir}) = \\dfrac{2}{5} = 0{,}4$.\n⭐ Contrôle : $0{,}6 + 0{,}4 = 1$.\ne) Nina a divisé le nombre TOTAL de jetons par le nombre de jaunes, $5 \\div 3$ : le quotient est renversé. On divise les cas favorables par les cas possibles, jamais l'inverse.\n⛔ Le piège : ne pas contrôler son résultat. Une probabilité plus grande que $1$, ou négative, signale toujours une erreur de calcul.\nRéponse : a) $\\dfrac{5}{3}$, $-0{,}4$ et $120$ % sont impossibles ; b) une probabilité est comprise entre $0$ et $1$ ; c) $P(\\text{jaune}) = 0{,}6$ ; d) $P(\\text{noir}) = 0{,}4$ ; e) le quotient est renversé, $5 \\div 3$.",
           // En vert, de 0 à 1 : les seules valeurs possibles. En rouge : les trois intrus.
           schema: echelle([{ label: "−0,4", valeur: -0.4 }, { label: "2/5", valeur: 0.4 }, { label: "0,6", valeur: 0.6 }, { label: "120 %", valeur: 1.2 }, { label: "5/3", valeur: 1.6667 }], -0.5, 1.8),
           micros: ["proba_defi", "proba_vocabulaire"],
@@ -470,15 +470,15 @@ export const exercicesProbabilites4e: FicheExercicesData = {
         {
           titre: "La météorite",
           enonce:
-            "La surface de la Terre mesure environ $510$ millions de km², dont environ $361$ millions de km² d'océans (NOAA). Une petite météorite tombe en un point pris au hasard à la surface de la Terre.\na) Mia dit : « deux issues, la mer ou la terre ferme, donc une chance sur deux ». Qu'en penser ?\nb) Calculer la probabilité qu'elle tombe dans un océan, arrondie au centième, puis en pourcentage.\nc) En déduire la probabilité qu'elle tombe sur la terre ferme.\nd) La France métropolitaine mesure environ $0{,}55$ million de km². Calculer la probabilité que la météorite y tombe, en pourcentage.",
+            "La surface de la Terre mesure environ $510$ millions de km², dont environ $361$ millions de km² d'océans (NOAA). Une petite météorite tombe en un point pris au hasard à la surface de la Terre.\na) Mia dit : « deux issues, la mer ou la terre ferme, donc une chance sur deux ». Qu'en penser ?\nb) Calculer la probabilité qu'elle tombe dans un océan, arrondie au centième.\nc) Écrire cette probabilité en pourcentage.\nd) En déduire la probabilité qu'elle tombe sur la terre ferme.\ne) La France métropolitaine mesure environ $0{,}55$ million de km². Calculer la probabilité que la météorite y tombe, en pourcentage.",
           reponses: [
             { question: "b)", attendu: "0,71", tolerance: 0.005 },
-            { question: "b) %", attendu: "71", tolerance: 0.5 },
-            { question: "c)", attendu: "0,29", tolerance: 0.005 },
-            { question: "d) %", attendu: "0,1", tolerance: 0.05 },
+            { question: "c)", attendu: "71", tolerance: 0.5 },
+            { question: "d)", attendu: "0,29", tolerance: 0.005 },
+            { question: "e)", attendu: "0,1", tolerance: 0.05 },
           ],
           correction:
-            "a) Mia se trompe : les deux issues n'ont pas la même chance. Ce sont les POINTS de la surface qui ont tous la même chance, et les océans en couvrent bien plus que les terres.\nb) Je divise la surface des océans par la surface totale : $P(\\text{océan}) = \\dfrac{361}{510} \\approx 0{,}71$, soit environ $71$ %.\nc) La terre ferme est le contraire de l'océan : $1 - 0{,}71 = 0{,}29$, soit environ $29$ %.\nd) $P(\\text{France}) = \\dfrac{0{,}55}{510} \\approx 0{,}001$, soit environ $0{,}1$ % : à peu près une chance sur mille.\n⛔ Le piège au a) : croire que deux issues font toujours une chance sur deux. Ici, l'océan est presque deux fois et demie plus probable que la terre ferme.\nRéponse : $P(\\text{océan}) \\approx 0{,}71$ ; $P(\\text{terre ferme}) \\approx 0{,}29$ ; France métropolitaine : environ $0{,}1$ %.",
+            "a) Mia se trompe : les deux issues n'ont pas la même chance. Ce sont les POINTS de la surface qui ont tous la même chance, et les océans en couvrent bien plus que les terres.\nb) Je divise la surface des océans par la surface totale : $P(\\text{océan}) = \\dfrac{361}{510} \\approx 0{,}71$.\nc) $0{,}71 = \\dfrac{71}{100}$, soit environ $71$ %.\nd) La terre ferme est le contraire de l'océan : $1 - 0{,}71 = 0{,}29$, soit environ $29$ %.\ne) $P(\\text{France}) = \\dfrac{0{,}55}{510} \\approx 0{,}001$, soit environ $0{,}1$ % : à peu près une chance sur mille.\n⛔ Le piège au a) : croire que deux issues font toujours une chance sur deux. Ici, l'océan est presque deux fois et demie plus probable que la terre ferme.\nRéponse : $P(\\text{océan}) \\approx 0{,}71$ ; $P(\\text{terre ferme}) \\approx 0{,}29$ ; France métropolitaine : environ $0{,}1$ %.",
           // Les deux secteurs à la vraie proportion : 361 et 149 millions de km².
           schema: roue([{ label: "océans 71 %", poids: 361, couleur: B }, { label: "terres 29 %", poids: 149, couleur: V }]),
           micros: ["proba_equiprobabilite", "proba_convertir", "proba_evenement"],
@@ -502,15 +502,15 @@ export const exercicesProbabilites4e: FicheExercicesData = {
         {
           titre: "Les places de la Coupe du monde",
           enonce:
-            "La Coupe du monde de football 2026 réunit $48$ équipes. La FIFA a réparti les places ainsi : Europe $16$, Afrique $9$, Asie $8$, Amérique du Sud $6$, Amérique du Nord, centrale et Caraïbes $6$, Océanie $1$, et $2$ places gagnées par des barrages entre continents. Pour une émission, on tire au sort une des $48$ places.\na) Calculer la probabilité que la place tirée soit européenne, puis africaine.\nb) Calculer la probabilité qu'elle ne soit pas européenne.\nc) Qu'est-ce qui est le plus probable : une place d'Asie, ou une place d'Amérique (Sud et Nord réunis) ?",
+            "La Coupe du monde de football 2026 réunit $48$ équipes. La FIFA a réparti les places ainsi : Europe $16$, Afrique $9$, Asie $8$, Amérique du Sud $6$, Amérique du Nord, centrale et Caraïbes $6$, Océanie $1$, et $2$ places gagnées par des barrages entre continents. Pour une émission, on tire au sort une des $48$ places.\na) Calculer la probabilité que la place tirée soit européenne.\nb) Calculer la probabilité que la place tirée soit africaine.\nc) Calculer la probabilité qu'elle ne soit pas européenne.\nd) Qu'est-ce qui est le plus probable : une place d'Asie, ou une place d'Amérique (Sud et Nord réunis) ?",
           reponses: [
-            { question: "a) Eur", attendu: "1/3" },
-            { question: "a) Afr", attendu: "3/16" },
-            { question: "b)", attendu: "2/3" },
-            { question: "c)", attendu: ["Amérique", "l'Amérique"] },
+            { question: "a)", attendu: "1/3" },
+            { question: "b)", attendu: "3/16" },
+            { question: "c)", attendu: "2/3" },
+            { question: "d)", attendu: ["Amérique", "l'Amérique"] },
           ],
           correction:
-            "Les $48$ places ont la même chance d'être tirées : je compte les places favorables et je divise par $48$.\na) $P(\\text{Europe}) = \\dfrac{16}{48} = \\dfrac{1}{3} \\approx 0{,}33$. $P(\\text{Afrique}) = \\dfrac{9}{48} = \\dfrac{3}{16} = 0{,}1875$, soit environ $19$ %.\nb) C'est le contraire de « européenne » : $1 - \\dfrac{1}{3} = \\dfrac{2}{3} \\approx 0{,}67$.\n⭐ Contrôle en comptant : $48 - 16 = 32$ places, et $\\dfrac{32}{48} = \\dfrac{2}{3}$.\nc) Asie : $\\dfrac{8}{48} = \\dfrac{1}{6} \\approx 0{,}17$. Amérique : $6 + 6 = 12$ places, $\\dfrac{12}{48} = \\dfrac{1}{4} = 0{,}25$. Une place d'Amérique est plus probable.\n⛔ Le piège : « sept groupes de places, donc une chance sur sept pour l'Europe ». Les groupes n'ont pas la même taille : je compte les PLACES.\nRéponse : $\\dfrac{1}{3}$ et $\\dfrac{3}{16}$ ; $\\dfrac{2}{3}$ ; l'Amérique ($\\dfrac{1}{4}$) plus que l'Asie ($\\dfrac{1}{6}$).",
+            "Les $48$ places ont la même chance d'être tirées : je compte les places favorables et je divise par $48$.\na) $P(\\text{Europe}) = \\dfrac{16}{48} = \\dfrac{1}{3} \\approx 0{,}33$.\nb) $P(\\text{Afrique}) = \\dfrac{9}{48} = \\dfrac{3}{16} = 0{,}1875$, soit environ $19$ %.\nc) C'est le contraire de « européenne » : $1 - \\dfrac{1}{3} = \\dfrac{2}{3} \\approx 0{,}67$.\n⭐ Contrôle en comptant : $48 - 16 = 32$ places, et $\\dfrac{32}{48} = \\dfrac{2}{3}$.\nd) Asie : $\\dfrac{8}{48} = \\dfrac{1}{6} \\approx 0{,}17$. Amérique : $6 + 6 = 12$ places, $\\dfrac{12}{48} = \\dfrac{1}{4} = 0{,}25$. Une place d'Amérique est plus probable.\n⛔ Le piège : « sept groupes de places, donc une chance sur sept pour l'Europe ». Les groupes n'ont pas la même taille : je compte les PLACES.\nRéponse : $\\dfrac{1}{3}$ et $\\dfrac{3}{16}$ ; $\\dfrac{2}{3}$ ; l'Amérique ($\\dfrac{1}{4}$) plus que l'Asie ($\\dfrac{1}{6}$).",
           schema: tableauProba(["Zone", "Places", "Probabilité"], [["Europe", "16", "16/48"], ["Afrique", "9", "9/48"], ["Asie", "8", "8/48"], ["Am. du Sud", "6", "6/48"], ["Am. du Nord", "6", "6/48"], ["Océanie", "1", "1/48"], ["Barrages", "2", "2/48"], ["Total", "48", "1"]], [[0, 1], [0, 2]]),
           micros: ["proba_calculer_fraction", "proba_comparer", "proba_evenement"],
         },

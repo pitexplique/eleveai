@@ -335,18 +335,18 @@ export const exercicesRelatifOperation5e: FicheExercicesData = {
           micros: ["relatif_addition"],
         },
         {
-          enonce: "Sur cette droite graduée, je pars de $3$ et je fais le saut dessiné.\na) Compte la longueur du saut et regarde son sens. Écris l'addition que montre le dessin.\nb) Calcule-la, et vérifie sur le dessin l'abscisse du point A.\nc) Quel saut faut-il faire depuis A pour revenir au départ ?",
+          enonce: "Sur cette droite graduée, je pars de $3$ et je fais le saut dessiné.\na) Compte la longueur du saut et regarde son sens. Écris l'addition que montre le dessin.\nb) Calcule cette addition.\nc) Vérifie sur le dessin l'abscisse du point A.\nd) Quel saut faut-il faire depuis A pour revenir au départ ?",
           reponses: [
             { question: "a)", attendu: ["3 + (-8)"], exact: true },
             { question: "b)", attendu: "-5" },
-            { question: "c)", attendu: "+8" },
+            { question: "d)", attendu: "+8" },
           ],
           figure: droiteRel(-6, 4, 1, [
             { value: 3, label: "départ" },
             { value: -5, label: "A", color: ROUGE },
           ], { nombres: 2, sauts: [{ de: 3, vers: -5, label: "?" }] }),
           correction:
-            "a) Je compte les graduations entre le départ et A : $8$ unités, vers la GAUCHE. Reculer, c'est ajouter un négatif : j'ajoute $-8$. L'addition est $3 + (-8)$.\nb) Signes contraires : $8 - 3 = 5$, et $-8$ est le plus loin de zéro. $3 + (-8) = -5$. Sur le dessin, A est bien à $5$ unités à gauche de zéro.\nc) Pour revenir, je fais le même saut dans l'autre sens : $8$ unités vers la droite, c'est ajouter $8$. $-5 + 8 = 3$.\n⛔ Le piège : lire seulement la longueur du saut et écrire $3 + 8 = 11$. Un saut vers la gauche est un nombre NÉGATIF.\nRéponse : a) $3 + (-8)$ ; b) A a pour abscisse $-5$ ; c) un saut de $+8$.",
+            "a) Je compte les graduations entre le départ et A : $8$ unités, vers la GAUCHE. Reculer, c'est ajouter un négatif : j'ajoute $-8$. L'addition est $3 + (-8)$.\nb) Signes contraires : $8 - 3 = 5$, et $-8$ est le plus loin de zéro. $3 + (-8) = -5$.\nc) Sur le dessin, A est bien à $5$ unités à gauche de zéro.\nd) Pour revenir, je fais le même saut dans l'autre sens : $8$ unités vers la droite, c'est ajouter $8$. $-5 + 8 = 3$.\n⛔ Le piège : lire seulement la longueur du saut et écrire $3 + 8 = 11$. Un saut vers la gauche est un nombre NÉGATIF.\nRéponse : a) $3 + (-8)$ ; b) $-5$ ; c) A a bien pour abscisse $-5$ ; d) un saut de $+8$.",
           micros: ["relatif_addition"],
         },
         {
@@ -628,15 +628,15 @@ export const exercicesRelatifOperation5e: FicheExercicesData = {
         {
           titre: "Les fuseaux horaires",
           enonce:
-            "En hiver, l'heure légale de Paris est en avance d'une heure sur le temps universel : on note $+1$. Celle de New York est en retard de $5$ heures : $-5$. Celle de Tokyo est en avance de $9$ heures : $+9$.\na) Calcule $-5 - (+1)$. Que signifie ce résultat pour un habitant de New York ?\nb) Quel est le décalage horaire entre Tokyo et New York ?\nc) Quand il est $20$ h à Paris, quelle heure est-il à Tokyo ?\nd) Un avion quitte Paris à $10$ h, heure de Paris. Le vol dure $8$ h. Quelle heure est-il à New York quand il atterrit ?",
+            "En hiver, l'heure légale de Paris est en avance d'une heure sur le temps universel : on note $+1$. Celle de New York est en retard de $5$ heures : $-5$. Celle de Tokyo est en avance de $9$ heures : $+9$.\na) Calcule $-5 - (+1)$.\nb) Que signifie ce résultat pour un habitant de New York ?\nc) Quel est le décalage horaire entre Tokyo et New York ?\nd) Quand il est $20$ h à Paris, quelle heure est-il à Tokyo ?\ne) Un avion quitte Paris à $10$ h, heure de Paris. Le vol dure $8$ h. Quelle heure est-il à New York quand il atterrit ?",
           reponses: [
             { question: "a)", attendu: "-6" },
-            { question: "b)", attendu: "14" },
-            { question: "c)", attendu: ["4", "4 h du matin"] },
-            { question: "d)", attendu: ["12", "midi"] },
+            { question: "c)", attendu: "14" },
+            { question: "d)", attendu: ["4", "4 h du matin"] },
+            { question: "e)", attendu: ["12", "midi"] },
           ],
           correction:
-            "a) $-5 - (+1) = -5 - 1 = -6$. New York a $6$ heures de RETARD sur Paris : quand il est midi à Paris, il est $6$ h du matin à New York.\nb) Tokyo moins New York : $9 - (-5) = 9 + 5 = 14$. Tokyo a $14$ heures d'avance sur New York.\nc) Tokyo moins Paris : $9 - 1 = 8$ heures d'avance. $20 + 8 = 28$ : c'est plus que $24$ h, on passe au lendemain. $28 - 24 = 4$ : il est $4$ h du matin à Tokyo, le lendemain.\nd) À l'arrivée, il est $10 + 8 = 18$ h à Paris. New York a $6$ heures de retard : $18 - 6 = 12$. Il est $12$ h, midi, à New York.\n⛔ Le piège du b) : calculer $9 - 5 = 4$. New York est à $-5$, pas à $5$ : entre les deux, il faut passer par zéro.\nRéponse : a) $-6$ ; b) $14$ heures ; c) $4$ h du matin, le lendemain ; d) midi.",
+            "a) $-5 - (+1) = -5 - 1 = -6$.\nb) New York a $6$ heures de RETARD sur Paris : quand il est midi à Paris, il est $6$ h du matin à New York.\nc) Tokyo moins New York : $9 - (-5) = 9 + 5 = 14$. Tokyo a $14$ heures d'avance sur New York.\nd) Tokyo moins Paris : $9 - 1 = 8$ heures d'avance. $20 + 8 = 28$ : c'est plus que $24$ h, on passe au lendemain. $28 - 24 = 4$ : il est $4$ h du matin à Tokyo, le lendemain.\ne) À l'arrivée, il est $10 + 8 = 18$ h à Paris. New York a $6$ heures de retard : $18 - 6 = 12$. Il est $12$ h, midi, à New York.\n⛔ Le piège du c) : calculer $9 - 5 = 4$. New York est à $-5$, pas à $5$ : entre les deux, il faut passer par zéro.\nRéponse : a) $-6$ ; b) New York a $6$ heures de retard sur Paris ; c) $14$ heures ; d) $4$ h du matin, le lendemain ; e) midi.",
           schema: droiteRel(-6, 10, 1, [
             { value: -5, label: "New York", color: ROUGE },
             { value: 1, label: "Paris" },
@@ -647,14 +647,14 @@ export const exercicesRelatifOperation5e: FicheExercicesData = {
         {
           titre: "La grotte",
           enonce:
-            "Une spéléologue prend l'entrée d'une grotte comme repère : l'altitude $0$. Elle descend un puits de $42$ m, remonte de $15$ m le long d'une galerie, puis redescend de $27{,}5$ m jusqu'à une rivière souterraine (chiffres d'un modèle).\na) Écris le calcul de son altitude finale avec des nombres relatifs, puis calcule-la étape par étape.\nb) Une deuxième équipe l'attend à l'altitude $-31$ m. Combien de mètres les séparent ?\nc) De combien de mètres doit-elle remonter pour ressortir de la grotte ?",
+            "Une spéléologue prend l'entrée d'une grotte comme repère : l'altitude $0$. Elle descend un puits de $42$ m, remonte de $15$ m le long d'une galerie, puis redescend de $27{,}5$ m jusqu'à une rivière souterraine (chiffres d'un modèle).\na) Écris le calcul de son altitude finale avec des nombres relatifs.\nb) Calcule cette altitude finale étape par étape.\nc) Une deuxième équipe l'attend à l'altitude $-31$ m. Combien de mètres les séparent ?\nd) De combien de mètres doit-elle remonter pour ressortir de la grotte ?",
           reponses: [
-            { question: "a)", attendu: "-54,5" },
-            { question: "b)", attendu: "23,5", unite: "m" },
-            { question: "c)", attendu: "54,5", unite: "m" },
+            { question: "b)", attendu: "-54,5" },
+            { question: "c)", attendu: "23,5", unite: "m" },
+            { question: "d)", attendu: "54,5", unite: "m" },
           ],
           correction:
-            "a) Descendre, c'est ajouter un négatif ; remonter, un positif : $0 + (-42) + 15 + (-27{,}5)$.\nAprès le puits : $0 + (-42) = -42$.\nAprès la galerie : $-42 + 15 = -27$.\nÀ la rivière : $-27 + (-27{,}5) = -54{,}5$. Elle est à $-54{,}5$ m.\nb) L'écart, c'est la plus haute moins la plus basse : $-31 - (-54{,}5) = -31 + 54{,}5 = 23{,}5$. Elles sont à $23{,}5$ m l'une de l'autre.\nc) De $-54{,}5$ à $0$ : $0 - (-54{,}5) = 54{,}5$. Elle doit remonter de $54{,}5$ m.\n⭐ Contrôle : elle est descendue de $42 + 27{,}5 = 69{,}5$ m et remontée de $15$ m, et $69{,}5 - 15 = 54{,}5$.\n⛔ Le piège du b) : calculer $-31 - 54{,}5 = -85{,}5$. On enlève $-54{,}5$, pas $54{,}5$ ; et une distance n'est jamais négative.\nRéponse : a) $-54{,}5$ m ; b) $23{,}5$ m ; c) $54{,}5$ m.",
+            "a) Descendre, c'est ajouter un négatif ; remonter, un positif : $0 + (-42) + 15 + (-27{,}5)$.\nb) Après le puits : $0 + (-42) = -42$.\nAprès la galerie : $-42 + 15 = -27$.\nÀ la rivière : $-27 + (-27{,}5) = -54{,}5$. Elle est à $-54{,}5$ m.\nc) L'écart, c'est la plus haute moins la plus basse : $-31 - (-54{,}5) = -31 + 54{,}5 = 23{,}5$. Elles sont à $23{,}5$ m l'une de l'autre.\nd) De $-54{,}5$ à $0$ : $0 - (-54{,}5) = 54{,}5$. Elle doit remonter de $54{,}5$ m.\n⭐ Contrôle : elle est descendue de $42 + 27{,}5 = 69{,}5$ m et remontée de $15$ m, et $69{,}5 - 15 = 54{,}5$.\n⛔ Le piège du c) : calculer $-31 - 54{,}5 = -85{,}5$. On enlève $-54{,}5$, pas $54{,}5$ ; et une distance n'est jamais négative.\nRéponse : a) $0 + (-42) + 15 + (-27{,}5)$ ; b) $-54{,}5$ m ; c) $23{,}5$ m ; d) $54{,}5$ m.",
           schema: axeVertical(-60, 0, 10, [
             { value: 0, label: "entrée 0", color: NOIR },
             { value: -27, label: "galerie −27", color: ROUGE },
@@ -667,31 +667,31 @@ export const exercicesRelatifOperation5e: FicheExercicesData = {
         {
           titre: "Le carré magique",
           enonce:
-            "Dans un carré magique, les sommes de chaque ligne, de chaque colonne et des deux diagonales sont toutes égales : c'est la somme magique.\na) Calcule la somme de la diagonale déjà complète. C'est la somme magique.\nb) Complète le carré. Explique dans quel ordre tu remplis les cases.\nc) On ajoute $-2$ à chacune des neuf cases. Le carré est-il encore magique ? Quelle est sa nouvelle somme magique ?",
+            "Dans un carré magique, les sommes de chaque ligne, de chaque colonne et des deux diagonales sont toutes égales : c'est la somme magique.\na) Calcule la somme de la diagonale déjà complète. C'est la somme magique.\nb) Complète le carré.\nc) Explique dans quel ordre tu remplis les cases.\nd) On ajoute $-2$ à chacune des neuf cases. Le carré est-il encore magique ?\ne) Après cet ajout, quelle est la nouvelle somme magique ?",
           reponses: [
             { question: "a)", attendu: "0" },
-            { question: "c) mag.", attendu: ["oui", "vrai"] },
-            { question: "c) somme", attendu: "-6" },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: "-6" },
           ],
           figure: grille([["−3", "?", "1"], ["?", "0", "?"], ["?", "−2", "3"]]),
           correction:
-            "a) La diagonale complète : $-3 + 0 + 3 = 0$. La somme magique est $0$.\nb) Je remplis d'abord une case qui est seule à manquer dans sa ligne ou sa colonne.\nLigne du haut : $-3 + 1 = -2$. Pour revenir à $0$, il manque l'opposé de $-2$, soit $2$. Contrôle : $-3 + 2 + 1 = 0$.\nLigne du bas : $-2 + 3 = 1$, il manque $-1$. Contrôle : $-1 + (-2) + 3 = 0$.\nColonne de gauche : $-3 + (-1) = -4$, il manque $4$.\nLigne du milieu : $4 + 0 = 4$, il manque $-4$.\nDerniers contrôles : la colonne de droite, $1 + (-4) + 3 = 0$ ; l'autre diagonale, $1 + 0 + (-1) = 0$.\nc) Chaque ligne a trois cases : sa somme change de $(-2) + (-2) + (-2) = -6$. C'est pareil pour chaque colonne et chaque diagonale : toutes les sommes valent $0 + (-6) = -6$. Le carré reste magique.\n⛔ Le piège du c) : croire que la somme change de $-2$ seulement. Chaque ligne reçoit $-2$ trois fois.\nRéponse : a) $0$ ; c) oui, la nouvelle somme magique est $-6$.",
+            "a) La diagonale complète : $-3 + 0 + 3 = 0$. La somme magique est $0$.\nb) Ligne du haut : $-3 + 1 = -2$. Pour revenir à $0$, il manque l'opposé de $-2$, soit $2$. Contrôle : $-3 + 2 + 1 = 0$.\nLigne du bas : $-2 + 3 = 1$, il manque $-1$. Contrôle : $-1 + (-2) + 3 = 0$.\nColonne de gauche : $-3 + (-1) = -4$, il manque $4$.\nLigne du milieu : $4 + 0 = 4$, il manque $-4$.\nDerniers contrôles : la colonne de droite, $1 + (-4) + 3 = 0$ ; l'autre diagonale, $1 + 0 + (-1) = 0$.\nc) Je remplis d'abord une case qui est seule à manquer dans sa ligne ou sa colonne : la ligne du haut, puis la ligne du bas, la colonne de gauche, et enfin la ligne du milieu.\nd) Chaque ligne a trois cases : sa somme change de $(-2) + (-2) + (-2) = -6$. C'est pareil pour chaque colonne et chaque diagonale : toutes les sommes restent égales, le carré reste magique.\ne) Toutes les sommes valent $0 + (-6) = -6$.\n⛔ Le piège du e) : croire que la somme change de $-2$ seulement. Chaque ligne reçoit $-2$ trois fois.\nRéponse : a) $0$ ; c) chaque fois une case seule à manquer ; d) oui ; e) la nouvelle somme magique est $-6$.",
           schema: ecranSeulement(grille([["−3", "2", "1"], ["4", "0", "−4"], ["−1", "−2", "3"]], [[0, 1], [1, 0], [1, 2], [2, 0]])),
           micros: ["relatif_operation_defi", "relatif_addition"],
         },
         {
           titre: "La bataille des cartes",
           enonce:
-            "Dans un jeu, chaque carte porte un nombre relatif. Le score d'un joueur est la somme de ses cartes, et le plus grand score gagne.\nTom a tiré $-7$, $4$ et $-2{,}5$. Inès a tiré $3$, $-9$ et $1{,}5$.\na) Calcule le score de chacun.\nb) Qui mène ? Avec combien de points d'avance ?\nc) Tom a le droit de tirer une quatrième carte. Les cartes vont de $-10$ à $10$, de $0{,}5$ en $0{,}5$. Quelles cartes lui font gagner la partie ? Donne la plus petite.",
+            "Dans un jeu, chaque carte porte un nombre relatif. Le score d'un joueur est la somme de ses cartes, et le plus grand score gagne.\nTom a tiré $-7$, $4$ et $-2{,}5$. Inès a tiré $3$, $-9$ et $1{,}5$.\na) Calcule le score de chacun.\nb) Qui mène ?\nc) Combien de points d'avance a le joueur qui mène ?\nd) Tom a le droit de tirer une quatrième carte. Les cartes vont de $-10$ à $10$, de $0{,}5$ en $0{,}5$. Quelles cartes lui font gagner la partie ?\ne) Quelle est la plus petite de ces cartes ?",
           reponses: [
             { question: "a) Tom", attendu: "-5,5" },
             { question: "a) Inès", attendu: "-4,5" },
-            { question: "b) qui", attendu: ["Inès"] },
-            { question: "b) écart", attendu: "1" },
-            { question: "c)", attendu: "1,5" },
+            { question: "b)", attendu: ["Inès"] },
+            { question: "c)", attendu: "1" },
+            { question: "e)", attendu: "1,5" },
           ],
           correction:
-            "a) Tom : $-7 + 4 = -3$, puis $-3 + (-2{,}5) = -5{,}5$.\nInès : $3 + (-9) = -6$, puis $-6 + 1{,}5 = -4{,}5$.\nb) $-4{,}5$ est plus proche de zéro que $-5{,}5$ : $-4{,}5 > -5{,}5$. Inès mène.\nSon avance : $-4{,}5 - (-5{,}5) = -4{,}5 + 5{,}5 = 1$. Elle a $1$ point d'avance.\nc) Avec une carte de $1$, Tom arrive à $-5{,}5 + 1 = -4{,}5$ : égalité, il ne gagne pas encore.\nIl lui faut une carte plus grande que $1$. La plus petite est $1{,}5$ : $-5{,}5 + 1{,}5 = -4$, et $-4$ est plus grand que $-4{,}5$.\nToutes les cartes de $1{,}5$ à $10$ le font gagner.\n⛔ Le piège du b) : croire que Tom mène parce que $5{,}5$ est plus grand que $4{,}5$. Chez les négatifs, le plus grand est le plus proche de zéro.\nRéponse : a) Tom $-5{,}5$, Inès $-4{,}5$ ; b) Inès, avec $1$ point d'avance ; c) les cartes de $1{,}5$ à $10$, la plus petite est $1{,}5$.",
+            "a) Tom : $-7 + 4 = -3$, puis $-3 + (-2{,}5) = -5{,}5$.\nInès : $3 + (-9) = -6$, puis $-6 + 1{,}5 = -4{,}5$.\nb) $-4{,}5$ est plus proche de zéro que $-5{,}5$ : $-4{,}5 > -5{,}5$. Inès mène.\nc) Son avance : $-4{,}5 - (-5{,}5) = -4{,}5 + 5{,}5 = 1$. Elle a $1$ point d'avance.\nd) Avec une carte de $1$, Tom arrive à $-5{,}5 + 1 = -4{,}5$ : égalité, il ne gagne pas encore.\nIl lui faut une carte plus grande que $1$. Toutes les cartes de $1{,}5$ à $10$ le font gagner.\ne) La plus petite est $1{,}5$ : $-5{,}5 + 1{,}5 = -4$, et $-4$ est plus grand que $-4{,}5$.\n⛔ Le piège du b) : croire que Tom mène parce que $5{,}5$ est plus grand que $4{,}5$. Chez les négatifs, le plus grand est le plus proche de zéro.\nRéponse : a) Tom $-5{,}5$, Inès $-4{,}5$ ; b) Inès ; c) $1$ point d'avance ; d) les cartes de $1{,}5$ à $10$ ; e) $1{,}5$.",
           schema: droiteRel(-6, 0, 0.5, [
             { value: -5.5, label: "Tom", color: ROUGE },
             { value: -4.5, label: "Inès" },

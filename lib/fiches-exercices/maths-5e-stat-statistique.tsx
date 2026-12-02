@@ -256,17 +256,17 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Ce tableau donne le nombre de chats adoptés dans un refuge, de janvier à juin.\na) Combien de chats ont été adoptés en avril ?\nb) Quel mois en compte le plus ? Le moins ?\nc) Combien de chats ont été adoptés en six mois ?\nd) Combien de chats de plus en mai qu'en février ?",
+            "Ce tableau donne le nombre de chats adoptés dans un refuge, de janvier à juin.\na) Combien de chats ont été adoptés en avril ?\nb) Quel mois compte le plus de chats adoptés ?\nc) Quel mois compte le moins de chats adoptés ?\nd) Combien de chats ont été adoptés en six mois ?\ne) Combien de chats de plus en mai qu'en février ?",
           reponses: [
             { question: "a)", attendu: "14" },
-            { question: "b) plus", attendu: ["mai"] },
-            { question: "b) moins", attendu: ["février"] },
-            { question: "c)", attendu: "64" },
-            { question: "d)", attendu: "12" },
+            { question: "b)", attendu: ["mai"] },
+            { question: "c)", attendu: ["février"] },
+            { question: "d)", attendu: "64" },
+            { question: "e)", attendu: "12" },
           ],
           figure: tableau(["mois", "janv.", "févr.", "mars", "avr.", "mai", "juin"], ["chats", 8, 5, 11, 14, 17, 9], true),
           correction:
-            "a) Je cherche la colonne « avr. » et je lis la case des chats : $14$.\nb) Le plus grand nombre est $17$ : c'est mai. Le plus petit est $5$ : c'est février.\nc) J'additionne les six effectifs : $8 + 5 + 11 + 14 + 17 + 9 = 64$ chats.\nd) $17 - 5 = 12$ chats de plus.\n⛔ Le piège : lire la case d'à côté. Je pose le doigt sur le mois, puis je descends (ou je glisse) jusqu'au nombre.\nRéponse : a) $14$ ; b) mai, février ; c) $64$ chats ; d) $12$ de plus.",
+            "a) Je cherche la colonne « avr. » et je lis la case des chats : $14$.\nb) Le plus grand nombre est $17$ : c'est mai.\nc) Le plus petit est $5$ : c'est février.\nd) J'additionne les six effectifs : $8 + 5 + 11 + 14 + 17 + 9 = 64$ chats.\ne) $17 - 5 = 12$ chats de plus.\n⛔ Le piège : lire la case d'à côté. Je pose le doigt sur le mois, puis je descends (ou je glisse) jusqu'au nombre.\nRéponse : a) $14$ ; b) mai ; c) février ; d) $64$ chats ; e) $12$ de plus.",
           micros: ["stat_lire_tableau"],
         },
         {
@@ -365,15 +365,15 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Pour choisir le nom du club de sport du collège, $200$ élèves ont voté. Le Hibou a obtenu $30$ votes. Voici le diagramme circulaire des votes.\na) Le secteur de l'Aigle occupe la moitié du disque. Combien de votes a-t-il obtenus ? Quel pourcentage ?\nb) Celui du Faucon occupe un quart du disque. Même question.\nc) Calcule le pourcentage du Hibou, puis le nombre de votes et le pourcentage du Milan.\nd) Vérifie que les pourcentages font $100$ %.",
+            "Pour choisir le nom du club de sport du collège, $200$ élèves ont voté. Le Hibou a obtenu $30$ votes. Voici le diagramme circulaire des votes.\na) Le secteur de l'Aigle occupe la moitié du disque. Combien de votes l'Aigle a-t-il obtenus ?\nb) Quel pourcentage des votes l'Aigle a-t-il obtenu ?\nc) Le secteur du Faucon occupe un quart du disque. Combien de votes le Faucon a-t-il obtenus ?\nd) Quel pourcentage des votes le Faucon a-t-il obtenu ?\ne) Calcule le pourcentage du Hibou.\nf) Calcule le nombre de votes du Milan.\ng) Calcule le pourcentage du Milan.\nh) Vérifie que les pourcentages font $100$ %.",
           reponses: [
-            { question: "a) votes", attendu: "100" },
-            { question: "a) %", attendu: "50 %" },
-            { question: "b) votes", attendu: "50" },
-            { question: "b) %", attendu: "25 %" },
-            { question: "c) Hibou", attendu: "15 %" },
-            { question: "c) Milan", attendu: "20" },
-            { question: "c) M. %", attendu: "10 %" },
+            { question: "a)", attendu: "100" },
+            { question: "b)", attendu: "50 %" },
+            { question: "c)", attendu: "50" },
+            { question: "d)", attendu: "25 %" },
+            { question: "e)", attendu: "15 %" },
+            { question: "f)", attendu: "20" },
+            { question: "g)", attendu: "10 %" },
           ],
           figure: diagramme("camembert", [
             { label: "Aigle", value: 100 },
@@ -382,7 +382,7 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
             { label: "Milan", value: 20 },
           ]),
           correction:
-            "Le disque entier représente les $200$ votes, soit $100$ %.\na) La moitié : $200 \\div 2 = 100$ votes, soit $50$ %.\nb) Un quart : $200 \\div 4 = 50$ votes, soit $25$ %.\nc) Le Hibou : $30 \\div 200 = 0{,}15$, soit $15$ %.\nLe Milan a les votes qui restent : $200 - 100 - 50 - 30 = 20$ votes. Et $20 \\div 200 = 0{,}1$, soit $10$ %.\nd) $50 + 25 + 15 + 10 = 100$ : les quatre secteurs remplissent tout le disque.\n⛔ Le piège : lire un secteur sans le total. « Un quart du disque » ne donne un nombre de votes que si l'on sait que le disque vaut $200$ votes.\nRéponse : a) $100$ votes, $50$ % ; b) $50$ votes, $25$ % ; c) Hibou $15$ %, Milan $20$ votes et $10$ %.",
+            "Le disque entier représente les $200$ votes, soit $100$ %.\na) La moitié : $200 \\div 2 = 100$ votes.\nb) La moitié du disque, c'est $50$ %.\nc) Un quart : $200 \\div 4 = 50$ votes.\nd) Un quart du disque, c'est $25$ %.\ne) Le Hibou : $30 \\div 200 = 0{,}15$, soit $15$ %.\nf) Le Milan a les votes qui restent : $200 - 100 - 50 - 30 = 20$ votes.\ng) $20 \\div 200 = 0{,}1$, soit $10$ %.\nh) $50 + 25 + 15 + 10 = 100$ : les quatre secteurs remplissent tout le disque.\n⛔ Le piège : lire un secteur sans le total. « Un quart du disque » ne donne un nombre de votes que si l'on sait que le disque vaut $200$ votes.\nRéponse : a) $100$ votes ; b) $50$ % ; c) $50$ votes ; d) $25$ % ; e) $15$ % ; f) $20$ votes ; g) $10$ % ; h) $50 + 25 + 15 + 10 = 100$.",
           micros: ["stat_lire_graphique", "stat_effectif_frequence"],
         },
       ],
@@ -430,14 +430,14 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Voici le nombre de licenciés d'un club omnisports, par sport, filles et garçons.\na) Combien de garçons font du judo ?\nb) Combien de licenciés font de la danse ?\nc) Combien de filles le club compte-t-il ?\nd) Quelle fraction des licenciés de football sont des filles ? Donne-la aussi en pourcentage.\ne) Dans quel sport les filles sont-elles plus nombreuses que les garçons ?",
+            "Voici le nombre de licenciés d'un club omnisports, par sport, filles et garçons.\na) Combien de garçons font du judo ?\nb) Combien de licenciés font de la danse ?\nc) Combien de filles le club compte-t-il ?\nd) Quelle fraction des licenciés de football sont des filles ?\ne) Écris cette fraction en pourcentage.\nf) Dans quel sport les filles sont-elles plus nombreuses que les garçons ?",
           reponses: [
             { question: "a)", attendu: "18" },
             { question: "b)", attendu: "30" },
             { question: "c)", attendu: "46" },
-            { question: "d) frac.", attendu: "3/10" },
-            { question: "d) %", attendu: "30 %" },
-            { question: "e)", attendu: ["danse", "la danse"] },
+            { question: "d)", attendu: "3/10" },
+            { question: "e)", attendu: "30 %" },
+            { question: "f)", attendu: ["danse", "la danse"] },
           ],
           figure: grille(["sport", "filles", "garçons"], [
             ["judo", "12", "18"],
@@ -445,17 +445,17 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
             ["football", "9", "21"],
           ]),
           correction:
-            "Chaque case croise une ligne (le sport) et une colonne (filles ou garçons).\na) Ligne « judo », colonne « garçons » : $18$.\nb) La danse : $25$ filles et $5$ garçons, soit $25 + 5 = 30$ licenciés.\nc) J'additionne la colonne « filles » : $12 + 25 + 9 = 46$ filles.\nd) Le football compte $9 + 21 = 30$ licenciés, dont $9$ filles : $\\dfrac{9}{30} = \\dfrac{3}{10}$, soit $30$ %.\ne) En danse : $25$ filles contre $5$ garçons.\n⛔ Le piège : lire la mauvaise colonne, ou calculer la fraction sur tout le club au d). La question parle des licenciés de football seulement : le total est $30$.\nRéponse : a) $18$ ; b) $30$ ; c) $46$ ; d) $\\dfrac{3}{10}$, soit $30$ % ; e) la danse.",
+            "Chaque case croise une ligne (le sport) et une colonne (filles ou garçons).\na) Ligne « judo », colonne « garçons » : $18$.\nb) La danse : $25$ filles et $5$ garçons, soit $25 + 5 = 30$ licenciés.\nc) J'additionne la colonne « filles » : $12 + 25 + 9 = 46$ filles.\nd) Le football compte $9 + 21 = 30$ licenciés, dont $9$ filles : $\\dfrac{9}{30} = \\dfrac{3}{10}$.\ne) $\\dfrac{3}{10} = \\dfrac{30}{100}$, soit $30$ %.\nf) En danse : $25$ filles contre $5$ garçons.\n⛔ Le piège : lire la mauvaise colonne, ou calculer la fraction sur tout le club au d). La question parle des licenciés de football seulement : le total est $30$.\nRéponse : a) $18$ ; b) $30$ ; c) $46$ ; d) $\\dfrac{3}{10}$ ; e) $30$ % ; f) la danse.",
           micros: ["stat_lire_tableau", "stat_effectif_frequence"],
         },
         {
           enonce:
-            "Voici les températures relevées à midi pendant une semaine de mai (en °C).\na) Quel jour a-t-il fait le plus chaud ? Le plus froid ?\nb) Calcule la température moyenne de la semaine.\nc) Combien de jours la température a-t-elle dépassé la moyenne ?",
+            "Voici les températures relevées à midi pendant une semaine de mai (en °C).\na) Quel jour a-t-il fait le plus chaud ?\nb) Quel jour a-t-il fait le plus froid ?\nc) Calcule la température moyenne de la semaine.\nd) Combien de jours la température a-t-elle dépassé la moyenne ?",
           reponses: [
-            { question: "a) chaud", attendu: ["vendredi"] },
-            { question: "a) froid", attendu: ["mercredi"] },
-            { question: "b)", attendu: "14" },
-            { question: "c)", attendu: "3" },
+            { question: "a)", attendu: ["vendredi"] },
+            { question: "b)", attendu: ["mercredi"] },
+            { question: "c)", attendu: "14" },
+            { question: "d)", attendu: "3" },
           ],
           figure: barres([
             { label: "lun", value: 12 },
@@ -467,7 +467,7 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
             { label: "dim", value: 14 },
           ]),
           correction:
-            "a) La barre la plus haute est vendredi, $18$ °C ; la plus basse mercredi, $9$ °C.\nb) La somme des sept températures : $12 + 15 + 9 + 14 + 18 + 16 + 14 = 98$.\nIl y a $7$ jours : $98 \\div 7 = 14$ °C.\nc) Au-dessus de $14$ °C : mardi ($15$), vendredi ($18$) et samedi ($16$), soit $3$ jours. Jeudi et dimanche sont juste à $14$ : ils ne dépassent pas.\n⭐ Sur le schéma, la ligne rouge de la moyenne coupe les barres : ce qui dépasse en haut comble ce qui manque en bas.\n⛔ Le piège : compter les jours « chauds » à l'œil, sans calculer la moyenne d'abord.\nRéponse : a) vendredi et mercredi ; b) $14$ °C ; c) $3$ jours.",
+            "a) La barre la plus haute est vendredi, $18$ °C.\nb) La plus basse est mercredi, $9$ °C.\nc) La somme des sept températures : $12 + 15 + 9 + 14 + 18 + 16 + 14 = 98$.\nIl y a $7$ jours : $98 \\div 7 = 14$ °C.\nd) Au-dessus de $14$ °C : mardi ($15$), vendredi ($18$) et samedi ($16$), soit $3$ jours. Jeudi et dimanche sont juste à $14$ : ils ne dépassent pas.\n⭐ Sur le schéma, la ligne rouge de la moyenne coupe les barres : ce qui dépasse en haut comble ce qui manque en bas.\n⛔ Le piège : compter les jours « chauds » à l'œil, sans calculer la moyenne d'abord.\nRéponse : a) vendredi ; b) mercredi ; c) $14$ °C ; d) $3$ jours.",
           schema: ecranSeulement(
             barres([
               { label: "lun", value: 12 },
@@ -527,13 +527,13 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Voici le temps d'écran de Noé pendant un samedi, en minutes, représenté de deux façons.\na) Sur quel diagramme voit-on le plus vite quelle activité dure le plus longtemps ?\nb) Sur lequel voit-on le mieux la part de chaque activité dans son temps d'écran ?\nc) Calcule la part des vidéos, en fraction puis en pourcentage.\nd) Quelle activité occupe exactement un quart de son temps d'écran ?",
+            "Voici le temps d'écran de Noé pendant un samedi, en minutes, représenté de deux façons.\na) Sur quel diagramme voit-on le plus vite quelle activité dure le plus longtemps ?\nb) Sur lequel voit-on le mieux la part de chaque activité dans son temps d'écran ?\nc) Calcule la part des vidéos, en fraction.\nd) Écris cette part en pourcentage.\ne) Quelle activité occupe exactement un quart de son temps d'écran ?",
           reponses: [
             { question: "a)", attendu: ["barres", "diagramme en barres", "un diagramme en barres", "les barres"] },
             { question: "b)", attendu: ["circulaire", "diagramme circulaire", "un diagramme circulaire", "le circulaire"] },
-            { question: "c) frac.", attendu: "3/8" },
-            { question: "c) %", attendu: "37,5 %" },
-            { question: "d)", attendu: ["jeux", "les jeux"] },
+            { question: "c)", attendu: "3/8" },
+            { question: "d)", attendu: "37,5 %" },
+            { question: "e)", attendu: ["jeux", "les jeux"] },
           ],
           figure: (
             <div className="grid grid-cols-1 min-w-0 gap-3 print:grid-cols-2">
@@ -552,7 +552,7 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
             </div>
           ),
           correction:
-            "a) Le diagramme en barres : on compare les hauteurs, la plus haute saute aux yeux. Ce sont les vidéos.\nb) Le diagramme circulaire : le disque est tout le temps d'écran, chaque secteur en est une part.\nc) Le total : $90 + 60 + 45 + 45 = 240$ minutes, soit $4$ heures.\nLes vidéos : $\\dfrac{90}{240} = \\dfrac{3}{8}$, et $3 \\div 8 = 0{,}375$, soit $37{,}5$ %.\nd) Un quart de $240$ : $240 \\div 4 = 60$ minutes. Ce sont les jeux : leur secteur est un quart de disque.\n⛔ Le piège : chercher la part sur le diagramme en barres sans calculer le total. Une barre montre un effectif, pas une part.\nRéponse : a) les barres ; b) le circulaire ; c) $\\dfrac{3}{8}$, soit $37{,}5$ % ; d) les jeux.",
+            "a) Le diagramme en barres : on compare les hauteurs, la plus haute saute aux yeux. Ce sont les vidéos.\nb) Le diagramme circulaire : le disque est tout le temps d'écran, chaque secteur en est une part.\nc) Le total : $90 + 60 + 45 + 45 = 240$ minutes, soit $4$ heures.\nLes vidéos : $\\dfrac{90}{240} = \\dfrac{3}{8}$.\nd) $3 \\div 8 = 0{,}375$, soit $37{,}5$ %.\ne) Un quart de $240$ : $240 \\div 4 = 60$ minutes. Ce sont les jeux : leur secteur est un quart de disque.\n⛔ Le piège : chercher la part sur le diagramme en barres sans calculer le total. Une barre montre un effectif, pas une part.\nRéponse : a) les barres ; b) le circulaire ; c) $\\dfrac{3}{8}$ ; d) $37{,}5$ % ; e) les jeux.",
           micros: ["stat_representation_choisir", "stat_lire_graphique", "stat_effectif_frequence"],
         },
         {
@@ -657,13 +657,13 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
         {
           titre: "Deux joueuses, une même moyenne",
           enonce:
-            "Au basket, Anaïs a marqué $12$, $18$, $9$ et $21$ points lors de ses quatre matchs. Bérénice a marqué $15$, $14$, $16$ et $15$ points.\na) Calcule la moyenne de chacune.\nb) Laquelle est la plus régulière ? Explique avec le diagramme.\nc) Anaïs joue un cinquième match. Combien doit-elle marquer pour que sa moyenne passe à $16$ ?\nd) Bérénice joue aussi un cinquième match, et ne marque que $10$ points. Quelle est sa nouvelle moyenne ?",
+            "Au basket, Anaïs a marqué $12$, $18$, $9$ et $21$ points lors de ses quatre matchs. Bérénice a marqué $15$, $14$, $16$ et $15$ points.\na) Calcule la moyenne de chacune.\nb) Laquelle est la plus régulière ?\nc) Explique ta réponse avec le diagramme.\nd) Anaïs joue un cinquième match. Combien doit-elle marquer pour que sa moyenne passe à $16$ ?\ne) Bérénice joue aussi un cinquième match, et ne marque que $10$ points. Quelle est sa nouvelle moyenne ?",
           reponses: [
             { question: "a) Anaïs", attendu: "15" },
             { question: "a) Bér.", attendu: "15" },
             { question: "b)", attendu: ["Bérénice"] },
-            { question: "c)", attendu: "20" },
-            { question: "d)", attendu: "14" },
+            { question: "d)", attendu: "20" },
+            { question: "e)", attendu: "14" },
           ],
           figure: ecranSeulement(
             barres([
@@ -678,21 +678,21 @@ export const exercicesStatStatistique5e: FicheExercicesData = {
             ], { moyenne: 15 }),
           ),
           correction:
-            "a) Anaïs : $12 + 18 + 9 + 21 = 60$, et $60 \\div 4 = 15$. Bérénice : $15 + 14 + 16 + 15 = 60$, et $60 \\div 4 = 15$. Même moyenne : $15$ points.\nb) Les barres de Bérénice collent toutes à la ligne de la moyenne : ses scores vont de $14$ à $16$. Celles d'Anaïs s'en écartent beaucoup, de $9$ à $21$. Bérénice est la plus régulière.\nc) Pour une moyenne de $16$ sur $5$ matchs, il faut un total de $5 \\times 16 = 80$ points. Anaïs en a $60$ : il lui faut $80 - 60 = 20$ points.\nd) Nouveau total : $60 + 10 = 70$ points en $5$ matchs, et $70 \\div 5 = 14$ points.\n⛔ Le piège : croire que deux joueuses de même moyenne jouent pareil. La moyenne ne dit pas si les scores sont réguliers ou dispersés.\nRéponse : a) $15$ chacune ; b) Bérénice ; c) $20$ points ; d) $14$ points.",
+            "a) Anaïs : $12 + 18 + 9 + 21 = 60$, et $60 \\div 4 = 15$. Bérénice : $15 + 14 + 16 + 15 = 60$, et $60 \\div 4 = 15$. Même moyenne : $15$ points.\nb) Bérénice est la plus régulière.\nc) Les barres de Bérénice collent toutes à la ligne de la moyenne : ses scores vont de $14$ à $16$. Celles d'Anaïs s'en écartent beaucoup, de $9$ à $21$.\nd) Pour une moyenne de $16$ sur $5$ matchs, il faut un total de $5 \\times 16 = 80$ points. Anaïs en a $60$ : il lui faut $80 - 60 = 20$ points.\ne) Nouveau total : $60 + 10 = 70$ points en $5$ matchs, et $70 \\div 5 = 14$ points.\n⛔ Le piège : croire que deux joueuses de même moyenne jouent pareil. La moyenne ne dit pas si les scores sont réguliers ou dispersés.\nRéponse : a) $15$ chacune ; b) Bérénice ; c) ses scores restent tout près de la moyenne ; d) $20$ points ; e) $14$ points.",
           micros: ["stat_moyenne", "stat_defi", "stat_lire_graphique"],
         },
         {
           titre: "La pluie de six mois",
           enonce:
-            "Une station météo a relevé la pluie tombée chaque mois (en mm) : janvier $60$, février $48$, mars $45$, avril $54$, mai $72$, juin $39$.\na) Représente ces données par un diagramme en barres.\nb) Calcule la pluie moyenne par mois.\nc) Quels mois ont été plus pluvieux que la moyenne ?\nd) Pour montrer la part de chaque mois dans la pluie des six mois, quel diagramme choisir ? Et pour voir comment la pluie change d'un mois à l'autre ?",
+            "Une station météo a relevé la pluie tombée chaque mois (en mm) : janvier $60$, février $48$, mars $45$, avril $54$, mai $72$, juin $39$.\na) Représente ces données par un diagramme en barres.\nb) Calcule la pluie moyenne par mois.\nc) Quels mois ont été plus pluvieux que la moyenne ?\nd) Pour montrer la part de chaque mois dans la pluie des six mois, quel diagramme choisir ?\ne) Quel diagramme choisir pour voir comment la pluie change d'un mois à l'autre ?",
           reponses: [
             { question: "b)", attendu: "53", unite: "mm" },
             { question: "c)", attendu: "janvier ; avril ; mai" },
-            { question: "d) parts", attendu: ["circulaire", "diagramme circulaire", "un diagramme circulaire", "le circulaire"] },
-            { question: "d) évol.", attendu: ["barres", "diagramme en barres", "un diagramme en barres", "les barres", "points reliés", "des points reliés"] },
+            { question: "d)", attendu: ["circulaire", "diagramme circulaire", "un diagramme circulaire", "le circulaire"] },
+            { question: "e)", attendu: ["barres", "diagramme en barres", "un diagramme en barres", "les barres", "points reliés", "des points reliés"] },
           ],
           correction:
-            "a) Six barres, une par mois, dans l'ordre du calendrier, hautes de $60$, $48$, $45$, $54$, $72$ et $39$ mm.\nb) La somme : $60 + 48 + 45 + 54 + 72 + 39 = 318$ mm, en $6$ mois : $318 \\div 6 = 53$ mm par mois.\nc) Au-dessus de $53$ : janvier ($60$), avril ($54$) et mai ($72$), soit $3$ mois.\nd) La part de chaque mois dans le total : un diagramme circulaire. L'évolution d'un mois à l'autre : des barres dans l'ordre des mois, ou des points reliés.\n⛔ Le piège : confondre « plus pluvieux que la moyenne » et « le plus pluvieux ». Mai est le plus pluvieux, mais trois mois dépassent la moyenne.\nRéponse : b) $53$ mm ; c) janvier, avril et mai ; d) circulaire pour les parts, barres ou points reliés pour l'évolution.",
+            "a) Six barres, une par mois, dans l'ordre du calendrier, hautes de $60$, $48$, $45$, $54$, $72$ et $39$ mm.\nb) La somme : $60 + 48 + 45 + 54 + 72 + 39 = 318$ mm, en $6$ mois : $318 \\div 6 = 53$ mm par mois.\nc) Au-dessus de $53$ : janvier ($60$), avril ($54$) et mai ($72$), soit $3$ mois.\nd) La part de chaque mois dans le total : un diagramme circulaire.\ne) L'évolution d'un mois à l'autre : des barres dans l'ordre des mois, ou des points reliés.\n⛔ Le piège : confondre « plus pluvieux que la moyenne » et « le plus pluvieux ». Mai est le plus pluvieux, mais trois mois dépassent la moyenne.\nRéponse : b) $53$ mm ; c) janvier, avril et mai ; d) un diagramme circulaire ; e) des barres ou des points reliés.",
           schema: ecranSeulement(
             barres([
               { label: "jan", value: 60 },

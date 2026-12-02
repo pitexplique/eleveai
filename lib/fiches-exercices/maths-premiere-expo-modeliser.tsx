@@ -138,25 +138,25 @@ export const exercicesExpoModeliserPremiere: FicheExercicesData = {
           micros: ["expo_modele_comparer"],
         },
         {
-          enonce: "On plie en deux, en pensée, une feuille de papier épaisse de $0{,}1$ mm. À chaque pliage, l'épaisseur double.\na) Quelle est l'épaisseur après $10$ pliages ? Donner un ordre de grandeur.\nb) Et après $20$ pliages ?",
+          enonce: "On plie en deux, en pensée, une feuille de papier épaisse de $0{,}1$ mm. À chaque pliage, l'épaisseur double.\na) Quelle est l'épaisseur, en mm, après $10$ pliages ?\nb) Donner un ordre de grandeur de cette épaisseur.\nc) Quelle est l'épaisseur, en mm, après $20$ pliages ?",
           reponses: [
             { question: "a) mm", attendu: "102,4", unite: "mm" },
-            { question: "b) mm", attendu: "104 857,6", unite: "mm" },
+            { question: "c) mm", attendu: "104 857,6", unite: "mm" },
           ],
           correction:
-            "a) $0{,}1 \\times 2^{10} = 0{,}1 \\times 1\\,024 = 102{,}4$ mm : environ $10$ cm.\nb) $0{,}1 \\times 2^{20} = 0{,}1 \\times 1\\,048\\,576 = 104\\,857{,}6$ mm, soit environ $105$ m : la hauteur d'un immeuble d'une trentaine d'étages.\n⭐ En vrai, on ne peut plier une feuille que quelques fois : c'est une expérience de pensée, qui montre la puissance du doublement.",
+            "a) $0{,}1 \\times 2^{10} = 0{,}1 \\times 1\\,024 = 102{,}4$ mm.\nb) $102{,}4$ mm, c'est environ $10$ cm.\nc) $0{,}1 \\times 2^{20} = 0{,}1 \\times 1\\,048\\,576 = 104\\,857{,}6$ mm, soit environ $105$ m : la hauteur d'un immeuble d'une trentaine d'étages.\n⭐ En vrai, on ne peut plier une feuille que quelques fois : c'est une expérience de pensée, qui montre la puissance du doublement.",
           schema: ecranSeulement(tableau(["pliages", "0", "10", "20"], ["épaisseur", "0,1 mm", "≈ 10 cm", "≈ 105 m"])),
           micros: ["expo_ordre_grandeur"],
         },
         {
-          enonce: "Le triangle de Sierpinski : on part d'un triangle noir d'aire $1$. À chaque étape, on retire le quart central de chaque triangle noir : l'aire noire est multipliée par $\\dfrac{3}{4}$.\na) Modéliser l'aire noire $A_n$ après $n$ étapes. Est-ce linéaire ou exponentiel ?\nb) Calculer $A_5$ au centième. Quelle part de l'aire reste-t-il ?",
+          enonce: "Le triangle de Sierpinski : on part d'un triangle noir d'aire $1$. À chaque étape, on retire le quart central de chaque triangle noir : l'aire noire est multipliée par $\\dfrac{3}{4}$.\na) Modéliser l'aire noire $A_n$ après $n$ étapes.\nb) Ce modèle est-il linéaire ou exponentiel ?\nc) Calculer $A_5$ au centième.\nd) Quelle part de l'aire noire de départ reste-t-il après $5$ étapes ?",
           reponses: [
             { question: "a)", attendu: "0,75^n" },
-            { question: "a) type", attendu: ["exponentiel", "exponentielle", "décroissance exponentielle"] },
-            { question: "b)", attendu: "0,24", tolerance: 0.01 },
+            { question: "b)", attendu: ["exponentiel", "exponentielle", "décroissance exponentielle"] },
+            { question: "c)", attendu: "0,24", tolerance: 0.01 },
           ],
           correction:
-            "a) On multiplie par $\\dfrac{3}{4} = 0{,}75$ à chaque étape : $A_n = 0{,}75^n$. Décroissance exponentielle.\nb) $A_5 = 0{,}75^5 \\approx 0{,}24$ : il reste environ $24$ % de l'aire noire.\n⭐ L'aire tend vers $0$ sans jamais l'atteindre : il reste toujours des triangles noirs, de plus en plus petits.",
+            "a) On multiplie par $\\dfrac{3}{4} = 0{,}75$ à chaque étape : $A_n = 0{,}75^n$.\nb) On multiplie à chaque étape : décroissance exponentielle.\nc) $A_5 = 0{,}75^5 \\approx 0{,}24$.\nd) Il reste environ $24$ % de l'aire noire.\n⭐ L'aire tend vers $0$ sans jamais l'atteindre : il reste toujours des triangles noirs, de plus en plus petits.",
           schema: ecranSeulement(tableau(["étape", "0", "1", "2", "5"], ["aire noire", 1, 0.75, 0.5625, 0.24])),
           micros: ["expo_modele_choisir", "expo_modele_reconnaitre"],
         },
@@ -177,16 +177,18 @@ export const exercicesExpoModeliserPremiere: FicheExercicesData = {
         {
           titre: "Intérêts simples ou composés",
           enonce:
-            "On place $1\\,000$ €. Offre $A$ : intérêts simples, $+50$ € par an. Offre $B$ : intérêts composés, $+5$ % par an (modèles).\na) Modéliser le capital de chaque offre au bout de $n$ années. Quel modèle est linéaire ? exponentiel ?\nb) Comparer les deux capitaux au bout d'un an, puis de $20$ ans (au centime).\nc) Expliquer l'écart.",
+            "On place $1\\,000$ €. Offre $A$ : intérêts simples, $+50$ € par an. Offre $B$ : intérêts composés, $+5$ % par an (modèles).\na) Modéliser le capital de chaque offre au bout de $n$ années.\nb) Quel modèle est linéaire ?\nc) Quel modèle est exponentiel ?\nd) Comparer les deux capitaux au bout d'un an.\ne) Comparer les deux capitaux au bout de $20$ ans (au centime).\nf) Expliquer l'écart.",
           reponses: [
             { question: "a) A", attendu: "1 000 + 50n" },
             { question: "a) B", attendu: "1 000×1,05^n" },
-            { question: "b) 1 an", attendu: "1 050" },
-            { question: "b) 20 ans A", attendu: "2 000" },
-            { question: "b) 20 ans B", attendu: "2 653,30", tolerance: 0.01 },
+            { question: "b)", attendu: ["A", "offre A"] },
+            { question: "c)", attendu: ["B", "offre B"] },
+            { question: "d)", attendu: "1 050" },
+            { question: "e) A", attendu: "2 000" },
+            { question: "e) B", attendu: "2 653,30", tolerance: 0.01 },
           ],
           correction:
-            "a) $A$ : $a_n = 1\\,000 + 50n$, linéaire. $B$ : $b_n = 1\\,000 \\times 1{,}05^n$, exponentiel.\nb) Au bout d'un an : $1\\,050$ € dans les deux cas.\nAu bout de $20$ ans : $a_{20} = 1\\,000 + 50 \\times 20 = 2\\,000$ € ; $b_{20} = 1\\,000 \\times 1{,}05^{20} \\approx 2\\,653{,}30$ €.\nc) En $B$, les intérêts de chaque année rapportent à leur tour des intérêts : l'écart grandit chaque année. Ici, plus de $650$ €.\n⭐ Le même « $5$ % » donne deux résultats très différents, selon qu'on ajoute ou qu'on multiplie.",
+            "a) $A$ : $a_n = 1\\,000 + 50n$. $B$ : $b_n = 1\\,000 \\times 1{,}05^n$.\nb) En $A$, on ajoute $50$ € chaque année : le modèle $A$ est linéaire.\nc) En $B$, on multiplie par $1{,}05$ chaque année : le modèle $B$ est exponentiel.\nd) Au bout d'un an : $1\\,050$ € dans les deux cas.\ne) Au bout de $20$ ans : $a_{20} = 1\\,000 + 50 \\times 20 = 2\\,000$ € ; $b_{20} = 1\\,000 \\times 1{,}05^{20} \\approx 2\\,653{,}30$ €.\nf) En $B$, les intérêts de chaque année rapportent à leur tour des intérêts : l'écart grandit chaque année. Ici, plus de $650$ €.\n⭐ Le même « $5$ % » donne deux résultats très différents, selon qu'on ajoute ou qu'on multiplie.",
           schema: diagramme("barres", [
             { label: "A (simple)", value: 2000 },
             { label: "B (composé)", value: 2653.3 },
@@ -196,16 +198,16 @@ export const exercicesExpoModeliserPremiere: FicheExercicesData = {
         {
           titre: "Un condensateur se décharge",
           enonce:
-            "On relève la tension aux bornes d'un condensateur qui se décharge, chaque seconde. Les valeurs sont arrondies au centième.\na) La décroissance est-elle linéaire ou exponentielle ? Justifier.\nb) Proposer un modèle $U(t)$, en volts, $t$ en secondes.\nc) Estimer la tension au bout de $5$ s, puis de $2{,}5$ s.",
+            "On relève la tension aux bornes d'un condensateur qui se décharge, chaque seconde. Les valeurs sont arrondies au centième.\na) La décroissance est-elle linéaire ou exponentielle ?\nb) Justifier la réponse.\nc) Proposer un modèle $U(t)$, en volts, $t$ en secondes.\nd) Estimer la tension au bout de $5$ s.\ne) Estimer la tension au bout de $2{,}5$ s.",
           figure: tableau(["t (s)", "0", "1", "2", "3"], ["U (V)", 9, 6.3, 4.41, 3.09]),
           reponses: [
             { question: "a)", attendu: ["exponentielle", "exponentiel"] },
-            { question: "b)", attendu: "9×0,7^t" },
-            { question: "c) U(5)", attendu: "1,51", tolerance: 0.01 },
-            { question: "c) U(2,5)", attendu: "3,69", tolerance: 0.01 },
+            { question: "c)", attendu: "9×0,7^t" },
+            { question: "d)", attendu: "1,51", tolerance: 0.01 },
+            { question: "e)", attendu: "3,69", tolerance: 0.01 },
           ],
           correction:
-            "a) Différences : $-2{,}7$ ; $-1{,}89$ ; $-1{,}32$. Elles changent : pas linéaire.\nQuotients : $\\dfrac{6{,}3}{9} = 0{,}7$ ; $\\dfrac{4{,}41}{6{,}3} = 0{,}7$ ; $\\dfrac{3{,}09}{4{,}41} \\approx 0{,}7$. Ils sont constants : décroissance exponentielle.\nb) $U(t) = 9 \\times 0{,}7^t$.\nc) $U(5) = 9 \\times 0{,}7^5 \\approx 1{,}51$ V ; $U(2{,}5) = 9 \\times 0{,}7^{2{,}5} \\approx 3{,}69$ V.\n⭐ La tension perd $30$ % chaque seconde : de moins en moins de volts, car elle part d'une valeur de plus en plus petite.",
+            "a) La décroissance est exponentielle.\nb) Différences : $-2{,}7$ ; $-1{,}89$ ; $-1{,}32$. Elles changent : pas linéaire.\nQuotients : $\\dfrac{6{,}3}{9} = 0{,}7$ ; $\\dfrac{4{,}41}{6{,}3} = 0{,}7$ ; $\\dfrac{3{,}09}{4{,}41} \\approx 0{,}7$. Ils sont constants : décroissance exponentielle.\nc) $U(t) = 9 \\times 0{,}7^t$.\nd) $U(5) = 9 \\times 0{,}7^5 \\approx 1{,}51$ V.\ne) $U(2{,}5) = 9 \\times 0{,}7^{2{,}5} \\approx 3{,}69$ V.\n⭐ La tension perd $30$ % chaque seconde : de moins en moins de volts, car elle part d'une valeur de plus en plus petite.",
           micros: ["expo_modele_reconnaitre", "expo_modele_choisir"],
         },
         {
@@ -232,77 +234,77 @@ export const exercicesExpoModeliserPremiere: FicheExercicesData = {
         {
           titre: "Deux clubs de volley",
           enonce:
-            "Deux clubs de volley ont chacun $100$ adhérents en 2025. Le club $A$ en gagne $15$ par an ; le club $B$ en gagne $10$ % par an (modèles).\na) Modéliser le nombre d'adhérents de chaque club au bout de $n$ années.\nb) Le tableau donne l'écart $A - B$, arrondi au centième. Qui est devant au bout de $5$ ans ? de $9$ ans ?\nc) À partir de quelle année $B$ dépasse-t-il $A$ ? Pourquoi était-ce prévisible ?",
+            "Deux clubs de volley ont chacun $100$ adhérents en 2025. Le club $A$ en gagne $15$ par an ; le club $B$ en gagne $10$ % par an (modèles).\na) Modéliser le nombre d'adhérents de chaque club au bout de $n$ années.\nb) Le tableau donne l'écart $A - B$, arrondi au centième. Qui est devant au bout de $5$ ans ?\nc) Qui est devant au bout de $9$ ans ?\nd) À partir de quelle année $B$ dépasse-t-il $A$ ?\ne) Pourquoi ce dépassement était-il prévisible ?",
           figure: tableau(["année n", "0", "5", "8", "9"], ["écart A − B", 0, 13.95, 5.64, -0.79]),
           reponses: [
             { question: "a) A", attendu: "100 + 15n" },
             { question: "a) B", attendu: "100×1,1^n" },
-            { question: "b) 5 ans", attendu: ["A", "club A"] },
-            { question: "b) 9 ans", attendu: ["B", "club B"] },
-            { question: "c)", attendu: "2034" },
+            { question: "b)", attendu: ["A", "club A"] },
+            { question: "c)", attendu: ["B", "club B"] },
+            { question: "d)", attendu: "2034" },
           ],
           correction:
-            "a) $A$ : $a_n = 100 + 15n$, linéaire. $B$ : $b_n = 100 \\times 1{,}1^n$, exponentiel.\nb) Au bout de $5$ ans, l'écart est positif : $A$ est devant, $175$ contre environ $161$. Au bout de $9$ ans, il est négatif : $B$ est passé devant.\nc) $a_8 = 220$ et $b_8 \\approx 214{,}36$ : $A$ encore devant. $a_9 = 235$ et $b_9 \\approx 235{,}79$ : $B$ devant. C'est à partir de $n = 9$, soit en 2034.\nC'était prévisible : une croissance exponentielle finit toujours par dépasser une croissance linéaire.\n⚠️ Au début, $B$ gagne MOINS que $A$ : $10$ adhérents la première année, contre $15$. C'est ce qui trompe.",
+            "a) $A$ : $a_n = 100 + 15n$, linéaire. $B$ : $b_n = 100 \\times 1{,}1^n$, exponentiel.\nb) Au bout de $5$ ans, l'écart est positif : $A$ est devant, $175$ contre environ $161$.\nc) Au bout de $9$ ans, l'écart est négatif : $B$ est passé devant.\nd) $a_8 = 220$ et $b_8 \\approx 214{,}36$ : $A$ encore devant. $a_9 = 235$ et $b_9 \\approx 235{,}79$ : $B$ devant. C'est à partir de $n = 9$, soit en 2034.\ne) C'était prévisible : une croissance exponentielle finit toujours par dépasser une croissance linéaire.\n⚠️ Au début, $B$ gagne MOINS que $A$ : $10$ adhérents la première année, contre $15$. C'est ce qui trompe.",
           micros: ["expo_modele_comparer", "expo_modele_choisir"],
         },
         {
           titre: "Une usine plus sobre",
           enonce:
-            "Après un plan de sobriété, une usine relève ses émissions de CO₂, en tonnes, chaque année.\na) Le directeur dit : « Nous baissons de $12$ tonnes par an. » Est-ce vrai ?\nb) Montrer que la baisse est exponentielle, et donner son taux.\nc) Modéliser les émissions, et estimer celles de l'année $10$, à la tonne près.",
+            "Après un plan de sobriété, une usine relève ses émissions de CO₂, en tonnes, chaque année.\na) Le directeur dit : « Nous baissons de $12$ tonnes par an. » Est-ce vrai ?\nb) Montrer que la baisse est exponentielle.\nc) Donner le taux de cette baisse.\nd) Modéliser les émissions.\ne) Estimer les émissions de l'année $10$, à la tonne près.",
           figure: tableau(["année", "0", "1", "2", "3"], ["CO₂ (t)", 240, 228, 216.6, 205.77]),
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
-            { question: "b)", attendu: ["-5 %", "5 %"] },
-            { question: "c) modèle", attendu: "240×0,95^n" },
-            { question: "c) année 10", attendu: "144", tolerance: 1 },
+            { question: "c)", attendu: ["-5 %", "5 %"] },
+            { question: "d)", attendu: "240×0,95^n" },
+            { question: "e)", attendu: "144", tolerance: 1 },
           ],
           correction:
-            "a) Différences : $-12$ ; $-11{,}4$ ; $-10{,}83$. Vrai la première année seulement.\nb) Quotients : $\\dfrac{228}{240} = 0{,}95$ ; $\\dfrac{216{,}6}{228} = 0{,}95$ ; $\\dfrac{205{,}77}{216{,}6} = 0{,}95$. Une baisse de $5$ % par an : décroissance exponentielle.\nc) $E(n) = 240 \\times 0{,}95^n$. $E(10) = 240 \\times 0{,}95^{10} \\approx 144$ tonnes.\n⚠️ Le modèle linéaire, $240 - 12n$, donnerait $120$ tonnes : il surestimerait la baisse.",
+            "a) Différences : $-12$ ; $-11{,}4$ ; $-10{,}83$. Vrai la première année seulement.\nb) Quotients : $\\dfrac{228}{240} = 0{,}95$ ; $\\dfrac{216{,}6}{228} = 0{,}95$ ; $\\dfrac{205{,}77}{216{,}6} = 0{,}95$. Ils sont constants : décroissance exponentielle.\nc) On multiplie par $0{,}95$ chaque année : une baisse de $5$ % par an.\nd) $E(n) = 240 \\times 0{,}95^n$.\ne) $E(10) = 240 \\times 0{,}95^{10} \\approx 144$ tonnes.\n⚠️ Le modèle linéaire, $240 - 12n$, donnerait $120$ tonnes : il surestimerait la baisse.",
           micros: ["expo_modele_reconnaitre", "expo_modele_choisir"],
         },
         {
           titre: "Les lapins d'Australie",
           enonce:
-            "En 1859, $24$ lapins sont relâchés dans une ferme d'Australie, où ils n'ont presque aucun prédateur. Supposons (modèle) que leur nombre soit multiplié par $4$ chaque année.\na) Est-ce une croissance linéaire ou exponentielle ? Modéliser le nombre $L_n$ de lapins $n$ années après 1859.\nb) Calculer $L_1$ et $L_2$, puis donner un ordre de grandeur de $L_{10}$, en utilisant $4^{10} = 2^{20}$.\nc) Pourquoi ce modèle ne peut-il pas durer ?",
+            "En 1859, $24$ lapins sont relâchés dans une ferme d'Australie, où ils n'ont presque aucun prédateur. Supposons (modèle) que leur nombre soit multiplié par $4$ chaque année.\na) Est-ce une croissance linéaire ou exponentielle ?\nb) Modéliser le nombre $L_n$ de lapins $n$ années après 1859.\nc) Calculer $L_1$ et $L_2$.\nd) Donner un ordre de grandeur de $L_{10}$, en utilisant $4^{10} = 2^{20}$.\ne) Pourquoi ce modèle ne peut-il pas durer ?",
           reponses: [
             { question: "a)", attendu: ["exponentielle", "exponentiel"] },
-            { question: "a) Lₙ", attendu: "24×4^n" },
-            { question: "b) L1", attendu: "96" },
-            { question: "b) L2", attendu: "384" },
-            { question: "b) L10", attendu: "25 165 824", tolerance: 1500000 },
+            { question: "b)", attendu: "24×4^n" },
+            { question: "c) L1", attendu: "96" },
+            { question: "c) L2", attendu: "384" },
+            { question: "d)", attendu: "25 165 824", tolerance: 1500000 },
           ],
           correction:
-            "a) On multiplie par $4$ chaque année : exponentielle. $L_n = 24 \\times 4^n$.\nb) $L_1 = 96$ ; $L_2 = 384$.\n$4^{10} = 2^{20}$, environ un million : $L_{10}$ vaut environ $24$ millions de lapins. Exactement : $25\\,165\\,824$.\nc) La nourriture et l'espace finissent par manquer : la croissance ralentit. Le modèle ne vaut que pour les premières années.\n⭐ Partis de $24$, des millions en dix ans : c'est la puissance d'une croissance exponentielle.",
+            "a) On multiplie par $4$ chaque année : exponentielle.\nb) $L_n = 24 \\times 4^n$.\nc) $L_1 = 96$ ; $L_2 = 384$.\nd) $4^{10} = 2^{20}$, environ un million : $L_{10}$ vaut environ $24$ millions de lapins. Exactement : $25\\,165\\,824$.\ne) La nourriture et l'espace finissent par manquer : la croissance ralentit. Le modèle ne vaut que pour les premières années.\n⭐ Partis de $24$, des millions en dix ans : c'est la puissance d'une croissance exponentielle.",
           schema: tableau(["année", "1859", "1860", "1861", "1869"], ["lapins", "24", "96", "384", "25 165 824"], true),
           micros: ["expo_modele_reconnaitre", "expo_modele_choisir", "expo_ordre_grandeur"],
         },
         {
           titre: "Le début d'une épidémie",
           enonce:
-            "Au début d'une épidémie, chaque malade contamine en moyenne $3$ personnes, puis guérit ; une « génération » de contamination dure environ $5$ jours (modèle). On part d'un seul malade.\na) Modéliser le nombre $c_n$ de nouveaux malades à la génération $n$.\nb) Combien de nouveaux malades à la génération $10$, soit environ $50$ jours plus tard ?\nc) Des gestes barrières font passer ce nombre moyen de $3$ à $1{,}5$. Combien de nouveaux malades à la génération $10$ ? Et s'il descend à $0{,}8$ ?",
+            "Au début d'une épidémie, chaque malade contamine en moyenne $3$ personnes, puis guérit ; une « génération » de contamination dure environ $5$ jours (modèle). On part d'un seul malade.\na) Modéliser le nombre $c_n$ de nouveaux malades à la génération $n$.\nb) Combien de nouveaux malades à la génération $10$, soit environ $50$ jours plus tard ?\nc) Des gestes barrières font passer ce nombre moyen de $3$ à $1{,}5$. Combien de nouveaux malades y a-t-il alors à la génération $10$ ?\nd) Combien de nouveaux malades y a-t-il à la génération $10$ si ce nombre moyen descend à $0{,}8$ ?",
           reponses: [
             { question: "a)", attendu: "3^n" },
             { question: "b)", attendu: "59 049" },
-            { question: "c) 1,5", attendu: "58", tolerance: 1 },
-            { question: "c) 0,8", attendu: "0,11", tolerance: 0.01 },
+            { question: "c)", attendu: "58", tolerance: 1 },
+            { question: "d)", attendu: "0,11", tolerance: 0.01 },
           ],
           correction:
-            "a) À chaque génération, on multiplie par $3$ : $c_n = 3^n$, croissance exponentielle.\nb) $c_{10} = 3^{10} = 59\\,049$ nouveaux malades.\nc) Avec $1{,}5$ : $1{,}5^{10} \\approx 57{,}7$, soit environ $58$ nouveaux malades. Avec $0{,}8$ : $0{,}8^{10} \\approx 0{,}11$ : l'épidémie s'éteint.\n⭐ Tout se joue autour de $1$ : au-dessus, l'épidémie explose ; en dessous, elle recule. Passer de $3$ à $1{,}5$ divise les malades de la génération $10$ par $2^{10} = 1\\,024$.\n⚠️ Le modèle ne vaut qu'au début : ensuite, beaucoup de gens sont déjà immunisés.",
+            "a) À chaque génération, on multiplie par $3$ : $c_n = 3^n$, croissance exponentielle.\nb) $c_{10} = 3^{10} = 59\\,049$ nouveaux malades.\nc) Avec $1{,}5$ : $1{,}5^{10} \\approx 57{,}7$, soit environ $58$ nouveaux malades.\nd) Avec $0{,}8$ : $0{,}8^{10} \\approx 0{,}11$ : l'épidémie s'éteint.\n⭐ Tout se joue autour de $1$ : au-dessus, l'épidémie explose ; en dessous, elle recule. Passer de $3$ à $1{,}5$ divise les malades de la génération $10$ par $2^{10} = 1\\,024$.\n⚠️ Le modèle ne vaut qu'au début : ensuite, beaucoup de gens sont déjà immunisés.",
           schema: ecranSeulement(tableau(["génération", "0", "5", "10"], ["nouveaux malades", 1, 243, 59049])),
           micros: ["expo_ordre_grandeur", "expo_modele_choisir"],
         },
         {
           titre: "La loi de Moore",
           enonce:
-            "En 1971, le premier microprocesseur d'Intel comptait environ $2\\,300$ transistors. Selon la « loi de Moore », énoncée par l'ingénieur Gordon Moore, ce nombre double environ tous les deux ans.\na) Modéliser le nombre $T_n$ de transistors au bout de $n$ périodes de deux ans.\nb) Combien de périodes de deux ans entre 1971 et 2021 ? Estimer $T$ en 2021 à l'aide de $2^{25} = 2^{20} \\times 2^5$.\nc) Les processeurs de 2021 comptaient des dizaines de milliards de transistors. Le modèle est-il cohérent ?",
+            "En 1971, le premier microprocesseur d'Intel comptait environ $2\\,300$ transistors. Selon la « loi de Moore », énoncée par l'ingénieur Gordon Moore, ce nombre double environ tous les deux ans.\na) Modéliser le nombre $T_n$ de transistors au bout de $n$ périodes de deux ans.\nb) Combien de périodes de deux ans y a-t-il entre 1971 et 2021 ?\nc) Estimer $T$ en 2021 à l'aide de $2^{25} = 2^{20} \\times 2^5$.\nd) Les processeurs de 2021 comptaient des dizaines de milliards de transistors. Le modèle est-il cohérent ?",
           reponses: [
             { question: "a)", attendu: "2 300×2^n" },
-            { question: "b) périodes", attendu: "25" },
-            { question: "b) 2021", attendu: "77×10^9", tolerance: 4000000000 },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: "25" },
+            { question: "c)", attendu: "77×10^9", tolerance: 4000000000 },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Doubler, c'est multiplier par $2$ : $T_n = 2\\,300 \\times 2^n$.\nb) $2021 - 1971 = 50$ ans, soit $25$ périodes. $2^{25} = 2^{20} \\times 2^5$, environ un million fois $32$ : $32$ millions.\n$T_{25}$ vaut donc environ $2\\,300 \\times 32$ millions, soit environ $74$ milliards. Exactement : $2\\,300 \\times 2^{25} \\approx 77$ milliards.\nc) Oui : quelques dizaines de milliards, c'est bien l'ordre de grandeur.\n⭐ Un doublement tous les deux ans pendant $50$ ans : un facteur de plus de $30$ millions.",
+            "a) Doubler, c'est multiplier par $2$ : $T_n = 2\\,300 \\times 2^n$.\nb) $2021 - 1971 = 50$ ans, soit $25$ périodes.\nc) $2^{25} = 2^{20} \\times 2^5$, environ un million fois $32$ : $32$ millions.\n$T_{25}$ vaut donc environ $2\\,300 \\times 32$ millions, soit environ $74$ milliards. Exactement : $2\\,300 \\times 2^{25} \\approx 77$ milliards.\nd) Oui : quelques dizaines de milliards, c'est bien l'ordre de grandeur.\n⭐ Un doublement tous les deux ans pendant $50$ ans : un facteur de plus de $30$ millions.",
           schema: ecranSeulement(tableau(["année", "1971", "1991", "2021"], ["transistors", "2 300", "≈ 2,4 millions", "≈ 77 milliards"])),
           micros: ["expo_ordre_grandeur", "expo_modele_choisir"],
         },
@@ -323,16 +325,16 @@ export const exercicesExpoModeliserPremiere: FicheExercicesData = {
         {
           titre: "La légende de l'échiquier",
           enonce:
-            "La légende de l'échiquier : $1$ grain de blé sur la première case, $2$ sur la deuxième, $4$ sur la troisième, et ainsi de suite en doublant, jusqu'à la $64$e case.\na) Combien de grains sur la case $n$ ? Est-ce un modèle linéaire ou exponentiel ?\nb) On admet que le total des $64$ cases vaut $2^{64} - 1$ grains. Avec $2^{10} \\approx 10^3$, donner un ordre de grandeur de $2^{64} = 2^4 \\times (2^{10})^6$.\nc) Un grain pèse environ $0{,}05$ g (modèle). Estimer la masse totale, en tonnes.\nd) Le monde récolte environ $800$ millions de tonnes de blé par an. Combien d'années de récolte faudrait-il ?",
+            "La légende de l'échiquier : $1$ grain de blé sur la première case, $2$ sur la deuxième, $4$ sur la troisième, et ainsi de suite en doublant, jusqu'à la $64$e case.\na) Combien de grains y a-t-il sur la case $n$ ?\nb) Est-ce un modèle linéaire ou exponentiel ?\nc) On admet que le total des $64$ cases vaut $2^{64} - 1$ grains. Avec $2^{10} \\approx 10^3$, donner un ordre de grandeur de $2^{64} = 2^4 \\times (2^{10})^6$.\nd) Un grain pèse environ $0{,}05$ g (modèle). Estimer la masse totale, en tonnes.\ne) Le monde récolte environ $800$ millions de tonnes de blé par an. Combien d'années de récolte faudrait-il ?",
           reponses: [
             { question: "a)", attendu: "2^(n-1)" },
-            { question: "a) type", attendu: ["exponentiel", "exponentielle"] },
-            { question: "b)", attendu: "1,6×10^19", tolerance: 3000000000000000000 },
-            { question: "c) tonnes", attendu: "8×10^11", tolerance: 100000000000 },
-            { question: "d)", attendu: "1 000", tolerance: 150 },
+            { question: "b)", attendu: ["exponentiel", "exponentielle"] },
+            { question: "c)", attendu: "1,6×10^19", tolerance: 3000000000000000000 },
+            { question: "d) tonnes", attendu: "8×10^11", tolerance: 100000000000 },
+            { question: "e)", attendu: "1 000", tolerance: 150 },
           ],
           correction:
-            "a) Case $n$ : $2^{n-1}$ grains. On multiplie par $2$ à chaque case : exponentiel.\nb) $2^{64} = 2^4 \\times (2^{10})^6 \\approx 16 \\times (10^3)^6 = 16 \\times 10^{18}$, soit environ $1{,}6 \\times 10^{19}$ grains. La calculatrice donne environ $1{,}8 \\times 10^{19}$.\nc) $1{,}6 \\times 10^{19} \\times 0{,}05 = 8 \\times 10^{17}$ g, soit $8 \\times 10^{11}$ tonnes : $800$ milliards de tonnes.\nd) $\\dfrac{800 \\text{ milliards}}{800 \\text{ millions}} = 1\\,000$ : environ mille ans de récoltes mondiales !\n⭐ Le roi croyait promettre un sac de blé : la croissance exponentielle trompe l'intuition.\n⚠️ $2^{10} \\approx 10^3$ sous-estime un peu, et l'erreur se répète six fois : d'où $1{,}6$ au lieu de $1{,}8$.",
+            "a) Case $n$ : $2^{n-1}$ grains.\nb) On multiplie par $2$ à chaque case : exponentiel.\nc) $2^{64} = 2^4 \\times (2^{10})^6 \\approx 16 \\times (10^3)^6 = 16 \\times 10^{18}$, soit environ $1{,}6 \\times 10^{19}$ grains. La calculatrice donne environ $1{,}8 \\times 10^{19}$.\nd) $1{,}6 \\times 10^{19} \\times 0{,}05 = 8 \\times 10^{17}$ g, soit $8 \\times 10^{11}$ tonnes : $800$ milliards de tonnes.\ne) $\\dfrac{800 \\text{ milliards}}{800 \\text{ millions}} = 1\\,000$ : environ mille ans de récoltes mondiales !\n⭐ Le roi croyait promettre un sac de blé : la croissance exponentielle trompe l'intuition.\n⚠️ $2^{10} \\approx 10^3$ sous-estime un peu, et l'erreur se répète six fois : d'où $1{,}6$ au lieu de $1{,}8$.",
           schema: tableau(["case", "1", "10", "20", "64"], ["grains", "1", "512", "524 288", "≈ 9,2 × 10¹⁸"], true),
           micros: ["expo_modele_reconnaitre", "expo_ordre_grandeur", "expo_modele_choisir"],
         },

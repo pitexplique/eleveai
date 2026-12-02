@@ -499,11 +499,11 @@ export const exercicesStatEnquete6e: FicheExercicesData = {
         {
           titre: "Le carnet du jardinier",
           enonce:
-            "Un jardinier mesure deux plants chaque semaine. Il note tout dans ce tableau.\na) Une case pose problème. Laquelle ? Corrige-la.\nb) En semaine $3$, quel plant est le plus haut ?\nc) De combien le plant A a-t-il grandi entre la semaine $1$ et la semaine $4$ ?\nd) Et le plant B ?",
+            "Un jardinier mesure deux plants chaque semaine. Il note tout dans ce tableau.\na) Une case pose problème. Laquelle ?\nb) Corrige cette case.\nc) En semaine $3$, quel plant est le plus haut ?\nd) De combien le plant A a-t-il grandi entre la semaine $1$ et la semaine $4$ ?\ne) De combien le plant B a-t-il grandi entre la semaine $1$ et la semaine $4$ ?",
           reponses: [
-            { question: "b)", attendu: ["A", "le plant A", "plant A"] },
-            { question: "c)", attendu: "16" },
-            { question: "d)", attendu: "11" },
+            { question: "c)", attendu: ["A", "le plant A", "plant A"] },
+            { question: "d)", attendu: "16" },
+            { question: "e)", attendu: "11" },
           ],
           figure: grille(["semaine", "plant A (cm)", "plant B (cm)"], [
             ["1", "4", "5"],
@@ -512,18 +512,18 @@ export const exercicesStatEnquete6e: FicheExercicesData = {
             ["4", "20", "16"],
           ]),
           correction:
-            "a) La colonne annonce des centimètres. Mais en semaine $3$, le plant B est noté en millimètres.\n$10$ mm $= 1$ cm. Donc $120$ mm $= 12$ cm.\nb) Semaine $3$ : A mesure $15$ cm, B mesure $12$ cm. Le plant A est le plus haut.\nc) Plant A : $20 - 4 = 16$ cm.\nd) Plant B : $16 - 5 = 11$ cm.\n⛔ Le piège au b) : voir « $120$ » et croire que B est bien plus haut. Je convertis avant de comparer.\nRéponse : a) $120$ mm $= 12$ cm ; b) le plant A ; c) $16$ cm ; d) $11$ cm.",
+            "a) La colonne annonce des centimètres. Mais en semaine $3$, le plant B est noté en millimètres.\nb) $10$ mm $= 1$ cm. Donc $120$ mm $= 12$ cm.\nc) Semaine $3$ : A mesure $15$ cm, B mesure $12$ cm. Le plant A est le plus haut.\nd) Plant A : $20 - 4 = 16$ cm.\ne) Plant B : $16 - 5 = 11$ cm.\n⛔ Le piège au c) : voir « $120$ » et croire que B est bien plus haut. Je convertis avant de comparer.\nRéponse : a) le plant B en semaine $3$ ; b) $120$ mm $= 12$ cm ; c) le plant A ; d) $16$ cm ; e) $11$ cm.",
           micros: ["stat_enquete_mesurer", "stat_donnee_lire_tableau"],
         },
         {
           titre: "Deux sondages, deux résultats",
           enonce:
-            "Sam et Lina veulent connaître le sport préféré des élèves du collège. Sam interroge $30$ élèves du club de foot. Lina tire au sort $30$ élèves dans toutes les classes.\na) Quel sport gagne chez Sam ? Et chez Lina ?\nb) Vérifie les deux totaux.\nc) Quel sondage faut-il croire ? Explique.\nd) Chez Lina, combien d'élèves n'ont pas choisi le foot ?",
+            "Sam et Lina veulent connaître le sport préféré des élèves du collège. Sam interroge $30$ élèves du club de foot. Lina tire au sort $30$ élèves dans toutes les classes.\na) Quel sport gagne chez Sam ?\nb) Quel sport gagne chez Lina ?\nc) Vérifie les deux totaux.\nd) Quel sondage faut-il croire ?\ne) Explique pourquoi il faut croire ce sondage.\nf) Chez Lina, combien d'élèves n'ont pas choisi le foot ?",
           reponses: [
-            { question: "a) Sam", attendu: ["foot", "le foot", "football"] },
-            { question: "a) Lina", attendu: ["foot", "le foot", "football"] },
-            { question: "c)", attendu: ["Lina", "celui de Lina"] },
-            { question: "d)", attendu: "21" },
+            { question: "a)", attendu: ["foot", "le foot", "football"] },
+            { question: "b)", attendu: ["foot", "le foot", "football"] },
+            { question: "d)", attendu: ["Lina", "celui de Lina"] },
+            { question: "f)", attendu: "21" },
           ],
           figure: grille(["sport", "Sam", "Lina"], [
             ["foot", "24", "9"],
@@ -532,21 +532,21 @@ export const exercicesStatEnquete6e: FicheExercicesData = {
             ["autres", "2", "6"],
           ]),
           correction:
-            "a) Chez Sam, le foot gagne : $24$. Chez Lina aussi, le foot gagne, mais de peu : $9$, contre $8$ pour la natation.\nb) Sam : $24 + 1 + 3 + 2 = 30$. Lina : $9 + 7 + 8 + 6 = 30$. Les deux totaux sont justes.\nc) Celui de Lina. Tous les élèves du collège avaient une chance d'être choisis.\nSam n'a interrogé que des joueurs de foot : ils préfèrent le foot, bien sûr.\nd) $30 - 9 = 21$ élèves.\n⛔ Le piège : croire le sondage de Sam parce que ses calculs sont justes. Ses calculs sont justes, mais il a interrogé les mauvaises personnes.\nRéponse : a) le foot, les deux fois ; c) celui de Lina ; d) $21$ élèves.",
+            "a) Chez Sam, le foot gagne : $24$.\nb) Chez Lina aussi, le foot gagne, mais de peu : $9$, contre $8$ pour la natation.\nc) Sam : $24 + 1 + 3 + 2 = 30$. Lina : $9 + 7 + 8 + 6 = 30$. Les deux totaux sont justes.\nd) Celui de Lina.\ne) Tous les élèves du collège avaient une chance d'être choisis.\nSam n'a interrogé que des joueurs de foot : ils préfèrent le foot, bien sûr.\nf) $30 - 9 = 21$ élèves.\n⛔ Le piège : croire le sondage de Sam parce que ses calculs sont justes. Ses calculs sont justes, mais il a interrogé les mauvaises personnes.\nRéponse : a) le foot ; b) le foot ; d) celui de Lina ; e) elle a tiré au sort dans toutes les classes ; f) $21$ élèves.",
           micros: ["stat_enquete_planifier", "stat_donnee_lire_tableau"],
         },
         {
           titre: "La pesée du pain",
           enonce:
-            "La cantine pèse le pain jeté chaque jour. Lundi : $2{,}5$ kg. Mardi : $1\\,800$ g. Jeudi : $3$ kg. Vendredi : $900$ g. Le mercredi, la cantine est fermée.\na) Écris toutes les masses en grammes.\nb) Construis le tableau des relevés.\nc) Combien de pain jeté dans la semaine ? Donne la réponse en g, puis en kg.\nd) Faut-il écrire « $0$ » pour le mercredi ?",
+            "La cantine pèse le pain jeté chaque jour. Lundi : $2{,}5$ kg. Mardi : $1\\,800$ g. Jeudi : $3$ kg. Vendredi : $900$ g. Le mercredi, la cantine est fermée.\na) Écris toutes les masses en grammes.\nb) Construis le tableau des relevés.\nc) Calcule la masse de pain jeté dans la semaine, en g.\nd) Écris cette masse en kg.\ne) Faut-il écrire « $0$ » pour le mercredi ?",
           reponses: [
             { question: "a)", attendu: "2500 ; 1800 ; 3000 ; 900" },
-            { question: "c) g", attendu: "8200", unite: "g" },
-            { question: "c) kg", attendu: "8,2", unite: "kg" },
-            { question: "d)", attendu: ["non"] },
+            { question: "c)", attendu: "8200", unite: "g" },
+            { question: "d)", attendu: "8,2", unite: "kg" },
+            { question: "e)", attendu: ["non"] },
           ],
           correction:
-            "a) $1$ kg $= 1\\,000$ g.\nLundi : $2{,}5$ kg $= 2\\,500$ g. Jeudi : $3$ kg $= 3\\,000$ g.\nMardi et vendredi sont déjà en grammes : $1\\,800$ g et $900$ g.\nb) Une colonne « jour », une colonne « pain jeté (g) ». Une ligne par jour de cantine.\nc) $2\\,500 + 1\\,800 + 3\\,000 + 900 = 8\\,200$ g.\n$8\\,200$ g $= 8{,}2$ kg.\nd) Non. Le mercredi, on n'a rien mesuré : il n'y a pas de repas.\nÉcrire $0$ ferait croire qu'on a pesé et trouvé $0$ g.\n⛔ Le piège : additionner $2{,}5 + 1\\,800 + 3 + 900$. Je convertis d'abord, puis j'additionne.\nRéponse : c) $8\\,200$ g, soit $8{,}2$ kg ; d) non.",
+            "a) $1$ kg $= 1\\,000$ g.\nLundi : $2{,}5$ kg $= 2\\,500$ g. Jeudi : $3$ kg $= 3\\,000$ g.\nMardi et vendredi sont déjà en grammes : $1\\,800$ g et $900$ g.\nb) Une colonne « jour », une colonne « pain jeté (g) ». Une ligne par jour de cantine.\nc) $2\\,500 + 1\\,800 + 3\\,000 + 900 = 8\\,200$ g.\nd) $8\\,200$ g $= 8{,}2$ kg.\ne) Non. Le mercredi, on n'a rien mesuré : il n'y a pas de repas.\nÉcrire $0$ ferait croire qu'on a pesé et trouvé $0$ g.\n⛔ Le piège : additionner $2{,}5 + 1\\,800 + 3 + 900$. Je convertis d'abord, puis j'additionne.\nRéponse : c) $8\\,200$ g ; d) $8{,}2$ kg ; e) non.",
           schema: grille(["jour", "pain jeté (g)"], [
             ["lundi", "2 500"],
             ["mardi", "1 800"],

@@ -121,18 +121,18 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "La courbe donne la température d'une journée d'été. Sur l'axe horizontal, une unité vaut $2$ heures, en partant de $6$ h du matin ($x = 0$). Sur l'axe vertical, une unité vaut $5$ °C.\na) Quelles grandeurs sont en jeu ? Avec quelles unités ?\nb) Quelle température fait-il à $14$ h ?\nc) À quelles heures fait-il $15$ °C ?",
+            "La courbe donne la température d'une journée d'été. Sur l'axe horizontal, une unité vaut $2$ heures, en partant de $6$ h du matin ($x = 0$). Sur l'axe vertical, une unité vaut $5$ °C.\na) Quelles grandeurs sont en jeu ?\nb) Que vaut une unité sur chaque axe ?\nc) Quelle température fait-il à $14$ h ?\nd) À quelles heures fait-il $15$ °C ?",
           figure: repere([-1, 7, -1, 6], [{ pts: [[0, 1], [1, 1], [2, 2], [3, 3], [4, 4], [5, 3], [6, 2]] }]),
           correction:
-            "a) En abscisse, l'heure (une unité $= 2$ h) ; en ordonnée, la température (une unité $= 5$ °C).\nb) $14$ h, c'est $8$ heures après $6$ h, soit $\\dfrac{8}{2} = 4$ unités. On lit $4$ unités en ordonnée : $4 \\times 5 = 20$ °C.\nc) $15$ °C, c'est $\\dfrac{15}{5} = 3$ unités. La courbe est à $3$ en $x = 3$ et en $x = 5$, soit à $12$ h et à $16$ h.\n⚠️ Lire « $4$ » et répondre « $4$ °C », c'est oublier l'échelle.",
+            "a) En abscisse, l'heure ; en ordonnée, la température.\nb) Une unité vaut $2$ h en abscisse et $5$ °C en ordonnée.\nc) $14$ h, c'est $8$ heures après $6$ h, soit $\\dfrac{8}{2} = 4$ unités. On lit $4$ unités en ordonnée : $4 \\times 5 = 20$ °C.\nd) $15$ °C, c'est $\\dfrac{15}{5} = 3$ unités. La courbe est à $3$ en $x = 3$ et en $x = 5$, soit à $12$ h et à $16$ h.\n⚠️ Lire « $4$ » et répondre « $4$ °C », c'est oublier l'échelle.",
           schema: ecranSeulement(repere([-1, 7, -1, 6], [{ pts: [[0, 1], [1, 1], [2, 2], [3, 3], [4, 4], [5, 3], [6, 2]] }], [
             { x: 3, y: 3, label: "12 h" },
             { x: 4, y: 4, label: "14 h" },
             { x: 5, y: 3, label: "16 h" },
           ], 3)),
           reponses: [
-            { question: "b)", attendu: ["20 °", "20 °C"] },
-            { question: "c)", attendu: "12 h ; 16 h" },
+            { question: "c)", attendu: ["20 °", "20 °C"] },
+            { question: "d)", attendu: "12 h ; 16 h" },
           ],
           micros: ["auto_fct_reperer_graphique", "auto_fct_image_antecedent"],
         },
@@ -198,20 +198,20 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Le profil d'une randonnée",
           enonce:
-            "La courbe donne l'altitude d'un sentier, en centaines de mètres, en fonction de la distance parcourue, en km.\na) Quelle est l'altitude au départ ? au point le plus haut ?\nb) À quelles distances est-on à $1\\,000$ m d'altitude ?\nc) Quel dénivelé faut-il monter du départ au sommet ?",
+            "La courbe donne l'altitude d'un sentier, en centaines de mètres, en fonction de la distance parcourue, en km.\na) Quelle est l'altitude au départ ?\nb) Quelle est l'altitude au point le plus haut ?\nc) À quelles distances est-on à $1\\,000$ m d'altitude ?\nd) Quel dénivelé faut-il monter du départ au sommet ?",
           figure: repere([-1, 11, -1, 14], [{ pts: [[0, 4], [2, 8], [4, 12], [6, 10], [8, 6], [10, 4]] }], [], undefined, true),
           correction:
-            "a) Au départ ($x = 0$), on lit $4$ centaines de mètres : $400$ m. Le point le plus haut est au km $4$ : $12$ centaines, soit $1\\,200$ m.\nb) $1\\,000$ m, c'est $10$ centaines. La courbe passe à $10$ au km $3$ (en montant) et au km $6$ (en descendant).\nc) $1\\,200 - 400 = 800$ m de montée.\n⚠️ Une graduation verticale vaut $100$ m, pas $1$ m : on lit l'unité avant le nombre.\n⭐ C'est le profil dessiné sur les topoguides de randonnée.",
+            "a) Au départ ($x = 0$), on lit $4$ centaines de mètres : $400$ m.\nb) Le point le plus haut est au km $4$ : $12$ centaines, soit $1\\,200$ m.\nc) $1\\,000$ m, c'est $10$ centaines. La courbe passe à $10$ au km $3$ (en montant) et au km $6$ (en descendant).\nd) $1\\,200 - 400 = 800$ m de montée.\n⚠️ Une graduation verticale vaut $100$ m, pas $1$ m : on lit l'unité avant le nombre.\n⭐ C'est le profil dessiné sur les topoguides de randonnée.",
           schema: ecranSeulement(repere([-1, 11, -1, 14], [{ pts: [[0, 4], [2, 8], [4, 12], [6, 10], [8, 6], [10, 4]] }], [
             { x: 3, y: 10, label: "km 3" },
             { x: 6, y: 10, label: "km 6" },
             { x: 4, y: 12, label: "sommet" },
           ], 10, true)),
           reponses: [
-            { question: "a) départ", attendu: "400 m" },
-            { question: "a) sommet", attendu: "1200 m" },
-            { question: "b)", attendu: "3 km ; 6 km" },
-            { question: "c)", attendu: "800 m" },
+            { question: "a)", attendu: "400 m" },
+            { question: "b)", attendu: "1200 m" },
+            { question: "c)", attendu: "3 km ; 6 km" },
+            { question: "d)", attendu: "800 m" },
           ],
           micros: ["auto_fct_reperer_graphique", "auto_fct_image_antecedent"],
         },
@@ -238,27 +238,28 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Le coût de fabrication",
           enonce:
-            "Le coût de fabrication de $x$ centaines de pièces, en milliers d'euros, est $C(x) = x^2 + 2$. Sa courbe est tracée ci-dessous.\na) Le point $A(2 ; 6)$ est-il sur la courbe ? Que signifie-t-il ?\nb) Le point $B(3 ; 10)$ est-il sur la courbe ? Le dessin suffit-il pour répondre ?",
+            "Le coût de fabrication de $x$ centaines de pièces, en milliers d'euros, est $C(x) = x^2 + 2$. Sa courbe est tracée ci-dessous.\na) Le point $A(2 ; 6)$ est-il sur la courbe ?\nb) Que signifie le point $A$ pour la fabrication ?\nc) Le point $B(3 ; 10)$ est-il sur la courbe ?\nd) Le dessin suffit-il pour savoir si $B$ est sur la courbe ?",
           figure: repere([-1, 4, -1, 13], [{ q: [1, 0, 2] }], [], undefined, true),
           correction:
-            "a) $C(2) = 2^2 + 2 = 6$ : $A$ est sur la courbe. Fabriquer $200$ pièces coûte $6\\,000$ €.\nb) $C(3) = 3^2 + 2 = 11$, et non $10$ : $B$ n'est pas sur la courbe.\nSur le dessin, $B$ serait juste sous la courbe : l'œil hésite, le calcul tranche.\n⚠️ Un point « presque sur » la courbe n'est pas sur la courbe.",
+            "a) $C(2) = 2^2 + 2 = 6$ : $A$ est sur la courbe.\nb) Fabriquer $200$ pièces coûte $6\\,000$ €.\nc) $C(3) = 3^2 + 2 = 11$, et non $10$ : $B$ n'est pas sur la courbe.\nd) Non : sur le dessin, $B$ serait juste sous la courbe : l'œil hésite, le calcul tranche.\n⚠️ Un point « presque sur » la courbe n'est pas sur la courbe.",
           schema: ecranSeulement(repere([-1, 4, -1, 13], [{ q: [1, 0, 2] }], [
             { x: 2, y: 6, label: "A" },
             { x: 3, y: 11, label: "C(3)" },
           ], undefined, true)),
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           micros: ["auto_fct_appartenance_courbe"],
         },
         {
           titre: "Le climat d'une ville",
           enonce:
-            "La courbe donne la température moyenne de chaque mois dans une ville de France (chiffres d'un modèle). En abscisse, le mois ($1$ pour janvier) ; en ordonnée, une unité vaut $2$ °C.\na) Quelle est la température moyenne en avril ?\nb) Quels mois ont une moyenne de $14$ °C ?\nc) Quel est le mois le plus chaud ? À quelle température ?",
+            "La courbe donne la température moyenne de chaque mois dans une ville de France (chiffres d'un modèle). En abscisse, le mois ($1$ pour janvier) ; en ordonnée, une unité vaut $2$ °C.\na) Quelle est la température moyenne en avril ?\nb) Quels mois ont une moyenne de $14$ °C ?\nc) Quel est le mois le plus chaud ?\nd) Quelle est la température moyenne de ce mois le plus chaud ?",
           figure: repere([-1, 13, -1, 14], [{ pts: [[1, 2], [2, 3], [3, 5], [4, 7], [5, 9], [6, 11], [7, 12], [8, 11], [9, 9], [10, 7], [11, 4], [12, 2]] }], [], undefined, true),
           correction:
-            "a) Avril, c'est $x = 4$ : on lit $7$ unités, soit $7 \\times 2 = 14$ °C.\nb) $14$ °C, ce sont $7$ unités : la courbe est à $7$ en $x = 4$ et en $x = 10$, en avril et en octobre.\nc) Le point le plus haut est en $x = 7$ : juillet, $12 \\times 2 = 24$ °C.\n⚠️ L'axe vertical compte des unités de $2$ °C : répondre « $7$ °C » serait deux fois trop froid.\n⭐ Deux mois pour une même température : un antécédent n'est pas toujours unique.",
+            "a) Avril, c'est $x = 4$ : on lit $7$ unités, soit $7 \\times 2 = 14$ °C.\nb) $14$ °C, ce sont $7$ unités : la courbe est à $7$ en $x = 4$ et en $x = 10$, en avril et en octobre.\nc) Le point le plus haut est en $x = 7$ : juillet.\nd) On lit $12$ unités : $12 \\times 2 = 24$ °C.\n⚠️ L'axe vertical compte des unités de $2$ °C : répondre « $7$ °C » serait deux fois trop froid.\n⭐ Deux mois pour une même température : un antécédent n'est pas toujours unique.",
           schema: ecranSeulement(repere([-1, 13, -1, 14], [{ pts: [[1, 2], [2, 3], [3, 5], [4, 7], [5, 9], [6, 11], [7, 12], [8, 11], [9, 9], [10, 7], [11, 4], [12, 2]] }], [
             { x: 4, y: 7, label: "avril" },
             { x: 10, y: 7, label: "octobre" },
@@ -267,18 +268,18 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: ["14 °", "14 °C"] },
             { question: "b)", attendu: ["avril ; octobre"] },
-            { question: "c) mois", attendu: ["juillet"] },
-            { question: "c) température", attendu: ["24 °", "24 °C"] },
+            { question: "c)", attendu: ["juillet"] },
+            { question: "d)", attendu: ["24 °", "24 °C"] },
           ],
           micros: ["auto_fct_image_antecedent", "auto_fct_reperer_graphique"],
         },
         {
           titre: "Un barrage pendant la sécheresse",
           enonce:
-            "Pendant une sécheresse, le volume d'eau d'un barrage, en millions de m³, est $V(t) = -0{,}5t^2 + 12$, où $t$ est le nombre de semaines (chiffres d'un modèle). Sa courbe est tracée ci-dessous.\na) Quel est le volume au départ ?\nb) L'alerte est déclenchée sous $10$ millions de m³. Après quelle semaine ?\nc) La crise est déclarée sous $4$ millions. Lire la semaine sur le graphique, puis vérifier par le calcul.",
+            "Pendant une sécheresse, le volume d'eau d'un barrage, en millions de m³, est $V(t) = -0{,}5t^2 + 12$, où $t$ est le nombre de semaines (chiffres d'un modèle). Sa courbe est tracée ci-dessous.\na) Quel est le volume au départ ?\nb) L'alerte est déclenchée sous $10$ millions de m³. Après quelle semaine ?\nc) La crise est déclarée sous $4$ millions. Lire la semaine sur le graphique.\nd) Vérifier cette semaine par le calcul.",
           figure: repere([-1, 5, -1, 13], [{ q: [-0.5, 0, 12] }], [], undefined, true),
           correction:
-            "a) $V(0) = 12$ : $12$ millions de m³.\nb) La courbe est à la hauteur $10$ en $t = 2$ : le volume passe sous $10$ millions après la semaine $2$.\nc) La courbe atteint $4$ en $t = 4$. Calcul : $-0{,}5 \\times 4^2 + 12 = -8 + 12 = 4$. ✔️\n⚠️ Le volume BAISSE : passer sous le seuil, c'est ici aller à DROITE de l'intersection.\n⭐ La baisse s'accélère : $2$ millions perdus les deux premières semaines, $6$ les deux suivantes.",
+            "a) $V(0) = 12$ : $12$ millions de m³.\nb) La courbe est à la hauteur $10$ en $t = 2$ : le volume passe sous $10$ millions après la semaine $2$.\nc) La courbe atteint $4$ en $t = 4$.\nd) Calcul : $-0{,}5 \\times 4^2 + 12 = -8 + 12 = 4$. ✔️\n⚠️ Le volume BAISSE : passer sous le seuil, c'est ici aller à DROITE de l'intersection.\n⭐ La baisse s'accélère : $2$ millions perdus les deux premières semaines, $6$ les deux suivantes.",
           schema: ecranSeulement(repere([-1, 5, -1, 13], [{ q: [-0.5, 0, 12] }], [
             { x: 2, y: 10, label: "alerte" },
             { x: 4, y: 4, label: "crise" },
@@ -311,19 +312,19 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Le trébuchet",
           enonce:
-            "Au Moyen Âge, les assiégeants lançaient des pierres avec des trébuchets. Dans ce modèle, la hauteur de la pierre, en dizaines de mètres, est $h(x) = -x^2 + 6x$, où $x$ est la distance parcourue, en dizaines de mètres.\na) Le point $R(4 ; 8)$ est-il sur la trajectoire ? Et le point $(2 ; 7)$ ?\nb) Un rempart de $60$ m de haut se dresse à $40$ m du trébuchet. La pierre passe-t-elle au-dessus ?\nc) À quelle distance la pierre retombe-t-elle au sol ?",
+            "Au Moyen Âge, les assiégeants lançaient des pierres avec des trébuchets. Dans ce modèle, la hauteur de la pierre, en dizaines de mètres, est $h(x) = -x^2 + 6x$, où $x$ est la distance parcourue, en dizaines de mètres.\na) Le point $R(4 ; 8)$ est-il sur la trajectoire ?\nb) Le point $(2 ; 7)$ est-il sur la trajectoire ?\nc) Un rempart de $60$ m de haut se dresse à $40$ m du trébuchet. La pierre passe-t-elle au-dessus ?\nd) À quelle distance la pierre retombe-t-elle au sol ?",
           figure: repere([-1, 7, -2, 11], [{ q: [-1, 6, 0] }], [], undefined, true),
           correction:
-            "a) $h(4) = -4^2 + 6 \\times 4 = -16 + 24 = 8$ : oui, $R$ est sur la trajectoire.\n$h(2) = -2^2 + 6 \\times 2 = -4 + 12 = 8$, et non $7$ : le point $(2 ; 7)$ n'y est pas.\nb) $40$ m, c'est $x = 4$ : la pierre est à $8$ dizaines, soit $80$ m de haut. Le rempart mesure $60$ m : elle passe au-dessus, avec $20$ m de marge.\nc) Au sol, $h(x) = 0$ : $-x^2 + 6x = x(6 - x) = 0$, donc $x = 0$ (le départ) ou $x = 6$. Elle retombe à $60$ m.\n⚠️ $-4^2 = -16$ : le carré porte sur $4$, puis on prend l'opposé.",
+            "a) $h(4) = -4^2 + 6 \\times 4 = -16 + 24 = 8$ : oui, $R$ est sur la trajectoire.\nb) $h(2) = -2^2 + 6 \\times 2 = -4 + 12 = 8$, et non $7$ : le point $(2 ; 7)$ n'y est pas.\nc) $40$ m, c'est $x = 4$ : la pierre est à $8$ dizaines, soit $80$ m de haut. Le rempart mesure $60$ m : elle passe au-dessus, avec $20$ m de marge.\nd) Au sol, $h(x) = 0$ : $-x^2 + 6x = x(6 - x) = 0$, donc $x = 0$ (le départ) ou $x = 6$. Elle retombe à $60$ m.\n⚠️ $-4^2 = -16$ : le carré porte sur $4$, puis on prend l'opposé.",
           schema: ecranSeulement(repere([-1, 7, -2, 11], [{ q: [-1, 6, 0] }], [
             { x: 4, y: 8, label: "R" },
             { x: 6, y: 0, label: "sol" },
           ], 6, true)),
           reponses: [
-            { question: "a) R", attendu: ["oui", "vrai"] },
-            { question: "a) (2 ; 7)", attendu: ["non", "faux"] },
-            { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c)", attendu: "60 m" },
+            { question: "a)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "60 m" },
           ],
           micros: ["auto_fct_appartenance_courbe", "auto_fct_image_antecedent"],
         },
@@ -363,10 +364,10 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Un village pendant l'exode rural",
           enonce:
-            "Dans ce modèle, la population d'un village de montagne, en centaines d'habitants, est $P(t) = 0{,}5t^2 - 4t + 10$, où $t$ est le nombre de décennies depuis 1920.\na) Que représentent les axes ? Combien d'habitants en 1920 ?\nb) Combien d'habitants en 1940 ? Lire, puis calculer.\nc) En quelle année la population est-elle la plus basse ? Combien d'habitants ?\nd) En quelles années le village comptait-il $400$ habitants ?\ne) Le point $(8 ; 10)$ est-il sur la courbe ? Qu'en conclure ?",
+            "Dans ce modèle, la population d'un village de montagne, en centaines d'habitants, est $P(t) = 0{,}5t^2 - 4t + 10$, où $t$ est le nombre de décennies depuis 1920.\na) Que représentent les axes ?\nb) Combien d'habitants le village compte-t-il en 1920 ?\nc) Combien d'habitants en 1940 ? Lire, puis calculer.\nd) En quelle année la population est-elle la plus basse ?\ne) Combien d'habitants le village compte-t-il cette année-là ?\nf) En quelles années le village comptait-il $400$ habitants ?\ng) Le point $(8 ; 10)$ est-il sur la courbe ?\nh) Qu'en conclure pour le village ?",
           figure: repere([-1, 9, -1, 12], [{ q: [0.5, -4, 10] }], [], undefined, true),
           correction:
-            "a) En abscisse, le temps en décennies depuis 1920 ; en ordonnée, la population en centaines. $P(0) = 10$ : $1\\,000$ habitants en 1920.\nb) 1940, c'est $t = 2$ : on lit $4$, soit $400$ habitants. Calcul : $0{,}5 \\times 2^2 - 4 \\times 2 + 10 = 2 - 8 + 10 = 4$. ✔️\nc) Le point le plus bas est $(4 ; 2)$ : en 1960, $200$ habitants.\nd) $400$ habitants, c'est $4$ : la courbe y passe en $t = 2$ et en $t = 6$, soit en 1940 et en 1980.\ne) $0{,}5 \\times 8^2 - 4 \\times 8 + 10 = 32 - 32 + 10 = 10$ : oui. En 2000, le village retrouve ses $1\\,000$ habitants.\n⭐ Le modèle raconte un exode rural, puis un retour à la campagne.\n⚠️ Un modèle n'est pas l'histoire exacte d'un village réel : c'est une courbe simple qui en donne l'allure.",
+            "a) En abscisse, le temps en décennies depuis 1920 ; en ordonnée, la population en centaines.\nb) $P(0) = 10$ : $1\\,000$ habitants en 1920.\nc) 1940, c'est $t = 2$ : on lit $4$, soit $400$ habitants. Calcul : $0{,}5 \\times 2^2 - 4 \\times 2 + 10 = 2 - 8 + 10 = 4$. ✔️\nd) Le point le plus bas est $(4 ; 2)$ : en 1960.\ne) Le village compte alors $200$ habitants.\nf) $400$ habitants, c'est $4$ : la courbe y passe en $t = 2$ et en $t = 6$, soit en 1940 et en 1980.\ng) $0{,}5 \\times 8^2 - 4 \\times 8 + 10 = 32 - 32 + 10 = 10$ : oui.\nh) En 2000, le village retrouve ses $1\\,000$ habitants.\n⭐ Le modèle raconte un exode rural, puis un retour à la campagne.\n⚠️ Un modèle n'est pas l'histoire exacte d'un village réel : c'est une courbe simple qui en donne l'allure.",
           schema: repere([-1, 9, -1, 12], [{ q: [0.5, -4, 10] }], [
             { x: 2, y: 4, label: "1940" },
             { x: 6, y: 4, label: "1980" },
@@ -374,12 +375,12 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
             { x: 8, y: 10, label: "2000" },
           ], 4, true),
           reponses: [
-            { question: "a)", attendu: "1000" },
-            { question: "b)", attendu: "400" },
-            { question: "c) année", attendu: "1960" },
-            { question: "c) habitants", attendu: "200" },
-            { question: "d)", attendu: "1940 ; 1980" },
-            { question: "e)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: "1000" },
+            { question: "c)", attendu: "400" },
+            { question: "d)", attendu: "1960" },
+            { question: "e)", attendu: "200" },
+            { question: "f)", attendu: "1940 ; 1980" },
+            { question: "g)", attendu: ["oui", "vrai"] },
           ],
           micros: ["auto_fct_reperer_graphique", "auto_fct_image_antecedent", "auto_fct_appartenance_courbe"],
         },
@@ -405,10 +406,10 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Le débit d'un fleuve",
           enonce:
-            "La courbe donne le débit moyen d'un fleuve de plaine, mois par mois, en centaines de m³ par seconde (chiffres d'un modèle ; $x = 1$ pour janvier).\na) Quel est le débit en mai ?\nb) Quels mois le débit vaut-il $600$ m³/s ?\nc) Quel est le mois des basses eaux, l'étiage ? Avec quel débit ?\nd) Sous $200$ m³/s, les péniches ne peuvent plus naviguer. Pendant quels mois le débit est-il de $200$ m³/s ou moins ?",
+            "La courbe donne le débit moyen d'un fleuve de plaine, mois par mois, en centaines de m³ par seconde (chiffres d'un modèle ; $x = 1$ pour janvier).\na) Quel est le débit en mai ?\nb) Quels mois le débit vaut-il $600$ m³/s ?\nc) Quel est le mois des basses eaux, l'étiage ?\nd) Quel est le débit du fleuve à l'étiage ?\ne) Sous $200$ m³/s, les péniches ne peuvent plus naviguer. Pendant quels mois le débit est-il de $200$ m³/s ou moins ?",
           figure: repere([-1, 13, -1, 12], [{ pts: [[1, 9], [2, 10], [3, 8], [4, 6], [5, 4], [6, 3], [7, 2], [8, 1], [9, 2], [10, 4], [11, 6], [12, 8]] }], [], undefined, true),
           correction:
-            "a) Mai, c'est $x = 5$ : $4$ centaines, soit $400$ m³/s.\nb) $600$ m³/s, c'est $6$ : la courbe y passe en $x = 4$ et en $x = 11$, en avril et en novembre.\nc) Le point le plus bas est en $x = 8$ : en août, $100$ m³/s.\nd) La courbe est à $2$ en juillet ($x = 7$) et en septembre ($x = 9$), et en dessous entre les deux : de juillet à septembre.\n⭐ Hautes eaux en hiver, basses eaux en été : c'est l'allure d'un fleuve alimenté surtout par la pluie, en climat océanique.\n⚠️ En abscisse, des mois : on répond « avril et novembre », pas « $4$ et $11$ ».",
+            "a) Mai, c'est $x = 5$ : $4$ centaines, soit $400$ m³/s.\nb) $600$ m³/s, c'est $6$ : la courbe y passe en $x = 4$ et en $x = 11$, en avril et en novembre.\nc) Le point le plus bas est en $x = 8$ : en août.\nd) On lit $1$ centaine, soit $100$ m³/s.\ne) La courbe est à $2$ en juillet ($x = 7$) et en septembre ($x = 9$), et en dessous entre les deux : de juillet à septembre.\n⭐ Hautes eaux en hiver, basses eaux en été : c'est l'allure d'un fleuve alimenté surtout par la pluie, en climat océanique.\n⚠️ En abscisse, des mois : on répond « avril et novembre », pas « $4$ et $11$ ».",
           schema: ecranSeulement(repere([-1, 13, -1, 12], [{ pts: [[1, 9], [2, 10], [3, 8], [4, 6], [5, 4], [6, 3], [7, 2], [8, 1], [9, 2], [10, 4], [11, 6], [12, 8]] }], [
             { x: 4, y: 6, label: "avril" },
             { x: 11, y: 6, label: "novembre" },
@@ -417,18 +418,18 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: ["400", "400 m³/s", "400 m3/s"] },
             { question: "b)", attendu: ["avril ; novembre"] },
-            { question: "c) mois", attendu: ["août", "aout"] },
-            { question: "c) débit", attendu: ["100", "100 m³/s", "100 m3/s"] },
-            { question: "d)", attendu: ["de juillet à septembre", "juillet à septembre", "juillet ; août ; septembre"] },
+            { question: "c)", attendu: ["août", "aout"] },
+            { question: "d)", attendu: ["100", "100 m³/s", "100 m3/s"] },
+            { question: "e)", attendu: ["de juillet à septembre", "juillet à septembre", "juillet ; août ; septembre"] },
           ],
           micros: ["auto_fct_reperer_graphique", "auto_fct_image_antecedent", "auto_fct_estimer_seuil"],
         },
         {
           titre: "La location de vélos",
           enonce:
-            "Un loueur de vélos fait payer $P(h) = 2h + 3$ euros pour $h$ heures de location.\na) Combien coûtent $2$ heures ?\nb) Le point $(4 ; 11)$ est-il sur la droite qui représente $P$ ? Et le point $(3 ; 8)$ ?\nc) Que représentent les nombres $3$ et $2$ de la formule ?\nd) Avec $10$ €, combien de temps peut-on louer ?",
+            "Un loueur de vélos fait payer $P(h) = 2h + 3$ euros pour $h$ heures de location.\na) Combien coûtent $2$ heures ?\nb) Le point $(4 ; 11)$ est-il sur la droite qui représente $P$ ?\nc) Le point $(3 ; 8)$ est-il sur la droite qui représente $P$ ?\nd) Que représentent les nombres $3$ et $2$ de la formule ?\ne) Avec $10$ €, combien de temps peut-on louer ?",
           correction:
-            "a) $P(2) = 2 \\times 2 + 3 = 7$ €.\nb) $P(4) = 2 \\times 4 + 3 = 11$ : le point $(4 ; 11)$ est sur la droite. $P(3) = 2 \\times 3 + 3 = 9$, et non $8$ : le point $(3 ; 8)$ n'y est pas.\nc) $3$ € sont payés même pour $0$ heure : c'est le prix fixe. Puis $2$ € s'ajoutent pour chaque heure.\nd) On cherche $h$ tel que $2h + 3 = 10$ : $2h = 7$, donc $h = 3{,}5$. On peut louer $3$ h $30$ min.\n⚠️ $3{,}5$ h, c'est $3$ h $30$ min, pas $3$ h $50$ : une heure compte $60$ minutes.",
+            "a) $P(2) = 2 \\times 2 + 3 = 7$ €.\nb) $P(4) = 2 \\times 4 + 3 = 11$ : le point $(4 ; 11)$ est sur la droite.\nc) $P(3) = 2 \\times 3 + 3 = 9$, et non $8$ : le point $(3 ; 8)$ n'y est pas.\nd) $3$ € sont payés même pour $0$ heure : c'est le prix fixe. Puis $2$ € s'ajoutent pour chaque heure.\ne) On cherche $h$ tel que $2h + 3 = 10$ : $2h = 7$, donc $h = 3{,}5$. On peut louer $3$ h $30$ min.\n⚠️ $3{,}5$ h, c'est $3$ h $30$ min, pas $3$ h $50$ : une heure compte $60$ minutes.",
           schema: repere([-1, 6, -1, 14], [{ q: [0, 2, 3] }], [
             { x: 2, y: 7, label: "2 h" },
             { x: 3.5, y: 10, label: "10 €" },
@@ -436,9 +437,9 @@ export const exercicesAutoLectureGraphiquePremiere: FicheExercicesData = {
           ], 10, true),
           reponses: [
             { question: "a)", attendu: "7 €" },
-            { question: "b) (4 ; 11)", attendu: ["oui", "vrai"] },
-            { question: "b) (3 ; 8)", attendu: ["non", "faux"] },
-            { question: "d)", attendu: ["3,5 h", "3 h 30 min", "3 h 30"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["3,5 h", "3 h 30 min", "3 h 30"] },
           ],
           micros: ["auto_fct_image_antecedent", "auto_fct_appartenance_courbe", "auto_fct_reperer_graphique", "auto_fct_estimer_seuil"],
         },

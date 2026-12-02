@@ -312,17 +312,17 @@ export const exercicesInfoFiltreDonneesPremiere: FicheExercicesData = {
         {
           titre: "À vélo ou en bus",
           enonce:
-            "Dans une classe de $30$ élèves, on demande qui vient au lycée à vélo, et qui a un abonnement de bus. Le diagramme donne les effectifs de chaque zone.\na) Combien viennent à vélo ? Combien ont un abonnement de bus ?\nb) Combien font les deux ?\nc) Combien viennent à vélo OU ont un abonnement ?\nd) Combien n'utilisent NI le vélo NI le bus ?\ne) Combien ne viennent PAS à vélo ?",
+            "Dans une classe de $30$ élèves, on demande qui vient au lycée à vélo, et qui a un abonnement de bus. Le diagramme donne les effectifs de chaque zone.\na) Combien viennent à vélo ?\nb) Combien ont un abonnement de bus ?\nc) Combien font les deux ?\nd) Combien viennent à vélo OU ont un abonnement ?\ne) Combien n'utilisent NI le vélo NI le bus ?\nf) Combien ne viennent PAS à vélo ?",
           figure: venn({ aSeul: ["9"], commun: ["3"], bSeul: ["5"], dehors: ["13"] }, { a: "vélo", b: "bus", e: "30 élèves" }),
           correction:
-            "a) Le cercle « vélo » entier : $9 + 3 = 12$ élèves. Le cercle « bus » entier : $3 + 5 = 8$ élèves.\nb) La zone commune : $3$ élèves.\nc) Tout ce qui est dans au moins un cercle : $9 + 3 + 5 = 17$ élèves. Par la formule : $12 + 8 - 3 = 17$.\nd) Ceux qui sont hors des deux cercles : $13$ élèves. Vérification : $30 - 17 = 13$.\ne) Tous sauf le cercle « vélo » : $30 - 12 = 18$ élèves, soit $5 + 13$.\n⚠️ « $9$ » n'est pas le nombre de cyclistes : c'est le nombre de cyclistes SANS abonnement. Le cercle entier compte aussi les $3$ du milieu.",
+            "a) Le cercle « vélo » entier : $9 + 3 = 12$ élèves.\nb) Le cercle « bus » entier : $3 + 5 = 8$ élèves.\nc) La zone commune : $3$ élèves.\nd) Tout ce qui est dans au moins un cercle : $9 + 3 + 5 = 17$ élèves. Par la formule : $12 + 8 - 3 = 17$.\ne) Ceux qui sont hors des deux cercles : $13$ élèves. Vérification : $30 - 17 = 13$.\nf) Tous sauf le cercle « vélo » : $30 - 12 = 18$ élèves, soit $5 + 13$.\n⚠️ « $9$ » n'est pas le nombre de cyclistes : c'est le nombre de cyclistes SANS abonnement. Le cercle entier compte aussi les $3$ du milieu.",
           reponses: [
-            { question: "a) vélo", attendu: "12" },
-            { question: "a) bus", attendu: "8" },
-            { question: "b)", attendu: "3" },
-            { question: "c)", attendu: "17" },
-            { question: "d)", attendu: "13" },
-            { question: "e)", attendu: "18" },
+            { question: "a)", attendu: "12" },
+            { question: "b)", attendu: "8" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "17" },
+            { question: "e)", attendu: "13" },
+            { question: "f)", attendu: "18" },
           ],
           micros: ["info_filtre_et", "info_filtre_ou", "info_filtre_non", "info_filtre_effectif"],
         },
@@ -343,10 +343,10 @@ export const exercicesInfoFiltreDonneesPremiere: FicheExercicesData = {
         {
           titre: "Télétravail et trajets",
           enonce:
-            "Une entreprise de $200$ salariés croise deux informations : la distance domicile-travail, et le télétravail.\na) Combien de salariés habitent à plus de $30$ km ET viennent tous les jours sur site ?\nb) Combien télétravaillent OU habitent à plus de $30$ km ?\nc) Combien ne télétravaillent PAS ?\nd) Combien ne télétravaillent pas ET habitent à $30$ km ou moins ? Vérifier avec b).",
+            "Une entreprise de $200$ salariés croise deux informations : la distance domicile-travail, et le télétravail.\na) Combien de salariés habitent à plus de $30$ km ET viennent tous les jours sur site ?\nb) Combien télétravaillent OU habitent à plus de $30$ km ?\nc) Combien ne télétravaillent PAS ?\nd) Combien ne télétravaillent pas ET habitent à $30$ km ou moins ?\ne) Vérifier ce résultat avec la réponse au b).",
           figure: tableauProba(["", "Télétravail", "Sur site", "Total"], [["Plus de 30 km", "45", "15", "60"], ["30 km ou moins", "35", "105", "140"], ["Total", "80", "120", "200"]]),
           correction:
-            "a) Une case : ligne « Plus de $30$ km », colonne « Sur site » : $15$ salariés. Ce sont eux qui font chaque jour le plus long trajet.\nb) $80 + 60 - 45 = 95$ salariés.\nc) $200 - 80 = 120$ salariés : c'est le total de la colonne « Sur site ».\nd) Une case : $105$ salariés.\nC'est « ni télétravail ni plus de $30$ km », le contraire de b) : $200 - 95 = 105$.\n⭐ Pour réduire les trajets en voiture, et donc le CO₂, l'entreprise regardera d'abord la case a).",
+            "a) Une case : ligne « Plus de $30$ km », colonne « Sur site » : $15$ salariés. Ce sont eux qui font chaque jour le plus long trajet.\nb) $80 + 60 - 45 = 95$ salariés.\nc) $200 - 80 = 120$ salariés : c'est le total de la colonne « Sur site ».\nd) Une case : $105$ salariés.\ne) C'est « ni télétravail ni plus de $30$ km », le contraire de b) : $200 - 95 = 105$.\n⭐ Pour réduire les trajets en voiture, et donc le CO₂, l'entreprise regardera d'abord la case a).",
           schema: ecranSeulement(tableauProba(["", "Télétravail", "Sur site", "Total"], [["Plus de 30 km", "45", "15", "60"], ["30 km ou moins", "35", "105", "140"], ["Total", "80", "120", "200"]], [[0, 1], [0, 2], [1, 1]])),
           reponses: [
             { question: "a)", attendu: "15" },
@@ -374,7 +374,7 @@ export const exercicesInfoFiltreDonneesPremiere: FicheExercicesData = {
         {
           titre: "L'épicerie",
           enonce:
-            "Voici le fichier des fruits et légumes d'une épicerie.\na) Combien de produits coûtent entre $2$ et $4$ € le kilo, bornes comprises ?\nb) Lesquels viennent de France ET sont bio ?\nc) Combien ne viennent PAS de France ?\nd) Combien sont bio OU coûtent moins de $2$ € le kilo ? Que remarque-t-on ?",
+            "Voici le fichier des fruits et légumes d'une épicerie.\na) Combien de produits coûtent entre $2$ et $4$ € le kilo, bornes comprises ?\nb) Lesquels viennent de France ET sont bio ?\nc) Combien ne viennent PAS de France ?\nd) Combien sont bio OU coûtent moins de $2$ € le kilo ?\ne) Que remarque-t-on sur les produits trouvés au d) ?",
           figure: feuille([
             ["Produit", "Prix (€/kg)", "France", "Bio"],
             ["Pommes", 2.5, "oui", "oui"],
@@ -387,7 +387,7 @@ export const exercicesInfoFiltreDonneesPremiere: FicheExercicesData = {
             ["Poireaux", 2, "oui", "non"],
           ]),
           correction:
-            "a) « Entre $2$ et $4$ » est un ET sur la même colonne : prix $\\geqslant 2$ ET prix $\\leqslant 4$.\nOn garde Pommes ($2{,}5$), Tomates ($3{,}2$), Kiwis ($4$), Poireaux ($2$) : $4$ produits.\nb) Pommes et Carottes.\nc) Bananes, Avocats, Mangues : $3$ produits.\nd) Bio : Pommes, Bananes, Carottes, Mangues. Moins de $2$ € : Bananes, Carottes, qui sont DÉJÀ bio.\nLe filtre renvoie $4 + 2 - 2 = 4$ produits : exactement les produits bio.\n⭐ Quand un groupe est inclus dans l'autre, le OU ne rajoute personne.\n⚠️ Bornes comprises : les Poireaux ($2$ €) et les Kiwis ($4$ €) sont gardés.",
+            "a) « Entre $2$ et $4$ » est un ET sur la même colonne : prix $\\geqslant 2$ ET prix $\\leqslant 4$.\nOn garde Pommes ($2{,}5$), Tomates ($3{,}2$), Kiwis ($4$), Poireaux ($2$) : $4$ produits.\nb) Pommes et Carottes.\nc) Bananes, Avocats, Mangues : $3$ produits.\nd) Bio : Pommes, Bananes, Carottes, Mangues. Moins de $2$ € : Bananes, Carottes, qui sont DÉJÀ bio.\nLe filtre renvoie $4 + 2 - 2 = 4$ produits.\ne) Ce sont exactement les produits bio.\n⭐ Quand un groupe est inclus dans l'autre, le OU ne rajoute personne.\n⚠️ Bornes comprises : les Poireaux ($2$ €) et les Kiwis ($4$ €) sont gardés.",
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: "Pommes ; Carottes" },
@@ -479,7 +479,7 @@ export const exercicesInfoFiltreDonneesPremiere: FicheExercicesData = {
         {
           titre: "Les offres d'emploi",
           enonce:
-            "Une agence publie huit offres d'emploi (salaires mensuels d'un modèle).\na) Combien d'offres sont en CDI ET à au moins $2\\,000$ € ?\nb) Combien sont en CDI OU permettent le télétravail ?\nc) Combien ne sont NI en CDI NI en télétravail ? Lesquelles ?\nd) Quel est le salaire moyen des offres en CDI ?",
+            "Une agence publie huit offres d'emploi (salaires mensuels d'un modèle).\na) Combien d'offres sont en CDI ET à au moins $2\\,000$ € ?\nb) Combien sont en CDI OU permettent le télétravail ?\nc) Combien ne sont NI en CDI NI en télétravail ?\nd) Quelles sont ces offres ?\ne) Quel est le salaire moyen des offres en CDI ?",
           figure: feuille([
             ["Poste", "Salaire (€)", "CDI", "Télétravail"],
             ["Comptable", 2300, "oui", "oui"],
@@ -492,13 +492,13 @@ export const exercicesInfoFiltreDonneesPremiere: FicheExercicesData = {
             ["Assistant", 2000, "non", "oui"],
           ]),
           correction:
-            "a) Les CDI : Comptable, Technicien, Infirmier, Développeur. Tous gagnent au moins $2\\,000$ € : $4$ offres.\nb) CDI : $4$ offres. Télétravail : Comptable, Graphiste, Développeur, Assistant, $4$ offres. Les deux : Comptable, Développeur.\n$4 + 4 - 2 = 6$ offres.\nc) $8 - 6 = 2$ offres : Vendeur et Serveur.\nd) On filtre les CDI, puis on fait la moyenne de leurs salaires : $\\dfrac{2\\,300 + 2\\,100 + 2\\,400 + 2\\,800}{4} = \\dfrac{9\\,600}{4} = 2\\,400$ €.\n⚠️ L'Assistant gagne exactement $2\\,000$ € mais n'est pas en CDI : il ne passe pas le filtre a).\n⭐ Dans un tableur, on filtre d'abord, on calcule ensuite : la moyenne ne porte que sur les lignes gardées.",
+            "a) Les CDI : Comptable, Technicien, Infirmier, Développeur. Tous gagnent au moins $2\\,000$ € : $4$ offres.\nb) CDI : $4$ offres. Télétravail : Comptable, Graphiste, Développeur, Assistant, $4$ offres. Les deux : Comptable, Développeur.\n$4 + 4 - 2 = 6$ offres.\nc) $8 - 6 = 2$ offres.\nd) Vendeur et Serveur.\ne) On filtre les CDI, puis on fait la moyenne de leurs salaires : $\\dfrac{2\\,300 + 2\\,100 + 2\\,400 + 2\\,800}{4} = \\dfrac{9\\,600}{4} = 2\\,400$ €.\n⚠️ L'Assistant gagne exactement $2\\,000$ € mais n'est pas en CDI : il ne passe pas le filtre a).\n⭐ Dans un tableur, on filtre d'abord, on calcule ensuite : la moyenne ne porte que sur les lignes gardées.",
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: "6" },
-            { question: "c) combien", attendu: "2" },
-            { question: "c) lesquelles", attendu: "Vendeur ; Serveur" },
-            { question: "d)", attendu: "2 400 €" },
+            { question: "c)", attendu: "2" },
+            { question: "d)", attendu: "Vendeur ; Serveur" },
+            { question: "e)", attendu: "2 400 €" },
           ],
           micros: ["info_filtre_et", "info_filtre_ou", "info_filtre_non"],
         },

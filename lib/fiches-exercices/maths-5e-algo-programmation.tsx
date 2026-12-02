@@ -347,14 +347,14 @@ export const exercicesAlgoProgrammation5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une cycliste roule à $15$ km/h : elle met $4$ minutes pour faire $1$ km (vitesse choisie pour l'exercice). Ce programme calcule la durée d'un trajet, quand on tape la distance en km.\na) Quelle est l'entrée du programme ? Quelle est sa sortie ?\nb) On répond $12$. Que dit le lutin ?\nc) Le lutin a dit $30$. Quelle distance avait-on tapée ?",
+            "Une cycliste roule à $15$ km/h : elle met $4$ minutes pour faire $1$ km (vitesse choisie pour l'exercice). Ce programme calcule la durée d'un trajet, quand on tape la distance en km.\na) Quelle est l'entrée du programme ?\nb) Quelle est sa sortie ?\nc) On répond $12$. Que dit le lutin ?\nd) Le lutin a dit $30$. Quelle distance avait-on tapée ?",
           reponses: [
-            { question: "b)", attendu: "48" },
-            { question: "c)", attendu: "7,5", unite: "km" },
+            { question: "c)", attendu: "48" },
+            { question: "d)", attendu: "7,5", unite: "km" },
           ],
           figure: scratch(["quand drapeau vert cliqué", "demander 'Distance ?'", "mettre km à réponse", "mettre minutes à km * 4", "dire minutes"]),
           correction:
-            "a) L'entrée, c'est ce que le programme REÇOIT : la distance tapée au clavier, en km. Elle arrive dans « réponse » grâce au bloc « demander ».\nLa sortie, c'est ce qu'il MONTRE : le nombre que dit le lutin, la durée du trajet en minutes.\nb) km vaut $12$, puis minutes vaut $12 \\times 4 = 48$. Le lutin dit $48$ : $48$ minutes de vélo.\nc) Je remonte le programme : le lutin dit $4$ fois la distance. La distance est donc $30 \\div 4 = 7{,}5$.\n⭐ Contrôle : $7{,}5 \\times 4 = 30$.\n⛔ Le piège : prendre la variable minutes pour une entrée. Elle est calculée PAR le programme : personne ne la tape.\nRéponse : b) $48$ ; c) on avait tapé $7{,}5$ km.",
+            "a) L'entrée, c'est ce que le programme REÇOIT : la distance tapée au clavier, en km. Elle arrive dans « réponse » grâce au bloc « demander ».\nb) La sortie, c'est ce qu'il MONTRE : le nombre que dit le lutin, la durée du trajet en minutes.\nc) km vaut $12$, puis minutes vaut $12 \\times 4 = 48$. Le lutin dit $48$ : $48$ minutes de vélo.\nd) Je remonte le programme : le lutin dit $4$ fois la distance. La distance est donc $30 \\div 4 = 7{,}5$.\n⭐ Contrôle : $7{,}5 \\times 4 = 30$.\n⛔ Le piège : prendre la variable minutes pour une entrée. Elle est calculée PAR le programme : personne ne la tape.\nRéponse : a) la distance en km ; b) la durée en minutes ; c) $48$ ; d) on avait tapé $7{,}5$ km.",
           schema: ecranSeulement(trace(["distance tapée (km)", "le lutin dit (min)"], [[12, 48], ["7,5", 30]])),
           micros: ["algo_entree_sortie"],
         },
@@ -374,7 +374,7 @@ export const exercicesAlgoProgrammation5e: FicheExercicesData = {
         },
         {
           enonce:
-            "a) Prévois ce que dit le lutin si on répond $2$, puis si on répond $10$.\nb) Écris en une seule ligne le calcul fait avec $2$.\nc) Léa écrit $2 + 5 \\times 3$. Que trouve-t-elle ? Pourquoi est-ce faux ?",
+            "a) Prévois ce que dit le lutin si on répond $2$, puis si on répond $10$.\nb) Écris en une seule ligne le calcul fait avec $2$.\nc) Léa écrit $2 + 5 \\times 3$. Que trouve-t-elle ?\nd) Pourquoi le calcul de Léa est-il faux ?",
           reponses: [
             { question: "a) 2", attendu: "21" },
             { question: "a) 10", attendu: "45" },
@@ -383,7 +383,7 @@ export const exercicesAlgoProgrammation5e: FicheExercicesData = {
           ],
           figure: scratch(["quand drapeau vert cliqué", "demander 'Nombre ?'", "mettre n à réponse", "mettre n à n + 5", "mettre n à n * 3", "dire n"]),
           correction:
-            "Je suis la variable n, bloc après bloc. Chaque calcul s'applique au résultat du bloc d'avant.\na) Avec $2$ : n vaut $2$, puis $2 + 5 = 7$, puis $7 \\times 3 = 21$. Le lutin dit $21$.\nAvec $10$ : $10 + 5 = 15$, puis $15 \\times 3 = 45$. Le lutin dit $45$.\nb) Le $+ 5$ est fait AVANT le $\\times 3$ : en une ligne, il faut des parenthèses. $(2 + 5) \\times 3 = 21$.\nc) Léa trouve $2 + 5 \\times 3 = 2 + 15 = 17$. Sans parenthèses, la multiplication passe d'abord : ce n'est plus l'ordre du programme.\n⛔ Le piège : écrire le calcul en une ligne sans parenthèses. Le programme, lui, fait les blocs dans l'ordre.\nRéponse : a) $21$ et $45$ ; b) $(2 + 5) \\times 3$ ; c) $17$, c'est faux.",
+            "Je suis la variable n, bloc après bloc. Chaque calcul s'applique au résultat du bloc d'avant.\na) Avec $2$ : n vaut $2$, puis $2 + 5 = 7$, puis $7 \\times 3 = 21$. Le lutin dit $21$.\nAvec $10$ : $10 + 5 = 15$, puis $15 \\times 3 = 45$. Le lutin dit $45$.\nb) Le $+ 5$ est fait AVANT le $\\times 3$ : en une ligne, il faut des parenthèses. $(2 + 5) \\times 3 = 21$.\nc) Léa trouve $2 + 5 \\times 3 = 2 + 15 = 17$.\nd) Sans parenthèses, la multiplication passe d'abord : ce n'est plus l'ordre du programme.\n⛔ Le piège : écrire le calcul en une ligne sans parenthèses. Le programme, lui, fait les blocs dans l'ordre.\nRéponse : a) $21$ et $45$ ; b) $(2 + 5) \\times 3$ ; c) $17$ ; d) sans parenthèses, la multiplication passe avant l'addition.",
           schema: ecranSeulement(trace(["réponse", "n + 5", "n * 3"], [[2, 7, 21], [10, 15, 45]])),
           micros: ["algo_prevoir_expression", "algo_expression_valeur"],
         },
@@ -401,14 +401,15 @@ export const exercicesAlgoProgrammation5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un train parcourt $240$ km en $3$ heures. Dans un programme, la variable d vaut $240$ et la variable t vaut $3$.\na) Que vaut le bloc « d / t » ? Que représente ce nombre ?\nb) Que vaut « t / d » ? Est-ce la vitesse du train ?\nc) On range « d / t » dans une variable v. Que vaut « d + v * 2 » ? Que représente ce nombre ?",
+            "Un train parcourt $240$ km en $3$ heures. Dans un programme, la variable d vaut $240$ et la variable t vaut $3$.\na) Que vaut le bloc « d / t » ?\nb) Que représente le nombre « d / t » ?\nc) Que vaut « t / d » ?\nd) Le nombre « t / d » est-il la vitesse du train ?\ne) On range « d / t » dans une variable v. Que vaut « d + v * 2 » ?\nf) Que représente le nombre « d + v * 2 » ?",
           reponses: [
             { question: "a)", attendu: "80" },
-            { question: "b)", attendu: "0,0125" },
-            { question: "c)", attendu: "400" },
+            { question: "c)", attendu: "0,0125" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "400" },
           ],
           correction:
-            "Je remplace chaque variable par sa valeur : d par $240$, t par $3$.\na) $240 \\div 3 = 80$. Le train fait $80$ km en une heure : c'est sa vitesse, $80$ km/h.\nb) $3 \\div 240 = 0{,}0125$. Ce n'est pas la vitesse : c'est le temps, en heures, pour faire un seul kilomètre.\nc) v vaut $80$. La multiplication passe d'abord : $240 + 80 \\times 2 = 240 + 160 = 400$. C'est la distance parcourue si le train roule encore $2$ heures : $400$ km en tout.\n⛔ Le piège du b) : croire que « d / t » et « t / d » donnent la même chose. Dans une division, l'ordre compte : $240 \\div 3$ n'est pas $3 \\div 240$.\nRéponse : a) $80$ km/h ; b) $0{,}0125$, ce n'est pas la vitesse ; c) $400$ km.",
+            "Je remplace chaque variable par sa valeur : d par $240$, t par $3$.\na) $240 \\div 3 = 80$.\nb) Le train fait $80$ km en une heure : c'est sa vitesse, $80$ km/h.\nc) $3 \\div 240 = 0{,}0125$.\nd) Non, ce n'est pas la vitesse : c'est le temps, en heures, pour faire un seul kilomètre.\ne) v vaut $80$. La multiplication passe d'abord : $240 + 80 \\times 2 = 240 + 160 = 400$.\nf) C'est la distance parcourue si le train roule encore $2$ heures : $400$ km en tout.\n⛔ Le piège du d) : croire que « d / t » et « t / d » donnent la même chose. Dans une division, l'ordre compte : $240 \\div 3$ n'est pas $3 \\div 240$.\nRéponse : a) $80$ ; b) la vitesse, $80$ km/h ; c) $0{,}0125$ ; d) non, c'est le temps pour faire $1$ km ; e) $400$ ; f) la distance après $2$ heures de plus, $400$ km.",
           schema: ecranSeulement(trace(["bloc", "valeur"], [["d / t", 80], ["t / d", "0,0125"], ["d + v * 2", 400]])),
           micros: ["algo_expression_valeur"],
         },
@@ -459,45 +460,45 @@ export const exercicesAlgoProgrammation5e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Pour une pâte à crêpes, on compte $60$ g de farine par personne (recette choisie pour l'exercice).\na) Quelle est l'entrée du programme ? Quelle est sa sortie ?\nb) Que dit le lutin pour $4$ personnes ? Pour $9$ personnes ?\nc) Le lutin a dit $420$. Pour combien de personnes est la recette ?",
+            "Pour une pâte à crêpes, on compte $60$ g de farine par personne (recette choisie pour l'exercice).\na) Quelle est l'entrée du programme ?\nb) Quelle est sa sortie ?\nc) Que dit le lutin pour $4$ personnes ?\nd) Que dit le lutin pour $9$ personnes ?\ne) Le lutin a dit $420$. Pour combien de personnes est la recette ?",
           reponses: [
-            { question: "b) 4", attendu: "240" },
-            { question: "b) 9", attendu: "540" },
-            { question: "c)", attendu: "7" },
+            { question: "c)", attendu: "240" },
+            { question: "d)", attendu: "540" },
+            { question: "e)", attendu: "7" },
           ],
           figure: scratch(["quand drapeau vert cliqué", "demander 'Personnes ?'", "mettre farine à réponse * 60", "dire farine"]),
           correction:
-            "a) L'entrée est le nombre de personnes, tapé au clavier en réponse à la question. La sortie est ce que dit le lutin : la masse de farine, en grammes.\nb) Pour $4$ personnes : $4 \\times 60 = 240$. Le lutin dit $240$.\nPour $9$ personnes : $9 \\times 60 = 540$. Le lutin dit $540$.\nc) Je remonte : le lutin dit $60$ fois le nombre de personnes. $420 \\div 60 = 7$.\n⭐ Contrôle : $7 \\times 60 = 420$.\n⛔ Le piège : répondre « farine » pour l'entrée. farine est une variable calculée par le programme : c'est la sortie qu'il prépare, pas ce qu'on lui donne.\nRéponse : b) $240$ g et $540$ g ; c) pour $7$ personnes.",
+            "a) L'entrée est le nombre de personnes, tapé au clavier en réponse à la question.\nb) La sortie est ce que dit le lutin : la masse de farine, en grammes.\nc) Pour $4$ personnes : $4 \\times 60 = 240$. Le lutin dit $240$.\nd) Pour $9$ personnes : $9 \\times 60 = 540$. Le lutin dit $540$.\ne) Je remonte : le lutin dit $60$ fois le nombre de personnes. $420 \\div 60 = 7$.\n⭐ Contrôle : $7 \\times 60 = 420$.\n⛔ Le piège : répondre « farine » pour l'entrée. farine est une variable calculée par le programme : c'est la sortie qu'il prépare, pas ce qu'on lui donne.\nRéponse : a) le nombre de personnes ; b) la masse de farine ; c) $240$ g ; d) $540$ g ; e) pour $7$ personnes.",
           schema: ecranSeulement(trace(["personnes", "farine (g)"], [[4, 240], [9, 540], [7, 420]])),
           micros: ["algo_entree_sortie", "algo_prevoir_expression"],
         },
         {
           enonce:
-            "Un robot aspirateur part d'un coin de la pièce en regardant vers la droite. Un pas vaut $10$ cm. Il exécute dans l'ordre : avancer de 30 ; tourner à gauche de 90° ; avancer de 20 ; tourner à gauche de 90° ; avancer de 10 ; tourner à droite de 90° ; avancer de 10.\na) Dessine son trajet sur du papier quadrillé, un carreau pour $10$ pas.\nb) Quelle distance a-t-il parcourue, en pas, puis en mètres ?\nc) À la fin, est-il plus à droite ou plus à gauche que son départ ? De combien de pas ?\nd) Vers où regarde-t-il à la fin ?",
+            "Un robot aspirateur part d'un coin de la pièce en regardant vers la droite. Un pas vaut $10$ cm. Il exécute dans l'ordre : avancer de 30 ; tourner à gauche de 90° ; avancer de 20 ; tourner à gauche de 90° ; avancer de 10 ; tourner à droite de 90° ; avancer de 10.\na) Dessine son trajet sur du papier quadrillé, un carreau pour $10$ pas.\nb) Quelle distance a-t-il parcourue, en pas, puis en mètres ?\nc) À la fin, est-il plus à droite ou plus à gauche que son départ ?\nd) De combien de pas est-il décalé par rapport à son départ, de gauche à droite ?\ne) Vers où regarde-t-il à la fin ?",
           reponses: [
             { question: "b) pas", attendu: "70" },
             { question: "b) m", attendu: "7", unite: "m" },
-            { question: "c) côté", attendu: ["à droite", "droite", "plus à droite"] },
-            { question: "c) pas", attendu: "20" },
-            { question: "d)", attendu: ["vers le haut", "le haut", "haut", "en haut"] },
+            { question: "c)", attendu: ["à droite", "droite", "plus à droite"] },
+            { question: "d)", attendu: "20" },
+            { question: "e)", attendu: ["vers le haut", "le haut", "haut", "en haut"] },
           ],
           correction:
-            "a) Je suis le robot bloc par bloc, en notant vers où il regarde.\nIl avance de $30$ vers la droite. Un quart de tour à gauche : il regarde vers le haut. Il avance de $20$.\nEncore un quart de tour à gauche : il regarde vers la gauche. Il avance de $10$.\nUn quart de tour à DROITE : il regarde de nouveau vers le haut. Il avance de $10$.\nb) $30 + 20 + 10 + 10 = 70$ pas. Un pas vaut $10$ cm : $70 \\times 10 = 700$ cm, soit $7$ m.\nc) Il est allé $30$ pas vers la droite, puis il est revenu de $10$ pas vers la gauche : $30 - 10 = 20$. Il est $20$ pas plus à droite que son départ.\nd) À la fin, il regarde vers le haut.\n⛔ Le piège : oublier qu'un « tourner » change la direction de TOUS les pas suivants. Après deux quarts de tour à gauche, « avancer » le fait revenir vers la gauche.\nRéponse : b) $70$ pas, soit $7$ m ; c) $20$ pas plus à droite ; d) vers le haut.",
+            "a) Je suis le robot bloc par bloc, en notant vers où il regarde.\nIl avance de $30$ vers la droite. Un quart de tour à gauche : il regarde vers le haut. Il avance de $20$.\nEncore un quart de tour à gauche : il regarde vers la gauche. Il avance de $10$.\nUn quart de tour à DROITE : il regarde de nouveau vers le haut. Il avance de $10$.\nb) $30 + 20 + 10 + 10 = 70$ pas. Un pas vaut $10$ cm : $70 \\times 10 = 700$ cm, soit $7$ m.\nc) Il est allé $30$ pas vers la droite, puis il est revenu de $10$ pas vers la gauche : il est plus à droite que son départ.\nd) $30 - 10 = 20$. Il est $20$ pas plus à droite que son départ.\ne) À la fin, il regarde vers le haut.\n⛔ Le piège : oublier qu'un « tourner » change la direction de TOUS les pas suivants. Après deux quarts de tour à gauche, « avancer » le fait revenir vers la gauche.\nRéponse : b) $70$ pas, soit $7$ m ; c) plus à droite ; d) $20$ pas ; e) vers le haut.",
           schema: lutin([[[0, 0], [30, 0], [30, 20], [20, 20], [20, 30]]], "70 pas, arrivée en rouge", { cotes: 4 }),
           micros: ["algo_sequence", "algo_defi"],
         },
         {
           enonce:
-            "Un site vend des carnets. Ce programme calcule le prix d'une commande, avec $3$ € de frais d'envoi (prix choisis pour l'exercice).\na) Combien ce programme a-t-il d'entrées ? De sorties ?\nb) On tape $5$ (le prix d'un carnet), puis $4$ (la quantité). Que dit le lutin ?\nc) Un élève a écrit « mettre total à p * (q + 3) ». Que dirait son programme ? Pourquoi est-ce faux ?",
+            "Un site vend des carnets. Ce programme calcule le prix d'une commande, avec $3$ € de frais d'envoi (prix choisis pour l'exercice).\na) Combien ce programme a-t-il d'entrées ?\nb) Combien ce programme a-t-il de sorties ?\nc) On tape $5$ (le prix d'un carnet), puis $4$ (la quantité). Que dit le lutin ?\nd) Un élève a écrit « mettre total à p * (q + 3) ». Que dirait son programme ?\ne) Pourquoi le programme de cet élève est-il faux ?",
           reponses: [
-            { question: "entrées", attendu: "2" },
-            { question: "sorties", attendu: ["1", "une"] },
-            { question: "b)", attendu: "23" },
-            { question: "c)", attendu: "35" },
+            { question: "a)", attendu: "2" },
+            { question: "b)", attendu: ["1", "une"] },
+            { question: "c)", attendu: "23" },
+            { question: "d)", attendu: "35" },
           ],
           figure: scratch(["quand drapeau vert cliqué", "demander 'Prix ?'", "mettre p à réponse", "demander 'Quantité ?'", "mettre q à réponse", "mettre total à p * q + 3", "dire total"]),
           correction:
-            "a) Il y a deux blocs « demander » : deux entrées, le prix d'un carnet et la quantité. Il y a un seul bloc « dire » : une sortie, le prix à payer.\nb) p vaut $5$ et q vaut $4$. La machine multiplie d'abord : $5 \\times 4 = 20$, puis $20 + 3 = 23$.\nLe lutin dit $23$ : on paie $23$ €.\nc) Avec les parenthèses : $5 \\times (4 + 3) = 5 \\times 7 = 35$.\nSon programme ferait payer les $3$ € de frais comme $3$ carnets de plus, à $5$ € chacun.\n⛔ Le piège : les parenthèses. « p * (q + 3) » multiplie AUSSI les frais d'envoi par le prix d'un carnet.\nRéponse : a) deux entrées, une sortie ; b) $23$ ; c) $35$, c'est faux.",
+            "a) Il y a deux blocs « demander » : deux entrées, le prix d'un carnet et la quantité.\nb) Il y a un seul bloc « dire » : une sortie, le prix à payer.\nc) p vaut $5$ et q vaut $4$. La machine multiplie d'abord : $5 \\times 4 = 20$, puis $20 + 3 = 23$.\nLe lutin dit $23$ : on paie $23$ €.\nd) Avec les parenthèses : $5 \\times (4 + 3) = 5 \\times 7 = 35$.\ne) Son programme ferait payer les $3$ € de frais comme $3$ carnets de plus, à $5$ € chacun.\n⛔ Le piège : les parenthèses. « p * (q + 3) » multiplie AUSSI les frais d'envoi par le prix d'un carnet.\nRéponse : a) deux entrées ; b) une sortie ; c) $23$ ; d) $35$ ; e) il multiplie aussi les frais d'envoi par le prix d'un carnet.",
           schema: ecranSeulement(trace(["p et q", "p * q + 3", "p * (q + 3)"], [["5 et 4", 23, 35]])),
           micros: ["algo_entree_sortie", "algo_expression_valeur"],
         },
@@ -517,20 +518,20 @@ export const exercicesAlgoProgrammation5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Quatre programmes rangent un nombre dans x, puis le lutin dit la valeur d'un bloc.\nA : « x * 2 + x » ; B : « x * 3 » ; C : « x + 2 * x » ; D : « (x + 2) * x ».\na) Que dit chaque programme quand x vaut $4$ ? Quand x vaut $10$ ?\nb) Lesquels disent toujours la même chose ? Explique sans essayer d'autres nombres.",
+            "Quatre programmes rangent un nombre dans x, puis le lutin dit la valeur d'un bloc.\nA : « x * 2 + x » ; B : « x * 3 » ; C : « x + 2 * x » ; D : « (x + 2) * x ».\na) Que dit chaque programme quand x vaut $4$ ?\nb) Que dit chaque programme quand x vaut $10$ ?\nc) Lesquels disent toujours la même chose ?\nd) Explique ta réponse sans essayer d'autres nombres.",
           reponses: [
-            { question: "A (4)", attendu: "12" },
-            { question: "B (4)", attendu: "12" },
-            { question: "C (4)", attendu: "12" },
-            { question: "D (4)", attendu: "24" },
-            { question: "A (10)", attendu: "30" },
-            { question: "B (10)", attendu: "30" },
-            { question: "C (10)", attendu: "30" },
-            { question: "D (10)", attendu: "120" },
-            { question: "b)", attendu: ["A ; B ; C", "A, B et C"] },
+            { question: "a) A", attendu: "12" },
+            { question: "a) B", attendu: "12" },
+            { question: "a) C", attendu: "12" },
+            { question: "a) D", attendu: "24" },
+            { question: "b) A", attendu: "30" },
+            { question: "b) B", attendu: "30" },
+            { question: "b) C", attendu: "30" },
+            { question: "b) D", attendu: "120" },
+            { question: "c)", attendu: ["A ; B ; C", "A, B et C"] },
           ],
           correction:
-            "a) Je remplace x par $4$ dans chaque bloc, en respectant les priorités.\nA : $4 \\times 2 + 4 = 8 + 4 = 12$. B : $4 \\times 3 = 12$. C : $4 + 2 \\times 4 = 4 + 8 = 12$. D : $(4 + 2) \\times 4 = 6 \\times 4 = 24$.\nAvec $10$ : A dit $30$, B dit $30$, C dit $30$ et D dit $120$.\nb) A prend $2$ fois x, puis encore une fois x : cela fait $3$ fois x. C prend x, puis $2$ fois x : encore $3$ fois x. C'est exactement ce que calcule B.\nD, lui, multiplie x par x + 2, un nombre qui change avec x : avec $4$ et avec $10$, il ne dit pas $3$ fois x.\n⭐ Avec x égal à $1$, D dit $(1 + 2) \\times 1 = 3$, comme les autres ! Un essai qui marche ne prouve rien : il faut une explication.\n⛔ Le piège : lire C de gauche à droite, comme $(4 + 2) \\times 4$. Sans parenthèses, la multiplication passe d'abord.\nRéponse : A, B et C disent toujours la même chose ; D non.",
+            "a) Je remplace x par $4$ dans chaque bloc, en respectant les priorités.\nA : $4 \\times 2 + 4 = 8 + 4 = 12$. B : $4 \\times 3 = 12$. C : $4 + 2 \\times 4 = 4 + 8 = 12$. D : $(4 + 2) \\times 4 = 6 \\times 4 = 24$.\nb) Avec $10$ : A dit $30$, B dit $30$, C dit $30$ et D dit $120$.\nc) A, B et C disent toujours la même chose ; D non.\nd) A prend $2$ fois x, puis encore une fois x : cela fait $3$ fois x. C prend x, puis $2$ fois x : encore $3$ fois x. C'est exactement ce que calcule B.\nD, lui, multiplie x par x + 2, un nombre qui change avec x : avec $4$ et avec $10$, il ne dit pas $3$ fois x.\n⭐ Avec x égal à $1$, D dit $(1 + 2) \\times 1 = 3$, comme les autres ! Un essai qui marche ne prouve rien : il faut une explication.\n⛔ Le piège : lire C de gauche à droite, comme $(4 + 2) \\times 4$. Sans parenthèses, la multiplication passe d'abord.\nRéponse : a) A, B et C disent $12$, D dit $24$ ; b) A, B et C disent $30$, D dit $120$ ; c) A, B et C ; d) A, B et C calculent tous $3$ fois x.",
           schema: ecranSeulement(trace(["x", "A, B et C", "D"], [[4, 12, 24], [10, 30, 120], [1, 3, 3]])),
           micros: ["algo_prevoir_expression", "algo_expression_valeur"],
         },
@@ -590,16 +591,17 @@ export const exercicesAlgoProgrammation5e: FicheExercicesData = {
         {
           titre: "Le pluviomètre",
           enonce:
-            "Une station météo relève la pluie tombée chaque jour d'une semaine (relevé imaginé pour l'exercice) : $0$ ; $12$ ; $5$ ; $8$ ; $0$ ; $3$ ; $21$ mm. On tape ces sept nombres dans l'ordre.\na) Combien le programme a-t-il d'entrées ? Quelle est sa sortie ?\nb) Que dit le lutin ? Que compte-t-il ?\nc) Le jour à $5$ mm est-il compté ? Pourquoi ?\nd) Quelle est la pluie totale de la semaine ? Le programme la donne-t-il ?",
+            "Une station météo relève la pluie tombée chaque jour d'une semaine (relevé imaginé pour l'exercice) : $0$ ; $12$ ; $5$ ; $8$ ; $0$ ; $3$ ; $21$ mm. On tape ces sept nombres dans l'ordre.\na) Combien le programme a-t-il d'entrées ?\nb) Quelle est sa sortie ?\nc) Que dit le lutin ?\nd) Que compte le lutin ?\ne) Le jour à $5$ mm est-il compté ?\nf) Justifie ta réponse.\ng) Quelle est la pluie totale de la semaine ?\nh) Le programme donne-t-il cette pluie totale ?",
           reponses: [
-            { question: "entrées", attendu: "7" },
-            { question: "b)", attendu: "3" },
-            { question: "c)", attendu: ["non", "faux"] },
-            { question: "d)", attendu: "49" },
+            { question: "a)", attendu: "7" },
+            { question: "c)", attendu: "3" },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "g)", attendu: "49" },
+            { question: "h)", attendu: ["non", "faux"] },
           ],
           figure: scratch(["quand drapeau vert cliqué", "mettre jours à 0", "répéter 7 fois", "  demander 'Pluie ?'", "  si réponse > 5 alors", "    ajouter 1 à jours", "dire jours"]),
           correction:
-            "a) Le bloc « demander » est DANS la boucle : il est exécuté $7$ fois. Il y a $7$ entrées, une pluie par jour. La sortie est le nombre que dit le lutin à la fin.\nb) jours part de $0$. Chaque jour, je teste « réponse > 5 ».\n$0$ : non. $12$ : oui, jours vaut $1$. $5$ : non. $8$ : oui, $2$. $0$ : non. $3$ : non. $21$ : oui, $3$.\nLe lutin dit $3$ : c'est le nombre de jours où il est tombé plus de $5$ mm.\nc) Non : $5 > 5$ est faux. Un jour à $5$ mm pile n'est pas compté.\nd) $0 + 12 + 5 + 8 + 0 + 3 + 21 = 49$ mm. Le programme ne la donne pas : il COMPTE des jours, il n'additionne pas des millimètres.\n⛔ Le piège : croire que le lutin dit la pluie. jours augmente de $1$, pas de la réponse tapée.\nRéponse : b) $3$ jours ; c) non ; d) $49$ mm, que le programme ne donne pas.",
+            "a) Le bloc « demander » est DANS la boucle : il est exécuté $7$ fois. Il y a $7$ entrées, une pluie par jour.\nb) La sortie est le nombre que dit le lutin à la fin.\nc) jours part de $0$. Chaque jour, je teste « réponse > 5 ».\n$0$ : non. $12$ : oui, jours vaut $1$. $5$ : non. $8$ : oui, $2$. $0$ : non. $3$ : non. $21$ : oui, $3$.\nLe lutin dit $3$.\nd) Il compte les jours où il est tombé plus de $5$ mm.\ne) Non.\nf) $5 > 5$ est faux : un jour à $5$ mm pile n'est pas compté.\ng) $0 + 12 + 5 + 8 + 0 + 3 + 21 = 49$ mm.\nh) Le programme ne la donne pas : il COMPTE des jours, il n'additionne pas des millimètres.\n⛔ Le piège : croire que le lutin dit la pluie. jours augmente de $1$, pas de la réponse tapée.\nRéponse : a) $7$ entrées ; b) le nombre que dit le lutin ; c) $3$ ; d) les jours à plus de $5$ mm ; e) non ; f) $5 > 5$ est faux ; g) $49$ mm ; h) non.",
           schema: ecranSeulement(trace(["pluie (mm)", "> 5 ?", "jours"], [[0, "non", 0], [12, "oui", 1], [5, "non", 1], [8, "oui", 2], [0, "non", 2], [3, "non", 2], [21, "oui", 3]])),
           micros: ["algo_entree_sortie", "algo_prevoir_expression", "algo_defi"],
         },
@@ -622,32 +624,32 @@ export const exercicesAlgoProgrammation5e: FicheExercicesData = {
         {
           titre: "La tondeuse robot",
           enonce:
-            "Une tondeuse robot tond une pelouse en allers et retours. Elle part en regardant vers la droite, et un pas vaut $10$ cm.\na) Suis le premier tour de boucle et dessine le trajet.\nb) Quelle longueur la tondeuse parcourt-elle en tout ? Donne-la en pas, puis en mètres.\nc) Où arrive-t-elle par rapport à son point de départ ?\nd) Combien de tours de boucle faudrait-il pour qu'elle monte de $100$ pas ?",
+            "Une tondeuse robot tond une pelouse en allers et retours. Elle part en regardant vers la droite, et un pas vaut $10$ cm.\na) Suis le premier tour de boucle et dessine le trajet.\nb) Quelle longueur la tondeuse parcourt-elle en tout, en pas ?\nc) Écris cette longueur en mètres.\nd) Où arrive-t-elle par rapport à son point de départ ?\ne) Combien de tours de boucle faudrait-il pour qu'elle monte de $100$ pas ?",
           reponses: [
-            { question: "b) pas", attendu: "280" },
-            { question: "b) m", attendu: "28", unite: "m" },
-            { question: "c)", attendu: "40" },
-            { question: "d)", attendu: "5" },
+            { question: "b)", attendu: "280" },
+            { question: "c)", attendu: "28", unite: "m" },
+            { question: "d)", attendu: "40" },
+            { question: "e)", attendu: "5" },
           ],
           figure: scratch(["quand drapeau vert cliqué", "stylo en position d'écriture", "répéter 2 fois", "  avancer de 60", "  tourner à gauche de 90°", "  avancer de 10", "  tourner à gauche de 90°", "  avancer de 60", "  tourner à droite de 90°", "  avancer de 10", "  tourner à droite de 90°"]),
           correction:
-            "a) Premier tour : la tondeuse avance de $60$ vers la droite, tourne à gauche (elle regarde vers le haut) et avance de $10$.\nElle tourne encore à gauche (elle regarde vers la gauche) et revient de $60$.\nPuis elle tourne à droite (vers le haut), avance de $10$, et tourne encore à droite : elle regarde de nouveau vers la droite.\nUn tour de boucle trace un aller, une petite montée, un retour, une petite montée.\nb) Un tour : $60 + 10 + 60 + 10 = 140$ pas. Deux tours : $2 \\times 140 = 280$ pas.\nUn pas vaut $10$ cm : $280 \\times 10 = 2\\,800$ cm, soit $28$ m.\nc) Chaque retour annule l'aller : elle revient à la verticale de son départ. Chaque tour la fait monter de $10 + 10 = 20$ pas : elle arrive $40$ pas plus haut que son départ.\nd) Pour monter de $100$ pas, il faut $100 \\div 20 = 5$ tours : on remplace « répéter 2 fois » par « répéter 5 fois ».\n⛔ Le piège : oublier les deux « tourner à droite ». Avec quatre quarts de tour à gauche, la tondeuse tournerait en rond sur un rectangle de $60$ pas sur $10$.\nRéponse : b) $280$ pas, soit $28$ m ; c) $40$ pas plus haut ; d) $5$ tours.",
+            "a) Premier tour : la tondeuse avance de $60$ vers la droite, tourne à gauche (elle regarde vers le haut) et avance de $10$.\nElle tourne encore à gauche (elle regarde vers la gauche) et revient de $60$.\nPuis elle tourne à droite (vers le haut), avance de $10$, et tourne encore à droite : elle regarde de nouveau vers la droite.\nUn tour de boucle trace un aller, une petite montée, un retour, une petite montée.\nb) Un tour : $60 + 10 + 60 + 10 = 140$ pas. Deux tours : $2 \\times 140 = 280$ pas.\nc) Un pas vaut $10$ cm : $280 \\times 10 = 2\\,800$ cm, soit $28$ m.\nd) Chaque retour annule l'aller : elle revient à la verticale de son départ. Chaque tour la fait monter de $10 + 10 = 20$ pas : elle arrive $40$ pas plus haut que son départ.\ne) Pour monter de $100$ pas, il faut $100 \\div 20 = 5$ tours : on remplace « répéter 2 fois » par « répéter 5 fois ».\n⛔ Le piège : oublier les deux « tourner à droite ». Avec quatre quarts de tour à gauche, la tondeuse tournerait en rond sur un rectangle de $60$ pas sur $10$.\nRéponse : b) $280$ pas ; c) $28$ m ; d) $40$ pas plus haut ; e) $5$ tours.",
           schema: lutin([[[0, 0], [60, 0], [60, 10], [0, 10], [0, 20], [60, 20], [60, 30], [0, 30], [0, 40]]], "2 tours : 280 pas", { cotes: 4 }),
           micros: ["algo_sequence", "algo_defi", "algo_prevoir_expression"],
         },
         {
           titre: "Le nombre magique",
           enonce:
-            "Un magicien fait tourner ce programme devant le public.\na) Que dit le lutin si on répond $3$ ? $8$ ? $100$ ?\nb) Que remarques-tu ?\nc) Explique pourquoi, sans essayer d'autre nombre.\nd) Quel bloc faut-il changer pour que le lutin dise toujours $7$ ?",
+            "Un magicien fait tourner ce programme devant le public.\na) Que dit le lutin si on répond $3$ ?\nb) Que dit le lutin si on répond $8$ ?\nc) Que dit le lutin si on répond $100$ ?\nd) Que remarques-tu ?\ne) Explique pourquoi, sans essayer d'autre nombre.\nf) Quel bloc faut-il changer pour que le lutin dise toujours $7$ ?",
           reponses: [
-            { question: "a) 3", attendu: "5" },
-            { question: "a) 8", attendu: "5" },
-            { question: "a) 100", attendu: "5" },
-            { question: "d)", attendu: ["ajouter 14 à x", "14"] },
+            { question: "a)", attendu: "5" },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: "5" },
+            { question: "f)", attendu: ["ajouter 14 à x", "14"] },
           ],
           figure: scratch(["quand drapeau vert cliqué", "demander 'Nombre ?'", "mettre x à réponse * 2", "ajouter 10 à x", "mettre x à x / 2", "mettre x à x − réponse", "dire x"]),
           correction:
-            "a) Avec $3$ : x vaut $3 \\times 2 = 6$, puis $6 + 10 = 16$, puis $16 \\div 2 = 8$, puis $8 - 3 = 5$. Le lutin dit $5$.\nAvec $8$ : $16$, $26$, $13$, puis $13 - 8 = 5$. Avec $100$ : $200$, $210$, $105$, puis $105 - 100 = 5$.\nb) Le lutin dit toujours $5$, quel que soit le nombre choisi.\nc) Doubler puis prendre la moitié, c'est revenir au nombre de départ. Mais entre les deux, on a ajouté $10$, et la moitié de $10$ est $5$. Après « mettre x à x / 2 », x vaut donc le nombre de départ plus $5$.\nLe dernier calcul enlève le nombre de départ : il reste $5$.\nd) Pour qu'il reste $7$, il faut ajouter le double de $7$, soit $14$ : on change « ajouter 10 à x » en « ajouter 14 à x ».\n⛔ Le piège : croire que le résultat dépend du nombre choisi, parce que les calculs du milieu changent. Seul le résultat final compte, et c'est toujours $5$.\nRéponse : a) $5$ à chaque fois ; b) toujours $5$ ; d) « ajouter 14 à x ».",
+            "a) Avec $3$ : x vaut $3 \\times 2 = 6$, puis $6 + 10 = 16$, puis $16 \\div 2 = 8$, puis $8 - 3 = 5$. Le lutin dit $5$.\nb) Avec $8$ : $16$, $26$, $13$, puis $13 - 8 = 5$.\nc) Avec $100$ : $200$, $210$, $105$, puis $105 - 100 = 5$.\nd) Le lutin dit toujours $5$, quel que soit le nombre choisi.\ne) Doubler puis prendre la moitié, c'est revenir au nombre de départ. Mais entre les deux, on a ajouté $10$, et la moitié de $10$ est $5$. Après « mettre x à x / 2 », x vaut donc le nombre de départ plus $5$.\nLe dernier calcul enlève le nombre de départ : il reste $5$.\nf) Pour qu'il reste $7$, il faut ajouter le double de $7$, soit $14$ : on change « ajouter 10 à x » en « ajouter 14 à x ».\n⛔ Le piège : croire que le résultat dépend du nombre choisi, parce que les calculs du milieu changent. Seul le résultat final compte, et c'est toujours $5$.\nRéponse : a) $5$ ; b) $5$ ; c) $5$ ; d) toujours $5$ ; f) « ajouter 14 à x ».",
           schema: ecranSeulement(trace(["réponse", "après / 2", "le lutin dit"], [[3, 8, 5], [8, 13, 5], [100, 105, 5]])),
           micros: ["algo_defi", "algo_prevoir_expression", "algo_expression_valeur"],
         },

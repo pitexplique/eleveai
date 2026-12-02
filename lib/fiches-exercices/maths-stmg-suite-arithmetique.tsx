@@ -175,14 +175,15 @@ export const exercicesSuiteArithmetiqueStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une professeure de danse gagne 40 élèves par an (modèle). Elle note $u(n)$ le nombre d'élèves l'année $n$, avec $u(0) = 100$, et écrit : « $u(n+1) = 40 \\times u(n)$ ».\na) Sa relation est-elle juste ? Réponds oui ou non.\nb) Complète la bonne relation : $u(n+1) = \\ldots$\nc) Calcule $u(1)$ avec sa relation, puis avec la bonne. Donne les deux nombres dans cet ordre.",
+            "Une professeure de danse gagne 40 élèves par an (modèle). Elle note $u(n)$ le nombre d'élèves l'année $n$, avec $u(0) = 100$, et écrit : « $u(n+1) = 40 \\times u(n)$ ».\na) Sa relation est-elle juste ? Réponds oui ou non.\nb) Complète la bonne relation : $u(n+1) = \\ldots$\nc) Calcule $u(1)$ avec sa relation à elle.\nd) Calcule $u(1)$ avec la bonne relation.",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
             { question: "b)", attendu: relation("u(n) + 40", "40 + u(n)") },
-            { question: "c)", attendu: "4 000 ; 140", ordre: true },
+            { question: "c)", attendu: "4 000" },
+            { question: "d)", attendu: "140" },
           ],
           correction:
-            "a) Non : 40 élèves de plus, c'est une quantité fixe, elle s'ajoute.\nb) $u(n+1) = u(n) + 40$.\nc) Avec sa relation : $40 \\times 100 = 4\\,000$. Avec la bonne : $100 + 40 = 140$.\nQuatre mille élèves en un an : le résultat doit alerter.\n⛔ Le piège : confondre « 40 de plus » et « multiplié par 40 ». Ajouter et multiplier ne donnent jamais la même suite.\nRéponse : a) non ; b) u(n+1) = u(n) + 40 ; c) 4 000 ; 140.",
+            "a) Non : 40 élèves de plus, c'est une quantité fixe, elle s'ajoute.\nb) $u(n+1) = u(n) + 40$.\nc) Avec sa relation : $40 \\times 100 = 4\\,000$.\nd) Avec la bonne : $100 + 40 = 140$.\nQuatre mille élèves en un an : le résultat doit alerter.\n⛔ Le piège : confondre « 40 de plus » et « multiplié par 40 ». Ajouter et multiplier ne donnent jamais la même suite.\nRéponse : a) non ; b) u(n+1) = u(n) + 40 ; c) 4 000 ; d) 140.",
           micros: ["suite_arith_recurrence"],
         },
         {

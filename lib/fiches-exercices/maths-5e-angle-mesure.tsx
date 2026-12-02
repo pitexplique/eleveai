@@ -292,17 +292,17 @@ export const exercicesAngleMesure5e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Sur la figure, trois demi-droites partent du point $O$.\na) Nomme avec trois lettres l'angle qui mesure $38°$, puis celui qui mesure $67°$.\nb) Quel est le sommet de l'angle $\\widehat{BOC}$ ? Quels sont ses côtés ?\nc) Combien mesure l'angle $\\widehat{AOC}$ ? Est-il aigu ou obtus ?",
+            "Sur la figure, trois demi-droites partent du point $O$.\na) Nomme avec trois lettres l'angle qui mesure $38°$.\nb) Nomme avec trois lettres l'angle qui mesure $67°$.\nc) Quel est le sommet de l'angle $\\widehat{BOC}$ ?\nd) Quels sont les côtés de l'angle $\\widehat{BOC}$ ?\ne) Combien mesure l'angle $\\widehat{AOC}$ ?\nf) L'angle $\\widehat{AOC}$ est-il aigu ou obtus ?",
           reponses: [
-            { question: "a) 38°", attendu: ["AOB", "BOA"] },
-            { question: "a) 67°", attendu: ["BOC", "COB"] },
-            { question: "sommet", attendu: "O" },
-            { question: "c)", attendu: "105" },
-            { question: "c) type", attendu: ["obtus"] },
+            { question: "a)", attendu: ["AOB", "BOA"] },
+            { question: "b)", attendu: ["BOC", "COB"] },
+            { question: "c)", attendu: "O" },
+            { question: "e)", attendu: "105" },
+            { question: "f)", attendu: ["obtus"] },
           ],
           figure: geo({ traits: [{ de: [0, 0], vers: [6, 0] }, { de: [0, 0], vers: [3.9401, 3.0783] }, { de: [0, 0], vers: [-1.1647, 4.3467] }], arcs: [{ en: [0, 0], de: [6, 0], vers: [3.9401, 3.0783], label: "38°" }, { en: [0, 0], de: [3.9401, 3.0783], vers: [-1.1647, 4.3467], label: "67°" }], points: [{ en: [0, 0], nom: "O", vers: "bas" }, { en: [6, 0], nom: "A", vers: "bas" }, { en: [3.9401, 3.0783], nom: "B", vers: "hd" }, { en: [-1.1647, 4.3467], nom: "C", vers: "gauche" }] }),
           correction:
-            "a) Pour nommer un angle, j'écris trois lettres : un point d'un côté, le SOMMET au milieu, un point de l'autre côté.\nL'angle de $38°$ est entre $[OA)$ et $[OB)$ : c'est $\\widehat{AOB}$.\nL'angle de $67°$ est entre $[OB)$ et $[OC)$ : c'est $\\widehat{BOC}$.\nb) Le sommet est la lettre du milieu : $O$. Les côtés sont les demi-droites $[OB)$ et $[OC)$.\nc) L'angle $\\widehat{AOC}$ est fait des deux angles collés : $38 + 67 = 105$. Donc $\\widehat{AOC} = 105°$.\n$105°$ est entre $90°$ et $180°$ : l'angle est obtus.\n⛔ Le piège : écrire $\\widehat{OAB}$. Avec $A$ au milieu, on parle d'un angle de sommet $A$, qui n'est pas dessiné ici.\nRéponse : a) $\\widehat{AOB} = 38°$ et $\\widehat{BOC} = 67°$ ; b) sommet $O$, côtés $[OB)$ et $[OC)$ ; c) $\\widehat{AOC} = 105°$, un angle obtus.",
+            "a) Pour nommer un angle, j'écris trois lettres : un point d'un côté, le SOMMET au milieu, un point de l'autre côté.\nL'angle de $38°$ est entre $[OA)$ et $[OB)$ : c'est $\\widehat{AOB}$.\nb) L'angle de $67°$ est entre $[OB)$ et $[OC)$ : c'est $\\widehat{BOC}$.\nc) Le sommet est la lettre du milieu : $O$.\nd) Les côtés sont les demi-droites $[OB)$ et $[OC)$.\ne) L'angle $\\widehat{AOC}$ est fait des deux angles collés : $38 + 67 = 105$. Donc $\\widehat{AOC} = 105°$.\nf) $105°$ est entre $90°$ et $180°$ : l'angle est obtus.\n⛔ Le piège : écrire $\\widehat{OAB}$. Avec $A$ au milieu, on parle d'un angle de sommet $A$, qui n'est pas dessiné ici.\nRéponse : a) $\\widehat{AOB} = 38°$ ; b) $\\widehat{BOC} = 67°$ ; c) le sommet $O$ ; d) les côtés $[OB)$ et $[OC)$ ; e) $\\widehat{AOC} = 105°$ ; f) un angle obtus.",
           micros: ["angle_lire"],
         },
         {
@@ -465,15 +465,15 @@ export const exercicesAngleMesure5e: FicheExercicesData = {
           micros: ["angle_paires", "angle_lire"],
         },
         {
-          enonce: "Les droites $(d_1)$ et $(d_2)$ sont parallèles. En $A$, l'angle marqué mesure $118°$.\na) Les deux angles marqués sont-ils alternes-internes ? Correspondants ?\nb) Calcule l'angle marqué en $B$.",
+          enonce: "Les droites $(d_1)$ et $(d_2)$ sont parallèles. En $A$, l'angle marqué mesure $118°$.\na) Les deux angles marqués sont-ils alternes-internes ?\nb) Les deux angles marqués sont-ils correspondants ?\nc) Calcule l'angle marqué en $B$.",
           reponses: [
-            { question: "a) alt.", attendu: ["non", "faux"] },
-            { question: "a) corr.", attendu: ["non", "faux"] },
-            { question: "b)", attendu: "62" },
+            { question: "a)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "62" },
           ],
           figure: geo({ traits: [{ de: [0, 3], vers: [8, 3], chevrons: 1, nom: "(d1)", ou: [0.5, 3.45] }, { de: [0, 0], vers: [8, 0], chevrons: 1, nom: "(d2)", ou: [0.5, 0.45] }, { de: [2.5305, -0.8829], vers: [5.0646, 3.8829] }], arcs: [{ en: [4.5951, 3], de: [3, 0], vers: [8, 3], label: "118°" }, { en: [3, 0], de: [8, 0], vers: [4.5951, 3], label: "?", plein: true }], points: [{ en: [4.5951, 3], nom: "A", vers: "hg" }, { en: [3, 0], nom: "B", vers: "bg" }] }),
           correction:
-            "a) Les deux angles sont entre les parallèles, mais du MÊME côté de la sécante, à droite. Ils ne sont ni alternes-internes, ni correspondants.\nb) Je passe par un autre angle. En $A$, l'angle voisin de celui de $118°$, sous $(d_1)$ mais à gauche de la sécante, forme avec lui un angle plat : il mesure $180 - 118 = 62$ degrés.\nCet angle-là et l'angle en $B$ sont alternes-internes : entre les parallèles, de part et d'autre de la sécante. Les droites sont parallèles, donc ils sont égaux : l'angle en $B$ mesure $62°$.\n⭐ À retenir : deux angles entre les parallèles et du même côté de la sécante font $180°$ ensemble. Ici, $118 + 62 = 180$.\n⛔ Le piège : répondre $118°$ par réflexe, comme si les angles étaient alternes-internes. L'un est obtus, l'autre aigu : la figure le montre.\nRéponse : l'angle en $B$ mesure $62°$.",
+            "a) Les deux angles sont entre les parallèles, mais du MÊME côté de la sécante, à droite. Ils ne sont pas alternes-internes.\nb) Deux angles correspondants sont du même côté de la sécante, mais l'un entre les parallèles et l'autre dehors. Ici, les deux sont entre les parallèles : ils ne sont pas correspondants.\nc) Je passe par un autre angle. En $A$, l'angle voisin de celui de $118°$, sous $(d_1)$ mais à gauche de la sécante, forme avec lui un angle plat : il mesure $180 - 118 = 62$ degrés.\nCet angle-là et l'angle en $B$ sont alternes-internes : entre les parallèles, de part et d'autre de la sécante. Les droites sont parallèles, donc ils sont égaux : l'angle en $B$ mesure $62°$.\n⭐ À retenir : deux angles entre les parallèles et du même côté de la sécante font $180°$ ensemble. Ici, $118 + 62 = 180$.\n⛔ Le piège : répondre $118°$ par réflexe, comme si les angles étaient alternes-internes. L'un est obtus, l'autre aigu : la figure le montre.\nRéponse : a) non ; b) non ; c) l'angle en $B$ mesure $62°$.",
           micros: ["angle_paralleles", "angle_paires"],
         },
         {
@@ -492,14 +492,14 @@ export const exercicesAngleMesure5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Léa affirme : « L'angle $1$ est plus grand que l'angle $2$, parce que ses côtés sont bien plus longs. »\na) A-t-elle raison ? Compare les deux angles sans rapporteur.\nb) On les a mesurés : l'un fait $32°$, l'autre $41°$. Lequel mesure $41°$ ?",
+            "Léa affirme : « L'angle $1$ est plus grand que l'angle $2$, parce que ses côtés sont bien plus longs. »\na) A-t-elle raison ?\nb) Compare les deux angles sans rapporteur.\nc) On les a mesurés : l'un fait $32°$, l'autre $41°$. Lequel mesure $41°$ ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
-            { question: "b)", attendu: ["2", "angle 2", "l'angle 2"] },
+            { question: "c)", attendu: ["2", "angle 2", "l'angle 2"] },
           ],
           figure: geo({ traits: [{ de: [0, 0], vers: [6, 0] }, { de: [0, 0], vers: [5.0883, 3.1795] }, { de: [7.5, 0], vers: [9.5, 0] }, { de: [7.5, 0], vers: [9.0094, 1.3121] }], arcs: [{ en: [0, 0], de: [6, 0], vers: [5.0883, 3.1795], label: "1", rayon: 40 }, { en: [7.5, 0], de: [9.5, 0], vers: [9.0094, 1.3121], label: "2", rayon: 24 }] }),
           correction:
-            "a) La mesure d'un angle, c'est son OUVERTURE, pas la longueur de ses côtés.\nPour comparer, je décalque l'angle $2$ et je pose son sommet sur celui de l'angle $1$, un côté sur l'autre. Le deuxième côté de l'angle $2$ passe AU-DESSUS de celui de l'angle $1$ : l'angle $2$ est plus ouvert.\nLéa a tort : c'est l'angle $2$ le plus grand.\nb) Le plus grand mesure $41°$ : c'est l'angle $2$. L'angle $1$ mesure $32°$.\n⛔ Le piège : juger un angle à la longueur de ses côtés. On peut prolonger les côtés d'un angle autant qu'on veut : sa mesure ne bouge pas.\nRéponse : a) non ; b) l'angle $2$ mesure $41°$.",
+            "a) La mesure d'un angle, c'est son OUVERTURE, pas la longueur de ses côtés. Léa a tort.\nb) Pour comparer, je décalque l'angle $2$ et je pose son sommet sur celui de l'angle $1$, un côté sur l'autre. Le deuxième côté de l'angle $2$ passe AU-DESSUS de celui de l'angle $1$ : l'angle $2$ est plus ouvert. C'est l'angle $2$ le plus grand.\nc) Le plus grand mesure $41°$ : c'est l'angle $2$. L'angle $1$ mesure $32°$.\n⛔ Le piège : juger un angle à la longueur de ses côtés. On peut prolonger les côtés d'un angle autant qu'on veut : sa mesure ne bouge pas.\nRéponse : a) non ; b) l'angle $2$ est le plus grand ; c) l'angle $2$ mesure $41°$.",
           micros: ["angle_estimer", "angle_lire", "angle_defi"],
         },
         {
@@ -532,31 +532,31 @@ export const exercicesAngleMesure5e: FicheExercicesData = {
         {
           titre: "Les rues de la ville",
           enonce:
-            "Dans une ville, deux avenues parallèles $(d_1)$ et $(d_2)$ sont coupées par un boulevard, en $A$ et en $B$. Une rue, en pointillés, passe par $A$ et coupe les avenues à angle droit. Les mesures sont des modèles.\na) En $A$, quel angle est opposé par le sommet à l'angle de $124°$ ? Combien mesure-t-il ?\nb) Calcule l'angle $x$, en $B$. Justifie.\nc) Calcule l'angle aigu que fait le boulevard avec les avenues.\nd) Calcule l'angle $y$, entre le boulevard et la rue.",
+            "Dans une ville, deux avenues parallèles $(d_1)$ et $(d_2)$ sont coupées par un boulevard, en $A$ et en $B$. Une rue, en pointillés, passe par $A$ et coupe les avenues à angle droit. Les mesures sont des modèles.\na) En $A$, quel angle est opposé par le sommet à l'angle de $124°$ ?\nb) Combien mesure cet angle opposé par le sommet ?\nc) Calcule l'angle $x$, en $B$.\nd) Justifie ta réponse au c).\ne) Calcule l'angle aigu que fait le boulevard avec les avenues.\nf) Calcule l'angle $y$, entre le boulevard et la rue.",
           reponses: [
-            { question: "a)", attendu: "124" },
             { question: "b)", attendu: "124" },
-            { question: "c)", attendu: "56" },
-            { question: "d)", attendu: "34" },
+            { question: "c)", attendu: "124" },
+            { question: "e)", attendu: "56" },
+            { question: "f)", attendu: "34" },
           ],
           figure: geo({ traits: [{ de: [0, 3.2], vers: [8, 3.2], chevrons: 1, nom: "(d1)", ou: [0.5, 3.65] }, { de: [0, 0], vers: [8, 0], chevrons: 1, nom: "(d2)", ou: [0.5, 0.45] }, { de: [2.4408, -0.829], vers: [5.7176, 4.029] }, { de: [5.1584, -0.8], vers: [5.1584, 4.4], couleur: GRIS, pointilles: true, nom: "rue", ou: [6.1, 4.2] }], arcs: [{ en: [5.1584, 3.2], de: [3, 0], vers: [8, 3.2], label: "124°" }, { en: [3, 0], de: [5.1584, 3.2], vers: [0, 0], label: "x", plein: true }, { en: [5.1584, 3.2], de: [5.7176, 4.029], vers: [5.1584, 4.4], label: "y", plein: true, rayon: 30 }, { en: [5.1584, 0], de: [8, 0], vers: [5.1584, 4.4], droit: true }], points: [{ en: [5.1584, 3.2], nom: "A", vers: "hg" }, { en: [3, 0], nom: "B", vers: "bd" }] }),
           correction:
-            "a) L'angle de $124°$ est sous $(d_1)$, à droite du boulevard. L'angle qui lui fait face est au-dessus de $(d_1)$, à gauche du boulevard. Ils sont opposés par le sommet, donc égaux : il mesure $124°$.\nb) L'angle $x$ est entre les avenues, à gauche du boulevard ; l'angle de $124°$ est entre les avenues, à droite. Ils sont alternes-internes. Les avenues sont parallèles : $x = 124°$.\nc) En $A$, l'angle aigu entre le boulevard et $(d_1)$ forme un angle plat avec l'angle de $124°$ : $180 - 124 = 56$. Il mesure $56°$. C'est le même avec $(d_2)$, par les angles correspondants.\nd) Au-dessus de $(d_1)$ et à droite du boulevard, l'angle de $56°$ et l'angle $y$ remplissent l'angle droit entre $(d_1)$ et la rue : ils sont complémentaires. $y = 90 - 56 = 34$, soit $34°$.\n⛔ Le piège au b) : oublier de citer les avenues PARALLÈLES. C'est cette condition qui rend les angles alternes-internes égaux.\nRéponse : a) $124°$ ; b) $x = 124°$ ; c) $56°$ ; d) $y = 34°$.",
+            "a) L'angle de $124°$ est sous $(d_1)$, à droite du boulevard. L'angle qui lui fait face est au-dessus de $(d_1)$, à gauche du boulevard.\nb) Ils sont opposés par le sommet, donc égaux : il mesure $124°$.\nc) $x = 124°$.\nd) L'angle $x$ est entre les avenues, à gauche du boulevard ; l'angle de $124°$ est entre les avenues, à droite. Ils sont alternes-internes. Les avenues sont parallèles : ces deux angles sont égaux.\ne) En $A$, l'angle aigu entre le boulevard et $(d_1)$ forme un angle plat avec l'angle de $124°$ : $180 - 124 = 56$. Il mesure $56°$. C'est le même avec $(d_2)$, par les angles correspondants.\nf) Au-dessus de $(d_1)$ et à droite du boulevard, l'angle de $56°$ et l'angle $y$ remplissent l'angle droit entre $(d_1)$ et la rue : ils sont complémentaires. $y = 90 - 56 = 34$, soit $34°$.\n⛔ Le piège au d) : oublier de citer les avenues PARALLÈLES. C'est cette condition qui rend les angles alternes-internes égaux.\nRéponse : a) l'angle au-dessus de $(d_1)$, à gauche du boulevard ; b) $124°$ ; c) $x = 124°$ ; d) angles alternes-internes et avenues parallèles ; e) $56°$ ; f) $y = 34°$.",
           micros: ["angle_paralleles", "angle_paires", "angle_lire"],
         },
         {
           titre: "L'horloge",
           enonce:
-            "Le cadran d'une horloge porte $12$ nombres régulièrement espacés. Un tour complet mesure $360°$.\na) Vus du centre, quel angle sépare deux nombres qui se suivent, par exemple $12$ et $1$ ?\nb) Quel angle font les deux aiguilles à $5$ h ? Est-il aigu ou obtus ?\nc) Et à $9$ h ?\nd) Défi : quel angle font-elles à $3$ h $30$ ?",
+            "Le cadran d'une horloge porte $12$ nombres régulièrement espacés. Un tour complet mesure $360°$.\na) Vus du centre, quel angle sépare deux nombres qui se suivent, par exemple $12$ et $1$ ?\nb) Quel angle font les deux aiguilles à $5$ h ?\nc) L'angle des aiguilles à $5$ h est-il aigu ou obtus ?\nd) Quel angle font les deux aiguilles à $9$ h ?\ne) Défi : quel angle font-elles à $3$ h $30$ ?",
           reponses: [
             { question: "a)", attendu: "30" },
             { question: "b)", attendu: "150" },
-            { question: "b) type", attendu: ["obtus"] },
-            { question: "c)", attendu: "90" },
-            { question: "d)", attendu: "75" },
+            { question: "c)", attendu: ["obtus"] },
+            { question: "d)", attendu: "90" },
+            { question: "e)", attendu: "75" },
           ],
           correction:
-            "a) Les $12$ nombres partagent le tour en $12$ parts égales : $360 \\div 12 = 30$. Deux nombres voisins sont séparés de $30°$.\nb) À $5$ h, la grande aiguille est sur le $12$, la petite sur le $5$ : $5$ parts de $30°$. $5 \\times 30 = 150$, soit $150°$ : un angle obtus.\nc) À $9$ h, de $9$ à $12$, il y a $3$ parts : $3 \\times 30 = 90$. C'est un angle droit.\nd) À $3$ h $30$, la grande aiguille est sur le $6$. La petite n'est PLUS sur le $3$ : en une demi-heure, elle a fait la moitié du chemin vers le $4$, soit $30 \\div 2 = 15$ degrés.\nDe la petite aiguille au $4$ : $15°$. Du $4$ au $6$ : $2 \\times 30 = 60$ degrés. En tout : $15 + 60 = 75$, soit $75°$.\n⛔ Le piège du d) : laisser la petite aiguille sur le $3$ et répondre $90°$. La petite aiguille avance tout le temps, pas seulement à l'heure pile.\nRéponse : a) $30°$ ; b) $150°$, obtus ; c) $90°$, droit ; d) $75°$.",
+            "a) Les $12$ nombres partagent le tour en $12$ parts égales : $360 \\div 12 = 30$. Deux nombres voisins sont séparés de $30°$.\nb) À $5$ h, la grande aiguille est sur le $12$, la petite sur le $5$ : $5$ parts de $30°$. $5 \\times 30 = 150$, soit $150°$.\nc) $150°$ est entre $90°$ et $180°$ : c'est un angle obtus.\nd) À $9$ h, de $9$ à $12$, il y a $3$ parts : $3 \\times 30 = 90$. C'est un angle droit.\ne) À $3$ h $30$, la grande aiguille est sur le $6$. La petite n'est PLUS sur le $3$ : en une demi-heure, elle a fait la moitié du chemin vers le $4$, soit $30 \\div 2 = 15$ degrés.\nDe la petite aiguille au $4$ : $15°$. Du $4$ au $6$ : $2 \\times 30 = 60$ degrés. En tout : $15 + 60 = 75$, soit $75°$.\n⛔ Le piège du e) : laisser la petite aiguille sur le $3$ et répondre $90°$. La petite aiguille avance tout le temps, pas seulement à l'heure pile.\nRéponse : a) $30°$ ; b) $150°$ ; c) obtus ; d) $90°$, droit ; e) $75°$.",
           schema: ecranSeulement(
             deux(
               geo({ horloge: { centre: [0, 0], rayon: 4 }, traits: [{ de: [0, 0], vers: [1.1, -1.9053], couleur: ORANGE }, { de: [0, 0], vers: [0, 3.2] }], arcs: [{ en: [0, 0], de: [1.1, -1.9053], vers: [0, 3.2], label: "150°", plein: true, rayon: 18 }] }),
@@ -585,15 +585,15 @@ export const exercicesAngleMesure5e: FicheExercicesData = {
         {
           titre: "L'ombre des poteaux",
           enonce:
-            "Le Soleil est si loin que ses rayons arrivent presque parallèles : on les dessine parallèles. Deux poteaux verticaux sont plantés sur un sol horizontal. Le rayon qui passe par le haut du premier poteau fait un angle de $41°$ avec le sol. Les mesures sont des modèles.\na) Quel angle $a$ le rayon fait-il avec le sol, au bout de l'ombre du deuxième poteau ? Justifie.\nb) Calcule l'angle $b$, entre le rayon et le premier poteau.\nc) En fin de matinée, les rayons font $58°$ avec le sol. L'ombre du premier poteau devient-elle plus longue ou plus courte ?",
+            "Le Soleil est si loin que ses rayons arrivent presque parallèles : on les dessine parallèles. Deux poteaux verticaux sont plantés sur un sol horizontal. Le rayon qui passe par le haut du premier poteau fait un angle de $41°$ avec le sol. Les mesures sont des modèles.\na) Quel angle $a$ le rayon fait-il avec le sol, au bout de l'ombre du deuxième poteau ?\nb) Justifie ta réponse.\nc) Calcule l'angle $b$, entre le rayon et le premier poteau.\nd) En fin de matinée, les rayons font $58°$ avec le sol. L'ombre du premier poteau devient-elle plus longue ou plus courte ?",
           reponses: [
             { question: "a)", attendu: "41" },
-            { question: "b)", attendu: "49" },
-            { question: "c)", attendu: ["plus courte", "courte"] },
+            { question: "c)", attendu: "49" },
+            { question: "d)", attendu: ["plus courte", "courte"] },
           ],
           figure: geo({ traits: [{ de: [-1, 0], vers: [8, 0], nom: "sol", ou: [7.6, 0.4] }, { de: [0, 0], vers: [0, 2.5], couleur: VIOLET }, { de: [5, 0], vers: [5, 1.5], couleur: VIOLET }, { de: [-0.6792, 3.0905], vers: [2.8759, 0], couleur: ORANGE, pointilles: true }, { de: [3.9434, 2.4185], vers: [6.7256, 0], couleur: ORANGE, pointilles: true }], arcs: [{ en: [2.8759, 0], de: [-0.6792, 3.0905], vers: [-1, 0], label: "41°", rayon: 30 }, { en: [6.7256, 0], de: [3.9434, 2.4185], vers: [5, 0], label: "a", plein: true, rayon: 30 }, { en: [0, 2.5], de: [0, 0], vers: [2.8759, 0], label: "b", plein: true, rayon: 20 }, { en: [0, 0], de: [8, 0], vers: [0, 2.5], droit: true }] }),
           correction:
-            "a) Les deux rayons sont parallèles, et le sol les coupe : c'est une sécante. Les angles au bout des deux ombres sont à la même position : ils sont correspondants. Donc $a = 41°$.\nb) Le poteau est vertical, le sol horizontal : ils font un angle droit. Le poteau, son ombre et le rayon forment un triangle, et les trois angles d'un triangle font $180°$ : $b = 180 - 90 - 41 = 49$, soit $49°$.\n⭐ Autrement dit, les deux angles aigus de ce triangle sont complémentaires : $41 + 49 = 90$.\nc) Avec $58°$, le rayon arrive plus « debout », plus près de la verticale. Il touche le sol plus près du pied du poteau : l'ombre est plus courte.\n⛔ Le piège au a) : croire que l'angle dépend de la hauteur du poteau. Le deuxième poteau est plus petit, mais le rayon arrive avec la même inclinaison : l'angle est le même.\nRéponse : a) $a = 41°$ ; b) $b = 49°$ ; c) plus courte.",
+            "a) $a = 41°$.\nb) Les deux rayons sont parallèles, et le sol les coupe : c'est une sécante. Les angles au bout des deux ombres sont à la même position : ils sont correspondants. Donc $a = 41°$.\nc) Le poteau est vertical, le sol horizontal : ils font un angle droit. Le poteau, son ombre et le rayon forment un triangle, et les trois angles d'un triangle font $180°$ : $b = 180 - 90 - 41 = 49$, soit $49°$.\n⭐ Autrement dit, les deux angles aigus de ce triangle sont complémentaires : $41 + 49 = 90$.\nd) Avec $58°$, le rayon arrive plus « debout », plus près de la verticale. Il touche le sol plus près du pied du poteau : l'ombre est plus courte.\n⛔ Le piège au a) : croire que l'angle dépend de la hauteur du poteau. Le deuxième poteau est plus petit, mais le rayon arrive avec la même inclinaison : l'angle est le même.\nRéponse : a) $a = 41°$ ; b) les angles sont correspondants, avec des rayons parallèles ; c) $b = 49°$ ; d) plus courte.",
           schema: ecranSeulement(
             geo({ traits: [{ de: [-1, 0], vers: [3.5, 0] }, { de: [0, 0], vers: [0, 2.5], couleur: VIOLET }, { de: [-0.6792, 3.0905], vers: [2.8759, 0], couleur: ORANGE, pointilles: true }, { de: [-0.4769, 3.2632], vers: [1.5622, 0], couleur: ORANGE }], arcs: [{ en: [2.8759, 0], de: [-0.6792, 3.0905], vers: [-1, 0], label: "41°", rayon: 34 }, { en: [1.5622, 0], de: [-0.4769, 3.2632], vers: [-1, 0], label: "58°", plein: true, rayon: 20 }] }),
           ),

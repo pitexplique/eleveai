@@ -565,14 +565,14 @@ export const exercicesSolides4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un crayon à papier neuf, pas encore taillé, a la forme d'un prisme droit à base hexagonale (six côtés).\na) Combien a-t-il de faces ? De quelles formes ?\nb) Combien a-t-il d'arêtes ?\nc) Combien a-t-il de sommets ?",
+            "Un crayon à papier neuf, pas encore taillé, a la forme d'un prisme droit à base hexagonale (six côtés).\na) Combien a-t-il de faces ?\nb) Quelles sont les formes de ces faces ?\nc) Combien a-t-il d'arêtes ?\nd) Combien a-t-il de sommets ?",
           reponses: [
             { question: "a)", attendu: "8" },
-            { question: "b)", attendu: "18" },
-            { question: "c)", attendu: "12" },
+            { question: "c)", attendu: "18" },
+            { question: "d)", attendu: "12" },
           ],
           correction:
-            "Je compte par groupes : les deux bases, puis ce qui les relie.\na) Deux bases hexagonales, aux deux bouts du crayon, et une face rectangulaire par côté de l'hexagone, soit 6 rectangles. En tout $2 + 6 = 8$ faces.\nb) Chaque hexagone a 6 côtés : $6 + 6 = 12$ arêtes autour des bases, plus 6 arêtes dans la longueur du crayon. En tout $12 + 6 = 18$ arêtes.\nc) 6 sommets à chaque bout : $6 + 6 = 12$ sommets.\n⭐ Contrôle : $8 - 18 + 12 = 2$, la relation d'Euler est vérifiée.\n⛔ Le piège : ne compter que ce que je vois. Sur le dessin, 5 arêtes sont en pointillés, cachées derrière le crayon : je compte 18, pas 13.\nRéponse : 8 faces (2 hexagones et 6 rectangles), 18 arêtes, 12 sommets.",
+            "Je compte par groupes : les deux bases, puis ce qui les relie.\na) Deux bases, aux deux bouts du crayon, et une face par côté de l'hexagone, soit 6 faces de plus. En tout $2 + 6 = 8$ faces.\nb) Les deux bases sont des hexagones, les 6 autres faces des rectangles.\nc) Chaque hexagone a 6 côtés : $6 + 6 = 12$ arêtes autour des bases, plus 6 arêtes dans la longueur du crayon. En tout $12 + 6 = 18$ arêtes.\nd) 6 sommets à chaque bout : $6 + 6 = 12$ sommets.\n⭐ Contrôle : $8 - 18 + 12 = 2$, la relation d'Euler est vérifiée.\n⛔ Le piège : ne compter que ce que je vois. Sur le dessin, 5 arêtes sont en pointillés, cachées derrière le crayon : je compte 18, pas 13.\nRéponse : a) 8 faces ; b) 2 hexagones et 6 rectangles ; c) 18 arêtes ; d) 12 sommets.",
           schema: solide({ sommets: { A: [0, 2.4, 1.2], B: [0, 1.8, 2.24], C: [0, 0.6, 2.24], D: [0, 0, 1.2], E: [0, 0.6, 0.16], F: [0, 1.8, 0.16], G: [8, 2.4, 1.2], H: [8, 1.8, 2.24], I: [8, 0.6, 2.24], J: [8, 0, 1.2], K: [8, 0.6, 0.16], L: [8, 1.8, 0.16] }, aretes: ["AB", "BC", "CD", "DE", "EF", "FA", "GH", "HI", "IJ", "JK", "KL", "LG", "AG", "BH", "CI", "DJ", "EK", "FL"], cachees: ["AB", "AF", "AG", "EF", "FL"], faces: ["ABCDEF", "GHIJKL"] }),
           micros: ["vision_reconnaitre", "vision_defi"],
         },
@@ -648,14 +648,14 @@ export const exercicesSolides4e: FicheExercicesData = {
         },
         {
           enonce:
-            "ABCDEF est un prisme droit en forme de toit. Sa base ABC est un triangle isocèle en C, avec AB = 4 cm et une hauteur de 3 cm ; ses arêtes latérales mesurent 6 cm.\na) On le coupe par un plan parallèle à ses bases. Quelle est la nature de la section ?\nb) On le coupe par un plan parallèle à la face ABED, celle du dessous. Quelle est la nature de la section ? Quelle est sa longueur ?",
+            "ABCDEF est un prisme droit en forme de toit. Sa base ABC est un triangle isocèle en C, avec AB = 4 cm et une hauteur de 3 cm ; ses arêtes latérales mesurent 6 cm.\na) On le coupe par un plan parallèle à ses bases. Quelle est la nature de la section ?\nb) On le coupe par un plan parallèle à la face ABED, celle du dessous. Quelle est la nature de la section ?\nc) Quelle est la longueur de cette section ?",
           reponses: [
             { question: "a)", attendu: ["triangle isocèle", "un triangle isocèle", "une triangle isocèle"] },
             { question: "b)", attendu: ["rectangle", "un rectangle", "une rectangle"] },
-            { question: "b) long.", attendu: "6" },
+            { question: "c)", attendu: "6" },
           ],
           correction:
-            "a) Le plan est parallèle aux bases : il coupe le prisme comme une tranche. La section est un triangle identique à la base : un triangle isocèle de 4 cm de base et 3 cm de hauteur (à gauche sur le schéma).\nb) La face ABED est un rectangle. Le plan parallèle à cette face coupe chaque base selon un segment horizontal, et ces deux segments sont reliés par deux segments parallèles aux arêtes latérales : la section est un rectangle (à droite sur le schéma). Sa longueur est celle des arêtes latérales, 6 cm.\n⛔ Le piège : croire que la section d'un prisme a toujours la forme de sa base. C'est vrai si le plan est parallèle aux bases ; parallèle à une face latérale, c'est un rectangle.\nRéponse : a) un triangle isocèle identique à ABC ; b) un rectangle de 6 cm de long.",
+            "a) Le plan est parallèle aux bases : il coupe le prisme comme une tranche. La section est un triangle identique à la base : un triangle isocèle de 4 cm de base et 3 cm de hauteur (à gauche sur le schéma).\nb) La face ABED est un rectangle. Le plan parallèle à cette face coupe chaque base selon un segment horizontal, et ces deux segments sont reliés par deux segments parallèles aux arêtes latérales : la section est un rectangle (à droite sur le schéma).\nc) Sa longueur est celle des arêtes latérales, 6 cm.\n⛔ Le piège : croire que la section d'un prisme a toujours la forme de sa base. C'est vrai si le plan est parallèle aux bases ; parallèle à une face latérale, c'est un rectangle.\nRéponse : a) un triangle isocèle identique à ABC ; b) un rectangle ; c) 6 cm de long.",
           schema: ensemble(
             [
               solide({ sommets: { A: [0, 0, 0], B: [4, 0, 0], C: [2, 0, 3], D: [0, 6, 0], E: [4, 6, 0], F: [2, 6, 3] }, aretes: ["AB", "BC", "CA", "DE", "EF", "FD", "AD", "BE", "CF"], cachees: ["AD", "DE", "DF"], noms: { A: "bg", B: "bd", C: "hg", D: "b", E: "d", F: "h" }, plan: [[0, 3, 0], [4, 3, 0], [2, 3, 3]] }),
@@ -697,15 +697,15 @@ export const exercicesSolides4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Voici le patron d'un solide (les longueurs sont en cm).\na) Quel est ce solide ? Combien a-t-il de faces ?\nb) Quelle est la longueur du bord marqué « ? » ? Justifier sans mesurer.\nc) Contre quel bord vient se coller le côté de 5 cm du triangle du haut ?",
+            "Voici le patron d'un solide (les longueurs sont en cm).\na) Quel est ce solide ?\nb) Combien ce solide a-t-il de faces ?\nc) Quelle est la longueur du bord marqué « ? » ?\nd) Justifier cette longueur sans mesurer.\ne) Contre quel bord vient se coller le côté de 5 cm du triangle du haut ?",
           reponses: [
             { question: "a)", attendu: ["prisme droit à base triangulaire", "un prisme droit à base triangulaire", "prisme à base triangulaire", "prisme triangulaire", "prisme droit triangulaire"] },
-            { question: "a) fac.", attendu: "5" },
-            { question: "b)", attendu: "5", unite: "cm" },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: "5", unite: "cm" },
           ],
           figure: aPlat([{ pts: [[0, 0], [3, 0], [3, 8], [0, 8]] }, { pts: [[3, 0], [7, 0], [7, 8], [3, 8]] }, { pts: [[7, 0], [12, 0], [12, 8], [7, 8]] }, { pts: [[3, 8], [7, 8], [3, 11]] }, { pts: [[3, 0], [3, -3], [7, 0]] }], [{ de: [0, 0], a: [0, 8], texte: "8 cm", cote: "g" }, { de: [0, 0], a: [3, 0], texte: "3 cm", cote: "b" }, { de: [3, 8], a: [7, 8], texte: "4 cm", cote: "b" }, { de: [3, 8], a: [3, 11], texte: "3 cm", cote: "g" }, { de: [3, 11], a: [7, 8], texte: "5 cm", cote: "hd" }, { de: [7, 0], a: [12, 0], texte: "?", cote: "b" }], 14),
           correction:
-            "a) Trois rectangles côte à côte et deux triangles identiques, un en haut et un en bas : deux bases triangulaires reliées par des rectangles. C'est le patron d'un prisme droit à base triangulaire. Il a $2 + 3 = 5$ faces.\nb) Quand je replie, chaque rectangle vient border UN côté du triangle : la largeur de chaque rectangle est la longueur d'un côté de la base. Les côtés du triangle mesurent 3 cm, 4 cm et 5 cm ; les deux premiers rectangles ont 3 cm et 4 cm de large. Le troisième a donc 5 cm de large.\nc) Je replie le triangle du haut sur le rectangle de 4 cm : son côté de 3 cm vient contre le haut du rectangle de 3 cm, et son côté de 5 cm contre le haut du rectangle de 5 cm. Les bords qui se collent ont la même couleur sur le schéma.\n⛔ Le piège : chercher « ? » avec la règle, ou deviner 4 cm. Deux bords qui se collent ont la même longueur : c'est ce qui donne la réponse.\nRéponse : un prisme droit à base triangulaire, 5 faces ; ? = 5 cm ; contre le haut du rectangle de 5 cm.",
+            "a) Trois rectangles côte à côte et deux triangles identiques, un en haut et un en bas : deux bases triangulaires reliées par des rectangles. C'est le patron d'un prisme droit à base triangulaire.\nb) Il a $2 + 3 = 5$ faces.\nc) Le bord « ? » mesure 5 cm.\nd) Quand je replie, chaque rectangle vient border UN côté du triangle : la largeur de chaque rectangle est la longueur d'un côté de la base. Les côtés du triangle mesurent 3 cm, 4 cm et 5 cm ; les deux premiers rectangles ont 3 cm et 4 cm de large. Le troisième a donc 5 cm de large.\ne) Je replie le triangle du haut sur le rectangle de 4 cm : son côté de 3 cm vient contre le haut du rectangle de 3 cm, et son côté de 5 cm contre le haut du rectangle de 5 cm. Les bords qui se collent ont la même couleur sur le schéma.\n⛔ Le piège : chercher « ? » avec la règle, ou deviner 4 cm. Deux bords qui se collent ont la même longueur : c'est ce qui donne la réponse.\nRéponse : a) un prisme droit à base triangulaire ; b) 5 faces ; c) ? = 5 cm ; d) chaque rectangle borde un côté du triangle ; e) contre le haut du rectangle de 5 cm.",
           schema: aPlat([{ pts: [[0, 0], [3, 0], [3, 8], [0, 8]] }, { pts: [[3, 0], [7, 0], [7, 8], [3, 8]] }, { pts: [[7, 0], [12, 0], [12, 8], [7, 8]] }, { pts: [[3, 8], [7, 8], [3, 11]] }, { pts: [[3, 0], [3, -3], [7, 0]] }], [{ de: [0, 8], a: [3, 8], couleur: "#16a34a" }, { de: [3, 8], a: [3, 11], couleur: "#16a34a" }, { de: [7, 8], a: [12, 8], couleur: "#dc2626" }, { de: [3, 11], a: [7, 8], couleur: "#dc2626" }, { de: [0, 0], a: [3, 0], couleur: "#7c3aed" }, { de: [3, 0], a: [3, -3], couleur: "#7c3aed" }, { de: [7, 0], a: [12, 0], texte: "5 cm", cote: "b", couleur: "#ea580c" }, { de: [3, -3], a: [7, 0], couleur: "#ea580c" }, { de: [0, 0], a: [0, 8], couleur: "#0891b2" }, { de: [12, 0], a: [12, 8], couleur: "#0891b2" }], 14),
           micros: ["vision_representation", "vision_reconnaitre"],
         },
@@ -750,15 +750,15 @@ export const exercicesSolides4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un bloc de mousse a la forme d'un pavé droit ABCDEFGH, avec AB = 12 cm, BC = 5 cm et AE = 7 cm (ABCD est la face du dessous). On le coupe d'un seul trait vertical, qui passe par les arêtes [AE] et [CG].\na) Quelle est la nature de la section ACGE ?\nb) Calculer AC.\nc) Donner les dimensions de la section, puis comparer son aire à celle de la face ABFE.",
+            "Un bloc de mousse a la forme d'un pavé droit ABCDEFGH, avec AB = 12 cm, BC = 5 cm et AE = 7 cm (ABCD est la face du dessous). On le coupe d'un seul trait vertical, qui passe par les arêtes [AE] et [CG].\na) Quelle est la nature de la section ACGE ?\nb) Calculer AC.\nc) Donner les dimensions de la section.\nd) Comparer l'aire de la section à celle de la face ABFE.",
           reponses: [
             { question: "a)", attendu: ["rectangle", "un rectangle", "une rectangle"] },
             { question: "b)", attendu: "13" },
-            { question: "c) dim.", attendu: "13 ; 7" },
-            { question: "c) aire", attendu: "91" },
+            { question: "c)", attendu: "13 ; 7" },
+            { question: "d)", attendu: "91" },
           ],
           correction:
-            "a) Les arêtes [AE] et [CG] sont verticales, parallèles et de même longueur, 7 cm. La section a deux côtés verticaux, et deux côtés [AC] et [EG] sur le dessous et sur le dessus : c'est un rectangle.\nb) [AC] est une diagonale du rectangle ABCD. Le triangle ABC est rectangle en B, donc d'après le théorème de Pythagore : $AC^2 = 12^2 + 5^2 = 144 + 25 = 169$, et $AC = 13$ cm.\nc) La section est un rectangle de 13 cm sur 7 cm. Son aire : $13 \\times 7 = 91$ cm². Celle de la face ABFE : $12 \\times 7 = 84$ cm². La section est plus grande que la face de devant.\n⛔ Le piège : croire que la coupe en diagonale a la taille d'une face. Elle traverse le bloc en biais : sa largeur est la diagonale, plus longue que chaque côté.\nRéponse : un rectangle de 13 cm sur 7 cm, d'aire 91 cm², plus grand que la face ABFE (84 cm²).",
+            "a) Les arêtes [AE] et [CG] sont verticales, parallèles et de même longueur, 7 cm. La section a deux côtés verticaux, et deux côtés [AC] et [EG] sur le dessous et sur le dessus : c'est un rectangle.\nb) [AC] est une diagonale du rectangle ABCD. Le triangle ABC est rectangle en B, donc d'après le théorème de Pythagore : $AC^2 = 12^2 + 5^2 = 144 + 25 = 169$, et $AC = 13$ cm.\nc) La section est un rectangle de 13 cm sur 7 cm.\nd) Son aire : $13 \\times 7 = 91$ cm². Celle de la face ABFE : $12 \\times 7 = 84$ cm². La section est plus grande que la face de devant.\n⛔ Le piège : croire que la coupe en diagonale a la taille d'une face. Elle traverse le bloc en biais : sa largeur est la diagonale, plus longue que chaque côté.\nRéponse : un rectangle de 13 cm sur 7 cm, d'aire 91 cm², plus grand que la face ABFE (84 cm²).",
           schema: ensemble([
             pave(12, 5, 7, ["AD", "CD", "DH"], { noms: { A: "bg", B: "bd", C: "d", E: "hg", G: "hd" }, plan: [[0, 0, 0], [12, 5, 0], [12, 5, 7], [0, 0, 7]] }),
             aPlat([{ pts: [[0, 0], [13, 0], [13, 7], [0, 7]], couleur: "#fed7aa" }, { pts: [[15, 0], [27, 0], [27, 7], [15, 7]] }], [{ de: [0, 0], a: [13, 0], texte: "13 cm", cote: "b" }, { de: [0, 0], a: [0, 7], texte: "7 cm", cote: "g" }, { de: [15, 0], a: [27, 0], texte: "12 cm", cote: "b" }], 7),
@@ -782,30 +782,30 @@ export const exercicesSolides4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une maison est modélisée par le solide ci-dessous : des murs de 6 m de long, 4 m de large et 3 m de haut, et un toit à deux pentes dont le faîte est à 5 m du sol.\na) Montrer que ce solide est un prisme droit. Quelles sont ses bases ?\nb) Compter ses faces, ses arêtes et ses sommets.\nc) Dessiner sa vue de face, sa vue de droite et sa vue de dessus.",
+            "Une maison est modélisée par le solide ci-dessous : des murs de 6 m de long, 4 m de large et 3 m de haut, et un toit à deux pentes dont le faîte est à 5 m du sol.\na) Montrer que ce solide est un prisme droit.\nb) Quelles sont ses bases ?\nc) Compter ses faces, ses arêtes et ses sommets.\nd) Dessiner sa vue de face, sa vue de droite et sa vue de dessus.",
           reponses: [
-            { question: "faces", attendu: "7" },
-            { question: "arêtes", attendu: "15" },
-            { question: "sommets", attendu: "10" },
+            { question: "c) faces", attendu: "7" },
+            { question: "c) arêtes", attendu: "15" },
+            { question: "c) sommets", attendu: "10" },
           ],
           figure: solide({ sommets: { A: [0, 0, 0], B: [6, 0, 0], C: [6, 4, 0], D: [0, 4, 0], E: [0, 0, 3], F: [6, 0, 3], G: [6, 4, 3], H: [0, 4, 3], I: [0, 2, 5], J: [6, 2, 5] }, aretes: ["AB", "BC", "CD", "DA", "AE", "BF", "CG", "DH", "EF", "HG", "EI", "HI", "FJ", "GJ", "IJ"], cachees: ["AD", "CD", "DH", "GH", "HI"] }),
           correction:
-            "a) Je cherche deux faces identiques et parallèles : les deux pignons, à gauche et à droite, sont des pentagones identiques (un rectangle de 4 m sur 3 m surmonté d'un triangle). Ils sont reliés par des rectangles : le sol, les deux longs murs et les deux pans du toit. C'est un prisme droit à base pentagonale, couché sur une face.\nb) Faces : 2 pentagones et 5 rectangles, soit 7 faces. Arêtes : 5 autour de chaque pentagone, $5 + 5 = 10$, plus 5 dans la longueur : $10 + 5 = 15$ arêtes. Sommets : $5 + 5 = 10$.\nc) De face, je vois le long mur et, au-dessus, le pan du toit qui monte vers le faîte : un rectangle de 6 m sur 5 m, coupé par la ligne du bas du toit à 3 m. De droite, je vois le pignon : le pentagone. De dessus, je vois les deux pans du toit : un rectangle de 6 m sur 4 m, partagé en son milieu par le faîte.\n⛔ Le piège : voir deux solides, un pavé et un toit, et additionner leurs faces : $6 + 5 = 11$. Le plafond commun disparaît, et chaque pignon (rectangle et triangle) ne forme qu'UNE face : il en reste 7.\nRéponse : un prisme droit à base pentagonale (les pignons) ; 7 faces, 15 arêtes, 10 sommets.",
+            "a) Je cherche deux faces identiques et parallèles : les deux pignons, à gauche et à droite, sont des pentagones identiques (un rectangle de 4 m sur 3 m surmonté d'un triangle). Ils sont reliés par des rectangles : le sol, les deux longs murs et les deux pans du toit. C'est un prisme droit, couché sur une face.\nb) Ses bases sont les deux pignons : c'est un prisme droit à base pentagonale.\nc) Faces : 2 pentagones et 5 rectangles, soit 7 faces. Arêtes : 5 autour de chaque pentagone, $5 + 5 = 10$, plus 5 dans la longueur : $10 + 5 = 15$ arêtes. Sommets : $5 + 5 = 10$.\nd) De face, je vois le long mur et, au-dessus, le pan du toit qui monte vers le faîte : un rectangle de 6 m sur 5 m, coupé par la ligne du bas du toit à 3 m. De droite, je vois le pignon : le pentagone. De dessus, je vois les deux pans du toit : un rectangle de 6 m sur 4 m, partagé en son milieu par le faîte.\n⛔ Le piège : voir deux solides, un pavé et un toit, et additionner leurs faces : $6 + 5 = 11$. Le plafond commun disparaît, et chaque pignon (rectangle et triangle) ne forme qu'UNE face : il en reste 7.\nRéponse : un prisme droit à base pentagonale (les pignons) ; 7 faces, 15 arêtes, 10 sommets.",
           schema: vues([{ titre: "de face", poly: [[0, 0], [6, 0], [6, 5], [0, 5]], lignes: [[[0, 3], [6, 3]]] }, { titre: "de droite", poly: [[0, 0], [4, 0], [4, 3], [2, 5], [0, 3]] }, { titre: "de dessus", poly: [[0, 0], [6, 0], [6, 4], [0, 4]], lignes: [[[0, 2], [6, 2]]] }], 16),
           micros: ["vision_reconnaitre", "vision_vues", "vision_defi"],
         },
         {
           enonce:
-            "Un cube en bois de 3 cm d'arête est peint en bleu sur ses six faces, puis découpé en petits cubes de 1 cm d'arête.\na) Combien obtient-on de petits cubes ?\nb) Combien ont 3 faces peintes ? 2 faces ? 1 face ? Aucune ?",
+            "Un cube en bois de 3 cm d'arête est peint en bleu sur ses six faces, puis découpé en petits cubes de 1 cm d'arête.\na) Combien obtient-on de petits cubes ?\nb) Combien de petits cubes ont 3 faces peintes ?\nc) Combien de petits cubes ont 2 faces peintes ?\nd) Combien de petits cubes ont une seule face peinte ?\ne) Combien de petits cubes n'ont aucune face peinte ?",
           reponses: [
             { question: "a)", attendu: "27" },
-            { question: "b) 3 f.", attendu: "8" },
-            { question: "b) 2 f.", attendu: "12" },
-            { question: "b) 1 f.", attendu: "6" },
-            { question: "b) 0 f.", attendu: "1" },
+            { question: "b)", attendu: "8" },
+            { question: "c)", attendu: "12" },
+            { question: "d)", attendu: "6" },
+            { question: "e)", attendu: "1" },
           ],
           correction:
-            "a) 3 couches de 3 rangées de 3 cubes : $3 \\times 3 \\times 3 = 27$ petits cubes.\nb) Je classe les petits cubes selon leur place dans le grand cube (les couleurs du schéma).\nLes cubes des coins ont 3 faces peintes. Un cube a 8 sommets : 8 cubes.\nLes cubes au milieu d'une arête ont 2 faces peintes. Il y en a un par arête, et un cube a 12 arêtes : 12 cubes.\nLes cubes au centre d'une face ont 1 face peinte. Un par face : 6 cubes.\nLe cube tout au centre n'a aucune face peinte : 1 cube, invisible de l'extérieur.\n⭐ Contrôle : $8 + 12 + 6 + 1 = 27$.\n⛔ Le piège : oublier le cube du centre, qu'on ne voit sur aucun dessin. Le contrôle par le total le retrouve.\nRéponse : 27 cubes ; 8 avec 3 faces peintes, 12 avec 2, 6 avec 1, et 1 sans peinture.",
+            "a) 3 couches de 3 rangées de 3 cubes : $3 \\times 3 \\times 3 = 27$ petits cubes.\nb) Je classe les petits cubes selon leur place dans le grand cube (les couleurs du schéma).\nLes cubes des coins ont 3 faces peintes. Un cube a 8 sommets : 8 cubes.\nc) Les cubes au milieu d'une arête ont 2 faces peintes. Il y en a un par arête, et un cube a 12 arêtes : 12 cubes.\nd) Les cubes au centre d'une face ont 1 face peinte. Un par face : 6 cubes.\ne) Le cube tout au centre n'a aucune face peinte : 1 cube, invisible de l'extérieur.\n⭐ Contrôle : $8 + 12 + 6 + 1 = 27$.\n⛔ Le piège : oublier le cube du centre, qu'on ne voit sur aucun dessin. Le contrôle par le total le retrouve.\nRéponse : a) 27 cubes ; b) 8 avec 3 faces peintes ; c) 12 avec 2 ; d) 6 avec 1 ; e) 1 sans peinture.",
           schema: ensemble([
             empilement([[3, 3, 3], [3, 3, 3], [3, 3, 3]], { peint: true }),
             tableauProba(["faces peintes", "3", "2", "1", "0"], [["petits cubes", "8", "12", "6", "1"]]),
@@ -850,16 +850,16 @@ export const exercicesSolides4e: FicheExercicesData = {
         {
           titre: "Le silo à grain",
           enonce:
-            "Un silo à grain est formé d'un cylindre de 6 m de diamètre et de 10 m de haut, surmonté d'un toit en forme de cône, de même diamètre et de 2 m de haut.\na) Décrire sa vue de dessus et sa vue de face.\nb) On coupe le silo par un plan horizontal à 4 m du sol. Quelle est la section ? Donner son rayon.\nc) Même question à 11 m du sol, au milieu de la hauteur du toit.\nd) On coupe le silo par un plan vertical qui passe par son axe. Quelle est la forme de la section ?",
+            "Un silo à grain est formé d'un cylindre de 6 m de diamètre et de 10 m de haut, surmonté d'un toit en forme de cône, de même diamètre et de 2 m de haut.\na) Décrire sa vue de dessus et sa vue de face.\nb) On coupe le silo par un plan horizontal à 4 m du sol. Quelle est la section ?\nc) Donner le rayon de cette section.\nd) On coupe le silo par un plan horizontal à 11 m du sol, au milieu de la hauteur du toit. Quelle est la section ?\ne) Donner le rayon de cette section.\nf) On coupe le silo par un plan vertical qui passe par son axe. Quelle est la forme de la section ?",
           reponses: [
             { question: "b)", attendu: ["disque", "un disque", "une disque"] },
-            { question: "b) rayon", attendu: "3" },
-            { question: "c)", attendu: ["disque", "un disque", "une disque"] },
-            { question: "c) rayon", attendu: "1,5" },
-            { question: "d)", attendu: ["pentagone", "un pentagone", "une pentagone"] },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: ["disque", "un disque", "une disque"] },
+            { question: "e)", attendu: "1,5" },
+            { question: "f)", attendu: ["pentagone", "un pentagone", "une pentagone"] },
           ],
           correction:
-            "a) De dessus, je vois le toit, qui est rond : un disque de 3 m de rayon, dont le centre est la pointe du toit. De face, je vois un rectangle de 6 m sur 10 m (le cylindre), surmonté d'un triangle isocèle de 6 m de base et 2 m de haut (le cône).\nb) À 4 m, le plan coupe le cylindre parallèlement à sa base : la section est un disque de même rayon que la base, $6 \\div 2 = 3$ m.\nc) À 11 m, le plan coupe le toit, 1 m au-dessus de sa base : la section est encore un disque, mais plus petit. Sur la vue de face, le toit est un triangle ; à mi-hauteur, le plan passe par les milieux de ses deux côtés. D'après le théorème des milieux, la largeur y est la moitié de la base : $6 \\div 2 = 3$ m de diamètre, donc un rayon de $3 \\div 2 = 1{,}5$ m.\nd) Le plan contient l'axe : il coupe le cylindre selon un rectangle de 6 m sur 10 m, et le cône selon un triangle. La section a la même forme que la vue de face : un pentagone, un rectangle surmonté d'un triangle.\n⛔ Le piège : donner 3 m de rayon au c), comme dans le cylindre. Le cône se resserre vers la pointe : sa section parallèle à la base est plus petite.\nRéponse : de dessus un disque, de face un rectangle surmonté d'un triangle ; à 4 m, un disque de rayon 3 m ; à 11 m, un disque de rayon 1,5 m ; par l'axe, un pentagone.",
+            "a) De dessus, je vois le toit, qui est rond : un disque de 3 m de rayon, dont le centre est la pointe du toit. De face, je vois un rectangle de 6 m sur 10 m (le cylindre), surmonté d'un triangle isocèle de 6 m de base et 2 m de haut (le cône).\nb) À 4 m, le plan coupe le cylindre parallèlement à sa base : la section est un disque.\nc) Ce disque a le même rayon que la base, $6 \\div 2 = 3$ m.\nd) À 11 m, le plan coupe le toit, 1 m au-dessus de sa base : la section est encore un disque, mais plus petit.\ne) Sur la vue de face, le toit est un triangle ; à mi-hauteur, le plan passe par les milieux de ses deux côtés. D'après le théorème des milieux, la largeur y est la moitié de la base : $6 \\div 2 = 3$ m de diamètre, donc un rayon de $3 \\div 2 = 1{,}5$ m.\nf) Le plan contient l'axe : il coupe le cylindre selon un rectangle de 6 m sur 10 m, et le cône selon un triangle. La section a la même forme que la vue de face : un pentagone, un rectangle surmonté d'un triangle.\n⛔ Le piège : donner 3 m de rayon au e), comme dans le cylindre. Le cône se resserre vers la pointe : sa section parallèle à la base est plus petite.\nRéponse : de dessus un disque, de face un rectangle surmonté d'un triangle ; à 4 m, un disque de rayon 3 m ; à 11 m, un disque de rayon 1,5 m ; par l'axe, un pentagone.",
           schema: ensemble([
             silo(3, 10, 2, [4, 11]),
             vues([{ titre: "à 4 m : rayon 3 m", cercle: 3 }, { titre: "à 11 m : rayon 1,5 m", cercle: 1.5 }], 12),
@@ -869,19 +869,19 @@ export const exercicesSolides4e: FicheExercicesData = {
         {
           titre: "Le bassin de la piscine",
           enonce:
-            "Le bassin d'une piscine mesure 25 m de long et 12,5 m de large (5 couloirs de 2,5 m). Sa profondeur passe régulièrement de 1 m au petit bain à 2 m au grand bain. L'eau du bassin, rempli à ras bord, forme un solide.\na) Quel est ce solide ? Quelles sont ses bases ?\nb) Combien a-t-il de faces, d'arêtes et de sommets ?\nc) On coupe l'eau par un plan vertical, dans le sens de la longueur, le long d'une ligne d'eau. Quelle est la section ?\nd) On la coupe par un plan vertical, dans le sens de la largeur, à 10 m du petit bain. Quelle est la section ? Donner ses dimensions.",
+            "Le bassin d'une piscine mesure 25 m de long et 12,5 m de large (5 couloirs de 2,5 m). Sa profondeur passe régulièrement de 1 m au petit bain à 2 m au grand bain. L'eau du bassin, rempli à ras bord, forme un solide.\na) Quel est ce solide ?\nb) Quelles sont les bases de ce solide ?\nc) Combien a-t-il de faces ?\nd) Combien a-t-il d'arêtes ?\ne) Combien a-t-il de sommets ?\nf) On coupe l'eau par un plan vertical, dans le sens de la longueur, le long d'une ligne d'eau. Quelle est la section ?\ng) On la coupe par un plan vertical, dans le sens de la largeur, à 10 m du petit bain. Quelle est la section ?\nh) Donner les dimensions de cette dernière section.",
           reponses: [
             { question: "a)", attendu: ["prisme droit", "un prisme droit", "une prisme droit", "prisme droit à base trapèze", "un prisme droit à base trapèze"] },
-            { question: "a) bases", attendu: ["trapèzes", "trapèze", "des trapèzes"] },
-            { question: "b) fac.", attendu: "6" },
-            { question: "b) arêt.", attendu: "12" },
-            { question: "b) somm.", attendu: "8" },
-            { question: "c)", attendu: ["trapèze", "un trapèze", "une trapèze"] },
-            { question: "d)", attendu: ["rectangle", "un rectangle", "une rectangle"] },
-            { question: "d) dim.", attendu: "12,5 ; 1,4" },
+            { question: "b)", attendu: ["trapèzes", "trapèze", "des trapèzes"] },
+            { question: "c)", attendu: "6" },
+            { question: "d)", attendu: "12" },
+            { question: "e)", attendu: "8" },
+            { question: "f)", attendu: ["trapèze", "un trapèze", "une trapèze"] },
+            { question: "g)", attendu: ["rectangle", "un rectangle", "une rectangle"] },
+            { question: "h)", attendu: "12,5 ; 1,4" },
           ],
           correction:
-            "a) Vu de côté, le bassin a la forme d'un trapèze : la surface de l'eau (25 m) en haut, le fond en pente en bas, entre deux bords verticaux de 1 m et 2 m. Ce trapèze est le même sur toute la largeur du bassin : c'est un prisme droit, couché, dont les bases sont les deux trapèzes des murs de côté.\nb) 2 trapèzes et 4 rectangles (la surface, le fond, les murs des deux bouts) : 6 faces. $4 + 4 + 4 = 12$ arêtes, et $4 + 4 = 8$ sommets. Les mêmes nombres qu'un pavé droit, et pourtant ce n'en est pas un : le fond penche.\nc) Le plan est parallèle aux murs de côté, donc aux bases du prisme : la section est un trapèze identique à la base, de 1 m et 2 m de profondeur aux bouts et de 25 m de long.\nd) Ce plan est parallèle au mur du petit bain : la section est un rectangle. Sa largeur est celle du bassin, 12,5 m. Sa hauteur est la profondeur à 10 m du petit bain. La profondeur gagne 1 m sur 25 m, soit $1 \\div 25 = 0{,}04$ m par mètre, donc $10 \\times 0{,}04 = 0{,}4$ m sur 10 m. Profondeur : $1 + 0{,}4 = 1{,}4$ m.\n⛔ Le piège : prendre la profondeur d'un bout, ou la moyenne, 1,5 m. La profondeur dépend de l'endroit où je coupe.\nRéponse : un prisme droit à base trapèze ; 6 faces, 12 arêtes, 8 sommets ; un trapèze ; un rectangle de 12,5 m sur 1,4 m.",
+            "a) Vu de côté, le bassin a la forme d'un trapèze : la surface de l'eau (25 m) en haut, le fond en pente en bas, entre deux bords verticaux de 1 m et 2 m. Ce trapèze est le même sur toute la largeur du bassin : c'est un prisme droit, couché.\nb) Ses bases sont les deux trapèzes des murs de côté.\nc) 2 trapèzes et 4 rectangles (la surface, le fond, les murs des deux bouts) : 6 faces.\nd) $4 + 4 + 4 = 12$ arêtes.\ne) $4 + 4 = 8$ sommets. Les mêmes nombres qu'un pavé droit, et pourtant ce n'en est pas un : le fond penche.\nf) Le plan est parallèle aux murs de côté, donc aux bases du prisme : la section est un trapèze identique à la base, de 1 m et 2 m de profondeur aux bouts et de 25 m de long.\ng) Ce plan est parallèle au mur du petit bain : la section est un rectangle.\nh) Sa largeur est celle du bassin, 12,5 m. Sa hauteur est la profondeur à 10 m du petit bain. La profondeur gagne 1 m sur 25 m, soit $1 \\div 25 = 0{,}04$ m par mètre, donc $10 \\times 0{,}04 = 0{,}4$ m sur 10 m. Profondeur : $1 + 0{,}4 = 1{,}4$ m.\n⛔ Le piège : prendre la profondeur d'un bout, ou la moyenne, 1,5 m. La profondeur dépend de l'endroit où je coupe.\nRéponse : a) un prisme droit ; b) ses bases sont des trapèzes ; c) 6 faces ; d) 12 arêtes ; e) 8 sommets ; f) un trapèze ; g) un rectangle ; h) 12,5 m sur 1,4 m.",
           schema: ensemble([
             bassin(25, 1, 2, 10, 5),
             aPlat([{ pts: [[0, 0], [12.5, 0], [12.5, 1.4], [0, 1.4]], couleur: "#fed7aa" }], [{ de: [0, 0], a: [12.5, 0], texte: "12,5 m", cote: "b" }, { de: [12.5, 0], a: [12.5, 1.4], texte: "1,4 m", cote: "d" }], 14),
@@ -891,14 +891,14 @@ export const exercicesSolides4e: FicheExercicesData = {
         {
           titre: "Le podium",
           enonce:
-            "Pour une remise de médailles, on construit un podium avec des cubes de 20 cm d'arête. Chaque marche fait 3 cubes de large et 3 cubes de profondeur. La marche du 1er, au milieu, a 3 cubes de haut ; celle du 2e, à gauche, 2 cubes ; celle du 3e, à droite, 1 cube.\na) Combien faut-il de cubes ?\nb) Décrire la vue de face et la vue de droite.\nc) On peint tout le podium, sauf le dessous posé au sol. Combien de faces de cubes (des carrés de 20 cm de côté) faut-il peindre ? Quelle aire cela représente-t-il, en m² ?",
+            "Pour une remise de médailles, on construit un podium avec des cubes de 20 cm d'arête. Chaque marche fait 3 cubes de large et 3 cubes de profondeur. La marche du 1er, au milieu, a 3 cubes de haut ; celle du 2e, à gauche, 2 cubes ; celle du 3e, à droite, 1 cube.\na) Combien faut-il de cubes ?\nb) Décrire la vue de face.\nc) Décrire la vue de droite.\nd) On peint tout le podium, sauf le dessous posé au sol. Combien de faces de cubes (des carrés de 20 cm de côté) faut-il peindre ?\ne) Quelle aire faut-il peindre, en m² ?",
           reponses: [
             { question: "a)", attendu: "54" },
-            { question: "c) nb", attendu: "81" },
-            { question: "c) aire", attendu: "3,24", unite: "m²" },
+            { question: "d)", attendu: "81" },
+            { question: "e)", attendu: "3,24", unite: "m²" },
           ],
           correction:
-            "a) Chaque marche a $3 \\times 3 = 9$ colonnes. Le 2e : $9 \\times 2 = 18$ cubes ; le 1er : $9 \\times 3 = 27$ ; le 3e : $9 \\times 1 = 9$. En tout $18 + 27 + 9 = 54$ cubes.\nb) De face, je vois les trois marches en escalier : 3 colonnes de 2 carrés, 3 de 3, puis 3 de 1. De droite, je vois la plus haute marche, celle du 1er, qui dépasse les autres : un carré de 3 cubes sur 3.\nc) Je compte les carrés à peindre, côté par côté.\nDevant : $3 \\times 2 + 3 \\times 3 + 3 \\times 1 = 18$ carrés, et autant derrière : 18.\nDessus : une case par colonne, $9 \\times 3 = 27$ carrés.\nCôtés : à gauche, le 2e, $3 \\times 2 = 6$ ; à droite, le 3e, $3 \\times 1 = 3$.\nContremarches : le 1er dépasse le 2e d'un cube, $3 \\times 1 = 3$ ; il dépasse le 3e de deux cubes, $3 \\times 2 = 6$.\nEn tout $18 + 18 + 27 + 6 + 3 + 3 + 6 = 81$ carrés. Un carré a une aire de $0{,}2 \\times 0{,}2 = 0{,}04$ m², donc $81 \\times 0{,}04 = 3{,}24$ m².\n⛔ Le piège : oublier les contremarches, ces côtés du 1er qui dépassent des deux autres marches. De face, on ne les voit pas.\nRéponse : 54 cubes ; 81 carrés à peindre, soit 3,24 m².",
+            "a) Chaque marche a $3 \\times 3 = 9$ colonnes. Le 2e : $9 \\times 2 = 18$ cubes ; le 1er : $9 \\times 3 = 27$ ; le 3e : $9 \\times 1 = 9$. En tout $18 + 27 + 9 = 54$ cubes.\nb) De face, je vois les trois marches en escalier : 3 colonnes de 2 carrés, 3 de 3, puis 3 de 1.\nc) De droite, je vois la plus haute marche, celle du 1er, qui dépasse les autres : un carré de 3 cubes sur 3.\nd) Je compte les carrés à peindre, côté par côté.\nDevant : $3 \\times 2 + 3 \\times 3 + 3 \\times 1 = 18$ carrés, et autant derrière : 18.\nDessus : une case par colonne, $9 \\times 3 = 27$ carrés.\nCôtés : à gauche, le 2e, $3 \\times 2 = 6$ ; à droite, le 3e, $3 \\times 1 = 3$.\nContremarches : le 1er dépasse le 2e d'un cube, $3 \\times 1 = 3$ ; il dépasse le 3e de deux cubes, $3 \\times 2 = 6$.\nEn tout $18 + 18 + 27 + 6 + 3 + 3 + 6 = 81$ carrés.\ne) Un carré a une aire de $0{,}2 \\times 0{,}2 = 0{,}04$ m², donc $81 \\times 0{,}04 = 3{,}24$ m².\n⛔ Le piège : oublier les contremarches, ces côtés du 1er qui dépassent des deux autres marches. De face, on ne les voit pas.\nRéponse : a) 54 cubes ; d) 81 carrés à peindre ; e) soit 3,24 m².",
           schema: ensemble([
             empilement([[2, 2, 2, 3, 3, 3, 1, 1, 1], [2, 2, 2, 3, 3, 3, 1, 1, 1], [2, 2, 2, 3, 3, 3, 1, 1, 1]], { u: 18 }),
             vues([{ titre: "de face", hauteurs: [2, 2, 2, 3, 3, 3, 1, 1, 1] }, { titre: "de droite", hauteurs: [3, 3, 3] }], 14),

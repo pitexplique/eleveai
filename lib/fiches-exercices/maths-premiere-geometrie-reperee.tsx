@@ -106,15 +106,15 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
           micros: ["gr_vecteur_normal"],
         },
         {
-          enonce: "a) Donner un vecteur directeur de la droite $d : 3x + 2y - 6 = 0$.\nb) Le vecteur $\\vec{w}\\,(4\\,;\\,-6)$ dirige-t-il $d$ ?\nc) Donner un vecteur directeur de $d' : 5x - y + 2 = 0$, puis son coefficient directeur.",
+          enonce: "a) Donner un vecteur directeur de la droite $d : 3x + 2y - 6 = 0$.\nb) Le vecteur $\\vec{w}\\,(4\\,;\\,-6)$ dirige-t-il $d$ ?\nc) Donner un vecteur directeur de $d' : 5x - y + 2 = 0$.\nd) Donner le coefficient directeur de $d'$.",
           reponses: [
             { question: "a)", attendu: ["(-2 ; 3)", "(2 ; -3)"], ordre: true },
             { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c) vecteur", attendu: ["(1 ; 5)", "(-1 ; -5)"], ordre: true },
-            { question: "c) coefficient", attendu: "5" },
+            { question: "c)", attendu: ["(1 ; 5)", "(-1 ; -5)"], ordre: true },
+            { question: "d)", attendu: "5" },
           ],
           correction:
-            "Pour $ax + by + c = 0$, le vecteur $\\vec{u}\\,(-b\\,;\\,a)$ est directeur : il est orthogonal au vecteur normal $(a\\,;\\,b)$, car $a \\times (-b) + b \\times a = 0$.\na) $a = 3$ et $b = 2$ : $\\vec{u}\\,(-2\\,;\\,3)$.\nb) $\\vec{w} = -2\\,\\vec{u}$ : colinéaire à $\\vec{u}$, il dirige aussi $d$.\nc) $a = 5$ et $b = -1$ : $\\vec{u'}\\,(1\\,;\\,5)$. En avançant de $1$, on monte de $5$ : le coefficient directeur est $5$.\n⚠️ On échange les coordonnées ET on change un signe : $(2\\,;\\,3)$ et $(3\\,;\\,2)$ sont faux.\n⭐ Sur le dessin : partir d'un point de $d$ et suivre $\\vec{u}$ (en vert) ramène sur $d$.",
+            "Pour $ax + by + c = 0$, le vecteur $\\vec{u}\\,(-b\\,;\\,a)$ est directeur : il est orthogonal au vecteur normal $(a\\,;\\,b)$, car $a \\times (-b) + b \\times a = 0$.\na) $a = 3$ et $b = 2$ : $\\vec{u}\\,(-2\\,;\\,3)$.\nb) $\\vec{w} = -2\\,\\vec{u}$ : colinéaire à $\\vec{u}$, il dirige aussi $d$.\nc) $a = 5$ et $b = -1$ : $\\vec{u'}\\,(1\\,;\\,5)$.\nd) En avançant de $1$, on monte de $5$ : le coefficient directeur est $5$.\n⚠️ On échange les coordonnées ET on change un signe : $(2\\,;\\,3)$ et $(3\\,;\\,2)$ sont faux.\n⭐ Sur le dessin : partir d'un point de $d$ et suivre $\\vec{u}$ (en vert) ramène sur $d$.",
           schema: ecranSeulement(droites([-3, 5], [{ a: 3, b: 2, c: -6 }], [], [{ de: [2, 0], vers: [0, 3], couleur: VERT }])),
           micros: ["gr_vecteur_directeur"],
         },
@@ -208,15 +208,15 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Deux villages sont repérés sur une carte (unité : le km) : $A(-2\\,;\\,1)$ et $B(4\\,;\\,3)$. Ils veulent construire une école à égale distance des deux, le long de la route d'équation $y = -1$.\na) Pourquoi $\\vec{AB}$ est-il un vecteur normal à la médiatrice de $[AB]$ ? Calculer ses coordonnées, et celles du milieu $I$ de $[AB]$.\nb) En déduire une équation cartésienne de la médiatrice.\nc) Où placer l'école $E$ ?\nd) Vérifier que $EA = EB$.",
+          enonce: "Deux villages sont repérés sur une carte (unité : le km) : $A(-2\\,;\\,1)$ et $B(4\\,;\\,3)$. Ils veulent construire une école à égale distance des deux, le long de la route d'équation $y = -1$.\na) Pourquoi $\\vec{AB}$ est-il un vecteur normal à la médiatrice de $[AB]$ ?\nb) Calculer les coordonnées de $\\vec{AB}$, et celles du milieu $I$ de $[AB]$.\nc) En déduire une équation cartésienne de la médiatrice.\nd) Où placer l'école $E$ ?\ne) Vérifier que $EA = EB$.",
           reponses: [
-            { question: "a) AB", attendu: "(6 ; 2)", ordre: true },
-            { question: "a) I", attendu: "(1 ; 2)", ordre: true },
-            { question: "b)", attendu: ["3x+y-5=0", "6x+2y-10=0", "-3x-y+5=0", "y=-3x+5"] },
-            { question: "c)", attendu: "(2 ; -1)", ordre: true },
+            { question: "b) AB", attendu: "(6 ; 2)", ordre: true },
+            { question: "b) I", attendu: "(1 ; 2)", ordre: true },
+            { question: "c)", attendu: ["3x+y-5=0", "6x+2y-10=0", "-3x-y+5=0", "y=-3x+5"] },
+            { question: "d)", attendu: "(2 ; -1)", ordre: true },
           ],
           correction:
-            "a) La médiatrice de $[AB]$ coupe $[AB]$ à angle droit : $\\vec{AB}$ est perpendiculaire à sa direction, c'est un vecteur NORMAL.\n$\\vec{AB}\\,(6\\,;\\,2)$ et $I\\left(\\dfrac{-2 + 4}{2}\\,;\\,\\dfrac{1 + 3}{2}\\right)$, soit $I(1\\,;\\,2)$.\nb) Équation $6x + 2y + c = 0$, et $I$ la vérifie : $6 + 4 + c = 0$, donc $c = -10$.\n$6x + 2y - 10 = 0$, qu'on simplifie par $2$ : $3x + y - 5 = 0$.\nc) L'école est sur la route, donc $y = -1$ : $3x - 1 - 5 = 0$ et $x = 2$. L'école va en $E(2\\,;\\,-1)$.\nd) $\\vec{EA}\\,(-4\\,;\\,2)$ et $\\vec{EB}\\,(2\\,;\\,4)$ : $EA = EB = \\sqrt{20} = 2\\sqrt{5} \\approx 4{,}47$ km. ✔️\n⭐ Tout point de la médiatrice est à égale distance de $A$ et de $B$ : il suffisait de la couper avec la route (en orange).\n⚠️ $\\vec{AB}$ est NORMAL à la médiatrice, pas directeur : écrire $2x - 6y + c = 0$, c'est tracer la droite $(AB)$ déplacée.",
+            "a) La médiatrice de $[AB]$ coupe $[AB]$ à angle droit : $\\vec{AB}$ est perpendiculaire à sa direction, c'est un vecteur NORMAL.\nb) $\\vec{AB}\\,(6\\,;\\,2)$ et $I\\left(\\dfrac{-2 + 4}{2}\\,;\\,\\dfrac{1 + 3}{2}\\right)$, soit $I(1\\,;\\,2)$.\nc) Équation $6x + 2y + c = 0$, et $I$ la vérifie : $6 + 4 + c = 0$, donc $c = -10$.\n$6x + 2y - 10 = 0$, qu'on simplifie par $2$ : $3x + y - 5 = 0$.\nd) L'école est sur la route, donc $y = -1$ : $3x - 1 - 5 = 0$ et $x = 2$. L'école va en $E(2\\,;\\,-1)$.\ne) $\\vec{EA}\\,(-4\\,;\\,2)$ et $\\vec{EB}\\,(2\\,;\\,4)$ : $EA = EB = \\sqrt{20} = 2\\sqrt{5} \\approx 4{,}47$ km. ✔️\n⭐ Tout point de la médiatrice est à égale distance de $A$ et de $B$ : il suffisait de la couper avec la route (en orange).\n⚠️ $\\vec{AB}$ est NORMAL à la médiatrice, pas directeur : écrire $2x - 6y + c = 0$, c'est tracer la droite $(AB)$ déplacée.",
           schema: droites(
             [-4, 6],
             [{ a: 3, b: 1, c: -5 }, { a: 0, b: 1, c: 1, couleur: ORANGE }],
@@ -226,16 +226,16 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
           micros: ["gr_equation_droite", "gr_vecteur_normal", "gr_configuration"],
         },
         {
-          enonce: "Sur une carte (unité : le km), une route droite a pour équation $d : x - 3y + 6 = 0$. Une ferme est en $F(4\\,;\\,0)$.\na) Donner un vecteur directeur $\\vec{u}$ de la route.\nb) On veut relier la ferme à la route par un chemin perpendiculaire à la route. Expliquer pourquoi $\\vec{u}$ est un vecteur normal du chemin, puis donner une équation du chemin.\nc) Calculer les coordonnées du point $H$ où le chemin rejoint la route, puis la longueur du chemin.\nd) On creuse aussi un canal parallèle à la route, passant par la ferme. Donner son équation.",
+          enonce: "Sur une carte (unité : le km), une route droite a pour équation $d : x - 3y + 6 = 0$. Une ferme est en $F(4\\,;\\,0)$.\na) Donner un vecteur directeur $\\vec{u}$ de la route.\nb) On veut relier la ferme à la route par un chemin perpendiculaire à la route. Expliquer pourquoi $\\vec{u}$ est un vecteur normal du chemin.\nc) Donner une équation du chemin.\nd) Calculer les coordonnées du point $H$ où le chemin rejoint la route.\ne) Calculer la longueur du chemin.\nf) On creuse aussi un canal parallèle à la route, passant par la ferme. Donner son équation.",
           reponses: [
             { question: "a)", attendu: ["(3 ; 1)", "(-3 ; -1)"], ordre: true },
-            { question: "b)", attendu: ["3x+y-12=0", "-3x-y+12=0", "y=-3x+12"] },
-            { question: "c) H", attendu: "(3 ; 3)", ordre: true },
-            { question: "c) longueur", attendu: ["3,16", "√(10)"], tolerance: 0.01 },
-            { question: "d)", attendu: ["x-3y-4=0", "-x+3y+4=0", "y=(x-4)/3"] },
+            { question: "c)", attendu: ["3x+y-12=0", "-3x-y+12=0", "y=-3x+12"] },
+            { question: "d)", attendu: "(3 ; 3)", ordre: true },
+            { question: "e)", attendu: ["3,16", "√(10)"], tolerance: 0.01 },
+            { question: "f)", attendu: ["x-3y-4=0", "-x+3y+4=0", "y=(x-4)/3"] },
           ],
           correction:
-            "a) $d : x - 3y + 6 = 0$, donc $a = 1$, $b = -3$ et $\\vec{u}\\,(-b\\,;\\,a) = (3\\,;\\,1)$.\nb) Le chemin est perpendiculaire à la route : la direction $\\vec{u}$ de la route est perpendiculaire au chemin. C'est donc un vecteur normal du chemin.\nÉquation : $3x + y + c = 0$, et $F$ la vérifie : $12 + 0 + c = 0$, donc $c = -12$. Chemin : $3x + y - 12 = 0$.\nc) $H$ est sur les deux droites. De la seconde, $y = 12 - 3x$ ; dans la première, $x - 3(12 - 3x) + 6 = 0$, soit $10x - 30 = 0$.\n$x = 3$, puis $y = 12 - 9 = 3$ : $H(3\\,;\\,3)$.\n$\\vec{FH}\\,(-1\\,;\\,3)$, donc $FH = \\sqrt{1 + 9} = \\sqrt{10} \\approx 3{,}16$ km. C'est le chemin le plus court : $H$ est le projeté orthogonal de $F$ sur la route.\nd) Parallèle à $d$ : même vecteur normal $(1\\,;\\,-3)$. Équation $x - 3y + c = 0$ avec $4 - 0 + c = 0$ : $x - 3y - 4 = 0$.\n⭐ Perpendiculaire : le directeur de l'une devient le normal de l'autre. Parallèle : on garde le même normal.\n⭐ Sur le dessin : la route en bleu, le chemin en vert, le canal en orange, $\\vec{u}$ en violet.",
+            "a) $d : x - 3y + 6 = 0$, donc $a = 1$, $b = -3$ et $\\vec{u}\\,(-b\\,;\\,a) = (3\\,;\\,1)$.\nb) Le chemin est perpendiculaire à la route : la direction $\\vec{u}$ de la route est perpendiculaire au chemin. C'est donc un vecteur normal du chemin.\nc) Équation : $3x + y + c = 0$, et $F$ la vérifie : $12 + 0 + c = 0$, donc $c = -12$. Chemin : $3x + y - 12 = 0$.\nd) $H$ est sur les deux droites. De la seconde, $y = 12 - 3x$ ; dans la première, $x - 3(12 - 3x) + 6 = 0$, soit $10x - 30 = 0$.\n$x = 3$, puis $y = 12 - 9 = 3$ : $H(3\\,;\\,3)$.\ne) $\\vec{FH}\\,(-1\\,;\\,3)$, donc $FH = \\sqrt{1 + 9} = \\sqrt{10} \\approx 3{,}16$ km. C'est le chemin le plus court : $H$ est le projeté orthogonal de $F$ sur la route.\nf) Parallèle à $d$ : même vecteur normal $(1\\,;\\,-3)$. Équation $x - 3y + c = 0$ avec $4 - 0 + c = 0$ : $x - 3y - 4 = 0$.\n⭐ Perpendiculaire : le directeur de l'une devient le normal de l'autre. Parallèle : on garde le même normal.\n⭐ Sur le dessin : la route en bleu, le chemin en vert, le canal en orange, $\\vec{u}$ en violet.",
           schema: droites(
             [-3, 6],
             [{ a: 1, b: -3, c: 6 }, { a: 3, b: 1, c: -12, couleur: VERT }, { a: 1, b: -3, c: -4, couleur: ORANGE }],
@@ -245,17 +245,17 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
           micros: ["gr_vecteur_directeur", "gr_droites", "gr_projete"],
         },
         {
-          enonce: "Dans un jardin (unité : le mètre), un arroseur rotatif arrose exactement le disque de diamètre $[AB]$, avec $A(0\\,;\\,2)$ et $B(6\\,;\\,-2)$.\na) Donner le centre $\\Omega$ et le rayon du cercle de diamètre $[AB]$, puis son équation.\nb) Le rosier $R(5\\,;\\,3)$ est-il au bord de la zone arrosée ?\nc) La tomate $T(2\\,;\\,4)$ et le banc $P(4\\,;\\,-1)$ sont-ils arrosés ?\nd) Vérifier avec un produit scalaire que l'angle $\\widehat{ARB}$ est droit. Pourquoi était-ce prévisible ?",
+          enonce: "Dans un jardin (unité : le mètre), un arroseur rotatif arrose exactement le disque de diamètre $[AB]$, avec $A(0\\,;\\,2)$ et $B(6\\,;\\,-2)$.\na) Donner le centre $\\Omega$ du cercle de diamètre $[AB]$.\nb) Donner le rayon de ce cercle.\nc) Donner une équation de ce cercle.\nd) Le rosier $R(5\\,;\\,3)$ est-il au bord de la zone arrosée ?\ne) La tomate $T(2\\,;\\,4)$ et le banc $P(4\\,;\\,-1)$ sont-ils arrosés ?\nf) Vérifier avec un produit scalaire que l'angle $\\widehat{ARB}$ est droit.\ng) Pourquoi était-ce prévisible ?",
           reponses: [
-            { question: "a) centre", attendu: "(3 ; 0)", ordre: true },
-            { question: "a) rayon", attendu: ["√(13)", "3,61"], tolerance: 0.01 },
-            { question: "a) équation", attendu: ["(x-3)^2+y^2=13", "y^2+(x-3)^2=13"], exact: true },
-            { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c) tomate", attendu: ["non", "faux"] },
-            { question: "c) banc", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "(3 ; 0)", ordre: true },
+            { question: "b)", attendu: ["√(13)", "3,61"], tolerance: 0.01 },
+            { question: "c)", attendu: ["(x-3)^2+y^2=13", "y^2+(x-3)^2=13"], exact: true },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e) tomate", attendu: ["non", "faux"] },
+            { question: "e) banc", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Le centre est le milieu de $[AB]$ : $\\Omega\\left(\\dfrac{0 + 6}{2}\\,;\\,\\dfrac{2 - 2}{2}\\right)$, soit $\\Omega(3\\,;\\,0)$.\nRayon : $\\Omega A^2 = (0 - 3)^2 + (2 - 0)^2 = 9 + 4 = 13$, donc $r = \\sqrt{13} \\approx 3{,}61$ m.\nÉquation : $(x - 3)^2 + y^2 = 13$.\nb) $(5 - 3)^2 + 3^2 = 4 + 9 = 13$ : $R$ vérifie l'équation. Il est sur le cercle, au bord de la zone.\nc) $T$ : $(2 - 3)^2 + 4^2 = 1 + 16 = 17 > 13$. La tomate est HORS de la zone.\n$P$ : $(4 - 3)^2 + (-1)^2 = 2 < 13$. Le banc est DANS la zone : il sera mouillé.\nd) $\\vec{RA}\\,(-5\\,;\\,-1)$ et $\\vec{RB}\\,(1\\,;\\,-5)$ : $\\vec{RA} \\cdot \\vec{RB} = -5 + 5 = 0$.\nC'était prévisible : un point du cercle de diamètre $[AB]$ voit $[AB]$ sous un angle droit.\n⭐ Pour situer un point, on compare $\\Omega M^2$ à $r^2$ : pas besoin de racine carrée.",
+            "a) Le centre est le milieu de $[AB]$ : $\\Omega\\left(\\dfrac{0 + 6}{2}\\,;\\,\\dfrac{2 - 2}{2}\\right)$, soit $\\Omega(3\\,;\\,0)$.\nb) Rayon : $\\Omega A^2 = (0 - 3)^2 + (2 - 0)^2 = 9 + 4 = 13$, donc $r = \\sqrt{13} \\approx 3{,}61$ m.\nc) Équation : $(x - 3)^2 + y^2 = 13$.\nd) $(5 - 3)^2 + 3^2 = 4 + 9 = 13$ : $R$ vérifie l'équation. Il est sur le cercle, au bord de la zone.\ne) $T$ : $(2 - 3)^2 + 4^2 = 1 + 16 = 17 > 13$. La tomate est HORS de la zone.\n$P$ : $(4 - 3)^2 + (-1)^2 = 2 < 13$. Le banc est DANS la zone : il sera mouillé.\nf) $\\vec{RA}\\,(-5\\,;\\,-1)$ et $\\vec{RB}\\,(1\\,;\\,-5)$ : $\\vec{RA} \\cdot \\vec{RB} = -5 + 5 = 0$.\ng) C'était prévisible : un point du cercle de diamètre $[AB]$ voit $[AB]$ sous un angle droit.\n⭐ Pour situer un point, on compare $\\Omega M^2$ à $r^2$ : pas besoin de racine carrée.",
           schema: droites(
             [-4, 7],
             [],
@@ -272,16 +272,16 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
           micros: ["gr_cercle", "gr_cercle_utiliser"],
         },
         {
-          enonce: "Dans un parc (unité : 10 m), le bord de la zone couverte par une borne wifi a pour équation $x^2 + y^2 - 4x - 2y - 4 = 0$.\na) Montrer que c'est un cercle. Donner son centre $\\Omega$ (la borne) et son rayon.\nb) Un banc est en $A(4\\,;\\,3)$. Capte-t-il le wifi ?\nc) L'allée des tilleuls a pour équation $y = 4$. Combien de points de cette allée sont sur le bord de la zone ?\nd) L'allée centrale a pour équation $y = 1$. Sur quelle longueur y capte-t-on le wifi ?",
+          enonce: "Dans un parc (unité : 10 m), le bord de la zone couverte par une borne wifi a pour équation $x^2 + y^2 - 4x - 2y - 4 = 0$.\na) Montrer que c'est un cercle.\nb) Donner le centre $\\Omega$ de ce cercle (la borne).\nc) Donner le rayon de ce cercle.\nd) Un banc est en $A(4\\,;\\,3)$. Capte-t-il le wifi ?\ne) L'allée des tilleuls a pour équation $y = 4$. Combien de points de cette allée sont sur le bord de la zone ?\nf) L'allée centrale a pour équation $y = 1$. Sur quelle longueur y capte-t-on le wifi ?",
           reponses: [
-            { question: "a) centre", attendu: "(2 ; 1)", ordre: true },
-            { question: "a) rayon", attendu: ["3", "30 m"] },
-            { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c)", attendu: ["1", "un", "un seul"] },
-            { question: "d)", attendu: ["6", "60 m"] },
+            { question: "b)", attendu: "(2 ; 1)", ordre: true },
+            { question: "c)", attendu: ["3", "30 m"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["1", "un", "un seul"] },
+            { question: "f)", attendu: ["6", "60 m"] },
           ],
           correction:
-            "a) On complète les carrés : $x^2 - 4x = (x - 2)^2 - 4$ et $y^2 - 2y = (y - 1)^2 - 1$.\n$(x - 2)^2 - 4 + (y - 1)^2 - 1 - 4 = 0$, soit $(x - 2)^2 + (y - 1)^2 = 9$.\nC'est le cercle de centre $\\Omega(2\\,;\\,1)$ et de rayon $3$, soit $30$ m.\nb) $(4 - 2)^2 + (3 - 1)^2 = 8 < 9$ : le banc est dans la zone, il capte.\nc) Sur l'allée, $y = 4$ : $(x - 2)^2 + 9 = 9$, donc $(x - 2)^2 = 0$ et $x = 2$.\nUN seul point, $T(2\\,;\\,4)$ : l'allée (en vert) frôle la zone sans y entrer. Elle est tangente au cercle.\nd) Sur l'allée, $y = 1$ : $(x - 2)^2 = 9$, donc $x - 2 = 3$ ou $x - 2 = -3$, soit $x = 5$ ou $x = -1$.\nOn capte entre $(-1\\,;\\,1)$ et $(5\\,;\\,1)$ : $6$ unités, soit $60$ m. C'est un diamètre, puisque l'allée (en violet) passe par la borne.\n⚠️ $(x - 2)^2 = 9$ a DEUX solutions, $x - 2 = 3$ et $x - 2 = -3$ : oublier la seconde, c'est perdre la moitié de l'allée.",
+            "a) On complète les carrés : $x^2 - 4x = (x - 2)^2 - 4$ et $y^2 - 2y = (y - 1)^2 - 1$.\n$(x - 2)^2 - 4 + (y - 1)^2 - 1 - 4 = 0$, soit $(x - 2)^2 + (y - 1)^2 = 9$ : c'est un cercle.\nb) Son centre est $\\Omega(2\\,;\\,1)$.\nc) Son rayon est $\\sqrt{9} = 3$, soit $30$ m.\nd) $(4 - 2)^2 + (3 - 1)^2 = 8 < 9$ : le banc est dans la zone, il capte.\ne) Sur l'allée, $y = 4$ : $(x - 2)^2 + 9 = 9$, donc $(x - 2)^2 = 0$ et $x = 2$.\nUN seul point, $T(2\\,;\\,4)$ : l'allée (en vert) frôle la zone sans y entrer. Elle est tangente au cercle.\nf) Sur l'allée, $y = 1$ : $(x - 2)^2 = 9$, donc $x - 2 = 3$ ou $x - 2 = -3$, soit $x = 5$ ou $x = -1$.\nOn capte entre $(-1\\,;\\,1)$ et $(5\\,;\\,1)$ : $6$ unités, soit $60$ m. C'est un diamètre, puisque l'allée (en violet) passe par la borne.\n⚠️ $(x - 2)^2 = 9$ a DEUX solutions, $x - 2 = 3$ et $x - 2 = -3$ : oublier la seconde, c'est perdre la moitié de l'allée.",
           schema: droites(
             [-3, 6],
             [{ a: 0, b: 1, c: -4, couleur: VERT }, { a: 0, b: 1, c: -1, couleur: VIOLET }],
@@ -291,15 +291,15 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
           micros: ["gr_cercle_reconnaitre", "gr_cercle_utiliser"],
         },
         {
-          enonce: "Un nageur fatigué est en $M(-2\\,;\\,6)$ (unité : 10 m). Le bord de la plage est rectiligne, d'équation $d : 3x - 4y + 5 = 0$.\na) Donner un vecteur normal $\\vec{n}$ à $d$.\nb) Le nageur veut rejoindre la plage au plus court. En quel point $H$ doit-il arriver ?\nc) Quelle distance doit-il nager ?\nd) Le poste de secours est en $L(5\\,;\\,5)$. Vérifier qu'il est sur la plage. Combien de mètres de plus nagerait-il pour y aller tout droit ?",
+          enonce: "Un nageur fatigué est en $M(-2\\,;\\,6)$ (unité : 10 m). Le bord de la plage est rectiligne, d'équation $d : 3x - 4y + 5 = 0$.\na) Donner un vecteur normal $\\vec{n}$ à $d$.\nb) Le nageur veut rejoindre la plage au plus court. En quel point $H$ doit-il arriver ?\nc) Quelle distance doit-il nager ?\nd) Le poste de secours est en $L(5\\,;\\,5)$. Vérifier qu'il est sur la plage.\ne) Combien de mètres de plus nagerait-il pour aller tout droit au poste de secours ?",
           reponses: [
             { question: "a)", attendu: ["(3 ; -4)", "(-3 ; 4)"], ordre: true },
             { question: "b)", attendu: "(1 ; 2)", ordre: true },
             { question: "c)", attendu: ["5", "50 m"] },
-            { question: "d)", attendu: "20,7", tolerance: 0.1 },
+            { question: "e)", attendu: "20,7", tolerance: 0.1 },
           ],
           correction:
-            "a) $\\vec{n}\\,(3\\,;\\,-4)$.\nb) Le plus court chemin vers une droite est la perpendiculaire : $H$ est le projeté orthogonal de $M$ sur $d$.\n$\\vec{MH}$ est colinéaire à $\\vec{n}$ : $H(-2 + 3t\\,;\\,6 - 4t)$.\n$H$ est sur $d$ : $3(-2 + 3t) - 4(6 - 4t) + 5 = 0$, soit $25t - 25 = 0$, donc $t = 1$ et $H(1\\,;\\,2)$.\nc) $\\vec{MH} = \\vec{n}$, donc $MH = \\sqrt{9 + 16} = 5$ unités : $50$ m.\nd) $3 \\times 5 - 4 \\times 5 + 5 = 0$ : $L$ est sur la plage.\n$\\vec{ML}\\,(7\\,;\\,-1)$, donc $ML = \\sqrt{49 + 1} = \\sqrt{50} \\approx 7{,}07$ unités, soit environ $70{,}7$ m : à peu près $20{,}7$ m de plus.\n⭐ Une fois sur le sable, il marche de $H$ à $L$ : $HL = \\sqrt{16 + 9} = 5$ unités, soit $50$ m à pied.\n⚠️ Le point de la plage « en face », de même abscisse que $M$, est $(-2\\,;\\,-0{,}25)$ : ce n'est pas le plus proche, il faut la perpendiculaire.",
+            "a) $\\vec{n}\\,(3\\,;\\,-4)$.\nb) Le plus court chemin vers une droite est la perpendiculaire : $H$ est le projeté orthogonal de $M$ sur $d$.\n$\\vec{MH}$ est colinéaire à $\\vec{n}$ : $H(-2 + 3t\\,;\\,6 - 4t)$.\n$H$ est sur $d$ : $3(-2 + 3t) - 4(6 - 4t) + 5 = 0$, soit $25t - 25 = 0$, donc $t = 1$ et $H(1\\,;\\,2)$.\nc) $\\vec{MH} = \\vec{n}$, donc $MH = \\sqrt{9 + 16} = 5$ unités : $50$ m.\nd) $3 \\times 5 - 4 \\times 5 + 5 = 0$ : $L$ est sur la plage.\ne) $\\vec{ML}\\,(7\\,;\\,-1)$, donc $ML = \\sqrt{49 + 1} = \\sqrt{50} \\approx 7{,}07$ unités, soit environ $70{,}7$ m : à peu près $20{,}7$ m de plus.\n⭐ Une fois sur le sable, il marche de $H$ à $L$ : $HL = \\sqrt{16 + 9} = 5$ unités, soit $50$ m à pied.\n⚠️ Le point de la plage « en face », de même abscisse que $M$, est $(-2\\,;\\,-0{,}25)$ : ce n'est pas le plus proche, il faut la perpendiculaire.",
           schema: droites(
             [-3, 7],
             [{ a: 3, b: -4, c: 5 }],
@@ -355,14 +355,14 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
           micros: ["gr_configuration", "gr_equation_droite", "gr_droites", "gr_cercle_utiliser"],
         },
         {
-          enonce: "Vu de dessus, un lanceur de marteau fait tourner la boule sur le cercle $\\mathcal{C}$ de centre $\\Omega(1\\,;\\,1)$ qui passe par $A(2\\,;\\,3)$ (unité : le mètre). Il lâche la boule en $A$ : vue de dessus, elle part en ligne droite selon la TANGENTE au cercle en $A$, perpendiculaire au rayon $[\\Omega A]$.\na) Donner une équation de $\\mathcal{C}$.\nb) Justifier que $\\vec{\\Omega A}$ est un vecteur normal à la tangente, puis donner une équation de la tangente.\nc) Vue de dessus, la trajectoire passe-t-elle par le piquet $P(6\\,;\\,1)$ ?",
+          enonce: "Vu de dessus, un lanceur de marteau fait tourner la boule sur le cercle $\\mathcal{C}$ de centre $\\Omega(1\\,;\\,1)$ qui passe par $A(2\\,;\\,3)$ (unité : le mètre). Il lâche la boule en $A$ : vue de dessus, elle part en ligne droite selon la TANGENTE au cercle en $A$, perpendiculaire au rayon $[\\Omega A]$.\na) Donner une équation de $\\mathcal{C}$.\nb) Justifier que $\\vec{\\Omega A}$ est un vecteur normal à la tangente.\nc) Donner une équation de la tangente.\nd) Vue de dessus, la trajectoire passe-t-elle par le piquet $P(6\\,;\\,1)$ ?",
           reponses: [
             { question: "a)", attendu: ["(x-1)^2+(y-1)^2=5", "(y-1)^2+(x-1)^2=5"], exact: true },
-            { question: "b)", attendu: ["x+2y-8=0", "-x-2y+8=0", "y=-x/2+4"] },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["x+2y-8=0", "-x-2y+8=0", "y=-x/2+4"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $r^2 = \\Omega A^2 = (2 - 1)^2 + (3 - 1)^2 = 1 + 4 = 5$. Équation : $(x - 1)^2 + (y - 1)^2 = 5$.\nb) La tangente est perpendiculaire au rayon $[\\Omega A]$ : $\\vec{\\Omega A}\\,(1\\,;\\,2)$ lui est normal.\nÉquation $x + 2y + c = 0$, et $A$ la vérifie : $2 + 6 + c = 0$, donc $c = -8$. Tangente : $x + 2y - 8 = 0$.\nc) $6 + 2 \\times 1 - 8 = 0$ : $P$ est sur la tangente, la trajectoire passe par le piquet.\n✔️ $\\vec{AP}\\,(4\\,;\\,-2)$ et $\\vec{\\Omega A} \\cdot \\vec{AP} = 4 - 4 = 0$ : la trajectoire part bien à angle droit du rayon.\n⚠️ La boule ne part pas dans le prolongement du bras (selon $\\vec{\\Omega A}$, en vert) : elle part à angle droit du rayon (en orange).\n⭐ Une tangente en $A$, c'est un point ($A$) et un vecteur normal (le rayon $\\vec{\\Omega A}$).",
+            "a) $r^2 = \\Omega A^2 = (2 - 1)^2 + (3 - 1)^2 = 1 + 4 = 5$. Équation : $(x - 1)^2 + (y - 1)^2 = 5$.\nb) La tangente est perpendiculaire au rayon $[\\Omega A]$ : $\\vec{\\Omega A}\\,(1\\,;\\,2)$ lui est normal.\nc) Équation $x + 2y + c = 0$, et $A$ la vérifie : $2 + 6 + c = 0$, donc $c = -8$. Tangente : $x + 2y - 8 = 0$.\nd) $6 + 2 \\times 1 - 8 = 0$ : $P$ est sur la tangente, la trajectoire passe par le piquet.\n✔️ $\\vec{AP}\\,(4\\,;\\,-2)$ et $\\vec{\\Omega A} \\cdot \\vec{AP} = 4 - 4 = 0$ : la trajectoire part bien à angle droit du rayon.\n⚠️ La boule ne part pas dans le prolongement du bras (selon $\\vec{\\Omega A}$, en vert) : elle part à angle droit du rayon (en orange).\n⭐ Une tangente en $A$, c'est un point ($A$) et un vecteur normal (le rayon $\\vec{\\Omega A}$).",
           schema: droites(
             [-3, 7],
             [{ a: 1, b: 2, c: -8, couleur: ORANGE }],
@@ -387,18 +387,18 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
       exercices: [
         {
           titre: "L'avion et le radar",
-          enonce: "Un radar de contrôle aérien, placé en $\\Omega$, détecte les avions à l'intérieur d'un cercle d'équation $x^2 + y^2 - 2x - 2y - 23 = 0$ (unité : 10 km). Un avion suit la trajectoire rectiligne $d : 3x + 4y - 22 = 0$, à $800$ km/h.\na) Déterminer la position $\\Omega$ du radar et sa portée.\nb) Calculer les coordonnées du point $H$ de la trajectoire le plus proche du radar. L'avion sera-t-il détecté ?\nc) Calculer les coordonnées des points où l'avion entre dans la zone du radar et en sort.\nd) Pendant combien de minutes l'avion est-il visible sur l'écran ?",
+          enonce: "Un radar de contrôle aérien, placé en $\\Omega$, détecte les avions à l'intérieur d'un cercle d'équation $x^2 + y^2 - 2x - 2y - 23 = 0$ (unité : 10 km). Un avion suit la trajectoire rectiligne $d : 3x + 4y - 22 = 0$, à $800$ km/h.\na) Déterminer la position $\\Omega$ du radar.\nb) Déterminer la portée du radar.\nc) Calculer les coordonnées du point $H$ de la trajectoire le plus proche du radar.\nd) L'avion sera-t-il détecté ?\ne) Calculer les coordonnées des points où l'avion entre dans la zone du radar et en sort.\nf) Pendant combien de minutes l'avion est-il visible sur l'écran ?",
           reponses: [
-            { question: "a) Ω", attendu: "(1 ; 1)", ordre: true },
-            { question: "a) portée", attendu: ["5", "50 km"] },
-            { question: "b) H", attendu: "(2,8 ; 3,4)", ordre: true },
-            { question: "b) détecté ?", attendu: ["oui", "vrai"] },
-            { question: "c) entrée", attendu: "(-0,4 ; 5,8)", ordre: true },
-            { question: "c) sortie", attendu: "(6 ; 1)", ordre: true },
-            { question: "d)", attendu: "6" },
+            { question: "a)", attendu: "(1 ; 1)", ordre: true },
+            { question: "b)", attendu: ["5", "50 km"] },
+            { question: "c)", attendu: "(2,8 ; 3,4)", ordre: true },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e) entrée", attendu: "(-0,4 ; 5,8)", ordre: true },
+            { question: "e) sortie", attendu: "(6 ; 1)", ordre: true },
+            { question: "f)", attendu: "6" },
           ],
           correction:
-            "a) On complète les carrés : $(x - 1)^2 - 1 + (y - 1)^2 - 1 - 23 = 0$, soit $(x - 1)^2 + (y - 1)^2 = 25$.\nLe radar est en $\\Omega(1\\,;\\,1)$ ; sa portée est le rayon, $5$ unités, soit $50$ km.\nb) $H$ est le projeté orthogonal de $\\Omega$ sur $d$. Avec $\\vec{n}\\,(3\\,;\\,4)$, normal à $d$ : $H(1 + 3t\\,;\\,1 + 4t)$.\n$3(1 + 3t) + 4(1 + 4t) - 22 = 0$, soit $25t - 15 = 0$, donc $t = 0{,}6$ et $H(2{,}8\\,;\\,3{,}4)$.\n$\\Omega H = 0{,}6 \\times \\|\\vec{n}\\| = 0{,}6 \\times 5 = 3$ unités, soit $30$ km : moins que la portée, l'avion sera détecté.\nc) Sur $d$, $y = \\dfrac{22 - 3x}{4}$. On remplace dans l'équation du cercle et on multiplie par $16$ :\n$16(x - 1)^2 + (18 - 3x)^2 = 400$, soit $25x^2 - 140x - 60 = 0$, puis $5x^2 - 28x - 12 = 0$.\n$\\Delta = 28^2 + 4 \\times 5 \\times 12 = 784 + 240 = 1024 = 32^2$, donc $x = \\dfrac{28 - 32}{10} = -0{,}4$ ou $x = \\dfrac{28 + 32}{10} = 6$.\nL'avion entre en $E(-0{,}4\\,;\\,5{,}8)$ et sort en $S(6\\,;\\,1)$.\nd) $\\vec{ES}\\,(6{,}4\\,;\\,-4{,}8)$, donc $ES = \\sqrt{40{,}96 + 23{,}04} = \\sqrt{64} = 8$ unités, soit $80$ km.\nÀ $800$ km/h : $\\dfrac{80}{800} = 0{,}1$ h, soit $6$ minutes.\n✔️ $H$ est le milieu de $[ES]$ : $\\left(\\dfrac{-0{,}4 + 6}{2}\\,;\\,\\dfrac{5{,}8 + 1}{2}\\right) = (2{,}8\\,;\\,3{,}4)$. Et Pythagore dans le triangle $\\Omega HS$ : $3^2 + 4^2 = 5^2$.\n⚠️ On compare la distance $\\Omega H$ au RAYON, $5$, et pas au rayon au carré, $25$.",
+            "a) On complète les carrés : $(x - 1)^2 - 1 + (y - 1)^2 - 1 - 23 = 0$, soit $(x - 1)^2 + (y - 1)^2 = 25$.\nLe radar est en $\\Omega(1\\,;\\,1)$.\nb) Sa portée est le rayon, $\\sqrt{25} = 5$ unités, soit $50$ km.\nc) $H$ est le projeté orthogonal de $\\Omega$ sur $d$. Avec $\\vec{n}\\,(3\\,;\\,4)$, normal à $d$ : $H(1 + 3t\\,;\\,1 + 4t)$.\n$3(1 + 3t) + 4(1 + 4t) - 22 = 0$, soit $25t - 15 = 0$, donc $t = 0{,}6$ et $H(2{,}8\\,;\\,3{,}4)$.\nd) $\\Omega H = 0{,}6 \\times \\|\\vec{n}\\| = 0{,}6 \\times 5 = 3$ unités, soit $30$ km : moins que la portée, l'avion sera détecté.\ne) Sur $d$, $y = \\dfrac{22 - 3x}{4}$. On remplace dans l'équation du cercle et on multiplie par $16$ :\n$16(x - 1)^2 + (18 - 3x)^2 = 400$, soit $25x^2 - 140x - 60 = 0$, puis $5x^2 - 28x - 12 = 0$.\n$\\Delta = 28^2 + 4 \\times 5 \\times 12 = 784 + 240 = 1024 = 32^2$, donc $x = \\dfrac{28 - 32}{10} = -0{,}4$ ou $x = \\dfrac{28 + 32}{10} = 6$.\nL'avion entre en $E(-0{,}4\\,;\\,5{,}8)$ et sort en $S(6\\,;\\,1)$.\nf) $\\vec{ES}\\,(6{,}4\\,;\\,-4{,}8)$, donc $ES = \\sqrt{40{,}96 + 23{,}04} = \\sqrt{64} = 8$ unités, soit $80$ km.\nÀ $800$ km/h : $\\dfrac{80}{800} = 0{,}1$ h, soit $6$ minutes.\n✔️ $H$ est le milieu de $[ES]$ : $\\left(\\dfrac{-0{,}4 + 6}{2}\\,;\\,\\dfrac{5{,}8 + 1}{2}\\right) = (2{,}8\\,;\\,3{,}4)$. Et Pythagore dans le triangle $\\Omega HS$ : $3^2 + 4^2 = 5^2$.\n⚠️ On compare la distance $\\Omega H$ au RAYON, $5$, et pas au rayon au carré, $25$.",
           schema: droites(
             [-5, 7],
             [{ a: 3, b: 4, c: -22, couleur: ORANGE }],
@@ -409,15 +409,15 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
         },
         {
           titre: "Un relais pour trois villages",
-          enonce: "Trois villages sont repérés sur une carte (unité : le km) : $A(0\\,;\\,4)$, $B(4\\,;\\,4)$ et $C(5\\,;\\,-1)$. On veut installer un relais de téléphonie $\\Omega$ à la même distance des trois.\na) Justifier que le relais est sur la médiatrice de $[AB]$, et que celle-ci a pour équation $x = 2$.\nb) Déterminer une équation de la médiatrice de $[BC]$.\nc) En déduire la position du relais.\nd) Quelle portée minimale doit-il avoir ? Donner l'équation du cercle qu'il couvre alors tout juste.\ne) Le hameau $D(0\\,;\\,-2)$ sera-t-il couvert ?",
+          enonce: "Trois villages sont repérés sur une carte (unité : le km) : $A(0\\,;\\,4)$, $B(4\\,;\\,4)$ et $C(5\\,;\\,-1)$. On veut installer un relais de téléphonie $\\Omega$ à la même distance des trois.\na) Justifier que le relais est sur la médiatrice de $[AB]$.\nb) Montrer que cette médiatrice a pour équation $x = 2$.\nc) Déterminer une équation de la médiatrice de $[BC]$.\nd) En déduire la position du relais.\ne) Quelle portée minimale doit-il avoir ?\nf) Donner l'équation du cercle qu'il couvre alors tout juste.\ng) Le hameau $D(0\\,;\\,-2)$ sera-t-il couvert ?",
           reponses: [
-            { question: "b)", attendu: ["x-5y+3=0", "-x+5y-3=0", "y=(x+3)/5"] },
-            { question: "c)", attendu: "(2 ; 1)", ordre: true },
-            { question: "d) portée", attendu: ["√(13)", "3,61"], tolerance: 0.01 },
-            { question: "d) cercle", attendu: ["(x-2)^2+(y-1)^2=13", "(y-1)^2+(x-2)^2=13"], exact: true },
+            { question: "c)", attendu: ["x-5y+3=0", "-x+5y-3=0", "y=(x+3)/5"] },
+            { question: "d)", attendu: "(2 ; 1)", ordre: true },
+            { question: "e)", attendu: ["√(13)", "3,61"], tolerance: 0.01 },
+            { question: "f)", attendu: ["(x-2)^2+(y-1)^2=13", "(y-1)^2+(x-2)^2=13"], exact: true },
           ],
           correction:
-            "a) $\\Omega A = \\Omega B$ : $\\Omega$ est sur la médiatrice de $[AB]$.\nElle passe par le milieu $I(2\\,;\\,4)$ et a pour vecteur normal $\\vec{AB}\\,(4\\,;\\,0)$ : $4x + c = 0$ avec $8 + c = 0$, soit $4x - 8 = 0$, c'est-à-dire $x = 2$. Une droite verticale.\nb) Milieu de $[BC]$ : $J(4{,}5\\,;\\,1{,}5)$. Vecteur normal : $\\vec{BC}\\,(1\\,;\\,-5)$.\n$x - 5y + c = 0$ avec $4{,}5 - 7{,}5 + c = 0$, donc $c = 3$ : $x - 5y + 3 = 0$.\nc) $\\Omega$ est sur les deux médiatrices : $x = 2$, puis $2 - 5y + 3 = 0$, donc $y = 1$. Le relais va en $\\Omega(2\\,;\\,1)$.\nd) $\\Omega A^2 = (0 - 2)^2 + (4 - 1)^2 = 4 + 9 = 13$ : portée minimale $\\sqrt{13} \\approx 3{,}61$ km.\n✔️ $\\Omega B^2 = 4 + 9 = 13$ et $\\Omega C^2 = 9 + 4 = 13$.\nCercle couvert : $(x - 2)^2 + (y - 1)^2 = 13$.\ne) $(0 - 2)^2 + (-2 - 1)^2 = 4 + 9 = 13$ : $D$ est exactement sur le cercle, à la limite de la couverture. Mieux vaut prévoir un peu plus de portée.\n⭐ Le relais est le centre du cercle circonscrit au triangle $ABC$, là où se coupent les médiatrices.\n⚠️ Deux médiatrices suffisent : la troisième passe forcément par le même point.",
+            "a) $\\Omega A = \\Omega B$ : $\\Omega$ est sur la médiatrice de $[AB]$.\nb) Elle passe par le milieu $I(2\\,;\\,4)$ et a pour vecteur normal $\\vec{AB}\\,(4\\,;\\,0)$ : $4x + c = 0$ avec $8 + c = 0$, soit $4x - 8 = 0$, c'est-à-dire $x = 2$. Une droite verticale.\nc) Milieu de $[BC]$ : $J(4{,}5\\,;\\,1{,}5)$. Vecteur normal : $\\vec{BC}\\,(1\\,;\\,-5)$.\n$x - 5y + c = 0$ avec $4{,}5 - 7{,}5 + c = 0$, donc $c = 3$ : $x - 5y + 3 = 0$.\nd) $\\Omega$ est sur les deux médiatrices : $x = 2$, puis $2 - 5y + 3 = 0$, donc $y = 1$. Le relais va en $\\Omega(2\\,;\\,1)$.\ne) $\\Omega A^2 = (0 - 2)^2 + (4 - 1)^2 = 4 + 9 = 13$ : portée minimale $\\sqrt{13} \\approx 3{,}61$ km.\n✔️ $\\Omega B^2 = 4 + 9 = 13$ et $\\Omega C^2 = 9 + 4 = 13$.\nf) Cercle couvert : $(x - 2)^2 + (y - 1)^2 = 13$.\ng) $(0 - 2)^2 + (-2 - 1)^2 = 4 + 9 = 13$ : $D$ est exactement sur le cercle, à la limite de la couverture. Mieux vaut prévoir un peu plus de portée.\n⭐ Le relais est le centre du cercle circonscrit au triangle $ABC$, là où se coupent les médiatrices.\n⚠️ Deux médiatrices suffisent : la troisième passe forcément par le même point.",
           schema: droites(
             [-3, 7],
             [{ a: 1, b: 0, c: -2 }, { a: 1, b: -5, c: 3, couleur: VERT }],
@@ -434,18 +434,18 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
         },
         {
           titre: "Le profil d'un bowl de skate",
-          enonce: "Dans un skatepark, le profil d'un bowl (une cuvette) suit la parabole $y = 0{,}5x^2 - 3x + 2{,}5$ (unité : le mètre ; $y = 0$ est le niveau du sol).\na) Déterminer l'axe de symétrie et le sommet $S$ de la parabole. Quelle est la profondeur du bowl ?\nb) En quels points $A$ et $B$ ($x_A < x_B$) le profil rejoint-il le sol ? Quelle est la largeur du bowl ?\nc) Montrer que $\\vec{SA} \\cdot \\vec{SB} = 0$. En déduire que $S$ est sur le cercle $\\mathcal{C}$ de diamètre $[AB]$, et donner l'équation de $\\mathcal{C}$.\nd) Un autre bowl a pour profil la moitié basse de $\\mathcal{C}$. À $1$ m de l'axe, lequel des deux est le plus profond ?",
+          enonce: "Dans un skatepark, le profil d'un bowl (une cuvette) suit la parabole $y = 0{,}5x^2 - 3x + 2{,}5$ (unité : le mètre ; $y = 0$ est le niveau du sol).\na) Déterminer l'axe de symétrie et le sommet $S$ de la parabole.\nb) Quelle est la profondeur du bowl ?\nc) En quels points $A$ et $B$ ($x_A < x_B$) le profil rejoint-il le sol ?\nd) Quelle est la largeur du bowl ?\ne) Montrer que $\\vec{SA} \\cdot \\vec{SB} = 0$.\nf) En déduire que $S$ est sur le cercle $\\mathcal{C}$ de diamètre $[AB]$.\ng) Donner l'équation de $\\mathcal{C}$.\nh) Un autre bowl a pour profil la moitié basse de $\\mathcal{C}$. À $1$ m de l'axe, lequel des deux est le plus profond ?",
           reponses: [
             { question: "a) axe", attendu: "x=3" },
             { question: "a) sommet", attendu: "(3 ; -2)", ordre: true },
-            { question: "a) profondeur", attendu: "2" },
-            { question: "b) A", attendu: "(1 ; 0)", ordre: true },
-            { question: "b) B", attendu: "(5 ; 0)", ordre: true },
-            { question: "b) largeur", attendu: "4" },
-            { question: "c)", attendu: ["(x-3)^2+y^2=4", "y^2+(x-3)^2=4"], exact: true },
+            { question: "b)", attendu: "2" },
+            { question: "c) A", attendu: "(1 ; 0)", ordre: true },
+            { question: "c) B", attendu: "(5 ; 0)", ordre: true },
+            { question: "d)", attendu: "4" },
+            { question: "g)", attendu: ["(x-3)^2+y^2=4", "y^2+(x-3)^2=4"], exact: true },
           ],
           correction:
-            "a) Axe : $x = -\\dfrac{b}{2a} = -\\dfrac{-3}{2 \\times 0{,}5} = 3$. Sommet : $y = 0{,}5 \\times 9 - 9 + 2{,}5 = -2$, donc $S(3\\,;\\,-2)$.\nLe bowl a $2$ m de profondeur. Forme canonique : $y = 0{,}5(x - 3)^2 - 2$.\nb) Au sol, $y = 0$ : $0{,}5(x - 3)^2 = 2$, donc $(x - 3)^2 = 4$, et $x - 3 = -2$ ou $x - 3 = 2$.\n$A(1\\,;\\,0)$ et $B(5\\,;\\,0)$ : le bowl fait $4$ m de large.\nc) $\\vec{SA}\\,(-2\\,;\\,2)$ et $\\vec{SB}\\,(2\\,;\\,2)$ : $\\vec{SA} \\cdot \\vec{SB} = -4 + 4 = 0$.\nL'angle $\\widehat{ASB}$ est droit, donc $S$ est sur le cercle de diamètre $[AB]$.\nCentre : le milieu $I(3\\,;\\,0)$ ; rayon : $\\dfrac{AB}{2} = 2$. Donc $\\mathcal{C} : (x - 3)^2 + y^2 = 4$.\nd) À $1$ m de l'axe, $x = 2$.\nParabole : $y = 0{,}5 \\times (2 - 3)^2 - 2 = -1{,}5$.\nDemi-cercle : $(2 - 3)^2 + y^2 = 4$, donc $y^2 = 3$ et, dans la moitié basse, $y = -\\sqrt{3} \\approx -1{,}73$.\nLe bowl en demi-cercle est plus profond d'environ $0{,}23$ m à cet endroit, alors que les deux ont le même fond $S$ et les mêmes bords $A$ et $B$.\n⭐ Sur le dessin, la parabole (en bleu) passe AU-DESSUS du demi-cercle (en orange) entre $A$ et $S$ : elle est moins creusée.\n⚠️ $y^2 = 3$ a deux solutions ; la moitié basse du cercle garde la négative.",
+            "a) Axe : $x = -\\dfrac{b}{2a} = -\\dfrac{-3}{2 \\times 0{,}5} = 3$. Sommet : $y = 0{,}5 \\times 9 - 9 + 2{,}5 = -2$, donc $S(3\\,;\\,-2)$.\nb) Le bowl a $2$ m de profondeur. Forme canonique : $y = 0{,}5(x - 3)^2 - 2$.\nc) Au sol, $y = 0$ : $0{,}5(x - 3)^2 = 2$, donc $(x - 3)^2 = 4$, et $x - 3 = -2$ ou $x - 3 = 2$.\n$A(1\\,;\\,0)$ et $B(5\\,;\\,0)$.\nd) $AB = 5 - 1 = 4$ : le bowl fait $4$ m de large.\ne) $\\vec{SA}\\,(-2\\,;\\,2)$ et $\\vec{SB}\\,(2\\,;\\,2)$ : $\\vec{SA} \\cdot \\vec{SB} = -4 + 4 = 0$.\nf) L'angle $\\widehat{ASB}$ est droit, donc $S$ est sur le cercle de diamètre $[AB]$.\ng) Centre : le milieu $I(3\\,;\\,0)$ ; rayon : $\\dfrac{AB}{2} = 2$. Donc $\\mathcal{C} : (x - 3)^2 + y^2 = 4$.\nh) À $1$ m de l'axe, $x = 2$.\nParabole : $y = 0{,}5 \\times (2 - 3)^2 - 2 = -1{,}5$.\nDemi-cercle : $(2 - 3)^2 + y^2 = 4$, donc $y^2 = 3$ et, dans la moitié basse, $y = -\\sqrt{3} \\approx -1{,}73$.\nLe bowl en demi-cercle est plus profond d'environ $0{,}23$ m à cet endroit, alors que les deux ont le même fond $S$ et les mêmes bords $A$ et $B$.\n⭐ Sur le dessin, la parabole (en bleu) passe AU-DESSUS du demi-cercle (en orange) entre $A$ et $S$ : elle est moins creusée.\n⚠️ $y^2 = 3$ a deux solutions ; la moitié basse du cercle garde la négative.",
           schema: droites(
             [-3, 7],
             [],
@@ -456,16 +456,16 @@ export const exercicesGeometrieRepereePremiere: FicheExercicesData = {
         },
         {
           titre: "Le laser et le miroir",
-          enonce: "Dans un repère orthonormé (unité : le dm), un miroir plan est posé le long de la droite $d : x + 2y - 4 = 0$. Un laser part de $A(3\\,;\\,3)$ et doit atteindre, après réflexion sur le miroir, le capteur $B(7\\,;\\,1)$. En optique, le rayon réfléchi semble venir du symétrique $A'$ de $A$ par rapport au miroir.\na) Déterminer le projeté orthogonal $H$ de $A$ sur $d$.\nb) En déduire les coordonnées de $A'$.\nc) Déterminer une équation de la droite $(A'B)$, puis le point $I$ où le laser frappe le miroir.\nd) Avec $\\vec{n}\\,(1\\,;\\,2)$, normal au miroir, comparer les angles que font $\\vec{IA}$ et $\\vec{IB}$ avec $\\vec{n}$. Qu'observe-t-on ?",
+          enonce: "Dans un repère orthonormé (unité : le dm), un miroir plan est posé le long de la droite $d : x + 2y - 4 = 0$. Un laser part de $A(3\\,;\\,3)$ et doit atteindre, après réflexion sur le miroir, le capteur $B(7\\,;\\,1)$. En optique, le rayon réfléchi semble venir du symétrique $A'$ de $A$ par rapport au miroir.\na) Déterminer le projeté orthogonal $H$ de $A$ sur $d$.\nb) En déduire les coordonnées de $A'$.\nc) Déterminer une équation de la droite $(A'B)$.\nd) En déduire le point $I$ où le laser frappe le miroir.\ne) Avec $\\vec{n}\\,(1\\,;\\,2)$, normal au miroir, comparer les angles que font $\\vec{IA}$ et $\\vec{IB}$ avec $\\vec{n}$.\nf) Quelle loi de l'optique retrouve-t-on ?",
           reponses: [
             { question: "a)", attendu: "(2 ; 1)", ordre: true },
             { question: "b)", attendu: "(1 ; -1)", ordre: true },
-            { question: "c) (A'B)", attendu: ["x-3y-4=0", "-x+3y+4=0", "y=(x-4)/3"] },
-            { question: "c) I", attendu: "(4 ; 0)", ordre: true },
-            { question: "d) angle", attendu: "45" },
+            { question: "c)", attendu: ["x-3y-4=0", "-x+3y+4=0", "y=(x-4)/3"] },
+            { question: "d)", attendu: "(4 ; 0)", ordre: true },
+            { question: "e) angle", attendu: "45" },
           ],
           correction:
-            "a) $\\vec{n}\\,(1\\,;\\,2)$ est normal à $d$, et $\\vec{AH}$ lui est colinéaire : $H(3 + t\\,;\\,3 + 2t)$.\n$H$ est sur $d$ : $(3 + t) + 2(3 + 2t) - 4 = 0$, soit $5t + 5 = 0$, donc $t = -1$ et $H(2\\,;\\,1)$.\nb) $H$ est le milieu de $[AA']$ : $A'(2 \\times 2 - 3\\,;\\,2 \\times 1 - 3)$, soit $A'(1\\,;\\,-1)$.\nc) $\\vec{A'B}\\,(6\\,;\\,2)$ est colinéaire à $(3\\,;\\,1)$ ; un vecteur normal à $(A'B)$ est donc $(1\\,;\\,-3)$.\n$(A'B) : x - 3y + c = 0$ avec $1 + 3 + c = 0$, soit $x - 3y - 4 = 0$. ✔️ $B$ : $7 - 3 - 4 = 0$.\n$I$ est sur les deux droites : $x = 4 - 2y$ donne $4 - 2y - 3y - 4 = 0$, donc $y = 0$ et $I(4\\,;\\,0)$.\nd) $\\vec{IA}\\,(-1\\,;\\,3)$ et $\\vec{IB}\\,(3\\,;\\,1)$ ont la même norme, $\\sqrt{10}$.\n$\\vec{IA} \\cdot \\vec{n} = -1 + 6 = 5$ et $\\vec{IB} \\cdot \\vec{n} = 3 + 2 = 5$.\nMêmes produits, mêmes normes : les cosinus sont égaux, $\\dfrac{5}{\\sqrt{10} \\times \\sqrt{5}} = \\dfrac{5}{\\sqrt{50}} = \\dfrac{\\sqrt{2}}{2}$. Les deux angles valent $45°$.\nC'est la loi de la réflexion : l'angle d'incidence est égal à l'angle de réflexion.\n⭐ En prime, $\\vec{IA} \\cdot \\vec{IB} = -3 + 3 = 0$ : ici, le rayon repart à angle droit.\n⚠️ Viser le point du miroir « en face » de $B$ ne marche pas : c'est le symétrique $A'$ qui donne la bonne direction (le trait gris du dessin).",
+            "a) $\\vec{n}\\,(1\\,;\\,2)$ est normal à $d$, et $\\vec{AH}$ lui est colinéaire : $H(3 + t\\,;\\,3 + 2t)$.\n$H$ est sur $d$ : $(3 + t) + 2(3 + 2t) - 4 = 0$, soit $5t + 5 = 0$, donc $t = -1$ et $H(2\\,;\\,1)$.\nb) $H$ est le milieu de $[AA']$ : $A'(2 \\times 2 - 3\\,;\\,2 \\times 1 - 3)$, soit $A'(1\\,;\\,-1)$.\nc) $\\vec{A'B}\\,(6\\,;\\,2)$ est colinéaire à $(3\\,;\\,1)$ ; un vecteur normal à $(A'B)$ est donc $(1\\,;\\,-3)$.\n$(A'B) : x - 3y + c = 0$ avec $1 + 3 + c = 0$, soit $x - 3y - 4 = 0$. ✔️ $B$ : $7 - 3 - 4 = 0$.\nd) $I$ est sur les deux droites : $x = 4 - 2y$ donne $4 - 2y - 3y - 4 = 0$, donc $y = 0$ et $I(4\\,;\\,0)$.\ne) $\\vec{IA}\\,(-1\\,;\\,3)$ et $\\vec{IB}\\,(3\\,;\\,1)$ ont la même norme, $\\sqrt{10}$.\n$\\vec{IA} \\cdot \\vec{n} = -1 + 6 = 5$ et $\\vec{IB} \\cdot \\vec{n} = 3 + 2 = 5$.\nMêmes produits, mêmes normes : les cosinus sont égaux, $\\dfrac{5}{\\sqrt{10} \\times \\sqrt{5}} = \\dfrac{5}{\\sqrt{50}} = \\dfrac{\\sqrt{2}}{2}$. Les deux angles valent $45°$.\nf) C'est la loi de la réflexion : l'angle d'incidence est égal à l'angle de réflexion.\n⭐ En prime, $\\vec{IA} \\cdot \\vec{IB} = -3 + 3 = 0$ : ici, le rayon repart à angle droit.\n⚠️ Viser le point du miroir « en face » de $B$ ne marche pas : c'est le symétrique $A'$ qui donne la bonne direction (le trait gris du dessin).",
           schema: droites(
             [-3, 8],
             [{ a: 1, b: 2, c: -4 }],

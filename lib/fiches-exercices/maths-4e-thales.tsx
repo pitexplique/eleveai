@@ -423,15 +423,15 @@ export const exercicesThales4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Sur la figure, $E$ est sur $[DF]$, $G$ est sur $[DH]$, et $(EG) // (FH)$.\na) Quel est le sommet commun ? Nommer le petit et le grand triangle.\nb) Écrire les trois rapports égaux donnés par le théorème de Thalès.",
+            "Sur la figure, $E$ est sur $[DF]$, $G$ est sur $[DH]$, et $(EG) // (FH)$.\na) Quel est le sommet commun ?\nb) Nommer le petit et le grand triangle.\nc) Écrire les trois rapports égaux donnés par le théorème de Thalès.",
           reponses: [
-            { question: "a) somm.", attendu: "D" },
-            { question: "a) petit", attendu: ["DEG", "DGE", "EDG", "EGD", "GDE", "GED"] },
-            { question: "a) grand", attendu: ["DFH", "DHF", "FDH", "FHD", "HDF", "HFD"] },
+            { question: "a)", attendu: "D" },
+            { question: "b) petit", attendu: ["DEG", "DGE", "EDG", "EGD", "GDE", "GED"] },
+            { question: "b) grand", attendu: ["DFH", "DHF", "FDH", "FHD", "HDF", "HFD"] },
           ],
           figure: thales({ A: [0, 0], B: [8, 0], C: [2.1, 7.2], M: [3.2, 0], N: [0.84, 2.88], noms: { A: "D", M: "E", B: "F", N: "G", C: "H" } }),
           correction:
-            "a) Les côtés $[DF]$ et $[DH]$ partent tous les deux de $D$ : c'est le sommet commun. Le petit triangle est $DEG$, le grand est $DFH$.\nb) Je range les côtés face à face : $DE$ va avec $DF$ (même côté), $DG$ avec $DH$ (même côté), et $EG$ avec $FH$ (les deux parallèles). J'écris le petit triangle en haut, le grand en bas, dans le même ordre.\n⛔ Le piège : écrire $\\dfrac{DE}{EF}$. $[EF]$ n'est un côté d'aucun des deux triangles : dans les deux premiers rapports, chaque longueur part de $D$.\nRéponse : $\\dfrac{DE}{DF} = \\dfrac{DG}{DH} = \\dfrac{EG}{FH}$.",
+            "a) Les côtés $[DF]$ et $[DH]$ partent tous les deux de $D$ : c'est le sommet commun.\nb) Le petit triangle est $DEG$, le grand est $DFH$.\nc) Je range les côtés face à face : $DE$ va avec $DF$ (même côté), $DG$ avec $DH$ (même côté), et $EG$ avec $FH$ (les deux parallèles). J'écris le petit triangle en haut, le grand en bas, dans le même ordre.\n⛔ Le piège : écrire $\\dfrac{DE}{EF}$. $[EF]$ n'est un côté d'aucun des deux triangles : dans les deux premiers rapports, chaque longueur part de $D$.\nRéponse : $\\dfrac{DE}{DF} = \\dfrac{DG}{DH} = \\dfrac{EG}{FH}$.",
           schema: thales({ A: [0, 0], B: [8, 0], C: [2.1, 7.2], M: [3.2, 0], N: [0.84, 2.88], noms: { A: "D", M: "E", B: "F", N: "G", C: "H" }, remplir: true }),
           micros: ["thales_configuration", "thales_rapport"],
         },
@@ -486,14 +486,14 @@ export const exercicesThales4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Les points $A$, $M$, $B$ sont alignés dans cet ordre, ainsi que $A$, $N$, $C$. On mesure $AM = 2{,}4$ cm, $AB = 4$ cm, $AN = 3$ cm et $AC = 5$ cm.\na) Calculer $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$.\nb) Ces rapports sont-ils égaux ? Vérifier aussi par les produits en croix.",
+            "Les points $A$, $M$, $B$ sont alignés dans cet ordre, ainsi que $A$, $N$, $C$. On mesure $AM = 2{,}4$ cm, $AB = 4$ cm, $AN = 3$ cm et $AC = 5$ cm.\na) Calculer $\\dfrac{AM}{AB}$ et $\\dfrac{AN}{AC}$.\nb) Ces rapports sont-ils égaux ?\nc) Vérifier l'égalité par les produits en croix.",
           reponses: [
             { question: "a) AM/AB", attendu: "0,6" },
             { question: "a) AN/AC", attendu: "0,6" },
             { question: "b)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "Ici, personne ne dit que les droites sont parallèles : je ne peux PAS écrire le théorème. Je calcule chaque rapport tout seul.\na) $\\dfrac{AM}{AB} = \\dfrac{2{,}4}{4} = 0{,}6$ et $\\dfrac{AN}{AC} = \\dfrac{3}{5} = 0{,}6$.\nb) Ils sont égaux. Par les produits en croix : $2{,}4 \\times 5 = 12$ et $4 \\times 3 = 12$. Même résultat.\n⭐ Comme les points sont aussi alignés dans le même ordre, la réciproque du théorème de Thalès permettra de conclure que $(MN) // (BC)$.\n⛔ Le piège : commencer par « d'après le théorème de Thalès ». Le théorème SUPPOSE les droites parallèles ; ici, c'est justement ce qu'on cherche à savoir.\nRéponse : les deux rapports valent $0{,}6$ : ils sont égaux.",
+            "Ici, personne ne dit que les droites sont parallèles : je ne peux PAS écrire le théorème. Je calcule chaque rapport tout seul.\na) $\\dfrac{AM}{AB} = \\dfrac{2{,}4}{4} = 0{,}6$ et $\\dfrac{AN}{AC} = \\dfrac{3}{5} = 0{,}6$.\nb) Ils sont égaux.\nc) Par les produits en croix : $2{,}4 \\times 5 = 12$ et $4 \\times 3 = 12$. Même résultat.\n⭐ Comme les points sont aussi alignés dans le même ordre, la réciproque du théorème de Thalès permettra de conclure que $(MN) // (BC)$.\n⛔ Le piège : commencer par « d'après le théorème de Thalès ». Le théorème SUPPOSE les droites parallèles ; ici, c'est justement ce qu'on cherche à savoir.\nRéponse : a) les deux rapports valent $0{,}6$ ; b) ils sont égaux ; c) $2{,}4 \\times 5 = 4 \\times 3 = 12$.",
           schema: thales({ A: [0, 0], B: [4, 0], C: [3, 4], M: [2.4, 0], N: [1.8, 2.4], cotes: { AM: "2,4 cm", AB: "AB = 4 cm", AN: "3 cm", AC: "AC = 5 cm" } }),
           micros: ["thales_reciproque_verifier"],
         },
@@ -536,14 +536,14 @@ export const exercicesThales4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. On donne $AM = 5$ cm, $MB = 3$ cm et $AN = 7{,}5$ cm.\na) Calculer $AB$.\nb) Calculer $AC$, puis $NC$.",
+            "Dans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. On donne $AM = 5$ cm, $MB = 3$ cm et $AN = 7{,}5$ cm.\na) Calculer $AB$.\nb) Calculer $AC$.\nc) Calculer $NC$.",
           reponses: [
-            { question: "a) AB", attendu: "8" },
-            { question: "b) AC", attendu: "12" },
-            { question: "b) NC", attendu: "4,5" },
+            { question: "a)", attendu: "8" },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: "4,5" },
           ],
           correction:
-            "a) $M$ est sur le segment $[AB]$ : $AB = AM + MB = 5 + 3 = 8$ cm.\nb) Dans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$, soit $\\dfrac{5}{8} = \\dfrac{7{,}5}{AC}$.\nProduit en croix : $AC = \\dfrac{8 \\times 7{,}5}{5} = 12$ cm.\nPuis $NC = AC - AN = 12 - 7{,}5 = 4{,}5$ cm.\n⛔ Le piège : écrire $\\dfrac{AM}{MB} = \\dfrac{AN}{AC}$, avec $MB = 3$. On trouverait $AC = \\dfrac{3 \\times 7{,}5}{5} = 4{,}5$ cm : plus court que $AN$, c'est impossible. Chaque longueur des rapports part de $A$.\nRéponse : $AB = 8$ cm, $AC = 12$ cm et $NC = 4{,}5$ cm.",
+            "a) $M$ est sur le segment $[AB]$ : $AB = AM + MB = 5 + 3 = 8$ cm.\nb) Dans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{AN}{AC}$, soit $\\dfrac{5}{8} = \\dfrac{7{,}5}{AC}$.\nProduit en croix : $AC = \\dfrac{8 \\times 7{,}5}{5} = 12$ cm.\nc) $NC = AC - AN = 12 - 7{,}5 = 4{,}5$ cm.\n⛔ Le piège : écrire $\\dfrac{AM}{MB} = \\dfrac{AN}{AC}$, avec $MB = 3$. On trouverait $AC = \\dfrac{3 \\times 7{,}5}{5} = 4{,}5$ cm : plus court que $AN$, c'est impossible. Chaque longueur des rapports part de $A$.\nRéponse : $AB = 8$ cm, $AC = 12$ cm et $NC = 4{,}5$ cm.",
           schema: thales({ A: [0, 0], B: [8, 0], C: [9.6, 7.2], M: [5, 0], N: [6, 4.5], cotes: { AM: "5 cm", MB: "3 cm", AN: "7,5 cm", NC: "4,5 cm" }, trouve: ["NC"] }),
           micros: ["thales_rapport", "thales_calculer_longueur"],
         },
@@ -658,27 +658,29 @@ export const exercicesThales4e: FicheExercicesData = {
         {
           titre: "Le service au tennis",
           enonce:
-            "Sur un court de tennis, la ligne de fond est à $11{,}885$ m du filet, et la ligne de service, de l'autre côté, à $6{,}40$ m du filet. Le filet mesure $0{,}914$ m de haut en son milieu. On modélise un service « à plat » par une ligne droite : la balle part du point $C$, à la verticale du point $B$ de la ligne de fond, passe au ras du haut du filet $N$ et touche le sol en $A$, sur la ligne de service. $M$ est le pied du filet.\na) Pourquoi $(MN)$ et $(BC)$ sont-elles parallèles ?\nb) À quelle hauteur $BC$ faut-il frapper la balle ? Arrondir au centimètre.\nc) Un joueur frappe à $2{,}40$ m de haut. En ligne droite, à quelle hauteur sa balle passerait-elle au-dessus du pied du filet ? Conclure.",
+            "Sur un court de tennis, la ligne de fond est à $11{,}885$ m du filet, et la ligne de service, de l'autre côté, à $6{,}40$ m du filet. Le filet mesure $0{,}914$ m de haut en son milieu. On modélise un service « à plat » par une ligne droite : la balle part du point $C$, à la verticale du point $B$ de la ligne de fond, passe au ras du haut du filet $N$ et touche le sol en $A$, sur la ligne de service. $M$ est le pied du filet.\na) Pourquoi $(MN)$ et $(BC)$ sont-elles parallèles ?\nb) À quelle hauteur $BC$ faut-il frapper la balle ? Arrondir au centimètre.\nc) Un joueur frappe à $2{,}40$ m de haut. En ligne droite, à quelle hauteur sa balle passerait-elle au-dessus du pied du filet ?\nd) Sa balle passerait-elle au-dessus du filet ?",
           reponses: [
             { question: "b)", attendu: "2,61", tolerance: 0.005 },
             { question: "c)", attendu: "0,84", tolerance: 0.005 },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Le filet et la verticale du joueur sont tous les deux perpendiculaires au sol : $(MN) // (BC)$. $A$, $M$, $B$ sont alignés au sol, et $A$, $N$, $C$ sur la trajectoire.\nb) D'abord la distance au sol : $AB = AM + MB = 6{,}4 + 11{,}885 = 18{,}285$ m.\nDans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$, soit $\\dfrac{6{,}4}{18{,}285} = \\dfrac{0{,}914}{BC}$.\n$BC = \\dfrac{18{,}285 \\times 0{,}914}{6{,}4} \\approx 2{,}61$ m.\nc) Cette fois $BC = 2{,}4$ m, et je cherche la hauteur de la balle à l'aplomb du filet : $MN = \\dfrac{2{,}4 \\times 6{,}4}{18{,}285} \\approx 0{,}84$ m.\n$0{,}84$ m, c'est moins que $0{,}914$ m : en ligne droite, la balle finirait dans le filet.\n⭐ Une vraie balle ne suit pas une droite : la pesanteur et l'effet (le « lift ») la font plonger après le filet. C'est pour ça qu'on peut servir sans mesurer $2{,}61$ m bras levé.\n⛔ Le piège : prendre $11{,}885$ m pour $AB$. La balle voyage de $B$ jusqu'à $A$, au-delà du filet : $AB = 18{,}285$ m.\nRéponse : il faudrait frapper à environ $2{,}61$ m ; à $2{,}40$ m, la balle passerait à $0{,}84$ m, sous le haut du filet.",
+            "a) Le filet et la verticale du joueur sont tous les deux perpendiculaires au sol : $(MN) // (BC)$. $A$, $M$, $B$ sont alignés au sol, et $A$, $N$, $C$ sur la trajectoire.\nb) D'abord la distance au sol : $AB = AM + MB = 6{,}4 + 11{,}885 = 18{,}285$ m.\nDans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$, soit $\\dfrac{6{,}4}{18{,}285} = \\dfrac{0{,}914}{BC}$.\n$BC = \\dfrac{18{,}285 \\times 0{,}914}{6{,}4} \\approx 2{,}61$ m.\nc) Cette fois $BC = 2{,}4$ m, et je cherche la hauteur de la balle à l'aplomb du filet : $MN = \\dfrac{2{,}4 \\times 6{,}4}{18{,}285} \\approx 0{,}84$ m.\nd) $0{,}84$ m, c'est moins que $0{,}914$ m : en ligne droite, la balle finirait dans le filet.\n⭐ Une vraie balle ne suit pas une droite : la pesanteur et l'effet (le « lift ») la font plonger après le filet. C'est pour ça qu'on peut servir sans mesurer $2{,}61$ m bras levé.\n⛔ Le piège : prendre $11{,}885$ m pour $AB$. La balle voyage de $B$ jusqu'à $A$, au-delà du filet : $AB = 18{,}285$ m.\nRéponse : il faudrait frapper à environ $2{,}61$ m ; à $2{,}40$ m, la balle passerait à $0{,}84$ m, sous le haut du filet.",
           schema: thales({ A: [0, 0], B: [18.285, 0], C: [18.285, 2.611327], M: [6.4, 0], N: [6.4, 0.914], cotes: { AM: "6,4 m", MB: "11,885 m", MN: "0,914 m", BC: "2,61 m" }, trouve: ["BC"], interieur: true, decale: { MN: [0, -14] } }),
           micros: ["thales_configuration", "thales_calculer_longueur", "thales_defi"],
         },
         {
           titre: "Le trait de côte recule",
           enonce:
-            "Selon le GIEC (2021), le niveau moyen des mers pourrait monter de $0{,}28$ m à $1{,}01$ m d'ici 2100, selon nos émissions. Sur une plage en pente régulière, le pied de la dune $C$ est $3$ m plus haut que la mer, et à $24$ m à l'horizontale du bord de l'eau $A$ : le point $B$ est sous $C$, au niveau de la mer. Si la mer monte de $MN = 0{,}6$ m, le nouveau bord de l'eau est en $N$, sur la pente, à la verticale du point $M$ de $[AB]$.\na) Pourquoi $(MN) // (BC)$ ?\nb) De combien de mètres le bord de l'eau avance-t-il (la longueur $AM$) ? Quelle largeur de plage reste-t-il devant la dune ?\nc) Même question si la mer monte de $1$ m.",
+            "Selon le GIEC (2021), le niveau moyen des mers pourrait monter de $0{,}28$ m à $1{,}01$ m d'ici 2100, selon nos émissions. Sur une plage en pente régulière, le pied de la dune $C$ est $3$ m plus haut que la mer, et à $24$ m à l'horizontale du bord de l'eau $A$ : le point $B$ est sous $C$, au niveau de la mer. Si la mer monte de $MN = 0{,}6$ m, le nouveau bord de l'eau est en $N$, sur la pente, à la verticale du point $M$ de $[AB]$.\na) Pourquoi $(MN) // (BC)$ ?\nb) De combien de mètres le bord de l'eau avance-t-il (la longueur $AM$) ?\nc) Quelle largeur de plage reste-t-il alors devant la dune ?\nd) Si la mer monte de $1$ m, de combien de mètres le bord de l'eau avance-t-il ?\ne) Si la mer monte de $1$ m, quelle largeur de plage reste-t-il devant la dune ?",
           reponses: [
-            { question: "b) AM", attendu: "4,8", unite: "m" },
-            { question: "b) reste", attendu: "19,2", unite: "m" },
-            { question: "c) AM", attendu: "8" },
+            { question: "b)", attendu: "4,8", unite: "m" },
+            { question: "c)", attendu: "19,2", unite: "m" },
+            { question: "d)", attendu: "8", unite: "m" },
+            { question: "e)", attendu: "16", unite: "m" },
           ],
           correction:
-            "a) $(MN)$ et $(BC)$ sont verticales toutes les deux : elles sont parallèles. $A$, $M$, $B$ sont sur l'ancien niveau de la mer, et $A$, $N$, $C$ sur la pente de la plage.\nb) Dans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$, soit $\\dfrac{AM}{24} = \\dfrac{0{,}6}{3}$.\n$AM = \\dfrac{24 \\times 0{,}6}{3} = 4{,}8$ m. Il reste $24 - 4{,}8 = 19{,}2$ m de plage devant la dune.\nc) $AM = \\dfrac{24 \\times 1}{3} = 8$ m : la mer avance de $8$ m, un tiers de la plage.\n⭐ Ici, chaque mètre de hausse fait avancer la mer de $8$ m : c'est le rapport $\\dfrac{24}{3}$. Sur une plage plus plate, le recul serait encore plus grand. (C'est un modèle simple : les vagues et l'érosion font reculer la côte davantage.)\n⛔ Le piège : croire que la mer avance de $0{,}6$ m. Elle MONTE de $0{,}6$ m, mais elle AVANCE à l'horizontale de bien plus : c'est $AM$, pas $MN$.\nRéponse : la mer avance de $4{,}8$ m et il reste $19{,}2$ m de plage ; elle avancerait de $8$ m si elle montait de $1$ m.",
+            "a) $(MN)$ et $(BC)$ sont verticales toutes les deux : elles sont parallèles. $A$, $M$, $B$ sont sur l'ancien niveau de la mer, et $A$, $N$, $C$ sur la pente de la plage.\nb) Dans le triangle $ABC$, $M \\in [AB]$, $N \\in [AC]$ et $(MN) // (BC)$. D'après le théorème de Thalès : $\\dfrac{AM}{AB} = \\dfrac{MN}{BC}$, soit $\\dfrac{AM}{24} = \\dfrac{0{,}6}{3}$.\n$AM = \\dfrac{24 \\times 0{,}6}{3} = 4{,}8$ m.\nc) Il reste $24 - 4{,}8 = 19{,}2$ m de plage devant la dune.\nd) $AM = \\dfrac{24 \\times 1}{3} = 8$ m : la mer avance de $8$ m, un tiers de la plage.\ne) Il resterait $24 - 8 = 16$ m de plage devant la dune.\n⭐ Ici, chaque mètre de hausse fait avancer la mer de $8$ m : c'est le rapport $\\dfrac{24}{3}$. Sur une plage plus plate, le recul serait encore plus grand. (C'est un modèle simple : les vagues et l'érosion font reculer la côte davantage.)\n⛔ Le piège : croire que la mer avance de $0{,}6$ m. Elle MONTE de $0{,}6$ m, mais elle AVANCE à l'horizontale de bien plus : c'est $AM$, pas $MN$.\nRéponse : a) ce sont deux verticales ; b) la mer avance de $4{,}8$ m ; c) il reste $19{,}2$ m de plage ; d) elle avancerait de $8$ m si elle montait de $1$ m ; e) il resterait $16$ m de plage.",
           schema: thales({ A: [0, 0], B: [24, 0], C: [24, 12], M: [4.8, 0], N: [4.8, 2.4], cotes: { AM: "4,8 m", AB: "AB = 24 m", MN: "0,6 m", BC: "3 m" }, trouve: ["AM"], echelle: false, droits: ["B", "M"] }),
           micros: ["thales_calculer_longueur", "thales_rediger", "thales_defi"],
         },

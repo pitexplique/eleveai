@@ -241,7 +241,7 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
         {
           titre: "Le plan d'entraînement",
           enonce:
-            "Un magazine de course à pied a suivi $300$ coureurs qui préparaient un $10$ km (modèle). Il écrit : « Parmi ceux qui ont atteint leur objectif, la majorité s'entraînaient SANS plan. Le plan d'entraînement ne sert donc à rien. »\na) La première phrase est-elle vraie ?\nb) Calculer la fréquence de réussite parmi les coureurs avec un plan, puis sans plan.\nc) Que penser de la conclusion du magazine ?",
+            "Un magazine de course à pied a suivi $300$ coureurs qui préparaient un $10$ km (modèle). Il écrit : « Parmi ceux qui ont atteint leur objectif, la majorité s'entraînaient SANS plan. Le plan d'entraînement ne sert donc à rien. »\na) La première phrase est-elle vraie ?\nb) Calculer la fréquence de réussite parmi les coureurs avec un plan.\nc) Calculer la fréquence de réussite parmi les coureurs sans plan.\nd) Que penser de la conclusion du magazine ?",
           figure: tableauProba(
             ["", "Objectif atteint", "Pas atteint", "Total"],
             [
@@ -251,7 +251,7 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
             ],
           ),
           correction:
-            "a) Parmi les $180$ qui ont réussi, $100$ étaient sans plan : $\\dfrac{100}{180} \\approx 0{,}56$. Oui, c'est une majorité.\nb) Avec un plan : $\\dfrac{80}{100} = 0{,}8$, soit $80$ %. Sans plan : $\\dfrac{100}{200} = 0{,}5$, soit $50$ %.\nc) La conclusion est fausse. Si beaucoup de réussites sont « sans plan », c'est que les coureurs sans plan sont deux fois plus nombreux.\nParmi les coureurs avec un plan, $80$ % réussissent, contre $50$ % sans plan.\n⚠️ Le piège : diviser par les RÉUSSITES au lieu de diviser par chaque groupe de coureurs.",
+            "a) Parmi les $180$ qui ont réussi, $100$ étaient sans plan : $\\dfrac{100}{180} \\approx 0{,}56$. Oui, c'est une majorité.\nb) Avec un plan : $\\dfrac{80}{100} = 0{,}8$, soit $80$ %.\nc) Sans plan : $\\dfrac{100}{200} = 0{,}5$, soit $50$ %.\nd) La conclusion est fausse. Si beaucoup de réussites sont « sans plan », c'est que les coureurs sans plan sont deux fois plus nombreux.\nParmi les coureurs avec un plan, $80$ % réussissent, contre $50$ % sans plan.\n⚠️ Le piège : diviser par les RÉUSSITES au lieu de diviser par chaque groupe de coureurs.",
           schema: ecranSeulement(
             diagramme("barres", [
               { label: "Avec plan (%)", value: 80 },
@@ -260,17 +260,17 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b) avec plan", attendu: "80 %" },
-            { question: "b) sans plan", attendu: "50 %" },
+            { question: "b)", attendu: "80 %" },
+            { question: "c)", attendu: "50 %" },
           ],
           micros: ["info_tab_interpreter", "info_tab_frequence_conditionnelle"],
         },
         {
           titre: "D'où viennent les habitants ?",
           enonce:
-            "Une ville étudie l'origine de $800$ habitants (modèle) : nés dans la région, ou venus d'ailleurs. $320$ ont moins de $35$ ans, et parmi eux $240$ sont nés hors de la région. En tout, $400$ habitants sont nés hors de la région.\na) Dresser le tableau croisé (âge × origine).\nb) Calculer la fréquence des moins de $35$ ans, et celle des habitants nés hors de la région.\nc) Parmi les moins de $35$ ans, quelle part est née hors de la région ? Et parmi les $35$ ans et plus ?\nd) Commenter.",
+            "Une ville étudie l'origine de $800$ habitants (modèle) : nés dans la région, ou venus d'ailleurs. $320$ ont moins de $35$ ans, et parmi eux $240$ sont nés hors de la région. En tout, $400$ habitants sont nés hors de la région.\na) Dresser le tableau croisé (âge × origine).\nb) Calculer la fréquence des moins de $35$ ans, et celle des habitants nés hors de la région.\nc) Parmi les moins de $35$ ans, quelle part est née hors de la région ?\nd) Parmi les $35$ ans et plus, quelle part est née hors de la région ?\ne) Commenter.",
           correction:
-            "a) $35$ ans et plus : $800 - 320 = 480$. Moins de $35$ ans nés dans la région : $320 - 240 = 80$.\n$35$ ans et plus nés ailleurs : $400 - 240 = 160$ ; nés dans la région : $480 - 160 = 320$.\nb) $\\dfrac{320}{800} = 0{,}4$ et $\\dfrac{400}{800} = 0{,}5$.\nc) Moins de $35$ ans : $\\dfrac{240}{320} = 0{,}75$. $35$ ans et plus : $\\dfrac{160}{480} \\approx 0{,}33$.\nd) Dans ce modèle, les jeunes habitants sont bien plus souvent venus d'ailleurs : $75$ % contre $33$ %. C'est le signe d'une ville qui attire des jeunes (études, premier emploi).\n⭐ Les migrations se lisent dans les fréquences conditionnelles : chaque âge a sa propre part de nouveaux venus.",
+            "a) $35$ ans et plus : $800 - 320 = 480$. Moins de $35$ ans nés dans la région : $320 - 240 = 80$.\n$35$ ans et plus nés ailleurs : $400 - 240 = 160$ ; nés dans la région : $480 - 160 = 320$.\nb) $\\dfrac{320}{800} = 0{,}4$ et $\\dfrac{400}{800} = 0{,}5$.\nc) Moins de $35$ ans : $\\dfrac{240}{320} = 0{,}75$.\nd) $35$ ans et plus : $\\dfrac{160}{480} \\approx 0{,}33$.\ne) Dans ce modèle, les jeunes habitants sont bien plus souvent venus d'ailleurs : $75$ % contre $33$ %. C'est le signe d'une ville qui attire des jeunes (études, premier emploi).\n⭐ Les migrations se lisent dans les fréquences conditionnelles : chaque âge a sa propre part de nouveaux venus.",
           schema: ecranSeulement(
             tableauProba(
               ["", "Nés ailleurs", "Nés dans la région", "Total"],
@@ -284,8 +284,8 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
           reponses: [
             { question: "b) moins de 35 ans", attendu: "0,4" },
             { question: "b) nés hors région", attendu: "0,5" },
-            { question: "c) moins de 35 ans", attendu: "0,75" },
-            { question: "c) 35 ans et plus", attendu: "0,33", tolerance: 0.01 },
+            { question: "c)", attendu: "0,75" },
+            { question: "d)", attendu: "0,33", tolerance: 0.01 },
           ],
           micros: ["info_tab_frequence_marginale", "info_tab_frequence_conditionnelle", "info_tab_interpreter"],
         },
@@ -356,9 +356,9 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
         {
           titre: "Le télétravail",
           enonce:
-            "Dans une entreprise de $400$ salariés, $150$ sont en télétravail, dont $120$ se disent satisfaits de leurs conditions de travail. En tout, $270$ salariés se disent satisfaits (modèle). Un délégué affirme : « Il y a plus de satisfaits SANS télétravail qu'avec. Le télétravail ne rend pas plus satisfait. »\na) Combien de salariés sans télétravail sont satisfaits ?\nb) Calculer la fréquence des satisfaits parmi les salariés en télétravail, puis parmi les autres.\nc) Que penser de l'affirmation ?",
+            "Dans une entreprise de $400$ salariés, $150$ sont en télétravail, dont $120$ se disent satisfaits de leurs conditions de travail. En tout, $270$ salariés se disent satisfaits (modèle). Un délégué affirme : « Il y a plus de satisfaits SANS télétravail qu'avec. Le télétravail ne rend pas plus satisfait. »\na) Combien de salariés sans télétravail sont satisfaits ?\nb) Calculer la fréquence des satisfaits parmi les salariés en télétravail.\nc) Calculer la fréquence des satisfaits parmi les salariés sans télétravail.\nd) Que penser de l'affirmation ?",
           correction:
-            "a) $270 - 120 = 150$ salariés satisfaits sans télétravail.\nb) Salariés sans télétravail : $400 - 150 = 250$.\nEn télétravail : $\\dfrac{120}{150} = 0{,}8$. Sans : $\\dfrac{150}{250} = 0{,}6$.\nc) La première phrase est vraie ($150 > 120$) mais ne prouve rien : les salariés sans télétravail sont plus nombreux.\nParmi les salariés en télétravail, $80$ % sont satisfaits, contre $60$ % parmi les autres.\n⚠️ Comparer des effectifs de groupes inégaux, c'est le piège classique.",
+            "a) $270 - 120 = 150$ salariés satisfaits sans télétravail.\nb) En télétravail : $\\dfrac{120}{150} = 0{,}8$.\nc) Salariés sans télétravail : $400 - 150 = 250$. Fréquence : $\\dfrac{150}{250} = 0{,}6$.\nd) La première phrase est vraie ($150 > 120$) mais ne prouve rien : les salariés sans télétravail sont plus nombreux.\nParmi les salariés en télétravail, $80$ % sont satisfaits, contre $60$ % parmi les autres.\n⚠️ Comparer des effectifs de groupes inégaux, c'est le piège classique.",
           schema: ecranSeulement(
             tableauProba(
               ["", "Satisfait", "Pas satisfait", "Total"],
@@ -371,8 +371,8 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "a)", attendu: "150" },
-            { question: "b) télétravail", attendu: "0,8" },
-            { question: "b) sans", attendu: "0,6" },
+            { question: "b)", attendu: "0,8" },
+            { question: "c)", attendu: "0,6" },
           ],
           micros: ["info_tab_interpreter", "info_tab_frequence_conditionnelle"],
         },
@@ -401,7 +401,7 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
         {
           titre: "Un écran dans la chambre",
           enonce:
-            "On a interrogé $250$ adolescents (modèle) : ont-ils un écran dans leur chambre ? dorment-ils moins de $8$ h ?\na) Calculer la fréquence des « moins de $8$ h » parmi ceux qui ont un écran, puis parmi ceux qui n'en ont pas.\nb) Peut-on affirmer que l'écran dans la chambre FAIT dormir moins ?",
+            "On a interrogé $250$ adolescents (modèle) : ont-ils un écran dans leur chambre ? dorment-ils moins de $8$ h ?\na) Calculer la fréquence des « moins de $8$ h » parmi ceux qui ont un écran.\nb) Calculer la fréquence des « moins de $8$ h » parmi ceux qui n'en ont pas.\nc) Peut-on affirmer que l'écran dans la chambre FAIT dormir moins ?",
           figure: tableauProba(
             ["", "Moins de 8 h", "8 h ou plus", "Total"],
             [
@@ -411,7 +411,7 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
             ],
           ),
           correction:
-            "a) Avec écran : $\\dfrac{105}{150} = 0{,}7$, soit $70$ %. Sans écran : $\\dfrac{30}{100} = 0{,}3$, soit $30$ %.\nb) Les deux caractères sont LIÉS : on dort moins souvent $8$ h quand on a un écran dans sa chambre.\nMais le tableau ne dit pas pourquoi. D'autres raisons peuvent jouer (l'âge, les horaires, le bruit…).\n⛔ Un lien n'est pas une cause : un tableau croisé montre un lien, il ne prouve pas une cause.",
+            "a) Avec écran : $\\dfrac{105}{150} = 0{,}7$, soit $70$ %.\nb) Sans écran : $\\dfrac{30}{100} = 0{,}3$, soit $30$ %.\nc) Les deux caractères sont LIÉS : on dort moins souvent $8$ h quand on a un écran dans sa chambre.\nMais le tableau ne dit pas pourquoi. D'autres raisons peuvent jouer (l'âge, les horaires, le bruit…).\n⛔ Un lien n'est pas une cause : un tableau croisé montre un lien, il ne prouve pas une cause.",
           schema: ecranSeulement(
             diagramme("barres", [
               { label: "Écran (%)", value: 70 },
@@ -419,9 +419,9 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
             ]),
           ),
           reponses: [
-            { question: "a) écran", attendu: "70 %" },
-            { question: "a) sans écran", attendu: "30 %" },
-            { question: "b)", attendu: ["non"] },
+            { question: "a)", attendu: "70 %" },
+            { question: "b)", attendu: "30 %" },
+            { question: "c)", attendu: ["non"] },
           ],
           micros: ["info_tab_frequence_conditionnelle", "info_tab_interpreter"],
         },
@@ -442,7 +442,7 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
         {
           titre: "Avec ou sans maths",
           enonce:
-            "Une licence d'économie a reçu $1\\,000$ candidatures (modèle). On distingue les candidats qui suivent un enseignement de maths en plus du tronc commun (« avec maths ») et les autres.\na) Quelle est la fréquence des admis parmi tous les candidats ?\nb) Calculer la fréquence des admis parmi les candidats avec maths, puis sans maths.\nc) Parmi les admis, quelle est la part des candidats sans maths ?\nd) Quel conseil en tirer pour un lycéen qui vise cette licence ?",
+            "Une licence d'économie a reçu $1\\,000$ candidatures (modèle). On distingue les candidats qui suivent un enseignement de maths en plus du tronc commun (« avec maths ») et les autres.\na) Quelle est la fréquence des admis parmi tous les candidats ?\nb) Calculer la fréquence des admis parmi les candidats avec maths.\nc) Calculer la fréquence des admis parmi les candidats sans maths.\nd) Parmi les admis, quelle est la part des candidats sans maths ?\ne) Quel conseil en tirer pour un lycéen qui vise cette licence ?",
           figure: tableauProba(
             ["", "Admis", "Non admis", "Total"],
             [
@@ -452,12 +452,12 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
             ],
           ),
           correction:
-            "a) $\\dfrac{220}{1\\,000} = 0{,}22$, soit $22$ %.\nb) Avec maths : $\\dfrac{180}{600} = 0{,}3$. Sans maths : $\\dfrac{40}{400} = 0{,}1$.\nc) $\\dfrac{40}{220} \\approx 0{,}18$ : environ $18$ % des admis n'ont pas suivi de maths en plus.\nd) Dans ce modèle, un candidat avec maths est admis trois fois plus souvent ($30$ % contre $10$ %).\nMais être sans maths ne ferme pas la porte : près d'un admis sur cinq est dans ce cas.\n⭐ Deux questions différentes : « mes chances » (b), et « qui sont les admis » (c).",
+            "a) $\\dfrac{220}{1\\,000} = 0{,}22$, soit $22$ %.\nb) Avec maths : $\\dfrac{180}{600} = 0{,}3$.\nc) Sans maths : $\\dfrac{40}{400} = 0{,}1$.\nd) $\\dfrac{40}{220} \\approx 0{,}18$ : environ $18$ % des admis n'ont pas suivi de maths en plus.\ne) Dans ce modèle, un candidat avec maths est admis trois fois plus souvent ($30$ % contre $10$ %).\nMais être sans maths ne ferme pas la porte : près d'un admis sur cinq est dans ce cas.\n⭐ Deux questions différentes : « mes chances » (b et c), et « qui sont les admis » (d).",
           reponses: [
             { question: "a)", attendu: "22 %" },
-            { question: "b) avec maths", attendu: "0,3" },
-            { question: "b) sans maths", attendu: "0,1" },
-            { question: "c)", attendu: "0,18", tolerance: 0.01 },
+            { question: "b)", attendu: "0,3" },
+            { question: "c)", attendu: "0,1" },
+            { question: "d)", attendu: "0,18", tolerance: 0.01 },
           ],
           micros: ["info_tab_frequence_marginale", "info_tab_frequence_conditionnelle", "info_tab_interpreter"],
         },
@@ -507,9 +507,9 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
         {
           titre: "L'échauffement",
           enonce:
-            "Un club de football suit ses $240$ joueurs pendant une saison. Les deux tiers s'échauffent avant chaque match ; $10$ % de ceux-là se blessent dans la saison. Il y a $40$ blessés en tout (modèle).\na) Dresser le tableau croisé (échauffement × blessure).\nb) Calculer la fréquence des blessés parmi les joueurs qui s'échauffent, puis parmi les autres.\nc) Parmi les blessés, quelle est la part des joueurs qui ne s'échauffent pas ?\nd) L'entraîneur dit : « Dans notre club, un joueur qui ne s'échauffe pas se blesse trois fois plus souvent. » Est-ce exact ?",
+            "Un club de football suit ses $240$ joueurs pendant une saison. Les deux tiers s'échauffent avant chaque match ; $10$ % de ceux-là se blessent dans la saison. Il y a $40$ blessés en tout (modèle).\na) Dresser le tableau croisé (échauffement × blessure).\nb) Calculer la fréquence des blessés parmi les joueurs qui s'échauffent.\nc) Calculer la fréquence des blessés parmi les joueurs qui ne s'échauffent pas.\nd) Parmi les blessés, quelle est la part des joueurs qui ne s'échauffent pas ?\ne) L'entraîneur dit : « Dans notre club, un joueur qui ne s'échauffe pas se blesse trois fois plus souvent. » Est-ce exact ?",
           correction:
-            "a) Joueurs qui s'échauffent : $\\dfrac{2}{3} \\times 240 = 160$ ; les autres : $80$.\nBlessés parmi ceux qui s'échauffent : $0{,}1 \\times 160 = 16$. Blessés parmi les autres : $40 - 16 = 24$.\nNon blessés : $160 - 16 = 144$ et $80 - 24 = 56$.\nb) Avec échauffement : $\\dfrac{16}{160} = 0{,}1$. Sans : $\\dfrac{24}{80} = 0{,}3$.\nc) $\\dfrac{24}{40} = 0{,}6$ : $60$ % des blessés ne s'échauffaient pas, alors qu'ils ne sont qu'un tiers des joueurs.\nd) Oui : $\\dfrac{0{,}3}{0{,}1} = 3$.\n⚠️ Ce chiffre vaut pour ce club et cette saison. Il montre un lien fort ; il ne suffit pas à lui seul à prouver la cause.",
+            "a) Joueurs qui s'échauffent : $\\dfrac{2}{3} \\times 240 = 160$ ; les autres : $80$.\nBlessés parmi ceux qui s'échauffent : $0{,}1 \\times 160 = 16$. Blessés parmi les autres : $40 - 16 = 24$.\nNon blessés : $160 - 16 = 144$ et $80 - 24 = 56$.\nb) Avec échauffement : $\\dfrac{16}{160} = 0{,}1$.\nc) Sans échauffement : $\\dfrac{24}{80} = 0{,}3$.\nd) $\\dfrac{24}{40} = 0{,}6$ : $60$ % des blessés ne s'échauffaient pas, alors qu'ils ne sont qu'un tiers des joueurs.\ne) Oui : $\\dfrac{0{,}3}{0{,}1} = 3$.\n⚠️ Ce chiffre vaut pour ce club et cette saison. Il montre un lien fort ; il ne suffit pas à lui seul à prouver la cause.",
           schema: ecranSeulement(
             tableauProba(
               ["", "Blessé", "Pas blessé", "Total"],
@@ -521,10 +521,10 @@ export const exercicesInfoFrequencesPremiere: FicheExercicesData = {
             ),
           ),
           reponses: [
-            { question: "b) échauffement", attendu: "0,1" },
-            { question: "b) sans", attendu: "0,3" },
-            { question: "c)", attendu: "60 %" },
-            { question: "d)", attendu: ["oui", "exact", "vrai"] },
+            { question: "b)", attendu: "0,1" },
+            { question: "c)", attendu: "0,3" },
+            { question: "d)", attendu: "60 %" },
+            { question: "e)", attendu: ["oui", "exact", "vrai"] },
           ],
           micros: ["info_tab_frequence_conditionnelle", "info_tab_interpreter"],
         },

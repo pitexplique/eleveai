@@ -250,13 +250,13 @@ export const exercicesQuadrilatereFigure6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Voici un quadrilatère.\na) Écris deux noms corrects pour lui.\nb) Le nom $RTSU$ est-il correct ? Pourquoi ?",
+          enonce: "Voici un quadrilatère.\na) Écris deux noms corrects pour lui.\nb) Le nom $RTSU$ est-il correct ?\nc) Justifie ta réponse au b).",
           reponses: [
             { question: "b)", attendu: ["non"] },
           ],
           figure: quad({ A: [0, 0], B: [5, 0.8], C: [4.2, 3.6], D: [0.6, 3] }, { noms: { A: "R", B: "S", C: "T", D: "U" } }),
           correction:
-            "Je tourne autour de la figure, sans sauter de sommet.\na) Je pars de $R$ : $RSTU$.\nJe peux aussi partir de $S$ : $STUR$.\nOu tourner dans l'autre sens : $RUTS$.\nb) Dans $RTSU$, la lettre $R$ est suivie de $T$.\nMais $R$ et $T$ ne sont pas voisins.\n$[RT]$ est une diagonale, pas un côté.\n⛔ Le piège : écrire les lettres dans le désordre.\nRéponse : a) par exemple $RSTU$ et $STUR$ ; b) non.",
+            "Je tourne autour de la figure, sans sauter de sommet.\na) Je pars de $R$ : $RSTU$.\nJe peux aussi partir de $S$ : $STUR$.\nOu tourner dans l'autre sens : $RUTS$.\nb) Non.\nc) Dans $RTSU$, la lettre $R$ est suivie de $T$.\nMais $R$ et $T$ ne sont pas voisins.\n$[RT]$ est une diagonale, pas un côté.\n⛔ Le piège : écrire les lettres dans le désordre.\nRéponse : a) par exemple $RSTU$ et $STUR$ ; b) non ; c) $R$ et $T$ ne sont pas voisins.",
           micros: ["quadrilatere_nommer_vocabulaire"],
         },
         {
@@ -400,14 +400,14 @@ export const exercicesQuadrilatereFigure6e: FicheExercicesData = {
           micros: ["quadrilatere_nommer_vocabulaire"],
         },
         {
-          enonce: "Un terrain de handball est un rectangle.\nIl mesure $40$ m de long et $20$ m de large.\na) Quel est son périmètre ?\nb) Est-ce un carré ? Pourquoi ?",
+          enonce: "Un terrain de handball est un rectangle.\nIl mesure $40$ m de long et $20$ m de large.\na) Quel est son périmètre ?\nb) Ce terrain est-il un carré ?\nc) Justifie ta réponse au b).",
           reponses: [
             { question: "a)", attendu: "120" },
             { question: "b)", attendu: ["non"] },
           ],
           figure: ecranSeulement(quad({ A: [0, 0], B: [40, 0], C: [40, 20], D: [0, 20] }, { cotes: { AB: "40 m", BC: "20 m" }, droits: ["A", "B", "C", "D"] })),
           correction:
-            "a) Dans un rectangle, les côtés d'en face ont la même longueur.\nLe tour passe par deux longueurs et deux largeurs.\n$40 + 20 + 40 + 20 = 120$.\nb) Deux côtés qui se touchent mesurent $40$ m et $20$ m.\nIls ne sont pas égaux : ce n'est pas un carré.\n⛔ Le piège : faire $40 + 20 = 60$. C'est seulement la moitié du tour.\nRéponse : a) $120$ m ; b) non.",
+            "a) Dans un rectangle, les côtés d'en face ont la même longueur.\nLe tour passe par deux longueurs et deux largeurs.\n$40 + 20 + 40 + 20 = 120$.\nb) Non, ce n'est pas un carré.\nc) Deux côtés qui se touchent mesurent $40$ m et $20$ m.\nIls ne sont pas égaux.\n⛔ Le piège : faire $40 + 20 = 60$. C'est seulement la moitié du tour.\nRéponse : a) $120$ m ; b) non ; c) $40$ m et $20$ m ne sont pas égaux.",
           micros: ["quadrilatere_defi", "quadrilatere_distinguer"],
         },
         {
@@ -472,16 +472,16 @@ export const exercicesQuadrilatereFigure6e: FicheExercicesData = {
         {
           titre: "La feuille pliée",
           enonce:
-            "Une feuille A4 mesure $21$ cm sur $29{,}7$ cm.\na) Est-ce un carré ? Pourquoi ?\nb) Je rabats le petit côté sur le grand côté. Je coupe la bande qui dépasse. J'obtiens un carré. Combien mesure son côté ?\nc) Quel est le périmètre de ce carré ?\nd) Quelle est la nature de la bande coupée ? Donne ses mesures.",
+            "Une feuille A4 mesure $21$ cm sur $29{,}7$ cm.\na) Cette feuille est-elle un carré ?\nb) Justifie ta réponse au a).\nc) Je rabats le petit côté sur le grand côté. Je coupe la bande qui dépasse. J'obtiens un carré. Combien mesure son côté ?\nd) Quel est le périmètre de ce carré ?\ne) Quelle est la nature de la bande coupée ?\nf) Donne les mesures de la bande coupée.",
           reponses: [
             { question: "a)", attendu: ["non"] },
-            { question: "b)", attendu: "21" },
-            { question: "c)", attendu: "84" },
-            { question: "d) nat.", attendu: ["rectangle", "un rectangle"] },
-            { question: "d) mes.", attendu: "21 ; 8,7" },
+            { question: "c)", attendu: "21" },
+            { question: "d)", attendu: "84" },
+            { question: "e)", attendu: ["rectangle", "un rectangle"] },
+            { question: "f)", attendu: "21 ; 8,7" },
           ],
           correction:
-            "a) La feuille a $4$ angles droits : c'est un rectangle.\nSes côtés mesurent $21$ cm et $29{,}7$ cm : ils sont différents.\nCe n'est pas un carré.\nb) Le petit côté se pose sur le grand côté.\nLe carré a donc pour côté le petit côté : $21$ cm.\nc) $4 \\times 21 = 84$ cm.\nd) La bande garde les angles droits de la feuille : c'est un rectangle.\nSa longueur est $21$ cm.\nSa largeur est ce qui dépasse : $29{,}7 - 21 = 8{,}7$ cm.\n⛔ Le piège : croire que la bande est un carré, parce qu'elle vient d'un pliage.\nRéponse : a) non ; b) $21$ cm ; c) $84$ cm ; d) un rectangle de $21$ cm sur $8{,}7$ cm.",
+            "a) Non, ce n'est pas un carré.\nb) La feuille a $4$ angles droits : c'est un rectangle.\nSes côtés mesurent $21$ cm et $29{,}7$ cm : ils sont différents.\nc) Le petit côté se pose sur le grand côté.\nLe carré a donc pour côté le petit côté : $21$ cm.\nd) $4 \\times 21 = 84$ cm.\ne) La bande garde les angles droits de la feuille : c'est un rectangle.\nf) Sa longueur est $21$ cm.\nSa largeur est ce qui dépasse : $29{,}7 - 21 = 8{,}7$ cm.\n⛔ Le piège : croire que la bande est un carré, parce qu'elle vient d'un pliage.\nRéponse : a) non ; b) $21$ cm et $29{,}7$ cm sont différents ; c) $21$ cm ; d) $84$ cm ; e) un rectangle ; f) $21$ cm sur $8{,}7$ cm.",
           schema: ecranSeulement(deux(quad({ A: [0, 0], B: [21, 0], C: [21, 21], D: [0, 21] }, { cotes: { AB: "21 cm" }, droits: ["A", "B", "C", "D"], egaux: [["AB", "BC", "CD", "DA"]] }), quad({ A: [0, 0], B: [21, 0], C: [21, 8.7], D: [0, 8.7] }, { cotes: { AB: "21 cm", BC: "8,7 cm" }, trouveCotes: ["BC"], droits: ["A", "B", "C", "D"] }))),
           micros: ["quadrilatere_distinguer", "quadrilatere_identifier_nature", "quadrilatere_defi"],
         },

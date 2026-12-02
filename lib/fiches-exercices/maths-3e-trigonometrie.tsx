@@ -105,17 +105,17 @@ export const exercicesTrigonometrie3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Le triangle $DEF$ est rectangle en $E$.\na) Nommer son hypoténuse.\nb) Nommer le côté adjacent à l'angle $\\widehat{D}$, puis le côté opposé à $\\widehat{D}$.\nc) Même question pour l'angle $\\widehat{F}$.\nd) Quel côté garde le même nom quel que soit l'angle choisi ?",
+            "Le triangle $DEF$ est rectangle en $E$.\na) Nommer son hypoténuse.\nb) Nommer le côté adjacent à l'angle $\\widehat{D}$.\nc) Nommer le côté opposé à l'angle $\\widehat{D}$.\nd) Nommer le côté adjacent à l'angle $\\widehat{F}$.\ne) Nommer le côté opposé à l'angle $\\widehat{F}$.\nf) Quel côté garde le même nom quel que soit l'angle choisi ?",
           reponses: [
             { question: "a)", attendu: ["FD", "[FD]", "[DF]"] },
-            { question: "b) adj.", attendu: ["DE", "[DE]", "[ED]"] },
-            { question: "b) opp.", attendu: ["EF", "[EF]", "[FE]"] },
-            { question: "c) adj.", attendu: ["EF", "[EF]", "[FE]"] },
-            { question: "c) opp.", attendu: ["DE", "[DE]", "[ED]"] },
-            { question: "d)", attendu: ["hypoténuse", "l'hypoténuse", "[FD]", "[DF]"] },
+            { question: "b)", attendu: ["DE", "[DE]", "[ED]"] },
+            { question: "c)", attendu: ["EF", "[EF]", "[FE]"] },
+            { question: "d)", attendu: ["EF", "[EF]", "[FE]"] },
+            { question: "e)", attendu: ["DE", "[DE]", "[ED]"] },
+            { question: "f)", attendu: ["hypoténuse", "l'hypoténuse", "[FD]", "[DF]"] },
           ],
           correction:
-            "Je repère d'abord l'angle droit : il est en $E$.\na) L'hypoténuse est en face de l'angle droit, c'est le seul côté qui ne touche pas $E$ : l'hypoténuse est $[FD]$.\nb) Je me place en $D$. Deux côtés touchent $D$ : $[FD]$, déjà pris par l'hypoténuse, et $[DE]$. Le côté adjacent est $[DE]$. Le côté qui ne touche pas $D$ est en face : le côté opposé est $[EF]$.\nc) Je me place maintenant en $F$ : les rôles s'échangent. Le côté adjacent à $\\widehat{F}$ est $[EF]$ et le côté opposé à $\\widehat{F}$ est $[DE]$.\nd) L'hypoténuse : elle ne dépend que de l'angle droit.\n⛔ Le piège : apprendre « l'adjacent, c'est le côté du bas ». Adjacent et opposé n'existent que PAR RAPPORT à un angle : je change d'angle, ils changent de côté.\nRéponse : hypoténuse $[FD]$ ; pour $\\widehat{D}$, adjacent $[DE]$ et opposé $[EF]$ ; pour $\\widehat{F}$, c'est l'inverse.",
+            "Je repère d'abord l'angle droit : il est en $E$.\na) L'hypoténuse est en face de l'angle droit, c'est le seul côté qui ne touche pas $E$ : l'hypoténuse est $[FD]$.\nb) Je me place en $D$. Deux côtés touchent $D$ : $[FD]$, déjà pris par l'hypoténuse, et $[DE]$. Le côté adjacent est $[DE]$.\nc) Le côté qui ne touche pas $D$ est en face : le côté opposé est $[EF]$.\nd) Je me place maintenant en $F$ : les rôles s'échangent. Le côté adjacent à $\\widehat{F}$ est $[EF]$.\ne) Le côté opposé à $\\widehat{F}$ est $[DE]$.\nf) L'hypoténuse : elle ne dépend que de l'angle droit.\n⛔ Le piège : apprendre « l'adjacent, c'est le côté du bas ». Adjacent et opposé n'existent que PAR RAPPORT à un angle : je change d'angle, ils changent de côté.\nRéponse : hypoténuse $[FD]$ ; pour $\\widehat{D}$, adjacent $[DE]$ et opposé $[EF]$ ; pour $\\widehat{F}$, c'est l'inverse.",
           schema: deux(
             triangle({ A: [0, 0], B: [4.4501, 2.2795], C: [2.8089, 5.4836] }, { noms: { A: "D", B: "E", C: "F" }, cotes: { AB: "adjacent à D", BC: "opposé à D", CA: "hypoténuse" }, angles: { A: "D" }, droit: "B" }),
             triangle({ A: [0, 0], B: [4.4501, 2.2795], C: [2.8089, 5.4836] }, { noms: { A: "D", B: "E", C: "F" }, cotes: { AB: "opposé à F", BC: "adjacent à F", CA: "hypoténuse" }, angles: { C: "F" }, droit: "B" }),
@@ -124,15 +124,15 @@ export const exercicesTrigonometrie3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Le triangle $KLM$ est rectangle en $L$, avec $KL = 24$ cm, $LM = 7$ cm et $MK = 25$ cm.\na) Écrire $\\cos \\widehat{K}$, $\\sin \\widehat{K}$ et $\\tan \\widehat{K}$ sous forme de fractions, puis en décimal (au centième si besoin).\nb) Calculer $\\cos \\widehat{M}$. Que remarque-t-on ?",
+            "Le triangle $KLM$ est rectangle en $L$, avec $KL = 24$ cm, $LM = 7$ cm et $MK = 25$ cm.\na) Calculer $\\cos \\widehat{K}$ à l'aide d'une fraction. Donne le résultat en écriture décimale.\nb) Calculer $\\sin \\widehat{K}$ de la même façon.\nc) Calculer $\\tan \\widehat{K}$ de la même façon, au centième.\nd) Calculer $\\cos \\widehat{M}$.\ne) Que remarque-t-on ?",
           reponses: [
-            { question: "a) cos K", attendu: "0,96" },
-            { question: "a) sin K", attendu: "0,28" },
-            { question: "a) tan K", attendu: "0,29", tolerance: 0.005 },
-            { question: "b) cos M", attendu: "0,28" },
+            { question: "a)", attendu: "0,96" },
+            { question: "b)", attendu: "0,28" },
+            { question: "c)", attendu: "0,29", tolerance: 0.005 },
+            { question: "d)", attendu: "0,28" },
           ],
           correction:
-            "L'angle droit est en $L$ : l'hypoténuse est $[MK]$, $25$ cm. Par rapport à $\\widehat{K}$, le côté adjacent est $[KL]$ et le côté opposé est $[LM]$.\na) CAH : $\\cos \\widehat{K} = \\dfrac{KL}{MK} = \\dfrac{24}{25} = 0{,}96$.\nSOH : $\\sin \\widehat{K} = \\dfrac{LM}{MK} = \\dfrac{7}{25} = 0{,}28$.\nTOA : $\\tan \\widehat{K} = \\dfrac{LM}{KL} = \\dfrac{7}{24} \\approx 0{,}29$.\nb) Je me place en $M$ : l'adjacent devient $[LM]$. $\\cos \\widehat{M} = \\dfrac{LM}{MK} = \\dfrac{7}{25} = 0{,}28$.\n⭐ C'est $\\sin \\widehat{K}$ : ce qui est opposé à $K$ est adjacent à $M$. Le cosinus d'un angle aigu est le sinus de l'autre.\n⛔ Le piège : garder les rôles de $\\widehat{K}$ pour calculer $\\cos \\widehat{M}$, et trouver $0{,}96$ encore.\nRéponse : $\\cos \\widehat{K} = 0{,}96$, $\\sin \\widehat{K} = 0{,}28$, $\\tan \\widehat{K} \\approx 0{,}29$ ; $\\cos \\widehat{M} = 0{,}28$.",
+            "L'angle droit est en $L$ : l'hypoténuse est $[MK]$, $25$ cm. Par rapport à $\\widehat{K}$, le côté adjacent est $[KL]$ et le côté opposé est $[LM]$.\na) CAH : $\\cos \\widehat{K} = \\dfrac{KL}{MK} = \\dfrac{24}{25} = 0{,}96$.\nb) SOH : $\\sin \\widehat{K} = \\dfrac{LM}{MK} = \\dfrac{7}{25} = 0{,}28$.\nc) TOA : $\\tan \\widehat{K} = \\dfrac{LM}{KL} = \\dfrac{7}{24} \\approx 0{,}29$.\nd) Je me place en $M$ : l'adjacent devient $[LM]$. $\\cos \\widehat{M} = \\dfrac{LM}{MK} = \\dfrac{7}{25} = 0{,}28$.\ne) On retrouve $\\sin \\widehat{K}$ : ce qui est opposé à $K$ est adjacent à $M$. Le cosinus d'un angle aigu est le sinus de l'autre.\n⛔ Le piège : garder les rôles de $\\widehat{K}$ pour calculer $\\cos \\widehat{M}$, et trouver $0{,}96$ encore.\nRéponse : $\\cos \\widehat{K} = 0{,}96$, $\\sin \\widehat{K} = 0{,}28$, $\\tan \\widehat{K} \\approx 0{,}29$ ; $\\cos \\widehat{M} = 0{,}28$.",
           schema: triangle({ A: [0, 0], B: [19.2, 14.4], C: [15, 20] }, { noms: { A: "K", B: "L", C: "M" }, cotes: { AB: "adjacent 24 cm", BC: "opposé 7 cm", CA: "hypoténuse 25 cm" }, angles: { A: "K" }, droit: "B" }),
           micros: ["trigo_triangle_rectangle", "trigo_cosinus", "trigo_sinus", "trigo_tangente"],
         },
@@ -213,13 +213,13 @@ export const exercicesTrigonometrie3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Le triangle $STU$ est rectangle en $T$, avec $\\widehat{S} = 27°$ et $US = 13$ cm.\na) Quel rapport permet de calculer $TU$ ? Pourquoi pas le cosinus ?\nb) Calculer $TU$ au dixième, en rédigeant comme au brevet.",
+            "Le triangle $STU$ est rectangle en $T$, avec $\\widehat{S} = 27°$ et $US = 13$ cm.\na) Quel rapport permet de calculer $TU$ ?\nb) Pourquoi ne peut-on pas utiliser le cosinus pour calculer $TU$ ?\nc) Calculer $TU$ au dixième, en rédigeant comme au brevet.",
           reponses: [
             { question: "a)", attendu: ["sinus", "le sinus", "sin"] },
-            { question: "b)", attendu: "5,9", tolerance: 0.05 },
+            { question: "c)", attendu: "5,9", tolerance: 0.05 },
           ],
           correction:
-            "a) L'angle droit est en $T$ : l'hypoténuse est $[US]$. Par rapport à $\\widehat{S}$, le côté opposé est $[TU]$ (il ne touche pas $S$), et le côté adjacent est $[ST]$. Je connais l'hypoténuse, je cherche l'opposé : SOH, le sinus. Le cosinus relie l'ADJACENT $[ST]$ à l'hypoténuse : il ne parle pas de $[TU]$.\nb) Dans le triangle $STU$ rectangle en $T$, $\\sin \\widehat{S} = \\dfrac{TU}{US}$.\nDonc $\\sin 27° = \\dfrac{TU}{13}$ et $TU = 13 \\times \\sin 27° \\approx 5{,}9$ cm.\n⛔ Le piège : prendre l'hypoténuse pour l'adjacent parce qu'elle touche aussi $S$. Avec le cosinus, $13 \\times \\cos 27° \\approx 11{,}6$ cm : c'est $ST$, l'autre côté.\nRéponse : $TU \\approx 5{,}9$ cm.",
+            "a) L'angle droit est en $T$ : l'hypoténuse est $[US]$. Par rapport à $\\widehat{S}$, le côté opposé est $[TU]$ (il ne touche pas $S$), et le côté adjacent est $[ST]$. Je connais l'hypoténuse, je cherche l'opposé : SOH, le sinus.\nb) Le cosinus relie l'ADJACENT $[ST]$ à l'hypoténuse : il ne parle pas de $[TU]$.\nc) Dans le triangle $STU$ rectangle en $T$, $\\sin \\widehat{S} = \\dfrac{TU}{US}$.\nDonc $\\sin 27° = \\dfrac{TU}{13}$ et $TU = 13 \\times \\sin 27° \\approx 5{,}9$ cm.\n⛔ Le piège : prendre l'hypoténuse pour l'adjacent parce qu'elle touche aussi $S$. Avec le cosinus, $13 \\times \\cos 27° \\approx 11{,}6$ cm : c'est $ST$, l'autre côté.\nRéponse : a) le sinus ; b) le cosinus ne fait pas intervenir $[TU]$ ; c) $TU \\approx 5{,}9$ cm.",
           schema: triangle({ A: [0, 0], B: [9.8762, 6.0521], C: [6.7925, 11.0843] }, { noms: { A: "S", B: "T", C: "U" }, cotes: { AB: "adjacent", BC: "opposé ? ≈ 5,9 cm", CA: "hypoténuse 13 cm" }, angles: { A: "27°" }, droit: "B" }),
           micros: ["trigo_choisir_rapport", "trigo_sinus", "trigo_calculer_longueur"],
         },
@@ -324,14 +324,14 @@ export const exercicesTrigonometrie3e: FicheExercicesData = {
         {
           titre: "La hauteur de la tour Eiffel",
           enonce:
-            "Posée au sol à $400$ m du pied $P$ de la tour Eiffel, en $O$, une élève vise le sommet $S$ avec un clinomètre : l'angle d'élévation $\\widehat{O}$ mesure $39{,}5°$.\na) Calculer la hauteur $PS$ de la tour, au dixième de mètre. La hauteur officielle est de $330$ m : la mesure est-elle bonne ?\nb) À quelle distance $SO$ du sommet est-elle, au mètre ?\nc) Un camarade calcule $400 \\times \\sin 39{,}5°$. Qu'a-t-il confondu ?",
+            "Posée au sol à $400$ m du pied $P$ de la tour Eiffel, en $O$, une élève vise le sommet $S$ avec un clinomètre : l'angle d'élévation $\\widehat{O}$ mesure $39{,}5°$.\na) Calculer la hauteur $PS$ de la tour, au dixième de mètre.\nb) La hauteur officielle est de $330$ m : la mesure est-elle bonne ?\nc) À quelle distance $SO$ du sommet est-elle, au mètre ?\nd) Un camarade calcule $400 \\times \\sin 39{,}5°$. Qu'a-t-il confondu ?",
           reponses: [
             { question: "a)", attendu: "329,7", tolerance: 0.05 },
-            { question: "a) bonne", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "518", tolerance: 0.5 },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "518", tolerance: 0.5 },
           ],
           correction:
-            "La tour est verticale, le sol horizontal : le triangle $OPS$ est rectangle en $P$. Par rapport à $\\widehat{O}$, $[OP]$ ($400$ m) est l'adjacent, la hauteur $[PS]$ l'opposé, et la ligne de visée $[SO]$ l'hypoténuse.\na) Adjacent connu, opposé cherché : la tangente. $\\tan 39{,}5° = \\dfrac{PS}{400}$, donc $PS = 400 \\times \\tan 39{,}5° \\approx 329{,}7$ m. À $27$ cm près sur $330$ m : la mesure est excellente.\nb) Adjacent connu, hypoténuse cherchée : le cosinus, inconnue en bas. $SO = \\dfrac{400}{\\cos 39{,}5°} \\approx 518$ m.\nc) Il a pris la distance au sol pour l'hypoténuse : $400 \\times \\sin 39{,}5° \\approx 254$ m, une tour trop petite de $76$ m.\n⛔ Le piège : l'hypoténuse prise pour l'adjacent. La distance au SOL touche l'angle et l'angle droit : c'est l'adjacent ; l'hypoténuse est la ligne de visée, en face de l'angle droit.\nRéponse : la tour mesure environ $329{,}7$ m, en accord avec les $330$ m officiels ; le sommet est à environ $518$ m de l'élève.",
+            "La tour est verticale, le sol horizontal : le triangle $OPS$ est rectangle en $P$. Par rapport à $\\widehat{O}$, $[OP]$ ($400$ m) est l'adjacent, la hauteur $[PS]$ l'opposé, et la ligne de visée $[SO]$ l'hypoténuse.\na) Adjacent connu, opposé cherché : la tangente. $\\tan 39{,}5° = \\dfrac{PS}{400}$, donc $PS = 400 \\times \\tan 39{,}5° \\approx 329{,}7$ m.\nb) À $27$ cm près sur $330$ m : la mesure est excellente.\nc) Adjacent connu, hypoténuse cherchée : le cosinus, inconnue en bas. $SO = \\dfrac{400}{\\cos 39{,}5°} \\approx 518$ m.\nd) Il a pris la distance au sol pour l'hypoténuse : $400 \\times \\sin 39{,}5° \\approx 254$ m, une tour trop petite de $76$ m.\n⛔ Le piège : l'hypoténuse prise pour l'adjacent. La distance au SOL touche l'angle et l'angle droit : c'est l'adjacent ; l'hypoténuse est la ligne de visée, en face de l'angle droit.\nRéponse : la tour mesure environ $329{,}7$ m, en accord avec les $330$ m officiels ; le sommet est à environ $518$ m de l'élève.",
           schema: triangle({ A: [0, 0], B: [400, 0], C: [400, 329.7346] }, { noms: { A: "O", B: "P", C: "S" }, cotes: { AB: "adjacent 400 m", BC: "? ≈ 329,7 m", CA: "hypoténuse" }, angles: { A: "39,5°" }, droit: "B" }),
           micros: ["trigo_tangente", "trigo_calculer_longueur", "trigo_choisir_rapport", "trigo_defi"],
         },

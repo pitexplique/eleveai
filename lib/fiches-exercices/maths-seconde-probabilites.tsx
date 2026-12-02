@@ -224,14 +224,14 @@ export const exercicesProbabilitesSeconde: FicheExercicesData = {
           micros: ["proba_reunion_intersection", "proba_formule_union", "proba_tableau_arbre"],
         },
         {
-          enonce: "On lance trois pièces équilibrées.\na) Combien y a-t-il d'issues ? Sont-elles équiprobables ?\nb) Calculer la probabilité d'obtenir au moins un pile.",
+          enonce: "On lance trois pièces équilibrées.\na) Combien y a-t-il d'issues ?\nb) Ces issues sont-elles équiprobables ?\nc) Calculer la probabilité d'obtenir au moins un pile.",
           reponses: [
-            { question: "a) nombre d'issues", attendu: "8" },
-            { question: "a) équiprobables ?", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "7/8" },
+            { question: "a)", attendu: "8" },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "7/8" },
           ],
           correction:
-            "a) Chaque pièce double le nombre de chemins : $2 \\times 2 \\times 2 = 8$ issues (PPP, PPF, …, FFF), toutes équiprobables, de probabilité $\\dfrac{1}{8}$.\nb) Le contraire de « au moins un pile » est « aucun pile », c'est-à-dire FFF : une seule issue.\n$P(\\text{au moins un pile}) = 1 - \\dfrac{1}{8} = \\dfrac{7}{8}$.\n⭐ Compter directement les issues avec au moins un pile demande d'en lister sept ; le contraire n'en demande qu'une.",
+            "a) Chaque pièce double le nombre de chemins : $2 \\times 2 \\times 2 = 8$ issues (PPP, PPF, …, FFF).\nb) Les pièces sont équilibrées : les $8$ issues sont toutes équiprobables, de probabilité $\\dfrac{1}{8}$.\nc) Le contraire de « au moins un pile » est « aucun pile », c'est-à-dire FFF : une seule issue.\n$P(\\text{au moins un pile}) = 1 - \\dfrac{1}{8} = \\dfrac{7}{8}$.\n⭐ Compter directement les issues avec au moins un pile demande d'en lister sept ; le contraire n'en demande qu'une.",
           // ⛔ Le canvas d'arbre du coach n'a que DEUX niveaux (colonnes 24, 168, 320) :
           // un troisième s'empilait sur le deuxième (mesuré le 24/09). Les huit
           // issues vont donc dans un tableau, « aucun pile » surligné.
@@ -251,15 +251,15 @@ export const exercicesProbabilitesSeconde: FicheExercicesData = {
           micros: ["proba_modele"],
         },
         {
-          enonce: "On tire une carte au hasard dans un jeu de $32$ cartes (quatre couleurs de $8$ cartes : 7, 8, 9, 10, valet, dame, roi, as). $C$ : « la carte est un cœur » ; $F$ : « la carte est une figure » (valet, dame ou roi).\na) Décrire l'événement $C \\cap F$.\nb) Calculer $P(C)$, $P(F)$, $P(C \\cap F)$, puis $P(C \\cup F)$.",
+          enonce: "On tire une carte au hasard dans un jeu de $32$ cartes (quatre couleurs de $8$ cartes : 7, 8, 9, 10, valet, dame, roi, as). $C$ : « la carte est un cœur » ; $F$ : « la carte est une figure » (valet, dame ou roi).\na) Décrire l'événement $C \\cap F$.\nb) Calculer $P(C)$.\nc) Calculer $P(F)$.\nd) Calculer $P(C \\cap F)$.\ne) Calculer $P(C \\cup F)$.",
           reponses: [
-            { question: "b) P(C)", attendu: "8/32" },
-            { question: "b) P(F)", attendu: "12/32" },
-            { question: "b) P(C ∩ F)", attendu: "3/32" },
-            { question: "b) P(C ∪ F)", attendu: "17/32" },
+            { question: "b)", attendu: "8/32" },
+            { question: "c)", attendu: "12/32" },
+            { question: "d)", attendu: "3/32" },
+            { question: "e)", attendu: "17/32" },
           ],
           correction:
-            "a) $C \\cap F$ : « la carte est une figure de cœur » : valet, dame ou roi de cœur, $3$ cartes.\nb) $P(C) = \\dfrac{8}{32}$, $P(F) = \\dfrac{12}{32}$ ($3$ figures dans chacune des $4$ couleurs), $P(C \\cap F) = \\dfrac{3}{32}$.\n$P(C \\cup F) = \\dfrac{8 + 12 - 3}{32} = \\dfrac{17}{32}$.\n⛔ Le piège : $\\dfrac{8 + 12}{32} = \\dfrac{20}{32}$, qui compte deux fois les trois figures de cœur.",
+            "a) $C \\cap F$ : « la carte est une figure de cœur » : valet, dame ou roi de cœur, $3$ cartes.\nb) $P(C) = \\dfrac{8}{32}$.\nc) $P(F) = \\dfrac{12}{32}$ ($3$ figures dans chacune des $4$ couleurs).\nd) $P(C \\cap F) = \\dfrac{3}{32}$.\ne) $P(C \\cup F) = \\dfrac{8 + 12 - 3}{32} = \\dfrac{17}{32}$.\n⛔ Le piège : $\\dfrac{8 + 12}{32} = \\dfrac{20}{32}$, qui compte deux fois les trois figures de cœur.",
           schema: tableauProba(["", "Figure", "Pas figure", "Total"], [["Cœur", "3", "5", "8"], ["Pas cœur", "9", "15", "24"], ["Total", "12", "20", "32"]], [[0, 1], [0, 2], [1, 1]]),
           micros: ["proba_vocabulaire", "proba_formule_union"],
         },
@@ -293,16 +293,16 @@ export const exercicesProbabilitesSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "Le digicode",
-          enonce: "La porte d'un immeuble s'ouvre avec un code de $4$ chiffres (de $0000$ à $9999$). Un voleur tape un code au hasard.\na) Combien y a-t-il de codes possibles ? Quelle est la probabilité de trouver le bon du premier coup ?\nb) Le digicode bloque après $3$ essais faux. Quelle est la probabilité que le voleur entre ?\nc) Quelle est la probabilité qu'un code tiré au hasard ait ses $4$ chiffres tous différents ? Et qu'il ait au moins deux chiffres identiques ?",
+          enonce: "La porte d'un immeuble s'ouvre avec un code de $4$ chiffres (de $0000$ à $9999$). Un voleur tape un code au hasard.\na) Combien y a-t-il de codes possibles ?\nb) Quelle est la probabilité de trouver le bon code du premier coup ?\nc) Le digicode bloque après $3$ essais faux. Quelle est la probabilité que le voleur entre ?\nd) Quelle est la probabilité qu'un code tiré au hasard ait ses $4$ chiffres tous différents ?\ne) Quelle est la probabilité qu'un code tiré au hasard ait au moins deux chiffres identiques ?",
           reponses: [
-            { question: "a) codes", attendu: "10000" },
-            { question: "a) probabilité", attendu: "0,0001" },
-            { question: "b)", attendu: "0,0003" },
-            { question: "c) tous différents", attendu: "0,504" },
-            { question: "c) au moins deux identiques", attendu: "0,496" },
+            { question: "a)", attendu: "10000" },
+            { question: "b)", attendu: "0,0001" },
+            { question: "c)", attendu: "0,0003" },
+            { question: "d)", attendu: "0,504" },
+            { question: "e)", attendu: "0,496" },
           ],
           correction:
-            "a) $10$ choix pour chaque chiffre : $10 \\times 10 \\times 10 \\times 10 = 10\\,000$ codes, équiprobables. $P = \\dfrac{1}{10\\,000} = 0{,}0001$.\nb) Il essaie $3$ codes différents : $P = \\dfrac{3}{10\\,000} = 0{,}0003$, soit $0{,}03$ %.\nc) Tous différents : $10$ choix pour le premier chiffre, $9$ pour le deuxième, $8$, puis $7$. $\\dfrac{10 \\times 9 \\times 8 \\times 7}{10\\,000} = \\dfrac{5\\,040}{10\\,000} = 0{,}504$.\nAu moins deux identiques, c'est le contraire : $1 - 0{,}504 = 0{,}496$.\n⭐ Presque un code sur deux a un chiffre répété : bien plus qu'on ne le croirait.",
+            "a) $10$ choix pour chaque chiffre : $10 \\times 10 \\times 10 \\times 10 = 10\\,000$ codes, équiprobables.\nb) $P = \\dfrac{1}{10\\,000} = 0{,}0001$.\nc) Il essaie $3$ codes différents : $P = \\dfrac{3}{10\\,000} = 0{,}0003$, soit $0{,}03$ %.\nd) Tous différents : $10$ choix pour le premier chiffre, $9$ pour le deuxième, $8$, puis $7$. $\\dfrac{10 \\times 9 \\times 8 \\times 7}{10\\,000} = \\dfrac{5\\,040}{10\\,000} = 0{,}504$.\ne) Au moins deux identiques, c'est le contraire : $1 - 0{,}504 = 0{,}496$.\n⭐ Presque un code sur deux a un chiffre répété : bien plus qu'on ne le croirait.",
           schema: diagramme("barres", [{ label: "Tous différents", value: 5040 }, { label: "Un chiffre répété", value: 4960 }]),
           micros: ["proba_modele", "proba_calculer", "proba_evenement_contraire"],
         },
@@ -322,27 +322,27 @@ export const exercicesProbabilitesSeconde: FicheExercicesData = {
         },
         {
           titre: "La roulette du casino",
-          enonce: "Une roulette européenne a $37$ cases équiprobables : le $0$ (vert) et les nombres de $1$ à $36$, dont $18$ rouges et $18$ noirs. Parmi les rouges, $8$ sont pairs (12, 14, 16, 18, 30, 32, 34 et 36).\na) Calculer la probabilité de « rouge ». Est-ce $\\dfrac{1}{2}$ ?\nb) Calculer la probabilité de « rouge ou pair » (le $0$ ne compte pas comme pair).\nc) Pourquoi dit-on que le casino gagne toujours à la longue ?",
+          enonce: "Une roulette européenne a $37$ cases équiprobables : le $0$ (vert) et les nombres de $1$ à $36$, dont $18$ rouges et $18$ noirs. Parmi les rouges, $8$ sont pairs (12, 14, 16, 18, 30, 32, 34 et 36).\na) Calculer la probabilité de « rouge ».\nb) Cette probabilité est-elle égale à $\\dfrac{1}{2}$ ?\nc) Calculer la probabilité de « rouge ou pair » (le $0$ ne compte pas comme pair).\nd) Pourquoi dit-on que le casino gagne toujours à la longue ?",
           reponses: [
             { question: "a)", attendu: "18/37", tolerance: 0.001 },
-            { question: "a) est-ce 1/2 ?", attendu: ["non", "faux"] },
-            { question: "b)", attendu: "28/37", tolerance: 0.001 },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "28/37", tolerance: 0.001 },
           ],
           correction:
-            "a) $P(\\text{rouge}) = \\dfrac{18}{37} \\approx 0{,}486$ : un peu MOINS que $\\dfrac{1}{2}$, à cause du $0$ vert.\nb) Les pairs de $1$ à $36$ sont $18$ ; les rouges pairs sont $8$. $P(\\text{rouge} \\cup \\text{pair}) = \\dfrac{18 + 18 - 8}{37} = \\dfrac{28}{37} \\approx 0{,}757$.\nc) Un pari sur « rouge » rapporte comme si la chance était de $\\dfrac{1}{2}$, alors qu'elle n'est que de $\\dfrac{18}{37}$. Sur un coup, tout peut arriver ; sur des milliers de coups, ce petit écart dû au $0$ joue toujours pour le casino.\n⛔ Le piège au a) : « rouge ou noir, une chance sur deux ». Le $0$ n'est ni l'un ni l'autre.",
+            "a) $P(\\text{rouge}) = \\dfrac{18}{37} \\approx 0{,}486$.\nb) Non : c'est un peu MOINS que $\\dfrac{1}{2}$, à cause du $0$ vert.\nc) Les pairs de $1$ à $36$ sont $18$ ; les rouges pairs sont $8$. $P(\\text{rouge} \\cup \\text{pair}) = \\dfrac{18 + 18 - 8}{37} = \\dfrac{28}{37} \\approx 0{,}757$.\nd) Un pari sur « rouge » rapporte comme si la chance était de $\\dfrac{1}{2}$, alors qu'elle n'est que de $\\dfrac{18}{37}$. Sur un coup, tout peut arriver ; sur des milliers de coups, ce petit écart dû au $0$ joue toujours pour le casino.\n⛔ Le piège au b) : « rouge ou noir, une chance sur deux ». Le $0$ n'est ni l'un ni l'autre.",
           schema: roue([{ label: "rouge 18", poids: 18, couleur: R }, { label: "noir 18", poids: 18, couleur: N }, { label: "0", poids: 1, couleur: V }]),
           micros: ["proba_modele", "proba_formule_union", "proba_reunion_intersection"],
         },
         {
           titre: "Les groupes sanguins",
-          enonce: "En France, selon l'Établissement français du sang, la répartition des groupes sanguins est : O $42$ %, A $45$ %, B $9$ %, AB $4$ %. Par ailleurs, $85$ % des personnes sont de rhésus positif. On choisit une personne au hasard.\na) Quelle est la probabilité qu'elle ne soit pas du groupe A ?\nb) Quelle est la probabilité qu'elle soit du groupe O ou du groupe B ?\nc) On suppose que le rhésus ne dépend pas du groupe. Compléter l'arbre, puis calculer la probabilité d'être O négatif, le « donneur universel ».",
+          enonce: "En France, selon l'Établissement français du sang, la répartition des groupes sanguins est : O $42$ %, A $45$ %, B $9$ %, AB $4$ %. Par ailleurs, $85$ % des personnes sont de rhésus positif. On choisit une personne au hasard.\na) Quelle est la probabilité qu'elle ne soit pas du groupe A ?\nb) Quelle est la probabilité qu'elle soit du groupe O ou du groupe B ?\nc) On suppose que le rhésus ne dépend pas du groupe. Compléter l'arbre des groupes et des rhésus.\nd) Calculer la probabilité d'être O négatif, le « donneur universel ».",
           reponses: [
             { question: "a)", attendu: "0,55" },
             { question: "b)", attendu: "0,51" },
-            { question: "c)", attendu: "0,063" },
+            { question: "d)", attendu: "0,063" },
           ],
           correction:
-            "a) Par le contraire : $1 - 0{,}45 = 0{,}55$.\nb) O et B ne se chevauchent pas (on n'a qu'un groupe) : $0{,}42 + 0{,}09 = 0{,}51$.\nc) Sur la branche O, le rhésus négatif a la probabilité $1 - 0{,}85 = 0{,}15$. Le long du chemin : $P(\\text{O}^-) = 0{,}42 \\times 0{,}15 = 0{,}063$, soit environ $6$ %.\n⭐ C'est bien l'ordre de grandeur donné par l'EFS : environ $6$ % de donneurs universels. D'où les appels répétés au don de sang O négatif.\n⛔ Le piège au c) : répondre $0{,}15$, la part des rhésus négatifs de TOUTE la population.",
+            "a) Par le contraire : $1 - 0{,}45 = 0{,}55$.\nb) O et B ne se chevauchent pas (on n'a qu'un groupe) : $0{,}42 + 0{,}09 = 0{,}51$.\nc) Sur chaque branche de groupe, le rhésus positif a la probabilité $0{,}85$ et le rhésus négatif $1 - 0{,}85 = 0{,}15$.\nd) Le long du chemin O puis négatif : $P(\\text{O}^-) = 0{,}42 \\times 0{,}15 = 0{,}063$, soit environ $6$ %.\n⭐ C'est bien l'ordre de grandeur donné par l'EFS : environ $6$ % de donneurs universels. D'où les appels répétés au don de sang O négatif.\n⛔ Le piège au d) : répondre $0{,}15$, la part des rhésus négatifs de TOUTE la population.",
           schema: arbre([
             { label: "O", proba: "0,42", enfants: [{ label: "Rh+", proba: "0,85" }, { label: "Rh−", proba: "0,15" }] },
             { label: "A", proba: "0,45" },

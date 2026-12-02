@@ -224,15 +224,15 @@ export const exercicesCalculLitteral3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On donne $E = (2x - 3)^2 - 16$.\na) Développer et réduire $E$.\nb) Factoriser $E$.\nc) Calculer $E$ pour $x = 0$, puis pour $x = 3{,}5$, en choisissant à chaque fois la forme la plus pratique.",
+            "On donne $E = (2x - 3)^2 - 16$.\na) Développer $E$.\nb) Réduire l'expression obtenue.\nc) Factoriser $E$.\nd) Calculer $E$ pour $x = 0$, en choisissant la forme la plus pratique.\ne) Calculer $E$ pour $x = 3{,}5$, en choisissant la forme la plus pratique.",
           reponses: [
-            { question: "a)", attendu: ["4x^2-12x-7"], exact: true },
-            { question: "b)", attendu: ["(2x-7)(2x+1)", "(2x+1)(2x-7)"], exact: true },
-            { question: "c) x=0", attendu: "-7" },
-            { question: "c) x=3,5", attendu: "0" },
+            { question: "b)", attendu: ["4x^2-12x-7"], exact: true },
+            { question: "c)", attendu: ["(2x-7)(2x+1)", "(2x+1)(2x-7)"], exact: true },
+            { question: "d)", attendu: "-7" },
+            { question: "e)", attendu: "0" },
           ],
           correction:
-            "a) Je développe d'abord le carré, avec $(a - b)^2 = a^2 - 2ab + b^2$, où $a = 2x$ et $b = 3$ : $(2x - 3)^2 = 4x^2 - 12x + 9$.\nDonc $E = 4x^2 - 12x + 9 - 16 = 4x^2 - 12x - 7$.\nb) $16 = 4^2$ : $E$ est une différence de deux carrés, $a^2 - b^2$ avec $a = 2x - 3$ et $b = 4$.\n$E = (2x - 3 - 4)(2x - 3 + 4) = (2x - 7)(2x + 1)$.\nc) Pour $x = 0$, la forme développée : $E = 4 \\times 0^2 - 12 \\times 0 - 7 = -7$.\nPour $x = 3{,}5$, la forme factorisée : $2 \\times 3{,}5 - 7 = 0$, donc $E = 0 \\times 8 = 0$.\n⛔ Le piège au a) : écrire $(2x - 3)^2 = 4x^2 - 9$. Le carré d'une différence a TROIS termes : le dessin montre les deux rectangles de $-6x$.\nRéponse : $E = 4x^2 - 12x - 7 = (2x - 7)(2x + 1)$ ; $E = -7$ pour $x = 0$ et $E = 0$ pour $x = 3{,}5$.",
+            "a) Je développe d'abord le carré, avec $(a - b)^2 = a^2 - 2ab + b^2$, où $a = 2x$ et $b = 3$ : $(2x - 3)^2 = 4x^2 - 12x + 9$.\nDonc $E = 4x^2 - 12x + 9 - 16$.\nb) Je réduis : $E = 4x^2 - 12x - 7$.\nc) $16 = 4^2$ : $E$ est une différence de deux carrés, $a^2 - b^2$ avec $a = 2x - 3$ et $b = 4$.\n$E = (2x - 3 - 4)(2x - 3 + 4) = (2x - 7)(2x + 1)$.\nd) Pour $x = 0$, la forme développée : $E = 4 \\times 0^2 - 12 \\times 0 - 7 = -7$.\ne) Pour $x = 3{,}5$, la forme factorisée : $2 \\times 3{,}5 - 7 = 0$, donc $E = 0 \\times 8 = 0$.\n⛔ Le piège au a) : écrire $(2x - 3)^2 = 4x^2 - 9$. Le carré d'une différence a TROIS termes : le dessin montre les deux rectangles de $-6x$.\nRéponse : $E = 4x^2 - 12x - 7 = (2x - 7)(2x + 1)$ ; $E = -7$ pour $x = 0$ et $E = 0$ pour $x = 3{,}5$.",
           schema: aires([["2x", 110], ["−3", 50]], [["2x", 110], ["−3", 50]], [["4x²", "−6x"], ["−6x", "9"]]),
           micros: ["litteral_identite", "litteral_developper", "litteral_factoriser", "litteral_substituer"],
         },
@@ -292,15 +292,15 @@ export const exercicesCalculLitteral3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un rectangle a pour longueur $2x + 3$ et pour largeur $x - 1$, en mètres ($x$ est plus grand que $1$).\na) Exprimer son périmètre en fonction de $x$, et réduire.\nb) Exprimer son aire en fonction de $x$, et développer.\nc) Calculer le périmètre et l'aire pour $x = 4$.",
+            "Un rectangle a pour longueur $2x + 3$ et pour largeur $x - 1$, en mètres ($x$ est plus grand que $1$).\na) Exprimer son périmètre en fonction de $x$.\nb) Réduire l'expression du périmètre.\nc) Exprimer son aire en fonction de $x$.\nd) Développer l'expression de l'aire.\ne) Calculer le périmètre pour $x = 4$.\nf) Calculer l'aire pour $x = 4$.",
           reponses: [
-            { question: "a)", attendu: ["6x+4", "4+6x"], exact: true },
-            { question: "b)", attendu: ["2x^2+x-3"], exact: true },
-            { question: "c) P", attendu: "28" },
-            { question: "c) A", attendu: "33" },
+            { question: "b)", attendu: ["6x+4", "4+6x"], exact: true },
+            { question: "d)", attendu: ["2x^2+x-3"], exact: true },
+            { question: "e)", attendu: "28" },
+            { question: "f)", attendu: "33" },
           ],
           correction:
-            "a) Le périmètre est deux fois la somme de la longueur et de la largeur : $2(2x + 3 + x - 1) = 2(3x + 2) = 6x + 4$.\nb) L'aire est longueur × largeur : $(2x + 3)(x - 1) = 2x^2 - 2x + 3x - 3 = 2x^2 + x - 3$.\nc) Pour $x = 4$ : périmètre $6 \\times 4 + 4 = 28$ m ; aire $2 \\times 4^2 + 4 - 3 = 33$ m².\n⭐ Contrôle avec les vraies dimensions : pour $x = 4$, le rectangle mesure $11$ m sur $3$ m, et $11 \\times 3 = 33$.\n⛔ Le piège : confondre périmètre et aire. Le périmètre ADDITIONNE des longueurs (des mètres), l'aire les MULTIPLIE (des mètres carrés) : l'un est en $x$, l'autre en $x^2$.\nRéponse : $P = 6x + 4$ ; $A = 2x^2 + x - 3$ ; pour $x = 4$, $28$ m et $33$ m².",
+            "a) Le périmètre est deux fois la somme de la longueur et de la largeur : $2(2x + 3 + x - 1)$.\nb) Je réduis : $2(2x + 3 + x - 1) = 2(3x + 2) = 6x + 4$.\nc) L'aire est longueur × largeur : $(2x + 3)(x - 1)$.\nd) Je développe : $(2x + 3)(x - 1) = 2x^2 - 2x + 3x - 3 = 2x^2 + x - 3$.\ne) Pour $x = 4$ : périmètre $6 \\times 4 + 4 = 28$ m.\nf) Pour $x = 4$ : aire $2 \\times 4^2 + 4 - 3 = 33$ m².\n⭐ Contrôle avec les vraies dimensions : pour $x = 4$, le rectangle mesure $11$ m sur $3$ m, et $11 \\times 3 = 33$.\n⛔ Le piège : confondre périmètre et aire. Le périmètre ADDITIONNE des longueurs (des mètres), l'aire les MULTIPLIE (des mètres carrés) : l'un est en $x$, l'autre en $x^2$.\nRéponse : $P = 6x + 4$ ; $A = 2x^2 + x - 3$ ; pour $x = 4$, $28$ m et $33$ m².",
           schema: aires([["2x", 120], ["3", 45]], [["x", 60], ["−1", 30]], [["2x²", "3x"], ["−2x", "−3"]]),
           micros: ["litteral_reduire", "litteral_developper", "litteral_substituer"],
         },
@@ -333,15 +333,15 @@ export const exercicesCalculLitteral3e: FicheExercicesData = {
         {
           titre: "Le potager qui rétrécit",
           enonce:
-            "Un potager est un carré de $x$ mètres de côté ($x$ est plus grand que $4$). Son propriétaire le transforme en rectangle : il allonge un côté de $4$ m et raccourcit l'autre de $4$ m. « L'aire ne change pas, je gagne d'un côté ce que je perds de l'autre », dit-il.\na) Tester avec $x = 10$.\nb) Exprimer l'aire du nouveau potager en fonction de $x$, et la développer.\nc) A-t-il raison ? De combien l'aire change-t-elle ?",
+            "Un potager est un carré de $x$ mètres de côté ($x$ est plus grand que $4$). Son propriétaire le transforme en rectangle : il allonge un côté de $4$ m et raccourcit l'autre de $4$ m. « L'aire ne change pas, je gagne d'un côté ce que je perds de l'autre », dit-il.\na) Tester avec $x = 10$.\nb) Exprimer l'aire du nouveau potager en fonction de $x$, et la développer.\nc) A-t-il raison ?\nd) De combien l'aire change-t-elle ?",
           reponses: [
             { question: "a)", attendu: "84" },
             { question: "b)", attendu: ["x^2-16"], exact: true },
-            { question: "c) avis", attendu: ["non", "faux"] },
-            { question: "c) écart", attendu: ["16", "-16"] },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["16", "-16"] },
           ],
           correction:
-            "a) Pour $x = 10$ : le carré a une aire de $10^2 = 100$ m². Le rectangle mesure $14$ m sur $6$ m : $14 \\times 6 = 84$ m². Il a perdu $16$ m².\nb) Le rectangle mesure $x + 4$ sur $x - 4$ : son aire est $(x + 4)(x - 4) = x^2 - 16$.\nc) Il a tort : l'aire passe de $x^2$ à $x^2 - 16$. Il perd TOUJOURS $16$ m², quelle que soit la taille du potager.\n⭐ Le dessin le montre : la bande gagnée ($4x$) et la bande perdue ($-4x$) se compensent, mais le petit carré de $4$ m sur $4$ m, lui, disparaît.\n⛔ Le piège : croire que « $+4$ et $-4$ s'annulent ». Ils s'annulent dans une somme, pas dans un produit : $(x + 4)(x - 4) = x^2 - 4^2$.\nRéponse : le nouveau potager a une aire de $x^2 - 16$ m² ; le propriétaire perd toujours $16$ m².",
+            "a) Pour $x = 10$ : le carré a une aire de $10^2 = 100$ m². Le rectangle mesure $14$ m sur $6$ m : $14 \\times 6 = 84$ m². Il a perdu $16$ m².\nb) Le rectangle mesure $x + 4$ sur $x - 4$ : son aire est $(x + 4)(x - 4) = x^2 - 16$.\nc) Il a tort : l'aire passe de $x^2$ à $x^2 - 16$.\nd) Il perd TOUJOURS $16$ m², quelle que soit la taille du potager.\n⭐ Le dessin le montre : la bande gagnée ($4x$) et la bande perdue ($-4x$) se compensent, mais le petit carré de $4$ m sur $4$ m, lui, disparaît.\n⛔ Le piège : croire que « $+4$ et $-4$ s'annulent ». Ils s'annulent dans une somme, pas dans un produit : $(x + 4)(x - 4) = x^2 - 4^2$.\nRéponse : b) le nouveau potager a une aire de $x^2 - 16$ m² ; c) non, il a tort ; d) l'aire diminue toujours de $16$ m².",
           schema: aires([["x", 110], ["4", 45]], [["x", 110], ["−4", 45]], [["x²", "4x"], ["−4x", "−16"]]),
           micros: ["litteral_identite", "litteral_developper", "litteral_defi"],
         },
@@ -362,28 +362,29 @@ export const exercicesCalculLitteral3e: FicheExercicesData = {
         {
           titre: "Deux entiers qui se suivent",
           enonce:
-            "Léa remarque : $4^2 - 3^2 = 16 - 9 = 7$, et $3 + 4 = 7$.\na) Vérifier la même chose avec $9$ et $10$.\nb) On note $n$ un nombre entier. Écrire l'entier qui le suit, puis prouver que la différence de leurs carrés est égale à leur somme.\nc) En déduire, sans calculatrice, $500^2 - 499^2$.",
+            "Léa remarque : $4^2 - 3^2 = 16 - 9 = 7$, et $3 + 4 = 7$.\na) Vérifier la même chose avec $9$ et $10$.\nb) On note $n$ un nombre entier. Écrire l'entier qui le suit.\nc) Prouver que la différence des carrés de ces deux entiers est égale à leur somme.\nd) En déduire, sans calculatrice, $500^2 - 499^2$.",
           reponses: [
             { question: "a)", attendu: "19" },
-            { question: "c)", attendu: "999" },
+            { question: "b)", attendu: ["n+1", "1+n"], exact: true },
+            { question: "d)", attendu: "999" },
           ],
           correction:
-            "a) $10^2 - 9^2 = 100 - 81 = 19$, et $9 + 10 = 19$. Ça marche encore.\nb) L'entier qui suit $n$ est $n + 1$.\nLa différence de leurs carrés : $(n + 1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n + 1$.\nLeur somme : $n + (n + 1) = 2n + 1$.\nLes deux expressions valent $2n + 1$ : la propriété est vraie pour TOUS les entiers, pas seulement pour ceux qu'on a essayés.\nc) Avec $n = 499$ : $500^2 - 499^2 = 499 + 500 = 999$.\n⭐ Le tableau montre quelques essais ; la preuve du b), elle, couvre tous les entiers d'un coup.\n⛔ Le piège : appeler le suivant $m$, une autre lettre. Deux lettres différentes désignent deux nombres quelconques, qui ne se suivent pas forcément.\nRéponse : $(n + 1)^2 - n^2 = 2n + 1 = n + (n + 1)$ ; $500^2 - 499^2 = 999$.",
+            "a) $10^2 - 9^2 = 100 - 81 = 19$, et $9 + 10 = 19$. Ça marche encore.\nb) L'entier qui suit $n$ est $n + 1$.\nc) La différence de leurs carrés : $(n + 1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n + 1$.\nLeur somme : $n + (n + 1) = 2n + 1$.\nLes deux expressions valent $2n + 1$ : la propriété est vraie pour TOUS les entiers, pas seulement pour ceux qu'on a essayés.\nd) Avec $n = 499$ : $500^2 - 499^2 = 499 + 500 = 999$.\n⭐ Le tableau montre quelques essais ; la preuve du c), elle, couvre tous les entiers d'un coup.\n⛔ Le piège : appeler le suivant $m$, une autre lettre. Deux lettres différentes désignent deux nombres quelconques, qui ne se suivent pas forcément.\nRéponse : $(n + 1)^2 - n^2 = 2n + 1 = n + (n + 1)$ ; $500^2 - 499^2 = 999$.",
           schema: tableau(["n", "3", "9", "20", "99"], ["Écart des carrés", 7, 19, 41, 199]),
           micros: ["litteral_comprendre", "litteral_identite", "litteral_defi"],
         },
         {
           titre: "Deux programmes, un seul résultat",
           enonce:
-            "Programme A : choisir un nombre ; lui ajouter $14$ ; multiplier le résultat par le nombre de départ ; ajouter $49$.\nProgramme B : choisir un nombre ; lui ajouter $7$ ; élever le résultat au carré.\na) Tester les deux programmes avec $1$, puis avec $-5$.\nb) Prouver que les deux programmes donnent toujours le même résultat.\nc) Le résultat peut-il être négatif ? Quel nombre faut-il choisir pour obtenir $0$ ?",
+            "Programme A : choisir un nombre ; lui ajouter $14$ ; multiplier le résultat par le nombre de départ ; ajouter $49$.\nProgramme B : choisir un nombre ; lui ajouter $7$ ; élever le résultat au carré.\na) Tester les deux programmes avec $1$, puis avec $-5$.\nb) Prouver que les deux programmes donnent toujours le même résultat.\nc) Le résultat peut-il être négatif ?\nd) Quel nombre faut-il choisir pour obtenir $0$ ?",
           reponses: [
             { question: "a) 1", attendu: "64" },
             { question: "a) -5", attendu: "4" },
-            { question: "c) nég.", attendu: ["non", "faux"] },
-            { question: "c) zéro", attendu: "-7" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "-7" },
           ],
           correction:
-            "a) Avec $1$ : A donne $(1 + 14) \\times 1 + 49 = 15 + 49 = 64$ ; B donne $(1 + 7)^2 = 8^2 = 64$.\nAvec $-5$ : A donne $(-5 + 14) \\times (-5) + 49 = -45 + 49 = 4$ ; B donne $(-5 + 7)^2 = 2^2 = 4$.\nb) Je note $x$ le nombre choisi. A donne $(x + 14)x + 49$, B donne $(x + 7)^2$.\nJe développe A : $(x + 14)x + 49 = x^2 + 14x + 49$.\nJe développe B : $(x + 7)^2 = x^2 + 14x + 49$.\nMême expression : les deux programmes donnent toujours le même résultat. Autrement dit, A est la forme développée et B la forme factorisée d'une même expression.\nc) Le résultat est un carré, $(x + 7)^2$ : il n'est jamais négatif. Il vaut $0$ seulement si $x + 7 = 0$, c'est-à-dire pour $x = -7$.\n⛔ Le piège au a) : oublier les parenthèses autour de $-5$, ou ne multiplier que le $14$ par le nombre de départ. C'est tout le résultat de l'étape, $x + 14$, qui est multiplié.\nRéponse : les deux programmes donnent $(x + 7)^2$ ; le résultat n'est jamais négatif ; il vaut $0$ pour $x = -7$.",
+            "a) Avec $1$ : A donne $(1 + 14) \\times 1 + 49 = 15 + 49 = 64$ ; B donne $(1 + 7)^2 = 8^2 = 64$.\nAvec $-5$ : A donne $(-5 + 14) \\times (-5) + 49 = -45 + 49 = 4$ ; B donne $(-5 + 7)^2 = 2^2 = 4$.\nb) Je note $x$ le nombre choisi. A donne $(x + 14)x + 49$, B donne $(x + 7)^2$.\nJe développe A : $(x + 14)x + 49 = x^2 + 14x + 49$.\nJe développe B : $(x + 7)^2 = x^2 + 14x + 49$.\nMême expression : les deux programmes donnent toujours le même résultat. Autrement dit, A est la forme développée et B la forme factorisée d'une même expression.\nc) Le résultat est un carré, $(x + 7)^2$ : il n'est jamais négatif.\nd) Ce carré vaut $0$ seulement si $x + 7 = 0$, c'est-à-dire pour $x = -7$.\n⛔ Le piège au a) : oublier les parenthèses autour de $-5$, ou ne multiplier que le $14$ par le nombre de départ. C'est tout le résultat de l'étape, $x + 14$, qui est multiplié.\nRéponse : b) les deux programmes donnent $(x + 7)^2$ ; c) le résultat n'est jamais négatif ; d) il vaut $0$ pour $x = -7$.",
           schema: tableau(["Nombre choisi", "1", "3", "−5", "−7"], ["A et B", 64, 100, 4, 0]),
           micros: ["litteral_substituer", "litteral_identite", "litteral_factoriser", "litteral_defi"],
         },

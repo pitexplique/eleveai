@@ -416,18 +416,18 @@ export const exercicesRelatifs4e: FicheExercicesData = {
           micros: ["relatif_addition", "relatif_soustraction"],
         },
         {
-          enonce: "Sur cette droite graduée, je pars de $0$ et je fais quatre sauts identiques, tous vers la gauche.\na) Quelle est la longueur de chaque saut ? Écris-la avec son signe.\nb) Écris le produit que montre le dessin, puis donne l'abscisse du point A.\nc) Sans dessiner : où arrive-t-on après $7$ sauts de la même sorte ?",
+          enonce: "Sur cette droite graduée, je pars de $0$ et je fais quatre sauts identiques, tous vers la gauche.\na) Quelle est la longueur de chaque saut, avec son signe ?\nb) Écris le produit que montre le dessin.\nc) Donne l'abscisse du point A.\nd) Sans dessiner : où arrive-t-on après $7$ sauts de la même sorte ?",
           reponses: [
             { question: "a)", attendu: "-2,5" },
-            { question: "b) A", attendu: "-10" },
-            { question: "c)", attendu: "-17,5" },
+            { question: "c)", attendu: "-10" },
+            { question: "d)", attendu: "-17,5" },
           ],
           figure: droiteRel(-12, 2, 0.5, [
             { value: 0, label: "départ", color: NOIR },
             { value: -10, label: "A", color: ROUGE },
           ], { nombres: 2, sauts: [{ de: 0, vers: -2.5, label: "?" }, { de: -2.5, vers: -5, label: "?" }, { de: -5, vers: -7.5, label: "?" }, { de: -7.5, vers: -10, label: "?" }] }),
           correction:
-            "Multiplier par un nombre entier, c'est répéter une addition : quatre sauts de la même longueur, c'est un produit.\na) Le premier saut va de $0$ à $-2{,}5$ : il mesure $2{,}5$ unités, vers la GAUCHE. Avec son signe : $-2{,}5$.\nb) Quatre sauts de $-2{,}5$ : $4 \\times (-2{,}5) = -10$. Signes contraires, le résultat est négatif, et $4 \\times 2{,}5 = 10$. A a pour abscisse $-10$, comme sur le dessin.\nc) $7 \\times (-2{,}5) = -17{,}5$. On arrive en $-17{,}5$, plus loin à gauche que le dessin.\n⭐ Voilà pourquoi un positif fois un négatif donne un négatif : je répète un recul, je recule encore plus.\n⛔ Le piège : écrire $4 \\times 2{,}5 = 10$ et placer A à droite de zéro. Les sauts vont vers la gauche : le résultat est négatif.\nRéponse : a) $-2{,}5$ ; b) $4 \\times (-2{,}5) = -10$ ; c) $-17{,}5$.",
+            "Multiplier par un nombre entier, c'est répéter une addition : quatre sauts de la même longueur, c'est un produit.\na) Le premier saut va de $0$ à $-2{,}5$ : il mesure $2{,}5$ unités, vers la GAUCHE. Avec son signe : $-2{,}5$.\nb) Quatre sauts de $-2{,}5$ : $4 \\times (-2{,}5)$.\nc) $4 \\times (-2{,}5) = -10$. Signes contraires, le résultat est négatif, et $4 \\times 2{,}5 = 10$. A a pour abscisse $-10$, comme sur le dessin.\nd) $7 \\times (-2{,}5) = -17{,}5$. On arrive en $-17{,}5$, plus loin à gauche que le dessin.\n⭐ Voilà pourquoi un positif fois un négatif donne un négatif : je répète un recul, je recule encore plus.\n⛔ Le piège : écrire $4 \\times 2{,}5 = 10$ et placer A à droite de zéro. Les sauts vont vers la gauche : le résultat est négatif.\nRéponse : a) $-2{,}5$ ; b) $4 \\times (-2{,}5)$ ; c) $-10$ ; d) $-17{,}5$.",
           micros: ["relatif_multiplication"],
         },
         {
@@ -590,11 +590,11 @@ export const exercicesRelatifs4e: FicheExercicesData = {
           micros: ["relatif_operation_defi", "relatif_calcul", "relatif_multiplication", "relatif_division"],
         },
         {
-          enonce: "À un quiz de $20$ questions, une bonne réponse rapporte $4$ points, une mauvaise en fait perdre $3$, et une question sans réponse en fait perdre $1$. Le tableau donne les réponses de Nina et de Karim.\na) Écris le score de Nina en un seul calcul avec des nombres relatifs, puis calcule-le.\nb) Même question pour Karim.\nc) Jade a donné $9$ mauvaises réponses et laissé $1$ question sans réponse. Quel est son score ?",
+          enonce: "À un quiz de $20$ questions, une bonne réponse rapporte $4$ points, une mauvaise en fait perdre $3$, et une question sans réponse en fait perdre $1$. Le tableau donne les réponses de Nina et de Karim.\na) Écris le score de Nina en un seul calcul avec des nombres relatifs.\nb) Calcule le score de Nina.\nc) Écris le score de Karim en un seul calcul avec des nombres relatifs.\nd) Calcule le score de Karim.\ne) Jade a donné $9$ mauvaises réponses et laissé $1$ question sans réponse. Quel est son score ?",
           reponses: [
-            { question: "a)", attendu: "30" },
-            { question: "b)", attendu: "0" },
-            { question: "c)", attendu: "12" },
+            { question: "b)", attendu: "30" },
+            { question: "d)", attendu: "0" },
+            { question: "e)", attendu: "12" },
           ],
           figure: table(["réponses", "Nina", "Karim"], [
             ["bonnes", "12", "8"],
@@ -602,7 +602,7 @@ export const exercicesRelatifs4e: FicheExercicesData = {
             ["sans réponse", "3", "2"],
           ]),
           correction:
-            "Une bonne réponse vaut $+4$, une mauvaise $-3$, une question sans réponse $-1$. Chaque sorte de réponse se compte par une multiplication.\na) Nina : $12 \\times 4 + 5 \\times (-3) + 3 \\times (-1)$. Les produits d'abord : $48 + (-15) + (-3)$. Puis $48 - 15 - 3 = 30$.\nb) Karim : $8 \\times 4 + 10 \\times (-3) + 2 \\times (-1) = 32 + (-30) + (-2) = 0$. Ses points perdus effacent tout juste ses points gagnés.\nc) Jade a répondu juste à $20 - 9 - 1 = 10$ questions. $10 \\times 4 + 9 \\times (-3) + 1 \\times (-1) = 40 + (-27) + (-1) = 12$.\n⛔ Le piège du c) : oublier les bonnes réponses de Jade. L'énoncé ne les donne pas : je les déduis des $20$ questions.\nRéponse : a) $30$ points ; b) $0$ point ; c) $12$ points.",
+            "Une bonne réponse vaut $+4$, une mauvaise $-3$, une question sans réponse $-1$. Chaque sorte de réponse se compte par une multiplication.\na) Nina : $12 \\times 4 + 5 \\times (-3) + 3 \\times (-1)$.\nb) Les produits d'abord : $48 + (-15) + (-3)$. Puis $48 - 15 - 3 = 30$.\nc) Karim : $8 \\times 4 + 10 \\times (-3) + 2 \\times (-1)$.\nd) $8 \\times 4 + 10 \\times (-3) + 2 \\times (-1) = 32 + (-30) + (-2) = 0$. Ses points perdus effacent tout juste ses points gagnés.\ne) Jade a répondu juste à $20 - 9 - 1 = 10$ questions. $10 \\times 4 + 9 \\times (-3) + 1 \\times (-1) = 40 + (-27) + (-1) = 12$.\n⛔ Le piège du e) : oublier les bonnes réponses de Jade. L'énoncé ne les donne pas : je les déduis des $20$ questions.\nRéponse : b) $30$ points pour Nina ; d) $0$ point pour Karim ; e) $12$ points pour Jade.",
           micros: ["relatif_probleme", "relatif_calcul", "relatif_multiplication"],
         },
         {
@@ -693,14 +693,14 @@ export const exercicesRelatifs4e: FicheExercicesData = {
         {
           titre: "Le compte du club de VTT",
           enonce:
-            "Le 1er avril, le compte d'un club de VTT est à $-150$ € : il est « à découvert ». Chaque semaine d'avril, les cotisations rapportent $90$ € et l'entretien des vélos coûte $40$ €. Pendant le mois, le club loue aussi trois fois un minibus, à $35$ € chaque fois. Avril compte ici quatre semaines (chiffres d'un modèle).\na) Écris le solde à la fin d'avril en un seul calcul avec des nombres relatifs.\nb) Calcule-le. Le compte est-il encore à découvert ?\nc) En mai, il n'y a plus de minibus. Après combien de semaines de mai le compte n'est-il plus à découvert ?",
+            "Le 1er avril, le compte d'un club de VTT est à $-150$ € : il est « à découvert ». Chaque semaine d'avril, les cotisations rapportent $90$ € et l'entretien des vélos coûte $40$ €. Pendant le mois, le club loue aussi trois fois un minibus, à $35$ € chaque fois. Avril compte ici quatre semaines (chiffres d'un modèle).\na) Écris le solde à la fin d'avril en un seul calcul avec des nombres relatifs.\nb) Calcule ce solde.\nc) Le compte est-il encore à découvert ?\nd) En mai, il n'y a plus de minibus. Après combien de semaines de mai le compte n'est-il plus à découvert ?",
           reponses: [
-            { question: "b) solde", attendu: "-55" },
-            { question: "b) déc.?", attendu: ["oui", "vrai"] },
-            { question: "c)", attendu: "2" },
+            { question: "b)", attendu: "-55" },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "2" },
           ],
           correction:
-            "Ce qui entre est positif, ce qui sort est négatif. Ce qui revient plusieurs fois se compte par une multiplication.\na) $-150 + 4 \\times 90 + 4 \\times (-40) + 3 \\times (-35)$.\nb) Les produits d'abord : $4 \\times 90 = 360$ ; $4 \\times (-40) = -160$ ; $3 \\times (-35) = -105$.\nPuis la somme $-150 + 360 + (-160) + (-105)$. Les positifs : $360$. Les négatifs : $-150 + (-160) + (-105) = -415$. Et $360 + (-415) = -55$.\nLe solde est de $-55$ € : le compte est encore à découvert.\nc) En mai, chaque semaine rapporte $90 + (-40) = 50$ €.\nAprès $1$ semaine : $-55 + 50 = -5$, encore à découvert.\nAprès $2$ semaines : $-5 + 50 = 45$. Le compte est repassé au-dessus de zéro.\n⛔ Le piège du b) : oublier le signe du départ et compter $150 + 360 - 160 - 105 = 245$. Le club commence le mois avec une dette.\nRéponse : b) $-55$ €, encore à découvert ; c) après $2$ semaines.",
+            "Ce qui entre est positif, ce qui sort est négatif. Ce qui revient plusieurs fois se compte par une multiplication.\na) $-150 + 4 \\times 90 + 4 \\times (-40) + 3 \\times (-35)$.\nb) Les produits d'abord : $4 \\times 90 = 360$ ; $4 \\times (-40) = -160$ ; $3 \\times (-35) = -105$.\nPuis la somme $-150 + 360 + (-160) + (-105)$. Les positifs : $360$. Les négatifs : $-150 + (-160) + (-105) = -415$. Et $360 + (-415) = -55$.\nc) Le solde est de $-55$ € : le compte est encore à découvert.\nd) En mai, chaque semaine rapporte $90 + (-40) = 50$ €.\nAprès $1$ semaine : $-55 + 50 = -5$, encore à découvert.\nAprès $2$ semaines : $-5 + 50 = 45$. Le compte est repassé au-dessus de zéro.\n⛔ Le piège du b) : oublier le signe du départ et compter $150 + 360 - 160 - 105 = 245$. Le club commence le mois avec une dette.\nRéponse : b) $-55$ € ; c) oui, encore à découvert ; d) après $2$ semaines.",
           schema: axeVertical(-160, 60, 20, [
             { value: 45, label: "mai + 2 sem. 45", color: VERT },
             { value: -5, label: "mai + 1 sem. −5", color: ROUGE },
@@ -712,17 +712,17 @@ export const exercicesRelatifs4e: FicheExercicesData = {
         {
           titre: "Le jeu du produit",
           enonce:
-            "Dans un jeu, on dispose des huit cartes dessinées. Chaque joueur en tire trois, et son score est le PRODUIT de ses trois cartes. Le plus grand score gagne.\na) Emma tire $-2$, $3$ et $-4$. Léo tire $-1$, $-3$ et $2$. Calcule leurs scores. Qui gagne ?\nb) Quel est le plus grand score possible ? Explique ton choix de cartes.\nc) Quel est le plus petit score possible ?",
+            "Dans un jeu, on dispose des huit cartes dessinées. Chaque joueur en tire trois, et son score est le PRODUIT de ses trois cartes. Le plus grand score gagne.\na) Emma tire $-2$, $3$ et $-4$. Léo tire $-1$, $-3$ et $2$. Calcule leurs scores.\nb) Qui gagne entre Emma et Léo ?\nc) Quel est le plus grand score possible ?\nd) Explique ton choix de cartes pour ce plus grand score.\ne) Quel est le plus petit score possible ?",
           reponses: [
             { question: "a) Emma", attendu: "24" },
             { question: "a) Léo", attendu: "6" },
-            { question: "a) gagne", attendu: ["Emma", "Emma gagne"] },
-            { question: "b)", attendu: "48" },
-            { question: "c)", attendu: "-48" },
+            { question: "b)", attendu: ["Emma", "Emma gagne"] },
+            { question: "c)", attendu: "48" },
+            { question: "e)", attendu: "-48" },
           ],
           figure: cartes(["−4", "−3", "−2", "−1", "1", "2", "3", "4"]),
           correction:
-            "a) Emma : deux facteurs négatifs, un nombre pair : son score est positif. $(-2) \\times 3 \\times (-4) = 24$.\nLéo : deux facteurs négatifs aussi : $(-1) \\times (-3) \\times 2 = 6$.\n$24 > 6$ : Emma gagne.\nb) Pour un grand score, il faut d'abord un produit POSITIF : zéro ou deux cartes négatives.\nAvec trois cartes positives, le mieux est $4 \\times 3 \\times 2 = 24$.\nAvec deux négatives, je prends les plus loin de zéro et la plus grande positive : $(-4) \\times (-3) \\times 4 = 48$.\nLe plus grand score possible est $48$.\nc) Pour le plus petit, il faut un produit négatif, le plus loin possible de zéro : une ou trois cartes négatives.\nAvec trois négatives : $(-4) \\times (-3) \\times (-2) = -24$.\nAvec une seule : $(-4) \\times 4 \\times 3 = -48$.\nLe plus petit score possible est $-48$.\n⛔ Le piège du b) : prendre les trois plus grandes cartes, $4$, $3$ et $2$, et répondre $24$. Deux négatifs loin de zéro font un grand positif.\nRéponse : a) Emma $24$, Léo $6$ : Emma gagne ; b) $48$ ; c) $-48$.",
+            "a) Emma : deux facteurs négatifs, un nombre pair : son score est positif. $(-2) \\times 3 \\times (-4) = 24$.\nLéo : deux facteurs négatifs aussi : $(-1) \\times (-3) \\times 2 = 6$.\nb) $24 > 6$ : Emma gagne.\nc) Le plus grand score possible est $48$, avec $(-4) \\times (-3) \\times 4$.\nd) Pour un grand score, il faut d'abord un produit POSITIF : zéro ou deux cartes négatives.\nAvec trois cartes positives, le mieux est $4 \\times 3 \\times 2 = 24$.\nAvec deux négatives, je prends les plus loin de zéro et la plus grande positive : $(-4) \\times (-3) \\times 4 = 48$.\ne) Pour le plus petit, il faut un produit négatif, le plus loin possible de zéro : une ou trois cartes négatives.\nAvec trois négatives : $(-4) \\times (-3) \\times (-2) = -24$.\nAvec une seule : $(-4) \\times 4 \\times 3 = -48$.\nLe plus petit score possible est $-48$.\n⛔ Le piège du c) : prendre les trois plus grandes cartes, $4$, $3$ et $2$, et répondre $24$. Deux négatifs loin de zéro font un grand positif.\nRéponse : a) Emma $24$, Léo $6$ ; b) Emma gagne ; c) $48$ ; d) deux cartes négatives loin de zéro et la plus grande positive ; e) $-48$.",
           schema: ecranSeulement(cartes(["−4", "−3", "−2", "−1", "1", "2", "3", "4"], [0, 1, 7])),
           micros: ["relatif_operation_defi", "relatif_multiplication", "relatif_probleme"],
         },

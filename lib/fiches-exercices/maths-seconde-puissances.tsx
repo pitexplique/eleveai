@@ -101,15 +101,15 @@ export const exercicesPuissancesSeconde: FicheExercicesData = {
           micros: ["puiss_produit_quotient"],
         },
         {
-          enonce: "a) Écrire $\\left(2^3\\right)^5$ sous la forme d'une seule puissance.\nb) Même question pour $\\left(10^{-2}\\right)^3$.\nc) Écrire $2^3 \\times 2^5$ sous la forme d'une seule puissance. Est-ce le même nombre qu'au a) ?",
+          enonce: "a) Écrire $\\left(2^3\\right)^5$ sous la forme d'une seule puissance.\nb) Même question pour $\\left(10^{-2}\\right)^3$.\nc) Écrire $2^3 \\times 2^5$ sous la forme d'une seule puissance.\nd) Ce nombre est-il le même qu'au a) ?",
           reponses: [
             { question: "a)", attendu: "2^15", exact: true },
             { question: "b)", attendu: "10^(-6)", exact: true },
             { question: "c)", attendu: "2^8", exact: true },
-            { question: "c) le même nombre ?", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Une puissance de puissance : on MULTIPLIE les exposants. $\\left(2^3\\right)^5 = 2^{3 \\times 5} = 2^{15}$.\nb) $\\left(10^{-2}\\right)^3 = 10^{-2 \\times 3} = 10^{-6}$.\nc) Ici c'est un produit : on additionne. $2^3 \\times 2^5 = 2^{3+5} = 2^8$. Ce n'est pas le même nombre que $2^{15}$.\n⭐ Pour ne pas confondre : $\\left(2^3\\right)^5$, c'est cinq fois $2^3$ multipliés entre eux, donc $3 + 3 + 3 + 3 + 3 = 15$.",
+            "a) Une puissance de puissance : on MULTIPLIE les exposants. $\\left(2^3\\right)^5 = 2^{3 \\times 5} = 2^{15}$.\nb) $\\left(10^{-2}\\right)^3 = 10^{-2 \\times 3} = 10^{-6}$.\nc) Ici c'est un produit : on additionne. $2^3 \\times 2^5 = 2^{3+5} = 2^8$.\nd) Non : ce n'est pas le même nombre que $2^{15}$.\n⭐ Pour ne pas confondre : $\\left(2^3\\right)^5$, c'est cinq fois $2^3$ multipliés entre eux, donc $3 + 3 + 3 + 3 + 3 = 15$.",
           micros: ["puiss_puissance_puissance"],
         },
         {
@@ -299,15 +299,15 @@ export const exercicesPuissancesSeconde: FicheExercicesData = {
         },
         {
           titre: "Une bactérie qui se divise",
-          enonce: "Une bactérie se divise en deux toutes les $20$ minutes. On part d'une seule bactérie.\na) Combien y en a-t-il au bout d'une heure ? Au bout de deux heures ?\nb) Écrire sous la forme $2^n$ le nombre de bactéries au bout de $10$ heures.\nc) On sait que $2^{10} = 1\\,024$, à peu près $10^3$. En déduire un ordre de grandeur du nombre de bactéries au bout de $10$ heures.",
+          enonce: "Une bactérie se divise en deux toutes les $20$ minutes. On part d'une seule bactérie.\na) Combien y en a-t-il au bout d'une heure ?\nb) Combien y en a-t-il au bout de deux heures ?\nc) Écrire sous la forme $2^n$ le nombre de bactéries au bout de $10$ heures.\nd) On sait que $2^{10} = 1\\,024$, à peu près $10^3$. En déduire un ordre de grandeur du nombre de bactéries au bout de $10$ heures.",
           reponses: [
-            { question: "a) 1 heure", attendu: "8" },
-            { question: "a) 2 heures", attendu: "64" },
-            { question: "b)", attendu: "2^30", exact: true },
-            { question: "c)", attendu: ["10^9", "un milliard"] },
+            { question: "a)", attendu: "8" },
+            { question: "b)", attendu: "64" },
+            { question: "c)", attendu: "2^30", exact: true },
+            { question: "d)", attendu: ["10^9", "un milliard"] },
           ],
           correction:
-            "a) En une heure, il y a $3$ divisions, une toutes les $20$ minutes. Chaque division multiplie par $2$ : $2^3 = 8$ bactéries.\nEn deux heures, $6$ divisions : $2^6 = 64$ bactéries.\nb) En $10$ heures, $10 \\times 3 = 30$ divisions : $2^{30}$ bactéries.\nc) $2^{30} = 2^{10 \\times 3} = \\left(2^{10}\\right)^3$. Comme $2^{10} \\approx 10^3$, on obtient environ $\\left(10^3\\right)^3 = 10^{9}$.\nAu bout de $10$ heures, il y a environ un milliard de bactéries. (La valeur exacte est $1\\,073\\,741\\,824$.)\n⛔ Le piège : compter $2 \\times 30 = 60$ bactéries. Chaque division MULTIPLIE par $2$ : on obtient une puissance, pas un produit par $30$.",
+            "a) En une heure, il y a $3$ divisions, une toutes les $20$ minutes. Chaque division multiplie par $2$ : $2^3 = 8$ bactéries.\nb) En deux heures, $6$ divisions : $2^6 = 64$ bactéries.\nc) En $10$ heures, $10 \\times 3 = 30$ divisions : $2^{30}$ bactéries.\nd) $2^{30} = 2^{10 \\times 3} = \\left(2^{10}\\right)^3$. Comme $2^{10} \\approx 10^3$, on obtient environ $\\left(10^3\\right)^3 = 10^{9}$.\nAu bout de $10$ heures, il y a environ un milliard de bactéries. (La valeur exacte est $1\\,073\\,741\\,824$.)\n⛔ Le piège : compter $2 \\times 30 = 60$ bactéries. Chaque division MULTIPLIE par $2$ : on obtient une puissance, pas un produit par $30$.",
           micros: ["puiss_calcul", "puiss_puissance_puissance"],
         },
         {

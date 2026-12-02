@@ -257,13 +257,13 @@ export const exercicesIdentitesRemarquables4e: FicheExercicesData = {
           micros: ["litteral_identite_choisir", "litteral_identite_developper"],
         },
         {
-          enonce: "Un élève écrit : $(x + 12)^2 = x^2 + 144$.\na) Tester son égalité avec $x = 1$.\nb) Qu'a-t-il oublié ? Écrire le bon développement.",
+          enonce: "Un élève écrit : $(x + 12)^2 = x^2 + 144$.\na) Tester son égalité avec $x = 1$.\nb) Écrire le bon développement de $(x + 12)^2$.\nc) Qu'a-t-il oublié ?",
           reponses: [
             { question: "a)", attendu: ["faux", "fausse", "non"] },
             { question: "b)", attendu: ["x^2+24x+144", "144+24x+x^2"], exact: true },
           ],
           correction:
-            "a) À gauche : $(1 + 12)^2 = 13^2 = 169$. À droite : $1^2 + 144 = 145$. Je ne trouve pas la même chose : l'égalité est fausse.\nb) J'écris le produit et je fais les quatre produits : $(x + 12)^2 = (x + 12)(x + 12) = x^2 + 12x + 12x + 144 = x^2 + 24x + 144$. Il a oublié les deux produits du milieu, $12x$ et $12x$.\n⭐ Contrôle avec $x = 1$ : $1 + 24 + 144 = 169$, comme à gauche. Et l'écart $169 - 145 = 24$, c'est justement $24x$ pour $x = 1$.\n⭐ Le dessin : l'élève n'a gardé que les deux coins, $x^2$ et $144$ ; les deux rectangles de $12x$ ont disparu.\n⛔ Le piège : croire que le carré « se distribue », et mettre au carré chaque terme séparément. On écrit le produit, et on fait les QUATRE produits.\nRéponse : l'égalité est fausse ; $(x + 12)^2 = x^2 + 24x + 144$.",
+            "a) À gauche : $(1 + 12)^2 = 13^2 = 169$. À droite : $1^2 + 144 = 145$. Je ne trouve pas la même chose : l'égalité est fausse.\nb) J'écris le produit et je fais les quatre produits : $(x + 12)^2 = (x + 12)(x + 12) = x^2 + 12x + 12x + 144 = x^2 + 24x + 144$.\nc) Il a oublié les deux produits du milieu, $12x$ et $12x$.\n⭐ Contrôle avec $x = 1$ : $1 + 24 + 144 = 169$, comme à gauche. Et l'écart $169 - 145 = 24$, c'est justement $24x$ pour $x = 1$.\n⭐ Le dessin : l'élève n'a gardé que les deux coins, $x^2$ et $144$ ; les deux rectangles de $12x$ ont disparu.\n⛔ Le piège : croire que le carré « se distribue », et mettre au carré chaque terme séparément. On écrit le produit, et on fait les QUATRE produits.\nRéponse : l'égalité est fausse ; $(x + 12)^2 = x^2 + 24x + 144$.",
           schema: aires([["x", 110], ["12", 60]], [["x", 110], ["12", 60]], [["x²", "12x"], ["12x", "144"]]),
           micros: ["litteral_identite_defi", "litteral_identite_developper"],
         },
@@ -309,16 +309,16 @@ export const exercicesIdentitesRemarquables4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Voici quatre produits : $A = (x - 8)^2$, $B = (x + 12)(x - 12)$, $C = (x + 11)^2$ et $D = (x + 2)(x + 20)$.\nEt voici leurs développements, dans le désordre : $x^2 + 22x + 40$ ; $x^2 - 144$ ; $x^2 + 22x + 121$ ; $x^2 - 16x + 64$.\na) Sans calculer, lequel des quatre produits n'a que deux termes une fois développé ? Pourquoi ?\nb) Associer chaque produit à son développement, en faisant les quatre produits.\nc) Contrôler chaque association en remplaçant $x$ par $1$.",
+            "Voici quatre produits : $A = (x - 8)^2$, $B = (x + 12)(x - 12)$, $C = (x + 11)^2$ et $D = (x + 2)(x + 20)$.\nEt voici leurs développements, dans le désordre : $x^2 + 22x + 40$ ; $x^2 - 144$ ; $x^2 + 22x + 121$ ; $x^2 - 16x + 64$.\na) Sans calculer, lequel des quatre produits n'a que deux termes une fois développé ?\nb) Justifier la réponse au a).\nc) Associer chaque produit à son développement, en faisant les quatre produits.\nd) Contrôler chaque association en remplaçant $x$ par $1$.",
           reponses: [
             { question: "a)", attendu: "B" },
-            { question: "b) A", attendu: ["x^2-16x+64", "64-16x+x^2"], exact: true },
-            { question: "b) B", attendu: ["x^2-144", "-144+x^2"], exact: true },
-            { question: "b) C", attendu: ["x^2+22x+121", "121+22x+x^2"], exact: true },
-            { question: "b) D", attendu: ["x^2+22x+40", "40+22x+x^2"], exact: true },
+            { question: "c) A", attendu: ["x^2-16x+64", "64-16x+x^2"], exact: true },
+            { question: "c) B", attendu: ["x^2-144", "-144+x^2"], exact: true },
+            { question: "c) C", attendu: ["x^2+22x+121", "121+22x+x^2"], exact: true },
+            { question: "c) D", attendu: ["x^2+22x+40", "40+22x+x^2"], exact: true },
           ],
           correction:
-            "a) C'est $B$ : ses deux parenthèses ne diffèrent que par un signe, donc ses deux produits du milieu, $-12x$ et $12x$, s'annulent. Il reste deux termes.\nb) Je fais les quatre produits de chacun.\n$A = (x - 8)(x - 8) = x^2 - 8x - 8x + 64 = x^2 - 16x + 64$.\n$B = (x + 12)(x - 12) = x^2 - 12x + 12x - 144 = x^2 - 144$.\n$C = (x + 11)(x + 11) = x^2 + 11x + 11x + 121 = x^2 + 22x + 121$.\n$D = (x + 2)(x + 20) = x^2 + 20x + 2x + 40 = x^2 + 22x + 40$.\nc) Pour $x = 1$ : $A$ vaut $(1 - 8)^2 = 49$ et $1 - 16 + 64 = 49$. Le tableau fait les quatre contrôles : à chaque ligne, le produit et le développement donnent le même nombre.\n⛔ Le piège : $C$ et $D$ ont le même terme du milieu, $22x$. Seul le dernier produit les distingue : $11 \\times 11 = 121$ pour le carré, $2 \\times 20 = 40$ pour l'autre.\nRéponse : $A = x^2 - 16x + 64$ ; $B = x^2 - 144$ ; $C = x^2 + 22x + 121$ ; $D = x^2 + 22x + 40$.",
+            "a) C'est $B$.\nb) Ses deux parenthèses ne diffèrent que par un signe, donc ses deux produits du milieu, $-12x$ et $12x$, s'annulent. Il reste deux termes.\nc) Je fais les quatre produits de chacun.\n$A = (x - 8)(x - 8) = x^2 - 8x - 8x + 64 = x^2 - 16x + 64$.\n$B = (x + 12)(x - 12) = x^2 - 12x + 12x - 144 = x^2 - 144$.\n$C = (x + 11)(x + 11) = x^2 + 11x + 11x + 121 = x^2 + 22x + 121$.\n$D = (x + 2)(x + 20) = x^2 + 20x + 2x + 40 = x^2 + 22x + 40$.\nd) Pour $x = 1$ : $A$ vaut $(1 - 8)^2 = 49$ et $1 - 16 + 64 = 49$. Le tableau fait les quatre contrôles : à chaque ligne, le produit et le développement donnent le même nombre.\n⛔ Le piège : $C$ et $D$ ont le même terme du milieu, $22x$. Seul le dernier produit les distingue : $11 \\times 11 = 121$ pour le carré, $2 \\times 20 = 40$ pour l'autre.\nRéponse : a) $B$ ; c) $A = x^2 - 16x + 64$ ; $B = x^2 - 144$ ; $C = x^2 + 22x + 121$ ; $D = x^2 + 22x + 40$.",
           schema: tableau2("Chaque produit et son développement, en x = 1", ["développement", "pour x = 1"], [["A", "x² − 16x + 64", "49"], ["B", "x² − 144", "−143"], ["C", "x² + 22x + 121", "144"], ["D", "x² + 22x + 40", "63"]]),
           micros: ["litteral_identite_reconnaitre", "litteral_identite_developper"],
         },
@@ -350,13 +350,13 @@ export const exercicesIdentitesRemarquables4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Pour vérifier l'égalité $(x - 10)^2 = x^2 - 100$, Tom remplace $x$ par $10$ et trouve $0$ des deux côtés. Il conclut : « c'est juste ».\na) Tester l'égalité avec $x = 0$.\nb) Tom a-t-il raison ? Expliquer son erreur de raisonnement, puis son erreur de calcul.\nc) Écrire le bon développement de $(x - 10)^2$.",
+            "Pour vérifier l'égalité $(x - 10)^2 = x^2 - 100$, Tom remplace $x$ par $10$ et trouve $0$ des deux côtés. Il conclut : « c'est juste ».\na) Tester l'égalité avec $x = 0$.\nb) Tom a-t-il raison ?\nc) Expliquer l'erreur de raisonnement de Tom.\nd) Expliquer l'erreur de calcul de Tom.\ne) Écrire le bon développement de $(x - 10)^2$.",
           reponses: [
             { question: "b)", attendu: ["non"] },
-            { question: "c)", attendu: ["x^2-20x+100", "100-20x+x^2"], exact: true },
+            { question: "e)", attendu: ["x^2-20x+100", "100-20x+x^2"], exact: true },
           ],
           correction:
-            "a) À gauche : $(0 - 10)^2 = (-10)^2 = 100$. À droite : $0^2 - 100 = -100$. Les deux côtés sont différents.\nb) Non. Un essai qui marche ne prouve rien : l'égalité peut être vraie pour $x = 10$ et fausse pour d'autres nombres. Un SEUL essai qui rate, comme au a), prouve qu'elle est fausse.\nSon erreur de calcul : il a mis au carré chaque terme séparément. Il a confondu $(x - 10)^2$ avec $(x - 10)(x + 10) = x^2 + 10x - 10x - 100 = x^2 - 100$, où les produits du milieu s'annulent.\nc) Je reviens au produit : $(x - 10)^2 = (x - 10)(x - 10) = x^2 - 10x - 10x + 100 = x^2 - 20x + 100$.\n⭐ Le tableau : pour $x = 10$, les deux côtés valent $0$ par hasard ; pour $x = 0$ et $x = 20$, ils ne sont plus égaux.\n⛔ Le piège : conclure « vrai » après un seul essai réussi. Pour prouver une égalité, il faut un calcul avec la lettre.\nRéponse : l'égalité est fausse ; $(x - 10)^2 = x^2 - 20x + 100$.",
+            "a) À gauche : $(0 - 10)^2 = (-10)^2 = 100$. À droite : $0^2 - 100 = -100$. Les deux côtés sont différents.\nb) Non.\nc) Un essai qui marche ne prouve rien : l'égalité peut être vraie pour $x = 10$ et fausse pour d'autres nombres. Un SEUL essai qui rate, comme au a), prouve qu'elle est fausse.\nd) Son erreur de calcul : il a mis au carré chaque terme séparément. Il a confondu $(x - 10)^2$ avec $(x - 10)(x + 10) = x^2 + 10x - 10x - 100 = x^2 - 100$, où les produits du milieu s'annulent.\ne) Je reviens au produit : $(x - 10)^2 = (x - 10)(x - 10) = x^2 - 10x - 10x + 100 = x^2 - 20x + 100$.\n⭐ Le tableau : pour $x = 10$, les deux côtés valent $0$ par hasard ; pour $x = 0$ et $x = 20$, ils ne sont plus égaux.\n⛔ Le piège : conclure « vrai » après un seul essai réussi. Pour prouver une égalité, il faut un calcul avec la lettre.\nRéponse : b) non, l'égalité est fausse ; e) $(x - 10)^2 = x^2 - 20x + 100$.",
           schema: tableau2("Trois essais de l'égalité de Tom", ["(x − 10)²", "x² − 100"], [["x = 0", "100", "−100"], ["x = 10", "0", "0"], ["x = 20", "100", "300"]]),
           micros: ["litteral_identite_defi", "litteral_identite_lier_distributivite"],
         },
@@ -376,15 +376,16 @@ export const exercicesIdentitesRemarquables4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un carré a pour côté $x$ cm ($x$ est plus grand que $3$). On retire $3$ cm à son côté.\na) Exprimer l'aire du nouveau carré en fonction de $x$, puis la développer.\nb) Un élève dit : « j'ai retiré $3$ cm au côté, donc l'aire a diminué de $3 \\times 3 = 9$ cm² ». Calculer les deux aires pour $x = 10$ et conclure.\nc) Exprimer, en fonction de $x$, de combien l'aire a diminué.",
+            "Un carré a pour côté $x$ cm ($x$ est plus grand que $3$). On retire $3$ cm à son côté.\na) Exprimer l'aire du nouveau carré en fonction de $x$.\nb) Développer cette aire.\nc) Un élève dit : « j'ai retiré $3$ cm au côté, donc l'aire a diminué de $3 \\times 3 = 9$ cm² ». Calculer les deux aires pour $x = 10$.\nd) L'élève a-t-il raison ?\ne) Exprimer, en fonction de $x$, de combien l'aire a diminué.",
           reponses: [
-            { question: "a)", attendu: ["x^2-6x+9", "9-6x+x^2"], exact: true },
-            { question: "b) avant", attendu: "100" },
-            { question: "b) après", attendu: "49" },
-            { question: "c)", attendu: "6x-9" },
+            { question: "b)", attendu: ["x^2-6x+9", "9-6x+x^2"], exact: true },
+            { question: "c) avant", attendu: "100" },
+            { question: "c) après", attendu: "49" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "6x-9" },
           ],
           correction:
-            "a) Le nouveau côté mesure $x - 3$ : l'aire est $(x - 3)^2 = (x - 3)(x - 3) = x^2 - 3x - 3x + 9 = x^2 - 6x + 9$.\nb) Pour $x = 10$ : l'ancien carré a une aire de $10^2 = 100$ cm², le nouveau $7^2 = 49$ cm². L'aire a diminué de $100 - 49 = 51$ cm², et non de $9$ cm².\nc) La diminution : $x^2 - (x^2 - 6x + 9) = x^2 - x^2 + 6x - 9 = 6x - 9$. Pour $x = 10$ : $6 \\times 10 - 9 = 51$ cm², comme au b).\n⭐ Le dessin : le carré de côté $x$ se découpe en le nouveau carré $(x - 3)^2$, deux bandes de $3 \\times (x - 3) = 3x - 9$, et un petit carré de $9$. On enlève les deux bandes ET le coin : $2(3x - 9) + 9 = 6x - 9$.\n⛔ Le piège : ne penser qu'au petit carré de $9$ cm² du coin. Les deux bandes le long des côtés font presque toute la perte.\nRéponse : la nouvelle aire est $x^2 - 6x + 9$ cm² ; elle a diminué de $6x - 9$ cm², soit $51$ cm² pour $x = 10$.",
+            "a) Le nouveau côté mesure $x - 3$ : l'aire est $(x - 3)^2$.\nb) $(x - 3)^2 = (x - 3)(x - 3) = x^2 - 3x - 3x + 9 = x^2 - 6x + 9$.\nc) Pour $x = 10$ : l'ancien carré a une aire de $10^2 = 100$ cm², le nouveau $7^2 = 49$ cm².\nd) L'aire a diminué de $100 - 49 = 51$ cm², et non de $9$ cm² : l'élève a tort.\ne) La diminution : $x^2 - (x^2 - 6x + 9) = x^2 - x^2 + 6x - 9 = 6x - 9$. Pour $x = 10$ : $6 \\times 10 - 9 = 51$ cm², comme au d).\n⭐ Le dessin : le carré de côté $x$ se découpe en le nouveau carré $(x - 3)^2$, deux bandes de $3 \\times (x - 3) = 3x - 9$, et un petit carré de $9$. On enlève les deux bandes ET le coin : $2(3x - 9) + 9 = 6x - 9$.\n⛔ Le piège : ne penser qu'au petit carré de $9$ cm² du coin. Les deux bandes le long des côtés font presque toute la perte.\nRéponse : la nouvelle aire est $x^2 - 6x + 9$ cm² ; elle a diminué de $6x - 9$ cm², soit $51$ cm² pour $x = 10$.",
           schema: aires([["x − 3", 120], ["3", 55]], [["x − 3", 120], ["3", 55]], [["(x − 3)²", "3x − 9"], ["3x − 9", "9"]]),
           micros: ["litteral_identite_lier_distributivite", "litteral_identite_developper"],
         },
@@ -405,59 +406,59 @@ export const exercicesIdentitesRemarquables4e: FicheExercicesData = {
         {
           titre: "Le tapis de judo",
           enonce:
-            "En compétition de judo, la surface de combat est un carré, entouré d'une zone de sécurité de même largeur tout autour. On prend une surface de combat de $8$ m de côté et une zone de sécurité de $x$ m de large.\na) Exprimer le côté du tapis entier, puis son aire, en fonction de $x$. Développer l'aire.\nb) En déduire l'aire de la zone de sécurité seule.\nc) Le règlement demande au moins $3$ m de zone de sécurité. Calculer l'aire de la zone de sécurité pour $x = 3$, de deux façons.",
+            "En compétition de judo, la surface de combat est un carré, entouré d'une zone de sécurité de même largeur tout autour. On prend une surface de combat de $8$ m de côté et une zone de sécurité de $x$ m de large.\na) Exprimer le côté du tapis entier en fonction de $x$.\nb) Exprimer l'aire du tapis entier en fonction de $x$.\nc) Développer cette aire.\nd) En déduire l'aire de la zone de sécurité seule.\ne) Le règlement demande au moins $3$ m de zone de sécurité. Calculer l'aire de la zone de sécurité pour $x = 3$, de deux façons.",
           reponses: [
-            { question: "a) côté", attendu: "8+2x" },
-            { question: "a) aire", attendu: ["4x^2+32x+64", "64+32x+4x^2"], exact: true },
-            { question: "b)", attendu: "4x^2+32x" },
-            { question: "c)", attendu: "132" },
+            { question: "a)", attendu: "8+2x" },
+            { question: "c)", attendu: ["4x^2+32x+64", "64+32x+4x^2"], exact: true },
+            { question: "d)", attendu: "4x^2+32x" },
+            { question: "e)", attendu: "132" },
           ],
           correction:
-            "a) La zone de sécurité s'ajoute des DEUX côtés : le côté du tapis entier mesure $8 + 2x$. Son aire est un carré, que j'écris comme un produit : $(8 + 2x)^2 = (8 + 2x)(8 + 2x) = 64 + 16x + 16x + 4x^2 = 64 + 32x + 4x^2$.\nb) J'enlève la surface de combat, $8^2 = 64$ m² : $64 + 32x + 4x^2 - 64 = 32x + 4x^2$.\nc) Avec la formule trouvée : $32 \\times 3 + 4 \\times 3^2 = 96 + 36 = 132$ m².\nAvec les dimensions : le tapis entier mesure $8 + 6 = 14$ m de côté, donc $14^2 - 64 = 196 - 64 = 132$ m². Les deux calculs concordent.\n⭐ Le dessin : la zone de sécurité, ce sont quatre bandes de $8x$ le long des côtés et quatre petits carrés de $x^2$ dans les coins : $4 \\times 8x + 4x^2 = 32x + 4x^2$. Chacun des produits $16x$ du calcul, ce sont deux de ces bandes.\n⛔ Le piège : n'ajouter $x$ qu'une fois et écrire $(8 + x)^2$. La zone de sécurité borde la surface de combat à gauche ET à droite, en haut ET en bas.\nRéponse : la zone de sécurité a une aire de $4x^2 + 32x$ m², soit $132$ m² pour $x = 3$.",
+            "a) La zone de sécurité s'ajoute des DEUX côtés : le côté du tapis entier mesure $8 + 2x$.\nb) Son aire est un carré : $(8 + 2x)^2$.\nc) J'écris ce carré comme un produit : $(8 + 2x)^2 = (8 + 2x)(8 + 2x) = 64 + 16x + 16x + 4x^2 = 64 + 32x + 4x^2$.\nd) J'enlève la surface de combat, $8^2 = 64$ m² : $64 + 32x + 4x^2 - 64 = 32x + 4x^2$.\ne) Avec la formule trouvée : $32 \\times 3 + 4 \\times 3^2 = 96 + 36 = 132$ m².\nAvec les dimensions : le tapis entier mesure $8 + 6 = 14$ m de côté, donc $14^2 - 64 = 196 - 64 = 132$ m². Les deux calculs concordent.\n⭐ Le dessin : la zone de sécurité, ce sont quatre bandes de $8x$ le long des côtés et quatre petits carrés de $x^2$ dans les coins : $4 \\times 8x + 4x^2 = 32x + 4x^2$. Chacun des produits $16x$ du calcul, ce sont deux de ces bandes.\n⛔ Le piège : n'ajouter $x$ qu'une fois et écrire $(8 + x)^2$. La zone de sécurité borde la surface de combat à gauche ET à droite, en haut ET en bas.\nRéponse : la zone de sécurité a une aire de $4x^2 + 32x$ m², soit $132$ m² pour $x = 3$.",
           schema: aires([["x", 40], ["8", 120], ["x", 40]], [["x", 40], ["8", 120], ["x", 40]], [["x²", "8x", "x²"], ["8x", "64", "8x"], ["x²", "8x", "x²"]]),
           micros: ["litteral_identite_developper", "litteral_identite_choisir"],
         },
         {
           titre: "Les trois plateaux de go",
           enonce:
-            "Au jeu de go, on pose les pierres sur les intersections d'une grille carrée. Le grand plateau a $19$ lignes sur $19$ ; pour débuter, on joue sur $13$ lignes sur $13$, ou sur $9$ sur $9$.\na) Calculer de tête le nombre d'intersections du grand plateau, en écrivant $19 = 20 - 1$.\nb) Même question pour le plateau de $13$ sur $13$, en écrivant $13 = 10 + 3$.\nc) Combien d'intersections le grand plateau a-t-il de plus que celui de $13$ sur $13$ ? Vérifier avec le produit $(19 - 13)(19 + 13)$.\nd) Un joueur dit : « $19$, c'est à peu près le double de $9$, donc le grand plateau a à peu près deux fois plus d'intersections que le petit ». A-t-il raison ?",
+            "Au jeu de go, on pose les pierres sur les intersections d'une grille carrée. Le grand plateau a $19$ lignes sur $19$ ; pour débuter, on joue sur $13$ lignes sur $13$, ou sur $9$ sur $9$.\na) Calculer de tête le nombre d'intersections du grand plateau, en écrivant $19 = 20 - 1$.\nb) Calculer de tête le nombre d'intersections du plateau de $13$ sur $13$, en écrivant $13 = 10 + 3$.\nc) Combien d'intersections le grand plateau a-t-il de plus que celui de $13$ sur $13$ ?\nd) Vérifier ce résultat avec le produit $(19 - 13)(19 + 13)$.\ne) Un joueur dit : « $19$, c'est à peu près le double de $9$, donc le grand plateau a à peu près deux fois plus d'intersections que le petit ». A-t-il raison ?",
           reponses: [
             { question: "a)", attendu: "361" },
             { question: "b)", attendu: "169" },
             { question: "c)", attendu: "192" },
-            { question: "d)", attendu: ["non"] },
+            { question: "e)", attendu: ["non"] },
           ],
           correction:
-            "a) $19^2 = (20 - 1)(20 - 1) = 400 - 20 - 20 + 1 = 361$ intersections.\nb) $13^2 = (10 + 3)(10 + 3) = 100 + 30 + 30 + 9 = 169$ intersections.\nc) $361 - 169 = 192$. Et $(19 - 13)(19 + 13) = 6 \\times 32 = 192$ : on retrouve la même chose. Ce n'est pas un hasard : en faisant les quatre produits, $(19 - 13)(19 + 13) = 19^2 + 19 \\times 13 - 13 \\times 19 - 13^2 = 361 - 169$, et les deux produits du milieu s'annulent.\nd) Non. Le petit plateau a $9^2 = 81$ intersections, et $361 \\div 81$ vaut environ $4{,}5$ : le grand plateau en a plus de QUATRE fois plus. Quand le côté double, l'aire est multipliée par $4$, pas par $2$.\n⭐ Le dessin du a) : le carré de $20$ sur $20$, moins deux bandes de $20$, plus le petit carré de $1$ qu'on avait retiré deux fois.\n⛔ Le piège au a) : écrire $19^2 = 400 - 1 = 399$. On oublie les deux bandes de $20$, les deux produits du milieu.\nRéponse : le grand plateau a $361$ intersections, celui de $13$ sur $13$ en a $169$, soit $192$ de moins ; le grand plateau en a environ $4{,}5$ fois plus que le petit.",
+            "a) $19^2 = (20 - 1)(20 - 1) = 400 - 20 - 20 + 1 = 361$ intersections.\nb) $13^2 = (10 + 3)(10 + 3) = 100 + 30 + 30 + 9 = 169$ intersections.\nc) $361 - 169 = 192$.\nd) $(19 - 13)(19 + 13) = 6 \\times 32 = 192$ : on retrouve la même chose. Ce n'est pas un hasard : en faisant les quatre produits, $(19 - 13)(19 + 13) = 19^2 + 19 \\times 13 - 13 \\times 19 - 13^2 = 361 - 169$, et les deux produits du milieu s'annulent.\ne) Non. Le petit plateau a $9^2 = 81$ intersections, et $361 \\div 81$ vaut environ $4{,}5$ : le grand plateau en a plus de QUATRE fois plus. Quand le côté double, l'aire est multipliée par $4$, pas par $2$.\n⭐ Le dessin du a) : le carré de $20$ sur $20$, moins deux bandes de $20$, plus le petit carré de $1$ qu'on avait retiré deux fois.\n⛔ Le piège au a) : écrire $19^2 = 400 - 1 = 399$. On oublie les deux bandes de $20$, les deux produits du milieu.\nRéponse : a) le grand plateau a $361$ intersections ; b) celui de $13$ sur $13$ en a $169$ ; c) soit $192$ de moins ; d) $6 \\times 32 = 192$ ; e) non : le grand plateau en a environ $4{,}5$ fois plus que le petit.",
           schema: aires([["20", 150], ["−1", 34]], [["20", 150], ["−1", 34]], [["400", "−20"], ["−20", "1"]]),
           micros: ["litteral_identite_developper", "litteral_identite_choisir", "litteral_identite_defi"],
         },
         {
           titre: "La réserve naturelle qui s'agrandit",
           enonce:
-            "Une réserve naturelle a la forme d'un carré de $1$ km de côté. On l'agrandit : son côté augmente de $10$ % et passe à $1{,}1$ km.\na) Écrire $1{,}1^2$ sous la forme $(1 + 0{,}1)(1 + 0{,}1)$, et calculer l'aire de la nouvelle réserve.\nb) Un habitant dit : « le côté a augmenté de $10$ %, donc l'aire aussi ». A-t-il raison ? De quel pourcentage l'aire a-t-elle augmenté ?\nc) Quelques années plus tard, le côté augmente encore de $10$ % et passe à $1{,}21$ km. Calculer la nouvelle aire en écrivant $1{,}21 = 1{,}2 + 0{,}01$.",
+            "Une réserve naturelle a la forme d'un carré de $1$ km de côté. On l'agrandit : son côté augmente de $10$ % et passe à $1{,}1$ km.\na) Écrire $1{,}1^2$ sous la forme $(1 + 0{,}1)(1 + 0{,}1)$.\nb) Calculer l'aire de la nouvelle réserve.\nc) Un habitant dit : « le côté a augmenté de $10$ %, donc l'aire aussi ». A-t-il raison ?\nd) De quel pourcentage l'aire a-t-elle augmenté ?\ne) Quelques années plus tard, le côté augmente encore de $10$ % et passe à $1{,}21$ km. Calculer la nouvelle aire en écrivant $1{,}21 = 1{,}2 + 0{,}01$.",
           reponses: [
-            { question: "a)", attendu: "1,21" },
-            { question: "b)", attendu: ["non"] },
-            { question: "b) %", attendu: "21" },
-            { question: "c)", attendu: "1,4641" },
+            { question: "b)", attendu: "1,21" },
+            { question: "c)", attendu: ["non"] },
+            { question: "d)", attendu: "21" },
+            { question: "e)", attendu: "1,4641" },
           ],
           correction:
-            "a) $1{,}1^2 = (1 + 0{,}1)(1 + 0{,}1) = 1 + 0{,}1 + 0{,}1 + 0{,}01 = 1{,}21$ km².\nb) Non. L'aire passe de $1$ km² à $1{,}21$ km² : elle augmente de $0{,}21$ km², soit $21$ %, et non $10$ %.\nLe dessin le montre : les deux bandes de $0{,}1$ km² font $20$ %, et le petit carré du coin, $0{,}01$ km², ajoute encore $1$ %.\nc) $1{,}21^2 = (1{,}2 + 0{,}01)(1{,}2 + 0{,}01) = 1{,}44 + 0{,}012 + 0{,}012 + 0{,}0001 = 1{,}4641$ km².\n⛔ Le piège : croire qu'un côté qui augmente de $10$ % donne une aire qui augmente de $10$ %. Le côté compte DEUX fois dans l'aire : il y a deux bandes, $20$ %, plus le petit carré du coin.\nRéponse : la réserve passe à $1{,}21$ km², soit $21$ % d'aire en plus ; puis à $1{,}4641$ km².",
+            "a) $1{,}1^2 = (1 + 0{,}1)(1 + 0{,}1)$.\nb) $(1 + 0{,}1)(1 + 0{,}1) = 1 + 0{,}1 + 0{,}1 + 0{,}01 = 1{,}21$ km².\nc) Non. L'aire passe de $1$ km² à $1{,}21$ km².\nd) Elle augmente de $0{,}21$ km², soit $21$ %, et non $10$ %.\nLe dessin le montre : les deux bandes de $0{,}1$ km² font $20$ %, et le petit carré du coin, $0{,}01$ km², ajoute encore $1$ %.\ne) $1{,}21^2 = (1{,}2 + 0{,}01)(1{,}2 + 0{,}01) = 1{,}44 + 0{,}012 + 0{,}012 + 0{,}0001 = 1{,}4641$ km².\n⛔ Le piège : croire qu'un côté qui augmente de $10$ % donne une aire qui augmente de $10$ %. Le côté compte DEUX fois dans l'aire : il y a deux bandes, $20$ %, plus le petit carré du coin.\nRéponse : b) la réserve passe à $1{,}21$ km² ; c) non ; d) $21$ % d'aire en plus ; e) puis $1{,}4641$ km².",
           schema: aires([["1", 150], ["0,1", 40]], [["1", 150], ["0,1", 40]], [["1", "0,1"], ["0,1", "0,01"]]),
           micros: ["litteral_identite_developper", "litteral_identite_defi"],
         },
         {
           titre: "Le carreleur et la dalle manquante",
           enonce:
-            "Un carreleur pose des dalles carrées, toutes identiques. Pour une terrasse carrée, il lui faut $30$ rangées de $30$ dalles. Le client change d'avis : il veut un rectangle de $31$ dalles sur $29$.\na) Combien de dalles faut-il pour chaque terrasse ? Calculer $31 \\times 29$ de tête, en écrivant $(30 + 1)(30 - 1)$.\nb) On note $n$ le nombre de dalles du côté du carré. Le rectangle a $n + 1$ dalles sur $n - 1$. Prouver qu'il faut toujours exactement une dalle de moins que pour le carré.\nc) Un autre client veut un rectangle de $32$ dalles sur $28$ au lieu du carré de $30$ sur $30$. Combien de dalles de moins ?",
+            "Un carreleur pose des dalles carrées, toutes identiques. Pour une terrasse carrée, il lui faut $30$ rangées de $30$ dalles. Le client change d'avis : il veut un rectangle de $31$ dalles sur $29$.\na) Combien de dalles faut-il pour la terrasse carrée ?\nb) Calculer de tête $31 \\times 29$, le nombre de dalles du rectangle, en écrivant $(30 + 1)(30 - 1)$.\nc) On note $n$ le nombre de dalles du côté du carré. Le rectangle a $n + 1$ dalles sur $n - 1$. Prouver qu'il faut toujours exactement une dalle de moins que pour le carré.\nd) Un autre client veut un rectangle de $32$ dalles sur $28$ au lieu du carré de $30$ sur $30$. Combien de dalles de moins ?",
           reponses: [
-            { question: "a) carré", attendu: "900" },
-            { question: "a) rect", attendu: "899" },
-            { question: "c)", attendu: "4" },
+            { question: "a)", attendu: "900" },
+            { question: "b)", attendu: "899" },
+            { question: "d)", attendu: "4" },
           ],
           correction:
-            "a) Le carré : $30^2 = 900$ dalles. Le rectangle : $31 \\times 29 = (30 + 1)(30 - 1) = 900 - 30 + 30 - 1 = 899$ dalles.\nb) Je reconnais deux parenthèses qui ne diffèrent que par un signe, et je fais les quatre produits : $(n + 1)(n - 1) = n^2 - n + n - 1 = n^2 - 1$. Le rectangle a donc toujours une dalle de moins que le carré de $n^2$ dalles, quelle que soit sa taille.\n⭐ Le dessin : la colonne ajoutée à droite ($+n$) et la rangée retirée en bas ($-n$) se compensent, mais la dalle du coin, elle, est retirée : $-1$.\nc) $32 \\times 28 = (30 + 2)(30 - 2) = 900 - 60 + 60 - 4 = 896$ dalles, soit $4$ dalles de moins.\n⛔ Le piège : croire que « une rangée de plus, une rangée de moins » ne change rien. Il manque toujours le petit carré du coin.\nRéponse : $900$ dalles pour le carré et $899$ pour le rectangle ; toujours une de moins, car $(n + 1)(n - 1) = n^2 - 1$ ; $4$ dalles de moins pour $32$ sur $28$.",
+            "a) Le carré : $30^2 = 900$ dalles.\nb) Le rectangle : $31 \\times 29 = (30 + 1)(30 - 1) = 900 - 30 + 30 - 1 = 899$ dalles.\nc) Je reconnais deux parenthèses qui ne diffèrent que par un signe, et je fais les quatre produits : $(n + 1)(n - 1) = n^2 - n + n - 1 = n^2 - 1$. Le rectangle a donc toujours une dalle de moins que le carré de $n^2$ dalles, quelle que soit sa taille.\n⭐ Le dessin : la colonne ajoutée à droite ($+n$) et la rangée retirée en bas ($-n$) se compensent, mais la dalle du coin, elle, est retirée : $-1$.\nd) $32 \\times 28 = (30 + 2)(30 - 2) = 900 - 60 + 60 - 4 = 896$ dalles, soit $4$ dalles de moins.\n⛔ Le piège : croire que « une rangée de plus, une rangée de moins » ne change rien. Il manque toujours le petit carré du coin.\nRéponse : a) $900$ dalles pour le carré ; b) $899$ pour le rectangle ; c) toujours une de moins, car $(n + 1)(n - 1) = n^2 - 1$ ; d) $4$ dalles de moins pour $32$ sur $28$.",
           schema: aires([["n", 120], ["1", 32]], [["n", 120], ["−1", 32]], [["n²", "n"], ["−n", "−1"]]),
           micros: ["litteral_identite_reconnaitre", "litteral_identite_developper", "litteral_identite_defi"],
         },

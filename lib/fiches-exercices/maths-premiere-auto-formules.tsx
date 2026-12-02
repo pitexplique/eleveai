@@ -286,9 +286,9 @@ export const exercicesAutoFormulesPremiere: FicheExercicesData = {
         {
           titre: "Qui paie le plus de TVA ?",
           enonce:
-            "En France, la TVA est à $10$ % au restaurant et à $20$ % pour la plupart des achats. Avec un taux $t$ (en écriture décimale), $P_{TTC} = P_{HT} \\times (1 + t)$.\na) Vérifier que, pour $t = 0{,}2$, on retrouve $P_{TTC} = 1{,}2 \\times P_{HT}$.\nb) Isoler $P_{HT}$.\nc) Une addition au restaurant s'élève à $44$ € TTC. Calculer le prix HT, puis la TVA payée.\nd) Un pull coûte $36$ € TTC. Même question.\ne) Lequel des deux achats rapporte le plus de TVA à l'État ?",
+            "En France, la TVA est à $10$ % au restaurant et à $20$ % pour la plupart des achats. Avec un taux $t$ (en écriture décimale), $P_{TTC} = P_{HT} \\times (1 + t)$.\na) Vérifier que, pour $t = 0{,}2$, on retrouve $P_{TTC} = 1{,}2 \\times P_{HT}$.\nb) Isoler $P_{HT}$.\nc) Une addition au restaurant s'élève à $44$ € TTC. Calculer son prix HT.\nd) Calculer la TVA payée sur cette addition.\ne) Un pull coûte $36$ € TTC. Calculer son prix HT.\nf) Calculer la TVA payée sur ce pull.\ng) Lequel des deux achats rapporte le plus de TVA à l'État ?",
           correction:
-            "a) $1 + 0{,}2 = 1{,}2$ : on retrouve bien $P_{TTC} = 1{,}2 \\times P_{HT}$.\nb) $P_{HT}$ est multiplié par $(1 + t)$ : $P_{HT} = \\dfrac{P_{TTC}}{1 + t}$.\nc) $t = 0{,}1$ : $P_{HT} = \\dfrac{44}{1{,}1} = \\dfrac{440}{11} = 40$ €. La TVA vaut $44 - 40 = 4$ €.\nd) $t = 0{,}2$ : $P_{HT} = \\dfrac{36}{1{,}2} = \\dfrac{360}{12} = 30$ €. La TVA vaut $36 - 30 = 6$ €.\ne) Le pull, pourtant moins cher, rapporte plus de TVA : $6$ € contre $4$ €.\n⭐ Ce n'est pas le prix qui décide, c'est le prix ET le taux. Sur le diagramme, chaque prix HT est suivi de sa TVA.\n⚠️ $10$ % de $44$ € ferait $4{,}40$ € : faux, la TVA se calcule sur le HT.",
+            "a) $1 + 0{,}2 = 1{,}2$ : on retrouve bien $P_{TTC} = 1{,}2 \\times P_{HT}$.\nb) $P_{HT}$ est multiplié par $(1 + t)$ : $P_{HT} = \\dfrac{P_{TTC}}{1 + t}$.\nc) $t = 0{,}1$ : $P_{HT} = \\dfrac{44}{1{,}1} = \\dfrac{440}{11} = 40$ €.\nd) La TVA vaut $44 - 40 = 4$ €.\ne) $t = 0{,}2$ : $P_{HT} = \\dfrac{36}{1{,}2} = \\dfrac{360}{12} = 30$ €.\nf) La TVA vaut $36 - 30 = 6$ €.\ng) Le pull, pourtant moins cher, rapporte plus de TVA : $6$ € contre $4$ €.\n⭐ Ce n'est pas le prix qui décide, c'est le prix ET le taux. Sur le diagramme, chaque prix HT est suivi de sa TVA.\n⚠️ $10$ % de $44$ € ferait $4{,}40$ € : faux, la TVA se calcule sur le HT.",
           schema: diagramme("barres", [
             { label: "Resto", value: 40 },
             { label: "TVA", value: 4 },
@@ -297,36 +297,36 @@ export const exercicesAutoFormulesPremiere: FicheExercicesData = {
           ]),
           reponses: [
             { question: "b)", attendu: ["P_TTC/(1+t)", "PTTC/(1+t)", "P_TTC÷(1+t)", "PTTC÷(1+t)", "P_HT = P_TTC/(1+t)"], exact: true },
-            { question: "c) prix HT", attendu: "40 €" },
-            { question: "c) TVA", attendu: "4 €" },
-            { question: "d) prix HT", attendu: "30 €" },
-            { question: "d) TVA", attendu: "6 €" },
-            { question: "e)", attendu: ["le pull", "pull"] },
+            { question: "c)", attendu: "40 €" },
+            { question: "d)", attendu: "4 €" },
+            { question: "e)", attendu: "30 €" },
+            { question: "f)", attendu: "6 €" },
+            { question: "g)", attendu: ["le pull", "pull"] },
           ],
           micros: ["auto_alg_litteral", "auto_alg_isoler_variable", "auto_alg_application_formule"],
         },
         {
           titre: "La vitesse moyenne d'une livraison",
           enonce:
-            "Un camion livre un magasin à $120$ km de son entrepôt. À l'aller, chargé, il roule à $40$ km/h de moyenne ; au retour, à vide, à $60$ km/h.\na) Dans $v = \\dfrac{d}{t}$, isoler $t$.\nb) Calculer la durée de l'aller, puis celle du retour.\nc) Calculer la vitesse moyenne sur l'aller-retour.\nd) Pourquoi n'est-ce pas $50$ km/h, la moyenne de $40$ et $60$ ?",
+            "Un camion livre un magasin à $120$ km de son entrepôt. À l'aller, chargé, il roule à $40$ km/h de moyenne ; au retour, à vide, à $60$ km/h.\na) Dans $v = \\dfrac{d}{t}$, isoler $t$.\nb) Calculer la durée de l'aller.\nc) Calculer la durée du retour.\nd) Calculer la vitesse moyenne sur l'aller-retour.\ne) Pourquoi n'est-ce pas $50$ km/h, la moyenne de $40$ et $60$ ?",
           correction:
-            "a) On multiplie par $t$, puis on divise par $v$ : $t = \\dfrac{d}{v}$.\nb) Aller : $t = \\dfrac{120}{40} = 3$ h. Retour : $t = \\dfrac{120}{60} = 2$ h.\nc) Distance totale : $240$ km. Durée totale : $3 + 2 = 5$ h.\n$v = \\dfrac{240}{5} = 48$ km/h.\nd) Le camion passe PLUS DE TEMPS à $40$ km/h ($3$ h) qu'à $60$ km/h ($2$ h) : la vitesse lente pèse plus lourd.\n⚠️ Une vitesse moyenne ne se calcule jamais en faisant la moyenne des vitesses : on repart TOUJOURS de $\\dfrac{\\text{distance totale}}{\\text{durée totale}}$.",
+            "a) On multiplie par $t$, puis on divise par $v$ : $t = \\dfrac{d}{v}$.\nb) Aller : $t = \\dfrac{120}{40} = 3$ h.\nc) Retour : $t = \\dfrac{120}{60} = 2$ h.\nd) Distance totale : $240$ km. Durée totale : $3 + 2 = 5$ h.\n$v = \\dfrac{240}{5} = 48$ km/h.\ne) Le camion passe PLUS DE TEMPS à $40$ km/h ($3$ h) qu'à $60$ km/h ($2$ h) : la vitesse lente pèse plus lourd.\n⚠️ Une vitesse moyenne ne se calcule jamais en faisant la moyenne des vitesses : on repart TOUJOURS de $\\dfrac{\\text{distance totale}}{\\text{durée totale}}$.",
           schema: tableau(["trajet", "aller", "retour", "total"], ["durée (h)", 3, 2, 5]),
           reponses: [
             { question: "a)", attendu: "d/v" },
-            { question: "b) aller", attendu: "3 h" },
-            { question: "b) retour", attendu: "2 h" },
-            { question: "c)", attendu: "48 km/h" },
+            { question: "b)", attendu: "3 h" },
+            { question: "c)", attendu: "2 h" },
+            { question: "d)", attendu: "48 km/h" },
           ],
           micros: ["auto_alg_isoler_variable", "auto_alg_application_formule"],
         },
         {
           titre: "Le prix d'une course en taxi",
           enonce:
-            "Un taxi applique un tarif de modèle : $2$ € de prise en charge, puis $1$ € par kilomètre. Pour $d$ km, le prix est $P = 2 + d$ euros. La droite ci-dessous représente ce prix.\na) Combien coûte une course de $7$ km ?\nb) Isoler $d$ dans la formule.\nc) Avec $12$ €, combien de kilomètres peut-on parcourir ?\nd) Lire sur le graphique la distance parcourue pour $8$ €, puis la vérifier par le calcul.",
+            "Un taxi applique un tarif de modèle : $2$ € de prise en charge, puis $1$ € par kilomètre. Pour $d$ km, le prix est $P = 2 + d$ euros. La droite ci-dessous représente ce prix.\na) Combien coûte une course de $7$ km ?\nb) Isoler $d$ dans la formule.\nc) Avec $12$ €, combien de kilomètres peut-on parcourir ?\nd) Lire sur le graphique la distance parcourue pour $8$ €.\ne) Vérifier cette distance par le calcul.",
           figure: repere([-1, 11, -2, 13], [{ q: [0, 1, 2] }], [], undefined, true),
           correction:
-            "a) $P = 2 + 7 = 9$ €.\nb) On retire $2$ des deux côtés : $d = P - 2$.\nc) $d = 12 - 2 = 10$ km.\nd) Sur le graphique : on part de $8$ sur l'axe vertical, on va jusqu'à la droite, on descend. On lit $6$ km.\nPar le calcul : $d = 8 - 2 = 6$ km. ✔️\n⭐ Isoler $d$, c'est lire le graphique « à l'envers » : du prix vers la distance.\n⚠️ Le prix n'est PAS proportionnel à la distance : $10$ km coûtent $12$ €, pas le double de $5$ km ($7$ €).",
+            "a) $P = 2 + 7 = 9$ €.\nb) On retire $2$ des deux côtés : $d = P - 2$.\nc) $d = 12 - 2 = 10$ km.\nd) Sur le graphique : on part de $8$ sur l'axe vertical, on va jusqu'à la droite, on descend. On lit $6$ km.\ne) Par le calcul : $d = 8 - 2 = 6$ km. ✔️\n⭐ Isoler $d$, c'est lire le graphique « à l'envers » : du prix vers la distance.\n⚠️ Le prix n'est PAS proportionnel à la distance : $10$ km coûtent $12$ €, pas le double de $5$ km ($7$ €).",
           reponses: [
             { question: "a)", attendu: "9 €" },
             { question: "b)", attendu: ["P-2", "-2+P"], exact: true },

@@ -225,13 +225,13 @@ export const exercicesDistributivite4e: FicheExercicesData = {
           micros: ["litteral_distributivite_simple"],
         },
         {
-          enonce: "On veut développer $(x + 6)(x + 4)$.\na) Combien de produits faut-il effectuer ?\nb) Écrire ces produits, puis réduire.",
+          enonce: "On veut développer $(x + 6)(x + 4)$.\na) Combien de produits faut-il effectuer ?\nb) Écrire ces produits.\nc) Réduire l'expression obtenue.",
           reponses: [
             { question: "a)", attendu: "4" },
-            { question: "b)", attendu: ["x^2+10x+24"], exact: true },
+            { question: "c)", attendu: ["x^2+10x+24"], exact: true },
           ],
           correction:
-            "a) Chaque terme de la première parenthèse multiplie chaque terme de la seconde : $2$ termes fois $2$ termes, soit $2 \\times 2 = 4$ produits.\nb) Je les écris dans l'ordre, sans en sauter : $x \\times x = x^2$, $x \\times 4 = 4x$, $6 \\times x = 6x$ et $6 \\times 4 = 24$.\nPuis je regroupe les deux termes en $x$ : $(x + 6)(x + 4) = x^2 + 4x + 6x + 24 = x^2 + 10x + 24$.\n⭐ Le dessin : le rectangle de côtés $x + 6$ et $x + 4$ se découpe en quatre morceaux, un par produit. Son aire est la somme des quatre.\n⛔ Le piège : ne faire que deux produits, « le premier avec le premier, le dernier avec le dernier », et écrire $x^2 + 24$. Il manque les deux rectangles orange, $6x$ et $4x$.\nRéponse : $4$ produits ; $(x + 6)(x + 4) = x^2 + 10x + 24$.",
+            "a) Chaque terme de la première parenthèse multiplie chaque terme de la seconde : $2$ termes fois $2$ termes, soit $2 \\times 2 = 4$ produits.\nb) Je les écris dans l'ordre, sans en sauter : $x \\times x = x^2$, $x \\times 4 = 4x$, $6 \\times x = 6x$ et $6 \\times 4 = 24$.\nc) Je regroupe les deux termes en $x$ : $(x + 6)(x + 4) = x^2 + 4x + 6x + 24 = x^2 + 10x + 24$.\n⭐ Le dessin : le rectangle de côtés $x + 6$ et $x + 4$ se découpe en quatre morceaux, un par produit. Son aire est la somme des quatre.\n⛔ Le piège : ne faire que deux produits, « le premier avec le premier, le dernier avec le dernier », et écrire $x^2 + 24$. Il manque les deux rectangles orange, $6x$ et $4x$.\nRéponse : $4$ produits ; $(x + 6)(x + 4) = x^2 + 10x + 24$.",
           schema: aires([["x", 110], ["6", 60]], [["x", 110], ["4", 40]], [["x²", "6x"], ["4x", "24"]]),
           micros: ["litteral_distributivite_double"],
         },
@@ -312,13 +312,13 @@ export const exercicesDistributivite4e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "On donne $A = 3(2x + 5) - 4(x - 2)$.\na) Développer et réduire $A$.\nb) Calculer $A$ pour $x = 10$, de deux façons.",
+          enonce: "On donne $A = 3(2x + 5) - 4(x - 2)$.\na) Développer $A$.\nb) Réduire l'expression obtenue.\nc) Calculer $A$ pour $x = 10$, de deux façons.",
           reponses: [
-            { question: "a)", attendu: ["2x+23", "23+2x"], exact: true },
-            { question: "b)", attendu: "43" },
+            { question: "b)", attendu: ["2x+23", "23+2x"], exact: true },
+            { question: "c)", attendu: "43" },
           ],
           correction:
-            "a) Je développe chaque produit À PART, avec le signe qui le précède : le facteur du second produit est $-4$, pas $4$.\n$3(2x + 5) = 6x + 15$.\n$-4(x - 2) = -4 \\times x + (-4) \\times (-2) = -4x + 8$.\nJe rassemble et je réduis : $A = 6x + 15 - 4x + 8 = 2x + 23$.\nb) Avec la forme de départ : $3(2 \\times 10 + 5) - 4(10 - 2) = 75 - 32 = 43$. Avec la forme réduite : $2 \\times 10 + 23 = 43$. Les deux concordent.\n⭐ Les deux dessins : à gauche, trois fois $2x + 5$ ; à droite, le facteur $-4$ rend le premier morceau négatif et le second positif, car $(-4) \\times (-2) = 8$.\n⛔ Le piège : écrire $-4x - 8$. Moins par moins donne plus : c'est le terme qu'on perd le plus souvent.\nRéponse : $A = 2x + 23$ ; pour $x = 10$, $A = 43$.",
+            "a) Je développe chaque produit À PART, avec le signe qui le précède : le facteur du second produit est $-4$, pas $4$.\n$3(2x + 5) = 6x + 15$.\n$-4(x - 2) = -4 \\times x + (-4) \\times (-2) = -4x + 8$.\nb) Je rassemble et je réduis : $A = 6x + 15 - 4x + 8 = 2x + 23$.\nc) Avec la forme de départ : $3(2 \\times 10 + 5) - 4(10 - 2) = 75 - 32 = 43$. Avec la forme réduite : $2 \\times 10 + 23 = 43$. Les deux concordent.\n⭐ Les deux dessins : à gauche, trois fois $2x + 5$ ; à droite, le facteur $-4$ rend le premier morceau négatif et le second positif, car $(-4) \\times (-2) = 8$.\n⛔ Le piège : écrire $-4x - 8$. Moins par moins donne plus : c'est le terme qu'on perd le plus souvent.\nRéponse : $A = 2x + 23$ ; pour $x = 10$, $A = 43$.",
           schema: deux(aires([["2x", 120], ["5", 50]], [["3", 45]], [["6x", "15"]]), aires([["x", 90], ["−2", 50]], [["−4", 50]], [["−4x", "8"]])),
           micros: ["litteral_distributivite_simple", "litteral_distributivite_reduire"],
         },
@@ -401,14 +401,14 @@ export const exercicesDistributivite4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Pour la rentrée, les $24$ joueuses d'un club de handball commandent chacune un maillot à $x$ euros et un short à $12$ euros.\na) Écrire le prix total de la commande en fonction de $x$, sous la forme d'un produit.\nb) Développer cette expression. Que représente chacun des deux termes ?\nc) Le maillot coûte $18{,}50$ €. Calculer le prix total de deux façons.",
+            "Pour la rentrée, les $24$ joueuses d'un club de handball commandent chacune un maillot à $x$ euros et un short à $12$ euros.\na) Écrire le prix total de la commande en fonction de $x$, sous la forme d'un produit.\nb) Développer cette expression.\nc) Que représente chacun des deux termes de la forme développée ?\nd) Le maillot coûte $18{,}50$ €. Calculer le prix total de deux façons.",
           reponses: [
             { question: "a)", attendu: ["24(x+12)", "24(12+x)", "(x+12)×24", "(12+x)×24", "24×(x+12)", "24×(12+x)"], exact: true },
             { question: "b)", attendu: ["24x+288", "288+24x"], exact: true },
-            { question: "c)", attendu: "732" },
+            { question: "d)", attendu: "732" },
           ],
           correction:
-            "a) Une joueuse paie $x + 12$ euros. Pour $24$ joueuses : $24(x + 12)$.\nb) $24(x + 12) = 24x + 288$. Le terme $24x$ est le prix des $24$ maillots ; le terme $288$ est le prix des $24$ shorts, car $24 \\times 12 = 288$.\nc) Avec le produit : une tenue coûte $18{,}50 + 12 = 30{,}50$ €, et $24 \\times 30{,}50 = 732$ €.\nAvec la forme développée : $24 \\times 18{,}50 + 288 = 444 + 288 = 732$ €. Les deux calculs concordent.\n⭐ Le dessin : un rectangle de $24$ de haut, coupé en deux morceaux, les maillots à gauche et les shorts à droite.\n⛔ Le piège : écrire $24x + 12$. Ce serait $24$ maillots, mais UN seul short.\nRéponse : $24(x + 12) = 24x + 288$ ; la commande coûte $732$ €.",
+            "a) Une joueuse paie $x + 12$ euros. Pour $24$ joueuses : $24(x + 12)$.\nb) $24(x + 12) = 24x + 288$.\nc) Le terme $24x$ est le prix des $24$ maillots ; le terme $288$ est le prix des $24$ shorts, car $24 \\times 12 = 288$.\nd) Avec le produit : une tenue coûte $18{,}50 + 12 = 30{,}50$ €, et $24 \\times 30{,}50 = 732$ €.\nAvec la forme développée : $24 \\times 18{,}50 + 288 = 444 + 288 = 732$ €. Les deux calculs concordent.\n⭐ Le dessin : un rectangle de $24$ de haut, coupé en deux morceaux, les maillots à gauche et les shorts à droite.\n⛔ Le piège : écrire $24x + 12$. Ce serait $24$ maillots, mais UN seul short.\nRéponse : $24(x + 12) = 24x + 288$ ; la commande coûte $732$ €.",
           schema: aires([["x", 100], ["12", 70]], [["24", 60]], [["24x", "288"]]),
           micros: ["litteral_distributivite_simple"],
         },
@@ -429,42 +429,42 @@ export const exercicesDistributivite4e: FicheExercicesData = {
         {
           titre: "Le terrain qui s'agrandit",
           enonce:
-            "La pelouse d'un stade mesure $105$ m de long et $68$ m de large, les dimensions recommandées par la FIFA. Pour la protéger, on veut l'agrandir de $x$ mètres en longueur ET de $x$ mètres en largeur.\na) Écrire l'aire de la nouvelle pelouse sous la forme d'un produit.\nb) Développer et réduire cette aire.\nc) Un conseiller affirme : « avec $x = 2$, on gagne $2 \\times 105 + 2 \\times 68 = 346$ m² ». Calculer l'aire gagnée. A-t-il raison ?",
+            "La pelouse d'un stade mesure $105$ m de long et $68$ m de large, les dimensions recommandées par la FIFA. Pour la protéger, on veut l'agrandir de $x$ mètres en longueur ET de $x$ mètres en largeur.\na) Écrire l'aire de la nouvelle pelouse sous la forme d'un produit.\nb) Développer cette aire.\nc) Réduire l'expression obtenue.\nd) Un conseiller affirme : « avec $x = 2$, on gagne $2 \\times 105 + 2 \\times 68 = 346$ m² ». Calculer l'aire gagnée.\ne) Le conseiller a-t-il raison ?",
           reponses: [
             { question: "a)", attendu: ["(105+x)(68+x)", "(x+105)(x+68)", "(105+x)(x+68)", "(x+105)(68+x)", "(68+x)(105+x)", "(x+68)(x+105)", "(68+x)(x+105)", "(x+68)(105+x)"], exact: true },
-            { question: "b)", attendu: ["x^2+173x+7140"], exact: true },
-            { question: "c)", attendu: "350" },
+            { question: "c)", attendu: ["x^2+173x+7140"], exact: true },
+            { question: "d)", attendu: "350" },
           ],
           correction:
-            "a) La nouvelle pelouse mesure $105 + x$ sur $68 + x$ : son aire est $(105 + x)(68 + x)$ m².\nb) Quatre produits : $(105 + x)(68 + x) = 7\\,140 + 105x + 68x + x^2 = x^2 + 173x + 7\\,140$.\nc) Pour $x = 2$ : $2^2 + 173 \\times 2 + 7\\,140 = 4 + 346 + 7\\,140 = 7\\,490$ m². L'aire gagnée est $7\\,490 - 7\\,140 = 350$ m².\nJe contrôle avec les vraies dimensions : $107 \\times 70 = 7\\,490$.\nLe conseiller a presque raison, mais il oublie $4$ m² : le petit carré du coin, $x \\times x$ avec $x = 2$.\n⭐ Le dessin : l'ancienne pelouse ($7\\,140$ m²), deux bandes ($68x$ et $105x$) et, dans le coin, le petit carré $x^2$ qu'on oublie.\n⛔ Le piège : ne compter que les deux bandes. Quand on allonge DEUX côtés, le coin s'ajoute aussi : c'est le quatrième produit, $x \\times x$.\nRéponse : l'aire vaut $x^2 + 173x + 7\\,140$ m² ; pour $x = 2$, on gagne $350$ m², pas $346$.",
+            "a) La nouvelle pelouse mesure $105 + x$ sur $68 + x$ : son aire est $(105 + x)(68 + x)$ m².\nb) Quatre produits : $(105 + x)(68 + x) = 7\\,140 + 105x + 68x + x^2$.\nc) Je regroupe les termes en $x$ : $7\\,140 + 105x + 68x + x^2 = x^2 + 173x + 7\\,140$.\nd) Pour $x = 2$ : $2^2 + 173 \\times 2 + 7\\,140 = 4 + 346 + 7\\,140 = 7\\,490$ m². L'aire gagnée est $7\\,490 - 7\\,140 = 350$ m².\nJe contrôle avec les vraies dimensions : $107 \\times 70 = 7\\,490$.\ne) Le conseiller a presque raison, mais il oublie $4$ m² : le petit carré du coin, $x \\times x$ avec $x = 2$.\n⭐ Le dessin : l'ancienne pelouse ($7\\,140$ m²), deux bandes ($68x$ et $105x$) et, dans le coin, le petit carré $x^2$ qu'on oublie.\n⛔ Le piège : ne compter que les deux bandes. Quand on allonge DEUX côtés, le coin s'ajoute aussi : c'est le quatrième produit, $x \\times x$.\nRéponse : l'aire vaut $x^2 + 173x + 7\\,140$ m² ; pour $x = 2$, on gagne $350$ m², pas $346$.",
           schema: aires([["105", 150], ["x", 40]], [["68", 97], ["x", 40]], [["7 140", "68x"], ["105x", "x²"]]),
           micros: ["litteral_distributivite_double", "litteral_distributivite_reduire", "litteral_distributivite_defi"],
         },
         {
           titre: "Le thermomètre américain",
           enonce:
-            "Aux États-Unis, la température se donne en degrés Fahrenheit (°F). Pour convertir une température de $t$ degrés Celsius, on calcule $1{,}8 \\times t + 32$.\nUn jour d'été, il fait $x$ °C à $8$ h. À $15$ h, il fait $10$ °C de plus.\na) Écrire la température de $15$ h en °F, en fonction de $x$, puis la développer et la réduire.\nb) De combien de degrés Fahrenheit la température a-t-elle monté entre $8$ h et $15$ h ?\nc) Pour $x = 30$, calculer la température de $15$ h en °F, de deux façons.",
+            "Aux États-Unis, la température se donne en degrés Fahrenheit (°F). Pour convertir une température de $t$ degrés Celsius, on calcule $1{,}8 \\times t + 32$.\nUn jour d'été, il fait $x$ °C à $8$ h. À $15$ h, il fait $10$ °C de plus.\na) Écrire la température de $15$ h en °F, en fonction de $x$.\nb) Développer cette expression.\nc) Réduire l'expression obtenue.\nd) De combien de degrés Fahrenheit la température a-t-elle monté entre $8$ h et $15$ h ?\ne) Pour $x = 30$, calculer la température de $15$ h en °F, de deux façons.",
           reponses: [
-            { question: "a)", attendu: ["1,8x+50", "50+1,8x"], exact: true },
-            { question: "b)", attendu: "18" },
-            { question: "c)", attendu: "104" },
+            { question: "c)", attendu: ["1,8x+50", "50+1,8x"], exact: true },
+            { question: "d)", attendu: "18" },
+            { question: "e)", attendu: "104" },
           ],
           correction:
-            "a) À $15$ h, il fait $x + 10$ °C. Je remplace $t$ par $x + 10$, AVEC des parenthèses : $1{,}8(x + 10) + 32$.\nJe développe et je réduis : $1{,}8(x + 10) + 32 = 1{,}8x + 18 + 32 = 1{,}8x + 50$.\nb) À $8$ h, il fait $1{,}8x + 32$ °F. L'écart : $(1{,}8x + 50) - (1{,}8x + 32) = 18$. La température a monté de $18$ °F, quelle que soit celle du matin.\nc) Avec la forme de départ : $1{,}8 \\times (30 + 10) + 32 = 72 + 32 = 104$ °F. Avec la forme réduite : $1{,}8 \\times 30 + 50 = 54 + 50 = 104$ °F.\n⭐ Le tableau le montre sur trois journées : l'écart est toujours de $18$ °F. Un degré Celsius vaut $1{,}8$ degré Fahrenheit, donc $10$ degrés Celsius en valent $18$.\n⛔ Le piège : écrire $1{,}8x + 10 + 32$, sans parenthèses. Les $10$ degrés de plus sont aussi multipliés par $1{,}8$.\nRéponse : $1{,}8x + 50$ °F ; la température monte de $18$ °F ; $104$ °F pour $x = 30$.",
+            "a) À $15$ h, il fait $x + 10$ °C. Je remplace $t$ par $x + 10$, AVEC des parenthèses : $1{,}8(x + 10) + 32$.\nb) Je développe : $1{,}8(x + 10) + 32 = 1{,}8x + 18 + 32$.\nc) Je réduis : $1{,}8x + 18 + 32 = 1{,}8x + 50$.\nd) À $8$ h, il fait $1{,}8x + 32$ °F. L'écart : $(1{,}8x + 50) - (1{,}8x + 32) = 18$. La température a monté de $18$ °F, quelle que soit celle du matin.\ne) Avec la forme de départ : $1{,}8 \\times (30 + 10) + 32 = 72 + 32 = 104$ °F. Avec la forme réduite : $1{,}8 \\times 30 + 50 = 54 + 50 = 104$ °F.\n⭐ Le tableau le montre sur trois journées : l'écart est toujours de $18$ °F. Un degré Celsius vaut $1{,}8$ degré Fahrenheit, donc $10$ degrés Celsius en valent $18$.\n⛔ Le piège : écrire $1{,}8x + 10 + 32$, sans parenthèses. Les $10$ degrés de plus sont aussi multipliés par $1{,}8$.\nRéponse : $1{,}8x + 50$ °F ; la température monte de $18$ °F ; $104$ °F pour $x = 30$.",
           schema: trace(["x (°C)", "8 h (°F)", "15 h (°F)"], [[5, 41, 59], [20, 68, 86], [30, 86, 104]]),
           micros: ["litteral_distributivite_simple", "litteral_distributivite_reduire", "litteral_distributivite_defi"],
         },
         {
           titre: "La semaine d'entraînement",
           enonce:
-            "Pour préparer un semi-marathon ($21{,}1$ km), Inès court trois fois par semaine $x + 5$ kilomètres, puis fait une sortie longue de $2x$ kilomètres.\na) Écrire la distance totale de la semaine en fonction de $x$, puis la développer et la réduire.\nb) Sa copine Lina écrit la distance totale $5(x + 3)$. Développer l'expression de Lina : a-t-elle raison ?\nc) Quelle distance Inès court-elle dans la semaine où $x = 8$ ?",
+            "Pour préparer un semi-marathon ($21{,}1$ km), Inès court trois fois par semaine $x + 5$ kilomètres, puis fait une sortie longue de $2x$ kilomètres.\na) Écrire la distance totale de la semaine en fonction de $x$.\nb) Développer cette expression.\nc) Réduire l'expression obtenue.\nd) Sa copine Lina écrit la distance totale $5(x + 3)$. Développer l'expression de Lina : a-t-elle raison ?\ne) Quelle distance Inès court-elle dans la semaine où $x = 8$ ?",
           reponses: [
-            { question: "a)", attendu: ["5x+15", "15+5x"], exact: true },
-            { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c)", attendu: "55" },
+            { question: "c)", attendu: ["5x+15", "15+5x"], exact: true },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: "55" },
           ],
           correction:
-            "a) Les trois sorties font $3(x + 5)$ km, la sortie longue $2x$ km. Total : $3(x + 5) + 2x = 3x + 15 + 2x = 5x + 15$.\nb) Je développe l'expression de Lina : $5(x + 3) = 5x + 15$. C'est la même expression que la mienne : Lina a raison. Elle a écrit un produit (la forme factorisée), j'ai écrit une somme (la forme développée).\nc) Pour $x = 8$ : $5 \\times 8 + 15 = 55$ km. Je contrôle sortie par sortie : trois fois $13$ km, plus $16$ km, soit $3 \\times 13 + 16 = 39 + 16 = 55$ km.\n⭐ Le dessin : les trois sorties forment un rectangle de $3$ sur $x + 5$ ; le tableau donne le total de quatre semaines.\n⛔ Le piège : écrire $3x + 5 + 2x$. Chacune des trois sorties fait $5$ km de plus que $x$ : les $5$ km comptent trois fois.\nRéponse : $5x + 15$ km ; Lina a raison, car $5(x + 3) = 5x + 15$ ; $55$ km pour $x = 8$.",
+            "a) Les trois sorties font $3(x + 5)$ km, la sortie longue $2x$ km. Total : $3(x + 5) + 2x$.\nb) Je développe : $3(x + 5) + 2x = 3x + 15 + 2x$.\nc) Je réduis : $3x + 15 + 2x = 5x + 15$.\nd) Je développe l'expression de Lina : $5(x + 3) = 5x + 15$. C'est la même expression que la mienne : Lina a raison. Elle a écrit un produit (la forme factorisée), j'ai écrit une somme (la forme développée).\ne) Pour $x = 8$ : $5 \\times 8 + 15 = 55$ km. Je contrôle sortie par sortie : trois fois $13$ km, plus $16$ km, soit $3 \\times 13 + 16 = 39 + 16 = 55$ km.\n⭐ Le dessin : les trois sorties forment un rectangle de $3$ sur $x + 5$ ; le tableau donne le total de quatre semaines.\n⛔ Le piège : écrire $3x + 5 + 2x$. Chacune des trois sorties fait $5$ km de plus que $x$ : les $5$ km comptent trois fois.\nRéponse : $5x + 15$ km ; Lina a raison, car $5(x + 3) = 5x + 15$ ; $55$ km pour $x = 8$.",
           schema: deux(aires([["x", 100], ["5", 60]], [["3", 45]], [["3x", "15"]]), tableau(["x", "5", "6", "7", "8"], ["Total (km)", 40, 45, 50, 55])),
           micros: ["litteral_distributivite_simple", "litteral_distributivite_reduire", "litteral_distributivite_reconnaitre", "litteral_distributivite_defi"],
         },

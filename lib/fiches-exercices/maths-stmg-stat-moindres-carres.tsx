@@ -84,13 +84,15 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une podcasteuse compare le nombre d'épisodes publiés dans le mois et les écoutes, en centaines. Elle teste la droite $d$ : $y = 5x + 8$.\nÉpisodes : 1, 2, 3. Écoutes : 14, 17, 24.\na) Calcule la valeur donnée par $d$ pour chaque nombre d'épisodes.\nb) Calcule chaque écart, puis chaque carré.\nc) Calcule la somme des carrés des écarts.",
+            "Une podcasteuse compare le nombre d'épisodes publiés dans le mois et les écoutes, en centaines. Elle teste la droite $d$ : $y = 5x + 8$.\nÉpisodes : 1, 2, 3. Écoutes : 14, 17, 24.\na) Calcule la valeur donnée par $d$ pour chaque nombre d'épisodes.\nb) Calcule chaque écart.\nc) Calcule le carré de chaque écart.\nd) Calcule la somme des carrés des écarts.",
           reponses: [
             { question: "a)", attendu: "13 ; 18 ; 23", ordre: true },
-            { question: "c)", attendu: "3" },
+            { question: "b)", attendu: "1 ; -1 ; 1", ordre: true },
+            { question: "c)", attendu: "1 ; 1 ; 1", ordre: true },
+            { question: "d)", attendu: "3" },
           ],
           correction:
-            "a) $5 \\times 1 + 8 = 13$ ; $5 \\times 2 + 8 = 18$ ; $5 \\times 3 + 8 = 23$.\nb) Écarts : $14 - 13 = 1$ ; $17 - 18 = -1$ ; $24 - 23 = 1$. Carrés : $1^2 = 1$ ; $(-1)^2 = 1$ ; $1^2 = 1$.\nc) $1 + 1 + 1 = 3$.\n⛔ Le piège au b) : écrire $(-1)^2 = -1$. Le carré d'un nombre négatif est positif.\nRéponse : la somme des carrés des écarts vaut 3.",
+            "a) $5 \\times 1 + 8 = 13$ ; $5 \\times 2 + 8 = 18$ ; $5 \\times 3 + 8 = 23$.\nb) Écarts : $14 - 13 = 1$ ; $17 - 18 = -1$ ; $24 - 23 = 1$.\nc) Carrés : $1^2 = 1$ ; $(-1)^2 = 1$ ; $1^2 = 1$.\nd) $1 + 1 + 1 = 3$.\n⛔ Le piège au c) : écrire $(-1)^2 = -1$. Le carré d'un nombre négatif est positif.\nRéponse : a) 13 ; 18 ; 23 ; b) 1 ; $-1$ ; 1 ; c) 1 ; 1 ; 1 ; d) la somme des carrés des écarts vaut 3.",
           schema: ecranSeulement(
             nuage([0, 4, 1, 10, 26, 2], [
               { x: 1, y: 14 },
@@ -167,7 +169,7 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une chargée de communication d'un musée compare le budget de communication d'une exposition, en milliers d'euros, et le nombre de visiteurs, en milliers. Sa calculatrice donne la droite des moindres carrés $y = 2{,}11x + 7{,}08$ (coefficients arrondis au centième).\na) Avec cette droite, estime le nombre de visiteurs pour un budget de 7 000 €.\nb) Que représente le nombre $2{,}11$ ?\nc) Le point moyen est $G(5{,}5 ; 18{,}67)$. Calcule l'ordonnée du point de la droite d'abscisse $5{,}5$. Pourquoi ne tombe-t-on pas exactement sur $18{,}67$ ?",
+            "Une chargée de communication d'un musée compare le budget de communication d'une exposition, en milliers d'euros, et le nombre de visiteurs, en milliers. Sa calculatrice donne la droite des moindres carrés $y = 2{,}11x + 7{,}08$ (coefficients arrondis au centième).\na) Avec cette droite, estime le nombre de visiteurs pour un budget de 7 000 €.\nb) Que représente le nombre $2{,}11$ ?\nc) Le point moyen est $G(5{,}5 ; 18{,}67)$. Calcule l'ordonnée du point de la droite d'abscisse $5{,}5$.\nd) Pourquoi ne tombe-t-on pas exactement sur $18{,}67$ ?",
           figure: grille(["budget (k€)", "visiteurs (milliers)"], [
             [2, 11],
             [3, 14],
@@ -182,18 +184,20 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
             { question: "c)", attendu: "18,685", tolerance: 0.01 },
           ],
           correction:
-            "a) 7 000 €, c'est $x = 7$ : $y = 2{,}11 \\times 7 + 7{,}08 = 14{,}77 + 7{,}08 = 21{,}85$ milliers, soit environ 21 850 visiteurs.\nb) Chaque millier d'euros de plus apporte environ 2 110 visiteurs de plus.\nc) $2{,}11 \\times 5{,}5 + 7{,}08 = 11{,}605 + 7{,}08 = 18{,}685$, soit environ $18{,}69$. La droite passe par $G$, mais ses coefficients sont ARRONDIS au centième : le calcul tombe tout près, pas pile.\n⛔ Le piège au a) : remplacer $x$ par 7 000. Le budget est compté en milliers d'euros.\nRéponse : a) environ 21 850 visiteurs ; b) 2 110 visiteurs par millier d'euros ; c) $18{,}685$, à cause des arrondis.",
+            "a) 7 000 €, c'est $x = 7$ : $y = 2{,}11 \\times 7 + 7{,}08 = 14{,}77 + 7{,}08 = 21{,}85$ milliers, soit environ 21 850 visiteurs.\nb) Chaque millier d'euros de plus apporte environ 2 110 visiteurs de plus.\nc) $2{,}11 \\times 5{,}5 + 7{,}08 = 11{,}605 + 7{,}08 = 18{,}685$, soit environ $18{,}69$.\nd) La droite passe par $G$, mais ses coefficients sont ARRONDIS au centième : le calcul tombe tout près, pas pile.\n⛔ Le piège au a) : remplacer $x$ par 7 000. Le budget est compté en milliers d'euros.\nRéponse : a) environ 21 850 visiteurs ; b) 2 110 visiteurs par millier d'euros ; c) $18{,}685$ ; d) à cause des arrondis des coefficients.",
           micros: ["statT_mc_principe"],
         },
         {
           enonce:
-            "Un stagiaire en contrôle de gestion veut comparer deux droites en ADDITIONNANT les écarts, sans les élever au carré. Pour le nuage $(1 ; 13)$, $(2 ; 15)$, $(3 ; 15)$, $(4 ; 18)$, il teste $d_1$ : $y = 0{,}5x + 14$ et $d_2$ : $y = 2x + 10$.\na) Calcule les écarts de chaque droite, puis leur somme.\nb) Calcule la somme des carrés des écarts de chaque droite.\nc) Quelle droite le stagiaire choisirait-il ? Laquelle est la meilleure au sens des moindres carrés ?",
+            "Un stagiaire en contrôle de gestion veut comparer deux droites en ADDITIONNANT les écarts, sans les élever au carré. Pour le nuage $(1 ; 13)$, $(2 ; 15)$, $(3 ; 15)$, $(4 ; 18)$, il teste $d_1$ : $y = 0{,}5x + 14$ et $d_2$ : $y = 2x + 10$.\na) Calcule les écarts de chaque droite.\nb) Calcule la somme des écarts de chaque droite.\nc) Calcule la somme des carrés des écarts de chaque droite.\nd) Quelle droite le stagiaire choisirait-il ?\ne) Quelle droite est la meilleure au sens des moindres carrés ?",
           reponses: [
-            { question: "a)", attendu: "0 ; 1", ordre: true },
-            { question: "b)", attendu: "6,5 ; 3", ordre: true },
+            { question: "b)", attendu: "0 ; 1", ordre: true },
+            { question: "c)", attendu: "6,5 ; 3", ordre: true },
+            { question: "d)", attendu: ["d1", "d_1", "(d1)"] },
+            { question: "e)", attendu: ["d2", "d_2", "(d2)"] },
           ],
           correction:
-            "a) $d_1$ donne $14{,}5$ ; $15$ ; $15{,}5$ ; $16$. Écarts : $-1{,}5$ ; $0$ ; $-0{,}5$ ; $2$. Somme : $0$.\n$d_2$ donne $12$ ; $14$ ; $16$ ; $18$. Écarts : $1$ ; $1$ ; $-1$ ; $0$. Somme : $1$.\nb) $d_1$ : $2{,}25 + 0 + 0{,}25 + 4 = 6{,}5$. $d_2$ : $1 + 1 + 1 + 0 = 3$.\nc) Le stagiaire choisirait $d_1$, dont les écarts se compensent jusqu'à 0. Mais $d_1$ est presque plate et s'écarte des deux bouts du nuage : au sens des moindres carrés, $d_2$ est bien meilleure, $3 < 6{,}5$.\n⛔ Le piège : croire qu'une somme d'écarts nulle veut dire une droite parfaite. Les écarts positifs et négatifs se sont annulés.\nRéponse : a) 0 et 1 ; b) 6,5 et 3 ; c) le stagiaire prendrait $d_1$, la meilleure est $d_2$.",
+            "a) $d_1$ donne $14{,}5$ ; $15$ ; $15{,}5$ ; $16$. Écarts : $-1{,}5$ ; $0$ ; $-0{,}5$ ; $2$.\n$d_2$ donne $12$ ; $14$ ; $16$ ; $18$. Écarts : $1$ ; $1$ ; $-1$ ; $0$.\nb) Somme pour $d_1$ : $0$. Somme pour $d_2$ : $1$.\nc) $d_1$ : $2{,}25 + 0 + 0{,}25 + 4 = 6{,}5$. $d_2$ : $1 + 1 + 1 + 0 = 3$.\nd) Le stagiaire choisirait $d_1$, dont les écarts se compensent jusqu'à 0.\ne) Mais $d_1$ est presque plate et s'écarte des deux bouts du nuage : au sens des moindres carrés, $d_2$ est bien meilleure, $3 < 6{,}5$.\n⛔ Le piège : croire qu'une somme d'écarts nulle veut dire une droite parfaite. Les écarts positifs et négatifs se sont annulés.\nRéponse : b) 0 et 1 ; c) 6,5 et 3 ; d) $d_1$ ; e) $d_2$.",
           schema: ecranSeulement(
             nuage([0, 5, 1, 10, 20, 2], [
               { x: 1, y: 13 },
@@ -239,7 +243,7 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un responsable e-commerce compare les visites du site, en milliers par jour, et les commandes, en dizaines. Il hésite entre $d_1$ (verte) : $y = 2x + 1$ et $d_2$ (bleue) : $y = 1{,}8x + 1{,}2$.\nVisites : 1, 2, 3, 4, 5. Commandes : 3, 5, 6, 9, 10.\na) Dresse le tableau des écarts de $d_1$ et calcule la somme de leurs carrés.\nb) Même travail pour $d_2$.\nc) Quelle droite est la meilleure au sens des moindres carrés ?\nd) La calculatrice donne $y = 1{,}8x + 1{,}2$. Était-ce prévisible ?",
+            "Un responsable e-commerce compare les visites du site, en milliers par jour, et les commandes, en dizaines. Il hésite entre $d_1$ (verte) : $y = 2x + 1$ et $d_2$ (bleue) : $y = 1{,}8x + 1{,}2$.\nVisites : 1, 2, 3, 4, 5. Commandes : 3, 5, 6, 9, 10.\na) Dresse le tableau des écarts de $d_1$.\nb) Calcule la somme des carrés des écarts de $d_1$.\nc) Dresse le tableau des écarts de $d_2$.\nd) Calcule la somme des carrés des écarts de $d_2$.\ne) Quelle droite est la meilleure au sens des moindres carrés ?\nf) La calculatrice donne $y = 1{,}8x + 1{,}2$. Était-ce prévisible ?",
           figure: nuage([0, 6, 1, 0, 12, 2], [
             { x: 1, y: 3 },
             { x: 2, y: 5 },
@@ -248,13 +252,13 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
             { x: 5, y: 10 },
           ], { noms: ["visites (milliers)", "commandes (dizaines)"], droites: [[1.8, 1.2], [2, 1]] }),
           reponses: [
-            { question: "a)", attendu: "2" },
-            { question: "b)", attendu: "0,8" },
-            { question: "c)", attendu: ["d2", "d_2", "(d2)"] },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: "2" },
+            { question: "d)", attendu: "0,8" },
+            { question: "e)", attendu: ["d2", "d_2", "(d2)"] },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $d_1$ donne 3, 5, 7, 9, 11. Écarts : $0$ ; $0$ ; $-1$ ; $0$ ; $-1$. Carrés : 0, 0, 1, 0, 1. Somme : 2.\nb) $d_2$ donne $3$ ; $4{,}8$ ; $6{,}6$ ; $8{,}4$ ; $10{,}2$. Écarts : $0$ ; $0{,}2$ ; $-0{,}6$ ; $0{,}6$ ; $-0{,}2$. Carrés : $0$ ; $0{,}04$ ; $0{,}36$ ; $0{,}36$ ; $0{,}04$. Somme : $0{,}8$.\nc) $0{,}8 < 2$ : $d_2$ est la meilleure.\nd) Oui : $d_2$ est la droite des moindres carrés, celle de la calculatrice. Aucune droite ne peut avoir une somme plus petite que $0{,}8$.\n⛔ Le piège : préférer $d_1$ parce que trois points tombent pile dessus. Ce qui compte, c'est la somme de TOUS les carrés.\nRéponse : a) 2 ; b) $0{,}8$ ; c) $d_2$ ; d) oui.",
+            "a) $d_1$ donne 3, 5, 7, 9, 11. Écarts : $0$ ; $0$ ; $-1$ ; $0$ ; $-1$.\nb) Carrés : 0, 0, 1, 0, 1. Somme : 2.\nc) $d_2$ donne $3$ ; $4{,}8$ ; $6{,}6$ ; $8{,}4$ ; $10{,}2$. Écarts : $0$ ; $0{,}2$ ; $-0{,}6$ ; $0{,}6$ ; $-0{,}2$.\nd) Carrés : $0$ ; $0{,}04$ ; $0{,}36$ ; $0{,}36$ ; $0{,}04$. Somme : $0{,}8$.\ne) $0{,}8 < 2$ : $d_2$ est la meilleure.\nf) Oui : $d_2$ est la droite des moindres carrés, celle de la calculatrice. Aucune droite ne peut avoir une somme plus petite que $0{,}8$.\n⛔ Le piège : préférer $d_1$ parce que trois points tombent pile dessus. Ce qui compte, c'est la somme de TOUS les carrés.\nRéponse : b) 2 ; d) $0{,}8$ ; e) $d_2$ ; f) oui.",
           micros: ["statT_mc_principe", "statT_mc_calculer", "statT_mc_comparer"],
         },
         {
@@ -326,7 +330,7 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un responsable RSE (responsabilité sociale des entreprises) compare, pour cinq commerciaux, les kilomètres parcourus en voiture dans l'année, en milliers, et les émissions de CO₂, en tonnes. La calculatrice donne la droite des moindres carrés $y = 0{,}192x + 0{,}22$.\na) Calcule le point moyen $G$ et vérifie qu'il est sur la droite.\nb) Dresse le tableau des écarts et calcule la somme de leurs carrés.\nc) Que représente le coefficient $0{,}192$, en grammes par kilomètre ?",
+            "Un responsable RSE (responsabilité sociale des entreprises) compare, pour cinq commerciaux, les kilomètres parcourus en voiture dans l'année, en milliers, et les émissions de CO₂, en tonnes. La calculatrice donne la droite des moindres carrés $y = 0{,}192x + 0{,}22$.\na) Calcule le point moyen $G$.\nb) Vérifie que $G$ est sur la droite.\nc) Dresse le tableau des écarts.\nd) Calcule la somme des carrés des écarts.\ne) Que représente le coefficient $0{,}192$, en grammes par kilomètre ?",
           figure: grille(["km (milliers)", "CO₂ (t)"], [
             [10, 2.1],
             [15, 3.2],
@@ -336,11 +340,11 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "(20 ; 4,06)", ordre: true },
-            { question: "b)", attendu: "0,076" },
-            { question: "c)", attendu: "192" },
+            { question: "d)", attendu: "0,076" },
+            { question: "e)", attendu: "192" },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{10 + 15 + 20 + 25 + 30}{5} = 20$ et $\\bar{y} = \\dfrac{2{,}1 + 3{,}2 + 3{,}9 + 5{,}2 + 5{,}9}{5} = \\dfrac{20{,}3}{5} = 4{,}06$. Donc $G(20 ; 4{,}06)$.\n$0{,}192 \\times 20 + 0{,}22 = 3{,}84 + 0{,}22 = 4{,}06$ : $G$ est sur la droite.\nb) La droite donne $2{,}14$ ; $3{,}1$ ; $4{,}06$ ; $5{,}02$ ; $5{,}98$. Écarts : $-0{,}04$ ; $0{,}1$ ; $-0{,}16$ ; $0{,}18$ ; $-0{,}08$. Carrés : $0{,}0016$ ; $0{,}01$ ; $0{,}0256$ ; $0{,}0324$ ; $0{,}0064$. Somme : $0{,}076$.\nc) 1 000 km de plus, c'est $0{,}192$ tonne de plus, soit 192 kg pour 1 000 km : 192 grammes par kilomètre.\n⛔ Le piège au b) : arrondir les carrés au centième, et écrire $0{,}04^2 = 0$. On garde tous les chiffres jusqu'à la somme.\nRéponse : a) $G(20 ; 4{,}06)$ ; b) $0{,}076$ ; c) 192 g/km.",
+            "a) $\\bar{x} = \\dfrac{10 + 15 + 20 + 25 + 30}{5} = 20$ et $\\bar{y} = \\dfrac{2{,}1 + 3{,}2 + 3{,}9 + 5{,}2 + 5{,}9}{5} = \\dfrac{20{,}3}{5} = 4{,}06$. Donc $G(20 ; 4{,}06)$.\nb) $0{,}192 \\times 20 + 0{,}22 = 3{,}84 + 0{,}22 = 4{,}06$ : $G$ est sur la droite.\nc) La droite donne $2{,}14$ ; $3{,}1$ ; $4{,}06$ ; $5{,}02$ ; $5{,}98$. Écarts : $-0{,}04$ ; $0{,}1$ ; $-0{,}16$ ; $0{,}18$ ; $-0{,}08$.\nd) Carrés : $0{,}0016$ ; $0{,}01$ ; $0{,}0256$ ; $0{,}0324$ ; $0{,}0064$. Somme : $0{,}076$.\ne) 1 000 km de plus, c'est $0{,}192$ tonne de plus, soit 192 kg pour 1 000 km : 192 grammes par kilomètre.\n⛔ Le piège au d) : arrondir les carrés au centième, et écrire $0{,}04^2 = 0$. On garde tous les chiffres jusqu'à la somme.\nRéponse : a) $G(20 ; 4{,}06)$ ; b) oui ; c) le tableau des écarts ; d) $0{,}076$ ; e) 192 g/km.",
           micros: ["statT_mc_principe", "statT_mc_calculer"],
         },
         {
@@ -366,14 +370,14 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une professeure d'EPS compare, pour cinq élèves, les heures d'entraînement par semaine et le temps au 1 000 m, en secondes.\nHeures : 0, 1, 2, 3, 4. Temps : 300, 290, 276, 268, 256.\nLa calculatrice donne la droite des moindres carrés $y = -11x + 300$.\na) Calcule la somme des carrés des écarts de cette droite.\nb) Calcule le temps moyen $\\bar{y}$, puis la somme des carrés des écarts de la droite horizontale $y = \\bar{y}$, qui ignore l'entraînement.\nc) Compare. Que conclure ?",
+            "Une professeure d'EPS compare, pour cinq élèves, les heures d'entraînement par semaine et le temps au 1 000 m, en secondes.\nHeures : 0, 1, 2, 3, 4. Temps : 300, 290, 276, 268, 256.\nLa calculatrice donne la droite des moindres carrés $y = -11x + 300$.\na) Calcule la somme des carrés des écarts de cette droite.\nb) Calcule le temps moyen $\\bar{y}$.\nc) Calcule la somme des carrés des écarts de la droite horizontale $y = \\bar{y}$, qui ignore l'entraînement.\nd) Compare les sommes du a) et du c).\ne) Que peut-on conclure sur le lien entre l'entraînement et le temps ?",
           reponses: [
             { question: "a)", attendu: "6" },
-            { question: "b) moyenne", attendu: "278" },
-            { question: "b) somme", attendu: "1 216" },
+            { question: "b)", attendu: "278" },
+            { question: "c)", attendu: "1 216" },
           ],
           correction:
-            "a) La droite donne 300, 289, 278, 267, 256. Écarts : $0$ ; $1$ ; $-2$ ; $1$ ; $0$. Carrés : 0, 1, 4, 1, 0. Somme : 6.\nb) $\\bar{y} = \\dfrac{300 + 290 + 276 + 268 + 256}{5} = \\dfrac{1390}{5} = 278$.\nÉcarts à $y = 278$ : $22$ ; $12$ ; $-2$ ; $-10$ ; $-22$. Carrés : 484, 144, 4, 100, 484. Somme : 1 216.\nc) $6$ contre $1\\,216$ : la droite qui tient compte de l'entraînement colle bien mieux. Le temps baisse d'environ 11 secondes par heure d'entraînement hebdomadaire.\n⛔ Le piège au a) : oublier le signe et calculer $11 \\times 1 + 300 = 311$. La droite descend.\nRéponse : a) 6 ; b) 1 216 ; c) l'entraînement explique bien les temps.",
+            "a) La droite donne 300, 289, 278, 267, 256. Écarts : $0$ ; $1$ ; $-2$ ; $1$ ; $0$. Carrés : 0, 1, 4, 1, 0. Somme : 6.\nb) $\\bar{y} = \\dfrac{300 + 290 + 276 + 268 + 256}{5} = \\dfrac{1390}{5} = 278$.\nc) Écarts à $y = 278$ : $22$ ; $12$ ; $-2$ ; $-10$ ; $-22$. Carrés : 484, 144, 4, 100, 484. Somme : 1 216.\nd) $6$ contre $1\\,216$ : la droite qui tient compte de l'entraînement colle bien mieux.\ne) Le temps baisse d'environ 11 secondes par heure d'entraînement hebdomadaire.\n⛔ Le piège au a) : oublier le signe et calculer $11 \\times 1 + 300 = 311$. La droite descend.\nRéponse : a) 6 ; b) 278 ; c) 1 216 ; d) la droite colle bien mieux ; e) l'entraînement explique bien les temps.",
           schema: ecranSeulement(
             nuage([0, 5, 1, 250, 310, 10], [
               { x: 0, y: 300 },
@@ -421,7 +425,7 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
         {
           titre: "Les abonnés de Spotify",
           enonce:
-            "Un analyste de l'industrie musicale étudie le nombre d'abonnés payants de Spotify en fin d'année (source : rapports de Spotify). On note $x$ le rang de l'année (2017 a le rang 1) et $y$ le nombre d'abonnés, en millions. La calculatrice donne la droite des moindres carrés $y = 27{,}52x + 42{,}39$ (coefficients arrondis au centième).\na) Calcule les coordonnées du point moyen $G$.\nb) Vérifie que la droite passe tout près de $G$.\nc) Que représente le nombre $27{,}52$ ?\nd) Calcule l'écart entre le nombre d'abonnés observé en 2020 et celui de la droite.\ne) Un collègue propose la droite qui passe par les points de 2017 et de 2024. Trouve son équation (coefficients au centième). Le tableur donne pour elle une somme des carrés des écarts d'environ 22,9, contre 18,0 pour celle de la calculatrice. Conclus.",
+            "Un analyste de l'industrie musicale étudie le nombre d'abonnés payants de Spotify en fin d'année (source : rapports de Spotify). On note $x$ le rang de l'année (2017 a le rang 1) et $y$ le nombre d'abonnés, en millions. La calculatrice donne la droite des moindres carrés $y = 27{,}52x + 42{,}39$ (coefficients arrondis au centième).\na) Calcule les coordonnées du point moyen $G$.\nb) Vérifie que la droite passe tout près de $G$.\nc) Que représente le nombre $27{,}52$ ?\nd) Calcule l'écart entre le nombre d'abonnés observé en 2020 et celui de la droite.\ne) Un collègue propose la droite qui passe par les points de 2017 et de 2024. Trouve son équation (coefficients au centième).\nf) Le tableur donne pour la droite du collègue une somme des carrés des écarts d'environ 22,9, contre 18,0 pour celle de la calculatrice. Laquelle des deux droites colle le mieux au nuage ?",
           figure: grille(["année", "abonnés (millions)"], [
             [2017, 71],
             [2018, 96],
@@ -437,9 +441,10 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
             { question: "c)", attendu: "27,5", tolerance: 0.05 },
             { question: "d)", attendu: "2,53", tolerance: 0.01 },
             { question: "e)", attendu: "y = 27,43x + 43,57", tolerance: 0.05 },
+            { question: "f)", attendu: ["celle de la calculatrice", "la calculatrice", "calculatrice"] },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{1 + 2 + 3 + 4 + 5 + 6 + 7 + 8}{8} = 4{,}5$ et $\\bar{y} = (71 + 96 + 124 + 155 + 180 + 205 + 236 + 263) \\div 8 = \\dfrac{1330}{8} = 166{,}25$. Donc $G(4{,}5 ; 166{,}25)$.\nb) $27{,}52 \\times 4{,}5 + 42{,}39 = 123{,}84 + 42{,}39 = 166{,}23$, à $0{,}02$ de $\\bar{y}$ : l'écart vient de l'arrondi des coefficients.\nc) Chaque année, environ 27,5 millions d'abonnés de plus.\nd) En 2020, $x = 4$ : $27{,}52 \\times 4 + 42{,}39 = 152{,}47$. Écart : $155 - 152{,}47 = 2{,}53$ millions.\ne) $a = \\dfrac{263 - 71}{8 - 1} = \\dfrac{192}{7} \\approx 27{,}43$ et $b = 71 - \\dfrac{192}{7} \\approx 43{,}57$ : $y = 27{,}43x + 43{,}57$.\n$18{,}0 < 22{,}9$ : la droite de la calculatrice colle mieux au nuage, comme prévu. Les deux droites sont pourtant très proches : le nuage est presque aligné.\n⛔ Le piège au d) : calculer l'écart à l'envers, $152{,}47 - 155$. L'écart, c'est la valeur observée moins celle de la droite : ici il est positif, le point est au-dessus de la droite.\nRéponse : a) $G(4{,}5 ; 166{,}25)$ ; c) + 27,5 millions par an ; d) $2{,}53$ millions ; e) $y = 27{,}43x + 43{,}57$, moins bonne.",
+            "a) $\\bar{x} = \\dfrac{1 + 2 + 3 + 4 + 5 + 6 + 7 + 8}{8} = 4{,}5$ et $\\bar{y} = (71 + 96 + 124 + 155 + 180 + 205 + 236 + 263) \\div 8 = \\dfrac{1330}{8} = 166{,}25$. Donc $G(4{,}5 ; 166{,}25)$.\nb) $27{,}52 \\times 4{,}5 + 42{,}39 = 123{,}84 + 42{,}39 = 166{,}23$, à $0{,}02$ de $\\bar{y}$ : l'écart vient de l'arrondi des coefficients.\nc) Chaque année, environ 27,5 millions d'abonnés de plus.\nd) En 2020, $x = 4$ : $27{,}52 \\times 4 + 42{,}39 = 152{,}47$. Écart : $155 - 152{,}47 = 2{,}53$ millions.\ne) $a = \\dfrac{263 - 71}{8 - 1} = \\dfrac{192}{7} \\approx 27{,}43$ et $b = 71 - \\dfrac{192}{7} \\approx 43{,}57$ : $y = 27{,}43x + 43{,}57$.\nf) $18{,}0 < 22{,}9$ : la droite de la calculatrice colle mieux au nuage, comme prévu. Les deux droites sont pourtant très proches : le nuage est presque aligné.\n⛔ Le piège au d) : calculer l'écart à l'envers, $152{,}47 - 155$. L'écart, c'est la valeur observée moins celle de la droite : ici il est positif, le point est au-dessus de la droite.\nRéponse : a) $G(4{,}5 ; 166{,}25)$ ; c) + 27,5 millions par an ; d) $2{,}53$ millions ; e) $y = 27{,}43x + 43{,}57$ ; f) celle de la calculatrice.",
           schema: ecranSeulement(
             nuage([0, 9, 1, 50, 300, 50], [
               { x: 1, y: 71 },
@@ -457,7 +462,7 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
         {
           titre: "L'eau d'un hôtel",
           enonce:
-            "La responsable développement durable d'un hôtel compare, sur quatre mois, les nuitées, en centaines, et la consommation d'eau, en m³.\na) Calcule les coordonnées du point moyen $G$.\nb) Elle trace au jugé $d_1$ : $y = 5x + 21$. Vérifie qu'elle passe par $G$, puis calcule sa somme des carrés des écarts.\nc) La calculatrice donne $d_2$ : $y = 5{,}2x + 20$. Calcule sa somme des carrés des écarts.\nd) Quelle droite garder ?\ne) Avec elle, estime la consommation d'eau d'un mois à 700 nuitées.",
+            "La responsable développement durable d'un hôtel compare, sur quatre mois, les nuitées, en centaines, et la consommation d'eau, en m³.\na) Calcule les coordonnées du point moyen $G$.\nb) Elle trace au jugé $d_1$ : $y = 5x + 21$. Vérifie qu'elle passe par $G$.\nc) Calcule la somme des carrés des écarts de $d_1$.\nd) La calculatrice donne $d_2$ : $y = 5{,}2x + 20$. Calcule sa somme des carrés des écarts.\ne) Quelle droite garder ?\nf) Avec elle, estime la consommation d'eau d'un mois à 700 nuitées.",
           figure: grille(["nuitées (centaines)", "eau (m³)"], [
             [2, 30],
             [4, 42],
@@ -466,13 +471,13 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "(5 ; 46)", ordre: true },
-            { question: "b)", attendu: "4" },
-            { question: "c)", attendu: "3,2" },
-            { question: "d)", attendu: ["d2", "d_2", "(d2)"] },
-            { question: "e)", attendu: "56,4", unite: "m³" },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: "3,2" },
+            { question: "e)", attendu: ["d2", "d_2", "(d2)"] },
+            { question: "f)", attendu: "56,4", unite: "m³" },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{2 + 4 + 6 + 8}{4} = 5$ et $\\bar{y} = \\dfrac{30 + 42 + 50 + 62}{4} = \\dfrac{184}{4} = 46$. Donc $G(5 ; 46)$.\nb) $5 \\times 5 + 21 = 46$ : $d_1$ passe par $G$. Elle donne 31, 41, 51, 61. Écarts : $-1$ ; $1$ ; $-1$ ; $1$. Somme des carrés : $1 + 1 + 1 + 1 = 4$.\nc) $d_2$ donne $30{,}4$ ; $40{,}8$ ; $51{,}2$ ; $61{,}6$. Écarts : $-0{,}4$ ; $1{,}2$ ; $-1{,}2$ ; $0{,}4$. Somme des carrés : $0{,}16 + 1{,}44 + 1{,}44 + 0{,}16 = 3{,}2$.\nd) $3{,}2 < 4$ : on garde $d_2$, la droite des moindres carrés.\ne) 700 nuitées, c'est $x = 7$ : $y = 5{,}2 \\times 7 + 20 = 36{,}4 + 20 = 56{,}4$ m³.\n⛔ Le piège au c) : trouver les écarts de $d_2$ plus grands en 4 et en 6, et conclure qu'elle est moins bonne. On compare les SOMMES, pas les écarts un par un.\nRéponse : a) $G(5 ; 46)$ ; b) 4 ; c) $3{,}2$ ; d) $d_2$ ; e) $56{,}4$ m³.",
+            "a) $\\bar{x} = \\dfrac{2 + 4 + 6 + 8}{4} = 5$ et $\\bar{y} = \\dfrac{30 + 42 + 50 + 62}{4} = \\dfrac{184}{4} = 46$. Donc $G(5 ; 46)$.\nb) $5 \\times 5 + 21 = 46$ : $d_1$ passe par $G$.\nc) Elle donne 31, 41, 51, 61. Écarts : $-1$ ; $1$ ; $-1$ ; $1$. Somme des carrés : $1 + 1 + 1 + 1 = 4$.\nd) $d_2$ donne $30{,}4$ ; $40{,}8$ ; $51{,}2$ ; $61{,}6$. Écarts : $-0{,}4$ ; $1{,}2$ ; $-1{,}2$ ; $0{,}4$. Somme des carrés : $0{,}16 + 1{,}44 + 1{,}44 + 0{,}16 = 3{,}2$.\ne) $3{,}2 < 4$ : on garde $d_2$, la droite des moindres carrés.\nf) 700 nuitées, c'est $x = 7$ : $y = 5{,}2 \\times 7 + 20 = 36{,}4 + 20 = 56{,}4$ m³.\n⛔ Le piège au d) : trouver les écarts de $d_2$ plus grands en 4 et en 6, et conclure qu'elle est moins bonne. On compare les SOMMES, pas les écarts un par un.\nRéponse : a) $G(5 ; 46)$ ; b) oui ; c) 4 ; d) $3{,}2$ ; e) $d_2$ ; f) $56{,}4$ m³.",
           schema: ecranSeulement(
             nuage([0, 10, 2, 20, 70, 10], [
               { x: 2, y: 30 },
@@ -486,7 +491,7 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
         {
           titre: "Le coût de production",
           enonce:
-            "Une contrôleuse de gestion industrielle relève, sur six mois, la quantité de casques audio produite, en centaines, et le coût total de production, en milliers d'euros. La calculatrice donne la droite des moindres carrés $y = 3{,}2x + 14{,}8$.\na) Calcule le point moyen $G$ et vérifie qu'il est sur la droite.\nb) Calcule la somme des carrés des écarts de cette droite.\nc) Que représentent $14{,}8$ et $3{,}2$ pour l'entreprise ?\nd) Chaque casque est vendu 50 €. À partir de combien de casques par mois l'entreprise fait-elle un bénéfice, d'après la droite ?",
+            "Une contrôleuse de gestion industrielle relève, sur six mois, la quantité de casques audio produite, en centaines, et le coût total de production, en milliers d'euros. La calculatrice donne la droite des moindres carrés $y = 3{,}2x + 14{,}8$.\na) Calcule le point moyen $G$.\nb) Vérifie que $G$ est sur la droite.\nc) Calcule la somme des carrés des écarts de cette droite.\nd) Que représentent $14{,}8$ et $3{,}2$ pour l'entreprise ?\ne) Chaque casque est vendu 50 €. À partir de combien de casques par mois l'entreprise fait-elle un bénéfice, d'après la droite ?",
           figure: grille(["casques (centaines)", "coût (k€)"], [
             [1, 18],
             [2, 21],
@@ -497,17 +502,17 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "(3,5 ; 26)", ordre: true },
-            { question: "b)", attendu: "0,8" },
-            { question: "d)", attendu: "823" },
+            { question: "c)", attendu: "0,8" },
+            { question: "e)", attendu: "823" },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3{,}5$ et $\\bar{y} = \\dfrac{18 + 21 + 25 + 27 + 31 + 34}{6} = \\dfrac{156}{6} = 26$. Donc $G(3{,}5 ; 26)$. $3{,}2 \\times 3{,}5 + 14{,}8 = 11{,}2 + 14{,}8 = 26$ : $G$ est sur la droite.\nb) La droite donne $18$ ; $21{,}2$ ; $24{,}4$ ; $27{,}6$ ; $30{,}8$ ; $34$. Écarts : $0$ ; $-0{,}2$ ; $0{,}6$ ; $-0{,}6$ ; $0{,}2$ ; $0$. Somme des carrés : $0 + 0{,}04 + 0{,}36 + 0{,}36 + 0{,}04 + 0 = 0{,}8$.\nc) $14{,}8$ k€ : le coût même sans production, les coûts fixes (loyer, machines). $3{,}2$ k€ par centaine : 32 € par casque, le coût variable.\nd) Vendre $x$ centaines de casques à 50 € rapporte $5x$ milliers d'euros. Bénéfice : $5x - (3{,}2x + 14{,}8) = 1{,}8x - 14{,}8$.\n$1{,}8x - 14{,}8 > 0$ donne $x > 14{,}8 \\div 1{,}8 \\approx 8{,}22$ centaines. À partir de 823 casques par mois.\n⛔ Le piège au d) : oublier les coûts fixes, et croire chaque casque bénéficiaire dès le premier. Il faut d'abord payer les 14 800 € fixes.\nRéponse : a) $G(3{,}5 ; 26)$ ; b) $0{,}8$ ; c) coûts fixes et coût par casque ; d) à partir de 823 casques.",
+            "a) $\\bar{x} = \\dfrac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3{,}5$ et $\\bar{y} = \\dfrac{18 + 21 + 25 + 27 + 31 + 34}{6} = \\dfrac{156}{6} = 26$. Donc $G(3{,}5 ; 26)$.\nb) $3{,}2 \\times 3{,}5 + 14{,}8 = 11{,}2 + 14{,}8 = 26$ : $G$ est sur la droite.\nc) La droite donne $18$ ; $21{,}2$ ; $24{,}4$ ; $27{,}6$ ; $30{,}8$ ; $34$. Écarts : $0$ ; $-0{,}2$ ; $0{,}6$ ; $-0{,}6$ ; $0{,}2$ ; $0$. Somme des carrés : $0 + 0{,}04 + 0{,}36 + 0{,}36 + 0{,}04 + 0 = 0{,}8$.\nd) $14{,}8$ k€ : le coût même sans production, les coûts fixes (loyer, machines). $3{,}2$ k€ par centaine : 32 € par casque, le coût variable.\ne) Vendre $x$ centaines de casques à 50 € rapporte $5x$ milliers d'euros. Bénéfice : $5x - (3{,}2x + 14{,}8) = 1{,}8x - 14{,}8$.\n$1{,}8x - 14{,}8 > 0$ donne $x > 14{,}8 \\div 1{,}8 \\approx 8{,}22$ centaines. À partir de 823 casques par mois.\n⛔ Le piège au e) : oublier les coûts fixes, et croire chaque casque bénéficiaire dès le premier. Il faut d'abord payer les 14 800 € fixes.\nRéponse : a) $G(3{,}5 ; 26)$ ; b) oui ; c) $0{,}8$ ; d) coûts fixes et coût par casque ; e) à partir de 823 casques.",
           micros: ["statT_mc_principe", "statT_mc_calculer"],
         },
         {
           titre: "L'attente aux caisses",
           enonce:
-            "Le responsable des caisses d'un supermarché compare le nombre de clients par heure, en dizaines, et le temps d'attente moyen, en minutes.\nClients : 2, 3, 4, 5, 6. Attente : 3, 4, 6, 7, 10.\nTrois droites sont proposées. Paul : $y = 2x - 2$. Inès : $y = 1{,}5x$. La calculatrice : $y = 1{,}7x - 0{,}8$.\na) Calcule $G$ et vérifie que les trois droites passent par $G$.\nb) Calcule la somme des carrés des écarts de chaque droite.\nc) Classe les trois droites. Paul dit : « La mienne passe par trois points du nuage, c'est la meilleure. » A-t-il raison ?\nd) Avec la meilleure droite, estime l'attente pour 45 clients par heure.",
+            "Le responsable des caisses d'un supermarché compare le nombre de clients par heure, en dizaines, et le temps d'attente moyen, en minutes.\nClients : 2, 3, 4, 5, 6. Attente : 3, 4, 6, 7, 10.\nTrois droites sont proposées. Paul : $y = 2x - 2$. Inès : $y = 1{,}5x$. La calculatrice : $y = 1{,}7x - 0{,}8$.\na) Calcule $G$.\nb) Vérifie que les trois droites passent par $G$.\nc) Calcule la somme des carrés des écarts de chaque droite.\nd) Classe les trois droites, de la meilleure à la moins bonne.\ne) Paul dit : « La mienne passe par trois points du nuage, c'est la meilleure. » A-t-il raison ?\nf) Avec la meilleure droite, estime l'attente pour 45 clients par heure.",
           figure: nuage([0, 7, 1, 0, 12, 2], [
             { x: 2, y: 3 },
             { x: 3, y: 4 },
@@ -517,11 +522,12 @@ export const exercicesStatMoindresCarresStmg: FicheExercicesData = {
           ], { noms: ["clients (dizaines/h)", "attente (min)"] }),
           reponses: [
             { question: "a)", attendu: "(4 ; 6)", ordre: true },
-            { question: "b)", attendu: "2 ; 1,5 ; 1,1", ordre: true },
-            { question: "d)", attendu: "6,85", tolerance: 0.01 },
+            { question: "c)", attendu: "2 ; 1,5 ; 1,1", ordre: true },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: "6,85", tolerance: 0.01 },
           ],
           correction:
-            "a) $\\bar{x} = \\dfrac{2 + 3 + 4 + 5 + 6}{5} = 4$ et $\\bar{y} = \\dfrac{3 + 4 + 6 + 7 + 10}{5} = \\dfrac{30}{5} = 6$. Donc $G(4 ; 6)$.\nPaul : $2 \\times 4 - 2 = 6$. Inès : $1{,}5 \\times 4 = 6$. Calculatrice : $1{,}7 \\times 4 - 0{,}8 = 6$. Les trois passent par $G$.\nb) Paul donne 2, 4, 6, 8, 10 : écarts $1$ ; $0$ ; $0$ ; $-1$ ; $0$, somme des carrés 2.\nInès donne $3$ ; $4{,}5$ ; $6$ ; $7{,}5$ ; $9$ : écarts $0$ ; $-0{,}5$ ; $0$ ; $-0{,}5$ ; $1$, somme des carrés $1{,}5$.\nLa calculatrice donne $2{,}6$ ; $4{,}3$ ; $6$ ; $7{,}7$ ; $9{,}4$ : écarts $0{,}4$ ; $-0{,}3$ ; $0$ ; $-0{,}7$ ; $0{,}6$, somme des carrés $0{,}16 + 0{,}09 + 0 + 0{,}49 + 0{,}36 = 1{,}1$.\nc) $1{,}1 < 1{,}5 < 2$ : la calculatrice, puis Inès, puis Paul. Paul a tort : ses trois points pile sur la droite ne compensent pas ses deux écarts de 1.\nd) $x = 4{,}5$ : $y = 1{,}7 \\times 4{,}5 - 0{,}8 = 7{,}65 - 0{,}8 = 6{,}85$ minutes, soit presque 7 minutes.\n⛔ Le piège au c) : compter les points sur la droite. Le critère des moindres carrés regarde tous les écarts à la fois.\nRéponse : a) $G(4 ; 6)$ ; b) 2 ; $1{,}5$ ; $1{,}1$ ; c) calculatrice, Inès, Paul ; non ; d) $6{,}85$ minutes.",
+            "a) $\\bar{x} = \\dfrac{2 + 3 + 4 + 5 + 6}{5} = 4$ et $\\bar{y} = \\dfrac{3 + 4 + 6 + 7 + 10}{5} = \\dfrac{30}{5} = 6$. Donc $G(4 ; 6)$.\nb) Paul : $2 \\times 4 - 2 = 6$. Inès : $1{,}5 \\times 4 = 6$. Calculatrice : $1{,}7 \\times 4 - 0{,}8 = 6$. Les trois passent par $G$.\nc) Paul donne 2, 4, 6, 8, 10 : écarts $1$ ; $0$ ; $0$ ; $-1$ ; $0$, somme des carrés 2.\nInès donne $3$ ; $4{,}5$ ; $6$ ; $7{,}5$ ; $9$ : écarts $0$ ; $-0{,}5$ ; $0$ ; $-0{,}5$ ; $1$, somme des carrés $1{,}5$.\nLa calculatrice donne $2{,}6$ ; $4{,}3$ ; $6$ ; $7{,}7$ ; $9{,}4$ : écarts $0{,}4$ ; $-0{,}3$ ; $0$ ; $-0{,}7$ ; $0{,}6$, somme des carrés $0{,}16 + 0{,}09 + 0 + 0{,}49 + 0{,}36 = 1{,}1$.\nd) $1{,}1 < 1{,}5 < 2$ : la calculatrice, puis Inès, puis Paul.\ne) Paul a tort : ses trois points pile sur la droite ne compensent pas ses deux écarts de 1.\nf) $x = 4{,}5$ : $y = 1{,}7 \\times 4{,}5 - 0{,}8 = 7{,}65 - 0{,}8 = 6{,}85$ minutes, soit presque 7 minutes.\n⛔ Le piège au e) : compter les points sur la droite. Le critère des moindres carrés regarde tous les écarts à la fois.\nRéponse : a) $G(4 ; 6)$ ; b) oui ; c) 2 ; $1{,}5$ ; $1{,}1$ ; d) calculatrice, Inès, Paul ; e) non ; f) $6{,}85$ minutes.",
           schema: ecranSeulement(
             nuage([0, 7, 1, 0, 12, 2], [
               { x: 2, y: 3 },

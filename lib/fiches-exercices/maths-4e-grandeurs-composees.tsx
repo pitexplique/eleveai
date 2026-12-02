@@ -581,16 +581,17 @@ export const exercicesGrandeursComposees4e: FicheExercicesData = {
         },
         {
           enonce:
-            "a) Un carré de $1$ cm de côté est découpé en carrés de $1$ mm de côté (figure). Combien y en a-t-il ? En déduire combien de mm² vaut $1$ cm².\nb) Convertir : $6$ cm² en mm² ; $45\\,000$ cm² en m² ; $3{,}2$ dm² en cm².",
+            "a) Un carré de $1$ cm de côté est découpé en carrés de $1$ mm de côté (figure). Combien y en a-t-il ?\nb) En déduire combien de mm² vaut $1$ cm².\nc) Convertir : $6$ cm² en mm² ; $45\\,000$ cm² en m² ; $3{,}2$ dm² en cm².",
           reponses: [
             { question: "a)", attendu: "100" },
-            { question: "b) mm²", attendu: "600", unite: "mm²" },
-            { question: "b) m²", attendu: "4,5", unite: "m²" },
-            { question: "b) cm²", attendu: "320", unite: "cm²" },
+            { question: "b)", attendu: "100", unite: "mm²" },
+            { question: "c) mm²", attendu: "600", unite: "mm²" },
+            { question: "c) m²", attendu: "4,5", unite: "m²" },
+            { question: "c) cm²", attendu: "320", unite: "cm²" },
           ],
           figure: grilleMm(false),
           correction:
-            "a) Le côté de $1$ cm mesure $10$ mm : il y a $10$ rangées de $10$ petits carrés, soit $10 \\times 10 = 100$ carrés de $1$ mm². Donc $1$ cm² $= 100$ mm².\nC'est la conséquence de $1$ cm $= 10$ mm : une aire multiplie DEUX longueurs, le facteur $10$ compte deux fois.\nb) D'une unité d'aire à la suivante, le facteur est $100$ : dans le tableau, chaque unité a DEUX colonnes.\n$6$ cm² $= 6 \\times 100 = 600$ mm².\n$1$ m² $= 100 \\times 100 = 10\\,000$ cm², donc $45\\,000$ cm² $= 45\\,000 \\div 10\\,000 = 4{,}5$ m².\n$1$ dm² $= 100$ cm², donc $3{,}2$ dm² $= 3{,}2 \\times 100 = 320$ cm².\n⛔ Le piège : écrire $6$ cm² $= 60$ mm², avec le facteur des longueurs. Le dessin compte $100$ petits carrés, pas $10$.\nRéponse : $1$ cm² $= 100$ mm² ; $600$ mm² ; $4{,}5$ m² ; $320$ cm².",
+            "a) Le côté de $1$ cm mesure $10$ mm : il y a $10$ rangées de $10$ petits carrés, soit $10 \\times 10 = 100$ carrés de $1$ mm².\nb) Donc $1$ cm² $= 100$ mm².\nC'est la conséquence de $1$ cm $= 10$ mm : une aire multiplie DEUX longueurs, le facteur $10$ compte deux fois.\nc) D'une unité d'aire à la suivante, le facteur est $100$ : dans le tableau, chaque unité a DEUX colonnes.\n$6$ cm² $= 6 \\times 100 = 600$ mm².\n$1$ m² $= 100 \\times 100 = 10\\,000$ cm², donc $45\\,000$ cm² $= 45\\,000 \\div 10\\,000 = 4{,}5$ m².\n$1$ dm² $= 100$ cm², donc $3{,}2$ dm² $= 3{,}2 \\times 100 = 320$ cm².\n⛔ Le piège : écrire $6$ cm² $= 60$ mm², avec le facteur des longueurs. Le dessin compte $100$ petits carrés, pas $10$.\nRéponse : $1$ cm² $= 100$ mm² ; $600$ mm² ; $4{,}5$ m² ; $320$ cm².",
           schema: deux(
             grilleMm(true),
             conversion(["m²", "dm²", "cm²", "mm²"], 2, [
@@ -722,13 +723,13 @@ export const exercicesGrandeursComposees4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une coureuse boucle $10$ km en $50$ min. Sarah calcule $50 \\div 10 = 5$ et annonce : « elle court à $5$ km/min ».\na) Quelle est la vraie unité du nombre $5$ calculé par Sarah ? Que signifie-t-il ?\nb) Calculer la vitesse moyenne de la coureuse, en km/h.\nc) Sans calcul compliqué, montrer que « $5$ km/min » est absurde.",
+            "Une coureuse boucle $10$ km en $50$ min. Sarah calcule $50 \\div 10 = 5$ et annonce : « elle court à $5$ km/min ».\na) Quelle est la vraie unité du nombre $5$ calculé par Sarah ?\nb) Que signifie ce nombre $5$, avec sa vraie unité ?\nc) Calculer la vitesse moyenne de la coureuse, en km/h.\nd) Sans calcul compliqué, montrer que « $5$ km/min » est absurde.",
           reponses: [
-            { question: "a) unité", attendu: ["min/km"] },
-            { question: "b)", attendu: ["12", "12 km/h"] },
+            { question: "a)", attendu: ["min/km"] },
+            { question: "c)", attendu: ["12", "12 km/h"] },
           ],
           correction:
-            "a) Sarah a divisé des MINUTES par des KILOMÈTRES : l'unité est la min/km. $5$ min/km veut dire $5$ minutes pour UN kilomètre. Les coureurs appellent ça l'allure : c'est utile, mais ce n'est pas une vitesse.\nb) Une vitesse, c'est distance ÷ durée. Je convertis : $50$ min $= \\dfrac{50}{60}$ h $= \\dfrac{5}{6}$ h. $v = 10 \\div \\dfrac{5}{6} = 10 \\times \\dfrac{6}{5} = 12$ km/h.\n⭐ Autre chemin : $1$ km en $5$ min, donc en $60$ min, $60 \\div 5 = 12$ km. On retrouve $12$ km/h.\nc) $5$ km par minute, ce serait $5 \\times 60 = 300$ km en une heure : la vitesse d'un TGV, pas d'une coureuse.\n⛔ Le piège : recopier une unité sans la calculer. L'unité subit la même division que les nombres : des minutes divisées par des kilomètres donnent des min/km.\nRéponse : $5$ min/km, soit $5$ minutes par kilomètre ; $12$ km/h ; « $5$ km/min » ferait $300$ km/h.",
+            "a) Sarah a divisé des MINUTES par des KILOMÈTRES : l'unité est la min/km.\nb) $5$ min/km veut dire $5$ minutes pour UN kilomètre. Les coureurs appellent ça l'allure : c'est utile, mais ce n'est pas une vitesse.\nc) Une vitesse, c'est distance ÷ durée. Je convertis : $50$ min $= \\dfrac{50}{60}$ h $= \\dfrac{5}{6}$ h. $v = 10 \\div \\dfrac{5}{6} = 10 \\times \\dfrac{6}{5} = 12$ km/h.\n⭐ Autre chemin : $1$ km en $5$ min, donc en $60$ min, $60 \\div 5 = 12$ km. On retrouve $12$ km/h.\nd) $5$ km par minute, ce serait $5 \\times 60 = 300$ km en une heure : la vitesse d'un TGV, pas d'une coureuse.\n⛔ Le piège : recopier une unité sans la calculer. L'unité subit la même division que les nombres : des minutes divisées par des kilomètres donnent des min/km.\nRéponse : a) $5$ min/km ; b) $5$ minutes par kilomètre ; c) $12$ km/h ; d) « $5$ km/min » ferait $300$ km/h.",
           schema: trajets(10, [
             {
               legende: "en haut : min · en bas : km",
@@ -740,15 +741,15 @@ export const exercicesGrandeursComposees4e: FicheExercicesData = {
         },
         {
           enonce:
-            "La glace a une masse volumique de $0{,}92$ g/cm³, l'eau liquide de $1$ g/cm³.\na) Un glaçon est un cube de $3$ cm d'arête. Calculer son volume, puis sa masse.\nb) Une fois fondu, quel volume d'eau donne-t-il ?\nc) On met au congélateur une bouteille pleine de $1$ L d'eau, soit $1\\,000$ cm³. Quel volume occupera la glace, au cm³ près ? Pourquoi la bouteille peut-elle éclater ?",
+            "La glace a une masse volumique de $0{,}92$ g/cm³, l'eau liquide de $1$ g/cm³.\na) Un glaçon est un cube de $3$ cm d'arête. Calculer son volume.\nb) Calculer la masse de ce glaçon.\nc) Une fois fondu, quel volume d'eau donne-t-il ?\nd) On met au congélateur une bouteille pleine de $1$ L d'eau, soit $1\\,000$ cm³. Quel volume occupera la glace, au cm³ près ?\ne) Pourquoi cette bouteille pleine peut-elle éclater au congélateur ?",
           reponses: [
-            { question: "a) V", attendu: "27" },
-            { question: "a) masse", attendu: "24,84" },
+            { question: "a)", attendu: "27" },
             { question: "b)", attendu: "24,84" },
-            { question: "c)", attendu: "1087", tolerance: 0.5 },
+            { question: "c)", attendu: "24,84" },
+            { question: "d)", attendu: "1087", tolerance: 0.5 },
           ],
           correction:
-            "a) $V = 3 \\times 3 \\times 3 = 27$ cm³. La masse est le volume multiplié par la masse volumique : $27 \\times 0{,}92 = 24{,}84$ g. Unités : des cm³ multipliés par des g/cm³ donnent des g.\nb) La masse ne change pas en fondant : $24{,}84$ g d'eau. Pour l'eau, $1$ g occupe $1$ cm³ : le glaçon donne $24{,}84$ cm³ d'eau, moins que ses $27$ cm³ de glace.\nc) $1\\,000$ cm³ d'eau pèsent $1\\,000$ g. Gelée, cette masse occupe un volume égal à la masse divisée par la masse volumique : $1\\,000 \\div 0{,}92 \\approx 1\\,087$ cm³. La glace prend $87$ cm³ de plus que l'eau : la bouteille, pleine, n'a pas la place.\n⛔ Le piège : multiplier au lieu de diviser au c), $1\\,000 \\times 0{,}92 = 920$ cm³. Le contrôle par l'unité le dit : des g multipliés par des g/cm³ ne donnent pas des cm³.\nRéponse : $27$ cm³ et $24{,}84$ g ; $24{,}84$ cm³ d'eau ; environ $1\\,087$ cm³ de glace.",
+            "a) $V = 3 \\times 3 \\times 3 = 27$ cm³.\nb) La masse est le volume multiplié par la masse volumique : $27 \\times 0{,}92 = 24{,}84$ g. Unités : des cm³ multipliés par des g/cm³ donnent des g.\nc) La masse ne change pas en fondant : $24{,}84$ g d'eau. Pour l'eau, $1$ g occupe $1$ cm³ : le glaçon donne $24{,}84$ cm³ d'eau, moins que ses $27$ cm³ de glace.\nd) $1\\,000$ cm³ d'eau pèsent $1\\,000$ g. Gelée, cette masse occupe un volume égal à la masse divisée par la masse volumique : $1\\,000 \\div 0{,}92 \\approx 1\\,087$ cm³.\ne) La glace prend $87$ cm³ de plus que l'eau : la bouteille, pleine, n'a pas la place.\n⛔ Le piège : multiplier au lieu de diviser au d), $1\\,000 \\times 0{,}92 = 920$ cm³. Le contrôle par l'unité le dit : des g multipliés par des g/cm³ ne donnent pas des cm³.\nRéponse : a) $27$ cm³ ; b) $24{,}84$ g ; c) $24{,}84$ cm³ d'eau ; d) environ $1\\,087$ cm³ de glace ; e) la glace prend $87$ cm³ de plus que l'eau.",
           schema: barres(1200, [
             { label: "eau", valeur: 1000, texte: "1 000 cm³" },
             { label: "glace", valeur: 1087, texte: "≈ 1 087 cm³", couleur: CYAN },
@@ -757,15 +758,15 @@ export const exercicesGrandeursComposees4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un pommeau de douche classique débite $12$ L/min ; un pommeau économe, $6$ L/min. Une douche dure $7$ min.\na) Quel volume d'eau consomme une douche avec chaque pommeau ?\nb) Quelle économie fait-on en une année, à une douche par jour ($365$ douches) ? Donner le résultat en litres, puis en m³.",
+            "Un pommeau de douche classique débite $12$ L/min ; un pommeau économe, $6$ L/min. Une douche dure $7$ min.\na) Quel volume d'eau consomme une douche avec chaque pommeau ?\nb) Quelle économie fait-on en une année, à une douche par jour ($365$ douches) ? Donner le résultat en litres.\nc) Convertir cette économie en m³.",
           reponses: [
             { question: "a) class", attendu: "84" },
             { question: "a) éco", attendu: "42" },
-            { question: "b) L", attendu: "15330", unite: "L" },
-            { question: "b) m³", attendu: "15,33", unite: "m³" },
+            { question: "b)", attendu: "15330", unite: "L" },
+            { question: "c)", attendu: "15,33", unite: "m³" },
           ],
           correction:
-            "a) Le débit est de $12$ L pour UNE minute. En $7$ min : $12 \\times 7 = 84$ L. Avec le pommeau économe : $6 \\times 7 = 42$ L.\nUnités : des L/min multipliés par des min donnent des L. Sur le dessin, chaque volume est l'AIRE d'un rectangle : le débit en hauteur, la durée en largeur.\nb) Économie par douche : $84 - 42 = 42$ L. En un an : $42 \\times 365 = 15\\,330$ L.\n$1$ m³ $= 1\\,000$ L, donc $15\\,330$ L $= 15\\,330 \\div 1\\,000 = 15{,}33$ m³.\n⛔ Le piège : écrire le résultat en « L/min ». $84$ L/min serait un débit ; le volume d'une douche se mesure en litres : les minutes se sont simplifiées.\nRéponse : $84$ L et $42$ L par douche ; $15\\,330$ L, soit $15{,}33$ m³ par an.",
+            "a) Le débit est de $12$ L pour UNE minute. En $7$ min : $12 \\times 7 = 84$ L. Avec le pommeau économe : $6 \\times 7 = 42$ L.\nUnités : des L/min multipliés par des min donnent des L. Sur le dessin, chaque volume est l'AIRE d'un rectangle : le débit en hauteur, la durée en largeur.\nb) Économie par douche : $84 - 42 = 42$ L. En un an : $42 \\times 365 = 15\\,330$ L.\nc) $1$ m³ $= 1\\,000$ L, donc $15\\,330$ L $= 15\\,330 \\div 1\\,000 = 15{,}33$ m³.\n⛔ Le piège : écrire le résultat en « L/min ». $84$ L/min serait un débit ; le volume d'une douche se mesure en litres : les minutes se sont simplifiées.\nRéponse : $84$ L et $42$ L par douche ; $15\\,330$ L, soit $15{,}33$ m³ par an.",
           schema: produit(
             8,
             14,
@@ -779,14 +780,16 @@ export const exercicesGrandeursComposees4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Lou fait $18$ km à vélo en $45$ min. Enzo, en roller, avance à $7$ m/s.\na) Calculer la vitesse de Lou en km/h.\nb) Convertir la vitesse d'Enzo en km/h.\nc) Qui va le plus vite ? Quelle distance chacun parcourt-il en une heure ?",
+            "Lou fait $18$ km à vélo en $45$ min. Enzo, en roller, avance à $7$ m/s.\na) Calculer la vitesse de Lou en km/h.\nb) Convertir la vitesse d'Enzo en km/h.\nc) Qui va le plus vite ?\nd) Quelle distance chacun parcourt-il en une heure ?",
           reponses: [
             { question: "a)", attendu: ["24", "24 km/h"] },
             { question: "b)", attendu: ["25,2", "25,2 km/h"] },
             { question: "c)", attendu: ["Enzo"] },
+            { question: "d) Lou", attendu: "24" },
+            { question: "d) Enzo", attendu: "25,2" },
           ],
           correction:
-            "a) $45$ min $= \\dfrac{45}{60}$ h $= 0{,}75$ h. $v = 18 \\div 0{,}75 = 24$ km/h.\n⭐ Autre chemin : $45$ min, c'est trois quarts d'heure. $18$ km en trois quarts d'heure, donc $6$ km par quart d'heure, et $4 \\times 6 = 24$ km en une heure.\nb) $7$ m/s : en une heure, $7 \\times 3\\,600 = 25\\,200$ m, soit $25{,}2$ km. Donc $25{,}2$ km/h.\nc) Pour comparer, il faut la MÊME unité : $25{,}2 > 24$. Enzo va un peu plus vite. En une heure, Lou fait $24$ km et Enzo $25{,}2$ km.\n⛔ Le piège : comparer $7$ et $24$ directement. Des m/s et des km/h ne se comparent pas : $1$ m/s vaut $3{,}6$ km/h.\nRéponse : $24$ km/h ; $25{,}2$ km/h ; Enzo va plus vite, $25{,}2$ km contre $24$ km en une heure.",
+            "a) $45$ min $= \\dfrac{45}{60}$ h $= 0{,}75$ h. $v = 18 \\div 0{,}75 = 24$ km/h.\n⭐ Autre chemin : $45$ min, c'est trois quarts d'heure. $18$ km en trois quarts d'heure, donc $6$ km par quart d'heure, et $4 \\times 6 = 24$ km en une heure.\nb) $7$ m/s : en une heure, $7 \\times 3\\,600 = 25\\,200$ m, soit $25{,}2$ km. Donc $25{,}2$ km/h.\nc) Pour comparer, il faut la MÊME unité : $25{,}2 > 24$. Enzo va un peu plus vite.\nd) En une heure, Lou fait $24$ km et Enzo $25{,}2$ km.\n⛔ Le piège : comparer $7$ et $24$ directement. Des m/s et des km/h ne se comparent pas : $1$ m/s vaut $3{,}6$ km/h.\nRéponse : a) $24$ km/h ; b) $25{,}2$ km/h ; c) Enzo va plus vite ; d) en une heure, $25{,}2$ km pour Enzo contre $24$ km pour Lou.",
           schema: trajets(26, [
             { legende: "Lou, à vélo (km)", plein: 24, marques: [[0, "0 h", "0"], [18, "45 min", "18"], [24, "1 h", "24"]] },
             { legende: "Enzo, en roller (km)", plein: 25.2, marques: [[0, "0 h", "0"], [25.2, "1 h", "25,2"]], couleur: ORANGE },
@@ -826,15 +829,15 @@ export const exercicesGrandeursComposees4e: FicheExercicesData = {
         {
           titre: "Le Rhône et nos robinets",
           enonce:
-            "Le Rhône, à Beaucaire, a un débit moyen d'environ $1\\,700$ m³/s. En France, chaque habitant utilise en moyenne environ $150$ L d'eau par jour à la maison, et la France métropolitaine compte environ $66$ millions d'habitants.\na) Quel volume d'eau passe à Beaucaire en une journée, c'est-à-dire en $86\\,400$ s ?\nb) Quel volume d'eau les habitants utilisent-ils à la maison en une journée ? Donner le résultat en litres, puis en m³.\nc) Combien de temps faut-il au Rhône pour débiter ce volume ? Arrondir à la minute.\nd) Vérifier par les unités que le calcul du c) donne bien une durée.",
+            "Le Rhône, à Beaucaire, a un débit moyen d'environ $1\\,700$ m³/s. En France, chaque habitant utilise en moyenne environ $150$ L d'eau par jour à la maison, et la France métropolitaine compte environ $66$ millions d'habitants.\na) Quel volume d'eau passe à Beaucaire en une journée, c'est-à-dire en $86\\,400$ s ?\nb) Quel volume d'eau les habitants utilisent-ils à la maison en une journée ? Donner le résultat en litres.\nc) Convertir ce volume en m³.\nd) Combien de temps faut-il au Rhône pour débiter ce volume ? Arrondir à la minute.\ne) Vérifier par les unités que le calcul du d) donne bien une durée.",
           reponses: [
             { question: "a)", attendu: "146880000" },
-            { question: "b) L", attendu: "9900000000", unite: "L" },
-            { question: "b) m³", attendu: "9900000", unite: "m³" },
-            { question: "c)", attendu: ["97", "1h37", "1h37min"], tolerance: 0.5 },
+            { question: "b)", attendu: "9900000000", unite: "L" },
+            { question: "c)", attendu: "9900000", unite: "m³" },
+            { question: "d)", attendu: ["97", "1h37", "1h37min"], tolerance: 0.5 },
           ],
           correction:
-            "a) Débit × durée : $1\\,700 \\times 86\\,400 = 146\\,880\\,000$ m³. Unités : des m³/s multipliés par des s donnent des m³.\nb) $66\\,000\\,000 \\times 150 = 9\\,900\\,000\\,000$ L. Comme $1$ m³ $= 1\\,000$ L : $9\\,900\\,000\\,000 \\div 1\\,000 = 9\\,900\\,000$ m³.\nc) La durée est le volume divisé par le débit : $9\\,900\\,000 \\div 1\\,700 \\approx 5\\,824$ s. En minutes : $5\\,824 \\div 60 \\approx 97$ min, soit $1$ h $37$ min.\nd) Des m³ divisés par des m³/s : les m³ se simplifient, il reste des s. C'est bien une durée.\n⭐ Toute l'eau des maisons françaises d'une journée passe à Beaucaire en moins de deux heures : le dessin la place sur les $24$ h du jour, moins de $7$ % du débit.\n⛔ Le piège : diviser des litres par des m³/s, $9\\,900\\,000\\,000 \\div 1\\,700$. Le résultat serait mille fois trop grand : je convertis en m³ AVANT de diviser.\nRéponse : $146\\,880\\,000$ m³ ; $9\\,900\\,000\\,000$ L, soit $9\\,900\\,000$ m³ ; environ $1$ h $37$ min.",
+            "a) Débit × durée : $1\\,700 \\times 86\\,400 = 146\\,880\\,000$ m³. Unités : des m³/s multipliés par des s donnent des m³.\nb) $66\\,000\\,000 \\times 150 = 9\\,900\\,000\\,000$ L.\nc) Comme $1$ m³ $= 1\\,000$ L : $9\\,900\\,000\\,000 \\div 1\\,000 = 9\\,900\\,000$ m³.\nd) La durée est le volume divisé par le débit : $9\\,900\\,000 \\div 1\\,700 \\approx 5\\,824$ s. En minutes : $5\\,824 \\div 60 \\approx 97$ min, soit $1$ h $37$ min.\ne) Des m³ divisés par des m³/s : les m³ se simplifient, il reste des s. C'est bien une durée.\n⭐ Toute l'eau des maisons françaises d'une journée passe à Beaucaire en moins de deux heures : le dessin la place sur les $24$ h du jour, moins de $7$ % du débit.\n⛔ Le piège : diviser des litres par des m³/s, $9\\,900\\,000\\,000 \\div 1\\,700$. Le résultat serait mille fois trop grand : je convertis en m³ AVANT de diviser.\nRéponse : $146\\,880\\,000$ m³ ; $9\\,900\\,000\\,000$ L, soit $9\\,900\\,000$ m³ ; environ $1$ h $37$ min.",
           schema: trajets(1440, [
             {
               legende: "24 h de débit du Rhône",
@@ -847,15 +850,15 @@ export const exercicesGrandeursComposees4e: FicheExercicesData = {
         {
           titre: "Le corps humain, un appareil de 100 W",
           enonce:
-            "Au repos, le corps d'un adulte dépense de l'énergie à peu près comme un appareil de $100$ W qui ne s'éteint jamais.\na) Quelle énergie le corps dépense-t-il en $24$ h ? Donner le résultat en Wh, puis en kWh.\nb) Un four de $2{,}4$ kW consomme la même énergie en combien de temps ?\nc) À $0{,}20$ € le kWh, combien coûterait cette énergie sur une facture d'électricité ?\nd) Un élève écrit : « $100 \\times 24 = 2\\,400$ kWh ». Qu'en penser ?",
+            "Au repos, le corps d'un adulte dépense de l'énergie à peu près comme un appareil de $100$ W qui ne s'éteint jamais.\na) Quelle énergie le corps dépense-t-il en $24$ h ? Donner le résultat en Wh.\nb) Convertir cette énergie en kWh.\nc) Un four de $2{,}4$ kW consomme la même énergie en combien de temps ?\nd) À $0{,}20$ € le kWh, combien coûterait cette énergie sur une facture d'électricité ?\ne) Un élève écrit : « $100 \\times 24 = 2\\,400$ kWh ». Qu'en penser ?",
           reponses: [
-            { question: "a) Wh", attendu: ["2400", "2400 Wh"] },
-            { question: "a) kWh", attendu: ["2,4", "2,4 kWh"] },
-            { question: "b)", attendu: "1" },
-            { question: "c)", attendu: "0,48" },
+            { question: "a)", attendu: ["2400", "2400 Wh"] },
+            { question: "b)", attendu: ["2,4", "2,4 kWh"] },
+            { question: "c)", attendu: "1" },
+            { question: "d)", attendu: "0,48" },
           ],
           correction:
-            "a) Énergie $=$ puissance × durée : $100 \\times 24 = 2\\,400$ Wh. Comme $1$ kWh $= 1\\,000$ Wh : $2\\,400$ Wh $= 2{,}4$ kWh.\nb) La durée est l'énergie divisée par la puissance : $2{,}4 \\div 2{,}4 = 1$ h. Une journée entière de notre corps, c'est une heure de four.\n⭐ Sur le dessin, les deux rectangles ont la même AIRE : l'un est long et très bas ($24$ h à $0{,}1$ kW), l'autre court et haut ($1$ h à $2{,}4$ kW).\nc) $2{,}4 \\times 0{,}20 = 0{,}48$ € : moins de cinquante centimes par jour.\nd) Il a multiplié des WATTS par des heures : il obtient des Wh, pas des kWh. $2\\,400$ kWh, c'est mille fois trop, et cela coûterait $2\\,400 \\times 0{,}20 = 480$ € par jour.\n⛔ Le piège : oublier que le préfixe kilo vaut $1\\,000$. $100$ W, c'est $0{,}1$ kW.\nRéponse : $2\\,400$ Wh, soit $2{,}4$ kWh ; $1$ h ; $0{,}48$ € ; il confond Wh et kWh.",
+            "a) Énergie $=$ puissance × durée : $100 \\times 24 = 2\\,400$ Wh.\nb) Comme $1$ kWh $= 1\\,000$ Wh : $2\\,400$ Wh $= 2{,}4$ kWh.\nc) La durée est l'énergie divisée par la puissance : $2{,}4 \\div 2{,}4 = 1$ h. Une journée entière de notre corps, c'est une heure de four.\n⭐ Sur le dessin, les deux rectangles ont la même AIRE : l'un est long et très bas ($24$ h à $0{,}1$ kW), l'autre court et haut ($1$ h à $2{,}4$ kW).\nd) $2{,}4 \\times 0{,}20 = 0{,}48$ € : moins de cinquante centimes par jour.\ne) Il a multiplié des WATTS par des heures : il obtient des Wh, pas des kWh. $2\\,400$ kWh, c'est mille fois trop, et cela coûterait $2\\,400 \\times 0{,}20 = 480$ € par jour.\n⛔ Le piège : oublier que le préfixe kilo vaut $1\\,000$. $100$ W, c'est $0{,}1$ kW.\nRéponse : $2\\,400$ Wh, soit $2{,}4$ kWh ; $1$ h ; $0{,}48$ € ; il confond Wh et kWh.",
           schema: produit(
             26,
             2.8,
@@ -870,15 +873,15 @@ export const exercicesGrandeursComposees4e: FicheExercicesData = {
         {
           titre: "Le record de l'heure",
           enonce:
-            "Le 8 octobre 2022, sur la piste de $250$ m du vélodrome de Granges, en Suisse, le cycliste Filippo Ganna a parcouru $56{,}792$ km en une heure : c'est le record de l'heure.\na) Quelle était sa vitesse moyenne en km/h ? Il n'y a presque rien à calculer : pourquoi ?\nb) Convertir cette vitesse en m/s, arrondie au dixième.\nc) Combien de tours de piste complets a-t-il faits ?\nd) Combien de temps durait un tour, en moyenne ? Arrondir au dixième de seconde.\ne) Un journal écrit « $56{,}792$ m/s ». Montrer que c'est absurde.",
+            "Le 8 octobre 2022, sur la piste de $250$ m du vélodrome de Granges, en Suisse, le cycliste Filippo Ganna a parcouru $56{,}792$ km en une heure : c'est le record de l'heure.\na) Quelle était sa vitesse moyenne en km/h ?\nb) Pourquoi n'y a-t-il presque rien à calculer pour trouver cette vitesse ?\nc) Convertir cette vitesse en m/s, arrondie au dixième.\nd) Combien de tours de piste complets a-t-il faits ?\ne) Combien de temps durait un tour, en moyenne ? Arrondir au dixième de seconde.\nf) Un journal écrit « $56{,}792$ m/s ». Montrer que c'est absurde.",
           reponses: [
             { question: "a)", attendu: ["56,792", "56,792 km/h"] },
-            { question: "b)", attendu: ["15,8", "15,8 m/s"], tolerance: 0.05 },
-            { question: "c)", attendu: "227" },
-            { question: "d)", attendu: "15,8", tolerance: 0.05 },
+            { question: "c)", attendu: ["15,8", "15,8 m/s"], tolerance: 0.05 },
+            { question: "d)", attendu: "227" },
+            { question: "e)", attendu: "15,8", tolerance: 0.05 },
           ],
           correction:
-            "a) km/h veut dire « kilomètres POUR UNE heure ». Il a roulé exactement une heure : la distance parcourue EST la vitesse moyenne, $56{,}792$ km/h.\nb) $56{,}792$ km $= 56\\,792$ m, et $1$ h $= 3\\,600$ s. $56\\,792 \\div 3\\,600 \\approx 15{,}8$ m/s.\nc) $56\\,792 \\div 250 = 227{,}168$ : $227$ tours complets, et un petit bout du suivant.\nd) En $3\\,600$ s, il fait $227{,}168$ tours : $3\\,600 \\div 227{,}168 \\approx 15{,}8$ s par tour. (Autre chemin : $250$ m à $15{,}78$ m/s, et $250 \\div 15{,}78 \\approx 15{,}8$ s.)\ne) $56{,}792 \\times 3{,}6 \\approx 204$ : ce serait $204$ km/h, la vitesse d'une voiture de course, pas celle d'un vélo. L'unité est bien une unité de vitesse, mais la VALEUR est absurde.\n⛔ Le piège : diviser des kilomètres par des secondes, $56{,}792 \\div 3\\,600 \\approx 0{,}016$. On obtient des km/s, un nombre minuscule : je convertis d'abord en mètres.\nRéponse : $56{,}792$ km/h ; environ $15{,}8$ m/s ; $227$ tours ; environ $15{,}8$ s par tour ; $204$ km/h, c'est absurde.",
+            "a) Sa vitesse moyenne était de $56{,}792$ km/h.\nb) km/h veut dire « kilomètres POUR UNE heure ». Il a roulé exactement une heure : la distance parcourue EST la vitesse moyenne.\nc) $56{,}792$ km $= 56\\,792$ m, et $1$ h $= 3\\,600$ s. $56\\,792 \\div 3\\,600 \\approx 15{,}8$ m/s.\nd) $56\\,792 \\div 250 = 227{,}168$ : $227$ tours complets, et un petit bout du suivant.\ne) En $3\\,600$ s, il fait $227{,}168$ tours : $3\\,600 \\div 227{,}168 \\approx 15{,}8$ s par tour. (Autre chemin : $250$ m à $15{,}78$ m/s, et $250 \\div 15{,}78 \\approx 15{,}8$ s.)\nf) $56{,}792 \\times 3{,}6 \\approx 204$ : ce serait $204$ km/h, la vitesse d'une voiture de course, pas celle d'un vélo. L'unité est bien une unité de vitesse, mais la VALEUR est absurde.\n⛔ Le piège : diviser des kilomètres par des secondes, $56{,}792 \\div 3\\,600 \\approx 0{,}016$. On obtient des km/s, un nombre minuscule : je convertis d'abord en mètres.\nRéponse : a) $56{,}792$ km/h ; b) il a roulé exactement une heure ; c) environ $15{,}8$ m/s ; d) $227$ tours ; e) environ $15{,}8$ s par tour ; f) $204$ km/h, c'est absurde.",
           schema: trajets(60, [
             {
               legende: "en haut : min · en bas : km",

@@ -360,9 +360,9 @@ export const exercicesAutoPartieToutPremiere: FicheExercicesData = {
         {
           titre: "Du bureau de vote au résultat",
           enonce:
-            "Une ville compte $40\\,000$ inscrits (modèle). La participation est de $75$ % ; $90$ % des votants s'expriment (les autres votent blanc ou nul) ; la candidate $A$ obtient $40$ % des suffrages exprimés.\na) Calculer le nombre de votants, de suffrages exprimés, puis de voix pour $A$.\nb) Quel pourcentage des INSCRITS a voté pour $A$ ? Le calculer de deux façons.",
+            "Une ville compte $40\\,000$ inscrits (modèle). La participation est de $75$ % ; $90$ % des votants s'expriment (les autres votent blanc ou nul) ; la candidate $A$ obtient $40$ % des suffrages exprimés.\na) Calculer le nombre de votants.\nb) Calculer le nombre de suffrages exprimés.\nc) Calculer le nombre de voix pour $A$.\nd) Quel pourcentage des INSCRITS a voté pour $A$ ?\ne) Retrouver ce pourcentage d'une seconde façon.",
           correction:
-            "a) Votants : $75$ % de $40\\,000$, les trois quarts, soit $30\\,000$.\nExprimés : $90$ % de $30\\,000$ $= 30\\,000 - 3\\,000 = 27\\,000$.\nVoix pour $A$ : $40$ % de $27\\,000$ $= 4 \\times 2\\,700 = 10\\,800$.\nb) Premier chemin : $\\dfrac{10\\,800}{40\\,000} = \\dfrac{108}{400} = \\dfrac{27}{100} = 27$ %.\nSecond chemin, en chaîne : $0{,}75 \\times 0{,}9 \\times 0{,}4 = 0{,}675 \\times 0{,}4 = 0{,}27$.\n⭐ « $40$ % des voix » et « $27$ % des inscrits » décrivent le même vote, avec deux touts différents.",
+            "a) Votants : $75$ % de $40\\,000$, les trois quarts, soit $30\\,000$.\nb) Exprimés : $90$ % de $30\\,000$ $= 30\\,000 - 3\\,000 = 27\\,000$.\nc) Voix pour $A$ : $40$ % de $27\\,000$ $= 4 \\times 2\\,700 = 10\\,800$.\nd) Premier chemin : $\\dfrac{10\\,800}{40\\,000} = \\dfrac{108}{400} = \\dfrac{27}{100} = 27$ %.\ne) Second chemin, en chaîne : $0{,}75 \\times 0{,}9 \\times 0{,}4 = 0{,}675 \\times 0{,}4 = 0{,}27$.\n⭐ « $40$ % des voix » et « $27$ % des inscrits » décrivent le même vote, avec deux touts différents.",
           schema: diagramme("barres", [
             { label: "Inscrits", value: 40000 },
             { label: "Votants", value: 30000 },
@@ -370,10 +370,10 @@ export const exercicesAutoPartieToutPremiere: FicheExercicesData = {
             { label: "Voix A", value: 10800 },
           ]),
           reponses: [
-            { question: "a) votants", attendu: "30000" },
-            { question: "a) exprimés", attendu: "27000" },
-            { question: "a) voix A", attendu: "10800" },
-            { question: "b)", attendu: "27 %" },
+            { question: "a)", attendu: "30000" },
+            { question: "b)", attendu: "27000" },
+            { question: "c)", attendu: "10800" },
+            { question: "d)", attendu: "27 %" },
           ],
           micros: ["auto_prop_partie_connaissant_tout", "auto_prop_pourcentage_de_pourcentage"],
         },
@@ -399,9 +399,9 @@ export const exercicesAutoPartieToutPremiere: FicheExercicesData = {
         {
           titre: "Une population qui vieillit",
           enonce:
-            "Un pays (modèle) compte $60$ millions d'habitants, dont $16$ % ont $65$ ans ou plus. Quarante ans plus tard, selon une projection, il en compte $64$ millions, dont $25$ % ont $65$ ans ou plus.\na) Combien de personnes de $65$ ans ou plus aux deux dates ?\nb) À la seconde date, $40$ % des $65$ ans ou plus ont $80$ ans ou plus. Quel pourcentage de la population totale cela représente-t-il ? Combien de personnes ?",
+            "Un pays (modèle) compte $60$ millions d'habitants, dont $16$ % ont $65$ ans ou plus. Quarante ans plus tard, selon une projection, il en compte $64$ millions, dont $25$ % ont $65$ ans ou plus.\na) Combien de personnes de $65$ ans ou plus aux deux dates ?\nb) À la seconde date, $40$ % des $65$ ans ou plus ont $80$ ans ou plus. Quel pourcentage de la population totale cela représente-t-il ?\nc) Combien de personnes ont $80$ ans ou plus à la seconde date ?",
           correction:
-            "a) Première date : $16$ % de $60$ millions. $1$ % vaut $0{,}6$ million, donc $16 \\times 0{,}6 = 9{,}6$ millions.\nSeconde date : $25$ % de $64$ millions, le quart, soit $16$ millions.\nb) Une partie d'une partie : $0{,}4 \\times 0{,}25 = 0{,}1$, soit $10$ % de la population.\n$10$ % de $64$ millions $= 6{,}4$ millions de personnes.\n✔️ Autre chemin : $40$ % de $16$ millions $= 6{,}4$ millions.\n⭐ C'est ainsi qu'on prévoit, des années à l'avance, les places en maison de retraite.",
+            "a) Première date : $16$ % de $60$ millions. $1$ % vaut $0{,}6$ million, donc $16 \\times 0{,}6 = 9{,}6$ millions.\nSeconde date : $25$ % de $64$ millions, le quart, soit $16$ millions.\nb) Une partie d'une partie : $0{,}4 \\times 0{,}25 = 0{,}1$, soit $10$ % de la population.\nc) $10$ % de $64$ millions $= 6{,}4$ millions de personnes.\n✔️ Autre chemin : $40$ % de $16$ millions $= 6{,}4$ millions.\n⭐ C'est ainsi qu'on prévoit, des années à l'avance, les places en maison de retraite.",
           schema: diagramme("barres", [
             { label: "65 ans et + (avant)", value: 9.6 },
             { label: "65 ans et + (après)", value: 16 },
@@ -409,23 +409,23 @@ export const exercicesAutoPartieToutPremiere: FicheExercicesData = {
           reponses: [
             { question: "a) avant", attendu: ["9,6", "9600000"] },
             { question: "a) après", attendu: ["16", "16000000"] },
-            { question: "b) %", attendu: "10 %" },
-            { question: "b) personnes", attendu: ["6,4", "6400000"] },
+            { question: "b)", attendu: "10 %" },
+            { question: "c)", attendu: ["6,4", "6400000"] },
           ],
           micros: ["auto_prop_partie_connaissant_tout", "auto_prop_pourcentage_de_pourcentage"],
         },
         {
           titre: "Soldes et TVA",
           enonce:
-            "Pendant les soldes, un manteau est vendu $90$ € TTC après une remise de $25$ %. La TVA est de $20$ %.\na) Quel était le prix TTC avant la remise ?\nb) Quel est le prix hors taxes du manteau soldé ? Combien de TVA contient-il ?\nc) Un client dit : « Avant la remise, il coûtait $90 + 25$ % de $90$. » Calculer ce prix et expliquer l'erreur.",
+            "Pendant les soldes, un manteau est vendu $90$ € TTC après une remise de $25$ %. La TVA est de $20$ %.\na) Quel était le prix TTC avant la remise ?\nb) Quel est le prix hors taxes du manteau soldé ?\nc) Combien de TVA le prix du manteau soldé contient-il ?\nd) Un client dit : « Avant la remise, il coûtait $90 + 25$ % de $90$. » Calculer ce prix.\ne) Expliquer l'erreur du client.",
           correction:
-            "a) Après une remise de $25$ %, on paie $75$ % du prix de départ : $90$ € sont une PARTIE.\n$25$ % du prix de départ : $90 \\div 3 = 30$ €. Le prix de départ : $4 \\times 30 = 120$ € TTC.\nb) $90$ € TTC $= 120$ % du prix HT : le HT est le tout. $\\dfrac{90}{1{,}2} = \\dfrac{900}{12} = 75$ € HT.\nLa TVA : $90 - 75 = 15$ €.\nc) $90 + 22{,}50 = 112{,}50$ €. Faux : les $25$ % se prennent sur le prix de DÉPART ($120$ €), pas sur le prix soldé.\n⚠️ Retrouver un prix d'avant, c'est toujours chercher un tout : on divise.",
+            "a) Après une remise de $25$ %, on paie $75$ % du prix de départ : $90$ € sont une PARTIE.\n$25$ % du prix de départ : $90 \\div 3 = 30$ €. Le prix de départ : $4 \\times 30 = 120$ € TTC.\nb) $90$ € TTC $= 120$ % du prix HT : le HT est le tout. $\\dfrac{90}{1{,}2} = \\dfrac{900}{12} = 75$ € HT.\nc) La TVA : $90 - 75 = 15$ €.\nd) $90 + 22{,}50 = 112{,}50$ €.\ne) Faux : les $25$ % se prennent sur le prix de DÉPART ($120$ €), pas sur le prix soldé.\n⚠️ Retrouver un prix d'avant, c'est toujours chercher un tout : on divise.",
           schema: tableau(["manteau soldé", "TTC (€)", "HT (€)", "TVA (€)"], ["montant", 90, 75, 15]),
           reponses: [
             { question: "a)", attendu: "120 €" },
-            { question: "b) HT", attendu: "75 €" },
-            { question: "b) TVA", attendu: "15 €" },
-            { question: "c)", attendu: "112,50 €" },
+            { question: "b)", attendu: "75 €" },
+            { question: "c)", attendu: "15 €" },
+            { question: "d)", attendu: "112,50 €" },
           ],
           micros: ["auto_prop_tout_connaissant_partie"],
         },

@@ -204,14 +204,15 @@ export const exercicesEquations3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un élève écrit : « $(x + 8)(x - 2) = 0$, donc $x = 8$ ou $x = 2$. »\na) Tester sa réponse en remplaçant $x$ par $8$.\nb) Corriger sa résolution.\nc) Résoudre $(x - 5)^2 = 0$ et $4(x - 9) = 0$. Combien de solutions chacune a-t-elle ?",
+            "Un élève écrit : « $(x + 8)(x - 2) = 0$, donc $x = 8$ ou $x = 2$. »\na) Tester sa réponse en remplaçant $x$ par $8$.\nb) Corriger sa résolution.\nc) Résoudre $(x - 5)^2 = 0$.\nd) Résoudre $4(x - 9) = 0$.\ne) Combien de solutions chacune de ces deux équations a-t-elle ?",
           reponses: [
             { question: "b)", attendu: "-8 ; 2" },
-            { question: "c) 1re", attendu: "5" },
-            { question: "c) 2e", attendu: "9" },
+            { question: "c)", attendu: "5" },
+            { question: "d)", attendu: "9" },
+            { question: "e)", attendu: "1" },
           ],
           correction:
-            "a) Je remplace $x$ par $8$ : $(8 + 8)(8 - 2) = 16 \\times 6 = 96$, pas $0$. Donc $8$ n'est pas solution : l'élève s'est trompé.\nb) $x + 8 = 0$ donne $x = -8$ : pour annuler $x + 8$, il faut $x = -8$. Et $x - 2 = 0$ donne $x = 2$. Les solutions sont $x = -8$ ou $x = 2$.\nJe vérifie : $(-8 + 8)(-8 - 2) = 0 \\times (-10) = 0$. ✓\nc) $(x - 5)^2 = (x - 5)(x - 5)$ : les deux facteurs sont les MÊMES. $x - 5 = 0$ donne une seule solution, $x = 5$.\n$4(x - 9) = 0$ : le facteur $4$ n'est jamais nul, donc $x - 9 = 0$, et une seule solution, $x = 9$.\n⛔ Le piège : recopier le nombre du facteur sans changer son signe. Je cherche ce qui rend la parenthèse NULLE : $(x + 8)$ s'annule en $-8$, pas en $8$.\nRéponse : $(x + 8)(x - 2) = 0$ a pour solutions $-8$ et $2$ ; les deux autres n'ont qu'une solution, $5$ et $9$.",
+            "a) Je remplace $x$ par $8$ : $(8 + 8)(8 - 2) = 16 \\times 6 = 96$, pas $0$. Donc $8$ n'est pas solution : l'élève s'est trompé.\nb) $x + 8 = 0$ donne $x = -8$ : pour annuler $x + 8$, il faut $x = -8$. Et $x - 2 = 0$ donne $x = 2$. Les solutions sont $x = -8$ ou $x = 2$.\nJe vérifie : $(-8 + 8)(-8 - 2) = 0 \\times (-10) = 0$. ✓\nc) $(x - 5)^2 = (x - 5)(x - 5)$ : les deux facteurs sont les MÊMES. $x - 5 = 0$ donne $x = 5$.\nd) $4(x - 9) = 0$ : le facteur $4$ n'est jamais nul, donc $x - 9 = 0$, et $x = 9$.\ne) Chacune n'a donc qu'une seule solution.\n⛔ Le piège : recopier le nombre du facteur sans changer son signe. Je cherche ce qui rend la parenthèse NULLE : $(x + 8)$ s'annule en $-8$, pas en $8$.\nRéponse : $(x + 8)(x - 2) = 0$ a pour solutions $-8$ et $2$ ; les deux autres n'ont qu'une solution, $5$ et $9$.",
           micros: ["equation_produit_nul", "equation_verifier"],
         },
         {
@@ -296,25 +297,25 @@ export const exercicesEquations3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Léa affirme que $2$ et $-3$ sont les solutions de $x^2 + x - 6 = 0$.\na) Vérifier que $2$ et $-3$ sont solutions.\nb) Développer $(x - 2)(x + 3)$. Pourquoi l'équation n'a-t-elle pas d'autre solution ?\nc) $1$ est-il solution ?",
+            "Léa affirme que $2$ et $-3$ sont les solutions de $x^2 + x - 6 = 0$.\na) Vérifier que $2$ et $-3$ sont solutions.\nb) Développer $(x - 2)(x + 3)$.\nc) Pourquoi l'équation n'a-t-elle pas d'autre solution que $2$ et $-3$ ?\nd) $1$ est-il solution ?",
           reponses: [
             { question: "b)", attendu: ["x^2+x-6"], exact: true },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Je remplace $x$ par $2$ : $2^2 + 2 - 6 = 4 + 2 - 6 = 0$. ✓ Je remplace par $-3$ : $(-3)^2 + (-3) - 6 = 9 - 3 - 6 = 0$. ✓ Les deux sont solutions.\nb) $(x - 2)(x + 3) = x^2 + 3x - 2x - 6 = x^2 + x - 6$. L'équation s'écrit donc $(x - 2)(x + 3) = 0$ : un produit nul, qui ne s'annule que si $x = 2$ ou $x = -3$. Il n'y en a pas d'autre.\nc) $1^2 + 1 - 6 = -4$, pas $0$ : $1$ n'est pas solution.\n⭐ Le dessin : la courbe de $y = x^2 + x - 6$ coupe l'axe des abscisses en $-3$ et en $2$, et nulle part ailleurs.\n⛔ Le piège : croire que deux essais réussis prouvent qu'il n'y a pas d'autre solution. Les essais VÉRIFIENT ; c'est la factorisation qui PROUVE.\nRéponse : les solutions sont exactement $2$ et $-3$, et $1$ n'en est pas une.",
+            "a) Je remplace $x$ par $2$ : $2^2 + 2 - 6 = 4 + 2 - 6 = 0$. ✓ Je remplace par $-3$ : $(-3)^2 + (-3) - 6 = 9 - 3 - 6 = 0$. ✓ Les deux sont solutions.\nb) $(x - 2)(x + 3) = x^2 + 3x - 2x - 6 = x^2 + x - 6$.\nc) L'équation s'écrit donc $(x - 2)(x + 3) = 0$ : un produit nul, qui ne s'annule que si $x = 2$ ou $x = -3$. Il n'y en a pas d'autre.\nd) $1^2 + 1 - 6 = -4$, pas $0$ : $1$ n'est pas solution.\n⭐ Le dessin : la courbe de $y = x^2 + x - 6$ coupe l'axe des abscisses en $-3$ et en $2$, et nulle part ailleurs.\n⛔ Le piège : croire que deux essais réussis prouvent qu'il n'y a pas d'autre solution. Les essais VÉRIFIENT ; c'est la factorisation qui PROUVE.\nRéponse : les solutions sont exactement $2$ et $-3$, et $1$ n'en est pas une.",
           schema: repere([-4, 3, -7, 3], [{ q: [1, 1, -6] }], [{ x: -3, y: 0, label: "−3" }, { x: 2, y: 0, label: "2" }]),
           micros: ["equation_verifier", "equation_produit_nul"],
         },
         {
           enonce:
-            "On cherche deux nombres entiers CONSÉCUTIFS dont le produit vaut $132$. On appelle $x$ le plus petit.\na) Montrer que $x$ vérifie $x(x + 1) = 132$.\nb) Faire un tableau d'essais pour $x$ allant de $9$ à $12$, et trouver une solution.\nc) Vérifier que $-12$ est aussi solution. Quels sont alors les deux nombres ?",
+            "On cherche deux nombres entiers CONSÉCUTIFS dont le produit vaut $132$. On appelle $x$ le plus petit.\na) Montrer que $x$ vérifie $x(x + 1) = 132$.\nb) Faire un tableau d'essais pour $x$ allant de $9$ à $12$.\nc) En déduire une solution de l'équation.\nd) Vérifier que $-12$ est aussi solution.\ne) Quels sont alors les deux nombres ?",
           reponses: [
-            { question: "b)", attendu: "11" },
-            { question: "c)", attendu: "-12 ; -11" },
+            { question: "c)", attendu: "11" },
+            { question: "e)", attendu: "-12 ; -11" },
           ],
           correction:
-            "a) Le nombre qui suit $x$ est $x + 1$. Leur produit est $x(x + 1)$, qui doit valoir $132$ : $x(x + 1) = 132$.\nb) Je calcule $x(x + 1)$ pour chaque valeur : $9 \\times 10 = 90$ ; $10 \\times 11 = 110$ ; $11 \\times 12 = 132$ ; $12 \\times 13 = 156$. C'est $x = 11$ : les nombres sont $11$ et $12$.\n⭐ Le produit grandit avec $x$ : inutile d'essayer au-delà de $12$, on s'éloigne de $132$.\nc) $(-12) \\times (-12 + 1) = (-12) \\times (-11) = 132$. ✓ Les nombres sont alors $-12$ et $-11$.\n⛔ Le piège : s'arrêter à la première solution trouvée. Le produit de deux nombres négatifs est positif : il y a une deuxième réponse.\nRéponse : $11$ et $12$, ou $-12$ et $-11$.",
+            "a) Le nombre qui suit $x$ est $x + 1$. Leur produit est $x(x + 1)$, qui doit valoir $132$ : $x(x + 1) = 132$.\nb) Je calcule $x(x + 1)$ pour chaque valeur : $9 \\times 10 = 90$ ; $10 \\times 11 = 110$ ; $11 \\times 12 = 132$ ; $12 \\times 13 = 156$.\nc) C'est $x = 11$ : les nombres sont $11$ et $12$.\n⭐ Le produit grandit avec $x$ : inutile d'essayer au-delà de $12$, on s'éloigne de $132$.\nd) $(-12) \\times (-12 + 1) = (-12) \\times (-11) = 132$. ✓\ne) Les nombres sont alors $-12$ et $-11$.\n⛔ Le piège : s'arrêter à la première solution trouvée. Le produit de deux nombres négatifs est positif : il y a une deuxième réponse.\nRéponse : $11$ et $12$, ou $-12$ et $-11$.",
           schema: tableau(["x", "9", "10", "11", "12"], ["x(x + 1)", 90, 110, 132, 156]),
           micros: ["equation_verifier", "equation_defi"],
         },
@@ -370,35 +371,35 @@ export const exercicesEquations3e: FicheExercicesData = {
         {
           titre: "Quel loueur de vélos ?",
           enonce:
-            "Pour une balade à vélo, deux loueurs proposent :\n• loueur A : $3$ € par heure ;\n• loueur B : $6$ € de prise en charge, puis $1{,}50$ € par heure.\na) Calculer le prix de $2$ heures chez chacun.\nb) On note $x$ le nombre d'heures. Écrire le prix chez A et chez B en fonction de $x$.\nc) Pour quelle durée les deux prix sont-ils égaux ? Quel est alors ce prix ?\nd) Quel loueur choisir pour une journée de $6$ heures ?",
+            "Pour une balade à vélo, deux loueurs proposent :\n• loueur A : $3$ € par heure ;\n• loueur B : $6$ € de prise en charge, puis $1{,}50$ € par heure.\na) Calculer le prix de $2$ heures chez chacun.\nb) On note $x$ le nombre d'heures. Écrire le prix chez A et chez B en fonction de $x$.\nc) Pour quelle durée les deux prix sont-ils égaux ?\nd) Quel est alors ce prix ?\ne) Quel loueur choisir pour une journée de $6$ heures ?",
           reponses: [
             { question: "a) A", attendu: "6" },
             { question: "a) B", attendu: "9" },
             { question: "b) A", attendu: "3x" },
             { question: "b) B", attendu: "6+1,5x" },
-            { question: "c) durée", attendu: "4" },
-            { question: "c) prix", attendu: "12" },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: "12" },
             { question: "d)", attendu: ["B", "loueur B", "le loueur B"] },
           ],
           correction:
-            "a) A : $3 \\times 2 = 6$ €. B : $6 + 1{,}5 \\times 2 = 9$ €. Pour $2$ heures, A est moins cher.\nb) Chez A, le prix est $3x$. Chez B, il est $6 + 1{,}5x$.\nc) Je cherche $x$ tel que $3x = 6 + 1{,}5x$. Je retire $1{,}5x$ des deux côtés : $1{,}5x = 6$. Je divise par $1{,}5$ : $x = 4$.\nPour $4$ heures, A coûte $3 \\times 4 = 12$ € et B coûte $6 + 1{,}5 \\times 4 = 12$ €. ✓\nd) A : $3 \\times 6 = 18$ €. B : $6 + 1{,}5 \\times 6 = 15$ €. Pour $6$ heures, B est moins cher.\n⭐ Le dessin : la droite bleue (A) et la droite orange (B) se croisent au point $(4\\,;\\,12)$. Avant $4$ heures, la bleue est en dessous : A est moins cher ; après, c'est B.\n⛔ Le piège : conclure du a) que A est toujours moins cher. Le prix fixe de B pèse de moins en moins quand la durée grandit.\nRéponse : les prix sont égaux pour $4$ heures ($12$ €) ; pour $6$ heures, je choisis le loueur B ($15$ € contre $18$ €).",
+            "a) A : $3 \\times 2 = 6$ €. B : $6 + 1{,}5 \\times 2 = 9$ €. Pour $2$ heures, A est moins cher.\nb) Chez A, le prix est $3x$. Chez B, il est $6 + 1{,}5x$.\nc) Je cherche $x$ tel que $3x = 6 + 1{,}5x$. Je retire $1{,}5x$ des deux côtés : $1{,}5x = 6$. Je divise par $1{,}5$ : $x = 4$.\nd) Pour $4$ heures, A coûte $3 \\times 4 = 12$ € et B coûte $6 + 1{,}5 \\times 4 = 12$ €. ✓\ne) A : $3 \\times 6 = 18$ €. B : $6 + 1{,}5 \\times 6 = 15$ €. Pour $6$ heures, B est moins cher.\n⭐ Le dessin : la droite bleue (A) et la droite orange (B) se croisent au point $(4\\,;\\,12)$. Avant $4$ heures, la bleue est en dessous : A est moins cher ; après, c'est B.\n⛔ Le piège : conclure du a) que A est toujours moins cher. Le prix fixe de B pèse de moins en moins quand la durée grandit.\nRéponse : c) les prix sont égaux pour $4$ heures ; d) ce prix est alors $12$ € ; e) pour $6$ heures, je choisis le loueur B ($15$ € contre $18$ €).",
           schema: repere([-1, 8, -2, 20], [{ q: [0, 3, 0] }, { q: [0, 1.5, 6], couleur: ORANGE }], [{ x: 4, y: 12, label: "4 ; 12" }]),
           micros: ["equation_probleme"],
         },
         {
           titre: "Le triathlon olympique",
           enonce:
-            "Un triathlon enchaîne natation, vélo et course à pied, pour $51{,}5$ km au total. Le parcours à vélo fait $30$ km de plus que la course à pied, et la natation $8{,}5$ km de moins que la course à pied.\na) On note $x$ la longueur de la course à pied, en km. Exprimer les deux autres parcours en fonction de $x$.\nb) Écrire une équation, puis la résoudre.\nc) Donner la longueur de chaque parcours.",
+            "Un triathlon enchaîne natation, vélo et course à pied, pour $51{,}5$ km au total. Le parcours à vélo fait $30$ km de plus que la course à pied, et la natation $8{,}5$ km de moins que la course à pied.\na) On note $x$ la longueur de la course à pied, en km. Exprimer les deux autres parcours en fonction de $x$.\nb) Écrire une équation.\nc) Résoudre cette équation.\nd) Donner la longueur de chaque parcours.",
           reponses: [
             { question: "a) vélo", attendu: "x+30" },
             { question: "a) nat.", attendu: "x-8,5" },
-            { question: "b)", attendu: "10" },
-            { question: "c) nat.", attendu: "1,5" },
-            { question: "c) vélo", attendu: "40" },
-            { question: "c) pied", attendu: "10" },
+            { question: "c)", attendu: "10" },
+            { question: "d) nat.", attendu: "1,5" },
+            { question: "d) vélo", attendu: "40" },
+            { question: "d) pied", attendu: "10" },
           ],
           correction:
-            "a) Vélo : $x + 30$. Natation : $x - 8{,}5$.\nb) La somme des trois parcours vaut $51{,}5$ km : $x + (x + 30) + (x - 8{,}5) = 51{,}5$.\nJe réduis : $3x + 21{,}5 = 51{,}5$. Je retire $21{,}5$ : $3x = 30$. Donc $x = 10$.\nc) Course à pied : $10$ km. Vélo : $10 + 30 = 40$ km. Natation : $10 - 8{,}5 = 1{,}5$ km.\n⭐ Je vérifie dans l'énoncé : $10 + 40 + 1{,}5 = 51{,}5$. ✓ Ce sont bien les distances d'un triathlon olympique.\n⛔ Le piège : écrire $x + 30 - 8{,}5 = 51{,}5$, en oubliant que chaque parcours contient un $x$. Il y a TROIS $x$, un par parcours.\nRéponse : $1{,}5$ km de natation, $40$ km de vélo et $10$ km de course à pied.",
+            "a) Vélo : $x + 30$. Natation : $x - 8{,}5$.\nb) La somme des trois parcours vaut $51{,}5$ km : $x + (x + 30) + (x - 8{,}5) = 51{,}5$.\nc) Je réduis : $3x + 21{,}5 = 51{,}5$. Je retire $21{,}5$ : $3x = 30$. Donc $x = 10$.\nd) Course à pied : $10$ km. Vélo : $10 + 30 = 40$ km. Natation : $10 - 8{,}5 = 1{,}5$ km.\n⭐ Je vérifie dans l'énoncé : $10 + 40 + 1{,}5 = 51{,}5$. ✓ Ce sont bien les distances d'un triathlon olympique.\n⛔ Le piège : écrire $x + 30 - 8{,}5 = 51{,}5$, en oubliant que chaque parcours contient un $x$. Il y a TROIS $x$, un par parcours.\nRéponse : $1{,}5$ km de natation, $40$ km de vélo et $10$ km de course à pied.",
           schema: balance([
             { g: "3x + 21.5", d: "51.5" },
             { g: "3x", d: "30", op: "−21.5" },
@@ -423,17 +424,17 @@ export const exercicesEquations3e: FicheExercicesData = {
         {
           titre: "L'échappée",
           enonce:
-            "Dans une étape du Tour de France, un coureur échappé roule à $45$ km/h. Le peloton passe au même panneau $6$ minutes plus tard et roule à $54$ km/h. L'arrivée est à $25$ km de ce panneau.\na) Quelle avance, en km, l'échappé a-t-il quand le peloton passe au panneau ?\nb) On note $t$ le temps, en heures, depuis le passage du peloton. Exprimer la distance au panneau du peloton, puis celle de l'échappé.\nc) Au bout de combien de minutes le peloton rattrape-t-il l'échappé ? À quelle distance du panneau ?\nd) L'échappé gagne-t-il l'étape ?",
+            "Dans une étape du Tour de France, un coureur échappé roule à $45$ km/h. Le peloton passe au même panneau $6$ minutes plus tard et roule à $54$ km/h. L'arrivée est à $25$ km de ce panneau.\na) Quelle avance, en km, l'échappé a-t-il quand le peloton passe au panneau ?\nb) On note $t$ le temps, en heures, depuis le passage du peloton. Exprimer la distance au panneau du peloton.\nc) Exprimer la distance au panneau de l'échappé, en fonction de $t$.\nd) Au bout de combien de minutes le peloton rattrape-t-il l'échappé ?\ne) À quelle distance du panneau le peloton rattrape-t-il l'échappé ?\nf) L'échappé gagne-t-il l'étape ?",
           reponses: [
             { question: "a)", attendu: "4,5", unite: "km" },
-            { question: "b) pel.", attendu: "54t" },
-            { question: "b) éch.", attendu: "4,5+45t" },
-            { question: "c) min", attendu: "30" },
-            { question: "c) km", attendu: "27", unite: "km" },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: "54t" },
+            { question: "c)", attendu: "4,5+45t" },
+            { question: "d)", attendu: "30" },
+            { question: "e)", attendu: "27", unite: "km" },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $6$ min, c'est $\\dfrac{6}{60} = 0{,}1$ h. En $0{,}1$ h à $45$ km/h, l'échappé parcourt $45 \\times 0{,}1 = 4{,}5$ km.\nb) Distance = vitesse × temps. Le peloton est à $54t$ km du panneau ; l'échappé, parti avec $4{,}5$ km d'avance, est à $4{,}5 + 45t$ km.\nc) Le peloton rattrape l'échappé quand ils sont au même endroit : $54t = 4{,}5 + 45t$. Je retire $45t$ : $9t = 4{,}5$. Donc $t = 0{,}5$ h, soit $30$ min.\nÀ ce moment, le peloton est à $54 \\times 0{,}5 = 27$ km du panneau.\n⭐ Le tableau le confirme : toutes les $10$ minutes, le peloton reprend $1{,}5$ km, et l'écart de $4{,}5$ km est comblé en $30$ minutes.\nd) Le rattrapage aurait lieu à $27$ km, mais l'arrivée est à $25$ km : l'échappé franchit la ligne avant d'être repris. Il gagne.\n⛔ Le piège : écrire $54t = 45t$, en oubliant l'avance. Cette équation a pour seule solution $t = 0$ : elle dit que le peloton rattrape l'échappé au panneau, ce qui est faux.\nRéponse : le peloton le rattraperait au bout de $30$ minutes, à $27$ km du panneau ; l'arrivée étant à $25$ km, l'échappé gagne l'étape.",
+            "a) $6$ min, c'est $\\dfrac{6}{60} = 0{,}1$ h. En $0{,}1$ h à $45$ km/h, l'échappé parcourt $45 \\times 0{,}1 = 4{,}5$ km.\nb) Distance = vitesse × temps. Le peloton est à $54t$ km du panneau.\nc) L'échappé, parti avec $4{,}5$ km d'avance, est à $4{,}5 + 45t$ km.\nd) Le peloton rattrape l'échappé quand ils sont au même endroit : $54t = 4{,}5 + 45t$. Je retire $45t$ : $9t = 4{,}5$. Donc $t = 0{,}5$ h, soit $30$ min.\ne) À ce moment, le peloton est à $54 \\times 0{,}5 = 27$ km du panneau.\n⭐ Le tableau le confirme : toutes les $10$ minutes, le peloton reprend $1{,}5$ km, et l'écart de $4{,}5$ km est comblé en $30$ minutes.\nf) Le rattrapage aurait lieu à $27$ km, mais l'arrivée est à $25$ km : l'échappé franchit la ligne avant d'être repris. Il gagne.\n⛔ Le piège : écrire $54t = 45t$, en oubliant l'avance. Cette équation a pour seule solution $t = 0$ : elle dit que le peloton rattrape l'échappé au panneau, ce qui est faux.\nRéponse : d) le peloton le rattraperait au bout de $30$ minutes ; e) à $27$ km du panneau ; f) l'arrivée étant à $25$ km, l'échappé gagne l'étape.",
           schema: tableauProba(
             ["t (min)", "0", "10", "20", "30"],
             [

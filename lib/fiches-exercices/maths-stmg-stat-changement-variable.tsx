@@ -75,7 +75,7 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une paysagiste pose du gazon en rouleaux sur des pelouses carrées. Elle relève le côté $c$ de chaque pelouse, en mètres, et le prix de la pose, en euros.\na) Calcule $u = c^2$ pour chaque pelouse. Que représente $u$ ?\nb) Pourquoi le prix dépend-il de $c^2$ plutôt que de $c$ ?",
+            "Une paysagiste pose du gazon en rouleaux sur des pelouses carrées. Elle relève le côté $c$ de chaque pelouse, en mètres, et le prix de la pose, en euros.\na) Calcule $u = c^2$ pour chaque pelouse.\nb) Que représente $u$ ?\nc) Pourquoi le prix dépend-il de $c^2$ plutôt que de $c$ ?",
           figure: grille(["côté c (m)", "prix (€)"], [
             [2, 35],
             [3, 75],
@@ -87,7 +87,7 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
             { question: "a)", attendu: "4 ; 9 ; 16 ; 25 ; 36", ordre: true },
           ],
           correction:
-            "a) $2^2 = 4$ ; $3^2 = 9$ ; $4^2 = 16$ ; $5^2 = 25$ ; $6^2 = 36$. $u$ est la surface de la pelouse, en m².\nb) Le gazon se vend au mètre carré : le prix suit la SURFACE. Quand le côté double, la surface est multipliée par 4.\n⛔ Le piège au a) : calculer $2 \\times c$ au lieu de $c^2$. $c^2 = c \\times c$ : $5^2 = 25$, pas 10.\nRéponse : a) 4, 9, 16, 25, 36 m² ; b) le prix suit la surface.",
+            "a) $2^2 = 4$ ; $3^2 = 9$ ; $4^2 = 16$ ; $5^2 = 25$ ; $6^2 = 36$.\nb) $u$ est la surface de la pelouse, en m².\nc) Le gazon se vend au mètre carré : le prix suit la SURFACE. Quand le côté double, la surface est multipliée par 4.\n⛔ Le piège au a) : calculer $2 \\times c$ au lieu de $c^2$. $c^2 = c \\times c$ : $5^2 = 25$, pas 10.\nRéponse : a) 4, 9, 16, 25, 36 m² ; b) la surface de la pelouse ; c) le prix suit la surface.",
           micros: ["statT_cv_appliquer"],
         },
         {
@@ -112,13 +112,14 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un chargé de communication suit les vues d'une vidéo, jour après jour : 200 ; 800 ; 3 200 ; 12 800.\na) Calcule $Y = \\log y$ pour chaque jour. Arrondis au millième.\nb) Calcule les hausses de $Y$ d'un jour au suivant. Que remarques-tu ?",
+            "Un chargé de communication suit les vues d'une vidéo, jour après jour : 200 ; 800 ; 3 200 ; 12 800.\na) Calcule $Y = \\log y$ pour chaque jour. Arrondis au millième.\nb) Calcule les hausses de $Y$ d'un jour au suivant.\nc) Ces hausses sont-elles constantes ?",
           reponses: [
             { question: "a)", attendu: "2,301 ; 2,903 ; 3,505 ; 4,107", tolerance: 0.001, ordre: true },
             { question: "b)", attendu: "0,602", tolerance: 0.001 },
+            { question: "c)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $\\log 200 \\approx 2{,}301$ ; $\\log 800 \\approx 2{,}903$ ; $\\log 3200 \\approx 3{,}505$ ; $\\log 12800 \\approx 4{,}107$.\nb) $2{,}903 - 2{,}301 = 0{,}602$ ; $3{,}505 - 2{,}903 = 0{,}602$ ; $4{,}107 - 3{,}505 = 0{,}602$. Les hausses de $Y$ sont constantes.\n⭐ Chaque jour, les vues sont multipliées par 4, et $\\log 4 \\approx 0{,}602$ : le logarithme change une multiplication en addition. Les points $(x ; Y)$ sont alignés.\n⛔ Le piège : chercher des hausses constantes dans les vues elles-mêmes : 600, 2 400, 9 600. Elles grandissent ; ce sont les QUOTIENTS qui sont constants.\nRéponse : a) 2,301 ; 2,903 ; 3,505 ; 4,107 ; b) des hausses constantes de 0,602.",
+            "a) $\\log 200 \\approx 2{,}301$ ; $\\log 800 \\approx 2{,}903$ ; $\\log 3200 \\approx 3{,}505$ ; $\\log 12800 \\approx 4{,}107$.\nb) $2{,}903 - 2{,}301 = 0{,}602$ ; $3{,}505 - 2{,}903 = 0{,}602$ ; $4{,}107 - 3{,}505 = 0{,}602$.\nc) Oui : les hausses de $Y$ sont constantes.\n⭐ Chaque jour, les vues sont multipliées par 4, et $\\log 4 \\approx 0{,}602$ : le logarithme change une multiplication en addition. Les points $(x ; Y)$ sont alignés.\n⛔ Le piège : chercher des hausses constantes dans les vues elles-mêmes : 600, 2 400, 9 600. Elles grandissent ; ce sont les QUOTIENTS qui sont constants.\nRéponse : a) 2,301 ; 2,903 ; 3,505 ; 4,107 ; b) 0,602 à chaque fois ; c) oui, constantes.",
           schema: ecranSeulement(
             nuage([0, 5, 1, 2, 4.5, 0.5], [
               { x: 1, y: 2.301 },
@@ -164,14 +165,15 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un responsable des achats reprend l'ajustement de l'exercice 4 : $c = 60z + 2$, avec $z = \\dfrac{1}{q}$, où $q$ est la quantité produite en centaines et $c$ le coût moyen d'une pièce en euros.\na) Exprime $c$ en fonction de $q$.\nb) Quel coût moyen prévoir pour 800 pièces ? Pour 150 pièces ?\nc) Que devient le coût moyen quand la production devient très grande ?",
+            "Un responsable des achats reprend l'ajustement de l'exercice 4 : $c = 60z + 2$, avec $z = \\dfrac{1}{q}$, où $q$ est la quantité produite en centaines et $c$ le coût moyen d'une pièce en euros.\na) Exprime $c$ en fonction de $q$.\nb) Quel coût moyen prévoir pour 800 pièces ?\nc) Quel coût moyen prévoir pour 150 pièces ?\nd) Que devient le coût moyen quand la production devient très grande ?",
           reponses: [
             { question: "a)", attendu: "c = 60/q + 2" },
-            { question: "b)", attendu: "9,5 ; 42", ordre: true },
-            { question: "c)", attendu: "2" },
+            { question: "b)", attendu: "9,5" },
+            { question: "c)", attendu: "42" },
+            { question: "d)", attendu: "2" },
           ],
           correction:
-            "a) Je remplace $z$ par $\\dfrac{1}{q}$ : $c = \\dfrac{60}{q} + 2$.\nb) 800 pièces : $q = 8$, $c = \\dfrac{60}{8} + 2 = 7{,}5 + 2 = 9{,}5$ €.\n150 pièces : $q = 1{,}5$, $c = \\dfrac{60}{1{,}5} + 2 = 40 + 2 = 42$ €.\nc) $\\dfrac{60}{q}$ devient très petit : le coût moyen se rapproche de 2 €, le coût de la matière de chaque pièce. Les 60 centaines d'euros de coûts fixes se partagent entre de plus en plus de pièces.\n⛔ Le piège au b) : remplacer $q$ par 800. La quantité est comptée en centaines.\nRéponse : a) $c = \\dfrac{60}{q} + 2$ ; b) 9,50 € et 42 € ; c) il se rapproche de 2 €.",
+            "a) Je remplace $z$ par $\\dfrac{1}{q}$ : $c = \\dfrac{60}{q} + 2$.\nb) 800 pièces : $q = 8$, $c = \\dfrac{60}{8} + 2 = 7{,}5 + 2 = 9{,}5$ €.\nc) 150 pièces : $q = 1{,}5$, $c = \\dfrac{60}{1{,}5} + 2 = 40 + 2 = 42$ €.\nd) $\\dfrac{60}{q}$ devient très petit : le coût moyen se rapproche de 2 €, le coût de la matière de chaque pièce. Les 60 centaines d'euros de coûts fixes se partagent entre de plus en plus de pièces.\n⛔ Le piège au b) : remplacer $q$ par 800. La quantité est comptée en centaines.\nRéponse : a) $c = \\dfrac{60}{q} + 2$ ; b) 9,50 € ; c) 42 € ; d) il se rapproche de 2 €.",
           schema: ecranSeulement(
             nuage([0, 10, 1, 0, 70, 10], [
               { x: 1, y: 62 },
@@ -188,14 +190,15 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un poseur de gazon, collègue de la paysagiste de l'exercice 1, a ajusté le prix de la pose $p$, en euros, en fonction de la surface $u = c^2$ : $p = 8u + 3$.\na) Exprime $p$ en fonction du côté $c$.\nb) Quel prix pour une pelouse carrée de 7 m de côté ? De 10 m ?\nc) Le côté passe de 5 m à 10 m. Le prix double-t-il ?",
+            "Un poseur de gazon, collègue de la paysagiste de l'exercice 1, a ajusté le prix de la pose $p$, en euros, en fonction de la surface $u = c^2$ : $p = 8u + 3$.\na) Exprime $p$ en fonction du côté $c$.\nb) Quel prix pour une pelouse carrée de 7 m de côté ?\nc) Quel prix pour une pelouse carrée de 10 m de côté ?\nd) Le côté passe de 5 m à 10 m. Le prix double-t-il ?",
           reponses: [
             { question: "a)", attendu: "p = 8c^2 + 3" },
-            { question: "b)", attendu: "395 ; 803", ordre: true },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "395" },
+            { question: "c)", attendu: "803" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Je remplace $u$ par $c^2$ : $p = 8c^2 + 3$.\nb) $c = 7$ : $p = 8 \\times 49 + 3 = 392 + 3 = 395$ €. $c = 10$ : $p = 8 \\times 100 + 3 = 803$ €.\nc) À 5 m : $8 \\times 25 + 3 = 203$ €. À 10 m : 803 €, presque 4 fois plus : la surface est multipliée par 4, pas par 2.\n⛔ Le piège au b) : calculer $8 \\times 7 + 3 = 59$. On ajuste en $u = c^2$ : il faut d'abord élever le côté au carré.\nRéponse : a) $p = 8c^2 + 3$ ; b) 395 € et 803 € ; c) non, presque 4 fois plus.",
+            "a) Je remplace $u$ par $c^2$ : $p = 8c^2 + 3$.\nb) $c = 7$ : $p = 8 \\times 49 + 3 = 392 + 3 = 395$ €.\nc) $c = 10$ : $p = 8 \\times 100 + 3 = 803$ €.\nd) À 5 m : $8 \\times 25 + 3 = 203$ €. À 10 m : 803 €, presque 4 fois plus : la surface est multipliée par 4, pas par 2.\n⛔ Le piège au b) : calculer $8 \\times 7 + 3 = 59$. On ajuste en $u = c^2$ : il faut d'abord élever le côté au carré.\nRéponse : a) $p = 8c^2 + 3$ ; b) 395 € ; c) 803 € ; d) non, presque 4 fois plus.",
           schema: ecranSeulement(
             nuage([0, 40, 5, 0, 350, 50], [
               { x: 4, y: 35 },
@@ -209,7 +212,7 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un data analyst suit le nombre d'utilisateurs actifs d'un réseau social, en milliers, à la fin de chacun des six premiers mois : 12 ; 18 ; 27 ; 40 ; 61 ; 91. Il a placé les points $(x ; Y)$, avec $Y = \\log y$ arrondi au millième : 1,079 ; 1,255 ; 1,431 ; 1,602 ; 1,785 ; 1,959.\na) Le nuage transformé est-il presque aligné ?\nb) Calcule les hausses de $Y$. Que peut-on conjecturer sur l'évolution de $y$ ?\nc) $10^{0{,}176} \\approx 1{,}5$. Traduis en pourcentage.",
+            "Un data analyst suit le nombre d'utilisateurs actifs d'un réseau social, en milliers, à la fin de chacun des six premiers mois : 12 ; 18 ; 27 ; 40 ; 61 ; 91. Il a placé les points $(x ; Y)$, avec $Y = \\log y$ arrondi au millième : 1,079 ; 1,255 ; 1,431 ; 1,602 ; 1,785 ; 1,959.\na) Le nuage transformé est-il presque aligné ?\nb) Calcule les hausses de $Y$.\nc) Que peut-on conjecturer sur l'évolution de $y$ ?\nd) $10^{0{,}176} \\approx 1{,}5$. Traduis en pourcentage.",
           figure: nuage([0, 7, 1, 1, 2.2, 0.2], [
             { x: 1, y: 1.079 },
             { x: 2, y: 1.255 },
@@ -220,10 +223,10 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
           ], { noms: ["rang du mois", "Y = log y"] }),
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "c)", attendu: ["50 %", "+50 %"] },
+            { question: "d)", attendu: ["50 %", "+50 %"] },
           ],
           correction:
-            "a) Oui : les six points se rapprochent d'une droite.\nb) $0{,}176$ ; $0{,}176$ ; $0{,}171$ ; $0{,}183$ ; $0{,}174$ : des hausses presque constantes, autour de $0{,}176$.\nAjouter $0{,}176$ au logarithme, c'est multiplier $y$ par $10^{0{,}176}$ : chaque mois, le nombre d'utilisateurs est multiplié par un même nombre.\nc) Multiplier par $1{,}5$, c'est augmenter de 50 % par mois.\n⛔ Le piège : conclure que $y$ augmente « de 0,176 millier par mois ». Une hausse constante de $\\log y$ est une hausse constante en POURCENTAGE de $y$.\nRéponse : a) oui ; b) $y$ est multiplié par un même nombre chaque mois ; c) + 50 % par mois.",
+            "a) Oui : les six points se rapprochent d'une droite.\nb) $0{,}176$ ; $0{,}176$ ; $0{,}171$ ; $0{,}183$ ; $0{,}174$ : des hausses presque constantes, autour de $0{,}176$.\nc) Ajouter $0{,}176$ au logarithme, c'est multiplier $y$ par $10^{0{,}176}$ : chaque mois, le nombre d'utilisateurs est multiplié par un même nombre.\nd) Multiplier par $1{,}5$, c'est augmenter de 50 % par mois.\n⛔ Le piège : conclure que $y$ augmente « de 0,176 millier par mois ». Une hausse constante de $\\log y$ est une hausse constante en POURCENTAGE de $y$.\nRéponse : a) oui ; b) environ 0,176 à chaque fois ; c) $y$ est multiplié par un même nombre chaque mois ; d) + 50 % par mois.",
           micros: ["statT_cv_lire"],
         },
       ],
@@ -270,7 +273,7 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un analyste de la transition énergétique étudie la production d'électricité solaire en France (source : RTE). On note $x$ le rang de l'année (2015 a le rang 0) et $Y = \\log y$, arrondi au millième.\na) Calcule les deux valeurs de $Y$ manquantes.\nb) Le nuage $(x ; Y)$ est-il presque aligné ?\nc) La calculatrice donne $Y = 0{,}0564x + 0{,}8503$ (coefficients au dix-millième). Exprime $y$ en fonction de $x$.\nd) Calcule $10^{0{,}0564}$ au millième. De quel pourcentage la production augmente-t-elle chaque année, selon ce modèle ?\ne) Que donne le modèle pour 2019 ? RTE a mesuré 11,6 TWh.",
+            "Un analyste de la transition énergétique étudie la production d'électricité solaire en France (source : RTE). On note $x$ le rang de l'année (2015 a le rang 0) et $Y = \\log y$, arrondi au millième.\na) Calcule les deux valeurs de $Y$ manquantes.\nb) Le nuage $(x ; Y)$ est-il presque aligné ?\nc) La calculatrice donne $Y = 0{,}0564x + 0{,}8503$ (coefficients au dix-millième). Exprime $y$ en fonction de $x$.\nd) Calcule $10^{0{,}0564}$ au millième.\ne) De quel pourcentage la production augmente-t-elle chaque année, selon ce modèle ?\nf) Que donne le modèle pour 2019 ? RTE a mesuré 11,6 TWh.",
           figure: grille(["année", "solaire (TWh)", "Y = log y"], [
             [2015, 7.4, "?"],
             [2016, 8.3, 0.919],
@@ -286,11 +289,12 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
             { question: "a)", attendu: "0,869 ; 1,334", tolerance: 0.001, ordre: true },
             { question: "b)", attendu: ["oui", "vrai"] },
             { question: "c)", attendu: "y = 10^(0,0564x + 0,8503)" },
-            { question: "d)", attendu: "13,9 %", tolerance: 0.001 },
-            { question: "e)", attendu: "11,9", tolerance: 0.1 },
+            { question: "d)", attendu: "1,139", tolerance: 0.001 },
+            { question: "e)", attendu: "13,9 %", tolerance: 0.001 },
+            { question: "f)", attendu: "11,9", tolerance: 0.1 },
           ],
           correction:
-            "a) $\\log 7{,}4 \\approx 0{,}869$ et $\\log 21{,}6 \\approx 1{,}334$.\nb) Oui : les points montent presque régulièrement, avec un bond en 2022, année d'installations record.\nc) $\\log y = 0{,}0564x + 0{,}8503$, donc $y = 10^{0{,}0564x + 0{,}8503}$.\nd) $10^{0{,}0564} \\approx 1{,}139$ : chaque année, la production est multipliée par environ 1,139, soit une hausse d'environ 13,9 % par an.\ne) 2019 : $x = 4$. $y = 10^{0{,}0564 \\times 4 + 0{,}8503} = 10^{1{,}0759} \\approx 11{,}9$ TWh, contre 11,6 mesurés : le modèle est proche.\n⛔ Le piège au d) : lire 0,0564 comme une hausse de 5,64 %. Le coefficient porte sur le LOGARITHME ; le multiplicateur est $10^{0{,}0564}$.\nRéponse : a) 0,869 et 1,334 ; b) oui ; c) $y = 10^{0{,}0564x + 0{,}8503}$ ; d) environ + 13,9 % par an ; e) environ 11,9 TWh.",
+            "a) $\\log 7{,}4 \\approx 0{,}869$ et $\\log 21{,}6 \\approx 1{,}334$.\nb) Oui : les points montent presque régulièrement, avec un bond en 2022, année d'installations record.\nc) $\\log y = 0{,}0564x + 0{,}8503$, donc $y = 10^{0{,}0564x + 0{,}8503}$.\nd) $10^{0{,}0564} \\approx 1{,}139$.\ne) Chaque année, la production est multipliée par environ 1,139, soit une hausse d'environ 13,9 % par an.\nf) 2019 : $x = 4$. $y = 10^{0{,}0564 \\times 4 + 0{,}8503} = 10^{1{,}0759} \\approx 11{,}9$ TWh, contre 11,6 mesurés : le modèle est proche.\n⛔ Le piège au e) : lire 0,0564 comme une hausse de 5,64 %. Le coefficient porte sur le LOGARITHME ; le multiplicateur est $10^{0{,}0564}$.\nRéponse : a) 0,869 et 1,334 ; b) oui ; c) $y = 10^{0{,}0564x + 0{,}8503}$ ; d) environ 1,139 ; e) environ + 13,9 % par an ; f) environ 11,9 TWh.",
           micros: ["statT_cv_appliquer", "statT_cv_lire", "statT_cv_revenir"],
         },
         {
@@ -324,15 +328,16 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une fleuriste compose des bouquets ronds. Elle relève le diamètre du bouquet et le nombre de fleurs.\nDiamètre (cm) : 20, 30, 40, 50, 60. Fleurs : 13, 28, 50, 79, 113.\nElle hésite entre deux changements de variable : $u = d^2$, ou $Y = \\log y$.\na) Calcule $u$ pour chaque bouquet, puis $Y$ au millième.\nb) Calcule les hausses de $Y$ d'un bouquet au suivant. Sont-elles à peu près constantes ?\nc) Calcule, d'un bouquet au suivant, la hausse du nombre de fleurs divisée par la hausse de $u$. Au millième. Conclus : quel changement de variable choisir ?",
+            "Une fleuriste compose des bouquets ronds. Elle relève le diamètre du bouquet et le nombre de fleurs.\nDiamètre (cm) : 20, 30, 40, 50, 60. Fleurs : 13, 28, 50, 79, 113.\nElle hésite entre deux changements de variable : $u = d^2$, ou $Y = \\log y$.\na) Calcule $u$ pour chaque bouquet.\nb) Calcule $Y$ pour chaque bouquet, au millième.\nc) Calcule les hausses de $Y$ d'un bouquet au suivant.\nd) Ces hausses sont-elles à peu près constantes ?\ne) Calcule, d'un bouquet au suivant, la hausse du nombre de fleurs divisée par la hausse de $u$. Au millième.\nf) Quel changement de variable choisir ?",
           reponses: [
-            { question: "a) u", attendu: "400 ; 900 ; 1600 ; 2500 ; 3600", ordre: true },
-            { question: "a) Y", attendu: "1,114 ; 1,447 ; 1,699 ; 1,898 ; 2,053", tolerance: 0.001, ordre: true },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: ["u = d^2", "d^2", "u"] },
+            { question: "a)", attendu: "400 ; 900 ; 1600 ; 2500 ; 3600", ordre: true },
+            { question: "b)", attendu: "1,114 ; 1,447 ; 1,699 ; 1,898 ; 2,053", tolerance: 0.001, ordre: true },
+            { question: "c)", attendu: "0,333 ; 0,252 ; 0,199 ; 0,155", tolerance: 0.002, ordre: true },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: ["u = d^2", "d^2", "u"] },
           ],
           correction:
-            "a) $u$ : 400 ; 900 ; 1 600 ; 2 500 ; 3 600. $Y$ : $1{,}114$ ; $1{,}447$ ; $1{,}699$ ; $1{,}898$ ; $2{,}053$.\nb) $0{,}333$ ; $0{,}252$ ; $0{,}199$ ; $0{,}155$ : elles diminuent nettement. Le nuage $(d ; Y)$ se courbe.\nc) $\\dfrac{15}{500} = 0{,}03$ ; $\\dfrac{22}{700} \\approx 0{,}031$ ; $\\dfrac{29}{900} \\approx 0{,}032$ ; $\\dfrac{34}{1100} \\approx 0{,}031$ : presque constant. Le nuage $(u ; y)$ est presque aligné : on choisit $u = d^2$.\n⭐ C'est logique : le nombre de fleurs suit la SURFACE du bouquet, pas une croissance en pourcentage.\n⛔ Le piège : choisir le logarithme dès que le nuage de départ se courbe vers le haut. On teste, et on garde le changement qui aligne vraiment les points.\nRéponse : a) voir les listes ; b) non ; c) environ 0,03 à chaque fois, donc $u = d^2$.",
+            "a) $u$ : 400 ; 900 ; 1 600 ; 2 500 ; 3 600.\nb) $Y$ : $1{,}114$ ; $1{,}447$ ; $1{,}699$ ; $1{,}898$ ; $2{,}053$.\nc) $0{,}333$ ; $0{,}252$ ; $0{,}199$ ; $0{,}155$.\nd) Non : elles diminuent nettement. Le nuage $(d ; Y)$ se courbe.\ne) $\\dfrac{15}{500} = 0{,}03$ ; $\\dfrac{22}{700} \\approx 0{,}031$ ; $\\dfrac{29}{900} \\approx 0{,}032$ ; $\\dfrac{34}{1100} \\approx 0{,}031$ : presque constant.\nf) Le nuage $(u ; y)$ est presque aligné : on choisit $u = d^2$.\n⭐ C'est logique : le nombre de fleurs suit la SURFACE du bouquet, pas une croissance en pourcentage.\n⛔ Le piège : choisir le logarithme dès que le nuage de départ se courbe vers le haut. On teste, et on garde le changement qui aligne vraiment les points.\nRéponse : a) et b) voir les listes ; c) 0,333 ; 0,252 ; 0,199 ; 0,155 ; d) non ; e) environ 0,03 à chaque fois ; f) $u = d^2$.",
           schema: ecranSeulement(
             nuage([0, 4000, 500, 0, 120, 20], [
               { x: 400, y: 13 },
@@ -346,16 +351,17 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une gestionnaire de patrimoine modélise la valeur d'un placement, en euros, au bout de $x$ années : $\\log y = 0{,}0414x + 3$.\na) Exprime $y$ en fonction de $x$. Quelle est la valeur de départ ?\nb) Calcule $10^{0{,}0414}$ au centième. Quel est le taux d'intérêt annuel ?\nc) Quelle valeur au bout de 10 ans ? Arrondis à l'euro.\nd) Au bout de combien d'années le placement aura-t-il doublé ? Utilise $\\log 2000 \\approx 3{,}301$.",
+            "Une gestionnaire de patrimoine modélise la valeur d'un placement, en euros, au bout de $x$ années : $\\log y = 0{,}0414x + 3$.\na) Exprime $y$ en fonction de $x$.\nb) Quelle est la valeur de départ ?\nc) Calcule $10^{0{,}0414}$ au centième.\nd) Quel est le taux d'intérêt annuel ?\ne) Quelle valeur au bout de 10 ans ? Arrondis à l'euro.\nf) Au bout de combien d'années le placement aura-t-il doublé ? Utilise $\\log 2000 \\approx 3{,}301$.",
           reponses: [
-            { question: "a) y", attendu: "y = 10^(0,0414x + 3)" },
-            { question: "a) départ", attendu: "1000" },
-            { question: "b)", attendu: "10 %" },
-            { question: "c)", attendu: "2594", tolerance: 1 },
-            { question: "d)", attendu: ["8e année", "la 8e année", "8e", "8"] },
+            { question: "a)", attendu: "y = 10^(0,0414x + 3)" },
+            { question: "b)", attendu: "1000" },
+            { question: "c)", attendu: "1,10", tolerance: 0.005 },
+            { question: "d)", attendu: "10 %" },
+            { question: "e)", attendu: "2594", tolerance: 1 },
+            { question: "f)", attendu: ["8e année", "la 8e année", "8e", "8"] },
           ],
           correction:
-            "a) $y = 10^{0{,}0414x + 3}$. Pour $x = 0$ : $y = 10^{3} = 1000$ €.\nb) $10^{0{,}0414} \\approx 1{,}10$ : la valeur est multipliée par 1,10 chaque année, un taux de 10 % par an.\nc) $y = 10^{0{,}0414 \\times 10 + 3} = 10^{3{,}414} \\approx 2594$ €.\nd) Je résous $0{,}0414x + 3 = 3{,}301$ : $0{,}0414x = 0{,}301$, donc $x = 0{,}301 \\div 0{,}0414 \\approx 7{,}27$. Le placement double au cours de la 8e année.\n⛔ Le piège au c) : calculer $0{,}0414 \\times 10 + 3 = 3{,}414$ et annoncer 3,414 €. C'est le logarithme de la valeur.\nRéponse : a) $y = 10^{0{,}0414x + 3}$, 1 000 € ; b) 10 % ; c) environ 2 594 € ; d) au cours de la 8e année.",
+            "a) $y = 10^{0{,}0414x + 3}$.\nb) Pour $x = 0$ : $y = 10^{3} = 1000$ €.\nc) $10^{0{,}0414} \\approx 1{,}10$.\nd) La valeur est multipliée par 1,10 chaque année, un taux de 10 % par an.\ne) $y = 10^{0{,}0414 \\times 10 + 3} = 10^{3{,}414} \\approx 2594$ €.\nf) Je résous $0{,}0414x + 3 = 3{,}301$ : $0{,}0414x = 0{,}301$, donc $x = 0{,}301 \\div 0{,}0414 \\approx 7{,}27$. Le placement double au cours de la 8e année.\n⛔ Le piège au e) : calculer $0{,}0414 \\times 10 + 3 = 3{,}414$ et annoncer 3,414 €. C'est le logarithme de la valeur.\nRéponse : a) $y = 10^{0{,}0414x + 3}$ ; b) 1 000 € ; c) 1,10 ; d) 10 % ; e) environ 2 594 € ; f) au cours de la 8e année.",
           schema: ecranSeulement(
             nuage([0, 12, 2, 2.8, 3.6, 0.1], [], { noms: ["années", "log y"], droites: [[0.0414, 3]], lectures: [{ x: 10 }] }),
           ),
@@ -383,7 +389,7 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une pharmacologue mesure la concentration d'un médicament dans le sang, en mg/L, heure après heure après une injection.\na) Calcule $Y = \\log C$ pour chaque mesure, au millième.\nb) La calculatrice, sur ces valeurs arrondies, donne $Y = -0{,}1551t + 1{,}6022$. Exprime $C$ en fonction de $t$.\nc) Calcule $10^{-0{,}1551}$ au centième. Que perd le sang chaque heure ?\nd) Le médicament n'agit plus sous 5 mg/L. Avec $\\log 5 \\approx 0{,}699$, trouve au bout de combien de temps, en heures et minutes.",
+            "Une pharmacologue mesure la concentration d'un médicament dans le sang, en mg/L, heure après heure après une injection.\na) Calcule $Y = \\log C$ pour chaque mesure, au millième.\nb) La calculatrice, sur ces valeurs arrondies, donne $Y = -0{,}1551t + 1{,}6022$. Exprime $C$ en fonction de $t$.\nc) Calcule $10^{-0{,}1551}$ au centième.\nd) Quel pourcentage du médicament le sang perd-il chaque heure ?\ne) Le médicament n'agit plus sous 5 mg/L. Avec $\\log 5 \\approx 0{,}699$, trouve au bout de combien de temps, en heures et minutes.",
           figure: grille(["temps t (h)", "concentration C (mg/L)"], [
             [0, 40],
             [1, 28],
@@ -395,11 +401,12 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "1,602 ; 1,447 ; 1,292 ; 1,137 ; 0,982 ; 0,826", tolerance: 0.001, ordre: true },
             { question: "b)", attendu: "C = 10^(-0,1551t + 1,6022)" },
-            { question: "c)", attendu: ["30 %", "-30 %"] },
-            { question: "d)", attendu: ["5 h 49 min", "5 h 49", "5h49"] },
+            { question: "c)", attendu: "0,70", tolerance: 0.005 },
+            { question: "d)", attendu: ["30 %", "-30 %"] },
+            { question: "e)", attendu: ["5 h 49 min", "5 h 49", "5h49"] },
           ],
           correction:
-            "a) $1{,}602$ ; $1{,}447$ ; $1{,}292$ ; $1{,}137$ ; $0{,}982$ ; $0{,}826$.\nb) $C = 10^{-0{,}1551t + 1{,}6022}$.\nc) $10^{-0{,}1551} \\approx 0{,}70$ : chaque heure, la concentration est multipliée par 0,70. Le sang perd 30 % du médicament par heure.\nd) Je résous $-0{,}1551t + 1{,}6022 = 0{,}699$ : $0{,}1551t = 0{,}9032$, donc $t = 0{,}9032 \\div 0{,}1551 \\approx 5{,}82$ h. $0{,}82 \\times 60 \\approx 49$ minutes : environ 5 h 49 min.\n⛔ Le piège au d) : résoudre $-0{,}1551t + 1{,}6022 = 5$. On compare des logarithmes : il faut $\\log 5$, pas 5.\nRéponse : b) $C = 10^{-0{,}1551t + 1{,}6022}$ ; c) 30 % par heure ; d) environ 5 h 49 min.",
+            "a) $1{,}602$ ; $1{,}447$ ; $1{,}292$ ; $1{,}137$ ; $0{,}982$ ; $0{,}826$.\nb) $C = 10^{-0{,}1551t + 1{,}6022}$.\nc) $10^{-0{,}1551} \\approx 0{,}70$.\nd) Chaque heure, la concentration est multipliée par 0,70. Le sang perd 30 % du médicament par heure.\ne) Je résous $-0{,}1551t + 1{,}6022 = 0{,}699$ : $0{,}1551t = 0{,}9032$, donc $t = 0{,}9032 \\div 0{,}1551 \\approx 5{,}82$ h. $0{,}82 \\times 60 \\approx 49$ minutes : environ 5 h 49 min.\n⛔ Le piège au e) : résoudre $-0{,}1551t + 1{,}6022 = 5$. On compare des logarithmes : il faut $\\log 5$, pas 5.\nRéponse : b) $C = 10^{-0{,}1551t + 1{,}6022}$ ; c) environ 0,70 ; d) 30 % par heure ; e) environ 5 h 49 min.",
           micros: ["statT_cv_appliquer", "statT_cv_revenir"],
         },
         {
@@ -448,7 +455,7 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         {
           titre: "Le freinage",
           enonce:
-            "Une monitrice d'auto-école veut montrer à ses élèves l'effet de la vitesse sur la distance de freinage, sur route sèche (ordre de grandeur de la Sécurité routière). On note $x$ la vitesse en dizaines de km/h et $d$ la distance de freinage en mètres.\na) Calcule $x$, puis $u = x^2$, pour chaque vitesse.\nb) Le nuage $(u ; d)$ est-il presque aligné ?\nc) La calculatrice donne $d = 0{,}49u - 0{,}02$ (coefficients au centième). Exprime $d$ en fonction de $x$.\nd) Estime la distance de freinage à 80 km/h.\ne) Compare les distances à 50 et à 100 km/h. Que dire à un élève qui roule deux fois plus vite ?",
+            "Une monitrice d'auto-école veut montrer à ses élèves l'effet de la vitesse sur la distance de freinage, sur route sèche (ordre de grandeur de la Sécurité routière). On note $x$ la vitesse en dizaines de km/h et $d$ la distance de freinage en mètres.\na) Calcule $x$ pour chaque vitesse.\nb) Calcule $u = x^2$ pour chaque vitesse.\nc) Le nuage $(u ; d)$ est-il presque aligné ?\nd) La calculatrice donne $d = 0{,}49u - 0{,}02$ (coefficients au centième). Exprime $d$ en fonction de $x$.\ne) Estime la distance de freinage à 80 km/h.\nf) Calcule les distances de freinage à 50 et à 100 km/h.\ng) Par combien la distance de freinage est-elle multipliée quand on roule deux fois plus vite ?",
           figure: grille(["vitesse (km/h)", "freinage d (m)"], [
             [30, 4.4],
             [50, 12.3],
@@ -458,15 +465,16 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
             [130, 83.2],
           ]),
           reponses: [
-            { question: "a) x", attendu: "3 ; 5 ; 7 ; 9 ; 11 ; 13", ordre: true },
-            { question: "a) u", attendu: "9 ; 25 ; 49 ; 81 ; 121 ; 169", ordre: true },
-            { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c)", attendu: "d = 0,49x^2 - 0,02" },
-            { question: "d)", attendu: "31,34", tolerance: 0.4 },
-            { question: "e)", attendu: ["4", "4 fois plus", "quatre fois plus"] },
+            { question: "a)", attendu: "3 ; 5 ; 7 ; 9 ; 11 ; 13", ordre: true },
+            { question: "b)", attendu: "9 ; 25 ; 49 ; 81 ; 121 ; 169", ordre: true },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "d = 0,49x^2 - 0,02" },
+            { question: "e)", attendu: "31,34", tolerance: 0.4 },
+            { question: "f)", attendu: "12,23 ; 48,98", tolerance: 0.01, ordre: true },
+            { question: "g)", attendu: ["4", "4 fois plus", "quatre fois plus"] },
           ],
           correction:
-            "a) $x$ : 3, 5, 7, 9, 11, 13. $u = x^2$ : 9, 25, 49, 81, 121, 169.\nb) Oui : les six points $(u ; d)$ sont presque sur une droite. Le nuage $(x ; d)$, lui, se courbe vers le haut.\nc) Je remplace $u$ par $x^2$ : $d = 0{,}49x^2 - 0{,}02$.\nd) 80 km/h : $x = 8$. $d = 0{,}49 \\times 64 - 0{,}02 = 31{,}36 - 0{,}02 = 31{,}34$ m, soit environ 31 m.\ne) À 50 km/h : $d = 0{,}49 \\times 25 - 0{,}02 = 12{,}23$ m. À 100 km/h : $d = 0{,}49 \\times 100 - 0{,}02 = 48{,}98$ m. $48{,}98 \\div 12{,}23 \\approx 4$ : à vitesse double, la distance de freinage est multipliée par 4.\n⭐ Il faut encore y ajouter la distance parcourue pendant le temps de réaction, avant même de freiner.\n⛔ Le piège au d) : remplacer $x$ par 80. La vitesse est comptée en dizaines de km/h : $x = 8$, et $u = 64$.\nRéponse : c) $d = 0{,}49x^2 - 0{,}02$ ; d) environ 31 m ; e) quatre fois plus de distance.",
+            "a) $x$ : 3, 5, 7, 9, 11, 13.\nb) $u = x^2$ : 9, 25, 49, 81, 121, 169.\nc) Oui : les six points $(u ; d)$ sont presque sur une droite. Le nuage $(x ; d)$, lui, se courbe vers le haut.\nd) Je remplace $u$ par $x^2$ : $d = 0{,}49x^2 - 0{,}02$.\ne) 80 km/h : $x = 8$. $d = 0{,}49 \\times 64 - 0{,}02 = 31{,}36 - 0{,}02 = 31{,}34$ m, soit environ 31 m.\nf) À 50 km/h : $d = 0{,}49 \\times 25 - 0{,}02 = 12{,}23$ m. À 100 km/h : $d = 0{,}49 \\times 100 - 0{,}02 = 48{,}98$ m.\ng) $48{,}98 \\div 12{,}23 \\approx 4$ : à vitesse double, la distance de freinage est multipliée par 4.\n⭐ Il faut encore y ajouter la distance parcourue pendant le temps de réaction, avant même de freiner.\n⛔ Le piège au e) : remplacer $x$ par 80. La vitesse est comptée en dizaines de km/h : $x = 8$, et $u = 64$.\nRéponse : d) $d = 0{,}49x^2 - 0{,}02$ ; e) environ 31 m ; f) 12,23 m et 48,98 m ; g) quatre fois plus de distance.",
           schema: ecranSeulement(
             nuage([0, 180, 20, 0, 90, 15], [
               { x: 9, y: 4.4 },
@@ -482,7 +490,7 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         {
           titre: "Les bactéries",
           enonce:
-            "Un microbiologiste compte des bactéries dans un milieu de culture, en bactéries par mL, toutes les heures.\na) Calcule $Y = \\log N$ pour chaque mesure, au millième.\nb) Calcule les hausses de $Y$. Avec $\\log 2 \\approx 0{,}301$, que peut-on conjecturer ?\nc) La calculatrice, sur ces valeurs arrondies, donne $Y = 0{,}3006t + 3{,}0024$. Exprime $N$ en fonction de $t$.\nd) Estime le nombre de bactéries au bout de 2 h 30.\ne) Que donne le modèle au bout de 10 h ? Est-ce crédible ?",
+            "Un microbiologiste compte des bactéries dans un milieu de culture, en bactéries par mL, toutes les heures.\na) Calcule $Y = \\log N$ pour chaque mesure, au millième.\nb) Calcule les hausses de $Y$.\nc) Avec $\\log 2 \\approx 0{,}301$, que peut-on conjecturer sur l'évolution du nombre de bactéries ?\nd) La calculatrice, sur ces valeurs arrondies, donne $Y = 0{,}3006t + 3{,}0024$. Exprime $N$ en fonction de $t$.\ne) Estime le nombre de bactéries au bout de 2 h 30.\nf) Que donne le modèle au bout de 10 h ?\ng) Ce résultat est-il crédible ?",
           figure: grille(["temps t (h)", "bactéries N (par mL)"], [
             [0, "1 000"],
             [1, "2 000"],
@@ -493,12 +501,14 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: "3 ; 3,301 ; 3,613 ; 3,898 ; 4,21 ; 4,502", tolerance: 0.001, ordre: true },
-            { question: "c)", attendu: "N = 10^(0,3006t + 3,0024)" },
-            { question: "d)", attendu: "5674", tolerance: 1 },
-            { question: "e)", attendu: "1 020 000", tolerance: 1000 },
+            { question: "b)", attendu: "0,301 ; 0,312 ; 0,285 ; 0,312 ; 0,292", tolerance: 0.001, ordre: true },
+            { question: "d)", attendu: "N = 10^(0,3006t + 3,0024)" },
+            { question: "e)", attendu: "5674", tolerance: 1 },
+            { question: "f)", attendu: "1 020 000", tolerance: 1000 },
+            { question: "g)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $3$ ; $3{,}301$ ; $3{,}613$ ; $3{,}898$ ; $4{,}21$ ; $4{,}502$.\nb) $0{,}301$ ; $0{,}312$ ; $0{,}285$ ; $0{,}312$ ; $0{,}292$ : environ $0{,}3$, soit $\\log 2$. Chaque heure, le nombre de bactéries double.\nc) $N = 10^{0{,}3006t + 3{,}0024}$.\nd) $t = 2{,}5$ : $N = 10^{0{,}3006 \\times 2{,}5 + 3{,}0024} = 10^{3{,}7539} \\approx 5674$ bactéries par mL.\ne) $t = 10$ : $N = 10^{6{,}0084} \\approx 1\\,020\\,000$, plus d'un million. Extrapolation douteuse : dans un milieu fermé, la nourriture s'épuise et la croissance finit par s'arrêter.\n⛔ Le piège au b) : croire que les bactéries augmentent de 0,3 par heure. C'est le LOGARITHME qui augmente de $0{,}3$ : le nombre, lui, est multiplié par $10^{0{,}3} \\approx 2$.\nRéponse : b) un doublement par heure ; c) $N = 10^{0{,}3006t + 3{,}0024}$ ; d) environ 5 674 ; e) environ 1 020 000, peu crédible.",
+            "a) $3$ ; $3{,}301$ ; $3{,}613$ ; $3{,}898$ ; $4{,}21$ ; $4{,}502$.\nb) $0{,}301$ ; $0{,}312$ ; $0{,}285$ ; $0{,}312$ ; $0{,}292$.\nc) Les hausses valent environ $0{,}3$, soit $\\log 2$ : chaque heure, le nombre de bactéries double.\nd) $N = 10^{0{,}3006t + 3{,}0024}$.\ne) $t = 2{,}5$ : $N = 10^{0{,}3006 \\times 2{,}5 + 3{,}0024} = 10^{3{,}7539} \\approx 5674$ bactéries par mL.\nf) $t = 10$ : $N = 10^{6{,}0084} \\approx 1\\,020\\,000$, plus d'un million.\ng) Non : c'est une extrapolation douteuse : dans un milieu fermé, la nourriture s'épuise et la croissance finit par s'arrêter.\n⛔ Le piège au c) : croire que les bactéries augmentent de 0,3 par heure. C'est le LOGARITHME qui augmente de $0{,}3$ : le nombre, lui, est multiplié par $10^{0{,}3} \\approx 2$.\nRéponse : b) environ 0,3 à chaque fois ; c) un doublement par heure ; d) $N = 10^{0{,}3006t + 3{,}0024}$ ; e) environ 5 674 ; f) environ 1 020 000 ; g) non, peu crédible.",
           schema: ecranSeulement(
             nuage([0, 6, 1, 2.8, 4.8, 0.4], [
               { x: 0, y: 3 },
@@ -514,7 +524,7 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
         {
           titre: "La loi de Moore",
           enonce:
-            "Une ingénieure en microélectronique présente la loi de Moore : le nombre de transistors d'un processeur double environ tous les deux ans. Elle relève six processeurs Intel (source : fiches techniques d'Intel). On note $x$ le nombre d'années depuis 1970 et $Y = \\log y$, où $y$ est le nombre de transistors.\na) Calcule $x$ et $Y$, au millième, pour chaque processeur.\nb) La calculatrice, sur ces valeurs arrondies, donne $Y = 0{,}1447x + 3{,}2483$. Exprime $y$ en fonction de $x$.\nc) Calcule $10^{0{,}1447}$ au millième. Quelle hausse annuelle ? Avec $\\log 2 \\approx 0{,}301$, en combien d'années le nombre de transistors double-t-il ?\nd) Estime le nombre de transistors en 1989. L'Intel 80486, sorti cette année-là, en comptait 1,2 million.\ne) Que prévoit le modèle pour 2020 ? L'Apple M1 de 2020 en compte 16 milliards. Conclus.",
+            "Une ingénieure en microélectronique présente la loi de Moore : le nombre de transistors d'un processeur double environ tous les deux ans. Elle relève six processeurs Intel (source : fiches techniques d'Intel). On note $x$ le nombre d'années depuis 1970 et $Y = \\log y$, où $y$ est le nombre de transistors.\na) Calcule $x$ pour chaque processeur.\nb) Calcule $Y$ pour chaque processeur, au millième.\nc) La calculatrice, sur ces valeurs arrondies, donne $Y = 0{,}1447x + 3{,}2483$. Exprime $y$ en fonction de $x$.\nd) Calcule $10^{0{,}1447}$ au millième.\ne) Quelle hausse annuelle, en pourcentage, cela donne-t-il ?\nf) Avec $\\log 2 \\approx 0{,}301$, en combien d'années le nombre de transistors double-t-il ?\ng) Estime le nombre de transistors en 1989. L'Intel 80486, sorti cette année-là, en comptait 1,2 million.\nh) Que prévoit le modèle pour 2020 ?\ni) L'Apple M1 de 2020 compte 16 milliards de transistors. Le modèle surestime-t-il ou sous-estime-t-il ce nombre ?",
           figure: grille(["année", "processeur", "transistors"], [
             [1971, "4004", "2 300"],
             [1978, "8086", "29 000"],
@@ -524,16 +534,18 @@ export const exercicesStatChangementVariableStmg: FicheExercicesData = {
             [2006, "Core 2 Duo", "291 000 000"],
           ]),
           reponses: [
-            { question: "a) x", attendu: "1 ; 8 ; 15 ; 23 ; 30 ; 36", ordre: true },
-            { question: "a) Y", attendu: "3,362 ; 4,462 ; 5,439 ; 6,491 ; 7,623 ; 8,464", tolerance: 0.001, ordre: true },
-            { question: "b)", attendu: "y = 10^(0,1447x + 3,2483)" },
-            { question: "c) hausse", attendu: "39,5 %", tolerance: 0.001 },
-            { question: "c) doublement", attendu: "2,08", tolerance: 0.1 },
-            { question: "d)", attendu: "994 000", tolerance: 1000 },
-            { question: "e)", attendu: ["3,04 × 10^10", "30 milliards"], tolerance: 1000000000 },
+            { question: "a)", attendu: "1 ; 8 ; 15 ; 23 ; 30 ; 36", ordre: true },
+            { question: "b)", attendu: "3,362 ; 4,462 ; 5,439 ; 6,491 ; 7,623 ; 8,464", tolerance: 0.001, ordre: true },
+            { question: "c)", attendu: "y = 10^(0,1447x + 3,2483)" },
+            { question: "d)", attendu: "1,395", tolerance: 0.001 },
+            { question: "e)", attendu: "39,5 %", tolerance: 0.001 },
+            { question: "f)", attendu: "2,08", tolerance: 0.1 },
+            { question: "g)", attendu: "994 000", tolerance: 1000 },
+            { question: "h)", attendu: ["3,04 × 10^10", "30 milliards"], tolerance: 1000000000 },
+            { question: "i)", attendu: ["surestime", "il surestime", "surestimer"] },
           ],
           correction:
-            "a) $x$ : 1, 8, 15, 23, 30, 36. $Y$ : $3{,}362$ ; $4{,}462$ ; $5{,}439$ ; $6{,}491$ ; $7{,}623$ ; $8{,}464$. Le nuage $(x ; Y)$ est presque aligné.\nb) $y = 10^{0{,}1447x + 3{,}2483}$.\nc) $10^{0{,}1447} \\approx 1{,}395$ : environ 39,5 % de transistors en plus chaque année.\nDoubler, c'est ajouter $\\log 2 \\approx 0{,}301$ au logarithme : $0{,}301 \\div 0{,}1447 \\approx 2{,}08$ ans. La loi de Moore se vérifie : environ tous les deux ans.\nd) 1989 : $x = 19$. $y = 10^{0{,}1447 \\times 19 + 3{,}2483} = 10^{5{,}9976} \\approx 994\\,000$, environ un million, proche des 1,2 million du 80486.\ne) 2020 : $x = 50$. $y = 10^{0{,}1447 \\times 50 + 3{,}2483} = 10^{10{,}4833} \\approx 3{,}04 \\times 10^{10}$, environ 30 milliards : presque le double des 16 milliards réels. Le rythme a ralenti : les transistors approchent la taille de quelques atomes.\n⛔ Le piège au c) : prendre 0,1447 pour une hausse de 14,47 %. Le multiplicateur annuel est $10^{0{,}1447}$.\nRéponse : b) $y = 10^{0{,}1447x + 3{,}2483}$ ; c) + 39,5 % par an, doublement en 2 ans environ ; d) environ 994 000 ; e) environ 30 milliards, le modèle surestime.",
+            "a) $x$ : 1, 8, 15, 23, 30, 36.\nb) $Y$ : $3{,}362$ ; $4{,}462$ ; $5{,}439$ ; $6{,}491$ ; $7{,}623$ ; $8{,}464$. Le nuage $(x ; Y)$ est presque aligné.\nc) $y = 10^{0{,}1447x + 3{,}2483}$.\nd) $10^{0{,}1447} \\approx 1{,}395$.\ne) Environ 39,5 % de transistors en plus chaque année.\nf) Doubler, c'est ajouter $\\log 2 \\approx 0{,}301$ au logarithme : $0{,}301 \\div 0{,}1447 \\approx 2{,}08$ ans. La loi de Moore se vérifie : environ tous les deux ans.\ng) 1989 : $x = 19$. $y = 10^{0{,}1447 \\times 19 + 3{,}2483} = 10^{5{,}9976} \\approx 994\\,000$, environ un million, proche des 1,2 million du 80486.\nh) 2020 : $x = 50$. $y = 10^{0{,}1447 \\times 50 + 3{,}2483} = 10^{10{,}4833} \\approx 3{,}04 \\times 10^{10}$, environ 30 milliards.\ni) C'est presque le double des 16 milliards réels : le modèle surestime. Le rythme a ralenti : les transistors approchent la taille de quelques atomes.\n⛔ Le piège au e) : prendre 0,1447 pour une hausse de 14,47 %. Le multiplicateur annuel est $10^{0{,}1447}$.\nRéponse : c) $y = 10^{0{,}1447x + 3{,}2483}$ ; d) environ 1,395 ; e) + 39,5 % par an ; f) doublement en 2 ans environ ; g) environ 994 000 ; h) environ 30 milliards ; i) le modèle surestime.",
           schema: ecranSeulement(
             nuage([0, 40, 5, 3, 9, 1], [
               { x: 1, y: 3.362 },

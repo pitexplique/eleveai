@@ -217,26 +217,27 @@ export const exercicesAutoTauxEvolutionPremiere: FicheExercicesData = {
         {
           titre: "Les soldes en deux temps",
           enonce:
-            "Un manteau coûte $200$ €. Il est soldé à $-30$ %, puis, la dernière semaine, une remise de $-20$ % s'ajoute sur le prix soldé.\na) Quel est le prix final ?\nb) Quel est le taux de remise global ? Est-ce $-50$ % ?",
+            "Un manteau coûte $200$ €. Il est soldé à $-30$ %, puis, la dernière semaine, une remise de $-20$ % s'ajoute sur le prix soldé.\na) Quel est le prix final ?\nb) Quel est le taux de remise global ?\nc) Ce taux de remise global est-il de $-50$ % ?",
           correction:
-            "a) $200 \\times 0{,}7 = 140$ €, puis $140 \\times 0{,}8 = 112$ €.\nb) Coefficient global : $0{,}7 \\times 0{,}8 = 0{,}56$. Taux : $0{,}56 - 1 = -0{,}44$, soit $-44$ %.\nCe n'est pas $-50$ % : à $-50$ %, le manteau coûterait $100$ €, pas $112$ €.\n⚠️ La seconde remise porte sur $140$ €, pas sur $200$ €.",
+            "a) $200 \\times 0{,}7 = 140$ €, puis $140 \\times 0{,}8 = 112$ €.\nb) Coefficient global : $0{,}7 \\times 0{,}8 = 0{,}56$. Taux : $0{,}56 - 1 = -0{,}44$, soit $-44$ %.\nc) Non : ce n'est pas $-50$ %. À $-50$ %, le manteau coûterait $100$ €, pas $112$ €.\n⚠️ La seconde remise porte sur $140$ €, pas sur $200$ €.",
           schema: tableau(["étape", "départ", "× 0,7", "× 0,8"], ["prix (€)", 200, 140, 112]),
           reponses: [
             { question: "a)", attendu: "112 €" },
             { question: "b)", attendu: "-44 %" },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           micros: ["auto_evo_successives"],
         },
         {
           titre: "Une action en bourse",
           enonce:
-            "La courbe donne le cours d'une action, en euros, jour après jour (chiffres d'un modèle).\na) Lire le cours aux jours $1$ et $2$. Calculer le taux d'évolution.\nb) De quel pourcentage le cours doit-il remonter pour revenir à sa valeur du jour $1$ ?\nc) Vérifier avec le jour $4$.",
+            "La courbe donne le cours d'une action, en euros, jour après jour (chiffres d'un modèle).\na) Lire le cours aux jours $1$ et $2$.\nb) Calculer le taux d'évolution entre le jour $1$ et le jour $2$.\nc) De quel pourcentage le cours doit-il remonter pour revenir à sa valeur du jour $1$ ?\nd) Vérifier ce pourcentage avec le jour $4$.",
           figure: repere([-1, 5, -1, 13], [{ pts: [[0, 10], [1, 10], [2, 8], [3, 8], [4, 10]] }], [
             { x: 1, y: 10, label: "J1" },
             { x: 2, y: 8, label: "J2" },
           ]),
           correction:
-            "a) Jour $1$ : $10$ €. Jour $2$ : $8$ €. Taux : $\\dfrac{8 - 10}{10} = -0{,}2$, soit $-20$ %.\nb) La baisse a multiplié par $0{,}8$. Pour l'annuler : $\\dfrac{1}{0{,}8} = \\dfrac{10}{8} = 1{,}25$, soit $+25$ %.\nc) Au jour $4$, on lit $10$ € : $8 \\times 1{,}25 = 10$. ✔️ Entre les jours $3$ et $4$, le cours a bien pris $25$ %.\n⚠️ Après $-20$ %, il faut $+25$ % pour revenir : la remontée part d'un nombre plus petit.",
+            "a) Jour $1$ : $10$ €. Jour $2$ : $8$ €.\nb) Taux : $\\dfrac{8 - 10}{10} = -0{,}2$, soit $-20$ %.\nc) La baisse a multiplié par $0{,}8$. Pour l'annuler : $\\dfrac{1}{0{,}8} = \\dfrac{10}{8} = 1{,}25$, soit $+25$ %.\nd) Au jour $4$, on lit $10$ € : $8 \\times 1{,}25 = 10$. ✔️ Entre les jours $3$ et $4$, le cours a bien pris $25$ %.\n⚠️ Après $-20$ %, il faut $+25$ % pour revenir : la remontée part d'un nombre plus petit.",
           schema: repere([-1, 5, -1, 13], [{ pts: [[0, 10], [1, 10], [2, 8], [3, 8], [4, 10]] }], [
             { x: 2, y: 8, label: "−20 %" },
             { x: 4, y: 10, label: "+25 %" },
@@ -244,8 +245,8 @@ export const exercicesAutoTauxEvolutionPremiere: FicheExercicesData = {
           reponses: [
             { question: "a) jour 1", attendu: "10 €" },
             { question: "a) jour 2", attendu: "8 €" },
-            { question: "a) taux", attendu: "-20 %" },
-            { question: "b)", attendu: "25 %" },
+            { question: "b)", attendu: "-20 %" },
+            { question: "c)", attendu: "25 %" },
           ],
           micros: ["auto_evo_calculer_taux", "auto_evo_reciproque"],
         },
@@ -363,9 +364,9 @@ export const exercicesAutoTauxEvolutionPremiere: FicheExercicesData = {
         {
           titre: "Un loyer qui grimpe",
           enonce:
-            "Un loyer de $500$ € augmente de $10$ % par an pendant trois ans (chiffres d'un modèle).\na) Quel est le coefficient global ? le taux global ?\nb) Quel est le loyer au bout de trois ans ?\nc) Le locataire pensait : « $10$ % trois fois, c'est $30$ %. » Combien paie-t-il de plus, chaque mois, que ce qu'il croyait ?",
+            "Un loyer de $500$ € augmente de $10$ % par an pendant trois ans (chiffres d'un modèle).\na) Quel est le coefficient global ?\nb) Quel est le taux global ?\nc) Quel est le loyer au bout de trois ans ?\nd) Le locataire pensait : « $10$ % trois fois, c'est $30$ %. » Combien paie-t-il de plus, chaque mois, que ce qu'il croyait ?",
           correction:
-            "a) $1{,}1 \\times 1{,}1 = 1{,}21$, puis $1{,}21 \\times 1{,}1 = 1{,}331$. Taux global : $+33{,}1$ %.\nb) $500 \\times 1{,}331 = 665{,}5$ : le loyer est de $665{,}50$ €.\nc) Il croyait payer $500 \\times 1{,}3 = 650$ €. L'écart : $665{,}5 - 650 = 15{,}5$, soit $15{,}50$ € par mois.\n⭐ Chaque hausse porte sur le loyer DÉJÀ augmenté : l'effet boule de neige, celui des intérêts composés.",
+            "a) $1{,}1 \\times 1{,}1 = 1{,}21$, puis $1{,}21 \\times 1{,}1 = 1{,}331$.\nb) Taux global : $+33{,}1$ %.\nc) $500 \\times 1{,}331 = 665{,}5$ : le loyer est de $665{,}50$ €.\nd) Il croyait payer $500 \\times 1{,}3 = 650$ €. L'écart : $665{,}5 - 650 = 15{,}5$, soit $15{,}50$ € par mois.\n⭐ Chaque hausse porte sur le loyer DÉJÀ augmenté : l'effet boule de neige, celui des intérêts composés.",
           schema: ecranSeulement(
             diagramme("batons", [
               { label: "départ", value: 500 },
@@ -375,30 +376,30 @@ export const exercicesAutoTauxEvolutionPremiere: FicheExercicesData = {
             ]),
           ),
           reponses: [
-            { question: "a) coefficient", attendu: ["1,331", "× 1,331"] },
-            { question: "a) taux", attendu: "33,1 %" },
-            { question: "b)", attendu: "665,5 €" },
-            { question: "c)", attendu: "15,5 €" },
+            { question: "a)", attendu: ["1,331", "× 1,331"] },
+            { question: "b)", attendu: "33,1 %" },
+            { question: "c)", attendu: "665,5 €" },
+            { question: "d)", attendu: "15,5 €" },
           ],
           micros: ["auto_evo_successives", "auto_evo_calculer_taux"],
         },
         {
           titre: "Une forêt qui recule",
           enonce:
-            "La courbe donne la surface d'une forêt, en milliers d'hectares, à trois dates espacées de dix ans : abscisses $0$, $1$ et $2$ (chiffres d'un modèle).\na) Calculer le taux d'évolution de chaque décennie.\nb) En déduire le taux global sur vingt ans. Est-ce $-57{,}5$ % ?\nc) Un plan de reboisement promet $+50$ %. La forêt retrouvera-t-elle sa surface de départ ? Sinon, quel taux faudrait-il ?",
+            "La courbe donne la surface d'une forêt, en milliers d'hectares, à trois dates espacées de dix ans : abscisses $0$, $1$ et $2$ (chiffres d'un modèle).\na) Calculer le taux d'évolution de chaque décennie.\nb) En déduire le taux global sur vingt ans.\nc) Ce taux global est-il de $-57{,}5$ % ?\nd) Un plan de reboisement promet $+50$ %. La forêt retrouvera-t-elle sa surface de départ ?\ne) Quel taux de hausse faudrait-il pour que la forêt retrouve sa surface de départ ?",
           figure: repere([-1, 4, -1, 13], [{ pts: [[0, 10], [1, 8], [2, 5]] }]),
           correction:
-            "a) Première décennie : $\\dfrac{8 - 10}{10} = -0{,}2$, soit $-20$ %. Seconde : $\\dfrac{5 - 8}{8} = -\\dfrac{3}{8} = -0{,}375$, soit $-37{,}5$ %.\nb) $0{,}8 \\times 0{,}625 = 0{,}5$ : taux global $-50$ %. Pas $-57{,}5$ % : on ne fait pas la somme des taux.\n✔️ Sur le dessin : de $10$ à $5$, la forêt a bien perdu la moitié.\nc) $5 \\times 1{,}5 = 7{,}5$ milliers d'hectares : non, loin des $10$.\nPour revenir, il faut multiplier par $\\dfrac{1}{0{,}5} = 2$ : une hausse de $100$ %.\n⚠️ Après avoir perdu la moitié, il faut DOUBLER pour revenir : $-50$ % se répare par $+100$ %, pas par $+50$ %.",
+            "a) Première décennie : $\\dfrac{8 - 10}{10} = -0{,}2$, soit $-20$ %. Seconde : $\\dfrac{5 - 8}{8} = -\\dfrac{3}{8} = -0{,}375$, soit $-37{,}5$ %.\nb) $0{,}8 \\times 0{,}625 = 0{,}5$ : taux global $-50$ %.\nc) Pas $-57{,}5$ % : on ne fait pas la somme des taux.\n✔️ Sur le dessin : de $10$ à $5$, la forêt a bien perdu la moitié.\nd) $5 \\times 1{,}5 = 7{,}5$ milliers d'hectares : non, loin des $10$.\ne) Pour revenir, il faut multiplier par $\\dfrac{1}{0{,}5} = 2$ : une hausse de $100$ %.\n⚠️ Après avoir perdu la moitié, il faut DOUBLER pour revenir : $-50$ % se répare par $+100$ %, pas par $+50$ %.",
           schema: repere([-1, 4, -1, 13], [{ pts: [[0, 10], [1, 8], [2, 5]] }, { pts: [[2, 5], [3, 7.5]], couleur: ORANGE }], [
             { x: 3, y: 7.5, label: "+50 %" },
           ], 10),
           reponses: [
             { question: "a) première décennie", attendu: "-20 %" },
             { question: "a) seconde décennie", attendu: "-37,5 %" },
-            { question: "b) taux global", attendu: "-50 %" },
-            { question: "b) est-ce -57,5 % ?", attendu: ["non", "faux", "impossible"] },
-            { question: "c) surface retrouvée ?", attendu: ["non", "faux", "impossible"] },
-            { question: "c) taux nécessaire", attendu: "100 %" },
+            { question: "b)", attendu: "-50 %" },
+            { question: "c)", attendu: ["non", "faux", "impossible"] },
+            { question: "d)", attendu: ["non", "faux", "impossible"] },
+            { question: "e)", attendu: "100 %" },
           ],
           micros: ["auto_evo_calculer_taux", "auto_evo_successives", "auto_evo_reciproque", "auto_evo_piege_compensation"],
         },

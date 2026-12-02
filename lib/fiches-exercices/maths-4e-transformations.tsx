@@ -339,12 +339,12 @@ export const exercicesTransformations4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Dans Tetris, la pièce bleue s'appelle le « L ». On l'a reproduite trois fois sur le quadrillage : en orange, en vert et en violet.\na) Quelle transformation envoie la pièce bleue sur la pièce orange ? Sur la verte ? Sur la violette ?\nb) Dans le jeu, une pièce peut seulement glisser et tourner. Laquelle des trois le joueur ne peut-il PAS obtenir à partir de la bleue ?",
+            "Dans Tetris, la pièce bleue s'appelle le « L ». On l'a reproduite trois fois sur le quadrillage : en orange, en vert et en violet.\na) Quelle transformation envoie la pièce bleue sur la pièce orange ?\nb) Quelle transformation envoie la pièce bleue sur la pièce verte ?\nc) Quelle transformation envoie la pièce bleue sur la pièce violette ?\nd) Dans le jeu, une pièce peut seulement glisser et tourner. Laquelle des trois le joueur ne peut-il PAS obtenir à partir de la bleue ?",
           reponses: [
-            { question: "orange", attendu: ["translation", "un translation", "une translation", "la translation"] },
-            { question: "verte", attendu: ["rotation", "un rotation", "une rotation", "la rotation", "rotation d'un quart de tour", "un rotation d'un quart de tour", "une rotation d'un quart de tour", "la rotation d'un quart de tour", "quart de tour", "un quart de tour", "une quart de tour", "la quart de tour"] },
-            { question: "violet", attendu: ["symétrie axiale", "un symétrie axiale", "une symétrie axiale", "la symétrie axiale", "symétrie d'axe", "un symétrie d'axe", "une symétrie d'axe", "la symétrie d'axe", "réflexion", "un réflexion", "une réflexion", "la réflexion"] },
-            { question: "b)", attendu: ["violette", "la violette", "la pièce violette"] },
+            { question: "a)", attendu: ["translation", "un translation", "une translation", "la translation"] },
+            { question: "b)", attendu: ["rotation", "un rotation", "une rotation", "la rotation", "rotation d'un quart de tour", "un rotation d'un quart de tour", "une rotation d'un quart de tour", "la rotation d'un quart de tour", "quart de tour", "un quart de tour", "une quart de tour", "la quart de tour"] },
+            { question: "c)", attendu: ["symétrie axiale", "un symétrie axiale", "une symétrie axiale", "la symétrie axiale", "symétrie d'axe", "un symétrie d'axe", "une symétrie d'axe", "la symétrie d'axe", "réflexion", "un réflexion", "une réflexion", "la réflexion"] },
+            { question: "d)", attendu: ["violette", "la violette", "la pièce violette"] },
           ],
           figure: trace([-1, 11], [
             { pts: [[2, 2], [4, 2], [4, 3], [3, 3], [3, 5], [2, 5]] },
@@ -353,7 +353,7 @@ export const exercicesTransformations4e: FicheExercicesData = {
             { pts: [[9, 2], [7, 2], [7, 3], [8, 3], [8, 5], [9, 5]], couleur: VIOLET },
           ]),
           correction:
-            "a) Orange : chaque coin a monté de $5$ carreaux, par exemple de $(2\\,;\\,2)$ à $(2\\,;\\,7)$, et la pièce n'a ni tourné ni été retournée. C'est la translation de $5$ carreaux vers le haut.\nVerte : la pièce est couchée, sa barre de $3$ carreaux est devenue horizontale, et son pied pointe vers le haut au lieu de la droite. Elle a tourné d'un quart de tour dans le sens contraire des aiguilles d'une montre : c'est une rotation d'angle $90°$.\nViolette : c'est le reflet de la bleue dans un miroir vertical placé à mi-chemin, sur la droite verticale d'abscisse $5{,}5$. Le pied pointe maintenant vers la GAUCHE : c'est une symétrie axiale.\nb) Glisser, c'est une translation ; tourner, c'est une rotation. Aucune des deux ne retourne une figure : seule la symétrie axiale le fait. Le joueur ne peut donc pas obtenir la pièce violette.\n⭐ Dans Tetris, la pièce violette existe, mais c'est une AUTRE pièce : le « J », le reflet du « L ».\n⛔ Le piège : croire qu'en tournant assez, on finit par obtenir le reflet. On peut tourner le « L » dans tous les sens, il reste un « L » ; il ne devient jamais un « J ».\nRéponse : une translation (orange), une rotation d'un quart de tour (verte), une symétrie axiale (violette) ; la violette est impossible à obtenir.",
+            "a) Orange : chaque coin a monté de $5$ carreaux, par exemple de $(2\\,;\\,2)$ à $(2\\,;\\,7)$, et la pièce n'a ni tourné ni été retournée. C'est la translation de $5$ carreaux vers le haut.\nb) Verte : la pièce est couchée, sa barre de $3$ carreaux est devenue horizontale, et son pied pointe vers le haut au lieu de la droite. Elle a tourné d'un quart de tour dans le sens contraire des aiguilles d'une montre : c'est une rotation d'angle $90°$.\nc) Violette : c'est le reflet de la bleue dans un miroir vertical placé à mi-chemin, sur la droite verticale d'abscisse $5{,}5$. Le pied pointe maintenant vers la GAUCHE : c'est une symétrie axiale.\nd) Glisser, c'est une translation ; tourner, c'est une rotation. Aucune des deux ne retourne une figure : seule la symétrie axiale le fait. Le joueur ne peut donc pas obtenir la pièce violette.\n⭐ Dans Tetris, la pièce violette existe, mais c'est une AUTRE pièce : le « J », le reflet du « L ».\n⛔ Le piège : croire qu'en tournant assez, on finit par obtenir le reflet. On peut tourner le « L » dans tous les sens, il reste un « L » ; il ne devient jamais un « J ».\nRéponse : a) une translation (orange) ; b) une rotation d'un quart de tour (verte) ; c) une symétrie axiale (violette) ; d) la violette est impossible à obtenir.",
           schema: trace([-1, 11], [
             { pts: [[2, 2], [4, 2], [4, 3], [3, 3], [3, 5], [2, 5]] },
             { pts: [[2, 7], [4, 7], [4, 8], [3, 8], [3, 10], [2, 10]], couleur: ORANGE },
@@ -366,12 +366,12 @@ export const exercicesTransformations4e: FicheExercicesData = {
         },
         {
           enonce:
-            "On a dessiné l'aile gauche d'un papillon. Son corps est sur la droite grise $(d)$.\na) Compléter le papillon par la symétrie d'axe $(d)$. Donner les coordonnées de $A'$, $B'$ et $C'$.\nb) Quels points de l'aile gauche sont leur propre image ?\nc) L'aile gauche couvre $18{,}5$ carreaux. Quelle est l'aire des deux ailes ?",
+            "On a dessiné l'aile gauche d'un papillon. Son corps est sur la droite grise $(d)$.\na) Compléter le papillon par la symétrie d'axe $(d)$.\nb) Donner les coordonnées de $A'$, $B'$ et $C'$.\nc) Quels points de l'aile gauche sont leur propre image ?\nd) L'aile gauche couvre $18{,}5$ carreaux. Quelle est l'aire des deux ailes ?",
           reponses: [
-            { question: "a) A'", attendu: "(9 ; 9)" },
-            { question: "a) B'", attendu: "(10 ; 7)" },
-            { question: "a) C'", attendu: "(9 ; 2)" },
-            { question: "c)", attendu: "37" },
+            { question: "b) A'", attendu: "(9 ; 9)" },
+            { question: "b) B'", attendu: "(10 ; 7)" },
+            { question: "b) C'", attendu: "(9 ; 2)" },
+            { question: "d)", attendu: "37" },
           ],
           figure: trace(
             [-1, 11],
@@ -379,7 +379,7 @@ export const exercicesTransformations4e: FicheExercicesData = {
             [{ x: 3, y: 9, label: "A" }, { x: 2, y: 7, label: "B" }, { x: 3, y: 2, label: "C" }],
           ),
           correction:
-            "a) L'axe $(d)$ est vertical : je compte à l'horizontale la distance de chaque point à l'axe, et je la reporte de l'autre côté.\n$A$ est à $3$ carreaux à gauche de $(d)$ : $A'(9\\,;\\,9)$.\n$B$ est à $4$ carreaux : $B'(10\\,;\\,7)$.\n$C$ est à $3$ carreaux : $C'(9\\,;\\,2)$.\nJe fais de même pour les deux autres coins, puis je relie dans le même ordre.\nb) Les points $(6\\,;\\,8)$ et $(6\\,;\\,4)$ sont SUR l'axe : à zéro carreau de lui, ils ne bougent pas. Un point de l'axe est son propre symétrique.\nc) La symétrie axiale conserve les aires : l'aile droite couvre aussi $18{,}5$ carreaux. Les deux ailes : $18{,}5 \\times 2 = 37$ carreaux.\n⛔ Le piège : reporter l'abscisse au lieu de la distance à l'axe. $B$ a pour abscisse $2$ ; placer $B'$ à $2$ carreaux après l'axe donnerait $(8\\,;\\,7)$, une aile tordue. C'est $4$ carreaux qu'il faut reporter.\nRéponse : $A'(9\\,;\\,9)$, $B'(10\\,;\\,7)$, $C'(9\\,;\\,2)$ ; les deux points de l'axe ; $37$ carreaux.",
+            "a) L'axe $(d)$ est vertical : je compte à l'horizontale la distance de chaque point à l'axe, et je la reporte de l'autre côté, pour chaque coin de l'aile ; puis je relie les images dans le même ordre.\nb) $A$ est à $3$ carreaux à gauche de $(d)$ : $A'(9\\,;\\,9)$.\n$B$ est à $4$ carreaux : $B'(10\\,;\\,7)$.\n$C$ est à $3$ carreaux : $C'(9\\,;\\,2)$.\nc) Les points $(6\\,;\\,8)$ et $(6\\,;\\,4)$ sont SUR l'axe : à zéro carreau de lui, ils ne bougent pas. Un point de l'axe est son propre symétrique.\nd) La symétrie axiale conserve les aires : l'aile droite couvre aussi $18{,}5$ carreaux. Les deux ailes : $18{,}5 \\times 2 = 37$ carreaux.\n⛔ Le piège : reporter l'abscisse au lieu de la distance à l'axe. $B$ a pour abscisse $2$ ; placer $B'$ à $2$ carreaux après l'axe donnerait $(8\\,;\\,7)$, une aile tordue. C'est $4$ carreaux qu'il faut reporter.\nRéponse : $A'(9\\,;\\,9)$, $B'(10\\,;\\,7)$, $C'(9\\,;\\,2)$ ; les deux points de l'axe ; $37$ carreaux.",
           schema: trace(
             [-1, 11],
             [
@@ -393,13 +393,13 @@ export const exercicesTransformations4e: FicheExercicesData = {
         },
         {
           enonce:
-            "On a placé le centre $O$ et le segment $[AB]$.\na) Construire $[A'B']$, l'image de $[AB]$ par la symétrie de centre $O$.\nb) Comparer les longueurs $AB$ et $A'B'$, puis les directions des droites $(AB)$ et $(A'B')$.\nc) Quelle est la nature du quadrilatère $ABA'B'$ ? Justifier.",
+            "On a placé le centre $O$ et le segment $[AB]$.\na) Construire $[A'B']$, l'image de $[AB]$ par la symétrie de centre $O$.\nb) Comparer les longueurs $AB$ et $A'B'$.\nc) Comparer les directions des droites $(AB)$ et $(A'B')$.\nd) Quelle est la nature du quadrilatère $ABA'B'$ ?\ne) Justifier la réponse au d).",
           reponses: [
-            { question: "c)", attendu: ["parallélogramme", "un parallélogramme", "une parallélogramme", "la parallélogramme"] },
+            { question: "d)", attendu: ["parallélogramme", "un parallélogramme", "une parallélogramme", "la parallélogramme"] },
           ],
           figure: trace([-1, 11], [{ pts: [[3, 4], [5, 8]] }], [{ x: 6, y: 5, label: "O" }, { x: 3, y: 4, label: "A" }, { x: 5, y: 8, label: "B" }]),
           correction:
-            "a) De $O$ à $A$ : $3$ à gauche, $1$ en bas. Je refais l'inverse depuis $O$ : $3$ à droite, $1$ en haut, $A'(9\\,;\\,6)$.\nDe $O$ à $B$ : $1$ à gauche, $3$ en haut. Donc $B'(7\\,;\\,2)$.\nb) De $A$ à $B$ : $2$ à droite, $4$ en haut. De $B'$ à $A'$ : $2$ à droite, $4$ en haut. Même déplacement : $A'B' = AB$, car la symétrie centrale conserve les longueurs, et $(A'B')$ est PARALLÈLE à $(AB)$.\n⭐ À retenir : par une symétrie centrale, une droite a pour image une droite parallèle.\nc) Les diagonales $[AA']$ et $[BB']$ du quadrilatère $ABA'B'$ ont le même milieu, $O$. Un quadrilatère dont les diagonales ont le même milieu est un parallélogramme.\n⛔ Le piège : relier les points dans le désordre et tracer $ABB'A'$, un quadrilatère croisé. Je fais le tour : $A$, $B$, puis $A'$, puis $B'$.\nRéponse : $A'(9\\,;\\,6)$ et $B'(7\\,;\\,2)$ ; $A'B' = AB$ et $(A'B') \\parallel (AB)$ ; $ABA'B'$ est un parallélogramme.",
+            "a) De $O$ à $A$ : $3$ à gauche, $1$ en bas. Je refais l'inverse depuis $O$ : $3$ à droite, $1$ en haut, $A'(9\\,;\\,6)$.\nDe $O$ à $B$ : $1$ à gauche, $3$ en haut. Donc $B'(7\\,;\\,2)$.\nb) De $A$ à $B$ : $2$ à droite, $4$ en haut. De $B'$ à $A'$ : $2$ à droite, $4$ en haut. Même déplacement : $A'B' = AB$, car la symétrie centrale conserve les longueurs.\nc) Le même déplacement donne la même direction : $(A'B')$ est PARALLÈLE à $(AB)$.\n⭐ À retenir : par une symétrie centrale, une droite a pour image une droite parallèle.\nd) $ABA'B'$ est un parallélogramme.\ne) Les diagonales $[AA']$ et $[BB']$ du quadrilatère $ABA'B'$ ont le même milieu, $O$. Un quadrilatère dont les diagonales ont le même milieu est un parallélogramme.\n⛔ Le piège : relier les points dans le désordre et tracer $ABB'A'$, un quadrilatère croisé. Je fais le tour : $A$, $B$, puis $A'$, puis $B'$.\nRéponse : a) $A'(9\\,;\\,6)$ et $B'(7\\,;\\,2)$ ; b) $A'B' = AB$ ; c) $(A'B') \\parallel (AB)$ ; d) $ABA'B'$ est un parallélogramme ; e) ses diagonales ont le même milieu $O$.",
           schema: trace(
             [-1, 11],
             [
@@ -439,13 +439,13 @@ export const exercicesTransformations4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un moulinet, le jouet qui tourne au vent, a quatre pales identiques. On a dessiné la pale $OAB$.\na) Construire $OA_1B_1$, image de $OAB$ par la rotation de centre $O$, d'angle 90°, dans le sens contraire des aiguilles d'une montre ; puis $OA_2B_2$, image de $OA_1B_1$ par la même rotation ; puis $OA_3B_3$.\nb) Par quelle transformation passe-t-on directement de $OAB$ à $OA_2B_2$ ?\nc) Quelle rotation envoie directement $OAB$ sur $OA_3B_3$ ?",
+            "Un moulinet, le jouet qui tourne au vent, a quatre pales identiques. On a dessiné la pale $OAB$.\na) Construire $OA_1B_1$, image de $OAB$ par la rotation de centre $O$, d'angle 90°, dans le sens contraire des aiguilles d'une montre.\nb) Construire $OA_2B_2$, image de $OA_1B_1$ par la même rotation.\nc) Construire $OA_3B_3$, image de $OA_2B_2$ par la même rotation.\nd) Par quelle transformation passe-t-on directement de $OAB$ à $OA_2B_2$ ?\ne) Quelle rotation envoie directement $OAB$ sur $OA_3B_3$ ?",
           reponses: [
-            { question: "b)", attendu: ["symétrie de centre O", "un symétrie de centre O", "une symétrie de centre O", "la symétrie de centre O", "symétrie centrale", "un symétrie centrale", "une symétrie centrale", "la symétrie centrale", "demi-tour", "un demi-tour", "une demi-tour", "la demi-tour"] },
+            { question: "d)", attendu: ["symétrie de centre O", "un symétrie de centre O", "une symétrie de centre O", "la symétrie de centre O", "symétrie centrale", "un symétrie centrale", "une symétrie centrale", "la symétrie centrale", "demi-tour", "un demi-tour", "une demi-tour", "la demi-tour"] },
           ],
           figure: trace([-1, 11], [{ pts: [[6, 6], [6, 9], [8, 8]] }], [{ x: 6, y: 6, label: "O" }, { x: 6, y: 9, label: "A" }, { x: 8, y: 8, label: "B" }]),
           correction:
-            "a) Quart de tour dans le sens contraire des aiguilles d'une montre : ce qui est en haut de $O$ passe à gauche, et ce qui est à droite passe en haut.\n$A$ est $3$ carreaux au-dessus de $O$ : $A_1$ est $3$ carreaux à gauche, $A_1(3\\,;\\,6)$.\n$B$ est $2$ à droite, $2$ en haut : $B_1$ est $2$ en haut, $2$ à gauche, $B_1(4\\,;\\,8)$.\nJe recommence depuis $A_1$ et $B_1$ : $A_2(6\\,;\\,3)$ et $B_2(4\\,;\\,4)$. Puis une dernière fois : $A_3(9\\,;\\,6)$ et $B_3(8\\,;\\,4)$.\nb) Deux quarts de tour font un demi-tour : $OA_2B_2$ est l'image de $OAB$ par la symétrie de centre $O$. Contrôle : $O$ est le milieu de $[AA_2]$, qui va de $(6\\,;\\,9)$ à $(6\\,;\\,3)$.\nc) Trois quarts de tour : $270°$ dans le sens contraire des aiguilles d'une montre. Ou, plus court, un quart de tour dans le sens des aiguilles d'une montre : la pale $OA_3B_3$ est juste à droite de $OAB$.\n⛔ Le piège : tourner chaque nouvelle pale autour d'un de ses propres sommets. Le centre reste $O$ à chaque fois : c'est l'axe du moulinet.\nRéponse : $A_1(3\\,;\\,6)$, $B_1(4\\,;\\,8)$, $A_2(6\\,;\\,3)$, $B_2(4\\,;\\,4)$, $A_3(9\\,;\\,6)$, $B_3(8\\,;\\,4)$ ; la symétrie de centre $O$ ; un quart de tour dans le sens des aiguilles d'une montre.",
+            "a) Quart de tour dans le sens contraire des aiguilles d'une montre : ce qui est en haut de $O$ passe à gauche, et ce qui est à droite passe en haut.\n$A$ est $3$ carreaux au-dessus de $O$ : $A_1$ est $3$ carreaux à gauche, $A_1(3\\,;\\,6)$.\n$B$ est $2$ à droite, $2$ en haut : $B_1$ est $2$ en haut, $2$ à gauche, $B_1(4\\,;\\,8)$.\nb) Je recommence depuis $A_1$ et $B_1$ : $A_2(6\\,;\\,3)$ et $B_2(4\\,;\\,4)$.\nc) Je recommence depuis $A_2$ et $B_2$ : $A_3(9\\,;\\,6)$ et $B_3(8\\,;\\,4)$.\nd) Deux quarts de tour font un demi-tour : $OA_2B_2$ est l'image de $OAB$ par la symétrie de centre $O$. Contrôle : $O$ est le milieu de $[AA_2]$, qui va de $(6\\,;\\,9)$ à $(6\\,;\\,3)$.\ne) Trois quarts de tour : $270°$ dans le sens contraire des aiguilles d'une montre. Ou, plus court, un quart de tour dans le sens des aiguilles d'une montre : la pale $OA_3B_3$ est juste à droite de $OAB$.\n⛔ Le piège : tourner chaque nouvelle pale autour d'un de ses propres sommets. Le centre reste $O$ à chaque fois : c'est l'axe du moulinet.\nRéponse : $A_1(3\\,;\\,6)$, $B_1(4\\,;\\,8)$, $A_2(6\\,;\\,3)$, $B_2(4\\,;\\,4)$, $A_3(9\\,;\\,6)$, $B_3(8\\,;\\,4)$ ; la symétrie de centre $O$ ; un quart de tour dans le sens des aiguilles d'une montre.",
           schema: trace(
             [-1, 11],
             [
@@ -489,7 +489,7 @@ export const exercicesTransformations4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Sur le quadrillage : le triangle $ABC$ et deux points $I$ et $J$.\na) Construire $A'B'C'$, l'image de $ABC$ par la symétrie de centre $I$.\nb) Construire $A''B''C''$, l'image de $A'B'C'$ par la symétrie de centre $J$.\nc) Quelle transformation, en un seul geste, envoie $ABC$ sur $A''B''C''$ ? Comparer avec la longueur $IJ$.",
+            "Sur le quadrillage : le triangle $ABC$ et deux points $I$ et $J$.\na) Construire $A'B'C'$, l'image de $ABC$ par la symétrie de centre $I$.\nb) Construire $A''B''C''$, l'image de $A'B'C'$ par la symétrie de centre $J$.\nc) Quelle transformation, en un seul geste, envoie $ABC$ sur $A''B''C''$ ?\nd) Comparer la longueur de ce déplacement avec la longueur $IJ$.",
           reponses: [
             { question: "c)", attendu: ["translation", "un translation", "une translation", "la translation"] },
           ],
@@ -499,7 +499,7 @@ export const exercicesTransformations4e: FicheExercicesData = {
             [{ x: 2, y: 2, label: "A" }, { x: 4, y: 2, label: "B" }, { x: 2, y: 4, label: "C" }, { x: 5, y: 4, label: "I" }, { x: 5, y: 7, label: "J" }],
           ),
           correction:
-            "a) Premier demi-tour, autour de $I$. De $I$ à $A$ : $3$ à gauche, $2$ en bas ; je refais l'inverse depuis $I$ : $A'(8\\,;\\,6)$. De même, $B'(6\\,;\\,6)$ et $C'(8\\,;\\,4)$.\nb) Deuxième demi-tour, autour de $J$. De $J$ à $A'$ : $3$ à droite, $1$ en bas ; donc $A''(2\\,;\\,8)$. De même, $B''(4\\,;\\,8)$ et $C''(2\\,;\\,10)$.\nc) De $A$ à $A''$ : $6$ carreaux vers le haut. De $B$ à $B''$, de $C$ à $C''$ : $6$ vers le haut aussi. Même déplacement pour tous les points : c'est une TRANSLATION de $6$ carreaux vers le haut.\nOr $IJ = 3$ carreaux : la translation fait DEUX FOIS $IJ$, dans le sens de $I$ vers $J$.\n⭐ Deux demi-tours font un tour complet : la figure retrouve son orientation, la pointe $C''$ est de nouveau en haut. Elle a seulement glissé.\n⛔ Le piège : croire que deux symétries centrales donnent une symétrie centrale, ou une translation de $3$ carreaux seulement.\nRéponse : $A'(8\\,;\\,6)$, $B'(6\\,;\\,6)$, $C'(8\\,;\\,4)$ ; $A''(2\\,;\\,8)$, $B''(4\\,;\\,8)$, $C''(2\\,;\\,10)$ ; la translation de $6$ carreaux vers le haut, le double de $IJ$.",
+            "a) Premier demi-tour, autour de $I$. De $I$ à $A$ : $3$ à gauche, $2$ en bas ; je refais l'inverse depuis $I$ : $A'(8\\,;\\,6)$. De même, $B'(6\\,;\\,6)$ et $C'(8\\,;\\,4)$.\nb) Deuxième demi-tour, autour de $J$. De $J$ à $A'$ : $3$ à droite, $1$ en bas ; donc $A''(2\\,;\\,8)$. De même, $B''(4\\,;\\,8)$ et $C''(2\\,;\\,10)$.\nc) De $A$ à $A''$ : $6$ carreaux vers le haut. De $B$ à $B''$, de $C$ à $C''$ : $6$ vers le haut aussi. Même déplacement pour tous les points : c'est une TRANSLATION de $6$ carreaux vers le haut.\nd) Or $IJ = 3$ carreaux : la translation fait DEUX FOIS $IJ$, dans le sens de $I$ vers $J$.\n⭐ Deux demi-tours font un tour complet : la figure retrouve son orientation, la pointe $C''$ est de nouveau en haut. Elle a seulement glissé.\n⛔ Le piège : croire que deux symétries centrales donnent une symétrie centrale, ou une translation de $3$ carreaux seulement.\nRéponse : a) $A'(8\\,;\\,6)$, $B'(6\\,;\\,6)$, $C'(8\\,;\\,4)$ ; b) $A''(2\\,;\\,8)$, $B''(4\\,;\\,8)$, $C''(2\\,;\\,10)$ ; c) la translation de $6$ carreaux vers le haut ; d) le double de $IJ$.",
           schema: trace(
             [-1, 11],
             [
@@ -515,9 +515,9 @@ export const exercicesTransformations4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Sur le quadrillage, $ABCD$ est un carré « penché », et $O$ est son centre.\na) Montrer, en comptant les carreaux, que la rotation de centre $O$, d'angle 90°, dans le sens contraire des aiguilles d'une montre, envoie $A$ sur $B$, puis $B$ sur $C$.\nb) Elle envoie aussi $C$ sur $D$ et $D$ sur $A$. Qu'en déduit-on pour les longueurs $OA$, $OB$, $OC$, $OD$, et pour l'angle $\\widehat{AOB}$ ?\nc) En déduire trois propriétés des diagonales d'un carré.",
+            "Sur le quadrillage, $ABCD$ est un carré « penché », et $O$ est son centre.\na) Montrer, en comptant les carreaux, que la rotation de centre $O$, d'angle 90°, dans le sens contraire des aiguilles d'une montre, envoie $A$ sur $B$.\nb) Montrer de même que cette rotation envoie $B$ sur $C$.\nc) Elle envoie aussi $C$ sur $D$ et $D$ sur $A$. Qu'en déduit-on pour les longueurs $OA$, $OB$, $OC$, $OD$ ?\nd) Qu'en déduit-on pour l'angle $\\widehat{AOB}$ ?\ne) En déduire trois propriétés des diagonales d'un carré.",
           reponses: [
-            { question: "b) angle", attendu: "90" },
+            { question: "d)", attendu: "90" },
           ],
           figure: trace(
             [-1, 11],
@@ -525,7 +525,7 @@ export const exercicesTransformations4e: FicheExercicesData = {
             [{ x: 6, y: 6, label: "O" }, { x: 3, y: 4, label: "A" }, { x: 8, y: 3, label: "B" }, { x: 9, y: 8, label: "C" }, { x: 4, y: 9, label: "D" }],
           ),
           correction:
-            "a) De $O$ à $A$ : $3$ à gauche, $2$ en bas. Un quart de tour dans le sens contraire des aiguilles d'une montre : « à gauche » devient « en bas », et « en bas » devient « à droite ». Donc $3$ en bas, $2$ à droite : on arrive en $(8\\,;\\,3)$, c'est $B$.\nDe $O$ à $B$ : $2$ à droite, $3$ en bas. Après le quart de tour : $2$ en haut, $3$ à droite, on arrive en $(9\\,;\\,8)$, c'est $C$.\nb) Une rotation conserve les longueurs : $OB = OA$, puis $OC = OB$ et $OD = OC$. Les quatre sont égales.\nEt $B$ est l'image de $A$ par un quart de tour : $\\widehat{AOB} = 90°$.\nc) Deux quarts de tour font un demi-tour : $C$ est le symétrique de $A$ par rapport à $O$. Donc $A$, $O$, $C$ sont alignés et $O$ est le milieu de $[AC]$ ; de même pour $[BD]$.\nLes diagonales $[AC]$ et $[BD]$ ont donc le même milieu $O$, la même longueur, $2 \\times OA$, et elles sont perpendiculaires, puisque $\\widehat{AOB} = 90°$.\n⛔ Le piège : le constater sur le dessin et s'arrêter là. Un dessin ne démontre rien ; c'est la rotation, qui conserve les longueurs et les angles, qui justifie.\nRéponse : $OA = OB = OC = OD$ et $\\widehat{AOB} = 90°$ ; les diagonales d'un carré ont le même milieu, la même longueur, et sont perpendiculaires.",
+            "a) De $O$ à $A$ : $3$ à gauche, $2$ en bas. Un quart de tour dans le sens contraire des aiguilles d'une montre : « à gauche » devient « en bas », et « en bas » devient « à droite ». Donc $3$ en bas, $2$ à droite : on arrive en $(8\\,;\\,3)$, c'est $B$.\nb) De $O$ à $B$ : $2$ à droite, $3$ en bas. Après le quart de tour : $2$ en haut, $3$ à droite, on arrive en $(9\\,;\\,8)$, c'est $C$.\nc) Une rotation conserve les longueurs : $OB = OA$, puis $OC = OB$ et $OD = OC$. Les quatre sont égales.\nd) $B$ est l'image de $A$ par un quart de tour : $\\widehat{AOB} = 90°$.\ne) Deux quarts de tour font un demi-tour : $C$ est le symétrique de $A$ par rapport à $O$. Donc $A$, $O$, $C$ sont alignés et $O$ est le milieu de $[AC]$ ; de même pour $[BD]$.\nLes diagonales $[AC]$ et $[BD]$ ont donc le même milieu $O$, la même longueur, $2 \\times OA$, et elles sont perpendiculaires, puisque $\\widehat{AOB} = 90°$.\n⛔ Le piège : le constater sur le dessin et s'arrêter là. Un dessin ne démontre rien ; c'est la rotation, qui conserve les longueurs et les angles, qui justifie.\nRéponse : $OA = OB = OC = OD$ et $\\widehat{AOB} = 90°$ ; les diagonales d'un carré ont le même milieu, la même longueur, et sont perpendiculaires.",
           schema: trace(
             [-1, 11],
             [
@@ -554,12 +554,12 @@ export const exercicesTransformations4e: FicheExercicesData = {
         {
           titre: "Le terrain de handball",
           enonce:
-            "Un terrain de handball mesure $40$ m sur $20$ m. Sur le quadrillage, un carreau représente $5$ m ; $O$ est le centre du terrain, et $P$ le milieu de la ligne des 7 m de gauche, à $7$ m de la ligne de but.\na) Le terrain a un centre de symétrie et deux axes de symétrie. Lesquels ?\nb) Donner l'image du coin $A$ par la symétrie de centre $O$, puis par la symétrie d'axe la ligne médiane, puis par la symétrie d'axe la droite qui joint les deux buts.\nc) Placer $P'$, le symétrique de $P$ par rapport à $O$. Quelle distance sépare $P$ et $P'$ ?",
+            "Un terrain de handball mesure $40$ m sur $20$ m. Sur le quadrillage, un carreau représente $5$ m ; $O$ est le centre du terrain, et $P$ le milieu de la ligne des 7 m de gauche, à $7$ m de la ligne de but.\na) Le terrain a un centre de symétrie et deux axes de symétrie. Lesquels ?\nb) Donner l'image du coin $A$ par la symétrie de centre $O$.\nc) Donner l'image du coin $A$ par la symétrie d'axe la ligne médiane.\nd) Donner l'image du coin $A$ par la symétrie d'axe la droite qui joint les deux buts.\ne) Placer $P'$, le symétrique de $P$ par rapport à $O$.\nf) Quelle distance sépare $P$ et $P'$ ?",
           reponses: [
-            { question: "b) ctre", attendu: ["C"] },
-            { question: "b) méd.", attendu: ["B"] },
-            { question: "b) buts", attendu: ["D"] },
-            { question: "c)", attendu: "26" },
+            { question: "b)", attendu: ["C"] },
+            { question: "c)", attendu: ["B"] },
+            { question: "d)", attendu: ["D"] },
+            { question: "f)", attendu: "26" },
           ],
           figure: trace(
             [-1, 11],
@@ -567,7 +567,7 @@ export const exercicesTransformations4e: FicheExercicesData = {
             [{ x: 2, y: 4, label: "A" }, { x: 10, y: 4, label: "B" }, { x: 10, y: 8, label: "C" }, { x: 2, y: 8, label: "D" }, { x: 6, y: 6, label: "O" }, { x: 3.4, y: 6, label: "P" }],
           ),
           correction:
-            "a) Le centre de symétrie est $O$, le centre du terrain. Les deux axes : la ligne médiane, qui coupe le terrain en deux camps, et la droite qui joint le milieu des deux buts. Chacune plie le terrain sur lui-même.\nb) Par la symétrie de centre $O$ : de $O$ à $A$, $4$ carreaux à gauche et $2$ en bas ; l'inverse depuis $O$ donne le coin opposé, $C(10\\,;\\,8)$.\nPar la symétrie d'axe la ligne médiane : $A$ est à $4$ carreaux à gauche de l'axe, son image est à $4$ carreaux à droite, $B(10\\,;\\,4)$.\nPar la symétrie d'axe la droite des buts : $A$ est à $2$ carreaux en dessous, son image est $D(2\\,;\\,8)$.\nc) $P$ est à $7$ m de la ligne de but, soit $7 \\div 5 = 1{,}4$ carreau : $P(3{,}4\\,;\\,6)$. De $O$ à $P$ : $2{,}6$ carreaux à gauche. Donc $P'(8{,}6\\,;\\,6)$, à $7$ m de l'autre ligne de but.\nDistance : $PP' = 40 - 7 - 7 = 26$ m. Contrôle sur le dessin : $8{,}6 - 3{,}4 = 5{,}2$ carreaux, et $5{,}2 \\times 5 = 26$ m.\n⭐ C'est grâce à ce demi-tour que les équipes peuvent changer de camp à la mi-temps : chacune retrouve le même terrain.\n⛔ Le piège au b) : croire que les trois symétries donnent le même coin. Trois transformations différentes, trois images différentes.\nRéponse : le centre $O$, la ligne médiane et la droite des buts ; $C$, $B$ et $D$ ; $PP' = 26$ m.",
+            "a) Le centre de symétrie est $O$, le centre du terrain. Les deux axes : la ligne médiane, qui coupe le terrain en deux camps, et la droite qui joint le milieu des deux buts. Chacune plie le terrain sur lui-même.\nb) Par la symétrie de centre $O$ : de $O$ à $A$, $4$ carreaux à gauche et $2$ en bas ; l'inverse depuis $O$ donne le coin opposé, $C(10\\,;\\,8)$.\nc) Par la symétrie d'axe la ligne médiane : $A$ est à $4$ carreaux à gauche de l'axe, son image est à $4$ carreaux à droite, $B(10\\,;\\,4)$.\nd) Par la symétrie d'axe la droite des buts : $A$ est à $2$ carreaux en dessous, son image est $D(2\\,;\\,8)$.\ne) $P$ est à $7$ m de la ligne de but, soit $7 \\div 5 = 1{,}4$ carreau : $P(3{,}4\\,;\\,6)$. De $O$ à $P$ : $2{,}6$ carreaux à gauche. Donc $P'(8{,}6\\,;\\,6)$, à $7$ m de l'autre ligne de but.\nf) Distance : $PP' = 40 - 7 - 7 = 26$ m. Contrôle sur le dessin : $8{,}6 - 3{,}4 = 5{,}2$ carreaux, et $5{,}2 \\times 5 = 26$ m.\n⭐ C'est grâce à ce demi-tour que les équipes peuvent changer de camp à la mi-temps : chacune retrouve le même terrain.\n⛔ Le piège aux b), c) et d) : croire que les trois symétries donnent le même coin. Trois transformations différentes, trois images différentes.\nRéponse : le centre $O$, la ligne médiane et la droite des buts ; $C$, $B$ et $D$ ; $PP' = 26$ m.",
           schema: trace(
             [-1, 11],
             [
@@ -583,17 +583,17 @@ export const exercicesTransformations4e: FicheExercicesData = {
         {
           titre: "La grande roue de Londres",
           enonce:
-            "La grande roue de Londres, le London Eye, mesure $120$ m de diamètre. Elle porte $32$ cabines régulièrement réparties, et fait un tour complet en $30$ minutes environ.\na) Quelle rotation envoie chaque cabine sur la suivante ? Donner son angle.\nb) Une cabine part du point le plus bas. Au bout de combien de minutes a-t-elle tourné de 90° ?\nc) Où est-elle au bout de $15$ minutes ? Par quelle transformation passe-t-on de sa position de départ à celle-ci ?\nd) De combien de mètres est-elle montée au bout de $7{,}5$ minutes ? Au bout de $15$ minutes ?",
+            "La grande roue de Londres, le London Eye, mesure $120$ m de diamètre. Elle porte $32$ cabines régulièrement réparties, et fait un tour complet en $30$ minutes environ.\na) Quelle rotation envoie chaque cabine sur la suivante ?\nb) Donner l'angle de cette rotation.\nc) Une cabine part du point le plus bas. Au bout de combien de minutes a-t-elle tourné de 90° ?\nd) Où est cette cabine au bout de $15$ minutes ?\ne) Par quelle transformation passe-t-on de sa position de départ à sa position au bout de $15$ minutes ?\nf) De combien de mètres la cabine est-elle montée au bout de $7{,}5$ minutes ?\ng) De combien de mètres la cabine est-elle montée au bout de $15$ minutes ?",
           reponses: [
-            { question: "a)", attendu: "11,25" },
-            { question: "b)", attendu: "7,5" },
-            { question: "c) où ?", attendu: ["au sommet", "sommet", "en haut", "tout en haut"] },
-            { question: "c) trans", attendu: ["symétrie de centre O", "un symétrie de centre O", "une symétrie de centre O", "la symétrie de centre O", "symétrie centrale", "un symétrie centrale", "une symétrie centrale", "la symétrie centrale", "demi-tour", "un demi-tour", "une demi-tour", "la demi-tour"] },
-            { question: "d) 7,5", attendu: "60", unite: "m" },
-            { question: "d) 15", attendu: "120", unite: "m" },
+            { question: "b)", attendu: "11,25" },
+            { question: "c)", attendu: "7,5" },
+            { question: "d)", attendu: ["au sommet", "sommet", "en haut", "tout en haut"] },
+            { question: "e)", attendu: ["symétrie de centre O", "un symétrie de centre O", "une symétrie de centre O", "la symétrie de centre O", "symétrie centrale", "un symétrie centrale", "une symétrie centrale", "la symétrie centrale", "demi-tour", "un demi-tour", "une demi-tour", "la demi-tour"] },
+            { question: "f)", attendu: "60", unite: "m" },
+            { question: "g)", attendu: "120", unite: "m" },
           ],
           correction:
-            "a) Les $32$ cabines se partagent le tour complet, $360°$ : $360 \\div 32 = 11{,}25°$. La rotation de centre $O$, le moyeu, et d'angle $11{,}25°$ envoie chaque cabine sur la suivante.\nb) Un quart de tour prend un quart du temps : $30 \\div 4 = 7{,}5$ minutes. Sur le schéma, la roue tourne dans le sens contraire des aiguilles d'une montre : la cabine passe de $P$, en bas, à $Q$, à la hauteur du centre.\nc) Au bout de $15$ minutes, la moitié du tour : $180°$. La cabine est au point le plus haut, $R$. Une rotation de $180°$ est une symétrie centrale : $R$ est le symétrique de $P$ par rapport à $O$.\nd) La rotation conserve les distances : la cabine reste toujours à $120 \\div 2 = 60$ m de $O$. Au bout de $7{,}5$ minutes, elle est à la hauteur de $O$ : elle est montée de $60$ m. Au bout de $15$ minutes, de tout le diamètre : $120$ m.\n⭐ Le schéma est à l'échelle : un carreau vaut $15$ m, et le rayon mesure $4$ carreaux.\n⛔ Le piège au d) : répondre $30$ m au bout d'un quart de tour, le quart de $120$ m. La cabine est montée d'un RAYON, $60$ m : la moitié de la hauteur, en un quart du temps.\nRéponse : la rotation de centre $O$ et d'angle $11{,}25°$ ; $7{,}5$ minutes ; au sommet, le symétrique du départ par rapport à $O$ ; $60$ m, puis $120$ m.",
+            "a) C'est une rotation de centre $O$, le moyeu de la roue.\nb) Les $32$ cabines se partagent le tour complet, $360°$ : $360 \\div 32 = 11{,}25°$. La rotation de centre $O$, le moyeu, et d'angle $11{,}25°$ envoie chaque cabine sur la suivante.\nc) Un quart de tour prend un quart du temps : $30 \\div 4 = 7{,}5$ minutes. Sur le schéma, la roue tourne dans le sens contraire des aiguilles d'une montre : la cabine passe de $P$, en bas, à $Q$, à la hauteur du centre.\nd) Au bout de $15$ minutes, la moitié du tour : $180°$. La cabine est au point le plus haut, $R$.\ne) Une rotation de $180°$ est une symétrie centrale : $R$ est le symétrique de $P$ par rapport à $O$.\nf) La rotation conserve les distances : la cabine reste toujours à $120 \\div 2 = 60$ m de $O$. Au bout de $7{,}5$ minutes, elle est à la hauteur de $O$ : elle est montée de $60$ m.\ng) Au bout de $15$ minutes, elle est montée de tout le diamètre : $120$ m.\n⭐ Le schéma est à l'échelle : un carreau vaut $15$ m, et le rayon mesure $4$ carreaux.\n⛔ Le piège au f) : répondre $30$ m au bout d'un quart de tour, le quart de $120$ m. La cabine est montée d'un RAYON, $60$ m : la moitié de la hauteur, en un quart du temps.\nRéponse : a) la rotation de centre $O$ ; b) d'angle $11{,}25°$ ; c) $7{,}5$ minutes ; d) au sommet ; e) la symétrie de centre $O$ ; f) $60$ m ; g) $120$ m.",
           schema: trace(
             [-1, 11],
             [
@@ -608,12 +608,12 @@ export const exercicesTransformations4e: FicheExercicesData = {
         {
           titre: "Le flocon et l'étoile de mer",
           enonce:
-            "Un flocon de neige a six branches identiques ; la plupart des étoiles de mer ont cinq bras identiques. On les a schématisés ci-dessous, chacun de centre $O$.\na) Quel est le plus petit angle d'une rotation de centre $O$ qui laisse le flocon inchangé ? Et l'étoile de mer ?\nb) L'un des deux a un centre de symétrie. Lequel ? Justifier par un calcul.\nc) L'étoile de mer a-t-elle un axe de symétrie ? En donner un.",
+            "Un flocon de neige a six branches identiques ; la plupart des étoiles de mer ont cinq bras identiques. On les a schématisés ci-dessous, chacun de centre $O$.\na) Quel est le plus petit angle d'une rotation de centre $O$ qui laisse le flocon inchangé ?\nb) Quel est le plus petit angle d'une rotation de centre $O$ qui laisse l'étoile de mer inchangée ?\nc) L'un des deux a un centre de symétrie. Lequel ?\nd) Justifier la réponse au c) par un calcul.\ne) L'étoile de mer a-t-elle un axe de symétrie ?\nf) Donner un axe de symétrie de l'étoile de mer.",
           reponses: [
-            { question: "a) floc.", attendu: "60" },
-            { question: "a) étoi.", attendu: "72" },
-            { question: "b)", attendu: ["le flocon", "flocon"] },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "60" },
+            { question: "b)", attendu: "72" },
+            { question: "c)", attendu: ["le flocon", "flocon"] },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           figure: deux(
             trace(
@@ -641,7 +641,7 @@ export const exercicesTransformations4e: FicheExercicesData = {
             ),
           ),
           correction:
-            "a) Les six branches du flocon se partagent le tour : $360 \\div 6 = 60°$. La rotation de centre $O$ d'angle $60°$ envoie chaque branche sur la suivante, par exemple $A$ sur $A'$ : le flocon est inchangé.\nPour l'étoile de mer : $360 \\div 5 = 72°$. Le bras $B$ va sur le bras $B'$.\nb) Un centre de symétrie, c'est un demi-tour, $180°$, qui laisse la figure inchangée. Pour le flocon, $180 = 3 \\times 60$ : le demi-tour fait trois crans de $60°$, le flocon est inchangé. $O$ est son centre de symétrie.\nPour l'étoile, $180 \\div 72 = 2{,}5$ : ce n'est pas un nombre entier de crans. Après un demi-tour, le bras qui pointait vers le haut pointe vers le bas, où il n'y a pas de bras.\nc) Oui : la droite qui porte le bras $B$ et passe par $O$ ; en gris, son prolongement. Elle partage l'étoile en deux moitiés qui se replient l'une sur l'autre. L'étoile en a cinq, une par bras.\n⛔ Le piège au b) : croire que toute figure qui se superpose à elle-même en tournant a un centre de symétrie. Il faut que $180°$ soit un multiple de l'angle.\nRéponse : $60°$ pour le flocon, $72°$ pour l'étoile ; le flocon ; oui, la droite qui porte un bras.",
+            "a) Les six branches du flocon se partagent le tour : $360 \\div 6 = 60°$. La rotation de centre $O$ d'angle $60°$ envoie chaque branche sur la suivante, par exemple $A$ sur $A'$ : le flocon est inchangé.\nb) Pour l'étoile de mer : $360 \\div 5 = 72°$. Le bras $B$ va sur le bras $B'$.\nc) C'est le flocon.\nd) Un centre de symétrie, c'est un demi-tour, $180°$, qui laisse la figure inchangée. Pour le flocon, $180 = 3 \\times 60$ : le demi-tour fait trois crans de $60°$, le flocon est inchangé. $O$ est son centre de symétrie.\nPour l'étoile, $180 \\div 72 = 2{,}5$ : ce n'est pas un nombre entier de crans. Après un demi-tour, le bras qui pointait vers le haut pointe vers le bas, où il n'y a pas de bras.\ne) Oui.\nf) La droite qui porte le bras $B$ et passe par $O$ ; en gris, son prolongement. Elle partage l'étoile en deux moitiés qui se replient l'une sur l'autre. L'étoile en a cinq, une par bras.\n⛔ Le piège au d) : croire que toute figure qui se superpose à elle-même en tournant a un centre de symétrie. Il faut que $180°$ soit un multiple de l'angle.\nRéponse : a) $60°$ pour le flocon ; b) $72°$ pour l'étoile ; c) le flocon ; d) $180 = 3 \\times 60$, mais $180 \\div 72 = 2{,}5$ ; e) oui ; f) la droite qui porte un bras.",
           schema: deux(
             trace(
               [-1, 9],

@@ -169,16 +169,16 @@ export const exercicesDerNombreDerivePremiere: FicheExercicesData = {
         {
           titre: "Un village pendant l'exode rural",
           enonce:
-            "Pendant l'exode rural, les campagnes françaises se vident au profit des villes. La population d'un village de montagne, en centaines d'habitants, est $P(t)$, où $t$ est le nombre de décennies écoulées depuis 1940. On sait que $P(2) = 5$ et $P'(2) = -3$.\na) En quelle année est-on quand $t = 2$ ? Combien le village a-t-il d'habitants ?\nb) Que vaut le coefficient directeur de la tangente au point d'abscisse $2$ ? La population augmente-t-elle ou diminue-t-elle ?\nc) Entre $t = 2$ et $t = 2{,}1$, c'est-à-dire en un an, de combien d'habitants environ la population varie-t-elle ?",
+            "Pendant l'exode rural, les campagnes françaises se vident au profit des villes. La population d'un village de montagne, en centaines d'habitants, est $P(t)$, où $t$ est le nombre de décennies écoulées depuis 1940. On sait que $P(2) = 5$ et $P'(2) = -3$.\na) En quelle année est-on quand $t = 2$ ?\nb) Combien le village a-t-il d'habitants à cette date ?\nc) Que vaut le coefficient directeur de la tangente au point d'abscisse $2$ ?\nd) La population augmente-t-elle ou diminue-t-elle à cette date ?\ne) Entre $t = 2$ et $t = 2{,}1$, c'est-à-dire en un an, de combien d'habitants environ la population varie-t-elle ?",
           reponses: [
-            { question: "a) année", attendu: "1960" },
-            { question: "a) habitants", attendu: "500" },
-            { question: "b) coefficient", attendu: "-3" },
-            { question: "b) sens", attendu: ["diminue", "elle diminue", "baisse"] },
-            { question: "c)", attendu: ["-30", "30"] },
+            { question: "a)", attendu: "1960" },
+            { question: "b)", attendu: "500" },
+            { question: "c)", attendu: "-3" },
+            { question: "d)", attendu: ["diminue", "elle diminue", "baisse"] },
+            { question: "e)", attendu: ["-30", "30"] },
           ],
           correction:
-            "a) $t = 2$ : deux décennies après 1940, soit en 1960. $P(2) = 5$ centaines : le village a $500$ habitants.\nb) Le coefficient directeur de la tangente, c'est le nombre dérivé : $-3$. Il est négatif : la population DIMINUE.\nc) Près de $2$, la courbe se confond presque avec sa tangente : quand $t$ augmente de $0{,}1$, $P(t)$ varie d'environ $-3 \\times 0{,}1 = -0{,}3$ centaine.\nLe village perd donc environ $30$ habitants en un an : ils partent pour la ville.\n⭐ C'est le sens du nombre dérivé : une VITESSE. $P'(2) = -3$ se lit « moins $300$ habitants par décennie », au rythme de 1960.\n⚠️ Ce n'est qu'une approximation : plus on s'éloigne de 1960, moins la tangente colle à la courbe.",
+            "a) $t = 2$ : deux décennies après 1940, soit en 1960.\nb) $P(2) = 5$ centaines : le village a $500$ habitants.\nc) Le coefficient directeur de la tangente, c'est le nombre dérivé : $-3$.\nd) Il est négatif : la population DIMINUE.\ne) Près de $2$, la courbe se confond presque avec sa tangente : quand $t$ augmente de $0{,}1$, $P(t)$ varie d'environ $-3 \\times 0{,}1 = -0{,}3$ centaine.\nLe village perd donc environ $30$ habitants en un an : ils partent pour la ville.\n⭐ C'est le sens du nombre dérivé : une VITESSE. $P'(2) = -3$ se lit « moins $300$ habitants par décennie », au rythme de 1960.\n⚠️ Ce n'est qu'une approximation : plus on s'éloigne de 1960, moins la tangente colle à la courbe.",
           schema: ecranSeulement(repere([-1, 5, -1, 8], [{ q: [0, -3, 11], couleur: ORANGE }], [{ x: 2, y: 5, label: "1960" }])),
           micros: ["der_nombre_derive_sens", "der_tangente_coefficient"],
         },
@@ -202,26 +202,26 @@ export const exercicesDerNombreDerivePremiere: FicheExercicesData = {
         {
           titre: "Une pierre qui tombe",
           enonce:
-            "On lâche une pierre du haut d'une falaise. La distance parcourue, en dizaines de mètres, est $d(t)$, où $t$ est le temps en secondes. Sur le dessin : la courbe de $d$, la tangente en $A$ (orange) et la corde qui joint l'origine à $A$ (verte).\na) Calculer $d'(2)$ avec les points $A$ et $B$ : c'est la vitesse INSTANTANÉE de la pierre à $2$ s. La donner en m/s, puis en km/h.\nb) Calculer le coefficient directeur de la corde verte : c'est la vitesse MOYENNE entre $0$ et $2$ s. Comparer.",
+            "On lâche une pierre du haut d'une falaise. La distance parcourue, en dizaines de mètres, est $d(t)$, où $t$ est le temps en secondes. Sur le dessin : la courbe de $d$, la tangente en $A$ (orange) et la corde qui joint l'origine à $A$ (verte).\na) Calculer $d'(2)$ avec les points $A$ et $B$ : c'est la vitesse INSTANTANÉE de la pierre à $2$ s, en dizaines de mètres par seconde.\nb) Donner cette vitesse en m/s.\nc) Convertir cette vitesse en km/h.\nd) Calculer le coefficient directeur de la corde verte : c'est la vitesse MOYENNE entre $0$ et $2$ s.\ne) Donner cette vitesse moyenne en m/s.\nf) Comparer la vitesse instantanée à $2$ s et la vitesse moyenne.",
           figure: repere([-1, 4, -1, 6], [{ q: [0.5, 0, 0] }, { q: [0, 2, -2], couleur: ORANGE }, { pts: [[0, 0], [2, 2]], couleur: VERT }], [
             { x: 2, y: 2, label: "A" },
             { x: 3, y: 4, label: "B" },
           ]),
           reponses: [
-            { question: "a) d'(2)", attendu: "2" },
-            { question: "a) m/s", attendu: "20" },
-            { question: "a) km/h", attendu: "72" },
-            { question: "b) coefficient", attendu: "1" },
-            { question: "b) m/s", attendu: "10" },
+            { question: "a)", attendu: "2" },
+            { question: "b)", attendu: "20" },
+            { question: "c)", attendu: "72" },
+            { question: "d)", attendu: "1" },
+            { question: "e)", attendu: "10" },
           ],
           correction:
-            "a) $A(2 ; 2)$ et $B(3 ; 4)$ : $d'(2) = \\dfrac{4 - 2}{3 - 2} = 2$ dizaines de mètres par seconde, soit $20$ m/s.\nEn km/h : $20 \\times 3{,}6 = 72$ km/h.\nb) La corde va de $(0 ; 0)$ à $A(2 ; 2)$ : son coefficient directeur vaut $\\dfrac{2 - 0}{2 - 0} = 1$ dizaine de mètres par seconde, soit $10$ m/s.\nÀ $2$ s, la pierre va DEUX fois plus vite que sa vitesse moyenne depuis le départ : elle accélère.\n⭐ Vitesse moyenne : la pente de la corde. Vitesse instantanée : la pente de la tangente.\n⚠️ La pierre a parcouru $20$ m en $2$ s, mais elle ne va pas à $10$ m/s à l'instant $2$ : elle va déjà à $20$ m/s.",
+            "a) $A(2 ; 2)$ et $B(3 ; 4)$ : $d'(2) = \\dfrac{4 - 2}{3 - 2} = 2$ dizaines de mètres par seconde.\nb) $2$ dizaines de mètres par seconde, soit $20$ m/s.\nc) En km/h : $20 \\times 3{,}6 = 72$ km/h.\nd) La corde va de $(0 ; 0)$ à $A(2 ; 2)$ : son coefficient directeur vaut $\\dfrac{2 - 0}{2 - 0} = 1$ dizaine de mètres par seconde.\ne) $1$ dizaine de mètres par seconde, soit $10$ m/s.\nf) À $2$ s, la pierre va DEUX fois plus vite que sa vitesse moyenne depuis le départ : elle accélère.\n⭐ Vitesse moyenne : la pente de la corde. Vitesse instantanée : la pente de la tangente.\n⚠️ La pierre a parcouru $20$ m en $2$ s, mais elle ne va pas à $10$ m/s à l'instant $2$ : elle va déjà à $20$ m/s.",
           micros: ["der_nombre_derive_sens", "der_tangente_coefficient"],
         },
         {
           titre: "Le coût marginal",
           enonce:
-            "Un fabricant produit $q$ centaines de vélos. Son coût, en milliers d'euros, est $C(q)$. La tangente à la courbe de $C$ en $A$ passe par $B$.\na) Calculer $C'(2)$.\nb) Quand on fabrique déjà $200$ vélos, combien coûte, à peu près, une centaine de vélos de plus ? Et un vélo ?\nc) En réalité, $C(3) = 9{,}5$. Calculer $C(3) - C(2)$ et comparer avec la réponse b).",
+            "Un fabricant produit $q$ centaines de vélos. Son coût, en milliers d'euros, est $C(q)$. La tangente à la courbe de $C$ en $A$ passe par $B$.\na) Calculer $C'(2)$.\nb) Quand on fabrique déjà $200$ vélos, combien coûte, à peu près, une centaine de vélos de plus ?\nc) Combien coûte alors, à peu près, un seul vélo de plus ?\nd) En réalité, $C(3) = 9{,}5$. Calculer $C(3) - C(2)$.\ne) Comparer ce résultat avec la réponse b).",
           figure: repere(
             [-1, 5, -1, 11],
             [{ q: [0.5, 1, 2] }, { q: [0, 3, 0], couleur: ORANGE }],
@@ -235,36 +235,36 @@ export const exercicesDerNombreDerivePremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "a)", attendu: "3" },
-            { question: "b) centaine", attendu: "3000" },
-            { question: "b) un vélo", attendu: "30" },
-            { question: "c)", attendu: "3,5" },
+            { question: "b)", attendu: "3000" },
+            { question: "c)", attendu: "30" },
+            { question: "d)", attendu: "3,5" },
           ],
           correction:
-            "a) $A(2 ; 6)$ et $B(3 ; 9)$ : $C'(2) = \\dfrac{9 - 6}{3 - 2} = 3$.\nb) $C'(2) = 3$ milliers d'euros par centaine de vélos : une centaine de plus coûte environ $3\\,000$ €, soit $30$ € par vélo.\nc) $C(3) - C(2) = 9{,}5 - 6 = 3{,}5$ : la centaine supplémentaire coûte en réalité $3\\,500$ €.\nLe coût marginal en est une APPROXIMATION : sur le dessin, en $x = 3$, la courbe passe un peu au-dessus de sa tangente.\n⭐ Plus l'écart est petit, meilleure est l'approximation : pour un seul vélo de plus, elle est excellente.",
+            "a) $A(2 ; 6)$ et $B(3 ; 9)$ : $C'(2) = \\dfrac{9 - 6}{3 - 2} = 3$.\nb) $C'(2) = 3$ milliers d'euros par centaine de vélos : une centaine de plus coûte environ $3\\,000$ €.\nc) Un vélo de plus coûte donc environ $3\\,000 \\div 100 = 30$ €.\nd) $C(3) - C(2) = 9{,}5 - 6 = 3{,}5$ : la centaine supplémentaire coûte en réalité $3\\,500$ €.\ne) On avait estimé $3\\,000$ € : le coût marginal en est une APPROXIMATION : sur le dessin, en $x = 3$, la courbe passe un peu au-dessus de sa tangente.\n⭐ Plus l'écart est petit, meilleure est l'approximation : pour un seul vélo de plus, elle est excellente.",
           micros: ["der_modele_interpreter", "der_tangente_coefficient"],
         },
         {
           titre: "Le marathonien",
           enonce:
-            "La distance parcourue par un marathonien, en km, est $d(t)$, où $t$ est le temps en heures. On sait que $d(1) = 12$ et $d'(1) = 12$.\na) Que signifie $d'(1)$ ?\nb) Estimer la distance parcourue au bout d'$1$ h $15$ min.\nc) Donner l'équation réduite de la tangente au point $(1 ; 12)$. Que remarque-t-on ?",
+            "La distance parcourue par un marathonien, en km, est $d(t)$, où $t$ est le temps en heures. On sait que $d(1) = 12$ et $d'(1) = 12$.\na) Que signifie $d'(1)$ ?\nb) Estimer la distance parcourue au bout d'$1$ h $15$ min.\nc) Donner l'équation réduite de la tangente au point $(1 ; 12)$.\nd) Que remarque-t-on sur cette tangente ?",
           reponses: [
             { question: "b)", attendu: "15" },
             { question: "c)", attendu: "y = 12t" },
           ],
           correction:
-            "a) $d'(1) = 12$ km/h : au bout d'une heure, le coureur court à $12$ km/h.\nb) $1$ h $15$ min $= 1{,}25$ h : on avance de $0{,}25$.\n$d(1{,}25) \\approx 12 + 12 \\times 0{,}25 = 15$ km.\nc) La tangente a pour équation $y = 12t + p$ et passe par $(1 ; 12)$ : $12 = 12 \\times 1 + p$, donc $p = 0$.\nC'est la droite $y = 12t$ : elle passe par l'ORIGINE. C'est la course d'un coureur qui aurait tenu $12$ km/h depuis le départ.\n⚠️ $1$ h $15$ min ne fait pas $1{,}15$ h : un quart d'heure, c'est $0{,}25$ h.",
+            "a) $d'(1) = 12$ km/h : au bout d'une heure, le coureur court à $12$ km/h.\nb) $1$ h $15$ min $= 1{,}25$ h : on avance de $0{,}25$.\n$d(1{,}25) \\approx 12 + 12 \\times 0{,}25 = 15$ km.\nc) La tangente a pour équation $y = 12t + p$ et passe par $(1 ; 12)$ : $12 = 12 \\times 1 + p$, donc $p = 0$.\nd) C'est la droite $y = 12t$ : elle passe par l'ORIGINE. C'est la course d'un coureur qui aurait tenu $12$ km/h depuis le départ.\n⚠️ $1$ h $15$ min ne fait pas $1{,}15$ h : un quart d'heure, c'est $0{,}25$ h.",
           schema: ecranSeulement(tableau(["t (h)", "1", "1,25", "1,5"], ["d(t) environ (km)", 12, 15, 18])),
           micros: ["der_nombre_derive_sens", "der_tangente_coefficient"],
         },
         {
           titre: "Le CO₂ de l'atmosphère",
           enonce:
-            "Dans un modèle arrondi, la concentration de CO₂ dans l'air est $C(t)$ ppm (parties par million), où $t$ est l'année. On prend $C(2020) = 415$ et $C'(2020) = 2{,}5$.\na) Quelle est l'unité de $C'(2020)$ ? Que signifie ce nombre ?\nb) Estimer $C(2024)$.\nc) Un article affirme : « en 2020, la concentration augmente de $2{,}5$ % par an ». Qu'en penser ?",
+            "Dans un modèle arrondi, la concentration de CO₂ dans l'air est $C(t)$ ppm (parties par million), où $t$ est l'année. On prend $C(2020) = 415$ et $C'(2020) = 2{,}5$.\na) Quelle est l'unité de $C'(2020)$ ?\nb) Que signifie le nombre $C'(2020)$ ?\nc) Estimer $C(2024)$.\nd) Un article affirme : « en 2020, la concentration augmente de $2{,}5$ % par an ». Qu'en penser ?",
           reponses: [
-            { question: "b)", attendu: "425" },
+            { question: "c)", attendu: "425" },
           ],
           correction:
-            "a) $C'(2020)$ est en ppm PAR AN : en 2020, la concentration augmente d'environ $2{,}5$ ppm chaque année.\nb) Quatre ans plus tard : $C(2024) \\approx 415 + 2{,}5 \\times 4 = 425$ ppm.\nc) L'article confond deux choses : $2{,}5$ ppm n'est pas $2{,}5$ %.\nEn pourcentage : $\\dfrac{2{,}5}{415} \\approx 0{,}006$, soit environ $0{,}6$ % par an.\n⚠️ Le nombre dérivé a l'unité de la grandeur (des ppm) par unité de temps : ce n'est pas un pourcentage.",
+            "a) $C'(2020)$ est en ppm PAR AN.\nb) En 2020, la concentration augmente d'environ $2{,}5$ ppm chaque année.\nc) Quatre ans plus tard : $C(2024) \\approx 415 + 2{,}5 \\times 4 = 425$ ppm.\nd) L'article confond deux choses : $2{,}5$ ppm n'est pas $2{,}5$ %.\nEn pourcentage : $\\dfrac{2{,}5}{415} \\approx 0{,}006$, soit environ $0{,}6$ % par an.\n⚠️ Le nombre dérivé a l'unité de la grandeur (des ppm) par unité de temps : ce n'est pas un pourcentage.",
           schema: ecranSeulement(tableau(["année", "2020", "2022", "2024"], ["C environ (ppm)", 415, 420, 425])),
           micros: ["der_modele_interpreter", "der_nombre_derive_sens"],
         },
@@ -321,7 +321,7 @@ export const exercicesDerNombreDerivePremiere: FicheExercicesData = {
         {
           titre: "Le départ d'un TGV",
           enonce:
-            "Un TGV quitte une gare. La distance parcourue, en km, est $x(t)$, où $t$ est le temps en minutes. Les tangentes en $A$ et en $B$ sont tracées.\na) Lire $x'(2)$ et $x'(4)$, en km par minute, puis les convertir en km/h.\nb) Calculer la vitesse moyenne du train entre $t = 0$ et $t = 4$. La comparer à $x'(2)$.\nc) Donner l'équation réduite de la tangente en $B$.\nd) En déduire une valeur approchée de la distance parcourue à $t = 4{,}5$.",
+            "Un TGV quitte une gare. La distance parcourue, en km, est $x(t)$, où $t$ est le temps en minutes. Les tangentes en $A$ et en $B$ sont tracées.\na) Lire $x'(2)$ et $x'(4)$, en km par minute.\nb) Convertir ces deux vitesses en km/h.\nc) Calculer la vitesse moyenne du train entre $t = 0$ et $t = 4$.\nd) Comparer cette vitesse moyenne à $x'(2)$.\ne) Donner l'équation réduite de la tangente en $B$.\nf) En déduire une valeur approchée de la distance parcourue à $t = 4{,}5$.",
           figure: repere(
             [-1, 7, -1, 10],
             [{ q: [0.25, 0, 0] }, { q: [0, 1, -1], couleur: ORANGE }, { q: [0, 2, -4], couleur: ORANGE }],
@@ -334,45 +334,47 @@ export const exercicesDerNombreDerivePremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "a) x'(2)", attendu: "1" },
-            { question: "a) x'(2) en km/h", attendu: "60" },
             { question: "a) x'(4)", attendu: "2" },
-            { question: "a) x'(4) en km/h", attendu: "120" },
-            { question: "b)", attendu: ["1", "60 km/h"] },
-            { question: "c)", attendu: "y = 2t - 4" },
-            { question: "d)", attendu: "5" },
+            { question: "b) x'(2) en km/h", attendu: "60" },
+            { question: "b) x'(4) en km/h", attendu: "120" },
+            { question: "c)", attendu: ["1", "60 km/h"] },
+            { question: "e)", attendu: "y = 2t - 4" },
+            { question: "f)", attendu: "5" },
           ],
           correction:
-            "a) En $A(2 ; 1)$, la tangente passe par $(3 ; 2)$ : $x'(2) = 1$ km par minute. En une heure : $1 \\times 60 = 60$ km/h.\nEn $B(4 ; 4)$, elle passe par $(5 ; 6)$ : $x'(4) = 2$ km par minute, soit $2 \\times 60 = 120$ km/h.\nb) Entre $0$ et $4$ min, le train parcourt $4$ km : sa vitesse moyenne est $\\dfrac{4}{4} = 1$ km par minute, soit $60$ km/h.\nC'est exactement $x'(2)$ : ici, la vitesse moyenne sur $[0 ; 4]$ est la vitesse instantanée au milieu.\nc) $y = 2t + p$ passe par $B(4 ; 4)$ : $4 = 2 \\times 4 + p$, donc $p = -4$. La tangente a pour équation $y = 2t - 4$.\nd) Près de $4$, la courbe colle à sa tangente : $x(4{,}5) \\approx 2 \\times 4{,}5 - 4 = 5$ km.\n⚠️ La vitesse moyenne ($60$ km/h) cache l'accélération : à $t = 4$, le train roule déjà deux fois plus vite.\n⭐ Pour passer des km par minute aux km/h, on multiplie par $60$.",
+            "a) En $A(2 ; 1)$, la tangente passe par $(3 ; 2)$ : $x'(2) = 1$ km par minute.\nEn $B(4 ; 4)$, elle passe par $(5 ; 6)$ : $x'(4) = 2$ km par minute.\nb) En une heure : $1 \\times 60 = 60$ km/h et $2 \\times 60 = 120$ km/h.\nc) Entre $0$ et $4$ min, le train parcourt $4$ km : sa vitesse moyenne est $\\dfrac{4}{4} = 1$ km par minute, soit $60$ km/h.\nd) C'est exactement $x'(2)$ : ici, la vitesse moyenne sur $[0 ; 4]$ est la vitesse instantanée au milieu.\ne) $y = 2t + p$ passe par $B(4 ; 4)$ : $4 = 2 \\times 4 + p$, donc $p = -4$. La tangente a pour équation $y = 2t - 4$.\nf) Près de $4$, la courbe colle à sa tangente : $x(4{,}5) \\approx 2 \\times 4{,}5 - 4 = 5$ km.\n⚠️ La vitesse moyenne ($60$ km/h) cache l'accélération : à $t = 4$, le train roule déjà deux fois plus vite.\n⭐ Pour passer des km par minute aux km/h, on multiplie par $60$.",
           micros: ["der_nombre_derive_sens", "der_tangente_coefficient", "der_modele_interpreter"],
         },
         {
           titre: "L'atelier de vélos",
           enonce:
-            "Un atelier fabrique et vend $q$ vélos par mois. Chaque vélo est vendu $500$ € : la recette marginale vaut $R'(q) = 500$ euros. Le coût marginal est $C'(q) = 4q + 400$ euros.\na) Calculer $C'(20)$ et $C'(40)$. Que signifient ces nombres ?\nb) Pour $q = 20$, puis pour $q = 40$, fabriquer un vélo de plus fait-il gagner ou perdre de l'argent ? Combien, environ ?\nc) Pour quelle production le coût marginal est-il égal à la recette marginale ? Les économistes disent que le bénéfice y est maximal.",
+            "Un atelier fabrique et vend $q$ vélos par mois. Chaque vélo est vendu $500$ € : la recette marginale vaut $R'(q) = 500$ euros. Le coût marginal est $C'(q) = 4q + 400$ euros.\na) Calculer $C'(20)$ et $C'(40)$.\nb) Que signifient ces deux nombres ?\nc) Pour $q = 20$, fabriquer un vélo de plus fait-il gagner ou perdre de l'argent ?\nd) Pour $q = 40$, fabriquer un vélo de plus fait-il gagner ou perdre de l'argent ?\ne) Combien gagne-t-on ou perd-on, environ, dans chacun de ces deux cas ?\nf) Pour quelle production le coût marginal est-il égal à la recette marginale ? Les économistes disent que le bénéfice y est maximal.",
           reponses: [
             { question: "a) C'(20)", attendu: "480" },
             { question: "a) C'(40)", attendu: "560" },
-            { question: "b) q = 20", attendu: "20" },
-            { question: "b) q = 40", attendu: ["-60", "60"] },
-            { question: "c)", attendu: "25" },
+            { question: "c)", attendu: ["gagner", "on gagne", "gagne"] },
+            { question: "d)", attendu: ["perdre", "on perd", "perd"] },
+            { question: "e) q = 20", attendu: "20" },
+            { question: "e) q = 40", attendu: ["-60", "60"] },
+            { question: "f)", attendu: "25" },
           ],
           correction:
-            "a) $C'(20) = 4 \\times 20 + 400 = 480$ et $C'(40) = 4 \\times 40 + 400 = 560$.\nQuand l'atelier fabrique $20$ vélos, un vélo de plus coûte environ $480$ € ; à $40$ vélos, environ $560$ €.\nb) À $20$ vélos : le vélo de plus rapporte $500$ € et coûte environ $480$ € : on GAGNE environ $500 - 480 = 20$ €.\nÀ $40$ vélos : il rapporte $500$ € et coûte environ $560$ € : $500 - 560 = -60$, on PERD environ $60$ €.\nc) $4q + 400 = 500$ donne $4q = 100$, donc $q = 25$.\nÀ $25$ vélos par mois, le vélo suivant ne rapporte plus rien : c'est la production qui rend le bénéfice maximal.\n⚠️ Le coût marginal AUGMENTE avec la production (heures supplémentaires, machines usées) : c'est lui qui finit par manger le gain.\n⭐ Le tableau le résume : le gain d'un vélo de plus passe de positif à négatif, et il s'annule à $25$.",
+            "a) $C'(20) = 4 \\times 20 + 400 = 480$ et $C'(40) = 4 \\times 40 + 400 = 560$.\nb) Quand l'atelier fabrique $20$ vélos, un vélo de plus coûte environ $480$ € ; à $40$ vélos, environ $560$ €.\nc) À $20$ vélos : le vélo de plus rapporte $500$ € et coûte environ $480$ € : on GAGNE de l'argent.\nd) À $40$ vélos : il rapporte $500$ € et coûte environ $560$ € : on PERD de l'argent.\ne) À $20$ vélos, on gagne environ $500 - 480 = 20$ €. À $40$ vélos, $500 - 560 = -60$ : on perd environ $60$ €.\nf) $4q + 400 = 500$ donne $4q = 100$, donc $q = 25$.\nÀ $25$ vélos par mois, le vélo suivant ne rapporte plus rien : c'est la production qui rend le bénéfice maximal.\n⚠️ Le coût marginal AUGMENTE avec la production (heures supplémentaires, machines usées) : c'est lui qui finit par manger le gain.\n⭐ Le tableau le résume : le gain d'un vélo de plus passe de positif à négatif, et il s'annule à $25$.",
           schema: tableau(["vélos par mois", "20", "25", "40"], ["gain d'un vélo de plus (€)", 20, 0, -60]),
           micros: ["der_modele_interpreter", "der_nombre_derive_sens"],
         },
         {
           titre: "La température en montagne",
           enonce:
-            "En montagne, la température baisse quand on monte. Un ballon-sonde mesure la température $T(z)$, en °C, à l'altitude $z$, en km. La tangente à la courbe de $T$ au point $A(2 ; 7)$ passe par $B(4 ; -6)$.\na) Calculer $T'(2)$. Quelle est son unité ?\nb) Donner l'équation réduite de cette tangente.\nc) En déduire une estimation de la température à $2{,}4$ km d'altitude.\nd) Les météorologues retiennent une baisse moyenne d'environ $6{,}5$ °C par kilomètre d'altitude. La mesure est-elle cohérente ?",
+            "En montagne, la température baisse quand on monte. Un ballon-sonde mesure la température $T(z)$, en °C, à l'altitude $z$, en km. La tangente à la courbe de $T$ au point $A(2 ; 7)$ passe par $B(4 ; -6)$.\na) Calculer $T'(2)$.\nb) Quelle est l'unité de $T'(2)$ ?\nc) Donner l'équation réduite de cette tangente.\nd) En déduire une estimation de la température à $2{,}4$ km d'altitude.\ne) Les météorologues retiennent une baisse moyenne d'environ $6{,}5$ °C par kilomètre d'altitude. La mesure est-elle cohérente ?",
           reponses: [
             { question: "a)", attendu: "-6,5" },
-            { question: "b)", attendu: "y = -6,5z + 20" },
-            { question: "c)", attendu: "4,4" },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "y = -6,5z + 20" },
+            { question: "d)", attendu: "4,4" },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $T'(2) = \\dfrac{-6 - 7}{4 - 2} = \\dfrac{-13}{2} = -6{,}5$ °C par km.\nÀ $2$ km d'altitude, la température baisse d'environ $6{,}5$ °C par kilomètre de montée.\nb) $y = -6{,}5z + p$ passe par $A(2 ; 7)$ : $7 = -6{,}5 \\times 2 + p$, soit $7 = -13 + p$, donc $p = 20$.\nLa tangente a pour équation $y = -6{,}5z + 20$.\nc) $T(2{,}4) \\approx -6{,}5 \\times 2{,}4 + 20 = 4{,}4$ °C.\nd) Oui : $-6{,}5$ °C par km, c'est exactement la baisse moyenne retenue.\n⚠️ $-6 - 7 = -13$, pas $-1$ : les deux ordonnées sont de part et d'autre de $0$.\n⭐ C'est pourquoi il peut neiger au sommet quand il pleut dans la vallée.\n⭐ Sur le dessin, l'escalier vert : on avance de $2$ km, on DESCEND de $13$ °C.",
+            "a) $T'(2) = \\dfrac{-6 - 7}{4 - 2} = \\dfrac{-13}{2} = -6{,}5$.\nb) L'unité est le °C par km : à $2$ km d'altitude, la température baisse d'environ $6{,}5$ °C par kilomètre de montée.\nc) $y = -6{,}5z + p$ passe par $A(2 ; 7)$ : $7 = -6{,}5 \\times 2 + p$, soit $7 = -13 + p$, donc $p = 20$.\nLa tangente a pour équation $y = -6{,}5z + 20$.\nd) $T(2{,}4) \\approx -6{,}5 \\times 2{,}4 + 20 = 4{,}4$ °C.\ne) Oui : $-6{,}5$ °C par km, c'est exactement la baisse moyenne retenue.\n⚠️ $-6 - 7 = -13$, pas $-1$ : les deux ordonnées sont de part et d'autre de $0$.\n⭐ C'est pourquoi il peut neiger au sommet quand il pleut dans la vallée.\n⭐ Sur le dessin, l'escalier vert : on avance de $2$ km, on DESCEND de $13$ °C.",
           schema: ecranSeulement(
             repere(
               [-1, 5, -7, 8],
@@ -390,7 +392,7 @@ export const exercicesDerNombreDerivePremiere: FicheExercicesData = {
         {
           titre: "La cuve d'eau de pluie",
           enonce:
-            "Une cuve récupère l'eau de pluie pour arroser un jardin. On ouvre le robinet : le volume d'eau restant, en hectolitres ($1$ hL $= 100$ L), est $V(t)$, où $t$ est le temps en minutes. Les tangentes en $A$ et en $B$ sont tracées.\na) Lire $V'(2)$ et $V'(4)$. Les traduire en litres par minute.\nb) Pourquoi ces nombres sont-ils négatifs ? Que devient le débit ?\nc) Un jardinier raisonne ainsi : « à $t = 2$, il reste $400$ L, et l'eau s'écoule à $200$ L par minute ; la cuve sera donc vide à $t = 4$ ». Où lit-on son raisonnement sur le dessin ? Pourquoi a-t-il tort ?",
+            "Une cuve récupère l'eau de pluie pour arroser un jardin. On ouvre le robinet : le volume d'eau restant, en hectolitres ($1$ hL $= 100$ L), est $V(t)$, où $t$ est le temps en minutes. Les tangentes en $A$ et en $B$ sont tracées.\na) Lire $V'(2)$ et $V'(4)$. Les traduire en litres par minute.\nb) Pourquoi ces nombres sont-ils négatifs ?\nc) Que devient le débit entre $t = 2$ et $t = 4$ ?\nd) Un jardinier raisonne ainsi : « à $t = 2$, il reste $400$ L, et l'eau s'écoule à $200$ L par minute ; la cuve sera donc vide à $t = 4$ ». Où lit-on son raisonnement sur le dessin ?\ne) Pourquoi le jardinier a-t-il tort ?",
           figure: repere(
             [-1, 7, -1, 10],
             [{ q: [0.25, -3, 9] }, { q: [0, -2, 8], couleur: ORANGE }, { q: [0, -1, 5], couleur: ORANGE }],
@@ -408,7 +410,7 @@ export const exercicesDerNombreDerivePremiere: FicheExercicesData = {
             { question: "a) V'(4) en L/min", attendu: "-100" },
           ],
           correction:
-            "a) En $A(2 ; 4)$, la tangente passe par $(3 ; 2)$ : $V'(2) = -2$ hL par minute, soit $-200$ L par minute.\nEn $B(4 ; 1)$, elle passe par $(5 ; 0)$ : $V'(4) = -1$ hL par minute, soit $-100$ L par minute.\nb) Ils sont négatifs parce que la cuve se VIDE : le volume diminue.\nLe débit, lui, baisse : $200$ L par minute à $t = 2$, puis $100$ L par minute à $t = 4$. Moins il reste d'eau, moins elle pousse.\nc) Le jardinier suit la TANGENTE en $A$ : elle coupe l'axe des abscisses en $t = 4$.\nMais la courbe s'aplatit : l'eau coule de moins en moins vite, et la cuve n'est vide qu'à $t = 6$.\n⚠️ Une tangente prolonge la vitesse d'un instant : elle ne prévoit bien que tout près du point de contact.",
+            "a) En $A(2 ; 4)$, la tangente passe par $(3 ; 2)$ : $V'(2) = -2$ hL par minute, soit $-200$ L par minute.\nEn $B(4 ; 1)$, elle passe par $(5 ; 0)$ : $V'(4) = -1$ hL par minute, soit $-100$ L par minute.\nb) Ils sont négatifs parce que la cuve se VIDE : le volume diminue.\nc) Le débit, lui, baisse : $200$ L par minute à $t = 2$, puis $100$ L par minute à $t = 4$. Moins il reste d'eau, moins elle pousse.\nd) Le jardinier suit la TANGENTE en $A$ : elle coupe l'axe des abscisses en $t = 4$.\ne) Il a tort, car la courbe s'aplatit : l'eau coule de moins en moins vite, et la cuve n'est vide qu'à $t = 6$.\n⚠️ Une tangente prolonge la vitesse d'un instant : elle ne prévoit bien que tout près du point de contact.",
           micros: ["der_nombre_derive_sens", "der_tangente_coefficient", "der_modele_interpreter"],
         },
       ],

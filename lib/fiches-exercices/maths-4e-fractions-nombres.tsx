@@ -386,16 +386,16 @@ export const exercicesFractionsNombres4e: FicheExercicesData = {
         {
           titre: "Les lancers francs",
           enonce:
-            "Sur la saison, trois basketteuses ont tiré des lancers francs. Awa en a réussi $42$ sur $48$, Julie $35$ sur $40$, Nina $27$ sur $30$.\na) Écris chaque taux de réussite sous forme de fraction irréductible.\nb) Deux d'entre elles ont exactement le même taux : lesquelles ?\nc) Écris les taux en décimal et range-les.\nd) Qui est la meilleure tireuse ?",
+            "Sur la saison, trois basketteuses ont tiré des lancers francs. Awa en a réussi $42$ sur $48$, Julie $35$ sur $40$, Nina $27$ sur $30$.\na) Écris chaque taux de réussite sous forme de fraction irréductible.\nb) Deux d'entre elles ont exactement le même taux : lesquelles ?\nc) Écris les taux en écriture décimale.\nd) Range ces taux du plus petit au plus grand.\ne) Qui est la meilleure tireuse ?",
           reponses: [
             { question: "a) Awa", attendu: ["7/8"], exact: true },
             { question: "a) Julie", attendu: ["7/8"], exact: true },
             { question: "a) Nina", attendu: ["9/10"], exact: true },
             { question: "b)", attendu: ["Awa et Julie", "Julie et Awa"] },
-            { question: "d)", attendu: ["Nina"] },
+            { question: "e)", attendu: ["Nina"] },
           ],
           correction:
-            "a) Awa : $\\dfrac{42}{48}$ ; je divise par $6$, $\\dfrac{42}{48} = \\dfrac{7}{8}$.\nJulie : $\\dfrac{35}{40}$ ; je divise par $5$, $\\dfrac{35}{40} = \\dfrac{7}{8}$.\nNina : $\\dfrac{27}{30}$ ; je divise par $3$, $\\dfrac{27}{30} = \\dfrac{9}{10}$.\nb) Awa et Julie ont la même fraction irréductible, $\\dfrac{7}{8}$ : le même taux, même si elles n'ont pas réussi le même nombre de lancers.\nc) $\\dfrac{7}{8} = 7 \\div 8 = 0{,}875$ et $\\dfrac{9}{10} = 0{,}9$. $0{,}875 < 0{,}900$.\nd) C'est Nina : $9$ lancers réussis sur $10$.\n⛔ Le piège : désigner Awa parce qu'elle a réussi le plus de lancers, $42$. Elle en a aussi tiré le plus : c'est la PART réussie qui compte.\nRéponse : Awa et Julie réussissent $\\dfrac{7}{8}$ de leurs lancers, soit $0{,}875$ ; Nina en réussit $\\dfrac{9}{10}$, soit $0{,}9$ : Nina est la meilleure tireuse.",
+            "a) Awa : $\\dfrac{42}{48}$ ; je divise par $6$, $\\dfrac{42}{48} = \\dfrac{7}{8}$.\nJulie : $\\dfrac{35}{40}$ ; je divise par $5$, $\\dfrac{35}{40} = \\dfrac{7}{8}$.\nNina : $\\dfrac{27}{30}$ ; je divise par $3$, $\\dfrac{27}{30} = \\dfrac{9}{10}$.\nb) Awa et Julie ont la même fraction irréductible, $\\dfrac{7}{8}$ : le même taux, même si elles n'ont pas réussi le même nombre de lancers.\nc) $\\dfrac{7}{8} = 7 \\div 8 = 0{,}875$ et $\\dfrac{9}{10} = 0{,}9$.\nd) $0{,}875 < 0{,}900$ : le taux d'Awa et de Julie, puis celui de Nina.\ne) C'est Nina : $9$ lancers réussis sur $10$.\n⛔ Le piège : désigner Awa parce qu'elle a réussi le plus de lancers, $42$. Elle en a aussi tiré le plus : c'est la PART réussie qui compte.\nRéponse : a) et c) Awa et Julie réussissent $\\dfrac{7}{8}$ de leurs lancers, soit $0{,}875$ ; Nina en réussit $\\dfrac{9}{10}$, soit $0{,}9$ ; e) Nina est la meilleure tireuse.",
           schema: intervalles(0.8, 1, [{ de: 0.875, a: 0.9, deInclus: true, aInclus: true, label: "de 7/8 à 9/10", color: BLEU }], 0.05, [
             { value: 0.875, label: "7/8", color: ORANGE },
             { value: 0.9, label: "9/10", color: ORANGE },
@@ -405,17 +405,18 @@ export const exercicesFractionsNombres4e: FicheExercicesData = {
         {
           titre: "L'échappée",
           enonce:
-            "Dans une étape du Tour de France de $200$ km, trois coureurs sont échappés. Au même instant, Paul a parcouru $150$ km, Marc les $\\dfrac{7}{10}$ de l'étape, et Tom $0{,}72$ de l'étape.\na) Quelle fraction de l'étape Paul a-t-il parcourue ? Simplifie-la.\nb) Écris les trois parts en écriture décimale.\nc) Range les trois coureurs, du plus avancé au moins avancé.\nd) Écris la part de Tom sous forme de fraction irréductible.",
+            "Dans une étape du Tour de France de $200$ km, trois coureurs sont échappés. Au même instant, Paul a parcouru $150$ km, Marc les $\\dfrac{7}{10}$ de l'étape, et Tom $0{,}72$ de l'étape.\na) Quelle fraction de l'étape Paul a-t-il parcourue ?\nb) Simplifie cette fraction.\nc) Écris les trois parts en écriture décimale.\nd) Range les trois coureurs, du plus avancé au moins avancé.\ne) Écris la part de Tom sous forme de fraction irréductible.",
           reponses: [
-            { question: "a)", attendu: ["3/4"], exact: true },
-            { question: "b) Paul", attendu: "0,75" },
-            { question: "b) Marc", attendu: "0,7" },
-            { question: "b) Tom", attendu: "0,72" },
-            { question: "c)", attendu: ["Paul;Tom;Marc", "Paul,Tom,Marc", "PaulTomMarc", "Paul>Tom>Marc"], exact: true },
-            { question: "d)", attendu: ["18/25"], exact: true },
+            { question: "a)", attendu: ["150/200", "3/4"], exact: true },
+            { question: "b)", attendu: ["3/4"], exact: true },
+            { question: "c) Paul", attendu: "0,75" },
+            { question: "c) Marc", attendu: "0,7" },
+            { question: "c) Tom", attendu: "0,72" },
+            { question: "d)", attendu: ["Paul;Tom;Marc", "Paul,Tom,Marc", "PaulTomMarc", "Paul>Tom>Marc"], exact: true },
+            { question: "e)", attendu: ["18/25"], exact: true },
           ],
           correction:
-            "a) Paul a fait $150$ km sur $200$ : $\\dfrac{150}{200}$. Je divise en haut et en bas par $50$ : $\\dfrac{150}{200} = \\dfrac{3}{4}$.\nb) Paul : $\\dfrac{3}{4} = 0{,}75$. Marc : $\\dfrac{7}{10} = 0{,}7$. Tom : $0{,}72$.\nc) Pour comparer, j'écris tout en centièmes : $0{,}75$ ; $0{,}70$ ; $0{,}72$. Donc $0{,}70 < 0{,}72 < 0{,}75$.\nd) $0{,}72 = \\dfrac{72}{100}$. Je divise par $4$ : $\\dfrac{72}{100} = \\dfrac{18}{25}$.\n⛔ Le piège : lire $0{,}7$ et $0{,}72$ comme « $7$ » et « $72$ », et croire Tom loin devant Marc ; ou l'inverse, croire $0{,}7$ plus grand parce qu'il est « plus court ». J'écris $0{,}7 = 0{,}70$ : $70$ centièmes contre $72$, Tom devance Marc de très peu.\nRéponse : Paul est en tête avec les $\\dfrac{3}{4}$ de l'étape, puis Tom avec $\\dfrac{18}{25}$, puis Marc avec $\\dfrac{7}{10}$.",
+            "a) Paul a fait $150$ km sur $200$ : $\\dfrac{150}{200}$.\nb) Je divise en haut et en bas par $50$ : $\\dfrac{150}{200} = \\dfrac{3}{4}$.\nc) Paul : $\\dfrac{3}{4} = 0{,}75$. Marc : $\\dfrac{7}{10} = 0{,}7$. Tom : $0{,}72$.\nd) Pour comparer, j'écris tout en centièmes : $0{,}75$ ; $0{,}70$ ; $0{,}72$. Donc $0{,}70 < 0{,}72 < 0{,}75$.\ne) $0{,}72 = \\dfrac{72}{100}$. Je divise par $4$ : $\\dfrac{72}{100} = \\dfrac{18}{25}$.\n⛔ Le piège : lire $0{,}7$ et $0{,}72$ comme « $7$ » et « $72$ », et croire Tom loin devant Marc ; ou l'inverse, croire $0{,}7$ plus grand parce qu'il est « plus court ». J'écris $0{,}7 = 0{,}70$ : $70$ centièmes contre $72$, Tom devance Marc de très peu.\nRéponse : b) Paul a parcouru les $\\dfrac{3}{4}$ de l'étape ; d) Paul est en tête, puis Tom, puis Marc avec $\\dfrac{7}{10}$ ; e) la part de Tom est $\\dfrac{18}{25}$.",
           schema: intervalles(0.6, 0.8, [{ de: 0.7, a: 0.75, deInclus: true, aInclus: true, label: "les trois échappés", color: BLEU }], 0.05, [
             { value: 0.7, label: "Marc", color: ORANGE },
             { value: 0.72, label: "Tom", color: ORANGE },
@@ -426,34 +427,35 @@ export const exercicesFractionsNombres4e: FicheExercicesData = {
         {
           titre: "Les braquets du vélo",
           enonce:
-            "Sur un vélo de route, le plateau (à l'avant) a $50$ ou $34$ dents, le pignon (à l'arrière) de $11$ à $28$ dents. Le braquet est la fraction « dents du plateau sur dents du pignon » : c'est le nombre de tours de roue pour un tour de pédale.\na) Écris les braquets $\\dfrac{50}{20}$ et $\\dfrac{34}{17}$ sous forme irréductible, puis en décimal.\nb) Lequel est le plus grand : $\\dfrac{34}{20}$ ou $\\dfrac{50}{28}$ ?\nc) Le braquet $\\dfrac{50}{11}$ a-t-il une écriture décimale exacte ? Est-ce un nombre rationnel ?",
+            "Sur un vélo de route, le plateau (à l'avant) a $50$ ou $34$ dents, le pignon (à l'arrière) de $11$ à $28$ dents. Le braquet est la fraction « dents du plateau sur dents du pignon » : c'est le nombre de tours de roue pour un tour de pédale.\na) Écris les braquets $\\dfrac{50}{20}$ et $\\dfrac{34}{17}$ sous forme irréductible.\nb) Écris ces deux braquets en écriture décimale.\nc) Lequel est le plus grand : $\\dfrac{34}{20}$ ou $\\dfrac{50}{28}$ ?\nd) Le braquet $\\dfrac{50}{11}$ a-t-il une écriture décimale exacte ?\ne) Le braquet $\\dfrac{50}{11}$ est-il un nombre rationnel ?",
           reponses: [
-            { question: "a) 50/20", attendu: "2,5" },
-            { question: "a) 34/17", attendu: "2" },
-            { question: "b)", attendu: "50/28" },
-            { question: "c) exact", attendu: ["non", "faux"] },
-            { question: "c) rat.", attendu: ["oui", "vrai"] },
+            { question: "a) 50/20", attendu: ["5/2"], exact: true },
+            { question: "b) 50/20", attendu: "2,5" },
+            { question: "b) 34/17", attendu: "2" },
+            { question: "c)", attendu: "50/28" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $\\dfrac{50}{20}$ : je divise par $10$, $\\dfrac{50}{20} = \\dfrac{5}{2} = 2{,}5$. Deux tours et demi de roue par tour de pédale.\n$\\dfrac{34}{17}$ : $34 = 2 \\times 17$, donc $\\dfrac{34}{17} = 2$. Exactement deux tours de roue.\nb) $\\dfrac{34}{20} = \\dfrac{17}{10} = 1{,}7$ et $\\dfrac{50}{28} = \\dfrac{25}{14}$, avec $25 \\div 14 = 1{,}785\\ldots$\nPour en être sûr sans arrondi, les produits en croix : $34 \\times 28 = 952$ et $20 \\times 50 = 1\\,000$. $952 < 1\\,000$, donc $\\dfrac{34}{20} < \\dfrac{50}{28}$.\nc) $50 \\div 11 = 4{,}545454\\ldots$ : les chiffres $4$ et $5$ reviennent sans fin, l'écriture décimale ne s'arrête pas. Mais $\\dfrac{50}{11}$ est un quotient de deux entiers : c'est un nombre rationnel.\n⛔ Le piège : croire que $\\dfrac{34}{20}$ gagne parce que son pignon est plus petit, $20$ dents contre $28$. C'est oublier le plateau : on compare des FRACTIONS, pas un seul de leurs nombres.\nRéponse : $\\dfrac{50}{20} = 2{,}5$ et $\\dfrac{34}{17} = 2$ ; $\\dfrac{50}{28}$ est plus grand que $\\dfrac{34}{20}$ ; $\\dfrac{50}{11}$ n'a pas d'écriture décimale exacte, mais c'est un rationnel.",
+            "a) $\\dfrac{50}{20}$ : je divise par $10$, $\\dfrac{50}{20} = \\dfrac{5}{2}$. $\\dfrac{34}{17}$ : $34 = 2 \\times 17$, donc $\\dfrac{34}{17} = 2$.\nb) $\\dfrac{5}{2} = 2{,}5$ : deux tours et demi de roue par tour de pédale. $\\dfrac{34}{17} = 2$ : exactement deux tours de roue.\nc) $\\dfrac{34}{20} = \\dfrac{17}{10} = 1{,}7$ et $\\dfrac{50}{28} = \\dfrac{25}{14}$, avec $25 \\div 14 = 1{,}785\\ldots$\nPour en être sûr sans arrondi, les produits en croix : $34 \\times 28 = 952$ et $20 \\times 50 = 1\\,000$. $952 < 1\\,000$, donc $\\dfrac{34}{20} < \\dfrac{50}{28}$.\nd) $50 \\div 11 = 4{,}545454\\ldots$ : les chiffres $4$ et $5$ reviennent sans fin, l'écriture décimale ne s'arrête pas.\ne) Mais $\\dfrac{50}{11}$ est un quotient de deux entiers : c'est un nombre rationnel.\n⛔ Le piège : croire que $\\dfrac{34}{20}$ gagne parce que son pignon est plus petit, $20$ dents contre $28$. C'est oublier le plateau : on compare des FRACTIONS, pas un seul de leurs nombres.\nRéponse : a) $\\dfrac{5}{2}$ et $2$ ; b) $2{,}5$ et $2$ ; c) $\\dfrac{50}{28}$ est plus grand que $\\dfrac{34}{20}$ ; d) $\\dfrac{50}{11}$ n'a pas d'écriture décimale exacte ; e) mais c'est un rationnel.",
           schema: tableau(["braquet", "50/20", "34/17", "34/20", "50/28", "50/11"], ["décimal", "2,5", "2", "1,7", "1,785…", "4,5454…"], true),
           micros: ["fraction_simplifier", "fraction_decimal", "fraction_comparer", "fraction_rationnel"],
         },
         {
           titre: "Qui vient le plus à vélo ?",
           enonce:
-            "Au collège, en 4e A, $12$ élèves sur $28$ viennent à vélo ; en 4e B, $13$ sur $30$.\na) Écris chaque part sous forme de fraction irréductible.\nb) Leur écriture décimale est-elle exacte ? Donne une valeur approchée au millième.\nc) Quelle classe a la plus grande part de cyclistes ? Justifie sans valeur approchée.\nd) La principale affirme : « Dans les deux classes, plus de $2$ élèves sur $5$ viennent à vélo. » A-t-elle raison ?",
+            "Au collège, en 4e A, $12$ élèves sur $28$ viennent à vélo ; en 4e B, $13$ sur $30$.\na) Écris chaque part sous forme de fraction irréductible.\nb) L'écriture décimale de ces deux fractions est-elle exacte ?\nc) Donne une valeur approchée au millième de chaque part.\nd) Quelle classe a la plus grande part de cyclistes ?\ne) Justifie la réponse au d) sans valeur approchée.\nf) La principale affirme : « Dans les deux classes, plus de $2$ élèves sur $5$ viennent à vélo. » A-t-elle raison ?",
           reponses: [
             { question: "a) A", attendu: ["3/7"], exact: true },
             { question: "a) B", attendu: ["13/30"], exact: true },
-            { question: "b) exact", attendu: ["non", "faux"] },
-            { question: "b) A", attendu: "0,429", tolerance: 0.0005 },
-            { question: "b) B", attendu: "0,433", tolerance: 0.0005 },
-            { question: "c)", attendu: ["4e B", "B", "la 4e B"] },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c) A", attendu: "0,429", tolerance: 0.0005 },
+            { question: "c) B", attendu: "0,433", tolerance: 0.0005 },
+            { question: "d)", attendu: ["4e B", "B", "la 4e B"] },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) 4e A : $\\dfrac{12}{28}$ ; je divise par $4$, $\\dfrac{12}{28} = \\dfrac{3}{7}$. 4e B : $\\dfrac{13}{30}$ ; $13$ est premier et ne divise pas $30$, elle est déjà irréductible.\nb) $3 \\div 7 = 0{,}428571\\ldots$ et $13 \\div 30 = 0{,}4333\\ldots$ : aucune ne s'arrête. Au millième : $0{,}429$ et $0{,}433$.\nc) Même dénominateur : $7 \\times 30 = 210$. $\\dfrac{3}{7} = \\dfrac{90}{210}$ et $\\dfrac{13}{30} = \\dfrac{91}{210}$. $90 < 91$, donc $\\dfrac{3}{7} < \\dfrac{13}{30}$.\nd) $\\dfrac{2}{5} = \\dfrac{84}{210}$, plus petit que $\\dfrac{90}{210}$ et que $\\dfrac{91}{210}$. Elle a raison.\n⛔ Le piège : arrondir trop tôt. Au dixième, les deux parts valent $0{,}4$ et semblent égales ; il faut aller au millième, ou mieux, écrire les fractions avec le même dénominateur.\nRéponse : la 4e B a la plus grande part de cyclistes, $\\dfrac{13}{30}$ contre $\\dfrac{3}{7}$, de très peu ; et dans les deux classes, plus de $2$ élèves sur $5$ viennent à vélo.",
+            "a) 4e A : $\\dfrac{12}{28}$ ; je divise par $4$, $\\dfrac{12}{28} = \\dfrac{3}{7}$. 4e B : $\\dfrac{13}{30}$ ; $13$ est premier et ne divise pas $30$, elle est déjà irréductible.\nb) $3 \\div 7 = 0{,}428571\\ldots$ et $13 \\div 30 = 0{,}4333\\ldots$ : aucune ne s'arrête.\nc) Au millième : $0{,}429$ et $0{,}433$.\nd) La 4e B.\ne) Même dénominateur : $7 \\times 30 = 210$. $\\dfrac{3}{7} = \\dfrac{90}{210}$ et $\\dfrac{13}{30} = \\dfrac{91}{210}$. $90 < 91$, donc $\\dfrac{3}{7} < \\dfrac{13}{30}$.\nf) $\\dfrac{2}{5} = \\dfrac{84}{210}$, plus petit que $\\dfrac{90}{210}$ et que $\\dfrac{91}{210}$. Elle a raison.\n⛔ Le piège : arrondir trop tôt. Au dixième, les deux parts valent $0{,}4$ et semblent égales ; il faut aller au millième, ou mieux, écrire les fractions avec le même dénominateur.\nRéponse : d) la 4e B a la plus grande part de cyclistes ; e) $\\dfrac{13}{30}$ contre $\\dfrac{3}{7}$, de très peu ; f) dans les deux classes, plus de $2$ élèves sur $5$ viennent à vélo.",
           schema: intervalles(0.39, 0.44, [{ de: 0.4, a: 0.44, deInclus: false, aInclus: true, label: "plus de 2/5", color: BLEU }], 0.01, [
             { value: 0.4, label: "2/5", color: ORANGE },
             { value: 0.4286, label: "A", color: ORANGE },

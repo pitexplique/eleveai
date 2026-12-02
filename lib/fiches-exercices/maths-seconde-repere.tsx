@@ -106,16 +106,16 @@ export const exercicesRepereSeconde: FicheExercicesData = {
           micros: ["repere_milieu"],
         },
         {
-          enonce: "On donne $P(0\\,;\\,5)$, $Q(-3\\,;\\,0)$, $R(4\\,;\\,-2)$ et $S(-1\\,;\\,-6)$.\na) Lequel est sur l'axe des ordonnées ? Lequel est sur l'axe des abscisses ?\nb) Lesquels ont une abscisse positive et une ordonnée négative ?\nc) Donner les coordonnées du symétrique de $R$ par rapport à l'origine, puis par rapport à l'axe des abscisses.",
+          enonce: "On donne $P(0\\,;\\,5)$, $Q(-3\\,;\\,0)$, $R(4\\,;\\,-2)$ et $S(-1\\,;\\,-6)$.\na) Lequel de ces points est sur l'axe des ordonnées ?\nb) Lequel de ces points est sur l'axe des abscisses ?\nc) Lesquels ont une abscisse positive et une ordonnée négative ?\nd) Donner les coordonnées du symétrique de $R$ par rapport à l'origine.\ne) Donner les coordonnées du symétrique de $R$ par rapport à l'axe des abscisses.",
           reponses: [
-            { question: "a) axe des ordonnées", attendu: "P" },
-            { question: "a) axe des abscisses", attendu: "Q" },
-            { question: "b)", attendu: "R" },
-            { question: "c) par rapport à l'origine", attendu: "(-4 ; 2)", ordre: true },
-            { question: "c) par rapport à l'axe des abscisses", attendu: "(4 ; 2)", ordre: true },
+            { question: "a)", attendu: "P" },
+            { question: "b)", attendu: "Q" },
+            { question: "c)", attendu: "R" },
+            { question: "d)", attendu: "(-4 ; 2)", ordre: true },
+            { question: "e)", attendu: "(4 ; 2)", ordre: true },
           ],
           correction:
-            "a) Sur l'axe des ordonnées, l'abscisse est nulle : c'est $P(0\\,;\\,5)$. Sur l'axe des abscisses, l'ordonnée est nulle : c'est $Q(-3\\,;\\,0)$.\nb) Abscisse positive ET ordonnée négative : seul $R(4\\,;\\,-2)$. ($S$ a une abscisse négative.)\nc) Par rapport à l'origine, on change les DEUX signes : $(-4\\,;\\,2)$. Par rapport à l'axe des abscisses, seule l'ordonnée change : $(4\\,;\\,2)$.\n⛔ Le piège au a) : croire $P$ sur l'axe des abscisses parce que son premier nombre est $0$. L'abscisse nulle place le point sur l'axe VERTICAL.",
+            "a) Sur l'axe des ordonnées, l'abscisse est nulle : c'est $P(0\\,;\\,5)$.\nb) Sur l'axe des abscisses, l'ordonnée est nulle : c'est $Q(-3\\,;\\,0)$.\nc) Abscisse positive ET ordonnée négative : seul $R(4\\,;\\,-2)$. ($S$ a une abscisse négative.)\nd) Par rapport à l'origine, on change les DEUX signes : $(-4\\,;\\,2)$.\ne) Par rapport à l'axe des abscisses, seule l'ordonnée change : $(4\\,;\\,2)$.\n⛔ Le piège au a) : croire $P$ sur l'axe des abscisses parce que son premier nombre est $0$. L'abscisse nulle place le point sur l'axe VERTICAL.",
           micros: ["repere_coordonnees_point"],
         },
         {
@@ -130,14 +130,14 @@ export const exercicesRepereSeconde: FicheExercicesData = {
           micros: ["repere_distance"],
         },
         {
-          enonce: "Dans un repère orthonormé, soit $E(-4\\,;\\,-1)$, $F(6\\,;\\,5)$ et $M(1\\,;\\,2)$.\na) Montrer que $M$ est le milieu de $[EF]$.\nb) Calculer $ME$ et $MF$. Était-ce prévisible ?",
+          enonce: "Dans un repère orthonormé, soit $E(-4\\,;\\,-1)$, $F(6\\,;\\,5)$ et $M(1\\,;\\,2)$.\na) Montrer que $M$ est le milieu de $[EF]$.\nb) Calculer $ME$ et $MF$.\nc) Ce résultat était-il prévisible ?",
           reponses: [
             { question: "b) ME", attendu: "√(34)" },
             { question: "b) MF", attendu: "√(34)" },
-            { question: "b) prévisible ?", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $\\dfrac{-4 + 6}{2} = 1$ et $\\dfrac{-1 + 5}{2} = 2$ : le milieu de $[EF]$ est $(1\\,;\\,2)$, c'est $M$.\nb) $ME = \\sqrt{(-4 - 1)^2 + (-1 - 2)^2} = \\sqrt{25 + 9} = \\sqrt{34}$ et $MF = \\sqrt{(6 - 1)^2 + (5 - 2)^2} = \\sqrt{25 + 9} = \\sqrt{34}$.\nOui : le milieu est à ÉGALE distance des deux extrémités.\n⛔ Attention à la réciproque : un point à égale distance de $E$ et de $F$ n'est pas forcément leur milieu. Il peut être n'importe où sur la médiatrice de $[EF]$.",
+            "a) $\\dfrac{-4 + 6}{2} = 1$ et $\\dfrac{-1 + 5}{2} = 2$ : le milieu de $[EF]$ est $(1\\,;\\,2)$, c'est $M$.\nb) $ME = \\sqrt{(-4 - 1)^2 + (-1 - 2)^2} = \\sqrt{25 + 9} = \\sqrt{34}$ et $MF = \\sqrt{(6 - 1)^2 + (5 - 2)^2} = \\sqrt{25 + 9} = \\sqrt{34}$.\nc) Oui : le milieu est à ÉGALE distance des deux extrémités.\n⛔ Attention à la réciproque : un point à égale distance de $E$ et de $F$ n'est pas forcément leur milieu. Il peut être n'importe où sur la médiatrice de $[EF]$.",
           micros: ["repere_milieu", "repere_distance"],
         },
       ],
@@ -173,15 +173,15 @@ export const exercicesRepereSeconde: FicheExercicesData = {
           micros: ["repere_configuration", "repere_milieu"],
         },
         {
-          enonce: "Dans un repère orthonormé, soit $A(1\\,;\\,1)$, $B(5\\,;\\,3)$ et $C(3\\,;\\,7)$.\na) Calculer $AB$, $BC$ et $AC$.\nb) Quelle est la nature du triangle $ABC$ ? Justifier.",
+          enonce: "Dans un repère orthonormé, soit $A(1\\,;\\,1)$, $B(5\\,;\\,3)$ et $C(3\\,;\\,7)$.\na) Calculer $AB$, $BC$ et $AC$.\nb) Quelle est la nature du triangle $ABC$ ?\nc) Justifier la réponse.",
           reponses: [
             { question: "a) AB", attendu: "√(20)" },
             { question: "a) BC", attendu: "√(20)" },
             { question: "a) AC", attendu: "√(40)" },
-            { question: "b) nature", attendu: ["rectangle isocèle", "isocèle rectangle", "rectangle isocèle en B"] },
+            { question: "b)", attendu: ["rectangle isocèle", "isocèle rectangle", "rectangle isocèle en B"] },
           ],
           correction:
-            "a) $AB = \\sqrt{4^2 + 2^2} = \\sqrt{20}$, $BC = \\sqrt{(-2)^2 + 4^2} = \\sqrt{20}$ et $AC = \\sqrt{2^2 + 6^2} = \\sqrt{40}$.\nb) $AB = BC$ : le triangle est ISOCÈLE en $B$.\nLe plus grand côté est $[AC]$. On compare : $AC^2 = 40$ et $AB^2 + BC^2 = 20 + 20 = 40$. D'après la réciproque de Pythagore, le triangle est RECTANGLE en $B$.\nConclusion : $ABC$ est rectangle isocèle en $B$.\n⭐ Le sommet de l'angle droit est celui qui est en face du plus grand côté.\n⛔ Le piège : s'arrêter à « isocèle ». Une propriété n'en exclut pas une autre.",
+            "a) $AB = \\sqrt{4^2 + 2^2} = \\sqrt{20}$, $BC = \\sqrt{(-2)^2 + 4^2} = \\sqrt{20}$ et $AC = \\sqrt{2^2 + 6^2} = \\sqrt{40}$.\nb) $ABC$ est rectangle isocèle en $B$.\nc) $AB = BC$ : le triangle est ISOCÈLE en $B$.\nLe plus grand côté est $[AC]$. On compare : $AC^2 = 40$ et $AB^2 + BC^2 = 20 + 20 = 40$. D'après la réciproque de Pythagore, le triangle est RECTANGLE en $B$.\n⭐ Le sommet de l'angle droit est celui qui est en face du plus grand côté.\n⛔ Le piège : s'arrêter à « isocèle ». Une propriété n'en exclut pas une autre.",
           schema: vecteurs(
             [-1, 8],
             [
@@ -212,13 +212,13 @@ export const exercicesRepereSeconde: FicheExercicesData = {
           micros: ["repere_configuration", "repere_milieu"],
         },
         {
-          enonce: "Dans un repère orthonormé, soit $K(1\\,;\\,1)$, $A(4\\,;\\,5)$, $B(-4\\,;\\,1)$, $C(1\\,;\\,-4)$ et $G(5\\,;\\,-3)$.\na) Montrer que $A$, $B$ et $C$ sont sur un même cercle de centre $K$. Quel est son rayon ?\nb) Le point $G$ est-il sur ce cercle ?",
+          enonce: "Dans un repère orthonormé, soit $K(1\\,;\\,1)$, $A(4\\,;\\,5)$, $B(-4\\,;\\,1)$, $C(1\\,;\\,-4)$ et $G(5\\,;\\,-3)$.\na) Montrer que $A$, $B$ et $C$ sont sur un même cercle de centre $K$.\nb) Quel est le rayon de ce cercle ?\nc) Le point $G$ est-il sur ce cercle ?",
           reponses: [
-            { question: "a) rayon", attendu: "5" },
-            { question: "b)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $KA = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$, $KB = \\sqrt{(-5)^2 + 0^2} = 5$ et $KC = \\sqrt{0^2 + (-5)^2} = 5$.\nLes trois points sont à la distance $5$ de $K$ : ils sont sur le cercle de centre $K$ et de rayon $5$.\nb) $KG = \\sqrt{4^2 + (-4)^2} = \\sqrt{32} = 4\\sqrt{2} \\approx 5{,}66$. Ce n'est pas $5$ : $G$ n'est pas sur le cercle, il est à l'extérieur.\n⛔ Le piège au b) : conclure « presque $5$, donc sur le cercle ». Sur la figure, $5{,}66$ et $5$ se ressemblent ; le calcul, lui, tranche.",
+            "a) $KA = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$, $KB = \\sqrt{(-5)^2 + 0^2} = 5$ et $KC = \\sqrt{0^2 + (-5)^2} = 5$.\nLes trois points sont à la même distance de $K$ : ils sont sur un même cercle de centre $K$.\nb) Le rayon est cette distance commune : $5$.\nc) $KG = \\sqrt{4^2 + (-4)^2} = \\sqrt{32} = 4\\sqrt{2} \\approx 5{,}66$. Ce n'est pas $5$ : $G$ n'est pas sur le cercle, il est à l'extérieur.\n⛔ Le piège au c) : conclure « presque $5$, donc sur le cercle ». Sur la figure, $5{,}66$ et $5$ se ressemblent ; le calcul, lui, tranche.",
           micros: ["repere_configuration", "repere_distance"],
         },
         {
@@ -321,17 +321,17 @@ export const exercicesRepereSeconde: FicheExercicesData = {
         },
         {
           titre: "Le pré relevé au GPS",
-          enonce: "Un agriculteur relève au GPS les quatre coins d'un pré, dans un repère orthonormé gradué en mètres : $A(2\\,;\\,1)$, $B(32\\,;\\,11)$, $C(26\\,;\\,29)$ et $D(-4\\,;\\,19)$.\na) Montrer que $ABCD$ est un parallélogramme.\nb) Montrer que c'est même un rectangle.\nc) Calculer $AB$ et $BC$, en valeur exacte puis arrondies au centimètre.\nd) Calculer l'aire du pré, en valeur exacte, puis la longueur de clôture nécessaire pour en faire le tour, au décimètre près.",
+          enonce: "Un agriculteur relève au GPS les quatre coins d'un pré, dans un repère orthonormé gradué en mètres : $A(2\\,;\\,1)$, $B(32\\,;\\,11)$, $C(26\\,;\\,29)$ et $D(-4\\,;\\,19)$.\na) Montrer que $ABCD$ est un parallélogramme.\nb) Montrer que c'est même un rectangle.\nc) Calculer $AB$ et $BC$, en valeur exacte.\nd) Donner les arrondis de $AB$ et de $BC$ au centimètre.\ne) Calculer l'aire du pré, en valeur exacte.\nf) Calculer la longueur de clôture nécessaire pour faire le tour du pré, au décimètre près.",
           reponses: [
-            { question: "c) AB exacte", attendu: "√(1000)" },
-            { question: "c) AB au centimètre", attendu: "31,62", tolerance: 0.01 },
-            { question: "c) BC exacte", attendu: "√(360)" },
-            { question: "c) BC au centimètre", attendu: "18,97", tolerance: 0.01 },
-            { question: "d) aire", attendu: "600" },
-            { question: "d) clôture", attendu: "101,2", tolerance: 0.1 },
+            { question: "c) AB", attendu: "√(1000)" },
+            { question: "d) AB", attendu: "31,62", tolerance: 0.01 },
+            { question: "c) BC", attendu: "√(360)" },
+            { question: "d) BC", attendu: "18,97", tolerance: 0.01 },
+            { question: "e)", attendu: "600" },
+            { question: "f)", attendu: "101,2", tolerance: 0.1 },
           ],
           correction:
-            "a) Milieu de $[AC]$ : $\\left(\\dfrac{2 + 26}{2}\\,;\\,\\dfrac{1 + 29}{2}\\right)$, soit $(14\\,;\\,15)$. Milieu de $[BD]$ : $\\left(\\dfrac{32 + (-4)}{2}\\,;\\,\\dfrac{11 + 19}{2}\\right)$, soit $(14\\,;\\,15)$. Même milieu : c'est un parallélogramme.\nb) $AC = \\sqrt{24^2 + 28^2} = \\sqrt{576 + 784} = \\sqrt{1\\,360}$ et $BD = \\sqrt{(-36)^2 + 8^2} = \\sqrt{1\\,296 + 64} = \\sqrt{1\\,360}$. Diagonales de même longueur : c'est un rectangle.\nc) $AB = \\sqrt{30^2 + 10^2} = \\sqrt{1\\,000} \\approx 31{,}62$ m et $BC = \\sqrt{(-6)^2 + 18^2} = \\sqrt{360} \\approx 18{,}97$ m.\nd) Aire $= AB \\times BC = \\sqrt{1\\,000} \\times \\sqrt{360} = \\sqrt{360\\,000} = 600$ m². Clôture : $2 \\times (\\sqrt{1\\,000} + \\sqrt{360}) \\approx 101{,}2$ m.\n⭐ Deux côtés aux longueurs « à virgule », et pourtant une aire ronde : $\\sqrt{360\\,000} = 600$.\n⛔ Le piège au d) : multiplier les valeurs arrondies, $31{,}62 \\times 18{,}97 \\approx 599{,}8$. On garde les valeurs exactes jusqu'au bout.",
+            "a) Milieu de $[AC]$ : $\\left(\\dfrac{2 + 26}{2}\\,;\\,\\dfrac{1 + 29}{2}\\right)$, soit $(14\\,;\\,15)$. Milieu de $[BD]$ : $\\left(\\dfrac{32 + (-4)}{2}\\,;\\,\\dfrac{11 + 19}{2}\\right)$, soit $(14\\,;\\,15)$. Même milieu : c'est un parallélogramme.\nb) $AC = \\sqrt{24^2 + 28^2} = \\sqrt{576 + 784} = \\sqrt{1\\,360}$ et $BD = \\sqrt{(-36)^2 + 8^2} = \\sqrt{1\\,296 + 64} = \\sqrt{1\\,360}$. Diagonales de même longueur : c'est un rectangle.\nc) $AB = \\sqrt{30^2 + 10^2} = \\sqrt{1\\,000}$ m et $BC = \\sqrt{(-6)^2 + 18^2} = \\sqrt{360}$ m.\nd) $AB \\approx 31{,}62$ m et $BC \\approx 18{,}97$ m.\ne) Aire $= AB \\times BC = \\sqrt{1\\,000} \\times \\sqrt{360} = \\sqrt{360\\,000} = 600$ m².\nf) Clôture : $2 \\times (\\sqrt{1\\,000} + \\sqrt{360}) \\approx 101{,}2$ m.\n⭐ Deux côtés aux longueurs « à virgule », et pourtant une aire ronde : $\\sqrt{360\\,000} = 600$.\n⛔ Le piège au e) : multiplier les valeurs arrondies, $31{,}62 \\times 18{,}97 \\approx 599{,}8$. On garde les valeurs exactes jusqu'au bout.",
           micros: ["repere_configuration", "repere_milieu", "repere_distance"],
         },
       ],

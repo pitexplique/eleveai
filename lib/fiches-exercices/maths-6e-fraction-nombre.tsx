@@ -472,15 +472,15 @@ export const exercicesFractionNombre6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "a) Complète : $\\dfrac{1}{3} = \\dfrac{2}{\\ldots} = \\dfrac{\\ldots}{9} = \\dfrac{4}{\\ldots}$\nb) Simplifie au maximum : $\\dfrac{10}{15}$, puis $\\dfrac{18}{24}$.\nc) Noé simplifie $\\dfrac{6}{9}$ : il enlève $3$ en haut et en bas, et trouve $\\dfrac{3}{6}$. A-t-il raison ?",
+          enonce: "a) Complète : $\\dfrac{1}{3} = \\dfrac{2}{\\ldots} = \\dfrac{\\ldots}{9} = \\dfrac{4}{\\ldots}$\nb) Simplifie au maximum $\\dfrac{10}{15}$.\nc) Simplifie au maximum $\\dfrac{18}{24}$.\nd) Noé simplifie $\\dfrac{6}{9}$ : il enlève $3$ en haut et en bas, et trouve $\\dfrac{3}{6}$. A-t-il raison ?",
           reponses: [
             { question: "a)", attendu: ["6 ; 3 ; 12"], exact: true },
-            { question: "b) 10/15", attendu: ["2/3"], exact: true },
-            { question: "b) 18/24", attendu: ["3/4"], exact: true },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["2/3"], exact: true },
+            { question: "c)", attendu: ["3/4"], exact: true },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "Deux fractions sont égales quand je multiplie, ou je divise, le haut ET le bas par le même nombre.\na) En haut, $1 \\times 2 = 2$ ; donc en bas, $3 \\times 2 = 6$ : $\\dfrac{2}{6}$.\nEn bas, $3 \\times 3 = 9$ ; donc en haut, $1 \\times 3 = 3$ : $\\dfrac{3}{9}$.\nEn haut, $1 \\times 4 = 4$ ; donc en bas, $3 \\times 4 = 12$ : $\\dfrac{4}{12}$.\nb) $10$ et $15$ sont dans la table de $5$ : $10 \\div 5 = 2$ et $15 \\div 5 = 3$. Donc $\\dfrac{10}{15} = \\dfrac{2}{3}$.\n$18$ et $24$ sont pairs : $\\dfrac{18}{24} = \\dfrac{9}{12}$. Puis $9$ et $12$ sont dans la table de $3$ : $\\dfrac{9}{12} = \\dfrac{3}{4}$. Plus rien ne divise à la fois $3$ et $4$ : c'est fini.\nc) Non. Enlever $3$ en haut et en bas change la fraction : $\\dfrac{3}{6}$, c'est la moitié. Il faut diviser : $6 \\div 3 = 2$ et $9 \\div 3 = 3$, donc $\\dfrac{6}{9} = \\dfrac{2}{3}$.\n⛔ Le piège : AJOUTER ou ENLEVER le même nombre en haut et en bas. Ça ne donne jamais une fraction égale. Je multiplie ou je divise.\nRéponse : a) $\\dfrac{1}{3} = \\dfrac{2}{6} = \\dfrac{3}{9} = \\dfrac{4}{12}$ ; b) $\\dfrac{2}{3}$ et $\\dfrac{3}{4}$ ; c) non, $\\dfrac{6}{9} = \\dfrac{2}{3}$.",
+            "Deux fractions sont égales quand je multiplie, ou je divise, le haut ET le bas par le même nombre.\na) En haut, $1 \\times 2 = 2$ ; donc en bas, $3 \\times 2 = 6$ : $\\dfrac{2}{6}$.\nEn bas, $3 \\times 3 = 9$ ; donc en haut, $1 \\times 3 = 3$ : $\\dfrac{3}{9}$.\nEn haut, $1 \\times 4 = 4$ ; donc en bas, $3 \\times 4 = 12$ : $\\dfrac{4}{12}$.\nb) $10$ et $15$ sont dans la table de $5$ : $10 \\div 5 = 2$ et $15 \\div 5 = 3$. Donc $\\dfrac{10}{15} = \\dfrac{2}{3}$.\nc) $18$ et $24$ sont pairs : $\\dfrac{18}{24} = \\dfrac{9}{12}$. Puis $9$ et $12$ sont dans la table de $3$ : $\\dfrac{9}{12} = \\dfrac{3}{4}$. Plus rien ne divise à la fois $3$ et $4$ : c'est fini.\nd) Non. Enlever $3$ en haut et en bas change la fraction : $\\dfrac{3}{6}$, c'est la moitié. Il faut diviser : $6 \\div 3 = 2$ et $9 \\div 3 = 3$, donc $\\dfrac{6}{9} = \\dfrac{2}{3}$.\n⛔ Le piège : AJOUTER ou ENLEVER le même nombre en haut et en bas. Ça ne donne jamais une fraction égale. Je multiplie ou je divise.\nRéponse : a) $\\dfrac{1}{3} = \\dfrac{2}{6} = \\dfrac{3}{9} = \\dfrac{4}{12}$ ; b) $\\dfrac{2}{3}$ ; c) $\\dfrac{3}{4}$ ; d) non, $\\dfrac{6}{9} = \\dfrac{2}{3}$.",
           schema: ecranSeulement(
             barres([
               { d: 3, label: "1/3", parts: [1] },
@@ -665,22 +665,22 @@ export const exercicesFractionNombre6e: FicheExercicesData = {
         },
         {
           titre: "Le vitrail",
-          enonce: "Un vitrail a $24$ carreaux égaux : $8$ bleus, $6$ jaunes, et les autres blancs.\na) Combien de carreaux sont blancs ?\nb) Écris la fraction du vitrail occupée par chaque couleur.\nc) Trouve une fraction plus simple, égale à celle du bleu, puis à celle du jaune.\nd) Les carreaux blancs couvrent-ils plus ou moins de la moitié du vitrail ?",
+          enonce: "Un vitrail a $24$ carreaux égaux : $8$ bleus, $6$ jaunes, et les autres blancs.\na) Combien de carreaux sont blancs ?\nb) Écris la fraction du vitrail occupée par chaque couleur.\nc) Trouve une fraction plus simple, égale à celle du bleu.\nd) Trouve une fraction plus simple, égale à celle du jaune.\ne) Les carreaux blancs couvrent-ils plus ou moins de la moitié du vitrail ?",
           reponses: [
             { question: "a)", attendu: "10" },
             { question: "b) bleu", attendu: "8/24" },
             { question: "b) jaune", attendu: "6/24" },
             { question: "b) blanc", attendu: "10/24" },
-            { question: "c) bleu", attendu: ["1/3", "2/6", "4/12"], exact: true },
-            { question: "c) jaune", attendu: ["1/4", "3/12"], exact: true },
-            { question: "d)", attendu: ["moins", "moins de la moitié"], exact: true },
+            { question: "c)", attendu: ["1/3", "2/6", "4/12"], exact: true },
+            { question: "d)", attendu: ["1/4", "3/12"], exact: true },
+            { question: "e)", attendu: ["moins", "moins de la moitié"], exact: true },
           ],
           figure: grille(4, 6, [
             { n: 8, nom: "bleu" },
             { n: 6, nom: "jaune", color: JAUNE },
           ], "blanc"),
           correction:
-            "a) $24 - 8 - 6 = 10$ carreaux blancs.\nb) Le tout, ce sont les $24$ carreaux. Bleu : $\\dfrac{8}{24}$ ; jaune : $\\dfrac{6}{24}$ ; blanc : $\\dfrac{10}{24}$.\nc) $\\dfrac{1}{3} = \\dfrac{1 \\times 8}{3 \\times 8} = \\dfrac{8}{24}$ : un carreau sur trois est bleu.\n$\\dfrac{1}{4} = \\dfrac{1 \\times 6}{4 \\times 6} = \\dfrac{6}{24}$ : un carreau sur quatre est jaune.\nd) La moitié de $24$, c'est $12$. Or $10 < 12$ : moins de la moitié.\n⛔ Le piège : écrire $\\dfrac{8}{6}$ pour le bleu, en comparant au jaune. Une fraction du vitrail se rapporte au TOUT : les $24$ carreaux.\nRéponse : a) $10$ ; b) $\\dfrac{8}{24}$, $\\dfrac{6}{24}$, $\\dfrac{10}{24}$ ; c) $\\dfrac{1}{3}$ et $\\dfrac{1}{4}$ ; d) moins de la moitié.",
+            "a) $24 - 8 - 6 = 10$ carreaux blancs.\nb) Le tout, ce sont les $24$ carreaux. Bleu : $\\dfrac{8}{24}$ ; jaune : $\\dfrac{6}{24}$ ; blanc : $\\dfrac{10}{24}$.\nc) $\\dfrac{1}{3} = \\dfrac{1 \\times 8}{3 \\times 8} = \\dfrac{8}{24}$ : un carreau sur trois est bleu.\nd) $\\dfrac{1}{4} = \\dfrac{1 \\times 6}{4 \\times 6} = \\dfrac{6}{24}$ : un carreau sur quatre est jaune.\ne) La moitié de $24$, c'est $12$. Or $10 < 12$ : moins de la moitié.\n⛔ Le piège : écrire $\\dfrac{8}{6}$ pour le bleu, en comparant au jaune. Une fraction du vitrail se rapporte au TOUT : les $24$ carreaux.\nRéponse : a) $10$ ; b) $\\dfrac{8}{24}$, $\\dfrac{6}{24}$, $\\dfrac{10}{24}$ ; c) $\\dfrac{1}{3}$ ; d) $\\dfrac{1}{4}$ ; e) moins de la moitié.",
           micros: ["fraction_lire_ecrire", "fraction_representer", "fraction_egale", "fraction_defi", "fraction_comparer"],
         },
         {

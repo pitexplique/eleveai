@@ -238,16 +238,16 @@ export const exercicesProportionnalite3e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un taxi facture $3$ € de prise en charge, puis $2$ € par kilomètre.\na) Calcule le prix d'une course de $1$ km, de $2$ km, puis de $5$ km.\nb) Le prix est-il proportionnel à la distance ? Justifie.\nc) Un client dit : « pour $10$ km, je paierai le double de $5$ km ». A-t-il raison ?",
+            "Un taxi facture $3$ € de prise en charge, puis $2$ € par kilomètre.\na) Calcule le prix d'une course de $1$ km.\nb) Calcule le prix d'une course de $2$ km.\nc) Calcule le prix d'une course de $5$ km.\nd) Le prix est-il proportionnel à la distance ?\ne) Justifie ta réponse.\nf) Un client dit : « pour $10$ km, je paierai le double de $5$ km ». A-t-il raison ?",
           reponses: [
-            { question: "a) 1 km", attendu: "5" },
-            { question: "a) 2 km", attendu: "7" },
-            { question: "a) 5 km", attendu: "13" },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "5" },
+            { question: "b)", attendu: "7" },
+            { question: "c)", attendu: "13" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $3 + 2 \\times 1 = 5$ € ; $3 + 2 \\times 2 = 7$ € ; $3 + 2 \\times 5 = 13$ €.\nb) Je compare les quotients : $5 \\div 1 = 5$, mais $7 \\div 2 = 3{,}5$. Ils sont différents : le prix n'est PAS proportionnel à la distance.\nc) Pour $10$ km : $3 + 2 \\times 10 = 23$ €. Le double de $13$ € serait $26$ €. Réponse : il a tort.\n⭐ Pourquoi : la prise en charge de $3$ € ne se paie qu'une fois. Seule la partie « $2$ € par kilomètre » est proportionnelle.",
+            "a) $3 + 2 \\times 1 = 5$ €.\nb) $3 + 2 \\times 2 = 7$ €.\nc) $3 + 2 \\times 5 = 13$ €.\nd) Non : le prix n'est PAS proportionnel à la distance.\ne) Je compare les quotients : $5 \\div 1 = 5$, mais $7 \\div 2 = 3{,}5$. Ils sont différents, donc ce n'est pas une situation de proportionnalité.\nf) Pour $10$ km : $3 + 2 \\times 10 = 23$ €. Le double de $13$ € serait $26$ €. Réponse : il a tort.\n⭐ Pourquoi : la prise en charge de $3$ € ne se paie qu'une fois. Seule la partie « $2$ € par kilomètre » est proportionnelle.",
           micros: ["prop_reconnaitre"],
         },
         {
@@ -292,16 +292,16 @@ export const exercicesProportionnalite3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un verre doseur contient $80$ cL de lait.\na) On en verse $25\\,\\%$ dans un bol. Combien de centilitres reste-t-il dans le verre ?\nb) On rajoute dans le verre $25\\,\\%$ DE CE QU'IL CONTIENT. Combien contient-il maintenant ?\nc) Est-on revenu aux $80$ cL de départ ? Combien manque-t-il ?\nd) Par quel nombre la quantité de lait a-t-elle été multipliée en tout ?",
+            "Un verre doseur contient $80$ cL de lait.\na) On en verse $25\\,\\%$ dans un bol. Combien de centilitres reste-t-il dans le verre ?\nb) On rajoute dans le verre $25\\,\\%$ DE CE QU'IL CONTIENT. Combien contient-il maintenant ?\nc) Est-on revenu aux $80$ cL de départ ?\nd) Combien de centilitres manque-t-il pour revenir à $80$ cL ?\ne) Par quel nombre la quantité de lait a-t-elle été multipliée en tout ?",
           reponses: [
             { question: "a)", attendu: "60", unite: "cL" },
             { question: "b)", attendu: "75" },
             { question: "c)", attendu: ["non", "faux"] },
-            { question: "c) écart", attendu: "5" },
-            { question: "d)", attendu: "0,9375" },
+            { question: "d)", attendu: "5" },
+            { question: "e)", attendu: "0,9375" },
           ],
           correction:
-            "a) $25\\,\\%$ de $80$ : $0{,}25 \\times 80 = 20$. Réponse : il reste $80 - 20 = 60$ cL.\nb) Les $25\\,\\%$ se prennent maintenant sur $60$ cL : $0{,}25 \\times 60 = 15$. Réponse : le verre contient $60 + 15 = 75$ cL.\nc) Non : $75$ cL, pas $80$. Réponse : il manque $5$ cL.\nd) $-25\\,\\%$, c'est $\\times 0{,}75$ ; $+25\\,\\%$, c'est $\\times 1{,}25$. En tout : $0{,}75 \\times 1{,}25 = 0{,}9375$.\n⭐ Contrôle : $80 \\times 0{,}9375 = 75$.\n⛔ Le piège : croire que $-25\\,\\%$ puis $+25\\,\\%$ s'annulent. Les deux pourcentages ne portent pas sur la même quantité : $25\\,\\%$ de $80$ font $20$, mais $25\\,\\%$ de $60$ ne font que $15$.",
+            "a) $25\\,\\%$ de $80$ : $0{,}25 \\times 80 = 20$. Réponse : il reste $80 - 20 = 60$ cL.\nb) Les $25\\,\\%$ se prennent maintenant sur $60$ cL : $0{,}25 \\times 60 = 15$. Réponse : le verre contient $60 + 15 = 75$ cL.\nc) Non : $75$ cL, pas $80$.\nd) $80 - 75 = 5$. Réponse : il manque $5$ cL.\ne) $-25\\,\\%$, c'est $\\times 0{,}75$ ; $+25\\,\\%$, c'est $\\times 1{,}25$. En tout : $0{,}75 \\times 1{,}25 = 0{,}9375$.\n⭐ Contrôle : $80 \\times 0{,}9375 = 75$.\n⛔ Le piège : croire que $-25\\,\\%$ puis $+25\\,\\%$ s'annulent. Les deux pourcentages ne portent pas sur la même quantité : $25\\,\\%$ de $80$ font $20$, mais $25\\,\\%$ de $60$ ne font que $15$.",
           micros: ["prop_evolution"],
         },
         {
@@ -341,17 +341,17 @@ export const exercicesProportionnalite3e: FicheExercicesData = {
         {
           titre: "La tablette de 100 carrés",
           enonce:
-            "Une tablette de chocolat compte $100$ carrés. La marque sort un grand format : $+20\\,\\%$ de carrés. L'année suivante, elle réduit CE grand format de $20\\,\\%$.\na) Combien de carrés compte le grand format ?\nb) Combien de carrés retire-t-on l'année suivante ? Combien en reste-t-il ?\nc) La marque annonce : « nous sommes revenus à la tablette d'origine ». Est-ce vrai ?\nd) Par quel nombre le nombre de carrés a-t-il été multiplié en tout ? Quel pourcentage de baisse cela fait-il ?",
+            "Une tablette de chocolat compte $100$ carrés. La marque sort un grand format : $+20\\,\\%$ de carrés. L'année suivante, elle réduit CE grand format de $20\\,\\%$.\na) Combien de carrés compte le grand format ?\nb) Combien de carrés retire-t-on l'année suivante ?\nc) Combien de carrés reste-t-il alors ?\nd) La marque annonce : « nous sommes revenus à la tablette d'origine ». Est-ce vrai ?\ne) Par quel nombre le nombre de carrés a-t-il été multiplié en tout ?\nf) Quel pourcentage de baisse cela fait-il ?",
           reponses: [
             { question: "a)", attendu: "120" },
-            { question: "b) ôtés", attendu: "24" },
-            { question: "b) reste", attendu: "96" },
-            { question: "c)", attendu: ["non", "faux"] },
-            { question: "d) ×", attendu: "0,96" },
-            { question: "d) %", attendu: "4" },
+            { question: "b)", attendu: "24" },
+            { question: "c)", attendu: "96" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "0,96" },
+            { question: "f)", attendu: "4" },
           ],
           correction:
-            "a) $20\\,\\%$ de $100$ font $20$ carrés. Réponse : le grand format compte $100 + 20 = 120$ carrés.\nb) Les $20\\,\\%$ se prennent sur $120$ carrés : $0{,}20 \\times 120 = 24$. Réponse : on retire $24$ carrés, il en reste $120 - 24 = 96$.\nc) C'est faux : il reste $96$ carrés, pas $100$. Réponse : il en manque $4$.\nd) $1{,}20 \\times 0{,}80 = 0{,}96$. Réponse : multiplier par $0{,}96$, c'est baisser de $4\\,\\%$.\n⛔ Le piège : dire « $+20$ puis $-20$, ça fait $0$ ». On a ajouté $20\\,\\%$ de $100$, mais retiré $20\\,\\%$ de $120$ : la seconde part est plus grosse.",
+            "a) $20\\,\\%$ de $100$ font $20$ carrés. Réponse : le grand format compte $100 + 20 = 120$ carrés.\nb) Les $20\\,\\%$ se prennent sur $120$ carrés : $0{,}20 \\times 120 = 24$. Réponse : on retire $24$ carrés.\nc) Réponse : il en reste $120 - 24 = 96$.\nd) C'est faux : il reste $96$ carrés, pas $100$. Réponse : il en manque $4$.\ne) $1{,}20 \\times 0{,}80 = 0{,}96$. Réponse : le nombre de carrés a été multiplié par $0{,}96$.\nf) Multiplier par $0{,}96$, c'est baisser de $4\\,\\%$.\n⛔ Le piège : dire « $+20$ puis $-20$, ça fait $0$ ». On a ajouté $20\\,\\%$ de $100$, mais retiré $20\\,\\%$ de $120$ : la seconde part est plus grosse.",
           schema: tablettes,
           micros: ["prop_evolution", "prop_defi"],
         },
@@ -386,14 +386,14 @@ export const exercicesProportionnalite3e: FicheExercicesData = {
         {
           titre: "L'aller-retour",
           enonce:
-            "Un automobiliste fait un trajet de $80$ km. À l'aller, il roule à $80$ km/h. Au retour, dans les bouchons, il roule à $40$ km/h.\na) Combien de temps dure l'aller ? Et le retour ?\nb) Quelle est sa vitesse moyenne sur l'aller-retour ?\nc) Un ami répond « $60$ km/h, la moyenne de $80$ et de $40$ ». Pourquoi est-ce faux ?",
+            "Un automobiliste fait un trajet de $80$ km. À l'aller, il roule à $80$ km/h. Au retour, dans les bouchons, il roule à $40$ km/h.\na) Combien de temps dure l'aller ?\nb) Combien de temps dure le retour ?\nc) Quelle est sa vitesse moyenne sur l'aller-retour ?\nd) Un ami répond « $60$ km/h, la moyenne de $80$ et de $40$ ». Pourquoi est-ce faux ?",
           reponses: [
-            { question: "a) aller", attendu: ["1 h", "60min"] },
-            { question: "a) ret.", attendu: ["2 h", "120min"] },
-            { question: "b)", attendu: "53,3", tolerance: 0.05 },
+            { question: "a)", attendu: ["1 h", "60min"] },
+            { question: "b)", attendu: ["2 h", "120min"] },
+            { question: "c)", attendu: "53,3", tolerance: 0.05 },
           ],
           correction:
-            "a) Durée $=$ distance $\\div$ vitesse. Aller : $80 \\div 80 = 1$ h. Retour : $80 \\div 40 = 2$ h.\nb) Distance totale : $160$ km. Durée totale : $3$ h. $160 \\div 3 \\approx 53{,}3$. Réponse : sa vitesse moyenne est d'environ $53{,}3$ km/h.\nc) Il passe DEUX fois plus de temps à $40$ km/h qu'à $80$ km/h : la vitesse lente pèse plus lourd. On ne fait jamais la moyenne de deux vitesses : on divise la distance totale par la durée totale.\n⭐ Contrôle : à $60$ km/h, $160$ km prendraient $2$ h $40$ min, pas $3$ h.",
+            "a) Durée $=$ distance $\\div$ vitesse. Aller : $80 \\div 80 = 1$ h.\nb) Retour : $80 \\div 40 = 2$ h.\nc) Distance totale : $160$ km. Durée totale : $3$ h. $160 \\div 3 \\approx 53{,}3$. Réponse : sa vitesse moyenne est d'environ $53{,}3$ km/h.\nd) Il passe DEUX fois plus de temps à $40$ km/h qu'à $80$ km/h : la vitesse lente pèse plus lourd. On ne fait jamais la moyenne de deux vitesses : on divise la distance totale par la durée totale.\n⭐ Contrôle : à $60$ km/h, $160$ km prendraient $2$ h $40$ min, pas $3$ h.",
           micros: ["prop_vitesse_debit", "prop_defi"],
         },
       ],

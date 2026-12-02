@@ -73,7 +73,7 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une ingénieure en simulation fait lancer au tableur une pièce équilibrée 20 fois, et recommence 10 fois (modèle). Le diagramme donne la fréquence de « pile » dans chacun des 10 échantillons.\na) Quelles sont la plus petite et la plus grande fréquence ? Dans quels échantillons ?\nb) Combien d'échantillons donnent exactement 0,5 ?\nc) Combien de « pile » l'échantillon 7 compte-t-il ?\nd) La pièce est équilibrée. Pourquoi les fréquences ne valent-elles pas toutes 0,5 ?",
+            "Une ingénieure en simulation fait lancer au tableur une pièce équilibrée 20 fois, et recommence 10 fois (modèle). Le diagramme donne la fréquence de « pile » dans chacun des 10 échantillons.\na) Quelle est la plus petite fréquence ?\nb) Dans quel échantillon trouve-t-on cette plus petite fréquence ?\nc) Quelle est la plus grande fréquence ?\nd) Dans quel échantillon trouve-t-on cette plus grande fréquence ?\ne) Combien d'échantillons donnent exactement 0,5 ?\nf) Combien de « pile » l'échantillon 7 compte-t-il ?\ng) La pièce est équilibrée. Pourquoi les fréquences ne valent-elles pas toutes 0,5 ?",
           figure: barres([
             { label: "1", value: 0.45 },
             { label: "2", value: 0.6 },
@@ -87,12 +87,15 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
             { label: "10", value: 0.55 },
           ], { pas: 0.1, unite: "fréquence de pile" }),
           reponses: [
-            { question: "a)", attendu: "0,35 ; 0,65", ordre: true },
-            { question: "b)", attendu: "2" },
-            { question: "c)", attendu: "13" },
+            { question: "a)", attendu: "0,35" },
+            { question: "b)", attendu: ["4", "l'échantillon 4"] },
+            { question: "c)", attendu: "0,65" },
+            { question: "d)", attendu: ["7", "l'échantillon 7"] },
+            { question: "e)", attendu: "2" },
+            { question: "f)", attendu: "13" },
           ],
           correction:
-            "L'axe va de 0,1 en 0,1. Une barre entre deux lignes vaut le nombre du milieu.\na) La plus basse est celle de l'échantillon 4 : au milieu, entre 0,3 et 0,4, soit 0,35. La plus haute, celle de l'échantillon 7 : au milieu, entre 0,6 et 0,7, soit 0,65.\nb) Les barres sur la ligne 0,5 : les échantillons 3 et 8. 2 échantillons.\nc) $0{,}65 \\times 20 = 13$ « pile ».\nd) C'est la fluctuation d'échantillonnage : chaque série de 20 lancers est un nouveau hasard. Les fréquences se répartissent AUTOUR de 0,5, sans tomber dessus à chaque fois.\n⛔ Le piège : conclure que la pièce est truquée parce que l'échantillon 7 donne 0,65. Sur 20 lancers, de tels écarts sont courants.\nRéponse : a) 0,35 (échantillon 4) et 0,65 (échantillon 7) ; b) 2 ; c) 13 ; d) la fluctuation d'échantillonnage.",
+            "L'axe va de 0,1 en 0,1. Une barre entre deux lignes vaut le nombre du milieu.\na) La barre la plus basse s'arrête au milieu, entre 0,3 et 0,4, soit 0,35.\nb) C'est celle de l'échantillon 4.\nc) La barre la plus haute s'arrête au milieu, entre 0,6 et 0,7, soit 0,65.\nd) C'est celle de l'échantillon 7.\ne) Les barres sur la ligne 0,5 : les échantillons 3 et 8. 2 échantillons.\nf) $0{,}65 \\times 20 = 13$ « pile ».\ng) C'est la fluctuation d'échantillonnage : chaque série de 20 lancers est un nouveau hasard. Les fréquences se répartissent AUTOUR de 0,5, sans tomber dessus à chaque fois.\n⛔ Le piège : conclure que la pièce est truquée parce que l'échantillon 7 donne 0,65. Sur 20 lancers, de tels écarts sont courants.\nRéponse : a) 0,35 ; b) l'échantillon 4 ; c) 0,65 ; d) l'échantillon 7 ; e) 2 ; f) 13 ; g) la fluctuation d'échantillonnage.",
           micros: ["va_ech_fluctuation"],
         },
         {
@@ -116,15 +119,16 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un infirmier de l'Établissement français du sang prépare une collecte. En France, 42 % des personnes sont du groupe O. Sur les 400 donneurs de la collecte, 180 sont du groupe O.\na) Calcule $\\dfrac{1}{\\sqrt{n}}$ pour n = 400.\nb) Donne l'intervalle où l'on attend la fréquence du groupe O dans environ 95 % des collectes de 400 donneurs.\nc) Calcule la fréquence observée et sa distance à 0,42. Cette collecte est-elle ordinaire ?",
+            "Un infirmier de l'Établissement français du sang prépare une collecte. En France, 42 % des personnes sont du groupe O. Sur les 400 donneurs de la collecte, 180 sont du groupe O.\na) Calcule $\\dfrac{1}{\\sqrt{n}}$ pour n = 400.\nb) Donne l'intervalle où l'on attend la fréquence du groupe O dans environ 95 % des collectes de 400 donneurs.\nc) Calcule la fréquence observée du groupe O.\nd) Calcule la distance de cette fréquence à 0,42.\ne) Cette collecte est-elle ordinaire ?",
           reponses: [
             { question: "a)", attendu: "0,05" },
             { question: "b)", attendu: ["[0,37 ; 0,47]", "0,37 ; 0,47"], ordre: true },
-            { question: "c) f et distance", attendu: "0,45 ; 0,03", ordre: true },
-            { question: "c) ordinaire ?", attendu: ["oui", "vrai", "ordinaire"] },
+            { question: "c)", attendu: "0,45" },
+            { question: "d)", attendu: "0,03" },
+            { question: "e)", attendu: ["oui", "vrai", "ordinaire"] },
           ],
           correction:
-            "a) $\\dfrac{1}{\\sqrt{400}} = \\dfrac{1}{20} = 0{,}05$.\nb) De $0{,}42 - 0{,}05 = 0{,}37$ à $0{,}42 + 0{,}05 = 0{,}47$ : l'intervalle [0,37 ; 0,47].\nc) $f = 180 \\div 400 = 0{,}45$. Distance : $0{,}45 - 0{,}42 = 0{,}03$, moins que 0,05.\nLa fréquence est dans l'intervalle : la collecte est ordinaire, l'écart est une simple fluctuation.\n⛔ Le piège au c) : s'étonner que f ne vaille pas 0,42. Sur 400 donneurs, un écart de 0,03 est banal.\nRéponse : a) 0,05 ; b) [0,37 ; 0,47] ; c) 0,45, distance 0,03 : ordinaire.",
+            "a) $\\dfrac{1}{\\sqrt{400}} = \\dfrac{1}{20} = 0{,}05$.\nb) De $0{,}42 - 0{,}05 = 0{,}37$ à $0{,}42 + 0{,}05 = 0{,}47$ : l'intervalle [0,37 ; 0,47].\nc) $f = 180 \\div 400 = 0{,}45$.\nd) Distance : $0{,}45 - 0{,}42 = 0{,}03$, moins que 0,05.\ne) La fréquence est dans l'intervalle : la collecte est ordinaire, l'écart est une simple fluctuation.\n⛔ Le piège au e) : s'étonner que f ne vaille pas 0,42. Sur 400 donneurs, un écart de 0,03 est banal.\nRéponse : a) 0,05 ; b) [0,37 ; 0,47] ; c) 0,45 ; d) 0,03 ; e) ordinaire.",
           schema: ecranSeulement(intervalle(0.3, 0.55, 0.05, { p: 0.42, e: 0.05, points: [{ label: "f", value: 0.45 }] })),
           micros: ["va_ech_distance"],
         },
@@ -225,7 +229,7 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un chargé de marketing digital sait que 30 % des personnes qui voient sa bannière cliquent dessus. Il simule au tableur 20 échantillons de 100 personnes (modèle) et note la fréquence des clics.\na) Calcule l'intervalle où l'on attend environ 95 % des fréquences.\nb) Combien d'échantillons sont en dehors de cet intervalle ?\nc) Quelle part des 20 échantillons est dans l'intervalle ? Est-ce conforme à la règle ?",
+            "Un chargé de marketing digital sait que 30 % des personnes qui voient sa bannière cliquent dessus. Il simule au tableur 20 échantillons de 100 personnes (modèle) et note la fréquence des clics.\na) Calcule l'intervalle où l'on attend environ 95 % des fréquences.\nb) Combien d'échantillons sont en dehors de cet intervalle ?\nc) Quelle part des 20 échantillons est dans l'intervalle ?\nd) Cette part est-elle conforme à la règle ?",
           figure: grille(["1 à 5", "6 à 10", "11 à 15", "16 à 20"], [
             [0.31, 0.33, 0.34, 0.24],
             [0.27, 0.3, 0.32, 0.29],
@@ -237,9 +241,10 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
             { question: "a)", attendu: ["[0,2 ; 0,4]", "0,2 ; 0,4"], ordre: true },
             { question: "b)", attendu: "1" },
             { question: "c)", attendu: "95 %" },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $\\dfrac{1}{\\sqrt{100}} = 0{,}1$. De $0{,}3 - 0{,}1 = 0{,}2$ à $0{,}3 + 0{,}1 = 0{,}4$ : l'intervalle [0,2 ; 0,4].\nb) Je cherche les fréquences sous 0,2 ou au-dessus de 0,4 : seule 0,41 (échantillon 8) est dehors. 1 échantillon.\nc) $20 - 1 = 19$ échantillons dans l'intervalle. $19 \\div 20 = 0{,}95$, soit 95 % : c'est exactement ce que prévoit la règle.\n⛔ Le piège au b) : compter 0,22 ou 0,38 comme dehors. Elles sont proches des bornes, mais à l'intérieur.\nRéponse : a) [0,2 ; 0,4] ; b) 1 ; c) 95 %, conforme.",
+            "a) $\\dfrac{1}{\\sqrt{100}} = 0{,}1$. De $0{,}3 - 0{,}1 = 0{,}2$ à $0{,}3 + 0{,}1 = 0{,}4$ : l'intervalle [0,2 ; 0,4].\nb) Je cherche les fréquences sous 0,2 ou au-dessus de 0,4 : seule 0,41 (échantillon 8) est dehors. 1 échantillon.\nc) $20 - 1 = 19$ échantillons dans l'intervalle. $19 \\div 20 = 0{,}95$, soit 95 %.\nd) Oui : c'est exactement ce que prévoit la règle.\n⛔ Le piège au b) : compter 0,22 ou 0,38 comme dehors. Elles sont proches des bornes, mais à l'intérieur.\nRéponse : a) [0,2 ; 0,4] ; b) 1 ; c) 95 % ; d) oui, conforme.",
           micros: ["va_ech_fluctuation", "va_ech_distance"],
         },
         {
@@ -260,18 +265,18 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une compagnie aérienne annonce que 80 % de ses vols partent à l'heure. La juriste d'une association de consommateurs observe 400 vols en mars, puis 400 vols en avril.\na) Si l'annonce est vraie, dans quel intervalle attend-on la fréquence des vols à l'heure ?\nb) Calcule la fréquence de chaque mois. Lequel est rare ?\nc) Que peut écrire l'association ?",
+            "Une compagnie aérienne annonce que 80 % de ses vols partent à l'heure. La juriste d'une association de consommateurs observe 400 vols en mars, puis 400 vols en avril.\na) Si l'annonce est vraie, dans quel intervalle attend-on la fréquence des vols à l'heure ?\nb) Calcule la fréquence de chaque mois.\nc) Quel mois a une fréquence rare ?\nd) Que peut écrire l'association ?",
           figure: grille(["Mois", "Vols observés", "À l'heure"], [
             ["Mars", 400, 316],
             ["Avril", 400, 284],
           ]),
           reponses: [
             { question: "a)", attendu: ["[0,75 ; 0,85]", "0,75 ; 0,85"], ordre: true },
-            { question: "b) fréquences", attendu: "0,79 ; 0,71", ordre: true },
-            { question: "b) le mois rare", attendu: ["avril"] },
+            { question: "b)", attendu: "0,79 ; 0,71", ordre: true },
+            { question: "c)", attendu: ["avril"] },
           ],
           correction:
-            "a) $\\dfrac{1}{\\sqrt{400}} = 0{,}05$. De $0{,}8 - 0{,}05 = 0{,}75$ à $0{,}8 + 0{,}05 = 0{,}85$ : l'intervalle [0,75 ; 0,85].\nb) Mars : $316 \\div 400 = 0{,}79$, dans l'intervalle, fréquence courante. Avril : $284 \\div 400 = 0{,}71$, sous 0,75 : fréquence rare.\nc) En avril, la ponctualité observée est rare si l'annonce de 80 % était vraie : l'association peut mettre en doute cette annonce et demander des explications. Elle ne peut pas écrire que l'annonce est fausse : c'est un doute, pas une preuve.\n⛔ Le piège : juger mars « mauvais » parce que 0,79 est sous 0,8. Il est dans l'intervalle : l'écart est une fluctuation.\nRéponse : a) [0,75 ; 0,85] ; b) 0,79 et 0,71, avril est rare ; c) elle peut douter de l'annonce, sans la déclarer fausse.",
+            "a) $\\dfrac{1}{\\sqrt{400}} = 0{,}05$. De $0{,}8 - 0{,}05 = 0{,}75$ à $0{,}8 + 0{,}05 = 0{,}85$ : l'intervalle [0,75 ; 0,85].\nb) Mars : $316 \\div 400 = 0{,}79$. Avril : $284 \\div 400 = 0{,}71$.\nc) Mars est dans l'intervalle : fréquence courante. Avril est sous 0,75 : fréquence rare.\nd) En avril, la ponctualité observée est rare si l'annonce de 80 % était vraie : l'association peut mettre en doute cette annonce et demander des explications. Elle ne peut pas écrire que l'annonce est fausse : c'est un doute, pas une preuve.\n⛔ Le piège : juger mars « mauvais » parce que 0,79 est sous 0,8. Il est dans l'intervalle : l'écart est une fluctuation.\nRéponse : a) [0,75 ; 0,85] ; b) 0,79 et 0,71 ; c) avril ; d) elle peut douter de l'annonce, sans la déclarer fausse.",
           micros: ["va_ech_rare_ou_frequent"],
         },
         {
@@ -289,19 +294,19 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Un journaliste politique compare deux sondages publiés le même jour. Arrondis au millième.\na) Calcule $\\dfrac{1}{\\sqrt{n}}$ pour chaque sondage.\nb) Lequel est le plus précis ? Combien de fois plus ?\nc) Combien de personnes faudrait-il interroger pour une distance de 0,01 ?",
+            "Un journaliste politique compare deux sondages publiés le même jour. Arrondis au millième.\na) Calcule $\\dfrac{1}{\\sqrt{n}}$ pour chaque sondage.\nb) Quel sondage est le plus précis ?\nc) Combien de fois plus précis est-il ?\nd) Combien de personnes faudrait-il interroger pour une distance de 0,01 ?",
           figure: grille(["Sondage", "Personnes interrogées"], [
             ["Journal A", 900],
             ["Journal B", 3600],
           ]),
           reponses: [
             { question: "a)", attendu: "0,033 ; 0,017", tolerance: 0.001, ordre: true },
-            { question: "b) lequel ?", attendu: ["B", "sondage B", "journal B", "le sondage B"] },
-            { question: "b) combien de fois ?", attendu: ["2", "2 fois"] },
-            { question: "c)", attendu: "10 000" },
+            { question: "b)", attendu: ["B", "sondage B", "journal B", "le sondage B"] },
+            { question: "c)", attendu: ["2", "2 fois"] },
+            { question: "d)", attendu: "10 000" },
           ],
           correction:
-            "a) A : $\\dfrac{1}{\\sqrt{900}} = \\dfrac{1}{30} \\approx 0{,}033$. B : $\\dfrac{1}{\\sqrt{3600}} = \\dfrac{1}{60} \\approx 0{,}017$.\nb) Le sondage B, deux fois plus précis : $3600 = 900 \\times 4 = 900 \\times 2^2$, donc la distance est divisée par 2.\nc) $\\dfrac{1}{\\sqrt{n}} = 0{,}01$ quand $\\sqrt{n} = 100$, soit $n = 100^2 = 10\\,000$ personnes.\n⛔ Le piège au b) : répondre « 4 fois plus précis » parce que B a interrogé 4 fois plus de monde.\nRéponse : a) environ 0,033 et 0,017 ; b) B, 2 fois plus précis ; c) 10 000 personnes.",
+            "a) A : $\\dfrac{1}{\\sqrt{900}} = \\dfrac{1}{30} \\approx 0{,}033$. B : $\\dfrac{1}{\\sqrt{3600}} = \\dfrac{1}{60} \\approx 0{,}017$.\nb) Le sondage B.\nc) Il est deux fois plus précis : $3600 = 900 \\times 4 = 900 \\times 2^2$, donc la distance est divisée par 2.\nd) $\\dfrac{1}{\\sqrt{n}} = 0{,}01$ quand $\\sqrt{n} = 100$, soit $n = 100^2 = 10\\,000$ personnes.\n⛔ Le piège au c) : répondre « 4 fois plus précis » parce que B a interrogé 4 fois plus de monde.\nRéponse : a) environ 0,033 et 0,017 ; b) B ; c) 2 fois plus précis ; d) 10 000 personnes.",
           micros: ["va_ech_taille"],
         },
         {
@@ -319,7 +324,7 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Le responsable des ventes d'un site marchand sait que 25 % de ses visiteurs achètent quelque chose. Il compare une journée avant et une journée après la mise en ligne d'un nouveau design.\na) Calcule l'intervalle où l'on attend environ 95 % des fréquences d'achat pour 400 visiteurs.\nb) Calcule la fréquence d'achat de chaque journée. Lesquelles sont courantes, lesquelles rares ?\nc) Que peut-on penser du nouveau design ?",
+            "Le responsable des ventes d'un site marchand sait que 25 % de ses visiteurs achètent quelque chose. Il compare une journée avant et une journée après la mise en ligne d'un nouveau design.\na) Calcule l'intervalle où l'on attend environ 95 % des fréquences d'achat pour 400 visiteurs.\nb) Calcule la fréquence d'achat de chaque journée.\nc) Quelle journée a une fréquence rare ?\nd) Que peut-on penser du nouveau design ?",
           figure: grille(["Journée", "Visiteurs", "Achats"], [
             ["Avant", 400, 90],
             ["Après", 400, 132],
@@ -327,21 +332,23 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: ["[0,2 ; 0,3]", "0,2 ; 0,3"], ordre: true },
             { question: "b)", attendu: "0,225 ; 0,33", ordre: true },
+            { question: "c)", attendu: ["après", "la journée après", "celle d'après"] },
           ],
           correction:
-            "a) $\\dfrac{1}{\\sqrt{400}} = 0{,}05$. De $0{,}25 - 0{,}05 = 0{,}2$ à $0{,}25 + 0{,}05 = 0{,}3$ : l'intervalle [0,2 ; 0,3].\nb) Avant : $90 \\div 400 = 0{,}225$, dans l'intervalle, courante. Après : $132 \\div 400 = 0{,}33$, au-dessus de 0,3, rare.\nc) Si le taux d'achat était resté 25 %, une journée à 0,33 serait rare : le nouveau design a probablement fait monter les achats. À confirmer sur d'autres journées.\n⛔ Le piège : croire qu'une fréquence rare est forcément mauvaise. Elle peut être rare par le haut.\nRéponse : a) [0,2 ; 0,3] ; b) 0,225 courante, 0,33 rare ; c) il a sans doute augmenté les achats.",
+            "a) $\\dfrac{1}{\\sqrt{400}} = 0{,}05$. De $0{,}25 - 0{,}05 = 0{,}2$ à $0{,}25 + 0{,}05 = 0{,}3$ : l'intervalle [0,2 ; 0,3].\nb) Avant : $90 \\div 400 = 0{,}225$. Après : $132 \\div 400 = 0{,}33$.\nc) Avant : 0,225 est dans l'intervalle, courante. Après : 0,33 est au-dessus de 0,3, rare.\nd) Si le taux d'achat était resté 25 %, une journée à 0,33 serait rare : le nouveau design a probablement fait monter les achats. À confirmer sur d'autres journées.\n⛔ Le piège : croire qu'une fréquence rare est forcément mauvaise. Elle peut être rare par le haut.\nRéponse : a) [0,2 ; 0,3] ; b) 0,225 et 0,33 ; c) la journée après ; d) il a sans doute augmenté les achats.",
           micros: ["va_ech_rare_ou_frequent"],
         },
         {
           enonce:
-            "La directrice financière d'un institut de sondage prépare un devis. Un entretien coûte 15 €. Le client voulait 500 entretiens ; il demande maintenant une distance $\\dfrac{1}{\\sqrt{n}}$ deux fois plus petite.\na) Combien coûtent 500 entretiens ?\nb) Combien d'entretiens faut-il pour diviser la distance par 2 ? Combien coûtent-ils ?\nc) Par combien le prix est-il multiplié ?",
+            "La directrice financière d'un institut de sondage prépare un devis. Un entretien coûte 15 €. Le client voulait 500 entretiens ; il demande maintenant une distance $\\dfrac{1}{\\sqrt{n}}$ deux fois plus petite.\na) Combien coûtent 500 entretiens ?\nb) Combien d'entretiens faut-il pour diviser la distance par 2 ?\nc) Combien coûtent ces entretiens ?\nd) Par combien le prix est-il multiplié ?",
           reponses: [
             { question: "a)", attendu: "7500" },
-            { question: "b)", attendu: "2000 ; 30 000", ordre: true },
-            { question: "c)", attendu: "4" },
+            { question: "b)", attendu: "2000" },
+            { question: "c)", attendu: "30 000" },
+            { question: "d)", attendu: "4" },
           ],
           correction:
-            "a) $500 \\times 15 = 7500$ €.\nb) Diviser la distance par 2 demande de multiplier n par 4 : $500 \\times 4 = 2000$ entretiens, soit $2000 \\times 15 = 30\\,000$ €.\nc) $30\\,000 \\div 7500 = 4$ : le prix est multiplié par 4.\n⭐ Vérification : $\\dfrac{1}{\\sqrt{500}} \\approx 0{,}045$ et $\\dfrac{1}{\\sqrt{2000}} \\approx 0{,}022$, deux fois moins.\n⛔ Le piège : promettre au client « deux fois plus précis pour deux fois plus cher ». La précision coûte le carré.\nRéponse : a) 7500 € ; b) 2000 entretiens, $30\\,000$ € ; c) par 4.",
+            "a) $500 \\times 15 = 7500$ €.\nb) Diviser la distance par 2 demande de multiplier n par 4 : $500 \\times 4 = 2000$ entretiens.\nc) $2000 \\times 15 = 30\\,000$ €.\nd) $30\\,000 \\div 7500 = 4$ : le prix est multiplié par 4.\n⭐ Vérification : $\\dfrac{1}{\\sqrt{500}} \\approx 0{,}045$ et $\\dfrac{1}{\\sqrt{2000}} \\approx 0{,}022$, deux fois moins.\n⛔ Le piège : promettre au client « deux fois plus précis pour deux fois plus cher ». La précision coûte le carré.\nRéponse : a) 7500 € ; b) 2000 entretiens ; c) $30\\,000$ € ; d) par 4.",
           schema: ecranSeulement(
             grille(["entretiens", "coût", "1 ÷ √n"], [
               [500, "7500 €", "≈ 0,045"],
@@ -367,7 +374,7 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
         {
           titre: "La roulette du casino",
           enonce:
-            "Une roulette européenne compte 37 cases : 18 rouges, 18 noires et le zéro, vert. Un inspecteur des jeux relève 2500 tirages d'une même table. Arrondis au millième.\na) Quelle est la proportion p de cases rouges ?\nb) Calcule l'intervalle où l'on attend environ 95 % des fréquences de rouge sur 2500 tirages.\nc) Calcule la fréquence de rouge observée. Est-elle courante ou rare ?\nd) Que doit faire l'inspecteur ?",
+            "Une roulette européenne compte 37 cases : 18 rouges, 18 noires et le zéro, vert. Un inspecteur des jeux relève 2500 tirages d'une même table. Arrondis au millième.\na) Quelle est la proportion p de cases rouges ?\nb) Calcule l'intervalle où l'on attend environ 95 % des fréquences de rouge sur 2500 tirages.\nc) Calcule la fréquence de rouge observée.\nd) Cette fréquence est-elle courante ou rare ?\ne) Que doit faire l'inspecteur ?",
           figure: grille(["Résultat", "Tirages"], [
             ["rouge", 1300],
             ["noir", 1150],
@@ -377,17 +384,17 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "0,486", tolerance: 0.001 },
             { question: "b)", attendu: ["[0,466 ; 0,506]", "0,466 ; 0,506"], tolerance: 0.001, ordre: true },
-            { question: "c) fréquence", attendu: "0,52" },
-            { question: "c) courante ou rare ?", attendu: ["rare"] },
+            { question: "c)", attendu: "0,52" },
+            { question: "d)", attendu: ["rare"] },
           ],
           correction:
-            "a) $p = 18 \\div 37 \\approx 0{,}486$.\nb) $\\dfrac{1}{\\sqrt{2500}} = 0{,}02$. Bornes : $0{,}4865 - 0{,}02 \\approx 0{,}466$ et $0{,}4865 + 0{,}02 \\approx 0{,}506$. L'intervalle [0,466 ; 0,506].\nc) $f = 1300 \\div 2500 = 0{,}52$, plus que 0,506 : la fréquence est rare.\nd) Elle fait douter de l'équilibre de la roulette. L'inspecteur fait contrôler la table (inclinaison, usure du cylindre) ; ce n'est pas encore une preuve de tricherie.\n⛔ Le piège au a) : prendre p = 0,5 en oubliant le zéro. Avec 0,5, l'intervalle [0,48 ; 0,52] contiendrait 0,52 : on manquerait l'anomalie.\nRéponse : a) environ 0,486 ; b) [0,466 ; 0,506] ; c) 0,52, rare ; d) faire contrôler la table.",
+            "a) $p = 18 \\div 37 \\approx 0{,}486$.\nb) $\\dfrac{1}{\\sqrt{2500}} = 0{,}02$. Bornes : $0{,}4865 - 0{,}02 \\approx 0{,}466$ et $0{,}4865 + 0{,}02 \\approx 0{,}506$. L'intervalle [0,466 ; 0,506].\nc) $f = 1300 \\div 2500 = 0{,}52$.\nd) 0,52 est plus que 0,506 : la fréquence est rare.\ne) Elle fait douter de l'équilibre de la roulette. L'inspecteur fait contrôler la table (inclinaison, usure du cylindre) ; ce n'est pas encore une preuve de tricherie.\n⛔ Le piège au a) : prendre p = 0,5 en oubliant le zéro. Avec 0,5, l'intervalle [0,48 ; 0,52] contiendrait 0,52 : on manquerait l'anomalie.\nRéponse : a) environ 0,486 ; b) [0,466 ; 0,506] ; c) 0,52 ; d) rare ; e) faire contrôler la table.",
           micros: ["va_ech_rare_ou_frequent"],
         },
         {
           titre: "Le sondage de la mairie",
           enonce:
-            "Un chargé de démocratie participative a interrogé 400 habitants sur un projet de piétonnisation du centre-ville (modèle) : 228 sont pour. L'adjointe au maire pense que la ville est coupée en deux, moitié pour, moitié contre.\na) Si elle a raison (p = 0,5), dans quel intervalle attend-on la fréquence des « pour » ?\nb) Calcule la fréquence observée. Que penser de l'idée de l'adjointe ?\nc) Pour la consultation officielle, la mairie veut une distance $\\dfrac{1}{\\sqrt{n}}$ de 0,02. Combien d'habitants interroger ?",
+            "Un chargé de démocratie participative a interrogé 400 habitants sur un projet de piétonnisation du centre-ville (modèle) : 228 sont pour. L'adjointe au maire pense que la ville est coupée en deux, moitié pour, moitié contre.\na) Si elle a raison (p = 0,5), dans quel intervalle attend-on la fréquence des « pour » ?\nb) Calcule la fréquence observée des « pour ».\nc) Que penser de l'idée de l'adjointe ?\nd) Pour la consultation officielle, la mairie veut une distance $\\dfrac{1}{\\sqrt{n}}$ de 0,02. Combien d'habitants interroger ?",
           figure: grille(["Réponse", "Habitants"], [
             ["pour", 228],
             ["contre", 172],
@@ -396,16 +403,16 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: ["[0,45 ; 0,55]", "0,45 ; 0,55"], ordre: true },
             { question: "b)", attendu: "0,57" },
-            { question: "c)", attendu: "2500" },
+            { question: "d)", attendu: "2500" },
           ],
           correction:
-            "a) $\\dfrac{1}{\\sqrt{400}} = 0{,}05$. L'intervalle [0,45 ; 0,55].\nb) $f = 228 \\div 400 = 0{,}57$, au-dessus de 0,55 : si la ville était coupée en deux, ce résultat serait rare. On peut douter de l'idée de l'adjointe : les « pour » sont probablement majoritaires.\nc) $\\dfrac{1}{\\sqrt{n}} = 0{,}02$ quand $\\sqrt{n} = 50$, soit $n = 50^2 = 2500$ habitants.\nAutre chemin : passer de 0,05 à 0,02, c'est diviser par 2,5, donc multiplier n par $2{,}5^2 = 6{,}25$ : $400 \\times 6{,}25 = 2500$.\n⛔ Le piège au b) : dire « 57 %, c'est presque la moitié ». Ce qui compte, c'est la position par rapport à l'intervalle.\nRéponse : a) [0,45 ; 0,55] ; b) 0,57, rare : on doute de l'idée de l'adjointe ; c) 2500 habitants.",
+            "a) $\\dfrac{1}{\\sqrt{400}} = 0{,}05$. L'intervalle [0,45 ; 0,55].\nb) $f = 228 \\div 400 = 0{,}57$.\nc) 0,57 est au-dessus de 0,55 : si la ville était coupée en deux, ce résultat serait rare. On peut douter de l'idée de l'adjointe : les « pour » sont probablement majoritaires.\nd) $\\dfrac{1}{\\sqrt{n}} = 0{,}02$ quand $\\sqrt{n} = 50$, soit $n = 50^2 = 2500$ habitants.\nAutre chemin : passer de 0,05 à 0,02, c'est diviser par 2,5, donc multiplier n par $2{,}5^2 = 6{,}25$ : $400 \\times 6{,}25 = 2500$.\n⛔ Le piège au b) : dire « 57 %, c'est presque la moitié ». Ce qui compte, c'est la position par rapport à l'intervalle.\nRéponse : a) [0,45 ; 0,55] ; b) 0,57 ; c) ce résultat est rare : on doute de l'idée de l'adjointe ; d) 2500 habitants.",
           micros: ["va_ech_rare_ou_frequent", "va_ech_taille"],
         },
         {
           titre: "Les graines du semencier",
           enonce:
-            "Un semencier annonce que 80 % de ses graines germent. Une technicienne teste 4 lots de 400 graines.\na) Si l'annonce est vraie, dans quel intervalle attend-on la fréquence de germination d'un lot de 400 graines ?\nb) Calcule la fréquence de chaque lot. Lequel est rare ?\nc) Faut-il en conclure que l'annonce est fausse ?\nd) Pour une distance $\\dfrac{1}{\\sqrt{n}}$ de 0,025, combien de graines par lot ?",
+            "Un semencier annonce que 80 % de ses graines germent. Une technicienne teste 4 lots de 400 graines.\na) Si l'annonce est vraie, dans quel intervalle attend-on la fréquence de germination d'un lot de 400 graines ?\nb) Calcule la fréquence de chaque lot.\nc) Quel lot a une fréquence rare ?\nd) Faut-il en conclure que l'annonce est fausse ?\ne) Pour une distance $\\dfrac{1}{\\sqrt{n}}$ de 0,025, combien de graines par lot ?",
           figure: grille(["Lot", "Graines", "Germées"], [
             [1, 400, 330],
             [2, 400, 312],
@@ -414,19 +421,19 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: ["[0,75 ; 0,85]", "0,75 ; 0,85"], ordre: true },
-            { question: "b) fréquences", attendu: "0,825 ; 0,78 ; 0,74 ; 0,805", ordre: true },
-            { question: "b) le lot rare", attendu: ["lot 3", "le lot 3", "3"] },
-            { question: "c)", attendu: ["non", "faux"] },
-            { question: "d)", attendu: "1600" },
+            { question: "b)", attendu: "0,825 ; 0,78 ; 0,74 ; 0,805", ordre: true },
+            { question: "c)", attendu: ["lot 3", "le lot 3", "3"] },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "1600" },
           ],
           correction:
-            "a) $\\dfrac{1}{\\sqrt{400}} = 0{,}05$. L'intervalle [0,75 ; 0,85].\nb) Lot 1 : $330 \\div 400 = 0{,}825$. Lot 2 : $312 \\div 400 = 0{,}78$. Lot 3 : $296 \\div 400 = 0{,}74$. Lot 4 : $322 \\div 400 = 0{,}805$.\nLe lot 3 est sous 0,75 : il est rare. Les trois autres sont courants.\nc) Non. Environ un échantillon sur vingt sort de l'intervalle même quand l'annonce est vraie. Un lot rare sur quatre invite à refaire un test sur ce lot, pas à accuser le semencier.\nd) Diviser 0,05 par 2 demande de multiplier n par 4 : $400 \\times 4 = 1600$ graines par lot.\n⛔ Le piège au c) : conclure sur un seul lot. Un doute se confirme par d'autres observations.\nRéponse : a) [0,75 ; 0,85] ; b) 0,825, 0,78, 0,74 et 0,805 : le lot 3 est rare ; c) non ; d) 1600 graines.",
+            "a) $\\dfrac{1}{\\sqrt{400}} = 0{,}05$. L'intervalle [0,75 ; 0,85].\nb) Lot 1 : $330 \\div 400 = 0{,}825$. Lot 2 : $312 \\div 400 = 0{,}78$. Lot 3 : $296 \\div 400 = 0{,}74$. Lot 4 : $322 \\div 400 = 0{,}805$.\nc) Le lot 3 est sous 0,75 : il est rare. Les trois autres sont courants.\nd) Non. Environ un échantillon sur vingt sort de l'intervalle même quand l'annonce est vraie. Un lot rare sur quatre invite à refaire un test sur ce lot, pas à accuser le semencier.\ne) Diviser 0,05 par 2 demande de multiplier n par 4 : $400 \\times 4 = 1600$ graines par lot.\n⛔ Le piège au d) : conclure sur un seul lot. Un doute se confirme par d'autres observations.\nRéponse : a) [0,75 ; 0,85] ; b) 0,825, 0,78, 0,74 et 0,805 ; c) le lot 3 ; d) non ; e) 1600 graines.",
           micros: ["va_ech_rare_ou_frequent", "va_ech_taille"],
         },
         {
           titre: "La simulation au tableur",
           enonce:
-            "Une data scientist simule au tableur 50 échantillons de 25 clients, dans une clientèle où 40 % des clients ont la carte de fidélité. Le tableau donne, pour chaque fréquence observée, le nombre d'échantillons.\na) Calcule l'intervalle où l'on attend environ 95 % des fréquences.\nb) Combien d'échantillons sont en dehors ? Quelle part des 50 est dans l'intervalle ?\nc) Calcule la moyenne des 50 fréquences. Compare-la à 0,4.",
+            "Une data scientist simule au tableur 50 échantillons de 25 clients, dans une clientèle où 40 % des clients ont la carte de fidélité. Le tableau donne, pour chaque fréquence observée, le nombre d'échantillons.\na) Calcule l'intervalle où l'on attend environ 95 % des fréquences.\nb) Combien d'échantillons sont en dehors de l'intervalle ?\nc) Quelle part des 50 échantillons est dans l'intervalle ?\nd) Calcule la moyenne des 50 fréquences.\ne) Compare cette moyenne à 0,4.",
           figure: grille(["fréquence f", "échantillons"], [
             ["0,16", 1],
             ["0,24", 3],
@@ -442,12 +449,12 @@ export const exercicesVaEchantillonnageStmg: FicheExercicesData = {
           ]),
           reponses: [
             { question: "a)", attendu: ["[0,2 ; 0,6]", "0,2 ; 0,6"], ordre: true },
-            { question: "b) dehors", attendu: "3" },
-            { question: "b) part dedans", attendu: "94 %" },
-            { question: "c)", attendu: "0,397", tolerance: 0.001 },
+            { question: "b)", attendu: "3" },
+            { question: "c)", attendu: "94 %" },
+            { question: "d)", attendu: "0,397", tolerance: 0.001 },
           ],
           correction:
-            "a) $\\dfrac{1}{\\sqrt{25}} = \\dfrac{1}{5} = 0{,}2$. De $0{,}4 - 0{,}2 = 0{,}2$ à $0{,}4 + 0{,}2 = 0{,}6$ : l'intervalle [0,2 ; 0,6].\nb) En dehors : 0,16 (1 échantillon) et 0,64 (2 échantillons), soit $1 + 2 = 3$. Dans l'intervalle : $50 - 3 = 47$, et $47 \\div 50 = 0{,}94$, soit 94 %, proche des 95 % annoncés.\nc) Je multiplie chaque fréquence par son nombre d'échantillons :\n$0{,}16 \\times 1 + 0{,}24 \\times 3 + 0{,}28 \\times 4 + 0{,}32 \\times 6 + 0{,}36 \\times 8 + 0{,}4 \\times 9 + 0{,}44 \\times 7 + 0{,}48 \\times 5 + 0{,}52 \\times 3 + 0{,}56 \\times 2 + 0{,}64 \\times 2 = 19{,}84$.\n$19{,}84 \\div 50 = 0{,}3968$, soit environ 0,397 : très proche de 0,4. Les fréquences fluctuent, mais autour de p.\n⛔ Le piège au c) : faire la moyenne des 11 fréquences du tableau sans tenir compte du nombre d'échantillons.\nRéponse : a) [0,2 ; 0,6] ; b) 3 dehors, 94 % dedans ; c) environ 0,397, proche de 0,4.",
+            "a) $\\dfrac{1}{\\sqrt{25}} = \\dfrac{1}{5} = 0{,}2$. De $0{,}4 - 0{,}2 = 0{,}2$ à $0{,}4 + 0{,}2 = 0{,}6$ : l'intervalle [0,2 ; 0,6].\nb) En dehors : 0,16 (1 échantillon) et 0,64 (2 échantillons), soit $1 + 2 = 3$.\nc) Dans l'intervalle : $50 - 3 = 47$, et $47 \\div 50 = 0{,}94$, soit 94 %, proche des 95 % annoncés.\nd) Je multiplie chaque fréquence par son nombre d'échantillons :\n$0{,}16 \\times 1 + 0{,}24 \\times 3 + 0{,}28 \\times 4 + 0{,}32 \\times 6 + 0{,}36 \\times 8 + 0{,}4 \\times 9 + 0{,}44 \\times 7 + 0{,}48 \\times 5 + 0{,}52 \\times 3 + 0{,}56 \\times 2 + 0{,}64 \\times 2 = 19{,}84$.\n$19{,}84 \\div 50 = 0{,}3968$, soit environ 0,397.\ne) C'est très proche de 0,4. Les fréquences fluctuent, mais autour de p.\n⛔ Le piège au d) : faire la moyenne des 11 fréquences du tableau sans tenir compte du nombre d'échantillons.\nRéponse : a) [0,2 ; 0,6] ; b) 3 ; c) 94 % ; d) environ 0,397 ; e) très proche de 0,4.",
           micros: ["va_ech_fluctuation", "va_ech_distance", "va_ech_rare_ou_frequent"],
         },
       ],

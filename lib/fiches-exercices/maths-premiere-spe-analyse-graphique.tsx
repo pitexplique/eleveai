@@ -135,16 +135,16 @@ export const exercicesAnalyseGraphiquePremiereSpe: FicheExercicesData = {
           micros: ["graph1s_tableau_signes"],
         },
         {
-          enonce: "Avec la courbe de $g$ de l'exercice 3 :\na) Quel est le maximum de $g$ sur $[-3\\,;\\,5]$ ? En quelle valeur est-il atteint ?\nb) Quel est le minimum de $g$ ? En combien de valeurs est-il atteint ?",
+          enonce: "Avec la courbe de $g$ de l'exercice 3 :\na) Quel est le maximum de $g$ sur $[-3\\,;\\,5]$ ?\nb) En quelle valeur ce maximum est-il atteint ?\nc) Quel est le minimum de $g$ ?\nd) En combien de valeurs ce minimum est-il atteint ?",
           reponses: [
-            { question: "a) maximum", attendu: "2" },
-            { question: "a) atteint en", attendu: "5" },
-            { question: "b) minimum", attendu: "-2" },
-            { question: "b) nombre de valeurs", attendu: ["2", "deux"] },
+            { question: "a)", attendu: "2" },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: "-2" },
+            { question: "d)", attendu: ["2", "deux"] },
           ],
           figure: courbe("P2", [-4, 6, -3, 3]),
           correction:
-            "a) Le sommet intérieur vaut $0$, mais au bord droit $g(5) = 2$. Le maximum est $2$, atteint en $5$.\nb) Le minimum est $-2$ : il est atteint DEUX fois, en $-3$ (le bord gauche) et en $1$ (le creux). Les antécédents de $-2$ sont $-3$ et $1$.\n⛔ Le piège au a) : répondre $0$, la valeur du sommet. Un extremum se cherche aussi aux BORNES.",
+            "a) Le sommet intérieur vaut $0$, mais au bord droit $g(5) = 2$. Le maximum est $2$.\nb) Il est atteint en $5$.\nc) Le minimum est $-2$.\nd) Il est atteint DEUX fois, en $-3$ (le bord gauche) et en $1$ (le creux). Les antécédents de $-2$ sont $-3$ et $1$.\n⛔ Le piège au a) : répondre $0$, la valeur du sommet. Un extremum se cherche aussi aux BORNES.",
           micros: ["graph1s_image", "graph1s_antecedent", "graph1s_tableau_variations"],
         },
       ],
@@ -218,14 +218,14 @@ export const exercicesAnalyseGraphiquePremiereSpe: FicheExercicesData = {
           micros: ["graph1s_resoudre_inequation"],
         },
         {
-          enonce: "On note $S(t)$ le solde commercial d'un pays (exportations moins importations), en milliards d'euros, au trimestre $t$ ($0 \\leqslant t \\leqslant 8$).\na) Sur quelle période le pays est-il en excédent ($S(t) > 0$) ?\nb) Dresser le tableau de signes de $S$.\nc) Dresser le tableau de variations de $S$. Quel a été le pire déficit ?",
+          enonce: "On note $S(t)$ le solde commercial d'un pays (exportations moins importations), en milliards d'euros, au trimestre $t$ ($0 \\leqslant t \\leqslant 8$).\na) Sur quelle période le pays est-il en excédent ($S(t) > 0$) ?\nb) Dresser le tableau de signes de $S$.\nc) Dresser le tableau de variations de $S$.\nd) Quel a été le pire déficit ?",
           reponses: [
             { question: "a)", attendu: "]3 ; 5[" },
-            { question: "c) pire déficit", attendu: "-3" },
+            { question: "d)", attendu: "-3" },
           ],
           figure: courbe("SOLDE", [-1, 9, -4, 2]),
           correction:
-            "a) La courbe est au-dessus de l'axe entre $3$ et $5$, exclus : $S = ]3\\,;\\,5[$. Le pays est en excédent entre le 3e et le 5e trimestre.\nb) Première ligne : $0$, $3$, $5$, $8$. Signes : $-$, $0$, $+$, $0$, $-$.\nc) Sommets : bosse en $4$ ($S(4) = 1$), creux en $7$ ($S(7) = -2$). Bornes : $S(0) = -3$, $S(8) = -1$.\nPremière ligne : $0$, $4$, $7$, $8$.\nLe pire déficit est $-3$ milliards, au départ ($t = 0$) — pas au creux en $7$.\n⛔ Le piège au c) : prendre le creux pour le minimum. On compare avec la borne $0$.",
+            "a) La courbe est au-dessus de l'axe entre $3$ et $5$, exclus : $S = ]3\\,;\\,5[$. Le pays est en excédent entre le 3e et le 5e trimestre.\nb) Première ligne : $0$, $3$, $5$, $8$. Signes : $-$, $0$, $+$, $0$, $-$.\nc) Sommets : bosse en $4$ ($S(4) = 1$), creux en $7$ ($S(7) = -2$). Bornes : $S(0) = -3$, $S(8) = -1$.\nPremière ligne : $0$, $4$, $7$, $8$.\nd) Le pire déficit est $-3$ milliards, au départ ($t = 0$) — pas au creux en $7$.\n⛔ Le piège au d) : prendre le creux pour le minimum. On compare avec la borne $0$.",
           schema: (
             <>
               {tableauSignes(["0", "3", "5", "8"], [["$S(t)$", ["-", "+", "-"], ["0", "0"]]], "t")}
@@ -274,17 +274,17 @@ export const exercicesAnalyseGraphiquePremiereSpe: FicheExercicesData = {
       exercices: [
         {
           titre: "Le seuil de rentabilité",
-          enonce: "Un artisan fabrique des objets en bois. On note $B(q)$ son bénéfice mensuel, en centaines d'euros, quand il fabrique $q$ dizaines d'objets ($0 \\leqslant q \\leqslant 7$).\na) Lire $B(0)$ et l'interpréter.\nb) Déterminer le seuil de rentabilité : la production à partir de laquelle le bénéfice devient positif.\nc) Dresser le tableau de signes et le tableau de variations de $B$.\nd) Quelle production rapporte le plus ? Combien ?\ne) L'artisan vise un bénéfice d'au moins $200$ euros. Quelles productions conviennent ?",
+          enonce: "Un artisan fabrique des objets en bois. On note $B(q)$ son bénéfice mensuel, en centaines d'euros, quand il fabrique $q$ dizaines d'objets ($0 \\leqslant q \\leqslant 7$).\na) Lire $B(0)$ et l'interpréter.\nb) Déterminer le seuil de rentabilité : la production à partir de laquelle le bénéfice devient positif.\nc) Dresser le tableau de signes et le tableau de variations de $B$.\nd) Quelle production rapporte le plus ?\ne) Combien rapporte cette production ?\nf) L'artisan vise un bénéfice d'au moins $200$ euros. Quelles productions conviennent ?",
           reponses: [
             { question: "a) B(0)", attendu: "-2" },
             { question: "b) seuil (en objets)", attendu: ["20", "2"] },
             { question: "d) production (en objets)", attendu: ["50", "5"] },
-            { question: "d) bénéfice (en euros)", attendu: ["300", "3"] },
-            { question: "e)", attendu: "[4 ; 6]" },
+            { question: "e) bénéfice (en euros)", attendu: ["300", "3"] },
+            { question: "f)", attendu: "[4 ; 6]" },
           ],
           figure: courbe("ARTISAN", [-1, 8, -3, 4]),
           correction:
-            "a) $B(0) = -2$ : sans rien produire, il perd $200$ euros (loyer de l'atelier, assurance).\nb) $B(q) = 0$ pour $q = 2$, et la courbe est au-dessus de l'axe ensuite. Le seuil de rentabilité est $20$ objets.\nc) Signes : première ligne $0$, $2$, $7$ ; $-$, $0$, $+$. Variations : première ligne $0$, $5$, $7$ ; $B$ monte de $-2$ à $3$, puis descend jusqu'à $1$.\nd) Le maximum est $3$, atteint en $q = 5$ : $50$ objets rapportent $300$ euros.\ne) On résout $B(q) \\geqslant 2$ : $y = 2$ coupe la courbe en $4$ et en $6$. $S = [4\\,;\\,6]$ : entre $40$ et $60$ objets.\n⛔ Le piège au d) : produire « le plus possible ». Au-delà de $50$ objets, le bénéfice baisse (heures supplémentaires, bois plus cher).",
+            "a) $B(0) = -2$ : sans rien produire, il perd $200$ euros (loyer de l'atelier, assurance).\nb) $B(q) = 0$ pour $q = 2$, et la courbe est au-dessus de l'axe ensuite. Le seuil de rentabilité est $20$ objets.\nc) Signes : première ligne $0$, $2$, $7$ ; $-$, $0$, $+$. Variations : première ligne $0$, $5$, $7$ ; $B$ monte de $-2$ à $3$, puis descend jusqu'à $1$.\nd) Le maximum est atteint en $q = 5$ : $50$ objets.\ne) Le maximum est $3$ : $50$ objets rapportent $300$ euros.\nf) On résout $B(q) \\geqslant 2$ : $y = 2$ coupe la courbe en $4$ et en $6$. $S = [4\\,;\\,6]$ : entre $40$ et $60$ objets.\n⛔ Le piège au d) : produire « le plus possible ». Au-delà de $50$ objets, le bénéfice baisse (heures supplémentaires, bois plus cher).",
           schema: (
             <>
               {tableauSignes(["0", "2", "7"], [["$B(q)$", ["-", "+"], ["0"]]], "q")}
@@ -295,30 +295,30 @@ export const exercicesAnalyseGraphiquePremiereSpe: FicheExercicesData = {
         },
         {
           titre: "La montgolfière",
-          enonce: "On note $v(t)$ la vitesse VERTICALE d'une montgolfière, en m/s, $t$ minutes après le décollage ($0 \\leqslant t \\leqslant 8$). Quand $v(t) > 0$, elle monte ; quand $v(t) < 0$, elle descend.\na) Pendant quelles périodes la montgolfière monte-t-elle ?\nb) Dresser le tableau de signes de $v$.\nc) En déduire le tableau de variations de son ALTITUDE. À quel instant est-elle la plus haute (sur les 6 premières minutes) ?\nd) Lire $v(4)$. Que se passe-t-il à cet instant ?",
+          enonce: "On note $v(t)$ la vitesse VERTICALE d'une montgolfière, en m/s, $t$ minutes après le décollage ($0 \\leqslant t \\leqslant 8$). Quand $v(t) > 0$, elle monte ; quand $v(t) < 0$, elle descend.\na) Pendant quelles périodes la montgolfière monte-t-elle ?\nb) Dresser le tableau de signes de $v$.\nc) En déduire le tableau de variations de son ALTITUDE.\nd) À quel instant est-elle la plus haute (sur les 6 premières minutes) ?\ne) Lire $v(4)$.\nf) Que se passe-t-il à l'instant $t = 4$ ?",
           reponses: [
             { question: "a)", attendu: ["[0 ; 2[ ∪ ]6 ; 8]", "]6 ; 8] ∪ [0 ; 2["] },
-            { question: "c) la plus haute à t =", attendu: "2" },
-            { question: "d) v(4)", attendu: "-2" },
+            { question: "d) la plus haute à t =", attendu: "2" },
+            { question: "e)", attendu: "-2" },
           ],
           figure: courbe("BALLON", [-1, 9, -3, 3]),
           correction:
-            "a) $v(t) > 0$ quand la courbe est au-dessus de l'axe : $S = [0\\,;\\,2[ \\,\\cup\\, ]6\\,;\\,8]$. Elle monte pendant les 2 premières minutes, puis après la 6e.\nb) Première ligne : $0$, $2$, $6$, $8$. Signes : $+$, $0$, $-$, $0$, $+$.\nc) Le signe de la vitesse donne le sens de l'altitude : l'altitude MONTE sur $[0\\,;\\,2]$, DESCEND sur $[2\\,;\\,6]$, remonte sur $[6\\,;\\,8]$. Elle est la plus haute (sur les 6 premières minutes) en $t = 2$, quand la vitesse passe de $+$ à $-$.\nd) $v(4) = -2$ : la montgolfière descend le plus vite, à $2$ m/s.\n⛔ Le piège au c) : chercher le point le plus haut de la courbe de $v$. Le sommet de la VITESSE ($t = 0$ ou $t = 8$) n'est pas le sommet de l'ALTITUDE.\n⭐ C'est exactement le lien entre $f'$ et $f$ : le signe de la dérivée donne les variations.",
+            "a) $v(t) > 0$ quand la courbe est au-dessus de l'axe : $S = [0\\,;\\,2[ \\,\\cup\\, ]6\\,;\\,8]$. Elle monte pendant les 2 premières minutes, puis après la 6e.\nb) Première ligne : $0$, $2$, $6$, $8$. Signes : $+$, $0$, $-$, $0$, $+$.\nc) Le signe de la vitesse donne le sens de l'altitude : l'altitude MONTE sur $[0\\,;\\,2]$, DESCEND sur $[2\\,;\\,6]$, remonte sur $[6\\,;\\,8]$.\nd) Elle est la plus haute (sur les 6 premières minutes) en $t = 2$, quand la vitesse passe de $+$ à $-$.\ne) $v(4) = -2$.\nf) La montgolfière descend le plus vite, à $2$ m/s.\n⛔ Le piège au d) : chercher le point le plus haut de la courbe de $v$. Le sommet de la VITESSE ($t = 0$ ou $t = 8$) n'est pas le sommet de l'ALTITUDE.\n⭐ C'est exactement le lien entre $f'$ et $f$ : le signe de la dérivée donne les variations.",
           schema: tableauSignes(["0", "2", "6", "8"], [["$v(t)$", ["+", "-", "+"], ["0", "0"]]], "t"),
           micros: ["graph1s_resoudre_inequation", "graph1s_tableau_signes", "graph1s_image", "var_signe_derivee"],
         },
         {
           titre: "Le barrage",
-          enonce: "On note $N(t)$ l'écart entre le niveau d'un lac de barrage et sa cote d'alerte, en mètres, $t$ mois après le 1er janvier ($0 \\leqslant t \\leqslant 12$). Quand $N(t) > 0$, le niveau dépasse la cote d'alerte.\na) Résoudre $N(t) > 0$. Pendant combien de mois au total le niveau dépasse-t-il la cote d'alerte ?\nb) Dresser le tableau de variations de $N$.\nc) Combien de fois dans l'année l'écart vaut-il exactement $1$ mètre ? Quand ?",
+          enonce: "On note $N(t)$ l'écart entre le niveau d'un lac de barrage et sa cote d'alerte, en mètres, $t$ mois après le 1er janvier ($0 \\leqslant t \\leqslant 12$). Quand $N(t) > 0$, le niveau dépasse la cote d'alerte.\na) Résoudre $N(t) > 0$.\nb) Pendant combien de mois au total le niveau dépasse-t-il la cote d'alerte ?\nc) Dresser le tableau de variations de $N$.\nd) Combien de fois dans l'année l'écart vaut-il exactement $1$ mètre ?\ne) À quels moments l'écart vaut-il exactement $1$ mètre ?",
           reponses: [
-            { question: "a) N(t) > 0", attendu: ["]3 ; 7[ ∪ ]11 ; 12]", "]11 ; 12] ∪ ]3 ; 7["] },
-            { question: "a) durée (mois)", attendu: "5" },
-            { question: "c) combien de fois", attendu: ["3", "trois"] },
-            { question: "c) quand (t =)", attendu: "4 ; 6 ; 12" },
+            { question: "a)", attendu: ["]3 ; 7[ ∪ ]11 ; 12]", "]11 ; 12] ∪ ]3 ; 7["] },
+            { question: "b) durée (mois)", attendu: "5" },
+            { question: "d)", attendu: ["3", "trois"] },
+            { question: "e) (t =)", attendu: "4 ; 6 ; 12" },
           ],
           figure: courbe("BARRAGE", [-1, 13, -4, 3], true),
           correction:
-            "a) La courbe est au-dessus de l'axe entre $3$ et $7$, puis après $11$. $S = ]3\\,;\\,7[ \\,\\cup\\, ]11\\,;\\,12]$. Durée : $(7 - 3) + (12 - 11) = 4 + 1 = 5$ mois.\nb) Sommets : bosse en $5$ ($N(5) = 2$), creux en $9$ ($N(9) = -2$). Bornes : $N(0) = -3$, $N(12) = 1$.\nPremière ligne : $0$, $5$, $9$, $12$ ; monte, descend, monte.\nc) $y = 1$ coupe la courbe en $4$, $6$ et $12$ : trois fois, fin avril, fin juin et fin décembre.\n⛔ Le piège au a) : oublier le morceau $]11\\,;\\,12]$ en fin d'année.",
+            "a) La courbe est au-dessus de l'axe entre $3$ et $7$, puis après $11$. $S = ]3\\,;\\,7[ \\,\\cup\\, ]11\\,;\\,12]$.\nb) Durée : $(7 - 3) + (12 - 11) = 4 + 1 = 5$ mois.\nc) Sommets : bosse en $5$ ($N(5) = 2$), creux en $9$ ($N(9) = -2$). Bornes : $N(0) = -3$, $N(12) = 1$.\nPremière ligne : $0$, $5$, $9$, $12$ ; monte, descend, monte.\nd) $y = 1$ coupe la courbe trois fois.\ne) En $t = 4$, $6$ et $12$ : fin avril, fin juin et fin décembre.\n⛔ Le piège au a) : oublier le morceau $]11\\,;\\,12]$ en fin d'année.",
           schema: tableauVariations([0, 5, 9, 12], [-3, 2, -2, 1], "N", "t"),
           micros: ["graph1s_resoudre_inequation", "graph1s_tableau_variations", "graph1s_antecedent"],
         },

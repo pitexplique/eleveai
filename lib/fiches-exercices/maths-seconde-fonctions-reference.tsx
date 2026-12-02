@@ -75,14 +75,14 @@ export const exercicesFonctionsReferenceSeconde: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Soit $f(x) = x^2$, la fonction carré.\na) Calculer $f(-1{,}5)$, $f(0{,}1)$ et $f(\\sqrt{5})$.\nb) Pourquoi a-t-on $f(-8) = f(8)$ ? Que dit-on de la courbe ?",
+          enonce: "Soit $f(x) = x^2$, la fonction carré.\na) Calculer $f(-1{,}5)$, $f(0{,}1)$ et $f(\\sqrt{5})$.\nb) Pourquoi a-t-on $f(-8) = f(8)$ ?\nc) Que peut-on dire de la courbe de $f$ ?",
           reponses: [
             { question: "a) f(-1,5)", attendu: "2,25" },
             { question: "a) f(0,1)", attendu: "0,01" },
             { question: "a) f(√5)", attendu: "5" },
           ],
           correction:
-            "a) $f(-1{,}5) = (-1{,}5)^2 = 2{,}25$ : le carré d'un nombre négatif est positif.\n$f(0{,}1) = 0{,}1^2 = 0{,}01$ : entre $0$ et $1$, le carré est plus PETIT que le nombre.\n$f(\\sqrt{5}) = (\\sqrt{5})^2 = 5$.\nb) $(-8)^2 = 64$ et $8^2 = 64$ : un nombre et son opposé ont le même carré. La courbe, une parabole, est SYMÉTRIQUE par rapport à l'axe des ordonnées.\n⛔ Le piège au a) : écrire $-1{,}5^2 = -2{,}25$. Sans parenthèses, le carré ne porte que sur $1{,}5$.",
+            "a) $f(-1{,}5) = (-1{,}5)^2 = 2{,}25$ : le carré d'un nombre négatif est positif.\n$f(0{,}1) = 0{,}1^2 = 0{,}01$ : entre $0$ et $1$, le carré est plus PETIT que le nombre.\n$f(\\sqrt{5}) = (\\sqrt{5})^2 = 5$.\nb) $(-8)^2 = 64$ et $8^2 = 64$ : un nombre et son opposé ont le même carré.\nc) La courbe, une parabole, est SYMÉTRIQUE par rapport à l'axe des ordonnées.\n⛔ Le piège au a) : écrire $-1{,}5^2 = -2{,}25$. Sans parenthèses, le carré ne porte que sur $1{,}5$.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {tableauVariations(["−∞", 0, "+∞"], ["+∞", 0, "+∞"])}
@@ -265,14 +265,14 @@ export const exercicesFonctionsReferenceSeconde: FicheExercicesData = {
           micros: ["reference_valeur_absolue", "reference_resoudre"],
         },
         {
-          enonce: "On compare $x$, $x^2$ et $\\sqrt{x}$ pour $x > 0$.\na) Calculer les trois pour $x = 0{,}25$, et les ranger.\nb) Même question pour $x = 4$.\nc) Que peut-on conjecturer ? Pour quel nombre sont-ils égaux ?",
+          enonce: "On compare $x$, $x^2$ et $\\sqrt{x}$ pour $x > 0$.\na) Calculer les trois pour $x = 0{,}25$, et les ranger.\nb) Même question pour $x = 4$.\nc) Que peut-on conjecturer ?\nd) Pour quel nombre $x$, $x^2$ et $\\sqrt{x}$ sont-ils égaux ?",
           reponses: [
             { question: "a)", attendu: ["0,0625 < 0,25 < 0,5", "x^2 < x < √(x)"], ordre: true },
             { question: "b)", attendu: ["2 < 4 < 16", "√(x) < x < x^2"], ordre: true },
-            { question: "c) égaux pour", attendu: "1" },
+            { question: "d)", attendu: "1" },
           ],
           correction:
-            "a) $0{,}25^2 = 0{,}0625$ et $\\sqrt{0{,}25} = 0{,}5$ : $0{,}0625 < 0{,}25 < 0{,}5$, soit $x^2 < x < \\sqrt{x}$.\nb) $4^2 = 16$ et $\\sqrt{4} = 2$ : $2 < 4 < 16$, soit $\\sqrt{x} < x < x^2$.\nc) Entre $0$ et $1$, le carré rapetisse et la racine grandit : $x^2 < x < \\sqrt{x}$. Au-delà de $1$, c'est l'inverse : $\\sqrt{x} < x < x^2$. En $x = 1$, les trois valent $1$.\n⭐ Sur le dessin — $x$ en bleu, $x^2$ en orange, $\\sqrt{x}$ en vert — les trois courbes se croisent au point $(1\\,;\\,1)$.",
+            "a) $0{,}25^2 = 0{,}0625$ et $\\sqrt{0{,}25} = 0{,}5$ : $0{,}0625 < 0{,}25 < 0{,}5$, soit $x^2 < x < \\sqrt{x}$.\nb) $4^2 = 16$ et $\\sqrt{4} = 2$ : $2 < 4 < 16$, soit $\\sqrt{x} < x < x^2$.\nc) Entre $0$ et $1$, le carré rapetisse et la racine grandit : $x^2 < x < \\sqrt{x}$. Au-delà de $1$, c'est l'inverse : $\\sqrt{x} < x < x^2$.\nd) En $x = 1$, les trois valent $1$.\n⭐ Sur le dessin — $x$ en bleu, $x^2$ en orange, $\\sqrt{x}$ en vert — les trois courbes se croisent au point $(1\\,;\\,1)$.",
           schema: repere([0, 5, -1, 5], [{ q: [0, 1, 0] }, { q: [1, 0, 0], couleur: ORANGE }, { pts: RACINE, couleur: VERT }], [{ x: 1, y: 1 }, { x: 0.25, y: 0.5 }, { x: 4, y: 2 }]),
           micros: ["reference_comparer"],
         },
@@ -332,29 +332,29 @@ export const exercicesFonctionsReferenceSeconde: FicheExercicesData = {
         },
         {
           titre: "Le marathon sous les 2 heures",
-          enonce: "Sur un marathon de $42{,}195$ km, le temps de course, en heures, est $t(v) = \\dfrac{42{,}195}{v}$, où $v$ est la vitesse moyenne en km/h.\na) Quel est le temps d'un coureur à $10$ km/h ? À $12$ km/h ?\nb) Pourquoi la fonction $t$ est-elle décroissante ? Que veut dire ce sens de variation ?\nc) Pour courir un marathon en moins de $2$ heures, quelle vitesse moyenne faut-il dépasser ?\nd) En avril 2026, à Londres, Sabastian Sawe a couru le premier marathon officiel sous les $2$ heures, en $1$ h $59$ min $30$ s. Quelle était sa vitesse moyenne ?",
+          enonce: "Sur un marathon de $42{,}195$ km, le temps de course, en heures, est $t(v) = \\dfrac{42{,}195}{v}$, où $v$ est la vitesse moyenne en km/h.\na) Quel est le temps d'un coureur à $10$ km/h ?\nb) Quel est le temps d'un coureur à $12$ km/h ?\nc) Pourquoi la fonction $t$ est-elle décroissante ?\nd) Que veut dire ce sens de variation pour un coureur ?\ne) Pour courir un marathon en moins de $2$ heures, quelle vitesse moyenne faut-il dépasser ?\nf) En avril 2026, à Londres, Sabastian Sawe a couru le premier marathon officiel sous les $2$ heures, en $1$ h $59$ min $30$ s. Quelle était sa vitesse moyenne ?",
           reponses: [
-            { question: "a) à 10 km/h", attendu: "4,2195", tolerance: 0.01 },
-            { question: "a) à 12 km/h", attendu: "3,52", tolerance: 0.01 },
-            { question: "c)", attendu: "21,0975", tolerance: 0.01 },
-            { question: "d)", attendu: "21,2", tolerance: 0.1 },
+            { question: "a)", attendu: "4,2195", tolerance: 0.01 },
+            { question: "b)", attendu: "3,52", tolerance: 0.01 },
+            { question: "e)", attendu: "21,0975", tolerance: 0.01 },
+            { question: "f)", attendu: "21,2", tolerance: 0.1 },
           ],
           correction:
-            "a) $t(10) = 4{,}2195$ h, soit environ $4$ h $13$ min. $t(12) \\approx 3{,}52$ h, soit environ $3$ h $31$ min.\nb) $t(v)$, c'est $42{,}195$ fois l'inverse de $v$, et la fonction inverse est décroissante sur $]0\\,;\\,+\\infty[$ : plus on court vite, moins on met de temps.\nc) $t(v) < 2$ donne $\\dfrac{42{,}195}{v} < 2$. Comme $v > 0$, cela revient à $42{,}195 < 2v$, soit $v > 21{,}0975$ km/h.\nd) $1$ h $59$ min $30$ s, c'est $1 + \\dfrac{59{,}5}{60} \\approx 1{,}9917$ h. Sa vitesse : $\\dfrac{42{,}195}{1{,}9917} \\approx 21{,}2$ km/h, pendant plus de $42$ km.\n⛔ Le piège au a) : croire qu'à $12$ km/h au lieu de $10$, on gagne $2$ heures. Le temps n'est pas une fonction affine de la vitesse : on ne gagne qu'environ $42$ minutes.",
+            "a) $t(10) = 4{,}2195$ h, soit environ $4$ h $13$ min.\nb) $t(12) \\approx 3{,}52$ h, soit environ $3$ h $31$ min.\nc) $t(v)$, c'est $42{,}195$ fois l'inverse de $v$, et la fonction inverse est décroissante sur $]0\\,;\\,+\\infty[$.\nd) Plus on court vite, moins on met de temps.\ne) $t(v) < 2$ donne $\\dfrac{42{,}195}{v} < 2$. Comme $v > 0$, cela revient à $42{,}195 < 2v$, soit $v > 21{,}0975$ km/h.\nf) $1$ h $59$ min $30$ s, c'est $1 + \\dfrac{59{,}5}{60} \\approx 1{,}9917$ h. Sa vitesse : $\\dfrac{42{,}195}{1{,}9917} \\approx 21{,}2$ km/h, pendant plus de $42$ km.\n⛔ Le piège au b) : croire qu'à $12$ km/h au lieu de $10$, on gagne $2$ heures. Le temps n'est pas une fonction affine de la vitesse : on ne gagne qu'environ $42$ minutes.",
           schema: repere([0, 25, -1, 7], [{ pts: [[6, 7.0325], [7, 6.0279], [10, 4.2195], [12, 3.5163], [15, 2.813], [20, 2.1098], [25, 1.6878]] }], [{ x: 10, y: 4.2195 }], 2),
           micros: ["reference_inverse", "reference_comparer"],
         },
         {
           titre: "Le poids d'une baleine",
-          enonce: "Chez la baleine à bosse, on modélise la masse $M$, en tonnes, par $M(L) = 0{,}009L^3$, où $L$ est la longueur de l'animal en mètres.\na) Estimer la masse d'un baleineau de $4{,}5$ m, puis celle d'un adulte de $15$ m.\nb) Une baleine deux fois plus longue qu'une autre est-elle deux fois plus lourde ?\nc) Quelle longueur correspond à une masse de $24$ tonnes ?",
+          enonce: "Chez la baleine à bosse, on modélise la masse $M$, en tonnes, par $M(L) = 0{,}009L^3$, où $L$ est la longueur de l'animal en mètres.\na) Estimer la masse d'un baleineau de $4{,}5$ m.\nb) Estimer la masse d'un adulte de $15$ m.\nc) Une baleine deux fois plus longue qu'une autre est-elle deux fois plus lourde ?\nd) Quelle longueur correspond à une masse de $24$ tonnes ?",
           reponses: [
-            { question: "a) 4,5 m", attendu: "0,8", tolerance: 0.1 },
-            { question: "a) 15 m", attendu: "30", tolerance: 0.5 },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "13,9", tolerance: 0.1 },
+            { question: "a)", attendu: "0,8", tolerance: 0.1 },
+            { question: "b)", attendu: "30", tolerance: 0.5 },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "13,9", tolerance: 0.1 },
           ],
           correction:
-            "a) $M(4{,}5) = 0{,}009 \\times 4{,}5^3 \\approx 0{,}8$ t : environ $800$ kg à la naissance. $M(15) = 0{,}009 \\times 3\\,375 \\approx 30$ t.\nb) Non : $M(2L) = 0{,}009 \\times (2L)^3 = 8 \\times 0{,}009L^3$. Deux fois plus longue, elle est HUIT fois plus lourde.\nc) $0{,}009L^3 = 24$ donne $L^3 = \\dfrac{24}{0{,}009} \\approx 2\\,667$, donc $L \\approx 13{,}9$ m : c'est le nombre dont le cube vaut $2\\,667$, qu'on obtient à la calculatrice.\n⭐ La masse suit le VOLUME, qui a trois dimensions. Trois fois plus long, $27$ fois plus lourd : c'est pour cela qu'un géant est si lourd.\n⛔ Le piège au b) : « deux fois plus long, deux fois plus lourd ». C'est le cube de la longueur qui compte.",
+            "a) $M(4{,}5) = 0{,}009 \\times 4{,}5^3 \\approx 0{,}8$ t : environ $800$ kg à la naissance.\nb) $M(15) = 0{,}009 \\times 3\\,375 \\approx 30$ t.\nc) Non : $M(2L) = 0{,}009 \\times (2L)^3 = 8 \\times 0{,}009L^3$. Deux fois plus longue, elle est HUIT fois plus lourde.\nd) $0{,}009L^3 = 24$ donne $L^3 = \\dfrac{24}{0{,}009} \\approx 2\\,667$, donc $L \\approx 13{,}9$ m : c'est le nombre dont le cube vaut $2\\,667$, qu'on obtient à la calculatrice.\n⭐ La masse suit le VOLUME, qui a trois dimensions. Trois fois plus long, $27$ fois plus lourd : c'est pour cela qu'un géant est si lourd.\n⛔ Le piège au c) : « deux fois plus long, deux fois plus lourd ». C'est le cube de la longueur qui compte.",
           micros: ["reference_cube", "reference_resoudre"],
         },
         {

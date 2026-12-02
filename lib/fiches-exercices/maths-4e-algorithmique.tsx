@@ -263,22 +263,22 @@ export const exercicesAlgorithmique4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Aux États-Unis, les températures se donnent en degrés Fahrenheit (°F). Ce programme convertit des degrés Celsius (°C).\na) Que dit le lutin avec $20$ ?\nb) Avec $100$, la température où l'eau bout ?\nc) Avec $-40$ ? Que remarques-tu ?\nd) Écris le calcul du programme avec la lettre $c$.",
+            "Aux États-Unis, les températures se donnent en degrés Fahrenheit (°F). Ce programme convertit des degrés Celsius (°C).\na) Que dit le lutin avec $20$ ?\nb) Avec $100$, la température où l'eau bout ?\nc) Que dit le lutin avec $-40$ ?\nd) Que remarques-tu en comparant ce résultat au nombre de départ ?\ne) Écris le calcul du programme avec la lettre $c$.",
           reponses: [
             { question: "a)", attendu: "68" },
             { question: "b)", attendu: "212" },
             { question: "c)", attendu: "-40" },
-            { question: "d)", attendu: "1,8c + 32" },
+            { question: "e)", attendu: "1,8c + 32" },
           ],
           figure: programme(["demander 'Degrés Celsius ?'", "mettre c à réponse", "mettre f à c * 9 / 5 + 32", "dire f"]),
           correction:
-            "a) Le programme respecte les priorités : d'abord la multiplication et la division, de gauche à droite, puis l'addition.\nAvec $20$ : $20 \\times 9 = 180$, puis $180 \\div 5 = 36$, puis $36 + 32 = 68$. Réponse : $68$ °F.\nb) Avec $100$ : $100 \\times 9 = 900$, $900 \\div 5 = 180$, $180 + 32 = 212$. Réponse : l'eau bout à $212$ °F.\nc) Avec $-40$ : $-40 \\times 9 = -360$, $-360 \\div 5 = -72$, $-72 + 32 = -40$. Réponse : $-40$ °C, c'est aussi $-40$ °F : les deux échelles se rejoignent là.\nd) Multiplier par $9$ puis diviser par $5$, c'est multiplier par $1{,}8$. Réponse : le programme calcule $c \\times 1{,}8 + 32$, soit $1{,}8c + 32$.\n⛔ Le piège : ajouter $32$ en premier, $(20 + 32) \\times 9 \\div 5 = 93{,}6$. L'ordinateur respecte les priorités, comme sur une copie.",
+            "a) Le programme respecte les priorités : d'abord la multiplication et la division, de gauche à droite, puis l'addition.\nAvec $20$ : $20 \\times 9 = 180$, puis $180 \\div 5 = 36$, puis $36 + 32 = 68$. Réponse : $68$ °F.\nb) Avec $100$ : $100 \\times 9 = 900$, $900 \\div 5 = 180$, $180 + 32 = 212$. Réponse : l'eau bout à $212$ °F.\nc) Avec $-40$ : $-40 \\times 9 = -360$, $-360 \\div 5 = -72$, $-72 + 32 = -40$. Réponse : le lutin dit $-40$.\nd) $-40$ °C, c'est aussi $-40$ °F : le résultat est égal au nombre de départ. Les deux échelles se rejoignent là.\ne) Multiplier par $9$ puis diviser par $5$, c'est multiplier par $1{,}8$. Réponse : le programme calcule $c \\times 1{,}8 + 32$, soit $1{,}8c + 32$.\n⛔ Le piège : ajouter $32$ en premier, $(20 + 32) \\times 9 \\div 5 = 93{,}6$. L'ordinateur respecte les priorités, comme sur une copie.",
           schema: trace(["c", "× 9", "÷ 5", "+ 32"], [[20, 180, 36, 68], [100, 900, 180, 212], ["−40", "−360", "−72", "−40"]]),
           micros: ["algo_variable", "algo_programme_objectif"],
         },
         {
           enonce:
-            "En Ligue 1, une victoire rapporte $3$ points, un match nul $1$ point, une défaite $0$ point.\na) Complète le bloc « mettre pts à … ».\nb) Une équipe finit la saison avec $20$ victoires, $8$ nuls et $6$ défaites. Que dit le lutin ?\nc) Un élève a écrit « mettre pts à 3 * (v + n) ». Que dirait son programme ? Pourquoi est-ce faux ?",
+            "En Ligue 1, une victoire rapporte $3$ points, un match nul $1$ point, une défaite $0$ point.\na) Complète le bloc « mettre pts à … ».\nb) Une équipe finit la saison avec $20$ victoires, $8$ nuls et $6$ défaites. Que dit le lutin ?\nc) Un élève a écrit « mettre pts à 3 * (v + n) ». Que dirait son programme ?\nd) Pourquoi le programme de cet élève est-il faux ?",
           reponses: [
             { question: "a)", attendu: "3v + n" },
             { question: "b)", attendu: "68" },
@@ -286,21 +286,21 @@ export const exercicesAlgorithmique4e: FicheExercicesData = {
           ],
           figure: programme(["demander 'Victoires ?'", "mettre v à réponse", "demander 'Nuls ?'", "mettre n à réponse", "mettre pts à ...", "dire pts"]),
           correction:
-            "a) Chaque victoire vaut $3$ points : v victoires valent $3 \\times v$. Chaque nul vaut $1$ point : n nuls valent n points. Les défaites ne rapportent rien.\nJe complète : « mettre pts à 3 * v + n ».\nb) $3 \\times 20 + 8 = 60 + 8 = 68$. Réponse : le lutin dit $68$.\nc) Son programme dirait $3 \\times (20 + 8) = 3 \\times 28 = 84$. Il donne $3$ points à chaque nul, au lieu de $1$.\n⛔ Le piège : les parenthèses. « 3 * (v + n) » multiplie AUSSI les nuls par $3$ ; sans parenthèses, seul v est multiplié.",
+            "a) Chaque victoire vaut $3$ points : v victoires valent $3 \\times v$. Chaque nul vaut $1$ point : n nuls valent n points. Les défaites ne rapportent rien.\nJe complète : « mettre pts à 3 * v + n ».\nb) $3 \\times 20 + 8 = 60 + 8 = 68$. Réponse : le lutin dit $68$.\nc) Son programme dirait $3 \\times (20 + 8) = 3 \\times 28 = 84$. Réponse : son programme dirait $84$.\nd) Il donne $3$ points à chaque nul, au lieu de $1$.\n⛔ Le piège : les parenthèses. « 3 * (v + n) » multiplie AUSSI les nuls par $3$ ; sans parenthèses, seul v est multiplié.",
           schema: programme(["demander 'Victoires ?'", "mettre v à réponse", "demander 'Nuls ?'", "mettre n à réponse", "mettre pts à 3 * v + n", "dire pts"], 4),
           micros: ["algo_programme_objectif", "algo_variable"],
         },
         {
           enonce:
-            "Dans un jeu de plateau, chaque lancer de dé rapporte des pièces : $3$ pour un six, $1$ sinon.\na) On lance $6$, $2$, $6$, $5$, $1$. Que dit le lutin ?\nb) Quel est le plus petit nombre de pièces possible en $5$ lancers ? Le plus grand ?",
+            "Dans un jeu de plateau, chaque lancer de dé rapporte des pièces : $3$ pour un six, $1$ sinon.\na) On lance $6$, $2$, $6$, $5$, $1$. Que dit le lutin ?\nb) Quel est le plus petit nombre de pièces possible en $5$ lancers ?\nc) Quel est le plus grand nombre de pièces possible en $5$ lancers ?",
           reponses: [
             { question: "a)", attendu: "9" },
-            { question: "b) min", attendu: "5" },
-            { question: "b) max", attendu: "15" },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: "15" },
           ],
           figure: programme(["mettre pièces à 0", "répéter 5 fois", "  demander 'Dé ?'", "  si réponse = 6 alors", "    ajouter 3 à pièces", "  sinon", "    ajouter 1 à pièces", "dire pièces"]),
           correction:
-            "a) Je fais un tableau, une ligne par tour de boucle. À chaque tour, UNE seule des deux branches s'exécute.\nTour 1 : $6$, la condition est vraie, j'ajoute $3$ : pièces vaut $3$.\nTour 2 : $2$, la condition est fausse, j'ajoute $1$ : $4$.\nTour 3 : $6$ : $4 + 3 = 7$. Tour 4 : $5$ : $8$. Tour 5 : $1$ : $9$.\nRéponse : le lutin dit $9$.\nb) Sans aucun six : $5 \\times 1 = 5$. Avec cinq six : $5 \\times 3 = 15$.\nRéponse : au moins $5$ pièces, au plus $15$.\n⛔ Le piège : exécuter les deux branches quand on fait six, $3 + 1 = 4$ pièces. On trouverait $11$ au lieu de $9$.",
+            "a) Je fais un tableau, une ligne par tour de boucle. À chaque tour, UNE seule des deux branches s'exécute.\nTour 1 : $6$, la condition est vraie, j'ajoute $3$ : pièces vaut $3$.\nTour 2 : $2$, la condition est fausse, j'ajoute $1$ : $4$.\nTour 3 : $6$ : $4 + 3 = 7$. Tour 4 : $5$ : $8$. Tour 5 : $1$ : $9$.\nRéponse : le lutin dit $9$.\nb) Sans aucun six : $5 \\times 1 = 5$. Réponse : au moins $5$ pièces.\nc) Avec cinq six : $5 \\times 3 = 15$. Réponse : au plus $15$ pièces.\n⛔ Le piège : exécuter les deux branches quand on fait six, $3 + 1 = 4$ pièces. On trouverait $11$ au lieu de $9$.",
           schema: trace(["tour", "dé", "pièces"], [[1, 6, 3], [2, 2, 4], [3, 6, 7], [4, 5, 8], [5, 1, 9]]),
           micros: ["algo_instruction_conditionnelle", "algo_variable", "algo_defi"],
         },
@@ -326,15 +326,15 @@ export const exercicesAlgorithmique4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Le lutin part vers la droite et laisse une trace quand il avance.\na) Quelle figure trace ce programme ? Donne ses dimensions.\nb) Quelle est la longueur totale du tracé ?\nc) Modifie le programme pour qu'il trace un carré de côté $50$.",
+            "Le lutin part vers la droite et laisse une trace quand il avance.\na) Quelle figure trace ce programme ?\nb) Donne les dimensions de cette figure.\nc) Quelle est la longueur totale du tracé ?\nd) Modifie le programme pour qu'il trace un carré de côté $50$.",
           reponses: [
-            { question: "a) nom", attendu: ["rectangle", "un rectangle"] },
-            { question: "a) dim", attendu: "80 ; 30" },
-            { question: "b)", attendu: "220" },
+            { question: "a)", attendu: ["rectangle", "un rectangle"] },
+            { question: "b)", attendu: "80 ; 30" },
+            { question: "c)", attendu: "220" },
           ],
           figure: programme(["stylo en position d'écriture", "répéter 2 fois", "  avancer de 80", "  tourner à gauche de 90", "  avancer de 30", "  tourner à gauche de 90"]),
           correction:
-            "a) Je suis le lutin : $80$ pas vers la droite, un quart de tour à gauche, $30$ pas vers le haut, un quart de tour à gauche. Puis la même chose une deuxième fois, et il revient à son point de départ.\nRéponse : un rectangle de $80$ pas sur $30$ pas.\nb) $2 \\times (80 + 30) = 2 \\times 110 = 220$. Réponse : le tracé mesure $220$ pas.\nc) Un carré a $4$ côtés égaux : je répète $4$ fois « avancer de 50 » puis « tourner à gauche de 90 ». Le tracé mesure alors $4 \\times 50 = 200$ pas.\n⛔ Le piège : garder « répéter 2 fois » avec un seul « avancer » dans la boucle. Le lutin ne tracerait que deux côtés du carré.",
+            "a) Je suis le lutin : $80$ pas vers la droite, un quart de tour à gauche, $30$ pas vers le haut, un quart de tour à gauche. Puis la même chose une deuxième fois, et il revient à son point de départ.\nRéponse : un rectangle.\nb) Les côtés tracés mesurent $80$ pas et $30$ pas.\nRéponse : $80$ pas sur $30$ pas.\nc) $2 \\times (80 + 30) = 2 \\times 110 = 220$. Réponse : le tracé mesure $220$ pas.\nd) Un carré a $4$ côtés égaux : je répète $4$ fois « avancer de 50 » puis « tourner à gauche de 90 ». Le tracé mesure alors $4 \\times 50 = 200$ pas.\n⛔ Le piège : garder « répéter 2 fois » avec un seul « avancer » dans la boucle. Le lutin ne tracerait que deux côtés du carré.",
           schema: (
             <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-2 print:grid-cols-2">
               {lutin([[0, 0], [80, 0], [80, 30], [0, 30], [0, 0]], "80 sur 30, départ en vert")}
@@ -374,16 +374,16 @@ export const exercicesAlgorithmique4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un thermostat allume le chauffage quand la pièce est sous $19$ °C, la température conseillée dans les pièces à vivre.\na) Que dit le programme pour $17$, $19$ et $21$ °C ?\nb) Réécris-le avec une variable consigne, pour que le seuil se change en UN seul bloc.\nc) La nuit, on conseille $16$ °C dans les chambres. Quel bloc changes-tu ? Que dit alors le programme pour $17$ °C ?",
+            "Un thermostat allume le chauffage quand la pièce est sous $19$ °C, la température conseillée dans les pièces à vivre.\na) Que dit le programme pour $17$, $19$ et $21$ °C ?\nb) Réécris-le avec une variable consigne, pour que le seuil se change en UN seul bloc.\nc) La nuit, on conseille $16$ °C dans les chambres. Quel bloc changes-tu ?\nd) Avec ce nouveau réglage, que dit le programme pour $17$ °C ?",
           reponses: [
             { question: "a) 17", attendu: "on chauffe" },
             { question: "a) 19", attendu: "on arrête" },
             { question: "a) 21", attendu: "on arrête" },
-            { question: "c)", attendu: "on arrête" },
+            { question: "d)", attendu: "on arrête" },
           ],
           figure: programme(["demander 'Température ?'", "si réponse < 19 alors", "  dire 'on chauffe'", "sinon", "  dire 'on arrête'"]),
           correction:
-            "a) $17 < 19$ est vrai : « on chauffe ». $19 < 19$ est faux : « on arrête ». $21 < 19$ est faux : « on arrête ».\nRéponse : « on chauffe », « on arrête », « on arrête ».\nb) Je range le seuil dans une variable, en haut du programme : « mettre consigne à 19 », puis je teste « réponse < consigne ». Le programme dit exactement la même chose qu'avant.\nc) Je ne change qu'un bloc : « mettre consigne à 16 ». Avec $17$ : $17 < 16$ est faux. Réponse : le programme dit « on arrête ».\n⭐ Une variable pour le seuil, c'est la molette d'un vrai thermostat : on la tourne, on ne réécrit pas le programme.\n⛔ Le piège : un seuil écrit à plusieurs endroits. On en change un, on oublie l'autre. Avec une variable, il n'est écrit qu'UNE fois.",
+            "a) $17 < 19$ est vrai : « on chauffe ». $19 < 19$ est faux : « on arrête ». $21 < 19$ est faux : « on arrête ».\nRéponse : « on chauffe », « on arrête », « on arrête ».\nb) Je range le seuil dans une variable, en haut du programme : « mettre consigne à 19 », puis je teste « réponse < consigne ». Le programme dit exactement la même chose qu'avant.\nc) Je ne change qu'un bloc : « mettre consigne à 16 ».\nd) Avec $17$ : $17 < 16$ est faux. Réponse : le programme dit « on arrête ».\n⭐ Une variable pour le seuil, c'est la molette d'un vrai thermostat : on la tourne, on ne réécrit pas le programme.\n⛔ Le piège : un seuil écrit à plusieurs endroits. On en change un, on oublie l'autre. Avec une variable, il n'est écrit qu'UNE fois.",
           schema: programme(["mettre consigne à 16", "demander 'Température ?'", "si réponse < consigne alors", "  dire 'on chauffe'", "sinon", "  dire 'on arrête'"], 0),
           micros: ["algo_modifier", "algo_variable", "algo_programme_objectif"],
         },
@@ -404,14 +404,14 @@ export const exercicesAlgorithmique4e: FicheExercicesData = {
         {
           titre: "Le comptage des hirondelles",
           enonce:
-            "Chaque printemps, des bénévoles comptent les couples d'hirondelles d'un village (relevé fictif) : $520$, puis $480$, $495$, $450$ et $410$. Ce programme compte les années de baisse.\na) Que dit le lutin ?\nb) Un élève déplace « mettre avant à réponse » juste après le « demander » de la boucle. Que dit alors le lutin ? Pourquoi ?\nc) Complète le programme pour qu'il dise aussi la perte totale entre la première et la dernière année.",
+            "Chaque printemps, des bénévoles comptent les couples d'hirondelles d'un village (relevé fictif) : $520$, puis $480$, $495$, $450$ et $410$. Ce programme compte les années de baisse.\na) Que dit le lutin ?\nb) Un élève déplace « mettre avant à réponse » juste après le « demander » de la boucle. Que dit alors le lutin ?\nc) Pourquoi le lutin de cet élève dit-il ce nombre ?\nd) Complète le programme pour qu'il dise aussi la perte totale entre la première et la dernière année.",
           reponses: [
             { question: "a)", attendu: "3" },
             { question: "b)", attendu: "0" },
           ],
           figure: programme(["demander 'Année 1 ?'", "mettre avant à réponse", "mettre baisses à 0", "répéter 4 fois", "  demander 'Année suivante ?'", "  si réponse < avant alors", "    ajouter 1 à baisses", "  mettre avant à réponse", "dire baisses"]),
           correction:
-            "a) La variable avant retient le nombre de l'année d'avant. À chaque tour, je compare le nouveau nombre à avant, PUIS je mets avant à jour.\n$480 < 520$ : baisse, baisses vaut $1$. $495 < 480$ : faux. $450 < 495$ : baisse, $2$. $410 < 450$ : baisse, $3$.\nRéponse : le lutin dit $3$.\nb) avant vaudrait déjà la réponse au moment du test : « réponse < avant » compare un nombre à lui-même, et c'est toujours faux. Réponse : le lutin dit $0$.\nc) Je garde le premier nombre dans une variable : « mettre premier à réponse », au début. À la fin, réponse contient le dernier nombre : j'ajoute « dire premier - réponse ».\nRéponse : le lutin dit $3$, puis $520 - 410 = 110$ : $110$ couples perdus en quatre ans.\n⛔ Le piège : l'ORDRE des blocs dans la boucle. La mise à jour de avant doit venir APRÈS le test, sinon le programme a oublié l'année d'avant.",
+            "a) La variable avant retient le nombre de l'année d'avant. À chaque tour, je compare le nouveau nombre à avant, PUIS je mets avant à jour.\n$480 < 520$ : baisse, baisses vaut $1$. $495 < 480$ : faux. $450 < 495$ : baisse, $2$. $410 < 450$ : baisse, $3$.\nRéponse : le lutin dit $3$.\nb) Réponse : le lutin dit $0$.\nc) avant vaudrait déjà la réponse au moment du test : « réponse < avant » compare un nombre à lui-même, et c'est toujours faux. Aucune baisse n'est comptée.\nd) Je garde le premier nombre dans une variable : « mettre premier à réponse », au début. À la fin, réponse contient le dernier nombre : j'ajoute « dire premier - réponse ».\nRéponse : le lutin dit $3$, puis $520 - 410 = 110$ : $110$ couples perdus en quatre ans.\n⛔ Le piège : l'ORDRE des blocs dans la boucle. La mise à jour de avant doit venir APRÈS le test, sinon le programme a oublié l'année d'avant.",
           schema: (
             <div className="space-y-2">
               {trace(["année", "compté", "baisse ?", "baisses"], [[2, 480, "oui", 1], [3, 495, "non", 1], [4, 450, "oui", 2], [5, 410, "oui", 3]])}
@@ -464,15 +464,15 @@ export const exercicesAlgorithmique4e: FicheExercicesData = {
         {
           titre: "L'escalier du lutin",
           enonce:
-            "Le lutin part vers la droite et laisse une trace.\na) Dessine le tracé. Combien mesure-t-il ?\nb) Où arrive le lutin par rapport à son point de départ ?\nc) On veut un escalier de $5$ marches qui arrive au même endroit. Quelle longueur faut-il donner à chaque « avancer » ? Écris le programme.\nd) Combien mesure alors le tracé ? Que remarques-tu ?",
+            "Le lutin part vers la droite et laisse une trace.\na) Dessine le tracé.\nb) Combien mesure le tracé ?\nc) Où arrive le lutin par rapport à son point de départ ?\nd) On veut un escalier de $5$ marches qui arrive au même endroit. Quelle longueur faut-il donner à chaque « avancer » ?\ne) Écris le programme de cet escalier de $5$ marches.\nf) Combien mesure alors le tracé ?\ng) Que remarques-tu en comparant les longueurs des deux tracés ?",
           reponses: [
-            { question: "a)", attendu: "120" },
-            { question: "c)", attendu: "12" },
-            { question: "d)", attendu: "120" },
+            { question: "b)", attendu: "120" },
+            { question: "d)", attendu: "12" },
+            { question: "f)", attendu: "120" },
           ],
           figure: programme(["stylo en position d'écriture", "répéter 3 fois", "  avancer de 20", "  tourner à gauche de 90", "  avancer de 20", "  tourner à droite de 90"]),
           correction:
-            "a) Dans la boucle : $20$ pas vers la droite, un quart de tour à gauche, $20$ pas vers le haut, un quart de tour à droite pour repartir vers la droite. C'est une marche d'escalier, répétée $3$ fois.\nLe tracé mesure $3 \\times (20 + 20) = 120$ pas.\nb) Le lutin a fait $3 \\times 20 = 60$ pas vers la droite, et $60$ vers le haut. Réponse : il arrive $60$ pas plus à droite et $60$ pas plus haut.\nc) $5$ marches doivent monter de $60$ : chaque « avancer » vaut $60 \\div 5 = 12$. Je change « répéter 3 fois » en « répéter 5 fois », et les deux « avancer de 20 » en « avancer de 12 ».\nd) $5 \\times (12 + 12) = 120$. Réponse : le tracé mesure encore $120$ pas.\n⭐ Avec $10$ marches de $6$, on trouve toujours $120$ : l'escalier ressemble de plus en plus à une pente, mais il ne raccourcit jamais.\n⛔ Le piège : tourner deux fois à gauche. Le lutin ferait demi-tour et tracerait un carré de côté $20$ au lieu de monter.",
+            "a) Dans la boucle : $20$ pas vers la droite, un quart de tour à gauche, $20$ pas vers le haut, un quart de tour à droite pour repartir vers la droite. C'est une marche d'escalier, répétée $3$ fois.\nb) Le tracé mesure $3 \\times (20 + 20) = 120$ pas.\nc) Le lutin a fait $3 \\times 20 = 60$ pas vers la droite, et $60$ vers le haut. Réponse : il arrive $60$ pas plus à droite et $60$ pas plus haut.\nd) $5$ marches doivent monter de $60$ : chaque « avancer » vaut $60 \\div 5 = 12$.\ne) Je change « répéter 3 fois » en « répéter 5 fois », et les deux « avancer de 20 » en « avancer de 12 ».\nf) $5 \\times (12 + 12) = 120$. Réponse : le tracé mesure encore $120$ pas.\ng) Les deux tracés ont la même longueur, $120$ pas.\n⭐ Avec $10$ marches de $6$, on trouve toujours $120$ : l'escalier ressemble de plus en plus à une pente, mais il ne raccourcit jamais.\n⛔ Le piège : tourner deux fois à gauche. Le lutin ferait demi-tour et tracerait un carré de côté $20$ au lieu de monter.",
           schema: (
             <div className="space-y-2">
               <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 print:grid-cols-2">

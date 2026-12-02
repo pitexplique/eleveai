@@ -323,14 +323,14 @@ export const exercicesProbaFrequence6e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Julie lance une pièce $20$ fois. Elle note P pour pile et F pour face :\nF P P F P P P F P F P P F P F P P F P P\na) Combien de fois pile est-il sorti ?\nb) Quelle est la fréquence observée de pile ? Écris-la en fraction, puis en nombre décimal.",
+            "Julie lance une pièce $20$ fois. Elle note P pour pile et F pour face :\nF P P F P P P F P F P P F P F P P F P P\na) Combien de fois pile est-il sorti ?\nb) Écris la fréquence observée de pile avec une fraction.\nc) Écris cette fréquence avec un nombre décimal.",
           reponses: [
             { question: "a)", attendu: "13" },
-            { question: "b) frac", attendu: ["13/20"], exact: true },
-            { question: "b) déc", attendu: ["0,65"], exact: true },
+            { question: "b)", attendu: ["13/20"], exact: true },
+            { question: "c)", attendu: ["0,65"], exact: true },
           ],
           correction:
-            "a) Je lis la liste une seule fois. Un trait par lettre, dans la bonne ligne.\nPile : $13$ fois. Face : $7$ fois.\nContrôle : $13 + 7 = 20$ lancers.\nb) Pile est sorti $13$ fois sur $20$ lancers : $\\dfrac{13}{20}$.\n$\\dfrac{13}{20} = \\dfrac{65}{100} = 0{,}65$.\n⛔ Le piège : relire la liste pour chaque lettre. On saute vite une lettre. Le total $20$ contrôle tout.\nRéponse : a) $13$ fois ; b) $\\dfrac{13}{20}$, soit $0{,}65$.",
+            "a) Je lis la liste une seule fois. Un trait par lettre, dans la bonne ligne.\nPile : $13$ fois. Face : $7$ fois.\nContrôle : $13 + 7 = 20$ lancers.\nb) Pile est sorti $13$ fois sur $20$ lancers : $\\dfrac{13}{20}$.\nc) $\\dfrac{13}{20} = \\dfrac{65}{100} = 0{,}65$.\n⛔ Le piège : relire la liste pour chaque lettre. On saute vite une lettre. Le total $20$ contrôle tout.\nRéponse : a) $13$ fois ; b) $\\dfrac{13}{20}$ ; c) $0{,}65$.",
           schema: grille(["face", "traits", "effectif"], [
             ["pile", "||||| ||||| |||", "13"],
             ["face", "||||| ||", "7"],
@@ -340,11 +340,11 @@ export const exercicesProbaFrequence6e: FicheExercicesData = {
         },
         {
           enonce:
-            "Tom lance un dé $60$ fois. Le diagramme montre combien de fois chaque face est sortie.\na) Vérifie qu'il y a bien $60$ lancers.\nb) Combien de fois le $4$ est-il sorti ?\nc) Quelle est la fréquence observée du $4$ ? Écris-la en fraction, puis en nombre décimal.",
+            "Tom lance un dé $60$ fois. Le diagramme montre combien de fois chaque face est sortie.\na) Vérifie qu'il y a bien $60$ lancers.\nb) Combien de fois le $4$ est-il sorti ?\nc) Écris la fréquence observée du $4$ avec une fraction.\nd) Écris cette fréquence avec un nombre décimal.",
           reponses: [
             { question: "b)", attendu: "12" },
-            { question: "c) frac", attendu: ["12/60"], exact: true },
-            { question: "c) déc", attendu: ["0,2"], exact: true },
+            { question: "c)", attendu: ["12/60"], exact: true },
+            { question: "d)", attendu: ["0,2"], exact: true },
           ],
           figure: barres([
             { label: "1", value: 8 },
@@ -355,21 +355,21 @@ export const exercicesProbaFrequence6e: FicheExercicesData = {
             { label: "6", value: 10 },
           ]),
           correction:
-            "a) J'additionne toutes les barres : $8 + 11 + 9 + 12 + 10 + 10 = 60$.\nb) La barre du $4$ porte $12$.\nc) Le $4$ est sorti $12$ fois sur $60$ : $\\dfrac{12}{60}$.\n$12 \\div 60 = 0{,}2$.\n⛔ Le piège : diviser dans le mauvais sens, $60 \\div 12 = 5$. Une fréquence ne dépasse jamais $1$.\nRéponse : b) $12$ fois ; c) $\\dfrac{12}{60}$, soit $0{,}2$.",
+            "a) J'additionne toutes les barres : $8 + 11 + 9 + 12 + 10 + 10 = 60$.\nb) La barre du $4$ porte $12$.\nc) Le $4$ est sorti $12$ fois sur $60$ : $\\dfrac{12}{60}$.\nd) $12 \\div 60 = 0{,}2$.\n⛔ Le piège : diviser dans le mauvais sens, $60 \\div 12 = 5$. Une fréquence ne dépasse jamais $1$.\nRéponse : b) $12$ fois ; c) $\\dfrac{12}{60}$ ; d) $0{,}2$.",
           micros: ["proba_frequence_calculer"],
         },
         {
           enonce:
-            "On lance un bouchon de bouteille $100$ fois. Il tombe $64$ fois à l'endroit. Les autres fois, il tombe à l'envers.\na) Quelle est la fréquence de « à l'endroit » ? Écris-la en fraction, en décimal, puis en pourcentage.\nb) Combien de fois « à l'envers » ? Quelle est sa fréquence ?",
+            "On lance un bouchon de bouteille $100$ fois. Il tombe $64$ fois à l'endroit. Les autres fois, il tombe à l'envers.\na) Écris la fréquence de « à l'endroit » avec une fraction.\nb) Écris cette fréquence avec un nombre décimal.\nc) Écris cette fréquence en pourcentage.\nd) Combien de fois le bouchon tombe-t-il à l'envers ?\ne) Quelle est la fréquence de « à l'envers » ?",
           reponses: [
-            { question: "a) frac", attendu: ["64/100"], exact: true },
-            { question: "a) déc", attendu: ["0,64"], exact: true },
-            { question: "a) %", attendu: "64" },
-            { question: "b) nb", attendu: "36" },
-            { question: "b) fréq", attendu: "0,36" },
+            { question: "a)", attendu: ["64/100"], exact: true },
+            { question: "b)", attendu: ["0,64"], exact: true },
+            { question: "c)", attendu: "64" },
+            { question: "d)", attendu: "36" },
+            { question: "e)", attendu: "0,36" },
           ],
           correction:
-            "a) $64$ fois sur $100$ : $\\dfrac{64}{100} = 0{,}64$, soit $64$ %.\nb) $100 - 64 = 36$ fois à l'envers.\n$\\dfrac{36}{100} = 0{,}36$, soit $36$ %.\n⭐ Contrôle : $64 + 36 = 100$ %.\n⛔ Le piège : oublier l'autre issue. Les deux fréquences font $1$ à elles deux.\nRéponse : a) $0{,}64$, soit $64$ % ; b) $36$ fois, $0{,}36$.",
+            "a) $64$ fois sur $100$ : $\\dfrac{64}{100}$.\nb) $\\dfrac{64}{100} = 0{,}64$.\nc) $64$ sur $100$, c'est $64$ %.\nd) $100 - 64 = 36$ fois à l'envers.\ne) $\\dfrac{36}{100} = 0{,}36$, soit $36$ %.\n⭐ Contrôle : $64 + 36 = 100$ %.\n⛔ Le piège : oublier l'autre issue. Les deux fréquences font $1$ à elles deux.\nRéponse : a) $\\dfrac{64}{100}$ ; b) $0{,}64$ ; c) $64$ % ; d) $36$ fois ; e) $0{,}36$.",
           schema: ecranSeulement(barres([{ label: "endroit", value: 64 }, { label: "envers", value: 36 }])),
           micros: ["proba_frequence_calculer"],
         },
@@ -388,14 +388,14 @@ export const exercicesProbaFrequence6e: FicheExercicesData = {
         },
         {
           enonce:
-            "La probabilité d'obtenir pile est $0{,}5$. Amir lance une pièce $10$ fois : il trouve une fréquence de pile de $0{,}7$. Bella la lance $1\\,000$ fois : elle trouve $0{,}51$.\na) Calcule l'écart entre chaque fréquence et $0{,}5$.\nb) Quelle série est la plus fiable ? Pourquoi ?",
+            "La probabilité d'obtenir pile est $0{,}5$. Amir lance une pièce $10$ fois : il trouve une fréquence de pile de $0{,}7$. Bella la lance $1\\,000$ fois : elle trouve $0{,}51$.\na) Calcule l'écart entre chaque fréquence et $0{,}5$.\nb) Quelle série est la plus fiable ?\nc) Explique pourquoi cette série est la plus fiable.",
           reponses: [
             { question: "a) Amir", attendu: "0,2" },
             { question: "a) Bella", attendu: "0,01" },
             { question: "b)", attendu: ["Bella", "celle de Bella", "la série de Bella"], exact: true },
           ],
           correction:
-            "a) Amir : $0{,}7 - 0{,}5 = 0{,}2$.\nBella : $0{,}51 - 0{,}5 = 0{,}01$.\nb) La série de Bella : $1\\,000$ lancers, contre $10$.\nSur $10$ lancers, le hasard a beaucoup de place. Sur $1\\,000$, beaucoup moins.\nSa fréquence est presque collée à $0{,}5$.\n⛔ Le piège : croire la série courte parce qu'elle « surprend ». Plus on lance, plus la fréquence est fiable.\nRéponse : a) $0{,}2$ et $0{,}01$ ; b) celle de Bella.",
+            "a) Amir : $0{,}7 - 0{,}5 = 0{,}2$.\nBella : $0{,}51 - 0{,}5 = 0{,}01$.\nb) La série de Bella.\nc) Bella a fait $1\\,000$ lancers, contre $10$.\nSur $10$ lancers, le hasard a beaucoup de place. Sur $1\\,000$, beaucoup moins.\nSa fréquence est presque collée à $0{,}5$.\n⛔ Le piège : croire la série courte parce qu'elle « surprend ». Plus on lance, plus la fréquence est fiable.\nRéponse : a) $0{,}2$ et $0{,}01$ ; b) celle de Bella ; c) elle a fait beaucoup plus de lancers.",
           schema: echelle([{ label: "Amir", valeur: 0.7 }, { label: "Bella", valeur: 0.51 }]),
           micros: ["proba_frequence_repeter"],
         },
@@ -451,16 +451,16 @@ export const exercicesProbaFrequence6e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On lance deux pièces en même temps.\na) Écris toutes les issues. Utilise P pour pile et F pour face.\nb) Quelle est la probabilité d'obtenir « deux piles » ?\nc) Une classe lance les deux pièces $40$ fois. Elle obtient « deux piles » $12$ fois. Quelle est la fréquence observée ?\nd) Combien de « deux piles » pouvait-on attendre ? L'écart est-il normal ?",
+            "On lance deux pièces en même temps.\na) Écris toutes les issues. Utilise P pour pile et F pour face.\nb) Quelle est la probabilité d'obtenir « deux piles » ?\nc) Une classe lance les deux pièces $40$ fois. Elle obtient « deux piles » $12$ fois. Quelle est la fréquence observée ?\nd) Combien de « deux piles » pouvait-on attendre ?\ne) L'écart entre $12$ et ce nombre attendu est-il normal ?",
           reponses: [
             { question: "a)", attendu: "PP ; PF ; FP ; FF" },
             { question: "b)", attendu: "1/4" },
             { question: "c)", attendu: "0,3" },
-            { question: "d) nb", attendu: "10" },
-            { question: "d) norm.", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: "10" },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Pièce $1$, puis pièce $2$ : PP, PF, FP, FF. Il y a $4$ issues.\nb) Une seule issue donne « deux piles » : PP. Probabilité : $\\dfrac{1}{4}$, soit $0{,}25$.\nc) $12$ fois sur $40$ : $\\dfrac{12}{40} = \\dfrac{3}{10} = 0{,}3$.\nd) Un quart des lancers : $40 \\div 4 = 10$. On a eu $12$ : $2$ de plus. C'est normal.\n⛔ Le piège au a) : oublier FP. « Pile puis face » et « face puis pile » sont deux issues différentes. Sinon, on trouve $\\dfrac{1}{3}$ au lieu de $\\dfrac{1}{4}$.\nRéponse : b) $\\dfrac{1}{4}$ ; c) $0{,}3$ ; d) environ $10$, l'écart est normal.",
+            "a) Pièce $1$, puis pièce $2$ : PP, PF, FP, FF. Il y a $4$ issues.\nb) Une seule issue donne « deux piles » : PP. Probabilité : $\\dfrac{1}{4}$, soit $0{,}25$.\nc) $12$ fois sur $40$ : $\\dfrac{12}{40} = \\dfrac{3}{10} = 0{,}3$.\nd) Un quart des lancers : $40 \\div 4 = 10$.\ne) On a eu $12$ : $2$ de plus. C'est normal.\n⛔ Le piège au a) : oublier FP. « Pile puis face » et « face puis pile » sont deux issues différentes. Sinon, on trouve $\\dfrac{1}{3}$ au lieu de $\\dfrac{1}{4}$.\nRéponse : b) $\\dfrac{1}{4}$ ; c) $0{,}3$ ; d) environ $10$ ; e) oui, l'écart est normal.",
           schema: grille(["pièce 1", "pièce 2", "deux piles ?"], [
             ["P", "P", "oui"],
             ["P", "F", "non"],
@@ -584,7 +584,7 @@ export const exercicesProbaFrequence6e: FicheExercicesData = {
         {
           titre: "La punaise",
           enonce:
-            "Une punaise tombe soit pointe en l'air, soit pointe en bas. Quatre groupes la lancent $25$ fois chacun. Le diagramme donne les « pointe en l'air » de chaque groupe.\na) Calcule la fréquence de chaque groupe.\nb) Réunis les quatre groupes. Quelle fréquence obtiens-tu ?\nc) Peut-on trouver la probabilité en comptant les issues, comme pour une pièce ? Pourquoi ?\nd) Quelle valeur proposer pour la probabilité de « pointe en l'air » ?",
+            "Une punaise tombe soit pointe en l'air, soit pointe en bas. Quatre groupes la lancent $25$ fois chacun. Le diagramme donne les « pointe en l'air » de chaque groupe.\na) Calcule la fréquence de chaque groupe.\nb) Réunis les quatre groupes. Quelle fréquence obtiens-tu ?\nc) Peut-on trouver la probabilité en comptant les issues, comme pour une pièce ?\nd) Justifie ta réponse au c).\ne) Quelle valeur proposer pour la probabilité de « pointe en l'air » ?",
           reponses: [
             { question: "a) G1", attendu: "0,64" },
             { question: "a) G2", attendu: "0,56" },
@@ -592,17 +592,17 @@ export const exercicesProbaFrequence6e: FicheExercicesData = {
             { question: "a) G4", attendu: "0,52" },
             { question: "b)", attendu: "0,6" },
             { question: "c)", attendu: ["non", "faux"] },
-            { question: "d)", attendu: "0,6" },
+            { question: "e)", attendu: "0,6" },
           ],
           figure: barres([{ label: "G1", value: 16 }, { label: "G2", value: 14 }, { label: "G3", value: 17 }, { label: "G4", value: 13 }]),
           correction:
-            "a) Sur $25$ lancers, je multiplie par $4$ pour avoir des centièmes.\nG1 : $\\dfrac{16}{25} = \\dfrac{64}{100} = 0{,}64$. G2 : $\\dfrac{14}{25} = 0{,}56$.\nG3 : $\\dfrac{17}{25} = 0{,}68$. G4 : $\\dfrac{13}{25} = 0{,}52$.\nb) Ensemble : $16 + 14 + 17 + 13 = 60$, sur $4 \\times 25 = 100$ lancers. Fréquence : $0{,}6$.\nc) Non. Les deux issues n'ont pas la même chance : la punaise n'est pas symétrique.\nSeule l'expérience peut nous renseigner.\nd) Environ $0{,}6$ : c'est la fréquence sur le plus grand nombre de lancers.\n⛔ Le piège : dire « deux issues, donc une chance sur deux ». Ce n'est vrai que si les issues ont la même chance.\nRéponse : b) $0{,}6$ ; c) non ; d) environ $0{,}6$.",
+            "a) Sur $25$ lancers, je multiplie par $4$ pour avoir des centièmes.\nG1 : $\\dfrac{16}{25} = \\dfrac{64}{100} = 0{,}64$. G2 : $\\dfrac{14}{25} = 0{,}56$.\nG3 : $\\dfrac{17}{25} = 0{,}68$. G4 : $\\dfrac{13}{25} = 0{,}52$.\nb) Ensemble : $16 + 14 + 17 + 13 = 60$, sur $4 \\times 25 = 100$ lancers. Fréquence : $0{,}6$.\nc) Non.\nd) Les deux issues n'ont pas la même chance : la punaise n'est pas symétrique.\nSeule l'expérience peut nous renseigner.\ne) Environ $0{,}6$ : c'est la fréquence sur le plus grand nombre de lancers.\n⛔ Le piège : dire « deux issues, donc une chance sur deux ». Ce n'est vrai que si les issues ont la même chance.\nRéponse : b) $0{,}6$ ; c) non ; d) les issues n'ont pas la même chance ; e) environ $0{,}6$.",
           micros: ["proba_frequence_calculer", "proba_frequence_repeter"],
         },
         {
           titre: "Le dé de Zoé est-il truqué ?",
           enonce:
-            "Zoé se méfie de son dé. Elle fait deux séries de lancers et compte les $6$.\na) Calcule la fréquence du $6$ dans chaque série.\nb) Combien de $6$ pouvait-on attendre dans chaque série ?\nc) Quelle série doit inquiéter Zoé ? Explique.",
+            "Zoé se méfie de son dé. Elle fait deux séries de lancers et compte les $6$.\na) Calcule la fréquence du $6$ dans chaque série.\nb) Combien de $6$ pouvait-on attendre dans chaque série ?\nc) Quelle série doit inquiéter Zoé ?\nd) Explique pourquoi cette série doit l'inquiéter.",
           reponses: [
             { question: "a) s. 1", attendu: "2/6" },
             { question: "a) s. 2", attendu: "0,3" },
@@ -615,13 +615,13 @@ export const exercicesProbaFrequence6e: FicheExercicesData = {
             ["série 2", "600", "180"],
           ]),
           correction:
-            "a) Série 1 : $2$ six sur $6$ lancers, soit $\\dfrac{2}{6}$ : $1$ chance sur $3$.\nSérie 2 : $\\dfrac{180}{600} = \\dfrac{30}{100} = 0{,}3$.\nb) Le $6$ a $1$ chance sur $6$. Série 1 : $6 \\div 6 = 1$ six attendu. Série 2 : $600 \\div 6 = 100$ six attendus.\nc) Série 1 : $2$ au lieu de $1$. Sur $6$ lancers, le hasard fait ça très souvent.\nSérie 2 : $180$ au lieu de $100$, soit $80$ de trop. Sur $600$ lancers, le hasard ne suffit plus.\nC'est la série 2 qui doit inquiéter Zoé : le dé est peut-être truqué.\n⛔ Le piège : juger un écart sans regarder le nombre de lancers.\nRéponse : c) la série 2.",
+            "a) Série 1 : $2$ six sur $6$ lancers, soit $\\dfrac{2}{6}$ : $1$ chance sur $3$.\nSérie 2 : $\\dfrac{180}{600} = \\dfrac{30}{100} = 0{,}3$.\nb) Le $6$ a $1$ chance sur $6$. Série 1 : $6 \\div 6 = 1$ six attendu. Série 2 : $600 \\div 6 = 100$ six attendus.\nc) C'est la série 2 qui doit inquiéter Zoé.\nd) Série 1 : $2$ au lieu de $1$. Sur $6$ lancers, le hasard fait ça très souvent.\nSérie 2 : $180$ au lieu de $100$, soit $80$ de trop. Sur $600$ lancers, le hasard ne suffit plus : le dé est peut-être truqué.\n⛔ Le piège : juger un écart sans regarder le nombre de lancers.\nRéponse : c) la série 2 ; d) $80$ six de trop sur $600$ lancers, ce n'est plus le hasard.",
           micros: ["proba_frequence_comparer", "proba_frequence_repeter"],
         },
         {
           titre: "Toute la classe lance deux pièces",
           enonce:
-            "Chacun des $25$ élèves d'une classe lance deux pièces $20$ fois. La classe réunit ses résultats.\na) Combien de lancers en tout ?\nb) La classe obtient « deux piles » $131$ fois. Quelle est la fréquence observée ?\nc) La probabilité de « deux piles » est $\\dfrac{1}{4}$. Combien pouvait-on attendre ?\nd) Léo, seul, a obtenu $8$ « deux piles » sur $20$. Quelle est sa fréquence ?\ne) Quelle fréquence est la plus proche de $0{,}25$ ? Pourquoi ?",
+            "Chacun des $25$ élèves d'une classe lance deux pièces $20$ fois. La classe réunit ses résultats.\na) Combien de lancers en tout ?\nb) La classe obtient « deux piles » $131$ fois. Quelle est la fréquence observée ?\nc) La probabilité de « deux piles » est $\\dfrac{1}{4}$. Combien pouvait-on attendre ?\nd) Léo, seul, a obtenu $8$ « deux piles » sur $20$. Quelle est sa fréquence ?\ne) Quelle fréquence est la plus proche de $0{,}25$ ?\nf) Explique pourquoi cette fréquence est la plus proche.",
           reponses: [
             { question: "a)", attendu: "500" },
             { question: "b)", attendu: "0,262" },
@@ -630,22 +630,22 @@ export const exercicesProbaFrequence6e: FicheExercicesData = {
             { question: "e)", attendu: ["celle de la classe", "la classe", "classe"], exact: true },
           ],
           correction:
-            "a) $25 \\times 20 = 500$ lancers.\nb) $\\dfrac{131}{500} = \\dfrac{262}{1\\,000} = 0{,}262$.\nc) Un quart de $500$ : $500 \\div 4 = 125$. On a eu $131$ : $6$ de plus seulement.\nd) $\\dfrac{8}{20} = \\dfrac{4}{10} = 0{,}4$.\ne) Celle de la classe : $0{,}262$ est tout près de $0{,}25$. Celle de Léo, $0{,}4$, en est loin.\nLa classe a fait $500$ lancers, Léo seulement $20$.\n⛔ Le piège : croire que Léo s'est trompé. Sur $20$ lancers, un tel écart arrive. C'est pour cela qu'on réunit les résultats.\nRéponse : a) $500$ ; b) $0{,}262$ ; c) $125$ ; d) $0{,}4$ ; e) celle de la classe.",
+            "a) $25 \\times 20 = 500$ lancers.\nb) $\\dfrac{131}{500} = \\dfrac{262}{1\\,000} = 0{,}262$.\nc) Un quart de $500$ : $500 \\div 4 = 125$. On a eu $131$ : $6$ de plus seulement.\nd) $\\dfrac{8}{20} = \\dfrac{4}{10} = 0{,}4$.\ne) Celle de la classe : $0{,}262$ est tout près de $0{,}25$. Celle de Léo, $0{,}4$, en est loin.\nf) La classe a fait $500$ lancers, Léo seulement $20$.\n⛔ Le piège : croire que Léo s'est trompé. Sur $20$ lancers, un tel écart arrive. C'est pour cela qu'on réunit les résultats.\nRéponse : a) $500$ ; b) $0{,}262$ ; c) $125$ ; d) $0{,}4$ ; e) celle de la classe ; f) la classe a fait beaucoup plus de lancers.",
           schema: echelle([{ label: "classe", valeur: 0.262 }, { label: "Léo", valeur: 0.4 }]),
           micros: ["proba_frequence_calculer", "proba_frequence_comparer", "proba_frequence_repeter"],
         },
         {
           titre: "La roue du stand",
           enonce:
-            "Une roue a $8$ secteurs égaux. $2$ secteurs sont gagnants.\na) Quelle est la probabilité de gagner ?\nb) Après $80$ tours, on a gagné $26$ fois. Combien de gains pouvait-on attendre ? Quelle est la fréquence observée ?\nc) Après $800$ tours, on a gagné $204$ fois. Quelle est la fréquence observée ?\nd) Que remarques-tu ?",
+            "Une roue a $8$ secteurs égaux. $2$ secteurs sont gagnants.\na) Quelle est la probabilité de gagner ?\nb) On fait $80$ tours. Combien de gains pouvait-on attendre ?\nc) Après ces $80$ tours, on a gagné $26$ fois. Quelle est la fréquence observée ?\nd) Après $800$ tours, on a gagné $204$ fois. Quelle est la fréquence observée ?\ne) Que remarques-tu ?",
           reponses: [
             { question: "a)", attendu: "0,25" },
-            { question: "b) att.", attendu: "20" },
-            { question: "b) fréq", attendu: "0,325" },
-            { question: "c)", attendu: "0,255" },
+            { question: "b)", attendu: "20" },
+            { question: "c)", attendu: "0,325" },
+            { question: "d)", attendu: "0,255" },
           ],
           correction:
-            "a) $2$ secteurs sur $8$ : $\\dfrac{2}{8} = \\dfrac{1}{4}$, soit $0{,}25$.\nb) Un quart de $80$ : $80 \\div 4 = 20$ gains attendus.\nFréquence : $26 \\div 80 = 0{,}325$.\nc) $204 \\div 800 = 0{,}255$.\nd) Écart après $80$ tours : $0{,}325 - 0{,}25 = 0{,}075$.\nÉcart après $800$ tours : $0{,}255 - 0{,}25 = 0{,}005$.\nAvec plus de tours, la fréquence se rapproche de la probabilité.\n⛔ Le piège : croire que l'écart finira à $0$. Il devient tout petit, mais le hasard reste là.\nRéponse : a) $0{,}25$ ; b) $20$, et $0{,}325$ ; c) $0{,}255$ ; d) l'écart se réduit.",
+            "a) $2$ secteurs sur $8$ : $\\dfrac{2}{8} = \\dfrac{1}{4}$, soit $0{,}25$.\nb) Un quart de $80$ : $80 \\div 4 = 20$ gains attendus.\nc) Fréquence : $26 \\div 80 = 0{,}325$.\nd) $204 \\div 800 = 0{,}255$.\ne) Écart après $80$ tours : $0{,}325 - 0{,}25 = 0{,}075$.\nÉcart après $800$ tours : $0{,}255 - 0{,}25 = 0{,}005$.\nAvec plus de tours, la fréquence se rapproche de la probabilité.\n⛔ Le piège : croire que l'écart finira à $0$. Il devient tout petit, mais le hasard reste là.\nRéponse : a) $0{,}25$ ; b) $20$ ; c) $0{,}325$ ; d) $0{,}255$ ; e) l'écart se réduit.",
           schema: roue([{ label: "G", poids: 1, couleur: VERT }, { label: "", poids: 1, couleur: GRIS }, { label: "", poids: 1, couleur: GRIS }, { label: "", poids: 1, couleur: GRIS }, { label: "G", poids: 1, couleur: VERT }, { label: "", poids: 1, couleur: GRIS }, { label: "", poids: 1, couleur: GRIS }, { label: "", poids: 1, couleur: GRIS }]),
           micros: ["proba_frequence_comparer", "proba_frequence_repeter", "proba_frequence_calculer"],
         },

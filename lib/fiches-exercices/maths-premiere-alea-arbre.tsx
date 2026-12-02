@@ -211,12 +211,12 @@ export const exercicesAleaArbrePremiere: FicheExercicesData = {
         {
           titre: "Le signal binaire",
           enonce:
-            "Un émetteur envoie des bits dans un câble : $60$ % de « $1$ », $40$ % de « $0$ ». À cause du bruit électrique, un « $1$ » est bien reçu comme « $1$ » avec la probabilité $0{,}95$, et un « $0$ » est bien reçu comme « $0$ » avec la probabilité $0{,}9$.\na) Construire l'arbre : bit émis, puis bit reçu.\nb) Quelles branches représentent une ERREUR de transmission ? Quelles probabilités portent-elles ?\nc) Écrire par une phrase la probabilité portée par la branche « Émis 0 » vers « Reçu 1 ».",
+            "Un émetteur envoie des bits dans un câble : $60$ % de « $1$ », $40$ % de « $0$ ». À cause du bruit électrique, un « $1$ » est bien reçu comme « $1$ » avec la probabilité $0{,}95$, et un « $0$ » est bien reçu comme « $0$ » avec la probabilité $0{,}9$.\na) Construire l'arbre : bit émis, puis bit reçu.\nb) Quelles branches représentent une ERREUR de transmission ?\nc) Quelles probabilités portent ces branches d'erreur ?\nd) Écrire par une phrase la probabilité portée par la branche « Émis 0 » vers « Reçu 1 ».",
           reponses: [
-            { question: "b) probabilités des erreurs", attendu: "0,05 ; 0,1" },
+            { question: "c)", attendu: "0,05 ; 0,1" },
           ],
           correction:
-            "a) Premier niveau : « Émis 1 » avec $0{,}6$, « Émis 0 » avec $0{,}4$.\nDerrière « Émis 1 » : « Reçu 1 » avec $0{,}95$, « Reçu 0 » avec $1 - 0{,}95 = 0{,}05$.\nDerrière « Émis 0 » : « Reçu 0 » avec $0{,}9$, « Reçu 1 » avec $0{,}1$.\nb) Une erreur, c'est recevoir l'autre bit : « Émis 1 » vers « Reçu 0 » ($0{,}05$), et « Émis 0 » vers « Reçu 1 » ($0{,}1$).\nc) « Quand l'émetteur envoie un $0$, il est reçu comme un $1$ une fois sur dix. »\n⭐ Les ingénieurs ajoutent des bits de contrôle pour repérer ces erreurs : c'est ce qui rend nos échanges numériques fiables.",
+            "a) Premier niveau : « Émis 1 » avec $0{,}6$, « Émis 0 » avec $0{,}4$.\nDerrière « Émis 1 » : « Reçu 1 » avec $0{,}95$, « Reçu 0 » avec $1 - 0{,}95 = 0{,}05$.\nDerrière « Émis 0 » : « Reçu 0 » avec $0{,}9$, « Reçu 1 » avec $0{,}1$.\nb) Une erreur, c'est recevoir l'autre bit : « Émis 1 » vers « Reçu 0 », et « Émis 0 » vers « Reçu 1 ».\nc) Ces deux branches portent $0{,}05$ et $0{,}1$.\nd) « Quand l'émetteur envoie un $0$, il est reçu comme un $1$ une fois sur dix. »\n⭐ Les ingénieurs ajoutent des bits de contrôle pour repérer ces erreurs : c'est ce qui rend nos échanges numériques fiables.",
           schema: arbre([
             { label: "Émis 1", proba: "0,6", enfants: [{ label: "Reçu 1", proba: "0,95" }, { label: "Reçu 0", proba: "0,05" }] },
             { label: "Émis 0", proba: "0,4", enfants: [{ label: "Reçu 1", proba: "0,1" }, { label: "Reçu 0", proba: "0,9" }] },
@@ -409,14 +409,14 @@ export const exercicesAleaArbrePremiere: FicheExercicesData = {
         {
           titre: "Les déchets du littoral",
           enonce:
-            "Lors d'un ramassage sur une plage (modèle), on classe chaque déchet : plastique ($60$ %), verre ($10$ %) ou autre. Puis on regarde s'il est recyclable ($R$) : c'est le cas de la moitié des plastiques, de $90$ % du verre et de $20$ % des autres déchets.\na) Construire l'arbre pondéré.\nb) Écrire par une phrase la probabilité portée par la branche « Plastique » vers « non R ».\nc) Quelle famille de déchets est la mieux recyclable ? La plus présente ?",
+            "Lors d'un ramassage sur une plage (modèle), on classe chaque déchet : plastique ($60$ %), verre ($10$ %) ou autre. Puis on regarde s'il est recyclable ($R$) : c'est le cas de la moitié des plastiques, de $90$ % du verre et de $20$ % des autres déchets.\na) Construire l'arbre pondéré.\nb) Écrire par une phrase la probabilité portée par la branche « Plastique » vers « non R ».\nc) Quelle famille de déchets est la mieux recyclable ?\nd) Quelle famille de déchets est la plus présente ?",
           reponses: [
             { question: "b)", attendu: "0,5" },
-            { question: "c) mieux recyclable", attendu: ["verre", "le verre"] },
-            { question: "c) plus présente", attendu: ["plastique", "le plastique"] },
+            { question: "c)", attendu: ["verre", "le verre"] },
+            { question: "d)", attendu: ["plastique", "le plastique"] },
           ],
           correction:
-            "a) Premier niveau : « Plastique » $0{,}6$, « Verre » $0{,}1$, « Autre » $1 - 0{,}6 - 0{,}1 = 0{,}3$.\nDerrière chacun, $R$ et $\\overline{R}$ : $0{,}5$ et $0{,}5$ ; $0{,}9$ et $0{,}1$ ; $0{,}2$ et $0{,}8$.\nb) $P_{\\text{Plastique}}(\\overline{R}) = 0{,}5$ : « parmi les déchets en plastique, la moitié ne sont pas recyclables ».\nc) Le mieux recyclable : le verre, avec $0{,}9$ sur sa branche $R$. Le plus présent : le plastique, avec $0{,}6$ au premier niveau.\n⭐ Les deux questions se lisent à deux niveaux différents de l'arbre : le premier dit « combien », le second dit « comment ».",
+            "a) Premier niveau : « Plastique » $0{,}6$, « Verre » $0{,}1$, « Autre » $1 - 0{,}6 - 0{,}1 = 0{,}3$.\nDerrière chacun, $R$ et $\\overline{R}$ : $0{,}5$ et $0{,}5$ ; $0{,}9$ et $0{,}1$ ; $0{,}2$ et $0{,}8$.\nb) $P_{\\text{Plastique}}(\\overline{R}) = 0{,}5$ : « parmi les déchets en plastique, la moitié ne sont pas recyclables ».\nc) Le mieux recyclable : le verre, avec $0{,}9$ sur sa branche $R$.\nd) Le plus présent : le plastique, avec $0{,}6$ au premier niveau.\n⭐ Les deux questions se lisent à deux niveaux différents de l'arbre : le premier dit « combien », le second dit « comment ».",
           schema: arbre([
             { label: "Plastique", proba: "0,6", enfants: [{ label: "R", proba: "0,5" }, { label: "non R", proba: "0,5" }] },
             { label: "Verre", proba: "0,1", enfants: [{ label: "R", proba: "0,9" }, { label: "non R", proba: "0,1" }] },

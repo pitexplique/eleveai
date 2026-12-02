@@ -264,12 +264,14 @@ export const exercicesEquations4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Voici cinq écritures.\n① $4x - 1 = 11$ ② $6 + 5 = 11$ ③ $7x + 2$ ④ $15 = 2y + 3$ ⑤ $5x - 8 = 2x$\na) Lesquelles sont des équations ?\nb) Dans ④, quelle est l'inconnue ? Quel est le premier membre, et le second membre ?\nc) Le nombre $3$ est-il solution de ① ?",
+            "Voici cinq écritures.\n① $4x - 1 = 11$ ② $6 + 5 = 11$ ③ $7x + 2$ ④ $15 = 2y + 3$ ⑤ $5x - 8 = 2x$\na) Lesquelles sont des équations ?\nb) Dans ④, quelle est l'inconnue ?\nc) Dans ④, quel est le premier membre ?\nd) Dans ④, quel est le second membre ?\ne) Le nombre $3$ est-il solution de ① ?",
           reponses: [
-            { question: "c)", attendu: "oui" },
+            { question: "c)", attendu: "15" },
+            { question: "d)", attendu: "2y + 3" },
+            { question: "e)", attendu: "oui" },
           ],
           correction:
-            "Une équation a DEUX choses à la fois : un signe $=$ et une lettre inconnue.\na) ①, ④ et ⑤ ont les deux : ce sont des équations. ② a un signe $=$ mais aucune lettre : c'est un calcul, tout y est connu. ③ a une lettre mais pas de signe $=$ : c'est une expression.\nb) Dans $15 = 2y + 3$, l'inconnue est $y$ : une équation n'utilise pas toujours $x$. Le premier membre est à gauche du signe $=$, c'est $15$ ; le second membre est à droite, c'est $2y + 3$.\nc) Je remplace $x$ par $3$ dans ① : $4 \\times 3 - 1 = 12 - 1 = 11$. J'obtiens bien $11$ : $3$ est solution.\n⛔ Le piège : croire que l'inconnue est toujours $x$, et toujours à gauche. Dans ④, elle s'appelle $y$ et elle est à droite.\nRéponse : ①, ④ et ⑤ sont des équations ; l'inconnue de ④ est $y$ ; $3$ est solution de ①.",
+            "Une équation a DEUX choses à la fois : un signe $=$ et une lettre inconnue.\na) ①, ④ et ⑤ ont les deux : ce sont des équations. ② a un signe $=$ mais aucune lettre : c'est un calcul, tout y est connu. ③ a une lettre mais pas de signe $=$ : c'est une expression.\nb) Dans $15 = 2y + 3$, l'inconnue est $y$ : une équation n'utilise pas toujours $x$.\nc) Le premier membre est à gauche du signe $=$, c'est $15$.\nd) Le second membre est à droite, c'est $2y + 3$.\ne) Je remplace $x$ par $3$ dans ① : $4 \\times 3 - 1 = 12 - 1 = 11$. J'obtiens bien $11$ : $3$ est solution.\n⛔ Le piège : croire que l'inconnue est toujours $x$, et toujours à gauche. Dans ④, elle s'appelle $y$ et elle est à droite.\nRéponse : a) ①, ④ et ⑤ sont des équations ; b) l'inconnue de ④ est $y$ ; c) son premier membre est $15$ ; d) son second membre est $2y + 3$ ; e) $3$ est solution de ①.",
           schema: tableauProba(
             ["écriture", "signe = ?", "lettre ?", "c'est"],
             [
@@ -485,13 +487,13 @@ export const exercicesEquations4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Maël affirme que $2{,}5$ est solution de $6x - 4 = 2x + 6$.\na) Vérifier son affirmation.\nb) Résoudre l'équation. Y a-t-il une autre solution ?\nc) Calculer les deux membres pour $x = 1$, $x = 2$ et $x = 3$. Que remarque-t-on ?",
+            "Maël affirme que $2{,}5$ est solution de $6x - 4 = 2x + 6$.\na) Vérifier son affirmation.\nb) Résoudre l'équation.\nc) Y a-t-il une autre solution ?\nd) Calculer les deux membres pour $x = 1$, $x = 2$ et $x = 3$.\ne) Que remarque-t-on ?",
           reponses: [
             { question: "a)", attendu: "oui" },
             { question: "b)", attendu: "2,5" },
           ],
           correction:
-            "a) Je remplace $x$ par $2{,}5$ dans chaque membre. À gauche : $6 \\times 2{,}5 - 4 = 15 - 4 = 11$. À droite : $2 \\times 2{,}5 + 6 = 5 + 6 = 11$. Égaux : Maël a raison, $2{,}5$ est solution.\nb) Je retire $2x$ des deux côtés : $4x - 4 = 6$. J'ajoute $4$ : $4x = 10$. Je divise par $4$ : $x = 2{,}5$. La résolution ne mène qu'à UNE valeur : il n'y a pas d'autre solution.\nc) Pour $x = 1$ : $2$ et $8$. Pour $x = 2$ : $8$ et $10$. Pour $x = 3$ : $14$ et $12$.\n⭐ Le tableau le montre : quand $x$ augmente de $1$, le membre de gauche gagne $6$, celui de droite seulement $2$. La gauche, d'abord plus petite, rattrape la droite puis la dépasse : elles ne sont égales qu'une fois, en $2{,}5$.\n⛔ Le piège : conclure d'un seul essai réussi. L'essai VÉRIFIE que $2{,}5$ marche ; c'est la résolution qui PROUVE qu'il est le seul.\nRéponse : $2{,}5$ est solution, et c'est la seule.",
+            "a) Je remplace $x$ par $2{,}5$ dans chaque membre. À gauche : $6 \\times 2{,}5 - 4 = 15 - 4 = 11$. À droite : $2 \\times 2{,}5 + 6 = 5 + 6 = 11$. Égaux : Maël a raison, $2{,}5$ est solution.\nb) Je retire $2x$ des deux côtés : $4x - 4 = 6$. J'ajoute $4$ : $4x = 10$. Je divise par $4$ : $x = 2{,}5$.\nc) La résolution ne mène qu'à UNE valeur : il n'y a pas d'autre solution.\nd) Pour $x = 1$ : $2$ et $8$. Pour $x = 2$ : $8$ et $10$. Pour $x = 3$ : $14$ et $12$.\ne) Le tableau le montre : quand $x$ augmente de $1$, le membre de gauche gagne $6$, celui de droite seulement $2$. La gauche, d'abord plus petite, rattrape la droite puis la dépasse : elles ne sont égales qu'une fois, en $2{,}5$.\n⛔ Le piège : conclure d'un seul essai réussi. L'essai VÉRIFIE que $2{,}5$ marche ; c'est la résolution qui PROUVE qu'il est le seul.\nRéponse : $2{,}5$ est solution, et c'est la seule.",
           schema: tableauProba(
             ["x", "1", "2", "2,5", "3"],
             [
@@ -519,26 +521,26 @@ export const exercicesEquations4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un triangle isocèle $ABC$ a pour base $[AB]$. Ses deux côtés égaux mesurent chacun $3$ cm de plus que la base. Son périmètre est de $36$ cm.\na) On note $x$ la longueur de la base, en cm. Exprimer $AC$ et $BC$ en fonction de $x$.\nb) Écrire une équation traduisant le périmètre, puis la résoudre.\nc) Donner les longueurs des trois côtés.",
+            "Un triangle isocèle $ABC$ a pour base $[AB]$. Ses deux côtés égaux mesurent chacun $3$ cm de plus que la base. Son périmètre est de $36$ cm.\na) On note $x$ la longueur de la base, en cm. Exprimer $AC$ et $BC$ en fonction de $x$.\nb) Écrire une équation traduisant le périmètre.\nc) Résoudre cette équation.\nd) Donner les longueurs des trois côtés.",
           reponses: [
             { question: "a)", attendu: "x + 3" },
-            { question: "b)", attendu: "10" },
-            { question: "c)", attendu: "10 ; 13 ; 13" },
+            { question: "c)", attendu: "10" },
+            { question: "d)", attendu: "10 ; 13 ; 13" },
           ],
           correction:
-            "a) Chaque côté égal mesure $3$ cm de plus que la base : $AC = BC = x + 3$.\nb) Le périmètre est la somme des TROIS côtés : $x + (x + 3) + (x + 3) = 36$. Je réduis : $3x + 6 = 36$. Je retire $6$ : $3x = 30$. Donc $x = 10$.\nc) La base mesure $10$ cm, et chaque côté égal $10 + 3 = 13$ cm.\n⭐ Je vérifie dans l'énoncé : $10 + 13 + 13 = 36$ cm. ✓ Le dessin est à l'échelle : les deux côtés de $13$ cm se rejoignent bien au-dessus du milieu de la base.\n⛔ Le piège : n'écrire qu'un seul côté égal, $x + (x + 3) = 36$. Un triangle isocèle a DEUX côtés égaux : il y a trois côtés à additionner.\nRéponse : la base mesure $10$ cm, les deux autres côtés $13$ cm chacun.",
+            "a) Chaque côté égal mesure $3$ cm de plus que la base : $AC = BC = x + 3$.\nb) Le périmètre est la somme des TROIS côtés : $x + (x + 3) + (x + 3) = 36$.\nc) Je réduis : $3x + 6 = 36$. Je retire $6$ : $3x = 30$. Donc $x = 10$.\nd) La base mesure $10$ cm, et chaque côté égal $10 + 3 = 13$ cm.\n⭐ Je vérifie dans l'énoncé : $10 + 13 + 13 = 36$ cm. ✓ Le dessin est à l'échelle : les deux côtés de $13$ cm se rejoignent bien au-dessus du milieu de la base.\n⛔ Le piège : n'écrire qu'un seul côté égal, $x + (x + 3) = 36$. Un triangle isocèle a DEUX côtés égaux : il y a trois côtés à additionner.\nRéponse : la base mesure $10$ cm, les deux autres côtés $13$ cm chacun.",
           schema: triangle({ A: [0, 0], B: [10, 0], C: [5, 12] }, { cotes: { AB: "base x = 10 cm", BC: "x + 3 = 13 cm", CA: "x + 3 = 13 cm" } }),
           micros: ["equation_traduire", "equation_resoudre_reduction", "equation_probleme"],
         },
         {
           enonce:
-            "Au basket, un panier réussi vaut $2$ ou $3$ points (on laisse de côté les lancers francs). Une joueuse marque $28$ points. Elle a réussi $4$ paniers à $2$ points de plus que de paniers à $3$ points.\na) On note $x$ le nombre de paniers à $3$ points. Exprimer le nombre de paniers à $2$ points.\nb) Expliquer pourquoi $3x + 2(x + 4) = 28$.\nc) Résoudre cette équation, puis donner le détail de ses points.",
+            "Au basket, un panier réussi vaut $2$ ou $3$ points (on laisse de côté les lancers francs). Une joueuse marque $28$ points. Elle a réussi $4$ paniers à $2$ points de plus que de paniers à $3$ points.\na) On note $x$ le nombre de paniers à $3$ points. Exprimer le nombre de paniers à $2$ points.\nb) Expliquer pourquoi $3x + 2(x + 4) = 28$.\nc) Résoudre cette équation.\nd) Donner le détail de ses points.",
           reponses: [
             { question: "a)", attendu: "x + 4" },
             { question: "c)", attendu: "4" },
           ],
           correction:
-            "a) Elle a réussi $4$ paniers à $2$ points de plus : $x + 4$ paniers à $2$ points.\nb) Les paniers à $3$ points rapportent $3 \\times x = 3x$ points ; les paniers à $2$ points, $2 \\times (x + 4) = 2(x + 4)$ points. En tout, $28$ points : $3x + 2(x + 4) = 28$.\nc) Je développe : $3x + 2x + 8 = 28$. Je réduis : $5x + 8 = 28$. Je retire $8$ : $5x = 20$. Donc $x = 4$.\nElle a réussi $4$ paniers à $3$ points ($12$ points) et $4 + 4 = 8$ paniers à $2$ points ($16$ points).\n⭐ Je vérifie dans l'énoncé : $12 + 16 = 28$ points ✓, et $8$ paniers, c'est bien $4$ de plus que $4$. ✓\n⛔ Le piège : développer $2(x + 4)$ en $2x + 4$. On trouve $5x = 24$, soit $4{,}8$ paniers : un nombre de paniers à virgule, c'est le signal d'une erreur.\nRéponse : $4$ paniers à $3$ points et $8$ paniers à $2$ points.",
+            "a) Elle a réussi $4$ paniers à $2$ points de plus : $x + 4$ paniers à $2$ points.\nb) Les paniers à $3$ points rapportent $3 \\times x = 3x$ points ; les paniers à $2$ points, $2 \\times (x + 4) = 2(x + 4)$ points. En tout, $28$ points : $3x + 2(x + 4) = 28$.\nc) Je développe : $3x + 2x + 8 = 28$. Je réduis : $5x + 8 = 28$. Je retire $8$ : $5x = 20$. Donc $x = 4$.\nd) Elle a réussi $4$ paniers à $3$ points ($12$ points) et $4 + 4 = 8$ paniers à $2$ points ($16$ points).\n⭐ Je vérifie dans l'énoncé : $12 + 16 = 28$ points ✓, et $8$ paniers, c'est bien $4$ de plus que $4$. ✓\n⛔ Le piège : développer $2(x + 4)$ en $2x + 4$. On trouve $5x = 24$, soit $4{,}8$ paniers : un nombre de paniers à virgule, c'est le signal d'une erreur.\nRéponse : $4$ paniers à $3$ points et $8$ paniers à $2$ points.",
           schema: balance([
             { g: "3x + 2(x + 4)", d: "28" },
             { g: "3x + 2x + 8", d: "28", op: "je développe" },
@@ -550,13 +552,14 @@ export const exercicesEquations4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Emma a $12$ ans et sa mère a $40$ ans.\na) Quel âge auront-elles dans $x$ années ?\nb) Dans combien d'années la mère aura-t-elle exactement le double de l'âge d'Emma ? Écrire une équation et la résoudre.\nc) Vérifier avec les âges trouvés.",
+            "Emma a $12$ ans et sa mère a $40$ ans.\na) Quel âge auront-elles dans $x$ années ?\nb) Écrire une équation qui traduit : dans $x$ années, la mère aura exactement le double de l'âge d'Emma.\nc) Résoudre cette équation.\nd) Dans combien d'années la mère aura-t-elle exactement le double de l'âge d'Emma ?\ne) Vérifier avec les âges trouvés.",
           reponses: [
             { question: "a)", attendu: "12 + x ; 40 + x" },
-            { question: "b)", attendu: "16" },
+            { question: "c)", attendu: "16" },
+            { question: "d)", attendu: "16" },
           ],
           correction:
-            "a) Dans $x$ années, Emma aura $12 + x$ ans et sa mère $40 + x$ ans : le temps passe pour les deux.\nb) Le double de l'âge d'Emma sera $2(12 + x)$. Je cherche $x$ tel que $2(12 + x) = 40 + x$.\nJe développe : $24 + 2x = 40 + x$. Je retire $x$ des deux côtés : $24 + x = 40$. Je retire $24$ : $x = 16$.\nc) Dans $16$ ans, Emma aura $12 + 16 = 28$ ans et sa mère $40 + 16 = 56$ ans. Et $2 \\times 28 = 56$. ✓\n⭐ Le tableau le montre : l'écart entre la mère et Emma reste de $28$ ans, et c'est quand Emma a elle-même $28$ ans que sa mère a le double de son âge.\n⛔ Le piège : doubler seulement l'âge d'aujourd'hui et écrire $2 \\times 12 + x = 40 + x$. Il n'y a alors aucune solution. C'est TOUT l'âge futur d'Emma qui est doublé, parenthèse comprise.\nRéponse : dans $16$ ans, quand Emma aura $28$ ans et sa mère $56$ ans.",
+            "a) Dans $x$ années, Emma aura $12 + x$ ans et sa mère $40 + x$ ans : le temps passe pour les deux.\nb) Le double de l'âge d'Emma sera $2(12 + x)$. Je cherche $x$ tel que $2(12 + x) = 40 + x$.\nc) Je développe : $24 + 2x = 40 + x$. Je retire $x$ des deux côtés : $24 + x = 40$. Je retire $24$ : $x = 16$.\nd) La mère aura le double de l'âge d'Emma dans $16$ ans.\ne) Dans $16$ ans, Emma aura $12 + 16 = 28$ ans et sa mère $40 + 16 = 56$ ans. Et $2 \\times 28 = 56$. ✓\n⭐ Le tableau le montre : l'écart entre la mère et Emma reste de $28$ ans, et c'est quand Emma a elle-même $28$ ans que sa mère a le double de son âge.\n⛔ Le piège : doubler seulement l'âge d'aujourd'hui et écrire $2 \\times 12 + x = 40 + x$. Il n'y a alors aucune solution. C'est TOUT l'âge futur d'Emma qui est doublé, parenthèse comprise.\nRéponse : dans $16$ ans, quand Emma aura $28$ ans et sa mère $56$ ans.",
           schema: pile(
             tableauProba(
               ["dans … ans", "0", "8", "16"],
@@ -592,17 +595,17 @@ export const exercicesEquations4e: FicheExercicesData = {
         {
           titre: "Le terrain de football",
           enonce:
-            "Pour les grands matchs, la FIFA recommande un terrain de football rectangulaire dont la longueur dépasse la largeur de $37$ m. Le tour complet du terrain mesure alors $346$ m.\na) On note $x$ la largeur du terrain, en m. Exprimer sa longueur, puis son périmètre, en fonction de $x$.\nb) Écrire une équation et la résoudre.\nc) Donner les dimensions du terrain, puis son aire.\nd) Pour s'échauffer, un arbitre fait $3$ fois le tour du terrain. Parcourt-il plus d'un kilomètre ?",
+            "Pour les grands matchs, la FIFA recommande un terrain de football rectangulaire dont la longueur dépasse la largeur de $37$ m. Le tour complet du terrain mesure alors $346$ m.\na) On note $x$ la largeur du terrain, en m. Exprimer sa longueur en fonction de $x$.\nb) Exprimer le périmètre du terrain en fonction de $x$.\nc) Écrire une équation qui traduit le tour complet du terrain.\nd) Résoudre cette équation.\ne) Donner les dimensions du terrain.\nf) Calculer l'aire du terrain.\ng) Pour s'échauffer, un arbitre fait $3$ fois le tour du terrain. Parcourt-il plus d'un kilomètre ?",
           reponses: [
-            { question: "L", attendu: "x + 37" },
-            { question: "P", attendu: "2(2x + 37)" },
-            { question: "b)", attendu: "68" },
-            { question: "c)", attendu: "105 ; 68" },
-            { question: "aire", attendu: "7140" },
-            { question: "d)", attendu: "oui" },
+            { question: "a)", attendu: "x + 37" },
+            { question: "b)", attendu: "2(2x + 37)" },
+            { question: "d)", attendu: "68" },
+            { question: "e)", attendu: "105 ; 68" },
+            { question: "f)", attendu: "7140" },
+            { question: "g)", attendu: "oui" },
           ],
           correction:
-            "a) La longueur mesure $x + 37$. Le périmètre est deux fois la somme de la longueur et de la largeur : $2(x + x + 37) = 2(2x + 37)$.\nb) $2(2x + 37) = 346$. Je développe : $4x + 74 = 346$. Je retire $74$ : $4x = 272$. Je divise par $4$ : $x = 68$.\nc) La largeur mesure $68$ m et la longueur $68 + 37 = 105$ m. L'aire vaut $105 \\times 68 = 7\\,140$ m².\n⭐ Je vérifie dans l'énoncé : $2 \\times (105 + 68) = 2 \\times 173 = 346$ m. ✓ Ce sont bien les dimensions recommandées par la FIFA.\nd) $3 \\times 346 = 1\\,038$ m : oui, un peu plus d'un kilomètre.\n⛔ Le piège : prendre $x + (x + 37)$ pour le périmètre. Ce n'est que la MOITIÉ du tour : on trouverait un terrain de $154{,}5$ m de large, plus large que long.\nRéponse : le terrain mesure $105$ m sur $68$ m, son aire est de $7\\,140$ m², et trois tours font $1\\,038$ m.",
+            "a) La longueur mesure $x + 37$.\nb) Le périmètre est deux fois la somme de la longueur et de la largeur : $2(x + x + 37) = 2(2x + 37)$.\nc) $2(2x + 37) = 346$.\nd) Je développe : $4x + 74 = 346$. Je retire $74$ : $4x = 272$. Je divise par $4$ : $x = 68$.\ne) La largeur mesure $68$ m et la longueur $68 + 37 = 105$ m.\nf) L'aire vaut $105 \\times 68 = 7\\,140$ m².\n⭐ Je vérifie dans l'énoncé : $2 \\times (105 + 68) = 2 \\times 173 = 346$ m. ✓ Ce sont bien les dimensions recommandées par la FIFA.\ng) $3 \\times 346 = 1\\,038$ m : oui, un peu plus d'un kilomètre.\n⛔ Le piège : prendre $x + (x + 37)$ pour le périmètre. Ce n'est que la MOITIÉ du tour : on trouverait un terrain de $154{,}5$ m de large, plus large que long.\nRéponse : le terrain mesure $105$ m sur $68$ m, son aire est de $7\\,140$ m², et trois tours font $1\\,038$ m.",
           schema: deux(
             terrain(105, 68, "longueur x + 37 = 105 m", "largeur x = 68 m"),
             balance([
@@ -617,17 +620,17 @@ export const exercicesEquations4e: FicheExercicesData = {
         {
           titre: "Électrique ou essence ?",
           enonce:
-            "Une famille hésite entre deux voitures neuves.\n• Électrique : $30\\,000$ € à l'achat, puis environ $40$ € d'électricité tous les $1\\,000$ km.\n• Essence : $23\\,000$ € à l'achat, puis environ $110$ € de carburant tous les $1\\,000$ km.\nOn note $x$ le nombre de MILLIERS de kilomètres parcourus.\na) Calculer le coût total, achat compris, de chaque voiture après $50\\,000$ km, c'est-à-dire pour $x = 50$.\nb) Exprimer le coût total de chaque voiture en fonction de $x$.\nc) Au bout de combien de kilomètres les deux coûts sont-ils égaux ? Quel est alors ce coût ?\nd) En France, une voiture roule en moyenne environ $12\\,000$ km par an. Au bout de combien d'années l'électrique devient-elle la moins chère ?",
+            "Une famille hésite entre deux voitures neuves.\n• Électrique : $30\\,000$ € à l'achat, puis environ $40$ € d'électricité tous les $1\\,000$ km.\n• Essence : $23\\,000$ € à l'achat, puis environ $110$ € de carburant tous les $1\\,000$ km.\nOn note $x$ le nombre de MILLIERS de kilomètres parcourus.\na) Calculer le coût total, achat compris, de chaque voiture après $50\\,000$ km, c'est-à-dire pour $x = 50$.\nb) Exprimer le coût total de chaque voiture en fonction de $x$.\nc) Au bout de combien de kilomètres les deux coûts sont-ils égaux ?\nd) Quel est alors le coût de chaque voiture ?\ne) En France, une voiture roule en moyenne environ $12\\,000$ km par an. Au bout de combien d'années l'électrique devient-elle la moins chère ?",
           reponses: [
             { question: "a) élec.", attendu: "32000" },
             { question: "a) ess.", attendu: "28500" },
             { question: "b)", attendu: "30000 + 40x ; 23000 + 110x" },
-            { question: "c) km", attendu: "100000", unite: "km" },
-            { question: "c) €", attendu: "34000" },
-            { question: "d) ans", attendu: "100000/12000", tolerance: 0.35 },
+            { question: "c)", attendu: "100000", unite: "km" },
+            { question: "d)", attendu: "34000" },
+            { question: "e)", attendu: "100000/12000", tolerance: 0.35 },
           ],
           correction:
-            "a) Pour $x = 50$ : électrique $30\\,000 + 40 \\times 50 = 32\\,000$ € ; essence $23\\,000 + 110 \\times 50 = 28\\,500$ €. À $50\\,000$ km, l'essence coûte encore moins cher.\nb) Électrique : $30\\,000 + 40x$. Essence : $23\\,000 + 110x$.\nc) Je cherche $x$ tel que $30\\,000 + 40x = 23\\,000 + 110x$. Je retire $110x$ des deux côtés : $30\\,000 - 70x = 23\\,000$. Je retire $30\\,000$ : $-70x = -7\\,000$. Je divise par $-70$ : $x = 100$.\n$x$ compte des MILLIERS de km : les coûts sont égaux au bout de $100\\,000$ km. Ils valent alors $30\\,000 + 40 \\times 100 = 34\\,000$ €, et $23\\,000 + 110 \\times 100 = 34\\,000$ €. ✓\nd) $100\\,000 \\div 12\\,000 \\approx 8{,}3$ : au bout d'un peu plus de $8$ ans, l'électrique devient la moins chère.\n⭐ Le tableau le montre : l'écart de départ, $7\\,000$ €, fond de $3\\,500$ € tous les $50\\,000$ km, et s'annule à $100\\,000$ km.\n⛔ Le piège : répondre « $100$ km ». L'inconnue compte des milliers de kilomètres : je relis ce que $x$ représente avant d'écrire la phrase.\nRéponse : les deux voitures coûtent autant, $34\\,000$ €, au bout de $100\\,000$ km, soit un peu plus de $8$ ans de route.",
+            "a) Pour $x = 50$ : électrique $30\\,000 + 40 \\times 50 = 32\\,000$ € ; essence $23\\,000 + 110 \\times 50 = 28\\,500$ €. À $50\\,000$ km, l'essence coûte encore moins cher.\nb) Électrique : $30\\,000 + 40x$. Essence : $23\\,000 + 110x$.\nc) Je cherche $x$ tel que $30\\,000 + 40x = 23\\,000 + 110x$. Je retire $110x$ des deux côtés : $30\\,000 - 70x = 23\\,000$. Je retire $30\\,000$ : $-70x = -7\\,000$. Je divise par $-70$ : $x = 100$.\n$x$ compte des MILLIERS de km : les coûts sont égaux au bout de $100\\,000$ km.\nd) Ils valent alors $30\\,000 + 40 \\times 100 = 34\\,000$ €, et $23\\,000 + 110 \\times 100 = 34\\,000$ €. ✓\ne) $100\\,000 \\div 12\\,000 \\approx 8{,}3$ : au bout d'un peu plus de $8$ ans, l'électrique devient la moins chère.\n⭐ Le tableau le montre : l'écart de départ, $7\\,000$ €, fond de $3\\,500$ € tous les $50\\,000$ km, et s'annule à $100\\,000$ km.\n⛔ Le piège : répondre « $100$ km ». L'inconnue compte des milliers de kilomètres : je relis ce que $x$ représente avant d'écrire la phrase.\nRéponse : c) les deux voitures coûtent autant au bout de $100\\,000$ km ; d) $34\\,000$ € chacune ; e) soit un peu plus de $8$ ans de route.",
           schema: pile(
             tableauProba(
               ["km", "0", "50 000", "100 000", "150 000"],
@@ -648,15 +651,15 @@ export const exercicesEquations4e: FicheExercicesData = {
         {
           titre: "Le CO₂ de l'air",
           enonce:
-            "À l'observatoire de Mauna Loa, à Hawaï, on mesure le dioxyde de carbone (CO₂) de l'air depuis 1958. En 2024, sa concentration moyenne était d'environ $424$ ppm (parties par million). Depuis dix ans, elle augmente d'environ $2{,}5$ ppm par an.\na) Si la hausse continue à ce rythme, quelle serait la concentration $x$ années après 2024 ?\nb) Écrire une équation pour savoir au bout de combien d'années on atteindrait $450$ ppm, puis la résoudre.\nc) En quelle année dépasserait-on $450$ ppm pour la première fois ?\nd) Vers 1750, avant l'ère industrielle, l'air contenait environ $280$ ppm. Au rythme de $2{,}5$ ppm par an, combien d'années aurait-il fallu pour passer de $280$ à $424$ ppm ? Comparer avec la réalité.",
+            "À l'observatoire de Mauna Loa, à Hawaï, on mesure le dioxyde de carbone (CO₂) de l'air depuis 1958. En 2024, sa concentration moyenne était d'environ $424$ ppm (parties par million). Depuis dix ans, elle augmente d'environ $2{,}5$ ppm par an.\na) Si la hausse continue à ce rythme, quelle serait la concentration $x$ années après 2024 ?\nb) Écrire une équation pour savoir au bout de combien d'années on atteindrait $450$ ppm.\nc) Résoudre cette équation.\nd) En quelle année dépasserait-on $450$ ppm pour la première fois ?\ne) Vers 1750, avant l'ère industrielle, l'air contenait environ $280$ ppm. Au rythme de $2{,}5$ ppm par an, combien d'années aurait-il fallu pour passer de $280$ à $424$ ppm ?\nf) Comparer ce nombre d'années avec la réalité, de 1750 à 2024.",
           reponses: [
             { question: "a)", attendu: "424 + 2,5x" },
-            { question: "b)", attendu: "10,4" },
-            { question: "c)", attendu: "2035" },
-            { question: "d)", attendu: "57,6" },
+            { question: "c)", attendu: "10,4" },
+            { question: "d)", attendu: "2035" },
+            { question: "e)", attendu: "57,6" },
           ],
           correction:
-            "a) Chaque année ajoute $2{,}5$ ppm : $x$ années après 2024, la concentration serait de $424 + 2{,}5x$ ppm.\nb) Je cherche $x$ tel que $424 + 2{,}5x = 450$. Je retire $424$ : $2{,}5x = 26$. Je divise par $2{,}5$ : $x = 10{,}4$.\nc) $x$ compte des années entières. Au bout de $10$ ans, en 2034 : $424 + 2{,}5 \\times 10 = 449$ ppm, pas encore $450$. Au bout de $11$ ans, en 2035 : $424 + 2{,}5 \\times 11 = 451{,}5$ ppm. On dépasserait $450$ ppm en 2035.\nd) Je résous $280 + 2{,}5x = 424$ : $2{,}5x = 144$, donc $x = 57{,}6$. Au rythme d'aujourd'hui, il aurait fallu moins de $60$ ans ; il en a fallu environ $270$, de 1750 à 2024. La hausse était bien plus lente autrefois : elle s'est ACCÉLÉRÉE.\n⛔ Le piège au c) : arrondir $10{,}4$ à $10$ et répondre 2034. En 2034, on n'est qu'à $449$ ppm : pour DÉPASSER $450$, il faut arrondir au-dessus.\nRéponse : au rythme actuel, on dépasserait $450$ ppm en 2035.",
+            "a) Chaque année ajoute $2{,}5$ ppm : $x$ années après 2024, la concentration serait de $424 + 2{,}5x$ ppm.\nb) Je cherche $x$ tel que $424 + 2{,}5x = 450$.\nc) Je retire $424$ : $2{,}5x = 26$. Je divise par $2{,}5$ : $x = 10{,}4$.\nd) $x$ compte des années entières. Au bout de $10$ ans, en 2034 : $424 + 2{,}5 \\times 10 = 449$ ppm, pas encore $450$. Au bout de $11$ ans, en 2035 : $424 + 2{,}5 \\times 11 = 451{,}5$ ppm. On dépasserait $450$ ppm en 2035.\ne) Je résous $280 + 2{,}5x = 424$ : $2{,}5x = 144$, donc $x = 57{,}6$.\nf) Au rythme d'aujourd'hui, il aurait fallu moins de $60$ ans ; il en a fallu environ $270$, de 1750 à 2024. La hausse était bien plus lente autrefois : elle s'est ACCÉLÉRÉE.\n⛔ Le piège au d) : arrondir $10{,}4$ à $10$ et répondre 2034. En 2034, on n'est qu'à $449$ ppm : pour DÉPASSER $450$, il faut arrondir au-dessus.\nRéponse : c) $x = 10{,}4$ ; d) au rythme actuel, on dépasserait $450$ ppm en 2035 ; e) $57{,}6$ ans ; f) en réalité, il en a fallu environ $270$ : la hausse s'est accélérée.",
           schema: pile(
             tableau(["année", "2024", "2030", "2034", "2035"], ["CO₂ (ppm)", 424, 439, 449, 451.5]),
             balance([
@@ -670,14 +673,14 @@ export const exercicesEquations4e: FicheExercicesData = {
         {
           titre: "Le marathon en relais",
           enonce:
-            "Un ekiden est un marathon couru en relais par une équipe de six coureurs : $42{,}195$ km au total. Trois relayeurs courent chacun la même distance, $x$ km ; deux autres courent chacun le double ; le dernier court $7{,}195$ km.\na) Montrer que la distance totale s'écrit $3x + 2 \\times 2x + 7{,}195$, puis réduire cette expression.\nb) Écrire une équation, la résoudre, et donner la distance de chaque relais.\nc) Un élève a écrit $3x + 2x + 7{,}195 = 42{,}195$. Quelle est son erreur ? Que trouve-t-il, et comment voir que c'est faux ?",
+            "Un ekiden est un marathon couru en relais par une équipe de six coureurs : $42{,}195$ km au total. Trois relayeurs courent chacun la même distance, $x$ km ; deux autres courent chacun le double ; le dernier court $7{,}195$ km.\na) Montrer que la distance totale s'écrit $3x + 2 \\times 2x + 7{,}195$.\nb) Réduire cette expression.\nc) Écrire une équation qui traduit la distance totale de l'ekiden.\nd) Résoudre cette équation.\ne) Donner la distance de chaque relais.\nf) Un élève a écrit $3x + 2x + 7{,}195 = 42{,}195$. Quelle est son erreur ?\ng) Quelle valeur de $x$ cet élève trouve-t-il ?\nh) Comment voir que le résultat de cet élève est faux ?",
           reponses: [
-            { question: "a)", attendu: "7x + 7,195" },
-            { question: "b)", attendu: "5" },
-            { question: "c)", attendu: "7" },
+            { question: "b)", attendu: "7x + 7,195" },
+            { question: "d)", attendu: "5" },
+            { question: "g)", attendu: "7" },
           ],
           correction:
-            "a) Trois relais de $x$ km : $3x$. Deux relais du double, $2x$ CHACUN : $2 \\times 2x = 4x$. Plus le dernier, $7{,}195$ km. En tout : $3x + 2 \\times 2x + 7{,}195 = 3x + 4x + 7{,}195 = 7x + 7{,}195$.\nb) La distance totale est celle du marathon : $7x + 7{,}195 = 42{,}195$. Je retire $7{,}195$ : $7x = 35$. Je divise par $7$ : $x = 5$.\nLes relais mesurent $5$ km, $10$ km, $5$ km, $10$ km, $5$ km et $7{,}195$ km.\n⭐ Je vérifie dans l'énoncé : $5 + 10 + 5 + 10 + 5 + 7{,}195 = 42{,}195$ km. ✓ Ce sont les distances officielles de l'ekiden.\nc) L'élève a compté les deux relais doubles pour $2x$ en tout, au lieu de $2x$ chacun. Il trouve $5x = 35$, donc $x = 7$, et des relais de $7$ km et $14$ km. Mais alors $3 \\times 7 + 2 \\times 14 + 7{,}195 = 56{,}195$ km : bien plus qu'un marathon.\n⛔ Le piège : « deux relais du double » ne fait pas $2x$, mais $2 \\times 2x = 4x$. Je vérifie TOUJOURS dans l'énoncé : c'est là que l'erreur saute aux yeux.\nRéponse : trois relais de $5$ km, deux de $10$ km, et un dernier de $7{,}195$ km.",
+            "a) Trois relais de $x$ km : $3x$. Deux relais du double, $2x$ CHACUN : $2 \\times 2x = 4x$. Plus le dernier, $7{,}195$ km. En tout : $3x + 2 \\times 2x + 7{,}195$.\nb) $3x + 2 \\times 2x + 7{,}195 = 3x + 4x + 7{,}195 = 7x + 7{,}195$.\nc) La distance totale est celle du marathon : $7x + 7{,}195 = 42{,}195$.\nd) Je retire $7{,}195$ : $7x = 35$. Je divise par $7$ : $x = 5$.\ne) Les relais mesurent $5$ km, $10$ km, $5$ km, $10$ km, $5$ km et $7{,}195$ km.\n⭐ Je vérifie dans l'énoncé : $5 + 10 + 5 + 10 + 5 + 7{,}195 = 42{,}195$ km. ✓ Ce sont les distances officielles de l'ekiden.\nf) L'élève a compté les deux relais doubles pour $2x$ en tout, au lieu de $2x$ chacun.\ng) Il trouve $5x = 35$, donc $x = 7$, et des relais de $7$ km et $14$ km.\nh) Mais alors $3 \\times 7 + 2 \\times 14 + 7{,}195 = 56{,}195$ km : bien plus qu'un marathon.\n⛔ Le piège : « deux relais du double » ne fait pas $2x$, mais $2 \\times 2x = 4x$. Je vérifie TOUJOURS dans l'énoncé : c'est là que l'erreur saute aux yeux.\nRéponse : b) $7x + 7{,}195$ ; d) $x = 5$ ; e) trois relais de $5$ km, deux de $10$ km, et un dernier de $7{,}195$ km ; g) l'élève trouve $x = 7$.",
           schema: pile(
             relais([
               { km: 5, nom: "x" },

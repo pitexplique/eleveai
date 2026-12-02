@@ -195,11 +195,12 @@ export const exercicesProbabiliteConditionnelleTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "On donne $P(A) = 0{,}2$, $P_A(B) = 0{,}9$ et $P(B) = 0{,}3$. Dans l'arbre, la probabilité $P_{\\overline{A}}(B)$ manque.\na) Calculer $P(A \\cap B)$, puis $P(\\overline{A} \\cap B)$.\nb) En déduire $P_{\\overline{A}}(B)$.\nc) Calculer $P_B(A)$.",
+            "On donne $P(A) = 0{,}2$, $P_A(B) = 0{,}9$ et $P(B) = 0{,}3$. Dans l'arbre, la probabilité $P_{\\overline{A}}(B)$ manque.\na) Calculer $P(A \\cap B)$.\nb) Calculer $P(\\overline{A} \\cap B)$.\nc) En déduire $P_{\\overline{A}}(B)$.\nd) Calculer $P_B(A)$.",
           reponses: [
-            { question: "a)", attendu: "0.18 ; 0.12", ordre: true },
-            { question: "b)", attendu: "0.15" },
-            { question: "c)", attendu: "0.6" },
+            { question: "a)", attendu: "0.18" },
+            { question: "b)", attendu: "0.12" },
+            { question: "c)", attendu: "0.15" },
+            { question: "d)", attendu: "0.6" },
           ],
           figure: ecranSeulement(
             arbre([
@@ -208,17 +209,18 @@ export const exercicesProbabiliteConditionnelleTerminale: FicheExercicesData = {
             ]),
           ),
           correction:
-            "a) $P(A \\cap B) = 0{,}2 \\times 0{,}9 = 0{,}18$.\nPar les probabilités totales, $P(B) = P(A \\cap B) + P(\\overline{A} \\cap B)$. Donc $P(\\overline{A} \\cap B) = 0{,}3 - 0{,}18 = 0{,}12$.\nb) $P_{\\overline{A}}(B) = \\dfrac{P(\\overline{A} \\cap B)}{P(\\overline{A})}$ $= \\dfrac{0{,}12}{0{,}8} = 0{,}15$.\nc) $P_B(A) = \\dfrac{P(A \\cap B)}{P(B)} = \\dfrac{0{,}18}{0{,}3} = 0{,}6$.\n⚠️ $P_B(A)$ n'est écrit sur aucune branche : l'arbre part de $A$, pas de $B$. On l'obtient par la définition, en « remontant » l'arbre.\n⭐ Sur le dessin : la case « ? » vers $B$ vaut $0{,}15$, et celle vers $\\overline{B}$ vaut $0{,}85$.",
+            "a) $P(A \\cap B) = 0{,}2 \\times 0{,}9 = 0{,}18$.\nb) Par les probabilités totales, $P(B) = P(A \\cap B) + P(\\overline{A} \\cap B)$. Donc $P(\\overline{A} \\cap B) = 0{,}3 - 0{,}18 = 0{,}12$.\nc) $P_{\\overline{A}}(B) = \\dfrac{P(\\overline{A} \\cap B)}{P(\\overline{A})}$ $= \\dfrac{0{,}12}{0{,}8} = 0{,}15$.\nd) $P_B(A) = \\dfrac{P(A \\cap B)}{P(B)} = \\dfrac{0{,}18}{0{,}3} = 0{,}6$.\n⚠️ $P_B(A)$ n'est écrit sur aucune branche : l'arbre part de $A$, pas de $B$. On l'obtient par la définition, en « remontant » l'arbre.\n⭐ Sur le dessin : la case « ? » vers $B$ vaut $0{,}15$, et celle vers $\\overline{B}$ vaut $0{,}85$.",
           micros: ["proba_conditionnelle_arbre", "proba_totales", "proba_inverse_bayes"],
         },
         {
           enonce:
-            "Sur un site de vente en ligne : « $40$ % des visiteurs ajoutent un article à leur panier. Parmi eux, $30$ % vont jusqu'au paiement. Un visiteur qui n'a rien mis dans son panier ne paie jamais. » On note $A$ : « le visiteur ajoute un article » et $V$ : « il paie ».\na) Traduire chaque phrase par une probabilité.\nb) Calculer $P(V)$, puis $P_V(A)$. Commenter.",
+            "Sur un site de vente en ligne : « $40$ % des visiteurs ajoutent un article à leur panier. Parmi eux, $30$ % vont jusqu'au paiement. Un visiteur qui n'a rien mis dans son panier ne paie jamais. » On note $A$ : « le visiteur ajoute un article » et $V$ : « il paie ».\na) Traduire chaque phrase par une probabilité.\nb) Calculer $P(V)$.\nc) Calculer $P_V(A)$.\nd) Commenter ce résultat.",
           reponses: [
-            { question: "b)", attendu: "0.12 ; 1", ordre: true },
+            { question: "b)", attendu: "0.12" },
+            { question: "c)", attendu: "1" },
           ],
           correction:
-            "a) « $40$ % des visiteurs ajoutent » : $P(A) = 0{,}4$.\n« Parmi eux, $30$ % paient » : c'est une probabilité SACHANT $A$, $P_A(V) = 0{,}3$.\n« Sans panier, jamais de paiement » : $P_{\\overline{A}}(V) = 0$.\nb) $P(V) = 0{,}4 \\times 0{,}3 + 0{,}6 \\times 0 = 0{,}12$.\n$P_V(A) = \\dfrac{P(A \\cap V)}{P(V)} = \\dfrac{0{,}12}{0{,}12} = 1$ : tout visiteur qui paie avait un panier. C'est logique.\n⚠️ « Parmi eux » signale une probabilité conditionnelle : $30$ % n'est pas $P(V)$, ni $P(A \\cap V)$.\n⭐ Sur le dessin : la branche $\\overline{A} \\to V$ porte $0$, donc un seul chemin mène au paiement.",
+            "a) « $40$ % des visiteurs ajoutent » : $P(A) = 0{,}4$.\n« Parmi eux, $30$ % paient » : c'est une probabilité SACHANT $A$, $P_A(V) = 0{,}3$.\n« Sans panier, jamais de paiement » : $P_{\\overline{A}}(V) = 0$.\nb) $P(V) = 0{,}4 \\times 0{,}3 + 0{,}6 \\times 0 = 0{,}12$.\nc) $P_V(A) = \\dfrac{P(A \\cap V)}{P(V)} = \\dfrac{0{,}12}{0{,}12} = 1$.\nd) Tout visiteur qui paie avait un panier. C'est logique.\n⚠️ « Parmi eux » signale une probabilité conditionnelle : $30$ % n'est pas $P(V)$, ni $P(A \\cap V)$.\n⭐ Sur le dessin : la branche $\\overline{A} \\to V$ porte $0$, donc un seul chemin mène au paiement.",
           schema: ecranSeulement(
             arbre([
               { label: "A", proba: "0,4", enfants: [{ label: "V", proba: "0,3" }, { label: "V̄", proba: "0,7" }] },
@@ -274,14 +276,14 @@ export const exercicesProbabiliteConditionnelleTerminale: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Une maladie touche $2$ % d'une population. Un test de dépistage est positif chez $95$ % des malades, et chez $10$ % des personnes saines. On choisit une personne au hasard ; $M$ : « elle est malade », $T$ : « son test est positif ».\na) Construire l'arbre et calculer $P(T)$.\nb) Une personne a un test positif. Quelle est la probabilité qu'elle soit malade ?\nc) Une personne a un test négatif. Quelle est la probabilité qu'elle soit saine ?",
+            "Une maladie touche $2$ % d'une population. Un test de dépistage est positif chez $95$ % des malades, et chez $10$ % des personnes saines. On choisit une personne au hasard ; $M$ : « elle est malade », $T$ : « son test est positif ».\na) Construire l'arbre.\nb) Calculer $P(T)$.\nc) Une personne a un test positif. Quelle est la probabilité qu'elle soit malade ?\nd) Une personne a un test négatif. Quelle est la probabilité qu'elle soit saine ?",
           reponses: [
-            { question: "a)", attendu: "0.117" },
-            { question: "b)", attendu: ["19/117", "0.162"], tolerance: 0.0011 },
-            { question: "c)", attendu: ["882/883", "0.9989"], tolerance: 0.00011 },
+            { question: "b)", attendu: "0.117" },
+            { question: "c)", attendu: ["19/117", "0.162"], tolerance: 0.0011 },
+            { question: "d)", attendu: ["882/883", "0.9989"], tolerance: 0.00011 },
           ],
           correction:
-            "a) $P(M) = 0{,}02$, $P_M(T) = 0{,}95$, $P_{\\overline{M}}(T) = 0{,}1$.\n$P(T) = 0{,}02 \\times 0{,}95 + 0{,}98 \\times 0{,}1$ $= 0{,}019 + 0{,}098 = 0{,}117$.\nb) $P_T(M) = \\dfrac{P(M \\cap T)}{P(T)} = \\dfrac{0{,}019}{0{,}117} \\approx 0{,}162$.\nc) $P(\\overline{M} \\cap \\overline{T}) = 0{,}98 \\times 0{,}9 = 0{,}882$ et $P(\\overline{T}) = 1 - 0{,}117 = 0{,}883$.\n$P_{\\overline{T}}(\\overline{M}) = \\dfrac{0{,}882}{0{,}883} \\approx 0{,}9989$.\n⚠️ Le test « détecte $95$ % des malades », et pourtant un positif n'est malade qu'avec une probabilité de $16$ % environ. On a confondu $P_M(T)$ et $P_T(M)$.\n⭐ Pourquoi ? Sur $10\\,000$ personnes, $190$ malades sont positifs, mais aussi $980$ personnes saines : les faux positifs sont bien plus nombreux, parce que les sains sont bien plus nombreux.\n⭐ Sur le dessin : les deux chemins qui finissent par $T$ pèsent $0{,}019$ et $0{,}098$. Le second est cinq fois plus lourd.",
+            "a) $P(M) = 0{,}02$, $P_M(T) = 0{,}95$, $P_{\\overline{M}}(T) = 0{,}1$.\nb) $P(T) = 0{,}02 \\times 0{,}95 + 0{,}98 \\times 0{,}1$ $= 0{,}019 + 0{,}098 = 0{,}117$.\nc) $P_T(M) = \\dfrac{P(M \\cap T)}{P(T)} = \\dfrac{0{,}019}{0{,}117} \\approx 0{,}162$.\nd) $P(\\overline{M} \\cap \\overline{T}) = 0{,}98 \\times 0{,}9 = 0{,}882$ et $P(\\overline{T}) = 1 - 0{,}117 = 0{,}883$.\n$P_{\\overline{T}}(\\overline{M}) = \\dfrac{0{,}882}{0{,}883} \\approx 0{,}9989$.\n⚠️ Le test « détecte $95$ % des malades », et pourtant un positif n'est malade qu'avec une probabilité de $16$ % environ. On a confondu $P_M(T)$ et $P_T(M)$.\n⭐ Pourquoi ? Sur $10\\,000$ personnes, $190$ malades sont positifs, mais aussi $980$ personnes saines : les faux positifs sont bien plus nombreux, parce que les sains sont bien plus nombreux.\n⭐ Sur le dessin : les deux chemins qui finissent par $T$ pèsent $0{,}019$ et $0{,}098$. Le second est cinq fois plus lourd.",
           schema: arbre([
             { label: "M", proba: "0,02", enfants: [{ label: "T → 0,019", proba: "0,95" }, { label: "T̄", proba: "0,05" }] },
             { label: "M̄", proba: "0,98", enfants: [{ label: "T → 0,098", proba: "0,1" }, { label: "T̄", proba: "0,9" }] },
@@ -308,14 +310,14 @@ export const exercicesProbabiliteConditionnelleTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Un sac contient deux pièces : une équilibrée ($E$) et une truquée ($T$), qui tombe sur pile avec la probabilité $0{,}8$. On prend une pièce au hasard et on la lance deux fois. $P_1$ : « pile au premier lancer », $P_2$ : « pile au second ».\na) Calculer $P(P_1)$.\nb) Calculer $P(P_1 \\cap P_2)$.\nc) $P_1$ et $P_2$ sont-ils indépendants ? Expliquer ce résultat.",
+            "Un sac contient deux pièces : une équilibrée ($E$) et une truquée ($T$), qui tombe sur pile avec la probabilité $0{,}8$. On prend une pièce au hasard et on la lance deux fois. $P_1$ : « pile au premier lancer », $P_2$ : « pile au second ».\na) Calculer $P(P_1)$.\nb) Calculer $P(P_1 \\cap P_2)$.\nc) $P_1$ et $P_2$ sont-ils indépendants ?\nd) Expliquer ce résultat.",
           reponses: [
             { question: "a)", attendu: "0.65" },
             { question: "b)", attendu: "0.445" },
             { question: "c)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $P(P_1) = 0{,}5 \\times 0{,}5 + 0{,}5 \\times 0{,}8$ $= 0{,}25 + 0{,}4 = 0{,}65$.\nb) Une fois la pièce choisie, les deux lancers sont indépendants : on multiplie le long du chemin.\n$P(E \\cap P_1 \\cap P_2) = 0{,}5 \\times 0{,}5 \\times 0{,}5 = 0{,}125$ et $P(T \\cap P_1 \\cap P_2) = 0{,}5 \\times 0{,}8 \\times 0{,}8 = 0{,}32$.\n$P(P_1 \\cap P_2) = 0{,}125 + 0{,}32 = 0{,}445$.\nc) Par symétrie, $P(P_2) = 0{,}65$. Or $P(P_1) \\times P(P_2) = 0{,}65^2 = 0{,}4225 \\neq 0{,}445$ : ils ne sont PAS indépendants.\nEn effet, $P_{P_1}(P_2) = \\dfrac{0{,}445}{0{,}65} \\approx 0{,}685 > 0{,}65$ : un premier pile rend plus probable qu'on tienne la pièce truquée, donc un second pile.\n⚠️ Les lancers sont indépendants SACHANT la pièce, mais pas quand on ignore laquelle on tient.\n⭐ Sur le dessin : deux chemins mènent à « pile puis pile », un par pièce ; on les additionne.",
+            "a) $P(P_1) = 0{,}5 \\times 0{,}5 + 0{,}5 \\times 0{,}8$ $= 0{,}25 + 0{,}4 = 0{,}65$.\nb) Une fois la pièce choisie, les deux lancers sont indépendants : on multiplie le long du chemin.\n$P(E \\cap P_1 \\cap P_2) = 0{,}5 \\times 0{,}5 \\times 0{,}5 = 0{,}125$ et $P(T \\cap P_1 \\cap P_2) = 0{,}5 \\times 0{,}8 \\times 0{,}8 = 0{,}32$.\n$P(P_1 \\cap P_2) = 0{,}125 + 0{,}32 = 0{,}445$.\nc) Par symétrie, $P(P_2) = 0{,}65$. Or $P(P_1) \\times P(P_2) = 0{,}65^2 = 0{,}4225 \\neq 0{,}445$ : ils ne sont PAS indépendants.\nd) $P_{P_1}(P_2) = \\dfrac{0{,}445}{0{,}65} \\approx 0{,}685 > 0{,}65$ : un premier pile rend plus probable qu'on tienne la pièce truquée, donc un second pile.\n⚠️ Les lancers sont indépendants SACHANT la pièce, mais pas quand on ignore laquelle on tient.\n⭐ Sur le dessin : deux chemins mènent à « pile puis pile », un par pièce ; on les additionne.",
           schema: arbre3([
             { label: "E", proba: "0,5", enfants: [{ label: "P1", proba: "0,5", enfants: [{ label: "P2", proba: "0,5" }, { label: "F2", proba: "0,5" }] }, { label: "F1", proba: "0,5" }] },
             { label: "T", proba: "0,5", enfants: [{ label: "P1", proba: "0,8", enfants: [{ label: "P2", proba: "0,8" }, { label: "F2", proba: "0,2" }] }, { label: "F1", proba: "0,2" }] },
@@ -324,26 +326,27 @@ export const exercicesProbabiliteConditionnelleTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Chaque jour de classe, Lina va au lycée à vélo ou en bus. Si elle prend le vélo un jour, elle le reprend le lendemain avec la probabilité $0{,}7$. Si elle prend le bus, elle prend le vélo le lendemain avec la probabilité $0{,}4$. Le jour $1$, elle prend le vélo. On note $p_n$ la probabilité qu'elle prenne le vélo le jour $n$ : $p_1 = 1$.\na) À l'aide d'un arbre, montrer que $p_{n+1} = 0{,}3p_n + 0{,}4$.\nb) Calculer $p_2$ et $p_3$.\nc) Que renvoie la fonction Python ci-dessous ? Que signifie ce résultat ?",
+            "Chaque jour de classe, Lina va au lycée à vélo ou en bus. Si elle prend le vélo un jour, elle le reprend le lendemain avec la probabilité $0{,}7$. Si elle prend le bus, elle prend le vélo le lendemain avec la probabilité $0{,}4$. Le jour $1$, elle prend le vélo. On note $p_n$ la probabilité qu'elle prenne le vélo le jour $n$ : $p_1 = 1$.\na) À l'aide d'un arbre, montrer que $p_{n+1} = 0{,}3p_n + 0{,}4$.\nb) Calculer $p_2$ et $p_3$.\nc) Que renvoie la fonction Python ci-dessous ?\nd) Que signifie ce résultat ?",
           reponses: [
             { question: "b)", attendu: "0.7 ; 0.61", ordre: true },
             { question: "c)", attendu: "7" },
           ],
           figure: programme(["def rang():", "    n = 1", "    p = 1", "    while p - 4/7 >= 0.001:", "        p = 0.3 * p + 0.4", "        n = n + 1", "    return n"]),
           correction:
-            "a) Le jour $n$ : vélo avec la probabilité $p_n$, bus avec $1 - p_n$.\nProbabilités totales sur le jour $n + 1$ : $p_{n+1} = 0{,}7p_n + 0{,}4(1 - p_n)$.\nOn développe : $p_{n+1} = 0{,}7p_n + 0{,}4 - 0{,}4p_n = 0{,}3p_n + 0{,}4$.\nb) $p_2 = 0{,}3 \\times 1 + 0{,}4 = 0{,}7$ et $p_3 = 0{,}3 \\times 0{,}7 + 0{,}4 = 0{,}61$.\nc) La boucle calcule les termes tant que l'écart $p_n - \\dfrac{4}{7}$ reste $\\geqslant 0{,}001$. Les termes : $0{,}7$ ; $0{,}61$ ; $0{,}583$ ; $0{,}5749$ ; $0{,}57247$ ; puis $p_7 \\approx 0{,}57174$.\nLa fonction renvoie $7$ : à partir du jour $7$, la probabilité est à moins d'un millième de $\\dfrac{4}{7} \\approx 0{,}571$.\n⭐ D'où vient $\\dfrac{4}{7}$ ? C'est la solution de $\\ell = 0{,}3\\ell + 0{,}4$, soit $0{,}7\\ell = 0{,}4$ : la probabilité qui ne bouge plus d'un jour à l'autre.\n⚠️ Sur le dessin, une graduation vaut $0{,}1$ : les points descendent vers la droite $y \\approx 5{,}71$, c'est-à-dire $p \\approx 0{,}571$.",
+            "a) Le jour $n$ : vélo avec la probabilité $p_n$, bus avec $1 - p_n$.\nProbabilités totales sur le jour $n + 1$ : $p_{n+1} = 0{,}7p_n + 0{,}4(1 - p_n)$.\nOn développe : $p_{n+1} = 0{,}7p_n + 0{,}4 - 0{,}4p_n = 0{,}3p_n + 0{,}4$.\nb) $p_2 = 0{,}3 \\times 1 + 0{,}4 = 0{,}7$ et $p_3 = 0{,}3 \\times 0{,}7 + 0{,}4 = 0{,}61$.\nc) La boucle calcule les termes tant que l'écart $p_n - \\dfrac{4}{7}$ reste $\\geqslant 0{,}001$. Les termes : $0{,}7$ ; $0{,}61$ ; $0{,}583$ ; $0{,}5749$ ; $0{,}57247$ ; puis $p_7 \\approx 0{,}57174$.\nLa fonction renvoie $7$.\nd) À partir du jour $7$, la probabilité est à moins d'un millième de $\\dfrac{4}{7} \\approx 0{,}571$.\n⭐ D'où vient $\\dfrac{4}{7}$ ? C'est la solution de $\\ell = 0{,}3\\ell + 0{,}4$, soit $0{,}7\\ell = 0{,}4$ : la probabilité qui ne bouge plus d'un jour à l'autre.\n⚠️ Sur le dessin, une graduation vaut $0{,}1$ : les points descendent vers la droite $y \\approx 5{,}71$, c'est-à-dire $p \\approx 0{,}571$.",
           schema: repere([-1, 9, -1, 11], [], termes(1, [10, 7, 6.1, 5.83, 5.75, 5.72, 5.72, 5.72]), 5.714, true),
           micros: ["proba_conditionnelle_formule", "proba_totales"],
         },
         {
           enonce:
-            "Un filtre anti-spam repère le mot « gratuit ». Dans une messagerie, $30$ % des courriels sont des spams ($S$). Le mot apparaît dans $40$ % des spams et dans $2$ % des autres courriels. $G$ : « le courriel contient le mot ».\na) Calculer $P(G)$, puis $P_G(S)$.\nb) On note maintenant $x$ la part des spams. Montrer que $P_G(S) = \\dfrac{0{,}4x}{0{,}38x + 0{,}02}$.\nc) Pour quelles valeurs de $x$ a-t-on $P_G(S) \\geqslant 0{,}99$ ?",
+            "Un filtre anti-spam repère le mot « gratuit ». Dans une messagerie, $30$ % des courriels sont des spams ($S$). Le mot apparaît dans $40$ % des spams et dans $2$ % des autres courriels. $G$ : « le courriel contient le mot ».\na) Calculer $P(G)$.\nb) Calculer $P_G(S)$.\nc) On note maintenant $x$ la part des spams. Montrer que $P_G(S) = \\dfrac{0{,}4x}{0{,}38x + 0{,}02}$.\nd) Pour quelles valeurs de $x$ a-t-on $P_G(S) \\geqslant 0{,}99$ ?",
           reponses: [
-            { question: "a)", attendu: "0.134 ; 0.12/0.134", ordre: true, tolerance: 0.0011 },
-            { question: "c)", attendu: ["x ≥ 0.832", "x ≥ 99/119", "x ≥ 0,832", "x >= 0,832", "x >= 0.832", "[0.832 ; 1]", "[0,832 ; 1]", "[99/119 ; 1]", "0,832 ≤ x ≤ 1", "0.832 ≤ x ≤ 1"] },
+            { question: "a)", attendu: "0.134", tolerance: 0.0011 },
+            { question: "b)", attendu: "0.12/0.134", tolerance: 0.0011 },
+            { question: "d)", attendu: ["x ≥ 0.832", "x ≥ 99/119", "x ≥ 0,832", "x >= 0,832", "x >= 0.832", "[0.832 ; 1]", "[0,832 ; 1]", "[99/119 ; 1]", "0,832 ≤ x ≤ 1", "0.832 ≤ x ≤ 1"] },
           ],
           correction:
-            "a) $P(G) = 0{,}3 \\times 0{,}4 + 0{,}7 \\times 0{,}02$ $= 0{,}12 + 0{,}014 = 0{,}134$.\n$P_G(S) = \\dfrac{0{,}12}{0{,}134} \\approx 0{,}896$.\nb) $P(S \\cap G) = 0{,}4x$ et $P(G) = 0{,}4x + 0{,}02(1 - x) = 0{,}38x + 0{,}02$. On divise.\nc) Le dénominateur est positif : on peut multiplier sans changer le sens.\n$0{,}4x \\geqslant 0{,}99(0{,}38x + 0{,}02)$ équivaut à $0{,}4x \\geqslant 0{,}3762x + 0{,}0198$, soit $0{,}0238x \\geqslant 0{,}0198$.\nDonc $x \\geqslant \\dfrac{0{,}0198}{0{,}0238} \\approx 0{,}832$.\nIl faudrait plus de $83$ % de spams pour que le mot suffise à conclure à $99$ %.\n⚠️ La probabilité « sachant $G$ » dépend de la part des spams : le même filtre est plus ou moins fiable selon la messagerie.\n⭐ Sur le dessin (question a) : sur les deux chemins qui mènent à $G$, celui du spam pèse $0{,}12$, l'autre $0{,}014$.",
+            "a) $P(G) = 0{,}3 \\times 0{,}4 + 0{,}7 \\times 0{,}02$ $= 0{,}12 + 0{,}014 = 0{,}134$.\nb) $P_G(S) = \\dfrac{0{,}12}{0{,}134} \\approx 0{,}896$.\nc) $P(S \\cap G) = 0{,}4x$ et $P(G) = 0{,}4x + 0{,}02(1 - x) = 0{,}38x + 0{,}02$. On divise.\nd) Le dénominateur est positif : on peut multiplier sans changer le sens.\n$0{,}4x \\geqslant 0{,}99(0{,}38x + 0{,}02)$ équivaut à $0{,}4x \\geqslant 0{,}3762x + 0{,}0198$, soit $0{,}0238x \\geqslant 0{,}0198$.\nDonc $x \\geqslant \\dfrac{0{,}0198}{0{,}0238} \\approx 0{,}832$.\nIl faudrait plus de $83$ % de spams pour que le mot suffise à conclure à $99$ %.\n⚠️ La probabilité « sachant $G$ » dépend de la part des spams : le même filtre est plus ou moins fiable selon la messagerie.\n⭐ Sur le dessin (question a) : sur les deux chemins qui mènent à $G$, celui du spam pèse $0{,}12$, l'autre $0{,}014$.",
           schema: ecranSeulement(
             arbre([
               { label: "S", proba: "0,3", enfants: [{ label: "G → 0,12", proba: "0,4" }, { label: "Ḡ", proba: "0,6" }] },
@@ -414,14 +417,14 @@ export const exercicesProbabiliteConditionnelleTerminale: FicheExercicesData = {
         {
           titre: "Le vaccin et les malades",
           enonce:
-            "Pendant un hiver, $40$ % d'une population est vaccinée ($V$) contre une maladie. Un vacciné tombe malade ($G$) avec la probabilité $0{,}08$, un non-vacciné avec la probabilité $0{,}25$.\na) Calculer $P(G)$.\nb) Calculer $P_G(V)$. Un journal écrit : « $18$ % des malades étaient vaccinés, le vaccin ne sert à rien ». Qu'en penser ?\nc) On note $x$ la part des vaccinés. Montrer que $P_G(V) = \\dfrac{0{,}08x}{0{,}25 - 0{,}17x}$.\nd) Quelle part de vaccinés faudrait-il pour que la moitié des malades soient vaccinés ?",
+            "Pendant un hiver, $40$ % d'une population est vaccinée ($V$) contre une maladie. Un vacciné tombe malade ($G$) avec la probabilité $0{,}08$, un non-vacciné avec la probabilité $0{,}25$.\na) Calculer $P(G)$.\nb) Calculer $P_G(V)$.\nc) Un journal écrit : « $18$ % des malades étaient vaccinés, le vaccin ne sert à rien ». Qu'en penser ?\nd) On note $x$ la part des vaccinés. Montrer que $P_G(V) = \\dfrac{0{,}08x}{0{,}25 - 0{,}17x}$.\ne) Quelle part de vaccinés faudrait-il pour que la moitié des malades soient vaccinés ?",
           reponses: [
             { question: "a)", attendu: "0.182" },
             { question: "b)", attendu: ["16/91", "0.176"], tolerance: 0.0011 },
-            { question: "d)", attendu: ["25/33", "0.758"], tolerance: 0.0011 },
+            { question: "e)", attendu: ["25/33", "0.758"], tolerance: 0.0011 },
           ],
           correction:
-            "a) $P(G) = 0{,}4 \\times 0{,}08 + 0{,}6 \\times 0{,}25$ $= 0{,}032 + 0{,}15 = 0{,}182$.\nb) $P_G(V) = \\dfrac{0{,}032}{0{,}182} \\approx 0{,}176$ : environ $18$ % des malades sont vaccinés.\nMais le journal confond deux questions. Le vaccin protège : $P_V(G) = 0{,}08$ contre $P_{\\overline{V}}(G) = 0{,}25$, le risque est divisé par plus de $3$.\nc) $P(V \\cap G) = 0{,}08x$ et $P(G) = 0{,}08x + 0{,}25(1 - x) = 0{,}25 - 0{,}17x$. On divise.\nd) On résout $\\dfrac{0{,}08x}{0{,}25 - 0{,}17x} = 0{,}5$ : $0{,}08x = 0{,}125 - 0{,}085x$, donc $0{,}165x = 0{,}125$.\n$x = \\dfrac{0{,}125}{0{,}165} \\approx 0{,}758$ : avec environ $76$ % de vaccinés, la moitié des malades seraient vaccinés, alors que le vaccin marche toujours aussi bien.\n⚠️ $P_G(V)$ mesure la part des vaccinés parmi les malades ; l'efficacité se lit sur $P_V(G)$ comparé à $P_{\\overline{V}}(G)$.\n⭐ Sur le tableau : plus la population est vaccinée, plus les malades vaccinés sont nombreux. C'est un effet de la répartition, pas du vaccin.",
+            "a) $P(G) = 0{,}4 \\times 0{,}08 + 0{,}6 \\times 0{,}25$ $= 0{,}032 + 0{,}15 = 0{,}182$.\nb) $P_G(V) = \\dfrac{0{,}032}{0{,}182} \\approx 0{,}176$ : environ $18$ % des malades sont vaccinés.\nc) Le journal confond deux questions. Le vaccin protège : $P_V(G) = 0{,}08$ contre $P_{\\overline{V}}(G) = 0{,}25$, le risque est divisé par plus de $3$.\nd) $P(V \\cap G) = 0{,}08x$ et $P(G) = 0{,}08x + 0{,}25(1 - x) = 0{,}25 - 0{,}17x$. On divise.\ne) On résout $\\dfrac{0{,}08x}{0{,}25 - 0{,}17x} = 0{,}5$ : $0{,}08x = 0{,}125 - 0{,}085x$, donc $0{,}165x = 0{,}125$.\n$x = \\dfrac{0{,}125}{0{,}165} \\approx 0{,}758$ : avec environ $76$ % de vaccinés, la moitié des malades seraient vaccinés, alors que le vaccin marche toujours aussi bien.\n⚠️ $P_G(V)$ mesure la part des vaccinés parmi les malades ; l'efficacité se lit sur $P_V(G)$ comparé à $P_{\\overline{V}}(G)$.\n⭐ Sur le tableau : plus la population est vaccinée, plus les malades vaccinés sont nombreux. C'est un effet de la répartition, pas du vaccin.",
           schema: (
             <div className="grid grid-cols-1 min-w-0 gap-2">
               {ecranSeulement(
@@ -438,14 +441,14 @@ export const exercicesProbabiliteConditionnelleTerminale: FicheExercicesData = {
         {
           titre: "Le dé et les deux urnes",
           enonce:
-            "On lance un dé équilibré. S'il donne $6$, on prend l'urne $U_1$ ($3$ boules rouges, $1$ verte) ; sinon, l'urne $U_2$ ($2$ rouges, $3$ vertes). Dans l'urne choisie, on tire successivement deux boules sans remise.\na) Construire l'arbre, puis montrer que la probabilité de tirer deux boules rouges vaut $\\dfrac{1}{6}$.\nb) On a tiré deux rouges. Quelle est la probabilité que ce soit dans l'urne $U_1$ ?\nc) Calculer la probabilité $P(R_1)$ que la première boule soit rouge.\nd) On admet que $P(R_2) = P(R_1)$. Les événements $R_1$ et $R_2$ sont-ils indépendants ?",
+            "On lance un dé équilibré. S'il donne $6$, on prend l'urne $U_1$ ($3$ boules rouges, $1$ verte) ; sinon, l'urne $U_2$ ($2$ rouges, $3$ vertes). Dans l'urne choisie, on tire successivement deux boules sans remise.\na) Construire l'arbre.\nb) Montrer que la probabilité de tirer deux boules rouges vaut $\\dfrac{1}{6}$.\nc) On a tiré deux rouges. Quelle est la probabilité que ce soit dans l'urne $U_1$ ?\nd) Calculer la probabilité $P(R_1)$ que la première boule soit rouge.\ne) On admet que $P(R_2) = P(R_1)$. Les événements $R_1$ et $R_2$ sont-ils indépendants ?",
           reponses: [
-            { question: "b)", attendu: "1/2" },
-            { question: "c)", attendu: "11/24" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "1/2" },
+            { question: "d)", attendu: "11/24" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Dans $U_1$ : $P = \\dfrac{3}{4} \\times \\dfrac{2}{3} = \\dfrac{1}{2}$ pour deux rouges. Dans $U_2$ : $\\dfrac{2}{5} \\times \\dfrac{1}{4} = \\dfrac{1}{10}$.\nProbabilités totales : $P(R_1 \\cap R_2) = \\dfrac{1}{6} \\times \\dfrac{1}{2} + \\dfrac{5}{6} \\times \\dfrac{1}{10}$ $= \\dfrac{1}{12} + \\dfrac{1}{12} = \\dfrac{1}{6}$.\nb) $P_{R_1 \\cap R_2}(U_1) = \\dfrac{1/12}{1/6} = \\dfrac{1}{2}$.\nL'urne $U_1$ n'avait qu'une chance sur six d'être choisie ; après deux rouges, c'est une chance sur deux.\nc) $P(R_1) = \\dfrac{1}{6} \\times \\dfrac{3}{4} + \\dfrac{5}{6} \\times \\dfrac{2}{5} = \\dfrac{1}{8} + \\dfrac{1}{3} = \\dfrac{11}{24}$.\nd) $P(R_1) \\times P(R_2) = \\left(\\dfrac{11}{24}\\right)^2 = \\dfrac{121}{576} \\approx 0{,}210$, alors que $P(R_1 \\cap R_2) = \\dfrac{1}{6} \\approx 0{,}167$.\nCe n'est pas égal : $R_1$ et $R_2$ ne sont pas indépendants.\n⚠️ En a), on ne multiplie pas $P(R_1)$ par $P(R_2)$ : on additionne les chemins, urne par urne.\n⭐ Sur le dessin : les deux chemins « rouge, rouge » pèsent chacun $\\dfrac{1}{12}$, alors que les urnes pèsent $\\dfrac{1}{6}$ et $\\dfrac{5}{6}$.",
+            "a) Dans $U_1$ : $P = \\dfrac{3}{4} \\times \\dfrac{2}{3} = \\dfrac{1}{2}$ pour deux rouges. Dans $U_2$ : $\\dfrac{2}{5} \\times \\dfrac{1}{4} = \\dfrac{1}{10}$.\nb) Probabilités totales : $P(R_1 \\cap R_2) = \\dfrac{1}{6} \\times \\dfrac{1}{2} + \\dfrac{5}{6} \\times \\dfrac{1}{10}$ $= \\dfrac{1}{12} + \\dfrac{1}{12} = \\dfrac{1}{6}$.\nc) $P_{R_1 \\cap R_2}(U_1) = \\dfrac{1/12}{1/6} = \\dfrac{1}{2}$.\nL'urne $U_1$ n'avait qu'une chance sur six d'être choisie ; après deux rouges, c'est une chance sur deux.\nd) $P(R_1) = \\dfrac{1}{6} \\times \\dfrac{3}{4} + \\dfrac{5}{6} \\times \\dfrac{2}{5} = \\dfrac{1}{8} + \\dfrac{1}{3} = \\dfrac{11}{24}$.\ne) $P(R_1) \\times P(R_2) = \\left(\\dfrac{11}{24}\\right)^2 = \\dfrac{121}{576} \\approx 0{,}210$, alors que $P(R_1 \\cap R_2) = \\dfrac{1}{6} \\approx 0{,}167$.\nCe n'est pas égal : $R_1$ et $R_2$ ne sont pas indépendants.\n⚠️ En b), on ne multiplie pas $P(R_1)$ par $P(R_2)$ : on additionne les chemins, urne par urne.\n⭐ Sur le dessin : les deux chemins « rouge, rouge » pèsent chacun $\\dfrac{1}{12}$, alors que les urnes pèsent $\\dfrac{1}{6}$ et $\\dfrac{5}{6}$.",
           schema: arbre3([
             { label: "U1", proba: "1/6", enfants: [{ label: "R1", proba: "3/4", enfants: [{ label: "R2", proba: "2/3" }, { label: "V2", proba: "1/3" }] }, { label: "V1", proba: "1/4" }] },
             { label: "U2", proba: "5/6", enfants: [{ label: "R1", proba: "2/5", enfants: [{ label: "R2", proba: "1/4" }, { label: "V2", proba: "3/4" }] }, { label: "V1", proba: "3/5" }] },
@@ -479,14 +482,14 @@ export const exercicesProbabiliteConditionnelleTerminale: FicheExercicesData = {
         {
           titre: "Le bit qui traverse les relais",
           enonce:
-            "Un bit ($0$ ou $1$) traverse une chaîne de relais. Chaque relais transmet le bit reçu correctement avec la probabilité $0{,}9$ et l'inverse avec la probabilité $0{,}1$, indépendamment des autres. On envoie un $1$. On note $p_n$ la probabilité que le bit soit correct après $n$ relais : $p_0 = 1$.\na) À l'aide d'un arbre, montrer que $p_{n+1} = 0{,}8p_n + 0{,}1$.\nb) On pose $v_n = p_n - 0{,}5$. Montrer que $(v_n)$ est géométrique, puis que $p_n = 0{,}5 + 0{,}5 \\times 0{,}8^n$.\nc) Déterminer la limite de $(p_n)$. Interpréter.\nd) Combien de relais au plus peut-on traverser pour que $p_n \\geqslant 0{,}75$ ?\ne) L'émetteur envoie $0$ ou $1$ avec la même probabilité. Après $2$ relais, on reçoit un $1$. Quelle est la probabilité qu'on ait envoyé un $1$ ?",
+            "Un bit ($0$ ou $1$) traverse une chaîne de relais. Chaque relais transmet le bit reçu correctement avec la probabilité $0{,}9$ et l'inverse avec la probabilité $0{,}1$, indépendamment des autres. On envoie un $1$. On note $p_n$ la probabilité que le bit soit correct après $n$ relais : $p_0 = 1$.\na) À l'aide d'un arbre, montrer que $p_{n+1} = 0{,}8p_n + 0{,}1$.\nb) On pose $v_n = p_n - 0{,}5$. Montrer que $(v_n)$ est géométrique.\nc) En déduire que $p_n = 0{,}5 + 0{,}5 \\times 0{,}8^n$.\nd) Déterminer la limite de $(p_n)$.\ne) Interpréter ce résultat.\nf) Combien de relais au plus peut-on traverser pour que $p_n \\geqslant 0{,}75$ ?\ng) L'émetteur envoie $0$ ou $1$ avec la même probabilité. Après $2$ relais, on reçoit un $1$. Quelle est la probabilité qu'on ait envoyé un $1$ ?",
           reponses: [
-            { question: "c)", attendu: "0.5" },
-            { question: "d)", attendu: "3" },
-            { question: "e)", attendu: "0.82" },
+            { question: "d)", attendu: "0.5" },
+            { question: "f)", attendu: "3" },
+            { question: "g)", attendu: "0.82" },
           ],
           correction:
-            "a) Après $n$ relais, le bit est correct ($p_n$) ou faux ($1 - p_n$). Au relais suivant : correct puis transmis, ou faux puis inversé.\n$p_{n+1} = 0{,}9p_n + 0{,}1(1 - p_n) = 0{,}8p_n + 0{,}1$.\nb) $v_{n+1} = p_{n+1} - 0{,}5 = 0{,}8p_n - 0{,}4$ $= 0{,}8(p_n - 0{,}5) = 0{,}8v_n$.\n$(v_n)$ est géométrique de raison $0{,}8$, avec $v_0 = 0{,}5$. Donc $v_n = 0{,}5 \\times 0{,}8^n$ et $p_n = 0{,}5 + 0{,}5 \\times 0{,}8^n$.\nc) $-1 < 0{,}8 < 1$, donc $0{,}8^n \\to 0$ et $\\lim p_n = 0{,}5$.\nAprès beaucoup de relais, le bit reçu est correct une fois sur deux : il ne dit plus rien sur le bit envoyé.\nd) $p_n \\geqslant 0{,}75$ équivaut à $0{,}5 \\times 0{,}8^n \\geqslant 0{,}25$, soit $0{,}8^n \\geqslant 0{,}5$.\n$0{,}8^3 = 0{,}512$ et $0{,}8^4 = 0{,}4096$ : au plus $3$ relais.\ne) $p_2 = 0{,}82$. On reçoit $1$ si on a envoyé $1$ et qu'il est resté correct, ou envoyé $0$ et qu'il a été inversé.\n$P(\\text{reçu } 1) = 0{,}5 \\times 0{,}82 + 0{,}5 \\times 0{,}18 = 0{,}5$, donc la probabilité cherchée vaut $\\dfrac{0{,}41}{0{,}5} = 0{,}82$.\n⚠️ En d), le sens change : $0{,}8^n$ DIMINUE quand $n$ augmente, donc la condition est vraie pour les PETITS $n$.\n⭐ Sur le dessin, une graduation vaut $0{,}1$ : les points descendent vers la droite $y = 5$, c'est-à-dire $p = 0{,}5$.",
+            "a) Après $n$ relais, le bit est correct ($p_n$) ou faux ($1 - p_n$). Au relais suivant : correct puis transmis, ou faux puis inversé.\n$p_{n+1} = 0{,}9p_n + 0{,}1(1 - p_n) = 0{,}8p_n + 0{,}1$.\nb) $v_{n+1} = p_{n+1} - 0{,}5 = 0{,}8p_n - 0{,}4$ $= 0{,}8(p_n - 0{,}5) = 0{,}8v_n$.\n$(v_n)$ est géométrique de raison $0{,}8$, avec $v_0 = 0{,}5$.\nc) Donc $v_n = 0{,}5 \\times 0{,}8^n$ et $p_n = 0{,}5 + 0{,}5 \\times 0{,}8^n$.\nd) $-1 < 0{,}8 < 1$, donc $0{,}8^n \\to 0$ et $\\lim p_n = 0{,}5$.\ne) Après beaucoup de relais, le bit reçu est correct une fois sur deux : il ne dit plus rien sur le bit envoyé.\nf) $p_n \\geqslant 0{,}75$ équivaut à $0{,}5 \\times 0{,}8^n \\geqslant 0{,}25$, soit $0{,}8^n \\geqslant 0{,}5$.\n$0{,}8^3 = 0{,}512$ et $0{,}8^4 = 0{,}4096$ : au plus $3$ relais.\ng) $p_2 = 0{,}82$. On reçoit $1$ si on a envoyé $1$ et qu'il est resté correct, ou envoyé $0$ et qu'il a été inversé.\n$P(\\text{reçu } 1) = 0{,}5 \\times 0{,}82 + 0{,}5 \\times 0{,}18 = 0{,}5$, donc la probabilité cherchée vaut $\\dfrac{0{,}41}{0{,}5} = 0{,}82$.\n⚠️ En f), le sens change : $0{,}8^n$ DIMINUE quand $n$ augmente, donc la condition est vraie pour les PETITS $n$.\n⭐ Sur le dessin, une graduation vaut $0{,}1$ : les points descendent vers la droite $y = 5$, c'est-à-dire $p = 0{,}5$.",
           schema: repere([-1, 9, -1, 11], [], termes(0, [10, 9, 8.2, 7.56, 7.05, 6.64, 6.31, 6.05, 5.84]), 5, true),
           micros: ["proba_totales", "proba_inverse_bayes", "proba_conditionnelle_defi"],
         },

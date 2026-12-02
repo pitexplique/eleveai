@@ -355,9 +355,9 @@ export const exercicesInfoPointMoyenPremiere: FicheExercicesData = {
         {
           titre: "La population d'une ville",
           enonce:
-            "La population d'une ville, en MILLIERS d'habitants, a été relevée tous les cinq ans (modèle) : $20$ en $2000$, $22$ en $2005$, $24$ en $2010$, $28$ en $2015$, $31$ en $2020$. On note $x$ le nombre de périodes de cinq ans depuis $2000$ ($x = 0$ pour $2000$).\na) Calculer les coordonnées du point moyen $G$. Est-ce un point du nuage ?\nb) Un tableur propose la droite d'ajustement $y = 2{,}8x + 19{,}4$. Passe-t-elle par $G$ ?\nc) Que signifie le nombre $2{,}8$ ?",
+            "La population d'une ville, en MILLIERS d'habitants, a été relevée tous les cinq ans (modèle) : $20$ en $2000$, $22$ en $2005$, $24$ en $2010$, $28$ en $2015$, $31$ en $2020$. On note $x$ le nombre de périodes de cinq ans depuis $2000$ ($x = 0$ pour $2000$).\na) Calculer les coordonnées du point moyen $G$.\nb) Le point $G$ est-il un point du nuage ?\nc) Un tableur propose la droite d'ajustement $y = 2{,}8x + 19{,}4$. Passe-t-elle par $G$ ?\nd) Que signifie le nombre $2{,}8$ ?",
           correction:
-            "a) $\\overline{x} = \\dfrac{0 + 1 + 2 + 3 + 4}{5} = 2$ ; $\\overline{y} = \\dfrac{20 + 22 + 24 + 28 + 31}{5} = \\dfrac{125}{5} = 25$. Donc $G(2 ; 25)$.\nCe n'est pas un point du nuage : en $2010$ ($x = 2$), la ville comptait $24$ milliers d'habitants, pas $25$.\nb) $2{,}8 \\times 2 + 19{,}4 = 5{,}6 + 19{,}4 = 25$. Oui, elle passe par $G$.\nc) Chaque période de cinq ans, la population augmente d'environ $2{,}8$ milliers, soit $2\\,800$ habitants.\n⭐ Le tableur calcule la droite ; nous, on sait la VÉRIFIER, en un calcul.",
+            "a) $\\overline{x} = \\dfrac{0 + 1 + 2 + 3 + 4}{5} = 2$ ; $\\overline{y} = \\dfrac{20 + 22 + 24 + 28 + 31}{5} = \\dfrac{125}{5} = 25$. Donc $G(2 ; 25)$.\nb) Ce n'est pas un point du nuage : en $2010$ ($x = 2$), la ville comptait $24$ milliers d'habitants, pas $25$.\nc) $2{,}8 \\times 2 + 19{,}4 = 5{,}6 + 19{,}4 = 25$. Oui, elle passe par $G$.\nd) Chaque période de cinq ans, la population augmente d'environ $2{,}8$ milliers, soit $2\\,800$ habitants.\n⭐ Le tableur calcule la droite ; nous, on sait la VÉRIFIER, en un calcul.",
           schema: ecranSeulement(
             tableauProba(
               ["x", "0", "1", "2", "3", "4", "Moyenne"],
@@ -366,9 +366,9 @@ export const exercicesInfoPointMoyenPremiere: FicheExercicesData = {
             ),
           ),
           reponses: [
-            { question: "a) G", attendu: "(2 ; 25)", ordre: true },
-            { question: "a) point du nuage ?", attendu: ["non", "faux"] },
-            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "(2 ; 25)", ordre: true },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["oui", "vrai"] },
           ],
           micros: ["info_point_moyen_calculer", "info_point_moyen_droite"],
         },
@@ -419,9 +419,9 @@ export const exercicesInfoPointMoyenPremiere: FicheExercicesData = {
         {
           titre: "Le niveau de la mer",
           enonce:
-            "Dans un port, on a relevé l'élévation du niveau moyen de la mer, en cm, par rapport à l'an $2000$ (modèle). En abscisse, le nombre de périodes de cinq ans depuis $2000$ : $(0 ; 0)$, $(1 ; 2)$, $(2 ; 4)$, $(3 ; 4)$, $(4 ; 5)$.\na) Calculer les coordonnées du point moyen $G$, et le placer.\nb) Deux élèves proposent une droite : Inès $y = 1{,}2x + 0{,}6$ (bleue), Hugo $y = -x + 5$ (orange). Vérifier que les deux passent par $G$.\nc) Laquelle ajuste le nuage ? Pourquoi passer par $G$ ne suffit-il pas ?\nd) D'après la droite d'Inès, de combien la mer monte-t-elle en cinq ans ? en un an, en mm ?",
+            "Dans un port, on a relevé l'élévation du niveau moyen de la mer, en cm, par rapport à l'an $2000$ (modèle). En abscisse, le nombre de périodes de cinq ans depuis $2000$ : $(0 ; 0)$, $(1 ; 2)$, $(2 ; 4)$, $(3 ; 4)$, $(4 ; 5)$.\na) Calculer les coordonnées du point moyen $G$, et le placer.\nb) Deux élèves proposent une droite : Inès $y = 1{,}2x + 0{,}6$ (bleue), Hugo $y = -x + 5$ (orange). Vérifier que les deux passent par $G$.\nc) Laquelle des deux droites ajuste le nuage ?\nd) Pourquoi passer par $G$ ne suffit-il pas ?\ne) D'après la droite d'Inès, de combien la mer monte-t-elle en cinq ans ?\nf) D'après la droite d'Inès, de combien la mer monte-t-elle en un an, en mm ?",
           correction:
-            "a) $\\overline{x} = \\dfrac{0 + 1 + 2 + 3 + 4}{5} = 2$ ; $\\overline{y} = \\dfrac{0 + 2 + 4 + 4 + 5}{5} = \\dfrac{15}{5} = 3$. Donc $G(2 ; 3)$.\nb) Inès : $1{,}2 \\times 2 + 0{,}6 = 2{,}4 + 0{,}6 = 3$. Hugo : $-2 + 5 = 3$. Les deux passent par $G$.\nc) Le nuage est croissant : seule la droite d'Inès (coefficient positif) suit la tendance. Celle d'Hugo descend.\nPasser par $G$ est NÉCESSAIRE pour une droite d'ajustement, mais pas SUFFISANT : une infinité de droites passent par $G$.\nd) Le coefficient $1{,}2$ : $1{,}2$ cm tous les cinq ans, soit $12$ mm en $5$ ans, donc $2{,}4$ mm par an.",
+            "a) $\\overline{x} = \\dfrac{0 + 1 + 2 + 3 + 4}{5} = 2$ ; $\\overline{y} = \\dfrac{0 + 2 + 4 + 4 + 5}{5} = \\dfrac{15}{5} = 3$. Donc $G(2 ; 3)$.\nb) Inès : $1{,}2 \\times 2 + 0{,}6 = 2{,}4 + 0{,}6 = 3$. Hugo : $-2 + 5 = 3$. Les deux passent par $G$.\nc) Le nuage est croissant : seule la droite d'Inès (coefficient positif) suit la tendance. Celle d'Hugo descend.\nd) Passer par $G$ est NÉCESSAIRE pour une droite d'ajustement, mais pas SUFFISANT : une infinité de droites passent par $G$.\ne) Le coefficient $1{,}2$ : $1{,}2$ cm tous les cinq ans.\nf) $1{,}2$ cm, soit $12$ mm en $5$ ans, donc $12 \\div 5 = 2{,}4$ mm par an.",
           schema: repere([-1, 5, -1, 7], [{ q: [0, 1.2, 0.6] }, { q: [0, -1, 5], couleur: ORANGE }], [
             { x: 0, y: 0 },
             { x: 1, y: 2 },
@@ -433,8 +433,8 @@ export const exercicesInfoPointMoyenPremiere: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "(2 ; 3)", ordre: true },
             { question: "c)", attendu: ["Inès", "la droite d'Inès", "y = 1,2x + 0,6"] },
-            { question: "d) en cinq ans", attendu: "1,2 cm" },
-            { question: "d) en un an", attendu: "2,4 mm" },
+            { question: "e)", attendu: "1,2 cm" },
+            { question: "f)", attendu: "2,4 mm" },
           ],
           micros: ["info_point_moyen_calculer", "info_point_moyen_placer", "info_point_moyen_droite"],
         },
@@ -458,28 +458,28 @@ export const exercicesInfoPointMoyenPremiere: FicheExercicesData = {
         {
           titre: "Deux groupes, un point moyen",
           enonce:
-            "Un nuage est formé de deux groupes de points. Le groupe $A$ a $4$ points et pour point moyen $G_A(2 ; 3)$. Le groupe $B$ a $6$ points et pour point moyen $G_B(7 ; 8)$.\na) Quelle est la somme des abscisses du groupe $A$ ? du groupe $B$ ?\nb) Calculer les coordonnées du point moyen $G$ des $10$ points.\nc) Léo dit : « $G$ est le milieu de $G_A$ et $G_B$. » Qu'en penser ? Placer les trois points.",
+            "Un nuage est formé de deux groupes de points. Le groupe $A$ a $4$ points et pour point moyen $G_A(2 ; 3)$. Le groupe $B$ a $6$ points et pour point moyen $G_B(7 ; 8)$.\na) Quelle est la somme des abscisses du groupe $A$ ?\nb) Quelle est la somme des abscisses du groupe $B$ ?\nc) Calculer les coordonnées du point moyen $G$ des $10$ points.\nd) Léo dit : « $G$ est le milieu de $G_A$ et $G_B$. » Qu'en penser ?\ne) Placer les trois points.",
           correction:
-            "a) Groupe $A$ : $4 \\times 2 = 8$. Groupe $B$ : $6 \\times 7 = 42$.\nb) $\\overline{x} = \\dfrac{8 + 42}{10} = 5$.\nPour les ordonnées : $4 \\times 3 = 12$ et $6 \\times 8 = 48$, donc $\\overline{y} = \\dfrac{12 + 48}{10} = 6$.\n$G(5 ; 6)$.\nc) Le milieu de $G_A$ et $G_B$ serait $(4{,}5 ; 5{,}5)$. Léo a tort : le groupe $B$ a plus de points, il « tire » $G$ vers lui.\n$G$ est bien sur le segment $[G_A G_B]$, mais plus près de $G_B$.\n⚠️ On ne fait pas la moyenne de deux moyennes de groupes de tailles différentes.",
+            "a) Groupe $A$ : $4 \\times 2 = 8$.\nb) Groupe $B$ : $6 \\times 7 = 42$.\nc) $\\overline{x} = \\dfrac{8 + 42}{10} = 5$.\nPour les ordonnées : $4 \\times 3 = 12$ et $6 \\times 8 = 48$, donc $\\overline{y} = \\dfrac{12 + 48}{10} = 6$.\n$G(5 ; 6)$.\nd) Le milieu de $G_A$ et $G_B$ serait $(4{,}5 ; 5{,}5)$. Léo a tort : le groupe $B$ a plus de points, il « tire » $G$ vers lui.\ne) $G$ est bien sur le segment $[G_A G_B]$, mais plus près de $G_B$.\n⚠️ On ne fait pas la moyenne de deux moyennes de groupes de tailles différentes.",
           schema: repere([-1, 9, -1, 9], [{ pts: [[2, 3], [7, 8]] }], [
             { x: 2, y: 3, label: "A" },
             { x: 7, y: 8, label: "B" },
             { x: 5, y: 6, label: "G" },
           ]),
           reponses: [
-            { question: "a) groupe A", attendu: "8" },
-            { question: "a) groupe B", attendu: "42" },
-            { question: "b)", attendu: "(5 ; 6)", ordre: true },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "8" },
+            { question: "b)", attendu: "42" },
+            { question: "c)", attendu: "(5 ; 6)", ordre: true },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           micros: ["info_point_moyen_calculer", "info_point_moyen_placer"],
         },
         {
           titre: "Les forfaits mobiles",
           enonce:
-            "Cinq forfaits mobiles (modèle) : en abscisse, les données incluses en DIZAINES de Go ; en ordonnée, le prix mensuel en euros. Points : $(1 ; 4)$, $(2 ; 6)$, $(4 ; 7)$, $(5 ; 10)$, $(8 ; 13)$.\na) Calculer les coordonnées du point moyen $G$.\nb) Vérifier que la droite $y = 1{,}1x + 3{,}6$ passe par $G$. Placer le nuage, $G$ et la droite.\nc) Pour chaque forfait, calculer le prix « attendu » par la droite. Quel forfait est le plus cher par rapport à la droite ? le plus avantageux ?",
+            "Cinq forfaits mobiles (modèle) : en abscisse, les données incluses en DIZAINES de Go ; en ordonnée, le prix mensuel en euros. Points : $(1 ; 4)$, $(2 ; 6)$, $(4 ; 7)$, $(5 ; 10)$, $(8 ; 13)$.\na) Calculer les coordonnées du point moyen $G$.\nb) Vérifier que la droite $y = 1{,}1x + 3{,}6$ passe par $G$.\nc) Placer le nuage, $G$ et la droite.\nd) Pour chaque forfait, calculer le prix « attendu » par la droite.\ne) Quel forfait est le plus cher par rapport à la droite ?\nf) Quel forfait est le plus avantageux par rapport à la droite ?",
           correction:
-            "a) $\\overline{x} = \\dfrac{1 + 2 + 4 + 5 + 8}{5} = \\dfrac{20}{5} = 4$ ; $\\overline{y} = \\dfrac{4 + 6 + 7 + 10 + 13}{5} = \\dfrac{40}{5} = 8$. Donc $G(4 ; 8)$.\nb) $1{,}1 \\times 4 + 3{,}6 = 4{,}4 + 3{,}6 = 8$ : la droite passe par $G$.\nc) Prix attendus : $4{,}70$ € ; $5{,}80$ € ; $8$ € ; $9{,}10$ € ; $12{,}40$ €.\nÉcarts (prix réel − prix attendu) : $-0{,}70$ ; $+0{,}20$ ; $-1$ ; $+0{,}90$ ; $+0{,}60$.\nLe plus cher par rapport à la droite : le forfait de $50$ Go ($+0{,}90$ €).\nLe plus avantageux : celui de $40$ Go ($1$ € de moins que prévu).\n⭐ La droite sert d'étalon : un point sous la droite est « bon marché » pour ce qu'il offre.",
+            "a) $\\overline{x} = \\dfrac{1 + 2 + 4 + 5 + 8}{5} = \\dfrac{20}{5} = 4$ ; $\\overline{y} = \\dfrac{4 + 6 + 7 + 10 + 13}{5} = \\dfrac{40}{5} = 8$. Donc $G(4 ; 8)$.\nb) $1{,}1 \\times 4 + 3{,}6 = 4{,}4 + 3{,}6 = 8$ : la droite passe par $G$.\nc) On place les cinq points, $G(4 ; 8)$, puis la droite, qui passe par $(0 ; 3{,}6)$ et par $G$ : voir le dessin.\nd) Prix attendus : $4{,}70$ € ; $5{,}80$ € ; $8$ € ; $9{,}10$ € ; $12{,}40$ €.\ne) Écarts (prix réel − prix attendu) : $-0{,}70$ ; $+0{,}20$ ; $-1$ ; $+0{,}90$ ; $+0{,}60$.\nLe plus cher par rapport à la droite : le forfait de $50$ Go ($+0{,}90$ €).\nf) Le plus avantageux : celui de $40$ Go ($1$ € de moins que prévu).\n⭐ La droite sert d'étalon : un point sous la droite est « bon marché » pour ce qu'il offre.",
           schema: repere([-1, 9, -1, 14], [{ q: [0, 1.1, 3.6] }], [
             { x: 1, y: 4 },
             { x: 2, y: 6 },
@@ -490,8 +490,8 @@ export const exercicesInfoPointMoyenPremiere: FicheExercicesData = {
           ], undefined, true),
           reponses: [
             { question: "a)", attendu: "(4 ; 8)", ordre: true },
-            { question: "c) le plus cher", attendu: ["50", "50 Go", "(5 ; 10)"], ordre: true },
-            { question: "c) le plus avantageux", attendu: ["40", "40 Go", "(4 ; 7)"], ordre: true },
+            { question: "e)", attendu: ["50", "50 Go", "(5 ; 10)"], ordre: true },
+            { question: "f)", attendu: ["40", "40 Go", "(4 ; 7)"], ordre: true },
           ],
           micros: ["info_point_moyen_calculer", "info_point_moyen_placer", "info_point_moyen_droite"],
         },

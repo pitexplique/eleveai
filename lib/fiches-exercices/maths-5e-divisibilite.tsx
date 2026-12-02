@@ -451,16 +451,16 @@ export const exercicesDivisibilite5e: FicheExercicesData = {
           micros: ["div_critere_3_9", "div_critere_2_5_10", "div_defi"],
         },
         {
-          enonce: "a) Liste les diviseurs de $32$, puis ceux de $48$.\nb) Quels sont leurs diviseurs communs ? Quel est le plus grand ?\nc) Utilise-le pour simplifier la fraction $\\dfrac{32}{48}$ en une seule étape.",
+          enonce: "a) Liste les diviseurs de $32$, puis ceux de $48$.\nb) Quels sont leurs diviseurs communs ?\nc) Quel est le plus grand de ces diviseurs communs ?\nd) Utilise ce plus grand diviseur commun pour simplifier la fraction $\\dfrac{32}{48}$ en une seule étape.",
           reponses: [
             { question: "a) 32", attendu: "1 ; 2 ; 4 ; 8 ; 16 ; 32" },
             { question: "a) 48", attendu: "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 16 ; 24 ; 48" },
-            { question: "b) comm.", attendu: "1 ; 2 ; 4 ; 8 ; 16" },
-            { question: "b) max", attendu: "16" },
-            { question: "c)", attendu: ["2/3"], exact: true },
+            { question: "b)", attendu: "1 ; 2 ; 4 ; 8 ; 16" },
+            { question: "c)", attendu: "16" },
+            { question: "d)", attendu: ["2/3"], exact: true },
           ],
           correction:
-            "a) Par paires. $32 = 1 \\times 32 = 2 \\times 16 = 4 \\times 8$ ; $3$ et $5$ ne tombent pas juste, et $6 \\times 6 = 36$ dépasse $32$. Diviseurs de $32$ : $1$, $2$, $4$, $8$, $16$, $32$.\n$48 = 1 \\times 48 = 2 \\times 24 = 3 \\times 16 = 4 \\times 12 = 6 \\times 8$. Diviseurs de $48$ : $1$, $2$, $3$, $4$, $6$, $8$, $12$, $16$, $24$, $48$.\nb) Les nombres présents dans les deux listes : $1$, $2$, $4$, $8$ et $16$. Le plus grand est $16$.\nc) Je divise le haut et le bas par $16$ : $32 \\div 16 = 2$ et $48 \\div 16 = 3$. Donc $\\dfrac{32}{48} = \\dfrac{2}{3}$.\n⭐ Diviser par $2$ quatre fois de suite marche aussi, mais en quatre étapes.\n⛔ Le piège : prendre $32$ comme diviseur commun parce qu'il divise $32$. $48 = 32 \\times 1 + 16$ : il reste $16$.\nRéponse : b) $1$, $2$, $4$, $8$, $16$ ; le plus grand est $16$ ; c) $\\dfrac{32}{48} = \\dfrac{2}{3}$.",
+            "a) Par paires. $32 = 1 \\times 32 = 2 \\times 16 = 4 \\times 8$ ; $3$ et $5$ ne tombent pas juste, et $6 \\times 6 = 36$ dépasse $32$. Diviseurs de $32$ : $1$, $2$, $4$, $8$, $16$, $32$.\n$48 = 1 \\times 48 = 2 \\times 24 = 3 \\times 16 = 4 \\times 12 = 6 \\times 8$. Diviseurs de $48$ : $1$, $2$, $3$, $4$, $6$, $8$, $12$, $16$, $24$, $48$.\nb) Les nombres présents dans les deux listes : $1$, $2$, $4$, $8$ et $16$.\nc) Le plus grand est $16$.\nd) Je divise le haut et le bas par $16$ : $32 \\div 16 = 2$ et $48 \\div 16 = 3$. Donc $\\dfrac{32}{48} = \\dfrac{2}{3}$.\n⭐ Diviser par $2$ quatre fois de suite marche aussi, mais en quatre étapes.\n⛔ Le piège : prendre $32$ comme diviseur commun parce qu'il divise $32$. $48 = 32 \\times 1 + 16$ : il reste $16$.\nRéponse : b) $1$, $2$, $4$, $8$, $16$ ; c) $16$ ; d) $\\dfrac{32}{48} = \\dfrac{2}{3}$.",
           schema: venn({ aSeul: ["32"], commun: ["1", "2", "4", "8", "16"], bSeul: ["3", "6", "12", "24", "48"] }, { a: "de 32", b: "de 48", e: "diviseurs" }),
           micros: ["div_lister_diviseurs", "div_defi"],
         },
@@ -492,15 +492,15 @@ export const exercicesDivisibilite5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Noé a $38$ jetons. Il veut les ranger en un rectangle plein de $6$ colonnes, sans qu'il en reste.\na) Est-ce possible ? Explique avec la table de $6$.\nb) Combien de jetons doit-il enlever, au minimum, pour y arriver ? Et combien doit-il en ajouter, au minimum ?\nc) Avec ses $38$ jetons, quels nombres de colonnes permettent un rectangle plein, avec au moins $2$ colonnes et $2$ rangées ?",
+            "Noé a $38$ jetons. Il veut les ranger en un rectangle plein de $6$ colonnes, sans qu'il en reste.\na) Est-ce possible ?\nb) Explique ta réponse avec la table de $6$.\nc) Combien de jetons doit-il enlever, au minimum, pour y arriver ?\nd) Combien de jetons doit-il ajouter, au minimum, pour y arriver ?\ne) Avec ses $38$ jetons, quels nombres de colonnes permettent un rectangle plein, avec au moins $2$ colonnes et $2$ rangées ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
-            { question: "enlever", attendu: "2" },
-            { question: "ajouter", attendu: "4" },
-            { question: "c)", attendu: "2 ; 19" },
+            { question: "c)", attendu: "2" },
+            { question: "d)", attendu: "4" },
+            { question: "e)", attendu: "2 ; 19" },
           ],
           correction:
-            "a) $6 \\times 6 = 36$ et $6 \\times 7 = 42$ : $38$ est entre les deux, ce n'est pas un multiple de $6$. $38 = 6 \\times 6 + 2$ : avec $6$ rangées de $6$, il reste $2$ jetons, comme sur le dessin.\nb) Enlever : je descends au multiple de $6$ juste en dessous, $36$. Il enlève $38 - 36 = 2$ jetons.\nAjouter : je monte au multiple de $6$ juste au-dessus, $42$. Il ajoute $42 - 38 = 4$ jetons.\nc) Les diviseurs de $38$ : $1 \\times 38$, $2 \\times 19$. $3$, $4$, $5$ et $6$ ne tombent pas juste, et $7 \\times 7 = 49$ dépasse $38$. Avec au moins $2$ colonnes et $2$ rangées : $2$ colonnes (de $19$ jetons de haut) ou $19$ colonnes (de $2$ jetons de haut).\n⛔ Le piège du b) : répondre $4$ pour « enlever » en visant $42$. Enlever fait DESCENDRE : le multiple de $6$ visé est $36$.\nRéponse : a) non, il reste $2$ jetons ; b) enlever $2$ jetons, ou en ajouter $4$ ; c) $2$ ou $19$ colonnes.",
+            "a) Non.\nb) $6 \\times 6 = 36$ et $6 \\times 7 = 42$ : $38$ est entre les deux, ce n'est pas un multiple de $6$. $38 = 6 \\times 6 + 2$ : avec $6$ rangées de $6$, il reste $2$ jetons, comme sur le dessin.\nc) Enlever : je descends au multiple de $6$ juste en dessous, $36$. Il enlève $38 - 36 = 2$ jetons.\nd) Ajouter : je monte au multiple de $6$ juste au-dessus, $42$. Il ajoute $42 - 38 = 4$ jetons.\ne) Les diviseurs de $38$ : $1 \\times 38$, $2 \\times 19$. $3$, $4$, $5$ et $6$ ne tombent pas juste, et $7 \\times 7 = 49$ dépasse $38$. Avec au moins $2$ colonnes et $2$ rangées : $2$ colonnes (de $19$ jetons de haut) ou $19$ colonnes (de $2$ jetons de haut).\n⛔ Le piège du c) : répondre $4$ pour « enlever » en visant $42$. Enlever fait DESCENDRE : le multiple de $6$ visé est $36$.\nRéponse : a) non ; b) $38 = 6 \\times 6 + 2$, il reste $2$ jetons ; c) enlever $2$ jetons ; d) ajouter $4$ jetons ; e) $2$ ou $19$ colonnes.",
           schema: rangement(38, 6),
           micros: ["div_multiple_diviseur", "div_lister_diviseurs", "div_defi"],
         },
@@ -536,15 +536,15 @@ export const exercicesDivisibilite5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Deux petits robots, programmés en cours de technologie, avancent sur une règle graduée. Tous deux partent de $0$. Le robot A fait des pas de $3$ cm, le robot B des pas de $5$ cm.\na) Écris les graduations où le robot A se pose, jusqu'à $50$ cm.\nb) Même question pour le robot B.\nc) Sur quelles graduations se posent-ils tous les deux ? Quelle est la première ?",
+            "Deux petits robots, programmés en cours de technologie, avancent sur une règle graduée. Tous deux partent de $0$. Le robot A fait des pas de $3$ cm, le robot B des pas de $5$ cm.\na) Écris les graduations où le robot A se pose, jusqu'à $50$ cm.\nb) Même question pour le robot B.\nc) Sur quelles graduations se posent-ils tous les deux ?\nd) Quelle est la première graduation où ils se posent tous les deux ?",
           reponses: [
             { question: "a)", attendu: "3 ; 6 ; 9 ; 12 ; 15 ; 18 ; 21 ; 24 ; 27 ; 30 ; 33 ; 36 ; 39 ; 42 ; 45 ; 48" },
             { question: "b)", attendu: "5 ; 10 ; 15 ; 20 ; 25 ; 30 ; 35 ; 40 ; 45 ; 50" },
-            { question: "c) tous", attendu: "15 ; 30 ; 45" },
-            { question: "c) 1re", attendu: "15" },
+            { question: "c)", attendu: "15 ; 30 ; 45" },
+            { question: "d)", attendu: "15" },
           ],
           correction:
-            "a) Le robot A se pose sur les multiples de $3$ : $3$, $6$, $9$, $12$, $15$, $18$, $21$, $24$, $27$, $30$, $33$, $36$, $39$, $42$, $45$, $48$.\nb) Le robot B se pose sur les multiples de $5$ : $5$, $10$, $15$, $20$, $25$, $30$, $35$, $40$, $45$, $50$.\nc) Ils se posent tous les deux sur les nombres des deux listes : $15$, $30$ et $45$. Ce sont les multiples communs à $3$ et à $5$. Le premier est $15$.\n⭐ $15$, $30$ et $45$ sont les multiples de $15$ : les deux robots se retrouvent tous les $15$ cm.\n⛔ Le piège : comparer seulement le début des deux listes et répondre « jamais ». Il faut aller assez loin : la première rencontre est à $15$ cm.\nRéponse : c) sur $15$, $30$ et $45$ cm ; la première est $15$ cm.",
+            "a) Le robot A se pose sur les multiples de $3$ : $3$, $6$, $9$, $12$, $15$, $18$, $21$, $24$, $27$, $30$, $33$, $36$, $39$, $42$, $45$, $48$.\nb) Le robot B se pose sur les multiples de $5$ : $5$, $10$, $15$, $20$, $25$, $30$, $35$, $40$, $45$, $50$.\nc) Ils se posent tous les deux sur les nombres des deux listes : $15$, $30$ et $45$. Ce sont les multiples communs à $3$ et à $5$.\nd) Le premier est $15$.\n⭐ $15$, $30$ et $45$ sont les multiples de $15$ : les deux robots se retrouvent tous les $15$ cm.\n⛔ Le piège : comparer seulement le début des deux listes et répondre « jamais ». Il faut aller assez loin : la première rencontre est à $15$ cm.\nRéponse : c) sur $15$, $30$ et $45$ cm ; d) $15$ cm.",
           schema: frise(50, 3, 5, "robot A : pas de 3 cm", "robot B : pas de 5 cm"),
           micros: ["div_multiple_diviseur"],
         },
@@ -598,13 +598,13 @@ export const exercicesDivisibilite5e: FicheExercicesData = {
         {
           titre: "Pourquoi la règle du 9 marche",
           enonce:
-            "On veut comprendre pourquoi la somme des chiffres dit si un nombre est divisible par $9$. On prend $5\\,427$.\na) Vérifie que $10 = 9 + 1$, $100 = 99 + 1$ et $1\\,000 = 999 + 1$. Les nombres $9$, $99$ et $999$ sont-ils des multiples de $9$ ?\nb) On écrit $5\\,427 = 5 \\times 1\\,000 + 4 \\times 100 + 2 \\times 10 + 7$. Montre que $5\\,427$ s'écrit $5 \\times 999 + 4 \\times 99 + 2 \\times 9$, plus la somme de ses chiffres $5 + 4 + 2 + 7$.\nc) Pourquoi $5 \\times 999 + 4 \\times 99 + 2 \\times 9$ est-il un multiple de $9$ ?\nd) Conclus : $5\\,427$ est-il divisible par $9$ ?",
+            "On veut comprendre pourquoi la somme des chiffres dit si un nombre est divisible par $9$. On prend $5\\,427$.\na) Vérifie que $10 = 9 + 1$, $100 = 99 + 1$ et $1\\,000 = 999 + 1$.\nb) Les nombres $9$, $99$ et $999$ sont-ils des multiples de $9$ ?\nc) On écrit $5\\,427 = 5 \\times 1\\,000 + 4 \\times 100 + 2 \\times 10 + 7$. Montre que $5\\,427$ s'écrit $5 \\times 999 + 4 \\times 99 + 2 \\times 9$, plus la somme de ses chiffres $5 + 4 + 2 + 7$.\nd) Pourquoi $5 \\times 999 + 4 \\times 99 + 2 \\times 9$ est-il un multiple de $9$ ?\ne) Conclus : $5\\,427$ est-il divisible par $9$ ?",
           reponses: [
-            { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $9 + 1 = 10$, $99 + 1 = 100$, $999 + 1 = 1\\,000$. Et $9 = 9 \\times 1$, $99 = 9 \\times 11$, $999 = 9 \\times 111$ : ce sont des multiples de $9$.\nb) Je remplace $1\\,000$ par $999 + 1$, $100$ par $99 + 1$, $10$ par $9 + 1$.\n$5 \\times 1\\,000 = 5 \\times 999 + 5$ ; $4 \\times 100 = 4 \\times 99 + 4$ ; $2 \\times 10 = 2 \\times 9 + 2$.\nEn regroupant : $5 \\times 999 + 4 \\times 99 + 2 \\times 9$, plus $5 + 4 + 2 + 7$. Les chiffres du nombre se retrouvent seuls, additionnés.\nc) $5 \\times 999$, $4 \\times 99$ et $2 \\times 9$ sont des multiples de $9$. Leur somme aussi : $4\\,995 + 396 + 18 = 5\\,409$, et $5\\,409 = 9 \\times 601$.\nd) Il reste la somme des chiffres : $5 + 4 + 2 + 7 = 18$, un multiple de $9$. Un multiple de $9$ plus un multiple de $9$, cela donne un multiple de $9$ : $5\\,427$ est divisible par $9$. Contrôle : $5\\,427 = 9 \\times 603$.\n⭐ Le même raisonnement marche pour $3$, puisque $9$, $99$ et $999$ sont aussi des multiples de $3$.\n⛔ Le piège : croire que la règle est un tour de magie. Elle vient de ce que $10$, $100$ et $1\\,000$ valent « un multiple de $9$, plus $1$ ».\nRéponse : $5\\,427 = 9 \\times 603$ : il est divisible par $9$, et c'est la somme de ses chiffres, $18$, qui le dit.",
+            "a) $9 + 1 = 10$, $99 + 1 = 100$, $999 + 1 = 1\\,000$.\nb) $9 = 9 \\times 1$, $99 = 9 \\times 11$, $999 = 9 \\times 111$ : ce sont des multiples de $9$.\nc) Je remplace $1\\,000$ par $999 + 1$, $100$ par $99 + 1$, $10$ par $9 + 1$.\n$5 \\times 1\\,000 = 5 \\times 999 + 5$ ; $4 \\times 100 = 4 \\times 99 + 4$ ; $2 \\times 10 = 2 \\times 9 + 2$.\nEn regroupant : $5 \\times 999 + 4 \\times 99 + 2 \\times 9$, plus $5 + 4 + 2 + 7$. Les chiffres du nombre se retrouvent seuls, additionnés.\nd) $5 \\times 999$, $4 \\times 99$ et $2 \\times 9$ sont des multiples de $9$. Leur somme aussi : $4\\,995 + 396 + 18 = 5\\,409$, et $5\\,409 = 9 \\times 601$.\ne) Il reste la somme des chiffres : $5 + 4 + 2 + 7 = 18$, un multiple de $9$. Un multiple de $9$ plus un multiple de $9$, cela donne un multiple de $9$ : $5\\,427$ est divisible par $9$. Contrôle : $5\\,427 = 9 \\times 603$.\n⭐ Le même raisonnement marche pour $3$, puisque $9$, $99$ et $999$ sont aussi des multiples de $3$.\n⛔ Le piège : croire que la règle est un tour de magie. Elle vient de ce que $10$, $100$ et $1\\,000$ valent « un multiple de $9$, plus $1$ ».\nRéponse : $5\\,427 = 9 \\times 603$ : il est divisible par $9$, et c'est la somme de ses chiffres, $18$, qui le dit.",
           schema: table(["morceau", "valeur", "table de 9"], [
             ["5 × 999", "4 995", "9 × 555"],
             ["4 × 99", "396", "9 × 44"],
@@ -616,16 +616,16 @@ export const exercicesDivisibilite5e: FicheExercicesData = {
         {
           titre: "Le mur de la salle de bains",
           enonce:
-            "Un mur rectangulaire de $120$ cm sur $90$ cm doit être couvert de carreaux carrés tous identiques, sans en couper aucun. Le côté d'un carreau est un nombre entier de centimètres.\na) Peut-on utiliser des carreaux de $20$ cm de côté ? Et de $15$ cm ?\nb) Combien faut-il de carreaux de $15$ cm ?\nc) Quel est le plus grand carreau possible ? Combien en faut-il ?",
+            "Un mur rectangulaire de $120$ cm sur $90$ cm doit être couvert de carreaux carrés tous identiques, sans en couper aucun. Le côté d'un carreau est un nombre entier de centimètres.\na) Peut-on utiliser des carreaux de $20$ cm de côté ?\nb) Peut-on utiliser des carreaux de $15$ cm de côté ?\nc) Combien faut-il de carreaux de $15$ cm ?\nd) Quel est le plus grand carreau possible ?\ne) Combien faut-il de ces plus grands carreaux ?",
           reponses: [
-            { question: "a) 20", attendu: ["non", "faux"] },
-            { question: "a) 15", attendu: ["oui", "vrai"] },
-            { question: "b)", attendu: "48" },
-            { question: "c) côté", attendu: "30" },
-            { question: "c) nb", attendu: "12" },
+            { question: "a)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "48" },
+            { question: "d)", attendu: "30" },
+            { question: "e)", attendu: "12" },
           ],
           correction:
-            "Le côté du carreau doit tenir un nombre entier de fois dans $120$ ET dans $90$ : c'est un diviseur commun aux deux.\na) $120 = 20 \\times 6$, mais $90 = 20 \\times 4 + 10$ : il resterait une bande de $10$ cm. Pas de carreaux de $20$ cm.\n$120 = 15 \\times 8$ et $90 = 15 \\times 6$ : les carreaux de $15$ cm conviennent.\nb) $8$ carreaux dans la longueur, $6$ dans la hauteur : $8 \\times 6 = 48$ carreaux.\nc) Je liste les diviseurs de $90$, le plus petit des deux nombres : $1$, $2$, $3$, $5$, $6$, $9$, $10$, $15$, $18$, $30$, $45$, $90$. Je les teste dans $120$, en partant du plus grand : $90$ et $45$ ne tombent pas juste ($120 = 45 \\times 2 + 30$), $30$ oui : $120 = 30 \\times 4$.\nLe plus grand carreau fait $30$ cm de côté. Il en faut $4 \\times 3 = 12$.\n⛔ Le piège : vérifier une seule des deux longueurs. $20$ divise $120$, mais pas $90$.\nRéponse : a) non pour $20$ cm, oui pour $15$ cm ; b) $48$ carreaux ; c) des carreaux de $30$ cm, $12$ en tout.",
+            "Le côté du carreau doit tenir un nombre entier de fois dans $120$ ET dans $90$ : c'est un diviseur commun aux deux.\na) $120 = 20 \\times 6$, mais $90 = 20 \\times 4 + 10$ : il resterait une bande de $10$ cm. Pas de carreaux de $20$ cm.\nb) $120 = 15 \\times 8$ et $90 = 15 \\times 6$ : les carreaux de $15$ cm conviennent.\nc) $8$ carreaux dans la longueur, $6$ dans la hauteur : $8 \\times 6 = 48$ carreaux.\nd) Je liste les diviseurs de $90$, le plus petit des deux nombres : $1$, $2$, $3$, $5$, $6$, $9$, $10$, $15$, $18$, $30$, $45$, $90$. Je les teste dans $120$, en partant du plus grand : $90$ et $45$ ne tombent pas juste ($120 = 45 \\times 2 + 30$), $30$ oui : $120 = 30 \\times 4$.\nLe plus grand carreau fait $30$ cm de côté.\ne) $4$ carreaux dans la longueur, $3$ dans la hauteur : il en faut $4 \\times 3 = 12$.\n⛔ Le piège : vérifier une seule des deux longueurs. $20$ divise $120$, mais pas $90$.\nRéponse : a) non ; b) oui ; c) $48$ carreaux ; d) des carreaux de $30$ cm ; e) $12$ carreaux.",
           schema: carrelage(120, 90, 30),
           micros: ["div_lister_diviseurs", "div_multiple_diviseur", "div_defi"],
         },

@@ -327,12 +327,12 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un parc compte $40$ arbres. Le diagramme circulaire montre les espèces.\na) Quelle espèce occupe la moitié du disque ? Combien d'arbres ?\nb) Les érables occupent un quart du disque. Combien d'érables ?\nc) Les pins et les tilleuls ont des secteurs de même taille. Combien de pins ?",
+            "Un parc compte $40$ arbres. Le diagramme circulaire montre les espèces.\na) Quelle espèce occupe la moitié du disque ?\nb) Combien y a-t-il d'arbres de cette espèce ?\nc) Les érables occupent un quart du disque. Combien d'érables ?\nd) Les pins et les tilleuls ont des secteurs de même taille. Combien de pins ?",
           reponses: [
-            { question: "a) arbre", attendu: ["chêne", "chênes", "les chênes", "le chêne"] },
-            { question: "a) nb", attendu: "20" },
-            { question: "b)", attendu: "10" },
-            { question: "c)", attendu: "5" },
+            { question: "a)", attendu: ["chêne", "chênes", "les chênes", "le chêne"] },
+            { question: "b)", attendu: "20" },
+            { question: "c)", attendu: "10" },
+            { question: "d)", attendu: "5" },
           ],
           figure: camembert([
             { label: "chênes", value: 20 },
@@ -341,7 +341,7 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
             { label: "tilleuls", value: 5 },
           ], false),
           correction:
-            "Le disque entier, c'est les $40$ arbres.\na) Le secteur des chênes fait la moitié du disque.\nLa moitié de $40$ : $40 \\div 2 = 20$ chênes.\nb) Un quart de $40$ : $40 \\div 4 = 10$ érables.\nc) Il reste $40 - 20 - 10 = 10$ arbres.\nPins et tilleuls se partagent ces $10$ arbres en deux parts égales : $10 \\div 2 = 5$ pins.\n⛔ Le piège : chercher un nombre sur le disque. Il n'y en a pas : je pars du total, $40$.\nRéponse : a) les chênes, $20$ ; b) $10$ érables ; c) $5$ pins.",
+            "Le disque entier, c'est les $40$ arbres.\na) Le secteur des chênes fait la moitié du disque.\nb) La moitié de $40$ : $40 \\div 2 = 20$ chênes.\nc) Un quart de $40$ : $40 \\div 4 = 10$ érables.\nd) Il reste $40 - 20 - 10 = 10$ arbres.\nPins et tilleuls se partagent ces $10$ arbres en deux parts égales : $10 \\div 2 = 5$ pins.\n⛔ Le piège : chercher un nombre sur le disque. Il n'y en a pas : je pars du total, $40$.\nRéponse : a) les chênes ; b) $20$ chênes ; c) $10$ érables ; d) $5$ pins.",
           schema: ecranSeulement(
             camembert([
               { label: "chênes", value: 20 },
@@ -495,13 +495,13 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une classe prépare une sortie. Le budget total est de $600$ €. Les entrées du musée coûtent $100$ €.\na) Quelle dépense occupe la moitié du disque ? Combien coûte-t-elle ?\nb) Le repas occupe un quart du disque. Combien coûte-t-il ?\nc) Combien coûte le goûter ?\nd) Le goûter est-il la plus petite dépense ?",
+            "Une classe prépare une sortie. Le budget total est de $600$ €. Les entrées du musée coûtent $100$ €.\na) Quelle dépense occupe la moitié du disque ?\nb) Combien coûte cette dépense ?\nc) Le repas occupe un quart du disque. Combien coûte-t-il ?\nd) Combien coûte le goûter ?\ne) Le goûter est-il la plus petite dépense ?",
           reponses: [
-            { question: "a) poste", attendu: ["car", "le car"] },
-            { question: "a) €", attendu: "300" },
-            { question: "b)", attendu: "150" },
-            { question: "c)", attendu: "50" },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: ["car", "le car"] },
+            { question: "b)", attendu: "300" },
+            { question: "c)", attendu: "150" },
+            { question: "d)", attendu: "50" },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           figure: camembert([
             { label: "car", value: 300 },
@@ -510,7 +510,7 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
             { label: "goûter", value: 50 },
           ], false),
           correction:
-            "Le disque entier, c'est les $600$ €.\na) Le car occupe la moitié : $600 \\div 2 = 300$ €.\nb) Un quart de $600$ : $600 \\div 4 = 150$ €.\nc) J'enlève tout ce que je connais : $600 - 300 - 150 - 100 = 50$ €.\nd) Oui : $50$ € est plus petit que $100$, $150$ et $300$. Son secteur est le plus fin.\n⛔ Le piège : lire un secteur sans le total. « Un quart » ne donne un prix que si je connais les $600$ €.\nRéponse : a) le car, $300$ € ; b) $150$ € ; c) $50$ € ; d) oui.",
+            "Le disque entier, c'est les $600$ €.\na) Le car occupe la moitié du disque.\nb) La moitié de $600$ : $600 \\div 2 = 300$ €.\nc) Un quart de $600$ : $600 \\div 4 = 150$ €.\nd) J'enlève tout ce que je connais : $600 - 300 - 150 - 100 = 50$ €.\ne) Oui : $50$ € est plus petit que $100$, $150$ et $300$. Son secteur est le plus fin.\n⛔ Le piège : lire un secteur sans le total. « Un quart » ne donne un prix que si je connais les $600$ €.\nRéponse : a) le car ; b) $300$ € ; c) $150$ € ; d) $50$ € ; e) oui.",
           schema: ecranSeulement(
             camembert([
               { label: "car", value: 300 },
@@ -523,13 +523,13 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
         },
         {
           enonce:
-            "Lors de deux sorties nature, une classe a compté les animaux vus.\na) Combien de papillons le soir ?\nb) Combien d'écureuils en tout ?\nc) Quel moment a vu le plus d'animaux ? Combien de plus ?\nd) Quel animal a été vu plus souvent le soir que le matin ?",
+            "Lors de deux sorties nature, une classe a compté les animaux vus.\na) Combien de papillons le soir ?\nb) Combien d'écureuils en tout ?\nc) Quel moment a vu le plus d'animaux ?\nd) Combien d'animaux de plus ce moment a-t-il vus ?\ne) Quel animal a été vu plus souvent le soir que le matin ?",
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: "7" },
-            { question: "c) quand", attendu: ["matin", "le matin"] },
-            { question: "c) écart", attendu: "13" },
-            { question: "d)", attendu: ["écureuils", "les écureuils", "écureuil"] },
+            { question: "c)", attendu: ["matin", "le matin"] },
+            { question: "d)", attendu: "13" },
+            { question: "e)", attendu: ["écureuils", "les écureuils", "écureuil"] },
           ],
           figure: grille(["animal", "matin", "soir"], [
             ["oiseaux", "23", "15"],
@@ -537,7 +537,7 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
             ["écureuils", "2", "5"],
           ]),
           correction:
-            "a) Ligne « papillons », colonne « soir » : $4$.\nb) Ligne « écureuils » : $2 + 5 = 7$ écureuils.\nc) J'additionne chaque colonne.\nMatin : $23 + 12 + 2 = 37$ animaux. Soir : $15 + 4 + 5 = 24$ animaux.\nLe matin gagne : $37 - 24 = 13$ animaux de plus.\nd) Je compare les deux cases de chaque ligne. Seuls les écureuils : $5$ le soir, $2$ le matin.\n⛔ Le piège au b) : lire une seule case. « En tout » veut dire : toute la ligne.\nRéponse : a) $4$ ; b) $7$ ; c) le matin, $13$ de plus ; d) les écureuils.",
+            "a) Ligne « papillons », colonne « soir » : $4$.\nb) Ligne « écureuils » : $2 + 5 = 7$ écureuils.\nc) J'additionne chaque colonne.\nMatin : $23 + 12 + 2 = 37$ animaux. Soir : $15 + 4 + 5 = 24$ animaux.\nLe matin gagne.\nd) $37 - 24 = 13$ animaux de plus.\ne) Je compare les deux cases de chaque ligne. Seuls les écureuils : $5$ le soir, $2$ le matin.\n⛔ Le piège au b) : lire une seule case. « En tout » veut dire : toute la ligne.\nRéponse : a) $4$ ; b) $7$ ; c) le matin ; d) $13$ de plus ; e) les écureuils.",
           micros: ["stat_donnee_prelever", "stat_donnee_comparer"],
         },
         {
@@ -625,13 +625,13 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un club d'athlétisme a gagné $24$ médailles cette saison. $4$ sont en or.\na) Quelle couleur occupe la moitié du disque ? Combien de médailles ?\nb) Combien de médailles d'argent ?\nc) L'argent occupe-t-il le tiers du disque ?\nd) Combien de fois plus de bronze que d'or ?",
+            "Un club d'athlétisme a gagné $24$ médailles cette saison. $4$ sont en or.\na) Quelle couleur occupe la moitié du disque ?\nb) Combien y a-t-il de médailles de cette couleur ?\nc) Combien de médailles d'argent ?\nd) L'argent occupe-t-il le tiers du disque ?\ne) Combien de fois plus de bronze que d'or ?",
           reponses: [
-            { question: "a) coul.", attendu: ["bronze", "le bronze"] },
-            { question: "a) nb", attendu: "12" },
-            { question: "b)", attendu: "8" },
-            { question: "c)", attendu: ["oui", "vrai"] },
-            { question: "d)", attendu: "3" },
+            { question: "a)", attendu: ["bronze", "le bronze"] },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: "8" },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: "3" },
           ],
           figure: camembert([
             { label: "or", value: 4 },
@@ -639,7 +639,7 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
             { label: "bronze", value: 12 },
           ], false),
           correction:
-            "Le disque entier, c'est les $24$ médailles.\na) Le bronze occupe la moitié : $24 \\div 2 = 12$ médailles.\nb) J'enlève le bronze et l'or : $24 - 12 - 4 = 8$ médailles d'argent.\nc) Le tiers de $24$ : $24 \\div 3 = 8$. Oui, l'argent en occupe le tiers.\nd) $3 \\times 4 = 12$ : il y a $3$ fois plus de bronze que d'or.\n⛔ Le piège : chercher les nombres sur le dessin. Ils ne sont pas écrits : je pars du total, $24$.\nRéponse : a) le bronze, $12$ ; b) $8$ ; c) oui ; d) $3$ fois plus.",
+            "Le disque entier, c'est les $24$ médailles.\na) Le bronze occupe la moitié du disque.\nb) La moitié de $24$ : $24 \\div 2 = 12$ médailles.\nc) J'enlève le bronze et l'or : $24 - 12 - 4 = 8$ médailles d'argent.\nd) Le tiers de $24$ : $24 \\div 3 = 8$. Oui, l'argent en occupe le tiers.\ne) $3 \\times 4 = 12$ : il y a $3$ fois plus de bronze que d'or.\n⛔ Le piège : chercher les nombres sur le dessin. Ils ne sont pas écrits : je pars du total, $24$.\nRéponse : a) le bronze ; b) $12$ ; c) $8$ ; d) oui ; e) $3$ fois plus.",
           schema: ecranSeulement(
             camembert([
               { label: "or", value: 4 },
@@ -711,14 +711,14 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
         {
           titre: "La mer et l'intérieur des terres",
           enonce:
-            "Voici la température moyenne de quatre mois, dans deux villes (en °C). La première est au bord de la mer. La seconde est loin de la mer.\na) En juillet, quelle ville est la plus chaude ? De combien ?\nb) En janvier, quel est l'écart entre les deux villes ?\nc) Pour chaque ville, calcule l'écart entre le mois le plus chaud et le plus froid.\nd) Vrai ou faux : « Au bord de la mer, la température change moins dans l'année. »",
+            "Voici la température moyenne de quatre mois, dans deux villes (en °C). La première est au bord de la mer. La seconde est loin de la mer.\na) En juillet, quelle ville est la plus chaude ?\nb) En juillet, de combien de degrés cette ville est-elle plus chaude que l'autre ?\nc) En janvier, quel est l'écart entre les deux villes ?\nd) Pour chaque ville, calcule l'écart entre le mois le plus chaud et le plus froid.\ne) Vrai ou faux : « Au bord de la mer, la température change moins dans l'année. »",
           reponses: [
-            { question: "a) ville", attendu: ["intérieur", "l'intérieur", "la seconde", "loin de la mer"] },
-            { question: "a) écart", attendu: "3" },
-            { question: "b)", attendu: "6" },
-            { question: "c) mer", attendu: "11" },
-            { question: "c) int.", attendu: "20" },
-            { question: "d)", attendu: ["vrai", "oui"] },
+            { question: "a)", attendu: ["intérieur", "l'intérieur", "la seconde", "loin de la mer"] },
+            { question: "b)", attendu: "3" },
+            { question: "c)", attendu: "6" },
+            { question: "d) mer", attendu: "11" },
+            { question: "d) int.", attendu: "20" },
+            { question: "e)", attendu: ["vrai", "oui"] },
           ],
           figure: grille(["mois", "mer", "intérieur"], [
             ["janvier", "7", "1"],
@@ -727,7 +727,7 @@ export const exercicesStatDonnee6e: FicheExercicesData = {
             ["octobre", "13", "10"],
           ]),
           correction:
-            "a) Ligne « juillet » : $18$ au bord de la mer, $21$ à l'intérieur.\nL'intérieur est plus chaud de $21 - 18 = 3$ °C.\nb) Ligne « janvier » : $7 - 1 = 6$ °C d'écart.\nc) Au bord de la mer : le plus chaud $18$, le plus froid $7$. Écart : $18 - 7 = 11$ °C.\nÀ l'intérieur : le plus chaud $21$, le plus froid $1$. Écart : $21 - 1 = 20$ °C.\nd) Vrai : $11$ °C d'écart contre $20$ °C.\n⭐ La mer garde sa chaleur l'hiver et reste fraîche l'été.\n⛔ Le piège au c) : répondre avec une seule température. Un écart, c'est toujours une soustraction.\nRéponse : a) l'intérieur, de $3$ °C ; b) $6$ °C ; c) $11$ °C et $20$ °C ; d) vrai.",
+            "a) Ligne « juillet » : $18$ au bord de la mer, $21$ à l'intérieur. L'intérieur est plus chaud.\nb) $21 - 18 = 3$ °C de plus.\nc) Ligne « janvier » : $7 - 1 = 6$ °C d'écart.\nd) Au bord de la mer : le plus chaud $18$, le plus froid $7$. Écart : $18 - 7 = 11$ °C.\nÀ l'intérieur : le plus chaud $21$, le plus froid $1$. Écart : $21 - 1 = 20$ °C.\ne) Vrai : $11$ °C d'écart contre $20$ °C.\n⭐ La mer garde sa chaleur l'hiver et reste fraîche l'été.\n⛔ Le piège au d) : répondre avec une seule température. Un écart, c'est toujours une soustraction.\nRéponse : a) l'intérieur ; b) $3$ °C ; c) $6$ °C ; d) $11$ °C et $20$ °C ; e) vrai.",
           micros: ["stat_donnee_prelever", "stat_donnee_comparer", "stat_donnee_interpreter"],
         },
         {

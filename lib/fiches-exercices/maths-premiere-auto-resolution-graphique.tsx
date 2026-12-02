@@ -115,10 +115,10 @@ export const exercicesAutoResolutionGraphiquePremiere: FicheExercicesData = {
           micros: ["auto_fct_variations_graphique"],
         },
         {
-          enonce: "Deux grandeurs augmentent : la bleue (une droite) et l'orange.\na) De combien augmente chacune entre $x = 0$ et $x = 2$, puis entre $x = 4$ et $x = 6$ ?\nb) Laquelle augmente à vitesse constante ? Laquelle accélère ?",
+          enonce: "Deux grandeurs augmentent : la bleue (une droite) et l'orange.\na) De combien augmente chacune entre $x = 0$ et $x = 2$, puis entre $x = 4$ et $x = 6$ ?\nb) Laquelle augmente à vitesse constante ?\nc) Laquelle accélère ?",
           figure: repere([-1, 7, -1, 11], [{ q: [0, 1, 1] }, { q: [0.25, 0, 1], couleur: ORANGE }], [], undefined, true),
           correction:
-            "a) Bleue : de $1$ à $3$, puis de $5$ à $7$ : $+2$ à chaque fois.\nOrange : de $1$ à $2$ ($+1$), puis de $5$ à $10$ ($+5$).\nb) La bleue augmente à vitesse constante : c'est une droite, une croissance linéaire.\nL'orange augmente de plus en plus vite : la courbe se redresse, la croissance accélère.\n⚠️ « Croissante » ne dit pas COMMENT on monte : les deux sont croissantes, mais pas de la même façon.",
+            "a) Bleue : de $1$ à $3$, puis de $5$ à $7$ : $+2$ à chaque fois.\nOrange : de $1$ à $2$ ($+1$), puis de $5$ à $10$ ($+5$).\nb) La bleue augmente à vitesse constante : c'est une droite, une croissance linéaire.\nc) L'orange augmente de plus en plus vite : la courbe se redresse, la croissance accélère.\n⚠️ « Croissante » ne dit pas COMMENT on monte : les deux sont croissantes, mais pas de la même façon.",
           schema: ecranSeulement(repere([-1, 7, -1, 11], [{ q: [0, 1, 1] }, { q: [0.25, 0, 1], couleur: ORANGE }], [
             { x: 0, y: 1, label: "" },
             { x: 2, y: 3, label: "" },
@@ -132,8 +132,8 @@ export const exercicesAutoResolutionGraphiquePremiere: FicheExercicesData = {
             { question: "a) bleue, de 4 à 6", attendu: "2" },
             { question: "a) orange, de 0 à 2", attendu: "1" },
             { question: "a) orange, de 4 à 6", attendu: "5" },
-            { question: "b) vitesse constante", attendu: ["la bleue", "bleue"] },
-            { question: "b) accélère", attendu: ["l'orange", "orange"] },
+            { question: "b)", attendu: ["la bleue", "bleue"] },
+            { question: "c)", attendu: ["l'orange", "orange"] },
           ],
           micros: ["auto_fct_lire_croissance"],
         },
@@ -220,32 +220,32 @@ export const exercicesAutoResolutionGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Une ville industrielle",
           enonce:
-            "La courbe donne la population d'une ville industrielle, en dizaines de milliers d'habitants. L'abscisse compte les décennies depuis 1900 (chiffres d'un modèle).\na) Dresser le tableau de variations de la population de 1900 à 2020.\nb) Quand la population est-elle la plus grande ? Combien d'habitants ?\nc) En quelles années la ville comptait-elle $50\\,000$ habitants ?",
+            "La courbe donne la population d'une ville industrielle, en dizaines de milliers d'habitants. L'abscisse compte les décennies depuis 1900 (chiffres d'un modèle).\na) Dresser le tableau de variations de la population de 1900 à 2020.\nb) Quand la population est-elle la plus grande ?\nc) Combien d'habitants la ville compte-t-elle alors ?\nd) En quelles années la ville comptait-elle $50\\,000$ habitants ?",
           figure: repere([-1, 13, -1, 10], [{ pts: [[0, 2], [3, 5], [6, 8], [10, 4], [12, 5]] }], [], undefined, true),
           correction:
-            "a) La courbe monte de 1900 à 1960, descend de 1960 à 2000, puis remonte jusqu'en 2020.\nb) Au sommet, en 1960 ($x = 6$) : $8$ dizaines de milliers, soit $80\\,000$ habitants.\nc) $50\\,000$ habitants, c'est $5$. L'horizontale d'ordonnée $5$ coupe la courbe trois fois : en $x = 3$, $x = 9$ et $x = 12$, soit en 1930, 1990 et 2020.\n⭐ Ce modèle raconte une ville qui grandit avec ses usines, décline quand elles ferment, puis repart un peu.\n⚠️ Une équation lue sur une courbe peut avoir trois solutions : on suit l'horizontale jusqu'au bout.",
+            "a) La courbe monte de 1900 à 1960, descend de 1960 à 2000, puis remonte jusqu'en 2020.\nb) Au sommet, en 1960 ($x = 6$).\nc) On lit $8$ dizaines de milliers, soit $80\\,000$ habitants.\nd) $50\\,000$ habitants, c'est $5$. L'horizontale d'ordonnée $5$ coupe la courbe trois fois : en $x = 3$, $x = 9$ et $x = 12$, soit en 1930, 1990 et 2020.\n⭐ Ce modèle raconte une ville qui grandit avec ses usines, décline quand elles ferment, puis repart un peu.\n⚠️ Une équation lue sur une courbe peut avoir trois solutions : on suit l'horizontale jusqu'au bout.",
           schema: tableauVariations(["1900", "1960", "2000", "2020"], ["20 000", "80 000", "40 000", "50 000"], "P", "année"),
           reponses: [
-            { question: "b) année", attendu: "1960" },
-            { question: "b) habitants", attendu: "80 000" },
-            { question: "c)", attendu: "1930 ; 1990 ; 2020" },
+            { question: "b)", attendu: "1960" },
+            { question: "c)", attendu: "80 000" },
+            { question: "d)", attendu: "1930 ; 1990 ; 2020" },
           ],
           micros: ["auto_fct_variations_graphique", "auto_fct_resoudre_graphiquement"],
         },
         {
           titre: "Deux jeunes entreprises",
           enonce:
-            "La figure donne le chiffre d'affaires de deux jeunes entreprises, en millions d'euros, en fonction des années (chiffres d'un modèle) : $A$ en bleu, $B$ en orange.\na) De combien augmente le chiffre d'affaires de $A$ chaque année ? Et celui de $B$ ?\nb) Décrire la croissance de chacune.\nc) À partir de quelle année $B$ fait-il au moins autant que $A$ ?",
+            "La figure donne le chiffre d'affaires de deux jeunes entreprises, en millions d'euros, en fonction des années (chiffres d'un modèle) : $A$ en bleu, $B$ en orange.\na) De combien augmente le chiffre d'affaires de $A$ chaque année ?\nb) Comment évolue le chiffre d'affaires de $B$ chaque année ?\nc) Décrire la croissance de chacune.\nd) À partir de quelle année $B$ fait-il au moins autant que $A$ ?",
           figure: repere([-1, 4, -1, 11], [{ q: [0, 1, 2] }, { pts: [[0, 1], [1, 2], [2, 4], [3, 8]], couleur: ORANGE }], [], undefined, true),
           correction:
-            "a) $A$ : $2$, $3$, $4$, $5$ : $+1$ million par an. $B$ : $1$, $2$, $4$, $8$ : il DOUBLE chaque année.\nb) $A$ croît à vitesse constante : une droite. $B$ croît de plus en plus vite : chaque hausse est le double de la précédente ($+1$, $+2$, $+4$).\nc) En année $2$, les deux valent $4$ millions ; en année $3$, $B$ fait $8$ contre $5$. $B$ fait au moins autant que $A$ à partir de l'année $2$.\n⚠️ Au début, $B$ est derrière : une croissance qui double finit par dépasser une croissance constante, mais pas tout de suite.",
+            "a) $A$ : $2$, $3$, $4$, $5$ : $+1$ million par an.\nb) $B$ : $1$, $2$, $4$, $8$ : il DOUBLE chaque année.\nc) $A$ croît à vitesse constante : une droite. $B$ croît de plus en plus vite : chaque hausse est le double de la précédente ($+1$, $+2$, $+4$).\nd) En année $2$, les deux valent $4$ millions ; en année $3$, $B$ fait $8$ contre $5$. $B$ fait au moins autant que $A$ à partir de l'année $2$.\n⚠️ Au début, $B$ est derrière : une croissance qui double finit par dépasser une croissance constante, mais pas tout de suite.",
           schema: ecranSeulement(repere([-1, 4, -1, 11], [{ q: [0, 1, 2] }, { pts: [[0, 1], [1, 2], [2, 4], [3, 8]], couleur: ORANGE }], [
             { x: 2, y: 4, label: "année 2" },
             { x: 3, y: 8, label: "" },
           ], undefined, true)),
           reponses: [
-            { question: "a) A", attendu: "1" },
-            { question: "c)", attendu: "2" },
+            { question: "a)", attendu: "1" },
+            { question: "d)", attendu: "2" },
           ],
           micros: ["auto_fct_lire_croissance"],
         },
@@ -306,15 +306,15 @@ export const exercicesAutoResolutionGraphiquePremiere: FicheExercicesData = {
         {
           titre: "La marée",
           enonce:
-            "La courbe donne la hauteur d'eau $h$ dans un port, en mètres, en fonction du temps $t$, en heures (modèle simplifié : une vraie marée suit une courbe arrondie).\na) Dresser le tableau de variations de $h$ sur $[0 ; 9]$.\nb) À quelles heures la mer est-elle haute ? basse ?\nc) Un bateau a besoin d'au moins $5$ m d'eau. Résoudre $h(t) \\geqslant 5$.",
+            "La courbe donne la hauteur d'eau $h$ dans un port, en mètres, en fonction du temps $t$, en heures (modèle simplifié : une vraie marée suit une courbe arrondie).\na) Dresser le tableau de variations de $h$ sur $[0 ; 9]$.\nb) À quelles heures la mer est-elle haute ?\nc) À quelles heures la mer est-elle basse ?\nd) Un bateau a besoin d'au moins $5$ m d'eau. Résoudre $h(t) \\geqslant 5$.",
           figure: repere([-1, 10, -1, 10], [{ pts: [[0, 2], [3, 8], [6, 2], [9, 8]] }], [], undefined, true),
           correction:
-            "a) La hauteur monte de $2$ à $8$ entre $0$ et $3$ h, descend de $8$ à $2$ entre $3$ h et $6$ h, remonte de $2$ à $8$ entre $6$ h et $9$ h.\nb) Pleine mer à $3$ h et à $9$ h ($8$ m) ; basse mer à $6$ h ($2$ m).\nc) La courbe est à $5$ m au milieu de chaque montée ou descente : en $1{,}5$, $4{,}5$ et $7{,}5$. $S = [1{,}5 ; 4{,}5] \\cup [7{,}5 ; 9]$ : de $1$ h $30$ à $4$ h $30$, puis à partir de $7$ h $30$.\n⭐ Environ six heures entre une pleine mer et une basse mer : c'est le rythme des marées sur les côtes de la Manche et de l'Atlantique.\n⚠️ $1{,}5$ h, c'est $1$ h $30$ min, pas $1$ h $50$.",
+            "a) La hauteur monte de $2$ à $8$ entre $0$ et $3$ h, descend de $8$ à $2$ entre $3$ h et $6$ h, remonte de $2$ à $8$ entre $6$ h et $9$ h.\nb) Pleine mer à $3$ h et à $9$ h ($8$ m).\nc) Basse mer à $6$ h ($2$ m).\nd) La courbe est à $5$ m au milieu de chaque montée ou descente : en $1{,}5$, $4{,}5$ et $7{,}5$. $S = [1{,}5 ; 4{,}5] \\cup [7{,}5 ; 9]$ : de $1$ h $30$ à $4$ h $30$, puis à partir de $7$ h $30$.\n⭐ Environ six heures entre une pleine mer et une basse mer : c'est le rythme des marées sur les côtes de la Manche et de l'Atlantique.\n⚠️ $1{,}5$ h, c'est $1$ h $30$ min, pas $1$ h $50$.",
           schema: tableauVariations(["0", "3", "6", "9"], [2, 8, 2, 8], "h", "t"),
           reponses: [
-            { question: "b) mer haute", attendu: "3 ; 9" },
-            { question: "b) mer basse", attendu: "6" },
-            { question: "c)", attendu: ["[1,5 ; 4,5] ∪ [7,5 ; 9]", "[1,5 ; 4,5] U [7,5 ; 9]"] },
+            { question: "b)", attendu: "3 ; 9" },
+            { question: "c)", attendu: "6" },
+            { question: "d)", attendu: ["[1,5 ; 4,5] ∪ [7,5 ; 9]", "[1,5 ; 4,5] U [7,5 ; 9]"] },
           ],
           micros: ["auto_fct_variations_graphique", "auto_fct_resoudre_graphiquement"],
         },
@@ -355,10 +355,10 @@ export const exercicesAutoResolutionGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Le bénéfice d'une coopérative",
           enonce:
-            "Une coopérative agricole produit $x$ tonnes de fromage par mois, avec $0 \\leqslant x \\leqslant 8$. Son bénéfice $B(x)$, en milliers d'euros, est donné par la courbe (chiffres d'un modèle).\na) Dresser le tableau de variations de $B$ sur $[0 ; 8]$.\nb) Dresser son tableau de signes.\nc) Résoudre $B(x) \\geqslant 1{,}5$ et interpréter.\nd) Quelle production conseiller ?",
+            "Une coopérative agricole produit $x$ tonnes de fromage par mois, avec $0 \\leqslant x \\leqslant 8$. Son bénéfice $B(x)$, en milliers d'euros, est donné par la courbe (chiffres d'un modèle).\na) Dresser le tableau de variations de $B$ sur $[0 ; 8]$.\nb) Dresser son tableau de signes.\nc) Résoudre $B(x) \\geqslant 1{,}5$.\nd) Interpréter ce résultat.\ne) Quelle production conseiller ?",
           figure: repere([-1, 9, -7, 4], [{ q: [-0.5, 4, -6] }], [], undefined, true),
           correction:
-            "a) La courbe monte de $-6$ (en $0$) à $2$ (en $4$), puis redescend à $-6$ (en $8$).\nb) Elle coupe l'axe en $2$ et en $6$ : $B$ est négatif sur $[0 ; 2[$, positif sur $]2 ; 6[$, négatif sur $]6 ; 8]$.\nc) La courbe est au-dessus de l'horizontale d'ordonnée $1{,}5$ entre $3$ et $5$ : $S = [3 ; 5]$. Entre $3$ et $5$ tonnes, le bénéfice est d'au moins $1\\,500$ €.\nd) $4$ tonnes par mois : c'est là que le bénéfice est le plus grand, $2\\,000$ €.\n⚠️ Sous $2$ tonnes, la coopérative perd de l'argent ; au-delà de $6$ tonnes aussi.\n⭐ Le tableau de variations dit où est le maximum ; le tableau de signes dit où l'on gagne de l'argent. Ce sont deux questions différentes.",
+            "a) La courbe monte de $-6$ (en $0$) à $2$ (en $4$), puis redescend à $-6$ (en $8$).\nb) Elle coupe l'axe en $2$ et en $6$ : $B$ est négatif sur $[0 ; 2[$, positif sur $]2 ; 6[$, négatif sur $]6 ; 8]$.\nc) La courbe est au-dessus de l'horizontale d'ordonnée $1{,}5$ entre $3$ et $5$ : $S = [3 ; 5]$.\nd) Entre $3$ et $5$ tonnes, le bénéfice est d'au moins $1\\,500$ €.\ne) $4$ tonnes par mois : c'est là que le bénéfice est le plus grand, $2\\,000$ €.\n⚠️ Sous $2$ tonnes, la coopérative perd de l'argent ; au-delà de $6$ tonnes aussi.\n⭐ Le tableau de variations dit où est le maximum ; le tableau de signes dit où l'on gagne de l'argent. Ce sont deux questions différentes.",
           schema: (
             <>
               {tableauVariations(["0", "4", "8"], [-6, 2, -6], "B")}
@@ -367,7 +367,7 @@ export const exercicesAutoResolutionGraphiquePremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "c)", attendu: "[3 ; 5]" },
-            { question: "d)", attendu: "4" },
+            { question: "e)", attendu: "4" },
           ],
           micros: ["auto_fct_variations_graphique", "auto_fct_signe_graphique", "auto_fct_resoudre_graphiquement"],
         },

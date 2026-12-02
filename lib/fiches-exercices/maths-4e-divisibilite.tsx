@@ -504,14 +504,14 @@ export const exercicesDivisibilite4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "a) Écrire la division euclidienne de $365$ par $7$. Combien de semaines complètes compte une année de $365$ jours ?\nb) Le 1er janvier 2027 est un vendredi. Quel jour de la semaine sera le 1er janvier 2028 ?\nc) L'année 2028 est bissextile : elle compte $366$ jours. Quel jour sera le 1er janvier 2029 ?",
+            "a) Écrire la division euclidienne de $365$ par $7$.\nb) Combien de semaines complètes compte une année de $365$ jours ?\nc) Le 1er janvier 2027 est un vendredi. Quel jour de la semaine sera le 1er janvier 2028 ?\nd) L'année 2028 est bissextile : elle compte $366$ jours. Quel jour sera le 1er janvier 2029 ?",
           reponses: [
-            { question: "a)", attendu: "52" },
-            { question: "b)", attendu: "samedi" },
-            { question: "c)", attendu: "lundi" },
+            { question: "b)", attendu: "52" },
+            { question: "c)", attendu: "samedi" },
+            { question: "d)", attendu: "lundi" },
           ],
           correction:
-            "a) Je pose la division : en $36$, $5$ fois $7$ ($35$), il reste $1$ ; j'abaisse le $5$ : en $15$, $2$ fois $7$ ($14$), il reste $1$. Donc $365 = 7 \\times 52 + 1$, et $1 < 7$ : une année de $365$ jours compte $52$ semaines complètes et $1$ jour.\nb) Du 1er janvier 2027 au 1er janvier 2028, il y a $365$ jours. Les $52$ semaines complètes ramènent au vendredi ; le jour qui reste fait avancer d'un cran : samedi.\nc) $366 = 7 \\times 52 + 2$ : cette fois, deux jours de décalage. Samedi, puis dimanche, puis lundi.\n⛔ Le piège : croire qu'« un an plus tard » tombe le même jour. Les semaines complètes ramènent au même jour ; c'est le RESTE de la division qui décale.\nRéponse : $365 = 7 \\times 52 + 1$, soit $52$ semaines et $1$ jour ; le 1er janvier 2028 est un samedi, le 1er janvier 2029 un lundi.",
+            "a) Je pose la division : en $36$, $5$ fois $7$ ($35$), il reste $1$ ; j'abaisse le $5$ : en $15$, $2$ fois $7$ ($14$), il reste $1$. Donc $365 = 7 \\times 52 + 1$, et $1 < 7$.\nb) Le quotient est $52$ et le reste $1$ : une année de $365$ jours compte $52$ semaines complètes et $1$ jour.\nc) Du 1er janvier 2027 au 1er janvier 2028, il y a $365$ jours. Les $52$ semaines complètes ramènent au vendredi ; le jour qui reste fait avancer d'un cran : samedi.\nd) $366 = 7 \\times 52 + 2$ : cette fois, deux jours de décalage. Samedi, puis dimanche, puis lundi.\n⛔ Le piège : croire qu'« un an plus tard » tombe le même jour. Les semaines complètes ramènent au même jour ; c'est le RESTE de la division qui décale.\nRéponse : $365 = 7 \\times 52 + 1$, soit $52$ semaines et $1$ jour ; le 1er janvier 2028 est un samedi, le 1er janvier 2029 un lundi.",
           schema: pile(
             potence(365, 7, 52, 1),
             grille(["1er janvier", "jours dans l'année", "reste par 7", "jour"], [["2027", "365", "1", "vendredi"], ["2028", "366", "2", "samedi"], ["2029", "—", "—", "lundi"]], [2]),
@@ -600,16 +600,16 @@ export const exercicesDivisibilite4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Pour une journée de ramassage des déchets sur une plage, une association a $90$ paires de gants et $75$ sacs. Elle veut composer des kits tous identiques, sans qu'il reste rien.\na) Lister les diviseurs de $90$ et ceux de $75$.\nb) Quel est le plus grand nombre de kits possible ? Que contient chaque kit ?\nc) Pourquoi ne peut-on pas faire $10$ kits ?",
+            "Pour une journée de ramassage des déchets sur une plage, une association a $90$ paires de gants et $75$ sacs. Elle veut composer des kits tous identiques, sans qu'il reste rien.\na) Lister les diviseurs de $90$ et ceux de $75$.\nb) Quel est le plus grand nombre de kits possible ?\nc) Combien de paires de gants et de sacs contient alors chaque kit ?\nd) Pourquoi ne peut-on pas faire $10$ kits ?",
           reponses: [
             { question: "a) 90", attendu: "1 ; 2 ; 3 ; 5 ; 6 ; 9 ; 10 ; 15 ; 18 ; 30 ; 45 ; 90" },
             { question: "a) 75", attendu: "1 ; 3 ; 5 ; 15 ; 25 ; 75" },
-            { question: "b) kits", attendu: "15" },
-            { question: "b) gants", attendu: "6" },
-            { question: "b) sacs", attendu: "5" },
+            { question: "b)", attendu: "15" },
+            { question: "c) gants", attendu: "6" },
+            { question: "c) sacs", attendu: "5" },
           ],
           correction:
-            "a) Par paires. $90 = 1 \\times 90 = 2 \\times 45 = 3 \\times 30 = 5 \\times 18 = 6 \\times 15 = 9 \\times 10$. Diviseurs de $90$ : $1$, $2$, $3$, $5$, $6$, $9$, $10$, $15$, $18$, $30$, $45$, $90$.\n$75 = 1 \\times 75 = 3 \\times 25 = 5 \\times 15$ ($75$ est impair : ni $2$, ni $4$, ni $6$, ni $8$ ; et $75 = 7 \\times 10 + 5$). Diviseurs de $75$ : $1$, $3$, $5$, $15$, $25$, $75$.\nb) Le nombre de kits doit diviser $90$ ET $75$ : sinon il reste des gants ou des sacs. Les diviseurs communs sont $1$, $3$, $5$ et $15$ ; le plus grand est $15$.\nChaque kit contient $90 \\div 15 = 6$ paires de gants et $75 \\div 15 = 5$ sacs.\nc) $10$ divise $90$, mais $75 = 10 \\times 7 + 5$ : il resterait $5$ sacs.\n⛔ Le piège : prendre un diviseur d'un seul des deux nombres. $45$ divise $90$, mais $75 = 45 \\times 1 + 30$ : il resterait $30$ sacs.\nRéponse : $15$ kits au plus, avec $6$ paires de gants et $5$ sacs chacun.",
+            "a) Par paires. $90 = 1 \\times 90 = 2 \\times 45 = 3 \\times 30 = 5 \\times 18 = 6 \\times 15 = 9 \\times 10$. Diviseurs de $90$ : $1$, $2$, $3$, $5$, $6$, $9$, $10$, $15$, $18$, $30$, $45$, $90$.\n$75 = 1 \\times 75 = 3 \\times 25 = 5 \\times 15$ ($75$ est impair : ni $2$, ni $4$, ni $6$, ni $8$ ; et $75 = 7 \\times 10 + 5$). Diviseurs de $75$ : $1$, $3$, $5$, $15$, $25$, $75$.\nb) Le nombre de kits doit diviser $90$ ET $75$ : sinon il reste des gants ou des sacs. Les diviseurs communs sont $1$, $3$, $5$ et $15$ ; le plus grand est $15$.\nc) Chaque kit contient $90 \\div 15 = 6$ paires de gants et $75 \\div 15 = 5$ sacs.\nd) $10$ divise $90$, mais $75 = 10 \\times 7 + 5$ : il resterait $5$ sacs.\n⛔ Le piège : prendre un diviseur d'un seul des deux nombres. $45$ divise $90$, mais $75 = 45 \\times 1 + 30$ : il resterait $30$ sacs.\nRéponse : b) $15$ kits au plus ; c) $6$ paires de gants et $5$ sacs dans chaque kit ; d) avec $10$ kits, il resterait $5$ sacs.",
           schema: grille(
             ["", "diviseurs"],
             [["de 90", "1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45, 90"], ["de 75", "1, 3, 5, 15, 25, 75"], ["communs", "1, 3, 5, 15"]],
@@ -619,17 +619,17 @@ export const exercicesDivisibilite4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Sur une piste d'athlétisme de $400$ m, Inès boucle un tour en $72$ secondes et Tom en $90$ secondes. Ils partent ensemble de la ligne d'arrivée et courent à allure régulière.\na) Écrire les multiples de $72$ et ceux de $90$ jusqu'à $400$.\nb) Au bout de combien de secondes repassent-ils ensemble sur la ligne pour la première fois ? Combien de tours chacun a-t-il faits ?\nc) Quelle distance Inès a-t-elle alors parcourue ?",
+            "Sur une piste d'athlétisme de $400$ m, Inès boucle un tour en $72$ secondes et Tom en $90$ secondes. Ils partent ensemble de la ligne d'arrivée et courent à allure régulière.\na) Écrire les multiples de $72$ et ceux de $90$ jusqu'à $400$.\nb) Au bout de combien de secondes repassent-ils ensemble sur la ligne pour la première fois ?\nc) À ce moment, combien de tours chacun a-t-il faits ?\nd) Quelle distance Inès a-t-elle alors parcourue ?",
           reponses: [
             { question: "a) 72", attendu: "72 ; 144 ; 216 ; 288 ; 360" },
             { question: "a) 90", attendu: "90 ; 180 ; 270 ; 360" },
-            { question: "b) s", attendu: "360" },
-            { question: "b) Inès", attendu: "5" },
-            { question: "b) Tom", attendu: "4" },
-            { question: "c)", attendu: ["2", "2000"] },
+            { question: "b)", attendu: "360" },
+            { question: "c) Inès", attendu: "5" },
+            { question: "c) Tom", attendu: "4" },
+            { question: "d)", attendu: ["2", "2000"] },
           ],
           correction:
-            "a) Inès repasse sur la ligne à chaque multiple de $72$ : $72$, $144$, $216$, $288$, $360$. Tom, à chaque multiple de $90$ : $90$, $180$, $270$, $360$.\nb) Ils repassent ENSEMBLE à un multiple commun, et la première fois au plus petit : $360$ secondes, soit $6$ minutes.\nInès a fait $360 \\div 72 = 5$ tours, Tom $360 \\div 90 = 4$ tours.\nc) $5 \\times 400 = 2\\,000$ m, soit $2$ km.\n⛔ Le piège : multiplier $72 \\times 90 = 6\\,480$ secondes. C'est bien un multiple commun, mais $18$ fois trop loin : $6\\,480 = 360 \\times 18$.\nRéponse : au bout de $360$ secondes ($6$ minutes), après $5$ tours pour Inès et $4$ pour Tom ; Inès a couru $2$ km.",
+            "a) Inès repasse sur la ligne à chaque multiple de $72$ : $72$, $144$, $216$, $288$, $360$. Tom, à chaque multiple de $90$ : $90$, $180$, $270$, $360$.\nb) Ils repassent ENSEMBLE à un multiple commun, et la première fois au plus petit : $360$ secondes, soit $6$ minutes.\nc) Inès a fait $360 \\div 72 = 5$ tours, Tom $360 \\div 90 = 4$ tours.\nd) $5 \\times 400 = 2\\,000$ m, soit $2$ km.\n⛔ Le piège : multiplier $72 \\times 90 = 6\\,480$ secondes. C'est bien un multiple commun, mais $18$ fois trop loin : $6\\,480 = 360 \\times 18$.\nRéponse : b) au bout de $360$ secondes ($6$ minutes) ; c) $5$ tours pour Inès et $4$ pour Tom ; d) Inès a couru $2$ km.",
           schema: frise(400, 72, 90, "Inès : un tour en 72 s", "Tom : un tour en 90 s"),
           micros: ["div_probleme", "div_multiple_diviseur"],
         },
@@ -650,52 +650,52 @@ export const exercicesDivisibilite4e: FicheExercicesData = {
         {
           titre: "Les cigales de 13 ans",
           enonce:
-            "En Amérique du Nord, des cigales (genre Magicicada) vivent $13$ ou $17$ ans sous terre, puis sortent toutes la même année. Une hypothèse des biologistes : ce cycle les protège de prédateurs qui reviennent en nombre tous les $2$, $3$, $4$, $5$ ou $6$ ans. On compte les années à partir d'une année où cigales et prédateurs sont là ensemble.\na) Une cigale imaginaire aurait un cycle de $12$ ans. Lister les diviseurs de $12$. Quels prédateurs la retrouveraient à CHAQUE sortie ?\nb) Lister les diviseurs de $13$ et de $17$. Même question pour les vraies cigales.\nc) La cigale de $13$ ans et le prédateur de $4$ ans : au bout de combien d'années se retrouvent-ils pour la première fois ? À quelle sortie des cigales ?",
+            "En Amérique du Nord, des cigales (genre Magicicada) vivent $13$ ou $17$ ans sous terre, puis sortent toutes la même année. Une hypothèse des biologistes : ce cycle les protège de prédateurs qui reviennent en nombre tous les $2$, $3$, $4$, $5$ ou $6$ ans. On compte les années à partir d'une année où cigales et prédateurs sont là ensemble.\na) Une cigale imaginaire aurait un cycle de $12$ ans. Lister les diviseurs de $12$.\nb) Quels prédateurs retrouveraient cette cigale de $12$ ans à CHAQUE sortie ?\nc) Lister les diviseurs de $13$ et ceux de $17$.\nd) Quels prédateurs retrouveraient les vraies cigales, de $13$ ou $17$ ans, à CHAQUE sortie ?\ne) La cigale de $13$ ans et le prédateur de $4$ ans : au bout de combien d'années se retrouvent-ils pour la première fois ?\nf) À quelle sortie des cigales a lieu cette première rencontre ?",
           reponses: [
-            { question: "a) div.", attendu: "1 ; 2 ; 3 ; 4 ; 6 ; 12" },
-            { question: "a) préd.", attendu: "2 ; 3 ; 4 ; 6" },
-            { question: "b) 13", attendu: "1 ; 13" },
-            { question: "b) 17", attendu: "1 ; 17" },
-            { question: "b) préd.", attendu: ["aucun", "aucun prédateur"] },
-            { question: "c) ans", attendu: "52" },
-            { question: "c) sortie", attendu: "4" },
+            { question: "a)", attendu: "1 ; 2 ; 3 ; 4 ; 6 ; 12" },
+            { question: "b)", attendu: "2 ; 3 ; 4 ; 6" },
+            { question: "c) 13", attendu: "1 ; 13" },
+            { question: "c) 17", attendu: "1 ; 17" },
+            { question: "d)", attendu: ["aucun", "aucun prédateur"] },
+            { question: "e)", attendu: "52" },
+            { question: "f)", attendu: "4" },
           ],
           correction:
-            "a) Diviseurs de $12$, par paires : $1 \\times 12$, $2 \\times 6$, $3 \\times 4$. Ce sont $1$, $2$, $3$, $4$, $6$ et $12$.\nUn prédateur de cycle $2$ ans est là les années $2$, $4$, $6$… et $12$ est dans sa liste : il est là à chaque sortie de la cigale. C'est pareil pour tout cycle qui DIVISE $12$ : $2$, $3$, $4$ et $6$ ans. Seul le prédateur de $5$ ans la manque : $12 = 5 \\times 2 + 2$.\nb) $13$ : aucun essai ne tombe juste ($13 = 2 \\times 6 + 1$, $13 = 3 \\times 4 + 1$, $13 = 4 \\times 3 + 1$, $13 = 5 \\times 2 + 3$, $13 = 6 \\times 2 + 1$). Ses seuls diviseurs sont $1$ et $13$. De même, $17$ n'a pour diviseurs que $1$ et $17$. Aucun prédateur ne retrouve les vraies cigales à chaque sortie.\nc) La cigale sort les années $13$, $26$, $39$, $52$… Je teste chaque sortie dans la table de $4$ : $13 = 4 \\times 3 + 1$, $26 = 4 \\times 6 + 2$, $39 = 4 \\times 9 + 3$, $52 = 4 \\times 13$. La première rencontre a lieu au bout de $52$ ans, à la $4$e sortie.\n⛔ Le piège au c) : répondre $13$ ans. À la première sortie, $13 = 4 \\times 3 + 1$ : le prédateur est passé un an plus tôt.\nRéponse : a) $1$, $2$, $3$, $4$, $6$, $12$ : les prédateurs de $2$, $3$, $4$ et $6$ ans ; b) $1$ et $13$, $1$ et $17$ : aucun ; c) au bout de $52$ ans, à la $4$e sortie.",
+            "a) Diviseurs de $12$, par paires : $1 \\times 12$, $2 \\times 6$, $3 \\times 4$. Ce sont $1$, $2$, $3$, $4$, $6$ et $12$.\nb) Un prédateur de cycle $2$ ans est là les années $2$, $4$, $6$… et $12$ est dans sa liste : il est là à chaque sortie de la cigale. C'est pareil pour tout cycle qui DIVISE $12$ : $2$, $3$, $4$ et $6$ ans. Seul le prédateur de $5$ ans la manque : $12 = 5 \\times 2 + 2$.\nc) $13$ : aucun essai ne tombe juste ($13 = 2 \\times 6 + 1$, $13 = 3 \\times 4 + 1$, $13 = 4 \\times 3 + 1$, $13 = 5 \\times 2 + 3$, $13 = 6 \\times 2 + 1$). Ses seuls diviseurs sont $1$ et $13$. De même, $17$ n'a pour diviseurs que $1$ et $17$.\nd) Aucun prédateur ne retrouve les vraies cigales à chaque sortie.\ne) La cigale sort les années $13$, $26$, $39$, $52$… Je teste chaque sortie dans la table de $4$ : $13 = 4 \\times 3 + 1$, $26 = 4 \\times 6 + 2$, $39 = 4 \\times 9 + 3$, $52 = 4 \\times 13$. La première rencontre a lieu au bout de $52$ ans.\nf) $52 = 13 \\times 4$ : c'est la $4$e sortie des cigales.\n⛔ Le piège au e) : répondre $13$ ans. À la première sortie, $13 = 4 \\times 3 + 1$ : le prédateur est passé un an plus tôt.\nRéponse : a) $1$, $2$, $3$, $4$, $6$, $12$ ; b) les prédateurs de $2$, $3$, $4$ et $6$ ans ; c) $1$ et $13$ ; $1$ et $17$ ; d) aucun ; e) au bout de $52$ ans ; f) à la $4$e sortie.",
           schema: frise(52, 13, 4, "cigale : une sortie tous les 13 ans", "prédateur : tous les 4 ans"),
           micros: ["div_probleme", "div_lister_diviseurs", "div_defi"],
         },
         {
           titre: "La chaîne du vélo",
           enonce:
-            "Sur un vélo de route, la chaîne relie un plateau de $50$ dents à un pignon de $15$ dents : quand elle avance d'une dent sur le plateau, elle avance d'une dent sur le pignon. Au départ, on marque d'un point rouge la dent la plus haute de chaque roue.\na) Quand le plateau fait un tour complet ($50$ dents), combien de tours complets fait le pignon, et de combien de dents en plus ?\nb) Au bout de combien de dents les deux points rouges sont-ils pour la première fois en haut en même temps ? Combien de tours a fait chaque roue ?\nc) Même question avec un pignon de $25$ dents.",
+            "Sur un vélo de route, la chaîne relie un plateau de $50$ dents à un pignon de $15$ dents : quand elle avance d'une dent sur le plateau, elle avance d'une dent sur le pignon. Au départ, on marque d'un point rouge la dent la plus haute de chaque roue.\na) Quand le plateau fait un tour complet ($50$ dents), combien de tours complets fait le pignon ?\nb) Après ces tours complets, de combien de dents le pignon a-t-il avancé en plus ?\nc) Au bout de combien de dents les deux points rouges sont-ils pour la première fois en haut en même temps ?\nd) À ce moment, combien de tours a fait chaque roue ?\ne) Avec un pignon de $25$ dents, au bout de combien de dents les deux points rouges sont-ils pour la première fois en haut en même temps ?\nf) Avec ce pignon de $25$ dents, combien de tours a fait chaque roue à ce moment ?",
           reponses: [
-            { question: "a) tours", attendu: "3" },
-            { question: "a) dents", attendu: "5" },
-            { question: "b) dents", attendu: "150" },
-            { question: "b) plat.", attendu: "3" },
-            { question: "b) pign.", attendu: "10" },
-            { question: "c) dents", attendu: "50" },
-            { question: "c) plat.", attendu: "1" },
-            { question: "c) pign.", attendu: "2" },
+            { question: "a)", attendu: "3" },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: "150" },
+            { question: "d) plat.", attendu: "3" },
+            { question: "d) pign.", attendu: "10" },
+            { question: "e)", attendu: "50" },
+            { question: "f) plat.", attendu: "1" },
+            { question: "f) pign.", attendu: "2" },
           ],
           correction:
-            "a) Je pose la division euclidienne de $50$ par $15$ : $15 \\times 3 = 45$ et $50 - 45 = 5$. Donc $50 = 15 \\times 3 + 5$, avec $5 < 15$ : le pignon fait $3$ tours complets et $5$ dents de plus. Son point rouge n'est pas revenu en haut.\nb) Le point du plateau est en haut toutes les $50$ dents : $50$, $100$, $150$… Celui du pignon toutes les $15$ dents : $15$, $30$, $45$, $60$, $75$, $90$, $105$, $120$, $135$, $150$…\nJ'avance dans la liste du plus grand, et je teste l'autre : $50$ et $100$ ne sont pas dans la table de $15$ ($100 = 15 \\times 6 + 10$), $150 = 15 \\times 10$ y est. Première fois : au bout de $150$ dents.\nLe plateau a fait $150 \\div 50 = 3$ tours, le pignon $150 \\div 15 = 10$ tours.\nc) $50 = 25 \\times 2$ : $25$ divise $50$. Dès que le plateau a fait $1$ tour ($50$ dents), le pignon en a fait exactement $2$ : les points sont ensemble en haut au bout de $50$ dents.\n⛔ Le piège au b) : multiplier $50 \\times 15 = 750$ dents. C'est un multiple commun, mais cinq fois trop loin : $750 = 150 \\times 5$.\nRéponse : a) $3$ tours et $5$ dents ; b) $150$ dents, $3$ tours de plateau et $10$ tours de pignon ; c) $50$ dents, $1$ tour de plateau et $2$ de pignon.",
+            "a) Je pose la division euclidienne de $50$ par $15$ : $15 \\times 3 = 45$ et $50 - 45 = 5$. Donc $50 = 15 \\times 3 + 5$, avec $5 < 15$ : le pignon fait $3$ tours complets.\nb) Il reste $5$ dents : le pignon avance de $5$ dents de plus. Son point rouge n'est pas revenu en haut.\nc) Le point du plateau est en haut toutes les $50$ dents : $50$, $100$, $150$… Celui du pignon toutes les $15$ dents : $15$, $30$, $45$, $60$, $75$, $90$, $105$, $120$, $135$, $150$…\nJ'avance dans la liste du plus grand, et je teste l'autre : $50$ et $100$ ne sont pas dans la table de $15$ ($100 = 15 \\times 6 + 10$), $150 = 15 \\times 10$ y est. Première fois : au bout de $150$ dents.\nd) Le plateau a fait $150 \\div 50 = 3$ tours, le pignon $150 \\div 15 = 10$ tours.\ne) $50 = 25 \\times 2$ : $25$ divise $50$. Les points sont ensemble en haut au bout de $50$ dents.\nf) Dès que le plateau a fait $1$ tour ($50$ dents), le pignon en a fait exactement $2$.\n⛔ Le piège au c) : multiplier $50 \\times 15 = 750$ dents. C'est un multiple commun, mais cinq fois trop loin : $750 = 150 \\times 5$.\nRéponse : a) $3$ tours ; b) $5$ dents de plus ; c) $150$ dents ; d) $3$ tours de plateau et $10$ tours de pignon ; e) $50$ dents ; f) $1$ tour de plateau et $2$ de pignon.",
           schema: pile(potence(50, 15, 3, 5), frise(150, 50, 15, "plateau : 50 dents", "pignon : 15 dents")),
           micros: ["div_euclidienne", "div_probleme", "div_multiple_diviseur"],
         },
         {
           titre: "Les panneaux solaires du gymnase",
           enonce:
-            "Sur le toit d'un gymnase, on installe $96$ panneaux solaires, en rangées qui comptent toutes le même nombre de panneaux. Pour tenir sur le toit, une rangée doit compter entre $5$ et $15$ panneaux.\na) Lister les diviseurs de $96$.\nb) Quelles installations sont possibles ? Donner à chaque fois le nombre de rangées.\nc) Le projet passe à $106$ panneaux. Une installation en rangées égales est-elle encore possible ? Sinon, avec des rangées de $12$, combien de rangées complètes, et combien de panneaux sur la dernière ?",
+            "Sur le toit d'un gymnase, on installe $96$ panneaux solaires, en rangées qui comptent toutes le même nombre de panneaux. Pour tenir sur le toit, une rangée doit compter entre $5$ et $15$ panneaux.\na) Lister les diviseurs de $96$.\nb) Combien de panneaux peut-on mettre dans chaque rangée ?\nc) Pour chaque installation possible, donner le nombre de rangées.\nd) Le projet passe à $106$ panneaux. Une installation en rangées égales est-elle encore possible ?\ne) Avec $106$ panneaux en rangées de $12$, combien de rangées complètes obtient-on ?\nf) Avec ces rangées de $12$, combien de panneaux compte la dernière rangée ?",
           reponses: [
             { question: "a)", attendu: "1 ; 2 ; 3 ; 4 ; 6 ; 8 ; 12 ; 16 ; 24 ; 32 ; 48 ; 96" },
-            { question: "c) poss.", attendu: ["non", "faux"] },
-            { question: "c) rang.", attendu: "8" },
-            { question: "c) dern.", attendu: "10" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "8" },
+            { question: "f)", attendu: "10" },
           ],
           correction:
-            "a) Par paires : $1 \\times 96$, $2 \\times 48$, $3 \\times 32$ ($9 + 6 = 15$), $4 \\times 24$, $6 \\times 16$, $8 \\times 12$. $5$ : non, $96$ finit par $6$. $7$ : non, $96 = 7 \\times 13 + 5$. $9$ : non, $15$ n'est pas dans la table de $9$. Je m'arrête : $10 \\times 10 = 100$ dépasse $96$.\nLes diviseurs de $96$ sont $1$, $2$, $3$, $4$, $6$, $8$, $12$, $16$, $24$, $32$, $48$ et $96$.\nb) Le nombre de panneaux par rangée doit diviser $96$ et être entre $5$ et $15$ : $6$, $8$ ou $12$.\nAvec $6$ panneaux par rangée : $96 \\div 6 = 16$ rangées. Avec $8$ : $12$ rangées. Avec $12$ : $8$ rangées.\nc) Diviseurs de $106$ : $1 \\times 106$, $2 \\times 53$, et aucun autre essai ne tombe juste ($106 = 3 \\times 35 + 1$, $106 = 4 \\times 26 + 2$, $106 = 5 \\times 21 + 1$, $106 = 6 \\times 17 + 4$, $106 = 7 \\times 15 + 1$, $106 = 8 \\times 13 + 2$, $106 = 9 \\times 11 + 7$, $106 = 10 \\times 10 + 6$). Aucun diviseur entre $5$ et $15$ : c'est impossible.\nAvec des rangées de $12$ : $106 = 12 \\times 8 + 10$. On obtient $8$ rangées complètes, et une dernière rangée de $10$ panneaux.\n⛔ Le piège au b) : confondre le nombre de rangées et le nombre de panneaux par rangée. « $6$ rangées de $16$ » ne convient pas : $16$ panneaux, c'est trop pour une rangée.\nRéponse : $16$ rangées de $6$, $12$ rangées de $8$ ou $8$ rangées de $12$ ; avec $106$ panneaux, c'est impossible, et des rangées de $12$ donnent $8$ rangées complètes et une de $10$.",
+            "a) Par paires : $1 \\times 96$, $2 \\times 48$, $3 \\times 32$ ($9 + 6 = 15$), $4 \\times 24$, $6 \\times 16$, $8 \\times 12$. $5$ : non, $96$ finit par $6$. $7$ : non, $96 = 7 \\times 13 + 5$. $9$ : non, $15$ n'est pas dans la table de $9$. Je m'arrête : $10 \\times 10 = 100$ dépasse $96$.\nLes diviseurs de $96$ sont $1$, $2$, $3$, $4$, $6$, $8$, $12$, $16$, $24$, $32$, $48$ et $96$.\nb) Le nombre de panneaux par rangée doit diviser $96$ et être entre $5$ et $15$ : $6$, $8$ ou $12$.\nc) Avec $6$ panneaux par rangée : $96 \\div 6 = 16$ rangées. Avec $8$ : $12$ rangées. Avec $12$ : $8$ rangées.\nd) Diviseurs de $106$ : $1 \\times 106$, $2 \\times 53$, et aucun autre essai ne tombe juste ($106 = 3 \\times 35 + 1$, $106 = 4 \\times 26 + 2$, $106 = 5 \\times 21 + 1$, $106 = 6 \\times 17 + 4$, $106 = 7 \\times 15 + 1$, $106 = 8 \\times 13 + 2$, $106 = 9 \\times 11 + 7$, $106 = 10 \\times 10 + 6$). Aucun diviseur entre $5$ et $15$ : c'est impossible.\ne) Avec des rangées de $12$ : $106 = 12 \\times 8 + 10$. On obtient $8$ rangées complètes.\nf) Le reste, $10$, donne une dernière rangée de $10$ panneaux.\n⛔ Le piège au c) : confondre le nombre de rangées et le nombre de panneaux par rangée. « $6$ rangées de $16$ » ne convient pas : $16$ panneaux, c'est trop pour une rangée.\nRéponse : b) $6$, $8$ ou $12$ panneaux par rangée ; c) $16$ rangées de $6$, $12$ rangées de $8$ ou $8$ rangées de $12$ ; d) avec $106$ panneaux, c'est impossible ; e) $8$ rangées complètes de $12$ ; f) une dernière rangée de $10$ panneaux.",
           schema: rectangles([[16, 6], [12, 8], [8, 12]], 6),
           micros: ["div_lister_diviseurs", "div_probleme", "div_euclidienne"],
         },

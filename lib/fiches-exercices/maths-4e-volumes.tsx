@@ -603,30 +603,30 @@ export const exercicesVolumes4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un aquarium est un pavé droit de $60$ cm de long, $30$ cm de large et $35$ cm de haut. On le remplit d'eau jusqu'à $5$ cm du bord.\na) Calculer le volume de l'aquarium en cm³, puis en litres.\nb) Quelle est la hauteur de l'eau ? Calculer le volume d'eau, en litres.\nc) Combien de litres faudrait-il ajouter pour le remplir à ras bord ?",
+            "Un aquarium est un pavé droit de $60$ cm de long, $30$ cm de large et $35$ cm de haut. On le remplit d'eau jusqu'à $5$ cm du bord.\na) Calculer le volume de l'aquarium en cm³.\nb) Convertir ce volume en litres.\nc) Quelle est la hauteur de l'eau ?\nd) Calculer le volume d'eau, en litres.\ne) Combien de litres faudrait-il ajouter pour le remplir à ras bord ?",
           reponses: [
-            { question: "a) cm³", attendu: "63000", unite: "cm³" },
-            { question: "a) L", attendu: "63", unite: "L" },
-            { question: "b) h", attendu: "30" },
-            { question: "b) L", attendu: "54", unite: "L" },
-            { question: "c)", attendu: "9", unite: "L" },
+            { question: "a)", attendu: "63000", unite: "cm³" },
+            { question: "b)", attendu: "63", unite: "L" },
+            { question: "c)", attendu: "30", unite: "cm" },
+            { question: "d)", attendu: "54", unite: "L" },
+            { question: "e)", attendu: "9", unite: "L" },
           ],
           correction:
-            "a) Aire du fond : $60 \\times 30 = 1\\,800$ cm². Volume : $1\\,800 \\times 35 = 63\\,000$ cm³. Comme $1$ L $= 1\\,000$ cm³ : $63\\,000 \\div 1\\,000 = 63$ L.\nb) L'eau s'arrête $5$ cm sous le bord : sa hauteur est $35 - 5 = 30$ cm. L'eau forme un pavé de même fond : $1\\,800 \\times 30 = 54\\,000$ cm³, soit $54$ L.\nc) $63 - 54 = 9$ L. Vérification : la tranche vide est un pavé de $1\\,800$ cm² sur $5$ cm, $1\\,800 \\times 5 = 9\\,000$ cm³, soit $9$ L.\n⛔ Le piège : prendre la hauteur de l'aquarium, $35$ cm, pour celle de l'eau. Le volume d'eau se calcule avec la hauteur de l'EAU.\nRéponse : l'aquarium fait $63$ L, il contient $54$ L d'eau, il manque $9$ L.",
+            "a) Aire du fond : $60 \\times 30 = 1\\,800$ cm². Volume : $1\\,800 \\times 35 = 63\\,000$ cm³.\nb) Comme $1$ L $= 1\\,000$ cm³ : $63\\,000 \\div 1\\,000 = 63$ L.\nc) L'eau s'arrête $5$ cm sous le bord : sa hauteur est $35 - 5 = 30$ cm.\nd) L'eau forme un pavé de même fond : $1\\,800 \\times 30 = 54\\,000$ cm³, soit $54$ L.\ne) $63 - 54 = 9$ L. Vérification : la tranche vide est un pavé de $1\\,800$ cm² sur $5$ cm, $1\\,800 \\times 5 = 9\\,000$ cm³, soit $9$ L.\n⛔ Le piège : prendre la hauteur de l'aquarium, $35$ cm, pour celle de l'eau. Le volume d'eau se calcule avec la hauteur de l'EAU.\nRéponse : a) $63\\,000$ cm³ ; b) l'aquarium fait $63$ L ; c) l'eau monte à $30$ cm ; d) il contient $54$ L d'eau ; e) il manque $9$ L.",
           schema: avec(pave(60, 30, 35, { L: "60 cm", l: "30 cm", h: "35 cm", eau: "30 cm" }, { niveau: 30 }), "l'eau : un pavé de même fond, haut de 30 cm"),
           micros: ["volume_pave", "volume_unite"],
         },
         {
           enonce:
-            "Un fossé de drainage, creusé le long d'un champ, a pour coupe un trapèze : $1{,}2$ m de large en haut, $0{,}6$ m au fond et $0{,}5$ m de profondeur. Il mesure $40$ m de long.\na) Calculer l'aire de la coupe.\nb) Le fossé est un prisme droit couché. Quelle est sa hauteur ? Calculer le volume de terre qu'on a retiré, en m³ puis en litres.",
+            "Un fossé de drainage, creusé le long d'un champ, a pour coupe un trapèze : $1{,}2$ m de large en haut, $0{,}6$ m au fond et $0{,}5$ m de profondeur. Il mesure $40$ m de long.\na) Calculer l'aire de la coupe.\nb) Le fossé est un prisme droit couché. Quelle est sa hauteur ?\nc) Calculer le volume de terre qu'on a retiré, en m³.\nd) Convertir ce volume en litres.",
           reponses: [
             { question: "a)", attendu: "0,45" },
-            { question: "b) h", attendu: "40" },
-            { question: "b) m³", attendu: "18", unite: "m³" },
-            { question: "b) L", attendu: "18000", unite: "L" },
+            { question: "b)", attendu: "40", unite: "m" },
+            { question: "c)", attendu: "18", unite: "m³" },
+            { question: "d)", attendu: "18000", unite: "L" },
           ],
           correction:
-            "a) Je découpe la coupe : un rectangle de $0{,}6$ m sur $0{,}5$ m au milieu, et deux triangles sur les côtés qui, recollés, font un triangle de base $1{,}2 - 0{,}6 = 0{,}6$ m et de hauteur $0{,}5$ m. Rectangle : $0{,}6 \\times 0{,}5 = 0{,}3$ m². Triangles : $0{,}6 \\times 0{,}5 \\div 2 = 0{,}15$ m². Coupe : $0{,}3 + 0{,}15 = 0{,}45$ m².\nb) La base du prisme est la coupe, et sa hauteur relie les deux bouts du fossé : c'est la longueur, $40$ m. $V = 0{,}45 \\times 40 = 18$ m³. Comme $1$ m³ $= 1\\,000$ L : $18\\,000$ L.\n⛔ Le piège : prendre la profondeur, $0{,}5$ m, pour la hauteur du prisme. Couché, un prisme a sa hauteur à l'horizontale : c'est la distance entre ses deux bases.\nRéponse : une coupe de $0{,}45$ m² ; $18$ m³ de terre, soit $18\\,000$ L.",
+            "a) Je découpe la coupe : un rectangle de $0{,}6$ m sur $0{,}5$ m au milieu, et deux triangles sur les côtés qui, recollés, font un triangle de base $1{,}2 - 0{,}6 = 0{,}6$ m et de hauteur $0{,}5$ m. Rectangle : $0{,}6 \\times 0{,}5 = 0{,}3$ m². Triangles : $0{,}6 \\times 0{,}5 \\div 2 = 0{,}15$ m². Coupe : $0{,}3 + 0{,}15 = 0{,}45$ m².\nb) La base du prisme est la coupe, et sa hauteur relie les deux bouts du fossé : c'est la longueur, $40$ m.\nc) $V = 0{,}45 \\times 40 = 18$ m³.\nd) Comme $1$ m³ $= 1\\,000$ L : $18\\,000$ L.\n⛔ Le piège : prendre la profondeur, $0{,}5$ m, pour la hauteur du prisme. Couché, un prisme a sa hauteur à l'horizontale : c'est la distance entre ses deux bases.\nRéponse : a) une coupe de $0{,}45$ m² ; b) une hauteur de $40$ m ; c) $18$ m³ de terre ; d) soit $18\\,000$ L.",
           schema: ensemble(
             avec(aPlat([[0.3, 0], [0.9, 0], [1.2, 0.5], [0, 0.5]], { cotes: { 0: "0,6 m", 2: "1,2 m" }, hauteurs: [[[0.3, 0], [0.3, 0.5], "0,5 m"]] }), "la coupe, à plat : 0,45 m²"),
             avec(prisme([[0.3, 0], [0.9, 0], [1.2, 0.5], [0, 0.5]], 40, { long: "40 m" }, { longDessin: 4 }), "le fossé couché (dessin raccourci)"),
@@ -635,16 +635,16 @@ export const exercicesVolumes4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un ballon d'eau chaude est vendu comme « ballon de $200$ L ». Sa cuve est un cylindre de $50$ cm de diamètre intérieur et de $1$ m de hauteur intérieure.\na) Exprimer le rayon et la hauteur en dm.\nb) Calculer le volume de la cuve en dm³ : la valeur exacte, puis l'arrondi à l'unité.\nc) L'annonce « $200$ L » est-elle honnête ?",
+            "Un ballon d'eau chaude est vendu comme « ballon de $200$ L ». Sa cuve est un cylindre de $50$ cm de diamètre intérieur et de $1$ m de hauteur intérieure.\na) Exprimer le rayon et la hauteur en dm.\nb) Calculer la valeur exacte du volume de la cuve, en dm³.\nc) Donner l'arrondi de ce volume à l'unité.\nd) L'annonce « $200$ L » est-elle honnête ?",
           reponses: [
             { question: "a) r", attendu: "2,5", unite: "dm" },
             { question: "a) h", attendu: "10", unite: "dm" },
-            { question: "b) exact", attendu: ["62,5π", "62,5×π", "62,5pi"], exact: true },
-            { question: "b) arrondi", attendu: "196", tolerance: 0.5, unite: "dm³" },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["62,5π", "62,5×π", "62,5pi"], exact: true },
+            { question: "c)", attendu: "196", tolerance: 0.5, unite: "dm³" },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Le rayon est la moitié du diamètre : $50 \\div 2 = 25$ cm, soit $2{,}5$ dm. La hauteur : $1$ m $= 10$ dm.\nJe convertis AVANT de calculer : ainsi le volume sort directement en dm³, c'est-à-dire en litres.\nb) Aire de la base : $\\pi \\times 2{,}5^2 = 6{,}25\\pi$ dm². Volume : $V = 6{,}25\\pi \\times 10 = 62{,}5\\pi \\approx 196$ dm³.\nc) $196$ dm³, c'est $196$ L : annoncer $200$ L est un arrondi honnête, à $2$ % près.\n⛔ Le piège : mélanger les unités, $\\pi \\times 25^2 \\times 1 = 625\\pi \\approx 1\\,963$. Des cm² multipliés par des m ne donnent aucune unité connue : ce nombre ne veut rien dire.\nRéponse : $62{,}5\\pi \\approx 196$ dm³, soit environ $196$ L ; l'annonce est honnête.",
+            "a) Le rayon est la moitié du diamètre : $50 \\div 2 = 25$ cm, soit $2{,}5$ dm. La hauteur : $1$ m $= 10$ dm.\nJe convertis AVANT de calculer : ainsi le volume sort directement en dm³, c'est-à-dire en litres.\nb) Aire de la base : $\\pi \\times 2{,}5^2 = 6{,}25\\pi$ dm². Volume : $V = 6{,}25\\pi \\times 10 = 62{,}5\\pi$ dm³.\nc) $62{,}5\\pi \\approx 196$ dm³.\nd) $196$ dm³, c'est $196$ L : annoncer $200$ L est un arrondi honnête, à $2$ % près.\n⛔ Le piège : mélanger les unités, $\\pi \\times 25^2 \\times 1 = 625\\pi \\approx 1\\,963$. Des cm² multipliés par des m ne donnent aucune unité connue : ce nombre ne veut rien dire.\nRéponse : $62{,}5\\pi \\approx 196$ dm³, soit environ $196$ L ; l'annonce est honnête.",
           schema: cylindre(2.5, 10, { r: "r = 2,5 dm", h: "1 m = 10 dm" }),
           micros: ["volume_cylindre", "volume_unite"],
         },
@@ -663,15 +663,15 @@ export const exercicesVolumes4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un escalier de jardin en béton a trois marches. Chaque marche mesure $30$ cm de profondeur et $20$ cm de haut, et l'escalier fait $1{,}5$ m de large (figure). C'est un prisme droit couché : sa base est le profil en escalier.\na) Calculer l'aire du profil en m².\nb) Calculer le volume de béton en m³, puis en litres.",
+            "Un escalier de jardin en béton a trois marches. Chaque marche mesure $30$ cm de profondeur et $20$ cm de haut, et l'escalier fait $1{,}5$ m de large (figure). C'est un prisme droit couché : sa base est le profil en escalier.\na) Calculer l'aire du profil en m².\nb) Calculer le volume de béton en m³.\nc) Convertir ce volume en litres.",
           reponses: [
             { question: "a)", attendu: "0,36", unite: "m²" },
-            { question: "b) m³", attendu: "0,54", unite: "m³" },
-            { question: "b) L", attendu: "540", unite: "L" },
+            { question: "b)", attendu: "0,54", unite: "m³" },
+            { question: "c)", attendu: "540", unite: "L" },
           ],
           figure: prisme([[0, 0], [0.9, 0], [0.9, 0.2], [0.6, 0.2], [0.6, 0.4], [0.3, 0.4], [0.3, 0.6], [0, 0.6]], 1.5, { cotes: { 0: "90 cm", 7: "60 cm" }, long: "1,5 m" }),
           correction:
-            "a) Je travaille en mètres : $30$ cm $= 0{,}3$ m et $20$ cm $= 0{,}2$ m. Je découpe le profil en rectangles de $0{,}3$ m sur $0{,}2$ m : il y en a $3 + 2 + 1 = 6$, trois sous la marche du haut, deux sous celle du milieu, un sous celle du bas. Chacun mesure $0{,}3 \\times 0{,}2 = 0{,}06$ m². Profil : $6 \\times 0{,}06 = 0{,}36$ m².\nb) La hauteur du prisme est la largeur de l'escalier, $1{,}5$ m : la distance entre les deux profils. $V = 0{,}36 \\times 1{,}5 = 0{,}54$ m³, soit $540$ L de béton.\n⛔ Le piège : calculer le pavé qui enferme l'escalier, $0{,}9 \\times 0{,}6 \\times 1{,}5 = 0{,}81$ m³. Les marches ne sont pas pleines jusqu'en haut : $270$ L de béton en trop.\nRéponse : un profil de $0{,}36$ m² ; $0{,}54$ m³, soit $540$ L de béton.",
+            "a) Je travaille en mètres : $30$ cm $= 0{,}3$ m et $20$ cm $= 0{,}2$ m. Je découpe le profil en rectangles de $0{,}3$ m sur $0{,}2$ m : il y en a $3 + 2 + 1 = 6$, trois sous la marche du haut, deux sous celle du milieu, un sous celle du bas. Chacun mesure $0{,}3 \\times 0{,}2 = 0{,}06$ m². Profil : $6 \\times 0{,}06 = 0{,}36$ m².\nb) La hauteur du prisme est la largeur de l'escalier, $1{,}5$ m : la distance entre les deux profils. $V = 0{,}36 \\times 1{,}5 = 0{,}54$ m³.\nc) $1$ m³ $= 1\\,000$ L, donc $0{,}54$ m³ $= 540$ L de béton.\n⛔ Le piège : calculer le pavé qui enferme l'escalier, $0{,}9 \\times 0{,}6 \\times 1{,}5 = 0{,}81$ m³. Les marches ne sont pas pleines jusqu'en haut : $270$ L de béton en trop.\nRéponse : un profil de $0{,}36$ m² ; $0{,}54$ m³, soit $540$ L de béton.",
           schema: ensemble(
             avec(aPlat([[0, 0], [0.9, 0], [0.9, 0.2], [0.6, 0.2], [0.6, 0.4], [0.3, 0.4], [0.3, 0.6], [0, 0.6]], { cotes: { 0: "90 cm", 1: "20 cm", 2: "30 cm", 7: "60 cm" }, decoupe: [[[0.3, 0], [0.3, 0.4]], [[0.6, 0], [0.6, 0.2]], [[0, 0.2], [0.6, 0.2]], [[0, 0.4], [0.3, 0.4]]] }), "le profil : 6 rectangles de 0,06 m²"),
             avec(prisme([[0, 0], [0.9, 0], [0.9, 0.2], [0.6, 0.2], [0.6, 0.4], [0.3, 0.4], [0.3, 0.6], [0, 0.6]], 1.5, { long: "1,5 m" }), "0,36 m² × 1,5 m = 0,54 m³"),
@@ -680,7 +680,7 @@ export const exercicesVolumes4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Deux boîtes cylindriques : la boîte A a $2$ cm de rayon et $8$ cm de haut ; la boîte B a $4$ cm de rayon et $2$ cm de haut.\na) Calculer l'aire de la base de chacune, avec $\\pi$.\nb) Calculer leurs volumes. Laquelle contient le plus ?\nc) Un élève dit : « B a un rayon $2$ fois plus grand mais une hauteur $4$ fois plus petite, donc B contient $2$ fois moins. » Où est l'erreur ?",
+            "Deux boîtes cylindriques : la boîte A a $2$ cm de rayon et $8$ cm de haut ; la boîte B a $4$ cm de rayon et $2$ cm de haut.\na) Calculer l'aire de la base de chacune, avec $\\pi$.\nb) Calculer leurs volumes.\nc) Laquelle contient le plus ?\nd) Un élève dit : « B a un rayon $2$ fois plus grand mais une hauteur $4$ fois plus petite, donc B contient $2$ fois moins. » Où est l'erreur ?",
           reponses: [
             { question: "a) A", attendu: "4π" },
             { question: "a) B", attendu: "16π" },
@@ -688,7 +688,7 @@ export const exercicesVolumes4e: FicheExercicesData = {
             { question: "b) B", attendu: "32π", tolerance: 0.005 },
           ],
           correction:
-            "a) A : $\\pi \\times 2^2 = 4\\pi$ cm². B : $\\pi \\times 4^2 = 16\\pi$ cm².\nb) A : $V = 4\\pi \\times 8 = 32\\pi$ cm³. B : $V = 16\\pi \\times 2 = 32\\pi$ cm³. Les deux boîtes contiennent exactement autant : $32\\pi \\approx 100{,}53$ cm³.\nc) Le rayon est au CARRÉ dans l'aire du disque : un rayon $2$ fois plus grand donne une base $2 \\times 2 = 4$ fois plus grande, $16\\pi$ contre $4\\pi$. Une base $4$ fois plus grande sur une hauteur $4$ fois plus petite : le volume ne change pas.\n⛔ Le piège : croire que doubler le rayon double la base. Le disque s'élargit dans toutes les directions à la fois.\nRéponse : $4\\pi$ cm² et $16\\pi$ cm² ; le même volume, $32\\pi \\approx 100{,}53$ cm³.",
+            "a) A : $\\pi \\times 2^2 = 4\\pi$ cm². B : $\\pi \\times 4^2 = 16\\pi$ cm².\nb) A : $V = 4\\pi \\times 8 = 32\\pi$ cm³. B : $V = 16\\pi \\times 2 = 32\\pi$ cm³.\nc) Les deux boîtes contiennent exactement autant : $32\\pi \\approx 100{,}53$ cm³.\nd) Le rayon est au CARRÉ dans l'aire du disque : un rayon $2$ fois plus grand donne une base $2 \\times 2 = 4$ fois plus grande, $16\\pi$ contre $4\\pi$. Une base $4$ fois plus grande sur une hauteur $4$ fois plus petite : le volume ne change pas.\n⛔ Le piège : croire que doubler le rayon double la base. Le disque s'élargit dans toutes les directions à la fois.\nRéponse : $4\\pi$ cm² et $16\\pi$ cm² ; le même volume, $32\\pi \\approx 100{,}53$ cm³.",
           schema: ensemble(
             avec(cylindre(2, 8, { r: "r = 2 cm", h: "8 cm" }, { ech: ECH_BOITES }), "A : 4π × 8 = 32π"),
             avec(cylindre(4, 2, { r: "r = 4 cm", h: "2 cm" }, { ech: ECH_BOITES }), "B : 16π × 2 = 32π"),
@@ -711,17 +711,17 @@ export const exercicesVolumes4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans une plaque de carton de $30$ cm sur $20$ cm, on découpe un carré de $4$ cm de côté à chaque coin, puis on replie les bords pour faire une boîte sans couvercle (figure).\na) Quelles sont les dimensions du fond de la boîte ? Sa hauteur ?\nb) Calculer le volume de la boîte.\nc) Avec des carrés de $5$ cm, le volume est-il plus grand ?",
+            "Dans une plaque de carton de $30$ cm sur $20$ cm, on découpe un carré de $4$ cm de côté à chaque coin, puis on replie les bords pour faire une boîte sans couvercle (figure).\na) Quelles sont les dimensions du fond de la boîte ?\nb) Quelle est la hauteur de la boîte ?\nc) Calculer le volume de la boîte.\nd) Avec des carrés de $5$ cm, quel est le volume de la boîte ?\ne) Ce volume est-il plus grand qu'avec des carrés de $4$ cm ?",
           reponses: [
-            { question: "a) fond", attendu: "22 ; 12" },
-            { question: "a) h", attendu: "4" },
-            { question: "b)", attendu: "1056" },
-            { question: "c)", attendu: ["non", "faux"] },
-            { question: "c) V", attendu: "1000" },
+            { question: "a)", attendu: "22 ; 12" },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: "1056" },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "1000" },
           ],
           figure: plaque(30, 20, 4, { L: "30 cm", l: "20 cm", c: "4 cm" }),
           correction:
-            "a) Chaque bord perd un carré à chacun de ses deux bouts : $30 - 2 \\times 4 = 22$ cm et $20 - 2 \\times 4 = 12$ cm. Le fond mesure $22$ cm sur $12$ cm, et les bords repliés font la hauteur : $4$ cm.\nb) Aire du fond : $22 \\times 12 = 264$ cm². $V = 264 \\times 4 = 1\\,056$ cm³.\nc) Avec $5$ cm : un fond de $30 - 10 = 20$ cm sur $20 - 10 = 10$ cm, et $5$ cm de haut. $V = 20 \\times 10 \\times 5 = 1\\,000$ cm³. C'est un peu moins : la boîte est plus haute, mais son fond a rétréci.\n⛔ Le piège : garder les dimensions de la plaque, $30 \\times 20 \\times 4 = 2\\,400$ cm³. Les coins découpés et les bords repliés ne font plus partie du fond.\nRéponse : un fond de $22$ cm sur $12$ cm, $4$ cm de haut ; $1\\,056$ cm³ ; non, $1\\,000$ cm³ seulement.",
+            "a) Chaque bord perd un carré à chacun de ses deux bouts : $30 - 2 \\times 4 = 22$ cm et $20 - 2 \\times 4 = 12$ cm. Le fond mesure $22$ cm sur $12$ cm.\nb) Les bords repliés font la hauteur : $4$ cm.\nc) Aire du fond : $22 \\times 12 = 264$ cm². $V = 264 \\times 4 = 1\\,056$ cm³.\nd) Avec $5$ cm : un fond de $30 - 10 = 20$ cm sur $20 - 10 = 10$ cm, et $5$ cm de haut. $V = 20 \\times 10 \\times 5 = 1\\,000$ cm³.\ne) Non. C'est un peu moins : la boîte est plus haute, mais son fond a rétréci.\n⛔ Le piège : garder les dimensions de la plaque, $30 \\times 20 \\times 4 = 2\\,400$ cm³. Les coins découpés et les bords repliés ne font plus partie du fond.\nRéponse : a) un fond de $22$ cm sur $12$ cm ; b) $4$ cm de haut ; c) $1\\,056$ cm³ ; d) $1\\,000$ cm³ ; e) non, c'est moins.",
           schema: ensemble(
             avec(plaque(30, 20, 4, { L: "30 cm", l: "20 cm", c: "4 cm", fond: "22 × 12" }), "on plie sur les pointillés"),
             avec(pave(22, 12, 4, { L: "22 cm", l: "12 cm", h: "4 cm" }), "la boîte : 1 056 cm³"),
@@ -745,17 +745,17 @@ export const exercicesVolumes4e: FicheExercicesData = {
         {
           titre: "Un bain ou une douche ?",
           enonce:
-            "Une baignoire est assimilée à un pavé droit : son fond mesure $1{,}5$ m sur $0{,}6$ m, et on la remplit sur $20$ cm de hauteur. D'après le Centre d'information sur l'eau, une douche de $4$ à $5$ minutes utilise $60$ à $80$ L ; on prend $60$ L.\na) Calculer le volume d'eau du bain en m³, puis en litres.\nb) Combien de douches représente un bain ?\nc) Une famille remplace chaque jour un bain par une douche, pendant un an ($365$ jours). Combien de litres économise-t-elle ? Combien de m³ ?\nd) Toute cette eau est versée dans une pièce de $5$ m sur $4$ m. Quelle hauteur atteindrait-elle ?",
+            "Une baignoire est assimilée à un pavé droit : son fond mesure $1{,}5$ m sur $0{,}6$ m, et on la remplit sur $20$ cm de hauteur. D'après le Centre d'information sur l'eau, une douche de $4$ à $5$ minutes utilise $60$ à $80$ L ; on prend $60$ L.\na) Calculer le volume d'eau du bain en m³.\nb) Convertir ce volume en litres.\nc) Combien de douches représente un bain ?\nd) Une famille remplace chaque jour un bain par une douche, pendant un an ($365$ jours). Combien de litres économise-t-elle ?\ne) Convertir cette économie en m³.\nf) Toute cette eau est versée dans une pièce de $5$ m sur $4$ m. Quelle hauteur atteindrait-elle ?",
           reponses: [
-            { question: "a) m³", attendu: "0,18", unite: "m³" },
-            { question: "a) L", attendu: "180", unite: "L" },
-            { question: "b)", attendu: "3" },
-            { question: "c) L", attendu: "43800", unite: "L" },
-            { question: "c) m³", attendu: "43,8", unite: "m³" },
-            { question: "d)", attendu: "2,19" },
+            { question: "a)", attendu: "0,18", unite: "m³" },
+            { question: "b)", attendu: "180", unite: "L" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "43800", unite: "L" },
+            { question: "e)", attendu: "43,8", unite: "m³" },
+            { question: "f)", attendu: "2,19", unite: "m" },
           ],
           correction:
-            "a) Je convertis AVANT de multiplier : $20$ cm $= 0{,}2$ m. $V = 1{,}5 \\times 0{,}6 \\times 0{,}2 = 0{,}18$ m³. Comme $1$ m³ $= 1\\,000$ L : $0{,}18 \\times 1\\,000 = 180$ L.\nb) $180 \\div 60 = 3$ : un bain, c'est trois douches.\nc) Chaque jour : $180 - 60 = 120$ L économisés. En un an : $120 \\times 365 = 43\\,800$ L, soit $43\\,800 \\div 1\\,000 = 43{,}8$ m³.\nd) L'eau formerait un pavé de base $5 \\times 4 = 20$ m². Sa hauteur vaut volume ÷ aire de la base : $43{,}8 \\div 20 = 2{,}19$ m. Presque jusqu'au plafond.\n⛔ Le piège : multiplier sans convertir, $1{,}5 \\times 0{,}6 \\times 20 = 18$ « m³ », soit $18\\,000$ L : cent fois trop, une piscine dans la salle de bain.\nRéponse : $0{,}18$ m³, soit $180$ L ; $3$ douches ; $43\\,800$ L, soit $43{,}8$ m³ par an ; $2{,}19$ m d'eau dans la pièce.",
+            "a) Je convertis AVANT de multiplier : $20$ cm $= 0{,}2$ m. $V = 1{,}5 \\times 0{,}6 \\times 0{,}2 = 0{,}18$ m³.\nb) Comme $1$ m³ $= 1\\,000$ L : $0{,}18 \\times 1\\,000 = 180$ L.\nc) $180 \\div 60 = 3$ : un bain, c'est trois douches.\nd) Chaque jour : $180 - 60 = 120$ L économisés. En un an : $120 \\times 365 = 43\\,800$ L.\ne) $43\\,800 \\div 1\\,000 = 43{,}8$ m³.\nf) L'eau formerait un pavé de base $5 \\times 4 = 20$ m². Sa hauteur vaut volume ÷ aire de la base : $43{,}8 \\div 20 = 2{,}19$ m. Presque jusqu'au plafond.\n⛔ Le piège : multiplier sans convertir, $1{,}5 \\times 0{,}6 \\times 20 = 18$ « m³ », soit $18\\,000$ L : cent fois trop, une piscine dans la salle de bain.\nRéponse : a) $0{,}18$ m³ ; b) soit $180$ L ; c) $3$ douches ; d) $43\\,800$ L par an ; e) soit $43{,}8$ m³ ; f) $2{,}19$ m d'eau dans la pièce.",
           schema: ensemble(
             avec(pave(1.5, 0.6, 0.45, { L: "1,5 m", l: "0,6 m" }, { niveau: 0.2 }), "20 cm d'eau : 0,18 m³ = 180 L"),
             avec(pave(5, 4, 2.5, { L: "5 m", l: "4 m", h: "2,5 m", eau: "2,19 m" }, { niveau: 2.19 }), "un an d'économie : 43,8 m³"),
@@ -765,16 +765,16 @@ export const exercicesVolumes4e: FicheExercicesData = {
         {
           titre: "La balle ronde de foin",
           enonce:
-            "Une balle ronde de foin est un cylindre couché de $1{,}2$ m de diamètre et $1{,}2$ m de large, un format courant.\na) Calculer son volume en m³ : la valeur exacte, puis l'arrondi au millième.\nb) On admet qu'un mètre cube de ce foin pèse $200$ kg. Quelle est la masse de la balle, au kilogramme près ?\nc) Pour la stocker, on la range dans un casier cubique de $1{,}2$ m d'arête. Calculer le volume du casier. Quelle part du casier la balle occupe-t-elle, en pourcentage à l'unité ?",
+            "Une balle ronde de foin est un cylindre couché de $1{,}2$ m de diamètre et $1{,}2$ m de large, un format courant.\na) Calculer la valeur exacte de son volume, en m³.\nb) Donner l'arrondi de ce volume au millième.\nc) On admet qu'un mètre cube de ce foin pèse $200$ kg. Quelle est la masse de la balle, au kilogramme près ?\nd) Pour la stocker, on la range dans un casier cubique de $1{,}2$ m d'arête. Calculer le volume du casier.\ne) Quelle part du casier la balle occupe-t-elle, en pourcentage à l'unité ?",
           reponses: [
-            { question: "a) exact", attendu: ["0,432π", "0,432×π", "0,432pi"], exact: true },
-            { question: "a) arrondi", attendu: "1,357", tolerance: 0.0005, unite: "m³" },
-            { question: "b)", attendu: "271", tolerance: 0.5 },
-            { question: "c) V", attendu: "1,728" },
-            { question: "c) %", attendu: "79", tolerance: 0.5 },
+            { question: "a)", attendu: ["0,432π", "0,432×π", "0,432pi"], exact: true },
+            { question: "b)", attendu: "1,357", tolerance: 0.0005, unite: "m³" },
+            { question: "c)", attendu: "271", tolerance: 0.5 },
+            { question: "d)", attendu: "1,728" },
+            { question: "e)", attendu: "79", tolerance: 0.5 },
           ],
           correction:
-            "a) Le cylindre est couché : sa base est le disque qu'on voit au bout, sa hauteur est la largeur de la balle, $1{,}2$ m. Rayon : $1{,}2 \\div 2 = 0{,}6$ m. Aire de la base : $\\pi \\times 0{,}6^2 = 0{,}36\\pi$ m². $V = 0{,}36\\pi \\times 1{,}2 = 0{,}432\\pi \\approx 1{,}357$ m³.\nb) $0{,}432\\pi \\times 200 = 86{,}4\\pi \\approx 271$ kg. Je garde $\\pi$ jusqu'au bout.\nc) Casier : $1{,}2 \\times 1{,}2 \\times 1{,}2 = 1{,}728$ m³. Part occupée : $0{,}432\\pi \\div 1{,}728 \\approx 0{,}785$, soit environ $79$ %. Le reste, environ $0{,}371$ m³, c'est l'air des quatre coins.\n⛔ Le piège : mettre le diamètre dans la formule. $\\pi \\times 1{,}2^2 \\times 1{,}2 = 1{,}728\\pi \\approx 5{,}429$ m³ : plus que le casier qui la contient, c'est impossible.\nRéponse : $0{,}432\\pi \\approx 1{,}357$ m³ ; environ $271$ kg ; le casier fait $1{,}728$ m³ et la balle en occupe environ $79$ %.",
+            "a) Le cylindre est couché : sa base est le disque qu'on voit au bout, sa hauteur est la largeur de la balle, $1{,}2$ m. Rayon : $1{,}2 \\div 2 = 0{,}6$ m. Aire de la base : $\\pi \\times 0{,}6^2 = 0{,}36\\pi$ m². $V = 0{,}36\\pi \\times 1{,}2 = 0{,}432\\pi$ m³.\nb) $0{,}432\\pi \\approx 1{,}357$ m³.\nc) $0{,}432\\pi \\times 200 = 86{,}4\\pi \\approx 271$ kg. Je garde $\\pi$ jusqu'au bout.\nd) Casier : $1{,}2 \\times 1{,}2 \\times 1{,}2 = 1{,}728$ m³.\ne) Part occupée : $0{,}432\\pi \\div 1{,}728 \\approx 0{,}785$, soit environ $79$ %. Le reste, environ $0{,}371$ m³, c'est l'air des quatre coins.\n⛔ Le piège : mettre le diamètre dans la formule. $\\pi \\times 1{,}2^2 \\times 1{,}2 = 1{,}728\\pi \\approx 5{,}429$ m³ : plus que le casier qui la contient, c'est impossible.\nRéponse : $0{,}432\\pi \\approx 1{,}357$ m³ ; environ $271$ kg ; le casier fait $1{,}728$ m³ et la balle en occupe environ $79$ %.",
           schema: ensemble(
             avec(cylindre(0.6, 1.2, { r: "r = 0,6 m", h: "1,2 m" }, { ech: ECH_FOIN, couche: true }), "la balle : 0,432π ≈ 1,357 m³"),
             avec(pave(1.2, 1.2, 1.2, { L: "1,2 m", l: "1,2 m", h: "1,2 m" }, { ech: ECH_FOIN }), "le casier : 1,728 m³"),
@@ -802,17 +802,17 @@ export const exercicesVolumes4e: FicheExercicesData = {
         {
           titre: "L'eau oubliée dans le tuyau",
           enonce:
-            "Un tuyau d'arrosage de $25$ m de long a un diamètre intérieur de $15$ mm, une taille courante. L'eau qu'il contient forme un cylindre très long.\na) Donner le rayon intérieur et la longueur du tuyau en cm.\nb) Calculer le volume d'eau dans le tuyau plein, en cm³ (la valeur exacte, puis l'arrondi à l'unité), puis en litres, au dixième.\nc) Quelle longueur de ce tuyau contiendrait exactement un arrosoir de $10$ L ? Arrondir au mètre.",
+            "Un tuyau d'arrosage de $25$ m de long a un diamètre intérieur de $15$ mm, une taille courante. L'eau qu'il contient forme un cylindre très long.\na) Donner le rayon intérieur et la longueur du tuyau en cm.\nb) Calculer la valeur exacte du volume d'eau dans le tuyau plein, en cm³.\nc) Donner l'arrondi de ce volume à l'unité.\nd) Convertir ce volume en litres, au dixième.\ne) Quelle longueur de ce tuyau contiendrait exactement un arrosoir de $10$ L ? Arrondir au mètre.",
           reponses: [
             { question: "a) r", attendu: "0,75", unite: "cm" },
             { question: "a) L", attendu: "2500" },
-            { question: "b) exact", attendu: ["1406,25π", "1406,25×π", "1406,25pi"], exact: true },
-            { question: "b) cm³", attendu: "4418", tolerance: 0.5, unite: "cm³" },
-            { question: "b) L", attendu: "4,4", tolerance: 0.05, unite: "L" },
-            { question: "c)", attendu: "57", tolerance: 0.5 },
+            { question: "b)", attendu: ["1406,25π", "1406,25×π", "1406,25pi"], exact: true },
+            { question: "c)", attendu: "4418", tolerance: 0.5, unite: "cm³" },
+            { question: "d)", attendu: "4,4", tolerance: 0.05, unite: "L" },
+            { question: "e)", attendu: "57", tolerance: 0.5 },
           ],
           correction:
-            "a) Rayon : $15 \\div 2 = 7{,}5$ mm, soit $0{,}75$ cm. Longueur : $25$ m $= 2\\,500$ cm. Tout est en cm AVANT le calcul.\nb) Aire de la base, un disque minuscule : $\\pi \\times 0{,}75^2 = 0{,}5625\\pi$ cm². Le tuyau est un cylindre de hauteur $2\\,500$ cm : $V = 0{,}5625\\pi \\times 2\\,500 = 1\\,406{,}25\\pi \\approx 4\\,418$ cm³, soit environ $4{,}4$ L.\nc) $10$ L $= 10\\,000$ cm³. La longueur est le volume divisé par l'aire de la base : $10\\,000 \\div (0{,}5625\\pi) \\approx 5\\,659$ cm, soit environ $57$ m.\n⛔ Le piège : oublier de diviser le diamètre par $2$. Avec $1{,}5$ cm comme rayon, $\\pi \\times 1{,}5^2 \\times 2\\,500 = 5\\,625\\pi \\approx 17\\,671$ cm³, soit $17{,}7$ L : quatre fois trop, puisque le rayon est au carré.\nRéponse : $0{,}75$ cm et $2\\,500$ cm ; $1\\,406{,}25\\pi \\approx 4\\,418$ cm³, environ $4{,}4$ L ; environ $57$ m de tuyau.",
+            "a) Rayon : $15 \\div 2 = 7{,}5$ mm, soit $0{,}75$ cm. Longueur : $25$ m $= 2\\,500$ cm. Tout est en cm AVANT le calcul.\nb) Aire de la base, un disque minuscule : $\\pi \\times 0{,}75^2 = 0{,}5625\\pi$ cm². Le tuyau est un cylindre de hauteur $2\\,500$ cm : $V = 0{,}5625\\pi \\times 2\\,500 = 1\\,406{,}25\\pi$ cm³.\nc) $1\\,406{,}25\\pi \\approx 4\\,418$ cm³.\nd) $1$ L $= 1\\,000$ cm³ : $4\\,418$ cm³, c'est environ $4{,}4$ L.\ne) $10$ L $= 10\\,000$ cm³. La longueur est le volume divisé par l'aire de la base : $10\\,000 \\div (0{,}5625\\pi) \\approx 5\\,659$ cm, soit environ $57$ m.\n⛔ Le piège : oublier de diviser le diamètre par $2$. Avec $1{,}5$ cm comme rayon, $\\pi \\times 1{,}5^2 \\times 2\\,500 = 5\\,625\\pi \\approx 17\\,671$ cm³, soit $17{,}7$ L : quatre fois trop, puisque le rayon est au carré.\nRéponse : $0{,}75$ cm et $2\\,500$ cm ; $1\\,406{,}25\\pi \\approx 4\\,418$ cm³, environ $4{,}4$ L ; environ $57$ m de tuyau.",
           schema: avec(cylindre(0.75, 2500, { r: "r = 0,75 cm", h: "25 m = 2 500 cm" }, { couche: true, longDessin: 4 }), "le tuyau plein : 4,4 L (dessin raccourci)"),
           micros: ["volume_cylindre", "volume_unite", "volume_lien_aire", "volume_defi"],
         },

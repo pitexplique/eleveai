@@ -429,14 +429,14 @@ export const exercicesBissectriceAngle6e: FicheExercicesData = {
           micros: ["bissectrice_defi"],
         },
         {
-          enonce: "Le triangle $ABC$ est équilatéral : chacun de ses angles mesure $60°$.\nOn trace la bissectrice de l'angle en $A$. Elle coupe $[BC]$ en $M$.\na) Quels angles forme-t-elle en $A$ ?\nb) Mesure l'angle $\\widehat{AMB}$. Que remarques-tu ?",
+          enonce: "Le triangle $ABC$ est équilatéral : chacun de ses angles mesure $60°$.\nOn trace la bissectrice de l'angle en $A$. Elle coupe $[BC]$ en $M$.\na) Quels angles forme-t-elle en $A$ ?\nb) Mesure l'angle $\\widehat{AMB}$.\nc) Que remarques-tu sur la bissectrice et le côté $[BC]$ ?",
           reponses: [
             { question: "a)", attendu: "30" },
             { question: "b)", attendu: "90" },
           ],
           figure: geo({ traits: [{ de: [0, 0], vers: [4, 0] }, { de: [4, 0], vers: [2, 3.4641] }, { de: [2, 3.4641], vers: [0, 0] }, { de: [2, 3.4641], vers: [2, 0], couleur: ORANGE }], arcs: [{ en: [0, 0], de: [4, 0], vers: [2, 3.4641], label: "60°" }, { en: [4, 0], de: [2, 3.4641], vers: [0, 0], label: "60°" }, { en: [2, 3.4641], de: [0, 0], vers: [2, 0], label: "?", plein: true, rayon: 40 }], points: [{ en: [0, 0], nom: "B", vers: "bg" }, { en: [4, 0], nom: "C", vers: "bd" }, { en: [2, 3.4641], nom: "A", vers: "haut" }, { en: [2, 0], nom: "M", vers: "bas" }] }),
           correction:
-            "a) L'angle en $A$ mesure $60°$. La bissectrice le partage en deux.\n$60 \\div 2 = 30$. Elle forme deux angles de $30°$.\nb) Je mesure $\\widehat{AMB}$ au rapporteur : je trouve $90°$.\nLa bissectrice est perpendiculaire à $[BC]$.\n⭐ Et $M$ est le milieu de $[BC]$ : je le vérifie à la règle.\n⛔ Le piège : croire que ce n'est vrai que sur ce dessin. Dans tout triangle équilatéral, c'est pareil.\nRéponse : a) deux angles de $30°$ ; b) $90°$, un angle droit.",
+            "a) L'angle en $A$ mesure $60°$. La bissectrice le partage en deux.\n$60 \\div 2 = 30$. Elle forme deux angles de $30°$.\nb) Je mesure $\\widehat{AMB}$ au rapporteur : je trouve $90°$.\nc) La bissectrice est perpendiculaire à $[BC]$.\n⭐ Et $M$ est le milieu de $[BC]$ : je le vérifie à la règle.\n⛔ Le piège : croire que ce n'est vrai que sur ce dessin. Dans tout triangle équilatéral, c'est pareil.\nRéponse : a) deux angles de $30°$ ; b) $90°$, un angle droit ; c) elle est perpendiculaire à $[BC]$.",
           micros: ["bissectrice_probleme"],
         },
         {
@@ -509,17 +509,17 @@ export const exercicesBissectriceAngle6e: FicheExercicesData = {
       exercices: [
         {
           titre: "La tarte en parts égales",
-          enonce: "Zoé coupe une tarte ronde. Chaque coupe passe par le centre et partage des angles en deux.\n1re coupe : un diamètre. 2e coupe : un autre diamètre, qui partage chaque moitié en deux. 3e coupe : encore deux diamètres, qui partagent chaque part en deux.\na) Quel angle fait une moitié de tarte ?\nb) Quel angle fait une part après la 2e coupe ? Combien y a-t-il de parts ?\nc) Et après la 3e coupe ?\nd) Si on recommence encore une fois, quel angle fait une part ?",
+          enonce: "Zoé coupe une tarte ronde. Chaque coupe passe par le centre et partage des angles en deux.\n1re coupe : un diamètre. 2e coupe : un autre diamètre, qui partage chaque moitié en deux. 3e coupe : encore deux diamètres, qui partagent chaque part en deux.\na) Quel angle fait une moitié de tarte ?\nb) Quel angle fait une part après la 2e coupe ?\nc) Combien y a-t-il de parts après la 2e coupe ?\nd) Quel angle fait une part après la 3e coupe ?\ne) Combien y a-t-il de parts après la 3e coupe ?\nf) Si on recommence encore une fois, quel angle fait une part ?",
           reponses: [
             { question: "a)", attendu: "180" },
-            { question: "b) angle", attendu: "90" },
-            { question: "b) parts", attendu: "4" },
-            { question: "c) angle", attendu: "45" },
-            { question: "c) parts", attendu: "8" },
-            { question: "d)", attendu: "22,5" },
+            { question: "b)", attendu: "90" },
+            { question: "c)", attendu: "4" },
+            { question: "d)", attendu: "45" },
+            { question: "e)", attendu: "8" },
+            { question: "f)", attendu: "22,5" },
           ],
           correction:
-            "Tout le tour de la tarte fait $360°$.\na) Un diamètre partage le tour en deux angles plats : $180°$ chacun.\nb) La 2e coupe est la bissectrice de chaque angle plat : $180 \\div 2 = 90$.\nChaque part fait $90°$. Il y a $360 \\div 90 = 4$ parts.\nc) La 3e coupe partage chaque part en deux : $90 \\div 2 = 45$.\nChaque part fait $45°$. Il y a $360 \\div 45 = 8$ parts.\nd) Encore la moitié : $45 \\div 2 = 22{,}5$. Chaque part fait $22{,}5°$, et il y a $16$ parts.\n⛔ Le piège : compter les coups de couteau, pas les parts. Je compte les ANGLES autour du centre.\nRéponse : a) $180°$ ; b) $90°$, $4$ parts ; c) $45°$, $8$ parts ; d) $22{,}5°$.",
+            "Tout le tour de la tarte fait $360°$.\na) Un diamètre partage le tour en deux angles plats : $180°$ chacun.\nb) La 2e coupe est la bissectrice de chaque angle plat : $180 \\div 2 = 90$.\nChaque part fait $90°$.\nc) Il y a $360 \\div 90 = 4$ parts.\nd) La 3e coupe partage chaque part en deux : $90 \\div 2 = 45$.\nChaque part fait $45°$.\ne) Il y a $360 \\div 45 = 8$ parts.\nf) Encore la moitié : $45 \\div 2 = 22{,}5$. Chaque part fait $22{,}5°$, et il y a $16$ parts.\n⛔ Le piège : compter les coups de couteau, pas les parts. Je compte les ANGLES autour du centre.\nRéponse : a) $180°$ ; b) $90°$ ; c) $4$ parts ; d) $45°$ ; e) $8$ parts ; f) $22{,}5°$.",
           schema: geo({ traits: [{ de: [-4, 0], vers: [4, 0] }, { de: [0, -4], vers: [0, 4] }, { de: [-2.8284, -2.8284], vers: [2.8284, 2.8284], couleur: ORANGE }, { de: [-2.8284, 2.8284], vers: [2.8284, -2.8284], couleur: ORANGE }], arcs: [{ en: [0, 0], de: [4, 0], vers: [2.8284, 2.8284], label: "45°", plein: true, rayon: 50 }, { en: [0, 0], de: [2.8284, 2.8284], vers: [0, 4], label: "45°", rayon: 50 }] }),
           micros: ["bissectrice_probleme", "bissectrice_defi"],
         },
@@ -551,13 +551,13 @@ export const exercicesBissectriceAngle6e: FicheExercicesData = {
         },
         {
           titre: "Une seule bissectrice",
-          enonce: "Un projecteur de théâtre éclaire la scène dans un angle $\\widehat{AOB}$ de $88°$.\nUne caméra doit filmer sur la bissectrice. Trois élèves proposent une direction, mesurée depuis $[OA)$ : Tom $40°$, Zoé $44°$, Luc $50°$.\na) Pour chaque proposition, calcule les deux parts de l'angle.\nb) Qui a raison ?\nc) Combien un angle a-t-il de bissectrices ? Explique.",
+          enonce: "Un projecteur de théâtre éclaire la scène dans un angle $\\widehat{AOB}$ de $88°$.\nUne caméra doit filmer sur la bissectrice. Trois élèves proposent une direction, mesurée depuis $[OA)$ : Tom $40°$, Zoé $44°$, Luc $50°$.\na) Pour chaque proposition, calcule les deux parts de l'angle.\nb) Qui a raison ?\nc) Combien un angle a-t-il de bissectrices ?\nd) Explique ta réponse au c).",
           reponses: [
             { question: "b)", attendu: ["Zoé"] },
             { question: "c)", attendu: ["1", "une", "une seule"] },
           ],
           correction:
-            "a) Pour chacun, je retire sa direction de $88$.\nTom : $40°$ et $88 - 40 = 48$, soit $48°$.\nZoé : $44°$ et $88 - 44 = 44$, soit $44°$.\nLuc : $50°$ et $88 - 50 = 38$, soit $38°$.\nb) Seule Zoé obtient deux parts égales. C'est elle qui a raison.\nc) Une seule. Si je tourne la demi-droite d'un degré, une part gagne $1°$ et l'autre en perd $1°$.\nLes parts ne sont plus égales. Il n'y a qu'une bonne position.\n⛔ Le piège : croire que « à peu près au milieu » suffit. Il faut deux parts EXACTEMENT égales.\nRéponse : a) $40$ et $48$ ; $44$ et $44$ ; $50$ et $38$ ; b) Zoé ; c) une seule.",
+            "a) Pour chacun, je retire sa direction de $88$.\nTom : $40°$ et $88 - 40 = 48$, soit $48°$.\nZoé : $44°$ et $88 - 44 = 44$, soit $44°$.\nLuc : $50°$ et $88 - 50 = 38$, soit $38°$.\nb) Seule Zoé obtient deux parts égales. C'est elle qui a raison.\nc) Une seule.\nd) Si je tourne la demi-droite d'un degré, une part gagne $1°$ et l'autre en perd $1°$.\nLes parts ne sont plus égales. Il n'y a qu'une bonne position.\n⛔ Le piège : croire que « à peu près au milieu » suffit. Il faut deux parts EXACTEMENT égales.\nRéponse : a) $40$ et $48$ ; $44$ et $44$ ; $50$ et $38$ ; b) Zoé ; c) une seule ; d) ailleurs, les deux parts ne sont plus égales.",
           schema: ecranSeulement(
             geo({ traits: [{ de: [0, 0], vers: [5, 0] }, { de: [0, 0], vers: [3.5967, 3.4733], couleur: ORANGE }, { de: [0, 0], vers: [0.1745, 4.997] }], arcs: [{ en: [0, 0], de: [5, 0], vers: [3.5967, 3.4733], label: "44°", plein: true, rayon: 44 }, { en: [0, 0], de: [3.5967, 3.4733], vers: [0.1745, 4.997], label: "44°", rayon: 44 }], points: [{ en: [0, 0], nom: "O", vers: "bas" }, { en: [5, 0], nom: "A", vers: "bas" }, { en: [0.1745, 4.997], nom: "B", vers: "haut" }] }),
           ),

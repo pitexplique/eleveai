@@ -169,26 +169,26 @@ export const exercicesAutoDevelopperFactoriserPremiere: FicheExercicesData = {
         {
           titre: "Le champ agrandi",
           enonce:
-            "Un agriculteur possède un champ carré de $x$ hm de côté. Il l'agrandit de $3$ hm dans chaque sens, et le champ reste carré.\na) Exprimer l'aire du nouveau champ, puis la développer.\nb) Un voisin affirme : « L'aire a augmenté de $9$ hm². » Qu'en penser ?\nc) Calculer le gain d'aire pour $x = 5$, en hectares ($1$ hm² $= 1$ ha).",
+            "Un agriculteur possède un champ carré de $x$ hm de côté. Il l'agrandit de $3$ hm dans chaque sens, et le champ reste carré.\na) Exprimer l'aire du nouveau champ en fonction de $x$.\nb) Développer cette aire.\nc) Un voisin affirme : « L'aire a augmenté de $9$ hm². » Qu'en penser ?\nd) Calculer le gain d'aire pour $x = 5$, en hectares ($1$ hm² $= 1$ ha).",
           correction:
-            "a) Nouveau côté : $x + 3$. Aire : $(x + 3)^2 = x^2 + 6x + 9$.\nb) L'ancienne aire était $x^2$. Le gain est $(x^2 + 6x + 9) - x^2 = 6x + 9$, et pas $9$.\nLe voisin a oublié les deux bandes de $3$ sur $x$ : c'est le double produit $6x$.\nc) Pour $x = 5$ : $6 \\times 5 + 9 = 39$ hm², soit $39$ ha.\n✔️ Directement : $8^2 - 5^2 = 64 - 25 = 39$.\n⭐ Le tableau montre les quatre morceaux : l'ancien champ $x^2$, deux bandes $3x$, et un petit carré de $9$.",
+            "a) Nouveau côté : $x + 3$. Aire : $(x + 3)^2$.\nb) $(x + 3)^2 = x^2 + 6x + 9$.\nc) L'ancienne aire était $x^2$. Le gain est $(x^2 + 6x + 9) - x^2 = 6x + 9$, et pas $9$.\nLe voisin a oublié les deux bandes de $3$ sur $x$ : c'est le double produit $6x$.\nd) Pour $x = 5$ : $6 \\times 5 + 9 = 39$ hm², soit $39$ ha.\n✔️ Directement : $8^2 - 5^2 = 64 - 25 = 39$.\n⭐ Le tableau montre les quatre morceaux : l'ancien champ $x^2$, deux bandes $3x$, et un petit carré de $9$.",
           schema: tableauProba(["×", "x", "3"], [
             ["x", "x²", "3x"],
             ["3", "3x", "9"],
           ]),
           reponses: [
-            { question: "a)", attendu: ["x^2+6x+9", "9+6x+x^2"], exact: true },
-            { question: "b) gain d'aire", attendu: "6x + 9" },
-            { question: "c)", attendu: ["39 ha", "39 hm²"] },
+            { question: "b)", attendu: ["x^2+6x+9", "9+6x+x^2"], exact: true },
+            { question: "c) gain d'aire", attendu: "6x + 9" },
+            { question: "d)", attendu: ["39 ha", "39 hm²"] },
           ],
           micros: ["auto_alg_identites", "auto_alg_developper"],
         },
         {
           titre: "La recette d'un cinéma",
           enonce:
-            "Un cinéma vend ses places $8$ € et accueille $200$ spectateurs par séance. Une étude (modèle) prévoit que chaque euro de baisse du prix attire $50$ spectateurs de plus. On baisse le prix de $x$ euros.\na) Exprimer le prix et le nombre de spectateurs en fonction de $x$.\nb) Montrer que la recette vaut $R(x) = -50x^2 + 200x + 1\\,600$.\nc) Calculer la recette pour $x = 0$, $1$, $2$, $3$ et $4$. Quelle baisse choisir ?",
+            "Un cinéma vend ses places $8$ € et accueille $200$ spectateurs par séance. Une étude (modèle) prévoit que chaque euro de baisse du prix attire $50$ spectateurs de plus. On baisse le prix de $x$ euros.\na) Exprimer le prix d'une place en fonction de $x$.\nb) Exprimer le nombre de spectateurs en fonction de $x$.\nc) Montrer que la recette vaut $R(x) = -50x^2 + 200x + 1\\,600$.\nd) Calculer la recette pour $x = 0$, $1$, $2$, $3$ et $4$.\ne) Quelle baisse choisir ?",
           correction:
-            "a) Prix : $8 - x$. Spectateurs : $200 + 50x$.\nb) Recette $=$ prix $\\times$ spectateurs $= (8 - x)(200 + 50x)$.\nOn développe : $8 \\times 200 + 8 \\times 50x - x \\times 200 - x \\times 50x = 1\\,600 + 400x - 200x - 50x^2$.\nOn réduit : $R(x) = -50x^2 + 200x + 1\\,600$.\nc) $R(0) = 1\\,600$ ; $R(1) = 1\\,750$ ; $R(2) = 1\\,800$ ; $R(3) = 1\\,750$ ; $R(4) = 1\\,600$.\nLa meilleure recette, $1\\,800$ €, s'obtient pour une baisse de $2$ € : des places à $6$ €.\n✔️ Avec la forme produit : $R(2) = 6 \\times 300 = 1\\,800$.\n⚠️ Baisser le prix peut AUGMENTER la recette… jusqu'à un certain point seulement.",
+            "a) Prix : $8 - x$.\nb) Spectateurs : $200 + 50x$.\nc) Recette $=$ prix $\\times$ spectateurs $= (8 - x)(200 + 50x)$.\nOn développe : $8 \\times 200 + 8 \\times 50x - x \\times 200 - x \\times 50x = 1\\,600 + 400x - 200x - 50x^2$.\nOn réduit : $R(x) = -50x^2 + 200x + 1\\,600$.\nd) $R(0) = 1\\,600$ ; $R(1) = 1\\,750$ ; $R(2) = 1\\,800$ ; $R(3) = 1\\,750$ ; $R(4) = 1\\,600$.\ne) La meilleure recette, $1\\,800$ €, s'obtient pour une baisse de $2$ € : des places à $6$ €.\n✔️ Avec la forme produit : $R(2) = 6 \\times 300 = 1\\,800$.\n⚠️ Baisser le prix peut AUGMENTER la recette… jusqu'à un certain point seulement.",
           schema: diagramme(
             "barres",
             [
@@ -201,23 +201,23 @@ export const exercicesAutoDevelopperFactoriserPremiere: FicheExercicesData = {
             2,
           ),
           reponses: [
-            { question: "a) prix", attendu: "8 - x" },
-            { question: "a) spectateurs", attendu: "200 + 50x" },
-            { question: "c) R(0) ; R(1) ; R(2) ; R(3) ; R(4)", attendu: "1 600 ; 1 750 ; 1 800 ; 1 750 ; 1 600", ordre: true },
-            { question: "c) baisse", attendu: "2 €" },
+            { question: "a)", attendu: "8 - x" },
+            { question: "b)", attendu: "200 + 50x" },
+            { question: "d) R(0) ; R(1) ; R(2) ; R(3) ; R(4)", attendu: "1 600 ; 1 750 ; 1 800 ; 1 750 ; 1 600", ordre: true },
+            { question: "e)", attendu: "2 €" },
           ],
           micros: ["auto_alg_developper"],
         },
         {
           titre: "Le calcul mental du marchand",
           enonce:
-            "Un commerçant vend $19$ articles à $21$ €, puis $98$ articles à $102$ €.\na) Écrire $21 \\times 19$ sous la forme $(20 + 1)(20 - 1)$, et calculer de tête.\nb) Même méthode pour $102 \\times 98$.\nc) Calculer de tête $101^2$ avec l'identité $(a + b)^2$.",
+            "Un commerçant vend $19$ articles à $21$ €, puis $98$ articles à $102$ €.\na) Écrire $21 \\times 19$ sous la forme $(20 + 1)(20 - 1)$.\nb) En déduire $21 \\times 19$, calculé de tête.\nc) Calculer de tête $102 \\times 98$ avec la même méthode.\nd) Calculer de tête $101^2$ avec l'identité $(a + b)^2$.",
           correction:
-            "a) $(20 + 1)(20 - 1) = 20^2 - 1^2 = 400 - 1 = 399$ €.\nb) $102 \\times 98 = (100 + 2)(100 - 2) = 100^2 - 2^2 = 10\\,000 - 4 = 9\\,996$ €.\nc) $101^2 = (100 + 1)^2 = 10\\,000 + 2 \\times 100 \\times 1 + 1 = 10\\,201$.\n⭐ Les identités remarquables ne servent pas qu'au calcul littéral : ce sont aussi des outils de calcul mental.\n⚠️ Le piège au c) : $101^2 = 10\\,000 + 1 = 10\\,001$. Le double produit, $200$, ne s'oublie pas.",
+            "a) $21 \\times 19 = (20 + 1)(20 - 1)$.\nb) $(20 + 1)(20 - 1) = 20^2 - 1^2 = 400 - 1 = 399$ €.\nc) $102 \\times 98 = (100 + 2)(100 - 2) = 100^2 - 2^2 = 10\\,000 - 4 = 9\\,996$ €.\nd) $101^2 = (100 + 1)^2 = 10\\,000 + 2 \\times 100 \\times 1 + 1 = 10\\,201$.\n⭐ Les identités remarquables ne servent pas qu'au calcul littéral : ce sont aussi des outils de calcul mental.\n⚠️ Le piège au d) : $101^2 = 10\\,000 + 1 = 10\\,001$. Le double produit, $200$, ne s'oublie pas.",
           reponses: [
-            { question: "a)", attendu: "399" },
-            { question: "b)", attendu: "9 996" },
-            { question: "c)", attendu: "10 201" },
+            { question: "b)", attendu: "399" },
+            { question: "c)", attendu: "9 996" },
+            { question: "d)", attendu: "10 201" },
           ],
           micros: ["auto_alg_identites"],
         },
@@ -238,29 +238,29 @@ export const exercicesAutoDevelopperFactoriserPremiere: FicheExercicesData = {
         {
           titre: "La place et sa fontaine",
           enonce:
-            "Une place carrée de $x$ mètres de côté est pavée, sauf une fontaine carrée de $4$ m de côté en son centre.\na) Exprimer l'aire pavée en fonction de $x$.\nb) La factoriser.\nc) Calculer de tête l'aire pavée pour $x = 24$. Le pavage coûte $50$ € le m² : quel est le prix ?",
+            "Une place carrée de $x$ mètres de côté est pavée, sauf une fontaine carrée de $4$ m de côté en son centre.\na) Exprimer l'aire pavée en fonction de $x$.\nb) La factoriser.\nc) Calculer de tête l'aire pavée pour $x = 24$.\nd) Le pavage coûte $50$ € le m² : quel est le prix de ce pavage ?",
           correction:
-            "a) Grand carré moins petit carré : $x^2 - 16$.\nb) C'est une différence de deux carrés, $x^2 - 4^2$ : $x^2 - 16 = (x - 4)(x + 4)$.\nc) $(24 - 4)(24 + 4) = 20 \\times 28 = 560$ m².\nPrix : $560 \\times 50 = 28\\,000$ €.\n⭐ La forme factorisée se calcule de tête : $20 \\times 28$, plutôt que $24^2 - 16$.\n⚠️ Le piège : $(x - 16)(x + 16)$. On met la racine de $16$, c'est-à-dire $4$.",
+            "a) Grand carré moins petit carré : $x^2 - 16$.\nb) C'est une différence de deux carrés, $x^2 - 4^2$ : $x^2 - 16 = (x - 4)(x + 4)$.\nc) $(24 - 4)(24 + 4) = 20 \\times 28 = 560$ m².\nd) Prix : $560 \\times 50 = 28\\,000$ €.\n⭐ La forme factorisée se calcule de tête : $20 \\times 28$, plutôt que $24^2 - 16$.\n⚠️ Le piège : $(x - 16)(x + 16)$. On met la racine de $16$, c'est-à-dire $4$.",
           reponses: [
             { question: "a)", attendu: "x^2 - 16" },
             { question: "b)", attendu: ["(x-4)(x+4)", "(x+4)(x-4)"], exact: true },
-            { question: "c) aire", attendu: "560 m²" },
-            { question: "c) prix", attendu: "28 000 €" },
+            { question: "c)", attendu: "560 m²" },
+            { question: "d)", attendu: "28 000 €" },
           ],
           micros: ["auto_alg_factoriser_identite"],
         },
         {
           titre: "Une égalité suspecte",
           enonce:
-            "Un élève écrit $(x - 2)^2 = x^2 - 4$. Le graphique montre $y = (x - 2)^2$ en bleu et $y = x^2 - 4$ en orange.\na) Tester cette égalité pour $x = 0$.\nb) Donner le bon développement.\nc) Les deux courbes sont-elles confondues ? En quel point se coupent-elles ?",
+            "Un élève écrit $(x - 2)^2 = x^2 - 4$. Le graphique montre $y = (x - 2)^2$ en bleu et $y = x^2 - 4$ en orange.\na) Tester cette égalité pour $x = 0$.\nb) Donner le bon développement.\nc) Les deux courbes sont-elles confondues ?\nd) En quel point les deux courbes se coupent-elles ?",
           figure: repere([-3, 5, -5, 10], [{ q: [1, -4, 4] }, { q: [1, 0, -4], couleur: ORANGE }], [], undefined, true),
           correction:
-            "a) Pour $x = 0$ : à gauche, $(0 - 2)^2 = 4$ ; à droite, $0 - 4 = -4$. Les deux côtés diffèrent : l'égalité est FAUSSE.\nb) $(x - 2)^2 = x^2 - 2 \\times x \\times 2 + 2^2 = x^2 - 4x + 4$.\nc) Non : les deux courbes se coupent en un seul point, $(2\\,;\\,0)$. Partout ailleurs, elles sont séparées.\n⭐ Un seul contre-exemple suffit pour prouver qu'une égalité est fausse.\n⚠️ Le carré ne se distribue pas : $(a - b)^2 \\neq a^2 - b^2$.",
+            "a) Pour $x = 0$ : à gauche, $(0 - 2)^2 = 4$ ; à droite, $0 - 4 = -4$. Les deux côtés diffèrent : l'égalité est FAUSSE.\nb) $(x - 2)^2 = x^2 - 2 \\times x \\times 2 + 2^2 = x^2 - 4x + 4$.\nc) Non : les deux courbes ne se touchent qu'en un point ; partout ailleurs, elles sont séparées.\nd) Elles se coupent en un seul point, $(2\\,;\\,0)$.\n⭐ Un seul contre-exemple suffit pour prouver qu'une égalité est fausse.\n⚠️ Le carré ne se distribue pas : $(a - b)^2 \\neq a^2 - b^2$.",
           reponses: [
             { question: "a)", attendu: ["fausse", "faux", "non"] },
             { question: "b)", attendu: ["x^2-4x+4", "4-4x+x^2"], exact: true },
-            { question: "c) confondues ?", attendu: ["non", "faux"] },
-            { question: "c) point", attendu: "(2 ; 0)", ordre: true },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "(2 ; 0)", ordre: true },
           ],
           micros: ["auto_alg_identites"],
         },
@@ -310,24 +310,24 @@ export const exercicesAutoDevelopperFactoriserPremiere: FicheExercicesData = {
         {
           titre: "L'allée du jardin",
           enonce:
-            "Un jardin public rectangulaire mesure $20$ m sur $12$ m. On trace à l'intérieur, le long des bords, une allée de largeur $x$ mètres ; le reste est une pelouse rectangulaire.\na) Justifier que la pelouse mesure $20 - 2x$ sur $12 - 2x$, et développer son aire.\nb) En déduire que l'aire de l'allée vaut $64x - 4x^2$, puis la factoriser.\nc) L'allée fait $1$ m de large. Calculer son aire. Le revêtement coûte $25$ € le m² : quel est le prix ?",
+            "Un jardin public rectangulaire mesure $20$ m sur $12$ m. On trace à l'intérieur, le long des bords, une allée de largeur $x$ mètres ; le reste est une pelouse rectangulaire.\na) Justifier que la pelouse mesure $20 - 2x$ sur $12 - 2x$.\nb) Développer l'aire de la pelouse.\nc) En déduire que l'aire de l'allée vaut $64x - 4x^2$.\nd) Factoriser l'aire de l'allée.\ne) L'allée fait $1$ m de large. Calculer son aire.\nf) Le revêtement coûte $25$ € le m² : quel est le prix de l'allée ?",
           correction:
-            "a) L'allée prend $x$ de chaque côté : on retire $2x$ à chaque dimension.\nAire de la pelouse : $(20 - 2x)(12 - 2x) = 240 - 40x - 24x + 4x^2 = 4x^2 - 64x + 240$.\nb) Allée $=$ jardin $-$ pelouse $= 240 - (4x^2 - 64x + 240) = 64x - 4x^2$.\nFacteur commun $4x$ : $64x - 4x^2 = 4x(16 - x)$.\nc) Pour $x = 1$ : $4 \\times 1 \\times 15 = 60$ m². Prix : $60 \\times 25 = 1\\,500$ €.\n✔️ Directement : jardin $240$ m², pelouse $18 \\times 10 = 180$ m², allée $60$ m².\n⚠️ Le piège : retirer $x$ au lieu de $2x$. L'allée longe les DEUX bords de chaque dimension.\n⚠️ Et le signe moins devant la parenthèse change TOUS les signes.",
+            "a) L'allée prend $x$ de chaque côté : on retire $2x$ à chaque dimension.\nb) Aire de la pelouse : $(20 - 2x)(12 - 2x) = 240 - 40x - 24x + 4x^2 = 4x^2 - 64x + 240$.\nc) Allée $=$ jardin $-$ pelouse $= 240 - (4x^2 - 64x + 240) = 64x - 4x^2$.\nd) Facteur commun $4x$ : $64x - 4x^2 = 4x(16 - x)$.\ne) Pour $x = 1$ : $4 \\times 1 \\times 15 = 60$ m².\nf) Prix : $60 \\times 25 = 1\\,500$ €.\n✔️ Directement : jardin $240$ m², pelouse $18 \\times 10 = 180$ m², allée $60$ m².\n⚠️ Le piège : retirer $x$ au lieu de $2x$. L'allée longe les DEUX bords de chaque dimension.\n⚠️ Et le signe moins devant la parenthèse change TOUS les signes.",
           schema: tableau(["largeur x (m)", "1", "2", "3"], ["allée (m²)", 60, 112, 156]),
           reponses: [
-            { question: "a)", attendu: ["4x^2-64x+240", "240-64x+4x^2"], exact: true },
-            { question: "b)", attendu: ["4x(16-x)", "4x(-x+16)", "4x×(16-x)", "(16-x)×4x", "(16-x)4x"], exact: true },
-            { question: "c) aire", attendu: "60 m²" },
-            { question: "c) prix", attendu: "1 500 €" },
+            { question: "b)", attendu: ["4x^2-64x+240", "240-64x+4x^2"], exact: true },
+            { question: "d)", attendu: ["4x(16-x)", "4x(-x+16)", "4x×(16-x)", "(16-x)×4x", "(16-x)4x"], exact: true },
+            { question: "e)", attendu: "60 m²" },
+            { question: "f)", attendu: "1 500 €" },
           ],
           micros: ["auto_alg_developper", "auto_alg_factoriser_commun"],
         },
         {
           titre: "Le prix du concert",
           enonce:
-            "Un organisateur fixe le prix $x$ d'une place, en euros. Une étude (modèle) donne la recette, en euros : $R(x) = 2\\,000 - 2(x - 10)^2$.\na) Développer $R(x)$.\nb) Calculer $R(0)$, $R(5)$, $R(10)$, $R(15)$ et $R(20)$.\nc) Expliquer, sans calcul, pourquoi la recette ne dépasse jamais $2\\,000$ €. Pour quel prix l'atteint-elle ?",
+            "Un organisateur fixe le prix $x$ d'une place, en euros. Une étude (modèle) donne la recette, en euros : $R(x) = 2\\,000 - 2(x - 10)^2$.\na) Développer $R(x)$.\nb) Calculer $R(0)$, $R(5)$, $R(10)$, $R(15)$ et $R(20)$.\nc) Expliquer, sans calcul, pourquoi la recette ne dépasse jamais $2\\,000$ €.\nd) Pour quel prix la recette atteint-elle $2\\,000$ € ?",
           correction:
-            "a) D'abord le carré : $(x - 10)^2 = x^2 - 20x + 100$.\nPuis on multiplie par $-2$ : $-2x^2 + 40x - 200$.\nEnfin : $R(x) = 2\\,000 - 2x^2 + 40x - 200 = -2x^2 + 40x + 1\\,800$.\nb) $R(0) = 2\\,000 - 2 \\times 100 = 1\\,800$ ; $R(5) = 2\\,000 - 2 \\times 25 = 1\\,950$ ; $R(10) = 2\\,000$ ; $R(15) = 1\\,950$ ; $R(20) = 1\\,800$.\nc) Un carré est toujours positif ou nul : $(x - 10)^2 \\geqslant 0$. On retire donc à $2\\,000$ un nombre positif ou nul : $R(x) \\leqslant 2\\,000$.\nL'égalité a lieu quand le carré est nul, c'est-à-dire pour $x = 10$ : des places à $10$ €.\n⭐ La forme développée sert à calculer ; la forme « $2\\,000$ moins un carré » montre le MAXIMUM d'un coup d'œil. Le diagramme est symétrique autour de $10$ €.\n⚠️ Le piège : oublier de distribuer le $-2$ sur les TROIS termes du carré.",
+            "a) D'abord le carré : $(x - 10)^2 = x^2 - 20x + 100$.\nPuis on multiplie par $-2$ : $-2x^2 + 40x - 200$.\nEnfin : $R(x) = 2\\,000 - 2x^2 + 40x - 200 = -2x^2 + 40x + 1\\,800$.\nb) $R(0) = 2\\,000 - 2 \\times 100 = 1\\,800$ ; $R(5) = 2\\,000 - 2 \\times 25 = 1\\,950$ ; $R(10) = 2\\,000$ ; $R(15) = 1\\,950$ ; $R(20) = 1\\,800$.\nc) Un carré est toujours positif ou nul : $(x - 10)^2 \\geqslant 0$. On retire donc à $2\\,000$ un nombre positif ou nul : $R(x) \\leqslant 2\\,000$.\nd) L'égalité a lieu quand le carré est nul, c'est-à-dire pour $x = 10$ : des places à $10$ €.\n⭐ La forme développée sert à calculer ; la forme « $2\\,000$ moins un carré » montre le MAXIMUM d'un coup d'œil. Le diagramme est symétrique autour de $10$ €.\n⚠️ Le piège : oublier de distribuer le $-2$ sur les TROIS termes du carré.",
           schema: diagramme(
             "barres",
             [
@@ -342,7 +342,7 @@ export const exercicesAutoDevelopperFactoriserPremiere: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: ["-2x^2+40x+1800", "1800+40x-2x^2"], exact: true },
             { question: "b) R(0) ; R(5) ; R(10) ; R(15) ; R(20)", attendu: "1 800 ; 1 950 ; 2 000 ; 1 950 ; 1 800", ordre: true },
-            { question: "c) prix", attendu: "10 €" },
+            { question: "d)", attendu: "10 €" },
           ],
           micros: ["auto_alg_identites", "auto_alg_developper"],
         },
@@ -362,10 +362,10 @@ export const exercicesAutoDevelopperFactoriserPremiere: FicheExercicesData = {
         {
           titre: "Le bénéfice d'un artisan",
           enonce:
-            "Un artisan fabrique $x$ centaines d'objets par mois, avec $0 \\leqslant x \\leqslant 6$. Son bénéfice, en milliers d'euros, est (modèle) $B(x) = 4 - (x - 3)^2$. Le graphique montre la courbe de $B$.\na) Développer $B(x)$.\nb) Factoriser $B(x)$ à l'aide d'une identité remarquable.\nc) Pour quelles productions le bénéfice est-il nul ? Vérifier sur le graphique.\nd) Quel est le bénéfice maximal, et pour quelle production ?",
+            "Un artisan fabrique $x$ centaines d'objets par mois, avec $0 \\leqslant x \\leqslant 6$. Son bénéfice, en milliers d'euros, est (modèle) $B(x) = 4 - (x - 3)^2$. Le graphique montre la courbe de $B$.\na) Développer $B(x)$.\nb) Factoriser $B(x)$ à l'aide d'une identité remarquable.\nc) Pour quelles productions le bénéfice est-il nul ?\nd) Vérifier la réponse sur le graphique.\ne) Quel est le bénéfice maximal ?\nf) Pour quelle production le bénéfice est-il maximal ?",
           figure: repere([-1, 7, -6, 5], [{ q: [-1, 6, -5] }], [], undefined, true),
           correction:
-            "a) $(x - 3)^2 = x^2 - 6x + 9$, donc $B(x) = 4 - x^2 + 6x - 9 = -x^2 + 6x - 5$.\nb) $4 = 2^2$ : $B(x) = 2^2 - (x - 3)^2$, une différence de deux carrés.\n$B(x) = \\left(2 - (x - 3)\\right)\\left(2 + (x - 3)\\right) = (5 - x)(x - 1)$.\nc) Un produit est nul quand l'un de ses facteurs est nul : $x = 5$ ou $x = 1$. Pour $100$ ou $500$ objets, l'artisan ne gagne rien : la courbe coupe l'axe en $1$ et en $5$.\nd) $(x - 3)^2 \\geqslant 0$, donc $B(x) \\leqslant 4$, avec égalité pour $x = 3$. Bénéfice maximal : $4\\,000$ €, pour $300$ objets.\n⭐ Le tableau de signes : le bénéfice est positif entre $1$ et $5$ centaines d'objets, négatif en dehors.\n⚠️ Le piège au b) : $2 - (x - 3) = 2 - x - 3$. Le moins devant la parenthèse change aussi le signe du $3$ : $2 - x + 3 = 5 - x$.",
+            "a) $(x - 3)^2 = x^2 - 6x + 9$, donc $B(x) = 4 - x^2 + 6x - 9 = -x^2 + 6x - 5$.\nb) $4 = 2^2$ : $B(x) = 2^2 - (x - 3)^2$, une différence de deux carrés.\n$B(x) = \\left(2 - (x - 3)\\right)\\left(2 + (x - 3)\\right) = (5 - x)(x - 1)$.\nc) Un produit est nul quand l'un de ses facteurs est nul : $x = 5$ ou $x = 1$. Pour $100$ ou $500$ objets, l'artisan ne gagne rien.\nd) La courbe coupe bien l'axe en $1$ et en $5$.\ne) $(x - 3)^2 \\geqslant 0$, donc $B(x) \\leqslant 4$, avec égalité pour $x = 3$. Bénéfice maximal : $4\\,000$ €.\nf) Ce maximum est atteint pour $x = 3$, soit $300$ objets.\n⭐ Le tableau de signes : le bénéfice est positif entre $1$ et $5$ centaines d'objets, négatif en dehors.\n⚠️ Le piège au b) : $2 - (x - 3) = 2 - x - 3$. Le moins devant la parenthèse change aussi le signe du $3$ : $2 - x + 3 = 5 - x$.",
           schema: tableauSignes(["0", "1", "5", "6"], [
             ["$x - 1$", ["-", "+", "+"], ["0", ""]],
             ["$5 - x$", ["+", "+", "-"], ["", "0"]],
@@ -375,8 +375,8 @@ export const exercicesAutoDevelopperFactoriserPremiere: FicheExercicesData = {
             { question: "a)", attendu: ["-x^2+6x-5", "-5+6x-x^2"], exact: true },
             { question: "b)", attendu: ["(5-x)(x-1)", "(x-1)(5-x)", "(-x+5)(x-1)", "(x-1)(-x+5)"], exact: true },
             { question: "c)", attendu: ["1 ; 5", "100 ; 500"] },
-            { question: "d) bénéfice maximal", attendu: ["4 000 €", "4"] },
-            { question: "d) production", attendu: ["300 objets", "3"] },
+            { question: "e)", attendu: ["4 000 €", "4"] },
+            { question: "f)", attendu: ["300 objets", "3"] },
           ],
           micros: ["auto_alg_factoriser_identite"],
         },

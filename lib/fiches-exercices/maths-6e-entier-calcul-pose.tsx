@@ -326,7 +326,7 @@ export const exercicesEntierCalculPose6e: FicheExercicesData = {
           micros: ["entier_addition_posee", "entier_calcul_pose_defi"],
         },
         {
-          enonce: "Un club de foot achète $38$ maillots à $24$ € l'un.\na) Pose la multiplication. Combien paie le club ?\nb) Vérifie avec un ordre de grandeur.",
+          enonce: "Un club de foot achète $38$ maillots à $24$ € l'un.\na) Calcule le prix payé par le club, en posant la multiplication.\nb) Vérifie avec un ordre de grandeur.",
           reponses: [
             { question: "a)", attendu: "912" },
           ],
@@ -404,7 +404,7 @@ export const exercicesEntierCalculPose6e: FicheExercicesData = {
         {
           titre: "La classe de neige",
           enonce:
-            "$24$ élèves partent en classe de neige. Le séjour coûte $385$ € par élève.\na) Combien coûte le séjour de toute la classe ? Pose une multiplication.\nb) Le collège donne $2\\,500$ €. Une association donne $1\\,220$ €. Combien reste-t-il à payer ?\nc) Les familles partagent ce reste en parts égales. Combien paie chaque famille ?",
+            "$24$ élèves partent en classe de neige. Le séjour coûte $385$ € par élève.\na) Calcule le prix du séjour de toute la classe, en posant une multiplication.\nb) Le collège donne $2\\,500$ €. Une association donne $1\\,220$ €. Combien reste-t-il à payer ?\nc) Les familles partagent ce reste en parts égales. Combien paie chaque famille ?",
           reponses: [
             { question: "a)", attendu: "9240" },
             { question: "b)", attendu: "5520" },

@@ -629,15 +629,15 @@ export const exercicesPerimetres3e: FicheExercicesData = {
         },
         {
           enonce:
-            "a) Un triangle a pour côtés $3$ cm, $4$ cm et $5$ cm. On l'agrandit : toutes ses longueurs sont multipliées par $2{,}5$. Calculer les nouveaux côtés, puis les deux périmètres.\nb) On triple le rayon d'un cercle de rayon $4$ cm. Par combien sa longueur est-elle multipliée ?",
+            "a) Un triangle a pour côtés $3$ cm, $4$ cm et $5$ cm. On l'agrandit : toutes ses longueurs sont multipliées par $2{,}5$. Calculer les nouveaux côtés.\nb) Calculer le périmètre du triangle de départ.\nc) Calculer le périmètre du triangle agrandi.\nd) On triple le rayon d'un cercle de rayon $4$ cm. Par combien sa longueur est-elle multipliée ?",
           reponses: [
-            { question: "a) côtés", attendu: "7,5 ; 10 ; 12,5" },
-            { question: "a) P av.", attendu: "12" },
-            { question: "a) P ap.", attendu: "30" },
-            { question: "b)", attendu: "3" },
+            { question: "a)", attendu: "7,5 ; 10 ; 12,5" },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: "30" },
+            { question: "d)", attendu: "3" },
           ],
           correction:
-            "a) Nouveaux côtés : $3 \\times 2{,}5 = 7{,}5$ cm ; $4 \\times 2{,}5 = 10$ cm ; $5 \\times 2{,}5 = 12{,}5$ cm.\nPérimètres : $3 + 4 + 5 = 12$ cm avant, $7{,}5 + 10 + 12{,}5 = 30$ cm après. Et $12 \\times 2{,}5 = 30$ : le périmètre est multiplié par $2{,}5$, comme chaque côté.\nb) Avant : $2\\pi \\times 4 = 8\\pi \\approx 25{,}13$ cm. Après, avec un rayon de $12$ cm : $2\\pi \\times 12 = 24\\pi \\approx 75{,}40$ cm. Et $24\\pi \\div 8\\pi = 3$ : la longueur est multipliée par $3$.\n⭐ Un périmètre est une somme de longueurs : si chaque longueur est multipliée par $k$, la somme l'est aussi.\n⛔ Le piège : AJOUTER au lieu de multiplier, $3 + 2{,}5$, $4 + 2{,}5$, $5 + 2{,}5$. Le triangle obtenu, de côtés $5{,}5$ ; $6{,}5$ ; $7{,}5$, n'a plus la même forme.\nRéponse : $12$ cm puis $30$ cm ; la longueur du cercle est multipliée par $3$.",
+            "a) Nouveaux côtés : $3 \\times 2{,}5 = 7{,}5$ cm ; $4 \\times 2{,}5 = 10$ cm ; $5 \\times 2{,}5 = 12{,}5$ cm.\nb) Avant : $3 + 4 + 5 = 12$ cm.\nc) Après : $7{,}5 + 10 + 12{,}5 = 30$ cm. Et $12 \\times 2{,}5 = 30$ : le périmètre est multiplié par $2{,}5$, comme chaque côté.\nd) Avant : $2\\pi \\times 4 = 8\\pi \\approx 25{,}13$ cm. Après, avec un rayon de $12$ cm : $2\\pi \\times 12 = 24\\pi \\approx 75{,}40$ cm. Et $24\\pi \\div 8\\pi = 3$ : la longueur est multipliée par $3$.\n⭐ Un périmètre est une somme de longueurs : si chaque longueur est multipliée par $k$, la somme l'est aussi.\n⛔ Le piège : AJOUTER au lieu de multiplier, $3 + 2{,}5$, $4 + 2{,}5$, $5 + 2{,}5$. Le triangle obtenu, de côtés $5{,}5$ ; $6{,}5$ ; $7{,}5$, n'a plus la même forme.\nRéponse : $12$ cm puis $30$ cm ; la longueur du cercle est multipliée par $3$.",
           schema: plan({
             unite: "cm",
             morceaux: [
@@ -668,14 +668,14 @@ export const exercicesPerimetres3e: FicheExercicesData = {
         {
           titre: "La piste de 400 m",
           enonce:
-            "Une piste d'athlétisme standard est formée de deux lignes droites de $84{,}39$ m et de deux virages en demi-cercle. Au bord intérieur de la piste (la « corde »), les virages ont un rayon de $36{,}5$ m.\na) Calculer la longueur de la corde, au centimètre.\nb) Le règlement mesure la course du couloir 1 à $30$ cm de la corde : dans les virages, le rayon vaut $36{,}8$ m. Calculer cette longueur. Que retrouve-t-on ?\nc) Dans le couloir 8, les virages de la ligne de course ont un rayon de $45{,}24$ m. Quelle distance court un athlète du couloir 8 en un tour ? Pourquoi les coureurs du 400 m ne partent-ils pas sur la même ligne ?",
+            "Une piste d'athlétisme standard est formée de deux lignes droites de $84{,}39$ m et de deux virages en demi-cercle. Au bord intérieur de la piste (la « corde »), les virages ont un rayon de $36{,}5$ m.\na) Calculer la longueur de la corde, au centimètre.\nb) Le règlement mesure la course du couloir 1 à $30$ cm de la corde : dans les virages, le rayon vaut $36{,}8$ m. Calculer cette longueur.\nc) Quelle longueur retrouve-t-on ainsi ?\nd) Dans le couloir 8, les virages de la ligne de course ont un rayon de $45{,}24$ m. Quelle distance court un athlète du couloir 8 en un tour ?\ne) Pourquoi les coureurs du 400 m ne partent-ils pas sur la même ligne ?",
           reponses: [
             { question: "a)", attendu: "398,12", tolerance: 0.005 },
             { question: "b)", attendu: "400", tolerance: 0.005 },
-            { question: "c)", attendu: "453,03", tolerance: 0.005 },
+            { question: "d)", attendu: "453,03", tolerance: 0.005 },
           ],
           correction:
-            "a) Je suis le contour : deux lignes droites et deux demi-cercles. Deux demi-cercles de même rayon font un cercle entier.\nLignes droites : $2 \\times 84{,}39 = 168{,}78$ m. Virages : $2\\pi \\times 36{,}5 = 73\\pi \\approx 229{,}34$ m.\nCorde : $168{,}78 + 73\\pi \\approx 398{,}12$ m.\nb) Lignes droites : toujours $168{,}78$ m. Virages : $2\\pi \\times 36{,}8 = 73{,}6\\pi \\approx 231{,}22$ m. Total : $168{,}78 + 73{,}6\\pi \\approx 400{,}00$ m. On retrouve les $400$ m : la piste est dessinée pour que la ligne de course, et non la corde, mesure $400$ m.\nc) $168{,}78 + 2\\pi \\times 45{,}24 = 168{,}78 + 90{,}48\\pi \\approx 453{,}03$ m. Le coureur du couloir 8 ferait $53$ m de plus que celui du couloir 1 : on le fait partir environ $53$ m plus loin. C'est le départ « en décalé ».\n⛔ Le piège : ajouter les deux diamètres de $73$ m, en pointillés sur le dessin. Ils sont À L'INTÉRIEUR du terrain : personne ne court dessus.\nRéponse : la corde mesure environ $398{,}12$ m, la ligne de course du couloir 1 environ $400{,}00$ m, et celle du couloir 8 environ $453{,}03$ m.",
+            "a) Je suis le contour : deux lignes droites et deux demi-cercles. Deux demi-cercles de même rayon font un cercle entier.\nLignes droites : $2 \\times 84{,}39 = 168{,}78$ m. Virages : $2\\pi \\times 36{,}5 = 73\\pi \\approx 229{,}34$ m.\nCorde : $168{,}78 + 73\\pi \\approx 398{,}12$ m.\nb) Lignes droites : toujours $168{,}78$ m. Virages : $2\\pi \\times 36{,}8 = 73{,}6\\pi \\approx 231{,}22$ m. Total : $168{,}78 + 73{,}6\\pi \\approx 400{,}00$ m.\nc) On retrouve les $400$ m : la piste est dessinée pour que la ligne de course, et non la corde, mesure $400$ m.\nd) $168{,}78 + 2\\pi \\times 45{,}24 = 168{,}78 + 90{,}48\\pi \\approx 453{,}03$ m.\ne) Le coureur du couloir 8 ferait $53$ m de plus que celui du couloir 1 : on le fait partir environ $53$ m plus loin. C'est le départ « en décalé ».\n⛔ Le piège : ajouter les deux diamètres de $73$ m, en pointillés sur le dessin. Ils sont À L'INTÉRIEUR du terrain : personne ne court dessus.\nRéponse : a) la corde mesure environ $398{,}12$ m ; b) la ligne de course du couloir 1 environ $400{,}00$ m ; c) on retrouve les $400$ m du tour ; d) celle du couloir 8 environ $453{,}03$ m ; e) sur la même ligne, le couloir 8 courrait $53$ m de plus : le départ est décalé.",
           schema: plan({
             unite: "m",
             morceaux: [

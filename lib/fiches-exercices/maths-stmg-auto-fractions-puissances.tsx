@@ -134,7 +134,7 @@ export const exercicesAutoFractionsPuissancesStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Le trésorier d'un club de voile répartit son budget (modèle). Un quart va aux bateaux. Un cinquième va aux salaires, dont la moitié pour le moniteur.\na) Quelle part du budget va au moniteur ? Calcule $\\dfrac{1}{2} \\times \\dfrac{1}{5}$.\nb) Quelle part va aux bateaux et au moniteur ensemble ? Calcule $\\dfrac{1}{4} + \\dfrac{1}{2} \\times \\dfrac{1}{5}$. Donne une fraction irréductible.",
+            "Le trésorier d'un club de voile répartit son budget (modèle). Un quart va aux bateaux. Un cinquième va aux salaires, dont la moitié pour le moniteur.\na) Calcule $\\dfrac{1}{2} \\times \\dfrac{1}{5}$ : c'est la part du budget qui va au moniteur.\nb) Calcule $\\dfrac{1}{4} + \\dfrac{1}{2} \\times \\dfrac{1}{5}$ : c'est la part qui va aux bateaux et au moniteur ensemble. Donne une fraction irréductible.",
           reponses: [
             { question: "a)", attendu: [...fraction(1, 10), "0,1"], exact: true },
             { question: "b)", attendu: fraction(7, 20), exact: true },
@@ -199,7 +199,7 @@ export const exercicesAutoFractionsPuissancesStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "Une astronome rappelle deux ordres de grandeur. Le Soleil est à environ $150\\,000\\,000$ km de la Terre. La lumière parcourt environ $3 \\times 10^5$ km par seconde.\na) Écris $150\\,000\\,000$ en écriture scientifique.\nb) Combien de secondes la lumière du Soleil met-elle pour arriver sur Terre ? Calcule $150\\,000\\,000 \\div (3 \\times 10^5)$ et donne une écriture décimale.",
+            "Une astronome rappelle deux ordres de grandeur. Le Soleil est à environ $150\\,000\\,000$ km de la Terre. La lumière parcourt environ $3 \\times 10^5$ km par seconde.\na) Écris $150\\,000\\,000$ en écriture scientifique.\nb) Calcule $150\\,000\\,000 \\div (3 \\times 10^5)$ en écriture décimale : c'est le nombre de secondes que met la lumière du Soleil pour arriver sur Terre.",
           reponses: [
             { question: "a)", attendu: ["1,5×10^8", "1,5×10^8 km"], exact: true },
             { question: "b)", attendu: "500 s", exact: true },

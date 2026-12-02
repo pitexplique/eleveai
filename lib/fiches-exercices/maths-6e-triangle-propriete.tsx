@@ -514,13 +514,13 @@ export const exercicesTrianglePropriete6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Voici le triangle $GEM$ et ses trois angles.\na) Additionne les trois angles.\nb) Trace un autre triangle, mesure ses angles, et additionne. Que remarques-tu ?",
+          enonce: "Voici le triangle $GEM$ et ses trois angles.\na) Additionne les trois angles.\nb) Trace un autre triangle.\nc) Mesure ses trois angles.\nd) Additionne ces trois angles.\ne) Que remarques-tu ?",
           reponses: [
             { question: "a)", attendu: "180" },
           ],
           figure: tri({ A: [0, 0], B: [6, 0], C: [4.382, 4.6991] }, { noms: { A: "G", B: "E", C: "M" }, angles: { A: "47°", B: "71°", C: "62°" } }),
           correction:
-            "a) J'additionne : $47 + 71 = 118$, puis $118 + 62 = 180$.\nLes trois angles font $180°$.\nb) Avec un autre triangle, je trouve encore $180°$, ou presque, à cause des erreurs de mesure.\nC'est une règle : dans TOUT triangle, les trois angles font $180°$.\n⛔ Le piège : croire que la somme change avec la taille ou la forme. Elle vaut toujours $180°$.\nRéponse : a) $180°$ ; b) on trouve toujours $180°$.",
+            "a) J'additionne : $47 + 71 = 118$, puis $118 + 62 = 180$.\nLes trois angles font $180°$.\nb) Je trace un triangle de mon choix.\nc) Je mesure ses trois angles au rapporteur.\nd) Je trouve encore $180°$, ou presque, à cause des erreurs de mesure.\ne) C'est une règle : dans TOUT triangle, les trois angles font $180°$.\n⛔ Le piège : croire que la somme change avec la taille ou la forme. Elle vaut toujours $180°$.\nRéponse : a) $180°$ ; d) environ $180°$ ; e) on trouve toujours $180°$.",
           micros: ["triangle_somme_angle"],
         },
         {
@@ -632,7 +632,7 @@ export const exercicesTrianglePropriete6e: FicheExercicesData = {
           micros: ["triangle_angle_manquant"],
         },
         {
-          enonce: "Deux côtés d'un triangle mesurent $4$ cm et $9$ cm.\nLe troisième côté peut-il mesurer :\na) $3$ cm ? b) $5$ cm ? c) $8$ cm ? d) $14$ cm ?",
+          enonce: "Deux côtés d'un triangle mesurent $4$ cm et $9$ cm.\na) Le troisième côté peut-il mesurer $3$ cm ?\nb) Le troisième côté peut-il mesurer $5$ cm ?\nc) Le troisième côté peut-il mesurer $8$ cm ?\nd) Le troisième côté peut-il mesurer $14$ cm ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
             { question: "b)", attendu: ["non", "faux"] },
@@ -729,16 +729,16 @@ export const exercicesTrianglePropriete6e: FicheExercicesData = {
         },
         {
           titre: "Les trois villages",
-          enonce: "Trois villages $A$, $B$ et $C$ sont reliés par des routes droites. De $A$ à $B$ : $12$ km. De $B$ à $C$ : $5$ km.\na) La route de $A$ à $C$ peut-elle mesurer $6$ km ? $15$ km ? $17$ km ? $19$ km ?\nb) Si $AC = 17$ km, où est le village $B$ ?\nc) Si $AC = 15$ km, de combien le détour par $B$ allonge-t-il le trajet ?",
+          enonce: "Trois villages $A$, $B$ et $C$ sont reliés par des routes droites. De $A$ à $B$ : $12$ km. De $B$ à $C$ : $5$ km.\na) La route de $A$ à $C$ peut-elle mesurer $6$ km ?\nb) La route de $A$ à $C$ peut-elle mesurer $15$ km ?\nc) La route de $A$ à $C$ peut-elle mesurer $17$ km ?\nd) La route de $A$ à $C$ peut-elle mesurer $19$ km ?\ne) Si $AC = 17$ km, où est le village $B$ ?\nf) Si $AC = 15$ km, de combien le détour par $B$ allonge-t-il le trajet ?",
           reponses: [
-            { question: "a) 6 km", attendu: ["non", "faux"] },
-            { question: "a) 15 km", attendu: ["oui", "vrai"] },
-            { question: "a) 17 km", attendu: ["oui", "alignés"] },
-            { question: "a) 19 km", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "2" },
+            { question: "a)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["oui", "alignés"] },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: "2" },
           ],
           correction:
-            "a) Je compare chaque fois le plus grand côté aux deux autres.\n$6$ km : $5 + 6 = 11$, plus petit que $12$. Non.\n$15$ km : $12 + 5 = 17$, plus grand que $15$. Oui.\n$17$ km : $12 + 5 = 17$, égal. Les trois villages sont alignés.\n$19$ km : $12 + 5 = 17$, plus petit que $19$. Non.\nb) Avec $17$ km, le triangle est aplati : $B$ est sur la route de $A$ à $C$.\nc) Par $B$ : $12 + 5 = 17$ km. Tout droit : $15$ km. Le détour allonge de $17 - 15 = 2$ km.\n⛔ Le piège : oublier le cas égal. $17$ km marche, mais il n'y a plus de triangle.\nRéponse : a) $6$ non, $15$ oui, $17$ alignés, $19$ non ; b) sur la route ; c) $2$ km.",
+            "Je compare chaque fois le plus grand côté aux deux autres.\na) $6$ km : $5 + 6 = 11$, plus petit que $12$. Non.\nb) $15$ km : $12 + 5 = 17$, plus grand que $15$. Oui.\nc) $17$ km : $12 + 5 = 17$, égal. Les trois villages sont alignés.\nd) $19$ km : $12 + 5 = 17$, plus petit que $19$. Non.\ne) Avec $17$ km, le triangle est aplati : $B$ est sur la route de $A$ à $C$.\nf) Par $B$ : $12 + 5 = 17$ km. Tout droit : $15$ km. Le détour allonge de $17 - 15 = 2$ km.\n⛔ Le piège : oublier le cas égal. $17$ km marche, mais il n'y a plus de triangle.\nRéponse : a) non ; b) oui ; c) oui, les villages sont alignés ; d) non ; e) sur la route ; f) $2$ km.",
           schema: ecranSeulement(longueurs([{ grand: 12, petits: [5, 6] }, { grand: 15, petits: [12, 5] }, { grand: 17, petits: [12, 5] }, { grand: 19, petits: [12, 5] }], "km")),
           micros: ["triangle_possible_ou_non", "triangle_propriete_defi"],
         },

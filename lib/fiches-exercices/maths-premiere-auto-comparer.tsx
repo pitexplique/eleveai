@@ -306,32 +306,32 @@ export const exercicesAutoComparerPremiere: FicheExercicesData = {
         {
           titre: "Deux placements",
           enonce:
-            "Pour placer une somme pendant deux ans, une banque propose : placement $A$, $+3$ % par an pendant deux ans ; placement $B$, $+6$ % en une seule fois au bout de deux ans.\na) Par quel nombre est multipliée la somme avec $A$ ? avec $B$ ?\nb) Quel placement est le meilleur ? Pour $10\\,000$ €, de combien ?",
+            "Pour placer une somme pendant deux ans, une banque propose : placement $A$, $+3$ % par an pendant deux ans ; placement $B$, $+6$ % en une seule fois au bout de deux ans.\na) Par quel nombre est multipliée la somme avec $A$ ?\nb) Par quel nombre est multipliée la somme avec $B$ ?\nc) Quel placement est le meilleur ?\nd) Pour $10\\,000$ € placés, de combien d'euros le meilleur placement rapporte-t-il plus que l'autre ?",
           correction:
-            "a) $+3$ % revient à multiplier par $1{,}03$, deux fois : $1{,}03^2 = 1{,}0609$. Avec $B$ : $\\times 1{,}06$.\nb) $\\dfrac{1{,}0609}{1{,}06} > 1$ puisque $1{,}0609 > 1{,}06$ : $A$ est meilleur.\nPour $10\\,000$ € : $A$ donne $10\\,609$ €, $B$ donne $10\\,600$ €. L'écart est de $9$ €.\n⭐ La deuxième année, les $3$ % s'appliquent aussi aux intérêts de la première : ce sont les intérêts composés.\n⚠️ $3$ % puis $3$ %, ce n'est pas $6$ % : c'est un peu plus.",
+            "a) $+3$ % revient à multiplier par $1{,}03$, deux fois : $1{,}03^2 = 1{,}0609$.\nb) Avec $B$ : $\\times 1{,}06$.\nc) $\\dfrac{1{,}0609}{1{,}06} > 1$ puisque $1{,}0609 > 1{,}06$ : $A$ est meilleur.\nd) Pour $10\\,000$ € : $A$ donne $10\\,609$ €, $B$ donne $10\\,600$ €. L'écart est de $9$ €.\n⭐ La deuxième année, les $3$ % s'appliquent aussi aux intérêts de la première : ce sont les intérêts composés.\n⚠️ $3$ % puis $3$ %, ce n'est pas $6$ % : c'est un peu plus.",
           reponses: [
-            { question: "a) A", attendu: "1,0609" },
-            { question: "a) B", attendu: "1,06" },
-            { question: "b) meilleur", attendu: ["A", "placement A", "le placement A"] },
-            { question: "b) écart", attendu: "9 €" },
+            { question: "a)", attendu: "1,0609" },
+            { question: "b)", attendu: "1,06" },
+            { question: "c)", attendu: ["A", "placement A", "le placement A"] },
+            { question: "d)", attendu: "9 €" },
           ],
           micros: ["auto_num_comparer_quotient"],
         },
         {
           titre: "Deux géants démographiques",
           enonce:
-            "Deux pays, notés $A$ et $B$, comptent environ $1\\,430$ millions et $1\\,410$ millions d'habitants (chiffres d'un modèle, arrondis).\na) Quelle est la différence entre leurs populations ? Comparer à la population de la France, environ $68$ millions.\nb) Calculer le quotient $\\dfrac{A}{B}$, arrondi au millième (calculatrice autorisée). Combien $A$ a-t-il d'habitants « en plus », en pourcentage ?\nc) Un journaliste écrit : « $A$ est BEAUCOUP plus peuplé que $B$. » Un autre : « Ils sont À PEU PRÈS aussi peuplés. » Qui a raison ?",
+            "Deux pays, notés $A$ et $B$, comptent environ $1\\,430$ millions et $1\\,410$ millions d'habitants (chiffres d'un modèle, arrondis).\na) Quelle est la différence entre leurs populations ?\nb) Comparer cette différence à la population de la France, environ $68$ millions.\nc) Calculer le quotient $\\dfrac{A}{B}$, arrondi au millième (calculatrice autorisée).\nd) Combien $A$ a-t-il d'habitants « en plus », en pourcentage ?\ne) Un journaliste écrit : « $A$ est BEAUCOUP plus peuplé que $B$. » Un autre : « Ils sont À PEU PRÈS aussi peuplés. » Qui a raison ?",
           correction:
-            "a) $1\\,430 - 1\\,410 = 20$ millions d'habitants : presque un tiers de la France.\nb) $\\dfrac{1\\,430}{1\\,410} \\approx 1{,}014$ : $A$ a environ $1{,}4$ % d'habitants en plus.\nc) Les deux, chacun avec son outil. En DIFFÉRENCE, l'écart est énorme ($20$ millions). En QUOTIENT, il est minuscule ($1{,}4$ %).\n⭐ Pour juger de la taille d'un écart, on le rapporte à la taille des nombres comparés. $20$ millions, c'est beaucoup pour un village, et peu pour un pays de $1{,}4$ milliard.\nSur le diagramme, les deux barres ont presque la même hauteur : c'est le point de vue du quotient.",
+            "a) $1\\,430 - 1\\,410 = 20$ millions d'habitants.\nb) C'est presque un tiers de la population de la France.\nc) $\\dfrac{1\\,430}{1\\,410} \\approx 1{,}014$.\nd) $1{,}014 = 1 + 0{,}014$ : $A$ a environ $1{,}4$ % d'habitants en plus.\ne) Les deux, chacun avec son outil. En DIFFÉRENCE, l'écart est énorme ($20$ millions). En QUOTIENT, il est minuscule ($1{,}4$ %).\n⭐ Pour juger de la taille d'un écart, on le rapporte à la taille des nombres comparés. $20$ millions, c'est beaucoup pour un village, et peu pour un pays de $1{,}4$ milliard.\nSur le diagramme, les deux barres ont presque la même hauteur : c'est le point de vue du quotient.",
           schema: diagramme("barres", [
             { label: "A (millions)", value: 1430 },
             { label: "B (millions)", value: 1410 },
           ]),
           reponses: [
             { question: "a)", attendu: ["20 millions", "20", "20 000 000"] },
-            { question: "b) quotient", attendu: "1,014", tolerance: 0.0005 },
-            { question: "b) pourcentage", attendu: "1,4 %", tolerance: 0.0003 },
-            { question: "c)", attendu: ["les deux", "tous les deux"] },
+            { question: "c)", attendu: "1,014", tolerance: 0.0005 },
+            { question: "d)", attendu: "1,4 %", tolerance: 0.0003 },
+            { question: "e)", attendu: ["les deux", "tous les deux"] },
           ],
           micros: ["auto_num_comparer_difference", "auto_num_comparer_quotient"],
         },

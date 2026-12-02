@@ -185,7 +185,7 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "Les tangentes à la courbe de $f$ en $A$ et en $C$ sont tracées ; en $B$, la tangente est l'axe des abscisses.\na) Lire $f'(-2)$, $f'(0)$ et $f'(2)$, puis les ranger dans l'ordre croissant.\nb) En quel point la courbe est-elle la plus raide ?",
+            "Les tangentes à la courbe de $f$ en $A$ et en $C$ sont tracées ; en $B$, la tangente est l'axe des abscisses.\na) Lire $f'(-2)$, $f'(0)$ et $f'(2)$.\nb) Ranger ces trois nombres dans l'ordre croissant.\nc) En quel point la courbe est-elle la plus raide ?",
           figure: repere([-3, 4, -2, 6], [{ q: [0.5, 0, 0] }, { q: [0, -2, -2], couleur: ORANGE }, { q: [0, 2, -2], couleur: ORANGE }], [
             { x: -2, y: 2, label: "A" },
             { x: 0, y: 0, label: "B" },
@@ -197,7 +197,7 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
             { question: "a) f'(2)", attendu: "2" },
           ],
           correction:
-            "a) En $A(-2 ; 2)$, on avance de $1$ : la tangente passe par $(-1 ; 0)$, elle descend de $2$. Donc $f'(-2) = -2$.\nEn $B$, la tangente est horizontale : $f'(0) = 0$.\nEn $C(2 ; 2)$, la tangente passe par $(3 ; 4)$ : elle monte de $2$. Donc $f'(2) = 2$.\nDans l'ordre croissant : $f'(-2) < f'(0) < f'(2)$.\nb) La courbe est aussi raide en $A$ qu'en $C$ : les deux tangentes font $2$ carreaux de montée ou de descente par pas.\n⚠️ Le plus petit nombre dérivé n'est pas la courbe la « moins raide » : $-2$ est plus petit que $0$, et pourtant la courbe est bien plus raide en $A$ qu'en $B$. La raideur, c'est le nombre dérivé sans son signe.",
+            "a) En $A(-2 ; 2)$, on avance de $1$ : la tangente passe par $(-1 ; 0)$, elle descend de $2$. Donc $f'(-2) = -2$.\nEn $B$, la tangente est horizontale : $f'(0) = 0$.\nEn $C(2 ; 2)$, la tangente passe par $(3 ; 4)$ : elle monte de $2$. Donc $f'(2) = 2$.\nb) Dans l'ordre croissant : $f'(-2) < f'(0) < f'(2)$.\nc) La courbe est aussi raide en $A$ qu'en $C$ : les deux tangentes font $2$ carreaux de montée ou de descente par pas.\n⚠️ Le plus petit nombre dérivé n'est pas la courbe la « moins raide » : $-2$ est plus petit que $0$, et pourtant la courbe est bien plus raide en $A$ qu'en $B$. La raideur, c'est le nombre dérivé sans son signe.",
           micros: ["der_tangente_lire", "der_comparer_vitesses"],
         },
       ],
@@ -259,20 +259,20 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
         {
           titre: "La route d'un col",
           enonce:
-            "Une route monte vers un col de montagne. Son altitude, en centaines de mètres, est $a(x)$, où $x$ est la distance parcourue en kilomètres. Les tangentes en $A$ et en $S$ sont tracées.\na) Lire $a'(2)$. De combien de mètres la route monte-t-elle par kilomètre en $A$ ? Quelle est sa pente, en % ?\nb) Que vaut $a'(4)$ ? Que se passe-t-il en $S$ ?\nc) Quel est le signe de $a'(6)$ ?",
+            "Une route monte vers un col de montagne. Son altitude, en centaines de mètres, est $a(x)$, où $x$ est la distance parcourue en kilomètres. Les tangentes en $A$ et en $S$ sont tracées.\na) Lire $a'(2)$.\nb) De combien de mètres la route monte-t-elle par kilomètre en $A$ ?\nc) Quelle est la pente de la route en $A$, en % ?\nd) Que vaut $a'(4)$ ?\ne) Que se passe-t-il en $S$ ?\nf) Quel est le signe de $a'(6)$ ?",
           figure: repere([-1, 9, -1, 9], [{ q: [-0.25, 2, 3] }, { q: [0, 1, 4], couleur: ORANGE }, { q: [0, 0, 7], couleur: ORANGE }], [
             { x: 2, y: 6, label: "A" },
             { x: 4, y: 7, label: "S" },
           ]),
           reponses: [
-            { question: "a) a'(2)", attendu: "1" },
-            { question: "a) m par km", attendu: "100" },
-            { question: "a) %", attendu: "10 %" },
-            { question: "b) a'(4)", attendu: "0" },
-            { question: "c)", attendu: ["négatif", "< 0", "-", "strictement négatif"] },
+            { question: "a)", attendu: "1" },
+            { question: "b)", attendu: "100" },
+            { question: "c)", attendu: "10 %" },
+            { question: "d)", attendu: "0" },
+            { question: "f)", attendu: ["négatif", "< 0", "-", "strictement négatif"] },
           ],
           correction:
-            "a) On part de $A(2 ; 6)$ et on avance d'un kilomètre : la tangente passe par $(3 ; 7)$. Elle monte de $1$.\nDonc $a'(2) = 1$ centaine de mètres par kilomètre : la route monte de $100$ m par kilomètre.\nPour $1\\,000$ m à l'horizontale, elle monte de $100$ m : c'est une pente de $10$ %.\nb) En $S$, la tangente est horizontale : $a'(4) = 0$. C'est le col, le point le plus haut de la route, à $700$ m d'altitude.\nc) Après le col, la route redescend : $a'(6) < 0$.\n⚠️ Les deux unités ne sont pas les mêmes : l'altitude est en centaines de mètres, la distance en kilomètres. On convertit tout en mètres avant de parler de pourcentage.",
+            "a) On part de $A(2 ; 6)$ et on avance d'un kilomètre : la tangente passe par $(3 ; 7)$. Elle monte de $1$.\nDonc $a'(2) = 1$.\nb) $1$ centaine de mètres par kilomètre : la route monte de $100$ m par kilomètre.\nc) Pour $1\\,000$ m à l'horizontale, elle monte de $100$ m : c'est une pente de $10$ %.\nd) En $S$, la tangente est horizontale : $a'(4) = 0$.\ne) C'est le col, le point le plus haut de la route, à $700$ m d'altitude.\nf) Après le col, la route redescend : $a'(6) < 0$.\n⚠️ Les deux unités ne sont pas les mêmes : l'altitude est en centaines de mètres, la distance en kilomètres. On convertit tout en mètres avant de parler de pourcentage.",
           micros: ["der_tangente_lire", "der_tangente_horizontale", "der_tangente_signe"],
         },
         {
@@ -304,7 +304,7 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Le tir au basket",
           enonce:
-            "La courbe donne la hauteur $h(x)$ d'un ballon de basket, en mètres, en fonction de la distance horizontale $x$ parcourue, en mètres. Le ballon part de $D$. Les tangentes en $D$ et en $P$ sont tracées.\na) Lire $h'(0)$ et $h'(4)$. Que disent leurs signes ?\nb) Que vaut $h'(2)$ au sommet $S$ ?\nc) Le ballon monte-t-il aussi raide qu'il redescend ?",
+            "La courbe donne la hauteur $h(x)$ d'un ballon de basket, en mètres, en fonction de la distance horizontale $x$ parcourue, en mètres. Le ballon part de $D$. Les tangentes en $D$ et en $P$ sont tracées.\na) Lire $h'(0)$ et $h'(4)$.\nb) Que disent les signes de $h'(0)$ et de $h'(4)$ sur le mouvement du ballon ?\nc) Que vaut $h'(2)$ au sommet $S$ ?\nd) Le ballon monte-t-il aussi raide qu'il redescend ?",
           figure: repere([-1, 6, -1, 6], [{ q: [-0.5, 2, 2] }, { q: [0, 2, 2], couleur: ORANGE }, { q: [0, -2, 10], couleur: ORANGE }], [
             { x: 0, y: 2, label: "D" },
             { x: 2, y: 4, label: "S" },
@@ -313,17 +313,17 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
           reponses: [
             { question: "a) h'(0)", attendu: "2" },
             { question: "a) h'(4)", attendu: "-2" },
-            { question: "b)", attendu: "0" },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: "0" },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) En $D(0 ; 2)$, on avance de $1$ : la tangente passe par $(1 ; 4)$, elle monte de $2$. Donc $h'(0) = 2$.\nEn $P(4 ; 2)$, la tangente passe par $(5 ; 0)$ : elle descend de $2$. Donc $h'(4) = -2$.\n$h'(0) > 0$ : au départ, le ballon monte. $h'(4) < 0$ : en $P$, il redescend.\nb) Au sommet $S$, la tangente est horizontale : $h'(2) = 0$. Le ballon est au plus haut, à $4$ m.\nc) Oui : en $D$ et en $P$, les tangentes sont aussi raides l'une que l'autre, $2$ carreaux par pas. Seul le signe change.\n⭐ Ici, $h'(x)$ n'est pas une vitesse : c'est la PENTE de la trajectoire, car $x$ est une distance et non un temps.",
+            "a) En $D(0 ; 2)$, on avance de $1$ : la tangente passe par $(1 ; 4)$, elle monte de $2$. Donc $h'(0) = 2$.\nEn $P(4 ; 2)$, la tangente passe par $(5 ; 0)$ : elle descend de $2$. Donc $h'(4) = -2$.\nb) $h'(0) > 0$ : au départ, le ballon monte. $h'(4) < 0$ : en $P$, il redescend.\nc) Au sommet $S$, la tangente est horizontale : $h'(2) = 0$. Le ballon est au plus haut, à $4$ m.\nd) Oui : en $D$ et en $P$, les tangentes sont aussi raides l'une que l'autre, $2$ carreaux par pas. Seul le signe change.\n⭐ Ici, $h'(x)$ n'est pas une vitesse : c'est la PENTE de la trajectoire, car $x$ est une distance et non un temps.",
           micros: ["der_tangente_signe", "der_tangente_horizontale", "der_tangente_lire"],
         },
         {
           titre: "Un village de montagne",
           enonce:
-            "Pendant l'exode rural, les campagnes françaises se sont vidées au profit des villes ; à la fin du XXᵉ siècle, certaines se sont repeuplées. Dans un modèle, la population d'un village, en centaines d'habitants, est $P(t)$, où $t$ est le nombre de décennies depuis 1900.\na) Lire $P'(2)$. Que se passe-t-il en 1920 ?\nb) En quelle année la population est-elle la plus basse ? Que vaut $P'(6)$ ?\nc) Quel est le signe de $P'(9)$ ? Qu'en conclure pour les années 1990 ?",
+            "Pendant l'exode rural, les campagnes françaises se sont vidées au profit des villes ; à la fin du XXᵉ siècle, certaines se sont repeuplées. Dans un modèle, la population d'un village, en centaines d'habitants, est $P(t)$, où $t$ est le nombre de décennies depuis 1900.\na) Lire $P'(2)$.\nb) Que se passe-t-il pour la population en 1920 ?\nc) En quelle année la population est-elle la plus basse ?\nd) Que vaut $P'(6)$ ?\ne) Quel est le signe de $P'(9)$ ?\nf) Qu'en conclure pour la population dans les années 1990 ?",
           figure: repere(
             [-1, 11, -1, 12],
             [{ q: [0.25, -3, 11] }, { q: [0, -2, 10], couleur: ORANGE }, { q: [0, 0, 2], couleur: ORANGE }],
@@ -335,27 +335,27 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
             true,
           ),
           reponses: [
-            { question: "a) P'(2)", attendu: "-2" },
-            { question: "b) année", attendu: "1960" },
-            { question: "b) P'(6)", attendu: "0" },
-            { question: "c)", attendu: ["positif", "> 0", "+", "strictement positif"] },
+            { question: "a)", attendu: "-2" },
+            { question: "c)", attendu: "1960" },
+            { question: "d)", attendu: "0" },
+            { question: "e)", attendu: ["positif", "> 0", "+", "strictement positif"] },
           ],
           correction:
-            "a) On part de $A(2 ; 6)$ et on avance d'une décennie : la tangente passe par $(3 ; 4)$. Elle descend de $2$.\nDonc $P'(2) = -2$ : en 1920, le village perd environ $200$ habitants par décennie. Ce sont les départs de l'exode rural.\nb) Le point le plus bas est $M(6 ; 2)$ : $t = 6$, soit en 1960, avec $200$ habitants. La tangente y est horizontale : $P'(6) = 0$.\nc) Après $M$, la courbe remonte : $P'(9) > 0$. Dans les années 1990, le village regagne des habitants.\n⚠️ En 1960, $P'(6) = 0$ ne veut pas dire que le village est vide : c'est la VITESSE qui est nulle, la population, elle, vaut $200$ habitants.",
+            "a) On part de $A(2 ; 6)$ et on avance d'une décennie : la tangente passe par $(3 ; 4)$. Elle descend de $2$.\nDonc $P'(2) = -2$.\nb) En 1920, le village perd environ $200$ habitants par décennie. Ce sont les départs de l'exode rural.\nc) Le point le plus bas est $M(6 ; 2)$ : $t = 6$, soit en 1960, avec $200$ habitants.\nd) La tangente y est horizontale : $P'(6) = 0$.\ne) Après $M$, la courbe remonte : $P'(9) > 0$.\nf) Dans les années 1990, le village regagne des habitants.\n⚠️ En 1960, $P'(6) = 0$ ne veut pas dire que le village est vide : c'est la VITESSE qui est nulle, la population, elle, vaut $200$ habitants.",
           micros: ["der_tangente_lire", "der_tangente_horizontale", "der_tangente_signe"],
         },
         {
           titre: "Deux forêts replantées",
           enonce:
-            "Deux forêts ont été replantées après un incendie. On suit la hauteur moyenne de leurs arbres, en mètres, en fonction de leur âge, en années. À $4$ ans :\n• forêt $A$ : les arbres mesurent $6$ m, et la tangente à la courbe passe par le point $(6 ; 7)$ ;\n• forêt $B$ : les arbres mesurent $3$ m, et la tangente passe par le point $(5 ; 4)$.\na) Calculer le coefficient directeur de chaque tangente.\nb) Quelle forêt a les arbres les plus hauts à $4$ ans ? Laquelle pousse le plus vite ?",
+            "Deux forêts ont été replantées après un incendie. On suit la hauteur moyenne de leurs arbres, en mètres, en fonction de leur âge, en années. À $4$ ans :\n• forêt $A$ : les arbres mesurent $6$ m, et la tangente à la courbe passe par le point $(6 ; 7)$ ;\n• forêt $B$ : les arbres mesurent $3$ m, et la tangente passe par le point $(5 ; 4)$.\na) Calculer le coefficient directeur de chaque tangente.\nb) Quelle forêt a les arbres les plus hauts à $4$ ans ?\nc) Quelle forêt pousse le plus vite à $4$ ans ?",
           reponses: [
             { question: "a) A", attendu: "0,5" },
             { question: "a) B", attendu: "1" },
-            { question: "b) plus hauts", attendu: ["A", "forêt A", "la forêt A"] },
-            { question: "b) plus vite", attendu: ["B", "forêt B", "la forêt B"] },
+            { question: "b)", attendu: ["A", "forêt A", "la forêt A"] },
+            { question: "c)", attendu: ["B", "forêt B", "la forêt B"] },
           ],
           correction:
-            "a) Forêt $A$ : la tangente passe par $(4 ; 6)$ et $(6 ; 7)$. Elle monte de $1$ quand on avance de $2$ : son coefficient directeur vaut $\\dfrac{7 - 6}{6 - 4} = 0{,}5$.\nForêt $B$ : elle passe par $(4 ; 3)$ et $(5 ; 4)$. Elle monte de $1$ quand on avance de $1$ : son coefficient directeur vaut $1$.\nb) À $4$ ans, les arbres de $A$ sont les plus hauts : $6$ m contre $3$ m.\nMais ceux de $B$ poussent le plus vite : $1$ m par an, contre $0{,}5$ m par an pour $A$.\n⚠️ Être en avance ne veut pas dire aller plus vite : la hauteur se lit sur la courbe, la vitesse sur la tangente.",
+            "a) Forêt $A$ : la tangente passe par $(4 ; 6)$ et $(6 ; 7)$. Elle monte de $1$ quand on avance de $2$ : son coefficient directeur vaut $\\dfrac{7 - 6}{6 - 4} = 0{,}5$.\nForêt $B$ : elle passe par $(4 ; 3)$ et $(5 ; 4)$. Elle monte de $1$ quand on avance de $1$ : son coefficient directeur vaut $1$.\nb) À $4$ ans, les arbres de $A$ sont les plus hauts : $6$ m contre $3$ m.\nc) Mais ceux de $B$ poussent le plus vite : $1$ m par an, contre $0{,}5$ m par an pour $A$.\n⚠️ Être en avance ne veut pas dire aller plus vite : la hauteur se lit sur la courbe, la vitesse sur la tangente.",
           schema: ecranSeulement(
             repere(
               [-1, 7, -1, 9],
@@ -371,14 +371,14 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Une journée d'été",
           enonce:
-            "Pendant une journée d'été, $T(t)$ est la température, en °C, à l'heure $t$. Des mesures donnent : $T'(9) = 2{,}4$ ; $T'(15) = 0$ ; $T'(19) = -1{,}6$, en °C par heure.\na) À $9$ h, la température monte-t-elle ou baisse-t-elle ? Et à $19$ h ?\nb) Sachant que la température monte toute la matinée et baisse toute la soirée, que se passe-t-il à $15$ h ?\nc) Parmi ces trois heures, quand la température change-t-elle le plus vite ?",
+            "Pendant une journée d'été, $T(t)$ est la température, en °C, à l'heure $t$. Des mesures donnent : $T'(9) = 2{,}4$ ; $T'(15) = 0$ ; $T'(19) = -1{,}6$, en °C par heure.\na) À $9$ h, la température monte-t-elle ou baisse-t-elle ?\nb) À $19$ h, la température monte-t-elle ou baisse-t-elle ?\nc) Sachant que la température monte toute la matinée et baisse toute la soirée, que se passe-t-il à $15$ h ?\nd) Parmi ces trois heures, quand la température change-t-elle le plus vite ?",
           reponses: [
-            { question: "a) 9 h", attendu: ["monte", "elle monte"] },
-            { question: "a) 19 h", attendu: ["baisse", "elle baisse", "descend"] },
-            { question: "c)", attendu: "9" },
+            { question: "a)", attendu: ["monte", "elle monte"] },
+            { question: "b)", attendu: ["baisse", "elle baisse", "descend"] },
+            { question: "d)", attendu: "9" },
           ],
           correction:
-            "a) $T'(9) = 2{,}4 > 0$ : à $9$ h, la température monte, d'environ $2{,}4$ °C par heure.\n$T'(19) = -1{,}6 < 0$ : à $19$ h, elle baisse.\nb) À $15$ h, la tangente est horizontale, entre une montée et une descente : c'est le maximum de la journée, l'heure la plus chaude.\nc) On compare les vitesses SANS leur signe : $2{,}4$ à $9$ h, $0$ à $15$ h, $1{,}6$ à $19$ h.\nC'est à $9$ h que la température change le plus vite.\n⚠️ $-1{,}6$ est plus petit que $0$, mais la température bouge davantage à $19$ h qu'à $15$ h : pour comparer des vitesses, on oublie le signe.",
+            "a) $T'(9) = 2{,}4 > 0$ : à $9$ h, la température monte, d'environ $2{,}4$ °C par heure.\nb) $T'(19) = -1{,}6 < 0$ : à $19$ h, elle baisse.\nc) À $15$ h, la tangente est horizontale, entre une montée et une descente : c'est le maximum de la journée, l'heure la plus chaude.\nd) On compare les vitesses SANS leur signe : $2{,}4$ à $9$ h, $0$ à $15$ h, $1{,}6$ à $19$ h.\nC'est à $9$ h que la température change le plus vite.\n⚠️ $-1{,}6$ est plus petit que $0$, mais la température bouge davantage à $19$ h qu'à $15$ h : pour comparer des vitesses, on oublie le signe.",
           schema: ecranSeulement(tableauSignes(["9", "15", "19"], [["$T'(t)$", ["+", "-"], ["0"]]], "t")),
           micros: ["der_tangente_signe", "der_tangente_horizontale", "der_comparer_vitesses"],
         },
@@ -399,7 +399,7 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
         {
           titre: "Le sentier de montagne",
           enonce:
-            "Un randonneur suit un sentier de montagne. Son altitude, en centaines de mètres, est $h(x)$, où $x$ est la distance parcourue en kilomètres ($0 \\leqslant x \\leqslant 6$). La courbe et deux tangentes sont tracées.\na) Lire $h'(2)$ sur la tangente en $A$. De combien de mètres le sentier monte-t-il par kilomètre en ce point ? Quelle est sa pente, en % ?\nb) Que vaut $h'(4)$ ? Que se passe-t-il au point $S$ ?\nc) Quel est le signe de $h'(x)$ entre $4$ et $6$ ?\nd) Entre $A$ et $S$, le sentier devient-il plus raide ou moins raide ?",
+            "Un randonneur suit un sentier de montagne. Son altitude, en centaines de mètres, est $h(x)$, où $x$ est la distance parcourue en kilomètres ($0 \\leqslant x \\leqslant 6$). La courbe et deux tangentes sont tracées.\na) Lire $h'(2)$ sur la tangente en $A$.\nb) De combien de mètres le sentier monte-t-il par kilomètre en $A$ ?\nc) Quelle est la pente du sentier en $A$, en % ?\nd) Que vaut $h'(4)$ ?\ne) Que se passe-t-il au point $S$ ?\nf) Quel est le signe de $h'(x)$ entre $4$ et $6$ ?\ng) Entre $A$ et $S$, le sentier devient-il plus raide ou moins raide ?",
           figure: repere(
             [-1, 7, -1, 11],
             [{ p: [-0.25, 1.5, 0, 2] }, { q: [0, 3, 0], couleur: ORANGE }, { q: [0, 0, 10], couleur: ORANGE }],
@@ -411,21 +411,21 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
             true,
           ),
           reponses: [
-            { question: "a) h'(2)", attendu: "3" },
-            { question: "a) m par km", attendu: "300" },
-            { question: "a) %", attendu: "30 %" },
-            { question: "b)", attendu: "0" },
-            { question: "c)", attendu: ["négatif", "< 0", "-", "strictement négatif"] },
-            { question: "d)", attendu: ["moins raide", "moins"] },
+            { question: "a)", attendu: "3" },
+            { question: "b)", attendu: "300" },
+            { question: "c)", attendu: "30 %" },
+            { question: "d)", attendu: "0" },
+            { question: "f)", attendu: ["négatif", "< 0", "-", "strictement négatif"] },
+            { question: "g)", attendu: ["moins raide", "moins"] },
           ],
           correction:
-            "a) La tangente en $A(2 ; 6)$ passe par $(3 ; 9)$ : quand on avance de $1$, elle monte de $3$. Donc $h'(2) = 3$.\nL'unité de $h'$ est celle de $h$ divisée par celle de $x$ : des centaines de mètres PAR kilomètre. Le sentier monte de $300$ m par kilomètre.\nPour $1\\,000$ m parcourus, il monte de $300$ m : c'est une pente de $30$ %.\nb) En $S$, la tangente est horizontale : $h'(4) = 0$. Le randonneur est au SOMMET, à $1\\,000$ m d'altitude.\nc) Après $S$, la courbe descend : $h'(x) < 0$ entre $4$ et $6$. Le sentier redescend.\nd) De $A$ à $S$, les tangentes s'aplatissent : la pente passe de $3$ à $0$. Le sentier devient MOINS raide à l'approche du sommet.\n⭐ Le plus raide n'est pas le plus haut : en $A$, on est à $600$ m et ça grimpe fort ; au sommet $S$, la pente est nulle.",
+            "a) La tangente en $A(2 ; 6)$ passe par $(3 ; 9)$ : quand on avance de $1$, elle monte de $3$. Donc $h'(2) = 3$.\nb) L'unité de $h'$ est celle de $h$ divisée par celle de $x$ : des centaines de mètres PAR kilomètre. Le sentier monte de $300$ m par kilomètre.\nc) Pour $1\\,000$ m parcourus, il monte de $300$ m : c'est une pente de $30$ %.\nd) En $S$, la tangente est horizontale : $h'(4) = 0$.\ne) Le randonneur est au SOMMET, à $1\\,000$ m d'altitude.\nf) Après $S$, la courbe descend : $h'(x) < 0$ entre $4$ et $6$. Le sentier redescend.\ng) De $A$ à $S$, les tangentes s'aplatissent : la pente passe de $3$ à $0$. Le sentier devient MOINS raide à l'approche du sommet.\n⭐ Le plus raide n'est pas le plus haut : en $A$, on est à $600$ m et ça grimpe fort ; au sommet $S$, la pente est nulle.",
           micros: ["der_tangente_lire", "der_tangente_horizontale", "der_tangente_signe", "der_comparer_vitesses"],
         },
         {
           titre: "Le thé qui refroidit",
           enonce:
-            "On verse de l'eau bouillante dans une théière. Sa température, en dizaines de degrés Celsius, est $T(t)$, où $t$ est le temps en dizaines de minutes ($0 \\leqslant t \\leqslant 8$). Les tangentes en $A$, $B$ et $C$ sont tracées.\na) Lire $T'(0)$ et $T'(4)$. Les traduire en °C par minute.\nb) Le thé refroidit-il plus vite au début ou à $t = 4$ ?\nc) Que vaut $T'(8)$ ? Que se passe-t-il en $C$ ?\nd) Quel est le signe de $T'(t)$ entre $0$ et $8$ ? Que fait la température ?",
+            "On verse de l'eau bouillante dans une théière. Sa température, en dizaines de degrés Celsius, est $T(t)$, où $t$ est le temps en dizaines de minutes ($0 \\leqslant t \\leqslant 8$). Les tangentes en $A$, $B$ et $C$ sont tracées.\na) Lire $T'(0)$ et $T'(4)$. Les traduire en °C par minute.\nb) Le thé refroidit-il plus vite au début ou à $t = 4$ ?\nc) Que vaut $T'(8)$ ?\nd) Que se passe-t-il en $C$ ?\ne) Quel est le signe de $T'(t)$ entre $0$ et $8$ ?\nf) Que fait la température entre $0$ et $8$ ?",
           figure: repere(
             [-1, 9, -1, 11],
             [{ q: [0.125, -2, 10] }, { q: [0, -2, 10], couleur: ORANGE }, { q: [0, -1, 8], couleur: ORANGE }, { q: [0, 0, 2], couleur: ORANGE }],
@@ -444,16 +444,16 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
             { question: "a) T'(4) en °C/min", attendu: "-1" },
             { question: "b)", attendu: ["au début", "début"] },
             { question: "c)", attendu: "0" },
-            { question: "d)", attendu: ["négatif", "< 0", "-", "strictement négatif", "≤ 0", "négatif ou nul"] },
+            { question: "e)", attendu: ["négatif", "< 0", "-", "strictement négatif", "≤ 0", "négatif ou nul"] },
           ],
           correction:
-            "a) En $A(0 ; 10)$, la tangente passe par $(1 ; 8)$ : elle descend de $2$. Donc $T'(0) = -2$.\nEn $B(4 ; 4)$, la tangente passe par $(5 ; 3)$ : elle descend de $1$. Donc $T'(4) = -1$.\n$T'(0) = -2$ se lit « moins $2$ dizaines de degrés par dizaine de minutes » : $-20$ °C en $10$ minutes, soit $-2$ °C par minute.\nDe même, $T'(4) = -1$ donne $-1$ °C par minute.\nb) La tangente en $A$ est plus raide : le thé refroidit plus vite au début, $2$ °C par minute contre $1$ °C par minute.\nc) En $C$, la tangente est horizontale : $T'(8) = 0$. Le thé est à $20$ °C, la température de la pièce : il ne refroidit plus.\nd) Entre $0$ et $8$, la courbe descend : $T'(t) < 0$ (et $T'(8) = 0$ au bout). La température baisse de moins en moins vite.\n⭐ En physique, un objet chaud refroidit d'autant plus vite qu'il est loin de la température de la pièce.",
+            "a) En $A(0 ; 10)$, la tangente passe par $(1 ; 8)$ : elle descend de $2$. Donc $T'(0) = -2$.\nEn $B(4 ; 4)$, la tangente passe par $(5 ; 3)$ : elle descend de $1$. Donc $T'(4) = -1$.\n$T'(0) = -2$ se lit « moins $2$ dizaines de degrés par dizaine de minutes » : $-20$ °C en $10$ minutes, soit $-2$ °C par minute.\nDe même, $T'(4) = -1$ donne $-1$ °C par minute.\nb) La tangente en $A$ est plus raide : le thé refroidit plus vite au début, $2$ °C par minute contre $1$ °C par minute.\nc) En $C$, la tangente est horizontale : $T'(8) = 0$.\nd) Le thé est à $20$ °C, la température de la pièce : il ne refroidit plus.\ne) Entre $0$ et $8$, la courbe descend : $T'(t) < 0$ (et $T'(8) = 0$ au bout).\nf) La température baisse de moins en moins vite.\n⭐ En physique, un objet chaud refroidit d'autant plus vite qu'il est loin de la température de la pièce.",
           micros: ["der_tangente_lire", "der_comparer_vitesses", "der_tangente_horizontale", "der_tangente_signe"],
         },
         {
           titre: "Les visiteurs d'un parc naturel",
           enonce:
-            "Un parc naturel ouvre à $9$ h. Le nombre de visiteurs présents, en centaines, est $f(x)$, où $x$ est le nombre d'heures depuis l'ouverture ($0 \\leqslant x \\leqslant 5$). Trois tangentes sont tracées, en $M$, en $C$ et en $N$.\na) En quels points la tangente est-elle horizontale ? À quelles heures ? Combien y a-t-il alors de visiteurs ?\nb) Donner le signe de $f'(x)$ sur $[0 ; 2]$, sur $[2 ; 4]$ et sur $[4 ; 5]$.\nc) Lire $f'(3)$ sur la tangente en $C$. Que se passe-t-il à midi ?",
+            "Un parc naturel ouvre à $9$ h. Le nombre de visiteurs présents, en centaines, est $f(x)$, où $x$ est le nombre d'heures depuis l'ouverture ($0 \\leqslant x \\leqslant 5$). Trois tangentes sont tracées, en $M$, en $C$ et en $N$.\na) En quels points la tangente est-elle horizontale ?\nb) À quelles heures la tangente est-elle horizontale ?\nc) Combien de visiteurs y a-t-il à ces heures-là ?\nd) Donner le signe de $f'(x)$ sur $[0 ; 2]$, sur $[2 ; 4]$ et sur $[4 ; 5]$.\ne) Lire $f'(3)$ sur la tangente en $C$.\nf) Que se passe-t-il pour le nombre de visiteurs à midi ?",
           figure: repere(
             [-1, 6, -1, 11],
             [{ p: [0.5, -4.5, 12, 0] }, { q: [0, 0, 10], couleur: ORANGE }, { q: [0, -1.5, 13.5], couleur: ORANGE }, { q: [0, 0, 8], couleur: ORANGE }],
@@ -466,33 +466,33 @@ export const exercicesDerGraphiquePremiere: FicheExercicesData = {
             true,
           ),
           reponses: [
-            { question: "a) points", attendu: "M ; N" },
-            { question: "a) heures", attendu: "11 ; 13" },
-            { question: "a) visiteurs", attendu: "1000 ; 800" },
-            { question: "b) [0 ; 2]", attendu: ["positif", "> 0", "+", "strictement positif", "≥ 0", "positif ou nul"] },
-            { question: "b) [2 ; 4]", attendu: ["négatif", "< 0", "-", "strictement négatif", "≤ 0", "négatif ou nul"] },
-            { question: "b) [4 ; 5]", attendu: ["positif", "> 0", "+", "strictement positif", "≥ 0", "positif ou nul"] },
-            { question: "c)", attendu: "-1,5" },
+            { question: "a)", attendu: "M ; N" },
+            { question: "b)", attendu: "11 ; 13" },
+            { question: "c)", attendu: "1000 ; 800" },
+            { question: "d) [0 ; 2]", attendu: ["positif", "> 0", "+", "strictement positif", "≥ 0", "positif ou nul"] },
+            { question: "d) [2 ; 4]", attendu: ["négatif", "< 0", "-", "strictement négatif", "≤ 0", "négatif ou nul"] },
+            { question: "d) [4 ; 5]", attendu: ["positif", "> 0", "+", "strictement positif", "≥ 0", "positif ou nul"] },
+            { question: "e)", attendu: "-1,5" },
           ],
           correction:
-            "a) La tangente est horizontale en $M(2 ; 10)$ et en $N(4 ; 8)$.\n$M$ : $2$ h après l'ouverture, à $11$ h, il y a $1\\,000$ visiteurs. C'est un maximum local : la matinée bat son plein.\n$N$ : à $13$ h, il y a $800$ visiteurs. C'est un minimum local : la pause de midi.\nb) Sur $[0 ; 2]$, la courbe monte : $f'(x) \\geqslant 0$. Sur $[2 ; 4]$, elle descend : $f'(x) \\leqslant 0$. Sur $[4 ; 5]$, elle remonte : $f'(x) \\geqslant 0$.\nc) En $C(3 ; 9)$, on avance de $2$ : la tangente passe par $(5 ; 6)$, elle descend de $3$.\nDonc $f'(3) = \\dfrac{-3}{2} = -1{,}5$.\nÀ midi, le parc perd environ $1{,}5$ centaine de visiteurs par heure, soit $150$ visiteurs par heure.\n⚠️ Un minimum LOCAL n'est pas forcément le plus bas de la journée : à l'ouverture, il n'y avait personne.",
+            "a) La tangente est horizontale en $M(2 ; 10)$ et en $N(4 ; 8)$.\nb) $M$ : $2$ h après l'ouverture, à $11$ h. $N$ : à $13$ h.\nc) À $11$ h, il y a $1\\,000$ visiteurs : c'est un maximum local, la matinée bat son plein. À $13$ h, il y a $800$ visiteurs : c'est un minimum local, la pause de midi.\nd) Sur $[0 ; 2]$, la courbe monte : $f'(x) \\geqslant 0$. Sur $[2 ; 4]$, elle descend : $f'(x) \\leqslant 0$. Sur $[4 ; 5]$, elle remonte : $f'(x) \\geqslant 0$.\ne) En $C(3 ; 9)$, on avance de $2$ : la tangente passe par $(5 ; 6)$, elle descend de $3$.\nDonc $f'(3) = \\dfrac{-3}{2} = -1{,}5$.\nf) À midi, le parc perd environ $1{,}5$ centaine de visiteurs par heure, soit $150$ visiteurs par heure.\n⚠️ Un minimum LOCAL n'est pas forcément le plus bas de la journée : à l'ouverture, il n'y avait personne.",
           micros: ["der_tangente_horizontale", "der_tangente_signe", "der_tangente_lire"],
         },
         {
           titre: "Deux marathoniennes",
           enonce:
-            "Nadia et Kenza courent un marathon ($42{,}195$ km). On note $N(t)$ et $K(t)$ les distances qu'elles ont parcourues, en km, au bout de $t$ minutes. À $t = 60$ :\n• la tangente à la courbe de Nadia passe par $(60 ; 20)$ et $(80 ; 26)$ ;\n• la tangente à la courbe de Kenza passe par $(60 ; 18)$ et $(80 ; 25)$.\na) Qui est en tête à $t = 60$ ?\nb) Calculer $N'(60)$ et $K'(60)$, en km par minute, puis en km/h. Qui court le plus vite ?\nc) Si chacune gardait sa vitesse, au bout de combien de minutes Kenza rattraperait-elle Nadia ?",
+            "Nadia et Kenza courent un marathon ($42{,}195$ km). On note $N(t)$ et $K(t)$ les distances qu'elles ont parcourues, en km, au bout de $t$ minutes. À $t = 60$ :\n• la tangente à la courbe de Nadia passe par $(60 ; 20)$ et $(80 ; 26)$ ;\n• la tangente à la courbe de Kenza passe par $(60 ; 18)$ et $(80 ; 25)$.\na) Qui est en tête à $t = 60$ ?\nb) Calculer $N'(60)$ et $K'(60)$, en km par minute.\nc) Convertir ces deux vitesses en km/h.\nd) Qui court le plus vite ?\ne) Si chacune gardait sa vitesse, au bout de combien de minutes Kenza rattraperait-elle Nadia ?",
           reponses: [
             { question: "a)", attendu: ["Nadia"] },
             { question: "b) N'(60)", attendu: "0,3" },
-            { question: "b) Nadia km/h", attendu: "18" },
             { question: "b) K'(60)", attendu: "0,35" },
-            { question: "b) Kenza km/h", attendu: "21" },
-            { question: "b) plus vite", attendu: ["Kenza"] },
-            { question: "c)", attendu: "40" },
+            { question: "c) Nadia km/h", attendu: "18" },
+            { question: "c) Kenza km/h", attendu: "21" },
+            { question: "d)", attendu: ["Kenza"] },
+            { question: "e)", attendu: "40" },
           ],
           correction:
-            "a) À $t = 60$, Nadia a couru $20$ km et Kenza $18$ km : Nadia est en tête, avec $2$ km d'avance.\nb) Nadia : $N'(60) = \\dfrac{26 - 20}{80 - 60} = \\dfrac{6}{20} = 0{,}3$ km par minute. En une heure : $0{,}3 \\times 60 = 18$ km/h.\nKenza : $K'(60) = \\dfrac{25 - 18}{80 - 60} = \\dfrac{7}{20} = 0{,}35$ km par minute, soit $0{,}35 \\times 60 = 21$ km/h.\nKenza court plus vite.\nc) Chaque minute, Kenza reprend $0{,}35 - 0{,}3 = 0{,}05$ km à Nadia.\nPour reprendre $2$ km : $2 \\div 0{,}05 = 40$ minutes. Elle la rattraperait vers $t = 100$ minutes.\n⚠️ Être devant ne veut pas dire aller plus vite : l'avance se lit sur les courbes, la vitesse sur les tangentes.\n⭐ Ce n'est qu'une prévision : si Kenza se fatigue, sa tangente s'aplatit.",
+            "a) À $t = 60$, Nadia a couru $20$ km et Kenza $18$ km : Nadia est en tête, avec $2$ km d'avance.\nb) Nadia : $N'(60) = \\dfrac{26 - 20}{80 - 60} = \\dfrac{6}{20} = 0{,}3$ km par minute.\nKenza : $K'(60) = \\dfrac{25 - 18}{80 - 60} = \\dfrac{7}{20} = 0{,}35$ km par minute.\nc) En une heure, Nadia : $0{,}3 \\times 60 = 18$ km/h ; Kenza : $0{,}35 \\times 60 = 21$ km/h.\nd) Kenza court plus vite.\ne) Chaque minute, Kenza reprend $0{,}35 - 0{,}3 = 0{,}05$ km à Nadia.\nPour reprendre $2$ km : $2 \\div 0{,}05 = 40$ minutes. Elle la rattraperait vers $t = 100$ minutes.\n⚠️ Être devant ne veut pas dire aller plus vite : l'avance se lit sur les courbes, la vitesse sur les tangentes.\n⭐ Ce n'est qu'une prévision : si Kenza se fatigue, sa tangente s'aplatit.",
           schema: ecranSeulement(tableau(["t (min)", "60", "80", "100"], ["avance de Nadia (km)", 2, 1, 0])),
           micros: ["der_comparer_vitesses", "der_tangente_lire"],
         },

@@ -250,15 +250,15 @@ export const exercicesVolumeSolide6e: FicheExercicesData = {
         },
         {
           enonce:
-            "Complète.\na) Un solide de $16$ cubes de $1$ cm³ a un volume de … cm³.\nb) Une benne contient $9$ m³ de sable. Cela fait combien de cubes de $1$ m³ ?\nc) Dans « $45$ cm³ », quel nombre dit le volume ? Quelle est l'unité ?",
+            "Complète.\na) Un solide de $16$ cubes de $1$ cm³ a un volume de … cm³.\nb) Une benne contient $9$ m³ de sable. Cela fait combien de cubes de $1$ m³ ?\nc) Dans « $45$ cm³ », quel nombre dit le volume ?\nd) Dans « $45$ cm³ », quelle est l'unité ?",
           reponses: [
             { question: "a)", attendu: "16", unite: "cm³" },
             { question: "b)", attendu: "9" },
-            { question: "c) nb", attendu: "45" },
-            { question: "c) unité", attendu: ["cm³", "cm3"] },
+            { question: "c)", attendu: "45" },
+            { question: "d)", attendu: ["cm³", "cm3"] },
           ],
           correction:
-            "a) Chaque cube vaut $1$ cm³. $16$ cubes font donc $16$ cm³.\nLe dessin montre ces $16$ cubes : $8$ colonnes de $2$.\nb) « $9$ m³ », c'est $9$ cubes de $1$ m de côté.\nc) Le nombre est $45$. L'unité est le cm³.\n⭐ Le nombre compte les cubes. L'unité dit leur taille.\nRéponse : a) $16$ cm³ ; b) $9$ cubes ; c) $45$, en cm³.",
+            "a) Chaque cube vaut $1$ cm³. $16$ cubes font donc $16$ cm³.\nLe dessin montre ces $16$ cubes : $8$ colonnes de $2$.\nb) « $9$ m³ », c'est $9$ cubes de $1$ m de côté.\nc) Le nombre est $45$.\nd) L'unité est le cm³.\n⭐ Le nombre compte les cubes. L'unité dit leur taille.\nRéponse : a) $16$ cm³ ; b) $9$ cubes ; c) $45$ ; d) le cm³.",
           schema: ecranSeulement(cubes([{ h: [[2, 2, 2, 2], [2, 2, 2, 2]] }])),
           micros: ["volume_lire", "volume_unite"],
         },
@@ -345,15 +345,15 @@ export const exercicesVolumeSolide6e: FicheExercicesData = {
         },
         {
           enonce:
-            "Deux boîtes sont remplies de cubes de $1$ cm³.\nA : $3$ cm de long, $2$ cm de large, $4$ cm de haut.\nB : $5$ cm de long, $5$ cm de large, $1$ cm de haut.\na) Calcule le volume de chaque boîte.\nb) Laquelle contient le plus ? De combien ?",
+            "Deux boîtes sont remplies de cubes de $1$ cm³.\nA : $3$ cm de long, $2$ cm de large, $4$ cm de haut.\nB : $5$ cm de long, $5$ cm de large, $1$ cm de haut.\na) Calcule le volume de chaque boîte.\nb) Quelle boîte contient le plus ?\nc) Combien de cm³ de plus contient cette boîte ?",
           reponses: [
             { question: "a) A", attendu: "24" },
             { question: "a) B", attendu: "25" },
             { question: "b)", attendu: ["B"] },
-            { question: "b) écart", attendu: "1" },
+            { question: "c)", attendu: "1" },
           ],
           correction:
-            "a) A : $3 \\times 2 \\times 4 = 24$ cm³.\nB : $5 \\times 5 \\times 1 = 25$ cm³.\nb) $25 > 24$. B contient le plus, de $25 - 24 = 1$ cm³.\n⭐ Un seul cube d'écart. Pourtant, A a l'air bien plus grande.\n⛔ Le piège : choisir la plus haute. Je calcule avant de répondre.\nRéponse : B, de $1$ cm³.",
+            "a) A : $3 \\times 2 \\times 4 = 24$ cm³.\nB : $5 \\times 5 \\times 1 = 25$ cm³.\nb) $25 > 24$. B contient le plus.\nc) $25 - 24 = 1$ cm³ de plus.\n⭐ Un seul cube d'écart. Pourtant, A a l'air bien plus grande.\n⛔ Le piège : choisir la plus haute. Je calcule avant de répondre.\nRéponse : a) $24$ cm³ et $25$ cm³ ; b) B ; c) $1$ cm³.",
           schema: ecranSeulement(
             cubes([
               { h: [[4, 4, 4], [4, 4, 4]], nom: "A" },
@@ -449,15 +449,15 @@ export const exercicesVolumeSolide6e: FicheExercicesData = {
         {
           titre: "Le déménagement",
           enonce:
-            "La famille Martin déménage.\nLa caisse du camion mesure $4$ m de long, $2$ m de large et $2$ m de haut.\na) Quel est le volume de la caisse, en m³ ?\nb) Il faut charger une armoire de $2$ m³, un canapé de $3$ m³ et $8$ cartons de $1$ m³. Quel volume cela fait-il ?\nc) Y a-t-il assez de place ? Combien de m³ restent libres ?",
+            "La famille Martin déménage.\nLa caisse du camion mesure $4$ m de long, $2$ m de large et $2$ m de haut.\na) Quel est le volume de la caisse, en m³ ?\nb) Il faut charger une armoire de $2$ m³, un canapé de $3$ m³ et $8$ cartons de $1$ m³. Quel volume cela fait-il ?\nc) Y a-t-il assez de place dans la caisse ?\nd) Combien de m³ restent libres ?",
           reponses: [
             { question: "a)", attendu: "16", unite: "m³" },
             { question: "b)", attendu: "13" },
             { question: "c)", attendu: ["oui"] },
-            { question: "c) reste", attendu: "3" },
+            { question: "d)", attendu: "3" },
           ],
           correction:
-            "a) $4 \\times 2 \\times 2 = 16$ m³.\nLe dessin montre les $16$ cubes de $1$ m³.\nb) Les $8$ cartons font $8 \\times 1 = 8$ m³.\nJ'additionne tout : $2 + 3 + 8 = 13$ m³.\nc) $13 < 16$ : il y a assez de place.\n$16 - 13 = 3$ m³ restent libres.\n⚠️ En vrai, les meubles laissent des trous entre eux. Le calcul dit seulement que c'est possible.\nRéponse : $16$ m³ ; $13$ m³ à charger ; oui, il reste $3$ m³.",
+            "a) $4 \\times 2 \\times 2 = 16$ m³.\nLe dessin montre les $16$ cubes de $1$ m³.\nb) Les $8$ cartons font $8 \\times 1 = 8$ m³.\nJ'additionne tout : $2 + 3 + 8 = 13$ m³.\nc) $13 < 16$ : il y a assez de place.\nd) $16 - 13 = 3$ m³ restent libres.\n⚠️ En vrai, les meubles laissent des trous entre eux. Le calcul dit seulement que c'est possible.\nRéponse : a) $16$ m³ ; b) $13$ m³ à charger ; c) oui ; d) il reste $3$ m³.",
           schema: cubes([{ h: [[2, 2, 2, 2], [2, 2, 2, 2]] }]),
           micros: ["volume_unite", "volume_assemblage", "volume_comparer"],
         },

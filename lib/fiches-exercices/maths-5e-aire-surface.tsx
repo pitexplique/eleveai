@@ -464,7 +464,7 @@ export const exercicesAireSurface5e: FicheExercicesData = {
         },
         {
           enonce:
-            "Quatre baguettes de bois, deux de $7$ cm et deux de $5$ cm, sont articulées à leurs coins. On en fait d'abord un rectangle (en orange), puis on le penche : il devient un parallélogramme (en bleu), de hauteur $4$ cm.\na) Calcule l'aire du rectangle.\nb) Calcule l'aire du parallélogramme.\nc) On le penche encore, jusqu'à une hauteur de $3$ cm. Calcule sa nouvelle aire.\nd) Le périmètre a-t-il changé ? Et l'aire ?",
+            "Quatre baguettes de bois, deux de $7$ cm et deux de $5$ cm, sont articulées à leurs coins. On en fait d'abord un rectangle (en orange), puis on le penche : il devient un parallélogramme (en bleu), de hauteur $4$ cm.\na) Calcule l'aire du rectangle.\nb) Calcule l'aire du parallélogramme.\nc) On le penche encore, jusqu'à une hauteur de $3$ cm. Calcule sa nouvelle aire.\nd) Le périmètre a-t-il changé ?\ne) L'aire a-t-elle changé ?",
           reponses: [
             { question: "a)", attendu: "35" },
             { question: "b)", attendu: "28" },
@@ -479,7 +479,7 @@ export const exercicesAireSurface5e: FicheExercicesData = {
             { cote: [[7, 0], [10, 4]], label: "5 cm" },
           ]),
           correction:
-            "a) Le rectangle : $7 \\times 5 = 35$ cm².\nb) La base reste $7$ cm. Mais la hauteur n'est plus le côté de $5$ cm : c'est la distance perpendiculaire entre les deux baguettes de $7$ cm, $4$ cm. $7 \\times 4 = 28$ cm².\nc) $7 \\times 3 = 21$ cm².\nd) Les baguettes sont les mêmes : le périmètre reste $7 + 5 + 7 + 5 = 24$ cm. Mais l'aire diminue à chaque fois : $35$ cm², puis $28$ cm², puis $21$ cm².\n⛔ Le piège : croire que l'aire ne change pas, parce que les côtés ne changent pas. Plus on penche, plus la hauteur est petite, et plus l'aire est petite.\nRéponse : a) $35$ cm² ; b) $28$ cm² ; c) $21$ cm² ; d) même périmètre, $24$ cm, mais l'aire diminue.",
+            "a) Le rectangle : $7 \\times 5 = 35$ cm².\nb) La base reste $7$ cm. Mais la hauteur n'est plus le côté de $5$ cm : c'est la distance perpendiculaire entre les deux baguettes de $7$ cm, $4$ cm. $7 \\times 4 = 28$ cm².\nc) $7 \\times 3 = 21$ cm².\nd) Les baguettes sont les mêmes : le périmètre reste $7 + 5 + 7 + 5 = 24$ cm.\ne) Mais l'aire diminue à chaque fois : $35$ cm², puis $28$ cm², puis $21$ cm².\n⛔ Le piège : croire que l'aire ne change pas, parce que les côtés ne changent pas. Plus on penche, plus la hauteur est petite, et plus l'aire est petite.\nRéponse : a) $35$ cm² ; b) $28$ cm² ; c) $21$ cm² ; d) non, le périmètre reste $24$ cm ; e) oui, l'aire diminue.",
           micros: ["aire_parallelogramme", "aire_comprendre"],
         },
         {
@@ -616,14 +616,14 @@ export const exercicesAireSurface5e: FicheExercicesData = {
         {
           titre: "Le potager",
           enonce:
-            "Voici le plan d'un potager rectangulaire. Chaque carreau représente un carré de $1$ m de côté. Dans un coin, un bac à compost triangulaire (en orange) ; une planche de fraisiers en forme de parallélogramme (en bleu) ; le reste est semé de gazon (en vert).\na) Calcule l'aire du potager entier.\nb) Calcule l'aire du bac à compost, puis celle de la planche de fraisiers.\nc) Calcule l'aire semée de gazon.\nd) Un paquet de graines de gazon suffit pour $10$ m². Combien de paquets faut-il acheter ?\ne) On plante $4$ fraisiers par m². Combien de fraisiers faut-il ?",
+            "Voici le plan d'un potager rectangulaire. Chaque carreau représente un carré de $1$ m de côté. Dans un coin, un bac à compost triangulaire (en orange) ; une planche de fraisiers en forme de parallélogramme (en bleu) ; le reste est semé de gazon (en vert).\na) Calcule l'aire du potager entier.\nb) Calcule l'aire du bac à compost.\nc) Calcule l'aire de la planche de fraisiers.\nd) Calcule l'aire semée de gazon.\ne) Un paquet de graines de gazon suffit pour $10$ m². Combien de paquets faut-il acheter ?\nf) On plante $4$ fraisiers par m². Combien de fraisiers faut-il ?",
           reponses: [
             { question: "a)", attendu: "60" },
-            { question: "compost", attendu: "2" },
-            { question: "fraises", attendu: "12" },
-            { question: "c)", attendu: "46" },
-            { question: "d)", attendu: "5" },
-            { question: "e)", attendu: "48" },
+            { question: "b)", attendu: "2" },
+            { question: "c)", attendu: "12" },
+            { question: "d)", attendu: "46" },
+            { question: "e)", attendu: "5" },
+            { question: "f)", attendu: "48" },
           ],
           figure: plan("m", [
             { grille: [0, 0, 10, 6] },
@@ -634,7 +634,7 @@ export const exercicesAireSurface5e: FicheExercicesData = {
             { cote: [[0, 0], [0, 6]], label: "6 m" },
           ]),
           correction:
-            "a) Un carreau représente $1$ m². Le potager mesure $10$ m sur $6$ m : $10 \\times 6 = 60$ m².\nb) Le compost est un triangle rectangle : ses deux côtés de l'angle droit mesurent $2$ m (je compte $2$ carreaux sur chaque bord). $2 \\times 2 \\div 2 = 2$ m².\nLes fraisiers : un parallélogramme de base $4$ m, en bas, et de hauteur $3$ m, en comptant les carreaux à la verticale. $4 \\times 3 = 12$ m².\nc) Le gazon, c'est le potager MOINS le compost et les fraisiers : $60 - 2 - 12 = 46$ m².\nd) $46 \\div 10 = 4{,}6$ : quatre paquets ne suffisent pas, il en faut $5$.\ne) $12 \\times 4 = 48$ fraisiers.\n⛔ Le piège du b) : mesurer le côté penché de la planche de fraisiers et le prendre pour la hauteur. La hauteur se compte à angle droit avec la base.\nRéponse : $60$ m² ; $2$ m² et $12$ m² ; $46$ m² de gazon ; $5$ paquets ; $48$ fraisiers.",
+            "a) Un carreau représente $1$ m². Le potager mesure $10$ m sur $6$ m : $10 \\times 6 = 60$ m².\nb) Le compost est un triangle rectangle : ses deux côtés de l'angle droit mesurent $2$ m (je compte $2$ carreaux sur chaque bord). $2 \\times 2 \\div 2 = 2$ m².\nc) Les fraisiers : un parallélogramme de base $4$ m, en bas, et de hauteur $3$ m, en comptant les carreaux à la verticale. $4 \\times 3 = 12$ m².\nd) Le gazon, c'est le potager MOINS le compost et les fraisiers : $60 - 2 - 12 = 46$ m².\ne) $46 \\div 10 = 4{,}6$ : quatre paquets ne suffisent pas, il en faut $5$.\nf) $12 \\times 4 = 48$ fraisiers.\n⛔ Le piège du c) : mesurer le côté penché de la planche de fraisiers et le prendre pour la hauteur. La hauteur se compte à angle droit avec la base.\nRéponse : a) $60$ m² ; b) $2$ m² ; c) $12$ m² ; d) $46$ m² de gazon ; e) $5$ paquets ; f) $48$ fraisiers.",
           micros: ["aire_composer", "aire_parallelogramme", "aire_triangle"],
         },
         {
@@ -684,14 +684,14 @@ export const exercicesAireSurface5e: FicheExercicesData = {
         {
           titre: "L'échange de terrains",
           enonce:
-            "Agathe possède un terrain en forme de parallélogramme : sa base mesure $36$ m et sa hauteur $25$ m. Basile lui propose de l'échanger contre un terrain triangulaire, dont un côté mesure $45$ m le long de la route.\na) Calcule l'aire du terrain d'Agathe.\nb) Pour que l'échange soit juste, les deux terrains doivent avoir la même aire. Quelle doit être la hauteur du triangle, relative au côté de la route ?\nc) Chloé propose un autre triangle, de même base et de même hauteur que le parallélogramme d'Agathe, $36$ m et $25$ m. Son terrain est-il aussi grand ? Explique.",
+            "Agathe possède un terrain en forme de parallélogramme : sa base mesure $36$ m et sa hauteur $25$ m. Basile lui propose de l'échanger contre un terrain triangulaire, dont un côté mesure $45$ m le long de la route.\na) Calcule l'aire du terrain d'Agathe.\nb) Pour que l'échange soit juste, les deux terrains doivent avoir la même aire. Quelle doit être la hauteur du triangle, relative au côté de la route ?\nc) Chloé propose un autre triangle, de même base et de même hauteur que le parallélogramme d'Agathe, $36$ m et $25$ m. Son terrain est-il aussi grand ?\nd) Explique ta réponse.",
           reponses: [
             { question: "a)", attendu: "900" },
             { question: "b)", attendu: "40" },
             { question: "c)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $36 \\times 25 = 900$ m².\nb) Le triangle doit avoir une aire de $900$ m². Avec une base de $45$ m : $45 \\times$ hauteur $\\div 2 = 900$.\nJe défais le ÷ 2 : $45 \\times$ hauteur $= 1\\,800$.\nJe défais la multiplication : $1\\,800 \\div 45 = 40$.\nContrôle : $45 \\times 40 \\div 2 = 1\\,800 \\div 2 = 900$ m².\nc) $36 \\times 25 \\div 2 = 900 \\div 2 = 450$ m² : c'est la MOITIÉ du terrain d'Agathe.\nUn triangle est la moitié d'un parallélogramme de même base et de même hauteur : c'est de là que vient le ÷ 2.\n⛔ Le piège du b) : oublier le ÷ 2 et répondre $900 \\div 45 = 20$ m. Avec $20$ m, le triangle ne ferait que $450$ m².\nRéponse : a) $900$ m² ; b) $40$ m ; c) non, $450$ m², la moitié.",
+            "a) $36 \\times 25 = 900$ m².\nb) Le triangle doit avoir une aire de $900$ m². Avec une base de $45$ m : $45 \\times$ hauteur $\\div 2 = 900$.\nJe défais le ÷ 2 : $45 \\times$ hauteur $= 1\\,800$.\nJe défais la multiplication : $1\\,800 \\div 45 = 40$.\nContrôle : $45 \\times 40 \\div 2 = 1\\,800 \\div 2 = 900$ m².\nc) $36 \\times 25 \\div 2 = 900 \\div 2 = 450$ m² : c'est la MOITIÉ du terrain d'Agathe. Non, il n'est pas aussi grand.\nd) Un triangle est la moitié d'un parallélogramme de même base et de même hauteur : c'est de là que vient le ÷ 2.\n⛔ Le piège du b) : oublier le ÷ 2 et répondre $900 \\div 45 = 20$ m. Avec $20$ m, le triangle ne ferait que $450$ m².\nRéponse : a) $900$ m² ; b) $40$ m ; c) non, $450$ m² ; d) un triangle est la moitié d'un parallélogramme de même base et de même hauteur.",
           schema: ecranSeulement(
             plan("m", [
               { poly: [[0, 0], [36, 0], [46, 25], [10, 25]], fond: "bleu" },

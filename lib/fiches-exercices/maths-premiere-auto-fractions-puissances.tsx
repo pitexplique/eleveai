@@ -246,17 +246,17 @@ export const exercicesAutoFractionsPuissancesPremiere: FicheExercicesData = {
         {
           titre: "Un loyer qui augmente",
           enonce:
-            "En dix ans, un loyer est passé de $800$ € à $1\\,000$ € par mois (chiffres d'un modèle).\na) Écrire le quotient $\\dfrac{1\\,000}{800}$ sous forme de fraction irréductible, puis sous forme décimale.\nb) De quel pourcentage le loyer a-t-il augmenté ?",
+            "En dix ans, un loyer est passé de $800$ € à $1\\,000$ € par mois (chiffres d'un modèle).\na) Écrire le quotient $\\dfrac{1\\,000}{800}$ sous forme de fraction irréductible.\nb) Écrire ce quotient sous forme décimale.\nc) De quel pourcentage le loyer a-t-il augmenté ?",
           correction:
-            "a) On simplifie par $200$ : $\\dfrac{1\\,000}{800} = \\dfrac{5}{4}$.\nEt $\\dfrac{5}{4} = 1 + \\dfrac{1}{4} = 1{,}25$.\nb) $1{,}25 = 125$ % : le nouveau loyer vaut $125$ % de l'ancien.\nIl a donc augmenté de $125 - 100 = 25$ %.\n✔️ En euros : $25$ % de $800$, c'est $200$ €, et $800 + 200 = 1\\,000$.\n⚠️ Le piège : répondre « $125$ % d'augmentation ». Le quotient dit ce que l'on paie, pas ce que l'on paie EN PLUS.",
+            "a) On simplifie par $200$ : $\\dfrac{1\\,000}{800} = \\dfrac{5}{4}$.\nb) $\\dfrac{5}{4} = 1 + \\dfrac{1}{4} = 1{,}25$.\nc) $1{,}25 = 125$ % : le nouveau loyer vaut $125$ % de l'ancien.\nIl a donc augmenté de $125 - 100 = 25$ %.\n✔️ En euros : $25$ % de $800$, c'est $200$ €, et $800 + 200 = 1\\,000$.\n⚠️ Le piège : répondre « $125$ % d'augmentation ». Le quotient dit ce que l'on paie, pas ce que l'on paie EN PLUS.",
           schema: diagramme("barres", [
             { label: "Avant", value: 800 },
             { label: "Après", value: 1000 },
           ]),
           reponses: [
-            { question: "a) fraction", attendu: "5/4", exact: true },
-            { question: "a) décimal", attendu: "1,25" },
-            { question: "b)", attendu: "25 %" },
+            { question: "a)", attendu: "5/4", exact: true },
+            { question: "b)", attendu: "1,25" },
+            { question: "c)", attendu: "25 %" },
           ],
           micros: ["auto_num_ecritures"],
         },
@@ -309,9 +309,9 @@ export const exercicesAutoFractionsPuissancesPremiere: FicheExercicesData = {
         {
           titre: "Le pouvoir d'achat",
           enonce:
-            "En dix ans (chiffres d'un modèle), les prix ont été multipliés par $\\dfrac{5}{4}$ et un salaire par $\\dfrac{6}{5}$.\na) Écrire chacune de ces hausses en pourcentage.\nb) Le pouvoir d'achat est multiplié par $\\dfrac{6}{5} \\div \\dfrac{5}{4}$. Calculer ce nombre sous forme de fraction, puis sous forme décimale.\nc) Le salarié peut-il acheter plus, ou moins, qu'il y a dix ans ? De combien de pour cent ?",
+            "En dix ans (chiffres d'un modèle), les prix ont été multipliés par $\\dfrac{5}{4}$ et un salaire par $\\dfrac{6}{5}$.\na) Écrire chacune de ces hausses en pourcentage.\nb) Le pouvoir d'achat est multiplié par $\\dfrac{6}{5} \\div \\dfrac{5}{4}$. Calculer ce nombre sous forme de fraction.\nc) Écrire ce nombre sous forme décimale.\nd) Le salarié peut-il acheter plus, ou moins, qu'il y a dix ans ?\ne) De combien de pour cent son pouvoir d'achat a-t-il varié ?",
           correction:
-            "a) $\\dfrac{5}{4} = 1{,}25$ : les prix ont augmenté de $25$ %. $\\dfrac{6}{5} = 1{,}2$ : le salaire a augmenté de $20$ %.\nb) Diviser par $\\dfrac{5}{4}$, c'est multiplier par $\\dfrac{4}{5}$ : $\\dfrac{6}{5} \\times \\dfrac{4}{5} = \\dfrac{24}{25}$.\nSur $100$ : $\\dfrac{24}{25} = \\dfrac{96}{100} = 0{,}96$.\nc) $0{,}96 < 1$ : il peut acheter MOINS, $96$ % de ce qu'il achetait, soit $4$ % de moins.\n⚠️ Le piège : « $+20$ % contre $+25$ %, donc $-5$ % ». Des évolutions se multiplient ou se divisent, elles ne se soustraient pas.\n⭐ Son salaire a augmenté, et pourtant il peut acheter moins : c'est exactement ce que mesure le pouvoir d'achat. Le diagramme le montre en base $100$ : la barre des prix dépasse celle du salaire.",
+            "a) $\\dfrac{5}{4} = 1{,}25$ : les prix ont augmenté de $25$ %. $\\dfrac{6}{5} = 1{,}2$ : le salaire a augmenté de $20$ %.\nb) Diviser par $\\dfrac{5}{4}$, c'est multiplier par $\\dfrac{4}{5}$ : $\\dfrac{6}{5} \\times \\dfrac{4}{5} = \\dfrac{24}{25}$.\nc) Sur $100$ : $\\dfrac{24}{25} = \\dfrac{96}{100} = 0{,}96$.\nd) $0{,}96 < 1$ : il peut acheter MOINS, $96$ % de ce qu'il achetait.\ne) Il peut acheter $4$ % de moins.\n⚠️ Le piège : « $+20$ % contre $+25$ %, donc $-5$ % ». Des évolutions se multiplient ou se divisent, elles ne se soustraient pas.\n⭐ Son salaire a augmenté, et pourtant il peut acheter moins : c'est exactement ce que mesure le pouvoir d'achat. Le diagramme le montre en base $100$ : la barre des prix dépasse celle du salaire.",
           schema: diagramme("barres", [
             { label: "Départ", value: 100 },
             { label: "Salaire", value: 120 },
@@ -320,19 +320,19 @@ export const exercicesAutoFractionsPuissancesPremiere: FicheExercicesData = {
           reponses: [
             { question: "a) prix", attendu: "25 %" },
             { question: "a) salaire", attendu: "20 %" },
-            { question: "b) fraction", attendu: "24/25" },
-            { question: "b) décimal", attendu: "0,96" },
-            { question: "c)", attendu: ["moins", "il peut acheter moins", "il achète moins"] },
-            { question: "c) %", attendu: ["4 %", "-4 %"] },
+            { question: "b)", attendu: "24/25" },
+            { question: "c)", attendu: "0,96" },
+            { question: "d)", attendu: ["moins", "il peut acheter moins", "il achète moins"] },
+            { question: "e)", attendu: ["4 %", "-4 %"] },
           ],
           micros: ["auto_num_fractions_operations", "auto_num_ecritures"],
         },
         {
           titre: "La richesse par habitant",
           enonce:
-            "On compare deux pays (chiffres d'un modèle). Le pays $A$ produit chaque année $2\\,800$ milliards d'euros de richesses pour $70$ millions d'habitants ; le pays $B$ en produit $18\\,000$ milliards pour $300$ millions d'habitants.\na) Écrire ces quatre nombres sous la forme $a \\times 10^n$, avec $1 \\leqslant a < 10$.\nb) Calculer la richesse produite par habitant dans chaque pays.\nc) Combien de fois celle de $B$ contient-elle celle de $A$ ? Donner le résultat en fraction, en décimal, puis en pourcentage de plus.",
+            "On compare deux pays (chiffres d'un modèle). Le pays $A$ produit chaque année $2\\,800$ milliards d'euros de richesses pour $70$ millions d'habitants ; le pays $B$ en produit $18\\,000$ milliards pour $300$ millions d'habitants.\na) Écrire ces quatre nombres sous la forme $a \\times 10^n$, avec $1 \\leqslant a < 10$.\nb) Calculer la richesse produite par habitant dans chaque pays.\nc) Combien de fois la richesse par habitant de $B$ contient-elle celle de $A$ ? Donner le résultat en fraction.\nd) Écrire ce nombre en décimal.\ne) De combien de pour cent la richesse par habitant de $B$ dépasse-t-elle celle de $A$ ?",
           correction:
-            "a) $2\\,800$ milliards $= 2{,}8 \\times 10^3 \\times 10^9 = 2{,}8 \\times 10^{12}$. $70$ millions $= 7 \\times 10^7$.\n$18\\,000$ milliards $= 1{,}8 \\times 10^4 \\times 10^9 = 1{,}8 \\times 10^{13}$. $300$ millions $= 3 \\times 10^8$.\nb) $A$ : $\\dfrac{2{,}8 \\times 10^{12}}{7 \\times 10^7} = 0{,}4 \\times 10^5 = 40\\,000$ € par habitant.\n$B$ : $\\dfrac{1{,}8 \\times 10^{13}}{3 \\times 10^8} = 0{,}6 \\times 10^5 = 60\\,000$ € par habitant.\nc) $\\dfrac{60\\,000}{40\\,000} = \\dfrac{3}{2} = 1{,}5$ : $B$ produit par habitant $150$ % de ce que produit $A$, soit $50$ % de plus.\n⚠️ Le piège : comparer directement $2\\,800$ et $18\\,000$ milliards. $B$ produit environ six fois plus, mais pour environ quatre fois plus d'habitants : c'est le quotient PAR HABITANT qui compte.\n⭐ $0{,}4 \\times 10^5$ : on décale la virgule de $5$ rangs vers la droite, $40\\,000$.",
+            "a) $2\\,800$ milliards $= 2{,}8 \\times 10^3 \\times 10^9 = 2{,}8 \\times 10^{12}$. $70$ millions $= 7 \\times 10^7$.\n$18\\,000$ milliards $= 1{,}8 \\times 10^4 \\times 10^9 = 1{,}8 \\times 10^{13}$. $300$ millions $= 3 \\times 10^8$.\nb) $A$ : $\\dfrac{2{,}8 \\times 10^{12}}{7 \\times 10^7} = 0{,}4 \\times 10^5 = 40\\,000$ € par habitant.\n$B$ : $\\dfrac{1{,}8 \\times 10^{13}}{3 \\times 10^8} = 0{,}6 \\times 10^5 = 60\\,000$ € par habitant.\nc) $\\dfrac{60\\,000}{40\\,000} = \\dfrac{3}{2}$.\nd) $\\dfrac{3}{2} = 1{,}5$.\ne) $1{,}5 = 150$ % : $B$ produit par habitant $150$ % de ce que produit $A$, soit $50$ % de plus.\n⚠️ Le piège : comparer directement $2\\,800$ et $18\\,000$ milliards. $B$ produit environ six fois plus, mais pour environ quatre fois plus d'habitants : c'est le quotient PAR HABITANT qui compte.\n⭐ $0{,}4 \\times 10^5$ : on décale la virgule de $5$ rangs vers la droite, $40\\,000$.",
           schema: diagramme("barres", [
             { label: "A (milliers €)", value: 40 },
             { label: "B (milliers €)", value: 60 },
@@ -344,38 +344,38 @@ export const exercicesAutoFractionsPuissancesPremiere: FicheExercicesData = {
             { question: "a) B habitants", attendu: "3×10^8", exact: true },
             { question: "b) A", attendu: "40000 €" },
             { question: "b) B", attendu: "60000 €" },
-            { question: "c) fraction", attendu: "3/2" },
-            { question: "c) décimal", attendu: "1,5" },
-            { question: "c) % de plus", attendu: "50 %" },
+            { question: "c)", attendu: "3/2" },
+            { question: "d)", attendu: "1,5" },
+            { question: "e)", attendu: "50 %" },
           ],
           micros: ["auto_num_puissances", "auto_num_ecritures"],
         },
         {
           titre: "La TVA et les soldes",
           enonce:
-            "Un article coûte $50$ € hors taxes (HT). Le prix toutes taxes comprises (TTC) s'obtient en ajoutant une TVA de $20$ %.\na) Écrire $20$ % sous forme de fraction irréductible. Par quelle fraction multiplie-t-on le prix HT pour obtenir le prix TTC ?\nb) Calculer le prix TTC.\nc) Pendant les soldes, le magasin retire $\\dfrac{1}{6}$ du prix TTC. Calculer le prix soldé. Que remarque-t-on ?\nd) Écrire $\\dfrac{1}{6}$ en pourcentage, arrondi à l'unité. Pourquoi une remise de $20$ % ne ramène-t-elle pas au prix HT ?",
+            "Un article coûte $50$ € hors taxes (HT). Le prix toutes taxes comprises (TTC) s'obtient en ajoutant une TVA de $20$ %.\na) Écrire $20$ % sous forme de fraction irréductible.\nb) Par quelle fraction multiplie-t-on le prix HT pour obtenir le prix TTC ?\nc) Calculer le prix TTC.\nd) Pendant les soldes, le magasin retire $\\dfrac{1}{6}$ du prix TTC. Calculer le prix soldé.\ne) Que remarque-t-on sur ce prix soldé ?\nf) Écrire $\\dfrac{1}{6}$ en pourcentage, arrondi à l'unité.\ng) Pourquoi une remise de $20$ % ne ramène-t-elle pas au prix HT ?",
           correction:
-            "a) $20$ % $= \\dfrac{20}{100} = \\dfrac{1}{5}$. Ajouter un cinquième, c'est multiplier par $1 + \\dfrac{1}{5} = \\dfrac{6}{5}$.\nb) $50 \\times \\dfrac{6}{5} = \\dfrac{300}{5} = 60$ € TTC.\nc) Retirer $\\dfrac{1}{6}$, c'est multiplier par $1 - \\dfrac{1}{6} = \\dfrac{5}{6}$. $60 \\times \\dfrac{5}{6} = 50$ €.\nOn retombe sur le prix HT, car $\\dfrac{6}{5} \\times \\dfrac{5}{6} = 1$.\nd) $\\dfrac{1}{6} \\approx 0{,}167$, soit environ $17$ %.\nUne remise de $20$ % donnerait $60 \\times \\dfrac{4}{5} = 48$ €, moins que le prix HT : ces $20$ % portent sur $60$ €, pas sur $50$ €.\n⚠️ Le piège : croire qu'une baisse de $20$ % annule une hausse de $20$ %. Pour revenir en arrière, on multiplie par l'INVERSE, $\\dfrac{5}{6}$.\n⭐ En pourcentage, la chose se cache ; en fraction, elle saute aux yeux : $\\dfrac{6}{5}$ et $\\dfrac{5}{6}$ sont inverses.",
+            "a) $20$ % $= \\dfrac{20}{100} = \\dfrac{1}{5}$.\nb) Ajouter un cinquième, c'est multiplier par $1 + \\dfrac{1}{5} = \\dfrac{6}{5}$.\nc) $50 \\times \\dfrac{6}{5} = \\dfrac{300}{5} = 60$ € TTC.\nd) Retirer $\\dfrac{1}{6}$, c'est multiplier par $1 - \\dfrac{1}{6} = \\dfrac{5}{6}$. $60 \\times \\dfrac{5}{6} = 50$ €.\ne) On retombe sur le prix HT, car $\\dfrac{6}{5} \\times \\dfrac{5}{6} = 1$.\nf) $\\dfrac{1}{6} \\approx 0{,}167$, soit environ $17$ %.\ng) Une remise de $20$ % donnerait $60 \\times \\dfrac{4}{5} = 48$ €, moins que le prix HT : ces $20$ % portent sur $60$ €, pas sur $50$ €.\n⚠️ Le piège : croire qu'une baisse de $20$ % annule une hausse de $20$ %. Pour revenir en arrière, on multiplie par l'INVERSE, $\\dfrac{5}{6}$.\n⭐ En pourcentage, la chose se cache ; en fraction, elle saute aux yeux : $\\dfrac{6}{5}$ et $\\dfrac{5}{6}$ sont inverses.",
           schema: diagramme("barres", [
             { label: "HT", value: 50 },
             { label: "TTC", value: 60 },
             { label: "Soldé", value: 50 },
           ]),
           reponses: [
-            { question: "a) 20 %", attendu: "1/5", exact: true },
-            { question: "a) TTC", attendu: "6/5" },
-            { question: "b)", attendu: "60 €" },
-            { question: "c)", attendu: "50 €" },
-            { question: "d)", attendu: "17 %" },
+            { question: "a)", attendu: "1/5", exact: true },
+            { question: "b)", attendu: "6/5" },
+            { question: "c)", attendu: "60 €" },
+            { question: "d)", attendu: "50 €" },
+            { question: "f)", attendu: "17 %" },
           ],
           micros: ["auto_num_fractions_operations", "auto_num_ecritures"],
         },
         {
           titre: "Une ville qui double",
           enonce:
-            "Selon un modèle, une ville industrielle compte $5\\,000$ habitants en $1850$, et sa population double tous les $30$ ans jusqu'en $1970$.\na) Combien de fois la population double-t-elle entre $1850$ et $1970$ ? Par quelle puissance de $2$ est-elle multipliée ?\nb) Calculer la population en $1970$, et l'écrire sous la forme $a \\times 10^n$.\nc) Si ce rythme avait continué jusqu'en $2090$, la ville aurait-elle dépassé un million d'habitants ?",
+            "Selon un modèle, une ville industrielle compte $5\\,000$ habitants en $1850$, et sa population double tous les $30$ ans jusqu'en $1970$.\na) Combien de fois la population double-t-elle entre $1850$ et $1970$ ?\nb) Par quelle puissance de $2$ la population est-elle multipliée entre $1850$ et $1970$ ?\nc) Calculer la population en $1970$, et l'écrire sous la forme $a \\times 10^n$.\nd) Si ce rythme avait continué jusqu'en $2090$, la ville aurait-elle dépassé un million d'habitants ?",
           correction:
-            "a) De $1850$ à $1970$ : $120$ ans, soit $\\dfrac{120}{30} = 4$ doublements. La population est multipliée par $2^4 = 16$.\nb) $5\\,000 \\times 16 = 80\\,000$ habitants, soit $8 \\times 10^4$.\nc) De $1850$ à $2090$ : $240$ ans, soit $8$ doublements, donc $\\times 2^8 = 256$.\n$5\\,000 \\times 256 = 1\\,280\\,000$ : oui, plus d'un million.\n✔️ Autre chemin : $2^8 = 2^4 \\times 2^4$, donc $80\\,000 \\times 16 = 1\\,280\\,000$.\n⚠️ Le piège : $4$ doublements, ce n'est pas $\\times 4$, ni $\\times 8$. C'est $\\times 2 \\times 2 \\times 2 \\times 2 = \\times 16$.\n⭐ Le diagramme, en milliers d'habitants : chaque barre est le double de la précédente. Aucune ville ne double indéfiniment : un modèle a ses limites.",
+            "a) De $1850$ à $1970$ : $120$ ans, soit $\\dfrac{120}{30} = 4$ doublements.\nb) La population est multipliée par $2^4 = 16$.\nc) $5\\,000 \\times 16 = 80\\,000$ habitants, soit $8 \\times 10^4$.\nd) De $1850$ à $2090$ : $240$ ans, soit $8$ doublements, donc $\\times 2^8 = 256$.\n$5\\,000 \\times 256 = 1\\,280\\,000$ : oui, plus d'un million.\n✔️ Autre chemin : $2^8 = 2^4 \\times 2^4$, donc $80\\,000 \\times 16 = 1\\,280\\,000$.\n⚠️ Le piège : $4$ doublements, ce n'est pas $\\times 4$, ni $\\times 8$. C'est $\\times 2 \\times 2 \\times 2 \\times 2 = \\times 16$.\n⭐ Le diagramme, en milliers d'habitants : chaque barre est le double de la précédente. Aucune ville ne double indéfiniment : un modèle a ses limites.",
           schema: diagramme("barres", [
             { label: "1850", value: 5 },
             { label: "1880", value: 10 },
@@ -384,11 +384,11 @@ export const exercicesAutoFractionsPuissancesPremiere: FicheExercicesData = {
             { label: "1970", value: 80 },
           ]),
           reponses: [
-            { question: "a) doublements", attendu: "4" },
-            { question: "a) facteur", attendu: ["16", "2^4"] },
-            { question: "b)", attendu: "80000" },
-            { question: "b) a × 10^n", attendu: "8×10^4", exact: true },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "4" },
+            { question: "b)", attendu: ["16", "2^4"] },
+            { question: "c)", attendu: "80000" },
+            { question: "c) a × 10^n", attendu: "8×10^4", exact: true },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           micros: ["auto_num_puissances"],
         },

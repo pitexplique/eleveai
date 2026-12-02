@@ -281,13 +281,13 @@ export const exercicesAlgebreProbleme6e: FicheExercicesData = {
           micros: ["algebre_barres"],
         },
         {
-          enonce: "Un livre et un cahier coûtent $11$ € ensemble. Le livre coûte $7$ € de plus que le cahier.\na) Dessine le schéma en barres.\nb) Combien coûte le cahier ? Et le livre ?",
+          enonce: "Un livre et un cahier coûtent $11$ € ensemble. Le livre coûte $7$ € de plus que le cahier.\na) Dessine le schéma en barres.\nb) Combien coûte le cahier ?\nc) Combien coûte le livre ?",
           reponses: [
-            { question: "cahier", attendu: "2" },
-            { question: "livre", attendu: "9" },
+            { question: "b)", attendu: "2" },
+            { question: "c)", attendu: "9" },
           ],
           correction:
-            "a) Une barre pour le cahier. Pour le livre : la même barre, plus $7$ €.\nb) Je retire les $7$ € en plus : $11 - 7 = 4$.\nIl reste deux barres égales : $4 \\div 2 = 2$.\nLe cahier coûte $2$ €. Le livre coûte $2 + 7 = 9$ €.\n⭐ Je vérifie : $2 + 9 = 11$.\n⛔ Le piège : répondre $4$ €. Ces $4$ € sont pour DEUX barres.\nRéponse : le cahier coûte $2$ €, le livre $9$ €.",
+            "a) Une barre pour le cahier. Pour le livre : la même barre, plus $7$ €.\nb) Je retire les $7$ € en plus : $11 - 7 = 4$.\nIl reste deux barres égales : $4 \\div 2 = 2$.\nLe cahier coûte $2$ €.\nc) Le livre coûte $2 + 7 = 9$ €.\n⭐ Je vérifie : $2 + 9 = 11$.\n⛔ Le piège : répondre $4$ €. Ces $4$ € sont pour DEUX barres.\nRéponse : b) le cahier coûte $2$ € ; c) le livre coûte $9$ €.",
           schema: barres(
             [
               { nom: "cahier", morceaux: [{ n: 2, label: "2 €" }] },
@@ -330,15 +330,16 @@ export const exercicesAlgebreProbleme6e: FicheExercicesData = {
           micros: ["algebre_inconnues"],
         },
         {
-          enonce: "Voici un motif de carrés faits avec des allumettes.\na) Compte les allumettes des étapes $1$, $2$ et $3$.\nb) Combien d'allumettes ajoute-t-on à chaque étape ?\nc) Combien d'allumettes à l'étape $4$ ? À l'étape $5$ ?",
+          enonce: "Voici un motif de carrés faits avec des allumettes.\na) Compte les allumettes des étapes $1$, $2$ et $3$.\nb) Combien d'allumettes ajoute-t-on à chaque étape ?\nc) Combien d'allumettes faut-il à l'étape $4$ ?\nd) Combien d'allumettes faut-il à l'étape $5$ ?",
           reponses: [
             { question: "a)", attendu: "4 ; 7 ; 10" },
             { question: "b)", attendu: "3" },
-            { question: "c)", attendu: "13 ; 16" },
+            { question: "c)", attendu: "13" },
+            { question: "d)", attendu: "16" },
           ],
           figure: motif("carres", [1, 2, 3]),
           correction:
-            "a) Étape $1$ : $4$ allumettes. Étape $2$ : $7$. Étape $3$ : $10$.\nb) De $4$ à $7$, puis de $7$ à $10$, j'ajoute $3$ allumettes.\nUn carré collé au dernier demande $3$ allumettes, pas $4$.\nc) Étape $4$ : $10 + 3 = 13$. Étape $5$ : $13 + 3 = 16$.\n⛔ Le piège : compter $4$ allumettes par carré. Deux carrés voisins PARTAGENT une allumette.\nRéponse : $4$, $7$, $10$ ; $3$ de plus à chaque étape ; $13$ et $16$.",
+            "a) Étape $1$ : $4$ allumettes. Étape $2$ : $7$. Étape $3$ : $10$.\nb) De $4$ à $7$, puis de $7$ à $10$, j'ajoute $3$ allumettes.\nUn carré collé au dernier demande $3$ allumettes, pas $4$.\nc) Étape $4$ : $10 + 3 = 13$.\nd) Étape $5$ : $13 + 3 = 16$.\n⛔ Le piège : compter $4$ allumettes par carré. Deux carrés voisins PARTAGENT une allumette.\nRéponse : a) $4$, $7$, $10$ ; b) $3$ de plus à chaque étape ; c) $13$ ; d) $16$.",
           schema: ecranSeulement(
             table(["Étape", "Allumettes"], [
               ["1", "4"],
@@ -600,16 +601,16 @@ export const exercicesAlgebreProbleme6e: FicheExercicesData = {
         },
         {
           titre: "Les randonneurs",
-          enonce: "Ana, Ben et Chloé portent $30$ kg de matériel à eux trois. Ana porte $2$ kg de plus que Ben. Chloé porte le double de Ben.\na) Dessine le schéma en barres.\nb) Combien porte chacun ?\nc) Ils veulent porter tous la même masse. Combien Chloé doit-elle donner à Ben ? Et à Ana ?",
+          enonce: "Ana, Ben et Chloé portent $30$ kg de matériel à eux trois. Ana porte $2$ kg de plus que Ben. Chloé porte le double de Ben.\na) Dessine le schéma en barres.\nb) Combien porte chacun ?\nc) Ils veulent porter tous la même masse. Combien Chloé doit-elle donner à Ben ?\nd) Combien Chloé doit-elle donner à Ana ?",
           reponses: [
             { question: "b) Ben", attendu: "7" },
             { question: "b) Ana", attendu: "9" },
             { question: "b) Chloé", attendu: "14" },
-            { question: "c) Ben", attendu: "3" },
-            { question: "c) Ana", attendu: "1" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "1" },
           ],
           correction:
-            "a) Ben : $1$ barre. Ana : la barre de Ben, plus $2$ kg. Chloé : $2$ barres.\nb) Je retire les $2$ kg d'Ana : $30 - 2 = 28$.\nIl reste $1 + 1 + 2 = 4$ barres égales : $28 \\div 4 = 7$.\nBen porte $7$ kg. Ana porte $7 + 2 = 9$ kg. Chloé porte $2 \\times 7 = 14$ kg.\n⭐ Je vérifie : $7 + 9 + 14 = 30$.\nc) La même masse pour tous : $30 \\div 3 = 10$ kg.\nBen doit recevoir $10 - 7 = 3$ kg. Ana doit recevoir $10 - 9 = 1$ kg.\nChloé donne $3 + 1 = 4$ kg, et garde $14 - 4 = 10$ kg.\n⛔ Le piège : compter $3$ barres. Chloé en a DEUX à elle seule.\nRéponse : Ben $7$ kg, Ana $9$ kg, Chloé $14$ kg.\nChloé donne $3$ kg à Ben et $1$ kg à Ana.",
+            "a) Ben : $1$ barre. Ana : la barre de Ben, plus $2$ kg. Chloé : $2$ barres.\nb) Je retire les $2$ kg d'Ana : $30 - 2 = 28$.\nIl reste $1 + 1 + 2 = 4$ barres égales : $28 \\div 4 = 7$.\nBen porte $7$ kg. Ana porte $7 + 2 = 9$ kg. Chloé porte $2 \\times 7 = 14$ kg.\n⭐ Je vérifie : $7 + 9 + 14 = 30$.\nc) La même masse pour tous : $30 \\div 3 = 10$ kg.\nBen doit recevoir $10 - 7 = 3$ kg.\nd) Ana doit recevoir $10 - 9 = 1$ kg.\nChloé donne $3 + 1 = 4$ kg, et garde $14 - 4 = 10$ kg.\n⛔ Le piège : compter $3$ barres. Chloé en a DEUX à elle seule.\nRéponse : b) Ben $7$ kg, Ana $9$ kg, Chloé $14$ kg ; c) Chloé donne $3$ kg à Ben ; d) Chloé donne $1$ kg à Ana.",
           schema: barres(
             [
               { nom: "Ben", morceaux: [{ n: 7, label: "7" }] },
@@ -622,15 +623,15 @@ export const exercicesAlgebreProbleme6e: FicheExercicesData = {
         },
         {
           titre: "Les places de cinéma",
-          enonce: "Au cinéma, $2$ places adulte et $3$ places enfant coûtent $44$ €. Une place adulte coûte $2$ € de plus qu'une place enfant.\na) Combien coûte une place enfant ? Une place adulte ?\nb) Combien coûtent $3$ places adulte et $2$ places enfant ?\nc) Une famille a $60$ €. Peut-elle payer $2$ places adulte et $4$ places enfant ?",
+          enonce: "Au cinéma, $2$ places adulte et $3$ places enfant coûtent $44$ €. Une place adulte coûte $2$ € de plus qu'une place enfant.\na) Combien coûte une place enfant ?\nb) Combien coûte une place adulte ?\nc) Combien coûtent $3$ places adulte et $2$ places enfant ?\nd) Une famille a $60$ €. Peut-elle payer $2$ places adulte et $4$ places enfant ?",
           reponses: [
-            { question: "enfant", attendu: "8" },
-            { question: "adulte", attendu: "10" },
-            { question: "b)", attendu: "46" },
-            { question: "c)", attendu: ["oui"] },
+            { question: "a)", attendu: "8" },
+            { question: "b)", attendu: "10" },
+            { question: "c)", attendu: "46" },
+            { question: "d)", attendu: ["oui"] },
           ],
           correction:
-            "a) Une place adulte, c'est une place enfant plus $2$ €.\nJ'échange : $2$ places adulte, c'est $2$ places enfant plus $4$ €.\nLes $44$ € paient donc $5$ places enfant, plus $4$ €.\n$44 - 4 = 40$, et $40 \\div 5 = 8$.\nUne place enfant coûte $8$ €. Une place adulte coûte $8 + 2 = 10$ €.\n⭐ Je vérifie : $2 \\times 10 + 3 \\times 8 = 44$.\nb) $3 \\times 10 + 2 \\times 8 = 30 + 16 = 46$ €.\nc) $2 \\times 10 + 4 \\times 8 = 20 + 32 = 52$ €. C'est moins que $60$ € : oui.\nIl lui reste $60 - 52 = 8$ €.\n⛔ Le piège : partager $44$ en $5$ places. Les places adulte coûtent plus cher.\nRéponse : $8$ € et $10$ € ; $46$ € ; oui, et il reste $8$ €.",
+            "a) Une place adulte, c'est une place enfant plus $2$ €.\nJ'échange : $2$ places adulte, c'est $2$ places enfant plus $4$ €.\nLes $44$ € paient donc $5$ places enfant, plus $4$ €.\n$44 - 4 = 40$, et $40 \\div 5 = 8$.\nUne place enfant coûte $8$ €.\nb) Une place adulte coûte $8 + 2 = 10$ €.\n⭐ Je vérifie : $2 \\times 10 + 3 \\times 8 = 44$.\nc) $3 \\times 10 + 2 \\times 8 = 30 + 16 = 46$ €.\nd) $2 \\times 10 + 4 \\times 8 = 20 + 32 = 52$ €. C'est moins que $60$ € : oui.\nIl lui reste $60 - 52 = 8$ €.\n⛔ Le piège : partager $44$ en $5$ places. Les places adulte coûtent plus cher.\nRéponse : a) $8$ € ; b) $10$ € ; c) $46$ € ; d) oui, et il reste $8$ €.",
           schema: barres(
             [
               { nom: "adultes", morceaux: [{ n: 8, label: "8" }, { n: 2, label: "2", sorte: "autre" }, { n: 8, label: "8" }, { n: 2, label: "2", sorte: "autre" }] },

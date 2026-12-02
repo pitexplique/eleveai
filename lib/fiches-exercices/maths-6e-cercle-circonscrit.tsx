@@ -361,11 +361,11 @@ export const exercicesCercleCirconscrit6e: FicheExercicesData = {
           micros: ["circonscrit_concourantes", "circonscrit_defi"],
         },
         {
-          enonce: "Lou pique son compas en O, le point commun des médiatrices. Elle règle l'écartement sur OA.\nTom pique en P, un autre point de la médiatrice de $[AB]$. Il règle l'écartement sur PA.\na) Le cercle de Lou passe-t-il par B et par C ?\nb) Le cercle de Tom passe-t-il par B ? Et par C ?",
+          enonce: "Lou pique son compas en O, le point commun des médiatrices. Elle règle l'écartement sur OA.\nTom pique en P, un autre point de la médiatrice de $[AB]$. Il règle l'écartement sur PA.\na) Le cercle de Lou passe-t-il par B et par C ?\nb) Le cercle de Tom passe-t-il par B ?\nc) Le cercle de Tom passe-t-il par C ?",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
-            { question: "b) B", attendu: ["oui", "vrai"] },
-            { question: "b) C", attendu: ["non", "faux"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           figure: geo({
             points: [
@@ -383,7 +383,7 @@ export const exercicesCercleCirconscrit6e: FicheExercicesData = {
             ],
           }),
           correction:
-            "a) O est sur les trois médiatrices. Donc $OA = OB = OC$.\nLe cercle de Lou passe par A, B et C.\nb) P est sur la médiatrice de $[AB]$. Donc $PA = PB$ : le cercle de Tom passe par B.\nMais P n'est pas sur la médiatrice de $[BC]$. $PC$ n'est pas égal à $PB$.\nLe cercle orange de Tom rate C : le dessin le montre.\n⛔ Le piège : piquer sur une seule médiatrice. Il faut le point commun de deux médiatrices.\nRéponse : a) oui, par les deux ; b) par B, mais pas par C.",
+            "a) O est sur les trois médiatrices. Donc $OA = OB = OC$.\nLe cercle de Lou passe par A, B et C.\nb) P est sur la médiatrice de $[AB]$. Donc $PA = PB$ : le cercle de Tom passe par B.\nc) P n'est pas sur la médiatrice de $[BC]$. $PC$ n'est pas égal à $PB$.\nLe cercle orange de Tom rate C : le dessin le montre.\n⛔ Le piège : piquer sur une seule médiatrice. Il faut le point commun de deux médiatrices.\nRéponse : a) oui, par les deux ; b) oui, par B ; c) non, pas par C.",
           micros: ["circonscrit_construire", "circonscrit_concourantes"],
         },
         {
@@ -510,11 +510,11 @@ export const exercicesCercleCirconscrit6e: FicheExercicesData = {
           micros: ["circonscrit_concourantes", "circonscrit_defi"],
         },
         {
-          enonce: "P, Q et R sont sur la médiatrice de $[AB]$.\na) Le cercle de centre P qui passe par A passe-t-il aussi par B ?\nb) Combien de cercles passent par A et par B ? Où sont leurs centres ?\nc) On ajoute un point C hors de la droite $(AB)$. Combien de cercles passent par A, B et C ?",
+          enonce: "P, Q et R sont sur la médiatrice de $[AB]$.\na) Le cercle de centre P qui passe par A passe-t-il aussi par B ?\nb) Combien de cercles passent par A et par B ?\nc) Où sont les centres de ces cercles ?\nd) On ajoute un point C hors de la droite $(AB)$. Combien de cercles passent par A, B et C ?",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
             { question: "b)", attendu: ["une infinité", "infinité"] },
-            { question: "c)", attendu: ["un seul", "un", "1"] },
+            { question: "d)", attendu: ["un seul", "un", "1"] },
           ],
           figure: geo({
             points: [
@@ -532,7 +532,7 @@ export const exercicesCercleCirconscrit6e: FicheExercicesData = {
             ],
           }),
           correction:
-            "a) Oui. P est sur la médiatrice de $[AB]$, donc $PA = PB$.\nb) Chaque point de la médiatrice donne un cercle. Il y en a une infinité.\nTous leurs centres sont sur la médiatrice de $[AB]$.\nc) Le centre doit aussi être sur la médiatrice de $[BC]$.\nLes deux médiatrices se coupent en un seul point.\nIl y a donc un seul cercle : le cercle circonscrit à ABC.\n⛔ Le piège : croire qu'un seul cercle passe par deux points.\nRéponse : a) oui ; b) une infinité, centres sur la médiatrice ; c) un seul.",
+            "a) Oui. P est sur la médiatrice de $[AB]$, donc $PA = PB$.\nb) Chaque point de la médiatrice donne un cercle. Il y en a une infinité.\nc) Tous leurs centres sont sur la médiatrice de $[AB]$.\nd) Le centre doit aussi être sur la médiatrice de $[BC]$.\nLes deux médiatrices se coupent en un seul point.\nIl y a donc un seul cercle : le cercle circonscrit à ABC.\n⛔ Le piège : croire qu'un seul cercle passe par deux points.\nRéponse : a) oui ; b) une infinité ; c) sur la médiatrice de $[AB]$ ; d) un seul.",
           micros: ["circonscrit_construire", "circonscrit_defi"],
         },
         {

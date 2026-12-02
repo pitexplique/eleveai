@@ -258,14 +258,14 @@ export const exercicesIdentitesSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "Le carré agrandi",
-          enonce: "On agrandit un carré de côté $x$ cm en ajoutant $3$ cm à son côté.\na) Exprimer l'augmentation de l'aire en fonction de $x$, sous forme réduite.\nb) Un élève dit : « l'aire augmente de $3^2 = 9$ cm² ». Calculer l'augmentation pour $x = 10$, et conclure.\nc) Pour quelle valeur de $x$ l'aire augmente-t-elle de $51$ cm² ?",
+          enonce: "On agrandit un carré de côté $x$ cm en ajoutant $3$ cm à son côté.\na) Exprimer l'augmentation de l'aire en fonction de $x$, sous forme réduite.\nb) Un élève dit : « l'aire augmente de $3^2 = 9$ cm² ». Calculer l'augmentation pour $x = 10$.\nc) L'élève a-t-il raison ?\nd) Pour quelle valeur de $x$ l'aire augmente-t-elle de $51$ cm² ?",
           reponses: [
             { question: "a)", attendu: "6x + 9", exact: true },
             { question: "b)", attendu: "69 cm²" },
-            { question: "c)", attendu: "7" },
+            { question: "d)", attendu: "7" },
           ],
           correction:
-            "a) La nouvelle aire vaut $(x + 3)^2 = x^2 + 6x + 9$. L'augmentation : $x^2 + 6x + 9 - x^2 = 6x + 9$.\nb) Pour $x = 10$ : $6 \\times 10 + 9 = 69$ cm², et non $9$. L'élève a oublié les deux bandes de $3$ cm sur $x$ cm, qui font $6x$. Il n'a compté que le petit carré du coin.\nc) $6x + 9 = 51$, donc $6x = 42$ et $x = 7$. L'aire d'un carré de $7$ cm de côté augmente de $51$ cm².\n⭐ La figure montre l'identité : $(x + 3)^2$, c'est le carré $x^2$, deux bandes de $3x$ et le petit carré de $9$.",
+            "a) La nouvelle aire vaut $(x + 3)^2 = x^2 + 6x + 9$. L'augmentation : $x^2 + 6x + 9 - x^2 = 6x + 9$.\nb) Pour $x = 10$ : $6 \\times 10 + 9 = 69$ cm².\nc) L'élève a tort : on trouve $69$ cm², et non $9$. Il a oublié les deux bandes de $3$ cm sur $x$ cm, qui font $6x$. Il n'a compté que le petit carré du coin.\nd) $6x + 9 = 51$, donc $6x = 42$ et $x = 7$. L'aire d'un carré de $7$ cm de côté augmente de $51$ cm².\n⭐ La figure montre l'identité : $(x + 3)^2$, c'est le carré $x^2$, deux bandes de $3x$ et le petit carré de $9$.",
           schema: tableau("Le carré agrandi, découpé", ["aire", "pour x = 10"], [
             { label: "Carré de départ", values: ["x²", "100"] },
             { label: "Deux bandes", values: ["2 × 3x = 6x", "60"] },
@@ -275,14 +275,14 @@ export const exercicesIdentitesSeconde: FicheExercicesData = {
         },
         {
           titre: "Deux impairs qui se suivent",
-          enonce: "On prend deux nombres impairs qui se suivent, comme $3$ et $5$, ou $11$ et $13$.\na) Calculer $5^2 - 3^2$, puis $13^2 - 11^2$. Que remarque-t-on ?\nb) Un nombre impair s'écrit $2n + 1$, avec $n$ entier ; l'impair suivant est $2n + 3$. Factoriser $(2n + 3)^2 - (2n + 1)^2$.\nc) En déduire que la différence est toujours un multiple de $8$.",
+          enonce: "On prend deux nombres impairs qui se suivent, comme $3$ et $5$, ou $11$ et $13$.\na) Calculer $5^2 - 3^2$.\nb) Calculer $13^2 - 11^2$.\nc) Que remarque-t-on ?\nd) Un nombre impair s'écrit $2n + 1$, avec $n$ entier ; l'impair suivant est $2n + 3$. Factoriser $(2n + 3)^2 - (2n + 1)^2$.\ne) En déduire que la différence est toujours un multiple de $8$.",
           reponses: [
-            { question: "a) 5² - 3²", attendu: "16" },
-            { question: "a) 13² - 11²", attendu: "48" },
-            { question: "b)", attendu: ["2(4n + 4)", "8(n + 1)"], exact: true },
+            { question: "a)", attendu: "16" },
+            { question: "b)", attendu: "48" },
+            { question: "d)", attendu: ["2(4n + 4)", "8(n + 1)"], exact: true },
           ],
           correction:
-            "a) $5^2 - 3^2 = 25 - 9 = 16$ et $13^2 - 11^2 = 169 - 121 = 48$. Les deux sont des multiples de $8$ : $16 = 8 \\times 2$ et $48 = 8 \\times 6$.\nb) C'est $A^2 - B^2$ : $[(2n + 3) - (2n + 1)][(2n + 3) + (2n + 1)] = 2(4n + 4)$.\nc) $2(4n + 4) = 8n + 8 = 8(n + 1)$. Comme $n + 1$ est un entier, la différence est toujours un multiple de $8$.\n⛔ Le piège : s'arrêter au a). Deux exemples ne font pas une preuve ; le calcul avec $n$ vaut pour tous les impairs.",
+            "a) $5^2 - 3^2 = 25 - 9 = 16$.\nb) $13^2 - 11^2 = 169 - 121 = 48$.\nc) Les deux sont des multiples de $8$ : $16 = 8 \\times 2$ et $48 = 8 \\times 6$.\nd) C'est $A^2 - B^2$ : $[(2n + 3) - (2n + 1)][(2n + 3) + (2n + 1)] = 2(4n + 4)$.\ne) $2(4n + 4) = 8n + 8 = 8(n + 1)$. Comme $n + 1$ est un entier, la différence est toujours un multiple de $8$.\n⛔ Le piège : s'arrêter au c). Deux exemples ne font pas une preuve ; le calcul avec $n$ vaut pour tous les impairs.",
           micros: ["ir_difference_carres", "ir_application"],
         },
         {

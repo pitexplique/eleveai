@@ -111,14 +111,14 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "La fonction partie entière $E$ associe à tout réel $x$ le plus grand entier inférieur ou égal à $x$ : $E(2{,}7) = 2$ et $E(-0{,}5) = -1$. Sa courbe est tracée sur $[-1 ; 4[$.\na) Quand $x$ tend vers $2$, quelle est la limite de $E(x)$ par valeurs inférieures ? Par valeurs supérieures ?\nb) $E$ est-elle continue en $2$ ? Sur $[0 ; 1[$ ? Sur $[0 ; 3]$ ?\nc) On a $E(0) = 0$ et $E(3) = 3$. L'équation $E(x) = 1{,}5$ a-t-elle une solution dans $[0 ; 3]$ ?",
+            "La fonction partie entière $E$ associe à tout réel $x$ le plus grand entier inférieur ou égal à $x$ : $E(2{,}7) = 2$ et $E(-0{,}5) = -1$. Sa courbe est tracée sur $[-1 ; 4[$.\na) Quand $x$ tend vers $2$ par valeurs inférieures, quelle est la limite de $E(x)$ ?\nb) Quand $x$ tend vers $2$ par valeurs supérieures, quelle est la limite de $E(x)$ ?\nc) $E$ est-elle continue en $2$ ?\nd) $E$ est-elle continue sur $[0 ; 1[$ ?\ne) $E$ est-elle continue sur $[0 ; 3]$ ?\nf) On a $E(0) = 0$ et $E(3) = 3$. L'équation $E(x) = 1{,}5$ a-t-elle une solution dans $[0 ; 3]$ ?",
           reponses: [
-            { question: "a) à gauche", attendu: "1" },
-            { question: "a) à droite", attendu: "2" },
-            { question: "b) en 2", attendu: ["non", "faux"] },
-            { question: "b) sur [0 ; 1[", attendu: ["oui", "vrai"] },
-            { question: "b) sur [0 ; 3]", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "1" },
+            { question: "b)", attendu: "2" },
             { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           figure: repere(
             [-2, 5, -2, 5],
@@ -127,7 +127,7 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
             1.5,
           ),
           correction:
-            "a) Juste avant $2$, pour $x \\in [1 ; 2[$, on a $E(x) = 1$ : la limite à gauche vaut $1$.\nJuste après $2$, pour $x \\in [2 ; 3[$, on a $E(x) = 2$ : la limite à droite vaut $2$.\nb) Les deux limites sont différentes : la courbe fait un saut en $2$. $E$ n'est pas continue en $2$.\nSur $[0 ; 1[$, $E(x) = 0$ : $E$ est constante, donc continue.\nSur $[0 ; 3]$, il y a des sauts en $1$, $2$ et $3$ : $E$ n'est pas continue sur cet intervalle.\nc) $E$ ne prend que des valeurs entières : $1{,}5$ n'est jamais atteint. L'équation n'a pas de solution.\n⚠️ Ce n'est pas une contradiction avec le TVI : sa première hypothèse, la continuité, manque. Sans elle, le théorème ne dit rien.\n⭐ Sur le dessin : la droite $y = 1{,}5$ passe entre deux marches sans toucher la courbe. Chaque point rouge est la valeur de $E$ en un entier, au bord gauche de sa marche.",
+            "a) Juste avant $2$, pour $x \\in [1 ; 2[$, on a $E(x) = 1$ : la limite à gauche vaut $1$.\nb) Juste après $2$, pour $x \\in [2 ; 3[$, on a $E(x) = 2$ : la limite à droite vaut $2$.\nc) Les deux limites sont différentes : la courbe fait un saut en $2$. $E$ n'est pas continue en $2$.\nd) Sur $[0 ; 1[$, $E(x) = 0$ : $E$ est constante, donc continue.\ne) Sur $[0 ; 3]$, il y a des sauts en $1$, $2$ et $3$ : $E$ n'est pas continue sur cet intervalle.\nf) $E$ ne prend que des valeurs entières : $1{,}5$ n'est jamais atteint. L'équation n'a pas de solution.\n⚠️ Ce n'est pas une contradiction avec le TVI : sa première hypothèse, la continuité, manque. Sans elle, le théorème ne dit rien.\n⭐ Sur le dessin : la droite $y = 1{,}5$ passe entre deux marches sans toucher la courbe. Chaque point rouge est la valeur de $E$ en un entier, au bord gauche de sa marche.",
           micros: ["continuite_reconnaitre", "tvi_appliquer"],
         },
         {
@@ -246,14 +246,14 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Soit $f(x) = \\mathrm{e}^{x} + x$, définie sur $\\mathbb{R}$.\na) Étudier les variations de $f$, puis ses limites en $-\\infty$ et en $+\\infty$.\nb) Montrer que l'équation $\\mathrm{e}^{x} = -x$ admet une unique solution $\\alpha$ dans $\\mathbb{R}$.\nc) Encadrer $\\alpha$ entre deux nombres qui diffèrent de $0{,}01$.",
+            "Soit $f(x) = \\mathrm{e}^{x} + x$, définie sur $\\mathbb{R}$.\na) Étudier les variations de $f$.\nb) Déterminer les limites de $f$ en $-\\infty$ et en $+\\infty$.\nc) Montrer que l'équation $\\mathrm{e}^{x} = -x$ admet une unique solution $\\alpha$ dans $\\mathbb{R}$.\nd) Encadrer $\\alpha$ entre deux nombres qui diffèrent de $0{,}01$.",
           reponses: [
-            { question: "a) limite en -∞", attendu: "-∞" },
-            { question: "a) limite en +∞", attendu: ["+∞", "∞"] },
-            { question: "c)", attendu: ["-0.57 < α < -0.56", "-0.57 < x < -0.56", "-0.57 ; -0.56"], ordre: true },
+            { question: "b) limite en -∞", attendu: "-∞" },
+            { question: "b) limite en +∞", attendu: ["+∞", "∞"] },
+            { question: "d)", attendu: ["-0.57 < α < -0.56", "-0.57 < x < -0.56", "-0.57 ; -0.56"], ordre: true },
           ],
           correction:
-            "a) $f'(x) = \\mathrm{e}^{x} + 1 > 0$ : $f$ est strictement croissante sur $\\mathbb{R}$.\nEn $-\\infty$ : $\\mathrm{e}^{x} \\to 0$ et $x \\to -\\infty$, donc $\\lim f = -\\infty$.\nEn $+\\infty$ : les deux termes tendent vers $+\\infty$, donc $\\lim f = +\\infty$.\nb) $\\mathrm{e}^{x} = -x$ équivaut à $f(x) = 0$.\n$f$ est dérivable donc continue sur $\\mathbb{R}$, strictement croissante, et $0$ est compris entre $-\\infty$ et $+\\infty$.\nD'après le corollaire du TVI, l'équation $f(x) = 0$ admet une unique solution $\\alpha$ dans $\\mathbb{R}$.\nc) À la calculatrice : $f(-0{,}57) \\approx -0{,}0045 < 0$ et $f(-0{,}56) \\approx 0{,}0112 > 0$.\nDonc $-0{,}57 < \\alpha < -0{,}56$.\n⚠️ Sur $\\mathbb{R}$, il n'y a pas de bornes $a$ et $b$ où calculer $f$ : ce sont les LIMITES qui encadrent $0$.\n⚠️ On ne sait pas résoudre $\\mathrm{e}^{x} = -x$ par le calcul : le théorème donne l'existence, la calculatrice donne un encadrement.\n⭐ Dans le tableau : une seule flèche, de $-\\infty$ à $+\\infty$. Elle passe forcément une fois, et une seule, par $0$.",
+            "a) $f'(x) = \\mathrm{e}^{x} + 1 > 0$ : $f$ est strictement croissante sur $\\mathbb{R}$.\nb) En $-\\infty$ : $\\mathrm{e}^{x} \\to 0$ et $x \\to -\\infty$, donc $\\lim f = -\\infty$.\nEn $+\\infty$ : les deux termes tendent vers $+\\infty$, donc $\\lim f = +\\infty$.\nc) $\\mathrm{e}^{x} = -x$ équivaut à $f(x) = 0$.\n$f$ est dérivable donc continue sur $\\mathbb{R}$, strictement croissante, et $0$ est compris entre $-\\infty$ et $+\\infty$.\nD'après le corollaire du TVI, l'équation $f(x) = 0$ admet une unique solution $\\alpha$ dans $\\mathbb{R}$.\nd) À la calculatrice : $f(-0{,}57) \\approx -0{,}0045 < 0$ et $f(-0{,}56) \\approx 0{,}0112 > 0$.\nDonc $-0{,}57 < \\alpha < -0{,}56$.\n⚠️ Sur $\\mathbb{R}$, il n'y a pas de bornes $a$ et $b$ où calculer $f$ : ce sont les LIMITES qui encadrent $0$.\n⚠️ On ne sait pas résoudre $\\mathrm{e}^{x} = -x$ par le calcul : le théorème donne l'existence, la calculatrice donne un encadrement.\n⭐ Dans le tableau : une seule flèche, de $-\\infty$ à $+\\infty$. Elle passe forcément une fois, et une seule, par $0$.",
           schema: ecranSeulement(tabVar(["−∞", "+∞"], ["+"], ["−∞", "+∞"])),
           micros: ["tvi_unicite", "tvi_rediger"],
         },
@@ -277,10 +277,10 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "On reprend $f(x) = x^3 + x - 1$, qui s'annule une seule fois sur $[0 ; 1]$, en $\\alpha$ (exercice 5). On utilise la fonction Python ci-dessous.\na) Que teste la ligne du if ? Pourquoi garde-t-on alors l'intervalle $[a ; m]$ ?\nb) Faire tourner dicho(0, 1, 0.1) à la main. Que renvoie-t-elle ?\nc) Combien de passages dans la boucle faut-il pour obtenir un intervalle de longueur inférieure à $0{,}001$ ?",
+            "On reprend $f(x) = x^3 + x - 1$, qui s'annule une seule fois sur $[0 ; 1]$, en $\\alpha$ (exercice 5). On utilise la fonction Python ci-dessous.\na) Que teste la ligne du if ?\nb) Pourquoi garde-t-on alors l'intervalle $[a ; m]$ ?\nc) Faire tourner dicho(0, 1, 0.1) à la main.\nd) Que renvoie dicho(0, 1, 0.1) ?\ne) Combien de passages dans la boucle faut-il pour obtenir un intervalle de longueur inférieure à $0{,}001$ ?",
           reponses: [
-            { question: "b)", attendu: ["(0.625 ; 0.6875)", "0.625 < α < 0.6875", "0.625 < x < 0.6875", "0.625 ; 0.6875"], ordre: true },
-            { question: "c)", attendu: "10" },
+            { question: "d)", attendu: ["(0.625 ; 0.6875)", "0.625 < α < 0.6875", "0.625 < x < 0.6875", "0.625 ; 0.6875"], ordre: true },
+            { question: "e)", attendu: "10" },
           ],
           figure: programme([
             "def f(x):",
@@ -296,7 +296,7 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
             "    return a, b",
           ]),
           correction:
-            "a) $f(a) \\times f(m) \\leqslant 0$ veut dire que $f(a)$ et $f(m)$ sont de signes contraires (ou que l'un est nul).\nD'après le TVI, $f$ s'annule alors entre $a$ et $m$ : on garde $[a ; m]$ en posant b = m. Sinon, le changement de signe est dans $[m ; b]$, et on pose a = m.\nb) Passage 1 : $m = 0{,}5$, $f(0{,}5) = -0{,}375$, même signe que $f(0) = -1$ : a = 0.5.\nPassage 2 : $m = 0{,}75$, $f(0{,}75) \\approx 0{,}172 > 0$ : b = 0.75.\nPassage 3 : $m = 0{,}625$, $f(0{,}625) \\approx -0{,}131 < 0$ : a = 0.625.\nPassage 4 : $m = 0{,}6875$, $f(0{,}6875) \\approx 0{,}012 > 0$ : b = 0.6875.\nLa longueur vaut $0{,}0625 \\leqslant 0{,}1$ : la boucle s'arrête. La fonction renvoie (0.625, 0.6875), donc $0{,}625 < \\alpha < 0{,}6875$.\nc) Après $n$ passages, la longueur vaut $\\dfrac{1}{2^n}$. Or $2^9 = 512$ et $2^{10} = 1024$ : il faut $10$ passages.\n⚠️ Python écrit les décimaux avec un point : 0.625, et non 0,625.\n⭐ Dans la trace : $\\alpha \\approx 0{,}6823$ reste dans l'intervalle à chaque ligne, qui rétrécit de moitié.",
+            "a) $f(a) \\times f(m) \\leqslant 0$ veut dire que $f(a)$ et $f(m)$ sont de signes contraires (ou que l'un est nul).\nb) D'après le TVI, $f$ s'annule alors entre $a$ et $m$ : on garde $[a ; m]$ en posant b = m. Sinon, le changement de signe est dans $[m ; b]$, et on pose a = m.\nc) Passage 1 : $m = 0{,}5$, $f(0{,}5) = -0{,}375$, même signe que $f(0) = -1$ : a = 0.5.\nPassage 2 : $m = 0{,}75$, $f(0{,}75) \\approx 0{,}172 > 0$ : b = 0.75.\nPassage 3 : $m = 0{,}625$, $f(0{,}625) \\approx -0{,}131 < 0$ : a = 0.625.\nPassage 4 : $m = 0{,}6875$, $f(0{,}6875) \\approx 0{,}012 > 0$ : b = 0.6875.\nLa longueur vaut $0{,}0625 \\leqslant 0{,}1$ : la boucle s'arrête.\nd) La fonction renvoie (0.625, 0.6875), donc $0{,}625 < \\alpha < 0{,}6875$.\ne) Après $n$ passages, la longueur vaut $\\dfrac{1}{2^n}$. Or $2^9 = 512$ et $2^{10} = 1024$ : il faut $10$ passages.\n⚠️ Python écrit les décimaux avec un point : 0.625, et non 0,625.\n⭐ Dans la trace : $\\alpha \\approx 0{,}6823$ reste dans l'intervalle à chaque ligne, qui rétrécit de moitié.",
           schema: ecranSeulement(
             trace(
               ["passage", "a", "b", "m", "f(m)"],
@@ -313,14 +313,14 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Après une injection, la concentration d'un médicament dans le sang est modélisée par $C(t) = 20t\\mathrm{e}^{-t}$, en mg/L, où $t$ est le temps en heures, $0 \\leqslant t \\leqslant 5$. Le médicament est efficace quand sa concentration dépasse $5$ mg/L.\na) Montrer que $C'(t) = 20(1 - t)\\mathrm{e}^{-t}$, puis dresser le tableau de variations de $C$.\nb) Montrer que l'équation $C(t) = 5$ a exactement deux solutions $t_1 < t_2$ dans $[0 ; 5]$.\nc) Encadrer $t_1$ et $t_2$ au centième. Pendant combien de temps, environ, le médicament est-il efficace ?",
+            "Après une injection, la concentration d'un médicament dans le sang est modélisée par $C(t) = 20t\\mathrm{e}^{-t}$, en mg/L, où $t$ est le temps en heures, $0 \\leqslant t \\leqslant 5$. Le médicament est efficace quand sa concentration dépasse $5$ mg/L.\na) Montrer que $C'(t) = 20(1 - t)\\mathrm{e}^{-t}$.\nb) Dresser le tableau de variations de $C$ sur $[0 ; 5]$.\nc) Montrer que l'équation $C(t) = 5$ a exactement deux solutions $t_1 < t_2$ dans $[0 ; 5]$.\nd) Encadrer $t_1$ et $t_2$ au centième.\ne) Pendant combien de temps, environ, le médicament est-il efficace ?",
           reponses: [
-            { question: "c) t1", attendu: ["0.35 < t1 < 0.36", "0.35 < t₁ < 0.36", "0.35 < t < 0.36", "0.35 < x < 0.36", "0.35 ; 0.36"], ordre: true },
-            { question: "c) t2", attendu: ["2.15 < t2 < 2.16", "2.15 < t₂ < 2.16", "2.15 < t < 2.16", "2.15 < x < 2.16", "2.15 ; 2.16"], ordre: true },
-            { question: "c) durée (h)", attendu: ["1.8", "1 h 48 min", "1 h 48"], tolerance: 0.011 },
+            { question: "d) t1", attendu: ["0.35 < t1 < 0.36", "0.35 < t₁ < 0.36", "0.35 < t < 0.36", "0.35 < x < 0.36", "0.35 ; 0.36"], ordre: true },
+            { question: "d) t2", attendu: ["2.15 < t2 < 2.16", "2.15 < t₂ < 2.16", "2.15 < t < 2.16", "2.15 < x < 2.16", "2.15 ; 2.16"], ordre: true },
+            { question: "e) durée (h)", attendu: ["1.8", "1 h 48 min", "1 h 48"], tolerance: 0.011 },
           ],
           correction:
-            "a) C'est un produit : $C'(t) = 20\\mathrm{e}^{-t} + 20t \\times (-\\mathrm{e}^{-t})$, soit $C'(t) = 20(1 - t)\\mathrm{e}^{-t}$.\nComme $\\mathrm{e}^{-t} > 0$, $C'(t)$ a le signe de $1 - t$ : $C$ croît sur $[0 ; 1]$ et décroît sur $[1 ; 5]$.\n$C(0) = 0$, $C(1) = 20\\mathrm{e}^{-1} \\approx 7{,}36$ et $C(5) = 100\\mathrm{e}^{-5} \\approx 0{,}67$.\nb) Sur $[0 ; 1]$, $C$ est continue et strictement croissante, et $5$ est entre $0$ et $7{,}36$ : une unique solution $t_1$.\nSur $[1 ; 5]$, $C$ est continue et strictement décroissante, et $5$ est entre $0{,}67$ et $7{,}36$ : une unique solution $t_2$.\nL'équation a donc exactement deux solutions.\nc) À la calculatrice : $C(0{,}35) \\approx 4{,}93$ et $C(0{,}36) \\approx 5{,}02$, donc $0{,}35 < t_1 < 0{,}36$.\n$C(2{,}15) \\approx 5{,}01$ et $C(2{,}16) \\approx 4{,}98$, donc $2{,}15 < t_2 < 2{,}16$.\nLe médicament est efficace pendant $t_2 - t_1$, entre $1{,}79$ h et $1{,}81$ h : environ $1$ h $48$ min.\n⚠️ Sur $[0 ; 5]$ entier, $C$ n'est pas monotone : le corollaire s'applique morceau par morceau, de part et d'autre du maximum.\n⭐ Sur le dessin : la droite $y = 5$ coupe la courbe deux fois, une fois à la montée, une fois à la descente. Entre les deux, le médicament agit.",
+            "a) C'est un produit : $C'(t) = 20\\mathrm{e}^{-t} + 20t \\times (-\\mathrm{e}^{-t})$, soit $C'(t) = 20(1 - t)\\mathrm{e}^{-t}$.\nb) Comme $\\mathrm{e}^{-t} > 0$, $C'(t)$ a le signe de $1 - t$ : $C$ croît sur $[0 ; 1]$ et décroît sur $[1 ; 5]$.\n$C(0) = 0$, $C(1) = 20\\mathrm{e}^{-1} \\approx 7{,}36$ et $C(5) = 100\\mathrm{e}^{-5} \\approx 0{,}67$.\nc) Sur $[0 ; 1]$, $C$ est continue et strictement croissante, et $5$ est entre $0$ et $7{,}36$ : une unique solution $t_1$.\nSur $[1 ; 5]$, $C$ est continue et strictement décroissante, et $5$ est entre $0{,}67$ et $7{,}36$ : une unique solution $t_2$.\nL'équation a donc exactement deux solutions.\nd) À la calculatrice : $C(0{,}35) \\approx 4{,}93$ et $C(0{,}36) \\approx 5{,}02$, donc $0{,}35 < t_1 < 0{,}36$.\n$C(2{,}15) \\approx 5{,}01$ et $C(2{,}16) \\approx 4{,}98$, donc $2{,}15 < t_2 < 2{,}16$.\ne) Le médicament est efficace pendant $t_2 - t_1$, entre $1{,}79$ h et $1{,}81$ h : environ $1$ h $48$ min.\n⚠️ Sur $[0 ; 5]$ entier, $C$ n'est pas monotone : le corollaire s'applique morceau par morceau, de part et d'autre du maximum.\n⭐ Sur le dessin : la droite $y = 5$ coupe la courbe deux fois, une fois à la montée, une fois à la descente. Entre les deux, le médicament agit.",
           schema: (
             <div className="grid grid-cols-1 min-w-0 gap-2">
               {repere([-1, 6, -1, 8], [{ pts: echantillon((t) => 20 * t * Math.exp(-t), 0, 5) }], [{ x: 1, y: 7.36, label: "" }], 5)}
@@ -382,13 +382,13 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
         {
           titre: "Le prix d'équilibre",
           enonce:
-            "Sur un marché, quand un produit coûte $p$ euros, avec $0 \\leqslant p \\leqslant 10$, les producteurs en proposent $O(p) = \\mathrm{e}^{0{,}2p} - 1$ milliers (l'offre), et les clients en demandent $D(p) = \\dfrac{10}{p + 1}$ milliers (la demande). Le prix d'équilibre est celui où l'offre égale la demande.\na) Étudier le sens de variation de $O$ et de $D$ sur $[0 ; 10]$.\nb) On pose $g(p) = O(p) - D(p)$. Montrer qu'il existe un unique prix d'équilibre $p_0$ dans $[0 ; 10]$.\nc) La fonction Python ci-dessous cherche $p_0$ par balayage. Qu'affiche-t-elle pour balayage(0.1) ? Pour balayage(0.01) ? Qu'en déduit-on ?\nd) Environ combien d'unités s'échangent au prix d'équilibre ?",
+            "Sur un marché, quand un produit coûte $p$ euros, avec $0 \\leqslant p \\leqslant 10$, les producteurs en proposent $O(p) = \\mathrm{e}^{0{,}2p} - 1$ milliers (l'offre), et les clients en demandent $D(p) = \\dfrac{10}{p + 1}$ milliers (la demande). Le prix d'équilibre est celui où l'offre égale la demande.\na) Étudier le sens de variation de $O$ et de $D$ sur $[0 ; 10]$.\nb) On pose $g(p) = O(p) - D(p)$. Montrer qu'il existe un unique prix d'équilibre $p_0$ dans $[0 ; 10]$.\nc) La fonction Python ci-dessous cherche $p_0$ par balayage. Qu'affiche-t-elle pour balayage(0.1) ?\nd) Qu'affiche cette fonction pour balayage(0.01) ?\ne) Qu'en déduit-on pour le prix d'équilibre $p_0$ ?\nf) Environ combien d'unités s'échangent au prix d'équilibre ?",
           reponses: [
             { question: "a) offre O", attendu: ["croissante", "strictement croissante"] },
             { question: "a) demande D", attendu: ["décroissante", "strictement décroissante"] },
-            { question: "c) balayage(0.1)", attendu: "5" },
-            { question: "c) balayage(0.01)", attendu: "4.94" },
-            { question: "d)", attendu: ["1680", "1690"], tolerance: 5.1 },
+            { question: "c)", attendu: "5" },
+            { question: "d)", attendu: "4.94" },
+            { question: "f)", attendu: ["1680", "1690"], tolerance: 5.1 },
           ],
           figure: programme([
             "from math import exp",
@@ -405,7 +405,7 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
             "    return round(p, 2)",
           ]),
           correction:
-            "a) $O'(p) = 0{,}2\\mathrm{e}^{0{,}2p} > 0$ : l'offre est croissante. $D'(p) = -\\dfrac{10}{(p + 1)^2} < 0$ : la demande est décroissante.\nb) $g'(p) = O'(p) - D'(p) > 0$ : $g$ est strictement croissante sur $[0 ; 10]$. Elle est continue, car $O$ et $D$ le sont.\n$g(0) = 0 - 10 = -10 < 0$ et $g(10) = \\mathrm{e}^{2} - 1 - \\dfrac{10}{11} \\approx 5{,}48 > 0$.\nD'après le corollaire du TVI, $g(p) = 0$ a une unique solution $p_0$ dans $[0 ; 10]$ : c'est l'unique prix d'équilibre.\nc) La boucle avance de pas en pas tant que $g(p) < 0$. Elle s'arrête au premier prix de la grille où $g(p) \\geqslant 0$, juste après $p_0$.\nbalayage(0.1) affiche 5.0 : donc $4{,}9 < p_0 \\leqslant 5$.\nbalayage(0.01) affiche 4.94 : donc $4{,}93 < p_0 \\leqslant 4{,}94$. Le prix d'équilibre est d'environ $4{,}94$ €.\nd) $O(4{,}93) \\approx 1{,}68$ et $O(4{,}94) \\approx 1{,}69$ : environ $1\\,680$ à $1\\,690$ unités s'échangent.\n⚠️ Le balayage renvoie la borne de DROITE de l'encadrement : le prix cherché est un peu en dessous de la valeur affichée.\n⚠️ Sans l'unicité de b), la boucle pourrait s'arrêter au premier de plusieurs croisements, sans qu'on le sache.\n⭐ Sur le dessin : la courbe bleue de l'offre monte, la courbe orange de la demande descend. Elles se croisent une seule fois, au point rouge.",
+            "a) $O'(p) = 0{,}2\\mathrm{e}^{0{,}2p} > 0$ : l'offre est croissante. $D'(p) = -\\dfrac{10}{(p + 1)^2} < 0$ : la demande est décroissante.\nb) $g'(p) = O'(p) - D'(p) > 0$ : $g$ est strictement croissante sur $[0 ; 10]$. Elle est continue, car $O$ et $D$ le sont.\n$g(0) = 0 - 10 = -10 < 0$ et $g(10) = \\mathrm{e}^{2} - 1 - \\dfrac{10}{11} \\approx 5{,}48 > 0$.\nD'après le corollaire du TVI, $g(p) = 0$ a une unique solution $p_0$ dans $[0 ; 10]$ : c'est l'unique prix d'équilibre.\nc) La boucle avance de pas en pas tant que $g(p) < 0$. Elle s'arrête au premier prix de la grille où $g(p) \\geqslant 0$, juste après $p_0$.\nbalayage(0.1) affiche 5.0 : donc $4{,}9 < p_0 \\leqslant 5$.\nd) balayage(0.01) affiche 4.94.\ne) Donc $4{,}93 < p_0 \\leqslant 4{,}94$ : le prix d'équilibre est d'environ $4{,}94$ €.\nf) $O(4{,}93) \\approx 1{,}68$ et $O(4{,}94) \\approx 1{,}69$ : environ $1\\,680$ à $1\\,690$ unités s'échangent.\n⚠️ Le balayage renvoie la borne de DROITE de l'encadrement : le prix cherché est un peu en dessous de la valeur affichée.\n⚠️ Sans l'unicité de b), la boucle pourrait s'arrêter au premier de plusieurs croisements, sans qu'on le sache.\n⭐ Sur le dessin : la courbe bleue de l'offre monte, la courbe orange de la demande descend. Elles se croisent une seule fois, au point rouge.",
           schema: ecranSeulement(
             repere(
               [-1, 11, -1, 11],
@@ -420,17 +420,17 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
         {
           titre: "La jauge de la cuve",
           enonce:
-            "Une cuve a la forme d'une boule de rayon $2$ m. Quand l'eau y monte à la hauteur $h$ (en m, avec $0 \\leqslant h \\leqslant 4$), on admet que le volume d'eau vaut $V(h) = \\dfrac{\\pi h^2(6 - h)}{3}$, en m³.\na) Calculer $V(2)$ et $V(4)$. Interpréter.\nb) Montrer que $V$ est strictement croissante sur $[0 ; 4]$.\nc) On veut graduer une jauge verticale. Montrer que, pour tout volume $v$ compris entre $0$ et $V(4)$, il existe une unique hauteur $h$ telle que $V(h) = v$.\nd) Encadrer au centimètre la hauteur du trait « $10$ m³ », puis celle du trait « $20$ m³ ».\ne) Les traits de la jauge sont-ils régulièrement espacés ?",
+            "Une cuve a la forme d'une boule de rayon $2$ m. Quand l'eau y monte à la hauteur $h$ (en m, avec $0 \\leqslant h \\leqslant 4$), on admet que le volume d'eau vaut $V(h) = \\dfrac{\\pi h^2(6 - h)}{3}$, en m³.\na) Calculer $V(2)$ et $V(4)$.\nb) Interpréter ces deux valeurs.\nc) Montrer que $V$ est strictement croissante sur $[0 ; 4]$.\nd) On veut graduer une jauge verticale. Montrer que, pour tout volume $v$ compris entre $0$ et $V(4)$, il existe une unique hauteur $h$ telle que $V(h) = v$.\ne) Encadrer au centimètre la hauteur du trait « $10$ m³ ».\nf) Encadrer au centimètre la hauteur du trait « $20$ m³ ».\ng) Les traits de la jauge sont-ils régulièrement espacés ?",
           reponses: [
             { question: "a) V(2)", attendu: "16π/3", tolerance: 0.011 },
             { question: "a) V(4)", attendu: "32π/3", tolerance: 0.011 },
-            { question: "d) trait 10 m³", attendu: ["1.44 < h < 1.45", "1.44 < x < 1.45", "1.44 ; 1.45"], ordre: true },
-            { question: "d) trait 20 m³", attendu: ["2.25 < h < 2.26", "2.25 < x < 2.26", "2.25 ; 2.26"], ordre: true },
-            { question: "e)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["1.44 < h < 1.45", "1.44 < x < 1.45", "1.44 ; 1.45"], ordre: true },
+            { question: "f)", attendu: ["2.25 < h < 2.26", "2.25 < x < 2.26", "2.25 ; 2.26"], ordre: true },
+            { question: "g)", attendu: ["non", "faux"] },
           ],
           figure: cuve(1.45),
           correction:
-            "a) $V(2) = \\dfrac{\\pi \\times 4 \\times 4}{3} = \\dfrac{16\\pi}{3} \\approx 16{,}76$ m³ : c'est la moitié de la boule.\n$V(4) = \\dfrac{\\pi \\times 16 \\times 2}{3} = \\dfrac{32\\pi}{3} \\approx 33{,}51$ m³ : la cuve est pleine. C'est bien le volume d'une boule de rayon $2$, $\\dfrac{4}{3}\\pi \\times 2^3$.\nb) $V(h) = \\dfrac{\\pi}{3}(6h^2 - h^3)$, donc $V'(h) = \\dfrac{\\pi}{3}(12h - 3h^2) = \\pi h(4 - h)$.\nSur $[0 ; 4]$, $V'(h) \\geqslant 0$, et ne s'annule qu'en $0$ et en $4$ : $V$ est strictement croissante.\nc) $V$ est un polynôme, donc continue. Elle est strictement croissante sur $[0 ; 4]$, avec $V(0) = 0$ et $V(4) = \\dfrac{32\\pi}{3}$.\nD'après le corollaire du TVI, pour tout $v$ entre $0$ et $\\dfrac{32\\pi}{3}$, l'équation $V(h) = v$ a une unique solution dans $[0 ; 4]$.\nd) $V(1{,}44) \\approx 9{,}90$ et $V(1{,}45) \\approx 10{,}02$ : le trait « $10$ m³ » est entre $1{,}44$ m et $1{,}45$ m.\n$V(2{,}25) \\approx 19{,}88$ et $V(2{,}26) \\approx 20{,}00$ (un peu plus) : le trait « $20$ m³ » est entre $2{,}25$ m et $2{,}26$ m.\ne) Non. Les $10$ premiers m³ occupent environ $1{,}45$ m de hauteur, les $10$ suivants seulement $0{,}81$ m : la cuve est plus large au milieu qu'au fond.\n⚠️ $V'$ s'annule en $0$ et en $4$ : cela n'empêche pas $V$ d'être strictement croissante, car ce sont des points isolés.\n⚠️ Un trait « $40$ m³ » n'existe pas : $40$ n'est pas entre $0$ et $33{,}51$.\n⭐ Sur le dessin : la cuve remplie jusqu'au trait des $10$ m³. L'eau n'y monte qu'à $h \\approx 1{,}45$ m, moins que le rayon.",
+            "a) $V(2) = \\dfrac{\\pi \\times 4 \\times 4}{3} = \\dfrac{16\\pi}{3} \\approx 16{,}76$ m³.\n$V(4) = \\dfrac{\\pi \\times 16 \\times 2}{3} = \\dfrac{32\\pi}{3} \\approx 33{,}51$ m³.\nb) À mi-hauteur, l'eau remplit la moitié de la boule. À $h = 4$, la cuve est pleine. C'est bien le volume d'une boule de rayon $2$, $\\dfrac{4}{3}\\pi \\times 2^3$.\nc) $V(h) = \\dfrac{\\pi}{3}(6h^2 - h^3)$, donc $V'(h) = \\dfrac{\\pi}{3}(12h - 3h^2) = \\pi h(4 - h)$.\nSur $[0 ; 4]$, $V'(h) \\geqslant 0$, et ne s'annule qu'en $0$ et en $4$ : $V$ est strictement croissante.\nd) $V$ est un polynôme, donc continue. Elle est strictement croissante sur $[0 ; 4]$, avec $V(0) = 0$ et $V(4) = \\dfrac{32\\pi}{3}$.\nD'après le corollaire du TVI, pour tout $v$ entre $0$ et $\\dfrac{32\\pi}{3}$, l'équation $V(h) = v$ a une unique solution dans $[0 ; 4]$.\ne) $V(1{,}44) \\approx 9{,}90$ et $V(1{,}45) \\approx 10{,}02$ : le trait « $10$ m³ » est entre $1{,}44$ m et $1{,}45$ m.\nf) $V(2{,}25) \\approx 19{,}88$ et $V(2{,}26) \\approx 20{,}00$ (un peu plus) : le trait « $20$ m³ » est entre $2{,}25$ m et $2{,}26$ m.\ng) Non. Les $10$ premiers m³ occupent environ $1{,}45$ m de hauteur, les $10$ suivants seulement $0{,}81$ m : la cuve est plus large au milieu qu'au fond.\n⚠️ $V'$ s'annule en $0$ et en $4$ : cela n'empêche pas $V$ d'être strictement croissante, car ce sont des points isolés.\n⚠️ Un trait « $40$ m³ » n'existe pas : $40$ n'est pas entre $0$ et $33{,}51$.\n⭐ Sur le dessin : la cuve remplie jusqu'au trait des $10$ m³. L'eau n'y monte qu'à $h \\approx 1{,}45$ m, moins que le rayon.",
           micros: ["tvi_defi", "tvi_unicite", "tvi_rediger"],
         },
         {
@@ -455,14 +455,14 @@ export const exercicesContinuiteTviTerminale: FicheExercicesData = {
         {
           titre: "Le parachutiste",
           enonce:
-            "Un parachutiste saute d'un avion. Pendant la chute libre, on modélise sa vitesse par $v(t) = 50(1 - \\mathrm{e}^{-0{,}2t})$, en m/s, et la distance parcourue par $d(t) = 50t - 250(1 - \\mathrm{e}^{-0{,}2t})$, en m, où $t \\geqslant 0$ est le temps en secondes.\na) Vérifier que $d'(t) = v(t)$. En déduire que $d$ est strictement croissante sur $[0 ; +\\infty[$.\nb) Montrer que $d(t) \\geqslant 50t - 250$, puis donner la limite de $d$ en $+\\infty$.\nc) Il ouvre sa voile après $1000$ m de chute. Montrer qu'il existe un unique instant $T$ tel que $d(T) = 1000$.\nd) À l'aide du tableau de valeurs arrondies, encadrer $T$ au dixième de seconde.",
+            "Un parachutiste saute d'un avion. Pendant la chute libre, on modélise sa vitesse par $v(t) = 50(1 - \\mathrm{e}^{-0{,}2t})$, en m/s, et la distance parcourue par $d(t) = 50t - 250(1 - \\mathrm{e}^{-0{,}2t})$, en m, où $t \\geqslant 0$ est le temps en secondes.\na) Vérifier que $d'(t) = v(t)$.\nb) En déduire que $d$ est strictement croissante sur $[0 ; +\\infty[$.\nc) Montrer que $d(t) \\geqslant 50t - 250$.\nd) Donner la limite de $d$ en $+\\infty$.\ne) Il ouvre sa voile après $1000$ m de chute. Montrer qu'il existe un unique instant $T$ tel que $d(T) = 1000$.\nf) À l'aide du tableau de valeurs arrondies, encadrer $T$ au dixième de seconde.",
           reponses: [
-            { question: "b) limite", attendu: ["+∞", "∞"] },
-            { question: "d)", attendu: ["24.9 < T < 25", "24.9 < t < 25", "24.9 < x < 25", "24.9 ; 25"], ordre: true },
+            { question: "d)", attendu: ["+∞", "∞"] },
+            { question: "f)", attendu: ["24.9 < T < 25", "24.9 < t < 25", "24.9 < x < 25", "24.9 ; 25"], ordre: true },
           ],
           figure: tableau(["t", "24", "24,9", "25", "26"], ["d(t)", "952,1", "996,7", "1001,7", "1051,4"]),
           correction:
-            "a) La dérivée de $\\mathrm{e}^{-0{,}2t}$ est $-0{,}2\\mathrm{e}^{-0{,}2t}$.\nDonc $d'(t) = 50 - 250 \\times 0{,}2\\mathrm{e}^{-0{,}2t}$, soit $d'(t) = 50 - 50\\mathrm{e}^{-0{,}2t} = v(t)$.\nPour $t > 0$, $\\mathrm{e}^{-0{,}2t} < 1$, donc $v(t) > 0$ : $d$ est strictement croissante sur $[0 ; +\\infty[$.\nb) $\\mathrm{e}^{-0{,}2t} > 0$, donc $1 - \\mathrm{e}^{-0{,}2t} < 1$, et $250(1 - \\mathrm{e}^{-0{,}2t}) < 250$.\nAinsi $d(t) \\geqslant 50t - 250$. Comme $\\lim (50t - 250) = +\\infty$, par comparaison, $\\lim_{t \\to +\\infty} d(t) = +\\infty$.\nc) $d$ est dérivable, donc continue, et strictement croissante sur $[0 ; +\\infty[$, avec $d(0) = 0$ et une limite $+\\infty$.\n$1000$ est compris entre $0$ et $+\\infty$ : d'après le corollaire du TVI, il existe un unique $T \\geqslant 0$ tel que $d(T) = 1000$.\nd) $d(24{,}9) \\approx 996{,}7 < 1000$ et $d(25) \\approx 1001{,}7 > 1000$, donc $24{,}9 < T < 25$.\nIl ouvre sa voile au bout d'environ $25$ secondes. Il tombe alors à $v(25) = 50(1 - \\mathrm{e}^{-5}) \\approx 49{,}7$ m/s, près de $180$ km/h.\n⚠️ On ne sait pas résoudre $d(t) = 1000$ par le calcul : $t$ est à la fois dans un terme simple et dans une exponentielle.\n⚠️ Sur $[0 ; +\\infty[$, la borne de droite n'a pas de valeur : c'est la LIMITE $+\\infty$ qui garantit que $1000$ est atteint.\n⭐ Dans le tableau : la distance passe les $1000$ m entre $24{,}9$ s et $25$ s. Le tableau de variations de $d$ n'a qu'une flèche, de $0$ à $+\\infty$.",
+            "a) La dérivée de $\\mathrm{e}^{-0{,}2t}$ est $-0{,}2\\mathrm{e}^{-0{,}2t}$.\nDonc $d'(t) = 50 - 250 \\times 0{,}2\\mathrm{e}^{-0{,}2t}$, soit $d'(t) = 50 - 50\\mathrm{e}^{-0{,}2t} = v(t)$.\nb) Pour $t > 0$, $\\mathrm{e}^{-0{,}2t} < 1$, donc $v(t) > 0$ : $d$ est strictement croissante sur $[0 ; +\\infty[$.\nc) $\\mathrm{e}^{-0{,}2t} > 0$, donc $1 - \\mathrm{e}^{-0{,}2t} < 1$, et $250(1 - \\mathrm{e}^{-0{,}2t}) < 250$.\nAinsi $d(t) \\geqslant 50t - 250$.\nd) Comme $\\lim (50t - 250) = +\\infty$, par comparaison, $\\lim_{t \\to +\\infty} d(t) = +\\infty$.\ne) $d$ est dérivable, donc continue, et strictement croissante sur $[0 ; +\\infty[$, avec $d(0) = 0$ et une limite $+\\infty$.\n$1000$ est compris entre $0$ et $+\\infty$ : d'après le corollaire du TVI, il existe un unique $T \\geqslant 0$ tel que $d(T) = 1000$.\nf) $d(24{,}9) \\approx 996{,}7 < 1000$ et $d(25) \\approx 1001{,}7 > 1000$, donc $24{,}9 < T < 25$.\nIl ouvre sa voile au bout d'environ $25$ secondes. Il tombe alors à $v(25) = 50(1 - \\mathrm{e}^{-5}) \\approx 49{,}7$ m/s, près de $180$ km/h.\n⚠️ On ne sait pas résoudre $d(t) = 1000$ par le calcul : $t$ est à la fois dans un terme simple et dans une exponentielle.\n⚠️ Sur $[0 ; +\\infty[$, la borne de droite n'a pas de valeur : c'est la LIMITE $+\\infty$ qui garantit que $1000$ est atteint.\n⭐ Dans le tableau : la distance passe les $1000$ m entre $24{,}9$ s et $25$ s. Le tableau de variations de $d$ n'a qu'une flèche, de $0$ à $+\\infty$.",
           schema: ecranSeulement(tabVar(["0", "+∞"], ["+"], ["0", "+∞"], "d", "t")),
           micros: ["tvi_defi", "tvi_rediger", "continuite_reconnaitre"],
         },

@@ -111,15 +111,15 @@ export const exercicesPythagore4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "a) Calculer $11^2$, $0{,}6^2$ et $1{,}2^2$.\nb) Donner $\\sqrt{81}$, $\\sqrt{144}$ et $\\sqrt{1}$.\nc) Entre quels nombres entiers qui se suivent se trouve $\\sqrt{50}$ ? Donner ensuite son arrondi au dixième, à la calculatrice.",
+            "a) Calculer $11^2$, $0{,}6^2$ et $1{,}2^2$.\nb) Donner $\\sqrt{81}$, $\\sqrt{144}$ et $\\sqrt{1}$.\nc) Entre quels nombres entiers qui se suivent se trouve $\\sqrt{50}$ ?\nd) Donner l'arrondi de $\\sqrt{50}$ au dixième, à la calculatrice.",
           reponses: [
             { question: "a)", attendu: "121 ; 0,36 ; 1,44" },
             { question: "b)", attendu: "9 ; 12 ; 1" },
-            { question: "c) entre", attendu: "7 ; 8" },
-            { question: "c) arr.", attendu: "7,1", tolerance: 0.05 },
+            { question: "c)", attendu: "7 ; 8" },
+            { question: "d)", attendu: "7,1", tolerance: 0.05 },
           ],
           correction:
-            "a) Élever au carré, c'est multiplier le nombre par LUI-MÊME. $11^2 = 11 \\times 11 = 121$ ; $0{,}6^2 = 0{,}6 \\times 0{,}6 = 0{,}36$ ; $1{,}2^2 = 1{,}2 \\times 1{,}2 = 1{,}44$.\nb) Je cherche le nombre positif dont le carré est donné. $9^2 = 81$, donc $\\sqrt{81} = 9$ ; $12^2 = 144$, donc $\\sqrt{144} = 12$ ; $1^2 = 1$, donc $\\sqrt{1} = 1$.\nc) $50$ n'est pas dans le tableau des carrés parfaits. Je l'encadre : $7^2 = 49 < 50 < 64 = 8^2$, donc $\\sqrt{50}$ est entre $7$ et $8$, tout près de $7$.\nÀ la calculatrice, $\\sqrt{50} \\approx 7{,}07$, donc $\\sqrt{50} \\approx 7{,}1$ au dixième.\n⛔ Le piège : $0{,}6^2 = 1{,}2$ ou $0{,}6^2 = 3{,}6$. Le carré n'est pas le double, et $0{,}6 \\times 0{,}6$ a deux chiffres après la virgule : $0{,}36$. Et $\\sqrt{50}$ n'est pas $25$ : la racine n'est pas la moitié.\nRéponse : $121$ ; $0{,}36$ ; $1{,}44$ — puis $9$ ; $12$ ; $1$ — et $\\sqrt{50}$ est entre $7$ et $8$, $\\sqrt{50} \\approx 7{,}1$.",
+            "a) Élever au carré, c'est multiplier le nombre par LUI-MÊME. $11^2 = 11 \\times 11 = 121$ ; $0{,}6^2 = 0{,}6 \\times 0{,}6 = 0{,}36$ ; $1{,}2^2 = 1{,}2 \\times 1{,}2 = 1{,}44$.\nb) Je cherche le nombre positif dont le carré est donné. $9^2 = 81$, donc $\\sqrt{81} = 9$ ; $12^2 = 144$, donc $\\sqrt{144} = 12$ ; $1^2 = 1$, donc $\\sqrt{1} = 1$.\nc) $50$ n'est pas dans le tableau des carrés parfaits. Je l'encadre : $7^2 = 49 < 50 < 64 = 8^2$, donc $\\sqrt{50}$ est entre $7$ et $8$, tout près de $7$.\nd) À la calculatrice, $\\sqrt{50} \\approx 7{,}07$, donc $\\sqrt{50} \\approx 7{,}1$ au dixième.\n⛔ Le piège : $0{,}6^2 = 1{,}2$ ou $0{,}6^2 = 3{,}6$. Le carré n'est pas le double, et $0{,}6 \\times 0{,}6$ a deux chiffres après la virgule : $0{,}36$. Et $\\sqrt{50}$ n'est pas $25$ : la racine n'est pas la moitié.\nRéponse : $121$ ; $0{,}36$ ; $1{,}44$ — puis $9$ ; $12$ ; $1$ — et $\\sqrt{50}$ est entre $7$ et $8$, $\\sqrt{50} \\approx 7{,}1$.",
           schema: tableau(["nombre", "1", "7", "8", "9", "11", "12"], ["son carré", 1, 49, 64, 81, 121, 144], true),
           micros: ["pythagore_carre_racine"],
         },
@@ -181,14 +181,14 @@ export const exercicesPythagore4e: FicheExercicesData = {
           micros: ["pythagore_calculer_cote", "pythagore_carre_racine"],
         },
         {
-          enonce: "Le triangle $VUE$ a pour côtés $VU = 65$ mm, $UE = 72$ mm et $EV = 97$ mm.\na) Quel est son plus grand côté ?\nb) Comparer le carré de ce côté à la somme des carrés des deux autres.\nc) Le triangle est-il rectangle ? Si oui, en quel sommet ?",
+          enonce: "Le triangle $VUE$ a pour côtés $VU = 65$ mm, $UE = 72$ mm et $EV = 97$ mm.\na) Quel est son plus grand côté ?\nb) Comparer le carré de ce côté à la somme des carrés des deux autres.\nc) Le triangle est-il rectangle ?\nd) Si le triangle est rectangle, en quel sommet l'est-il ?",
           reponses: [
             { question: "a)", attendu: ["[EV]", "EV", "[VE]", "VE"] },
             { question: "c)", attendu: ["oui", "vrai"] },
-            { question: "c) en", attendu: "U" },
+            { question: "d)", attendu: "U" },
           ],
           correction:
-            "Je ne sais pas si le triangle est rectangle : je ne peux pas écrire l'égalité d'avance. Je calcule les deux nombres SÉPARÉMENT.\na) Le plus grand côté est $[EV]$ : c'est le seul qui puisse être l'hypoténuse.\nb) D'une part, $EV^2 = 97^2 = 9\\,409$.\nD'autre part, $VU^2 + UE^2 = 65^2 + 72^2 = 4\\,225 + 5\\,184 = 9\\,409$.\nc) Les deux nombres sont égaux : d'après la réciproque du théorème de Pythagore, le triangle $VUE$ est rectangle en $U$, le sommet que le plus grand côté $[EV]$ ne touche pas.\n⛔ Le piège : mettre au carré les côtés dans l'ordre de l'énoncé, $VU^2 = UE^2 + EV^2$. Je pars toujours du PLUS GRAND côté.\nRéponse : $VUE$ est rectangle en $U$.",
+            "Je ne sais pas si le triangle est rectangle : je ne peux pas écrire l'égalité d'avance. Je calcule les deux nombres SÉPARÉMENT.\na) Le plus grand côté est $[EV]$ : c'est le seul qui puisse être l'hypoténuse.\nb) D'une part, $EV^2 = 97^2 = 9\\,409$.\nD'autre part, $VU^2 + UE^2 = 65^2 + 72^2 = 4\\,225 + 5\\,184 = 9\\,409$.\nc) Les deux nombres sont égaux : d'après la réciproque du théorème de Pythagore, le triangle $VUE$ est rectangle.\nd) L'angle droit est en $U$, le sommet que le plus grand côté $[EV]$ ne touche pas.\n⛔ Le piège : mettre au carré les côtés dans l'ordre de l'énoncé, $VU^2 = UE^2 + EV^2$. Je pars toujours du PLUS GRAND côté.\nRéponse : a) $[EV]$ ; b) $9\\,409$ des deux côtés ; c) $VUE$ est rectangle ; d) en $U$.",
           schema: triangle({ A: [0, 65], B: [0, 0], C: [72, 0] }, { noms: { A: "V", B: "U", C: "E" }, cotes: { AB: "65 mm", BC: "72 mm", CA: "97 mm" }, droit: "B" }),
           micros: ["pythagore_reciproque_verifier", "pythagore_reciproque_conclure"],
         },
@@ -368,15 +368,15 @@ export const exercicesPythagore4e: FicheExercicesData = {
         {
           titre: "Le bâton dans la valise",
           enonce:
-            "Une valise cabine est un pavé droit de $55$ cm de long, $35$ cm de large et $25$ cm de haut, les dimensions maximales d'une grande compagnie aérienne. Un randonneur veut y ranger son bâton de marche replié, long de $68$ cm.\na) Calculer la diagonale du fond de la valise, au millimètre. Le bâton tient-il à plat au fond ?\nb) Le bâton peut aussi partir d'un coin du fond et monter jusqu'au coin opposé du couvercle. Cette grande diagonale forme un triangle rectangle avec la diagonale du fond et une arête verticale de $25$ cm. Calculer sa longueur au millimètre.\nc) Le bâton tient-il dans la valise ?",
+            "Une valise cabine est un pavé droit de $55$ cm de long, $35$ cm de large et $25$ cm de haut, les dimensions maximales d'une grande compagnie aérienne. Un randonneur veut y ranger son bâton de marche replié, long de $68$ cm.\na) Calculer la diagonale du fond de la valise, au millimètre.\nb) Le bâton tient-il à plat au fond ?\nc) Le bâton peut aussi partir d'un coin du fond et monter jusqu'au coin opposé du couvercle. Cette grande diagonale forme un triangle rectangle avec la diagonale du fond et une arête verticale de $25$ cm. Calculer sa longueur au millimètre.\nd) Le bâton tient-il dans la valise ?",
           reponses: [
-            { question: "a) diag.", attendu: "65,2", tolerance: 0.05 },
-            { question: "a) tient", attendu: ["non", "faux"] },
-            { question: "b)", attendu: "69,8", tolerance: 0.05 },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "65,2", tolerance: 0.05 },
+            { question: "b)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "69,8", tolerance: 0.05 },
+            { question: "d)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Le fond est un rectangle de $55$ cm sur $35$ cm : sa diagonale $d$ est l'hypoténuse d'un triangle rectangle.\nD'après le théorème de Pythagore, $d^2 = 55^2 + 35^2 = 3\\,025 + 1\\,225 = 4\\,250$, et $d = \\sqrt{4\\,250} \\approx 65{,}2$ cm.\n$65{,}2 < 68$ : à plat au fond, le bâton ne tient pas.\nb) L'arête verticale est perpendiculaire au fond : le triangle formé par la diagonale du fond, l'arête de $25$ cm et la grande diagonale $D$ est rectangle, et $D$ est son hypoténuse.\n$D^2 = d^2 + 25^2 = 4\\,250 + 625 = 4\\,875$, et $D = \\sqrt{4\\,875} \\approx 69{,}8$ cm.\n⭐ Je garde $d^2 = 4\\,250$ tel quel : pas besoin de repasser par la racine, et aucun arrondi ne s'accumule.\nc) Oui : $69{,}8 > 68$. En travers, d'un coin du fond au coin opposé du haut, le bâton tient, avec moins de deux centimètres de marge.\n⛔ Le piège : conclure dès le a) que le bâton ne rentre pas. La valise a une TROISIÈME dimension, et la plus longue ligne droite d'une boîte traverse sa hauteur.\nRéponse : le bâton ne tient pas à plat (diagonale du fond d'environ $65{,}2$ cm), mais il tient en travers (grande diagonale d'environ $69{,}8$ cm).",
+            "a) Le fond est un rectangle de $55$ cm sur $35$ cm : sa diagonale $d$ est l'hypoténuse d'un triangle rectangle.\nD'après le théorème de Pythagore, $d^2 = 55^2 + 35^2 = 3\\,025 + 1\\,225 = 4\\,250$, et $d = \\sqrt{4\\,250} \\approx 65{,}2$ cm.\nb) $65{,}2 < 68$ : à plat au fond, le bâton ne tient pas.\nc) L'arête verticale est perpendiculaire au fond : le triangle formé par la diagonale du fond, l'arête de $25$ cm et la grande diagonale $D$ est rectangle, et $D$ est son hypoténuse.\n$D^2 = d^2 + 25^2 = 4\\,250 + 625 = 4\\,875$, et $D = \\sqrt{4\\,875} \\approx 69{,}8$ cm.\n⭐ Je garde $d^2 = 4\\,250$ tel quel : pas besoin de repasser par la racine, et aucun arrondi ne s'accumule.\nd) Oui : $69{,}8 > 68$. En travers, d'un coin du fond au coin opposé du haut, le bâton tient, avec moins de deux centimètres de marge.\n⛔ Le piège : conclure dès le b) que le bâton ne rentre pas. La valise a une TROISIÈME dimension, et la plus longue ligne droite d'une boîte traverse sa hauteur.\nRéponse : le bâton ne tient pas à plat (diagonale du fond d'environ $65{,}2$ cm), mais il tient en travers (grande diagonale d'environ $69{,}8$ cm).",
           schema: deux(
             triangle({ A: [0, 35], B: [0, 0], C: [55, 0] }, { cotes: { AB: "35 cm", BC: "55 cm", CA: "? ≈ 65,2 cm" }, droit: "B" }),
             triangle({ A: [0, 25], B: [0, 0], C: [65.192, 0] }, { cotes: { AB: "25 cm", BC: "65,2 cm", CA: "? ≈ 69,8 cm" }, droit: "B" }),

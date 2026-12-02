@@ -251,15 +251,15 @@ export const exercicesFrequences4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une roue est partagée en $4$ secteurs de même taille : rouge, bleu, vert et jaune. On la fait tourner $160$ fois, et le rouge sort $44$ fois.\na) Quelle est la probabilité d'obtenir rouge ?\nb) Calculer la fréquence observée du rouge.\nc) Combien de rouges attendait-on sur $160$ tours ? La roue est-elle truquée ?",
+            "Une roue est partagée en $4$ secteurs de même taille : rouge, bleu, vert et jaune. On la fait tourner $160$ fois, et le rouge sort $44$ fois.\na) Quelle est la probabilité d'obtenir rouge ?\nb) Calculer la fréquence observée du rouge.\nc) Combien de rouges attendait-on sur $160$ tours ?\nd) La roue est-elle truquée ?",
           reponses: [
             { question: "a)", attendu: ["0,25", "25%"] },
             { question: "b)", attendu: ["0,275", "27,5%"] },
-            { question: "c) rouges", attendu: "40" },
-            { question: "c) truqué", attendu: ["non", "faux"] },
+            { question: "c)", attendu: "40" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Quatre secteurs égaux, un seul rouge : $P(\\text{rouge}) = \\dfrac{1}{4} = 0{,}25$, soit $25$ %. Je l'ai CALCULÉE avant de tourner la roue.\nb) Je la MESURE après : $\\dfrac{44}{160} = 0{,}275$, soit $27{,}5$ %.\nc) On attendait environ $160 \\times \\dfrac{1}{4} = 40$ rouges ; on en a vu $44$. L'écart est de $4$ tours, soit $2{,}5$ points.\nSur $160$ tours, un tel écart est ordinaire : il ne prouve rien.\n⛔ Le piège : exiger exactement $40$ rouges. Une probabilité annonce ce qui se passe EN MOYENNE, pas ce qui arrivera exactement.\nRéponse : probabilité $0{,}25$, fréquence $0{,}275$ ; l'écart est normal, rien ne permet de dire que la roue est truquée.",
+            "a) Quatre secteurs égaux, un seul rouge : $P(\\text{rouge}) = \\dfrac{1}{4} = 0{,}25$, soit $25$ %. Je l'ai CALCULÉE avant de tourner la roue.\nb) Je la MESURE après : $\\dfrac{44}{160} = 0{,}275$, soit $27{,}5$ %.\nc) On attendait environ $160 \\times \\dfrac{1}{4} = 40$ rouges ; on en a vu $44$. L'écart est de $4$ tours, soit $2{,}5$ points.\nd) Sur $160$ tours, un tel écart est ordinaire : il ne prouve rien.\n⛔ Le piège : exiger exactement $40$ rouges. Une probabilité annonce ce qui se passe EN MOYENNE, pas ce qui arrivera exactement.\nRéponse : a) probabilité $0{,}25$ ; b) fréquence $0{,}275$ ; c) $40$ rouges ; d) l'écart est normal, rien ne permet de dire que la roue est truquée.",
           schema: deux(
             roue([{ label: "rouge", poids: 1, couleur: ROUGE }, { label: "bleu", poids: 1, couleur: BLEU }, { label: "vert", poids: 1, couleur: VERT }, { label: "jaune", poids: 1, couleur: JAUNE }]),
             barres([{ label: "attendu", value: 40 }, { label: "observé", value: 44 }], 1),
@@ -295,14 +295,14 @@ export const exercicesFrequences4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Nora lance une pièce $8$ fois et obtient $6$ fois face : « $75$ % de face, cette pièce est truquée ! » Pour vérifier, on simule $1\\,000$ séries de $8$ lancers d'une pièce ÉQUILIBRÉE et on compte les faces de chaque série : $0$ à $2$ faces dans $130$ séries ; $3$ faces dans $209$ ; $4$ faces dans $279$ ; $5$ faces dans $225$ ; $6$ à $8$ faces dans $157$.\na) Combien de séries ont donné au moins $6$ faces ? Quelle part des $1\\,000$ séries cela fait-il ?\nb) Nora a-t-elle raison ?",
+            "Nora lance une pièce $8$ fois et obtient $6$ fois face : « $75$ % de face, cette pièce est truquée ! » Pour vérifier, on simule $1\\,000$ séries de $8$ lancers d'une pièce ÉQUILIBRÉE et on compte les faces de chaque série : $0$ à $2$ faces dans $130$ séries ; $3$ faces dans $209$ ; $4$ faces dans $279$ ; $5$ faces dans $225$ ; $6$ à $8$ faces dans $157$.\na) Combien de séries ont donné au moins $6$ faces ?\nb) Quelle part des $1\\,000$ séries ces séries représentent-elles ?\nc) Nora a-t-elle raison ?",
           reponses: [
-            { question: "a) séries", attendu: "157" },
-            { question: "a) part", attendu: "157/1000", tolerance: 0.005 },
-            { question: "b)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "157" },
+            { question: "b)", attendu: "157/1000", tolerance: 0.005 },
+            { question: "c)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Je lis la dernière barre : $157$ séries sur $1\\,000$ ont donné $6$ faces ou plus, soit $\\dfrac{157}{1\\,000} \\approx 0{,}16$ : environ une série sur six.\nb) Avec une pièce parfaitement équilibrée, le résultat de Nora arrive environ une fois sur six : c'est courant. Ses $8$ lancers ne prouvent rien.\n⭐ Pour soupçonner la pièce, il faudrait des centaines de lancers.\n⛔ Le piège : juger un pourcentage sans regarder sur combien d'essais il a été obtenu. $75$ % de $8$ lancers, c'est seulement $2$ faces de plus que les $4$ attendues.\nRéponse : $157$ séries sur $1\\,000$, environ une sur six : Nora ne peut rien conclure.",
+            "a) Je lis la dernière barre : $157$ séries sur $1\\,000$ ont donné $6$ faces ou plus.\nb) Cela fait $\\dfrac{157}{1\\,000} \\approx 0{,}16$ : environ une série sur six.\nc) Avec une pièce parfaitement équilibrée, le résultat de Nora arrive environ une fois sur six : c'est courant. Ses $8$ lancers ne prouvent rien.\n⭐ Pour soupçonner la pièce, il faudrait des centaines de lancers.\n⛔ Le piège : juger un pourcentage sans regarder sur combien d'essais il a été obtenu. $75$ % de $8$ lancers, c'est seulement $2$ faces de plus que les $4$ attendues.\nRéponse : a) $157$ séries ; b) environ une sur six ; c) Nora ne peut rien conclure.",
           schema: barres([{ label: "0 à 2", value: 130 }, { label: "3", value: 209 }, { label: "4", value: 279 }, { label: "5", value: 225 }, { label: "6 à 8", value: 157 }], 4),
           micros: ["proba_frequence_echantillon"],
         },
@@ -338,7 +338,7 @@ export const exercicesFrequences4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Ana, Ben et Chloé lancent chacun un dé $300$ fois et suivent la fréquence du $6$. Après $30$ lancers, Ana a obtenu $10$ six, Ben $1$ et Chloé $5$. Après $300$ lancers : Ana $49$, Ben $46$ et Chloé $50$.\na) Calculer les trois fréquences après $30$ lancers, au centième.\nb) Même question après $300$ lancers.\nc) Comparer à la probabilité d'obtenir $6$. Que montre la courbe ?",
+            "Ana, Ben et Chloé lancent chacun un dé $300$ fois et suivent la fréquence du $6$. Après $30$ lancers, Ana a obtenu $10$ six, Ben $1$ et Chloé $5$. Après $300$ lancers : Ana $49$, Ben $46$ et Chloé $50$.\na) Calculer les trois fréquences après $30$ lancers, au centième.\nb) Même question après $300$ lancers.\nc) Comparer ces fréquences à la probabilité d'obtenir $6$.\nd) Que montre la courbe ?",
           reponses: [
             { question: "a) Ana", attendu: "0,33", tolerance: 0.005 },
             { question: "a) Ben", attendu: "0,03", tolerance: 0.005 },
@@ -346,37 +346,37 @@ export const exercicesFrequences4e: FicheExercicesData = {
             { question: "b) Ana", attendu: "0,16", tolerance: 0.005 },
             { question: "b) Ben", attendu: "0,15", tolerance: 0.005 },
             { question: "b) Chloé", attendu: "0,17", tolerance: 0.005 },
-            { question: "c) P(6)", attendu: "1/6" },
+            { question: "c)", attendu: "1/6" },
           ],
           correction:
-            "a) Je divise par $30$ : Ana $\\dfrac{10}{30} \\approx 0{,}33$ ; Ben $\\dfrac{1}{30} \\approx 0{,}03$ ; Chloé $\\dfrac{5}{30} \\approx 0{,}17$. Les fréquences sont très éloignées : de $0{,}03$ à $0{,}33$.\nb) Je divise par $300$ : Ana $\\dfrac{49}{300} \\approx 0{,}16$ ; Ben $\\dfrac{46}{300} \\approx 0{,}15$ ; Chloé $\\dfrac{50}{300} \\approx 0{,}17$. Elles sont maintenant très proches.\nc) Le dé est équilibré : $P(6) = \\dfrac{1}{6} \\approx 0{,}17$. Les trois courbes (Ana en bleu, Ben en orange, Chloé en vert) partent dans tous les sens, puis se resserrent autour de la ligne pointillée.\n⛔ Le piège : croire, après $30$ lancers, que le dé d'Ana favorise le $6$ et que celui de Ben le boude. Sur $30$ lancers, le hasard écarte beaucoup les fréquences.\nRéponse : de $0{,}03$ à $0{,}33$ après $30$ lancers, de $0{,}15$ à $0{,}17$ après $300$ : plus on répète, plus les fréquences se rapprochent de $\\dfrac{1}{6}$.",
+            "a) Je divise par $30$ : Ana $\\dfrac{10}{30} \\approx 0{,}33$ ; Ben $\\dfrac{1}{30} \\approx 0{,}03$ ; Chloé $\\dfrac{5}{30} \\approx 0{,}17$. Les fréquences sont très éloignées : de $0{,}03$ à $0{,}33$.\nb) Je divise par $300$ : Ana $\\dfrac{49}{300} \\approx 0{,}16$ ; Ben $\\dfrac{46}{300} \\approx 0{,}15$ ; Chloé $\\dfrac{50}{300} \\approx 0{,}17$. Elles sont maintenant très proches.\nc) Le dé est équilibré : $P(6) = \\dfrac{1}{6} \\approx 0{,}17$ : après $300$ lancers, les trois fréquences en sont très proches.\nd) Les trois courbes (Ana en bleu, Ben en orange, Chloé en vert) partent dans tous les sens, puis se resserrent autour de la ligne pointillée.\n⛔ Le piège : croire, après $30$ lancers, que le dé d'Ana favorise le $6$ et que celui de Ben le boude. Sur $30$ lancers, le hasard écarte beaucoup les fréquences.\nRéponse : de $0{,}03$ à $0{,}33$ après $30$ lancers, de $0{,}15$ à $0{,}17$ après $300$ : plus on répète, plus les fréquences se rapprochent de $\\dfrac{1}{6}$.",
           schema: courbe([{ tirages: T9A, succes: "6", couleur: BLEU }, { tirages: T9B, succes: "6", couleur: ORANGE }, { tirages: T9C, succes: "6", couleur: VERT }], { valeur: 1 / 6, label: "1/6" }, { ymax: 0.5, pasY: 0.1, pasX: 50 }),
           micros: ["proba_frequence_repeter", "proba_frequence_comparer"],
         },
         {
           enonce:
-            "Sur $40$ jours, le bulletin météo d'une ville a annoncé « $30$ % de risque de pluie ». Il a plu $13$ de ces $40$ jours.\na) Calculer la fréquence des jours de pluie parmi ces $40$ jours.\nb) Combien de jours de pluie la prévision laissait-elle attendre ? Est-elle fiable ?\nc) Dans une autre ville, sur $40$ jours annoncés à $30$ %, il a plu $26$ jours. Qu'en penser ?",
+            "Sur $40$ jours, le bulletin météo d'une ville a annoncé « $30$ % de risque de pluie ». Il a plu $13$ de ces $40$ jours.\na) Calculer la fréquence des jours de pluie parmi ces $40$ jours.\nb) Combien de jours de pluie la prévision laissait-elle attendre ?\nc) Avec $13$ jours de pluie, la prévision est-elle fiable ?\nd) Dans une autre ville, sur $40$ jours annoncés à $30$ %, il a plu $26$ jours. Qu'en penser ?",
           reponses: [
             { question: "a)", attendu: ["0,325", "32,5%"] },
-            { question: "b) jours", attendu: "12" },
-            { question: "b) fiable", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $\\dfrac{13}{40} = 0{,}325$, soit $32{,}5$ %.\nb) « $30$ % de risque » annonce qu'il pleut environ $3$ jours sur $10$ : sur $40$ jours, $40 \\times 0{,}3 = 12$ jours. On en a vu $13$ : un seul jour d'écart. La prévision est fiable.\nc) $\\dfrac{26}{40} = 0{,}65$, soit $65$ %, alors qu'on attendait $12$ jours : $14$ jours de trop, plus du double. Sur $40$ jours, un écart aussi grand fait douter : dans cette ville, la prévision annonce trop peu de pluie.\n⛔ Le piège : dire « on annonçait $30$ %, il a plu, donc la météo s'est trompée ». Une probabilité de $0{,}3$ n'interdit pas la pluie : elle se juge sur BEAUCOUP de jours, pas sur un seul.\nRéponse : $0{,}325$, proche de $0{,}3$ : la prévision est fiable ; $0{,}65$ dans l'autre ville : on peut douter.",
+            "a) $\\dfrac{13}{40} = 0{,}325$, soit $32{,}5$ %.\nb) « $30$ % de risque » annonce qu'il pleut environ $3$ jours sur $10$ : sur $40$ jours, $40 \\times 0{,}3 = 12$ jours.\nc) On en a vu $13$ : un seul jour d'écart. La prévision est fiable.\nd) $\\dfrac{26}{40} = 0{,}65$, soit $65$ %, alors qu'on attendait $12$ jours : $14$ jours de trop, plus du double. Sur $40$ jours, un écart aussi grand fait douter : dans cette ville, la prévision annonce trop peu de pluie.\n⛔ Le piège : dire « on annonçait $30$ %, il a plu, donc la météo s'est trompée ». Une probabilité de $0{,}3$ n'interdit pas la pluie : elle se juge sur BEAUCOUP de jours, pas sur un seul.\nRéponse : a) $0{,}325$ ; b) $12$ jours ; c) $0{,}325$ est proche de $0{,}3$ : la prévision est fiable ; d) $0{,}65$ dans l'autre ville : on peut douter.",
           schema: barres([{ label: "attendu", value: 12 }, { label: "ville 1", value: 13 }, { label: "ville 2", value: 26 }], 2),
           micros: ["proba_frequence_comparer", "proba_frequence_echantillon"],
         },
         {
           enonce:
-            "Deux basketteuses tirent des lancers francs. Léna en a réussi $18$ sur $20$ pendant un match. Maëlle en a réussi $312$ sur $400$ pendant la saison.\na) Calculer la fréquence de réussite de chacune.\nb) Laquelle de ces deux fréquences estime le mieux la chance de réussite de la joueuse ? Pourquoi ?\nc) L'entraîneur affirme : « Léna tire mieux que Maëlle ». Peut-il l'affirmer ?",
+            "Deux basketteuses tirent des lancers francs. Léna en a réussi $18$ sur $20$ pendant un match. Maëlle en a réussi $312$ sur $400$ pendant la saison.\na) Calculer la fréquence de réussite de chacune.\nb) Laquelle de ces deux fréquences estime le mieux la chance de réussite de la joueuse ?\nc) Justifier la réponse au b).\nd) L'entraîneur affirme : « Léna tire mieux que Maëlle ». Peut-il l'affirmer ?",
           reponses: [
             { question: "a) Léna", attendu: ["0,9", "90%"] },
             { question: "a) Maëlle", attendu: ["0,78", "78%"] },
             { question: "b)", attendu: ["Maëlle", "celle de Maëlle"] },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) Léna : $\\dfrac{18}{20} = 0{,}9$, soit $90$ %. Maëlle : $\\dfrac{312}{400} = 0{,}78$, soit $78$ %.\nb) Celle de Maëlle : elle repose sur $400$ tirs. Pour Léna, un seul tir de plus ou de moins change la fréquence de $\\dfrac{1}{20} = 0{,}05$, soit $5$ points ; pour Maëlle, de $\\dfrac{1}{400} = 0{,}0025$ seulement.\nc) Non. Les $90$ % de Léna ont été obtenus en un seul match : un bon jour peut suffire à les expliquer. Pour comparer, il faudrait suivre Léna sur des centaines de tirs, elle aussi.\n⛔ Le piège : comparer deux pourcentages sans regarder sur combien d'essais chacun a été mesuré.\nRéponse : $0{,}9$ et $0{,}78$ ; l'estimation de Maëlle est la plus fiable ; on ne peut pas dire que Léna tire mieux.",
+            "a) Léna : $\\dfrac{18}{20} = 0{,}9$, soit $90$ %. Maëlle : $\\dfrac{312}{400} = 0{,}78$, soit $78$ %.\nb) Celle de Maëlle.\nc) Elle repose sur $400$ tirs. Pour Léna, un seul tir de plus ou de moins change la fréquence de $\\dfrac{1}{20} = 0{,}05$, soit $5$ points ; pour Maëlle, de $\\dfrac{1}{400} = 0{,}0025$ seulement.\nd) Non. Les $90$ % de Léna ont été obtenus en un seul match : un bon jour peut suffire à les expliquer. Pour comparer, il faudrait suivre Léna sur des centaines de tirs, elle aussi.\n⛔ Le piège : comparer deux pourcentages sans regarder sur combien d'essais chacun a été mesuré.\nRéponse : a) $0{,}9$ et $0{,}78$ ; b) l'estimation de Maëlle est la plus fiable ; c) elle repose sur $400$ tirs ; d) on ne peut pas dire que Léna tire mieux.",
           schema: tableauProba(["joueuse", "réussis", "tirs", "fréquence"], [["Léna", "18", "20", "0,9"], ["Maëlle", "312", "400", "0,78"]], [[1, 2]]),
           micros: ["proba_frequence_calculer", "proba_frequence_echantillon"],
         },
@@ -395,15 +395,15 @@ export const exercicesFrequences4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Hugo simule $10\\,000$ lancers d'une pièce équilibrée. Après $100$ lancers, il a $55$ piles ; après $1\\,000$ lancers, $480$ piles ; après $10\\,000$ lancers, $5\\,057$ piles. Il affirme : « plus on lance, plus le nombre de piles se rapproche de la moitié des lancers ».\na) Pour chaque étape, calculer l'écart entre le nombre de piles et la moitié des lancers.\nb) Calculer la fréquence de pile à chaque étape, puis son écart à $0{,}5$.\nc) Hugo a-t-il raison ? Qu'est-ce qui se rapproche vraiment ?",
+            "Hugo simule $10\\,000$ lancers d'une pièce équilibrée. Après $100$ lancers, il a $55$ piles ; après $1\\,000$ lancers, $480$ piles ; après $10\\,000$ lancers, $5\\,057$ piles. Il affirme : « plus on lance, plus le nombre de piles se rapproche de la moitié des lancers ».\na) Pour chaque étape, calculer l'écart entre le nombre de piles et la moitié des lancers.\nb) Calculer la fréquence de pile à chaque étape.\nc) Calculer l'écart entre chacune de ces fréquences et $0{,}5$.\nd) Hugo a-t-il raison ?\ne) Quand on lance plus, qu'est-ce qui se rapproche vraiment de la moitié ?",
           reponses: [
             { question: "a)", attendu: "5 ; 20 ; 57" },
-            { question: "b) fréq.", attendu: "0,55 ; 0,48 ; 0,5057" },
-            { question: "b) écarts", attendu: "0,05 ; 0,02 ; 0,0057" },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "0,55 ; 0,48 ; 0,5057" },
+            { question: "c)", attendu: "0,05 ; 0,02 ; 0,0057" },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) La moitié des lancers : $50$, $500$, puis $5\\,000$. Écarts : $55 - 50 = 5$ ; $500 - 480 = 20$ ; $5\\,057 - 5\\,000 = 57$. L'écart en nombre de piles GRANDIT.\nb) Fréquences : $\\dfrac{55}{100} = 0{,}55$ ; $\\dfrac{480}{1\\,000} = 0{,}48$ ; $\\dfrac{5\\,057}{10\\,000} = 0{,}5057$. Écarts à $0{,}5$ : $0{,}05$ ; $0{,}02$ ; $0{,}0057$. L'écart en fréquence DIMINUE.\nc) Hugo se trompe : le nombre de piles ne « rattrape » pas la moitié, son écart peut même grandir. C'est la FRÉQUENCE qui se rapproche de $0{,}5$ : $57$ piles de trop, c'est beaucoup, mais rapporté à $10\\,000$ lancers, c'est très peu.\n⛔ Le piège : croire que le hasard se corrige. Il ne se corrige pas, il se moyenne.\nRéponse : écarts de $5$, $20$ puis $57$ piles ; écarts de fréquence de $0{,}05$, $0{,}02$ puis $0{,}0057$ : c'est la fréquence qui se rapproche de la probabilité.",
+            "a) La moitié des lancers : $50$, $500$, puis $5\\,000$. Écarts : $55 - 50 = 5$ ; $500 - 480 = 20$ ; $5\\,057 - 5\\,000 = 57$. L'écart en nombre de piles GRANDIT.\nb) Fréquences : $\\dfrac{55}{100} = 0{,}55$ ; $\\dfrac{480}{1\\,000} = 0{,}48$ ; $\\dfrac{5\\,057}{10\\,000} = 0{,}5057$.\nc) Écarts à $0{,}5$ : $0{,}05$ ; $0{,}02$ ; $0{,}0057$. L'écart en fréquence DIMINUE.\nd) Hugo se trompe : le nombre de piles ne « rattrape » pas la moitié, son écart peut même grandir.\ne) C'est la FRÉQUENCE qui se rapproche de $0{,}5$ : $57$ piles de trop, c'est beaucoup, mais rapporté à $10\\,000$ lancers, c'est très peu.\n⛔ Le piège : croire que le hasard se corrige. Il ne se corrige pas, il se moyenne.\nRéponse : a) écarts de $5$, $20$ puis $57$ piles ; c) écarts de fréquence de $0{,}05$, $0{,}02$ puis $0{,}0057$ ; d) Hugo se trompe ; e) c'est la fréquence qui se rapproche de la probabilité.",
           schema: tableauProba(["lancers", "piles", "écart à la moitié", "fréquence"], [["100", "55", "5", "0,55"], ["1 000", "480", "20", "0,48"], ["10 000", "5 057", "57", "0,5057"]], [[2, 2], [2, 3]]),
           micros: ["proba_frequence_repeter", "proba_frequence_defi"],
         },
@@ -426,19 +426,19 @@ export const exercicesFrequences4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Inès et Karim soupçonnent chacun leur dé de favoriser le $6$. Inès lance le sien $30$ fois et obtient $8$ six. Karim lance le sien $600$ fois et obtient $140$ six.\na) Calculer les deux fréquences, au centième. Laquelle est la plus grande ?\nb) Combien de six attendait-on dans chaque cas avec un dé équilibré ? Combien y en a-t-il de trop ?\nc) On simule $1\\,000$ séries de $30$ lancers d'un dé équilibré : $101$ séries donnent $8$ six ou plus. On simule aussi $1\\,000$ séries de $600$ lancers : aucune ne dépasse $133$ six. Qui a de bonnes raisons de soupçonner son dé ?",
+            "Inès et Karim soupçonnent chacun leur dé de favoriser le $6$. Inès lance le sien $30$ fois et obtient $8$ six. Karim lance le sien $600$ fois et obtient $140$ six.\na) Calculer les deux fréquences, au centième.\nb) Laquelle de ces deux fréquences est la plus grande ?\nc) Combien de six attendait-on dans chaque cas avec un dé équilibré ?\nd) Combien de six y a-t-il de trop dans chaque cas ?\ne) On simule $1\\,000$ séries de $30$ lancers d'un dé équilibré : $101$ séries donnent $8$ six ou plus. On simule aussi $1\\,000$ séries de $600$ lancers : aucune ne dépasse $133$ six. Qui a de bonnes raisons de soupçonner son dé ?",
           reponses: [
             { question: "a) Inès", attendu: "0,27", tolerance: 0.005 },
             { question: "a) Karim", attendu: "0,23", tolerance: 0.005 },
-            { question: "a) plus", attendu: ["Inès", "celle d'Inès"] },
-            { question: "b) Inès", attendu: "5" },
-            { question: "b) Karim", attendu: "100" },
-            { question: "b) trop I", attendu: "3" },
-            { question: "b) trop K", attendu: "40" },
-            { question: "c)", attendu: ["Karim"] },
+            { question: "b)", attendu: ["Inès", "celle d'Inès"] },
+            { question: "c) Inès", attendu: "5" },
+            { question: "c) Karim", attendu: "100" },
+            { question: "d) Inès", attendu: "3" },
+            { question: "d) Karim", attendu: "40" },
+            { question: "e)", attendu: ["Karim"] },
           ],
           correction:
-            "a) Inès : $\\dfrac{8}{30} \\approx 0{,}27$. Karim : $\\dfrac{140}{600} \\approx 0{,}23$. La fréquence d'Inès est la plus grande.\nb) Avec un dé équilibré, on attend un sixième des lancers : $30 \\div 6 = 5$ six pour Inès, $600 \\div 6 = 100$ six pour Karim. Inès en a $3$ de trop ; Karim, $40$.\nc) Le résultat d'Inès arrive dans environ une série sur dix avec un dé équilibré : il ne prouve rien. Celui de Karim n'est arrivé dans aucune des $1\\,000$ séries : Karim a de bonnes raisons de soupçonner son dé.\n⛔ Le piège : croire que le plus gros pourcentage accuse le plus. C'est l'écart ET le nombre de lancers qui comptent, ensemble.\nRéponse : $0{,}27$ et $0{,}23$ ; $3$ et $40$ six de trop ; seul Karim peut soupçonner son dé.",
+            "a) Inès : $\\dfrac{8}{30} \\approx 0{,}27$. Karim : $\\dfrac{140}{600} \\approx 0{,}23$.\nb) La fréquence d'Inès est la plus grande.\nc) Avec un dé équilibré, on attend un sixième des lancers : $30 \\div 6 = 5$ six pour Inès, $600 \\div 6 = 100$ six pour Karim.\nd) Inès en a $3$ de trop ; Karim, $40$.\ne) Le résultat d'Inès arrive dans environ une série sur dix avec un dé équilibré : il ne prouve rien. Celui de Karim n'est arrivé dans aucune des $1\\,000$ séries : Karim a de bonnes raisons de soupçonner son dé.\n⛔ Le piège : croire que le plus gros pourcentage accuse le plus. C'est l'écart ET le nombre de lancers qui comptent, ensemble.\nRéponse : a) $0{,}27$ et $0{,}23$ ; b) celle d'Inès ; c) $5$ six pour Inès et $100$ pour Karim ; d) $3$ et $40$ six de trop ; e) seul Karim peut soupçonner son dé.",
           schema: tableauProba(["", "lancers", "six", "attendus", "de trop"], [["Inès", "30", "8", "5", "3"], ["Karim", "600", "140", "100", "40"]], [[1, 4]]),
           micros: ["proba_frequence_echantillon", "proba_frequence_comparer"],
         },
@@ -486,15 +486,15 @@ export const exercicesFrequences4e: FicheExercicesData = {
         {
           titre: "Les oiseaux des jardins",
           enonce:
-            "Chaque hiver, le Comptage national des oiseaux des jardins (LPO et Muséum national d'Histoire naturelle) invite chacun à compter pendant une heure les oiseaux de son jardin. Jade a compté $20$ oiseaux à sa mangeoire, dont $8$ mésanges bleues. Dans toute sa commune, les participants ont compté $1\\,500$ oiseaux, dont $270$ mésanges bleues.\na) Calculer la fréquence des mésanges bleues chez Jade, puis dans la commune.\nb) Jade affirme : « $40$ % des oiseaux de ma commune sont des mésanges bleues ». Qu'en penser ?\nc) Estimer la probabilité que le prochain oiseau observé à une mangeoire de la commune soit une mésange bleue.\nd) Sur $200$ oiseaux observés dans la commune, combien de mésanges bleues peut-on prévoir, environ ?",
+            "Chaque hiver, le Comptage national des oiseaux des jardins (LPO et Muséum national d'Histoire naturelle) invite chacun à compter pendant une heure les oiseaux de son jardin. Jade a compté $20$ oiseaux à sa mangeoire, dont $8$ mésanges bleues. Dans toute sa commune, les participants ont compté $1\\,500$ oiseaux, dont $270$ mésanges bleues.\na) Calculer la fréquence des mésanges bleues chez Jade.\nb) Calculer la fréquence des mésanges bleues dans la commune.\nc) Jade affirme : « $40$ % des oiseaux de ma commune sont des mésanges bleues ». Qu'en penser ?\nd) Estimer la probabilité que le prochain oiseau observé à une mangeoire de la commune soit une mésange bleue.\ne) Sur $200$ oiseaux observés dans la commune, combien de mésanges bleues peut-on prévoir, environ ?",
           reponses: [
-            { question: "a) Jade", attendu: ["0,4", "40%"] },
-            { question: "a) comm.", attendu: ["0,18", "18%"] },
-            { question: "c)", attendu: "0,18" },
-            { question: "d)", attendu: "36" },
+            { question: "a)", attendu: ["0,4", "40%"] },
+            { question: "b)", attendu: ["0,18", "18%"] },
+            { question: "d)", attendu: "0,18" },
+            { question: "e)", attendu: "36" },
           ],
           correction:
-            "a) Chez Jade : $\\dfrac{8}{20} = 0{,}4$, soit $40$ %. Dans la commune : $\\dfrac{270}{1\\,500} = 0{,}18$, soit $18$ %.\nb) Elle généralise à partir de $20$ oiseaux, vus à UNE seule mangeoire pendant une heure : c'est bien trop peu. Une mésange de plus ou de moins change sa fréquence de $5$ points. Le comptage de la commune, sur $1\\,500$ oiseaux, est bien plus fiable.\nc) J'estime la probabilité par la fréquence la plus fiable, celle de la commune : environ $0{,}18$.\nd) $200 \\times 0{,}18 = 36$ : environ $36$ mésanges bleues.\n⛔ Le piège : prendre la fréquence d'un petit comptage pour la vérité. Plus on compte d'oiseaux, plus l'estimation est sûre.\nRéponse : $0{,}4$ et $0{,}18$ ; Jade généralise trop vite ; probabilité estimée à $0{,}18$ ; environ $36$ mésanges bleues.",
+            "a) Chez Jade : $\\dfrac{8}{20} = 0{,}4$, soit $40$ %.\nb) Dans la commune : $\\dfrac{270}{1\\,500} = 0{,}18$, soit $18$ %.\nc) Elle généralise à partir de $20$ oiseaux, vus à UNE seule mangeoire pendant une heure : c'est bien trop peu. Une mésange de plus ou de moins change sa fréquence de $5$ points. Le comptage de la commune, sur $1\\,500$ oiseaux, est bien plus fiable.\nd) J'estime la probabilité par la fréquence la plus fiable, celle de la commune : environ $0{,}18$.\ne) $200 \\times 0{,}18 = 36$ : environ $36$ mésanges bleues.\n⛔ Le piège : prendre la fréquence d'un petit comptage pour la vérité. Plus on compte d'oiseaux, plus l'estimation est sûre.\nRéponse : $0{,}4$ et $0{,}18$ ; Jade généralise trop vite ; probabilité estimée à $0{,}18$ ; environ $36$ mésanges bleues.",
           // Les deux fréquences EN POURCENTAGE.
           schema: barres([{ label: "Jade", value: 40 }, { label: "commune", value: 18 }], 1),
           micros: ["proba_frequence_calculer", "proba_frequence_echantillon", "proba_frequence_defi"],
@@ -502,28 +502,28 @@ export const exercicesFrequences4e: FicheExercicesData = {
         {
           titre: "La séance de tirs au but",
           enonce:
-            "On admet qu'un tir au but est réussi avec la probabilité $0{,}75$ — trois sur quatre, l'ordre de grandeur des grands tournois. À l'entraînement, une équipe réussit $2$ tirs sur $5$. L'entraîneur s'alarme : « nos tireurs sont nuls ».\na) Calculer la fréquence de réussite de cette séance.\nb) On simule $1\\,000$ séances de $5$ tirs, chaque tir réussi avec la probabilité $0{,}75$ : $90$ séances donnent $2$ réussites ou moins, $268$ en donnent $3$, $384$ en donnent $4$ et $258$ en donnent $5$. Le résultat de l'équipe est-il rare ?\nc) Sur toute la saison, l'équipe a réussi $22$ tirs sur $40$. On simule $1\\,000$ saisons de $40$ tirs : seules $4$ donnent $22$ réussites ou moins. Calculer la fréquence de la saison, puis conclure.",
+            "On admet qu'un tir au but est réussi avec la probabilité $0{,}75$ — trois sur quatre, l'ordre de grandeur des grands tournois. À l'entraînement, une équipe réussit $2$ tirs sur $5$. L'entraîneur s'alarme : « nos tireurs sont nuls ».\na) Calculer la fréquence de réussite de cette séance.\nb) On simule $1\\,000$ séances de $5$ tirs, chaque tir réussi avec la probabilité $0{,}75$ : $90$ séances donnent $2$ réussites ou moins, $268$ en donnent $3$, $384$ en donnent $4$ et $258$ en donnent $5$. Le résultat de l'équipe est-il rare ?\nc) Sur toute la saison, l'équipe a réussi $22$ tirs sur $40$. On simule $1\\,000$ saisons de $40$ tirs : seules $4$ donnent $22$ réussites ou moins. Calculer la fréquence de la saison.\nd) Que peut-on conclure sur les tireurs de l'équipe ?",
           reponses: [
             { question: "a)", attendu: ["0,4", "40%"] },
             { question: "b)", attendu: ["non", "faux"] },
             { question: "c)", attendu: ["0,55", "55%"] },
           ],
           correction:
-            "a) $\\dfrac{2}{5} = 0{,}4$, soit $40$ %, contre $75$ % attendus.\nb) $90$ séances sur $1\\,000$, environ une sur dix, donnent $2$ réussites ou moins : c'est un mauvais jour, pas une preuve. Sur $5$ tirs, on ne peut rien conclure.\nc) $\\dfrac{22}{40} = 0{,}55$, soit $55$ %. Si la vraie probabilité était $0{,}75$, cela n'arriverait que dans $4$ saisons sur $1\\,000$ : c'est très rare. Cette fois, l'entraîneur a de bonnes raisons de penser que ses tireurs réussissent moins de trois tirs sur quatre.\n⭐ L'écart de la saison ($20$ points) est plus petit que celui de la séance ($35$ points), et pourtant c'est lui qui accuse : il tient sur $40$ tirs.\n⛔ Le piège : juger sur une seule séance de $5$ tirs.\nRéponse : $0{,}4$, un résultat courant (une séance sur dix) ; $0{,}55$ sur la saison, très rare : là, on peut douter.",
+            "a) $\\dfrac{2}{5} = 0{,}4$, soit $40$ %, contre $75$ % attendus.\nb) $90$ séances sur $1\\,000$, environ une sur dix, donnent $2$ réussites ou moins : c'est un mauvais jour, pas une preuve. Sur $5$ tirs, on ne peut rien conclure.\nc) $\\dfrac{22}{40} = 0{,}55$, soit $55$ %.\nd) Si la vraie probabilité était $0{,}75$, cela n'arriverait que dans $4$ saisons sur $1\\,000$ : c'est très rare. Cette fois, l'entraîneur a de bonnes raisons de penser que ses tireurs réussissent moins de trois tirs sur quatre.\n⭐ L'écart de la saison ($20$ points) est plus petit que celui de la séance ($35$ points), et pourtant c'est lui qui accuse : il tient sur $40$ tirs.\n⛔ Le piège : juger sur une seule séance de $5$ tirs.\nRéponse : $0{,}4$, un résultat courant (une séance sur dix) ; $0{,}55$ sur la saison, très rare : là, on peut douter.",
           schema: barres([{ label: "0 à 2", value: 90 }, { label: "3", value: 268 }, { label: "4", value: 384 }, { label: "5", value: 258 }], 0),
           micros: ["proba_frequence_echantillon", "proba_frequence_defi"],
         },
         {
           titre: "La pièce de l'arbitre",
           enonce:
-            "Avant chaque match de rugby, l'arbitre lance une pièce pour choisir qui donne le coup d'envoi. Un capitaine a vu la pièce tomber $4$ fois sur pile en $6$ matchs : « elle est truquée ! » La ligue fait lancer la même pièce $600$ fois : elle tombe $400$ fois sur pile.\na) Calculer la fréquence de pile dans les deux cas. Que remarque-t-on ?\nb) On simule $1\\,000$ séries de $6$ lancers d'une pièce équilibrée ; le diagramme donne le nombre de séries selon le nombre de piles. Combien de séries ont donné au moins $4$ piles ?\nc) On simule aussi $1\\,000$ séries de $600$ lancers : le nombre de piles y va de $264$ à $343$. Que conclure dans chacun des deux cas ?",
+            "Avant chaque match de rugby, l'arbitre lance une pièce pour choisir qui donne le coup d'envoi. Un capitaine a vu la pièce tomber $4$ fois sur pile en $6$ matchs : « elle est truquée ! » La ligue fait lancer la même pièce $600$ fois : elle tombe $400$ fois sur pile.\na) Calculer la fréquence de pile dans les deux cas.\nb) Que remarque-t-on ?\nc) On simule $1\\,000$ séries de $6$ lancers d'une pièce équilibrée ; le diagramme donne le nombre de séries selon le nombre de piles. Combien de séries ont donné au moins $4$ piles ?\nd) On simule aussi $1\\,000$ séries de $600$ lancers : le nombre de piles y va de $264$ à $343$. Que conclure dans chacun des deux cas ?",
           reponses: [
             { question: "a) capit.", attendu: "2/3", tolerance: 0.005 },
             { question: "a) ligue", attendu: "2/3", tolerance: 0.005 },
-            { question: "b)", attendu: "315" },
+            { question: "c)", attendu: "315" },
           ],
           correction:
-            "a) $\\dfrac{4}{6} = \\dfrac{2}{3} \\approx 0{,}67$ et $\\dfrac{400}{600} = \\dfrac{2}{3} \\approx 0{,}67$ : exactement la même fréquence.\nb) J'additionne les barres de $4$, $5$ et $6$ piles : $200 + 101 + 14 = 315$ séries sur $1\\,000$, environ une sur trois.\nc) Pour le capitaine : $4$ piles sur $6$ arrive environ une fois sur trois avec une pièce équilibrée. Ses $6$ matchs ne prouvent RIEN.\nPour la ligue : en $1\\,000$ séries de $600$ lancers, jamais plus de $343$ piles. $400$ est très loin au-dessus : on attendait $300$ piles, il y en a $100$ de trop. Cette fois, la pièce est très probablement truquée.\n⛔ Le piège : croire que la même fréquence mène à la même conclusion. $6$ lancers donnant $4$ piles ne prouvent rien ; $600$ lancers donnant $400$ piles accusent la pièce.\nRéponse : même fréquence, $\\dfrac{2}{3}$ ; $315$ séries sur $1\\,000$ ; le capitaine ne peut rien conclure, la ligue peut soupçonner la pièce.",
+            "a) $\\dfrac{4}{6} = \\dfrac{2}{3} \\approx 0{,}67$ et $\\dfrac{400}{600} = \\dfrac{2}{3} \\approx 0{,}67$.\nb) C'est exactement la même fréquence.\nc) J'additionne les barres de $4$, $5$ et $6$ piles : $200 + 101 + 14 = 315$ séries sur $1\\,000$, environ une sur trois.\nd) Pour le capitaine : $4$ piles sur $6$ arrive environ une fois sur trois avec une pièce équilibrée. Ses $6$ matchs ne prouvent RIEN.\nPour la ligue : en $1\\,000$ séries de $600$ lancers, jamais plus de $343$ piles. $400$ est très loin au-dessus : on attendait $300$ piles, il y en a $100$ de trop. Cette fois, la pièce est très probablement truquée.\n⛔ Le piège : croire que la même fréquence mène à la même conclusion. $6$ lancers donnant $4$ piles ne prouvent rien ; $600$ lancers donnant $400$ piles accusent la pièce.\nRéponse : même fréquence, $\\dfrac{2}{3}$ ; $315$ séries sur $1\\,000$ ; le capitaine ne peut rien conclure, la ligue peut soupçonner la pièce.",
           schema: (
             <div className="grid gap-2">
               {barres([{ label: "0", value: 17 }, { label: "1", value: 99 }, { label: "2", value: 248 }, { label: "3", value: 321 }, { label: "4", value: 200 }, { label: "5", value: 101 }, { label: "6", value: 14 }], 4)}

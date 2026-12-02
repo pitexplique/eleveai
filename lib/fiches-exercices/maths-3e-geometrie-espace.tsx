@@ -544,15 +544,15 @@ export const exercicesGeometrieEspace3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un prisme droit ABCDEF a pour bases les triangles ABC et DEF. Ses arêtes latérales sont [AD], [BE] et [CF].\na) Combien a-t-il de faces ? De quelles formes ?\nb) Combien a-t-il d'arêtes ? De sommets ?\nc) Dans la représentation habituelle, combien d'arêtes sont dessinées en pointillés ?\nd) Vérifier que faces − arêtes + sommets = 2.",
+            "Un prisme droit ABCDEF a pour bases les triangles ABC et DEF. Ses arêtes latérales sont [AD], [BE] et [CF].\na) Combien a-t-il de faces ?\nb) De quelles formes sont ces faces ?\nc) Combien a-t-il d'arêtes ?\nd) Combien a-t-il de sommets ?\ne) Dans la représentation habituelle, combien d'arêtes sont dessinées en pointillés ?\nf) Vérifier que faces − arêtes + sommets = 2.",
           reponses: [
             { question: "a)", attendu: "5" },
-            { question: "b) arêt.", attendu: "9" },
-            { question: "b) somm.", attendu: "6" },
-            { question: "c)", attendu: "3" },
+            { question: "c)", attendu: "9" },
+            { question: "d)", attendu: "6" },
+            { question: "e)", attendu: "3" },
           ],
           correction:
-            "a) Deux bases triangulaires, ABC et DEF, plus une face rectangulaire par côté du triangle : 3 rectangles. En tout 2 + 3 = 5 faces.\nb) Chaque triangle a 3 arêtes, et 3 arêtes relient les deux bases, [AD], [BE] et [CF] : 6 + 3 = 9 arêtes. Chaque triangle a 3 sommets : 3 + 3 = 6 sommets.\nc) Sur le dessin, le sommet D est derrière : ses trois arêtes, [AD], [DE] et [DF], sont cachées. 3 pointillés, et 9 − 3 = 6 traits pleins.\nd) $5 - 9 + 6 = 2$. Le compte est cohérent.\n⛔ Le piège : ne compter que les traits pleins et trouver 6 arêtes. Je compte sur le SOLIDE, pas sur ce que je vois.\nRéponse : 5 faces (2 triangles et 3 rectangles), 9 arêtes, 6 sommets, dont 3 arêtes cachées.",
+            "a) Deux bases, plus une face latérale par côté du triangle de base, soit 3 faces latérales. En tout 2 + 3 = 5 faces.\nb) Les deux bases, ABC et DEF, sont des triangles ; les 3 faces latérales sont des rectangles.\nc) Chaque triangle a 3 arêtes, et 3 arêtes relient les deux bases, [AD], [BE] et [CF] : 6 + 3 = 9 arêtes.\nd) Chaque triangle a 3 sommets : 3 + 3 = 6 sommets.\ne) Sur le dessin, le sommet D est derrière : ses trois arêtes, [AD], [DE] et [DF], sont cachées. 3 pointillés, et 9 − 3 = 6 traits pleins.\nf) $5 - 9 + 6 = 2$. Le compte est cohérent.\n⛔ Le piège : ne compter que les traits pleins et trouver 6 arêtes. Je compte sur le SOLIDE, pas sur ce que je vois.\nRéponse : a) 5 faces ; b) 2 triangles et 3 rectangles ; c) 9 arêtes ; d) 6 sommets ; e) 3 arêtes cachées ; f) $5 - 9 + 6 = 2$.",
           schema: solide({ sommets: { A: [0, 0, 0], B: [4, 0, 0], C: [2, 0, 3], D: [0, 5, 0], E: [4, 5, 0], F: [2, 5, 3] }, aretes: ["AB", "BC", "CA", "DE", "EF", "FD", "AD", "BE", "CF"], cachees: ["AD", "DE", "FD"], noms: true }),
           micros: ["volume_solide_reconnaitre", "volume_representation"],
         },
@@ -602,44 +602,44 @@ export const exercicesGeometrieEspace3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Paris a pour coordonnées géographiques (49° N ; 2° E) et Sydney (34° S ; 151° E).\na) Paris est-elle au nord ou au sud de l'équateur ? À l'est ou à l'ouest du méridien de Greenwich ?\nb) Même question pour Sydney.\nc) Un élève écrit Paris (2° N ; 49° E). Où tomberait ce point ?",
+            "Paris a pour coordonnées géographiques (49° N ; 2° E) et Sydney (34° S ; 151° E).\na) Paris est-elle au nord ou au sud de l'équateur ?\nb) Paris est-elle à l'est ou à l'ouest du méridien de Greenwich ?\nc) Sydney est-elle au nord ou au sud de l'équateur ?\nd) Sydney est-elle à l'est ou à l'ouest du méridien de Greenwich ?\ne) Un élève écrit Paris (2° N ; 49° E). Où tomberait ce point ?",
           reponses: [
-            { question: "a) N/S", attendu: ["nord", "au nord"] },
-            { question: "a) E/O", attendu: ["est", "à l'est"] },
-            { question: "b) N/S", attendu: ["sud", "au sud"] },
-            { question: "b) E/O", attendu: ["est", "à l'est"] },
+            { question: "a)", attendu: ["nord", "au nord"] },
+            { question: "b)", attendu: ["est", "à l'est"] },
+            { question: "c)", attendu: ["sud", "au sud"] },
+            { question: "d)", attendu: ["est", "à l'est"] },
           ],
           correction:
-            "La latitude se lit EN PREMIER : c'est l'écart à l'équateur, vers le Nord (N) ou vers le Sud (S). La longitude vient ensuite : l'écart au méridien de Greenwich, vers l'Est (E) ou vers l'Ouest (O).\na) Paris (49° N ; 2° E) : N, donc au nord de l'équateur ; E, donc à l'est de Greenwich, de très peu.\nb) Sydney (34° S ; 151° E) : S, donc au sud de l'équateur ; E, donc à l'est de Greenwich, presque à l'opposé (151° sur 180°).\nc) (2° N ; 49° E) voudrait dire 2° au nord de l'équateur et 49° à l'est de Greenwich : en plein océan Indien, au large de la Somalie, à plus de 5 000 km de Paris.\n⭐ Sur le dessin, les 49° de Paris sont un ANGLE, mesuré au centre de la Terre à partir de l'équateur.\n⛔ Le piège : inverser latitude et longitude. L'ordre est toujours (latitude ; longitude), comme sur un GPS.\nRéponse : Paris est au nord de l'équateur et à l'est de Greenwich ; Sydney est au sud de l'équateur et à l'est de Greenwich.",
+            "La latitude se lit EN PREMIER : c'est l'écart à l'équateur, vers le Nord (N) ou vers le Sud (S). La longitude vient ensuite : l'écart au méridien de Greenwich, vers l'Est (E) ou vers l'Ouest (O).\na) Paris (49° N ; 2° E) : N, donc au nord de l'équateur.\nb) Pour Paris, E : à l'est de Greenwich, de très peu.\nc) Sydney (34° S ; 151° E) : S, donc au sud de l'équateur.\nd) Pour Sydney, E : à l'est de Greenwich, presque à l'opposé (151° sur 180°).\ne) (2° N ; 49° E) voudrait dire 2° au nord de l'équateur et 49° à l'est de Greenwich : en plein océan Indien, au large de la Somalie, à plus de 5 000 km de Paris.\n⭐ Sur le dessin, les 49° de Paris sont un ANGLE, mesuré au centre de la Terre à partir de l'équateur.\n⛔ Le piège : inverser latitude et longitude. L'ordre est toujours (latitude ; longitude), comme sur un GPS.\nRéponse : a) Paris est au nord de l'équateur ; b) Paris est à l'est de Greenwich ; c) Sydney est au sud de l'équateur ; d) Sydney est à l'est de Greenwich ; e) en plein océan Indien.",
           schema: globe({ centre: -48, paralleles: [0], meridiens: [0], villes: [{ nom: "Paris", lat: 49, lon: 2, angle: true }] }, "en orange l'équateur, en vert le méridien de Greenwich"),
           micros: ["volume_representation"],
         },
         {
           enonce:
-            "a) Quito, capitale de l'Équateur, a pour latitude 0°. Sur quelle ligne se trouve-t-elle ?\nb) L'observatoire de Greenwich, à Londres, a pour longitude 0°. Quelle ligne passe par lui ?\nc) Quelle est la latitude du pôle Nord ? Peut-on donner sa longitude ?\nd) Une latitude peut-elle valoir 120° ? Et une longitude ?",
+            "a) Quito, capitale de l'Équateur, a pour latitude 0°. Sur quelle ligne se trouve-t-elle ?\nb) L'observatoire de Greenwich, à Londres, a pour longitude 0°. Quelle ligne passe par lui ?\nc) Quelle est la latitude du pôle Nord ?\nd) Peut-on donner la longitude du pôle Nord ?\ne) Une latitude peut-elle valoir 120° ?\nf) Une longitude peut-elle valoir 120° ?",
           reponses: [
             { question: "a)", attendu: ["équateur", "l'équateur"] },
             { question: "b)", attendu: ["méridien de Greenwich", "le méridien de Greenwich", "Greenwich"] },
-            { question: "c) lat.", attendu: ["90° N", "90 N", "90°", "90"] },
-            { question: "d) lat.", attendu: ["non", "faux"] },
-            { question: "d) long.", attendu: ["oui", "vrai"] },
+            { question: "c)", attendu: ["90° N", "90 N", "90°", "90"] },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Latitude 0° : Quito est sur l'équateur, la ligne des points à 0° de latitude. Le pays porte d'ailleurs son nom.\nb) Longitude 0° : c'est le méridien de Greenwich, le méridien d'origine, choisi en 1884.\nc) Le pôle Nord est le point le plus éloigné de l'équateur vers le Nord : 90° N. Tous les méridiens s'y rejoignent : sa longitude n'est pas définie, n'importe laquelle convient.\nd) Une latitude va de 0° à 90°, vers le Nord ou vers le Sud : 120° est impossible. Une longitude va de 0° à 180°, vers l'Est ou vers l'Ouest : 120° E existe, ce méridien traverse la Chine.\n⛔ Le piège : donner la même étendue aux deux. La latitude s'arrête à 90° (au pôle), la longitude à 180° (de l'autre côté de la Terre).\nRéponse : l'équateur ; le méridien de Greenwich ; 90° N, longitude quelconque ; une latitude de 120° est impossible, une longitude de 120° est possible.",
+            "a) Latitude 0° : Quito est sur l'équateur, la ligne des points à 0° de latitude. Le pays porte d'ailleurs son nom.\nb) Longitude 0° : c'est le méridien de Greenwich, le méridien d'origine, choisi en 1884.\nc) Le pôle Nord est le point le plus éloigné de l'équateur vers le Nord : 90° N.\nd) Tous les méridiens s'y rejoignent : sa longitude n'est pas définie, n'importe laquelle convient.\ne) Une latitude va de 0° à 90°, vers le Nord ou vers le Sud : 120° est impossible.\nf) Une longitude va de 0° à 180°, vers l'Est ou vers l'Ouest : 120° E existe, ce méridien traverse la Chine.\n⛔ Le piège : donner la même étendue aux deux. La latitude s'arrête à 90° (au pôle), la longitude à 180° (de l'autre côté de la Terre).\nRéponse : a) l'équateur ; b) le méridien de Greenwich ; c) 90° N ; d) non, sa longitude n'est pas définie, n'importe laquelle convient ; e) non, une latitude de 120° est impossible ; f) oui, une longitude de 120° est possible.",
           schema: globe({ centre: -40, paralleles: [0], meridiens: [0], villes: [{ nom: "Quito", lat: 0, lon: -79 }, { nom: "Greenwich", lat: 51, lon: 0 }] }, "en orange l'équateur, en vert le méridien de Greenwich"),
           micros: ["volume_representation"],
         },
         {
           enonce:
-            "On assimile la Terre à une sphère.\na) Un parallèle est la section de la sphère par un plan. Lequel ? Quelle est la forme de la section ?\nb) Quel est le plus grand des parallèles ?\nc) Le parallèle 60° N est-il plus long ou plus court que l'équateur ?\nd) Un méridien est-il aussi lié à une section de la sphère ? Par quel plan ?",
+            "On assimile la Terre à une sphère.\na) Un parallèle est la section de la sphère par un plan. Quel est ce plan ?\nb) Quelle est la forme de cette section ?\nc) Quel est le plus grand des parallèles ?\nd) Le parallèle 60° N est-il plus long ou plus court que l'équateur ?\ne) Un méridien est-il aussi lié à une section de la sphère ?\nf) Par quel plan coupe-t-on la sphère pour obtenir un méridien ?",
           reponses: [
-            { question: "a) forme", attendu: ["cercle", "un cercle"] },
-            { question: "b)", attendu: ["équateur", "l'équateur"] },
-            { question: "c)", attendu: ["plus court", "court"] },
-            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["cercle", "un cercle"] },
+            { question: "c)", attendu: ["équateur", "l'équateur"] },
+            { question: "d)", attendu: ["plus court", "court"] },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Un parallèle est l'ensemble des points de même latitude. C'est la section de la sphère par un plan PARALLÈLE au plan de l'équateur : un cercle.\nb) Le plus grand est l'équateur : son plan passe par le centre de la Terre, et c'est la coupe par le centre qui donne le plus grand cercle. On l'appelle un grand cercle.\nc) Plus court. En montant vers le pôle, les plans de coupe s'éloignent du centre et les cercles rétrécissent, jusqu'au pôle, où il ne reste qu'un point. Le parallèle 60° N mesure même la moitié de l'équateur : environ 20 000 km.\nd) Oui : un méridien est la moitié de la section de la sphère par un plan qui contient l'axe des pôles. Cette section est un grand cercle, formé de deux méridiens opposés.\n⛔ Le piège : croire que tous les parallèles ont la même longueur, parce qu'ils sont parallèles. Parallèles ne veut pas dire égaux.\nRéponse : un plan parallèle à l'équateur, la section est un cercle ; l'équateur ; plus court, la moitié de l'équateur ; oui, un plan qui contient l'axe des pôles.",
+            "a) Un parallèle est l'ensemble des points de même latitude. C'est la section de la sphère par un plan PARALLÈLE au plan de l'équateur.\nb) Cette section est un cercle.\nc) Le plus grand est l'équateur : son plan passe par le centre de la Terre, et c'est la coupe par le centre qui donne le plus grand cercle. On l'appelle un grand cercle.\nd) Plus court. En montant vers le pôle, les plans de coupe s'éloignent du centre et les cercles rétrécissent, jusqu'au pôle, où il ne reste qu'un point. Le parallèle 60° N mesure même la moitié de l'équateur : environ 20 000 km.\ne) Oui : un méridien est la moitié d'une section de la sphère.\nf) Le plan de coupe contient l'axe des pôles. Cette section est un grand cercle, formé de deux méridiens opposés.\n⛔ Le piège : croire que tous les parallèles ont la même longueur, parce qu'ils sont parallèles. Parallèles ne veut pas dire égaux.\nRéponse : a) un plan parallèle à l'équateur ; b) un cercle ; c) l'équateur ; d) plus court, la moitié de l'équateur ; e) oui ; f) un plan qui contient l'axe des pôles.",
           schema: globe({ centre: 0, paralleles: [-60, -30, 0, 30, 60], meridiens: [0], surligne: 60 }, "les parallèles rétrécissent vers les pôles"),
           micros: ["volume_section"],
         },
@@ -672,16 +672,16 @@ export const exercicesGeometrieEspace3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Sur le pont d'un porte-conteneurs, les conteneurs forment un bloc de 5 conteneurs de long, 3 de large et 4 de haut. Chacun est repéré par (rang dans la longueur ; rang dans la largeur ; étage), en comptant à partir de 1.\na) Combien de conteneurs y a-t-il à l'étage 4 ?\nb) Le conteneur rouge est en (4 ; 2 ; 3). Quel conteneur est juste au-dessus de lui ? Juste en dessous ?\nc) Pour le décharger, il faut d'abord enlever tous ceux qui sont au-dessus de lui. Combien ?\nd) Un conteneur mesure 2,59 m de haut. À quelle hauteur au-dessus du pont se trouve le toit du conteneur rouge ?",
+            "Sur le pont d'un porte-conteneurs, les conteneurs forment un bloc de 5 conteneurs de long, 3 de large et 4 de haut. Chacun est repéré par (rang dans la longueur ; rang dans la largeur ; étage), en comptant à partir de 1.\na) Combien de conteneurs y a-t-il à l'étage 4 ?\nb) Le conteneur rouge est en (4 ; 2 ; 3). Quel conteneur est juste au-dessus de lui ?\nc) Quel conteneur est juste en dessous du conteneur rouge ?\nd) Pour décharger le conteneur rouge, il faut d'abord enlever tous ceux qui sont au-dessus de lui. Combien ?\ne) Un conteneur mesure 2,59 m de haut. À quelle hauteur au-dessus du pont se trouve le toit du conteneur rouge ?",
           reponses: [
             { question: "a)", attendu: "15" },
-            { question: "b) haut", attendu: "(4 ; 2 ; 4)" },
-            { question: "b) bas", attendu: "(4 ; 2 ; 2)" },
-            { question: "c)", attendu: "1" },
-            { question: "d)", attendu: "7,77" },
+            { question: "b)", attendu: "(4 ; 2 ; 4)" },
+            { question: "c)", attendu: "(4 ; 2 ; 2)" },
+            { question: "d)", attendu: "1" },
+            { question: "e)", attendu: "7,77" },
           ],
           correction:
-            "a) Un étage est une couche du bloc : 5 conteneurs de long sur 3 de large, soit $5 \\times 3 = 15$ conteneurs.\nb) Au-dessus, seul l'étage change, les deux premiers nombres restent : (4 ; 2 ; 4). En dessous : (4 ; 2 ; 2).\nc) Le rouge est à l'étage 3 et le bloc en a 4 : au-dessus de lui, il n'y a que (4 ; 2 ; 4). Un seul conteneur à enlever.\nd) Le toit du rouge est en haut du 3e étage : trois conteneurs empilés, $3 \\times 2{,}59 = 7{,}77$ m au-dessus du pont.\n⛔ Le piège : chercher (2 ; 4 ; 3), le rouge écrit dans le désordre. Ce conteneur n'existe même pas : le bloc n'a que 3 rangées dans la largeur.\nRéponse : 15 ; (4 ; 2 ; 4) et (4 ; 2 ; 2) ; 1 ; 7,77 m.",
+            "a) Un étage est une couche du bloc : 5 conteneurs de long sur 3 de large, soit $5 \\times 3 = 15$ conteneurs.\nb) Au-dessus, seul l'étage change, les deux premiers nombres restent : (4 ; 2 ; 4).\nc) En dessous, de même : (4 ; 2 ; 2).\nd) Le rouge est à l'étage 3 et le bloc en a 4 : au-dessus de lui, il n'y a que (4 ; 2 ; 4). Un seul conteneur à enlever.\ne) Le toit du rouge est en haut du 3e étage : trois conteneurs empilés, $3 \\times 2{,}59 = 7{,}77$ m au-dessus du pont.\n⛔ Le piège : chercher (2 ; 4 ; 3), le rouge écrit dans le désordre. Ce conteneur n'existe même pas : le bloc n'a que 3 rangées dans la largeur.\nRéponse : a) 15 ; b) (4 ; 2 ; 4) ; c) (4 ; 2 ; 2) ; d) 1 ; e) 7,77 m.",
           schema: legendeSous(pave(5, 3, 4, ["AD", "CD", "DH"], { grille: true, boites: [{ de: [3, 1, 2], a: [4, 2, 3] }] }), "le conteneur rouge, vu en transparence (sans les proportions)"),
           micros: ["volume_representation", "volume_geometrie_espace_defi"],
         },
@@ -760,7 +760,7 @@ export const exercicesGeometrieEspace3e: FicheExercicesData = {
         },
         {
           enonce:
-            "a) Combien une pyramide à base carrée a-t-elle de faces, d'arêtes, de sommets ?\nb) Même question pour une pyramide à base hexagonale (6 côtés).\nc) La base d'une pyramide a n côtés. Exprimer en fonction de n son nombre de faces, d'arêtes et de sommets, puis vérifier que faces − arêtes + sommets = 2.\nd) Une pyramide peut-elle avoir 15 arêtes ?",
+            "a) Combien une pyramide à base carrée a-t-elle de faces, d'arêtes, de sommets ?\nb) Même question pour une pyramide à base hexagonale (6 côtés).\nc) La base d'une pyramide a n côtés. Exprimer en fonction de n son nombre de faces, d'arêtes et de sommets.\nd) Vérifier que faces − arêtes + sommets = 2.\ne) Une pyramide peut-elle avoir 15 arêtes ?",
           reponses: [
             { question: "a) faces", attendu: "5" },
             { question: "a) arêt.", attendu: "8" },
@@ -771,10 +771,10 @@ export const exercicesGeometrieEspace3e: FicheExercicesData = {
             { question: "c) faces", attendu: "n+1" },
             { question: "c) arêt.", attendu: "2n" },
             { question: "c) somm.", attendu: "n+1" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "Une pyramide, c'est une base, plus un triangle par côté de la base, tous réunis au sommet.\na) Base carrée : 1 base + 4 triangles = 5 faces ; 4 arêtes de base + 4 qui montent au sommet = 8 arêtes ; 4 sommets de base + le sommet = 5 sommets.\nb) Base hexagonale (le dessin) : 1 + 6 = 7 faces ; 6 + 6 = 12 arêtes ; 6 + 1 = 7 sommets.\nc) Avec n côtés : n + 1 faces, 2n arêtes (n autour de la base, n qui montent), n + 1 sommets. Et $(n + 1) - 2n + (n + 1) = 2$ : ça marche pour tout n.\nd) Le nombre d'arêtes vaut 2n : il est toujours PAIR. 15 est impair : aucune pyramide n'a 15 arêtes.\n⛔ Le piège : oublier les arêtes cachées. Sur le dessin, 5 arêtes sont en pointillés : je compte 12, pas 7.\nRéponse : 5, 8, 5 ; 7, 12, 7 ; n + 1, 2n, n + 1 ; non, le nombre d'arêtes d'une pyramide est toujours pair.",
+            "Une pyramide, c'est une base, plus un triangle par côté de la base, tous réunis au sommet.\na) Base carrée : 1 base + 4 triangles = 5 faces ; 4 arêtes de base + 4 qui montent au sommet = 8 arêtes ; 4 sommets de base + le sommet = 5 sommets.\nb) Base hexagonale (le dessin) : 1 + 6 = 7 faces ; 6 + 6 = 12 arêtes ; 6 + 1 = 7 sommets.\nc) Avec n côtés : n + 1 faces, 2n arêtes (n autour de la base, n qui montent), n + 1 sommets.\nd) $(n + 1) - 2n + (n + 1) = 2$ : ça marche pour tout n.\ne) Le nombre d'arêtes vaut 2n : il est toujours PAIR. 15 est impair : aucune pyramide n'a 15 arêtes.\n⛔ Le piège : oublier les arêtes cachées. Sur le dessin, 5 arêtes sont en pointillés : je compte 12, pas 7.\nRéponse : 5, 8, 5 ; 7, 12, 7 ; n + 1, 2n, n + 1 ; non, le nombre d'arêtes d'une pyramide est toujours pair.",
           schema: solide({ sommets: { A: [-2.82, -1.03, 0], B: [-0.52, -2.95, 0], C: [2.3, -1.93, 0], D: [2.82, 1.03, 0], E: [0.52, 2.95, 0], F: [-2.3, 1.93, 0], S: [0, 0, 4] }, aretes: ["AB", "BC", "CD", "DE", "EF", "FA", "SA", "SB", "SC", "SD", "SE", "SF"], cachees: ["DE", "EF", "FA", "SE", "SF"] }),
           micros: ["volume_solide_reconnaitre", "volume_geometrie_espace_defi"],
         },
@@ -795,17 +795,17 @@ export const exercicesGeometrieEspace3e: FicheExercicesData = {
         },
         {
           enonce:
-            "ABCDEFGH est un cube de 4 cm d'arête, dessiné en perspective cavalière avec des fuyantes réduites de moitié. ABCD est la face du dessous, ABFE la face de devant.\na) Sur le dessin, [AB] mesure 4 cm. Combien mesure [BC] sur le dessin ? Et en réalité ?\nb) Sur le dessin, l'angle ABC mesure 135°. Quelle est sa vraie mesure ?\nc) Quelle est la vraie nature du triangle ABC ? Calculer AC, arrondi au centième.\nd) Quelles arêtes sont cachées ?",
+            "ABCDEFGH est un cube de 4 cm d'arête, dessiné en perspective cavalière avec des fuyantes réduites de moitié. ABCD est la face du dessous, ABFE la face de devant.\na) Sur le dessin, [AB] mesure 4 cm. Combien mesure [BC] sur le dessin ?\nb) Combien mesure [BC] en réalité ?\nc) Sur le dessin, l'angle ABC mesure 135°. Quelle est sa vraie mesure ?\nd) Quelle est la vraie nature du triangle ABC ?\ne) Calculer AC, arrondi au centième.\nf) Quelles arêtes sont cachées ?",
           reponses: [
-            { question: "a) des.", attendu: "2" },
-            { question: "a) réel", attendu: "4" },
-            { question: "b)", attendu: "90" },
-            { question: "c) nat.", attendu: ["rectangle isocèle", "triangle rectangle isocèle", "rectangle isocèle en B"] },
-            { question: "c) AC", attendu: "5,66", tolerance: 0.005 },
-            { question: "d)", attendu: ["[AD] ; [DC] ; [DH]", "AD ; DC ; DH", "AD ; CD ; DH", "[AD] ; [CD] ; [DH]"] },
+            { question: "a)", attendu: "2" },
+            { question: "b)", attendu: "4" },
+            { question: "c)", attendu: "90" },
+            { question: "d)", attendu: ["rectangle isocèle", "triangle rectangle isocèle", "rectangle isocèle en B"] },
+            { question: "e)", attendu: "5,66", tolerance: 0.005 },
+            { question: "f)", attendu: ["[AD] ; [DC] ; [DH]", "AD ; DC ; DH", "AD ; CD ; DH", "[AD] ; [CD] ; [DH]"] },
           ],
           correction:
-            "a) [BC] part vers l'arrière : c'est une fuyante, réduite de moitié. Sur le dessin, $4 \\div 2 = 2$ cm. En réalité, c'est une arête du cube : 4 cm.\nb) ABCD est une face du cube, donc un carré : l'angle ABC est droit, il mesure 90°. Le dessin l'a ouvert à 135°.\nc) AB = BC = 4 cm et l'angle en B est droit : ABC est rectangle et isocèle en B. Par le théorème de Pythagore : $AC^2 = 4^2 + 4^2 = 32$, donc $AC = \\sqrt{32} \\approx 5{,}66$ cm.\nd) Le sommet D est derrière, en bas, à gauche : [AD], [DC] et [DH] sont cachées.\n⛔ Le piège : mesurer à la règle sur le dessin. Les fuyantes sont raccourcies et les angles déformés : je calcule avec les vraies dimensions.\nRéponse : 2 cm sur le dessin, 4 cm en réalité ; 90° ; ABC est rectangle isocèle en B et AC ≈ 5,66 cm ; [AD], [DC] et [DH].",
+            "a) [BC] part vers l'arrière : c'est une fuyante, réduite de moitié. Sur le dessin, $4 \\div 2 = 2$ cm.\nb) En réalité, [BC] est une arête du cube : 4 cm.\nc) ABCD est une face du cube, donc un carré : l'angle ABC est droit, il mesure 90°. Le dessin l'a ouvert à 135°.\nd) AB = BC = 4 cm et l'angle en B est droit : ABC est rectangle et isocèle en B.\ne) ABC est rectangle en B. Par le théorème de Pythagore : $AC^2 = 4^2 + 4^2 = 32$, donc $AC = \\sqrt{32} \\approx 5{,}66$ cm.\nf) Le sommet D est derrière, en bas, à gauche : [AD], [DC] et [DH] sont cachées.\n⛔ Le piège : mesurer à la règle sur le dessin. Les fuyantes sont raccourcies et les angles déformés : je calcule avec les vraies dimensions.\nRéponse : a) 2 cm sur le dessin ; b) 4 cm en réalité ; c) 90° ; d) ABC est rectangle isocèle en B ; e) AC ≈ 5,66 cm ; f) [AD], [DC] et [DH].",
           schema: pave(4, 4, 4, ["AD", "CD", "DH"], { noms: true, segments: ["AC"] }),
           micros: ["volume_representation"],
         },
@@ -838,13 +838,13 @@ export const exercicesGeometrieEspace3e: FicheExercicesData = {
         {
           titre: "De Stockholm au Cap",
           enonce:
-            "Stockholm a pour coordonnées (59° N ; 18° E) et Le Cap (34° S ; 18° E).\na) Que remarque-t-on sur leurs longitudes ? Qu'en déduire ?\nb) Quel angle, mesuré au centre de la Terre, sépare les deux villes ?\nc) Le tour de la Terre par les pôles mesure environ 40 000 km. Quelle distance sépare les deux villes le long du méridien ? Arrondir à la centaine de kilomètres.\nd) Un élève trouve 25° au b). Quelle est son erreur ?",
+            "Stockholm a pour coordonnées (59° N ; 18° E) et Le Cap (34° S ; 18° E).\na) Que remarque-t-on sur leurs longitudes ?\nb) Qu'en déduire sur la position des deux villes ?\nc) Quel angle, mesuré au centre de la Terre, sépare les deux villes ?\nd) Le tour de la Terre par les pôles mesure environ 40 000 km. Quelle distance sépare les deux villes le long du méridien ? Arrondir à la centaine de kilomètres.\ne) Un élève trouve 25° au c). Quelle est son erreur ?",
           reponses: [
-            { question: "b)", attendu: "93" },
-            { question: "c)", attendu: "10300", tolerance: 50 },
+            { question: "c)", attendu: "93" },
+            { question: "d)", attendu: "10300", tolerance: 50 },
           ],
           correction:
-            "a) Même longitude, 18° E : les deux villes sont sur le même méridien. Si on coupe la Terre par le plan de ce méridien, on obtient un grand cercle qui passe par les deux villes (le dessin).\nb) Les latitudes se mesurent à partir de l'équateur, chacune de son côté : 59° vers le Nord, 34° vers le Sud. L'angle total est $59 + 34 = 93$ degrés.\nc) Le tour complet, 360°, mesure 40 000 km, et la distance est proportionnelle à l'angle : $\\dfrac{93}{360} \\times 40\\,000 \\approx 10\\,333$ km, soit environ 10 300 km.\nd) Il a calculé $59 - 34 = 25$, comme si les deux villes étaient du même côté de l'équateur. L'une est au Nord, l'autre au Sud : j'additionne.\n⭐ Contrôle : 1° de méridien vaut $40\\,000 \\div 360 \\approx 111$ km, et $93 \\times 111 = 10\\,323$ km. Même résultat, à la centaine près.\nRéponse : les deux villes sont sur le même méridien ; 93° ; environ 10 300 km.",
+            "a) Les deux villes ont la même longitude, 18° E.\nb) Elles sont donc sur le même méridien. Si on coupe la Terre par le plan de ce méridien, on obtient un grand cercle qui passe par les deux villes (le dessin).\nc) Les latitudes se mesurent à partir de l'équateur, chacune de son côté : 59° vers le Nord, 34° vers le Sud. L'angle total est $59 + 34 = 93$ degrés.\nd) Le tour complet, 360°, mesure 40 000 km, et la distance est proportionnelle à l'angle : $\\dfrac{93}{360} \\times 40\\,000 \\approx 10\\,333$ km, soit environ 10 300 km.\ne) Il a calculé $59 - 34 = 25$, comme si les deux villes étaient du même côté de l'équateur. L'une est au Nord, l'autre au Sud : j'additionne.\n⭐ Contrôle : 1° de méridien vaut $40\\,000 \\div 360 \\approx 111$ km, et $93 \\times 111 = 10\\,323$ km. Même résultat, à la centaine près.\nRéponse : a) la même longitude, 18° E ; b) les deux villes sont sur le même méridien ; c) 93° ; d) environ 10 300 km ; e) il a soustrait les latitudes au lieu de les additionner.",
           schema: coupeMeridien([{ nom: "Stockholm", lat: 59 }, { nom: "Le Cap", lat: -34 }]),
           micros: ["volume_representation", "volume_section", "volume_geometrie_espace_defi"],
         },

@@ -464,15 +464,15 @@ export const exercicesPourcentages4e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Au rayon sport, une raquette de badminton coûte $64$ €. Elle est soldée à $-15\\,\\%$.\na) Calcule de tête $10\\,\\%$ de $64$ €, puis $5\\,\\%$.\nb) Déduis-en le montant de la réduction, puis le prix payé.\nc) Vérifie avec le coefficient multiplicateur.",
+          enonce: "Au rayon sport, une raquette de badminton coûte $64$ €. Elle est soldée à $-15\\,\\%$.\na) Calcule de tête $10\\,\\%$ de $64$ €.\nb) Calcule de tête $5\\,\\%$ de $64$ €.\nc) Déduis-en le montant de la réduction.\nd) Calcule le prix payé.\ne) Vérifie avec le coefficient multiplicateur.",
           reponses: [
-            { question: "a) 10 %", attendu: "6,4" },
-            { question: "a) 5 %", attendu: "3,2" },
-            { question: "b) réduc", attendu: "9,6" },
-            { question: "b) prix", attendu: "54,4" },
+            { question: "a)", attendu: "6,4" },
+            { question: "b)", attendu: "3,2" },
+            { question: "c)", attendu: "9,6" },
+            { question: "d)", attendu: "54,4" },
           ],
           correction:
-            "a) $10\\,\\%$ de $64$ : pas de zéro au bout, je décale la virgule. $64 \\div 10 = 6{,}4$, soit $6{,}40$ €.\n$5\\,\\%$, c'est la moitié de $10\\,\\%$ : $6{,}4 \\div 2 = 3{,}2$, soit $3{,}20$ €.\nb) $15\\,\\% = 10\\,\\% + 5\\,\\%$ : la réduction vaut $6{,}40 + 3{,}20 = 9{,}60$ €.\nLe prix payé : $64 - 9{,}60 = 54{,}40$ €.\nc) Une baisse de $15\\,\\%$ : le coefficient est $1 - 0{,}15 = 0{,}85$. Et $64 \\times 0{,}85 = 54{,}4$. Les deux chemins donnent le même prix.\n⛔ Le piège : s'arrêter à $9{,}60$ €. C'est ce qu'on ÉCONOMISE, pas ce qu'on paie.\nRéponse : a) $6{,}40$ € et $3{,}20$ € ; b) $9{,}60$ € de réduction, et un prix de $54{,}40$ € ; c) $64 \\times 0{,}85 = 54{,}4$.",
+            "a) $10\\,\\%$ de $64$ : pas de zéro au bout, je décale la virgule. $64 \\div 10 = 6{,}4$, soit $6{,}40$ €.\nb) $5\\,\\%$, c'est la moitié de $10\\,\\%$ : $6{,}4 \\div 2 = 3{,}2$, soit $3{,}20$ €.\nc) $15\\,\\% = 10\\,\\% + 5\\,\\%$ : la réduction vaut $6{,}40 + 3{,}20 = 9{,}60$ €.\nd) Le prix payé : $64 - 9{,}60 = 54{,}40$ €.\ne) Une baisse de $15\\,\\%$ : le coefficient est $1 - 0{,}15 = 0{,}85$. Et $64 \\times 0{,}85 = 54{,}4$. Les deux chemins donnent le même prix.\n⛔ Le piège : s'arrêter à $9{,}60$ €. C'est ce qu'on ÉCONOMISE, pas ce qu'on paie.\nRéponse : a) $6{,}40$ € ; b) $3{,}20$ € ; c) $9{,}60$ € de réduction ; d) un prix de $54{,}40$ € ; e) $64 \\times 0{,}85 = 54{,}4$.",
           schema: ecranSeulement(evolution("€", [{ nom: "prix", valeur: "64" }, { nom: "payé", valeur: "54,40", taux: -15 }])),
           micros: ["prop_pourcentage_mental", "prop_coeff_multiplicateur"],
         },
@@ -499,16 +499,16 @@ export const exercicesPourcentages4e: FicheExercicesData = {
           micros: ["prop_evolution", "prop_coeff_multiplicateur", "prop_pourcentage"],
         },
         {
-          enonce: "La même paire de chaussures de football coûte $70$ € dans deux magasins.\nMagasin A : $-30\\,\\%$.\nMagasin B : $-20\\,\\%$, puis encore $-10\\,\\%$ sur le prix déjà soldé.\na) Calcule le prix payé dans chaque magasin.\nb) Quel est le coefficient multiplicateur global du magasin B ? À quelle baisse correspond-il ?\nc) Quel magasin choisir ?",
+          enonce: "La même paire de chaussures de football coûte $70$ € dans deux magasins.\nMagasin A : $-30\\,\\%$.\nMagasin B : $-20\\,\\%$, puis encore $-10\\,\\%$ sur le prix déjà soldé.\na) Calcule le prix payé dans chaque magasin.\nb) Quel est le coefficient multiplicateur global du magasin B ?\nc) À quelle baisse correspond ce coefficient ?\nd) Quel magasin choisir ?",
           reponses: [
             { question: "a) A", attendu: "49" },
             { question: "a) B", attendu: "50,4" },
-            { question: "b) coef", attendu: ["0,72", "×0,72"] },
-            { question: "b) %", attendu: "28" },
-            { question: "c)", attendu: ["A", "magasin A"] },
+            { question: "b)", attendu: ["0,72", "×0,72"] },
+            { question: "c)", attendu: "28" },
+            { question: "d)", attendu: ["A", "magasin A"] },
           ],
           correction:
-            "a) Magasin A : $\\times 0{,}7$. $70 \\times 0{,}7 = 49$ €.\nMagasin B : d'abord $\\times 0{,}8$, $70 \\times 0{,}8 = 56$ €. Puis la baisse de $10\\,\\%$ porte sur $56$ € : $56 \\times 0{,}9 = 50{,}4$, soit $50{,}40$ €.\nb) Deux évolutions à la suite : je MULTIPLIE les coefficients. $0{,}8 \\times 0{,}9 = 0{,}72$. Il reste $72\\,\\%$ du prix : c'est une baisse de $28\\,\\%$, pas de $30\\,\\%$.\n⭐ Contrôle : $70 \\times 0{,}72 = 50{,}4$.\nc) $49 < 50{,}40$ : je choisis le magasin A.\n⛔ Le piège : additionner les baisses, « $20 + 10 = 30$, c'est pareil ». La seconde baisse porte sur un prix déjà plus petit : elle retire moins d'euros.\nRéponse : a) $49$ € en A, $50{,}40$ € en B ; b) $\\times 0{,}72$, une baisse de $28\\,\\%$ ; c) le magasin A.",
+            "a) Magasin A : $\\times 0{,}7$. $70 \\times 0{,}7 = 49$ €.\nMagasin B : d'abord $\\times 0{,}8$, $70 \\times 0{,}8 = 56$ €. Puis la baisse de $10\\,\\%$ porte sur $56$ € : $56 \\times 0{,}9 = 50{,}4$, soit $50{,}40$ €.\nb) Deux évolutions à la suite : je MULTIPLIE les coefficients. $0{,}8 \\times 0{,}9 = 0{,}72$.\nc) Il reste $72\\,\\%$ du prix : c'est une baisse de $28\\,\\%$, pas de $30\\,\\%$.\n⭐ Contrôle : $70 \\times 0{,}72 = 50{,}4$.\nd) $49 < 50{,}40$ : je choisis le magasin A.\n⛔ Le piège : additionner les baisses, « $20 + 10 = 30$, c'est pareil ». La seconde baisse porte sur un prix déjà plus petit : elle retire moins d'euros.\nRéponse : a) $49$ € en A, $50{,}40$ € en B ; b) $\\times 0{,}72$ ; c) une baisse de $28\\,\\%$ ; d) le magasin A.",
           schema: ecranSeulement(evolution("€", [{ nom: "prix", valeur: "70" }, { nom: "soldé", valeur: "56", taux: -20 }, { nom: "puis", valeur: "50,40", taux: -10 }])),
           micros: ["prop_coeff_multiplicateur", "prop_pourcentage_defi"],
         },
@@ -540,30 +540,30 @@ export const exercicesPourcentages4e: FicheExercicesData = {
           micros: ["prop_pourcentage_mental"],
         },
         {
-          enonce: "Chez un apiculteur, un kilo de miel coûte $20$ € en 2024. Son prix augmente de $5\\,\\%$ en 2025, puis encore de $5\\,\\%$ en 2026.\na) Calcule le prix en 2025, puis en 2026.\nb) Par quel coefficient le prix de 2024 a-t-il été multiplié en tout ?\nc) Nina dit : « En deux ans, le prix a augmenté de $10\\,\\%$. » A-t-elle raison ?",
+          enonce: "Chez un apiculteur, un kilo de miel coûte $20$ € en 2024. Son prix augmente de $5\\,\\%$ en 2025, puis encore de $5\\,\\%$ en 2026.\na) Calcule le prix en 2025.\nb) Calcule le prix en 2026.\nc) Par quel coefficient le prix de 2024 a-t-il été multiplié en tout ?\nd) Nina dit : « En deux ans, le prix a augmenté de $10\\,\\%$. » A-t-elle raison ?",
           reponses: [
-            { question: "a) 2025", attendu: "21" },
-            { question: "a) 2026", attendu: "22,05" },
-            { question: "b)", attendu: ["1,1025", "×1,1025"] },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "21" },
+            { question: "b)", attendu: "22,05" },
+            { question: "c)", attendu: ["1,1025", "×1,1025"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) 2025 : $\\times 1{,}05$. $20 \\times 1{,}05 = 21$ €.\n2026 : la hausse porte sur le prix de 2025, $21$ € : $21 \\times 1{,}05 = 22{,}05$ €.\nb) Je multiplie les coefficients : $1{,}05 \\times 1{,}05 = 1{,}1025$.\n⭐ Contrôle : $20 \\times 1{,}1025 = 22{,}05$.\nc) Presque, mais non. Une hausse de $10\\,\\%$ donnerait $20 \\times 1{,}1 = 22$ €. Le vrai prix, $22{,}05$ €, est un peu plus haut : la hausse totale est de $10{,}25\\,\\%$.\nLes $5\\,\\%$ de 2026 portent aussi sur l'euro gagné en 2025 : $5\\,\\%$ de $1$ €, ce sont les $0{,}05$ € de plus.\n⛔ Le piège : additionner deux pourcentages. Les évolutions successives se MULTIPLIENT.\nRéponse : a) $21$ € en 2025, $22{,}05$ € en 2026 ; b) $\\times 1{,}1025$ ; c) non, c'est une hausse de $10{,}25\\,\\%$.",
+            "a) 2025 : $\\times 1{,}05$. $20 \\times 1{,}05 = 21$ €.\nb) 2026 : la hausse porte sur le prix de 2025, $21$ € : $21 \\times 1{,}05 = 22{,}05$ €.\nc) Je multiplie les coefficients : $1{,}05 \\times 1{,}05 = 1{,}1025$.\n⭐ Contrôle : $20 \\times 1{,}1025 = 22{,}05$.\nd) Presque, mais non. Une hausse de $10\\,\\%$ donnerait $20 \\times 1{,}1 = 22$ €. Le vrai prix, $22{,}05$ €, est un peu plus haut : la hausse totale est de $10{,}25\\,\\%$.\nLes $5\\,\\%$ de 2026 portent aussi sur l'euro gagné en 2025 : $5\\,\\%$ de $1$ €, ce sont les $0{,}05$ € de plus.\n⛔ Le piège : additionner deux pourcentages. Les évolutions successives se MULTIPLIENT.\nRéponse : a) $21$ € en 2025 ; b) $22{,}05$ € en 2026 ; c) $\\times 1{,}1025$ ; d) non, c'est une hausse de $10{,}25\\,\\%$.",
           schema: evolution("€", [{ nom: "2024", valeur: "20" }, { nom: "2025", valeur: "21", taux: 5 }, { nom: "2026", valeur: "22,05", taux: 5 }]),
           micros: ["prop_evolution", "prop_coeff_multiplicateur", "prop_pourcentage_defi"],
         },
         {
-          enonce: "Un musée a reçu $2\\,500$ visiteurs en juillet. En août, le nombre de visiteurs augmente de $30\\,\\%$. En septembre, il baisse de $30\\,\\%$ par rapport à août.\na) Combien de visiteurs en août ? En septembre ?\nb) Revient-on au nombre de juillet ? Explique.\nc) Par quel coefficient le nombre de juillet a-t-il été multiplié en tout ? Quelle évolution cela fait-il ?",
+          enonce: "Un musée a reçu $2\\,500$ visiteurs en juillet. En août, le nombre de visiteurs augmente de $30\\,\\%$. En septembre, il baisse de $30\\,\\%$ par rapport à août.\na) Combien de visiteurs en août ?\nb) Combien de visiteurs en septembre ?\nc) Revient-on au nombre de juillet ?\nd) Explique ta réponse au c).\ne) Par quel coefficient le nombre de juillet a-t-il été multiplié en tout ?\nf) Quelle évolution ce coefficient représente-t-il ?",
           reponses: [
-            { question: "a) août", attendu: "3250" },
-            { question: "a) sept", attendu: "2275" },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c) coef", attendu: ["0,91", "×0,91"] },
-            { question: "c) sens", attendu: ["baisse", "diminution"] },
-            { question: "c) %", attendu: "9" },
+            { question: "a)", attendu: "3250" },
+            { question: "b)", attendu: "2275" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: ["0,91", "×0,91"] },
+            { question: "f) sens", attendu: ["baisse", "diminution"] },
+            { question: "f) %", attendu: "9" },
           ],
           correction:
-            "a) Août : $\\times 1{,}3$. $2\\,500 \\times 1{,}3 = 3\\,250$ visiteurs.\nSeptembre : $\\times 0{,}7$, sur le nombre d'AOÛT. $3\\,250 \\times 0{,}7 = 2\\,275$ visiteurs.\nb) Non : $2\\,275 < 2\\,500$. La hausse vaut $30\\,\\%$ de $2\\,500$, soit $750$ visiteurs. La baisse vaut $30\\,\\%$ de $3\\,250$, soit $975$ visiteurs. On retire plus qu'on n'a ajouté.\nc) $1{,}3 \\times 0{,}7 = 0{,}91$. Il reste $91\\,\\%$ : c'est une baisse de $9\\,\\%$.\n⭐ Contrôle : $2\\,500 \\times 0{,}91 = 2\\,275$.\n⛔ Le piège : croire que $+30\\,\\%$ et $-30\\,\\%$ s'annulent. Les deux $30\\,\\%$ ne portent pas sur le même nombre.\nRéponse : a) $3\\,250$ en août, $2\\,275$ en septembre ; b) non ; c) $\\times 0{,}91$, une baisse de $9\\,\\%$.",
+            "a) Août : $\\times 1{,}3$. $2\\,500 \\times 1{,}3 = 3\\,250$ visiteurs.\nb) Septembre : $\\times 0{,}7$, sur le nombre d'AOÛT. $3\\,250 \\times 0{,}7 = 2\\,275$ visiteurs.\nc) Non : $2\\,275 < 2\\,500$.\nd) La hausse vaut $30\\,\\%$ de $2\\,500$, soit $750$ visiteurs. La baisse vaut $30\\,\\%$ de $3\\,250$, soit $975$ visiteurs. On retire plus qu'on n'a ajouté.\ne) $1{,}3 \\times 0{,}7 = 0{,}91$.\nf) Il reste $91\\,\\%$ : c'est une baisse de $9\\,\\%$.\n⭐ Contrôle : $2\\,500 \\times 0{,}91 = 2\\,275$.\n⛔ Le piège : croire que $+30\\,\\%$ et $-30\\,\\%$ s'annulent. Les deux $30\\,\\%$ ne portent pas sur le même nombre.\nRéponse : a) $3\\,250$ en août ; b) $2\\,275$ en septembre ; c) non ; d) la baisse retire plus de visiteurs que la hausse n'en a ajouté ; e) $\\times 0{,}91$ ; f) une baisse de $9\\,\\%$.",
           schema: evolution("", [{ nom: "juil.", valeur: "2 500" }, { nom: "août", valeur: "3 250", taux: 30 }, { nom: "sept.", valeur: "2 275", taux: -30 }]),
           micros: ["prop_pourcentage_defi", "prop_evolution"],
         },
@@ -600,50 +600,50 @@ export const exercicesPourcentages4e: FicheExercicesData = {
         {
           titre: "La course solidaire",
           enonce:
-            "Pour une course solidaire, $250$ coureurs paient chacun $12$ € d'inscription. L'organisation garde $30\\,\\%$ de l'argent pour les frais (dossards, ravitaillement) ; le reste est donné à une association.\na) Combien d'argent les inscriptions rapportent-elles ?\nb) Calcule de tête la part des frais, en partant de $10\\,\\%$.\nc) Quelle somme est donnée à l'association ? Quel pourcentage de l'argent cela représente-t-il ?\nd) L'an prochain, il y aura $20\\,\\%$ de coureurs en plus, et l'inscription passera à $15$ €. De quel pourcentage l'argent des inscriptions va-t-il augmenter ?",
+            "Pour une course solidaire, $250$ coureurs paient chacun $12$ € d'inscription. L'organisation garde $30\\,\\%$ de l'argent pour les frais (dossards, ravitaillement) ; le reste est donné à une association.\na) Combien d'argent les inscriptions rapportent-elles ?\nb) Calcule de tête la part des frais, en partant de $10\\,\\%$.\nc) Quelle somme est donnée à l'association ?\nd) Quel pourcentage de l'argent cette somme représente-t-elle ?\ne) L'an prochain, il y aura $20\\,\\%$ de coureurs en plus, et l'inscription passera à $15$ €. De quel pourcentage l'argent des inscriptions va-t-il augmenter ?",
           reponses: [
             { question: "a)", attendu: "3000" },
             { question: "b)", attendu: "900" },
-            { question: "c) €", attendu: "2100" },
-            { question: "c) %", attendu: "70" },
-            { question: "d)", attendu: "50" },
+            { question: "c)", attendu: "2100" },
+            { question: "d)", attendu: "70" },
+            { question: "e)", attendu: "50" },
           ],
           correction:
-            "a) $250 \\times 12 = 3\\,000$ €.\nb) $10\\,\\%$ de $3\\,000$ : j'enlève un zéro, $300$ €. $30\\,\\%$, c'est le triple : $3 \\times 300 = 900$ € de frais.\nc) $3\\,000 - 900 = 2\\,100$ € pour l'association. C'est $100\\,\\% - 30\\,\\% = 70\\,\\%$ de l'argent.\n⭐ Contrôle : $10\\,\\%$ font $300$ €, donc $70\\,\\%$ font $7 \\times 300 = 2\\,100$ €.\nd) Les coureurs : $250 \\times 1{,}2 = 300$. L'argent : $300 \\times 15 = 4\\,500$ €.\nJe compare au départ : $4\\,500 \\div 3\\,000 = 1{,}5$, et $1{,}5 = 1 + 0{,}5$ : une hausse de $50\\,\\%$.\n⭐ Par les coefficients : l'inscription passe de $12$ à $15$ €, soit $15 \\div 12 = 1{,}25$, une hausse de $25\\,\\%$. Et $1{,}2 \\times 1{,}25 = 1{,}5$.\n⛔ Le piège du d) : additionner, « $20\\,\\% + 25\\,\\% = 45\\,\\%$ ». Deux hausses qui se combinent se MULTIPLIENT : c'est $+50\\,\\%$.\nRéponse : a) $3\\,000$ € ; b) $900$ € ; c) $2\\,100$ €, soit $70\\,\\%$ ; d) une hausse de $50\\,\\%$.",
+            "a) $250 \\times 12 = 3\\,000$ €.\nb) $10\\,\\%$ de $3\\,000$ : j'enlève un zéro, $300$ €. $30\\,\\%$, c'est le triple : $3 \\times 300 = 900$ € de frais.\nc) $3\\,000 - 900 = 2\\,100$ € pour l'association.\nd) C'est $100\\,\\% - 30\\,\\% = 70\\,\\%$ de l'argent.\n⭐ Contrôle : $10\\,\\%$ font $300$ €, donc $70\\,\\%$ font $7 \\times 300 = 2\\,100$ €.\ne) Les coureurs : $250 \\times 1{,}2 = 300$. L'argent : $300 \\times 15 = 4\\,500$ €.\nJe compare au départ : $4\\,500 \\div 3\\,000 = 1{,}5$, et $1{,}5 = 1 + 0{,}5$ : une hausse de $50\\,\\%$.\n⭐ Par les coefficients : l'inscription passe de $12$ à $15$ €, soit $15 \\div 12 = 1{,}25$, une hausse de $25\\,\\%$. Et $1{,}2 \\times 1{,}25 = 1{,}5$.\n⛔ Le piège du e) : additionner, « $20\\,\\% + 25\\,\\% = 45\\,\\%$ ». Deux hausses qui se combinent se MULTIPLIENT : c'est $+50\\,\\%$.\nRéponse : a) $3\\,000$ € ; b) $900$ € ; c) $2\\,100$ € ; d) $70\\,\\%$ ; e) une hausse de $50\\,\\%$.",
           schema: ecranSeulement(pourcents("3 000", "euros", [[10, "300"], [30, "900"]])),
           micros: ["prop_pourcentage", "prop_pourcentage_mental", "prop_evolution", "prop_pourcentage_defi"],
         },
         {
           titre: "La voiture d'occasion",
           enonce:
-            "Une famille achète une voiture d'occasion à $12\\,000$ €. Chaque année, sa valeur baisse de $10\\,\\%$ (chiffres d'un modèle).\na) Que vaut la voiture après $1$ an ? Après $2$ ans ? Après $3$ ans ?\nb) Après $2$ ans, de quel pourcentage sa valeur a-t-elle baissé en tout ? Est-ce $20\\,\\%$ ?\nc) La famille veut la revendre avant qu'elle vaille moins de $75\\,\\%$ de son prix d'achat. Est-ce déjà trop tard après $3$ ans ?",
+            "Une famille achète une voiture d'occasion à $12\\,000$ €. Chaque année, sa valeur baisse de $10\\,\\%$ (chiffres d'un modèle).\na) Que vaut la voiture après $1$ an ?\nb) Que vaut la voiture après $2$ ans ?\nc) Que vaut la voiture après $3$ ans ?\nd) Après $2$ ans, de quel pourcentage sa valeur a-t-elle baissé en tout ?\ne) Cette baisse sur deux ans est-elle de $20\\,\\%$ ?\nf) La famille veut la revendre avant qu'elle vaille moins de $75\\,\\%$ de son prix d'achat. Est-ce déjà trop tard après $3$ ans ?",
           reponses: [
-            { question: "a) 1 an", attendu: "10800" },
-            { question: "a) 2 ans", attendu: "9720" },
-            { question: "a) 3 ans", attendu: "8748" },
-            { question: "b) %", attendu: "19" },
-            { question: "b) 20 %?", attendu: ["non", "faux"] },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "a)", attendu: "10800" },
+            { question: "b)", attendu: "9720" },
+            { question: "c)", attendu: "8748" },
+            { question: "d)", attendu: "19" },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) Une baisse de $10\\,\\%$ : $\\times 0{,}9$ chaque année. De tête aussi : j'enlève $10\\,\\%$, un dixième.\nAprès $1$ an : $12\\,000 \\times 0{,}9 = 10\\,800$ €.\nAprès $2$ ans : $10\\,800 \\times 0{,}9 = 9\\,720$ €.\nAprès $3$ ans : $9\\,720 \\times 0{,}9 = 8\\,748$ €.\nb) Sur deux ans : $0{,}9 \\times 0{,}9 = 0{,}81$. Il reste $81\\,\\%$ : la valeur a baissé de $19\\,\\%$, pas de $20\\,\\%$.\n⭐ Contrôle : $12\\,000 \\times 0{,}81 = 9\\,720$.\nc) $75\\,\\%$ de $12\\,000$ : ce sont les trois quarts, $12\\,000 \\div 4 \\times 3 = 9\\,000$ €. Après $3$ ans, $8\\,748 < 9\\,000$ : oui, c'est trop tard. Après $2$ ans, $9\\,720$ € : il était encore temps.\n⭐ En pourcentage : $\\dfrac{8\\,748}{12\\,000} = 0{,}729$, soit $72{,}9\\,\\%$ du prix d'achat.\n⛔ Le piège du b) : « $10\\,\\%$ par an, donc $20\\,\\%$ en deux ans ». La deuxième année, la voiture perd $10\\,\\%$ de $10\\,800$, soit $1\\,080$ €, et non $1\\,200$.\nRéponse : a) $10\\,800$ €, $9\\,720$ € et $8\\,748$ € ; b) une baisse de $19\\,\\%$, pas de $20\\,\\%$ ; c) oui, elle vaut moins de $9\\,000$ €.",
+            "a) Une baisse de $10\\,\\%$ : $\\times 0{,}9$ chaque année. De tête aussi : j'enlève $10\\,\\%$, un dixième.\nAprès $1$ an : $12\\,000 \\times 0{,}9 = 10\\,800$ €.\nb) Après $2$ ans : $10\\,800 \\times 0{,}9 = 9\\,720$ €.\nc) Après $3$ ans : $9\\,720 \\times 0{,}9 = 8\\,748$ €.\nd) Sur deux ans : $0{,}9 \\times 0{,}9 = 0{,}81$. Il reste $81\\,\\%$ : la valeur a baissé de $19\\,\\%$.\ne) Non, pas de $20\\,\\%$.\n⭐ Contrôle : $12\\,000 \\times 0{,}81 = 9\\,720$.\nf) $75\\,\\%$ de $12\\,000$ : ce sont les trois quarts, $12\\,000 \\div 4 \\times 3 = 9\\,000$ €. Après $3$ ans, $8\\,748 < 9\\,000$ : oui, c'est trop tard. Après $2$ ans, $9\\,720$ € : il était encore temps.\n⭐ En pourcentage : $\\dfrac{8\\,748}{12\\,000} = 0{,}729$, soit $72{,}9\\,\\%$ du prix d'achat.\n⛔ Le piège du e) : « $10\\,\\%$ par an, donc $20\\,\\%$ en deux ans ». La deuxième année, la voiture perd $10\\,\\%$ de $10\\,800$, soit $1\\,080$ €, et non $1\\,200$.\nRéponse : a) $10\\,800$ € ; b) $9\\,720$ € ; c) $8\\,748$ € ; d) une baisse de $19\\,\\%$ ; e) non, pas de $20\\,\\%$ ; f) oui, elle vaut moins de $9\\,000$ €.",
           schema: evolution("", [{ nom: "achat", valeur: "12 000" }, { nom: "1 an", valeur: "10 800", taux: -10 }, { nom: "2 ans", valeur: "9 720", taux: -10 }, { nom: "3 ans", valeur: "8 748", taux: -10 }]),
           micros: ["prop_coeff_multiplicateur", "prop_evolution", "prop_pourcentage_defi", "prop_pourcentage_mental"],
         },
         {
           titre: "Les promotions sur le chocolat",
           enonce:
-            "Une tablette de chocolat de $100$ g coûte $2$ €. Trois magasins font une promotion.\nMagasin A : « $25\\,\\%$ de chocolat en plus, offert » : la tablette pèse $125$ g, toujours pour $2$ €.\nMagasin B : la tablette de $100$ g à $-20\\,\\%$.\nMagasin C : « la deuxième tablette à $-50\\,\\%$ ».\na) Dans chaque magasin, combien coûtent $100$ g de chocolat ?\nb) Les promotions A et B sont-elles aussi intéressantes l'une que l'autre ? Explique.\nc) Le magasin C fait-il baisser de $50\\,\\%$ le prix du chocolat ? De combien de pour cent baisse vraiment le prix des $100$ g ?",
+            "Une tablette de chocolat de $100$ g coûte $2$ €. Trois magasins font une promotion.\nMagasin A : « $25\\,\\%$ de chocolat en plus, offert » : la tablette pèse $125$ g, toujours pour $2$ €.\nMagasin B : la tablette de $100$ g à $-20\\,\\%$.\nMagasin C : « la deuxième tablette à $-50\\,\\%$ ».\na) Dans chaque magasin, combien coûtent $100$ g de chocolat ?\nb) Les promotions A et B sont-elles aussi intéressantes l'une que l'autre ?\nc) Explique ta réponse au b).\nd) Le magasin C fait-il baisser de $50\\,\\%$ le prix du chocolat ?\ne) De combien de pour cent baisse vraiment le prix des $100$ g au magasin C ?",
           reponses: [
             { question: "a) A", attendu: "1,6" },
             { question: "a) B", attendu: "1,6" },
             { question: "a) C", attendu: "1,5" },
             { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c)", attendu: ["non", "faux"] },
-            { question: "c) %", attendu: "25" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "25" },
           ],
           correction:
-            "a) Magasin A : $125$ g coûtent $2$ €. $125$ g, c'est $1{,}25$ fois $100$ g, donc $100$ g coûtent $2 \\div 1{,}25 = 1{,}6$, soit $1{,}60$ €.\nMagasin B : $\\times 0{,}8$. $2 \\times 0{,}8 = 1{,}6$, soit $1{,}60$ €.\nMagasin C : la deuxième tablette coûte la moitié, $1$ €. Les deux tablettes, $200$ g, coûtent $2 + 1 = 3$ € : les $100$ g coûtent $3 \\div 2 = 1{,}5$, soit $1{,}50$ €.\nb) Oui : dans A et dans B, $100$ g coûtent $1{,}60$ €. Donner $25\\,\\%$ de chocolat en plus revient à baisser le prix des $100$ g de $20\\,\\%$, pas de $25\\,\\%$.\nc) Non. Le prix des $100$ g passe de $2$ € à $1{,}50$ € : $1{,}5 \\div 2 = 0{,}75$. Il reste $75\\,\\%$ : c'est une baisse de $25\\,\\%$.\nLa baisse de $50\\,\\%$ ne porte que sur UNE tablette sur deux.\n⛔ Le piège : lire le pourcentage de l'affiche sans se demander « $50\\,\\%$ de quoi ? ». Et pour en profiter, il faut acheter deux tablettes !\nRéponse : a) $1{,}60$ € en A, $1{,}60$ € en B, $1{,}50$ € en C ; b) oui, le même prix pour $100$ g ; c) non, c'est une baisse de $25\\,\\%$.",
+            "a) Magasin A : $125$ g coûtent $2$ €. $125$ g, c'est $1{,}25$ fois $100$ g, donc $100$ g coûtent $2 \\div 1{,}25 = 1{,}6$, soit $1{,}60$ €.\nMagasin B : $\\times 0{,}8$. $2 \\times 0{,}8 = 1{,}6$, soit $1{,}60$ €.\nMagasin C : la deuxième tablette coûte la moitié, $1$ €. Les deux tablettes, $200$ g, coûtent $2 + 1 = 3$ € : les $100$ g coûtent $3 \\div 2 = 1{,}5$, soit $1{,}50$ €.\nb) Oui.\nc) Dans A et dans B, $100$ g coûtent $1{,}60$ €. Donner $25\\,\\%$ de chocolat en plus revient à baisser le prix des $100$ g de $20\\,\\%$, pas de $25\\,\\%$.\nd) Non.\ne) Le prix des $100$ g passe de $2$ € à $1{,}50$ € : $1{,}5 \\div 2 = 0{,}75$. Il reste $75\\,\\%$ : c'est une baisse de $25\\,\\%$.\nLa baisse de $50\\,\\%$ ne porte que sur UNE tablette sur deux.\n⛔ Le piège : lire le pourcentage de l'affiche sans se demander « $50\\,\\%$ de quoi ? ». Et pour en profiter, il faut acheter deux tablettes !\nRéponse : a) $1{,}60$ € en A, $1{,}60$ € en B, $1{,}50$ € en C ; b) oui ; c) le même prix pour $100$ g ; d) non ; e) c'est une baisse de $25\\,\\%$.",
           schema: ecranSeulement(
             table(["promotion", "prix des 100 g"], [
               ["A : +25 % offert", "1,60 €"],

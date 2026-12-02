@@ -237,15 +237,15 @@ export const exercicesAffinesSeconde: FicheExercicesData = {
           micros: ["affine_determiner_expression"],
         },
         {
-          enonce: "Une baignoire contient $150$ L d'eau. On ouvre la bonde : elle se vide de $12$ L par minute. On note $V(t)$ le volume restant, en litres, au bout de $t$ minutes.\na) Montrer que $V(t) = 150 - 12t$. Est-ce une fonction affine ?\nb) Combien reste-t-il d'eau au bout de $5$ minutes ?\nc) Au bout de combien de temps reste-t-il $30$ L ?\nd) Quand la baignoire est-elle vide ? Sur quel intervalle $V$ a-t-elle un sens ?",
+          enonce: "Une baignoire contient $150$ L d'eau. On ouvre la bonde : elle se vide de $12$ L par minute. On note $V(t)$ le volume restant, en litres, au bout de $t$ minutes.\na) Montrer que $V(t) = 150 - 12t$.\nb) $V$ est-elle une fonction affine ?\nc) Combien reste-t-il d'eau au bout de $5$ minutes ?\nd) Au bout de combien de temps reste-t-il $30$ L ?\ne) Quand la baignoire est-elle vide ?\nf) Sur quel intervalle $V$ a-t-elle un sens ?",
           reponses: [
-            { question: "b)", attendu: "90" },
-            { question: "c)", attendu: "10" },
-            { question: "d) vide", attendu: "12,5" },
-            { question: "d) intervalle", attendu: "[0 ; 12,5]" },
+            { question: "c)", attendu: "90" },
+            { question: "d)", attendu: "10" },
+            { question: "e)", attendu: "12,5" },
+            { question: "f)", attendu: "[0 ; 12,5]" },
           ],
           correction:
-            "a) Chaque minute, $12$ L s'en vont : au bout de $t$ minutes, $12t$ litres sont partis, et il reste $150 - 12t$. C'est une fonction affine, avec $a = -12$ et $b = 150$.\nb) $V(5) = 150 - 60 = 90$ L.\nc) $150 - 12t = 30$ donne $12t = 120$, donc $t = 10$ minutes.\nd) $150 - 12t = 0$ donne $t = 12{,}5$ : la baignoire est vide au bout de $12$ min $30$ s. $V$ a un sens sur $[0\\,;\\,12{,}5]$ : avant, on n'a pas ouvert ; après, il n'y a plus d'eau.\n⭐ Le coefficient directeur, c'est le débit : $a = -12$, le volume diminue de $12$ L chaque minute.",
+            "a) Chaque minute, $12$ L s'en vont : au bout de $t$ minutes, $12t$ litres sont partis, et il reste $150 - 12t$.\nb) $V(t)$ est de la forme $at + b$ : c'est une fonction affine, avec $a = -12$ et $b = 150$.\nc) $V(5) = 150 - 60 = 90$ L.\nd) $150 - 12t = 30$ donne $12t = 120$, donc $t = 10$ minutes.\ne) $150 - 12t = 0$ donne $t = 12{,}5$ : la baignoire est vide au bout de $12$ min $30$ s.\nf) $V$ a un sens sur $[0\\,;\\,12{,}5]$ : avant, on n'a pas ouvert ; après, il n'y a plus d'eau.\n⭐ Le coefficient directeur, c'est le débit : $a = -12$, le volume diminue de $12$ L chaque minute.",
           schema: tableau(["t (min)", "0", "5", "10", "12,5"], ["V (L)", 150, 90, 30, 0]),
           micros: ["affine_forme", "affine_calculer_image", "affine_signe"],
         },
@@ -293,49 +293,49 @@ export const exercicesAffinesSeconde: FicheExercicesData = {
       exercices: [
         {
           titre: "Les pâtes au sommet",
-          enonce: "En montagne, l'eau ne bout pas à $100$ °C : sa température d'ébullition baisse d'environ $1$ °C tous les $300$ m. On la modélise par $T(h) = 100 - \\dfrac{h}{300}$, où $h$ est l'altitude en mètres.\na) Pourquoi $T$ est-elle une fonction affine ? Donner $a$ et $b$.\nb) À quelle température l'eau bout-elle au sommet du mont Blanc, à environ $4\\,800$ m ?\nc) À quelle altitude bout-elle à $90$ °C ?\nd) Au sommet de l'Everest, à $8\\,849$ m, un alpiniste fait cuire des pâtes. Pourquoi cuisent-elles mal ?",
+          enonce: "En montagne, l'eau ne bout pas à $100$ °C : sa température d'ébullition baisse d'environ $1$ °C tous les $300$ m. On la modélise par $T(h) = 100 - \\dfrac{h}{300}$, où $h$ est l'altitude en mètres.\na) Pourquoi $T$ est-elle une fonction affine ?\nb) Donner $a$ et $b$.\nc) À quelle température l'eau bout-elle au sommet du mont Blanc, à environ $4\\,800$ m ?\nd) À quelle altitude bout-elle à $90$ °C ?\ne) Au sommet de l'Everest, à $8\\,849$ m, un alpiniste fait cuire des pâtes. Pourquoi cuisent-elles mal ?",
           reponses: [
-            { question: "a) a", attendu: "-1/300" },
-            { question: "a) b", attendu: "100" },
-            { question: "b)", attendu: "84" },
-            { question: "c)", attendu: "3000" },
+            { question: "b) a", attendu: "-1/300" },
+            { question: "b) b", attendu: "100" },
+            { question: "c)", attendu: "84" },
+            { question: "d)", attendu: "3000" },
           ],
           correction:
-            "a) $T(h) = -\\dfrac{1}{300}h + 100$ : c'est la forme $ah + b$, avec $a = -\\dfrac{1}{300}$ et $b = 100$. Au niveau de la mer, $h = 0$, l'eau bout à $100$ °C.\nb) $T(4\\,800) = 100 - \\dfrac{4\\,800}{300} = 100 - 16 = 84$ °C.\nc) $100 - \\dfrac{h}{300} = 90$ donne $\\dfrac{h}{300} = 10$, donc $h = 3\\,000$ m.\nd) $T(8\\,849) = 100 - \\dfrac{8\\,849}{300} \\approx 70{,}5$ °C. L'eau bout, mais elle ne dépasse pas $70$ °C environ : trop peu pour bien cuire.\n⭐ En altitude, l'eau bout PLUS VITE, mais elle est MOINS chaude : c'est la pression de l'air, plus faible là-haut, qui abaisse son point d'ébullition.\n⛔ Le piège au a) : lire $a = 300$. On DIVISE par $300$ : le coefficient est $-\\dfrac{1}{300}$.",
+            "a) $T(h) = -\\dfrac{1}{300}h + 100$ : c'est la forme $ah + b$.\nb) On lit $a = -\\dfrac{1}{300}$ et $b = 100$. Au niveau de la mer, $h = 0$, l'eau bout à $100$ °C.\nc) $T(4\\,800) = 100 - \\dfrac{4\\,800}{300} = 100 - 16 = 84$ °C.\nd) $100 - \\dfrac{h}{300} = 90$ donne $\\dfrac{h}{300} = 10$, donc $h = 3\\,000$ m.\ne) $T(8\\,849) = 100 - \\dfrac{8\\,849}{300} \\approx 70{,}5$ °C. L'eau bout, mais elle ne dépasse pas $70$ °C environ : trop peu pour bien cuire.\n⭐ En altitude, l'eau bout PLUS VITE, mais elle est MOINS chaude : c'est la pression de l'air, plus faible là-haut, qui abaisse son point d'ébullition.\n⛔ Le piège au b) : lire $a = 300$. On DIVISE par $300$ : le coefficient est $-\\dfrac{1}{300}$.",
           schema: tableau(["Altitude (m)", "0", "3 000", "4 800", "8 849"], ["T (°C)", 100, 90, 84, "70,5"], true),
           micros: ["affine_forme", "affine_calculer_image"],
         },
         {
           titre: "L'orage",
-          enonce: "Le son se propage dans l'air à une vitesse qui dépend de la température : $v(T) = 0{,}6T + 331$, en m/s, où $T$ est la température en °C.\na) Calculer la vitesse du son à $0$ °C, puis à $20$ °C.\nb) À quelle température le son va-t-il à $340$ m/s ?\nc) Un soir d'orage, à $20$ °C, on entend le tonnerre $6$ secondes après l'éclair. À quelle distance la foudre est-elle tombée ?\nd) Que signifie le nombre $0{,}6$ ?",
+          enonce: "Le son se propage dans l'air à une vitesse qui dépend de la température : $v(T) = 0{,}6T + 331$, en m/s, où $T$ est la température en °C.\na) Calculer la vitesse du son à $0$ °C.\nb) Calculer la vitesse du son à $20$ °C.\nc) À quelle température le son va-t-il à $340$ m/s ?\nd) Un soir d'orage, à $20$ °C, on entend le tonnerre $6$ secondes après l'éclair. À quelle distance la foudre est-elle tombée ?\ne) Que signifie le nombre $0{,}6$ ?",
           reponses: [
-            { question: "a) v(0)", attendu: "331" },
-            { question: "a) v(20)", attendu: "343" },
-            { question: "b)", attendu: "15" },
-            { question: "c)", attendu: "2058" },
+            { question: "a)", attendu: "331" },
+            { question: "b)", attendu: "343" },
+            { question: "c)", attendu: "15" },
+            { question: "d)", attendu: "2058" },
           ],
           correction:
-            "a) $v(0) = 331$ m/s et $v(20) = 0{,}6 \\times 20 + 331 = 12 + 331 = 343$ m/s.\nb) $0{,}6T + 331 = 340$ donne $0{,}6T = 9$, donc $T = 15$ °C.\nc) La lumière de l'éclair arrive presque aussitôt ; le son met $6$ s. Distance $=$ vitesse $\\times$ durée $= 343 \\times 6 = 2\\,058$ m : la foudre est tombée à environ $2$ km.\nd) C'est le coefficient directeur : chaque degré de plus, le son va $0{,}6$ m/s plus vite.\n⭐ La règle des randonneurs : compter les secondes et diviser par $3$ donne la distance en km. Ici, $6 \\div 3 = 2$ km. ✓",
+            "a) $v(0) = 331$ m/s.\nb) $v(20) = 0{,}6 \\times 20 + 331 = 12 + 331 = 343$ m/s.\nc) $0{,}6T + 331 = 340$ donne $0{,}6T = 9$, donc $T = 15$ °C.\nd) La lumière de l'éclair arrive presque aussitôt ; le son met $6$ s. Distance $=$ vitesse $\\times$ durée $= 343 \\times 6 = 2\\,058$ m : la foudre est tombée à environ $2$ km.\ne) C'est le coefficient directeur : chaque degré de plus, le son va $0{,}6$ m/s plus vite.\n⭐ La règle des randonneurs : compter les secondes et diviser par $3$ donne la distance en km. Ici, $6 \\div 3 = 2$ km. ✓",
           schema: tableau(["T (°C)", "0", "15", "20"], ["v (m/s)", 331, 340, 343], true),
           micros: ["affine_forme", "affine_calculer_image"],
         },
         {
           titre: "La facture d'électricité",
-          enonce: "Une facture d'électricité est une fonction affine du nombre $x$ de kWh consommés dans le mois : $F(x) = ax + b$, où $b$ est l'abonnement mensuel. En janvier, $350$ kWh ont coûté $99{,}50$ € ; en mars, $250$ kWh ont coûté $74{,}50$ €.\na) Calculer le prix du kWh, $a$, puis l'abonnement, $b$.\nb) Quelle sera la facture d'un mois à $180$ kWh ?\nc) Un autre fournisseur propose $G(x) = 0{,}20x + 22$. Étudier le signe de $F(x) - G(x)$ : à partir de combien de kWh par mois est-il moins cher ?",
+          enonce: "Une facture d'électricité est une fonction affine du nombre $x$ de kWh consommés dans le mois : $F(x) = ax + b$, où $b$ est l'abonnement mensuel. En janvier, $350$ kWh ont coûté $99{,}50$ € ; en mars, $250$ kWh ont coûté $74{,}50$ €.\na) Calculer le prix du kWh, $a$.\nb) Calculer l'abonnement, $b$.\nc) Quelle sera la facture d'un mois à $180$ kWh ?\nd) Un autre fournisseur propose $G(x) = 0{,}20x + 22$. Étudier le signe de $F(x) - G(x)$ : à partir de combien de kWh par mois est-il moins cher ?",
           reponses: [
-            { question: "a) a", attendu: "0,25" },
-            { question: "a) b", attendu: "12" },
-            { question: "b)", attendu: "57" },
-            { question: "c)", attendu: "200" },
+            { question: "a)", attendu: "0,25" },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: "57" },
+            { question: "d)", attendu: "200" },
           ],
           correction:
-            "a) $a = \\dfrac{99{,}50 - 74{,}50}{350 - 250} = \\dfrac{25}{100} = 0{,}25$ € par kWh. Puis $0{,}25 \\times 350 + b = 99{,}50$, soit $87{,}50 + b = 99{,}50$, donc $b = 12$ €.\nAinsi $F(x) = 0{,}25x + 12$.\nb) $F(180) = 45 + 12 = 57$ €.\nc) $F(x) - G(x) = 0{,}05x - 10$ : nulle en $x = 200$, négative avant, positive après.\nAu-delà de $200$ kWh par mois, $F(x) > G(x)$ : le second fournisseur est moins cher.\n⭐ Un abonnement plus cher peut être rattrapé par un kWh moins cher : c'est le cas des gros consommateurs, pas des petits.\n⛔ Le piège au a) : diviser $99{,}50$ par $350$. Ce serait oublier l'abonnement, qu'on paie même sans rien consommer.",
+            "a) $a = \\dfrac{99{,}50 - 74{,}50}{350 - 250} = \\dfrac{25}{100} = 0{,}25$ € par kWh.\nb) $0{,}25 \\times 350 + b = 99{,}50$, soit $87{,}50 + b = 99{,}50$, donc $b = 12$ €.\nAinsi $F(x) = 0{,}25x + 12$.\nc) $F(180) = 45 + 12 = 57$ €.\nd) $F(x) - G(x) = 0{,}05x - 10$ : nulle en $x = 200$, négative avant, positive après.\nAu-delà de $200$ kWh par mois, $F(x) > G(x)$ : le second fournisseur est moins cher.\n⭐ Un abonnement plus cher peut être rattrapé par un kWh moins cher : c'est le cas des gros consommateurs, pas des petits.\n⛔ Le piège au a) : diviser $99{,}50$ par $350$. Ce serait oublier l'abonnement, qu'on paie même sans rien consommer.",
           schema: tableauSignes(["0", "200", "+∞"], [["$F(x) - G(x)$", ["-", "+"], ["0"]]]),
           micros: ["affine_determiner_expression", "affine_calculer_image", "affine_signe"],
         },
         {
           titre: "Les vélos en libre-service",
-          enonce: "Dans une ville, deux offres de vélos en libre-service. Offre A : $1$ € au déblocage, puis $0{,}20$ € la minute. Offre B : $0{,}30$ € la minute, sans déblocage.\na) Exprimer le prix $A(t)$ et le prix $B(t)$ d'un trajet de $t$ minutes.\nb) Combien coûte un trajet de $25$ minutes avec chaque offre ?\nc) Résoudre $A(t) = B(t)$, et interpréter.\nd) Étudier le signe de $B(t) - A(t)$ : quelle offre choisir selon la durée du trajet ?",
+          enonce: "Dans une ville, deux offres de vélos en libre-service. Offre A : $1$ € au déblocage, puis $0{,}20$ € la minute. Offre B : $0{,}30$ € la minute, sans déblocage.\na) Exprimer le prix $A(t)$ et le prix $B(t)$ d'un trajet de $t$ minutes.\nb) Combien coûte un trajet de $25$ minutes avec chaque offre ?\nc) Résoudre $A(t) = B(t)$.\nd) Interpréter ce résultat.\ne) Étudier le signe de $B(t) - A(t)$ : quelle offre choisir selon la durée du trajet ?",
           reponses: [
             { question: "a) A(t)", attendu: "0,20t+1" },
             { question: "a) B(t)", attendu: "0,30t" },
@@ -344,7 +344,7 @@ export const exercicesAffinesSeconde: FicheExercicesData = {
             { question: "c)", attendu: "10" },
           ],
           correction:
-            "a) $A(t) = 0{,}20t + 1$ et $B(t) = 0{,}30t$. Deux fonctions affines ; $B$ est même linéaire.\nb) $A(25) = 5 + 1 = 6$ € et $B(25) = 7{,}50$ €.\nc) $0{,}20t + 1 = 0{,}30t$ donne $1 = 0{,}10t$, donc $t = 10$ : pour $10$ minutes, les deux offres coûtent $3$ €.\nd) $B(t) - A(t) = 0{,}10t - 1$ : nulle en $10$, de coefficient positif, donc négative avant $10$ et positive après.\nPour un trajet de moins de $10$ minutes, l'offre B est moins chère ; au-delà, c'est l'offre A. Sur le dessin, A en bleu, B en orange.\n⛔ Le piège au d) : choisir une offre une fois pour toutes. La bonne offre dépend de la durée du trajet.",
+            "a) $A(t) = 0{,}20t + 1$ et $B(t) = 0{,}30t$. Deux fonctions affines ; $B$ est même linéaire.\nb) $A(25) = 5 + 1 = 6$ € et $B(25) = 7{,}50$ €.\nc) $0{,}20t + 1 = 0{,}30t$ donne $1 = 0{,}10t$, donc $t = 10$.\nd) Pour $10$ minutes, les deux offres coûtent $3$ €.\ne) $B(t) - A(t) = 0{,}10t - 1$ : nulle en $10$, de coefficient positif, donc négative avant $10$ et positive après.\nPour un trajet de moins de $10$ minutes, l'offre B est moins chère ; au-delà, c'est l'offre A. Sur le dessin, A en bleu, B en orange.\n⛔ Le piège au e) : choisir une offre une fois pour toutes. La bonne offre dépend de la durée du trajet.",
           schema: (
             <div className="grid gap-2 print:grid-cols-2 print:items-start">
               {tableauSignes(["0", "10", "+∞"], [["$B(t) - A(t)$", ["-", "+"], ["0"]]], "t")}

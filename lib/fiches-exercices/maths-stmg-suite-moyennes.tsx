@@ -223,15 +223,16 @@ export const exercicesSuiteMoyennesStmg: FicheExercicesData = {
         {
           titre: "Le loyer de Maëva",
           enonce:
-            "Le loyer de Maëva passe de 800 € à 968 € en deux ans, avec le même pourcentage de hausse chaque année.\na) Quel était son loyer au bout d'un an ?\nb) Quel est le coefficient annuel ?\nc) Quel est le pourcentage de hausse annuel ?\nd) Quelle serait la valeur de la demi-somme ? De combien dépasse-t-elle le bon loyer ? Donne les deux nombres dans cet ordre, séparés par un point-virgule.",
+            "Le loyer de Maëva passe de 800 € à 968 € en deux ans, avec le même pourcentage de hausse chaque année.\na) Quel était son loyer au bout d'un an ?\nb) Quel est le coefficient annuel ?\nc) Quel est le pourcentage de hausse annuel ?\nd) Quelle serait la valeur de la demi-somme ?\ne) De combien cette demi-somme dépasse-t-elle le bon loyer ?",
           reponses: [
             { question: "a)", attendu: "880 €" },
             { question: "b)", attendu: "1,1" },
             { question: "c)", attendu: "10 %" },
-            { question: "d)", attendu: "884 ; 4", ordre: true },
+            { question: "d)", attendu: "884" },
+            { question: "e)", attendu: "4" },
           ],
           correction:
-            "a) $\\sqrt{800 \\times 968} = \\sqrt{774\\,400} = 880$ €.\nb) $880 \\div 800 = 1{,}1$, et $968 \\div 880 = 1{,}1$. ✔\nc) $1{,}1 = 1 + 0{,}1$ : soit 10 % par an.\nd) $\\dfrac{800 + 968}{2} = 884$, et $884 - 880 = 4$ €.\n⛔ Le piège : croire qu'une hausse de 168 € en deux ans fait 84 € par an. La hausse de la deuxième année est plus forte que celle de la première : 80 € puis 88 €.\nRéponse : a) 880 € ; b) 1,1 ; c) 10 % ; d) 884 ; 4.",
+            "a) $\\sqrt{800 \\times 968} = \\sqrt{774\\,400} = 880$ €.\nb) $880 \\div 800 = 1{,}1$, et $968 \\div 880 = 1{,}1$. ✔\nc) $1{,}1 = 1 + 0{,}1$ : soit 10 % par an.\nd) $\\dfrac{800 + 968}{2} = 884$.\ne) $884 - 880 = 4$ €.\n⛔ Le piège : croire qu'une hausse de 168 € en deux ans fait 84 € par an. La hausse de la deuxième année est plus forte que celle de la première : 80 € puis 88 €.\nRéponse : a) 880 € ; b) 1,1 ; c) 10 % ; d) 884 ; e) 4 €.",
           micros: ["suiteT_moyenne_intercaler"],
         },
         {

@@ -147,15 +147,15 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Dans un repère orthonormé, on donne $\\vec{u}(1 ; -2 ; 3)$ et $\\vec{v}(4 ; 1 ; -1)$.\na) Calculer $\\vec{u} \\cdot \\vec{v}$.\nb) Calculer $\\vec{u} \\cdot \\vec{u}$, puis $\\|\\vec{u}\\|$.\nc) En déduire $(2\\vec{u}) \\cdot (\\vec{v} - \\vec{u})$ sans recalculer de coordonnées.",
+            "Dans un repère orthonormé, on donne $\\vec{u}(1 ; -2 ; 3)$ et $\\vec{v}(4 ; 1 ; -1)$.\na) Calculer $\\vec{u} \\cdot \\vec{v}$.\nb) Calculer $\\vec{u} \\cdot \\vec{u}$.\nc) Calculer $\\|\\vec{u}\\|$.\nd) En déduire $(2\\vec{u}) \\cdot (\\vec{v} - \\vec{u})$ sans recalculer de coordonnées.",
           reponses: [
             { question: "a)", attendu: "-1" },
-            { question: "b) u·u", attendu: "14" },
-            { question: "b) norme", attendu: "√(14)" },
-            { question: "c)", attendu: "-30" },
+            { question: "b)", attendu: "14" },
+            { question: "c)", attendu: "√(14)" },
+            { question: "d)", attendu: "-30" },
           ],
           correction:
-            "a) On multiplie coordonnée par coordonnée, puis on additionne : $\\vec{u} \\cdot \\vec{v} = 1 \\times 4 + (-2) \\times 1 + 3 \\times (-1)$.\nSoit $4 - 2 - 3 = -1$.\nb) $\\vec{u} \\cdot \\vec{u} = 1 + 4 + 9 = 14$, donc $\\|\\vec{u}\\| = \\sqrt{14}$.\nc) Le produit scalaire se développe comme un produit : $(2\\vec{u}) \\cdot (\\vec{v} - \\vec{u}) = 2(\\vec{u} \\cdot \\vec{v} - \\vec{u} \\cdot \\vec{u})$.\nSoit $2(-1 - 14) = -30$.\n⚠️ Un produit scalaire est un NOMBRE, pas un vecteur : on n'écrit jamais $\\vec{u} \\cdot \\vec{v} = (4 ; -2 ; -3)$.\n⭐ Le tableau pose les trois produits avant de les additionner.",
+            "a) On multiplie coordonnée par coordonnée, puis on additionne : $\\vec{u} \\cdot \\vec{v} = 1 \\times 4 + (-2) \\times 1 + 3 \\times (-1)$.\nSoit $4 - 2 - 3 = -1$.\nb) $\\vec{u} \\cdot \\vec{u} = 1 + 4 + 9 = 14$.\nc) Donc $\\|\\vec{u}\\| = \\sqrt{14}$.\nd) Le produit scalaire se développe comme un produit : $(2\\vec{u}) \\cdot (\\vec{v} - \\vec{u}) = 2(\\vec{u} \\cdot \\vec{v} - \\vec{u} \\cdot \\vec{u})$.\nSoit $2(-1 - 14) = -30$.\n⚠️ Un produit scalaire est un NOMBRE, pas un vecteur : on n'écrit jamais $\\vec{u} \\cdot \\vec{v} = (4 ; -2 ; -3)$.\n⭐ Le tableau pose les trois produits avant de les additionner.",
           schema: ecranSeulement(tableau(["coordonnée", "x", "y", "z", "somme"], ["produit", "4", "−2", "−3", "−1"])),
           micros: ["ps_espace_calculer"],
         },
@@ -210,20 +210,20 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans le cube $ABCDEFGH$ d'arête $1$ ci-dessous, muni du repère $(A ; \\overrightarrow{AB}, \\overrightarrow{AD}, \\overrightarrow{AE})$, on cherche l'angle $\\widehat{FAC}$.\na) Calculer $\\overrightarrow{AF} \\cdot \\overrightarrow{AC}$.\nb) Calculer $AF$ et $AC$, puis $\\cos \\widehat{FAC}$.\nc) En déduire l'angle $\\widehat{FAC}$.",
+            "Dans le cube $ABCDEFGH$ d'arête $1$ ci-dessous, muni du repère $(A ; \\overrightarrow{AB}, \\overrightarrow{AD}, \\overrightarrow{AE})$, on cherche l'angle $\\widehat{FAC}$.\na) Calculer $\\overrightarrow{AF} \\cdot \\overrightarrow{AC}$.\nb) Calculer $AF$ et $AC$.\nc) Calculer $\\cos \\widehat{FAC}$.\nd) En déduire l'angle $\\widehat{FAC}$.",
           reponses: [
             { question: "a)", attendu: "1" },
             { question: "b) AF", attendu: "√(2)" },
             { question: "b) AC", attendu: "√(2)" },
-            { question: "b) cos", attendu: "1/2" },
-            { question: "c)", attendu: "60" },
+            { question: "c) cos", attendu: "1/2" },
+            { question: "d)", attendu: "60" },
           ],
           figure: cavaliere(
             { A: [0, 0, 0, "so"], B: [1, 0, 0, "se"], C: [1, 1, 0, "e"], D: [0, 1, 0, "no"], E: [0, 0, 1, "o"], F: [1, 0, 1, "nno"], G: [1, 1, 1, "ne"], H: [0, 1, 1, "no"] },
             { pleins: "A-B B-C C-G G-F F-B E-F G-H H-E A-E", caches: "A-D D-C D-H", face: "A-F-C", orange: "A-F A-C F-C" },
           ),
           correction:
-            "a) $F(1 ; 0 ; 1)$ et $C(1 ; 1 ; 0)$, donc $\\overrightarrow{AF}(1 ; 0 ; 1)$ et $\\overrightarrow{AC}(1 ; 1 ; 0)$.\n$\\overrightarrow{AF} \\cdot \\overrightarrow{AC} = 1 + 0 + 0 = 1$.\nb) $AF = \\sqrt{2}$ et $AC = \\sqrt{2}$ : ce sont des diagonales de faces.\n$\\cos \\widehat{FAC} = \\dfrac{\\overrightarrow{AF} \\cdot \\overrightarrow{AC}}{AF \\times AC} = \\dfrac{1}{2}$.\nc) Donc $\\widehat{FAC} = 60^\\circ$.\n⭐ Contrôle : $FC$ est aussi une diagonale de face, $FC = \\sqrt{2}$. Le triangle $AFC$ est équilatéral : ses angles mesurent $60^\\circ$.\n⚠️ Sur le dessin, l'angle en $A$ ne paraît pas mesurer $60^\\circ$ : la perspective cavalière déforme les angles. Seul le calcul fait foi.",
+            "a) $F(1 ; 0 ; 1)$ et $C(1 ; 1 ; 0)$, donc $\\overrightarrow{AF}(1 ; 0 ; 1)$ et $\\overrightarrow{AC}(1 ; 1 ; 0)$.\n$\\overrightarrow{AF} \\cdot \\overrightarrow{AC} = 1 + 0 + 0 = 1$.\nb) $AF = \\sqrt{2}$ et $AC = \\sqrt{2}$ : ce sont des diagonales de faces.\nc) $\\cos \\widehat{FAC} = \\dfrac{\\overrightarrow{AF} \\cdot \\overrightarrow{AC}}{AF \\times AC} = \\dfrac{1}{2}$.\nd) Donc $\\widehat{FAC} = 60^\\circ$.\n⭐ Contrôle : $FC$ est aussi une diagonale de face, $FC = \\sqrt{2}$. Le triangle $AFC$ est équilatéral : ses angles mesurent $60^\\circ$.\n⚠️ Sur le dessin, l'angle en $A$ ne paraît pas mesurer $60^\\circ$ : la perspective cavalière déforme les angles. Seul le calcul fait foi.",
           micros: ["ps_espace_angle", "ps_espace_calculer"],
         },
         {
@@ -244,26 +244,26 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "On donne les plans $\\mathscr{P}$ : $2x - y + z - 3 = 0$, $\\mathscr{Q}$ : $x + y - z + 5 = 0$ et $\\mathscr{R}$ : $-4x + 2y - 2z + 1 = 0$.\na) Donner un vecteur normal à chacun.\nb) Montrer que $\\mathscr{P}$ et $\\mathscr{Q}$ sont perpendiculaires.\nc) Montrer que $\\mathscr{P}$ et $\\mathscr{R}$ sont parallèles. Sont-ils confondus ?",
+            "On donne les plans $\\mathscr{P}$ : $2x - y + z - 3 = 0$, $\\mathscr{Q}$ : $x + y - z + 5 = 0$ et $\\mathscr{R}$ : $-4x + 2y - 2z + 1 = 0$.\na) Donner un vecteur normal à chacun.\nb) Montrer que $\\mathscr{P}$ et $\\mathscr{Q}$ sont perpendiculaires.\nc) Montrer que $\\mathscr{P}$ et $\\mathscr{R}$ sont parallèles.\nd) Les plans $\\mathscr{P}$ et $\\mathscr{R}$ sont-ils confondus ?",
           reponses: [
-            { question: "c) confondus ?", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $\\vec{n}(2 ; -1 ; 1)$, $\\vec{n'}(1 ; 1 ; -1)$ et $\\vec{n''}(-4 ; 2 ; -2)$.\nb) $\\vec{n} \\cdot \\vec{n'} = 2 - 1 - 1 = 0$ : les vecteurs normaux sont orthogonaux, donc les plans sont perpendiculaires.\nc) $\\vec{n''} = -2\\vec{n}$ : les vecteurs normaux sont colinéaires, les plans sont parallèles.\n$A(0 ; 0 ; 3)$ est dans $\\mathscr{P}$ ($0 - 0 + 3 - 3 = 0$), mais pas dans $\\mathscr{R}$ ($0 + 0 - 6 + 1 = -5$). Les plans sont strictement parallèles.\n⚠️ On raisonne sur les NORMALES : normales orthogonales, plans perpendiculaires ; normales colinéaires, plans parallèles.\n⭐ Le tableau compare $\\vec{n''}$ et $\\vec{n}$ : le quotient vaut $-2$ sur les trois coordonnées.",
+            "a) $\\vec{n}(2 ; -1 ; 1)$, $\\vec{n'}(1 ; 1 ; -1)$ et $\\vec{n''}(-4 ; 2 ; -2)$.\nb) $\\vec{n} \\cdot \\vec{n'} = 2 - 1 - 1 = 0$ : les vecteurs normaux sont orthogonaux, donc les plans sont perpendiculaires.\nc) $\\vec{n''} = -2\\vec{n}$ : les vecteurs normaux sont colinéaires, les plans sont parallèles.\nd) $A(0 ; 0 ; 3)$ est dans $\\mathscr{P}$ ($0 - 0 + 3 - 3 = 0$), mais pas dans $\\mathscr{R}$ ($0 + 0 - 6 + 1 = -5$). Les plans sont strictement parallèles.\n⚠️ On raisonne sur les NORMALES : normales orthogonales, plans perpendiculaires ; normales colinéaires, plans parallèles.\n⭐ Le tableau compare $\\vec{n''}$ et $\\vec{n}$ : le quotient vaut $-2$ sur les trois coordonnées.",
           schema: ecranSeulement(tableau(["coordonnée", "x", "y", "z"], ["n'' ÷ n", "−2", "−2", "−2"])),
           micros: ["ps_espace_plan_normal", "ps_espace_orthogonalite"],
         },
         {
           enonce:
-            "Soit $\\mathscr{P}$ le plan d'équation $2x - y + z = 0$.\na) La droite $d$ : $x = 2t$, $y = -t$, $z = t$ est-elle orthogonale à $\\mathscr{P}$ ? En quel point le coupe-t-elle ?\nb) La droite $d'$ : $x = 1 + t$, $y = 1 + t$, $z = 5 - t$ est-elle parallèle à $\\mathscr{P}$ ? Est-elle contenue dans $\\mathscr{P}$ ?",
+            "Soit $\\mathscr{P}$ le plan d'équation $2x - y + z = 0$.\na) La droite $d$ : $x = 2t$, $y = -t$, $z = t$ est-elle orthogonale à $\\mathscr{P}$ ?\nb) En quel point la droite $d$ coupe-t-elle $\\mathscr{P}$ ?\nc) La droite $d'$ : $x = 1 + t$, $y = 1 + t$, $z = 5 - t$ est-elle parallèle à $\\mathscr{P}$ ?\nd) La droite $d'$ est-elle contenue dans $\\mathscr{P}$ ?",
           reponses: [
-            { question: "a) orthogonale ?", attendu: ["oui", "vrai"] },
-            { question: "a) point", attendu: "(0 ; 0 ; 0)", ordre: true },
-            { question: "b) parallèle ?", attendu: ["oui", "vrai"] },
-            { question: "b) contenue ?", attendu: ["non", "faux"] },
+            { question: "a)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: "(0 ; 0 ; 0)", ordre: true },
+            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $d$ est dirigée par $\\vec{u}(2 ; -1 ; 1)$, et $\\vec{n}(2 ; -1 ; 1)$ est normal à $\\mathscr{P}$.\n$\\vec{u} = \\vec{n}$ : la droite est dirigée par un vecteur normal, elle est orthogonale au plan.\nOn remplace : $4t + t + t = 0$, donc $t = 0$ : elle coupe $\\mathscr{P}$ en $O(0 ; 0 ; 0)$.\nb) $\\vec{u'}(1 ; 1 ; -1)$ et $\\vec{n} \\cdot \\vec{u'} = 2 - 1 - 1 = 0$ : $d'$ est parallèle à $\\mathscr{P}$.\nLe point $(1 ; 1 ; 5)$ de $d'$ donne $2 - 1 + 5 = 6 \\neq 0$ : il n'est pas dans $\\mathscr{P}$. $d'$ est strictement parallèle au plan.\n⚠️ Piège classique : $\\vec{u} \\cdot \\vec{n} = 0$ veut dire que la droite est PARALLÈLE au plan, pas orthogonale. Orthogonale, c'est $\\vec{u}$ colinéaire à $\\vec{n}$.\n⭐ Sur le dessin : $d$ traverse le plan en $O$, comme un clou planté droit.",
+            "a) $d$ est dirigée par $\\vec{u}(2 ; -1 ; 1)$, et $\\vec{n}(2 ; -1 ; 1)$ est normal à $\\mathscr{P}$.\n$\\vec{u} = \\vec{n}$ : la droite est dirigée par un vecteur normal, elle est orthogonale au plan.\nb) On remplace : $4t + t + t = 0$, donc $t = 0$ : elle coupe $\\mathscr{P}$ en $O(0 ; 0 ; 0)$.\nc) $\\vec{u'}(1 ; 1 ; -1)$ et $\\vec{n} \\cdot \\vec{u'} = 2 - 1 - 1 = 0$ : $d'$ est parallèle à $\\mathscr{P}$.\nd) Le point $(1 ; 1 ; 5)$ de $d'$ donne $2 - 1 + 5 = 6 \\neq 0$ : il n'est pas dans $\\mathscr{P}$. $d'$ est strictement parallèle au plan.\n⚠️ Piège classique : $\\vec{u} \\cdot \\vec{n} = 0$ veut dire que la droite est PARALLÈLE au plan, pas orthogonale. Orthogonale, c'est $\\vec{u}$ colinéaire à $\\vec{n}$.\n⭐ Sur le dessin : $d$ traverse le plan en $O$, comme un clou planté droit.",
           schema: ecranSeulement(
             cavaliere(
               { p1: [-1, -3, -1, ""], p2: [1, 1, -1, ""], p3: [1, 3, 1, ""], p4: [-1, -1, 1, ""], O: [0, 0, 0, "ono"], a: [-2.4, 1.2, -1.2, ""], b: [2.4, -1.2, 1.2, "ene", "d"] },
@@ -289,13 +289,13 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Deux balises émettent depuis $A(1 ; 0 ; 2)$ et $B(3 ; 4 ; 0)$ (unité : le kilomètre). Un drone doit toujours rester à égale distance des deux balises.\na) Montrer qu'un point $M(x ; y ; z)$ vérifie $MA = MB$ si et seulement si $x + 2y - z - 5 = 0$.\nb) Quel est cet ensemble de points ? Vérifier que le milieu $I$ de $[AB]$ en fait partie, et que $\\overrightarrow{AB}$ lui est normal.\nc) Le drone peut-il passer par $C(4 ; 1 ; 1)$ ?",
+            "Deux balises émettent depuis $A(1 ; 0 ; 2)$ et $B(3 ; 4 ; 0)$ (unité : le kilomètre). Un drone doit toujours rester à égale distance des deux balises.\na) Montrer qu'un point $M(x ; y ; z)$ vérifie $MA = MB$ si et seulement si $x + 2y - z - 5 = 0$.\nb) Quel est cet ensemble de points ?\nc) Vérifier que le milieu $I$ de $[AB]$ en fait partie.\nd) Vérifier que $\\overrightarrow{AB}$ est normal à cet ensemble.\ne) Le drone peut-il passer par $C(4 ; 1 ; 1)$ ?",
           reponses: [
             { question: "b)", attendu: ["plan médiateur", "le plan médiateur", "plan médiateur de [AB]", "le plan médiateur de [AB]"] },
-            { question: "c)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["oui", "vrai"] },
           ],
           correction:
-            "a) $MA = MB$ équivaut à $MA^2 = MB^2$, car les distances sont positives.\n$MA^2 = (x - 1)^2 + y^2 + (z - 2)^2$ et $MB^2 = (x - 3)^2 + (y - 4)^2 + z^2$.\nOn développe ; $x^2$, $y^2$ et $z^2$ sont des deux côtés et s'en vont :\n$-2x + 1 - 4z + 4 = -6x + 9 - 8y + 16$.\nSoit $4x + 8y - 4z - 20 = 0$ ; on divise par $4$ : $x + 2y - z - 5 = 0$.\nb) C'est l'équation d'un plan : le plan médiateur de $[AB]$.\n$I(2 ; 2 ; 1)$, et $2 + 4 - 1 - 5 = 0$ : $I$ est dans le plan.\n$\\overrightarrow{AB}(2 ; 4 ; -2) = 2 \\times (1 ; 2 ; -1)$ : il est colinéaire au vecteur normal $\\vec{n}(1 ; 2 ; -1)$ lu sur l'équation.\nc) $4 + 2 - 1 - 5 = 0$ : oui. Contrôle : $CA^2 = 9 + 1 + 1 = 11$ et $CB^2 = 1 + 9 + 1 = 11$.\n⚠️ On passe aux carrés pour se débarrasser des racines ; c'est permis parce que $MA$ et $MB$ sont positifs.\n⭐ Sur le dessin : le plan passe par le milieu $I$, et le segment $[AB]$ le traverse à angle droit ; $C$ est dans le plan.",
+            "a) $MA = MB$ équivaut à $MA^2 = MB^2$, car les distances sont positives.\n$MA^2 = (x - 1)^2 + y^2 + (z - 2)^2$ et $MB^2 = (x - 3)^2 + (y - 4)^2 + z^2$.\nOn développe ; $x^2$, $y^2$ et $z^2$ sont des deux côtés et s'en vont :\n$-2x + 1 - 4z + 4 = -6x + 9 - 8y + 16$.\nSoit $4x + 8y - 4z - 20 = 0$ ; on divise par $4$ : $x + 2y - z - 5 = 0$.\nb) C'est l'équation d'un plan : le plan médiateur de $[AB]$.\nc) $I(2 ; 2 ; 1)$, et $2 + 4 - 1 - 5 = 0$ : $I$ est dans le plan.\nd) $\\overrightarrow{AB}(2 ; 4 ; -2) = 2 \\times (1 ; 2 ; -1)$ : il est colinéaire au vecteur normal $\\vec{n}(1 ; 2 ; -1)$ lu sur l'équation.\ne) $4 + 2 - 1 - 5 = 0$ : oui. Contrôle : $CA^2 = 9 + 1 + 1 = 11$ et $CB^2 = 1 + 9 + 1 = 11$.\n⚠️ On passe aux carrés pour se débarrasser des racines ; c'est permis parce que $MA$ et $MB$ sont positifs.\n⭐ Sur le dessin : le plan passe par le milieu $I$, et le segment $[AB]$ le traverse à angle droit ; $C$ est dans le plan.",
           schema: cavaliere(
             { p1: [-2.1, 3.3, -0.5, ""], p2: [0.9, 3.3, 2.5, ""], p3: [6.1, 0.7, 2.5, ""], p4: [3.1, 0.7, -0.5, ""], A: [1, 0, 2, "sso"], B: [3, 4, 0, "nne"], I: [2, 2, 1, "no"], C: [4, 1, 1, "so"] },
             { face: "p1-p2-p3-p4", pleins: "p1-p2 p2-p3 p3-p4 p4-p1", orange: "A-B" },
@@ -304,15 +304,15 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Une caméra est fixée en $M(4 ; 4 ; 2)$. Elle filme un câble tendu le long de la droite $d$ : $x = 1 + t$, $y = t$, $z = t$ (unité : le mètre), dirigée par $\\vec{u}(1 ; 1 ; 1)$.\na) Soit $H$ le point de $d$ de paramètre $t$. Exprimer $\\overrightarrow{MH}$ en fonction de $t$.\nb) Trouver $t$ pour que $\\overrightarrow{MH}$ soit orthogonal à $\\vec{u}$. En déduire $H$ et la distance $MH$.\nc) Démontrer que, pour tout point $N$ de $d$, $MN \\geqslant MH$. Que représente $H$ pour la caméra ?",
+            "Une caméra est fixée en $M(4 ; 4 ; 2)$. Elle filme un câble tendu le long de la droite $d$ : $x = 1 + t$, $y = t$, $z = t$ (unité : le mètre), dirigée par $\\vec{u}(1 ; 1 ; 1)$.\na) Soit $H$ le point de $d$ de paramètre $t$. Exprimer $\\overrightarrow{MH}$ en fonction de $t$.\nb) Trouver $t$ pour que $\\overrightarrow{MH}$ soit orthogonal à $\\vec{u}$.\nc) En déduire les coordonnées de $H$.\nd) Calculer la distance $MH$.\ne) Démontrer que, pour tout point $N$ de $d$, $MN \\geqslant MH$.\nf) Que représente $H$ pour la caméra ?",
           reponses: [
             { question: "a)", attendu: "(t-3 ; t-4 ; t-2)", ordre: true },
             { question: "b) t", attendu: "3" },
-            { question: "b) H", attendu: "(4 ; 3 ; 3)", ordre: true },
-            { question: "b) MH", attendu: "√(2)", tolerance: 0.011 },
+            { question: "c) H", attendu: "(4 ; 3 ; 3)", ordre: true },
+            { question: "d) MH", attendu: "√(2)", tolerance: 0.011 },
           ],
           correction:
-            "a) $H(1 + t ; t ; t)$, donc $\\overrightarrow{MH}(t - 3 ; t - 4 ; t - 2)$.\nb) $\\overrightarrow{MH} \\cdot \\vec{u} = (t - 3) + (t - 4) + (t - 2) = 3t - 9$. Il est nul pour $t = 3$.\nAlors $H(4 ; 3 ; 3)$, $\\overrightarrow{MH}(0 ; -1 ; 1)$ et $MH = \\sqrt{2} \\approx 1{,}41$ m.\nc) Soit $N$ un point de $d$. $\\overrightarrow{HN}$ est colinéaire à $\\vec{u}$, donc orthogonal à $\\overrightarrow{MH}$ : le triangle $MHN$ est rectangle en $H$.\nPythagore : $MN^2 = MH^2 + HN^2 \\geqslant MH^2$, donc $MN \\geqslant MH$, avec égalité seulement si $N = H$.\n$H$ est le point du câble le plus proche de la caméra.\n⚠️ Le point le plus proche n'est pas celui de paramètre $t = 0$ : c'est celui où $\\overrightarrow{MH}$ fait un angle droit avec le câble.\n⭐ Sur le dessin : le segment orange $[MH]$ est perpendiculaire au câble ; le point $N$ du câble (ici $t = 4$) est plus loin de $M$ que $H$.",
+            "a) $H(1 + t ; t ; t)$, donc $\\overrightarrow{MH}(t - 3 ; t - 4 ; t - 2)$.\nb) $\\overrightarrow{MH} \\cdot \\vec{u} = (t - 3) + (t - 4) + (t - 2) = 3t - 9$. Il est nul pour $t = 3$.\nc) Alors $H(4 ; 3 ; 3)$.\nd) $\\overrightarrow{MH}(0 ; -1 ; 1)$, donc $MH = \\sqrt{2} \\approx 1{,}41$ m.\ne) Soit $N$ un point de $d$. $\\overrightarrow{HN}$ est colinéaire à $\\vec{u}$, donc orthogonal à $\\overrightarrow{MH}$ : le triangle $MHN$ est rectangle en $H$.\nPythagore : $MN^2 = MH^2 + HN^2 \\geqslant MH^2$, donc $MN \\geqslant MH$, avec égalité seulement si $N = H$.\nf) $H$ est le point du câble le plus proche de la caméra.\n⚠️ Le point le plus proche n'est pas celui de paramètre $t = 0$ : c'est celui où $\\overrightarrow{MH}$ fait un angle droit avec le câble.\n⭐ Sur le dessin : le segment orange $[MH]$ est perpendiculaire au câble ; le point $N$ du câble (ici $t = 4$) est plus loin de $M$ que $H$.",
           schema: cavaliere(
             { p: [1.5, 0.5, 0.5, ""], q: [5.5, 4.5, 4.5, ""], M: [4, 4, 2, "se"], H: [4, 3, 3, "no"], N: [5, 4, 4, "no"] },
             { pleins: "p-q", orange: "M-H", caches: "M-N" },
@@ -336,11 +336,11 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans une molécule de méthane, l'atome de carbone est au centre d'un tétraèdre régulier dont les sommets sont les quatre atomes d'hydrogène. On modélise : $C(0 ; 0 ; 0)$, $H_1(1 ; 1 ; 1)$, $H_2(1 ; -1 ; -1)$, $H_3(-1 ; 1 ; -1)$ et $H_4(-1 ; -1 ; 1)$.\na) Vérifier que les quatre hydrogènes sont à la même distance de $C$, et que $H_1H_2 = H_1H_3 = H_1H_4$.\nb) Calculer $\\overrightarrow{CH_1} \\cdot \\overrightarrow{CH_2}$, puis le cosinus de l'angle $\\widehat{H_1CH_2}$.\nc) En déduire cet angle au dixième de degré.",
+            "Dans une molécule de méthane, l'atome de carbone est au centre d'un tétraèdre régulier dont les sommets sont les quatre atomes d'hydrogène. On modélise : $C(0 ; 0 ; 0)$, $H_1(1 ; 1 ; 1)$, $H_2(1 ; -1 ; -1)$, $H_3(-1 ; 1 ; -1)$ et $H_4(-1 ; -1 ; 1)$.\na) Vérifier que les quatre hydrogènes sont à la même distance de $C$.\nb) Vérifier que $H_1H_2 = H_1H_3 = H_1H_4$.\nc) Calculer $\\overrightarrow{CH_1} \\cdot \\overrightarrow{CH_2}$.\nd) Calculer le cosinus de l'angle $\\widehat{H_1CH_2}$.\ne) En déduire cet angle au dixième de degré.",
           reponses: [
-            { question: "b) produit scalaire", attendu: "-1" },
-            { question: "b) cos", attendu: "-1/3" },
-            { question: "c)", attendu: "109.5", tolerance: 0.051 },
+            { question: "c) produit scalaire", attendu: "-1" },
+            { question: "d) cos", attendu: "-1/3" },
+            { question: "e)", attendu: "109.5", tolerance: 0.051 },
           ],
           figure: cavaliere(
             {
@@ -356,7 +356,7 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
             },
           ),
           correction:
-            "a) $CH_1 = \\sqrt{1 + 1 + 1} = \\sqrt{3}$, et de même pour les trois autres : chaque coordonnée vaut $1$ ou $-1$.\n$\\overrightarrow{H_1H_2}(0 ; -2 ; -2)$, donc $H_1H_2 = \\sqrt{8} = 2\\sqrt{2}$. De même, $\\overrightarrow{H_1H_3}(-2 ; 0 ; -2)$ et $\\overrightarrow{H_1H_4}(-2 ; -2 ; 0)$ ont pour norme $2\\sqrt{2}$.\nb) $\\overrightarrow{CH_1} \\cdot \\overrightarrow{CH_2} = 1 - 1 - 1 = -1$.\n$\\cos \\widehat{H_1CH_2} = \\dfrac{-1}{\\sqrt{3} \\times \\sqrt{3}} = -\\dfrac{1}{3}$.\nc) À la calculatrice : $\\widehat{H_1CH_2} \\approx 109{,}5^\\circ$.\n⚠️ Le cosinus est NÉGATIF : l'angle est obtus. Les liaisons s'écartent au maximum les unes des autres.\n⭐ Sur le dessin : les quatre hydrogènes sont quatre sommets d'un cube, un sur deux ; le carbone est au centre du cube, et les deux flèches orange forment l'angle cherché.",
+            "a) $CH_1 = \\sqrt{1 + 1 + 1} = \\sqrt{3}$, et de même pour les trois autres : chaque coordonnée vaut $1$ ou $-1$.\nb) $\\overrightarrow{H_1H_2}(0 ; -2 ; -2)$, donc $H_1H_2 = \\sqrt{8} = 2\\sqrt{2}$. De même, $\\overrightarrow{H_1H_3}(-2 ; 0 ; -2)$ et $\\overrightarrow{H_1H_4}(-2 ; -2 ; 0)$ ont pour norme $2\\sqrt{2}$.\nc) $\\overrightarrow{CH_1} \\cdot \\overrightarrow{CH_2} = 1 - 1 - 1 = -1$.\nd) $\\cos \\widehat{H_1CH_2} = \\dfrac{-1}{\\sqrt{3} \\times \\sqrt{3}} = -\\dfrac{1}{3}$.\ne) À la calculatrice : $\\widehat{H_1CH_2} \\approx 109{,}5^\\circ$.\n⚠️ Le cosinus est NÉGATIF : l'angle est obtus. Les liaisons s'écartent au maximum les unes des autres.\n⭐ Sur le dessin : les quatre hydrogènes sont quatre sommets d'un cube, un sur deux ; le carbone est au centre du cube, et les deux flèches orange forment l'angle cherché.",
           micros: ["ps_espace_angle", "ps_espace_norme_distance"],
         },
         {
@@ -378,15 +378,15 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Un escalator monte de $A(0 ; 0 ; 0)$ à $B(6 ; 8 ; 5)$ (unité : le mètre ; l'axe des cotes est vertical). On note $B'(6 ; 8 ; 0)$ le point du sol à la verticale de $B$.\na) Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AB'}$, puis $AB$ et $AB'$.\nb) En déduire l'angle $\\widehat{BAB'}$ que fait l'escalator avec le sol, au dixième de degré.\nc) Retrouver ce résultat avec la trigonométrie du triangle $ABB'$.",
+            "Un escalator monte de $A(0 ; 0 ; 0)$ à $B(6 ; 8 ; 5)$ (unité : le mètre ; l'axe des cotes est vertical). On note $B'(6 ; 8 ; 0)$ le point du sol à la verticale de $B$.\na) Calculer $\\overrightarrow{AB} \\cdot \\overrightarrow{AB'}$.\nb) Calculer $AB$ et $AB'$.\nc) En déduire l'angle $\\widehat{BAB'}$ que fait l'escalator avec le sol, au dixième de degré.\nd) Retrouver ce résultat avec la trigonométrie du triangle $ABB'$.",
           reponses: [
             { question: "a) produit scalaire", attendu: "100" },
-            { question: "a) AB", attendu: "5√(5)" },
-            { question: "a) AB'", attendu: "10" },
-            { question: "b)", attendu: "26.6", tolerance: 0.051 },
+            { question: "b) AB", attendu: "5√(5)" },
+            { question: "b) AB'", attendu: "10" },
+            { question: "c)", attendu: "26.6", tolerance: 0.051 },
           ],
           correction:
-            "a) $\\overrightarrow{AB}(6 ; 8 ; 5)$ et $\\overrightarrow{AB'}(6 ; 8 ; 0)$ : $\\overrightarrow{AB} \\cdot \\overrightarrow{AB'} = 36 + 64 + 0 = 100$.\n$AB = \\sqrt{36 + 64 + 25} = \\sqrt{125} = 5\\sqrt{5}$ et $AB' = \\sqrt{100} = 10$.\nb) $\\cos \\widehat{BAB'} = \\dfrac{100}{5\\sqrt{5} \\times 10} = \\dfrac{2}{\\sqrt{5}} \\approx 0{,}894$, donc $\\widehat{BAB'} \\approx 26{,}6^\\circ$.\nc) Le triangle est rectangle en $B'$ : $\\tan \\widehat{BAB'} = \\dfrac{BB'}{AB'} = \\dfrac{5}{10} = 0{,}5$, et on retrouve $26{,}6^\\circ$.\n⚠️ L'angle avec le sol se mesure entre $\\overrightarrow{AB}$ et sa projection $\\overrightarrow{AB'}$ sur le sol, pas avec un axe du repère.\n⭐ Sur le dessin : le triangle $ABB'$ est vertical, rectangle en $B'$ ; l'escalator orange en est l'hypoténuse.",
+            "a) $\\overrightarrow{AB}(6 ; 8 ; 5)$ et $\\overrightarrow{AB'}(6 ; 8 ; 0)$ : $\\overrightarrow{AB} \\cdot \\overrightarrow{AB'} = 36 + 64 + 0 = 100$.\nb) $AB = \\sqrt{36 + 64 + 25} = \\sqrt{125} = 5\\sqrt{5}$ et $AB' = \\sqrt{100} = 10$.\nc) $\\cos \\widehat{BAB'} = \\dfrac{100}{5\\sqrt{5} \\times 10} = \\dfrac{2}{\\sqrt{5}} \\approx 0{,}894$, donc $\\widehat{BAB'} \\approx 26{,}6^\\circ$.\nd) Le triangle est rectangle en $B'$ : $\\tan \\widehat{BAB'} = \\dfrac{BB'}{AB'} = \\dfrac{5}{10} = 0{,}5$, et on retrouve $26{,}6^\\circ$.\n⚠️ L'angle avec le sol se mesure entre $\\overrightarrow{AB}$ et sa projection $\\overrightarrow{AB'}$ sur le sol, pas avec un axe du repère.\n⭐ Sur le dessin : le triangle $ABB'$ est vertical, rectangle en $B'$ ; l'escalator orange en est l'hypoténuse.",
           schema: ecranSeulement(
             cavaliere(
               { A: [0, 0, 0, "so"], B: [6, 8, 5, "ne"], Bp: [6, 8, 0, "e", "B′"] },
@@ -397,16 +397,16 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans l'angle d'une pièce, on ferme un coffre en forme de tétraèdre $OABC$ par une plaque triangulaire $ABC$. Dans un repère orthonormé d'origine le coin $O$ (unité : le décimètre) : $A(4 ; 0 ; 0)$, $B(0 ; -4 ; 0)$ et $C(0 ; 0 ; 2)$.\na) Calculer le volume du coffre, en prenant le triangle $OAB$ pour base.\nb) Montrer que $\\vec{n}(1 ; -1 ; 2)$ est normal au plan $(ABC)$, et en déduire une équation de ce plan.\nc) Déterminer le projeté orthogonal $H$ de $O$ sur $(ABC)$, puis la distance $OH$.\nd) En écrivant le volume avec la base $ABC$, en déduire l'aire de la plaque.",
+            "Dans l'angle d'une pièce, on ferme un coffre en forme de tétraèdre $OABC$ par une plaque triangulaire $ABC$. Dans un repère orthonormé d'origine le coin $O$ (unité : le décimètre) : $A(4 ; 0 ; 0)$, $B(0 ; -4 ; 0)$ et $C(0 ; 0 ; 2)$.\na) Calculer le volume du coffre, en prenant le triangle $OAB$ pour base.\nb) Montrer que $\\vec{n}(1 ; -1 ; 2)$ est normal au plan $(ABC)$.\nc) En déduire une équation du plan $(ABC)$.\nd) Déterminer le projeté orthogonal $H$ de $O$ sur $(ABC)$.\ne) Calculer la distance $OH$.\nf) En écrivant le volume avec la base $ABC$, en déduire l'aire de la plaque.",
           reponses: [
             { question: "a) volume", attendu: "16/3", tolerance: 0.011 },
-            { question: "b) équation", attendu: ["x - y + 2z - 4 = 0", "x-y+2z=4", "-x + y - 2z + 4 = 0"] },
-            { question: "c) H", attendu: "(2/3 ; -2/3 ; 4/3)", ordre: true },
-            { question: "c) OH", attendu: "2√(6)/3", tolerance: 0.011 },
-            { question: "d) aire", attendu: "4√(6)", tolerance: 0.011 },
+            { question: "c) équation", attendu: ["x - y + 2z - 4 = 0", "x-y+2z=4", "-x + y - 2z + 4 = 0"] },
+            { question: "d) H", attendu: "(2/3 ; -2/3 ; 4/3)", ordre: true },
+            { question: "e) OH", attendu: "2√(6)/3", tolerance: 0.011 },
+            { question: "f) aire", attendu: "4√(6)", tolerance: 0.011 },
           ],
           correction:
-            "a) $OAB$ est rectangle en $O$, d'aire $\\dfrac{4 \\times 4}{2} = 8$ ; la hauteur est $OC = 2$. Donc $V = \\dfrac{1}{3} \\times 8 \\times 2 = \\dfrac{16}{3} \\approx 5{,}33$ dm³.\nb) $\\overrightarrow{AB}(-4 ; -4 ; 0)$ et $\\overrightarrow{AC}(-4 ; 0 ; 2)$, non colinéaires.\n$\\vec{n} \\cdot \\overrightarrow{AB} = -4 + 4 + 0 = 0$ et $\\vec{n} \\cdot \\overrightarrow{AC} = -4 + 0 + 4 = 0$ : $\\vec{n}$ est normal au plan.\nÉquation $x - y + 2z + d = 0$ ; avec $A$ : $4 + d = 0$, d'où $x - y + 2z - 4 = 0$.\nc) La droite $(OH)$ est dirigée par $\\vec{n}$ : $x = t$, $y = -t$, $z = 2t$. On remplace : $t + t + 4t - 4 = 0$, donc $t = \\dfrac{2}{3}$.\n$H\\left(\\dfrac{2}{3} ; -\\dfrac{2}{3} ; \\dfrac{4}{3}\\right)$ et $OH = \\dfrac{2}{3}\\|\\vec{n}\\| = \\dfrac{2\\sqrt{6}}{3} \\approx 1{,}63$ dm.\nd) $V = \\dfrac{1}{3} \\times \\mathcal{A} \\times OH$, donc $\\mathcal{A} = \\dfrac{3V}{OH} = \\dfrac{16}{\\dfrac{2\\sqrt{6}}{3}}$.\nSoit $\\mathcal{A} = \\dfrac{24}{\\sqrt{6}} = 4\\sqrt{6} \\approx 9{,}80$ dm².\n⚠️ La hauteur relative à la base $ABC$ n'est pas $OC$ : c'est $OH$, mesurée perpendiculairement à la plaque.\n⭐ Sur le dessin : le coin $O$ est derrière la plaque ; la hauteur orange $[OH]$ tombe perpendiculairement sur elle.",
+            "a) $OAB$ est rectangle en $O$, d'aire $\\dfrac{4 \\times 4}{2} = 8$ ; la hauteur est $OC = 2$. Donc $V = \\dfrac{1}{3} \\times 8 \\times 2 = \\dfrac{16}{3} \\approx 5{,}33$ dm³.\nb) $\\overrightarrow{AB}(-4 ; -4 ; 0)$ et $\\overrightarrow{AC}(-4 ; 0 ; 2)$, non colinéaires.\n$\\vec{n} \\cdot \\overrightarrow{AB} = -4 + 4 + 0 = 0$ et $\\vec{n} \\cdot \\overrightarrow{AC} = -4 + 0 + 4 = 0$ : $\\vec{n}$ est normal au plan.\nc) Équation $x - y + 2z + d = 0$ ; avec $A$ : $4 + d = 0$, d'où $x - y + 2z - 4 = 0$.\nd) La droite $(OH)$ est dirigée par $\\vec{n}$ : $x = t$, $y = -t$, $z = 2t$. On remplace : $t + t + 4t - 4 = 0$, donc $t = \\dfrac{2}{3}$.\n$H\\left(\\dfrac{2}{3} ; -\\dfrac{2}{3} ; \\dfrac{4}{3}\\right)$.\ne) $OH = \\dfrac{2}{3}\\|\\vec{n}\\| = \\dfrac{2\\sqrt{6}}{3} \\approx 1{,}63$ dm.\nf) $V = \\dfrac{1}{3} \\times \\mathcal{A} \\times OH$, donc $\\mathcal{A} = \\dfrac{3V}{OH} = \\dfrac{16}{\\dfrac{2\\sqrt{6}}{3}}$.\nSoit $\\mathcal{A} = \\dfrac{24}{\\sqrt{6}} = 4\\sqrt{6} \\approx 9{,}80$ dm².\n⚠️ La hauteur relative à la base $ABC$ n'est pas $OC$ : c'est $OH$, mesurée perpendiculairement à la plaque.\n⭐ Sur le dessin : le coin $O$ est derrière la plaque ; la hauteur orange $[OH]$ tombe perpendiculairement sur elle.",
           schema: cavaliere(
             { O: [0, 0, 0, "no"], A: [4, 0, 0, "s"], B: [0, -4, 0, "so"], C: [0, 0, 2, "n"], H: [2 / 3, -2 / 3, 4 / 3, "e"] },
             { face: "A-B-C", pleins: "A-B B-C C-A", caches: "O-A O-B O-C", orangeCaches: "O-H" },
@@ -415,11 +415,11 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         },
         {
           enonce:
-            "Un moteur de jeu vidéo 3D calcule des angles avec les fonctions ci-dessous.\na) Que calcule ps(u, v) ? Que vaut ps([1, -2, 3], [4, 1, -1]) ?\nb) Expliquer la fonction angle. Que renvoie angle([1, 1, 0], [1, 0, 1]) ?\nc) Que renvoie angle([1, 2, 2], [2, -2, 1]) ? Interpréter.\nd) Que se passe-t-il si l'un des vecteurs est nul ?",
+            "Un moteur de jeu vidéo 3D calcule des angles avec les fonctions ci-dessous.\na) Que calcule ps(u, v) ?\nb) Que vaut ps([1, -2, 3], [4, 1, -1]) ?\nc) Expliquer la fonction angle.\nd) Que renvoie angle([1, 1, 0], [1, 0, 1]) ?\ne) Que renvoie angle([1, 2, 2], [2, -2, 1]) ?\nf) Interpréter ce résultat.\ng) Que se passe-t-il si l'un des vecteurs est nul ?",
           reponses: [
-            { question: "a)", attendu: "-1" },
-            { question: "b)", attendu: "60" },
-            { question: "c)", attendu: "90" },
+            { question: "b)", attendu: "-1" },
+            { question: "d)", attendu: "60" },
+            { question: "e)", attendu: "90" },
           ],
           figure: programme([
             "from math import sqrt, acos",
@@ -436,7 +436,7 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
             "    return degrees(acos(c))",
           ]),
           correction:
-            "a) La boucle ajoute les produits des coordonnées de même rang : ps calcule le produit scalaire.\nps([1, -2, 3], [4, 1, -1]) vaut $4 - 2 - 3 = -1$.\nb) angle divise le produit scalaire par les deux normes (sqrt(ps(u, u)) est la norme de u) : c'est le cosinus. Puis acos donne l'angle, et degrees le convertit en degrés.\nPour $(1 ; 1 ; 0)$ et $(1 ; 0 ; 1)$ : $\\cos = \\dfrac{1}{\\sqrt{2} \\times \\sqrt{2}} = \\dfrac{1}{2}$. Python affiche 60.00000000000001, c'est-à-dire $60^\\circ$.\nc) Le produit scalaire vaut $2 - 4 + 2 = 0$ : le cosinus est nul, et la fonction renvoie 90.0. Les vecteurs sont orthogonaux.\nd) La norme du vecteur nul vaut $0$ : la division par $0$ arrête le programme sur une erreur. L'angle n'a pas de sens.\n⚠️ Le 60.00000000000001 n'est pas une faute de calcul : un ordinateur calcule en valeurs approchées. On arrondit avant de conclure.\n⭐ Le programme suit le rappel de cours ligne à ligne : produit scalaire, divisé par les normes, puis arc cosinus.",
+            "a) La boucle ajoute les produits des coordonnées de même rang : ps calcule le produit scalaire.\nb) ps([1, -2, 3], [4, 1, -1]) vaut $4 - 2 - 3 = -1$.\nc) angle divise le produit scalaire par les deux normes (sqrt(ps(u, u)) est la norme de u) : c'est le cosinus. Puis acos donne l'angle, et degrees le convertit en degrés.\nd) Pour $(1 ; 1 ; 0)$ et $(1 ; 0 ; 1)$ : $\\cos = \\dfrac{1}{\\sqrt{2} \\times \\sqrt{2}} = \\dfrac{1}{2}$. Python affiche 60.00000000000001, c'est-à-dire $60^\\circ$.\ne) Le produit scalaire vaut $2 - 4 + 2 = 0$ : le cosinus est nul, et la fonction renvoie 90.0.\nf) Le produit scalaire est nul : les vecteurs sont orthogonaux.\ng) La norme du vecteur nul vaut $0$ : la division par $0$ arrête le programme sur une erreur. L'angle n'a pas de sens.\n⚠️ Le 60.00000000000001 n'est pas une faute de calcul : un ordinateur calcule en valeurs approchées. On arrondit avant de conclure.\n⭐ Le programme suit le rappel de cours ligne à ligne : produit scalaire, divisé par les normes, puis arc cosinus.",
           micros: ["ps_espace_angle", "ps_espace_calculer"],
         },
       ],
@@ -456,32 +456,32 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         {
           titre: "Les panneaux solaires du toit",
           enonce:
-            "Un pan de toit est le rectangle $ABCD$, avec $A(0 ; 0 ; 3)$, $B(8 ; 0 ; 3)$, $C(8 ; 4 ; 6)$ et $D(0 ; 4 ; 6)$ (unité : le mètre ; l'axe des cotes est vertical). On y pose des panneaux solaires.\na) Montrer que $\\vec{n}(0 ; -3 ; 4)$ est normal au plan $(ABD)$, et en déduire une équation de ce plan. Vérifier que $C$ y est.\nb) Montrer que le point $E(4 ; 2 ; 4{,}5)$ est le centre du rectangle.\nc) Calculer l'angle entre $\\vec{n}$ et le vecteur vertical $\\vec{k}(0 ; 0 ; 1)$ : c'est l'inclinaison du toit, au dixième de degré.\nd) À midi, le soleil est dans la direction $\\vec{s}(1 ; -2 ; 2)$. On admet que la puissance reçue par un panneau est proportionnelle au cosinus de l'angle entre $\\vec{n}$ et $\\vec{s}$. Quelle part de sa puissance maximale le panneau reçoit-il ?",
+            "Un pan de toit est le rectangle $ABCD$, avec $A(0 ; 0 ; 3)$, $B(8 ; 0 ; 3)$, $C(8 ; 4 ; 6)$ et $D(0 ; 4 ; 6)$ (unité : le mètre ; l'axe des cotes est vertical). On y pose des panneaux solaires.\na) Montrer que $\\vec{n}(0 ; -3 ; 4)$ est normal au plan $(ABD)$.\nb) En déduire une équation du plan $(ABD)$.\nc) Vérifier que $C$ est dans ce plan.\nd) Montrer que le point $E(4 ; 2 ; 4{,}5)$ est le centre du rectangle.\ne) Calculer l'angle entre $\\vec{n}$ et le vecteur vertical $\\vec{k}(0 ; 0 ; 1)$ : c'est l'inclinaison du toit, au dixième de degré.\nf) À midi, le soleil est dans la direction $\\vec{s}(1 ; -2 ; 2)$. On admet que la puissance reçue par un panneau est proportionnelle au cosinus de l'angle entre $\\vec{n}$ et $\\vec{s}$. Quelle part de sa puissance maximale le panneau reçoit-il ?",
           reponses: [
-            { question: "a) équation", attendu: ["-3y + 4z - 12 = 0", "3y - 4z + 12 = 0", "4z - 3y - 12 = 0", "-3y+4z=12", "4z-3y=12"] },
-            { question: "c)", attendu: "36.9", tolerance: 0.051 },
-            { question: "d)", attendu: "14/15", tolerance: 0.011 },
+            { question: "b) équation", attendu: ["-3y + 4z - 12 = 0", "3y - 4z + 12 = 0", "4z - 3y - 12 = 0", "-3y+4z=12", "4z-3y=12"] },
+            { question: "e)", attendu: "36.9", tolerance: 0.051 },
+            { question: "f)", attendu: "14/15", tolerance: 0.011 },
           ],
           figure: cavaliere(
             { a0: [0, 0, 0, ""], b0: [8, 0, 0, ""], c0: [8, 4, 0, ""], d0: [0, 4, 0, ""], A: [0, 0, 3, "o"], B: [8, 0, 3, "e"], C: [8, 4, 6, "e"], D: [0, 4, 6, "o"], E: [4, 2, 4.5, "s"], n: [4, 0.5, 6.5, "o"] },
             { pleins: "a0-b0 b0-B B-A A-a0 b0-c0 c0-C C-B A-D D-C", caches: "a0-d0 d0-c0 d0-D", face: "A-B-C-D", fleches: "E-n" },
           ),
           correction:
-            "a) $\\overrightarrow{AB}(8 ; 0 ; 0)$ et $\\overrightarrow{AD}(0 ; 4 ; 3)$ ne sont pas colinéaires.\n$\\vec{n} \\cdot \\overrightarrow{AB} = 0$ et $\\vec{n} \\cdot \\overrightarrow{AD} = 0 - 12 + 12 = 0$ : $\\vec{n}$ est normal au plan.\nÉquation $-3y + 4z + d = 0$ ; avec $A$ : $12 + d = 0$, d'où $-3y + 4z - 12 = 0$.\n$C$ : $-12 + 24 - 12 = 0$. Il est bien dans le plan.\nb) $A + \\dfrac{1}{2}\\overrightarrow{AB} + \\dfrac{1}{2}\\overrightarrow{AD}$ a pour coordonnées $(0 + 4 ; 0 + 2 ; 3 + 1{,}5) = (4 ; 2 ; 4{,}5)$ : c'est $E$, le centre du rectangle.\nc) $\\vec{n} \\cdot \\vec{k} = 4$, $\\|\\vec{n}\\| = \\sqrt{9 + 16} = 5$ et $\\|\\vec{k}\\| = 1$ : $\\cos = \\dfrac{4}{5} = 0{,}8$.\nL'angle vaut environ $36{,}9^\\circ$ : le toit est incliné de $36{,}9^\\circ$ sur l'horizontale.\nd) $\\vec{n} \\cdot \\vec{s} = 0 + 6 + 8 = 14$ et $\\|\\vec{s}\\| = \\sqrt{1 + 4 + 4} = 3$.\n$\\cos(\\vec{n}, \\vec{s}) = \\dfrac{14}{5 \\times 3} = \\dfrac{14}{15} \\approx 0{,}933$ : le panneau reçoit environ $93$ % de sa puissance maximale (angle d'environ $21^\\circ$).\n⚠️ L'inclinaison du toit est l'angle entre sa NORMALE et la verticale, qui est aussi l'angle entre le toit et le sol. Ce n'est pas l'angle entre $\\vec{n}$ et le sol.\n⭐ Sur le dessin : la flèche orange, plantée au centre $E$, est le vecteur normal ; elle penche vers l'avant, du côté où le toit descend.",
+            "a) $\\overrightarrow{AB}(8 ; 0 ; 0)$ et $\\overrightarrow{AD}(0 ; 4 ; 3)$ ne sont pas colinéaires.\n$\\vec{n} \\cdot \\overrightarrow{AB} = 0$ et $\\vec{n} \\cdot \\overrightarrow{AD} = 0 - 12 + 12 = 0$ : $\\vec{n}$ est normal au plan.\nb) Équation $-3y + 4z + d = 0$ ; avec $A$ : $12 + d = 0$, d'où $-3y + 4z - 12 = 0$.\nc) $C$ : $-12 + 24 - 12 = 0$. Il est bien dans le plan.\nd) $A + \\dfrac{1}{2}\\overrightarrow{AB} + \\dfrac{1}{2}\\overrightarrow{AD}$ a pour coordonnées $(0 + 4 ; 0 + 2 ; 3 + 1{,}5) = (4 ; 2 ; 4{,}5)$ : c'est $E$, le centre du rectangle.\ne) $\\vec{n} \\cdot \\vec{k} = 4$, $\\|\\vec{n}\\| = \\sqrt{9 + 16} = 5$ et $\\|\\vec{k}\\| = 1$ : $\\cos = \\dfrac{4}{5} = 0{,}8$.\nL'angle vaut environ $36{,}9^\\circ$ : le toit est incliné de $36{,}9^\\circ$ sur l'horizontale.\nf) $\\vec{n} \\cdot \\vec{s} = 0 + 6 + 8 = 14$ et $\\|\\vec{s}\\| = \\sqrt{1 + 4 + 4} = 3$.\n$\\cos(\\vec{n}, \\vec{s}) = \\dfrac{14}{5 \\times 3} = \\dfrac{14}{15} \\approx 0{,}933$ : le panneau reçoit environ $93$ % de sa puissance maximale (angle d'environ $21^\\circ$).\n⚠️ L'inclinaison du toit est l'angle entre sa NORMALE et la verticale, qui est aussi l'angle entre le toit et le sol. Ce n'est pas l'angle entre $\\vec{n}$ et le sol.\n⭐ Sur le dessin : la flèche orange, plantée au centre $E$, est le vecteur normal ; elle penche vers l'avant, du côté où le toit descend.",
           micros: ["ps_espace_defi", "ps_espace_plan_normal", "ps_espace_angle", "ps_espace_orthogonalite"],
         },
         {
           titre: "Le bloc de pierre",
           enonce:
-            "Un sculpteur taille un bloc de pierre en forme de tétraèdre $ABCD$ : $A(2 ; 1 ; 0)$, $B(4 ; -1 ; 1)$, $C(3 ; 3 ; 2)$ et $D(1 ; 0 ; 3)$ (unité : le décimètre).\na) Montrer que le triangle $ABC$ est rectangle en $A$, et calculer son aire.\nb) Montrer que $\\vec{n}(2 ; 1 ; -2)$ est normal au plan $(ABC)$, puis que ce plan a pour équation $2x + y - 2z - 5 = 0$.\nc) Déterminer le projeté orthogonal $H$ de $D$ sur $(ABC)$. Vérifier que $H$ est le centre de gravité du triangle $ABC$.\nd) Calculer le volume du bloc. La pierre pèse $2{,}5$ kg par décimètre cube : quelle est la masse du bloc ?",
+            "Un sculpteur taille un bloc de pierre en forme de tétraèdre $ABCD$ : $A(2 ; 1 ; 0)$, $B(4 ; -1 ; 1)$, $C(3 ; 3 ; 2)$ et $D(1 ; 0 ; 3)$ (unité : le décimètre).\na) Montrer que le triangle $ABC$ est rectangle en $A$.\nb) Calculer l'aire du triangle $ABC$.\nc) Montrer que $\\vec{n}(2 ; 1 ; -2)$ est normal au plan $(ABC)$.\nd) Montrer que le plan $(ABC)$ a pour équation $2x + y - 2z - 5 = 0$.\ne) Déterminer le projeté orthogonal $H$ de $D$ sur $(ABC)$.\nf) Vérifier que $H$ est le centre de gravité du triangle $ABC$.\ng) Calculer le volume du bloc.\nh) La pierre pèse $2{,}5$ kg par décimètre cube : quelle est la masse du bloc ?",
           reponses: [
-            { question: "a) aire", attendu: "4,5" },
-            { question: "c) H", attendu: "(3 ; 1 ; 1)", ordre: true },
-            { question: "d) volume", attendu: "4,5" },
-            { question: "d) masse", attendu: "11,25" },
+            { question: "b) aire", attendu: "4,5" },
+            { question: "e) H", attendu: "(3 ; 1 ; 1)", ordre: true },
+            { question: "g) volume", attendu: "4,5" },
+            { question: "h) masse", attendu: "11,25" },
           ],
           correction:
-            "a) $\\overrightarrow{AB}(2 ; -2 ; 1)$ et $\\overrightarrow{AC}(1 ; 2 ; 2)$ : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 2 - 4 + 2 = 0$. Le triangle est rectangle en $A$.\n$AB = \\sqrt{4 + 4 + 1} = 3$ et $AC = \\sqrt{1 + 4 + 4} = 3$ : l'aire vaut $\\dfrac{3 \\times 3}{2} = 4{,}5$ dm².\nb) $\\vec{n} \\cdot \\overrightarrow{AB} = 4 - 2 - 2 = 0$ et $\\vec{n} \\cdot \\overrightarrow{AC} = 2 + 2 - 4 = 0$.\n$\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, orthogonaux et non nuls, ne sont pas colinéaires : $\\vec{n}$ est normal au plan.\nÉquation $2x + y - 2z + d = 0$ ; avec $A$ : $4 + 1 + d = 0$, donc $d = -5$.\nc) La droite passant par $D$ dirigée par $\\vec{n}$ : $x = 1 + 2t$, $y = t$, $z = 3 - 2t$.\nOn remplace : $2(1 + 2t) + t - 2(3 - 2t) - 5 = 0$, soit $9t - 9 = 0$, donc $t = 1$ et $H(3 ; 1 ; 1)$.\nCentre de gravité : $\\left(\\dfrac{2 + 4 + 3}{3} ; \\dfrac{1 - 1 + 3}{3} ; \\dfrac{0 + 1 + 2}{3}\\right) = (3 ; 1 ; 1)$. C'est $H$.\nd) $\\overrightarrow{DH} = \\vec{n}$, donc $DH = \\sqrt{4 + 1 + 4} = 3$.\n$V = \\dfrac{1}{3} \\times 4{,}5 \\times 3 = 4{,}5$ dm³, et la masse vaut $4{,}5 \\times 2{,}5 = 11{,}25$ kg.\n⚠️ Deux vecteurs orthogonaux et non nuls ne sont jamais colinéaires : c'est ce qui permet de conclure en b).\n⭐ Sur le dessin : la hauteur orange $[DH]$ tombe sur la face $ABC$, en son centre de gravité.",
+            "a) $\\overrightarrow{AB}(2 ; -2 ; 1)$ et $\\overrightarrow{AC}(1 ; 2 ; 2)$ : $\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = 2 - 4 + 2 = 0$. Le triangle est rectangle en $A$.\nb) $AB = \\sqrt{4 + 4 + 1} = 3$ et $AC = \\sqrt{1 + 4 + 4} = 3$ : l'aire vaut $\\dfrac{3 \\times 3}{2} = 4{,}5$ dm².\nc) $\\vec{n} \\cdot \\overrightarrow{AB} = 4 - 2 - 2 = 0$ et $\\vec{n} \\cdot \\overrightarrow{AC} = 2 + 2 - 4 = 0$.\n$\\overrightarrow{AB}$ et $\\overrightarrow{AC}$, orthogonaux et non nuls, ne sont pas colinéaires : $\\vec{n}$ est normal au plan.\nd) Équation $2x + y - 2z + d = 0$ ; avec $A$ : $4 + 1 + d = 0$, donc $d = -5$.\ne) La droite passant par $D$ dirigée par $\\vec{n}$ : $x = 1 + 2t$, $y = t$, $z = 3 - 2t$.\nOn remplace : $2(1 + 2t) + t - 2(3 - 2t) - 5 = 0$, soit $9t - 9 = 0$, donc $t = 1$ et $H(3 ; 1 ; 1)$.\nf) Centre de gravité : $\\left(\\dfrac{2 + 4 + 3}{3} ; \\dfrac{1 - 1 + 3}{3} ; \\dfrac{0 + 1 + 2}{3}\\right) = (3 ; 1 ; 1)$. C'est $H$.\ng) $\\overrightarrow{DH} = \\vec{n}$, donc $DH = \\sqrt{4 + 1 + 4} = 3$.\n$V = \\dfrac{1}{3} \\times 4{,}5 \\times 3 = 4{,}5$ dm³.\nh) La masse vaut $4{,}5 \\times 2{,}5 = 11{,}25$ kg.\n⚠️ Deux vecteurs orthogonaux et non nuls ne sont jamais colinéaires : c'est ce qui permet de conclure en c).\n⭐ Sur le dessin : la hauteur orange $[DH]$ tombe sur la face $ABC$, en son centre de gravité.",
           schema: cavaliere(
             { A: [2, 1, 0, "so"], B: [4, -1, 1, "se"], C: [3, 3, 2, "ne"], D: [1, 0, 3, "no"], H: [3, 1, 1, "e"] },
             { face: "A-B-C", pleins: "A-B B-C C-A D-A D-B D-C", orange: "D-H" },
@@ -491,15 +491,15 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         {
           titre: "La conduite la plus courte",
           enonce:
-            "Un réservoir est installé en $R(4 ; 8 ; 5)$, au-dessus du versant d'une colline modélisé par le plan $\\mathscr{P}$ d'équation $x + 2y + 2z - 12 = 0$ (unité : la dizaine de mètres). On veut le relier au versant par la conduite la plus courte possible.\na) Déterminer le projeté orthogonal $H$ de $R$ sur $\\mathscr{P}$, et la longueur $RH$.\nb) Démonstration. Soit $N$ un point quelconque de $\\mathscr{P}$. Justifier que $\\overrightarrow{RH} \\cdot \\overrightarrow{HN} = 0$, puis que $RN^2 = RH^2 + HN^2$. Conclure.\nc) Un technicien propose de raccorder le réservoir au point $N(12 ; 0 ; 0)$. Vérifier que $N \\in \\mathscr{P}$, calculer $RN$ et $HN$, puis contrôler l'égalité du b).",
+            "Un réservoir est installé en $R(4 ; 8 ; 5)$, au-dessus du versant d'une colline modélisé par le plan $\\mathscr{P}$ d'équation $x + 2y + 2z - 12 = 0$ (unité : la dizaine de mètres). On veut le relier au versant par la conduite la plus courte possible.\na) Déterminer le projeté orthogonal $H$ de $R$ sur $\\mathscr{P}$.\nb) Calculer la longueur $RH$.\nc) Démonstration. Soit $N$ un point quelconque de $\\mathscr{P}$. Justifier que $\\overrightarrow{RH} \\cdot \\overrightarrow{HN} = 0$.\nd) En déduire que $RN^2 = RH^2 + HN^2$.\ne) Conclure : quel est le point de $\\mathscr{P}$ le plus proche de $R$ ?\nf) Un technicien propose de raccorder le réservoir au point $N(12 ; 0 ; 0)$. Vérifier que $N \\in \\mathscr{P}$.\ng) Calculer $RN$ et $HN$.\nh) Contrôler l'égalité du d).",
           reponses: [
             { question: "a) H", attendu: "(2 ; 4 ; 1)", ordre: true },
-            { question: "a) RH (en dizaines de m)", attendu: ["6", "60 m"] },
-            { question: "c) RN", attendu: "√(153)", tolerance: 0.011 },
-            { question: "c) HN", attendu: "√(117)", tolerance: 0.011 },
+            { question: "b) RH (en dizaines de m)", attendu: ["6", "60 m"] },
+            { question: "g) RN", attendu: "√(153)", tolerance: 0.011 },
+            { question: "g) HN", attendu: "√(117)", tolerance: 0.011 },
           ],
           correction:
-            "a) La droite passant par $R$ dirigée par $\\vec{n}(1 ; 2 ; 2)$ : $x = 4 + t$, $y = 8 + 2t$, $z = 5 + 2t$.\nOn remplace : $(4 + t) + 2(8 + 2t) + 2(5 + 2t) - 12 = 0$, soit $9t + 18 = 0$, donc $t = -2$.\n$H(2 ; 4 ; 1)$, et $\\overrightarrow{RH} = -2\\vec{n}$, donc $RH = 2 \\times 3 = 6$ : la conduite mesure $60$ m.\nb) $H$ et $N$ sont dans $\\mathscr{P}$ : $\\overrightarrow{HN}$ est un vecteur du plan, orthogonal à $\\vec{n}$. Or $\\overrightarrow{RH}$ est colinéaire à $\\vec{n}$ : $\\overrightarrow{RH} \\cdot \\overrightarrow{HN} = 0$.\n$RN^2 = \\|\\overrightarrow{RH} + \\overrightarrow{HN}\\|^2$ $= RH^2 + 2\\,\\overrightarrow{RH} \\cdot \\overrightarrow{HN} + HN^2$, soit $RN^2 = RH^2 + HN^2$.\nDonc $RN \\geqslant RH$, avec égalité seulement si $N = H$ : $H$ est le point du versant le plus proche de $R$.\nc) $12 + 0 + 0 - 12 = 0$ : $N \\in \\mathscr{P}$.\n$\\overrightarrow{RN}(8 ; -8 ; -5)$, donc $RN = \\sqrt{153} \\approx 12{,}37$ ; $\\overrightarrow{HN}(10 ; -4 ; -1)$, donc $HN = \\sqrt{117} \\approx 10{,}82$.\nContrôle : $36 + 117 = 153$. La conduite vers $N$ mesurerait environ $124$ m, au lieu de $60$ m.\n⚠️ Le point le plus proche n'est pas « le point du versant juste en dessous » : la verticale de $R$ ne tombe pas en $H$, car le versant est incliné.\n⭐ Sur le dessin : $[RH]$, en orange, est perpendiculaire au versant ; $[RN]$, en pointillé, est l'hypoténuse du triangle $RHN$, rectangle en $H$.",
+            "a) La droite passant par $R$ dirigée par $\\vec{n}(1 ; 2 ; 2)$ : $x = 4 + t$, $y = 8 + 2t$, $z = 5 + 2t$.\nOn remplace : $(4 + t) + 2(8 + 2t) + 2(5 + 2t) - 12 = 0$, soit $9t + 18 = 0$, donc $t = -2$.\n$H(2 ; 4 ; 1)$.\nb) $\\overrightarrow{RH} = -2\\vec{n}$, donc $RH = 2 \\times 3 = 6$ : la conduite mesure $60$ m.\nc) $H$ et $N$ sont dans $\\mathscr{P}$ : $\\overrightarrow{HN}$ est un vecteur du plan, orthogonal à $\\vec{n}$. Or $\\overrightarrow{RH}$ est colinéaire à $\\vec{n}$ : $\\overrightarrow{RH} \\cdot \\overrightarrow{HN} = 0$.\nd) $RN^2 = \\|\\overrightarrow{RH} + \\overrightarrow{HN}\\|^2$ $= RH^2 + 2\\,\\overrightarrow{RH} \\cdot \\overrightarrow{HN} + HN^2$, soit $RN^2 = RH^2 + HN^2$.\ne) Donc $RN \\geqslant RH$, avec égalité seulement si $N = H$ : $H$ est le point du versant le plus proche de $R$.\nf) $12 + 0 + 0 - 12 = 0$ : $N \\in \\mathscr{P}$.\ng) $\\overrightarrow{RN}(8 ; -8 ; -5)$, donc $RN = \\sqrt{153} \\approx 12{,}37$ ; $\\overrightarrow{HN}(10 ; -4 ; -1)$, donc $HN = \\sqrt{117} \\approx 10{,}82$.\nh) Contrôle : $36 + 117 = 153$. La conduite vers $N$ mesurerait environ $124$ m, au lieu de $60$ m.\n⚠️ Le point le plus proche n'est pas « le point du versant juste en dessous » : la verticale de $R$ ne tombe pas en $H$, car le versant est incliné.\n⭐ Sur le dessin : $[RH]$, en orange, est perpendiculaire au versant ; $[RN]$, en pointillé, est l'hypoténuse du triangle $RHN$, rectangle en $H$.",
           schema: cavaliere(
             { p1: [0, 3, 3, ""], p2: [14, -4, 3, ""], p3: [14, 1, -2, ""], p4: [0, 8, -2, ""], R: [4, 8, 5, "n"], H: [2, 4, 1, "o"], N: [12, 0, 0, "ese"] },
             { face: "p1-p2-p3-p4", pleins: "p1-p2 p2-p3 p3-p4 p4-p1 H-N", orange: "R-H", caches: "R-N" },
@@ -509,23 +509,23 @@ export const exercicesProduitScalaireEspaceTerminale: FicheExercicesData = {
         {
           titre: "Les haubans de l'antenne",
           enonce:
-            "Une antenne $[OS]$ est tenue par trois haubans $[SA]$, $[SB]$ et $[SC]$. Dans un repère orthonormé (unité : le mètre), $O(0 ; 0 ; 0)$, $S(0 ; 0 ; 8)$, $A(6 ; 0 ; 0)$, $B(0 ; 6 ; 0)$ et $C(-3{,}6 ; -4{,}8 ; 0)$ ; le sol est le plan d'équation $z = 0$.\na) Calculer la longueur de chaque hauban.\nb) Démontrer que l'antenne est perpendiculaire au sol.\nc) Calculer l'angle $\\widehat{SAO}$ entre le hauban $[SA]$ et le sol, au dixième de degré. Est-il le même pour les trois haubans ?\nd) Calculer $\\widehat{ASB}$ et $\\widehat{ASC}$ au dixième de degré. L'installateur affirme : « des haubans de même longueur font entre eux des angles égaux ». A-t-il raison ?",
+            "Une antenne $[OS]$ est tenue par trois haubans $[SA]$, $[SB]$ et $[SC]$. Dans un repère orthonormé (unité : le mètre), $O(0 ; 0 ; 0)$, $S(0 ; 0 ; 8)$, $A(6 ; 0 ; 0)$, $B(0 ; 6 ; 0)$ et $C(-3{,}6 ; -4{,}8 ; 0)$ ; le sol est le plan d'équation $z = 0$.\na) Calculer la longueur de chaque hauban.\nb) Démontrer que l'antenne est perpendiculaire au sol.\nc) Calculer l'angle $\\widehat{SAO}$ entre le hauban $[SA]$ et le sol, au dixième de degré.\nd) L'angle avec le sol est-il le même pour les trois haubans ?\ne) Calculer $\\widehat{ASB}$ et $\\widehat{ASC}$ au dixième de degré.\nf) L'installateur affirme : « des haubans de même longueur font entre eux des angles égaux ». A-t-il raison ?",
           reponses: [
             { question: "a) SA", attendu: "10" },
             { question: "a) SB", attendu: "10" },
             { question: "a) SC", attendu: "10" },
             { question: "c)", attendu: "53.1", tolerance: 0.051 },
-            { question: "c) le même ?", attendu: ["oui", "vrai"] },
-            { question: "d) ASB", attendu: "50.2", tolerance: 0.051 },
-            { question: "d) ASC", attendu: "64.9", tolerance: 0.051 },
-            { question: "d) a-t-il raison ?", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e) ASB", attendu: "50.2", tolerance: 0.051 },
+            { question: "e) ASC", attendu: "64.9", tolerance: 0.051 },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           figure: cavaliere(
             { O: [0, 0, 0, "s"], S: [0, 0, 8, "n"], A: [6, 0, 0, "e"], B: [0, 6, 0, "e"], C: [-3.6, -4.8, 0, "s"] },
             { pleins: "S-A S-B S-C", orange: "O-S", caches: "O-A O-B O-C" },
           ),
           correction:
-            "a) $\\overrightarrow{SA}(6 ; 0 ; -8)$, donc $SA = \\sqrt{36 + 64} = 10$. De même, $SB = 10$.\n$\\overrightarrow{SC}(-3{,}6 ; -4{,}8 ; -8)$ : $SC^2 = 12{,}96 + 23{,}04 + 64 = 100$, donc $SC = 10$.\nb) $\\overrightarrow{OS}(0 ; 0 ; 8)$, $\\overrightarrow{OA}(6 ; 0 ; 0)$ et $\\overrightarrow{OB}(0 ; 6 ; 0)$ : $\\overrightarrow{OS} \\cdot \\overrightarrow{OA} = 0$ et $\\overrightarrow{OS} \\cdot \\overrightarrow{OB} = 0$.\n$(OA)$ et $(OB)$ sont deux droites sécantes du sol : l'antenne, orthogonale aux deux, est perpendiculaire au sol.\nc) $\\overrightarrow{AS}(-6 ; 0 ; 8)$ et $\\overrightarrow{AO}(-6 ; 0 ; 0)$ : $\\cos \\widehat{SAO} = \\dfrac{36}{10 \\times 6} = 0{,}6$, donc $\\widehat{SAO} \\approx 53{,}1^\\circ$.\nMême calcul pour $B$ et $C$ : $OB = OC = 6$ et $SB = SC = 10$. Les trois haubans font le même angle avec le sol.\nd) $\\overrightarrow{SA} \\cdot \\overrightarrow{SB} = 0 + 0 + 64 = 64$ : $\\cos \\widehat{ASB} = 0{,}64$, donc $\\widehat{ASB} \\approx 50{,}2^\\circ$.\n$\\overrightarrow{SA} \\cdot \\overrightarrow{SC} = -21{,}6 + 0 + 64 = 42{,}4$ : $\\cos \\widehat{ASC} = 0{,}424$, donc $\\widehat{ASC} \\approx 64{,}9^\\circ$.\nL'installateur a tort : des longueurs égales ne donnent pas des angles égaux.\n⚠️ L'angle entre deux haubans dépend de l'écart de leurs pieds autour de l'antenne. Ici, au sol, $\\widehat{AOB} = 90^\\circ$, mais $\\widehat{AOC} \\approx 126{,}9^\\circ$.\n⭐ Sur le dessin : les trois haubans ont la même longueur et le même angle avec le sol, mais leurs pieds ne sont pas régulièrement répartis autour de $O$.",
+            "a) $\\overrightarrow{SA}(6 ; 0 ; -8)$, donc $SA = \\sqrt{36 + 64} = 10$. De même, $SB = 10$.\n$\\overrightarrow{SC}(-3{,}6 ; -4{,}8 ; -8)$ : $SC^2 = 12{,}96 + 23{,}04 + 64 = 100$, donc $SC = 10$.\nb) $\\overrightarrow{OS}(0 ; 0 ; 8)$, $\\overrightarrow{OA}(6 ; 0 ; 0)$ et $\\overrightarrow{OB}(0 ; 6 ; 0)$ : $\\overrightarrow{OS} \\cdot \\overrightarrow{OA} = 0$ et $\\overrightarrow{OS} \\cdot \\overrightarrow{OB} = 0$.\n$(OA)$ et $(OB)$ sont deux droites sécantes du sol : l'antenne, orthogonale aux deux, est perpendiculaire au sol.\nc) $\\overrightarrow{AS}(-6 ; 0 ; 8)$ et $\\overrightarrow{AO}(-6 ; 0 ; 0)$ : $\\cos \\widehat{SAO} = \\dfrac{36}{10 \\times 6} = 0{,}6$, donc $\\widehat{SAO} \\approx 53{,}1^\\circ$.\nd) Même calcul pour $B$ et $C$ : $OB = OC = 6$ et $SB = SC = 10$. Les trois haubans font le même angle avec le sol.\ne) $\\overrightarrow{SA} \\cdot \\overrightarrow{SB} = 0 + 0 + 64 = 64$ : $\\cos \\widehat{ASB} = 0{,}64$, donc $\\widehat{ASB} \\approx 50{,}2^\\circ$.\n$\\overrightarrow{SA} \\cdot \\overrightarrow{SC} = -21{,}6 + 0 + 64 = 42{,}4$ : $\\cos \\widehat{ASC} = 0{,}424$, donc $\\widehat{ASC} \\approx 64{,}9^\\circ$.\nf) L'installateur a tort : des longueurs égales ne donnent pas des angles égaux.\n⚠️ L'angle entre deux haubans dépend de l'écart de leurs pieds autour de l'antenne. Ici, au sol, $\\widehat{AOB} = 90^\\circ$, mais $\\widehat{AOC} \\approx 126{,}9^\\circ$.\n⭐ Sur le dessin : les trois haubans ont la même longueur et le même angle avec le sol, mais leurs pieds ne sont pas régulièrement répartis autour de $O$.",
           micros: ["ps_espace_defi", "ps_espace_norme_distance", "ps_espace_orthogonalite", "ps_espace_angle", "ps_espace_calculer"],
         },
       ],

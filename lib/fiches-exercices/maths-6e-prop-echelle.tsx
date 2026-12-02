@@ -243,18 +243,18 @@ export const exercicesPropEchelle6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Sur une carte de randonnée, l'échelle est dessinée : $1$ cm représente $500$ m.\na) Que représente le trait a) de $2$ cm ?\nb) Et le trait b) de $4$ cm ? Donne la réponse en m, puis en km.",
+          enonce: "Sur une carte de randonnée, l'échelle est dessinée : $1$ cm représente $500$ m.\na) Que représente le trait a) de $2$ cm ?\nb) Que représente le trait b) de $4$ cm, en m ?\nc) Écris cette distance en km.",
           reponses: [
             { question: "a)", attendu: "1000" },
-            { question: "b) m", attendu: "2000", unite: "m" },
-            { question: "b) km", attendu: "2", unite: "km" },
+            { question: "b)", attendu: "2000", unite: "m" },
+            { question: "c)", attendu: "2", unite: "km" },
           ],
           figure: plan(40, "1 cm ↔ 500 m", [
             { nom: "a)", cm: 2, label: "2 cm" },
             { nom: "b)", cm: 4, label: "4 cm" },
           ]),
           correction:
-            "a) $2$ cm, c'est $2$ fois $1$ cm.\nDonc $2 \\times 500 = 1\\,000$ m.\nb) $4$ cm, c'est $4$ fois $1$ cm : $4 \\times 500 = 2\\,000$ m.\nEt $2\\,000$ m $= 2$ km.\n⭐ Deux fois plus sur la carte, donc deux fois plus en vrai.\n⛔ Le piège : écrire « $2$ cm $= 2$ m ». L'échelle dit que $1$ cm vaut $500$ m.\nRéponse : a) $1\\,000$ m ; b) $2\\,000$ m, soit $2$ km.",
+            "a) $2$ cm, c'est $2$ fois $1$ cm.\nDonc $2 \\times 500 = 1\\,000$ m.\nb) $4$ cm, c'est $4$ fois $1$ cm : $4 \\times 500 = 2\\,000$ m.\nc) $1\\,000$ m $= 1$ km, donc $2\\,000$ m $= 2$ km.\n⭐ Deux fois plus sur la carte, donc deux fois plus en vrai.\n⛔ Le piège : écrire « $2$ cm $= 2$ m ». L'échelle dit que $1$ cm vaut $500$ m.\nRéponse : a) $1\\,000$ m ; b) $2\\,000$ m ; c) $2$ km.",
           micros: ["echelle_comprendre"],
         },
         {
@@ -368,18 +368,18 @@ export const exercicesPropEchelle6e: FicheExercicesData = {
           micros: ["echelle_distance_reelle"],
         },
         {
-          enonce: "Sur une carte routière, $1$ cm représente $25$ km. De la ville A à la ville B, la route mesure $4$ cm. De B à C, elle mesure $6$ cm.\na) Quelle est la distance réelle de A à B ? Et de B à C ?\nb) Quelle distance fait-on de A à C, en passant par B ?",
+          enonce: "Sur une carte routière, $1$ cm représente $25$ km. De la ville A à la ville B, la route mesure $4$ cm. De B à C, elle mesure $6$ cm.\na) Quelle est la distance réelle de A à B ?\nb) Quelle est la distance réelle de B à C ?\nc) Quelle distance fait-on de A à C, en passant par B ?",
           reponses: [
-            { question: "a) AB", attendu: "100" },
-            { question: "a) BC", attendu: "150" },
-            { question: "b)", attendu: "250" },
+            { question: "a)", attendu: "100" },
+            { question: "b)", attendu: "150" },
+            { question: "c)", attendu: "250" },
           ],
           figure: plan(24, "1 cm ↔ 25 km", [
             { nom: "A → B", cm: 4, label: "4 cm" },
             { nom: "B → C", cm: 6, label: "6 cm" },
           ]),
           correction:
-            "a) Je multiplie par $25$.\nDe A à B : $4 \\times 25 = 100$ km.\nDe B à C : $6 \\times 25 = 150$ km.\nb) J'additionne : $100 + 150 = 250$ km.\n⭐ Autre chemin : $4 + 6 = 10$ cm sur la carte, et $10 \\times 25 = 250$ km.\n⛔ Le piège : additionner des cm et des km. J'additionne des km avec des km.\nRéponse : $100$ km et $150$ km ; $250$ km.",
+            "a) Je multiplie par $25$.\nDe A à B : $4 \\times 25 = 100$ km.\nb) De B à C : $6 \\times 25 = 150$ km.\nc) J'additionne : $100 + 150 = 250$ km.\n⭐ Autre chemin : $4 + 6 = 10$ cm sur la carte, et $10 \\times 25 = 250$ km.\n⛔ Le piège : additionner des cm et des km. J'additionne des km avec des km.\nRéponse : a) $100$ km ; b) $150$ km ; c) $250$ km.",
           micros: ["echelle_distance_reelle", "echelle_defi"],
         },
         {
@@ -474,16 +474,16 @@ export const exercicesPropEchelle6e: FicheExercicesData = {
       exercices: [
         {
           titre: "La chasse au trésor",
-          enonce: "Sur la carte d'une chasse au trésor, $1$ cm représente $50$ m. Du départ au vieux chêne : $4$ cm. Du chêne au puits : $6$ cm.\na) Quelles sont les distances réelles ?\nb) Quelle distance faut-il marcher du départ au puits ?\nc) Le trésor est à $350$ m du puits. Quelle longueur faut-il tracer sur la carte ?\nd) Du départ au trésor, combien de mètres de marche en tout ? Et combien de cm sur la carte ?",
+          enonce: "Sur la carte d'une chasse au trésor, $1$ cm représente $50$ m. Du départ au vieux chêne : $4$ cm. Du chêne au puits : $6$ cm.\na) Quelles sont les distances réelles ?\nb) Quelle distance faut-il marcher du départ au puits ?\nc) Le trésor est à $350$ m du puits. Quelle longueur faut-il tracer sur la carte ?\nd) Du départ au trésor, combien de mètres de marche en tout ?\ne) Du départ au trésor, combien de cm faut-il tracer en tout sur la carte ?",
           reponses: [
             { question: "a)", attendu: "200 ; 300" },
             { question: "b)", attendu: "500" },
             { question: "c)", attendu: "7" },
-            { question: "d) m", attendu: "850", unite: "m" },
-            { question: "d) cm", attendu: "17", unite: "cm" },
+            { question: "d)", attendu: "850", unite: "m" },
+            { question: "e)", attendu: "17", unite: "cm" },
           ],
           correction:
-            "a) Je multiplie par $50$.\nDépart vers chêne : $4 \\times 50 = 200$ m.\nChêne vers puits : $6 \\times 50 = 300$ m.\nb) $200 + 300 = 500$ m.\nc) Réalité vers carte : je divise. $350 \\div 50 = 7$ cm.\nd) En mètres : $500 + 350 = 850$ m.\nSur la carte : $4 + 6 + 7 = 17$ cm.\n⭐ Contrôle : $17 \\times 50 = 850$ m.\nRéponse : $200$ m et $300$ m ; $500$ m ; $7$ cm ; $850$ m, soit $17$ cm.",
+            "a) Je multiplie par $50$.\nDépart vers chêne : $4 \\times 50 = 200$ m.\nChêne vers puits : $6 \\times 50 = 300$ m.\nb) $200 + 300 = 500$ m.\nc) Réalité vers carte : je divise. $350 \\div 50 = 7$ cm.\nd) En mètres : $500 + 350 = 850$ m.\ne) Sur la carte : $4 + 6 + 7 = 17$ cm.\n⭐ Contrôle : $17 \\times 50 = 850$ m.\nRéponse : a) $200$ m et $300$ m ; b) $500$ m ; c) $7$ cm ; d) $850$ m ; e) $17$ cm.",
           schema: plan(16, "1 cm ↔ 50 m", [
             { nom: "départ → chêne", cm: 4, label: "4 cm" },
             { nom: "chêne → puits", cm: 6, label: "6 cm" },

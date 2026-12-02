@@ -248,18 +248,18 @@ export const exercicesExpressionsSeconde: FicheExercicesData = {
           micros: ["expr_exprimer_variable"],
         },
         {
-          enonce: "Pour louer un vélo, deux loueurs proposent :\n• loueur A : $5$ € de frais fixes, puis $2$ € par heure ;\n• loueur B : $3{,}50$ € par heure, sans frais fixes.\na) Exprimer le prix $A(x)$ et le prix $B(x)$ pour $x$ heures.\nb) Calculer les deux prix pour $2$ h, puis pour $4$ h.\nc) Pour quelle durée les deux prix sont-ils égaux ?",
+          enonce: "Pour louer un vélo, deux loueurs proposent :\n• loueur A : $5$ € de frais fixes, puis $2$ € par heure ;\n• loueur B : $3{,}50$ € par heure, sans frais fixes.\na) Exprimer le prix $A(x)$ et le prix $B(x)$ pour $x$ heures.\nb) Calculer les deux prix pour $2$ h.\nc) Calculer les deux prix pour $4$ h.\nd) Pour quelle durée les deux prix sont-ils égaux ?",
           reponses: [
             { question: "a) A(x)", attendu: ["5+2x"] },
             { question: "a) B(x)", attendu: ["3,5x"] },
             { question: "b) A(2)", attendu: "9" },
             { question: "b) B(2)", attendu: "7" },
-            { question: "b) A(4)", attendu: "13" },
-            { question: "b) B(4)", attendu: "14" },
-            { question: "c)", attendu: ["10/3", "3 h 20 min", "3h20"] },
+            { question: "c) A(4)", attendu: "13" },
+            { question: "c) B(4)", attendu: "14" },
+            { question: "d)", attendu: ["10/3", "3 h 20 min", "3h20"] },
           ],
           correction:
-            "a) $A(x) = 5 + 2x$ et $B(x) = 3{,}5x$.\nb) Pour $2$ h : $A(2) = 5 + 4 = 9$ € et $B(2) = 7$ €. Le loueur B est moins cher.\nPour $4$ h : $A(4) = 5 + 8 = 13$ € et $B(4) = 14$ €. Le loueur A est moins cher.\nc) $5 + 2x = 3{,}5x$, donc $5 = 1{,}5x$ et $x = \\dfrac{5}{1{,}5} = \\dfrac{10}{3}$ h, soit $3$ h $20$ min.\n⭐ Avant $3$ h $20$, le loueur B est moins cher ; après, c'est le loueur A.",
+            "a) $A(x) = 5 + 2x$ et $B(x) = 3{,}5x$.\nb) Pour $2$ h : $A(2) = 5 + 4 = 9$ € et $B(2) = 7$ €. Le loueur B est moins cher.\nc) Pour $4$ h : $A(4) = 5 + 8 = 13$ € et $B(4) = 14$ €. Le loueur A est moins cher.\nd) $5 + 2x = 3{,}5x$, donc $5 = 1{,}5x$ et $x = \\dfrac{5}{1{,}5} = \\dfrac{10}{3}$ h, soit $3$ h $20$ min.\n⭐ Avant $3$ h $20$, le loueur B est moins cher ; après, c'est le loueur A.",
           schema: tableau("Deux loueurs", ["2 h", "4 h"], [
             { label: "Loueur A : 5 + 2x", values: ["9 €", "13 €"] },
             { label: "Loueur B : 3,5x", values: ["7 €", "14 €"] },

@@ -390,13 +390,13 @@ export const exercicesAleaBernoulliCalculPremiere: FicheExercicesData = {
         {
           titre: "La guirlande de LED",
           enonce:
-            "Une petite guirlande compte $3$ LED montées en série : elle ne s'allume que si les trois fonctionnent. Chaque LED fonctionne ($M$) avec la probabilité $0{,}9$, indépendamment ; sinon elle est grillée ($G$).\na) Construire l'arbre et calculer la probabilité que la guirlande s'allume.\nb) Calculer la probabilité qu'exactement une LED soit grillée.",
+            "Une petite guirlande compte $3$ LED montées en série : elle ne s'allume que si les trois fonctionnent. Chaque LED fonctionne ($M$) avec la probabilité $0{,}9$, indépendamment ; sinon elle est grillée ($G$).\na) Construire l'arbre pondéré.\nb) Calculer la probabilité que la guirlande s'allume.\nc) Calculer la probabilité qu'exactement une LED soit grillée.",
           reponses: [
-            { question: "a)", attendu: "0,729" },
-            { question: "b)", attendu: "0,243" },
+            { question: "b)", attendu: "0,729" },
+            { question: "c)", attendu: "0,243" },
           ],
           correction:
-            "a) À chaque niveau : $M$ $0{,}9$, $G$ $0{,}1$. La guirlande s'allume sur le seul chemin $MMM$ : $0{,}9^3 = 0{,}729$.\nElle reste éteinte avec la probabilité $1 - 0{,}729 = 0{,}271$.\nb) Trois chemins : $MMG$, $MGM$, $GMM$, chacun $0{,}9 \\times 0{,}9 \\times 0{,}1 = 0{,}081$. $P = 3 \\times 0{,}081 = 0{,}243$.\n⭐ En série, une seule LED grillée éteint tout : plus il y a de LED, plus la guirlande est fragile.",
+            "a) Trois niveaux, un par LED. À chaque niveau : $M$ $0{,}9$, $G$ $0{,}1$. Huit chemins.\nb) La guirlande s'allume sur le seul chemin $MMM$ : $0{,}9^3 = 0{,}729$.\nElle reste éteinte avec la probabilité $1 - 0{,}729 = 0{,}271$.\nc) Trois chemins : $MMG$, $MGM$, $GMM$, chacun $0{,}9 \\times 0{,}9 \\times 0{,}1 = 0{,}081$. $P = 3 \\times 0{,}081 = 0{,}243$.\n⭐ En série, une seule LED grillée éteint tout : plus il y a de LED, plus la guirlande est fragile.",
           schema: arbreRepete([
             { label: "M", proba: "0,9", vu: true, enfants: [
               { label: "M", proba: "0,9", vu: true, enfants: [{ label: "MMM → 0,729", proba: "0,9", vu: true }, { label: "MMG → 0,081", proba: "0,1" }] },
@@ -439,14 +439,14 @@ export const exercicesAleaBernoulliCalculPremiere: FicheExercicesData = {
         {
           titre: "Les disettes d'un village médiéval",
           enonce:
-            "Dans un village du Moyen Âge (modèle), une année est une année de disette ($D$) avec la probabilité $0{,}2$, indépendamment d'une année à l'autre ; sinon, c'est une bonne année ($B$). On étudie trois années de suite.\na) Construire l'arbre.\nb) Calculer la probabilité de n'avoir aucune disette, puis au moins une.\nc) Deux disettes en trois ans épuisent les réserves du village. Calculer la probabilité d'au moins deux disettes.",
+            "Dans un village du Moyen Âge (modèle), une année est une année de disette ($D$) avec la probabilité $0{,}2$, indépendamment d'une année à l'autre ; sinon, c'est une bonne année ($B$). On étudie trois années de suite.\na) Construire l'arbre.\nb) Calculer la probabilité de n'avoir aucune disette.\nc) Calculer la probabilité d'avoir au moins une disette.\nd) Deux disettes en trois ans épuisent les réserves du village. Calculer la probabilité d'au moins deux disettes.",
           reponses: [
-            { question: "b) aucune", attendu: "0,512" },
-            { question: "b) au moins une", attendu: "0,488" },
-            { question: "c)", attendu: "0,104" },
+            { question: "b)", attendu: "0,512" },
+            { question: "c)", attendu: "0,488" },
+            { question: "d)", attendu: "0,104" },
           ],
           correction:
-            "a) À chaque niveau : $D$ $0{,}2$, $B$ $0{,}8$. Huit chemins.\nb) Aucune : $BBB$, $0{,}8^3 = 0{,}512$. Au moins une : $1 - 0{,}512 = 0{,}488$.\nc) Deux disettes : $DDB$, $DBD$, $BDD$, chacun $0{,}2 \\times 0{,}2 \\times 0{,}8 = 0{,}032$, soit $0{,}096$. Trois : $DDD$, $0{,}2^3 = 0{,}008$.\nAu moins deux : $0{,}096 + 0{,}008 = 0{,}104$.\nEnviron une période de trois ans sur dix épuise les réserves.\n⭐ Dans ce modèle, une disette sur cinq ans suffit à rendre les crises graves assez fréquentes : de quoi comprendre l'importance des greniers.",
+            "a) À chaque niveau : $D$ $0{,}2$, $B$ $0{,}8$. Huit chemins.\nb) Aucune : $BBB$, $0{,}8^3 = 0{,}512$.\nc) Au moins une : c'est le contraire de « aucune », $1 - 0{,}512 = 0{,}488$.\nd) Deux disettes : $DDB$, $DBD$, $BDD$, chacun $0{,}2 \\times 0{,}2 \\times 0{,}8 = 0{,}032$, soit $0{,}096$. Trois : $DDD$, $0{,}2^3 = 0{,}008$.\nAu moins deux : $0{,}096 + 0{,}008 = 0{,}104$.\nEnviron une période de trois ans sur dix épuise les réserves.\n⭐ Dans ce modèle, une disette sur cinq ans suffit à rendre les crises graves assez fréquentes : de quoi comprendre l'importance des greniers.",
           schema: arbreRepete([
             { label: "D", proba: "0,2", vu: true, enfants: [
               { label: "D", proba: "0,2", vu: true, enfants: [{ label: "DDD → 0,008", proba: "0,2", vu: true }, { label: "DDB → 0,032", proba: "0,8", vu: true }] },
@@ -462,16 +462,16 @@ export const exercicesAleaBernoulliCalculPremiere: FicheExercicesData = {
         {
           titre: "Les relais de secours",
           enonce:
-            "Un refuge de montagne communique par radio grâce à des relais. Un jour d'orage, chaque relais tombe en panne avec la probabilité $0{,}2$, indépendamment. La liaison tient si au moins un relais fonctionne.\na) Avec un seul relais, quelle est la probabilité que la liaison tienne ?\nb) Calculer cette probabilité avec $2$, $3$ puis $4$ relais.\nc) Combien de relais faut-il pour que la liaison tienne avec une probabilité d'au moins $0{,}99$ ?",
+            "Un refuge de montagne communique par radio grâce à des relais. Un jour d'orage, chaque relais tombe en panne avec la probabilité $0{,}2$, indépendamment. La liaison tient si au moins un relais fonctionne.\na) Avec un seul relais, quelle est la probabilité que la liaison tienne ?\nb) Calculer la probabilité que la liaison tienne avec $2$ relais.\nc) Calculer la probabilité que la liaison tienne avec $3$ relais.\nd) Calculer la probabilité que la liaison tienne avec $4$ relais.\ne) Combien de relais faut-il pour que la liaison tienne avec une probabilité d'au moins $0{,}99$ ?",
           reponses: [
             { question: "a)", attendu: "0,8" },
-            { question: "b) 2 relais", attendu: "0,96" },
-            { question: "b) 3 relais", attendu: "0,992" },
-            { question: "b) 4 relais", attendu: "0,9984" },
-            { question: "c)", attendu: "3" },
+            { question: "b)", attendu: "0,96" },
+            { question: "c)", attendu: "0,992" },
+            { question: "d)", attendu: "0,9984" },
+            { question: "e)", attendu: "3" },
           ],
           correction:
-            "a) Un relais : la liaison tient s'il fonctionne, $1 - 0{,}2 = 0{,}8$.\nb) Contraire : tous les relais en panne, $0{,}2^n$.\n$n = 2$ : $1 - 0{,}04 = 0{,}96$. $n = 3$ : $1 - 0{,}008 = 0{,}992$. $n = 4$ : $1 - 0{,}0016 = 0{,}9984$.\nc) $0{,}96 < 0{,}99$ mais $0{,}992 \\geqslant 0{,}99$ : il faut $3$ relais.\n⭐ Doubler ou tripler un équipement critique s'appelle la redondance : c'est un principe de sécurité, en aviation par exemple.",
+            "a) Un relais : la liaison tient s'il fonctionne, $1 - 0{,}2 = 0{,}8$.\nb) Contraire : tous les relais en panne, $0{,}2^n$.\n$n = 2$ : $1 - 0{,}04 = 0{,}96$.\nc) $n = 3$ : $1 - 0{,}008 = 0{,}992$.\nd) $n = 4$ : $1 - 0{,}0016 = 0{,}9984$.\ne) $0{,}96 < 0{,}99$ mais $0{,}992 \\geqslant 0{,}99$ : il faut $3$ relais.\n⭐ Doubler ou tripler un équipement critique s'appelle la redondance : c'est un principe de sécurité, en aviation par exemple.",
           schema: tableau(["relais", "1", "2", "3", "4"], ["liaison", "0,8", "0,96", "0,992", "0,9984"]),
           micros: ["alea_bern_au_moins_un"],
         },

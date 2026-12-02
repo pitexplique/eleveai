@@ -441,14 +441,14 @@ export const exercicesOrdresGrandeur4e: FicheExercicesData = {
         },
         {
           enonce:
-            "a) Estime le nombre de secondes dans une année de $365$ jours, en arrondissant chaque nombre à un seul chiffre non nul.\nb) Calcule le nombre exact, et compare.\nc) Un milliard de secondes, c'est environ combien d'années ?",
+            "a) Estime le nombre de secondes dans une année de $365$ jours, en arrondissant chaque nombre à un seul chiffre non nul.\nb) Calcule le nombre exact de secondes dans une année de $365$ jours.\nc) Compare ton estimation au nombre exact.\nd) Un milliard de secondes, c'est environ combien d'années ?",
           reponses: [
             { question: "a)", attendu: ["3×10^7", "32000000"] },
             { question: "b)", attendu: "31536000" },
-            { question: "c)", attendu: "32", tolerance: 0.5 },
+            { question: "d)", attendu: "32", tolerance: 0.5 },
           ],
           correction:
-            "a) Une heure compte $60 \\times 60 = 3\\,600$ secondes. Une année compte donc $365 \\times 24 \\times 3\\,600$ secondes. J'arrondis : $365 \\approx 400$, $24 \\approx 20$, $3\\,600 \\approx 4\\,000$.\n$400 \\times 20 \\times 4\\,000 = 32\\,000\\,000$, environ $3 \\times 10^{7}$ secondes.\nb) $365 \\times 24 = 8\\,760$ heures, puis $8\\,760 \\times 3\\,600 = 31\\,536\\,000$ secondes. L'estimation, $32$ millions, est à moins de $2$ % du résultat exact.\nc) Un milliard, c'est $10^{9}$. $10^{9} \\div 31\\,536\\,000 \\approx 31{,}7$ : un milliard de secondes, c'est environ $32$ ans.\n⭐ Un million de secondes, mille fois moins, dure environ $11{,}6$ jours. Du million au milliard, on passe de deux semaines à une vie d'adulte.\n⛔ Le piège : compter $60$ secondes par heure. $365 \\times 24 \\times 60 = 525\\,600$ : c'est le nombre de MINUTES d'une année, soixante fois moins.\nRéponse : environ $3 \\times 10^{7}$ s dans une année, $31\\,536\\,000$ exactement ; un milliard de secondes, c'est environ $32$ ans.",
+            "a) Une heure compte $60 \\times 60 = 3\\,600$ secondes. Une année compte donc $365 \\times 24 \\times 3\\,600$ secondes. J'arrondis : $365 \\approx 400$, $24 \\approx 20$, $3\\,600 \\approx 4\\,000$.\n$400 \\times 20 \\times 4\\,000 = 32\\,000\\,000$, environ $3 \\times 10^{7}$ secondes.\nb) $365 \\times 24 = 8\\,760$ heures, puis $8\\,760 \\times 3\\,600 = 31\\,536\\,000$ secondes.\nc) L'estimation, $32$ millions, est à moins de $2$ % du résultat exact.\nd) Un milliard, c'est $10^{9}$. $10^{9} \\div 31\\,536\\,000 \\approx 31{,}7$ : un milliard de secondes, c'est environ $32$ ans.\n⭐ Un million de secondes, mille fois moins, dure environ $11{,}6$ jours. Du million au milliard, on passe de deux semaines à une vie d'adulte.\n⛔ Le piège : compter $60$ secondes par heure. $365 \\times 24 \\times 60 = 525\\,600$ : c'est le nombre de MINUTES d'une année, soixante fois moins.\nRéponse : a) environ $3 \\times 10^{7}$ s dans une année ; b) $31\\,536\\,000$ exactement ; c) l'estimation est à moins de $2$ % du résultat exact ; d) un milliard de secondes, c'est environ $32$ ans.",
           schema: tableau([
             ["Facteur", "Exact", "Arrondi"],
             ["jours", "365", "400"],
@@ -460,15 +460,16 @@ export const exercicesOrdresGrandeur4e: FicheExercicesData = {
         },
         {
           enonce:
-            "En 2024, l'air contenait en moyenne environ $420$ ppm de dioxyde de carbone, le CO₂. « ppm » veut dire « partie par million » : $1$ ppm $= 10^{-6}$, un millionième.\na) Écris $420$ ppm avec une puissance de dix, puis en écriture décimale.\nb) Écris cette proportion en pourcentage.\nc) Un exposé affirme : « l'air contient $4{,}2$ % de CO₂ ». Est-ce plausible ? De quel facteur se trompe-t-il ?",
+            "En 2024, l'air contenait en moyenne environ $420$ ppm de dioxyde de carbone, le CO₂. « ppm » veut dire « partie par million » : $1$ ppm $= 10^{-6}$, un millionième.\na) Écris $420$ ppm avec une puissance de dix.\nb) Écris $420$ ppm en écriture décimale.\nc) Écris cette proportion en pourcentage.\nd) Un exposé affirme : « l'air contient $4{,}2$ % de CO₂ ». Est-ce plausible ?\ne) De quel facteur cet exposé se trompe-t-il ?",
           reponses: [
-            { question: "a)", attendu: "0,00042" },
-            { question: "b)", attendu: "0,042" },
-            { question: "c)", attendu: ["non", "faux", "pas plausible", "non plausible"] },
-            { question: "c) ×", attendu: "100" },
+            { question: "a)", attendu: ["420×10^-6"] },
+            { question: "b)", attendu: "0,00042" },
+            { question: "c)", attendu: "0,042" },
+            { question: "d)", attendu: ["non", "faux", "pas plausible", "non plausible"] },
+            { question: "e)", attendu: "100" },
           ],
           correction:
-            "a) $420$ ppm $= 420 \\times 10^{-6} = 0{,}00042$. Une partie par million, c'est le « micro » des préfixes.\nb) Un pourcentage compte en centièmes : $0{,}00042 \\times 100 = 0{,}042$, donc $420$ ppm $= 0{,}042$ %.\nc) $4{,}2 \\div 0{,}042 = 100$ : l'exposé annonce $100$ fois trop, deux rangs. Ce n'est PAS plausible : à $4$ % de CO₂, l'air devient dangereux à respirer.\n⛔ Le piège : lire « par million » comme « par cent ». $1$ % $= 10^{-2}$ et $1$ ppm $= 10^{-6}$ : quatre rangs d'écart.\nRéponse : $420$ ppm $= 420 \\times 10^{-6} = 0{,}00042$, soit $0{,}042$ % ; l'exposé se trompe d'un facteur $100$.",
+            "a) $420$ ppm $= 420 \\times 10^{-6}$.\nb) $420 \\times 10^{-6} = 0{,}00042$. Une partie par million, c'est le « micro » des préfixes.\nc) Un pourcentage compte en centièmes : $0{,}00042 \\times 100 = 0{,}042$, donc $420$ ppm $= 0{,}042$ %.\nd) Ce n'est PAS plausible : à $4$ % de CO₂, l'air devient dangereux à respirer.\ne) $4{,}2 \\div 0{,}042 = 100$ : l'exposé annonce $100$ fois trop, deux rangs.\n⛔ Le piège : lire « par million » comme « par cent ». $1$ % $= 10^{-2}$ et $1$ ppm $= 10^{-6}$ : quatre rangs d'écart.\nRéponse : a) $420 \\times 10^{-6}$ ; b) $0{,}00042$ ; c) $0{,}042$ % ; d) ce n'est pas plausible ; e) l'exposé se trompe d'un facteur $100$.",
           schema: echelle(-7, 0, [
             { e: -6, label: "1 ppm" },
             { e: -3.38, label: "réel" },
@@ -479,14 +480,14 @@ export const exercicesOrdresGrandeur4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Regarder un film en streaming en ultra haute définition consomme environ $7$ Go de données par heure.\na) Écris la consommation d'un film de $2$ h en octets, avec une puissance de dix.\nb) Combien d'heures de film tiennent sur une clé USB de $64$ Go ?\nc) Un camarade affirme qu'un film de $2$ h en ultra HD pèse $14$ Mo. Quel facteur le sépare de la bonne valeur ? D'où vient l'erreur ?",
+            "Regarder un film en streaming en ultra haute définition consomme environ $7$ Go de données par heure.\na) Écris la consommation d'un film de $2$ h en octets, avec une puissance de dix.\nb) Combien d'heures de film tiennent sur une clé USB de $64$ Go ?\nc) Un camarade affirme qu'un film de $2$ h en ultra HD pèse $14$ Mo. Quel facteur le sépare de la bonne valeur ?\nd) D'où vient l'erreur de ce camarade ?",
           reponses: [
             { question: "a)", attendu: "1,4×10^10" },
             { question: "b)", attendu: "9", tolerance: 0.15 },
             { question: "c)", attendu: "1000" },
           ],
           correction:
-            "a) $2 \\times 7 = 14$ Go. Giga vaut $10^{9}$ : $14$ Go $= 14 \\times 10^{9}$ octets, soit $1{,}4 \\times 10^{10}$ octets.\nb) Même unité des deux côtés : $64 \\div 7 \\approx 9{,}1$. Environ $9$ heures de film.\nc) $14$ Go et $14$ Mo ont le même nombre devant ; seul le préfixe change. Giga $10^{9}$, méga $10^{6}$ : écart $9 - 6 = 3$ rangs, un facteur $1\\,000$. Le camarade a confondu giga et méga.\n⭐ Contrôle du sens : à $7$ Go par heure, $14$ Mo ne dureraient qu'environ $7$ secondes.\n⛔ Le piège : croire que Mo et Go, « c'est pareil, en gros ». Entre les deux, il y a exactement mille.\nRéponse : $1{,}4 \\times 10^{10}$ octets ; environ $9$ heures ; un facteur $1\\,000$, méga pris pour giga.",
+            "a) $2 \\times 7 = 14$ Go. Giga vaut $10^{9}$ : $14$ Go $= 14 \\times 10^{9}$ octets, soit $1{,}4 \\times 10^{10}$ octets.\nb) Même unité des deux côtés : $64 \\div 7 \\approx 9{,}1$. Environ $9$ heures de film.\nc) $14$ Go et $14$ Mo ont le même nombre devant ; seul le préfixe change. Giga $10^{9}$, méga $10^{6}$ : écart $9 - 6 = 3$ rangs, un facteur $1\\,000$.\nd) Le camarade a confondu giga et méga.\n⭐ Contrôle du sens : à $7$ Go par heure, $14$ Mo ne dureraient qu'environ $7$ secondes.\n⛔ Le piège : croire que Mo et Go, « c'est pareil, en gros ». Entre les deux, il y a exactement mille.\nRéponse : a) $1{,}4 \\times 10^{10}$ octets ; b) environ $9$ heures ; c) un facteur $1\\,000$ ; d) méga pris pour giga.",
           schema: echelle(6, 11, [
             { e: 7.15, label: "14 Mo", faux: true },
             { e: 10.15, label: "14 Go" },
@@ -565,19 +566,19 @@ export const exercicesOrdresGrandeur4e: FicheExercicesData = {
         {
           titre: "Le système solaire dans la cour",
           enonce:
-            "Diamètre de la Terre : environ $1{,}3 \\times 10^{4}$ km. Diamètre du Soleil : environ $1{,}4 \\times 10^{6}$ km. Distance de la Terre au Soleil : environ $1{,}5 \\times 10^{8}$ km. On construit une maquette où $1$ cm représente $10^{4}$ km.\na) Donne l'ordre de grandeur de ces trois longueurs. Que remarques-tu ?\nb) Calcule chaque longueur sur la maquette.\nc) La maquette tient-elle dans une salle de classe d'environ $10$ m ? Sur un terrain de football d'environ $100$ m ?",
+            "Diamètre de la Terre : environ $1{,}3 \\times 10^{4}$ km. Diamètre du Soleil : environ $1{,}4 \\times 10^{6}$ km. Distance de la Terre au Soleil : environ $1{,}5 \\times 10^{8}$ km. On construit une maquette où $1$ cm représente $10^{4}$ km.\na) Donne l'ordre de grandeur de ces trois longueurs.\nb) Que remarques-tu en comparant ces trois ordres de grandeur ?\nc) Calcule chaque longueur sur la maquette.\nd) La maquette tient-elle dans une salle de classe d'environ $10$ m ?\ne) La maquette tient-elle sur un terrain de football d'environ $100$ m ?",
           reponses: [
             { question: "a) Terre", attendu: "10^4" },
             { question: "a) Sol", attendu: "10^6" },
             { question: "a) dist", attendu: "10^8" },
-            { question: "b) Terre", attendu: "1,3" },
-            { question: "b) Sol", attendu: "140" },
-            { question: "b) dist", attendu: ["150", "15000"] },
-            { question: "c) salle", attendu: ["non"] },
-            { question: "c) foot", attendu: ["non"] },
+            { question: "c) Terre", attendu: "1,3" },
+            { question: "c) Sol", attendu: "140" },
+            { question: "c) dist", attendu: ["150", "15000"] },
+            { question: "d)", attendu: ["non"] },
+            { question: "e)", attendu: ["non"] },
           ],
           correction:
-            "a) $1{,}3 \\times 10^{4}$ : ordre $10^{4}$ km. $1{,}4 \\times 10^{6}$ : ordre $10^{6}$ km. $1{,}5 \\times 10^{8}$ : ordre $10^{8}$ km.\nDeux rangs à chaque fois : le Soleil est environ $100$ fois plus large que la Terre, et la distance vaut environ $100$ diamètres du Soleil.\nb) Je divise chaque longueur par $10^{4}$ km, la longueur que représente $1$ cm.\nTerre : $\\dfrac{1{,}3 \\times 10^{4}}{10^{4}} = 1{,}3$ cm, une bille.\nSoleil : $\\dfrac{1{,}4 \\times 10^{6}}{10^{4}} = 1{,}4 \\times 10^{2} = 140$ cm, une boule de la taille d'un enfant de dix ans.\nDistance : $\\dfrac{1{,}5 \\times 10^{8}}{10^{4}} = 1{,}5 \\times 10^{4} = 15\\,000$ cm, soit $150$ m.\nc) $150 \\div 10 = 15$ : il faudrait $15$ salles de classe bout à bout. Et $150$ m, c'est un terrain de football et demi.\n⛔ Le piège : imaginer le Soleil et la Terre côte à côte, comme sur les images des livres. À l'échelle, une bille à $150$ m d'une boule de $1{,}4$ m : le système solaire, c'est surtout du VIDE.\nRéponse : Terre $1{,}3$ cm, Soleil $140$ cm, distance $150$ m ; la maquette ne tient pas dans la classe, il faut un terrain et demi.",
+            "a) $1{,}3 \\times 10^{4}$ : ordre $10^{4}$ km. $1{,}4 \\times 10^{6}$ : ordre $10^{6}$ km. $1{,}5 \\times 10^{8}$ : ordre $10^{8}$ km.\nb) Deux rangs à chaque fois : le Soleil est environ $100$ fois plus large que la Terre, et la distance vaut environ $100$ diamètres du Soleil.\nc) Je divise chaque longueur par $10^{4}$ km, la longueur que représente $1$ cm.\nTerre : $\\dfrac{1{,}3 \\times 10^{4}}{10^{4}} = 1{,}3$ cm, une bille.\nSoleil : $\\dfrac{1{,}4 \\times 10^{6}}{10^{4}} = 1{,}4 \\times 10^{2} = 140$ cm, une boule de la taille d'un enfant de dix ans.\nDistance : $\\dfrac{1{,}5 \\times 10^{8}}{10^{4}} = 1{,}5 \\times 10^{4} = 15\\,000$ cm, soit $150$ m.\nd) Non : $150 \\div 10 = 15$, il faudrait $15$ salles de classe bout à bout.\ne) Non plus : $150$ m, c'est un terrain de football et demi.\n⛔ Le piège : imaginer le Soleil et la Terre côte à côte, comme sur les images des livres. À l'échelle, une bille à $150$ m d'une boule de $1{,}4$ m : le système solaire, c'est surtout du VIDE.\nRéponse : c) Terre $1{,}3$ cm, Soleil $140$ cm, distance $150$ m ; d) la maquette ne tient pas dans la classe ; e) ni sur un terrain de football : il faut un terrain et demi.",
           schema: pile(
             echelle(3, 9, [
               { e: 4.11, label: "Terre" },
@@ -602,15 +603,15 @@ export const exercicesOrdresGrandeur4e: FicheExercicesData = {
         {
           titre: "Un fil d'une nanoseconde",
           enonce:
-            "La lumière parcourt environ $3 \\times 10^{8}$ mètres par seconde. L'informaticienne Grace Hopper distribuait à ses élèves des bouts de fil électrique d'une trentaine de centimètres, en disant : « voici une nanoseconde ».\na) Quelle distance la lumière parcourt-elle en $1$ ns ? Explique le fil de Grace Hopper.\nb) Un processeur cadencé à $3$ GHz effectue $3 \\times 10^{9}$ cycles par seconde. Quelle distance la lumière parcourt-elle pendant un cycle ?\nc) Un élève affirme : « en une microseconde, la lumière parcourt $300$ km ». Vrai ou faux ? Corrige.",
+            "La lumière parcourt environ $3 \\times 10^{8}$ mètres par seconde. L'informaticienne Grace Hopper distribuait à ses élèves des bouts de fil électrique d'une trentaine de centimètres, en disant : « voici une nanoseconde ».\na) Quelle distance la lumière parcourt-elle en $1$ ns ?\nb) Explique le fil de Grace Hopper.\nc) Un processeur cadencé à $3$ GHz effectue $3 \\times 10^{9}$ cycles par seconde. Quelle distance la lumière parcourt-elle pendant un cycle ?\nd) Un élève affirme : « en une microseconde, la lumière parcourt $300$ km ». Vrai ou faux ?\ne) Corrige l'affirmation de cet élève.",
           reponses: [
-            { question: "a) cm", attendu: "30", unite: "cm" },
-            { question: "b) cm", attendu: "10", unite: "cm" },
-            { question: "c)", attendu: ["faux", "non"] },
-            { question: "c) m", attendu: "300", unite: "m" },
+            { question: "a)", attendu: "30", unite: "cm" },
+            { question: "c)", attendu: "10", unite: "cm" },
+            { question: "d)", attendu: ["faux", "non"] },
+            { question: "e)", attendu: "300", unite: "m" },
           ],
           correction:
-            "a) Distance $=$ vitesse $\\times$ durée, avec $1$ ns $= 10^{-9}$ s : $3 \\times 10^{8} \\times 10^{-9} = 3 \\times 10^{8+(-9)} = 3 \\times 10^{-1}$ m $= 0{,}3$ m, soit $30$ cm. Le fil a la longueur que parcourt la lumière en une nanoseconde : Grace Hopper faisait TOUCHER une durée.\nb) En une seconde, $3 \\times 10^{9}$ cycles : pendant un cycle, la lumière parcourt $\\dfrac{3 \\times 10^{8}}{3 \\times 10^{9}} = 10^{8-9} = 10^{-1}$ m, soit $10$ cm. Pendant un cycle, même la lumière n'a pas le temps de traverser l'ordinateur.\nc) $1$ µs $= 10^{-6}$ s : $3 \\times 10^{8} \\times 10^{-6} = 3 \\times 10^{2} = 300$ m. L'élève annonce $300$ km, mille fois trop : c'est FAUX. $300$ km, c'est la distance parcourue en une MILLIseconde.\n⛔ Le piège : confondre micro et milli. Ils se suivent sur l'échelle des préfixes, à trois rangs l'un de l'autre : un facteur $1\\,000$.\nRéponse : $30$ cm en une nanoseconde ; $10$ cm pendant un cycle ; en une microseconde, $300$ m et non $300$ km.",
+            "a) Distance $=$ vitesse $\\times$ durée, avec $1$ ns $= 10^{-9}$ s : $3 \\times 10^{8} \\times 10^{-9} = 3 \\times 10^{8+(-9)} = 3 \\times 10^{-1}$ m $= 0{,}3$ m, soit $30$ cm.\nb) Le fil a la longueur que parcourt la lumière en une nanoseconde : Grace Hopper faisait TOUCHER une durée.\nc) En une seconde, $3 \\times 10^{9}$ cycles : pendant un cycle, la lumière parcourt $\\dfrac{3 \\times 10^{8}}{3 \\times 10^{9}} = 10^{8-9} = 10^{-1}$ m, soit $10$ cm. Pendant un cycle, même la lumière n'a pas le temps de traverser l'ordinateur.\nd) $1$ µs $= 10^{-6}$ s : $3 \\times 10^{8} \\times 10^{-6} = 3 \\times 10^{2} = 300$ m. L'élève annonce $300$ km, mille fois trop : c'est FAUX.\ne) En une microseconde, la lumière parcourt $300$ m. $300$ km, c'est la distance parcourue en une MILLIseconde.\n⛔ Le piège : confondre micro et milli. Ils se suivent sur l'échelle des préfixes, à trois rangs l'un de l'autre : un facteur $1\\,000$.\nRéponse : a) $30$ cm en une nanoseconde ; c) $10$ cm pendant un cycle ; d) faux ; e) en une microseconde, $300$ m et non $300$ km.",
           schema: tableau([
             ["Durée", "En secondes", "Distance de la lumière"],
             ["1 ns", "10⁻⁹ s", "30 cm"],
@@ -623,18 +624,18 @@ export const exercicesOrdresGrandeur4e: FicheExercicesData = {
         {
           titre: "Les arbres de la Terre",
           enonce:
-            "En 2015, une équipe de chercheurs a estimé qu'il y a environ $3 \\times 10^{12}$ arbres sur Terre, et que l'humanité en abat environ $1{,}5 \\times 10^{10}$ chaque année. On compte environ $8 \\times 10^{9}$ êtres humains.\na) Donne l'ordre de grandeur de ces trois nombres, puis estime le nombre d'arbres par être humain.\nb) Calcule-le avec les valeurs de l'énoncé.\nc) Si aucun arbre ne repoussait, en combien d'années toutes les forêts auraient-elles disparu ?\nd) Un site titre : « $15$ millions d'arbres abattus chaque année dans le monde ». Est-ce vraisemblable ?",
+            "En 2015, une équipe de chercheurs a estimé qu'il y a environ $3 \\times 10^{12}$ arbres sur Terre, et que l'humanité en abat environ $1{,}5 \\times 10^{10}$ chaque année. On compte environ $8 \\times 10^{9}$ êtres humains.\na) Donne l'ordre de grandeur de ces trois nombres.\nb) Avec ces ordres de grandeur, estime le nombre d'arbres par être humain.\nc) Calcule le nombre d'arbres par être humain avec les valeurs de l'énoncé.\nd) Si aucun arbre ne repoussait, en combien d'années toutes les forêts auraient-elles disparu ?\ne) Un site titre : « $15$ millions d'arbres abattus chaque année dans le monde ». Est-ce vraisemblable ?",
           reponses: [
             { question: "a) arb", attendu: "10^12" },
             { question: "a) abat", attendu: "10^10" },
             { question: "a) hum", attendu: "10^10" },
-            { question: "a) /hum", attendu: "10^2" },
-            { question: "b)", attendu: "375" },
-            { question: "c)", attendu: "200" },
-            { question: "d)", attendu: ["non", "faux", "pas plausible", "non plausible"] },
+            { question: "b)", attendu: "10^2" },
+            { question: "c)", attendu: "375" },
+            { question: "d)", attendu: "200" },
+            { question: "e)", attendu: ["non", "faux", "pas plausible", "non plausible"] },
           ],
           correction:
-            "a) $3 \\times 10^{12}$ : ordre $10^{12}$. $1{,}5 \\times 10^{10}$ : ordre $10^{10}$. $8 \\times 10^{9}$, huit milliards, est plus près de dix milliards que d'un milliard : ordre $10^{10}$.\nArbres par humain : $10^{12} \\div 10^{10} = 10^{2}$, de l'ordre de la centaine.\nb) $\\dfrac{3 \\times 10^{12}}{8 \\times 10^{9}} = \\dfrac{3}{8} \\times 10^{12-9} = 0{,}375 \\times 10^{3} = 375$ arbres par être humain : des centaines, comme prévu.\nc) $\\dfrac{3 \\times 10^{12}}{1{,}5 \\times 10^{10}} = 2 \\times 10^{2} = 200$ ans.\n⭐ En vrai, des arbres repoussent et on en plante : $200$ ans n'est pas une prévision. C'est une MESURE de la vitesse de l'abattage.\nd) $15$ millions $= 1{,}5 \\times 10^{7}$. Les chercheurs disent $1{,}5 \\times 10^{10}$ : écart $10 - 7 = 3$ rangs, un facteur $1\\,000$. Le titre n'est pas vraisemblable : il a écrit millions au lieu de milliards.\n⛔ Le piège : comparer « $15$ » et « $1{,}5$ » en oubliant les puissances de dix. Deux nombres ne se comparent qu'écrits de la même façon.\nRéponse : environ $375$ arbres par humain ; $200$ ans sans repousse ; le titre se trompe d'un facteur $1\\,000$.",
+            "a) $3 \\times 10^{12}$ : ordre $10^{12}$. $1{,}5 \\times 10^{10}$ : ordre $10^{10}$. $8 \\times 10^{9}$, huit milliards, est plus près de dix milliards que d'un milliard : ordre $10^{10}$.\nb) Arbres par humain : $10^{12} \\div 10^{10} = 10^{2}$, de l'ordre de la centaine.\nc) $\\dfrac{3 \\times 10^{12}}{8 \\times 10^{9}} = \\dfrac{3}{8} \\times 10^{12-9} = 0{,}375 \\times 10^{3} = 375$ arbres par être humain : des centaines, comme prévu.\nd) $\\dfrac{3 \\times 10^{12}}{1{,}5 \\times 10^{10}} = 2 \\times 10^{2} = 200$ ans.\n⭐ En vrai, des arbres repoussent et on en plante : $200$ ans n'est pas une prévision. C'est une MESURE de la vitesse de l'abattage.\ne) $15$ millions $= 1{,}5 \\times 10^{7}$. Les chercheurs disent $1{,}5 \\times 10^{10}$ : écart $10 - 7 = 3$ rangs, un facteur $1\\,000$. Le titre n'est pas vraisemblable : il a écrit millions au lieu de milliards.\n⛔ Le piège : comparer « $15$ » et « $1{,}5$ » en oubliant les puissances de dix. Deux nombres ne se comparent qu'écrits de la même façon.\nRéponse : environ $375$ arbres par humain ; $200$ ans sans repousse ; le titre se trompe d'un facteur $1\\,000$.",
           schema: echelle(6, 13, [
             { e: 7.18, label: "le titre", faux: true },
             { e: 10.18, label: "abattus/an" },
@@ -651,15 +652,15 @@ export const exercicesOrdresGrandeur4e: FicheExercicesData = {
         {
           titre: "Les gouttes d'un bassin olympique",
           enonce:
-            "Un bassin olympique mesure $50$ m de long, $25$ m de large et au moins $2$ m de profondeur. Un compte-gouttes de pharmacie délivre $20$ gouttes d'eau par millilitre.\na) Calcule le volume d'un bassin de $2$ m de profondeur, en m³, puis en litres. On rappelle que $1$ m³ $= 1\\,000$ L.\nb) Combien de gouttes d'eau contient-il ? Écris le résultat avec une puissance de dix, puis en mots.\nc) Un élève trouve $5 \\times 10^{7}$ gouttes. Quel facteur le sépare du bon résultat ? Quelle conversion a-t-il oubliée ?",
+            "Un bassin olympique mesure $50$ m de long, $25$ m de large et au moins $2$ m de profondeur. Un compte-gouttes de pharmacie délivre $20$ gouttes d'eau par millilitre.\na) Calcule le volume d'un bassin de $2$ m de profondeur, en m³.\nb) Convertis ce volume en litres. On rappelle que $1$ m³ $= 1\\,000$ L.\nc) Combien de gouttes d'eau contient le bassin ? Écris le résultat avec une puissance de dix.\nd) Écris ce nombre de gouttes en mots.\ne) Un élève trouve $5 \\times 10^{7}$ gouttes. Quel facteur le sépare du bon résultat ?\nf) Quelle conversion cet élève a-t-il oubliée ?",
           reponses: [
-            { question: "a) m³", attendu: "2500", unite: "m³" },
-            { question: "a) L", attendu: "2500000", unite: "L" },
-            { question: "b)", attendu: "5×10^10" },
-            { question: "c)", attendu: "1000" },
+            { question: "a)", attendu: "2500", unite: "m³" },
+            { question: "b)", attendu: "2500000", unite: "L" },
+            { question: "c)", attendu: "5×10^10" },
+            { question: "e)", attendu: "1000" },
           ],
           correction:
-            "a) $V = 50 \\times 25 \\times 2 = 2\\,500$ m³. Puis $2\\,500 \\times 1\\,000 = 2\\,500\\,000$ L, soit $2{,}5 \\times 10^{6}$ L.\nb) Un litre vaut $1\\,000$ mL, donc $1\\,000 \\times 20 = 20\\,000$ gouttes par litre, soit $2 \\times 10^{4}$.\nNombre de gouttes : $2{,}5 \\times 10^{6} \\times 2 \\times 10^{4} = 5 \\times 10^{10}$, cinquante milliards de gouttes.\nc) $\\dfrac{5 \\times 10^{10}}{5 \\times 10^{7}} = 10^{3}$ : un facteur $1\\,000$. L'élève a compté $20$ gouttes par LITRE au lieu de $20$ par millilitre : il a oublié le passage des litres aux millilitres.\n⭐ Pour sentir ce nombre : à une goutte par seconde, vider le bassin prendrait $5 \\times 10^{10}$ secondes, plus de $1\\,500$ ans.\n⛔ Le piège : enchaîner les conversions sans les écrire. Chaque « milli » oublié coûte trois rangs d'un coup.\nRéponse : $2\\,500$ m³, soit $2{,}5 \\times 10^{6}$ L ; $5 \\times 10^{10}$ gouttes, cinquante milliards ; l'élève se trompe d'un facteur $1\\,000$.",
+            "a) $V = 50 \\times 25 \\times 2 = 2\\,500$ m³.\nb) $2\\,500 \\times 1\\,000 = 2\\,500\\,000$ L, soit $2{,}5 \\times 10^{6}$ L.\nc) Un litre vaut $1\\,000$ mL, donc $1\\,000 \\times 20 = 20\\,000$ gouttes par litre, soit $2 \\times 10^{4}$.\nNombre de gouttes : $2{,}5 \\times 10^{6} \\times 2 \\times 10^{4} = 5 \\times 10^{10}$.\nd) En mots : cinquante milliards de gouttes.\ne) $\\dfrac{5 \\times 10^{10}}{5 \\times 10^{7}} = 10^{3}$ : un facteur $1\\,000$.\nf) L'élève a compté $20$ gouttes par LITRE au lieu de $20$ par millilitre : il a oublié le passage des litres aux millilitres.\n⭐ Pour sentir ce nombre : à une goutte par seconde, vider le bassin prendrait $5 \\times 10^{10}$ secondes, plus de $1\\,500$ ans.\n⛔ Le piège : enchaîner les conversions sans les écrire. Chaque « milli » oublié coûte trois rangs d'un coup.\nRéponse : a) $2\\,500$ m³ ; b) $2{,}5 \\times 10^{6}$ L ; c) $5 \\times 10^{10}$ gouttes ; d) cinquante milliards ; e) l'élève se trompe d'un facteur $1\\,000$ ; f) il a oublié de passer des litres aux millilitres.",
           schema: pile(
             tableau([
               ["Étape", "Calcul", "Résultat"],

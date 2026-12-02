@@ -139,13 +139,13 @@ export const exercicesAutoDevelopperFactoriserStmg: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un gestionnaire d'équipements sportifs agrandit un terrain carré de côté $x$ mètres (modèle). Il ajoute $8$ mètres à la longueur et $3$ mètres à la largeur.\na) Développe et réduis l'aire du nouveau terrain, $(x + 8)(x + 3)$.\nb) Calcule cette aire pour $x = 20$.",
+            "Un gestionnaire d'équipements sportifs agrandit un terrain carré de côté $x$ mètres (modèle). Il ajoute $8$ mètres à la longueur et $3$ mètres à la largeur.\na) Développe l'aire du nouveau terrain, $(x + 8)(x + 3)$.\nb) Réduis l'expression obtenue.\nc) Calcule cette aire pour $x = 20$.",
           reponses: [
-            { question: "a)", attendu: ordres("x²", "11x", "24"), exact: true },
-            { question: "b)", attendu: "644 m²" },
+            { question: "b)", attendu: ordres("x²", "11x", "24"), exact: true },
+            { question: "c)", attendu: "644 m²" },
           ],
           correction:
-            "a) $x \\times x = x^2$ ; $x \\times 3 = 3x$ ; $8 \\times x = 8x$ ; $8 \\times 3 = 24$.\nOn regroupe : $3x + 8x = 11x$. L'aire vaut $x^2 + 11x + 24$.\nb) $20^2 + 11 \\times 20 + 24 = 400 + 220 + 24 = 644$.\nVérification avec la forme de départ : $(20 + 8)(20 + 3) = 28 \\times 23 = 644$. ✔\n⛔ Le piège au a) : écrire $x^2 + 24$ en oubliant les deux produits croisés.\nRéponse : a) $x^2 + 11x + 24$ ; b) 644 m².",
+            "a) $x \\times x = x^2$ ; $x \\times 3 = 3x$ ; $8 \\times x = 8x$ ; $8 \\times 3 = 24$. L'aire vaut $x^2 + 3x + 8x + 24$.\nb) On regroupe : $3x + 8x = 11x$. L'aire vaut $x^2 + 11x + 24$.\nc) $20^2 + 11 \\times 20 + 24 = 400 + 220 + 24 = 644$.\nVérification avec la forme de départ : $(20 + 8)(20 + 3) = 28 \\times 23 = 644$. ✔\n⛔ Le piège au a) : écrire $x^2 + 24$ en oubliant les deux produits croisés.\nRéponse : a) $x^2 + 3x + 8x + 24$ ; b) $x^2 + 11x + 24$ ; c) 644 m².",
           micros: ["auto_alg_developper"],
         },
         {
@@ -173,13 +173,13 @@ export const exercicesAutoDevelopperFactoriserStmg: FicheExercicesData = {
         },
         {
           enonce:
-            "La directrice d'un cinéma vend $100$ places par soirée, à $30$ € la place (modèle). Si elle baisse le prix de $x$ euros, elle vend $10x$ places de plus. La recette vaut alors $(30 - x)(100 + 10x)$.\na) Développe et réduis cette recette.\nb) Calcule la recette pour $x = 5$.",
+            "La directrice d'un cinéma vend $100$ places par soirée, à $30$ € la place (modèle). Si elle baisse le prix de $x$ euros, elle vend $10x$ places de plus. La recette vaut alors $(30 - x)(100 + 10x)$.\na) Développe cette recette.\nb) Réduis l'expression obtenue.\nc) Calcule la recette pour $x = 5$.",
           reponses: [
-            { question: "a)", attendu: ordres("-10x²", "200x", "3000"), exact: true },
-            { question: "b)", attendu: "3 750 €" },
+            { question: "b)", attendu: ordres("-10x²", "200x", "3000"), exact: true },
+            { question: "c)", attendu: "3 750 €" },
           ],
           correction:
-            "a) Les quatre produits : $30 \\times 100 = 3\\,000$ ; $30 \\times 10x = 300x$ ; $(-x) \\times 100 = -100x$ ; $(-x) \\times 10x = -10x^2$.\nOn regroupe : $300x - 100x = 200x$. La recette vaut $-10x^2 + 200x + 3\\,000$.\nb) $-10 \\times 25 + 200 \\times 5 + 3\\,000 = -250 + 1\\,000 + 3\\,000 = 3\\,750$.\nVérification : $(30 - 5)(100 + 50) = 25 \\times 150 = 3\\,750$. ✔\n⛔ Le piège au a) : oublier le signe moins de $x$ dans $-x \\times 10x$.\nRéponse : a) $-10x^2 + 200x + 3\\,000$ ; b) 3 750 €.",
+            "a) Les quatre produits : $30 \\times 100 = 3\\,000$ ; $30 \\times 10x = 300x$ ; $(-x) \\times 100 = -100x$ ; $(-x) \\times 10x = -10x^2$. La recette vaut $3\\,000 + 300x - 100x - 10x^2$.\nb) On regroupe : $300x - 100x = 200x$. La recette vaut $-10x^2 + 200x + 3\\,000$.\nc) $-10 \\times 25 + 200 \\times 5 + 3\\,000 = -250 + 1\\,000 + 3\\,000 = 3\\,750$.\nVérification : $(30 - 5)(100 + 50) = 25 \\times 150 = 3\\,750$. ✔\n⛔ Le piège au a) : oublier le signe moins de $x$ dans $-x \\times 10x$.\nRéponse : a) $3\\,000 + 300x - 100x - 10x^2$ ; b) $-10x^2 + 200x + 3\\,000$ ; c) 3 750 €.",
           micros: ["auto_alg_developper"],
         },
         {
@@ -259,14 +259,14 @@ export const exercicesAutoDevelopperFactoriserStmg: FicheExercicesData = {
         {
           titre: "Le food truck",
           enonce:
-            "La gérante d'un food truck vend $200$ menus par jour, à $8$ € le menu (modèle). Si elle augmente le prix de $x$ euros, elle perd $10x$ clients. Sa recette vaut alors $(8 + x)(200 - 10x)$.\na) Développe et réduis cette recette.\nb) Sa recette de départ est de $1\\,600$ €. Le gain est la recette du a) moins ces $1\\,600$ €. Écris le gain sous forme factorisée par $10x$.\nc) Calcule ce gain pour $x = 5$.",
+            "La gérante d'un food truck vend $200$ menus par jour, à $8$ € le menu (modèle). Si elle augmente le prix de $x$ euros, elle perd $10x$ clients. Sa recette vaut alors $(8 + x)(200 - 10x)$.\na) Développe cette recette.\nb) Réduis l'expression obtenue.\nc) Sa recette de départ est de $1\\,600$ €. Le gain est la recette du b) moins ces $1\\,600$ €. Écris le gain sous forme factorisée par $10x$.\nd) Calcule ce gain pour $x = 5$.",
           reponses: [
-            { question: "a)", attendu: ordres("-10x²", "120x", "1600"), exact: true },
-            { question: "b)", attendu: facteurPar("10x", "12", "-x"), exact: true },
-            { question: "c)", attendu: "350 €" },
+            { question: "b)", attendu: ordres("-10x²", "120x", "1600"), exact: true },
+            { question: "c)", attendu: facteurPar("10x", "12", "-x"), exact: true },
+            { question: "d)", attendu: "350 €" },
           ],
           correction:
-            "a) $8 \\times 200 = 1\\,600$ ; $8 \\times (-10x) = -80x$ ; $x \\times 200 = 200x$ ; $x \\times (-10x) = -10x^2$.\nOn regroupe : $-80x + 200x = 120x$. La recette vaut $-10x^2 + 120x + 1\\,600$.\nb) On retire $1\\,600$ : le gain vaut $120x - 10x^2$.\n$120x = 10x \\times 12$ et $10x^2 = 10x \\times x$, donc $120x - 10x^2 = 10x(12 - x)$.\nc) $10 \\times 5 \\times (12 - 5) = 50 \\times 7 = 350$.\nVérification : pour $x = 5$, la recette vaut $13 \\times 150 = 1\\,950$, et $1\\,950 - 1\\,600 = 350$. ✔\n⛔ Le piège au b) : écrire $10x(12 + x)$. Le signe moins du second terme reste dans la parenthèse.\nRéponse : a) $-10x^2 + 120x + 1\\,600$ ; b) $10x(12 - x)$ ; c) 350 €.",
+            "a) $8 \\times 200 = 1\\,600$ ; $8 \\times (-10x) = -80x$ ; $x \\times 200 = 200x$ ; $x \\times (-10x) = -10x^2$. La recette vaut $1\\,600 - 80x + 200x - 10x^2$.\nb) On regroupe : $-80x + 200x = 120x$. La recette vaut $-10x^2 + 120x + 1\\,600$.\nc) On retire $1\\,600$ : le gain vaut $120x - 10x^2$.\n$120x = 10x \\times 12$ et $10x^2 = 10x \\times x$, donc $120x - 10x^2 = 10x(12 - x)$.\nd) $10 \\times 5 \\times (12 - 5) = 50 \\times 7 = 350$.\nVérification : pour $x = 5$, la recette vaut $13 \\times 150 = 1\\,950$, et $1\\,950 - 1\\,600 = 350$. ✔\n⛔ Le piège au c) : écrire $10x(12 + x)$. Le signe moins du second terme reste dans la parenthèse.\nRéponse : a) $1\\,600 - 80x + 200x - 10x^2$ ; b) $-10x^2 + 120x + 1\\,600$ ; c) $10x(12 - x)$ ; d) 350 €.",
           micros: ["auto_alg_developper", "auto_alg_factoriser_commun"],
         },
         {

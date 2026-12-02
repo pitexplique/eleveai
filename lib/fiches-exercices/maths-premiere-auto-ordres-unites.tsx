@@ -310,24 +310,24 @@ export const exercicesAutoOrdresUnitesPremiere: FicheExercicesData = {
         {
           titre: "La mer qui monte",
           enonce:
-            "Selon un modèle simple, le niveau moyen des océans monte de $3$ mm par an.\na) De combien monte-t-il en une décennie ? en un siècle ? Répondre en cm.\nb) Un élève affirme : « À ce rythme, la mer monte de $3$ m en un siècle. » Est-ce vraisemblable ?\nc) Combien d'années faut-il, à ce rythme, pour une hausse de $1$ m ? Arrondir à la dizaine.",
+            "Selon un modèle simple, le niveau moyen des océans monte de $3$ mm par an.\na) De combien monte-t-il en une décennie ? Répondre en cm.\nb) De combien monte-t-il en un siècle ? Répondre en cm.\nc) Un élève affirme : « À ce rythme, la mer monte de $3$ m en un siècle. » Est-ce vraisemblable ?\nd) Combien d'années faut-il, à ce rythme, pour une hausse de $1$ m ? Arrondir à la dizaine.",
           correction:
-            "a) En $10$ ans : $3 \\times 10 = 30$ mm $= 3$ cm.\nEn $100$ ans : $3 \\times 100 = 300$ mm $= 30$ cm.\nb) Non : $3$ m, c'est $300$ cm, dix fois trop. L'élève a confondu millimètres et centimètres.\nc) $1$ m $= 1\\,000$ mm, et $1\\,000 \\div 3 \\approx 333$ : environ $330$ ans.\n⭐ Le graphique est une droite, car la hausse est la même chaque année. En abscisse, les décennies ; en ordonnée, les décimètres ($1$ dm $= 10$ cm). Au bout de $10$ décennies : $3$ dm, soit $30$ cm.\n⚠️ Un modèle simplifie : rien ne dit que le rythme restera le même pendant trois siècles.",
+            "a) En $10$ ans : $3 \\times 10 = 30$ mm $= 3$ cm.\nb) En $100$ ans : $3 \\times 100 = 300$ mm $= 30$ cm.\nc) Non : $3$ m, c'est $300$ cm, dix fois trop. L'élève a confondu millimètres et centimètres.\nd) $1$ m $= 1\\,000$ mm, et $1\\,000 \\div 3 \\approx 333$ : environ $330$ ans.\n⭐ Le graphique est une droite, car la hausse est la même chaque année. En abscisse, les décennies ; en ordonnée, les décimètres ($1$ dm $= 10$ cm). Au bout de $10$ décennies : $3$ dm, soit $30$ cm.\n⚠️ Un modèle simplifie : rien ne dit que le rythme restera le même pendant trois siècles.",
           schema: repere([-1, 11, -1, 4], [{ q: [0, 0.3, 0] }], [{ x: 10, y: 3, label: "10 ; 3" }], undefined, true),
           reponses: [
-            { question: "a) décennie", attendu: "3 cm" },
-            { question: "a) siècle", attendu: "30 cm" },
-            { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "330" },
+            { question: "a)", attendu: "3 cm" },
+            { question: "b)", attendu: "30 cm" },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "330" },
           ],
           micros: ["auto_num_conversions", "auto_num_vraisemblance", "auto_num_calcul_mental"],
         },
         {
           titre: "Le parc sur la carte",
           enonce:
-            "Sur une carte au $\\dfrac{1}{100\\,000}$, un parc naturel est représenté par un rectangle de $3$ cm sur $4$ cm.\na) Que représente $1$ cm sur la carte, en km ?\nb) Quelles sont les dimensions réelles du parc ? Son aire réelle, en km², puis en hectares ?\nc) L'aire sur la carte est de $12$ cm². Un élève en déduit que l'aire réelle vaut $12 \\times 100\\,000 = 1\\,200\\,000$ cm², soit $120$ m². Qu'en penser ?\nd) Un randonneur fait le tour du parc à $4$ km/h. Combien de temps met-il ?",
+            "Sur une carte au $\\dfrac{1}{100\\,000}$, un parc naturel est représenté par un rectangle de $3$ cm sur $4$ cm.\na) Que représente $1$ cm sur la carte, en km ?\nb) Quelles sont les dimensions réelles du parc ?\nc) Quelle est son aire réelle, en km², puis en hectares ?\nd) L'aire sur la carte est de $12$ cm². Un élève en déduit que l'aire réelle vaut $12 \\times 100\\,000 = 1\\,200\\,000$ cm², soit $120$ m². Qu'en penser ?\ne) Un randonneur fait le tour du parc à $4$ km/h. Combien de temps met-il ?",
           correction:
-            "a) $1$ cm représente $100\\,000$ cm $= 1\\,000$ m $= 1$ km.\nb) $3$ km sur $4$ km. Aire : $3 \\times 4 = 12$ km², soit $12 \\times 100 = 1\\,200$ ha.\nc) C'est absurde : $120$ m², c'est la surface d'un appartement, pas celle d'un parc naturel.\nPour les AIRES, l'échelle joue deux fois : $12$ cm² représentent $12 \\times 100\\,000 \\times 100\\,000$ cm², soit bien $12$ km².\nd) Périmètre : $2 \\times (3 + 4) = 14$ km. Durée : $14 \\div 4 = 3{,}5$ h, soit $3$ h $30$ min.\n⚠️ Le piège : $3{,}5$ h $= 3$ h $50$ min. $0{,}5$ h, c'est une demi-heure : $30$ min.\n⭐ Le tableau : les longueurs sont multipliées par $100\\,000$, les aires par $100\\,000 \\times 100\\,000$.",
+            "a) $1$ cm représente $100\\,000$ cm $= 1\\,000$ m $= 1$ km.\nb) $3$ km sur $4$ km.\nc) Aire : $3 \\times 4 = 12$ km², soit $12 \\times 100 = 1\\,200$ ha.\nd) C'est absurde : $120$ m², c'est la surface d'un appartement, pas celle d'un parc naturel.\nPour les AIRES, l'échelle joue deux fois : $12$ cm² représentent $12 \\times 100\\,000 \\times 100\\,000$ cm², soit bien $12$ km².\ne) Périmètre : $2 \\times (3 + 4) = 14$ km. Durée : $14 \\div 4 = 3{,}5$ h, soit $3$ h $30$ min.\n⚠️ Le piège : $3{,}5$ h $= 3$ h $50$ min. $0{,}5$ h, c'est une demi-heure : $30$ min.\n⭐ Le tableau : les longueurs sont multipliées par $100\\,000$, les aires par $100\\,000 \\times 100\\,000$.",
           schema: tableauProba(
             ["", "carte", "réalité"],
             [
@@ -338,10 +338,10 @@ export const exercicesAutoOrdresUnitesPremiere: FicheExercicesData = {
           ),
           reponses: [
             { question: "a)", attendu: "1 km" },
-            { question: "b) dimensions", attendu: "3 km ; 4 km" },
-            { question: "b) km²", attendu: "12 km²" },
-            { question: "b) ha", attendu: "1200 ha" },
-            { question: "d)", attendu: ["3,5 h", "3 h 30 min", "3 h 30"] },
+            { question: "b)", attendu: "3 km ; 4 km" },
+            { question: "c) km²", attendu: "12 km²" },
+            { question: "c) ha", attendu: "1200 ha" },
+            { question: "e)", attendu: ["3,5 h", "3 h 30 min", "3 h 30"] },
           ],
           micros: ["auto_num_conversions", "auto_num_vraisemblance", "auto_num_calcul_mental"],
         },

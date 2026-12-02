@@ -410,7 +410,7 @@ export const exercicesStatDonnee4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un soigneur animalier s'occupe de 24 manchots dans un zoo. 9 d'entre eux sont des jeunes, nés dans l'année.\na) Quelle est la fréquence des jeunes ? Donne-la en fraction simplifiée.\nb) Écris-la en nombre décimal.\nc) Écris-la en pourcentage.\nd) Quelle est la fréquence des adultes, en nombre décimal ?",
+            "Un soigneur animalier s'occupe de 24 manchots dans un zoo. 9 d'entre eux sont des jeunes, nés dans l'année.\na) Quelle est la fréquence des jeunes, en fraction simplifiée ?\nb) Écris-la en nombre décimal.\nc) Écris-la en pourcentage.\nd) Quelle est la fréquence des adultes, en nombre décimal ?",
           reponses: [
             { question: "a)", attendu: ["3/8"], exact: true },
             { question: "b)", attendu: ["0,375"], exact: true },
@@ -429,13 +429,13 @@ export const exercicesStatDonnee4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Un chef pâtissier remplit une grande boîte de macarons. Le tableau donne le nombre de macarons de chaque parfum.\na) Combien de macarons la boîte contient-elle ?\nb) Quelle est la fréquence des macarons à la framboise ? Donne-la en fraction simplifiée, en décimal et en pourcentage.\nc) Quelle est la fréquence des macarons à la pistache, en pourcentage ?",
+            "Un chef pâtissier remplit une grande boîte de macarons. Le tableau donne le nombre de macarons de chaque parfum.\na) Combien de macarons la boîte contient-elle ?\nb) Quelle est la fréquence des macarons à la framboise, en fraction simplifiée ?\nc) Écris cette fréquence en nombre décimal.\nd) Écris-la en pourcentage.\ne) Quelle est la fréquence des macarons à la pistache, en pourcentage ?",
           reponses: [
             { question: "a)", attendu: "40" },
-            { question: "b) frac.", attendu: ["1/4"], exact: true },
-            { question: "b) déc.", attendu: ["0,25"], exact: true },
-            { question: "b) %", attendu: "25 %" },
-            { question: "c)", attendu: "22,5 %" },
+            { question: "b)", attendu: ["1/4"], exact: true },
+            { question: "c)", attendu: ["0,25"], exact: true },
+            { question: "d)", attendu: "25 %" },
+            { question: "e)", attendu: "22,5 %" },
           ],
           figure: grille(["parfum", "macarons"], [
             ["chocolat", 14],
@@ -444,7 +444,7 @@ export const exercicesStatDonnee4e: FicheExercicesData = {
             ["citron", 7],
           ]),
           correction:
-            "a) L'effectif total est la somme des quatre lignes : $14 + 10 + 9 + 7 = 40$ macarons.\nb) $\\dfrac{10}{40} = \\dfrac{1}{4}$, et $10 \\div 40 = 0{,}25$, soit 25 %.\nUn macaron sur quatre est à la framboise.\nc) $9 \\div 40 = 0{,}225$, soit 22,5 %.\n⛔ Le piège : diviser par 14, le nombre de macarons au chocolat, ou par 30, les macarons qui ne sont pas à la framboise. Une fréquence se calcule TOUJOURS sur le total, 40.\nRéponse : a) 40 macarons ; b) $\\dfrac{1}{4}$, $0{,}25$, 25 % ; c) 22,5 %.",
+            "a) L'effectif total est la somme des quatre lignes : $14 + 10 + 9 + 7 = 40$ macarons.\nb) $\\dfrac{10}{40} = \\dfrac{1}{4}$ : un macaron sur quatre est à la framboise.\nc) $10 \\div 40 = 0{,}25$.\nd) $0{,}25 = \\dfrac{25}{100}$, soit 25 %.\ne) $9 \\div 40 = 0{,}225$, soit 22,5 %.\n⛔ Le piège : diviser par 14, le nombre de macarons au chocolat, ou par 30, les macarons qui ne sont pas à la framboise. Une fréquence se calcule TOUJOURS sur le total, 40.\nRéponse : a) 40 macarons ; b) $\\dfrac{1}{4}$ ; c) $0{,}25$ ; d) 25 % ; e) 22,5 %.",
           micros: ["stat_lire_tableau", "stat_frequence"],
         },
         {
@@ -600,14 +600,14 @@ export const exercicesStatDonnee4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une appli de vélos en libre-service publie ce graphique, avec le titre : « Nos abonnés explosent ! ». Un journaliste de données le vérifie. L'axe compte les abonnés en milliers.\na) De combien en combien l'axe est-il gradué ? Par quel nombre commence-t-il ?\nb) Combien d'abonnés en 2022 ? Et en 2025 ?\nc) Sur le dessin, la barre de 2025 est combien de fois plus haute que celle de 2022 ?\nd) En vrai, le nombre d'abonnés a-t-il doublé entre 2022 et 2025 ?",
+            "Une appli de vélos en libre-service publie ce graphique, avec le titre : « Nos abonnés explosent ! ». Un journaliste de données le vérifie. L'axe compte les abonnés en milliers.\na) De combien en combien l'axe est-il gradué ?\nb) Par quel nombre l'axe commence-t-il ?\nc) Combien d'abonnés en 2022 ?\nd) Combien d'abonnés en 2025 ?\ne) Sur le dessin, la barre de 2025 est combien de fois plus haute que celle de 2022 ?\nf) En vrai, le nombre d'abonnés a-t-il doublé entre 2022 et 2025 ?",
           reponses: [
-            { question: "a) pas", attendu: "5" },
-            { question: "a) début", attendu: "60" },
-            { question: "b) 2022", attendu: "70000" },
-            { question: "b) 2025", attendu: "85000" },
-            { question: "c)", attendu: "2,5" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "5" },
+            { question: "b)", attendu: "60" },
+            { question: "c)", attendu: "70000" },
+            { question: "d)", attendu: "85000" },
+            { question: "e)", attendu: "2,5" },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           figure: barres([
             { label: "2022", value: 70 },
@@ -616,7 +616,7 @@ export const exercicesStatDonnee4e: FicheExercicesData = {
             { label: "2025", value: 85 },
           ], { pas: 5, debut: 60, unite: "milliers d'abonnés" }),
           correction:
-            "a) Les nombres de l'axe sont 60, 65, 70, 75, 80, 85 : il va de 5 en 5, et il commence à 60, pas à 0.\nb) La barre de 2022 s'arrête sur la ligne 70 : 70 000 abonnés. Celle de 2025 sur la ligne 85 : 85 000 abonnés.\nc) Sur le dessin, chaque barre part de 60.\nLa barre de 2022 monte de $70 - 60 = 10$ ; celle de 2025, de $85 - 60 = 25$.\n$25 \\div 10 = 2{,}5$ : sur le dessin, elle paraît 2,5 fois plus haute.\nd) Doubler 70 000 donnerait $2 \\times 70 = 140$ milliers. On n'en a que 85 : non.\nL'appli a gagné $85 - 70 = 15$ milliers d'abonnés, une hausse réelle mais modeste.\n⭐ Avec un axe qui part de 0, la barre de 2025 ne serait qu'environ 1,2 fois plus haute : $85 \\div 70 \\approx 1{,}2$.\n⛔ Le piège : juger à l'œil. Un axe qui ne part pas de 0 (on dit « tronqué ») grossit les écarts. Je lis toujours le premier nombre de l'axe.\nRéponse : a) de 5 en 5, à partir de 60 ; b) 70 000 et 85 000 ; c) 2,5 fois ; d) non, 15 000 abonnés de plus seulement.",
+            "a) Les nombres de l'axe sont 60, 65, 70, 75, 80, 85 : il va de 5 en 5.\nb) Il commence à 60, pas à 0.\nc) La barre de 2022 s'arrête sur la ligne 70 : 70 000 abonnés.\nd) Celle de 2025 sur la ligne 85 : 85 000 abonnés.\ne) Sur le dessin, chaque barre part de 60.\nLa barre de 2022 monte de $70 - 60 = 10$ ; celle de 2025, de $85 - 60 = 25$.\n$25 \\div 10 = 2{,}5$ : sur le dessin, elle paraît 2,5 fois plus haute.\nf) Doubler 70 000 donnerait $2 \\times 70 = 140$ milliers. On n'en a que 85 : non.\nL'appli a gagné $85 - 70 = 15$ milliers d'abonnés, une hausse réelle mais modeste.\n⭐ Avec un axe qui part de 0, la barre de 2025 ne serait qu'environ 1,2 fois plus haute : $85 \\div 70 \\approx 1{,}2$.\n⛔ Le piège : juger à l'œil. Un axe qui ne part pas de 0 (on dit « tronqué ») grossit les écarts. Je lis toujours le premier nombre de l'axe.\nRéponse : a) de 5 en 5 ; b) à partir de 60 ; c) 70 000 ; d) 85 000 ; e) 2,5 fois ; f) non, 15 000 abonnés de plus seulement.",
           micros: ["stat_lire_graphique", "stat_donnee_defi"],
         },
         {
@@ -703,14 +703,14 @@ export const exercicesStatDonnee4e: FicheExercicesData = {
         {
           titre: "La collecte de sang",
           enonce:
-            "Un infirmier de l'Établissement français du sang prépare une collecte. Le diagramme donne la répartition des groupes sanguins en France. Il attend 400 donneurs, répartis comme dans toute la France.\na) Quel est le groupe sanguin le plus répandu ?\nb) Combien de donneurs du groupe O peut-il attendre ?\nc) Combien de donneurs du groupe AB ?\nd) Sans tenir compte du rhésus, un malade du groupe B peut recevoir du sang B ou O. Quelle part des donneurs lui convient ? Est-ce plus de la moitié ?\ne) Quel est l'angle du secteur du groupe A ?",
+            "Un infirmier de l'Établissement français du sang prépare une collecte. Le diagramme donne la répartition des groupes sanguins en France. Il attend 400 donneurs, répartis comme dans toute la France.\na) Quel est le groupe sanguin le plus répandu ?\nb) Combien de donneurs du groupe O peut-il attendre ?\nc) Combien de donneurs du groupe AB ?\nd) Sans tenir compte du rhésus, un malade du groupe B peut recevoir du sang B ou O. Quelle part des donneurs lui convient ?\ne) Cette part est-elle plus de la moitié ?\nf) Quel est l'angle du secteur du groupe A ?",
           reponses: [
             { question: "a)", attendu: ["A", "le groupe A", "groupe A"] },
             { question: "b)", attendu: "168" },
             { question: "c)", attendu: "16" },
-            { question: "d) part", attendu: "51 %" },
-            { question: "d) moit.", attendu: ["oui", "vrai"] },
-            { question: "e)", attendu: "162" },
+            { question: "d)", attendu: "51 %" },
+            { question: "e)", attendu: ["oui", "vrai"] },
+            { question: "f)", attendu: "162" },
           ],
           figure: camembert([
             { label: "A", value: 45 },
@@ -719,26 +719,26 @@ export const exercicesStatDonnee4e: FicheExercicesData = {
             { label: "AB", value: 4 },
           ], false, true),
           correction:
-            "a) La plus grande part est 45 % : le groupe A.\nb) 42 % de 400 : $0{,}42 \\times 400 = 168$ donneurs.\nc) 4 % de 400 : $0{,}04 \\times 400 = 16$ donneurs.\nd) Groupes B et O réunis : $9 + 42 = 51$, soit 51 %. C'est plus de 50 % : oui, plus de la moitié.\nSur 400 donneurs : $0{,}51 \\times 400 = 204$ donneurs lui conviennent.\ne) $0{,}45 \\times 360 = 162$°.\nContrôle des effectifs : A, $0{,}45 \\times 400 = 180$ ; B, $0{,}09 \\times 400 = 36$. $180 + 168 + 36 + 16 = 400$.\n⛔ Le piège au b) : répondre 42 donneurs. 42 est un pourcentage : 42 sur 100, pas 42 sur 400.\nRéponse : a) le groupe A ; b) 168 ; c) 16 ; d) 51 %, oui ; e) 162°.",
+            "a) La plus grande part est 45 % : le groupe A.\nb) 42 % de 400 : $0{,}42 \\times 400 = 168$ donneurs.\nc) 4 % de 400 : $0{,}04 \\times 400 = 16$ donneurs.\nd) Groupes B et O réunis : $9 + 42 = 51$, soit 51 %.\ne) C'est plus de 50 % : oui, plus de la moitié.\nSur 400 donneurs : $0{,}51 \\times 400 = 204$ donneurs lui conviennent.\nf) $0{,}45 \\times 360 = 162$°.\nContrôle des effectifs : A, $0{,}45 \\times 400 = 180$ ; B, $0{,}09 \\times 400 = 36$. $180 + 168 + 36 + 16 = 400$.\n⛔ Le piège au b) : répondre 42 donneurs. 42 est un pourcentage : 42 sur 100, pas 42 sur 400.\nRéponse : a) le groupe A ; b) 168 ; c) 16 ; d) 51 % ; e) oui ; f) 162°.",
           micros: ["stat_lire_graphique", "stat_frequence", "stat_donnee_defi"],
         },
         {
           titre: "Les 88 touches du piano",
           enonce:
-            "Une accordeuse de piano règle les 88 touches d'un piano. Une octave compte 12 touches : 7 blanches et 5 noires. Le piano compte 7 octaves entières, plus 4 touches : 3 blanches et 1 noire.\na) Combien de touches dans les 7 octaves entières ? Vérifie qu'on trouve bien 88 touches en tout.\nb) Combien de touches blanches compte le piano ? Combien de noires ?\nc) Quelle est la fréquence des touches noires dans une octave ? Et sur le piano entier ? Donne des fractions simplifiées.\nd) Arrondis ces deux fréquences au centième. Sont-elles égales ?",
+            "Une accordeuse de piano règle les 88 touches d'un piano. Une octave compte 12 touches : 7 blanches et 5 noires. Le piano compte 7 octaves entières, plus 4 touches : 3 blanches et 1 noire.\na) Combien de touches dans les 7 octaves entières ?\nb) Vérifie qu'on trouve bien 88 touches en tout.\nc) Combien de touches blanches compte le piano ?\nd) Combien de touches noires compte le piano ?\ne) Quelle est la fréquence des touches noires dans une octave ? Donne une fraction simplifiée.\nf) Quelle est la fréquence des touches noires sur le piano entier ? Donne une fraction simplifiée.\ng) Arrondis ces deux fréquences au centième.\nh) Ces deux fréquences arrondies sont-elles égales ?",
           reponses: [
-            { question: "a) 7 oct", attendu: "84" },
-            { question: "a) total", attendu: "88" },
-            { question: "b) blan.", attendu: "52" },
-            { question: "b) noir.", attendu: "36" },
-            { question: "c) oct.", attendu: ["5/12"], exact: true },
-            { question: "c) piano", attendu: ["9/22"], exact: true },
-            { question: "d) oct.", attendu: "0,42", tolerance: 0.005 },
-            { question: "d) piano", attendu: "0,41", tolerance: 0.005 },
-            { question: "d) égal?", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "84" },
+            { question: "b)", attendu: "88" },
+            { question: "c)", attendu: "52" },
+            { question: "d)", attendu: "36" },
+            { question: "e)", attendu: ["5/12"], exact: true },
+            { question: "f)", attendu: ["9/22"], exact: true },
+            { question: "g) oct.", attendu: "0,42", tolerance: 0.005 },
+            { question: "g) piano", attendu: "0,41", tolerance: 0.005 },
+            { question: "h)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $7 \\times 12 = 84$ touches. Avec les 4 autres : $84 + 4 = 88$. Le compte est bon.\nb) Blanches : $7 \\times 7 + 3 = 52$. Noires : $7 \\times 5 + 1 = 36$.\nContrôle : $52 + 36 = 88$.\nc) Dans une octave : $\\dfrac{5}{12}$ (on ne peut pas simplifier).\nSur le piano : $\\dfrac{36}{88}$. Je simplifie par 4 : $\\dfrac{36}{88} = \\dfrac{9}{22}$.\nd) $5 \\div 12 \\approx 0{,}417$, soit environ $0{,}42$.\n$9 \\div 22 \\approx 0{,}409$, soit environ $0{,}41$.\nElles sont proches, mais pas égales : les 4 touches du bout ont moins de noires qu'une octave.\n⛔ Le piège au c) : croire que la fréquence du piano est celle d'une octave. Le piano n'est pas fait que d'octaves entières.\nRéponse : a) 84, puis 88 ; b) 52 blanches, 36 noires ; c) $\\dfrac{5}{12}$ et $\\dfrac{9}{22}$ ; d) $0{,}42$ et $0{,}41$, pas égales.",
+            "a) $7 \\times 12 = 84$ touches.\nb) Avec les 4 autres : $84 + 4 = 88$. Le compte est bon.\nc) Blanches : $7 \\times 7 + 3 = 52$.\nd) Noires : $7 \\times 5 + 1 = 36$.\nContrôle : $52 + 36 = 88$.\ne) Dans une octave : $\\dfrac{5}{12}$ (on ne peut pas simplifier).\nf) Sur le piano : $\\dfrac{36}{88}$. Je simplifie par 4 : $\\dfrac{36}{88} = \\dfrac{9}{22}$.\ng) $5 \\div 12 \\approx 0{,}417$, soit environ $0{,}42$.\n$9 \\div 22 \\approx 0{,}409$, soit environ $0{,}41$.\nh) Elles sont proches, mais pas égales : les 4 touches du bout ont moins de noires qu'une octave.\n⛔ Le piège au f) : croire que la fréquence du piano est celle d'une octave. Le piano n'est pas fait que d'octaves entières.\nRéponse : a) 84 ; b) 88 ; c) 52 blanches ; d) 36 noires ; e) $\\dfrac{5}{12}$ ; f) $\\dfrac{9}{22}$ ; g) $0{,}42$ et $0{,}41$ ; h) non, pas égales.",
           schema: ecranSeulement(
             grille(["touches", "blanches", "noires", "total"], [
               ["une octave", 7, 5, 12],
@@ -752,13 +752,13 @@ export const exercicesStatDonnee4e: FicheExercicesData = {
         {
           titre: "La cagnotte de l'association",
           enonce:
-            "Une conseillère bancaire aide une association à déposer sa cagnotte. Elle trie les pièces : le tableau donne le nombre de pièces de chaque sorte.\na) Combien de pièces la cagnotte contient-elle ?\nb) Quelle est la fréquence des pièces de 2 €, en pourcentage ?\nc) Calcule ce que vaut chaque sorte de pièces, puis le montant total de la cagnotte.\nd) Quelle part de l'argent les pièces de 2 € représentent-elles ? Arrondis au pour cent.\ne) Léa dit : « Les pièces de 2 € sont 13 % des pièces, donc 13 % de l'argent. » A-t-elle raison ?",
+            "Une conseillère bancaire aide une association à déposer sa cagnotte. Elle trie les pièces : le tableau donne le nombre de pièces de chaque sorte.\na) Combien de pièces la cagnotte contient-elle ?\nb) Quelle est la fréquence des pièces de 2 €, en pourcentage ?\nc) Calcule ce que vaut chaque sorte de pièces.\nd) Calcule le montant total de la cagnotte.\ne) Quelle part de l'argent les pièces de 2 € représentent-elles ? Arrondis au pour cent.\nf) Léa dit : « Les pièces de 2 € sont 13 % des pièces, donc 13 % de l'argent. » A-t-elle raison ?",
           reponses: [
             { question: "a)", attendu: "100" },
             { question: "b)", attendu: "13 %" },
-            { question: "c)", attendu: "58,40" },
-            { question: "d)", attendu: "45 %", tolerance: 0.5 },
-            { question: "e)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "58,40" },
+            { question: "e)", attendu: "45 %", tolerance: 0.5 },
+            { question: "f)", attendu: ["non", "faux"] },
           ],
           figure: grille(["pièce", "nombre"], [
             ["10 c", 24],
@@ -768,7 +768,7 @@ export const exercicesStatDonnee4e: FicheExercicesData = {
             ["2 €", 13],
           ]),
           correction:
-            "a) $24 + 30 + 18 + 15 + 13 = 100$ pièces.\nb) $13 \\div 100 = 0{,}13$, soit 13 %.\nc) 10 c : $24 \\times 0{,}10 = 2{,}40$ €. 20 c : $30 \\times 0{,}20 = 6$ €. 50 c : $18 \\times 0{,}50 = 9$ €.\n1 € : $15 \\times 1 = 15$ €. 2 € : $13 \\times 2 = 26$ €.\nTotal : $2{,}40 + 6 + 9 + 15 + 26 = 58{,}40$ €.\nd) $26 \\div 58{,}40 \\approx 0{,}445$, soit environ 45 %.\ne) Non. Les pièces de 2 € sont 13 % des PIÈCES, mais elles valent environ 45 % de l'ARGENT : chacune vaut beaucoup plus qu'une pièce de 10 c.\n⛔ Le piège : confondre deux totaux. Une fréquence dépend de ce qu'on compte : des pièces (100) ou des euros ($58{,}40$).\nRéponse : a) 100 pièces ; b) 13 % ; c) $58{,}40$ € ; d) environ 45 % ; e) non.",
+            "a) $24 + 30 + 18 + 15 + 13 = 100$ pièces.\nb) $13 \\div 100 = 0{,}13$, soit 13 %.\nc) 10 c : $24 \\times 0{,}10 = 2{,}40$ €. 20 c : $30 \\times 0{,}20 = 6$ €. 50 c : $18 \\times 0{,}50 = 9$ €.\n1 € : $15 \\times 1 = 15$ €. 2 € : $13 \\times 2 = 26$ €.\nd) Total : $2{,}40 + 6 + 9 + 15 + 26 = 58{,}40$ €.\ne) $26 \\div 58{,}40 \\approx 0{,}445$, soit environ 45 %.\nf) Non. Les pièces de 2 € sont 13 % des PIÈCES, mais elles valent environ 45 % de l'ARGENT : chacune vaut beaucoup plus qu'une pièce de 10 c.\n⛔ Le piège : confondre deux totaux. Une fréquence dépend de ce qu'on compte : des pièces (100) ou des euros ($58{,}40$).\nRéponse : a) 100 pièces ; b) 13 % ; c) $2{,}40$ €, $6$ €, $9$ €, $15$ € et $26$ € ; d) $58{,}40$ € ; e) environ 45 % ; f) non.",
           schema: ecranSeulement(
             barres([
               { label: "10 c", value: 2.4 },

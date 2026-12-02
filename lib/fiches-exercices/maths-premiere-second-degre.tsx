@@ -148,13 +148,13 @@ export const exercicesSecondDegrePremiere: FicheExercicesData = {
           micros: ["sd_factorisation"],
         },
         {
-          enonce: "Soit $f(x) = 3x^2 + 6x - 9$.\na) Vérifier que $1$ est une racine de $f$.\nb) En déduire l'autre racine sans calculer $\\Delta$, puis factoriser $f(x)$.",
+          enonce: "Soit $f(x) = 3x^2 + 6x - 9$.\na) Vérifier que $1$ est une racine de $f$.\nb) En déduire l'autre racine sans calculer $\\Delta$.\nc) Factoriser $f(x)$.",
           reponses: [
-            { question: "b) racine", attendu: "-3" },
-            { question: "b) f(x)", attendu: ["3(x-1)(x+3)", "3(x+3)(x-1)"], exact: true },
+            { question: "b)", attendu: "-3" },
+            { question: "c)", attendu: ["3(x-1)(x+3)", "3(x+3)(x-1)"], exact: true },
           ],
           correction:
-            "a) $f(1) = 3 \\times 1 + 6 \\times 1 - 9 = 3 + 6 - 9 = 0$ : oui, $1$ est une racine.\nb) Le produit des racines vaut $\\dfrac{c}{a} = \\dfrac{-9}{3} = -3$. Comme $x_1 = 1$ : $1 \\times x_2 = -3$, donc $x_2 = -3$.\nContrôle par la somme : $x_1 + x_2 = -\\dfrac{b}{a} = -\\dfrac{6}{3} = -2$, et $1 + (-3) = -2$. ✓\n$f(x) = a(x - x_1)(x - x_2) = 3(x - 1)(x + 3)$.\n⛔ Ne pas oublier le $3$ devant : $(x - 1)(x + 3)$ développé donne $x^2 + 2x - 3$, pas $f(x)$.",
+            "a) $f(1) = 3 \\times 1 + 6 \\times 1 - 9 = 3 + 6 - 9 = 0$ : oui, $1$ est une racine.\nb) Le produit des racines vaut $\\dfrac{c}{a} = \\dfrac{-9}{3} = -3$. Comme $x_1 = 1$ : $1 \\times x_2 = -3$, donc $x_2 = -3$.\nContrôle par la somme : $x_1 + x_2 = -\\dfrac{b}{a} = -\\dfrac{6}{3} = -2$, et $1 + (-3) = -2$. ✓\nc) $f(x) = a(x - x_1)(x - x_2) = 3(x - 1)(x + 3)$.\n⛔ Ne pas oublier le $3$ devant : $(x - 1)(x + 3)$ développé donne $x^2 + 2x - 3$, pas $f(x)$.",
           micros: ["sd_factorisation", "sd_somme_produit"],
         },
         {
@@ -212,29 +212,29 @@ export const exercicesSecondDegrePremiere: FicheExercicesData = {
         {
           titre: "Le ballon",
           enonce:
-            "Un ballon est lancé vers le haut depuis un balcon. Sa hauteur, en mètres, au bout de $t$ secondes est $h(t) = -5t^2 + 20t + 25$.\na) De quelle hauteur part-il ?\nb) Au bout de combien de temps touche-t-il le sol ?\nc) Écrire $h(t)$ sous forme canonique. En déduire la hauteur maximale et l'instant où elle est atteinte.",
+            "Un ballon est lancé vers le haut depuis un balcon. Sa hauteur, en mètres, au bout de $t$ secondes est $h(t) = -5t^2 + 20t + 25$.\na) De quelle hauteur part-il ?\nb) Au bout de combien de temps touche-t-il le sol ?\nc) Écrire $h(t)$ sous forme canonique.\nd) En déduire la hauteur maximale.\ne) À quel instant cette hauteur maximale est-elle atteinte ?",
           reponses: [
             { question: "a)", attendu: "25" },
             { question: "b)", attendu: "5" },
-            { question: "c) h(t)", attendu: ["-5(t-2)^2+45", "-5(t-2)²+45", "45-5(t-2)^2", "45-5(t-2)²"], exact: true },
-            { question: "c) max", attendu: "45" },
-            { question: "c) instant", attendu: "2" },
+            { question: "c)", attendu: ["-5(t-2)^2+45", "-5(t-2)²+45", "45-5(t-2)^2", "45-5(t-2)²"], exact: true },
+            { question: "d)", attendu: "45" },
+            { question: "e)", attendu: "2" },
           ],
           correction:
-            "a) Au départ, $t = 0$ : $h(0) = 25$. Le ballon part de $25$ m — c'est l'ordonnée à l'origine, lue sur la forme développée.\nb) Il touche le sol quand $h(t) = 0$ : $-5t^2 + 20t + 25 = 0$. On divise tout par $-5$ : $t^2 - 4t - 5 = 0$.\n$\\Delta = 16 + 20 = 36$, $\\sqrt{\\Delta} = 6$, $t = \\dfrac{4 \\pm 6}{2}$ : $t = -1$ ou $t = 5$.\nUn temps négatif n'a pas de sens : le ballon touche le sol au bout de $5$ secondes.\nc) $\\alpha = -\\dfrac{b}{2a} = -\\dfrac{20}{-10} = 2$ et $\\beta = h(2) = -20 + 40 + 25 = 45$. Donc $h(t) = -5(t - 2)^2 + 45$.\n$a = -5 < 0$ : le sommet est un maximum. La hauteur maximale est $45$ m, atteinte à $t = 2$ s.\nContrôle en développant : $-5(t^2 - 4t + 4) + 45 = -5t^2 + 20t - 20 + 45 = -5t^2 + 20t + 25$. ✓",
+            "a) Au départ, $t = 0$ : $h(0) = 25$. Le ballon part de $25$ m — c'est l'ordonnée à l'origine, lue sur la forme développée.\nb) Il touche le sol quand $h(t) = 0$ : $-5t^2 + 20t + 25 = 0$. On divise tout par $-5$ : $t^2 - 4t - 5 = 0$.\n$\\Delta = 16 + 20 = 36$, $\\sqrt{\\Delta} = 6$, $t = \\dfrac{4 \\pm 6}{2}$ : $t = -1$ ou $t = 5$.\nUn temps négatif n'a pas de sens : le ballon touche le sol au bout de $5$ secondes.\nc) $\\alpha = -\\dfrac{b}{2a} = -\\dfrac{20}{-10} = 2$ et $\\beta = h(2) = -20 + 40 + 25 = 45$. Donc $h(t) = -5(t - 2)^2 + 45$.\nContrôle en développant : $-5(t^2 - 4t + 4) + 45 = -5t^2 + 20t - 20 + 45 = -5t^2 + 20t + 25$. ✓\nd) $a = -5 < 0$ : le sommet est un maximum. La hauteur maximale est $\\beta = 45$ m.\ne) Elle est atteinte à $t = \\alpha = 2$ s.",
           micros: ["sd_forme_adaptee", "sd_racines", "sd_canonique"],
         },
         {
           titre: "L'enclos contre le mur",
           enonce:
-            "On dispose de $40$ m de grillage pour fermer un enclos rectangulaire adossé à un mur : le mur fait un côté, le grillage les trois autres. On note $x$ la longueur, en mètres, de chacun des deux côtés perpendiculaires au mur.\na) Montrer que l'aire de l'enclos est $A(x) = -2x^2 + 40x$.\nb) Pour quelle valeur de $x$ l'aire est-elle maximale ? Que vaut-elle ?\nc) Pour quelles valeurs de $x$ l'aire est-elle d'au moins $150$ m² ?",
+            "On dispose de $40$ m de grillage pour fermer un enclos rectangulaire adossé à un mur : le mur fait un côté, le grillage les trois autres. On note $x$ la longueur, en mètres, de chacun des deux côtés perpendiculaires au mur.\na) Montrer que l'aire de l'enclos est $A(x) = -2x^2 + 40x$.\nb) Pour quelle valeur de $x$ l'aire est-elle maximale ?\nc) Que vaut cette aire maximale ?\nd) Pour quelles valeurs de $x$ l'aire est-elle d'au moins $150$ m² ?",
           reponses: [
-            { question: "b) x", attendu: "10" },
-            { question: "b) aire", attendu: "200" },
-            { question: "c)", attendu: "[5 ; 15]" },
+            { question: "b)", attendu: "10" },
+            { question: "c)", attendu: "200" },
+            { question: "d)", attendu: "[5 ; 15]" },
           ],
           correction:
-            "a) Les deux côtés perpendiculaires au mur font $x$ chacun, il reste $40 - 2x$ pour le côté parallèle. Aire d'un rectangle : $A(x) = x(40 - 2x) = 40x - 2x^2 = -2x^2 + 40x$.\nb) C'est une question de SOMMET : forme canonique. $\\alpha = -\\dfrac{b}{2a} = -\\dfrac{40}{-4} = 10$ et $\\beta = A(10) = -200 + 400 = 200$.\n$A(x) = -2(x - 10)^2 + 200$, et $a = -2 < 0$ : maximum. L'aire maximale est $200$ m², pour $x = 10$ m (l'enclos fait alors $10$ m sur $20$ m).\nc) On veut $A(x) \\geqslant 150$, soit $-2x^2 + 40x - 150 \\geqslant 0$. On divise par $-2$ — le sens change : $x^2 - 20x + 75 \\leqslant 0$.\n$\\Delta = 400 - 300 = 100$, $\\sqrt{\\Delta} = 10$, racines $\\dfrac{20 \\pm 10}{2}$ : $5$ et $15$.\n$a = 1 > 0$ : négatif entre les racines. $S = [5 \\,;\\, 15]$ : l'aire dépasse $150$ m² pour $x$ entre $5$ m et $15$ m.\nContrôle : $A(5) = -50 + 200 = 150$ et $A(10) = 200 \\geqslant 150$. ✓",
+            "a) Les deux côtés perpendiculaires au mur font $x$ chacun, il reste $40 - 2x$ pour le côté parallèle. Aire d'un rectangle : $A(x) = x(40 - 2x) = 40x - 2x^2 = -2x^2 + 40x$.\nb) C'est une question de SOMMET : forme canonique. $\\alpha = -\\dfrac{b}{2a} = -\\dfrac{40}{-4} = 10$ et $\\beta = A(10) = -200 + 400 = 200$.\n$A(x) = -2(x - 10)^2 + 200$, et $a = -2 < 0$ : maximum. L'aire est maximale pour $x = 10$ m (l'enclos fait alors $10$ m sur $20$ m).\nc) L'aire maximale est $200$ m².\nd) On veut $A(x) \\geqslant 150$, soit $-2x^2 + 40x - 150 \\geqslant 0$. On divise par $-2$ — le sens change : $x^2 - 20x + 75 \\leqslant 0$.\n$\\Delta = 400 - 300 = 100$, $\\sqrt{\\Delta} = 10$, racines $\\dfrac{20 \\pm 10}{2}$ : $5$ et $15$.\n$a = 1 > 0$ : négatif entre les racines. $S = [5 \\,;\\, 15]$ : l'aire dépasse $150$ m² pour $x$ entre $5$ m et $15$ m.\nContrôle : $A(5) = -50 + 200 = 150$ et $A(10) = 200 \\geqslant 150$. ✓",
           micros: ["sd_forme_adaptee", "sd_canonique", "sd_inequation"],
         },
         {
@@ -253,16 +253,16 @@ export const exercicesSecondDegrePremiere: FicheExercicesData = {
         {
           titre: "Combien de solutions, selon $m$ ?",
           enonce:
-            "On considère l'équation $x^2 - 6x + m = 0$, où $m$ est un nombre réel.\na) Exprimer $\\Delta$ en fonction de $m$.\nb) Pour quelles valeurs de $m$ l'équation a-t-elle deux solutions distinctes ?\nc) Pour quelle valeur de $m$ n'a-t-elle qu'une seule solution ? Donner alors cette solution.\nd) Pour quelles valeurs de $m$ n'a-t-elle aucune solution ?",
+            "On considère l'équation $x^2 - 6x + m = 0$, où $m$ est un nombre réel.\na) Exprimer $\\Delta$ en fonction de $m$.\nb) Pour quelles valeurs de $m$ l'équation a-t-elle deux solutions distinctes ?\nc) Pour quelle valeur de $m$ n'a-t-elle qu'une seule solution ?\nd) Pour cette valeur de $m$, donner la solution de l'équation.\ne) Pour quelles valeurs de $m$ n'a-t-elle aucune solution ?",
           reponses: [
             { question: "a)", attendu: "36-4m" },
             { question: "b)", attendu: ["m < 9", "]-∞ ; 9["] },
-            { question: "c) m", attendu: "9" },
-            { question: "c) solution", attendu: "3" },
-            { question: "d)", attendu: ["m > 9", "]9 ; +∞["] },
+            { question: "c)", attendu: "9" },
+            { question: "d)", attendu: "3" },
+            { question: "e)", attendu: ["m > 9", "]9 ; +∞["] },
           ],
           correction:
-            "a) $a = 1$, $b = -6$, $c = m$ : $\\Delta = (-6)^2 - 4 \\times 1 \\times m = 36 - 4m$.\n⛔ L'inconnue de la question est $m$, pas $x$ : on ne résout pas l'équation, on étudie le signe de $\\Delta$.\nb) Deux solutions distinctes quand $\\Delta > 0$ : $36 - 4m > 0$, soit $4m < 36$, donc $m < 9$.\nc) Une seule solution quand $\\Delta = 0$ : $m = 9$. La solution est alors $x = \\dfrac{-b}{2a} = \\dfrac{6}{2} = 3$. On le vérifie : $x^2 - 6x + 9 = (x - 3)^2$.\nd) Aucune solution quand $\\Delta < 0$ : $m > 9$.\nRésumé : $m < 9$ deux solutions, $m = 9$ une seule, $m > 9$ aucune. Une seule valeur de $m$ sépare les trois cas.",
+            "a) $a = 1$, $b = -6$, $c = m$ : $\\Delta = (-6)^2 - 4 \\times 1 \\times m = 36 - 4m$.\n⛔ L'inconnue de la question est $m$, pas $x$ : on ne résout pas l'équation, on étudie le signe de $\\Delta$.\nb) Deux solutions distinctes quand $\\Delta > 0$ : $36 - 4m > 0$, soit $4m < 36$, donc $m < 9$.\nc) Une seule solution quand $\\Delta = 0$ : $m = 9$.\nd) La solution est alors $x = \\dfrac{-b}{2a} = \\dfrac{6}{2} = 3$. On le vérifie : $x^2 - 6x + 9 = (x - 3)^2$.\ne) Aucune solution quand $\\Delta < 0$ : $m > 9$.\nRésumé : $m < 9$ deux solutions, $m = 9$ une seule, $m > 9$ aucune. Une seule valeur de $m$ sépare les trois cas.",
           micros: ["sd_discriminant", "sd_racines"],
         },
       ],

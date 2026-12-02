@@ -158,13 +158,14 @@ export const exercicesVariablesAleatoiresPremiere: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "On lance deux pièces équilibrées et on note les deux côtés obtenus. Les issues s'écrivent PP, PF, FP, FF (P pour pile, F pour face). $X$ est le nombre de « pile ».\na) Donner la valeur de $X$ pour chaque issue.\nb) Quelles valeurs $X$ peut-elle prendre ?\nc) Quelles issues forment l'événement $\\{X = 1\\}$ ? Quelle est sa probabilité ?",
+            "On lance deux pièces équilibrées et on note les deux côtés obtenus. Les issues s'écrivent PP, PF, FP, FF (P pour pile, F pour face). $X$ est le nombre de « pile ».\na) Donner la valeur de $X$ pour chaque issue.\nb) Quelles valeurs $X$ peut-elle prendre ?\nc) Quelles issues forment l'événement $\\{X = 1\\}$ ?\nd) Quelle est la probabilité de l'événement $\\{X = 1\\}$ ?",
           reponses: [
             { question: "b)", attendu: "0 ; 1 ; 2" },
-            { question: "c)", attendu: "1/2" },
+            { question: "c)", attendu: ["PF ; FP", "FP ; PF"] },
+            { question: "d)", attendu: "1/2" },
           ],
           correction:
-            "a) $X$ compte les « pile » de chaque issue (tableau) : PP donne $X = 2$ ; PF et FP donnent $X = 1$ ; FF donne $X = 0$.\nb) $X$ prend les valeurs $0$, $1$ et $2$.\nc) $\\{X = 1\\}$ est formé des issues PF et FP : deux issues sur quatre, équiprobables, donc $P(X = 1) = \\dfrac{2}{4} = \\dfrac{1}{2}$.\n⭐ Une variable aléatoire est une FONCTION : à chaque issue, un nombre. Deux issues peuvent donner le même nombre.\n⛔ Le piège : croire que $X$ prend ses trois valeurs avec la même probabilité $\\dfrac{1}{3}$. La valeur $1$ vient de deux issues.",
+            "a) $X$ compte les « pile » de chaque issue (tableau) : PP donne $X = 2$ ; PF et FP donnent $X = 1$ ; FF donne $X = 0$.\nb) $X$ prend les valeurs $0$, $1$ et $2$.\nc) $\\{X = 1\\}$ est formé des issues PF et FP.\nd) Deux issues sur quatre, équiprobables, donc $P(X = 1) = \\dfrac{2}{4} = \\dfrac{1}{2}$.\n⭐ Une variable aléatoire est une FONCTION : à chaque issue, un nombre. Deux issues peuvent donner le même nombre.\n⛔ Le piège : croire que $X$ prend ses trois valeurs avec la même probabilité $\\dfrac{1}{3}$. La valeur $1$ vient de deux issues.",
           schema: tableau(["Issue", "PP", "PF", "FP", "FF"], ["X", 2, 1, 1, 0]),
           micros: ["va_definition"],
         },
@@ -279,15 +280,15 @@ export const exercicesVariablesAleatoiresPremiere: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "Un contrôleur compte les défauts de peinture d'une carrosserie de voiture. Le nombre $X$ de défauts vaut $0$, $1$, $2$ ou $3$, avec les probabilités $0{,}6$ ; $0{,}25$ ; $a$ et $2a$, où $a$ est un réel.\na) Calculer $a$.\nb) Calculer $P(X \\geqslant 1)$ et interpréter.\nc) Calculer $E(X)$ et interpréter.",
+            "Un contrôleur compte les défauts de peinture d'une carrosserie de voiture. Le nombre $X$ de défauts vaut $0$, $1$, $2$ ou $3$, avec les probabilités $0{,}6$ ; $0{,}25$ ; $a$ et $2a$, où $a$ est un réel.\na) Calculer $a$.\nb) Calculer $P(X \\geqslant 1)$.\nc) Interpréter ce résultat.\nd) Calculer $E(X)$.\ne) Interpréter ce résultat.",
           reponses: [
             { question: "a)", attendu: "0,05" },
             { question: "b)", attendu: "0,4" },
-            { question: "c)", attendu: "0,65" },
+            { question: "d)", attendu: "0,65" },
           ],
           figure: ecranSeulement(tableau(["x", "0", "1", "2", "3"], ["P(X = x)", "0,6", "0,25", "a", "2a"])),
           correction:
-            "a) La somme des probabilités vaut $1$ : $0{,}6 + 0{,}25 + a + 2a = 1$, donc $3a = 0{,}15$ et $a = 0{,}05$.\nD'où $P(X = 2) = 0{,}05$ et $P(X = 3) = 0{,}1$.\nb) $P(X \\geqslant 1) = 1 - P(X = 0) = 1 - 0{,}6 = 0{,}4$ : $40$ % des carrosseries ont au moins un défaut.\nc) $E(X) = 0 \\times 0{,}6 + 1 \\times 0{,}25 + 2 \\times 0{,}05 + 3 \\times 0{,}1 = 0{,}25 + 0{,}1 + 0{,}3 = 0{,}65$.\nEn moyenne $0{,}65$ défaut par carrosserie, soit $65$ défauts pour $100$ voitures.\n⭐ $0{,}65$ n'est pas une valeur de $X$ : une espérance n'a pas à être une valeur possible.\n⛔ Le piège au a) : écrire $0{,}6 + 0{,}25 + a + a = 1$, comme si les deux dernières cases valaient $a$. On trouverait $a = 0{,}075$ : faux.",
+            "a) La somme des probabilités vaut $1$ : $0{,}6 + 0{,}25 + a + 2a = 1$, donc $3a = 0{,}15$ et $a = 0{,}05$.\nD'où $P(X = 2) = 0{,}05$ et $P(X = 3) = 0{,}1$.\nb) $P(X \\geqslant 1) = 1 - P(X = 0) = 1 - 0{,}6 = 0{,}4$.\nc) $40$ % des carrosseries ont au moins un défaut.\nd) $E(X) = 0 \\times 0{,}6 + 1 \\times 0{,}25 + 2 \\times 0{,}05 + 3 \\times 0{,}1 = 0{,}25 + 0{,}1 + 0{,}3 = 0{,}65$.\ne) En moyenne $0{,}65$ défaut par carrosserie, soit $65$ défauts pour $100$ voitures.\n⭐ $0{,}65$ n'est pas une valeur de $X$ : une espérance n'a pas à être une valeur possible.\n⛔ Le piège au a) : écrire $0{,}6 + 0{,}25 + a + a = 1$, comme si les deux dernières cases valaient $a$. On trouverait $a = 0{,}075$ : faux.",
           schema: ecranSeulement(diagramme("barres", [{ label: "0", value: 60 }, { label: "1", value: 25 }, { label: "2", value: 5 }, { label: "3", value: 10 }])),
           micros: ["va_loi", "va_notation", "va_esperance"],
         },
@@ -308,29 +309,29 @@ export const exercicesVariablesAleatoiresPremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "Une roue de loterie a $8$ secteurs égaux : $1$ secteur fait recevoir $20$ €, $2$ secteurs font recevoir $6$ €, les $5$ autres rien. Le joueur paie une mise de $m$ euros.\na) Calculer l'espérance de la somme REÇUE.\nb) Pour quelle mise le jeu est-il équitable ?\nc) L'organisateur fixe la mise à $5$ €. Donner la loi du gain net $G$, calculer $E(G)$ et interpréter.",
+            "Une roue de loterie a $8$ secteurs égaux : $1$ secteur fait recevoir $20$ €, $2$ secteurs font recevoir $6$ €, les $5$ autres rien. Le joueur paie une mise de $m$ euros.\na) Calculer l'espérance de la somme REÇUE.\nb) Pour quelle mise le jeu est-il équitable ?\nc) L'organisateur fixe la mise à $5$ €. Donner la loi du gain net $G$.\nd) Calculer $E(G)$.\ne) Interpréter ce résultat.",
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: "4" },
-            { question: "c) E(G)", attendu: "-1" },
+            { question: "d)", attendu: "-1" },
           ],
           figure: ecranSeulement(roue([{ label: "20 €", poids: 1, couleur: VERT }, { label: "0 €", poids: 1, couleur: GRIS }, { label: "6 €", poids: 1, couleur: BLEU }, { label: "0 €", poids: 1, couleur: GRIS }, { label: "0 €", poids: 1, couleur: GRIS }, { label: "6 €", poids: 1, couleur: BLEU }, { label: "0 €", poids: 1, couleur: GRIS }, { label: "0 €", poids: 1, couleur: GRIS }])),
           correction:
-            "a) Soit $R$ la somme reçue : $P(R = 20) = \\dfrac{1}{8}$, $P(R = 6) = \\dfrac{2}{8}$, $P(R = 0) = \\dfrac{5}{8}$.\n$E(R) = 20 \\times \\dfrac{1}{8} + 6 \\times \\dfrac{2}{8} + 0 \\times \\dfrac{5}{8} = \\dfrac{20 + 12}{8} = 4$ €.\nb) Le gain net est $G = R - m$. Le jeu est équitable si $E(G) = 0$, c'est-à-dire si la mise vaut ce qu'on reçoit en moyenne : $m = 4$ €.\nc) Avec $m = 5$ : $G$ vaut $15$, $1$ ou $-5$, avec les probabilités $\\dfrac{1}{8}$, $\\dfrac{2}{8}$ et $\\dfrac{5}{8}$.\n$E(G) = 15 \\times \\dfrac{1}{8} + 1 \\times \\dfrac{2}{8} - 5 \\times \\dfrac{5}{8} = \\dfrac{15 + 2 - 25}{8} = -1$ €.\nEn moyenne, le joueur perd $1$ € par partie ; sur $1\\,000$ parties, l'organisateur gagne environ $1\\,000$ €.\n⭐ Plus vite : $G = R - 5$, donc $E(G) = E(R) - 5 = 4 - 5 = -1$.\n⛔ Le piège : dire « le jeu est équitable car on peut gagner $15$ € ». Gagner est POSSIBLE ; en moyenne, on perd.",
+            "a) Soit $R$ la somme reçue : $P(R = 20) = \\dfrac{1}{8}$, $P(R = 6) = \\dfrac{2}{8}$, $P(R = 0) = \\dfrac{5}{8}$.\n$E(R) = 20 \\times \\dfrac{1}{8} + 6 \\times \\dfrac{2}{8} + 0 \\times \\dfrac{5}{8} = \\dfrac{20 + 12}{8} = 4$ €.\nb) Le gain net est $G = R - m$. Le jeu est équitable si $E(G) = 0$, c'est-à-dire si la mise vaut ce qu'on reçoit en moyenne : $m = 4$ €.\nc) Avec $m = 5$ : $G$ vaut $15$, $1$ ou $-5$, avec les probabilités $\\dfrac{1}{8}$, $\\dfrac{2}{8}$ et $\\dfrac{5}{8}$.\nd) $E(G) = 15 \\times \\dfrac{1}{8} + 1 \\times \\dfrac{2}{8} - 5 \\times \\dfrac{5}{8} = \\dfrac{15 + 2 - 25}{8} = -1$ €.\ne) En moyenne, le joueur perd $1$ € par partie ; sur $1\\,000$ parties, l'organisateur gagne environ $1\\,000$ €.\n⭐ Plus vite : $G = R - 5$, donc $E(G) = E(R) - 5 = 4 - 5 = -1$.\n⛔ Le piège : dire « le jeu est équitable car on peut gagner $15$ € ». Gagner est POSSIBLE ; en moyenne, on perd.",
           schema: ecranSeulement(droiteLoi(-10, 15, 5, [{ value: -5, label: "5/8", color: BLEU }, { value: 1, label: "2/8", color: BLEU }, { value: 15, label: "1/8", color: BLEU }, { value: -1, label: "E = −1", color: ROUGE }])),
           micros: ["va_esperance_probleme"],
         },
         {
           enonce:
-            "Un vendeur de vélos électriques vend $X$ vélos par jour, avec $P(X = 0) = 0{,}3$, $P(X = 1) = 0{,}4$, $P(X = 2) = 0{,}2$ et $P(X = 3) = 0{,}1$. Il gagne chaque jour un fixe de $50$ €, plus une prime de $120$ € par vélo vendu. $S$ est son gain du jour, en euros.\na) Calculer $E(X)$.\nb) Exprimer $S$ en fonction de $X$, puis donner la loi de $S$.\nc) Calculer $E(S)$ de deux façons.",
+            "Un vendeur de vélos électriques vend $X$ vélos par jour, avec $P(X = 0) = 0{,}3$, $P(X = 1) = 0{,}4$, $P(X = 2) = 0{,}2$ et $P(X = 3) = 0{,}1$. Il gagne chaque jour un fixe de $50$ €, plus une prime de $120$ € par vélo vendu. $S$ est son gain du jour, en euros.\na) Calculer $E(X)$.\nb) Exprimer $S$ en fonction de $X$.\nc) Donner la loi de $S$.\nd) Calculer $E(S)$ de deux façons.",
           reponses: [
             { question: "a)", attendu: "1,1" },
-            { question: "b) S", attendu: ["50+120X", "120X+50"] },
-            { question: "c)", attendu: "182" },
+            { question: "b)", attendu: ["50+120X", "120X+50"] },
+            { question: "d)", attendu: "182" },
           ],
           figure: ecranSeulement(tableau(["x", "0", "1", "2", "3"], ["P(X = x)", "0,3", "0,4", "0,2", "0,1"])),
           correction:
-            "a) $E(X) = 0 \\times 0{,}3 + 1 \\times 0{,}4 + 2 \\times 0{,}2 + 3 \\times 0{,}1 = 0{,}4 + 0{,}4 + 0{,}3 = 1{,}1$ vélo.\nb) $S = 50 + 120X$. Quand $X$ vaut $0$, $1$, $2$, $3$, $S$ vaut $50$, $170$, $290$, $410$ €, avec les MÊMES probabilités (tableau).\nc) Par la loi de $S$ : $E(S) = 50 \\times 0{,}3 + 170 \\times 0{,}4 + 290 \\times 0{,}2 + 410 \\times 0{,}1 = 15 + 68 + 58 + 41 = 182$ €.\nPar la règle $E(aX + b) = aE(X) + b$ : $E(S) = 120 \\times 1{,}1 + 50 = 182$ €.\n⭐ La règle évite de refaire la loi : ce qui arrive à chaque valeur arrive à la moyenne.\n⛔ Le piège : écrire $E(S) = 120 \\times 1{,}1 = 132$ €, en oubliant le fixe, touché chaque jour.",
+            "a) $E(X) = 0 \\times 0{,}3 + 1 \\times 0{,}4 + 2 \\times 0{,}2 + 3 \\times 0{,}1 = 0{,}4 + 0{,}4 + 0{,}3 = 1{,}1$ vélo.\nb) $S = 50 + 120X$.\nc) Quand $X$ vaut $0$, $1$, $2$, $3$, $S$ vaut $50$, $170$, $290$, $410$ €, avec les MÊMES probabilités (tableau).\nd) Par la loi de $S$ : $E(S) = 50 \\times 0{,}3 + 170 \\times 0{,}4 + 290 \\times 0{,}2 + 410 \\times 0{,}1 = 15 + 68 + 58 + 41 = 182$ €.\nPar la règle $E(aX + b) = aE(X) + b$ : $E(S) = 120 \\times 1{,}1 + 50 = 182$ €.\n⭐ La règle évite de refaire la loi : ce qui arrive à chaque valeur arrive à la moyenne.\n⛔ Le piège : écrire $E(S) = 120 \\times 1{,}1 = 132$ €, en oubliant le fixe, touché chaque jour.",
           schema: tableau(["s (en €)", "50", "170", "290", "410"], ["P(S = s)", "0,3", "0,4", "0,2", "0,1"]),
           micros: ["va_esperance", "va_modeliser"],
         },
@@ -369,15 +370,15 @@ export const exercicesVariablesAleatoiresPremiere: FicheExercicesData = {
         },
         {
           enonce:
-            "Une assurance habitation modélise le coût annuel $X$ d'un client, en euros : $0$ € avec la probabilité $0{,}9$ ; $1\\,000$ € (petit sinistre) avec $0{,}08$ ; $20\\,000$ € (gros sinistre) avec $0{,}02$.\na) Calculer $E(X)$.\nb) La cotisation annuelle est de $600$ €. Quel est le gain moyen de l'assureur par client ? Pour $10\\,000$ clients ?\nc) On donne $\\sigma(X) \\approx 2\\,802$ €. Pourquoi l'assureur ne pourrait-il pas assurer un seul client sans risque ?",
+            "Une assurance habitation modélise le coût annuel $X$ d'un client, en euros : $0$ € avec la probabilité $0{,}9$ ; $1\\,000$ € (petit sinistre) avec $0{,}08$ ; $20\\,000$ € (gros sinistre) avec $0{,}02$.\na) Calculer $E(X)$.\nb) La cotisation annuelle est de $600$ €. Quel est le gain moyen de l'assureur par client ?\nc) Quel est le gain moyen de l'assureur pour $10\\,000$ clients ?\nd) On donne $\\sigma(X) \\approx 2\\,802$ €. Pourquoi l'assureur ne pourrait-il pas assurer un seul client sans risque ?",
           reponses: [
             { question: "a)", attendu: "480" },
-            { question: "b) un client", attendu: "120" },
-            { question: "b) 10 000 clients", attendu: "1 200 000" },
+            { question: "b)", attendu: "120" },
+            { question: "c)", attendu: "1 200 000" },
           ],
           figure: ecranSeulement(diagramme("barres", [{ label: "0 €", value: 90 }, { label: "1 000 €", value: 8 }, { label: "20 000 €", value: 2 }])),
           correction:
-            "a) $E(X) = 0 \\times 0{,}9 + 1\\,000 \\times 0{,}08 + 20\\,000 \\times 0{,}02 = 80 + 400 = 480$ €.\nb) Pour un client, l'assureur gagne $600 - X$ ; en moyenne $600 - 480 = 120$ €.\nPour $10\\,000$ clients : environ $10\\,000 \\times 120 = 1\\,200\\,000$ € par an.\nc) Pour UN client, l'écart type ($2\\,802$ €) est énorme devant la moyenne ($480$ €) : une année, le coût peut être de $20\\,000$ €, soit une perte de $19\\,400$ €.\nAvec beaucoup de clients, les sinistres des uns sont payés par les cotisations des autres : le coût MOYEN par client se rapproche de $480$ €. C'est le principe de l'assurance.\n⭐ L'espérance fixe le prix ; l'écart type mesure le risque. Sur la droite, $E$ (en rouge) et la cotisation $c$ : l'écart entre les deux est la marge moyenne.\n⛔ Le piège : croire que l'assureur gagne $120$ € sur chaque client. Il perd beaucoup sur quelques-uns et gagne $600$ € sur tous les autres.",
+            "a) $E(X) = 0 \\times 0{,}9 + 1\\,000 \\times 0{,}08 + 20\\,000 \\times 0{,}02 = 80 + 400 = 480$ €.\nb) Pour un client, l'assureur gagne $600 - X$ ; en moyenne $600 - 480 = 120$ €.\nc) Pour $10\\,000$ clients : environ $10\\,000 \\times 120 = 1\\,200\\,000$ € par an.\nd) Pour UN client, l'écart type ($2\\,802$ €) est énorme devant la moyenne ($480$ €) : une année, le coût peut être de $20\\,000$ €, soit une perte de $19\\,400$ €.\nAvec beaucoup de clients, les sinistres des uns sont payés par les cotisations des autres : le coût MOYEN par client se rapproche de $480$ €. C'est le principe de l'assurance.\n⭐ L'espérance fixe le prix ; l'écart type mesure le risque. Sur la droite, $E$ (en rouge) et la cotisation $c$ : l'écart entre les deux est la marge moyenne.\n⛔ Le piège : croire que l'assureur gagne $120$ € sur chaque client. Il perd beaucoup sur quelques-uns et gagne $600$ € sur tous les autres.",
           schema: ecranSeulement(droiteLoi(0, 1000, 200, [{ value: 480, label: "E = 480", color: ROUGE }, { value: 600, label: "c = 600", color: BLEU }])),
           micros: ["va_esperance_probleme", "va_ecart_type"],
         },
@@ -416,18 +417,18 @@ export const exercicesVariablesAleatoiresPremiere: FicheExercicesData = {
         {
           titre: "Deux points ou trois points ?",
           enonce:
-            "En fin de match, une basketteuse peut tenter un tir à deux points, réussi $50$ % du temps, ou un tir à trois points, réussi $35$ % du temps. $X$ est le nombre de points marqués avec un tir à deux points, $Y$ avec un tir à trois points.\na) Donner les lois de $X$ et de $Y$, puis $E(X)$ et $E(Y)$. Quel tir rapporte le plus en moyenne ?\nb) Calculer $\\sigma(X)$ et $\\sigma(Y)$. Quel tir est le plus risqué ?\nc) Il reste une seconde, et son équipe est menée de $2$ points. En prolongation, on estime que son équipe gagne une fois sur deux. Quel tir doit-elle tenter pour avoir le plus de chances de GAGNER ?",
+            "En fin de match, une basketteuse peut tenter un tir à deux points, réussi $50$ % du temps, ou un tir à trois points, réussi $35$ % du temps. $X$ est le nombre de points marqués avec un tir à deux points, $Y$ avec un tir à trois points.\na) Donner les lois de $X$ et de $Y$.\nb) Calculer $E(X)$ et $E(Y)$.\nc) Quel tir rapporte le plus en moyenne ?\nd) Calculer $\\sigma(X)$ et $\\sigma(Y)$.\ne) Quel tir est le plus risqué ?\nf) Il reste une seconde, et son équipe est menée de $2$ points. En prolongation, on estime que son équipe gagne une fois sur deux. Quel tir doit-elle tenter pour avoir le plus de chances de GAGNER ?",
           reponses: [
-            { question: "a) E(X)", attendu: "1" },
-            { question: "a) E(Y)", attendu: "1,05" },
-            { question: "a) tir", attendu: ["trois points", "3 points", "tir à trois points", "le tir à trois points", "3"] },
-            { question: "b) σ(X)", attendu: "1" },
-            { question: "b) σ(Y)", attendu: ["√(2,0475)", "1,43"], tolerance: 0.01 },
-            { question: "b) tir", attendu: ["trois points", "3 points", "tir à trois points", "le tir à trois points", "3"] },
+            { question: "b) E(X)", attendu: "1" },
+            { question: "b) E(Y)", attendu: "1,05" },
             { question: "c)", attendu: ["trois points", "3 points", "tir à trois points", "le tir à trois points", "3"] },
+            { question: "d) σ(X)", attendu: "1" },
+            { question: "d) σ(Y)", attendu: ["√(2,0475)", "1,43"], tolerance: 0.01 },
+            { question: "e)", attendu: ["trois points", "3 points", "tir à trois points", "le tir à trois points", "3"] },
+            { question: "f)", attendu:["trois points", "3 points", "tir à trois points", "le tir à trois points", "3"] },
           ],
           correction:
-            "a) $X$ vaut $2$ (probabilité $0{,}5$) ou $0$ ($0{,}5$) : $E(X) = 2 \\times 0{,}5 = 1$ point.\n$Y$ vaut $3$ ($0{,}35$) ou $0$ ($0{,}65$) : $E(Y) = 3 \\times 0{,}35 = 1{,}05$ point.\nLe tir à trois points rapporte un peu plus en moyenne.\nb) $V(X) = 0{,}5 \\times (2 - 1)^2 + 0{,}5 \\times (0 - 1)^2 = 1$, donc $\\sigma(X) = 1$.\n$V(Y) = 0{,}35 \\times (3 - 1{,}05)^2 + 0{,}65 \\times (0 - 1{,}05)^2 = 0{,}35 \\times 3{,}8025 + 0{,}65 \\times 1{,}1025 = 1{,}330875 + 0{,}716625 = 2{,}0475$, donc $\\sigma(Y) \\approx 1{,}43$.\nLe tir à trois points est plus risqué : ses résultats s'écartent plus de la moyenne.\nc) Tir à trois points réussi : l'équipe gagne. $P(\\text{gagner}) = 0{,}35$.\nTir à deux points réussi : prolongation, gagnée une fois sur deux (arbre). $P(\\text{gagner}) = 0{,}5 \\times 0{,}5 = 0{,}25$.\nElle doit tenter le tir à trois points.\n⭐ La question n'est plus « combien de points en moyenne » mais « quelle chance de gagner ». On choisit la variable qui répond à la VRAIE question.\n⛔ Le piège : croire qu'un écart type plus grand rend un choix mauvais. Ici, il faut prendre le risque.",
+            "a) $X$ vaut $2$ (probabilité $0{,}5$) ou $0$ ($0{,}5$). $Y$ vaut $3$ ($0{,}35$) ou $0$ ($0{,}65$).\nb) $E(X) = 2 \\times 0{,}5 = 1$ point et $E(Y) = 3 \\times 0{,}35 = 1{,}05$ point.\nc) Le tir à trois points rapporte un peu plus en moyenne.\nd) $V(X) = 0{,}5 \\times (2 - 1)^2 + 0{,}5 \\times (0 - 1)^2 = 1$, donc $\\sigma(X) = 1$.\n$V(Y) = 0{,}35 \\times (3 - 1{,}05)^2 + 0{,}65 \\times (0 - 1{,}05)^2 = 0{,}35 \\times 3{,}8025 + 0{,}65 \\times 1{,}1025 = 1{,}330875 + 0{,}716625 = 2{,}0475$, donc $\\sigma(Y) \\approx 1{,}43$.\ne) Le tir à trois points est plus risqué : ses résultats s'écartent plus de la moyenne.\nf) Tir à trois points réussi : l'équipe gagne. $P(\\text{gagner}) = 0{,}35$.\nTir à deux points réussi : prolongation, gagnée une fois sur deux (arbre). $P(\\text{gagner}) = 0{,}5 \\times 0{,}5 = 0{,}25$.\nElle doit tenter le tir à trois points.\n⭐ La question n'est plus « combien de points en moyenne » mais « quelle chance de gagner ». On choisit la variable qui répond à la VRAIE question.\n⛔ Le piège : croire qu'un écart type plus grand rend un choix mauvais. Ici, il faut prendre le risque.",
           schema: (
             <div className="grid min-w-0 grid-cols-1 gap-2">
               {arbre([{ label: "Réussi", proba: "0,5", chemin: true, enfants: [{ label: "Gagne → 0,25", proba: "0,5", chemin: true }, { label: "Perd", proba: "0,5" }] }, { label: "Raté", proba: "0,5" }])}
@@ -439,26 +440,26 @@ export const exercicesVariablesAleatoiresPremiere: FicheExercicesData = {
         {
           titre: "La loterie de l'association",
           enonce:
-            "Une association vend $200$ billets de loterie à $2$ € l'un. Un billet gagne $100$ €, cinq billets gagnent $20$ €, vingt billets gagnent $5$ €, les autres rien. Chaque billet a la même chance de sortir. $G$ est le gain net de l'acheteur d'un billet.\na) Donner la loi de $G$.\nb) Calculer $E(G)$ et interpréter pour l'acheteur, puis pour l'association.\nc) À quel prix le billet rendrait-il la loterie équitable ?\nd) L'association veut gagner $300$ € avec ses $200$ billets. À quel prix doit-elle les vendre ?",
+            "Une association vend $200$ billets de loterie à $2$ € l'un. Un billet gagne $100$ €, cinq billets gagnent $20$ €, vingt billets gagnent $5$ €, les autres rien. Chaque billet a la même chance de sortir. $G$ est le gain net de l'acheteur d'un billet.\na) Donner la loi de $G$.\nb) Calculer $E(G)$.\nc) Interpréter ce résultat pour l'acheteur.\nd) Interpréter ce résultat pour l'association.\ne) À quel prix le billet rendrait-il la loterie équitable ?\nf) L'association veut gagner $300$ € avec ses $200$ billets. À quel prix doit-elle les vendre ?",
           reponses: [
             { question: "a) P(G = 98)", attendu: "1/200" },
             { question: "a) P(G = -2)", attendu: "174/200" },
             { question: "b)", attendu: "-0,5" },
-            { question: "c)", attendu: "1,5" },
-            { question: "d)", attendu: "3" },
+            { question: "e)", attendu: "1,5" },
+            { question: "f)", attendu: "3" },
           ],
           correction:
-            "a) Gain net = lot − $2$ €. $G$ vaut $98$, $18$, $3$ ou $-2$.\n$P(G = 98) = \\dfrac{1}{200}$, $P(G = 18) = \\dfrac{5}{200}$, $P(G = 3) = \\dfrac{20}{200}$, $P(G = -2) = \\dfrac{174}{200}$.\n✔️ $1 + 5 + 20 + 174 = 200$ billets (diagramme : nombre de billets par gain).\nb) $E(G) = \\dfrac{98 \\times 1 + 18 \\times 5 + 3 \\times 20 - 2 \\times 174}{200} = \\dfrac{98 + 90 + 60 - 348}{200} = \\dfrac{-100}{200} = -0{,}5$ €.\nL'acheteur perd en moyenne $0{,}50$ € par billet. L'association gagne en moyenne $0{,}50$ € par billet, soit $100$ € pour $200$ billets.\n✔️ Recettes $400$ €, lots $100 + 100 + 100 = 300$ € : il reste bien $100$ €.\nc) La somme reçue en moyenne vaut $\\dfrac{100 + 5 \\times 20 + 20 \\times 5}{200} = \\dfrac{300}{200} = 1{,}5$ €. Le jeu est équitable si le billet coûte $1{,}50$ €.\nd) Avec un prix $p$ : $200p - 300 = 300$, soit $p = 3$ € le billet.\n⭐ Une loterie « pour la bonne cause » est volontairement défavorable au joueur : $E(G) < 0$, c'est le don.\n⛔ Le piège au a) : oublier de retirer la mise au gagnant. Celui qui gagne $100$ € a payé son billet : son gain net est $98$ €.",
+            "a) Gain net = lot − $2$ €. $G$ vaut $98$, $18$, $3$ ou $-2$.\n$P(G = 98) = \\dfrac{1}{200}$, $P(G = 18) = \\dfrac{5}{200}$, $P(G = 3) = \\dfrac{20}{200}$, $P(G = -2) = \\dfrac{174}{200}$.\n✔️ $1 + 5 + 20 + 174 = 200$ billets (diagramme : nombre de billets par gain).\nb) $E(G) = \\dfrac{98 \\times 1 + 18 \\times 5 + 3 \\times 20 - 2 \\times 174}{200} = \\dfrac{98 + 90 + 60 - 348}{200} = \\dfrac{-100}{200} = -0{,}5$ €.\nc) L'acheteur perd en moyenne $0{,}50$ € par billet.\nd) L'association gagne en moyenne $0{,}50$ € par billet, soit $100$ € pour $200$ billets.\n✔️ Recettes $400$ €, lots $100 + 100 + 100 = 300$ € : il reste bien $100$ €.\ne) La somme reçue en moyenne vaut $\\dfrac{100 + 5 \\times 20 + 20 \\times 5}{200} = \\dfrac{300}{200} = 1{,}5$ €. Le jeu est équitable si le billet coûte $1{,}50$ €.\nf) Avec un prix $p$ : $200p - 300 = 300$, soit $p = 3$ € le billet.\n⭐ Une loterie « pour la bonne cause » est volontairement défavorable au joueur : $E(G) < 0$, c'est le don.\n⛔ Le piège au a) : oublier de retirer la mise au gagnant. Celui qui gagne $100$ € a payé son billet : son gain net est $98$ €.",
           schema: diagramme("barres", [{ label: "98 €", value: 1 }, { label: "18 €", value: 5 }, { label: "3 €", value: 20 }, { label: "−2 €", value: 174 }]),
           micros: ["va_modeliser", "va_loi", "va_esperance_probleme"],
         },
         {
           titre: "Compter les poissons d'un lac",
           enonce:
-            "Pour estimer le nombre $N$ de poissons d'un lac, des biologistes en capturent $200$, les marquent et les relâchent. Quelques jours plus tard, ils pêchent $25$ poissons, dont $4$ marqués (figure : en orange).\nOn pêche un poisson au hasard, et on pose $Y = 1$ s'il est marqué, $Y = 0$ sinon.\na) Donner la loi de $Y$ en fonction de $N$, puis montrer que $E(Y) = \\dfrac{200}{N}$.\nb) La pêche est un échantillon de $25$ valeurs de $Y$. Quelle est la moyenne de cet échantillon ?\nc) En admettant que cette moyenne est proche de $E(Y)$, estimer $N$.\nd) Le programme simule une pêche de $n$ poissons dans un lac de $N$ poissons. Que renvoie-t-il ? Pourquoi une seule pêche de $25$ poissons donne-t-elle une estimation fragile ?",
+            "Pour estimer le nombre $N$ de poissons d'un lac, des biologistes en capturent $200$, les marquent et les relâchent. Quelques jours plus tard, ils pêchent $25$ poissons, dont $4$ marqués (figure : en orange).\nOn pêche un poisson au hasard, et on pose $Y = 1$ s'il est marqué, $Y = 0$ sinon.\na) Donner la loi de $Y$ en fonction de $N$.\nb) Montrer que $E(Y) = \\dfrac{200}{N}$.\nc) La pêche est un échantillon de $25$ valeurs de $Y$. Quelle est la moyenne de cet échantillon ?\nd) En admettant que cette moyenne est proche de $E(Y)$, estimer $N$.\ne) Le programme simule une pêche de $n$ poissons dans un lac de $N$ poissons. Que renvoie-t-il ?\nf) Pourquoi une seule pêche de $25$ poissons donne-t-elle une estimation fragile ?",
           reponses: [
-            { question: "b)", attendu: ["4/25", "0,16"] },
-            { question: "c)", attendu: "1 250" },
+            { question: "c)", attendu: ["4/25", "0,16"] },
+            { question: "d)", attendu: "1 250" },
           ],
           figure: (
             <div className="grid min-w-0 grid-cols-1 gap-2">
@@ -467,23 +468,23 @@ export const exercicesVariablesAleatoiresPremiere: FicheExercicesData = {
             </div>
           ),
           correction:
-            "a) Chaque poisson a la même chance d'être pêché, et $200$ poissons sur $N$ sont marqués.\n$P(Y = 1) = \\dfrac{200}{N}$ et $P(Y = 0) = 1 - \\dfrac{200}{N}$.\n$E(Y) = 1 \\times \\dfrac{200}{N} + 0 \\times \\left(1 - \\dfrac{200}{N}\\right) = \\dfrac{200}{N}$.\nb) Les $25$ valeurs : $4$ fois $1$ et $21$ fois $0$. Moyenne : $\\dfrac{4}{25} = 0{,}16$.\nc) $\\dfrac{200}{N} \\approx 0{,}16$, donc $N \\approx \\dfrac{200}{0{,}16} = 1\\,250$ poissons.\nd) Le programme renvoie la proportion de poissons marqués dans une pêche simulée : la moyenne d'un échantillon de $n$ valeurs de $Y$.\nAvec $n = 25$, cette moyenne fluctue beaucoup : $3$ poissons marqués au lieu de $4$ donneraient $N \\approx 1\\,667$, et $5$ donneraient $N = 1\\,000$. Il faut pêcher bien plus de poissons pour une estimation fiable.\n⭐ La moyenne d'une variable qui vaut $0$ ou $1$, c'est une FRÉQUENCE : ici, celle des poissons marqués. C'est la méthode de capture-recapture, utilisée en écologie pour compter des animaux qu'on ne peut pas tous voir.\n⛔ Le piège : croire que $Y$ est le nombre de poissons marqués de la pêche. $Y$ ne concerne qu'UN poisson ; c'est la répétition qui fait l'échantillon.",
+            "a) Chaque poisson a la même chance d'être pêché, et $200$ poissons sur $N$ sont marqués.\n$P(Y = 1) = \\dfrac{200}{N}$ et $P(Y = 0) = 1 - \\dfrac{200}{N}$.\nb) $E(Y) = 1 \\times \\dfrac{200}{N} + 0 \\times \\left(1 - \\dfrac{200}{N}\\right) = \\dfrac{200}{N}$.\nc) Les $25$ valeurs : $4$ fois $1$ et $21$ fois $0$. Moyenne : $\\dfrac{4}{25} = 0{,}16$.\nd) $\\dfrac{200}{N} \\approx 0{,}16$, donc $N \\approx \\dfrac{200}{0{,}16} = 1\\,250$ poissons.\ne) Le programme renvoie la proportion de poissons marqués dans une pêche simulée : la moyenne d'un échantillon de $n$ valeurs de $Y$.\nf) Avec $n = 25$, cette moyenne fluctue beaucoup : $3$ poissons marqués au lieu de $4$ donneraient $N \\approx 1\\,667$, et $5$ donneraient $N = 1\\,000$. Il faut pêcher bien plus de poissons pour une estimation fiable.\n⭐ La moyenne d'une variable qui vaut $0$ ou $1$, c'est une FRÉQUENCE : ici, celle des poissons marqués. C'est la méthode de capture-recapture, utilisée en écologie pour compter des animaux qu'on ne peut pas tous voir.\n⛔ Le piège : croire que $Y$ est le nombre de poissons marqués de la pêche. $Y$ ne concerne qu'UN poisson ; c'est la répétition qui fait l'échantillon.",
           micros: ["va_definition", "va_echantillon", "va_simulation"],
         },
         {
           titre: "Le loueur de kayaks",
           enonce:
-            "Un loueur de kayaks modélise une journée d'été : soleil avec la probabilité $0{,}5$, nuages avec $0{,}3$, pluie avec $0{,}2$. Il loue alors $40$, $25$ ou $10$ kayaks. Chaque location rapporte $15$ €, et la journée lui coûte $300$ € (salaires, entretien). $L$ est le nombre de kayaks loués, $B$ le bénéfice du jour en euros.\na) Donner la loi de $L$ et calculer $E(L)$.\nb) Exprimer $B$ en fonction de $L$, puis donner la loi de $B$.\nc) Calculer $E(B)$ de deux façons.\nd) Quelle est la probabilité que le loueur perde de l'argent un jour donné ?\ne) Sur une saison de $90$ jours, quel bénéfice peut-il espérer ?",
+            "Un loueur de kayaks modélise une journée d'été : soleil avec la probabilité $0{,}5$, nuages avec $0{,}3$, pluie avec $0{,}2$. Il loue alors $40$, $25$ ou $10$ kayaks. Chaque location rapporte $15$ €, et la journée lui coûte $300$ € (salaires, entretien). $L$ est le nombre de kayaks loués, $B$ le bénéfice du jour en euros.\na) Donner la loi de $L$.\nb) Calculer $E(L)$.\nc) Exprimer $B$ en fonction de $L$.\nd) Donner la loi de $B$.\ne) Calculer $E(B)$ de deux façons.\nf) Quelle est la probabilité que le loueur perde de l'argent un jour donné ?\ng) Sur une saison de $90$ jours, quel bénéfice peut-il espérer ?",
           reponses: [
-            { question: "a) E(L)", attendu: "29,5" },
-            { question: "b) B", attendu: ["15L-300", "-300+15L"] },
-            { question: "c)", attendu: "142,5" },
-            { question: "d)", attendu: "0,2" },
-            { question: "e)", attendu: "12 825" },
+            { question: "b)", attendu: "29,5" },
+            { question: "c)", attendu: ["15L-300", "-300+15L"] },
+            { question: "e)", attendu: "142,5" },
+            { question: "f)", attendu: "0,2" },
+            { question: "g)", attendu: "12 825" },
           ],
           figure: ecranSeulement(tableau(["Météo", "Soleil", "Nuages", "Pluie"], ["Kayaks loués", 40, 25, 10])),
           correction:
-            "a) $P(L = 40) = 0{,}5$, $P(L = 25) = 0{,}3$, $P(L = 10) = 0{,}2$.\n$E(L) = 40 \\times 0{,}5 + 25 \\times 0{,}3 + 10 \\times 0{,}2 = 20 + 7{,}5 + 2 = 29{,}5$ kayaks.\nb) $B = 15L - 300$. Soleil : $B = 15 \\times 40 - 300 = 300$ € ; nuages : $B = 15 \\times 25 - 300 = 75$ € ; pluie : $B = 15 \\times 10 - 300 = -150$ €, avec les probabilités $0{,}5$ ; $0{,}3$ ; $0{,}2$.\nc) Par la loi de $B$ : $E(B) = 300 \\times 0{,}5 + 75 \\times 0{,}3 - 150 \\times 0{,}2 = 150 + 22{,}5 - 30 = 142{,}5$ €.\nPar la règle $E(aL + b) = aE(L) + b$ : $E(B) = 15 \\times 29{,}5 - 300 = 142{,}5$ €.\nd) Il perd de l'argent quand $B < 0$, c'est-à-dire les jours de pluie : $P(B < 0) = 0{,}2$.\ne) En moyenne $142{,}5$ € par jour, soit environ $90 \\times 142{,}5 = 12\\,825$ € sur la saison.\n⭐ Un jour sur cinq, il perd $150$ € : c'est l'espérance, pas chaque journée, qui dit si l'affaire est rentable (droite : les valeurs de $B$ en bleu, $E(B)$ en rouge).\n⛔ Le piège au c) : calculer $15 \\times 29{,}5 = 442{,}5$ € en oubliant de retirer les $300$ € de frais.",
+            "a) $P(L = 40) = 0{,}5$, $P(L = 25) = 0{,}3$, $P(L = 10) = 0{,}2$.\nb) $E(L) = 40 \\times 0{,}5 + 25 \\times 0{,}3 + 10 \\times 0{,}2 = 20 + 7{,}5 + 2 = 29{,}5$ kayaks.\nc) $B = 15L - 300$.\nd) Soleil : $B = 15 \\times 40 - 300 = 300$ € ; nuages : $B = 15 \\times 25 - 300 = 75$ € ; pluie : $B = 15 \\times 10 - 300 = -150$ €, avec les probabilités $0{,}5$ ; $0{,}3$ ; $0{,}2$.\ne) Par la loi de $B$ : $E(B) = 300 \\times 0{,}5 + 75 \\times 0{,}3 - 150 \\times 0{,}2 = 150 + 22{,}5 - 30 = 142{,}5$ €.\nPar la règle $E(aL + b) = aE(L) + b$ : $E(B) = 15 \\times 29{,}5 - 300 = 142{,}5$ €.\nf) Il perd de l'argent quand $B < 0$, c'est-à-dire les jours de pluie : $P(B < 0) = 0{,}2$.\ng) En moyenne $142{,}5$ € par jour, soit environ $90 \\times 142{,}5 = 12\\,825$ € sur la saison.\n⭐ Un jour sur cinq, il perd $150$ € : c'est l'espérance, pas chaque journée, qui dit si l'affaire est rentable (droite : les valeurs de $B$ en bleu, $E(B)$ en rouge).\n⛔ Le piège au e) : calculer $15 \\times 29{,}5 = 442{,}5$ € en oubliant de retirer les $300$ € de frais.",
           schema: droiteLoi(-200, 300, 100, [{ value: -150, label: "0,2", color: BLEU }, { value: 75, label: "0,3", color: BLEU }, { value: 300, label: "0,5", color: BLEU }, { value: 142.5, label: "E = 142,5", color: ROUGE }]),
           micros: ["va_modeliser", "va_loi", "va_esperance"],
         },

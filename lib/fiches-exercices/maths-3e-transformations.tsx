@@ -195,11 +195,13 @@ export const exercicesTransformations3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Sur le quadrillage, le triangle orange $A'B'C'$ est-il l'image du triangle bleu $ABC$ par une homothétie de centre $O$ ?\na) Les points $O$, $A$, $A'$ sont-ils alignés ? Et $O$, $B$, $B'$ ? Et $O$, $C$, $C'$ ?\nb) Comparer $OA'$ et $OA$ en comptant les carreaux, puis $OB'$ et $OB$.\nc) Conclure, et donner le rapport.",
+            "Sur le quadrillage, le triangle orange $A'B'C'$ est-il l'image du triangle bleu $ABC$ par une homothétie de centre $O$ ?\na) Les points $O$, $A$, $A'$ sont-ils alignés ?\nb) Les points $O$, $B$, $B'$ sont-ils alignés ?\nc) Les points $O$, $C$, $C'$ sont-ils alignés ?\nd) Comparer $OA'$ et $OA$ en comptant les carreaux.\ne) Comparer $OB'$ et $OB$ en comptant les carreaux.\nf) Conclure : $A'B'C'$ est-il l'image de $ABC$ par une homothétie de centre $O$ ?\ng) Donner le rapport de cette homothétie.",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
+            { question: "b)", attendu: ["oui", "vrai"] },
             { question: "c)", attendu: ["oui", "vrai"] },
-            { question: "c) k", attendu: "2" },
+            { question: "f)", attendu: ["oui", "vrai"] },
+            { question: "g)", attendu: "2" },
           ],
           figure: trace(
             [-1, 11],
@@ -207,7 +209,7 @@ export const exercicesTransformations3e: FicheExercicesData = {
             [{ x: 2, y: 2, label: "O" }, { x: 3, y: 3, label: "A" }, { x: 5, y: 3, label: "B" }, { x: 3, y: 5, label: "C" }, { x: 4, y: 4, label: "A'" }, { x: 8, y: 4, label: "B'" }, { x: 4, y: 8, label: "C'" }],
           ),
           correction:
-            "Une homothétie de centre $O$ envoie chaque point sur la droite qui le relie à $O$, en multipliant sa distance à $O$ par un même nombre.\na) De $O$ à $A$ : $1$ à droite, $1$ en haut. De $O$ à $A'$ : $2$ à droite, $2$ en haut, le même déplacement fait deux fois. Donc $O$, $A$, $A'$ sont alignés.\nDe même, de $O$ à $B$ : $3$ à droite, $1$ en haut ; de $O$ à $B'$ : $6$ à droite, $2$ en haut. De $O$ à $C$ : $1$ à droite, $3$ en haut ; de $O$ à $C'$ : $2$ à droite, $6$ en haut. Les trois droites grises passent par $O$.\nb) Chaque déplacement depuis $O$ est doublé : $OA' = 2 \\times OA$ et $OB' = 2 \\times OB$.\nc) Oui : c'est l'homothétie de centre $O$ et de rapport $k = 2$. Les côtés sont doublés aussi : $AB = 2$ carreaux, $A'B' = 4$ carreaux.\n⛔ Le piège : conclure dès que deux triangles « ont la même forme ». Il faut que chaque point et son image soient alignés avec LE MÊME point $O$, avec LE MÊME rapport.\nRéponse : oui, homothétie de centre $O$ et de rapport $2$.",
+            "Une homothétie de centre $O$ envoie chaque point sur la droite qui le relie à $O$, en multipliant sa distance à $O$ par un même nombre.\na) De $O$ à $A$ : $1$ à droite, $1$ en haut. De $O$ à $A'$ : $2$ à droite, $2$ en haut, le même déplacement fait deux fois. Donc $O$, $A$, $A'$ sont alignés.\nb) De $O$ à $B$ : $3$ à droite, $1$ en haut ; de $O$ à $B'$ : $6$ à droite, $2$ en haut, le même déplacement fait deux fois. Donc $O$, $B$, $B'$ sont alignés.\nc) De $O$ à $C$ : $1$ à droite, $3$ en haut ; de $O$ à $C'$ : $2$ à droite, $6$ en haut. Donc $O$, $C$, $C'$ sont alignés. Les trois droites grises passent par $O$.\nd) Le déplacement de $O$ à $A$ est doublé : $OA' = 2 \\times OA$.\ne) Le déplacement de $O$ à $B$ est doublé aussi : $OB' = 2 \\times OB$.\nf) Oui : c'est une homothétie de centre $O$.\ng) Son rapport est $k = 2$. Les côtés sont doublés aussi : $AB = 2$ carreaux, $A'B' = 4$ carreaux.\n⛔ Le piège : conclure dès que deux triangles « ont la même forme ». Il faut que chaque point et son image soient alignés avec LE MÊME point $O$, avec LE MÊME rapport.\nRéponse : a), b) et c) oui, les trois alignements sont vrais ; d) $OA' = 2 \\times OA$ ; e) $OB' = 2 \\times OB$ ; f) oui, c'est une homothétie de centre $O$ ; g) de rapport $2$.",
           schema: trace(
             [-1, 11],
             [
@@ -255,12 +257,12 @@ export const exercicesTransformations3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Sur le quadrillage, $ABCD$ est un carré de $1$ carreau de côté. On construit son image $A'B'C'D'$ par l'homothétie de centre $O$ et de rapport $-3$.\na) Placer $A'$ et $C'$, puis tracer $A'B'C'D'$.\nb) Quelle est la longueur du côté de $A'B'C'D'$ ? Son aire, en carreaux ?\nc) Que deviennent les angles droits ?",
+            "Sur le quadrillage, $ABCD$ est un carré de $1$ carreau de côté. On construit son image $A'B'C'D'$ par l'homothétie de centre $O$ et de rapport $-3$.\na) Placer $A'$ et $C'$.\nb) Tracer $A'B'C'D'$.\nc) Quelle est la longueur du côté de $A'B'C'D'$ ?\nd) Quelle est l'aire de $A'B'C'D'$, en carreaux ?\ne) Que deviennent les angles droits ?",
           reponses: [
             { question: "a) A'", attendu: "(5 ; 5)" },
             { question: "a) C'", attendu: "(2 ; 2)" },
-            { question: "b) côté", attendu: "3" },
-            { question: "b) aire", attendu: "9" },
+            { question: "c)", attendu: "3" },
+            { question: "d)", attendu: "9" },
           ],
           figure: trace(
             [-1, 11],
@@ -268,7 +270,7 @@ export const exercicesTransformations3e: FicheExercicesData = {
             [{ x: 8, y: 8, label: "O" }, { x: 9, y: 9, label: "A" }, { x: 10, y: 10, label: "C" }],
           ),
           correction:
-            "a) Rapport $-3$ : je lis le déplacement de $O$ vers le point, je le multiplie par $3$, et je le refais DANS L'AUTRE SENS, de l'autre côté de $O$.\nDe $O$ à $A$ : $1$ à droite, $1$ en haut. Fois $-3$ : $3$ à gauche, $3$ en bas, $A'(5\\,;\\,5)$.\nDe $O$ à $C$ : $2$ à droite, $2$ en haut. Fois $-3$ : $6$ à gauche, $6$ en bas, $C'(2\\,;\\,2)$.\nDe même, $B'(2\\,;\\,5)$ et $D'(5\\,;\\,2)$.\nb) Les longueurs sont multipliées par $3$ : le signe ne compte pas pour une longueur. Le côté mesure $1 \\times 3 = 3$ carreaux.\nL'aire est multipliée par $(-3)^2 = 9$ : $1 \\times 9 = 9$ carreaux, et je les compte sur le dessin.\nc) Une homothétie conserve les angles : $A'B'C'D'$ a quatre angles droits, c'est encore un carré.\n⛔ Le piège : placer $A'$ du même côté que $A$. Un rapport NÉGATIF envoie l'image de l'autre côté du centre, et le carré est retourné.\n⛔ Et pour l'aire : ni $\\times 3$, ni $\\times (-3)$. L'aire est multipliée par $k^2$, toujours positif.\nRéponse : un carré de côté $3$ carreaux et d'aire $9$ carreaux, aux angles droits conservés.",
+            "a) Rapport $-3$ : je lis le déplacement de $O$ vers le point, je le multiplie par $3$, et je le refais DANS L'AUTRE SENS, de l'autre côté de $O$.\nDe $O$ à $A$ : $1$ à droite, $1$ en haut. Fois $-3$ : $3$ à gauche, $3$ en bas, $A'(5\\,;\\,5)$.\nDe $O$ à $C$ : $2$ à droite, $2$ en haut. Fois $-3$ : $6$ à gauche, $6$ en bas, $C'(2\\,;\\,2)$.\nb) De même, $B'(2\\,;\\,5)$ et $D'(5\\,;\\,2)$ : je place ces deux points, et je relie les quatre sommets dans l'ordre.\nc) Les longueurs sont multipliées par $3$ : le signe ne compte pas pour une longueur. Le côté mesure $1 \\times 3 = 3$ carreaux.\nd) L'aire est multipliée par $(-3)^2 = 9$ : $1 \\times 9 = 9$ carreaux, et je les compte sur le dessin.\ne) Une homothétie conserve les angles : $A'B'C'D'$ a quatre angles droits, c'est encore un carré.\n⛔ Le piège : placer $A'$ du même côté que $A$. Un rapport NÉGATIF envoie l'image de l'autre côté du centre, et le carré est retourné.\n⛔ Et pour l'aire : ni $\\times 3$, ni $\\times (-3)$. L'aire est multipliée par $k^2$, toujours positif.\nRéponse : c) un côté de $3$ carreaux ; d) une aire de $9$ carreaux ; e) les angles droits sont conservés, c'est encore un carré.",
           schema: trace(
             [-1, 11],
             [
@@ -384,13 +386,13 @@ export const exercicesTransformations3e: FicheExercicesData = {
         },
         {
           enonce:
-            "Une photo de $10$ cm sur $15$ cm est agrandie en un tirage de $20$ cm sur $30$ cm. Sur le quadrillage, un carreau représente $5$ cm, et le coin $O$ reste en place.\na) Montrer que l'agrandissement est une homothétie de centre $O$, et donner son rapport.\nb) Calculer l'aire de chaque photo. Par combien l'aire est-elle multipliée ?\nc) Le papier photo se paie au cm². Le grand tirage demande-t-il deux fois plus de papier ?",
+            "Une photo de $10$ cm sur $15$ cm est agrandie en un tirage de $20$ cm sur $30$ cm. Sur le quadrillage, un carreau représente $5$ cm, et le coin $O$ reste en place.\na) Montrer que l'agrandissement est une homothétie de centre $O$.\nb) Donner le rapport de cette homothétie.\nc) Calculer l'aire de chaque photo.\nd) Par combien l'aire est-elle multipliée ?\ne) Le papier photo se paie au cm². Le grand tirage demande-t-il deux fois plus de papier ?",
           reponses: [
-            { question: "a)", attendu: "2" },
-            { question: "b) petit", attendu: "150" },
-            { question: "b) grand", attendu: "600" },
-            { question: "b) ×", attendu: "4" },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "b)", attendu: "2" },
+            { question: "c) petit", attendu: "150" },
+            { question: "c) grand", attendu: "600" },
+            { question: "d)", attendu: "4" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           figure: trace(
             [-1, 11],
@@ -398,7 +400,7 @@ export const exercicesTransformations3e: FicheExercicesData = {
             [{ x: 2, y: 2, label: "O" }, { x: 4, y: 2, label: "A" }, { x: 4, y: 5, label: "B" }, { x: 2, y: 5, label: "C" }],
           ),
           correction:
-            "a) $20 \\div 10 = 2$ et $30 \\div 15 = 2$ : les deux dimensions sont multipliées par le même nombre.\nSur le dessin, de $O$ à $B$ : $2$ à droite, $3$ en haut ; de $O$ à $B'$ : $4$ à droite, $6$ en haut. $O$, $B$, $B'$ sont alignés et $OB' = 2 \\times OB$ ; de même pour $A$ et $C$. C'est l'homothétie de centre $O$ et de rapport $k = 2$.\nb) Petite photo : $10 \\times 15 = 150$ cm². Grand tirage : $20 \\times 30 = 600$ cm².\n$600 \\div 150 = 4$ : l'aire est multipliée par $4 = 2^2$. Sur le dessin, la petite photo tient QUATRE fois dans la grande.\nc) Non : il faut quatre fois plus de papier, pas deux.\n⛔ Le piège : croire que l'aire double quand les longueurs doublent. Les longueurs sont multipliées par $k$, les aires par $k^2$.\nRéponse : homothétie de rapport $2$ ; $150$ cm² et $600$ cm², l'aire est multipliée par $4$.",
+            "a) $20 \\div 10 = 2$ et $30 \\div 15 = 2$ : les deux dimensions sont multipliées par le même nombre.\nSur le dessin, de $O$ à $B$ : $2$ à droite, $3$ en haut ; de $O$ à $B'$ : $4$ à droite, $6$ en haut. $O$, $B$, $B'$ sont alignés et $OB' = 2 \\times OB$ ; de même pour $A$ et $C$. C'est une homothétie de centre $O$.\nb) Son rapport est $k = 2$.\nc) Petite photo : $10 \\times 15 = 150$ cm². Grand tirage : $20 \\times 30 = 600$ cm².\nd) $600 \\div 150 = 4$ : l'aire est multipliée par $4 = 2^2$. Sur le dessin, la petite photo tient QUATRE fois dans la grande.\ne) Non : il faut quatre fois plus de papier, pas deux.\n⛔ Le piège : croire que l'aire double quand les longueurs doublent. Les longueurs sont multipliées par $k$, les aires par $k^2$.\nRéponse : homothétie de rapport $2$ ; $150$ cm² et $600$ cm², l'aire est multipliée par $4$.",
           schema: trace(
             [-1, 11],
             [
@@ -544,17 +546,17 @@ export const exercicesTransformations3e: FicheExercicesData = {
         {
           titre: "Le vidéoprojecteur",
           enonce:
-            "Dans un vidéoprojecteur, une lampe éclaire une petite plaque de $2$ cm de large et $1{,}5$ cm de haut, placée à $4$ cm de la lampe. L'image se forme sur un mur à $3$ m de la lampe. On admet que l'image est l'agrandissement de la plaque par une homothétie de centre la lampe.\na) Calculer le rapport de cette homothétie.\nb) Quelles sont la largeur et la hauteur de l'image ?\nc) Par combien l'aire est-elle multipliée ? Calculer l'aire de l'image en m².\nd) À quelle distance du mur faut-il placer la lampe pour obtenir une image de $2$ m de large ?",
+            "Dans un vidéoprojecteur, une lampe éclaire une petite plaque de $2$ cm de large et $1{,}5$ cm de haut, placée à $4$ cm de la lampe. L'image se forme sur un mur à $3$ m de la lampe. On admet que l'image est l'agrandissement de la plaque par une homothétie de centre la lampe.\na) Calculer le rapport de cette homothétie.\nb) Quelles sont la largeur et la hauteur de l'image ?\nc) Par combien l'aire est-elle multipliée ?\nd) Calculer l'aire de l'image en m².\ne) À quelle distance du mur faut-il placer la lampe pour obtenir une image de $2$ m de large ?",
           reponses: [
             { question: "a)", attendu: "75" },
             { question: "b) larg.", attendu: ["1,5 m", "150cm"] },
             { question: "b) haut.", attendu: ["112,5cm", "1,125 m"] },
-            { question: "c) ×", attendu: "5625" },
-            { question: "c) m²", attendu: "1,6875", unite: "m²" },
-            { question: "d)", attendu: ["4 m", "400cm"] },
+            { question: "c)", attendu: "5625" },
+            { question: "d)", attendu: "1,6875", unite: "m²" },
+            { question: "e)", attendu: ["4 m", "400cm"] },
           ],
           correction:
-            "a) Même unité : $3$ m $= 300$ cm. Le rapport des distances à la lampe : $300 \\div 4 = 75$. L'image est du même côté que la plaque : $k = 75$.\nb) Largeur : $2 \\times 75 = 150$ cm, soit $1{,}5$ m. Hauteur : $1{,}5 \\times 75 = 112{,}5$ cm.\nc) L'aire est multipliée par $75^2 = 5\\,625$. La plaque mesure $2 \\times 1{,}5 = 3$ cm², l'image $3 \\times 5\\,625 = 16\\,875$ cm², soit $1{,}6875$ m².\n⭐ Contrôle : $1{,}5 \\times 1{,}125 = 1{,}6875$ m².\nd) Il faut $200 \\div 2 = 100$ comme rapport. La distance lampe-mur est alors $4 \\times 100 = 400$ cm, soit $4$ m.\n⛔ Le piège au c) : multiplier l'aire par $75$. On trouverait $225$ cm², la taille d'une carte postale et demie, pas celle d'un écran.\nRéponse : $k = 75$ ; $1{,}5$ m sur $1{,}125$ m ; aire $\\times 5\\,625$, soit $1{,}6875$ m² ; la lampe à $4$ m du mur.",
+            "a) Même unité : $3$ m $= 300$ cm. Le rapport des distances à la lampe : $300 \\div 4 = 75$. L'image est du même côté que la plaque : $k = 75$.\nb) Largeur : $2 \\times 75 = 150$ cm, soit $1{,}5$ m. Hauteur : $1{,}5 \\times 75 = 112{,}5$ cm.\nc) L'aire est multipliée par $75^2 = 5\\,625$.\nd) La plaque mesure $2 \\times 1{,}5 = 3$ cm², l'image $3 \\times 5\\,625 = 16\\,875$ cm², soit $1{,}6875$ m².\n⭐ Contrôle : $1{,}5 \\times 1{,}125 = 1{,}6875$ m².\ne) Il faut $200 \\div 2 = 100$ comme rapport. La distance lampe-mur est alors $4 \\times 100 = 400$ cm, soit $4$ m.\n⛔ Le piège au c) : multiplier l'aire par $75$. On trouverait $225$ cm², la taille d'une carte postale et demie, pas celle d'un écran.\nRéponse : a) $k = 75$ ; b) $1{,}5$ m sur $1{,}125$ m ; c) aire $\\times 5\\,625$ ; d) $1{,}6875$ m² ; e) la lampe à $4$ m du mur.",
           micros: ["sym_homothetie_rapport", "sym_transformation_effet"],
         },
         {

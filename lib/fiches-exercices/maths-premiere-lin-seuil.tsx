@@ -292,14 +292,14 @@ export const exercicesLinSeuilPremiere: FicheExercicesData = {
         {
           titre: "Une ferme solaire",
           enonce:
-            "Une région compte $120$ MW de panneaux solaires installés en 2025 et en ajoute $35$ MW par an (chiffres d'un modèle). Son objectif : $400$ MW.\na) Modéliser la puissance installée par une suite $u_n$, $n$ années après 2025.\nb) Calculer $u_6$, $u_7$, $u_8$ et $u_9$, et lire dans ce tableau l'année où l'objectif est atteint.\nc) Retrouver le résultat par le calcul.\nd) Sur le dessin, où lit-on la réponse ?",
+            "Une région compte $120$ MW de panneaux solaires installés en 2025 et en ajoute $35$ MW par an (chiffres d'un modèle). Son objectif : $400$ MW.\na) Modéliser la puissance installée par une suite $u_n$, $n$ années après 2025.\nb) Calculer $u_6$, $u_7$, $u_8$ et $u_9$.\nc) Lire dans ces valeurs l'année où l'objectif est atteint.\nd) Retrouver le résultat par le calcul.\ne) Sur le dessin, où lit-on la réponse ?",
           reponses: [
             { question: "a)", attendu: "120 + 35n" },
             { question: "b) u₆ ; u₇ ; u₈ ; u₉", attendu: "330 ; 365 ; 400 ; 435", ordre: true },
-            { question: "b) année", attendu: "2033" },
+            { question: "c)", attendu: "2033" },
           ],
           correction:
-            "a) $u_n = 120 + 35n$.\nb) $u_6 = 330$, $u_7 = 365$, $u_8 = 400$, $u_9 = 435$. L'objectif est atteint pour $n = 8$, en 2033.\nc) $120 + 35n \\geq 400$ donne $35n \\geq 280$, donc $n \\geq 8$. ✔️\nd) Sur le dessin (en centaines de MW), le point du rang $8$ est pile sur l'horizontale du seuil.\n« La région atteindrait son objectif de $400$ MW en 2033. »\n⭐ Le tableau, le calcul et le dessin donnent la même réponse : c'est la meilleure des vérifications.",
+            "a) $u_n = 120 + 35n$.\nb) $u_6 = 330$, $u_7 = 365$, $u_8 = 400$, $u_9 = 435$.\nc) L'objectif est atteint pour $n = 8$, en 2033.\nd) $120 + 35n \\geq 400$ donne $35n \\geq 280$, donc $n \\geq 8$. ✔️\ne) Sur le dessin (en centaines de MW), le point du rang $8$ est pile sur l'horizontale du seuil.\n« La région atteindrait son objectif de $400$ MW en 2033. »\n⭐ Le tableau, le calcul et le dessin donnent la même réponse : c'est la meilleure des vérifications.",
           schema: repere([-1, 11, -1, 5], [], [
             { x: 0, y: 1.2, label: "" },
             { x: 1, y: 1.55, label: "" },
@@ -346,15 +346,15 @@ export const exercicesLinSeuilPremiere: FicheExercicesData = {
         {
           titre: "Des cigognes de retour",
           enonce:
-            "Dans une réserve naturelle, on comptait $40$ couples de cigognes en 2015. Le tableau, extrait d'un tableur, donne le nombre de couples tous les deux ans (chiffres d'un modèle).\na) Montrer que l'on gagne toujours le même nombre de couples chaque année. Lequel ?\nb) Modéliser par une suite $u_n$, $n$ années après 2015.\nc) En quelle année la réserve comptera-t-elle au moins $100$ couples ?",
+            "Dans une réserve naturelle, on comptait $40$ couples de cigognes en 2015. Le tableau, extrait d'un tableur, donne le nombre de couples tous les deux ans (chiffres d'un modèle).\na) Montrer que l'on gagne toujours le même nombre de couples chaque année.\nb) Combien de couples gagne-t-on chaque année ?\nc) Modéliser par une suite $u_n$, $n$ années après 2015.\nd) En quelle année la réserve comptera-t-elle au moins $100$ couples ?",
           figure: tableau(["année", "2015", "2017", "2019", "2021", "2023"], ["couples", 40, 52, 64, 76, 88]),
           reponses: [
-            { question: "a)", attendu: "6" },
-            { question: "b)", attendu: "40 + 6n" },
-            { question: "c)", attendu: "2025" },
+            { question: "b)", attendu: "6" },
+            { question: "c)", attendu: "40 + 6n" },
+            { question: "d)", attendu: "2025" },
           ],
           correction:
-            "a) Tous les deux ans, on gagne $52 - 40 = 12$ couples, et de même ensuite : $64 - 52 = 76 - 64 = 88 - 76 = 12$. Soit $\\dfrac{12}{2} = 6$ couples par an.\nb) $u_n = 40 + 6n$.\nc) $40 + 6n \\geq 100$ donne $6n \\geq 60$, donc $n \\geq 10$ : en 2025.\n✔️ $u_{10} = 40 + 6 \\times 10 = 100$.\nSur le dessin (en dizaines de couples), la droite qui porte les termes atteint l'horizontale $10$ au rang $10$.\n⚠️ Le tableau avance de deux ans en deux ans : l'écart de $12$ couples vaut pour DEUX années.",
+            "a) Tous les deux ans, on gagne $52 - 40 = 12$ couples, et de même ensuite : $64 - 52 = 76 - 64 = 88 - 76 = 12$ : chaque année, on gagne la moitié de $12$ couples.\nb) $\\dfrac{12}{2} = 6$ couples par an.\nc) $u_n = 40 + 6n$.\nd) $40 + 6n \\geq 100$ donne $6n \\geq 60$, donc $n \\geq 10$ : en 2025.\n✔️ $u_{10} = 40 + 6 \\times 10 = 100$.\nSur le dessin (en dizaines de couples), la droite qui porte les termes atteint l'horizontale $10$ au rang $10$.\n⚠️ Le tableau avance de deux ans en deux ans : l'écart de $12$ couples vaut pour DEUX années.",
           schema: ecranSeulement(repere([-1, 13, -1, 12], [{ q: [0, 0.6, 4] }], [{ x: 10, y: 10, label: "" }], 10, true)),
           micros: ["lin_seuil_calcul", "lin_seuil_tableau", "lin_seuil_graphique"],
         },

@@ -354,16 +354,16 @@ export const exercicesParallelogramme5e: FicheExercicesData = {
           micros: ["para_diagonales"],
         },
         {
-          enonce: "$ABCD$ est un parallélogramme de centre $O$. On utilise la symétrie de centre $O$.\na) Quelle est l'image du point $A$ ? Du point $B$ ?\nb) Quelle est l'image du côté $[AB]$ ?\nc) Quelle est l'image de l'angle $\\widehat{ABC}$ ?",
+          enonce: "$ABCD$ est un parallélogramme de centre $O$. On utilise la symétrie de centre $O$.\na) Quelle est l'image du point $A$ ?\nb) Quelle est l'image du point $B$ ?\nc) Quelle est l'image du côté $[AB]$ ?\nd) Quelle est l'image de l'angle $\\widehat{ABC}$ ?",
           reponses: [
-            { question: "a) A", attendu: ["C"] },
-            { question: "a) B", attendu: ["D"] },
-            { question: "b)", attendu: ["[CD]", "CD", "[DC]", "DC"] },
-            { question: "c)", attendu: ["CDA", "ADC"] },
+            { question: "a)", attendu: ["C"] },
+            { question: "b)", attendu: ["D"] },
+            { question: "c)", attendu: ["[CD]", "CD", "[DC]", "DC"] },
+            { question: "d)", attendu: ["CDA", "ADC"] },
           ],
           figure: quad({ A: [0, 0], B: [5.5, 0], C: [7, 3.2], D: [1.5, 3.2] }, { centre: "O", diagonales: true }),
           correction:
-            "$O$ est le milieu des deux diagonales : c'est le centre de symétrie du parallélogramme.\na) $O$ est le milieu de $[AC]$ : l'image de $A$ est $C$. $O$ est le milieu de $[BD]$ : l'image de $B$ est $D$.\nb) Les bouts $A$ et $B$ vont en $C$ et $D$ : l'image de $[AB]$ est le côté opposé $[CD]$.\nc) $A$, $B$, $C$ vont en $C$, $D$, $A$ : l'image de $\\widehat{ABC}$ est $\\widehat{CDA}$. C'est pour cela que les angles opposés sont égaux.\n⛔ Le piège au b) : répondre $[BC]$, le côté voisin. Le demi-tour envoie chaque côté sur le côté d'EN FACE.\nRéponse : a) $C$ et $D$ ; b) $[CD]$ ; c) $\\widehat{CDA}$.",
+            "$O$ est le milieu des deux diagonales : c'est le centre de symétrie du parallélogramme.\na) $O$ est le milieu de $[AC]$ : l'image de $A$ est $C$.\nb) $O$ est le milieu de $[BD]$ : l'image de $B$ est $D$.\nc) Les bouts $A$ et $B$ vont en $C$ et $D$ : l'image de $[AB]$ est le côté opposé $[CD]$.\nd) $A$, $B$, $C$ vont en $C$, $D$, $A$ : l'image de $\\widehat{ABC}$ est $\\widehat{CDA}$. C'est pour cela que les angles opposés sont égaux.\n⛔ Le piège au c) : répondre $[BC]$, le côté voisin. Le demi-tour envoie chaque côté sur le côté d'EN FACE.\nRéponse : a) $C$ ; b) $D$ ; c) $[CD]$ ; d) $\\widehat{CDA}$.",
           micros: ["para_diagonales"],
         },
         {
@@ -477,14 +477,14 @@ export const exercicesParallelogramme5e: FicheExercicesData = {
           micros: ["para_particuliers", "para_diagonales"],
         },
         {
-          enonce: "Lina affirme : « Mon quadrilatère $ABCD$ a des diagonales de même longueur, donc c'est un rectangle. » Voici son quadrilatère.\na) Est-ce un parallélogramme ?\nb) Lina a-t-elle raison ? Que manque-t-il à son raisonnement ?",
+          enonce: "Lina affirme : « Mon quadrilatère $ABCD$ a des diagonales de même longueur, donc c'est un rectangle. » Voici son quadrilatère.\na) Est-ce un parallélogramme ?\nb) Lina a-t-elle raison ?\nc) Que manque-t-il au raisonnement de Lina ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
             { question: "b)", attendu: ["non", "faux"] },
           ],
           figure: quad({ A: [0, 0], B: [6, 0], C: [4.5, 3], D: [1.5, 3] }, { diagonales: true, paralleles: [["AB", "CD"]] }),
           correction:
-            "a) Seuls $[AB]$ et $[CD]$ sont parallèles, et ils n'ont pas la même longueur. Ses diagonales ne se coupent pas en leur milieu : ce n'est pas un parallélogramme, c'est un trapèze.\nb) Lina a tort. La propriété dit : un PARALLÉLOGRAMME dont les diagonales ont la même longueur est un rectangle. Son quadrilatère n'est pas un parallélogramme : la propriété ne s'applique pas.\nIl lui manque de vérifier d'abord que les diagonales se coupent en leur milieu.\n⛔ Le piège : oublier la première moitié de la propriété. Des diagonales égales ne suffisent pas : ce trapèze en est la preuve.\nRéponse : a) non ; b) non, il faut d'abord que ce soit un parallélogramme.",
+            "a) Seuls $[AB]$ et $[CD]$ sont parallèles, et ils n'ont pas la même longueur. Ses diagonales ne se coupent pas en leur milieu : ce n'est pas un parallélogramme, c'est un trapèze.\nb) Lina a tort. La propriété dit : un PARALLÉLOGRAMME dont les diagonales ont la même longueur est un rectangle. Son quadrilatère n'est pas un parallélogramme : la propriété ne s'applique pas.\nc) Il lui manque de vérifier d'abord que les diagonales se coupent en leur milieu.\n⛔ Le piège : oublier la première moitié de la propriété. Des diagonales égales ne suffisent pas : ce trapèze en est la preuve.\nRéponse : a) non ; b) non ; c) il faut d'abord que ce soit un parallélogramme.",
           micros: ["para_particuliers", "para_reconnaitre", "para_defi"],
         },
         {
@@ -522,16 +522,16 @@ export const exercicesParallelogramme5e: FicheExercicesData = {
         {
           titre: "Le portail extensible",
           enonce:
-            "Un portail extensible est fait de barres articulées. Chaque case est un quadrilatère dont les quatre côtés mesurent $15$ cm. Les mesures sont des modèles.\na) Quelle est la nature d'une case ?\nb) Portail à moitié ouvert, un angle d'une case mesure $64°$. Calcule les trois autres.\nc) Quel angle font les deux diagonales d'une case ?\nd) Peut-on ouvrir le portail pour que chaque case devienne un carré ? Que vaut alors chaque angle ?",
+            "Un portail extensible est fait de barres articulées. Chaque case est un quadrilatère dont les quatre côtés mesurent $15$ cm. Les mesures sont des modèles.\na) Quelle est la nature d'une case ?\nb) Portail à moitié ouvert, un angle d'une case mesure $64°$. Calcule les trois autres.\nc) Quel angle font les deux diagonales d'une case ?\nd) Peut-on ouvrir le portail pour que chaque case devienne un carré ?\ne) Dans ce cas, combien mesure chaque angle d'une case ?",
           reponses: [
             { question: "a)", attendu: ["losange", "un losange"] },
             { question: "b)", attendu: "64 ; 116 ; 116" },
             { question: "c)", attendu: "90" },
             { question: "d)", attendu: ["oui", "vrai"] },
-            { question: "d) angle", attendu: "90" },
+            { question: "e)", attendu: "90" },
           ],
           correction:
-            "a) Quatre côtés égaux : chaque case est un losange.\nb) Un losange est un parallélogramme. L'angle opposé mesure aussi $64°$ ; les deux angles consécutifs mesurent $180° - 64° = 116°$.\nc) Les diagonales d'un losange sont perpendiculaires : elles font $90°$, quelle que soit l'ouverture.\nd) Oui : quand le portail s'ouvre, les angles changent mais les côtés restent de $15$ cm. Au moment où un angle vaut $90°$, les quatre sont droits : la case est un losange avec un angle droit, c'est un carré.\n⛔ Le piège au b) : croire que les angles restent fixes, comme les longueurs. Les barres gardent leur longueur, mais tournent autour des articulations.\nRéponse : a) un losange ; b) $64°$, $116°$ et $116°$ ; c) $90°$ ; d) oui, avec quatre angles de $90°$.",
+            "a) Quatre côtés égaux : chaque case est un losange.\nb) Un losange est un parallélogramme. L'angle opposé mesure aussi $64°$ ; les deux angles consécutifs mesurent $180° - 64° = 116°$.\nc) Les diagonales d'un losange sont perpendiculaires : elles font $90°$, quelle que soit l'ouverture.\nd) Oui : quand le portail s'ouvre, les angles changent mais les côtés restent de $15$ cm. Quand un angle vaut $90°$, la case est un losange avec un angle droit : c'est un carré.\ne) Les quatre angles sont alors droits : chacun mesure $90°$.\n⛔ Le piège au b) : croire que les angles restent fixes, comme les longueurs. Les barres gardent leur longueur, mais tournent autour des articulations.\nRéponse : a) un losange ; b) $64°$, $116°$ et $116°$ ; c) $90°$ ; d) oui ; e) $90°$.",
           schema: ecranSeulement(quad({ A: [0, 0], B: [3, 0], C: [4.3151, 2.6964], D: [1.3151, 2.6964] }, { angles: { A: "64°", B: "116°", C: "64°", D: "116°" }, trouve: ["B", "C", "D"], egaux: [["AB", "BC", "CD", "DA"]] })),
           micros: ["para_particuliers", "para_cotes_angles", "para_defi"],
         },
@@ -566,20 +566,20 @@ export const exercicesParallelogramme5e: FicheExercicesData = {
         {
           titre: "Le cadre qu'on pousse",
           enonce:
-            "Un cadre rectangulaire en bois mesure $40$ cm sur $30$ cm. Ses coins sont mal collés : on le pousse, et il se penche. Les mesures sont des modèles.\na) Le cadre penché est-il toujours un parallélogramme ? Un rectangle ?\nb) Son périmètre a-t-il changé ?\nc) Un angle du cadre penché mesure $72°$. Calcule les trois autres.\nd) Avant la poussée, les diagonales avaient la même longueur. Est-ce encore le cas ?",
+            "Un cadre rectangulaire en bois mesure $40$ cm sur $30$ cm. Ses coins sont mal collés : on le pousse, et il se penche. Les mesures sont des modèles.\na) Le cadre penché est-il toujours un parallélogramme ?\nb) Le cadre penché est-il toujours un rectangle ?\nc) Son périmètre a-t-il changé ?\nd) Un angle du cadre penché mesure $72°$. Calcule les trois autres.\ne) Avant la poussée, les diagonales avaient la même longueur. Est-ce encore le cas ?",
           reponses: [
-            { question: "a) para.", attendu: ["oui", "vrai"] },
-            { question: "a) rect.", attendu: ["non", "faux"] },
+            { question: "a)", attendu: ["oui", "vrai"] },
             { question: "b)", attendu: ["non", "faux"] },
-            { question: "c)", attendu: "72 ; 108 ; 108" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: "72 ; 108 ; 108" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           figure: deux(
             quad({ A: [0, 0], B: [40, 0], C: [40, 30], D: [0, 30] }, { cotes: { AB: "40 cm", DA: "30 cm" }, droits: ["A", "B", "C", "D"] }),
             quad({ A: [0, 0], B: [40, 0], C: [49.2705, 28.5317], D: [9.2705, 28.5317] }, { cotes: { AB: "40 cm", DA: "30 cm" }, angles: { A: "72°" } }),
           ),
           correction:
-            "a) Les baguettes gardent leur longueur : les côtés opposés restent égaux, $40$ cm et $30$ cm. Un quadrilatère dont les côtés opposés sont égaux deux à deux (sans être croisé) est un parallélogramme. Mais ses angles ne sont plus droits : ce n'est plus un rectangle.\nb) Non : $40 + 30 + 40 + 30 = 140$ cm, avant comme après.\nc) L'angle opposé mesure $72°$ ; les deux autres mesurent $180° - 72° = 108°$.\nd) Non. Si ses diagonales avaient encore la même longueur, ce parallélogramme serait un rectangle. Or il ne l'est plus : ses diagonales sont devenues différentes, l'une plus longue, l'autre plus courte.\n⛔ Le piège au b) : croire qu'une figure qui se penche « rétrécit ». Les côtés n'ont pas bougé, donc le tour non plus.\nRéponse : a) un parallélogramme, mais plus un rectangle ; b) non, $140$ cm ; c) $72°$, $108°$ et $108°$ ; d) non.",
+            "a) Les baguettes gardent leur longueur : les côtés opposés restent égaux, $40$ cm et $30$ cm. Un quadrilatère dont les côtés opposés sont égaux deux à deux (sans être croisé) est un parallélogramme.\nb) Mais ses angles ne sont plus droits : ce n'est plus un rectangle.\nc) Non : $40 + 30 + 40 + 30 = 140$ cm, avant comme après.\nd) L'angle opposé mesure $72°$ ; les deux autres mesurent $180° - 72° = 108°$.\ne) Non. Si ses diagonales avaient encore la même longueur, ce parallélogramme serait un rectangle. Or il ne l'est plus : ses diagonales sont devenues différentes, l'une plus longue, l'autre plus courte.\n⛔ Le piège au c) : croire qu'une figure qui se penche « rétrécit ». Les côtés n'ont pas bougé, donc le tour non plus.\nRéponse : a) oui ; b) non ; c) non, $140$ cm ; d) $72°$, $108°$ et $108°$ ; e) non.",
           micros: ["para_cotes_angles", "para_particuliers", "para_diagonales", "para_defi"],
         },
       ],

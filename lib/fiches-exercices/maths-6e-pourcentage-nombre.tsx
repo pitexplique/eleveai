@@ -378,16 +378,16 @@ export const exercicesPourcentageNombre6e: FicheExercicesData = {
           micros: ["pourcentage_decimal"],
         },
         {
-          enonce: "Un parc compte $100$ arbres. $45\\,\\%$ sont des chênes. $30\\,\\%$ sont des hêtres. $15\\,\\%$ sont des pins. Les autres sont des bouleaux.\na) Combien y a-t-il de chênes ? De hêtres ? De pins ?\nb) Quel pourcentage d'arbres sont des bouleaux ? Combien d'arbres est-ce ?",
+          enonce: "Un parc compte $100$ arbres. $45\\,\\%$ sont des chênes. $30\\,\\%$ sont des hêtres. $15\\,\\%$ sont des pins. Les autres sont des bouleaux.\na) Combien y a-t-il de chênes ?\nb) Combien y a-t-il de hêtres ?\nc) Combien y a-t-il de pins ?\nd) Quel pourcentage d'arbres sont des bouleaux ?\ne) Combien y a-t-il de bouleaux ?",
           reponses: [
-            { question: "a) chêne", attendu: "45" },
-            { question: "a) hêtre", attendu: "30" },
-            { question: "a) pins", attendu: "15" },
-            { question: "b) %", attendu: "10" },
-            { question: "b) nb", attendu: "10" },
+            { question: "a)", attendu: "45" },
+            { question: "b)", attendu: "30" },
+            { question: "c)", attendu: "15" },
+            { question: "d)", attendu: "10" },
+            { question: "e)", attendu: "10" },
           ],
           correction:
-            "Il y a $100$ arbres : un pourcentage donne directement un nombre d'arbres.\na) $45\\,\\%$ de $100$ arbres : $45$ chênes. Puis $30$ hêtres et $15$ pins.\nb) Le tout fait $100\\,\\%$. $100 - 45 - 30 - 15 = 10$ : $10\\,\\%$ de bouleaux, soit $10$ arbres.\n⛔ Le piège : croire que ça marche pour n'importe quel groupe. « $45\\,\\%$ = $45$ arbres » est vrai seulement quand il y a $100$ arbres.\nRéponse : a) $45$ chênes, $30$ hêtres et $15$ pins ; b) $10\\,\\%$, soit $10$ bouleaux.",
+            "Il y a $100$ arbres : un pourcentage donne directement un nombre d'arbres.\na) $45\\,\\%$ de $100$ arbres : $45$ chênes.\nb) $30\\,\\%$ de $100$ arbres : $30$ hêtres.\nc) $15\\,\\%$ de $100$ arbres : $15$ pins.\nd) Le tout fait $100\\,\\%$. $100 - 45 - 30 - 15 = 10$ : $10\\,\\%$ de bouleaux.\ne) $10\\,\\%$ de $100$ arbres : $10$ bouleaux.\n⛔ Le piège : croire que ça marche pour n'importe quel groupe. « $45\\,\\%$ = $45$ arbres » est vrai seulement quand il y a $100$ arbres.\nRéponse : a) $45$ chênes ; b) $30$ hêtres ; c) $15$ pins ; d) $10\\,\\%$ ; e) $10$ bouleaux.",
           schema: ecranSeulement(
             grille(10, 10, [
               { n: 45, nom: "chêne" },
@@ -461,14 +461,15 @@ export const exercicesPourcentageNombre6e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Au jardin, on sème $50$ graines de tournesol. $42$ graines germent.\na) Écris la part des graines qui germent en fraction.\nb) Écris-la sur $100$. Quel est le pourcentage de graines qui germent ?\nc) Quel pourcentage ne germe pas ?",
+          enonce: "Au jardin, on sème $50$ graines de tournesol. $42$ graines germent.\na) Écris la part des graines qui germent en fraction.\nb) Écris cette fraction avec $100$ en bas.\nc) Quel est le pourcentage de graines qui germent ?\nd) Quel pourcentage ne germe pas ?",
           reponses: [
             { question: "a)", attendu: "42/50" },
-            { question: "b)", attendu: "84" },
-            { question: "c)", attendu: "16" },
+            { question: "b)", attendu: "84/100" },
+            { question: "c)", attendu: "84" },
+            { question: "d)", attendu: "16" },
           ],
           correction:
-            "a) $42$ graines sur $50$ : $\\dfrac{42}{50}$.\nb) $50 \\times 2 = 100$ : je multiplie le haut et le bas par $2$. $\\dfrac{42}{50} = \\dfrac{84}{100}$, soit $84\\,\\%$.\nc) $100 - 84 = 16$ : $16\\,\\%$ ne germent pas. C'est $8$ graines sur $50$.\n⛔ Le piège : dire « $42\\,\\%$ ». $42$ est un nombre de graines sur $50$, pas sur $100$.\nRéponse : a) $\\dfrac{42}{50}$ ; b) $84\\,\\%$ ; c) $16\\,\\%$.",
+            "a) $42$ graines sur $50$ : $\\dfrac{42}{50}$.\nb) $50 \\times 2 = 100$ : je multiplie le haut et le bas par $2$. $\\dfrac{42}{50} = \\dfrac{84}{100}$.\nc) $84$ sur $100$, c'est $84\\,\\%$.\nd) $100 - 84 = 16$ : $16\\,\\%$ ne germent pas. C'est $8$ graines sur $50$.\n⛔ Le piège : dire « $42\\,\\%$ ». $42$ est un nombre de graines sur $50$, pas sur $100$.\nRéponse : a) $\\dfrac{42}{50}$ ; b) $\\dfrac{84}{100}$ ; c) $84\\,\\%$ ; d) $16\\,\\%$.",
           schema: pourcents("50", "graines", [
             [16, "8"],
             [84, "42"],
@@ -532,15 +533,15 @@ export const exercicesPourcentageNombre6e: FicheExercicesData = {
           micros: ["pourcentage_fraction", "pourcentage_decimal"],
         },
         {
-          enonce: "Une bibliothèque a $300$ livres. $40\\,\\%$ sont des romans. $35\\,\\%$ sont des BD. Les autres sont des documentaires.\na) Quel pourcentage des livres sont des documentaires ?\nb) Combien y a-t-il de romans ? De BD ? De documentaires ?",
+          enonce: "Une bibliothèque a $300$ livres. $40\\,\\%$ sont des romans. $35\\,\\%$ sont des BD. Les autres sont des documentaires.\na) Quel pourcentage des livres sont des documentaires ?\nb) Combien y a-t-il de romans ?\nc) Combien y a-t-il de BD ?\nd) Combien y a-t-il de documentaires ?",
           reponses: [
             { question: "a)", attendu: "25" },
-            { question: "b) rom.", attendu: "120" },
-            { question: "b) BD", attendu: "105" },
-            { question: "b) doc.", attendu: "75" },
+            { question: "b)", attendu: "120" },
+            { question: "c)", attendu: "105" },
+            { question: "d)", attendu: "75" },
           ],
           correction:
-            "a) Le tout fait $100\\,\\%$. $100 - 40 - 35 = 25$ : $25\\,\\%$ de documentaires.\nb) $1\\,\\%$ de $300$ livres : $300 \\div 100 = 3$ livres.\nRomans : $40 \\times 3 = 120$. BD : $35 \\times 3 = 105$. Documentaires : $25 \\times 3 = 75$.\n⭐ Contrôle : $120 + 105 + 75 = 300$ livres.\n⛔ Le piège : répondre « $40$ romans ». Il y a $300$ livres, pas $100$ : $40\\,\\%$ font plus que $40$.\nRéponse : a) $25\\,\\%$ ; b) $120$ romans, $105$ BD et $75$ documentaires.",
+            "a) Le tout fait $100\\,\\%$. $100 - 40 - 35 = 25$ : $25\\,\\%$ de documentaires.\n$1\\,\\%$ de $300$ livres : $300 \\div 100 = 3$ livres.\nb) Romans : $40 \\times 3 = 120$.\nc) BD : $35 \\times 3 = 105$.\nd) Documentaires : $25 \\times 3 = 75$.\n⭐ Contrôle : $120 + 105 + 75 = 300$ livres.\n⛔ Le piège : répondre « $40$ romans ». Il y a $300$ livres, pas $100$ : $40\\,\\%$ font plus que $40$.\nRéponse : a) $25\\,\\%$ ; b) $120$ romans ; c) $105$ BD ; d) $75$ documentaires.",
           schema: camembert([
             { nom: "romans", valeur: 40 },
             { nom: "BD", valeur: 35 },
@@ -576,15 +577,15 @@ export const exercicesPourcentageNombre6e: FicheExercicesData = {
           micros: ["pourcentage_comprendre", "pourcentage_fraction", "pourcentage_decimal"],
         },
         {
-          enonce: "Un réservoir d'eau de pluie contient $60$ L quand il est plein. Il est rempli à $35\\,\\%$.\na) Calcule $10\\,\\%$ de $60$ L, puis $5\\,\\%$ de $60$ L.\nb) Combien de litres contient le réservoir ?\nc) Combien de litres faut-il pour le remplir ?",
+          enonce: "Un réservoir d'eau de pluie contient $60$ L quand il est plein. Il est rempli à $35\\,\\%$.\na) Calcule $10\\,\\%$ de $60$ L.\nb) Calcule $5\\,\\%$ de $60$ L.\nc) Combien de litres contient le réservoir ?\nd) Combien de litres faut-il pour le remplir ?",
           reponses: [
-            { question: "a) 10 %", attendu: "6" },
-            { question: "a) 5 %", attendu: "3" },
-            { question: "b)", attendu: "21", unite: "L" },
-            { question: "c)", attendu: "39", unite: "L" },
+            { question: "a)", attendu: "6" },
+            { question: "b)", attendu: "3" },
+            { question: "c)", attendu: "21", unite: "L" },
+            { question: "d)", attendu: "39", unite: "L" },
           ],
           correction:
-            "a) $10\\,\\%$ de $60$ : $60 \\div 10 = 6$ L. Et $5\\,\\%$, c'est la moitié : $3$ L.\nb) $35\\,\\%$, c'est $10\\,\\% + 10\\,\\% + 10\\,\\% + 5\\,\\%$. Donc $6 + 6 + 6 + 3 = 21$ L.\nc) $60 - 21 = 39$ L.\n⭐ Contrôle : il manque $65\\,\\%$. Et $65\\,\\%$ de $60$, c'est $6 \\times 6 + 3 = 39$ L.\n⛔ Le piège : répondre $35$ L. Le réservoir contient $35\\,\\%$ de $60$ L, pas $35$ L.\nRéponse : a) $6$ L et $3$ L ; b) $21$ L ; c) $39$ L.",
+            "a) $10\\,\\%$ de $60$ : $60 \\div 10 = 6$ L.\nb) $5\\,\\%$, c'est la moitié de $10\\,\\%$ : $6 \\div 2 = 3$ L.\nc) $35\\,\\%$, c'est $10\\,\\% + 10\\,\\% + 10\\,\\% + 5\\,\\%$. Donc $6 + 6 + 6 + 3 = 21$ L.\nd) $60 - 21 = 39$ L.\n⭐ Contrôle : il manque $65\\,\\%$. Et $65\\,\\%$ de $60$, c'est $6 \\times 6 + 3 = 39$ L.\n⛔ Le piège : répondre $35$ L. Le réservoir contient $35\\,\\%$ de $60$ L, pas $35$ L.\nRéponse : a) $6$ L ; b) $3$ L ; c) $21$ L ; d) $39$ L.",
           schema: pourcents("60", "litres", [
             [10, "6"],
             [35, "21"],
@@ -648,15 +649,15 @@ export const exercicesPourcentageNombre6e: FicheExercicesData = {
         },
         {
           titre: "Les deux bouteilles",
-          enonce: "La bouteille A contient $50$ cL de boisson, dont $20\\,\\%$ de jus de fruit. La bouteille B contient $100$ cL de boisson, dont $12\\,\\%$ de jus de fruit.\na) Combien de cL de jus contient la bouteille A ?\nb) Combien de cL de jus contient la bouteille B ?\nc) Quelle bouteille contient le plus de jus ? Quelle boisson est la plus riche en jus ?",
+          enonce: "La bouteille A contient $50$ cL de boisson, dont $20\\,\\%$ de jus de fruit. La bouteille B contient $100$ cL de boisson, dont $12\\,\\%$ de jus de fruit.\na) Combien de cL de jus contient la bouteille A ?\nb) Combien de cL de jus contient la bouteille B ?\nc) Quelle bouteille contient le plus de jus ?\nd) Quelle boisson est la plus riche en jus ?",
           reponses: [
             { question: "a)", attendu: "10" },
             { question: "b)", attendu: "12" },
-            { question: "c) + jus", attendu: ["B", "la bouteille B", "bouteille B"], exact: true },
-            { question: "c) riche", attendu: ["A", "la bouteille A", "bouteille A"], exact: true },
+            { question: "c)", attendu: ["B", "la bouteille B", "bouteille B"], exact: true },
+            { question: "d)", attendu: ["A", "la bouteille A", "bouteille A"], exact: true },
           ],
           correction:
-            "a) $10\\,\\%$ de $50$ cL, c'est $5$ cL. Donc $20\\,\\%$, c'est $2 \\times 5 = 10$ cL de jus.\nb) La bouteille B contient $100$ cL : $12\\,\\%$, ce sont $12$ cL de jus.\nc) $12 > 10$ : la bouteille B contient le plus de jus.\nMais la boisson A est la plus riche : $20\\,\\%$ de jus, contre $12\\,\\%$ pour B.\n⛔ Le piège : croire que le plus grand pourcentage donne toujours la plus grande quantité. Ça dépend aussi du TOUT : $50$ cL ou $100$ cL.\nRéponse : a) $10$ cL ; b) $12$ cL ; c) B contient le plus de jus ; A est la plus riche en jus.",
+            "a) $10\\,\\%$ de $50$ cL, c'est $5$ cL. Donc $20\\,\\%$, c'est $2 \\times 5 = 10$ cL de jus.\nb) La bouteille B contient $100$ cL : $12\\,\\%$, ce sont $12$ cL de jus.\nc) $12 > 10$ : la bouteille B contient le plus de jus.\nd) Mais la boisson A est la plus riche : $20\\,\\%$ de jus, contre $12\\,\\%$ pour B.\n⛔ Le piège : croire que le plus grand pourcentage donne toujours la plus grande quantité. Ça dépend aussi du TOUT : $50$ cL ou $100$ cL.\nRéponse : a) $10$ cL ; b) $12$ cL ; c) B contient le plus de jus ; d) A est la plus riche en jus.",
           schema: table(["", "A", "B"], [
             ["boisson", "50 cL", "100 cL"],
             ["part de jus", "20 %", "12 %"],

@@ -272,43 +272,43 @@ export const exercicesVariationsPremiere: FicheExercicesData = {
         {
           titre: "La boîte sans couvercle",
           enonce:
-            "D'une plaque carrée de $12$ cm de côté, on découpe aux quatre coins un carré de côté $x$, puis on relève les bords pour former une boîte sans couvercle.\na) Entre quelles valeurs $x$ peut-il varier ?\nb) Exprimer le volume $V(x)$ de la boîte en fonction de $x$.\nc) Déterminer la valeur de $x$ qui rend ce volume maximal, et donner ce volume.",
+            "D'une plaque carrée de $12$ cm de côté, on découpe aux quatre coins un carré de côté $x$, puis on relève les bords pour former une boîte sans couvercle.\na) Entre quelles valeurs $x$ peut-il varier ?\nb) Exprimer le volume $V(x)$ de la boîte en fonction de $x$.\nc) Déterminer la valeur de $x$ qui rend ce volume maximal.\nd) Donner ce volume maximal.",
           reponses: [
             { question: "a)", attendu: ["]0 ; 6[", "0 < x < 6"] },
             { question: "b) V(x)", attendu: "x(12-2x)^2" },
             { question: "c) x", attendu: "2" },
-            { question: "c) volume (cm³)", attendu: "128" },
+            { question: "d) volume (cm³)", attendu: "128" },
           ],
           correction:
-            "a) Le côté découpé est positif : $x > 0$. Sur chaque côté on retire $x$ à CHAQUE extrémité, soit $2x$ : il faut $12 - 2x > 0$, donc $x < 6$. Ainsi $x \\in \\,]0 \\,;\\, 6[$.\nb) La hauteur de la boîte est la profondeur du pli, c'est-à-dire $x$. Le fond est un carré de côté $12 - 2x$.\nDonc $V(x) = x(12 - 2x)^2$.\n⛔ Écrire $12 - x$ reviendrait à ne couper qu'un seul coin par côté : le croquis le montre tout de suite.\nc) On développe pour dériver : $V(x) = x(144 - 48x + 4x^2) = 4x^3 - 48x^2 + 144x$.\n$V'(x) = 12x^2 - 96x + 144 = 12(x^2 - 8x + 12) = 12(x - 2)(x - 6)$.\nSur $]0 \\,;\\, 6[$, $V'$ s'annule seulement en $x = 2$, et elle y passe du PLUS au MOINS : c'est bien un maximum.\n$V(2) = 2 \\times (12 - 4)^2 = 2 \\times 64 = 128$.\nLe volume est maximal pour un carré de $2$ cm de côté, et vaut alors $128$ cm³.",
+            "a) Le côté découpé est positif : $x > 0$. Sur chaque côté on retire $x$ à CHAQUE extrémité, soit $2x$ : il faut $12 - 2x > 0$, donc $x < 6$. Ainsi $x \\in \\,]0 \\,;\\, 6[$.\nb) La hauteur de la boîte est la profondeur du pli, c'est-à-dire $x$. Le fond est un carré de côté $12 - 2x$.\nDonc $V(x) = x(12 - 2x)^2$.\n⛔ Écrire $12 - x$ reviendrait à ne couper qu'un seul coin par côté : le croquis le montre tout de suite.\nc) On développe pour dériver : $V(x) = x(144 - 48x + 4x^2) = 4x^3 - 48x^2 + 144x$.\n$V'(x) = 12x^2 - 96x + 144 = 12(x^2 - 8x + 12) = 12(x - 2)(x - 6)$.\nSur $]0 \\,;\\, 6[$, $V'$ s'annule seulement en $x = 2$, et elle y passe du PLUS au MOINS : c'est bien un maximum, pour un carré de $2$ cm de côté.\nd) $V(2) = 2 \\times (12 - 4)^2 = 2 \\times 64 = 128$ : le volume maximal vaut $128$ cm³.",
           micros: ["var_optimisation", "var_extremum"],
         },
         {
           titre: "L'enclos contre le mur",
           enonce:
-            "Un enclos rectangulaire est adossé à un mur : le mur forme un côté, et l'on dispose de $40$ m de grillage pour les trois autres. On note $x$ la largeur, c'est-à-dire la longueur de chacun des deux côtés perpendiculaires au mur.\na) Exprimer l'aire $A(x)$ de l'enclos en fonction de $x$, et préciser l'intervalle d'étude.\nb) Déterminer les dimensions qui rendent l'aire maximale.",
+            "Un enclos rectangulaire est adossé à un mur : le mur forme un côté, et l'on dispose de $40$ m de grillage pour les trois autres. On note $x$ la largeur, c'est-à-dire la longueur de chacun des deux côtés perpendiculaires au mur.\na) Exprimer l'aire $A(x)$ de l'enclos en fonction de $x$.\nb) Préciser l'intervalle d'étude.\nc) Déterminer les dimensions qui rendent l'aire maximale.",
           reponses: [
-            { question: "a) A(x)", attendu: "x(40-2x)" },
-            { question: "a) intervalle", attendu: ["]0 ; 20[", "0 < x < 20"] },
-            { question: "b) largeur (m)", attendu: "10" },
-            { question: "b) longueur (m)", attendu: "20" },
+            { question: "a)", attendu: "x(40-2x)" },
+            { question: "b)", attendu: ["]0 ; 20[", "0 < x < 20"] },
+            { question: "c) largeur (m)", attendu: "10" },
+            { question: "c) longueur (m)", attendu: "20" },
           ],
           correction:
-            "a) Le grillage couvre les deux largeurs et la longueur : il en part $2x$ pour les largeurs, donc la longueur vaut $40 - 2x$.\nL'aire est donc $A(x) = x(40 - 2x)$.\nIl faut $x > 0$ et $40 - 2x > 0$, soit $x < 20$ : on étudie sur $]0 \\,;\\, 20[$.\n⛔ Écrire $x(40 - x)$ serait supposer que le grillage ne sert qu'à deux côtés : le mur en remplace UN, pas deux.\nb) $A(x) = 40x - 2x^2$, donc $A'(x) = 40 - 4x$.\n$A'(x) = 0$ donne $x = 10$ ; $A'$ est positive avant $10$ et négative après : c'est un maximum.\nLa largeur vaut alors $10$ m, la longueur $40 - 20 = 20$ m, et l'aire $A(10) = 10 \\times 20 = 200$ m².\n⚠️ On répond par les DIMENSIONS et l'aire, avec leurs unités : « $x = 10$ » ne répond pas à la question posée.",
+            "a) Le grillage couvre les deux largeurs et la longueur : il en part $2x$ pour les largeurs, donc la longueur vaut $40 - 2x$.\nL'aire est donc $A(x) = x(40 - 2x)$.\nb) Il faut $x > 0$ et $40 - 2x > 0$, soit $x < 20$ : on étudie sur $]0 \\,;\\, 20[$.\n⛔ Écrire $x(40 - x)$ serait supposer que le grillage ne sert qu'à deux côtés : le mur en remplace UN, pas deux.\nc) $A(x) = 40x - 2x^2$, donc $A'(x) = 40 - 4x$.\n$A'(x) = 0$ donne $x = 10$ ; $A'$ est positive avant $10$ et négative après : c'est un maximum.\nLa largeur vaut alors $10$ m, la longueur $40 - 20 = 20$ m, et l'aire $A(10) = 10 \\times 20 = 200$ m².\n⚠️ On répond par les DIMENSIONS et l'aire, avec leurs unités : « $x = 10$ » ne répond pas à la question posée.",
           micros: ["var_optimisation", "var_extremum"],
         },
         {
           titre: "Le bénéfice de l'association",
           enonce:
-            "Une association vend des tee-shirts. Produire $x$ tee-shirts coûte $C(x) = x^2 + 20x + 300$ euros, et chaque tee-shirt est vendu $80$ euros. On suppose $0 \\leqslant x \\leqslant 60$.\na) Exprimer le bénéfice $B(x)$ en fonction de $x$.\nb) Combien faut-il en vendre pour que le bénéfice soit maximal ? Quel est alors ce bénéfice ?\nc) À partir de combien de tee-shirts l'association gagne-t-elle de l'argent ?",
+            "Une association vend des tee-shirts. Produire $x$ tee-shirts coûte $C(x) = x^2 + 20x + 300$ euros, et chaque tee-shirt est vendu $80$ euros. On suppose $0 \\leqslant x \\leqslant 60$.\na) Exprimer le bénéfice $B(x)$ en fonction de $x$.\nb) Combien faut-il en vendre pour que le bénéfice soit maximal ?\nc) Quel est ce bénéfice maximal ?\nd) À partir de combien de tee-shirts l'association gagne-t-elle de l'argent ?",
           reponses: [
             { question: "a) B(x)", attendu: "-x^2+60x-300" },
-            { question: "b) nombre de tee-shirts", attendu: "30" },
-            { question: "b) bénéfice (€)", attendu: "600" },
-            { question: "c)", attendu: "6" },
+            { question: "b)", attendu: "30" },
+            { question: "c)", attendu: "600" },
+            { question: "d)", attendu: "6" },
           ],
           correction:
-            "a) Le bénéfice est la recette moins le coût. La recette vaut $80x$.\n$B(x) = 80x - (x^2 + 20x + 300) = -x^2 + 60x - 300$.\n⛔ Le piège est d'oublier la parenthèse : le signe moins porte sur TOUT le coût, pas seulement sur son premier terme.\nb) $B'(x) = -2x + 60$, qui s'annule en $x = 30$. $B'$ est positive avant, négative après : c'est un maximum.\n$B(30) = -900 + 1800 - 300 = 600$. Il faut vendre $30$ tee-shirts, pour un bénéfice de $600$ euros.\nc) L'association gagne de l'argent quand $B(x) > 0$, soit $-x^2 + 60x - 300 > 0$.\n$\\Delta = 60^2 - 4 \\times (-1) \\times (-300) = 3600 - 1200 = 2400$, et $\\sqrt{2400} \\approx 49$.\nLes racines valent environ $\\dfrac{-60 + 49}{-2} \\approx 5{,}5$ et $\\dfrac{-60 - 49}{-2} \\approx 54{,}5$.\n$a < 0$ : le trinôme est positif ENTRE ses racines. Il faut donc vendre au moins $6$ tee-shirts (et pas plus de $54$).\n⚠️ Le nombre de tee-shirts est entier : on arrondit vers le haut pour la borne basse, vers le bas pour la borne haute.",
+            "a) Le bénéfice est la recette moins le coût. La recette vaut $80x$.\n$B(x) = 80x - (x^2 + 20x + 300) = -x^2 + 60x - 300$.\n⛔ Le piège est d'oublier la parenthèse : le signe moins porte sur TOUT le coût, pas seulement sur son premier terme.\nb) $B'(x) = -2x + 60$, qui s'annule en $x = 30$. $B'$ est positive avant, négative après : c'est un maximum.\nIl faut vendre $30$ tee-shirts.\nc) $B(30) = -900 + 1800 - 300 = 600$ : le bénéfice maximal est de $600$ euros.\nd) L'association gagne de l'argent quand $B(x) > 0$, soit $-x^2 + 60x - 300 > 0$.\n$\\Delta = 60^2 - 4 \\times (-1) \\times (-300) = 3600 - 1200 = 2400$, et $\\sqrt{2400} \\approx 49$.\nLes racines valent environ $\\dfrac{-60 + 49}{-2} \\approx 5{,}5$ et $\\dfrac{-60 - 49}{-2} \\approx 54{,}5$.\n$a < 0$ : le trinôme est positif ENTRE ses racines. Il faut donc vendre au moins $6$ tee-shirts (et pas plus de $54$).\n⚠️ Le nombre de tee-shirts est entier : on arrondit vers le haut pour la borne basse, vers le bas pour la borne haute.",
           micros: ["var_optimisation", "var_second_degre"],
         },
         {

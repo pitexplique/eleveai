@@ -407,14 +407,14 @@ export const exercicesDependance4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Deux sites impriment des photos. Site A : $0{,}20$ € la photo. Site B : $0{,}15$ € la photo, plus $2$ € de frais d'envoi.\na) Pour chaque site, le prix dépend-il du nombre de photos ?\nb) Pour quel site le prix est-il proportionnel au nombre de photos ? Justifier par le calcul.",
+            "Deux sites impriment des photos. Site A : $0{,}20$ € la photo. Site B : $0{,}15$ € la photo, plus $2$ € de frais d'envoi.\na) Pour chaque site, le prix dépend-il du nombre de photos ?\nb) Pour quel site le prix est-il proportionnel au nombre de photos ?\nc) Justifier la réponse au b) par le calcul.",
           reponses: [
             { question: "a)", attendu: ["oui", "vrai"] },
             { question: "b)", attendu: ["A", "site A", "le site A"] },
           ],
           figure: tab([["photos", "10", "20", "40"], ["prix A (€)", "2", "4", "8"], ["prix B (€)", "3,50", "5", "8"]]),
           correction:
-            "a) Oui pour les deux : un nombre de photos donné fixe UN seul prix, sur chaque site.\nb) Je divise chaque prix par le nombre de photos.\nSite A : $2 \\div 10 = 0{,}2$ ; $4 \\div 20 = 0{,}2$ ; $8 \\div 40 = 0{,}2$. Toujours $0{,}2$ : le prix A est proportionnel au nombre de photos.\nSite B : $3{,}5 \\div 10 = 0{,}35$ ; $5 \\div 20 = 0{,}25$. Les quotients sont différents : le prix B n'est PAS proportionnel.\nSur le graphique (A en bleu, B en orange), les points de A sont alignés avec l'origine. Ceux de B sont alignés aussi, mais leur droite part de $2$ sur l'axe de gauche : même avec $0$ photo, on paierait les $2$ € d'envoi.\n⛔ Le piège : croire que « dépendre » veut dire « être proportionnel ». Le prix B dépend bien du nombre de photos, sans lui être proportionnel.\nRéponse : les deux prix dépendent du nombre de photos ; seul le prix A lui est proportionnel.",
+            "a) Oui pour les deux : un nombre de photos donné fixe UN seul prix, sur chaque site.\nb) Le site A : son prix est proportionnel au nombre de photos.\nc) Je divise chaque prix par le nombre de photos.\nSite A : $2 \\div 10 = 0{,}2$ ; $4 \\div 20 = 0{,}2$ ; $8 \\div 40 = 0{,}2$. Toujours $0{,}2$ : le prix A est proportionnel au nombre de photos.\nSite B : $3{,}5 \\div 10 = 0{,}35$ ; $5 \\div 20 = 0{,}25$. Les quotients sont différents : le prix B n'est PAS proportionnel.\nSur le graphique (A en bleu, B en orange), les points de A sont alignés avec l'origine. Ceux de B sont alignés aussi, mais leur droite part de $2$ sur l'axe de gauche : même avec $0$ photo, on paierait les $2$ € d'envoi.\n⛔ Le piège : croire que « dépendre » veut dire « être proportionnel ». Le prix B dépend bien du nombre de photos, sans lui être proportionnel.\nRéponse : a) les deux prix dépendent du nombre de photos ; b) seul le prix A lui est proportionnel ; c) ses quotients prix ÷ photos valent tous $0{,}2$.",
           schema: graphe(
             [0, 40, 5, 2],
             [0, 10, 1, 2],
@@ -469,7 +469,7 @@ export const exercicesDependance4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Au sommet du volcan Mauna Loa, à Hawaï, on mesure depuis 1958 la quantité de dioxyde de carbone (CO₂) dans l'air, en ppm (parties par million). Voici quatre moyennes annuelles.\na) Quelle était la quantité de CO₂ en $2000$ ?\nb) En quelle année était-elle de $339$ ppm ?\nc) Calculer la hausse entre deux mesures successives. Que remarque-t-on ?\nd) Placer les points dans un repère.",
+            "Au sommet du volcan Mauna Loa, à Hawaï, on mesure depuis 1958 la quantité de dioxyde de carbone (CO₂) dans l'air, en ppm (parties par million). Voici quatre moyennes annuelles.\na) Quelle était la quantité de CO₂ en $2000$ ?\nb) En quelle année était-elle de $339$ ppm ?\nc) Calculer la hausse entre deux mesures successives.\nd) Que remarque-t-on sur ces hausses ?\ne) Placer les points dans un repère.",
           reponses: [
             { question: "a)", attendu: "370" },
             { question: "b)", attendu: "1980" },
@@ -477,37 +477,37 @@ export const exercicesDependance4e: FicheExercicesData = {
           ],
           figure: tab([["année", "1960", "1980", "2000", "2020"], ["CO₂ (ppm)", "317", "339", "370", "414"]]),
           correction:
-            "a) On me donne l'année : je pars de $2000$ dans la ligne du haut et je descends. Je lis $370$ ppm.\nb) On me donne la quantité : je cherche $339$ dans la ligne du bas et je monte. C'était en $1980$.\nc) De $1960$ à $1980$ : $339 - 317 = 22$ ppm. De $1980$ à $2000$ : $370 - 339 = 31$ ppm. De $2000$ à $2020$ : $414 - 370 = 44$ ppm. Les durées sont les mêmes, $20$ ans, mais les hausses grandissent : le CO₂ augmente de plus en plus vite.\nd) Chaque colonne donne un point : $(1960\\,;\\,317)$, $(1980\\,;\\,339)$, etc. Sur le dessin, l'axe de gauche commence à $300$, sinon les quatre points seraient tassés tout en haut.\n⛔ Le piège au b) : répondre « $339$ ». Le $339$ est dans la question ; la réponse est une ANNÉE, lue dans la ligne du haut.\nRéponse : $370$ ppm ; en $1980$ ; $22$, $31$ puis $44$ ppm : la hausse accélère.",
+            "a) On me donne l'année : je pars de $2000$ dans la ligne du haut et je descends. Je lis $370$ ppm.\nb) On me donne la quantité : je cherche $339$ dans la ligne du bas et je monte. C'était en $1980$.\nc) De $1960$ à $1980$ : $339 - 317 = 22$ ppm. De $1980$ à $2000$ : $370 - 339 = 31$ ppm. De $2000$ à $2020$ : $414 - 370 = 44$ ppm.\nd) Les durées sont les mêmes, $20$ ans, mais les hausses grandissent : le CO₂ augmente de plus en plus vite.\ne) Chaque colonne donne un point : $(1960\\,;\\,317)$, $(1980\\,;\\,339)$, etc. Sur le dessin, l'axe de gauche commence à $300$, sinon les quatre points seraient tassés tout en haut.\n⛔ Le piège au b) : répondre « $339$ ». Le $339$ est dans la question ; la réponse est une ANNÉE, lue dans la ligne du haut.\nRéponse : $370$ ppm ; en $1980$ ; $22$, $31$ puis $44$ ppm : la hausse accélère.",
           schema: graphe([1960, 2020, 10, 2], [300, 420, 10, 2], ["année", "CO₂ (ppm)"], [{ pts: [[1960, 317], [1980, 339], [2000, 370], [2020, 414]], relie: false }], [[2000, 370], [1980, 339]]),
           micros: ["fonction_tableau_lire", "fonction_changer_mode"],
         },
         {
           enonce:
-            "Des panneaux solaires sur un toit, un jour d'été sans nuages. Le graphique donne la puissance produite (en kW) selon l'heure de la journée.\na) Quelle puissance produisent-ils à $10$ h ?\nb) À quelles heures produisent-ils $1{,}6$ kW ?\nc) À quelles heures produisent-ils $0{,}8$ kW ?\nd) La puissance dépend-elle de l'heure ? Et l'heure dépend-elle de la puissance ?",
+            "Des panneaux solaires sur un toit, un jour d'été sans nuages. Le graphique donne la puissance produite (en kW) selon l'heure de la journée.\na) Quelle puissance produisent-ils à $10$ h ?\nb) À quelles heures produisent-ils $1{,}6$ kW ?\nc) À quelles heures produisent-ils $0{,}8$ kW ?\nd) La puissance dépend-elle de l'heure ?\ne) L'heure dépend-elle de la puissance ?",
           reponses: [
             { question: "a)", attendu: "1,6" },
             { question: "b)", attendu: "10 ; 16" },
             { question: "c)", attendu: "8 ; 18" },
-            { question: "d) 1re", attendu: ["oui", "vrai"] },
-            { question: "d) 2e", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["oui", "vrai"] },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           figure: graphe([6, 20, 1, 2], [0, 2.8, 0.2, 2], ["heure (h)", "puissance (kW)"], [{ pts: [[6, 0], [8, 0.8], [10, 1.6], [12, 2.4], [14, 2.4], [16, 1.6], [18, 0.8], [20, 0]] }]),
           correction:
-            "a) On me donne l'heure : je pars de $10$ sur l'axe du bas, je monte jusqu'à la courbe, je lis à gauche : $1{,}6$ kW.\nb) On me donne la puissance : je pars de $1{,}6$ sur l'axe de gauche et je vais vers la droite. Je rencontre la courbe DEUX fois : au-dessus de $10$ et au-dessus de $16$. Donc à $10$ h et à $16$ h.\nc) Même trajet depuis $0{,}8$ : je rencontre la courbe au-dessus de $8$ et de $18$. Donc à $8$ h et à $18$ h.\nd) La puissance dépend de l'heure : à une heure donnée, je lis UNE seule puissance. Mais l'heure ne dépend pas de la puissance : $1{,}6$ kW va avec deux heures, $10$ h et $16$ h. Connaître la puissance ne suffit pas pour trouver l'heure.\n⛔ Le piège au b) : s'arrêter au premier point trouvé. Je suis la ligne jusqu'au bout du graphique : l'après-midi, le soleil redescend et la puissance repasse par $1{,}6$ kW.\nRéponse : $1{,}6$ kW ; à $10$ h et à $16$ h ; à $8$ h et à $18$ h ; la puissance dépend de l'heure, mais pas l'inverse.",
+            "a) On me donne l'heure : je pars de $10$ sur l'axe du bas, je monte jusqu'à la courbe, je lis à gauche : $1{,}6$ kW.\nb) On me donne la puissance : je pars de $1{,}6$ sur l'axe de gauche et je vais vers la droite. Je rencontre la courbe DEUX fois : au-dessus de $10$ et au-dessus de $16$. Donc à $10$ h et à $16$ h.\nc) Même trajet depuis $0{,}8$ : je rencontre la courbe au-dessus de $8$ et de $18$. Donc à $8$ h et à $18$ h.\nd) Oui, la puissance dépend de l'heure : à une heure donnée, je lis UNE seule puissance.\ne) Non, l'heure ne dépend pas de la puissance : $1{,}6$ kW va avec deux heures, $10$ h et $16$ h. Connaître la puissance ne suffit pas pour trouver l'heure.\n⛔ Le piège au b) : s'arrêter au premier point trouvé. Je suis la ligne jusqu'au bout du graphique : l'après-midi, le soleil redescend et la puissance repasse par $1{,}6$ kW.\nRéponse : a) $1{,}6$ kW ; b) à $10$ h et à $16$ h ; c) à $8$ h et à $18$ h ; d) oui, la puissance dépend de l'heure ; e) non, l'heure ne dépend pas de la puissance.",
           schema: graphe([6, 20, 1, 2], [0, 2.8, 0.2, 2], ["heure (h)", "puissance (kW)"], [{ pts: [[6, 0], [8, 0.8], [10, 1.6], [12, 2.4], [14, 2.4], [16, 1.6], [18, 0.8], [20, 0]] }], [[10, 1.6], [16, 1.6], [8, 0.8], [18, 0.8]]),
           micros: ["fonction_graphique_lire", "fonction_reconnaitre", "fonction_defi"],
         },
         {
           enonce:
-            "Une bougie neuve mesure $15$ cm. Allumée, elle raccourcit de $2$ cm par heure.\na) Écrire un programme de calcul qui donne sa hauteur (en cm) à partir du nombre d'heures.\nb) Calculer sa hauteur après $0$, $1$, $2$, $3$, $4$ et $5$ heures, dans un tableau.\nc) Placer les points dans un repère. Que remarque-t-on ?\nd) La hauteur est-elle proportionnelle au temps ?\ne) Au bout de combien de temps la bougie mesure-t-elle $6$ cm ?",
+            "Une bougie neuve mesure $15$ cm. Allumée, elle raccourcit de $2$ cm par heure.\na) Écrire un programme de calcul qui donne sa hauteur (en cm) à partir du nombre d'heures.\nb) Calculer sa hauteur après $0$, $1$, $2$, $3$, $4$ et $5$ heures, dans un tableau.\nc) Placer les points dans un repère.\nd) Que remarque-t-on sur ces points ?\ne) La hauteur est-elle proportionnelle au temps ?\nf) Au bout de combien de temps la bougie mesure-t-elle $6$ cm ?",
           reponses: [
             { question: "a)", attendu: ["-2t+15", "-2x+15", "-2h+15"] },
             { question: "b)", attendu: "15 ; 13 ; 11 ; 9 ; 7 ; 5" },
-            { question: "d)", attendu: ["non", "faux"] },
-            { question: "e)", attendu: ["4,5", "4h30", "4h30min"] },
+            { question: "e)", attendu: ["non", "faux"] },
+            { question: "f)", attendu: ["4,5", "4h30", "4h30min"] },
           ],
           correction:
-            "a) Chaque heure, la bougie perd $2$ cm : je multiplie le nombre d'heures par $2$, puis je retire le résultat de $15$. Avec $t$ heures : hauteur $= 15 - 2 \\times t$.\nb) $15 - 2 \\times 0 = 15$ ; $15 - 2 \\times 1 = 13$ ; $15 - 2 \\times 2 = 11$ ; $15 - 2 \\times 3 = 9$ ; $15 - 2 \\times 4 = 7$ ; $15 - 2 \\times 5 = 5$.\nc) Les points sont alignés, sur une droite qui descend.\nd) Non. Au départ, après $0$ heure, la hauteur vaut déjà $15$ cm, et pas $0$. D'ailleurs, en deux fois plus de temps, la bougie ne mesure pas deux fois plus : $13$ cm après $1$ h, $11$ cm après $2$ h.\ne) Je remonte : de $15$ cm à $6$ cm, elle a perdu $15 - 6 = 9$ cm. À $2$ cm par heure : $9 \\div 2 = 4{,}5$ heures. Sur le graphique, je pars de $6$ à gauche, je vais jusqu'à la droite, je descends sur $4{,}5$.\n⛔ Le piège au e) : calculer $6 \\div 2 = 3$ heures. Les $6$ cm sont ce qui RESTE, pas ce qui a brûlé.\nRéponse : hauteur $= 15 - 2 \\times t$ ; $15$, $13$, $11$, $9$, $7$ et $5$ cm ; les points sont alignés ; non ; au bout de $4{,}5$ heures, soit $4$ h $30$ min.",
+            "a) Chaque heure, la bougie perd $2$ cm : je multiplie le nombre d'heures par $2$, puis je retire le résultat de $15$. Avec $t$ heures : hauteur $= 15 - 2 \\times t$.\nb) $15 - 2 \\times 0 = 15$ ; $15 - 2 \\times 1 = 13$ ; $15 - 2 \\times 2 = 11$ ; $15 - 2 \\times 3 = 9$ ; $15 - 2 \\times 4 = 7$ ; $15 - 2 \\times 5 = 5$.\nc) Chaque colonne du tableau donne un point : $(0\\,;\\,15)$, $(1\\,;\\,13)$, etc.\nd) Les points sont alignés, sur une droite qui descend.\ne) Non. Au départ, après $0$ heure, la hauteur vaut déjà $15$ cm, et pas $0$. D'ailleurs, en deux fois plus de temps, la bougie ne mesure pas deux fois plus : $13$ cm après $1$ h, $11$ cm après $2$ h.\nf) Je remonte : de $15$ cm à $6$ cm, elle a perdu $15 - 6 = 9$ cm. À $2$ cm par heure : $9 \\div 2 = 4{,}5$ heures. Sur le graphique, je pars de $6$ à gauche, je vais jusqu'à la droite, je descends sur $4{,}5$.\n⛔ Le piège au f) : calculer $6 \\div 2 = 3$ heures. Les $6$ cm sont ce qui RESTE, pas ce qui a brûlé.\nRéponse : hauteur $= 15 - 2 \\times t$ ; $15$, $13$, $11$, $9$, $7$ et $5$ cm ; les points sont alignés ; non ; au bout de $4{,}5$ heures, soit $4$ h $30$ min.",
           schema: deux(
             tab([["heures", "0", "1", "2", "3", "4", "5"], ["hauteur (cm)", "15", "13", "11", "9", "7", "5"]]),
             graphe([0, 8, 1, 1], [0, 16, 1, 2], ["heures", "hauteur (cm)"], [{ pts: [[0, 15], [7.5, 0]] }, { pts: [[0, 15], [1, 13], [2, 11], [3, 9], [4, 7], [5, 5]], relie: false }], [[4.5, 6]]),
@@ -516,16 +516,16 @@ export const exercicesDependance4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Pour un sportif, on estime souvent la fréquence cardiaque maximale (en battements par minute) par le programme : « prendre $220$ et lui soustraire l'âge, en années ».\na) Calculer la fréquence maximale d'une joueuse de $14$ ans, puis celle d'un entraîneur de $40$ ans.\nb) Un coureur a une fréquence maximale de $190$ battements par minute. Quel âge a-t-il, d'après ce programme ?\nc) Calculer la fréquence maximale à $10$, $20$, $30$, $40$ et $50$ ans, dans un tableau.\nd) La fréquence maximale est-elle proportionnelle à l'âge ?",
+            "Pour un sportif, on estime souvent la fréquence cardiaque maximale (en battements par minute) par le programme : « prendre $220$ et lui soustraire l'âge, en années ».\na) Calculer la fréquence maximale d'une joueuse de $14$ ans.\nb) Calculer la fréquence maximale d'un entraîneur de $40$ ans.\nc) Un coureur a une fréquence maximale de $190$ battements par minute. Quel âge a-t-il, d'après ce programme ?\nd) Calculer la fréquence maximale à $10$, $20$, $30$, $40$ et $50$ ans, dans un tableau.\ne) La fréquence maximale est-elle proportionnelle à l'âge ?",
           reponses: [
-            { question: "a) jou.", attendu: "206" },
-            { question: "a) entr.", attendu: "180" },
-            { question: "b)", attendu: "30" },
-            { question: "c)", attendu: "210 ; 200 ; 190 ; 180 ; 170" },
-            { question: "d)", attendu: ["non", "faux"] },
+            { question: "a)", attendu: "206" },
+            { question: "b)", attendu: "180" },
+            { question: "c)", attendu: "30" },
+            { question: "d)", attendu: "210 ; 200 ; 190 ; 180 ; 170" },
+            { question: "e)", attendu: ["non", "faux"] },
           ],
           correction:
-            "a) $220 - 14 = 206$ battements par minute pour la joueuse ; $220 - 40 = 180$ pour l'entraîneur.\nb) Je connais le résultat, je cherche l'âge : quel nombre faut-il retirer à $220$ pour obtenir $190$ ? C'est l'écart $220 - 190 = 30$. Il a $30$ ans. Vérification : $220 - 30 = 190$.\nc) $220 - 10 = 210$ ; $220 - 20 = 200$ ; $220 - 30 = 190$ ; $220 - 40 = 180$ ; $220 - 50 = 170$.\nd) Non. De $20$ à $40$ ans, l'âge double, mais la fréquence passe de $200$ à $180$ : elle ne double pas, elle baisse. Chaque année de plus retire $1$ battement par minute.\n⛔ Le piège au b) : calculer $190 + 220$, comme pour « défaire une soustraction ». Ici, c'est l'ÂGE qu'on a soustrait : l'âge est donc l'écart entre $220$ et $190$.\nRéponse : $206$ et $180$ battements par minute ; $30$ ans ; $210$, $200$, $190$, $180$ et $170$ ; non.",
+            "a) $220 - 14 = 206$ battements par minute pour la joueuse.\nb) $220 - 40 = 180$ battements par minute pour l'entraîneur.\nc) Je connais le résultat, je cherche l'âge : quel nombre faut-il retirer à $220$ pour obtenir $190$ ? C'est l'écart $220 - 190 = 30$. Il a $30$ ans. Vérification : $220 - 30 = 190$.\nd) $220 - 10 = 210$ ; $220 - 20 = 200$ ; $220 - 30 = 190$ ; $220 - 40 = 180$ ; $220 - 50 = 170$.\ne) Non. De $20$ à $40$ ans, l'âge double, mais la fréquence passe de $200$ à $180$ : elle ne double pas, elle baisse. Chaque année de plus retire $1$ battement par minute.\n⛔ Le piège au c) : calculer $190 + 220$, comme pour « défaire une soustraction ». Ici, c'est l'ÂGE qu'on a soustrait : l'âge est donc l'écart entre $220$ et $190$.\nRéponse : $206$ et $180$ battements par minute ; $30$ ans ; $210$, $200$, $190$, $180$ et $170$ ; non.",
           schema: deux(
             tab([["âge (ans)", "10", "20", "30", "40", "50"], ["fréquence max", "210", "200", "190", "180", "170"]], [{ col: 3, sens: "haut" }]),
             graphe([0, 60, 5, 2], [150, 230, 10, 2], ["âge (ans)", "battements par min"], [{ pts: [[10, 210], [60, 160]] }, { pts: [[10, 210], [20, 200], [30, 190], [40, 180], [50, 170]], relie: false }], [[30, 190]]),
@@ -534,17 +534,17 @@ export const exercicesDependance4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Dans une ville, une trottinette électrique se loue avec un prix de déblocage, puis un prix à la minute. Le graphique donne le prix payé (en €) selon la durée du trajet (en minutes).\na) Combien coûte un trajet de $12$ minutes ?\nb) Combien de temps peut-on rouler pour $6$ € ?\nc) Lire le prix du déblocage (pour $0$ minute), puis calculer le prix d'une minute.\nd) En déduire un programme de calcul qui donne le prix à partir de la durée. Calculer le prix d'un trajet de $30$ minutes.",
+            "Dans une ville, une trottinette électrique se loue avec un prix de déblocage, puis un prix à la minute. Le graphique donne le prix payé (en €) selon la durée du trajet (en minutes).\na) Combien coûte un trajet de $12$ minutes ?\nb) Combien de temps peut-on rouler pour $6$ € ?\nc) Lire le prix du déblocage (pour $0$ minute).\nd) Calculer le prix d'une minute.\ne) En déduire un programme de calcul qui donne le prix à partir de la durée.\nf) Calculer le prix d'un trajet de $30$ minutes.",
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: "20" },
-            { question: "c) débl.", attendu: "1" },
-            { question: "c) min", attendu: "0,25" },
-            { question: "d) 30min", attendu: "8,5" },
+            { question: "c)", attendu: "1" },
+            { question: "d)", attendu: "0,25" },
+            { question: "f)", attendu: "8,5" },
           ],
           figure: graphe([0, 32, 2, 2], [0, 10, 0.5, 4], ["durée (min)", "prix (€)"], [{ pts: [[0, 1], [32, 9]] }]),
           correction:
-            "a) Je pars de $12$ sur l'axe du bas, je monte jusqu'à la droite, je lis à gauche : $4$ €.\nb) Je pars de $6$ sur l'axe de gauche, je vais jusqu'à la droite, je descends : $20$ minutes.\nc) Pour $0$ minute, la droite part de $1$ : le déblocage coûte $1$ €. De $0$ à $12$ minutes, le prix passe de $1$ € à $4$ € : $3$ € pour $12$ minutes, soit $3 \\div 12 = 0{,}25$ € par minute.\nd) Programme : « Multiplier la durée par $0{,}25$. Ajouter $1$. » Je le vérifie sur le graphique : $12 \\times 0{,}25 + 1 = 4$ et $20 \\times 0{,}25 + 1 = 6$. ✓ Pour $30$ minutes : $30 \\times 0{,}25 + 1 = 8{,}5$, soit $8{,}50$ €.\n⛔ Le piège : croire que le prix est proportionnel à la durée, et doubler les $4$ € de $12$ minutes pour $24$ minutes. Le déblocage ne se paie qu'une fois : $24 \\times 0{,}25 + 1 = 7$ €, pas $8$ €.\nRéponse : $4$ € ; $20$ minutes ; $1$ € de déblocage et $0{,}25$ € la minute ; $8{,}50$ € pour $30$ minutes.",
+            "a) Je pars de $12$ sur l'axe du bas, je monte jusqu'à la droite, je lis à gauche : $4$ €.\nb) Je pars de $6$ sur l'axe de gauche, je vais jusqu'à la droite, je descends : $20$ minutes.\nc) Pour $0$ minute, la droite part de $1$ : le déblocage coûte $1$ €.\nd) De $0$ à $12$ minutes, le prix passe de $1$ € à $4$ € : $3$ € pour $12$ minutes, soit $3 \\div 12 = 0{,}25$ € par minute.\ne) Programme : « Multiplier la durée par $0{,}25$. Ajouter $1$. » Je le vérifie sur le graphique : $12 \\times 0{,}25 + 1 = 4$ et $20 \\times 0{,}25 + 1 = 6$. ✓\nf) Pour $30$ minutes : $30 \\times 0{,}25 + 1 = 8{,}5$, soit $8{,}50$ €.\n⛔ Le piège : croire que le prix est proportionnel à la durée, et doubler les $4$ € de $12$ minutes pour $24$ minutes. Le déblocage ne se paie qu'une fois : $24 \\times 0{,}25 + 1 = 7$ €, pas $8$ €.\nRéponse : $4$ € ; $20$ minutes ; $1$ € de déblocage et $0{,}25$ € la minute ; $8{,}50$ € pour $30$ minutes.",
           schema: deux(
             graphe([0, 32, 2, 2], [0, 10, 0.5, 4], ["durée (min)", "prix (€)"], [{ pts: [[0, 1], [32, 9]] }], [[12, 4], [20, 6], [30, 8.5]]),
             tab([["durée (min)", "0", "12", "20", "30"], ["prix (€)", "1", "4", "6", "8,50"]]),
@@ -553,12 +553,12 @@ export const exercicesDependance4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Au marché, Inès note ce que paient ses clients pour des melons.\nTableau 1 : le nombre de melons achetés et le prix payé.\nTableau 2 : la masse achetée et le prix payé.\na) Le prix dépend-il du nombre de melons ?\nb) D'après le tableau 2, le prix dépend-il de la masse ? Quel est le prix d'un kilogramme ?\nc) Combien paiera un client qui achète $3{,}5$ kg de melons ?",
+            "Au marché, Inès note ce que paient ses clients pour des melons.\nTableau 1 : le nombre de melons achetés et le prix payé.\nTableau 2 : la masse achetée et le prix payé.\na) Le prix dépend-il du nombre de melons ?\nb) D'après le tableau 2, le prix dépend-il de la masse ?\nc) D'après le tableau 2, quel est le prix d'un kilogramme ?\nd) Combien paiera un client qui achète $3{,}5$ kg de melons ?",
           reponses: [
             { question: "a)", attendu: ["non", "faux"] },
             { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "b) 1 kg", attendu: "2" },
-            { question: "c)", attendu: "7" },
+            { question: "c)", attendu: "2" },
+            { question: "d)", attendu: "7" },
           ],
           figure: deux(
             tab([["melons", "2", "3", "2", "4"], ["prix (€)", "6", "9", "5", "12"]]),
@@ -566,7 +566,7 @@ export const exercicesDependance4e: FicheExercicesData = {
             ["tableau 1", "tableau 2"],
           ),
           correction:
-            "a) Non. Deux clients ont acheté $2$ melons : l'un a payé $6$ €, l'autre $5$ €. Pour la même valeur de départ, deux prix différents : connaître le nombre de melons ne suffit pas. Les melons n'ont pas tous la même masse.\nb) Oui, dans ce tableau : les deux clients qui ont acheté $1{,}5$ kg ont payé le même prix, $3$ €. Et $3 \\div 1{,}5 = 2$ ; $4 \\div 2 = 2$ ; $5 \\div 2{,}5 = 2$ : le kilogramme coûte $2$ €.\nc) $3{,}5 \\times 2 = 7$ : le client paiera $7$ €.\n⛔ Le piège au a) : répondre « oui » parce qu'en général, plus on achète de melons, plus on paie. Il suffit d'UN contre-exemple, deux prix pour $2$ melons, pour répondre non.\nRéponse : non ; oui, $2$ € le kilogramme ; $7$ €.",
+            "a) Non. Deux clients ont acheté $2$ melons : l'un a payé $6$ €, l'autre $5$ €. Pour la même valeur de départ, deux prix différents : connaître le nombre de melons ne suffit pas. Les melons n'ont pas tous la même masse.\nb) Oui, dans ce tableau : les deux clients qui ont acheté $1{,}5$ kg ont payé le même prix, $3$ €.\nc) $3 \\div 1{,}5 = 2$ ; $4 \\div 2 = 2$ ; $5 \\div 2{,}5 = 2$ : le kilogramme coûte $2$ €.\nd) $3{,}5 \\times 2 = 7$ : le client paiera $7$ €.\n⛔ Le piège au a) : répondre « oui » parce qu'en général, plus on achète de melons, plus on paie. Il suffit d'UN contre-exemple, deux prix pour $2$ melons, pour répondre non.\nRéponse : a) non ; b) oui ; c) $2$ € le kilogramme ; d) $7$ €.",
           schema: deux(
             tab([["melons", "2", "3", "2", "4"], ["prix (€)", "6", "9", "5", "12"]], [{ col: 1, sens: "conflit" }, { col: 3, sens: "conflit" }]),
             tab([["masse (kg)", "1,5", "2", "2,5", "1,5"], ["prix (€)", "3", "4", "5", "3"]], [{ col: 1, sens: "accord" }, { col: 4, sens: "accord" }]),
@@ -576,15 +576,15 @@ export const exercicesDependance4e: FicheExercicesData = {
         },
         {
           enonce:
-            "Programme de calcul : « Choisir un nombre. Lui soustraire $6$. Multiplier par $5$. Ajouter $12$. »\na) Quel résultat obtient-on en choisissant $10$ ? Et en choisissant $6$ ?\nb) Le résultat est $47$. Quel nombre a-t-on choisi ?\nc) Le résultat est $2$. Quel nombre a-t-on choisi ?",
+            "Programme de calcul : « Choisir un nombre. Lui soustraire $6$. Multiplier par $5$. Ajouter $12$. »\na) Quel résultat obtient-on en choisissant $10$ ?\nb) Quel résultat obtient-on en choisissant $6$ ?\nc) Le résultat est $47$. Quel nombre a-t-on choisi ?\nd) Le résultat est $2$. Quel nombre a-t-on choisi ?",
           reponses: [
-            { question: "a) 10", attendu: "32" },
-            { question: "a) 6", attendu: "12" },
-            { question: "b)", attendu: "13" },
-            { question: "c)", attendu: "4" },
+            { question: "a)", attendu: "32" },
+            { question: "b)", attendu: "12" },
+            { question: "c)", attendu: "13" },
+            { question: "d)", attendu: "4" },
           ],
           correction:
-            "a) $10 - 6 = 4$, puis $4 \\times 5 = 20$, puis $20 + 12 = 32$. Avec $6$ : $6 - 6 = 0$, puis $0 \\times 5 = 0$, puis $0 + 12 = 12$.\nb) Je remonte, en défaisant de la DERNIÈRE étape à la première : $47 - 12 = 35$, puis $35 \\div 5 = 7$, puis $7 + 6 = 13$. Vérification : $13 - 6 = 7$, $7 \\times 5 = 35$, $35 + 12 = 47$. ✓\nc) Même chemin : $2 - 12 = -10$, puis $(-10) \\div 5 = -2$, puis $-2 + 6 = 4$. Vérification : $4 - 6 = -2$, $(-2) \\times 5 = -10$, $-10 + 12 = 2$. ✓\n⛔ Le piège : défaire les étapes dans l'ordre où elles sont écrites, en ajoutant $6$ d'abord. On défait d'abord ce qui a été fait EN DERNIER, comme on retire ses chaussures avant ses chaussettes.\nRéponse : $32$ et $12$ ; on a choisi $13$ ; on a choisi $4$.",
+            "a) $10 - 6 = 4$, puis $4 \\times 5 = 20$, puis $20 + 12 = 32$.\nb) Avec $6$ : $6 - 6 = 0$, puis $0 \\times 5 = 0$, puis $0 + 12 = 12$.\nc) Je remonte, en défaisant de la DERNIÈRE étape à la première : $47 - 12 = 35$, puis $35 \\div 5 = 7$, puis $7 + 6 = 13$. Vérification : $13 - 6 = 7$, $7 \\times 5 = 35$, $35 + 12 = 47$. ✓\nd) Même chemin : $2 - 12 = -10$, puis $(-10) \\div 5 = -2$, puis $-2 + 6 = 4$. Vérification : $4 - 6 = -2$, $(-2) \\times 5 = -10$, $-10 + 12 = 2$. ✓\n⛔ Le piège : défaire les étapes dans l'ordre où elles sont écrites, en ajoutant $6$ d'abord. On défait d'abord ce qui a été fait EN DERNIER, comme on retire ses chaussures avant ses chaussettes.\nRéponse : a) $32$ ; b) $12$ ; c) on a choisi $13$ ; d) on a choisi $4$.",
           schema: deux(
             machine("47", [["− 12", "35"], ["÷ 5", "7"], ["+ 6", "13"]], true),
             machine("2", [["− 12", "−10"], ["÷ 5", "−2"], ["+ 6", "4"]], true),
@@ -647,18 +647,18 @@ export const exercicesDependance4e: FicheExercicesData = {
         {
           titre: "Freiner à temps",
           enonce:
-            "Sur route sèche, on estime la distance de freinage d'une voiture (en mètres) par une règle apprise au code de la route : « diviser la vitesse (en km/h) par $10$, puis multiplier le résultat par lui-même ».\na) Vérifier la valeur du tableau pour $90$ km/h.\nb) À quelle vitesse roulait une voiture qui a freiné sur $49$ m ?\nc) Calculer les distances à $50$ km/h et à $100$ km/h. La distance est-elle proportionnelle à la vitesse ?\nd) Sur autoroute, combien de mètres de freinage gagne-t-on en roulant à $110$ km/h au lieu de $130$ km/h ?",
+            "Sur route sèche, on estime la distance de freinage d'une voiture (en mètres) par une règle apprise au code de la route : « diviser la vitesse (en km/h) par $10$, puis multiplier le résultat par lui-même ».\na) Vérifier la valeur du tableau pour $90$ km/h.\nb) À quelle vitesse roulait une voiture qui a freiné sur $49$ m ?\nc) Calculer les distances à $50$ km/h et à $100$ km/h.\nd) La distance est-elle proportionnelle à la vitesse ?\ne) Sur autoroute, combien de mètres de freinage gagne-t-on en roulant à $110$ km/h au lieu de $130$ km/h ?",
           reponses: [
             { question: "a)", attendu: "81" },
             { question: "b)", attendu: "70" },
             { question: "c) 50", attendu: "25" },
             { question: "c) 100", attendu: "100" },
-            { question: "c) prop.", attendu: ["non", "faux"] },
-            { question: "d)", attendu: "48", unite: "m" },
+            { question: "d)", attendu: ["non", "faux"] },
+            { question: "e)", attendu: "48", unite: "m" },
           ],
           figure: tab([["vitesse (km/h)", "30", "50", "70", "90", "110", "130"], ["freinage (m)", "9", "25", "49", "81", "121", "169"]]),
           correction:
-            "a) $90 \\div 10 = 9$, puis $9 \\times 9 = 81$ : $81$ m, c'est bien la valeur du tableau.\nb) On me donne la distance : je cherche $49$ dans la ligne du bas, et je monte : $70$ km/h. Vérification : $70 \\div 10 = 7$ et $7 \\times 7 = 49$. ✓\nc) À $50$ km/h : $5 \\times 5 = 25$ m. À $100$ km/h : $10 \\times 10 = 100$ m. La vitesse double, mais la distance est multipliée par $4$ : elle n'est pas proportionnelle à la vitesse. Sur le graphique, les points ne sont pas alignés : ils montent de plus en plus vite.\nd) $169 - 121 = 48$ m de freinage en moins, presque la moitié d'un terrain de football.\n⛔ Le piège au c) : croire qu'à vitesse double, la distance double et vaut $50$ m. Elle est multipliée par QUATRE : c'est pour cela que quelques km/h de trop coûtent cher.\nRéponse : $81$ m ; $70$ km/h ; $25$ m et $100$ m, donc pas proportionnel ; $48$ m de moins.",
+            "a) $90 \\div 10 = 9$, puis $9 \\times 9 = 81$ : $81$ m, c'est bien la valeur du tableau.\nb) On me donne la distance : je cherche $49$ dans la ligne du bas, et je monte : $70$ km/h. Vérification : $70 \\div 10 = 7$ et $7 \\times 7 = 49$. ✓\nc) À $50$ km/h : $5 \\times 5 = 25$ m. À $100$ km/h : $10 \\times 10 = 100$ m.\nd) La vitesse double, mais la distance est multipliée par $4$ : elle n'est pas proportionnelle à la vitesse. Sur le graphique, les points ne sont pas alignés : ils montent de plus en plus vite.\ne) $169 - 121 = 48$ m de freinage en moins, presque la moitié d'un terrain de football.\n⛔ Le piège au d) : croire qu'à vitesse double, la distance double et vaut $50$ m. Elle est multipliée par QUATRE : c'est pour cela que quelques km/h de trop coûtent cher.\nRéponse : $81$ m ; $70$ km/h ; $25$ m et $100$ m, donc pas proportionnel ; $48$ m de moins.",
           schema: graphe(
             [0, 140, 10, 2],
             [0, 180, 20, 2],
@@ -671,19 +671,19 @@ export const exercicesDependance4e: FicheExercicesData = {
         {
           titre: "La carte de patinoire",
           enonce:
-            "À la patinoire, l'entrée coûte $4{,}50$ €. On peut aussi acheter une carte à $30$ € pour l'année : l'entrée ne coûte alors plus que $2$ €. Sur le graphique : sans carte en bleu, avec la carte en orange.\na) Combien coûtent $8$ entrées sans carte ? Et avec la carte ?\nb) Et $20$ entrées ?\nc) Lire sur le graphique pour quel nombre d'entrées les deux formules coûtent le même prix. Le vérifier par le calcul.\nd) Chloé a $100$ € pour l'année. Combien d'entrées peut-elle faire au plus sans carte ? Et avec la carte ?",
+            "À la patinoire, l'entrée coûte $4{,}50$ €. On peut aussi acheter une carte à $30$ € pour l'année : l'entrée ne coûte alors plus que $2$ €. Sur le graphique : sans carte en bleu, avec la carte en orange.\na) Combien coûtent $8$ entrées sans carte ?\nb) Combien coûtent $8$ entrées avec la carte ?\nc) Combien coûtent $20$ entrées sans carte ?\nd) Combien coûtent $20$ entrées avec la carte ?\ne) Lire sur le graphique pour quel nombre d'entrées les deux formules coûtent le même prix.\nf) Vérifier ce nombre d'entrées par le calcul.\ng) Chloé a $100$ € pour l'année. Combien d'entrées peut-elle faire au plus sans carte ?\nh) Avec ses $100$ €, combien d'entrées Chloé peut-elle faire au plus avec la carte ?",
           reponses: [
-            { question: "a) sans", attendu: "36" },
-            { question: "a) carte", attendu: "46" },
-            { question: "b) sans", attendu: "90" },
-            { question: "b) carte", attendu: "70" },
-            { question: "c)", attendu: "12" },
-            { question: "d) sans", attendu: "22" },
-            { question: "d) carte", attendu: "35" },
+            { question: "a)", attendu: "36" },
+            { question: "b)", attendu: "46" },
+            { question: "c)", attendu: "90" },
+            { question: "d)", attendu: "70" },
+            { question: "e)", attendu: "12" },
+            { question: "g)", attendu: "22" },
+            { question: "h)", attendu: "35" },
           ],
           figure: graphe([0, 20, 1, 4], [0, 100, 5, 4], ["entrées", "prix (€)"], [{ pts: [[0, 0], [20, 90]] }, { pts: [[0, 30], [20, 70]], couleur: ORANGE }]),
           correction:
-            "a) Sans carte : $8 \\times 4{,}5 = 36$ €. Avec la carte : $30 + 8 \\times 2 = 46$ €. Pour $8$ entrées, mieux vaut ne pas prendre la carte.\nb) Sans carte : $20 \\times 4{,}5 = 90$ €. Avec la carte : $30 + 20 \\times 2 = 70$ €. Pour $20$ entrées, la carte fait gagner $20$ €.\nc) Les deux droites se croisent au-dessus de $12$ entrées, à la hauteur de $54$ €. Vérification : $12 \\times 4{,}5 = 54$ et $30 + 12 \\times 2 = 54$. ✓ Avant $12$ entrées, la droite bleue est en dessous : c'est moins cher sans carte. Après, c'est l'orange : la carte devient rentable à partir de $13$ entrées.\nd) Sans carte : $100 \\div 4{,}5$ donne $22$ et un reste, donc $22$ entrées au plus ($22 \\times 4{,}5 = 99$). Avec la carte : il reste $100 - 30 = 70$ € après l'achat de la carte, et $70 \\div 2 = 35$ entrées.\n⛔ Le piège : chercher LA formule la moins chère. Il n'y en a pas en soi : la réponse dépend du nombre d'entrées, et elle change à $12$.\nRéponse : $36$ € et $46$ € ; $90$ € et $70$ € ; $12$ entrées, pour $54$ € ; $22$ entrées sans carte, $35$ avec la carte.",
+            "a) Sans carte : $8 \\times 4{,}5 = 36$ €.\nb) Avec la carte : $30 + 8 \\times 2 = 46$ €. Pour $8$ entrées, mieux vaut ne pas prendre la carte.\nc) Sans carte : $20 \\times 4{,}5 = 90$ €.\nd) Avec la carte : $30 + 20 \\times 2 = 70$ €. Pour $20$ entrées, la carte fait gagner $20$ €.\ne) Les deux droites se croisent au-dessus de $12$ entrées, à la hauteur de $54$ €.\nf) Vérification : $12 \\times 4{,}5 = 54$ et $30 + 12 \\times 2 = 54$. ✓ Avant $12$ entrées, la droite bleue est en dessous : c'est moins cher sans carte. Après, c'est l'orange : la carte devient rentable à partir de $13$ entrées.\ng) Sans carte : $100 \\div 4{,}5$ donne $22$ et un reste, donc $22$ entrées au plus ($22 \\times 4{,}5 = 99$).\nh) Avec la carte : il reste $100 - 30 = 70$ € après l'achat de la carte, et $70 \\div 2 = 35$ entrées.\n⛔ Le piège : chercher LA formule la moins chère. Il n'y en a pas en soi : la réponse dépend du nombre d'entrées, et elle change à $12$.\nRéponse : a) $36$ € ; b) $46$ € ; c) $90$ € ; d) $70$ € ; e) $12$ entrées, pour $54$ € ; f) $54$ € dans les deux cas ; g) $22$ entrées sans carte ; h) $35$ entrées avec la carte.",
           schema: graphe([0, 20, 1, 4], [0, 100, 5, 4], ["entrées", "prix (€)"], [{ pts: [[0, 0], [20, 90]] }, { pts: [[0, 30], [20, 70]], couleur: ORANGE }], [[12, 54]]),
           micros: ["fonction_defi", "fonction_probleme", "fonction_graphique_lire", "fonction_changer_mode"],
         },

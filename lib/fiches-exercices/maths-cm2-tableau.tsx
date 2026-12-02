@@ -292,14 +292,14 @@ export const exercicesTableauCm2: FicheExercicesData = {
         },
         {
           enonce:
-            "Trois classes collectent du vieux papier pour le recycler. Le tableau donne les kilos (kg) collectés.\na) Combien de kilos le CM2 a-t-il collectés en tout ?\nb) Combien de kilos dans tout le tableau ?\nc) Vérifie d'une autre façon : fais le total de chaque colonne, puis ajoute ces totaux. Que trouves-tu ?",
+            "Trois classes collectent du vieux papier pour le recycler. Le tableau donne les kilos (kg) collectés.\na) Combien de kilos le CM2 a-t-il collectés en tout ?\nb) Combien de kilos dans tout le tableau ?\nc) Pour vérifier d'une autre façon, calcule le total de chaque colonne.\nd) Ajoute ces trois totaux.\ne) Que remarques-tu en comparant avec le b) ?",
           figure: grille(["classe", "sept.", "oct.", "nov."], [
             ["CE2", "7", "10", "11"],
             ["CM1", "12", "15", "9"],
             ["CM2", "18", "14", "16"],
           ]),
           correction:
-            "a) Ligne « CM2 » : 18 + 14 + 16 = 48 kg.\nb) Je fais le total de chaque ligne.\nCE2 : 7 + 10 + 11 = 28 kg. CM1 : 12 + 15 + 9 = 36 kg. CM2 : 48 kg.\nPuis j'additionne les trois totaux : 28 + 36 + 48 = 112 kg.\nc) Je fais le total de chaque colonne.\nSeptembre : 7 + 12 + 18 = 37. Octobre : 10 + 15 + 14 = 39. Novembre : 11 + 9 + 16 = 36.\n37 + 39 + 36 = 112 kg. Je trouve le même total : il est juste.\n⛔ Le piège : oublier une ligne. Je coche chaque case quand je l'ajoute.\nRéponse : a) 48 kg ; b) 112 kg ; c) 112 kg, le même total.",
+            "a) Ligne « CM2 » : 18 + 14 + 16 = 48 kg.\nb) Je fais le total de chaque ligne.\nCE2 : 7 + 10 + 11 = 28 kg. CM1 : 12 + 15 + 9 = 36 kg. CM2 : 48 kg.\nPuis j'additionne les trois totaux : 28 + 36 + 48 = 112 kg.\nc) Je fais le total de chaque colonne.\nSeptembre : 7 + 12 + 18 = 37. Octobre : 10 + 15 + 14 = 39. Novembre : 11 + 9 + 16 = 36.\nd) 37 + 39 + 36 = 112 kg.\ne) Je trouve le même total qu'au b) : il est juste.\n⛔ Le piège : oublier une ligne. Je coche chaque case quand je l'ajoute.\nRéponse : a) 48 kg ; b) 112 kg ; c) 37, 39 et 36 kg ; d) 112 kg ; e) le même total.",
           schema: ecranSeulement(
             grille(["classe", "sept.", "oct.", "nov.", "total"], [
               ["CE2", "7", "10", "11", "28"],
@@ -311,7 +311,8 @@ export const exercicesTableauCm2: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "48" },
             { question: "b)", attendu: "112" },
-            { question: "c)", attendu: "112" },
+            { question: "c)", attendu: "37 ; 39 ; 36", ordre: true },
+            { question: "d)", attendu: "112" },
           ],
           micros: ["tableau_defi"],
         },
@@ -383,9 +384,9 @@ export const exercicesTableauCm2: FicheExercicesData = {
         },
         {
           enonce:
-            "Le cuisinier de la cantine propose deux plats : poisson ou végétarien. Il note les choix.\nLundi : 46 poissons et 38 végétariens.\nMardi : 29 poissons et 55 végétariens.\nJeudi : 33 végétariens et 51 poissons.\nVendredi : 40 poissons et 44 végétariens.\na) Range ces nombres dans un tableau, avec une colonne « total ». Quel nombre écris-tu dans la case « jeudi, poisson » ?\nb) Chaque jour, 84 élèves mangent à la cantine. Tes totaux collent-ils ?\nc) Quel jour le plat végétarien a-t-il eu le plus de succès ?\nd) Sur les quatre jours, quel plat a été le plus choisi ?",
+            "Le cuisinier de la cantine propose deux plats : poisson ou végétarien. Il note les choix.\nLundi : 46 poissons et 38 végétariens.\nMardi : 29 poissons et 55 végétariens.\nJeudi : 33 végétariens et 51 poissons.\nVendredi : 40 poissons et 44 végétariens.\na) Range ces nombres dans un tableau, avec une colonne « total ».\nb) Quel nombre écris-tu dans la case « jeudi, poisson » ?\nc) Chaque jour, 84 élèves mangent à la cantine. Tes totaux collent-ils ?\nd) Quel jour le plat végétarien a-t-il eu le plus de succès ?\ne) Sur les quatre jours, quel plat a été le plus choisi ?",
           correction:
-            "a) Une ligne par jour. Trois colonnes : poisson, végétarien, total.\nJeudi : attention, le végétarien est donné en premier.\nJ'écris 51 dans « poisson » et 33 dans « végétarien ».\nb) Lundi : 46 + 38 = 84. Mardi : 29 + 55 = 84.\nJeudi : 51 + 33 = 84. Vendredi : 40 + 44 = 84.\nChaque total fait 84 : le tableau est juste.\nc) Colonne « végétarien » : 38, 55, 33, 44. Le plus grand est 55 : mardi.\nd) Poisson : 46 + 29 + 51 + 40 = 166. Végétarien : 38 + 55 + 33 + 44 = 170.\nLe végétarien gagne, de 170 − 166 = 4 repas.\n⛔ Le piège au d) : compter les jours gagnés. Chaque plat gagne deux jours, mais les totaux ne sont pas égaux.\nRéponse : a) 51 ; b) oui ; c) mardi ; d) le végétarien.",
+            "a) Une ligne par jour. Trois colonnes : poisson, végétarien, total.\nb) Jeudi : attention, le végétarien est donné en premier.\nJ'écris 51 dans « poisson » et 33 dans « végétarien ».\nc) Lundi : 46 + 38 = 84. Mardi : 29 + 55 = 84.\nJeudi : 51 + 33 = 84. Vendredi : 40 + 44 = 84.\nChaque total fait 84 : le tableau est juste.\nd) Colonne « végétarien » : 38, 55, 33, 44. Le plus grand est 55 : mardi.\ne) Poisson : 46 + 29 + 51 + 40 = 166. Végétarien : 38 + 55 + 33 + 44 = 170.\nLe végétarien gagne, de 170 − 166 = 4 repas.\n⛔ Le piège au e) : compter les jours gagnés. Chaque plat gagne deux jours, mais les totaux ne sont pas égaux.\nRéponse : a) le tableau ; b) 51 ; c) oui ; d) mardi ; e) le végétarien.",
           schema: ecranSeulement(
             grille(["jour", "poisson", "végétarien", "total"], [
               ["lun.", "46", "38", "84"],
@@ -396,16 +397,16 @@ export const exercicesTableauCm2: FicheExercicesData = {
             ], { total: true, cases: [[2, 1], [2, 2]] }),
           ),
           reponses: [
-            { question: "a)", attendu: "51" },
-            { question: "b)", attendu: "oui" },
-            { question: "c)", attendu: "mardi" },
-            { question: "d)", attendu: ["végétarien", "le végétarien", "le plat végétarien"] },
+            { question: "b)", attendu: "51" },
+            { question: "c)", attendu: "oui" },
+            { question: "d)", attendu: "mardi" },
+            { question: "e)", attendu: ["végétarien", "le végétarien", "le plat végétarien"] },
           ],
           micros: ["tableau_completer", "tableau_interpreter"],
         },
         {
           enonce:
-            "Trois classes font un défi lecture. Le tableau donne les livres lus. Cinq cases sont effacées.\na) Combien de livres le CE2 a-t-il lus en février ?\nb) Combien le CM1 en a-t-il lus en janvier ?\nc) Complète le total du CM2, puis le total de janvier.\nd) Complète la dernière case. Vérifie-la de deux façons.",
+            "Trois classes font un défi lecture. Le tableau donne les livres lus. Cinq cases sont effacées.\na) Combien de livres le CE2 a-t-il lus en février ?\nb) Combien le CM1 en a-t-il lus en janvier ?\nc) Complète le total du CM2.\nd) Complète le total de janvier.\ne) Complète la dernière case.\nf) Vérifie cette dernière case d'une autre façon.",
           figure: grille(["classe", "janvier", "février", "total"], [
             ["CE2", "34", "?", "71"],
             ["CM1", "?", "42", "80"],
@@ -413,7 +414,7 @@ export const exercicesTableauCm2: FicheExercicesData = {
             ["total", "?", "118", "?"],
           ], { total: true }),
           correction:
-            "a) Ligne « CE2 » : le total est 71, et janvier vaut 34.\n71 − 34 = 37 livres en février.\nb) Ligne « CM1 » : 80 − 42 = 38 livres en janvier.\nc) Total du CM2 : 45 + 39 = 84.\nTotal de janvier : je descends la colonne. 34 + 38 + 45 = 117.\nd) La dernière case, c'est le total de tout le tableau.\nPar la colonne « total » : 71 + 80 + 84 = 235.\nPar la ligne « total » : 117 + 118 = 235.\nLes deux calculs donnent 235 : c'est juste.\nJe vérifie aussi février : 37 + 42 + 39 = 118. Le total colle.\n⛔ Le piège au c) : calculer le total de janvier avant de connaître la case du CM1. Je trouve d'abord les cases, puis les totaux.\nRéponse : a) 37 ; b) 38 ; c) 84 et 117 ; d) 235.",
+            "a) Ligne « CE2 » : le total est 71, et janvier vaut 34.\n71 − 34 = 37 livres en février.\nb) Ligne « CM1 » : 80 − 42 = 38 livres en janvier.\nc) Total du CM2 : 45 + 39 = 84.\nd) Total de janvier : je descends la colonne. 34 + 38 + 45 = 117.\ne) La dernière case, c'est le total de tout le tableau.\nPar la colonne « total » : 71 + 80 + 84 = 235.\nf) Par la ligne « total » : 117 + 118 = 235.\nLes deux calculs donnent 235 : c'est juste.\nJe vérifie aussi février : 37 + 42 + 39 = 118. Le total colle.\n⛔ Le piège au d) : calculer le total de janvier avant de connaître la case du CM1. Je trouve d'abord les cases, puis les totaux.\nRéponse : a) 37 ; b) 38 ; c) 84 ; d) 117 ; e) 235 ; f) 235 aussi.",
           schema: ecranSeulement(
             grille(["classe", "janvier", "février", "total"], [
               ["CE2", "34", "37", "71"],
@@ -425,8 +426,9 @@ export const exercicesTableauCm2: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "37" },
             { question: "b)", attendu: "38" },
-            { question: "c)", attendu: "84 ; 117", ordre: true },
-            { question: "d)", attendu: "235" },
+            { question: "c)", attendu: "84" },
+            { question: "d)", attendu: "117" },
+            { question: "e)", attendu: "235" },
           ],
           micros: ["tableau_completer", "tableau_defi"],
         },
@@ -537,9 +539,9 @@ export const exercicesTableauCm2: FicheExercicesData = {
         },
         {
           enonce:
-            "Inès, Malo et Sacha jouent à un jeu en trois manches.\nInès marque 25, puis 18, puis 30 points.\nMalo marque 32, puis 29, puis 9 points.\nSacha marque 14, puis 27, puis 21 points.\na) Range ces scores dans un tableau. Une ligne par joueur, une colonne par manche. Quel score lis-tu sur la ligne de Malo, dans la colonne de la 3e manche ?\nb) Combien de manches Malo a-t-il gagnées ?\nc) Calcule le total d'Inès, puis de Malo, puis de Sacha.\nd) Qui gagne la partie ? Avec combien de points d'avance ?",
+            "Inès, Malo et Sacha jouent à un jeu en trois manches.\nInès marque 25, puis 18, puis 30 points.\nMalo marque 32, puis 29, puis 9 points.\nSacha marque 14, puis 27, puis 21 points.\na) Range ces scores dans un tableau. Une ligne par joueur, une colonne par manche.\nb) Quel score lis-tu sur la ligne de Malo, dans la colonne de la 3e manche ?\nc) Combien de manches Malo a-t-il gagnées ?\nd) Calcule le total de chaque joueur : Inès, Malo et Sacha.\ne) Qui gagne la partie ?\nf) Combien de points d'avance le gagnant a-t-il sur le deuxième ?",
           correction:
-            "a) Trois lignes : Inès, Malo, Sacha. Trois colonnes : 1re, 2e et 3e manche.\nSur la ligne de Malo, la 3e manche vaut 9.\nb) Manche 1 : 25, 32, 14. Malo gagne avec 32.\nManche 2 : 18, 29, 27. Malo gagne avec 29.\nManche 3 : 30, 9, 21. Inès gagne avec 30.\nMalo a gagné 2 manches.\nc) Inès : 25 + 18 + 30 = 73. Malo : 32 + 29 + 9 = 70. Sacha : 14 + 27 + 21 = 62.\nd) Le plus grand total est 73 : Inès gagne.\nSon avance sur Malo : 73 − 70 = 3 points.\n⛔ Le piège : donner la victoire à Malo, qui a gagné le plus de manches. Le gagnant a le plus grand TOTAL.\nRéponse : a) 9 ; b) 2 manches ; c) 73, 70 et 62 ; d) Inès, avec 3 points d'avance.",
+            "a) Trois lignes : Inès, Malo, Sacha. Trois colonnes : 1re, 2e et 3e manche.\nb) Sur la ligne de Malo, la 3e manche vaut 9.\nc) Manche 1 : 25, 32, 14. Malo gagne avec 32.\nManche 2 : 18, 29, 27. Malo gagne avec 29.\nManche 3 : 30, 9, 21. Inès gagne avec 30.\nMalo a gagné 2 manches.\nd) Inès : 25 + 18 + 30 = 73. Malo : 32 + 29 + 9 = 70. Sacha : 14 + 27 + 21 = 62.\ne) Le plus grand total est 73 : Inès gagne.\nf) Son avance sur Malo : 73 − 70 = 3 points.\n⛔ Le piège : donner la victoire à Malo, qui a gagné le plus de manches. Le gagnant a le plus grand TOTAL.\nRéponse : a) le tableau ; b) 9 ; c) 2 manches ; d) 73, 70 et 62 ; e) Inès ; f) 3 points d'avance.",
           schema: ecranSeulement(
             grille(["joueur", "1re", "2e", "3e", "total"], [
               ["Inès", "25", "18", "30", "73"],
@@ -548,11 +550,11 @@ export const exercicesTableauCm2: FicheExercicesData = {
             ], { cases: [[0, 4]] }),
           ),
           reponses: [
-            { question: "a)", attendu: "9" },
-            { question: "b)", attendu: "2" },
-            { question: "c)", attendu: "73 ; 70 ; 62", ordre: true },
-            { question: "d) qui", attendu: "Inès" },
-            { question: "d) avance", attendu: "3" },
+            { question: "b)", attendu: "9" },
+            { question: "c)", attendu: "2" },
+            { question: "d)", attendu: "73 ; 70 ; 62", ordre: true },
+            { question: "e)", attendu: "Inès" },
+            { question: "f)", attendu: "3" },
           ],
           micros: ["tableau_completer", "tableau_defi"],
         },
@@ -573,7 +575,7 @@ export const exercicesTableauCm2: FicheExercicesData = {
         {
           titre: "Le tableau des médailles",
           enonce:
-            "Une journaliste sportive écrit un article sur les Jeux olympiques de Paris 2024. Voici les vraies médailles de quatre pays.\na) Combien de médailles d'argent pour la France ?\nb) Calcule le total de médailles de chaque pays, dans l'ordre du tableau.\nc) Le classement officiel range les pays par l'or. Range ces quatre pays de cette façon. Quel pays est premier ?\nd) Range-les maintenant par le total de médailles. Quel pays est premier ?\ne) Dans ce classement par le total, à quelle place est le Japon ?",
+            "Une journaliste sportive écrit un article sur les Jeux olympiques de Paris 2024. Voici les vraies médailles de quatre pays.\na) Combien de médailles d'argent pour la France ?\nb) Calcule le total de médailles de chaque pays, dans l'ordre du tableau.\nc) Le classement officiel range les pays par l'or. Range ces quatre pays de cette façon.\nd) Dans ce classement par l'or, quel pays est premier ?\ne) Range-les maintenant par le total de médailles.\nf) Dans ce classement par le total, quel pays est premier ?\ng) Dans ce classement par le total, à quelle place est le Japon ?",
           figure: grille(["pays", "or", "argent", "bronze"], [
             ["France", "16", "26", "22"],
             ["Royaume-Uni", "14", "22", "29"],
@@ -581,7 +583,7 @@ export const exercicesTableauCm2: FicheExercicesData = {
             ["Japon", "20", "12", "13"],
           ]),
           correction:
-            "a) Ligne « France », colonne « argent » : 26.\nb) J'additionne chaque ligne.\nFrance : 16 + 26 + 22 = 64. Royaume-Uni : 14 + 22 + 29 = 65.\nAustralie : 18 + 19 + 16 = 53. Japon : 20 + 12 + 13 = 45.\nc) Colonne « or » : Japon 20, Australie 18, France 16, Royaume-Uni 14.\nL'ordre est : Japon, Australie, France, Royaume-Uni. Le premier est le Japon.\nd) Les totaux : Royaume-Uni 65, France 64, Australie 53, Japon 45.\nL'ordre est : Royaume-Uni, France, Australie, Japon. Le premier est le Royaume-Uni.\ne) Par le total, le Japon est 4e sur 4 : dernier ! Par l'or, il était premier.\nLe tableau ne change pas. C'est la règle qui change le classement.\n⛔ Le piège : croire qu'un classement est le seul possible. Je lis toujours sa règle.\nRéponse : a) 26 ; b) 64, 65, 53 et 45 ; c) le Japon ; d) le Royaume-Uni ; e) 4e, dernier.",
+            "a) Ligne « France », colonne « argent » : 26.\nb) J'additionne chaque ligne.\nFrance : 16 + 26 + 22 = 64. Royaume-Uni : 14 + 22 + 29 = 65.\nAustralie : 18 + 19 + 16 = 53. Japon : 20 + 12 + 13 = 45.\nc) Colonne « or » : Japon 20, Australie 18, France 16, Royaume-Uni 14.\nL'ordre est : Japon, Australie, France, Royaume-Uni.\nd) Le premier est le Japon.\ne) Les totaux : Royaume-Uni 65, France 64, Australie 53, Japon 45.\nL'ordre est : Royaume-Uni, France, Australie, Japon.\nf) Le premier est le Royaume-Uni.\ng) Par le total, le Japon est 4e sur 4 : dernier ! Par l'or, il était premier.\nLe tableau ne change pas. C'est la règle qui change le classement.\n⛔ Le piège : croire qu'un classement est le seul possible. Je lis toujours sa règle.\nRéponse : a) 26 ; b) 64, 65, 53 et 45 ; c) Japon, Australie, France, Royaume-Uni ; d) le Japon ; e) Royaume-Uni, France, Australie, Japon ; f) le Royaume-Uni ; g) 4e, dernier.",
           schema: ecranSeulement(
             grille(["pays", "or", "total"], [
               ["Japon", "20", "45"],
@@ -593,16 +595,18 @@ export const exercicesTableauCm2: FicheExercicesData = {
           reponses: [
             { question: "a)", attendu: "26" },
             { question: "b)", attendu: "64 ; 65 ; 53 ; 45", ordre: true },
-            { question: "c)", attendu: ["Japon", "le Japon"] },
-            { question: "d)", attendu: ["Royaume-Uni", "le Royaume-Uni", "Royaume Uni", "le Royaume Uni"] },
-            { question: "e)", attendu: ["4", "4e", "4eme", "dernier"] },
+            { question: "c)", attendu: "Japon ; Australie ; France ; Royaume-Uni", ordre: true },
+            { question: "d)", attendu: ["Japon", "le Japon"] },
+            { question: "e)", attendu: "Royaume-Uni ; France ; Australie ; Japon", ordre: true },
+            { question: "f)", attendu: ["Royaume-Uni", "le Royaume-Uni", "Royaume Uni", "le Royaume Uni"] },
+            { question: "g)", attendu: ["4", "4e", "4eme", "dernier"] },
           ],
           micros: ["tableau_lire", "tableau_interpreter", "tableau_defi"],
         },
         {
           titre: "Les adoptions de l'été",
           enonce:
-            "Une vétérinaire travaille dans un refuge pour animaux. Elle note les adoptions de l'été. Quatre cases sont effacées.\na) Combien de chiens adoptés en juillet ?\nb) Combien de chats adoptés en août ?\nc) Combien de chats adoptés en tout ?\nd) Combien d'animaux adoptés pendant tout l'été ? Vérifie de deux façons.\ne) Le refuge espérait 130 adoptions. Combien en manque-t-il ?",
+            "Une vétérinaire travaille dans un refuge pour animaux. Elle note les adoptions de l'été. Quatre cases sont effacées.\na) Combien de chiens adoptés en juillet ?\nb) Combien de chats adoptés en août ?\nc) Combien de chats adoptés en tout ?\nd) Avec la colonne « total », combien d'animaux adoptés pendant tout l'été ?\ne) Vérifie ce nombre avec la ligne « total ».\nf) Le refuge espérait 130 adoptions. Combien en manque-t-il ?",
           figure: grille(["animal", "juin", "juil.", "août", "total"], [
             ["chiens", "12", "?", "15", "41"],
             ["chats", "18", "23", "?", "?"],
@@ -610,7 +614,7 @@ export const exercicesTableauCm2: FicheExercicesData = {
             ["total", "34", "43", "38", "?"],
           ], { total: true }),
           correction:
-            "a) Ligne « chiens » : le total est 41.\nJ'enlève les mois connus : 41 − 12 − 15 = 14 chiens.\nb) La ligne des chats a deux cases effacées. Je passe par la colonne « août ».\nLe total d'août est 38 : 38 − 15 − 5 = 18 chats.\nc) Ligne « chats » : 18 + 23 + 18 = 59 chats.\nd) Par la colonne « total » : 41 + 59 + 15 = 115.\nPar la ligne « total » : 34 + 43 + 38 = 115.\nLes deux calculs donnent 115 : c'est juste.\ne) 130 − 115 = 15 adoptions manquent.\n⛔ Le piège au b) : chercher les chats par leur ligne. Elle a deux trous : je prends la colonne qui n'en a qu'un.\nRéponse : a) 14 ; b) 18 ; c) 59 ; d) 115 ; e) 15.",
+            "a) Ligne « chiens » : le total est 41.\nJ'enlève les mois connus : 41 − 12 − 15 = 14 chiens.\nb) La ligne des chats a deux cases effacées. Je passe par la colonne « août ».\nLe total d'août est 38 : 38 − 15 − 5 = 18 chats.\nc) Ligne « chats » : 18 + 23 + 18 = 59 chats.\nd) Par la colonne « total » : 41 + 59 + 15 = 115.\ne) Par la ligne « total » : 34 + 43 + 38 = 115.\nLes deux calculs donnent 115 : c'est juste.\nf) 130 − 115 = 15 adoptions manquent.\n⛔ Le piège au b) : chercher les chats par leur ligne. Elle a deux trous : je prends la colonne qui n'en a qu'un.\nRéponse : a) 14 ; b) 18 ; c) 59 ; d) 115 ; e) 115, c'est juste ; f) 15.",
           schema: ecranSeulement(
             grille(["animal", "juin", "juil.", "août", "total"], [
               ["chiens", "12", "14", "15", "41"],
@@ -624,7 +628,8 @@ export const exercicesTableauCm2: FicheExercicesData = {
             { question: "b)", attendu: "18" },
             { question: "c)", attendu: "59" },
             { question: "d)", attendu: "115" },
-            { question: "e)", attendu: "15" },
+            { question: "e)", attendu: "115" },
+            { question: "f)", attendu: "15" },
           ],
           micros: ["tableau_completer", "tableau_defi"],
         },
@@ -659,9 +664,9 @@ export const exercicesTableauCm2: FicheExercicesData = {
         {
           titre: "Les panneaux solaires de l'école",
           enonce:
-            "Un technicien relève l'électricité produite par les panneaux solaires de l'école. Il la compte en kWh, une unité d'énergie.\nCantine : 85 en avril, 110 en mai, 125 en juin.\nGymnase : 140 en avril, 175 en mai, 190 en juin.\nClasses : 60 en avril, 72 en mai, 81 en juin.\na) Range ces relevés dans un tableau. Combien de kWh en avril, pour les trois bâtiments ensemble ?\nb) Quel mois a produit le plus ?\nc) L'objectif était 1 000 kWh sur les trois mois. Est-il atteint ?\nd) Le technicien dit : « Le gymnase produit plus que la cantine et les classes réunies. » A-t-il raison ?",
+            "Un technicien relève l'électricité produite par les panneaux solaires de l'école. Il la compte en kWh, une unité d'énergie.\nCantine : 85 en avril, 110 en mai, 125 en juin.\nGymnase : 140 en avril, 175 en mai, 190 en juin.\nClasses : 60 en avril, 72 en mai, 81 en juin.\na) Range ces relevés dans un tableau.\nb) Combien de kWh en avril, pour les trois bâtiments ensemble ?\nc) Quel mois a produit le plus ?\nd) L'objectif était 1 000 kWh sur les trois mois. Est-il atteint ?\ne) Le technicien dit : « Le gymnase produit plus que la cantine et les classes réunies. » A-t-il raison ?",
           correction:
-            "a) Une ligne par bâtiment, une colonne par mois.\nJe fais le total de la colonne « avril » : 85 + 140 + 60 = 285 kWh.\nb) Je fais le total des autres colonnes.\nAvril : 285. Mai : 110 + 175 + 72 = 357. Juin : 125 + 190 + 81 = 396.\nLe plus grand est 396 : juin.\nc) 285 + 357 + 396 = 1 038 kWh.\n1 038 est plus grand que 1 000 : l'objectif est atteint, avec 38 kWh de plus.\nd) Gymnase : 140 + 175 + 190 = 505.\nCantine : 85 + 110 + 125 = 320. Classes : 60 + 72 + 81 = 213.\nCantine et classes réunies : 320 + 213 = 533.\n505 est plus petit que 533 : il a tort.\nContrôle : 505 + 533 = 1 038. Je retrouve le total.\n⛔ Le piège au d) : comparer le gymnase à un seul bâtiment. « Réunies » veut dire : j'additionne les deux autres.\nRéponse : a) 285 kWh ; b) juin ; c) oui, 1 038 kWh ; d) non.",
+            "a) Une ligne par bâtiment, une colonne par mois.\nb) Je fais le total de la colonne « avril » : 85 + 140 + 60 = 285 kWh.\nc) Je fais le total des autres colonnes.\nAvril : 285. Mai : 110 + 175 + 72 = 357. Juin : 125 + 190 + 81 = 396.\nLe plus grand est 396 : juin.\nd) 285 + 357 + 396 = 1 038 kWh.\n1 038 est plus grand que 1 000 : l'objectif est atteint, avec 38 kWh de plus.\ne) Gymnase : 140 + 175 + 190 = 505.\nCantine : 85 + 110 + 125 = 320. Classes : 60 + 72 + 81 = 213.\nCantine et classes réunies : 320 + 213 = 533.\n505 est plus petit que 533 : il a tort.\nContrôle : 505 + 533 = 1 038. Je retrouve le total.\n⛔ Le piège au e) : comparer le gymnase à un seul bâtiment. « Réunies » veut dire : j'additionne les deux autres.\nRéponse : a) le tableau ; b) 285 kWh ; c) juin ; d) oui, 1 038 kWh ; e) non.",
           schema: ecranSeulement(
             grille(["bâtiment", "avril", "mai", "juin", "total"], [
               ["cantine", "85", "110", "125", "320"],
@@ -671,10 +676,10 @@ export const exercicesTableauCm2: FicheExercicesData = {
             ], { total: true, cases: [[3, 3], [3, 4]] }),
           ),
           reponses: [
-            { question: "a)", attendu: "285" },
-            { question: "b)", attendu: "juin" },
-            { question: "c)", attendu: "oui" },
-            { question: "d)", attendu: "non" },
+            { question: "b)", attendu: "285" },
+            { question: "c)", attendu: "juin" },
+            { question: "d)", attendu: "oui" },
+            { question: "e)", attendu: "non" },
           ],
           micros: ["tableau_completer", "tableau_interpreter", "tableau_defi"],
         },

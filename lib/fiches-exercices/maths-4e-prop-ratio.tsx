@@ -404,14 +404,15 @@ export const exercicesRatio4e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Cette saison, une équipe de volley a gagné $24$ matchs et en a perdu $16$.\na) Écris le ratio gagnés : perdus, puis simplifie-le.\nb) Écris le ratio perdus : gagnés.\nc) Écris le ratio gagnés : joués, simplifié.",
+          enonce: "Cette saison, une équipe de volley a gagné $24$ matchs et en a perdu $16$.\na) Écris le ratio gagnés : perdus.\nb) Simplifie ce ratio.\nc) Écris le ratio perdus : gagnés.\nd) Écris le ratio gagnés : joués, simplifié.",
           reponses: [
-            { question: "a)", attendu: ["3 : 2"], exact: true },
-            { question: "b)", attendu: "2 : 3" },
-            { question: "c)", attendu: ["3 : 5"], exact: true },
+            { question: "a)", attendu: ["24 : 16"], exact: true },
+            { question: "b)", attendu: ["3 : 2"], exact: true },
+            { question: "c)", attendu: "2 : 3" },
+            { question: "d)", attendu: ["3 : 5"], exact: true },
           ],
           correction:
-            "a) J'écris les nombres dans l'ordre demandé, les matchs gagnés d'abord : $24 : 16$.\nJe cherche le plus grand nombre qui divise $24$ et $16$ : c'est $8$.\n$24 \\div 8 = 3$ et $16 \\div 8 = 2$. Le ratio simplifié est $3 : 2$.\nb) L'ordre change, le ratio aussi : perdus : gagnés $= 2 : 3$.\nc) L'équipe a joué $24 + 16 = 40$ matchs. Gagnés : joués $= 24 : 40$ ; en divisant par $8$, c'est $3 : 5$.\n⭐ Sur la barre : $5$ parts de $8$ matchs, $3$ parts gagnées et $2$ perdues.\n⛔ Le piège : simplifier en SOUSTRAYANT. Enlever $14$ aux deux nombres donne $10 : 2$, soit $5$ victoires pour $1$ défaite : ce n'est plus la même équipe.\nRéponse : a) $3 : 2$ ; b) $2 : 3$ ; c) $3 : 5$.",
+            "a) J'écris les nombres dans l'ordre demandé, les matchs gagnés d'abord : $24 : 16$.\nb) Je cherche le plus grand nombre qui divise $24$ et $16$ : c'est $8$.\n$24 \\div 8 = 3$ et $16 \\div 8 = 2$. Le ratio simplifié est $3 : 2$.\nc) L'ordre change, le ratio aussi : perdus : gagnés $= 2 : 3$.\nd) L'équipe a joué $24 + 16 = 40$ matchs. Gagnés : joués $= 24 : 40$ ; en divisant par $8$, c'est $3 : 5$.\n⭐ Sur la barre : $5$ parts de $8$ matchs, $3$ parts gagnées et $2$ perdues.\n⛔ Le piège : simplifier en SOUSTRAYANT. Enlever $14$ aux deux nombres donne $10 : 2$, soit $5$ victoires pour $1$ défaite : ce n'est plus la même équipe.\nRéponse : a) $24 : 16$ ; b) $3 : 2$ ; c) $2 : 3$ ; d) $3 : 5$.",
           schema: barre([{ nom: "gagnés", parts: 3, valeur: "24" }, { nom: "perdus", parts: 2, valeur: "16" }], "40 matchs", "8 matchs"),
           micros: ["prop_rapport"],
         },
@@ -532,11 +533,11 @@ export const exercicesRatio4e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "Au triathlon, on enchaîne natation, vélo et course à pied. Le tableau donne les distances de deux formats officiels.\na) Écris le ratio natation : vélo : course du format olympique avec des nombres entiers, le plus simple possible.\nb) Le format sprint respecte-t-il le même ratio ? Justifie avec des quotients.\nc) Un triathlon longue distance fait environ $3{,}8$ km de natation, $180$ km de vélo et $42{,}2$ km de course. Respecte-t-il ce ratio ?",
+          enonce: "Au triathlon, on enchaîne natation, vélo et course à pied. Le tableau donne les distances de deux formats officiels.\na) Écris le ratio natation : vélo : course du format olympique avec des nombres entiers, le plus simple possible.\nb) Le format sprint respecte-t-il le même ratio ?\nc) Justifie ta réponse au b) avec des quotients.\nd) Un triathlon longue distance fait environ $3{,}8$ km de natation, $180$ km de vélo et $42{,}2$ km de course. Respecte-t-il ce ratio ?",
           reponses: [
             { question: "a)", attendu: ["3 : 80 : 20"], exact: true },
             { question: "b)", attendu: ["oui", "vrai"] },
-            { question: "c)", attendu: ["non", "faux"] },
+            { question: "d)", attendu: ["non", "faux"] },
           ],
           figure: table(["épreuve", "olympique", "sprint"], [
             ["natation (km)", "1,5", "0,75"],
@@ -544,7 +545,7 @@ export const exercicesRatio4e: FicheExercicesData = {
             ["course (km)", "10", "5"],
           ]),
           correction:
-            "a) J'écris $1{,}5 : 40 : 10$. Pour enlever la virgule, je multiplie les TROIS nombres par $2$ : $3 : 80 : 20$. Aucun nombre plus grand que $1$ ne divise à la fois $3$, $80$ et $20$ : c'est le plus simple.\nb) Je divise chaque distance du sprint par sa part : $0{,}75 \\div 3 = 0{,}25$ ; $20 \\div 80 = 0{,}25$ ; $5 \\div 20 = 0{,}25$. Les trois quotients sont égaux : oui, c'est le même ratio. Le sprint est la moitié de l'olympique.\nc) $3{,}8 \\div 3 \\approx 1{,}27$ et $180 \\div 80 = 2{,}25$. Deux quotients différents suffisent : non. Le vélo y prend beaucoup plus de place.\n⛔ Le piège : multiplier seulement $1{,}5$ par $2$ et écrire $3 : 40 : 10$. Pour garder un ratio, on multiplie TOUS ses nombres par le même nombre.\nRéponse : a) $3 : 80 : 20$ ; b) oui ; c) non.",
+            "a) J'écris $1{,}5 : 40 : 10$. Pour enlever la virgule, je multiplie les TROIS nombres par $2$ : $3 : 80 : 20$. Aucun nombre plus grand que $1$ ne divise à la fois $3$, $80$ et $20$ : c'est le plus simple.\nb) Oui.\nc) Je divise chaque distance du sprint par sa part : $0{,}75 \\div 3 = 0{,}25$ ; $20 \\div 80 = 0{,}25$ ; $5 \\div 20 = 0{,}25$. Les trois quotients sont égaux : oui, c'est le même ratio. Le sprint est la moitié de l'olympique.\nd) $3{,}8 \\div 3 \\approx 1{,}27$ et $180 \\div 80 = 2{,}25$. Deux quotients différents suffisent : non. Le vélo y prend beaucoup plus de place.\n⛔ Le piège : multiplier seulement $1{,}5$ par $2$ et écrire $3 : 40 : 10$. Pour garder un ratio, on multiplie TOUS ses nombres par le même nombre.\nRéponse : a) $3 : 80 : 20$ ; b) oui ; c) les trois quotients valent $0{,}25$ ; d) non.",
           schema: ecranSeulement(
             table(["distance ÷ part", "olympique", "sprint"], [
               ["natation ÷ 3", "0,5", "0,25"],
@@ -555,28 +556,29 @@ export const exercicesRatio4e: FicheExercicesData = {
           micros: ["prop_ratio_trois", "prop_ratio_quotients"],
         },
         {
-          enonce: "Dans une réserve naturelle, le ratio flamants : hérons est $7 : 4$. Les ornithologues comptent $27$ flamants de plus que de hérons.\na) Combien de parts cet écart représente-t-il ?\nb) Combien y a-t-il de flamants ? De hérons ? D'oiseaux de ces deux espèces en tout ?",
+          enonce: "Dans une réserve naturelle, le ratio flamants : hérons est $7 : 4$. Les ornithologues comptent $27$ flamants de plus que de hérons.\na) Combien de parts cet écart représente-t-il ?\nb) Combien y a-t-il de flamants ?\nc) Combien y a-t-il de hérons ?\nd) Combien y a-t-il d'oiseaux de ces deux espèces en tout ?",
           reponses: [
             { question: "a)", attendu: "3" },
-            { question: "b) flam", attendu: "63" },
-            { question: "b) hér", attendu: "36" },
-            { question: "b) total", attendu: "99" },
+            { question: "b)", attendu: "63" },
+            { question: "c)", attendu: "36" },
+            { question: "d)", attendu: "99" },
           ],
           figure: comparer([{ nom: "flamants", parts: 7, valeur: "?" }, { nom: "hérons", parts: 4, valeur: "?" }], "", "27"),
           correction:
-            "a) Les flamants ont $7$ parts, les hérons $4$ : l'écart est de $7 - 4 = 3$ parts.\nb) Ces $3$ parts valent $27$ oiseaux : une part vaut $27 \\div 3 = 9$.\nFlamants : $7 \\times 9 = 63$. Hérons : $4 \\times 9 = 36$. En tout : $63 + 36 = 99$ oiseaux.\n⭐ Contrôle : $63 - 36 = 27$, et $\\dfrac{63}{7} = \\dfrac{36}{4} = 9$.\n⛔ Le piège : prendre $27$ pour le nombre de hérons, ou diviser $27$ par $7$. L'écart n'est aucune des deux quantités : c'est un nombre de PARTS, ici $3$.\nRéponse : a) $3$ parts ; b) $63$ flamants, $36$ hérons, $99$ oiseaux.",
+            "a) Les flamants ont $7$ parts, les hérons $4$ : l'écart est de $7 - 4 = 3$ parts.\nb) Ces $3$ parts valent $27$ oiseaux : une part vaut $27 \\div 3 = 9$.\nFlamants : $7 \\times 9 = 63$.\nc) Hérons : $4 \\times 9 = 36$.\nd) En tout : $63 + 36 = 99$ oiseaux.\n⭐ Contrôle : $63 - 36 = 27$, et $\\dfrac{63}{7} = \\dfrac{36}{4} = 9$.\n⛔ Le piège : prendre $27$ pour le nombre de hérons, ou diviser $27$ par $7$. L'écart n'est aucune des deux quantités : c'est un nombre de PARTS, ici $3$.\nRéponse : a) $3$ parts ; b) $63$ flamants ; c) $36$ hérons ; d) $99$ oiseaux.",
           schema: ecranSeulement(comparer([{ nom: "flamants", parts: 7, valeur: "63" }, { nom: "hérons", parts: 4, valeur: "36" }], "9", "27")),
           micros: ["prop_ratio_defi", "prop_ratio_partager"],
         },
         {
-          enonce: "Deux maraîchers louent ensemble un tracteur pour la saison : $1\\,200$ €. Paul l'utilise $15$ jours, Anne $25$ jours. Ils partagent le prix selon le ratio de leurs jours d'utilisation.\na) Écris le ratio Paul : Anne, et simplifie-le.\nb) Combien paie chacun ?",
+          enonce: "Deux maraîchers louent ensemble un tracteur pour la saison : $1\\,200$ €. Paul l'utilise $15$ jours, Anne $25$ jours. Ils partagent le prix selon le ratio de leurs jours d'utilisation.\na) Écris le ratio Paul : Anne.\nb) Simplifie ce ratio.\nc) Combien paie chacun ?",
           reponses: [
-            { question: "a)", attendu: ["3 : 5"], exact: true },
-            { question: "b) Paul", attendu: "450" },
-            { question: "b) Anne", attendu: "750" },
+            { question: "a)", attendu: ["15 : 25"], exact: true },
+            { question: "b)", attendu: ["3 : 5"], exact: true },
+            { question: "c) Paul", attendu: "450" },
+            { question: "c) Anne", attendu: "750" },
           ],
           correction:
-            "a) Paul : Anne $= 15 : 25$. Je divise les deux nombres par $5$ : $15 : 25 = 3 : 5$.\nb) $3 + 5 = 8$ parts. Une part vaut $1\\,200 \\div 8 = 150$ €.\nPaul : $3 \\times 150 = 450$ €. Anne : $5 \\times 150 = 750$ €.\n⭐ Contrôle : $450 + 750 = 1\\,200$. Autre chemin : le tracteur a servi $15 + 25 = 40$ jours, un jour coûte $1\\,200 \\div 40 = 30$ €, et $15 \\times 30 = 450$.\n⛔ Le piège : partager selon $25 : 15$, dans le mauvais ordre. Paul paierait $750$ € pour $15$ jours : la part d'Anne.\nRéponse : a) $3 : 5$ ; b) Paul paie $450$ €, Anne $750$ €.",
+            "a) Paul : Anne $= 15 : 25$.\nb) Je divise les deux nombres par $5$ : $15 : 25 = 3 : 5$.\nc) $3 + 5 = 8$ parts. Une part vaut $1\\,200 \\div 8 = 150$ €.\nPaul : $3 \\times 150 = 450$ €. Anne : $5 \\times 150 = 750$ €.\n⭐ Contrôle : $450 + 750 = 1\\,200$. Autre chemin : le tracteur a servi $15 + 25 = 40$ jours, un jour coûte $1\\,200 \\div 40 = 30$ €, et $15 \\times 30 = 450$.\n⛔ Le piège : partager selon $25 : 15$, dans le mauvais ordre. Paul paierait $750$ € pour $15$ jours : la part d'Anne.\nRéponse : a) $15 : 25$ ; b) $3 : 5$ ; c) Paul paie $450$ €, Anne $750$ €.",
           schema: ecranSeulement(barre([{ nom: "Paul", parts: 3, valeur: "450 €" }, { nom: "Anne", parts: 5, valeur: "750 €" }], "1 200 €", "150 €")),
           micros: ["prop_rapport", "prop_ratio_partager"],
         },
@@ -611,16 +613,17 @@ export const exercicesRatio4e: FicheExercicesData = {
           micros: ["prop_ratio_quotients", "prop_ratio_defi"],
         },
         {
-          enonce: "Une ferme cultive $12$ ha de blé, $8$ ha de maïs et $20$ ha de prairie.\na) Écris le ratio blé : maïs : prairie, et simplifie-le.\nb) La ferme s'agrandit : elle a maintenant $50$ ha en tout, toujours dans le même ratio. Combien d'hectares de chaque culture ?\nc) De combien d'hectares la prairie a-t-elle grandi ?",
+          enonce: "Une ferme cultive $12$ ha de blé, $8$ ha de maïs et $20$ ha de prairie.\na) Écris le ratio blé : maïs : prairie.\nb) Simplifie ce ratio.\nc) La ferme s'agrandit : elle a maintenant $50$ ha en tout, toujours dans le même ratio. Combien d'hectares de chaque culture ?\nd) De combien d'hectares la prairie a-t-elle grandi ?",
           reponses: [
-            { question: "a)", attendu: ["3 : 2 : 5"], exact: true },
-            { question: "b) blé", attendu: "15" },
-            { question: "b) maïs", attendu: "10" },
-            { question: "b) prair", attendu: "25" },
-            { question: "c)", attendu: "5" },
+            { question: "a)", attendu: ["12 : 8 : 20"], exact: true },
+            { question: "b)", attendu: ["3 : 2 : 5"], exact: true },
+            { question: "c) blé", attendu: "15" },
+            { question: "c) maïs", attendu: "10" },
+            { question: "c) prair", attendu: "25" },
+            { question: "d)", attendu: "5" },
           ],
           correction:
-            "a) $12 : 8 : 20$. Les trois nombres se divisent par $4$ : $3 : 2 : 5$.\nb) $3 + 2 + 5 = 10$ parts pour $50$ ha : une part vaut $50 \\div 10 = 5$ ha.\nBlé : $3 \\times 5 = 15$ ha. Maïs : $2 \\times 5 = 10$ ha. Prairie : $5 \\times 5 = 25$ ha.\n⭐ Contrôle : $15 + 10 + 25 = 50$.\nc) $25 - 20 = 5$ ha de plus.\n⛔ Le piège : donner les $10$ ha nouveaux à une seule culture, ou les partager en trois. Pour garder le ratio, chaque culture grandit selon SES parts : $3$, $2$ et $5$ ha de plus.\nRéponse : a) $3 : 2 : 5$ ; b) $15$ ha de blé, $10$ ha de maïs, $25$ ha de prairie ; c) $5$ ha.",
+            "a) $12 : 8 : 20$.\nb) Les trois nombres se divisent par $4$ : $3 : 2 : 5$.\nc) $3 + 2 + 5 = 10$ parts pour $50$ ha : une part vaut $50 \\div 10 = 5$ ha.\nBlé : $3 \\times 5 = 15$ ha. Maïs : $2 \\times 5 = 10$ ha. Prairie : $5 \\times 5 = 25$ ha.\n⭐ Contrôle : $15 + 10 + 25 = 50$.\nd) $25 - 20 = 5$ ha de plus.\n⛔ Le piège : donner les $10$ ha nouveaux à une seule culture, ou les partager en trois. Pour garder le ratio, chaque culture grandit selon SES parts : $3$, $2$ et $5$ ha de plus.\nRéponse : a) $12 : 8 : 20$ ; b) $3 : 2 : 5$ ; c) $15$ ha de blé, $10$ ha de maïs, $25$ ha de prairie ; d) $5$ ha.",
           schema: ecranSeulement(barre([{ nom: "blé", parts: 3, valeur: "15 ha" }, { nom: "maïs", parts: 2, valeur: "10 ha" }, { nom: "prairie", parts: 5, valeur: "25 ha" }], "50 ha", "5 ha")),
           micros: ["prop_ratio_trois", "prop_ratio_partager"],
         },
@@ -643,7 +646,7 @@ export const exercicesRatio4e: FicheExercicesData = {
           micros: ["prop_ratio_defi", "prop_ratio_trois"],
         },
         {
-          enonce: "Pour un thé glacé, Léo mélange du thé concentré et de l'eau dans le ratio thé : eau $= 2 : 7$. Mia utilise le ratio $3 : 10$.\na) Lequel des deux thés glacés a le goût de thé le plus fort ? Justifie.\nb) Tom dit : « Celui de Léo, car l'écart est plus petit : $7 - 2 = 5$ contre $10 - 3 = 7$. » Pourquoi a-t-il tort ?",
+          enonce: "Pour un thé glacé, Léo mélange du thé concentré et de l'eau dans le ratio thé : eau $= 2 : 7$. Mia utilise le ratio $3 : 10$.\na) Lequel des deux thés glacés a le goût de thé le plus fort ?\nb) Justifie ta réponse au a).\nc) Tom dit : « Celui de Léo, car l'écart est plus petit : $7 - 2 = 5$ contre $10 - 3 = 7$. » Pourquoi a-t-il tort ?",
           reponses: [
             { question: "a)", attendu: ["Mia", "celui de Mia"] },
           ],
@@ -652,7 +655,7 @@ export const exercicesRatio4e: FicheExercicesData = {
             barre([{ nom: "thé", parts: 3, valeur: "" }, { nom: "eau", parts: 10, valeur: "" }], "Mia", ""),
           ),
           correction:
-            "a) Pour comparer, je ramène les deux mélanges à la même quantité de thé : $6$ parts, un multiple de $2$ et de $3$.\nLéo : $2 : 7 = 6 : 21$. Mia : $3 : 10 = 6 : 20$.\nPour autant de thé, Mia met moins d'eau : son thé glacé est le plus fort.\n⭐ Autre chemin : la part de thé dans tout le mélange. Léo : $2$ parts sur $2 + 7 = 9$ ; Mia : $3$ parts sur $3 + 10 = 13$. Or $\\dfrac{2}{9} = \\dfrac{26}{117}$ et $\\dfrac{3}{13} = \\dfrac{27}{117}$ : la part de Mia est plus grande.\nb) L'écart ne dit pas la force du goût. Si Léo double son mélange, $4 : 14$, l'écart passe à $10$, et pourtant le goût ne change pas. Un ratio se compare en multipliant, pas en soustrayant.\n⛔ Le piège : comparer les écarts, comme Tom. Ou comparer seulement les quantités d'eau, $7$ et $10$, sans regarder le thé.\nRéponse : a) celui de Mia ; b) l'écart change quand on double le mélange, le goût non.",
+            "a) Celui de Mia.\nb) Pour comparer, je ramène les deux mélanges à la même quantité de thé : $6$ parts, un multiple de $2$ et de $3$.\nLéo : $2 : 7 = 6 : 21$. Mia : $3 : 10 = 6 : 20$.\nPour autant de thé, Mia met moins d'eau : son thé glacé est le plus fort.\n⭐ Autre chemin : la part de thé dans tout le mélange. Léo : $2$ parts sur $2 + 7 = 9$ ; Mia : $3$ parts sur $3 + 10 = 13$. Or $\\dfrac{2}{9} = \\dfrac{26}{117}$ et $\\dfrac{3}{13} = \\dfrac{27}{117}$ : la part de Mia est plus grande.\nc) L'écart ne dit pas la force du goût. Si Léo double son mélange, $4 : 14$, l'écart passe à $10$, et pourtant le goût ne change pas. Un ratio se compare en multipliant, pas en soustrayant.\n⛔ Le piège : comparer les écarts, comme Tom. Ou comparer seulement les quantités d'eau, $7$ et $10$, sans regarder le thé.\nRéponse : a) celui de Mia ; b) pour $6$ parts de thé, Mia met $20$ parts d'eau et Léo $21$ ; c) l'écart change quand on double le mélange, le goût non.",
           micros: ["prop_rapport", "prop_ratio_defi"],
         },
       ],
@@ -671,35 +674,35 @@ export const exercicesRatio4e: FicheExercicesData = {
         {
           titre: "Le braquet du vélo",
           enonce:
-            "Sur un vélo, la chaîne relie le plateau (à la pédale) au pignon (à la roue arrière). Quand le plateau tourne, chacune de ses dents entraîne une dent du pignon. Ici, le plateau a $50$ dents et le pignon $20$ dents.\na) Écris le ratio plateau : pignon des nombres de dents, simplifié.\nb) Quand la pédale fait $2$ tours, combien de tours fait la roue ? Et pour $1$ tour de pédale ?\nc) À chaque tour, la roue avance de $2{,}1$ m (chiffre d'un modèle). Quelle distance le vélo parcourt-il pour un tour de pédale ?\nd) Léa pédale à $80$ tours par minute. Quelle distance parcourt-elle en une minute ? En une heure, en km ?\ne) Pour monter une côte, elle veut que la roue fasse exactement $2$ tours quand la pédale en fait $1$, avec un plateau de $34$ dents. Combien de dents faut-il au pignon ?",
+            "Sur un vélo, la chaîne relie le plateau (à la pédale) au pignon (à la roue arrière). Quand le plateau tourne, chacune de ses dents entraîne une dent du pignon. Ici, le plateau a $50$ dents et le pignon $20$ dents.\na) Écris le ratio plateau : pignon des nombres de dents, simplifié.\nb) Quand la pédale fait $2$ tours, combien de tours fait la roue ?\nc) Quand la pédale fait $1$ tour, combien de tours fait la roue ?\nd) À chaque tour, la roue avance de $2{,}1$ m (chiffre d'un modèle). Quelle distance le vélo parcourt-il pour un tour de pédale ?\ne) Léa pédale à $80$ tours par minute. Quelle distance parcourt-elle en une minute ?\nf) À ce rythme, quelle distance Léa parcourt-elle en une heure, en km ?\ng) Pour monter une côte, elle veut que la roue fasse exactement $2$ tours quand la pédale en fait $1$, avec un plateau de $34$ dents. Combien de dents faut-il au pignon ?",
           reponses: [
             { question: "a)", attendu: ["5 : 2"], exact: true },
-            { question: "b) 2 t", attendu: "5" },
-            { question: "b) 1 t", attendu: "2,5" },
-            { question: "c)", attendu: "5,25" },
-            { question: "d) min", attendu: "420" },
-            { question: "d) km", attendu: "25,2", unite: "km" },
-            { question: "e)", attendu: "17" },
+            { question: "b)", attendu: "5" },
+            { question: "c)", attendu: "2,5" },
+            { question: "d)", attendu: "5,25" },
+            { question: "e)", attendu: "420" },
+            { question: "f)", attendu: "25,2", unite: "km" },
+            { question: "g)", attendu: "17" },
           ],
           figure: engrenages(50, 20),
           correction:
-            "a) $50 : 20$ ; je divise par $10$ : $50 : 20 = 5 : 2$.\nb) $2$ tours de pédale font passer $2 \\times 50 = 100$ dents. Le pignon a $20$ dents : la roue fait $100 \\div 20 = 5$ tours.\nPour $1$ tour de pédale : $5 \\div 2 = 2{,}5$ tours de roue. Le ratio pédale : roue des tours est donc $2 : 5$, à l'envers du ratio des dents. Avec les quotients : si $p$ compte les tours de pédale et $r$ ceux de la roue, $\\dfrac{p}{2} = \\dfrac{r}{5}$.\nc) $2{,}5 \\times 2{,}1 = 5{,}25$ m par tour de pédale.\nd) $80 \\times 5{,}25 = 420$ m en une minute. En une heure : $420 \\times 60 = 25\\,200$ m, soit $25{,}2$ km.\ne) La roue doit faire $2$ tours pour $1$ tour de pédale : le plateau doit avoir deux fois plus de dents que le pignon, le ratio plateau : pignon $2 : 1$. $34 \\div 2 = 17$ dents.\n⛔ Le piège du b) : croire que la roue tourne moins vite parce que le pignon est plus petit. Un tour du petit pignon demande moins de dents : il en fait PLUS.\nRéponse : a) $5 : 2$ ; b) $5$ tours, et $2{,}5$ tours pour un tour de pédale ; c) $5{,}25$ m ; d) $420$ m, et $25{,}2$ km en une heure ; e) $17$ dents.",
+            "a) $50 : 20$ ; je divise par $10$ : $50 : 20 = 5 : 2$.\nb) $2$ tours de pédale font passer $2 \\times 50 = 100$ dents. Le pignon a $20$ dents : la roue fait $100 \\div 20 = 5$ tours.\nc) Pour $1$ tour de pédale : $5 \\div 2 = 2{,}5$ tours de roue. Le ratio pédale : roue des tours est donc $2 : 5$, à l'envers du ratio des dents. Avec les quotients : si $p$ compte les tours de pédale et $r$ ceux de la roue, $\\dfrac{p}{2} = \\dfrac{r}{5}$.\nd) $2{,}5 \\times 2{,}1 = 5{,}25$ m par tour de pédale.\ne) $80 \\times 5{,}25 = 420$ m en une minute.\nf) En une heure : $420 \\times 60 = 25\\,200$ m, soit $25{,}2$ km.\ng) La roue doit faire $2$ tours pour $1$ tour de pédale : le plateau doit avoir deux fois plus de dents que le pignon, le ratio plateau : pignon $2 : 1$. $34 \\div 2 = 17$ dents.\n⛔ Le piège du b) : croire que la roue tourne moins vite parce que le pignon est plus petit. Un tour du petit pignon demande moins de dents : il en fait PLUS.\nRéponse : a) $5 : 2$ ; b) $5$ tours ; c) $2{,}5$ tours pour un tour de pédale ; d) $5{,}25$ m ; e) $420$ m ; f) $25{,}2$ km en une heure ; g) $17$ dents.",
           micros: ["prop_rapport", "prop_ratio_quotients", "prop_ratio_defi"],
         },
         {
           titre: "La prairie fleurie",
           enonce:
-            "Pour semer une prairie fleurie, une commune achète un mélange de graines : graminées, trèfles et fleurs sauvages, dans le ratio graminées : trèfles : fleurs $= 6 : 3 : 1$, en masse (chiffres d'un modèle).\na) Un sac pèse $2{,}5$ kg. Quelle masse de chaque sorte de graines contient-il ?\nb) Pour les abeilles, la commune veut plus de fleurs : le ratio $6 : 3 : 2$. Quelle masse de graines de fleurs doit-elle ajouter au sac, sans rien enlever ?\nc) Combien pèse alors le sac ? Et quelle masse de graines de fleurs contiendrait un sac de $5{,}5$ kg de ce nouveau mélange ?",
+            "Pour semer une prairie fleurie, une commune achète un mélange de graines : graminées, trèfles et fleurs sauvages, dans le ratio graminées : trèfles : fleurs $= 6 : 3 : 1$, en masse (chiffres d'un modèle).\na) Un sac pèse $2{,}5$ kg. Quelle masse de chaque sorte de graines contient-il ?\nb) Pour les abeilles, la commune veut plus de fleurs : le ratio $6 : 3 : 2$. Quelle masse de graines de fleurs doit-elle ajouter au sac, sans rien enlever ?\nc) Combien pèse alors le sac ?\nd) Quelle masse de graines de fleurs contiendrait un sac de $5{,}5$ kg de ce nouveau mélange ?",
           reponses: [
             { question: "a) gram", attendu: "1,5" },
             { question: "a) trèf", attendu: "0,75" },
             { question: "a) fleur", attendu: "0,25" },
             { question: "b)", attendu: "0,25" },
-            { question: "c) sac", attendu: "2,75" },
-            { question: "c) fleur", attendu: "1" },
+            { question: "c)", attendu: "2,75" },
+            { question: "d)", attendu: "1" },
           ],
           correction:
-            "a) $6 + 3 + 1 = 10$ parts pour $2{,}5$ kg : une part pèse $2{,}5 \\div 10 = 0{,}25$ kg.\nGraminées : $6 \\times 0{,}25 = 1{,}5$ kg. Trèfles : $3 \\times 0{,}25 = 0{,}75$ kg. Fleurs : $1 \\times 0{,}25 = 0{,}25$ kg.\nb) Les graminées et les trèfles ne bougent pas. Dans $6 : 3 : 2$, les graminées font encore $6$ parts : une part pèse encore $1{,}5 \\div 6 = 0{,}25$ kg.\nLes fleurs doivent faire $2$ parts : $2 \\times 0{,}25 = 0{,}5$ kg. Il y en a $0{,}25$ kg : il faut ajouter $0{,}5 - 0{,}25 = 0{,}25$ kg.\nc) $2{,}5 + 0{,}25 = 2{,}75$ kg. Le nouveau ratio compte $6 + 3 + 2 = 11$ parts. Dans un sac de $5{,}5$ kg, une part pèse $5{,}5 \\div 11 = 0{,}5$ kg, et les fleurs $2 \\times 0{,}5 = 1$ kg.\n⛔ Le piège du b) : repartager les $2{,}5$ kg en $11$ parts. Il faudrait alors ENLEVER des graminées. Ici, on ajoute seulement des fleurs : ce sont les graminées, qui ne bougent pas, qui fixent la valeur d'une part.\nRéponse : a) $1{,}5$ kg de graminées, $0{,}75$ kg de trèfles, $0{,}25$ kg de fleurs ; b) $0{,}25$ kg de fleurs ; c) $2{,}75$ kg, et $1$ kg de fleurs dans le sac de $5{,}5$ kg.",
+            "a) $6 + 3 + 1 = 10$ parts pour $2{,}5$ kg : une part pèse $2{,}5 \\div 10 = 0{,}25$ kg.\nGraminées : $6 \\times 0{,}25 = 1{,}5$ kg. Trèfles : $3 \\times 0{,}25 = 0{,}75$ kg. Fleurs : $1 \\times 0{,}25 = 0{,}25$ kg.\nb) Les graminées et les trèfles ne bougent pas. Dans $6 : 3 : 2$, les graminées font encore $6$ parts : une part pèse encore $1{,}5 \\div 6 = 0{,}25$ kg.\nLes fleurs doivent faire $2$ parts : $2 \\times 0{,}25 = 0{,}5$ kg. Il y en a $0{,}25$ kg : il faut ajouter $0{,}5 - 0{,}25 = 0{,}25$ kg.\nc) $2{,}5 + 0{,}25 = 2{,}75$ kg.\nd) Le nouveau ratio compte $6 + 3 + 2 = 11$ parts. Dans un sac de $5{,}5$ kg, une part pèse $5{,}5 \\div 11 = 0{,}5$ kg, et les fleurs $2 \\times 0{,}5 = 1$ kg.\n⛔ Le piège du b) : repartager les $2{,}5$ kg en $11$ parts. Il faudrait alors ENLEVER des graminées. Ici, on ajoute seulement des fleurs : ce sont les graminées, qui ne bougent pas, qui fixent la valeur d'une part.\nRéponse : a) $1{,}5$ kg de graminées, $0{,}75$ kg de trèfles, $0{,}25$ kg de fleurs ; b) $0{,}25$ kg de fleurs ; c) $2{,}75$ kg ; d) $1$ kg de fleurs dans le sac de $5{,}5$ kg.",
           schema: comparer([{ nom: "graminées", parts: 6, valeur: "1,5 kg" }, { nom: "trèfles", parts: 3, valeur: "0,75 kg" }, { nom: "fleurs", parts: 1, valeur: "0,25 kg" }], "0,25 kg", ""),
           micros: ["prop_ratio_trois", "prop_ratio_partager", "prop_ratio_defi"],
         },
@@ -724,16 +727,16 @@ export const exercicesRatio4e: FicheExercicesData = {
         {
           titre: "L'eau, atome par atome",
           enonce:
-            "Dans l'eau, l'hydrogène et l'oxygène sont toujours dans le même ratio de masses : hydrogène : oxygène $= 1 : 8$ (en arrondissant).\na) Quelle masse d'hydrogène et quelle masse d'oxygène y a-t-il dans $900$ g d'eau ?\nb) Dans une expérience, on fait réagir $40$ g d'hydrogène avec $400$ g d'oxygène pour former de l'eau. Quelle masse d'eau obtient-on au plus ? Que reste-t-il ?\nc) Une molécule d'eau contient $2$ atomes d'hydrogène et $1$ atome d'oxygène. Combien de fois un atome d'oxygène est-il plus lourd qu'un atome d'hydrogène ?",
+            "Dans l'eau, l'hydrogène et l'oxygène sont toujours dans le même ratio de masses : hydrogène : oxygène $= 1 : 8$ (en arrondissant).\na) Quelle masse d'hydrogène y a-t-il dans $900$ g d'eau ?\nb) Quelle masse d'oxygène y a-t-il dans $900$ g d'eau ?\nc) Dans une expérience, on fait réagir $40$ g d'hydrogène avec $400$ g d'oxygène pour former de l'eau. Quelle masse d'eau obtient-on au plus ?\nd) Après cette expérience, quelle masse de gaz reste-t-il sans avoir réagi ?\ne) Une molécule d'eau contient $2$ atomes d'hydrogène et $1$ atome d'oxygène. Combien de fois un atome d'oxygène est-il plus lourd qu'un atome d'hydrogène ?",
           reponses: [
-            { question: "a) H", attendu: "100" },
-            { question: "a) O", attendu: "800" },
-            { question: "b) eau", attendu: "360" },
-            { question: "b) reste", attendu: "80" },
-            { question: "c)", attendu: "16" },
+            { question: "a)", attendu: "100" },
+            { question: "b)", attendu: "800" },
+            { question: "c)", attendu: "360" },
+            { question: "d)", attendu: "80" },
+            { question: "e)", attendu: "16" },
           ],
           correction:
-            "a) $1 + 8 = 9$ parts pour $900$ g : une part pèse $900 \\div 9 = 100$ g. Hydrogène : $1$ part, $100$ g. Oxygène : $8 \\times 100 = 800$ g.\nb) Les $40$ g d'hydrogène font $1$ part : il leur faut $8 \\times 40 = 320$ g d'oxygène. On en a $400$ g : c'est assez, et il en reste $400 - 320 = 80$ g.\nL'eau formée pèse $40 + 320 = 360$ g.\nc) Dans une molécule, les deux atomes d'hydrogène pèsent ensemble $1$ part, l'atome d'oxygène $8$ parts. Un seul atome d'hydrogène pèse donc une demi-part : l'oxygène est $8 \\times 2 = 16$ fois plus lourd.\n⛔ Le piège du b) : tout additionner, $40 + 400 = 440$ g d'eau. Le ratio $1 : 8$ décide : l'hydrogène est épuisé le premier, et l'oxygène en trop ne devient pas de l'eau.\n⛔ Le piège du c) : répondre $8$. Le ratio $1 : 8$ compare DEUX atomes d'hydrogène à un atome d'oxygène.\nRéponse : a) $100$ g d'hydrogène et $800$ g d'oxygène ; b) $360$ g d'eau, et il reste $80$ g d'oxygène ; c) $16$ fois plus lourd.",
+            "a) $1 + 8 = 9$ parts pour $900$ g : une part pèse $900 \\div 9 = 100$ g. Hydrogène : $1$ part, $100$ g.\nb) Oxygène : $8 \\times 100 = 800$ g.\nc) Les $40$ g d'hydrogène font $1$ part : il leur faut $8 \\times 40 = 320$ g d'oxygène. On en a $400$ g : c'est assez. L'eau formée pèse $40 + 320 = 360$ g.\nd) Il reste $400 - 320 = 80$ g d'oxygène.\ne) Dans une molécule, les deux atomes d'hydrogène pèsent ensemble $1$ part, l'atome d'oxygène $8$ parts. Un seul atome d'hydrogène pèse donc une demi-part : l'oxygène est $8 \\times 2 = 16$ fois plus lourd.\n⛔ Le piège du c) : tout additionner, $40 + 400 = 440$ g d'eau. Le ratio $1 : 8$ décide : l'hydrogène est épuisé le premier, et l'oxygène en trop ne devient pas de l'eau.\n⛔ Le piège du e) : répondre $8$. Le ratio $1 : 8$ compare DEUX atomes d'hydrogène à un atome d'oxygène.\nRéponse : a) $100$ g d'hydrogène ; b) $800$ g d'oxygène ; c) $360$ g d'eau ; d) il reste $80$ g d'oxygène ; e) $16$ fois plus lourd.",
           schema: comparer([{ nom: "hydrogène", parts: 1, valeur: "100 g" }, { nom: "oxygène", parts: 8, valeur: "800 g" }], "100 g", ""),
           micros: ["prop_rapport", "prop_ratio_partager", "prop_ratio_defi"],
         },

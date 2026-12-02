@@ -196,15 +196,15 @@ export const exercicesPuissances4e: FicheExercicesData = {
       exercices: [
         {
           enonce:
-            "a) Écris sous la forme d'une puissance : $6 \\times 6 \\times 6 \\times 6 \\times 6$.\nb) Écris sous la forme d'une puissance : $(-4) \\times (-4)$.\nc) Dans $11^4$, quelle est la base ? Quel est l'exposant ? Écris le produit.",
+            "a) Écris sous la forme d'une puissance : $6 \\times 6 \\times 6 \\times 6 \\times 6$.\nb) Écris sous la forme d'une puissance : $(-4) \\times (-4)$.\nc) Dans $11^4$, quelle est la base ?\nd) Dans $11^4$, quel est l'exposant ?\ne) Écris $11^4$ sous la forme d'un produit.",
           reponses: [
             { question: "a)", attendu: ["6^5"], exact: true },
             { question: "b)", attendu: ["(-4)^2"], exact: true },
-            { question: "c) base", attendu: "11" },
-            { question: "c) expo.", attendu: "4" },
+            { question: "c)", attendu: "11" },
+            { question: "d)", attendu: "4" },
           ],
           correction:
-            "a) Je compte les facteurs : le $6$ apparaît cinq fois, donc $6 \\times 6 \\times 6 \\times 6 \\times 6 = 6^5$.\nb) Le nombre répété est $-4$ tout entier : je garde les parenthèses, $(-4) \\times (-4) = (-4)^2$.\nc) La base est $11$, le nombre répété ; l'exposant est $4$, le nombre de facteurs : $11^4 = 11 \\times 11 \\times 11 \\times 11$.\n⛔ Le piège : écrire $6 \\times 5$ au lieu de $6^5$. L'exposant COMPTE les facteurs, il n'en est pas un : $6 \\times 5 = 30$, alors que $6^5 = 7\\,776$.\nRéponse : a) $6^5$ ; b) $(-4)^2$ ; c) base $11$, exposant $4$.",
+            "a) Je compte les facteurs : le $6$ apparaît cinq fois, donc $6 \\times 6 \\times 6 \\times 6 \\times 6 = 6^5$.\nb) Le nombre répété est $-4$ tout entier : je garde les parenthèses, $(-4) \\times (-4) = (-4)^2$.\nc) La base est $11$, le nombre répété.\nd) L'exposant est $4$, le nombre de facteurs.\ne) $11^4 = 11 \\times 11 \\times 11 \\times 11$.\n⛔ Le piège : écrire $6 \\times 5$ au lieu de $6^5$. L'exposant COMPTE les facteurs, il n'en est pas un : $6 \\times 5 = 30$, alors que $6^5 = 7\\,776$.\nRéponse : a) $6^5$ ; b) $(-4)^2$ ; c) base $11$ ; d) exposant $4$ ; e) $11 \\times 11 \\times 11 \\times 11$.",
           schema: tableau([
             ["Écriture", "6⁵", "(−4)²", "11⁴"],
             ["Base", "6", "−4", "11"],
@@ -529,15 +529,15 @@ export const exercicesPuissances4e: FicheExercicesData = {
         {
           titre: "Le parc éolien",
           enonce:
-            "Une éolienne terrestre produit environ $5 \\times 10^{6}$ kWh d'électricité par an. Un parc en compte $40$.\na) Combien de kWh le parc produit-il par an ? Donne le résultat en clair, puis en notation scientifique.\nb) Un foyer consomme environ $5 \\times 10^{3}$ kWh par an. Combien de foyers le parc peut-il alimenter ?\nc) En 2023, la France a consommé environ $4{,}5 \\times 10^{11}$ kWh d'électricité. Combien de parcs comme celui-ci faudrait-il pour tout produire ?",
+            "Une éolienne terrestre produit environ $5 \\times 10^{6}$ kWh d'électricité par an. Un parc en compte $40$.\na) Combien de kWh le parc produit-il par an ? Donne le résultat en clair.\nb) Écris ce résultat en notation scientifique.\nc) Un foyer consomme environ $5 \\times 10^{3}$ kWh par an. Combien de foyers le parc peut-il alimenter ?\nd) En 2023, la France a consommé environ $4{,}5 \\times 10^{11}$ kWh d'électricité. Combien de parcs comme celui-ci faudrait-il pour tout produire ?",
           reponses: [
-            { question: "a) clair", attendu: ["200000000"], exact: true },
-            { question: "a) sci.", attendu: ["2×10^8"], exact: true },
-            { question: "b)", attendu: "40000" },
-            { question: "c)", attendu: "2250" },
+            { question: "a)", attendu: ["200000000"], exact: true },
+            { question: "b)", attendu: ["2×10^8"], exact: true },
+            { question: "c)", attendu: "40000" },
+            { question: "d)", attendu: "2250" },
           ],
           correction:
-            "a) Production du parc $=$ nombre d'éoliennes $\\times$ production d'une éolienne. $5 \\times 10^{6} = 5\\,000\\,000$, donc $40 \\times 5\\,000\\,000 = 200\\,000\\,000$ kWh. En notation scientifique : $2 \\times 10^{8}$ kWh.\nb) Nombre de foyers $=$ production $\\div$ consommation d'un foyer. $200\\,000\\,000 \\div 5\\,000 = 40\\,000$ foyers.\n⭐ Contrôle : $40\\,000 \\times 5\\,000 = 200\\,000\\,000$.\nc) $4{,}5 \\times 10^{11} = 450\\,000\\,000\\,000$. Je retire huit zéros aux deux nombres : $450\\,000\\,000\\,000 \\div 200\\,000\\,000 = 4\\,500 \\div 2 = 2\\,250$ parcs.\n⛔ Le piège : dans c), diviser les nombres devant, $4{,}5 \\div 2 = 2{,}25$, et oublier les puissances de $10$. L'exposant dit la taille : $10^{11}$ contre $10^{8}$, trois rangs d'écart, mille fois plus.\nRéponse : a) $2 \\times 10^{8}$ kWh ; b) $40\\,000$ foyers ; c) environ $2\\,250$ parcs.",
+            "a) Production du parc $=$ nombre d'éoliennes $\\times$ production d'une éolienne. $5 \\times 10^{6} = 5\\,000\\,000$, donc $40 \\times 5\\,000\\,000 = 200\\,000\\,000$ kWh.\nb) En notation scientifique : $2 \\times 10^{8}$ kWh.\nc) Nombre de foyers $=$ production $\\div$ consommation d'un foyer. $200\\,000\\,000 \\div 5\\,000 = 40\\,000$ foyers.\n⭐ Contrôle : $40\\,000 \\times 5\\,000 = 200\\,000\\,000$.\nd) $4{,}5 \\times 10^{11} = 450\\,000\\,000\\,000$. Je retire huit zéros aux deux nombres : $450\\,000\\,000\\,000 \\div 200\\,000\\,000 = 4\\,500 \\div 2 = 2\\,250$ parcs.\n⛔ Le piège : dans d), diviser les nombres devant, $4{,}5 \\div 2 = 2{,}25$, et oublier les puissances de $10$. L'exposant dit la taille : $10^{11}$ contre $10^{8}$, trois rangs d'écart, mille fois plus.\nRéponse : a) $200\\,000\\,000$ kWh ; b) $2 \\times 10^{8}$ kWh ; c) $40\\,000$ foyers ; d) environ $2\\,250$ parcs.",
           schema: tableau([
             ["Qui ?", "Une éolienne", "Le parc", "Un foyer", "La France"],
             ["kWh par an", "5 × 10⁶", "2 × 10⁸", "5 × 10³", "4,5 × 10¹¹"],
@@ -586,17 +586,18 @@ export const exercicesPuissances4e: FicheExercicesData = {
         {
           titre: "Le tableau de Roland-Garros",
           enonce:
-            "Le tableau du simple messieurs de Roland-Garros compte $128$ joueurs. À chaque tour, les joueurs s'affrontent deux par deux et le perdant est éliminé.\na) Écris $128$ comme une puissance de $2$. Combien de tours faut-il pour désigner le vainqueur ?\nb) Combien de joueurs restent en quarts de finale, c'est-à-dire après $4$ tours ? Quelle fraction des $128$ joueurs est-ce ? Écris-la comme une puissance de $2$.\nc) Combien de matchs se jouent en tout ?\nd) Un tournoi de ping-pong réunit $1\\,024$ joueurs. Combien de tours faut-il ?",
+            "Le tableau du simple messieurs de Roland-Garros compte $128$ joueurs. À chaque tour, les joueurs s'affrontent deux par deux et le perdant est éliminé.\na) Écris $128$ comme une puissance de $2$.\nb) Combien de tours faut-il pour désigner le vainqueur ?\nc) Combien de joueurs restent en quarts de finale, c'est-à-dire après $4$ tours ?\nd) Quelle fraction des $128$ joueurs reste en quarts de finale ?\ne) Écris cette fraction comme une puissance de $2$.\nf) Combien de matchs se jouent en tout ?\ng) Un tournoi de ping-pong réunit $1\\,024$ joueurs. Combien de tours faut-il ?",
           reponses: [
-            { question: "a) 128", attendu: ["2^7"], exact: true },
-            { question: "a) tours", attendu: "7" },
-            { question: "b) nb", attendu: "8" },
-            { question: "b) frac.", attendu: ["2^(-4)"], exact: true },
-            { question: "c)", attendu: "127" },
-            { question: "d)", attendu: "10" },
+            { question: "a)", attendu: ["2^7"], exact: true },
+            { question: "b)", attendu: "7" },
+            { question: "c)", attendu: "8" },
+            { question: "d)", attendu: ["1/16", "8/128"] },
+            { question: "e)", attendu: ["2^(-4)"], exact: true },
+            { question: "f)", attendu: "127" },
+            { question: "g)", attendu: "10" },
           ],
           correction:
-            "a) Je divise par $2$ jusqu'à $1$ : $128$, $64$, $32$, $16$, $8$, $4$, $2$, $1$. Sept divisions, donc sept facteurs $2$ : $128 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 2^7$. Chaque tour divise le nombre de joueurs par $2$ : il faut $7$ tours.\nb) Après $4$ tours : $128 \\div 2 \\div 2 \\div 2 \\div 2 = 8$ joueurs. La fraction est $\\dfrac{8}{128} = \\dfrac{1}{16} = \\dfrac{1}{2^4} = 2^{-4}$.\nc) Chaque match élimine un joueur, et il faut en éliminer $127$ pour garder le vainqueur : $64 + 32 + 16 + 8 + 4 + 2 + 1 = 127$ matchs.\nd) Je double à partir de $1$ : $1\\,024 = 2^{10}$, donc $10$ tours. Huit fois plus de joueurs, et seulement trois tours de plus.\n⛔ Le piège : croire qu'il faut $64$ tours, ou $128$. Le nombre de tours est l'EXPOSANT, le nombre de divisions par $2$ : pas un nombre de joueurs.\nRéponse : a) $128 = 2^7$, soit $7$ tours ; b) $8$ joueurs, soit $2^{-4}$ du tableau ; c) $127$ matchs ; d) $10$ tours.",
+            "a) Je divise par $2$ jusqu'à $1$ : $128$, $64$, $32$, $16$, $8$, $4$, $2$, $1$. Sept divisions, donc sept facteurs $2$ : $128 = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 2^7$.\nb) Chaque tour divise le nombre de joueurs par $2$ : il faut $7$ tours.\nc) Après $4$ tours : $128 \\div 2 \\div 2 \\div 2 \\div 2 = 8$ joueurs.\nd) La fraction est $\\dfrac{8}{128} = \\dfrac{1}{16}$.\ne) $\\dfrac{1}{16} = \\dfrac{1}{2^4} = 2^{-4}$.\nf) Chaque match élimine un joueur, et il faut en éliminer $127$ pour garder le vainqueur : $64 + 32 + 16 + 8 + 4 + 2 + 1 = 127$ matchs.\ng) Je double à partir de $1$ : $1\\,024 = 2^{10}$, donc $10$ tours. Huit fois plus de joueurs, et seulement trois tours de plus.\n⛔ Le piège : croire qu'il faut $64$ tours, ou $128$. Le nombre de tours est l'EXPOSANT, le nombre de divisions par $2$ : pas un nombre de joueurs.\nRéponse : a) $128 = 2^7$ ; b) $7$ tours ; c) $8$ joueurs ; d) $\\dfrac{1}{16}$ du tableau ; e) $2^{-4}$ ; f) $127$ matchs ; g) $10$ tours.",
           schema: (
             <div className="space-y-3">
               {tableau([

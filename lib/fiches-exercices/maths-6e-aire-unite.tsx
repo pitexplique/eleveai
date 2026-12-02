@@ -432,10 +432,11 @@ export const exercicesAireUnite6e: FicheExercicesData = {
           micros: ["aire_convertir"],
         },
         {
-          enonce: "Un carreau de faïence est un carré de $20$ cm de côté.\na) Combien de carrés de $1$ dm de côté contient-il ? Donne son aire en dm².\nb) On veut couvrir $2$ m² de mur. Combien de carreaux faut-il ?",
+          enonce: "Un carreau de faïence est un carré de $20$ cm de côté.\na) Combien de carrés de $1$ dm de côté contient-il ?\nb) Quelle est son aire en dm² ?\nc) On veut couvrir $2$ m² de mur. Combien de carreaux faut-il ?",
           reponses: [
-            { question: "a)", attendu: "4", unite: "dm²" },
-            { question: "b)", attendu: "50" },
+            { question: "a)", attendu: "4" },
+            { question: "b)", attendu: "4", unite: "dm²" },
+            { question: "c)", attendu: "50" },
           ],
           figure: plan("cm", [
             { grille: [0, 0, 20, 20], pas: 10 },
@@ -444,7 +445,7 @@ export const exercicesAireUnite6e: FicheExercicesData = {
             { cote: [[20, 10], [20, 20]], label: "10 cm" },
           ]),
           correction:
-            "a) $20$ cm, c'est $2$ dm.\nLe carreau contient $2$ rangées de $2$ carrés de $1$ dm : $4$ carrés.\nSon aire est $4$ dm².\nb) Je mets le mur en dm² : $2$ m² $= 200$ dm².\nChaque carreau couvre $4$ dm² : $200 \\div 4 = 50$ carreaux.\n⛔ Le piège : diviser $2$ par $4$. Des m² et des dm² ne se mélangent pas.\nRéponse : a) $4$ carrés, soit $4$ dm² ; b) $50$ carreaux.",
+            "a) $20$ cm, c'est $2$ dm.\nLe carreau contient $2$ rangées de $2$ carrés de $1$ dm : $4$ carrés.\nb) Chaque carré a une aire de $1$ dm². Son aire est $4$ dm².\nc) Je mets le mur en dm² : $2$ m² $= 200$ dm².\nChaque carreau couvre $4$ dm² : $200 \\div 4 = 50$ carreaux.\n⛔ Le piège : diviser $2$ par $4$. Des m² et des dm² ne se mélangent pas.\nRéponse : a) $4$ carrés ; b) $4$ dm² ; c) $50$ carreaux.",
           micros: ["aire_convertir", "aire_compter"],
         },
         {

@@ -495,47 +495,47 @@ export const exercicesQuadrilaterePropriete6e: FicheExercicesData = {
         {
           titre: "Le terrain de sport",
           enonce:
-            "Un jardinier trace un terrain de sport rectangulaire.\nIl mesure $100$ m sur $60$ m.\na) Quel est son périmètre ?\nb) Il trace la ligne du milieu, parallèle aux petits côtés. Quelle est la nature de chaque moitié ? Donne ses mesures.\nc) Il mesure les deux diagonales : $115$ m et $118$ m. Son terrain est-il un vrai rectangle ?",
+            "Un jardinier trace un terrain de sport rectangulaire.\nIl mesure $100$ m sur $60$ m.\na) Quel est son périmètre ?\nb) Il trace la ligne du milieu, parallèle aux petits côtés. Quelle est la nature de chaque moitié ?\nc) Donne les mesures d'une moitié.\nd) Il mesure les deux diagonales : $115$ m et $118$ m. Son terrain est-il un vrai rectangle ?",
           reponses: [
             { question: "a)", attendu: "320" },
-            { question: "b) nat.", attendu: ["rectangle", "un rectangle"] },
-            { question: "b) mes.", attendu: "50 ; 60" },
-            { question: "c)", attendu: ["non"] },
+            { question: "b)", attendu: ["rectangle", "un rectangle"] },
+            { question: "c)", attendu: "50 ; 60" },
+            { question: "d)", attendu: ["non"] },
           ],
           figure: ecranSeulement(quad({ A: [0, 0], B: [100, 0], C: [100, 60], D: [0, 60] }, { cotes: { AB: "100 m", BC: "60 m" }, droits: ["A", "B", "C", "D"], diagonales: true })),
           correction:
-            "a) Les côtés opposés d'un rectangle sont égaux.\n$100 + 60 + 100 + 60 = 320$ m.\nb) La ligne du milieu coupe la longueur en deux : $100 \\div 2 = 50$ m.\nChaque moitié garde les angles droits : c'est un rectangle.\nIl mesure $50$ m sur $60$ m.\nc) Dans un rectangle, les deux diagonales ont la même longueur.\nIci, $115$ m et $118$ m sont différents.\nLe terrain n'est donc pas un vrai rectangle.\n⛔ Le piège au b) : croire que chaque moitié est un carré.\nRéponse : a) $320$ m ; b) un rectangle de $50$ m sur $60$ m ; c) non.",
+            "a) Les côtés opposés d'un rectangle sont égaux.\n$100 + 60 + 100 + 60 = 320$ m.\nb) Chaque moitié garde les angles droits : c'est un rectangle.\nc) La ligne du milieu coupe la longueur en deux : $100 \\div 2 = 50$ m.\nChaque moitié mesure $50$ m sur $60$ m.\nd) Dans un rectangle, les deux diagonales ont la même longueur.\nIci, $115$ m et $118$ m sont différents.\nLe terrain n'est donc pas un vrai rectangle.\n⛔ Le piège au b) : croire que chaque moitié est un carré.\nRéponse : a) $320$ m ; b) un rectangle ; c) $50$ m sur $60$ m ; d) non.",
           micros: ["quadrilatere_lire_propriete", "quadrilatere_conclusion", "quadrilatere_propriete_defi"],
         },
         {
           titre: "Le foulard",
           enonce:
-            "Un foulard carré mesure $80$ cm de côté. Sur le dessin, un carreau vaut $20$ cm.\nOn marque le milieu de chaque bord : $M$, $N$, $P$ et $Q$.\nOn coud un galon qui relie ces quatre points.\na) Combien de carreaux mesure un bord du foulard ?\nb) Compare les quatre côtés de $MNPQ$.\nc) Vérifie ses angles à l'équerre. Quelle est la nature de $MNPQ$ ?",
+            "Un foulard carré mesure $80$ cm de côté. Sur le dessin, un carreau vaut $20$ cm.\nOn marque le milieu de chaque bord : $M$, $N$, $P$ et $Q$.\nOn coud un galon qui relie ces quatre points.\na) Combien de carreaux mesure un bord du foulard ?\nb) Compare les quatre côtés de $MNPQ$.\nc) Vérifie ses angles à l'équerre.\nd) Quelle est la nature de $MNPQ$ ?",
           reponses: [
             { question: "a)", attendu: "4" },
             { question: "b)", attendu: ["égaux", "ils sont égaux", "égales", "de même longueur"] },
-            { question: "c)", attendu: ["carré", "un carré"] },
+            { question: "d)", attendu: ["carré", "un carré"] },
           ],
           figure: quad({ A: [2, 0], B: [4, 2], C: [2, 4], D: [0, 2] }, { noms: { A: "M", B: "N", C: "P", D: "Q" }, grille: true, cadre: [[0, 0], [4, 0], [4, 4], [0, 4]] }),
           correction:
-            "a) $80 \\div 20 = 4$ carreaux.\nb) Chaque côté de $MNPQ$ traverse un carré de $2$ carreaux sur $2$.\nC'est chaque fois la diagonale d'un même carré.\nLes $4$ côtés sont donc égaux : $MNPQ$ est un losange.\nc) À l'équerre, les $4$ angles sont droits.\nUn losange avec $4$ angles droits est un carré.\n⛔ Le piège : croire qu'un carré posé sur la pointe est seulement un losange.\nRéponse : a) $4$ carreaux ; b) ils sont égaux ; c) un carré.",
+            "a) $80 \\div 20 = 4$ carreaux.\nb) Chaque côté de $MNPQ$ traverse un carré de $2$ carreaux sur $2$.\nC'est chaque fois la diagonale d'un même carré.\nLes $4$ côtés sont donc égaux : $MNPQ$ est un losange.\nc) À l'équerre, les $4$ angles sont droits.\nd) Un losange avec $4$ angles droits est un carré.\n⛔ Le piège : croire qu'un carré posé sur la pointe est seulement un losange.\nRéponse : a) $4$ carreaux ; b) ils sont égaux ; c) les $4$ angles sont droits ; d) un carré.",
           schema: ecranSeulement(quad({ A: [2, 0], B: [4, 2], C: [2, 4], D: [0, 2] }, { noms: { A: "M", B: "N", C: "P", D: "Q" }, grille: true, cadre: [[0, 0], [4, 0], [4, 4], [0, 4]], droits: ["A", "B", "C", "D"], egaux: [["AB", "BC", "CD", "DA"]] })),
           micros: ["quadrilatere_propriete_defi", "quadrilatere_conclusion", "quadrilatere_lire_propriete"],
         },
         {
           titre: "Les pailles",
           enonce:
-            "Léna relie $4$ pailles de $12$ cm avec des trombones. Son quadrilatère peut se déformer.\na) Quelle est sa nature ? Quel est son périmètre ?\nb) Elle l'écrase un peu. Est-ce toujours la même nature ?\nc) Peut-elle obtenir un carré ? Comment ?\nd) Peut-elle obtenir un rectangle qui n'est pas un carré ?",
+            "Léna relie $4$ pailles de $12$ cm avec des trombones. Son quadrilatère peut se déformer.\na) Quelle est la nature de ce quadrilatère ?\nb) Quel est son périmètre ?\nc) Elle l'écrase un peu. Est-ce toujours la même nature ?\nd) Peut-elle obtenir un carré ?\ne) Explique comment elle peut obtenir ce carré.\nf) Peut-elle obtenir un rectangle qui n'est pas un carré ?",
           reponses: [
-            { question: "a) nat.", attendu: ["losange", "un losange"] },
-            { question: "a) P", attendu: "48" },
-            { question: "b)", attendu: ["oui"] },
+            { question: "a)", attendu: ["losange", "un losange"] },
+            { question: "b)", attendu: "48" },
             { question: "c)", attendu: ["oui"] },
-            { question: "d)", attendu: ["non"] },
+            { question: "d)", attendu: ["oui"] },
+            { question: "f)", attendu: ["non"] },
           ],
           figure: ecranSeulement(deux(quad({ A: [0, 0], B: [12, 0], C: [19.713451, 9.192533], D: [7.713451, 9.192533] }, { cotes: { AB: "12 cm" }, egaux: [["AB", "BC", "CD", "DA"]] }), quad({ A: [0, 0], B: [12, 0], C: [12, 12], D: [0, 12] }, { cotes: { AB: "12 cm" }, egaux: [["AB", "BC", "CD", "DA"]], droits: ["A", "B", "C", "D"] }))),
           correction:
-            "a) $4$ côtés de $12$ cm : c'est un losange.\n$4 \\times 12 = 48$ cm.\nb) Les pailles gardent leur longueur.\nLes $4$ côtés restent égaux : c'est toujours un losange.\nc) Oui. Elle le redresse jusqu'à ce que ses angles soient droits.\nAvec $4$ côtés égaux et $4$ angles droits, c'est un carré.\nd) Non. Ses côtés restent tous égaux.\nUn rectangle avec $4$ côtés égaux est forcément un carré.\n⛔ Le piège : croire que la figure change de nature quand elle s'aplatit.\nRéponse : a) un losange, $48$ cm ; b) oui ; c) oui, avec des angles droits ; d) non.",
+            "a) $4$ côtés de $12$ cm : c'est un losange.\nb) $4 \\times 12 = 48$ cm.\nc) Les pailles gardent leur longueur.\nLes $4$ côtés restent égaux : c'est toujours un losange.\nd) Oui.\ne) Elle le redresse jusqu'à ce que ses angles soient droits.\nAvec $4$ côtés égaux et $4$ angles droits, c'est un carré.\nf) Non. Ses côtés restent tous égaux.\nUn rectangle avec $4$ côtés égaux est forcément un carré.\n⛔ Le piège : croire que la figure change de nature quand elle s'aplatit.\nRéponse : a) un losange ; b) $48$ cm ; c) oui ; d) oui ; e) avec des angles droits ; f) non.",
           micros: ["quadrilatere_lien_propriete", "quadrilatere_conclusion", "quadrilatere_propriete_defi"],
         },
         {

@@ -288,17 +288,17 @@ export const exercicesLitteralCalcul5e: FicheExercicesData = {
       ],
       exercices: [
         {
-          enonce: "On considère l'expression $5y + 8$.\na) Quelle lettre contient-elle ? Que représente cette lettre ?\nb) Quel est le coefficient de $y$ ? Quel est le terme constant ?\nc) Écris sans le signe $\\times$ : $7 \\times a$ ; $b \\times 4$ ; $2 \\times x + 3 \\times y$.",
+          enonce: "On considère l'expression $5y + 8$.\na) Quelle lettre contient-elle ?\nb) Que représente cette lettre ?\nc) Quel est le coefficient de $y$ ?\nd) Quel est le terme constant ?\ne) Écris sans le signe $\\times$ : $7 \\times a$ ; $b \\times 4$ ; $2 \\times x + 3 \\times y$.",
           reponses: [
             { question: "a)", attendu: ["y"] },
-            { question: "coeff.", attendu: "5" },
-            { question: "constant", attendu: "8" },
-            { question: "c) 7×a", attendu: ["7a"], exact: true },
-            { question: "c) b×4", attendu: ["4b"], exact: true },
-            { question: "c) 2x+3y", attendu: ["2x+3y", "3y+2x"], exact: true },
+            { question: "c)", attendu: "5" },
+            { question: "d)", attendu: "8" },
+            { question: "e) 7×a", attendu: ["7a"], exact: true },
+            { question: "e) b×4", attendu: ["4b"], exact: true },
+            { question: "e) 2x+3y", attendu: ["2x+3y", "3y+2x"], exact: true },
           ],
           correction:
-            "a) La lettre est $y$. Elle représente un nombre qu'on ne connaît pas, ou qui peut changer.\nb) $5y$ veut dire $5 \\times y$ : le nombre collé à la lettre, $5$, est le coefficient. Le nombre seul, $8$, est le terme constant.\nc) Devant une lettre, on n'écrit pas le signe $\\times$, et on met le nombre en premier : $7 \\times a = 7a$ ; $b \\times 4 = 4b$ ; $2 \\times x + 3 \\times y = 2x + 3y$.\n⛔ Le piège : écrire « $b4$ ». Le nombre s'écrit toujours AVANT la lettre.\n⭐ Sur le dessin, chaque barre vaut $y$ et chaque petit carré vaut $1$ : $5$ barres et $8$ carrés.\nRéponse : a) $y$ ; b) coefficient $5$, terme constant $8$ ; c) $7a$ ; $4b$ ; $2x + 3y$.",
+            "a) La lettre est $y$.\nb) Elle représente un nombre qu'on ne connaît pas, ou qui peut changer.\nc) $5y$ veut dire $5 \\times y$ : le nombre collé à la lettre, $5$, est le coefficient.\nd) Le nombre seul, $8$, est le terme constant.\ne) Devant une lettre, on n'écrit pas le signe $\\times$, et on met le nombre en premier : $7 \\times a = 7a$ ; $b \\times 4 = 4b$ ; $2 \\times x + 3 \\times y = 2x + 3y$.\n⛔ Le piège : écrire « $b4$ ». Le nombre s'écrit toujours AVANT la lettre.\n⭐ Sur le dessin, chaque barre vaut $y$ et chaque petit carré vaut $1$ : $5$ barres et $8$ carrés.\nRéponse : a) $y$ ; b) un nombre inconnu ou qui peut changer ; c) $5$ ; d) $8$ ; e) $7a$ ; $4b$ ; $2x + 3y$.",
           schema: tuiles("y", [[5, 8]], "5y + 8"),
           micros: ["litteral_expression_comprendre"],
         },
@@ -386,13 +386,13 @@ export const exercicesLitteralCalcul5e: FicheExercicesData = {
           micros: ["litteral_expression_comprendre", "litteral_reduire", "litteral_defi"],
         },
         {
-          enonce: "Le périmètre d'un rectangle de longueur $L$ et de largeur $l$ est $P = 2L + 2l$.\na) Que signifie $2L$ ?\nb) Calcule $P$ pour $L = 7$ et $l = 4{,}5$ (en cm).\nc) Calcule $P$ pour $L = 12$ et $l = 12$. Que remarques-tu ?",
+          enonce: "Le périmètre d'un rectangle de longueur $L$ et de largeur $l$ est $P = 2L + 2l$.\na) Que signifie $2L$ ?\nb) Calcule $P$ pour $L = 7$ et $l = 4{,}5$ (en cm).\nc) Calcule $P$ pour $L = 12$ et $l = 12$.\nd) Que remarques-tu sur ce rectangle ?",
           reponses: [
             { question: "b)", attendu: "23", unite: "cm" },
             { question: "c)", attendu: "48" },
           ],
           correction:
-            "a) $2L$ veut dire $2 \\times L$ : deux longueurs, car un rectangle a deux grands côtés.\nb) Je remplace chaque lettre par sa valeur : $P = 2 \\times 7 + 2 \\times 4{,}5 = 14 + 9 = 23$. Le périmètre est $23$ cm.\nc) $P = 2 \\times 12 + 2 \\times 12 = 24 + 24 = 48$. Les quatre côtés mesurent $12$ cm : c'est un carré, et $4 \\times 12 = 48$ aussi.\n⛔ Le piège : lire $2L$ comme le nombre « $27$ » quand $L = 7$. $2L$, c'est $2 \\times 7 = 14$.\nRéponse : a) $2 \\times L$ ; b) $23$ cm ; c) $48$ cm, c'est un carré.",
+            "a) $2L$ veut dire $2 \\times L$ : deux longueurs, car un rectangle a deux grands côtés.\nb) Je remplace chaque lettre par sa valeur : $P = 2 \\times 7 + 2 \\times 4{,}5 = 14 + 9 = 23$. Le périmètre est $23$ cm.\nc) $P = 2 \\times 12 + 2 \\times 12 = 24 + 24 = 48$.\nd) Les quatre côtés mesurent $12$ cm : c'est un carré, et $4 \\times 12 = 48$ aussi.\n⛔ Le piège : lire $2L$ comme le nombre « $27$ » quand $L = 7$. $2L$, c'est $2 \\times 7 = 14$.\nRéponse : a) $2 \\times L$ ; b) $23$ cm ; c) $48$ cm ; d) c'est un carré.",
           schema: ecranSeulement(
             table(["L", "l", "P = 2L + 2l"], [
               ["7", "4,5", "23"],
@@ -429,15 +429,15 @@ export const exercicesLitteralCalcul5e: FicheExercicesData = {
           micros: ["litteral_traduire", "litteral_substituer", "litteral_distributivite"],
         },
         {
-          enonce: "Avec des allumettes, on forme une rangée de carrés collés. Il faut $4$ allumettes pour $1$ carré, $7$ pour $2$ carrés, $10$ pour $3$ carrés.\na) Combien faut-il d'allumettes pour $4$ carrés ?\nb) Explique pourquoi il faut $3n + 1$ allumettes pour $n$ carrés.\nc) Combien en faut-il pour $50$ carrés ?\nd) Tom a $100$ allumettes. Teste $n = 33$ : peut-il former $33$ carrés ? Lui reste-t-il des allumettes ?",
+          enonce: "Avec des allumettes, on forme une rangée de carrés collés. Il faut $4$ allumettes pour $1$ carré, $7$ pour $2$ carrés, $10$ pour $3$ carrés.\na) Combien faut-il d'allumettes pour $4$ carrés ?\nb) Explique pourquoi il faut $3n + 1$ allumettes pour $n$ carrés.\nc) Combien en faut-il pour $50$ carrés ?\nd) Tom a $100$ allumettes. Teste $n = 33$ : peut-il former $33$ carrés ?\ne) Après ces $33$ carrés, reste-t-il des allumettes à Tom ?",
           reponses: [
             { question: "a)", attendu: "13" },
             { question: "c)", attendu: "151" },
             { question: "d)", attendu: ["oui", "vrai"] },
-            { question: "d) reste", attendu: ["0", "aucune"] },
+            { question: "e)", attendu: ["0", "aucune", "non"] },
           ],
           correction:
-            "a) Chaque nouveau carré ajoute $3$ allumettes, car il réutilise le côté du carré d'avant : $10 + 3 = 13$ allumettes.\nb) La première allumette, à gauche, ferme le début de la rangée. Puis chaque carré ajoute $3$ allumettes : pour $n$ carrés, $3 \\times n$. En tout : $3n + 1$.\nContrôle : pour $n = 4$, $3 \\times 4 + 1 = 13$, comme au a).\nc) $3 \\times 50 + 1 = 150 + 1 = 151$ allumettes.\nd) $3 \\times 33 + 1 = 99 + 1 = 100$ : il utilise exactement ses $100$ allumettes, il ne lui en reste aucune.\n⛔ Le piège du c) : calculer $4 \\times 50 = 200$, comme si les carrés étaient séparés. Deux carrés voisins partagent une allumette.\nRéponse : a) $13$ ; c) $151$ ; d) oui, $33$ carrés, et il ne lui reste rien.",
+            "a) Chaque nouveau carré ajoute $3$ allumettes, car il réutilise le côté du carré d'avant : $10 + 3 = 13$ allumettes.\nb) La première allumette, à gauche, ferme le début de la rangée. Puis chaque carré ajoute $3$ allumettes : pour $n$ carrés, $3 \\times n$. En tout : $3n + 1$.\nContrôle : pour $n = 4$, $3 \\times 4 + 1 = 13$, comme au a).\nc) $3 \\times 50 + 1 = 150 + 1 = 151$ allumettes.\nd) $3 \\times 33 + 1 = 99 + 1 = 100$ : il utilise exactement ses $100$ allumettes : oui, il peut former $33$ carrés.\ne) Il ne lui en reste aucune.\n⛔ Le piège du c) : calculer $4 \\times 50 = 200$, comme si les carrés étaient séparés. Deux carrés voisins partagent une allumette.\nRéponse : a) $13$ ; c) $151$ ; d) oui, $33$ carrés ; e) non, il ne lui reste rien.",
           schema: allumettes(4),
           micros: ["litteral_traduire", "litteral_substituer", "litteral_tester", "litteral_defi"],
         },
@@ -484,15 +484,16 @@ export const exercicesLitteralCalcul5e: FicheExercicesData = {
           micros: ["litteral_distributivite", "litteral_defi", "litteral_tester"],
         },
         {
-          enonce: "Un triangle isocèle a deux côtés de longueur $a$ (en cm) et un troisième côté de $5$ cm.\na) Écris son périmètre en fonction de $a$, puis réduis l'expression.\nb) Calcule le périmètre pour $a = 6{,}5$.\nc) Pour quelle valeur de $a$, parmi $4$, $5$ et $6$, le périmètre vaut-il $17$ cm ?",
+          enonce: "Un triangle isocèle a deux côtés de longueur $a$ (en cm) et un troisième côté de $5$ cm.\na) Écris son périmètre en fonction de $a$.\nb) Réduis l'expression obtenue.\nc) Calcule le périmètre pour $a = 6{,}5$.\nd) Pour quelle valeur de $a$, parmi $4$, $5$ et $6$, le périmètre vaut-il $17$ cm ?",
           reponses: [
-            { question: "a)", attendu: ["2a+5", "5+2a"], exact: true },
-            { question: "b)", attendu: "18", unite: "cm" },
-            { question: "c)", attendu: "6" },
+            { question: "a)", attendu: ["a+a+5", "5+a+a", "a+5+a", "2a+5", "5+2a"], exact: true },
+            { question: "b)", attendu: ["2a+5", "5+2a"], exact: true },
+            { question: "c)", attendu: "18", unite: "cm" },
+            { question: "d)", attendu: "6" },
           ],
           figure: triangle({ A: [2.5, 6], B: [0, 0], C: [5, 0] }, { cotes: { AB: "a", CA: "a", BC: "5 cm" } }),
           correction:
-            "a) Le périmètre est la somme des trois côtés : $a + a + 5$. Je réduis : $a + a = 2a$, donc le périmètre est $2a + 5$.\nb) Pour $a = 6{,}5$ : $2 \\times 6{,}5 + 5 = 13 + 5 = 18$. Le périmètre est $18$ cm.\nc) Je teste : pour $a = 4$, $2 \\times 4 + 5 = 13$ ; pour $a = 5$, $2 \\times 5 + 5 = 15$ ; pour $a = 6$, $2 \\times 6 + 5 = 17$. C'est $a = 6$.\n⛔ Le piège du a) : réduire $a + a + 5$ en $7a$, ou écrire $a + a = a^2$. $a + a$, c'est deux fois $a$ : $2a$.\nRéponse : a) $2a + 5$ ; b) $18$ cm ; c) $a = 6$.",
+            "a) Le périmètre est la somme des trois côtés : $a + a + 5$.\nb) Je réduis : $a + a = 2a$, donc le périmètre est $2a + 5$.\nc) Pour $a = 6{,}5$ : $2 \\times 6{,}5 + 5 = 13 + 5 = 18$. Le périmètre est $18$ cm.\nd) Je teste : pour $a = 4$, $2 \\times 4 + 5 = 13$ ; pour $a = 5$, $2 \\times 5 + 5 = 15$ ; pour $a = 6$, $2 \\times 6 + 5 = 17$. C'est $a = 6$.\n⛔ Le piège du b) : réduire $a + a + 5$ en $7a$, ou écrire $a + a = a^2$. $a + a$, c'est deux fois $a$ : $2a$.\nRéponse : a) $a + a + 5$ ; b) $2a + 5$ ; c) $18$ cm ; d) $a = 6$.",
           micros: ["litteral_traduire", "litteral_reduire", "litteral_substituer", "litteral_tester"],
         },
         {
@@ -514,15 +515,15 @@ export const exercicesLitteralCalcul5e: FicheExercicesData = {
           micros: ["litteral_reduire", "litteral_distributivite", "litteral_tester", "litteral_defi"],
         },
         {
-          enonce: "Une location de vélo coûte $3$ € de prise en charge, puis $2$ € par heure.\na) Écris le prix $P$, en euros, pour $h$ heures de location.\nb) Calcule $P$ pour $4$ heures, puis pour $1{,}5$ heure.\nc) Lina a $15$ €. Teste $h = 5$, $h = 6$ et $h = 7$ : combien d'heures peut-elle louer avec ses $15$ € ?",
+          enonce: "Une location de vélo coûte $3$ € de prise en charge, puis $2$ € par heure.\na) Écris le prix $P$, en euros, pour $h$ heures de location.\nb) Calcule $P$ pour $4$ heures.\nc) Calcule $P$ pour $1{,}5$ heure.\nd) Lina a $15$ €. Teste $h = 5$, $h = 6$ et $h = 7$ : combien d'heures peut-elle louer avec ses $15$ € ?",
           reponses: [
             { question: "a)", attendu: ["2h+3", "3+2h"] },
-            { question: "b) 4 h", attendu: "11" },
-            { question: "b) 1,5 h", attendu: "6" },
+            { question: "b)", attendu: "11" },
             { question: "c)", attendu: "6" },
+            { question: "d)", attendu: "6" },
           ],
           correction:
-            "a) Les heures coûtent $2 \\times h = 2h$ euros, et on ajoute les $3$ € de prise en charge : $P = 2h + 3$.\nb) Pour $h = 4$ : $P = 2 \\times 4 + 3 = 8 + 3 = 11$ €. Pour $h = 1{,}5$ : $P = 2 \\times 1{,}5 + 3 = 3 + 3 = 6$ €.\nc) Pour $h = 5$ : $2 \\times 5 + 3 = 13$ €. Pour $h = 6$ : $2 \\times 6 + 3 = 15$ €. Pour $h = 7$ : $2 \\times 7 + 3 = 17$ €, trop cher. Elle peut louer $6$ heures.\n⛔ Le piège du a) : écrire $P = 3h + 2$, en échangeant les deux nombres. Le prix qui revient à chaque heure, c'est $2$ € : c'est lui qui multiplie $h$.\nRéponse : a) $P = 2h + 3$ ; b) $11$ € et $6$ € ; c) $6$ heures.",
+            "a) Les heures coûtent $2 \\times h = 2h$ euros, et on ajoute les $3$ € de prise en charge : $P = 2h + 3$.\nb) Pour $h = 4$ : $P = 2 \\times 4 + 3 = 8 + 3 = 11$ €.\nc) Pour $h = 1{,}5$ : $P = 2 \\times 1{,}5 + 3 = 3 + 3 = 6$ €.\nd) Pour $h = 5$ : $2 \\times 5 + 3 = 13$ €. Pour $h = 6$ : $2 \\times 6 + 3 = 15$ €. Pour $h = 7$ : $2 \\times 7 + 3 = 17$ €, trop cher. Elle peut louer $6$ heures.\n⛔ Le piège du a) : écrire $P = 3h + 2$, en échangeant les deux nombres. Le prix qui revient à chaque heure, c'est $2$ € : c'est lui qui multiplie $h$.\nRéponse : a) $P = 2h + 3$ ; b) $11$ € ; c) $6$ € ; d) $6$ heures.",
           schema: tableau(["h", "1,5", "4", "5", "6", "7"], ["P (€)", "6", "11", "13", "15", "17"], true),
           micros: ["litteral_traduire", "litteral_substituer", "litteral_tester"],
         },
@@ -560,33 +561,35 @@ export const exercicesLitteralCalcul5e: FicheExercicesData = {
         {
           titre: "Le programme mystère",
           enonce:
-            "Programme : choisir un nombre ; lui ajouter $3$ ; multiplier le résultat par $4$ ; enlever $12$.\na) Applique le programme à $5$, puis à $2{,}5$.\nb) Que remarques-tu ?\nc) Écris le résultat pour un nombre $x$, développe et réduis. Explique ta remarque.",
+            "Programme : choisir un nombre ; lui ajouter $3$ ; multiplier le résultat par $4$ ; enlever $12$.\na) Applique le programme à $5$, puis à $2{,}5$.\nb) Que remarques-tu ?\nc) Écris le résultat pour un nombre $x$.\nd) Développe cette expression.\ne) Réduis l'expression obtenue.\nf) Explique ta remarque du b).",
           reponses: [
             { question: "a) 5", attendu: "20" },
             { question: "a) 2,5", attendu: "10" },
-            { question: "c)", attendu: ["4x"], exact: true },
+            { question: "c)", attendu: ["4(x+3)-12"], exact: true },
+            { question: "d)", attendu: ["4x+12-12"], exact: true },
+            { question: "e)", attendu: ["4x"], exact: true },
           ],
           figure: machine(["x", "+ 3", "× 4", "− 12"]),
           correction:
-            "a) Avec $5$ : $5 + 3 = 8$, puis $8 \\times 4 = 32$, puis $32 - 12 = 20$.\nAvec $2{,}5$ : $2{,}5 + 3 = 5{,}5$, puis $5{,}5 \\times 4 = 22$, puis $22 - 12 = 10$.\nb) $20 = 4 \\times 5$ et $10 = 4 \\times 2{,}5$ : le programme semble donner le quadruple du nombre choisi.\nc) Avec $x$ : $x + 3$, puis $4(x + 3)$, puis $4(x + 3) - 12$.\nJe développe : $4(x + 3) = 4x + 12$. Donc le résultat est $4x + 12 - 12 = 4x$.\nPour TOUT nombre $x$, le programme donne $4x$, le quadruple : la remarque est prouvée.\n⛔ Le piège : croire que deux essais suffisent à prouver la remarque. Les essais donnent une idée ; seul le calcul avec $x$ la prouve pour tous les nombres.\nRéponse : a) $20$ et $10$ ; c) $4(x + 3) - 12 = 4x$.",
+            "a) Avec $5$ : $5 + 3 = 8$, puis $8 \\times 4 = 32$, puis $32 - 12 = 20$.\nAvec $2{,}5$ : $2{,}5 + 3 = 5{,}5$, puis $5{,}5 \\times 4 = 22$, puis $22 - 12 = 10$.\nb) $20 = 4 \\times 5$ et $10 = 4 \\times 2{,}5$ : le programme semble donner le quadruple du nombre choisi.\nc) Avec $x$ : $x + 3$, puis $4(x + 3)$, puis $4(x + 3) - 12$.\nd) Je développe : $4(x + 3) = 4x + 12$. Le résultat s'écrit $4x + 12 - 12$.\ne) Je réduis : $4x + 12 - 12 = 4x$.\nf) Pour TOUT nombre $x$, le programme donne $4x$, le quadruple : la remarque est prouvée.\n⛔ Le piège : croire que deux essais suffisent à prouver la remarque. Les essais donnent une idée ; seul le calcul avec $x$ la prouve pour tous les nombres.\nRéponse : a) $20$ et $10$ ; b) on obtient le quadruple du nombre choisi ; c) $4(x + 3) - 12$ ; d) $4x + 12 - 12$ ; e) $4x$ ; f) le résultat est toujours $4x$, le quadruple.",
           micros: ["litteral_distributivite", "litteral_reduire", "litteral_substituer", "litteral_defi"],
         },
         {
           titre: "Les tarifs de la piscine",
           enonce:
-            "Tarif A : $4$ € l'entrée. Tarif B : un abonnement de $18$ € pour l'année, puis $2{,}50$ € l'entrée.\na) Écris le prix payé pour $n$ entrées avec chaque tarif.\nb) Calcule les deux prix pour $10$ entrées, puis pour $15$ entrées.\nc) Teste $n = 12$. Que remarques-tu ?\nd) À partir de combien d'entrées le tarif B est-il le moins cher ?",
+            "Tarif A : $4$ € l'entrée. Tarif B : un abonnement de $18$ € pour l'année, puis $2{,}50$ € l'entrée.\na) Écris le prix payé pour $n$ entrées avec chaque tarif.\nb) Calcule les deux prix pour $10$ entrées.\nc) Calcule les deux prix pour $15$ entrées.\nd) Calcule les deux prix pour $n = 12$.\ne) Que remarques-tu ?\nf) À partir de combien d'entrées le tarif B est-il le moins cher ?",
           reponses: [
             { question: "a) A", attendu: "4n" },
             { question: "a) B", attendu: "18+2,5n" },
-            { question: "b) A 10", attendu: "40" },
-            { question: "b) B 10", attendu: "43" },
-            { question: "b) A 15", attendu: "60" },
-            { question: "b) B 15", attendu: "55,5" },
-            { question: "c)", attendu: "48" },
-            { question: "d)", attendu: "13" },
+            { question: "b) A", attendu: "40" },
+            { question: "b) B", attendu: "43" },
+            { question: "c) A", attendu: "60" },
+            { question: "c) B", attendu: "55,5" },
+            { question: "d)", attendu: "48" },
+            { question: "f)", attendu: "13" },
           ],
           correction:
-            "a) Tarif A : $4 \\times n = 4n$. Tarif B : $18 + 2{,}5 \\times n = 18 + 2{,}5n$.\nb) Pour $n = 10$ : A coûte $4 \\times 10 = 40$ € ; B coûte $18 + 2{,}5 \\times 10 = 18 + 25 = 43$ €. A est moins cher.\nPour $n = 15$ : A coûte $4 \\times 15 = 60$ € ; B coûte $18 + 2{,}5 \\times 15 = 18 + 37{,}5 = 55{,}5$ €. B est moins cher.\nc) Pour $n = 12$ : A coûte $4 \\times 12 = 48$ € ; B coûte $18 + 2{,}5 \\times 12 = 18 + 30 = 48$ €. Les deux tarifs sont égaux : l'égalité $4n = 18 + 2{,}5n$ est vraie pour $n = 12$.\nd) Chaque entrée coûte $1{,}50$ € de moins avec B : après $12$ entrées, B prend l'avantage. Pour $n = 13$ : A coûte $4 \\times 13 = 52$ € ; B coûte $18 + 2{,}5 \\times 13 = 18 + 32{,}5 = 50{,}5$ €. À partir de $13$ entrées, B est le moins cher.\n⛔ Le piège : choisir B tout de suite parce que l'entrée y coûte moins. Il faut d'abord « rembourser » les $18$ € de l'abonnement.\nRéponse : a) $4n$ et $18 + 2{,}5n$ ; b) $40$ € et $43$ €, puis $60$ € et $55{,}5$ € ; c) les deux coûtent $48$ € ; d) à partir de $13$ entrées.",
+            "a) Tarif A : $4 \\times n = 4n$. Tarif B : $18 + 2{,}5 \\times n = 18 + 2{,}5n$.\nb) Pour $n = 10$ : A coûte $4 \\times 10 = 40$ € ; B coûte $18 + 2{,}5 \\times 10 = 18 + 25 = 43$ €. A est moins cher.\nc) Pour $n = 15$ : A coûte $4 \\times 15 = 60$ € ; B coûte $18 + 2{,}5 \\times 15 = 18 + 37{,}5 = 55{,}5$ €. B est moins cher.\nd) Pour $n = 12$ : A coûte $4 \\times 12 = 48$ € ; B coûte $18 + 2{,}5 \\times 12 = 18 + 30 = 48$ €.\ne) Les deux tarifs sont égaux : l'égalité $4n = 18 + 2{,}5n$ est vraie pour $n = 12$.\nf) Chaque entrée coûte $1{,}50$ € de moins avec B : après $12$ entrées, B prend l'avantage. Pour $n = 13$ : A coûte $4 \\times 13 = 52$ € ; B coûte $18 + 2{,}5 \\times 13 = 18 + 32{,}5 = 50{,}5$ €. À partir de $13$ entrées, B est le moins cher.\n⛔ Le piège : choisir B tout de suite parce que l'entrée y coûte moins. Il faut d'abord « rembourser » les $18$ € de l'abonnement.\nRéponse : a) $4n$ et $18 + 2{,}5n$ ; b) $40$ € et $43$ € ; c) $60$ € et $55{,}5$ € ; d) $48$ € chacun ; e) les deux tarifs sont égaux ; f) à partir de $13$ entrées.",
           schema: table(["entrées", "tarif A", "tarif B"], [
             ["10", "40", "43"],
             ["12", "48", "48"],
