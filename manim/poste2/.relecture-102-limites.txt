@@ -1,0 +1,55 @@
+RELECTURE DES 102 ECRANS — etat corrige du 02/12/2026
+=====================================================
+⛔ PORTEE : 102 ecrans relus sur 102 LIVRABLES (6 paysages x 15 + 2 shorts x 6).
+   Les 24 autres appartiennent aux 4 shorts GELES au-dessus de 118 s, hors perimetre.
+   Un denominateur sans son perimetre fabrique un trou qui n'existe pas.
+
+ETAT : 10 ecrans relus sur 102.
+
+LES CINQ CORRECTIONS DU JOUR, VUES A L'IMAGE
+  ✅ e6 07b-reponse   les 3 cartes « 500/499/125 » a la MEME taille ; les deux lignes
+                      rouges sur deux lignes, lisibles et EGALES entre elles.
+                      (c'etait le 2,17x illisible du matin)
+  ✅ e5 04-question   « y = 2 / y = 3 / x = 0 » : taille identique. La fuite qui
+                      donnait la reponse a disparu de l'ecran ou l'eleve choisit.
+  ✅ e4 05-appliquer  le « 1,8 » retire ; la graduation « 2 » seule sous le mur.
+  ✅ e4 04b-reponse   les deux lignes rouges sur deux lignes, meme taille, lisibles.
+  ✅ e1 04b-reponse   le bloc est a pleine taille.
+  ✅ s1 00-accroche   titre et paragraphe a pleine taille.
+
+LES DEFAUTS TROUVES DANS CE PASSAGE
+  ⚠️ MINEUR  e1 04b-reponse — CREE PAR MA PROPRE CORRECTION.
+     Le bloc « elle monte LENTEMENT / mais sans jamais / s'arreter », desormais a
+     pleine taille sur 4 lignes, COLLE au bloc suivant « √10 000 = 100 ».
+     VOISIN A RETROUVER : « s'arreter » (vert) se lit comme appartenant au bloc des
+     racines (bleu) qui le suit immediatement.
+     ⛔ Aucun instrument ne le voit : pas de BAS (le bloc ne descend pas assez), pas
+     de RECOUVREMENT (ils ne se chevauchent pas). Cause 4, forme douce.
+     ⭐ J'ai echange un probleme de taille contre un probleme d'espacement.
+
+  ⚠️ MINEUR  e1 02-idee — le couloir ambre passe DEVANT l'axe des abscisses et
+     recouvre les graduations « 10 » et « 20 ».
+     ⭐ VERIFIE DANS LA SOURCE AVANT DE CONCLURE : g_couloir(G, 0.0, 0.12) — la bande
+     va de −0,12 a +0,12 autour de L = 0. C'est EXACT : la definition d'une limite
+     est symetrique, et l'epsilon-bande autour de 0 contient des y negatifs meme si
+     1/x n'y va jamais. Ce n'est donc PAS une faute de maths.
+     ⭐ Le remede serait un z-index : la bande DERRIERE l'axe et ses graduations.
+     C'est du socle, donc une decision, pas un geste a chaud.
+
+  ⚠️ MINEUR  e1 06-piege — l'etiquette « ln x » est TRAVERSEE par sa propre courbe.
+     Meme famille que les 3 de la derivation, classees mineures la-bas. `_g_etiq` ne
+     compare qu'aux TEXTES, jamais aux traces.
+
+  ⚠️ A LIRE  e1 07b-reponse — « e⁻¹⁰ : 100 fois plus petit » (que e⁻⁵).
+     Le facteur reel est e⁵ ≈ 148. Arrondi d'ordre de grandeur annonce comme un fait.
+     ⛔ Ce n'est pas une faute de calcul ; c'est un choix de registre, et il
+     appartient a Frederic.
+
+FAUTES DE MATHEMATIQUES RECALCULEES : 0 sur les 10 ecrans relus.
+  (−10)³ = −1 000 · (−100)³ = −1 000 000 · √x + 1/x → +∞ · e⁻¹ ≈ 0,37 · e⁻⁵ ≈ 0,0067
+  · ln x → −∞ en 0⁺ · 1/x en 0⁻ → −∞ et en 0⁺ → +∞ · 1/(x−2)² en 3 ; 2,5 ; 2,4
+  = 1 ; 4 ; 6,25 · N(t) → 500
+
+⛔ RIEN N'EST CORRIGE A CHAUD. Une correction non remesuree a deja coute 4 defauts
+   francs aujourd'hui (les titres d'accroche sur deux lignes qui sortaient du cadre).
+   La liste part au chef quand les 102 sont vues ; c'est lui qui tranche.
