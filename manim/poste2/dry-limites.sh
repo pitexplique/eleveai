@@ -56,6 +56,29 @@ CIBLE="${1:-}"
 DJ="${JOURNAUX:-manim/poste2/dry-limites}"
 mkdir -p "$DJ"
 
+# ⛔⛔⛔ CHAQUE DRY RUN A SON PROPRE --media_dir, ET C'EST UNE CORRECTION PAYEE
+# (02/12/2026). Avant, il rendait dans `media-lim`, le MEME dossier que
+# `planches-limites.sh`. Lance pendant un rendu de planches, il a corrompu le cache
+# texte->SVG : `ParseError: no element found`, et `e6` est sorti a **5 ecrans sur 15**.
+# ⭐⭐ Et le pire n'est pas l'echec, c'est ce qu'il fait a un TOTAL : la somme des
+# douze journaux est passee de 53 a 44 alarmes. **Un plantage ressemble exactement a
+# une correction** quand on ne lit que la somme. Le garde-fou est la porte de
+# completude de `fraicheur-journaux-limites.py`, qui refuse un journal mort.
+# ⭐ Le remede n'est PAS un verrou : un verrou SERIALISERAIT deux rendus qui n'ont
+# aucune raison de s'attendre. Un dossier par rendu les rend simplement incapables de
+# se corrompre, et ils tournent ensemble.
+# ⛔ Le verrou `%TEMP%/eleveai-rendu-hd.lock` reste ce qu'il est, pour les HD : ce
+# n'est pas le meme probleme, et on n'y touche pas.
+# ⚠️ Un dry run ne produit aucun MP4 (`--dry_run`) et passe deja `--disable_caching` :
+# ce dossier ne coute presque rien.
+# ⛔⛔ ET IL N'EST PAS EFFACE A LA SORTIE, A DESSEIN. Un `rm -rf` sur une variable qui
+# pourrait etre vide est refuse par la garde de securite -- et elle a raison. Mais
+# surtout : le dossier d'un rendu est une PIECE A CONVICTION. L'effacer sur `trap
+# EXIT` l'effacerait aussi quand le script est interrompu, c'est-a-dire exactement
+# quand on a besoin de regarder ce qui s'est passe. Le menage appartient au systeme.
+MEDIA_DRY="${MEDIA_DRY:-${TEMP:-/tmp}/eleveai-dry-limites-$$${MEDIA_SUFFIXE:-}}"
+mkdir -p "$MEDIA_DRY" 2>/dev/null
+
 # =====================================================================================
 # ⛔⛔ LE GARDE « MARQUES » EST DESARME, ET CE N'EST PAS UN OUBLI
 #
@@ -332,7 +355,7 @@ for couple in "lim_reference:LimReference:15:e1" \
     fi
     AUDIT=1 BORDS=1 python -m manim render -ql $RES --disable_caching --dry_run \
       "manim/scripts/terminale/$script.py" "$scene" \
-      --media_dir "manim/scripts/terminale/media-lim${MEDIA_SUFFIXE:-}" > "$brut" 2>&1
+      --media_dir "$MEDIA_DRY" > "$brut" 2>&1
     code=$?
     tr "\r" "\n" < "$brut" > "$txt"
   fi

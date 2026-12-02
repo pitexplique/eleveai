@@ -388,7 +388,22 @@ echo "--- 11. LE COMPTE DE FAMILLES LUES, ET LE DENOMINATEUR ---"
 # ⛔⛔ C'est l'absence de ce compte qui a laisse le trou invisible une journee entiere.
 dest=$(poser e1)
 sortie=$(JOURNAUX="$BANC" RELIRE=1 bash "$GARDE" e1 2>&1)
-juger "le recapitulatif annonce les familles lues" "$sortie" 'LES FAMILLES LUES : 16 sur 16'
+# ⛔⛔ CE CAS ATTENDAIT « 16 sur 16 » EN DUR, ET IL A ROUGI LE JOUR OU LA TABLE A
+# GRANDI. En ajoutant la famille `RAPETISSE` au script, la table est passee a 17 :
+# l'etalon a accuse la garde, alors que c'est SON attente qui etait perimee.
+# ⭐⭐ C'est le cas n° 1 du § 14 de la note voisine, mot pour mot : « un etalon qui
+# attend un compte ABSOLU est couple a l'etat de son echantillon ». Je l'avais ecrit
+# dans ma propre note, et je l'ai repaye en ajoutant une famille sans relancer
+# l'etalon qui la compte.
+# ⭐ Le compte est donc LU dans le script teste, jamais ecrit ici : ajouter une
+# famille demain ne fera plus rougir ce cas, et il continuera de verifier ce qu'il
+# doit verifier -- que le recapitulatif IMPRIME son denominateur.
+n_fam=$(bash -c '
+  . /dev/stdin <<<"$(sed -n "/^FAM_DEFAUT=/,/^FAM_TOUTES=/p" manim/poste2/dry-limites.sh)"
+  printf "%s\n" $FAM_TOUTES | grep -c .' 2>/dev/null)
+[ -n "$n_fam" ] && [ "$n_fam" -gt 0 ] 2>/dev/null || n_fam='[0-9]\+'
+juger "le recapitulatif annonce les familles lues" "$sortie" \
+      "LES FAMILLES LUES : $n_fam sur $n_fam"
 juger "il dit pourquoi SERRE n'est pas declaree" "$sortie" "SERRE n'est PAS declaree"
 juger "il confronte la table au CODE, avec son denominateur" "$sortie" \
   'fichier\(s\) de source lu\(s\).*famille\(s\) trouvee'

@@ -107,7 +107,33 @@ for p, t in sorted(socles.items(), key=lambda x: -x[1]):
     print(f"   {h(t)}  {p}")
 dernier_socle = max(socles.values(), default=0.0)
 
-lus = perimes = absents = 0
+# ⛔⛔⛔ L1 — LA PORTE DE COMPLETUDE, ET ELLE MANQUAIT (02/12/2026).
+# Cet instrument datait une mesure sans verifier QU'IL Y AVAIT EU MESURE. `e6` est
+# sorti a 5 ecrans sur 15 avec 7 lignes d'erreur (cache texte->SVG corrompu par deux
+# Manim simultanes), et il etait declare FRAIS : ses horodatages etaient justes.
+# ⭐⭐ ET LE TOTAL EN EST DEVENU UN MENSONGE : la somme des douze journaux est passee
+# de 53 a 44 alarmes. Un lecteur presse y lit « 9 alarmes corrigees ». La verite est
+# que **14 alarmes n'ont pas ete mesurees parce que le rendu est mort**.
+# **Dans un total, un plantage ressemble exactement a une correction.**
+# ⭐ Trouve par le chef d'orchestre. Ni son audit (encodage, marques, trois codes) ni
+# le mien (fermeture trop large) ne l'avaient vu : nous verifions tous les deux que
+# le journal etait A JOUR, aucun qu'il etait ALLE AU BOUT.
+ERREURS = ("ParseError", "Traceback", "Error", "Exception")
+ECRANS_ATTENDUS = {}
+for _t, _n in TAGS:
+    ECRANS_ATTENDUS[_t] = 6 if _n.endswith("_short") else 15
+
+def completude(jr, tag):
+    """(complet, nb_ecrans, nb_erreurs) — un journal mort n'est pas une mesure."""
+    try:
+        txt = open(jr, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return False, 0, -1
+    err = sum(1 for l in txt.splitlines() if any(e in l for e in ERREURS))
+    ecr = sum(1 for l in txt.splitlines() if l.startswith("ECRAN "))
+    return (err == 0 and ecr == ECRANS_ATTENDUS[tag]), ecr, err
+
+lus = perimes = absents = incomplets = 0
 plus_ancien = None
 for tag, scene in TAGS:
     sc = f"manim/scripts/terminale/{scene}.py"
@@ -130,16 +156,26 @@ for tag, scene in TAGS:
     # la fermeture DE CET EPISODE, et elle seule
     siens = COMMUNS + ([SOCLE_P, SOCLE_S] if scene.endswith("_short") else [SOCLE_P])
     dernier_socle = max((mtime(x) for x in siens if os.path.exists(x)), default=0.0)
+    complet, ecr, err = completude(jr, tag)
+    if not complet:
+        print(f"   {tag:3s} ⛔ INCOMPLET  {ecr} ecran(s) sur {ECRANS_ATTENDUS[tag]}, "
+              f"{err} ligne(s) d'erreur — CE JOURNAL N'EST PAS UNE MESURE")
+        incomplets += 1
     besoin = max(mtime(sc), dernier_socle, t_mq)
     if tj < besoin:
         qui = ("ses marques" if t_mq == besoin else
                "sa scene" if mtime(sc) == besoin else "un socle QU'IL LIT")
         print(f"   {tag:3s} ⛔ PERIME  journal {h(tj)} < {qui} {h(besoin)}")
         perimes += 1
-print(f"\nJOURNAUX LUS : {lus} sur {len(TAGS)} · absents : {absents} · PERIMES : {perimes}")
+print(f"\nJOURNAUX LUS : {lus} sur {len(TAGS)} · absents : {absents} · "
+      f"PERIMES : {perimes} · INCOMPLETS : {incomplets}")
 if plus_ancien:
     print(f"⭐ LE PLUS ANCIEN JOURNAL : {h(plus_ancien[0])} ({plus_ancien[1]}) — "
           f"c'est LUI qui date la mesure, pas le plus recent.")
+if incomplets:
+    print("⛔⛔ UN JOURNAL MORT N'EST PAS UNE MESURE : tout total qui l'inclut est faux,")
+    print("   et un plantage y ressemble a une correction. Refaire ces rendus.")
+    sys.exit(PAS_MESURE)
 if absents and not lus:
     print("⛔⛔ RIEN N'A ETE REGARDE : aucun journal lu. Ce n'est pas un verdict.")
     sys.exit(PAS_MESURE)
