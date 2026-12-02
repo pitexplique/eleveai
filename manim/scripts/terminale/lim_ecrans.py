@@ -1758,8 +1758,45 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
         self.add_mascotte(scale=0.6)
         t = self.t(titre, 44, JAUNE_TITRE).to_edge(UP, buff=0.55)
         self.play(Write(t), run_time=0.6)
-        bloc = VGroup(*[VGroup(self.pastille(i + 1), self.t(s, 30, larg=10.4)).arrange(RIGHT, buff=0.3)
-                        for i, s in enumerate(lignes)])
+        # ⭐⭐ UN POINT PEUT S'ÉCRIRE SUR DEUX LIGNES, et c'est une correction mesurée
+        # (02/12/2026). Chaque point passait par `t(s, 30, larg=10.4)` : une phrase
+        # plus longue que 10,4 était RAPETISSÉE, sans un mot. Mesuré sur les
+        # 12 journaux : **8 alarmes `RAPETISSE` sur les seuls `10-finale`**, jusqu'à
+        # 0,69 — un texte demandé à 30 s'affichait à 21.
+        # ⛔ Et c'est l'écran qui compte le plus : le récapitulatif est **le message à
+        # emporter**, le premier endroit où l'élève relit. Le rapetisser, c'est
+        # rapetisser la seule phrase qu'il gardera.
+        # ⭐ Le remède garde la règle n° 3 — on coupe les LIGNES, jamais les mots :
+        # un point peut désormais être une paire `("première ligne", "seconde")`.
+        # ⚠️ Et il est INERTE pour tout ce qui tient déjà : une chaîne simple suit
+        # exactement le chemin d'avant, donc les finales qui ne débordaient pas ne
+        # bougent pas d'un pixel. Vérifiable au `md5sum`, comme le garde `RAPETISSE`.
+        # ⭐⭐ ET LE REMÈDE RETENU EST UNE ÉCHELLE COMMUNE, PAS UNE COUPE LIGNE À LIGNE.
+        # `larg=10.4` par ligne rapetissait CHAQUE point d'un facteur différent : les
+        # 22 points de finale de la série s'étalaient de 0,69 à 0,85, donc cinq tailles
+        # différentes sur un même écran. ⛔ Des tailles mélangées se lisent comme une
+        # EMPHASE qu'on n'a pas voulue — et la plus petite était la plus longue, donc
+        # celle qui en dit le plus.
+        # ⭐ Ici toutes les lignes reçoivent LA MÊME échelle, celle que réclame la plus
+        # longue. Le bloc redevient une liste homogène, aucun mot n'est coupé, et aucun
+        # point n'est singularisé. ⚠️ Le prix assumé : les lignes courtes rapetissent
+        # aussi. C'est voulu — l'uniformité vaut mieux que l'accident.
+        def _point(s):
+            if isinstance(s, (tuple, list)):
+                return VGroup(*[self.t(x, 30) for x in s]).arrange(
+                    DOWN, aligned_edge=LEFT, buff=0.10)
+            return self.t(s, 30)
+
+        corps = [_point(s) for s in lignes]
+        pire = max((float(c.width) for c in corps), default=0.0)
+        if pire > 10.4:
+            f = 10.4 / pire
+            print(f"RAPETISSE {getattr(self, '_cle_voix', '?')} page_finale(commun) "
+                  f"facteur {f:.2f} « {len(corps)} points a la MEME echelle »", flush=True)
+            for c in corps:
+                c.scale(f)
+        bloc = VGroup(*[VGroup(self.pastille(i + 1), c).arrange(RIGHT, buff=0.3)
+                        for i, c in enumerate(corps)])
         bloc.arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to(P(-0.35, -0.2))
         # ⚠️ La finale aussi écrit en chiffres ce que la voix dit en lettres : « f(x) = 0 »
         # contre « f de x égale zéro ». Trouvé par AUDIT sur le pilote — c'était le SEUL

@@ -456,12 +456,16 @@ class LimAsymptote(EcransLim):
 
         self.au_mot("La carte B additionne les deux nombres")
         bb = self.sous_milieu(self.lettres(
-            self.t("B : 1/x ne vaut pas 1, il tend vers 0", 25, ROUGE_ERREUR,
-                   larg=4.1)), b3, xm, buff=0.30)
+            VGroup(
+                self.t("B : 1/x ne vaut pas 1,", 25, ROUGE_ERREUR),
+                self.t("il tend vers 0", 25, ROUGE_ERREUR),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)), b3, xm, buff=0.30)
         self.play(FadeIn(bb))
         self.au_mot("mais c'est son asymptote VERTICALE")
-        cc = self.sous_milieu(self.t("C : c'est la VERTICALE, pas l'horizontale", 25,
-                                     ROUGE_ERREUR, larg=4.1), bb, xm, buff=0.20)
+        cc = self.sous_milieu(VGroup(
+                self.t("C : c'est la VERTICALE,", 25, ROUGE_ERREUR),
+                self.t("pas l'horizontale", 25, ROUGE_ERREUR),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), bb, xm, buff=0.20)
         self.play(FadeIn(cc))
         self.attendre_voix(marge=0.5)
 
@@ -655,12 +659,16 @@ class LimAsymptote(EcransLim):
         self.play(FadeIn(b4))
 
         self.au_mot("La carte A lit le numérateur")
-        a = self.sous_milieu(self.t("A : le numérateur ne décide pas", 25,
-                                    ROUGE_ERREUR, larg=4.1), b4, xm, buff=0.26)
+        a = self.sous_milieu(VGroup(
+                self.t("A : le numérateur", 25, ROUGE_ERREUR),
+                self.t("ne décide pas", 25, ROUGE_ERREUR),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), b4, xm, buff=0.26)
         self.play(FadeIn(a))
         self.au_mot("la carte C écrit une horizontale")
-        c = self.sous_milieu(self.t("C : une horizontale, pas une verticale", 25,
-                                    ROUGE_ERREUR, larg=4.1), a, xm, buff=0.20)
+        c = self.sous_milieu(VGroup(
+                self.t("C : une horizontale,", 25, ROUGE_ERREUR),
+                self.t("pas une verticale", 25, ROUGE_ERREUR),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), a, xm, buff=0.20)
         self.play(FadeIn(c))
         self.attendre_voix(marge=0.5)
 

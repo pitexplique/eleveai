@@ -499,8 +499,10 @@ class LimPoint(EcransLim):
         self.play(FadeIn(a))
         self.au_mot("la carte B confond")
         bb = self.sous_milieu(self.lettres(
-            self.t("B : c'est 1/(x − 2) qui change de signe", 25, ROUGE_ERREUR,
-                   larg=4.1)), a, xm, buff=0.20)
+            VGroup(
+                self.t("B : c'est 1/(x − 2)", 25, ROUGE_ERREUR),
+                self.t("qui change de signe", 25, ROUGE_ERREUR),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)), a, xm, buff=0.20)
         self.play(FadeIn(bb))
         self.attendre_voix(marge=0.5)
 
@@ -770,13 +772,17 @@ class LimPoint(EcransLim):
         self.play(FadeIn(b3, scale=1.12))
 
         self.au_mot("La carte A regarde seulement le signe du numérateur")
-        a = self.sous_milieu(self.t("A : le signe du numérateur ne suffit pas", 25,
-                                    ROUGE_ERREUR, larg=4.1), b3, xm, buff=0.28)
+        a = self.sous_milieu(VGroup(
+                self.t("A : le signe du numérateur", 25, ROUGE_ERREUR),
+                self.t("ne suffit pas", 25, ROUGE_ERREUR),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), b3, xm, buff=0.28)
         self.play(FadeIn(a))
         self.au_mot("la carte C remplace x par 1")
         c = self.sous_milieu(self.lettres(
-            self.t("C : 3/0 n'est pas une écriture", 25, ROUGE_ERREUR,
-                   larg=4.1)), a, xm, buff=0.20)
+            VGroup(
+                self.t("C : 3/0 n'est pas", 25, ROUGE_ERREUR),
+                self.t("une écriture", 25, ROUGE_ERREUR),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)), a, xm, buff=0.20)
         self.play(FadeIn(c))
         self.attendre_voix(marge=0.5)
 

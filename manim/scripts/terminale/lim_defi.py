@@ -615,7 +615,10 @@ class LimDefi(EcransLim):
         self.play(FadeIn(bb))
         self.au_mot("la carte C oublie le t du numérateur")
         cc = self.sous_milieu(self.lettres(
-            self.t("C : 500t/(t + 4) n'est pas 500/4", 25, ROUGE_ERREUR, larg=4.1)),
+            VGroup(
+                self.t("C : 500t/(t + 4)", 25, ROUGE_ERREUR),
+                self.t("n'est pas 500/4", 25, ROUGE_ERREUR),
+            ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)),
             bb, xm, buff=0.22)
         self.play(FadeIn(cc))
         self.attendre_voix(marge=0.5)
