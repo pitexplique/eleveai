@@ -600,3 +600,51 @@ Le remède de fond serait que l'audit lise « cent » comme 100. Mais
 `espace`, `suites`, `proba`, `exp`, `convexite`, `denombrement`…), dont des dizaines
 **en ligne**. **Hors de mon territoire d'écriture : je le signale, je ne le répare
 pas.** Décision à prendre hors de cette série.
+
+---
+
+## ⚖️ Addendum 19:30 — Frédéric tranche contre moi : « la qualité passe en premier »
+
+> « corrige ce qui doit être, la qualité passe en premier »
+
+**Mes deux refus fondés sur le coût sont annulés.** J'avais laissé deux mineurs parce
+que le prix me paraissait hors de proportion — un z-index dans le socle faisait
+re-rendre **10 des 12 épisodes**, pour un défaut où les maths étaient exactes et tout
+restait lisible.
+
+⛔ **Le coût n'est pas le critère, et c'est sa décision.** Une vidéo se regarde
+pendant des années ; une heure de machine se paie une fois.
+
+⭐ **Ce que je garde de la méthode** : mesurer le coût avant de trancher était juste ;
+**trancher sur ce coût** était l'erreur. On lui donne le prix, il décide s'il le paie.
+⛔ Ne jamais lui annoncer qu'un défaut est « laissé » — lui annoncer qu'il coûte X.
+
+### L'ordre complet, lignes numérotées
+
+- **L7** `e1 02-idee` — z-index : le couloir **derrière** l'axe et ses graduations.
+  `g_couloir` touche 10 des 12 épisodes → geste, re-rendu des 10, relecture. **En
+  premier** : il commande le calendrier de tout le reste.
+- **L8** `e1 06-piege` — déplacer l'étiquette, pas la courbe. `_g_etiq` ne compare
+  qu'aux textes : **à vérifier à l'image**, l'instrument ne le confirmera pas.
+- **L9** toutes les alarmes relâchées : `e4 07-question` 0,73 · `e4 06-piege` 0,73 ×2
+  · `s1 02-question` 0,72 · `s1 02b` 0,74 · `s4 02b` 0,72 · les 2 « Mets pause, et
+  choisis ! » à 0,70 (si le garde Ti-Margo l'impose, **raccourcir la phrase** plutôt
+  que la rapetisser).
+- **L9 bis** ⛔ **la seule à ne pas toucher** : le trio `carte_choix` de
+  `e6 04-question` (0,59 · 0,61 · 0,62). **Uniforme, bonne réponse au milieu, trois
+  méthodes irréductibles : ce n'est pas un défaut.** Y toucher rouvrirait la
+  devinabilité. ⭐ Un refus motivé par « ce n'est pas un défaut » est légitime ; un
+  refus motivé par « c'est cher » ne l'est pas.
+- **L10** les 4 `page_finale` 0,69–0,73 — **raccourcir** le texte du point le plus
+  long, remesurer, recommencer sur le nouveau plus long **jusqu'à passer 0,80**. Le
+  geste précédent n'a gagné 0,01 que parce qu'il **coupait** au lieu de raccourcir.
+  ⛔ Ne pas défaire l'échelle commune.
+- **L11** relecture **à zéro** sur l'état final, et prévenir les trois lecteurs que
+  leurs images vont changer sous eux : **une planche périmée ne se relit pas**.
+
+### ⛔ La discipline qui ne change pas, même sous l'urgence de qualité
+
+L'après-midi a produit **4 défauts francs et un mineur** par des correctifs non
+remesurés. L7 à L10 touchent dix épisodes. Donc : **un geste, un rendu, une
+relecture, puis le suivant.** Pas de lot de cinq corrections avant de regarder. On
+ira moins vite et on arrivera plus tôt.
