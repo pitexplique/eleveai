@@ -16,7 +16,8 @@ function coArcs(c,e,w,ua,ub,coul=ME_ARC){
 function coSegment(c,lab=true){ segCraie(c,CO_A,CO_Y,CO_B,CO_Y,1,ME_SEG,9); croixCraie(c,CO_A,CO_Y,'A',CRAIE.blanc,-10,52); croixCraie(c,CO_B,CO_Y,'B',CRAIE.blanc,10,52);
   if(lab) coLab(c); }
 /* « 10 cm » sur un fond de tableau : lisible même quand un arc ou la médiatrice passe dessous */
-function coLab(c){ c.fillStyle='#1f3b2c'; c.fillRect(CO_M-78,CO_Y+36,156,52); ecrire(c,'10 cm',CO_M,CO_Y+62,50,ME_SEG); }
+/* x, y : à 6 cm, posé entre M et B, sous les arcs (ni la médiatrice ni les arcs ne le traversent) */
+function coLab(c,x=CO_M,y=CO_Y+62){ c.fillStyle='#1f3b2c'; c.fillRect(x-78,y-26,156,52); ecrire(c,'10 cm',x,y,50,ME_SEG); }
 
 FILMS['construire']=function(outils){
   const DUR={'00-accroche':7.61,'01-tracer':5.24,'02-question':16.22,'02b-reponse':9.52,'03-ouf':8.65,'04-commentaire':10.17,'05-abonne':6.10};
@@ -69,13 +70,13 @@ FILMS['construire']=function(outils){
       if(T>=rPas){ ecrire(c,'3 cm :',CO_XR,380,62,CRAIE.faux); ecrire(c,'✗',CO_XR,480,110*zoom(T,rPas,.4),CRAIE.faux); }
       tab.maj(); return; }
     /* ouf : à 6 cm, les arcs se croisent ; il relie les 2 points */
-    coSegment(c); coArcs(c,E6,W6,(T-o6)/1.0,(T-o6-1.1)/1.0,ME_ARC);
+    coSegment(c,false); coArcs(c,E6,W6,(T-o6)/1.0,(T-o6-1.1)/1.0,ME_ARC);
     ecrire(c,'Compas :',CO_XR,110,60,CRAIE.gris); ecrire(c,'6 cm',CO_XR,195,88,CRAIE.ok);
     if(T>=oCroisent){ c.fillStyle=CRAIE.blanc; for(const s of [-1,1]){ c.beginPath(); c.arc(CO_M,CO_Y+s*H6,11,0,7); c.fill(); } coche(c,CO_XR-40,330,.5); }
     if(T>=oRelie) segCraie(c,CO_M,CO_Y-H6-60,CO_M,CO_Y+H6+60,(T-oRelie)/.6,ME_MED,9);
     if(T>=oVoila){ angleDroitCraie(c,CO_M,CO_Y,1,0,0,-1,30); codageCraie(c,CO_A,CO_Y,CO_M,CO_Y,1); codageCraie(c,CO_M,CO_Y,CO_B,CO_Y,1);
       ecrire(c,'La médiatrice !',CO_XR,520,40*zoom(T,oVoila,.4),ME_MED); }
-    coLab(c); tab.maj();
+    coLab(c,440,512); tab.maj();
   }
 
   const a0=dit('00-accroche'), a1=dit('01-tracer'), a3=dit('03-ouf'), a4=dit('04-commentaire'), qd=dit('02-question'), dr=dit('02b-reponse');

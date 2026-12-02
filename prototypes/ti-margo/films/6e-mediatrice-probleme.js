@@ -66,8 +66,9 @@ FILMS['probleme']=function(outils){
       pbCorde(c,PB_P1,PB_P2); pbMed(c,PB_P1,PB_P2,1);
       if(T<rUne){ for(const t of [60,190,300]){ croixCraie(c,m1x+u1[0]*t,m1y+u1[1]*t,'',CRAIE.jaune); ecrire(c,'?',m1x+u1[0]*t+40,m1y+u1[1]*t,48,CRAIE.jaune); } }
       ecrire(c,'Une médiatrice :',PB_XR,130,44,ME_MED); ecrire(c,'mais où ?',PB_XR,205,60,CRAIE.jaune);
-      if(T>=rUne){ pbCorde(c,PB_P2,PB_P3); pbMed(c,PB_P2,PB_P3,(T-rUne)/.8,'#b197fc'); ecrire(c,'Une deuxième',PB_XR,360,48,'#b197fc'); }
-      if(T>=rPile){ croixCraie(c,PB_CX,PB_CY,'',CE_CENTRE0); ecrire(c,'le centre !',PB_XR,470,62*zoom(T,rPile,.4),CE_CENTRE0); }
+      if(T>=rUne){ pbCorde(c,PB_P2,PB_P3); pbMed(c,PB_P2,PB_P3,(T-rUne)/.8,'#b197fc'); ecrire(c,'Une deuxième',PB_XR,320,48,'#b197fc'); ecrire(c,'médiatrice',PB_XR,385,48,'#b197fc'); }
+      /* la phrase en entier, comme la voix : « Une deuxième médiatrice la croise pile au centre » */
+      if(T>=rPile){ croixCraie(c,PB_CX,PB_CY,'',CE_CENTRE0); const z=zoom(T,rPile,.4); ecrire(c,'la croise',PB_XR,480,52*z,CE_CENTRE0); ecrire(c,'au centre !',PB_XR,555,62*z,CE_CENTRE0); }
       tab.maj(); return; }
     /* ouf : deux cordes, deux médiatrices, elles se croisent ici : le cercle colle */
     pbCorde(c,PB_P1,PB_P2); pbMed(c,PB_P1,PB_P2,1); pbCorde(c,PB_P2,PB_P3); pbMed(c,PB_P2,PB_P3,1,'#b197fc');

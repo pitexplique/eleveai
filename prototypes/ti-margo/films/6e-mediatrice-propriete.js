@@ -12,7 +12,8 @@ function prColline(c){ c.fillStyle='#2b8a3e'; c.beginPath(); c.moveTo(10,640); c
 function prBallon(c,[x,y],coul,z=1){ if(z<=0) return; const r=36*z; c.strokeStyle='#dee2e6'; c.lineWidth=3; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y-50*z); c.stroke();
   c.fillStyle=coul; c.beginPath(); c.ellipse(x,y-50*z-r,r*.85,r,0,0,7); c.fill(); }
 /* Ti Margo sur l'ardoise : un petit rond vert « moi » */
-function prMoi(c,x,y){ c.fillStyle='#69db7c'; c.beginPath(); c.arc(x,y,20,0,7); c.fill(); c.strokeStyle='#2b8a3e'; c.lineWidth=4; c.stroke(); ecrire(c,'moi',x,y-46,44,'#69db7c'); }
+/* cote=1 : « moi » en haut à droite du rond (quand la médiatrice passe par lui, elle ne le barre pas) */
+function prMoi(c,x,y,cote=0){ c.fillStyle='#69db7c'; c.beginPath(); c.arc(x,y,20,0,7); c.fill(); c.strokeStyle='#2b8a3e'; c.lineWidth=4; c.stroke(); cote?ecrire(c,'moi',x+28,y-34,44,'#69db7c','left'):ecrire(c,'moi',x,y-46,44,'#69db7c'); }
 function prTirets(c,x,y,[px,py],coul){ c.strokeStyle=coul; c.lineWidth=5; c.setLineDash([14,10]); c.beginPath(); c.moveTo(x,y); c.lineTo(px,py-6); c.stroke(); c.setLineDash([]); }
 
 FILMS['propriete']=function(outils){
@@ -64,8 +65,8 @@ FILMS['propriete']=function(outils){
     if(T<ouf){ /* la réponse : sur la médiatrice, très longue ; le milieu n'est qu'un de ses points */
       prColline(c); prBallon(c,PR_R,'#fa5252'); prBallon(c,PR_B,'#4dabf7');
       segCraie(c,PR_MX,690,PR_MX,30,(T-finR)/.6,ME_MED,9);
-      if(T>=rMilieu){ croixCraie(c,PR_MX,PR_R[1],'',ME_MIL); ecrire(c,'le milieu',PR_MX+120,PR_R[1]-40,44,ME_MIL); }
-      prMoi(c,PR_MX,PR_TOP);
+      if(T>=rMilieu){ croixCraie(c,PR_MX,PR_R[1],'',ME_MIL); c.fillStyle='#1f3b2c'; c.fillRect(PR_MX+20,PR_R[1]-22,168,42); ecrire(c,'le milieu',PR_MX+28,PR_R[1],36,ME_MIL,'left'); }
+      prMoi(c,PR_MX,PR_TOP,1);
       ecrire(c,'Sur la',PR_XR,140,64,ME_MED); ecrire(c,'médiatrice',PR_XR,220,64,ME_MED);
       if(T>=rMilieu){ ecrire(c,'Pas forcément',PR_XR,380,46,CRAIE.blanc); ecrire(c,'au milieu !',PR_XR,450,58,CRAIE.blanc); }
       tab.maj(); return; }
@@ -73,7 +74,7 @@ FILMS['propriete']=function(outils){
     prColline(c); prBallon(c,PR_R,'#fa5252'); prBallon(c,PR_B,'#4dabf7'); segCraie(c,PR_MX,690,PR_MX,30,1,ME_MED,9);
     const u=borne01((T-oGlisse)/2.4), y=PR_TOP+230*Math.sin(u*Math.PI);
     prTirets(c,PR_MX,y,PR_R,'#ff8787'); prTirets(c,PR_MX,y,PR_B,'#74c0fc');
-    codageCraie(c,PR_MX,y,PR_R[0],PR_R[1],2,CRAIE.blanc); codageCraie(c,PR_MX,y,PR_B[0],PR_B[1],2,CRAIE.blanc); prMoi(c,PR_MX,y);
+    codageCraie(c,PR_MX,y,PR_R[0],PR_R[1],2,CRAIE.blanc); codageCraie(c,PR_MX,y,PR_B[0],PR_B[1],2,CRAIE.blanc); prMoi(c,PR_MX,y,1);
     if(T>=oToujours){ ecrire(c,'Toujours à',PR_XR,150,60,CRAIE.ok); ecrire(c,'égale',PR_XR,225,60,CRAIE.ok); ecrire(c,'distance',PR_XR,295,60,CRAIE.ok); coche(c,PR_XR-40,380,.5); }
     if(T>=oPratique) ecrire(c,'Pratique !',PR_XR,520,70*zoom(T,oPratique,.4),CRAIE.jaune);
     tab.maj();
@@ -94,8 +95,8 @@ FILMS['propriete']=function(outils){
   groupes.push(
     ...suiteDe(ouf,60,62,[dr('Elle est très longue :'),dr('le milieu n’est qu’un de ses points.')]),
     ...suiteDe(com,60,62,[a3('Je glisse le long'),a3('de la médiatrice…')],[a3('Toujours à égale distance'),a3('des deux ballons.')],[a3('Pratique pour ne pas choisir !')]),
-    ...suiteDe(f,60,60,[PH(m4,'À toi : P est sur la médiatrice',[0,1,2,3,4,5,6]),PH(m4,'de [AB], et PA = 8 centimètres.',[7,8,10,11,13,14,15])],
-      [PH(m4,'Combien mesure PB ?',[16,17,18,19])],[PH(m4,'Réponds en commentaire !',[20,21,22])]));
+    ...suiteDe(f,60,60,[PH(m4,'À toi : P est sur la médiatrice',[0,1,1,2,3,4,5,6]),PH(m4,'de [AB], et PA = 8 centimètres.',[7,8,10,11,13,14,15])],
+      [PH(m4,'Combien mesure PB ?',[16,17,18,19])],[PH(m4,'Réponds en commentaire !',[20,21,22,22])]));
 
   const mini=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
     `<path d="M 20 225 C 70 225 90 60 135 60 C 180 60 200 225 250 225 Z" fill="#2b8a3e"/>`+

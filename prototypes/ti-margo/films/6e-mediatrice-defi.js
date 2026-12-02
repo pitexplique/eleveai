@@ -56,7 +56,7 @@ FILMS['defi']=function(outils){
         ecrire(c,'1er : 7 m',DF_XR,150,70*zoom(T,c7,.4),DF_COUL[0]); }
       if(T>=cCombien){ dfTiret(c,DF_O,DF_C[1],DF_COUL[1]); dfTiret(c,DF_O,DF_C[2],DF_COUL[2]); const z=zoom(T,cCombien,.4);
         etiqCraie(c,'?',(DF_O[0]+DF_C[1][0])/2+20,(DF_O[1]+DF_C[1][1])/2,60,CRAIE.jaune); etiqCraie(c,'?',(DF_O[0]+DF_C[2][0])/2+30,(DF_O[1]+DF_C[2][1])/2,60,CRAIE.jaune);
-        ecrire(c,'Les autres :',DF_XR,320,60,CRAIE.jaune); ecrire(c,'?',DF_XR,430,140*z,CRAIE.jaune); }
+        ecrire(c,'Les autres :',DF_XR,320,56,CRAIE.jaune); ecrire(c,'?',DF_XR,430,140*z,CRAIE.jaune); }
       tab.maj(); return; }
     if(T<q){ /* le goûter au milieu de deux copains : 4 m, 4 m… et 10 m */
       copains(c,T);
@@ -69,14 +69,14 @@ FILMS['defi']=function(outils){
     if(T<ouf){ /* la réponse : deux médiatrices, leur croisement */
       copains(c,99);
       dfMed(c,DF_C[0],DF_C[1],(T-finR)/.7,ME_MED); dfMed(c,DF_C[1],DF_C[2],(T-finR-.7)/.7,'#b197fc');
-      ecrire(c,'Deux',DF_XR,130,64,ME_MED); ecrire(c,'médiatrices',DF_XR,205,64,ME_MED);
-      if(T>=rTrois-.6){ croixCraie(c,DF_O[0],DF_O[1],'',CRAIE.blanc); ecrire(c,'leur croisement',DF_XR,330,52,CRAIE.blanc); }
+      ecrire(c,'Deux',DF_XR,130,60,ME_MED); ecrire(c,'médiatrices',DF_XR,200,58,ME_MED);
+      if(T>=rTrois-.6){ croixCraie(c,DF_O[0],DF_O[1],'',CRAIE.blanc); ecrire(c,'leur',DF_XR,320,54,CRAIE.blanc); ecrire(c,'croisement',DF_XR,385,54,CRAIE.blanc); }
       tab.maj(); return; }
     /* ouf : le goûter au croisement, les trois arrivent en même temps */
     copains(c,99); dfMed(c,DF_C[0],DF_C[1],1,ME_MED); dfMed(c,DF_C[1],DF_C[2],1,'#b197fc');
     if(T>=oGouter){ dfPanier(c,DF_O[0],DF_O[1]); DF_C.forEach((p,k)=>{ dfTiret(c,DF_O,p,DF_COUL[k]); codageCraie(c,DF_O[0],DF_O[1],p[0],p[1],2,CRAIE.blanc); });
-      ecrire(c,'Même distance',DF_XR,140,56,CRAIE.ok); ecrire(c,'des trois',DF_XR,215,60,CRAIE.ok); coche(c,DF_XR-40,320,.55); }
-    if(T>=oMoi) ecrire(c,'Plus rien !',DF_XR,500,68*zoom(T,oMoi,.4),CRAIE.jaune);
+      ecrire(c,'Même',DF_XR,130,60,CRAIE.ok); ecrire(c,'distance',DF_XR,200,60,CRAIE.ok); ecrire(c,'des trois',DF_XR,270,60,CRAIE.ok); coche(c,DF_XR-40,370,.55); }
+    if(T>=oMoi) ecrire(c,'Plus rien !',DF_XR,520,62*zoom(T,oMoi,.4),CRAIE.jaune);
     tab.maj();
   }
 
@@ -93,7 +93,7 @@ FILMS['defi']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   dr.saute(2); const rep=[dr('Chaque médiatrice garde l’égalité'),dr('entre deux copains.')];
   groupes.push(
-    ...suiteDe(ouf,60,62,[dr('Au croisement de deux médiatrices,'),dr('on est à égale distance des trois.')]),
+    ...suiteDe(ouf,60,62,[dr('Au croisement de deux médiatrices,')],[dr('on est à égale distance des trois.')]),
     ...suiteDe(com,60,62,[a3('Le goûter au croisement…')],[a3('Ils arrivent tous en même temps.')],[a3('Et moi, il ne me reste plus rien !')]),
     ...suiteDe(f,60,60,[a4('À toi : le goûter est à 7 mètres'),a4('du premier copain.')],[a4('À combien est-il'),a4('des deux autres ?')],[a4('Réponds en commentaire !')]));
 

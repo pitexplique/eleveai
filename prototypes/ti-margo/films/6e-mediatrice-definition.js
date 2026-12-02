@@ -39,6 +39,8 @@ FILMS['definition']=function(outils){
   const tMilieu=m1(3), tMed=m1(7);
   const tA=mr(1), rMilieu=mr(7), rDroit=mr(12), rUn=mr(13), rPas=mr(16);
   const oRedresse=m3(2), oAngle=m3(3), oMilieu=m3(5), oHop=m3(7), oBascule=m3(9);
+  /* la planche reste HORIZONTALE pendant « Angle droit ✓ » et « Au milieu ✓ » ; le codage s'efface à « Et », la bascule part à « hop » */
+  const oPenche=m3(8)+.1;
   const c12=m4(8), cCombien=m4(11), tRep=m4(16);
   const finTitre=tPlanche-.08, finR=rUn-.08;
   const PENCHE=.52;
@@ -59,7 +61,7 @@ FILMS['definition']=function(outils){
       dePlanche(c,0,(T-tPlanche+.1)/.6);
       if(T>=t2m) deCote(c,DE_G,DE_D,DE_Y-60,'2 m',ME_SEG);
       if(T>=tSupport){ const [bx,by]=deSupport(c,PENCHE); if(T>=tPenche){ c.strokeStyle=CRAIE.faux; c.lineWidth=5; c.setLineDash([10,8]); c.beginPath(); c.moveTo(DE_PX,DE_Y+14); c.lineTo(DE_PX,DE_SOL); c.stroke(); c.setLineDash([]);
-          ecrire(c,'penché !',bx+20,by-150,58*zoom(T,tPenche,.4),CRAIE.faux); } }
+          ecrire(c,'penché !',575,500,58*zoom(T,tPenche,.4),CRAIE.faux); } }
       dePlanche(c,0,(T-tPlanche+.1)/.6);
       if(T>=t1m){ deCote(c,DE_G,DE_PX,DE_Y+70,'',ME_MIL); ecrire(c,'1 m',(DE_G+DE_PX)/2,DE_Y+130,52*zoom(T,t1m,.4),ME_MIL); }
       if(T>=tMilieu){ codageCraie(c,DE_G,DE_Y,DE_PX,DE_Y,1,ME_MIL); codageCraie(c,DE_PX,DE_Y,DE_D,DE_Y,1,ME_MIL); croixCraie(c,DE_PX,DE_Y,'',ME_MIL); }
@@ -75,11 +77,11 @@ FILMS['definition']=function(outils){
       tab.maj(); return; }
     /* ouf : il le redresse, angle droit, au milieu, et ça bascule */
     const a=PENCHE*(1-borne01((T-oRedresse)/(oAngle-.15-oRedresse)));
-    const b=T>=oHop?.2*Math.sin(Math.min(1,(T-oHop)/.5)*Math.PI/2)*Math.cos(Math.max(0,T-oHop-.5)*3):0;
+    const b=T>=oPenche?.2*Math.sin(Math.min(1,(T-oPenche)/.5)*Math.PI/2)*Math.cos(Math.max(0,T-oPenche-.5)*3):0;
     deSupport(c,a,a<.01?ME_MED:'#868e96'); dePlanche(c,b);
-    if(T>=oAngle){ angleDroitCraie(c,DE_PX+13,DE_Y+14,1,0,0,1,34); ecrire(c,'Angle droit',DE_XR,130,62,CRAIE.blanc); coche(c,DE_XR-40,215,.45); }
+    if(T>=oAngle){ if(T<oHop) angleDroitCraie(c,DE_PX+13,DE_Y+14,1,0,0,1,34); ecrire(c,'Angle droit',DE_XR,130,62,CRAIE.blanc); coche(c,DE_XR-40,215,.45); }
     if(T>=oMilieu){ croixCraie(c,DE_PX,DE_Y,'',ME_MIL); ecrire(c,'Au milieu',DE_XR,330,62,ME_MIL); coche(c,DE_XR-40,415,.45); }
-    if(T>=oBascule) ecrire(c,'Ça bascule !',DE_XR,560,66*zoom(T,oBascule,.4),CRAIE.ok);
+    if(T>=oBascule) ecrire(c,'Ça bascule !',840,560,58*zoom(T,oBascule,.4),CRAIE.ok);
     tab.maj();
   }
 
