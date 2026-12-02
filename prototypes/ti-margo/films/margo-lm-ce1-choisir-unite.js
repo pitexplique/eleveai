@@ -45,7 +45,7 @@ FILMS['choisir-unite']=function(outils){
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
-  poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;}'; document.head.append(css);
 
