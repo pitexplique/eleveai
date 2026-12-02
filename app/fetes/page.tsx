@@ -27,6 +27,21 @@ export default function FetesPage() {
         <h1 className="mt-3 text-3xl font-black leading-tight sm:text-5xl">
           Les fêtes de l&rsquo;île <span className="text-amber-300">avec Ti Margo</span>
         </h1>
+        {/* 02/12, Frédéric : la phrase qui ouvre le hub, et qui mène au disque de Newton */}
+        <Link
+          href="/simulateur-lumiere-blanche"
+          className="group mx-auto mt-4 flex max-w-xl items-start gap-3 rounded-2xl bg-white/5 px-4 py-3 text-left ring-1 ring-amber-300/40 transition hover:bg-white/10 hover:ring-amber-300"
+        >
+          <span aria-hidden="true" className="mt-0.5 h-7 w-7 flex-none rounded-full ring-2 ring-white/40" style={{ background: "conic-gradient(#ff3b3b, #ffd93b, #3bd46a, #2fd6d6, #4b74ff, #ff4fd8, #ff3b3b)" }} />
+          <span>
+            <span className="block font-serif text-base italic text-white sm:text-lg">
+              « À La Réunion, ce qu&rsquo;on aime bien, c&rsquo;est le mélange des couleurs et le mélange des pensées. Ça crée la lumière blanche. »
+            </span>
+            <span className="mt-1 block text-sm font-bold text-amber-300">
+              Fais-le toi-même : colorie le disque et fais-le tourner <span aria-hidden="true" className="inline-block transition group-hover:translate-x-1">→</span>
+            </span>
+          </span>
+        </Link>
         <p className="mx-auto mt-3 max-w-xl text-sky-100 sm:text-lg">
           À La Réunion, on fête tout ensemble. Pour chaque fête, Ti Margo prépare des défis de maths, en trois niveaux, du CP à la Terminale.
         </p>

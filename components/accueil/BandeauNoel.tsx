@@ -31,6 +31,9 @@ const SIMULATEURS_EN_PLUS: Record<string, string> = {
   noel: "/simulateur-sapin",
 };
 
+const PHRASE_LUMIERE =
+  "À La Réunion, ce qu'on aime bien, c'est le mélange des couleurs et le mélange des pensées. Ça crée la lumière blanche.";
+
 const MOIS = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
 const UN_JOUR = 24 * 3600 * 1000;
@@ -75,9 +78,16 @@ export default function BandeauNoel() {
   return (
     <nav
       aria-label="Ti Margo aime les fêtes"
-      className="mx-auto mt-4 flex w-fit max-w-full items-center gap-2 rounded-full bg-gradient-to-r from-[#0f1d3a] via-[#173469] to-[#0f1d3a] px-4 py-2 text-white shadow-md ring-1 ring-amber-300/60 sm:mt-6 sm:gap-3 sm:px-5"
+      className="mx-auto mt-4 flex w-fit max-w-full items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0f1d3a] via-[#173469] to-[#0f1d3a] px-3 py-2 text-white shadow-md ring-1 ring-amber-300/60 sm:mt-6 sm:gap-3 sm:px-5"
     >
-      <span aria-hidden="true" className="hidden text-xl sm:inline">🎉</span>
+      {/* 02/12, Frédéric : un petit cercle arc-en-ciel à la place de 🎉, qui mène au disque de Newton */}
+      <Link
+        href="/simulateur-lumiere-blanche"
+        aria-label={PHRASE_LUMIERE}
+        title={PHRASE_LUMIERE}
+        className="h-4 w-4 shrink-0 rounded-full ring-1 ring-amber-300/70 transition hover:scale-125 hover:ring-2 sm:h-5 sm:w-5"
+        style={{ background: "conic-gradient(#ff3b3b, #ffd93b, #3bd46a, #2fd6d6, #4b74ff, #ff4fd8, #ff3b3b)" }}
+      />
       <span className="shrink-0 text-sm font-black text-amber-300 sm:text-base">Ti Margo aime les fêtes</span>
 
       {/* Téléphone et tablette : les dessins seulement (les noms débordaient en 375 px) */}

@@ -342,6 +342,8 @@ const ROUTES: RouteConfig[] = [
   { path: "/simulateur-fet-kaf", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
   { path: "/fetes/dipavali", priority: 0.7, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
   { path: "/simulateur-dipavali", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
+  // 02/12 : « le mélange des couleurs et le mélange des pensées. Ça crée la lumière blanche. »
+  { path: "/simulateur-lumiere-blanche", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-02") },
   { path: "/simulateur-sapin", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-12-01") },
   { path: "/simulateur-pere-noel", priority: 0.8, changeFrequency: "weekly", lastMod: new Date("2026-11-28") },
   { path: "/simulateur-cyclone", priority: 0.8, changeFrequency: "weekly", lastMod: LASTMOD_MACHINES },
