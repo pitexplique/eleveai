@@ -448,7 +448,18 @@ class LimReference(EcransLim):
 
         self.au_fin("que pour x strictement positif")
         self.play(Create(G.cf), run_time=0.9)
-        self.play(FadeIn(self.g_etiq_courbe(G, "ln x", x=3.2)), run_time=0.3)
+        # ⛔⛔ `dessous=True` : L'ETIQUETTE EST POSEE SOUS LA COURBE, ET C'EST UNE
+        # CORRECTION VUE AU ZOOM ×4 (02/12). Posee par defaut, « ln x » etait
+        # TRAVERSEE par sa propre courbe, entre le « n » et le « x » -- et de la MEME
+        # couleur, donc le trait se lisait comme une rature.
+        # ⛔ Aucun instrument ne le voit : `_g_etiq` ne compare qu'aux TEXTES, jamais
+        # aux traces. Le socle le dit lui-meme, c'est une limite connue de
+        # l'instrument. Seul l'oeil la sort, et il a fallu le ZOOM : a la vignette,
+        # l'etiquette paraissait simplement posee sur sa courbe, ce qui est son
+        # travail normal.
+        # ⭐ On deplace l'ETIQUETTE, jamais la courbe : la courbe porte les maths.
+        self.play(FadeIn(self.g_etiq_courbe(G, "ln x", x=3.2, dessous=True)),
+                  run_time=0.3)
         b1 = self.pile([self.t("ln x existe", 30),
                         self.t("seulement pour x > 0", 30)], 2.45)
         self.lettres(b1)

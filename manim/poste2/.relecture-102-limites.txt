@@ -89,3 +89,40 @@ Le chef a ordonne une correction : « 100 fois plus petit » sous-estimait de 33
    serie portant une quantite en lettres sans aucun chiffre -- un ecran sorti de sa
    portee. Assume : un accord de sens entre l'ecran et la voix vaut mieux qu'une
    couverture par un instrument qui ne lit que des chiffres.
+
+
+=====================================================================
+L7 — GESTE A VIDE : LE DEFAUT N'EXISTAIT PAS
+=====================================================================
+⛔⛔ MON PROPRE RELEVE DISAIT « le couloir ambre passe DEVANT l'axe et recouvre les
+graduations ». C'EST FAUX, et je l'ai verifie avant d'agir :
+  . `g_couloir` porte `g.set_z_index(-1)` DEPUIS SON ECRITURE ;
+  . decoupe de la zone et regardee au ZOOM x3 : l'axe est entierement visible a
+    travers la bande, les graduations « 10 » et « 20 » sont dessinees PAR-DESSUS,
+    blanches sur brun, parfaitement lisibles, et les traits de graduation aussi.
+⭐ Ce qui est vrai, et c'est tout : les graduations sont sur fond brun plutot que
+noir, donc un peu moins contrastees. Le levier serait l'OPACITE (0,16), pas le
+z-index -- et ce n'est pas ce qui avait ete ordonne.
+⛔⛔ CE QUE CA A FAILLI COUTER : le chef a classe mineur sur ma parole, Frederic a
+ordonne de corriger tous les mineurs, et j'allais depenser CINQ rendus pour ne rien
+changer, puis rapporter un correctif reussi.
+⚠️ Et le compte de « 10 episodes concernes » etait trop haut : MESURE, 8 episodes
+sur 12 appellent g_couloir (12 appels), dont 5 seulement dans le perimetre des 8
+videos livrables.
+⭐⭐ LA REGLE QUE J'EN TIRE : un releve qui sert a DECIDER doit porter sa
+verification, pas seulement son impression. C'est la deuxieme fois du jour qu'une de
+mes observations non verifiee au zoom fait prendre une decision -- la premiere (le
+« 100 fois ») a ete rattrapee par le chef, celle-ci par moi.
+
+=====================================================================
+L8 — L'ETIQUETTE « ln x » : REEL, CORRIGE, VERIFIE AU ZOOM
+=====================================================================
+Celui-la est vrai, et le ZOOM x4 l'a confirme AVANT la correction : la courbe
+traversait « ln x » entre le « n » et le « x », DE LA MEME COULEUR -- le trait se
+lisait comme une rature.
+⛔ Aucun instrument ne le voit : `_g_etiq` ne compare qu'aux TEXTES, jamais aux
+traces. Le socle le dit lui-meme. Et a la vignette l'etiquette paraissait simplement
+posee sur sa courbe, ce qui est son travail normal : il a FALLU le zoom.
+⭐ Correction : `dessous=True` -- on deplace l'ETIQUETTE, jamais la courbe, qui porte
+les maths. Verifie au zoom x4 apres rendu : l'etiquette est sous la courbe, degagee,
+aucun trait a travers le texte. e1 : 15/15 ecrans, 0 defaut franc.
