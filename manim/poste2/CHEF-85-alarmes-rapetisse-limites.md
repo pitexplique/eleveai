@@ -335,3 +335,52 @@ pas à ça et ne se détourne pas.
 ⭐ À son crédit : **elle a annoncé sa faute avant que je mesure**, en disant que ses
 deux chiffres ne valaient rien. Je n'ai eu qu'à confirmer. **Un rapport qui annonce
 ses propres trous vaut mieux qu'un rapport propre.**
+
+---
+
+## ✅ Addendum 18:10 — L1 et L2 vérifiés, et une cote écrite en dur reste (L6)
+
+**L1**, appelé nu, refuse le mort et le nomme :
+
+    e6  ⛔ INCOMPLET  5 ecran(s) sur 15, 6 ligne(s) d'erreur — CE JOURNAL N'EST PAS UNE MESURE
+    JOURNAUX LUS : 12 sur 12 · PERIMES : 0 · INCOMPLETS : 1   -> code 2
+
+**L'étalon** : `48 cas au vert sur 48`, code 0, et **son journal est fabriqué** —
+aucun cas ne dépend d'une série vivante. C'est ce qui manquait aux quatre étalons
+couplés à leur échantillon trouvés hier.
+
+**L2** : le `--media_dir` du dry run porte le numéro du processus. Un dossier par
+processus : deux rendus ne peuvent plus se corrompre, et peuvent tourner ensemble.
+
+### ⛔ L6 — la porte elle-même porte une cote fixe
+
+    fraicheur-journaux-limites.py:124
+    ECRANS_ATTENDUS[_t] = 6 if _n.endswith("_short") else 15
+
+**Juste aujourd'hui** — vérifié sur les clés de voix, les douze épisodes concordent,
+total **126**. Mais c'est une cote fixe à côté de ce qui bouge, comme le `larg=4.1`
+et le `Y_TITRE` de ce matin. ⚠️ **Et elle penche du mauvais côté** : un épisode
+gagnant un 16ᵉ écran et sortant tronqué à 15 passerait pour **complet** — la porte se
+tairait dans le cas même qu'elle existe pour attraper.
+
+Remède, une ligne : **compter les clés de `manim/voix/terminale-lim-<cle>.json`**,
+liste autoritaire des écrans, et **imprimer le dénominateur avec sa source**
+(« 15 écrans attendus, lus sur les clés de voix »).
+
+### ⭐⭐⭐ Et pourquoi L1 vaut plus que toutes les corrections de la journée
+
+Ce défaut était **déjà écrit chez nous**, mot pour mot, avec le symptôme exact :
+
+    manim/REPRISE-logarithme-terminale.md:2843
+    « est mort sur ParseError: no element found: line 1, column 0 »
+    « vrai entre series (media_dir differents), faux a l'interieur »
+
+**Trois** de nos notes le décrivent. **Il a été refait quand même.**
+
+⭐⭐ **Une note décrit une faute, elle ne la refuse pas.** Tant que rien ne barre le
+chemin, elle revient — et ici sous le masque le plus coûteux : un total qui baisse,
+qu'on lit comme un progrès. La porte de complétude transforme la note en refus :
+cette faute ne pourra plus être rapportée comme une mesure.
+
+⛔ **Règle** : quand une note consigne une faute pour la deuxième fois, ne pas en
+écrire une troisième — **poser un refus**.
