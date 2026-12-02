@@ -279,3 +279,59 @@ décider. **Un levier réel et petit n'est pas un levier.** On n'y revient plus.
 2. Les 12 planches, par le bon mécanisme — un `&` de shell en avait tué un après
    40 octets, « 0 planche » qui se présentait comme un succès.
 3. **Les 102 écrans à l'image, un par un.** C'est là que ça se joue désormais.
+
+---
+
+## ⛔⛔⛔ Addendum 18:00 — un journal FRAIS peut être MORT, et ça ressemble à un progrès
+
+Le plus coûteux de la journée, et **personne ne l'avait vu** — ni moi en auditant
+l'instrument, ni la session qui l'a écrit.
+
+L'instrument certifie :
+
+    JOURNAUX LUS : 12 sur 12 · absents : 0 · PERIMES : 0
+    ✅ posterieurs a leur scene, a leurs MARQUES et a tous les socles partages
+
+Or :
+
+| journal | lignes d'erreur | alarmes |
+|---|---|---|
+| `e6-lim_defi` | **7** | **2** (16 avant, mort à l'animation 61) |
+| les 11 autres | 0 | — |
+
+**Somme des douze : 44. C'était 53.** Un chef pressé lit « 9 alarmes corrigées ».
+La vérité : **quatorze alarmes n'ont pas été mesurées.**
+
+⛔⛔ **La fraîcheur date une mesure ; elle ne dit pas qu'il y a EU mesure.** Deux
+portes, et il en manquait une :
+
+1. **frais** — postérieur à la scène, aux marques, à tous les socles (fermeture ni
+   trop large ni trop étroite) ;
+2. **complet** — `0` ligne `ParseError|Traceback|Error|Exception` **et** le nombre
+   d'écrans attendu atteint.
+
+Un journal qui échoue à la seconde vaut **moins que pas de journal** : il fait
+baisser un total, et une baisse se lit comme un progrès.
+
+### La cause, et le remède qui n'est pas un verrou
+
+Deux rendus Manim lancés dans le **même `media_dir`** se corrompent. Le motif
+existe à côté, dans `manim/poste2/hd-derivation.sh` — mais pour les planches c'est
+l'autre moitié qu'il faut : **un `--media_dir` propre à chaque rendu**
+(`$TEMP/eleveai-planches-<cle>-$$`). Deux rendus peuvent alors tourner **ensemble**
+sans se corrompre ; un verrou les sérialiserait pour rien. ⛔ Le verrou HD ne sert
+pas à ça et ne se détourne pas.
+
+### L'ordre, numéroté
+
+- **L1** la porte de complétude dans l'instrument, imprimée **par journal**
+  (« e6 ⛔ INCOMPLET 5 écrans sur 15, 7 erreurs »), code `2`.
+- **L2** un `--media_dir` par rendu.
+- **L3** les deux `col()` remesurés, facteur avant/après **ligne par ligne**.
+- **L4** les 12 planches, sans rien lancer dans le même `media_dir`.
+- **L5** les 102 écrans à l'image, un par un. C'est le but ; le reste n'est que la
+  condition pour ne pas mesurer du vent.
+
+⭐ À son crédit : **elle a annoncé sa faute avant que je mesure**, en disant que ses
+deux chiffres ne valaient rien. Je n'ai eu qu'à confirmer. **Un rapport qui annonce
+ses propres trous vaut mieux qu'un rapport propre.**
