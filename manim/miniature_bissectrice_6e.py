@@ -31,7 +31,7 @@ EP = [
      "la moitié ou le double ?", False, "verte", (0, 0), "bissectrice"),
     ("defi", "04-defi", ["DÉFIS DE", "BISSECTRICE"], "180° plié 3 fois : combien ?",
      "des bissectrices dans des bissectrices !", False, "bleue", (0, 0), "bissectrice"),
-    ("relations", "01-relations", ["ANGLES ADJACENTS,", "OPPOSÉS, SUPPLÉMENTAIRES"], "Ciseaux à 30° : et les 3 autres ?",
+    ("relations", "07-relations", ["ANGLES ADJACENTS,", "OPPOSÉS, SUPPLÉMENTAIRES"], "Ciseaux à 30° : et les 3 autres ?",
      "face à face, côte à côte", False, "verte", (0, 0), "angles"),
 ]
 

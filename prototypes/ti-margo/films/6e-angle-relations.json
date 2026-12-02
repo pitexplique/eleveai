@@ -3,5 +3,5 @@
   "sons": "public/sons/6e-angle-{ep}-short",
   "sortie": "manim/sorties/6e/maths/angles/{num}-{ep}",
   "nom": "eleveai-maths-6e-angle-{ep}-short",
-  "episodes": { "relations": "01" }
+  "episodes": { "relations": "07" }
 }

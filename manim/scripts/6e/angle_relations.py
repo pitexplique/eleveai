@@ -7,8 +7,8 @@
 # Voix : manim/voix/6e-angle-relations.json (validée le 01/12, Julie, débit −6) ;
 # marques : python manim/scripts/6e/aire_surface_marques.py angle:relations
 # Audit : AUDIT=1 BORDS=1 python -m manim render --dry_run manim/scripts/6e/angle_relations.py AngleRelations6e
-# python -m manim render -qh --disable_caching manim/scripts/6e/angle_relations.py AngleRelations6e -o eleveai-maths-6e-angle-relations --media_dir manim/scripts/6e/media-angles-01
-# Sortie : manim/sorties/6e/maths/angles/01-relations/eleveai-maths-6e-angle-relations.mp4
+# python -m manim render -qh --disable_caching manim/scripts/6e/angle_relations.py AngleRelations6e -o eleveai-maths-6e-angle-relations --media_dir manim/scripts/6e/media-angles-07
+# Sortie : manim/sorties/6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations.mp4
 
 import sys
 from pathlib import Path
