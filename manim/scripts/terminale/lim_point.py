@@ -476,9 +476,10 @@ class LimPoint(EcransLim):
         self.play(FadeIn(b2))
 
         self.au_mot("La carte A croit qu'un carré rend petit")
-        a = self.sous_milieu(self.t("A : un carré rend PLUS petit, donc le "
-                                    "quotient plus grand", 25, ROUGE_ERREUR,
-                                    larg=4.1), b2, xm, buff=0.28)
+        a = self.sous_milieu(VGroup(
+            self.t("A : un carré rend PLUS petit,", 25, ROUGE_ERREUR),
+            self.t("donc le quotient plus grand", 25, ROUGE_ERREUR),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), b2, xm, buff=0.28)
         self.play(FadeIn(a))
         self.au_mot("la carte B confond")
         bb = self.sous_milieu(self.lettres(
@@ -518,8 +519,22 @@ class LimPoint(EcransLim):
         b2 = self.sous(self.lettres(self.t("à gauche : x − 2 < 0", 30)), b1)
         self.play(FadeIn(b2))
 
+        # ⛔⛔ CE MARCHEUR EST NU (`lire=False`), ET C'EST UNE CORRECTION MESURÉE À
+        # L'IMAGE (02/12/2026, écran `05-appliquer` regardé un par un).
+        # Avec sa lecture, l'étiquette « 1,8 » tombait SOUS L'AXE à 0,2 unité du mur
+        # ambre de x = 2 : le trait vertical la TRAVERSAIT et la graduation « 2 » se
+        # posait dessus. Trois objets au même endroit, et le nombre se lisait « 1|8 ».
+        # ⛔ Aucun garde ne le voit : `BORDS` ne crie pas (rien ne dépasse du cadre),
+        # `RECOUVREMENT` ne compare que des blocs de TEXTE entre eux, jamais un texte
+        # et un trait. C'est la CAUSE 4 du § 5.2, celle dont la note dit qu'elle n'a
+        # pas de remède automatique — seul l'œil la voit.
+        # ⭐ Pourquoi `lire=False` plutôt que déplacer l'étiquette : à 0,2 unité du
+        # mur il n'y a PAS de place, et la déplacer la mettrait ailleurs sans dire
+        # qu'elle a bougé. Le mur marque déjà x = 2, la position du point montre
+        # l'approche, et la voix dit les trois valeurs. ⚠️ Deux autres marcheurs de
+        # cet épisode sont déjà nus pour une raison mesurée du même ordre.
         self.au_mot("Marchons : en 1, la fonction vaut moins 1")
-        M = self.g_marcheur(G, [1.0, 1.5, 1.8])
+        M = self.g_marcheur(G, [1.0, 1.5, 1.8], lire=False)
         self.play(FadeIn(M), run_time=0.4)
         self.au_fin("elle vaut moins 2")
         self.play(*M.vers(1.5), run_time=0.8)

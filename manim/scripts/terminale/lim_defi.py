@@ -412,13 +412,16 @@ class LimDefi(EcransLim):
             prec = e
 
         self.au_mot("La carte A s'arrête au départ")
-        a = self.sous_milieu(self.t("A : deux valeurs ne disent rien du comportement "
-                                    "au loin", 25, ROUGE_ERREUR, larg=4.1), prec, xm,
-                             buff=0.34)
+        a = self.sous_milieu(VGroup(
+            self.t("A : deux valeurs ne disent rien", 25, ROUGE_ERREUR),
+            self.t("du comportement au loin", 25, ROUGE_ERREUR),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), prec, xm, buff=0.34)
         self.play(FadeIn(a))
         self.au_mot("on lit un maximum sur un dessin, mais ici il n'y a aucun maximum")
-        bb = self.sous_milieu(self.t("B : il n'y a aucun maximum, N monte toujours",
-                                     25, ROUGE_ERREUR, larg=4.1), a, xm, buff=0.22)
+        bb = self.sous_milieu(VGroup(
+            self.t("B : il n'y a aucun maximum,", 25, ROUGE_ERREUR),
+            self.t("N monte toujours", 25, ROUGE_ERREUR),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.10), a, xm, buff=0.22)
         self.play(FadeIn(bb))
         self.attendre_voix(marge=0.5)
 
@@ -605,8 +608,10 @@ class LimDefi(EcransLim):
         # coupe son asymptote.
         self.au_mot("499 n'est pas une limite")
         bb = self.sous_milieu(self.lettres(
-            self.t("B : 499 n'est pas une limite — on n'atteint pas, on ne s'écarte "
-                   "plus", 25, ROUGE_ERREUR, larg=4.1)), b3, xm, buff=0.30)
+            VGroup(
+            self.t("B : 499 n'est pas une limite —", 25, ROUGE_ERREUR),
+            self.t("on n'atteint pas, on ne s'écarte plus", 25, ROUGE_ERREUR),
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)), b3, xm, buff=0.30)
         self.play(FadeIn(bb))
         self.au_mot("la carte C oublie le t du numérateur")
         cc = self.sous_milieu(self.lettres(
