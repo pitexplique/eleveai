@@ -168,3 +168,62 @@ Les accroches ont été corrigées par **deux lignes à pleine taille**, pas par
 baissé. Baisser `fs` aurait fait taire l'alarme sans rien rendre à l'élève — et
 fabriqué un angle mort. La cause traitée, l'alarme s'éteint en conséquence : c'est
 l'ordre juste.
+
+---
+
+## ✅ Addendum 17:40 — les trois nombres, recomptés par le chef
+
+Sur douze journaux que l'instrument déclare frais, et que j'ai recomptés moi-même :
+
+| | mesuré par moi | au départ |
+|---|---|---|
+| défauts francs | **0** | 0 |
+| alarmes `RAPETISSE` | **56** | 85 |
+| sous 0,75 | **20** | 35 |
+| pire facteur | **0,59** (trio uniforme de `e6 04-question`) | 0,57 |
+| sorties de cadre `BORD` | **0** | — |
+
+L'instrument répond maintenant **appelé nu**, emoji compris, et rend **0** :
+« 12 sur 12 · absents 0 · PERIMES 0 ». Contrôle de sa fermeture par épisode, fait
+à la main parce qu'un correctif peut mentir dans l'autre sens :
+
+    les 6 paysages  17:27:50 → 17:30:04  >  lim_ecrans.py        17:22:42  ✅
+    les 6 shorts    17:32:31 → 17:33:26  >  lim_ecrans_short.py  17:32:20  ✅
+
+### ⛔ Et ma propre demande était un mauvais instrument
+
+J'avais réclamé « le plus ancien journal **contre le dernier commit** ». Faux deux
+fois : **`git commit` ne touche pas les mtimes** (marques écrites 17:14, commitées
+17:34), et **un commit emporte des fichiers que le rendu ne lit jamais** — celui de
+17:34 contenait l'instrument de fraîcheur lui-même. Mon nombre aurait crié au
+périmé sur **douze journaux frais**. ⭐ **C'est la fermeture qui date une mesure,
+pas un commit.**
+
+⭐⭐ La formule juste est de la session : **une fausse péremption coûte des rendus,
+une fausse fraîcheur coûte un rapport faux.** Sa première fermeture faisait
+dépendre les six paysages du socle des **shorts** : 6 fausses péremptions, six
+rendus relancés pour rien. Une fermeture trop LARGE est aussi fausse qu'une trop
+étroite.
+
+### Le correctif des accroches avait créé 4 défauts francs
+
+Titres sur deux lignes, `Y_TITRE` les centre, première ligne **hors cadre par le
+haut** : `BORD 00-accroche` sur s3 et s5. **C'est le garde qui a trouvé la
+correction fautive.** Voilà pourquoi « corriger → re-rendre → relire » n'est pas
+une formalité, et pourquoi le passage suivant se relit aussi.
+
+### Le dernier passage ordonné, puis STOP sur les alarmes
+
+1. Les 3 `t(larg=)` de `e6 03-theoreme` (0,71) — la méthode du bac, lignes coupées.
+2. La raison de `e1 04b-reponse` (0,66) et les énoncés de `e6 04-question` (0,69)
+   et `e4 07-question` (0,73) — un énoncé plus petit que les cartes qu'il commande
+   est à l'envers.
+3. Les 4 `page_finale` (0,69–0,73) : **ne pas défaire l'échelle commune**,
+   raccourcir le point le plus LONG — cinq points remontent d'un geste.
+
+**Laissés volontairement** : les 3 `carte_choix` du trio uniforme · les 2 « Mets
+pause, et choisis ! » à 0,70, phrase **rituelle** que l'élève n'a pas à lire pour
+agir · les 2 `sous()` et 3 `pose()` entre 0,72 et 0,74, où couper coûterait un mot.
+
+⛔ Ensuite, plus d'alarmes : **les 102 écrans à l'image**. C'est là que les 12
+défauts de la dérivation ont été trouvés, invisibles à 14 familles de marqueurs.
