@@ -750,3 +750,63 @@ quatre mesures d'après se sont arrêtées sur un « 0 » parfait. **Un zéro n'
 échec** — terminer par `|| true`, ou séparer par des retours à la ligne. ⛔ Mais
 `|| true` ne remplace jamais le compte : c'est le `|| echo 0` qui transforme une
 panne en acquittement.
+
+---
+
+## ⛔⛔⛔ Addendum 20:30 — DEUX FAUTES DE MATHÉMATIQUES, et le garde qui en trouve huit
+
+La relecture des 102 est **finie** (102 sur 102, quatre relevés, lecture seule
+respectée : aucun fichier de `manim/scripts/` touché par les lectrices). Elle a
+rendu ce qu'aucun instrument n'avait vu.
+
+### Recalculé par moi avant de répondre
+
+    e5 02-idee   C(6) = 92,743   ecart a 100 = 7,257   demi = 3   -> DEHORS
+                 elle entre a t = 8,21   et C(8,21) = 97,000 exactement
+    e5 05-app.   f(4) = 4,333    ecart a 3 = 1,333     demi = 0,6 -> DEHORS
+                 |4/(x-1)| <= 0,6 exige x >= 7,67 ; la fenetre s_arrete a 7,
+                 ou f(7) = 3,667 -- TOUJOURS dehors
+    e6 07b       ecart = 37,037  demi = 30             -> DEHORS
+    e1 02-idee   ecart = 0,125   demi = 0,12           -> dehors de 4,2 %
+
+⛔⛔ **Ce n'est pas un défaut de figure, c'est un défaut d'ENSEIGNEMENT.** `e5` est
+l'épisode dont le couloir **est** le geste : montrer une bande où la courbe n'est
+pas, en disant qu'elle y est, enseigne **le contraire** de la définition qu'on
+explique. Un élève qui croit ses yeux a raison et nous avons tort.
+
+### ⭐⭐ Le garde : une lectrice voit 2, l'instrument en trouve 8
+
+Le contrôle tient en une ligne — `|f(depuis) − L| ≤ demi` — posé dans le socle sous
+la famille `COULOIR-VIDE` (18 familles déclarées = 18 émises). **Huit cas sur six
+épisodes**, dont `s5` et `s6`, gelés.
+
+⛔ Aucune des 17 familles ne pouvait les voir : `HORS-FENETRE` regarde si la
+**bande** sort du cadre, jamais si la **courbe** y est.
+
+⭐⭐ **Une note décrit une faute ; un garde la refuse ET trouve ses sœurs.** Six de
+plus que l'œil qui l'a inspiré.
+
+### ⛔ Et je corrige MA propre règle : l'unité n'est pas le geste, c'est l'ÉPISODE
+
+J'avais dit « un geste, un rendu, une relecture ». Avec **vingt francs**, cela ferait
+vingt rendus. **Trop strict.** La bonne unité est l'épisode, parce que **son rendu
+est l'unité de vérification** : la relecture de l'épisode attrape aussi ce que le lot
+aurait cassé. **Six cycles au lieu de vingt, même sûreté.**
+
+    Lot A  e5            les 2 fautes de maths + son COULOIR-VIDE   (seul lot avec un WAV)
+    Lot B  e6 + s1 + s2  10 francs sur 9 ecrans + COULOIR-VIDE 07b
+    Lot C  e3 + e2       3 francs + 2 COULOIR-VIDE
+    Lot D  e4            sa part des 6 francs
+    Lot E  e1            3 mineurs + COULOIR-VIDE marginal (4 %)
+    ⛔     s5, s6        PANNEAU dans la source, aucune correction (geles)
+
+### Le remède d'un `COULOIR-VIDE`, et il n'y en a qu'un bon
+
+⛔ **Ne pas élargir la bande** : le demi-couloir **est** l'epsilon qu'on illustre, et
+l'élargir revient à changer l'énoncé pour qu'il colle à la figure.
+✅ **Déplacer `depuis`** là où la courbe entre vraiment — littéralement « à partir
+d'un certain moment, elle ne quitte plus la bande ».
+
+Pour `e5 02-idee` : elle entre à **8,21**, donc « **dès 9 minutes** » — vrai, rond,
+et la phrase garde sa force. ⭐ Même remède que « plus de cent fois » : il n'y avait
+pas à choisir entre la justesse et la formule.
