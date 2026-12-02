@@ -1599,6 +1599,7 @@ export default function SignInClient({
             choisit qui on est, puis le bénéfice, trois lignes, la preuve.
             Le choix règle aussi le « tu » / « vous » du formulaire. */}
         <ColonneDroite
+          inscription={modeInscription}
           profil={typeUtilisateur}
           onProfil={(p) => {
             setTypeUtilisateur(p);

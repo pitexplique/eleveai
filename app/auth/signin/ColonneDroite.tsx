@@ -17,11 +17,17 @@
 //    calculée côté serveur par page.tsx), puis la ligne sur Frédéric.
 // ⛔ Pas de prix ici (accueil : PRIX_SUR_ACCUEIL = false depuis le 23/11).
 // ⛔ Le chef d'établissement n'a pas de compte à lui : on l'invite à écrire.
+//
+// ⭐ 02/12/2026, Frédéric : « quand tu t'inscris oui avoir la partie droite,
+// mais quand tu te connectes il faut refaire la partie droite ». À la
+// CONNEXION, la personne a déjà un compte : on ne la convainc plus. On
+// l'accueille (« Content de te revoir »), on dit ce qui l'attend une fois
+// connectée, et on l'aide à se connecter (email, carte du prof, code oublié).
 
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { ArrowRight, Building2, GraduationCap, Sparkles, Users } from "lucide-react";
+import { ArrowRight, Building2, GraduationCap, IdCard, KeyRound, Mail, Sparkles, Users } from "lucide-react";
 
 type Profil = "eleve" | "parent" | "prof" | "perso";
 type Choix = "eleve" | "parent" | "prof" | "chef";
@@ -58,11 +64,13 @@ function choixDe(profil: string): Choix | null {
 }
 
 export default function ColonneDroite({
+  inscription,
   profil,
   onProfil,
   chiffres,
   apercuBilan,
 }: {
+  inscription: boolean;
   profil: string;
   onProfil: (p: Profil) => void;
   chiffres: ReactNode;
@@ -82,13 +90,15 @@ export default function ColonneDroite({
     onProfil(c === "chef" ? "perso" : c);
   };
 
+  if (!inscription) return <ColonneConnexion tu={profil === "eleve"} chiffres={chiffres} />;
+
   return (
     <div className="relative w-full overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-50 text-slate-900 [color-scheme:light] md:w-1/2">
       <div className="relative mx-auto flex h-full max-w-xl flex-col justify-center px-4 py-8 md:px-8 md:py-10 lg:px-12">
         <p className="text-center text-2xl font-black text-teal-800 md:text-left md:text-3xl">
           {vu === "eleve" ? "Tu es…" : "Vous êtes…"}
         </p>
-        <div role="group" aria-label="Je suis" className="mt-3 grid grid-cols-2 gap-2 xl:grid-cols-4">
+        <div role="group" aria-label="Je suis" className="mt-3 grid grid-cols-2 gap-2">
           {CHOIX.map(({ cle, libelle, Icone, actif }) => {
             const on = choisi === cle;
             return (
@@ -211,18 +221,101 @@ export default function ColonneDroite({
             dans une demi-page, 2 par ligne jusqu'aux grands écrans. */}
         <div className="mt-5 [&_dl]:!grid-cols-2 xl:[&_dl]:!grid-cols-4">{chiffres}</div>
 
-        <div className="mt-5 flex items-center gap-3 rounded-2xl bg-white/70 p-3">
-          <Image
-            src="/images/avatar-frederic-visage.webp"
-            alt="Frédéric"
-            width={96}
-            height={96}
-            className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-teal-200"
-          />
-          <p className="text-sm font-bold text-slate-700">
-            Fait par Frédéric, professeur de maths, testé chaque semaine avec ses élèves.
-          </p>
+        <LigneFrederic />
+      </div>
+    </div>
+  );
+}
+
+/** Le mot de Frédéric, en bas des deux colonnes. */
+function LigneFrederic() {
+  return (
+    <div className="mt-5 flex items-center gap-3 rounded-2xl bg-white/70 p-3">
+      <Image
+        src="/images/avatar-frederic-visage.webp"
+        alt="Frédéric"
+        width={96}
+        height={96}
+        className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-teal-200"
+      />
+      <p className="text-sm font-bold text-slate-700">
+        Fait par Frédéric, professeur de maths, testé chaque semaine avec ses élèves.
+      </p>
+    </div>
+  );
+}
+
+/** La colonne de la CONNEXION (02/12/2026) : accueillir, puis aider. */
+function ColonneConnexion({ tu, chiffres }: { tu: boolean; chiffres: ReactNode }) {
+  const T = (formeTu: string, formeVous: string) => (tu ? formeTu : formeVous);
+  return (
+    <div className="relative w-full overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-emerald-50 text-slate-900 [color-scheme:light] md:w-1/2">
+      <div className="relative mx-auto flex h-full max-w-xl flex-col justify-center px-4 py-8 md:px-8 md:py-10 lg:px-12">
+        <div className="flex items-center gap-3">
+          <Image src="/ti-margo/animations/salut.png" alt="Ti Margo qui fait coucou" width={320} height={320} sizes="80px" className="h-20 w-20 shrink-0" />
+          <div>
+            <p className="text-3xl font-black leading-tight text-teal-800">{T("Content de te revoir !", "Content de vous revoir !")}</p>
+            <p className="mt-1 font-bold text-slate-700">{T("Ton travail t’attend, là où tu l’as laissé.", "Tout est là où vous l’avez laissé.")}</p>
+          </div>
         </div>
+
+        {/* CE QUI ATTEND, une ligne par personne : chacun s'y retrouve sans choisir. */}
+        <ul className="mt-5 space-y-2">
+          {[
+            { Icone: Sparkles, couleur: "bg-emerald-600", qui: "Élève", texte: "ta séance reprend, et la notion du jour t’attend" },
+            { Icone: Users, couleur: "bg-sky-700", qui: "Parent", texte: "ce que vos enfants ont travaillé cette semaine" },
+            { Icone: GraduationCap, couleur: "bg-violet-700", qui: "Prof", texte: "vos classes, et la notion du jour à projeter" },
+          ].map(({ Icone, couleur, qui, texte }) => (
+            <li key={qui} className="flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm ring-1 ring-slate-200">
+              <span aria-hidden="true" className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white ${couleur}`}>
+                <Icone className="h-5 w-5" />
+              </span>
+              <p className="text-base font-bold text-slate-700">
+                <span className="font-black text-slate-900">{qui} :</span> {texte}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        {/* L'AIDE À LA CONNEXION : les trois cas où l'on reste bloqué. */}
+        <div className="mt-5 rounded-2xl bg-white p-5 shadow-md ring-1 ring-slate-200">
+          <p className="text-lg font-black text-slate-900">{T("Pour te connecter", "Pour vous connecter")}</p>
+          <ul className="mt-3 space-y-3 text-base text-slate-700">
+            <li className="flex gap-3">
+              <Mail className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
+              <span>
+                <span className="font-black text-slate-900">{T("Avec ton email", "Avec votre email")}</span> :{" "}
+                {T("ton adresse, puis ton code à 6 chiffres.", "votre adresse, puis votre code à 6 chiffres.")}
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <IdCard className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+              <span>
+                <span className="font-black text-slate-900">Avec la carte du prof</span> :{" "}
+                {T(
+                  "scanne le QR code de ta carte, ou tape tes codes dans « Connexion établissement ».",
+                  "l’élève scanne le QR code de sa carte, ou tape ses codes dans « Connexion établissement »."
+                )}
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" aria-hidden="true" />
+              <span>
+                <span className="font-black text-slate-900">Code oublié</span> :{" "}
+                {T("élève d’une classe, demande à ton prof ; sinon, écris-nous depuis la page ", "écrivez-nous depuis la page ")}
+                <Link href="/contact" className="font-bold text-emerald-700 underline">
+                  Contact
+                </Link>
+                .
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <p className="mt-5 text-xs font-black uppercase tracking-[0.2em] text-teal-800">En ce moment sur EleveAI</p>
+        <div className="mt-2 [&_dl]:!grid-cols-2 xl:[&_dl]:!grid-cols-4">{chiffres}</div>
+
+        <LigneFrederic />
       </div>
     </div>
   );
