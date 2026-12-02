@@ -15,14 +15,46 @@ n'a pas listes (manim lui-meme, les polices), et un fichier touche sans changeme
 de contenu -- il compare des HORODATAGES, pas des empreintes. Pour la question
 « l'image a-t-elle bouge ? », c'est `md5sum` qui repond, pas lui.
 """
-import glob, os, sys, time
+import os, sys, time
+
+# ⛔⛔⛔ LA SORTIE AVANT TOUT LE RESTE, ET C'EST MA PROPRE LECON REPAYEE.
+# Ce fichier a ete ecrit, commite, puis lance avec `python -X utf8` -- le drapeau
+# qui FORCE la sortie en UTF-8. Appele nu, il mourait sur le premier ⛔ :
+#     UnicodeEncodeError: 'charmap' codec can't encode character '⛔'
+# `sys.stdout.encoding` vaut cp1252 sur ce poste, et les pictogrammes vivent dans
+# les lignes de VERDICT. L'instrument ne pouvait donc annoncer ni « perime » ni
+# « frais » -- seulement sur une autre machine.
+# ⭐ C'est exactement le defaut que le chef avait trouve le matin meme sur
+# `controler-maths-limites.py`, que j'avais ecrit dans la note, et que j'ai refait
+# six heures plus tard. Un drapeau qui masque une panne la masque aussi pour son
+# auteur.
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+# ⛔⛔ ET TROIS CODES DISTINCTS, PAS DEUX. Avant : `1` pour « j'ai mesure, c'est
+# perime » ET `1` pour « je suis mort avant de regarder ». Un appelant qui ne lit
+# que `$?` ne pouvait pas les distinguer -- et croyait avoir mesure.
+#   0 = les journaux sont frais
+#   1 = j'ai MESURE, et c'est perime ou absent
+#   2 = je n'ai PAS PU mesurer (rien n'a ete regarde)
+FRAIS, PERIME, PAS_MESURE = 0, 1, 2
 
 RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 os.chdir(RACINE)
 
-SOCLES = ["manim/scripts/terminale/lim_ecrans.py",
-          "manim/scripts/terminale/lim_ecrans_short.py",
-          "manim/charte.py", "manim/canvas_proportion.py"]
+# ⛔⛔ LA FERMETURE EST PAR EPISODE, PAS COMMUNE — ET UNE PREMIERE VERSION COMMUNE A
+# RENDU SIX FAUSSES PEREMPTIONS. Elle faisait dependre les six PAYSAGES du socle des
+# SHORTS, qu'ils n'importent jamais : un geste sur `lim_ecrans_short.py` les declarait
+# tous perimes, et j'allais relancer six rendus pour rien.
+# ⭐⭐ Une fausse peremption coute des rendus ; une fausse fraicheur coute un rapport
+# faux. **Les deux sont des pannes du meme instrument**, et une fermeture trop LARGE
+# est aussi fausse qu'une fermeture trop etroite.
+# ⚠️ Le sens des imports, verifie dans les fichiers : `lim_ecrans_short.py` importe
+# `EcransLim` du socle paysage, donc un SHORT depend des deux ; un PAYSAGE ne depend
+# que du sien.
+COMMUNS = ["manim/charte.py", "manim/canvas_proportion.py"]
+SOCLE_P = "manim/scripts/terminale/lim_ecrans.py"
+SOCLE_S = "manim/scripts/terminale/lim_ecrans_short.py"
+SOCLES = COMMUNS + [SOCLE_P, SOCLE_S]
 TAGS = [("e%d" % i, n) for i, n in enumerate(
     ["lim_reference", "lim_operations", "lim_infini",
      "lim_point", "lim_asymptote", "lim_defi"], 1)]
@@ -35,6 +67,39 @@ def mtime(p):
 
 def h(t):
     return time.strftime("%H:%M:%S", time.localtime(t)) if t else "(absent)"
+
+# ⭐⭐ L'ETALON, ET IL FABRIQUE SA FAUTE (regle du § 14 de la note voisine : un etalon
+# ne se sert JAMAIS d'une serie vivante comme cas de test). Il recopie ce fichier hors
+# du depot, lui fait lire un dossier de journaux VIDE, et verifie que le code de sortie
+# vaut 2 -- « je n'ai pas pu mesurer » -- et non 1, qui veut dire « j'ai mesure, c'est
+# perime ». ⛔ C'est la confusion que cet etalon existe pour empecher de revenir : avant
+# le 02/12, les deux rendaient 1, et un appelant qui ne lit que `$?` croyait avoir
+# mesure alors que le script etait mort sur un pictogramme.
+if "--etalon" in sys.argv:
+    import subprocess, tempfile
+    d = tempfile.mkdtemp()
+    src = open(os.path.abspath(__file__), encoding="utf-8").read()
+    src = src.replace("manim/poste2/dry-limites/", d.replace("\\", "/") + "/")
+    faux = os.path.join(d, "essai.py")
+    open(faux, "w", encoding="utf-8").write(src)
+    cas = []
+    r = subprocess.run([sys.executable, faux], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", cwd=os.getcwd())
+    cas.append(("journaux absents -> code 2 (PAS MESURE), jamais 1", r.returncode == 2))
+    r2 = subprocess.run([sys.executable, os.path.abspath(__file__)],
+                        capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", cwd=os.getcwd())
+    cas.append(("appel NU : il parle au lieu de mourir sur un pictogramme",
+                "JOURNAUX LUS" in r2.stdout))
+    cas.append(("appel NU : son code vaut 0 ou 1, pas 2", r2.returncode in (0, 1)))
+    r3 = subprocess.run([sys.executable, "-X", "utf8", os.path.abspath(__file__)],
+                        capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", cwd=os.getcwd())
+    cas.append(("-X utf8 ne CHANGE PAS le verdict", r3.returncode == r2.returncode))
+    for nom, ok in cas:
+        print(("  ✅ " if ok else "  ⛔ ") + nom)
+    print(f"ETALON : {sum(1 for _, o in cas if o)} cas au vert sur {len(cas)}")
+    sys.exit(FRAIS if all(o for _, o in cas) else PERIME)
 
 socles = {p: mtime(p) for p in SOCLES if os.path.exists(p)}
 print(f"SOCLES LUS : {len(socles)} sur {len(SOCLES)} declares")
@@ -53,16 +118,34 @@ for tag, scene in TAGS:
     tj = mtime(jr)
     if plus_ancien is None or tj < plus_ancien[0]:
         plus_ancien = (tj, tag)
-    besoin = max(mtime(sc), dernier_socle)
+    # ⚠️ LES MARQUES ENTRENT DANS LA FERMETURE, ET PAR SCENE -- pas en socle commun.
+    # `fichier_marques` est lu AU RENDU par `MotsCales._marques`, dry run compris :
+    # un journal posterieur a sa scene et a tous les socles peut etre ANTERIEUR a ses
+    # marques, et toutes ses bornes ECRAN seraient alors mortes pendant que cet
+    # instrument dirait « frais ». ⭐ Trou signale par le chef d'orchestre ; il ne
+    # mordait pas encore (marques 17:14, plus ancien journal 17:24) mais il s'ouvre
+    # au premier passage sur la voix.
+    mq = f"manim/scripts/terminale/{scene}_marques.json"
+    t_mq = mtime(mq)
+    # la fermeture DE CET EPISODE, et elle seule
+    siens = COMMUNS + ([SOCLE_P, SOCLE_S] if scene.endswith("_short") else [SOCLE_P])
+    dernier_socle = max((mtime(x) for x in siens if os.path.exists(x)), default=0.0)
+    besoin = max(mtime(sc), dernier_socle, t_mq)
     if tj < besoin:
-        qui = "sa scene" if mtime(sc) > dernier_socle else "un socle partage"
+        qui = ("ses marques" if t_mq == besoin else
+               "sa scene" if mtime(sc) == besoin else "un socle QU'IL LIT")
         print(f"   {tag:3s} ⛔ PERIME  journal {h(tj)} < {qui} {h(besoin)}")
         perimes += 1
 print(f"\nJOURNAUX LUS : {lus} sur {len(TAGS)} · absents : {absents} · PERIMES : {perimes}")
 if plus_ancien:
     print(f"⭐ LE PLUS ANCIEN JOURNAL : {h(plus_ancien[0])} ({plus_ancien[1]}) — "
           f"c'est LUI qui date la mesure, pas le plus recent.")
+if absents and not lus:
+    print("⛔⛔ RIEN N'A ETE REGARDE : aucun journal lu. Ce n'est pas un verdict.")
+    sys.exit(PAS_MESURE)
 if perimes or absents:
     print("⛔ Un total d'alarmes calcule sur cet etat ne vaut RIEN : refaire les journaux.")
-    sys.exit(1)
-print("✅ les 12 journaux sont posterieurs a leur scene ET a tous les socles partages.")
+    sys.exit(PERIME)
+print("✅ les 12 journaux sont posterieurs a leur scene, a leurs MARQUES et a tous "
+      "les socles partages.")
+sys.exit(FRAIS)

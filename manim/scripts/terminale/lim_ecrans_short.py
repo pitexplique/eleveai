@@ -390,6 +390,18 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         else:
             corps = self.t(titre, fs, JAUNE_TITRE, larg=None)
         t = self.pose(corps, self.Y_TITRE)
+        # ⛔⛔ UN TITRE SUR DEUX LIGNES EST PLUS HAUT, ET `Y_TITRE` LE CENTRE :
+        # sa première ligne sortait donc PAR LE HAUT du cadre. Mesuré par `BORDS=1`
+        # au premier rendu qui a suivi — `BORD 00-accroche VGroup y[3.0, 4.0]` sur
+        # s3 et s5, **4 défauts francs d'un coup**.
+        # ⭐⭐ C'est le garde qui a trouvé ma propre correction fautive, dans le rendu
+        # suivant : une correction n'est bonne qu'une fois REMESURÉE, et c'est la
+        # raison d'être de la boucle « corriger → re-rendre → relire ».
+        # ⭐ Le remède ne devine aucune cote : on lit le bord RÉEL et on redescend le
+        # bloc juste ce qu'il faut, donc un titre d'une seule ligne ne bouge pas.
+        haut = float(t.get_top()[1])
+        if haut > self.bord_y:
+            t.shift(DOWN * (haut - self.bord_y))
         self.play(Write(t), FadeIn(badge), run_time=0.6)
         return t, badge
 
