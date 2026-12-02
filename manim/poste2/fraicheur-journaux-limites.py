@@ -119,9 +119,34 @@ dernier_socle = max(socles.values(), default=0.0)
 # le mien (fermeture trop large) ne l'avaient vu : nous verifions tous les deux que
 # le journal etait A JOUR, aucun qu'il etait ALLE AU BOUT.
 ERREURS = ("ParseError", "Traceback", "Error", "Exception")
-ECRANS_ATTENDUS = {}
+# ⛔⛔ L6 — LE NOMBRE D'ECRANS EST LU SUR LES CLES DE VOIX, PAS ECRIT EN DUR.
+# Il valait `6 if _n.endswith("_short") else 15`. Les deux chiffres sont justes
+# aujourd'hui (126 au total, verifie), mais c'etait une cote FIXE a cote de quelque
+# chose qui bouge -- le defaut meme de cette journee : le `larg=4.1` plus large que
+# la bande reelle, le `Y_TITRE` qui centrait un titre devenu plus haut.
+# ⭐⭐ ET ELLE PENCHAIT DU MAUVAIS COTE : un episode qui gagnerait un 16e ecran et
+# sortirait tronque a 15 serait declare COMPLET. La porte se serait tue dans le cas
+# exact qu'elle existe pour attraper. ⛔ Une cote en dur qui se trompe vers le
+# silence est pire qu'une cote en dur qui se trompe vers le bruit.
+# ⭐ La liste autoritaire des ecrans est le fichier de VOIX : une cle, un ecran.
+# ⚠️ Et le denominateur est imprime AVEC SA SOURCE : « lus sur les cles de voix ».
+# Savoir d'ou vient un nombre vaut autant que sa valeur.
+import json
+
+def _voix_de(scene):
+    return "manim/voix/terminale-" + scene.replace("lim_", "lim-").replace("_", "-") + ".json"
+
+ECRANS_ATTENDUS, SOURCE_ATTENDU = {}, {}
 for _t, _n in TAGS:
-    ECRANS_ATTENDUS[_t] = 6 if _n.endswith("_short") else 15
+    _v = _voix_de(_n)
+    try:
+        ECRANS_ATTENDUS[_t] = len(json.load(open(_v, encoding="utf-8")))
+        SOURCE_ATTENDU[_t] = "cles de voix"
+    except Exception:
+        # ⛔ On ne REPLIE PAS en silence sur 15/6 : un repli qui rattrape une mesure
+        # cache que la mesure est morte. On le DIT, et la porte refusera.
+        ECRANS_ATTENDUS[_t] = 0
+        SOURCE_ATTENDU[_t] = f"⛔ VOIX ILLISIBLE ({_v})"
 
 def completude(jr, tag):
     """(complet, nb_ecrans, nb_erreurs) — un journal mort n'est pas une mesure."""
@@ -132,6 +157,11 @@ def completude(jr, tag):
     err = sum(1 for l in txt.splitlines() if any(e in l for e in ERREURS))
     ecr = sum(1 for l in txt.splitlines() if l.startswith("ECRAN "))
     return (err == 0 and ecr == ECRANS_ATTENDUS[tag]), ecr, err
+
+manquantes = [t for t, v in SOURCE_ATTENDU.items() if v.startswith("⛔")]
+print(f"ECRANS ATTENDUS : {sum(ECRANS_ATTENDUS.values())} au total, "
+      f"lus sur les CLES DE VOIX de {len(TAGS) - len(manquantes)} fichier(s) sur {len(TAGS)}"
+      + (f" — ⛔ illisibles : {' '.join(manquantes)}" if manquantes else ""))
 
 lus = perimes = absents = incomplets = 0
 plus_ancien = None
@@ -158,8 +188,9 @@ for tag, scene in TAGS:
     dernier_socle = max((mtime(x) for x in siens if os.path.exists(x)), default=0.0)
     complet, ecr, err = completude(jr, tag)
     if not complet:
-        print(f"   {tag:3s} ⛔ INCOMPLET  {ecr} ecran(s) sur {ECRANS_ATTENDUS[tag]}, "
-              f"{err} ligne(s) d'erreur — CE JOURNAL N'EST PAS UNE MESURE")
+        print(f"   {tag:3s} ⛔ INCOMPLET  {ecr} ecran(s) sur {ECRANS_ATTENDUS[tag]} "
+              f"({SOURCE_ATTENDU[tag]}), {err} ligne(s) d'erreur — "
+              f"CE JOURNAL N'EST PAS UNE MESURE")
         incomplets += 1
     besoin = max(mtime(sc), dernier_socle, t_mq)
     if tj < besoin:

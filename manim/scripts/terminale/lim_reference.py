@@ -342,7 +342,17 @@ class LimReference(EcransLim):
         # echelle commune, celle que reclame sa plus longue ligne : ce bloc sortait a
         # **0,66**, la pire alarme non-carte de la serie. ⭐ Et c'est la ligne que lit
         # l'eleve qui vient de se tromper. Aucun mot retire.
-        ch = self.gauche(self.pile([self.t("elle monte LENTEMENT", 38, VERT_OK),
+        # ⛔⛔ ET J'AVAIS COUPE LA MAUVAISE LIGNE, AU PREMIER ESSAI. J'ai coupe
+        # « mais sans jamais s'arrêter » (26 caracteres) en croyant que c'etait la plus
+        # large ; le facteur n'a pas bouge d'un centieme, 0,66 -> 0,66.
+        # ⭐⭐ LA PLUS LARGE N'EST PAS CELLE QUI A LE PLUS DE CARACTERES QUAND LES CORPS
+        # DIFFERENT : « elle monte LENTEMENT » fait 20 caracteres mais en **38**, contre
+        # 32 pour l'autre. C'est elle qui fixait l'echelle commune de `col()`, et elle
+        # seule. ⛔ J'ai compare des longueurs de chaines la ou il fallait comparer des
+        # LARGEURS RENDUES -- la meme faute que le `larg=4.1` ecrit en dur : supposer
+        # une cote au lieu de la demander a l'objet.
+        ch = self.gauche(self.pile([self.t("elle monte", 38, VERT_OK),
+                                    self.t("LENTEMENT", 38, VERT_OK),
                                     self.t("mais sans jamais", 32, VERT_OK),
                                     self.t("s'arrêter", 32, VERT_OK)],
                                    0), 2.25, xmax=XMAX_G)
