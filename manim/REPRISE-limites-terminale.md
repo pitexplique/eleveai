@@ -787,36 +787,37 @@ de la note voisine avait fait pour `RECOUVREMENT`, déclaré orphelin alors qu'i
 
 ### ⏳⏳ 9.8 LES ÉCRANS REGARDÉS — 12 SUR 45, ET CE QUE ÇA A DONNÉ (02/12, ~00:15)
 
-⛔ **La portée d'abord, parce qu'un compte sans son dénominateur ne vaut rien :**
-**24 écrans regardés à l'image sur les 45** de E4, E5, E6 — et **0 sur les 57** de
-E1, E2, E3, S1, S2 (proposés à une fille, `task_0f927d8c`).
-**Lesquels** : **E4** `01-situation` · `02-idee` · `04-question` · `04b` ·
-`05-appliquer` · `07-question` · `07b` · `09-defi` · `09b` (9) · **E5**
-`01-situation` · `02-idee` · `04b` · `05-appliquer` · `06-piege` · `07b` · `09b` (7) ·
-**E6** `01-situation` · `02-idee` · `04-question` · `04b` · `05-appliquer` ·
-`06-piege` · `07b` · `09b` (8).
-⏳ **Les 21 restants, nommés** : les `00-garde`, `03-theoreme`, `08-rediger`,
-`10-finale`, `11-abonne` des trois (15), plus E5 `04-question`, E5 `07-question`,
-E5 `09-defi`, E6 `07-question`, E6 `09-defi`, E4 `06-piege` (6).
-⭐ Choisis parce que la série voisine avait **10 de ses 12 défauts sur des écrans de
-réponse** : c'est l'échantillon à plus fort rendement, **pas** un échantillon complet.
+⛔ **La portée d'abord :** ✅ **LES 45 ÉCRANS DE E4, E5, E6 SONT REGARDÉS, UN PAR UN,
+À L'IMAGE PLEINE — 45 sur 45.** Et **0 sur les 57** de E1, E2, E3, S1, S2, qui
+attendent une fille (`task_0f927d8c`).
+⭐ Aucun écran n'a été « déclaré sain par gabarit » : les `00-garde`, `10-finale` et
+`11-abonne` ont été ouverts comme les autres — déclarer un gabarit sain sans le
+regarder est exactement la faute que cette note poursuit.
 
 | | écran | ce qu'on voit | vu par un marqueur ? |
 |---|---|---|---|
-| ⛔ **1. FRANC** | **e6 `07b-reponse`** | « B : 499 n'est pas une limite — on n'atteint pas, on ne s'écarte plus » sort **2,17× plus petite** que la ligne « C : » sous elle. **Illisible.** | ⛔ **non** |
-| ⛔ **2. FRANC** | **e6 `04b-reponse`** | les deux lignes rouges (« A : deux valeurs ne disent rien… », « B : il n'y a aucun maximum… ») sont **minuscules** à côté de la liste numérotée. Contraste **1,95×** | ⛔ **non** |
-| ⛔ **3. FRANC** | **e4 `04b-reponse`** | « A : un carré rend PLUS petit, donc le quotient plus grand » nettement plus petite que la ligne « B : » sous elle. Contraste **1,51×** | ⛔ **non** |
-| ⚠️ 4. mineur | e4 `07b-reponse` | contraste **1,37×**, mais **les deux lignes restent lisibles** | non |
-| ⚠️ 5. mineur | e5 `04b-reponse` | **l'asymptote y = 2 n'est pas étiquetée sur l'axe**, alors que E6 étiquette bien son 500. La valeur est dite dans le texte à côté | non |
-| ⚠️ 6. mineur | e4 `02-idee` | « 120 » et « 100 » se touchent presque sur l'axe des ordonnées | non |
-| ⛔ **7. FRANC** | **e4 `05-appliquer`** | ⛔⛔ **la lecture « 1,8 » du marcheur est TRAVERSÉE par le mur ambre de x = 2**, et elle se cogne à la graduation « 2 » : **trois objets au même endroit**, le nombre se lit « 1 \| 8 ». ⭐ **C'est la CAUSE 4** — deux objets chacun dans le cadre, l'un sur l'autre | ⛔ **non** |
-| ⚠️ 8. mineur | e4 `01-situation` | l'étiquette d'axe « temps (min) » est **traversée par le point orange** du marcheur. Même famille que les 3 étiquettes traversées de la dérivation, classées mineures là-bas | non |
-| ⚠️ 9. mineur | e5 `05-appliquer` | l'asymptote **y = 3 n'est pas étiquetée** sur l'axe — ⚠️ et c'est une **incohérence INTERNE à E5** : son `02-idee` étiquette bien son `100`, son `04b` et son `05-appliquer` non | non |
+| ⛔ **1. FRANC** | **e6 `07b-reponse`** | « B : 499 n'est pas une limite… » sort **2,17× plus petite** que la ligne « C : » sous elle. **Illisible.** | ⛔ **non** |
+| ⛔ **2. FRANC** | **e6 `04b-reponse`** | les deux lignes rouges sont **minuscules** à côté de la liste numérotée. Contraste **1,95×** | ⛔ **non** |
+| ⛔ **3. FRANC** | **e4 `04b-reponse`** | « A : un carré rend PLUS petit… » nettement plus petite que la ligne « B : ». Contraste **1,51×** | ⛔ **non** |
+| ⛔ **4. FRANC** | **e4 `05-appliquer`** | ⛔⛔ **la lecture « 1,8 » du marcheur est TRAVERSÉE par le mur ambre de x = 2**, et se cogne à la graduation « 2 » : **trois objets au même endroit**, le nombre se lit « 1 \| 8 ». ⭐ **C'est la CAUSE 4** | ⛔ **non** |
+| ⛔⛔ **5. FRANC, et le pire** | **les 18 questions de la série** | **la bonne réponse est rendue en PLUS GROS que les deux leurres** — vu à l'image sur `e5 04-question`, `e5 07-question`, `e6 07-question`, et **mesuré 17 fois sur 18**. Voir § 9.8bis | ⛔ **non** |
+| ⚠️ 6. mineur | e4 `07b-reponse` | contraste **1,37×**, mais les deux lignes **restent lisibles** | non |
+| ⚠️ 7. mineur | e4 `01-situation` | l'étiquette d'axe « temps (min) » est **traversée par le point orange** du marcheur | non |
+| ⚠️ 8. mineur | e4 `02-idee` | « 120 » et « 100 » se touchent presque sur l'axe des ordonnées | non |
+| ⚠️ 9. mineur | **e5 `04b` · e5 `05-appliquer` · e4 `06-piege`** | ⚠️ **le NIVEAU CLÉ de l'écran n'est pas étiqueté sur l'axe** (y = 2 · y = 3 · y = 4), alors que `e5 02-idee` étiquette bien son 100 et E6 son 500. **Incohérence interne**, 3 occurrences | non |
+| ⚠️ 10. mineur | `08-rediger` et `10-finale` des trois | variations de taille douces dans les listes (famille `RAPETISSE`, facteurs serrés) — **toutes les lignes restent lisibles** | ⭐ **oui**, comptées par `RAPETISSE` |
 
-⭐⭐ **LE CHIFFRE QUI RÉPOND À LA QUESTION DU CHEF : 4 défauts francs sur 4 sont
-INVISIBLES aux 16 familles de marqueurs** — le dry run rendait **0 défaut franc sur
-126 écrans** au moment où je les ai vus. **L'œil était nécessaire, et il l'était pour
-la totalité des francs.**
+✅✅ **ET 0 FAUTE DE MATHÉMATIQUES SUR LES 45** — tous les calculs refaits à la main :
+C(t) = 100 − 80e^(−0,4t) en 2, 5, 8, 11 min · N(t) = 500t/(t + 4) en 1, 4, 16, 36 ans ·
+t(d) = 120/d · les limites des 18 questions · les factorisations de 0/0 ·
+500 − N(t) = 2000/(t + 4) · les deux asymptotes de (3x + 1)/(x − 1) et de (2x − 1)/(x + 2).
+
+⭐⭐⭐ **LE CHIFFRE QUI RÉPOND À LA QUESTION DU CHEF : 5 défauts francs sur 5 sont
+INVISIBLES aux marqueurs.** Le dry run rend **0 défaut franc sur 126 écrans** et
+**17 familles sur 17** — et il est juste : aucun des cinq n'est de son ressort.
+**L'œil était nécessaire, et il l'était pour la TOTALITÉ des francs.**
+⭐ Le seul mineur qu'un instrument ait vu (n° 10) est celui que **j'ai dû construire
+en cours de route**, après avoir trouvé sa famille à l'œil.
 
 ⭐ **Et les 6 écrans propres ne sont pas rien** : E4 `07-question` (une question qui ne
 montre PAS son graphe, pour ne pas donner la réponse), E5 `06-piege` (la courbe qui
@@ -938,7 +939,7 @@ diagnostique, et c'est l'auteur qui se trompait — pas la planche.
 | WAV | ✅ **126 clips**, 4 727,1 s | 126 |
 | fichiers de marques | ✅ **12**, 11 347 marques, 0 faute | 12 |
 | planches `-ql` | ✅ **12**, puis E4/E5/E6 refaites | 12 |
-| écrans regardés à l'image | ⏳ **24** (4 francs, 5 mineurs) | 102 autorisés sur 126 |
+| écrans regardés à l'image | ✅ **45** sur 45 pour E4·E5·E6 (**5 francs, 5 mineurs, 0 faute de maths**) | ⏳ 45 sur les 102 autorisés |
 | HD | ⏳ 0 | 12 |
 
 ---
