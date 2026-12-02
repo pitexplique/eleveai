@@ -700,3 +700,53 @@ une image se prend devant l'image**, et un relevé qui sert à décider doit por
 et c'est le seul motif de refus qui tienne contre « la qualité d'abord ». Le levier
 est l'**opacité du remplissage (0,16)**, pas le z-index, et il coûterait **5 rendus**.
 **Le prix est donné, la décision est à lui.**
+
+---
+
+## ⚖️ Addendum 20:05 — un short GELÉ ne se corrige pas : on pose un panneau
+
+La session a trouvé une alarme (`s4 02b`, facteur 0,72) dans un short **gelé**
+— `lim_point_short`, **139,6 s de voix**, très au-dessus du plafond de 118. Elle a
+demandé s'il fallait la corriger. **Non**, et la troisième raison est la vraie :
+
+1. une correction qu'on ne peut pas re-rendre est une correction **non vérifiée** —
+   et la journée a produit 4 francs et 1 mineur par des correctifs non remesurés ;
+2. le texte de ce short **va changer** de toute façon : il faut lui retirer plus de
+   20 s de voix pour passer sous le plafond, et la coupe de ligne serait jetée ;
+3. ⛔⛔ **elle mentirait dans les comptes** — l'alarme disparaîtrait du total et
+   l'épisode compterait comme assaini sans qu'aucun œil l'ait vu. **C'est « un
+   plantage ressemble à une correction » sous une autre forme** : une baisse qui ne
+   vient pas d'un progrès.
+
+⭐ **Le panneau se pose DANS LA SOURCE**, à l'endroit exact, avec l'alarme et son
+facteur, et l'interdiction de corriger sans re-rendre. Un commentaire au-dessus de la
+ligne, jamais une note dans un fichier annexe : celui qui dégèlera le short ne peut
+pas manquer le premier et ne lira jamais le second. **Même règle pour `s3`, `s5`,
+`s6`.**
+
+### Deux choses que ma mesure voit et que son rapport ne disait pas
+
+**1. « Mets pause, et choisis ! » n'est réglé que sur `e5`.**
+
+    garde Ti-Margo dans e5                 : 0   ✅ son 2 -> 0 tient
+    « Metspause » rapetissee, 12 episodes  : 5   ⛔ L9 n'est pas fini
+
+**2. Onze journaux sur douze sont périmés** — normal, elle vient d'écrire, mais
+**aucun total d'alarmes ne vaut rien en ce moment**, et je n'en cite aucun.
+
+### ⭐ Son « faux témoin », qui mérite son nom
+
+> « mon premier correctif fabriquait un faux témoin : il criait sur un objet qu'on
+> jetait ensuite »
+
+**Une alarme sur un objet jamais affiché est pire qu'une alarme manquée** : elle fait
+travailler sur du vide. Elle l'a attrapée elle-même avant de me la rapporter.
+
+### ⛔ Et mon propre piège de lecture, le même quart d'heure
+
+`grep -c motif fichier` rend **exit 1 quand le compte est 0**. Dans une chaîne
+`cmd1 && cmd2 && …`, une mesure **réussie qui vaut zéro** tue tout ce qui suit : mes
+quatre mesures d'après se sont arrêtées sur un « 0 » parfait. **Un zéro n'est pas un
+échec** — terminer par `|| true`, ou séparer par des retours à la ligne. ⛔ Mais
+`|| true` ne remplace jamais le compte : c'est le `|| echo 0` qui transforme une
+panne en acquittement.
