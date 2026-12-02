@@ -441,3 +441,58 @@ chaînes** : je le savais imparfait, je ne le savais pas **nul** à corps mélan
 ⛔ **Demander la cote à l'objet, jamais la supposer** — `mob.width`, pas `len()`.
 C'est le `larg=4.1` écrit en dur sous une autre forme, et nous l'avons refait tous
 les deux le même jour.
+
+---
+
+## ✅ Addendum 18:35 — le « 20 sur 24 » de la dérivation est bien une taille RENDUE
+
+La session a objecté que mon chiffre sur la dérivation pouvait être un **minorant**,
+puisque son erreur de L3 montre qu'à corps mélangés une carte courte peut sortir
+plus petite qu'une longue. **Bon réflexe, mauvaise cible** — vérifié dans le code
+avant de répondre, parce que c'est le chiffre sur lequel Frédéric doit trancher.
+
+`chef-devinable-a-la-taille.py` mesure **deux** colonnes, et son en-tête le dit :
+
+    #   1. la LONGUEUR en caracteres des trois propositions, lue a l'`ast` ;
+    #   2. la TAILLE RENDUE de chaque carte, lue dans les journaux de `chef-sonde-rapetisse`.
+    # ⛔ La longueur n'est qu'un indice ; c'est la taille rendue qui decide.
+
+- **21/24 « la plus courte »** = colonne 1, longueur → **indice seulement**, son
+  objection est juste.
+- **20/24 « rendue la plus GRANDE »** = colonne 2, lue à la sonde qui emballe
+  `scale_to_fit_width` → **mesure**.
+
+### La condition qui rend la colonne 2 valide, vérifiée
+
+Son objection tiendrait si les trois cartes d'une question avaient des `fs`
+différents : « non rapetissée » ne voudrait plus dire « même taille ».
+
+    der_ecrans.py:1050        carte_choix(l, c, largeur=largeur)           <- aucun fs : les 3 a 32
+    der_ecrans_short.py:337   carte_choix(l, c, largeur=largeur, fs=fs_c)  <- fs_c, UN par question
+
+Dans les deux cas, `zip("ABC", choix)` distribue **une seule valeur de `fs` aux trois
+cartes** d'une même question. Les corps sont donc toujours identiques à l'intérieur
+d'une question, et les facteurs sont comparables. **Le 20/24 tient, et la question
+posée à Frédéric est bien fondée.**
+
+⭐ Son objection reste juste et porte **ailleurs** : elle tue le script jetable
+`devinable.py` (recompte à l'`ast`, celui qui signalait trois « devinables » à 1 et
+2 caractères) et la colonne des longueurs. Pas le chiffre de la décision.
+
+### Deux choses bien jugées par la session, notées comme telles
+
+- **Planche périmée prise épisode par épisode** : `e1` corrigée après le rendu des
+  douze, donc son MP4 antérieur à sa scène. **Une seule périmée, une seule refaite** —
+  la fermeture bien employée vient de payer son coût.
+- **Un mineur neuf, non corrigé à chaud** : sur `e1 04b`, le bloc remis à pleine
+  taille sur quatre lignes **colle au bloc suivant**, et « s'arrêter » se lit avec le
+  bloc des racines. Aucun instrument ne le voit (ni `BAS`, ni `RECOUVREMENT`).
+  **Un problème de taille échangé contre un problème d'espacement.** Elle le classe
+  mineur et attend la fin des 102 : c'est la bonne décision, une correction non
+  remesurée a déjà coûté 4 francs aujourd'hui.
+
+### Acquis à l'image, sur les 6 premiers écrans relus
+
+Les cartes 500/499/125 à la même taille, les deux lignes rouges égales et lisibles,
+la fuite de `e5 04-question` disparue de l'écran même où l'élève choisit, le « 1,8 »
+retiré du mur de `e4 05`. **Le 2,17× illisible du matin est mort.**
