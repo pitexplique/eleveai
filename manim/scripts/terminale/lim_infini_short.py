@@ -57,7 +57,7 @@ from lim_ecrans_short import EcransLimShort, P
 from charte import *
 
 Q02 = (["La limite de 3/x + 7", "en +∞ vaut :"],
-       [("7",), ("10, on ajoute 3 et 7",), ("0, car 3/x tend vers 0",)],
+       [("7",), ("10",), ("0",)],
        {}, "A")
 
 QUOTIENT = lambda x: (4.0 * float(x) - 1.0) / (2.0 * float(x) + 5.0)

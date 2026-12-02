@@ -87,8 +87,8 @@ Q04 = (["Pour étudier N comme au bac,", "on fait, dans l'ordre :"],
 # avoir 500 pour limite, et c'est tout le propos. ⛔ C'est ce leurre qui fait tenir la
 # question debout ; sans lui, `06` l'aurait déjà résolue.
 Q07 = (["La limite de N(t)", "quand t → +∞ vaut :"],
-       [("500",), ("499, elle n'atteint", "jamais 500"),
-        ("125, c'est 500", "divisé par 4")],
+       [("500",), ("499",),
+        ("125",)],
        {"fs_enonce": 32}, "A")
 
 # la population du lagon, t années après le lâcher

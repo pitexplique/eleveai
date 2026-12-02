@@ -54,7 +54,7 @@ from charte import *
 # (y = −3,45). ⛔ On ne raccourcit pas le texte pour autant : il dit mot pour mot ce
 # que la voix dit, et c'est la POLICE qui s'ajuste (24,9 px mesurés contre 28).
 Q02 = (["La limite de x² en −∞ vaut :"],
-       [("−∞, parce que", "x est négatif"), ("0, les signes", "s'annulent"),
+       [("−∞",), ("0",),
         ("+∞",)],
        {}, "C")
 

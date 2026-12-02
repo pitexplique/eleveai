@@ -69,13 +69,24 @@ from charte import *
 # HORIZONTALE là où on demandait la verticale. C'est la confusion que `03-theoreme`
 # annonce comme « notée au baccalauréat », et l'épisode la met en jeu deux fois.
 Q04 = (["L'asymptote horizontale", "de 2 + 1/x en +∞", "est la droite :"],
-       [("y = 2",), ("y = 3, on ajoute", "2 et 1"),
-        ("x = 0, c'est là", "que ça explose")],
+       # ⛔⛔ LES DEUX LEURRES ONT PERDU LEUR JUSTIFICATION SUR LA CARTE — DÉCISION DE
+       # FRÉDÉRIC (02/12/2026), et elle corrige un défaut mesuré que le § 4.6 de la
+       # note recommandait sans le voir.
+       # Le § 4.6 voulait des leurres qui PORTENT leur fausse raison, ce qui est juste
+       # pédagogiquement — mais `carte_choix()` RAPETISSE le texte qui dépasse la
+       # carte. Résultat mesuré sur la série : la bonne réponse, qui est la plus
+       # courte, reste la SEULE carte en grand, **17 fois sur 18**. Un élève pouvait
+       # répondre juste en choisissant la plus grande.
+       # ⭐ Le remède garde l'intention du § 4.6 et supprime la fuite : la raison du
+       # leurre ne disparaît pas, elle DESCEND sur l'écran de réponse (`04b` porte
+       # déjà « B : 1/x ne vaut pas 1, il tend vers 0 » et « C : c'est la VERTICALE,
+       # pas l'horizontale »), où elle est lue au bon moment — après le choix.
+       [("y = 2",), ("y = 3",), ("x = 0",)],
        {"fs_enonce": 32}, "A")
 
 Q07 = (["L'asymptote verticale", "de 5/(x − 3)", "est la droite :"],
-       [("x = 5, c'est le", "numérateur"), ("x = 3",),
-        ("y = 3, la droite", "horizontale")],
+       [("x = 5",), ("x = 3",),
+        ("y = 3",)],
        {"fs_enonce": 32}, "B")
 
 # la charge de la batterie, en %, t minutes après le branchement

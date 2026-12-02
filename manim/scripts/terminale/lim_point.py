@@ -80,12 +80,12 @@ from charte import *
 # vraiment, donc la bonne réponse est la PLUS COURTE des trois (§ 4.6) : un leurre qui
 # porte sa raison est un meilleur leurre ET il est plus long.
 Q04 = (["La limite de 1/(x − 2)²", "quand x tend vers 2 vaut :"],
-       [("0, le carré", "écrase tout"), ("−∞ d'un côté,", "+∞ de l'autre"),
+       [("0",), ("−∞ d'un côté,", "+∞ de l'autre"),
         ("+∞",)],
        {"fs_enonce": 32}, "C")
 
 Q07 = (["La limite de 3/(x − 1)", "quand x tend vers 1⁻ vaut :"],
-       [("+∞, car 3", "est positif"), ("−∞",), ("3, on remplace", "x par 1")],
+       [("+∞",), ("−∞",), ("3",)],
        {"fs_enonce": 32}, "B")
 
 # le temps de remplissage, en minutes, pour un débit de d litres par minute

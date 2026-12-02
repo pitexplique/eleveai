@@ -71,13 +71,13 @@ from charte import *
 # ⛔⛔ TROIS cartes, jamais quatre : `q_tete` boucle sur `zip("ABC", choix)` et `zip`
 # TRONQUE EN SILENCE — une quatrième ne serait jamais affichée et rien ne le dirait.
 Q04 = (["La limite de √x en +∞ vaut :"],
-       [("0, la racine écrase", "les grands nombres"), ("+∞",),
-        ("1, la racine", "se rapproche de 1")],
+       [("0",), ("+∞",),
+        ("1",)],
        {"fs_enonce": 32, "largeur": 6.0, "xl": 0.6}, "B")
 
 Q07 = (["La limite de eˣ en −∞ vaut :"],
-       [("0",), ("−∞, l'exposant", "devient négatif"),
-        ("1, parce que", "e⁰ vaut 1")],
+       [("0",), ("−∞",),
+        ("1",)],
        {"fs_enonce": 32, "largeur": 6.0, "xl": 0.6}, "A")
 
 # ⚠️ La colonne des cartes commence à `xl = 0.6` : un bloc de la colonne de GAUCHE

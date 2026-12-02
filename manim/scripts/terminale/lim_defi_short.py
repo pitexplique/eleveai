@@ -64,7 +64,7 @@ from charte import *
 # crié trois fois avant que la place soit juste). ⭐ Les deux leurres gardent leur
 # fausse justification, et la bonne réponse est la plus courte (§ 4.6).
 Q02 = (["La limite de f(x) en +∞", "vaut −2. L'asymptote est :"],
-       [("x = −2, la verticale",), ("y = −2",), ("y = 0, l'axe des x",)],
+       [("x = −2",), ("y = −2",), ("y = 0",)],
        {}, "B")
 
 # 4 + 3/(x − 1) : elle a LES DEUX asymptotes, y = 4 et x = 1

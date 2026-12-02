@@ -63,7 +63,7 @@ from charte import *
 # qui est le cas des trois. ⭐ Les deux leurres portent quand même leur fausse
 # justification, et la bonne réponse est la plus courte (§ 4.6).
 Q02 = (["L'asymptote horizontale", "de (x + 2)/(x + 1) est :"],
-       [("y = 2, le numérateur",), ("x = −1, ça explose",), ("y = 1",)],
+       [("y = 2",), ("x = −1",), ("y = 1",)],
        {}, "C")
 
 # la température du processeur, en degrés, t secondes après la fin du calcul

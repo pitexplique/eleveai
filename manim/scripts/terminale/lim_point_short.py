@@ -56,7 +56,7 @@ from charte import *
 # tronque EN SILENCE. ⭐ Les deux leurres portent leur FAUSSE JUSTIFICATION, donc la
 # bonne réponse est la PLUS COURTE (§ 4.6).
 Q02 = (["La limite de 1/(x − 4)", "quand x → 4⁺ vaut :"],
-       [("+∞",), ("−∞, car x − 4", "est négatif"), ("0, car 1 sur 0", "fait 0")],
+       [("+∞",), ("−∞",), ("0",)],
        {}, "A")
 
 # 2/(x − 5)² : le dénominateur est un CARRÉ, donc positif des deux côtés du mur

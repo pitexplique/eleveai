@@ -70,12 +70,12 @@ from charte import *
 # ⭐ Les deux questions-pauses, exportées pour `manim/poste2/controler-maths-limites.py`.
 # ⛔⛔ TROIS cartes, jamais quatre : `zip("ABC", choix)` TRONQUE EN SILENCE.
 Q04 = (["La limite de x² + 1/x en +∞ vaut :"],
-       [("+∞",), ("0, car 1/x", "tend vers 0"),
-        ("1, l'un monte", "et l'autre descend")],
+       [("+∞",), ("0",),
+        ("1",)],
        {"fs_enonce": 32, "largeur": 6.0, "xl": 0.6}, "A")
 
 Q07 = (["La limite de x − √x en +∞ vaut :"],
-       [("0, les deux partent", "à l'infini"), ("−∞, la racine", "l'emporte"),
+       [("0",), ("−∞",),
         ("+∞",)],
        {"fs_enonce": 32, "largeur": 6.0, "xl": 0.6}, "C")
 

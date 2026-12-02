@@ -46,7 +46,7 @@ from lim_ecrans_short import EcransLimShort, P
 from charte import *
 
 Q02 = (["La limite de 2 + 1/x", "en +∞ vaut :"],
-       [("0, car 1/x tend vers 0",), ("2",), ("+∞, car 2 + x grandit",)],
+       [("0",), ("2",), ("+∞",)],
        {}, "B")
 
 DIFF3 = lambda x: float(x) * float(x) - 3.0 * float(x)

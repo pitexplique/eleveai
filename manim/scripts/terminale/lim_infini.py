@@ -64,11 +64,11 @@ from charte import *
 # sur la tête de Ti-Margo. ⛔ Rien n'est raccourci : le `print` en minuscules de chaque
 # écran de question MESURE la cote à chaque rendu.
 Q04 = (["La limite de (3x² − x)/(x² + 1)", "en +∞ vaut :"],
-       [("+∞, le haut est de degré 2",), ("3",), ("0, le bas l'emporte",)],
+       [("+∞",), ("3",), ("0",)],
        {"fs_enonce": 32, "largeur": 6.0, "xl": 0.6}, "B")
 
 Q07 = (["La limite de (2x + 3)/(x − 4)", "en −∞ vaut :"],
-       [("−∞, car x tend vers −∞",), ("−2, le signe change",), ("2",)],
+       [("−∞",), ("−2",), ("2",)],
        {"fs_enonce": 32, "largeur": 6.0, "xl": 0.6}, "C")
 
 # ⚠️ La colonne des cartes commence à `xl = 0.6` : un bloc de la colonne de GAUCHE
