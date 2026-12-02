@@ -52,6 +52,9 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
 - [x] 01/12 : lot 2 « go » de Frédéric. Socle (26 JSON, 195 WAV ignorés, instants, séries `margo-fra-ce1[-paysage]`, sorties `manim/sorties/margo-fra/`,
   dessins communs `films/margo-dessins-ce1-fractions.js` : fractionE EMPILÉE, disquePartsE, bandePartsE, grillePartsE).
   Outils : `ce1-fin/md2json-fra.py`, `voix-fra.sh`, `durees-wav-fra.json`, `consignes-filles-lot2.md` ; avancement `filles-etat-lot2.md`.
-- [ ] Lot 2 : deux filles (01-06, 07-13), puis relecture des HD et branchement (copie de `ce1-fin/branchement/`, notion `fraction`, dates 22/01 → 03/02/2028).
+- [x] 02/12 14 h : LOT 2 FINI ET BRANCHÉ, commit c4cede0d6. 26/26 HD relues (mise en page des cartes 71579662e et 97e1a8dbd, 11 HD refaites et relues).
+  Gabarit A des 13 shorts, 26 vignettes, R2 `ce1/maths/ti-margo/01-ce1-partage` → `13-ce1-fraction-defi` (78 fichiers, `rclone check` sans différence).
+  Manifeste + videos-r2 + bilans + grille : 26 clés `margo-fra-ce1-<ep>[-short]`, dates 22/01 → 03/02/2028. Coach : 26 lignes notion_ressources. Rien poussé.
+- [ ] Lot 3 (longueurs + masses) : voix à écrire, puis à soumettre à Frédéric.
 
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
