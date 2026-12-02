@@ -76,9 +76,10 @@ FILMS['reperes']=function(outils){
       if(T>=q&&T<r&&T>=tHaut){ flecheDoubleLm6E(c,PX-50,PY,PX-50,PY+PH,entreE(T,tHaut,tHaut+.5)); rondNombreE(c,'?',PX-150,PY+PH/2,56,{z:zz(T,tHaut),coul:'#e8590c'}); }
       if(T>=r){ flecheDoubleLm6E(c,PX-50,PY,PX-50,PY+PH,1);
         if(T>=tPapa){ const u=douxE(entreE(T,tPapa,tJustesse+.6)); papaLm6E(c,PX+PW/2+(1-u)*260,PY+PH,PH-14,T); }
-        if(T>=tM){ c.fillStyle='rgba(33,37,41,.86)'; c.beginPath(); c.roundRect(640,40,400,170,30); c.fill();
-          ecrire(c,'à peu près',840,90,50,CRAIE.blanc); ecrire(c,`2${NBlm6}m`,840,160,82*zz(T,tM),CRAIE.ok); }
-        if(T>=tJustesse) etiquetteME(c,'de justesse !',840,290,58,{z:zz(T,tJustesse),fond:'#fff4e6',coul:'#2b8a3e'}); }
+        /* 4e relecture : pastilles décalées à droite, hors du chambranle et de son halo (x 666), sans toucher le bord droit */
+        if(T>=tM){ c.fillStyle='rgba(33,37,41,.86)'; c.beginPath(); c.roundRect(688,40,336,170,30); c.fill();
+          ecrire(c,'à peu près',856,90,50,CRAIE.blanc); ecrire(c,`2${NBlm6}m`,856,160,82*zz(T,tM),CRAIE.ok); }
+        if(T>=tJustesse) etiquetteME(c,'de justesse !',856,290,47,{z:zz(T,tJustesse),fond:'#fff4e6',coul:'#2b8a3e'}); }
     }
     tab.maj();
   }

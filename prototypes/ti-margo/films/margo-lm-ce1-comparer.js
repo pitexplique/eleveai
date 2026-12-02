@@ -62,11 +62,12 @@ FILMS['comparer']=function(outils){
     if(T>=q&&T<r&&T>=tLoin) rondNombreE(c,'?',960,490,60,{z:zz(T,tLoin),coul:'#e8590c'});
     if(T>=r&&T>=tCents){ /* 2 m = 200 cm ; 200 cm > 150 cm */
       /* en haut à gauche, sur les gradins : il ne cache ni le drapeau de Léo, ni « 2 m » */
-      c.fillStyle='rgba(33,37,41,.88)'; c.beginPath(); c.roundRect(130,10,520,200,28); c.fill();
-      ecrire(c,`2${NBlm5}m = 200${NBlm5}cm`,390,64,54*zz(T,tCents),'#74c0fc');
-      if(T>=tCents2) ecrire(c,`200${NBlm5}cm`,262,154,54*zz(T,tCents2),'#74c0fc');
-      if(T>=tPlus) ecrire(c,'>',388,154,60*zz(T,tPlus),CRAIE.ok);
-      if(T>=tCinq) ecrire(c,`150${NBlm5}cm`,515,154,54*zz(T,tCinq),CRAIE.ok); }
+      /* 4e relecture : pastille descendue et moins haute (9 px du cadre du haut, elle mordait sur le sable) */
+      c.fillStyle='rgba(33,37,41,.88)'; c.beginPath(); c.roundRect(130,34,520,154,28); c.fill();
+      ecrire(c,`2${NBlm5}m = 200${NBlm5}cm`,390,78,50*zz(T,tCents),'#74c0fc');
+      if(T>=tCents2) ecrire(c,`200${NBlm5}cm`,268,150,50*zz(T,tCents2),'#74c0fc');
+      if(T>=tPlus) ecrire(c,'>',388,150,56*zz(T,tPlus),CRAIE.ok);
+      if(T>=tCinq) ecrire(c,`150${NBlm5}cm`,510,150,50*zz(T,tCinq),CRAIE.ok); }
     tab.maj();
   }
 

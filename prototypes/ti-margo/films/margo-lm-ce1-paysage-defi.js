@@ -65,7 +65,7 @@ FILMS['defi']=function(outils){
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
   { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); } /* « Ce que tu as appris » centré sur le tableau, au-dessus de son cadre */
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:52px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:52px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;} html.lmDefiQ2 #carte .q{font-size:45px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tMarie0=m0('Marie'), tPaniers0=m0('paniers'), tFeuilles0=m0('feuilles'), tDefi0=m0('défi');
   const m1=(w,n=1)=>mot('01-defi',w,n), tBande1=m1('bande'), tMetre1=m1('mètre'), tCoupe1=m1('coupe'), tVingt1=m1('vingt-cinq'), tCombien1=m1('Combien');
@@ -177,7 +177,9 @@ FILMS['defi']=function(outils){
       /* 3e relecture : 30 px d'air avant la case A, sur la carte de question ET de réponse */
       { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom');
         /* la question 2 a 7 lignes : interligne un peu serré pour que la carte reste dans l'image */
-        if(T>=A['05-question']&&T<A['05b-reponse']) e.style.setProperty('line-height','1.02','important'); else e.style.removeProperty('line-height'); } }
+        if(T>=A['05-question']&&T<A['05b-reponse']) e.style.setProperty('line-height','1.02','important'); else e.style.removeProperty('line-height');
+        /* 4e relecture : et texte un peu plus petit (45 px au lieu de 48) : le bas de la carte était à 12 px du bas de l'image */
+        document.documentElement.classList.toggle('lmDefiQ2',T>=A['05-question']&&T<A['05b-reponse']); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

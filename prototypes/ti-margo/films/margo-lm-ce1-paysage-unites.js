@@ -156,10 +156,11 @@ FILMS['unites']=function(outils){
       villageLmp1E(c,780,262,1,T>=tVillage3&&T<tKm3?1:0);
       borneLmp1E(c,190,640,380,T>=tKm3?`1${NBp1}km`:'',{lueur:T>=tKm3?lueurDe(T,tKm3):0,taille:66});
       if(T>=tKms3&&T<tKm3) etiquetteME(c,'km',190,150,70,{z:zz(T,tKms3)});
-      if(T>=tKm3){ bandeauE(c,600,66,640,104,1);
+      /* 4e relecture : pastille descendue (son haut était à 13 px du cadre en bois) */
+      if(T>=tKm3){ bandeauE(c,600,86,640,104,1);
         /* 3e relecture : texte recentré dans la pastille (il était à 12 px du bord gauche, 80 du droit) */
-        ecrire(c,`1${NBp1}km`,420,70,74,CRAIE.blanc);
-        if(T>=tMille3) ecrire(c,`=${NBp1}1${NBp1}000${NBp1}m`,512,70,74,CRAIE.ok,'left'); }
+        ecrire(c,`1${NBp1}km`,420,90,74,CRAIE.blanc);
+        if(T>=tMille3) ecrire(c,`=${NBp1}1${NBp1}000${NBp1}m`,512,90,74,CRAIE.ok,'left'); }
       tab.maj(); return; }
 
     if(T>=mm){ /* le mètre : deux plots, un grand pas */
@@ -198,7 +199,7 @@ FILMS['unites']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question'), ra=dit('04b-reponse'), rb=dit('05b-reponse');
-  qa('Question !'); const phrase1=[qa(`Combien mesure cette chenille${NBp1}?`)];
+  qa('Question !'); const phrase1=[qa('Combien mesure'),qa(`cette chenille${NBp1}?`)];   /* 4e relecture : coupure « Combien mesure / cette chenille ? » */
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBp1}!`)];
   qb('Question !'); const phrase2=[qb("Inès va à vélo jusqu'au village suivant."),qb(`Quelle longueur${NBp1}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBp1}!`)];
