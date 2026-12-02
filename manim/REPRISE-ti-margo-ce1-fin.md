@@ -56,6 +56,7 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   Gabarit A des 13 shorts, 26 vignettes, R2 `ce1/maths/ti-margo/01-ce1-partage` → `13-ce1-fraction-defi` (78 fichiers, `rclone check` sans différence).
   Manifeste + videos-r2 + bilans + grille : 26 clés `margo-fra-ce1-<ep>[-short]`, dates 22/01 → 03/02/2028. Coach : 26 lignes notion_ressources. Rien poussé.
 - [x] 02/12 : voix du lot 3 (longueurs + masses, 11 micros, 11 A / 11 B / 11 C vérifié par script) écrites (f2c37b305), SOUMISES à Frédéric.
-  YouTube 14/02 → 24/02/2028 réservé. ⛔ Aucun WAV avant son « go ». Mère du lot 3 : local_38684568 (relève).
+  YouTube 14/02 → 24/02/2028 réservé. Mère du lot 3 : local_38684568 (relève).
+- [x] 02/12 : lot 3 « go » de Frédéric. Socle 58858b978. Filles lm-ce1-01-06 (local_cba6608c) et lm-ce1-07-11 (local_93942255) lancées ; avancement `ce1-fin/filles-etat-lot3.md`.
 
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
