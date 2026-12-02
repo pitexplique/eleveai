@@ -143137,6 +143137,156 @@
         "sport",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "6e-angle-parts-egales",
+      "prioritaire": true,
+      "notionId": "angle_mesure",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales.mp4",
+      "miniature": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales.png",
+      "titre": "Comment obtenir une lumière blanche ? · Maths 6e",
+      "accroche": "Après la pluie, un arc-en-ciel : rouge, orange, jaune, vert, bleu, violet. Toutes ces couleurs étaient déjà dans la lumière du soleil. Nadia anime un atelier de sciences : avec six enfants, elle peint un disque et le fait tourner très vite.\n\nDans cette vidéo :\n• le prisme et les gouttes de pluie séparent les couleurs de la lumière blanche\n• le disque qui tourne les rassemble : un disque tout rouge reste rouge\n• les six couleurs, chacune avec la même part : le disque paraît blanc\n• s'il manque une couleur, ou si une part prend plus de place : pas de blanc\n• six parts égales sur un tour complet : 360 ÷ 6 = 60° pour chaque couleur\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\n\nÀ La Réunion, toutes les couleurs se mélangent : ensemble, elles font la lumière blanche.\n\nPour essayer toi-même :\n• le simulateur du disque de Newton : https://www.eleveai.fr/simulateur-lumiere-blanche\n\n📐 Maths 6e, angles, d'EleveAI.",
+      "chapitres": [
+        [
+          "00:00",
+          "Comment obtenir une lumière blanche ?"
+        ],
+        [
+          "00:15",
+          "Le prisme"
+        ],
+        [
+          "00:29",
+          "Question 1"
+        ],
+        [
+          "01:00",
+          "Le disque des six enfants"
+        ],
+        [
+          "01:12",
+          "Une seule couleur ?"
+        ],
+        [
+          "01:22",
+          "Les six couleurs en équilibre"
+        ],
+        [
+          "01:35",
+          "Il manque une couleur"
+        ],
+        [
+          "01:47",
+          "Question 2"
+        ],
+        [
+          "02:21",
+          "360 ÷ 6 = 60°"
+        ],
+        [
+          "02:34",
+          "Ce que tu as appris"
+        ],
+        [
+          "02:53",
+          "Toutes les couleurs se mélangent"
+        ]
+      ],
+      "tags": [
+        "lumière blanche",
+        "disque de Newton",
+        "arc-en-ciel",
+        "prisme",
+        "couleurs",
+        "parts égales",
+        "360 degrés",
+        "tour complet",
+        "angles",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:29",
+          "question": "D'où viennent les couleurs de l'arc-en-ciel ?",
+          "choix": [
+            "la pluie les fabrique",
+            "elles sont déjà dans la lumière du soleil",
+            "le ciel les peint"
+          ],
+          "reponse": 1,
+          "explication": "La lumière blanche du soleil contient toutes les couleurs. Les gouttes de pluie, comme le prisme, les séparent."
+        },
+        {
+          "t": "01:47",
+          "question": "Un enfant agrandit sa part : sa couleur prend la moitié du disque. Le disque tourne. Que se passe-t-il ?",
+          "choix": [
+            "il devient noir",
+            "il reste blanc",
+            "il prend la couleur de cette part"
+          ],
+          "reponse": 2,
+          "explication": "Le disque se teinte de cette couleur : l'équilibre est rompu. Pour obtenir le blanc, chaque couleur compte autant."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-angle-parts-egales-short",
+      "prioritaire": true,
+      "notionId": "angle_mesure",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-angle-parts-egales",
+      "fichier": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales-short.mp4",
+      "miniature": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales-short-miniature.png",
+      "titre": "Comment obtenir une lumière blanche ? — 6e #Shorts",
+      "accroche": "Ti Margo peint son disque tout en rouge, sa couleur préférée, et le fait tourner… Toujours rouge ! Ses amis arrivent, chacun avec sa couleur. Comment obtenir le blanc ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 6 parts égales sur un tour de 360 degrés. Combien de degrés pour chaque couleur ? Réponds en commentaire !\n\n▶️ La vidéo complète : {{LONGUE}}\n🌈 Le simulateur : https://www.eleveai.fr/simulateur-lumiere-blanche\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #lumière #6e",
+      "tags": [
+        "lumière blanche",
+        "disque de Newton",
+        "couleurs",
+        "parts égales",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "angles",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:22",
+          "question": "Comment obtenir le blanc ?",
+          "choix": [
+            "je tourne plus vite",
+            "toutes les couleurs, chacune une part égale",
+            "toutes, sauf une"
+          ],
+          "reponse": 1,
+          "explication": "Toutes les couleurs, chacune avec la même part : elles sont en équilibre. Le disque tourne : lumière blanche !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
     }
   ]
 }

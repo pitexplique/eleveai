@@ -4356,5 +4356,24 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "6e-angle-parts-egales-short": {
+    "question": [
+      "Comment obtenir",
+      "la lumière blanche ?"
+    ],
+    "calcul": [
+      [
+        "un disque tout rouge",
+        "rouge",
+        150
+      ],
+      [
+        "six couleurs ?",
+        "jaune",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

@@ -23325,5 +23325,23 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=angle_mesure&microId=angle_relations&display=simple"
+ },
+ "6e-angle-parts-egales": {
+  "fichier": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales.mp4",
+  "poster": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales.png",
+  "vignette": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales.vignette.webp",
+  "titre": "Comment obtenir une lumière blanche ? · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": null
+ },
+ "6e-angle-parts-egales-short": {
+  "fichier": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales-short.mp4",
+  "poster": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales-short-miniature.png",
+  "vignette": "6e/maths/angles/08-parts-egales/eleveai-maths-6e-angle-parts-egales-short-miniature.vignette.webp",
+  "titre": "Comment obtenir une lumière blanche ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": null
  }
 }
