@@ -6,7 +6,13 @@
 const BI_COTE='#74c0fc', BI_SOMMET='#ff6b6b', BI_BISSEC='#8ce99a', BI_EGAL='#66d9e8', BI_A1='#ffa94d', BI_A2='#f783ac';
 
 /* 26/11, Frédéric : la fin des shorts comme celle des paysages (recopie de finShortCercle, films/6e-cercle.js) */
-function finShortBi(){ const css=document.createElement('style');
+/* (relecture HD 02/12) Dans la légende et la carte de question, un nombre ne se sépare jamais de ce qui le suit
+   (« 50 degrés », « 90 ÷ 2 = 45 ») : l'espace après un nombre ou un signe devient insécable. Local à cette série. */
+function biInsecables(){ const re=/^(\d+([,.]\d+)?°?|[÷×+−=]) $/;
+  for(const id of ['legende','carte']){ const el=document.getElementById(id); if(!el) continue;
+    const f=()=>el.querySelectorAll('.mot').forEach(sp=>{ if(re.test(sp.textContent)) sp.textContent=sp.textContent.slice(0,-1)+'\u00a0'; });
+    new MutationObserver(f).observe(el,{childList:true,subtree:true}); f(); } }
+function finShortBi(){ biInsecables(); const css=document.createElement('style');
   css.textContent='#f3,#f4,#f5,#f6{display:none!important;} #fin #f5c{font-size:64px;}'; document.head.append(css);
   const f=document.getElementById('fin'), a=document.createElement('div'), b=document.createElement('div');
   a.className='geste'; a.id='f4c'; a.innerHTML='<span>ou sur YouTube</span>'; b.className='chaine'; b.id='f5c'; b.textContent='@eleveai974';
@@ -49,5 +55,5 @@ function biRapporteur(c,x,y,d0,r=230,op=1){ c.save(); c.globalAlpha=op;
 function biTarte(c,x,y,d1,d2,r){ const a1=-d1*Math.PI/180, a2=-d2*Math.PI/180;
   c.fillStyle='#d9480f'; c.beginPath(); c.moveTo(x,y); c.arc(x,y,r,a1,a2,true); c.closePath(); c.fill();
   c.fillStyle='#ffe8cc'; c.beginPath(); c.moveTo(x,y); c.arc(x,y,r*.88,a1,a2,true); c.closePath(); c.fill();
-  const n=Math.max(1,Math.round((d2-d1)/18)); for(let k=0;k<n;k++){ const d=d1+(k+.5)*(d2-d1)/n, [fx,fy]=biPt(x,y,d,r*.62);
+  const n=Math.max(1,Math.round((d2-d1)/18)); for(let k=0;k<n;k++){ const d=d1+(k+.5)*(d2-d1)/n, [fx,fy]=biPt(x,y,d,r*.74);  /* (relecture HD 02/12 : .62 → .74, hors des étiquettes) */
     c.fillStyle='#e03131'; c.beginPath(); c.arc(fx,fy,r*.075,0,7); c.fill(); } }

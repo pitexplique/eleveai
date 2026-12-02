@@ -43,7 +43,7 @@ FILMS['defi']=function(outils){
       dePapier(c,0,180,4); dePlis(c,[45,90,135]); biSommet(c,DE_X,DE_Y);
       ecrire(c,'4 angles',DE_XR,130,64,CRAIE.gris); ecrire(c,'de 45°',DE_XR,220,72,BI_EGAL);
       if(T>=cPlie){ dePlis(c,[22.5,67.5,112.5,157.5],'#ffffff'); ecrire(c,'Encore',DE_XR,360,64*zoom(T,cPlie,.4),CRAIE.jaune); ecrire(c,'un pli !',DE_XR,440,64*zoom(T,cPlie,.4),CRAIE.jaune); }
-      if(T>=cCombien){ biEtiq(c,'?',DE_X,DE_Y,0,22.5,240,58*zoom(T,cCombien,.4),CRAIE.jaune); }
+      if(T>=cCombien){ biEtiq(c,'?',DE_X,DE_Y,12.5,12.5,255,52*zoom(T,cCombien,.4),CRAIE.jaune);  /* (relecture HD : ne touche plus la base) */ }
       tab.maj(); return; }
     if(T<pli){ /* l'angle plat, plié en deux (il reste 90°), puis encore en deux… « il reste 90° » */
       const d2=T<tPlie?180:T<tEncore?180-90*u(T,tPlie,.8):90-45*u(T,tEncore,.8);

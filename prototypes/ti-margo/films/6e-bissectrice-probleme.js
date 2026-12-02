@@ -60,9 +60,10 @@ FILMS['probleme']=function(outils){
       evEventail(c,EV_D1,EV_D2,EV_R); biDemi(c,EV_X,EV_Y,90,EV_R+50,1,BI_BISSEC,9);
       biSecteur(c,EV_X,EV_Y,EV_D1,90,140,BI_EGAL,.5); biEtiq(c,'70°',EV_X,EV_Y,EV_D1,90,200,54,'#fff');
       if(T>=rDouble){ biSecteur(c,EV_X,EV_Y,90,EV_D2,140,BI_EGAL,.5); biEtiq(c,'70°',EV_X,EV_Y,90,EV_D2,200,54,'#fff'); }
-      biProg(c,[[r70,'70'],[rPlus,'70 +'],[r70b,'70 + 70'],[r140,'70 + 70 = 140°']],T,EV_XR-10,190,60,CRAIE.ok);
-      ecrire(c,'une moitié',EV_XR,320,64,BI_EGAL);
-      if(T>=rDouble) ecrire(c,'on double !',EV_XR,430,68*zoom(T,rDouble,.4),CRAIE.jaune);
+      /* (relecture HD 02/12) colonne recentrée (x = 800) et calcul en 54 : « 140° » n'est plus coupé par le bord droit */
+      biProg(c,[[r70,'70'],[rPlus,'70 +'],[r70b,'70 + 70'],[r140,'70 + 70 = 140°']],T,800,190,54,CRAIE.ok);
+      ecrire(c,'une moitié',800,320,62,BI_EGAL);
+      if(T>=rDouble) ecrire(c,'on double !',800,430,64*zoom(T,rDouble,.4),CRAIE.jaune);
       tab.maj(); return; }
     /* ouf : l'éventail de 140°, et un bon petit vent */
     evEventail(c,EV_D1,EV_D2,EV_R); biSecteur(c,EV_X,EV_Y,EV_D1,EV_D2,110,BI_A1,.45); biEtiq(c,'140°',EV_X,EV_Y,EV_D1,EV_D2,180,60,'#fff');

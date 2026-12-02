@@ -37,7 +37,7 @@ FILMS['relations']=function(outils){
   const u=(T,t0,d)=>Math.max(0,Math.min(1,(T-t0)/d));
   /* les bâtons : 25° et 155° → à droite 50°, en haut 130°, à gauche 50°, en bas 130° */
   const D1=25, D2=155;
-  const droite=(c,z=1,coul=BI_A1)=>{ biSecteur(c,RE_X,RE_Y,-D1,D1,140,coul,.4); biEtiq(c,'50°',RE_X,RE_Y,-D1,D1,245,56*z,coul); };
+  const droite=(c,z=1,coul=BI_A1)=>{ biSecteur(c,RE_X,RE_Y,-D1,D1,140,coul,.4); biEtiq(c,'50°',RE_X,RE_Y,-D1,D1,300,56*z,coul); };  /* (relecture HD : hors du rapporteur, r 230) */
   const gauche=(c,txt,coul,z=1)=>{ biSecteur(c,RE_X,RE_Y,D2,180+D1,140,coul,.4); biEtiq(c,txt,RE_X,RE_Y,D2,180+D1,245,56*z,coul); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();

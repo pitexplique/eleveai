@@ -339,7 +339,7 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
         self.au_mot("Quel angle de coupe")
         q = self.t("Quel angle de coupe ?", 40, JAUNE_TITRE)
         self.col(q, -1.15, xl)
-        qm = etiq_angle("?", a, 0, 30, 1.55, 40, JAUNE_TITRE)
+        qm = etiq_angle("?", a, 17, 17, 2.35, 40, JAUNE_TITRE)  # (relecture HD : ne touche plus la baguette du bas)
         self.play(FadeIn(q, shift=UP * 0.1), FadeIn(qm, scale=1.3), run_time=0.45)
         self.pause_defi(y=-2.05)
 

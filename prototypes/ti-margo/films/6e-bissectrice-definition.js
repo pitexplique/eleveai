@@ -44,7 +44,7 @@ FILMS['definition']=function(outils){
       const d1=15, d2=75; biTarte(c,DF_X,DF_Y,d1,d2,DF_R); biDemi(c,DF_X,DF_Y,d1,DF_R,1,BI_COTE,9); biDemi(c,DF_X,DF_Y,d2,DF_R,1,BI_COTE,9); biSommet(c,DF_X,DF_Y);
       if(T>=c60){ biSecteur(c,DF_X,DF_Y,d1,d2,150,BI_A1,.3); ecrire(c,'Part :',DF_XR,130,64,CRAIE.gris); ecrire(c,'60°',DF_XR,235,100*zoom(T,c60,.4),BI_A1); }
       if(T>=cBis){ biDemi(c,DF_X,DF_Y,45,DF_R+30,u(T,cBis,.5),BI_BISSEC,10); }
-      if(T>=cCombien){ const z=zoom(T,cCombien,.4); biEtiq(c,'?',DF_X,DF_Y,d1,45,260,70*z,CRAIE.jaune); biEtiq(c,'?',DF_X,DF_Y,45,d2,260,70*z,CRAIE.jaune);
+      if(T>=cCombien){ const z=zoom(T,cCombien,.4); biEtiq(c,'?',DF_X,DF_Y,d1,45,245,70*z,CRAIE.jaune); biEtiq(c,'?',DF_X,DF_Y,45,d2,245,70*z,CRAIE.jaune);
         ecrire(c,'Chaque',DF_XR,380,64*z,CRAIE.jaune); ecrire(c,'morceau ?',DF_XR,460,64*z,CRAIE.jaune); }
       tab.maj(); return; }
     if(T<q){ /* la part, son angle de 80°, puis la coupe 50 / 30 */
@@ -52,9 +52,9 @@ FILMS['definition']=function(outils){
       if(T>=t80&&T<tCoupe){ biSecteur(c,DF_X,DF_Y,DF_D1,DF_D2,150,BI_A1,.3); biEtiq(c,'80°',DF_X,DF_Y,DF_D1,DF_D2,240,62*zoom(T,t80,.4),BI_A1); }
       if(T>=t80){ ecrire(c,'Part :',DF_XR,130,64,CRAIE.gris); ecrire(c,'80°',DF_XR,235,100,BI_A1); }
       if(T>=tCoupe){ biDemi(c,DF_X,DF_Y,60,DF_R+30,u(T,tCoupe,.6),'#fff',10); }
-      if(T>=t50){ biSecteur(c,DF_X,DF_Y,DF_D1,60,170,BI_A1,.35); biEtiq(c,'50°',DF_X,DF_Y,DF_D1,60,280,60*zoom(T,t50,.4),BI_A1);
+      if(T>=t50){ biSecteur(c,DF_X,DF_Y,DF_D1,60,170,BI_A1,.35); biEtiq(c,'50°',DF_X,DF_Y,DF_D1,60,245,60*zoom(T,t50,.4),BI_A1);
         ecrire(c,'Moi : 50°',DF_XR,380,68*zoom(T,t50,.4),BI_A1); }
-      if(T>=t30){ biSecteur(c,DF_X,DF_Y,60,DF_D2,130,BI_A2,.35); biEtiq(c,'30°',DF_X,DF_Y,60,DF_D2,300,60*zoom(T,t30,.4),BI_A2);
+      if(T>=t30){ biSecteur(c,DF_X,DF_Y,60,DF_D2,130,BI_A2,.35); biEtiq(c,'30°',DF_X,DF_Y,60,DF_D2,250,60*zoom(T,t30,.4),BI_A2);
         ecrire(c,'Lui : 30°',DF_XR,480,68*zoom(T,t30,.4),BI_A2); }
       if(T>=cou){ dfCopain(c,640,130,false); if(T>=tBiz) ecrire(c,'?',716,100,90*zoom(T,tBiz,.4),CRAIE.faux); }
       tab.maj(); return; }
@@ -62,13 +62,13 @@ FILMS['definition']=function(outils){
       part(c); biProg(c,[[r80,'80'],[rDiv,'80 ÷'],[r2,'80 ÷ 2'],[r40,'80 ÷ 2 = 40°']],T,DF_XR-10,190,64,CRAIE.ok);
       biDemi(c,DF_X,DF_Y,50,DF_R+30,u(T,r80,.6),BI_BISSEC,10);
       if(T>=r40){ const z=zoom(T,r40,.4); biSecteur(c,DF_X,DF_Y,DF_D1,50,160,BI_EGAL,.35); biSecteur(c,DF_X,DF_Y,50,DF_D2,160,BI_EGAL,.35);
-        biCodage(c,DF_X,DF_Y,DF_D1,50,160); biCodage(c,DF_X,DF_Y,50,DF_D2,160); biEtiq(c,'40°',DF_X,DF_Y,DF_D1,50,290,58*z,BI_EGAL); biEtiq(c,'40°',DF_X,DF_Y,50,DF_D2,290,58*z,BI_EGAL);
+        biCodage(c,DF_X,DF_Y,DF_D1,50,160); biCodage(c,DF_X,DF_Y,50,DF_D2,160); biEtiq(c,'40°',DF_X,DF_Y,DF_D1,50,240,58*z,BI_EGAL); biEtiq(c,'40°',DF_X,DF_Y,50,DF_D2,240,58*z,BI_EGAL);
         ecrire(c,'chacun',DF_XR,300,70*z,BI_EGAL); }
       tab.maj(); return; }
     /* ouf : deux parts égales, le copain sourit */
     part(c); biDemi(c,DF_X,DF_Y,50,DF_R+30,1,BI_BISSEC,10);
     biSecteur(c,DF_X,DF_Y,DF_D1,50,160,BI_EGAL,.35); biSecteur(c,DF_X,DF_Y,50,DF_D2,160,BI_EGAL,.35);
-    biCodage(c,DF_X,DF_Y,DF_D1,50,160); biCodage(c,DF_X,DF_Y,50,DF_D2,160); biEtiq(c,'40°',DF_X,DF_Y,DF_D1,50,290,58,BI_EGAL); biEtiq(c,'40°',DF_X,DF_Y,50,DF_D2,290,58,BI_EGAL);
+    biCodage(c,DF_X,DF_Y,DF_D1,50,160); biCodage(c,DF_X,DF_Y,50,DF_D2,160); biEtiq(c,'40°',DF_X,DF_Y,DF_D1,50,240,58,BI_EGAL); biEtiq(c,'40°',DF_X,DF_Y,50,DF_D2,240,58,BI_EGAL);
     ecrire(c,'Moi : 40°',DF_XR,190,68,BI_EGAL); ecrire(c,'Lui : 40°',DF_XR,290,68,BI_EGAL);
     dfCopain(c,640,130,T>=oSourit);
     if(T>=oBonne){ coche(c,DF_XR-70,400,.6); ecrire(c,'Égal !',DF_XR,560,74*zoom(T,oBonne,.4),CRAIE.ok); }

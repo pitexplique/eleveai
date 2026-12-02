@@ -112,11 +112,14 @@ def chapeauter(m, noms=("xOy", "xOz", "zOy", "yOz", "zOx", "xOt", "tOy")):
         i = s.find(nom)
         while i >= 0:
             ch = m.submobjects[i:i + 3]
-            xg, xd = ch[0].get_left()[0] + 0.01, ch[-1].get_right()[0] - 0.01
+            # (relecture HD 02/12) le chapeau reste sur les 3 lettres : il ne couvre plus la virgule ou le point
+            # qui suit (le bras du « y » dépasse à droite), et il est plus bas (il ne touche plus la ligne du dessus)
+            xg = ch[0].get_left()[0] + 0.12 * ch[0].width
+            xd = ch[-1].get_right()[0] - 0.3 * ch[-1].width
             hh = max(c.get_top()[1] for c in ch)
-            h = max(0.08, m.font_size / 36 * 0.15)
+            h = max(0.07, m.font_size / 36 * 0.12)
             cap = VMobject(stroke_color=ch[1].get_fill_color(), stroke_width=max(2.0, 3.2 * m.font_size / 36))
-            cap.set_points_as_corners([P(xg, hh + 0.06), P((xg + xd) / 2, hh + 0.06 + h), P(xd, hh + 0.06)])
+            cap.set_points_as_corners([P(xg, hh + 0.04), P((xg + xd) / 2, hh + 0.04 + h), P(xd, hh + 0.04)])
             cap._pas_audit = cap.sans_synchro = True
             m.add(cap)
             i = s.find(nom, i + 3)
@@ -129,8 +132,27 @@ def dd_nom(o, z, fs=36, couleur=BISSEC_C):
     return hors_audit(Text(f"[{o}{z})", font_size=fs, color=couleur, weight=BOLD))
 
 
+_PLATS = set("abcdefhiklmnorstuvwxzABCDEFGHIKLMNOPRSTUVWXYZ0123456789")
+
+
+def ligne_de_base(m):
+    """La ligne de base d'un morceau : le bas de sa 1re lettre sans jambe (ni « [ », « ) », « g », « y »…).
+    Un angle_nom : le bas de son O."""
+    if isinstance(m, Text):
+        s = m.original_text.replace(" ", "")
+        if len(m.submobjects) >= len(s):
+            for c, g in zip(s, m.submobjects):
+                if c in _PLATS:
+                    return g.get_bottom()[1]
+        return m.get_bottom()[1]
+    if isinstance(m, VGroup) and len(m) == 2 and isinstance(m[0], VGroup) and len(m[0]) == 3             and all(isinstance(x, Text) for x in m[0]):
+        return ligne_de_base(m[0][1])
+    return m.get_bottom()[1]
+
+
 def morceaux_ligne(items, fs=34, buff=0.16, t=None):
-    """Une ligne de morceaux : un texte (str ou (str, couleur)) ou un Mobject (angle_nom…), alignés sur la base."""
+    """Une ligne de morceaux : un texte (str ou (str, couleur)) ou un Mobject (angle_nom, dd_nom…), tous posés
+    sur la MÊME ligne de base (relecture HD 02/12 : « [Oz) » en gras montait au-dessus de la ligne)."""
     out = VGroup()
     for it in items:
         if isinstance(it, Mobject):
@@ -140,15 +162,9 @@ def morceaux_ligne(items, fs=34, buff=0.16, t=None):
         else:
             out.add(t(it, fs) if t else Text(it, font_size=fs))
     out.arrange(RIGHT, buff=buff)
-    base = None
+    base = ligne_de_base(out[0])
     for m in out:
-        if isinstance(m, Text):
-            base = m.get_bottom()[1] if base is None else base
-    if base is not None:
-        for m in out:
-            if not isinstance(m, Text):
-                g = m[0] if isinstance(m, VGroup) and len(m) and isinstance(m[0], VGroup) else m
-                m.shift(UP * (base - g.get_bottom()[1]))
+        m.shift(UP * (base - ligne_de_base(m)))
     return out
 
 
@@ -300,13 +316,13 @@ def carreaux(o, deg1, deg2, n=4, a=0.55, couleur="#e2e8f0"):
     return g
 
 
-def ciseaux(o, deg1, deg2, L=2.6, couleur="#cbd5e1"):
+def ciseaux(o, deg1, deg2, L=2.6, couleur="#cbd5e1", anneau=0.32):
     """Des ciseaux ouverts : deux lames qui se croisent en o (la vis), chacune d'un bout à l'autre."""
     g = VGroup()
     for d in (deg1, deg2):
         a, b = pp(o, d, L), pp(o, d + 180, L * 0.55)
         g.add(Line(b, a, color=couleur, stroke_width=9))
-        g.add(Circle(radius=0.32, color="#f97316", stroke_width=6).move_to(pp(o, d + 180, L * 0.55 + 0.3)))
+        g.add(Circle(radius=anneau, color="#f97316", stroke_width=6).move_to(pp(o, d + 180, L * 0.55 + anneau - 0.02)))
     g.add(Dot(o, radius=0.1, color="#475569"))
     return g
 
@@ -319,7 +335,7 @@ class PaysageBissectrice6e(PaysageCercle6e):
     def choix2(self, a, b, fs=28):
         """Un choix sur deux lignes (trop long pour la carte) : recopie de mediatrice_6e_commun.py."""
         g = VGroup(Text(a, font_size=fs, color=WHITE), Text(b, font_size=fs, color=WHITE)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.18)  # (place pour le chapeau de xOy)
+            DOWN, aligned_edge=LEFT, buff=0.32)  # (place pour le chapeau de xOy : relecture HD 02/12, 0,18 → 0,32)
         for m in g:
             m._bloc = True
         return hors_audit(g)

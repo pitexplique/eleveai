@@ -352,7 +352,7 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         self.col(l3, 0.35, xl)
         self.play(FadeIn(l3[0], scale=1.2), run_time=0.3)
         self.au_mot("110 degrés")
-        e2 = etiq_angle("110°", o, 82.5, 82.5, 1.3, 26, ANG1_C)  # (pas sur la frise)
+        e2 = etiq_angle("110°", o, 82.5, 82.5, 2.05, 26, ANG1_C)  # (pas sur la frise, ni sur le mur, ni sur l'arc)
         self.play(FadeIn(l3[1], shift=UP * 0.1), FadeIn(e2, scale=1.3), run_time=0.35)
         self.insister(l3[1], 1.15, 0.25)
         self.au_mot("Ce n'est pas un angle droit")

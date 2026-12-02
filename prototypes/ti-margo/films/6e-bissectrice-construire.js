@@ -34,7 +34,9 @@ FILMS['construire']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : un angle de 150° */
       const X=420, Y=600; biDemi(c,X,Y,0,330,1,BI_COTE,10); biDemi(c,X,Y,150,380,1,BI_COTE,10); biSommet(c,X,Y);
-      if(T>=c150){ biSecteur(c,X,Y,0,150,110,BI_A1,.3); biEtiq(c,'150°',X,Y,0,150,190,56*zoom(T,c150,.4),BI_A1);
+      /* (relecture HD 02/12) l'étiquette 150° de l'angle s'efface quand la bissectrice arrive (elle la traversait) ;
+         le grand « 150° » à droite reste */
+      if(T>=c150){ biSecteur(c,X,Y,0,150,110,BI_A1,.3); if(T<cCombien) biEtiq(c,'150°',X,Y,0,150,190,56*zoom(T,c150,.4),BI_A1);
         ecrire(c,'Angle :',CO_XR,130,64,CRAIE.gris); ecrire(c,'150°',CO_XR,235,100,BI_A1); }
       if(T>=cCombien){ const z=zoom(T,cCombien,.4); biDemi(c,X,Y,75,330,u(T,cCombien,.5),BI_BISSEC,9);
         biEtiq(c,'?',X,Y,0,75,250,64*z,CRAIE.jaune); biEtiq(c,'?',X,Y,75,150,250,64*z,CRAIE.jaune);

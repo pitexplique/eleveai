@@ -135,7 +135,8 @@ class AngleRelations6e(PaysageBissectrice6e):
         self.au_mot("font 180 degrés")
         l1 = self.ligne([("180°", ANG1_C), ("à eux deux.", WHITE)], 38)
         self.col(l1, 1.5, xl)
-        self.play(FadeIn(l1, shift=UP * 0.1), FadeIn(angle_marque(o, 0, 180, 0.6, WHITE, 0.12)), run_time=0.4)
+        plat = angle_marque(o, 0, 180, 0.6, WHITE, 0.12)
+        self.play(FadeIn(l1, shift=UP * 0.1), FadeIn(plat), run_time=0.4)
         self.au_mot("Le long d'une lame")
         l2 = self.bloc(["Le long d'une lame :", "un angle plat."], 34)
         self.col(l2, 0.55, xl)
@@ -147,7 +148,7 @@ class AngleRelations6e(PaysageBissectrice6e):
         a2 = angle_marque(o, 40, 180, 1.2, ANG2_C, 0.4)
         e1 = etiq_angle("40°", o, 0, 40, 2.25, 30, ANG1_C)
         e2 = etiq_angle("140°", o, 40, 180, 1.85, 30, ANG2_C)
-        self.play(FadeIn(a1), FadeIn(e1), run_time=0.3)
+        self.play(FadeOut(plat), FadeIn(a1), FadeIn(e1), run_time=0.3)  # (relecture HD : pas de 3e arc)
         self.au_mot("140 degrés")
         self.play(FadeIn(a2), FadeIn(e2), run_time=0.3)
         self.au_mot("40 plus 140")
@@ -286,14 +287,29 @@ class AngleRelations6e(PaysageBissectrice6e):
                              -0.7, mot_q="Deux droites", hooks={0: h0, 1: h1, 3: h2}, autres_r=apres)
 
     # ── 08 : le défi (les ciseaux à 30°) ────────────────────────────────────
+    # (relecture HD 02/12) les ciseaux étaient MINUSCULES et les étiquettes sur les lames : grands ciseaux
+    # (lames de 3,8), et les 4 étiquettes HORS des lames et des disques (dans l'ouverture, loin des anneaux).
+    O_CIS = P(-3.5, -0.45)
+    CIS = ((-15, 15, 1.45, 2.55), (15, 165, 1.05, 1.75), (165, 195, 0.95, 1.7), (195, 345, 1.05, 1.75))
+
+    def grands_ciseaux(self):
+        return ciseaux(self.O_CIS, 15, 165 + 180, 3.8, LAME_C, anneau=0.42)
+
+    def cis_angle(self, k):
+        d1, d2, r, _ = self.CIS[k]
+        return angle_marque(self.O_CIS, d1, d2, r, ANG1_C if k % 2 == 0 else ANG2_C, 0.45 if k % 2 == 0 else 0.4)
+
+    def cis_etiq(self, s, k, couleur, fs=32):
+        d1, d2, _, re = self.CIS[k]
+        return etiq_angle(s, self.O_CIS, d1, d2, re, fs, couleur)
+
     def ecran_defi(self):
         self.ecran("08-defi", 0.65)
         self.au_mot("À toi de jouer")
         tit = self.t("À toi de jouer !", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.4)
-        o = P(-3.5, -0.4)
-        xl = 0.5
-        cs = ciseaux(o, 15, 165 + 180, 2.8, LAME_C)
+        o, xl = self.O_CIS, 0.5
+        cs = self.grands_ciseaux()
         self.au_mot("Ilyes ouvre ses ciseaux")
         l1 = self.t("Les ciseaux s'ouvrent :", 34, GRAY_B)
         self.col(l1, 2.2, xl)
@@ -301,14 +317,13 @@ class AngleRelations6e(PaysageBissectrice6e):
         self.au_mot("Un des 4 angles")
         l2 = self.ligne([("un des 4 angles :", WHITE), ("30°.", ANG1_C)], 34)
         self.col(l2, 1.25, xl)
-        a1 = angle_marque(o, -15, 15, 1.0, ANG1_C, 0.45)
-        e1 = etiq_angle("30°", o, -15, 15, 1.6, 28, ANG1_C)
+        a1, e1 = self.cis_angle(0), self.cis_etiq("30°", 0, ANG1_C)
         self.play(FadeIn(l2, shift=UP * 0.1), FadeIn(a1), FadeIn(e1), run_time=0.45)
         self.au_mot("Combien mesurent les 3 autres")
         q = self.bloc(["Combien mesurent", "les 3 autres ?"], 40, JAUNE_TITRE)
         self.col(q, 0.0, xl)
-        qs = VGroup(etiq_angle("?", o, 15, 165, 1.3, 36, JAUNE_TITRE), etiq_angle("?", o, 165, 195, 1.1, 32, JAUNE_TITRE),
-                    etiq_angle("?", o, 195, 345, 1.3, 36, JAUNE_TITRE))
+        qs = VGroup(self.cis_etiq("?", 1, JAUNE_TITRE, 40), self.cis_etiq("?", 2, JAUNE_TITRE, 40),
+                    self.cis_etiq("?", 3, JAUNE_TITRE, 40))
         self.play(FadeIn(q, shift=UP * 0.1), LaggedStart(*[FadeIn(x, scale=1.3) for x in qs], lag_ratio=0.2),
                   run_time=0.6)
         self.pause_defi(y=-1.6)
@@ -317,23 +332,19 @@ class AngleRelations6e(PaysageBissectrice6e):
         self.ecran("08b-correction", 0.65)
         tit = self.t("Correction", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.35)
-        o = P(-3.5, -0.4)
-        xl = 0.5
-        self.add(ciseaux(o, 15, 165 + 180, 2.8, LAME_C))
-        a1 = angle_marque(o, -15, 15, 1.0, ANG1_C, 0.45)
-        e1 = etiq_angle("30°", o, -15, 15, 1.6, 28, ANG1_C)
+        o, xl = self.O_CIS, 0.5
+        self.add(self.grands_ciseaux())
+        a1, e1 = self.cis_angle(0), self.cis_etiq("30°", 0, ANG1_C)
         self.add(a1, e1)
         self.au_mot("L'angle opposé")
         l1 = self.ligne([("L'angle opposé :", WHITE), ("30°.", ANG1_C)], 34)
         self.col(l1, 2.2, xl)
-        a3 = angle_marque(o, 165, 195, 0.6, ANG1_C, 0.45)
-        e3 = etiq_angle("30°", o, 165, 195, 1.1, 24, ANG1_C)
+        a3, e3 = self.cis_angle(2), self.cis_etiq("30°", 2, ANG1_C)
         self.play(FadeIn(l1, shift=UP * 0.1), FadeIn(a3), FadeIn(e3), run_time=0.45)
         self.au_mot("Les deux angles voisins")
         l2 = self.bloc(["Les deux voisins sont", "supplémentaires :"], 34)
         self.col(l2, 1.2, xl)
-        a2 = angle_marque(o, 15, 165, 0.8, ANG2_C, 0.4)
-        a4 = angle_marque(o, 195, 345, 0.8, ANG2_C, 0.4)
+        a2, a4 = self.cis_angle(1), self.cis_angle(3)
         self.play(FadeIn(l2[0], shift=UP * 0.1), FadeIn(a2), FadeIn(a4), run_time=0.4)
         self.au_mot("supplémentaires")
         self.play(FadeIn(l2[1], shift=UP * 0.1), run_time=0.3)
@@ -342,8 +353,7 @@ class AngleRelations6e(PaysageBissectrice6e):
         self.col(l3, 0.15, xl)
         self.play(FadeIn(l3[0], scale=1.2), run_time=0.3)
         self.au_mot("150 degrés chacun")
-        e2 = etiq_angle("150°", o, 15, 165, 1.3, 28, ANG2_C)
-        e4 = etiq_angle("150°", o, 195, 345, 1.3, 28, ANG2_C)
+        e2, e4 = self.cis_etiq("150°", 1, ANG2_C), self.cis_etiq("150°", 3, ANG2_C)
         self.play(FadeIn(l3[1], shift=UP * 0.1), FadeIn(e2), FadeIn(e4), run_time=0.4)
         self.au_mot("30, 150", 2)
         l4 = self.ligne([("30,", ANG1_C), ("150,", ANG2_C), ("30", ANG1_C), ("et 150.", ANG2_C)], 40, buff=0.25)

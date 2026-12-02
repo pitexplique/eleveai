@@ -256,8 +256,9 @@ class BissectriceDefi6e(PaysageBissectrice6e):
 
         def apres(sc):
             p1 = angle_marque(o, 0, 30, 1.3, EGAL_C, 0.45, n=2)
+            p2 = angle_marque(o, 30, 60, 1.3, EGAL_C, 0.45, n=2)  # (l'autre moitié des 60° : même codage)
             e = etiq_angle("30°", o, 0, 30, 1.95, 24, EGAL_C)
-            sc.play(FadeIn(p1), FadeIn(e), run_time=0.4)
+            sc.play(FadeIn(p1), FadeIn(p2), FadeIn(e), run_time=0.4)
 
         self.question_cercle("05-question", "05b-reponse",
                              ["Un angle mesure 120°.", "On trace sa bissectrice,", "puis la bissectrice",
