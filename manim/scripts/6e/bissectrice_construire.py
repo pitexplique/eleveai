@@ -255,7 +255,7 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
         faux = DashedLine(od, pp(od, 45, 3.0), color=ROUGE_ERREUR, stroke_width=6, dash_length=0.14)
         l3 = self.ligne([("Pour 120° :", ANG1_C), ("c'est 60°.", VERT_OK)], 32)
         l3.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
-        gauche(l3, 1.2, 1.35)
+        gauche(l3, 1.6, 1.35)
         self.play(Create(d), FadeIn(e120), FadeIn(l3[0], shift=UP * 0.1), run_time=0.45)
         self.play(Create(faux), run_time=0.35)
         barre = Cross(stroke_color=ROUGE_ERREUR, stroke_width=6).scale(0.25).move_to(pp(od, 45, 2.2))
@@ -300,7 +300,7 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
         self.question_cercle("07-question", "07b-reponse",
                              ["On plie la feuille", "pour que Ox tombe sur Oy.", "Que représente le pli ?"],
                              [self.choix2("la bissectrice", "de l'angle xOy"), self.choix("un côté de l'angle"),
-                              self.choix("la médiatrice de l'angle")], 0,
+                              self.choix2("la médiatrice", "de l'angle")], 0,
                              ["Le pli pose un côté", "sur l'autre. Les deux", "angles se superposent :",
                               "ils sont égaux."],
                              -0.6, mot_q="On plie", hooks={1: h0, 2: h1}, autres_r=apres)

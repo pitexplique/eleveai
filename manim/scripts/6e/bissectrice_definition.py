@@ -189,7 +189,7 @@ class BissectriceDefinition6e(PaysageBissectrice6e):
         c1, c2 = demi(o, 0, L, COTE, 6), demi(o, 120, L, COTE, 6)
         so = sommet_pt(o, "", fs=26)
         a = angle_marque(o, 0, 120, 0.7, ANG1_C, 0.2)
-        e120 = etiq_angle("120°", o, 90, 90, 1.45, 28, ANG1_C)  # (au-dessus du pli : pas sur la bissectrice)
+        e120 = etiq_angle("120°", o, 100, 100, 1.5, 28, ANG1_C)  # (au-dessus du pli : pas sur la bissectrice)
         b = demi(o, 60, L, BISSEC_C, 7)
 
         def h0(sc):

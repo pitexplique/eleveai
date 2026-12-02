@@ -319,7 +319,7 @@ class PaysageBissectrice6e(PaysageCercle6e):
     def choix2(self, a, b, fs=28):
         """Un choix sur deux lignes (trop long pour la carte) : recopie de mediatrice_6e_commun.py."""
         g = VGroup(Text(a, font_size=fs, color=WHITE), Text(b, font_size=fs, color=WHITE)).arrange(
-            DOWN, aligned_edge=LEFT, buff=0.08)
+            DOWN, aligned_edge=LEFT, buff=0.18)  # (place pour le chapeau de xOy)
         for m in g:
             m._bloc = True
         return hors_audit(g)

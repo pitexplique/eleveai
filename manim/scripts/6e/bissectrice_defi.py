@@ -241,7 +241,7 @@ class BissectriceDefi6e(PaysageBissectrice6e):
         o, L = P(-3.8, 0.0), 2.9
         fig = VGroup(demi(o, 0, L, COTE, 6), demi(o, 120, L, COTE, 6), Dot(o, radius=0.08, color=SOMMET))
         a = angle_marque(o, 0, 120, 0.7, ANG1_C, 0.2)
-        e120 = etiq_angle("120°", o, 0, 120, 1.25, 24, ANG1_C)
+        e120 = etiq_angle("120°", o, 95, 95, 1.4, 24, ANG1_C)  # (hors des bissectrices : reste affiché)
         b1 = demi(o, 60, L, BISSEC_C, 6)
         b2 = demi(o, 30, L, BISSEC_C, 5)
 
@@ -249,7 +249,7 @@ class BissectriceDefi6e(PaysageBissectrice6e):
             sc.play(Create(fig), FadeIn(a), FadeIn(e120), run_time=0.4)
 
         def h1(sc):
-            sc.play(Create(b1), FadeOut(e120), FadeOut(a), run_time=0.4)
+            sc.play(Create(b1), FadeOut(a), run_time=0.4)
 
         def h2(sc):
             sc.play(Create(b2), run_time=0.4)
