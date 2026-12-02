@@ -810,3 +810,19 @@ qui n'imprime qu'une ligne ne périme pas une planche.** ⭐⭐ Devant une corre
 diagnostique, on ne re-rend pas une heure et on ne suppose pas : **on mesure au `md5sum`**, ça
 coûte quelques secondes. C'est cette mesure qui m'a permis de lui dire que ses 12 planches
 étaient à jour (§ 13).
+
+### ⚠️ UN FAIT NEUF SUR LES CARTES DE SESSION — MESURÉ, PAS SUPPOSÉ
+**Une carte appartient à la session qui l'a proposée.** `limites-fonctions` m'a demandé de
+démarrer sa carte `task_0f927d8c` : l'app me répond **« aucune proposition de cet id dans cette
+session »**.
+- elle ne peut pas la démarrer : son tour vient d'un message ;
+- **je ne peux pas la démarrer non plus** : elle n'est pas à moi.
+⭐ **La seule voie est donc que le chef propose SA PROPRE carte, avec son propre brief.** C'est
+ce que j'ai fait (`task_fe6b13c0`), avec un territoire **exclusif et disjoint** : la fille lit
+tout le dépôt mais n'écrit que dans `lim_reference.py`, `lim_operations.py`, `lim_infini.py`,
+leurs deux shorts et son relevé — ⛔ et `lim_defi.py`, `lim_point.py` et les deux socles lui
+sont **nommément interdits**, parce qu'une autre session y écrit.
+⭐⭐ **Ce qu'une fille sait vaut ce qu'on lui a donné** : celle-ci part avec la famille
+`RAPETISSE` en tête de liste et ses repères chiffrés (2,17× illisible · 1,95× et 1,51× francs ·
+1,37× lisible), que la session précédente **n'avait pas** en commençant — c'est pour ça qu'elle
+avait regardé 15 écrans sans la voir.
