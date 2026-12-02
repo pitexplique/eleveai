@@ -71,3 +71,48 @@ l'écran. Et 22 sur `-finale` : le message à emporter rapetisse sur presque cha
 ⛔ **Aucun HD avant que ces 35 soient regardées à l'image.** Le périmètre est de
 **8 HD** : 6 paysages et les 2 shorts sous 118 s de voix (`operations` 106,5 s et
 `reference` 105,8 s ; les quatre autres dépassent).
+
+---
+
+## ⛔⛔ Addendum 17:25 — comment relire ce relevé sans se tromper
+
+**Les 85 ci-dessus ne sont plus le compte courant.** La session a attaqué les
+causes, et au moment où j'écris le dry run **tourne encore**. Deux de mes
+commandes, à une minute d'intervalle, ont lu les mêmes chemins et rendu des
+comptes différents (`e3` de 0 à 2, `e5` de 16 à 10). ⛔ **Un chiffre pris sur un
+fichier en cours d'écriture n'est pas une mesure.**
+
+### La règle de fraîcheur, qui m'a presque fait rapporter 46 alarmes mortes
+
+J'ai d'abord comparé chaque journal à **sa seule scène** : les douze sont
+ressortis « à jour ». C'était faux pour la moitié. Le socle partagé
+`lim_ecrans.py` avait changé à 17:22:42 — six journaux lui étaient antérieurs.
+
+⭐ **Un journal n'est frais que s'il est plus récent que TOUS les fichiers que le
+rendu lit : sa scène, son socle, et le socle de son socle.** Un fichier partagé
+périme des journaux dont la scène n'a pas bougé.
+
+Le bon contrôle est **le journal le plus ancien contre l'écriture la plus
+récente**, et il se demande en même temps que le chiffre qu'il garantit :
+**trois nombres, pas deux** — le compte, le sous-seuil, et l'écart d'horodatage.
+
+### Les shorts : ce qui est jugé, ce qui ne l'est pas
+
+Les 17 alarmes des six shorts viennent **toutes** de `pose()`, et **8 sur 17
+tombent sur `00-accroche`** — le texte qui décide si le spectateur reste.
+
+Deux points qui changent le geste, vérifiés :
+- `para()` arrange les lignes **puis** pose le groupe : la largeur est celle de la
+  **plus longue ligne** et toute la pile prend une **échelle commune**. Il faut
+  donc couper la plus longue, et il n'y a pas d'emphase accidentelle à craindre
+  ici, contrairement aux finales.
+- ⛔ **`LARG = 3.90` ne se touche pas** : la valeur est **identique dans
+  `der_ecrans_short.py` et `ln_ecrans_short.py`**, les deux séries déjà en ligne.
+  C'est l'étalon de la maison sur `frame_width = 4,5`, pas une cote accidentelle.
+- Couper une ligne **affichée** ne touche pas la voix (`manim/voix/*.json` est
+  séparé) : aucun WAV à refaire, aucune marque à ré-extraire, et l'audit qui
+  compare l'écrit au dit reste voyant.
+
+⚠️ **À signaler, hors périmètre, non réparé** : les shorts de la **dérivation** et
+du **logarithme**, déjà en ligne, partagent ce `LARG = 3.90` et le même `pose()`.
+Ils portent très probablement les mêmes rapetissements d'accroche. Mesuré : non.
