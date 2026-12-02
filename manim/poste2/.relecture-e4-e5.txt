@@ -1,0 +1,326 @@
+RELECTURE DE e4 ET e5 A L'IMAGE — etat corrige du 02/12/2026
+=============================================================
+⛔ PORTEE : 30 ecrans relus sur 30 (e4 = 15, e5 = 15), les PNG pleine image de
+   ecrans-limites/. Je n'ai lance aucun Manim ; j'ai relu les journaux avec
+   RELIRE=1, qui n'en lance pas. Je n'ai touche aucune source.
+⭐ FRAICHEUR VERIFIEE AVANT DE REGARDER, et c'est ce qui autorise a conclure :
+   sources 17:36 < journaux 18:00 < PNG 18:08. Les images et les journaux
+   decrivent donc le MEME etat, et c'est l'etat corrige.
+⚠️ Je suis celle qui a ECRIT e4 et e5 hier. Quatre des six defauts francs
+   ci-dessous sont les miens, et deux sont nes d'une correction d'aujourd'hui.
+
+ETAT : 30 ecrans relus sur 30.
+  6 defauts FRANCS (dont 1 de famille, present sur 5 ecrans)
+  5 defauts MINEURS
+  4 points A LIRE (registre ou arrondi — pas des fautes)
+  2 fautes de MATHEMATIQUES, toutes les deux sur le meme objet (le couloir)
+
+================================================================================
+LES CORRECTIONS DU JOUR, VUES A L'IMAGE
+================================================================================
+  ✅ e4 04-question   « 0 / −∞ et +∞ / +∞ » : les trois cartes a la MEME taille,
+                      sur une ligne chacune. (voir « A LIRE n° 2 » pour le texte)
+  ✅ e4 07-question   « +∞ / −∞ / 3 » : meme taille, une ligne chacune.
+  ✅ e5 04 et 07      « y = 2 / y = 3 / x = 0 » et « x = 5 / x = 3 / y = 3 » :
+                      meme taille. La fuite qui donnait la reponse a disparu.
+  ✅ e4 04b-reponse   les deux lignes rouges sur deux lignes et LISIBLES.
+                      ⚠️ Mesure : le bloc A fait 18 px d'encre, le bloc B 20-21.
+                      Ils ne sont pas EGAUX, ils sont a 88 % l'un de l'autre.
+                      C'est a la limite du visible, je ne le compte pas en defaut.
+  ✅ e4 05-appliquer  le « 1,8 » retire. ⛔ Mais voir FRANC n° 2 : le retrait a
+                      emporte les trois valeurs de GAUCHE avec lui.
+  ✅ e4 et e5 10-finale  les 5 points a la meme echelle, et les lignes longues se
+                      REPLIENT au lieu de retrecir. C'est la bonne forme, et elle
+                      existe deja dans la maison : voir FRANC n° 1.
+  ✅ LE GARDE TI-MARGO A FONCTIONNE, et c'est l'instrument qui le dit :
+                      « RAPETISSE 04-question col() garde Ti-Margo facteur 0.70 ».
+                      J'avais predit une collision entre « et choisis ! » et la
+                      mascotte sur e5 04 et 07 : au zoom, 60 px les separent.
+                      Prediction FAUSSE, et c'est le garde qui l'a rendue fausse.
+
+================================================================================
+LES SIX DEFAUTS FRANCS
+================================================================================
+
+⛔ FRANC 1 — LA FAMILLE DES TAILLES INEGALES, sur 5 ecrans.
+   CE QU'ON VOIT : dans UN SEUL bloc, des lignes qui ont demande la MEME police
+   sortent a des tailles differentes. Mesure (hauteur d'encre, en pixels sur 480) :
+     · e4 03-theoreme : ligne 1 = 19 px, ligne 4 = 31 px — fs 34 demandee pour les
+       DEUX. L'instrument donne le facteur : 0.78 sur la ligne 1.
+     · e4 08-rediger  : ligne 2 = 20 px, ligne 4 = 29 px (fs 32 partout). 0.85.
+     · e4 06-piege    : « numérateur et dénominateur → 0 » = 14 px, contre 26 px
+       pour la premiere ligne du meme bloc. 0.73. ⛔ Les DEUX lignes ROUGES — le
+       piege lui-meme — sont les deux plus petites de l'ecran.
+     · e5 05-appliquer: « lim en 1 = ±∞ ⟹ x = 1 » = 17 px contre « → 3/1 = 3 ⟹
+       y = 3 » = 25 px. Meme role, meme fs demandee, 0.81. Les deux CONCLUSIONS de
+       l'ecran n'ont pas la meme taille.
+     · e5 08-rediger  : ligne 4 = 22 px contre 26 px. 0.83.
+   CLASSEMENT : FRANC. Dans chaque cas la ligne rapetissee est celle qui PORTE la
+   regle, et la hierarchie visuelle dit le contraire de la hierarchie du propos.
+
+   ⭐⭐ ET VOICI CE QUE L'INSTRUMENT NE DIT PAS, ALORS QU'IL COMPTE DEJA TOUT CA.
+   La famille RAPETISSE existe : 10 lignes sur e4, 13 sur e5, avec leur facteur.
+   Mais elle est INFORMATIVE, donc les deux episodes restent « OK ». Et surtout,
+   le facteur seul ne dit pas si c'est visible. La regle qui le dit, elle, se lit
+   dans les 23 lignes :
+     · un rapetissement applique a TOUT un bloc est INVISIBLE — `page_finale`
+       ecrit « 5 points a la MEME echelle » avec un facteur de 0.70, et les deux
+       ecrans 10-finale sont impeccables ;
+     · un rapetissement applique a UNE ligne d'un bloc est LE defaut — c'est
+       `t(larg=)`, `sous()`, `col()` et `gauche()`, qui retrecissent ligne par
+       ligne ;
+     · un rapetissement UNIFORME sur tous les ecrans d'un meme type est invisible
+       aussi : « Mets pause, et choisis ! » sort a 0.84 sur les QUATRE ecrans de
+       question, donc rien ne depasse.
+   ⭐ LE REMEDE EXISTE DEJA DANS LA MAISON : `page_finale` REPLIE les lignes
+   longues au lieu de les retrecir (visible sur e4 10-finale point 1 et e5
+   10-finale point 3, tous deux sur deux lignes, a la taille des autres).
+   ⛔ C'est une decision de SOCLE, pas un geste a chaud.
+   LE VOISIN A RETROUVER : tout ecran a cinq lignes de redaction — e1/e2/e3/e6
+   `03-theoreme`, `08-rediger` et `09b-correction`, et les colonnes de droite des
+   ecrans `06-piege`. Le journal de chaque episode donne la liste exacte :
+   `grep RAPETISSE manim/poste2/dry-limites/<tag>-<script>.txt`.
+
+⛔ FRANC 2 — e4 02-idee : LE MUR N'EST PAS VISIBLE.
+   CE QU'ON VOIT : l'ecran s'appelle « Le mur du zéro », la colonne dit « d = 0
+   est un MUR : interdit, et jamais franchi », la voix dit « La droite ambre, en d
+   egale zero, est un mur » — et il n'y a pas d'ambre a l'ecran. Au zoom x3 on
+   finit par voir un lisere orange d'UN pixel le long de l'axe des ordonnees.
+   LA CAUSE, lue dans la source : `g_mur(G, 0.0)` sur une fenetre `xr = (−0,8 ;
+   6,6)`. Le mur x = 0 tombe donc EXACTEMENT sur l'axe des ordonnees, et `g_mur`
+   pose `z_index(-1)` : l'axe (blanc, stroke 2) est dessine PAR-DESSUS le mur
+   (ambre, stroke 3). Il ne depasse que d'un demi-pixel de chaque cote.
+   ⚠️ Et la fleche `g_fleche_infini(G, "y", 1)` est sur CE MEME axe : trois objets
+   sur une seule ligne.
+   CLASSEMENT : FRANC. C'est l'ecran central de l'episode, et l'objet qu'il nomme
+   est absent de l'image.
+   LE VOISIN A RETROUVER : tout `g_mur(G, a)` dont le `a` vaut une borne ou le
+   zero d'une fenetre qui contient zero. Chez moi il n'y en a qu'un ; a verifier
+   chez e1 (`1/x` en 0) et e3.
+
+⛔ FRANC 3 — e4 05-appliquer : LES TROIS VALEURS DE GAUCHE NE SONT NULLE PART.
+   CE QU'ON VOIT : deux points violets, un de chaque cote du mur. A DROITE, la
+   colonne ecrit « 1 → 2 → 5 → … ». A GAUCHE, rien. Or la voix dit « en 1, la
+   fonction vaut moins 1. En 1 et demi, elle vaut moins 2. En 1,8, elle vaut
+   moins 5. » Trois valeurs dites, zero ecrite.
+   LA CAUSE : le marcheur de gauche etait `lire=True` et portait ses valeurs SUR
+   la figure ; la correction l'a passe a `lire=False` comme celui de droite — mais
+   celui de droite avait, lui, sa ligne de valeurs dans la colonne depuis le debut.
+   La correction a donc retire une lecture sans la remplacer.
+   CLASSEMENT : FRANC. L'asymetrie se voit en une seconde : un cote annote, un
+   cote muet, sur un ecran dont tout le propos est « les deux cotes different ».
+   LE VOISIN A RETROUVER : partout ou un `lire=True` a ete passe a `lire=False`
+   aujourd'hui sans qu'une ligne de colonne soit ajoutee en echange.
+
+⛔ FRANC 4 — e5 02-idee : LE COULOIR EST DESSINE DEUX MINUTES TROP TOT.
+   ⭐⭐ C'EST UNE FAUTE DE MATHEMATIQUES, ET AUCUN INSTRUMENT NE PEUT LA VOIR.
+   CE QUI EST AFFIRME : la colonne ecrit « dès 6 min : elle n'en sort plus », et
+   la voix dit « a partir de 6 minutes, la courbe entre dans la bande, et elle
+   n'en ressort plus ». La bande est `g_couloir(G, 100, 3, depuis=6)`, soit
+   [97 ; 103].
+   LE RECALCUL : C(6) = 100 − 80e^(−2,4) = 92,743. La courbe est DEHORS en 6.
+   Elle n'entre dans la bande qu'a t = 8,21 (resolu : 80e^(−0,4t) ≤ 3).
+   ⛔ L'ECART EST VISIBLE A L'IMAGE : au zoom x4 sur la zone de l'entree, la bande
+   commence et la courbe est encore franchement DESSOUS ; il y a environ deux
+   minutes de bande vide avant que la courbe n'y rentre.
+   CLASSEMENT : FRANC, et c'est le defaut le plus grave des 30 : c'est le seul qui
+   enseigne quelque chose de faux.
+   LE VOISIN A RETROUVER : tous les `g_couloir(..., depuis=X)` de la serie. Le
+   controle tient en une ligne — `|f(X) − L| ≤ demi` — et il en a trouve un
+   second, ci-dessous. ⭐ e5 04b (`depuis=4`, entree reelle 3,33) et e5 06-piege
+   (`depuis=5`, entree reelle 2,36) sont JUSTES : les deux dessinent la bande
+   APRES l'entree, ce qui est le bon sens de l'inegalite.
+
+⛔ FRANC 5 — e5 05-appliquer : UNE BANDE OU LA COURBE N'ENTRE JAMAIS.
+   CE QU'ON VOIT : `g_couloir(G, 3, 0,6, depuis=4)`, soit [2,4 ; 3,6], dessinee a
+   partir de x = 4. Au zoom x5, la courbe passe AU-DESSUS de la bande sur toute la
+   largeur, sans jamais y entrer : la bande est une boite vide sous la courbe.
+   LE RECALCUL : f(x) = (3x+1)/(x−1) = 3 + 4/(x−1). |4/(x−1)| ≤ 0,6 demande
+   x ≥ 7,67. Or la fenetre s'arrete a x = 7, ou f vaut encore 3,667 > 3,6.
+   ⚠️ Aucun texte ne l'affirme ici (la colonne ne parle que de « → 3/1 = 3 »),
+   donc ce n'est pas un mensonge ecrit ; c'est une figure qui montre le contraire
+   de ce qu'elle illustre, sur l'episode dont le couloir EST le geste.
+   CLASSEMENT : FRANC.
+   LE VOISIN A RETROUVER : le meme controle en une ligne que le n° 4.
+
+⛔ FRANC 6 — e5 02-idee : LE COULOIR FAIT 11 PIXELS DE HAUT.
+   CE QU'ON VOIT : sur l'ecran qui s'appelle « Le couloir se referme », la bande
+   ambre est si mince qu'on la cherche. Mesure : 6 unites de couloir sur une
+   fenetre de 130 unites, pour 4,0 de hauteur de repere — soit 4,6 % du repere,
+   environ 11 px sur 480. Comparaison dans le meme episode : sur e5 04b le meme
+   objet fait 24 px (11,5 % du repere), et il saute aux yeux.
+   CLASSEMENT : FRANC — par cumul avec le n° 4. Un couloir faux ET invisible sur
+   l'ecran qui porte son nom, c'est le meme ecran deux fois.
+   ⭐ Et les deux se corrigent du meme geste : une fenetre d'ordonnees plus serree
+   (par exemple 40 a 115 au lieu de −12 a 118) rend la bande epaisse ET rapproche
+   l'entree du bord gauche. ⛔ Decision, pas geste a chaud.
+   LE VOISIN A RETROUVER : tout `g_couloir` dont `2 × demi / (yr[1] − yr[0])`
+   tombe sous 5 %.
+
+================================================================================
+LES CINQ DEFAUTS MINEURS
+================================================================================
+
+  ⚠️ MINEUR  e4 01-situation — « temps (min) » est TRAVERSE par sa courbe, et les
+     deux sont du MEME BLEU. Au zoom x4, la courbe passe entre la parenthese et le
+     « m », et elle se lit comme un jambage du texte.
+     ⭐ CE QUI LE DISTINGUE DE LA FAMILLE CONNUE (les 3 de la derivation, et le
+     « ln x » de e1 06-piege) : cette etiquette-la n'est PAS posee par
+     `g_etiq_courbe`. Je l'ai posee a la main, `mnt.next_to(G.ax.c2p(0, 66),
+     RIGHT)`. Elle ne passe donc meme pas par `_g_etiq`, qui aurait au moins
+     ESSAYE une autre place. Connu et mineur comme famille ; mais la cause ici
+     est un `next_to` nu, pas la limite de `_g_etiq`.
+     LE VOISIN A RETROUVER : les noms d'axes poses a la main. Chez moi :
+     e4 01 (« temps (min) », touche), e5 01 (« charge (%) », NON touchee, verifiee
+     au pixel), e6 01. `grep -n "next_to(G.ax.c2p" manim/scripts/terminale/lim_*.py`
+
+  ⚠️ MINEUR  e4 05-appliquer — le « 2 » ambre est traverse par le mur ambre.
+     Au zoom x6 : le lisere noir de `_lisible` coupe bien les tirets, donc le
+     chiffre reste lisible — mais il est de la MEME COULEUR que la droite qui le
+     traverse, et il se lit comme un epaississement du pointille.
+     ⭐ Tu l'avais deja vu et accepte (« la graduation 2 seule sous le mur ») ; je
+     n'ajoute que la couleur, que le zoom montre et que la vignette ne montre pas.
+
+  ⚠️ MINEUR  e5 06-piege — la graduation « 2 » de l'axe des ordonnees est
+     traversee par la droite du couloir : au zoom x6, un tiret orange est DANS le
+     glyphe. Elle se lit comme un 2 barre, sur l'ecran qui parle de signes.
+     ⭐ LA CAUSE EST LA FENETRE, ET ELLE EST REPRODUCTIBLE : `yr = (1,6 ; 3,2)` ne
+     contient pas zero, donc `plan_axes` ancre l'axe des ordonnees sur `xr[0]`,
+     c'est-a-dire au bord GAUCHE du repere — et la droite du couloir part du meme
+     bord. Les deux se superposent, et la graduation, posee a gauche de l'axe,
+     prend les tirets.
+     ⛔ C'est exactement pourquoi e5 02-idee, lui, est NET : sa fenetre contient
+     zero, l'axe est a l'interieur, et la droite ne sort pas a gauche de lui.
+     ⚠️ J'avais predit le contraire pour e5 02-idee. Prediction FAUSSE, et c'est
+     cette difference de fenetre qui l'explique.
+     LE VOISIN A RETROUVER : tout repere dont `yr` ne contient pas zero et qui
+     porte une frontiere horizontale.
+
+  ⚠️ MINEUR  e4 07b-reponse ET e5 07b-reponse — l'axe des abscisses de la figure
+     et la premiere ligne de la bande du milieu sont A LA MEME HAUTEUR, separes de
+     15 px. Au zoom x5 sur e5, l'axe se lit comme un tiret qui introduit « A : le
+     numérateur ».
+     ⭐ C'EST SYSTEMATIQUE, PAS ACCIDENTEL, et le chiffre le montre : mes figures
+     de reponse sont a `centre=(−4,6)` pour `w=4,0`, donc elles s'arretent a
+     x = −2,6 ; et ma bande de texte part de `x0 = −2,35`. 0,25 unite Manim = 15 px.
+     C'est la meme famille que ton e1 04b (« une ligne se lit avec le bloc
+     suivant »), entre une FIGURE et un TEXTE cette fois.
+     LE VOISIN A RETROUVER : les six `04b` et `07b` de la serie qui gardent une
+     figure a gauche. Un seul nombre a changer, dans `sous_milieu`/`bande_milieu`.
+
+  ⚠️ MINEUR  e5 09b-correction — un trou vertical d'environ 80 px entre la
+     premiere paire de lignes et la seconde, dans les deux colonnes. Les deux
+     moities de chaque colonne se lisent comme deux blocs sans rapport.
+     LA CAUSE : j'ai pose les quatre groupes a des ordonnees absolues (1,95 et
+     −0,35) au lieu de les enchainer. Les groupes font deux lignes, pas trois.
+
+================================================================================
+LES QUATRE POINTS A LIRE — ce sont des choix, pas des fautes
+================================================================================
+
+  ⚠️ A LIRE 1 — e5 01 et 02 : « C(t) = 100 − 80e^(−0,4t) » ecrit l'exposant avec
+     un accent circonflexe ASCII, alors que la serie ecrit « x² », « a⁻ », « 1⁻ »
+     et « −1⁺ » en vrais exposants partout ailleurs, y compris sur le meme ecran.
+     Deux notations de puissance sur une video de maths. Le choix t'appartient.
+     LE VOISIN : `grep -n "e^(" manim/scripts/terminale/lim_*.py manim/voix/terminale-lim-*.json`
+
+  ⚠️ A LIRE 2 — e4 04-question, carte B : « −∞ et +∞ ».
+     ⭐ Ce n'est pas une faute (un leurre est faux par construction), c'est un
+     leurre qui a perdu sa PLAUSIBILITE. Raccourcie, la carte n'est plus une
+     phrase qu'un eleve ecrit : « la limite vaut moins l'infini et plus l'infini »
+     ne veut rien dire, alors que « −∞ d'un cote, +∞ de l'autre » est l'erreur
+     exacte qu'un eleve commet en confondant 1/(x−2)² et 1/(x−2).
+     ⛔ ET SA REFUTATION NE LUI REPOND PLUS : `04b` dit « B : c'est 1/(x − 2) qui
+     change de signe », ce qui refute l'ANCIENNE formulation. Meme famille pour
+     e4 07 carte A (« +∞ » seul, refute par « le signe du numérateur ne suffit
+     pas » — un signe que la carte ne mentionne plus).
+     ⭐ VERIFIE, ET C'EST LA BONNE NOUVELLE : les 12 cartes de mes quatre
+     questions disent MOT POUR MOT ce que leur voix dit. Tu as corrige les deux
+     cotes. Ma prediction « 1 a 3 cartes divergent de leur voix » est FAUSSE.
+     ⭐ Et la devinabilite par la longueur ne bascule pas : les trois choix font
+     la meme longueur dans les quatre questions. Prediction FAUSSE aussi.
+
+  ⚠️ A LIRE 3 — e5 03-theoreme : le titre « Deux familles, deux écritures » et la
+     ligne juste dessous « deux familles : horizontale, et verticale » disent la
+     meme chose, dans la meme couleur, l'une sur l'autre. Et la ligne est PLUS
+     GRANDE que le titre (22 px contre 20) : la hierarchie est inversee.
+
+  ⚠️ A LIRE 4 — les arrondis, ecrits sans « ≈ » :
+     « 5 min → 89 % » pour 89,17 · « 2 min → 64 % » pour 64,05 ·
+     « 10 min → 98,5 % » pour 98,53 · « en 0,66 : −8,8 » pour −8,824.
+     Tous sous 0,2 point d'ecart, et la voix dit « a peu pres » pour le dernier
+     mais pas pour les autres. Sur un pourcentage de batterie c'est le registre
+     normal ; c'est ta decision, comme le « 100 fois plus petit » de e1.
+
+  ⚠️ ET UN RETARD, qui n'est plus muet depuis que les marques existent :
+     « RETARD 02-idee « Alors regardons de pres, et marchons » : 0,83 s » sur e5.
+     Moins d'une seconde, et c'est le seul des 30 ecrans. Les 9 AUDIT-AVANCE sont
+     tous sur des enonces d'ecran de QUESTION, sous 1,8 s : voulu, selon la table
+     du dry run elle-meme.
+
+================================================================================
+COMBIEN SONT INVISIBLES AUX MARQUEURS
+================================================================================
+Les deux episodes rendent « OK » et 0 defaut franc sur les 17 familles (relu avec
+RELIRE=1, sans relancer Manim).
+  · 10 des 15 defauts (les 6 francs moins la famille des tailles, les 5 mineurs,
+    les 4 a lire) ne sont dans AUCUNE famille de marqueur : un trait qui passe
+    dans un texte, un objet cache derriere un axe, une valeur dite et non ecrite,
+    un trou de 80 px, une bande de 11 px, un leurre qui a perdu son sens.
+  · 1 l'est a moitie : la famille des TAILLES est comptee par RAPETISSE (10 sur
+    e4, 13 sur e5, avec le facteur) — mais RAPETISSE est INFORMATIVE, donc la
+    ligne reste « OK », et surtout le facteur ne dit pas si c'est VISIBLE. La
+    regle qui le dit est au FRANC n° 1, et elle se lit dans les 23 lignes.
+  · 2 fautes de MATHEMATIQUES (FRANC 4 et 5) : aucun instrument ne peut les voir,
+    par construction. ⭐ Mais elles se controlent en une ligne, et je donne le
+    controle : pour chaque `g_couloir(G, L, demi, depuis=X)`, verifier
+    `|f(X) − L| ≤ demi`. Deux faux sur quatre dans e5.
+
+================================================================================
+FAUTES DE MATHEMATIQUES RECALCULEES : 2 sur 56 valeurs, sur les 30 ecrans
+================================================================================
+56 valeurs recalculees une a une (pas relues). 54 justes, 2 fausses — les deux
+sont les couloirs des FRANCS 4 et 5, et les deux sont de moi.
+  JUSTES, verifiees :
+  120/6 = 20 · 120/4 = 30 · 120/2 = 60 · 120/3 = 40 · 120/1,5 = 80 · 120/1 = 120
+  · 1/(x−2)² en 3 ; 2,5 ; 2,4 = 1 ; 4 ; 6,25 · 1/(x−2) en 1 ; 1,5 ; 1,8 =
+  −1 ; −2 ; −5 et en 3 ; 2,5 ; 2,2 = 1 ; 2 ; 5 · (x²−4)/(x−2) → 4 en 2 ·
+  3/(x−1) en 0 ; 0,5 ; 0,66 = −3 ; −6 ; −8,82 · (x²−9)/(x−3) → 6 ·
+  1/(x+1) → +∞ en −1⁺ et −∞ en −1⁻ · C(0) = 20 ; C(5) = 89,2 ; C(10) = 98,5 ;
+  C(2) = 64,1 ; C(8) = 96,7 ; C(11) = 99,0 ; C → 100 · 2 + 1/x → 2 ·
+  (3x+1)/(x−1) → 3 et numerateur 4 ≠ 0 en 1 · 2 + (sin x)/x → 2 et COUPE y = 2 en
+  π, 2π, 3π (verifie a 1e−12) · 5/(x−3) : −∞ a gauche, +∞ a droite, 5 ≠ 0 ·
+  (2x−1)/(x+2) → 2, numerateur −5 ≠ 0 en −2, rapport des coefficients 2/1 = 2.
+  ⭐ Les 18 enonces de cartes et leurs trois choix ont ete relus contre leur voix :
+  12 cartes sur 12 concordent mot pour mot.
+
+================================================================================
+CE QUE MA PREDICTION A RATE — ecrite dans .prediction-e4-e5.txt AVANT la 1re image
+================================================================================
+  ✅ JUSTE  F1 (tailles inegales, et j'avais nomme e4 08-rediger, e5 08-rediger et
+           03-theoreme) · F2 (le mur confondu avec l'axe) · le « 2 » sous le mur ·
+           la graduation « 2 » de e5 06-piege.
+  ⛔ FAUX   la graduation « 100 » de e5 02-idee : elle est NETTE. Je n'avais pas vu
+           que la fenetre contenant zero met l'axe a l'interieur du repere.
+  ⛔ FAUX   la collision « et choisis ! » / Ti-Margo sur e5 04 et 07 : le garde du
+           socle a rapetisse a 0,70 et il y a 60 px de marge.
+  ⛔ FAUX   « 1 a 3 cartes divergent de leur voix » : 0 sur 12.
+  ⛔ FAUX   « la devinabilite par la longueur a bascule » : elle n'a pas bascule.
+  ⛔ FAUX   « 0 etiquette traversee, puisque e4 et e5 n'appellent jamais
+           g_etiq_courbe » : il y en a une, et c'est PIRE que la famille connue,
+           parce qu'elle est posee par un `next_to` nu qui ne passe meme pas par
+           `_g_etiq`.
+  ⛔⛔ RATE  LES DEUX FAUTES DE MATHEMATIQUES. Je n'avais pas predit de faute de
+           calcul — j'avais ecrit « 0 faute, j'ai recalcule 73 valeurs hier ». Or
+           mes 73 valeurs d'hier portaient sur les FONCTIONS et jamais sur le
+           `depuis=` des couloirs : j'avais recalcule ce que la voix ANNONCE, pas
+           ce que la figure MONTRE. ⭐ C'est la lecon du jour, et elle est pour
+           moi : un couloir, un mur, une bande ont eux aussi des nombres, et
+           personne ne les avait recalcules — ni hier, ni les instruments.
+  ⭐ Et ma borne « plus de 4 francs voudrait dire que j'ai sous-estime les
+    corrections a chaud » : il y en a 6, mais seuls DEUX viennent d'une correction
+    (le FRANC 3, et la carte B du A LIRE 2). Les quatre autres etaient dans mon
+    ecriture d'hier, et le dry run les rendait deja a zero.
+
+⛔ RIEN N'EST CORRIGE. Je n'ai touche aucune source, aucun socle, aucun journal.
+   Les deux seuls fichiers que j'ai ecrits sont .prediction-e4-e5.txt et celui-ci.
