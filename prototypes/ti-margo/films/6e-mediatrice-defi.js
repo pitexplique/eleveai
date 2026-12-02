@@ -52,10 +52,10 @@ FILMS['defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : le goûter au croisement, 7 m du premier, ? pour les autres */
       copains(c,99); dfPanier(c,DF_O[0],DF_O[1]);
-      if(T>=c7){ dfTiret(c,DF_O,DF_C[0],DF_COUL[0]); etiqCraie(c,'7 m',(DF_O[0]+DF_C[0][0])/2-20,(DF_O[1]+DF_C[0][1])/2,50,DF_COUL[0]);
+      if(T>=c7){ dfTiret(c,DF_O,DF_C[0],DF_COUL[0]); etiqCraie(c,'7 m',(DF_O[0]+DF_C[0][0])/2-42,(DF_O[1]+DF_C[0][1])/2-50,50,DF_COUL[0]); /* 02/12 : étiquettes à côté des tirets */
         ecrire(c,'1er : 7 m',DF_XR,150,70*zoom(T,c7,.4),DF_COUL[0]); }
       if(T>=cCombien){ dfTiret(c,DF_O,DF_C[1],DF_COUL[1]); dfTiret(c,DF_O,DF_C[2],DF_COUL[2]); const z=zoom(T,cCombien,.4);
-        etiqCraie(c,'?',(DF_O[0]+DF_C[1][0])/2+20,(DF_O[1]+DF_C[1][1])/2,60,CRAIE.jaune); etiqCraie(c,'?',(DF_O[0]+DF_C[2][0])/2+30,(DF_O[1]+DF_C[2][1])/2,60,CRAIE.jaune);
+        etiqCraie(c,'?',(DF_O[0]+DF_C[1][0])/2+34,(DF_O[1]+DF_C[1][1])/2-42,60,CRAIE.jaune); etiqCraie(c,'?',(DF_O[0]+DF_C[2][0])/2+55,(DF_O[1]+DF_C[2][1])/2,60,CRAIE.jaune);
         ecrire(c,'Les autres :',DF_XR,320,56,CRAIE.jaune); ecrire(c,'?',DF_XR,430,140*z,CRAIE.jaune); }
       tab.maj(); return; }
     if(T<q){ /* le goûter au milieu de deux copains : 4 m, 4 m… et 10 m */
@@ -63,7 +63,7 @@ FILMS['defi']=function(outils){
       if(T>=tMets){ dfPanier(c,DF_M[0],DF_M[1]); }
       if(T>=t4a){ dfTiret(c,DF_M,DF_C[0],DF_COUL[0]); etiqCraie(c,'4 m',(DF_M[0]+DF_C[0][0])/2,DF_M[1]+60,48,DF_COUL[0]); ecrire(c,'1er : 4 m',DF_XR,130,62,DF_COUL[0]); }
       if(T>=t4b){ dfTiret(c,DF_M,DF_C[1],DF_COUL[1]); etiqCraie(c,'4 m',(DF_M[0]+DF_C[1][0])/2,DF_M[1]+60,48,DF_COUL[1]); ecrire(c,'2e : 4 m',DF_XR,230,62,DF_COUL[1]); }
-      if(T>=t10){ dfTiret(c,DF_M,DF_C[2],DF_COUL[2]); etiqCraie(c,'10 m',(DF_M[0]+DF_C[2][0])/2+50,(DF_M[1]+DF_C[2][1])/2,50,DF_COUL[2]); ecrire(c,'3e : 10 m',DF_XR,330,62*zoom(T,t10,.4),CRAIE.faux); }
+      if(T>=t10){ dfTiret(c,DF_M,DF_C[2],DF_COUL[2]); etiqCraie(c,'10 m',(DF_M[0]+DF_C[2][0])/2+100,(DF_M[1]+DF_C[2][1])/2,50,DF_COUL[2]); ecrire(c,'3e : 10 m',DF_XR,330,62*zoom(T,t10,.4),CRAIE.faux); }
       if(T>=tRale) ecrire(c,'Il râle !',DF_XR,490,72*zoom(T,tRale,.4),CRAIE.faux);
       tab.maj(); return; }
     if(T<ouf){ /* la réponse : deux médiatrices, leur croisement */
