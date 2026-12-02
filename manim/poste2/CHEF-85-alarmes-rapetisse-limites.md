@@ -648,3 +648,55 @@ L'après-midi a produit **4 défauts francs et un mineur** par des correctifs no
 remesurés. L7 à L10 touchent dix épisodes. Donc : **un geste, un rendu, une
 relecture, puis le suivant.** Pas de lot de cinq corrections avant de regarder. On
 ira moins vite et on arrivera plus tôt.
+
+---
+
+## ⛔⛔ Addendum 19:50 — L7 ANNULÉE : le défaut n'existait pas
+
+La session est allée lire le socle avant de faire re-rendre quoi que ce soit, et
+elle a retiré son propre relevé. **J'ai tout revérifié, image comprise : elle a
+raison sur les trois points.**
+
+### 1. Le z-index y était déjà
+
+    lim_ecrans.py, dans g_couloir :
+      bande = Polygon(*p, stroke_width=0, fill_color=color, fill_opacity=0.16)
+      g.set_z_index(-1)
+
+### 2. Et l'image le confirme
+
+J'ai ouvert `ecrans-limites/e1-03-02-idee.png` **moi-même**. La bande ambre est bien
+derrière : l'axe la traverse, et les graduations **10** et **20** sont écrites en
+blanc **par-dessus**, parfaitement lisibles. **Aucune occlusion.**
+
+Ce qui est vrai et c'est tout : les graduations sont sur fond brun plutôt que noir,
+**un peu moins contrastées, lisibles**.
+
+### 3. ⛔ Et mon « 10 épisodes » était faux
+
+J'avais compté les **fichiers qui mentionnent** `g_couloir`, **socles compris**. Un
+socle le **définit**, il ne l'appelle pas. Recompté :
+
+    8 episodes, 12 appels — socles exclus
+    dans le perimetre livrable : lim_asymptote, lim_defi, lim_infini,
+                                 lim_reference, lim_reference_short  ->  5
+
+⭐ **`grep -l` répond « qui en parle », pas « qui l'appelle ».** Et c'est sur ce coût
+qu'on tranche : un coût annoncé faux fausse l'arbitrage.
+
+### La chaîne qui a failli coûter cinq rendus
+
+Son observation → **ma classification sans regarder** → l'ordre de tout corriger →
+cinq rendus pour ne rien changer, et un « correctif réussi » rapporté ensuite.
+
+**Ma faute est au deuxième maillon.** Le PNG était dans `ecrans-limites/`, à une
+lecture de distance, et j'ai arbitré sur une phrase. ⭐⭐ **Une décision qui porte sur
+une image se prend devant l'image**, et un relevé qui sert à décider doit porter sa
+**vérification**, pas son impression.
+
+### Ce que je n'ordonne pas, et ce qui remonte à Frédéric
+
+⛔ **Pas de changement d'opacité de ma propre initiative** : ce n'est pas un défaut,
+et c'est le seul motif de refus qui tienne contre « la qualité d'abord ». Le levier
+est l'**opacité du remplissage (0,16)**, pas le z-index, et il coûterait **5 rendus**.
+**Le prix est donné, la décision est à lui.**
