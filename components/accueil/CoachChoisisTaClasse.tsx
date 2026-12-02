@@ -6,6 +6,10 @@
 // « Toutes les notions › » mène au coach, « Tout ce qu'il y a dans ma classe ↓ » à #classes.
 // 29/11 soir, Frédéric : « le coach n'affiche pas toutes les classes » → les 15 classes
 // du coach (1re tronc commun, STMG et Adultes en plus), sur deux lignes sur PC.
+// 02/12, Frédéric : « mettre toutes les classes sur une seule ligne, comme ça fera
+// apparaître les chips en dessous » → UNE ligne dès 1024 px (largeur au texte, flex-auto),
+// le bandeau perd une rangée et les tuiles remontent. Téléphone : rangées inchangées.
+// (« enlève STMG et adulte », puis aussitôt « garde STMG et adulte » : les 15 restent.)
 // ⛔ 25/11 : envoyer au coach maths avec la classe choisie, jamais au tuteur directement.
 
 import Link from "next/link";
@@ -37,12 +41,12 @@ export default function CoachChoisisTaClasse({ className = "" }: { className?: s
       <p className="text-center text-2xl font-black leading-tight sm:text-3xl">
         <span aria-hidden>🎯 </span>Le coach : choisis ta classe
       </p>
-      <ul className="mt-3 flex flex-wrap justify-center gap-2">
+      <ul className="mt-3 flex flex-wrap justify-center gap-2 lg:flex-nowrap lg:gap-1.5">
         {CLASSES_COACH.map((c) => (
-          <li key={c.slug} className="w-[4.4rem] sm:w-24">
+          <li key={c.slug} className="w-[4.4rem] sm:w-24 lg:w-auto lg:flex-auto">
             <Link
               href={lienCoachClasse(c.slug)}
-              className="block whitespace-nowrap rounded-2xl bg-white py-2.5 text-center text-base font-black sm:text-lg text-emerald-800 shadow transition hover:scale-105 hover:bg-emerald-50"
+              className="block whitespace-nowrap rounded-2xl bg-white py-2.5 text-center text-base font-black sm:text-lg lg:px-2 lg:text-base text-emerald-800 shadow transition hover:scale-105 hover:bg-emerald-50"
             >
               {c.label}
             </Link>
