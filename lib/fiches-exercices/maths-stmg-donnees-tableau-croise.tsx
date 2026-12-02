@@ -367,7 +367,7 @@ export const exercicesDonneesTableauCroiseStmg: FicheExercicesData = {
             { question: "c)", attendu: "35" },
           ],
           correction:
-            "1. Le total des JO : $139 - 75 = 64$ médailles.\n2. L'argent aux JO : $54 - 28 = 26$.\n3. Le bronze paralympique est égal à l'argent : 28. Donc l'or paralympique : $75 - 28 - 28 = 19$.\n4. Les marges des lignes : or $16 + 19 = 35$ ; bronze $22 + 28 = 50$.\nContrôle : JO $16 + 26 + 22 = 64$, et $35 + 54 + 50 = 139$.\nb) 19 médailles d'or paralympiques.\nc) La marge de la ligne « Or » : 35.\n⛔ Le piège : chercher l'or paralympique en premier. Il manque deux nombres dans sa colonne tant qu'on n'a pas utilisé la phrase sur le bronze.\nRéponse : a) 19, 35, 26, 28, 50, 64 ; b) 19 ; c) 35.",
+            "a) Je complète le tableau, case par case.\n1. Le total des JO : $139 - 75 = 64$ médailles.\n2. L'argent aux JO : $54 - 28 = 26$.\n3. Le bronze paralympique est égal à l'argent : 28. Donc l'or paralympique : $75 - 28 - 28 = 19$.\n4. Les marges des lignes : or $16 + 19 = 35$ ; bronze $22 + 28 = 50$.\nContrôle : JO $16 + 26 + 22 = 64$, et $35 + 54 + 50 = 139$.\nb) 19 médailles d'or paralympiques.\nc) La marge de la ligne « Or » : 35.\n⛔ Le piège : chercher l'or paralympique en premier. Il manque deux nombres dans sa colonne tant qu'on n'a pas utilisé la phrase sur le bronze.\nRéponse : a) 19, 35, 26, 28, 50, 64 ; b) 19 ; c) 35.",
           schema: ecranSeulement(
             croise(["", "JO", "Paralympiques", "Total"], [
               ["Or", 16, 19, 35],
@@ -393,7 +393,7 @@ export const exercicesDonneesTableauCroiseStmg: FicheExercicesData = {
             { question: "d)", attendu: "2150" },
           ],
           correction:
-            "1. Ligne « Commerce » : sociétés $600 - 420 = 180$.\n2. Ligne « Industrie » : total $60 + 90 = 150$.\n3. Colonne « Micro-entreprise » : services $1530 - 420 - 60 = 1050$.\n4. Ligne « Services » : total $1050 + 350 = 1400$.\n5. Colonne « Société » : $180 + 350 + 90 = 620$.\n6. Total général : $600 + 1400 + 150 = 2150$ par les lignes, $1530 + 620 = 2150$ par les colonnes.\nb) La marge de la colonne « Société » : 620.\nc) 1050 micro-entreprises.\nd) 2150 entreprises.\n⛔ Le piège au 3. : oublier une ligne dans la soustraction. Je retire TOUTES les cases connues de la colonne.\nRéponse : a) 180, 150, 1050, 1400, 620, 2150 ; b) 620 ; c) 1050 ; d) 2150.",
+            "a) Je complète le tableau, case par case.\n1. Ligne « Commerce » : sociétés $600 - 420 = 180$.\n2. Ligne « Industrie » : total $60 + 90 = 150$.\n3. Colonne « Micro-entreprise » : services $1530 - 420 - 60 = 1050$.\n4. Ligne « Services » : total $1050 + 350 = 1400$.\n5. Colonne « Société » : $180 + 350 + 90 = 620$.\n6. Total général : $600 + 1400 + 150 = 2150$ par les lignes, $1530 + 620 = 2150$ par les colonnes.\nb) La marge de la colonne « Société » : 620.\nc) 1050 micro-entreprises.\nd) 2150 entreprises.\n⛔ Le piège au 3. : oublier une ligne dans la soustraction. Je retire TOUTES les cases connues de la colonne.\nRéponse : a) 180, 150, 1050, 1400, 620, 2150 ; b) 620 ; c) 1050 ; d) 2150.",
           schema: ecranSeulement(
             croise(["", "Micro-entreprise", "Société", "Total"], [
               ["Commerce", 420, 180, 600],
@@ -454,7 +454,7 @@ export const exercicesDonneesTableauCroiseStmg: FicheExercicesData = {
             { question: "d)", attendu: "16" },
           ],
           correction:
-            "1. Ligne « Essence » : livraison $20 - 14 = 6$.\n2. Ligne « Électrique » : 18 véhicules, deux fois plus de commerciaux, soit 3 parts. $18 \\div 3 = 6$ de livraison, $2 \\times 6 = 12$ commerciaux.\n3. Colonne « Total » : diesels $80 - 20 - 18 = 42$. Ligne « Diesel » : commerciaux $42 - 26 = 16$.\n4. Colonne « Livraison » : $6 + 26 + 6 = 38$. Contrôle : $14 + 16 + 12 = 42$, et $42 + 38 = 80$.\nb) 16 diesels commerciaux.\nc) Les 26 diesels de livraison deviennent électriques : $18 + 26 = 44$ véhicules électriques.\nd) Il reste les diesels commerciaux : 16.\n⛔ Le piège au 2. : partager 18 en deux. « Deux fois plus » fait 3 parts : une pour la livraison, deux pour les commerciaux.\nRéponse : a) 6, 16, 42, 12, 6, 38 ; b) 16 ; c) 44 ; d) 16.",
+            "a) Je complète le tableau, case par case.\n1. Ligne « Essence » : livraison $20 - 14 = 6$.\n2. Ligne « Électrique » : 18 véhicules, deux fois plus de commerciaux, soit 3 parts. $18 \\div 3 = 6$ de livraison, $2 \\times 6 = 12$ commerciaux.\n3. Colonne « Total » : diesels $80 - 20 - 18 = 42$. Ligne « Diesel » : commerciaux $42 - 26 = 16$.\n4. Colonne « Livraison » : $6 + 26 + 6 = 38$. Contrôle : $14 + 16 + 12 = 42$, et $42 + 38 = 80$.\nb) 16 diesels commerciaux.\nc) Les 26 diesels de livraison deviennent électriques : $18 + 26 = 44$ véhicules électriques.\nd) Il reste les diesels commerciaux : 16.\n⛔ Le piège au 2. : partager 18 en deux. « Deux fois plus » fait 3 parts : une pour la livraison, deux pour les commerciaux.\nRéponse : a) 6, 16, 42, 12, 6, 38 ; b) 16 ; c) 44 ; d) 16.",
           micros: ["don_tab_completer"],
         },
         {
@@ -472,7 +472,7 @@ export const exercicesDonneesTableauCroiseStmg: FicheExercicesData = {
             { question: "d)", attendu: "9330" },
           ],
           correction:
-            "1. Ligne « Pommes » : catégorie I $500 - 120 - 80 = 300$.\n2. Colonne « Extra » : poires $160 - 120 = 40$.\n3. Ligne « Poires » : catégorie II $260 - 40 - 150 = 70$.\n4. Les marges : catégorie I $300 + 150 = 450$ ; catégorie II $80 + 70 = 150$ ; total $500 + 260 = 760$.\nContrôle : $160 + 450 + 150 = 760$.\nb) La marge « Catégorie I » : 450 cagettes.\nc) $120 \\times 18 + 300 \\times 12 + 80 \\times 7 = 2160 + 3600 + 560 = 6320$ €.\nd) $160 \\times 18 + 450 \\times 12 + 150 \\times 7 = 2880 + 5400 + 1050 = 9330$ €.\n⛔ Le piège au d) : multiplier les 760 cagettes par un seul prix. Chaque catégorie a son prix : je calcule colonne par colonne.\nRéponse : a) 300, 40, 70, 450, 150, 760 ; b) 450 ; c) 6320 € ; d) 9330 €.",
+            "a) Je complète le tableau, case par case.\n1. Ligne « Pommes » : catégorie I $500 - 120 - 80 = 300$.\n2. Colonne « Extra » : poires $160 - 120 = 40$.\n3. Ligne « Poires » : catégorie II $260 - 40 - 150 = 70$.\n4. Les marges : catégorie I $300 + 150 = 450$ ; catégorie II $80 + 70 = 150$ ; total $500 + 260 = 760$.\nContrôle : $160 + 450 + 150 = 760$.\nb) La marge « Catégorie I » : 450 cagettes.\nc) $120 \\times 18 + 300 \\times 12 + 80 \\times 7 = 2160 + 3600 + 560 = 6320$ €.\nd) $160 \\times 18 + 450 \\times 12 + 150 \\times 7 = 2880 + 5400 + 1050 = 9330$ €.\n⛔ Le piège au d) : multiplier les 760 cagettes par un seul prix. Chaque catégorie a son prix : je calcule colonne par colonne.\nRéponse : a) 300, 40, 70, 450, 150, 760 ; b) 450 ; c) 6320 € ; d) 9330 €.",
           micros: ["don_tab_completer", "don_tab_marges"],
         },
         {

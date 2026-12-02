@@ -323,7 +323,7 @@ export const exercicesAlgebreCm2: FicheExercicesData = {
             { question: "c)", attendu: "A" },
           ],
           correction:
-            "Un tricycle a 3 roues. Je vérifie sur chaque case : 1 × 3 = 3 ; 2 × 3 = 6 ; 4 × 3 = 12.\nLa règle : roues = tricycles × 3. C'est le choix A.\na) 5 tricycles : 5 × 3 = 15 roues.\nb) 10 tricycles : 10 × 3 = 30 roues.\n⛔ Le piège : choisir « + 2 », vrai pour 1 tricycle seulement (1 + 2 = 3). Pour 2 tricycles, 2 + 2 = 4, et non 6.\nRéponse : a) 15 ; b) 30 ; c) A.",
+            "Un tricycle a 3 roues. Je vérifie sur chaque case : 1 × 3 = 3 ; 2 × 3 = 6 ; 4 × 3 = 12.\nLa règle : roues = tricycles × 3. C'est le choix A.\na) 5 tricycles : 5 × 3 = 15 roues.\nb) 10 tricycles : 10 × 3 = 30 roues.\nc) La règle est « roues = tricycles × 3 » : c'est le choix A.\n⛔ Le piège : choisir « + 2 », vrai pour 1 tricycle seulement (1 + 2 = 3). Pour 2 tricycles, 2 + 2 = 4, et non 6.\nRéponse : a) 15 ; b) 30 ; c) A.",
           micros: ["algebre_relation"],
         },
         {

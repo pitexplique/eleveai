@@ -317,7 +317,7 @@ export const exercicesAngleCm2: FicheExercicesData = {
             ],
           }),
           correction:
-            "Un angle, ce sont deux côtés qui partent du MÊME point.\nDessin A : les deux traits ne se touchent pas. Pas d'angle.\nDessin B : les deux traits partent du point rouge. C'est un angle.\nDessin C : les deux traits ne se touchent jamais. Pas d'angle.\nb) Le point commun aux deux côtés s'appelle le sommet.\n⛔ Le piège : voir un angle dès qu'il y a deux traits. Il faut un point commun, le sommet.\nRéponse : a) B ; b) sommet.",
+            "Un angle, ce sont deux côtés qui partent du MÊME point.\na) Dessin A : les deux traits ne se touchent pas. Pas d'angle.\nDessin B : les deux traits partent du point rouge. C'est un angle.\nDessin C : les deux traits ne se touchent jamais. Pas d'angle.\nb) Le point commun aux deux côtés s'appelle le sommet.\n⛔ Le piège : voir un angle dès qu'il y a deux traits. Il faut un point commun, le sommet.\nRéponse : a) B ; b) sommet.",
           micros: ["angle_reconnaitre"],
           reponses: [
             { question: "a)", attendu: "B" },
@@ -445,7 +445,7 @@ export const exercicesAngleCm2: FicheExercicesData = {
             arcs: [{ en: [5, 0.6], de: [9.6, 0.6], vers: [7.9568, 4.1238], plein: true, rayon: 26 }],
           }),
           correction:
-            "Le côté du bas passe par le 0 de DROITE.\nJe lis donc la graduation qui part de ce 0 : les petits nombres bleus, à l'intérieur.\nJe compte 0, 10, 20, 30, 40, 50. L'autre côté passe par 50.\nb) 130 se lit sur la graduation qui part du 0 de gauche. Ce n'est pas la bonne.\nL'angle est plus petit qu'un angle droit : il ne peut pas mesurer 130°.\n⛔ Le piège : lire la mauvaise graduation. Je pars toujours du 0 qui est sur un côté.\nRéponse : a) 50° ; b) non.",
+            "a) Le côté du bas passe par le 0 de DROITE.\nJe lis donc la graduation qui part de ce 0 : les petits nombres bleus, à l'intérieur.\nJe compte 0, 10, 20, 30, 40, 50. L'autre côté passe par 50.\nb) 130 se lit sur la graduation qui part du 0 de gauche. Ce n'est pas la bonne.\nL'angle est plus petit qu'un angle droit : il ne peut pas mesurer 130°.\n⛔ Le piège : lire la mauvaise graduation. Je pars toujours du 0 qui est sur un côté.\nRéponse : a) 50° ; b) non.",
           micros: ["angle_mesurer"],
           reponses: [
             { question: "a)", attendu: "50" },
@@ -563,7 +563,7 @@ export const exercicesAngleCm2: FicheExercicesData = {
             arcs: [{ en: [5, 0.6], de: [3.4267, 4.9226], vers: [0.4, 0.6], plein: true, rayon: 26 }],
           }),
           correction:
-            "Le côté du bas passe par le 0 de GAUCHE.\nJe lis la graduation qui part de ce 0 : les nombres gris, à l'extérieur.\nJe compte depuis la gauche : 0, 10, 20, … 70. L'autre côté passe par 70.\nb) 70° est plus petit que 90° : l'angle est aigu.\n⭐ Contrôle à l'œil : l'angle est plus fermé qu'un coin de feuille. 70 colle, 110 non.\n⛔ Le piège : lire 110, sur la graduation bleue. Elle part du 0 de droite, qui n'est pas sur un côté.\nRéponse : a) 70° ; b) aigu.",
+            "a) Le côté du bas passe par le 0 de GAUCHE.\nJe lis la graduation qui part de ce 0 : les nombres gris, à l'extérieur.\nJe compte depuis la gauche : 0, 10, 20, … 70. L'autre côté passe par 70.\nb) 70° est plus petit que 90° : l'angle est aigu.\n⭐ Contrôle à l'œil : l'angle est plus fermé qu'un coin de feuille. 70 colle, 110 non.\n⛔ Le piège : lire 110, sur la graduation bleue. Elle part du 0 de droite, qui n'est pas sur un côté.\nRéponse : a) 70° ; b) aigu.",
           micros: ["angle_mesurer", "angle_type"],
           reponses: [
             { question: "a)", attendu: "70" },

@@ -266,7 +266,7 @@ export const exercicesFigurePlaneCm1: FicheExercicesData = {
             ],
           }),
           correction:
-            "Pour chaque figure, je cherche les angles droits, puis je compare les côtés.\nA : 4 angles droits, côtés de 4 et de 2 carreaux. C'est un rectangle.\nB : pas d'angle droit, le haut est plus court que le bas. Ce n'est ni un rectangle ni un losange.\nC : 4 angles droits et 4 côtés de 4 carreaux. C'est un carré.\nD : pas d'angle droit, mais 4 côtés égaux (je les compare au compas). C'est un losange.\na) D ; b) A ; c) C.\nd) A et C ont 4 angles droits : 2 figures.\n⛔ Le piège : prendre le losange D pour un carré « penché ». Un carré a des angles droits ; le losange D n'en a aucun.\nRéponse : a) D ; b) A ; c) C ; d) 2.",
+            "Pour chaque figure, je cherche les angles droits, puis je compare les côtés.\nA : 4 angles droits, côtés de 4 et de 2 carreaux. C'est un rectangle.\nB : pas d'angle droit, le haut est plus court que le bas. Ce n'est ni un rectangle ni un losange.\nC : 4 angles droits et 4 côtés de 4 carreaux. C'est un carré.\nD : pas d'angle droit, mais 4 côtés égaux (je les compare au compas). C'est un losange.\na) D est un losange.\nb) A est un rectangle.\nc) C est un carré.\nd) A et C ont 4 angles droits : 2 figures.\n⛔ Le piège : prendre le losange D pour un carré « penché ». Un carré a des angles droits ; le losange D n'en a aucun.\nRéponse : a) D ; b) A ; c) C ; d) 2.",
           reponses: [
             { question: "a)", attendu: ["D", "la figure D"] },
             { question: "b)", attendu: ["A", "la figure A"] },
@@ -359,7 +359,7 @@ export const exercicesFigurePlaneCm1: FicheExercicesData = {
             ],
           }),
           correction:
-            "Je compte les carreaux entre O et chaque point. Le rayon fait 3 carreaux.\nA : 3 carreaux à droite de O. Sur le cercle.\nB : 2 carreaux au-dessus de O. Moins que 3 : à l'intérieur.\nC : 4 carreaux à gauche de O. Plus que 3 : à l'extérieur.\nD : 3 carreaux sous O. Sur le cercle.\na) A et D ; b) B ; c) C.\n⛔ Le piège : oublier D. Un point du cercle peut être en bas, en haut, à gauche ou à droite : tous sont à 3 carreaux de O.\nRéponse : a) A et D ; b) B ; c) C.",
+            "Je compte les carreaux entre O et chaque point. Le rayon fait 3 carreaux.\nA : 3 carreaux à droite de O. Sur le cercle.\nB : 2 carreaux au-dessus de O. Moins que 3 : à l'intérieur.\nC : 4 carreaux à gauche de O. Plus que 3 : à l'extérieur.\nD : 3 carreaux sous O. Sur le cercle.\na) A et D sont sur le cercle.\nb) B est à l'intérieur.\nc) C est à l'extérieur.\n⛔ Le piège : oublier D. Un point du cercle peut être en bas, en haut, à gauche ou à droite : tous sont à 3 carreaux de O.\nRéponse : a) A et D ; b) B ; c) C.",
           reponses: [
             { question: "a)", attendu: ["A ; D", "A et D", "D et A"] },
             { question: "b)", attendu: ["B", "le point B"] },

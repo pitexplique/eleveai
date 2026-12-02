@@ -296,7 +296,7 @@ export const exercicesExpoTauxEquivalentStmg: FicheExercicesData = {
             { question: "d)", attendu: "34,49 %", tolerance: 0.005 },
           ],
           correction:
-            "a) $1{,}3^{\\frac{1}{12}} \\approx 1{,}0221$, soit environ 2,21 %.\nb) $1{,}3^{\\frac{1}{4}} \\approx 1{,}0678$, soit environ 6,78 %.\nc) et d) $1{,}025^{12} \\approx 1{,}3449$, soit environ 34,49 %. C'est plus que 30 % : l'objectif est atteint.\n⛔ Le piège au a) : calculer $30 \\div 12 = 2{,}5$ %. C'est au-dessus du taux nécessaire, et ce n'est pas le taux équivalent.\nRéponse : a) environ 2,21 % ; b) environ 6,78 % ; c) oui ; d) environ 34,49 %.",
+            "a) $1{,}3^{\\frac{1}{12}} \\approx 1{,}0221$, soit environ 2,21 %.\nb) $1{,}3^{\\frac{1}{4}} \\approx 1{,}0678$, soit environ 6,78 %.\nc) $1{,}025^{12} \\approx 1{,}3449$ : c'est plus que $1{,}30$. Oui, l'objectif est atteint.\nd) $1{,}3449 - 1 = 0{,}3449$ : la hausse annuelle est d'environ 34,49 %.\n⛔ Le piège au a) : calculer $30 \\div 12 = 2{,}5$ %. C'est au-dessus du taux nécessaire, et ce n'est pas le taux équivalent.\nRéponse : a) environ 2,21 % ; b) environ 6,78 % ; c) oui ; d) environ 34,49 %.",
           micros: ["expoT_taux_mensuel_annuel"],
         },
       ],

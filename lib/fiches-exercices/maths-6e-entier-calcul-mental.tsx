@@ -419,7 +419,7 @@ export const exercicesEntierCalculMental6e: FicheExercicesData = {
             { question: "d)", attendu: "1500" },
           ],
           correction:
-            "a) et b) sont dans les tables : $7 \\times 8 = 56$ et $6 \\times 9 = 54$.\nc) $40$, c'est $4 \\times 10$. Je calcule $4 \\times 7 = 28$, puis j'ajoute le zéro : $280$.\nd) Je calcule sans les zéros : $3 \\times 5 = 15$.\nIl y a deux zéros en tout. Je les ajoute : $1\\,500$.\n⛔ Le piège au d) : écrire $150$. Je compte TOUS les zéros des deux nombres.\nRéponse : a) $56$ ; b) $54$ ; c) $280$ ; d) $1\\,500$.",
+            "a) C'est dans les tables : $7 \\times 8 = 56$.\nb) C'est aussi dans les tables : $6 \\times 9 = 54$.\nc) $40$, c'est $4 \\times 10$. Je calcule $4 \\times 7 = 28$, puis j'ajoute le zéro : $280$.\nd) Je calcule sans les zéros : $3 \\times 5 = 15$.\nIl y a deux zéros en tout. Je les ajoute : $1\\,500$.\n⛔ Le piège au d) : écrire $150$. Je compte TOUS les zéros des deux nombres.\nRéponse : a) $56$ ; b) $54$ ; c) $280$ ; d) $1\\,500$.",
           schema: ecranSeulement(
             table(["calcul", "sans les zéros", "résultat"], [
               ["40 × 7", "4 × 7 = 28", "280"],

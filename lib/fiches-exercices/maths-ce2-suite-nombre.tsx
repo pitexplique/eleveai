@@ -218,7 +218,7 @@ export const exercicesSuiteNombreCe2: FicheExercicesData = {
           enonce: "Le pas est toujours le même. Trouve les cases cachées.\na) La 2e case.\nb) La 4e case.\nc) Quel est le pas ?",
           figure: suite(["1 200", "?", "1 600", "?", "2 000"]),
           correction:
-            "De 1 200 à 1 600, il y a 2 bonds. 1 600 − 1 200 = 400.\n2 bonds font 400, donc 1 bond fait 200. Le pas est + 200.\na) 1 200 + 200 = 1 400.\nb) 1 600 + 200 = 1 800. Je vérifie : 1 800 + 200 = 2 000.\n⛔ Le piège : croire que le pas est 400. Entre 1 200 et 1 600, il y a deux bonds.\nRéponse : a) 1 400 ; b) 1 800 ; c) 200.",
+            "De 1 200 à 1 600, il y a 2 bonds. 1 600 − 1 200 = 400.\n2 bonds font 400, donc 1 bond fait 200. Le pas est + 200.\na) 1 200 + 200 = 1 400.\nb) 1 600 + 200 = 1 800. Je vérifie : 1 800 + 200 = 2 000.\nc) Le pas est + 200 : on ajoute 200 à chaque case.\n⛔ Le piège : croire que le pas est 400. Entre 1 200 et 1 600, il y a deux bonds.\nRéponse : a) 1 400 ; b) 1 800 ; c) 200.",
           micros: ["ce2_suite_regle"],
           reponses: [
             { question: "a)", attendu: "1 400" },
@@ -229,7 +229,7 @@ export const exercicesSuiteNombreCe2: FicheExercicesData = {
         {
           enonce: "Une coureuse court 500 m lundi. Chaque jour, elle court 250 m de plus.\na) Combien court-elle mercredi ?\nb) Et jeudi ?\nc) Quel jour court-elle 1 500 m ? A) jeudi B) vendredi C) samedi",
           correction:
-            "La règle est + 250 par jour. Lundi : 500.\nMardi : 500 + 250 = 750. Mercredi : 750 + 250 = 1 000.\nJeudi : 1 000 + 250 = 1 250. Vendredi : 1 250 + 250 = 1 500.\na) Mercredi, 1 000 m. b) Jeudi, 1 250 m.\nc) 1 500 m, c'est vendredi. Réponse B.\n⛔ Le piège : ajouter 250 dès lundi. Lundi, elle court 500 m.\nRéponse : a) 1 000 ; b) 1 250 ; c) B.",
+            "La règle est + 250 par jour. Lundi : 500.\nMardi : 500 + 250 = 750. Mercredi : 750 + 250 = 1 000.\nJeudi : 1 000 + 250 = 1 250. Vendredi : 1 250 + 250 = 1 500.\na) Mercredi, 1 000 m.\nb) Jeudi, 1 250 m.\nc) 1 500 m, c'est vendredi. Réponse B.\n⛔ Le piège : ajouter 250 dès lundi. Lundi, elle court 500 m.\nRéponse : a) 1 000 ; b) 1 250 ; c) B.",
           micros: ["ce2_suite_continuer", "ce2_suite_regle"],
           reponses: [
             { question: "a)", attendu: "1 000", unite: "m" },

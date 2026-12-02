@@ -199,7 +199,7 @@ export const exercicesVaLoiProbabiliteStmg: FicheExercicesData = {
             { question: "d)", attendu: "D" },
           ],
           correction:
-            "« Au moins » et « au plus » gardent le $2$ : signes $\\geqslant$ et $\\leqslant$.\n« Plus de » et « moins de » l'excluent : signes $>$ et $<$.\na) Au moins $2$ : C. b) Moins de $2$ : B. c) Au plus $2$ : A. d) Plus de $2$ : D.\n⛔ Le piège : lire « au moins » comme « moins de ». « Au moins $2$ » va vers le haut : c'est $2$ ou plus.\nRéponse : a) C ; b) B ; c) A ; d) D.",
+            "« Au moins » et « au plus » gardent le $2$ : signes $\\geqslant$ et $\\leqslant$.\n« Plus de » et « moins de » l'excluent : signes $>$ et $<$.\na) Au moins $2$ : C.\nb) Moins de $2$ : B.\nc) Au plus $2$ : A.\nd) Plus de $2$ : D.\n⛔ Le piège : lire « au moins » comme « moins de ». « Au moins $2$ » va vers le haut : c'est $2$ ou plus.\nRéponse : a) C ; b) B ; c) A ; d) D.",
           micros: ["va_ecritures"],
         },
         {

@@ -161,7 +161,7 @@ export const exercicesDerVariationsStmg: FicheExercicesData = {
             { question: "d)", attendu: "0" },
           ],
           correction:
-            "a) et b) La flèche monte jusqu'en 4, puis descend : le maximum est 6, atteint en $x = 4$.\nc) et d) On compare les deux valeurs de bord : $f(0) = -2$ et $f(8) = 1$. Le plus petit est $-2$, atteint en $x = 0$.\n⛔ Le piège au c) : répondre 1, la dernière valeur. On compare toutes les valeurs du tableau.\nRéponse : a) 6 ; b) 4 ; c) $-2$ ; d) 0.",
+            "a) La flèche monte jusqu'en 4, puis descend : le maximum est 6.\nb) Ce maximum est atteint en $x = 4$.\nc) On compare les deux valeurs de bord : $f(0) = -2$ et $f(8) = 1$. Le minimum est $-2$.\nd) Ce minimum est atteint en $x = 0$.\n⛔ Le piège au c) : répondre 1, la dernière valeur. On compare toutes les valeurs du tableau.\nRéponse : a) 6 ; b) 4 ; c) $-2$ ; d) 0.",
           micros: ["der_v_extremum"],
         },
       ],
@@ -338,7 +338,7 @@ export const exercicesDerVariationsStmg: FicheExercicesData = {
             { question: "g)", attendu: "10" },
           ],
           correction:
-            "a) $t - 2 = 0$ ou $t - 4 = 0$, donc $t = 2$ ou $t = 4$.\nb) $P(2) = 8 - 36 + 48 + 10 = 30$.\nc) $P(4) = 64 - 144 + 96 + 10 = 26$.\nd) $P(0) = 10$ et $P(5) = 125 - 225 + 120 + 10 = 30$.\ne) et f) La plus grande valeur du tableau est 30, atteinte deux fois : en $t = 2$ et en $t = 5$.\ng) La plus petite valeur est 10, atteinte en $t = 0$.\n⛔ Le piège au g) : répondre 26, le minimum local. Sur tout l'intervalle, on compare aussi les bornes.\nRéponse : a) 2 et 4 ; b) 30 ; c) 26 ; d) 10 ; 30 ; e) 30 ; f) 2 et 5 ; g) 10.",
+            "a) $t - 2 = 0$ ou $t - 4 = 0$, donc $t = 2$ ou $t = 4$.\nb) $P(2) = 8 - 36 + 48 + 10 = 30$.\nc) $P(4) = 64 - 144 + 96 + 10 = 26$.\nd) $P(0) = 10$ et $P(5) = 125 - 225 + 120 + 10 = 30$.\ne) La plus grande valeur du tableau est 30.\nf) Elle est atteinte deux fois : en $t = 2$ et en $t = 5$.\ng) La plus petite valeur est 10, atteinte en $t = 0$.\n⛔ Le piège au g) : répondre 26, le minimum local. Sur tout l'intervalle, on compare aussi les bornes.\nRéponse : a) 2 et 4 ; b) 30 ; c) 26 ; d) 10 ; 30 ; e) 30 ; f) 2 et 5 ; g) 10.",
           schema: tableauDerivee([0, 2, 4, 5], ["+", "-", "+"], [10, 30, 26, 30], "P", "t"),
           micros: ["der_v_tableau", "der_v_extremum"],
         },

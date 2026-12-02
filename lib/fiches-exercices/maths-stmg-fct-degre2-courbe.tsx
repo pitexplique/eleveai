@@ -141,7 +141,7 @@ export const exercicesFctDegre2CourbeStmg: FicheExercicesData = {
             { question: "c)", attendu: "-0,5" },
           ],
           correction:
-            "a) Un produit s'annule quand un facteur s'annule. $x = 0$ annule le facteur $x$, et $x - 6 = 0$ donne $x = 6$.\nb) et c) Le coefficient devant le produit est $a = -0{,}5$. Il est négatif : la courbe est tournée vers le bas, comme un jet d'eau.\n⛔ Le piège au a) : oublier la racine $0$, car le facteur $x$ n'a pas de parenthèse.\nRéponse : a) $0$ et $6$ ; b) bas ; c) $-0{,}5$.",
+            "a) Un produit s'annule quand un facteur s'annule. $x = 0$ annule le facteur $x$, et $x - 6 = 0$ donne $x = 6$.\nb) Le coefficient devant le produit est négatif : la courbe est tournée vers le bas, comme un jet d'eau.\nc) Ce coefficient est $a = -0{,}5$.\n⛔ Le piège au a) : oublier la racine $0$, car le facteur $x$ n'a pas de parenthèse.\nRéponse : a) $0$ et $6$ ; b) bas ; c) $-0{,}5$.",
           micros: ["fct_d2_associer", "fct_d2_role_a"],
         },
         {
@@ -276,7 +276,7 @@ export const exercicesFctDegre2CourbeStmg: FicheExercicesData = {
             { question: "e)", attendu: "9" },
           ],
           correction:
-            "a) et b) Le coefficient devant le produit ne crée pas de racine : les deux fonctions s'annulent en $2$ et en $8$.\nc) $|-1| = 1$ est plus grand que $|-0{,}5| = 0{,}5$ : la parabole de $Q$ est la plus resserrée. C'est la courbe orange, qui monte le plus haut.\nd) $P(5) = -0{,}5 \\times (5 - 2) \\times (5 - 8) = -0{,}5 \\times 3 \\times (-3) = 4{,}5$.\ne) $Q(5) = -(5 - 2)(5 - 8) = -3 \\times (-3) = 9$.\n⛔ Le piège au b) : croire que changer $a$ déplace les racines. Il change la hauteur, pas les points sur l'axe.\nRéponse : a) $2$ et $8$ ; b) $2$ et $8$ ; c) Q ; d) $4{,}5$ ; e) $9$.",
+            "a) $P$ s'annule quand $x - 2 = 0$ ou $x - 8 = 0$ : en $2$ et en $8$.\nb) Le coefficient devant le produit ne crée pas de racine : $Q$ s'annule aussi en $2$ et en $8$.\nc) $|-1| = 1$ est plus grand que $|-0{,}5| = 0{,}5$ : la parabole de $Q$ est la plus resserrée. C'est la courbe orange, qui monte le plus haut.\nd) $P(5) = -0{,}5 \\times (5 - 2) \\times (5 - 8) = -0{,}5 \\times 3 \\times (-3) = 4{,}5$.\ne) $Q(5) = -(5 - 2)(5 - 8) = -3 \\times (-3) = 9$.\n⛔ Le piège au b) : croire que changer $a$ déplace les racines. Il change la hauteur, pas les points sur l'axe.\nRéponse : a) $2$ et $8$ ; b) $2$ et $8$ ; c) Q ; d) $4{,}5$ ; e) $9$.",
           micros: ["fct_d2_associer", "fct_d2_role_a"],
         },
         {

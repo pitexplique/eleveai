@@ -227,7 +227,7 @@ export const exercicesSuiteModeliserStmg: FicheExercicesData = {
             { question: "d)", attendu: "1,5" },
           ],
           correction:
-            "a) et b) Site A : $190 - 160 = 30$, $220 - 190 = 30$, $250 - 220 = 30$. On ajoute toujours 30 : suite arithmétique de raison 30.\nc) et d) Site B : $240 \\div 160 = 1{,}5$, $360 \\div 240 = 1{,}5$, $540 \\div 360 = 1{,}5$. On multiplie toujours par 1,5 : suite géométrique de raison 1,5.\n⛔ Le piège : s'arrêter au premier écart. Il faut vérifier sur plusieurs années : le site B a un écart de 80, puis de 120.\nRéponse : a) arithmétique ; b) 30 ; c) géométrique ; d) 1,5.",
+            "a) Site A : $190 - 160 = 30$, $220 - 190 = 30$, $250 - 220 = 30$. On ajoute toujours 30 : le modèle est arithmétique.\nb) Sa raison est 30.\nc) Site B : $240 \\div 160 = 1{,}5$, $360 \\div 240 = 1{,}5$, $540 \\div 360 = 1{,}5$. On multiplie toujours par 1,5 : le modèle est géométrique.\nd) Sa raison est 1,5.\n⛔ Le piège : s'arrêter au premier écart. Il faut vérifier sur plusieurs années : le site B a un écart de 80, puis de 120.\nRéponse : a) arithmétique ; b) 30 ; c) géométrique ; d) 1,5.",
           micros: ["suite_mod_reconnaitre"],
         },
         {
