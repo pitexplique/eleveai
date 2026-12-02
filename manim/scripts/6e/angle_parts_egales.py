@@ -400,7 +400,7 @@ class AnglePartsEgales6e(PaysageBissectrice6e):
         self.au_mot("Le prisme")
         self.montrer_ligne(lignes[1])
         self.au_mot("Le disque qui tourne")
-        self.montrer_ligne(lignes[2], Rotate(fig, -TAU, about_point=fig.centre))
+        self.montrer_ligne(lignes[2], Rotate(fig, -TAU, about_point=fig.get_center()))
         self.au_mot("Le blanc naît")
         self.montrer_ligne(lignes[3], Indicate(fig, color=WHITE, scale_factor=1.05))
         self.attendre_voix(marge=1.0)
