@@ -1067,3 +1067,119 @@ en plus pauvres, et **c'est la note qui porte le travail, pas la session**.
    un souvenir.
 6. **Prévenir le chef.** ⛔ R2, le registre et les lignes de coach sont **hors de cette
    série** tant que Frédéric ne l'a pas dit.
+
+---
+
+# ⭐⭐⭐ 12. LA PASSATION (02/12/2026) — ⛔ LIS CE § AVANT TOUT LE RESTE
+
+> La session qui portait cette série s'arrête ici, à la règle des 65 %. Tout est
+> commité sur `poste2`, **rien n'est poussé, aucun HD n'a été rendu**, le verrou
+> `%TEMP%/eleveai-rendu-hd.lock` est libre et intact.
+
+## 12.1 L'ÉTAT, MESURÉ SUR DOUZE JOURNAUX FRAIS ET COMPLETS
+
+`python manim/poste2/fraicheur-journaux-limites.py` → **12 sur 12 · 0 périmé ·
+0 incomplet**, donc les chiffres ci-dessous valent. ⛔ **N'en cite aucun si cet
+instrument ne rend pas 0 partout** : un journal mort n'est pas une mesure, et dans un
+total **un plantage ressemble exactement à une correction**.
+
+| | |
+|---|---|
+| écrits · sonorisés | **12 vidéos** · 126 clips · 11 201+ marques, 0 faute |
+| **défauts francs restants** | **6**, tous `COULOIR-VIDE` |
+| · lesquels | `e1 02-idee` · `e3 04-question` et `05-appliquer` · `e6 07b` · **`s5` et `s6` `01-image`** |
+| écrans relus à l'image | **102 sur 102 livrables** — ⛔ les 24 autres sont aux 4 shorts GELÉS, hors périmètre |
+| fautes de mathématiques | **2 trouvées, 2 corrigées** (e5), **0 restante** |
+
+## 12.2 ⛔ LE PÉRIMÈTRE EST DE 8 HD, PAS 12
+
+**6 paysages + les 2 shorts sous le plafond** (`s1` 105,8 s · `s2` 106,5 s).
+⛔ **`s3`, `s4`, `s5`, `s6` sont GELÉS** : leurs voix font 118,8 · 139,6 · 164,7 ·
+141,4 s, au-dessus du plafond de **1 min 58 (118 s)** que Frédéric veut. **105,4 s à
+retirer en tout**, et sa réponse n'est pas venue. ⛔ Aucun HD de short gelé : s'il dit
+« coupe », ils repartent à l'écriture et leur planche est à refaire.
+
+## 12.3 ⛔⛔ LES SHORTS GELÉS : ON POSE UN PANNEAU, ON NE RÉPARE PAS
+
+Une alarme trouvée dans `s3`–`s6` **ne se corrige pas**. Trois raisons, la 3ᵉ est la
+vraie :
+1. une correction qu'on ne peut pas **re-rendre** est une correction qu'on ne peut pas
+   **vérifier** — et le 02/12, **4 francs et 1 mineur** sont nés de correctifs non
+   remesurés ;
+2. leur texte changera de toute façon ;
+3. ⛔⛔ **elle mentirait dans les comptes** : l'alarme quitterait le total et l'épisode
+   compterait comme assaini **alors qu'aucun œil ne l'aurait vu**. Une baisse qui ne
+   vient pas d'un progrès.
+
+⭐ À la place : un **panneau dans la SOURCE, à l'endroit exact**, avec l'alarme, son
+facteur et le remède pour le jour du dégel. Modèle posé : `lim_point_short.py`,
+`02b-reponse`. ⛔ Pas dans un journal — **un relevé annexe ne sera jamais relu ; un
+commentaire au-dessus de la ligne, si.**
+
+## 12.4 ⭐⭐ LE REMÈDE D'UN `COULOIR-VIDE`, ET IL N'Y EN A QUE DEUX
+
+⛔ **JAMAIS élargir la bande.** Le demi-couloir **EST** l'epsilon qu'on illustre ;
+l'élargir pour y faire entrer la courbe, c'est **changer l'énoncé pour qu'il colle à
+la figure**.
+
+1. ✅ **Déplacer `depuis`** là où la courbe entre vraiment — c'est littéralement la
+   définition, « à partir d'un certain moment ». Prendre un nombre **rond et vrai**
+   (entrée à 8,21 → écrire **9**), et **aligner l'écran ET la voix**.
+2. ✅ **Retirer la figure** quand l'entrée est **hors de la fenêtre** et qu'**aucune
+   parole ne l'appelle**. Vérifié sur `e5 05-appliquer` : la voix ne mentionnait
+   aucune bande, elle était décorative **et** fausse. ⭐ **Une figure qui n'illustre
+   aucune parole et qui ment doit disparaître, pas être rafistolée.**
+
+## 12.5 LES LOTS QUI RESTENT — ⭐ L'UNITÉ EST L'ÉPISODE, PAS LE GESTE
+
+⛔ **Tous les défauts d'un épisode, puis son rendu, puis sa relecture entière.** Six
+cycles au lieu de vingt, et la même sûreté : la relecture de l'épisode attrape aussi
+ce que le lot aurait cassé.
+
+| lot | quoi | ⚠️ |
+|---|---|---|
+| ✅ **A** | `e5` — **fait** : les 2 fautes de maths, `COULOIR-VIDE` 2 → 0 | le seul lot qui a demandé un WAV |
+| **B** | `e6` + `s1` + `s2` — 10 francs sur 9 écrans + le `COULOIR-VIDE` de `07b` | relevé : `.relecture-e6-s1-s2.txt` |
+| **C** | `e3` + `e2` — 3 francs + les 2 `COULOIR-VIDE` de `e3` | `.relecture-e2-e3.txt` |
+| **D** | `e4` — sa part des 6 francs | `.relecture-e4-e5.txt` |
+| **E** | `e1` — 3 mineurs + son `COULOIR-VIDE` **marginal (4 %)** | `.relecture-102-limites.txt` |
+| ⛔ | `s5`, `s6` | **panneau, aucune correction** |
+
+**Et un franc d'`e5` reste, que le garde ne voit pas** : sur l'écran « Le couloir se
+referme », la bande fait **~11 px** (4,6 % du repère, contre 24 px pour le même objet
+sur `04b`). ⛔ Ce n'est pas l'epsilon, c'est la **fenêtre en y** (0 → 110) qui l'écrase.
+⭐ **Arbitrage du chef : zoomer l'axe des ordonnées, 80 → 110.** La bande passe à ~1/7
+du repère **sans toucher à ±3**. Le départ à 20 sort du cadre et **c'est accepté** :
+le sujet de cet écran est ce qui se passe **loin à droite**, et la colonne donne déjà
+« 2 min → 64 % ». ⚠️ **Regarder à l'image avant de conclure** : si l'entrée par le coin
+bas-gauche est laide, le repli est d'**annoter** la bande (accolade ou flèche « ±3 »),
+⛔ surtout pas d'ajouter des lignes à 97 et 103 — trois traits à onze pixels feraient
+une bouillie.
+
+## 12.6 ⭐⭐⭐ CE QUE CETTE JOURNÉE A APPRIS, ET QUI VAUT PLUS QUE LA SÉRIE
+
+> **Un garde ne fait pas que refuser : il trouve les sœurs du défaut qu'on lui a
+> montré.** Une lectrice a vu **deux** couloirs vides à l'œil ; le garde bâti sur sa
+> trouvaille en a sorti **huit, sur six épisodes**.
+
+- ⛔⛔ **Une note qui décrit une faute ne l'empêche pas.** Trois de nos notes
+  décrivaient le `ParseError` des deux Manim simultanés, avec le symptôme exact — **et
+  il a été refait**. Pareil pour le commentaire dans une continuation, les sauts de
+  ligne devenus littéraux dans un patch, le `&` qui tue un rendu détaché, l'étalon
+  couplé à un compte absolu. **Les notes ne les ont pas empêchés ; les portes, si.**
+- ⛔⛔ **Dans un total, un plantage ressemble à une correction.** 53 → 44 alarmes
+  voulait dire « 14 non mesurées », pas « 9 corrigées ». D'où la porte de complétude
+  de `fraicheur-journaux-limites.py`, et ses **trois** codes de sortie.
+- ⛔⛔ **Une alarme sur un objet jamais affiché est pire qu'une alarme manquée** : elle
+  fait travailler sur du vide et **apprend à ne plus croire la ligne**.
+- ⛔ **Une correction non remesurée en crée une autre.** 4 francs nés du correctif des
+  accroches, un mineur de celui d'`e1 04b`, et **le même écran corrigé quatre fois** —
+  la cause ne bougeant jamais : des **ordonnées écrites en dur** à côté de blocs dont
+  la hauteur change.
+- ⭐ **Un relevé qui sert à décider doit porter sa vérification, pas son impression.**
+  Deux fois ce jour-là, une observation non vérifiée au zoom a failli coûter des
+  rendus — dont un **geste à vide** sur un couloir qui n'occultait rien.
+- ⭐ **La plus large n'est pas celle qui a le plus de caractères** quand les corps
+  diffèrent : 20 caractères en `fs=38` battent 26 en `fs=32`.
+- ⭐ **`git commit` ne touche pas les mtimes**, et `grep -l` répond « qui en parle »,
+  pas « qui l'appelle ».
