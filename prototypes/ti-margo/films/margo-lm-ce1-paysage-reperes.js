@@ -102,11 +102,11 @@ FILMS['reperes']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : mes quatre repères */
       c.fillStyle='#fff9db'; c.fillRect(-170,0,1396,720);
-      const X=[40,322,604,886];
+      const X=[105,387,669,951];   /* 3e relecture : rangée centrée sur le tableau (elle était décalée à gauche) */
       [[tDoigtA,tCmA,`1${NBp6}cm`],[tMainA,tDixA,`10${NBp6}cm`],[tPasA,tMA,`1${NBp6}m`],[tPorteA,tDeuxA,`2${NBp6}m`]].forEach(([t,tt,s],i)=>{ if(T<t) return; const x=X[i];
         c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=5; c.beginPath(); c.roundRect(x-132,90,264,580,28); c.fill(); c.stroke();
         if(i===0) doigtLmp6E(c,x,450,84,280,{z:zz(T,t)});
-        if(i===1) mainPlatLmp6E(c,x,350,.9,{z:zz(T,t)});
+        if(i===1) mainPlatLmp6E(c,x,350,.76,{z:zz(T,t)});   /* 3e relecture : main réduite, le pouce reste dans la carte */
         if(i===2) pasLmp6E(c,x-110,x+110,420,160);
         if(i===3){ c.fillStyle='#e9c46a'; c.strokeStyle='#5c3a1e'; c.lineWidth=4; c.fillRect(x-72,140,144,320); c.strokeRect(x-72,140,144,320); c.fillStyle='#495057'; c.beginPath(); c.arc(x+48,310,8,0,7); c.fill(); }
         if(T>=tt) etiquetteME(c,s,x,580,58,{z:zz(T,tt)}); });
@@ -198,8 +198,8 @@ FILMS['reperes']=function(outils){
     question:questions[0], questions,
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
-      /* 2e relecture : un peu d'air entre la réponse écrite et la case A */
-      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.rc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
+      /* 2e et 3e relectures : 30 px d'air avant la case A, sur la carte de question ET de réponse */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

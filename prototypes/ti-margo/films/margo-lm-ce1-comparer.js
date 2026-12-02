@@ -56,8 +56,9 @@ FILMS['comparer']=function(outils){
       c.strokeStyle='#2b8a3e'; c.lineWidth=7; c.setLineDash([16,12]); c.beginPath(); c.moveTo(X0,YT+30); c.lineTo(X0+1.5*M*douxE(entreE(T,tMoi0,tMoi0+.8)),YT+30); c.stroke(); c.setLineDash([]);
       if(T>=tMoi0+.6) fanionE(c,x,YT+40,200,'#2b8a3e',T);
       /* « Ti Margo » à droite de la ligne d'appel (ni sur elle, ni sur la bordure) ; « 150 cm » entre lui et le drapeau */
-      etiquetteME(c,'Ti Margo',X0+180,YT-50,50,{z:zz(T,tMoi0),fond:'#ebfbee'});
-      if(T>=tCm0) etiquetteME(c,`150${NBlm5}cm`,x-140,YT-80,64,{z:zz(T,tCm0),coul:'#2b8a3e'}); }
+      /* 3e relecture : les deux étiquettes écartées (12 px entre elles avant) */
+      etiquetteME(c,'Ti Margo',X0+165,YT-50,46,{z:zz(T,tMoi0),fond:'#ebfbee'});
+      if(T>=tCm0) etiquetteME(c,`150${NBlm5}cm`,x-145,YT-80,60,{z:zz(T,tCm0),coul:'#2b8a3e'}); }
     if(T>=q&&T<r&&T>=tLoin) rondNombreE(c,'?',960,490,60,{z:zz(T,tLoin),coul:'#e8590c'});
     if(T>=r&&T>=tCents){ /* 2 m = 200 cm ; 200 cm > 150 cm */
       /* en haut à gauche, sur les gradins : il ne cache ni le drapeau de Léo, ni « 2 m » */
@@ -74,7 +75,8 @@ FILMS['comparer']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBlm5}!`)];
   const rd=dit('01b-reponse'); rd(`Réponse B${NBlm5}!`);
-  const rep1=[rd("Deux mètres, c'est"),rd('deux cents centimètres.'),rd("Deux cents, c'est plus"),rd('que cent cinquante.'),rd(`Bravo Léo${NBlm5}!`)];
+  const rep1=[rd("Deux mètres,"),rd("c'est deux cents"),rd('centimètres.'),   /* 3e relecture : « deux cents centimètres. » touchait presque les bords de la carte */
+    rd("Deux cents, c'est plus"),rd('que cent cinquante.'),rd(`Bravo Léo${NBlm5}!`)];
 
   poserMiniature(outils,tCm0+.6,'Qui a sauté<br>le plus loin ?',ardoiseMini([[`2${NBlm5}m ?`,'#74c0fc'],[`150${NBlm5}cm ?`,'#8ce99a']]));
   return { clips,FIN,titre:'Le saut en longueur',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
@@ -86,8 +88,8 @@ FILMS['comparer']=function(outils){
       tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
-      /* 2e relecture : un peu d'air entre la réponse écrite et la case A */
-      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.rc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
+      /* 2e et 3e relectures : 30 px d'air avant la case A, sur la carte de question ET de réponse */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       /* la bonne réponse grossit un peu (1,04 au plus, au lieu de 1,14) : elle reste dans la carte */
       { const tr=T-r, tb=tB-r; document.documentElement.style.setProperty('--zbon',T>=r&&T<com&&tr>=tb?1+.04*Math.sin(Math.min(1,(tr-tb)/.8)*Math.PI):1); }
       const dansF=T>=f, gros=T<finTitre;

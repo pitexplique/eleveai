@@ -102,6 +102,8 @@ FILMS['reperes']=function(outils){
       tete:[[r+.1,'Réponse '],[tA,'A !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* 3e relecture : 30 px d'air avant la case A, sur la carte de question ET de réponse */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});

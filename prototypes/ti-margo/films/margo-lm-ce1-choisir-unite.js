@@ -83,7 +83,7 @@ FILMS['choisir-unite']=function(outils){
   const qd=dit('01-question');
   qd('Question !'); const phraseQ=[qd("Le sentier jusqu'au sommet mesure…")];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBlm3}!`)];
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBlm3}!`)];
   const rd=dit('01b-reponse'); rd(`Réponse B${NBlm3}!`); const rep1=[rd("Jusqu'au sommet,"),rd(`c'est long${NBlm3}:`),rd('quatre kilomètres.'),rd(`Courage${NBlm3}!`)];
 
   poserMiniature(outils,tQuoi0+.6,'Quatre<br>quoi ?',ardoiseMini([[`4${NBlm3}m ?`,'#ffd43b'],[`4${NBlm3}km ?`,'#ffd43b']]));
@@ -95,8 +95,8 @@ FILMS['choisir-unite']=function(outils){
       tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
-      /* 2e relecture : un peu d'air entre la réponse écrite et la case A */
-      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.rc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
+      /* 2e et 3e relectures : 30 px d'air avant la case A, sur la carte de question ET de réponse */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});

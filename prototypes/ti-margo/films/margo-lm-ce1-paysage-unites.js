@@ -157,8 +157,9 @@ FILMS['unites']=function(outils){
       borneLmp1E(c,190,640,380,T>=tKm3?`1${NBp1}km`:'',{lueur:T>=tKm3?lueurDe(T,tKm3):0,taille:66});
       if(T>=tKms3&&T<tKm3) etiquetteME(c,'km',190,150,70,{z:zz(T,tKms3)});
       if(T>=tKm3){ bandeauE(c,600,66,640,104,1);
-        ecrire(c,`1${NBp1}km`,380,70,74,CRAIE.blanc);
-        if(T>=tMille3) ecrire(c,`=${NBp1}1${NBp1}000${NBp1}m`,472,70,74,CRAIE.ok,'left'); }
+        /* 3e relecture : texte recentré dans la pastille (il était à 12 px du bord gauche, 80 du droit) */
+        ecrire(c,`1${NBp1}km`,420,70,74,CRAIE.blanc);
+        if(T>=tMille3) ecrire(c,`=${NBp1}1${NBp1}000${NBp1}m`,512,70,74,CRAIE.ok,'left'); }
       tab.maj(); return; }
 
     if(T>=mm){ /* le mètre : deux plots, un grand pas */
@@ -223,8 +224,8 @@ FILMS['unites']=function(outils){
     question:questions[0], questions,
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
-      /* 2e relecture : un peu d'air entre la réponse écrite et la case A */
-      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.rc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
+      /* 2e et 3e relectures : 30 px d'air avant la case A, sur la carte de question ET de réponse */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

@@ -166,7 +166,7 @@ FILMS['mesurer']=function(outils){
   qb('Question !'); const phrase2=[qb('Cette lanière part'),qb('du trois et finit'),qb('sur le huit.'),qb('Combien'),qb(`mesure-t-elle${NBp2}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBp2}!`)];
   ra(`Réponse A${NBp2}!`); const rep1=[ra('Elle part du zéro'),ra(`et finit sur six${NBp2}:`),ra('six centimètres.')];
-  rb(`Réponse B${NBp2}!`); const rep2=[rb('Elle ne part pas'),rb('du zéro.'),rb('Je compte'),rb('les centimètres'),rb(`de trois à huit${NBp2}: cinq.`),rb(`Huit, c'était le piège${NBp2}!`)];
+  rb(`Réponse B${NBp2}!`); const rep2=[rb('Elle ne part pas'),rb('du zéro.'),rb('Je compte'),rb('les centimètres'),rb(`de trois à huit${NBp2}: cinq.`),rb("Huit, c'était"),rb(`le piège${NBp2}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,
@@ -186,6 +186,8 @@ FILMS['mesurer']=function(outils){
     question:questions[0], questions,
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* 3e relecture : 30 px d'air avant la case A, sur la carte de question ET de réponse */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

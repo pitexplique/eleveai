@@ -89,7 +89,7 @@ FILMS['mesurer']=function(outils){
   const qd=dit('01-question');
   qd('Question !'); const phraseQ=[qd('Combien mesure'),qd(`ma gomme${NBlm2}?`)];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBlm2}!`)];
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBlm2}!`)];
   const rd=dit('01b-reponse'); rd(`Réponse C${NBlm2}!`);
   const rep1=[rd('De un à quatre,'),rd(`je compte${NBlm2}:`),rd('un, deux, trois.'),rd(`Trois centimètres${NBlm2}!`)];
 
@@ -102,8 +102,8 @@ FILMS['mesurer']=function(outils){
       tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
-      /* 2e relecture : un peu d'air entre la réponse écrite et la case A */
-      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.rc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
+      /* 2e et 3e relectures : 30 px d'air avant la case A, sur la carte de question ET de réponse */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});

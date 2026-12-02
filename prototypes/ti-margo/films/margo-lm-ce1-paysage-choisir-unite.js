@@ -125,7 +125,7 @@ FILMS['choisir-unite']=function(outils){
       const X=[180,528,876];
       X.forEach((x,i)=>{ const t=[tRegleA,tPieceA,tVoitureA][i]; if(T<t) return;
         c.fillStyle='#fff'; c.strokeStyle='#adb5bd'; c.lineWidth=5; c.beginPath(); c.roundRect(x-166,90,332,600,30); c.fill(); c.stroke();
-        if(i===0) regleME(c,x-114,280,76,{n:3,z:zz(T,t)});   /* 2e relecture : règle du décor plus grande, chiffres lisibles */
+        if(i===0) regleME(c,x-96,290,64,{n:3,z:zz(T,t)});   /* 3e relecture : règle un peu réduite (elle touchait les deux bords de la carte), centrée, chiffres encore lisibles */
         if(i===1){ c.fillStyle='#e3fafc'; c.fillRect(x-140,150,280,280); c.fillStyle='#ced4da'; c.fillRect(x-140,380,280,50); c.strokeStyle='#495057'; c.lineWidth=5; c.strokeRect(x-140,150,280,280);
           c.fillStyle='#8a5a2b'; c.fillRect(x+30,220,70,160); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x+88,305,7,0,7); c.fill(); }
         if(i===2) camionnetteLmp3E(c,x,420,260);
@@ -222,8 +222,8 @@ FILMS['choisir-unite']=function(outils){
     question:questions[0], questions,
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
-      /* 2e relecture : un peu d'air entre la réponse écrite et la case A */
-      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.rc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
+      /* 2e et 3e relectures : 30 px d'air avant la case A, sur la carte de question ET de réponse */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       /* la bonne réponse grossit un peu (1,05 au plus, au lieu de 1,14) : elle reste dans la carte */
       { const Qb=questions.find(q=>T>=A[q.rc]&&T<q.finR); let zb=1; if(Qb){ const tr=T-A[Qb.rc]; if(tr>=Qb.tBon) zb=1+.05*Math.sin(Math.min(1,(tr-Qb.tBon)/.8)*Math.PI); }
         document.documentElement.style.setProperty('--zbon',zb); }

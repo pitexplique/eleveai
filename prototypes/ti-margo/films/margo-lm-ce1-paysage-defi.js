@@ -174,6 +174,10 @@ FILMS['defi']=function(outils){
     question:questions[0], questions,
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* 3e relecture : 30 px d'air avant la case A, sur la carte de question ET de réponse */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.qc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom');
+        /* la question 2 a 7 lignes : interligne un peu serré pour que la carte reste dans l'image */
+        if(T>=A['05-question']&&T<A['05b-reponse']) e.style.setProperty('line-height','1.02','important'); else e.style.removeProperty('line-height'); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
