@@ -122,14 +122,20 @@ export const METIERS_6E: Record<string, LienMetier[]> = {
     M("telepilote", "place son drone au milieu du terrain à filmer.", V),
   ],
   mediatrice_segment: [
+    // `V` sur cinq : série vidéo MÉDIATRICE 6e (lot 2 de « 6e fin », 02/12/2026), un métier par épisode.
+    F("charpentier", "pose un poteau pile au milieu d'une poutre de 6 m, et bien droit.", V),
+    M("jardinier", "trace une allée entre deux arbres : par le milieu, à angle droit.", V),
+    F("ingenieur-telecom", "trace la frontière entre les zones de deux antennes : à égale distance des deux.", V),
+    F("archeologue", "retrouve le centre d'une assiette ancienne avec les médiatrices de deux cordes.", V),
+    M("pompier", "choisit l'emplacement de la caserne à même distance de trois villages.", V),
     M("urbaniste", "cherche l'endroit à même distance de deux villages pour bâtir l'école."),
-    F("ingenieur-telecom", "trace la frontière entre les zones de deux antennes : à égale distance des deux."),
-    M("pompier", "choisit l'emplacement de la caserne à même distance de deux villes."),
   ],
   bissectrice_angle: [
-    F("menuisier", "coupe deux baguettes à 45° pour faire un cadre : la bissectrice de l'angle droit."),
-    M("carreleur", "trace la bissectrice d'un coin pour poser une frise en diagonale."),
-    F("eclairagiste", "oriente un projecteur pile au milieu de l'angle formé par deux murs."),
+    // `V` sur quatre : série vidéo BISSECTRICE 6e (lot 2 de « 6e fin », 02/12/2026), un métier par épisode.
+    M("eclairagiste", "oriente un projecteur pile au milieu de l'angle formé par deux murs.", V),
+    F("menuisier", "coupe deux baguettes à 45° pour faire un cadre : la bissectrice de l'angle droit.", V),
+    M("carreleur", "trace la bissectrice d'un coin pour poser une frise en diagonale.", V),
+    F("couturier", "plie un tissu en deux, puis encore en deux : chaque pli partage l'angle en deux angles égaux.", V),
   ],
   cercle_circonscrit: [
     M("ingenieur-telecom", "place une antenne à égale distance de trois villages."),
@@ -170,6 +176,8 @@ export const METIERS_6E: Record<string, LienMetier[]> = {
     M("carreleur", "vérifie qu'un coin fait bien 90° avant de poser le carrelage.", V),
     F("game-designer", "fait pivoter un personnage de 45° à chaque appui.", V),
     M("urbaniste", "dessine un carrefour où les rues se croisent à angle droit.", V),
+    // `V` : « Angles adjacents, supplémentaires, opposés par le sommet » (lot 2 de « 6e fin », 02/12/2026).
+    M("coiffeur", "ouvre ses ciseaux : les deux lames forment des angles opposés par le sommet, égaux deux à deux.", V),
   ],
   triangle_figure: [
     M("graphiste", "construit un logo avec des triangles équilatéraux.", V),

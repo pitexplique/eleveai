@@ -107,6 +107,7 @@ export const METIERS = {
   graphiste: { f: "graphiste", m: "graphiste", centres: ["art-design", "reseaux-sociaux"], etudes: "bac+2", ligne: "crée des logos, des affiches et des images." },
   styliste: { f: "styliste", m: "styliste", centres: ["art-design"], etudes: "bac+3", ligne: "invente les vêtements." },
   couturier: { f: "couturière", m: "couturier", centres: ["art-design"], etudes: "CAP", ligne: "coupe et coud les vêtements." },
+  coiffeur: { f: "coiffeuse", m: "coiffeur", centres: ["art-design"], etudes: "CAP", ligne: "coupe, coiffe et colore les cheveux." },
   peintre: { f: "artiste peintre", m: "artiste peintre", centres: ["art-design"], etudes: "variable", ligne: "peint des tableaux et des fresques." },
   conservateur: { f: "conservatrice de musée", m: "conservateur de musée", centres: ["histoire-geographie", "art-design"], etudes: "bac+5", ligne: "prend soin des œuvres d'un musée." },
 
