@@ -1,0 +1,17 @@
+{
+  "00-garde": "Comment obtenir une lumière blanche ?",
+  "01-arc": "Après la pluie, le soleil revient sur l'île. Dans le ciel, un arc-en-ciel apparaît : rouge, orange, jaune, vert, bleu, violet.",
+  "02-prisme": "Voici Nadia. Elle anime un atelier de sciences avec des enfants. Elle pose un prisme de verre au soleil. La lumière blanche entre… et ressort en couleurs, comme l'arc-en-ciel.",
+  "03-question": "Question ! D'où viennent les couleurs de l'arc-en-ciel ? A : la pluie les fabrique. B : elles sont déjà dans la lumière du soleil. C : le ciel les peint. Mets pause, et choisis !",
+  "03b-reponse": "Réponse B. La lumière blanche du soleil contient toutes les couleurs. Les gouttes de pluie, comme le prisme, les séparent.",
+  "04-disque": "Et dans l'autre sens ? Nadia donne un disque à six enfants. Chacun choisit une couleur et peint sa part. Six couleurs, six parts égales.",
+  "05-une-seule": "D'abord, on fait tourner un disque tout rouge : il reste rouge. Avec deux couleurs seulement : il ne devient pas blanc.",
+  "06-toutes": "Maintenant, les six couleurs, chacune avec la même place : elles sont en équilibre. Le disque tourne très vite. Nos yeux mélangent toutes les couleurs… il paraît blanc !",
+  "06b-manque": "Le lendemain, un enfant est absent : il manque le vert. Le disque tourne… il n'est pas blanc. Pour la lumière blanche, chaque couleur est nécessaire.",
+  "07-question": "Question ! Un enfant agrandit sa part : sa couleur prend la moitié du disque. Le disque tourne. A : il devient noir. B : il reste blanc. C : il prend la couleur de cette part. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Le disque se teinte de cette couleur : l'équilibre est rompu. Pour obtenir le blanc, chaque couleur compte autant.",
+  "08-parts": "Six parts égales sur un tour complet. Un tour complet, c'est 360 degrés. 360 divisé par 6, 60 degrés pour chaque couleur.",
+  "09-finale": "Ce que tu as appris. La lumière blanche est faite de toutes les couleurs. Le prisme et les gouttes de pluie les séparent. Le disque qui tourne les rassemble. Le blanc naît de l'équilibre : toutes les couleurs, chacune avec la même part.",
+  "09b-accroche": "À La Réunion, toutes les couleurs se mélangent : ensemble, elles font la lumière blanche.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
