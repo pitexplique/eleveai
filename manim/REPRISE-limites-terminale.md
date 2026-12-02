@@ -847,12 +847,23 @@ pas pu prévoir — ici, celle qui a produit **100 %** des francs.
 J'ai relancé les planches de E4/E5/E6 en croyant mes deux corrections de socle
 « périmantes ». ⭐ **Or le garde `RAPETISSE` ne fait qu'IMPRIMER : il ne déplace aucun
 pixel.** Les PNG d'avant devraient donc être **identiques au bit près** à ceux d'après.
-⛔ **Ce n'est pas vérifié** : la mesure est un `md5sum` de `planche-e4.png` avant et
-après. Si les deux sont égaux, le fait est précieux pour toute la maison — **un garde
-qui n'imprime qu'une ligne ne périme pas une planche**, et on s'épargne une heure de
-rendu à chaque fois. Si l'on diffère, c'est moi qui me trompe et il faut comprendre
-pourquoi. ⏳ **À faire dès que les 3 planches sont sorties** (1 sur 3 au moment où
-j'écris).
+✅✅ **MESURÉ, ET C'EST OUI : 45 images sur 45, IDENTIQUES AU BIT PRÈS.** Les md5 des
+45 écrans de E4/E5/E6 extraits **avant** mes deux corrections de socle et **après** le
+re-rendu complet sont les mêmes, un par un. **Mon re-rendu d'une heure n'a rien
+changé.**
+
+⭐⭐ **LE FAIT, ET IL VAUT POUR TOUTE LA MAISON : un garde qui n'imprime qu'une ligne
+ne périme PAS une planche.** `scale_to_fit_width` est appelé exactement comme avant ;
+`_rapetisse` ne déplace aucun mobject. Donc une correction de socle **purement
+diagnostique** n'oblige à rien.
+⚠️ **Mais le garde de fraîcheur a raison de refuser quand même** : il compare des
+horodatages, il ne peut pas savoir qu'un changement est print-only. ⭐ **La bonne
+pratique est donc la troisième voie** : devant une correction de socle qu'on croit
+diagnostique, on ne choisit pas entre « je re-rends une heure » et « je suppose que
+c'est pareil » — **on MESURE au `md5sum`**, ce qui coûte quelques secondes. Si les
+empreintes tombent, les planches et les écrans restent valides et on ne rend rien.
+⛔ Et dans l'autre sens : si une seule empreinte diffère, le changement n'était pas
+diagnostique, et c'est l'auteur qui se trompait — pas la planche.
 
 ### 9.2 L'état, au fil de l'eau
 
