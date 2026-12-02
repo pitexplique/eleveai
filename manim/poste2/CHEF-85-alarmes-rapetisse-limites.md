@@ -116,3 +116,55 @@ Deux points qui changent le geste, vérifiés :
 ⚠️ **À signaler, hors périmètre, non réparé** : les shorts de la **dérivation** et
 du **logarithme**, déjà en ligne, partagent ce `LARG = 3.90` et le même `pose()`.
 Ils portent très probablement les mêmes rapetissements d'accroche. Mesuré : non.
+
+---
+
+## ⛔⛔ Addendum 17:30 — l'instrument de fraîcheur ne peut pas rendre son verdict
+
+`manim/poste2/fraicheur-journaux-limites.py` ferme bien les dépendances (4 socles
+sur 4 déclarés, lus et imprimés, et il nomme **le plus ancien** journal, qui est
+celui qui date la mesure). Deux trous mesurés, l'un grave :
+
+### 1. Appelé nu, il meurt avant de parler
+
+    $ python manim/poste2/fraicheur-journaux-limites.py
+    UnicodeEncodeError: 'charmap' codec can't encode character '⛔'
+
+La ligne de verdict porte un ⛔, la sortie de cette machine est en **cp1252**, et le
+script n'a aucune protection (`grep -c 'reconfigure\|encoding'` → **0**). Le `✅` de
+la ligne de succès tombera sur le même mur.
+
+⛔⛔ **Et le code de sortie ne distingue pas les deux cas**, mesuré sans tuyau :
+
+| appel | code | ce qui s'est vraiment passé |
+|---|---|---|
+| nu | **1** | planté, **rien** regardé |
+| `PYTHONIOENCODING=utf-8` | **1** | tout regardé, « 8 périmés » |
+
+Un appelant qui ne lit que `$?` croira avoir mesuré. ⭐ **Trois codes, jamais
+deux** : `0` frais · `1` périmé · `2` je n'ai pas pu mesurer. Et
+`sys.stdout.reconfigure(encoding="utf-8")` au-dessus des `print`.
+
+### 2. La fermeture oublie les marques
+
+La scène lit ses marques au rendu, dry run compris :
+
+    lim_defi.py:108   fichier_marques = "lim_defi_marques.json"
+
+Elles ne sont pas dans la fermeture. Un journal postérieur à sa scène et à tous les
+socles peut donc être **antérieur à ses marques** : durées mortes, verdict « frais ».
+Ne mord pas à cet instant (marques 17:14:10 < plus ancien journal 17:24:52), mais
+s'ouvrira au prochain passage sur la voix. À ajouter **par scène**, pas en socle.
+
+### Mon propre piège de lecture, le même quart d'heure
+
+`cmd | tail ; echo $?` rend le code de **`tail`**, pas celui de `cmd`. J'ai lu 0
+deux fois sur un script qui rendait 1. Même famille que le `|| echo 0` : **un tuyau
+avale le verdict du programme qu'on interroge.**
+
+### Ce qui est bien jugé, en revanche
+
+Les accroches ont été corrigées par **deux lignes à pleine taille**, pas par un `fs`
+baissé. Baisser `fs` aurait fait taire l'alarme sans rien rendre à l'élève — et
+fabriqué un angle mort. La cause traitée, l'alarme s'éteint en conséquence : c'est
+l'ordre juste.
