@@ -793,7 +793,7 @@ class LimAsymptote(EcransLim):
         self.page_finale([
             "Une limite finie L au loin donne une asymptote HORIZONTALE  y = L",
             "Une limite infinie en a donne une asymptote VERTICALE  x = a",
-            "Au loin, on divise haut et bas par la plus grande puissance de x",
+            ("Au loin, on divise haut et bas", "par la plus grande puissance de x"),
             "Une courbe PEUT couper son asymptote, même une infinité de fois",
             "Le couloir se referme : il n'interdit rien",
         ])

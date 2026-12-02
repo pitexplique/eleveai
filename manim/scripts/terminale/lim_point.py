@@ -896,7 +896,7 @@ class LimPoint(EcransLim):
         self.le_defi()
         self.correction()
         self.page_finale([
-            "Près d'une valeur interdite, il y a DEUX chemins : la gauche et la droite",
+            ("Près d'une valeur interdite, il y a DEUX chemins :", "la gauche et la droite"),
             "Numérateur ≠ 0 et dénominateur → 0 : la limite est infinie",
             "Et c'est le SIGNE du dénominateur qui donne le signe de la limite",
             "Un carré au dénominateur est positif des deux côtés : une seule étude",

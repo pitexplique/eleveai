@@ -326,13 +326,20 @@ class LimDefi(EcransLim):
         # ⭐ Et un graphe posé là n'ajouterait rien : la méthode ne se lit pas sur une
         # courbe. C'est l'épisode le plus exposé à la cause n° 4, donc c'est l'épisode
         # qui sépare le plus strictement les écrans de texte et les écrans de figure.
-        etapes = [(1, "le DOMAINE : où f est-elle définie, et qu'est-ce qui est "
-                      "interdit ?", "quelles valeurs sont interdites"),
-                  (2, "les LIMITES aux bornes du domaine : à chaque bout, on calcule",
+        etapes = [(1, "le DOMAINE : où f est-elle définie,\n"
+                      "et qu'est-ce qui est interdit ?",
+                      "quelles valeurs sont interdites"),
+                  # ⛔ Coupées en DEUX LIGNES (02/12) : d'un bloc, elles passaient par
+                  # `t(larg=)` et sortaient à 0,71 — les trois lignes qui portent la
+                  # méthode du bac, rapetissées sans un mot. Le saut de ligne les rend
+                  # à leur taille demandée, et aucun mot n'est retiré.
+                  (2, "les LIMITES aux bornes du domaine :\n"
+                      "à chaque bout, on calcule",
                    "à chaque bout, on calcule"),
                   (3, "les ASYMPTOTES : finie au loin → y = L, infinie en a → x = a",
                    "donne une verticale"),
-                  (4, "l'INTERPRÉTATION : une phrase qui répond à la question posée",
+                  (4, "l'INTERPRÉTATION : une phrase\n"
+                      "qui répond à la question posée",
                    "on répond à la question posée, avec une phrase")]
         bloc = VGroup(*[self.etape(k, s, fs=30) for k, s, _ in etapes])
         bloc.arrange(DOWN, aligned_edge=LEFT, buff=0.42).move_to(P(-0.2, 0.75))
@@ -752,7 +759,7 @@ class LimDefi(EcransLim):
         self.le_defi()
         self.correction()
         self.page_finale([
-            "Un exercice d'analyse : domaine, limites, asymptotes, interprétation",
+            ("Un exercice d'analyse : domaine, limites,", "asymptotes, interprétation"),
             "Pour une fraction : on divise haut et bas par la plus grande puissance",
             "Une inégalité vue sur un graphe ne se recopie pas : elle se démontre",
             "Une limite n'est pas la dernière valeur atteinte",

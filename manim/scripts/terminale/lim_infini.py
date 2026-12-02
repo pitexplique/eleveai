@@ -624,7 +624,7 @@ class LimInfini(EcransLim):
         self.page_finale([
             "Très loin, c'est le terme de plus haut degré qui commande",
             "Degrés égaux → le rapport des coefficients de plus haut degré",
-            "Les degrés d'abord : (x² + 1)/(x + 1) tend vers +∞, et pas vers 1",
+            ("Les degrés d'abord : (x² + 1)/(x + 1)", "tend vers +∞, et pas vers 1"),
             "En −∞ la méthode ne change pas : le côté ne change pas le rapport",
             "Croissances comparées : eˣ/x → +∞ et ln x/x → 0, par cœur",
         ])
