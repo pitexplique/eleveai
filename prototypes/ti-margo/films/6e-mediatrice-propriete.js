@@ -46,8 +46,8 @@ FILMS['propriete']=function(outils){
       segCraie(c,ax,y,bx,y,1,ME_SEG,9); croixCraie(c,ax,y,'A',CRAIE.blanc,-10,50); croixCraie(c,bx,y,'B',CRAIE.blanc,10,50);
       segCraie(c,px,y+90,px,90,1,ME_MED,8); angleDroitCraie(c,px,y,1,0,0,-1,28);
       if(T>=cP) croixCraie(c,px,py,'P',CRAIE.blanc,-40,-10);
-      if(T>=c8){ prTirets(c,px,py,[ax,y+6],ME_MIL); etiqCraie(c,'8 cm',190,360,50,ME_MIL); ecrire(c,'PA = 8 cm',PR_XR,150,72*zoom(T,c8,.4),ME_MIL); }
-      if(T>=cCombien){ prTirets(c,px,py,[bx,y+6],CRAIE.jaune); etiqCraie(c,'?',430,360,60,CRAIE.jaune); ecrire(c,'PB = ?',PR_XR,300,80*zoom(T,cCombien,.4),CRAIE.jaune); }
+      if(T>=c8){ prTirets(c,px,py,[ax,y+6],ME_MIL); etiqCraie(c,'8 cm',138,360,50,ME_MIL); ecrire(c,'PA = 8 cm',PR_XR-25,150,66*zoom(T,c8,.4),ME_MIL); /* 02/12 : « 8 cm » hors du pointillé, PA loin du bord */ }
+      if(T>=cCombien){ prTirets(c,px,py,[bx,y+6],CRAIE.jaune); etiqCraie(c,'?',455,360,60,CRAIE.jaune); ecrire(c,'PB = ?',PR_XR,300,80*zoom(T,cCombien,.4),CRAIE.jaune); }
       tab.maj(); return; }
     if(T<ver){ /* les deux ballons, Ti Margo en haut, « 9 m » chacun, « forcément au milieu ! » */
       scene0(c,T);
