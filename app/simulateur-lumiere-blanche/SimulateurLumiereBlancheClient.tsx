@@ -276,7 +276,40 @@ const LUMIERES = [
   { nom: "bleue", fill: "#0000ff" },
 ];
 
-export default function SimulateurLumiereBlancheClient() {
+/** Une vidéo de la page (lue sur R2, préparée côté serveur par page.tsx). */
+export type VideoPage = { id: string; titre: string; src: string; poster: string | null };
+
+/** « Comment obtenir une lumière blanche ? » (6e, 02/12) : la paysage et le short, en pause tant qu'on n'appuie pas. */
+function EnVideo({ paysage, short }: { paysage: VideoPage | null; short: VideoPage | null }) {
+  if (!paysage && !short) return null;
+  return (
+    <section className="border-t px-4 py-5 sm:px-5" style={{ borderColor: COULEURS.bord }}>
+      <h2 className="text-xl font-black sm:text-2xl" style={{ color: COULEURS.or }}>
+        🎬 En vidéo : comment obtenir une lumière blanche ?
+      </h2>
+      <div className="mt-3 grid grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,1fr)_260px]">
+        {paysage && (
+          <figure className="overflow-hidden rounded-2xl border" style={{ borderColor: COULEURS.bord, background: COULEURS.carte }}>
+            <video controls preload="none" playsInline poster={paysage.poster ?? undefined} className="aspect-video w-full bg-black" src={paysage.src} />
+            <figcaption className="px-3 py-2 text-sm" style={{ color: COULEURS.sous }}>
+              Avec Nadia et six enfants : l&apos;arc-en-ciel, le prisme, puis le disque qui tourne. 2 questions-pauses.
+            </figcaption>
+          </figure>
+        )}
+        {short && (
+          <figure className="mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl border" style={{ borderColor: COULEURS.bord, background: COULEURS.carte }}>
+            <video controls preload="none" playsInline poster={short.poster ?? undefined} className="aspect-[9/16] w-full bg-black" src={short.src} />
+            <figcaption className="px-3 py-2 text-sm" style={{ color: COULEURS.sous }}>
+              Le dessin animé de Ti Margo.
+            </figcaption>
+          </figure>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default function SimulateurLumiereBlancheClient({ videos }: { videos?: { paysage: VideoPage | null; short: VideoPage | null } }) {
   const [niveau, setNiveau] = useState<Niveau>("cp");
   const [mode, setMode] = useState<Mode>("disque");
   const [parts, setParts] = useState<(number | null)[]>(() => Array(6).fill(null));
@@ -782,6 +815,8 @@ export default function SimulateurLumiereBlancheClient() {
           </Link>
         </aside>
       </main>
+
+      {videos && <EnVideo paysage={videos.paysage} short={videos.short} />}
 
       <footer className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t px-5 py-2.5 text-[11.5px]" style={{ borderColor: COULEURS.bord, color: COULEURS.sous }}>
         <span className="flex items-center gap-2">

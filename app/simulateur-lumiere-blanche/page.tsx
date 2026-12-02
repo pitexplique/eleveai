@@ -6,7 +6,14 @@
 // Quatre niveaux : compter (CP-CE2), fractions (CM), angles (6e-5e), pourcentages (4e-3e).
 
 import type { Metadata } from "next";
-import SimulateurLumiereBlancheClient from "./SimulateurLumiereBlancheClient";
+import SimulateurLumiereBlancheClient, { type VideoPage } from "./SimulateurLumiereBlancheClient";
+import { trouverVideo, urlR2 } from "@/lib/videos/r2";
+
+/** La paysage et le short « Comment obtenir une lumière blanche ? » (6e, 02/12/2026), sur R2. */
+function video(id: string): VideoPage | null {
+  const v = trouverVideo(id);
+  return v ? { id: v.id, titre: v.titre, src: urlR2(v.fichier), poster: v.poster ? urlR2(v.poster) : null } : null;
+}
 
 export const metadata: Metadata = {
   title: "Le mélange des couleurs et des pensées — le disque de Newton, simulateur de maths",
@@ -25,5 +32,9 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SimulateurLumiereBlancheClient />;
+  return (
+    <SimulateurLumiereBlancheClient
+      videos={{ paysage: video("6e-angle-parts-egales"), short: video("6e-angle-parts-egales-short") }}
+    />
+  );
 }
