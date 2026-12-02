@@ -139965,6 +139965,1737 @@
         "jeux-defis",
         "espace"
       ]
+    },
+    {
+      "id": "margo-fra-ce1-partage",
+      "pas_avant": "2028-01-22",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_partage",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-paysage-miniature.png",
+      "titre": "La pizza du pizzaïolo : partager en parts égales — Ti Margo — épisode 1 · Maths CE1",
+      "accroche": "Je suis chez Enzo, le pizzaïolo. Il doit partager une pizza entre 4 amis. Chacun doit avoir pareil !\n\nDans cette vidéo :\n• une fraction, c'est un partage en parts égales\n• je compte en combien de parts on a coupé\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_partage&display=simple\n\n🦎 Épisode 1 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La pizza du pizzaïolo"
+        ],
+        [
+          "00:12",
+          "Couper n'importe comment"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:01",
+          "Question 2"
+        ],
+        [
+          "01:28",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "partager en parts égales",
+        "parts égales",
+        "pizzaïolo",
+        "pizza",
+        "gâteau",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Quelle tablette est partagée en parts égales ? A, B, ou C ? Mets pause, et choisis !",
+          "choix": [
+            "des parts grosses et petites",
+            "3 parts pas égales",
+            "4 parts égales"
+          ],
+          "reponse": 2,
+          "explication": "Toutes ses parts ont la même taille. Les autres ont des grosses et des petites parts."
+        },
+        {
+          "t": "01:01",
+          "question": "En combien de parts égales est coupée cette galette ?",
+          "choix": [
+            "6",
+            "3",
+            "7"
+          ],
+          "reponse": 0,
+          "explication": "Je compte les parts : 6 parts égales."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-partage-short",
+      "pas_avant": "2028-01-22",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_partage",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-partage",
+      "fichier": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-short.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-short-miniature.png",
+      "titre": "Le gâteau des deux frères : partager en parts égales — CE1 #Shorts",
+      "accroche": "Maman coupe un gâteau pour mon frère et moi.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour partager une pizza entre 3 amis, en combien de parts égales faut-il la couper ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_partage&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "partager en parts égales",
+        "parts égales",
+        "pizzaïolo",
+        "pizza",
+        "gâteau",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Maman coupe un gâteau pour mon frère et moi. Quelle découpe est juste ? A, B, ou C ? Mets pause, et choisis !",
+          "choix": [
+            "une grosse part et une petite",
+            "deux moitiés égales",
+            "trois parts"
+          ],
+          "reponse": 1,
+          "explication": "2 parts égales : chacun la même chose. Miam !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-demi",
+      "pas_avant": "2028-01-23",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_demi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-paysage-miniature.png",
+      "titre": "La baguette du boulanger : un demi, la moitié — Ti Margo — épisode 2 · Maths CE1",
+      "accroche": "Chez Samir, le boulanger, un client veut la moitié d'une baguette.\n\nDans cette vidéo :\n• un demi, c'est une part sur 2 parts égales\n• deux demis font un tout\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_demi&display=simple\n\n🦎 Épisode 2 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La baguette du boulanger"
+        ],
+        [
+          "00:15",
+          "Écrire un demi"
+        ],
+        [
+          "00:27",
+          "Question 1"
+        ],
+        [
+          "00:55",
+          "Question 2"
+        ],
+        [
+          "01:27",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "un demi",
+        "la moitié",
+        "boulanger",
+        "baguette",
+        "pomme",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:27",
+          "question": "Sur quel pain la part coloriée est-elle un demi ? A, B, ou C ? Mets pause, et choisis !",
+          "choix": [
+            "2 parts pas égales",
+            "2 parts égales",
+            "3 parts égales"
+          ],
+          "reponse": 1,
+          "explication": "2 parts égales : chaque part est un demi. Le A a 2 parts, mais pas égales !"
+        },
+        {
+          "t": "00:55",
+          "question": "Samir a 10 croissants. Il en met la moitié en vitrine. Combien ?",
+          "choix": [
+            "2",
+            "10",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "La moitié de 10, c'est 5. 5 et 5, 10."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-demi-short",
+      "pas_avant": "2028-01-23",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_demi",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-demi",
+      "fichier": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-short-miniature.png",
+      "titre": "La pomme coupée : un demi, la moitié — CE1 #Shorts",
+      "accroche": "Je coupe ma pomme en deux parts égales. J'en donne une à ma copine.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de demis dans une pomme entière ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_demi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "un demi",
+        "la moitié",
+        "boulanger",
+        "baguette",
+        "pomme",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je coupe ma pomme en deux parts égales. J'en donne une à ma copine. Quelle part de la pomme a-t-elle ?",
+          "choix": [
+            "un demi",
+            "un quart",
+            "la pomme entière"
+          ],
+          "reponse": 0,
+          "explication": "2 parts égales : chacune est un demi."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-quart",
+      "pas_avant": "2028-01-24",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_quart",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-paysage-miniature.png",
+      "titre": "Le potager de la jardinière : un quart — Ti Margo — épisode 3 · Maths CE1",
+      "accroche": "Léonie, la jardinière, partage son potager carré en 4 parts égales : des carottes, des salades, des tomates et des fraises.\n\nDans cette vidéo :\n• un quart, c'est une part sur 4 parts égales\n• quatre quarts font un tout\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_quart&display=simple\n\n🦎 Épisode 3 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le potager de la jardinière"
+        ],
+        [
+          "00:12",
+          "Un quart du potager"
+        ],
+        [
+          "00:30",
+          "Question 1"
+        ],
+        [
+          "00:59",
+          "Question 2"
+        ],
+        [
+          "01:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "un quart",
+        "trois quarts",
+        "jardinière",
+        "potager",
+        "pizza",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:30",
+          "question": "Sur quel potager la part coloriée est-elle un quart ? A, B, ou C ? Mets pause, et choisis !",
+          "choix": [
+            "4 parts égales, 1 coloriée",
+            "4 parts pas égales, 1 coloriée",
+            "2 parts, 1 coloriée"
+          ],
+          "reponse": 0,
+          "explication": "4 parts égales, une coloriée : un quart. Le B a 4 parts, mais pas égales !"
+        },
+        {
+          "t": "00:59",
+          "question": "Combien de quarts dans le potager entier ?",
+          "choix": [
+            "2",
+            "4",
+            "1"
+          ],
+          "reponse": 1,
+          "explication": "Quatre quarts font le potager entier."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-quart-short",
+      "pas_avant": "2028-01-24",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_quart",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-quart",
+      "fichier": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-short.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-short-miniature.png",
+      "titre": "La pizza en quatre : un quart — CE1 #Shorts",
+      "accroche": "Ma pizza est coupée en 4 parts égales. J'en mange une.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de quarts de pizza reste-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_quart&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "un quart",
+        "trois quarts",
+        "jardinière",
+        "potager",
+        "pizza",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Ma pizza est coupée en 4 parts égales. J'en mange une. Quelle part de la pizza ai-je mangée ?",
+          "choix": [
+            "un demi",
+            "un tiers",
+            "un quart"
+          ],
+          "reponse": 2,
+          "explication": "Une part sur 4 parts égales : un quart. Miam !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-tiers",
+      "pas_avant": "2028-01-25",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_tiers",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-paysage-miniature.png",
+      "titre": "La planche du menuisier : un tiers — Ti Margo — épisode 4 · Maths CE1",
+      "accroche": "Noé, le menuisier, coupe une longue planche en 3 parts égales, pour faire 3 étagères.\n\nDans cette vidéo :\n• un tiers, c'est une part sur 3 parts égales\n• trois tiers font un tout\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_tiers&display=simple\n\n🦎 Épisode 4 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La planche du menuisier"
+        ],
+        [
+          "00:26",
+          "Question 1"
+        ],
+        [
+          "00:51",
+          "Question 2"
+        ],
+        [
+          "01:21",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "un tiers",
+        "trois tiers",
+        "menuisier",
+        "planche",
+        "ruban",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:26",
+          "question": "Sur quelle planche la part coloriée est-elle un tiers ? A, B, ou C ? Mets pause, et choisis !",
+          "choix": [
+            "3 parts pas égales",
+            "2 parts égales",
+            "3 parts égales"
+          ],
+          "reponse": 2,
+          "explication": "3 parts égales, une coloriée : un tiers."
+        },
+        {
+          "t": "00:51",
+          "question": "Noé utilise 2 morceaux. Quelle part de la planche a-t-il utilisée ?",
+          "choix": [
+            "deux quarts",
+            "deux tiers",
+            "un tiers"
+          ],
+          "reponse": 1,
+          "explication": "2 parts sur 3 parts égales : deux tiers."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-tiers-short",
+      "pas_avant": "2028-01-25",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_tiers",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-tiers",
+      "fichier": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-short.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-short-miniature.png",
+      "titre": "Le ruban des cadeaux : un tiers — CE1 #Shorts",
+      "accroche": "Je coupe un ruban en 3 morceaux égaux, pour mes 3 cadeaux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de tiers dans le ruban entier ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_tiers&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "un tiers",
+        "trois tiers",
+        "menuisier",
+        "planche",
+        "ruban",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Je coupe un ruban en 3 morceaux égaux, pour mes 3 cadeaux. Chaque morceau, c'est…",
+          "choix": [
+            "un tiers",
+            "un demi",
+            "un quart"
+          ],
+          "reponse": 0,
+          "explication": "3 parts égales : chacune est un tiers."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-unitaires",
+      "pas_avant": "2028-01-26",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_unitaires",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-paysage-miniature.png",
+      "titre": "Les tablettes du chocolatier : cinquième, sixième, dixième… — Ti Margo — épisode 5 · Maths CE1",
+      "accroche": "Mathis, le chocolatier, fabrique des tablettes au chocolat et à la vanille. Il les coupe en parts égales : en 5, en 6, en 8, ou en 10.\n\nDans cette vidéo :\n• le nombre du bas dit en combien de parts égales on coupe\n• il donne le nom de la part : cinquième, sixième, huitième, dixième\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_unitaires&display=simple\n\n🦎 Épisode 5 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tablettes du chocolatier"
+        ],
+        [
+          "00:14",
+          "Un cinquième"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cinquième",
+        "sixième",
+        "huitième",
+        "dixième",
+        "chocolatier",
+        "tablette",
+        "galette",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Comment s'appelle cette part ?",
+          "choix": [
+            "un sixième",
+            "un huitième",
+            "un dixième"
+          ],
+          "reponse": 1,
+          "explication": "8 parts égales : une part, c'est un huitième."
+        },
+        {
+          "t": "01:07",
+          "question": "Comment écrit-on un dixième ?",
+          "choix": [
+            "1 sur 10",
+            "10 sur 1",
+            "1 sur 5"
+          ],
+          "reponse": 0,
+          "explication": "Une part, en haut ; 10 parts égales, en bas."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-unitaires-short",
+      "pas_avant": "2028-01-26",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_unitaires",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-unitaires",
+      "fichier": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-short.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-short-miniature.png",
+      "titre": "La galette en six : cinquième, sixième, dixième… — CE1 #Shorts",
+      "accroche": "Mamie coupe une galette en 6 parts égales. Elle m'en donne une.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une pizza est coupée en 10 parts égales. Comment s'appelle une part ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_unitaires&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "cinquième",
+        "sixième",
+        "huitième",
+        "dixième",
+        "chocolatier",
+        "tablette",
+        "galette",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mamie coupe une galette en 6 parts égales. Elle m'en donne une. Quelle part de la galette ai-je ?",
+          "choix": [
+            "un cinquième",
+            "un huitième",
+            "un sixième"
+          ],
+          "reponse": 2,
+          "explication": "6 parts égales, une pour moi : un sixième."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-vocabulaire",
+      "pas_avant": "2028-01-27",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_vocabulaire",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-paysage-miniature.png",
+      "titre": "La fenêtre du vitrier : numérateur et dénominateur — Ti Margo — épisode 6 · Maths CE1",
+      "accroche": "Adam, le vitrier, pose des carreaux sur une fenêtre. La fenêtre a 4 carreaux. Il en a posé 3.\n\nDans cette vidéo :\n• en bas, le dénominateur : en combien de parts égales on coupe\n• en haut, le numérateur : combien de parts on prend\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_vocabulaire&display=simple\n\n🦎 Épisode 6 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La fenêtre du vitrier"
+        ],
+        [
+          "00:11",
+          "Trois quarts de la fenêtre"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:05",
+          "Question 2"
+        ],
+        [
+          "01:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "numérateur",
+        "dénominateur",
+        "vitrier",
+        "fenêtre",
+        "jeu",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Dans deux cinquièmes, quel est le dénominateur ?",
+          "choix": [
+            "5",
+            "2",
+            "7"
+          ],
+          "reponse": 0,
+          "explication": "Le dénominateur, c'est le nombre du bas : 5 parts égales."
+        },
+        {
+          "t": "01:05",
+          "question": "Dans trois huitièmes, quel est le numérateur ?",
+          "choix": [
+            "8",
+            "11",
+            "3"
+          ],
+          "reponse": 2,
+          "explication": "Le numérateur, c'est le nombre du haut : on prend 3 parts."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-vocabulaire-short",
+      "pas_avant": "2028-01-27",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_vocabulaire",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-vocabulaire",
+      "fichier": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-short.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-short-miniature.png",
+      "titre": "Les cases du jeu : numérateur et dénominateur — CE1 #Shorts",
+      "accroche": "Sur mon jeu, 4 cases sur 6 sont coloriées : quatre sixièmes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dans cinq huitièmes, quel est le numérateur ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_vocabulaire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "numérateur",
+        "dénominateur",
+        "vitrier",
+        "fenêtre",
+        "jeu",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Sur mon jeu, 4 cases sur 6 sont coloriées : quatre sixièmes. Quel est le dénominateur ?",
+          "choix": [
+            "4",
+            "6",
+            "2"
+          ],
+          "reponse": 1,
+          "explication": "Le dénominateur est en bas : 6 parts égales."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-representer",
+      "pas_avant": "2028-01-28",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_representer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-paysage-miniature.png",
+      "titre": "Le mur de la peintre : dessiner une fraction — Ti Margo — épisode 7 · Maths CE1",
+      "accroche": "Maya, la peintre, doit peindre trois cinquièmes de ce mur en bleu. Le mur est déjà partagé en 5 bandes égales.\n\nDans cette vidéo :\n• pour dessiner une fraction, je partage en autant de parts égales que le dénominateur\n• puis je colorie autant de parts que le numérateur\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_representer&display=simple\n\n🦎 Épisode 7 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le mur de la peintre"
+        ],
+        [
+          "00:11",
+          "D'abord le dénominateur"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "00:55",
+          "Question 2"
+        ],
+        [
+          "01:26",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "dessiner une fraction",
+        "colorier une fraction",
+        "peintre",
+        "mur",
+        "drapeau",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "Quel dessin montre deux quarts ? A, B, ou C ? Mets pause, et choisis !",
+          "choix": [
+            "4 parts, 1 coloriée",
+            "4 parts, 2 coloriées",
+            "2 parts, 2 coloriées"
+          ],
+          "reponse": 1,
+          "explication": "4 parts égales, 2 coloriées : deux quarts."
+        },
+        {
+          "t": "00:55",
+          "question": "Maya veut peindre deux tiers d'une porte, partagée en 3 bandes. Combien de bandes doit-elle peindre ?",
+          "choix": [
+            "3",
+            "1",
+            "2"
+          ],
+          "reponse": 2,
+          "explication": "Deux tiers : 2 bandes sur 3."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-representer-short",
+      "pas_avant": "2028-01-28",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_representer",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-representer",
+      "fichier": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-short-miniature.png",
+      "titre": "Le drapeau à colorier : dessiner une fraction — CE1 #Shorts",
+      "accroche": "Mon drapeau a 6 bandes égales. Je veux colorier cinq sixièmes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour colorier trois huitièmes d'une tablette, combien de carrés faut-il colorier ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_representer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "dessiner une fraction",
+        "colorier une fraction",
+        "peintre",
+        "mur",
+        "drapeau",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon drapeau a 6 bandes égales. Je veux colorier cinq sixièmes. Combien de bandes je colorie ?",
+          "choix": [
+            "5",
+            "6",
+            "1"
+          ],
+          "reponse": 0,
+          "explication": "Le numérateur, 5 : je colorie 5 bandes sur 6."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-jusqu-a-un",
+      "pas_avant": "2028-01-29",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_inferieure_1",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-paysage-miniature.png",
+      "titre": "La meule de la fromagère : les fractions jusqu'à un — Ti Margo — épisode 8 · Maths CE1",
+      "accroche": "Agathe, la fromagère, coupe une grande meule en 8 parts égales.\n\nDans cette vidéo :\n• toutes les parts, c'est un\n• le haut est plus petit que le bas ?\n• la fraction est plus petite que un\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_inferieure_1&display=simple\n\n🦎 Épisode 8 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La meule de la fromagère"
+        ],
+        [
+          "00:14",
+          "Huit huitièmes égale un"
+        ],
+        [
+          "00:32",
+          "Question 1"
+        ],
+        [
+          "01:00",
+          "Question 2"
+        ],
+        [
+          "01:29",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "fraction égale à un",
+        "plus petit que un",
+        "fromagère",
+        "meule",
+        "tarte",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:32",
+          "question": "Quelle fraction est égale à un ?",
+          "choix": [
+            "trois quarts",
+            "un demi",
+            "quatre quarts"
+          ],
+          "reponse": 2,
+          "explication": "Quatre quarts : toutes les parts. C'est un tout."
+        },
+        {
+          "t": "01:00",
+          "question": "Quelle part de la meule est vendue ?",
+          "choix": [
+            "quatre sixièmes",
+            "six quarts",
+            "deux sixièmes"
+          ],
+          "reponse": 0,
+          "explication": "6 parts égales, 4 vendues : quatre sixièmes."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-jusqu-a-un-short",
+      "pas_avant": "2028-01-29",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_inferieure_1",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-jusqu-a-un",
+      "fichier": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-short.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-short-miniature.png",
+      "titre": "La tarte entière : les fractions jusqu'à un — CE1 #Shorts",
+      "accroche": "Notre tarte a 5 parts égales. Nous les mangeons toutes les 5 !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trois tiers, est-ce plus petit que un, ou égal à un ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_inferieure_1&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "fraction égale à un",
+        "plus petit que un",
+        "fromagère",
+        "meule",
+        "tarte",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Notre tarte a 5 parts égales. Nous les mangeons toutes les 5 ! Quelle part de la tarte avons-nous mangée ?",
+          "choix": [
+            "un cinquième",
+            "cinq cinquièmes",
+            "quatre cinquièmes"
+          ],
+          "reponse": 1,
+          "explication": "Cinq cinquièmes : toute la tarte. Cinq cinquièmes égale un !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-comparer",
+      "pas_avant": "2028-01-30",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_comparer_meme_denominateur",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-paysage-miniature.png",
+      "titre": "Les gâteaux du cuisinier : comparer des fractions — Ti Margo — épisode 9 · Maths CE1",
+      "accroche": "Ravi, le cuisinier, a fait 2 gâteaux pareils, coupés en 6 parts égales. Léa mange deux sixièmes. Tom mange quatre sixièmes. Qui mange le plus ?\n\nDans cette vidéo :\n• quand le dénominateur est le même, les parts ont la même taille\n• je compare les numérateurs : plus de parts, plus grande fraction\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_meme_denominateur&display=simple\n\n🦎 Épisode 9 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les gâteaux du cuisinier"
+        ],
+        [
+          "00:15",
+          "Des parts de même taille"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des fractions",
+        "même dénominateur",
+        "cuisinier",
+        "gâteaux",
+        "mur peint",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Quelle fraction est la plus grande ?",
+          "choix": [
+            "cinq huitièmes",
+            "trois huitièmes",
+            "un huitième"
+          ],
+          "reponse": 0,
+          "explication": "Des huitièmes partout. 5 parts, c'est le plus."
+        },
+        {
+          "t": "01:07",
+          "question": "Quel signe entre deux cinquièmes et quatre cinquièmes ?",
+          "choix": [
+            ">",
+            "<",
+            "="
+          ],
+          "reponse": 1,
+          "explication": "2 parts, c'est moins que 4 parts : deux cinquièmes est plus petit."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-comparer-short",
+      "pas_avant": "2028-01-30",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_comparer_meme_denominateur",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-comparer",
+      "fichier": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-short-miniature.png",
+      "titre": "Les deux murs peints : comparer des fractions — CE1 #Shorts",
+      "accroche": "2 murs pareils, en 10 bandes. Sur le mien, sept dixièmes sont peints. Sur celui de ma sœur, neuf dixièmes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trois quarts ou un quart, lequel est le plus grand ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_meme_denominateur&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "comparer des fractions",
+        "même dénominateur",
+        "cuisinier",
+        "gâteaux",
+        "mur peint",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "2 murs pareils, en 10 bandes. Sur le mien, sept dixièmes sont peints. Sur celui de ma sœur, neuf dixièmes. Qui a peint le plus ?",
+          "choix": [
+            "moi",
+            "c'est pareil",
+            "ma sœur"
+          ],
+          "reponse": 2,
+          "explication": "Neuf dixièmes est plus grand que sept dixièmes : 9 bandes, c'est plus que 7."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-plus-on-partage",
+      "pas_avant": "2028-01-31",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_comparer_unitaires",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-paysage-miniature.png",
+      "titre": "Les crêpes de la crêpière : plus on partage, plus c'est petit — Ti Margo — épisode 10 · Maths CE1",
+      "accroche": "Anna, la crêpière, a 2 grandes crêpes pareilles. Elle partage la première entre 2 enfants, et la deuxième entre 8 enfants.\n\nDans cette vidéo :\n• quand le numérateur est un, plus le dénominateur est grand, plus la part est petite\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_unitaires&display=simple\n\n🦎 Épisode 10 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les crêpes de la crêpière"
+        ],
+        [
+          "00:12",
+          "Un demi ou un huitième"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:04",
+          "Question 2"
+        ],
+        [
+          "01:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des fractions",
+        "fractions unitaires",
+        "crêpière",
+        "crêpes",
+        "chocolat",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "Quelle part est la plus grande ?",
+          "choix": [
+            "un dixième",
+            "un tiers",
+            "un sixième"
+          ],
+          "reponse": 1,
+          "explication": "Un tiers : on a partagé en moins de parts. Les parts sont plus grosses."
+        },
+        {
+          "t": "01:04",
+          "question": "Quelle part est la plus petite ?",
+          "choix": [
+            "un dixième",
+            "un quart",
+            "un cinquième"
+          ],
+          "reponse": 0,
+          "explication": "10 parts, c'est le plus de parts. Chaque part est toute petite."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-plus-on-partage-short",
+      "pas_avant": "2028-01-31",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_comparer_unitaires",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-plus-on-partage",
+      "fichier": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-short.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-short-miniature.png",
+      "titre": "Le chocolat partagé : plus on partage, plus c'est petit — CE1 #Shorts",
+      "accroche": "Une tablette pour 4 enfants, ou la même tablette pour 6 enfants ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un cinquième ou un dixième, lequel est le plus grand ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_unitaires&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "comparer des fractions",
+        "fractions unitaires",
+        "crêpière",
+        "crêpes",
+        "chocolat",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Une tablette pour 4 enfants, ou la même tablette pour 6 enfants ? Dans quel groupe ai-je le plus gros morceau ?",
+          "choix": [
+            "avec 6 enfants",
+            "c'est pareil",
+            "avec 4 enfants"
+          ],
+          "reponse": 2,
+          "explication": "Un quart est plus grand qu'un sixième. Moins on est, plus le morceau est gros !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-ajouter",
+      "pas_avant": "2028-02-01",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_additionner",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-paysage-miniature.png",
+      "titre": "Le muret de la maçonne : ajouter et enlever des fractions — Ti Margo — épisode 11 · Maths CE1",
+      "accroche": "Fatou, la maçonne, monte un mur de 8 rangées. Lundi, elle monte trois huitièmes du mur. Mardi, deux huitièmes.\n\nDans cette vidéo :\n• même dénominateur : j'ajoute ou j'enlève les numérateurs\n• le dénominateur reste le même\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_additionner&display=simple\n\n🦎 Épisode 11 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le muret de la maçonne"
+        ],
+        [
+          "00:12",
+          "Ajouter des huitièmes"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:09",
+          "Question 2"
+        ],
+        [
+          "01:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ajouter des fractions",
+        "enlever des fractions",
+        "maçonne",
+        "mur",
+        "pizza",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Un quart plus deux quarts ?",
+          "choix": [
+            "trois huitièmes",
+            "deux quarts",
+            "trois quarts"
+          ],
+          "reponse": 2,
+          "explication": "Un quart plus deux quarts : trois quarts. On ajoute les numérateurs, pas les dénominateurs !"
+        },
+        {
+          "t": "01:09",
+          "question": "Quatre cinquièmes moins un cinquième ?",
+          "choix": [
+            "cinq cinquièmes",
+            "trois cinquièmes",
+            "quatre dixièmes"
+          ],
+          "reponse": 1,
+          "explication": "4 parts moins une part : trois cinquièmes."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-ajouter-short",
+      "pas_avant": "2028-02-01",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_additionner",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-ajouter",
+      "fichier": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-short.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-short-miniature.png",
+      "titre": "La pizza du soir : ajouter et enlever des fractions — CE1 #Shorts",
+      "accroche": "J'ai mangé deux sixièmes de la pizza, et papa trois sixièmes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : sept dixièmes moins deux dixièmes, cela fait combien ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_additionner&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "ajouter des fractions",
+        "enlever des fractions",
+        "maçonne",
+        "mur",
+        "pizza",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "J'ai mangé deux sixièmes de la pizza, et papa trois sixièmes. Quelle part de la pizza avons-nous mangée ?",
+          "choix": [
+            "cinq sixièmes",
+            "cinq douzièmes",
+            "un sixième"
+          ],
+          "reponse": 0,
+          "explication": "Deux sixièmes plus trois sixièmes : cinq sixièmes. Le dénominateur ne change pas !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-complement",
+      "pas_avant": "2028-02-02",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_complement_1",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-paysage-miniature.png",
+      "titre": "Le champ du maraîcher : ce qui manque pour faire un — Ti Margo — épisode 12 · Maths CE1",
+      "accroche": "Paul, le maraîcher, plante son champ. Le champ a 4 rangs égaux. Il en a planté 3 : trois quarts.\n\nDans cette vidéo :\n• le tout, c'est toutes les parts\n• pour trouver ce qui manque, je cherche combien de parts il faut encore pour faire le tout\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_complement_1&display=simple\n\n🦎 Épisode 12 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le champ du maraîcher"
+        ],
+        [
+          "00:11",
+          "Ce qui reste à planter"
+        ],
+        [
+          "00:33",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compléter à un",
+        "ce qui manque",
+        "maraîcher",
+        "champ",
+        "bouteille",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:33",
+          "question": "Paul a récolté deux cinquièmes des salades. Combien reste-t-il à récolter ?",
+          "choix": [
+            "trois cinquièmes",
+            "deux cinquièmes",
+            "cinq cinquièmes"
+          ],
+          "reponse": 0,
+          "explication": "Cinq cinquièmes, c'est tout. Il en a récolté 2 ; il en reste 3."
+        },
+        {
+          "t": "01:07",
+          "question": "Il a arrosé cinq huitièmes du champ. Combien reste-t-il à arroser ?",
+          "choix": [
+            "cinq huitièmes",
+            "huit cinquièmes",
+            "trois huitièmes"
+          ],
+          "reponse": 2,
+          "explication": "5 + 3, 8. Il reste trois huitièmes."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-complement-short",
+      "pas_avant": "2028-02-02",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_complement_1",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-complement",
+      "fichier": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-short.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-short-miniature.png",
+      "titre": "La bouteille de jus : ce qui manque pour faire un — CE1 #Shorts",
+      "accroche": "Ma bouteille a 10 graduations égales. J'ai bu sept dixièmes.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un tiers de la tarte est mangé. Combien en reste-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_complement_1&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "compléter à un",
+        "ce qui manque",
+        "maraîcher",
+        "champ",
+        "bouteille",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Ma bouteille a 10 graduations égales. J'ai bu sept dixièmes. Combien de la bouteille reste-t-il ?",
+          "choix": [
+            "sept dixièmes",
+            "trois dixièmes",
+            "un dixième"
+          ],
+          "reponse": 1,
+          "explication": "7 + 3, 10. Il reste trois dixièmes."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-defi",
+      "pas_avant": "2028-02-03",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-paysage-miniature.png",
+      "titre": "Les défis du glacier : le défi des fractions — Ti Margo — épisode 13 · Maths CE1",
+      "accroche": "Léon, le glacier, a un défi pour moi. Son bac de glace est partagé en 4 parts égales. Est-ce que deux quarts, c'est un demi ?\n\nDans cette vidéo :\n• une même part peut avoir plusieurs noms : un demi, c'est deux quarts, ou trois sixièmes\n• le dessin m'aide à voir\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_defi&display=simple\n\n🦎 Épisode 13 de la série Les fractions de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les défis du glacier"
+        ],
+        [
+          "00:13",
+          "Deux quarts égale un demi"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "fractions égales",
+        "la moitié",
+        "glacier",
+        "glace",
+        "pizza",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Combien de sixièmes font un tiers ?",
+          "choix": [
+            "3",
+            "2",
+            "6"
+          ],
+          "reponse": 1,
+          "explication": "Je coupe le bac en 3, puis chaque part en 2. Un tiers, c'est deux sixièmes."
+        },
+        {
+          "t": "01:07",
+          "question": "Le bac de vanille a 8 parts égales. Léon en vend la moitié. Combien de parts vend-il ?",
+          "choix": [
+            "4",
+            "2",
+            "8"
+          ],
+          "reponse": 0,
+          "explication": "La moitié de 8 parts, c'est 4 parts. Quatre huitièmes, c'est un demi."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fra-ce1-defi-short",
+      "pas_avant": "2028-02-03",
+      "notionId": "fraction",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_fraction_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fra-ce1-defi",
+      "fichier": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-short-miniature.png",
+      "titre": "La pizza géante : le défi des fractions — CE1 #Shorts",
+      "accroche": "Une pizza géante, coupée en 10 parts égales. Je veux en manger la moitié.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de huitièmes font un quart ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #ce1",
+      "tags": [
+        "défi",
+        "fractions égales",
+        "la moitié",
+        "glacier",
+        "glace",
+        "pizza",
+        "fractions",
+        "fraction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Une pizza géante, coupée en 10 parts égales. Je veux en manger la moitié. Combien de parts dois-je prendre ?",
+          "choix": [
+            "2",
+            "10",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "La moitié de 10 parts, c'est 5 parts. Cinq dixièmes, un demi !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
     }
   ]
 }

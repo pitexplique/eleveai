@@ -22911,5 +22911,239 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=cp&matiere=maths&notion=algorithmique&microId=cp_algo_defi&display=simple"
+ },
+ "margo-fra-ce1-partage": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-paysage-miniature.vignette.webp",
+  "titre": "La pizza du pizzaïolo : partager en parts égales — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_partage&display=simple"
+ },
+ "margo-fra-ce1-partage-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-partage/eleveai-maths-margo-fra-ce1-partage-short-miniature.vignette.webp",
+  "titre": "Le gâteau des deux frères : partager en parts égales — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_partage&display=simple"
+ },
+ "margo-fra-ce1-demi": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-paysage-miniature.vignette.webp",
+  "titre": "La baguette du boulanger : un demi, la moitié — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_demi&display=simple"
+ },
+ "margo-fra-ce1-demi-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-demi/eleveai-maths-margo-fra-ce1-demi-short-miniature.vignette.webp",
+  "titre": "La pomme coupée : un demi, la moitié — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_demi&display=simple"
+ },
+ "margo-fra-ce1-quart": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-paysage-miniature.vignette.webp",
+  "titre": "Le potager de la jardinière : un quart — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_quart&display=simple"
+ },
+ "margo-fra-ce1-quart-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-quart/eleveai-maths-margo-fra-ce1-quart-short-miniature.vignette.webp",
+  "titre": "La pizza en quatre : un quart — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_quart&display=simple"
+ },
+ "margo-fra-ce1-tiers": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-paysage-miniature.vignette.webp",
+  "titre": "La planche du menuisier : un tiers — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_tiers&display=simple"
+ },
+ "margo-fra-ce1-tiers-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-tiers/eleveai-maths-margo-fra-ce1-tiers-short-miniature.vignette.webp",
+  "titre": "Le ruban des cadeaux : un tiers — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_tiers&display=simple"
+ },
+ "margo-fra-ce1-unitaires": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-paysage-miniature.vignette.webp",
+  "titre": "Les tablettes du chocolatier : cinquième, sixième, dixième… — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_unitaires&display=simple"
+ },
+ "margo-fra-ce1-unitaires-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-unitaires/eleveai-maths-margo-fra-ce1-unitaires-short-miniature.vignette.webp",
+  "titre": "La galette en six : cinquième, sixième, dixième… — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_unitaires&display=simple"
+ },
+ "margo-fra-ce1-vocabulaire": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-paysage-miniature.vignette.webp",
+  "titre": "La fenêtre du vitrier : numérateur et dénominateur — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_vocabulaire&display=simple"
+ },
+ "margo-fra-ce1-vocabulaire-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-vocabulaire/eleveai-maths-margo-fra-ce1-vocabulaire-short-miniature.vignette.webp",
+  "titre": "Les cases du jeu : numérateur et dénominateur — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_vocabulaire&display=simple"
+ },
+ "margo-fra-ce1-representer": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-paysage-miniature.vignette.webp",
+  "titre": "Le mur de la peintre : dessiner une fraction — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_representer&display=simple"
+ },
+ "margo-fra-ce1-representer-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-representer/eleveai-maths-margo-fra-ce1-representer-short-miniature.vignette.webp",
+  "titre": "Le drapeau à colorier : dessiner une fraction — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_representer&display=simple"
+ },
+ "margo-fra-ce1-jusqu-a-un": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-paysage-miniature.vignette.webp",
+  "titre": "La meule de la fromagère : les fractions jusqu'à un — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_inferieure_1&display=simple"
+ },
+ "margo-fra-ce1-jusqu-a-un-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-jusqu-a-un/eleveai-maths-margo-fra-ce1-jusqu-a-un-short-miniature.vignette.webp",
+  "titre": "La tarte entière : les fractions jusqu'à un — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_inferieure_1&display=simple"
+ },
+ "margo-fra-ce1-comparer": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les gâteaux du cuisinier : comparer des fractions — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_meme_denominateur&display=simple"
+ },
+ "margo-fra-ce1-comparer-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-comparer/eleveai-maths-margo-fra-ce1-comparer-short-miniature.vignette.webp",
+  "titre": "Les deux murs peints : comparer des fractions — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_meme_denominateur&display=simple"
+ },
+ "margo-fra-ce1-plus-on-partage": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-paysage-miniature.vignette.webp",
+  "titre": "Les crêpes de la crêpière : plus on partage, plus c'est petit — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_unitaires&display=simple"
+ },
+ "margo-fra-ce1-plus-on-partage-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-plus-on-partage/eleveai-maths-margo-fra-ce1-plus-on-partage-short-miniature.vignette.webp",
+  "titre": "Le chocolat partagé : plus on partage, plus c'est petit — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_comparer_unitaires&display=simple"
+ },
+ "margo-fra-ce1-ajouter": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-paysage-miniature.vignette.webp",
+  "titre": "Le muret de la maçonne : ajouter et enlever des fractions — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_additionner&display=simple"
+ },
+ "margo-fra-ce1-ajouter-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-ajouter/eleveai-maths-margo-fra-ce1-ajouter-short-miniature.vignette.webp",
+  "titre": "La pizza du soir : ajouter et enlever des fractions — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_additionner&display=simple"
+ },
+ "margo-fra-ce1-complement": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-paysage-miniature.vignette.webp",
+  "titre": "Le champ du maraîcher : ce qui manque pour faire un — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_complement_1&display=simple"
+ },
+ "margo-fra-ce1-complement-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-complement/eleveai-maths-margo-fra-ce1-complement-short-miniature.vignette.webp",
+  "titre": "La bouteille de jus : ce qui manque pour faire un — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_complement_1&display=simple"
+ },
+ "margo-fra-ce1-defi": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-paysage-miniature.vignette.webp",
+  "titre": "Les défis du glacier : le défi des fractions — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_defi&display=simple"
+ },
+ "margo-fra-ce1-defi-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-fraction-defi/eleveai-maths-margo-fra-ce1-defi-short-miniature.vignette.webp",
+  "titre": "La pizza géante : le défi des fractions — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_defi&display=simple"
  }
 }

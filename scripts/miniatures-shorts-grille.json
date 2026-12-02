@@ -3871,5 +3871,300 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-fra-ce1-partage-short": {
+    "question": [
+      "Maman coupe un gâteau",
+      "pour mon frère et moi :"
+    ],
+    "accroche": "QUELLE DÉCOUPE EST JUSTE ?",
+    "calcul": [
+      [
+        "1 grosse, 1 petite ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 moitiés égales ?",
+        "jaune",
+        85
+      ],
+      [
+        "3 parts ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-demi-short": {
+    "question": [
+      "Je coupe ma pomme",
+      "en deux parts égales :"
+    ],
+    "accroche": "QUELLE PART A-T-ELLE ?",
+    "calcul": [
+      [
+        "un demi ?",
+        "jaune",
+        85
+      ],
+      [
+        "un quart ?",
+        "jaune",
+        85
+      ],
+      [
+        "la pomme entière ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-quart-short": {
+    "question": [
+      "Ma pizza en 4 parts égales,",
+      "j'en mange une :"
+    ],
+    "accroche": "QUELLE PART AI-JE MANGÉE ?",
+    "calcul": [
+      [
+        "un demi ?",
+        "jaune",
+        110
+      ],
+      [
+        "un tiers ?",
+        "jaune",
+        110
+      ],
+      [
+        "un quart ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-tiers-short": {
+    "question": [
+      "Un ruban coupé",
+      "en 3 morceaux égaux :"
+    ],
+    "accroche": "QUEL NOM POUR UN MORCEAU ?",
+    "calcul": [
+      [
+        "un tiers ?",
+        "jaune",
+        110
+      ],
+      [
+        "un demi ?",
+        "jaune",
+        110
+      ],
+      [
+        "un quart ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-unitaires-short": {
+    "question": [
+      "Une galette en 6 parts,",
+      "Mamie m'en donne une :"
+    ],
+    "accroche": "QUELLE PART AI-JE ?",
+    "calcul": [
+      [
+        "un cinquième ?",
+        "jaune",
+        85
+      ],
+      [
+        "un huitième ?",
+        "jaune",
+        85
+      ],
+      [
+        "un sixième ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-vocabulaire-short": {
+    "question": [
+      "4 cases sur 6",
+      "sont coloriées :"
+    ],
+    "accroche": "QUEL EST LE DÉNOMINATEUR ?",
+    "calcul": [
+      [
+        "4 ? 6 ? 2 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-representer-short": {
+    "question": [
+      "6 bandes égales,",
+      "je veux cinq sixièmes :"
+    ],
+    "accroche": "COMBIEN DE BANDES ?",
+    "calcul": [
+      [
+        "5 ? 6 ? 1 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-jusqu-a-un-short": {
+    "question": [
+      "Notre tarte en 5 parts,",
+      "nous mangeons tout :"
+    ],
+    "accroche": "QUELLE PART MANGÉE ?",
+    "calcul": [
+      [
+        "un cinquième ?",
+        "jaune",
+        85
+      ],
+      [
+        "cinq cinquièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "quatre cinquièmes ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-comparer-short": {
+    "question": [
+      "Moi : sept dixièmes,",
+      "ma sœur : neuf dixièmes :"
+    ],
+    "accroche": "QUI A PEINT LE PLUS ?",
+    "calcul": [
+      [
+        "moi ?",
+        "jaune",
+        85
+      ],
+      [
+        "c'est pareil ?",
+        "jaune",
+        85
+      ],
+      [
+        "ma sœur ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-plus-on-partage-short": {
+    "question": [
+      "Une tablette pour 4,",
+      "ou pour 6 enfants :"
+    ],
+    "accroche": "OÙ EST LE PLUS GROS ?",
+    "calcul": [
+      [
+        "avec 6 enfants ?",
+        "jaune",
+        85
+      ],
+      [
+        "c'est pareil ?",
+        "jaune",
+        85
+      ],
+      [
+        "avec 4 enfants ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-ajouter-short": {
+    "question": [
+      "Moi : deux sixièmes,",
+      "papa : trois sixièmes :"
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "cinq sixièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "cinq douzièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "un sixième ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-complement-short": {
+    "question": [
+      "10 graduations,",
+      "j'ai bu sept dixièmes :"
+    ],
+    "accroche": "COMBIEN EN RESTE-T-IL ?",
+    "calcul": [
+      [
+        "sept dixièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "trois dixièmes ?",
+        "jaune",
+        85
+      ],
+      [
+        "un dixième ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fra-ce1-defi-short": {
+    "question": [
+      "Une pizza en 10 parts,",
+      "j'en veux la moitié :"
+    ],
+    "accroche": "COMBIEN DE PARTS ?",
+    "calcul": [
+      [
+        "2 ? 10 ? 5 ?",
+        "jaune",
+        120
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
