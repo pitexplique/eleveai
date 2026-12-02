@@ -878,6 +878,51 @@ la plus longue, soit en laissant `carte_choix` mesurer les trois **ensemble** av
 poser la première. ⏳ C'est une correction de **socle**, donc une décision ; elle
 périmerait les planches, et le `md5sum` dira alors qu'elle n'est **pas** diagnostique.
 
+### ✅✅✅ 9.8ter LE DÉFAUT N° 5 EST FERMÉ — PAR LE CONTENU, PAS PAR LE SOCLE (02/12)
+
+⭐⭐ **Frédéric a tranché, et sa décision vaut mieux que le remède que le chef et moi
+envisagions** : « **dans les QCM mets les réponses au choix, pas l'explication** ».
+Nous parlions de modifier `carte_choix()` — une correction de **socle**, qui déplace
+des pixels, périme les planches **et concerne aussi les 16 vidéos de dérivation**.
+**Des cartes courtes ne rapetissent pas** : il n'y a plus rien à corriger dans le socle.
+
+**FAIT** : 31 cartes allégées sur 31 · 16 clips de voix sur 16, **149 mots retirés** ·
+18 questions sur 18 gardent **trois cartes**, **0 doublon**, et les 18 clips portent
+toujours les « A : / B : / C : » que `q_montrer_choix` va chercher.
+⛔ **Deux exceptions, et elles sont voulues** : `lim_point Q04 B` (« −∞ d'un côté,
++∞ de l'autre » — la virgule fait partie de **la réponse**) et `lim_defi Q04` (la
+question porte sur **les étapes**, donc les trois cartes *sont* les réponses).
+
+**MESURÉ SUR L'ÉTAT CORRIGÉ**, 12 journaux sur 12 :
+
+| | avant | après |
+|---|---|---|
+| cartes rapetissées | beaucoup, écart large | **3 sur 54**, toutes sur `e6 04-question` |
+| leurs facteurs | la bonne réponse seule en grand | **0,59 · 0,61 · 0,62 — écart 1,05×** |
+| ⭐ **questions devinables à la taille** | **17 sur 18** | ✅ **0 sur 18** |
+| clips à contraste > 1,35× | 4 | **2** |
+
+⭐ Les 3 cartes qui rapetissent encore sont celles de la question « quelles étapes ? »,
+gardées entières : **elles rapetissent ENSEMBLE**, à 5 % près. Rien ne dépasse.
+⭐ Et les 2 contrastes restants ne sont **pas** des fuites : `e6 04-question` compare
+une carte à un bloc de texte voisin (familles différentes), et `e4 07b` est le mineur
+connu, **lisible**.
+
+### ⛔⛔ ET L'ALLÉGEMENT A SORTI UN DÉFAUT FRANC, QUE L'AUDIT A ATTRAPÉ
+En retirant « le haut est de degré **2** » de la voix de `e3 04-question`, j'ai
+supprimé **le seul « 2 » que la voix prononçait** — alors que l'écran affiche encore
+la courbe de rappel `(2x + 1)/x`. `AUDIT-ABSENT` a crié : **un nombre à l'écran que
+la voix ne dit jamais**.
+⭐⭐ **Et l'instrument avait raison au-delà de la coïncidence** : ce « 2 » ne couvrait
+la courbe de rappel que **par hasard**. La vraie situation, vraie **avant comme
+après**, c'est qu'un écran de question montrait la courbe d'une **autre** fonction
+que celle de la question, et que **la voix ne la nommait pas**. Un objet muet à côté
+d'un énoncé est une confusion, pas un décor.
+⭐ **Remède : on ALLONGE** (règle n° 3) — la voix nomme désormais la courbe de rappel
+et sa limite, **+25 mots**. Épisode re-synthétisé, et `AUDIT-ABSENT` revient à **0**.
+⛔ Le réflexe inverse — poser `sans_audit` sur l'étiquette — aurait **fait taire le
+garde** au lieu de corriger l'écran. C'est la tentation que toute cette note combat.
+
 ### ⚠️ L'ÉCART À MA PRÉDICTION, ET IL EST INSTRUCTIF
 `manim/poste2/.prediction-ecrans-limites.txt` (commit `b2f3c8687`, écrite **avant** la
 première image) annonçait **7 ou 8 francs sur 102**, « en majorité la cause 4 (un texte
