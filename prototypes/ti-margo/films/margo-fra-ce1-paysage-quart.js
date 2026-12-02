@@ -145,7 +145,7 @@ FILMS['quart']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question'), ra=dit('04b-reponse'), rb=dit('05b-reponse');
   qa('Question !'); const phrase1=[qa('Sur quel potager la part coloriée'),qa('est-elle un quart ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Combien de quarts'),qb('dans le potager entier ?')];
+  qb('Question !'); const phrase2=[qb('Combien de quarts dans le potager entier ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
   ra('Réponse A !'); const rep1=[phraseE(`4${NBp3}parts égales, une coloriée${NBp3}:`,[mr1('Quatre'),mr1('égales'),mr1('une'),mr1('coloriée')]),ra.jusque('un')('un quart.')];
   rb('Réponse B !'); const rep2=[phraseE(`4${NBp3}quarts font le potager entier.`,[tQuatre2r,mr2('font'),mr2('le'),mr2('potager'),tEntier2])];
