@@ -227,3 +227,55 @@ agir · les 2 `sous()` et 3 `pose()` entre 0,72 et 0,74, où couper coûterait u
 
 ⛔ Ensuite, plus d'alarmes : **les 102 écrans à l'image**. C'est là que les 12
 défauts de la dérivation ont été trouvés, invisibles à 14 familles de marqueurs.
+
+---
+
+## ⛔ Addendum 17:50 — mon ordre était mal fait, et deux lignes manquent
+
+Recompté : **53 alarmes · 17 sous 0,75 · 0 BORD · 12/12 frais**. La baisse de 20 à
+17 est **exactement** les trois lignes du théorème de `e6`. Geste 1 fait et mesuré.
+
+### Ce que le total cachait
+
+Mon ordre portait **trois gestes** qui comptaient en vérité **dix lignes**. Résultat
+ligne par ligne : **un geste fait**, un **tenté pour 0,01 de gain** et honnêtement
+rapporté, et un **jamais exécuté, jamais mentionné** — trois textes nommés, aucun
+touché :
+
+    e1 04b-reponse  col()  0,66   la raison, pire alarme non-carte de la serie
+    e6 04-question  col()  0,69   l'enonce, plus petit que les cartes qu'il commande
+    e4 07-question  col()  0,73   -> RELACHE, voir ci-dessous
+
+⛔⛔ **Le total ne pouvait pas le dire, et la session ne mentait pas.** C'est la règle
+de l'instrument qui dit combien il a regardé, appliquée à un **ordre** : quand il
+porte plusieurs lignes, il revient **ligne par ligne, mesure avant et après**, et
+**les lignes se numérotent** pour qu'aucune ne disparaisse dans un « geste 2 ».
+
+### Et ma propre contradiction, dans le même message
+
+J'ai écrit « laisse ce qui est entre 0,72 et 0,74 » et, trois lignes plus haut,
+ordonné un **0,73**. **Mon seuil n'était pas le même dans les deux moitiés d'un
+seul message** — une session qui obéit à la lettre ne peut pas obéir aux deux.
+`e4 07-question` est relâché. **Un ordre se relit contre lui-même, comme une mesure.**
+
+### Le levier de `col()`, vérifié avant de redemander
+
+    lim_ecrans.py:373   self._rapetisse(mob, BORD_X - xl, "col()")
+                        mob.scale_to_fit_width(BORD_X - xl)
+
+Comme `para()` : la largeur du groupe est celle de **sa plus longue ligne**, et tout
+le bloc prend une échelle commune. Couper la plus longue remonte tout le bloc, sans
+toucher au socle et sans perdre un mot.
+
+### Les finales : geste abandonné, sur sa mesure
+
+0,01 à 0,02 de gain. Cause donnée par elle : l'échelle est fixée par le plus long et
+plusieurs points sont presque aussi longs — couper le premier laisse le second
+décider. **Un levier réel et petit n'est pas un levier.** On n'y revient plus.
+
+### Reste à faire
+
+1. Les **deux** `col()` maintenus (0,66 et 0,69), en coupant la ligne la plus longue.
+2. Les 12 planches, par le bon mécanisme — un `&` de shell en avait tué un après
+   40 octets, « 0 planche » qui se présentait comme un succès.
+3. **Les 102 écrans à l'image, un par un.** C'est là que ça se joue désormais.
