@@ -496,3 +496,55 @@ posée à Frédéric est bien fondée.**
 Les cartes 500/499/125 à la même taille, les deux lignes rouges égales et lisibles,
 la fuite de `e5 04-question` disparue de l'écran même où l'élève choisit, le « 1,8 »
 retiré du mur de `e4 05`. **Le 2,17× illisible du matin est mort.**
+
+---
+
+## ⚖️ Addendum 18:50 — les quatre arbitrages de la relecture, et le critère qui les sépare
+
+Dix écrans relus sur 102, quatre points trouvés, tous classés mineurs par la
+session. Mes décisions, et **la raison de chacune**, parce que c'est le critère qui
+compte et pas le verdict.
+
+### 1. `e1 07b-reponse` « 100 fois plus petit » → **CORRIGÉ**
+
+Recalculé : le rapport entre e⁻¹⁰ et e⁻⁵ vaut **e⁵ = 148,41**. « 100 fois »
+sous-estime de **33 %**. La session l'avait classé « à lire », comme un choix de
+registre. Je ne la suis pas : **dans une vidéo de terminale, un nombre énoncé doit
+être vrai.** Un élève qui vérifie trouve la vidéo fausse, et ça coûte la confiance
+d'un coup.
+
+⭐ Remède qui garde tout : **« plus de cent fois plus petit »** — exact, garde le
+nombre rond et sa force, trois mots. Un clip de voix, les marques de `e1`, son rendu.
+
+### 2. `e1 02-idee`, le couloir ambre devant l'axe → **NON**
+
+⛔ Mesuré avant de trancher : `g_couloir` est appelé par **10 des 12 épisodes**. Un
+z-index dans le socle re-rend et fait relire presque toute la série — pour un défaut
+où **les maths sont exactes** (la bande ε est symétrique autour de L, vérifié dans la
+source par la session avant de juger) et où tout reste lisible. **Le prix est hors de
+proportion avec le gain.**
+
+### 3. `e1 06-piege`, l'étiquette traversée par sa courbe → **NON**
+
+Même famille que les trois de la dérivation, **classées mineures là-bas**. On reste
+cohérent avec ce qui est déjà en ligne : ce qui a été jugé acceptable sur une série
+servie ne devient pas bloquant sur la suivante. `_g_etiq` ne compare qu'aux textes,
+c'est une limite connue de l'instrument, pas un défaut neuf.
+
+### 4. `e1 04b-reponse`, le bloc qui colle au suivant → **OUI**
+
+⭐ **Le critère qui le sépare des deux précédents** : c'est une **régression du
+travail d'aujourd'hui**, pas un mineur préexistant. La session a échangé un problème
+de taille contre un problème d'espacement. Ce qu'on a cassé aujourd'hui se répare ;
+ce qui était là avant et ne gêne pas l'élève attend la série suivante.
+
+### L'ordre : relecture en parallèle, LECTURE SEULE
+
+92 écrans restants à 10 par tour font neuf tours. Répartition par territoires
+d'épisodes disjoints : `e1` à la session (elle y écrit), `e2`-`e3`, `e4`-`e5`, et
+`e6`+`s1`+`s2` à trois lecteurs.
+
+⛔ Trois règles non négociables pour les lecteurs : **ils lisent, ils n'écrivent
+pas** (un défaut se signale, il ne se répare pas) · **même relevé** que la session,
+avec le voisin à retrouver et son dénominateur · **les fautes de mathématiques
+recalculées**, pas relues — le seul défaut qu'aucun instrument ne verra jamais.
