@@ -788,14 +788,16 @@ de la note voisine avait fait pour `RECOUVREMENT`, déclaré orphelin alors qu'i
 ### ⏳⏳ 9.8 LES ÉCRANS REGARDÉS — 12 SUR 45, ET CE QUE ÇA A DONNÉ (02/12, ~00:15)
 
 ⛔ **La portée d'abord, parce qu'un compte sans son dénominateur ne vaut rien :**
-**15 écrans regardés à l'image sur les 45** de E4, E5, E6 — et **0 sur les 57** de
+**24 écrans regardés à l'image sur les 45** de E4, E5, E6 — et **0 sur les 57** de
 E1, E2, E3, S1, S2 (proposés à une fille, `task_0f927d8c`).
-**Lesquels** : E4 `02-idee` · `04b` · `07-question` · `07b` · `09b` (5) · E5
-`01-situation` · `04b` · `06-piege` · `07b` · `09b` (5) · E6 `02-idee` · `04b` ·
-`06-piege` · `07b` · `09b` (5).
-⏳ **Les 30 restants** : les `00-garde`, `03-theoreme`, `05-appliquer`, `08-rediger`,
-`09-defi`, `10-finale`, `11-abonne` des trois, plus `01-situation` de E4/E6,
-`07-question` de E5/E6 et `04-question` des trois.
+**Lesquels** : **E4** `01-situation` · `02-idee` · `04-question` · `04b` ·
+`05-appliquer` · `07-question` · `07b` · `09-defi` · `09b` (9) · **E5**
+`01-situation` · `02-idee` · `04b` · `05-appliquer` · `06-piege` · `07b` · `09b` (7) ·
+**E6** `01-situation` · `02-idee` · `04-question` · `04b` · `05-appliquer` ·
+`06-piege` · `07b` · `09b` (8).
+⏳ **Les 21 restants, nommés** : les `00-garde`, `03-theoreme`, `08-rediger`,
+`10-finale`, `11-abonne` des trois (15), plus E5 `04-question`, E5 `07-question`,
+E5 `09-defi`, E6 `07-question`, E6 `09-defi`, E4 `06-piege` (6).
 ⭐ Choisis parce que la série voisine avait **10 de ses 12 défauts sur des écrans de
 réponse** : c'est l'échantillon à plus fort rendement, **pas** un échantillon complet.
 
@@ -807,8 +809,11 @@ réponse** : c'est l'échantillon à plus fort rendement, **pas** un échantillo
 | ⚠️ 4. mineur | e4 `07b-reponse` | contraste **1,37×**, mais **les deux lignes restent lisibles** | non |
 | ⚠️ 5. mineur | e5 `04b-reponse` | **l'asymptote y = 2 n'est pas étiquetée sur l'axe**, alors que E6 étiquette bien son 500. La valeur est dite dans le texte à côté | non |
 | ⚠️ 6. mineur | e4 `02-idee` | « 120 » et « 100 » se touchent presque sur l'axe des ordonnées | non |
+| ⛔ **7. FRANC** | **e4 `05-appliquer`** | ⛔⛔ **la lecture « 1,8 » du marcheur est TRAVERSÉE par le mur ambre de x = 2**, et elle se cogne à la graduation « 2 » : **trois objets au même endroit**, le nombre se lit « 1 \| 8 ». ⭐ **C'est la CAUSE 4** — deux objets chacun dans le cadre, l'un sur l'autre | ⛔ **non** |
+| ⚠️ 8. mineur | e4 `01-situation` | l'étiquette d'axe « temps (min) » est **traversée par le point orange** du marcheur. Même famille que les 3 étiquettes traversées de la dérivation, classées mineures là-bas | non |
+| ⚠️ 9. mineur | e5 `05-appliquer` | l'asymptote **y = 3 n'est pas étiquetée** sur l'axe — ⚠️ et c'est une **incohérence INTERNE à E5** : son `02-idee` étiquette bien son `100`, son `04b` et son `05-appliquer` non | non |
 
-⭐⭐ **LE CHIFFRE QUI RÉPOND À LA QUESTION DU CHEF : 3 défauts francs sur 3 sont
+⭐⭐ **LE CHIFFRE QUI RÉPOND À LA QUESTION DU CHEF : 4 défauts francs sur 4 sont
 INVISIBLES aux 16 familles de marqueurs** — le dry run rendait **0 défaut franc sur
 126 écrans** au moment où je les ai vus. **L'œil était nécessaire, et il l'était pour
 la totalité des francs.**
@@ -881,7 +886,7 @@ diagnostique, et c'est l'auteur qui se trompait — pas la planche.
 | WAV | ✅ **126 clips**, 4 727,1 s | 126 |
 | fichiers de marques | ✅ **12**, 11 347 marques, 0 faute | 12 |
 | planches `-ql` | ✅ **12**, puis E4/E5/E6 refaites | 12 |
-| écrans regardés à l'image | ⏳ **15** (3 francs, 3 mineurs) | 102 autorisés sur 126 |
+| écrans regardés à l'image | ⏳ **24** (4 francs, 5 mineurs) | 102 autorisés sur 126 |
 | HD | ⏳ 0 | 12 |
 
 ---
