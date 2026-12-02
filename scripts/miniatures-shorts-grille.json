@@ -4166,5 +4166,195 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "6e-mediatrice-definition-short": {
+    "question": [
+      "Au milieu, penché :",
+      "médiatrice ?"
+    ],
+    "calcul": [
+      [
+        "planche de 2 m",
+        "blanc",
+        170
+      ],
+      [
+        "support à 1 m, penché",
+        "jaune",
+        140
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-mediatrice-construire-short": {
+    "question": [
+      "Segment de 10 cm :",
+      "quel écart ?"
+    ],
+    "calcul": [
+      [
+        "compas à 3 cm ?",
+        "rouge",
+        160
+      ],
+      [
+        "les arcs se croisent ?",
+        "jaune",
+        140
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-mediatrice-propriete-short": {
+    "question": [
+      "À 9 m de chacun :",
+      "au milieu ?"
+    ],
+    "calcul": [
+      [
+        "9 m et 9 m",
+        "blanc",
+        180
+      ],
+      [
+        "forcément au milieu ?",
+        "jaune",
+        140
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-mediatrice-probleme-short": {
+    "question": [
+      "Roue cassée :",
+      "où est le centre ?"
+    ],
+    "calcul": [
+      [
+        "1 seule médiatrice",
+        "blanc",
+        160
+      ],
+      [
+        "ça suffit ?",
+        "jaune",
+        180
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-mediatrice-defi-short": {
+    "question": [
+      "Goûter pour 3 :",
+      "où le poser ?"
+    ],
+    "calcul": [
+      [
+        "4 m, 4 m, 10 m",
+        "blanc",
+        160
+      ],
+      [
+        "au milieu de deux ?",
+        "rouge",
+        150
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-bissectrice-definition-short": {
+    "question": [
+      "Tarte de 80° :",
+      "partage juste ?"
+    ],
+    "calcul": [
+      [
+        "50° et 30° ?",
+        "rouge",
+        170
+      ],
+      [
+        "deux parts égales ?",
+        "jaune",
+        150
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-bissectrice-construire-short": {
+    "question": [
+      "Angle de 100° :",
+      "bissectrice à 45° ?"
+    ],
+    "calcul": [
+      [
+        "45° et 55°",
+        "blanc",
+        180
+      ],
+      [
+        "égaux ?",
+        "jaune",
+        190
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-bissectrice-probleme-short": {
+    "question": [
+      "Bissectrice à 70° :",
+      "quelle ouverture ?"
+    ],
+    "calcul": [
+      [
+        "70° avec un bord",
+        "blanc",
+        160
+      ],
+      [
+        "ouvert de 35° ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-bissectrice-defi-short": {
+    "question": [
+      "180° plié 2 fois :",
+      "quel petit angle ?"
+    ],
+    "calcul": [
+      [
+        "180° → 90° → ?",
+        "blanc",
+        160
+      ],
+      [
+        "il reste 90° ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-angle-relations-short": {
+    "question": [
+      "Bâtons croisés :",
+      "l'angle en face ?"
+    ],
+    "calcul": [
+      [
+        "un angle de 50°",
+        "blanc",
+        160
+      ],
+      [
+        "130° en face ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

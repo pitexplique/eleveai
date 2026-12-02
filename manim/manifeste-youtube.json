@@ -141696,6 +141696,1447 @@
         "cuisine",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "6e-mediatrice-definition",
+      "pas_avant": "2028-02-04",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_definition",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition.mp4",
+      "miniature": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition.png",
+      "titre": "La médiatrice d'un segment : par le milieu, à angle droit — épisode 1 · Maths 6e",
+      "accroche": "Elsa est charpentière. Elle pose une poutre de 6 m et veut un poteau pile au milieu, et bien droit.\n\nDans cette vidéo :\n• le milieu M de la poutre [AB] : à 3 m de A et à 3 m de B\n• le poteau perpendiculaire : il fait un angle droit avec la poutre\n• la médiatrice : la droite perpendiculaire au segment qui passe par son milieu ; elle ne s'arrête jamais\n• le piège : un angle droit à 2 m de A, ce n'est pas le milieu, donc pas la médiatrice\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : la médiatrice de [AB] coupe ce segment en M, avec AM = 4,5 cm : combien mesure AB ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_definition&display=simple\n\n📐 Épisode 1 de la série Médiatrice d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "La médiatrice d'un segment"
+        ],
+        [
+          "00:18",
+          "Le milieu"
+        ],
+        [
+          "00:35",
+          "La définition"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:19",
+          "Le piège"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "À toi de jouer"
+        ],
+        [
+          "02:18",
+          "Correction"
+        ],
+        [
+          "02:30",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "médiatrice",
+        "segment",
+        "milieu",
+        "perpendiculaire",
+        "angle droit",
+        "poutre",
+        "charpentière",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Une droite passe par le milieu de [AB], mais sans angle droit. Est-ce la médiatrice de [AB] ?",
+          "choix": [
+            "oui, elle passe par le milieu",
+            "non, il manque l'angle droit",
+            "oui, si elle coupe le segment"
+          ],
+          "reponse": 1,
+          "explication": "Passer par le milieu ne suffit pas : il faut aussi l'angle droit."
+        },
+        {
+          "t": "01:33",
+          "question": "Combien un segment a-t-il de médiatrices ?",
+          "choix": [
+            "une seule",
+            "deux",
+            "autant qu'on veut"
+          ],
+          "reponse": 0,
+          "explication": "Un segment a un seul milieu, et en ce point une seule droite lui est perpendiculaire : une seule médiatrice."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-mediatrice-definition-short",
+      "pas_avant": "2028-02-04",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_definition",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-mediatrice-definition",
+      "fichier": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition-short.mp4",
+      "miniature": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition-short-miniature.png",
+      "titre": "Support au milieu mais penché : c'est la médiatrice ? — 6e #Shorts",
+      "accroche": "Ti Margo fabrique une bascule. La planche mesure 2 m, il pose le support à 1 m du bout, pile au milieu… mais tout penché. C'est la médiatrice, non ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la médiatrice coupe un segment de 12 cm. À combien de chaque bout passe-t-elle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_definition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #médiatrice #6e",
+      "tags": [
+        "médiatrice",
+        "milieu",
+        "angle droit",
+        "bascule",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "Le support passe par le milieu de la planche, mais il est penché. Est-ce la médiatrice ?",
+          "choix": [
+            "oui, il est au milieu",
+            "oui, il touche la planche",
+            "non, il manque l'angle droit"
+          ],
+          "reponse": 2,
+          "explication": "La médiatrice passe par le milieu ET fait un angle droit. Un support penché, ce n'est pas la médiatrice !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "6e-mediatrice-construire",
+      "pas_avant": "2028-02-05",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_construire",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire.mp4",
+      "miniature": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire.png",
+      "titre": "Construire une médiatrice : équerre, compas ou pliage — épisode 2 · Maths 6e",
+      "accroche": "Rayan est jardinier. Entre deux arbres A et B, il trace une allée : elle doit passer au milieu, à angle droit.\n\nDans cette vidéo :\n• la règle et l'équerre : AB = 8 cm, le milieu M à 4 cm de A, puis la perpendiculaire en M\n• le compas : le même écartement depuis A et depuis B, plus de la moitié de AB ; on relie les 2 points où les arcs se coupent\n• le pliage : on pose A sur B, le pli est la médiatrice\n• le piège : avec 3 cm d'écartement pour AB = 8 cm, les arcs ne se coupent pas ; il faut plus de 4 cm\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : deux arbres A et B à 12 m l'un de l'autre : à combien de mètres de A Rayan pose-t-il l'équerre ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_construire&display=simple\n\n📐 Épisode 2 de la série Médiatrice d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Construire une médiatrice"
+        ],
+        [
+          "00:18",
+          "À l'équerre"
+        ],
+        [
+          "00:34",
+          "Au compas"
+        ],
+        [
+          "00:56",
+          "Par pliage"
+        ],
+        [
+          "01:06",
+          "Question 1"
+        ],
+        [
+          "01:43",
+          "Le piège"
+        ],
+        [
+          "01:58",
+          "Question 2"
+        ],
+        [
+          "02:31",
+          "À toi de jouer"
+        ],
+        [
+          "02:48",
+          "Correction"
+        ]
+      ],
+      "tags": [
+        "médiatrice",
+        "construction",
+        "compas",
+        "équerre",
+        "pliage",
+        "jardin",
+        "jardinier",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:06",
+          "question": "Au compas, pourquoi garder le même écartement depuis A et depuis B ?",
+          "choix": [
+            "pour avoir des points à égale distance de A et de B",
+            "pour que les arcs soient jolis",
+            "pour ne pas abîmer la feuille"
+          ],
+          "reponse": 0,
+          "explication": "L'écartement est une distance : le même écartement donne des points à la même distance de A et de B. Ils sont sur la médiatrice."
+        },
+        {
+          "t": "01:58",
+          "question": "AB = 10 cm. Quel écartement de compas convient pour tracer sa médiatrice ?",
+          "choix": [
+            "3 cm",
+            "7 cm",
+            "4 cm"
+          ],
+          "reponse": 1,
+          "explication": "Il faut plus de la moitié : 10 ÷ 2 = 5. Seul 7 cm dépasse 5."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-mediatrice-construire-short",
+      "pas_avant": "2028-02-05",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_construire",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-mediatrice-construire",
+      "fichier": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire-short.mp4",
+      "miniature": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire-short-miniature.png",
+      "titre": "Segment de 10 cm, compas écarté de 3 cm : ça marche ? — 6e #Shorts",
+      "accroche": "Ti Margo trace la médiatrice d'un segment de 10 cm. Il écarte son compas de 3 cm. Un arc depuis A, un arc depuis B… Ils ne se touchent pas !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un segment mesure 14 cm. Donne un bon écartement de compas pour tracer sa médiatrice. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #médiatrice #6e",
+      "tags": [
+        "médiatrice",
+        "compas",
+        "écartement",
+        "construction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Pour tracer la médiatrice d'un segment de 10 cm, quel écartement de compas faut-il ?",
+          "choix": [
+            "3 cm",
+            "plus de 5 cm",
+            "1 cm"
+          ],
+          "reponse": 1,
+          "explication": "Il faut plus de la moitié du segment : plus de 5 cm. Sinon, les arcs ne se croisent pas."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-mediatrice-propriete",
+      "pas_avant": "2028-02-06",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_propriete",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete.mp4",
+      "miniature": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete.png",
+      "titre": "La propriété de la médiatrice : à égale distance des deux bouts — épisode 3 · Maths 6e",
+      "accroche": "Alice est ingénieure télécoms. Entre deux antennes A et B, elle trace la frontière entre leurs deux zones.\n\nDans cette vidéo :\n• premier sens : P est sur la médiatrice de [AB], alors PA = PB (7 km et 7 km)\n• deuxième sens : MA = MB, alors M est sur la médiatrice ; c'est ce sens qui sert à prouver\n• deux distances différentes : le point est du côté de l'antenne la plus proche\n• le piège : un point de la médiatrice n'est pas forcément le milieu\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : K est sur la médiatrice de [AB], KA = 4 cm et AB = 3 cm : quel est le périmètre du triangle ABK ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_propriete&display=simple\n\n📐 Épisode 3 de la série Médiatrice d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "La propriété de la médiatrice"
+        ],
+        [
+          "00:18",
+          "Premier sens"
+        ],
+        [
+          "00:34",
+          "Deuxième sens"
+        ],
+        [
+          "00:50",
+          "De quel côté ?"
+        ],
+        [
+          "01:00",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Le piège"
+        ],
+        [
+          "01:48",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "À toi de jouer"
+        ],
+        [
+          "02:41",
+          "Correction"
+        ],
+        [
+          "02:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "médiatrice",
+        "propriété",
+        "égale distance",
+        "équidistant",
+        "antenne",
+        "ingénieure télécoms",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:00",
+          "question": "P est sur la médiatrice de [AB] et PA = 5 cm. Combien mesure PB ?",
+          "choix": [
+            "10 cm",
+            "2,5 cm",
+            "5 cm"
+          ],
+          "reponse": 2,
+          "explication": "Sur la médiatrice, on est à égale distance de A et de B : PB = PA = 5 cm."
+        },
+        {
+          "t": "01:48",
+          "question": "NA = 6 cm et NB = 6 cm. Que peut-on dire du point N ?",
+          "choix": [
+            "il est sur la médiatrice de [AB]",
+            "c'est le milieu de [AB]",
+            "on ne peut rien dire"
+          ],
+          "reponse": 0,
+          "explication": "N est à égale distance de A et de B : il est sur la médiatrice. Rien ne dit qu'il est au milieu."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "sciences"
+      ]
+    },
+    {
+      "id": "6e-mediatrice-propriete-short",
+      "pas_avant": "2028-02-06",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_propriete",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-mediatrice-propriete",
+      "fichier": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete-short.mp4",
+      "miniature": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete-short-miniature.png",
+      "titre": "À 9 m de chaque ballon : forcément au milieu ? — 6e #Shorts",
+      "accroche": "Deux ballons, un rouge et un bleu. Ti Margo est à 9 m de chacun : il est forcément au milieu ! Mais… les ballons sont tout en bas, et lui en haut de la colline.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : P est sur la médiatrice de [AB] et PA = 8 cm. Combien mesure PB ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_propriete&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #médiatrice #6e",
+      "tags": [
+        "médiatrice",
+        "égale distance",
+        "propriété",
+        "ballons",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "Ti Margo est à 9 m de chaque ballon. Où est-il ?",
+          "choix": [
+            "forcément au milieu des ballons",
+            "nulle part, c'est impossible",
+            "sur la médiatrice, pas forcément au milieu"
+          ],
+          "reponse": 2,
+          "explication": "À égale distance des deux ballons, on est sur la médiatrice. Elle est très longue : le milieu n'est qu'un de ses points."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-mediatrice-probleme",
+      "pas_avant": "2028-02-07",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_probleme",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme.mp4",
+      "miniature": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme.png",
+      "titre": "Le centre perdu d'un cercle : la médiatrice d'une corde — épisode 4 · Maths 6e",
+      "accroche": "Camille est archéologue. Elle trouve un morceau d'assiette ronde, très ancienne. Pour dessiner l'assiette entière, il lui faut son centre.\n\nDans cette vidéo :\n• la corde [PQ] : OP = OQ, deux rayons, donc le centre O est sur la médiatrice de la corde\n• avec le centre et l'équerre : la perpendiculaire à [PQ] par O coupe la corde en son milieu\n• le centre perdu : 3 points A, B, C du bord ; les médiatrices de [AB] et de [BC] se croisent au centre\n• le piège : une seule médiatrice ne suffit pas, il en faut une deuxième\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : deux médiatrices de cordes se croisent en O, et OA = 12 cm avec A sur le bord : quel était le diamètre de l'assiette ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_probleme&display=simple\n\n📐 Épisode 4 de la série Médiatrice d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Problèmes de médiatrice"
+        ],
+        [
+          "00:20",
+          "La corde et le centre"
+        ],
+        [
+          "00:34",
+          "Le milieu d'une corde"
+        ],
+        [
+          "00:45",
+          "Le centre perdu"
+        ],
+        [
+          "00:58",
+          "Question 1"
+        ],
+        [
+          "01:36",
+          "Le piège"
+        ],
+        [
+          "01:49",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "À toi de jouer"
+        ],
+        [
+          "02:37",
+          "Correction"
+        ],
+        [
+          "02:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "médiatrice",
+        "corde",
+        "cercle",
+        "centre du cercle",
+        "archéologie",
+        "archéologue",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:58",
+          "question": "[PQ] est une corde d'un cercle de centre O. Pourquoi O est-il sur la médiatrice de [PQ] ?",
+          "choix": [
+            "parce que O est sur la corde",
+            "parce que OP = OQ : deux rayons",
+            "parce que [PQ] est un diamètre"
+          ],
+          "reponse": 1,
+          "explication": "OP et OQ sont deux rayons, de même longueur : O est à égale distance de P et de Q, donc sur la médiatrice."
+        },
+        {
+          "t": "01:49",
+          "question": "Pour retrouver le centre perdu d'un cercle, combien de médiatrices de cordes faut-il tracer, au minimum ?",
+          "choix": [
+            "une",
+            "trois",
+            "deux"
+          ],
+          "reponse": 2,
+          "explication": "Deux médiatrices suffisent : elles se croisent en un seul point, le centre."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "sciences"
+      ]
+    },
+    {
+      "id": "6e-mediatrice-probleme-short",
+      "pas_avant": "2028-02-07",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_probleme",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-mediatrice-probleme",
+      "fichier": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme-short.mp4",
+      "miniature": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme-short-miniature.png",
+      "titre": "Roue cassée : une seule médiatrice pour trouver le centre ? — 6e #Shorts",
+      "accroche": "Ti Margo a trouvé une vieille roue cassée. Il trace la médiatrice d'une corde : le centre, c'est le milieu de sa droite ! Il pose le compas… le cercle ne colle pas du tout.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le centre est à 30 cm du bord de la roue. Quel est son diamètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #médiatrice #6e",
+      "tags": [
+        "médiatrice",
+        "corde",
+        "centre du cercle",
+        "roue",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "Avec une seule médiatrice de corde, peut-on trouver le centre ?",
+          "choix": [
+            "non, il faut une deuxième médiatrice",
+            "oui, au milieu de la droite",
+            "oui, sur la corde"
+          ],
+          "reponse": 0,
+          "explication": "Le centre est sur la médiatrice, mais on ne sait pas où. Une deuxième médiatrice la croise pile au centre."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-mediatrice-defi",
+      "pas_avant": "2028-02-08",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi.mp4",
+      "miniature": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi.png",
+      "titre": "Défis de médiatrice : la caserne et le triangle isocèle — épisode 5 · Maths 6e",
+      "accroche": "Bastien est sapeur-pompier. On veut construire une caserne à la même distance de trois villages A, B et C. Où la placer ?\n\nDans cette vidéo :\n• deux médiatrices : celle de [AB] et celle de [BC] se croisent en O, la caserne\n• OA = OB et OB = OC, donc OA = OC : les trois médiatrices se croisent au même point\n• le triangle isocèle en A : AB = AC, donc A est sur la médiatrice de [BC]\n• le piège : trois villages sur une même ligne droite, les médiatrices sont parallèles et ne se croisent jamais\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : la caserne O est à 6 km du village A ; le camion va de O en B, puis revient en O : combien de kilomètres fait-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_defi&display=simple\n\n📐 Épisode 5 de la série Médiatrice d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Défis de médiatrice"
+        ],
+        [
+          "00:20",
+          "Deux médiatrices"
+        ],
+        [
+          "00:34",
+          "Les trois médiatrices"
+        ],
+        [
+          "00:46",
+          "Le triangle isocèle"
+        ],
+        [
+          "01:00",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Le piège"
+        ],
+        [
+          "01:47",
+          "Question 2"
+        ],
+        [
+          "02:22",
+          "À toi de jouer"
+        ],
+        [
+          "02:42",
+          "Correction"
+        ],
+        [
+          "02:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "médiatrice",
+        "médiatrices d'un triangle",
+        "triangle isocèle",
+        "égale distance",
+        "défi",
+        "sapeur-pompier",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:00",
+          "question": "OA, OB et OC mesurent tous 5 km. Sur combien des médiatrices du triangle ABC est le point O ?",
+          "choix": [
+            "une seule",
+            "deux",
+            "trois"
+          ],
+          "reponse": 2,
+          "explication": "O est à égale distance de A et B, de B et C, et de A et C : il est sur les trois médiatrices."
+        },
+        {
+          "t": "01:47",
+          "question": "Le triangle EFG est isocèle en E. Le point E est-il sur la médiatrice de [FG] ?",
+          "choix": [
+            "non, seul le milieu de [FG] y est",
+            "oui, car EF = EG",
+            "on ne peut pas savoir"
+          ],
+          "reponse": 1,
+          "explication": "Isocèle en E : EF = EG. E est à égale distance de F et de G, donc sur la médiatrice de [FG]."
+        }
+      ],
+      "centres": [
+        "transports",
+        "histoire-geographie"
+      ]
+    },
+    {
+      "id": "6e-mediatrice-defi-short",
+      "pas_avant": "2028-02-08",
+      "notionId": "mediatrice_segment",
+      "microId": "mediatrice_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-mediatrice-defi",
+      "fichier": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi-short.mp4",
+      "miniature": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi-short-miniature.png",
+      "titre": "Le goûter à égale distance de 3 copains : où le poser ? — 6e #Shorts",
+      "accroche": "Trois copains sont sur la plage. Ti Margo veut poser le goûter à la même distance des trois : il le met au milieu de deux copains ! 4 m, 4 m… et 10 m pour le troisième. Il râle !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le goûter est à 7 m du premier copain. À combien est-il des deux autres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #médiatrice #6e",
+      "tags": [
+        "médiatrice",
+        "égale distance",
+        "trois points",
+        "goûter",
+        "défi",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "médiatrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:18",
+          "question": "Pour être à égale distance des trois copains, que faut-il tracer ?",
+          "choix": [
+            "le milieu de deux copains",
+            "deux médiatrices, et prendre leur croisement",
+            "un cercle autour d'un copain"
+          ],
+          "reponse": 1,
+          "explication": "Chaque médiatrice garde l'égalité entre deux copains. Au croisement de deux médiatrices, on est à égale distance des trois."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-bissectrice-definition",
+      "pas_avant": "2028-02-09",
+      "notionId": "bissectrice_angle",
+      "microId": "bissectrice_definition",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition.mp4",
+      "miniature": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition.png",
+      "titre": "La bissectrice d'un angle : deux angles égaux — épisode 1 · Maths 6e",
+      "accroche": "Victor est éclairagiste. Dans un coin de la scène, deux murs forment un angle. Il oriente un projecteur pile au milieu de cet angle.\n\nDans cette vidéo :\n• la bissectrice de xÔy : la demi-droite qui part du sommet O et coupe l'angle en deux angles de même mesure\n• la moitié : xÔy = 80°, deux angles de 40° (40 + 40 = 80)\n• le pliage : la bissectrice est l'axe de symétrie de l'angle\n• le piège : une demi-droite à l'intérieur de l'angle, avec 30° d'un côté et 50° de l'autre, n'est pas la bissectrice\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : deux murs font un angle de 90° et le projecteur est sur la bissectrice : quel angle fait-il avec chaque mur ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_definition&display=simple\n\n📐 Épisode 1 de la série Bissectrice d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "La bissectrice d'un angle"
+        ],
+        [
+          "00:19",
+          "La définition"
+        ],
+        [
+          "00:30",
+          "La moitié de l'angle"
+        ],
+        [
+          "00:41",
+          "Le pliage"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:24",
+          "Le piège"
+        ],
+        [
+          "01:38",
+          "Question 2"
+        ],
+        [
+          "02:19",
+          "À toi de jouer"
+        ],
+        [
+          "02:37",
+          "Correction"
+        ]
+      ],
+      "tags": [
+        "bissectrice",
+        "angle",
+        "demi-droite",
+        "axe de symétrie",
+        "projecteur",
+        "éclairagiste",
+        "bissectrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "La bissectrice d'un angle de 120° le partage en deux angles. Combien mesure chacun ?",
+          "choix": [
+            "60°",
+            "120°",
+            "240°"
+          ],
+          "reponse": 0,
+          "explication": "Deux angles égaux, c'est la moitié : 120 ÷ 2 = 60°."
+        },
+        {
+          "t": "01:38",
+          "question": "xÔz = 35° et zÔy = 45°. La demi-droite [Oz) est-elle la bissectrice de xÔy ?",
+          "choix": [
+            "oui, elle est à l'intérieur",
+            "oui, elle part de O",
+            "non, 35° et 45° sont différents"
+          ],
+          "reponse": 2,
+          "explication": "Une bissectrice donne deux angles égaux. Ici, 35° et 45° : ce n'est pas la bissectrice."
+        }
+      ],
+      "centres": [
+        "musique",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-bissectrice-definition-short",
+      "pas_avant": "2028-02-09",
+      "notionId": "bissectrice_angle",
+      "microId": "bissectrice_definition",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-bissectrice-definition",
+      "fichier": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition-short.mp4",
+      "miniature": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition-short-miniature.png",
+      "titre": "Part de tarte de 80° : 50° pour moi, 30° pour toi ? — 6e #Shorts",
+      "accroche": "La part de tarte de Ti Margo fait un angle de 80°. Il la partage avec son copain : 50° pour lui, 30° pour le copain. C'est juste, non ? Son copain le regarde bizarrement…\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une part de tarte fait 60°. On la coupe sur sa bissectrice. Combien mesure chaque morceau ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_definition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #bissectrice #6e",
+      "tags": [
+        "bissectrice",
+        "angle",
+        "partage",
+        "tarte",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "bissectrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:17",
+          "question": "Pour partager l'angle de 80° en deux parts égales, combien faut-il pour chacun ?",
+          "choix": [
+            "50° et 30°",
+            "40° et 40°",
+            "80° chacun"
+          ],
+          "reponse": 1,
+          "explication": "Il faut couper sur la bissectrice : 80 ÷ 2 = 40° chacun."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-bissectrice-construire",
+      "pas_avant": "2028-02-10",
+      "notionId": "bissectrice_angle",
+      "microId": "bissectrice_construire",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire.mp4",
+      "miniature": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire.png",
+      "titre": "Construire une bissectrice : au rapporteur ou par pliage — épisode 2 · Maths 6e",
+      "accroche": "Louise est menuisière. Elle fabrique un cadre : aux coins, deux baguettes se rejoignent, et elle coupe chaque coin sur sa bissectrice.\n\nDans cette vidéo :\n• au rapporteur : xÔy = 90°, 90 ÷ 2 = 45°, un repère à 45° depuis [Ox), puis la demi-droite depuis O\n• par pliage : [Ox) sur [Oy), le pli passe par O, c'est la bissectrice, sans rien mesurer\n• vérifier : les deux angles obtenus sont égaux, 45° et 45°\n• le piège : la bissectrice n'est à 45° que pour un angle droit ; pour un angle de 120°, c'est 60°\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : un cadre en triangle équilatéral, chaque coin mesure 60° et se coupe sur sa bissectrice : quel angle de coupe Louise règle-t-elle ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_construire&display=simple\n\n📐 Épisode 2 de la série Bissectrice d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Construire une bissectrice"
+        ],
+        [
+          "00:19",
+          "Au rapporteur"
+        ],
+        [
+          "00:36",
+          "Par pliage"
+        ],
+        [
+          "00:49",
+          "Vérifier"
+        ],
+        [
+          "01:34",
+          "Le piège"
+        ],
+        [
+          "01:49",
+          "Question 2"
+        ],
+        [
+          "02:24",
+          "À toi de jouer"
+        ],
+        [
+          "02:42",
+          "Correction"
+        ]
+      ],
+      "tags": [
+        "bissectrice",
+        "construction",
+        "rapporteur",
+        "pliage",
+        "angle",
+        "menuisière",
+        "bissectrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:58",
+          "question": "xÔy = 70°. Au rapporteur, à combien de degrés de [Ox) place-t-on le repère de la bissectrice ?",
+          "choix": [
+            "70°",
+            "35°",
+            "140°"
+          ],
+          "reponse": 1,
+          "explication": "La bissectrice est au milieu de l'angle : 70 ÷ 2 = 35°."
+        },
+        {
+          "t": "01:49",
+          "question": "On plie la feuille pour que [Ox) tombe sur [Oy). Que représente le pli ?",
+          "choix": [
+            "la bissectrice de xÔy",
+            "un côté de l'angle",
+            "la médiatrice de l'angle"
+          ],
+          "reponse": 0,
+          "explication": "Le pli pose un côté sur l'autre : les deux angles se superposent, ils sont égaux. Le pli est la bissectrice."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "technologie-ia"
+      ]
+    },
+    {
+      "id": "6e-bissectrice-construire-short",
+      "pas_avant": "2028-02-10",
+      "notionId": "bissectrice_angle",
+      "microId": "bissectrice_construire",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-bissectrice-construire",
+      "fichier": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire-short.mp4",
+      "miniature": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire-short-miniature.png",
+      "titre": "Angle de 100° : la bissectrice est toujours à 45° ? — 6e #Shorts",
+      "accroche": "Ti Margo trace la bissectrice d'un angle de 100°. Pour lui, une bissectrice, c'est toujours à 45° ! Il mesure les deux morceaux… 45° et 55°. Bizarre !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un angle mesure 150°. À combien de degrés de chaque côté passe sa bissectrice ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #bissectrice #6e",
+      "tags": [
+        "bissectrice",
+        "angle",
+        "rapporteur",
+        "construction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "bissectrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "Pour un angle de 100°, où tracer la bissectrice ?",
+          "choix": [
+            "à 50° de chaque côté",
+            "à 45°",
+            "à 100°"
+          ],
+          "reponse": 0,
+          "explication": "La bissectrice coupe l'angle en deux : 100 ÷ 2 = 50°. 45°, c'est seulement pour un angle droit."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-bissectrice-probleme",
+      "pas_avant": "2028-02-11",
+      "notionId": "bissectrice_angle",
+      "microId": "bissectrice_probleme",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme.mp4",
+      "miniature": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme.png",
+      "titre": "Calculer avec une bissectrice : la moitié ou le double — épisode 3 · Maths 6e",
+      "accroche": "Adam est carreleur. Dans un coin de la pièce, il pose une frise en diagonale, sur la bissectrice du coin.\n\nDans cette vidéo :\n• la moitié : un coin de 90°, la frise fait 45° avec chaque mur\n• le double : [Oz) est la bissectrice de xÔy et xÔz = 25°, alors xÔy = 2 × 25 = 50°\n• l'angle plat : sa bissectrice donne deux angles de 90°, elle est perpendiculaire à la droite\n• le piège : quand on connaît une moitié, on ne divise pas encore par 2, on double\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : la frise est sur la bissectrice d'un coin et fait 55° avec un mur : combien mesure le coin ? Est-ce un angle droit ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_probleme&display=simple\n\n📐 Épisode 3 de la série Bissectrice d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Calculer avec une bissectrice"
+        ],
+        [
+          "00:16",
+          "La moitié"
+        ],
+        [
+          "00:28",
+          "Le double"
+        ],
+        [
+          "00:43",
+          "L'angle plat"
+        ],
+        [
+          "00:53",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Le piège"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "À toi de jouer"
+        ],
+        [
+          "02:35",
+          "Correction"
+        ],
+        [
+          "02:48",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "bissectrice",
+        "angle",
+        "moitié",
+        "double",
+        "angle plat",
+        "carrelage",
+        "carreleur",
+        "bissectrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:53",
+          "question": "[Oz) est la bissectrice de xÔy et xÔz = 32°. Combien mesure xÔy ?",
+          "choix": [
+            "16°",
+            "64°",
+            "32°"
+          ],
+          "reponse": 1,
+          "explication": "xÔy est fait de deux moitiés égales : 32 + 32 = 64°."
+        },
+        {
+          "t": "01:40",
+          "question": "On trace la bissectrice d'un angle plat. Combien mesure chacun des deux angles obtenus ?",
+          "choix": [
+            "180°",
+            "45°",
+            "90°"
+          ],
+          "reponse": 2,
+          "explication": "Un angle plat mesure 180°. La moitié : 90°. Ce sont deux angles droits."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "sciences"
+      ]
+    },
+    {
+      "id": "6e-bissectrice-probleme-short",
+      "pas_avant": "2028-02-11",
+      "notionId": "bissectrice_angle",
+      "microId": "bissectrice_probleme",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-bissectrice-probleme",
+      "fichier": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme-short.mp4",
+      "miniature": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme-short-miniature.png",
+      "titre": "Bissectrice à 70° du bord : l'éventail ouvert de 35° ? — 6e #Shorts",
+      "accroche": "Ti Margo ouvre son éventail. Sa bissectrice fait 70° avec un bord : donc l'éventail est ouvert de 35° ! 35° ? Il lui paraît bien plus grand…\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la bissectrice d'un angle fait 45° avec un côté. Combien mesure l'angle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_probleme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #bissectrice #6e",
+      "tags": [
+        "bissectrice",
+        "angle",
+        "double",
+        "éventail",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "bissectrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "La bissectrice fait 70° avec un bord. De combien l'éventail est-il ouvert ?",
+          "choix": [
+            "140°",
+            "35°",
+            "70°"
+          ],
+          "reponse": 0,
+          "explication": "70°, c'est une moitié. L'angle entier, c'est le double : 70 + 70 = 140°."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-bissectrice-defi",
+      "pas_avant": "2028-02-12",
+      "notionId": "bissectrice_angle",
+      "microId": "bissectrice_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi.mp4",
+      "miniature": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi.png",
+      "titre": "Défis de bissectrice : plier, replier, ne pas confondre — épisode 4 · Maths 6e",
+      "accroche": "Rose est couturière. Elle plie un tissu en deux, puis encore en deux, pour couper une jupe bien ronde.\n\nDans cette vidéo :\n• les plis : un angle plat de 180°, premier pli 90°, deuxième pli 45° ; à chaque pli, on divise par 2\n• une seule bissectrice par angle : si on la tourne, un angle grandit et l'autre rétrécit\n• tourner de 10° : xÔy = 100°, les deux angles de 50° deviennent 40° et 60° ; la somme reste 100°\n• le piège : la bissectrice partage un angle, la médiatrice partage un segment\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : un angle plat de 180° plié en deux, puis en deux, puis encore en deux : combien mesure le petit angle, et combien y en a-t-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_defi&display=simple\n\n📐 Épisode 4 de la série Bissectrice d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Défis de bissectrice"
+        ],
+        [
+          "00:18",
+          "Les plis"
+        ],
+        [
+          "00:34",
+          "Une seule bissectrice"
+        ],
+        [
+          "00:45",
+          "Tourner la demi-droite"
+        ],
+        [
+          "01:02",
+          "Question 1"
+        ],
+        [
+          "01:37",
+          "Le piège"
+        ],
+        [
+          "01:55",
+          "Question 2"
+        ],
+        [
+          "02:37",
+          "À toi de jouer"
+        ],
+        [
+          "02:56",
+          "Correction"
+        ],
+        [
+          "03:15",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "bissectrice",
+        "angle plat",
+        "pliage",
+        "bissectrice ou médiatrice",
+        "défi",
+        "couturière",
+        "bissectrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:02",
+          "question": "Un angle mesure 120°. On trace sa bissectrice, puis la bissectrice d'une des deux moitiés. Combien mesure le plus petit angle ?",
+          "choix": [
+            "60°",
+            "40°",
+            "30°"
+          ],
+          "reponse": 2,
+          "explication": "120 ÷ 2 = 60, puis 60 ÷ 2 = 30°."
+        },
+        {
+          "t": "01:55",
+          "question": "La bissectrice d'un angle de 80° tourne de 10°. Que deviennent les deux angles ?",
+          "choix": [
+            "30° et 50°",
+            "40° et 40°",
+            "50° et 50°"
+          ],
+          "reponse": 0,
+          "explication": "Avant : 40° et 40°. Un angle perd 10°, l'autre gagne 10° : 30° et 50°. Ensemble, toujours 80°."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-bissectrice-defi-short",
+      "pas_avant": "2028-02-12",
+      "notionId": "bissectrice_angle",
+      "microId": "bissectrice_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-bissectrice-defi",
+      "fichier": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi-short.mp4",
+      "miniature": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi-short-miniature.png",
+      "titre": "180° plié en deux, puis encore en deux : il reste 90° ? — 6e #Shorts",
+      "accroche": "Ti Margo plie une feuille pour faire un éventail. L'angle plat fait 180° : il le plie en deux, puis encore en deux. Il reste 90° ! Il déplie… plein de petits angles, tout petits !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : Ti Margo plie encore une fois en deux. Combien mesure chaque petit angle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #bissectrice #6e",
+      "tags": [
+        "bissectrice",
+        "angle plat",
+        "pliage",
+        "éventail",
+        "défi",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "bissectrice",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:19",
+          "question": "Un angle de 180°, plié en deux, puis encore en deux. Combien mesure chaque petit angle ?",
+          "choix": [
+            "90°",
+            "60°",
+            "45°"
+          ],
+          "reponse": 2,
+          "explication": "Premier pli : 180 ÷ 2 = 90. Deuxième pli : 90 ÷ 2 = 45°."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-angle-relations",
+      "pas_avant": "2028-02-13",
+      "notionId": "angle_mesure",
+      "microId": "angle_relations",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations.mp4",
+      "miniature": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations.png",
+      "titre": "Angles adjacents, supplémentaires, opposés par le sommet — épisode 7 · Maths 6e",
+      "accroche": "Ilyes est coiffeur. Quand il ouvre ses ciseaux, les deux lames se croisent en un point et forment 4 angles.\n\nDans cette vidéo :\n• adjacents : même sommet et un côté commun, côte à côte sans se chevaucher\n• supplémentaires : 180° à eux deux, 40° + 140° = 180°\n• opposés par le sommet : face à face, de même mesure (40° en face de 40°, 140° en face de 140°)\n• le piège : deux angles côte à côte ne sont pas opposés, ils sont adjacents\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : un des 4 angles des ciseaux mesure 30° : combien mesurent les 3 autres ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=angle_mesure&microId=angle_relations&display=simple\n\n📐 Épisode 7 de la série Angles d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Adjacents, supplémentaires, opposés"
+        ],
+        [
+          "00:16",
+          "Angles adjacents"
+        ],
+        [
+          "00:40",
+          "Opposés par le sommet"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Le piège"
+        ],
+        [
+          "01:42",
+          "Question 2"
+        ],
+        [
+          "02:16",
+          "À toi de jouer"
+        ],
+        [
+          "02:30",
+          "Correction"
+        ],
+        [
+          "02:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "angles adjacents",
+        "angles supplémentaires",
+        "angles opposés par le sommet",
+        "angle",
+        "ciseaux",
+        "coiffeur",
+        "angles",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "Deux angles sont supplémentaires. L'un mesure 70°. Combien mesure l'autre ?",
+          "choix": [
+            "20°",
+            "110°",
+            "70°"
+          ],
+          "reponse": 1,
+          "explication": "Supplémentaires : la somme fait 180°. 180 − 70 = 110°."
+        },
+        {
+          "t": "01:42",
+          "question": "Deux droites se coupent. Un angle mesure 35°. Combien mesure l'angle opposé par le sommet ?",
+          "choix": [
+            "35°",
+            "145°",
+            "55°"
+          ],
+          "reponse": 0,
+          "explication": "Deux angles opposés par le sommet ont la même mesure : 35°."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "corps-sante"
+      ]
+    },
+    {
+      "id": "6e-angle-relations-short",
+      "pas_avant": "2028-02-13",
+      "notionId": "angle_mesure",
+      "microId": "angle_relations",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-angle-relations",
+      "fichier": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations-short.mp4",
+      "miniature": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations-short-miniature.png",
+      "titre": "Deux bâtons croisés : 50° ici, donc 130° en face ? — 6e #Shorts",
+      "accroche": "Ti Margo croise deux bâtons. Un angle fait 50° : l'angle juste en face doit faire 130°, pour que ça fasse 180 ! Il mesure en face… 50°. Son rapporteur est cassé ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : deux droites se coupent et un angle mesure 65°. Combien mesure l'angle d'à côté ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=angle_mesure&microId=angle_relations&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #angles #6e",
+      "tags": [
+        "angles opposés par le sommet",
+        "angles supplémentaires",
+        "angle",
+        "bâtons",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "angles",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:18",
+          "question": "Deux bâtons se croisent. Un angle fait 50°. Combien mesure l'angle en face ?",
+          "choix": [
+            "130°",
+            "180°",
+            "50°"
+          ],
+          "reponse": 2,
+          "explication": "Les angles face à face sont opposés par le sommet : ils sont égaux. 130°, c'est l'angle d'à côté : 50 + 130 = 180."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
     }
   ]
 }

@@ -23145,5 +23145,185 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=fraction&microId=ce1_fraction_defi&display=simple"
+ },
+ "6e-mediatrice-definition": {
+  "fichier": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition.mp4",
+  "poster": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition.png",
+  "vignette": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition.vignette.webp",
+  "titre": "La médiatrice d'un segment : par le milieu, à angle droit — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_definition&display=simple"
+ },
+ "6e-mediatrice-definition-short": {
+  "fichier": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition-short.mp4",
+  "poster": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/01-definition/eleveai-maths-6e-mediatrice-definition-short-miniature.vignette.webp",
+  "titre": "Support au milieu mais penché : c'est la médiatrice ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_definition&display=simple"
+ },
+ "6e-mediatrice-construire": {
+  "fichier": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire.mp4",
+  "poster": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire.png",
+  "vignette": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire.vignette.webp",
+  "titre": "Construire une médiatrice : équerre, compas ou pliage — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_construire&display=simple"
+ },
+ "6e-mediatrice-construire-short": {
+  "fichier": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire-short.mp4",
+  "poster": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/02-construire/eleveai-maths-6e-mediatrice-construire-short-miniature.vignette.webp",
+  "titre": "Segment de 10 cm, compas écarté de 3 cm : ça marche ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_construire&display=simple"
+ },
+ "6e-mediatrice-propriete": {
+  "fichier": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete.mp4",
+  "poster": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete.png",
+  "vignette": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete.vignette.webp",
+  "titre": "La propriété de la médiatrice : à égale distance des deux bouts — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_propriete&display=simple"
+ },
+ "6e-mediatrice-propriete-short": {
+  "fichier": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete-short.mp4",
+  "poster": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/03-propriete/eleveai-maths-6e-mediatrice-propriete-short-miniature.vignette.webp",
+  "titre": "À 9 m de chaque ballon : forcément au milieu ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_propriete&display=simple"
+ },
+ "6e-mediatrice-probleme": {
+  "fichier": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme.mp4",
+  "poster": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme.png",
+  "vignette": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme.vignette.webp",
+  "titre": "Le centre perdu d'un cercle : la médiatrice d'une corde — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_probleme&display=simple"
+ },
+ "6e-mediatrice-probleme-short": {
+  "fichier": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme-short.mp4",
+  "poster": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/04-probleme/eleveai-maths-6e-mediatrice-probleme-short-miniature.vignette.webp",
+  "titre": "Roue cassée : une seule médiatrice pour trouver le centre ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_probleme&display=simple"
+ },
+ "6e-mediatrice-defi": {
+  "fichier": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi.mp4",
+  "poster": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi.png",
+  "vignette": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi.vignette.webp",
+  "titre": "Défis de médiatrice : la caserne et le triangle isocèle — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_defi&display=simple"
+ },
+ "6e-mediatrice-defi-short": {
+  "fichier": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi-short.mp4",
+  "poster": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi-short-miniature.png",
+  "vignette": "6e/maths/mediatrice/05-defi/eleveai-maths-6e-mediatrice-defi-short-miniature.vignette.webp",
+  "titre": "Le goûter à égale distance de 3 copains : où le poser ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=mediatrice_segment&microId=mediatrice_defi&display=simple"
+ },
+ "6e-bissectrice-definition": {
+  "fichier": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition.mp4",
+  "poster": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition.png",
+  "vignette": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition.vignette.webp",
+  "titre": "La bissectrice d'un angle : deux angles égaux — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_definition&display=simple"
+ },
+ "6e-bissectrice-definition-short": {
+  "fichier": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition-short.mp4",
+  "poster": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition-short-miniature.png",
+  "vignette": "6e/maths/bissectrice/01-definition/eleveai-maths-6e-bissectrice-definition-short-miniature.vignette.webp",
+  "titre": "Part de tarte de 80° : 50° pour moi, 30° pour toi ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_definition&display=simple"
+ },
+ "6e-bissectrice-construire": {
+  "fichier": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire.mp4",
+  "poster": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire.png",
+  "vignette": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire.vignette.webp",
+  "titre": "Construire une bissectrice : au rapporteur ou par pliage — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_construire&display=simple"
+ },
+ "6e-bissectrice-construire-short": {
+  "fichier": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire-short.mp4",
+  "poster": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire-short-miniature.png",
+  "vignette": "6e/maths/bissectrice/02-construire/eleveai-maths-6e-bissectrice-construire-short-miniature.vignette.webp",
+  "titre": "Angle de 100° : la bissectrice est toujours à 45° ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_construire&display=simple"
+ },
+ "6e-bissectrice-probleme": {
+  "fichier": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme.mp4",
+  "poster": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme.png",
+  "vignette": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme.vignette.webp",
+  "titre": "Calculer avec une bissectrice : la moitié ou le double — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_probleme&display=simple"
+ },
+ "6e-bissectrice-probleme-short": {
+  "fichier": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme-short.mp4",
+  "poster": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme-short-miniature.png",
+  "vignette": "6e/maths/bissectrice/03-probleme/eleveai-maths-6e-bissectrice-probleme-short-miniature.vignette.webp",
+  "titre": "Bissectrice à 70° du bord : l'éventail ouvert de 35° ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_probleme&display=simple"
+ },
+ "6e-bissectrice-defi": {
+  "fichier": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi.mp4",
+  "poster": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi.png",
+  "vignette": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi.vignette.webp",
+  "titre": "Défis de bissectrice : plier, replier, ne pas confondre — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_defi&display=simple"
+ },
+ "6e-bissectrice-defi-short": {
+  "fichier": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi-short.mp4",
+  "poster": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi-short-miniature.png",
+  "vignette": "6e/maths/bissectrice/04-defi/eleveai-maths-6e-bissectrice-defi-short-miniature.vignette.webp",
+  "titre": "180° plié en deux, puis encore en deux : il reste 90° ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=bissectrice_angle&microId=bissectrice_defi&display=simple"
+ },
+ "6e-angle-relations": {
+  "fichier": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations.mp4",
+  "poster": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations.png",
+  "vignette": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations.vignette.webp",
+  "titre": "Angles adjacents, supplémentaires, opposés par le sommet — épisode 7 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=angle_mesure&microId=angle_relations&display=simple"
+ },
+ "6e-angle-relations-short": {
+  "fichier": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations-short.mp4",
+  "poster": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations-short-miniature.png",
+  "vignette": "6e/maths/angles/07-relations/eleveai-maths-6e-angle-relations-short-miniature.vignette.webp",
+  "titre": "Deux bâtons croisés : 50° ici, donc 130° en face ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=angle_mesure&microId=angle_relations&display=simple"
  }
 }
