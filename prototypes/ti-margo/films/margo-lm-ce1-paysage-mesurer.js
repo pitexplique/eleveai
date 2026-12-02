@@ -46,14 +46,14 @@ function cuirLmp2E(c,xa,xb,yBas,h=56,{lueur=0,coul='#a0522d',bord='#5c3a1e'}={})
 function boutLmp2E(c,x,yH,u=1){ if(u<=0) return; c.fillStyle=`rgba(224,49,49,${Math.min(1,u)})`; c.beginPath(); c.moveTo(x-20,yH-34); c.lineTo(x+20,yH-34); c.lineTo(x,yH-6); c.closePath(); c.fill(); }
 
 /* La GRANDE règle des questions (zone visible x -100 → 535) : grands nombres (0,72 du cm), marge courte avant le 0 (0,45 du cm) */
-function regleLmp2E(c,x0,yH,p,{n=7,lueurs={},cases=[]}={}){ const h=p*1.6, m=p*.45;
+function regleLmp2E(c,x0,yH,p,{n=7,lueurs={},cases=[]}={}){ const h=p*1.6, m=p*.35;
   c.fillStyle='rgba(0,0,0,.28)'; c.beginPath(); c.roundRect(x0-m+7,yH+9,n*p+2*m,h,12); c.fill();
   c.fillStyle='#ffe8a3'; c.strokeStyle='#b08900'; c.lineWidth=4; c.beginPath(); c.roundRect(x0-m,yH,n*p+2*m,h,12); c.fill(); c.stroke();
   for(const [a,b,u] of cases){ const w=(b-a)*p*Math.max(0,Math.min(1,u??1)); if(w>0){ c.fillStyle='rgba(255,212,59,.6)'; c.fillRect(x0+a*p,yH+3,w,h-6); } }
   c.strokeStyle='#343a40'; for(let i=0;i<=n*2;i++){ const x=x0+i*p/2; c.lineWidth=i%2?2.5:4; c.beginPath(); c.moveTo(x,yH); c.lineTo(x,yH+(i%2?p*.26:p*.44)); c.stroke(); }
   for(let i=0;i<=n;i++){ const x=x0+i*p, y=yH+p*1.08, l=Math.min(1,lueurs[i]||0);
     if(l>0){ c.fillStyle=`rgba(255,212,59,${.95*l})`; c.beginPath(); c.arc(x,y,p*.46,0,7); c.fill(); }
-    c.fillStyle=l>.5?'#c92a2a':'#212529'; c.font=`800 ${Math.round(p*.72*(1+.15*l))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(i),x,y+2); } }
+    c.fillStyle=l>.5?'#c92a2a':'#212529'; c.font=`800 ${Math.round(p*.85*(1+.12*l))}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(i),x,y+2); } }
 /* Une flèche pointillée d'une étiquette vers ce qu'elle désigne */
 function flecheLmp2E(c,x0,y0,x1,y1,coul){ c.save(); c.strokeStyle=coul; c.fillStyle=coul; c.lineWidth=5; c.setLineDash([10,7]); c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); c.setLineDash([]);
   c.beginPath(); c.arc(x1,y1,8,0,7); c.fill(); c.restore(); }
@@ -85,7 +85,7 @@ FILMS['mesurer']=function(outils){
   const zz=(T,t)=>T>=t?zoom(T,t,.4):0;
   const lu=(T,t,t1=1e9)=>T>=t&&T<t1?Math.min(1,(T-t)/.3):0;
   const X0=170, P=100, YH=330;                 /* la grande règle des explications : 9 cm */
-  const QX0=-62, QP=74, QYH=250, QP2=66;      /* la GRANDE règle des questions, dans la zone visible (x -100 → 535) */
+  const QX0=-68, QP=78, QYH=320, QP2=69;      /* la GRANDE règle des questions, dans la zone visible (x -100 → 535) */
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -100,23 +100,23 @@ FILMS['mesurer']=function(outils){
     if(T>=q2){ /* question 2 : la lanière du 3 au 8 */
       echoppeLmp2E(c,600);
       const enR=T>=r2, cases=enR&&T>=tCompte2?[[3,8,entreE(T,tCompte2+.2,tCinq2)]]:[];
-      const X2=-65;
+      const X2=-70;
       regleLmp2E(c,X2,QYH,QP2,{n:8,cases,lueurs:{3:lu(T,enR?tTrois2:tTroisQ2),8:lu(T,enR?tHuit2:tHuitQ2)}});
-      cuirLmp2E(c,X2+3*QP2,X2+8*QP2,QYH-6,62,{coul:'#e8590c',bord:'#a0390a',lueur:enR&&T>=tCinq2?1:0});
-      repereME(c,X2+3*QP2,QYH-120,QYH,1,'#e8590c'); repereME(c,X2+8*QP2,QYH-120,QYH,1,'#e8590c');
-      if(enR&&T>=tZero2&&T<tCompte2) etiquetteME(c,'pas sur le 0',200,72,56,{z:zz(T,tZero2),coul:'#c92a2a'});
-      if(enR&&T>=tCinq2){ bandeauE(c,200,490,320,110,1); ecrire(c,`5${NBp2}cm`,200,494,80*zz(T,tCinq2),CRAIE.ok); }
-      if(enR&&T>=tHuit2b) etiquetteME(c,'8 : le piège',200,72,56,{z:zz(T,tHuit2b),coul:'#c92a2a'});
+      cuirLmp2E(c,X2+3*QP2,X2+8*QP2,QYH-6,84,{coul:'#e8590c',bord:'#a0390a',lueur:enR&&T>=tCinq2?1:0});
+      repereME(c,X2+3*QP2,QYH-140,QYH,1,'#e8590c'); repereME(c,X2+8*QP2,QYH-140,QYH,1,'#e8590c');
+      if(enR&&T>=tZero2&&T<tCompte2) etiquetteME(c,'pas sur le 0',200,100,56,{z:zz(T,tZero2),coul:'#c92a2a'});
+      if(enR&&T>=tCinq2){ bandeauE(c,200,530,320,110,1); ecrire(c,`5${NBp2}cm`,200,534,80*zz(T,tCinq2),CRAIE.ok); }
+      if(enR&&T>=tHuit2b) etiquetteME(c,'8 : le piège',200,100,56,{z:zz(T,tHuit2b),coul:'#c92a2a'});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : la bande du 0 au 6 */
       echoppeLmp2E(c,600);
       const enR=T>=r1;
       regleLmp2E(c,QX0,QYH,QP,{n:7,lueurs:enR?{0:lu(T,tZero1r),6:lu(T,tSix1)}:{}});
-      cuirLmp2E(c,QX0,QX0+6*QP,QYH-6,62,{lueur:enR&&T>=tSix1b?1:0});
-      repereME(c,QX0,QYH-120,QYH,1,'#e8590c'); repereME(c,QX0+6*QP,QYH-120,QYH,1,'#e8590c');
-      if(enR) boutLmp2E(c,QX0+6*QP,QYH-68,entreE(T,tSix1,tSix1+.3));
-      if(enR&&T>=tSix1b){ bandeauE(c,200,490,320,110,1); ecrire(c,`6${NBp2}cm`,200,494,80*zz(T,tSix1b),CRAIE.ok); }
+      cuirLmp2E(c,QX0,QX0+6*QP,QYH-6,84,{lueur:enR&&T>=tSix1b?1:0});
+      repereME(c,QX0,QYH-140,QYH,1,'#e8590c'); repereME(c,QX0+6*QP,QYH-140,QYH,1,'#e8590c');
+      if(enR) boutLmp2E(c,QX0+6*QP,QYH-90,entreE(T,tSix1,tSix1+.3));
+      if(enR&&T>=tSix1b){ bandeauE(c,200,530,320,110,1); ecrire(c,`6${NBp2}cm`,200,534,80*zz(T,tSix1b),CRAIE.ok); }
       if(!enR&&T>=tBandeQ1) rondNombreE(c,'?',470,90,52,{z:zz(T,tBandeQ1),coul:'#e8590c'});
       tab.maj(); return; }
 

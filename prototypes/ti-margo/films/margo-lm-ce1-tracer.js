@@ -96,7 +96,7 @@ FILMS['tracer']=function(outils){
   const qd=dit('01-question');
   qd('Question\u00a0!'); const phraseQ=[qd('Mon premier point'),qd('est sur le zéro.'),qd('Où je mets'),qd('le deuxième\u00a0?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis\u00a0!')];
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd('et choisis\u00a0!')];
   const rd=dit('01b-reponse'); rd('Réponse C\u00a0!');
   const rep1=rd('Du zéro au dix\u00a0:'), rep2=rd('dix centimètres.'), rep3=rd('Mon drapeau'), rep4=rd('est prêt\u00a0!');
 

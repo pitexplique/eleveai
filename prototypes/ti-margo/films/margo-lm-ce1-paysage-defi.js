@@ -106,12 +106,12 @@ FILMS['defi']=function(outils){
       if(T>=tBandeQ1-.2){ const ec=T>=tTrenteQ1?24*entreE(T,tBandeQ1,tBandeQ1+.5):0;
         bandeLm9PE(c,X0,y,30*U,120,{coul:'#ffd8a8',bord:'#d9480f',z:zoom(T,tBandeQ1-.2,.45)});
         bandeLm9PE(c,X0+30*U+ec,y,70*U-ec,120,{z:zoom(T,tBandeQ1-.2,.45),lueur:enR&&T>=tSoix1r?1:0});
-        if(T>=tTrenteQ1) etiquetteME(c,`30${NBSP}cm`,X0+15*U,y+113,56,{coul:'#d9480f'});
+        if(T>=tTrenteQ1) etiquetteME(c,`30${NBSP}cm`,X0+15*U,y+128,56,{coul:'#d9480f'});   /* 2e relecture : 15 px plus bas, détaché du morceau coupé */
         if(T>=tMetreQ1){ accoladeLm9PE(c,X0,X0+100*U,206,ORANGE); if(!enR) etiquetteME(c,`1${NBSP}m`,X0+50*U,140,54,{z:zoom(T,tMetreQ1,.45),coul:ORANGE}); }
         if(T>=tResteQ1&&!enR) rondNombreE(c,'?',X0+65*U+12,y,54,{z:zoom(T,tResteQ1,.5),coul:ORANGE});
         if(enR&&T>=tSoix1r) etiquetteME(c,`70${NBSP}cm`,X0+65*U+12,y,56,{z:zoom(T,tSoix1r,.45),coul:VERT,fond:'#ffffff'}); }
       if(enR){ ligneLm9PE(c,T,[[`1${NBSP}m`,tUn1r,ORANGE],['=',tCent1r],[`100${NBSP}cm`,tCent1r,ORANGE]],X0+50*U,128,62);
-        ligneLm9PE(c,T,[['100',tCent1rb],['−',tMoins1r],['30',tTrente1r,'#d9480f'],['=',tSoix1r],['70',tSoix1r,VERT]],X0+50*U,520,72); }
+        ligneLm9PE(c,T,[['100',tCent1rb],['−',tMoins1r],['30',tTrente1r,'#d9480f'],['=',tSoix1r],['70',tSoix1r,VERT]],X0+50*U,532,72); }
       tab.maj(); return; }
 
     const L=900, BX=78, BY=330; /* l'explication : 1 m = 900 px */

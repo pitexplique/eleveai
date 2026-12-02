@@ -60,7 +60,7 @@ FILMS['defi']=function(outils){
     if(T>=com){ /* à toi : combien de morceaux de 50 cm dans 1 m ? */
       c.fillStyle='#fff4e6'; c.fillRect(0,0,1056,720);
       if(T>=tToiC) ecrire(c,'À toi !',528,70,72*zoom(T,tToiC,.4),'#c2255c');
-      if(T>=tUnC){ bandeLm9E(c,88,330,880,110,{z:zoom(T,tUnC,.45)}); etiquetteME(c,`1${NBSP}m`,528,220,62,{z:zoom(T,tMetreC,.45),coul:'#d9480f'}); }
+      if(T>=tUnC){ bandeLm9E(c,88,330,880,110,{z:zoom(T,tUnC,.45)}); etiquetteME(c,`1${NBSP}m`,528,204,62,{z:zoom(T,tMetreC,.45),coul:'#d9480f'}); }
       if(T>=tCinqC){ bandeLm9E(c,88,510,440,110,{coul:'#c3fae8',bord:'#0ca678',z:zoom(T,tCinqC,.45)}); etiquetteME(c,`50${NBSP}cm`,308,510,56,{z:zoom(T,tCinqC,.45),coul:'#087f5b',fond:'#ffffff'}); }
       if(T>=tUnC+.4) rondNombreE(c,'?',780,500,62,{z:zoom(T,tUnC+.4,.5),coul:ORANGE});
       tab.maj(); return; }
@@ -77,7 +77,7 @@ FILMS['defi']=function(outils){
       if(T>=tResteQ) rondNombreE(c,'?',720,330,62,{z:zoom(T,tResteQ,.5),coul:ORANGE}); }
     else {
       ligneLm9E(c,T,[[`2${NBSP}m`,tDeuxR,'#d9480f'],['=',tDeuxR2],[`200${NBSP}cm`,tDeuxR2,'#d9480f']],832,100,56);
-      ligneLm9E(c,T,[['200',tDeuxR3],['−',tMoinsR],['150',tCentR,'#1c7ed6'],['=',tCinqR],['50',tCinqR,'#2b8a3e']],832,210,52); /* à droite du bout qui pend (fanions jusqu'à x 648) */
+      ligneLm9E(c,T,[['200',tDeuxR3],['−',tMoinsR],['150',tCentR,'#1c7ed6'],['=',tCinqR],['50',tCinqR,'#2b8a3e']],846,210,48); /* à droite du bout qui pend (fanions jusqu'à x 648) */
       if(T>=tCmR) etiquetteME(c,`50${NBSP}cm`,832,340,62,{z:zoom(T,tCmR,.45),coul:'#2b8a3e',lueur:1}); }
     tab.maj();
   }
@@ -85,7 +85,7 @@ FILMS['defi']=function(outils){
   const qd=dit('01-question');
   qd('Question\u00a0!'); const phraseQ=[qd('Combien de guirlande'),qd('me reste-t-il\u00a0?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis\u00a0!')];
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd('et choisis\u00a0!')];
   const rd=dit('01b-reponse'); rd('Réponse B\u00a0!');
   const rep=[rd('Deux mètres, c\'est'),rd('deux cents centimètres.'),rd('Deux cents moins'),rd('cent cinquante\u00a0:'),rd('cinquante centimètres.')];
 

@@ -86,6 +86,8 @@ FILMS['comparer']=function(outils){
       tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* 2e relecture : un peu d'air entre la réponse écrite et la case A */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.rc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       /* la bonne réponse grossit un peu (1,04 au plus, au lieu de 1,14) : elle reste dans la carte */
       { const tr=T-r, tb=tB-r; document.documentElement.style.setProperty('--zbon',T>=r&&T<com&&tr>=tb?1+.04*Math.sin(Math.min(1,(tr-tb)/.8)*Math.PI):1); }
       const dansF=T>=f, gros=T<finTitre;

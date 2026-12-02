@@ -74,7 +74,7 @@ FILMS['choisir-unite']=function(outils){
     if(T>=q&&T<r&&T>=tSommet){ const z=zz(T,tSommet);   /* à gauche du sommet, une flèche vers le drapeau (qu'elle ne cache pas) */
       if(z>=1){ c.save(); c.strokeStyle='#e8590c'; c.lineWidth=5; c.setLineDash([10,7]); c.beginPath(); c.moveTo(610,88); c.lineTo(700,112); c.stroke(); c.restore(); }
       etiquetteME(c,'le sommet',470,80,54,{z,fond:'#fff4e6'}); }
-    if(T>=r&&T>=tCourage) etiquetteME(c,'Courage !',885,400,58,{z:zz(T,tCourage),coul:'#2b8a3e'});
+    if(T>=r&&T>=tCourage) etiquetteME(c,'Courage !',865,400,58,{z:zz(T,tCourage),coul:'#2b8a3e'});
     if(T>=tSentier&&T<r){ const u=entreE(T,tSentier,tSentier+1.2), k=Math.floor(u*(SENTIER_LM3.length-1)); const [x,y]=SENTIER_LM3[Math.min(k,SENTIER_LM3.length-1)];
       if(u<1){ c.fillStyle='rgba(255,212,59,.85)'; c.beginPath(); c.arc(x,y,20,0,7); c.fill(); } }
     tab.maj();
@@ -95,6 +95,8 @@ FILMS['choisir-unite']=function(outils){
       tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* 2e relecture : un peu d'air entre la réponse écrite et la case A */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.rc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});

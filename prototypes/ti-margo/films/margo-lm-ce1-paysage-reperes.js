@@ -141,7 +141,7 @@ FILMS['reperes']=function(outils){
 
     if(T>=ps){ /* un grand pas ≈ 1 m */
       jardinLmp6E(c,420);
-      { const u=T>=tGrand2?douxE(entreE(T,tGrand2,tPas2+.3)):0; paysagisteLmp6E(c,240+480*u,620-50*Math.sin(Math.PI*u),1.05,{T}); }
+      { const u=T>=tGrand2?douxE(entreE(T,tGrand2,tPas2+.3)):0; paysagisteLmp6E(c,148+668*u,620-50*Math.sin(Math.PI*u),1.05,{T}); }   /* 2e relecture : Lucas part à gauche du 1er piquet et s'arrête à droite du 2e (pas debout dessus) */
       piquetLmp6E(c,240,620,180); piquetLmp6E(c,720,620,180);
       pasLmp6E(c,240,720,560,170,T>=tGrand2?entreE(T,tGrand2,tPas2+.3):0);
       if(T>=tM2){ bandeauE(c,480,110,300,120,1); ecrire(c,`1${NBp6}m`,480,114,90*zz(T,tM2),CRAIE.ok); }
@@ -175,7 +175,7 @@ FILMS['reperes']=function(outils){
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBp6}!`)];
   qb('Question !'); const phrase2=[qb("L'allée fait"),qb('cinq grands pas.'),qb('À peu près combien'),qb(`mesure-t-elle${NBp6}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBp6}!`)];
-  ra(`Réponse C${NBp6}!`); const rep1=[ra("Une main, c'est"),ra('à peu près'),ra('dix centimètres.'),ra('Un centimètre,'),ra("c'est seulement"),ensembleLmp6(ra('un doigt.'))];
+  ra(`Réponse C${NBp6}!`); const rep1=[ra("Une main, c'est"),ra('à peu près'),ra('dix centimètres.'),ra("Un centimètre, c'est"),ra('seulement un doigt.')];   /* 2e relecture : « un doigt. » ne reste plus seul sur sa ligne */
   rb(`Réponse B${NBp6}!`); const rep2=[rb('Un grand pas,'),rb('un mètre.'),rb(`Cinq grands pas${NBp6}:`),rb('à peu près'),rb('cinq mètres.')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
@@ -198,6 +198,8 @@ FILMS['reperes']=function(outils){
     question:questions[0], questions,
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* 2e relecture : un peu d'air entre la réponse écrite et la case A */
+      { const Qr=(this.questions||[this.question]).find(x=>T>=A[x.rc]&&T<x.finR), e=document.getElementById('cq'); if(e&&e.style){ if(Qr) e.style.setProperty('margin-bottom','30px','important'); else e.style.removeProperty('margin-bottom'); } }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

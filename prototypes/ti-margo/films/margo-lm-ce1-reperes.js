@@ -72,9 +72,9 @@ FILMS['reperes']=function(outils){
 
     chambreLm6E(c);
     if(T>=finTitre){ porteLm6E(c,PX,PY,PW,PH,{lueur:T>=r&&T>=tPorteR?1:0});
-      if(T>=tHaute0&&T<q){ flecheDoubleLm6E(c,PX-70,PY,PX-70,PY+PH,entreE(T,tHaute0,tHaute0+.5)); etiquetteME(c,'haute !',PX-40,PY+8,62,{z:zz(T,tHaute0),coul:'#e8590c'}); }
-      if(T>=q&&T<r&&T>=tHaut){ flecheDoubleLm6E(c,PX-70,PY,PX-70,PY+PH,entreE(T,tHaut,tHaut+.5)); rondNombreE(c,'?',PX-150,PY+PH/2,56,{z:zz(T,tHaut),coul:'#e8590c'}); }
-      if(T>=r){ flecheDoubleLm6E(c,PX-70,PY,PX-70,PY+PH,1);
+      if(T>=tHaute0&&T<q){ flecheDoubleLm6E(c,PX-50,PY,PX-50,PY+PH,entreE(T,tHaute0,tHaute0+.5)); { c.font='800 50px "Segoe UI"'; const hw=(c.measureText('haute !').width+40)/2; etiquetteME(c,'haute !',PX-72-hw,PY+PH/2,50,{z:zz(T,tHaute0),coul:'#e8590c'}); } }   /* 2e relecture : à gauche de la flèche, plus sur la porte */
+      if(T>=q&&T<r&&T>=tHaut){ flecheDoubleLm6E(c,PX-50,PY,PX-50,PY+PH,entreE(T,tHaut,tHaut+.5)); rondNombreE(c,'?',PX-150,PY+PH/2,56,{z:zz(T,tHaut),coul:'#e8590c'}); }
+      if(T>=r){ flecheDoubleLm6E(c,PX-50,PY,PX-50,PY+PH,1);
         if(T>=tPapa){ const u=douxE(entreE(T,tPapa,tJustesse+.6)); papaLm6E(c,PX+PW/2+(1-u)*260,PY+PH,PH-14,T); }
         if(T>=tM){ c.fillStyle='rgba(33,37,41,.86)'; c.beginPath(); c.roundRect(640,40,400,170,30); c.fill();
           ecrire(c,'à peu près',840,90,50,CRAIE.blanc); ecrire(c,`2${NBlm6}m`,840,160,82*zz(T,tM),CRAIE.ok); }

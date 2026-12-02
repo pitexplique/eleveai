@@ -130,9 +130,11 @@ FILMS['comparer']=function(outils){
 
     /* la forge : le feu, l'enclume, Bastien, le râtelier de barres étiquetées */
     forgeLmp5E(c); feuLmp5E(c,90,580,230,T); enclumeLmp5E(c,420,590,1.2);
-    c.fillStyle='#8a5a2b'; c.fillRect(560,150,14,430); c.fillRect(1010,150,14,430);
-    /* les barres du râtelier À L'ÉCHELLE : 1 m = 55 px (90 cm = 50, 3 m = 165, 5 m = 275) */
-    [['3 m',180,3],['90 cm',270,.9],['1 m',360,1],['5 m',450,5]].forEach(([s,y,n],i)=>{ const L=55*n; barreLmp5E(c,600,y,L,{h:44}); etiquetteME(c,s.replace(' ',NBp5),600+L+70,y,52,{}); });
+    c.fillStyle='#8a5a2b'; c.fillRect(560,150,14,430); c.fillRect(1075,150,14,430);
+    /* les barres du râtelier À L'ÉCHELLE : 1 m = 62 px (90 cm = 56, 3 m = 186, 5 m = 310) */
+    /* 2e relecture : l'étiquette se pose APRÈS le bout de sa barre (la barre de 90 cm se voit en entier) */
+    [['3 m',180,3],['90 cm',270,.9],['1 m',360,1],['5 m',450,5]].forEach(([s,y,n],i)=>{ const L=62*n, t=s.replace(' ',NBp5); barreLmp5E(c,600,y,L,{h:44});
+      c.font='800 52px "Segoe UI"'; const hw=(c.measureText(t).width+52*.8)/2; etiquetteME(c,t,600+L+18+hw,y,52,{}); });
     forgeronLmp5E(c,240,705,1.6,{T,frappe:T<tPortail0+.6?1:0});
     if(T>=tLongue0) etiquetteME(c,'la plus longue ?',790,90,56,{z:zz(T,tLongue0),fond:'#fff4e6'});
     tab.maj();

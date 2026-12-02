@@ -78,8 +78,9 @@ FILMS['estimer']=function(outils){
         if(T>=tDouzeR&&T<tDouzeR2) ecrire(c,`12 grands pas`,BX,yF-70,60*zoom(T,tDouzeR,.4),'#e67700');
         if(T>=tDouzeR2) etiquetteME(c,`à peu près 12${NBSP}m`,330,yF-94,60,{z:zoom(T,tDouzeR2,.45),lueur:T>=tMetresR&&T<tDouzeR3?1:0,coul:'#e67700'});
         if(T>=tDouzeR3){ /* 12 km ? impossible */
-          etiquetteME(c,`12${NBSP}km${NBSP}?`,820,yF-94,60,{z:zoom(T,tDouzeR3,.45),coul:'#c92a2a'});
-          if(T>=tImpR) croixE(c,820,yF-94,116,entreE(T,tImpR,tImpR+.5)); } }
+          const hw=etiquetteME(c,`12${NBSP}km${NBSP}?`,820,yF-94,60,{z:zoom(T,tDouzeR3,.45),coul:'#c92a2a'});
+          /* 2e relecture : « 12 km ? » barré d'un trait (comme la paysage), le texte reste lisible */
+          if(T>=tImpR){ const u=entreE(T,tImpR,tImpR+.5); c.strokeStyle=CRAIE.faux; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(820-hw+14,yF-94); c.lineTo(820-hw+14+(2*hw-28)*u,yF-94); c.stroke(); c.lineCap='butt'; } } }
     }
     tab.maj();
   }
@@ -87,7 +88,7 @@ FILMS['estimer']=function(outils){
   const qd=dit('01-question');
   qd('Question !'); const phraseQ=[qd('À peu près combien'),qd('mesure le bus\u00a0?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
-  qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis\u00a0!')];
+  qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd('et choisis\u00a0!')];
   const rd=dit('01b-reponse'); rd('Réponse A\u00a0!');
   const rep1=rd('Douze grands pas\u00a0:'), rep2=rd('à peu près'), rep3=rd('douze mètres.'), rep4=rd('Douze kilomètres\u00a0?'), rep5=rd('Impossible\u00a0!');
 
