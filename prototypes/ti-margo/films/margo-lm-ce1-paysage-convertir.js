@@ -43,12 +43,15 @@ function chantierLmp4E(c){ c.fillStyle='#f1f3f5'; c.fillRect(-170,0,1396,720);
   c.strokeStyle='#ced4da'; c.lineWidth=3; for(let j=0;j<9;j++){ const y=j*64; c.beginPath(); c.moveTo(-170,y); c.lineTo(1226,y); c.stroke(); for(let i=0;i<12;i++){ const x=-170+i*130+(j%2)*65; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+64); c.stroke(); } }
   c.fillStyle='#c08550'; c.fillRect(-170,40,1396,24); c.fillStyle='#ced4da'; c.fillRect(-170,580,1396,140); c.fillStyle='#adb5bd'; c.fillRect(-170,580,1396,10); }
 /* Un mètre ruban jaune déroulé de x0 sur L px = 100 cm ; n10 = nombre de dizaines déjà écrites (0 → 10) */
-function rubanLmp4E(c,x0,y,L,{n10=10,lueur=0}={}){ const h=70;
+function rubanLmp4E(c,x0,y,L,{n10=10,lueur=0}={}){ const h=100;
   if(lueur>0){ c.fillStyle=`rgba(255,212,59,${.5*lueur})`; c.beginPath(); c.roundRect(x0-16,y-16,L+32,h+32,18); c.fill(); }
   c.fillStyle='#fcc419'; c.strokeStyle='#b08900'; c.lineWidth=4; c.fillRect(x0-6,y,L+12,h); c.strokeRect(x0-6,y,L+12,h);
   c.strokeStyle='#343a40'; for(let i=0;i<=100;i++){ const x=x0+i*L/100, l=i%10===0?h*.5:(i%5===0?h*.32:h*.18); c.lineWidth=i%10===0?3.5:1.6; c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+l); c.stroke(); }
-  for(let k=1;k<=Math.min(10,n10);k++){ const x=x0+k*L/10; c.fillStyle=k===10?'#c92a2a':'#212529'; c.font=`800 ${k===10?30:26}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(k*10),x-(k===10?20:0),y+h*.76); }
+  for(let k=1;k<=Math.min(10,n10);k++){ const x=x0+k*L/10; c.fillStyle=k===10?'#c92a2a':'#212529'; c.font=`800 38px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(k*10),x-(k===10?34:0),y+h*.72); }
   c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.beginPath(); c.roundRect(x0-110,y-30,104,130,20); c.fill(); c.stroke(); c.fillStyle='#e03131'; c.beginPath(); c.arc(x0-58,y+35,26,0,7); c.fill(); }
+
+/* Une égalité écrite en deux morceaux autour de xm : « 1 km » finit à xm - 16, « = 1 000 m » commence à xm + 16 (une vraie espace avant « = ») */
+function egaliteLmp4E(c,g,d,xm,y,taille,cg,cd,zd=1){ ecrire(c,g,xm-16,y,taille,cg,'right'); if(zd>0) ecrire(c,d,xm+16,y,taille*zd,cd,'left'); }
 
 FILMS['convertir']=function(outils){
   const DUR={'00-accroche':9.815,'01-m-cm':6.215,'02-plusieurs':9.52,'03-km':5.99,'04-question':16.605,'04b-reponse':6.86,
@@ -61,47 +64,50 @@ FILMS['convertir']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  { const css=document.createElement('style'); css.textContent='#carte .q{font-size:44px!important;}'; document.head.append(css); }
+  { const css=document.createElement('style'); css.textContent='#carte .q{font-size:44px!important;} #carte .choix.bon{transform:scale(var(--zbon,1))!important;}'; document.head.append(css); }
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tChloe0=m0('Chloé'), tCables0=m0('câbles'), tM0=m0('mètres'), tCm0=m0('centimètres');
   const m1=(w,n=1)=>mot('01-m-cm',w,n), tMetre1=m1('mètre'), tCent1=m1('cent'), tCm1=m1('centimètres'), tMetre1b=m1('mètre',2), tCent1b=m1('cent',2);
   const m2=(w,n=1)=>mot('02-plusieurs',w,n), tTrois2=m2('Trois'), tCent2=m2('cent',3), tDeux2=m2('cents'), tTrois2c=m2('cents',2), tMetres2b=m2('mètres',2), tCents2c=m2('cents',3);
   const m3=(w,n=1)=>mot('03-km',w,n), tKilo3=m3('Kilo'), tMille3=m3('mille'), tKm3=m3('kilomètre',2), tMille3b=m3('mille',2);
   const mq1=(w,n=1)=>mot('04-question',w,n), tCableQ1=mq1('câble'), tDeuxQ1=mq1('deux');
-  const mr1=(w,n=1)=>mot('04b-reponse',w,n), tB1=mr1('B'), tCent1r=mr1('Cent'), tDeux1r=mr1('deux'), tCm1r=mr1('centimètres');
+  const mr1=(w,n=1)=>mot('04b-reponse',w,n), tB1=mr1('B'), tCent1r=mr1('Cent'), tDeux1r=mr1('deux'), tDeux1r2=mr1('deux',2), tDeux1r3=mr1('deux',3), tCm1r=mr1('centimètres');
   const mq2=(w,n=1)=>mot('05-question',w,n), tMetreQ2=mq2('mètre'), tCmQ2=mq2('centimètres');
   const mr2=(w,n=1)=>mot('05b-reponse',w,n), tA2=mr2('A'), tCent2r=mr2('cent'), tCent2b=mr2('cent',2), tPlus2=mr2('plus'), tQuar2=mr2('quarante'), tCent2c=mr2('cent',3);
   const mA=(w,n=1)=>mot('06-appris',w,n), tCentA=mA('cent'), tMilleA=mA('mille');
-  const finTitre=tChloe0-.08;
+  const finTitre=Math.max(tChloe0-.08,3); /* le titre et la ceinture restent au moins 3 s */
   const zz=(T,t)=>T>=t?zoom(T,t,.4):0;
   const COUL=['#e03131','#1971c2','#2b8a3e'];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
       c.fillStyle='#fff9db'; c.fillRect(-170,0,1396,720);
-      if(T>=ap+.2){ bandeauE(c,528,270,700,150,1); ecrire(c,`1${NBp4}m`,330,274,96,CRAIE.blanc); if(T>=tCentA) ecrire(c,`=${NBp4}100${NBp4}cm`,430,274,96*zz(T,tCentA),CRAIE.ok,'left'); }
-      if(T>=tMilleA-.6){ bandeauE(c,528,480,760,150,1); ecrire(c,`1${NBp4}km`,300,484,96,CRAIE.blanc); if(T>=tMilleA) ecrire(c,`=${NBp4}1${NBp4}000${NBp4}m`,405,484,96*zz(T,tMilleA),'#74c0fc','left'); }
+      if(T>=ap+.2){ bandeauE(c,528,270,760,150,1); egaliteLmp4E(c,`1${NBp4}m`,`=${NBp4}100${NBp4}cm`,400,274,96,CRAIE.blanc,CRAIE.ok,T>=tCentA?zz(T,tCentA):0); }
+      if(T>=tMilleA-.6){ bandeauE(c,528,480,820,150,1); egaliteLmp4E(c,`1${NBp4}km`,`=${NBp4}1${NBp4}000${NBp4}m`,360,484,96,CRAIE.blanc,'#74c0fc',T>=tMilleA?zz(T,tMilleA):0); }
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : un câble de 1 m et 40 cm */
-      chantierLmp4E(c); const P=280, x0=10, enR=T>=r2;
-      cableLmp4E(c,x0,x0+P*douxE(entreE(T,q2+.2,q2+.8)),330,COUL[0],{h:46});
-      if(T>=tCmQ2-.4) cableLmp4E(c,x0+P,x0+P+112*douxE(entreE(T,tCmQ2-.4,tCmQ2)),330,COUL[1],{h:46});
-      if(T>=tMetreQ2) etiquetteME(c,enR&&T>=tCent2r?`100${NBp4}cm`:`1${NBp4}m`,x0+P/2,225,62,{z:zz(T,enR&&T>=tCent2r?tCent2r:tMetreQ2),lueur:enR&&T>=tCent2r?1:0});
-      if(T>=tCmQ2) etiquetteME(c,`40${NBp4}cm`,x0+P+56,440,60,{z:zz(T,tCmQ2)});
-      if(enR&&T>=tCent2b){ bandeauE(c,220,580,420,190,1);
-        ecrire(c,`100${NBp4}cm`,95,535,48,CRAIE.jaune); if(T>=tPlus2) ecrire(c,'+',195,535,48*zz(T,tPlus2),CRAIE.blanc); if(T>=tQuar2) ecrire(c,`40${NBp4}cm`,300,535,48*zz(T,tQuar2),'#74c0fc');
-        if(T>=tCent2c) ecrire(c,`=${NBp4}140${NBp4}cm`,220,625,62*zz(T,tCent2c),CRAIE.ok); }
+      chantierLmp4E(c); const P=420, x0=-80, enR=T>=r2;   /* GRANDS câbles, dans la zone visible (x -100 à 535) : 1 m = 420, 40 cm = 168 */
+      cableLmp4E(c,x0,x0+P*douxE(entreE(T,q2+.2,q2+.8)),330,COUL[0],{h:60});
+      if(T>=tCmQ2-.4) cableLmp4E(c,x0+P,x0+P+.4*P*douxE(entreE(T,tCmQ2-.4,tCmQ2)),330,COUL[1],{h:60});
+      if(T>=tMetreQ2) etiquetteME(c,enR&&T>=tCent2r?`100${NBp4}cm`:`1${NBp4}m`,x0+P/2,232,62,{z:zz(T,enR&&T>=tCent2r?tCent2r:tMetreQ2),lueur:enR&&T>=tCent2r?1:0});
+      if(T>=tCmQ2) etiquetteME(c,`40${NBp4}cm`,x0+1.2*P,430,58,{z:zz(T,tCmQ2)});
+      /* le script : « 1 m 40 cm » écrit en haut, quand la voix le dit */
+      if(T>=tMetreQ2){ bandeauE(c,215,92,560,110,1); ecrire(c,`1${NBp4}m`,150,96,72,CRAIE.blanc,'right'); if(T>=tCmQ2) ecrire(c,`40${NBp4}cm`,186,96,72*zz(T,tCmQ2),'#74c0fc','left'); }
+      if(enR&&T>=tCent2b){ bandeauE(c,215,598,600,176,1);
+        ecrire(c,`100${NBp4}cm`,178,555,56,CRAIE.jaune,'right'); if(T>=tPlus2) ecrire(c,'+',215,555,56*zz(T,tPlus2),CRAIE.blanc); if(T>=tQuar2) ecrire(c,`40${NBp4}cm`,252,555,56*zz(T,tQuar2),'#74c0fc','left');
+        if(T>=tCent2c) ecrire(c,`=${NBp4}140${NBp4}cm`,215,640,68*zz(T,tCent2c),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : deux câbles de 1 m bout à bout */
-      chantierLmp4E(c); const P=200, x0=10, enR=T>=r1;
-      [0,1].forEach(i=>{ cableLmp4E(c,x0+i*P,x0+(i+1)*P,330,COUL[i],{h:46,lueur:enR&&T>=tCm1r?1:0}); etiquetteME(c,`1${NBp4}m`,x0+(i+.5)*P,240,62); });
-      if(T>=tDeuxQ1){ bandeauE(c,210,120,250,110,1); ecrire(c,`2${NBp4}m`,210,124,80*zz(T,tDeuxQ1),CRAIE.blanc); }
-      if(enR&&T>=tCent1r){ bandeauE(c,210,470,420,100,1); ecrire(c,'100',65,474,50,CRAIE.jaune);
-        if(T>=tDeux1r){ const zd=zz(T,tDeux1r); ecrire(c,'+',140,474,50*zd,CRAIE.blanc); ecrire(c,'100',210,474,50*zd,CRAIE.jaune); ecrire(c,'=',285,474,50*zd,CRAIE.blanc); ecrire(c,'200',355,474,50*zd,CRAIE.ok); } }
-      if(enR&&T>=tCm1r){ bandeauE(c,210,610,420,100,1); ecrire(c,`2${NBp4}m = 200${NBp4}cm`,210,614,58*zz(T,tCm1r),CRAIE.ok); }
-      if(!enR&&T>=tCableQ1) rondNombreE(c,'?',380,440,50,{z:zz(T,tCableQ1+1.5),coul:'#e8590c'});
+      chantierLmp4E(c); const P=300, x0=-85, enR=T>=r1;   /* GRANDS câbles, dans la zone visible (x -100 à 535) */
+      [0,1].forEach(i=>{ cableLmp4E(c,x0+i*P,x0+(i+1)*P,330,COUL[i],{h:60,lueur:enR&&T>=tDeux1r2?1:0}); etiquetteME(c,`1${NBp4}m`,x0+(i+.5)*P,236,66); });
+      if(T>=tDeuxQ1){ bandeauE(c,215,110,260,116,1); ecrire(c,`2${NBp4}m`,215,114,84*zz(T,tDeuxQ1),CRAIE.blanc); }
+      if(enR&&T>=tCent1r){ bandeauE(c,215,478,580,112,1); ecrire(c,'100',20,482,64,CRAIE.jaune);
+        if(T>=tDeux1r){ const zd=zz(T,tDeux1r); ecrire(c,'+',117,482,64*zd,CRAIE.blanc); ecrire(c,'100',212,482,64*zd,CRAIE.jaune); ecrire(c,'=',308,482,64*zd,CRAIE.blanc); ecrire(c,'200',405,482,64*zd,CRAIE.ok); } }
+      /* « 2 m = 200 cm » au fil de la voix : « Deux mètres » puis « deux cents centimètres » */
+      if(enR&&T>=tDeux1r2){ bandeauE(c,215,622,580,112,1); egaliteLmp4E(c,`2${NBp4}m`,`=${NBp4}200${NBp4}cm`,130,626,66,CRAIE.blanc,CRAIE.ok,T>=tDeux1r3?zz(T,tDeux1r3):0); }
+      if(!enR&&T>=tCableQ1) rondNombreE(c,'?',420,450,50,{z:zz(T,tCableQ1+1.5),coul:'#e8590c'});
       tab.maj(); return; }
 
     if(T>=km){ /* kilo veut dire mille : 1 km = 1 000 m */
@@ -110,8 +116,8 @@ FILMS['convertir']=function(outils){
       for(const x of [60,1000]){ c.fillStyle='#f8f9fa'; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.moveTo(x-40,470); c.lineTo(x-40,380); c.arc(x,380,40,Math.PI,0); c.lineTo(x+40,470); c.closePath(); c.fill(); c.stroke();
         c.fillStyle='#e03131'; c.beginPath(); c.moveTo(x-40,380); c.arc(x,380,40,Math.PI,0); c.closePath(); c.fill(); }
       c.strokeStyle='#e8590c'; c.lineWidth=6; c.setLineDash([16,10]); c.beginPath(); c.moveTo(60,650); c.lineTo(1000,650); c.stroke(); c.setLineDash([]);
-      if(T>=tKilo3){ bandeauE(c,528,110,560,120,1); ecrire(c,'kilo',400,114,80,'#ffa94d'); if(T>=tMille3) ecrire(c,`=${NBp4}1${NBp4}000`,480,114,80*zz(T,tMille3),CRAIE.blanc,'left'); }
-      if(T>=tKm3){ bandeauE(c,528,260,720,130,1); ecrire(c,`1${NBp4}km`,320,264,88,CRAIE.blanc); if(T>=tMille3b) ecrire(c,`=${NBp4}1${NBp4}000${NBp4}m`,420,264,88*zz(T,tMille3b),CRAIE.ok,'left'); }
+      if(T>=tKilo3){ bandeauE(c,528,110,600,120,1); egaliteLmp4E(c,'kilo',`=${NBp4}1${NBp4}000`,440,114,80,'#ffa94d',CRAIE.blanc,T>=tMille3?zz(T,tMille3):0); }
+      if(T>=tKm3){ bandeauE(c,528,260,780,130,1); egaliteLmp4E(c,`1${NBp4}km`,`=${NBp4}1${NBp4}000${NBp4}m`,380,264,88,CRAIE.blanc,CRAIE.ok,T>=tMille3b?zz(T,tMille3b):0); }
       tab.maj(); return; }
 
     if(T>=pl){ /* trois câbles de 1 m : 100, 200, 300 */
@@ -120,16 +126,16 @@ FILMS['convertir']=function(outils){
         cableLmp4E(c,x0+i*P,x0+i*P+P*douxE(entreE(T,t,t+.4)),330,COUL[i],{h:34});
         etiquetteME(c,`1${NBp4}m`,x0+(i+.5)*P,240,54,{z:zz(T,t)}); });
       [tCent2,tDeux2,tTrois2c].forEach((t,i)=>{ if(T>=t) etiquetteME(c,String(100*(i+1)),x0+(i+1)*P,440,58,{z:zz(T,t),coul:'#1864ab',fond:'#fff4e6'}); });
-      if(T>=tMetres2b){ bandeauE(c,528,600,600,120,1); ecrire(c,`3${NBp4}m`,350,604,82,CRAIE.blanc); if(T>=tCents2c) ecrire(c,`=${NBp4}300${NBp4}cm`,440,604,82*zz(T,tCents2c),CRAIE.ok,'left'); }
+      if(T>=tMetres2b){ bandeauE(c,528,600,640,120,1); egaliteLmp4E(c,`3${NBp4}m`,`=${NBp4}300${NBp4}cm`,410,604,82,CRAIE.blanc,CRAIE.ok,T>=tCents2c?zz(T,tCents2c):0); }
       tab.maj(); return; }
 
     if(T>=mc1){ /* dans un mètre, cent centimètres : le mètre ruban */
-      chantierLmp4E(c); const x0=120, L=880;
+      chantierLmp4E(c); const x0=90, L=960;
       const n10=T>=tCent1?Math.floor(1+9*entreE(T,tCent1,tCm1+.5)):0;
       rubanLmp4E(c,x0,330,L,{n10,lueur:T>=tMetre1b?1:0});
       if(T>=tMetre1){ c.strokeStyle='#e8590c'; c.lineWidth=6; c.beginPath(); c.moveTo(x0,300); c.lineTo(x0+L,300); c.stroke(); for(const x of [x0,x0+L]){ c.beginPath(); c.moveTo(x,285); c.lineTo(x,315); c.stroke(); }
         etiquetteME(c,`1${NBp4}m`,x0+L/2,250,60,{z:zz(T,tMetre1)}); }
-      if(T>=tMetre1b){ bandeauE(c,560,560,640,130,1); ecrire(c,`1${NBp4}m`,380,564,88,CRAIE.blanc); if(T>=tCent1b) ecrire(c,`=${NBp4}100${NBp4}cm`,480,564,88*zz(T,tCent1b),CRAIE.ok,'left'); }
+      if(T>=tMetre1b){ bandeauE(c,560,580,760,130,1); egaliteLmp4E(c,`1${NBp4}m`,`=${NBp4}100${NBp4}cm`,420,584,88,CRAIE.blanc,CRAIE.ok,T>=tCent1b?zz(T,tCent1b):0); }
       tab.maj(); return; }
 
     /* la maison neuve : Chloé, ses rouleaux de câble */
@@ -169,6 +175,9 @@ FILMS['convertir']=function(outils){
     question:questions[0], questions,
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* la bonne réponse grossit un peu (1,05 au plus, au lieu de 1,14) : elle reste dans la carte */
+      { const Qb=questions.find(q=>T>=A[q.rc]&&T<q.finR); let zb=1; if(Qb){ const tr=T-A[Qb.rc]; if(tr>=Qb.tBon) zb=1+.05*Math.sin(Math.min(1,(tr-Qb.tBon)/.8)*Math.PI); }
+        document.documentElement.style.setProperty('--zbon',zb); }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

@@ -59,9 +59,11 @@ FILMS['choisir-unite']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le caillou de ma chaussure : 1 quoi ? */
       c.fillStyle='#ebfbee'; c.fillRect(0,0,1056,720); c.fillStyle='#e9c46a'; c.fillRect(0,500,1056,220); c.fillStyle='#a67c2e'; c.fillRect(0,500,1056,10);
-      chaussureMarcheLm3E(c,760,500,330);
-      caillouLm3E(c,330,320,135,{z:zz(T,tCaillouC)});
-      if(T>=tUnC){ bandeauE(c,330,110,260,130,1); ecrire(c,`1${NBlm3}?`,330,114,96*zz(T,tUnC),'#ffa94d'); }
+      chaussureMarcheLm3E(c,730,500,420);
+      /* le caillou : TOUT PETIT à côté de la chaussure (1 cm contre une chaussure d'environ 30 cm), entouré de jaune pour le voir */
+      caillouLm3E(c,360,476,26,{z:zz(T,tCaillouC),lueur:T>=tCaillouC?1:0});
+      if(T>=tCaillouC){ c.save(); c.strokeStyle='#e8590c'; c.lineWidth=6; c.setLineDash([12,9]); c.beginPath(); c.moveTo(360,404); c.lineTo(360,436); c.stroke(); c.restore(); }
+      if(T>=tUnC){ bandeauE(c,360,320,260,130,1); ecrire(c,`1${NBlm3}?`,360,324,96*zz(T,tUnC),'#ffa94d'); }
       [[tCmC,'cm',250],[tMC,'m',528],[tKmC,'km',806]].forEach(([t,s,x])=>{ if(T>=t) etiquetteME(c,s,x,610,72,{z:zz(T,t)}); });
       tab.maj(); return; }
 
@@ -69,8 +71,10 @@ FILMS['choisir-unite']=function(outils){
     const txt=T>=r&&T>=tKm?`4${NBlm3}km`:(T>=tQuatre0?'4':'');
     if(T>=finTitre) panneauLm3E(c,260,690,txt,{z:zz(T,finTitre),lueur:T>=r&&T>=tKm?1:0});
     if(T>=tQuoi0&&T<r) rondNombreE(c,'?',470,200,56,{z:zz(T,tQuoi0),coul:'#e8590c'});
-    if(T>=q&&T<r&&T>=tSommet) etiquetteME(c,'le sommet',870,70,54,{z:zz(T,tSommet),fond:'#fff4e6'});
-    if(T>=r&&T>=tCourage) etiquetteME(c,'Courage !',860,560,58,{z:zz(T,tCourage),coul:'#2b8a3e'});
+    if(T>=q&&T<r&&T>=tSommet){ const z=zz(T,tSommet);   /* à gauche du sommet, une flèche vers le drapeau (qu'elle ne cache pas) */
+      if(z>=1){ c.save(); c.strokeStyle='#e8590c'; c.lineWidth=5; c.setLineDash([10,7]); c.beginPath(); c.moveTo(610,88); c.lineTo(700,112); c.stroke(); c.restore(); }
+      etiquetteME(c,'le sommet',470,80,54,{z,fond:'#fff4e6'}); }
+    if(T>=r&&T>=tCourage) etiquetteME(c,'Courage !',885,400,58,{z:zz(T,tCourage),coul:'#2b8a3e'});
     if(T>=tSentier&&T<r){ const u=entreE(T,tSentier,tSentier+1.2), k=Math.floor(u*(SENTIER_LM3.length-1)); const [x,y]=SENTIER_LM3[Math.min(k,SENTIER_LM3.length-1)];
       if(u<1){ c.fillStyle='rgba(255,212,59,.85)'; c.beginPath(); c.arc(x,y,20,0,7); c.fill(); } }
     tab.maj();

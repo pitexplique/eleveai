@@ -66,6 +66,33 @@ function salleBainsLmp3E(c,{fenetre=true}={}){ c.fillStyle='#e3fafc'; c.fillRect
   if(fenetre){ c.fillStyle='#d0ebff'; c.strokeStyle='#f8f9fa'; c.lineWidth=14; c.fillRect(380,70,300,200); c.strokeRect(380,70,300,200);
     c.fillStyle='#8ce99a'; c.fillRect(387,210,286,53); camionnetteLmp3E(c,530,250,190); } }
 
+/* Le LONG couloir, vu EN PERSPECTIVE (point de fuite VX3, VY3) : z = la profondeur (1 devant, ZF3 au fond) ; X = l'écart au milieu, h = la hauteur au-dessus du sol.
+   Il tient dans la zone visible des questions (x -100 à 535). Plusieurs portes de chaque côté : on voit qu'il est long. */
+const VX3=230, VY3=300, ZF3=7, XG3=-340, XD3=310;
+const ptLmp3=(X,z,h=0)=>[VX3+X/z, VY3+(400-h)/z];
+function couloirLmp3E(c){ const P=ptLmp3, poly=(pts,coul,bord)=>{ c.fillStyle=coul; c.beginPath(); pts.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); c.fill(); if(bord){ c.strokeStyle=bord; c.lineWidth=3; c.stroke(); } };
+  c.fillStyle='#fff9db'; c.fillRect(-170,0,1396,720);
+  poly([P(XG3,.9),P(XD3,.9),P(XD3,ZF3),P(XG3,ZF3)],'#d9a066');
+  c.strokeStyle='rgba(122,62,14,.3)'; c.lineWidth=3; for(const X of [-250,-160,-70,20,110,200]){ const [a,b]=P(X,.9), [d,e]=P(X,ZF3); c.beginPath(); c.moveTo(a,b); c.lineTo(d,e); c.stroke(); }
+  poly([P(XG3,.9),P(XG3,.9,700),P(XG3,ZF3,700),P(XG3,ZF3)],'#ffe8cc','#e8a849');
+  poly([P(XD3,.9),P(XD3,.9,700),P(XD3,ZF3,700),P(XD3,ZF3)],'#ffd8a8','#e8a849');
+  poly([P(XG3,ZF3),P(XG3,ZF3,700),P(XD3,ZF3,700),P(XD3,ZF3)],'#fff4e6','#e8a849');
+  for(const z of [1.8,3.4,5.2]){ const [x,y]=P(-15,z,690); c.fillStyle='#ffe066'; c.beginPath(); c.ellipse(x,y,60/z,16/z,0,0,7); c.fill(); }
+  const porte=(X,z1,z2)=>{ poly([P(X,z1),P(X,z1,520),P(X,z2,520),P(X,z2)],'#a0522d','#5c3a1e'); const [x,y]=P(X,z1+(z2-z1)*.8,250); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x,y,Math.max(3,14/z1),0,7); c.fill(); };
+  for(const [z1,z2] of [[1.5,2.05],[2.9,3.35],[4.3,4.65],[5.6,5.85]]) porte(XG3,z1,z2);
+  for(const [z1,z2] of [[2.2,2.75],[3.7,4.1],[5.0,5.3],[6.2,6.4]]) porte(XD3,z1,z2); }
+/* Le mètre ruban de Hugo, déroulé sur le sol du devant (z = 1,12) vers le fond, jusqu'à u (0 à 1) ; un trait par mètre (6 m) */
+const ZM3=[0,1,2,3,4,5,6].map(k=>1.12+k*(ZF3-1.12)/6);
+function rubanLmp3E(c,u,{lueur=0}={}){ if(u<=0) return; const zE=1.12+(ZF3-1.12)*Math.min(1,u), X=-120, W=34, P=ptLmp3;
+  const pts=[P(X-W,1.12),P(X+W,1.12),P(X+W,zE),P(X-W,zE)];
+  if(lueur>0){ c.save(); c.strokeStyle=`rgba(255,212,59,${.8*lueur})`; c.lineWidth=26; c.lineJoin='round'; c.beginPath(); pts.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); c.stroke(); c.restore(); }
+  c.fillStyle='#fcc419'; c.strokeStyle='#e67700'; c.lineWidth=3; c.beginPath(); pts.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); c.fill(); c.stroke();
+  c.strokeStyle='#212529'; for(const z of ZM3) if(z<=zE){ const [a,b]=P(X-W,z), [d,e]=P(X+W,z); c.lineWidth=Math.max(2,7/z); c.beginPath(); c.moveTo(a,b); c.lineTo(d,e); c.stroke(); } }
+/* Un grand pas sur le sol du couloir, de za à zb (arc pointillé + empreinte au bout) */
+function pasCouloirLmp3E(c,za,zb,u){ if(u<=0) return; const X=110, n=24, m=Math.round(n*Math.min(1,u)); c.save(); c.strokeStyle='#e8590c'; c.lineWidth=10; c.setLineDash([14,9]); c.beginPath();
+  for(let k=0;k<=m;k++){ const v=k/n, z=za+(zb-za)*v, [x,y]=ptLmp3(X,z,170*Math.sin(Math.PI*v)); k?c.lineTo(x,y):c.moveTo(x,y); } c.stroke(); c.restore();
+  if(u>=1){ const [x,y]=ptLmp3(X,zb); c.fillStyle='#495057'; c.beginPath(); c.ellipse(x,y,Math.max(9,30/zb),Math.max(5,16/zb),0,0,7); c.fill(); } }
+
 FILMS['choisir-unite']=function(outils){
   const DUR={'00-accroche':9.865,'01-cm':4.85,'02-m':4.4,'03-km':6.54,'04-question':16.18,'04b-reponse':5.79,
     '05-question':13.34,'05b-reponse':5.05,'06-appris':10.215,'07-abonne':6.1};
@@ -77,18 +104,18 @@ FILMS['choisir-unite']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  { const css=document.createElement('style'); css.textContent='#carte .q{font-size:48px!important;} #carte .choix{font-size:52px!important;min-height:84px;white-space:nowrap;}'; document.head.append(css); }
+  { const css=document.createElement('style'); css.textContent='#carte .q{font-size:48px!important;} #carte .choix{font-size:52px!important;min-height:84px;white-space:nowrap;} #carte .choix.bon{transform:scale(var(--zbon,1))!important;}'; document.head.append(css); }
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tHugo0=m0('Hugo'), tSalle0=m0('salle'), tMesure0=m0('mesure'), tUnite0=m0('unité');
   const m1=(w,n=1)=>mot('01-cm',w,n), tVis1=m1('vis'), tRegle1=m1('règle'), tCm1=m1('centimètres');
   const m2=(w,n=1)=>mot('02-m',w,n), tTuyau2=m2('tuyau'), tPiece2=m2('pièce'), tM2=m2('mètres');
   const m3=(w,n=1)=>mot('03-km',w,n), tMagasin3=m3('magasin'), tCamion3=m3('camionnette'), tKm3=m3('kilomètres');
   const mq1=(w,n=1)=>mot('04-question',w,n), tCouloirQ1=mq1('couloir');
-  const mr1=(w,n=1)=>mot('04b-reponse',w,n), tC1=mr1('C'), tGrands1=mr1('grands'), tPas1=mr1('pas'), tM1=mr1('mètres');
+  const mr1=(w,n=1)=>mot('04b-reponse',w,n), tC1=mr1('C'), tGrands1=mr1('grands'), tPas1=mr1('pas'), tSix1=mr1('six'), tM1=mr1('mètres');
   const mq2=(w,n=1)=>mot('05-question',w,n), tJointQ2=mq2('joint'), tMainQ2=mq2('main');
-  const mr2=(w,n=1)=>mot('05b-reponse',w,n), tA2=mr2('A'), tRegle2=mr2('règle'), tCm2=mr2('centimètres');
+  const mr2=(w,n=1)=>mot('05b-reponse',w,n), tA2=mr2('A'), tRegle2=mr2('règle'), tDeux2=mr2('deux'), tCm2=mr2('centimètres');
   const mA=(w,n=1)=>mot('06-appris',w,n), tRegleA=mA('règle'), tCmA=mA('centimètre'), tPieceA=mA('pièce'), tMA=mA('mètre'), tVoitureA=mA('voiture'), tKmA=mA('kilomètre');
-  const finTitre=tHugo0-.08;
+  const finTitre=Math.max(tHugo0-.08,3); /* le titre et la ceinture restent au moins 3 s */
   const zz=(T,t)=>T>=t?zoom(T,t,.4):0;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -110,21 +137,21 @@ FILMS['choisir-unite']=function(outils){
       if(!enR){ mainOuverteLmp3E(c,240,420,1.25); jointLmp3E(c,240,420,44,{lueur:T>=tJointQ2&&T<r2?1:0}); }
       else { const P=110, x0=70; regleME(c,x0,380,P,{n:3,z:zz(T,tRegle2),cases:T>=tCm2?[[0,2,entreE(T,tCm2,tCm2+.5)]]:[]});
         jointLmp3E(c,x0+P,315,P*1.0); repereME(c,x0,250,380); repereME(c,x0+2*P,250,380);
-        if(T>=tCm2){ bandeauE(c,240,120,300,110,1); ecrire(c,`2${NBp3}cm`,240,124,80*zz(T,tCm2),CRAIE.ok); } }
+        if(T>=tDeux2){ bandeauE(c,240,120,300,110,1); ecrire(c,`2${NBp3}cm`,240,124,80*zz(T,tDeux2),CRAIE.ok); } }
       if(T<r2&&T>=tMainQ2) rondNombreE(c,'?',420,90,46,{z:zz(T,tMainQ2),coul:'#e8590c'});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le long couloir, Hugo au bout avec son mètre ruban */
-      c.fillStyle='#fff4e6'; c.fillRect(-170,0,1396,720); c.fillStyle='#d9a066'; c.fillRect(-170,500,1396,220); c.fillStyle='#8a5a2b'; c.fillRect(-170,500,1396,10);
-      for(const x of [70,250]){ c.fillStyle='#a0522d'; c.fillRect(x,250,90,250); c.fillStyle='#ffd43b'; c.beginPath(); c.arc(x+76,380,7,0,7); c.fill(); }
-      c.fillStyle='#ffe066'; for(const x of [40,200,360]){ c.beginPath(); c.arc(x,60,22,0,7); c.fill(); }
-      const enR=T>=r1, lu=enR&&T>=tM1;
-      if(lu){ c.fillStyle='rgba(255,212,59,.45)'; c.fillRect(0,505,470,70); }
-      plombierLmp3E(c,430,670,1.5,{T,cle:false});
-      c.fillStyle='#fcc419'; c.strokeStyle='#e67700'; c.lineWidth=4; c.beginPath(); c.roundRect(380,520,52,52,10); c.fill(); c.stroke();
-      if(enR){ for(let k=0;k<6;k++){ const t=tGrands1+k*(tPas1+.6-tGrands1)/6; pasLmp3E(c,10+k*70,80+k*70,560,50,entreE(T,t,t+.25)); } }
-      if(lu){ bandeauE(c,240,140,300,110,1); ecrire(c,`6${NBp3}m`,240,144,80*zz(T,tM1),CRAIE.ok); }
-      if(!enR&&T>=tCouloirQ1){ c.strokeStyle='#e8590c'; c.lineWidth=6; c.setLineDash([14,10]); c.beginPath(); c.moveTo(10,600); c.lineTo(470,600); c.stroke(); c.setLineDash([]); }
+      couloirLmp3E(c);
+      const enR=T>=r1, lu=enR&&T>=tSix1;
+      /* le mètre ruban se déroule jusqu'au fond quand la voix dit « couloir » ; Hugo, devant à gauche, tient le boîtier */
+      rubanLmp3E(c,T>=tCouloirQ1?douxE(entreE(T,tCouloirQ1,tCouloirQ1+1.4)):0,{lueur:lu?1:0});
+      plombierLmp3E(c,30,705,1.15,{T,cle:false});
+      const [xr,yr]=ptLmp3(-120,1.12); c.fillStyle='#fcc419'; c.fillRect(xr-14,555,28,yr-555);
+      c.fillStyle='#fcc419'; c.strokeStyle='#e67700'; c.lineWidth=4; c.beginPath(); c.roundRect(xr-34,505,68,64,12); c.fill(); c.stroke();
+      c.fillStyle='#e67700'; c.beginPath(); c.arc(xr,537,14,0,7); c.fill();
+      if(enR){ for(let k=0;k<6;k++){ const t=tGrands1+k*(tPas1+.6-tGrands1)/6; pasCouloirLmp3E(c,ZM3[k],ZM3[k+1],entreE(T,t,t+.25)); } }
+      if(lu){ bandeauE(c,230,80,300,110,1); ecrire(c,`6${NBp3}m`,230,84,80*zz(T,tSix1),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=km){ /* le kilomètre : la camionnette sur la route du magasin */
@@ -194,6 +221,9 @@ FILMS['choisir-unite']=function(outils){
     question:questions[0], questions,
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* la bonne réponse grossit un peu (1,05 au plus, au lieu de 1,14) : elle reste dans la carte */
+      { const Qb=questions.find(q=>T>=A[q.rc]&&T<q.finR); let zb=1; if(Qb){ const tr=T-A[Qb.rc]; if(tr>=Qb.tBon) zb=1+.05*Math.sin(Math.min(1,(tr-Qb.tBon)/.8)*Math.PI); }
+        document.documentElement.style.setProperty('--zbon',zb); }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

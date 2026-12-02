@@ -28,6 +28,17 @@ function crayonCoucheLm2E(c,xa,xb,y,h=52,{lueur=0}={}){ const L=xb-xa, pt=h*1.4;
   c.fillStyle='#ffe8cc'; c.beginPath(); c.moveTo(xb-pt,y-h/2); c.lineTo(xb,y); c.lineTo(xb-pt,y+h/2); c.closePath(); c.fill();
   c.fillStyle='#343a40'; c.beginPath(); c.moveTo(xb-pt*.33,y-h*.17); c.lineTo(xb,y); c.lineTo(xb-pt*.33,y+h*.17); c.closePath(); c.fill(); }
 
+/* La règle du crayon, sur toute la largeur, à GRANDS nombres (0,72 du cm), marge courte avant le 0 (0,45 du cm) */
+function regleLm2E(c,x0,yH,p,{n=12,z=1,lueurs={}}={}){ if(z<=0) return; const h=p*1.6, m=p*.45, k=Math.min(1,z), cx=x0+n*p/2, cy=yH+h/2;
+  c.save(); c.translate(cx,cy); c.scale(k,k); c.translate(-cx,-cy);
+  c.fillStyle='rgba(0,0,0,.28)'; c.beginPath(); c.roundRect(x0-m+7,yH+9,n*p+2*m,h,12); c.fill();
+  c.fillStyle='#ffe8a3'; c.strokeStyle='#b08900'; c.lineWidth=4; c.beginPath(); c.roundRect(x0-m,yH,n*p+2*m,h,12); c.fill(); c.stroke();
+  c.strokeStyle='#343a40'; for(let i=0;i<=n*2;i++){ const x=x0+i*p/2; c.lineWidth=i%2?2.5:4; c.beginPath(); c.moveTo(x,yH); c.lineTo(x,yH+(i%2?p*.26:p*.44)); c.stroke(); }
+  for(let i=0;i<=n;i++){ const x=x0+i*p, y=yH+p*1.08, l=Math.min(1,lueurs[i]||0);
+    if(l>0){ c.fillStyle=`rgba(255,212,59,${.95*l})`; c.beginPath(); c.arc(x,y,p*.5,0,7); c.fill(); }
+    c.fillStyle=l>.5?'#c92a2a':'#212529'; c.font=`800 ${Math.round(p*.7)}px "Segoe UI"`; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(i),x,y+2); }
+  c.restore(); }
+
 FILMS['mesurer']=function(outils){
   const DUR={'00-accroche':7.39,'01-question':13.825,'01b-reponse':7.805,'02-commentaire':9.32,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
@@ -50,9 +61,9 @@ FILMS['mesurer']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* mon crayon, du 0 au 12 */
-      bureauLm2E(c); const p=74, x0=84, yh=420;
-      regleME(c,x0,yh,p,{n:12,z:zz(T,com),lueurs:{0:lu(T,tZeroC),12:lu(T,tDouzeC)}});
-      if(T>=tCrayonC){ crayonCoucheLm2E(c,x0,x0+12*p,yh-48,74); repereME(c,x0,yh-70,yh,entreE(T,tZeroC,tZeroC+.4)); repereME(c,x0+12*p,yh-70,yh,entreE(T,tDouzeC,tDouzeC+.4)); }
+      bureauLm2E(c); const p=78, x0=60, yh=400;
+      regleLm2E(c,x0,yh,p,{n:12,z:zz(T,com),lueurs:{0:lu(T,tZeroC),12:lu(T,tDouzeC)}});
+      if(T>=tCrayonC){ crayonCoucheLm2E(c,x0,x0+12*p,yh-50,80); repereME(c,x0,yh-70,yh,entreE(T,tZeroC,tZeroC+.4)); repereME(c,x0+12*p,yh-70,yh,entreE(T,tDouzeC,tDouzeC+.4)); }
       if(T>=tCombienC){ bandeauE(c,528,140,240,140,1); ecrire(c,'?',528,144,110*zz(T,tCombienC),'#ffa94d'); }
       tab.maj(); return; }
 

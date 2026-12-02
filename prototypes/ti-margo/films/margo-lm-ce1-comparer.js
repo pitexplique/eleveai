@@ -25,7 +25,7 @@ FILMS['comparer']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .q{line-height:1.04!important;margin-bottom:12px!important;} #carte .choix.bon{transform:scale(var(--zbon,1))!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tSaut0=m0('saut'), tLeo0=m0('Léo'), tM0=m0('mètres'), tMoi0=m0('Moi'), tCm0=m0('centimètres');
   const mq=(w,n=1)=>mot('01-question',w,n), tLoin=mq('loin');
@@ -50,20 +50,22 @@ FILMS['comparer']=function(outils){
       if(gLeo){ c.fillStyle='rgba(255,212,59,.6)'; c.beginPath(); c.roundRect(X0-6,YL-50,2*M+60,120,30); c.fill(); }
       c.strokeStyle='#1971c2'; c.lineWidth=7; c.setLineDash([16,12]); c.beginPath(); c.moveTo(X0,YL+30); c.lineTo(X0+2*M*douxE(entreE(T,tLeo0,tLeo0+.8)),YL+30); c.stroke(); c.setLineDash([]);
       if(T>=tLeo0+.6) fanionE(c,x,YL+40,200,'#1971c2',T);
-      etiquetteME(c,'Léo',X0+90,YL-50,56,{z:zz(T,tLeo0),fond:'#e7f5ff'});
+      etiquetteME(c,'Léo',X0+120,YL-50,52,{z:zz(T,tLeo0),fond:'#e7f5ff'});
       if(T>=tM0) etiquetteME(c,`2${NBlm5}m`,x-140,YL-80,64,{z:zz(T,tM0),coul:'#1864ab',lueur:gLeo?1:0}); }
     if(moi){ const x=X0+1.5*M; traceLm5E(c,x,YT+30);
       c.strokeStyle='#2b8a3e'; c.lineWidth=7; c.setLineDash([16,12]); c.beginPath(); c.moveTo(X0,YT+30); c.lineTo(X0+1.5*M*douxE(entreE(T,tMoi0,tMoi0+.8)),YT+30); c.stroke(); c.setLineDash([]);
       if(T>=tMoi0+.6) fanionE(c,x,YT+40,200,'#2b8a3e',T);
-      etiquetteME(c,'Ti Margo',X0+140,YT-50,56,{z:zz(T,tMoi0),fond:'#ebfbee'});
-      if(T>=tCm0) etiquetteME(c,`150${NBlm5}cm`,x-170,YT-80,64,{z:zz(T,tCm0),coul:'#2b8a3e'}); }
-    if(T>=q&&T<r&&T>=tLoin) rondNombreE(c,'?',940,150,60,{z:zz(T,tLoin),coul:'#e8590c'});
+      /* « Ti Margo » à droite de la ligne d'appel (ni sur elle, ni sur la bordure) ; « 150 cm » entre lui et le drapeau */
+      etiquetteME(c,'Ti Margo',X0+180,YT-50,50,{z:zz(T,tMoi0),fond:'#ebfbee'});
+      if(T>=tCm0) etiquetteME(c,`150${NBlm5}cm`,x-140,YT-80,64,{z:zz(T,tCm0),coul:'#2b8a3e'}); }
+    if(T>=q&&T<r&&T>=tLoin) rondNombreE(c,'?',960,490,60,{z:zz(T,tLoin),coul:'#e8590c'});
     if(T>=r&&T>=tCents){ /* 2 m = 200 cm ; 200 cm > 150 cm */
-      c.fillStyle='rgba(33,37,41,.88)'; c.beginPath(); c.roundRect(500,40,480,200,28); c.fill();
-      ecrire(c,`2${NBlm5}m = 200${NBlm5}cm`,740,94,54*zz(T,tCents),'#74c0fc');
-      if(T>=tCents2) ecrire(c,`200${NBlm5}cm`,610,184,54*zz(T,tCents2),'#74c0fc');
-      if(T>=tPlus) ecrire(c,'>',735,184,60*zz(T,tPlus),CRAIE.ok);
-      if(T>=tCinq) ecrire(c,`150${NBlm5}cm`,862,184,54*zz(T,tCinq),CRAIE.ok); }
+      /* en haut à gauche, sur les gradins : il ne cache ni le drapeau de Léo, ni « 2 m » */
+      c.fillStyle='rgba(33,37,41,.88)'; c.beginPath(); c.roundRect(130,10,520,200,28); c.fill();
+      ecrire(c,`2${NBlm5}m = 200${NBlm5}cm`,390,64,54*zz(T,tCents),'#74c0fc');
+      if(T>=tCents2) ecrire(c,`200${NBlm5}cm`,262,154,54*zz(T,tCents2),'#74c0fc');
+      if(T>=tPlus) ecrire(c,'>',388,154,60*zz(T,tPlus),CRAIE.ok);
+      if(T>=tCinq) ecrire(c,`150${NBlm5}cm`,515,154,54*zz(T,tCinq),CRAIE.ok); }
     tab.maj();
   }
 
@@ -84,6 +86,8 @@ FILMS['comparer']=function(outils){
       tete:[[r+.1,'Réponse '],[tB,'B !']],reponse:rep1,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      /* la bonne réponse grossit un peu (1,04 au plus, au lieu de 1,14) : elle reste dans la carte */
+      { const tr=T-r, tb=tB-r; document.documentElement.style.setProperty('--zbon',T>=r&&T<com&&tr>=tb?1+.04*Math.sin(Math.min(1,(tr-tb)/.8)*Math.PI):1); }
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});

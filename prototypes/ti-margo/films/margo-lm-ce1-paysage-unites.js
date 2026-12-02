@@ -7,9 +7,9 @@
    ⭐ Pendant les questions et les réponses, les dessins restent à gauche (x < 480) ; la carte est à droite.
    ============================================================ */
 
-const NBp1=' ';
+const NBp1='\u00a0';
 /* Inès, la cantonnière : gilet orange à bandes, pantalon vert, casquette orange, queue de cheval ; (x, yBas) = les pieds (≈ 360 px à s = 1) */
-function cantonniereLmp1E(c,x,yBas,s=1,{T=0,tend=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); const PEAU='#e0ac69';
+function cantonniereLmp1E(c,x,yBas,s=1,{T=0,tend=0,miroir=false,poche=true}={}){ c.save(); c.translate(x,yBas); c.scale(miroir?-s:s,s); const PEAU='#e0ac69';
   c.fillStyle='#2b8a3e'; c.fillRect(-28,-140,24,130); c.fillRect(4,-140,24,130);
   c.fillStyle='#212529'; c.beginPath(); c.roundRect(-36,-18,34,18,6); c.roundRect(2,-18,34,18,6); c.fill();
   c.strokeStyle='#2f9e44'; c.lineWidth=18; c.lineCap='round';
@@ -20,7 +20,7 @@ function cantonniereLmp1E(c,x,yBas,s=1,{T=0,tend=0}={}){ c.save(); c.translate(x
   c.fillStyle='#fd7e14'; c.strokeStyle='#d9480f'; c.lineWidth=3; c.beginPath(); c.roundRect(-42,-255,84,120,16); c.fill(); c.stroke();
   c.fillStyle='#dee2e6'; c.fillRect(-42,-200,84,12); c.fillRect(-42,-170,84,12);
   /* le mètre pliant jaune qui dépasse de la poche */
-  c.fillStyle='#fcc419'; c.strokeStyle='#b08900'; c.lineWidth=2; c.fillRect(14,-160,14,40); c.strokeRect(14,-160,14,40);
+  if(poche){ c.fillStyle='#fcc419'; c.strokeStyle='#b08900'; c.lineWidth=2; c.fillRect(14,-160,14,40); c.strokeRect(14,-160,14,40); }
   c.fillStyle='#c2410c'; c.fillRect(8,-142,30,22);
   c.fillStyle=PEAU; c.beginPath(); c.arc(0,-288,36,0,7); c.fill(); c.strokeStyle='rgba(0,0,0,.25)'; c.stroke();
   c.fillStyle='#5c3a1e'; c.beginPath(); c.arc(0,-296,37,Math.PI,2*Math.PI); c.fill(); c.beginPath(); c.ellipse(-40,-280,14,30,.3,0,7); c.fill();
@@ -113,19 +113,19 @@ FILMS['unites']=function(outils){
   const mq2=(w,n=1)=>mot('05-question',w,n), tVeloQ2=mq2('vélo'), tVillageQ2=mq2('village');
   const mr2=(w,n=1)=>mot('05b-reponse',w,n), tC2=mr2('C'), tLoin2=mr2('loin'), tKms2=mr2('kilomètres');
   const mA=(w,n=1)=>mot('06-appris',w,n), tCmA=mA('centimètre'), tMA=mA('mètre'), tKmA=mA('kilomètre');
-  const finTitre=tJe0-.08;
+  const finTitre=Math.max(tJe0-.08,3); /* le titre et la ceinture restent au moins 3 s */
   const zz=(T,t)=>T>=t?zoom(T,t,.4):0;
   const lueurDe=(T,t)=>T>=t?Math.min(1,(T-t)/.4):0;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris : trois repères */
       c.fillStyle='#fff9db'; c.fillRect(-170,0,1396,720);
-      const L=[[tCmA,215,`1${NBp1}cm`],[tMA,400,`1${NBp1}m`],[tKmA,590,`1${NBp1}km`]];
+      const L=[[tCmA,150,`1${NBp1}cm`],[tMA,360,`1${NBp1}m`],[tKmA,612,`1${NBp1}km`]];
       L.forEach(([t,y,s],i)=>{ if(T<t) return; const z=zz(T,t);
-        if(i===0) doigtLmp1E(c,350,y+75,80,170,{z});
-        if(i===1){ pasLmp1E(c,170,530,y+20,1,110); }
-        if(i===2){ c.fillStyle='#868e96'; c.fillRect(120,y-6,420,56); c.fillStyle='#f8f9fa'; for(let x=130;x<530;x+=80) c.fillRect(x,y+18,40,10); villageLmp1E(c,520,y-8,.8); }
-        etiquetteME(c,s,780,y+10,90,{z}); });
+        if(i===0) doigtLmp1E(c,360,y+105,104,215,{z});
+        if(i===1){ pasLmp1E(c,110,610,y+50,1,165); }
+        if(i===2){ c.fillStyle='#868e96'; c.fillRect(60,y-20,500,84); c.fillStyle='#f8f9fa'; for(let x=75;x<540;x+=95) c.fillRect(x,y+16,48,14); villageLmp1E(c,575,y-24,1); }
+        etiquetteME(c,s,900,y+12,104,{z}); });
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : à vélo jusqu'au village suivant */
@@ -135,8 +135,8 @@ FILMS['unites']=function(outils){
       if(lu){ c.fillStyle='#868e96'; c.beginPath(); c.moveTo(60,720); c.lineTo(360,720); c.bezierCurveTo(300,540,160,430,322,222); c.lineTo(308,222); c.bezierCurveTo(90,410,260,560,60,720); c.fill(); }
       villageLmp1E(c,330,210,1.1,T>=tVillageQ2&&T<r2?1:0);
       veloLmp1E(c,190,700,1.3,T>=tVeloQ2&&T<r2?T:0);
-      if(T>=r2&&T>=tKms2) borneLmp1E(c,440,330,220,`5${NBp1}km`,{z:zz(T,tKms2),taille:62});
-      if(T>=r2&&T>=tLoin2&&T<tKms2) etiquetteME(c,'loin !',120,110,54,{z:zz(T,tLoin2),coul:'#c92a2a'});
+      if(T>=r2&&T>=tKms2) borneLmp1E(c,432,650,270,`5${NBp1}km`,{z:zz(T,tKms2),taille:52});
+      if(T>=r2&&T>=tLoin2&&T<tKms2) etiquetteME(c,'loin\u00a0!',120,110,54,{z:zz(T,tLoin2),coul:'#c92a2a'});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : la chenille sur sa feuille */
@@ -156,9 +156,9 @@ FILMS['unites']=function(outils){
       villageLmp1E(c,780,262,1,T>=tVillage3&&T<tKm3?1:0);
       borneLmp1E(c,190,640,380,T>=tKm3?`1${NBp1}km`:'',{lueur:T>=tKm3?lueurDe(T,tKm3):0,taille:66});
       if(T>=tKms3&&T<tKm3) etiquetteME(c,'km',190,150,70,{z:zz(T,tKms3)});
-      if(T>=tKm3){ bandeauE(c,650,110,720,124,1);
-        ecrire(c,`1${NBp1}km`,410,114,84,CRAIE.blanc);
-        if(T>=tMille3) ecrire(c,`=${NBp1}1${NBp1}000${NBp1}m`,515,114,84,CRAIE.ok,'left'); }
+      if(T>=tKm3){ bandeauE(c,600,66,640,104,1);
+        ecrire(c,`1${NBp1}km`,380,70,74,CRAIE.blanc);
+        if(T>=tMille3) ecrire(c,`=${NBp1}1${NBp1}000${NBp1}m`,472,70,74,CRAIE.ok,'left'); }
       tab.maj(); return; }
 
     if(T>=mm){ /* le mètre : deux plots, un grand pas */
@@ -180,7 +180,7 @@ FILMS['unites']=function(outils){
       const unCm=T>=tCm1;
       regleME(c,X0,YH,P,{n:6,fond:'#fcc419',cases:T>=tCms1?[[0,3,entreE(T,tCms1,tCms1+.6)]].concat(unCm?[[5,6,1]]:[]):[]});
       if(T>=tCms1) etiquetteME(c,`3${NBp1}cm`,X0+1.5*P,250,66,{z:zz(T,tCms1)});
-      if(T>=tDoigt1) doigtLmp1E(c,X0+5.5*P,YH-4,P*.92,270,{z:zz(T,tDoigt1)});
+      if(unCm) doigtLmp1E(c,X0+5.5*P,YH-4,P*.92,270,{z:zz(T,tCm1),lueur:lueurDe(T,tDoigt1)});
       if(unCm){ bandeauE(c,X0+5.5*P,95,280,110,1); ecrire(c,`1${NBp1}cm`,X0+5.5*P,99,80*zz(T,tCm1),CRAIE.ok); }
       tab.maj(); return; }
 
@@ -189,8 +189,10 @@ FILMS['unites']=function(outils){
     borneLmp1E(c,1030,460,220);
     const v=douxE(entreE(T,finTitre,tRoutes0+.6));
     brouetteLmp1E(c,600-120*(1-v),660,1.5);
-    cantonniereLmp1E(c,800-120*(1-v),705,1.5,{T,tend:T>=tMesure0?1:0});
-    if(T>=tMesure0){ c.save(); c.translate(80,170); c.rotate(-.08); regleME(c,0,0,60,{n:7,fond:'#fcc419',z:zz(T,tMesure0)}); c.restore(); }
+    /* elle tient son mètre pliant déplié (tourné vers la gauche), graduations lisibles */
+    const tient=T>=tMesure0;
+    if(tient) regleME(c,141,276,80,{n:6,fond:'#fcc419',z:zz(T,tMesure0)});
+    cantonniereLmp1E(c,820-120*(1-v),705,1.5,{T,tend:tient?1.3:0,miroir:true,poche:!tient});
     tab.maj();
   }
 
@@ -199,8 +201,8 @@ FILMS['unites']=function(outils){
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBp1}!`)];
   qb('Question !'); const phrase2=[qb("Inès va à vélo jusqu'au village suivant."),qb(`Quelle longueur${NBp1}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBp1}!`)];
-  ra(`Réponse B${NBp1}!`); const rep1=[ra(`Une chenille, c'est petit${NBp1}:`),ra('trois centimètres.'),ra('Trois mètres, c\'est plus haut'),ra(`qu'une porte${NBp1}!`)];
-  rb(`Réponse C${NBp1}!`); const rep2=[rb(`D'un village à l'autre, c'est loin${NBp1}:`),rb('cinq kilomètres.'),rb("Cinq mètres, c'est seulement"),rb(`cinq grands pas${NBp1}!`)];
+  ra(`Réponse B${NBp1}!`); const rep1=[ra('Une chenille,'),ra(`c'est petit${NBp1}:`),ra('trois centimètres.'),ra('Trois mètres,'),ra("c'est plus haut"),ra(`qu'une porte${NBp1}!`)];
+  rb(`Réponse C${NBp1}!`); const rep2=[rb("D'un village"),rb(`à l'autre, c'est loin${NBp1}:`),rb('cinq kilomètres.'),rb('Cinq mètres,'),rb("c'est seulement"),rb(`cinq grands pas${NBp1}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,

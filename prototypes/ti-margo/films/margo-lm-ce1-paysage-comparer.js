@@ -66,7 +66,7 @@ FILMS['comparer']=function(outils){
   const mq2=(w,n=1)=>mot('05-question',w,n), t95Q2=mq2('quatre-vingt-quinze'), tMetreQ2=mq2('mètre');
   const mr2=(w,n=1)=>mot('05b-reponse',w,n), tC2=mr2('C'), tCent2=mr2('cent'), tCent2b=mr2('Cent',2), tPlus2=mr2('plus'), t95b=mr2('quatre-vingt-quinze');
   const mA=(w,n=1)=>mot('06-appris',w,n), tUniteA=mA('unité'), tNombresA=mA('nombres');
-  const finTitre=tBastien0-.08;
+  const finTitre=Math.max(tBastien0-.08,3); /* le titre et la ceinture restent au moins 3 s */
   const zz=(T,t)=>T>=t?zoom(T,t,.4):0;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
@@ -78,25 +78,25 @@ FILMS['comparer']=function(outils){
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : 95 cm ou 1 m ? (1 m = 400 px) */
-      fondClairLmp5E(c); const x0=50, M=400, enR=T>=r2;
+      fondClairLmp5E(c); const x0=-60, M=480, enR=T>=r2;
       barreLmp5E(c,x0,200,.95*M,{h:44,pale:enR&&T>=tC2?1:0});
       barreLmp5E(c,x0,400,M,{h:44,lueur:enR&&T>=tC2?1:0});
       repereME(c,x0+.95*M,150,460,1,'#e8590c'); repereME(c,x0+M,350,460,1,'#e8590c');
-      if(T>=t95Q2) ecrire(c,'95',110,120,96*zz(T,t95Q2),'#c92a2a');
-      if(T>=t95Q2) ecrire(c,'cm',210,132,52,'#c92a2a');
-      if(T>=tMetreQ2) etiquetteME(c,`1${NBp5}m`,150,320,56,{z:zz(T,tMetreQ2)});
-      if(enR&&T>=tCent2){ bandeauE(c,240,520,430,90,1); ecrire(c,`1${NBp5}m = 100${NBp5}cm`,240,524,56*zz(T,tCent2),'#74c0fc'); }
-      if(enR&&T>=tCent2b){ bandeauE(c,240,620,430,90,1); ecrire(c,`100${NBp5}cm`,120,624,52,'#74c0fc');
-        if(T>=tPlus2) ecrire(c,'>',238,624,58*zz(T,tPlus2),CRAIE.ok); if(T>=t95b) ecrire(c,`95${NBp5}cm`,345,624,52*zz(T,t95b),CRAIE.ok); }
+      if(T>=t95Q2) ecrire(c,'95',40,120,96*zz(T,t95Q2),'#c92a2a');
+      if(T>=t95Q2) ecrire(c,'cm',140,132,52,'#c92a2a');
+      if(T>=tMetreQ2) etiquetteME(c,`1${NBp5}m`,60,320,58,{z:zz(T,tMetreQ2)});
+      if(enR&&T>=tCent2){ bandeauE(c,215,527,600,100,1); ecrire(c,`1${NBp5}m = 100${NBp5}cm`,215,531,64*zz(T,tCent2),'#74c0fc'); }
+      if(enR&&T>=tCent2b){ bandeauE(c,215,637,600,100,1); ecrire(c,`100${NBp5}cm`,68,641,62,'#74c0fc');
+        if(T>=tPlus2) ecrire(c,'>',212,641,66*zz(T,tPlus2),CRAIE.ok); if(T>=t95b) ecrire(c,`95${NBp5}cm`,350,641,62*zz(T,t95b),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : trois barres à la bonne taille (1 m = 55 px) */
-      fondClairLmp5E(c); const M=55, x0=110, enR=T>=r1;
-      [[7,170],[2,340],[4,510]].forEach(([n,y],i)=>{ const tp=q1+.3+i*.15; if(T<tp) return;
-        barreLmp5E(c,x0,y,n*M,{h:54,lueur:enR&&T>=tA1&&i===0?1:0,pale:enR&&T>=tA1&&i!==0?1:0});
-        rondNombreE(c,'ABC'[i],50,y,46,{z:zz(T,tp),coul:enR&&T>=tA1&&i===0?CRAIE.ok:CRAIE.jaune});
-        etiquetteME(c,`${n}${NBp5}m`,x0+n*M/2,y-70,56,{z:zz(T,tp)}); });
-      if(enR&&T>=tSept1){ bandeauE(c,240,650,400,90,1); ecrire(c,'7 > 4 > 2',240,654,60*zz(T,tSept1),CRAIE.ok); }
+      fondClairLmp5E(c); const M=62, x0=0, enR=T>=r1;   /* GRANDES barres dans la zone visible (x -100 à 535) : 1 m = 62 px, 7 m = 434 */
+      [[7,150],[2,345],[4,540]].forEach(([n,y],i)=>{ const tp=q1+.3+i*.15; if(T<tp) return;
+        barreLmp5E(c,x0,y,n*M,{h:64,lueur:enR&&T>=tA1&&i===0?1:0,pale:enR&&T>=tA1&&i!==0?1:0});
+        rondNombreE(c,'ABC'[i],-55,y,42,{z:zz(T,tp),coul:enR&&T>=tA1&&i===0?CRAIE.ok:CRAIE.jaune});
+        etiquetteME(c,`${n}${NBp5}m`,Math.max(x0+n*M/2,80),y-82,58,{z:zz(T,tp)}); });
+      if(enR&&T>=tSept1){ bandeauE(c,300,650,400,90,1); ecrire(c,'7 > 4 > 2',300,654,60*zz(T,tSept1),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=cv){ /* je mets tout en centimètres : 100 cm > 90 cm */
@@ -104,9 +104,9 @@ FILMS['comparer']=function(outils){
       barreLmp5E(c,x0,260,.9*M,{h:50});
       barreLmp5E(c,x0,430,M,{h:50,lueur:T>=tLongue3?1:0});
       repereME(c,x0+.9*M,210,500,1,'#e8590c'); repereME(c,x0+M,380,500,1,'#e8590c');
-      etiquetteME(c,`90${NBp5}cm`,x0+.45*M,190,58);
+      etiquetteME(c,`90${NBp5}cm`,x0+.45*M,196,58);
       etiquetteME(c,T>=tCent3?`100${NBp5}cm`:`1${NBp5}m`,x0+.5*M,360,58,{z:T>=tCent3?zz(T,tCent3):1,lueur:T>=tCent3?1:0});
-      if(T>=tMetre3){ bandeauE(c,300,90,480,110,1); ecrire(c,`1${NBp5}m = 100${NBp5}cm`,300,94,64*zz(T,tMetre3),'#74c0fc'); }
+      if(T>=tMetre3){ bandeauE(c,300,66,500,100,1); ecrire(c,`1${NBp5}m = 100${NBp5}cm`,300,70,62*zz(T,tMetre3),'#74c0fc'); }
       if(T>=tCent3b){ bandeauE(c,528,620,640,120,1); ecrire(c,`100${NBp5}cm`,350,624,74,'#74c0fc');
         if(T>=tPlus3) ecrire(c,'>',520,624,80*zz(T,tPlus3),CRAIE.ok); if(T>=t90c) ecrire(c,`90${NBp5}cm`,690,624,74*zz(T,t90c),CRAIE.ok); }
       tab.maj(); return; }
@@ -131,8 +131,9 @@ FILMS['comparer']=function(outils){
     /* la forge : le feu, l'enclume, Bastien, le râtelier de barres étiquetées */
     forgeLmp5E(c); feuLmp5E(c,90,580,230,T); enclumeLmp5E(c,420,590,1.2);
     c.fillStyle='#8a5a2b'; c.fillRect(560,150,14,430); c.fillRect(1010,150,14,430);
-    [['3 m',180,3],['90 cm',270,.9],['1 m',360,1],['5 m',450,5]].forEach(([s,y,n],i)=>{ barreLmp5E(c,590,y,Math.min(380,90*n+60),{h:44}); etiquetteME(c,s.replace(' ',NBp5),590+Math.min(380,90*n+60)+80,y,52,{}); });
-    forgeronLmp5E(c,300,705,1.6,{T,frappe:T<tPortail0+.6?1:0});
+    /* les barres du râtelier À L'ÉCHELLE : 1 m = 55 px (90 cm = 50, 3 m = 165, 5 m = 275) */
+    [['3 m',180,3],['90 cm',270,.9],['1 m',360,1],['5 m',450,5]].forEach(([s,y,n],i)=>{ const L=55*n; barreLmp5E(c,600,y,L,{h:44}); etiquetteME(c,s.replace(' ',NBp5),600+L+70,y,52,{}); });
+    forgeronLmp5E(c,240,705,1.6,{T,frappe:T<tPortail0+.6?1:0});
     if(T>=tLongue0) etiquetteME(c,'la plus longue ?',790,90,56,{z:zz(T,tLongue0),fond:'#fff4e6'});
     tab.maj();
   }
