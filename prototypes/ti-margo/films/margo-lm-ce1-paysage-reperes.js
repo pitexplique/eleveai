@@ -84,6 +84,7 @@ FILMS['reperes']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
+  { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); } /* « Ce que tu as appris » centré sur le tableau, au-dessus de son cadre */
   { const css=document.createElement('style'); css.textContent='#carte .q{font-size:48px!important;}'; document.head.append(css); }
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tLucas0=m0('Lucas'), tJardin0=m0('jardin'), tOublie0=m0('oublié'), tCamion0=m0('camion');
@@ -112,36 +113,37 @@ FILMS['reperes']=function(outils){
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : l'allée de cinq grands pas */
-      jardinLmp6E(c,250); const enR=T>=r2, x0=10, P=80, y=520;
+      jardinLmp6E(c,250); const enR=T>=r2, x0=-80, P=96, y=530;
       c.fillStyle='#e9c46a'; c.fillRect(-170,470,640,110); c.fillStyle='rgba(166,124,46,.4)'; for(let k=0;k<30;k++){ c.beginPath(); c.arc(-160+(k*53)%620,480+(k*37)%90,5,0,7); c.fill(); }
       for(let k=0;k<5;k++){ const t0=tCinqQ2+k*.25, t=tCinq2+k*(tPas2b+.4-tCinq2)/5, on=enR&&T>=t;
-        pasLmp6E(c,x0+k*P,x0+(k+1)*P,y,90,enR?1:entreE(T,t0,t0+.25),{lueur:on?1:0});
-        if(on) rondNombreE(c,String(k+1),x0+(k+.5)*P,y+105,32,{z:zz(T,t)}); }
-      paysagisteLmp6E(c,x0+5*P+45,660,1.0,{T});
+        pasLmp6E(c,x0+k*P+6,x0+(k+1)*P-6,y,95,enR?1:entreE(T,t0,t0+.25),{lueur:on?1:0});
+        if(on) rondNombreE(c,String(k+1),x0+(k+.5)*P,y+100,34,{z:zz(T,t)}); }
+      paysagisteLmp6E(c,x0+5*P+60,660,1.0,{T});
       if(enR&&T>=tM2r){ c.fillStyle='rgba(33,37,41,.86)'; c.beginPath(); c.roundRect(40,40,400,170,30); c.fill(); ecrire(c,'à peu près',240,90,50,CRAIE.blanc); ecrire(c,`5${NBp6}m`,240,160,78*zz(T,tM2r),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : une main entre deux fleurs */
       jardinLmp6E(c,250); const enR=T>=r1;
       c.fillStyle='#8a5a2b'; c.fillRect(-170,560,650,60);
-      fleurLmp6E(c,70,580,300,'#e64980'); fleurLmp6E(c,410,580,300,'#7950f2');
-      if(T>=tMainQ1) mainPlatLmp6E(c,240,430,1.05,{z:zz(T,tMainQ1),lueur:enR&&T>=tMain1?1:0});
-      if(T>=tFleursQ1){ c.strokeStyle='#e8590c'; c.lineWidth=6; c.beginPath(); c.moveTo(80,620); c.lineTo(400,620); c.stroke(); }
-      if(enR&&T>=tCm1r){ c.fillStyle='rgba(33,37,41,.86)'; c.beginPath(); c.roundRect(40,20,400,160,30); c.fill(); ecrire(c,'à peu près',240,66,48,CRAIE.blanc); ecrire(c,`10${NBp6}cm`,240,132,74*zz(T,tCm1r),CRAIE.ok); }
-      if(enR&&T>=tDoigt1r){ doigtLmp6E(c,440,300,44,130,{z:zz(T,tDoigt1r)}); etiquetteME(c,`1${NBp6}cm`,440,350,48,{z:zz(T,tDoigt1r)}); }
+      fleurLmp6E(c,-40,580,270,'#e64980'); fleurLmp6E(c,450,580,270,'#7950f2');
+      if(T>=tMainQ1) mainPlatLmp6E(c,220,430,1.05,{z:zz(T,tMainQ1),lueur:enR&&T>=tMain1?1:0});
+      if(T>=tFleursQ1){ c.strokeStyle='#e8590c'; c.lineWidth=6; c.beginPath(); c.moveTo(-40,650); c.lineTo(450,650); c.stroke(); }
+      if(enR&&T>=tCm1r){ c.fillStyle='rgba(33,37,41,.86)'; c.beginPath(); c.roundRect(40,48,400,150,30); c.fill(); ecrire(c,'à peu près',240,90,48,CRAIE.blanc); ecrire(c,`10${NBp6}cm`,240,154,74*zz(T,tCm1r),CRAIE.ok); }
+      if(enR&&T>=tDoigt1r){ doigtLmp6E(c,348,535,44,130,{z:zz(T,tDoigt1r)}); etiquetteME(c,`1${NBp6}cm`,348,590,46,{z:zz(T,tDoigt1r)}); }
       tab.maj(); return; }
 
     if(T>=pt){ /* une porte ≈ 2 m */
       jardinLmp6E(c,520); const {px,pw}=cabaneLmp6E(c,180,640,440,{lueur:T>=tM3?1:0});
       paysagisteLmp6E(c,820,640,1.12,{T,tend:T>=tPorte3?1:0});
       if(T>=tPorte3){ c.strokeStyle='#e8590c'; c.fillStyle='#e8590c'; c.lineWidth=7; c.beginPath(); c.moveTo(px-40,200); c.lineTo(px-40,640); c.stroke(); }
-      if(T>=tM3){ bandeauE(c,620,110,300,120,1); ecrire(c,`2${NBp6}m`,620,114,90*zz(T,tM3),CRAIE.ok); }
+      if(T>=tM3){ bandeauE(c,20,420,250,120,1); ecrire(c,`2${NBp6}m`,20,424,90*zz(T,tM3),CRAIE.ok); }
       tab.maj(); return; }
 
     if(T>=ps){ /* un grand pas ≈ 1 m */
-      jardinLmp6E(c,420); piquetLmp6E(c,240,620,180); piquetLmp6E(c,720,620,180);
+      jardinLmp6E(c,420);
+      { const u=T>=tGrand2?douxE(entreE(T,tGrand2,tPas2+.3)):0; paysagisteLmp6E(c,240+480*u,620-50*Math.sin(Math.PI*u),1.05,{T}); }
+      piquetLmp6E(c,240,620,180); piquetLmp6E(c,720,620,180);
       pasLmp6E(c,240,720,560,170,T>=tGrand2?entreE(T,tGrand2,tPas2+.3):0);
-      paysagisteLmp6E(c,940,700,1.3,{T});
       if(T>=tM2){ bandeauE(c,480,110,300,120,1); ecrire(c,`1${NBp6}m`,480,114,90*zz(T,tM2),CRAIE.ok); }
       tab.maj(); return; }
 
@@ -166,12 +168,14 @@ FILMS['reperes']=function(outils){
   function flecheDoubleLm6(c,x1,y,x2){ c.strokeStyle='#e8590c'; c.fillStyle='#e8590c'; c.lineWidth=6; c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke();
     c.beginPath(); c.moveTo(x1,y); c.lineTo(x1+18,y-12); c.lineTo(x1+18,y+12); c.closePath(); c.fill(); c.beginPath(); c.moveTo(x2,y); c.lineTo(x2-18,y-12); c.lineTo(x2-18,y+12); c.closePath(); c.fill(); }
 
+  /* « un doigt. » paraît d'un bloc : jamais « un » seul au bout d'une ligne */
+  const ensembleLmp6=L=>{ const t=L[3][L[3].length-1]; L[3]=L[3].map(()=>t); L[0]=t; return L; };
   const qa=dit('04-question'), qb=dit('05-question'), ra=dit('04b-reponse'), rb=dit('05b-reponse');
   qa('Question !'); const phrase1=[qa('Lucas laisse une main'),qa('entre deux fleurs.'),qa(`À peu près combien${NBp6}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBp6}!`)];
   qb('Question !'); const phrase2=[qb("L'allée fait"),qb('cinq grands pas.'),qb('À peu près combien'),qb(`mesure-t-elle${NBp6}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBp6}!`)];
-  ra(`Réponse C${NBp6}!`); const rep1=[ra("Une main, c'est"),ra('à peu près'),ra('dix centimètres.'),ra("Un centimètre, c'est"),ra('seulement un doigt.')];
+  ra(`Réponse C${NBp6}!`); const rep1=[ra("Une main, c'est"),ra('à peu près'),ra('dix centimètres.'),ra('Un centimètre,'),ra("c'est seulement"),ensembleLmp6(ra('un doigt.'))];
   rb(`Réponse B${NBp6}!`); const rep2=[rb('Un grand pas,'),rb('un mètre.'),rb(`Cinq grands pas${NBp6}:`),rb('à peu près'),rb('cinq mètres.')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const questions=[
@@ -186,7 +190,7 @@ FILMS['reperes']=function(outils){
       choix:[[`5${NBp6}cm`,tqb('A',2),tqb('centimètres')],[`5${NBp6}m`,tqb('B'),tqb('mètres')],[`50${NBp6}m`,tqb('C'),tqb('mètres',2)]],
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],reponse:rep2,suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,4,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,fin('01-doigt')-.3,'Mes repères<br>de longueur');
   return { clips,FIN,titre:'Le jardin du paysagiste',ceinture:0,finTitre,groupes,finClip:'07-abonne',

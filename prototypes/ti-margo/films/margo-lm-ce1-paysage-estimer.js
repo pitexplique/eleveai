@@ -94,7 +94,8 @@ FILMS['estimer']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:52px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); } /* « Ce que tu as appris » centré sur le tableau, au-dessus de son cadre */
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:52px!important;min-height:84px;margin-left:52px!important;margin-right:52px!important;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tAwa0=m0('Awa'), tBols0=m0('bols'), tVases0=m0('vases'), tRegle0=m0('règle'), tTaille0=m0('taille');
   const m1=(w,n=1)=>mot('01-estimer',w,n), tEst1=m1('Estimer'), tPres1=m1('près'), tBol1=m1('bol'), tMain1=m1('main'), tDix1=m1('dix');
@@ -125,7 +126,7 @@ FILMS['estimer']=function(outils){
       else {
         /* deux grands pas le long de la table */
         for(let k=0;k<2;k++){ const t=tDeux2r+k*.25; if(T>=t){ const xx=TX-TW/2+(k+.5)*TW/2;
-          pasLm7PE(c,xx,640,2.8*Math.min(1.1,zoom(T,t,.4)),'#a47148',Math.PI/2);
+          pasLm7PE(c,xx,645,2.8*Math.min(1.1,zoom(T,t,.4)),'#5c3d1e',Math.PI/2);
           c.strokeStyle=ORANGE; c.lineWidth=5; c.setLineDash([12,9]); c.beginPath(); c.arc(xx,700,TW/4-12,Math.PI*1.08,Math.PI*1.92); c.stroke(); c.setLineDash([]); } }
         if(T>=tDeux2r&&T<tDeux2rb) ecrire(c,'2 grands pas',TX,105,58*zoom(T,tDeux2r,.4),ORANGE);
         if(T>=tDeux2rb) etiquetteME(c,`à peu près 2${NBSP}m`,TX,105,56,{z:zoom(T,tDeux2rb,.45),coul:ORANGE,lueur:T>=tMetres2r?.8:0}); }
@@ -146,11 +147,12 @@ FILMS['estimer']=function(outils){
 
     if(T>=po){ /* est-ce possible ? un vase plus haut qu'une maison */
       atelierLm7PE(c,{etagere:false});
-      if(T>=tPoss3) ecrire(c,`est-ce possible${NBSP}?`,528,70,66*zoom(T,tPoss3,.4),'#2b8a3e');
+      if(T>=tPoss3) ecrire(c,`est-ce possible${NBSP}?`,528,58,66*zoom(T,tPoss3,.4),'#2b8a3e');
       vaseLm7PE(c,740,640,500,{z:zoom(T,po,.45)});
-      if(T>=tMaison3-.2) maisonE(c,330,640,230,'#ffe8cc');
-      if(T>=tTrente3){ etiquetteME(c,`un vase de 30${NBSP}m${NBSP}?`,330,165,58,{z:zoom(T,tTrente3,.45),coul:'#c92a2a'});
-        if(T>=tImp3){ croixE(c,330,165,88,entreE(T,tImp3,tImp3+.5)); ecrire(c,`impossible${NBSP}!`,330,256,66*zoom(T,tImp3,.4),'#c92a2a'); } }
+      if(T>=tMaison3-.2) maisonE(c,250,640,190,'#ffe8cc');
+      if(T>=tTrente3){ const hw=etiquetteME(c,`un vase de 30${NBSP}m${NBSP}?`,250,152,58,{z:zoom(T,tTrente3,.45),coul:'#c92a2a'});
+        if(T>=tImp3){ /* toute la phrase barrée d'un trait */ const u=entreE(T,tImp3,tImp3+.5); c.strokeStyle=CRAIE.faux; c.lineWidth=10; c.lineCap='round'; c.beginPath(); c.moveTo(250-hw-12,152); c.lineTo(250-hw-12+(2*hw+24)*u,152); c.stroke(); c.lineCap='butt';
+          ecrire(c,`impossible${NBSP}!`,250,272,66*zoom(T,tImp3,.4),'#c92a2a'); } }
       tab.maj(); return; }
 
     if(T>=ja){ /* la grande jarre arrive à la taille d'Awa */
@@ -158,15 +160,15 @@ FILMS['estimer']=function(outils){
       potiereLm7PE(c,330,700,2.0,{T});
       if(T>=tJarre2-.3) vaseLm7PE(c,700,700,270,{z:zoom(T,tJarre2-.3,.45),coul:'#e8a87c'});
       if(T>=tTaille2){ const y=700-2.0*135; c.strokeStyle='#ffd43b'; c.lineWidth=6; c.setLineDash([14,10]); c.beginPath(); c.moveTo(250,y); c.lineTo(250+560*entreE(T,tTaille2,tTaille2+.5),y); c.stroke(); c.setLineDash([]); }
-      if(T>=tUn2) etiquetteME(c,`à peu près 1${NBSP}m`,700,250,64,{z:zoom(T,tUn2,.45),coul:ORANGE,lueur:T>=tMetre2?.7:0});
+      if(T>=tUn2) etiquetteME(c,`à peu près 1${NBSP}m`,835,250,62,{z:zoom(T,tUn2,.45),coul:ORANGE,lueur:T>=tMetre2?.7:0});
       tab.maj(); return; }
 
     if(T>=es){ /* estimer : le bol fait à peu près une main */
       atelierLm7PE(c,{etagere:false});
       if(T>=tEst1) ecrire(c,'estimer = à peu près',528,80,70*zoom(T,tEst1,.4),'#2b8a3e');
       if(T>=tBol1-.2) bolLm7PE(c,360,600,400,{z:zoom(T,tBol1-.2,.45),lueur:T>=tDix1?.7:0});
-      if(T>=tMain1-.2) mainLm7PE(c,760,600,200,{z:zoom(T,tMain1-.2,.45)});
-      if(T>=tMain1){ c.strokeStyle='#ffd43b'; c.lineWidth=5; c.setLineDash([12,9]); c.beginPath(); c.moveTo(130,400); c.lineTo(880,400); c.stroke(); c.setLineDash([]); }
+      if(T>=tMain1-.2) mainLm7PE(c,770,600,245,{z:zoom(T,tMain1-.2,.45)});
+      if(T>=tMain1){ c.strokeStyle='#ffd43b'; c.lineWidth=5; c.setLineDash([12,9]); c.beginPath(); c.moveTo(130,370); c.lineTo(900,370); c.stroke(); c.setLineDash([]); }
       if(T>=tDix1) etiquetteME(c,`à peu près 10${NBSP}cm`,528,240,64,{z:zoom(T,tDix1,.45),coul:ORANGE});
       tab.maj(); return; }
 
@@ -176,15 +178,15 @@ FILMS['estimer']=function(outils){
     c.save(); c.translate(350,700); c.scale(1.35,1.35); tourLm7PE(c,0,0,T); c.restore();
     vaseLm7PE(c,540,700,330,{coul:'#e8a87c'});
     if(T>=tRegle0){ /* sans règle : une règle barrée */
-      regleME(c,660,540,46,{n:8,z:zoom(T,tRegle0,.45)}); croixE(c,844,573,120,entreE(T,tRegle0+.3,tRegle0+.8)); }
+      regleME(c,720,540,46,{n:8,z:zoom(T,tRegle0,.45)}); croixE(c,904,573,120,entreE(T,tRegle0+.3,tRegle0+.8)); }
     tab.maj();
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question\u00a0!'); const phrase1=[qa('À peu près combien'),qa('mesure cette tasse'),qa('de haut\u00a0?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis\u00a0!')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis\u00a0!')];
   qb('Question\u00a0!'); const phrase2=[qb('Et la longueur'),qb('de sa grande table\u00a0?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis\u00a0!')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis\u00a0!')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse B\u00a0!'); const rb=dit('05b-reponse'); rb('Réponse C\u00a0!');
   const questions=[
@@ -199,7 +201,7 @@ FILMS['estimer']=function(outils){
       tete:[[r2+.1,'Réponse '],[tC2,'C\u00a0!']],
       reponse:[rb('La table fait'),rb('deux grands pas\u00a0:'),rb('à peu près'),rb('deux mètres.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,4,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,fin('01-estimer')-.3,'Estimer,<br>c\'est trouver<br>à peu près');
   return { clips,FIN,titre:'Les vases de la potière',ceinture:0,finTitre,groupes,finClip:'07-abonne',

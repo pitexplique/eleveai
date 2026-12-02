@@ -33,7 +33,7 @@ FILMS['estimer']=function(outils){
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
-  poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
 
@@ -65,7 +65,7 @@ FILMS['estimer']=function(outils){
     if(!enQ&&T>=tLong0){ /* « Il est long ! » : une flèche le long du bus */
       const u=entreE(T,tLong0,tLong0+.5), x0=bx-bw/2, y=330; c.strokeStyle='#e67700'; c.lineWidth=8; c.lineCap='round';
       c.beginPath(); c.moveTo(x0,y); c.lineTo(x0+bw*u,y); c.stroke(); c.lineCap='butt'; }
-    if(enQ){ const x0=BX-BW/2, x1=BX+BW/2, yF=150;
+    if(enQ){ const x0=BX-BW/2, x1=BX+BW/2, yF=160;
       /* la flèche de la longueur, d'un bout à l'autre du bus */
       c.strokeStyle='#e67700'; c.lineWidth=8; c.beginPath(); c.moveTo(x0,yF); c.lineTo(x1,yF); c.stroke();
       c.fillStyle='#e67700'; for(const [xx,sg] of [[x0,1],[x1,-1]]){ c.beginPath(); c.moveTo(xx,yF); c.lineTo(xx+sg*30,yF-18); c.lineTo(xx+sg*30,yF+18); c.closePath(); c.fill(); }
@@ -76,10 +76,10 @@ FILMS['estimer']=function(outils){
         /* douze grands pas le long du bus, posés un à un */
         for(let i=0;i<12;i++){ const t=tDouzeR+i*.09; if(T>=t) pasLm7E(c,x0+(i+.5)*BW/12,668+(i%2?12:-12),1.6*Math.min(1.1,zoom(T,t,.4)),'#ffd43b'); }
         if(T>=tDouzeR&&T<tDouzeR2) ecrire(c,`12 grands pas`,BX,yF-70,60*zoom(T,tDouzeR,.4),'#e67700');
-        if(T>=tDouzeR2) etiquetteME(c,`à peu près 12${NBSP}m`,330,yF-72,56,{z:zoom(T,tDouzeR2,.45),lueur:T>=tMetresR&&T<tDouzeR3?1:0,coul:'#e67700'});
+        if(T>=tDouzeR2) etiquetteME(c,`à peu près 12${NBSP}m`,330,yF-94,60,{z:zoom(T,tDouzeR2,.45),lueur:T>=tMetresR&&T<tDouzeR3?1:0,coul:'#e67700'});
         if(T>=tDouzeR3){ /* 12 km ? impossible */
-          etiquetteME(c,`12${NBSP}km${NBSP}?`,820,yF-72,56,{z:zoom(T,tDouzeR3,.45),coul:'#c92a2a'});
-          if(T>=tImpR) croixE(c,820,yF-72,110,entreE(T,tImpR,tImpR+.5)); } }
+          etiquetteME(c,`12${NBSP}km${NBSP}?`,820,yF-94,60,{z:zoom(T,tDouzeR3,.45),coul:'#c92a2a'});
+          if(T>=tImpR) croixE(c,820,yF-94,116,entreE(T,tImpR,tImpR+.5)); } }
     }
     tab.maj();
   }

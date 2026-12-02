@@ -40,7 +40,7 @@ FILMS['defi']=function(outils){
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
-  poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} #carte .q{font-size:44px!important;}'; document.head.append(css);
 
@@ -76,9 +76,9 @@ FILMS['defi']=function(outils){
       if(T>=tDeux0) etiquetteME(c,`2${NBSP}m`,800,110,66,{z:zoom(T,tDeux0,.45),coul:'#d9480f'});
       if(T>=tResteQ) rondNombreE(c,'?',720,330,62,{z:zoom(T,tResteQ,.5),coul:ORANGE}); }
     else {
-      ligneLm9E(c,T,[[`2${NBSP}m`,tDeuxR,'#d9480f'],['=',tDeuxR2],[`200${NBSP}cm`,tDeuxR2,'#d9480f']],810,100,56);
-      ligneLm9E(c,T,[['200',tDeuxR3],['−',tMoinsR],['150',tCentR,'#1c7ed6'],['=',tCinqR],['50',tCinqR,'#2b8a3e']],810,210,56);
-      if(T>=tCmR) etiquetteME(c,`50${NBSP}cm`,790,340,62,{z:zoom(T,tCmR,.45),coul:'#2b8a3e',lueur:1}); }
+      ligneLm9E(c,T,[[`2${NBSP}m`,tDeuxR,'#d9480f'],['=',tDeuxR2],[`200${NBSP}cm`,tDeuxR2,'#d9480f']],832,100,56);
+      ligneLm9E(c,T,[['200',tDeuxR3],['−',tMoinsR],['150',tCentR,'#1c7ed6'],['=',tCinqR],['50',tCinqR,'#2b8a3e']],832,210,52); /* à droite du bout qui pend (fanions jusqu'à x 648) */
+      if(T>=tCmR) etiquetteME(c,`50${NBSP}cm`,832,340,62,{z:zoom(T,tCmR,.45),coul:'#2b8a3e',lueur:1}); }
     tab.maj();
   }
 

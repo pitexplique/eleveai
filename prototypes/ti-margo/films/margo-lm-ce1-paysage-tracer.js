@@ -73,6 +73,7 @@ FILMS['tracer']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
+  { const css=document.createElement('style'); css.textContent='#legende{left:830px;right:190px;padding:8px 26px;}'; document.head.append(css); } /* « Ce que tu as appris » centré sur le tableau, au-dessus de son cadre */
   const css=document.createElement('style'); css.textContent='#carte .choix{font-size:52px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tRose0=m0('Rose'), tTrace0=m0('trace'), tTissu0=m0('tissu'), tCouper0=m0('couper');
@@ -96,30 +97,32 @@ FILMS['tracer']=function(outils){
 
     tissuLm8PE(c);
     if(T>=q2){ /* question 2 : partir du 2, un trait de 4 cm */
-      const enR=T>=r2, x0=20, yH=340, pas=62;
+      const enR=T>=r2, x0=-2, yH=330, pas=76;
       const lu={2:T>=tDeuxQ2?1:0}; const cases=[];
       if(enR){ [[3,tTrois2r],[4,tQuatre2rb],[5,tCinq2r],[6,tSix2r]].forEach(([k,t])=>{ if(T>=t){ lu[k]=1; cases.push([k-1,k,entreE(T,t,t+.3)]); } }); }
-      regleLm8PE(c,x0,yH,pas,{n:7,lueurs:lu,cases});
+      regleLm8PE(c,x0,yH,pas,{n:6,lueurs:lu,cases});
       if(T>=tDeuxQ2) pointLm8PE(c,x0+2*pas,yH-20,zoom(T,tDeuxQ2,.5));
-      if(T>=tQuatreQ2) etiquetteME(c,`4${NBSP}cm`,230,140,64,{z:zoom(T,tQuatreQ2,.45),coul:ORANGE});
-      if(!enR){ if(T>=tOuQ2) rondNombreE(c,'?',230,580,56,{z:zoom(T,tOuQ2,.5),coul:ORANGE}); }
+      if(T>=tQuatreQ2) etiquetteME(c,`4${NBSP}cm`,230,82,62,{z:zoom(T,tQuatreQ2,.45),coul:ORANGE});
+      if(!enR){ if(T>=tOuQ2) rondNombreE(c,'?',230,590,56,{z:zoom(T,tOuQ2,.5),coul:ORANGE}); }
       else { if(T>=tQuatre2r){ /* l'arc des 4 cm, du 2 au 6 */
           const u=entreE(T,tQuatre2r,tSix2r+.3); c.strokeStyle=ORANGE; c.lineWidth=6; c.setLineDash([12,9]); c.beginPath(); c.arc(x0+4*pas,yH-30,2*pas,Math.PI,Math.PI+Math.PI*u); c.stroke(); c.setLineDash([]); }
-        if(T>=tSix2rb) pointLm8PE(c,x0+6*pas,yH-20,zoom(T,tSix2rb,.5)); }
+        /* les centimètres comptés un à un : 1, 2, 3, 4 */
+        [[1,tTrois2r],[2,tQuatre2rb],[3,tCinq2r],[4,tSix2r]].forEach(([n,t])=>{ if(T>=t) rondNombreE(c,String(n),x0+(n+1.5)*pas,yH+pas*1.75+44,32,{z:zoom(T,t,.5)}); });
+        if(T>=tSix2rb){ pointLm8PE(c,x0+6*pas,yH-20,zoom(T,tSix2rb,.5)); etiquetteME(c,`2 + 4 = 6`,230,612,60,{z:zoom(T,tSix2rb,.45),coul:ORANGE}); } }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : trois traits sur trois règles */
-      const enR=T>=r1, pas=60, x0=25;
-      if(T>=tSixQ1) etiquetteME(c,`6${NBSP}cm`,230,50,50,{z:zoom(T,tSixQ1,.45),coul:ORANGE,lueur:enR&&T>=tSix1r&&T<tB1r?1:0});
-      [['A',0,6,130],['B',1,6,330],['C',0,7,530]].forEach(([L,a,b,yH],k)=>{
+      const enR=T>=r1, pas=58, x0=60;
+      if(T>=tSixQ1) etiquetteME(c,`6${NBSP}cm`,x0+3.5*pas,68,62,{z:zoom(T,tSixQ1,.45),coul:ORANGE,lueur:enR&&T>=tSix1r&&T<tB1r?1:0});
+      [['A',0,6,150],['B',1,6,384],['C',0,7,566]].forEach(([L,a,b,yH],k)=>{
         const terne=enR&&(k===2||(k===1&&T<tB1r));
         c.save(); if(terne) c.globalAlpha=.35;
         const casesK=enR&&k===0&&T>=tZero1r?[[0,6,entreE(T,tZero1r,tSix1r)]]:(enR&&k===1&&T>=tUn1r?[[1,6,entreE(T,tUn1r,tUn1r+.6)]]:[]);
         regleLm8PE(c,x0,yH,pas,{n:7,cases:casesK});
-        if(T>=tQuelQ1){ const z=entreE(T,tQuelQ1+k*.25,tQuelQ1+k*.25+.5); traitLm8PE(c,x0+a*pas,x0+b*pas,yH-17,z,k===1&&enR&&T>=tB1r?'#ffc9c9':CRAIE_LM8); }
-        rondNombreE(c,L,-62,yH+52,34,{coul:enR&&k===0&&T>=tA1?'#8ce99a':CRAIE.blanc,fond:'rgba(33,37,41,.85)'});
+        if(T>=tQuelQ1){ const z=entreE(T,tQuelQ1+k*.25,tQuelQ1+k*.25+.5); traitLm8PE(c,x0+a*pas,x0+b*pas,yH-22,z,k===1&&enR&&T>=tB1r?'#ffc9c9':CRAIE_LM8,22); }
+        rondNombreE(c,L,-28,yH+51,34,{coul:enR&&k===0&&T>=tA1?'#8ce99a':CRAIE.blanc,fond:'rgba(33,37,41,.85)'});
         c.restore(); });
-      if(enR&&T>=tCinq1r) etiquetteME(c,`5${NBSP}cm`,360,486,42,{z:zoom(T,tCinq1r,.45),coul:'#c92a2a'});
+      if(enR&&T>=tCinq1r) etiquetteME(c,`5${NBSP}cm`,x0+3.5*pas,304,52,{z:zoom(T,tCinq1r,.45),coul:'#c92a2a'});
       tab.maj(); return; }
 
     if(T>=pz){ /* la règle sur le tissu : point en face du 0, du 8, je relie */
@@ -150,9 +153,9 @@ FILMS['tracer']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question\u00a0!'); const phrase1=[qa('Rose veut un trait'),qa('de six centimètres.'),qa('Quel trait est juste\u00a0?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis\u00a0!')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis\u00a0!')];
   qb('Question\u00a0!'); const phrase2=[qb('Rose part du deux.'),qb('Elle veut un trait'),qb('de quatre centimètres.'),qb('Où fait-elle'),qb('le deuxième point\u00a0?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis\u00a0!')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis\u00a0!')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse A\u00a0!'); const rb=dit('05b-reponse'); rb('Réponse B\u00a0!');
   const questions=[
@@ -165,9 +168,9 @@ FILMS['tracer']=function(outils){
       phrase:phrase2,pause:pause2,
       choix:[['sur le 4',tqb('A'),tqb('quatre',2)],['sur le 6',tqb('B'),tqb('six')],['sur le 2',tqb('C'),tqb('deux',2)]],
       tete:[[r2+.1,'Réponse '],[tB2,'B\u00a0!']],
-      reponse:[rb('Du deux, j\'avance'),rb('de quatre'),rb('centimètres\u00a0:'),rb('trois, quatre, cinq, six.'),rb('Le point va sur le six.')],suite:[] }
+      reponse:[rb('Du deux, j\'avance'),rb('de quatre'),rb('centimètres\u00a0:'),rb('trois, quatre,'),rb('cinq, six.'),rb('Le point va sur le six.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,4,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,fin('03-relier')-.3,'Tracer<br>un trait<br>de 8'+NBSP+'cm');
   return { clips,FIN,titre:'La craie de la couturière',ceinture:0,finTitre,groupes,finClip:'07-abonne',

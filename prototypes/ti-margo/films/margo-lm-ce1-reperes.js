@@ -50,7 +50,7 @@ FILMS['reperes']=function(outils){
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
-  poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;}'; document.head.append(css);
 
@@ -66,13 +66,13 @@ FILMS['reperes']=function(outils){
     if(T>=com){ /* ma main : à peu près combien ? */
       c.fillStyle='#fff4e6'; c.fillRect(0,0,1056,720);
       mainLm6E(c,470,400,1.25,{z:zz(T,com)});
-      if(T>=tLargeur) flecheDoubleLm6E(c,320,140,620,140,entreE(T,tLargeur,tLargeur+.5));
+      if(T>=tLargeur) flecheDoubleLm6E(c,325,400,615,400,entreE(T,tLargeur,tLargeur+.5));
       if(T>=tCombien){ bandeauE(c,860,200,200,170,1); ecrire(c,'?',860,206,130*zz(T,tCombien),'#ffa94d'); }
       tab.maj(); return; }
 
     chambreLm6E(c);
     if(T>=finTitre){ porteLm6E(c,PX,PY,PW,PH,{lueur:T>=r&&T>=tPorteR?1:0});
-      if(T>=tHaute0&&T<q){ flecheDoubleLm6E(c,PX-70,PY,PX-70,PY+PH,entreE(T,tHaute0,tHaute0+.5)); etiquetteME(c,'haute !',PX-40,PY-10,62,{z:zz(T,tHaute0),coul:'#e8590c'}); }
+      if(T>=tHaute0&&T<q){ flecheDoubleLm6E(c,PX-70,PY,PX-70,PY+PH,entreE(T,tHaute0,tHaute0+.5)); etiquetteME(c,'haute !',PX-40,PY+8,62,{z:zz(T,tHaute0),coul:'#e8590c'}); }
       if(T>=q&&T<r&&T>=tHaut){ flecheDoubleLm6E(c,PX-70,PY,PX-70,PY+PH,entreE(T,tHaut,tHaut+.5)); rondNombreE(c,'?',PX-150,PY+PH/2,56,{z:zz(T,tHaut),coul:'#e8590c'}); }
       if(T>=r){ flecheDoubleLm6E(c,PX-70,PY,PX-70,PY+PH,1);
         if(T>=tPapa){ const u=douxE(entreE(T,tPapa,tJustesse+.6)); papaLm6E(c,PX+PW/2+(1-u)*260,PY+PH,PH-14,T); }
@@ -87,8 +87,10 @@ FILMS['reperes']=function(outils){
   qd('Question !'); const phraseQ=[qd('À peu près combien'),qd(`mesure-t-elle de haut${NBlm6}?`)];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause,'),qd(`et choisis${NBlm6}!`)];
+  /* « de justesse ! » paraît d'un bloc : jamais « de » seul au bout d'une ligne */
+  const ensembleLm6=L=>{ const t=L[3][L[3].length-1]; L[3]=L[3].map(()=>t); L[0]=t; return L; };
   const rd=dit('01b-reponse'); rd(`Réponse A${NBlm6}!`);
-  const rep1=[rd("Une porte, c'est"),rd('à peu près'),rd('deux mètres.'),rd('Papa passe dessous'),rd(`de justesse${NBlm6}!`)];
+  const rep1=[rd("Une porte, c'est"),rd('à peu près'),rd('deux mètres.'),rd('Papa passe dessous'),ensembleLm6(rd(`de justesse${NBlm6}!`))];
 
   poserMiniature(outils,tHaute0+.6,'Combien mesure<br>la porte ?',ardoiseMini([[`2${NBlm6}m ?`,'#ffd43b'],[`20${NBlm6}m ?`,'#ffd43b']]));
   return { clips,FIN,titre:'La porte de ma chambre',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',

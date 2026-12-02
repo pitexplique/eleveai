@@ -43,7 +43,7 @@ FILMS['tracer']=function(outils){
   const [acc,q,r,com,f]=clips.map(x=>x[1]), FIN=+(f+DUR['03-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
-  poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
 
@@ -53,7 +53,7 @@ FILMS['tracer']=function(outils){
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tTroisC=mc('trois'), tCinqC=mc('cinq'), tOuC=mc('Où'), tDis=mc('Dis-le');
   const finTitre=tDrap0-.3;
 
-  const XE=450, Y0=655, PAS=55, XM=XE-20; /* la règle debout ; XM = le mât, le long du bord */
+  const XE=450, Y0=646, PAS=52, XM=XE-56; /* la règle debout (5 % plus petite : de l'air en haut et en bas de la feuille) ; XM = le mât, écarté du bord pour que le drapeau ne touche pas la règle */
 
   function feuille(c){ c.fillStyle='#e7f5ff'; c.fillRect(0,0,1056,720);
     c.fillStyle='#ffffff'; c.strokeStyle='#adb5bd'; c.lineWidth=4; c.beginPath(); c.roundRect(60,14,936,692,14); c.fill(); c.stroke();
