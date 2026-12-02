@@ -825,6 +825,58 @@ COUPE son asymptote, la décision de série du § 4.1, démontrée à l'image), 
 et les trois `09b` sont justes, lisibles et bien composés. **Les calculs des 12 écrans
 ont été refaits : 0 faute de mathématiques.**
 
+### ⛔⛔⛔ 9.8bis LA BONNE RÉPONSE EST RENDUE EN PLUS GROS QUE LES DEUX AUTRES — 17 FOIS SUR 18
+
+> ⭐⭐⭐ **C'est le défaut le plus grave de la série, et il est plus grave que les
+> quatre francs réunis.** Trouvé en regardant `e6 07-question` : la carte A
+> (« 500 ») est **grande**, les cartes B et C sont **visiblement plus petites**.
+
+**LA MÉCANIQUE, et elle naît de DEUX bonnes décisions qui se combinent mal :**
+1. ⭐ le § 4.6 fait **délibérément** de la bonne réponse **la plus COURTE** — parce que
+   les deux leurres portent leur *fausse justification*, et qu'un leurre qui porte sa
+   raison est un meilleur leurre ;
+2. ⭐ `carte_choix()` **rapetissit** silencieusement le texte qui dépasse la carte.
+**Résultat : la carte courte reste en grand, les deux longues rétrécissent.** La bonne
+réponse est **la seule grande carte de l'écran**.
+
+**MESURÉ, 18 questions lues sur 18, dans 12 fichiers sur 12 :**
+**la bonne réponse est la SEULE carte la plus courte dans 17 cas sur 18** — et
+l'écart n'est pas subtil : **1 à 5 caractères contre 20 à 39**.
+⛔⛔ **Un élève peut donc faire 17/18 sans connaître une seule limite : il choisit la
+carte la plus grande.**
+
+**ET CE N'EST PAS PROPRE À CETTE SÉRIE — MESURÉ SUR LES VOISINES, EN LECTURE SEULE :**
+
+| série | bonne réponse seule la plus courte | état |
+|---|---|---|
+| **limites** (ici) | **17 / 18 — 94 %** | en écriture |
+| **dérivation** | **21 / 24 — 88 %** | ⚠️⚠️ **16 vidéos RENDUES EN HD aujourd'hui** |
+| **logarithme** | **3 / 18 — 17 %** | en ligne, et **sain** |
+
+⭐⭐ **Le logarithme prouve que ce n'est PAS une fatalité du format** : c'est la règle
+du § 4.6, adoptée par la dérivation et recopiée par moi. ⛔ **Signalé au chef : la
+décision appartient à Frédéric, et elle concerne une série sur le point d'être
+publiée.** Je ne touche à rien dans la dérivation.
+
+**⛔⛔ ET AUCUN INSTRUMENT NE POUVAIT LE VOIR, pour trois raisons distinctes :**
+· le dry run compte des familles de marqueurs — **la taille d'une carte n'en est pas une** ;
+· `controler-maths-limites.py` vérifie la **LETTRE** (A = 6 · B = 6 · C = 6, parfait) —
+  pas la taille ;
+· ⛔⛔ **et le § 4.6 lui-même DÉCLARE CE FAIT COMME UNE QUALITÉ** : « dans cette série
+  la bonne réponse est, presque partout, la PLUS COURTE — et ce n'est pas un hasard de
+  rédaction ». Il raisonnait sur la longueur **lue**, jamais sur le fait que le
+  **rendu** convertit la longueur en **TAILLE**.
+⭐⭐⭐ **C'est le motif de la soirée sous sa pire forme : une note qui déclare un fait
+SAIN dispense tout le monde de le regarder.** Après `RECOUVREMENT` « surveillé par
+personne » (qui criait), après trois docstrings qui énonçaient la règle au-dessus du
+code qui la viole, voici une note qui **recommande** ce qui s'avère être le défaut.
+
+**LE REMÈDE, et il ne coupe aucun texte** (règle n° 3) : donner aux trois cartes d'une
+même question **la même taille rendue** — soit en imposant un `fs` commun calculé sur
+la plus longue, soit en laissant `carte_choix` mesurer les trois **ensemble** avant de
+poser la première. ⏳ C'est une correction de **socle**, donc une décision ; elle
+périmerait les planches, et le `md5sum` dira alors qu'elle n'est **pas** diagnostique.
+
 ### ⚠️ L'ÉCART À MA PRÉDICTION, ET IL EST INSTRUCTIF
 `manim/poste2/.prediction-ecrans-limites.txt` (commit `b2f3c8687`, écrite **avant** la
 première image) annonçait **7 ou 8 francs sur 102**, « en majorité la cause 4 (un texte
