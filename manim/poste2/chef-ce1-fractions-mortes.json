@@ -1,0 +1,218 @@
+{
+ "quoi": "Les 26 lignes de notion_ressources (maths/ce1) dont la cle video est ABSENTE du registre.",
+ "mesure_le": "2026-12-02",
+ "source": "GET https://www.eleveai.fr/api/notion-videos?matiere=maths&classe=ce1 (production)",
+ "constat": "26 lignes sur 170 ; les 26 URL rendent 404 (etalonne : une cle reelle rend 200, une cle inventee 404).",
+ "limite_de_cette_sauvegarde": "L API ne renvoie PAS la colonne id de notion_ressources, ni classe/matiere/type/ordre. Ce fichier ne suffit donc NI a supprimer par identifiant, NI a restaurer la ligne telle quelle. Une suppression surement ciblee demande un SELECT sur la table, que je n ai pas fait.",
+ "a_refaire_pas_a_restaurer": "Ces URL portent ?format=short, convention MORTE : le format est le champ short de videos-r2.json. MESURE le 02/12 : 1094 des 2512 lignes du coach la portent encore, dont 1081 avec une cle AU registre -- elle est donc inerte pour celles-la (l API lit le registre), et seulement determinante pour une cle ABSENTE.",
+ "lignes_mortes": [
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_additionner",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-ajouter",
+   "titre": "Le muret de la maçonne : ajouter et enlever des fractions — Ti Margo — épisode 11 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-ajouter"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_additionner",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-ajouter-short?format=short",
+   "titre": "La pizza du soir : ajouter et enlever des fractions — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-ajouter-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_comparer_meme_denominateur",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-comparer",
+   "titre": "Les gâteaux du cuisinier : comparer des fractions — Ti Margo — épisode 9 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-comparer"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_comparer_meme_denominateur",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-comparer-short?format=short",
+   "titre": "Les deux murs peints : comparer des fractions — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-comparer-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_comparer_unitaires",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-plus-on-partage",
+   "titre": "Les crêpes de la crêpière : plus on partage, plus c'est petit — Ti Margo — épisode 10 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-plus-on-partage"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_comparer_unitaires",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-plus-on-partage-short?format=short",
+   "titre": "Le chocolat partagé : plus on partage, plus c'est petit — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-plus-on-partage-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_complement_1",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-complement",
+   "titre": "Le champ du maraîcher : ce qui manque pour faire un — Ti Margo — épisode 12 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-complement"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_complement_1",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-complement-short?format=short",
+   "titre": "La bouteille de jus : ce qui manque pour faire un — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-complement-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_defi",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-defi",
+   "titre": "Les défis du glacier : le défi des fractions — Ti Margo — épisode 13 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-defi"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_defi",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-defi-short?format=short",
+   "titre": "La pizza géante : le défi des fractions — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-defi-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_demi",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-demi",
+   "titre": "La baguette du boulanger : un demi, la moitié — Ti Margo — épisode 2 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-demi"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_demi",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-demi-short?format=short",
+   "titre": "La pomme coupée : un demi, la moitié — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-demi-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_inferieure_1",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-jusqu-a-un",
+   "titre": "La meule de la fromagère : les fractions jusqu'à un — Ti Margo — épisode 8 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-jusqu-a-un"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_inferieure_1",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-jusqu-a-un-short?format=short",
+   "titre": "La tarte entière : les fractions jusqu'à un — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-jusqu-a-un-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_partage",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-partage",
+   "titre": "La pizza du pizzaïolo : partager en parts égales — Ti Margo — épisode 1 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-partage"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_partage",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-partage-short?format=short",
+   "titre": "Le gâteau des deux frères : partager en parts égales — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-partage-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_quart",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-quart",
+   "titre": "Le potager de la jardinière : un quart — Ti Margo — épisode 3 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-quart"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_quart",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-quart-short?format=short",
+   "titre": "La pizza en quatre : un quart — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-quart-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_representer",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-representer",
+   "titre": "Le mur de la peintre : dessiner une fraction — Ti Margo — épisode 7 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-representer"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_representer",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-representer-short?format=short",
+   "titre": "Le drapeau à colorier : dessiner une fraction — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-representer-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_tiers",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-tiers",
+   "titre": "La planche du menuisier : un tiers — Ti Margo — épisode 4 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-tiers"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_tiers",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-tiers-short?format=short",
+   "titre": "Le ruban des cadeaux : un tiers — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-tiers-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_unitaires",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-unitaires",
+   "titre": "Les tablettes du chocolatier : cinquième, sixième, dixième… — Ti Margo — épisode 5 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-unitaires"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_unitaires",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-unitaires-short?format=short",
+   "titre": "La galette en six : cinquième, sixième, dixième… — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-unitaires-short"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_vocabulaire",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-vocabulaire",
+   "titre": "La fenêtre du vitrier : numérateur et dénominateur — Ti Margo — épisode 6 · Maths CE1",
+   "short_annonce_par_l_api": false,
+   "cle": "margo-fra-ce1-vocabulaire"
+  },
+  {
+   "champ": "videosMicro",
+   "micro_id": "ce1_fraction_vocabulaire",
+   "url": "https://www.eleveai.fr/video/margo-fra-ce1-vocabulaire-short?format=short",
+   "titre": "Les cases du jeu : numérateur et dénominateur — CE1 #Shorts",
+   "short_annonce_par_l_api": true,
+   "cle": "margo-fra-ce1-vocabulaire-short"
+  }
+ ]
+}

@@ -66,3 +66,78 @@ pareil, les shorts seront le bon côté du dossier. ⛔ À mesurer, pas à suppo
 génération plus ancienne qui n'a **qu'un seul** site de rapetissement (`tableau_num`) et
 **pas** la famille `t`/`col`/`sous`/`pose`. ⭐ Le défaut est né avec la génération
 `*_ecrans*` : **il ne remonte pas au collège.**
+
+---
+
+# LE RAPPORT FINAL — LES 65 VIDÉOS EN LIGNE, PAR SÉRIE ET PAR GRAVITÉ
+*02/12/2026 · **65 journaux lus sur 65**, sonde armée 65 fois, 0 non mesurée · 2 221 gestes lus*
+
+## LES SEUILS, ET ILS SONT ÉTALONNÉS SUR DEUX RÉFÉRENCES DE LA MAISON
+⛔ Un facteur ne dit pas si une ligne est lisible : la taille **absolue** le dit.
+- **L'ŒIL** : les deux défauts des limites, jugés illisibles en les regardant, font
+  **8,8 px** et **10,3 px** (facteurs 0,353 et 0,413 sur une police de 25).
+- **LA MAISON** : `REPRISE-espace-terminale.md` appelle « défaut n° 3 » une question tombée à
+  **19 px**, et sa correction l'a remontée à **28 px**.
+
+| bande | seuil | ce qu'elle veut dire |
+|---|---|---|
+| **illisible** | < 11 px | l'œil a tranché à 8,8 et 10,3 px |
+| **gênant** | 11 → 19 px | la maison a corrigé un 19 px |
+| à surveiller | 20 → 27 px | sous la cible de 28 px |
+| sain | ≥ 28 px | la cible de la correction espace |
+
+⛔ **Ce que ces seuils ne sont pas** : une étude de lisibilité sur un téléphone réel. Ce sont
+deux points d'ancrage. **Un cas « gênant » se REGARDE, il ne se corrige pas sur un nombre.**
+
+## LE TABLEAU
+| série | illisible | gênant | à surveiller | sain |
+|---|---|---|---|---|
+| dérivation | 0 | **18** | 101 | 24 |
+| espace | 0 | **18** | 80 | 28 |
+| dérivation (shorts) | 0 | **11** | 44 | 16 |
+| logarithme (shorts) | 0 | **9** | 26 | 17 |
+| sinus-cosinus (shorts) | 0 | **7** | 18 | 10 |
+| continuité-TVI | 0 | **6** | 52 | 43 |
+| logarithme | 0 | **5** | 52 | 22 |
+| sinus-cosinus | 0 | **2** | 47 | 23 |
+| espace (shorts) · produit scalaire · ps (shorts) | 0 | **0** | 21 | 28 |
+| **TOTAL** | **0** | **76** | **441** | **211** |
+
+⭐ Écartés, avec leur raison : **1 463 décors sans texte** et **30 badges de ceinture**
+(geste voulu, 70 % du cadre, une fois par short dans 4 socles).
+
+## ⭐⭐ LA LECTURE, ET C'EST ELLE QUI DÉCIDE
+**AUCUN cas en production n'atteint la gravité des deux défauts des limites.** Le pire est à
+**14,4 px** contre **8,8 px** pour celui que l'œil a jugé illisible : **4 fois moins grave en
+surface**. La bande « illisible » est **vide sur les 65**.
+⛔ Mais **76 cas sont à 19 px ou moins**, c'est-à-dire sous le seuil que la maison a elle-même
+jugé digne d'une correction. Ils sont bornés et nommés.
+
+### LES QUATRE PIRES, À REGARDER EN PREMIER
+| px | série | écran | quoi |
+|---|---|---|---|
+| **14,4** | `espace-vecteurs` | `07-question` | ⛔ **l'ÉNONCÉ de la question** (« Le vecteur u a pour coordonnées… ») |
+| **14,4** | `espace-vecteurs` | `04b-reponse` | « A : la somme, pas la différence » — la RAISON de l'erreur |
+| **14,7** | `der-defi` | `04-question` | la carte « A le produit et la composée » |
+| **14,8** | `espace-repere-coordonnees` | `04b-reponse` | « A : la somme, division oubliée » |
+
+### ⭐⭐ ET 23 DES 76 ONT LA MÊME CAUSE, DÉJÀ DOCUMENTÉE ET JAMAIS APPLIQUÉE
+**23 cas sont exactement au facteur 0,705** : c'est le **second garde-fou de `col()`**, celui
+qui rétrécit tout ce qui descend sous Ti-Margo. ⛔ `REPRISE-espace-terminale.md` le décrit
+comme **« défaut n° 4 : la CONCLUSION d'un écran devenue son plus petit texte »**, et **il
+porte déjà son remède** : *« le bas de la colonne de droite est réservé aux lignes COURTES ;
+une conclusion va à gauche, sous le repère, en grand. »*
+⭐⭐ **Le remède est écrit depuis la série espace, et ces 23 écrans sont ceux où il n'a pas été
+appliqué.** C'est le même motif que le § 8 : une note qui énonce la règle ne la fait pas
+appliquer.
+
+### PAR MÉTHODE
+`col` **28** · `pose` **23** · `carte_choix` **14** · `t` **7** · `chaine` 3 · `gauche` 1.
+
+## ⛔ CE QUI N'EST PAS MESURÉ, ET QUI EST NOMMÉ
+- **La lisibilité réelle sur un téléphone.** Je rends des pixels dans le cadre Manim, pas un
+  jugement. ⚠️ Et 40 % du trafic est mobile.
+- **Les 6 vidéos de `terminale-continuite-tvi`**, qui descendent de `gabarit_sixieme.py` (un
+  seul site de rapetissement, pas la famille `t`/`col`/`sous`/`pose`).
+- **Un texte déjà écrit trop petit**, et un rapetissement fait autrement qu'avec
+  `scale_to_fit_*`.
