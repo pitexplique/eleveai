@@ -126,3 +126,49 @@ posee sur sa courbe, ce qui est son travail normal : il a FALLU le zoom.
 ⭐ Correction : `dessous=True` -- on deplace l'ETIQUETTE, jamais la courbe, qui porte
 les maths. Verifie au zoom x4 apres rendu : l'etiquette est sous la courbe, degagee,
 aucun trait a travers le texte. e1 : 15/15 ecrans, 0 defaut franc.
+
+
+=====================================================================
+UNE ALARME SUR UN OBJET JAMAIS AFFICHE EST PIRE QU'UNE ALARME MANQUEE
+=====================================================================
+⛔⛔ EN REPARANT LA PHRASE RITUELLE, J'AI FABRIQUE UN FAUX TEMOIN -- et c'est le
+defaut le plus cher que cette journee ait nomme, retourne contre moi.
+
+CE QUE J'AI FAIT : « Mets pause, et choisis ! » sortait a 0,70 par le garde
+Ti-Margo de `col()`. Ma premiere correction appelait `col()`, comparait les largeurs,
+PUIS remplacait l'objet par une version deux lignes. **Le rendu final etait bon.**
+Mais `RAPETISSE` avait deja imprime son alarme sur l'objet qu'on jetait.
+
+POURQUOI C'EST PIRE QU'UNE ALARME MANQUEE :
+  . une alarme manquee laisse un defaut dans la video -- c'est grave, et l'oeil le
+    rattrape ;
+  . une alarme sur un objet JAMAIS AFFICHE fait travailler sur du VIDE. Le lecteur
+    suivant va chercher a l'image un defaut qui n'y est pas, ne le trouve pas, et
+    apprend a ne plus croire la ligne. ⛔ Un temoin qui crie sur rien detruit la
+    confiance dans tous les autres.
+  . ⭐⭐ Et c'est la meme famille que « un plantage ressemble a une correction » :
+    un CHIFFRE qui ne correspond a rien de reel.
+
+LE REMEDE : le test se fait AVANT tout appel a `col()`. On calcule le bas et la
+droite comme `col()` le ferait (y − h/2 et xl + w), on choisit, et rien n'est pose
+pour rien.
+
+⭐ J'ai attrape celui-la moi-meme avant de le rapporter. C'est la seule facon de
+tenir un releve qui sert a DECIDER : il doit porter ses propres fautes, pas
+seulement celles des autres.
+
+=====================================================================
+LES SHORTS GELES : ON POSE UN PANNEAU, ON NE REPARE PAS
+=====================================================================
+s3, s4, s5, s6 sont au-dessus du plafond de 118 s et attendent Frederic.
+⛔ Une alarme trouvee chez eux NE SE CORRIGE PAS. Trois raisons, et la 3e est la vraie :
+  1. une correction qu'on ne peut pas RE-RENDRE est une correction qu'on ne peut pas
+     VERIFIER -- et le 02/12, 4 francs et 1 mineur sont nes de correctifs non remesures ;
+  2. leur texte changera de toute facon (plus de 20 s a retirer sur s4) ;
+  3. ⛔⛔ ELLE MENTIRAIT DANS LES COMPTES : l'alarme disparaitrait du total et
+     l'episode compterait comme assaini alors qu'aucun oeil ne l'aurait vu. Une baisse
+     qui ne vient pas d'un progres.
+⭐ A la place : un PANNEAU dans la source, a l'endroit exact, qui dit l'alarme, son
+facteur, et qu'on ne la corrige pas sans re-rendre. Pose sur s4 `02b-reponse` (0,72).
+⭐ Dans la SOURCE et pas dans un journal : un releve annexe ne sera jamais relu, un
+commentaire au-dessus de la ligne, si.

@@ -230,6 +230,31 @@ class LimPointShort(EcransLimShort):
         # ⛔ Le remède n'est pas de rapetisser la police — « si le bloc descend trop
         # bas, c'est l'écran qu'il faut réécrire » (docstring de `sous()`). La voix,
         # elle, ne perd PAS un mot : elle dit les trois erreurs en entier (règle 3).
+        # ⛔⛔⛔ PANNEAU — UNE ALARME CONNUE, NON CORRIGEE, ET C'EST VOULU (02/12/2026)
+        #
+        #     RAPETISSE 02b-reponse pose() facteur 0,72
+        #     « x − 4 > 0 ⟹ 1/(x − 4) → +∞ »
+        #
+        # Cette ligne sort a 72 % de sa taille demandee. ⛔ NE LA CORRIGE PAS SANS
+        # POUVOIR RE-RENDRE CE SHORT.
+        #
+        # POURQUOI ELLE RESTE : ce short est GELE. Sa voix fait 139,6 s, tres au-dessus
+        # du plafond de 1 min 58 (118 s) que Frederic veut, et il attend sa decision.
+        # Trois raisons de ne pas y toucher, et la troisieme est la vraie :
+        #   1. une correction qu'on ne peut pas RE-RENDRE est une correction qu'on ne
+        #      peut pas VERIFIER -- et le 02/12, quatre defauts francs et un mineur
+        #      sont nes de correctifs non remesures ;
+        #   2. le texte de ce short changera de toute facon : il faut lui retirer plus
+        #      de 20 s de voix, et une coupe posee maintenant serait jetee ;
+        #   3. ⛔⛔ ET SURTOUT ELLE MENTIRAIT DANS LES COMPTES. L'alarme disparaitrait
+        #      du total et cet episode compterait comme assaini, alors qu'AUCUN OEIL
+        #      ne l'aurait vu. C'est « un plantage ressemble a une correction » sous
+        #      une autre forme : une baisse qui ne vient pas d'un progres.
+        #
+        # ⭐ LE REMEDE, LE JOUR OU CE SHORT DEGELE : couper la ligne en deux a la
+        # fleche (« x − 4 > 0 » / « ⟹ 1/(x − 4) → +∞ »), puis RE-RENDRE et REGARDER.
+        # ⭐ Et le panneau est ICI, pas dans un journal : un releve annexe ne sera
+        # jamais relu, un commentaire au-dessus de la ligne, si.
         self.au_fin("x moins 4 est positif")
         g1 = self.para([("x − 4 > 0   ⟹   1/(x − 4) → +∞", VERT_OK)], 0, fs=25)
         self.lettres(g1)
