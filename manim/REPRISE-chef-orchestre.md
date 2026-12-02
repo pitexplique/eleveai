@@ -681,3 +681,52 @@ L'ordre retiré annonçait « 85 lignes CE1 portant `?format=`, **dont 59 répon
 
 ⛔ **Le poste 1 doit être prévenu** : lui seul sait pourquoi le branchement a précédé le rendu,
 et lui seul décide s'il retire les lignes ou finit les vidéos.
+
+---
+
+# 13. ⛔⛔ RECENTRAGE DU 02/12 — LE PÉRIMÈTRE EST **LA SÉRIE EN COURS**, PAS LE SITE
+
+**Si tu arrives demain, lis ceci avant tout le reste du § 8 au § 12.**
+
+> **Notre seul travail est la série « limites de fonctions » jusqu'à ses 12 HD.**
+> ⛔ Plus de mesure des séries en ligne, plus de `RAPETISSE` sur du contenu livré, plus de
+> `RETARD` de TVI, plus rien sur le coach ni sur le CE1. **Tout cela est mesuré, écrit, et
+> signalé — et ça suffit.**
+
+⭐ Les mesures des § 8 à § 12 **restent bonnes et servent** : elles sont le dossier qu'on
+remet. Ce qui s'arrête, c'est de **continuer à chercher**. Les chantiers restent ouverts, avec
+leurs chiffres, et personne n'y touche aujourd'hui.
+
+## CE QUI RESTE, DANS CET ORDRE
+1. **Les écrans restants, regardés un par un à l'image.** ⛔ **Avant tout HD** : sur la
+   dérivation, s'arrêter en chemin aurait coûté dix épisodes à refaire.
+2. **Les 12 HD**, un par un, avec leurs cinq contrôles. Verrou **libre** au 02/12, aucun rendu
+   en cours (vérifié). Une seule session rend à la fois, le verrou ne se force jamais, et un
+   short est en **1080×1920** dans un dossier `1920p60`.
+3. ⭐ **Prédiction écrite AVANT la mesure** de l'écart planche→HD. Le repère transmis est
+   **0,022 s par écran, ± 0,08 s** — ⛔ et il vient d'une **autre série**. La prédiction de
+   durées de cette série s'est trompée **sur le signe** pour exactement cette raison : un
+   repère ne se transporte pas sans être remis à l'épreuve.
+
+## ⭐⭐ ET J'AI ÉVITÉ NEUF RENDUS INUTILES EN LE MESURANT
+`limites-fonctions` avait écrit que ses **12 planches et ses 102 PNG étaient périmés** par ses
+deux corrections de socle, et s'apprêtait à les refaire — « sinon je regarderais un souvenir ».
+**C'est la bonne règle, et elle ne s'applique pas ici.** Mesuré ligne par ligne :
+- `36d4c5d2e` (21 h 18) et `f4d8e6cc2` (21 h 25) ne touchent que les deux socles et
+  `dry-limites.sh` ;
+- **toutes** leurs lignes non commentées appartiennent à `_rapetisse`, qui **lit** `mob.width`,
+  calcule un rapport et **imprime**. ⭐ **Il ne mute rien et ne rend rien : l'image est
+  identique.** Un garde de diagnostic ne périme pas une planche.
+- Le dernier commit de socle qui touche au **rendu** est `5a7f6d8e0`, **19 h 36**. Les 12
+  scènes datent de **20 h 56**, et chaque planche est postérieure à sa scène et à ce socle :
+  **12 à jour sur 12, 0 périmée.**
+
+⭐ `manim/poste2/chef-fraicheur-planches-limites.py` le mesure, et il **distingue deux dates de
+socle** : sa dernière modification, et sa dernière modification **qui touche au rendu**. ⛔ Il
+dit aussi ce qu'il ne voit pas : un changement dans `charte.py` ou `mascotte.py`.
+
+## ⚠️ LE DÉNOMINATEUR DE LA RELECTURE EST **102**, PAS 45
+`ecrans-limites/` contient **102 PNG** (6 paysages × 15 + les 2 shorts conformes × 6) : 57
+extraits le 01/12 à 21 h 12-13, **valides** pour la raison ci-dessus, et 45 le 02/12 à 15 h 42.
+On m'a rapporté « 15 écrans sur 45 » : **45 est le lot du jour, pas la série.** Le compte juste
+est **15 sur 102**, donc **87 restants**.
