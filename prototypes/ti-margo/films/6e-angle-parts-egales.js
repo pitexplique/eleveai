@@ -97,7 +97,7 @@ FILMS['parts-egales']=function(outils){
     if(T>=tPeins){ const z=Math.min(1,zoom(T,tPeins,.4)); lbDisque(c,[[LB_COUL[0],360]],rotDe(T,tTourne),null,0,LB_X,LB_Y,LB_R*z);
       if(T>=tTourne) lbVitesse(c,T); }
     if(T>=tRouge){ ecrire(c,'Tout',LB_XR,150,66,CRAIE.blanc); ecrire(c,'rouge',LB_XR,245,80*zoom(T,tRouge,.4),LB_COUL[0]); }
-    if(T>=tToujours) ecrire(c,'Toujours rouge !',LB_XR,400,48*zoom(T,tToujours,.4),LB_COUL[0]);
+    if(T>=tToujours) ecrire(c,'Toujours rouge !',LB_XR,400,54*zoom(T,tToujours,.4),LB_COUL[0]);
     if(T>=tPas){ ecrire(c,'Pas de',LB_XR,520,62*zoom(T,tPas,.4),CRAIE.faux); ecrire(c,'blanc.',LB_XR,605,62*zoom(T,tPas,.4),CRAIE.faux); }
     tab.maj();
   }
@@ -120,7 +120,7 @@ FILMS['parts-egales']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   dr.jusque('Toutes'); const rep=[dr('Toutes les couleurs, chacune'),dr('avec la même part :'),dr('elles sont en équilibre.')];
   const tq=k=>mq(k)-q;
-  const choix=[['Je tourne plus vite.',tq(5),tq(9)],['Toutes les couleurs, chacune une part égale.',tq(10),tq(18)],['Toutes les couleurs sauf une.',tq(19),tq(24)]];
+  const choix=[['Je tourne plus vite.',tq(5),tq(9)],['Toutes les couleurs, chacune une part égale.',tq(10),tq(18)],['Toutes, sauf une.',tq(19),tq(24)]];
 
   const sect=(k,coul)=>{ const a1=(-90+60*k)*Math.PI/180, a2=(-90+60*(k+1))*Math.PI/180;
     return `<path d="M120 125 L${120+95*Math.cos(a1)} ${125+95*Math.sin(a1)} A95 95 0 0 1 ${120+95*Math.cos(a2)} ${125+95*Math.sin(a2)} Z" fill="${coul}" stroke="#1f2937" stroke-width="3"/>`; };
