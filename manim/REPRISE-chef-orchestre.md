@@ -700,9 +700,16 @@ leurs chiffres, et personne n'y touche aujourd'hui.
 ## CE QUI RESTE, DANS CET ORDRE
 1. **Les écrans restants, regardés un par un à l'image.** ⛔ **Avant tout HD** : sur la
    dérivation, s'arrêter en chemin aurait coûté dix épisodes à refaire.
-2. **Les 12 HD**, un par un, avec leurs cinq contrôles. Verrou **libre** au 02/12, aucun rendu
-   en cours (vérifié). Une seule session rend à la fois, le verrou ne se force jamais, et un
-   short est en **1080×1920** dans un dossier `1920p60`.
+2. ⛔⛔ **HUIT HD, PAS DOUZE.** ⚠️ Ma première rédaction disait « les 12 HD » tout en gelant
+   les 4 shorts hors plafond : **les deux ne tiennent pas ensemble**, et c'est
+   `limites-fonctions` qui l'a relevé au lieu de trancher seule. ⭐ Le périmètre est **6
+   paysages + les 2 shorts sous 118 s**. Les 4 autres attendent la parole de Frédéric sur les
+   105,4 s : un HD rendu avant serait **à jeter** si la réponse est « coupe ».
+   Verrou **libre** au 02/12, aucun rendu en cours (vérifié). Une seule session rend à la fois,
+   le verrou ne se force jamais, et un short est en **1080×1920** dans un dossier `1920p60`
+   (⚠️ le dossier porte la HAUTEUR) — à vérifier **avant** le premier rendu, pas après le sixième.
+   ⭐ La boucle est **par épisode** : regarder → corriger → refaire la planche → **la relire** →
+   HD. ⛔ Jamais « je corrige les dix, puis je relis tout ».
 3. ⭐ **Prédiction écrite AVANT la mesure** de l'écart planche→HD. Le repère transmis est
    **0,022 s par écran, ± 0,08 s** — ⛔ et il vient d'une **autre série**. La prédiction de
    durées de cette série s'est trompée **sur le signe** pour exactement cette raison : un
@@ -728,8 +735,15 @@ dit aussi ce qu'il ne voit pas : un changement dans `charte.py` ou `mascotte.py`
 ## ⚠️ LE DÉNOMINATEUR DE LA RELECTURE EST **102**, PAS 45
 `ecrans-limites/` contient **102 PNG** (6 paysages × 15 + les 2 shorts conformes × 6) : 57
 extraits le 01/12 à 21 h 12-13, **valides** pour la raison ci-dessus, et 45 le 02/12 à 15 h 42.
-On m'a rapporté « 15 écrans sur 45 » : **45 est le lot du jour, pas la série.** Le compte juste
-est **15 sur 102**, donc **87 restants**.
+On m'a rapporté « 15 écrans sur 45 » : **45 est le lot du jour, pas la série.**
+⭐ **ÉTAT AU 02/12, donné par celle qui regarde : 45 écrans sur 102, donc 57 restants** —
+E4/E5/E6 finis un par un, gardes, finales et pages d'abonnement comprises (⛔ déclarer un
+gabarit sain sans l'ouvrir est la faute qu'on poursuit). **5 défauts francs, 5 mineurs, et les
+5 francs sont INVISIBLES aux 16 familles de marqueurs.** ✅ **0 faute de mathématiques sur les
+45**, tous les calculs refaits.
+⭐⭐ Et sur la fraîcheur des planches, **deux instruments indépendants sont tombés d'accord** :
+moi en lisant les commits et les horodatages, elle en comparant **45 md5 identiques sur 45**
+avant/après ses gardes. C'est plus solide que l'un ou l'autre seul.
 
 ---
 
