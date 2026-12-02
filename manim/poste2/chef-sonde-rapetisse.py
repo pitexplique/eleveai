@@ -85,6 +85,19 @@ def _emballer(nom, axe):
             avant = float(self.width if axe == "larg" else self.height)
         except Exception:
             avant = 0.0
+        # ⛔⛔ MESURE, PAS DEVINE : `Text.font_size` est une PROPRIETE que Manim recalcule
+        # a la mise a l'echelle. Lue APRES, elle rend deja la taille reduite -- et un
+        # `fs x f` l'aurait reduite DEUX FOIS. L'etalon l'a dit : une police par defaut
+        # a 48 se lisait `fs=24` apres un facteur 0,500. On la lit donc ICI.
+        fs_avant = getattr(self, "font_size", None)
+        if not fs_avant:
+            try:
+                for _s in self.get_family():
+                    if getattr(_s, "font_size", None):
+                        fs_avant = _s.font_size
+                        break
+            except Exception:
+                pass
         _dedans[0] = True
         try:
             r = orig(self, cible, *a, **k)
@@ -99,8 +112,16 @@ def _emballer(nom, axe):
                     scene = fr.f_locals.get("self") if fr is not None else None
                     cle = getattr(scene, "_cle_voix", None) or getattr(scene, "nom_voix", "?")
                     t = _texte(self)
+                    # ⭐⭐ LA TAILLE ABSOLUE, SANS QUOI ON NE PEUT PAS DECIDER : un facteur
+                    # ne dit pas si une ligne est lisible sur un telephone. 0,60 d'un titre
+                    # a 40 reste grand ; 0,60 d'un corps a 26 ne l'est plus. La note de la
+                    # serie espace raisonnait en PIXELS (« une question a 19 px »), et c'est
+                    # la bonne unite.  est la taille AVANT,  = fs x f.
+                    fs = fs_avant
+                    fs_txt = f"{float(fs):.1f}" if fs else "?"
+                    ap = f"{float(fs) * f:.1f}" if fs else "?"
                     print(f"SONDE {f:.3f} {axe} {ou} cle={cle} nc={len(t)} "
-                          f"saut={saut} « {t[:60]} »", flush=True)
+                          f"saut={saut} fs={fs_txt} fs_apres={ap} « {t[:60]} »", flush=True)
         except Exception:
             pass
         return r

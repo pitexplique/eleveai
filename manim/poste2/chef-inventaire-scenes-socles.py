@@ -33,7 +33,11 @@ reg = set(json.loads(subprocess.run(
 print(f"cles au registre d'origin/main : {len(reg)}")
 
 cibles = sorted(p for p in (R / "manim").rglob("*.py")
-                if "media" not in p.parts and ".claude" not in p.parts)
+                # ⛔⛔ TOUT dossier cache est ecarte, pas seulement .claude : le 02/12 l'inventaire a
+                # avale `manim/poste2/.avant-correction-e12/ps_espace_defi_short.py`, une SAUVEGARDE,
+                # et l'a listee comme une 31e video de production. Elle a echoue au rendu (code 1)
+                # et j'ai failli rapporter « 1 video en echec » sur une copie de secours.
+                if "media" not in p.parts and not any(x.startswith(".") for x in p.parts))
 lus = 0; illisibles = []; brut = []
 for p in cibles:
     try:
