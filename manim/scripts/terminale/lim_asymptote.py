@@ -316,10 +316,24 @@ class LimAsymptote(EcransLim):
         # dessine la bande qu'à DROITE de 6 — et c'est tout le propos : c'est ce qui
         # fait voir « à partir d'un moment, elle ne la quitte plus ».
         self.au_mot("je trace une bande ambre autour de la hauteur 100")
-        self.play(FadeIn(self.g_couloir(G, 100.0, 3.0, depuis=6.0)), run_time=0.8)
+        # ⛔⛔ `depuis=9`, ET C'ETAIT 6 — UNE FAUTE DE MATHEMATIQUES (02/12/2026).
+        # La bande vaut [97 ; 103], et C(6) = 100 − 80e^(−2,4) = **92,743** : la courbe
+        # etait franchement DEHORS en 6. Elle n'entre qu'a t = 8,2085, ou C vaut
+        # exactement 97. L'ecran ecrivait « des 6 min : elle n'en sort plus » et la
+        # voix le disait aussi : **l'ecran et la voix affirmaient ce que la figure
+        # contredisait**, sur l'episode dont le couloir EST le geste.
+        # ⭐⭐ Trouvee A L'OEIL par une lectrice, recalculee avant d'etre crue, puis
+        # transformee en garde `COULOIR-VIDE` -- qui en a sorti SEPT AUTRES.
+        # ⛔ LE REMEDE N'EST PAS D'ELARGIR LA BANDE : le demi-couloir EST l'epsilon
+        # qu'on illustre, et l'elargir pour y faire entrer la courbe reviendrait a
+        # changer l'enonce pour qu'il colle a la figure. On deplace `depuis`, ce qui
+        # est litteralement la definition : « A PARTIR D'UN CERTAIN MOMENT ».
+        # ⭐ 9 et non 8,21 : vrai (C(9) = 97,81, dans la bande), rond, et la phrase
+        # garde sa force.
+        self.play(FadeIn(self.g_couloir(G, 100.0, 3.0, depuis=9.0)), run_time=0.8)
 
         self.au_mot("elle n'en ressort plus jamais")
-        b5 = self.sous(self.t("dès 6 min : elle n'en sort plus", 26, ORANGE_RETENUE),
+        b5 = self.sous(self.t("dès 9 min : elle n'en sort plus", 26, ORANGE_RETENUE),
                        b4, buff=0.30)
         self.play(FadeIn(b5))
 
@@ -503,7 +517,19 @@ class LimAsymptote(EcransLim):
         self.play(FadeIn(b4))
 
         self.au_fin("est donc une asymptote horizontale")
-        self.play(FadeIn(self.g_couloir(G, 3.0, 0.6, depuis=4.0)), run_time=0.6)
+        # ⛔⛔ LA BANDE A ETE REMPLACEE PAR LA DROITE SEULE, ET C'EST UNE FAUTE DE
+        # MATHEMATIQUES CORRIGEE (02/12/2026). `g_couloir(G, 3, 0,6, depuis=4)`
+        # dessinait [2,4 ; 3,6] a partir de x = 4, or f(x) = 3 + 4/(x − 1) ne descend
+        # sous 3,6 qu'a partir de **x = 7,67** -- et la fenetre s'arrete a 7, ou f vaut
+        # encore 3,667. **La courbe n'entrait JAMAIS dans la bande** : une boite vide
+        # sous la courbe, sur l'ecran qui enseigne l'asymptote horizontale.
+        # ⛔ Et aucun `depuis` ne pouvait la sauver : l'entree est HORS de la fenetre.
+        # ⭐ Verifie avant de choisir : **la voix ne mentionne aucune bande ici** (elle
+        # dit seulement « la droite y egale 3 est donc une asymptote horizontale »).
+        # La bande etait donc decorative ET fausse. La droite seule dit exactement ce
+        # que la voix dit, et ne montre rien de faux.
+        self.play(FadeIn(self.g_frontiere(G, "y", 3.0, color=ORANGE_RETENUE)),
+                  run_time=0.6)
         b5 = self.sous(self.lettres(self.t("→ 3/1 = 3   ⟹   y = 3", 30, VERT_OK)), b4,
                        buff=0.26)
         self.play(FadeIn(b5))
