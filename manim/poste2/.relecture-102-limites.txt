@@ -4,7 +4,7 @@ RELECTURE DES 102 ECRANS — etat corrige du 02/12/2026
    Les 24 autres appartiennent aux 4 shorts GELES au-dessus de 118 s, hors perimetre.
    Un denominateur sans son perimetre fabrique un trou qui n'existe pas.
 
-ETAT : 10 ecrans relus sur 102.
+ETAT : 11 ecrans relus sur 102 (e1 en cours ; 87 chez trois lecteurs).
 
 LES CINQ CORRECTIONS DU JOUR, VUES A L'IMAGE
   ✅ e6 07b-reponse   les 3 cartes « 500/499/125 » a la MEME taille ; les deux lignes
@@ -53,3 +53,39 @@ FAUTES DE MATHEMATIQUES RECALCULEES : 0 sur les 10 ecrans relus.
 ⛔ RIEN N'EST CORRIGE A CHAUD. Une correction non remesuree a deja coute 4 defauts
    francs aujourd'hui (les titres d'accroche sur deux lignes qui sortaient du cadre).
    La liste part au chef quand les 102 sont vues ; c'est lui qui tranche.
+
+
+=====================================================================
+e1 07b-reponse — CORRIGE QUATRE FOIS, ET LA CAUSE N'A JAMAIS BOUGE
+=====================================================================
+Le chef a ordonne une correction : « 100 fois plus petit » sous-estimait de 33 %
+(le rapport est e^5 = 148,41).
+
+⭐ PREMIER FAIT, trouve en allant LIRE la voix au lieu de supposer : la voix disait
+   deja « encore PLUS DE CENT fois plus petit », qui est exact. **Seul l'ecran
+   sous-estimait** -- c'etait un DESACCORD ECRAN/VOIX, pas un nombre faux. La
+   correction est donc a l'ecran seul : zero WAV, zero marque, zero re-synthese,
+   la ou le chef avait prevu un clip a refaire.
+
+⛔⛔ ET J'AI CORRIGE CET ECRAN QUATRE FOIS D'AFFILEE, chaque version en creant une
+   autre, et le probleme montant d'un cran a chaque fois :
+     1. la ligne a `fs=28` entre deux voisines a 34 -> elle sortait plus petite,
+        exactement la famille RAPETISSE que je corrige depuis le matin ;
+     2. recoupee en deux lignes a 34 -> le bloc gagne une ligne et COLLE au suivant ;
+     3. le suivant pose avec `sous()` au lieu d'une ordonnee en dur -> la pile
+        descend trop bas, et `BAS=1` CRIE (le garde que `gauche()` n'a pas) ;
+     4. buffs resserres -> c'est le TITRE qui touche la premiere ligne.
+   ⭐⭐ LA CAUSE EST UNE SEULE, ET ELLE N'A JAMAIS BOUGE : des ORDONNEES ECRITES EN
+   DUR a cote de blocs dont la hauteur change. Tant qu'un seul maillon reste fixe,
+   corriger un bloc en casse un autre. C'est la REGLE 3 du § 5.2, et je l'ai payee
+   quatre fois sur le meme ecran en une heure.
+   ⭐ Remede : toute la colonne se CHAINE depuis le titre (`next_to` / `sous`). Elle
+   se reajuste d'elle-meme, et `sous()` porte le garde `BAS` -- qui a attrape ma
+   troisieme version AU RENDU SUIVANT, avant moi.
+   ✅ Verifie a l'image : titre aere, 4 lignes homogenes, blocs espaces, 0 BAS.
+
+⭐ ET LE PRIX DE LA CORRECTION, MESURE PAR LE CHEF : l'audit ecrit/dit ne cherche que
+   des CHIFFRES. « plus de cent fois » est desormais le SEUL texte d'ecran de la
+   serie portant une quantite en lettres sans aucun chiffre -- un ecran sorti de sa
+   portee. Assume : un accord de sens entre l'ecran et la voix vaut mieux qu'une
+   couverture par un instrument qui ne lit que des chiffres.

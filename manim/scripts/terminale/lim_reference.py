@@ -560,19 +560,56 @@ class LimReference(EcransLim):
                                    # WAV, aucune marque, aucune re-synthese. Trouve en
                                    # allant lire la voix au lieu de supposer qu'elle
                                    # repetait l'ecran.
-                                   self.t("e⁻¹⁰ : plus de cent fois plus petit", 28,
-                                          BLEU_CALCUL)], 0), 0.85, xmax=XMAX_G)
+                                   # ⛔⛔ ET MA PREMIERE VERSION DE CETTE CORRECTION A
+                                   # CREE UN DEFAUT DE TAILLE, DANS LE GESTE MEME QUI
+                                   # EN REPARAIT UN AUTRE. Je l'avais posee en UNE
+                                   # ligne a `fs=28` quand ses deux voisines sont a
+                                   # 34 : a l'image, elle sortait nettement plus
+                                   # petite, et c'est exactement la famille
+                                   # `RAPETISSE` que cette serie passe la journee a
+                                   # corriger. ⭐ Vu a l'image, pas par un compteur.
+                                   # ⭐⭐ DEUX LIGNES AU MEME CORPS QUE SES VOISINES :
+                                   # le bloc redevient homogene, et aucun mot ne
+                                   # bouge. **Une correction se remesure a l'image,
+                                   # sinon elle en cree une autre** -- troisieme fois
+                                   # aujourd'hui que je le paie.
+                                   self.t("e⁻¹⁰ : plus de cent fois", 34, BLEU_CALCUL),
+                                   self.t("plus petit", 34, BLEU_CALCUL)],
+                                  0), 1.15, xmax=XMAX_G)
+        # ⛔⛔ ET TOUTE LA COLONNE SE CHAINE DEPUIS LE TITRE, A PARTIR D'ICI.
+        # J'ai corrige cet ecran QUATRE fois d'affilee aujourd'hui, et chaque fois le
+        # probleme a simplement monte d'un cran : bloc trop petit -> bloc a pleine
+        # taille qui colle au suivant -> ligne recoupee qui le fait grandir encore ->
+        # pile qui descend sur Ti-Margo (`BAS=1`) -> et enfin le TITRE qui touche la
+        # premiere ligne. ⭐⭐ La cause est une seule et elle n'a pas bouge : **des
+        # ordonnees ECRITES EN DUR a cote de blocs dont la hauteur change**. Tant
+        # qu'un seul maillon est fixe, corriger un bloc en casse un autre.
+        # ⭐ `sous()` demande l'ordonnee au bloc du dessus : la colonne entiere se
+        # reajuste d'elle-meme, et elle porte le garde `BAS` -- qui a attrape ma
+        # troisieme version au rendu suivant, avant moi.
+        g.next_to(ch, DOWN, buff=0.30).align_to(ch, LEFT)
         self.lettres(g)
         self.play(FadeIn(g))
         self.au_mot("toujours strictement positive")
-        a = self.gauche(self.pile([self.t("eˣ > 0 TOUJOURS :", 30, VERT_OK),
-                                   self.t("B est impossible", 30, ROUGE_ERREUR)], 0),
-                        -0.9, xmax=XMAX_G)
+        # ⛔⛔ CE BLOC SE POSE SOUS LE PRECEDENT, PAS A UNE ORDONNEE DEVINEE — ET C'EST
+        # LA REGLE 3 DU § 5.2, QUE J'AI PAYEE DEUX FOIS SUR CET ECRAN AUJOURD'HUI.
+        # Il etait a `-0.9` en dur. Chaque fois que le bloc du dessus gagnait une
+        # ligne (d'abord en passant a pleine taille, puis en coupant « plus de cent
+        # fois plus petit » en deux), il venait COLLER celui-ci : « plus petit »
+        # (bleu) se lisait avec « eˣ > 0 TOUJOURS » (vert).
+        # ⭐⭐ Une cote en dur a cote d'un bloc qui grandit est fausse des la
+        # prochaine correction. `sous()` demande l'ordonnee au bloc du dessus, donc
+        # l'ecran se reajuste tout seul -- et ⭐ `sous()` porte en plus le garde `BAS`,
+        # qui criera si l'empilement finit par mordre Ti-Margo.
+        a = self.sous(self.pile([self.t("eˣ > 0 TOUJOURS :", 30, VERT_OK),
+                                 self.t("B est impossible", 30, ROUGE_ERREUR)], 0),
+                      g, buff=0.38)
         self.lettres(a)
         self.play(FadeIn(a))
         self.au_mot("mais zéro n'est pas moins l'infini")
-        m = self.gauche(self.t("C confond e⁰ et la limite", 30, ROUGE_ERREUR,
-                               larg=6.4), -2.1, xmax=XMAX_G)
+        # ⭐ Idem : sous le precedent, jamais a une ordonnee devinee.
+        m = self.sous(self.t("C confond e⁰ et la limite", 30, ROUGE_ERREUR),
+                      a, buff=0.34)
         self.lettres(m)
         self.play(FadeIn(m))
         self.attendre_voix(marge=0.5)
