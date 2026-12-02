@@ -10,7 +10,7 @@ Modèles : `REPRISE-ti-margo-problemes-ce1-ce2.md`, `REPRISE-ti-margo-ce1-calcul
 |---|---|---|---|---|---|---|
 | 1 | Nombres entiers ≤ 1 000 | `ce1_entier_*` | 13 | `SCRIPTS-ti-margo-ce1-nombres.md` | `margo-ent-ce1[-paysage]` | 30/12/2027 → 11/01/2028 (réservé) |
 | 2 | Fractions | `ce1_fraction_*` | 13 | `SCRIPTS-ti-margo-ce1-fractions.md` | `margo-fra-ce1[-paysage]` | 22/01 → 03/02/2028 (réservé ; 12/01 → 21/01 = 6e fin) |
-| 3 | Longueurs + masses | `ce1_longueur_*`, `ce1_masse_soupeser`, `ce1_masse_comparer` | 11 | | | |
+| 3 | Longueurs + masses | `ce1_longueur_*`, `ce1_masse_soupeser`, `ce1_masse_comparer` | 11 | `SCRIPTS-ti-margo-ce1-longueurs-masses.md` | `margo-lm-ce1[-paysage]` | 14/02 → 24/02/2028 (réservé) |
 | 4 | Durées + ordinaux | `ce1_duree_*`, `ce1_ordinal_*` | 13 | | | |
 | 5 | Repérage + droites et segments | `ce1_espace_*`, `ce1_reperage_*`, `ce1_droite_*` | 13 | | | |
 | 6 | Figures planes et angles | `ce1_figure_*`, `ce1_angle_*` | 10 | | | |
@@ -55,6 +55,7 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
 - [x] 02/12 14 h : LOT 2 FINI ET BRANCHÉ, commit c4cede0d6. 26/26 HD relues (mise en page des cartes 71579662e et 97e1a8dbd, 11 HD refaites et relues).
   Gabarit A des 13 shorts, 26 vignettes, R2 `ce1/maths/ti-margo/01-ce1-partage` → `13-ce1-fraction-defi` (78 fichiers, `rclone check` sans différence).
   Manifeste + videos-r2 + bilans + grille : 26 clés `margo-fra-ce1-<ep>[-short]`, dates 22/01 → 03/02/2028. Coach : 26 lignes notion_ressources. Rien poussé.
-- [ ] Lot 3 (longueurs + masses) : voix à écrire, puis à soumettre à Frédéric.
+- [x] 02/12 : voix du lot 3 (longueurs + masses, 11 micros, 11 A / 11 B / 11 C vérifié par script) écrites (f2c37b305), SOUMISES à Frédéric.
+  YouTube 14/02 → 24/02/2028 réservé. ⛔ Aucun WAV avant son « go ». Mère du lot 3 : local_38684568 (relève).
 
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
