@@ -785,6 +785,75 @@ le lecteur suivant de vérifier** qu'un garde existe — c'est exactement ce que
 de la note voisine avait fait pour `RECOUVREMENT`, déclaré orphelin alors qu'il criait.
 **Trois fois le même soir.**
 
+### ⏳⏳ 9.8 LES ÉCRANS REGARDÉS — 12 SUR 45, ET CE QUE ÇA A DONNÉ (02/12, ~00:15)
+
+⛔ **La portée d'abord, parce qu'un compte sans son dénominateur ne vaut rien :**
+**12 écrans regardés à l'image sur les 45** de E4, E5, E6 — et **0 sur les 57** de
+E1, E2, E3, S1, S2 (proposés à une fille, `task_0f927d8c`).
+**Lesquels** : E4 `02-idee` · `04b` · `07-question` · `07b` · `09b` (5) · E5 `04b` ·
+`06-piege` · `09b` (3) · E6 `04b` · `06-piege` · `07b` · `09b` (4).
+⭐ Choisis parce que la série voisine avait **10 de ses 12 défauts sur des écrans de
+réponse** : c'est l'échantillon à plus fort rendement, **pas** un échantillon complet.
+
+| | écran | ce qu'on voit | vu par un marqueur ? |
+|---|---|---|---|
+| ⛔ **1. FRANC** | **e6 `07b-reponse`** | « B : 499 n'est pas une limite — on n'atteint pas, on ne s'écarte plus » sort **2,17× plus petite** que la ligne « C : » sous elle. **Illisible.** | ⛔ **non** |
+| ⛔ **2. FRANC** | **e6 `04b-reponse`** | les deux lignes rouges (« A : deux valeurs ne disent rien… », « B : il n'y a aucun maximum… ») sont **minuscules** à côté de la liste numérotée. Contraste **1,95×** | ⛔ **non** |
+| ⛔ **3. FRANC** | **e4 `04b-reponse`** | « A : un carré rend PLUS petit, donc le quotient plus grand » nettement plus petite que la ligne « B : » sous elle. Contraste **1,51×** | ⛔ **non** |
+| ⚠️ 4. mineur | e4 `07b-reponse` | contraste **1,37×**, mais **les deux lignes restent lisibles** | non |
+| ⚠️ 5. mineur | e5 `04b-reponse` | **l'asymptote y = 2 n'est pas étiquetée sur l'axe**, alors que E6 étiquette bien son 500. La valeur est dite dans le texte à côté | non |
+| ⚠️ 6. mineur | e4 `02-idee` | « 120 » et « 100 » se touchent presque sur l'axe des ordonnées | non |
+
+⭐⭐ **LE CHIFFRE QUI RÉPOND À LA QUESTION DU CHEF : 3 défauts francs sur 3 sont
+INVISIBLES aux 16 familles de marqueurs** — le dry run rendait **0 défaut franc sur
+126 écrans** au moment où je les ai vus. **L'œil était nécessaire, et il l'était pour
+la totalité des francs.**
+
+⭐ **Et les 6 écrans propres ne sont pas rien** : E4 `07-question` (une question qui ne
+montre PAS son graphe, pour ne pas donner la réponse), E5 `06-piege` (la courbe qui
+COUPE son asymptote, la décision de série du § 4.1, démontrée à l'image), E6 `06-piege`
+(« une inégalité ne se LIT pas : elle se DÉMONTRE », avec 500 − N(t) = 2000/(t + 4) > 0)
+et les trois `09b` sont justes, lisibles et bien composés. **Les calculs des 12 écrans
+ont été refaits : 0 faute de mathématiques.**
+
+### ⚠️ L'ÉCART À MA PRÉDICTION, ET IL EST INSTRUCTIF
+`manim/poste2/.prediction-ecrans-limites.txt` (commit `b2f3c8687`, écrite **avant** la
+première image) annonçait **7 ou 8 francs sur 102**, « en majorité la cause 4 (un texte
+par-dessus une figure) », **zéro de la cause 1**, et **E6 le plus exposé**.
+· ✅ **E6 le plus exposé** : vrai, 2 des 3 francs.
+· ✅ **Zéro de la cause 1** (objet hors registre) : vrai sur 12 écrans — **`_g_inscrire`
+  fait ce que je crois**, et c'est le test de mon correctif de socle.
+· ⛔ **« en majorité la cause 4 » : FAUX.** **0 sur 3.** Les trois francs sont tous de
+  la **cinquième cause**, `RAPETISSE` — celle que **ma prédiction ne connaissait pas
+  encore**, puisque je l'ai trouvée en regardant.
+· ⏳ Le taux (7-8 sur 102) n'est pas jugeable : 3 francs sur 12 écrans, c'est 25 %,
+  mais sur l'échantillon **le plus risqué** de la série. ⛔ Ne pas l'extrapoler.
+⭐⭐ **La leçon : une prédiction de défauts ne peut nommer que les causes DÉJÀ connues.**
+Son utilité n'est pas d'avoir raison, c'est de rendre visible la cause qu'elle n'avait
+pas pu prévoir — ici, celle qui a produit **100 %** des francs.
+
+### ⏳ CE QUI RESTE, ET DANS QUEL ORDRE
+1. ⏳ **Regarder les 33 écrans restants de E4/E5/E6**, puis les 57 de E1-E3/S1-S2.
+2. ⏳ **Corriger les 3 francs.** ⭐ Le remède n'est PAS de couper le texte (règle n° 3) :
+   c'est de **donner à ces lignes la largeur qu'elles demandent** (`larg=4.1` est la
+   largeur de la colonne de cartes, pas celle de la colonne de gauche) **ou** de poser
+   un `fs` uniforme et plus petit pour les trois lignes « A : / B : / C : » d'un même
+   écran, pour qu'elles rapetissent **ensemble** — ce que font déjà les shorts, dont les
+   facteurs sont serrés et sans défaut.
+3. ⏳ **Les 4 shorts hors plafond attendent Frédéric** (105,4 s à retirer).
+4. ⛔ **Aucun HD** tant que le chef ne l'a pas dit.
+
+### ⚠️ ET UNE MESURE QUI RESTE À FAIRE, DONT LE RÉSULTAT CHANGE LA SUITE
+J'ai relancé les planches de E4/E5/E6 en croyant mes deux corrections de socle
+« périmantes ». ⭐ **Or le garde `RAPETISSE` ne fait qu'IMPRIMER : il ne déplace aucun
+pixel.** Les PNG d'avant devraient donc être **identiques au bit près** à ceux d'après.
+⛔ **Ce n'est pas vérifié** : la mesure est un `md5sum` de `planche-e4.png` avant et
+après. Si les deux sont égaux, le fait est précieux pour toute la maison — **un garde
+qui n'imprime qu'une ligne ne périme pas une planche**, et on s'épargne une heure de
+rendu à chaque fois. Si l'on diffère, c'est moi qui me trompe et il faut comprendre
+pourquoi. ⏳ **À faire dès que les 3 planches sont sorties** (1 sur 3 au moment où
+j'écris).
+
 ### 9.2 L'état, au fil de l'eau
 
 | ce qu'on mesure | le chiffre | sur combien |
@@ -796,8 +865,8 @@ de la note voisine avait fait pour `RECOUVREMENT`, déclaré orphelin alors qu'i
 | questions conformes au manifeste | ✅ **18** | 18 |
 | WAV | ✅ **126 clips**, 4 727,1 s | 126 |
 | fichiers de marques | ✅ **12**, 11 347 marques, 0 faute | 12 |
-| planches `-ql` | ⏳ 0 | 12 |
-| écrans regardés à l'image | ⏳ 0 | **126** |
+| planches `-ql` | ✅ **12**, puis E4/E5/E6 refaites | 12 |
+| écrans regardés à l'image | ⏳ **12** (3 francs, 3 mineurs) | 102 autorisés sur 126 |
 | HD | ⏳ 0 | 12 |
 
 ---
