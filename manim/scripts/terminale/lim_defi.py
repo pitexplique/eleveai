@@ -75,7 +75,12 @@ from charte import *
 # vraiment sur les copies, et le plus LONG des trois choix est un leurre (B, 39
 # caractères, contre 38 pour C et 35 pour A). Un élève qui parie sur la plus longue se
 # trompe.
-Q04 = (["Pour étudier N comme au bac,", "on fait, dans l'ordre :"],
+# ⛔ L'ENONCE EST COUPE EN TROIS LIGNES COURTES, et non en deux longues : pose en
+# deux lignes, il sortait a **0,69** par `col()`, donc PLUS PETIT que les cartes
+# qu'il commande. Un enonce plus petit que ses propositions est a l'envers : c'est
+# lui que l'eleve lit AVANT de choisir. Les mots sont les memes, la voix ne change
+# pas.
+Q04 = (["Pour étudier N", "comme au bac, on fait,", "dans l'ordre :"],
        [("on calcule N(0), N(4),", "et on compare"),
         ("on trace la courbe,", "et on lit le maximum"),
         ("domaine, limites aux", "bornes, asymptotes")],

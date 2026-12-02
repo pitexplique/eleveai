@@ -337,8 +337,14 @@ class LimReference(EcransLim):
         # étiquettes sont des ATTRIBUTS, pas des enfants.
         self.play(*self.g_effacer(G), run_time=0.3)
         self.au_mot("monte lentement, c'est vrai")
+        # ⛔ LA LIGNE LA PLUS LONGUE EST COUPEE EN DEUX, et c'est elle qui fixait
+        # l'echelle. `col()` (appele par `gauche`/`pile`) met TOUT le bloc a une
+        # echelle commune, celle que reclame sa plus longue ligne : ce bloc sortait a
+        # **0,66**, la pire alarme non-carte de la serie. ⭐ Et c'est la ligne que lit
+        # l'eleve qui vient de se tromper. Aucun mot retire.
         ch = self.gauche(self.pile([self.t("elle monte LENTEMENT", 38, VERT_OK),
-                                    self.t("mais sans jamais s'arrêter", 32, VERT_OK)],
+                                    self.t("mais sans jamais", 32, VERT_OK),
+                                    self.t("s'arrêter", 32, VERT_OK)],
                                    0), 2.25, xmax=XMAX_G)
         self.play(FadeIn(ch, scale=1.1))
         self.au_fin("vaut 1 000")
