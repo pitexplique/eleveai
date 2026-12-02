@@ -1,0 +1,20 @@
+{
+  "format": "paysage",
+  "voix": "margo-lm-ce1-{ep}-paysage",
+  "sons": "public/sons/margo-lm-ce1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-lm/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-lm-ce1-{ep}-paysage",
+  "episodes": {
+    "unites": "01",
+    "mesurer": "02",
+    "choisir-unite": "03",
+    "convertir": "04",
+    "comparer": "05",
+    "reperes": "06",
+    "estimer": "07",
+    "tracer": "08",
+    "defi": "09",
+    "soupeser": "10",
+    "masses": "11"
+  }
+}

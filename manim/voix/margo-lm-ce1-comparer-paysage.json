@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien, le forgeron, fabrique un portail. Il cherche la barre de fer la plus longue.",
+  "01-meme-unite": "Quand les deux longueurs ont la même unité, je compare les nombres. Cinq mètres, c'est plus long que trois mètres.",
+  "02-piege": "Mais attention ! Quatre-vingt-dix centimètres, ou un mètre ? Quatre-vingt-dix, c'est plus grand que un… et pourtant !",
+  "03-convertir": "Je mets tout en centimètres. Un mètre, c'est cent centimètres. Cent, c'est plus que quatre-vingt-dix : la barre d'un mètre est la plus longue !",
+  "04-question": "Question ! Quelle barre est la plus longue ? A : sept mètres. B : deux mètres. C : quatre mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Même unité : je compare les nombres. Sept est le plus grand.",
+  "05-question": "Question ! Quelle barre est la plus longue ? A : quatre-vingt-quinze centimètres. B : pareil. C : un mètre. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un mètre, c'est cent centimètres. Cent, c'est plus que quatre-vingt-quinze.",
+  "06-appris": "Pour comparer deux longueurs, je les écris d'abord dans la même unité. Puis je compare les nombres.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

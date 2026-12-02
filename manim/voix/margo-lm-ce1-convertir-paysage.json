@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Chloé, l'électricienne, pose des câbles dans une maison neuve. Elle compte en mètres, et aussi en centimètres.",
+  "01-m-cm": "Dans un mètre, il y a cent centimètres. Un mètre égale cent centimètres.",
+  "02-plusieurs": "Trois mètres ? Je compte de cent en cent : cent, deux cents, trois cents. Trois mètres, c'est trois cents centimètres.",
+  "03-km": "Et le kilomètre ? Kilo veut dire mille : un kilomètre égale mille mètres.",
+  "04-question": "Question ! Chloé a un câble de deux mètres. Combien de centimètres ? A : vingt centimètres. B : deux cents centimètres. C : deux centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Cent, deux cents. Deux mètres, c'est deux cents centimètres.",
+  "05-question": "Question ! Un câble mesure un mètre et quarante centimètres. Combien de centimètres en tout ? A : cent quarante centimètres. B : quarante et un centimètres. C : cent quatre centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Un mètre, c'est cent centimètres. Cent plus quarante, cent quarante.",
+  "06-appris": "Un mètre, c'est cent centimètres. Un kilomètre, c'est mille mètres.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

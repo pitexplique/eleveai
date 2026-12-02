@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Marie tresse des paniers en feuilles de vacoa. Elle a un défi pour moi !",
+  "01-defi": "Elle a une bande d'un mètre. Elle la coupe en morceaux de vingt-cinq centimètres. Combien de morceaux ?",
+  "02-calcul": "Un mètre, c'est cent centimètres. Vingt-cinq, cinquante, soixante-quinze, cent : quatre morceaux !",
+  "03-astuce": "Mon astuce : je mets les mètres en centimètres. Après, je calcule.",
+  "04-question": "Question ! Marie coupe trente centimètres dans une bande d'un mètre. Combien reste-t-il ? A : trente centimètres. B : cent trente centimètres. C : soixante-dix centimètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Un mètre, c'est cent centimètres. Cent moins trente, soixante-dix.",
+  "05-question": "Question ! Marie met bout à bout deux bandes : soixante centimètres et quarante centimètres. Quelle longueur en tout ? A : un mètre. B : deux mètres. C : vingt centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Soixante plus quarante, cent centimètres. Et cent centimètres, c'est un mètre !",
+  "06-appris": "Pour un défi de longueurs, je mets tout dans la même unité. Puis je calcule.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

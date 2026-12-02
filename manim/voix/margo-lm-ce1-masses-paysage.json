@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Zoé, la meunière, remplit des sacs de farine. Elle doit comparer leurs masses.",
+  "01-meme-unite": "Quand les deux masses ont la même unité, je compare les nombres. Cinq kilogrammes, c'est plus lourd que trois kilogrammes.",
+  "02-piege": "Mais attention ! Un kilogramme, ou neuf cents grammes ? Neuf cents, c'est un grand nombre… et pourtant !",
+  "03-convertir": "Je mets tout en grammes. Un kilogramme, c'est mille grammes. Mille, c'est plus que neuf cents : le sac d'un kilogramme est le plus lourd !",
+  "04-question": "Question ! Quel sac est le plus lourd ? A : deux kilogrammes. B : six kilogrammes. C : quatre kilogrammes. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Même unité : je compare les nombres. Six est le plus grand.",
+  "05-question": "Question ! Un kilogramme de farine, ou un kilogramme de plumes : qui est le plus lourd ? A : pareil. B : la farine. C : les plumes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Un kilogramme, c'est un kilogramme. Le sac de plumes est plus gros, mais il pèse pareil !",
+  "06-appris": "Pour comparer deux masses, je les écris dans la même unité. Un kilogramme, c'est mille grammes.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

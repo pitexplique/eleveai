@@ -24,7 +24,7 @@ Règles suivies :
 - Ceinture blanche. Pas de « TU PARIES ? » écrit. Chaque nombre dit est écrit à l'écran.
 - Fin : « Entraîne-toi sur eleveai.fr » / « ou sur YouTube @eleveai974 » ; dans les shorts, « réponds en commentaire » juste avant.
 
-État : ⏳ SOUMIS à Frédéric le 02/12/2026. ⛔ Aucun WAV ni rendu avant son « go ».
+État : ✅ VALIDÉ par Frédéric (« go » du 02/12/2026). Socle : 22 JSON, 165 WAV, instants, séries `margo-lm-ce1[-paysage]`, dessins `films/margo-dessins-ce1-mesures.js`.
 
 Séries prévues : `margo-lm-ce1` (shorts) et `margo-lm-ce1-paysage`. YouTube : une paire par jour, du 14/02/2028 au 24/02/2028
 (réservé dans `dates-youtube-reservees.md` le 02/12 ; du 04/02 au 13/02/2028, c'est la fin de la 6e, lot 2).
