@@ -7,9 +7,8 @@
 //
 // L'élève AGIT sur le dessin (règle « simulateurs toujours interactifs ») :
 //   • il choisit une couleur (chacune porte une fête de l'île) et colorie les parts ;
-//   • il fait tourner le disque : plus les couleurs sont mélangées et équilibrées,
-//     plus le disque devient blanc (le mélange se calcule en lumière : rouge + vert =
-//     jaune, chaque couleur et son opposée font du blanc) ;
+//   • il fait tourner le disque : il ne devient blanc que si les six couleurs sont
+//     là, à égalité ; une couleur qui manque ou qui écrase les autres empêche le blanc ;
 //   • en option, il déplace trois lumières rouge, verte et bleue et voit le blanc
 //     apparaître là où elles se croisent.
 //
@@ -32,7 +31,10 @@ const NIVEAUX: { id: Niveau; label: string; maths: string }[] = [
   { id: "4e", label: "4e-3e", maths: "Pourcentages" },
 ];
 
-const PHRASE = "À La Réunion, ce qu'on aime bien, c'est le mélange des couleurs et le mélange des pensées. Ça crée la lumière blanche.";
+// Frédéric, 02/12 : « À La Réunion, ce qu'on aime bien, c'est le mélange des couleurs et le mélange des
+// pensées. Ça crée la lumière blanche. » Le message reste IMPLICITE : il passe par l'expérience
+// (chaque couleur compte, aucune ne domine), jamais par un discours. Ici, on est à La Réunion.
+const PHRASE = "À La Réunion, toutes les couleurs se mélangent : ensemble, elles font la lumière blanche.";
 
 /** Les six couleurs du cercle des lumières : chacune a son opposée (i + 3). */
 const TEINTES: { nom: string; parts: string; dessin: string; lumiere: [number, number, number]; fete: string; emoji: string }[] = [
@@ -44,7 +46,7 @@ const TEINTES: { nom: string; parts: string; dessin: string; lumiere: [number, n
   { nom: "rose", parts: "roses", dessin: "#ff4fd8", lumiere: [255, 0, 255], fete: "Fèt Kaf", emoji: "🥁" },
 ];
 
-const CHOIX_PARTS = [6, 8, 12];
+const CHOIX_PARTS = [6, 12, 18]; // des multiples de 6 : chaque couleur peut avoir autant de parts
 const CX = 260;
 const CY = 215;
 const R = 172;
@@ -96,33 +98,25 @@ function part(i: number, n: number): string {
   return `M${CX} ${CY} L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z`;
 }
 
-/** Le mélange EN LUMIÈRE des parts coloriées : la couleur vue, et sa blancheur (0 à 100). */
-function melangeLumiere(parts: (number | null)[]) {
-  const somme = [0, 0, 0];
-  let n = 0;
-  for (const p of parts) {
-    if (p === null) continue;
-    n++;
-    TEINTES[p].lumiere.forEach((v, k) => (somme[k] += v));
-  }
-  if (n === 0) return { rgb: "rgb(40,40,40)", blancheur: 0, manque: null as number | null };
-  const moy = somme.map((v) => v / n);
-  const mx = Math.max(...moy);
-  const mn = Math.min(...moy);
-  const vu = moy.map((v) => Math.round((v * 255) / (mx || 1)));
-  const blancheur = Math.round((1 - (mx - mn) / (mx || 1)) * 100);
-  // La couleur qui manque : celle qui ressemble le plus à l'opposée du mélange.
-  const oppose = vu.map((v) => 255 - v);
-  let manque: number | null = null;
-  let meilleur = -Infinity;
-  TEINTES.forEach((t, i) => {
-    const score = -t.lumiere.reduce((s, v, k) => s + (v - oppose[k]) ** 2, 0);
-    if (score > meilleur) {
-      meilleur = score;
-      manque = i;
-    }
-  });
-  return { rgb: `rgb(${vu.join(",")})`, blancheur, manque };
+/** Ce que voit l'œil quand le disque tourne : le blanc n'apparaît que si CHAQUE couleur a
+ *  sa place, à égalité (Frédéric, 02/12 : « la lumière blanche est faite de toutes les
+ *  couleurs » ; une couleur qui manque ou qui écrase les autres empêche le blanc).
+ *  blancheur = la plus petite part ÷ la plus grande, sur les six couleurs. */
+function melangeVu(parts: (number | null)[]) {
+  const c = TEINTES.map(() => 0);
+  parts.forEach((p) => p !== null && c[p]++);
+  const total = c.reduce((a, b) => a + b, 0);
+  if (total === 0) return { rgb: "rgb(40,40,40)", blancheur: 0, manque: null as number | null, domine: null as number | null };
+  const mx = Math.max(...c);
+  const mn = Math.min(...c);
+  const blancheur = Math.round((mn / mx) * 100);
+  // La teinte vue : la moyenne des peintures, d'autant plus blanche que l'équilibre est bon.
+  const moy = [0, 1, 2].map((k) => c.reduce((s, n, i) => s + n * parseInt(TEINTES[i].dessin.slice(1 + 2 * k, 3 + 2 * k), 16), 0) / total);
+  const b = blancheur / 100;
+  const vu = moy.map((v) => Math.round(v + (255 - v) * b));
+  const manque = c.findIndex((n) => n === 0);
+  const domine = c.findIndex((n) => n === mx);
+  return { rgb: `rgb(${vu.join(",")})`, blancheur, manque: manque >= 0 ? manque : null, domine: blancheur < 100 ? domine : null };
 }
 
 function compter(parts: (number | null)[]) {
@@ -244,11 +238,11 @@ function fabriquerQuestions(niveau: Niveau, parts: (number | null)[]): Question[
     },
     {
       type: "pave",
-      texte: `Le disque géant de la classe a 48 parts, dans les mêmes proportions que le tien. Combien de parts ${A.parts} ?`,
-      reponse: (ka * 48) / N,
+      texte: `Le disque géant de la classe a 36 parts, dans les mêmes proportions que le tien. Combien de parts ${A.parts} ?`,
+      reponse: (ka * 36) / N,
       unite: "parts",
-      indice: `48 parts, c'est ${48 / N} fois plus que ${N} : multiplie aussi les parts ${A.parts}.`,
-      explication: `48 ÷ ${N} = ${48 / N} ; ${ka} × ${48 / N} = ${(ka * 48) / N} parts.`,
+      indice: `36 parts, c'est ${36 / N} fois plus que ${N} : multiplie aussi les parts ${A.parts}.`,
+      explication: `36 ÷ ${N} = ${36 / N} ; ${ka} × ${36 / N} = ${(ka * 36) / N} parts.`,
     },
     {
       type: "pave",
@@ -311,7 +305,7 @@ export default function SimulateurLumiereBlancheClient() {
   const N = parts.length;
   const coloriees = parts.filter((p) => p !== null).length;
   const { c, nbCouleurs } = compter(parts);
-  const mix = melangeLumiere(parts);
+  const mix = melangeVu(parts);
 
   const repartir = () => {
     if (etat === "fini") {
@@ -461,8 +455,8 @@ export default function SimulateurLumiereBlancheClient() {
 
       <blockquote className={`mx-4 mt-3 rounded-2xl border px-4 py-2.5 sm:mx-5 ${modeClasse ? "text-lg" : "text-sm"}`} style={{ borderColor: "rgba(245,200,75,.35)", background: "rgba(245,200,75,.06)" }}>
         <span aria-hidden="true">🦎 </span>
-        <i>« {PHRASE} »</i>
-        <span className="ml-1 not-italic" style={{ color: COULEURS.sous }}>— Frédéric, prof de maths à La Réunion</span>
+        <b>{PHRASE}</b>
+        <span className="ml-1" style={{ color: COULEURS.sous }}>Chaque fête de l&apos;île a sa couleur, et chaque couleur compte autant.</span>
       </blockquote>
 
       <nav aria-label="Choisis ton niveau" className="flex flex-wrap gap-2 px-4 pt-3 sm:px-5">
@@ -538,7 +532,7 @@ export default function SimulateurLumiereBlancheClient() {
                           strokeDasharray={p === null ? "4 4" : undefined}
                         />
                         {fetes && p !== null && vitesse < 0.3 && (
-                          <text x={ex} y={ey + 8} textAnchor="middle" fontSize={N > 8 ? 20 : 26} transform={`rotate(${-Math.round(angle * 100) / 100} ${ex} ${ey})`} style={{ pointerEvents: "none" }}>
+                          <text x={ex} y={ey + 8} textAnchor="middle" fontSize={N > 12 ? 15 : N > 6 ? 20 : 26} transform={`rotate(${-Math.round(angle * 100) / 100} ${ex} ${ey})`} style={{ pointerEvents: "none" }}>
                             {TEINTES[p].emoji}
                           </text>
                         )}
@@ -553,7 +547,7 @@ export default function SimulateurLumiereBlancheClient() {
                 </g>
                 {/* Ce que voit l'œil quand le disque tourne vite : le mélange des lumières */}
                 {voile > 0.01 && <circle cx={CX} cy={CY} r={R} fill={mix.rgb} opacity={voile} style={{ pointerEvents: "none" }} />}
-                {voile > 0.5 && mix.blancheur >= 90 && (
+                {voile > 0.5 && mix.blancheur >= 100 && (
                   <circle cx={CX} cy={CY} r={R + 14} fill="none" stroke="#ffffff" strokeOpacity={voile * 0.5} strokeWidth="10" style={{ pointerEvents: "none" }} />
                 )}
                 <circle cx={CX} cy={CY} r="10" fill={COULEURS.or} stroke="#0b1430" strokeWidth="3" style={{ pointerEvents: "none" }} />
@@ -678,10 +672,12 @@ export default function SimulateurLumiereBlancheClient() {
                 <span className="inline-block h-10 w-10 flex-none rounded-full ring-2 ring-white/30" style={{ background: mix.rgb }} aria-hidden="true" />
                 <p className="text-sm">
                   Ton œil a vu une lumière blanche à <b style={{ color: COULEURS.or }}>{mix.blancheur} %</b>.
-                  <span className="block" style={{ color: mix.blancheur >= 90 ? COULEURS.ok : COULEURS.sous }}>
-                    {mix.blancheur >= 90
-                      ? "🦎 Ti Margo : « Toutes les couleurs ensemble, ça fait la lumière blanche ! »"
-                      : `🦎 Ti Margo : « Pour blanchir, ajoute du ${mix.manque !== null ? TEINTES[mix.manque].nom : "mélange"} : chaque couleur a son opposée. »`}
+                  <span className="block" style={{ color: mix.blancheur >= 100 ? COULEURS.ok : COULEURS.sous }}>
+                    {mix.blancheur >= 100
+                      ? "🦎 Ti Margo : « Toutes les couleurs, chacune à sa place : la lumière blanche ! »"
+                      : mix.manque !== null
+                        ? `🦎 Ti Margo : « Il manque le ${TEINTES[mix.manque].nom} : sans lui, pas de lumière blanche. »`
+                        : `🦎 Ti Margo : « Le ${TEINTES[mix.domine ?? 0].nom} prend plus de place que les autres : chaque couleur compte autant. »`}
                   </span>
                 </p>
               </div>

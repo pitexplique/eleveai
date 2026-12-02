@@ -31,8 +31,9 @@ const SIMULATEURS_EN_PLUS: Record<string, string> = {
   noel: "/simulateur-sapin",
 };
 
-const PHRASE_LUMIERE =
-  "À La Réunion, ce qu'on aime bien, c'est le mélange des couleurs et le mélange des pensées. Ça crée la lumière blanche.";
+// 02/12, Frédéric : « le mélange des couleurs et le mélange des pensées. Ça crée la lumière blanche. »
+// Le message reste implicite : une accroche courte et lumineuse, sans discours.
+const PHRASE_LUMIERE = "À La Réunion, toutes les couleurs se mélangent : ensemble, elles font la lumière blanche.";
 
 const MOIS = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 
