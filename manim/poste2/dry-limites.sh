@@ -156,7 +156,11 @@ MARQUES_EXIGEES="${MARQUES_EXIGEES:-0}"
 # ⚠️ BAS vit dans `EcransLim.sous()`. Un bloc qui ne passe pas par `sous()` — TOUS
 # ceux des shorts — n'est jamais mesure, et BAS rend 0 pour eux. Son zero sur un short
 # ne vaut donc rien, et c'est ecrit ici pour qu'on ne le lise pas comme un quitus.
-FAM_DEFAUT="BORD AUDIT-ABSENT RECOUVREMENT HORS-CADRE AMBIGU BAS EFFACEMENT-VIDE"
+# ⛔⛔ COULOIR-VIDE (02/12/2026) : la bande d'un couloir commence AVANT que la courbe
+#   n'y entre. DEFAUT FRANC, et paye par deux fautes de mathematiques que les 17
+#   autres familles rendaient a zero -- HORS-FENETRE regarde si la BANDE sort du
+#   cadre, jamais si la COURBE est dedans.
+FAM_DEFAUT="BORD AUDIT-ABSENT RECOUVREMENT HORS-CADRE AMBIGU BAS EFFACEMENT-VIDE COULOIR-VIDE"
 # Les A LIRE — pas un defaut en soi, mais aucune ne se lit sans son contexte :
 #   HORS-FENETRE — une courbe, un marcheur, un couloir ou un mur sort du cadre.
 #                  ⚠️ `print` et non exception : sortir est PARFOIS VOULU (on prefere

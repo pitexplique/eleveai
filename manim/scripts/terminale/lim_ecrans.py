@@ -1319,6 +1319,32 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
             print(f"HORS-FENETRE {cle} g_couloir : depuis = {x0:.3f} est hors de "
                   f"[{G.xr[0]} ; {G.xr[1]}] — ramene au bord de la fenetre", flush=True)
             x0 = min(max(x0, G.xr[0]), G.xr[1])
+        # ⛔⛔⛔ LE GARDE `COULOIR-VIDE`, ET IL A ETE PAYE PAR DEUX FAUTES DE
+        # MATHEMATIQUES (02/12/2026), trouvees A L'OEIL par une lectrice et
+        # reverifiees par le calcul :
+        #   · e5 `02-idee` : bande [97 ; 103] dessinee « des 6 min », alors que
+        #     C(6) = 92,74 — la courbe n'y entre qu'a t = 8,21. L'ecran ET la voix
+        #     affirmaient donc quelque chose que la figure contredisait ;
+        #   · e5 `05-appliquer` : bande [2,4 ; 3,6] depuis x = 4, ou f(x) = 3 + 4/(x−1)
+        #     ne descend sous 3,6 qu'a partir de x = 7,67 — hors fenetre. **Une boite
+        #     vide sous la courbe**, sur l'episode dont le couloir EST le geste.
+        # ⭐⭐ AUCUNE DES 17 FAMILLES NE POUVAIT LES VOIR : `HORS-FENETRE` regarde si
+        # la bande sort du cadre, pas si la COURBE y est. Le controle tient pourtant
+        # en une ligne — `|f(depuis) − L| <= demi` — et c'est tout l'ecart entre une
+        # note qui decrit une faute et un instrument qui la REFUSE.
+        # ⚠️ `print` et non exception : dessiner la bande avant l'entree est parfois
+        # VOULU (on montre ou elle sera). Mais alors on ne l'AFFIRME pas, et c'est a
+        # l'ecriture de choisir -- la garde donne l'instant d'entree pour trancher.
+        if depuis is not None and getattr(G, "f", None) is not None:
+            try:
+                ecart = abs(float(G.f(x0)) - float(L))
+            except Exception:
+                ecart = None
+            if ecart is not None and ecart > float(demi) + 1e-9:
+                print(f"COULOIR-VIDE {cle} g_couloir : en {x0:g} la courbe vaut "
+                      f"{float(G.f(x0)):.3f}, a {ecart:.3f} de L = {L:g} — HORS de la "
+                      f"bande (demi = {demi:g}). La bande commence AVANT que la courbe "
+                      f"n'y entre.", flush=True)
         p = [G.ax.c2p(x0, L - demi), G.ax.c2p(G.xr[1], L - demi),
              G.ax.c2p(G.xr[1], L + demi), G.ax.c2p(x0, L + demi)]
         bande = Polygon(*p, stroke_width=0, fill_color=color, fill_opacity=0.16)
