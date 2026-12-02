@@ -189,7 +189,7 @@ class BissectriceDefinition6e(PaysageBissectrice6e):
         c1, c2 = demi(o, 0, L, COTE, 6), demi(o, 120, L, COTE, 6)
         so = sommet_pt(o, "", fs=26)
         a = angle_marque(o, 0, 120, 0.7, ANG1_C, 0.2)
-        e120 = etiq_angle("120°", o, 100, 100, 1.5, 28, ANG1_C)  # (au-dessus du pli : pas sur la bissectrice)
+        e120 = etiq_angle("120°", o, 90, 90, 1.6, 28, ANG1_C)  # entre la bissectrice (60°) et le côté (120°) : relecture HD 02/12, il touchait le côté
         b = demi(o, 60, L, BISSEC_C, 7)
 
         def h0(sc):
@@ -280,8 +280,8 @@ class BissectriceDefinition6e(PaysageBissectrice6e):
         self.question_cercle("07-question", "07b-reponse",
                              ["L'angle xOz mesure 35°,", "l'angle zOy mesure 45°.", "[Oz) est-elle la bissectrice",
                               "de l'angle xOy ?"],
-                             [self.choix("oui, elle est à l'intérieur"), self.choix("oui, elle part de O"),
-                              self.choix2("non, 35 et 45", "sont différents")], 2,
+                             [self.choix2("oui, elle est", "à l'intérieur"), self.choix2("oui, elle part", "de O"),
+                              self.choix2("non, 35 et 45", "sont différents")], 2,   # 3 choix de même taille (relecture HD 02/12)
                              ["Une bissectrice donne", "deux angles égaux.", "Ici, 35° et 45° :",
                               "ce n'est pas la bissectrice."],
                              -0.65, mot_q="L'angle", hooks={0: h0, 1: h1}, autres_r=apres)

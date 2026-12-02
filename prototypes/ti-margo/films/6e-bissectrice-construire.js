@@ -44,7 +44,7 @@ FILMS['construire']=function(outils){
       tab.maj(); return; }
     if(T<q){ /* l'angle de 100°, la demi-droite tracée à 45°, puis les mesures 45 / 55 */
       angle(c);
-      if(T>=t100&&T<tm45){ biSecteur(c,CO_X,CO_Y,0,100,130,BI_A1,.3); biEtiq(c,'100°',CO_X,CO_Y,70,100,215,58*zoom(T,t100,.4),BI_A1); }
+      if(T>=t100&&T<tm45){ biSecteur(c,CO_X,CO_Y,0,100,130,BI_A1,.3); biEtiq(c,'100°',CO_X,CO_Y,72,72,245,58*zoom(T,t100,.4),BI_A1); }  /* (relecture HD 02/12 : à 85°, il touchait le côté) */
       if(T>=t100){ ecrire(c,'Angle :',CO_XR,130,64,CRAIE.gris); ecrire(c,'100°',CO_XR,235,100,BI_A1); }
       if(T>=t45){ biDemi(c,CO_X,CO_Y,45,CO_L,u(T,t45,.6),'#fff',10); ecrire(c,'Toujours 45° ?',CO_XR-20,370,56*zoom(T,t45,.4),CRAIE.jaune); }
       if(T>=tm45){ biSecteur(c,CO_X,CO_Y,0,45,190,BI_A1,.35); biEtiq(c,'45°',CO_X,CO_Y,0,45,280,56*zoom(T,tm45,.4),BI_A1); }

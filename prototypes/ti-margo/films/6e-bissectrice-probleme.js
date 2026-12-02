@@ -43,7 +43,7 @@ FILMS['probleme']=function(outils){
       biDemi(c,X,Y,45,330,1,BI_BISSEC,9);
       if(T>=c45){ biSecteur(c,X,Y,0,45,150,BI_EGAL,.38); biCodage(c,X,Y,0,45,150); biEtiq(c,'45°',X,Y,0,45,230,56*zoom(T,c45,.4),BI_EGAL);
         ecrire(c,'Moitié :',EV_XR,130,64,CRAIE.gris); ecrire(c,'45°',EV_XR,235,100,BI_EGAL); }
-      if(T>=cCombien){ const z=zoom(T,cCombien,.4); biEtiq(c,'?',X,Y,0,90,95,60*z,CRAIE.jaune);
+      if(T>=cCombien){ const z=zoom(T,cCombien,.4); c.strokeStyle=CRAIE.jaune; c.lineWidth=6; c.beginPath(); c.arc(X,Y,290,0,-Math.PI/2,true); c.stroke(); biEtiq(c,'?',X,Y,67.5,67.5,338,60*z,CRAIE.jaune);  /* l'angle ENTIER : arc jaune, « ? » au-delà (relecture HD 02/12 : à 45°, il était sur la bissectrice) */
         ecrire(c,'L’angle',EV_XR,380,64*z,CRAIE.jaune); ecrire(c,'entier ?',EV_XR,460,64*z,CRAIE.jaune); }
       tab.maj(); return; }
     if(T<q){ /* l'éventail s'ouvre, sa bissectrice, 70° avec un bord… « donc 35° » */

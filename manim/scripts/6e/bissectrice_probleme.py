@@ -117,7 +117,7 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         xl = 0.1
         fig = self.angle_xy(o, 0, 50, L)
         b = demi(o, 25, L, BISSEC_C, 8)
-        lz = lettre_cote(o, 25, L, "z", 32, BISSEC_C)
+        lz = lettre_cote(o, 25, L, "z", 32, BISSEC_C, cote=-1)   # sous [Oz) : « 50° » est au-dessus
         self.au_mot("Dans l'autre sens")
         tit = self.t("Dans l'autre sens :", 40, JAUNE_TITRE)
         self.col(tit, 3.0, xl)
@@ -143,8 +143,11 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         self.col(l4, -0.9, xl)
         self.play(FadeIn(l4[0], scale=1.2), run_time=0.3)
         self.au_mot("50 degrés")
-        e2 = etiq_angle("50°", o, 0, 50, 1.2, 30, ANG1_C)
-        self.play(FadeIn(l4[1], shift=UP * 0.1), FadeIn(e2, scale=1.3), run_time=0.35)
+        # l'angle ENTIER xOy : un arc orange au-dehors, l'étiquette entre [Oz) et [Oy) au-delà de l'arc
+        # (relecture HD 02/12 : au milieu de l'angle, « 50° » tombait sur la bissectrice)
+        a50 = angle_marque(o, 0, 50, 3.3, ANG1_C, 0.0, n=0)
+        e2 = etiq_angle("50°", o, 37.5, 37.5, 3.95, 30, ANG1_C)
+        self.play(FadeIn(l4[1], shift=UP * 0.1), Create(a50), FadeIn(e2, scale=1.3), run_time=0.35)
         self.au_mot("On a doublé")
         l5 = self.t("On a doublé.", 40, JAUNE_TITRE)
         self.col(l5, -1.9, xl)
@@ -192,10 +195,13 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         cx, cy, cz = demi(o, 0, L, COTE, 6), demi(o, 64, L, COTE, 6), demi(o, 32, L, BISSEC_C, 6)
         so = sommet_pt(o, "O", DL, 26)
         lx, ly, lz = (lettre_cote(o, 0, L, "x", 26, cote=-1), lettre_cote(o, 64, L, "y", 26),
-                      lettre_cote(o, 32, L, "z", 26, BISSEC_C))
+                      lettre_cote(o, 32, L, "z", 26, BISSEC_C, cote=-1))   # sous [Oz) : le « ? » est au-dessus
         a1 = angle_marque(o, 0, 32, 1.3, EGAL_C, 0.35, n=1)
         e1 = etiq_angle("32°", o, 0, 32, 1.85, 26, EGAL_C)
-        qm = hors_audit(Text("?", font_size=40, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o, 32, 0.75))
+        # « ? » = l'angle ENTIER xOy : arc jaune au-dehors, « ? » au-delà (relecture HD 02/12 : posé sur [Oz),
+        # au milieu de l'angle, il touchait la bissectrice)
+        aq = angle_marque(o, 0, 64, 2.35, JAUNE_TITRE, 0.0, n=0)
+        qm = VGroup(aq, hors_audit(Text("?", font_size=40, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o, 48, 2.75)))   # (z est sous [Oz))
 
         def h0(sc):
             sc.play(Create(cx), Create(cy), Create(cz), FadeIn(so), FadeIn(lx), FadeIn(ly), FadeIn(lz), run_time=0.4)
@@ -323,7 +329,10 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         self.au_mot("Combien mesure le coin")
         q = self.bloc(["Combien mesure le coin ?", "Est-ce un angle droit ?"], 36, JAUNE_TITRE)
         self.col(q, -0.4, xl)
-        qm = etiq_angle("?", o, 82.5, 82.5, 1.25, 36, JAUNE_TITRE)  # (pas sur la frise)
+        # « ? » = le coin ENTIER : arc jaune sur tout le coin, « ? » au-delà (relecture HD 02/12 : dans l'autre
+        # moitié, il faisait croire qu'on cherchait cette moitié, 55°)
+        qm = VGroup(angle_marque(o, 0, 110, 2.6, JAUNE_TITRE, 0.0, n=0),
+                    etiq_angle("?", o, 82.5, 82.5, 2.95, 36, JAUNE_TITRE))
         self.play(FadeIn(q[0], shift=UP * 0.1), FadeIn(qm, scale=1.3), run_time=0.4)
         self.au_mot("Est-ce un angle droit")
         self.play(FadeIn(q[1], shift=UP * 0.1), run_time=0.35)
@@ -352,7 +361,9 @@ class BissectriceProbleme6e(PaysageBissectrice6e):
         self.col(l3, 0.35, xl)
         self.play(FadeIn(l3[0], scale=1.2), run_time=0.3)
         self.au_mot("110 degrés")
-        e2 = etiq_angle("110°", o, 82.5, 82.5, 2.05, 26, ANG1_C)  # (pas sur la frise, ni sur le mur, ni sur l'arc)
+        # le coin ENTIER : arc orange sur tout le coin, « 110° » au-delà, à la place du « ? » du défi
+        # (relecture HD 02/12 : posé dans une moitié, on pouvait lire « cette moitié fait 110° »)
+        e2 = VGroup(angle_marque(o, 0, 110, 2.6, ANG1_C, 0.0, n=0), etiq_angle("110°", o, 82.5, 82.5, 2.95, 30, ANG1_C))
         self.play(FadeIn(l3[1], shift=UP * 0.1), FadeIn(e2, scale=1.3), run_time=0.35)
         self.insister(l3[1], 1.15, 0.25)
         self.au_mot("Ce n'est pas un angle droit")

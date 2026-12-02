@@ -241,7 +241,9 @@ class BissectriceDefi6e(PaysageBissectrice6e):
         o, L = P(-3.8, 0.0), 2.9
         fig = VGroup(demi(o, 0, L, COTE, 6), demi(o, 120, L, COTE, 6), Dot(o, radius=0.08, color=SOMMET))
         a = angle_marque(o, 0, 120, 0.7, ANG1_C, 0.2)
-        e120 = etiq_angle("120°", o, 95, 95, 1.4, 24, ANG1_C)  # (hors des bissectrices : reste affiché)
+        # l'angle ENTIER : arc orange au-dehors, « 120° » au-delà (relecture HD 02/12 : il touchait le côté, seul dans
+        # une moitié) ; il reste affiché
+        e120 = VGroup(angle_marque(o, 0, 120, 2.35, ANG1_C, 0.0, n=0), etiq_angle("120°", o, 95, 95, 2.7, 24, ANG1_C))
         b1 = demi(o, 60, L, BISSEC_C, 6)
         b2 = demi(o, 30, L, BISSEC_C, 5)
 
@@ -315,7 +317,8 @@ class BissectriceDefi6e(PaysageBissectrice6e):
         self.add_mascotte()
         o, L = P(-5.5, 0.1), 2.9
         fig = VGroup(demi(o, 0, L, COTE, 6), demi(o, 80, L, COTE, 6), Dot(o, radius=0.08, color=SOMMET))
-        e80 = etiq_angle("80°", o, 60, 60, 1.3, 22, ANG1_C)  # (pas sur la bissectrice)
+        # l'angle ENTIER : arc orange au-dehors, « 80° » au-delà (relecture HD 02/12 : il touchait le côté [Oy))
+        e80 = VGroup(angle_marque(o, 0, 80, 2.3, ANG1_C, 0.0, n=0), etiq_angle("80°", o, 61, 61, 2.65, 22, ANG1_C))
         b = demi(o, 40, L, BISSEC_C, 6)
         b2 = demi(o, 40, L, WHITE, 6)
 

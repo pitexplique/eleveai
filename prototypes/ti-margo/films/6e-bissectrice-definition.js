@@ -54,7 +54,7 @@ FILMS['definition']=function(outils){
       if(T>=tCoupe){ biDemi(c,DF_X,DF_Y,60,DF_R+30,u(T,tCoupe,.6),'#fff',10); }
       if(T>=t50){ biSecteur(c,DF_X,DF_Y,DF_D1,60,170,BI_A1,.35); biEtiq(c,'50°',DF_X,DF_Y,DF_D1,60,245,60*zoom(T,t50,.4),BI_A1);
         ecrire(c,'Moi : 50°',DF_XR,380,68*zoom(T,t50,.4),BI_A1); }
-      if(T>=t30){ biSecteur(c,DF_X,DF_Y,60,DF_D2,130,BI_A2,.35); biEtiq(c,'30°',DF_X,DF_Y,60,DF_D2,250,60*zoom(T,t30,.4),BI_A2);
+      if(T>=t30){ biSecteur(c,DF_X,DF_Y,60,DF_D2,130,BI_A2,.35); biEtiq(c,'30°',DF_X,DF_Y,60,DF_D2,262,52*zoom(T,t30,.4),BI_A2);  /* (relecture HD 02/12 : 250/60 touchait le bord bleu) */
         ecrire(c,'Lui : 30°',DF_XR,480,68*zoom(T,t30,.4),BI_A2); }
       if(T>=cou){ dfCopain(c,640,130,false); if(T>=tBiz) ecrire(c,'?',716,100,90*zoom(T,tBiz,.4),CRAIE.faux); }
       tab.maj(); return; }

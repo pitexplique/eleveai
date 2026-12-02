@@ -224,7 +224,7 @@ class BissectriceConstruire6e(PaysageBissectrice6e):
                               "au rapporteur, à combien", "de degrés de Ox", "place-t-on le repère ?"],
                              [self.choix("70°"), self.choix("35°"), self.choix("140°")], 1,
                              ["La bissectrice est", "au milieu de l'angle :", "70 ÷ 2 = 35°."],
-                             -0.45, couper={2: ("70 ÷ 2", "= 35°.")}, mot_q="L'angle",
+                             -0.8, couper={2: ("70 ÷ 2", "= 35°.")}, mot_q="L'angle",   # (relecture HD 02/12 : -0,45 touchait « O »)
                              hooks={0: h0, 2: h2}, autres_r=apres)
 
     # ── 06 : le piège (pas toujours 45°) ────────────────────────────────────
