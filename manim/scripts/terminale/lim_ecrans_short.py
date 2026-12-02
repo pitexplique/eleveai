@@ -369,7 +369,27 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         # redimensionnement d'un decor.
         badge.scale_to_fit_width(config.frame_width * 0.70).move_to(P(0, self.Y_BADGE))
         self.sans_audit(badge)
-        t = self.pose(self.t(titre, fs, JAUNE_TITRE, larg=None), self.Y_TITRE)
+        # ⭐⭐ UN TITRE D'ACCROCHE PEUT S'ÉCRIRE SUR DEUX LIGNES, et c'est une
+        # correction mesurée (02/12/2026). Posé d'un bloc, un titre plus large que
+        # `LARG` était RAPETISSÉ par `pose()` : mesuré **8 alarmes sur les seuls
+        # `00-accroche`**, jusqu'à 0,70 — un titre demandé à 26 s'affichait à 18.
+        # ⛔ Et c'est le texte qui décide si le spectateur reste : le rapetisser, c'est
+        # rapetisser la seule phrase qu'il lira peut-être.
+        # ⛔⛔ CE QU'IL NE FALLAIT PAS FAIRE, et qui était tentant : baisser le `fs` au
+        # point d'appel. Le texte aurait eu EXACTEMENT la même taille à l'écran —
+        # seule l'alarme aurait disparu. **Faire taire l'instrument n'agrandit pas le
+        # texte.** Sur deux lignes, il reste à sa taille demandée.
+        # ⛔ Et on ne touche PAS à `LARG` : 3.90 est identique dans
+        # `der_ecrans_short.py` et `ln_ecrans_short.py`, deux séries EN LIGNE. Ce
+        # n'est pas une cote écrite par accident, c'est l'étalon de la maison.
+        # ⚠️ Inerte pour tout titre qui tient déjà : une chaîne simple suit le chemin
+        # d'avant, donc aucun pixel ne bouge là où il n'y avait rien à corriger.
+        if isinstance(titre, (tuple, list)):
+            corps = VGroup(*[self.t(x, fs, JAUNE_TITRE, larg=None) for x in titre]
+                           ).arrange(DOWN, buff=0.12)
+        else:
+            corps = self.t(titre, fs, JAUNE_TITRE, larg=None)
+        t = self.pose(corps, self.Y_TITRE)
         self.play(Write(t), FadeIn(badge), run_time=0.6)
         return t, badge
 

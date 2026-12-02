@@ -79,7 +79,8 @@ class LimReferenceShort(EcransLimShort):
         self.play(FadeIn(self.para([("Une fonction,", WHITE),
                                     ("un seul nombre :", WHITE),
                                     ("où elle VA", JAUNE_TITRE),
-                                    ("quand x s'en va loin", JAUNE_TITRE)], 0.7,
+                                    ("quand x", JAUNE_TITRE),
+                                    ("s'en va loin", JAUNE_TITRE)], 0.7,
                                    fs=38), shift=UP * 0.15), run_time=0.6)
         self.attendre_voix(marge=0.4)
 

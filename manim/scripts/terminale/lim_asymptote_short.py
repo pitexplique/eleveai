@@ -104,10 +104,11 @@ class LimAsymptoteShort(EcransLimShort):
         self.ouvrir("00-accroche")
         # ⭐ Le titre ne contient pas la réponse de la question de ce short (y = 1) :
         # contre-contrôle du § 4.3, fait un par un.
-        self.entete("La droite qu'elle ne quitte plus", fs=26)
+        self.entete(("La droite qu'elle", "ne quitte plus"), fs=30)
         self.au_mot("Cette droite a un nom")
         self.play(FadeIn(self.para([("Elle descend,", WHITE),
-                                    ("elle longe une droite,", WHITE),
+                                    ("elle longe", WHITE),
+                                    ("une droite,", WHITE),
                                     ("et elle ne s'en", JAUNE_TITRE),
                                     ("écarte plus", JAUNE_TITRE)], 0.6, fs=36),
                          shift=UP * 0.15), run_time=0.6)

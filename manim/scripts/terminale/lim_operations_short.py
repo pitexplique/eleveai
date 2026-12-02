@@ -67,7 +67,8 @@ class LimOperationsShort(EcransLimShort):
         self.entete("∞ − ∞ fait 0 ?", fs=34)
         self.au_mot("une soustraction entre les deux")
         self.play(FadeIn(self.para([("Deux morceaux", WHITE),
-                                    ("qui partent à l'infini,", WHITE),
+                                    ("qui partent", WHITE),
+                                    ("à l'infini,", WHITE),
                                     ("et une soustraction", JAUNE_TITRE),
                                     ("entre les deux", JAUNE_TITRE)], 0.7, fs=36),
                          shift=UP * 0.15), run_time=0.6)

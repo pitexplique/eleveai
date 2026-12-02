@@ -75,7 +75,7 @@ class LimInfiniShort(EcransLimShort):
         self.ouvrir("00-accroche")
         # ⚠️ Titre court : `entete` borne à LARG = 3,90. ⭐ Et il ne contient pas la
         # réponse de la question-pause (7).
-        self.entete("Qui commande, très loin ?", fs=30)
+        self.entete(("Qui commande,", "très loin ?"), fs=34)
         self.au_mot("lequel des deux commande")
         self.play(FadeIn(self.para([("Le haut part", WHITE),
                                     ("à l'infini,", WHITE),

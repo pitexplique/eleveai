@@ -130,7 +130,8 @@ class LimPointShort(EcransLimShort):
         # contre-contrôle du § 4.3, fait un par un.
         self.entete("Un mur, et ça s'envole", fs=30)
         self.au_mot("Une valeur interdite")
-        self.play(FadeIn(self.para([("Une valeur interdite,", WHITE),
+        self.play(FadeIn(self.para([("Une valeur", WHITE),
+                                    ("interdite,", WHITE),
                                     ("et la courbe", WHITE),
                                     ("s'envole", JAUNE_TITRE),
                                     ("le long du mur", JAUNE_TITRE)], 0.6, fs=38),
