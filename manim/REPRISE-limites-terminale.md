@@ -718,6 +718,73 @@ l'ancre sur un mot voisin qui porte une marque, ce qui ne coupe aucun texte.
 d'avance invisible, et un churn d'ancres périmerait les planches. **À reprendre si
 les planches rouvrent E6 pour une autre raison.**
 
+### ⛔⛔⛔ 9.7 LA CINQUIÈME CAUSE — UN TEXTE N'EST PAS REPLIÉ, IL EST RAPETISSÉ (01/12, ~23:00)
+
+> ⭐⭐ **Trouvée à l'ŒIL sur 5 écrans regardés, par aucun compteur.** C'est la
+> démonstration que l'étape « regarder les écrans » n'est pas une formalité : les
+> 16 familles du dry run rendaient **0 défaut franc sur 126 écrans** pendant que deux
+> lignes étaient illisibles.
+
+**LA MÉCANIQUE.** `t(larg=)`, `col()`, `sous()`, `gauche()`, `carte_choix()` et, dans
+le socle short, `t`, `pose`, `entete` appellent tous `scale_to_fit_width`. **Un texte
+trop long n'est jamais replié ni signalé : il est mis à l'échelle.** Deux lignes
+écrites avec le MÊME `fs` et le MÊME `larg` sortent donc à des tailles DIFFÉRENTES, et
+**c'est la plus LONGUE qui devient la plus petite**.
+⛔ **Le coût est pédagogique, pas esthétique** : la ligne la plus petite est celle qui
+porte **la raison pour laquelle la réponse de l'élève est fausse**. La phrase la plus
+utile de l'écran est la moins lisible.
+
+**LE GARDE, posé dans les DEUX socles** (commits `36d4c5d2e` et `f4d8e6cc2`) : famille
+`RAPETISSE`, **à lire et non défaut franc**, qui imprime **le facteur** et pas un
+verdict. Seuil 0,85. ✅ Vérifié : **0 site `scale_to_fit` encore muet** dans les deux
+socles · **17 familles déclarées = 17 émises**, 18 fichiers de source lus.
+
+| | RAPETISSE | pire facteur | avant le garde |
+|---|---|---|---|
+| **6 paysages** | **66** (3 · 5 · 6 · 18 · 17 · 17) | **0,35** | — |
+| **6 shorts** | **25** (4 · 3 · 5 · 5 · 5 · 3) | **0,66** | ⛔ **0** |
+
+⭐⭐ **ET LA LECTURE JUSTE N'EST PAS LE COMPTE, C'EST L'ÉTENDUE.**
+· **Shorts : 0,66 à 0,85, serré** — les trois cartes d'une question rapetissent
+  **ensemble**, donc aucun contraste : **25 lignes à lire, 0 défaut**.
+· **Paysages : 0,35 à 0,85** — c'est l'**étendue** qui fait le défaut. Un bloc seul
+  rapetissé ne gêne personne ; deux blocs voisins rapetissés *différemment*, si.
+
+**LES 4 CLIPS À CONTRASTE ≥ 1,35×, mesurés sur les FACTEURS RÉELS du dry run** (91
+lignes `RAPETISSE` lues dans 12 journaux, 49 clips concernés) :
+
+| | contraste | la plus petite | la plus grande |
+|---|---|---|---|
+| **e6 `07b`** | **2,17×** | 0,35 « B : 499 n'est pas une limite… » | 0,76 « C : 500t/(t + 4)… » |
+| **e6 `04b`** | **1,95×** | 0,41 « A : deux valeurs ne disent rien… » | 0,80 « les limites aux bornes » |
+| **e4 `04b`** | **1,51×** | 0,41 « A : un carré rend PLUS petit… » | 0,62 « B : c'est 1/(x − 2)… » |
+| **e4 `07b`** | **1,37×** | 0,59 « A : le signe du numérateur… » | 0,81 « C : 3/0 n'est pas… » |
+
+⛔ **ET MON PREMIER INSTRUMENT N'EN VOYAIT QUE DEUX.** Il estimait la largeur par le
+nombre de caractères (`0,0195 × fs × nchar`) et rendait **53 appels « réduits » sur
+53** — une calibration absurde que seule la confrontation à l'image a démasquée. ⭐ Sur
+les **facteurs réels**, il en trouve **4**. *Un instrument qui estime là où il peut
+mesurer est une seconde implémentation, et deux implémentations divergent en silence.*
+
+### ⚠️ ET UN FAUX TÉMOIN RETIRÉ DANS LE MÊME GESTE
+Gardé, `entete()` criait « facteur 0,37 » sur **les six shorts** — pour le **badge de
+ceinture**, dont l'ajustement à 70 % du cadre est **voulu**. ⛔ Un témoin qui crie sur
+du voulu s'apprend à être ignoré, et il aurait entraîné à sauter les 25 lignes qui
+portent du vrai texte. **Retiré, avec sa raison écrite dans le socle.**
+
+### ⭐⭐⭐ ET LE MOTIF QUI DÉPASSE CETTE SÉRIE : TROIS DOCSTRINGS EN FLAGRANT DÉLIT
+| le socle | ce que la docstring dit | ce que le code fait |
+|---|---|---|
+| `sous()` | « elle ne refait PAS le garde-fou de `col()`, parce qu'il **RÉTRÉCIT en silence** et que c'est précisément ce qu'on veut voir » | il rétrécit en silence, deux lignes plus bas |
+| `col()` | « le garde-fou Ti-Margo » | rétrécit deux fois, sans un mot |
+| `pose()` (short) | « la réduction est **SILENCIEUSE** à l'image — c'est elle qui a fait tomber une question à **19 px** dans la série espace. **Quand on l'évite, on le mesure.** » | elle ne le mesurait pas |
+
+⭐⭐ **Ce n'est plus une anecdote, c'est un motif : une note écrite DANS le code, à
+l'endroit du danger, se lit comme un garde et n'en est pas un.** Pire, elle **dispense
+le lecteur suivant de vérifier** qu'un garde existe — c'est exactement ce que le § 6.1
+de la note voisine avait fait pour `RECOUVREMENT`, déclaré orphelin alors qu'il criait.
+**Trois fois le même soir.**
+
 ### 9.2 L'état, au fil de l'eau
 
 | ce qu'on mesure | le chiffre | sur combien |
