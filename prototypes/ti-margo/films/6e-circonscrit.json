@@ -1,0 +1,7 @@
+{
+  "voix": "6e-circonscrit-{ep}-short",
+  "sons": "public/sons/6e-circonscrit-{ep}-short",
+  "sortie": "manim/sorties/6e/maths/circonscrit/{num}-{ep}",
+  "nom": "eleveai-maths-6e-circonscrit-{ep}-short",
+  "episodes": { "concourantes": "01", "construire": "02", "defi": "03" }
+}
