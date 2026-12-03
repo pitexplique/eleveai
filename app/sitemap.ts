@@ -119,6 +119,9 @@ const ROUTES: RouteConfig[] = [
   { path: "/coach-brevet",    priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-bac-spe",   priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/english-maths",  priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
+  // 03/12/2026 : /coach/serie manquait alors que c'est la 2e page la plus vue
+  // (canonique sur elle-même). /coach-ia/maths reste : 230 visiteurs/semaine.
+  { path: "/coach/serie",       priority: 1.0,  changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/maths",    priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/francais", priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
   { path: "/coach-ia/ia",       priority: 0.95, changeFrequency: "daily",  lastMod: LASTMOD_CORE },
@@ -425,6 +428,10 @@ const ROUTES: RouteConfig[] = [
   { path: "/espace-profs",     priority: 0.9,  changeFrequency: "monthly", lastMod: LASTMOD_TARIFS },
   // 17/11/2026 : le hub « En classe avec EleveAI » (séances vécues, 20 / 25 / 10).
   { path: "/seances",          priority: 0.85, changeFrequency: "monthly", lastMod: new Date("2026-11-17") },
+  // 03/12/2026 : pages publiques qui n'étaient pas déclarées.
+  { path: "/dictee",            priority: 0.7,  changeFrequency: "monthly", lastMod: new Date("2026-12-03") },
+  { path: "/passions",          priority: 0.6,  changeFrequency: "monthly", lastMod: new Date("2026-12-03") },
+  { path: "/iso-42001",         priority: 0.4,  changeFrequency: "yearly",  lastMod: new Date("2026-12-03") },
   // 19/11/2026, Frédéric : le hub des énigmes à projeter (« tu vas devoir
   // l'inscrire sur le sitemap »), au nom choisi le soir même : « enigmes-maths »
   // (était /problemes, puis /enigmes : redirigés). Ses notions : `enigmesRoutes`.
