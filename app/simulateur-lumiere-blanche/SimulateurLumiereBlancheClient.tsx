@@ -351,7 +351,12 @@ export default function SimulateurLumiereBlancheClient({ videos }: { videos?: { 
 
   const colorier = (i: number) => {
     if (etat === "tourne") return;
-    setParts((t) => t.map((v, j) => (j === i ? (v === pinceau ? null : pinceau) : v)));
+    // 03/12, Frédéric : « à chaque fois quand je clique c'est le rouge ». Une part déjà peinte de la
+    // couleur du pinceau passe à la couleur suivante (et le pinceau suit) : on change de couleur
+    // sans même chercher la palette.
+    const suivante = parts[i] === pinceau ? (pinceau + 1) % TEINTES.length : pinceau;
+    if (suivante !== pinceau) setPinceau(suivante);
+    setParts((t) => t.map((v, j) => (j === i ? suivante : v)));
     repartir();
   };
 
@@ -463,8 +468,8 @@ export default function SimulateurLumiereBlancheClient({ videos }: { videos?: { 
           ? "🌀 Regarde : les couleurs se mélangent…"
           : "🌀 Le disque tourne…"
         : etat === "fini"
-          ? "⭐ Change une part ou refais tourner"
-          : "👆 Choisis une couleur, puis clique les parts";
+          ? `⭐ Change une part en ${TEINTES[pinceau].nom}, ou refais tourner`
+          : `👆 2. Clique une part : elle se peint en ${TEINTES[pinceau].nom} (reclique pour changer)`;
 
   return (
     <div className="min-h-screen" style={{ background: COULEURS.fond, color: COULEURS.texte }}>
@@ -530,13 +535,39 @@ export default function SimulateurLumiereBlancheClient({ videos }: { videos?: { 
               </button>
             ))}
           </div>
-          <p className={`mx-auto mt-2 w-fit rounded-full border px-3 py-1 text-center ${modeClasse ? "text-lg" : "text-[13px]"}`} style={{ borderColor: "rgba(245,200,75,.35)", background: "rgba(8,16,42,.9)" }}>
-            {consigne}
-          </p>
 
           {mode === "disque" ? (
             <>
-              <svg viewBox="0 0 520 430" style={{ maxHeight: "64vh" }} className="mx-auto block w-full select-none" role="group" aria-label={`Le disque de Newton, ${N} parts`}>
+              {/* 03/12, Frédéric : « je vois pas comment changer les couleurs » → la palette passe AU-DESSUS
+                  du disque, en grand, avec les deux étapes écrites (1. la couleur, 2. la part). */}
+              <div className="mx-3 mt-2 rounded-xl border px-2 py-2" style={{ borderColor: "rgba(245,200,75,.35)", background: "rgba(245,200,75,.05)" }}>
+                <p className={`mb-1.5 text-center font-black ${modeClasse ? "text-lg" : "text-sm"}`} style={{ color: COULEURS.or }}>
+                  🖌️ 1. Choisis ta couleur
+                </p>
+                <div role="radiogroup" aria-label="Choisis ta couleur" className="flex flex-wrap justify-center gap-1.5">
+                  {TEINTES.map((te, i) => (
+                    <button
+                      key={te.nom}
+                      type="button"
+                      role="radio"
+                      aria-checked={pinceau === i}
+                      onClick={() => setPinceau(i)}
+                      className={`flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 font-bold transition hover:bg-white/10 ${modeClasse ? "text-base" : "text-sm"}`}
+                      style={pinceau === i ? { borderColor: te.dessin, background: "rgba(255,255,255,.14)", boxShadow: `0 0 0 2px ${te.dessin}` } : { borderColor: COULEURS.bord }}
+                    >
+                      <span className="inline-block h-6 w-6 rounded-full ring-2 ring-white/30" style={{ background: te.dessin }} />
+                      {te.nom}
+                      <span className="hidden font-normal opacity-80 sm:inline">{te.emoji} {te.fete}</span>
+                      <span className="sm:hidden" aria-hidden="true">{te.emoji}</span>
+                      {pinceau === i && <span aria-hidden="true">✓</span>}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className={`mx-auto mt-2 w-fit rounded-full border px-3 py-1 text-center font-bold ${modeClasse ? "text-lg" : "text-sm"}`} style={{ borderColor: "rgba(245,200,75,.35)", background: "rgba(8,16,42,.9)" }}>
+                {consigne}
+              </p>
+              <svg viewBox="0 0 520 430" style={{ maxHeight: "56vh" }} className="mx-auto block w-full select-none" role="group" aria-label={`Le disque de Newton, ${N} parts`}>
                 <circle cx={CX} cy={CY} r={R + 16} fill="#101b3d" stroke={COULEURS.or} strokeOpacity="0.4" />
                 <g transform={`rotate(${Math.round(angle * 100) / 100} ${CX} ${CY})`}>
                   {parts.map((p, i) => {
@@ -586,25 +617,6 @@ export default function SimulateurLumiereBlancheClient({ videos }: { videos?: { 
                 <circle cx={CX} cy={CY} r="10" fill={COULEURS.or} stroke="#0b1430" strokeWidth="3" style={{ pointerEvents: "none" }} />
               </svg>
 
-              {/* La palette : chaque couleur porte une fête de l'île */}
-              <div role="radiogroup" aria-label="Choisis ta couleur" className="flex flex-wrap justify-center gap-1.5 px-3 pb-2">
-                {TEINTES.map((te, i) => (
-                  <button
-                    key={te.nom}
-                    type="button"
-                    role="radio"
-                    aria-checked={pinceau === i}
-                    onClick={() => setPinceau(i)}
-                    className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold transition"
-                    style={pinceau === i ? { borderColor: te.dessin, background: "rgba(255,255,255,.1)", boxShadow: `0 0 0 2px ${te.dessin}` } : { borderColor: COULEURS.bord }}
-                  >
-                    <span className="inline-block h-4 w-4 rounded-full" style={{ background: te.dessin }} />
-                    {te.nom}
-                    <span className="hidden font-normal opacity-80 sm:inline">· {te.emoji} {te.fete}</span>
-                    <span className="sm:hidden" aria-hidden="true">{te.emoji}</span>
-                  </button>
-                ))}
-              </div>
               <div className="flex flex-wrap items-center justify-center gap-2 px-3 pb-3 text-xs" style={{ color: COULEURS.sous }}>
                 <span>Parts :</span>
                 {CHOIX_PARTS.map((n) => (
@@ -627,6 +639,9 @@ export default function SimulateurLumiereBlancheClient({ videos }: { videos?: { 
             </>
           ) : (
             <>
+              <p className={`mx-auto mt-2 w-fit rounded-full border px-3 py-1 text-center ${modeClasse ? "text-lg" : "text-sm"}`} style={{ borderColor: "rgba(245,200,75,.35)", background: "rgba(8,16,42,.9)" }}>
+                {consigne}
+              </p>
               <svg
                 ref={svgLampes}
                 viewBox="0 0 520 430"
