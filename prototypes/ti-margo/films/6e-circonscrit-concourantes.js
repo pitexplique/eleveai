@@ -86,7 +86,7 @@ FILMS['concourantes']=function(outils){
   a0.saute(1);
   groupes.push(...suiteDe(q,60,62,[a1('Puis la médiatrice de [BC]…')],[a1.saute(1)('Elles se croisent !')],[a1('Il me faut sûrement la troisième,'),a1('pour être sûr ?')]));
   qd('Question !');
-  const phraseQ=[qd('Pour trouver le point à égale distance'),qd('des trois copains, combien de médiatrices'),qd('faut-il tracer, au minimum ?')];
+  const phraseQ=[qd('Pour trouver le point'),qd('à égale distance'),qd('des trois copains,'),qd('combien de médiatrices'),qd('faut-il tracer, au minimum ?')];  // lignes courtes : plus de mot seul en fin de ligne
   const tq=k=>mq(k)-q;
   const choix=[['3 médiatrices',tq(18),tq(20)],['2 médiatrices',tq(21),tq(23)],['1 seule médiatrice',tq(24),tq(27)]];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];

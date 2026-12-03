@@ -55,7 +55,7 @@ FILMS['defi']=function(outils){
       if(T>=tMed2){ deVert(c,x2,(T-tMed2)/.8,CI_MED2); ecrire(c,'Médiatrice 2',DE_XR,185,54,CI_MED2); }
       if(T>=tCroisent){ const y=DE_Y-230; c.strokeStyle=CI_FAUX; c.lineWidth=6; c.beginPath(); c.moveTo(x1+14,y); c.lineTo(x2-14,y);
         c.moveTo(x1+34,y-18); c.lineTo(x1+14,y); c.lineTo(x1+34,y+18); c.moveTo(x2-34,y-18); c.lineTo(x2-14,y); c.lineTo(x2-34,y+18); c.stroke();
-        ecrire(c,'Parallèles :',DE_XR,300,56,CRAIE.faux); ecrire(c,'pas de croisement',DE_XR,365,48,CRAIE.faux); }
+        ecrire(c,'Parallèles :',DE_XR,300,56,CRAIE.faux); ecrire(c,'pas de',DE_XR,360,52,CRAIE.faux); ecrire(c,'croisement',DE_XR,415,52,CRAIE.faux); }  // sur deux lignes : ne déborde plus du tableau
       if(T>=tCentre) ecrire(c,'Pas de centre !',DE_XR,490,62*zoom(T,tCentre,.4),CRAIE.faux);
       tab.maj(); return; }
     if(T<ouf){ /* la réponse : il faut trois points non alignés */
@@ -79,7 +79,7 @@ FILMS['defi']=function(outils){
     ...suiteDe(tra,60,62,[a0('Je vais tracer un cercle'),a0('qui passe par les trois !')]),
     ...suiteDe(q,60,62,[a1('Médiatrice du premier segment…'),a1('médiatrice du deuxième…')],[a1('Elles ne se croisent pas !')],[a1('Je n’ai pas de centre !')])];
   qd('Question !');
-  const phraseQ=[qd('Trois points sont alignés. Combien'),qd('de cercles passent par les trois ?')];
+  const phraseQ=[qd('Trois points sont alignés.'),qd('Combien de cercles'),qd('passent par les trois ?')];
   const tq=k=>mq(k)-q;
   const choix=[['un seul',tq(12),tq(14)],['deux',tq(15),tq(16)],['aucun',tq(17),tq(18)]];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];

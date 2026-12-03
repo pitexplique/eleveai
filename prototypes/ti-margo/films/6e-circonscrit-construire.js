@@ -86,9 +86,9 @@ FILMS['construire']=function(outils){
   qd('Question !');
   const phraseQ=[qd('Où faut-il piquer le compas pour'),qd('passer par les trois sommets ?')];
   const tq=k=>mq(k)-q;
-  const choix=[['au point commun des médiatrices',tq(12),tq(17)],['au hasard dans le triangle',tq(18),tq(23)],['sur un sommet',tq(24),tq(27)]];
+  const choix=[['au point commun<br>des médiatrices',tq(12),tq(17)],['au hasard<br>dans le triangle',tq(18),tq(23)],['sur un sommet',tq(24),tq(27)]];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
-  dr.saute(2); const rep=[dr('Le point commun des médiatrices'),dr('est à égale distance des trois sommets.')];
+  dr.saute(2); const rep=[dr('Le point commun des médiatrices'),dr('est à égale distance'),dr('des trois sommets.')];
   groupes.push(
     ...suiteDe(ouf,60,62,[dr('C’est le centre du'),dr('cercle circonscrit.')]),
     ...suiteDe(com,60,62,[a3('Deux médiatrices,'),a3('je pique au croisement,')],[a3('j’écarte jusqu’à A…')],[a3('Le cercle passe par A, B et C.'),a3('Parfait !')]),
