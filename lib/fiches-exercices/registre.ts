@@ -836,6 +836,8 @@ export const FICHES_EXERCICES_REGISTRE: Record<string, FicheExercicesEntry> = {
     titre: "Ratios, pourcentages et coefficient : 20 exercices corrigés",
     resume:
       "Écrire et simplifier un ratio, partager selon un ratio, prendre un pourcentage, écrire une part en pourcentage, passer d'une hausse ou d'une baisse au coefficient multiplicateur. Une forêt, des tirs au but, des soldes, une pâte sablée, les oiseaux d'un étang, le budget d'une sortie. La barre des parts dessinée.",
+    // 03/12/2026 : la fiche de cours des pourcentages 5e est rangée sous `pourcentages`.
+    aussiPour: ["pourcentages"],
   },
   "maths/5e/litteral-calcul": {
     titre: "Le calcul littéral : 20 exercices corrigés",
