@@ -15,6 +15,26 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from symetrie_6e_commun import *  # noqa: E402,F403
+import symetrie_6e_commun as _socle  # noqa: E402
+
+
+def _base_sans_ligature(t):
+    """(HD du 03/12) Ligne de base pour `regulariser_lignes` du socle, qui saute une ligne dont le nombre de glyphes
+    diffère du nombre de lettres : une ligature (« fi » de « figure(s) », « ffi » de « suffit ») la fait retomber sur
+    le BAS de la boîte, jambage compris, et l'interligne devient irrégulier. Ici on lit la première lettre sans jambage
+    AVANT tout « f » (avant une ligature, glyphes et lettres se correspondent)."""
+    parts = [t] if isinstance(t, Text) else [m for m in t.submobjects if isinstance(m, Text)]
+    for p in parts:
+        lettres = [c for c in getattr(p, "text", "") if not c.isspace()]
+        for m, c in zip(p.submobjects, lettres):
+            if c == "f":
+                break
+            if c not in "gjpqyçQ,;()[]/|'’":
+                return m.get_bottom()[1]
+    return t.get_bottom()[1]
+
+
+_socle._base_ligne = _base_sans_ligature   # (dans CET épisode seulement : le socle n'est pas modifié)
 
 
 def papillon(c, s=1.0, droite_haut=0.0, gauche_c=FIG_C, droite_c=IMG_C):
