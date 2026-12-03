@@ -65,6 +65,10 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
 - [x] 03/12 4 h 45 : épisodes 10 soupeser (332767428 + 312db7aaa) et 11 masses (ac5e3796c + f1b1f7558) écrits, HD relues (2 retouches refaites), BRANCHÉS 5c66c122a.
   R2 `10-ce1-soupeser`, `11-ce1-masses` (12 fichiers, 0 différence) ; dates 23/02 et 24/02/2028. LOT 3 COMPLET (22/22). Rien poussé.
   ⚠ Coach : les micros ce1_masse_soupeser et ce1_masse_comparer ont déjà une vidéo (cp-masse-comparer, ce2-masse-comparer) : le script n'y touche pas.
-  À trancher avec Frédéric après le prochain push : remplacer par nos vidéos CE1 (recommandé, elles sont faites pour la micro) ou garder.
+  ✅ DÉCIDÉ par Frédéric (03/12) : « Oui, CE1 à la place ». ⏳ À FAIRE SEULEMENT APRÈS le prochain push (sur son ordre), Vercel en success et
+  /video/margo-lm-ce1-soupeser[-short], /video/margo-lm-ce1-masses[-short] en 200 : dans notion_ressources, remplacer les lignes cp-masse-comparer
+  et ce2-masse-comparer des micros CE1 ce1_masse_soupeser et ce1_masse_comparer SEULEMENT (ne pas toucher les micros CP et CE2), puis écrire le coach
+  de 10-11 et tester les liens. NB : `brancher-videos-coach.mjs --remplacer` ne les marque pas « ↻ » (essai à blanc du 03/12) : vérifier, sinon une
+  mise à jour ciblée de ces 4 lignes. Le chef d'orchestre réveille la session après le push.
 
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
