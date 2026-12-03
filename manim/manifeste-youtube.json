@@ -144526,6 +144526,167 @@
         "art-design",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "cm1-fraction-disque-lumiere",
+      "prioritaire": true,
+      "notionId": "fraction",
+      "microId": "fraction_equivalente",
+      "classe": "cm1",
+      "ceinture": "jaune",
+      "serie": "Maths CM1",
+      "type": "longue",
+      "fichier": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere.mp4",
+      "miniature": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-miniature.png",
+      "titre": "Comment obtenir une lumière blanche ? · Maths CM1",
+      "accroche": "À l'école, c'est la fête de toutes les fêtes. Six amis apportent chacun une couleur : rouge, orange, jaune, vert, bleu, violet. La maîtresse découpe un disque en parts égales, et on le fait tourner très vite…\n\nDans cette vidéo :\n• un disque en 6 parts égales : une part, c'est un sixième (1/6)\n• le disque tourne : nos yeux mélangent les couleurs, il paraît blanc\n• 12 parts égales, 2 parts chacun : deux douzièmes (2/12) ; 18 parts, 3 chacun : trois dix-huitièmes (3/18)\n• 1/6 = 2/12 = 3/18 : des fractions égales, chaque couleur garde la même place\n• si le rouge prend 4 parts sur 12, plus de place pour le vert : pas de blanc\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture jaune.\n\nÀ La Réunion, toutes les couleurs se mélangent : ensemble, elles font la lumière blanche.\n\nPour s'entraîner :\n• la série du coach sur les fractions égales : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple\n• le simulateur du disque de Newton : https://www.eleveai.fr/simulateur-lumiere-blanche\n\n🦎 Maths CM1, fractions, d'EleveAI.",
+      "chapitres": [
+        [
+          "00:00",
+          "Comment obtenir une lumière blanche ?"
+        ],
+        [
+          "00:04",
+          "La fête des six amis"
+        ],
+        [
+          "00:15",
+          "Six parts égales : un sixième"
+        ],
+        [
+          "00:27",
+          "Le disque tourne : blanc !"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Douze parts : deux douzièmes"
+        ],
+        [
+          "01:23",
+          "Dix-huit parts : trois dix-huitièmes"
+        ],
+        [
+          "01:33",
+          "Des fractions égales"
+        ],
+        [
+          "01:43",
+          "Il manque le vert"
+        ],
+        [
+          "01:53",
+          "Question 2"
+        ],
+        [
+          "02:26",
+          "Ce que tu as appris"
+        ],
+        [
+          "02:45",
+          "Toutes les couleurs se mélangent"
+        ]
+      ],
+      "tags": [
+        "lumière blanche",
+        "disque de Newton",
+        "couleurs",
+        "fractions égales",
+        "un sixième",
+        "douzièmes",
+        "parts égales",
+        "fractions",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture jaune",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Le disque a 6 parts égales. Une part est verte. Quelle fraction du disque est verte ?",
+          "choix": [
+            "1/2",
+            "6",
+            "1/6"
+          ],
+          "reponse": 2,
+          "explication": "Une part sur six parts égales : un sixième."
+        },
+        {
+          "t": "01:53",
+          "question": "Le disque a 12 parts égales. Combien de parts faut-il au bleu pour avoir un sixième du disque ?",
+          "choix": [
+            "2 parts",
+            "6 parts",
+            "1 part"
+          ],
+          "reponse": 0,
+          "explication": "Deux parts sur douze, deux douzièmes : c'est un sixième."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "cm1-fraction-disque-lumiere-short",
+      "prioritaire": true,
+      "notionId": "fraction",
+      "microId": "fraction_equivalente",
+      "classe": "cm1",
+      "ceinture": "blanche",
+      "serie": "Maths CM1",
+      "type": "short",
+      "renvoie_vers": "cm1-fraction-disque-lumiere",
+      "fichier": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-short.mp4",
+      "miniature": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-short-miniature.png",
+      "titre": "Comment obtenir une lumière blanche ? — CM1 #Shorts",
+      "accroche": "Ti Margo colorie 4 parts sur 12 en rouge, sa couleur préférée. Ses amis colorient le reste… mais il n'y a plus de place pour le vert ! Le disque tourne : pas de lumière blanche. Combien de parts pour chaque couleur ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avec 18 parts égales, combien de parts pour chaque couleur ? Réponds en commentaire !\n\n▶️ La vidéo complète : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple\n🌈 Le simulateur : https://www.eleveai.fr/simulateur-lumiere-blanche\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #fractions #cm1",
+      "tags": [
+        "lumière blanche",
+        "disque de Newton",
+        "couleurs",
+        "fractions égales",
+        "un sixième",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "fractions",
+        "maths",
+        "CM1",
+        "école",
+        "cycle 3",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:25",
+          "question": "6 couleurs, 12 parts égales : combien de parts pour chaque couleur ?",
+          "choix": [
+            "2 parts chacune",
+            "4 pour le rouge, 2 pour les autres",
+            "1 part chacune"
+          ],
+          "reponse": 0,
+          "explication": "Deux parts sur douze : deux douzièmes, c'est un sixième. Chaque couleur a la même place : le disque tourne… lumière blanche !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
     }
   ]
 }

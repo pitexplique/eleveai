@@ -8296,6 +8296,24 @@
   "youtube": null,
   "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple"
  },
+ "cm1-fraction-disque-lumiere": {
+  "fichier": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere.mp4",
+  "poster": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-miniature.png",
+  "vignette": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-miniature.vignette.webp",
+  "titre": "Comment obtenir une lumière blanche ? · Maths CM1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple"
+ },
+ "cm1-fraction-disque-lumiere-short": {
+  "fichier": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-short.mp4",
+  "poster": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-short-miniature.png",
+  "vignette": "cm1/maths/fractions/10-disque-lumiere/eleveai-maths-cm1-fraction-disque-lumiere-short-miniature.vignette.webp",
+  "titre": "Comment obtenir une lumière blanche ? — CM1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=cm1&matiere=maths&notion=fraction&microId=fraction_equivalente&display=simple"
+ },
  "cm1-frac-lire": {
   "fichier": "cm1/maths/fractions/01-lire/eleveai-maths-cm1-frac-lire.mp4",
   "poster": "cm1/maths/fractions/01-lire/eleveai-maths-cm1-frac-lire.png",
