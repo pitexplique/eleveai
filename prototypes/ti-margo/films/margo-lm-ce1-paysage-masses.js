@@ -129,9 +129,9 @@ FILMS['masses']=function(outils){
 
     if(T>=q1){ /* question 1 : trois sacs, A 2 kg, B 6 kg, C 4 kg */
       moulinLm11PE(c,T,{poussiere:false}); const enR=T>=r1;
-      [[75,2,tDeuxQ1,'A'],[225,6,tSixQ1,'B'],[375,4,tQuatreQ1,'C']].forEach(([x,n,t,L],k)=>{ if(T<tSacQ1-.2) return;
+      [[55,2,tDeuxQ1,'A'],[225,6,tSixQ1,'B'],[395,4,tQuatreQ1,'C']].forEach(([x,n,t,L],k)=>{ if(T<tSacQ1-.2) return;
         const lu=enR&&k===1&&T>=tB1?1:0;
-        sacLm11PE(c,x,590,145,360,{lueur:lu});
+        sacLm11PE(c,x,590,124,340,{lueur:lu});
         if(T>=t){ const z=enR&&k===1&&T>=tSix1r?1+.25*Math.max(0,Math.sin(Math.min(1,(T-tSix1r)/.8)*Math.PI)):zoom(T,t,.45); etiquetteME(c,kg(n),x,500,52,{z,coul:k===1&&lu?ROSE:BLEU}); }
         if(T>=mq1(L)) ecrire(c,L,x,650,62*zoom(T,mq1(L),.4),FONCE); });
       if(!enR&&T>=tLourdQ1) rondNombreE(c,'?',225,100,54,{z:zoom(T,tLourdQ1,.5),coul:ORANGE});
