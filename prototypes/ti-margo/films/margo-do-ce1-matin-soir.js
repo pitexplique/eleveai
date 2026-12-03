@@ -64,10 +64,10 @@ FILMS['matin-soir']=function(outils){
       if(T>=tNeufC) etiquetteME(c,H(9),528,250,96,{z:zoom(T,tNeufC,.45),coul:ROSE});
       if(T>=tMatinC) etiquetteME(c,'le matin',190,665,54,{z:zoom(T,tMatinC,.45),coul:BLEU});
       if(T>=tApresC) ecrire(c,'ou',375,665,50*zoom(T,tApresC,.4),'#212529');
-      if(T>=tApresC) etiquetteME(c,`l'après-midi${NBSP}?`,600,665,54,{z:zoom(T,tApresC,.45),coul:ORANGE});
+      if(T>=tApresC) etiquetteME(c,`l'après-midi${NBSP}?`,640,665,54,{z:zoom(T,tApresC,.45),coul:ORANGE});
       tab.maj(); return; }
 
-    if(T>=r){ /* la réponse : 4 + 12 = 16 */
+    if(T>=tQuatreR-.25){ /* la réponse : 4 + 12 = 16 (avant « Quatre », le four et « 16 h » restent) */
       cuisineDo3E(c);
       ligneDo3E(c,[['4',tQuatreR,ROSE],[' + ',tPlusR],['12',tDouzeR,BLEU],[' = ',tSeizeR],['16',tSeizeR,ROSE]],528,120,120,T);
       if(T>=tSeizeBR) etiquetteME(c,`${H(16)} =`,528,290,80,{z:zoom(T,tSeizeBR,.45),coul:'#212529'});
@@ -79,7 +79,7 @@ FILMS['matin-soir']=function(outils){
       cuisineDo3E(c);
       fourDo3E(c,60,170,380,420,H(16),1);
       if(T>=tSeizeQ) ecrire(c,H(16),750,330,230*zoom(T,tSeizeQ,.4),ROSE);
-      if(T>=tSeizeQ+1) rondNombreE(c,'?',750,560,60,{z:zoom(T,tSeizeQ+1,.5),coul:ORANGE});
+      if(T>=tSeizeQ+1&&T<r) rondNombreE(c,'?',750,560,60,{z:zoom(T,tSeizeQ+1,.5),coul:ORANGE});
       tab.maj(); return; }
 
     /* la cuisine : le four et son horloge, la table du goûter */
