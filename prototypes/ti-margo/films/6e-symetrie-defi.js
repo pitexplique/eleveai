@@ -49,7 +49,8 @@ FILMS['defi']=function(outils){
       if(T>=c6){ deCote(c,x,y+70,DE_XA,y+70,'6 cm',SY_EGAL,0,42); ecrire(c,'Un point à 6 cm',DE_XT,115,58*zoom(T,c6,.4),CRAIE.blanc); ecrire(c,'de l’axe',DE_XT,195,58,CRAIE.blanc); }
       if(T>=cDist){ c.save(); c.setLineDash([12,10]); segCraie(c,x,y,2*DE_XA-x,y,1,CRAIE.jaune,4); c.restore(); }
       tab.maj(); return; }
-    axeCraie(c,DE_XA,250,660,1,false,SY_AXE,6);
+    /* (HD du 03/12) réponse et « ouf » : l'axe s'arrête sous le rectangle, il coupait l'étiquette « 4 cm » */
+    axeCraie(c,DE_XA,250,T>=q?DE_YB+22:660,1,false,SY_AXE,6);
     if(T<q){ /* il colle le carré, ajoute l'image, compte 2 × 8 ; puis il fait le tour avec le doigt */
       if(T>=tColle){ const u=borne01((T-tColle)/.8); deCarre(c,DE_X0-(1-u)*180,SY_FIG,.5); }
       if(T>=t2&&T<tTour) deCote(c,DE_X0,DE_YB+40,DE_XA,DE_YB+40,'2 cm',SY_EGAL,0,42);
