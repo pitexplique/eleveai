@@ -215,7 +215,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         self.clear()
         self.add_mascotte()
         xa = -3.4
-        ax = axe_v(xa, -0.5, 3.2, nom="d")
+        ax = axe_v(xa, 0.2, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         u = 0.5   # 1 m = 0,5 unité
         y = 1.6
         b1 = banc(P(xa - 5 * u, y), 0.9)
@@ -273,7 +273,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         self.clear()
         self.add_mascotte()
         xa = -3.4
-        ax = axe_v(xa, -0.6, 3.2, nom="d")
+        ax = axe_v(xa, 0.2, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         a = 0.45   # 1 m = 0,45 unité ; le carré fait 4 m de côté
         x0, y0 = xa - 0.6 - 4 * a, 0.2
         car = VGroup(Square(side_length=4 * a, fill_color=FIG_C, fill_opacity=0.35, stroke_color=FIG_C,

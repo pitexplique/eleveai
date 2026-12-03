@@ -235,7 +235,7 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         self.clear()
         self.add_mascotte()
         xa = -3.4
-        ax = axe_v(xa, -0.5, 3.2, nom="d")
+        ax = axe_v(xa, 0.2, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         a, b = P(xa - 2.4, 2.6), P(xa - 0.9, 0.5)
         sg = segment(a, b, FIG_C, 7)
         lg = hors_audit(Text("7 cm", font_size=30, color=EGAL_C, weight=BOLD)).move_to(
@@ -304,7 +304,7 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         self.clear()
         self.add_mascotte()
         xa = -3.4
-        ax = axe_v(xa, -0.5, 3.2, nom="d")
+        ax = axe_v(xa, 0.2, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         o = P(xa - 2.6, 0.5)
         cot, arc = angle_v(o, 0, 40, 0.6, FIG_C, 6, 2.1)
         lab = hors_audit(Text("40°", font_size=30, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o, 20, 1.05))
