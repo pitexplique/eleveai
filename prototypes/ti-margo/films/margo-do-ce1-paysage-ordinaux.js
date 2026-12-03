@@ -102,24 +102,24 @@ FILMS['ordinaux']=function(outils){
       rueDo9PE(c); const enR=T>=r1;
       const e=enR?etageA(T,[[0,4],[tMonte1r,5]]):4;
       const lu={}; if(T>=tQuatQ1&&!(enR&&T>=tCinq1r)) lu[4]=1; if(enR&&T>=tCinq1r) lu[5]=1;
-      const yE=immeubleDo9PE(c,170,705,230,6,95,{lueurs:lu,fen:2});
-      nacelleDo9PE(c,170,705-e*95-8,.8,705-6*95-16,T);
-      if(T>=tQuatQ1) rangDO(c,4,390,yE(4),60,{carton:true,z:zoom(T,tQuatQ1,.45)});
+      const yE=immeubleDo9PE(c,110,705,360,6,95,{lueurs:lu,fen:3});
+      nacelleDo9PE(c,110,705-e*95-8,1.05,705-6*95-16,T);
+      if(T>=tQuatQ1) rangDO(c,4,425,yE(4),62,{carton:true,z:zoom(T,tQuatQ1,.45)});
       if(!enR){
-        if(T>=tMonteQ1){ const u=entreE(T,tMonteQ1,tEtageQ1); c.strokeStyle=ORANGE; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(310,yE(4)-20); c.lineTo(310,yE(4)-20-70*u); c.stroke();
-          if(u>=1){ c.fillStyle=ORANGE; c.beginPath(); c.moveTo(310,yE(5)-14); c.lineTo(292,yE(5)+12); c.lineTo(328,yE(5)+12); c.closePath(); c.fill(); } }
+        if(T>=tMonteQ1){ const u=entreE(T,tMonteQ1,tEtageQ1); c.strokeStyle=ORANGE; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(338,yE(4)-20); c.lineTo(338,yE(4)-20-70*u); c.stroke();
+          if(u>=1){ c.fillStyle=ORANGE; c.beginPath(); c.moveTo(338,yE(5)-14); c.lineTo(320,yE(5)+12); c.lineTo(356,yE(5)+12); c.closePath(); c.fill(); } }
         if(T>=tEtageQ1) etiquetteME(c,'+ 1 étage',240,48,44,{z:zoom(T,tEtageQ1,.45),coul:ORANGE});
-        if(T>=tOuQ1) rondNombreE(c,'?',395,yE(5),40,{z:zoom(T,tOuQ1,.5),coul:ORANGE}); }
+        if(T>=tOuQ1) rondNombreE(c,'?',425,yE(5),42,{z:zoom(T,tOuQ1,.5),coul:ORANGE}); }
       else {
-        if(T>=tCinq1r) rangDO(c,5,390,yE(5),60,{carton:true,z:zoom(T,tCinq1r,.45),lueur:1});
-        if(T>=tCinqB1r) rangDO(c,5,240,48,52,{suite:': cinquième',z:zoom(T,tCinqB1r,.45),coul:ROSE}); }
+        if(T>=tCinq1r) rangDO(c,5,425,yE(5),62,{carton:true,z:zoom(T,tCinq1r,.45),lueur:1});
+        if(T>=tCinqB1r){ const zc=zoom(T,tCinqB1r,.45); rangDO(c,5,415,400,60,{z:zc,coul:ROSE}); if(zc>0) ecrire(c,'cinquième',415,470,Math.round(42*Math.min(1.15,zc)),ROSE); } }
       tab.maj(); return; }
 
     if(T>=gr){ /* les grands nombres : 21 → 21ᵉ, 100 → 100ᵉ ; un très haut immeuble */
       rueDo9PE(c);
       const lu={}; if(T>=tUnieme3) lu[21]=1;
-      immeubleDo9PE(c,800,705,190,30,22.6,{lueurs:lu,fen:3});
-      if(T>=tUnieme3) rangDO(c,21,980,705-21.5*22.6,44,{carton:true,z:zoom(T,tUnieme3,.45)});
+      immeubleDo9PE(c,790,705,250,30,22.6,{lueurs:lu,fen:4});
+      if(T>=tUnieme3) rangDO(c,21,985,705-21.5*22.6,52,{carton:true,z:zoom(T,tUnieme3,.45)});
       if(T>=tVingt3) ecrire(c,'21',130,250,90*zoom(T,tVingt3,.4),FONCE);
       if(T>=tVingtB3) ecrire(c,'→',260,250,80*zoom(T,tVingtB3,.4),ORANGE);
       if(T>=tUnieme3) rangDO(c,21,400,250,90,{z:zoom(T,tUnieme3,.45),coul:ROSE});

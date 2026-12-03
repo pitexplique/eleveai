@@ -151,15 +151,15 @@ FILMS['calendrier']=function(outils){
     if(T>=q2){ /* question 2 : aujourd'hui vendredi ; après-demain ? */
       champDo7PE(c,T,{fleurs:false}); const enR=T>=r2;
       if(!enR){
-        if(T>=tAujQ2) etiquetteME(c,'aujourd\'hui',247,90,54,{z:zoom(T,tAujQ2,.45),coul:BLEU});
-        if(T>=tVenQ2) feuilleJourDo7PE(c,247,340,380,290,'vendredi',{z:zoom(T,tVenQ2,.45),coul:BLEU});
-        if(T>=tApdQ2) etiquetteME(c,`après-demain${NBSP}?`,247,610,54,{z:zoom(T,tApdQ2,.45),coul:ORANGE}); }
+        if(T>=tAujQ2) etiquetteME(c,'aujourd\'hui',210,90,60,{z:zoom(T,tAujQ2,.45),coul:BLEU});
+        if(T>=tVenQ2) feuilleJourDo7PE(c,210,345,470,320,'vendredi',{z:zoom(T,tVenQ2,.45),coul:BLEU});
+        if(T>=tApdQ2) etiquetteME(c,`après-demain${NBSP}?`,210,622,60,{z:zoom(T,tApdQ2,.45),coul:ORANGE}); }
       else { /* trois rangées : l'étiquette au-dessus, la feuille du jour dessous ; une flèche à droite d'une feuille à l'autre */
         const L=[['vendredi','aujourd\'hui',r2,r2,BLEU],['samedi','demain',tDemain2r,tSam2r,'#2b8a3e'],['dimanche','après-demain',tApd2r,tDim2r,ROSE]];
-        L.forEach(([j,lab,t,tj,co],i)=>{ const y0=44+i*226;
-          if(T>=t) etiquetteME(c,lab,220,y0,40,{z:zoom(T,t,.45),coul:co});
-          if(T>=Math.min(t,tj)) feuilleJourDo7PE(c,220,y0+112,290,140,j,{z:zoom(T,Math.min(t,tj),.45),coul:co,lueur:i===2&&T>=tDim2r?1:0});
-          if(i>0&&T>=t) flecheDo7PE(c,410,y0-226+112,410,y0+112,entreE(T,t-.1,t+.4)); }); }
+        L.forEach(([j,lab,t,tj,co],i)=>{ const y0=40+i*215;
+          if(T>=t) etiquetteME(c,lab,190,y0,46,{z:zoom(T,t,.45),coul:co});
+          if(T>=Math.min(t,tj)) feuilleJourDo7PE(c,190,y0+104,400,140,j,{z:zoom(T,Math.min(t,tj),.45),coul:co,lueur:i===2&&T>=tDim2r?1:0});
+          if(i>0&&T>=t) flecheDo7PE(c,440,y0-215+104,440,y0+104,entreE(T,t-.1,t+.4)); }); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : mardi 9 mai, une semaine plus tard */
@@ -168,14 +168,14 @@ FILMS['calendrier']=function(outils){
       if(T>=tNeufQ1) ent[9]=entreE(T,tNeufQ1,tNeufQ1+.7);
       if(enR){ for(let k=1;k<=7;k++){ const t=tSept1r+(k-1)*(tSeize1r-tSept1r)/7; if(T>=t) lu[9+k]=k===7?1:.7; }
         if(T>=tMardi1r) ent[16]=entreE(T,tMardi1r,tMardi1r+.7); }
-      grilleDo7PE(c,16,104,462,86,{titre:T>=tMaiQ1?'mai':'',n:31,lueurs:lu,entoure:ent});
+      grilleDo7PE(c,-92,98,600,80,{titre:T>=tMaiQ1?'mai':'',n:31,lueurs:lu,entoure:ent});
       if(!enR){
-        ligneDo7PE(c,[['mardi',tMardiQ1,BLEU],[` 9`,tNeufQ1,BLEU],[' mai',tMaiQ1,BLEU]],247,44,58,T,FONCE);
-        if(T>=tSemQ1) etiquetteME(c,'+ 1 semaine',190,682,48,{z:zoom(T,tSemQ1,.45),coul:ORANGE});
-        if(T>=tQuelQ1) rondNombreE(c,'?',410,682,44,{z:zoom(T,tQuelQ1,.5),coul:ORANGE}); }
+        ligneDo7PE(c,[['mardi',tMardiQ1,BLEU],[` 9`,tNeufQ1,BLEU],[' mai',tMaiQ1,BLEU]],208,44,58,T,FONCE);
+        if(T>=tSemQ1) etiquetteME(c,'+ 1 semaine',150,652,48,{z:zoom(T,tSemQ1,.45),coul:ORANGE});
+        if(T>=tQuelQ1) rondNombreE(c,'?',372,652,44,{z:zoom(T,tQuelQ1,.5),coul:ORANGE}); }
       else {
-        ligneDo7PE(c,[['9',tNeuf1r,BLEU],[' + ',tPlus1r],['7',tSeptB1r,ORANGE],[' = ',tSeize1r],['16',tSeize1r,ROSE]],247,44,64,T,FONCE);
-        if(T>=tMardi1r) etiquetteME(c,'mardi 16',247,682,52,{z:zoom(T,tMardi1r,.45),coul:ROSE,lueur:1}); }
+        ligneDo7PE(c,[['9',tNeuf1r,BLEU],[' + ',tPlus1r],['7',tSeptB1r,ORANGE],[' = ',tSeize1r],['16',tSeize1r,ROSE]],208,44,64,T,FONCE);
+        if(T>=tMardi1r) etiquetteME(c,'mardi 16',208,652,52,{z:zoom(T,tMardi1r,.45),coul:ROSE,lueur:1}); }
       tab.maj(); return; }
 
     if(T>=an){ /* une année = 12 mois : les douze pages en éventail */

@@ -130,7 +130,7 @@ FILMS['duree-defi']=function(outils){
     if(T>=q1){ /* question 1 : les pots refroidissent 30 min à partir de 11 h 15 */
       atelierDo8PE(c); const enR=T>=r1;
       if(!enR){
-        if(T>=tPotsQ1-.2) [80,190,300,410].forEach((x,k)=>potDo8PE(c,x,600,92,{T,fume:Math.max(0,1-(T-tPotsQ1)/14)}));
+        if(T>=tPotsQ1-.2) [-20,115,250,385].forEach((x,k)=>potDo8PE(c,x,620,122,{T,fume:Math.max(0,1-(T-tPotsQ1)/14)}));
         if(T>=tOnzeQ1) etiquetteME(c,h(11,15),247,70,64,{z:zoom(T,tOnzeQ1,.45),coul:BLEU});
         if(T>=tTrenteQ1) etiquetteME(c,`+ ${mn(30)}`,247,180,64,{z:zoom(T,tTrenteQ1,.45),coul:ORANGE});
         if(T>=tFroidsQ1) rondNombreE(c,'?',247,290,50,{z:zoom(T,tFroidsQ1,.5),coul:ORANGE}); }

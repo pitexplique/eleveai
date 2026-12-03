@@ -92,9 +92,9 @@ FILMS['motif']=function(outils){
         rangDO(c,7,X2(6)+170,Y2(6),60,{carton:true,z:zoom(T,tSeptQ2,.45)}); }
       if(enR){ if(T>=tTrois2) entoureDo13E(c,X2(0),X2(2),Y2(0),A2,ORANGE,entreE(T,tTrois2,tTrois2+.7));
         if(T>=tSix2) entoureDo13E(c,X2(3),X2(5),Y2(3),A2,ORANGE,entreE(T,tSix2,tSix2+.7));
-        if(T>=tTrois2) etiquetteME(c,'le motif : 3',X2(1),62,42,{z:zoom(T,tTrois2,.45),coul:ORANGE});
-        for(let i=0;i<6;i++) if(T>=tSix2) ecrire(c,String(i+1),X2(i),Y2(i)+97,40*zoom(T,tSix2+i*.08,.4),'#495057');
-        if(T>=tSept2) ecrire(c,'7',X2(6),Y2(6)+97,40*zoom(T,tSept2,.4),'#e03131'); }
+        if(T>=tTrois2) etiquetteME(c,'le motif : 3',X2(1),62,52,{z:zoom(T,tTrois2,.45),coul:ORANGE});
+        for(let i=0;i<6;i++) if(T>=tSix2) ecrire(c,String(i+1),X2(i),Y2(i)+94,50*zoom(T,tSix2+i*.08,.4),'#495057');
+        if(T>=tSept2) ecrire(c,'7',X2(6),Y2(6)+94,50*zoom(T,tSept2,.4),'#e03131'); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : bleu, blanc… le 12ᵉ ? (rangées de quatre) */

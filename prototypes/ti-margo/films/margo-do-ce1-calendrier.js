@@ -79,7 +79,7 @@ FILMS['calendrier']=function(outils){
     if(enR){ if(T>=tJeu) lu[3]=1; if(T>=tVen) lu[4]=1; if(T>=tSam) lu[5]=1;
       if(T>=tUn) sous[3]='1'; if(T>=tDeux) sous[4]='2'; if(T>=tTrois) sous[5]='3'; }
     const ent={}; if(T>=tMer0) ent[2]=entreE(T,tMer0,tMer0+.7);
-    const dess={}; if(T>=tSam0) dess[5]=(c,x,y)=>gateauDo7E(c,x,y,64,{T,z:zoom(T,tSam0,.5)});
+    const dess={}; if(T>=tSam0) dess[5]=(c,x,y)=>gateauDo7E(c,x,y-4,86,{T,z:zoom(T,tSam0,.5)});
     if(T>=finTitre) semaineColDo7E(c,200,640,74,94,{vis:i=>zoom(T,finTitre+i*.08,.4),lueurs:lu,entoure:ent,dessins:dess,sous});
     /* les mots à droite des cases */
     if(T>=tAuj0) etiquetteME(c,'aujourd\'hui',860,74+2*94,46,{z:zoom(T,tAuj0,.45),coul:'#1c7ed6'});

@@ -8,7 +8,7 @@
 
 /* Le parc : le ciel, l'herbe */
 function parcDo12E(c){ const g=c.createLinearGradient(0,0,0,720); g.addColorStop(0,'#a5d8ff'); g.addColorStop(1,'#e7f5ff'); c.fillStyle=g; c.fillRect(0,0,1056,720);
-  c.fillStyle='rgba(255,255,255,.9)'; for(const [x,y,r] of [[620,70,34],[662,58,44],[708,74,32]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
+  c.fillStyle='rgba(255,255,255,.9)'; for(const [x,y,r] of [[130,72,34],[172,60,44],[218,76,32]]){ c.beginPath(); c.arc(x,y,r,0,7); c.fill(); }
   c.fillStyle='#8ce99a'; c.fillRect(0,560,1056,160); c.fillStyle='#69db7c'; for(let x=10;x<1056;x+=46){ c.beginPath(); c.moveTo(x,600); c.lineTo(x+8,584); c.lineTo(x+16,600); c.fill(); } }
 /* Le toboggan : l'échelle en xE (du sol yS jusqu'à la plateforme yP), la glissière qui descend vers la gauche */
 function tobogganDo12E(c,xE,yS,yP){ c.strokeStyle='#e03131'; c.lineWidth=12; c.lineCap='round';
@@ -46,7 +46,7 @@ FILMS['devant']=function(outils){
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tDixC=mc('dixième'), tCombienC=mc('combien'), tDis=mc('Dis-le');
   const finTitre=tTob0-.5;
   const ORANGE='#e67700', ROSE='#c2255c', VERT='#2b8a3e';
-  const GX=i=>300+i*121, GY=665;
+  const GX=i=>300+i*121, GY=640;
 
   function dessiner(T){ const c=tab.c; tab.effacer(); parcDo12E(c);
     if(T>=com){ /* à toi : une file de dix */
@@ -65,7 +65,7 @@ FILMS['devant']=function(outils){
     for(let i=0;i<5;i++) enfantE(c,GX(i),GY,1.25,{k:i,T,lueur:enR&&T>=tCinqR+i*.15?1:0});
     copainE(c,'margo',GX(5)-6,GY,2,!enR&&T>=tSix0?.8:0);
     if(T>=tFile0||T>=q) flecheDo12E(c,960,300,250,'devant',{z:T<q?zoom(T,tFile0+.6,.45):1,u:T<q?entreE(T,tFile0,tFile0+.6):1});
-    if(T>=tSix0) rangDO(c,6,GX(5)-6,694,54,{carton:true,z:zoom(T,tSix0,.45)});
+    if(T>=tSix0) rangDO(c,6,GX(5)-6,674,50,{carton:true,z:zoom(T,tSix0,.45)});
     if(T>=q&&!enR&&T>=tMoiQ) rondNombreE(c,'?',880,110,46,{z:zoom(T,tMoiQ,.5),coul:ORANGE});
     if(enR){ if(T>=tCompteR) etiquetteME(c,'pas moi',GX(5)-30,318,48,{z:zoom(T,tCompteR,.45),coul:ORANGE});
       calculDo12E(c,[['6',tSixR],['−',tMoinsR],['1',tUnR],['=',tCinqR],['5',tCinqR]],760,90,92,VERT,T); }

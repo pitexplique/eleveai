@@ -95,7 +95,7 @@ FILMS['devant']=function(outils){
   /* le grand décor : l'étal de -170 à 120, Lucie en x 190, la file de 330 à 890 (pas de 140) */
   const GX=i=>335+i*170, GY=660, GS=1.3;
   /* le petit décor des questions (x < 515) : l'étal coupé au bord, la file serrée */
-  const PY=655;
+  const PY=620;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
@@ -109,35 +109,35 @@ FILMS['devant']=function(outils){
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : six personnes devant Jade */
-      boutiqueDo12PE(c); etalDo12PE(c,-170,40,440,T); const enR=T>=r2, X=i=>48+i*70;
-      flecheDo12PE(c,505,40,270,'devant',{z:zoom(T,q2+.3,.45),u:entreE(T,q2+.3,q2+.9)});
-      for(let i=0;i<6;i++) personneDo12PE(c,X(i),PY,.85,{k:i+2,robe:i===2||i===4,lueur:enR?(T>=tSix2?.6:0):(T>=tSixQ2?.45:0)});
+      boutiqueDo12PE(c); etalDo12PE(c,-170,-72,440,T); const enR=T>=r2, X=i=>-28+i*80;
+      flecheDo12PE(c,505,-40,270,'devant',{z:zoom(T,q2+.3,.45),u:entreE(T,q2+.3,q2+.9)});
+      for(let i=0;i<6;i++) personneDo12PE(c,X(i),PY,.92,{k:i+2,robe:i===2||i===4,lueur:enR?(T>=tSix2?.6:0):(T>=tSixQ2?.45:0)});
       enfantE(c,X(6),PY,1,{k:1,T,lueur:enR&&T>=tJade2?1:0});
-      if(T>=tSixQ2&&!enR){ etiquetteME(c,'6 devant',X(2.5),375,46,{z:zoom(T,tSixQ2,.45),coul:BLEU}); }
-      if(T>=tJadeQ2) etiquetteME(c,'Jade',X(6)-14,402,40,{z:zoom(T,tJadeQ2,.45),coul:ROSE});
+      if(T>=tSixQ2&&!enR){ etiquetteME(c,'6 devant',X(2.5),330,46,{z:zoom(T,tSixQ2,.45),coul:BLEU}); }
+      if(T>=tJadeQ2) etiquetteME(c,'Jade',X(6)-14,366,40,{z:zoom(T,tJadeQ2,.45),coul:ROSE});
       if(enR){ calculDo12PE(c,[['6',tSixB2],['+',tPlus2],['1',tUn2],['=',tSept2],['7',tSept2]],260,90,84,VERT,T);
-        if(T>=tSeptieme2) rangDO(c,7,X(6),694,46,{carton:true,z:zoom(T,tSeptieme2,.45),lueur:1}); }
+        if(T>=tSeptieme2) rangDO(c,7,X(6),662,46,{carton:true,z:zoom(T,tSeptieme2,.45),lueur:1}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : Tom est 8ᵉ */
-      boutiqueDo12PE(c); etalDo12PE(c,-170,40,440,T); const enR=T>=r1, X=i=>45+i*62;
-      flecheDo12PE(c,505,40,270,'devant',{z:zoom(T,q1+.3,.45),u:entreE(T,q1+.3,q1+.9)});
-      for(let i=0;i<7;i++){ const ts=tSept1+i*.12; personneDo12PE(c,X(i),PY,.75,{k:i,robe:i===1||i===5,lueur:enR&&T>=ts?.7:0}); }
+      boutiqueDo12PE(c); etalDo12PE(c,-170,-72,440,T); const enR=T>=r1, X=i=>-28+i*72;
+      flecheDo12PE(c,505,-40,270,'devant',{z:zoom(T,q1+.3,.45),u:entreE(T,q1+.3,q1+.9)});
+      for(let i=0;i<7;i++){ const ts=tSept1+i*.12; personneDo12PE(c,X(i),PY,.82,{k:i,robe:i===1||i===5,lueur:enR&&T>=ts?.7:0}); }
       enfantE(c,X(7),PY,.9,{k:4,T,lueur:!enR&&T>=tHuitQ1?.6:0});
-      if(T>=tTomQ1) etiquetteME(c,'Tom',X(7)-14,420,40,{z:zoom(T,tTomQ1,.45),coul:ROSE});
-      if(T>=tHuitQ1) rangDO(c,8,X(7)-6,694,46,{carton:true,z:zoom(T,tHuitQ1,.45)});
-      if(enR){ if(T>=tPas1) etiquetteME(c,'pas Tom',X(7)-30,356,36,{z:zoom(T,tPas1,.45),coul:ORANGE});
+      if(T>=tTomQ1) etiquetteME(c,'Tom',X(7)-14,385,40,{z:zoom(T,tTomQ1,.45),coul:ROSE});
+      if(T>=tHuitQ1) rangDO(c,8,X(7)-6,662,46,{carton:true,z:zoom(T,tHuitQ1,.45)});
+      if(enR){ if(T>=tPas1) etiquetteME(c,'pas Tom',X(7)-30,322,36,{z:zoom(T,tPas1,.45),coul:ORANGE});
         calculDo12PE(c,[['8',tHuit1],['−',tMoins1],['1',tUn1],['=',tSept1],['7',tSept1]],260,90,84,VERT,T); }
       else if(T>=tDevantQ1) rondNombreE(c,'?',260,100,44,{z:zoom(T,tDevantQ1,.5),coul:ORANGE});
       tab.maj(); return; }
 
     /* le grand décor : la poissonnerie, l'étal, Lucie, la file */
-    boutiqueDo12PE(c); etalDo12PE(c,-170,90,470,T); lucieDo12PE(c,175,GY,1.25,T);
+    boutiqueDo12PE(c); lucieDo12PE(c,30,GY,1.25,T); etalDo12PE(c,-170,130,470,T);
     if(T<en){ /* la file de Ti Margo : 4 clients, puis lui (le 5ᵉ) */
       const lu=i=>{ if(T<dv) return 0; if(T>=tCinqB2) return .6; return T>=tN2[i]?.75:0; };
       for(let i=0;i<4;i++) personneDo12PE(c,GX(i),GY,GS,{k:i,robe:i===1||i===3,lueur:lu(i)});
       copainE(c,'margo',GX(4),GY,2.05,(T>=tCinq1&&T<dv)||(T>=dv&&T<tCompte2)?.9:0);
-      if(T>=tLucie0&&T<rg) etiquetteME(c,'Lucie',175,250,50,{z:zoom(T,tLucie0,.45),coul:ROSE});
+      if(T>=tLucie0&&T<rg) etiquetteME(c,'Lucie',30,250,50,{z:zoom(T,tLucie0,.45),coul:ROSE});
       if(T>=tClients0) flecheDo12PE(c,1000,300,170,'devant',{z:T<rg?zoom(T,tClients0+.6,.45):1,u:T<rg?entreE(T,tClients0,tClients0+.6):1});
       if(T>=tCinq1) rangDO(c,5,GX(4),694,52,{carton:true,z:zoom(T,tCinq1,.45),lueur:T>=tCinqP2&&T<tCompte2?1:0});
       if(T>=dv){ tN2.forEach((t,i)=>{ if(T>=t) etiquetteME(c,String(i+1),GX(i),694,46,{z:zoom(T,t,.45),coul:BLEU}); });

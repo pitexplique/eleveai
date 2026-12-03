@@ -33,6 +33,8 @@ function coureurDo9E(c,x,y,s,{coul='#e64980',peau='#c68642',fille=true,dossard='
   c.fillStyle='#212529'; c.beginPath(); c.arc(-10,-150,4,0,7); c.arc(10,-150,4,0,7); c.fill();
   c.strokeStyle='#7f3b1d'; c.lineWidth=3; c.beginPath(); c.arc(0,-140,9,.15*Math.PI,.85*Math.PI); c.stroke();
   c.restore(); }
+/* Le dossard blanc de Ti Margo (dessiné sur le ventre de copainE 'margo') : (x, y) = les pieds ; s = l'échelle de copainE */
+function dossardDo9E(c,x,y,s){ c.save(); c.fillStyle='#fff'; c.strokeStyle='#868e96'; c.lineWidth=2; c.beginPath(); c.roundRect(x-17*s,y-92*s,34*s,26*s,4); c.fill(); c.stroke(); c.restore(); }
 /* Le podium : marche du milieu (1), de gauche (2), de droite (3) ; renvoie le haut de chaque marche */
 function podiumDo9E(c,x,yBas,w){ const m=[[0,w*.5],[-1,w*.34],[1,w*.22]], dw=w/3;
   const res={}; m.forEach(([p,h],i)=>{ const xx=x+p*dw-dw/2; c.fillStyle=['#ffd43b','#dee2e6','#e8b98a'][i]; c.strokeStyle='#868e96'; c.lineWidth=4;
@@ -73,16 +75,16 @@ FILMS['ordinaux']=function(outils){
       crossDo9E(c,null);
       const p=podiumDo9E(c,528,690,660);
       coureurDo9E(c,p[1][0],p[1][1],1.55,{dossard:' ',lueur:T>=tPremR&&T<tDeuxR?1:0});
-      copainE(c,'margo',p[2][0],p[2][1],1.35,T>=tDeuxR?1:0);
-      if(T>=tPremR) rangDO(c,1,p[1][0],p[1][1]+90,80,{fem:true,z:zoom(T,tPremR,.45),carton:true});
-      if(T>=tDeuxR) rangDO(c,2,p[2][0],p[2][1]+70,80,{z:zoom(T,tDeuxR,.45),carton:true,lueur:T>=tDeux2R?1:0});
+      copainE(c,'margo',p[2][0],p[2][1],1.35,T>=tDeuxR?1:0); dossardDo9E(c,p[2][0],p[2][1],1.35);
+      if(T>=tPremR) rangDO(c,1,p[1][0],p[1][1]+100,80,{fem:true,z:zoom(T,tPremR,.45),carton:true});
+      if(T>=tDeuxR) rangDO(c,2,p[2][0],p[2][1]+100,80,{z:zoom(T,tDeuxR,.45),carton:true,lueur:T>=tDeux2R?1:0});
       tab.maj(); return; }
 
     /* l'arrivée : la fille passe la ligne, je suis juste derrière */
     const xL=600; crossDo9E(c,xL);
     const u=douxE(entreE(T,finTitre,tPrem0+.4)), k=T*9;
     coureurDo9E(c,340+420*u,645,2.1,{dossard:' ',k:u<1?k:0});
-    copainE(c,'margo',110+360*u,645,2,0);
+    copainE(c,'margo',110+360*u,645,2,0); dossardDo9E(c,110+360*u,645,2);
     if(T>=tArr0) etiquetteME(c,'moi',110+360*u,268,46,{z:zoom(T,tArr0,.45),coul:'#2b8a3e'});
     if(T>=tPrem0) etiquetteME(c,'la première',340+420*u,212,46,{z:zoom(T,tPrem0,.45),coul:ROSE});
     if(T>=q&&T>=tPlaceQ) rondNombreE(c,'?',510-380*0+0,90,56,{z:zoom(T,tPlaceQ,.5),coul:ORANGE});

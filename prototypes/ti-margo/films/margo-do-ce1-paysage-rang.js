@@ -100,7 +100,7 @@ FILMS['rang']=function(outils){
   /* le grand décor (accroche → autre bout) : la porte à gauche, six boxes de 140 */
   const GX0=146, GW=136;
   /* le petit décor des questions (x < 520, la carte commence vers 530) : porte de 8 à 50, six boxes de 76 */
-  const PX0=56, PW=76;
+  const PX0=-44, PW=92;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris */
@@ -110,22 +110,22 @@ FILMS['rang']=function(outils){
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : six boxes, le dernier */
-      ecurieDo10PE(c); porteDo10PE(c,8,50,230,640); const enR=T>=r2;
+      ecurieDo10PE(c); porteDo10PE(c,-100,-56,230,640); const enR=T>=r2;
       const lu=i=>enR&&T>=tSix2r?(T>=tSix2r+i*((tSixieme2r-tSix2r)/6)?(i===5&&T>=tSixieme2r?1:.7):0):0;
-      const px=boxesDo10PE(c,PX0,PW,250,450,640,{lu,s:1.25,entoure:(!enR&&T>=tDernQ2)||(enR&&T>=tDern2r)?5:-1});
-      flecheDo10PE(c,14,230,166,'départ',{z:zoom(T,T>=tPorteQ2&&!enR?tPorteQ2:q2+.3,.45),taille:40});
+      const px=boxesDo10PE(c,PX0,PW,240,470,640,{lu,s:1.55,entoure:(!enR&&T>=tDernQ2)||(enR&&T>=tDern2r)?5:-1});
+      flecheDo10PE(c,-90,150,166,'départ',{z:zoom(T,T>=tPorteQ2&&!enR?tPorteQ2:q2+.3,.45),taille:40});
       if(!enR){ if(T>=tSixQ2) etiquetteME(c,'6 boxes',390,70,50,{z:zoom(T,tSixQ2,.45),coul:BLEU}); }
       else { if(T>=tSix2r) etiquetteME(c,'6 boxes',390,70,50,{coul:BLEU});
-        if(T>=tSixieme2r) rangDO(c,6,px(5),688,52,{z:zoom(T,tSixieme2r,.45),lueur:1}); }
+        if(T>=tSixieme2r) rangDO(c,6,px(5),562,52,{carton:true,z:zoom(T,tSixieme2r,.45),lueur:1}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : depuis la porte, le cinquième box */
-      ecurieDo10PE(c); porteDo10PE(c,8,50,230,640); const enR=T>=r1;
+      ecurieDo10PE(c); porteDo10PE(c,-100,-56,230,640); const enR=T>=r1;
       const lu=i=>enR&&T>=tP1r[i]?(i===4?1:.7):0;
-      const px=boxesDo10PE(c,PX0,PW,250,450,640,{lu,s:1.25});
-      flecheDo10PE(c,14,230,166,'départ',{z:enR?(T>=tPorteR1?1.15-.15*Math.min(1,(T-tPorteR1)/.5):1):zoom(T,T>=tPorteQ1?tPorteQ1:q1+.3,.45),taille:40});
+      const px=boxesDo10PE(c,PX0,PW,240,470,640,{lu,s:1.55});
+      flecheDo10PE(c,-90,150,166,'départ',{z:enR?(T>=tPorteR1?1.15-.15*Math.min(1,(T-tPorteR1)/.5):1):zoom(T,T>=tPorteQ1?tPorteQ1:q1+.3,.45),taille:40});
       if(!enR){ if(T>=tCinqQ1){ rangDO(c,5,350,70,54,{suite:'box',carton:true,z:zoom(T,tCinqQ1,.45)}); rondNombreE(c,'?',488,70,34,{z:zoom(T,tCinqQ1+.4,.5),coul:ORANGE}); } }
-      else { tP1r.forEach((t,i)=>{ if(T>=t) rangDO(c,i+1,px(i),688,i===0?46:50,{z:zoom(T,t,.45),lueur:i===4&&T>=tRoux1r?1:0}); });
+      else { tP1r.forEach((t,i)=>{ if(T>=t) rangDO(c,i+1,px(i),562,i===0?44:50,{carton:true,z:zoom(T,t,.45),lueur:i===4&&T>=tRoux1r?1:0}); });
         if(T>=tRoux1r) etiquetteME(c,'le roux',370,70,52,{z:zoom(T,tRoux1r,.45),coul:'#d9480f',lueur:1}); }
       tab.maj(); return; }
 

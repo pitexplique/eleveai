@@ -63,7 +63,7 @@ FILMS['motif']=function(outils){
       if(lu) ecrire(c,String(i+1),PX_DO13(i),PY_DO13(i)+88,60*zoom(T,tRangs[k],.4),ROSE); }
     if(T>=q&&!enR&&T>=tQuinzQ){ perleDo13E(c,PX_DO13(14),PY_DO13(14),PR_DO13,'?',{z:zoom(T,tQuinzQ,.45)});
       rangDO(c,15,640,PY_DO13(14),72,{suite:'perle',carton:true,z:zoom(T,tQuinzQ,.45)}); }
-    if(enR&&T>=tQuinzR) rangDO(c,15,520,52,60,{suite:': rose',carton:true,z:zoom(T,tQuinzR,.45),lueur:T>=tRoseR?1:0});
+    if(enR&&T>=tQuinzR) rangDO(c,15,760,PY_DO13(14),66,{suite:': rose',carton:true,z:zoom(T,tQuinzR,.45),lueur:T>=tRoseR?1:0});
     tab.maj();
   }
 

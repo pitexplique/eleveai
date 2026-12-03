@@ -34,11 +34,11 @@ function moutonDo11PE(c,x,y,s,{noir=false,num=null,zNum=1,lNum=0,lueur=0,T=0,k=0
   c.fillStyle=laine; c.beginPath(); c.arc(-74,-122,12,0,7); c.fill();
   c.fillStyle='#fff'; c.beginPath(); c.arc(-88,-100,5,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(-89,-100,2.6,0,7); c.fill();
   c.restore();
-  if(num!==null&&zNum>0){ const k2=Math.min(1.15,zNum), cx=x-64*s, cy=y+bob-52*s, r=26*k2;
+  if(num!==null&&zNum>0){ const k2=Math.min(1.15,zNum), cx=x-64*s, cy=y+bob-52*s, r=32*k2;
     c.strokeStyle='#e03131'; c.lineWidth=4; c.beginPath(); c.moveTo(x-80*s,y+bob-78*s); c.lineTo(cx,cy-r); c.stroke();
     if(lNum>0){ c.fillStyle=`rgba(255,212,59,${.7*Math.min(1,lNum)})`; c.beginPath(); c.arc(cx,cy,r+14,0,7); c.fill(); }
     c.fillStyle='#fcc419'; c.strokeStyle='#e67700'; c.lineWidth=4; c.beginPath(); c.arc(cx,cy,r,0,7); c.fill(); c.stroke();
-    ecrire(c,String(num),cx,cy+2,Math.round(36*k2),'#212529'); } }
+    ecrire(c,String(num),cx,cy+2,Math.round(44*k2),'#212529'); } }
 /* Elias, le berger : (x, y) = les pieds ; chapeau, gilet, bâton recourbé */
 function eliasDo11PE(c,x,y,s,T=0){ c.save(); c.translate(x,y); c.scale(s,s); const peau='#c68642';
   c.strokeStyle='#8a5a2b'; c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(-58,0); c.lineTo(-58,-300); c.arc(-40,-300,18,Math.PI,0); c.stroke();
@@ -87,9 +87,9 @@ FILMS['file']=function(outils){
   const NUMS=[7,3,9,5,1,4], NUMS_Q1=[8,4,6,2,9];
 
   /* le grand décor : la barrière en x 70, six moutons de 210 à 900 (pas de 136) */
-  const GX=i=>190+i*150, GY=640, GS=1.25;
+  const GX=i=>170+i*150, GY=610, GS=.8;
   /* le petit décor des questions (x < 520) : la barrière en x 40, cinq moutons (pas de 92) */
-  const PX=i=>100+i*86, PY=630, PS=.95;
+  const PX=i=>42+i*104, PY=580, PS=.7;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
@@ -100,19 +100,19 @@ FILMS['file']=function(outils){
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : le mouton noir */
-      collineDo11PE(c); barriereDo11PE(c,26,PY+10,190); const enR=T>=r2;
-      flecheDo11PE(c,500,70,290,'devant',{z:zoom(T,q2+.3,.45),u:entreE(T,q2+.3,q2+.9)});
+      collineDo11PE(c); barriereDo11PE(c,-62,PY+10,140); const enR=T>=r2;
+      flecheDo11PE(c,500,-30,380,'devant',{z:zoom(T,q2+.3,.45),u:entreE(T,q2+.3,q2+.9)});
       for(let i=0;i<5;i++){ const l=enR&&(i===0&&T>=tDevant2r&&T<tP2r[0]||T>=tP2r[i]&&i<4)?(i===3?1:.6):0;
         moutonDo11PE(c,PX(i),PY,PS,{noir:i===3,T,k:i,lueur:i===3&&T>=tNoirQ2&&!enR?.6:l}); }
-      if(enR) tP2r.forEach((t,i)=>{ if(T>=t) rangDO(c,i+1,PX(i),690,i===0?46:50,{carton:true,z:zoom(T,t,.45),lueur:i===3?1:0}); });
+      if(enR) tP2r.forEach((t,i)=>{ if(T>=t) rangDO(c,i+1,PX(i),640,i===0?44:48,{carton:true,z:zoom(T,t,.45),lueur:i===3?1:0}); });
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le numéro du troisième mouton */
-      collineDo11PE(c); barriereDo11PE(c,26,PY+10,190); const enR=T>=r1;
-      flecheDo11PE(c,500,70,290,'devant',{z:zoom(T,q1+.3,.45),u:entreE(T,q1+.3,q1+.9)});
+      collineDo11PE(c); barriereDo11PE(c,-62,PY+10,140); const enR=T>=r1;
+      flecheDo11PE(c,500,-30,380,'devant',{z:zoom(T,q1+.3,.45),u:entreE(T,q1+.3,q1+.9)});
       for(let i=0;i<5;i++) moutonDo11PE(c,PX(i),PY,PS,{num:NUMS_Q1[i],T,k:i,lueur:enR&&T>=tP1r[Math.min(i,2)]&&i<3?(i===2?1:.6):0,lNum:enR&&i===2&&T>=tSix1r?1:0});
       if(!enR){ if(T>=tTroisQ1){ rangDO(c,3,300,80,54,{suite:'mouton',carton:true,z:zoom(T,tTroisQ1,.45)}); rondNombreE(c,'?',486,80,32,{z:zoom(T,tMoutonQ1,.5),coul:ORANGE}); } }
-      else { tP1r.forEach((t,i)=>{ if(T>=t) rangDO(c,i+1,PX(i),690,i===0?46:50,{carton:true,z:zoom(T,t,.45)}); });
+      else { tP1r.forEach((t,i)=>{ if(T>=t) rangDO(c,i+1,PX(i),640,i===0?44:48,{carton:true,z:zoom(T,t,.45)}); });
         if(T>=tPlace1r) rangDO(c,3,260,72,50,{suite:': sa place',carton:true,coul:BLEU,z:zoom(T,tPlace1r,.45)});
         if(T>=tNum1r) etiquetteME(c,'6 : son numéro',260,156,46,{z:zoom(T,tNum1r,.45),coul:ROSE}); }
       tab.maj(); return; }
@@ -125,11 +125,11 @@ FILMS['file']=function(outils){
     for(let i=0;i<6;i++) moutonDo11PE(c,GX(i)+60+avance,GY,GS,{T,k:i,lueur:lu(i),num:T>=pn?NUMS[i]:null,zNum:T>=pn?zoom(T,tNum2+i*.12,.4):0,lNum:T>=pn&&T<de&&i===1&&T>=tTrois2?1:0});
     if(T<pr){ if(T>=tElias0) etiquetteME(c,'Elias',950,100,52,{z:zoom(T,tElias0,.45),coul:ROSE}); tab.maj(); return; }
     flecheDo11PE(c,960,200,330,'devant',{z:T<pn?zoom(T,tFile1+.6,.45):1,u:T<pn?entreE(T,tFile1,tFile1+.6):1});
-    if(T<pn){ if(T>=tPrem1) rangDO(c,1,GX(0),690,56,{carton:true,z:zoom(T,tPrem1,.45)}); }
-    else if(T<de){ if(T>=tDeux2) rangDO(c,2,GX(1),690,56,{carton:true,z:zoom(T,tDeux2,.45)});
+    if(T<pn){ if(T>=tPrem1) rangDO(c,1,GX(0),665,56,{carton:true,z:zoom(T,tPrem1,.45)}); }
+    else if(T<de){ if(T>=tDeux2) rangDO(c,2,GX(1),665,56,{carton:true,z:zoom(T,tDeux2,.45)});
       if(T>=tPlace2) etiquetteME(c,'la place n\'est pas le numéro',560,70,42,{z:zoom(T,tPlace2,.45)}); }
     else { if(T>=tSix3) etiquetteME(c,'6 moutons',560,70,48,{z:zoom(T,tSix3,.45),coul:BLEU});
-      if(T>=tSixieme3) rangDO(c,6,820,690,56,{suite:': le dernier',carton:true,z:zoom(T,tSixieme3,.45),lueur:1}); }
+      if(T>=tSixieme3) rangDO(c,6,860,665,56,{suite:': le dernier',carton:true,z:zoom(T,tSixieme3,.45),lueur:1}); }
     tab.maj();
   }
 

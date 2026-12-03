@@ -61,7 +61,7 @@ FILMS['file']=function(outils){
       flecheDo11E(c,26,300,250,'départ',{z:T>=tLocoR?1.15-.15*Math.min(1,(T-tLocoR)/.5):1});
       if(T>=tPremR) rangDO(c,1,XW_DO11[0],672,62,{carton:true,z:zoom(T,tPremR,.45)});
       if(T>=tDeuxR) rangDO(c,2,XW_DO11[1],672,62,{carton:true,z:zoom(T,tDeuxR,.45),lueur:T>=tSeptR?1:0});
-      if(T>=tDernR) etiquetteME(c,'le dernier',XW_DO11[3],250,48,{z:zoom(T,tDernR,.45),coul:ROSE});
+      if(T>=tDernR) etiquetteME(c,'le dernier',870,250,48,{z:zoom(T,tDernR,.45),coul:ROSE});
       tab.maj(); return; }
 
     /* l'accroche et la question : le train, ses numéros dits un à un */
