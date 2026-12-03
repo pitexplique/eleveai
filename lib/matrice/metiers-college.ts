@@ -138,6 +138,10 @@ export const METIERS_6E: Record<string, LienMetier[]> = {
     F("couturier", "plie un tissu en deux, puis encore en deux : chaque pli partage l'angle en deux angles égaux.", V),
   ],
   cercle_circonscrit: [
+    // `V` sur trois : série vidéo CERCLE CIRCONSCRIT 6e (lot 3 de « 6e fin », 03/12/2026), un métier par épisode.
+    F("animateur", "plante le mât du drapeau au point commun des médiatrices : à égale distance des trois tentes.", V),
+    M("paysagiste", "trace une bordure ronde qui passe par trois rosiers : le cercle circonscrit.", V),
+    F("puisatier", "creuse un seul puits à 30 m de trois maisons, au centre du cercle circonscrit.", V),
     M("ingenieur-telecom", "place une antenne à égale distance de trois villages."),
     F("archeologue", "retrouve le centre d'une ancienne tour ronde à partir de trois pierres."),
     F("logisticien", "place un entrepôt à la même distance de trois magasins."),
@@ -201,8 +205,14 @@ export const METIERS_6E: Record<string, LienMetier[]> = {
     M("dessinateur-projeteur", "construit un carré parfait au compas pour le plan d'une pièce."),
   ],
   sym_axiale: [
+    // `V` sur six : série vidéo SYMÉTRIE AXIALE 6e (lot 3 de « 6e fin », 03/12/2026), un métier par épisode.
+    F("graphiste", "dessine un logo papillon : en pliant le long de l'axe, les deux ailes se superposent.", V),
+    M("vitrailliste", "compte les axes de symétrie de ses pièces de verre : 4 pour le carré, 2 pour le rectangle.", V),
+    M("ferronnier", "place la rosace symétrique sur la perpendiculaire à l'axe, à la même distance : 3 cm de chaque côté.", V),
+    F("peintre-decor", "peint le triangle symétrique de l'autre côté de la porte, sommet par sommet.", V),
+    M("architecte", "dessine une façade symétrique : la fenêtre image garde ses 120 cm de large et ses angles droits.", V),
+    F("macon", "bâtit un muret sur l'axe du jardin : une dalle de 3 m sur 2 m et son image font 3 m sur 4 m.", V),
     F("styliste", "plie le tissu en deux pour couper les deux côtés d'une robe identiques."),
-    M("architecte", "dessine une façade symétrique de part et d'autre de la porte."),
     F("photographe", "cadre un lac calme où la montagne se reflète comme dans un miroir."),
   ],
   stat_enquete: [
