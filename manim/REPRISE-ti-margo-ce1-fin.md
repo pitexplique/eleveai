@@ -58,5 +58,10 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
 - [x] 02/12 : voix du lot 3 (longueurs + masses, 11 micros, 11 A / 11 B / 11 C vérifié par script) écrites (f2c37b305), SOUMISES à Frédéric.
   YouTube 14/02 → 24/02/2028 réservé. Mère du lot 3 : local_38684568 (relève).
 - [x] 02/12 : lot 3 « go » de Frédéric. Socle 58858b978. Filles lm-ce1-01-06 (local_cba6608c) et lm-ce1-07-11 (local_93942255) lancées ; avancement `ce1-fin/filles-etat-lot3.md`.
+- [x] 03/12 3 h 55 : épisodes 01-09 (longueurs) BRANCHÉS, commit 8502dcfda. 18 HD relues 4 fois (4e passe 30746d76f contrôlée aux instants retouchés).
+  Manifeste + videos-r2 + bilans + grille : 18 clés `margo-lm-ce1-<ep>[-short]`, dates 14/02 → 22/02/2028. R2 `ce1/maths/ti-margo/01-ce1-unites` → `09-ce1-longueur-defi`
+  (54 fichiers, `rclone check` sans différence). Coach : à blanc seulement (18 à brancher, 0 conflit) → `--ecrire` APRÈS le push de Frédéric.
+- [ ] Épisodes 10 soupeser (écrit, banc OK, NON commité, pas rendu) et 11 masses (rien) : relève de la fille 07-11 = carte task_aab51f65, pas encore démarrée.
+  Puis HD par la file, relecture, `finir.py miniatures/vignettes/copier`, `brancher.py --ecrire` (4 vidéos, 23-24/02/2028), R2 10-ce1-soupeser + 11-ce1-…
 
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
