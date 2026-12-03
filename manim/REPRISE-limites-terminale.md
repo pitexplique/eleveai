@@ -947,7 +947,8 @@ pas pu prévoir — ici, celle qui a produit **100 %** des francs.
    un `fs` uniforme et plus petit pour les trois lignes « A : / B : / C : » d'un même
    écran, pour qu'elles rapetissent **ensemble** — ce que font déjà les shorts, dont les
    facteurs sont serrés et sans défaut.
-3. ⏳ **Les 4 shorts hors plafond attendent Frédéric** (105,4 s à retirer).
+3. ⏳ **Les 4 shorts hors plafond attendent Frédéric** (⛔ ~~105,4 s~~ → **92,6 s** à
+   retirer : chiffre faux, corrigé par la mesure du 03/12, voir § 13.3).
 4. ⛔ **Aucun HD** tant que le chef ne l'a pas dit.
 
 ### ⚠️ ET UNE MESURE QUI RESTE À FAIRE, DONT LE RÉSULTAT CHANGE LA SUITE
@@ -1095,8 +1096,10 @@ total **un plantage ressemble exactement à une correction**.
 
 **6 paysages + les 2 shorts sous le plafond** (`s1` 105,8 s · `s2` 106,5 s).
 ⛔ **`s3`, `s4`, `s5`, `s6` sont GELÉS** : leurs voix font 118,8 · 139,6 · 164,7 ·
-141,4 s, au-dessus du plafond de **1 min 58 (118 s)** que Frédéric veut. **105,4 s à
-retirer en tout**, et sa réponse n'est pas venue. ⛔ Aucun HD de short gelé : s'il dit
+141,4 s, au-dessus du plafond de **1 min 58 (118 s)** que Frédéric veut. ⛔ ~~105,4 s à
+retirer en tout~~ — **FAUX, c'est 92,6 s** (0,8 + 21,6 + 23,4 + 46,7 = 92,5), remesuré et
+confirmé par le chef le 03/12 : voir § 13.3. ⭐⭐ Et surtout `s3` ne rate le plafond que de
+**0,8 s** : il devient la NEUVIÈME vidéo, en dernier (§ 13.5.4). Sa réponse n'est pas venue. ⛔ Aucun HD de short gelé : s'il dit
 « coupe », ils repartent à l'écriture et leur planche est à refaire.
 
 ## 12.3 ⛔⛔ LES SHORTS GELÉS : ON POSE UN PANNEAU, ON NE RÉPARE PAS
@@ -1270,11 +1273,63 @@ venir : `curl -s -o /dev/null -w "%{http_code}"` sur les 12 MP4 — **12 fois 20
 03/12. Un aperçu dont on n'a pas mesuré les sources est un aperçu qui dira « défaut » sur
 une vidéo absente.
 
-## 13.5 ⛔ CE QUE SAMEDI REPREND, ET DANS CET ORDRE
+## 13.5 ⭐⭐ LES ARBITRAGES DU CHEF, REÇUS LE 03/12 — ⛔ DÉJÀ TRANCHÉS, NE PAS LES REDEMANDER
+
+> ⚠️ **Ils sont arrivés APRÈS l'arrêt et sans le mentionner** : son message répondait à ma
+> question sur l'ordre des 8 HD, écrite avant que Frédéric n'arrête tout. **Les deux se
+> sont croisés.** Je ne les ai donc PAS exécutés — on ne choisit pas en silence entre deux
+> consignes qui se contredisent — mais ils valent, et samedi reprend dessus.
+
+1. ⭐⭐ **UN ÉPISODE PART AU HD DÈS QU'IL REMPLIT TROIS CONDITIONS**, sans attendre que les
+   autres lots soient finis : (a) tous ses défauts corrigés ; (b) **ses écrans relus à
+   l'image sur l'état corrigé** ; (c) **aucune décision en attente ne peut encore le
+   toucher**. La machine tourne pendant qu'on écrit le lot suivant.
+   · ⭐ **Ce qui rend ce choix sûr, c'est l'instrument de fraîcheur** : si un lot ultérieur
+     touchait le socle paysage, il DIRAIT que les HD déjà rendus sont périmés, au lieu de
+     nous laisser livrer du vieux. Sans cette porte, la réponse aurait été non.
+   · ⚠️ **Et la condition (c) a mordu le jour même** : Frédéric regardant les douze une par
+     une, **chaque** épisode est sous décision en attente jusqu'à samedi. Son œil a trouvé
+     le rouge en trente secondes là où quatre lectrices étaient passées.
+
+2. ✅ **LA CAUSE D SE CORRIGE — ET VOICI POURQUOI LE GEL DU SOCLE NE S'Y APPLIQUE PAS.**
+   ⛔⛔ *Cette raison s'écrit, sinon la prochaine lira une règle violée sans son motif.*
+   · **Mesure du chef** : 7 fichiers dépendent de `lim_ecrans_short.py` — les six shorts de
+     `lim_*` et le socle lui-même. **Aucune autre série. Aucune vidéo en ligne.**
+   · ⭐⭐ **Un socle gelé protège des vidéos SERVIES. Celui-ci n'en sert aucune.** Le gel ne
+     protégeait que nos propres planches, et les seules qu'il périmerait sont celles de
+     `s3`–`s6`, gelés et non rendus.
+   · **Ce qu'on corrige** : le badge ceinture qui chevauche le titre, franc sur
+     `s2 00-accroche` et doux sur `s1 00-accroche` — **l'écran d'accroche, celui qui décide
+     si le spectateur reste**, sur deux vidéos du périmètre. Cause lue dans la source :
+     `lim_ecrans_short.py:131`, `Y_TITRE, Y_BADGE = 3.50, 2.86` — un écart FIXE de 0,64 à
+     côté d'un badge dont rien ne mesure la hauteur réelle.
+   · ✅ `s1` et `s2` sont donc **libérés** de la condition (c).
+
+3. ⚠️ **`e5` N'EST PAS LIBÉRÉ** : il attend l'arbitrage du zoom en y du § 12.5 (« Le couloir
+   se referme », bande à 11 px). Le corriger, relire ses 15 écrans, puis rendre.
+
+4. ⭐ **`s3` EST LA NEUVIÈME, ET IL PASSE EN DERNIER.** Le chef confirme la trouvaille et le
+   calcul (0,8 + 21,6 + 23,4 + 46,7 = 92,5) : *« une neuvième vidéo pour une respiration
+   d'une seconde, c'est le meilleur rapport de tout le chantier »*. ⛔ **Mais après les
+   huit, jamais avant** : il ne retarde la livraison d'aucune minute.
+   · ⛔⛔ **Et ses 6 écrans n'ont JAMAIS été relus** — la relecture des 102 ne couvrait que
+     les huit du périmètre. Retirer la respiration, refaire sa planche, **relire les 6**,
+     puis rendre.
+   · ⭐ Le plafond n'est pas arbitraire : **118 s, c'est 1 min 58**, le chiffre de Frédéric.
+   · ⛔ `s4`, `s5`, `s6` restent gelés : 21,6 à 46,7 s sont de vraies réécritures, pas des
+     respirations. **Panneau, pas correction.**
+
+5. ⭐⭐⭐ **« 6 INSTRUMENTÉS · ~19 À L'ŒIL », TOUJOURS LES DEUX, TOUJOURS AVEC LEUR SOURCE.**
+   ⛔ Ne jamais les fusionner, ne jamais donner l'un sans l'autre : *un lecteur qui lit
+   « 6 francs » croit la série presque finie.* C'est la forme imposée de tout rapport.
+
+## 13.6 ⛔ CE QUE SAMEDI REPREND, ET DANS CET ORDRE
 
 1. **Les retours de Frédéric sur les 12** — ils passent devant les relevés : son œil voit
-   ce que quatre lectrices n'ont pas vu.
-2. **Le corail** (§ 13.2), une fois la réponse du chef sur les autres séries.
+   ce que quatre lectrices n'ont pas vu, et il a déjà sorti le rouge.
+2. **Le corail** (§ 13.2), une fois la réponse du chef sur la PORTÉE (les autres séries
+   suivent-elles ?). La couleur, elle, est tranchée.
 3. **Les lots B → E du § 12.5**, par ÉPISODE : tous ses défauts, puis son rendu, puis sa
-   relecture entière.
-4. **Les 8 HD** — ⛔ seulement sur l'ordre du chef.
+   relecture entière — avec la CAUSE D désormais à corriger (§ 13.5.2).
+4. **Les HD au fil de l'eau** dès qu'un épisode remplit les trois conditions (§ 13.5.1),
+   `e5` seulement après son arbitrage, puis **`s3` en neuvième et en dernier**.
