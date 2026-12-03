@@ -19,6 +19,7 @@ import { Roboto_Slab } from "next/font/google";
 import BandeauNoel from "@/components/accueil/BandeauNoel";
 import CoachChoisisTaClasse from "@/components/accueil/CoachChoisisTaClasse";
 import TuilesAcces from "@/components/accueil/TuilesAcces";
+import Temoignages from "@/components/accueil/Temoignages";
 import { CollinesAccueil } from "@/components/accueil/dessins/PaysageAccueil";
 import { PROGRAMME_CLASSES, listerToutesLesNotions } from "@/lib/programme";
 import { toutesLesVideos } from "@/lib/videos/r2";
@@ -147,6 +148,11 @@ export default function AccueilCeo() {
         {/* 4. CHOISIS TA CLASSE */}
         <section id="classes" className="mt-14 scroll-mt-24">
           <ChoisisTaClasse />
+        </section>
+
+        {/* 4 bis. ILS EN PARLENT (03/12) : seulement de vrais témoignages, anonymisés (lib/temoignages.ts). */}
+        <section className="mt-14" aria-label="Témoignages">
+          <Temoignages />
         </section>
 
         {/* 5. QUI EST DERRIÈRE — une ligne, sans promesse qu'on ne tient pas. */}
