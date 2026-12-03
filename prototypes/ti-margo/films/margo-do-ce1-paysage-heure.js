@@ -17,7 +17,7 @@ function boutiqueDo1PE(c,T,{pendules=true}={}){ c.fillStyle='#fff4e6'; c.fillRec
     c.strokeStyle='#5c3d1e'; c.lineWidth=4; c.beginPath(); c.moveTo(x,y-r*1.1); c.lineTo(x,y-r*1.1-30); c.stroke();
     horlogeDO(c,x,y,r,{...o,nombres:'aucun',traits:false,coque:['#5c3d1e','#2b8a3e','#1864ab'][k]}); });
   /* une pendule à balancier */
-  const bx=1130, by=330; c.fillStyle='#7c4a12'; c.beginPath(); c.roundRect(bx-55,by-60,110,250,18); c.fill();
+  const bx=1080, by=330; c.fillStyle='#7c4a12'; c.beginPath(); c.roundRect(bx-55,by-60,110,250,18); c.fill();
   c.save(); c.beginPath(); c.rect(bx-40,by+40,80,140); c.clip(); c.fillStyle='#ffe8cc'; c.fillRect(bx-40,by+40,80,140);
   const a=Math.sin(T*2.6)*.35; c.strokeStyle='#e8a849'; c.lineWidth=5; c.beginPath(); c.moveTo(bx,by+40); c.lineTo(bx+Math.sin(a)*110,by+40+Math.cos(a)*110); c.stroke();
   c.fillStyle='#fab005'; c.beginPath(); c.arc(bx+Math.sin(a)*110,by+40+Math.cos(a)*110,16,0,7); c.fill(); c.restore();
@@ -98,18 +98,18 @@ FILMS['heure']=function(outils){
     if(T>=q2){ /* question 2 : 3 h 45, la petite aiguille PRESQUE sur le 4 */
       boutiqueDo1PE(c,T,{pendules:false}); const enR=T>=r2;
       const lh=enR?(T>=tPres2r?1:0):(T>=tPetQ2?1:0), lm=!enR&&T>=tGrQ2&&T<tPetQ2?1:0;
-      horlogeDO(c,155,345,225,{h:3,m:45,lueur:{h:lh,m:lm},nb:{9:!enR&&T>=tNeufQ2&&T<tPetQ2?1:0,4:(!enR&&T>=tQuatreQ2)||(enR&&T>=tPres2r&&T<tTrois2r)?.6:0}});
-      if(!enR&&T>=tQuelQ2) rondNombreE(c,'?',-80,60,52,{z:zoom(T,tQuelQ2,.5),coul:ORANGE});
-      if(enR&&T>=tPas2r) etiquetteME(c,`pas encore ${H(4)}`,155,45,52,{z:zoom(T,tPas2r,.45),coul:BLEU});
-      if(enR&&T>=tQc2r) etiquetteME(c,H(3,45),155,655,72,{z:zoom(T,tQc2r,.45),coul:ROSE,lueur:1});
+      horlogeDO(c,175,325,215,{h:3,m:45,lueur:{h:lh,m:lm},nb:{9:!enR&&T>=tNeufQ2&&T<tPetQ2?1:0,4:(!enR&&T>=tQuatreQ2)||(enR&&T>=tPres2r&&T<tTrois2r)?.6:0}});
+      if(!enR&&T>=tQuelQ2) rondNombreE(c,'?',395,70,52,{z:zoom(T,tQuelQ2,.5),coul:ORANGE});
+      if(enR&&T>=tPas2r) etiquetteME(c,`pas encore ${H(4)}`,175,62,52,{z:zoom(T,tPas2r,.45),coul:BLEU});
+      if(enR&&T>=tQc2r) etiquetteME(c,H(3,45),175,628,72,{z:zoom(T,tQc2r,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : 7 h */
       boutiqueDo1PE(c,T,{pendules:false}); const enR=T>=r1;
-      horlogeDO(c,155,345,225,{h:7,m:0,lueur:{m:enR&&T>=tGr1r&&T<tPet1r?1:0,h:enR&&T>=tPet1r?1:0},nb:{12:enR&&T>=tDouze1r&&T<tPet1r?1:0,7:enR&&T>=tSept1r?1:0}});
-      if(!enR&&T>=tQuelQ1) rondNombreE(c,'?',-80,60,52,{z:zoom(T,tQuelQ1,.5),coul:ORANGE});
-      if(enR&&T>=tPile1r&&T<tSeptB1r) etiquetteME(c,'pile',155,655,58,{z:zoom(T,tPile1r,.45),coul:ROUGE});
-      if(enR&&T>=tSeptB1r) etiquetteME(c,H(7),155,655,76,{z:zoom(T,tSeptB1r,.45),coul:ROSE,lueur:1});
+      horlogeDO(c,175,325,215,{h:7,m:0,lueur:{m:enR&&T>=tGr1r&&T<tPet1r?1:0,h:enR&&T>=tPet1r?1:0},nb:{12:enR&&T>=tDouze1r&&T<tPet1r?1:0,7:enR&&T>=tSept1r?1:0}});
+      if(!enR&&T>=tQuelQ1) rondNombreE(c,'?',395,70,52,{z:zoom(T,tQuelQ1,.5),coul:ORANGE});
+      if(enR&&T>=tPile1r&&T<tSeptB1r) etiquetteME(c,'pile',175,628,58,{z:zoom(T,tPile1r,.45),coul:ROUGE});
+      if(enR&&T>=tSeptB1r) etiquetteME(c,H(7),175,628,76,{z:zoom(T,tSeptB1r,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     if(T>=dq){ /* la demie et le quart : deux horloges */
@@ -149,9 +149,9 @@ FILMS['heure']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Quelle heure indique'),qa('l\'horloge ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
   qb('Question !'); const phrase2=[qb('La grande aiguille'),qb('est sur le neuf.'),qb('La petite est presque'),qb('sur le quatre.'),qb('Quelle heure est-il ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse B !'); const rb=dit('05b-reponse'); rb('Réponse C !');
   const questions=[
@@ -159,12 +159,12 @@ FILMS['heure']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[[H(12),tqa('A'),tqa('heures')],[H(7),tqa('B'),tqa('heures',2)],[H(7,30),tqa('C'),tqa('trente')]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],
-      reponse:[ra('La grande aiguille'),ra('est sur le douze :'),ra('c\'est l\'heure pile.'),ra('La petite est sur le sept :'),ra('sept heures.')],suite:[] },
+      reponse:[ra('La grande aiguille'),ra('est sur le douze :'),ra('c\'est l\'heure pile.'),ra('La petite est sur'),ra('le sept :'),ra('sept heures.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[H(4,15),tqb('A'),tqb('quinze')],[H(4,45),tqb('B'),tqb('quarante-cinq')],[H(3,45),tqb('C'),tqb('quarante-cinq',2)]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],
-      reponse:[rb('Presque sur le quatre,'),rb('ça veut dire :'),rb('pas encore quatre heures.'),rb('Il est trois heures'),rb('quarante-cinq.')],suite:[] }
+      reponse:[rb('Presque sur le quatre,'),rb('ça veut dire :'),rb('pas encore'),rb('quatre heures.'),rb('Il est trois heures'),rb('quarante-cinq.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

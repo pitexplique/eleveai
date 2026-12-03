@@ -65,10 +65,10 @@ FILMS['heure']=function(outils){
 
     if(T>=r){ /* la réponse : la grande sur le 6 (trente), la petite a passé le 7 */
       chambreDo1E(c,T,{fenetre:false});
-      horlogeDO(c,440,370,255,{h:7,m:30,lueur:{m:T>=tGrR&&T<tPetR?1:0,h:T>=tPetR?1:0},nb:{6:T>=tSixR&&T<tPetR?1:0,7:T>=tSeptR?1:0}});
+      reveilDo1E(c,430,420,230,{h:7,m:30,lueur:{m:T>=tGrR&&T<tPetR?1:0,h:T>=tPetR?1:0},nb:{6:T>=tSixR&&T<tPetR?1:0,7:T>=tSeptR?1:0}});
       if(T>=tTrenteR&&T<tSept2R) etiquetteME(c,'30',880,470,76,{z:zoom(T,tTrenteR,.45),coul:'#e03131'});
       if(T>=tTrente2R) etiquetteME(c,`7${NBSP}h${NBSP}30`,880,600,76,{z:zoom(T,tTrente2R,.45),coul:ROSE,lueur:1});
-      if(T>=tVite) ecrire(c,`Vite${NBSP}!`,150,90,64*zoom(T,tVite,.4),ORANGE);
+      if(T>=tVite) ecrire(c,`Vite, l'école${NBSP}!`,528,58,62*zoom(T,tVite,.4),ORANGE);
       tab.maj(); return; }
 
     if(T>=q){ /* la question : le réveil en grand */
@@ -92,7 +92,7 @@ FILMS['heure']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse A !');
-  const rep=[rd('La grande aiguille'),rd('est sur le six :'),rd('trente.'),rd('La petite a passé'),rd('le sept :'),rd('sept heures trente.')];
+  const rep=[rd('La grande aiguille est'),rd('sur le six : trente.'),rd('La petite a passé'),rd('le sept :'),rd('sept heures trente.')];
 
   const miniC=`<svg width="330" height="330" viewBox="0 0 330 330"><circle cx="165" cy="170" r="150" fill="#e03131"/><circle cx="165" cy="170" r="134" fill="#fffdf5" stroke="#495057" stroke-width="4"/>`+
     [12,3,6,9].map(n=>{ const t=(n%12)/12*2*Math.PI; return `<text x="${(165+Math.sin(t)*100).toFixed(0)}" y="${(170-Math.cos(t)*100+14).toFixed(0)}" font-family="Segoe UI" font-weight="800" font-size="40" fill="#212529" text-anchor="middle">${n}</text>`; }).join('')+
