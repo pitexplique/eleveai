@@ -92,7 +92,7 @@ FILMS['soupeser']=function(outils){
       else { const p=-douxE(entreE(T,tC2,tC2+.8));
         balanceCal(c,230,470,.62,{penche:p,gauche:(c,x,y)=>ballonLm10PE(c,x,y,90),droite:(c,x,y)=>pdtLm10PE(c,x,y,42)});
         if(T>=tAir2r) etiquetteME(c,'de l\'air',90,60,48,{z:zoom(T,tAir2r,.45),coul:'#1c7ed6'});
-        if(T>=tToujours2r){ const z=zoom(T,tToujours2r,.4); ecrire(c,'le plus gros',230,548,50*z,ROSE); ecrire(c,'n\'est pas toujours',230,606,50*z,ROSE); ecrire(c,'le plus lourd !',230,664,50*z,ROSE); } }
+        if(T>=tToujours2r){ const z=zoom(T,tToujours2r,.4); ecrire(c,'le plus gros',230,510,44*z,ROSE); ecrire(c,'n\'est pas toujours',230,558,44*z,ROSE); ecrire(c,'le plus lourd !',230,606,44*z,ROSE); } }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : l'ananas en bas, la banane en haut */
