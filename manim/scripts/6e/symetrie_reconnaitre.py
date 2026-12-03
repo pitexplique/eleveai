@@ -189,7 +189,7 @@ class SymetrieReconnaitre6e(PaysageSymetrie6e):
         c = P(-3.6, 1.2)
         tri = poly([c + P(-2.2, -0.75), c + P(-0.45, -0.75), c + P(-0.45, 1.15)], FIG_C)
         tri2 = image_mob(tri, c, 90).set_color(IMG_C).set_fill(IMG_C, 0.45)
-        ax = pli_v(c[0], c[1] - 1.2, c[1] + 1.55)
+        ax = pli_v(c[0], c[1] - 0.95, c[1] + 1.55)   # bas à 0,25 : l axe ne touche plus « long » (HD du 03/12)
         qm = hors_audit(Text("?", font_size=50, color=JAUNE_TITRE, weight=BOLD)).move_to(c + P(2.5, 1.0))
 
         def h0(sc):
@@ -210,7 +210,7 @@ class SymetrieReconnaitre6e(PaysageSymetrie6e):
                               self.choixn(["elles ont le même", "nombre de côtés"], 28)], 1,
                              ["On plie le long de l'axe :", "si les deux figures", "se superposent exactement,",
                               "elles sont symétriques."],
-                             0.0, mot_q="Comment savoir", hooks={0: h0, 2: h2}, autres_r=apres)
+                             -0.1, mot_q="Comment savoir", hooks={0: h0, 2: h2}, autres_r=apres)
 
     # ── 06 : le piège (glissée, pas retournée) ──────────────────────────────
     def ecran_piege(self):
@@ -253,7 +253,7 @@ class SymetrieReconnaitre6e(PaysageSymetrie6e):
         x0, y0 = -6.1, 0.1
         gr = quadrillage(x0, y0, 12, 6, a)
         xa = x0 + 6 * a
-        ax = axe_v(xa, y0 - 0.1, y0 + 6 * a + 0.1, nom="")
+        ax = axe_v(xa, y0, y0 + 6 * a + 0.1, nom="")   # bas au bord du quadrillage (HD du 03/12)
         ptsb = [P(x0 + 2 * a, y0 + a), P(x0 + 5 * a, y0 + a), P(x0 + 4 * a, y0 + 5 * a)]
         bleu = poly(ptsb, FIG_C, 0.4, 4)
         ptsr = [refl_x(p, xa) for p in ptsb]
@@ -284,7 +284,7 @@ class SymetrieReconnaitre6e(PaysageSymetrie6e):
                               self.choixn(["oui, si les couleurs", "vont bien"], 27)], 0,
                              ["Un seul point décalé suffit :", "au pliage, la figure", "ne se superpose pas.",
                               "Ce n'est pas une symétrie."],
-                             0.0, mot_q="Une figure rouge", hooks={0: h0, 1: h1, 2: h2}, autres_r=apres)
+                             -0.2, mot_q="Une figure rouge", hooks={0: h0, 1: h1, 2: h2}, autres_r=apres)
 
     # ── 08 : le défi (A, F, H, M, S) ────────────────────────────────────────
     def lettres(self):
