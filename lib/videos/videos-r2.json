@@ -23343,5 +23343,167 @@
   "short": true,
   "youtube": null,
   "coach": null
+ },
+ "margo-lm-ce1-unites": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-paysage-miniature.vignette.webp",
+  "titre": "La route de la cantonnière : mètre, centimètre, kilomètre — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_unites&display=simple"
+ },
+ "margo-lm-ce1-unites-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-short-miniature.vignette.webp",
+  "titre": "La corde à sauter : mètre, centimètre, kilomètre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_unites&display=simple"
+ },
+ "margo-lm-ce1-mesurer": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-paysage-miniature.vignette.webp",
+  "titre": "Le cuir du cordonnier : mesurer avec une règle — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_mesurer_cm_m&display=simple"
+ },
+ "margo-lm-ce1-mesurer-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-short-miniature.vignette.webp",
+  "titre": "La gomme sur la règle : mesurer avec une règle — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_mesurer_cm_m&display=simple"
+ },
+ "margo-lm-ce1-choisir-unite": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-paysage-miniature.vignette.webp",
+  "titre": "Les tuyaux du plombier : choisir la bonne unité — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_choisir_unite&display=simple"
+ },
+ "margo-lm-ce1-choisir-unite-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-short-miniature.vignette.webp",
+  "titre": "Le panneau de la randonnée : choisir la bonne unité — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_choisir_unite&display=simple"
+ },
+ "margo-lm-ce1-convertir": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-paysage-miniature.vignette.webp",
+  "titre": "Les câbles de l'électricienne : 1 m = 100 cm, 1 km = 1 000 m — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_convertir_simple&display=simple"
+ },
+ "margo-lm-ce1-convertir-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-short-miniature.vignette.webp",
+  "titre": "Ma taille sur la porte : 1 m = 100 cm, 1 km = 1 000 m — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_convertir_simple&display=simple"
+ },
+ "margo-lm-ce1-comparer": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-paysage-miniature.vignette.webp",
+  "titre": "Les barres du forgeron : comparer des longueurs — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_comparer&display=simple"
+ },
+ "margo-lm-ce1-comparer-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-short-miniature.vignette.webp",
+  "titre": "Le saut en longueur : comparer des longueurs — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_comparer&display=simple"
+ },
+ "margo-lm-ce1-reperes": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-paysage-miniature.vignette.webp",
+  "titre": "Le jardin du paysagiste : mes repères de longueur — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_references&display=simple"
+ },
+ "margo-lm-ce1-reperes-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-short-miniature.vignette.webp",
+  "titre": "La porte de ma chambre : mes repères de longueur — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_references&display=simple"
+ },
+ "margo-lm-ce1-estimer": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-paysage-miniature.vignette.webp",
+  "titre": "Les vases de la potière : estimer une longueur — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_estimer&display=simple"
+ },
+ "margo-lm-ce1-estimer-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-short-miniature.vignette.webp",
+  "titre": "Le bus de l'école : estimer une longueur — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_estimer&display=simple"
+ },
+ "margo-lm-ce1-tracer": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-paysage-miniature.vignette.webp",
+  "titre": "La craie de la couturière : tracer un segment — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_tracer&display=simple"
+ },
+ "margo-lm-ce1-tracer-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-short-miniature.vignette.webp",
+  "titre": "Le mât du drapeau : tracer un segment — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_tracer&display=simple"
+ },
+ "margo-lm-ce1-defi": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-paysage-miniature.vignette.webp",
+  "titre": "Les bandes de la tresseuse : le défi des longueurs — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_defi&display=simple"
+ },
+ "margo-lm-ce1-defi-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-short-miniature.vignette.webp",
+  "titre": "La guirlande de la fête : le défi des longueurs — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_defi&display=simple"
  }
 }

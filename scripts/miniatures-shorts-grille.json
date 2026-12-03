@@ -4375,5 +4375,230 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-lm-ce1-unites-short": {
+    "question": [
+      "Ma corde à sauter",
+      "est longue !"
+    ],
+    "accroche": "COMBIEN MESURE-T-ELLE ?",
+    "calcul": [
+      [
+        "2 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-lm-ce1-mesurer-short": {
+    "question": [
+      "Ma gomme est posée",
+      "du 1 au 4 :"
+    ],
+    "accroche": "COMBIEN MESURE-T-ELLE ?",
+    "calcul": [
+      [
+        "4 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-lm-ce1-choisir-unite-short": {
+    "question": [
+      "Le panneau",
+      "de la randonnée dit 4 :"
+    ],
+    "accroche": "MAIS 4 QUOI ?",
+    "calcul": [
+      [
+        "4 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 km ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-lm-ce1-convertir-short": {
+    "question": [
+      "Je mesure",
+      "1 m 20 cm :"
+    ],
+    "accroche": "COMBIEN DE CENTIMÈTRES ?",
+    "calcul": [
+      [
+        "120 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "120 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-lm-ce1-comparer-short": {
+    "question": [
+      "Léo : 2 m,",
+      "moi : 150 cm."
+    ],
+    "accroche": "QUI A SAUTÉ LE PLUS LOIN ?",
+    "calcul": [
+      [
+        "Ti Margo ?",
+        "jaune",
+        110
+      ],
+      [
+        "Léo ?",
+        "jaune",
+        110
+      ],
+      [
+        "pareil ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-lm-ce1-reperes-short": {
+    "question": [
+      "La porte",
+      "de ma chambre :"
+    ],
+    "accroche": "À PEU PRÈS COMBIEN ?",
+    "calcul": [
+      [
+        "2 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "20 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-lm-ce1-estimer-short": {
+    "question": [
+      "Mon bus arrive",
+      "à l'école :"
+    ],
+    "accroche": "IL MESURE COMBIEN ?",
+    "calcul": [
+      [
+        "12 m ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "12 km ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-lm-ce1-tracer-short": {
+    "question": [
+      "Un trait de 10 cm,",
+      "1er point sur le 0 :"
+    ],
+    "accroche": "OÙ VA LE DEUXIÈME POINT ?",
+    "calcul": [
+      [
+        "sur le 9 ?",
+        "jaune",
+        110
+      ],
+      [
+        "sur le 11 ?",
+        "jaune",
+        110
+      ],
+      [
+        "sur le 10 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-lm-ce1-defi-short": {
+    "question": [
+      "Guirlande de 2 m,",
+      "j'en accroche 150 cm :"
+    ],
+    "accroche": "COMBIEN EN RESTE-T-IL ?",
+    "calcul": [
+      [
+        "150 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "50 cm ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 m ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

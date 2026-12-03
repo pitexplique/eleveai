@@ -143287,6 +143287,1245 @@
         "art-design",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-lm-ce1-unites",
+      "pas_avant": "2028-02-14",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_unites",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-paysage-miniature.png",
+      "titre": "La route de la cantonnière : mètre, centimètre, kilomètre — Ti Margo — épisode 1 · Maths CE1",
+      "accroche": "Je suis avec Inès, la cantonnière. Elle entretient les routes. Pour son travail, elle mesure tout le temps !\n\nDans cette vidéo :\n• le centimètre, c'est petit, comme un doigt\n• le mètre, c'est un grand pas\n• le kilomètre, c'est très long\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_unites&display=simple\n\n🦎 Épisode 1 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La route de la cantonnière"
+        ],
+        [
+          "00:12",
+          "Le centimètre : un doigt"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:46",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "le mètre",
+        "le centimètre",
+        "le kilomètre",
+        "cantonnière",
+        "route",
+        "chenille",
+        "corde à sauter",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Combien mesure cette chenille ?",
+          "choix": [
+            "3 km",
+            "3 cm",
+            "3 m"
+          ],
+          "reponse": 1,
+          "explication": "Une chenille, c'est petit : 3 cm. 3 m, c'est plus haut qu'une porte !"
+        },
+        {
+          "t": "01:10",
+          "question": "Inès va à vélo jusqu'au village suivant. Quelle longueur ?",
+          "choix": [
+            "5 cm",
+            "5 m",
+            "5 km"
+          ],
+          "reponse": 2,
+          "explication": "D'un village à l'autre, c'est loin : 5 km. 5 m, c'est seulement 5 grands pas !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-unites-short",
+      "pas_avant": "2028-02-14",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_unites",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-unites",
+      "fichier": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-short.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-unites/eleveai-maths-margo-lm-ce1-unites-short-miniature.png",
+      "titre": "La corde à sauter : mètre, centimètre, kilomètre — CE1 #Shorts",
+      "accroche": "Je déroule ma corde à sauter. Elle est longue !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : mon crayon mesure 15… centimètres, mètres, ou kilomètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_unites&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #ce1",
+      "tags": [
+        "le mètre",
+        "le centimètre",
+        "le kilomètre",
+        "cantonnière",
+        "route",
+        "chenille",
+        "corde à sauter",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Je déroule ma corde à sauter. Elle est longue ! Combien mesure ma corde ?",
+          "choix": [
+            "2 m",
+            "2 km",
+            "2 cm"
+          ],
+          "reponse": 0,
+          "explication": "Ma corde fait 2 grands pas : 2 m. Hop, je saute !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-mesurer",
+      "pas_avant": "2028-02-15",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_mesurer_cm_m",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-paysage-miniature.png",
+      "titre": "Le cuir du cordonnier : mesurer avec une règle — Ti Margo — épisode 2 · Maths CE1",
+      "accroche": "Malik, le cordonnier, fabrique des sandales. Il doit mesurer des bandes de cuir.\n\nDans cette vidéo :\n• je pose le début de l'objet sur le 0, et je lis le nombre au bout\n• sinon, je compte les centimètres entre les 2 bouts\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_mesurer_cm_m&display=simple\n\n🦎 Épisode 2 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le cuir du cordonnier"
+        ],
+        [
+          "00:19",
+          "Je lis le nombre au bout"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:48",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "mesurer avec une règle",
+        "règle graduée",
+        "cordonnier",
+        "cuir",
+        "sandales",
+        "gomme",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Combien mesure cette bande ?",
+          "choix": [
+            "6 cm",
+            "7 cm",
+            "5 cm"
+          ],
+          "reponse": 0,
+          "explication": "Elle part du 0 et finit sur 6 : 6 cm."
+        },
+        {
+          "t": "01:10",
+          "question": "Cette lanière part du 3 et finit sur le 8. Combien mesure-t-elle ?",
+          "choix": [
+            "8 cm",
+            "5 cm",
+            "11 cm"
+          ],
+          "reponse": 1,
+          "explication": "Elle ne part pas du 0. Je compte les centimètres de 3 à 8 : 5. 8, c'était le piège !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-mesurer-short",
+      "pas_avant": "2028-02-15",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_mesurer_cm_m",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-mesurer",
+      "fichier": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-mesurer/eleveai-maths-margo-lm-ce1-mesurer-short-miniature.png",
+      "titre": "La gomme sur la règle : mesurer avec une règle — CE1 #Shorts",
+      "accroche": "Je mesure ma gomme. Oups, je l'ai posée sur le 1, pas sur le 0 !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : mon crayon va du 0 au 12. Combien mesure-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_mesurer_cm_m&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #ce1",
+      "tags": [
+        "mesurer avec une règle",
+        "règle graduée",
+        "cordonnier",
+        "cuir",
+        "sandales",
+        "gomme",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je mesure ma gomme. Oups, je l'ai posée sur le 1, pas sur le 0 ! Combien mesure ma gomme ?",
+          "choix": [
+            "4 cm",
+            "5 cm",
+            "3 cm"
+          ],
+          "reponse": 2,
+          "explication": "De 1 à 4, je compte : 1, 2, 3. 3 cm !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-choisir-unite",
+      "pas_avant": "2028-02-16",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_choisir_unite",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-paysage-miniature.png",
+      "titre": "Les tuyaux du plombier : choisir la bonne unité — Ti Margo — épisode 3 · Maths CE1",
+      "accroche": "Hugo, le plombier, répare une salle de bains. Il mesure plein de choses. Mais avec quelle unité ?\n\nDans cette vidéo :\n• si ça tient sur une règle : le centimètre\n• grand comme une pièce : le mètre\n• s'il faut une voiture : le kilomètre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_choisir_unite&display=simple\n\n🦎 Épisode 3 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tuyaux du plombier"
+        ],
+        [
+          "00:11",
+          "Sur une règle : le cm"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "choisir l'unité",
+        "cm, m ou km",
+        "plombier",
+        "tuyau",
+        "randonnée",
+        "panneau",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "Hugo mesure le long couloir de la maison. Quelle unité choisit-il ?",
+          "choix": [
+            "cm",
+            "km",
+            "m"
+          ],
+          "reponse": 2,
+          "explication": "Un couloir, c'est plusieurs grands pas : 6 m."
+        },
+        {
+          "t": "01:03",
+          "question": "Et ce petit joint, dans sa main ?",
+          "choix": [
+            "cm",
+            "m",
+            "km"
+          ],
+          "reponse": 0,
+          "explication": "Il tient sur une règle : 2 cm."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-choisir-unite-short",
+      "pas_avant": "2028-02-16",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_choisir_unite",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-choisir-unite",
+      "fichier": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-short.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-choisir-unite/eleveai-maths-margo-lm-ce1-choisir-unite-short-miniature.png",
+      "titre": "Le panneau de la randonnée : choisir la bonne unité — CE1 #Shorts",
+      "accroche": "Je pars en randonnée avec papa. Le panneau dit 4… mais 4 quoi ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le caillou dans ma chaussure mesure un… centimètre, mètre, ou kilomètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_choisir_unite&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #ce1",
+      "tags": [
+        "choisir l'unité",
+        "cm, m ou km",
+        "plombier",
+        "tuyau",
+        "randonnée",
+        "panneau",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je pars en randonnée avec papa. Le panneau dit 4… mais 4 quoi ? Le sentier jusqu'au sommet mesure…",
+          "choix": [
+            "4 cm",
+            "4 km",
+            "4 m"
+          ],
+          "reponse": 1,
+          "explication": "Jusqu'au sommet, c'est long : 4 km. Courage !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-convertir",
+      "pas_avant": "2028-02-17",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_convertir_simple",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-paysage-miniature.png",
+      "titre": "Les câbles de l'électricienne : 1 m = 100 cm, 1 km = 1 000 m — Ti Margo — épisode 4 · Maths CE1",
+      "accroche": "Chloé, l'électricienne, pose des câbles dans une maison neuve. Elle compte en mètres, et aussi en centimètres.\n\nDans cette vidéo :\n• 1 m, c'est 100 cm\n• 1 km, c'est 1 000 m\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_convertir_simple&display=simple\n\n🦎 Épisode 4 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les câbles de l'électricienne"
+        ],
+        [
+          "00:11",
+          "1 m = 100 cm"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "1 m = 100 cm",
+        "1 km = 1 000 m",
+        "convertir",
+        "électricienne",
+        "câbles",
+        "ma taille",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Chloé a un câble de 2 m. Combien de centimètres ?",
+          "choix": [
+            "20 cm",
+            "200 cm",
+            "2 cm"
+          ],
+          "reponse": 1,
+          "explication": "100, 200. 2 m, c'est 200 cm."
+        },
+        {
+          "t": "01:10",
+          "question": "Un câble mesure 1 m et 40 cm. Combien de centimètres en tout ?",
+          "choix": [
+            "140 cm",
+            "41 cm",
+            "104 cm"
+          ],
+          "reponse": 0,
+          "explication": "1 m, c'est 100 cm. 100 + 40, 140."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-convertir-short",
+      "pas_avant": "2028-02-17",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_convertir_simple",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-convertir",
+      "fichier": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-short.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-convertir/eleveai-maths-margo-lm-ce1-convertir-short-miniature.png",
+      "titre": "Ma taille sur la porte : 1 m = 100 cm, 1 km = 1 000 m — CE1 #Shorts",
+      "accroche": "Maman me mesure contre la porte : 1 m et 20 cm !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 4 m, c'est combien de centimètres ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_convertir_simple&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #ce1",
+      "tags": [
+        "1 m = 100 cm",
+        "1 km = 1 000 m",
+        "convertir",
+        "électricienne",
+        "câbles",
+        "ma taille",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Maman me mesure contre la porte : 1 m et 20 cm ! Combien de centimètres ?",
+          "choix": [
+            "120 m",
+            "12 cm",
+            "120 cm"
+          ],
+          "reponse": 2,
+          "explication": "1 m, 100 cm. Plus 20 : 120 cm. J'ai grandi !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-comparer",
+      "pas_avant": "2028-02-18",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_comparer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-paysage-miniature.png",
+      "titre": "Les barres du forgeron : comparer des longueurs — Ti Margo — épisode 5 · Maths CE1",
+      "accroche": "Bastien, le forgeron, fabrique un portail. Il cherche la barre de fer la plus longue.\n\nDans cette vidéo :\n• pour comparer 2 longueurs, je les écris d'abord dans la même unité\n• puis je compare les nombres\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_comparer&display=simple\n\n🦎 Épisode 5 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les barres du forgeron"
+        ],
+        [
+          "00:10",
+          "Même unité : je compare"
+        ],
+        [
+          "00:29",
+          "Tout en centimètres"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des longueurs",
+        "même unité",
+        "forgeron",
+        "barres de fer",
+        "saut en longueur",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Quelle barre est la plus longue ?",
+          "choix": [
+            "7 m",
+            "2 m",
+            "4 m"
+          ],
+          "reponse": 0,
+          "explication": "Même unité : je compare les nombres. 7 est le plus grand."
+        },
+        {
+          "t": "01:10",
+          "question": "Quelle barre est la plus longue ?",
+          "choix": [
+            "95 cm",
+            "pareil",
+            "1 m"
+          ],
+          "reponse": 2,
+          "explication": "1 m, c'est 100 cm. 100, c'est plus que 95."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-comparer-short",
+      "pas_avant": "2028-02-18",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-comparer",
+      "fichier": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-comparer/eleveai-maths-margo-lm-ce1-comparer-short-miniature.png",
+      "titre": "Le saut en longueur : comparer des longueurs — CE1 #Shorts",
+      "accroche": "Au saut en longueur, Léo a sauté 2 m. Moi, 150 cm !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 m, ou 250 cm : quel est le plus long ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #ce1",
+      "tags": [
+        "comparer des longueurs",
+        "même unité",
+        "forgeron",
+        "barres de fer",
+        "saut en longueur",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Au saut en longueur, Léo a sauté 2 m. Moi, 150 cm ! Qui a sauté le plus loin ?",
+          "choix": [
+            "Ti Margo",
+            "Léo",
+            "pareil"
+          ],
+          "reponse": 1,
+          "explication": "2 m, c'est 200 cm. 200, c'est plus que 150. Bravo Léo !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-reperes",
+      "pas_avant": "2028-02-19",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_references",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-paysage-miniature.png",
+      "titre": "Le jardin du paysagiste : mes repères de longueur — Ti Margo — épisode 6 · Maths CE1",
+      "accroche": "Lucas, le paysagiste, prépare un jardin. Oh non, il a oublié son mètre dans le camion !\n\nDans cette vidéo :\n• mes repères : un doigt, 1 cm\n• une main, 10 cm\n• un grand pas, 1 m\n• une porte, 2 m\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_references&display=simple\n\n🦎 Épisode 6 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le jardin du paysagiste"
+        ],
+        [
+          "00:10",
+          "Un doigt : 1 cm"
+        ],
+        [
+          "00:28",
+          "Question 1"
+        ],
+        [
+          "01:02",
+          "Question 2"
+        ],
+        [
+          "01:35",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "repères de longueur",
+        "un doigt",
+        "un grand pas",
+        "paysagiste",
+        "jardin",
+        "porte",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:28",
+          "question": "Lucas laisse une main entre 2 fleurs. À peu près combien ?",
+          "choix": [
+            "1 m",
+            "1 cm",
+            "10 cm"
+          ],
+          "reponse": 2,
+          "explication": "Une main, c'est à peu près 10 cm. 1 cm, c'est seulement un doigt."
+        },
+        {
+          "t": "01:02",
+          "question": "L'allée fait 5 grands pas. À peu près combien mesure-t-elle ?",
+          "choix": [
+            "5 cm",
+            "5 m",
+            "50 m"
+          ],
+          "reponse": 1,
+          "explication": "Un grand pas, 1 m. 5 grands pas : à peu près 5 m."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-reperes-short",
+      "pas_avant": "2028-02-19",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_references",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-reperes",
+      "fichier": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-short.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-reperes/eleveai-maths-margo-lm-ce1-reperes-short-miniature.png",
+      "titre": "La porte de ma chambre : mes repères de longueur — CE1 #Shorts",
+      "accroche": "Je suis devant la porte de ma chambre. Elle est bien plus haute que moi !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la largeur de ta main, c'est à peu près combien ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_references&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #ce1",
+      "tags": [
+        "repères de longueur",
+        "un doigt",
+        "un grand pas",
+        "paysagiste",
+        "jardin",
+        "porte",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je suis devant la porte de ma chambre. Elle est bien plus haute que moi ! À peu près combien mesure-t-elle de haut ?",
+          "choix": [
+            "2 m",
+            "20 m",
+            "2 cm"
+          ],
+          "reponse": 0,
+          "explication": "Une porte, c'est à peu près 2 m. Papa passe dessous de justesse !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-estimer",
+      "pas_avant": "2028-02-20",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_estimer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-paysage-miniature.png",
+      "titre": "Les vases de la potière : estimer une longueur — Ti Margo — épisode 7 · Maths CE1",
+      "accroche": "Awa, la potière, fabrique des bols et des vases. Sans règle, je devine leur taille !\n\nDans cette vidéo :\n• estimer, c'est trouver à peu près, avec mes repères\n• puis je vérifie : est-ce possible ?\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_estimer&display=simple\n\n🦎 Épisode 7 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les vases de la potière"
+        ],
+        [
+          "00:10",
+          "Estimer : à peu près"
+        ],
+        [
+          "00:24",
+          "Est-ce possible ?"
+        ],
+        [
+          "00:34",
+          "Question 1"
+        ],
+        [
+          "01:04",
+          "Question 2"
+        ],
+        [
+          "01:33",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "estimer une longueur",
+        "à peu près",
+        "potière",
+        "vases",
+        "bus",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:34",
+          "question": "À peu près combien mesure cette tasse de haut ?",
+          "choix": [
+            "1 m",
+            "8 cm",
+            "8 m"
+          ],
+          "reponse": 1,
+          "explication": "Une tasse, c'est plus petit qu'une main : à peu près 8 cm."
+        },
+        {
+          "t": "01:04",
+          "question": "Et la longueur de sa grande table ?",
+          "choix": [
+            "2 cm",
+            "20 m",
+            "2 m"
+          ],
+          "reponse": 2,
+          "explication": "La table fait 2 grands pas : à peu près 2 m."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-estimer-short",
+      "pas_avant": "2028-02-20",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_estimer",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-estimer",
+      "fichier": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-estimer/eleveai-maths-margo-lm-ce1-estimer-short-miniature.png",
+      "titre": "Le bus de l'école : estimer une longueur — CE1 #Shorts",
+      "accroche": "Mon bus arrive à l'école. Il est long !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : à peu près combien mesure une cuillère ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_estimer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #ce1",
+      "tags": [
+        "estimer une longueur",
+        "à peu près",
+        "potière",
+        "vases",
+        "bus",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Mon bus arrive à l'école. Il est long ! À peu près combien mesure le bus ?",
+          "choix": [
+            "12 m",
+            "12 cm",
+            "12 km"
+          ],
+          "reponse": 0,
+          "explication": "12 grands pas : à peu près 12 m. 12 km ? Impossible !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-tracer",
+      "pas_avant": "2028-02-21",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_tracer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-paysage-miniature.png",
+      "titre": "La craie de la couturière : tracer un segment — Ti Margo — épisode 8 · Maths CE1",
+      "accroche": "Rose, la couturière, trace des traits sur le tissu avant de couper.\n\nDans cette vidéo :\n• pour tracer, je fais un point sur le 0, un point sur la longueur voulue, puis je relie le long de la règle\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_tracer&display=simple\n\n🦎 Épisode 8 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La craie de la couturière"
+        ],
+        [
+          "00:15",
+          "Un point sur le 8"
+        ],
+        [
+          "00:27",
+          "Question 1"
+        ],
+        [
+          "01:01",
+          "Question 2"
+        ],
+        [
+          "01:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tracer un segment",
+        "règle",
+        "couturière",
+        "craie",
+        "tissu",
+        "drapeau",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:27",
+          "question": "Rose veut un trait de 6 cm. Quel trait est juste ?",
+          "choix": [
+            "du 0 au 6",
+            "du 1 au 6",
+            "du 0 au 7"
+          ],
+          "reponse": 0,
+          "explication": "Il part du 0 et s'arrête sur le 6. Le B part du 1 : il ne fait que 5 cm."
+        },
+        {
+          "t": "01:01",
+          "question": "Rose part du 2. Elle veut un trait de 4 cm. Où fait-elle le deuxième point ?",
+          "choix": [
+            "sur le 4",
+            "sur le 6",
+            "sur le 2"
+          ],
+          "reponse": 1,
+          "explication": "Du 2, j'avance de 4 cm : 3, 4, 5, 6. Le point va sur le 6."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-tracer-short",
+      "pas_avant": "2028-02-21",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_tracer",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-tracer",
+      "fichier": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-tracer/eleveai-maths-margo-lm-ce1-tracer-short-miniature.png",
+      "titre": "Le mât du drapeau : tracer un segment — CE1 #Shorts",
+      "accroche": "Je dessine un drapeau. Pour le mât, il me faut un trait de 10 cm.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : je pars du 3, pour un trait de 5 cm. Où va le deuxième point ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_tracer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #ce1",
+      "tags": [
+        "tracer un segment",
+        "règle",
+        "couturière",
+        "craie",
+        "tissu",
+        "drapeau",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je dessine un drapeau. Pour le mât, il me faut un trait de 10 cm. Mon premier point est sur le 0. Où je mets le deuxième ?",
+          "choix": [
+            "sur le 9",
+            "sur le 11",
+            "sur le 10"
+          ],
+          "reponse": 2,
+          "explication": "Du 0 au 10 : 10 cm. Mon drapeau est prêt !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-defi",
+      "pas_avant": "2028-02-22",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-paysage-miniature.png",
+      "titre": "Les bandes de la tresseuse : le défi des longueurs — Ti Margo — épisode 9 · Maths CE1",
+      "accroche": "Marie tresse des paniers en feuilles de vacoa. Elle a un défi pour moi !\n\nDans cette vidéo :\n• pour un défi de longueurs, je mets tout dans la même unité\n• puis je calcule\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_defi&display=simple\n\n🦎 Épisode 9 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les bandes de la tresseuse"
+        ],
+        [
+          "00:17",
+          "4 morceaux de 25 cm"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:11",
+          "Question 2"
+        ],
+        [
+          "01:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "problème de longueurs",
+        "tresseuse",
+        "vacoa",
+        "panier",
+        "guirlande",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Marie coupe 30 cm dans une bande de 1 m. Combien reste-t-il ?",
+          "choix": [
+            "30 cm",
+            "130 cm",
+            "70 cm"
+          ],
+          "reponse": 2,
+          "explication": "1 m, c'est 100 cm. 100 − 30, 70."
+        },
+        {
+          "t": "01:11",
+          "question": "Marie met bout à bout 2 bandes : 60 cm et 40 cm. Quelle longueur en tout ?",
+          "choix": [
+            "1 m",
+            "2 m",
+            "20 cm"
+          ],
+          "reponse": 0,
+          "explication": "60 + 40, 100 cm. Et 100 cm, c'est 1 m !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-defi-short",
+      "pas_avant": "2028-02-22",
+      "notionId": "longueur",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_longueur_defi",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-defi",
+      "fichier": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-longueur-defi/eleveai-maths-margo-lm-ce1-defi-short-miniature.png",
+      "titre": "La guirlande de la fête : le défi des longueurs — CE1 #Shorts",
+      "accroche": "J'ai une guirlande de 2 m. J'en accroche 150 cm au-dessus de la porte.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de morceaux de 50 cm dans 1 m ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #longueurs #ce1",
+      "tags": [
+        "défi",
+        "problème de longueurs",
+        "tresseuse",
+        "vacoa",
+        "panier",
+        "guirlande",
+        "longueurs",
+        "longueur",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "J'ai une guirlande de 2 m. J'en accroche 150 cm au-dessus de la porte. Combien de guirlande me reste-t-il ?",
+          "choix": [
+            "150 cm",
+            "50 cm",
+            "1 m"
+          ],
+          "reponse": 1,
+          "explication": "2 m, c'est 200 cm. 200 − 150 : 50 cm."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
     }
   ]
 }
