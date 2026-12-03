@@ -23523,5 +23523,41 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=longueur&microId=ce1_longueur_defi&display=simple"
+ },
+ "margo-lm-ce1-soupeser": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-paysage-miniature.vignette.webp",
+  "titre": "La balance du primeur : trouver le plus lourd — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_soupeser&display=simple"
+ },
+ "margo-lm-ce1-soupeser-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-short-miniature.vignette.webp",
+  "titre": "La bascule du parc : trouver le plus lourd — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_soupeser&display=simple"
+ },
+ "margo-lm-ce1-masses": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-paysage-miniature.vignette.webp",
+  "titre": "Les sacs de la meunière : comparer des masses — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_comparer&display=simple"
+ },
+ "margo-lm-ce1-masses-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-short-miniature.vignette.webp",
+  "titre": "Les courses de la semaine : comparer des masses — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_comparer&display=simple"
  }
 }

@@ -144687,6 +144687,278 @@
         "art-design",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-lm-ce1-soupeser",
+      "pas_avant": "2028-02-23",
+      "notionId": "masse",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_masse_soupeser",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-paysage-miniature.png",
+      "titre": "La balance du primeur : trouver le plus lourd — Ti Margo — épisode 10 · Maths CE1",
+      "accroche": "Tom, le primeur, vend des fruits et des légumes. Aujourd'hui, il m'apprend à trouver le plus lourd.\n\nDans cette vidéo :\n• pour trouver le plus lourd, je soupèse, ou je prends une balance : le plateau qui descend porte le plus lourd\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_soupeser&display=simple\n\n🦎 Épisode 10 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La balance du primeur"
+        ],
+        [
+          "00:10",
+          "Soupeser"
+        ],
+        [
+          "00:33",
+          "Question 1"
+        ],
+        [
+          "01:02",
+          "Question 2"
+        ],
+        [
+          "01:37",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "trouver le plus lourd",
+        "soupeser",
+        "balance",
+        "primeur",
+        "fruits",
+        "bascule",
+        "masses",
+        "masse",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:33",
+          "question": "Sur la balance, qui est le plus lourd ?",
+          "choix": [
+            "l'ananas",
+            "la banane",
+            "pareil"
+          ],
+          "reponse": 0,
+          "explication": "Le plateau de l'ananas descend : l'ananas est le plus lourd."
+        },
+        {
+          "t": "01:02",
+          "question": "Un gros ballon, ou une petite pomme de terre : qui est le plus lourd ?",
+          "choix": [
+            "le ballon",
+            "pareil",
+            "la pomme de terre"
+          ],
+          "reponse": 2,
+          "explication": "Le ballon est gros, mais il est rempli d'air, et l'air ne pèse presque rien. Le plus gros n'est pas toujours le plus lourd !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-soupeser-short",
+      "pas_avant": "2028-02-23",
+      "notionId": "masse",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_masse_soupeser",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-soupeser",
+      "fichier": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-short.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-soupeser/eleveai-maths-margo-lm-ce1-soupeser-short-miniature.png",
+      "titre": "La bascule du parc : trouver le plus lourd — CE1 #Shorts",
+      "accroche": "Je joue à la bascule avec ma grande sœur. Son côté reste en bas !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un livre et une plume sur une balance. Quel plateau descend ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_soupeser&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #masses #ce1",
+      "tags": [
+        "trouver le plus lourd",
+        "soupeser",
+        "balance",
+        "primeur",
+        "fruits",
+        "bascule",
+        "masses",
+        "masse",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je joue à la bascule avec ma grande sœur. Son côté reste en bas ! Qui est le plus lourd ?",
+          "choix": [
+            "moi",
+            "ma sœur",
+            "pareil"
+          ],
+          "reponse": 1,
+          "explication": "Le côté qui descend porte le plus lourd : ma sœur. Comme une balance !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-masses",
+      "pas_avant": "2028-02-24",
+      "notionId": "masse",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_masse_comparer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-paysage-miniature.png",
+      "titre": "Les sacs de la meunière : comparer des masses — Ti Margo — épisode 11 · Maths CE1",
+      "accroche": "Zoé, la meunière, remplit des sacs de farine. Elle doit comparer leurs masses.\n\nDans cette vidéo :\n• pour comparer 2 masses, je les écris dans la même unité\n• 1 kg, c'est 1 000 g\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_comparer&display=simple\n\n🦎 Épisode 11 de la série Les longueurs et les masses de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les sacs de la meunière"
+        ],
+        [
+          "00:19",
+          "Le piège : 1 kg ou 900 g"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "comparer des masses",
+        "1 kg = 1 000 g",
+        "meunière",
+        "farine",
+        "courses",
+        "masses",
+        "masse",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Quel sac est le plus lourd ?",
+          "choix": [
+            "2 kg",
+            "6 kg",
+            "4 kg"
+          ],
+          "reponse": 1,
+          "explication": "Même unité : je compare les nombres. 6 est le plus grand."
+        },
+        {
+          "t": "01:10",
+          "question": "1 kg de farine, ou 1 kg de plumes : qui est le plus lourd ?",
+          "choix": [
+            "pareil",
+            "la farine",
+            "les plumes"
+          ],
+          "reponse": 0,
+          "explication": "1 kg, c'est 1 kg. Le sac de plumes est plus gros, mais il pèse pareil !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-lm-ce1-masses-short",
+      "pas_avant": "2028-02-24",
+      "notionId": "masse",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_masse_comparer",
+      "type": "short",
+      "renvoie_vers": "margo-lm-ce1-masses",
+      "fichier": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-short.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-masses/eleveai-maths-margo-lm-ce1-masses-short-miniature.png",
+      "titre": "Les courses de la semaine : comparer des masses — CE1 #Shorts",
+      "accroche": "Je range les courses : un paquet de riz de 1 kg, et des biscuits de 800 g.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 2 kg, ou 1 500 g : quel est le plus lourd ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_comparer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #masses #ce1",
+      "tags": [
+        "comparer des masses",
+        "1 kg = 1 000 g",
+        "meunière",
+        "farine",
+        "courses",
+        "masses",
+        "masse",
+        "mesures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je range les courses : un paquet de riz de 1 kg, et des biscuits de 800 g. Qui est le plus lourd ?",
+          "choix": [
+            "les biscuits",
+            "pareil",
+            "le riz"
+          ],
+          "reponse": 2,
+          "explication": "1 kg, c'est 1 000 g. 1 000, c'est plus que 800 : le riz est le plus lourd !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
     }
   ]
 }

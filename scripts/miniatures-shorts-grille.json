@@ -4620,5 +4620,55 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-lm-ce1-soupeser-short": {
+    "question": [
+      "Ma sœur et moi",
+      "sur la bascule :"
+    ],
+    "accroche": "QUI EST LE PLUS LOURD ?",
+    "calcul": [
+      [
+        "moi ?",
+        "jaune",
+        110
+      ],
+      [
+        "ma sœur ?",
+        "jaune",
+        110
+      ],
+      [
+        "pareil ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-lm-ce1-masses-short": {
+    "question": [
+      "Riz : 1 kg,",
+      "biscuits : 800 g."
+    ],
+    "accroche": "QUI EST LE PLUS LOURD ?",
+    "calcul": [
+      [
+        "les biscuits ?",
+        "jaune",
+        85
+      ],
+      [
+        "pareil ?",
+        "jaune",
+        85
+      ],
+      [
+        "le riz ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
