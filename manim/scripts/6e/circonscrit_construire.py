@@ -90,20 +90,20 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         self.ecran("02-mediatrices")
         a, b, c, o, r = self.fig()
         self.add(self.rosiers(a, b, c), triangle(a, b, c, sw=4))
-        xl = 0.3
+        xl = -0.6
         self.au_mot("Étape 1")
-        l1 = self.bloc(["Étape 1 : on trace deux médiatrices,", "celle de [AB] et celle de [BC]."], 30)
-        self.col(l1, 2.3, xl)
-        self.play(FadeIn(l1[0], shift=UP * 0.1), run_time=0.35)
+        l1 = self.bloc(["Étape 1 : on trace", "deux médiatrices,", "celle de [AB] et celle de [BC]."], 32)
+        self.col(l1, 2.45, xl)
+        self.play(FadeIn(l1[0:2], shift=UP * 0.1), run_time=0.35)
         self.au_mot("celle de A B")
         m1 = med_par(o, a, b, 1.0, 1.3)
-        self.play(FadeIn(l1[1], shift=UP * 0.1), Create(m1), run_time=0.6)
+        self.play(FadeIn(l1[2], shift=UP * 0.1), Create(m1), run_time=0.6)
         self.au_mot("celle de B C")
         m2 = med_par(o, b, c, 1.0, 1.3, MED2_C)
-        self.play(Create(m2), Indicate(l1[1], color=MED2_C, scale_factor=1.04), run_time=0.6)
+        self.play(Create(m2), Indicate(l1[2], color=MED2_C, scale_factor=1.04), run_time=0.6)
         self.au_mot("Étape 2")
         l2 = self.t("Étape 2 : elles se coupent en O.", 32)
-        self.col(l2, 0.9, xl)
+        self.col(l2, 0.95, xl)
         po = centre_o(o, DR, 36)
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.35)
         self.au_mot("elles se coupent en O")
@@ -120,31 +120,31 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         a, b, c, o, r = self.fig()
         self.add(self.rosiers(a, b, c), triangle(a, b, c, sw=4), med_par(o, a, b, 1.0, 1.3),
                  med_par(o, b, c, 1.0, 1.3, MED2_C), centre_o(o, DR, 36))
-        xl = 0.3
+        xl = -0.6
         ang_a = np.arctan2(a[1] - o[1], a[0] - o[0])
         self.au_mot("Étape 3")
-        l1 = self.bloc(["Étape 3 : on pique le compas en O,", "et on l'écarte jusqu'à un sommet, A."], 30)
-        self.col(l1, 2.4, xl)
+        l1 = self.bloc(["Étape 3 : on pique", "le compas en O,", "et on l'écarte jusqu'à", "un sommet, A."], 32)
+        self.col(l1, 2.3, xl)
         cp = compas(r, 1.0, ang_a).shift(o)
-        self.play(FadeIn(l1[0], shift=UP * 0.1), FadeIn(cp, shift=DOWN * 0.3), run_time=0.45)
+        self.play(FadeIn(l1[0:2], shift=UP * 0.1), FadeIn(cp, shift=DOWN * 0.3), run_time=0.45)
         self.au_mot("et on l'écarte")
-        self.play(FadeIn(l1[1], shift=UP * 0.1), run_time=0.35)
+        self.play(FadeIn(l1[2:4], shift=UP * 0.1), run_time=0.35)
         self.au_mot("Ce rayon")
         oa = segment(o, a, RAY_C, 6)
         l2 = self.ligne([("Ce rayon, OA, mesure", WHITE), ("4 m.", RAY_C)], 32)
-        self.col(l2, 1.3, xl)
+        self.col(l2, 0.7, xl)
         self.play(FadeIn(l2[0], shift=UP * 0.1), Create(oa), run_time=0.4)
         self.au_mot("4 mètres")
         e4 = etiquette_seg("4 m", o, a, 28, RAY_C, cote=1, buff=0.15)
         self.play(FadeIn(l2[1], shift=UP * 0.1), FadeIn(e4), run_time=0.3)
         self.au_mot("Étape 4")
         l3 = self.t("Étape 4 : on trace le cercle.", 32, CERC_C)
-        self.col(l3, 0.3, xl)
+        self.col(l3, -0.2, xl)
         self.play(FadeIn(l3, shift=UP * 0.1), FadeOut(cp), run_time=0.3)
         tracer_au_compas(self, o, r, CERC_C, run_time=1.6, sw=7, h=1.0, depart=ang_a)
         self.au_mot("Il passe par A")
         l4 = self.t("Il passe par A, par B et par C.", 32, VERT_OK)
-        self.col(l4, -0.7, xl)
+        self.col(l4, -1.05, xl)
         self.play(FadeIn(l4, shift=UP * 0.1), Flash(a, color=VERT_OK, line_length=0.2, num_lines=10), run_time=0.4)
         self.au_mot("par B")
         self.play(Flash(b, color=VERT_OK, line_length=0.2, num_lines=10), run_time=0.35)
@@ -157,7 +157,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         self.ecran("04-nom")
         a, b, c, o, r = self.fig()
         cerc = bord(o, r, CERC_C, 7)
-        self.add(self.rosiers(a, b, c), triangle(a, b, c, sw=4), cerc, centre_o(o, DR, 36))
+        self.add(self.rosiers(a, b, c), triangle(a, b, c, sw=4), cerc, centre_o(o, np.array([-0.57, 0.82, 0]), 36))  # O entre OC et la médiatrice de [AC]
         xl = 0.3
         self.au_mot("Ce cercle s'appelle")
         l1 = self.t("Ce cercle s'appelle le", 32)
@@ -190,7 +190,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
     def ecran_question1(self):
         self.clear()
         self.add_mascotte()
-        o, r = P(-4.0, 1.55), 1.25
+        o, r = P(-4.0, 0.85), 1.4
         a, b, c = sur_cercle(o, r, 210), sur_cercle(o, r, -30), sur_cercle(o, r, 100)
         tri = tri_nomme(a, b, c, DL, DR, UL, 26)
         meds = VGroup(med_par(o, a, b, 0.3, 0.4), med_par(o, b, c, 0.3, 0.4, MED2_C))
@@ -204,7 +204,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
             tracer_au_compas(sc, o, r, CERC_C, run_time=1.0, sw=6, h=0.8, depart=np.radians(210))
 
         self.question_cercle("05-question", "05b-reponse",
-                             ["Le centre O est trouvé.", "Jusqu'où écarte-t-on le compas ?"],
+                             ["Le centre O est trouvé.", "Jusqu'où écarte-t-on", "le compas ?"],
                              [self.choixn(["jusqu'au milieu", "d'un côté"]),
                               self.choixn(["jusqu'à un sommet", "du triangle"]),
                               self.choixn(["de la longueur", "d'un côté"])], 1,
@@ -218,24 +218,24 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         self.titre_haut("Attention au piège !", ROUGE_ERREUR, mot="Attention")
         o, r = P(-3.5, -0.9), 2.1
         a, b, c = sur_cercle(o, r, 212), sur_cercle(o, r, -32), sur_cercle(o, r, 97)
-        xl = 0.4
+        xl = -0.7
         self.au_mot("Le centre n'est pas")
         tri = tri_nomme(a, b, c, DL, DR, RIGHT, 32)
-        l1 = self.bloc(["Le centre n'est pas un point pris", "au hasard dans le triangle."], 32)
-        self.col(l1, 2.0, xl)
+        l1 = self.bloc(["Le centre n'est pas un", "point pris au hasard", "dans le triangle."], 32)
+        self.col(l1, 1.6, xl)
         self.play(Create(tri[0]), FadeIn(tri[1:]), FadeIn(l1, shift=UP * 0.1), run_time=0.6)
         # un point P pris « à vue d'œil », près de A : le cercle de rayon PA passe par A, et rate B et C (bien loin)
         p_ = P(-4.3, -1.3)
         rp = np.linalg.norm(a - p_)
         self.au_mot("Si on pique le compas ailleurs")
         l2 = self.bloc(["Si on pique le compas", "ailleurs qu'en O,"], 32, FAUX_C)
-        self.col(l2, 0.75, xl)
+        self.col(l2, 0.1, xl)
         pp = VGroup(croix(p_, FAUX_C), hors_audit(Text("?", font_size=30, color=FAUX_C, weight=BOLD)).next_to(p_, UR, buff=0.08))
         self.play(FadeIn(l2, shift=UP * 0.1), FadeIn(pp, scale=1.5), run_time=0.3)
         tracer_au_compas(self, p_, rp, FAUX_C, run_time=0.6, sw=6, h=0.9, depart=np.arctan2(a[1] - p_[1], a[0] - p_[0]))
         self.au_mot("le cercle rate")
         l3 = self.bloc(["le cercle rate", "au moins un sommet."], 34, FAUX_C)
-        self.col(l3, -0.5, xl)
+        self.col(l3, -1.2, xl)
         rates = VGroup(*[Circle(radius=0.32, color=FAUX_C, stroke_width=6).move_to(x) for x in (b, c)])
         self.play(FadeIn(l3, shift=UP * 0.1), Create(rates), run_time=0.45)
         self.attendre_voix()
@@ -244,7 +244,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
     def ecran_question2(self):
         self.clear()
         self.add_mascotte()
-        o, r = P(-4.0, 1.5), 1.3
+        o, r = P(-4.2, 1.05), 1.75
         a, b, c = sur_cercle(o, r, 205), sur_cercle(o, r, -25), sur_cercle(o, r, 105)
         fig = VGroup(bord(o, r, CERC_C, 5), tri_nomme(a, b, c, DL, DR, UL, 26), centre_o(o, UP, 26))
         oa = segment(o, a, RAY_C, 5)
@@ -253,17 +253,17 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
             sc.play(FadeIn(fig), run_time=0.4)
 
         def h1(sc):
-            sc.play(Create(oa), FadeIn(etiquette_seg("6 cm", o, a, 22, RAY_C, cote=1, buff=0.1)), run_time=0.35)
+            sc.play(Create(oa), FadeIn(etiquette_seg("6 cm", o, a, 26, RAY_C, cote=-1, buff=0.1)), run_time=0.35)
 
         def apres(sc):
-            sc.play(Create(segment(o, b, RAY_C, 5)), FadeIn(etiquette_seg("6 cm", o, b, 22, RAY_C, cote=-1, buff=0.1)),
+            sc.play(Create(segment(o, b, RAY_C, 5)), FadeIn(etiquette_seg("6 cm", o, b, 26, RAY_C, cote=1, buff=0.1)),
                     run_time=0.45)
 
         self.question_cercle("07-question", "07b-reponse",
-                             ["Le rayon du cercle circonscrit", "au triangle ABC mesure 6 cm.", "Combien mesure OB ?"],
+                             ["Le rayon du cercle", "circonscrit au triangle", "ABC mesure 6 cm.", "Combien mesure OB ?"],
                              [self.choix("3 cm"), self.choix("12 cm"), self.choix("6 cm")], 2,
                              ["B est sur le cercle :", "OB est un rayon, 6 cm."],
-                             -0.65, mot_q="Le rayon", hooks={0: h0, 1: h1}, autres_r=apres)
+                             -0.65, mot_q="Le rayon", hooks={0: h0, 2: h1}, autres_r=apres)
 
     # ── 08 : le défi (l'allée) ──────────────────────────────────────────────
     def fig_defi(self):
@@ -281,32 +281,35 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         tit = self.t("À toi de jouer !", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.4)
         o, r, a, p1, p2, g, allee = self.fig_defi()
-        xl = 0.4
+        xl = -0.7
         self.play(FadeIn(g), run_time=0.4)
         self.au_mot("Le rayon de la bordure")
-        l1 = self.ligne([("Le rayon de la bordure mesure", WHITE), ("4 m.", RAY_C)], 32)
-        self.col(l1, 2.2, xl)
+        l0 = self.t("Le rayon de la bordure", 32)
+        l1 = self.ligne([("mesure", WHITE), ("4 m.", RAY_C)], 32)
+        self.col(l0, 2.3, xl)
+        self.col(l1, 1.75, xl)
         hb = sur_cercle(o, r, 90 + 25)
-        self.play(FadeIn(l1[0], shift=UP * 0.1), Create(segment(o, hb, RAY_C, 6)), run_time=0.4)
+        self.play(FadeIn(l0, shift=UP * 0.1), FadeIn(l1[0], shift=UP * 0.1), Create(segment(o, hb, RAY_C, 6)),
+                  run_time=0.4)
         self.au_mot("4 mètres")
         self.play(FadeIn(l1[1], shift=UP * 0.1), FadeIn(etiquette_seg("4 m", o, hb, 26, RAY_C, cote=-1, buff=0.12)),
                   run_time=0.3)
         self.au_mot("Gabin trace une allée")
-        l2 = self.bloc(["Gabin trace une allée droite", "d'un bord à l'autre, en passant", "par le centre O."], 32)
-        self.col(l2, 0.9, xl)
+        l2 = self.bloc(["Gabin trace une allée droite", "d'un bord à l'autre,", "en passant par le centre O."], 32)
+        self.col(l2, 0.5, xl)
         self.play(FadeIn(l2[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("d'un bord à l'autre")
         self.play(FadeIn(l2[1], shift=UP * 0.1), run_time=0.3)
-        self.au_mot("par le centre O")
+        self.au_mot("en passant")
         self.play(FadeIn(l2[2], shift=UP * 0.1), Create(allee), run_time=0.6)
         self.bring_to_front(g[-1])
         self.au_mot("Combien mesure l'allée")
         q = self.t("Combien mesure l'allée ?", 36, JAUNE_TITRE)
-        self.col(q, -0.45, xl)
+        self.col(q, -0.75, xl)
         qm = hors_audit(Text("?", font_size=44, color=JAUNE_TITRE, weight=BOLD)).move_to(
             (p1 + o) / 2 + _n(p1, p2) * 0.42)
         self.play(FadeIn(q, shift=UP * 0.1), FadeIn(qm, scale=1.5), run_time=0.4)
-        self.pause_defi(y=-1.35)
+        self.pause_defi(y=-1.45)
 
     def ecran_correction(self):
         self.ecran("08b-correction", 0.65)
@@ -315,7 +318,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         o, r, a, p1, p2, g, allee = self.fig_defi()
         self.add(g, allee)
         self.bring_to_front(g[-1])
-        xl = 0.4
+        xl = -0.7
         self.au_mot("L'allée passe par le centre")
         l1 = self.t("L'allée passe par le centre :", 34)
         self.col(l1, 2.1, xl)

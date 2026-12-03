@@ -156,6 +156,16 @@ class PaysageCirconscrit6e(PaysageMediatrice6e):
     Ti-Margo évitée, choixn, titre_haut, fin du 26/11, CHAP par dry run), ceinture verte (bleue pour le défi)."""
     ceinture = "verte"
 
+    def col(self, mob, y, xl=None):
+        """(03/12, relecture -ql) col() RÉTRÉCIT en silence un texte qui dépasse x = 6,7 : on le signale
+        au dry run (« SERRE »), pour couper la ligne ou décaler la colonne au lieu de l'écrire en petit."""
+        xl_ = self.XL if xl is None else xl
+        largeur = mob.width
+        if xl_ + largeur > 6.45:
+            t = self.renderer.time
+            print(f"SERRE {int(t // 60):02d}:{t % 60:04.1f} droite {xl_ + largeur:.2f}", flush=True)
+        return super().col(mob, y, xl)
+
     def trois_med(self, a, b, c, o, au=0.5, en=0.6, sw=6):
         """Les trois médiatrices, chacune prolongée au-delà de O et de son milieu."""
         return VGroup(med_par(o, a, b, au, en, MED_C, sw), med_par(o, b, c, au, en, MED2_C, sw),

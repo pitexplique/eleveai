@@ -139,14 +139,14 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.play(FadeIn(l2[1], shift=UP * 0.1), FadeIn(po, scale=1.8), run_time=0.4)
         self.au_mot("O A égale O B")
         sa, sb, sc = pointille(o, a), pointille(o, b), pointille(o, c)
-        l3 = self.ligne([("OA = OB,", MED_C), ("et OB = OC.", MED2_C)], 36)
-        self.col(l3, 0.1, xl)
+        l3 = self.ligne([("OA = OB,", MED_C), ("et OB = OC.", MED2_C)], 32)
+        self.col(l3, 0.15, xl)
         self.play(Create(sa), Create(sb), FadeIn(l3[0], shift=UP * 0.1), run_time=0.45)
         self.au_mot("et O B égale O C")
         self.play(Create(sc), FadeIn(l3[1], shift=UP * 0.1), run_time=0.45)
         self.au_mot("Donc O A, O B et O C")
-        l4 = self.t("Donc OA, OB et OC sont égales.", 32, RAY_C)
-        self.col(l4, -0.75, xl)
+        l4 = self.bloc(["Donc OA, OB et OC", "sont égales."], 32, RAY_C)
+        self.col(l4, -0.95, xl)
         self.play(FadeIn(l4, shift=UP * 0.1), *[Create(codage_seg(o, x, 1, RAY_C)) for x in (a, b, c)], run_time=0.45)
         self.attendre_voix()
 
@@ -170,7 +170,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.play(FadeIn(l2, shift=UP * 0.1), Create(Line(a, c, color=TRI_C, stroke_width=5)), run_time=0.4)
         self.play(Create(m3), run_time=0.5)
         self.au_mot("Les trois médiatrices passent")
-        l3 = self.bloc(["Les trois médiatrices passent", "par le même point."], 32)
+        l3 = self.bloc(["Les trois médiatrices", "passent par le même point."], 32)
         self.col(l3, 0.05, xl)
         self.play(FadeIn(l3, shift=UP * 0.1), Flash(o, color=WHITE, line_length=0.3, num_lines=12), run_time=0.6)
         self.au_mot("On dit qu'elles sont")
@@ -201,7 +201,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
             sc.play(FadeIn(Dot(o, radius=0.09, color=WHITE), scale=2), run_time=0.3)
 
         self.question_cercle("05-question", "05b-reponse",
-                             ["Que font les trois", "médiatrices d'un triangle ?"],
+                             ["Que font les trois", "médiatrices", "d'un triangle ?"],
                              [self.choixn(["elles sont", "parallèles"]),
                               self.choixn(["elles se coupent en", "3 points différents"]),
                               self.choixn(["elles se coupent", "en un même point"])], 2,
@@ -236,8 +236,8 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.play(Create(meds), run_time=0.7)
         self.play(FadeIn(po, scale=1.8), run_time=0.3)
         self.au_mot("Les trois médiatrices se coupent quand même")
-        l3 = self.bloc(["Les trois médiatrices se", "coupent quand même en O."], 34, VERT_OK)
-        self.col(l3, -0.55, xl)
+        l3 = self.bloc(["Les trois médiatrices", "se coupent quand même", "en O."], 32, VERT_OK)
+        self.col(l3, -0.8, xl)
         self.play(FadeIn(l3, shift=UP * 0.1), Flash(o, color=WHITE, line_length=0.3, num_lines=12), run_time=0.6)
         self.attendre_voix()
 
@@ -245,8 +245,8 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
     def ecran_question2(self):
         self.clear()
         self.add_mascotte()
-        o = P(-4.0, 1.55)
-        a, b, c = sur_cercle(o, 1.3, 210), sur_cercle(o, 1.3, -30), sur_cercle(o, 1.3, 95)
+        o = P(-4.2, 1.15)
+        a, b, c = sur_cercle(o, 1.6, 210), sur_cercle(o, 1.6, -30), sur_cercle(o, 1.6, 95)
         tri = tri_nomme(a, b, c, DL, DR, UL, 26)
         po = centre_o(o, DR, 26)
         oa = pointille(o, a)
@@ -255,15 +255,15 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
             sc.play(FadeIn(tri), FadeIn(po), run_time=0.4)
 
         def h2(sc):
-            sc.play(Create(oa), FadeIn(etiquette_seg("5 m", o, a, 24, RAY_C, cote=-1, buff=0.1)), run_time=0.35)
+            sc.play(Create(oa), FadeIn(etiquette_seg("5 m", o, a, 28, RAY_C, cote=-1, buff=0.1)), run_time=0.35)
 
         def apres(sc):
-            sc.play(Create(pointille(o, c)), FadeIn(etiquette_seg("5 m", o, c, 24, RAY_C, cote=1, buff=0.1)),
+            sc.play(Create(pointille(o, c)), FadeIn(etiquette_seg("5 m", o, c, 28, RAY_C, cote=1, buff=0.1)),
                     run_time=0.45)
 
         self.question_cercle("07-question", "07b-reponse",
-                             ["O est le point commun des", "médiatrices du triangle ABC.",
-                              "OA = 5 m.", "Combien mesure OC ?"],
+                             ["O est le point commun des", "médiatrices du triangle",
+                              "ABC. OA = 5 m.", "Combien mesure OC ?"],
                              [self.choix("5 m"), self.choix("10 m"), self.choix("2,5 m")], 0,
                              ["O est à égale distance des", "trois sommets :", "OC = OA, 5 m."],
                              -0.65, mot_q="O est le point commun", hooks={0: h0, 2: h2}, autres_r=apres)
@@ -281,7 +281,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         tit = self.t("À toi de jouer !", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.4)
         a, b, c, o, g = self.fig_defi()
-        xl = 0.4
+        xl = -0.5
         self.play(FadeIn(g), run_time=0.4)
         self.au_mot("Le mât est à 12 mètres")
         l1 = VGroup(self.ligne([("Le mât est à", WHITE), ("12 m", RAY_C)], 34), self.t("de la tente A.", 34))
@@ -291,15 +291,15 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.play(FadeIn(l1, shift=UP * 0.1), Create(ca), FadeIn(etiquette_seg("12 m", o, a, 26, RAY_C, cote=1, buff=0.15)),
                   run_time=0.45)
         self.au_mot("Nina tend une corde")
-        l2 = self.bloc(["Nina tend une corde du mât", "jusqu'à chacune des 3 tentes."], 32)
-        self.col(l2, 0.95, xl)
+        l2 = self.bloc(["Nina tend une corde", "du mât jusqu'à chacune", "des 3 tentes."], 32)
+        self.col(l2, 0.8, xl)
         self.play(FadeIn(l2[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("jusqu'à chacune")
-        self.play(FadeIn(l2[1], shift=UP * 0.1), Create(segment(o, b, RAY_C, 6)), Create(segment(o, c, RAY_C, 6)),
+        self.play(FadeIn(l2[1:], shift=UP * 0.1), Create(segment(o, b, RAY_C, 6)), Create(segment(o, c, RAY_C, 6)),
                   run_time=0.5)
         self.au_mot("Combien de mètres")
         q = self.bloc(["Combien de mètres de corde", "lui faut-il en tout ?"], 34, JAUNE_TITRE)
-        self.col(q, -0.35, xl)
+        self.col(q, -0.5, xl)
         self.play(FadeIn(q, shift=UP * 0.1), run_time=0.4)
         self.pause_defi(y=-1.5)
 
@@ -310,7 +310,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         a, b, c, o, g = self.fig_defi()
         self.add(g, *[segment(o, x, RAY_C, 6) for x in (a, b, c)],
                  etiquette_seg("12 m", o, a, 26, RAY_C, cote=1, buff=0.15))
-        xl = 0.4
+        xl = -0.5
         self.au_mot("Le mât est à égale distance")
         l1 = self.bloc(["Le mât est à égale distance", "des trois tentes :"], 34)
         self.col(l1, 2.1, xl)

@@ -89,25 +89,27 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.ecran("02-methode")
         a, b, c, o, r = self.fig()
         self.add(self.maisons(a, b, c))
-        xl = 0.3
+        xl = -0.6
         self.au_mot("À égale distance de A et de B")
-        l1 = self.bloc(["À égale distance de A et de B :", "sur la médiatrice de [AB]."], 32, MED_C)
-        self.col(l1, 2.3, xl)
-        self.play(FadeIn(l1[0], shift=UP * 0.1), Create(DashedLine(a, b, color=TRI_C, stroke_width=4)), run_time=0.45)
+        l1 = self.bloc(["À égale distance", "de A et de B :", "sur la médiatrice de [AB]."], 32, MED_C)
+        self.col(l1, 2.45, xl)
+        self.play(FadeIn(l1[0:2], shift=UP * 0.1), Create(DashedLine(a, b, color=TRI_C, stroke_width=4)), run_time=0.45)
         self.au_mot("sur la médiatrice de A B")
-        self.play(FadeIn(l1[1], shift=UP * 0.1), Create(med_par(o, a, b, 0.9, 1.3)), run_time=0.6)
+        self.play(FadeIn(l1[2], shift=UP * 0.1), Create(med_par(o, a, b, 0.9, 1.3)), run_time=0.6)
         self.au_mot("À égale distance de B et de C")
-        l2 = self.bloc(["À égale distance de B et de C :", "sur la médiatrice de [BC]."], 32, MED2_C)
-        self.col(l2, 0.8, xl)
-        self.play(FadeIn(l2[0], shift=UP * 0.1), Create(DashedLine(b, c, color=TRI_C, stroke_width=4)), run_time=0.45)
+        l2 = self.bloc(["À égale distance", "de B et de C :", "sur la médiatrice de [BC]."], 32, MED2_C)
+        self.col(l2, 0.55, xl)
+        self.play(FadeIn(l2[0:2], shift=UP * 0.1), Create(DashedLine(b, c, color=TRI_C, stroke_width=4)), run_time=0.45)
         self.au_mot("sur la médiatrice de B C")
-        self.play(FadeIn(l2[1], shift=UP * 0.1), Create(med_par(o, b, c, 0.9, 1.3, MED2_C)), run_time=0.6)
+        self.play(FadeIn(l2[2], shift=UP * 0.1), Create(med_par(o, b, c, 0.9, 1.3, MED2_C)), run_time=0.6)
         self.au_mot("Romane creuse")
-        l3 = self.ligne([("Romane creuse au point commun,", WHITE), ("O.", JAUNE_TITRE)], 32)
-        self.col(l3, -0.55, xl)
+        l3 = VGroup(self.t("Romane creuse", 32),
+                    self.ligne([("au point commun,", WHITE), ("O.", JAUNE_TITRE)], 32))
+        l3.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+        self.col(l3, -1.05, xl)
         pu = puits(0.55).move_to(o + DOWN * 0.05, aligned_edge=DOWN)
-        self.play(FadeIn(l3[0], shift=UP * 0.1), FadeIn(pu, scale=0.5), run_time=0.45)
-        self.play(FadeIn(l3[1]), FadeIn(point(o, "O", RIGHT, 36)), run_time=0.3)
+        self.play(FadeIn(l3[0], shift=UP * 0.1), FadeIn(l3[1][0], shift=UP * 0.1), FadeIn(pu, scale=0.5), run_time=0.45)
+        self.play(FadeIn(l3[1][1]), FadeIn(point(o, "O", RIGHT, 36)), run_time=0.3)
         self.attendre_voix()
 
     # ── 03 : le cercle circonscrit ; 30 m ───────────────────────────────────
@@ -116,21 +118,23 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         a, b, c, o, r = self.fig()
         self.add(self.maisons(a, b, c), med_par(o, a, b, 0.9, 1.3), med_par(o, b, c, 0.9, 1.3, MED2_C),
                  puits(0.55).move_to(o + DOWN * 0.05, aligned_edge=DOWN), point(o, "O", RIGHT, 36))
-        xl = 0.3
+        xl = -0.6
         self.au_mot("Les trois maisons")
-        l1 = self.bloc(["Les trois maisons sont alors", "sur un même cercle de centre O :"], 32)
-        self.col(l1, 2.3, xl)
+        l1 = self.bloc(["Les trois maisons sont alors", "sur un même cercle", "de centre O :"], 32)
+        self.col(l1, 2.45, xl)
         self.play(FadeIn(l1[0], shift=UP * 0.1), run_time=0.35)
         self.au_mot("sur un même cercle")
-        self.play(FadeIn(l1[1], shift=UP * 0.1), run_time=0.3)
-        tracer_au_compas(self, o, r, CERC_C, run_time=1.4, sw=7, h=1.0, depart=np.radians(215))
+        self.play(FadeIn(l1[1:], shift=UP * 0.1), run_time=0.3)
         self.au_mot("le cercle circonscrit")
         l2 = self.bloc(["le cercle circonscrit", "au triangle ABC."], 38, CERC_C)
-        self.col(l2, 0.7, xl)
-        self.play(FadeIn(l2, shift=UP * 0.1), Create(triangle(a, b, c, sw=4)), run_time=0.5)
+        self.col(l2, 0.6, xl)
+        self.play(FadeIn(l2[0], shift=UP * 0.1), Create(bord(o, r, CERC_C, 7), rate_func=linear), run_time=0.7)
+        self.au_mot("au triangle")
+        self.play(FadeIn(l2[1], shift=UP * 0.1), Create(triangle(a, b, c, sw=4)), run_time=0.4)
         self.au_mot("Le puits est à 30 mètres")
-        l3 = self.ligne([("Le puits est à", WHITE), ("30 m", RAY_C), ("de chaque maison.", WHITE)], 30)
-        self.col(l3, -0.6, xl)
+        l3 = VGroup(self.ligne([("Le puits est à", WHITE), ("30 m", RAY_C)], 32), self.t("de chaque maison.", 32))
+        l3.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+        self.col(l3, -0.95, xl)
         self.play(FadeIn(l3, shift=UP * 0.1), *[Create(segment(o, x, RAY_C, 5)) for x in (a, b, c)],
                   FadeIn(etiquette_seg("30 m", o, a, 24, RAY_C, cote=1, buff=0.12)), run_time=0.5)
         self.play(*[Create(codage_seg(o, x, 1, RAY_C)) for x in (a, b, c)], run_time=0.3)
@@ -139,18 +143,18 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
     # ── 04 : trois maisons alignées ─────────────────────────────────────────
     def ecran_alignes(self):
         self.ecran("04-alignes")
-        a, b, c = P(-6.0, -0.6), P(-3.6, -0.6), P(-0.9, -0.6)
-        xl = 0.4
+        a, b, c = P(-6.0, -0.6), P(-4.2, -0.6), P(-2.0, -0.6)
+        xl = -0.7
         self.au_mot("Et si les trois maisons")
         mg = self.maisons(a, b, c, 0.55, sens=(DOWN, DOWN, DOWN))
-        ligne_ = Line(P(-6.4, -0.6), P(-0.5, -0.6), stroke_color=TRI_C, stroke_width=4)
+        ligne_ = Line(P(-6.4, -0.6), P(-1.5, -0.6), stroke_color=TRI_C, stroke_width=4)
         l1 = self.bloc(["Et si les trois maisons", "sont alignées ?"], 34)
         self.col(l1, 2.3, xl)
         self.play(Create(ligne_), FadeIn(mg), FadeIn(l1, shift=UP * 0.1), run_time=0.6)
         self.au_mot("Les médiatrices de A B")
         m1 = med_droite(a, b, 2.5, MED_C, 6)
         m2 = med_droite(b, c, 2.5, MED2_C, 6)
-        l2 = self.bloc(["Les médiatrices de [AB] et", "de [BC] sont parallèles."], 32, MED_C)
+        l2 = self.bloc(["Les médiatrices de [AB]", "et de [BC] sont parallèles."], 32, MED_C)
         self.col(l2, 1.0, xl)
         self.play(FadeIn(l2[0], shift=UP * 0.1), Create(m1), run_time=0.5)
         self.au_mot("de B C sont parallèles")
@@ -171,19 +175,19 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
     def ecran_question1(self):
         self.clear()
         self.add_mascotte()
-        o, r = P(-4.0, 1.45), 1.3
+        o, r = P(-4.1, 1.1), 1.6
         a, b, c = sur_cercle(o, r, 210), sur_cercle(o, r, -30), sur_cercle(o, r, 100)
-        mg = self.maisons(a, b, c, 0.42, fs=24)
+        mg = self.maisons(a, b, c, 0.5, fs=28)
 
         def h0(sc):
             sc.play(FadeIn(mg), run_time=0.4)
 
         def apres(sc):
-            sc.play(Create(med_par(o, a, b, 0.3, 0.4)), Create(med_par(o, b, c, 0.3, 0.4, MED2_C)), run_time=0.6)
-            sc.play(FadeIn(puits(0.4).move_to(o + DOWN * 0.03, aligned_edge=DOWN), scale=0.5), run_time=0.3)
+            sc.play(Create(med_par(o, a, b, 0.4, 0.5)), Create(med_par(o, b, c, 0.4, 0.5, MED2_C)), run_time=0.6)
+            sc.play(FadeIn(puits(0.45).move_to(o + DOWN * 0.03, aligned_edge=DOWN), scale=0.5), run_time=0.3)
 
         self.question_cercle("05-question", "05b-reponse",
-                             ["Trois maisons ne sont pas alignées.", "Où creuser le puits, à égale",
+                             ["Trois maisons ne sont", "pas alignées. Où creuser", "le puits, à égale",
                               "distance des trois ?"],
                              [self.choixn(["au point commun", "des médiatrices"]),
                               self.choixn(["au milieu", "de [AB]"]),
@@ -197,7 +201,7 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.ecran("06-piege")
         self.titre_haut("Attention au piège !", ROUGE_ERREUR, mot="Attention")
         a, b, c = P(-5.6, -1.3), P(-3.6, -1.3), P(-1.2, -1.3)
-        xl = 0.4
+        xl = -0.2
         self.au_mot("Trois points alignés")
         pts = VGroup(point(a, "A", DOWN, 32), point(b, "B", DOWN, 32), point(c, "C", DOWN, 32))
         dr = Line(P(-6.3, -1.3), P(-0.5, -1.3), stroke_color=TRI_C, stroke_width=4)
@@ -205,8 +209,8 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.col(l1, 2.1, xl)
         self.play(Create(dr), FadeIn(pts), FadeIn(l1, shift=UP * 0.1), run_time=0.6)
         self.au_mot("Un cercle ne peut pas")
-        l2 = self.bloc(["Un cercle ne peut pas passer", "par trois points d'une même droite."], 30, FAUX_C)
-        self.col(l2, 0.75, xl)
+        l2 = self.bloc(["Un cercle ne peut", "pas passer par trois", "points d'une même droite."], 32, FAUX_C)
+        self.col(l2, 0.45, xl)
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.4)
         # un cercle qui passe par A et B : il recoupe la droite en A et B seulement, C reste bien dehors
         oc = P(-4.6, 0.1)
@@ -236,12 +240,12 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
             sc.play(Create(med_droite(a, b, 1.1, MED_C, 5)), Create(med_droite(b, c, 1.1, MED2_C, 5)), run_time=0.6)
 
         self.question_cercle("07-question", "07b-reponse",
-                             ["Trois bornes A, B et C sont sur", "une même ligne droite. Peut-on",
-                              "tracer un cercle qui passe", "par les trois ?"],
+                             ["Trois bornes A, B et C sont", "sur une même ligne droite.",
+                              "Peut-on tracer un cercle", "qui passe par les trois ?"],
                              [self.choix("oui, toujours"), self.choix("non, jamais"),
                               self.choixn(["oui, si B est", "au milieu"])], 1,
-                             ["Les médiatrices de [AB] et de", "[BC] sont parallèles : il n'y a",
-                              "pas de centre, donc pas de cercle."],
+                             ["Les médiatrices de [AB]", "et de [BC] sont parallèles :",
+                              "il n'y a pas de centre,", "donc pas de cercle."],
                              -0.65, mot_q="Trois bornes", hooks={0: h0}, autres_r=apres)
 
     # ── 08 : le défi (la clôture du triangle OAB) ───────────────────────────
@@ -284,9 +288,9 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.bring_to_front(g)
         self.au_mot("Quelle est sa longueur")
         q = self.t("Quelle est sa longueur ?", 36, JAUNE_TITRE)
-        self.col(q, -0.95, xl)
+        self.col(q, -0.8, xl)
         self.play(FadeIn(q, shift=UP * 0.1), run_time=0.4)
-        self.pause_defi(y=-1.8)
+        self.pause_defi(y=-1.5)
 
     def ecran_correction(self):
         self.ecran("08b-correction", 0.65)
@@ -297,8 +301,9 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.add(clo, g, etiquette_seg("40 m", a, b, 26, TRI_C, cote=-1, buff=0.14))
         xl = 0.4
         self.au_mot("O A et O B")
-        l1 = self.ligne([("OA et OB mesurent", WHITE), ("30 m", RAY_C), ("chacun.", WHITE)], 32)
-        self.col(l1, 2.0, xl)
+        l1 = VGroup(self.t("OA et OB mesurent", 32), self.ligne([("30 m", RAY_C), ("chacun.", WHITE)], 32))
+        l1.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
+        self.col(l1, 1.95, xl)
         self.play(FadeIn(l1[0], shift=UP * 0.1), Create(segment(o, a, RAY_C, 6)), Create(segment(o, b, RAY_C, 6)),
                   run_time=0.4)
         self.au_mot("30 mètres chacun")
