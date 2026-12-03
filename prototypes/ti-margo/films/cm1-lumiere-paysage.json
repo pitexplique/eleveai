@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "cm1-fraction-{ep}-lumiere",
+  "sons": "public/sons/cm1-fraction-{ep}-lumiere",
+  "sortie": "manim/sorties/cm1/maths/fractions/{num}-{ep}-lumiere",
+  "nom": "eleveai-maths-cm1-fraction-{ep}-lumiere",
+  "episodes": { "disque": "10" }
+}

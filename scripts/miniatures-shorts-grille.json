@@ -4376,6 +4376,26 @@
     ],
     "ceinture": "blanche"
   },
+  "cm1-fraction-disque-lumiere-short": {
+    "question": [
+      "Comment obtenir",
+      "une lumière blanche ?"
+    ],
+    "accroche": "Et le vert ?",
+    "calcul": [
+      [
+        "12 parts",
+        "blanc",
+        150
+      ],
+      [
+        "4 en rouge…",
+        "rouge",
+        150
+      ]
+    ],
+    "ceinture": "blanche"
+  },
   "margo-lm-ce1-unites-short": {
     "question": [
       "Ma corde à sauter",
