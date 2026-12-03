@@ -1183,3 +1183,98 @@ une bouillie.
   diffèrent : 20 caractères en `fs=38` battent 26 en `fs=32`.
 - ⭐ **`git commit` ne touche pas les mtimes**, et `grep -l` répond « qui en parle »,
   pas « qui l'appelle ».
+
+---
+
+# ⭐⭐⭐ 13. L'ARRÊT DU 03/12/2026 — ORDRE DE FRÉDÉRIC, ET TROIS CHOSES À NE PAS REPERDRE
+
+> **Frédéric, 03/12 au matin, en direct dans la session** : « on va s'arreter jusqu'a
+> samedi matin met en previeiw toutes les videos en basse definition que je les teste une
+> par une ». ⛔ **Rien n'est repris avant samedi matin.** Aucune correction n'a été
+> appliquée ce jour-là : la série est exactement dans l'état du § 12.
+
+## 13.1 L'ÉTAT, REMESURÉ LE 03/12 — ⭐ IDENTIQUE À LA PASSATION, DONC RIEN N'A POURRI
+
+`fraicheur-journaux-limites.py` → **12/12 · 0 périmé · 0 incomplet**.
+`MARQUES_EXIGEES=1 dry-limites.sh` → **126 écrans lus sur 126**.
+
+| | |
+|---|---|
+| francs instrumentés | **6** `COULOIR-VIDE`, les mêmes qu'au § 12.1 |
+| alarmes à lire | **44** `RAPETISSE` + **29** `AUDIT-AVANCE` |
+| les familles muettes | 0 BORD · 0 RECOUVREMENT · 0 HORS-CADRE · 0 AMBIGU · 0 BAS · 0 EFFACEMENT-VIDE |
+| planches | 11/12 à jour · `s4` périmée — **attendu** : son panneau est un COMMENTAIRE, aucune image n'a bougé |
+| HD | **0 sur 8**, verrou libre et intact |
+
+⛔ **Et « 6 » est le compte de l'INSTRUMENT, pas celui du chantier** : les quatre relevés
+portent **~19 francs** sur les 8 vidéos du périmètre, dont **aucun** n'est visible d'une
+famille. Citer 6 sans cette phrase, c'est annoncer une série presque finie.
+
+## 13.2 ⭐⭐ DEUX DÉCISIONS DE FRÉDÉRIC, PRISES EN DIRECT CE MATIN
+
+1. ⭐⭐ **LE ROUGE DES BLOCS D'ERREUR PASSE AU CORAIL `#FF6B6B`.** Sa phrase, en voyant
+   `e6 07b-reponse` au zoom : « par contre ce rouge sur le noir pas », puis, devant les
+   trois rouges côte à côte : **« Le corail »**.
+   · **La mesure qui lui donne raison** : `ROUGE_ERREUR = #FF0000` fait **5,25:1** sur
+     noir — il passe le seuil et s'éteint quand même sur un empattement fin. Le corail
+     monte à **7,57:1**, le saumon à 11,06:1.
+   · ⛔⛔ **ET LA DÉCISION N'EST PAS APPLIQUÉE, PARCE QU'ELLE N'EST PAS DANS MON
+     TERRITOIRE.** `ROUGE_ERREUR` vit dans `manim/charte.py`, importé par `from charte
+     import *` dans **toutes** les séries — dérivation, logarithme, espace, trigo, toutes
+     en production, plusieurs déjà rendues en HD. Le changer globalement fabriquerait un
+     écart de couleur entre ce qui est déjà publié et ce qui suivra.
+   · ⭐ **La forme juste, et elle tient en trois gestes** : `ROUGE_LIM = "#FF6B6B"` dans
+     `lim_ecrans.py` (socle des limites, territoire), ajouté aux imports explicites
+     `from lim_ecrans import …` des 14 `lim_*.py`, puis `ROUGE_ERREUR` → `ROUGE_LIM` dans
+     les épisodes. ⛔ **Pas une redéfinition après `from charte import *`** : l'étoile
+     écrase, et la couleur reviendrait au rouge sans un mot.
+   · ⚠️ **La question qui reste au chef** : les autres séries suivent-elles ?
+
+2. ⭐ **TOUT S'ARRÊTE JUSQU'À SAMEDI MATIN, ET IL TESTE LES 12 LUI-MÊME.**
+
+## 13.3 ⭐⭐ LA TROUVAILLE QUI AJOUTE UNE VIDÉO AU PÉRIMÈTRE : `s3` EST À 0,8 s
+
+`chef-durees-limites.py`, mesuré le 03/12 : **92,6 s à retirer** pour tenir le plafond, et
+non 105,4 s comme l'écrit le § 12.2 — ⛔ ce chiffre-là était faux, il ne se recopie pas.
+
+| short | durée | écart au plafond de 118 s |
+|---|---|---|
+| `s1` · `s2` | 105,8 s · 106,5 s | **sous** |
+| **`s3`** | **118,8 s** | **+0,8 s — une respiration** |
+| `s4` | 139,6 s | +21,6 s |
+| `s6` | 141,4 s | +23,4 s |
+| `s5` | 164,7 s | +46,7 s |
+
+⭐ **Le périmètre peut passer à 9 HD pour une coupe d'une seconde.** `s3` est gelé pour
+0,7 % de sa durée. ⛔ Décision du chef, pas de la session.
+
+## 13.4 ✅ LA PAGE DE TEST, ET LE PIÈGE QUI LUI A COÛTÉ DEUX ESSAIS
+
+`manim/poste2/apercu-limites.html` — les 12 `-ql` **existaient déjà** (rendues le 02/12,
+17:42 → 18:54, toutes avec leur piste `aac`) : rien n'a été re-rendu, seulement servi.
+La page porte, par épisode, **ce qui est déjà connu cassé**, pour que son œil ne le
+cherche pas ; ses notes et ses « vue » tiennent dans le `localStorage`.
+
+⛔⛔ **ET ELLE NE S'OUVRE PAS EN `file://` NI DANS L'APERÇU DU VOLET.** Les deux la
+rendent en `data:`, et une page `data:` ne résout **aucun chemin relatif** : les douze
+`<video>` restent noires et **rien ne dit pourquoi** — ni erreur, ni console. ⭐ Il faut
+un serveur :
+
+```
+python -X utf8 -m http.server 8777 --bind 127.0.0.1
+http://127.0.0.1:8777/manim/poste2/apercu-limites.html
+```
+
+⭐ **Le contrôle qui le prouve en une ligne**, et qui vaut pour toute page d'aperçu à
+venir : `curl -s -o /dev/null -w "%{http_code}"` sur les 12 MP4 — **12 fois 200** le
+03/12. Un aperçu dont on n'a pas mesuré les sources est un aperçu qui dira « défaut » sur
+une vidéo absente.
+
+## 13.5 ⛔ CE QUE SAMEDI REPREND, ET DANS CET ORDRE
+
+1. **Les retours de Frédéric sur les 12** — ils passent devant les relevés : son œil voit
+   ce que quatre lectrices n'ont pas vu.
+2. **Le corail** (§ 13.2), une fois la réponse du chef sur les autres séries.
+3. **Les lots B → E du § 12.5**, par ÉPISODE : tous ses défauts, puis son rendu, puis sa
+   relecture entière.
+4. **Les 8 HD** — ⛔ seulement sur l'ordre du chef.
