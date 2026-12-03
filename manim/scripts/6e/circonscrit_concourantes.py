@@ -265,7 +265,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
             sc.play(FadeIn(tri), FadeIn(po), run_time=0.4)
 
         def h2(sc):
-            sc.play(Create(oa), FadeIn(etiquette_seg("5 m", o, o + (a - o) * 0.95, 28, RAY_C, cote=-1, buff=0.1)), run_time=0.35)
+            sc.play(Create(oa), FadeIn(etiquette_seg("5 m", o, o + (a - o) * 0.78, 28, RAY_C, cote=-1, buff=0.1)), run_time=0.35)
 
         def apres(sc):
             sc.play(Create(pointille(o, c)), FadeIn(etiquette_seg("5 m", o, o + (c - o) * 0.55, 28, RAY_C, cote=-1, buff=0.1)),
