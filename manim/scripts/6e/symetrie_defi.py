@@ -41,6 +41,12 @@ def muret(x, y0, y1):
     return g
 
 
+def fond(acc):
+    """Accolade dont la mesure passe sur l'axe : un fond noir sous la mesure, pour que l'axe ne la coupe pas
+    (aperçu du 03/12 : « 4 |m », et « 10 m » + « d » qui se lisait « 10 dm »)."""
+    return VGroup(BackgroundRectangle(acc[1], color=BLACK, fill_opacity=1, buff=0.06), acc)
+
+
 class SymetrieDefi6e(PaysageSymetrie6e):
     nom_voix = "6e-symetrie-defi"
     fichier_marques = "symetrie_defi_marques.json"
@@ -131,7 +137,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         self.col(l3, -0.75, xl)
         self.play(FadeIn(l3[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("4 mètres")
-        g4 = accolade(P(xa - 2 * u, y + 0.45), P(xa + 2 * u, y + 0.45), "4 m", UP, 36, VERT_OK, buff=0.2)
+        g4 = fond(accolade(P(xa - 2 * u, y + 0.45), P(xa + 2 * u, y + 0.45), "4 m", UP, 36, VERT_OK, buff=0.2))
         self.play(FadeIn(l3[1], shift=UP * 0.1), FadeIn(g4), run_time=0.4)
         self.insister(l3[1], 1.15, 0.25)
         self.attendre_voix()
@@ -139,9 +145,9 @@ class SymetrieDefi6e(PaysageSymetrie6e):
     # ── 03 : une dalle collée à l'axe ───────────────────────────────────────
     XA, Y0 = -2.4, -1.4
 
-    def fig_dalles(self):
+    def fig_dalles(self, y1=2.8):
         xa, y0 = self.XA, self.Y0
-        ax = axe_v(xa, -3.1, 2.8, nom="d")
+        ax = axe_v(xa, -3.1, y1, nom="d")
         d1 = dalle(xa - 2 * M, y0, 2 * M, 3 * M)
         d2 = dalle(xa, y0, 2 * M, 3 * M, True)
         return xa, y0, ax, d1, d2
@@ -164,7 +170,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         self.au_mot("de 3 mètres sur 2 mètres")
         g3 = self.cote3(xa, y0)
         l1b = self.ligne([("de 3 m", FIG_C), ("sur 2 m,", FIG_C)], 40)
-        self.col(l1b, 1.6, xl)
+        self.col(l1b, 1.7, xl)
         self.play(FadeIn(g3), FadeIn(l1b[0], shift=UP * 0.1), run_time=0.35)
         self.au_mot("sur 2 mètres")
         g2 = self.cote2(xa, y0)
@@ -182,12 +188,12 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         l3 = self.t("Un grand rectangle", 40, VERT_OK)
         self.col(l3, -0.95, xl)
         l3b = self.ligne([("de 3 m", VERT_OK), ("sur 4 m.", VERT_OK)], 40)
-        self.col(l3b, -1.75, xl)
+        self.col(l3b, -1.6, xl)   # même interligne que les autres lignes
         self.play(Create(grand), FadeIn(l3, shift=UP * 0.1), run_time=0.45)
         self.au_mot("de 3 mètres sur 4")
         self.play(FadeIn(l3b[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("4 mètres", 1)
-        g4 = accolade(P(xa - 2 * M, y0 + 3 * M), P(xa + 2 * M, y0 + 3 * M), "4 m", UP, 34, VERT_OK, buff=0.2)
+        g4 = fond(accolade(P(xa - 2 * M, y0 + 3 * M), P(xa + 2 * M, y0 + 3 * M), "4 m", UP, 34, VERT_OK, buff=0.2))
         self.play(FadeIn(g4), FadeIn(l3b[1], shift=UP * 0.1), run_time=0.4)
         self.attendre_voix()
 
@@ -215,7 +221,8 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         self.clear()
         self.add_mascotte()
         xa = -3.4
-        ax = axe_v(xa, 0.2, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
+        # s'arrête au-dessus du texte de réponse ; « d » en bas (en haut, il collait à « 10 m ») (aperçus du 03/12)
+        ax = axe_v(xa, 0.45, 2.25, nom="d", haut=False)
         u = 0.5   # 1 m = 0,5 unité
         y = 1.6
         b1 = banc(P(xa - 5 * u, y), 0.9)
@@ -227,8 +234,8 @@ class SymetrieDefi6e(PaysageSymetrie6e):
 
         def apres(sc):
             b2 = banc(P(xa + 5 * u, y), 0.9)
-            g10 = hors_audit(accolade(P(xa - 5 * u, y + 0.65), P(xa + 5 * u, y + 0.65), "10 m", UP, 30, VERT_OK,
-                                      buff=0.15))
+            g10 = hors_audit(fond(accolade(P(xa - 5 * u, y + 0.65), P(xa + 5 * u, y + 0.65), "10 m", UP, 30,
+                                           VERT_OK, buff=0.15)))
             sc.play(FadeOut(qm), TransformFromCopy(b1, b2), run_time=0.5)
             sc.play(FadeIn(g10), run_time=0.35)
 
@@ -242,7 +249,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
     def ecran_piege(self):
         self.ecran("06-piege")
         self.titre_haut("Attention au piège !", ROUGE_ERREUR, mot="Attention")
-        xa, y0, ax, d1, d2 = self.fig_dalles()
+        xa, y0, ax, d1, d2 = self.fig_dalles(2.2)   # l'axe s'arrête sous le titre
         self.add(ax, d1, d2)
         xl = 0.9
         self.au_mot("Le périmètre du grand rectangle")
@@ -306,7 +313,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         self.au_mot("À toi de jouer")
         tit = self.t("À toi de jouer !", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.4)
-        xa, y0, ax, d1, d2 = self.fig_dalles()
+        xa, y0, ax, d1, d2 = self.fig_dalles(2.4)
         self.add(ax)
         xl = 1.2
         self.au_mot("La dalle de 3 mètres sur 2 mètres")
@@ -329,31 +336,31 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         self.ecran("08b-correction", 0.65)
         tit = self.t("Correction", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.35)
-        xa, y0, ax, d1, d2 = self.fig_dalles()
+        xa, y0, ax, d1, d2 = self.fig_dalles(2.4)
         self.add(ax, d1, d2, self.cote3(xa, y0))
         xl = 1.0
         self.au_mot("Le grand rectangle mesure 3 mètres sur 4 mètres")
         tour = Rectangle(width=4 * M, height=3 * M, stroke_color=VERT_OK, stroke_width=9).move_to(P(xa, y0 + 1.5 * M))
         l1 = self.bloc(["Le grand rectangle :", "3 m sur 4 m."], 38, VERT_OK)
-        self.col(l1, 2.25, xl)
+        self.col(l1, 2.0, xl)   # plus loin du titre « Correction » (aperçu 03/12 : ils se touchaient)
         self.play(Create(tour), FadeIn(l1[0], shift=UP * 0.1), run_time=0.45)
         self.au_mot("sur 4 mètres")
-        g4 = accolade(P(xa - 2 * M, y0), P(xa + 2 * M, y0), "4 m", DOWN, 32, VERT_OK, buff=0.2)
+        g4 = fond(accolade(P(xa - 2 * M, y0), P(xa + 2 * M, y0), "4 m", DOWN, 32, VERT_OK, buff=0.2))
         self.play(FadeIn(g4), FadeIn(l1[1], shift=UP * 0.1), run_time=0.35)
         self.au_mot("3 plus 4")
         l2 = self.ligne([("3 + 4", BLEU_D), ("= 7", WHITE)], 40, buff=0.22)
-        self.col(l2, 1.0, xl)
+        self.col(l2, 0.8, xl)
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.35)
         self.au_mot("2 fois 7")
         l3 = self.ligne([("2 × 7", BLEU_D), ("= 14 m", VERT_OK)], 44, buff=0.22)
-        self.col(l3, 0.1, xl)
+        self.col(l3, -0.05, xl)
         self.play(FadeIn(l3[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("14 mètres")
         self.play(FadeIn(l3[1], shift=UP * 0.1), Indicate(tour, color=VERT_OK, scale_factor=1.04), run_time=0.45)
         self.insister(l3[1], 1.12, 0.25)
         self.au_mot("Pas 2 fois 10")
-        l4 = self.ligne([("Pas", FAUX_S), ("2 ×", FAUX_S), ("10", FAUX_S), ("= 20 m", FAUX_S)], 36, buff=0.16)
-        self.col(l4, -1.0, xl)
+        l4 = self.ligne([("Pas", FAUX_S), ("2 ×", FAUX_S), ("10", FAUX_S), ("= 20 m", FAUX_S)], 36, buff=0.22)
+        self.col(l4, -1.1, xl)
         self.play(FadeIn(l4[0], shift=UP * 0.1), FadeIn(l4[1], shift=UP * 0.1), run_time=0.3)
         self.au_mot("10, 20")
         self.play(FadeIn(l4[2], shift=UP * 0.1), run_time=0.25)
@@ -362,7 +369,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         self.au_mot("le côté commun ne compte pas")
         cote = Line(P(xa, y0), P(xa, y0 + 3 * M), stroke_color=JAUNE_TITRE, stroke_width=12)
         l5 = self.bloc(["le côté commun", "ne compte pas."], 36, JAUNE_TITRE)
-        self.col(l5, -2.0, xl)
+        self.col(l5, -2.15, xl)
         self.play(Create(cote), FadeIn(l5, shift=UP * 0.1), run_time=0.4)
         self.attendre_voix()
 

@@ -179,7 +179,7 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         self.col(l2, 1.4, xl)
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.35)
         self.au_mot("La vitre a la même aire")
-        l3 = self.bloc(["La vitre a la même aire", "des deux côtés."], 38, WHITE)
+        l3 = self.bloc(["La vitre a la même aire", "des deux côtés."], 38, WHITE, buff=0.24)   # 1re ligne sans jambage : interligne régulier
         self.col(l3, 0.25, xl)
         v1, v2 = f1[0][0].copy(), f2[0][0].copy()
         for v in (v1, v2):
@@ -201,9 +201,9 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         xa = -2.6
         ax = axe_v(xa, -3.0, 3.0, nom="d")
         self.add(ax)
-        pts = (P(-5.9, 1.9), P(-4.9, 0.4), P(-3.9, -1.1))
+        pts = (P(-5.2, 1.9), P(-4.45, 0.4), P(-3.7, -1.1))   # plus près de l'axe : A' loin du texte (aperçu 03/12)
         noms = ("A", "B", "C")
-        xl = 0.9
+        xl = 1.4
         self.au_mot("Trois points alignés")
         ps = VGroup(*[point(p, n, LEFT, 36, FIG_C, buff=0.16) for p, n in zip(pts, noms)])
         l1 = self.t("Trois points alignés", 40, FIG_C)
@@ -280,7 +280,8 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         l2 = self.t("Mais elle n'est ni agrandie,", 38, WHITE)
         self.col(l2, 0.7, xl)
         c_im = P(xa + 1.5, -0.3)
-        gr = im.copy().set_color(FAUX_S).set_fill(opacity=0).scale(1.45, about_point=P(xa + 2.2, -2.0))
+        # agrandie, mais sous le titre et loin de « d » (aperçu du 03/12 : elle montait dans « piège »)
+        gr = im.copy().set_color(FAUX_S).set_fill(opacity=0).scale(1.3, about_point=P(xa + 2.2, -2.0)).shift(RIGHT * 0.6)
         x1 = croix_rouge(gr.get_center() + RIGHT * 0.2, 0.35, 9)
         self.play(FadeIn(l2, shift=UP * 0.1), FadeIn(gr), run_time=0.45)
         self.play(Create(x1), run_time=0.3)
@@ -307,7 +308,7 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         ax = axe_v(xa, 0.2, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         o = P(xa - 2.6, 0.5)
         cot, arc = angle_v(o, 0, 40, 0.6, FIG_C, 6, 2.1)
-        lab = hors_audit(Text("40°", font_size=30, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o, 20, 1.05))
+        lab = hors_audit(Text("40°", font_size=30, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o, 18, 1.22))   # loin du côté (aperçu 03/12)
         o2 = refl_x(o, xa)
         qm = hors_audit(Text("?", font_size=56, color=JAUNE_TITRE, weight=BOLD)).move_to(o2 + P(-0.9, 0.55))
 
@@ -317,7 +318,7 @@ class SymetriePropriete6e(PaysageSymetrie6e):
 
         def apres(sc):
             c2, a2 = angle_v(o2, 180, 140, 0.6, IMG_C, 6, 2.1)
-            l2 = hors_audit(Text("40°", font_size=30, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o2, 160, 1.05))
+            l2 = hors_audit(Text("40°", font_size=30, color=JAUNE_TITRE, weight=BOLD)).move_to(pp(o2, 162, 1.22))
             sc.play(FadeOut(qm), TransformFromCopy(cot, c2), run_time=0.6)
             sc.play(Create(a2), FadeIn(l2), run_time=0.35)
 
@@ -354,14 +355,14 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         l1 = self.bloc(["La fenêtre de gauche :", "un rectangle de"], 38, FIG_C)
         self.col(l1, 2.2, xl)
         l1c = self.ligne([("120 cm", FIG_C), ("sur 150 cm.", FIG_C)], 38)
-        self.col(l1c, 1.15, xl)
+        self.col(l1c, 1.27, xl)
         self.play(FadeIn(l1[0], shift=UP * 0.1), FadeIn(l1[1], shift=UP * 0.1), run_time=0.35)
         self.au_mot("120 centimètres sur 150")
         self.play(FadeIn(g1), FadeIn(l1c[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("150 centimètres")
         self.play(FadeIn(g2), FadeIn(l1c[1], shift=UP * 0.1), run_time=0.35)
         self.au_mot("Quel est le périmètre")
-        qm = hors_audit(Text("?", font_size=56, color=JAUNE_TITRE, weight=BOLD)).move_to(f2.get_center())
+        qm = hors_audit(Text("?", font_size=56, color=JAUNE_TITRE, weight=BOLD)).move_to(f2.get_center() + RIGHT * 0.25)   # pas collé à la poignée
         q = self.bloc(["Quel est le périmètre", "de la fenêtre de droite ?"], 40, JAUNE_TITRE)
         self.col(q, -0.05, xl)
         self.play(FadeIn(f2), FadeIn(qm, scale=1.4), FadeIn(q, shift=UP * 0.1), run_time=0.45)
@@ -386,11 +387,11 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         self.play(FadeIn(h1), FadeIn(h2), FadeIn(l1, shift=UP * 0.1), run_time=0.5)
         self.au_mot("120 plus 150")
         l2 = self.ligne([("120 + 150", BLEU_D), ("= 270", WHITE)], 38, buff=0.22)
-        self.col(l2, -0.6, 2.1)
+        self.col(l2, -1.0, 2.1)   # sous « 150 cm » (aperçu 03/12 : ils se touchaient)
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.4)
         self.au_mot("2 fois 270")
         l3 = self.ligne([("2 × 270", BLEU_D), ("= 540 cm", VERT_OK)], 40, buff=0.22)
-        self.col(l3, -1.85, 0.9)
+        self.col(l3, -1.85, -0.2)   # loin de Ti Margo (aperçus du 03/12)
         self.play(FadeIn(l3[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("540 centimètres")
         self.play(FadeIn(l3[1], shift=UP * 0.1), Indicate(f2[0][0], color=VERT_OK, scale_factor=1.05), run_time=0.45)
@@ -406,7 +407,7 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         fig = VGroup(Line(P(0, -1.7), P(0, 1.9), stroke_color=AXE_C, stroke_width=6), f1, f2, g)
         lignes = self.finale_gauche(fig, textes=[
             ("La symétrie axiale conserve", "les longueurs, les angles,"),
-            ("les aires", "et l'alignement."),
+            ("les aires et l'alignement.",),
             ("L'image est la même figure,", "retournée.")],
             fs=30, xl=-2.3)
         self.add(fig)
