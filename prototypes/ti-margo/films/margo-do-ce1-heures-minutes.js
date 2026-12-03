@@ -29,8 +29,8 @@ function paquetDo4E(c,x,y,w,h,txt,{lueur=0}={}){
   c.fillStyle='#fff3bf'; c.beginPath(); c.roundRect(x+w*.15,y+h*.22,w*.7,h*.34,14); c.fill();
   c.strokeStyle='#fab005'; c.lineWidth=7; c.lineCap='round'; for(let k=0;k<6;k++){ c.beginPath(); c.moveTo(x+w*.24+k*w*.1,y+h*.27); c.lineTo(x+w*.2+k*w*.1,y+h*.51); c.stroke(); } c.lineCap='butt';
   c.fillStyle='#fff'; c.beginPath(); c.roundRect(x+w*.06,y+h*.62,w*.88,h*.32,12); c.fill();
-  c.fillStyle='#495057'; c.font=`700 ${Math.round(w*.1)}px "Segoe UI"`; c.fillText('cuisson :',x+w/2,y+h*.7);
-  if(txt){ c.fillStyle='#c2255c'; c.font=`900 ${Math.round(w*.17)}px "Segoe UI"`; c.fillText(txt,x+w/2,y+h*.85); } }
+  c.fillStyle='#495057'; c.font=`700 ${Math.round(w*.13)}px "Segoe UI"`; c.fillText('cuisson :',x+w/2,y+h*.7);
+  if(txt){ c.fillStyle='#c2255c'; c.font=`900 ${Math.round(w*.21)}px "Segoe UI"`; c.fillText(txt,x+w/2,y+h*.855); } }
 /* Papa : grand, chemise verte, tablier blanc ; (x, yBas) = les pieds */
 function papaDo4E(c,x,yBas,s=1){ c.save(); c.translate(x,yBas); c.scale(s,s); const PEAU='#c68e5a';
   c.fillStyle='#343a40'; c.fillRect(-30,-150,26,150); c.fillRect(4,-150,26,150);
@@ -99,7 +99,7 @@ FILMS['heures-minutes']=function(outils){
     papaDo4E(c,150,700,1.45);
     if(T>=tPates0-.3) casseroleDo4E(c,470,560,250,T,{pates:T>=tPates0});
     if(T>=tPaquet0-.3) paquetDo4E(c,720,140,240,360,T>=tDix0?'10':'');
-    if(T>=tQuoi0) rondNombreE(c,'?',1000,110,52,{z:zoom(T,tQuoi0,.5),coul:ORANGE});
+    if(T>=tQuoi0) rondNombreE(c,'?',840,72,52,{z:zoom(T,tQuoi0,.5),coul:ORANGE});
     tab.maj();
   }
 
@@ -108,7 +108,7 @@ FILMS['heures-minutes']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse B !');
-  const rep=[rd('Dix heures,'),rd('c\'est beaucoup trop long :'),rd('dix minutes !'),rd('Et les centimètres,'),rd('c\'est pour les longueurs.')];
+  const rep=[rd('Dix heures,'),rd('c\'est beaucoup'),rd('trop long :'),rd('dix minutes !'),rd('Et les centimètres,'),rd('c\'est pour'),rd('les longueurs.')];
 
   const miniC=`<svg width="250" height="330" viewBox="0 0 250 330"><rect x="10" y="10" width="230" height="310" rx="14" fill="#1c7ed6" stroke="#1864ab" stroke-width="6"/>`+
     `<text x="125" y="62" font-family="Segoe UI" font-weight="900" font-size="40" fill="#fff" text-anchor="middle">PÂTES</text>`+
