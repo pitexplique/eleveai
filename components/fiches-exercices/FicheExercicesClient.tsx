@@ -21,6 +21,7 @@
 // entre elles (Frédéric : « fais attention au h1 pour l'enregistrement Google »).
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowLeft,
   BookOpen,
@@ -91,6 +92,37 @@ export default function FicheExercicesClient({ fiche }: { fiche: FicheExercicesD
   const seance = useSeanceExercices();
   const enMaths = fiche.matiere === "maths";
 
+  // ⭐ 03/12/2026 — DONNÉES STRUCTURÉES PROPRES À LA FICHE (les fiches sont la
+  // première porte d'entrée par les moteurs). Fil d'Ariane, que Google affiche
+  // sous le titre à la place de l'adresse, et la fiche décrite comme ressource
+  // éducative. Rendu côté serveur comme le reste : les robots le lisent.
+  const chemin = usePathname();
+  const urlFiche = `https://www.eleveai.fr${chemin ?? ""}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "EleveAI", item: "https://www.eleveai.fr/accueil" },
+        { "@type": "ListItem", position: 2, name: "Fiches d'exercices", item: "https://www.eleveai.fr/fiches-exercices" },
+        { "@type": "ListItem", position: 3, name: `${fiche.titre} (${classe})`, item: urlFiche },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name: `${titreComplet} (${classe})`,
+      description: fiche.accroche,
+      url: urlFiche,
+      inLanguage: "fr",
+      learningResourceType: "Exercices corrigés",
+      educationalLevel: classe,
+      about: fiche.matiereLabel,
+      isAccessibleForFree: true,
+      provider: { "@type": "Organization", name: "EleveAI", url: "https://www.eleveai.fr" },
+    },
+  ];
+
   // La numérotation court d'un niveau à l'autre : 1 à 20, pas trois fois 1 à 8.
   let compteur = 0;
   const seriesNumerotees = fiche.series.map((s) => {
@@ -101,6 +133,10 @@ export default function FicheExercicesClient({ fiche }: { fiche: FicheExercicesD
 
   return (
     <main className="min-h-screen bg-[#f5f8ff] text-slate-800 print:bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <article className="mx-auto max-w-5xl px-5 py-8 sm:px-8 print:max-w-none print:px-0 print:py-0">
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-300/40 sm:p-8 print:rounded-none print:border-0 print:p-0 print:shadow-none">
           <header className="relative border-b border-slate-200 pb-6">
