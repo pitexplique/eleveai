@@ -50,7 +50,8 @@ function bacDo4PE(c,x,yBas,s=1,T=0){ c.save(); c.translate(x,yBas); c.scale(s,s)
   c.fillStyle='#1c7ed6'; c.beginPath(); c.roundRect(60,-200,200,90,20); c.fill(); c.beginPath(); c.roundRect(200,-300,60,120,20); c.fill();
   c.fillStyle='#ffc9a3'; c.beginPath(); c.arc(30,-190,40,0,7); c.fill();
   c.fillStyle='#212529'; c.beginPath(); c.arc(46,-196,4,0,7); c.fill(); c.strokeStyle='#5c2d0e'; c.lineWidth=3; c.beginPath(); c.arc(42,-176,8,.1*Math.PI,.9*Math.PI); c.stroke();
-  c.fillStyle='#fff'; for(let k=0;k<9;k++){ const a=Math.PI*.6+k*.2, rr=16+6*Math.sin(T*3+k); c.beginPath(); c.arc(30+Math.cos(a)*44,-190+Math.sin(a)*44*-1,rr,0,7); c.fill(); }
+  c.fillStyle='#fff'; c.strokeStyle='#74c0fc'; c.lineWidth=3; for(let k=0;k<9;k++){ const a=Math.PI*.6+k*.2, rr=16+6*Math.sin(T*3+k); c.beginPath(); c.arc(30+Math.cos(a)*44,-190+Math.sin(a)*44*-1,rr,0,7); c.fill(); c.stroke(); }
+  for(let k=0;k<5;k++){ const u=(T*.35+k*.2)%1; c.globalAlpha=1-u; c.beginPath(); c.arc(-20+k*22,-250-u*90,7+k%3*3,0,7); c.fillStyle='rgba(231,245,255,.9)'; c.fill(); c.stroke(); } c.globalAlpha=1;
   c.fillStyle='rgba(165,216,255,.9)'; for(let k=0;k<5;k++){ const u=(T*.8+k*.2)%1; c.beginPath(); c.arc(-10-k*14,-150+u*60,5,0,7); c.fill(); }
   c.restore(); }
 /* Une croix rouge qui se trace (u 0 → 1) */
@@ -100,33 +101,33 @@ FILMS['heures-minutes']=function(outils){
       salonDo4PE(c,{miroir:false}); const enR=T>=r2;
       if(!enR){
         if(T>=tShampQ2-.3) bacDo4PE(c,40,650,1.6,T);
-        if(T>=tQuartQ2) etiquetteME(c,'un quart d\'heure',190,60,60,{z:zoom(T,tQuartQ2,.45),coul:ROSE});
-        if(T>=tCombQ2) rondNombreE(c,'?',420,240,46,{z:zoom(T,tCombQ2,.5),coul:ORANGE}); }
+        if(T>=tQuartQ2) etiquetteME(c,'un quart d\'heure',175,55,58,{z:zoom(T,tQuartQ2,.45),coul:ROSE});
+        if(T>=tCombQ2) rondNombreE(c,'?',250,185,44,{z:zoom(T,tCombQ2,.5),coul:ORANGE}); }
       else {
         const parts=[[0,15,'rgba(255,212,59,.75)'],[15,30,'rgba(116,192,252,.45)'],[30,45,'rgba(140,233,154,.45)'],[45,60,'rgba(255,168,168,.45)']];
-        horlogeDO(c,175,235,175,{nh:12,nm:12,vis:{h:0},nombres:'quarts',traits:false});
+        horlogeDO(c,195,210,165,{nh:12,nm:12,vis:{h:0},nombres:'quarts',traits:false});
         const ts=[tQ1,tQ2,tQ3,tQ4];
         parts.forEach(([de,a,coul],k)=>{ if(T<tPart2r) return; const lu=k===0&&T>=tQuart2r;
-          c.save(); c.translate(175,235); c.fillStyle=lu?'rgba(255,212,59,.95)':coul; c.beginPath(); c.moveTo(0,0); c.arc(0,0,163,(de/60)*2*Math.PI-Math.PI/2,(a/60)*2*Math.PI-Math.PI/2); c.closePath(); c.fill();
+          c.save(); c.translate(195,210); c.fillStyle=lu?'rgba(255,212,59,.95)':coul; c.beginPath(); c.moveTo(0,0); c.arc(0,0,153,(de/60)*2*Math.PI-Math.PI/2,(a/60)*2*Math.PI-Math.PI/2); c.closePath(); c.fill();
           c.strokeStyle='#495057'; c.lineWidth=4; c.stroke(); c.restore();
-          if(T>=ts[k]){ const am=((de+a)/120)*2*Math.PI-Math.PI/2; ecrire(c,'15',175+Math.cos(am)*92,235+Math.sin(am)*92,50*zoom(T,ts[k],.4),FONCE); } });
-        horlogeDO(c,175,235,175,{nh:12,nm:3,vis:{h:0},nombres:'quarts',traits:false,fond:'rgba(0,0,0,0)',coque:'rgba(0,0,0,0)',z:T>=tQuart2r?1:0});
-        ligneDo4PE(c,[['15',tQ1,ROSE],[' + 15',tQ2,ROSE],[' + 15',tQ3,ROSE],[' + 15',tQ4,ROSE],[' = ',tEg2r],['60',tSoix2r,BLEU]],180,480,52,T,FONCE);
-        if(T>=tQuart2r) ecrire(c,"un quart d'heure =",180,575,54*zoom(T,tQuart2r,.4),ROSE);
-        if(T>=tQ5) etiquetteME(c,MN(15),180,660,64,{z:zoom(T,tQ5,.45),coul:ROSE,lueur:1}); }
+          if(T>=ts[k]){ const am=((de+a)/120)*2*Math.PI-Math.PI/2; ecrire(c,'15',195+Math.cos(am)*88,210+Math.sin(am)*88,50*zoom(T,ts[k],.4),FONCE); } });
+        horlogeDO(c,195,210,165,{nh:12,nm:3,vis:{h:0},nombres:'quarts',traits:false,fond:'rgba(0,0,0,0)',coque:'rgba(0,0,0,0)',z:T>=tQuart2r?1:0});
+        ligneDo4PE(c,[['15',tQ1,ROSE],[' + 15',tQ2,ROSE],[' + 15',tQ3,ROSE],[' + 15',tQ4,ROSE],[' = ',tEg2r],['60',tSoix2r,BLEU]],195,438,46,T,FONCE);
+        if(T>=tQuart2r) ecrire(c,"un quart d'heure =",195,520,54*zoom(T,tQuart2r,.4),ROSE);
+        if(T>=tQ5) etiquetteME(c,MN(15),195,612,64,{z:zoom(T,tQ5,.45),coul:ROSE,lueur:1}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : la grande aiguille fait un demi-tour, du 12 au 6 */
       salonDo4PE(c,{miroir:false}); const enR=T>=r1;
       const u=enR?1:douxE(entreE(T,tDemiQ1,tSixQ1+.3));
-      horlogeDO(c,155,300,215,{h:10,m:30*u,secteur:{de:0,a:30,u,coul:enR&&T>=tDemiT1r?'rgba(255,212,59,.85)':'rgba(255,212,59,.45)'},lueur:{m:!enR&&T>=tGrQ1?1:0},nb:{12:!enR&&T>=tDemiQ1&&T<tSixQ1?1:0,6:!enR&&T>=tSixQ1?1:0}});
-      if(!enR&&T>=tCombQ1) rondNombreE(c,'?',-60,60,46,{z:zoom(T,tCombQ1,.5),coul:ORANGE});
-      if(enR&&T>=tDemiH1r) etiquetteME(c,'une demi-heure',155,575,52,{z:zoom(T,tDemiH1r,.45),coul:BLEU});
-      if(enR&&T>=tTrente1r) etiquetteME(c,MN(30),155,665,64,{z:zoom(T,tTrente1r,.45),coul:ROSE,lueur:1});
-      if(enR&&T>=tCinq1r){ etiquetteME(c,MN(50),400,60,44,{z:zoom(T,tCinq1r,.45),coul:'#868e96'}); croixDo4PE(c,400,60,80,32,entreE(T,tPiege1r,tPiege1r+.5)); }
+      horlogeDO(c,175,290,200,{h:10,m:30*u,secteur:{de:0,a:30,u,coul:enR&&T>=tDemiT1r?'rgba(255,212,59,.85)':'rgba(255,212,59,.45)'},lueur:{m:!enR&&T>=tGrQ1?1:0},nb:{12:!enR&&T>=tDemiQ1&&T<tSixQ1?1:0,6:!enR&&T>=tSixQ1?1:0}});
+      if(!enR&&T>=tCombQ1) rondNombreE(c,'?',420,170,46,{z:zoom(T,tCombQ1,.5),coul:ORANGE});
+      if(enR&&T>=tDemiH1r) etiquetteME(c,'une demi-heure',175,548,52,{z:zoom(T,tDemiH1r,.45),coul:BLEU});
+      if(enR&&T>=tTrente1r) etiquetteME(c,MN(30),175,628,64,{z:zoom(T,tTrente1r,.45),coul:ROSE,lueur:1});
+      if(enR&&T>=tCinq1r){ etiquetteME(c,MN(50),395,64,50,{z:zoom(T,tCinq1r,.45),coul:'#868e96'}); croixDo4PE(c,395,64,92,36,entreE(T,tPiege1r,tPiege1r+.5)); }
       tab.maj(); return; }
 
-    if(T>=pg){ /* le piège : pas 100 min ; 1 h = 60 min ; une demi-heure = 30 min */
+    if(T>=tPas3-.3){ /* le piège : pas 100 min ; 1 h = 60 min ; une demi-heure = 30 min */
       salonDo4PE(c,{miroir:false});
       if(T>=tPas3){ etiquetteME(c,`${H1} = ${MN(100)}`,528,110,80,{z:zoom(T,tPas3,.45),coul:'#868e96'}); croixDo4PE(c,528,110,280,48,entreE(T,tCent3,tCent3+.6)); }
       if(T>=tSoix3) etiquetteME(c,`${H1} = ${MN(60)}`,528,300,96,{z:zoom(T,tSoix3,.45),coul:ROSE,lueur:1});
@@ -159,9 +160,9 @@ FILMS['heures-minutes']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Pendant la coupe,'),qa('la grande aiguille'),qa('fait un demi-tour,'),qa('du douze au six.'),qa('Combien de temps'),qa('a duré la coupe ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
   qb('Question !'); const phrase2=[qb('Le shampoing dure'),qb('un quart d\'heure.'),qb('Combien de minutes ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse C !');
   const questions=[
@@ -174,7 +175,7 @@ FILMS['heures-minutes']=function(outils){
       phrase:phrase2,pause:pause2,
       choix:[[MN(25),tqb('A'),tqb('minutes',2)],[MN(4),tqb('B'),tqb('minutes',3)],[MN(15),tqb('C'),tqb('minutes',4)]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],
-      reponse:[rb('Je partage l\'heure en quatre :'),rb('quinze plus quinze'),rb('plus quinze plus quinze'),rb('égale soixante.'),rb('Un quart d\'heure,'),rb('c\'est quinze minutes.')],suite:[] }
+      reponse:[rb('Je partage l\'heure'),rb('en quatre :'),rb('quinze plus quinze'),rb('plus quinze'),rb('plus quinze'),rb('égale soixante.'),rb('Un quart d\'heure,'),rb('c\'est quinze minutes.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

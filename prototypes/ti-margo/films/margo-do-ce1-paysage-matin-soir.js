@@ -96,7 +96,7 @@ FILMS['matin-soir']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
-      ligneDo3PE(c,[['avant midi : ',tAvantA,CRAIE.jaune],['le matin',tMatinA,'#74c0fc']],528,220,74,T);
+      ligneDo3PE(c,[['avant midi :',tAvantA,CRAIE.jaune],[' ',tAvantA],['le matin',tMatinA,'#74c0fc']],528,220,74,T);
       ligneDo3PE(c,[['après midi :',tApresA,CRAIE.jaune]],528,370,74,T);
       ligneDo3PE(c,[[H(13),tTreizeA,'#ffa8a8'],[`, ${H(14)}…`,tQuatA,'#ffa8a8']],528,500,84,T);
       tab.maj(); return; }
@@ -107,8 +107,8 @@ FILMS['matin-soir']=function(outils){
         soleilCouchant(c,420,470,80,1);
         if(T>=tOeufsQ2-.3) nadiaDo3PE(c,0,710,1.5,{T,seau:false,panier:true});
         pouleE(c,360,705,1.2,{T,assise:1});
-        [[tAQ2,tQuatQ2,'A',14],[tBQ2,tHuitQ2,'B',8],[tCQ2,tVingtQ2,'C',20]].forEach(([tl,tn,L,h],k)=>{ const x=-30+k*190; if(T<tl) return;
-          ecrire(c,L,x,40,60*zoom(T,tl,.4),FONCE); if(T>=tn) etiquetteME(c,H(h),x,130,72,{z:zoom(T,tn,.45),coul:ROSE}); });
+        [[tAQ2,tQuatQ2,'A',14],[tBQ2,tHuitQ2,'B',8],[tCQ2,tVingtQ2,'C',20]].forEach(([tl,tn,L,h],k)=>{ const x=10+k*178; if(T<tl) return;
+          ecrire(c,L,x,40,60*zoom(T,tl,.4),FONCE); if(T>=tn) etiquetteME(c,H(h),x,130,64,{z:zoom(T,tn,.45),coul:ROSE}); });
         if(T>=tMatinQ2) etiquetteME(c,'le matin',330,280,52,{z:zoom(T,tMatinQ2,.45),coul:BLEU}); }
       else {
         const cases=(x1,x2,coul)=>{ c.fillStyle=coul; c.beginPath(); c.roundRect(x1,190,x2-x1,400,26); c.fill(); };
@@ -125,26 +125,26 @@ FILMS['matin-soir']=function(outils){
     if(T>=q1){ /* question 1 : Nadia nourrit les poules à 15 h */
       fermeDo3PE(c,{etable:false,ciel:'soir'}); const enR=T>=r1;
       if(!enR){
-        if(T>=tPoulesQ1-.3){ nadiaDo3PE(c,-20,710,1.55,{T,seau:false});
-          c.fillStyle='#ffd43b'; for(let k=0;k<14;k++){ const u=((T*1.3+k*.37)%1); c.beginPath(); c.arc(130+u*190+(k%3)*12,470+u*u*220,7,0,7); c.fill(); }
-          pouleE(c,300,710,1.25,{T,dir:-1}); pouleE(c,430,690,1.05,{T:T+.7,dir:-1}); }
+        { nadiaDo3PE(c,-20,710,1.55,{T,seau:false});
+          c.fillStyle='#ffd43b'; for(let k=0;k<14;k++){ const u=((T*1.3+k*.37)%1); c.beginPath(); c.arc(130+u*130+(k%3)*12,470+u*u*220,7,0,7); c.fill(); }
+          pouleE(c,230,710,1.15,{T,dir:-1}); pouleE(c,355,690,.95,{T:T+.7,dir:-1}); }
         if(T>=tQuinzeQ1) etiquetteME(c,H(15),300,90,96,{z:zoom(T,tQuinzeQ1,.45),coul:ROSE}); }
       else {
-        etiquetteME(c,H(15),155,70,84,{coul:ROSE});
-        if(T>=tApres1r) etiquetteME(c,'après midi',155,190,56,{z:zoom(T,tApres1r,.45),coul:ORANGE});
-        ligneDo3PE(c,[['3',tTrois1r,ROSE],[' + ',tPlus1r],['12',tDouze1r,BLEU],[' = ',tQuinzeB1r],['15',tQuinzeB1r,ROSE]],155,340,96,T,FONCE);
-        if(T>=tAm1r) etiquetteME(c,`${H(3)} de l'après-midi`,155,490,50,{z:zoom(T,tAm1r,.45),coul:ROSE,lueur:1});
+        etiquetteME(c,H(15),195,70,84,{coul:ROSE});
+        if(T>=tApres1r) etiquetteME(c,'après midi',195,190,56,{z:zoom(T,tApres1r,.45),coul:ORANGE});
+        ligneDo3PE(c,[['3',tTrois1r,ROSE],[' + ',tPlus1r],['12',tDouze1r,BLEU],[' = ',tQuinzeB1r],['15',tQuinzeB1r,ROSE]],195,335,88,T,FONCE);
+        if(T>=tAm1r) etiquetteME(c,`${H(3)} de l'après-midi`,195,475,50,{z:zoom(T,tAm1r,.45),coul:ROSE,lueur:1});
         pouleE(c,40,705,.7,{T,dir:1}); pouleE(c,300,705,.7,{T:T+.5,dir:-1}); }
       tab.maj(); return; }
 
     if(T>=mi){ /* la frise de la journée : le matin jusqu'à midi, puis 13 h, 14 h, 15 h */
       fermeDo3PE(c,{etable:false});
-      c.fillStyle='rgba(255,255,255,.75)'; c.beginPath(); c.roundRect(-110,150,1300,420,30); c.fill();
-      friseDO(c,-80,1160,430,{taille:62,marques:[{x:420,txt:H(12),z:T>=tDouze3?zoom(T,tDouze3,.45):0,lueur:T>=tDouze3&&T<tApres3?1:0},
-        {x:650,txt:H(13),z:T>=tTreize3?zoom(T,tTreize3,.45):0},{x:860,txt:H(14),z:T>=tQuat3?zoom(T,tQuat3,.45):0},{x:1070,txt:H(15),z:T>=tQuinze3?zoom(T,tQuinze3,.45):0}]});
-      if(T>=tMatin3) bandeDo3PE(c,-80,405,290,'le matin',JAUNE,entreE(T,tMatin3,tMatin3+.4),60);
+      c.fillStyle='rgba(255,255,255,.75)'; c.beginPath(); c.roundRect(-80,150,1210,420,30); c.fill();
+      friseDO(c,-60,1110,430,{taille:62,marques:[{x:420,txt:H(12),z:T>=tDouze3?zoom(T,tDouze3,.45):0,lueur:T>=tDouze3&&T<tApres3?1:0},
+        {x:640,txt:H(13),z:T>=tTreize3?zoom(T,tTreize3,.45):0},{x:830,txt:H(14),z:T>=tQuat3?zoom(T,tQuat3,.45):0},{x:1020,txt:H(15),z:T>=tQuinze3?zoom(T,tQuinze3,.45):0}]});
+      if(T>=tMatin3) bandeDo3PE(c,-60,405,290,'le matin',JAUNE,entreE(T,tMatin3,tMatin3+.4),60);
       if(T>=tMidi3) ecrire(c,'midi',420,195,72*zoom(T,tMidi3,.4),ROSE);
-      if(T>=tApres3) bandeDo3PE(c,435,1160,290,'après midi',PECHE,entreE(T,tApres3,tApres3+.4),60);
+      if(T>=tApres3) bandeDo3PE(c,435,1110,290,'après midi',PECHE,entreE(T,tApres3,tApres3+.4),60);
       tab.maj(); return; }
 
     if(T>=am){ /* l'après-midi : encore 6 h ; un tour de 12 h ; 6 + 12 = 18 */
@@ -180,10 +180,10 @@ FILMS['matin-soir']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Nadia nourrit les poules'),qa('à quinze heures.'),qa('C\'est :')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Nadia ramasse les œufs'),qb('le matin.'),qb('À quelle heure ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); const phrase1=[qa('Nadia nourrit'),qa('les poules'),qa('à quinze heures.'),qa('C\'est :')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
+  qb('Question !'); const phrase2=[qb('Nadia ramasse'),qb('les œufs le matin.'),qb('À quelle heure ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse B !');
   const questions=[
@@ -191,7 +191,7 @@ FILMS['matin-soir']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[[`${H(3)} de<br>l'après-midi`,tqa('A',2),tqa('l\'après-midi')],[`${H(3)} du matin`,tqa('B'),tqa('matin')],[`${H(5)} de<br>l'après-midi`,tqa('C'),tqa('l\'après-midi',2)]],
       tete:[[r1+.1,'Réponse '],[tA1,'A !']],
-      reponse:[ra('Quinze,'),ra('c\'est après midi.'),ra('Trois plus douze,'),ra('quinze :'),ra('trois heures'),ra('de l\'après-midi.')],suite:[] },
+      reponse:[ra('Quinze,'),ra('c\'est après midi.'),ra('Trois plus douze,'),ra('quinze : trois heures'),ra('de l\'après-midi.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2-r2,
       phrase:phrase2,pause:pause2,
       choix:[[H(14),tqb('A',2),tqb('quatorze')],[H(8),tqb('B'),tqb('huit')],[H(20),tqb('C'),tqb('vingt')]],

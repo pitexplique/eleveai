@@ -103,24 +103,24 @@ FILMS['duree-ecoulee']=function(outils){
     if(T>=q2){ /* question 2 : la rouge 14 h 30 → 16 h, la bleue 8 h → 9 h */
       garageDo5PE(c,{outils:false});
       if(T<r2){
-        if(T>=tRougeQ2-.3) voitureDo5PE(c,190,240,1.05,ROUGE);
-        if(T>=tQuatQ2-.1){ panneauDo5PE(c,-60,260,500,90); ligneDo5PE(c,[[H(14,30),tQuatQ2,ROSE],[' → ',tSeizeQ2],[H(16),tSeizeQ2,ROSE]],190,306,58,T,FONCE); }
+        if(T>=tRougeQ2-.3) voitureDo5PE(c,190,215,1.05,ROUGE);
+        if(T>=tQuatQ2-.1){ panneauDo5PE(c,-60,235,500,90); ligneDo5PE(c,[[H(14,30),tQuatQ2,ROSE],[' → ',tSeizeQ2],[H(16),tSeizeQ2,ROSE]],190,281,58,T,FONCE); }
         if(T>=tBleueQ2-.3) voitureDo5PE(c,190,520,1.05,BLEU);
         if(T>=tHuitQ2-.1){ panneauDo5PE(c,-60,540,500,90); ligneDo5PE(c,[[H(8),tHuitQ2,ROSE],[' → ',tNeufQ2],[H(9),tNeufQ2,ROSE]],190,586,58,T,FONCE); } }
       else {
         panneauDo5PE(c,-100,-20,580,640);
-        if(T>=tUneB2r) etiquetteME(c,H(1,'30'+NBSP+'min'),190,50,58,{z:zoom(T,tUneB2r,.45),coul:ROUGE,lueur:T>=tPlus2r?1:0});
-        friseDO(c,-80,460,270,{taille:48,coul:ROUGE,marques:[{x:-10,txt:H(14,30),z:z(T,tQuat2r)},{x:200,txt:H(15),z:z(T,tQuinze2r)},{x:410,txt:H(16),z:z(T,tSeize2r)}],
-          bonds:[{a:-10,b:200,txt:`30${NBSP}min`,u:entreE(T,tTrenteB2r-.1,tTrenteB2r+.6)},{a:200,b:410,txt:`1${NBSP}h`,u:entreE(T,tUne2r,tUne2r+.6)}]});
-        if(T>=tQune2r){ friseDO(c,-80,260,500,{taille:48,coul:BLEU,u:entreE(T,tQune2r,tQune2r+.4),marques:[{x:-10,txt:H(8)},{x:200,txt:H(9)}],
-          bonds:[{a:-10,b:200,txt:`1${NBSP}h`,u:entreE(T,tQune2r+.2,tQune2r+.8)}]});
+        if(T>=tUneB2r) etiquetteME(c,H(1,'30'+NBSP+'min'),195,70,66,{z:zoom(T,tUneB2r,.45),coul:ROUGE,lueur:T>=tPlus2r?1:0});
+        friseDO(c,-70,470,310,{taille:54,coul:ROUGE,marques:[{x:20,txt:H(14,30),z:z(T,tQuat2r)},{x:225,txt:H(15),z:z(T,tQuinze2r)},{x:420,txt:H(16),z:z(T,tSeize2r)}],
+          bonds:[{a:20,b:225,txt:`30${NBSP}min`,u:entreE(T,tTrenteB2r-.1,tTrenteB2r+.6)},{a:225,b:420,txt:`1${NBSP}h`,u:entreE(T,tUne2r,tUne2r+.6)}]});
+        if(T>=tQune2r){ friseDO(c,-70,300,540,{taille:54,coul:BLEU,u:entreE(T,tQune2r,tQune2r+.4),marques:[{x:20,txt:H(8)},{x:225,txt:H(9)}],
+          bonds:[{a:20,b:225,txt:`1${NBSP}h`,u:entreE(T,tQune2r+.2,tQune2r+.8)}]});
           } }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : Sonia change un pneu de 9 h à 9 h 30 */
       garageDo5PE(c,{outils:false});
       if(T<r1){
-        if(T>=tPneuQ1-.3){ soniaDo5PE(c,-20,712,1.8,{T}); pneuDo5PE(c,345,520,130); }
+        { soniaDo5PE(c,-20,712,1.8,{T}); pneuDo5PE(c,345,520,130); }
         if(T>=tNeufQ1) etiquetteME(c,`début${NBSP}: ${H(9)}`,240,60,60,{z:zoom(T,tNeufQ1,.45),coul:BLEU});
         if(T>=tTrenteQ1) etiquetteME(c,`fin${NBSP}: ${H(9,30)}`,240,170,60,{z:zoom(T,tTrenteQ1,.45),coul:ROSE});
         if(T>=tCombQ1) rondNombreE(c,'?',420,330,50,{z:zoom(T,tCombQ1,.5),coul:ORANGE}); }
@@ -128,8 +128,8 @@ FILMS['duree-ecoulee']=function(outils){
         panneauDo5PE(c,-100,80,580,330);
         friseDO(c,-80,460,330,{taille:56,marques:[{x:-10,txt:H(9),z:z(T,tNeuf1r)},{x:350,txt:H(9,30),z:z(T,tTrente1r),lueur:T>=tNeufC1r?1:0}],
           bonds:[{a:-10,b:350,txt:`30${NBSP}min`,u:entreE(T,tTrenteB1r-.1,tTrenteB1r+.7)}]});
-        if(T>=tFin1r) etiquetteME(c,'l\'heure de la fin',190,470,54,{z:zoom(T,tFin1r,.45),coul:ROSE});
-        if(T>=tDuree1r){ etiquetteME(c,`pas la durée${NBSP}!`,190,580,54,{z:zoom(T,tDuree1r,.45),coul:ROUGE}); } }
+        if(T>=tFin1r) etiquetteME(c,'l\'heure de la fin',190,470,62,{z:zoom(T,tFin1r,.45),coul:ROSE});
+        if(T>=tDuree1r){ etiquetteME(c,`pas la durée${NBSP}!`,190,585,62,{z:zoom(T,tDuree1r,.45),coul:ROUGE}); } }
       tab.maj(); return; }
 
     if(T>=mn){ /* avec les minutes : de 10 h à 10 h 15 */
@@ -152,7 +152,7 @@ FILMS['duree-ecoulee']=function(outils){
 
     if(T>=df){ /* début : 14 h ; fin : 16 h */
       garageDo5PE(c,{outils:false});
-      if(T>=tCommence1-.2) horlogeDO(c,250,290,190,{h:14,m:0,z:zoom(T,tCommence1-.2,.45)});
+      horlogeDO(c,250,290,190,{h:14,m:0,z:T>=tCommence1-.2?zoom(T,tCommence1-.2,.45):1});
       if(T>=tQuat1) etiquetteME(c,`début${NBSP}: ${H(14)}`,250,590,62,{z:zoom(T,tQuat1,.45),coul:BLEU});
       if(T>=tFinit1-.2) horlogeDO(c,800,290,190,{h:16,m:0,z:zoom(T,tFinit1-.2,.45)});
       if(T>=tSeize1) etiquetteME(c,`fin${NBSP}: ${H(16)}`,800,590,62,{z:zoom(T,tSeize1,.45),coul:ROSE});
@@ -170,10 +170,10 @@ FILMS['duree-ecoulee']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Sonia change un pneu'),qa('de neuf heures'),qa('à neuf heures trente.'),qa(`Combien de temps${NBSP}?`)];
-  qa.jusque('Mets'); const pause1=[qa(`Mets pause, et choisis${NBSP}!`)];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
   qb('Question !'); const phrase2=[qb('La voiture rouge :'),qb('de quatorze heures trente'),qb('à seize heures.'),qb('La voiture bleue :'),qb('de huit heures'),qb('à neuf heures.'),
     qb('Quelle réparation a duré'),qb(`le plus longtemps${NBSP}?`)];
-  qb.jusque('Mets'); const pause2=[qb(`Mets pause, et choisis${NBSP}!`)];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra(`Réponse B${NBSP}!`); const rb=dit('05b-reponse'); rb(`Réponse A${NBSP}!`);
   const questions=[

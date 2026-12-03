@@ -73,7 +73,7 @@ FILMS['ajouter-durees']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:52px!important;min-height:84px;line-height:1.05;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:52px!important;min-height:84px;line-height:1.05;} #carte .q{font-size:44px!important;line-height:1.1;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tBruno0=m0('Bruno'), tBois0=m0('bois'), tComb0=m0('combien');
   const m1=(w,n=1)=>mot('01-minutes',w,n), tScie1=m1('scie'), tTrente1=m1('trente'), tEmpile1=m1('empile'), tQuinze1=m1('quinze'), tTrenteB1=m1('Trente',2), tPlus1=m1('plus'), tQuinzeB1=m1('quinze',2), tQc1=m1('quarante-cinq');
@@ -101,7 +101,7 @@ FILMS['ajouter-durees']=function(outils){
       if(T<r2){
         if(T>=tUneQ2) etiquetteME(c,`travail${NBSP}: ${H(1)}`,200,60,58,{z:zoom(T,tUneQ2,.45),coul:BLEU});
         if(T>=tQcQ2) etiquetteME(c,`déjà fait${NBSP}: ${MIN(45)}`,200,170,52,{z:zoom(T,tQcQ2,.45),coul:ROSE});
-        if(T>=tTravQ2-.3){ const u=entreE(T,tQcQ2,tQcQ2+1);
+        { const u=entreE(T,tQcQ2,tQcQ2+1);
           horlogeDO(c,190,450,150,{nh:12,nm:9*douxE(u),vis:{h:0},nombres:'quarts',secteur:{de:0,a:45,u:douxE(u),coul:'rgba(255,168,168,.75)'}});
           if(T>=tCombQ2){ const [px,py]=placeNombreDO(190,450,105,10.5); rondNombreE(c,'?',px,py,40,{z:zoom(T,tCombQ2,.5),coul:ORANGE}); } } }
       else {
@@ -109,18 +109,18 @@ FILMS['ajouter-durees']=function(outils){
         if(T>=tSoix2r) etiquetteME(c,`${H(1)} = ${MIN(60)}`,190,70,60,{z:zoom(T,tSoix2r,.45),coul:BLEU});
         if(T>=tCent2r) etiquetteME(c,'pas 100 !',190,180,52,{z:zoom(T,tCent2r,.45),coul:ROUGE});
         ligneDo6PE(c,[['60',tSoixB2r,BLEU],[' − ',tMoins2r],['45',tQc2r,ROSE],[' = ',tQuinze2r],['15',tQuinze2r,ROSE]],190,310,84,T,FONCE);
-        if(T>=tMin2r) etiquetteME(c,MIN(15),300,500,72,{z:zoom(T,tMin2r,.45),coul:ROSE,lueur:1});
-        horlogeDO(c,50,500,100,{nh:12,nm:12,vis:{h:0},nombres:'quarts',traits:false,secteur:{de:45,a:60,u:entreE(T,tQuinze2r,tQuinze2r+.7),coul:'rgba(255,212,59,.85)'}}); }
+        if(T>=tMin2r) etiquetteME(c,MIN(15),320,520,72,{z:zoom(T,tMin2r,.45),coul:ROSE,lueur:1});
+        horlogeDO(c,40,520,115,{nh:12,nm:12,vis:{h:0},nombres:'quarts',traits:false,secteur:{de:45,a:60,u:entreE(T,tQuinze2r,tQuinze2r+.7),coul:'rgba(255,212,59,.85)'}}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : affûter un quart d'heure, puis manger une demi-heure */
       foretDo6PE(c,{troncs:false});
       if(T<r1){
-        if(T>=tAffQ1-.3) brunoDo6PE(c,-40,712,1.8,{T});
+        brunoDo6PE(c,-60,712,1.6,{T});
         if(T>=tQuartQ1) etiquetteME(c,`un quart d'heure`,275,55,50,{z:zoom(T,tQuartQ1,.45),coul:BLEU});
         if(T>=tDemiQ1){ etiquetteME(c,`+ une demi-heure`,275,160,50,{z:zoom(T,tDemiQ1,.45),coul:ROSE}); }
         if(T>=tMangeQ1-.2) gamelleDo6PE(c,350,560,1.5);
-        if(T>=tCombQ1) rondNombreE(c,'?',420,330,50,{z:zoom(T,tCombQ1,.5),coul:ORANGE}); }
+        if(T>=tCombQ1) rondNombreE(c,'?',435,260,50,{z:zoom(T,tCombQ1,.5),coul:ORANGE}); }
       else {
         panneauDo6PE(c,-100,0,580,640);
         if(T>=tQuart1r) ecrire(c,'un quart d\'heure',190,50,52*zoom(T,tQuart1r,.4),BLEU);
@@ -170,9 +170,9 @@ FILMS['ajouter-durees']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); const phrase1=[qa('Bruno affûte sa scie'),qa('un quart d\'heure,'),qa('puis il mange'),qa('une demi-heure.'),qa('Combien de minutes'),qa(`en tout${NBSP}?`)];
-  qa.jusque('Mets'); const pause1=[qa(`Mets pause, et choisis${NBSP}!`)];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
   qb(`Question${NBSP}!`); const phrase2=[qb('Bruno doit travailler'),qb('une heure.'),qb('Il a déjà travaillé'),qb('quarante-cinq minutes.'),qb(`Combien lui reste-t-il${NBSP}?`)];
-  qb.jusque('Mets'); const pause2=[qb(`Mets pause, et choisis${NBSP}!`)];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra(`Réponse B${NBSP}!`); const rb=dit('05b-reponse'); rb(`Réponse A${NBSP}!`);
   const questions=[

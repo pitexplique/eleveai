@@ -55,7 +55,7 @@ FILMS['ajouter-durees']=function(outils){
     if(T>=com){ /* à toi : 15 min + 15 min = ? */
       parcDo6E(c);
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,528,80,80*zoom(T,tToiC,.4),ROSE);
-      c.fillStyle='rgba(255,255,255,.85)'; c.beginPath(); c.roundRect(60,180,936,200,30); c.fill();
+      c.fillStyle='rgba(255,255,255,.97)'; c.beginPath(); c.roundRect(60,180,936,200,30); c.fill();
       ligneDo6E(c,[[MIN(15),tQuinzeC,ROSE],[' + ',tPlusC],[MIN(15),tQuinzeBC,ROSE],[' =',tCombC]],440,280,80,T,FONCE);
       if(T>=tCombC) rondNombreE(c,'?',910,280,60,{z:zoom(T,tCombC,.5),coul:ORANGE});
       tobogganDo6E(c,300,640,.75); balancoireDo6E(c,780,640,.75,bal(T));
@@ -63,7 +63,7 @@ FILMS['ajouter-durees']=function(outils){
 
     if(T>=r){ /* la réponse : 30 min + 30 min = 60 min = 1 h */
       parcDo6E(c);
-      c.fillStyle='rgba(255,255,255,.88)'; c.beginPath(); c.roundRect(60,60,936,420,30); c.fill();
+      c.fillStyle='rgba(255,255,255,.97)'; c.beginPath(); c.roundRect(60,60,936,420,30); c.fill();
       ligneDo6E(c,[[MIN(30),tTrenteR,ROSE],[' + ',tPlusR],[MIN(30),tTrenteBR,ROSE]],528,150,100,T,FONCE);
       ligneDo6E(c,[['= ',tSoixR],[MIN(60),tSoixR,BLEU]],528,290,100,T,FONCE);
       if(T>=tHeureR){ ecrire(c,'=',330,420,100*zoom(T,tHeureR,.4),FONCE); etiquetteME(c,`1${NBSP}h`,528,420,110,{z:zoom(T,tHeureR,.45),coul:ROSE,lueur:1}); }

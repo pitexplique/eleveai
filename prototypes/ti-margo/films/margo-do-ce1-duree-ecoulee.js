@@ -7,12 +7,12 @@
    ============================================================ */
 
 /* La cour de l'école : le mur, le préau, le sol, une marelle */
-function courDo5E(c){ c.fillStyle='#d0ebff'; c.fillRect(0,0,1056,720);
+function courDo5E(c,{marelle=false}={}){ c.fillStyle='#d0ebff'; c.fillRect(0,0,1056,720);
   c.fillStyle='#fff4e6'; c.fillRect(0,40,1056,430); c.strokeStyle='#e8590c'; c.lineWidth=5; c.strokeRect(-5,40,1066,430);
   c.fillStyle='#ffc078'; c.fillRect(0,40,1056,26);
   c.fillStyle='#74c0fc'; for(const x of [60,840]){ c.beginPath(); c.roundRect(x,130,150,130,10); c.fill(); }
   c.fillStyle='#ced4da'; c.fillRect(0,470,1056,250);
-  c.strokeStyle='#fff'; c.lineWidth=5; for(const [x,y,w] of [[700,640,90],[700,580,90],[655,520,90],[745,520,90]]) c.strokeRect(x,y,w,60); }
+  if(marelle){ c.strokeStyle='#fff'; c.lineWidth=5; for(const [x,y,w] of [[445,640,90],[445,580,90],[400,520,90],[490,520,90]]) c.strokeRect(x,y,w,60); } }
 /* La cloche de l'école, accrochée au mur ; a = angle de balancement */
 function clocheDo5E(c,x,y,s=1,a=0){ c.save(); c.translate(x,y); c.fillStyle='#495057'; c.fillRect(-60*s,-14*s,120*s,14*s); c.rotate(a); c.scale(s,s);
   c.fillStyle='#fab005'; c.strokeStyle='#e67700'; c.lineWidth=5;
@@ -60,7 +60,7 @@ FILMS['duree-ecoulee']=function(outils){
       if(T>=tSiesteC-.2) litDo5E(c,290,520,T,1.35);
       if(T>=tSiesteC) etiquetteME(c,'la sieste',290,650,64,{z:zoom(T,tSiesteC,.45),coul:'#5f3dc4'});
       ligneDo5E(c,[[H(13,30),tTreizeC,ROSE],[' → ',tQuatC],[H(14),tQuatC,ROSE]],528,200,96,T,FONCE);
-      if(T>=tMinC){ rondNombreE(c,'?',720,460,70,{z:zoom(T,tMinC,.5),coul:ORANGE}); ecrire(c,'min',890,460,100*zoom(T,tMinC,.4),BLEU); }
+      if(T>=tMinC){ rondNombreE(c,'?',680,460,70,{z:zoom(T,tMinC,.5),coul:ORANGE}); ecrire(c,'min',900,460,100*zoom(T,tMinC,.4),BLEU); }
       tab.maj(); return; }
 
     if(T>=r){ /* la réponse : la grande aiguille va du 12 au 3, la frise 10 h → 10 h 15 */
@@ -84,7 +84,7 @@ FILMS['duree-ecoulee']=function(outils){
       tab.maj(); return; }
 
     /* la cour : la cloche sonne, l'horloge de l'école marque 10 h */
-    courDo5E(c);
+    courDo5E(c,{marelle:true});
     const sonne=T>=tDing0&&T<tDing0+1.6?Math.sin((T-tDing0)*14)*.35*(1-(T-tDing0)/1.6):0;
     clocheDo5E(c,190,90,1.3,sonne);
     if(sonne){ c.strokeStyle='#e67700'; c.lineWidth=6; for(const sx of [-1,1]) for(const k of [0,1]){ c.beginPath(); c.arc(190,230,120+k*30,sx>0?-.5:Math.PI-.4,sx>0?.4:Math.PI+.5); c.stroke(); } }
