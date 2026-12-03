@@ -74,7 +74,7 @@ FILMS['motif']=function(outils){
   const FX=i=>55+i*100, FY=170, FA=98;
   /* question 1 : rangées de 4 (carreaux de 106, pas de 120) ; question 2 : rangées de 3 (carreaux de 116, pas de 135) */
   const X1=i=>70+(i%4)*120, Y1=i=>190+Math.floor(i/4)*172, A1=106;
-  const X2=i=>100+(i%3)*135, Y2=i=>180+Math.floor(i/3)*178, A2=116;
+  const X2=i=>100+(i%3)*135, Y2=i=>176+Math.floor(i/3)*196, A2=108;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
@@ -93,8 +93,8 @@ FILMS['motif']=function(outils){
       if(enR){ if(T>=tTrois2) entoureDo13E(c,X2(0),X2(2),Y2(0),A2,ORANGE,entreE(T,tTrois2,tTrois2+.7));
         if(T>=tSix2) entoureDo13E(c,X2(3),X2(5),Y2(3),A2,ORANGE,entreE(T,tSix2,tSix2+.7));
         if(T>=tTrois2) etiquetteME(c,'le motif : 3',X2(1),62,52,{z:zoom(T,tTrois2,.45),coul:ORANGE});
-        for(let i=0;i<6;i++) if(T>=tSix2) ecrire(c,String(i+1),X2(i),Y2(i)+94,50*zoom(T,tSix2+i*.08,.4),'#495057');
-        if(T>=tSept2) ecrire(c,'7',X2(6),Y2(6)+94,50*zoom(T,tSept2,.4),'#e03131'); }
+        for(let i=0;i<6;i++) if(T>=tSix2) ecrire(c,String(i+1),X2(i),Y2(i)+98,46*zoom(T,tSix2+i*.08,.4),'#495057');
+        if(T>=tSept2) ecrire(c,'7',X2(6),Y2(6)+98,46*zoom(T,tSept2,.4),'#e03131'); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : bleu, blanc… le 12ᵉ ? (rangées de quatre) */
