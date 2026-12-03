@@ -215,7 +215,7 @@ class SymetriePoint6e(PaysageSymetrie6e):
         faux = P(xa + 3 * CM, a[1] + 1.9)      # à 3 cm de l'axe, mais bien plus haut : en biais
         xl = 0.4
         self.au_mot("A prime est bien à 3 centimètres")
-        pf = point(faux, "A'", UP, 40, FAUX_S)
+        pf = point(faux, "A'", RIGHT, 40, FAUX_S)   # à droite : en haut, A' touchait l'accolade « 3 cm » (HD du 03/12)
         gf = accolade(P(xa, faux[1]), faux, "3 cm", UP, 30, EGAL_C, buff=0.5)
         hf = DashedLine(P(xa, faux[1]), faux, color=EGAL_C, stroke_width=3, dash_length=0.08)
         l1 = self.bloc(["Ici, A' est bien", "à 3 cm de l'axe,"], 38, WHITE)
@@ -244,7 +244,7 @@ class SymetriePoint6e(PaysageSymetrie6e):
         xa = -3.6
         ax = axe_v(xa, 0.5, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         m = P(xa, 1.4)
-        pm = point(m, "M", LEFT, 34, FIG_C)
+        pm = point(m, "M", LEFT, 34, FIG_C, buff=0.45)   # loin du cercle de la réponse (HD du 03/12)
         qm = hors_audit(Text("M' ?", font_size=40, color=JAUNE_TITRE, weight=BOLD)).move_to(m + RIGHT * 1.6)
 
         def h0(sc):
@@ -301,7 +301,7 @@ class SymetriePoint6e(PaysageSymetrie6e):
         q = self.bloc(["Quelle distance", "sépare B et B' ?"], 42, JAUNE_TITRE)
         self.col(q, -0.75, xl)
         self.play(FadeIn(q, shift=UP * 0.1), run_time=0.4)
-        self.pause_defi(y=-2.05)
+        self.pause_defi(y=-2.95)   # sous le portail : à -2,05 « Mets » était posé sur le montant droit (HD du 03/12)
 
     def ecran_correction(self):
         self.ecran("08b-correction", 0.65)
@@ -326,7 +326,7 @@ class SymetriePoint6e(PaysageSymetrie6e):
         self.col(l3, -0.3, xl)
         self.play(FadeIn(l3[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("8 centimètres")
-        g8 = accolade(b, b2, "8 cm", UP, 36, VERT_OK, buff=0.55)
+        g8 = accolade(b, b2, "8 cm", UP, 36, VERT_OK, buff=0.85)   # au-dessus des lettres B et B' (HD du 03/12)
         lab = [m for m in g8.get_family() if isinstance(m, Text)][0]
         g8 = VGroup(BackgroundRectangle(lab, color=BLACK, fill_opacity=1, buff=0.08), g8)   # l'axe ne coupe plus « 8 cm »
         self.play(FadeIn(l3[1], shift=UP * 0.1), FadeIn(g8), run_time=0.4)
