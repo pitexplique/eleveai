@@ -306,7 +306,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
                              ["Un carré a une aire de 16 m².", "Quelle est l'aire", "de son symétrique ?"],
                              [self.choixn(["32 m²"], 30), self.choixn(["16 m²"], 30), self.choixn(["8 m²"], 30)], 1,
                              ["La symétrie conserve", "les aires : 16 m²."],
-                             0.05, mot_q="Un carré a une aire", hooks={0: h0}, autres_r=apres)
+                             -0.2, mot_q="Un carré a une aire", hooks={0: h0}, autres_r=apres)
 
     # ── 08 : le défi (périmètre du grand rectangle) ─────────────────────────
     def ecran_defi(self):
