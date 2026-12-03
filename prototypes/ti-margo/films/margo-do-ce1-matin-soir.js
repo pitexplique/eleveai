@@ -64,7 +64,7 @@ FILMS['matin-soir']=function(outils){
       if(T>=tNeufC) etiquetteME(c,H(9),528,250,96,{z:zoom(T,tNeufC,.45),coul:ROSE});
       if(T>=tMatinC) etiquetteME(c,'le matin',190,665,54,{z:zoom(T,tMatinC,.45),coul:BLEU});
       if(T>=tApresC) ecrire(c,'ou',375,665,50*zoom(T,tApresC,.4),'#212529');
-      if(T>=tApresC) etiquetteME(c,`l'après-midi${NBSP}?`,640,665,54,{z:zoom(T,tApresC,.45),coul:ORANGE});
+      if(T>=tApresC) etiquetteME(c,`l'après-midi${NBSP}?`,665,665,54,{z:zoom(T,tApresC,.45),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=tQuatreR-.25){ /* la réponse : 4 + 12 = 16 (avant « Quatre », le four et « 16 h » restent) */
@@ -95,7 +95,7 @@ FILMS['matin-soir']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse C !');
-  const rep=[rd('Quatre plus douze,'),rd('seize.'),rd('Seize heures,'),rd('c\'est quatre heures'),rd('de l\'après-midi.'),rd('Miam, le goûter !')];
+  const rep=[rd('Quatre plus'),rd('douze, seize.'),rd('Seize heures,'),rd('c\'est quatre heures'),rd('de l\'après-midi.'),rd('Miam, le goûter !')];
 
   const miniC=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="10" y="10" width="310" height="230" rx="20" fill="#ced4da" stroke="#868e96" stroke-width="6"/>`+
     `<rect x="45" y="45" width="240" height="110" rx="14" fill="#212529"/><text x="165" y="128" font-family="Segoe UI" font-weight="800" font-size="84" fill="#69db7c" text-anchor="middle">16&#160;h</text></svg>`;
