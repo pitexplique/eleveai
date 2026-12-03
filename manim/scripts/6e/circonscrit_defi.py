@@ -110,7 +110,7 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.col(l3, -1.05, xl)
         pu = puits(0.55).move_to(o + DOWN * 0.05, aligned_edge=DOWN)
         self.play(FadeIn(l3[0], shift=UP * 0.1), FadeIn(l3[1][0], shift=UP * 0.1), FadeIn(pu, scale=0.5), run_time=0.45)
-        self.play(FadeIn(l3[1][1]), FadeIn(point(o, "O", np.array([0.98, 0.2, 0]), 36)), run_time=0.3)
+        self.play(FadeIn(l3[1][1]), FadeIn(point(o, "O", np.array([0.4, -0.92, 0]), 36, buff=0.25)), run_time=0.3)
         self.attendre_voix()
 
     # ── 03 : le cercle circonscrit ; 30 m ───────────────────────────────────
@@ -118,7 +118,7 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.ecran("03-cercle")
         a, b, c, o, r = self.fig()
         self.add(self.maisons(a, b, c), med_par(o, a, b, 0.9, 1.3), med_par(o, b, c, 0.9, 1.3, MED2_C),
-                 puits(0.55).move_to(o + DOWN * 0.05, aligned_edge=DOWN), point(o, "O", np.array([0.98, 0.2, 0]), 36))
+                 puits(0.55).move_to(o + DOWN * 0.05, aligned_edge=DOWN), point(o, "O", np.array([0.4, -0.92, 0]), 36, buff=0.25))
         xl = -0.6
         self.au_mot("Les trois maisons")
         l1 = self.bloc(["Les trois maisons sont alors", "sur un même cercle", "de centre O :"], 32)
