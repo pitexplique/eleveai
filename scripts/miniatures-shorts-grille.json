@@ -4670,5 +4670,330 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-do-ce1-heure-short": {
+    "question": [
+      "Driiing !",
+      "Mon réveil sonne :"
+    ],
+    "accroche": "QUELLE HEURE EST-IL ?",
+    "calcul": [
+      [
+        "7 h 30 ?",
+        "jaune",
+        110
+      ],
+      [
+        "8 h 30 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 h ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-aiguilles-short": {
+    "question": [
+      "La maîtresse dit :",
+      "montre-moi 4 h 30 !"
+    ],
+    "accroche": "QUELLE HORLOGE ?",
+    "calcul": [
+      [
+        "Horloge A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Horloge B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Horloge C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-matin-soir-short": {
+    "question": [
+      "L'horloge du four",
+      "affiche 16 h :"
+    ],
+    "accroche": "MATIN OU APRÈS-MIDI ?",
+    "calcul": [
+      [
+        "4 h du matin ?",
+        "jaune",
+        85
+      ],
+      [
+        "6 h du soir ?",
+        "jaune",
+        85
+      ],
+      [
+        "4 h de l'après-midi ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-heures-minutes-short": {
+    "question": [
+      "Sur le paquet",
+      "de pâtes : 10"
+    ],
+    "accroche": "MAIS 10 QUOI ?",
+    "calcul": [
+      [
+        "10 h ?",
+        "jaune",
+        110
+      ],
+      [
+        "10 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "10 cm ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-duree-ecoulee-short": {
+    "question": [
+      "La récréation :",
+      "de 10 h à 10 h 15"
+    ],
+    "accroche": "ELLE DURE COMBIEN ?",
+    "calcul": [
+      [
+        "1 h ?",
+        "jaune",
+        110
+      ],
+      [
+        "15 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "10 min ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-ajouter-durees-short": {
+    "question": [
+      "Toboggan : 30 min,",
+      "balançoire : 30 min."
+    ],
+    "accroche": "COMBIEN EN TOUT ?",
+    "calcul": [
+      [
+        "30 min ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 h ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 h ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-calendrier-short": {
+    "question": [
+      "Aujourd'hui : mercredi.",
+      "Mon anniversaire : samedi."
+    ],
+    "accroche": "DANS COMBIEN DE JOURS ?",
+    "calcul": [
+      [
+        "3 jours ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 jours ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 jours ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-duree-defi-short": {
+    "question": [
+      "Le car part à 6 h 45,",
+      "le trajet dure 30 min :"
+    ],
+    "accroche": "ON ARRIVE À QUELLE HEURE ?",
+    "calcul": [
+      [
+        "7 h 45 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 h 15 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 h 75 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-ordinaux-short": {
+    "question": [
+      "J'arrive juste",
+      "après la première :"
+    ],
+    "accroche": "QUELLE EST MA PLACE ?",
+    "calcul": [
+      [
+        "premier ?",
+        "jaune",
+        110
+      ],
+      [
+        "troisième ?",
+        "jaune",
+        110
+      ],
+      [
+        "deuxième ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-rang-short": {
+    "question": [
+      "Le troisième livre,",
+      "en partant de la gauche :"
+    ],
+    "accroche": "QUEL LIVRE ?",
+    "calcul": [
+      [
+        "le rouge ?",
+        "jaune",
+        110
+      ],
+      [
+        "le vert ?",
+        "jaune",
+        110
+      ],
+      [
+        "le bleu ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-file-short": {
+    "question": [
+      "Mes wagons : 5, 7, 8, 2.",
+      "Le deuxième wagon :"
+    ],
+    "accroche": "QUEL NUMÉRO ?",
+    "calcul": [
+      [
+        "2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "7 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-devant-short": {
+    "question": [
+      "Au toboggan, je suis",
+      "le sixième de la file :"
+    ],
+    "accroche": "COMBIEN AVANT MOI ?",
+    "calcul": [
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-do-ce1-motif-short": {
+    "question": [
+      "Rose, violette,",
+      "rose, violette…"
+    ],
+    "accroche": "LA QUINZIÈME PERLE ?",
+    "calcul": [
+      [
+        "violette ?",
+        "jaune",
+        110
+      ],
+      [
+        "rose ?",
+        "jaune",
+        110
+      ],
+      [
+        "blanche ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

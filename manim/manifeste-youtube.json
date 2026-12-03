@@ -144959,6 +144959,1813 @@
         "cuisine",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "margo-do-ce1-heure",
+      "pas_avant": "2028-02-25",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_lire_heure_demi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-paysage-miniature.png",
+      "titre": "Les horloges de l'horlogère : lire l'heure — Ti Margo — épisode 1 · Maths CE1",
+      "accroche": "Je suis chez Aline, l'horlogère. Elle répare les horloges. Aujourd'hui, elle m'apprend à lire l'heure !\n\nDans cette vidéo :\n• la petite aiguille donne les heures, la grande les minutes\n• grande aiguille sur le 12 : l'heure pile\n• sur le 3 : 15\n• sur le 6 : 30\n• sur le 9 : 45\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_lire_heure_demi&display=simple\n\n🦎 Épisode 1 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les horloges de l'horlogère"
+        ],
+        [
+          "00:11",
+          "Les deux aiguilles"
+        ],
+        [
+          "00:29",
+          "3 h 30 et 3 h 15"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:12",
+          "Question 2"
+        ],
+        [
+          "01:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire l'heure",
+        "horloge à aiguilles",
+        "petite aiguille",
+        "grande aiguille",
+        "horlogère",
+        "réveil",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Grande aiguille sur le 12, petite aiguille sur le 7 : quelle heure indique l'horloge ?",
+          "choix": [
+            "12 h",
+            "7 h",
+            "7 h 30"
+          ],
+          "reponse": 1,
+          "explication": "La grande aiguille est sur le 12 : c'est l'heure pile. La petite est sur le 7 : 7 h."
+        },
+        {
+          "t": "01:12",
+          "question": "La grande aiguille est sur le 9. La petite est presque sur le 4. Quelle heure est-il ?",
+          "choix": [
+            "4 h 15",
+            "4 h 45",
+            "3 h 45"
+          ],
+          "reponse": 2,
+          "explication": "Presque sur le 4, ça veut dire : pas encore 4 h. Il est 3 h 45."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-heure-short",
+      "pas_avant": "2028-02-25",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_lire_heure_demi",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-heure",
+      "fichier": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-short.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-short-miniature.png",
+      "titre": "Le réveil du matin : lire l'heure — CE1 #Shorts",
+      "accroche": "Driiing ! Mon réveil sonne. Quelle heure est-il ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la grande aiguille est sur le 12, la petite sur le 10. Quelle heure est-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_lire_heure_demi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #ce1",
+      "tags": [
+        "lire l'heure",
+        "horloge à aiguilles",
+        "petite aiguille",
+        "grande aiguille",
+        "horlogère",
+        "réveil",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Driiing ! Mon réveil sonne. Quelle heure est-il ? Quelle heure indique mon réveil ?",
+          "choix": [
+            "7 h 30",
+            "8 h 30",
+            "6 h"
+          ],
+          "reponse": 0,
+          "explication": "La grande aiguille est sur le 6 : 30. La petite a passé le 7 : 7 h 30. Vite, l'école !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-aiguilles",
+      "pas_avant": "2028-02-26",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_positionner_aiguilles",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-paysage-miniature.png",
+      "titre": "La pendule du réparateur de vélos : placer les aiguilles — Ti Margo — épisode 2 · Maths CE1",
+      "accroche": "Karim répare des vélos. Sa pendule est réparée, mais il doit remettre les aiguilles à l'heure !\n\nDans cette vidéo :\n• je place d'abord la grande aiguille : sur le 12, le 3, le 6 ou le 9\n• puis la petite, qui avance doucement vers l'heure suivante\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_positionner_aiguilles&display=simple\n\n🦎 Épisode 2 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La pendule du réparateur de vélos"
+        ],
+        [
+          "00:18",
+          "Pour 9 h 30 : la grande sur le 6"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "placer les aiguilles",
+        "horloge",
+        "pendule",
+        "réparateur de vélos",
+        "horloge en carton",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Karim veut 2 h. Quelle pendule est bien réglée ?",
+          "choix": [
+            "grande aiguille sur le 6, petite après le 2",
+            "grande aiguille sur le 2, petite sur le 12",
+            "grande aiguille sur le 12, petite sur le 2"
+          ],
+          "reponse": 2,
+          "explication": "La grande aiguille sur le 12, la petite sur le 2. Sur la B, les aiguilles sont échangées !"
+        },
+        {
+          "t": "01:07",
+          "question": "Pour 7 h 30, la grande aiguille est sur le 6. Où va la petite ?",
+          "choix": [
+            "entre le 7 et le 8",
+            "sur le 7",
+            "entre le 6 et le 7"
+          ],
+          "reponse": 0,
+          "explication": "Après 7 h, la petite aiguille avance vers le 8. À 7 h 30, elle est au milieu."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-aiguilles-short",
+      "pas_avant": "2028-02-26",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_positionner_aiguilles",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-aiguilles",
+      "fichier": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-short.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-short-miniature.png",
+      "titre": "L'horloge en carton : placer les aiguilles — CE1 #Shorts",
+      "accroche": "J'ai fabriqué une horloge en carton. La maîtresse dit : montre-moi 4 h 30 !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour 11 h, où mets-tu la grande aiguille ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_positionner_aiguilles&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #ce1",
+      "tags": [
+        "placer les aiguilles",
+        "horloge",
+        "pendule",
+        "réparateur de vélos",
+        "horloge en carton",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "J'ai fabriqué une horloge en carton. La maîtresse dit : montre-moi 4 h 30 ! Quelle horloge montre 4 h 30 ?",
+          "choix": [
+            "grande aiguille sur le 12, petite sur le 4",
+            "grande aiguille sur le 6, petite entre le 4 et le 5",
+            "grande aiguille sur le 4, petite sur le 6"
+          ],
+          "reponse": 1,
+          "explication": "La grande aiguille sur le 6, et la petite entre le 4 et le 5. La A montre 4 h pile !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-matin-soir",
+      "pas_avant": "2028-02-27",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_matin_apres_midi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-paysage-miniature.png",
+      "titre": "Les vaches de la fermière : le matin et l'après-midi — Ti Margo — épisode 3 · Maths CE1",
+      "accroche": "Nadia, la fermière, trait ses vaches deux fois par jour : le matin, et l'après-midi.\n\nDans cette vidéo :\n• avant midi, c'est le matin\n• après midi, on continue à compter : 13 h, 14 h…\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_matin_apres_midi&display=simple\n\n🦎 Épisode 3 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les vaches de la fermière"
+        ],
+        [
+          "00:13",
+          "L'après-midi : 18 h"
+        ],
+        [
+          "00:27",
+          "Après midi : 13 h, 14 h…"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:12",
+          "Question 2"
+        ],
+        [
+          "01:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "le matin et l'après-midi",
+        "j'ajoute douze",
+        "fermière",
+        "vaches",
+        "goûter",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Nadia nourrit les poules à 15 h. C'est…",
+          "choix": [
+            "3 h de l'après-midi",
+            "3 h du matin",
+            "5 h de l'après-midi"
+          ],
+          "reponse": 0,
+          "explication": "15, c'est après midi. 3 + 12, 15 : 3 h de l'après-midi."
+        },
+        {
+          "t": "01:12",
+          "question": "Nadia ramasse les œufs le matin. À quelle heure ?",
+          "choix": [
+            "14 h",
+            "8 h",
+            "20 h"
+          ],
+          "reponse": 1,
+          "explication": "8, c'est avant 12 : c'est le matin. 14 et 20, c'est après midi."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-matin-soir-short",
+      "pas_avant": "2028-02-27",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_matin_apres_midi",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-matin-soir",
+      "fichier": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-short.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-short-miniature.png",
+      "titre": "L'heure du goûter : le matin et l'après-midi — CE1 #Shorts",
+      "accroche": "L'horloge du four affiche 16 h. C'est l'heure du goûter !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : l'école commence à 9 h. C'est le matin, ou l'après-midi ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_matin_apres_midi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #ce1",
+      "tags": [
+        "le matin et l'après-midi",
+        "j'ajoute douze",
+        "fermière",
+        "vaches",
+        "goûter",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "L'horloge du four affiche 16 h. C'est l'heure du goûter ! 16 h, c'est…",
+          "choix": [
+            "4 h du matin",
+            "6 h du soir",
+            "4 h de l'après-midi"
+          ],
+          "reponse": 2,
+          "explication": "4 + 12, 16. 16 h, c'est 4 h de l'après-midi. Miam, le goûter !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-heures-minutes",
+      "pas_avant": "2028-02-28",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_unites_h_min",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-paysage-miniature.png",
+      "titre": "Le salon du coiffeur : l'heure et la minute — Ti Margo — épisode 4 · Maths CE1",
+      "accroche": "Sami, le coiffeur, coupe les cheveux. Pour savoir combien de temps ça dure, il compte en heures et en minutes.\n\nDans cette vidéo :\n• 1 h, c'est 60 min\n• une demi-heure, 30 min\n• un quart d'heure, 15 min\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_unites_h_min&display=simple\n\n🦎 Épisode 4 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le salon du coiffeur"
+        ],
+        [
+          "00:11",
+          "L'heure h, la minute min"
+        ],
+        [
+          "00:27",
+          "Pas 100 min !"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:19",
+          "Question 2"
+        ],
+        [
+          "01:56",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "heures et minutes",
+        "1 h = 60 min",
+        "demi-heure",
+        "quart d'heure",
+        "coiffeur",
+        "pâtes",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Pendant la coupe, la grande aiguille fait un demi-tour, du 12 au 6. Combien de temps a duré la coupe ?",
+          "choix": [
+            "30 min",
+            "50 min",
+            "30 h"
+          ],
+          "reponse": 0,
+          "explication": "Un demi-tour, c'est une demi-heure : 30 min. 50, c'était le piège des 100 min !"
+        },
+        {
+          "t": "01:19",
+          "question": "Le shampoing dure un quart d'heure. Combien de minutes ?",
+          "choix": [
+            "25 min",
+            "4 min",
+            "15 min"
+          ],
+          "reponse": 2,
+          "explication": "Je partage l'heure en 4 : 15, plus 15, plus 15, plus 15, égale 60. Un quart d'heure, c'est 15 min."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-heures-minutes-short",
+      "pas_avant": "2028-02-28",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_unites_h_min",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-heures-minutes",
+      "fichier": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-short.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-short-miniature.png",
+      "titre": "Les pâtes de papa : l'heure et la minute — CE1 #Shorts",
+      "accroche": "Papa et moi, on fait cuire des pâtes. Sur le paquet, c'est écrit 10… Mais 10 quoi ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de minutes dans 1 h ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_unites_h_min&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #ce1",
+      "tags": [
+        "heures et minutes",
+        "1 h = 60 min",
+        "demi-heure",
+        "quart d'heure",
+        "coiffeur",
+        "pâtes",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Papa et moi, on fait cuire des pâtes. Sur le paquet, c'est écrit 10… Mais 10 quoi ? Les pâtes cuisent…",
+          "choix": [
+            "10 h",
+            "10 min",
+            "10 cm"
+          ],
+          "reponse": 1,
+          "explication": "10 h, c'est beaucoup trop long : 10 min. Et les centimètres, c'est pour les longueurs !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-duree-ecoulee",
+      "pas_avant": "2028-02-29",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_calculer_simple",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-paysage-miniature.png",
+      "titre": "Le garage de la mécanicienne : combien de temps ça dure ? — Ti Margo — épisode 5 · Maths CE1",
+      "accroche": "Sonia, la mécanicienne, répare une voiture. Elle note l'heure du début et l'heure de la fin.\n\nDans cette vidéo :\n• pour trouver une durée, je compte de l'heure du début à l'heure de la fin\n• et je passe par l'heure pile\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calculer_simple&display=simple\n\n🦎 Épisode 5 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le garage de la mécanicienne"
+        ],
+        [
+          "00:10",
+          "Le début et la fin"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:12",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "calculer une durée",
+        "heure du début",
+        "heure de la fin",
+        "mécanicienne",
+        "garage",
+        "récréation",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Sonia change un pneu de 9 h à 9 h 30. Combien de temps ?",
+          "choix": [
+            "1 h",
+            "30 min",
+            "9 h 30"
+          ],
+          "reponse": 1,
+          "explication": "De 9 h à 9 h 30 : 30 min. 9 h 30, c'est l'heure de la fin, pas la durée !"
+        },
+        {
+          "t": "01:12",
+          "question": "La voiture rouge : de 14 h 30 à 16 h. La voiture bleue : de 8 h à 9 h. Quelle réparation a duré le plus longtemps ?",
+          "choix": [
+            "la rouge",
+            "la bleue",
+            "pareil"
+          ],
+          "reponse": 0,
+          "explication": "La rouge : de 14 h 30 à 15 h, 30 min ; puis 1 h jusqu'à 16 h. 1 h 30 min, c'est plus que 1 h."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-duree-ecoulee-short",
+      "pas_avant": "2028-02-29",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_calculer_simple",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-duree-ecoulee",
+      "fichier": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-short.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-short-miniature.png",
+      "titre": "La récréation : combien de temps ça dure ? — CE1 #Shorts",
+      "accroche": "Ding ! La récréation commence à 10 h !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la sieste dure de 13 h 30 à 14 h. Combien de minutes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calculer_simple&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #ce1",
+      "tags": [
+        "calculer une durée",
+        "heure du début",
+        "heure de la fin",
+        "mécanicienne",
+        "garage",
+        "récréation",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Ding ! La récréation commence à 10 h ! Elle finit à 10 h 15. Combien de temps dure-t-elle ?",
+          "choix": [
+            "1 h",
+            "15 min",
+            "10 min"
+          ],
+          "reponse": 1,
+          "explication": "De 10 h à 10 h 15 : 15 min. Un quart d'heure pour jouer !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-ajouter-durees",
+      "pas_avant": "2028-03-01",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_ajouter",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-paysage-miniature.png",
+      "titre": "La forêt du bûcheron : ajouter des durées — Ti Margo — épisode 6 · Maths CE1",
+      "accroche": "Bruno, le bûcheron, coupe du bois. Il veut savoir combien de temps il a travaillé.\n\nDans cette vidéo :\n• j'écris les durées en minutes, puis je calcule\n• et 60 min, ça fait 1 h\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_ajouter&display=simple\n\n🦎 Épisode 6 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La forêt du bûcheron"
+        ],
+        [
+          "00:20",
+          "60 min = 1 h"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Question 2"
+        ],
+        [
+          "01:53",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ajouter des durées",
+        "enlever des durées",
+        "60 min = 1 h",
+        "bûcheron",
+        "forêt",
+        "toboggan",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Bruno affûte sa scie un quart d'heure, puis il mange une demi-heure. Combien de minutes en tout ?",
+          "choix": [
+            "1 h",
+            "45 min",
+            "15 min"
+          ],
+          "reponse": 1,
+          "explication": "Un quart d'heure, 15 min. Une demi-heure, 30 min. 15 + 30 : 45 min."
+        },
+        {
+          "t": "01:15",
+          "question": "Bruno doit travailler 1 h. Il a déjà travaillé 45 min. Combien lui reste-t-il ?",
+          "choix": [
+            "15 min",
+            "1 h 45 min",
+            "55 min"
+          ],
+          "reponse": 0,
+          "explication": "1 h, c'est 60 min, pas 100. 60 − 45 : 15 min."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-ajouter-durees-short",
+      "pas_avant": "2028-03-01",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_ajouter",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-ajouter-durees",
+      "fichier": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-short.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-short-miniature.png",
+      "titre": "Le toboggan et la balançoire : ajouter des durées — CE1 #Shorts",
+      "accroche": "Au parc, je joue 30 min au toboggan, puis 30 min à la balançoire.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 15 min, plus 15 min, ça fait combien ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_ajouter&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #ce1",
+      "tags": [
+        "ajouter des durées",
+        "enlever des durées",
+        "60 min = 1 h",
+        "bûcheron",
+        "forêt",
+        "toboggan",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Au parc, je joue 30 min au toboggan, puis 30 min à la balançoire. Combien de temps ai-je joué en tout ?",
+          "choix": [
+            "30 min",
+            "2 h",
+            "1 h"
+          ],
+          "reponse": 2,
+          "explication": "30 + 30 : 60 min. C'est 1 h !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-calendrier",
+      "pas_avant": "2028-03-02",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_calendrier",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-paysage-miniature.png",
+      "titre": "Les ruches de l'apicultrice : le calendrier — Ti Margo — épisode 7 · Maths CE1",
+      "accroche": "Léna, l'apicultrice, s'occupe des abeilles. Sur son calendrier, elle note quand elle visite les ruches.\n\nDans cette vidéo :\n• une semaine, c'est 7 jours\n• une année, c'est 12 mois\n• le calendrier m'aide à compter les jours\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calendrier&display=simple\n\n🦎 Épisode 7 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les ruches de l'apicultrice"
+        ],
+        [
+          "00:11",
+          "1 semaine = 7 jours"
+        ],
+        [
+          "00:33",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "le calendrier",
+        "les jours de la semaine",
+        "les mois",
+        "apicultrice",
+        "ruches",
+        "anniversaire",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:33",
+          "question": "Léna visite les ruches le mardi 9 mai. Elle revient une semaine plus tard. Quel jour ?",
+          "choix": [
+            "mercredi 10",
+            "mardi 16",
+            "mardi 14"
+          ],
+          "reponse": 1,
+          "explication": "Une semaine, c'est 7 jours : 9 + 7, 16. Et c'est encore un mardi !"
+        },
+        {
+          "t": "01:10",
+          "question": "Aujourd'hui, c'est vendredi. Quel jour serons-nous après-demain ?",
+          "choix": [
+            "samedi",
+            "lundi",
+            "dimanche"
+          ],
+          "reponse": 2,
+          "explication": "Demain, c'est samedi. Après-demain, c'est dimanche."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-calendrier-short",
+      "pas_avant": "2028-03-02",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_calendrier",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-calendrier",
+      "fichier": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-short.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-short-miniature.png",
+      "titre": "Mon anniversaire : le calendrier — CE1 #Shorts",
+      "accroche": "Aujourd'hui, c'est mercredi. Mon anniversaire, c'est samedi !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel mois vient juste après décembre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calendrier&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #ce1",
+      "tags": [
+        "le calendrier",
+        "les jours de la semaine",
+        "les mois",
+        "apicultrice",
+        "ruches",
+        "anniversaire",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Aujourd'hui, c'est mercredi. Mon anniversaire, c'est samedi ! Dans combien de jours est mon anniversaire ?",
+          "choix": [
+            "3 jours",
+            "4 jours",
+            "2 jours"
+          ],
+          "reponse": 0,
+          "explication": "Jeudi, 1. Vendredi, 2. Samedi, 3. Encore 3 dodos !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-duree-defi",
+      "pas_avant": "2028-03-03",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-paysage-miniature.png",
+      "titre": "Les confitures de la confiturière : le défi des durées — Ti Margo — épisode 8 · Maths CE1",
+      "accroche": "Rose, la confiturière, fait de la confiture de fraises. Elle surveille l'horloge : la cuisson doit être parfaite !\n\nDans cette vidéo :\n• pour trouver l'heure de la fin, je vais d'abord jusqu'à l'heure pile\n• puis j'ajoute ce qui reste\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_defi&display=simple\n\n🦎 Épisode 8 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les confitures de la confiturière"
+        ],
+        [
+          "00:11",
+          "Départ 10 h 30, cuisson 45 min"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:14",
+          "Question 2"
+        ],
+        [
+          "01:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "l'heure de la fin",
+        "passer par l'heure pile",
+        "confiturière",
+        "confiture",
+        "car",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Les pots refroidissent pendant 30 min, à partir de 11 h 15. À quelle heure sont-ils froids ?",
+          "choix": [
+            "11 h 30",
+            "12 h 15",
+            "11 h 45"
+          ],
+          "reponse": 2,
+          "explication": "15 min, plus 30 min : 45. 11 h 45 !"
+        },
+        {
+          "t": "01:14",
+          "question": "Rose livre les pots à 4 h de l'après-midi. Comment l'écrit-on ?",
+          "choix": [
+            "16 h",
+            "14 h",
+            "4 h"
+          ],
+          "reponse": 0,
+          "explication": "L'après-midi, j'ajoute 12 : 4 + 12, 16. 16 h !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-duree-defi-short",
+      "pas_avant": "2028-03-03",
+      "notionId": "duree",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_duree_defi",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-duree-defi",
+      "fichier": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-short-miniature.png",
+      "titre": "Le car de la sortie : le défi des durées — CE1 #Shorts",
+      "accroche": "Le car de la sortie part à 6 h 45. Le trajet dure 30 min.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : la visite commence à 8 h 30, et dure 1 h. À quelle heure finit-elle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #durées #ce1",
+      "tags": [
+        "défi",
+        "l'heure de la fin",
+        "passer par l'heure pile",
+        "confiturière",
+        "confiture",
+        "car",
+        "durées",
+        "durée",
+        "heure",
+        "temps",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Le car de la sortie part à 6 h 45. Le trajet dure 30 min. À quelle heure arrive-t-on ?",
+          "choix": [
+            "7 h 45",
+            "7 h 15",
+            "6 h 75"
+          ],
+          "reponse": 1,
+          "explication": "De 6 h 45 à 7 h, 15 min. Il en reste 15 : 7 h 15 ! 6 h 75, ça n'existe pas !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-ordinaux",
+      "pas_avant": "2028-03-04",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_jusqu_cent",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-paysage-miniature.png",
+      "titre": "Les étages du laveur de vitres : premier, deuxième, troisième — Ti Margo — épisode 9 · Maths CE1",
+      "accroche": "Paul, le laveur de vitres, nettoie les fenêtres d'un immeuble, étage par étage.\n\nDans cette vidéo :\n• un rang dit une place : 1ᵉʳ, 2ᵉ, 3ᵉ… Après 1ᵉʳ, j'ajoute « ième » au nombre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_jusqu_cent&display=simple\n\n🦎 Épisode 9 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les étages du laveur de vitres"
+        ],
+        [
+          "00:12",
+          "Deuxième, troisième…"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:37",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "nombres ordinaux",
+        "premier",
+        "deuxième",
+        "rang",
+        "laveur de vitres",
+        "immeuble",
+        "cross",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "Paul est au 4ᵉ étage. Il monte d'un étage. Où est-il ?",
+          "choix": [
+            "5ᵉ étage",
+            "3ᵉ étage",
+            "4ᵉ étage"
+          ],
+          "reponse": 0,
+          "explication": "Après le 4ᵉ vient le 5ᵉ. Il monte : 5ᵉ étage !"
+        },
+        {
+          "t": "01:07",
+          "question": "Comment se lit ce rang : 12ᵉ ?",
+          "choix": [
+            "deuxième",
+            "vingt et unième",
+            "douzième"
+          ],
+          "reponse": 2,
+          "explication": "Douze, douzième. Le deuxième s'écrit 2ᵉ, et le vingt et unième, 21ᵉ."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-ordinaux-short",
+      "pas_avant": "2028-03-04",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_jusqu_cent",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-ordinaux",
+      "fichier": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-short.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-short-miniature.png",
+      "titre": "Le cross de l'école : premier, deuxième, troisième — CE1 #Shorts",
+      "accroche": "C'est le cross de l'école. J'arrive juste après la 1ʳᵉ !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : comment se lit ce rang : 30ᵉ ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_jusqu_cent&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #ordinaux #ce1",
+      "tags": [
+        "nombres ordinaux",
+        "premier",
+        "deuxième",
+        "rang",
+        "laveur de vitres",
+        "immeuble",
+        "cross",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "C'est le cross de l'école. J'arrive juste après la 1ʳᵉ ! Quelle est ma place ?",
+          "choix": [
+            "premier",
+            "troisième",
+            "deuxième"
+          ],
+          "reponse": 2,
+          "explication": "Juste après la 1ʳᵉ, c'est la 2ᵉ place. Je suis 2ᵉ !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-rang",
+      "pas_avant": "2028-03-05",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_utiliser",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-paysage-miniature.png",
+      "titre": "Les boxes de la palefrenière : trouver une place — Ti Margo — épisode 10 · Maths CE1",
+      "accroche": "Mila, la palefrenière, s'occupe des chevaux. Ils sont rangés dans des boxes, les uns à côté des autres.\n\nDans cette vidéo :\n• pour trouver une place, je choisis d'où je pars\n• puis je compte : 1ᵉʳ, 2ᵉ, 3ᵉ…\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_utiliser&display=simple\n\n🦎 Épisode 10 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les boxes de la palefrenière"
+        ],
+        [
+          "00:11",
+          "D'où je compte"
+        ],
+        [
+          "00:26",
+          "Depuis l'autre bout"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:12",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "trouver une place",
+        "d'où je compte",
+        "rang",
+        "palefrenière",
+        "chevaux",
+        "étagère",
+        "nombres ordinaux",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Les chevaux, depuis la porte : brun, noir, blanc, gris, roux, beige. Quel cheval est dans le 5ᵉ box ?",
+          "choix": [
+            "le noir",
+            "le roux",
+            "le gris"
+          ],
+          "reponse": 1,
+          "explication": "Depuis la porte : 1ᵉʳ, 2ᵉ, 3ᵉ, 4ᵉ, 5ᵉ. C'est le roux !"
+        },
+        {
+          "t": "01:12",
+          "question": "Il y a 6 boxes. Depuis la porte, le dernier box est le…",
+          "choix": [
+            "premier",
+            "septième",
+            "sixième"
+          ],
+          "reponse": 2,
+          "explication": "Il y a 6 boxes : le dernier est le 6ᵉ."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-rang-short",
+      "pas_avant": "2028-03-05",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_utiliser",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-rang",
+      "fichier": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-short.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-short-miniature.png",
+      "titre": "Les livres de l'étagère : trouver une place — CE1 #Shorts",
+      "accroche": "Maman me dit : apporte-moi le 3ᵉ livre, en partant de la gauche.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et depuis la droite, quel est le 3ᵉ livre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_utiliser&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #ordinaux #ce1",
+      "tags": [
+        "trouver une place",
+        "d'où je compte",
+        "rang",
+        "palefrenière",
+        "chevaux",
+        "étagère",
+        "nombres ordinaux",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Maman me dit : apporte-moi le 3ᵉ livre, en partant de la gauche. Quel livre dois-je prendre ?",
+          "choix": [
+            "le rouge",
+            "le vert",
+            "le bleu"
+          ],
+          "reponse": 0,
+          "explication": "Depuis la gauche : 1ᵉʳ, 2ᵉ, 3ᵉ. C'est le rouge !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-file",
+      "pas_avant": "2028-03-06",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_rang_file",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-paysage-miniature.png",
+      "titre": "Les moutons du berger : la place dans une file — Ti Margo — épisode 11 · Maths CE1",
+      "accroche": "Elias, le berger, fait rentrer ses moutons dans l'enclos. Ils passent la barrière l'un après l'autre.\n\nDans cette vidéo :\n• dans une file, le 1ᵉʳ est devant : je compte depuis lui\n• et la place, ce n'est pas le numéro\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_file&display=simple\n\n🦎 Épisode 11 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les moutons du berger"
+        ],
+        [
+          "00:10",
+          "Le premier est devant"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "la place dans une file",
+        "la place et le numéro",
+        "berger",
+        "moutons",
+        "petit train",
+        "nombres ordinaux",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Les moutons portent les numéros 8, 4, 6, 2, 9, depuis la barrière. Quel numéro porte le 3ᵉ mouton ?",
+          "choix": [
+            "3",
+            "6",
+            "4"
+          ],
+          "reponse": 1,
+          "explication": "1ᵉʳ, 2ᵉ, 3ᵉ : il porte le numéro 6. 3, c'est sa place, pas son numéro."
+        },
+        {
+          "t": "01:08",
+          "question": "Quelle est la place du mouton noir dans la file ?",
+          "choix": [
+            "4ᵉ",
+            "2ᵉ",
+            "5ᵉ"
+          ],
+          "reponse": 0,
+          "explication": "Je compte depuis le 1ᵉʳ, celui qui est devant la barrière : 1ᵉʳ, 2ᵉ, 3ᵉ, 4ᵉ."
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-file-short",
+      "pas_avant": "2028-03-06",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_rang_file",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-file",
+      "fichier": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-short.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-short-miniature.png",
+      "titre": "Le train numéroté : la place dans une file — CE1 #Shorts",
+      "accroche": "Mon train a des wagons numérotés : 5, 7, 8, 2.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : quel numéro porte le 3ᵉ wagon ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_file&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #ordinaux #ce1",
+      "tags": [
+        "la place dans une file",
+        "la place et le numéro",
+        "berger",
+        "moutons",
+        "petit train",
+        "nombres ordinaux",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Mon train a des wagons numérotés : 5, 7, 8, 2. Quel numéro porte le 2ᵉ wagon ?",
+          "choix": [
+            "2",
+            "5",
+            "7"
+          ],
+          "reponse": 2,
+          "explication": "Depuis la locomotive : le 1ᵉʳ porte le 5, le 2ᵉ porte le 7. Le numéro 2, c'est le dernier wagon !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-devant",
+      "pas_avant": "2028-03-07",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_rang_precedents",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-paysage-miniature.png",
+      "titre": "La file de la poissonnière : combien devant moi ? — Ti Margo — épisode 12 · Maths CE1",
+      "accroche": "Je fais la queue chez Lucie, la poissonnière. Elle sert les clients chacun leur tour.\n\nDans cette vidéo :\n• si je suis le 5ᵉ, il y a 4 personnes devant moi : je ne me compte pas\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_precedents&display=simple\n\n🦎 Épisode 12 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La file de la poissonnière"
+        ],
+        [
+          "00:13",
+          "Je ne me compte pas"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:05",
+          "Question 2"
+        ],
+        [
+          "01:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "combien devant moi",
+        "je ne me compte pas",
+        "rang",
+        "poissonnière",
+        "file",
+        "toboggan",
+        "nombres ordinaux",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Tom est le 8ᵉ de la file. Combien de personnes devant lui ?",
+          "choix": [
+            "8",
+            "9",
+            "7"
+          ],
+          "reponse": 2,
+          "explication": "Tom ne se compte pas : 8 − 1, 7 personnes."
+        },
+        {
+          "t": "01:05",
+          "question": "6 personnes sont devant Jade. Quelle est sa place ?",
+          "choix": [
+            "7ᵉ",
+            "5ᵉ",
+            "6ᵉ"
+          ],
+          "reponse": 0,
+          "explication": "6 devant, plus Jade elle-même : 6 + 1, 7. Elle est 7ᵉ !"
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-devant-short",
+      "pas_avant": "2028-03-07",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_rang_precedents",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-devant",
+      "fichier": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-short.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-short-miniature.png",
+      "titre": "La queue du toboggan : combien devant moi ? — CE1 #Shorts",
+      "accroche": "Au toboggan, je suis le 6ᵉ de la file.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : si tu es le 10ᵉ, combien d'enfants sont devant toi ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_precedents&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #ordinaux #ce1",
+      "tags": [
+        "combien devant moi",
+        "je ne me compte pas",
+        "rang",
+        "poissonnière",
+        "file",
+        "toboggan",
+        "nombres ordinaux",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Au toboggan, je suis le 6ᵉ de la file. Combien d'enfants vont glisser avant moi ?",
+          "choix": [
+            "7",
+            "5",
+            "6"
+          ],
+          "reponse": 1,
+          "explication": "Je ne me compte pas : 6 − 1, 5 enfants avant moi."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-motif",
+      "pas_avant": "2028-03-08",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_suite_symboles",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-paysage-miniature.png",
+      "titre": "Le carrelage du carreleur : le motif qui se répète — Ti Margo — épisode 13 · Maths CE1",
+      "accroche": "Nathan, le carreleur, pose une frise de carreaux : bleu, blanc, bleu, blanc…\n\nDans cette vidéo :\n• je trouve le motif qui se répète\n• puis je compte les carreaux, jusqu'au rang demandé\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_suite_symboles&display=simple\n\n🦎 Épisode 13 de la série Les durées et les nombres ordinaux de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le carrelage du carreleur"
+        ],
+        [
+          "00:16",
+          "Je numérote les carreaux"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:43",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "le motif qui se répète",
+        "suite logique",
+        "rang",
+        "carreleur",
+        "carrelage",
+        "collier de perles",
+        "nombres ordinaux",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Frise : bleu, blanc, bleu, blanc… Quel est le 12ᵉ carreau ?",
+          "choix": [
+            "blanc",
+            "bleu",
+            "jaune"
+          ],
+          "reponse": 0,
+          "explication": "2, 4, 6, 8, 10, 12 : ce sont les blancs. Le 12ᵉ est blanc."
+        },
+        {
+          "t": "01:06",
+          "question": "Nouvelle frise : rouge, vert, jaune, rouge, vert, jaune… Quel est le 7ᵉ carreau ?",
+          "choix": [
+            "vert",
+            "jaune",
+            "rouge"
+          ],
+          "reponse": 2,
+          "explication": "Le motif a 3 carreaux. Après 6 carreaux, il recommence : le 7ᵉ est rouge, comme le 1ᵉʳ."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-do-ce1-motif-short",
+      "pas_avant": "2028-03-08",
+      "notionId": "nombre_entier",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_ordinal_suite_symboles",
+      "type": "short",
+      "renvoie_vers": "margo-do-ce1-motif",
+      "fichier": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-short.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-short-miniature.png",
+      "titre": "Le collier de perles : le motif qui se répète — CE1 #Shorts",
+      "accroche": "Je fais un collier : une perle rose, une perle violette, et je recommence.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dans la suite A, B, A, B… quelle est la 20ᵉ lettre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_suite_symboles&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #ordinaux #ce1",
+      "tags": [
+        "le motif qui se répète",
+        "suite logique",
+        "rang",
+        "carreleur",
+        "carrelage",
+        "collier de perles",
+        "nombres ordinaux",
+        "ordinaux",
+        "nombres",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je fais un collier : une perle rose, une perle violette, et je recommence. Quelle est la 15ᵉ perle ?",
+          "choix": [
+            "violette",
+            "rose",
+            "blanche"
+          ],
+          "reponse": 1,
+          "explication": "Les perles roses sont aux rangs 1, 3, 5, 7, 9, 11, 13, 15. La 15ᵉ est rose !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
     }
   ]
 }

@@ -23559,5 +23559,239 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=masse&microId=ce1_masse_comparer&display=simple"
+ },
+ "margo-do-ce1-heure": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-paysage-miniature.vignette.webp",
+  "titre": "Les horloges de l'horlogère : lire l'heure — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_lire_heure_demi&display=simple"
+ },
+ "margo-do-ce1-heure-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-heure/eleveai-maths-margo-do-ce1-heure-short-miniature.vignette.webp",
+  "titre": "Le réveil du matin : lire l'heure — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_lire_heure_demi&display=simple"
+ },
+ "margo-do-ce1-aiguilles": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-paysage-miniature.vignette.webp",
+  "titre": "La pendule du réparateur de vélos : placer les aiguilles — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_positionner_aiguilles&display=simple"
+ },
+ "margo-do-ce1-aiguilles-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-aiguilles/eleveai-maths-margo-do-ce1-aiguilles-short-miniature.vignette.webp",
+  "titre": "L'horloge en carton : placer les aiguilles — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_positionner_aiguilles&display=simple"
+ },
+ "margo-do-ce1-matin-soir": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-paysage-miniature.vignette.webp",
+  "titre": "Les vaches de la fermière : le matin et l'après-midi — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_matin_apres_midi&display=simple"
+ },
+ "margo-do-ce1-matin-soir-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-matin-soir/eleveai-maths-margo-do-ce1-matin-soir-short-miniature.vignette.webp",
+  "titre": "L'heure du goûter : le matin et l'après-midi — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_matin_apres_midi&display=simple"
+ },
+ "margo-do-ce1-heures-minutes": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-paysage-miniature.vignette.webp",
+  "titre": "Le salon du coiffeur : l'heure et la minute — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_unites_h_min&display=simple"
+ },
+ "margo-do-ce1-heures-minutes-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-heures-minutes/eleveai-maths-margo-do-ce1-heures-minutes-short-miniature.vignette.webp",
+  "titre": "Les pâtes de papa : l'heure et la minute — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_unites_h_min&display=simple"
+ },
+ "margo-do-ce1-duree-ecoulee": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-paysage-miniature.vignette.webp",
+  "titre": "Le garage de la mécanicienne : combien de temps ça dure ? — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calculer_simple&display=simple"
+ },
+ "margo-do-ce1-duree-ecoulee-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-duree-ecoulee/eleveai-maths-margo-do-ce1-duree-ecoulee-short-miniature.vignette.webp",
+  "titre": "La récréation : combien de temps ça dure ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calculer_simple&display=simple"
+ },
+ "margo-do-ce1-ajouter-durees": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-paysage-miniature.vignette.webp",
+  "titre": "La forêt du bûcheron : ajouter des durées — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_ajouter&display=simple"
+ },
+ "margo-do-ce1-ajouter-durees-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-ajouter-durees/eleveai-maths-margo-do-ce1-ajouter-durees-short-miniature.vignette.webp",
+  "titre": "Le toboggan et la balançoire : ajouter des durées — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_ajouter&display=simple"
+ },
+ "margo-do-ce1-calendrier": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-paysage-miniature.vignette.webp",
+  "titre": "Les ruches de l'apicultrice : le calendrier — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calendrier&display=simple"
+ },
+ "margo-do-ce1-calendrier-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-calendrier/eleveai-maths-margo-do-ce1-calendrier-short-miniature.vignette.webp",
+  "titre": "Mon anniversaire : le calendrier — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_calendrier&display=simple"
+ },
+ "margo-do-ce1-duree-defi": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-paysage-miniature.vignette.webp",
+  "titre": "Les confitures de la confiturière : le défi des durées — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_defi&display=simple"
+ },
+ "margo-do-ce1-duree-defi-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-duree-defi/eleveai-maths-margo-do-ce1-duree-defi-short-miniature.vignette.webp",
+  "titre": "Le car de la sortie : le défi des durées — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=duree&microId=ce1_duree_defi&display=simple"
+ },
+ "margo-do-ce1-ordinaux": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-paysage-miniature.vignette.webp",
+  "titre": "Les étages du laveur de vitres : premier, deuxième, troisième — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_jusqu_cent&display=simple"
+ },
+ "margo-do-ce1-ordinaux-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-ordinaux/eleveai-maths-margo-do-ce1-ordinaux-short-miniature.vignette.webp",
+  "titre": "Le cross de l'école : premier, deuxième, troisième — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_jusqu_cent&display=simple"
+ },
+ "margo-do-ce1-rang": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-paysage-miniature.vignette.webp",
+  "titre": "Les boxes de la palefrenière : trouver une place — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_utiliser&display=simple"
+ },
+ "margo-do-ce1-rang-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-rang/eleveai-maths-margo-do-ce1-rang-short-miniature.vignette.webp",
+  "titre": "Les livres de l'étagère : trouver une place — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_utiliser&display=simple"
+ },
+ "margo-do-ce1-file": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-paysage-miniature.vignette.webp",
+  "titre": "Les moutons du berger : la place dans une file — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_file&display=simple"
+ },
+ "margo-do-ce1-file-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-file/eleveai-maths-margo-do-ce1-file-short-miniature.vignette.webp",
+  "titre": "Le train numéroté : la place dans une file — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_file&display=simple"
+ },
+ "margo-do-ce1-devant": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-paysage-miniature.vignette.webp",
+  "titre": "La file de la poissonnière : combien devant moi ? — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_precedents&display=simple"
+ },
+ "margo-do-ce1-devant-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-devant/eleveai-maths-margo-do-ce1-devant-short-miniature.vignette.webp",
+  "titre": "La queue du toboggan : combien devant moi ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_rang_precedents&display=simple"
+ },
+ "margo-do-ce1-motif": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-paysage-miniature.vignette.webp",
+  "titre": "Le carrelage du carreleur : le motif qui se répète — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_suite_symboles&display=simple"
+ },
+ "margo-do-ce1-motif-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-motif/eleveai-maths-margo-do-ce1-motif-short-miniature.vignette.webp",
+  "titre": "Le collier de perles : le motif qui se répète — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_suite_symboles&display=simple"
  }
 }
