@@ -6,7 +6,7 @@ import FicheCoursClient from "@/components/fiches/FicheCoursClient";
 import { ficheTriangle4e, slidesTriangle4e } from "@/lib/fiches/maths-4e-triangle";
 
 export const metadata: Metadata = {
-  title: "Le triangle pour démontrer — 4e : cours et exercices corrigés",
+  title: "Le triangle pour démontrer — 4e : cours, méthodes et exemples",
   description:
     "Inégalité triangulaire, somme des angles à 180°, hauteurs et médiatrices, les trois cas d'égalité, les triangles semblables et l'écriture d'un protocole de construction : la fiche de cours complète en 4e, avec six propriétés dessinées, trois exemples corrigés et dix exercices, à lire, imprimer ou réviser en flashcards.",
 };

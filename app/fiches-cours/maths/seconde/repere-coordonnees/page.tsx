@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-seconde-repere";
 
 export const metadata: Metadata = {
-  title: "Repère et coordonnées — 2de : milieu, distance, cours et exercices corrigés",
+  title: "Repère et coordonnées — 2de : milieu, distance, cours, méthodes et exemples",
   description:
     "Le repère du plan en seconde : lire et placer un point, la formule du milieu, la distance dans un repère orthonormé, et surtout ce qu'elles démontrent — parallélogramme, symétrique, nature d'un triangle. Cours, méthode et 10 exercices corrigés.",
 };

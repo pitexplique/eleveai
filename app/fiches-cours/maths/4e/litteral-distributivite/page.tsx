@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-distributivite";
 
 export const metadata: Metadata = {
-  title: "La distributivité — 4e : cours et exercices corrigés",
+  title: "La distributivité — 4e : cours, méthodes et exemples",
   description:
     "Développer avec un facteur devant une parenthèse, développer un produit de deux parenthèses, réduire après développement et reconnaître une forme factorisée : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices.",
 };

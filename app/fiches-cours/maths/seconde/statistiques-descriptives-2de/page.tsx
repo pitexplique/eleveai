@@ -7,7 +7,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Statistiques descriptives — 2de : médiane, quartiles, diagramme en boîte, cours et exercices corrigés",
+    "Statistiques descriptives — 2de : médiane, quartiles, diagramme en boîte, cours, méthodes et exemples",
   description:
     "Moyenne, médiane, quartiles, écart interquartile et écart type en seconde. Pourquoi un indicateur de position ne va jamais sans son indicateur de dispersion, comment lire un diagramme en boîte, et le piège de la médiane lue sans ranger la série. Cours, méthode et 10 exercices corrigés.",
 };

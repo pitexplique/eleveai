@@ -6,7 +6,7 @@ import FicheCoursClient from "@/components/fiches/FicheCoursClient";
 import { ficheEchelles4e, slidesEchelles4e } from "@/lib/fiches/maths-4e-echelles";
 
 export const metadata: Metadata = {
-  title: "Agrandissement, réduction et échelles — 4e : cours et exercices corrigés",
+  title: "Agrandissement, réduction et échelles — 4e : cours, méthodes et exemples",
   description:
     "Lire une échelle, passer du plan à la réalité et de la réalité au plan, utiliser un rapport d'agrandissement, et surtout comprendre pourquoi les aires sont multipliées par k² et les volumes par k³ : la fiche de cours complète en 4e, avec six propriétés dessinées, trois exemples corrigés et huit exercices, à lire, imprimer ou réviser en flashcards.",
 };

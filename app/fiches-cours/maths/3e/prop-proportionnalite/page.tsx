@@ -6,7 +6,7 @@ import FicheCoursClient from "@/components/fiches/FicheCoursClient";
 import { ficheProportionnalite3e, slidesProportionnalite3e } from "@/lib/fiches/maths-3e-proportionnalite";
 
 export const metadata: Metadata = {
-  title: "Proportionnalité, pourcentages et vitesse — 3e : cours et exercices corrigés",
+  title: "Proportionnalité, pourcentages et vitesse — 3e : cours, méthodes et exemples",
   description:
     "Reconnaître une situation de proportionnalité, utiliser un tableau et le produit en croix, calculer un pourcentage, appliquer un coefficient multiplicateur, comprendre pourquoi deux évolutions successives se multiplient au lieu de s'additionner, et résoudre les problèmes de vitesse, de débit et de densité : la fiche de cours complète en 3e, avec huit propriétés dessinées, quatre exemples corrigés, sept pièges et dix exercices.",
 };

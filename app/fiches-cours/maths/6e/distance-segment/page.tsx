@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-distance-segment";
 
 export const metadata: Metadata = {
-  title: "Distances et milieu d'un segment — 6e : cours et exercices corrigés",
+  title: "Distances et milieu d'un segment — 6e : cours, méthodes et exemples",
   description:
     "La différence entre (AB), [AB] et AB, le milieu d'un segment et le plus court chemin AC + CB ⩾ AB : la fiche de cours de 6e, avec un dessin par propriété, des exemples corrigés et des exercices.",
 };

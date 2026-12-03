@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-prop-echelle";
 
 export const metadata: Metadata = {
-  title: "Les échelles — 6e : cours et exercices corrigés",
+  title: "Les échelles — 6e : cours, méthodes et exemples",
   description:
     "Lire une échelle, passer du plan à la réalité en multipliant et de la réalité au plan en divisant, comprendre l'échelle 1/200 et retrouver ce que vaut 1 cm : la fiche de cours de 6e, dessinée, avec trois exemples corrigés et des exercices.",
 };

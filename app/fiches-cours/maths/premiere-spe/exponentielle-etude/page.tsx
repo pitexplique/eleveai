@@ -7,7 +7,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Exponentielle, dérivée et étude de fonction — 1re spé : cours et exercices corrigés",
+    "Exponentielle, dérivée et étude de fonction — 1re spé : cours, méthodes et exemples",
   description:
     "La fonction exponentielle, partie 2 : dérivée de e^(at), étude de f(x) = (ax + b)e^x — dérivée d'un produit, signe, tableau de variations, extremum —, croissance et décroissance exponentielles, suites géométriques. Cours, méthode et 10 exercices corrigés de première spécialité.",
 };

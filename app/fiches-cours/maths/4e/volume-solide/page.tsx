@@ -6,7 +6,7 @@ import FicheCoursClient from "@/components/fiches/FicheCoursClient";
 import { ficheVolumes4e, slidesVolumes4e } from "@/lib/fiches/maths-4e-volumes";
 
 export const metadata: Metadata = {
-  title: "Les volumes — 4e : cours et exercices corrigés",
+  title: "Les volumes — 4e : cours, méthodes et exemples",
   description:
     "Comprendre le volume comme une place occupée, appliquer la formule aire de base × hauteur au pavé droit, au prisme et au cylindre, et maîtriser les unités cubes (1 dm³ = 1 000 cm³) : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices.",
 };

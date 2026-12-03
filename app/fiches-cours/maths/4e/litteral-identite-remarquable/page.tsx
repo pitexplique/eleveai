@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-identites-remarquables";
 
 export const metadata: Metadata = {
-  title: "Les identités remarquables — 4e : cours et exercices corrigés",
+  title: "Les identités remarquables — 4e : cours, méthodes et exemples",
   description:
     "Le carré d'une somme, le carré d'une différence et la différence de deux carrés : reconnaître la forme, développer sans oublier le double produit, et éviter l'erreur (x + 5)² = x² + 25. La fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices.",
 };

@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-proportionnalite";
 
 export const metadata: Metadata = {
-  title: "Proportionnalité — 6e : cours et exercices corrigés",
+  title: "Proportionnalité — 6e : cours, méthodes et exemples",
   description:
     "Définition, propriétés, exemples corrigés et exercices : la fiche de cours complète de la proportionnalité en 6e, à lire, imprimer ou réviser en flashcards.",
 };

@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-cm2-fraction-mixte";
 
 export const metadata: Metadata = {
-  title: "Les fractions plus grandes que 1 — CM2 : cours et exercices corrigés",
+  title: "Les fractions plus grandes que 1 — CM2 : cours, méthodes et exemples",
   description:
     "Définition, propriétés, exemples corrigés et exercices : écrire une fraction comme un entier plus une fraction (7/4 = 1 + 3/4), regrouper en une seule fraction et encadrer entre deux entiers, en CM2. À lire, imprimer ou réviser en flashcards.",
 };

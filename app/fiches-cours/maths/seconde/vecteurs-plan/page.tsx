@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-seconde-vecteurs";
 
 export const metadata: Metadata = {
-  title: "Les vecteurs du plan — 2de : Chasles, colinéarité, cours et exercices corrigés",
+  title: "Les vecteurs du plan — 2de : Chasles, colinéarité, cours, méthodes et exemples",
   description:
     "Les vecteurs en seconde : direction, sens et norme, la relation de Chasles dans les deux sens, la différence qui retourne les lettres, placer un point défini par une égalité vectorielle, coordonnées et colinéarité. Cours, méthode et 10 exercices corrigés.",
 };

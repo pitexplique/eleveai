@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-aire-unite";
 
 export const metadata: Metadata = {
-  title: "L'aire et ses unités — 6e : cours et exercices corrigés",
+  title: "L'aire et ses unités — 6e : cours, méthodes et exemples",
   description:
     "Ce que mesure une aire, le cm² comme aire d'un carré de 1 cm de côté, compter les carreaux d'un quadrillage et convertir entre m², dm² et cm² avec le carré découpé en 100 : la fiche de cours de 6e, dessinée, avec exemples corrigés et exercices.",
 };

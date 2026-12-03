@@ -7,7 +7,7 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "Les suites — 1re spé : arithmétique, géométrique, terme général, cours et exercices corrigés",
+    "Les suites — 1re spé : arithmétique, géométrique, terme général, cours, méthodes et exemples",
   description:
     "Le cours sur les suites en première spécialité : les deux écritures (récurrence et explicite), montrer qu'une suite est arithmétique ou géométrique, terme général, sens de variation, taux d'évolution, sommes de termes, seuil, et la suite auxiliaire v = u − L. Schémas, exemples corrigés, pièges et fiche PDF.",
 };

@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-seconde-information-chiffree";
 
 export const metadata: Metadata = {
-  title: "Pourcentages et évolutions — 2de : proportion, taux d'évolution, coefficient multiplicateur, cours et exercices corrigés",
+  title: "Pourcentages et évolutions — 2de : proportion, taux d'évolution, coefficient multiplicateur, cours, méthodes et exemples",
   description:
     "L'information chiffrée en seconde : proportion et ensemble de référence, pourcentage de pourcentage, variation absolue et relative, points de pourcentage, coefficient multiplicateur, évolutions successives et réciproques. Le fil rouge : une fiche de paie, où les mêmes euros font 47 % du coût ou 89 % du net. Cours, exemples et 10 exercices corrigés.",
 };

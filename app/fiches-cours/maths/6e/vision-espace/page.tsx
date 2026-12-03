@@ -6,7 +6,7 @@ import FicheCoursClient from "@/components/fiches/FicheCoursClient";
 import { ficheVisionEspace6e, slidesVisionEspace6e } from "@/lib/fiches/maths-6e-vision-espace";
 
 export const metadata: Metadata = {
-  title: "La vision dans l'espace — 6e : cours et exercices corrigés",
+  title: "La vision dans l'espace — 6e : cours, méthodes et exemples",
   description:
     "Les quatre vues d'un assemblage de cubes, compter les cubes étage par étage sans oublier les cachés, la perspective cavalière et le patron du cube : la fiche de cours de 6e, avec dessins, exemples corrigés et exercices.",
 };

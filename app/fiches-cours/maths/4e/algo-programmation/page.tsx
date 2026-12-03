@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-algorithmique";
 
 export const metadata: Metadata = {
-  title: "Algorithmique et programmation — 4e : cours et exercices corrigés",
+  title: "Algorithmique et programmation — 4e : cours, méthodes et exemples",
   description:
     "Comprendre une condition vraie ou fausse, écrire un « si … alors … sinon », manipuler une variable, traduire un objectif en condition et modifier un programme sans le casser : la fiche de cours complète en 4e, avec les propriétés dessinées en blocs, trois exemples corrigés et des exercices.",
 };

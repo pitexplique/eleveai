@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-bissectrice-angle";
 
 export const metadata: Metadata = {
-  title: "La bissectrice d'un angle — 6e : cours et exercices corrigés",
+  title: "La bissectrice d'un angle — 6e : cours, méthodes et exemples",
   description:
     "La bissectrice partage un angle en deux angles égaux : la définition, l'axe de symétrie, la construction par pliage et au rapporteur, la moitié ou le double. Fiche de cours de 6e avec figures, exemples corrigés et exercices.",
 };

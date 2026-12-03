@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-seconde-identites";
 
 export const metadata: Metadata = {
-  title: "Les identités remarquables — 2de : développer, factoriser, cours et exercices corrigés",
+  title: "Les identités remarquables — 2de : développer, factoriser, cours, méthodes et exemples",
   description:
     "Les trois identités remarquables en seconde : développer, factoriser, le double produit qu'on oublie, le calcul mental et le produit conjugué qui fait disparaître une racine. Cours, méthode, exemples et 10 exercices corrigés.",
 };

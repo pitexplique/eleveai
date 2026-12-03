@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-perimetres";
 
 export const metadata: Metadata = {
-  title: "Les périmètres — 4e : cours et exercices corrigés",
+  title: "Les périmètres — 4e : cours, méthodes et exemples",
   description:
     "Calculer le périmètre d'un rectangle, d'un carré, d'un triangle et d'une figure composée, remonter du périmètre à un côté, et comprendre pourquoi deux figures de même périmètre n'ont pas la même aire : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices.",
 };

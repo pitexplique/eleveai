@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-fraction-calcul";
 
 export const metadata: Metadata = {
-  title: "Calculer avec les fractions — 6e : cours et exercices corrigés",
+  title: "Calculer avec les fractions — 6e : cours, méthodes et exemples",
   description:
     "Prendre une fraction d'un nombre, additionner et soustraire des fractions, multiplier une fraction par un entier : la fiche de cours de 6e, avec des barres partagées pour voir les parts, des exemples corrigés et des exercices.",
 };

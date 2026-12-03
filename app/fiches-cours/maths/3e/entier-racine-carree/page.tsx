@@ -6,7 +6,7 @@ import FicheCoursClient from "@/components/fiches/FicheCoursClient";
 import { ficheRacineCarree3e, slidesRacineCarree3e } from "@/lib/fiches/maths-3e-racine-carree";
 
 export const metadata: Metadata = {
-  title: "Racine carrée — 3e : cours et exercices corrigés",
+  title: "Racine carrée — 3e : cours, méthodes et exemples",
   description:
     "Comprendre ce qu'est une racine carrée, reconnaître les carrés parfaits, calculer √144, encadrer √20 entre deux entiers, éviter le piège de la racine d'une somme et terminer un calcul de Pythagore : la fiche de cours complète en 3e, avec cinq propriétés dessinées, trois exemples corrigés et dix exercices, à lire, imprimer ou réviser en flashcards.",
 };

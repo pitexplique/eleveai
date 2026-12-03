@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-mediatrice-segment";
 
 export const metadata: Metadata = {
-  title: "La médiatrice d'un segment — 6e : cours et exercices corrigés",
+  title: "La médiatrice d'un segment — 6e : cours, méthodes et exemples",
   description:
     "La médiatrice d'un segment en 6e : sa définition (perpendiculaire et par le milieu), sa propriété dans les deux sens, sa construction au compas, à l'équerre ou par pliage, et les problèmes du centre d'un cercle, avec exemples corrigés et exercices.",
 };

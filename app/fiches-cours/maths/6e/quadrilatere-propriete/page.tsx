@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-quadrilatere-propriete";
 
 export const metadata: Metadata = {
-  title: "Les propriétés des quadrilatères — 6e : cours et exercices corrigés",
+  title: "Les propriétés des quadrilatères — 6e : cours, méthodes et exemples",
   description:
     "Lire le codage d'une figure, reconnaître un parallélogramme, un rectangle, un losange ou un carré par ses propriétés, conclure sans se fier à l'œil : la fiche de cours de 6e avec figures codées, exemples corrigés et exercices.",
 };

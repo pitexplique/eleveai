@@ -6,7 +6,7 @@ import FicheCoursClient from "@/components/fiches/FicheCoursClient";
 import { ficheFrequences4e, slidesFrequences4e } from "@/lib/fiches/maths-4e-frequences";
 
 export const metadata: Metadata = {
-  title: "Fréquences observées et probabilité — 4e : cours et exercices corrigés",
+  title: "Fréquences observées et probabilité — 4e : cours, méthodes et exemples",
   description:
     "Calculer une fréquence observée, la comparer à la probabilité calculée, comprendre pourquoi l'écart se réduit quand on répète, et surtout ce qu'un petit échantillon ne prouve pas : la fiche de cours complète en 4e, avec six propriétés dessinées, trois exemples corrigés et huit exercices, à lire, imprimer ou réviser en flashcards.",
 };

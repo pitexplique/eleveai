@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-seconde-fonctions";
 
 export const metadata: Metadata = {
-  title: "Fonctions : image, antécédent, courbe — 2de : cours et exercices corrigés",
+  title: "Fonctions : image, antécédent, courbe — 2de : cours, méthodes et exemples",
   description:
     "Image et antécédent, courbe représentative, domaine de définition, lecture graphique, résolution de f(x) = k et comparaison de deux courbes : la fiche de cours complète des fonctions en seconde, avec 10 exercices corrigés, à lire, imprimer ou réviser en flashcards.",
 };

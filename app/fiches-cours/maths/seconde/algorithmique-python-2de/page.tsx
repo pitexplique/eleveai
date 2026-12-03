@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-seconde-python";
 
 export const metadata: Metadata = {
-  title: "Algorithmique et Python — 2de : variables, boucles, fonctions, cours et exercices corrigés",
+  title: "Algorithmique et Python — 2de : variables, boucles, fonctions, cours, méthodes et exemples",
   description:
     "Python en seconde : variables et affectation, types et le piège de la division, conditions, boucles for et while, fonctions et simulation. La méthode pour tracer un programme ligne à ligne. Cours, exemples et 10 exercices corrigés.",
 };

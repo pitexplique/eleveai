@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-factorisation";
 
 export const metadata: Metadata = {
-  title: "La factorisation — 4e : cours et exercices corrigés",
+  title: "La factorisation — 4e : cours, méthodes et exemples",
   description:
     "Trouver le facteur commun, diviser chaque terme, factoriser avec une identité remarquable et vérifier en développant : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices.",
 };

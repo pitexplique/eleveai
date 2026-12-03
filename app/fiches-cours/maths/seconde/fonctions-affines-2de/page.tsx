@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-seconde-affines";
 
 export const metadata: Metadata = {
-  title: "Les fonctions affines — 2de : coefficient directeur, signe, cours et exercices corrigés",
+  title: "Les fonctions affines — 2de : coefficient directeur, signe, cours, méthodes et exemples",
   description:
     "Les fonctions affines en seconde : coefficient directeur et ordonnée à l'origine, lecture graphique, déterminer f à partir de deux points, sens de variation et tableau de signes, droites parallèles. Cours, méthode et 10 exercices corrigés.",
 };

@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-proportionnalite";
 
 export const metadata: Metadata = {
-  title: "La proportionnalité — 4e : cours et exercices corrigés",
+  title: "La proportionnalité — 4e : cours, méthodes et exemples",
   description:
     "Reconnaître une situation de proportionnalité dans un tableau ou sur un graphique (une droite qui passe par l'origine), trouver le coefficient, calculer une quatrième proportionnelle par le produit en croix : la fiche de cours de 4e, un dessin par propriété, trois exemples corrigés et des exercices.",
 };

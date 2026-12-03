@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-stat-enquete";
 
 export const metadata: Metadata = {
-  title: "Mener une enquête et faire un tableau — 6e : cours et exercices corrigés",
+  title: "Mener une enquête et faire un tableau — 6e : cours, méthodes et exemples",
   description:
     "Poser une bonne question, interroger le bon groupe, noter ses mesures avec l'unité dans l'en-tête, compter avec des bâtons et construire un tableau d'effectifs : la fiche de cours de 6e, dessinée, avec exemples corrigés et exercices.",
 };

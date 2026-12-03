@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-parallelogramme";
 
 export const metadata: Metadata = {
-  title: "Le parallélogramme — 4e : cours et exercices corrigés",
+  title: "Le parallélogramme — 4e : cours, méthodes et exemples",
   description:
     "Reconnaître un parallélogramme, utiliser ses côtés, ses angles et ses diagonales, démontrer qu'un quadrilatère en est un, et calculer son aire sans confondre hauteur et côté oblique : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices.",
 };

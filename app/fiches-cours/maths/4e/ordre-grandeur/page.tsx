@@ -6,7 +6,7 @@ import FicheCoursClient from "@/components/fiches/FicheCoursClient";
 import { ficheOrdresGrandeur4e, slidesOrdresGrandeur4e } from "@/lib/fiches/maths-4e-ordres-grandeur";
 
 export const metadata: Metadata = {
-  title: "Ordres de grandeur et préfixes — 4e : cours et exercices corrigés",
+  title: "Ordres de grandeur et préfixes — 4e : cours, méthodes et exemples",
   description:
     "Les préfixes de nano à giga et leur puissance de dix, associer un ordre de grandeur à un objet réel, estimer un calcul en arrondissant, et juger la vraisemblance d'un résultat sans le refaire : la fiche de cours complète en 4e, avec six propriétés dessinées, trois exemples corrigés et dix exercices, à lire, imprimer ou réviser en flashcards.",
 };

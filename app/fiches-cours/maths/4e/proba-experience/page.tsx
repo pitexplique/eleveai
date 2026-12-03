@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-probabilites";
 
 export const metadata: Metadata = {
-  title: "Les probabilités — 4e : cours et exercices corrigés",
+  title: "Les probabilités — 4e : cours, méthodes et exemples",
   description:
     "Issues, événement certain, impossible ou contraire, équiprobabilité, calcul d'une probabilité en fraction, en décimal et en pourcentage, et expériences à deux épreuves : la fiche de cours complète des probabilités en 4e, avec le dé, l'urne, la roue et l'arbre dessinés, trois exemples corrigés et des exercices.",
 };

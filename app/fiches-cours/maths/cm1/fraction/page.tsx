@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-cm1-fractions";
 
 export const metadata: Metadata = {
-  title: "Les fractions — CM1 : cours et exercices corrigés",
+  title: "Les fractions — CM1 : cours, méthodes et exemples",
   description:
     "Définition, propriétés, exemples corrigés et exercices : la fiche de cours des fractions en CM1 (lire, représenter, placer sur la droite, comparer, fractions égales et fractions décimales), à lire, imprimer ou réviser en flashcards.",
 };

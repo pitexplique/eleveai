@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-fraction-calcul";
 
 export const metadata: Metadata = {
-  title: "Calculer avec les fractions — 4e : cours et exercices corrigés",
+  title: "Calculer avec les fractions — 4e : cours, méthodes et exemples",
   description:
     "Additionner, multiplier, prendre une fraction d'une quantité, reconnaître l'inverse et l'opposé, et diviser en multipliant par l'inverse : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices, à lire, imprimer ou réviser en flashcards.",
 };

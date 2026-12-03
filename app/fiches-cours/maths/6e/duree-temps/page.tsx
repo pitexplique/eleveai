@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-duree-temps";
 
 export const metadata: Metadata = {
-  title: "Horaires et durées — 6e : cours et exercices corrigés",
+  title: "Horaires et durées — 6e : cours, méthodes et exemples",
   description:
     "Distinguer un horaire d'une durée, calculer en passant par l'heure ronde, convertir les heures, minutes et secondes, lire 0,25 h ou 1,30 h, passer minuit et lire un tableau d'horaires : la fiche de cours de 6e, dessinée, avec exemples corrigés et exercices.",
 };

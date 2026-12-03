@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-equations";
 
 export const metadata: Metadata = {
-  title: "Les équations — 4e : cours et exercices corrigés",
+  title: "Les équations — 4e : cours, méthodes et exemples",
   description:
     "Reconnaître une équation, la traduire depuis un énoncé, isoler l'inconnue en faisant la même opération des deux côtés, réduire, résoudre avec une parenthèse et vérifier sa solution : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices.",
 };

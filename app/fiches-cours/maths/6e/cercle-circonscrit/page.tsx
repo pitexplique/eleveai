@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-cercle-circonscrit";
 
 export const metadata: Metadata = {
-  title: "Le cercle circonscrit à un triangle — 6e : cours et exercices corrigés",
+  title: "Le cercle circonscrit à un triangle — 6e : cours, méthodes et exemples",
   description:
     "Les trois médiatrices d'un triangle se croisent en un point, le centre du cercle circonscrit : la preuve en trois lignes, la construction au compas et les problèmes (assiette cassée, points alignés), avec exemples corrigés et exercices de 6e.",
 };

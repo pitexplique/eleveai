@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-triangle-propriete";
 
 export const metadata: Metadata = {
-  title: "Les angles du triangle et le triangle possible — 6e : cours et exercices corrigés",
+  title: "Les angles du triangle et le triangle possible — 6e : cours, méthodes et exemples",
   description:
     "La somme des angles d'un triangle vaut 180°, calculer un angle manquant, reconnaître un triangle possible avec trois longueurs : la fiche de cours de 6e avec figures justes, exemples corrigés et exercices.",
 };

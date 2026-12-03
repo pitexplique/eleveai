@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-transformations";
 
 export const metadata: Metadata = {
-  title: "Les transformations — 4e : cours et exercices corrigés",
+  title: "Les transformations — 4e : cours, méthodes et exemples",
   description:
     "Symétrie axiale, symétrie centrale, translation et rotation : reconnaître laquelle, construire une image point par point, et savoir ce qui se conserve. La fiche de cours complète des transformations en 4e, avec les quatre transformations dessinées, trois exemples corrigés et des exercices.",
 };

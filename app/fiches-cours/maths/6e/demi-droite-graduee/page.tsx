@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-demi-droite-graduee";
 
 export const metadata: Metadata = {
-  title: "La demi-droite graduée — 6e : cours et exercices corrigés",
+  title: "La demi-droite graduée — 6e : cours, méthodes et exemples",
   description:
     "Lire l'abscisse d'un point, placer un nombre décimal ou une fraction, graduer un segment : la fiche de cours de 6e sur la demi-droite graduée, avec un dessin par règle, quatre exemples corrigés et des exercices.",
 };

@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-fraction-nombre";
 
 export const metadata: Metadata = {
-  title: "Fractions et nombres rationnels — 4e : cours et exercices corrigés",
+  title: "Fractions et nombres rationnels — 4e : cours, méthodes et exemples",
   description:
     "Reconnaître des fractions égales, simplifier, comparer, passer à l'écriture décimale et savoir ce qu'est un nombre rationnel : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices, à lire, imprimer ou réviser en flashcards.",
 };

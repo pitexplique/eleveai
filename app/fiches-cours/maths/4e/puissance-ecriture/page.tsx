@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-puissances";
 
 export const metadata: Metadata = {
-  title: "Puissances et notation scientifique — 4e : cours et exercices corrigés",
+  title: "Puissances et notation scientifique — 4e : cours, méthodes et exemples",
   description:
     "Comprendre l'écriture d'une puissance, calculer un exposant positif ou négatif, utiliser les puissances de 10, écrire et comparer des nombres en notation scientifique : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et huit exercices, à lire, imprimer ou réviser en flashcards.",
 };

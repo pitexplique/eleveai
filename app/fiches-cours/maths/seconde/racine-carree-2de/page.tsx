@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-seconde-racines";
 
 export const metadata: Metadata = {
-  title: "La racine carrée — 2de : simplifier, additionner, cours et exercices corrigés",
+  title: "La racine carrée — 2de : simplifier, additionner, cours, méthodes et exemples",
   description:
     "Carrés parfaits, simplifier une racine, le produit qui passe et la somme qui ne passe pas, additionner des radicaux identiques, domaine de définition : la fiche de cours complète de la racine carrée en seconde, avec exercices corrigés.",
 };

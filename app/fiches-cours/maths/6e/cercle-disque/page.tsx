@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-6e-cercle-disque";
 
 export const metadata: Metadata = {
-  title: "Le cercle et le disque — 6e : cours et exercices corrigés",
+  title: "Le cercle et le disque — 6e : cours, méthodes et exemples",
   description:
     "Centre, rayon, diamètre et corde, la différence entre le cercle et le disque, le tour proportionnel au diamètre et le calcul du périmètre avec π : la fiche de cours complète en 6e, avec les propriétés dessinées, trois exemples corrigés et des exercices.",
 };

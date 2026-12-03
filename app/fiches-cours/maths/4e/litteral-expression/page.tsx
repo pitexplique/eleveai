@@ -9,7 +9,7 @@ import {
 } from "@/lib/fiches/maths-4e-expressions-litterales";
 
 export const metadata: Metadata = {
-  title: "Les expressions littérales — 4e : cours et exercices corrigés",
+  title: "Les expressions littérales — 4e : cours, méthodes et exemples",
   description:
     "Comprendre une expression avec une lettre, traduire une phrase en expression littérale, calculer sa valeur pour un nombre donné et réduire les termes semblables : la fiche de cours complète en 4e, avec les propriétés dessinées, trois exemples corrigés et des exercices.",
 };

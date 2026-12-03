@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-seconde-puissances";
 
 export const metadata: Metadata = {
-  title: "Les puissances — 2de : règles de calcul, notation scientifique, cours et exercices corrigés",
+  title: "Les puissances — 2de : règles de calcul, notation scientifique, cours, méthodes et exemples",
   description:
     "Les puissances en seconde : produit, quotient, puissance d'une puissance, exposant négatif, et la notation scientifique. La méthode pour réduire une expression à la forme aⁿ sans la calculer. Cours, exemples et 10 exercices corrigés.",
 };

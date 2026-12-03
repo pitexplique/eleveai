@@ -6,7 +6,7 @@ import {
 } from "@/lib/fiches/maths-5e-calcul-litteral";
 
 export const metadata: Metadata = {
-  title: "Le calcul littéral — 5e : cours et exercices corrigés",
+  title: "Le calcul littéral — 5e : cours, méthodes et exemples",
   description:
     "Définition, méthode, exemples corrigés et exercices : la fiche de cours complète du calcul littéral en 5e (expression, coefficient, traduire, substituer, réduire les termes semblables), à lire, imprimer ou réviser en flashcards.",
 };
