@@ -109,6 +109,19 @@ def centre_o(o, sens=RIGHT, fs=34, nom="O"):
     return VGroup(d, t)
 
 
+def etiquette_cote(s, a, b, fs=26, couleur=RAY_C, cote=1, ecart=0.16, pos=0.5):
+    """(relecture HD 03/12) Une étiquette À CÔTÉ du segment [ab], jamais dessus : etiquette_seg ne décale que de la
+    demi-HAUTEUR du texte, si bien que sur un segment oblique le coin de l'étiquette (texte large) retombait sur le
+    trait. Ici on décale de la demi-largeur de la boîte PROJETÉE sur la normale, plus `ecart` (cote = +1 à gauche
+    du sens a → b) ; pos = l'endroit du segment (0,5 = le milieu)."""
+    a, b = np.array(a, dtype=float), np.array(b, dtype=float)
+    u = (b - a) / max(np.linalg.norm(b - a), 1e-6)
+    n = np.array([-u[1], u[0], 0]) * cote
+    e = etiquette_seg(s, a, b, fs, couleur, cote, 0.0)
+    demi = (e.width * abs(n[0]) + e.height * abs(n[1])) / 2
+    return e.move_to(a + (b - a) * pos + n * (demi + ecart))
+
+
 # ── les décors ──────────────────────────────────────────────────────────────────────────────
 
 def tente(s=1.0, toile="#f97316", ombre="#c2410c"):

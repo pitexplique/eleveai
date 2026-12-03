@@ -28,10 +28,10 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
     fichier_marques = "circonscrit_concourantes_marques.json"
     ceinture = "verte"
 
-    def tentes(self, a, b, c, s=0.7, noms=True, fs=34):
+    def tentes(self, a, b, c, s=0.7, noms=True, fs=34, sb=DR):
         g = VGroup(*[tente(s).move_to(x, aligned_edge=DOWN) for x in (a, b, c)])
         if noms:
-            g.add(point(a, "A", DL, fs), point(b, "B", DR, fs), point(c, "C", UL, fs))
+            g.add(point(a, "A", DL, fs), point(b, "B", sb, fs), point(c, "C", UL, fs))
         return g
 
     # ── 00 : page de garde ──────────────────────────────────────────────────
@@ -65,7 +65,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.au_mot("Elle est animatrice")
         met = self.t("animatrice de colonie", 24, BLEU_CALCUL).next_to(nn, DOWN, buff=0.18)
         self.play(FadeIn(met, shift=DOWN * 0.1), run_time=0.35)
-        a, b, c = P(-1.9, -2.1), P(4.5, -1.6), P(1.6, 1.8)
+        a, b, c = P(-1.4, -2.1), P(4.5, -1.6), P(1.6, 1.8)  # (relecture HD) A à −1,4 : sa lettre restait hors du pré
         pre = Rectangle(width=8.0, height=6.2, fill_color="#166534", fill_opacity=0.35, stroke_width=0).move_to(P(1.4, -0.3))
         self.au_mot("Trois tentes")
         tg = self.tentes(a, b, c, noms=False)
@@ -97,7 +97,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
     def ecran_deux_points(self):
         self.ecran("02-deux-points")
         a, b, c, o = self.fig_tri()
-        self.add(self.tentes(a, b, c, 0.5))
+        self.add(self.tentes(a, b, c, 0.5, sb=DOWN))
         xl = 0.3
         self.au_mot("D'abord, A et B")
         l0 = self.t("D'abord, A et B.", 40, JAUNE_TITRE)
@@ -128,7 +128,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.ecran("03-trois")
         a, b, c, o = self.fig_tri()
         m1 = med_par(o, a, b, 1.6, 1.3)
-        self.add(self.tentes(a, b, c, 0.5), m1)
+        self.add(self.tentes(a, b, c, 0.5, sb=DOWN), m1)
         xl = 0.3
         self.au_mot("Puis la médiatrice")
         l1 = self.bloc(["Puis la médiatrice", "du segment [BC]."], 36, MED2_C)
@@ -160,9 +160,13 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
     def ecran_concourantes(self):
         self.ecran("04-concourantes")
         a, b, c, o = self.fig_tri()
-        sa, sc = pointille(o, a), pointille(o, c)
-        self.add(self.tentes(a, b, c, 0.5), med_par(o, a, b, 1.6, 1.3), med_par(o, b, c, 1.5, 1.6, MED2_C),
-                 sa, sc, centre_o(o, BAS_O, 38))
+        # (relecture HD) les côtés [AB] et [BC] restent, plus pâles, et le pointillé OB aussi ; B sous sa tente
+        # (sa lettre, à droite, touchait « concourantes. »)
+        sa, sb, sc = pointille(o, a), pointille(o, b), pointille(o, c)
+        pales = VGroup(Line(a, b, color=TRI_C, stroke_width=5, stroke_opacity=0.4),
+                       Line(b, c, color=TRI_C, stroke_width=5, stroke_opacity=0.4))
+        self.add(pales, self.tentes(a, b, c, 0.5, sb=DOWN), med_par(o, a, b, 1.6, 1.3), med_par(o, b, c, 1.5, 1.6, MED2_C),
+                 sa, sb, sc, centre_o(o, BAS_O, 38))
         xl = 0.3
         self.au_mot("Alors O A égale O C")
         l1 = self.t("Alors OA = OC :", 40, MED3_C)
@@ -278,7 +282,9 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
     def fig_defi(self):
         o = P(-3.4, -0.55)
         a, b, c = sur_cercle(o, 2.35, 228), sur_cercle(o, 2.35, -22), sur_cercle(o, 2.35, 128)
-        g = VGroup(self.tentes(a, b, c, 0.5), mat_drapeau(0.6).move_to(o, aligned_edge=DOWN), point(o, "O", DOWN, 30))
+        # (relecture HD) le pied du MÂT sur O (move_to centrait mât + drapeau : le mât, à gauche de O, touchait OC) :
+        # le drapeau flotte à droite, entre OB (−22°) et OC (128°), sans toucher de segment
+        g = VGroup(self.tentes(a, b, c, 0.5), mat_drapeau(0.6).shift(o), point(o, "O", DOWN, 30))
         return a, b, c, o, g
 
     def ecran_defi(self):
@@ -294,7 +300,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         l1.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
         self.col(l1, 2.2, xl)
         ca = segment(o, a, RAY_C, 6)
-        self.play(FadeIn(l1, shift=UP * 0.1), Create(ca), FadeIn(etiquette_seg("12 m", o, a, 26, RAY_C, cote=1, buff=0.15)),
+        self.play(FadeIn(l1, shift=UP * 0.1), Create(ca), FadeIn(etiquette_cote("12 m", o, a, 26, RAY_C, cote=1)),
                   run_time=0.45)
         self.au_mot("Nina tend une corde")
         l2 = self.bloc(["Nina tend une corde", "du mât jusqu'à chacune", "des 3 tentes."], 32)
@@ -315,7 +321,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.play(Write(tit), run_time=0.35)
         a, b, c, o, g = self.fig_defi()
         self.add(g, *[segment(o, x, RAY_C, 6) for x in (a, b, c)],
-                 etiquette_seg("12 m", o, a, 26, RAY_C, cote=1, buff=0.15))
+                 etiquette_cote("12 m", o, a, 26, RAY_C, cote=1))
         xl = -0.5
         self.au_mot("Le mât est à égale distance")
         l1 = self.bloc(["Le mât est à égale distance", "des trois tentes :"], 34)
@@ -327,9 +333,9 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         l2 = hors_audit(self.t("12 m chacune.", 40, RAY_C))
         self.col(l2, 1.0, xl)
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.2)
-        self.add(etiquette_seg("12 m", o, b, 26, RAY_C, cote=1, buff=0.15))
+        self.add(etiquette_cote("12 m", o, b, 26, RAY_C, cote=1))
         self.play(
-                  FadeIn(etiquette_seg("12 m", o, c, 26, RAY_C, cote=1, buff=0.15)), run_time=0.3)
+                  FadeIn(etiquette_cote("12 m", o, c, 26, RAY_C, cote=1)), run_time=0.3)
         self.au_mot("3 fois 12")
         l3 = self.ligne([("3 × 12", BLEU_D), ("= 36 m", VERT_OK)], 52, buff=0.35)
         self.col(l3, -0.2, xl)

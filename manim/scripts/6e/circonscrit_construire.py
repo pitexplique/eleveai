@@ -231,7 +231,9 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         self.au_mot("Si on pique le compas ailleurs")
         l2 = self.bloc(["Si on pique le compas", "ailleurs qu'en O,"], 32, FAUX_C)
         self.col(l2, 0.1, xl)
-        pp = VGroup(croix(p_, FAUX_C), hors_audit(Text("?", font_size=30, color=FAUX_C, weight=BOLD)).next_to(p_, UR, buff=0.08))
+        # (relecture HD) le « ? » se place contre la CROIX (pas contre son centre) : il collait aux branches
+        cr = croix(p_, FAUX_C)
+        pp = VGroup(cr, hors_audit(Text("?", font_size=30, color=FAUX_C, weight=BOLD)).next_to(cr, UR, buff=0.1))
         self.play(FadeIn(l2, shift=UP * 0.1), FadeIn(pp, scale=1.5), run_time=0.3)
         tracer_au_compas(self, p_, rp, FAUX_C, run_time=0.6, sw=6, h=0.9, depart=np.arctan2(a[1] - p_[1], a[0] - p_[0]))
         self.au_mot("le cercle rate")
@@ -329,8 +331,10 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         self.col(l2, 1.2, xl)
         d = Line(p1, p2, stroke_color=DIAM_C, stroke_width=8)
         self.play(FadeIn(l2, shift=UP * 0.1), Create(d), run_time=0.45)
-        self.play(FadeIn(etiquette_seg("4 m", p1, o, 26, RAY_C, cote=1, buff=0.18)),
-                  FadeIn(etiquette_seg("4 m", o, p2, 26, RAY_C, cote=1, buff=0.18)), run_time=0.3)
+        # (relecture HD) O repasse devant le diamètre (il était caché dessous) ; les « 4 m » à côté de l'allée
+        self.bring_to_front(g[-1])
+        self.play(FadeIn(etiquette_cote("4 m", p1, o, 26, RAY_C, cote=1, ecart=0.2)),
+                  FadeIn(etiquette_cote("4 m", o, p2, 26, RAY_C, cote=1, ecart=0.2)), run_time=0.3)
         self.au_mot("2 fois 4")
         l3 = self.ligne([("2 × 4", BLEU_D), ("= 8 m", VERT_OK)], 52, buff=0.35)
         self.col(l3, -0.1, xl)

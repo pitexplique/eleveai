@@ -89,6 +89,11 @@ FILMS['defi']=function(outils){
     ...suiteDe(com,60,62,[a3('Je pousse un caillou'),a3('hors de la ligne…')],[a3('Les médiatrices se croisent !')],[a3('Et voilà mon cercle.')]),
     ...suiteDe(f,60,58,[a4('À toi : trois points'),a4('ne sont pas alignés.')],[a4('Combien de cercles'),a4('passent par les trois ?')],[a4('Réponds en commentaire !')]));
 
+  /* (relecture HD 03/12) suiteDe ouvre chaque bulle 0,08 s AVANT son premier mot : la bulle paraissait VIDE
+     (« Combien de cercles », 0:56). Ici la bulle suivante s'ouvre au premier mot dit, la précédente reste jusque-là. */
+  for(let k=0;k<groupes.length;k++){ const g=groupes[k], t0=g.phrases[0][0];
+    if(Math.abs(g.de-(t0-.08))<1e-6){ if(k&&Math.abs(groupes[k-1].a-g.de)<1e-6) groupes[k-1].a=t0; g.de=t0; } }
+
   const mini=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
     `<line x1="30" y1="150" x2="230" y2="150" stroke="#ffd43b" stroke-width="4" stroke-dasharray="12 8"/>`+
     `<ellipse cx="55" cy="150" rx="17" ry="12" fill="#adb5bd"/><ellipse cx="130" cy="150" rx="17" ry="12" fill="#adb5bd"/><ellipse cx="205" cy="150" rx="17" ry="12" fill="#adb5bd"/>`+

@@ -137,7 +137,7 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         l3.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
         self.col(l3, -0.95, xl)
         self.play(FadeIn(l3, shift=UP * 0.1), *[Create(segment(o, x, RAY_C, 5)) for x in (a, b, c)],
-                  FadeIn(etiquette_seg("30 m", o, a, 24, RAY_C, cote=-1, buff=0.14)), run_time=0.5)
+                  FadeIn(etiquette_cote("30 m", o, a, 24, RAY_C, cote=-1, ecart=0.2)), run_time=0.5)  # (relecture HD) à côté de OA, plus sur son codage
         self.play(*[Create(codage_seg(o, x, 1, RAY_C)) for x in (a, b, c)], run_time=0.3)
         self.attendre_voix()
 
@@ -273,8 +273,9 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.col(l1, 2.2, xl)
         self.play(FadeIn(l1[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("30 mètres")
-        e_oa = etiquette_seg("30 m", o, a, 26, RAY_C, cote=-1, buff=0.4)  # décollées : la clôture passe dessus
-        e_ob = etiquette_seg("30 m", o, b, 26, RAY_C, cote=1, buff=0.4)
+        # (relecture HD) décollées FRANCHEMENT de OA et OB (et de la clôture épaisse qui passe dessus)
+        e_oa = etiquette_cote("30 m", o, a, 26, RAY_C, cote=-1, ecart=0.28)
+        e_ob = etiquette_cote("30 m", o, b, 26, RAY_C, cote=1, ecart=0.28)
         self.play(FadeIn(l1[1], shift=UP * 0.1), Create(segment(o, a, RAY_C, 6)), Create(segment(o, b, RAY_C, 6)),
                   FadeIn(e_oa), FadeIn(e_ob), run_time=0.45)
         self.au_mot("A B mesure 40 mètres")
@@ -310,8 +311,8 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.play(FadeIn(l1[0], shift=UP * 0.1), Create(segment(o, a, RAY_C, 6)), Create(segment(o, b, RAY_C, 6)),
                   run_time=0.4)
         self.au_mot("30 mètres chacun")
-        self.play(FadeIn(l1[1:], shift=UP * 0.1), FadeIn(etiquette_seg("30 m", o, a, 26, RAY_C, cote=-1, buff=0.4)),
-                  FadeIn(etiquette_seg("30 m", o, b, 26, RAY_C, cote=1, buff=0.4)), run_time=0.3)
+        self.play(FadeIn(l1[1:], shift=UP * 0.1), FadeIn(etiquette_cote("30 m", o, a, 26, RAY_C, cote=-1, ecart=0.28)),
+                  FadeIn(etiquette_cote("30 m", o, b, 26, RAY_C, cote=1, ecart=0.28)), run_time=0.3)
         self.au_mot("30 plus 30")
         l3 = self.ligne([("30 + 30 + 40", BLEU_D), ("= 100 m", VERT_OK)], 42, buff=0.3)
         self.col(l3, 0.6, -0.4)
