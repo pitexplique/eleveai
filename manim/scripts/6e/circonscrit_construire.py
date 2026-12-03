@@ -27,8 +27,9 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
 
     # la figure des écrans 02 → 04 : O (−3,5 ; −0,6), rayon 2,3 (le compas ne sort pas en haut : h = 1,0)
     def fig(self):
+        # triangle QUELCONQUE (198°, −18°, 102° : angles 60°, 48°, 72°, O bien dedans et loin des côtés) : presque équilatéral, chaque rayon OA, OB, OC se cachait sous une médiatrice
         o, r = P(-3.5, -0.75), 2.2
-        a, b, c = sur_cercle(o, r, 212), sur_cercle(o, r, -32), sur_cercle(o, r, 97)
+        a, b, c = sur_cercle(o, r, 198), sur_cercle(o, r, -18), sur_cercle(o, r, 102)
         return a, b, c, o, r
 
     def rosiers(self, a, b, c, s=0.75, noms=True, fs=34):
@@ -104,7 +105,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         self.au_mot("Étape 2")
         l2 = self.t("Étape 2 : elles se coupent en O.", 32)
         self.col(l2, 0.95, xl)
-        po = centre_o(o, DR, 36)
+        po = centre_o(o, np.array([0.97, -0.25, 0]), 36)  # pas DR : O est près de [AB]
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.35)
         self.au_mot("elles se coupent en O")
         self.play(FadeIn(po, scale=1.8), Flash(o, color=WHITE, line_length=0.25, num_lines=10), run_time=0.5)
@@ -119,7 +120,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         self.ecran("03-compas")
         a, b, c, o, r = self.fig()
         self.add(self.rosiers(a, b, c), triangle(a, b, c, sw=4), med_par(o, a, b, 1.0, 1.3),
-                 med_par(o, b, c, 1.0, 1.3, MED2_C), centre_o(o, DR, 36))
+                 med_par(o, b, c, 1.0, 1.3, MED2_C), centre_o(o, np.array([0.97, -0.25, 0]), 36))
         xl = -0.6
         ang_a = np.arctan2(a[1] - o[1], a[0] - o[0])
         self.au_mot("Étape 3")
@@ -135,7 +136,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         self.col(l2, 0.7, xl)
         self.play(FadeIn(l2[0], shift=UP * 0.1), Create(oa), run_time=0.4)
         self.au_mot("4 mètres")
-        e4 = etiquette_seg("4 m", o, a, 28, RAY_C, cote=1, buff=0.15)
+        e4 = etiquette_seg("4 m", o, a, 28, RAY_C, cote=-1, buff=0.15)  # au-dessus de OA : la médiatrice de [BC] passe dessous
         self.play(FadeIn(l2[1], shift=UP * 0.1), FadeIn(e4), run_time=0.3)
         self.au_mot("Étape 4")
         l3 = self.t("Étape 4 : on trace le cercle.", 32, CERC_C)
@@ -157,7 +158,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
         self.ecran("04-nom")
         a, b, c, o, r = self.fig()
         cerc = bord(o, r, CERC_C, 7)
-        self.add(self.rosiers(a, b, c), triangle(a, b, c, sw=4), cerc, centre_o(o, np.array([-0.57, 0.82, 0]), 36))  # O entre OC et la médiatrice de [AC]
+        self.add(self.rosiers(a, b, c), triangle(a, b, c, sw=4), cerc, centre_o(o, np.array([0.98, 0.2, 0]), 36))  # O à droite : entre OB et la médiatrice de [BC]
         xl = 0.3
         self.au_mot("Ce cercle s'appelle")
         l1 = self.t("Ce cercle s'appelle le", 32)
@@ -190,18 +191,18 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
     def ecran_question1(self):
         self.clear()
         self.add_mascotte()
-        o, r = P(-4.0, 0.85), 1.4
-        a, b, c = sur_cercle(o, r, 210), sur_cercle(o, r, -30), sur_cercle(o, r, 100)
-        tri = tri_nomme(a, b, c, DL, DR, UL, 26)
-        meds = VGroup(med_par(o, a, b, 0.3, 0.4), med_par(o, b, c, 0.3, 0.4, MED2_C))
-        po = centre_o(o, RIGHT, 26)
+        o, r = P(-4.0, 0.85), 1.75
+        a, b, c = sur_cercle(o, r, 198), sur_cercle(o, r, -18), sur_cercle(o, r, 102)
+        tri = tri_nomme(a, b, c, DL, DR, UL, 30)
+        meds = VGroup(med_par(o, a, b, 0.35, 0.45), med_par(o, b, c, 0.35, 0.45, MED2_C))
+        po = centre_o(o, np.array([0.97, -0.25, 0]), 30)
 
         def h0(sc):
             sc.play(FadeIn(tri), Create(meds), FadeIn(po), run_time=0.5)
 
         def apres(sc):
             sc.play(Create(segment(o, a, RAY_C, 5)), run_time=0.3)
-            tracer_au_compas(sc, o, r, CERC_C, run_time=1.0, sw=6, h=0.8, depart=np.radians(210))
+            tracer_au_compas(sc, o, r, CERC_C, run_time=1.0, sw=6, h=0.6, depart=np.radians(198))
 
         self.question_cercle("05-question", "05b-reponse",
                              ["Le centre O est trouvé.", "Jusqu'où écarte-t-on", "le compas ?"],
@@ -210,7 +211,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
                               self.choixn(["de la longueur", "d'un côté"])], 1,
                              ["Le cercle doit passer par les", "sommets : le rayon va du",
                               "centre O jusqu'à un sommet."],
-                             -0.7, mot_q="Le centre O", hooks={0: h0}, autres_r=apres)
+                             -1.15, mot_q="Le centre O", hooks={0: h0}, autres_r=apres)
 
     # ── 06 : le piège (le compas piqué au hasard rate C) ────────────────────
     def ecran_piege(self):
@@ -343,7 +344,7 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
     def ecran_finale(self):
         self.ecran("09-finale", 0.65)
         o, r = P(0, -0.1), 1.45
-        a, b, c = sur_cercle(o, r, 210), sur_cercle(o, r, -30), sur_cercle(o, r, 100)
+        a, b, c = sur_cercle(o, r, 198), sur_cercle(o, r, -18), sur_cercle(o, r, 102)
         fig = VGroup(triangle(a, b, c), VGroup(med_par(o, a, b, 0.3, 0.4), med_par(o, b, c, 0.3, 0.4, MED2_C)),
                      Dot(o, radius=0.09), segment(o, a, RAY_C, 5), bord(o, r, CERC_C, 6))
         lignes = self.finale_gauche(fig, textes=[

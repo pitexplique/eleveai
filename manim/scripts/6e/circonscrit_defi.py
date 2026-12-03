@@ -81,8 +81,9 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
 
     # ── la figure des écrans 02 → 03 ────────────────────────────────────────
     def fig(self):
+        # triangle QUELCONQUE (198°, −18°, 102° : angles 60°, 48°, 72°, O bien dedans et loin des côtés) : avec 215/−30/100, le rayon OA se cachait sous la médiatrice de [BC]
         o, r = P(-3.5, -0.55), 2.2
-        return sur_cercle(o, r, 215), sur_cercle(o, r, -30), sur_cercle(o, r, 100), o, r
+        return sur_cercle(o, r, 198), sur_cercle(o, r, -18), sur_cercle(o, r, 102), o, r
 
     # ── 02 : la méthode ─────────────────────────────────────────────────────
     def ecran_methode(self):
@@ -109,7 +110,7 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.col(l3, -1.05, xl)
         pu = puits(0.55).move_to(o + DOWN * 0.05, aligned_edge=DOWN)
         self.play(FadeIn(l3[0], shift=UP * 0.1), FadeIn(l3[1][0], shift=UP * 0.1), FadeIn(pu, scale=0.5), run_time=0.45)
-        self.play(FadeIn(l3[1][1]), FadeIn(point(o, "O", RIGHT, 36)), run_time=0.3)
+        self.play(FadeIn(l3[1][1]), FadeIn(point(o, "O", np.array([0.98, 0.2, 0]), 36)), run_time=0.3)
         self.attendre_voix()
 
     # ── 03 : le cercle circonscrit ; 30 m ───────────────────────────────────
@@ -117,7 +118,7 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.ecran("03-cercle")
         a, b, c, o, r = self.fig()
         self.add(self.maisons(a, b, c), med_par(o, a, b, 0.9, 1.3), med_par(o, b, c, 0.9, 1.3, MED2_C),
-                 puits(0.55).move_to(o + DOWN * 0.05, aligned_edge=DOWN), point(o, "O", RIGHT, 36))
+                 puits(0.55).move_to(o + DOWN * 0.05, aligned_edge=DOWN), point(o, "O", np.array([0.98, 0.2, 0]), 36))
         xl = -0.6
         self.au_mot("Les trois maisons")
         l1 = self.bloc(["Les trois maisons sont alors", "sur un même cercle", "de centre O :"], 32)
@@ -136,7 +137,7 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         l3.arrange(DOWN, aligned_edge=LEFT, buff=0.12)
         self.col(l3, -0.95, xl)
         self.play(FadeIn(l3, shift=UP * 0.1), *[Create(segment(o, x, RAY_C, 5)) for x in (a, b, c)],
-                  FadeIn(etiquette_seg("30 m", o, a, 24, RAY_C, cote=1, buff=0.12)), run_time=0.5)
+                  FadeIn(etiquette_seg("30 m", o, a, 24, RAY_C, cote=-1, buff=0.14)), run_time=0.5)
         self.play(*[Create(codage_seg(o, x, 1, RAY_C)) for x in (a, b, c)], run_time=0.3)
         self.attendre_voix()
 
@@ -175,15 +176,15 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
     def ecran_question1(self):
         self.clear()
         self.add_mascotte()
-        o, r = P(-4.1, 1.1), 1.6
-        a, b, c = sur_cercle(o, r, 210), sur_cercle(o, r, -30), sur_cercle(o, r, 100)
-        mg = self.maisons(a, b, c, 0.5, fs=28)
+        o, r = P(-4.0, 1.0), 1.75
+        a, b, c = sur_cercle(o, r, 198), sur_cercle(o, r, -18), sur_cercle(o, r, 102)
+        mg = self.maisons(a, b, c, 0.55, fs=30)
 
         def h0(sc):
             sc.play(FadeIn(mg), run_time=0.4)
 
         def apres(sc):
-            sc.play(Create(med_par(o, a, b, 0.4, 0.5)), Create(med_par(o, b, c, 0.4, 0.5, MED2_C)), run_time=0.6)
+            sc.play(Create(med_par(o, a, b, 0.55, 0.65)), Create(med_par(o, b, c, 0.55, 0.65, MED2_C)), run_time=0.6)
             sc.play(FadeIn(puits(0.45).move_to(o + DOWN * 0.03, aligned_edge=DOWN), scale=0.5), run_time=0.3)
 
         self.question_cercle("05-question", "05b-reponse",
@@ -194,7 +195,7 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
                               self.choixn(["n'importe où", "dans le triangle"])], 0,
                              ["Le point commun des", "médiatrices est à égale",
                               "distance des trois sommets."],
-                             -0.7, mot_q="Trois maisons", hooks={0: h0}, autres_r=apres)
+                             -0.95, mot_q="Trois maisons", hooks={0: h0}, autres_r=apres)
 
     # ── 06 : le piège (trois points alignés : pas de cercle) ────────────────
     def ecran_piege(self):
@@ -250,11 +251,12 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
 
     # ── 08 : le défi (la clôture du triangle OAB) ───────────────────────────
     def fig_defi(self):
+        # OA = OB = 30 m et AB = 40 m : A à 228°, B à −48° (AB = 2 × 30 × cos 48° ≈ 40), la figure est juste
         o, r = P(-3.5, -0.2), 2.3
-        a, b = sur_cercle(o, r, 205), sur_cercle(o, r, -25)
+        a, b = sur_cercle(o, r, 228), sur_cercle(o, r, -48)
         c = sur_cercle(o, r, 95)
         g = VGroup(self.maisons(a, b, c, 0.5, fs=30, sens=(LEFT, RIGHT, UL)),
-                   puits(0.5).move_to(o + DOWN * 0.03, aligned_edge=DOWN), point(o, "O", UP, 30))
+                   puits(0.5).move_to(o + DOWN * 0.03, aligned_edge=DOWN), point(o, "O", RIGHT, 30))  # O à droite : le puits est dessus
         return o, a, b, c, g
 
     def ecran_defi(self):
@@ -271,21 +273,22 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.col(l1, 2.2, xl)
         self.play(FadeIn(l1[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("30 mètres")
+        e_oa = etiquette_seg("30 m", o, a, 26, RAY_C, cote=-1, buff=0.4)  # décollées : la clôture passe dessus
+        e_ob = etiquette_seg("30 m", o, b, 26, RAY_C, cote=1, buff=0.4)
         self.play(FadeIn(l1[1], shift=UP * 0.1), Create(segment(o, a, RAY_C, 6)), Create(segment(o, b, RAY_C, 6)),
-                  FadeIn(etiquette_seg("30 m", o, a, 26, RAY_C, cote=-1, buff=0.12)),
-                  FadeIn(etiquette_seg("30 m", o, b, 26, RAY_C, cote=1, buff=0.12)), run_time=0.45)
+                  FadeIn(e_oa), FadeIn(e_ob), run_time=0.45)
         self.au_mot("A B mesure 40 mètres")
         l2 = self.ligne([("AB mesure", WHITE), ("40 m.", TRI_C)], 34)
         self.col(l2, 1.1, xl)
-        self.play(FadeIn(l2, shift=UP * 0.1), Create(segment(a, b, TRI_C, 6)),
-                  FadeIn(etiquette_seg("40 m", a, b, 26, TRI_C, cote=-1, buff=0.14)), run_time=0.45)
+        e_ab = etiquette_seg("40 m", a, b, 26, TRI_C, cote=-1, buff=0.24)
+        self.play(FadeIn(l2, shift=UP * 0.1), Create(segment(a, b, TRI_C, 6)), FadeIn(e_ab), run_time=0.45)
         self.au_mot("Romane pose une clôture")
         l3 = self.bloc(["Romane pose une clôture", "autour du triangle OAB."], 32)
         self.col(l3, 0.05, xl)
         clo = Polygon(o, a, b, stroke_color="#a16207", stroke_width=12, fill_opacity=0)
         self.play(FadeIn(l3, shift=UP * 0.1), run_time=0.35)
         self.play(Create(clo), run_time=0.6)
-        self.bring_to_front(g)
+        self.bring_to_front(g, e_oa, e_ob, e_ab)
         self.au_mot("Quelle est sa longueur")
         q = self.t("Quelle est sa longueur ?", 36, JAUNE_TITRE)
         self.col(q, -0.8, xl)
@@ -298,7 +301,7 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.play(Write(tit), run_time=0.35)
         o, a, b, c, g = self.fig_defi()
         clo = Polygon(o, a, b, stroke_color="#a16207", stroke_width=12, fill_opacity=0)
-        self.add(clo, g, etiquette_seg("40 m", a, b, 26, TRI_C, cote=-1, buff=0.14))
+        self.add(clo, g, etiquette_seg("40 m", a, b, 26, TRI_C, cote=-1, buff=0.24))
         xl = 0.4
         self.au_mot("O A et O B")
         l1 = VGroup(self.t("OA et OB mesurent", 32), self.ligne([("30 m", RAY_C), ("chacun.", WHITE)], 32))
@@ -307,8 +310,8 @@ class CirconscritDefi6e(PaysageCirconscrit6e):
         self.play(FadeIn(l1[0], shift=UP * 0.1), Create(segment(o, a, RAY_C, 6)), Create(segment(o, b, RAY_C, 6)),
                   run_time=0.4)
         self.au_mot("30 mètres chacun")
-        self.play(FadeIn(l1[1:], shift=UP * 0.1), FadeIn(etiquette_seg("30 m", o, a, 26, RAY_C, cote=-1, buff=0.12)),
-                  FadeIn(etiquette_seg("30 m", o, b, 26, RAY_C, cote=1, buff=0.12)), run_time=0.3)
+        self.play(FadeIn(l1[1:], shift=UP * 0.1), FadeIn(etiquette_seg("30 m", o, a, 26, RAY_C, cote=-1, buff=0.4)),
+                  FadeIn(etiquette_seg("30 m", o, b, 26, RAY_C, cote=1, buff=0.4)), run_time=0.3)
         self.au_mot("30 plus 30")
         l3 = self.ligne([("30 + 30 + 40", BLEU_D), ("= 100 m", VERT_OK)], 42, buff=0.3)
         self.col(l3, 0.6, -0.4)
