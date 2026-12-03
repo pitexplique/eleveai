@@ -130,6 +130,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         l2 = self.bloc(["Sa symétrique : 2 m,", "de l'autre côté."], 40, IMG_C)
         self.col(l2, 0.85, xl)
         self.play(TransformFromCopy(j1, j2), Create(h2), run_time=0.5)
+        self.bring_to_front(j2)   # les tirets passaient sur la jardinière de droite (HD du 03/12)
         self.au_mot("2 mètres, de l'autre côté")
         self.play(FadeIn(g2), FadeIn(l2, shift=UP * 0.1), run_time=0.4)
         self.au_mot("Entre les deux")
@@ -243,7 +244,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
                              ["Un banc est à 5 m de l'axe.", "Quelle distance le sépare", "de son symétrique ?"],
                              [self.choixn(["10 m"], 30), self.choixn(["5 m"], 30), self.choixn(["2,5 m"], 30)], 0,
                              ["Le symétrique est à 5 m", "de l'autre côté :", "5 + 5 = 10 m."],
-                             0.05, mot_q="Un banc est", hooks={0: h0}, autres_r=apres)
+                             -0.2, mot_q="Un banc est", hooks={0: h0}, autres_r=apres)
 
     # ── 06 : le piège (le périmètre du grand rectangle) ─────────────────────
     def ecran_piege(self):
@@ -337,6 +338,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         tit = self.t("Correction", 50, JAUNE_TITRE).move_to(P(0, 3.15))
         self.play(Write(tit), run_time=0.35)
         xa, y0, ax, d1, d2 = self.fig_dalles(2.4)
+        ax = axe_v(xa, y0 - 0.08, 2.4, nom="d")   # s'arrête sous la dalle : il passait sous « 4 m » (HD du 03/12)
         self.add(ax, d1, d2, self.cote3(xa, y0))
         xl = 1.0
         self.au_mot("Le grand rectangle mesure 3 mètres sur 4 mètres")
