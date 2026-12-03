@@ -81,6 +81,12 @@ def med_par(o, p, q, au_dela=1.0, en_deca=1.0, couleur=MED_C, sw=6):
     return Line(o - u * en_deca, m + u * au_dela, stroke_color=couleur, stroke_width=sw)
 
 
+def sur_cercle(o, r, deg):
+    """Le point du cercle de centre o et de rayon r, à l'angle deg (degrés)."""
+    a = np.radians(deg)
+    return np.array(o, dtype=float) + r * np.array([np.cos(a), np.sin(a), 0.0])
+
+
 def pointille(p, q, couleur=RAY_C, sw=5):
     return DashedLine(np.array(p, dtype=float), np.array(q, dtype=float), color=couleur, stroke_width=sw,
                       dash_length=0.14)
