@@ -281,3 +281,23 @@ class PaysageSymetrie6e(PaysageMediatrice6e):
     « Mets pause » dans la colonne, choixn, titre_haut, fin du 26/11, CHAP par dry run), ceinture verte
     (bleue pour sym_defi)."""
     ceinture = "verte"
+
+    def choixn(self, lignes, fs=28, buff=0.08):
+        """Comme la médiatrice, mais lignes posées sur leur LIGNE DE BASE avec un pas régulier (aperçu du 03/12 :
+        « doivent se / superposer » se tassaient, l'arrange par boîtes dépend des jambages)."""
+        g = VGroup(*[Text(s, font_size=fs, color=WHITE) for s in lignes])
+        pas = Text("dp", font_size=fs).height + buff - 0.06   # même pas que deux lignes à jambages, écart 0,02
+
+        def base(t, s):
+            for m, c in zip(t.submobjects, [c for c in s if not c.isspace()]):
+                if c not in "gjpqyçQ,;()[]/|'’":
+                    return m.get_bottom()[1]
+            return t.get_bottom()[1]
+
+        b0 = base(g[0], lignes[0])
+        for i, (t, s) in enumerate(zip(g, lignes)):
+            t.align_to(g[0], LEFT)
+            t.shift(UP * (b0 - i * pas - base(t, s)))
+        for m in g:
+            m._bloc = True
+        return hors_audit(g)

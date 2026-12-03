@@ -235,7 +235,7 @@ class SymetrieDefi6e(PaysageSymetrie6e):
         self.question_cercle("05-question", "05b-reponse",
                              ["Un banc est à 5 m de l'axe.", "Quelle distance le sépare", "de son symétrique ?"],
                              [self.choixn(["10 m"], 30), self.choixn(["5 m"], 30), self.choixn(["2,5 m"], 30)], 0,
-                             ["5 m de l'autre côté :", "5 + 5 = 10 m."],
+                             ["Le symétrique est à 5 m", "de l'autre côté :", "5 + 5 = 10 m."],
                              0.05, mot_q="Un banc est", hooks={0: h0}, autres_r=apres)
 
     # ── 06 : le piège (le périmètre du grand rectangle) ─────────────────────

@@ -132,6 +132,7 @@ class SymetriePropriete6e(PaysageSymetrie6e):
         self.au_mot("120 centimètres")
         self.play(FadeIn(g1), run_time=0.35)
         self.au_mot("de large")
+        hors_audit(l1[1])   # calée sur « de large » (sinon la synchro attend le 2e « 120 »)
         self.play(FadeIn(l1[1], shift=UP * 0.1), run_time=0.35)
         self.au_mot("Son image aussi")
         g2 = accolade(P(xa + 1.7 - FW / 2, y + FH / 2), P(xa + 1.7 + FW / 2, y + FH / 2), "120 cm", UP, 30, EGAL_C,
