@@ -121,9 +121,9 @@ FILMS['file']=function(outils){
     collineDo11PE(c); barriereDo11PE(c,80,GY+10,190);
     const avance=T<pr?-60*douxE(entreE(T,finTitre,tBarr0+.6)):-60;
     const lu=i=>{ if(T>=de) return i===5&&T>=tDern3?1:0; if(T>=pn) return i===1&&T>=tDeux2?1:0; if(T>=pr) return i===0&&T>=tPrem1?1:0; return 0; };
-    if(T<pr) eliasDo11PE(c,990,660,1.4,T);
+    if(T<pr) eliasDo11PE(c,-30,660,1.3,T);
     for(let i=0;i<6;i++) moutonDo11PE(c,GX(i)+60+avance,GY,GS,{T,k:i,lueur:lu(i),num:T>=pn?NUMS[i]:null,zNum:T>=pn?zoom(T,tNum2+i*.12,.4):0,lNum:T>=pn&&T<de&&i===1&&T>=tTrois2?1:0});
-    if(T<pr){ if(T>=tElias0) etiquetteME(c,'Elias',950,100,52,{z:zoom(T,tElias0,.45),coul:ROSE}); tab.maj(); return; }
+    if(T<pr){ if(T>=tElias0) etiquetteME(c,'Elias',-20,150,52,{z:zoom(T,tElias0,.45),coul:ROSE}); tab.maj(); return; }
     flecheDo11PE(c,960,200,330,'devant',{z:T<pn?zoom(T,tFile1+.6,.45):1,u:T<pn?entreE(T,tFile1,tFile1+.6):1});
     if(T<pn){ if(T>=tPrem1) rangDO(c,1,GX(0),665,56,{carton:true,z:zoom(T,tPrem1,.45)}); }
     else if(T<de){ if(T>=tDeux2) rangDO(c,2,GX(1),665,56,{carton:true,z:zoom(T,tDeux2,.45)});

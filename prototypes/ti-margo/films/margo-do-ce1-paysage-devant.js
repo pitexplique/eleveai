@@ -111,9 +111,9 @@ FILMS['devant']=function(outils){
     if(T>=q2){ /* question 2 : six personnes devant Jade */
       boutiqueDo12PE(c); etalDo12PE(c,-170,-72,440,T); const enR=T>=r2, X=i=>-28+i*80;
       flecheDo12PE(c,505,-40,270,'devant',{z:zoom(T,q2+.3,.45),u:entreE(T,q2+.3,q2+.9)});
-      for(let i=0;i<6;i++) personneDo12PE(c,X(i),PY,.92,{k:i+2,robe:i===2||i===4,lueur:enR?(T>=tSix2?.6:0):(T>=tSixQ2?.45:0)});
+      for(let i=0;i<6;i++) personneDo12PE(c,X(i),PY,.86,{k:i+2,robe:i===2||i===4,lueur:enR?(T>=tSix2?.6:0):(T>=tSixQ2?.45:0)});
       enfantE(c,X(6),PY,1,{k:1,T,lueur:enR&&T>=tJade2?1:0});
-      if(T>=tSixQ2&&!enR){ etiquetteME(c,'6 devant',X(2.5),330,46,{z:zoom(T,tSixQ2,.45),coul:BLEU}); }
+      if(T>=tSixQ2&&!enR){ etiquetteME(c,'6 devant',X(2.5),318,46,{z:zoom(T,tSixQ2,.45),coul:BLEU}); }
       if(T>=tJadeQ2) etiquetteME(c,'Jade',X(6)-14,366,40,{z:zoom(T,tJadeQ2,.45),coul:ROSE});
       if(enR){ calculDo12PE(c,[['6',tSixB2],['+',tPlus2],['1',tUn2],['=',tSept2],['7',tSept2]],260,90,84,VERT,T);
         if(T>=tSeptieme2) rangDO(c,7,X(6),662,46,{carton:true,z:zoom(T,tSeptieme2,.45),lueur:1}); }
@@ -122,11 +122,11 @@ FILMS['devant']=function(outils){
     if(T>=q1){ /* question 1 : Tom est 8ᵉ */
       boutiqueDo12PE(c); etalDo12PE(c,-170,-72,440,T); const enR=T>=r1, X=i=>-28+i*72;
       flecheDo12PE(c,505,-40,270,'devant',{z:zoom(T,q1+.3,.45),u:entreE(T,q1+.3,q1+.9)});
-      for(let i=0;i<7;i++){ const ts=tSept1+i*.12; personneDo12PE(c,X(i),PY,.82,{k:i,robe:i===1||i===5,lueur:enR&&T>=ts?.7:0}); }
+      for(let i=0;i<7;i++){ const ts=tSept1+i*.12; personneDo12PE(c,X(i),PY,.76,{k:i,robe:i===1||i===5,lueur:enR&&T>=ts?.7:0}); }
       enfantE(c,X(7),PY,.9,{k:4,T,lueur:!enR&&T>=tHuitQ1?.6:0});
       if(T>=tTomQ1) etiquetteME(c,'Tom',X(7)-14,385,40,{z:zoom(T,tTomQ1,.45),coul:ROSE});
       if(T>=tHuitQ1) rangDO(c,8,X(7)-6,662,46,{carton:true,z:zoom(T,tHuitQ1,.45)});
-      if(enR){ if(T>=tPas1) etiquetteME(c,'pas Tom',X(7)-30,322,36,{z:zoom(T,tPas1,.45),coul:ORANGE});
+      if(enR){ if(T>=tPas1) etiquetteME(c,'pas Tom',X(7)-60,300,36,{z:zoom(T,tPas1,.45),coul:ORANGE});
         calculDo12PE(c,[['8',tHuit1],['−',tMoins1],['1',tUn1],['=',tSept1],['7',tSept1]],260,90,84,VERT,T); }
       else if(T>=tDevantQ1) rondNombreE(c,'?',260,100,44,{z:zoom(T,tDevantQ1,.5),coul:ORANGE});
       tab.maj(); return; }
