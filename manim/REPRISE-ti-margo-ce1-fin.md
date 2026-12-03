@@ -74,5 +74,8 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
 - [x] 03/12 : voix du lot 4 (durées + ordinaux, 13 micros, 39 questions : 13 A / 13 B / 13 C vérifié par script) écrites, SOUMISES à Frédéric.
   Épisodes : 01 heure, 02 aiguilles, 03 matin-soir, 04 heures-minutes, 05 duree-ecoulee, 06 ajouter-durees, 07 calendrier, 08 duree-defi,
   09 ordinaux, 10 rang, 11 file, 12 devant, 13 motif (dossiers R2 `<num>-ce1-<ep>` libres, vérifié). YouTube 25/02 → 08/03/2028 réservé.
-  ⛔ Aucun WAV ni rendu avant son « go ». Ensuite : `ce1-fin/md2json-do.py` (copie de md2json-lm.py), voix, socle, filles (2 au plus), file HD.
+- [x] 03/12 : lot 4 « go » de Frédéric. Socle d88d6b5a5 (26 JSON, 195 WAV ignorés, instants, séries `margo-do-ce1[-paysage]`, sorties `manim/sorties/margo-do/`,
+  dessins communs `films/margo-dessins-ce1-temps.js` : horlogeDO, friseDO, calendrierDO, semaineDO, rangDO, testés en capture).
+  Outils : `ce1-fin/md2json-do.py`, `voix-do.sh`, `durees-wav-do.json`, `consignes-filles-lot4.md` ; avancement `filles-etat-lot4.md`.
+  Filles : do-ce1-01-06 et do-ce1-07-13 (2 au plus pour la série).
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
