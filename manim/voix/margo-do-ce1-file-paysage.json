@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Elias, le berger, fait rentrer ses moutons dans l'enclos. Ils passent la barrière l'un après l'autre.",
+  "01-premier": "Dans une file, le premier, c'est celui qui est devant : il passe la barrière en premier.",
+  "02-place-numero": "Ses moutons portent un numéro. Attention : le deuxième mouton porte le numéro trois. La place, ce n'est pas le numéro !",
+  "03-dernier": "Et le dernier ? Il y a six moutons : le dernier est le sixième.",
+  "04-question": "Question ! Quel numéro porte le troisième mouton ? A : trois. B : six. C : quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Premier, deuxième, troisième : il porte le numéro six. Trois, c'est sa place, pas son numéro.",
+  "05-question": "Question ! Quelle est la place du mouton noir dans la file ? A : quatrième. B : deuxième. C : cinquième. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Je compte depuis le premier, celui qui est devant la barrière : premier, deuxième, troisième, quatrième.",
+  "06-appris": "Dans une file, le premier est devant : je compte depuis lui. Et la place, ce n'est pas le numéro !",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

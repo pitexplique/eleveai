@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Paul, le laveur de vitres, nettoie les fenêtres d'un immeuble, étage par étage.",
+  "01-premier": "Il commence par le premier étage.",
+  "02-ieme": "Puis le deuxième, le troisième, le quatrième. Après premier, j'ajoute « ième » au nombre : deux, deuxième.",
+  "03-grands": "Ça marche avec tous les nombres : vingt et un, vingt et unième. Cent, centième !",
+  "04-question": "Question ! Paul est au quatrième étage. Il monte d'un étage. Où est-il ? A : au cinquième étage. B : au troisième étage. C : au quatrième étage. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Après le quatrième vient le cinquième. Il monte : cinquième étage !",
+  "05-question": "Question ! Comment se lit ce rang ? A : deuxième. B : vingt et unième. C : douzième. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Douze, douzième. Le deuxième s'écrit deux, et le vingt et unième, vingt et un.",
+  "06-appris": "Un rang dit une place : premier, deuxième, troisième… Après premier, j'ajoute « ième » au nombre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

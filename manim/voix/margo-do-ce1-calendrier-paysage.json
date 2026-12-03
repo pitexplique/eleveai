@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léna, l'apicultrice, s'occupe des abeilles. Sur son calendrier, elle note quand elle visite les ruches.",
+  "01-semaine": "Une semaine, c'est sept jours : lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche.",
+  "02-mois": "Un mois, c'est une page du calendrier. Le mois de mai a trente et un jours.",
+  "03-annee": "Une année, c'est douze mois, de janvier à décembre.",
+  "04-question": "Question ! Léna visite les ruches le mardi neuf mai. Elle revient une semaine plus tard. Quel jour ? A : mercredi dix. B : mardi seize. C : mardi quatorze. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Une semaine, c'est sept jours : neuf plus sept, seize. Et c'est encore un mardi !",
+  "05-question": "Question ! Aujourd'hui, c'est vendredi. Quel jour serons-nous après-demain ? A : samedi. B : lundi. C : dimanche. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Demain, c'est samedi. Après-demain, c'est dimanche.",
+  "06-appris": "Une semaine, c'est sept jours. Une année, c'est douze mois. Le calendrier m'aide à compter les jours.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

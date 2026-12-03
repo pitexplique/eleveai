@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis chez Aline, l'horlogère. Elle répare les horloges. Aujourd'hui, elle m'apprend à lire l'heure !",
+  "01-aiguilles": "Une horloge a deux aiguilles. La petite aiguille montre les heures. La grande aiguille montre les minutes.",
+  "02-pile": "Quand la grande aiguille est sur le douze, c'est l'heure pile. La petite est sur le trois : il est trois heures.",
+  "03-demie-quart": "Grande aiguille sur le six : trois heures trente, c'est trois heures et demie. Grande aiguille sur le trois : trois heures quinze, c'est trois heures et quart.",
+  "04-question": "Question ! Quelle heure indique l'horloge ? A : douze heures. B : sept heures. C : sept heures trente. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La grande aiguille est sur le douze : c'est l'heure pile. La petite est sur le sept : sept heures.",
+  "05-question": "Question ! La grande aiguille est sur le neuf. La petite est presque sur le quatre. Quelle heure est-il ? A : quatre heures quinze. B : quatre heures quarante-cinq. C : trois heures quarante-cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Presque sur le quatre, ça veut dire : pas encore quatre heures. Il est trois heures quarante-cinq.",
+  "06-appris": "La petite aiguille donne les heures, la grande les minutes. Grande aiguille sur le douze : l'heure pile. Sur le trois : quinze. Sur le six : trente. Sur le neuf : quarante-cinq.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

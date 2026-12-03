@@ -29,7 +29,7 @@ Règles suivies :
 ⚠ `ce1_duree_calendrier` (07) : le coach note qu'au CE1, le calendrier relève de « Questionner le monde » ; la micro existe
 et attend une vidéo, on la fait donc.
 
-État : ⏳ SOUMIS à Frédéric le 03/12/2026. ⛔ Aucun WAV ni rendu avant son « go ».
+État : ✅ VALIDÉ par Frédéric (« go » du 03/12/2026). Socle : 26 JSON, 195 WAV, instants, séries `margo-do-ce1[-paysage]`, dessins `films/margo-dessins-ce1-temps.js`.
 
 Séries prévues : `margo-do-ce1` (shorts) et `margo-do-ce1-paysage`. YouTube : une paire par jour, du 25/02/2028 au 08/03/2028
 (réservé dans `dates-youtube-reservees.md` le 03/12, juste après le lot 3).

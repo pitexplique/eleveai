@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Rose, la confiturière, fait de la confiture de fraises. Elle surveille l'horloge : la cuisson doit être parfaite !",
+  "01-depart": "Elle met les fraises à cuire à dix heures trente. La cuisson dure quarante-cinq minutes.",
+  "02-heure-pile": "Pour trouver l'heure de la fin, je vais d'abord jusqu'à l'heure pile : de dix heures trente à onze heures, trente minutes.",
+  "03-reste": "Il reste quarante-cinq moins trente : quinze minutes. Onze heures, plus quinze minutes : onze heures quinze !",
+  "04-question": "Question ! Les pots refroidissent pendant trente minutes, à partir de onze heures quinze. À quelle heure sont-ils froids ? A : onze heures trente. B : douze heures quinze. C : onze heures quarante-cinq. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quinze minutes, plus trente minutes : quarante-cinq. Onze heures quarante-cinq !",
+  "05-question": "Question ! Rose livre les pots à quatre heures de l'après-midi. Comment l'écrit-on ? A : seize heures. B : quatorze heures. C : quatre heures. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! L'après-midi, j'ajoute douze : quatre plus douze, seize. Seize heures !",
+  "06-appris": "Pour trouver l'heure de la fin, je vais d'abord jusqu'à l'heure pile. Puis j'ajoute ce qui reste.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

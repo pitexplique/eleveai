@@ -1,0 +1,7 @@
+{
+  "00-accroche": "Salut ! Mon train a des wagons numérotés : cinq, sept, huit, deux.",
+  "01-question": "Question ! Quel numéro porte le deuxième wagon ? A : deux. B : cinq. C : sept. Mets pause, et choisis !",
+  "01b-reponse": "Réponse C ! Depuis la locomotive : le premier porte le cinq, le deuxième porte le sept. Le numéro deux, c'est le dernier wagon !",
+  "02-commentaire": "À toi : quel numéro porte le troisième wagon ? Dis-le à voix haute, ou réponds en commentaire !",
+  "03-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

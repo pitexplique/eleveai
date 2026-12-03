@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Karim répare des vélos. Sa pendule est réparée, mais il doit remettre les aiguilles à l'heure !",
+  "01-pile": "Pour neuf heures, je mets d'abord la grande aiguille sur le douze. Puis la petite aiguille sur le neuf.",
+  "02-demie": "Pour neuf heures trente, la grande aiguille va sur le six. La petite avance aussi : elle est à mi-chemin, entre le neuf et le dix.",
+  "03-quarts": "Pour neuf heures quinze, la grande aiguille est sur le trois. Pour neuf heures quarante-cinq, elle est sur le neuf.",
+  "04-question": "Question ! Karim veut deux heures. Quelle pendule est bien réglée ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! La grande aiguille sur le douze, la petite sur le deux. Sur la B, les aiguilles sont échangées !",
+  "05-question": "Question ! Pour sept heures trente, la grande aiguille est sur le six. Où va la petite ? A : entre le sept et le huit. B : sur le sept. C : entre le six et le sept. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Après sept heures, la petite aiguille avance vers le huit. À sept heures trente, elle est au milieu.",
+  "06-appris": "Je place d'abord la grande aiguille : sur le douze, le trois, le six ou le neuf. Puis la petite, qui avance doucement vers l'heure suivante.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

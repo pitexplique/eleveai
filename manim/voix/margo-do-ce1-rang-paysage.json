@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Mila, la palefrenière, s'occupe des chevaux. Ils sont rangés dans des boxes, les uns à côté des autres.",
+  "01-depart": "Pour dire une place, je choisis d'abord d'où je compte. Ici, je compte depuis la porte.",
+  "02-compter": "Premier, deuxième, troisième : le cheval blanc est dans le troisième box.",
+  "03-autre-bout": "Mais depuis l'autre bout : premier, deuxième, troisième, quatrième. Le même cheval est le quatrième ! La place dépend d'où je pars.",
+  "04-question": "Question ! Depuis la porte, quel cheval est dans le cinquième box ? A : le noir. B : le roux. C : le gris. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Depuis la porte : premier, deuxième, troisième, quatrième, cinquième. C'est le roux !",
+  "05-question": "Question ! Il y a six boxes. Depuis la porte, le dernier box est le… A : premier. B : septième. C : sixième. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Il y a six boxes : le dernier est le sixième.",
+  "06-appris": "Pour trouver une place, je choisis d'où je pars. Puis je compte : premier, deuxième, troisième…",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

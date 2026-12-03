@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Sonia, la mécanicienne, répare une voiture. Elle note l'heure du début et l'heure de la fin.",
+  "01-debut-fin": "Elle commence à quatorze heures. Elle finit à seize heures.",
+  "02-compter": "Pour trouver la durée, je compte du début à la fin. De quatorze à quinze heures, une heure. De quinze à seize heures, une heure. En tout : deux heures.",
+  "03-minutes": "Avec les minutes, c'est pareil : de dix heures à dix heures quinze, il passe quinze minutes.",
+  "04-question": "Question ! Sonia change un pneu de neuf heures à neuf heures trente. Combien de temps ? A : une heure. B : trente minutes. C : neuf heures trente. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! De neuf heures à neuf heures trente : trente minutes. Neuf heures trente, c'est l'heure de la fin, pas la durée !",
+  "05-question": "Question ! La voiture rouge : de quatorze heures trente à seize heures. La voiture bleue : de huit heures à neuf heures. Quelle réparation a duré le plus longtemps ? A : la rouge. B : la bleue. C : pareil. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! La rouge : de quatorze heures trente à quinze heures, trente minutes ; puis une heure jusqu'à seize heures. Une heure trente minutes, c'est plus qu'une heure.",
+  "06-appris": "Pour trouver une durée, je compte de l'heure du début à l'heure de la fin. Et je passe par l'heure pile.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

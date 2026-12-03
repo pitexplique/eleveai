@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je fais la queue chez Lucie, la poissonnière. Elle sert les clients chacun leur tour.",
+  "01-rang": "Je suis le cinquième de la file.",
+  "02-devant": "Combien de personnes devant moi ? Pas cinq ! Je ne me compte pas : un, deux, trois, quatre. Cinq moins un, quatre.",
+  "03-a-l-envers": "Et à l'envers : s'il y a trois personnes devant toi, tu es le quatrième. Trois plus un, quatre !",
+  "04-question": "Question ! Tom est le huitième de la file. Combien de personnes devant lui ? A : huit. B : neuf. C : sept. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Tom ne se compte pas : huit moins un, sept personnes.",
+  "05-question": "Question ! Six personnes sont devant Jade. Quelle est sa place ? A : septième. B : cinquième. C : sixième. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Six devant, plus Jade elle-même : six plus un, sept. Elle est septième !",
+  "06-appris": "Si je suis le cinquième, il y a quatre personnes devant moi : je ne me compte pas.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

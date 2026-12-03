@@ -1,0 +1,21 @@
+{
+  "voix": "margo-do-ce1-{ep}-short",
+  "sons": "public/sons/margo-do-ce1-{ep}-short",
+  "sortie": "manim/sorties/margo-do/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-do-ce1-{ep}-short",
+  "episodes": {
+    "heure": "01",
+    "aiguilles": "02",
+    "matin-soir": "03",
+    "heures-minutes": "04",
+    "duree-ecoulee": "05",
+    "ajouter-durees": "06",
+    "calendrier": "07",
+    "duree-defi": "08",
+    "ordinaux": "09",
+    "rang": "10",
+    "file": "11",
+    "devant": "12",
+    "motif": "13"
+  }
+}
