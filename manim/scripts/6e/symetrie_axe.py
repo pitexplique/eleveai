@@ -250,7 +250,7 @@ class SymetrieAxe6e(PaysageSymetrie6e):
                              ["Combien d'axes de symétrie", "a un carré ?"],
                              [self.choix("2 axes"), self.choix("1 seul axe"), self.choix("4 axes")], 2,
                              ["Les 2 droites qui passent", "par les milieux des côtés,", "et les 2 diagonales."],
-                             0.05, mot_q="Combien", hooks={0: h0}, autres_r=apres)
+                             -0.35, mot_q="Combien", hooks={0: h0}, autres_r=apres)
 
     # ── 06 : le piège (la diagonale du rectangle) ───────────────────────────
     def ecran_piege(self):
@@ -306,7 +306,7 @@ class SymetrieAxe6e(PaysageSymetrie6e):
                              ["Combien d'axes de symétrie", "a un rectangle", "qui n'est pas un carré ?"],
                              [self.choix("4 axes"), self.choix("2 axes"), self.choix("0 axe")], 1,
                              ["Les 2 droites des milieux.", "Pas les diagonales."],
-                             0.05, mot_q="Combien", hooks={0: h0}, autres_r=apres)
+                             -0.2, mot_q="Combien", hooks={0: h0}, autres_r=apres)
 
     # ── 08 : le défi (carré + triangle + rectangle) ─────────────────────────
     def pieces_defi(self):
