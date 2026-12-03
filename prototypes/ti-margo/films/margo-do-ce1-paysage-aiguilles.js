@@ -93,16 +93,16 @@ FILMS['aiguilles']=function(outils){
     if(T>=q2){ /* question 2 : 7 h 30, où va la petite aiguille ? */
       atelierDo2PE(c,{roues:false}); const enR=T>=r2;
       const v=enR?douxE(entreE(T,tAvance2r,tMilieu2r)):0;
-      horlogeDO(c,155,345,225,{...PEND,nh:enR?7+.5*v:7,nm:6,vis:{h:enR&&T>=tApres2r?Math.min(1,(T-tApres2r)/.5):0},
+      horlogeDO(c,175,335,210,{...PEND,nh:enR?7+.5*v:7,nm:6,vis:{h:enR&&T>=tApres2r?Math.min(1,(T-tApres2r)/.5):0},
         lueur:{m:!enR&&T>=tGrQ2?1:0,h:enR?1:0},nb:{6:!enR&&T>=tSixQ2?1:0,7:enR&&T>=tSept2r&&T<tHuit2r?1:0,8:enR&&T>=tHuit2r?1:0}});
-      if(T>=tTrenteQ2) etiquetteME(c,H(7,30),155,42,70,{z:zoom(T,tTrenteQ2,.45),coul:ROSE,lueur:enR&&T>=tTrente2r?1:0});
-      if(!enR&&T>=tOuQ2) rondNombreE(c,'?',155,655,46,{z:zoom(T,tOuQ2,.5),coul:ORANGE});
-      if(enR&&T>=tMilieu2r) etiquetteME(c,'au milieu',155,660,52,{z:zoom(T,tMilieu2r,.45),coul:BLEU});
+      if(T>=tTrenteQ2) etiquetteME(c,H(7,30),175,62,70,{z:zoom(T,tTrenteQ2,.45),coul:ROSE,lueur:enR&&T>=tTrente2r?1:0});
+      if(!enR&&T>=tOuQ2) rondNombreE(c,'?',175,632,46,{z:zoom(T,tOuQ2,.5),coul:ORANGE});
+      if(enR&&T>=tMilieu2r) etiquetteME(c,'au milieu',175,632,52,{z:zoom(T,tMilieu2r,.45),coul:BLEU});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : 2 h, trois pendules A B C */
       atelierDo2PE(c,{roues:false}); const enR=T>=r1;
-      const POS=[[60,195],[340,195],[200,495]];
+      const POS=[[45,195],[345,195],[200,495]];
       if(T>=tDeuxQ1) etiquetteME(c,H(2),420,495,70,{z:zoom(T,tDeuxQ1,.45),coul:ROSE});
       [{h:2,m:30},{nh:12,nm:2},{h:2,m:0}].forEach((o,k)=>{ const [x,y]=POS[k], t=[tAQ1,tBQ1,tCQ1][k];
         const bon=k===2&&enR&&T>=tC1; if(bon){ c.fillStyle='rgba(255,212,59,.6)'; c.beginPath(); c.arc(x,y,140,0,7); c.fill(); }
@@ -111,7 +111,7 @@ FILMS['aiguilles']=function(outils){
         horlogeDO(c,x,y,115,{...PEND,...o,lueur:lu,nb:k===2&&enR&&T<tB1r?{12:T>=tDouze1r&&T<tPet1r?1:0,2:T>=tDeux1r?1:0}:{}});
         const [lx,ly]=k<2?[x,y+160]:[x-170,y];
         if(T>=t-.1) ecrire(c,['A','B','C'][k],lx,ly,64*(T>=t?zoom(T,t,.4):1),FONCE); });
-      if(enR&&T>=tEch1r) etiquetteME(c,'échangées',340,35,44,{z:zoom(T,tEch1r,.45),coul:ORANGE});
+      if(enR&&T>=tEch1r) etiquetteME(c,'échangées',345,40,44,{z:zoom(T,tEch1r,.45),coul:ORANGE});
       if(!enR&&T>=tQuelQ1) rondNombreE(c,'?',420,640,46,{z:zoom(T,tQuelQ1,.5),coul:ORANGE});
       tab.maj(); return; }
 
@@ -153,10 +153,10 @@ FILMS['aiguilles']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Karim veut deux heures.'),qa('Quelle pendule'),qa('est bien réglée ?')];
-  qa.jusque('Mets'); const pause1=[qa('Mets pause, et choisis !')];
-  qb('Question !'); const phrase2=[qb('Pour sept heures trente,'),qb('la grande aiguille'),qb('est sur le six.'),qb('Où va la petite ?')];
-  qb.jusque('Mets'); const pause2=[qb('Mets pause, et choisis !')];
+  qa('Question !'); const phrase1=[qa('Karim veut'),qa('deux heures.'),qa('Quelle pendule'),qa('est bien réglée ?')];
+  qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
+  qb('Question !'); const phrase2=[qb('Pour sept'),qb('heures trente,'),qb('la grande aiguille'),qb('est sur le six.'),qb('Où va la petite ?')];
+  qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse C !'); const rb=dit('05b-reponse'); rb('Réponse A !');
   const questions=[
