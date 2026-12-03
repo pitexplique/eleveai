@@ -20,6 +20,9 @@ from circonscrit_6e_commun import *  # noqa: E402,F403
 from circonscrit_6e_commun import _n, _u  # noqa: E402
 
 
+BAS_O = np.array([0.5, -0.87, 0])
+
+
 class CirconscritConcourantes6e(PaysageCirconscrit6e):
     nom_voix = "6e-circonscrit-concourantes"
     fichier_marques = "circonscrit_concourantes_marques.json"
@@ -82,9 +85,12 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.play(VGroup(mt, qm).animate.shift(LEFT * 1.6 + UP * 0.2), run_time=0.5)
         self.attendre_voix()
 
+    # (relecture -ql) la lettre O sous O, un peu à droite : entre la médiatrice de [AB] et le pointillé OB
     # ── la figure des écrans 02 → 04 ────────────────────────────────────────
     def fig_tri(self):
-        a, b, c = P(-5.9, -1.9), P(-1.0, -1.5), P(-3.6, 2.5)
+        # triangle QUELCONQUE : s'il est presque équilatéral, chaque médiatrice passe par le sommet d'en face
+        # et les pointillés OA, OB, OC se cachent sous les médiatrices.
+        a, b, c = P(-5.75, -1.4), P(-0.55, -1.6), P(-4.75, 2.5)
         return a, b, c, centre_3(a, b, c)
 
     # ── 02 : la médiatrice de [AB], au compas ───────────────────────────────
@@ -135,7 +141,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.col(l2, 1.2, xl)
         self.play(FadeIn(l2[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("coupent en un point O")
-        po = centre_o(o, DR, 38)
+        po = centre_o(o, BAS_O, 38)
         self.play(FadeIn(l2[1], shift=UP * 0.1), FadeIn(po, scale=1.8), run_time=0.4)
         self.au_mot("O A égale O B")
         sa, sb, sc = pointille(o, a), pointille(o, b), pointille(o, c)
@@ -156,7 +162,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         a, b, c, o = self.fig_tri()
         sa, sc = pointille(o, a), pointille(o, c)
         self.add(self.tentes(a, b, c, 0.5), med_par(o, a, b, 1.6, 1.3), med_par(o, b, c, 1.5, 1.6, MED2_C),
-                 sa, sc, centre_o(o, DR, 38))
+                 sa, sc, centre_o(o, BAS_O, 38))
         xl = 0.3
         self.au_mot("Alors O A égale O C")
         l1 = self.t("Alors OA = OC :", 40, MED3_C)
@@ -166,7 +172,7 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
         self.au_mot("O est aussi sur la médiatrice")
         l2 = self.bloc(["O est aussi sur la", "médiatrice de [AC]."], 34, MED3_C)
         self.col(l2, 1.35, xl)
-        m3 = med_par(o, a, c, 1.5, 1.6, MED3_C)
+        m3 = med_par(o, a, c, 0.7, 1.6, MED3_C)
         self.play(FadeIn(l2, shift=UP * 0.1), Create(Line(a, c, color=TRI_C, stroke_width=5)), run_time=0.4)
         self.play(Create(m3), run_time=0.5)
         self.au_mot("Les trois médiatrices passent")
@@ -245,8 +251,8 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
     def ecran_question2(self):
         self.clear()
         self.add_mascotte()
-        o = P(-4.2, 1.15)
-        a, b, c = sur_cercle(o, 1.6, 210), sur_cercle(o, 1.6, -30), sur_cercle(o, 1.6, 95)
+        o = P(-4.0, 0.7)
+        a, b, c = sur_cercle(o, 2.2, 210), sur_cercle(o, 2.2, -30), sur_cercle(o, 2.2, 90)
         tri = tri_nomme(a, b, c, DL, DR, UL, 26)
         po = centre_o(o, DR, 26)
         oa = pointille(o, a)
@@ -255,18 +261,18 @@ class CirconscritConcourantes6e(PaysageCirconscrit6e):
             sc.play(FadeIn(tri), FadeIn(po), run_time=0.4)
 
         def h2(sc):
-            sc.play(Create(oa), FadeIn(etiquette_seg("5 m", o, a, 28, RAY_C, cote=-1, buff=0.1)), run_time=0.35)
+            sc.play(Create(oa), FadeIn(etiquette_seg("5 m", o, o + (a - o) * 0.55, 28, RAY_C, cote=-1, buff=0.1)), run_time=0.35)
 
         def apres(sc):
-            sc.play(Create(pointille(o, c)), FadeIn(etiquette_seg("5 m", o, c, 28, RAY_C, cote=1, buff=0.1)),
+            sc.play(Create(pointille(o, c)), FadeIn(etiquette_seg("5 m", o, o + (c - o) * 0.55, 28, RAY_C, cote=-1, buff=0.1)),
                     run_time=0.45)
 
         self.question_cercle("07-question", "07b-reponse",
-                             ["O est le point commun des", "médiatrices du triangle",
-                              "ABC. OA = 5 m.", "Combien mesure OC ?"],
+                             ["O est le point commun", "des médiatrices du",
+                              "triangle ABC. OA = 5 m.", "Combien mesure OC ?"],
                              [self.choix("5 m"), self.choix("10 m"), self.choix("2,5 m")], 0,
                              ["O est à égale distance des", "trois sommets :", "OC = OA, 5 m."],
-                             -0.65, mot_q="O est le point commun", hooks={0: h0, 2: h2}, autres_r=apres)
+                             -1.2, mot_q="O est le point commun", hooks={0: h0, 2: h2}, autres_r=apres)
 
     # ── 08 : le défi (la corde du mât) ──────────────────────────────────────
     def fig_defi(self):
