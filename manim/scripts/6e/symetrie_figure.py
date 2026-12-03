@@ -21,6 +21,22 @@ from symetrie_6e_commun import *  # noqa: E402,F403
 CM = 0.4   # 1 cm sur le dessin = 0,4 unité (le cercle de 3 cm)
 
 
+def coller_ponct(lg, i):
+    """La ponctuation lg[i] collée au morceau d'avant (une virgule descend sous la ligne de base), la suite
+    de la ligne suit (aperçu du 03/12 : « A' ˏ B' » flottait)."""
+    p, c = lg[i - 1], lg[i]
+    dx = p.get_right()[0] + 0.03 - c.get_left()[0]
+    for m in lg[i:]:
+        m.shift(RIGHT * dx)
+    if c.original_text == ",":
+        c.shift(DOWN * c.height * 0.45)
+    if i + 1 < len(lg):
+        dx2 = c.get_right()[0] + 0.22 - lg[i + 1].get_left()[0]
+        for m in lg[i + 1:]:
+            m.shift(RIGHT * dx2)
+    return lg
+
+
 def perp_img(a, xa, sw=4):
     """La perpendiculaire de construction de a à son image (axe vertical x = xa)."""
     return perp_pointillee(a, refl_x(a, xa), sw=sw)
@@ -38,8 +54,8 @@ class SymetrieFigure6e(PaysageSymetrie6e):
     ceinture = "verte"
 
     # le triangle de l'écran « sommets / relier » : axe x = XA, sommets à gauche
-    XA = -2.5
-    TRI = (P(-5.6, 1.7), P(-3.4, 0.9), P(-4.9, -1.5))
+    XA = -2.75   # décalé de 0,25 à gauche : A' ne touche plus la colonne (aperçu du 03/12)
+    TRI = (P(-5.85, 1.7), P(-3.65, 0.9), P(-5.15, -1.5))
     NOMS = ("A", "B", "C")
     SENS = (UP, UP, DOWN)
 
@@ -134,7 +150,8 @@ class SymetrieFigure6e(PaysageSymetrie6e):
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.4)
         ims = self.images_tri()
         perps = [perp_img(p, xa) for p in self.TRI]
-        l3 = self.ligne([("A'", IMG_C), (",", WHITE), ("B'", IMG_C), ("et", WHITE), ("C'", IMG_C)], 42, buff=0.22)
+        l3 = coller_ponct(self.ligne([("A'", IMG_C), (",", WHITE), ("B'", IMG_C), ("et", WHITE), ("C'", IMG_C)], 42,
+                                     buff=0.22), 1)
         self.col(l3, 0.1, xl)
         for i, mot in enumerate(("A prime", "B prime", "C prime")):
             self.au_mot(mot)
@@ -222,7 +239,7 @@ class SymetrieFigure6e(PaysageSymetrie6e):
         self.clear()
         self.add_mascotte()
         xa = -3.4
-        ax = axe_v(xa, -0.5, 3.2, nom="d")
+        ax = axe_v(xa, 0.2, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         pts = (P(xa - 2.3, 2.5), P(xa - 0.6, 1.9), P(xa - 1.8, 0.3))
         tri = poly(pts, FIG_C, 0.35, 5)
         qm = hors_audit(Text("?", font_size=56, color=JAUNE_TITRE, weight=BOLD)).move_to(
@@ -261,12 +278,13 @@ class SymetrieFigure6e(PaysageSymetrie6e):
         xl = 0.9
         self.au_mot("On relie A prime à B prime")
         s1 = segment(q[0], q[1], IMG_C, 7)
-        l1 = self.ligne([("On relie", WHITE), ("A'", IMG_C), ("à", WHITE), ("B'", IMG_C), (",", WHITE)], 38)
+        l1 = coller_ponct(self.ligne([("On relie", WHITE), ("A'", IMG_C), ("à", WHITE), ("B'", IMG_C), (",", WHITE)], 38), 4)
         self.col(l1, 2.0, xl)
         self.play(Create(s1), FadeIn(l1, shift=UP * 0.1), run_time=0.45)
         self.au_mot("parce que A est relié à B")
         sab = segment(quad[0], quad[1], VERT_OK, 8)
-        l2 = self.ligne([("parce que", WHITE), ("A", FIG_C), ("est relié à", WHITE), ("B", FIG_C), (".", WHITE)], 38)
+        l2 = coller_ponct(self.ligne([("parce que", WHITE), ("A", FIG_C), ("est relié à", WHITE), ("B", FIG_C), (".", WHITE)],
+                                     38), 4)
         self.col(l2, 1.2, xl)
         self.play(Create(sab), FadeIn(l2, shift=UP * 0.1), run_time=0.45)
         self.bring_to_front(pts, ims)
@@ -288,13 +306,14 @@ class SymetrieFigure6e(PaysageSymetrie6e):
         self.clear()
         self.add_mascotte()
         xa = -3.5
-        ax = axe_v(xa, -0.6, 3.2, nom="d")
+        ax = axe_v(xa, 0.25, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         r = 3 * CM
         o = P(xa - 1.9, 1.35)
         c = Circle(radius=r, stroke_color=FIG_C, stroke_width=5, fill_color=FIG_C, fill_opacity=0.15).move_to(o)
         po = Dot(o, radius=0.07, color=FIG_C)
         ray = Line(o, o + RIGHT * r * 0.6 + DOWN * r * 0.8, stroke_color=FIG_C, stroke_width=4)
-        lr = hors_audit(Text("3 cm", font_size=26, color=EGAL_C, weight=BOLD)).next_to(c, DOWN, buff=0.12)
+        lr = hors_audit(Text("3 cm", font_size=26, color=EGAL_C, weight=BOLD)).move_to(o + LEFT * 0.5 + DOWN * 0.38)
+        # dans le cercle, à gauche du rayon : la réponse s'écrit dessous (aperçu du 03/12)
         qm = hors_audit(Text("?", font_size=56, color=JAUNE_TITRE, weight=BOLD)).move_to(refl_x(o, xa))
 
         def h0(sc):
@@ -308,7 +327,7 @@ class SymetrieFigure6e(PaysageSymetrie6e):
             sc.play(FadeOut(qm), Create(perp_img(o, xa, 3)), FadeIn(Dot(o2, radius=0.07, color=IMG_C), scale=2),
                     run_time=0.4)
             c2 = Circle(radius=r, stroke_color=IMG_C, stroke_width=5, fill_color=IMG_C, fill_opacity=0.15).move_to(o2)
-            l2 = hors_audit(Text("3 cm", font_size=26, color=EGAL_C, weight=BOLD)).next_to(c2, DOWN, buff=0.12)
+            l2 = hors_audit(Text("3 cm", font_size=26, color=EGAL_C, weight=BOLD)).move_to(o2 + RIGHT * 0.5 + DOWN * 0.38)
             sc.play(Create(c2), FadeIn(l2), run_time=0.6)
 
         self.question_cercle("07-question", "07b-reponse",
@@ -378,8 +397,8 @@ class SymetrieFigure6e(PaysageSymetrie6e):
         self.play(Create(poly(qc, IMG_C, 0.35, 4)), run_time=0.35)
         self.bring_to_front(dc)
         self.au_mot("3 plus 4")
-        l4 = self.ligne([("3 + 4", BLEU_D), ("= 7 points", VERT_OK)], 42, buff=0.25)
-        self.col(l4, -0.75, xl - 0.3)
+        l4 = self.ligne([("3 + 4", BLEU_D), ("= 7 points", VERT_OK)], 40, buff=0.25)
+        self.col(l4, -0.75, xl - 0.1)   # pas collé au carré image (aperçu du 03/12)
         self.play(FadeIn(l4[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("7 points")
         self.play(FadeIn(l4[1], shift=UP * 0.1), Indicate(VGroup(dt, dc), color=VERT_OK, scale_factor=1.3),
