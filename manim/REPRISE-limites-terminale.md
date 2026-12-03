@@ -1231,7 +1231,25 @@ famille. Citer 6 sans cette phrase, c'est annoncer une série presque finie.
      `from lim_ecrans import …` des 14 `lim_*.py`, puis `ROUGE_ERREUR` → `ROUGE_LIM` dans
      les épisodes. ⛔ **Pas une redéfinition après `from charte import *`** : l'étoile
      écrase, et la couleur reviendrait au rouge sans un mot.
-   · ⚠️ **La question qui reste au chef** : les autres séries suivent-elles ?
+   · ✅ **TRANCHÉ PAR LE CHEF LE 03/12 : LE CORAIL RESTE CONFINÉ AUX LIMITES.** On fait le
+     `ROUGE_LIM` ci-dessus, **et rien d'autre**. ⛔ `manim/charte.py` ne se touche pas.
+   · ⭐⭐ **SA MESURE, ET ELLE TRANCHE SEULE** : `ROUGE_ERREUR` est lu par **4 198
+     occurrences dans 949 fichiers**, de la 3ᵉ à la terminale, **la plupart déjà rendues et
+     EN LIGNE**. Changer `charte.py` ne changerait aucune vidéo publiée — ce sont des
+     fichiers, ils ne bougent pas — mais **tout rendu futur de tout le catalogue** sortirait
+     dans une autre couleur que ses sœurs déjà servies. ⛔ **Ce n'est pas une correction,
+     c'est un changement de charte**, et il touche le travail du poste 1.
+   · ⭐ **La limite, dite en une phrase** : *on mesure partout, on n'écrit que dans son
+     territoire.* C'est la même qui a AUTORISÉ la CAUSE D (§ 13.5.2) — `lim_ecrans_short.py`
+     ne sert aucune vidéo en ligne, `charte.py` est le cas inverse.
+   · ⏳ **La PORTÉE est une question pour Frédéric, et le chef la lui porte** avec les deux
+     contrastes et les 949 fichiers. ⛔ **Pas pour nous, et pas une deuxième fois** : il a
+     jugé une couleur sur un écran ; décider que tout le catalogue bascule est une décision
+     de **marque**, et elle fabrique **deux rouges dans le catalogue** le temps que les
+     anciennes séries soient re-rendues.
+   · ⛔⛔ **ET LE `ROUGE_LIM` N'EST PAS FAIT NON PLUS** : le message suivant du chef dit
+     *« Ne touche aucune source, aucun socle, aucun rendu »* d'ici samedi. Entre deux de ses
+     messages, **le plus récent gagne**. C'est le premier geste de samedi.
 
 2. ⭐ **TOUT S'ARRÊTE JUSQU'À SAMEDI MATIN, ET IL TESTE LES 12 LUI-MÊME.**
 
@@ -1279,6 +1297,18 @@ une vidéo absente.
 > question sur l'ordre des 8 HD, écrite avant que Frédéric n'arrête tout. **Les deux se
 > sont croisés.** Je ne les ai donc PAS exécutés — on ne choisit pas en silence entre deux
 > consignes qui se contredisent — mais ils valent, et samedi reprend dessus.
+>
+> ✅ **Et le chef a confirmé, puis ANNULÉ son ordre de reprise** : *« Vas-y : lot B, puis
+> les rendus d'e6, s1 et s2 » est annulé. Pas suspendu, annulé : quand on reprendra samedi,
+> ce sera sur un ordre neuf, écrit après ce qu'il aura dit des douze — pas sur celui-là
+> repêché.* ⛔⛔ **Ne pas repêcher cet ordre-là samedi.** Sa cause, dans ses mots : sa
+> propre condition (c) interdisait ce que son message autorisait, et il ne l'avait pas
+> appliquée à l'arrêt qu'il venait d'apprendre.
+>
+> ⭐⭐⭐ **ET LA PORTE QU'IL EN A TIRÉE, QUI VAUT POUR TOUTES LES SÉRIES** : *« un ordre que
+> j'écris porte désormais l'heure de ce que j'avais lu en l'écrivant »*. Un brief se périme
+> **entre sa rédaction et sa lecture**, et celui qui l'a écrit n'apprend jamais qu'il a été
+> sauté — **sauf si celui qui le reçoit signale au lieu de choisir**.
 
 1. ⭐⭐ **UN ÉPISODE PART AU HD DÈS QU'IL REMPLIT TROIS CONDITIONS**, sans attendre que les
    autres lots soient finis : (a) tous ses défauts corrigés ; (b) **ses écrans relus à
