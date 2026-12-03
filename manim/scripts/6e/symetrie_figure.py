@@ -28,8 +28,13 @@ def coller_ponct(lg, i):
     dx = p.get_right()[0] + 0.03 - c.get_left()[0]
     for m in lg[i:]:
         m.shift(RIGHT * dx)
+    # (HD du 03/12) La ligne centre chaque morceau en hauteur : la virgule et le point flottaient à mi-hauteur
+    # (« A'ʻ B' », « B· »). On les pose sur la LIGNE DE BASE du morceau d'avant (A', B', B : sans jambage).
+    base = p.get_bottom()[1]
     if c.original_text == ",":
-        c.shift(DOWN * c.height * 0.45)
+        c.shift(UP * (base + c.height * 0.45 - c.get_top()[1]))
+    else:
+        c.shift(UP * (base - c.get_bottom()[1]))
     if i + 1 < len(lg):
         dx2 = c.get_right()[0] + 0.22 - lg[i + 1].get_left()[0]
         for m in lg[i + 1:]:
@@ -336,7 +341,7 @@ class SymetrieFigure6e(PaysageSymetrie6e):
                               self.choixn(["un cercle", "de rayon 6 cm"], 27),
                               self.choixn(["un cercle", "de même centre"], 27)], 0,
                              ["Le centre a son image,", "le rayon ne change pas : 3 cm."],
-                             0.05, mot_q="On veut le symétrique", hooks={0: h0, 1: h1}, autres_r=apres)
+                             -0.2, mot_q="On veut le symétrique", hooks={0: h0, 1: h1}, autres_r=apres)
 
     # ── 08 : le défi (triangle + carré) ─────────────────────────────────────
     def fig_defi(self):
