@@ -11,7 +11,7 @@ Modèles : `REPRISE-ti-margo-problemes-ce1-ce2.md`, `REPRISE-ti-margo-ce1-calcul
 | 1 | Nombres entiers ≤ 1 000 | `ce1_entier_*` | 13 | `SCRIPTS-ti-margo-ce1-nombres.md` | `margo-ent-ce1[-paysage]` | 30/12/2027 → 11/01/2028 (réservé) |
 | 2 | Fractions | `ce1_fraction_*` | 13 | `SCRIPTS-ti-margo-ce1-fractions.md` | `margo-fra-ce1[-paysage]` | 22/01 → 03/02/2028 (réservé ; 12/01 → 21/01 = 6e fin) |
 | 3 | Longueurs + masses | `ce1_longueur_*`, `ce1_masse_soupeser`, `ce1_masse_comparer` | 11 | `SCRIPTS-ti-margo-ce1-longueurs-masses.md` | `margo-lm-ce1[-paysage]` | 14/02 → 24/02/2028 (réservé) |
-| 4 | Durées + ordinaux | `ce1_duree_*`, `ce1_ordinal_*` | 13 | | | |
+| 4 | Durées + ordinaux | `ce1_duree_*` (8), `ce1_ordinal_*` (5) | 13 | `SCRIPTS-ti-margo-ce1-durees-ordinaux.md` | `margo-do-ce1[-paysage]` | 25/02 → 08/03/2028 (réservé) |
 | 5 | Repérage + droites et segments | `ce1_espace_*`, `ce1_reperage_*`, `ce1_droite_*` | 13 | | | |
 | 6 | Figures planes et angles | `ce1_figure_*`, `ce1_angle_*` | 10 | | | |
 | 7 | Solides + algorithmique | `ce1_solide_*`, `ce1_algo_*` | 10 | | | |
@@ -71,4 +71,8 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   de 10-11 et tester les liens. NB : `brancher-videos-coach.mjs --remplacer` ne les marque pas « ↻ » (essai à blanc du 03/12) : vérifier, sinon une
   mise à jour ciblée de ces 4 lignes. Le chef d'orchestre réveille la session après le push.
 
+- [x] 03/12 : voix du lot 4 (durées + ordinaux, 13 micros, 39 questions : 13 A / 13 B / 13 C vérifié par script) écrites, SOUMISES à Frédéric.
+  Épisodes : 01 heure, 02 aiguilles, 03 matin-soir, 04 heures-minutes, 05 duree-ecoulee, 06 ajouter-durees, 07 calendrier, 08 duree-defi,
+  09 ordinaux, 10 rang, 11 file, 12 devant, 13 motif (dossiers R2 `<num>-ce1-<ep>` libres, vérifié). YouTube 25/02 → 08/03/2028 réservé.
+  ⛔ Aucun WAV ni rendu avant son « go ». Ensuite : `ce1-fin/md2json-do.py` (copie de md2json-lm.py), voix, socle, filles (2 au plus), file HD.
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
