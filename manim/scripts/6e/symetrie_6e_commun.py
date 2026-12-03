@@ -276,11 +276,49 @@ def croix_rouge(c, t=0.45, sw=10):
                   Line(c + P(-t, t), c + P(t, -t), stroke_color=ROUGE_ERREUR, stroke_width=sw))
 
 
+def _base_ligne(t):
+    """Ligne de base d'une ligne de texte (Text, ou VGroup de Text pour une ligne coupée) : le bas de la
+    première lettre sans jambage."""
+    parts = [t] if isinstance(t, Text) else [m for m in t.submobjects if isinstance(m, Text)]
+    for p in parts:
+        lettres = [c for c in getattr(p, "text", "") if not c.isspace()]
+        if len(lettres) != len(p.submobjects):
+            continue
+        for m, c in zip(p.submobjects, lettres):
+            if c not in "gjpqyçQ,;()[]/|'’":
+                return m.get_bottom()[1]
+    return t.get_bottom()[1]
+
+
+def regulariser_lignes(g):
+    """(03/12, relecture HD du lot 3) Lignes d'une phrase posées par boîtes : une ligne à jambage écartait la
+    suivante (« O est à égale distance des » / « trois sommets : » / « OC = OA, 5 m. »). On les repose sur
+    leur LIGNE DE BASE, avec un pas régulier (celui de deux lignes à jambages), le haut du bloc ne bouge pas."""
+    lignes = list(g.submobjects)
+    if len(lignes) < 2:
+        return g
+    haut = g.get_top()[1]
+    bases = [_base_ligne(l) for l in lignes]
+    t0 = lignes[0] if isinstance(lignes[0], Text) else next(m for m in lignes[0].submobjects if isinstance(m, Text))
+    fs = t0.font_size   # taille réelle (après mise à l'échelle) ; pas d'une phrase en 34 à buff 0,16
+    pas = (Text("dp", font_size=34).height + 0.16) * fs / 34
+    for i, l in enumerate(lignes):
+        l.shift(UP * (bases[0] - i * pas - bases[i]))
+    g.shift(UP * (haut - g.get_top()[1]))
+    return g
+
+
 class PaysageSymetrie6e(PaysageMediatrice6e):
     """La base des 6 paysages symétrie : celle de la médiatrice 6e (question au fil des lignes, Ti-Margo évitée,
     « Mets pause » dans la colonne, choixn, titre_haut, fin du 26/11, CHAP par dry run), ceinture verte
     (bleue pour sym_defi)."""
     ceinture = "verte"
+
+    def _disposer_q(self, question, choix, phrase):
+        """La phrase de réponse reposée sur ses lignes de base (interligne régulier, relecture HD du 03/12)."""
+        r = super()._disposer_q(question, choix, phrase)
+        regulariser_lignes(r[5])
+        return r
 
     def choixn(self, lignes, fs=28, buff=0.08):
         """Comme la médiatrice, mais lignes posées sur leur LIGNE DE BASE avec un pas régulier (aperçu du 03/12 :
