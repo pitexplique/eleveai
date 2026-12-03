@@ -247,8 +247,10 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
     def ecran_question2(self):
         self.clear()
         self.add_mascotte()
-        o, r = P(-4.2, 1.05), 1.75
-        a, b, c = sur_cercle(o, r, 205), sur_cercle(o, r, -25), sur_cercle(o, r, 105)
+        # (relecture HD 03/12) figure agrandie, triangle 225/-45/110 : avec 205/-25, chaque « 6 cm » touchait un côté
+        # (25° entre rayon et côté) ; une seule étiquette, sous [OA] (0,28 de marge) ; la phrase écrit « 6 cm » pour OB
+        o, r = P(-4.25, 0.95), 2.0
+        a, b, c = sur_cercle(o, r, 225), sur_cercle(o, r, -45), sur_cercle(o, r, 110)
         fig = VGroup(bord(o, r, CERC_C, 5), tri_nomme(a, b, c, DL, DR, UL, 26), centre_o(o, UP, 26))
         oa = segment(o, a, RAY_C, 5)
 
@@ -256,17 +258,17 @@ class CirconscritConstruire6e(PaysageCirconscrit6e):
             sc.play(FadeIn(fig), run_time=0.4)
 
         def h1(sc):
-            sc.play(Create(oa), FadeIn(etiquette_seg("6 cm", o, a, 26, RAY_C, cote=-1, buff=0.1)), run_time=0.35)
+            sc.play(Create(oa), FadeIn(etiquette_cote("6 cm", o, a, 24, RAY_C, cote=1, ecart=0.08, pos=0.4)),
+                    run_time=0.35)
 
         def apres(sc):
-            sc.play(Create(segment(o, b, RAY_C, 5)), FadeIn(etiquette_seg("6 cm", o, b, 26, RAY_C, cote=1, buff=0.1)),
-                    run_time=0.45)
+            sc.play(Create(segment(o, b, RAY_C, 5)), run_time=0.45)
 
         self.question_cercle("07-question", "07b-reponse",
                              ["Le rayon du cercle", "circonscrit au triangle", "ABC mesure 6 cm.", "Combien mesure OB ?"],
                              [self.choix("3 cm"), self.choix("12 cm"), self.choix("6 cm")], 2,
                              ["B est sur le cercle :", "OB est un rayon, 6 cm."],
-                             -0.65, mot_q="Le rayon", hooks={0: h0, 2: h1}, autres_r=apres)
+                             -1.3, mot_q="Le rayon", hooks={0: h0, 2: h1}, autres_r=apres)
 
     # ── 08 : le défi (l'allée) ──────────────────────────────────────────────
     def fig_defi(self):
