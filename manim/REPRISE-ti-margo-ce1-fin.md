@@ -78,4 +78,11 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   dessins communs `films/margo-dessins-ce1-temps.js` : horlogeDO, friseDO, calendrierDO, semaineDO, rangDO, testés en capture).
   Outils : `ce1-fin/md2json-do.py`, `voix-do.sh`, `durees-wav-do.json`, `consignes-filles-lot4.md` ; avancement `filles-etat-lot4.md`.
   Filles : do-ce1-01-06 et do-ce1-07-13 (2 au plus pour la série).
+- [x] 03/12 15 h 50 : LOT 4 FINI ET BRANCHÉ, commit ca0ef1695. 26/26 HD relues 3 fois (notes `ce1-fin/relecture-do/`) ; correctifs 8939e709a, fb442fcf2,
+  54391f012, 075722fb7, e1a1e68c8, e71cbeadf, 21f13ac87, de004a6f7, 6bc5aa7e3 (27 HD refaites, toutes relues). Gabarit A des 13 shorts, 26 vignettes,
+  R2 `ce1/maths/ti-margo/01-ce1-heure` → `13-ce1-motif` (78 fichiers, `rclone check` sans différence). Manifeste + videos-r2 + bilans + grille :
+  26 clés `margo-do-ce1-<ep>[-short]`, dates 25/02 → 08/03/2028. Outils : `ce1-fin/branchement-do/` (LISEZMOI.md). Rien poussé.
+  ⏳ Coach : À BLANC seulement (26 à brancher, 0 conflit). APRÈS le push de Frédéric (Vercel en success, /video/margo-do-ce1-heure en 200) :
+  `node scripts/brancher-videos-coach.mjs --ecrire --id margo-do-ce1-heure,margo-do-ce1-heure-short,…` (les 26 clés), puis tester les liens.
+  Gardés (script validé) : 3 choix chiffrés rangés dans l'ordre (08 Q2 « 16 h, 14 h, 4 h », 08 short, 11 short « 2, 5, 7 ») ; à éviter aux lots suivants.
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
