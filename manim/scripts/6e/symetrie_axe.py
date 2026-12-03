@@ -191,7 +191,8 @@ class SymetrieAxe6e(PaysageSymetrie6e):
         l0.move_to(P(0, 2.85))
         self.play(FadeIn(l0, shift=UP * 0.1), run_time=0.4)
         self.au_mot("la droite qui passe par les milieux des longueurs")
-        l1 = self.bloc(["par les milieux", "des longueurs"], 34, AXE_C).move_to(c + P(0, -2.45))
+        l1 = self.bloc(["par les milieux", "des longueurs"], 34, AXE_C)
+        l1.next_to(r, DOWN, buff=0.2).align_to(c + RIGHT * 0.35, LEFT)   # à droite de l'axe vertical, pas dessus
         self.play(Create(mil[0]), Create(mil[1]), run_time=0.3)
         self.play(Create(ax[0]), FadeIn(l1, shift=UP * 0.1), run_time=0.5)
         self.au_mot("et celle qui passe par les milieux des largeurs")
@@ -330,7 +331,7 @@ class SymetrieAxe6e(PaysageSymetrie6e):
         self.au_mot("Combien d'axes")
         q = self.bloc(["Combien d'axes", "de symétrie en tout ?"], 38, JAUNE_TITRE).move_to(P(-1.6, -2.4))
         self.play(FadeIn(q, shift=UP * 0.1), run_time=0.4)
-        self.pause_defi(y=-0.3)
+        self.pause_defi(y=-1.7)   # sous le rectangle, pas dessus (aperçu du 03/12)
 
     def ecran_correction(self):
         self.ecran("08b-correction", 0.65)

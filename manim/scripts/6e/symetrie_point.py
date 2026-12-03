@@ -185,7 +185,7 @@ class SymetriePoint6e(PaysageSymetrie6e):
         self.clear()
         self.add_mascotte()
         xa = -3.4
-        ax = axe_v(xa, -0.4, 3.2, nom="d")
+        ax = axe_v(xa, 0.5, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         a = P(xa - 1.6, 1.6)
         pa = point(a, "A", UP, 32, FIG_C)
         qm = hors_audit(Text("?", font_size=50, color=JAUNE_TITRE, weight=BOLD)).move_to(refl_x(a, xa) + UP * 0.35)
@@ -210,6 +210,7 @@ class SymetriePoint6e(PaysageSymetrie6e):
         self.ecran("06-piege")
         self.titre_haut("Attention au piège !", ROUGE_ERREUR, mot="Attention")
         xa, a, ax, pa = self.fig_plan(-3.2, -0.6)
+        ax = axe_v(xa, -3.1, 2.45, nom="d", haut=False)   # sous le titre, « d » en bas (aperçu du 03/12)
         self.add(ax, pa)
         faux = P(xa + 3 * CM, a[1] + 1.9)      # à 3 cm de l'axe, mais bien plus haut : en biais
         xl = 0.4
@@ -241,7 +242,7 @@ class SymetriePoint6e(PaysageSymetrie6e):
         self.clear()
         self.add_mascotte()
         xa = -3.6
-        ax = axe_v(xa, -0.4, 3.2, nom="d")
+        ax = axe_v(xa, 0.5, 3.2, nom="d")   # s'arrête au-dessus du texte de réponse (aperçu du 03/12)
         m = P(xa, 1.4)
         pm = point(m, "M", LEFT, 34, FIG_C)
         qm = hors_audit(Text("M' ?", font_size=40, color=JAUNE_TITRE, weight=BOLD)).move_to(m + RIGHT * 1.6)
@@ -326,6 +327,8 @@ class SymetriePoint6e(PaysageSymetrie6e):
         self.play(FadeIn(l3[0], shift=UP * 0.1), run_time=0.3)
         self.au_mot("8 centimètres")
         g8 = accolade(b, b2, "8 cm", UP, 36, VERT_OK, buff=0.55)
+        lab = [m for m in g8.get_family() if isinstance(m, Text)][0]
+        g8 = VGroup(BackgroundRectangle(lab, color=BLACK, fill_opacity=1, buff=0.08), g8)   # l'axe ne coupe plus « 8 cm »
         self.play(FadeIn(l3[1], shift=UP * 0.1), FadeIn(g8), run_time=0.4)
         self.insister(l3[1], 1.15, 0.25)
         self.attendre_voix()
