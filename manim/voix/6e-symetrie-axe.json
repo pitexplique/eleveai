@@ -1,0 +1,16 @@
+{
+  "00-garde": "Les axes de symétrie d'une figure. Une droite qui partage la figure en deux moitiés qui se superposent.",
+  "01-situation": "Voici Jules. Il est vitrailliste : il assemble des vitraux en verre de couleur. Il cherche comment plier chaque pièce en deux moitiés pareilles.",
+  "02-definition": "Une droite est un axe de symétrie d'une figure si, en pliant le long de cette droite, les deux moitiés se superposent exactement.",
+  "03-rectangle": "Le rectangle a 2 axes : la droite qui passe par les milieux des longueurs, et celle qui passe par les milieux des largeurs.",
+  "04-carre": "Le carré en a 4 : les 2 droites des milieux, et les 2 diagonales. Le triangle équilatéral en a 3. Le cercle en a une infinité : toutes les droites qui passent par son centre.",
+  "05-question": "Question ! Combien d'axes de symétrie a un carré ? A : 2 axes. B : 1 seul axe. C : 4 axes. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. Les 2 droites qui passent par les milieux des côtés, et les 2 diagonales.",
+  "06-piege": "Attention au piège ! Les diagonales d'un rectangle ne sont pas des axes de symétrie. On plie le long d'une diagonale : les deux moitiés ne se superposent pas.",
+  "07-question": "Question ! Combien d'axes de symétrie a un rectangle qui n'est pas un carré ? A : 4 axes. B : 2 axes. C : 0 axe. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. Les 2 droites des milieux. Pas les diagonales.",
+  "08-defi": "À toi de jouer ! Jules a 3 pièces de verre : un carré, un triangle équilatéral et un rectangle. Combien d'axes de symétrie en tout ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Le carré en a 4, le triangle équilatéral 3, le rectangle 2. 4 plus 3 plus 2, 9 axes.",
+  "09-finale": "Ce que tu as appris. Un axe de symétrie partage une figure en deux moitiés qui se superposent par pliage. Rectangle : 2. Carré : 4. Triangle équilatéral : 3. Cercle : une infinité.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,16 @@
+{
+  "00-garde": "Reconnaître une symétrie axiale. Deux figures qui se superposent par pliage.",
+  "01-situation": "Voici Iris. Elle est graphiste. Elle dessine un logo en forme de papillon : une aile à gauche d'une droite, une aile à droite.",
+  "02-pliage": "On plie la feuille le long de la droite : les deux ailes se superposent exactement. Elles sont symétriques par rapport à cette droite. La droite s'appelle l'axe de symétrie.",
+  "03-miroir": "L'aile de droite est retournée, comme dans un miroir. Même forme, même taille, et à la même distance de l'axe.",
+  "04-non": "Ici, l'aile de droite est montée plus haut. Au pliage, elle ne se superpose pas : ce n'est pas une symétrie axiale.",
+  "05-question": "Question ! Comment savoir si deux figures sont symétriques par rapport à une droite ? A : elles ont la même couleur. B : elles se superposent quand on plie le long de la droite. C : elles ont le même nombre de côtés. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. On plie le long de l'axe : si les deux figures se superposent exactement, elles sont symétriques.",
+  "06-piege": "Attention au piège ! Deux figures identiques ne sont pas toujours symétriques. Ici, la même aile est juste glissée à côté, sans être retournée. Au pliage, elles ne se superposent pas.",
+  "07-question": "Question ! Une figure rouge ressemble à l'image d'une figure bleue, mais un sommet est décalé d'un carreau. Est-ce une symétrie ? A : non, tous les points doivent se superposer. B : oui, presque tout se superpose. C : oui, si les couleurs vont bien. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Un seul point décalé suffit : au pliage, la figure ne se superpose pas. Ce n'est pas une symétrie.",
+  "08-defi": "À toi de jouer ! Pour un logo, Iris dessine 5 lettres : A, F, H, M et S. Pour combien de lettres les moitiés gauche et droite se superposent-elles, en pliant le long d'un trait vertical ? Mets pause, et cherche !",
+  "08b-correction": "Correction. A, H et M se superposent. F et S, non. 3 lettres.",
+  "09-finale": "Ce que tu as appris. Deux figures sont symétriques par rapport à une droite si elles se superposent quand on plie le long de cette droite. Cette droite est l'axe de symétrie.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

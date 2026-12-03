@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je dessine le symétrique de mon fanion en triangle. J'ai placé l'image d'un seul coin… et je recopie le reste à l'œil !",
+  "01-tester": "Je plie pour vérifier… Ça ne se superpose pas !",
+  "02-question": "Question ! Pour le symétrique d'un triangle, combien de points faut-il construire ? A : 1 point. B : 3 points, un par sommet. C : 2 points. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! On construit l'image de chaque sommet, puis on relie. À l'œil, ça ne marche pas.",
+  "03-ouf": "Trois points images, je relie… Je plie : pile dessus !",
+  "04-commentaire": "À toi : pour le symétrique d'une figure à 5 sommets, combien de points images faut-il construire ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

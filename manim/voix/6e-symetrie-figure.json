@@ -1,0 +1,16 @@
+{
+  "00-garde": "Construire le symétrique d'une figure. Point par point.",
+  "01-situation": "Voici Lison. Elle est peintre en décor. Sur un mur, elle peint un triangle A B C à gauche d'une porte. Elle veut le même, retourné, à droite. L'axe d passe au milieu de la porte.",
+  "02-sommets": "Un triangle, c'est 3 sommets. On construit le symétrique de chaque sommet : A prime, B prime et C prime. Sur la perpendiculaire à l'axe, à la même distance.",
+  "03-relier": "Puis on relie les images : A prime B prime, B prime C prime, C prime A prime. Voilà le triangle symétrique.",
+  "04-cercle": "Pour un cercle, il suffit du symétrique du centre. On garde le même rayon.",
+  "05-question": "Question ! Pour construire le symétrique d'un triangle, que construit-on ? A : seulement le symétrique d'un sommet. B : le symétrique du milieu d'un côté. C : le symétrique des 3 sommets, puis on les relie. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. Chaque sommet a son image. On relie les images dans le même ordre.",
+  "06-piege": "Attention au piège ! On relie A prime à B prime, parce que A est relié à B. Si on mélange les lettres, la figure n'est plus la bonne.",
+  "07-question": "Question ! On veut le symétrique d'un cercle de rayon 3 centimètres. Que faut-il construire ? A : le symétrique du centre, et un cercle de rayon 3 centimètres. B : un cercle de rayon 6 centimètres. C : un cercle de même centre. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Le centre a son image, et le rayon ne change pas : 3 centimètres.",
+  "08-defi": "À toi de jouer ! À gauche de la porte, Lison peint un triangle et un carré. Combien de points images doit-elle construire, au minimum, pour peindre leurs symétriques ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Un point image par sommet : 3 pour le triangle, 4 pour le carré. 3 plus 4, 7 points.",
+  "09-finale": "Ce que tu as appris. Pour le symétrique d'une figure, on construit l'image de chaque sommet, puis on relie les images dans le même ordre. Pour un cercle : l'image du centre, et le même rayon.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

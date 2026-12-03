@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je trace un cercle qui passe par les trois coins de mon triangle ! Je pique le compas au milieu du côté A B, à vue d'œil.",
+  "01-tracer": "Je tourne… Il passe par A et par B, mais il rate C !",
+  "02-question": "Question ! Où faut-il piquer le compas pour passer par les trois sommets ? A : au point commun des médiatrices. B : au hasard dans le triangle. C : sur un sommet. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Le point commun des médiatrices est à égale distance des trois sommets. C'est le centre du cercle circonscrit.",
+  "03-ouf": "Deux médiatrices, je pique au croisement, j'écarte jusqu'à A… Le cercle passe par A, B et C. Parfait !",
+  "04-commentaire": "À toi : le rayon du cercle circonscrit mesure 5 centimètres. Combien mesure son diamètre ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

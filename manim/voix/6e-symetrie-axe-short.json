@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je plie ma serviette rectangulaire le long de sa diagonale. Les deux moitiés vont tomber pile l'une sur l'autre !",
+  "01-plier": "Raté ! Deux coins dépassent.",
+  "02-question": "Question ! La diagonale d'un rectangle qui n'est pas un carré est-elle un axe de symétrie ? A : non, les moitiés ne se superposent pas. B : oui, toujours. C : oui, si on plie fort. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Pour un rectangle, seules les 2 droites des milieux sont des axes. Les diagonales, non.",
+  "03-ouf": "Je plie par le milieu… Pile poil ! Ma serviette est bien pliée.",
+  "04-commentaire": "À toi : combien d'axes de symétrie a un triangle équilatéral ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

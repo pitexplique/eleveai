@@ -1,0 +1,16 @@
+{
+  "00-garde": "Construire le symétrique d'un point. Sur la perpendiculaire à l'axe, et à la même distance.",
+  "01-situation": "Voici Timéo. Il est ferronnier : il forge des portails en fer. Son portail est symétrique par rapport à la droite d, au milieu. Sur son plan, une rosace A est à 3 centimètres de l'axe.",
+  "02-perpendiculaire": "Pour placer le symétrique A prime, on trace d'abord, à l'équerre, la perpendiculaire à l'axe d qui passe par A.",
+  "03-distance": "Puis on reporte la distance de l'autre côté. A est à 3 centimètres de l'axe : A prime aussi. L'axe d est la médiatrice du segment A A prime.",
+  "04-sur-axe": "Et si le point est sur l'axe ? Son symétrique, c'est lui-même.",
+  "05-question": "Question ! Comment placer le symétrique A prime du point A par rapport à la droite d ? A : sur la perpendiculaire à d par A, à la même distance de d. B : n'importe où de l'autre côté de d. C : sur la droite d. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. Deux conditions : sur la perpendiculaire à l'axe, et à la même distance de l'axe.",
+  "06-piege": "Attention au piège ! Ici, A prime est bien à 3 centimètres de l'axe, mais en biais. Le segment A A prime n'est pas perpendiculaire à l'axe : la construction est fausse.",
+  "07-question": "Question ! Le point M est exactement sur l'axe d. Où est son symétrique M prime ? A : à 1 centimètre de M. B : de l'autre côté, très loin. C : au même endroit que M. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Un point de l'axe ne bouge pas : M prime est confondu avec M.",
+  "08-defi": "À toi de jouer ! Timéo place une rosace B à 4 centimètres de l'axe, puis son symétrique B prime. Quelle distance sépare B et B prime ? Mets pause, et cherche !",
+  "08b-correction": "Correction. B prime est aussi à 4 centimètres de l'axe, de l'autre côté. 4 plus 4, 8 centimètres.",
+  "09-finale": "Ce que tu as appris. Le symétrique d'un point est sur la perpendiculaire à l'axe, à la même distance, de l'autre côté. Un point de l'axe est son propre symétrique.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

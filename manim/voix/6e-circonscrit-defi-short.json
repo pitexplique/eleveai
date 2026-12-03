@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Trois cailloux, bien alignés. Je vais tracer un cercle qui passe par les trois !",
+  "01-tracer": "Médiatrice du premier segment… médiatrice du deuxième… Elles ne se croisent pas ! Je n'ai pas de centre !",
+  "02-question": "Question ! Trois points sont alignés. Combien de cercles passent par les trois ? A : un seul. B : deux. C : aucun. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Les médiatrices sont parallèles : pas de centre, pas de cercle. Il faut trois points non alignés.",
+  "03-ouf": "Je pousse un caillou hors de la ligne… Les médiatrices se croisent ! Et voilà mon cercle.",
+  "04-commentaire": "À toi : trois points ne sont pas alignés. Combien de cercles passent par les trois ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

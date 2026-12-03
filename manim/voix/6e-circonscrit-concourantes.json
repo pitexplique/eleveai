@@ -1,0 +1,16 @@
+{
+  "00-garde": "Les trois médiatrices d'un triangle. Elles se coupent toutes en un même point.",
+  "01-situation": "Voici Nina. Elle est animatrice de colonie. Trois tentes, A, B et C, forment un triangle. Nina veut planter le mât du drapeau à la même distance des trois tentes.",
+  "02-deux-points": "D'abord, A et B. Les points à égale distance de A et de B sont sur la médiatrice du segment A B. Nina la trace.",
+  "03-trois": "Puis la médiatrice du segment B C. Les deux médiatrices se coupent en un point O. O A égale O B, et O B égale O C. Donc O A, O B et O C sont égales.",
+  "04-concourantes": "Alors O A égale O C : O est aussi sur la médiatrice de A C. Les trois médiatrices passent par le même point. On dit qu'elles sont concourantes.",
+  "05-question": "Question ! Que font les trois médiatrices d'un triangle ? A : elles sont parallèles. B : elles se coupent en 3 points différents. C : elles se coupent en un même point. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. Les trois médiatrices sont concourantes : elles passent toutes par le même point.",
+  "06-piege": "Attention au piège ! Le point O n'est pas toujours dans le triangle. Si le triangle a un angle très ouvert, O est dehors. Les trois médiatrices se coupent quand même en O.",
+  "07-question": "Question ! O est le point commun des médiatrices du triangle A B C. O A égale 5 mètres. Combien mesure O C ? A : 5 mètres. B : 10 mètres. C : 2 virgule 5 mètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. O est à égale distance des trois sommets : O C égale O A, 5 mètres.",
+  "08-defi": "À toi de jouer ! Le mât est à 12 mètres de la tente A. Nina tend une corde du mât jusqu'à chacune des 3 tentes. Combien de mètres de corde lui faut-il en tout ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Le mât est à égale distance des trois tentes : 12 mètres chacune. 3 fois 12, 36 mètres.",
+  "09-finale": "Ce que tu as appris. Les trois médiatrices d'un triangle se coupent en un même point. Ce point est à égale distance des trois sommets.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

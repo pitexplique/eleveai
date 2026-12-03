@@ -1,0 +1,16 @@
+{
+  "00-garde": "Le cercle circonscrit à un triangle. Un cercle qui passe par les trois sommets.",
+  "01-situation": "Voici Gabin. Il est paysagiste. Trois rosiers, A, B et C, sont déjà plantés. Gabin veut une bordure ronde qui passe par les trois rosiers.",
+  "02-mediatrices": "Étape 1 : on trace deux médiatrices, celle de A B et celle de B C. Étape 2 : elles se coupent en O. C'est le centre du cercle.",
+  "03-compas": "Étape 3 : on pique le compas en O, et on l'écarte jusqu'à un sommet, A. Ce rayon, O A, mesure 4 mètres. Étape 4 : on trace le cercle. Il passe par A, par B et par C.",
+  "04-nom": "Ce cercle s'appelle le cercle circonscrit au triangle A B C. Son centre O est le point commun des médiatrices. Son rayon est O A, égal à O B et à O C.",
+  "05-question": "Question ! Le centre O est trouvé. Jusqu'où écarte-t-on le compas ? A : jusqu'au milieu d'un côté. B : jusqu'à un sommet du triangle. C : de la longueur d'un côté. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. Le cercle doit passer par les sommets : le rayon va du centre O jusqu'à un sommet.",
+  "06-piege": "Attention au piège ! Le centre n'est pas un point pris au hasard dans le triangle. Si on pique le compas ailleurs qu'en O, le cercle rate au moins un sommet.",
+  "07-question": "Question ! Le rayon du cercle circonscrit au triangle A B C mesure 6 centimètres. Combien mesure O B ? A : 3 centimètres. B : 12 centimètres. C : 6 centimètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. B est sur le cercle : O B est un rayon, 6 centimètres.",
+  "08-defi": "À toi de jouer ! Le rayon de la bordure mesure 4 mètres. Gabin trace une allée droite d'un bord à l'autre, en passant par le centre O. Combien mesure l'allée ? Mets pause, et cherche !",
+  "08b-correction": "Correction. L'allée passe par le centre : c'est un diamètre. 2 fois 4, 8 mètres.",
+  "09-finale": "Ce que tu as appris. Deux médiatrices : leur point commun O est le centre. On écarte le compas de O jusqu'à un sommet, et on trace. Le cercle circonscrit passe par les trois sommets.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

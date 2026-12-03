@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis du cercle circonscrit. Trois points à égale distance, et des points alignés.",
+  "01-situation": "Voici Romane. Elle est puisatière : elle creuse des puits. Trois maisons, A, B et C, vont partager un seul puits. Il doit être à la même distance des trois maisons.",
+  "02-methode": "À égale distance de A et de B : sur la médiatrice de A B. À égale distance de B et de C : sur la médiatrice de B C. Romane creuse au point commun, O.",
+  "03-cercle": "Les trois maisons sont alors sur un même cercle de centre O : le cercle circonscrit au triangle A B C. Le puits est à 30 mètres de chaque maison.",
+  "04-alignes": "Et si les trois maisons sont alignées ? Les médiatrices de A B et de B C sont parallèles. Elles ne se coupent jamais : aucun point n'est à égale distance des trois.",
+  "05-question": "Question ! Trois maisons ne sont pas alignées. Où creuser le puits, à égale distance des trois ? A : au point commun des médiatrices. B : au milieu de A B. C : n'importe où dans le triangle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. Le point commun des médiatrices est à égale distance des trois sommets.",
+  "06-piege": "Attention au piège ! Trois points alignés n'ont pas de cercle circonscrit. Un cercle ne peut pas passer par trois points d'une même droite.",
+  "07-question": "Question ! Trois bornes A, B et C sont sur une même ligne droite. Peut-on tracer un cercle qui passe par les trois ? A : oui, toujours. B : non, jamais. C : oui, si B est au milieu. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. Les médiatrices de A B et de B C sont parallèles : il n'y a pas de centre, donc pas de cercle.",
+  "08-defi": "À toi de jouer ! Le puits O est à 30 mètres de chaque maison. A B mesure 40 mètres. Romane pose une clôture autour du triangle O A B. Quelle est sa longueur ? Mets pause, et cherche !",
+  "08b-correction": "Correction. O A et O B mesurent 30 mètres chacun. 30 plus 30 plus 40, 100 mètres.",
+  "09-finale": "Ce que tu as appris. Le point à égale distance de trois points est le point commun des médiatrices : le centre du cercle circonscrit. Si les trois points sont alignés, ce point n'existe pas.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

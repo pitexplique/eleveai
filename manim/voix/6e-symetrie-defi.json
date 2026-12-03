@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis de symétrie. Distances, figures collées à l'axe, et périmètres.",
+  "01-situation": "Voici Mila. Elle est maçonne. Elle construit un muret le long de l'axe d'un jardin. De chaque côté, tout doit être symétrique.",
+  "02-distance": "Une jardinière est à 2 mètres de l'axe. Sa symétrique est à 2 mètres, de l'autre côté. Entre les deux : 2 plus 2, 4 mètres.",
+  "03-colle": "Mila pose une dalle de 3 mètres sur 2 mètres, avec son côté de 3 mètres contre l'axe. Avec son image, cela fait un grand rectangle de 3 mètres sur 4 mètres.",
+  "04-sur-axe": "Le côté collé à l'axe ne bouge pas : il est commun à la dalle et à son image.",
+  "05-question": "Question ! Un banc est à 5 mètres de l'axe. Quelle distance le sépare de son symétrique ? A : 10 mètres. B : 5 mètres. C : 2 virgule 5 mètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. Le symétrique est à 5 mètres de l'autre côté : 5 plus 5, 10 mètres.",
+  "06-piege": "Attention au piège ! Le périmètre du grand rectangle n'est pas 2 fois celui de la dalle. Le côté collé à l'axe est à l'intérieur : on ne le compte pas.",
+  "07-question": "Question ! Un carré a une aire de 16 mètres carrés. Quelle est l'aire de son symétrique ? A : 32 mètres carrés. B : 16 mètres carrés. C : 8 mètres carrés. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. La symétrie conserve les aires : 16 mètres carrés.",
+  "08-defi": "À toi de jouer ! La dalle de 3 mètres sur 2 mètres et son image forment un grand rectangle. Quel est son périmètre ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Le grand rectangle mesure 3 mètres sur 4 mètres. 3 plus 4, 7. 2 fois 7, 14 mètres. Pas 2 fois 10, 20 mètres : le côté commun ne compte pas.",
+  "09-finale": "Ce que tu as appris. Un point et son symétrique sont à la même distance de l'axe : leur écart est le double. Une figure collée à l'axe forme, avec son image, une grande figure. Longueurs, angles et aires sont conservés.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

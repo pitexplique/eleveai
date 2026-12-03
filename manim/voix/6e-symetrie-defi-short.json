@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je colle un carré de 2 centimètres de côté contre l'axe. Avec son image, ça fait deux carrés. Le périmètre total ? 2 fois 8, 16 centimètres !",
+  "01-tester": "Je fais le tour avec mon doigt… Le côté du milieu, je ne passe pas dessus !",
+  "02-question": "Question ! Le carré et son image forment un rectangle de 4 centimètres sur 2 centimètres. Quel est son périmètre ? A : 16 centimètres. B : 8 centimètres. C : 12 centimètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! 4 plus 2, 6. 2 fois 6, 12 centimètres. Le côté collé à l'axe est à l'intérieur : il ne compte pas.",
+  "03-ouf": "12 centimètres de tour. Mon doigt avait raison !",
+  "04-commentaire": "À toi : un point est à 6 centimètres de l'axe. Quelle distance le sépare de son symétrique ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,16 @@
+{
+  "00-garde": "Les propriétés de la symétrie axiale. Elle conserve les longueurs, les angles et les aires.",
+  "01-situation": "Voici Oscar. Il est architecte. Il dessine une façade symétrique : une fenêtre à gauche de l'axe, et son image à droite.",
+  "02-longueurs": "La fenêtre de gauche mesure 120 centimètres de large. Son image aussi : 120 centimètres. La symétrie conserve les longueurs.",
+  "03-angles-aires": "Les angles droits de la fenêtre restent droits : la symétrie conserve les angles. La vitre a la même aire des deux côtés. L'image est la même figure, juste retournée.",
+  "04-alignement": "Trois points alignés ont des images alignées. L'image d'une droite est une droite.",
+  "05-question": "Question ! Un segment mesure 7 centimètres. Combien mesure son image par la symétrie ? A : 14 centimètres. B : 7 centimètres. C : 3 virgule 5 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. La symétrie conserve les longueurs : 7 centimètres.",
+  "06-piege": "Attention au piège ! L'image est retournée, comme dans un miroir. Mais elle n'est ni agrandie, ni rétrécie.",
+  "07-question": "Question ! Un angle mesure 40 degrés. Combien mesure son image par la symétrie axiale ? A : 80 degrés. B : 140 degrés. C : 40 degrés. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. La symétrie conserve les angles : 40 degrés.",
+  "08-defi": "À toi de jouer ! La fenêtre de gauche est un rectangle de 120 centimètres sur 150 centimètres. Quel est le périmètre de la fenêtre de droite ? Mets pause, et cherche !",
+  "08b-correction": "Correction. La fenêtre de droite a les mêmes longueurs : 120 et 150. 120 plus 150, 270. 2 fois 270, 540 centimètres.",
+  "09-finale": "Ce que tu as appris. La symétrie axiale conserve les longueurs, les angles, les aires et l'alignement. L'image est la même figure, retournée.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
