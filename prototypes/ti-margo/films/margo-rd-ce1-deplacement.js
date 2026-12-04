@@ -47,7 +47,7 @@ FILMS['deplacement']=function(outils){
     if(T>=com){ /* à toi : → → → puis ← */
       const R=grille(c); depart(c,R);
       const pas=[[tTroisC+.2,1,0],[tTroisC+.6,1,0],[tTroisC+1,1,0],[tReculeC+.2,-1,0]];
-      const [i,j]=pasRd7E(T,0,1,pas), [x,y]=R.caseXY(i,j); robotRd7E(c,x,y,G.s*.9);
+      const [i,j]=pasRd7E(T,0,1,pas), [x,y]=R.caseXY(i,j); robotRd7E(c,x,y,G.s*1.12);
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,528,80,64*zoom(T,tToiC,.4),ROSE);
       [[tTroisC,'d',3],[tReculeC,'g',1]].forEach(([t,d,nb],k)=>{ if(T>=t) carteFlecheRD(c,830,250+k*170,120,d,{z:zoom(T,t,.4),nb}); });
       if(T>=tCombienC) rondNombreE(c,'?',880,600,58,{z:zoom(T,tCombienC,.5),coul:ORANGE});
@@ -55,14 +55,14 @@ FILMS['deplacement']=function(outils){
 
     const R=grille(c);
     if(T<q){ /* l'accroche : le robot sur son quadrillage, les cartes flèches */
-      if(T>=tRobot0-.2){ const [x,y]=R.caseXY(0,1); robotRd7E(c,x,y,G.s*.9*Math.min(1.1,zoom(T,tRobot0-.2,.4))); }
+      if(T>=tRobot0-.2){ const [x,y]=R.caseXY(0,1); robotRd7E(c,x,y,G.s*1.12*Math.min(1.1,zoom(T,tRobot0-.2,.4))); }
       if(T>=tCartes0) ['d','g','h','b'].forEach((d,k)=>carteFlecheRD(c,830,140+k*145,115,d,{z:zoom(T,tCartes0+k*.15,.4)}));
       tab.maj(); return; }
 
     const enR=T>=r; depart(c,R);
     /* les places A, B, C */
     Object.entries(PL).forEach(([l,[i,j]])=>{ const [x,y]=R.caseXY(i,j), t={A:tAQ,B:tBQ,C:tCQ}[l];
-      if(T>=t) rondNombreE(c,l,x+G.s*.28,y-G.s*.28,30,{z:zoom(T,t,.5),coul:enR&&l==='A'&&T>=tA?VERT:'#e8590c'}); });
+      if(T>=t) rondNombreE(c,l,x+G.s*.3,y-G.s*.3,36,{z:zoom(T,t,.5),coul:enR&&l==='A'&&T>=tA?VERT:'#e8590c'}); });
     /* le programme : → → ↑ */
     [[tDeuxQ,'d'],[tDroiteQ,'d'],[tHautQ,'h']].forEach(([t,d],k)=>{ if(T>=t) carteFlecheRD(c,830,170+k*165,120,d,{z:zoom(T,t,.4),
       lueur:enR&&T>=[tUnR,tDeuxR,tUn2R][k]&&T<[tUnR,tDeuxR,tUn2R][k]+.8?1:0}); });
@@ -72,14 +72,14 @@ FILMS['deplacement']=function(outils){
       flecheRD(c,x0+30,y0+40,x0+30+(x2-x0)*entreE(T,tUnR,tDeuxR+.3),y0+40,{coul:BLEU,lw:8});
       if(T>=tUn2R){ const [,y3]=R.caseXY(2,2); flecheRD(c,x2-40,y2-10,x2-40,y2-10+(y3-y2)*entreE(T,tUn2R,tUn2R+.4),{coul:BLEU,lw:8}); } }
     const bip=enR&&T>=tBipR?Math.abs(Math.sin((T-tBipR)*9)):0;
-    robotRd7E(c,x,y,G.s*.9,{lueur:enR&&T>=tBipR?1:0,bip});
+    robotRd7E(c,x,y,G.s*1.12,{lueur:enR&&T>=tBipR?1:0,bip});
     if(!enR&&T>=tOuQ) rondNombreE(c,'?',528,80,52,{z:zoom(T,tOuQ,.5),coul:ORANGE});
     if(enR&&T>=tBipR) ecrire(c,`Bip bip${NBSP}!`,528,85,64*zoom(T,tBipR,.4),ROSE);
     tab.maj();
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Le robot avance de deux cases'),qd('vers la droite,'),qd("puis d'une case vers le haut."),qd('Où arrive-t-il ?')];
+  qd('Question !'); const phraseQ=[qd('Le robot avance de deux cases'),qd('vers la droite,'),qd("puis d'une case"),qd('vers le haut.'),qd('Où arrive-t-il ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse A !');

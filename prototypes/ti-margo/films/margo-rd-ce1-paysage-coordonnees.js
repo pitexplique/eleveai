@@ -82,15 +82,15 @@ FILMS['coordonnees']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
-      if(T>=tDeuxA) ecrire(c,'deux informations',528,180,58*zoom(T,tDeuxA,.4),CRAIE.blanc);
-      if(T>=tColA) ecrire(c,"1. d'abord la colonne :",110,300,50*zoom(T,tColA,.4),CRAIE.jaune,'left');
-      if(T>=tLettreA) ecrire(c,'sa lettre',700,300,50*zoom(T,tLettreA,.4),CRAIE.jaune,'left');
-      if(T>=tLigneA) ecrire(c,'2. puis la ligne :',110,420,50*zoom(T,tLigneA,.4),CRAIE.r0,'left');
-      if(T>=tNombreA) ecrire(c,'son nombre',700,420,50*zoom(T,tNombreA,.4),CRAIE.r0,'left');
+      if(T>=tDeuxA) ecrire(c,'deux informations',528,200,66*zoom(T,tDeuxA,.4),CRAIE.blanc);
+      if(T>=tColA) ecrire(c,"1. d'abord la colonne :",90,340,54*zoom(T,tColA,.4),CRAIE.jaune,'left');
+      if(T>=tLettreA) ecrire(c,'sa lettre',700,340,54*zoom(T,tLettreA,.4),CRAIE.jaune,'left');
+      if(T>=tLigneA) ecrire(c,'2. puis la ligne :',90,480,54*zoom(T,tLigneA,.4),CRAIE.r0,'left');
+      if(T>=tNombreA) ecrire(c,'son nombre',700,480,54*zoom(T,tNombreA,.4),CRAIE.r0,'left');
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : le petit letchi en D1 */
-      pepiniereRd6PE(c,{sol:900}); const enR=T>=r2, G={x:110,y:150,s:95,cols:4,rows:4};
+      pepiniereRd6PE(c,{sol:900}); const enR=T>=r2, G={x:110,y:175,s:95,cols:4,rows:4};
       const R=quadrillageRD(c,G,{fond:'#e9c99a',trait:'#8a5a2b',colonne:enR&&T>=tColD2r?{i:3,u:L(T,tColD2r)}:null,ligne:enR&&T>=tLigne2r?{j:1,u:L(T,tLigne2r)}:null,
         lueurLettre:enR&&T>=tColD2r?{3:1}:{},lueurNombre:enR&&T>=tLigne2r?{1:1}:{}});
       potsGrille(c,R,{sauf:(i,j)=>(i===0&&j===4)||(i===3&&(j===1||j===2))});
@@ -99,14 +99,14 @@ FILMS['coordonnees']=function(outils){
         if(T>=t&&!(enR&&l==='C'&&T>=tBas2r)) rondNombreE(c,l,x,y,28,{z:zoom(T,t,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); });
       const u=enR?douxE(entreE(T,tBas2r,tBas2r+.8)):0, [cx,cy]=R.caseXY(3,1), px=60+(cx-60)*u, py=60+(cy-60)*u;
       if(T>=tLetchiQ2-.3) potHautRd6PE(c,px,py,G.s*.38,'letchi',{z:zoom(T,tLetchiQ2-.3,.4),lueur:enR&&T>=tBas2r?1:0});
-      if(T>=tDQ2) etiquetteME(c,'D1',250,60,46,{z:zoom(T,tDQ2,.45),coul:ROSE});
-      if(!enR&&T>=tQuelleQ2) rondNombreE(c,'?',450,60,40,{z:zoom(T,tQuelleQ2,.5),coul:ORANGE});
+      if(T>=tDQ2) etiquetteME(c,'D1',380,120,46,{z:zoom(T,tDQ2,.45),coul:ROSE});
+      if(!enR&&T>=tQuelleQ2) rondNombreE(c,'?',475,120,36,{z:zoom(T,tQuelleQ2,.5),coul:ORANGE});
       if(enR&&T>=tA4r){ const [x,y]=R.caseXY(0,4); etiquetteME(c,'A4',x,y,40,{z:zoom(T,tA4r,.45),coul:BLEU}); }
-      if(enR&&T>=tEch2r) etiquetteME(c,'échangés',R.caseXY(0,4)[0]+40,95,36,{z:zoom(T,tEch2r,.45)});
+      if(enR&&T>=tEch2r) etiquetteME(c,'échangés',190,120,40,{z:zoom(T,tEch2r,.45)});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : où est le rosier ? */
-      pepiniereRd6PE(c,{sol:900}); const enR=T>=r1, G={x:110,y:110,s:100,cols:4,rows:4};
+      pepiniereRd6PE(c,{sol:900}); const enR=T>=r1, G={x:110,y:170,s:100,cols:4,rows:4};
       const R=quadrillageRD(c,G,{fond:'#e9c99a',trait:'#8a5a2b',colonne:enR&&T>=tCol1r&&T<tBB1r?{i:1,u:L(T,tCol1r)}:null,ligne:enR&&T>=tLigne1r&&T<tBB1r?{j:3,u:L(T,tLigne1r)}:null,
         lueurLettre:enR&&T>=tB1r?{1:1}:{},lueurNombre:enR&&T>=tTrois1r?{3:1}:{}});
       potsGrille(c,R,{sauf:(i,j)=>(i===1&&j===3)||(i===2&&j===2)});
@@ -115,9 +115,9 @@ FILMS['coordonnees']=function(outils){
       potHautRd6PE(c,kx,ky,G.s*.4,'citron',{lueur:enR&&T>=tC1r?(Math.sin(T*10)>0?1:.3):0});
       if(enR&&T>=tCol1r) flecheRD(c,rx,ry+40,rx,G.y+4*G.s+20,{u:entreE(T,tCol1r,tB1r),coul:'#e8590c',lw:9});
       if(enR&&T>=tLigne1r) flecheRD(c,rx-40,ry,G.x-30,ry,{u:entreE(T,tLigne1r,tTrois1r),coul:'#1c7ed6',lw:9});
-      if(enR&&T>=tBB1r) etiquetteME(c,'B3',rx,G.y-50,46,{z:zoom(T,tBB1r,.45),coul:ROSE,lueur:1});
-      if(enR&&T>=tC1r) etiquetteME(c,'C2',kx+100,G.y-50,40,{z:zoom(T,tC1r,.45),coul:VERT});
-      if(!enR&&T>=tRosierQ1) rondNombreE(c,'?',470,70,40,{z:zoom(T,tRosierQ1,.5),coul:ORANGE});
+      if(enR&&T>=tBB1r) etiquetteME(c,'B3',rx,G.y-48,46,{z:zoom(T,tBB1r,.45),coul:ROSE,lueur:1});
+      if(enR&&T>=tC1r) etiquetteME(c,'C2',kx+100,G.y-48,40,{z:zoom(T,tC1r,.45),coul:VERT});
+      if(!enR&&T>=tRosierQ1) rondNombreE(c,'?',475,118,36,{z:zoom(T,tRosierQ1,.5),coul:ORANGE});
       tab.maj(); return; }
 
     const G={x:380,y:90,s:120,cols:4,rows:4};
@@ -134,8 +134,8 @@ FILMS['coordonnees']=function(outils){
       const [kx,ky]=R.caseXY(2,2); potHautRd6PE(c,kx,ky,G.s*.4,'citron',{lueur:enL&&!enD&&T>=tCitron2&&T<tCol2?1:0});
       if(enL&&!enD){ if(T>=tCol2) flecheRD(c,kx,ky+46,kx,G.y+4*G.s+22,{u:entreE(T,tCol2,tC2),coul:'#e8590c',lw:9});
         if(T>=tLigne2) flecheRD(c,kx-46,ky,G.x-36,ky,{u:entreE(T,tLigne2,tDeux2),coul:'#1c7ed6',lw:9});
-        if(T>=tCC2) etiquetteME(c,'C2',1000,ky,64,{z:zoom(T,tCC2,.45),coul:ROSE,lueur:1}); }
-      if(enD){ if(T>=tQuatre3&&T<tDeux3) etiquetteME(c,'4 cases',1000,300,52,{z:zoom(T,tQuatre3,.45),coul:BLEU});
+        if(T>=tCC2) etiquetteME(c,'C2',945,ky,64,{z:zoom(T,tCC2,.45),coul:ROSE,lueur:1}); }
+      if(enD){ if(T>=tQuatre3&&T<tDeux3) etiquetteME(c,'4 cases',200,300,52,{z:zoom(T,tQuatre3,.45),coul:BLEU});
         if(T>=tColB3) etiquetteME(c,'1. la colonne',200,200,44,{z:zoom(T,tColB3,.45),coul:'#e8590c'});
         if(T>=tLigne3) etiquetteME(c,'2. la ligne',200,300,44,{z:zoom(T,tLigne3,.45),coul:BLEU}); }
       tab.maj(); return; }
@@ -151,7 +151,7 @@ FILMS['coordonnees']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Où est le rosier ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
-  qb('Question !'); const phrase2=[qb('Théo plante'),qb('un petit letchi'),qb('en'),phraseE('D1.',[tDQ2]),qb.saute(2)&&null,qb('Dans quelle case ?')].filter(Boolean);
+  qb('Question !'); const phrase2=[qb('Théo plante'),qb('un petit letchi'),phraseE('en D1.',[mot('05-question','en'),tDQ2]),qb.saute(3)&&null,qb('Dans quelle case ?')].filter(Boolean);
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse C !');
   const rep1=[ra("Je lis d'abord"),ra('la colonne : B.'),ra('Puis la ligne : trois.'),phraseE('B3.',[tBB1r]),ra.saute(2)&&null,phraseE('C2,',[tC1r]),ra.saute(2)&&null,

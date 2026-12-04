@@ -47,7 +47,7 @@ FILMS['reperage-defi']=function(outils){
     if(T>=com){ /* à toi : 4 → puis 4 ← */
       const R=grille(c);
       const pas=[...[0,1,2,3].map(k=>[tQuatreC+.3+k*.3,1,0]),...[0,1,2,3].map(k=>[tQuatre2C+.3+k*.3,-1,0])];
-      const [i,j]=pasRd8E(T,0,1,pas), [x,y]=R.caseXY(i,j); pionMargoRd8E(c,x,y,G.s*.9);
+      const [i,j]=pasRd8E(T,0,1,pas), [x,y]=R.caseXY(i,j); pionMargoRd8E(c,x,y,G.s*1.25);
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,370,80,64*zoom(T,tToiC,.4),ROSE);
       programme(c,[[tQuatreC,'d',4],[tQuatre2C,'g',4]],820,260,170,120,T);
       if(T>=tOuC) rondNombreE(c,'?',860,600,58,{z:zoom(T,tOuC,.5),coul:ORANGE});
@@ -55,8 +55,8 @@ FILMS['reperage-defi']=function(outils){
 
     if(T<q){ /* l'accroche : le mot de ma sœur */
       c.fillStyle='#fff4e6'; c.fillRect(0,0,1056,720);
-      if(T>=tSac0-.2) sacBillesRd8E(c,220,330,220*Math.min(1.1,zoom(T,tSac0-.2,.4)));
-      if(T>=tCache0+.3){ c.fillStyle='rgba(255,244,230,.92)'; c.fillRect(80,180,280,300); ecrire(c,'?',220,340,140*zoom(T,tCache0+.3,.4),ORANGE); }
+      if(T>=finTitre) sacBillesRd8E(c,220,330,260*Math.min(1.1,zoom(T,finTitre,.4)));
+      if(T>=tSac0+.5){ c.fillStyle='#ffd8a8'; c.strokeStyle='#e8590c'; c.lineWidth=5; c.beginPath(); c.roundRect(70,160,300,330,24); c.fill(); c.stroke(); ecrire(c,'?',220,340,160*zoom(T,tSac0+.5,.4),ORANGE); }
       if(T>=tEcrit0-.2){ const z=Math.min(1.05,zoom(T,tEcrit0-.2,.4)); c.save(); c.translate(700,360); c.rotate(.04); c.scale(z,z);
         c.fillStyle='#fff9db'; c.strokeStyle='#e9c46a'; c.lineWidth=4; c.beginPath(); c.roundRect(-230,-280,460,560,16); c.fill(); c.stroke();
         c.strokeStyle='#a5d8ff'; c.lineWidth=2; for(let y=-200;y<260;y+=56){ c.beginPath(); c.moveTo(-200,y); c.lineTo(200,y); c.stroke(); }
@@ -66,11 +66,11 @@ FILMS['reperage-defi']=function(outils){
 
     const enR=T>=r, R=grille(c);
     Object.entries(PL).forEach(([l,[i,j]])=>{ const [x,y]=R.caseXY(i,j), t={A:tAQ,B:tBQ,C:tCQ}[l];
-      if(enR&&l==='B'&&T>=tTrouveR) sacBillesRd8E(c,x,y+6,G.s*.8,{lueur:1});
-      if(T>=t) rondNombreE(c,l,x+G.s*.28,y-G.s*.28,28,{z:zoom(T,t,.5),coul:enR&&l==='B'&&T>=tB?VERT:'#e8590c'}); });
+            if(T>=t) rondNombreE(c,l,x+G.s*.3,y-G.s*.3,34,{z:zoom(T,t,.5),coul:enR&&l==='B'&&T>=tB?VERT:'#e8590c'}); });
     programme(c,[[tTroisQ,'d',3,enR&&T>=tTroisR&&T<tDeuxR?1:0],[tUneQ,'g',1,enR&&T>=tMoinsR&&T<tDeuxR?1:0],[tDeuxQ,'h',2,enR&&T>=tDeux2R&&T<tTrouveR?1:0]],790,210,165,115,T);
     const pas=enR?[[tDeuxR,1,0],[tDeuxR+.35,1,0],[tDeux2R,0,1],[tDeux2R+.35,0,1]]:[];
-    const [i,j]=pasRd8E(T,0,1,pas), [x,y]=R.caseXY(i,j); pionMargoRd8E(c,x,y,G.s*.85);
+    const [i,j]=pasRd8E(T,0,1,pas), [x,y]=R.caseXY(i,j); pionMargoRd8E(c,x,y,G.s*1.25);
+    if(enR&&T>=tTrouveR){ const [bx,by]=R.caseXY(2,3); sacBillesRd8E(c,bx,by-G.s*.8,G.s*.95*Math.min(1.1,zoom(T,tTrouveR,.4)),{lueur:1}); }
     if(enR){ c.font='800 64px "Segoe UI"'; [[tTroisR,'3',BLEU],[tMoinsR,'−'],[tUnR,'1',BLEU],[tDeuxR,'='],[tDeuxR,'2',ROSE]].reduce((xx,[t,s,co])=>{ const w=c.measureText(s).width;
       if(T>=t) ecrire(c,s,xx+w/2,80,64*zoom(T,t,.4),co||'#212529'); return xx+w+22; },150);
       if(T>=tDeuxR) carteFlecheRD(c,500,80,64,'d',{z:zoom(T,tDeuxR,.4)});
@@ -80,11 +80,11 @@ FILMS['reperage-defi']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Trois cases vers la droite,'),qd('une vers la gauche,'),qd('puis deux vers le haut.'),qd('Où est mon sac de billes ?')];
+  qd('Question !'); const phraseQ=[qd('Trois cases vers la droite,'),qd('une vers la gauche,'),qd('puis deux vers le haut.'),qd('Où est mon sac'),qd('de billes ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse B !');
-  const rep=[rd('Trois moins un, deux cases'),rd('vers la droite.'),rd('Puis deux vers le haut.'),rd('Trouvé !')];
+  const rep=[rd('Trois moins un,'),rd('deux cases vers la droite.'),rd('Puis deux vers le haut.'),rd('Trouvé !')];
 
   const miniC=`<svg width="330" height="330" viewBox="0 0 330 330"><rect width="330" height="330" rx="20" fill="#fff"/>`+
     [0,1,2,3,4].map(k=>`<line x1="${15+k*75}" y1="15" x2="${15+k*75}" y2="315" stroke="#adb5bd" stroke-width="4"/><line x1="15" y1="${15+k*75}" x2="315" y2="${15+k*75}" stroke="#adb5bd" stroke-width="4"/>`).join('')+

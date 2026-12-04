@@ -60,7 +60,7 @@ FILMS['situer']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : le copain lève la main GAUCHE */
       c.fillStyle='#e7f5ff'; c.fillRect(0,0,1056,720); c.fillStyle='#c0eb75'; c.fillRect(0,600,1056,120);
-      if(T>=tCopainC-.2) faceRd2E(c,528,690,1.5,{style:'copain',leve:T>=tLeveC?'gauche':null,T});
+      faceRd2E(c,528,690,1.5*Math.min(1,zoom(T,com,.4)),{style:'copain',leve:T>=tLeveC?'gauche':null,T});
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,180,70,68*zoom(T,tToiC,.4),ROSE);
       if(T>=tCoteC) rondNombreE(c,'?',900,130,62,{z:zoom(T,tCoteC,.5),coul:ORANGE});
       tab.maj(); return; }
@@ -68,10 +68,10 @@ FILMS['situer']=function(outils){
     porteRd2E(c);
     if(T>=r){ /* la réponse : sa droite, de MON côté gauche */
       faceRd2E(c,528,700,1.55,{leve:'droite',lueur:T>=tDroiteR?1:0,T});
-      if(T>=tTourneeR) etiquetteME(c,'face à moi',860,110,46,{z:zoom(T,tTourneeR,.45)});
-      if(T>=tDroiteR) etiquetteME(c,'sa droite',200,90,52,{z:zoom(T,tDroiteR,.45),coul:ROSE});
+      if(T>=tTourneeR) etiquetteME(c,'face à moi',870,110,54,{z:zoom(T,tTourneeR,.45)});
+      if(T>=tDroiteR) etiquetteME(c,'sa droite',170,90,52,{z:zoom(T,tDroiteR,.45),coul:ROSE});
       if(T>=tGaucheR){ flecheRD(c,330,560,120,560,{u:entreE(T,tGaucheR,tGaucheR+.3),coul:BLEU}); etiquetteME(c,'ma gauche',200,470,52,{z:zoom(T,tGaucheR,.45),coul:BLEU,lueur:1}); }
-      if(T>=tCoucouR) ecrire(c,`Coucou, mamie${NBSP}!`,860,250,52*zoom(T,tCoucouR,.4),ORANGE);
+      if(T>=tCoucouR){ etiquetteME(c,'Coucou,',885,300,54,{z:zoom(T,tCoucouR,.45),coul:ORANGE}); etiquetteME(c,`mamie${NBSP}!`,885,375,54,{z:zoom(T,tCoucouR,.45),coul:ORANGE}); }
       tab.maj(); return; }
 
     if(T>=q){ /* la question : mamie en grand, la main droite levée */
@@ -82,7 +82,7 @@ FILMS['situer']=function(outils){
     /* l'accroche : mamie arrive, face à moi, et fait coucou */
     const u=douxE(entreE(T,tMamie0-.3,tMamie0+1.2));
     faceRd2E(c,528,700,.9+.65*u,{leve:T>=tCoucou0?'droite':null,lueur:T>=tDroite0?1:0,T});
-    if(T>=tFace0) etiquetteME(c,'face à moi',860,110,46,{z:zoom(T,tFace0,.45)});
+    if(T>=tFace0) etiquetteME(c,'face à moi',870,110,54,{z:zoom(T,tFace0,.45)});
     tab.maj();
   }
 

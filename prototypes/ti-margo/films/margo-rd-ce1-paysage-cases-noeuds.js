@@ -89,11 +89,11 @@ FILMS['cases-noeuds']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
-      if(T>=tCaseA-.2){ const G={x:150,y:170,s:80,cols:3,rows:2}; quadrillageRD(c,G,{...TOILE,fond:'#f8f9fa',z:zoom(T,tCaseA-.2,.4),cases:{B1:{coul:'#ffd43b',u:entreE(T,tColorieA,tColorieA+.4)}}});
-        ecrire(c,'case : un petit carré',270,410,40*zoom(T,tCaseA,.4),CRAIE.jaune); if(T>=tColorieA) ecrire(c,'je la colorie',270,470,40*zoom(T,tColorieA,.4),CRAIE.blanc); }
-      if(T>=tNoeudA-.2){ const G={x:670,y:170,s:80,cols:3,rows:2}; quadrillageRD(c,G,{...TOILE,fond:'#f8f9fa',z:zoom(T,tNoeudA-.2,.4),noeuds:[[2,1,entreE(T,tMarqueA,tMarqueA+.4)]]});
-        ecrire(c,'nœud : là où deux traits',790,410,38*zoom(T,tNoeudA,.4),CRAIE.faux); if(T>=tCroisentA) ecrire(c,'se croisent',790,462,38*zoom(T,tCroisentA,.4),CRAIE.faux);
-        if(T>=tMarqueA) ecrire(c,"je le marque d'un point",790,530,38*zoom(T,tMarqueA,.4),CRAIE.blanc); }
+      if(T>=tCaseA-.2){ const G={x:120,y:150,s:100,cols:3,rows:2}; quadrillageRD(c,G,{...TOILE,fond:'#f8f9fa',z:zoom(T,tCaseA-.2,.4),cases:{B1:{coul:'#ffd43b',u:entreE(T,tColorieA,tColorieA+.4)}}});
+        ecrire(c,'case : un petit carré',270,420,48*zoom(T,tCaseA,.4),CRAIE.jaune); if(T>=tColorieA) ecrire(c,'je la colorie',270,482,48*zoom(T,tColorieA,.4),CRAIE.blanc); }
+      if(T>=tNoeudA-.2){ const G={x:630,y:150,s:100,cols:3,rows:2}; quadrillageRD(c,G,{...TOILE,fond:'#f8f9fa',z:zoom(T,tNoeudA-.2,.4),noeuds:[[2,1,entreE(T,tMarqueA,tMarqueA+.4)]]});
+        ecrire(c,'nœud : là où deux traits',780,420,42*zoom(T,tNoeudA,.4),CRAIE.faux); if(T>=tCroisentA) ecrire(c,'se croisent',780,478,42*zoom(T,tCroisentA,.4),CRAIE.faux);
+        if(T>=tMarqueA) ecrire(c,"je le marque d'un point",780,548,42*zoom(T,tMarqueA,.4),CRAIE.blanc); }
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : deux lignes de quatre cases */
@@ -107,13 +107,13 @@ FILMS['cases-noeuds']=function(outils){
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : trois perles ; laquelle est sur un nœud ? */
-      atelierRd5PE(c,{bobines:false}); const enR=T>=r1, G={x:40,y:170,s:105,cols:4,rows:3};
+      atelierRd5PE(c,{bobines:false}); const enR=T>=r1, G={x:36,y:160,s:118,cols:4,rows:3};
       const P={A:[G.x+1.5*G.s,G.y+.5*G.s],B:[G.x+3*G.s,G.y+2*G.s],C:[G.x+G.s,G.y+2.5*G.s]};
       quadrillageRD(c,G,{...TOILE,cases:enR&&T>=tCase1r?{B3:{coul:'#d0ebff',u:entreE(T,tCase1r,tCase1r+.4)}}:{}});
       if(enR) traitsNoeudRd5PE(c,G,3,1,T>=tCroisent1r&&T<tA1r?1:0);
       if(enR&&T>=tTrait1r&&T<tCrois1r+.8){ c.strokeStyle='rgba(116,192,252,.9)'; c.lineWidth=14; c.beginPath(); c.moveTo(G.x+G.s,G.y+2*G.s); c.lineTo(G.x+G.s,G.y+3*G.s); c.stroke(); }
       [['A','#e03131',tAQ1],['B','#1c7ed6',tBQ1],['C','#be4bdb',tCQ1]].forEach(([l,coul,t])=>{ const [x,y]=P[l];
-        perleRd5PE(c,x,y,20,coul,{lueur:enR&&l==='B'&&T>=tB1?1:0}); if(T>=t) rondNombreE(c,l,x+38,y-40,28,{z:zoom(T,t,.5),coul:enR&&l==='B'?VERT:'#e8590c'}); });
+        perleRd5PE(c,x,y,26,coul,{lueur:enR&&l==='B'&&T>=tB1?1:0}); if(T>=t) rondNombreE(c,l,x+46,y-46,34,{z:zoom(T,t,.5),coul:enR&&l==='B'?VERT:'#e8590c'}); });
       if(!enR&&T>=tLaquelleQ1) rondNombreE(c,'?',470,90,46,{z:zoom(T,tLaquelleQ1,.5),coul:ORANGE});
       if(enR&&T>=tNoeud1r) etiquetteME(c,'nœud',G.x+3*G.s,G.y+3*G.s+80,46,{z:zoom(T,tNoeud1r,.45),coul:ROSE});
       if(enR&&T>=tCase1r) etiquetteME(c,'case',P.A[0],G.y-50,42,{z:zoom(T,tCase1r,.45),coul:BLEU});
@@ -168,7 +168,7 @@ FILMS['cases-noeuds']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[['',tAQ1-q1,tAQ1-q1],['',tBQ1-q1,tBQ1-q1],['',tCQ1-q1,tCQ1-q1]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],
-      reponse:[ra('La perle B est là où'),ra('deux traits se croisent :'),ra("c'est un nœud."),ra('La A est dans une case.'),ra('La C est sur un trait,'),ra('mais pas sur un croisement.')],suite:[] },
+      reponse:[ra('La perle B est là où'),ra('deux traits'),ra('se croisent :'),ra("c'est un nœud."),ra('La A est dans une case.'),ra('La C est sur un trait,'),ra('mais pas sur un croisement.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['8',apres('05-question','A',tCombienQ2)-q2,tqb('huit')],['6',tqb('B'),tqb('six')],['10',tqb('C'),tqb('dix')]],

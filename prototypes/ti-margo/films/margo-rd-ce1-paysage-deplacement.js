@@ -73,12 +73,12 @@ FILMS['deplacement']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); T_=T;
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=[[tCompteA,'je compte les cases',200,CRAIE.blanc],[tDirA,'je dis la direction',310,CRAIE.r1],[tEtapeA,"étape par étape, dans l'ordre",420,CRAIE.ok]];
-      L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(110,y,12,0,7); c.fill(); ecrire(c,s,140,y,54*zoom(T,t,.4),co,'left'); });
+      L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(110,y,12,0,7); c.fill(); ecrire(c,s,140,y,58*zoom(T,t,.4),co,'left'); });
       if(T>=tDirA) ['d','g','h','b'].forEach((d,k)=>carteFlecheRD(c,330+k*130,580,100,d,{z:zoom(T,tDirA+k*.15,.4)}));
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : quel est le chemin dessiné ? */
-      entrepotRd7PE(c,{etageres:false,sol:900}); const enR=T>=r2, G={x:40,y:150,s:90,cols:5,rows:4};
+      entrepotRd7PE(c,{etageres:false,sol:900}); const enR=T>=r2, G={x:38,y:180,s:95,cols:5,rows:4};
       const etapes=[[0,2,tUn2r],[0,3,tDeux2r],[1,3,tUnB2r],[2,3,tDeuxB2r],[3,3,tTrois2r]];
       quadrillageRD(c,G,{...SOL,cases:Object.fromEntries(etapes.map(([i,j,t])=>['ABCDE'[i]+j,{coul:'#ffd43b',u:enR&&T>=t?entreE(T,t,t+.3):0}]))});
       const p=(i,j)=>caseRd7(G,i,j);
@@ -86,45 +86,45 @@ FILMS['deplacement']=function(outils){
       if(T>=tCheminQ2+.6) flecheRD(c,p(0,3)[0]-4,p(0,3)[1],...p(3,3),{coul:'#e8590c',lw:9,u:entreE(T,tCheminQ2+.6,tCheminQ2+1.2)});
       chariotRd7PE(c,...p(0,1).map((v,k)=>k?v+G.s*.42:v),G.s*.85);
       if(enR) etapes.forEach(([i,j,t],k)=>{ if(T>=t){ const [x,y]=p(i,j); ecrire(c,String(k<2?k+1:k-1),x+G.s*.3,y-G.s*.28,32*zoom(T,t,.4),ROSE); } });
-      if(!enR&&T>=tCheminQ2) rondNombreE(c,'?',470,90,40,{z:zoom(T,tCheminQ2,.5),coul:ORANGE});
+      if(!enR&&T>=tCheminQ2) rondNombreE(c,'?',470,122,38,{z:zoom(T,tCheminQ2,.5),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : 4 →, 1 ←, 2 ↑ ; le chemin n'est pas dessiné */
-      entrepotRd7PE(c,{etageres:false,sol:900}); const enR=T>=r1, G={x:40,y:230,s:80,cols:6,rows:4};
+      entrepotRd7PE(c,{etageres:false,sol:900}); const enR=T>=r1, G={x:35,y:225,s:95,cols:5,rows:4};
       quadrillageRD(c,G,{...SOL});
       const PL=[['A',4,3,tAQ1],['B',3,2,tBQ1],['C',3,3,tCQ1]];
-      PL.forEach(([l,i,j,t])=>{ const [x,y]=caseRd7(G,i,j); if(T>=t) rondNombreE(c,l,x,y,26,{z:zoom(T,t,.5),coul:enR&&l==='C'&&T>=tCC1r?VERT:'#e8590c',fond:'rgba(255,255,255,.95)'}); });
-      cartes(c,[[tQuatreQ1,'d',4],[tReculeQ1,'g',1],[tMonteQ1,'h',2]],60,150,60,20);
+      PL.forEach(([l,i,j,t])=>{ const [x,y]=caseRd7(G,i,j); if(T>=t) rondNombreE(c,l,x+G.s*.24,y-G.s*.24,24,{z:zoom(T,t,.5),coul:enR&&l==='C'&&T>=tCC1r?VERT:'#e8590c',fond:'rgba(255,255,255,.95)'}); });
+      cartes(c,[[tQuatreQ1,'d',4],[tReculeQ1,'g',1],[tMonteQ1,'h',2]],70,155,66,22);
       const pas=enR?[...pasRd7(tQuatre1r,4,1,0,.25),[tUne1r,-1,0],...pasRd7(tDeux1r,2,0,1,.3)]:[];
       const [i,j]=pionRd7PE(T,0,1,pas), [x,y]=caseRd7(G,i,j);
       chariotRd7PE(c,x,y+G.s*.42,G.s*.85,{lueur:enR&&T>=tArrive1r?1:0});
-      if(enR&&T>=tTrois1r) etiquetteME(c,'il reste 3',300,670,40,{z:zoom(T,tTrois1r,.45),coul:BLEU});
-      if(!enR&&T>=tOuQ1) rondNombreE(c,'?',470,90,40,{z:zoom(T,tOuQ1,.5),coul:ORANGE});
+      if(enR&&T>=tTrois1r) etiquetteME(c,'il reste 3',150,300,40,{z:zoom(T,tTrois1r,.45),coul:BLEU});
+      if(!enR&&T>=tOuQ1) rondNombreE(c,'?',475,150,36,{z:zoom(T,tOuQ1,.5),coul:ORANGE});
       tab.maj(); return; }
 
-    const G={x:170,y:110,s:100,cols:7,rows:4};
+    const G={x:75,y:110,s:120,cols:7,rows:3};
     if(T>=fl&&T<ch){ /* les quatre directions */
       entrepotRd7PE(c,{etageres:false});
-      [[tD1,'d','la droite'],[tG1,'g','la gauche'],[tH1,'h','le haut'],[tB1,'b','le bas']].forEach(([t,d,s],k)=>{ const x=180+k*232; if(T<t-.2) return;
-        carteFlecheRD(c,x,280,170,d,{z:zoom(T,t-.2,.4),lueur:T>=t&&T<t+.8?1:0}); if(T>=t){ ecrire(c,'vers',x,440,44*zoom(T,t,.4),'#495057'); ecrire(c,s,x,495,44*zoom(T,t,.4),BLEU); } });
+      [[tD1,'d','la droite'],[tG1,'g','la gauche'],[tH1,'h','le haut'],[tB1,'b','le bas']].forEach(([t,d,s],k)=>{ const x=180+k*232, t0=k===0?Math.min(t-.2,fl+.2):t-.2; if(T<t0) return;
+        carteFlecheRD(c,x,280,170,d,{z:zoom(T,t0,.4),lueur:T>=t&&T<t+.8?1:0}); if(T>=t){ ecrire(c,'vers',x,440,44*zoom(T,t,.4),'#495057'); ecrire(c,s,x,495,44*zoom(T,t,.4),BLEU); } });
       tab.maj(); return; }
 
     if(T>=ch){ /* le chemin, puis les sens contraires */
       entrepotRd7PE(c,{etageres:false});
       const contr=T>=co;
-      quadrillageRD(c,G,{...SOL,cases:contr&&T>=tDepart3?{A1:{coul:'#d0ebff',u:1}}:{}});
+      const G2=contr?{x:75,y:200,s:120,cols:7,rows:2}:G; quadrillageRD(c,G2,{...SOL,cases:contr&&T>=tDepart3?{A1:{coul:'#d0ebff',u:1}}:{}});
       if(!contr){ const [px,py]=caseRd7(G,4,3); cartonRd7PE(c,px-34,py+30,68,40); cartonRd7PE(c,px-28,py-10,56,36);
         const pas=[...pasRd7(tQuatre2,4,1,0,.34),...pasRd7(tDeux2,2,0,1,.34)];
         const [i,j]=pionRd7PE(T,0,1,pas), [x,y]=caseRd7(G,i,j);
         chariotRd7PE(c,x,y+G.s*.42,G.s*.85,{lueur:T>=tPile2?1:0});
-        cartes(c,[...pasRd7(tQuatre2,4,0,0,.34).map(([t])=>[t,'d']),...pasRd7(tDeux2,2,0,0,.34).map(([t])=>[t,'h'])],250,620,72,10); }
+        cartes(c,[...pasRd7(tQuatre2,4,0,0,.34).map(([t])=>[t,'d']),...pasRd7(tDeux2,2,0,0,.34).map(([t])=>[t,'h'])],250,565,72,10); }
       else { const pas=[...pasRd7(tTrois3,3,1,0,.32),[tUne3,-1,0]];
-        const [i,j]=pionRd7PE(T,0,1,pas), [x,y]=caseRd7(G,i,j);
-        if(T>=tDepart3) ecrire(c,'départ',caseRd7(G,0,1)[0],G.y+G.rows*G.s+30,36*zoom(T,tDepart3,.4),'#1864ab');
-        chariotRd7PE(c,x,y+G.s*.42,G.s*.85);
-        cartes(c,[...pasRd7(tTrois3,3,0,0,.32).map(([t])=>[t,'d']),[tUne3,'g']],330,80,72,10);
+        const [i,j]=pionRd7PE(T,0,1,pas), [x,y]=caseRd7(G2,i,j);
+        if(T>=tDepart3) ecrire(c,'départ',caseRd7(G2,0,1)[0],G2.y+G2.rows*G2.s+30,40*zoom(T,tDepart3,.4),'#1864ab');
+        chariotRd7PE(c,x,y+G2.s*.42,G2.s*.85);
+        cartes(c,[...pasRd7(tTrois3,3,0,0,.32).map(([t])=>[t,'d']),[tUne3,'g']],330,130,72,10);
         if(T>=tTroisB3){ c.font='800 66px "Segoe UI"'; [[tTroisB3,'3'],[tMoins3,'−'],[tUn3,'1'],[tDeux3,'='],[tDeux3,'2']].reduce((x,[t,s])=>{ const w=c.measureText(s).width;
-          if(T>=t) ecrire(c,s,x+w/2,640,66*zoom(T,t,.4),s==='2'?ROSE:'#212529'); return x+w+22; },410); } }
+          if(T>=t) ecrire(c,s,x+w/2,560,66*zoom(T,t,.4),s==='2'?ROSE:'#212529'); return x+w+22; },410); } }
       tab.maj(); return; }
 
     /* l'accroche : l'entrepôt, Malik sur son chariot */

@@ -37,11 +37,11 @@ function veloRd3PE(c,x,yBas,s,{factrice=false,T=0}={}){ c.save(); c.translate(x,
 /* LE PLAN vu d'en haut : 3 × 3 cases de côté s, coin haut gauche (x0, y0) ; noms : {lieu: instant où son nom paraît} ;
    lueurs : {lieu: 0 → 1} ; renvoie le centre d'une case. */
 const PLAN_RD3=[['poste','fontaine','maison'],['maison','ecole','stade'],['boulangerie','maison','jardin']];
-const NOMS_RD3={poste:'la poste',fontaine:'la fontaine',ecole:"l'école",stade:'le stade',boulangerie:'la boulangerie'};
+const NOMS_RD3={poste:'poste',fontaine:'fontaine',ecole:'école',stade:'stade',boulangerie:'boulangerie'};
 function planRd3PE(c,x0,y0,s,{noms={},lueurs={},T=0,taille=null,z=1}={}){ const ctr=(i,j)=>[x0+(i+.5)*s,y0+(j+.5)*s]; if(z<=0) return ctr;
   const k=Math.min(1.06,z); c.save(); c.translate(x0+1.5*s,y0+1.5*s); c.scale(k,k); c.translate(-x0-1.5*s,-y0-1.5*s);
   c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(x0+8,y0+8,3*s,3*s); c.fillStyle='#ced4da'; c.fillRect(x0,y0,3*s,3*s);
-  const m=s*.09, ts=taille||Math.round(s*.17);
+  const m=s*.09, ts=taille||Math.round(s*.2);
   PLAN_RD3.forEach((ligne,j)=>ligne.forEach((lieu,i)=>{ const [cx,cy]=ctr(i,j), a=cx-s/2+m, b=cy-s/2+m, w=s-2*m, l=Math.min(1,lueurs[lieu]||0);
     if(l>0){ c.fillStyle=`rgba(255,212,59,${.85*l})`; c.fillRect(a-m*.8,b-m*.8,w+m*1.6,w+m*1.6); }
     if(lieu==='maison'){ c.fillStyle='#8ce99a'; c.fillRect(a,b,w,w); c.fillStyle='#e8590c'; c.fillRect(a+w*.18,b+w*.18,w*.64,w*.5);
@@ -109,34 +109,34 @@ FILMS['plan']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
-      const L=[[tHautA,"un plan : vu d'en haut",190,CRAIE.blanc],[tReperesA,'je cherche des repères',290,CRAIE.r1],
-        [tCheminA,'je suis le chemin',390,CRAIE.ok],[tVoisinsA,'ou je regarde les voisins :',490,CRAIE.r0]];
+      const L=[[tHautA,"un plan : vu d'en haut",150,CRAIE.blanc],[tReperesA,'je cherche des repères',240,CRAIE.r1],
+        [tCheminA,'je suis le chemin',330,CRAIE.ok],[tVoisinsA,'ou je regarde les voisins :',420,CRAIE.r0]];
       L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(80,y,12,0,7); c.fill(); ecrire(c,s,110,y,52*zoom(T,t,.4),co,'left'); });
       [[tDroiteA,'d','à droite',150],[tGaucheA,'g','à gauche',400],[tDessusA,'h','au-dessus',650],[tDessousA,'b','en dessous',905]].forEach(([t,d,s,x])=>{ if(T<t) return;
-        const z=zoom(T,t,.4), L=26; const [dx,dy]={d:[1,0],g:[-1,0],h:[0,-1],b:[0,1]}[d];
-        flecheRD(c,x-dx*L,612-dy*L,x+dx*L,612+dy*L,{coul:'#ffd43b',lw:8}); ecrire(c,s,x,680,40*z,CRAIE.jaune); });
+        const z=zoom(T,t,.4), L=40; const [dx,dy]={d:[1,0],g:[-1,0],h:[0,-1],b:[0,1]}[d];
+        flecheRD(c,x-dx*L,530-dy*L,x+dx*L,530+dy*L,{coul:'#ffd43b',lw:12}); ecrire(c,s,x,615,50*z,CRAIE.jaune); });
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : juste à droite de l'école */
       fondRd3PE(c,{sol:900}); const enR=T>=r2;
       const L={ecole:(!enR&&T>=tEcoleQ2)||(enR&&T>=tEcole2r&&T<tStade2r)?1:0,stade:enR&&T>=tStade2r?1:0,fontaine:enR&&T>=tFontaine2r?.7:0};
-      const ctr=planRd3PE(c,30,130,155,{noms:NOMS,lueurs:L,T});
-      if(!enR&&T>=tDroiteQ2) rondNombreE(c,'?',470,80,46,{z:zoom(T,tDroiteQ2,.5),coul:ORANGE});
+      const ctr=planRd3PE(c,30,150,160,{noms:NOMS,lueurs:L,T});
+      if(!enR&&T>=tDroiteQ2) rondNombreE(c,'?',470,112,40,{z:zoom(T,tDroiteQ2,.5),coul:ORANGE});
       if(enR&&T>=tCase2r){ const [a,b]=ctr(1,1), [p]=ctr(2,1); flecheRD(c,a+40,b-30,p-40,b-30,{u:entreE(T,tCase2r,tDroite2r+.2),coul:'#e8590c',lw:10}); }
-      if(enR&&T>=tDroite2r) etiquetteME(c,'à droite',ctr(2,1)[0],80,40,{z:zoom(T,tDroite2r,.45),coul:BLEU});
+      if(enR&&T>=tDroite2r) etiquetteME(c,'à droite',ctr(2,1)[0],112,40,{z:zoom(T,tDroite2r,.45),coul:BLEU});
       if(enR&&T>=tDessus2r){ const [a,b]=ctr(1,1); flecheRD(c,a-40,b-20,a-40,b-120,{u:entreE(T,tDessus2r,tDessus2r+.3),coul:VERT,lw:10});
-        etiquetteME(c,'au-dessus',140,80,40,{z:zoom(T,tDessus2r,.45),coul:VERT}); }
+        etiquetteME(c,'au-dessus',150,112,40,{z:zoom(T,tDessus2r,.45),coul:VERT}); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : les nouvelles flèches, de la poste à la boulangerie */
       fondRd3PE(c,{sol:900}); const enR=T>=r1;
       const L={poste:!enR&&T>=q1&&T<tNouv1?1:0,boulangerie:enR&&T>=tBoul1r?1:0};
-      const ctr=planRd3PE(c,30,130,155,{noms:NOMS,lueurs:L,T});
+      const ctr=planRd3PE(c,30,150,160,{noms:NOMS,lueurs:L,T});
       const pts=[ctr(0,0),ctr(0,1),ctr(0,2)];
       cheminRd3PE(c,pts,T>=tNouv1?2*entreE(T,tNouv1,tNouv1+1.2):0,{coul:'#e8590c',raccourci:.3});
       if(enR){ const v=2*entreE(T,tSuis1r,tBout1r+.3), k=Math.min(1,Math.floor(v)), w=v-k, a=pts[k], b=pts[Math.min(2,k+1)];
         veloHautRd3PE(c,a[0]+(b[0]-a[0])*w-34,a[1]+(b[1]-a[1])*w,24); }
-      if(!enR&&T>=tOuQ1) rondNombreE(c,'?',470,80,46,{z:zoom(T,tOuQ1,.5),coul:ORANGE});
+      if(!enR&&T>=tOuQ1) rondNombreE(c,'?',470,112,40,{z:zoom(T,tOuQ1,.5),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=rp){ /* les repères, puis le chemin poste → fontaine → école */

@@ -98,11 +98,11 @@ FILMS['reperage-defi']=function(outils){
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=[[tContrA,"les sens contraires s'annulent",200,CRAIE.blanc],[tRegroupeA,'je regroupe le même sens',310,CRAIE.r1],[tCompteA,'puis je compte',420,CRAIE.ok]];
       L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(110,y,12,0,7); c.fill(); ecrire(c,s,140,y,54*zoom(T,t,.4),co,'left'); });
-      if(T>=tContrA){ carteFlecheRD(c,400,580,100,'d',{z:zoom(T,tContrA,.4),nb:3}); carteFlecheRD(c,620,580,100,'g',{z:zoom(T,tContrA+.2,.4),nb:3}); }
+      if(T>=tContrA){ carteFlecheRD(c,380,570,130,'d',{z:zoom(T,tContrA,.4),nb:3}); carteFlecheRD(c,660,570,130,'g',{z:zoom(T,tContrA+.2,.4),nb:3}); }
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : l'os, sans passer en biais */
-      terrainRd8PE(c,{sol:160}); const enR=T>=r2, G={x:50,y:200,s:88,cols:5,rows:4};
+      terrainRd8PE(c,{sol:160}); const enR=T>=r2, G={x:45,y:180,s:92,cols:5,rows:4};
       const pas=enR?[...pasRd8(tTrois2r+.1,3,1,0,.3),...pasRd8(tDeux2r,2,0,1,.3)]:[];
       quadrillageRD(c,G,CRAIE_RD8);
       const [ox,oy]=caseRd8(G,3,3); if(T>=tOsQ2-.2) osRd8PE(c,ox,oy,64*Math.min(1.1,zoom(T,tOsQ2-.2,.4)),{lueur:enR&&T>=tBravo2r?1:0});
@@ -117,7 +117,7 @@ FILMS['reperage-defi']=function(outils){
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : 2 →, 2 ↑, 2 ←, 2 ↓ ; le chemin n'est pas dessiné */
-      terrainRd8PE(c,{sol:160}); const enR=T>=r1, G={x:60,y:215,s:80,cols:5,rows:4};
+      terrainRd8PE(c,{sol:160}); const enR=T>=r1, G={x:55,y:210,s:90,cols:5,rows:4};
       quadrillageRD(c,G,{...CRAIE_RD8,cases:{B1:{coul:'#b2f2bb',u:1}}});
       const [dx,dy]=caseRd8(G,1,1); ecrire(c,'départ',dx,G.y+G.rows*G.s+30,32,VERT);
       cartes(c,[[tDroiteQ1,'d',2],[tHautQ1,'h',2],[tGaucheQ1,'g',2],[tBasQ1,'b',2]],70,150,56,14);
@@ -125,12 +125,12 @@ FILMS['reperage-defi']=function(outils){
       if(enR) traceRd8(c,G,parcours(1,1,pas,T),BLEU);
       const [i,j]=pionRd8PE(T,1,1,pas), [x,y]=caseRd8(G,i,j);
       filouRd8PE(c,x,y+G.s*.4,G.s*.95,{lueur:enR&&T>=tDepart1r?1:0,queue:enR&&T>=tDepart1r?T:0});
-      if(enR&&T>=tCarre1r) etiquetteME(c,'un carré !',300,640,40,{z:zoom(T,tCarre1r,.45),coul:ROSE});
+      if(enR&&T>=tCarre1r) etiquetteME(c,'un carré !',400,612,40,{z:zoom(T,tCarre1r,.45),coul:ROSE});
       if(!enR&&T>=tOuQ1) rondNombreE(c,'?',470,110,40,{z:zoom(T,tOuQ1,.5),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=rc){ /* sans passer en biais : 2 → + 1 ↑ = 3 */
-      terrainRd8PE(c,{sol:120}); const G={x:250,y:120,s:115,cols:5,rows:3};
+      terrainRd8PE(c,{sol:120}); const G={x:250,y:150,s:115,cols:5,rows:3};
       quadrillageRD(c,G,CRAIE_RD8);
       const [ox,oy]=caseRd8(G,2,2); osRd8PE(c,ox,oy,74); const [sx,sy]=caseRd8(G,0,1);
       biaisRd8PE(c,sx,sy,ox,oy,entreE(T,rc+.1,rc+.6),T>=tBiais3?zoom(T,tBiais3,.4):0);
@@ -138,8 +138,8 @@ FILMS['reperage-defi']=function(outils){
       traceRd8(c,G,parcours(0,1,pas,T),BLEU);
       pas.forEach(([t],k)=>{ if(T<t+.28) return; const [i,j]=parcours(0,1,pas.slice(0,k+1),1e9).pop(), [x,y]=caseRd8(G,i,j); ecrire(c,String(k+1),x+G.s*.32,y-G.s*.3,40*zoom(T,t+.28,.4),ROSE); });
       const [i,j]=pionRd8PE(T,0,1,pas), [x,y]=caseRd8(G,i,j); filouRd8PE(c,x,y+G.s*.4,G.s*.95,{queue:T>=tTrois3?T:0});
-      calcul(c,[[tDeux3,'2',BLEU],[tPlus3,'+'],[tUne3,'1',BLEU],[tTrois3,'='],[tTrois3,'3',ROSE]],380,560,66);
-      if(T>=tCompte3) etiquetteME(c,'je compte les pas',780,90,36,{z:zoom(T,tCompte3,.45),coul:BLEU});
+      calcul(c,[[tDeux3,'2',BLEU],[tPlus3,'+'],[tUne3,'1',BLEU],[tTrois3,'='],[tTrois3,'3',ROSE]],380,590,66);
+      if(T>=tCompte3) etiquetteME(c,'je compte les pas',528,110,40,{z:zoom(T,tCompte3,.45),coul:BLEU});
       tab.maj(); return; }
 
     if(T>=rg){ /* regrouper : 2 →, 1 ←, 3 → */
@@ -158,7 +158,7 @@ FILMS['reperage-defi']=function(outils){
       tab.maj(); return; }
 
     if(T>=ar){ /* aller-retour : 3 → puis 3 ← */
-      terrainRd8PE(c,{sol:120}); const G={x:150,y:280,s:110,cols:7,rows:1};
+      terrainRd8PE(c,{sol:120}); const G={x:95,y:280,s:125,cols:7,rows:1};
       quadrillageRD(c,G,{...CRAIE_RD8,cases:{A1:{coul:'#b2f2bb',u:1}}});
       ecrire(c,'sa place',caseRd8(G,0,1)[0],G.y+G.s+36,34,VERT);
       const pas=[...pasRd8(tDroite1,3,1,0,.32),...pasRd8(tGauche1,3,-1,0,.32)];

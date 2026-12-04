@@ -33,18 +33,18 @@ FILMS['coordonnees']=function(outils){
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tEtoileC=mc("l'étoile"), tColC=mc('colonne'), tLigneC=mc('ligne'), tDis=mc('Dis');
   const finTitre=tJoue0-.3;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6';
-  const G={x:330,y:40,s:104,cols:5,rows:5};
+  const G={x:268,y:36,s:120,cols:5,rows:5};
   const L=(T,t)=>T>=t?Math.min(1,(T-t)/.3):0;
   const mer=c=>{ c.fillStyle='#e7f5ff'; c.fillRect(0,0,1056,720); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : l'étoile en B4 */
       mer(c); const R=quadrillageRD(c,G,{fond:'#d0ebff',trait:'#1864ab'});
-      const [x,y]=R.caseXY(1,4); if(T>=tEtoileC-.2) etoileRd6E(c,x,y,40*Math.min(1.15,zoom(T,tEtoileC-.2,.4)));
-      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,160,70,64*zoom(T,tToiC,.4),ROSE);
-      if(T>=tColC) etiquetteME(c,'1. la colonne',150,250,38,{z:zoom(T,tColC,.45),coul:'#e8590c'});
-      if(T>=tLigneC) etiquetteME(c,'2. la ligne',150,350,38,{z:zoom(T,tLigneC,.45),coul:BLEU});
-      if(T>=tEtoileC) rondNombreE(c,'?',960,200,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
+      const [x,y]=R.caseXY(1,4); if(T>=tEtoileC-.2) etoileRd6E(c,x,y,48*Math.min(1.15,zoom(T,tEtoileC-.2,.4)));
+      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,122,80,60*zoom(T,tToiC,.4),ROSE);
+      if(T>=tColC) etiquetteME(c,'1. colonne',965,250,40,{z:zoom(T,tColC,.45),coul:'#e8590c'});
+      if(T>=tLigneC) etiquetteME(c,'2. ligne',965,350,40,{z:zoom(T,tLigneC,.45),coul:BLEU});
+      if(T>=tEtoileC) rondNombreE(c,'?',965,520,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
       tab.maj(); return; }
 
     mer(c); const enR=T>=r;
@@ -52,7 +52,7 @@ FILMS['coordonnees']=function(outils){
       colonne:enR&&T>=tColR&&T<tDD?{i:3,u:L(T,tColR)}:null,ligne:enR&&T>=tLigneR&&T<tDD?{j:2,u:L(T,tLigneR)}:null,
       lueurLettre:enR&&T>=tDR?{3:1}:{},lueurNombre:enR&&T>=tDeuxR?{2:1}:{}});
     const [bx,by]=R.caseXY(3,2);
-    if(T>=tBateau0-.2) bateauRd6E(c,bx,by,G.s*.85,{lueur:enR&&T>=tDD&&T<tToucheR?1:0});
+    if(T>=tBateau0-.2) bateauRd6E(c,bx,by,G.s*1.1,{lueur:enR&&T>=tDD&&T<tToucheR?1:0});
     if(T<q&&T>=tCousine0){ /* la cousine, derrière sa propre grille (un écran levé) */
       c.fillStyle='#ffa8a8'; c.beginPath(); c.roundRect(40,200,200,240,16); c.fill(); c.fillStyle='#c68642'; c.beginPath(); c.arc(140,160,48,0,7); c.fill();
       c.fillStyle='#212529'; c.beginPath(); c.arc(140,150,50,Math.PI*1.05,Math.PI*1.95); c.closePath(); c.fill(); c.beginPath(); c.arc(92,170,16,0,7); c.arc(188,170,16,0,7); c.fill();
@@ -60,9 +60,9 @@ FILMS['coordonnees']=function(outils){
     if(T>=q&&!enR&&T>=tOuQ) rondNombreE(c,'?',980,90,52,{z:zoom(T,tOuQ,.5),coul:ORANGE});
     if(enR){ if(T>=tColR) flecheRD(c,bx,by+50,bx,G.y+5*G.s+26,{u:entreE(T,tColR,tDR),coul:'#e8590c',lw:10});
       if(T>=tLigneR) flecheRD(c,bx-50,by,G.x-36,by,{u:entreE(T,tLigneR,tDeuxR),coul:BLEU,lw:10});
-      if(T>=tDD) etiquetteME(c,'D2',960,200,70,{z:zoom(T,tDD,.45),coul:ROSE,lueur:1});
+      if(T>=tDD) etiquetteME(c,'D2',965,200,70,{z:zoom(T,tDD,.45),coul:ROSE,lueur:1});
       gerbeRd6E(c,bx,by,G.s*.9,T>=tToucheR?entreE(T,tToucheR-.1,tToucheR+.5):0);
-      if(T>=tToucheR) ecrire(c,`Touché${NBSP}!`,960,420,64*zoom(T,tToucheR,.4),ROSE); }
+      if(T>=tToucheR) ecrire(c,`Touché${NBSP}!`,125,560,56*zoom(T,tToucheR,.4),ROSE); }
     tab.maj();
   }
 

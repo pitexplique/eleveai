@@ -133,21 +133,21 @@ FILMS['situer']=function(outils){
 
     if(T>=q2){ /* question 2 : les briques et la poutre */
       chantierRd2PE(c,{sol:600}); const enR=T>=r2;
-      briquesRd2PE(c,120,600,190,{z:1,lueur:enR&&T>=tRepere2r?1:(!enR&&T>=tGaucheQ2+.4&&T<tOuQ2?1:0)});
-      poutreRd2PE(c,385,600,230,{lueur:enR&&T>=tAlors2r&&T<tRepere2r?1:0});
+      briquesRd2PE(c,140,600,240,{z:1,lueur:enR&&T>=tRepere2r?1:(!enR&&T>=tGaucheQ2+.4&&T<tOuQ2?1:0)});
+      poutreRd2PE(c,395,600,230,{lueur:enR&&T>=tAlors2r&&T<tRepere2r?1:0});
       if(!enR&&T>=tGaucheQ2) fl(c,330,380,200,380,entreE(T,tGaucheQ2,tGaucheQ2+.3));
       if(!enR&&T>=tOuQ2) rondNombreE(c,'?',385,240,50,{z:zoom(T,tOuQ2,.5),coul:ORANGE});
       if(enR){ if(T>=tGauche2r&&T<tAlors2r){ fl(c,330,380,200,380,1); etiquetteME(c,'à gauche',260,290,44,{coul:ROUGE}); }
         if(T>=tAlors2r){ fl(c,190,380,320,380,entreE(T,tDroite2r,tDroite2r+.3)); if(T>=tDroite2r) etiquetteME(c,'à droite',260,290,44,{z:zoom(T,tDroite2r,.45),coul:BLEU,lueur:1}); }
-        if(T>=tRepere2r) ecrire(c,'repère',120,660,44*zoom(T,tRepere2r,.4),'#212529'); }
+        if(T>=tRepere2r) ecrire(c,'repère',140,628,40*zoom(T,tRepere2r,.4),'#212529'); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : Marc face à moi lève le bras GAUCHE (à notre droite) */
       chantierRd2PE(c,{sol:620}); const enR=T>=r1;
       ouvrierRd2PE(c,250,690,1.42,{leve:T>=tLeveQ1?'gauche':null,lueur:enR&&T>=tGauche1r?1:0,T});
       if(!enR&&T>=tCoteQ1) rondNombreE(c,'?',90,90,46,{z:zoom(T,tCoteQ1,.5),coul:ORANGE});
-      if(enR&&T>=tGauche1r) etiquetteME(c,'sa gauche',400,70,42,{z:zoom(T,tGauche1r,.45),coul:ROSE});
-      if(enR&&T>=tDroite1r){ etiquetteME(c,'ma droite',400,665,44,{z:zoom(T,tDroite1r,.45),coul:BLEU,lueur:1}); fl(c,330,590,480,590,entreE(T,tDroite1r,tDroite1r+.3),BLEU); }
+      if(enR&&T>=tGauche1r) etiquetteME(c,'sa gauche',420,150,46,{z:zoom(T,tGauche1r,.45),coul:ROSE});
+      if(enR&&T>=tDroite1r){ etiquetteME(c,'ma droite',410,530,46,{z:zoom(T,tDroite1r,.45),coul:BLEU,lueur:1}); fl(c,340,600,490,600,entreE(T,tDroite1r,tDroite1r+.3),BLEU); }
       tab.maj(); return; }
 
     if(T>=pl){ /* à sa place : Marc de dos, et moi de dos à côté de lui */
@@ -171,9 +171,9 @@ FILMS['situer']=function(outils){
       const rB=T<tEt1, rS=T>=tEt1;
       brouetteRd2PE(c,330,600,1.5,{lueur:(rB&&T>=tRepere1)||(rS&&T>=tGauche1)?1:0});
       seauRd2PE(c,760,600,1.3,{lueur:(rB&&T>=tDroite1)||(rS&&T>=tSeauB1)?1:0});
-      if(rB&&T>=tRepere1) ecrire(c,'repère',330,660,46*zoom(T,tRepere1,.4),'#212529');
+      if(rB&&T>=tRepere1) ecrire(c,'repère',330,228,46*zoom(T,tRepere1,.4),'#212529');
       if(rB&&T>=tDroite1){ fl(c,500,300,660,300,entreE(T,tDroite1,tDroite1+.3)); etiquetteME(c,'à droite de la brouette',760,150,42,{z:zoom(T,tDroite1,.45),coul:BLEU}); }
-      if(rS&&T>=tSeauB1) ecrire(c,'repère',760,660,46*zoom(T,tSeauB1,.4),'#212529');
+      if(rS&&T>=tSeauB1) ecrire(c,'repère',760,228,46*zoom(T,tSeauB1,.4),'#212529');
       if(rS&&T>=tGauche1){ fl(c,660,300,500,300,entreE(T,tGauche1,tGauche1+.3)); etiquetteME(c,'à gauche du seau',330,150,42,{z:zoom(T,tGauche1,.45),coul:ROUGE}); }
       tab.maj(); return; }
 

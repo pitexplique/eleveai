@@ -33,33 +33,33 @@ FILMS['cases-noeuds']=function(outils){
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tTroisC=mc('trois'), tLignesC=mc('lignes'), tTrois2C=mc('trois',2), tCasesC=mc('cases'), tCombienC=mc('Combien'), tDis=mc('Dis-le');
   const finTitre=tMaitresse0-.3;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e';
-  const G={x:230,y:110,s:120,cols:6,rows:4};
+  const G={x:150,y:110,s:135,cols:6,rows:4};
   const P={A:[G.x+1.5*G.s,G.y+1.5*G.s],B:[G.x+3*G.s,G.y+2.5*G.s],C:[G.x+5*G.s,G.y+1*G.s]};
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : trois lignes de trois cases */
-      const H={x:360,y:160,s:130,cols:3,rows:3}; cahierRd5E(c,H,{z:zoom(T,tTroisC-.2,.4)});
+      const H={x:330,y:150,s:155,cols:3,rows:3}; cahierRd5E(c,H,{z:zoom(T,tTroisC-.2,.4)});
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,160,70,64*zoom(T,tToiC,.4),ROSE);
-      if(T>=tLignesC) etiquetteME(c,'3 lignes',190,300,44,{z:zoom(T,tLignesC,.45),coul:BLEU});
-      if(T>=tCasesC) etiquetteME(c,'3 cases',555,640,44,{z:zoom(T,tCasesC,.45),coul:BLEU});
-      if(T>=tCombienC) rondNombreE(c,'?',900,300,62,{z:zoom(T,tCombienC,.5),coul:ORANGE});
+      if(T>=tLignesC) etiquetteME(c,'3 lignes',170,380,56,{z:zoom(T,tLignesC,.45),coul:BLEU});
+      if(T>=tCasesC) etiquetteME(c,'3 cases',562,670,56,{z:zoom(T,tCasesC,.45),coul:BLEU});
+      if(T>=tCombienC) rondNombreE(c,'?',930,380,62,{z:zoom(T,tCombienC,.5),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=q){ /* la question, puis la réponse */
       const enR=T>=r; cahierRd5E(c,G);
       if(enR) traitsNoeudRd5E(c,G,5,3,T>=tTraitsR?1:0);
-      [['A',tAQ],['B',tBQ],['C',tCQ]].forEach(([l,t])=>{ const [x,y]=P[l]; pointRD(c,x,y,{r:18,lueur:enR&&l==='C'&&T>=tC?1:0});
-        if(T>=t) rondNombreE(c,l,x-44,y+46,30,{z:zoom(T,t,.5),coul:enR&&l==='C'?VERT:'#e8590c'}); });
-      if(!enR&&T>=tQuelQ) rondNombreE(c,'?',980,90,52,{z:zoom(T,tQuelQ,.5),coul:ORANGE});
-      if(enR&&T>=tNoeudR) etiquetteME(c,'un nœud',P.C[0],G.y+G.rows*G.s+40,50,{z:zoom(T,tNoeudR,.45),coul:ROSE});
-      if(enR&&T>=tCroisentR) etiquetteME(c,'deux traits se croisent',528,40,40,{z:zoom(T,tCroisentR,.45)});
+      [['A',tAQ],['B',tBQ],['C',tCQ]].forEach(([l,t])=>{ const [x,y]=P[l]; pointRD(c,x,y,{r:24,lueur:enR&&l==='C'&&T>=tC?1:0});
+        if(T>=t) rondNombreE(c,l,x-62,y+50,38,{z:zoom(T,t,.5),coul:enR&&l==='C'?VERT:'#e8590c'}); });
+      if(!enR&&T>=tQuelQ) rondNombreE(c,'?',528,52,44,{z:zoom(T,tQuelQ,.5),coul:ORANGE});
+      if(enR&&T>=tNoeudR) etiquetteME(c,'un nœud',P.C[0],G.y+G.rows*G.s+50,56,{z:zoom(T,tNoeudR,.45),coul:ROSE});
+      if(enR&&T>=tCroisentR) etiquetteME(c,'deux traits se croisent',528,60,50,{z:zoom(T,tCroisentR,.45)});
       tab.maj(); return; }
 
     /* l'accroche : le tableau de la classe, puis mon cahier */
     c.fillStyle='#fff9db'; c.fillRect(0,0,1056,720);
     c.fillStyle='#8a5a2b'; c.fillRect(150,40,756,250); c.fillStyle='#1f3b2c'; c.fillRect(166,56,724,218);
-    if(T>=tFais0) ecrire(c,'un point',528,120,64*zoom(T,tFais0,.4),CRAIE.blanc);
-    if(T>=tSur0) ecrire(c,'sur un nœud',528,210,64*zoom(T,tSur0,.4),CRAIE.jaune);
+    if(T>=tFais0) ecrire(c,'un point',528,115,76*zoom(T,tFais0,.4),CRAIE.blanc);
+    if(T>=tSur0) ecrire(c,'sur un nœud',528,215,76*zoom(T,tSur0,.4),CRAIE.jaune);
     if(T>=tCahier0-.3){ const H={x:340,y:360,s:90,cols:5,rows:3}; c.save(); const z=Math.min(1.06,zoom(T,tCahier0-.3,.4)); c.translate(528,500); c.scale(z,z); c.translate(-528,-500);
       c.fillStyle='#fff'; c.beginPath(); c.roundRect(300,330,500,330,14); c.fill(); quadrillageRD(c,H,{fond:'#fff',trait:'#74c0fc',lw:3,lettres:false,nombres:false}); c.restore(); }
     tab.maj();

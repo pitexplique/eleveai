@@ -25,9 +25,9 @@ function parcRd3E(c,{lueurs={},noms={},T=0}={}){ c.fillStyle='#8a5a2b'; c.fillRe
   /* l'entrée : le portail */
   halo(528,668,170,60,L('entree')); c.fillStyle='#495057'; c.fillRect(448,652,30,40); c.fillRect(578,652,30,40);
   c.strokeStyle='#495057'; c.lineWidth=5; c.beginPath(); c.moveTo(478,660); c.lineTo(578,660); c.stroke();
-  const nm=(k,txt,x,y)=>{ const t=noms[k]; if(t==null||T<t) return; c.font='800 40px "Segoe UI"'; const w=c.measureText(txt).width;
-    c.fillStyle='rgba(255,255,255,.93)'; c.beginPath(); c.roundRect(x-w/2-10,y-27,w+20,54,12); c.fill(); c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,x,y+2); };
-  nm('bac','bac à sable',200,330); nm('tob','toboggan',528,336); nm('kio','kiosque',840,330); nm('entree','entrée',740,668); }
+  const nm=(k,txt,x,y)=>{ const t=noms[k]; if(t==null||T<t) return; c.font='800 52px "Segoe UI"'; const w=c.measureText(txt).width;
+    c.fillStyle='rgba(255,255,255,.93)'; c.beginPath(); c.roundRect(x-w/2-12,y-33,w+24,66,14); c.fill(); c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,x,y+2); };
+  nm('bac','bac à sable',200,58); nm('tob','toboggan',528,52); nm('kio','kiosque',840,58); nm('entree','entrée',730,668); }
 /* Un petit Ti Margo vu d'en haut (une tête verte et deux yeux) */
 function margoHautRd3E(c,x,y,r){ c.fillStyle='#7bc043'; c.strokeStyle='#2b8a3e'; c.lineWidth=4; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke();
   for(const s of [-1,1]){ c.fillStyle='#fff'; c.beginPath(); c.arc(x+s*r*.38,y-r*.25,r*.3,0,7); c.fill(); c.fillStyle='#212529'; c.beginPath(); c.arc(x+s*r*.38,y-r*.28,r*.14,0,7); c.fill(); } }
@@ -61,7 +61,7 @@ FILMS['plan']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : qu'y a-t-il à gauche du toboggan ? */
       parcRd3E(c,{lueurs:{tob:T>=tTobC?1:0},noms:{entree:0,tob:0,kio:0},T});
-      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,180,560,68*zoom(T,tToiC,.4),ROSE);
+      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,230,560,64,{z:zoom(T,tToiC,.45),coul:ROSE});
       if(T>=tGaucheC) etiquetteME(c,`à gauche${NBSP}?`,330,470,50,{z:zoom(T,tGaucheC,.45),coul:ORANGE});
       tab.maj(); return; }
     const enR=T>=r;
@@ -71,7 +71,7 @@ FILMS['plan']=function(outils){
       if(enR){ const p=fleches(c,3*entreE(T,tPassentR,tKioR)); margoHautRd3E(c,p[0],p[1],30); }
       else if(T>=tParsQ) margoHautRd3E(c,528,640,30);
       if(!enR&&T>=tOuQ) rondNombreE(c,'?',980,560,52,{z:zoom(T,tOuQ,.5),coul:ORANGE});
-      if(enR&&T>=tGlaceR) ecrire(c,`Une glace${NBSP}!`,840,560,60*zoom(T,tGlaceR,.4),ROSE);
+      if(enR&&T>=tGlaceR) etiquetteME(c,`Une glace${NBSP}!`,800,495,56,{z:zoom(T,tGlaceR,.45),coul:ROSE});
       tab.maj(); return; }
     /* l'accroche : le plan, et les flèches */
     if(T>=tFleches0) fleches(c,3);
@@ -83,7 +83,7 @@ FILMS['plan']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse C !');
-  const rep=[rd('Les flèches passent'),rd('à côté du toboggan,'),rd("mais elles s'arrêtent"),rd('au kiosque.'),rd("Une glace, s'il vous plaît !")];
+  const rep=[rd('Les flèches passent'),rd('à côté du toboggan,'),rd("mais elles s'arrêtent"),rd('au kiosque.'),rd('Une glace,'),rd("s'il vous plaît !")];
 
   const miniC=`<svg width="330" height="300" viewBox="0 0 330 300"><rect width="330" height="300" rx="24" fill="#b2f2bb" stroke="#8a5a2b" stroke-width="10"/>`+
     `<rect x="130" y="40" width="70" height="100" fill="#e8590c"/><circle cx="270" cy="80" r="44" fill="#f06595"/><rect x="30" y="40" width="80" height="80" fill="#ffe066" stroke="#a0703f" stroke-width="8"/>`+
