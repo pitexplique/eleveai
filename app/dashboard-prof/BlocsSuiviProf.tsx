@@ -23,7 +23,61 @@ type ClasseSuivie = {
   inactifs: { code: string; nom: string }[];
   microsFaibles: { id: string; libelle: string; taux: number; reponses: number }[];
   seancesCoach: number;
+  /** 🏠 Hors temps de classe, 7 jours : minutes estimées et ce qui a été fait. */
+  maison?: {
+    code: string;
+    nom: string;
+    minutes: number;
+    moments: string[];
+    coach: { libelle: string; j: number; t: number }[];
+    videos: string[];
+  }[];
 };
+
+/** Le travail à la maison d'une classe : une ligne par élève, détail au clic. */
+function TravailMaison({ maison }: { maison: NonNullable<ClasseSuivie["maison"]> }) {
+  const [tout, setTout] = useState(false);
+  const liste = tout ? maison : maison.slice(0, 6);
+  return (
+    <div className="mt-3 rounded-xl bg-white p-3 ring-1 ring-sky-200">
+      <p className="text-xs font-black uppercase text-sky-800">🏠 Travail à la maison (7 jours)</p>
+      {maison.length === 0 ? (
+        <p className="mt-1 text-sm font-semibold text-slate-500">Personne n&apos;a encore travaillé hors de la classe cette semaine.</p>
+      ) : (
+        <ul className="mt-1 divide-y divide-slate-100">
+          {liste.map((e) => (
+            <li key={e.code}>
+              <details className="group py-1">
+                <summary className="flex cursor-pointer list-none items-baseline justify-between gap-2 text-sm font-semibold">
+                  <span>
+                    <span className="font-black">{e.nom}</span>
+                    <span className="text-slate-500"> · {e.moments.slice(0, 3).join(", ")}</span>
+                  </span>
+                  <span className="shrink-0 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-black text-sky-900">{e.minutes} min</span>
+                </summary>
+                <div className="mt-1 space-y-0.5 pl-2 text-xs font-semibold text-slate-600">
+                  {e.coach.slice(0, 2).map((c) => (
+                    <p key={c.libelle}>
+                      🧠 {c.libelle} : {c.j}/{c.t}
+                    </p>
+                  ))}
+                  {e.videos.slice(0, 1).map((v) => (
+                    <p key={v}>🎬 {v}</p>
+                  ))}
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      )}
+      {maison.length > 6 && (
+        <button onClick={() => setTout(!tout)} className="mt-1 text-xs font-black text-sky-800 underline">
+          {tout ? "Réduire" : `Voir les ${maison.length} élèves`}
+        </button>
+      )}
+    </div>
+  );
+}
 
 const NIVEAUX: { v: string; l: string }[] = [
   { v: "cp", l: "CP" }, { v: "ce1", l: "CE1" }, { v: "ce2", l: "CE2" },
@@ -41,7 +95,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   const [choix, setChoix] = useState<string>("");
   const [onglet, setOnglet] = useState<Onglet>("seance");
   const [notion, setNotion] = useState("");
-  const [typeMessage, setTypeMessage] = useState<TypeMessage>("maison");
+  const [typeMessage, setTypeMessage] = useState<TypeMessage>("devoir");
   const [destinataire, setDestinataire] = useState<Destinataire>("eleves");
   const [pour, setPour] = useState("");
   const [copie, setCopie] = useState(false);
@@ -312,7 +366,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                   ))}
                 </div>
               </fieldset>
-              {typeMessage === "maison" && (
+              {typeMessage === "devoir" && (
                 <label className="block text-xs font-black uppercase text-slate-500">
                   À faire pour
                   <input
@@ -325,9 +379,9 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
               )}
             </div>
             <div>
-              {typeMessage === "relance" && inactifsCourants.length > 0 && (
+              {typeMessage === "devoir" && inactifsCourants.length > 0 && (
                 <p className="mb-2 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200">
-                  À envoyer à ({inactifsCourants.length}) : {inactifsCourants.map((e) => e.nom).join(", ")}
+                  Sans activité cette semaine ({inactifsCourants.length}) : {inactifsCourants.map((e) => e.nom).join(", ")}
                 </p>
               )}
               <textarea
@@ -410,6 +464,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                           ))}
                         </ul>
                       )}
+                      {c.maison && <TravailMaison maison={c.maison} />}
                       <div className="mt-3 flex flex-wrap gap-2 text-sm font-black">
                         {[
                           { href: `/prof/classes/direct?code=${encodeURIComponent(c.code_etablissement)}`, l: "📡 En direct" },
@@ -421,16 +476,17 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                             {l.l}
                           </Link>
                         ))}
-                        {c.inactifs.length > 0 && (
+                        {(
                           <button
                             onClick={() => {
                               setChoix(c.code_etablissement);
-                              setTypeMessage("relance");
+                              setTypeMessage("devoir");
                               setOnglet("pronote");
+                              window.scrollTo({ top: 0, behavior: "smooth" });
                             }}
                             className="rounded-xl bg-emerald-100 px-3 py-1.5 text-emerald-900 ring-1 ring-emerald-300 hover:brightness-95"
                           >
-                            ✉️ Relancer par Pronote
+                            📝 Donner un devoir (Pronote)
                           </button>
                         )}
                       </div>
@@ -453,20 +509,23 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
 
 // ---------------------------------------------------------------------------
 // Les messages Pronote. Texte simple (Pronote n'a pas de mise en forme fiable),
-// liens complets. Au « tu » pour les élèves, au « vous » pour les parents.
+// liens complets. ⛔ 04/12/2026, Frédéric : « pas de message personnel mais un
+// message style : le prof donne un devoir à faire » → pas de « je », pas de
+// reproche ; un devoir clair avec ce que les élèves ADORENT : coach,
+// exercices interactifs, simulateurs, vidéos.
 
 type Onglet = "seance" | "pronote" | "classe";
-type TypeMessage = "maison" | "classe" | "relance" | "bienvenue";
+type TypeMessage = "devoir" | "classe" | "bienvenue";
 type Destinataire = "eleves" | "parents";
 
 const TYPES_MESSAGE: { id: TypeMessage; l: string }[] = [
-  { id: "maison", l: "🏠 Travail à la maison" },
+  { id: "devoir", l: "📝 Devoir à faire" },
   { id: "classe", l: "📘 Ce qu'on a fait en classe" },
-  { id: "relance", l: "⏰ Relance : pas de travail cette semaine" },
   { id: "bienvenue", l: "👋 Première connexion" },
 ];
 
 const SITE = "https://eleveai.fr";
+const SAUT = String.fromCharCode(10); // retour à la ligne entre les lignes du message
 
 function redigerMessage(
   type: TypeMessage,
@@ -476,77 +535,55 @@ function redigerMessage(
   const n = encodeURIComponent(d.niveau);
   const coach = `${SITE}/coach-ia/maths?classe=${n}`;
   const videos = `${SITE}/video?classe=${n}`;
-  const fiches = `${SITE}/fiches-exercices/maths/${n}`;
+  const exercices = `${SITE}/fiches-exercices/maths/${n}`;
+  const simulateurs = `${SITE}/simulateurs`;
   const connexion = `${SITE}/auth/signin?mode=eleve`;
-  const sur = d.notion ? ` sur « ${d.notion} »` : "";
   const P = pour === "parents";
+  const carte = P
+    ? "Connexion avec le code et le mot de passe de la carte EleveAI de votre enfant."
+    : "Connexion avec le code et le mot de passe de ta carte EleveAI.";
 
   switch (type) {
-    case "maison":
+    case "devoir":
       return [
-        P ? "Bonjour," : "Bonjour à tous,",
+        `Maths – ${d.nomClasse} – travail à faire pour ${d.pour || "la prochaine séance"}`,
+        ...(d.notion ? [`Notion : ${d.notion}`] : []),
         "",
-        `${P ? "Pour" : "Pour"} ${d.pour || "la prochaine séance"} : 15 minutes de maths sur le coach EleveAI${sur}.`,
-        `👉 ${coach}`,
+        `1. Regarder la vidéo : ${videos}`,
+        `2. S'entraîner sur le coach (15 minutes) : ${coach}`,
+        `3. Faire les exercices interactifs : ${exercices}`,
+        `4. Pour aller plus loin, les simulateurs : ${simulateurs}`,
         "",
-        P
-          ? "Votre enfant se connecte avec le code et le mot de passe de sa carte EleveAI. Je vois son travail et ses progrès, notion par notion."
-          : "Connecte-toi avec le code et le mot de passe de ta carte EleveAI. Je verrai ton travail et tes progrès.",
-        "",
-        P ? "Merci de votre aide." : "Bon courage !",
-      ].join("\n");
+        carte,
+        "Le travail est enregistré automatiquement.",
+      ].join(SAUT);
     case "classe":
       return [
-        P ? "Bonjour," : "Bonjour à tous,",
-        "",
-        `Aujourd'hui en ${d.nomClasse}, nous avons travaillé${d.notion ? ` « ${d.notion} »` : " en maths"}.`,
+        `Maths – ${d.nomClasse} – séance du jour`,
+        `Notion travaillée : ${d.notion || "voir le cahier"}`,
         "",
         P ? "Pour revoir la leçon à la maison :" : "Pour revoir la leçon :",
-        `- les vidéos : ${videos}`,
-        `- les fiches d'exercices : ${fiches}`,
+        `- la vidéo : ${videos}`,
         `- le coach, qui corrige tout de suite : ${coach}`,
+        `- les exercices interactifs : ${exercices}`,
+        `- les simulateurs : ${simulateurs}`,
         "",
-        P ? "Bonne soirée." : "À bientôt !",
-      ].join("\n");
-    case "relance":
-      return [
-        P ? "Bonjour," : "Bonjour,",
-        "",
-        P
-          ? "Je n'ai pas vu de travail de votre enfant sur EleveAI cette semaine. 15 minutes, deux fois par semaine, suffisent pour progresser."
-          : "Je n'ai pas vu ton travail sur EleveAI cette semaine. 15 minutes, deux fois par semaine, et tu progresses vite.",
-        `👉 ${coach}`,
-        "",
-        P
-          ? "Il se connecte avec le code et le mot de passe de sa carte. En cas d'oubli, il peut me les redemander."
-          : "Code ou mot de passe oublié ? Demande-les-moi en classe.",
-        "",
-        P ? "Merci de votre aide." : "Je compte sur toi !",
-      ].join("\n");
+        carte,
+      ].join(SAUT);
     case "bienvenue":
-      return P
-        ? [
-            "Bonjour,",
-            "",
-            `Cette année, la classe de ${d.nomClasse} travaille les maths sur EleveAI (${SITE}) : un coach qui corrige tout de suite, des vidéos et des fiches d'exercices.`,
-            "",
-            "Votre enfant a reçu une carte avec son code et son mot de passe.",
-            `Pour se connecter : ${connexion}`,
-            "",
-            "Je suis son travail et ses progrès, notion par notion. 15 minutes, deux fois par semaine, font une vraie différence.",
-            "",
-            "Bien cordialement.",
-          ].join("\n")
-        : [
-            "Bonjour à tous,",
-            "",
-            `On travaille les maths sur EleveAI : ${SITE}`,
-            "",
-            "Tu as reçu une carte avec ton code et ton mot de passe.",
-            `Pour te connecter : ${connexion}`,
-            `Puis le coach de ta classe : ${coach}`,
-            "",
-            "Je vois ton travail et tes progrès. À toi de jouer !",
-          ].join("\n");
+      return [
+        `Maths – ${d.nomClasse} – EleveAI`,
+        "",
+        P
+          ? `Cette année, la classe travaille les maths sur EleveAI (${SITE}) : un coach qui corrige tout de suite, des exercices interactifs, des simulateurs et des vidéos.`
+          : `On travaille les maths sur EleveAI (${SITE}) : un coach qui corrige tout de suite, des exercices interactifs, des simulateurs et des vidéos.`,
+        "",
+        P
+          ? "Chaque élève a reçu une carte avec son code et son mot de passe."
+          : "Chaque élève a reçu une carte avec son code et son mot de passe.",
+        `Pour se connecter : ${connexion}`,
+        "",
+        "Le travail et les progrès sont suivis, notion par notion.",
+      ].join(SAUT);
   }
 }

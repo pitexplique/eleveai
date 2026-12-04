@@ -45,9 +45,12 @@ export async function GET(req: Request) {
           .order("code_utilisateur"),
         admin
           .from("activite_eleve")
-          .select("code_utilisateur")
+          .select("code_utilisateur, created_at, type, libelle, juste")
           .eq("code_etablissement", code)
           .gte("created_at", depuis7)
+          // ⭐ 04/12 — penser 10 000 inscrits : le plafond garde les gestes les
+          // PLUS RÉCENTS (index activite_eleve_classe_idx, created_at desc).
+          .order("created_at", { ascending: false })
           .limit(5000),
         admin
           .from("resultats_tutor")
@@ -100,6 +103,9 @@ export async function GET(req: Request) {
           return { id, libelle, taux: Math.round((m.j / m.t) * 100), reponses: m.t };
         });
 
+      const nomDe = new Map(liste.map((e) => [e.code_utilisateur, pseudos.get(e.code_utilisateur) ?? e.nom ?? e.code_utilisateur]));
+      const maison = travailALaMaison((gestes.data ?? []) as Geste[], nomDe);
+
       return {
         code_etablissement: code,
         nom_classe: c.nom_classe as string,
@@ -109,9 +115,102 @@ export async function GET(req: Request) {
         inactifs,
         microsFaibles,
         seancesCoach: (seances.data ?? []).length,
+        maison,
       };
     })
   );
 
-  return NextResponse.json({ ok: true, classes: resultat });
+  // Une minute de cache dans le navigateur : un prof qui passe d'onglet en
+  // onglet ne relance pas 4 requêtes par classe à chaque fois.
+  return NextResponse.json(
+    { ok: true, classes: resultat },
+    { headers: { "Cache-Control": "private, max-age=60" } }
+  );
+}
+
+// ---------------------------------------------------------------------------
+// 🏠 TRAVAIL À LA MAISON (04/12/2026) — Frédéric : « il est important que le
+// prof sache le temps de connexion le soir et ce qu'a fait l'élève ».
+// Hors temps de classe, heure de La Réunion (UTC+4, pas d'heure d'été) :
+// après 16 h 30 en semaine, le mercredi après 12 h, le week-end, et avant 7 h 30.
+// Temps estimé : somme des écarts entre deux gestes, une pause de plus de
+// 5 minutes ne compte pas, et chaque reprise compte 1 minute.
+
+type Geste = { code_utilisateur: string; created_at: string; type: string; libelle: string | null; juste: boolean | null };
+
+const DECALAGE_REUNION_MS = 4 * 3_600_000;
+const PAUSE_MAX_MS = 5 * 60_000;
+const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+
+function heureReunion(iso: string) {
+  const d = new Date(new Date(iso).getTime() + DECALAGE_REUNION_MS);
+  return { jour: d.getUTCDay(), minutes: d.getUTCHours() * 60 + d.getUTCMinutes(), date: d.toISOString().slice(0, 10) };
+}
+
+function horsClasse(iso: string): boolean {
+  const { jour, minutes } = heureReunion(iso);
+  if (jour === 0 || jour === 6) return true;
+  if (minutes < 7 * 60 + 30) return true;
+  if (jour === 3 && minutes >= 12 * 60) return true;
+  return minutes >= 16 * 60 + 30;
+}
+
+function moment(iso: string): string {
+  const { jour, minutes } = heureReunion(iso);
+  if (jour === 0 || jour === 6) return JOURS[jour];
+  if (jour === 3 && minutes >= 12 * 60 && minutes < 16 * 60 + 30) return "mer. après-midi";
+  return `${JOURS[jour]} ${minutes >= 16 * 60 + 30 ? "soir" : "matin"}`;
+}
+
+function travailALaMaison(gestes: Geste[], nomDe: Map<string, string>) {
+  const parEleve = new Map<string, Geste[]>();
+  for (const g of gestes) {
+    if (!nomDe.has(g.code_utilisateur) || !horsClasse(g.created_at)) continue;
+    const l = parEleve.get(g.code_utilisateur) ?? [];
+    l.push(g);
+    parEleve.set(g.code_utilisateur, l);
+  }
+  return [...parEleve.entries()]
+    .map(([code, l]) => {
+      l.sort((a, b) => a.created_at.localeCompare(b.created_at));
+      let ms = 0;
+      let reprises = 0;
+      for (let i = 0; i < l.length; i++) {
+        const ecart = i ? new Date(l[i].created_at).getTime() - new Date(l[i - 1].created_at).getTime() : Infinity;
+        if (ecart <= PAUSE_MAX_MS) ms += ecart;
+        else reprises += 1;
+      }
+      // Les moments, dans l'ordre, sans doublon (« mar. soir, jeu. soir »).
+      const vus = new Set<string>();
+      const moments: string[] = [];
+      for (const g of l) {
+        const cle = `${heureReunion(g.created_at).date}|${moment(g.created_at)}`;
+        if (vus.has(cle)) continue;
+        vus.add(cle);
+        if (!moments.includes(moment(g.created_at))) moments.push(moment(g.created_at));
+      }
+      const coach = new Map<string, { j: number; t: number }>();
+      const videos: string[] = [];
+      for (const g of l) {
+        if (g.type === "coach") {
+          const c = coach.get(g.libelle ?? "Coach") ?? { j: 0, t: 0 };
+          c.t += 1;
+          if (g.juste) c.j += 1;
+          coach.set(g.libelle ?? "Coach", c);
+        } else if (g.libelle && !videos.includes(g.libelle)) {
+          videos.push(g.libelle);
+        }
+      }
+      return {
+        code,
+        nom: nomDe.get(code) ?? code,
+        minutes: Math.max(1, Math.round(ms / 60_000) + reprises),
+        moments,
+        coach: [...coach.entries()]
+          .sort((a, b) => b[1].t - a[1].t)
+          .map(([libelle, c]) => ({ libelle, j: c.j, t: c.t })),
+        videos,
+      };
+    })
+    .sort((a, b) => b.minutes - a.minutes);
 }
