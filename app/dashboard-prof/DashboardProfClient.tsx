@@ -8,6 +8,7 @@ import { hrefFiche, titreFiche } from "@/lib/fiches/registre";
 import { prenomFromNom } from "@/lib/prenom";
 import ArticlesARelire from "./ArticlesARelire";
 import BlocsSuiviProf from "./BlocsSuiviProf";
+import ContactFrederic from "./ContactFrederic";
 import TuilesAcces, { ACCES_PROF } from "@/components/accueil/TuilesAcces";
 import BlocMessageClasse from "@/components/messages-classe/BlocMessageClasse";
 
@@ -423,6 +424,9 @@ export default function DashboardProfClient() {
             lus sur les classes du prof, pas sur le code du compte. Ils
             remplacent les 5 tuiles de chiffres de l'établissement. */}
         {user.token && <BlocsSuiviProf token={user.token} />}
+
+        {/* ✉️ 04/12/2026 : écrire à Ti Margo (Frédéric), conseils et suggestions. */}
+        <ContactFrederic />
 
         {loading ? (
           <div className="rounded-3xl bg-white p-6 font-black text-slate-700 shadow-xl">Chargement des données…</div>
