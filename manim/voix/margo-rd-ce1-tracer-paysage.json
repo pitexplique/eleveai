@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Yanis est encadreur : il fabrique des cadres pour les tableaux. Avant de couper, il trace des segments bien droits.",
+  "01-deux-points": "Pour tracer un segment, il me faut deux points : un pour le départ, un pour l'arrivée.",
+  "02-regle": "Je pose ma règle contre les deux points, et je la tiens bien. Le crayon glisse le long du bord, de A jusqu'à B.",
+  "03-longueur": "Pour un segment de six centimètres, je pose le zéro de la règle sur le point A. Je marque B sur le six. Puis je trace.",
+  "04-question": "Question ! Yanis trace un segment de neuf centimètres. Le zéro de sa règle est sur le point A. Sur quelle graduation marque-t-il B ? A : sur le dix. B : sur le huit. C : sur le neuf. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Le zéro au départ, et B sur le neuf : de zéro à neuf, il y a neuf centimètres.",
+  "05-question": "Question ! Quel segment est bien tracé, de A à B ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Il est droit, et il s'arrête pile sur A et sur B. Le A est tordu. Le C dépasse.",
+  "06-appris": "Pour tracer un segment : deux points, la règle contre les deux, et le crayon le long du bord. Pour une longueur, je mets le zéro sur le départ.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

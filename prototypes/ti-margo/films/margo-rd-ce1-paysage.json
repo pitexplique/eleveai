@@ -1,0 +1,22 @@
+{
+  "format": "paysage",
+  "voix": "margo-rd-ce1-{ep}-paysage",
+  "sons": "public/sons/margo-rd-ce1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-rd/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-rd-ce1-{ep}-paysage",
+  "episodes": {
+    "positions": "01",
+    "situer": "02",
+    "plan": "03",
+    "assemblages": "04",
+    "cases-noeuds": "05",
+    "coordonnees": "06",
+    "deplacement": "07",
+    "reperage-defi": "08",
+    "segment": "09",
+    "alignement": "10",
+    "tracer": "11",
+    "milieu": "12",
+    "droite-defi": "13"
+  }
+}

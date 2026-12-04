@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Je suis chez Lucien, le vannier. Il tresse des paniers avec de l'osier. Pour ranger son atelier, il me dit où poser chaque panier !",
+  "01-sur-sous": "Le panier rond est sur la caisse. Le chat dort sous l'établi. Sur, c'est dessus. Sous, c'est dessous.",
+  "02-devant-derriere": "Lucien est devant l'étagère. Le petit panier est derrière le grand : on le voit à peine !",
+  "03-entre": "Le panier vert est entre le rouge et le bleu. Le rouge est à gauche du vert. Le bleu est à droite du vert.",
+  "04-question": "Question ! Lucien pose sa boîte de ciseaux sur le panier. Où est le panier ? A : sur la boîte. B : à côté de la boîte. C : sous la boîte. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! La boîte est sur le panier. Donc le panier est sous la boîte. Sur et sous, ça se retourne !",
+  "05-question": "Question ! Lucien veut le panier à œufs à gauche du panier à pommes. Où le pose-t-il ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! À gauche du panier à pommes, c'est la place A. B, c'est à droite. C, c'est sur le panier.",
+  "06-appris": "Pour dire où est un objet, je le compare à un autre : sur ou sous, devant ou derrière, entre, à gauche ou à droite.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

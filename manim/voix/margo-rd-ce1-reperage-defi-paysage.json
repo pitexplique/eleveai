@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Clara dresse des chiens. Son chien Filou suit ses ordres, case par case, sur un grand quadrillage tracé à la craie.",
+  "01-aller-retour": "Trois cases vers la droite, puis trois vers la gauche : Filou revient à sa place ! La gauche annule la droite.",
+  "02-regrouper": "Pour un long chemin, je regroupe. Vers la droite : deux plus trois, cinq. Vers la gauche : un. Cinq moins un : quatre cases vers la droite.",
+  "03-raccourci": "Sans passer en biais, Filou compte ses pas : deux cases vers la droite, plus une vers le haut, trois cases.",
+  "04-question": "Question ! Filou va deux cases vers la droite, deux vers le haut, deux vers la gauche, et deux vers le bas. Où arrive-t-il ? A : deux cases à droite de son départ. B : à son point de départ. C : quatre cases plus haut. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! La gauche annule la droite, et le bas annule le haut. Filou a fait un carré : il est revenu au départ !",
+  "05-question": "Question ! L'os est trois cases à droite, et deux cases plus haut. Sans passer en biais, combien de cases Filou doit-il parcourir, au minimum ? A : trois. B : six. C : cinq. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Trois vers la droite, plus deux vers le haut : trois plus deux, cinq cases. Bravo, Filou !",
+  "06-appris": "Dans un long chemin, les sens contraires s'annulent. Je regroupe ce qui va dans le même sens, puis je compte.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

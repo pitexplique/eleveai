@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Théo est pépiniériste : il fait pousser de petits arbres dans des pots. Ses pots sont rangés en quadrillage.",
+  "01-colonnes-lignes": "Les colonnes ont des lettres : A, B, C, D. Les lignes ont des nombres : un, deux, trois, quatre.",
+  "02-lire": "Le citronnier est dans la colonne C, et sur la ligne deux. On dit : C deux.",
+  "03-deux-infos": "Avec la colonne seule, il y a quatre cases possibles. Il faut les deux : d'abord la colonne, puis la ligne.",
+  "04-question": "Question ! Où est le rosier ? A : B trois. B : C deux. C : B quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je lis d'abord la colonne : B. Puis la ligne : trois. B trois. C deux, c'est la place du citronnier !",
+  "05-question": "Question ! Théo plante un petit letchi en D un. Dans quelle case ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Colonne D, tout à droite. Ligne un, tout en bas. La case A, c'est A quatre : la lettre et le nombre sont échangés !",
+  "06-appris": "Pour trouver une case, il me faut deux informations : d'abord la colonne, avec sa lettre. Puis la ligne, avec son nombre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

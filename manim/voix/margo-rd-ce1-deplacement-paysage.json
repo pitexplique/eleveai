@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Malik est cariste : il conduit un chariot élévateur pour déplacer des cartons. Dans son entrepôt, le sol est quadrillé.",
+  "01-fleches": "Pour dire un chemin, j'utilise quatre directions : vers la droite, vers la gauche, vers le haut, vers le bas.",
+  "02-chemin": "Malik avance de quatre cases vers la droite. Puis de deux cases vers le haut. Il arrive à la pile de cartons.",
+  "03-contraires": "Attention : trois cases vers la droite, puis une vers la gauche… La gauche défait un peu la droite : trois moins un, il n'est qu'à deux cases de son départ.",
+  "04-question": "Question ! Malik avance de quatre cases vers la droite, recule d'une case vers la gauche, puis monte de deux cases vers le haut. Où arrive-t-il ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Quatre vers la droite, une vers la gauche : il reste trois. Puis deux vers le haut. Il arrive en C.",
+  "05-question": "Question ! Quel est le chemin dessiné ? A : deux vers le haut, puis trois vers la droite. B : trois vers le haut, puis deux vers la droite. C : deux vers la droite, puis trois vers le haut. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! D'abord vers le haut : un, deux. Puis vers la droite : un, deux, trois. L'ordre compte !",
+  "06-appris": "Pour décrire un chemin, je compte les cases, et je dis la direction, étape par étape, dans l'ordre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Léa est relieuse : elle fabrique des livres et des cahiers à la main. Pour faire un cahier, elle plie les feuilles en deux, pile au milieu.",
+  "01-milieu": "Le milieu d'un segment le coupe en deux morceaux de la même longueur.",
+  "02-plier": "Pour le trouver, je plie : j'amène le bout A pile sur le bout B. Le pli tombe exactement au milieu !",
+  "03-mesure": "Ce segment mesure huit centimètres. Le milieu est à quatre centimètres de chaque bout : quatre plus quatre, huit.",
+  "04-question": "Question ! Quel pliage trouve le milieu ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Les deux bouts sont pile l'un sur l'autre : le pli est au milieu. Sur la B et sur la C, un bout dépasse.",
+  "05-question": "Question ! Léa plie une bande de dix centimètres. À combien de chaque bout est le milieu ? A : dix centimètres. B : deux centimètres. C : cinq centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Cinq plus cinq, dix : le milieu est à cinq centimètres de chaque bout.",
+  "06-appris": "Le milieu coupe un segment en deux morceaux de la même longueur. Pour le trouver, je plie : un bout pile sur l'autre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

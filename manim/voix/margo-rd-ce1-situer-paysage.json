@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Fatou est grutière : du haut de sa grue, elle soulève des charges très lourdes. En bas, Marc lui fait des signes pour la guider.",
+  "01-repere": "Pour dire où est un objet, je choisis un repère. Le seau est à droite de la brouette. Et la brouette est à gauche du seau.",
+  "02-face": "Marc est face à moi. Il lève sa main droite. Mais moi, je la vois à ma gauche !",
+  "03-a-sa-place": "Pour trouver sa droite, je me mets à sa place, tourné comme lui. Maintenant, nos deux mains droites sont du même côté.",
+  "04-question": "Question ! Marc est face à moi. Il lève le bras gauche. Je le vois de quel côté ? A : à ma gauche. B : à ma droite. C : au milieu. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Marc est tourné vers moi : sa gauche est du côté de ma droite.",
+  "05-question": "Question ! Les briques sont à gauche de la poutre. Alors, où est la poutre, par rapport aux briques ? A : à gauche des briques. B : sur les briques. C : à droite des briques. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Si les briques sont à gauche de la poutre, alors la poutre est à droite des briques. Quand je change de repère, le mot change.",
+  "06-appris": "Je dis une position par rapport à un repère. Si je change de repère, le mot change. Et pour quelqu'un qui est face à moi, je me mets à sa place.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

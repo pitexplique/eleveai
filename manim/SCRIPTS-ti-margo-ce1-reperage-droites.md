@@ -33,7 +33,7 @@ Règles suivies :
 ⚠ Le coach note que le quadrillage n'apparaît au CE1 que sous le robot (usage de classe autant que programme) ; les quatre micros
 `ce1_reperage_*` existent et attendent une vidéo, on les fait donc.
 
-État : ⏳ voix SOUMISES à Frédéric le 04/12/2026. ⛔ Aucun WAV ni rendu avant son « go ».
+État : ✅ VALIDÉ par Frédéric (« go » du 04/12/2026). Socle : 26 JSON, 195 WAV, instants, séries `margo-rd-ce1[-paysage]`, dessins `films/margo-dessins-ce1-espace.js`.
 
 Séries prévues : `margo-rd-ce1` (shorts) et `margo-rd-ce1-paysage`. YouTube : une paire par jour, du 18/03/2028 au 30/03/2028
 (réservé dans `dates-youtube-reservees.md` le 04/12, juste après le 6e lot 3 : 09/03 → 17/03/2028).

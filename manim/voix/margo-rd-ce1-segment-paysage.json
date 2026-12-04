@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Paulo peint les lignes blanches sur les routes. Avec lui, je découvre les points, les segments et les droites.",
+  "01-point": "Un point, c'est un endroit précis. Je le marque d'une croix, et je lui donne un nom : A.",
+  "02-segment": "De A à B, Paulo peint un trait qui s'arrête aux deux bouts. C'est un segment. Chaque tiret de la route est un segment !",
+  "03-droite": "La ligne du bord, elle, continue loin, des deux côtés. En maths, une droite ne s'arrête jamais : on n'en dessine qu'un morceau.",
+  "04-question": "Question ! Lequel est un segment ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Il s'arrête à ses deux bouts. Le B continue : c'est une droite. Le C, c'est un point.",
+  "05-question": "Question ! Au milieu de la route, Paulo a peint des tirets. Combien de segments vois-tu ? A : trois. B : quatre. C : un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Chaque tiret s'arrête à ses deux bouts : un, deux, trois, quatre segments.",
+  "06-appris": "Un point, c'est une croix. Un segment, c'est un trait qui s'arrête à ses deux bouts. Une droite continue des deux côtés, sans fin.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
