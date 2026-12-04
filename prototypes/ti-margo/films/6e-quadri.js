@@ -25,7 +25,7 @@ function majFinQd(T,t4,t5){ const a=document.getElementById('f4c'), b=document.g
 /* Espace insécable après un nombre dans les légendes et la carte (« 50 centimètres » ne se coupe pas) */
 function qdInsecables(){ const re=/^(\d+([,.]\d+)?°?|[÷×+−=]) $/;
   for(const id of ['legende','carte']){ const el=document.getElementById(id); if(!el) continue;
-    const f=()=>el.querySelectorAll('.mot').forEach(sp=>{ if(re.test(sp.textContent)) sp.textContent=sp.textContent.slice(0,-1)+' '; });
+    const f=()=>el.querySelectorAll('.mot').forEach(sp=>{ if(re.test(sp.textContent)) sp.textContent=sp.textContent.slice(0,-1)+' '; });
     new MutationObserver(f).observe(el,{childList:true,subtree:true}); f(); } }
 
 const borne01=x=>Math.max(0,Math.min(1,x));

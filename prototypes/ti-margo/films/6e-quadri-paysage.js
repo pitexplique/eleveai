@@ -15,7 +15,7 @@
 (function(){ for(const f of ['films/ce2-suite-paysage.js','films/6e-quadri.js']){ const x=new XMLHttpRequest(); x.open('GET',f,false); x.send();
   const s=document.createElement('script'); s.textContent=x.responseText; document.head.append(s); } })();
 
-const QD_NBSP=' ';
+const QD_NBSP=' ';
 /* L'instant de la n-ième lettre L (A, B ou C) dite dans un clip, et l'instant du mot qui suit
    (« A : A B. B : A C. » : la lettre du choix B est la 2e « B » dite → n = 2) */
 function lettreQd(A,clip,L,n=1){ const l=((window.CUES||{})[VIDEO]||{})[clip]||[]; let k=-1;
