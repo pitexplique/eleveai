@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "6e-quadri-{ep}",
+  "sons": "public/sons/6e-quadri-{ep}",
+  "sortie": "manim/sorties/6e/maths/quadrilateres/{num}-{ep}",
+  "nom": "eleveai-maths-6e-quadri-{ep}",
+  "episodes": { "vocabulaire": "01", "nature": "02", "distinguer": "03", "defi": "04", "lire": "05", "lien": "06", "conclusion": "07", "construire": "08", "familles": "09" }
+}
