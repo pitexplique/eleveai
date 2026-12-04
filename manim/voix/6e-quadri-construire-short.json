@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je trace un carré de 4 centimètres ! Un côté à la règle… puis le reste à main levée, ça ira plus vite.",
+  "01-rater": "Oh… mes coins sont tout tordus. Ce n'est pas un carré !",
+  "02-question": "Question ! Pour tracer les angles droits du carré, quel outil faut-il prendre ? A : l'équerre. B : le compas. C : rien, à vue d'œil. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! L'équerre trace les angles droits. Puis la règle reporte 4 centimètres sur chaque côté.",
+  "03-ouf": "Équerre, règle, 4 centimètres partout… Un vrai carré !",
+  "04-commentaire": "À toi : un carré a des côtés de 4 centimètres. Quel est son périmètre ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

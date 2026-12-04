@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Deux cadres de fenêtre. Les deux ont 4 angles droits. Pareil, donc ce sont deux carrés !",
+  "01-mesurer": "Je mesure… Le premier : 50 centimètres partout. Le second : 50 centimètres et 80 centimètres.",
+  "02-question": "Question ! Le second cadre a 4 angles droits, et des côtés de 50 et 80 centimètres. Qu'est-ce que c'est ? A : un rectangle. B : un carré. C : un losange. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! 4 angles droits, mais pas 4 côtés égaux : c'est un rectangle, pas un carré.",
+  "03-ouf": "Un carré et un rectangle. Je ne les confonds plus !",
+  "04-commentaire": "À toi : un losange a-t-il toujours 4 angles droits ? Réponds oui ou non en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

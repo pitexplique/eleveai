@@ -1,0 +1,16 @@
+{
+  "00-garde": "Reconnaître un carré, un rectangle, un losange. On lit les codages.",
+  "01-situation": "Voici Selma. Elle est mosaïste : elle assemble de petits carreaux de couleur. Elle trie ses carreaux à 4 côtés. Pour les reconnaître, elle lit les codages.",
+  "02-codages": "Un petit carré dans un coin : c'est un angle droit. Les mêmes petits traits sur deux côtés : ces côtés ont la même longueur.",
+  "03-rectangle-losange": "4 angles droits : c'est un rectangle. 4 côtés de même longueur : c'est un losange.",
+  "04-carre": "4 angles droits et 4 côtés de même longueur : c'est un carré. Un carré est à la fois un rectangle et un losange.",
+  "05-question": "Question ! Un carreau a 4 côtés codés égaux, et aucun angle droit. Qu'est-ce que c'est ? A : un losange. B : un rectangle. C : un carré. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. 4 côtés égaux sans angle droit : c'est un losange. Pas un carré : il lui manque les angles droits.",
+  "06-piege": "Attention au piège ! Un carré penché reste un carré. On ne regarde pas comment la figure est tournée : on lit les codages.",
+  "07-question": "Question ! Un carreau a 4 angles droits. Ses côtés mesurent 2 centimètres et 5 centimètres. Qu'est-ce que c'est ? A : un losange. B : un carré. C : un rectangle. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. 4 angles droits : c'est un rectangle. Ses côtés ne sont pas tous égaux : ce n'est pas un carré.",
+  "08-defi": "À toi de jouer ! Selma a 3 carreaux. Le premier : 4 angles droits, côtés pas tous égaux. Le deuxième : 4 côtés égaux et 4 angles droits. Le troisième : 4 côtés égaux, sans angle droit. Donne le nom de chacun. Mets pause, et cherche !",
+  "08b-correction": "Correction. Le premier est un rectangle. Le deuxième est un carré. Le troisième est un losange.",
+  "09-finale": "Ce que tu as appris. 4 angles droits : rectangle. 4 côtés égaux : losange. Les deux à la fois : carré. On lit les codages, pas l'allure de la figure.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

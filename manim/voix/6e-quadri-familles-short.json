@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je range mes cartes en familles ! Ce carré, je le mets chez les carrés… et surtout pas chez les rectangles !",
+  "01-hesiter": "Hum… mais il a bien 4 angles droits, comme les rectangles.",
+  "02-question": "Question ! Un carré peut-il aller dans la famille des rectangles ? A : non, jamais. B : seulement s'il est penché. C : oui, il a 4 angles droits. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Un carré a 4 angles droits : c'est un rectangle particulier.",
+  "03-ouf": "Je le mets chez les rectangles… et aussi chez les losanges ! Un carré, ça a deux familles.",
+  "04-commentaire": "À toi : un rectangle est-il toujours un carré ? Réponds oui ou non en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

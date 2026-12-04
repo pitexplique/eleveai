@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Mon carreau a 2 angles droits, je les vois codés ! Alors c'est un rectangle, c'est sûr.",
+  "01-douter": "Hum… je dessine un carreau avec 2 angles droits… et les deux autres coins ne sont pas droits !",
+  "02-question": "Question ! Un quadrilatère a 2 angles droits codés. Est-ce forcément un rectangle ? A : oui, toujours. B : non, il en faut 4. C : oui, s'il est grand. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Il faut 4 angles droits pour être sûr. Avec 2, ce n'est pas forcément un rectangle.",
+  "03-ouf": "Je sors mon équerre : les 4 coins sont droits. Maintenant, je peux conclure : rectangle !",
+  "04-commentaire": "À toi : un quadrilatère a 4 côtés égaux. Est-ce forcément un carré ? Réponds oui ou non en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis : les familles de quadrilatères. Un carré est-il un rectangle ?",
+  "01-situation": "Voici Malo. Il est illustrateur de bandes dessinées. Ses cases ont 4 côtés. Il les range en familles : les rectangles, les losanges et les carrés.",
+  "02-carre-rectangle": "Un carré a 4 angles droits. Donc un carré est aussi un rectangle : un rectangle particulier, avec 4 côtés égaux.",
+  "03-carre-losange": "Un carré a aussi 4 côtés égaux. Donc un carré est aussi un losange : un losange particulier, avec 4 angles droits.",
+  "04-familles": "Le carré est à la fois dans la famille des rectangles et dans celle des losanges. Mais l'inverse est faux : un rectangle n'est pas toujours un carré.",
+  "05-question": "Question ! Un carré est-il un rectangle ? A : non, jamais. B : oui, toujours. C : seulement s'il est grand. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. Un carré a 4 angles droits : c'est toujours un rectangle.",
+  "06-piege": "Attention au piège ! Un losange n'est pas toujours un carré. Il a 4 côtés égaux, mais pas forcément d'angle droit.",
+  "07-question": "Question ! Laquelle de ces phrases est vraie ? A : tout carré est un losange. B : tout losange est un carré. C : tout rectangle est un carré. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Un carré a 4 côtés égaux : c'est un losange. Les deux autres phrases sont fausses.",
+  "08-defi": "À toi de jouer ! Sur une page, Malo dessine 3 cases carrées, 2 cases rectangles qui ne sont pas carrées, et 1 case en losange qui n'est pas carrée. Combien de cases ont 4 angles droits ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Les carrés et les rectangles ont 4 angles droits. 3 plus 2, 5 cases. Le losange n'a pas d'angle droit.",
+  "09-finale": "Ce que tu as appris. Un carré est à la fois un rectangle et un losange. Mais un rectangle, ou un losange, n'est pas toujours un carré.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

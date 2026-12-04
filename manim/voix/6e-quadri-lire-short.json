@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je lis le plan d'une porte ! Un trait sur le côté du haut, deux traits sur le côté gauche. Tous ses côtés sont égaux, facile !",
+  "01-compter": "Hum… un trait, deux traits… Ce n'est pas le même codage.",
+  "02-question": "Question ! Un côté a un trait, l'autre en a deux. Que dit le codage ? A : les deux côtés sont égaux. B : on ne peut pas dire qu'ils sont égaux. C : les deux côtés sont parallèles. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Le même codage veut dire la même longueur. Avec deux codages différents, on ne peut pas dire qu'ils sont égaux.",
+  "03-ouf": "Je mesure : 80 centimètres en haut, 200 centimètres à gauche. Une vraie porte rectangulaire !",
+  "04-commentaire": "À toi : combien d'angles droits a un rectangle ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

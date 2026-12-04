@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis : reconnaître un quadrilatère. On lit tous les codages, et seulement les codages.",
+  "01-situation": "Voici Ambre. Elle est joaillière : elle taille des pierres et fabrique des bijoux. Chaque pierre a une face à 4 côtés. Ambre écrit son nom sur une étiquette.",
+  "02-methode": "Sa méthode, en deux étapes. Un : elle compte les angles droits codés. Deux : elle regarde si les 4 côtés ont le même codage.",
+  "03-tableau": "4 angles droits, côtés pas tous égaux : rectangle. 4 côtés égaux, sans angle droit : losange. Les deux : carré.",
+  "04-sans-codage": "Une pierre a l'air d'avoir des coins droits, mais rien n'est codé. Ambre ne peut pas écrire rectangle : elle écrit seulement quadrilatère.",
+  "05-question": "Question ! Une pierre a 4 côtés égaux et 4 angles droits codés. Quel est son nom le plus précis ? A : losange. B : carré. C : rectangle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. C'est aussi un losange et un rectangle, mais le nom le plus précis est carré.",
+  "06-piege": "Attention au piège ! Une figure qui a l'air d'un carré n'est pas forcément un carré. Sans codage, on ne devine pas à l'œil.",
+  "07-question": "Question ! Une pierre a 2 angles droits codés, et rien d'autre. Que peut écrire Ambre ? A : rectangle. B : carré. C : quadrilatère. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Pour un rectangle, il faut 4 angles droits. Avec 2 seulement, on écrit quadrilatère.",
+  "08-defi": "À toi de jouer ! Ambre a 5 pierres. 2 ont 4 côtés égaux et 4 angles droits. 1 a 4 angles droits, côtés pas tous égaux. 2 ont 4 côtés égaux, sans angle droit. Avec le nom le plus précis, combien d'étiquettes carré, rectangle et losange ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 2 carrés, 1 rectangle, 2 losanges. 2 plus 1 plus 2, 5 : le compte est bon.",
+  "09-finale": "Ce que tu as appris. On compte les angles droits, on compare les côtés, et on donne le nom le plus précis. Sans codage, on écrit seulement quadrilatère.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Regarde ce carreau posé sur la pointe ! Ses 4 côtés ont le même codage. Penché comme ça, c'est un losange !",
+  "01-hesiter": "Euh… il y a aussi un petit carré dans chaque coin. Ce sont des angles droits !",
+  "02-question": "Question ! 4 côtés égaux et 4 angles droits, même penché. Qu'est-ce que c'est ? A : un losange seulement. B : un carré. C : un rectangle seulement. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! 4 côtés égaux et 4 angles droits : c'est un carré, même posé sur la pointe.",
+  "03-ouf": "Je le redresse… C'est bien un carré ! Je le range avec les carrés.",
+  "04-commentaire": "À toi : un quadrilatère a 4 angles droits, mais pas 4 côtés égaux. Comment s'appelle-t-il ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

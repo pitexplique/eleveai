@@ -1,0 +1,16 @@
+{
+  "00-garde": "Conclure sur la nature d'un quadrilatère. Les informations suffisent-elles ?",
+  "01-situation": "Voici Robin. Il est contrôleur qualité dans une usine de carrelage. Chaque carreau a une fiche avec des informations. Robin doit dire ce qui est sûr.",
+  "02-suffit": "Fiche 1 : 4 angles droits. Est-ce sûr que c'est un rectangle ? Oui : 4 angles droits suffisent.",
+  "03-manque": "Fiche 2 : 4 côtés égaux. Est-ce sûr que c'est un carré ? Non ! Rien ne dit que les angles sont droits. Ce qui est sûr : c'est un losange.",
+  "04-contre-exemple": "Pour dire non, Robin dessine une figure qui a les informations, sans être la figure annoncée. Un losange aplati a 4 côtés égaux, mais ce n'est pas un carré.",
+  "05-question": "Question ! Une fiche dit : 4 angles droits. Est-ce forcément un carré ? A : non, seulement un rectangle à coup sûr. B : oui, forcément. C : non, ce n'est pas un quadrilatère. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. 4 angles droits : c'est sûr, c'est un rectangle. Mais un rectangle allongé n'est pas un carré.",
+  "06-piege": "Attention au piège ! Une seule paire de côtés égaux ne suffit pas. Pour un losange, il faut que les 4 côtés soient égaux.",
+  "07-question": "Question ! Une fiche dit : 4 côtés égaux et 4 angles droits. Que conclut Robin ? A : un losange, mais pas un carré. B : on ne peut rien dire. C : c'est un carré. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Les deux propriétés ensemble : c'est un carré, c'est sûr.",
+  "08-defi": "À toi de jouer ! Robin a 3 fiches. Fiche 1 : 4 côtés égaux. Fiche 2 : 4 angles droits. Fiche 3 : 2 côtés égaux. Pour quelle fiche ne peut-il dire ni rectangle, ni losange ? Mets pause, et cherche !",
+  "08b-correction": "Correction. La fiche 3. 2 côtés égaux ne suffisent ni pour un rectangle, ni pour un losange : c'est seulement un quadrilatère.",
+  "09-finale": "Ce que tu as appris. On conclut seulement si les informations suffisent. 4 angles droits : rectangle. 4 côtés égaux : losange. Pour dire non, on dessine une figure qui contredit.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

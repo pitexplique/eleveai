@@ -1,0 +1,16 @@
+{
+  "00-garde": "Nommer un quadrilatère. Ses sommets, ses côtés et ses diagonales.",
+  "01-situation": "Voici Paul. Il fabrique des cerfs-volants. Sa voile a 4 côtés : c'est un quadrilatère. Ses 4 sommets s'appellent A, B, C et D.",
+  "02-nommer": "Pour nommer la figure, on tourne autour, sans sauter de sommet : A, B, C, D. C'est le quadrilatère A B C D. En partant de B, B C D A marche aussi.",
+  "03-cotes": "Les 4 côtés : A B, B C, C D et D A. A B et B C se touchent en B : ils sont consécutifs. A B et C D ne se touchent pas : ils sont opposés.",
+  "04-diagonales": "Les deux baguettes en croix relient des sommets opposés : A à C, et B à D. Ce sont les deux diagonales, A C et B D.",
+  "05-question": "Question ! Dans le quadrilatère A B C D, quel segment est une diagonale ? A : A B. B : A C. C : C D. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. A C relie deux sommets opposés : c'est une diagonale. A B et C D sont des côtés.",
+  "06-piege": "Attention au piège ! A C B D n'est pas un nom correct. De A à C, on traverse la voile : c'est une diagonale, pas un côté. Deux lettres qui se suivent doivent être deux sommets voisins.",
+  "07-question": "Question ! Dans le quadrilatère A B C D, quel côté est opposé au côté A B ? A : C D. B : B C. C : D A. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. C D ne touche pas A B : c'est le côté opposé. B C et D A touchent A B : ils sont consécutifs.",
+  "08-defi": "À toi de jouer ! Paul coud une ficelle sur chaque côté de la voile, et colle une baguette sur chaque diagonale. Combien de ficelles, et combien de baguettes ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 4 côtés, donc 4 ficelles. 2 diagonales, donc 2 baguettes.",
+  "09-finale": "Ce que tu as appris. On nomme un quadrilatère en tournant autour : A B C D. Il a 4 côtés, et 2 diagonales qui relient les sommets opposés.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

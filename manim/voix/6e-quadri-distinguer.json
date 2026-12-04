@@ -1,0 +1,16 @@
+{
+  "00-garde": "Rectangle, losange, carré : ce qui les distingue.",
+  "01-situation": "Voici Liam. Il est vitrier : il coupe et pose des vitres. Ce matin, il compare trois vitres : un rectangle, un losange et un carré.",
+  "02-rectangle-carre": "Le rectangle et le carré ont tous les deux 4 angles droits. Mais le carré a, en plus, 4 côtés égaux. Le rectangle, pas forcément.",
+  "03-losange-carre": "Le losange et le carré ont tous les deux 4 côtés égaux. Mais le carré a, en plus, 4 angles droits. Le losange, pas forcément.",
+  "04-tableau": "Liam fait un tableau. 4 angles droits : le rectangle et le carré. 4 côtés égaux : le losange et le carré. Le carré a les deux.",
+  "05-question": "Question ! Qu'est-ce qu'un carré a, et qu'un rectangle n'a pas forcément ? A : 4 angles droits. B : 4 sommets. C : 4 côtés égaux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. Tous les deux ont 4 angles droits et 4 sommets. Seul le carré a forcément 4 côtés égaux.",
+  "06-piege": "Attention au piège ! Un losange n'est pas un carré mal dessiné. Il a vraiment 4 côtés égaux. Ce qui lui manque, ce sont les angles droits.",
+  "07-question": "Question ! Qu'est-ce qu'un carré a, et qu'un losange n'a pas forcément ? A : 4 côtés égaux. B : 4 angles droits. C : 2 diagonales. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. Le losange a déjà 4 côtés égaux. Ce qu'il n'a pas forcément, ce sont les 4 angles droits.",
+  "08-defi": "À toi de jouer ! Une vitre a 4 angles droits, et ses 4 côtés mesurent 60 centimètres. Liam dit : c'est un rectangle. A-t-il raison ? Y a-t-il un nom plus précis ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Oui : 4 angles droits, c'est bien un rectangle. Mais ses 4 côtés sont égaux : le nom le plus précis est carré.",
+  "09-finale": "Ce que tu as appris. Le carré, c'est un rectangle avec 4 côtés égaux, et un losange avec 4 angles droits. Pour distinguer, on cherche la propriété en plus.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,16 @@
+{
+  "00-garde": "Lire les propriétés d'un quadrilatère. Angles droits, côtés égaux, côtés parallèles.",
+  "01-situation": "Voici Sacha. Il est ébéniste : il fabrique des meubles en bois. Sur son plan, le dessus de la table est un rectangle A B C D, avec des codages.",
+  "02-angles": "Un petit carré dans chacun des 4 coins : 4 angles droits.",
+  "03-cotes": "Un trait sur A B et sur C D : ces deux côtés sont égaux. Deux traits sur B C et sur D A : ces deux-là aussi. Dans un rectangle, les côtés opposés ont la même longueur.",
+  "04-paralleles": "Les côtés opposés sont aussi parallèles : A B avec C D, B C avec D A. Et les deux diagonales, A C et B D, ont la même longueur.",
+  "05-question": "Question ! Sur le plan, A B mesure 120 centimètres. Combien mesure C D ? A : 60 centimètres. B : 240 centimètres. C : 120 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. A B et C D ont le même codage : ils ont la même longueur, 120 centimètres.",
+  "06-piege": "Attention au piège ! Un trait d'un côté, deux traits de l'autre : ce n'est pas le même codage. Les 4 côtés d'un rectangle ne sont pas forcément égaux.",
+  "07-question": "Question ! Dans le rectangle A B C D, la diagonale A C mesure 130 centimètres. Combien mesure l'autre diagonale, B D ? A : 130 centimètres. B : 65 centimètres. C : 260 centimètres. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Dans un rectangle, les deux diagonales ont la même longueur : B D mesure aussi 130 centimètres.",
+  "08-defi": "À toi de jouer ! Le dessus de la table mesure 120 centimètres sur 50 centimètres. Sacha colle une baguette tout autour. Quelle longueur de baguette lui faut-il ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Les côtés opposés sont égaux : 120 plus 50 plus 120 plus 50, 340 centimètres.",
+  "09-finale": "Ce que tu as appris. Le petit carré code un angle droit. Les mêmes traits codent des côtés égaux. Un rectangle a 4 angles droits, des côtés opposés égaux et parallèles, et des diagonales de même longueur.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

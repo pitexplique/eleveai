@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Ce tapis a l'air d'un carré parfait ! J'écris carré sur son étiquette.",
+  "01-regarder": "Hum… Aucun codage : pas de petit carré dans les coins, pas de petits traits sur les côtés.",
+  "02-question": "Question ! Aucun codage sur la figure. Quel nom peut-on écrire, à coup sûr ? A : quadrilatère. B : carré. C : rectangle. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Sans codage, on ne devine pas à l'œil : on sait seulement qu'il a 4 côtés.",
+  "03-ouf": "Je corrige l'étiquette : quadrilatère. Et je sors l'équerre pour vérifier les coins !",
+  "04-commentaire": "À toi : une figure a 4 côtés égaux codés, et aucun angle droit. Quel est son nom ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

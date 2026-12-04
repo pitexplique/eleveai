@@ -1,0 +1,16 @@
+{
+  "00-garde": "Construire et compléter un quadrilatère. Avec la règle et l'équerre.",
+  "01-situation": "Voici Lou. Elle est maraîchère : elle cultive des légumes. Elle veut une planche de potager rectangulaire de 6 mètres sur 2 mètres. Elle la dessine d'abord sur son cahier : 6 centimètres sur 2 centimètres.",
+  "02-premier-cote": "Étape 1 : elle trace le côté A B, de 6 centimètres. Étape 2 : avec l'équerre, elle trace un angle droit en A, et un angle droit en B.",
+  "03-fermer": "Étape 3 : sur ces deux nouveaux côtés, elle reporte 2 centimètres : elle place D et C. Étape 4 : elle relie C et D. Elle vérifie à l'équerre : 4 angles droits.",
+  "04-completer": "Pour compléter en carré : un rectangle devient un carré si ses 4 côtés sont égaux. Un losange devient un carré s'il a des angles droits.",
+  "05-question": "Question ! Lou a tracé A B et l'angle droit en A. Que trace-t-elle en B ? A : un cercle. B : un côté de 6 centimètres. C : un angle droit. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. Un rectangle a 4 angles droits : en B aussi, on trace un angle droit avec l'équerre.",
+  "06-piege": "Attention au piège ! On ne trace pas le dernier côté à vue d'œil. On reporte la longueur avec la règle, puis on vérifie les angles droits à l'équerre.",
+  "07-question": "Question ! Un rectangle a 4 angles droits codés. Que faut-il en plus pour que ce soit un carré ? A : un angle droit de plus. B : 4 côtés égaux. C : une diagonale. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. Un carré, c'est un rectangle dont les 4 côtés sont égaux.",
+  "08-defi": "À toi de jouer ! Lou fait aussi une planche carrée de 3 mètres de côté. Elle l'entoure d'une bordure en bois. Combien de mètres de bordure ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Un carré a 4 côtés égaux. 4 fois 3, 12 mètres de bordure.",
+  "09-finale": "Ce que tu as appris. Pour construire un rectangle : un côté, deux angles droits à l'équerre, on reporte la largeur, on ferme. Et on vérifie toujours les angles.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

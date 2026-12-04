@@ -1,0 +1,16 @@
+{
+  "00-garde": "Des propriétés au nom de la figure. Quelles propriétés suffisent ?",
+  "01-situation": "Voici Eva. Elle est cartographe : elle dessine des cartes. Elle ne voit pas les champs : elle reçoit seulement leurs propriétés par message. Elle doit écrire leur nom sur la carte.",
+  "02-rectangle": "Message : 4 angles droits. Cela suffit : c'est un rectangle.",
+  "03-losange": "Message : 4 côtés de même longueur. Cela suffit : c'est un losange.",
+  "04-carre": "Message : 4 angles droits et 4 côtés de même longueur. C'est un carré : il a les propriétés du rectangle et celles du losange.",
+  "05-question": "Question ! Un champ a 4 angles droits. Quel est son nom ? A : un rectangle. B : un losange. C : on ne peut pas savoir. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. 4 angles droits suffisent : c'est un rectangle.",
+  "06-piege": "Attention au piège ! 4 côtés égaux ne suffisent pas pour dire carré. Pour un carré, il faut les deux : 4 côtés égaux et 4 angles droits.",
+  "07-question": "Question ! Un champ a 4 côtés de 200 mètres, et 4 angles droits. Quel est son nom le plus précis ? A : un losange. B : un carré. C : un rectangle. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. 4 côtés égaux et 4 angles droits : c'est un carré.",
+  "08-defi": "À toi de jouer ! Un champ en losange a un côté de 150 mètres. Eva dessine la clôture tout autour. Combien de mètres de clôture ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Un losange a 4 côtés égaux. 4 fois 150, 600 mètres.",
+  "09-finale": "Ce que tu as appris. 4 angles droits : rectangle. 4 côtés égaux : losange. Les deux propriétés ensemble : carré.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

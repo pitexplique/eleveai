@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je fabrique un cerf-volant ! Ses coins s'appellent A, B, C et D. J'écris son nom sur la voile : A C B D.",
+  "01-suivre": "Je suis les lettres avec mon doigt… A, puis C : je traverse la voile ! Ce n'est pas le tour.",
+  "02-question": "Question ! Quel nom est correct pour mon cerf-volant ? A : A C B D. B : A B D C. C : A B C D. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! On tourne autour sans sauter de coin : A, B, C, D.",
+  "03-ouf": "J'efface, j'écris A B C D… Et hop, il s'envole !",
+  "04-commentaire": "À toi : combien de diagonales a un quadrilatère ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

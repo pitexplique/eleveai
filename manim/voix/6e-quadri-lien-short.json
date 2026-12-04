@@ -1,0 +1,9 @@
+{
+  "00-accroche": "J'ai reçu un message : mon jardin a 4 côtés égaux. Facile, c'est un carré ! Je dessine des coins bien droits.",
+  "01-relire": "Attends… le message parle des côtés. Il ne dit rien sur les angles !",
+  "02-question": "Question ! 4 côtés égaux, et rien sur les angles. Quel nom est sûr ? A : un carré. B : un rectangle. C : un losange. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! 4 côtés égaux suffisent pour un losange. Pour un carré, il faudrait aussi 4 angles droits.",
+  "03-ouf": "Je redessine : un losange. Le message est respecté !",
+  "04-commentaire": "À toi : un quadrilatère a 4 côtés égaux et 4 angles droits. Quel est son nom ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
