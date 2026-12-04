@@ -134,7 +134,7 @@ FILMS['tracer']=function(outils){
     if(T>=q1){ /* question 1 : 9 cm, le 0 sur A */
       cartonRd11PE(c); const enR=T>=r1, P=44, x0=50, yH=330;
       if(T>=tNeufQ) etiquetteME(c,`9${NBSP}cm`,250,140,80,{z:zoom(T,tNeufQ,.45),coul:ROSE,lueur:enR&&T>=tCm1r?1:0});
-      const X=regleGrosRd11PE(c,x0,yH,P,{n:10,taille:30,lueurs:{0:(!enR&&T>=tZeroQ)||(enR&&T>=tZero1r&&T<tNeuf1r)?1:0,9:enR&&T>=tNeuf1r?1:0},cases:enR?[[0,9,entreE(T,tZero1r,tNeuf1r)]]:[]});
+      const X=regleGrosRd11PE(c,x0,yH,P,{n:10,taille:40,lueurs:{0:(!enR&&T>=tZeroQ)||(enR&&T>=tZero1r&&T<tNeuf1r)?1:0,9:enR&&T>=tNeuf1r?1:0},cases:enR?[[0,9,entreE(T,tZero1r,tNeuf1r)]]:[]});
       pointRD(c,x0,yH,{r:16,coul:PT,nom:'A',taille:44,cote:[-.4,-2.2]});
       if(enR&&T>=tNeuf1r) pointRD(c,X(9),yH,{r:16,coul:PT,nom:'B',taille:44,cote:[-.4,-2.2],z:zoom(T,tNeuf1r,.5)});
       if(enR&&T>=tNeufC1r) segmentRD(c,x0,yH-4,X(9),yH-4,{coul:PT,lw:6,u:entreE(T,tNeufC1r,tNeufC1r+.6)});
@@ -180,13 +180,13 @@ FILMS['tracer']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Yanis trace un segment'),qa('de neuf centimètres.'),qa('Le zéro de sa règle'),qa('est sur le point A.'),qa('Sur quelle graduation'),qa(`marque-t-il B${NBSP}?`)];
+  qa('Question !'); const phrase1=[qa('Yanis trace'),qa('un segment'),qa('de neuf centimètres.'),qa('Le zéro de sa règle'),qa('est sur le point A.'),qa('Sur quelle graduation'),qa(`marque-t-il B${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
   qb('Question !'); const phrase2=[qb('Quel segment'),qb('est bien tracé,'),qb(`de A à B${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse C !'); const rb=dit('05b-reponse'); rb('Réponse B !');
-  const sv=inner=>`<svg width="130" height="40" viewBox="0 0 130 40" style="vertical-align:middle">${inner}</svg>`;
+  const sv=inner=>`<svg width="230" height="71" viewBox="0 0 130 40" style="vertical-align:middle">${inner}</svg>`;
   const X=(x,y)=>`<path d="M${x-7} ${y-7}L${x+7} ${y+7}M${x+7} ${y-7}L${x-7} ${y+7}" stroke="#c92a2a" stroke-width="4" stroke-linecap="round"/>`;
   const segA=sv(`<path d="M20 22L55 22Q65 8 75 20L110 21" stroke="#212529" stroke-width="5" fill="none"/>${X(20,22)}${X(110,22)}`);
   const segB=sv(`<line x1="20" y1="22" x2="110" y2="22" stroke="#212529" stroke-width="5"/>${X(20,22)}${X(110,22)}`);

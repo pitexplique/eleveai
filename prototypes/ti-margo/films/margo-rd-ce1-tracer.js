@@ -83,11 +83,11 @@ FILMS['tracer']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Comment je pose ma règle'),qd(`sur le point de départ${NBSP}?`)];
+  qd('Question !'); const phraseQ=[qd('Comment je pose'),qd('ma règle sur'),qd(`le point de départ${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBSP}!`)];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   const rd=dit('01b-reponse'); rd('Réponse A !');
-  const rep=[rd('Je pars du zéro.'),rd('Avec le un, mon trait'),rd('serait trop court.'),rd('Et le bout de la règle'),rd(`n'est pas toujours le zéro${NBSP}!`)];
+  const rep=[rd('Je pars du zéro.'),rd('Avec le un, mon trait'),rd('serait trop court.'),rd('Et le bout de la règle'),rd(`n'est pas toujours`),rd(`le zéro${NBSP}!`)];
 
   const miniC=`<svg width="330" height="200" viewBox="0 0 330 200"><rect x="10" y="70" width="310" height="80" rx="10" fill="#ffe8a3" stroke="#b08900" stroke-width="4"/>`+
     [0,1,2,3,4,5,6,7].map(i=>`<line x1="${40+i*38}" y1="70" x2="${40+i*38}" y2="92" stroke="#343a40" stroke-width="3"/><text x="${40+i*38}" y="125" font-family="Segoe UI" font-weight="800" font-size="24" text-anchor="middle" fill="${i?'#212529':'#c92a2a'}">${i}</text>`).join('')+
