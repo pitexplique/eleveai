@@ -10,6 +10,7 @@ import ArticlesARelire from "./ArticlesARelire";
 import BlocsSuiviProf from "./BlocsSuiviProf";
 import ContactFrederic from "./ContactFrederic";
 import PaysProf from "./PaysProf";
+import PodcastFrederic from "./PodcastFrederic";
 import TuilesAcces, { ACCES_PROF } from "@/components/accueil/TuilesAcces";
 import BlocMessageClasse from "@/components/messages-classe/BlocMessageClasse";
 
@@ -408,6 +409,7 @@ export default function DashboardProfClient() {
               </div>
               <h1 className="mt-4 text-3xl font-black md:text-5xl">
                 Bonjour {prenomFromNom(user.nom) ?? "professeur"} 👋
+                {" "}<PodcastFrederic />
               </h1>
               {user.token && <PaysProf token={user.token} />}
               {codeEtablissement && codeEtablissement !== "INDEPENDANT" && (
