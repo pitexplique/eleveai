@@ -409,7 +409,7 @@ class QuadriConstruire6e(PaysageQuadri6e):
         self.au_mot("on reporte la largeur")
         self.montrer_ligne(lignes[1])
         self.au_mot("Et on vérifie toujours")
-        self.montrer_ligne(lignes[2], Indicate(fig[0][1], scale_factor=1.3))
+        self.montrer_ligne(lignes[2], briller(fig[0][1]))
         self.attendre_voix(marge=1.0)
 
     def construct(self):

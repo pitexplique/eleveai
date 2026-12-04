@@ -120,7 +120,7 @@ class QuadriConclusion6e(PaysageQuadri6e):
         self.au_mot("4 angles droits suffisent")
         l = self.bloc(["4 angles droits", "suffisent."], 40, VERT_OK)
         self.col(l, -0.85, self.XL)
-        self.play(FadeIn(l, shift=UP * 0.1), Indicate(f[1], scale_factor=1.3), run_time=0.5)
+        self.play(FadeIn(l, shift=UP * 0.1), briller(f[1]), run_time=0.5)
         self.attendre_voix()
 
     # ── 03 : la fiche 2 ne suffit pas pour carré ────────────────────────────
@@ -179,7 +179,7 @@ class QuadriConclusion6e(PaysageQuadri6e):
         self.au_mot("a 4 côtés égaux")
         l3 = self.bloc(["4 côtés égaux,", "mais pas un carré !"], 40, VERT_OK)
         self.col(l3, -0.75, self.XL)
-        self.play(FadeIn(l3[0], shift=UP * 0.1), Indicate(fig[1], scale_factor=1.4), run_time=0.5)
+        self.play(FadeIn(l3[0], shift=UP * 0.1), briller(fig[1]), run_time=0.5)
         self.au_mot("mais ce n'est pas un carré")
         self.play(FadeIn(l3[1], shift=UP * 0.1), run_time=0.35)
         self.attendre_voix()

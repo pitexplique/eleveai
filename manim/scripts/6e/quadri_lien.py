@@ -142,11 +142,11 @@ class QuadriLien6e(PaysageQuadri6e):
         self.au_mot("les propriétés du rectangle")
         l2 = self.bloc(["Il a les propriétés", "du rectangle"], 36, WHITE)
         self.col(l2, c.get_bottom()[1] - 0.35 - l2.height / 2, self.XL)
-        self.play(FadeIn(l2, shift=UP * 0.1), Indicate(cod[0], scale_factor=1.4), run_time=0.5)
+        self.play(FadeIn(l2, shift=UP * 0.1), briller(cod[0]), run_time=0.5)
         self.au_mot("et celles du losange")
         l3 = self.t("et celles du losange.", 36, WHITE)
         self.col(l3, l2.get_bottom()[1] - 0.12 - l3.height / 2, self.XL)
-        self.play(FadeIn(l3, shift=UP * 0.1), Indicate(cod[1], scale_factor=1.5), run_time=0.5)
+        self.play(FadeIn(l3, shift=UP * 0.1), briller(cod[1]), run_time=0.5)
         self.attendre_voix()
 
     # ── 05 : QUESTION 1 (réponse A) ─────────────────────────────────────────
@@ -194,7 +194,7 @@ class QuadriLien6e(PaysageQuadri6e):
         self.au_mot("4 côtés égaux et")
         l3 = self.t("4 côtés égaux", 38, COTE_C)
         self.col(l3, -0.7, xl + 0.4)
-        self.play(FadeIn(l3, shift=UP * 0.1), Indicate(f[1], scale_factor=1.4), run_time=0.4)
+        self.play(FadeIn(l3, shift=UP * 0.1), briller(f[1]), run_time=0.4)
         self.au_mot("4 angles droits")
         l4 = self.t("et 4 angles droits.", 38, DROIT_Q)
         self.col(l4, -1.35, xl + 0.4)

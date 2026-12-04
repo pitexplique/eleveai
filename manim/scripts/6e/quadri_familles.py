@@ -141,7 +141,7 @@ class QuadriFamilles6e(PaysageQuadri6e):
         self.au_mot("Un carré a aussi 4 côtés égaux")
         l1 = self.bloc(["Un carré a aussi", "4 côtés égaux :"], 36, COTE_C)
         self.col(l1, 2.2, xl)
-        self.play(FadeIn(l1, shift=UP * 0.1), Indicate(ca[1][1], scale_factor=1.5), run_time=0.5)
+        self.play(FadeIn(l1, shift=UP * 0.1), briller(ca[1][1]), run_time=0.5)
         self.au_mot("Donc un carré est aussi un losange")
         l2 = self.bloc(["c'est aussi", "un losange !"], 40, FAM_L)
         self.col(l2, 0.8, xl)
@@ -196,7 +196,7 @@ class QuadriFamilles6e(PaysageQuadri6e):
             sc.play(FadeIn(ca), run_time=0.45)
 
         def apres(sc):
-            sc.play(Indicate(ca[1][0], scale_factor=1.4), run_time=0.5)
+            sc.play(briller(ca[1][0]), run_time=0.5)
             sc.play(FadeIn(nom_sur("rectangle", c0, 32, FAM_R), scale=1.3), run_time=0.4)
 
         self.question_cercle("05-question", "05b-reponse",

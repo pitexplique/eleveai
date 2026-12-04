@@ -66,3 +66,10 @@ def nom_sur(texte, c, fs=32, couleur=WHITE):
     f = RoundedRectangle(width=t.width + 0.3, height=t.height + 0.24, corner_radius=0.1, fill_color=BLACK,
                          fill_opacity=0.78, stroke_width=0).move_to(t)
     return VGroup(f, t)
+
+
+def briller(g, k=1.5, couleur=None):
+    """Faire briller des codages SUR PLACE : chaque trait, chaque petit carré grossit autour de son propre centre
+    (aperçu du 04/12 : Indicate sur tout le groupe écartait les codages du centre, jusqu'au bord de l'écran)."""
+    feuilles = [m for m in g.family_members_with_points() if isinstance(m, VMobject)]
+    return AnimationGroup(*[Indicate(m, scale_factor=k, color=couleur or m.get_color()) for m in feuilles])

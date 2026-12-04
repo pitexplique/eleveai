@@ -129,7 +129,7 @@ class QuadriLire6e(PaysageQuadri6e):
         self.au_mot("4 angles droits")
         l2 = self.t("4 angles droits.", 44, VERT_OK)
         self.col(l2, 0.2, self.XL)
-        self.play(FadeIn(l2, shift=UP * 0.1), Indicate(co, color=VERT_OK, scale_factor=1.3), run_time=0.5)
+        self.play(FadeIn(l2, shift=UP * 0.1), briller(co, 1.4, VERT_OK), run_time=0.5)
         self.insister(l2, 1.12, 0.25)
         self.attendre_voix()
 
@@ -165,7 +165,7 @@ class QuadriLire6e(PaysageQuadri6e):
         self.play(FadeOut(bc), FadeOut(da), run_time=0.25)
         l3 = self.bloc(["Rectangle : les côtés", "opposés ont la même", "longueur."], 40, VERT_OK)
         self.col(l3, -0.35, self.XL)
-        self.play(FadeIn(l3, shift=UP * 0.1), Indicate(cd, scale_factor=1.4), run_time=0.5)
+        self.play(FadeIn(l3, shift=UP * 0.1), briller(cd), run_time=0.5)
         self.attendre_voix()
 
     # ── 04 : parallèles et diagonales ───────────────────────────────────────
@@ -212,7 +212,7 @@ class QuadriLire6e(PaysageQuadri6e):
         self.attendre_voix()
 
     # ── 05 : QUESTION 1 (réponse C) ─────────────────────────────────────────
-    PQ = pts_rect(P(-3.75, 1.75), 4.6, 2.0)
+    PQ = pts_rect(P(-3.75, 1.65), 4.4, 2.3)
 
     def ecran_question1(self):
         self.clear()
@@ -233,7 +233,7 @@ class QuadriLire6e(PaysageQuadri6e):
 
         def apres(sc):
             l2 = etiquette_cote("120 cm", pts[3], pts[2], 30, COTE_C, dehors=g, pos=0.3, audit=False)
-            sc.play(FadeOut(qm), FadeIn(l2), Indicate(f[1][1], scale_factor=1.4), run_time=0.6)
+            sc.play(FadeOut(qm), FadeIn(l2), briller(f[1][1]), run_time=0.6)
 
         self.question_cercle("05-question", "05b-reponse",
                              ["Sur le plan, AB mesure 120 cm.", "Combien mesure CD ?"],
@@ -253,7 +253,7 @@ class QuadriLire6e(PaysageQuadri6e):
         c1 = codage_cotes(pts, (1, 0, 0, 0))
         l1 = hors_audit(self.bloc(["1 trait d'un côté,"], 38, COTE_C))   # dit en lettres
         self.col(l1, 2.0, xl)
-        self.play(Create(c1), Indicate(Line(pts[0], pts[1]), color=COTE_C), FadeIn(l1, shift=UP * 0.1), run_time=0.5)
+        self.play(Create(c1), FadeIn(l1, shift=UP * 0.1), run_time=0.5)
         self.au_mot("deux traits de l'autre")
         c2 = codage_cotes(pts, (0, 2, 0, 0))
         l2 = hors_audit(self.t("2 traits de l'autre :", 38, COTE2_C))
@@ -288,7 +288,7 @@ class QuadriLire6e(PaysageQuadri6e):
         lab = etiquette_cote("130 cm", A, C, 28, JAUNE_TITRE, dehors=B, pos=0.25, audit=False)
         lab.rotate(np.arctan2(C[1] - A[1], C[0] - A[0]))
         qm = hors_audit(Text("?", font_size=46, color=PARA_C, weight=BOLD))
-        qm.move_to(etiquette_cote("?", B, D, 46, dehors=C, pos=0.25, ecart=0.12).get_center())
+        qm.move_to(etiquette_cote("?", B, D, 46, dehors=A, pos=0.3, ecart=0.2).get_center())   # dans le triangle de droite, loin des diagonales
 
         def h0(sc):
             sc.play(FadeIn(f), run_time=0.4)
@@ -300,7 +300,7 @@ class QuadriLire6e(PaysageQuadri6e):
             sc.play(Create(bd), FadeIn(qm, scale=1.5), run_time=0.45)
 
         def apres(sc):
-            l2 = etiquette_cote("130 cm", B, D, 28, PARA_C, dehors=C, pos=0.25, audit=False)
+            l2 = etiquette_cote("130 cm", B, D, 28, PARA_C, dehors=A, pos=0.3, audit=False)
             l2.rotate(np.arctan2(B[1] - D[1], B[0] - D[0]))
             cp = ac.copy().set_color(VERT_OK)
             sc.play(FadeOut(qm), cp.animate.put_start_and_end_on(D, B), run_time=0.8)
@@ -310,7 +310,7 @@ class QuadriLire6e(PaysageQuadri6e):
                              ["Dans le rectangle ABCD, la", "diagonale AC mesure 130 cm.",
                               "Combien mesure l'autre", "diagonale, BD ?"],
                              [self.choixn(["130 cm"], 30), self.choixn(["65 cm"], 30), self.choixn(["260 cm"], 30)], 0,
-                             ["Diagonales de même longueur :", "BD mesure aussi 130 cm."],
+                             ["Mêmes diagonales :", "BD mesure aussi 130 cm."],
                              -0.05, mot_q="Dans le rectangle", hooks={0: h0, 1: h1, 3: h2}, autres_r=apres)
 
     # ── 08 : le défi (la baguette tout autour) ──────────────────────────────
@@ -344,14 +344,14 @@ class QuadriLire6e(PaysageQuadri6e):
         self.play(FadeIn(t2, shift=UP * 0.1), FadeIn(l2), run_time=0.35)
         self.au_mot("Sacha colle une baguette")
         t3 = self.bloc(["Une baguette", "tout autour."], 38, TOUR_C)
-        self.col(t3, 0.4, xl)
+        self.col(t3, 0.5, xl)
         tr = tour(pts)
         self.play(FadeIn(t3, shift=UP * 0.1), Create(tr), run_time=1.2)
         self.au_mot("Quelle longueur")
         q = self.bloc(["Quelle longueur", "de baguette ?"], 40, JAUNE_TITRE)
-        self.col(q, -0.85, xl)
+        self.col(q, -1.15, xl)
         self.play(FadeIn(q, shift=UP * 0.1), run_time=0.4)
-        self.pause_defi(y=-2.05)
+        self.pause_defi(y=-2.25)
 
     def ecran_correction(self):
         self.ecran("08b-correction", 0.65)
@@ -391,9 +391,9 @@ class QuadriLire6e(PaysageQuadri6e):
             fs=30, xl=-2.0)
         self.add(fig)
         self.au_mot("Le petit carré")
-        self.montrer_ligne(lignes[0], Indicate(fig[0][1][0], scale_factor=1.3))
+        self.montrer_ligne(lignes[0], briller(fig[0][1][0], 1.4))
         self.au_mot("Les mêmes traits")
-        self.montrer_ligne(lignes[1], Indicate(fig[0][1][1], scale_factor=1.4))
+        self.montrer_ligne(lignes[1], briller(fig[0][1][1]))
         self.au_mot("Un rectangle a 4 angles droits")
         self.montrer_ligne(lignes[2], Indicate(fig[1], scale_factor=1.05))
         self.attendre_voix(marge=1.0)
