@@ -78,8 +78,7 @@ export async function profDuJeton(
       ok: false,
       status: 403,
       error:
-        "Pour créer une classe, connecte-toi avec ton adresse académique (@ac-…fr). " +
-        "Sinon, écris-nous pour faire valider ton compte prof.",
+        "Ton compte prof doit d'abord être validé : écris-nous, nous l'ouvrons au plus vite.",
     };
   }
   return { ok: true, prof: { id, email: ligne.email ?? null, nom: ligne.nom ?? null } };

@@ -92,7 +92,7 @@ export default function MesClassesClient() {
   // ⭐ 28/10 : un bouton qui ne réagit pas, c'est pire qu'un message. Sans
   // jeton (session ancienne ou simulée), on le DIT au lieu de rester muet.
   const SANS_JETON =
-    "Ta session ne permet pas de créer de classe : déconnecte-toi puis reconnecte-toi avec ton adresse académique.";
+    "Ta session ne permet pas de créer de classe : déconnecte-toi puis reconnecte-toi.";
 
   // Le bouton s'allume quand tout ce qui est obligatoire est rempli.
   const complet =
@@ -212,9 +212,6 @@ export default function MesClassesClient() {
             <li><span className="font-black text-violet-700">2.</span> En classe, tu projettes une vidéo ou un problème, puis chacun s&apos;entraîne à son niveau.</li>
             <li><span className="font-black text-violet-700">3.</span> Tu suis tout en direct, et le soir aussi : tu as leurs notes, à copier dans Pronote.</li>
           </ol>
-          <p className="mt-4 rounded-xl bg-violet-50 px-4 py-3 text-sm font-semibold text-violet-900 ring-1 ring-violet-200">
-            Utilise ton adresse académique (prenom.nom@ac-…fr) : c&apos;est elle qui ouvre « Mes classes ».
-          </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/auth/signin?type=prof&inscription=1&next=/prof/classes"
@@ -273,7 +270,7 @@ export default function MesClassesClient() {
                 href="/auth/signin?type=prof&inscription=1&next=/prof/classes"
                 className="rounded-xl border border-amber-400 bg-white px-4 py-2 text-amber-900 hover:bg-amber-100"
               >
-                Utiliser mon adresse académique
+                Utiliser une autre adresse
               </Link>
             </div>
           </section>

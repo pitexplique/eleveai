@@ -27,16 +27,20 @@ const estAdresseAcademiqueProf = (email: string) => {
   return /@ac-[a-z-]+\.fr$/.test(e) || e.endsWith("@education.gouv.fr");
 };
 
+// ⭐ 04/12/2026 — Frédéric : « enlever utiliser l'adresse académique car
+// certains ne veulent pas ». Plus de consigne : toute adresse convient ; une
+// adresse personnelle passe par la validation du compte prof.
 function AideAdresseProf({ email }: { email: string }) {
   const tapee = email.trim() !== "";
   const ok = estAdresseAcademiqueProf(email);
+  if (!tapee) return null;
   return (
     <p className={`rounded-lg px-3 py-2 text-xs font-semibold ${tapee && !ok ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200" : "bg-violet-50 text-violet-900 ring-1 ring-violet-200"}`}>
       {tapee && ok
         ? "Adresse académique : vous pourrez créer vos classes tout de suite."
         : tapee
-          ? "Pour créer vos classes, utilisez votre adresse académique (@ac-…fr). Sinon, écrivez-nous pour faire valider votre compte prof."
-          : "Professeur : utilisez votre adresse académique (@ac-…fr). C'est elle qui ouvre « Mes classes »."}
+          ? "Adresse personnelle : nous validons votre compte prof, puis « Mes classes » s'ouvre."
+          : null}
     </p>
   );
 }

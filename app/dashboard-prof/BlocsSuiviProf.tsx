@@ -39,6 +39,12 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   const [classes, setClasses] = useState<ClasseSuivie[] | null>(null);
   const [cartesVues, setCartesVues] = useState(false);
   const [choix, setChoix] = useState<string>("");
+  const [onglet, setOnglet] = useState<Onglet>("seance");
+  const [notion, setNotion] = useState("");
+  const [typeMessage, setTypeMessage] = useState<TypeMessage>("maison");
+  const [destinataire, setDestinataire] = useState<Destinataire>("eleves");
+  const [pour, setPour] = useState("");
+  const [copie, setCopie] = useState(false);
 
   useEffect(() => {
     try {
@@ -125,9 +131,53 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
     },
   ];
 
+
+  // ✉️ MESSAGE POUR PRONOTE (04/12/2026) — Frédéric : « envoyer sur Pronote un
+  // message qu'il va copier puis coller ». Texte simple, liens complets vers
+  // eleveai.fr : chaque message collé amène aussi les PARENTS sur le site.
+  const nomClasse = classes.find((c) => c.code_etablissement === code)?.nom_classe ?? libelleNiveau(niveau);
+  const message = redigerMessage(typeMessage, destinataire, {
+    niveau,
+    notion: notion.trim(),
+    pour: pour.trim(),
+    nomClasse,
+  });
+  const copier = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
+    } catch {
+      const zone = document.getElementById("message-pronote-texte") as HTMLTextAreaElement | null;
+      zone?.select();
+      document.execCommand("copy");
+    }
+    setCopie(true);
+    setTimeout(() => setCopie(false), 2500);
+  };
+
+  const selectClasse = (
+    <label className="flex items-center gap-2 text-sm font-black">
+      {aUneClasse ? "Classe" : "Niveau"}
+      <select
+        value={courant.v}
+        onChange={(e) => setChoix(e.target.value)}
+        className="rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold"
+      >
+        {options.map((o) => (
+          <option key={o.v} value={o.v}>{o.l}</option>
+        ))}
+      </select>
+    </label>
+  );
+
+  const ONGLETS: { id: Onglet; titre: string; sous: string }[] = [
+    { id: "seance", titre: "⏱️ Préparer une séance", sous: "20 min cours · 25 min coach · 10 min synthèse" },
+    { id: "pronote", titre: "✉️ Message pour Pronote", sous: "Rédigé pour toi : copier, coller" },
+    { id: "classe", titre: "👩‍🏫 Gérer ma classe", sous: aUneClasse ? "Qui travaille, ce qui coince" : "Créer ta classe en 2 minutes" },
+  ];
+
   return (
     <>
-      {/* 1. PREMIERS PAS */}
+      {/* PREMIERS PAS : tant que les trois étapes ne sont pas faites. */}
       {!premiersPasFinis && (
         <div className="rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl ring-2 ring-violet-200">
           <h2 className="text-xl font-black">🚀 Premiers pas : ta classe en 3 étapes</h2>
@@ -139,7 +189,14 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                 </p>
                 <p className="mt-1 text-sm font-semibold text-slate-600">{e.texte}</p>
                 {!e.fait && (
-                  <Link href={e.href} onClick={e.auClic} className="mt-3 inline-block rounded-xl bg-violet-600 px-4 py-2 text-sm font-black text-white hover:bg-violet-500">
+                  <Link
+                    href={e.href}
+                    onClick={() => {
+                      e.auClic?.();
+                      if (e.href === "#preparer-seance") setOnglet("seance");
+                    }}
+                    className="mt-3 inline-block rounded-xl bg-violet-600 px-4 py-2 text-sm font-black text-white hover:bg-violet-500"
+                  >
                     {e.bouton} →
                   </Link>
                 )}
@@ -149,102 +206,341 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
         </div>
       )}
 
-      {/* 2. À SURVEILLER CETTE SEMAINE */}
-      {aUneClasse && (
-        <div className="rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl">
-          <h2 className="text-xl font-black">👀 À surveiller cette semaine</h2>
-          <p className="mt-1 text-sm font-semibold text-slate-500">
-            Élèves sans activité depuis 7 jours, et les micros que la classe rate le plus au coach (14 derniers jours).
-          </p>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            {classes.map((c) => (
-              <div key={c.code_etablissement} className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-lg font-black">{c.nom_classe}</p>
-                  <p className="text-sm font-black text-slate-500">
-                    {c.nb_actifs} / {c.nb_eleves} actifs cette semaine
-                  </p>
-                </div>
-                {c.nb_eleves > 0 && (
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
-                    <div className="h-full bg-emerald-500" style={{ width: `${Math.round((c.nb_actifs / c.nb_eleves) * 100)}%` }} />
-                  </div>
-                )}
-                <p className="mt-3 text-xs font-black uppercase text-slate-500">🔴 Sans activité depuis 7 jours</p>
-                {c.inactifs.length === 0 ? (
-                  <p className="mt-1 text-sm font-semibold text-emerald-700">Tout le monde a travaillé. Bravo !</p>
-                ) : (
-                  <p className="mt-1 text-sm font-semibold text-slate-700">
-                    {c.inactifs.slice(0, 12).map((e) => e.nom).join(", ")}
-                    {c.inactifs.length > 12 && ` et ${c.inactifs.length - 12} autres`}
-                  </p>
-                )}
-                <p className="mt-3 text-xs font-black uppercase text-slate-500">🟠 Micros à reprendre</p>
-                {c.microsFaibles.length === 0 ? (
-                  <p className="mt-1 text-sm font-semibold text-slate-500">
-                    {c.seancesCoach === 0 ? "Pas encore de séance coach ces 14 derniers jours." : "Aucune micro sous 60 % de réussite."}
-                  </p>
-                ) : (
-                  <ul className="mt-1 space-y-1">
-                    {c.microsFaibles.map((m) => (
-                      <li key={m.id} className="flex items-baseline justify-between gap-2 text-sm font-semibold">
-                        <span>{m.libelle}</span>
-                        <span className="shrink-0 rounded-full bg-red-100 px-2 py-0.5 text-xs font-black text-red-800">{m.taux} %</span>
+      {/* LES TROIS GESTES DU PROF, en onglets : préparer, prévenir, suivre. */}
+      <div id="preparer-seance" className="scroll-mt-24 rounded-[2rem] bg-white p-4 text-slate-950 shadow-xl sm:p-6">
+        <div role="tablist" className="grid gap-2 sm:grid-cols-3">
+          {ONGLETS.map((o) => (
+            <button
+              key={o.id}
+              role="tab"
+              aria-selected={onglet === o.id}
+              onClick={() => setOnglet(o.id)}
+              className={`rounded-2xl px-4 py-3 text-left transition ${
+                onglet === o.id ? "bg-slate-900 text-white shadow-lg" : "bg-slate-100 text-slate-800 hover:bg-slate-200"
+              }`}
+            >
+              <span className="block text-lg font-black">{o.titre}</span>
+              <span className={`block text-xs font-bold ${onglet === o.id ? "text-slate-300" : "text-slate-500"}`}>{o.sous}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          {onglet !== "classe" && selectClasse}
+          {onglet !== "classe" && (
+            <label className="flex flex-1 items-center gap-2 text-sm font-black">
+              Notion
+              <input
+                value={notion}
+                onChange={(e) => setNotion(e.target.value)}
+                placeholder="ex. : les fractions, le périmètre…"
+                className="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2 font-semibold"
+              />
+            </label>
+          )}
+        </div>
+
+        {/* — PRÉPARER UNE SÉANCE — */}
+        {onglet === "seance" && (
+          <>
+            <div className="mt-4 grid gap-3 md:grid-cols-3">
+              {temps.map((t) => (
+                <div key={t.duree} className={`rounded-2xl p-4 ring-1 ${t.cls}`}>
+                  <p className="text-2xl font-black">{t.duree}</p>
+                  <p className="font-black text-slate-700">{t.titre}</p>
+                  <ul className="mt-2 space-y-1.5">
+                    {t.liens.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="text-sm font-bold text-slate-800 underline decoration-slate-300 hover:decoration-slate-800">
+                          {l.l}
+                        </Link>
                       </li>
                     ))}
                   </ul>
-                )}
-                <div className="mt-3 flex flex-wrap gap-3 text-sm font-black">
-                  <Link href={`/prof/classes/bilan?code=${encodeURIComponent(c.code_etablissement)}`} className="text-amber-800 underline">Bilan par micro</Link>
-                  <Link href={`/prof/classes/bulletin?code=${encodeURIComponent(c.code_etablissement)}`} className="text-violet-800 underline">Bulletin</Link>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* 3. PRÉPARER MA SÉANCE */}
-      <div id="preparer-seance" className="scroll-mt-24 rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-black">⏱️ Préparer ma séance</h2>
-            <p className="mt-1 text-sm font-semibold text-slate-500">20 min de cours, 25 min de coach et d&apos;exercices, 10 min de synthèse.</p>
-          </div>
-          <label className="flex items-center gap-2 text-sm font-black">
-            {aUneClasse ? "Classe" : "Niveau"}
-            <select
-              value={courant.v}
-              onChange={(e) => setChoix(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 font-bold"
-            >
-              {options.map((o) => (
-                <option key={o.v} value={o.v}>{o.l}</option>
               ))}
-            </select>
-          </label>
-        </div>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          {temps.map((t) => (
-            <div key={t.duree} className={`rounded-2xl p-4 ring-1 ${t.cls}`}>
-              <p className="text-2xl font-black">{t.duree}</p>
-              <p className="font-black text-slate-700">{t.titre}</p>
-              <ul className="mt-2 space-y-1.5">
-                {t.liens.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="text-sm font-bold text-slate-800 underline decoration-slate-300 hover:decoration-slate-800">
-                      {l.l}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
             </div>
-          ))}
-        </div>
-        <p className="mt-3 text-sm font-semibold">
-          <Link href="/seances" className="text-violet-800 underline">Voir des exemples de séances testées en classe</Link>
-        </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold">
+              <button
+                onClick={() => {
+                  setTypeMessage("classe");
+                  setOnglet("pronote");
+                }}
+                className="rounded-xl bg-emerald-600 px-4 py-2 font-black text-white hover:bg-emerald-500"
+              >
+                ✉️ Après la séance : le message Pronote →
+              </button>
+              <Link href="/seances" className="text-violet-800 underline">Exemples de séances testées en classe</Link>
+            </div>
+          </>
+        )}
+
+        {/* — MESSAGE POUR PRONOTE — */}
+        {onglet === "pronote" && (
+          <div className="mt-4 grid gap-4 lg:grid-cols-[18rem_1fr]">
+            <div className="space-y-4">
+              <fieldset>
+                <legend className="text-xs font-black uppercase text-slate-500">Le message</legend>
+                <div className="mt-2 grid gap-2">
+                  {TYPES_MESSAGE.map((t) => (
+                    <button
+                      key={t.id}
+                      onClick={() => setTypeMessage(t.id)}
+                      className={`rounded-xl px-3 py-2 text-left text-sm font-black ring-1 ${
+                        typeMessage === t.id ? "bg-emerald-100 text-emerald-900 ring-emerald-300" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50"
+                      }`}
+                    >
+                      {t.l}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend className="text-xs font-black uppercase text-slate-500">Pour</legend>
+                <div className="mt-2 flex gap-2">
+                  {(["eleves", "parents"] as const).map((d) => (
+                    <button
+                      key={d}
+                      onClick={() => setDestinataire(d)}
+                      className={`flex-1 rounded-xl px-3 py-2 text-sm font-black ring-1 ${
+                        destinataire === d ? "bg-slate-900 text-white ring-slate-900" : "bg-white text-slate-700 ring-slate-200"
+                      }`}
+                    >
+                      {d === "eleves" ? "Les élèves" : "Les parents"}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              {typeMessage === "maison" && (
+                <label className="block text-xs font-black uppercase text-slate-500">
+                  À faire pour
+                  <input
+                    value={pour}
+                    onChange={(e) => setPour(e.target.value)}
+                    placeholder="ex. : jeudi 10 décembre"
+                    className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold normal-case text-slate-900"
+                  />
+                </label>
+              )}
+            </div>
+            <div>
+              <textarea
+                id="message-pronote-texte"
+                readOnly
+                value={message}
+                rows={11}
+                className="w-full rounded-2xl border border-slate-300 bg-slate-50 p-4 font-mono text-sm leading-relaxed text-slate-900"
+              />
+              <div className="mt-2 flex flex-wrap items-center gap-3">
+                <button
+                  onClick={copier}
+                  className="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-black text-white shadow hover:bg-emerald-500"
+                >
+                  {copie ? "✅ Copié ! Colle-le dans Pronote" : "📋 Copier pour Pronote"}
+                </button>
+                <span className="text-xs font-semibold text-slate-500">
+                  Dans Pronote : Communication → Discussions (ou Cahier de textes) → coller.
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* — GÉRER MA CLASSE — */}
+        {onglet === "classe" && (
+          <div className="mt-4">
+            {!aUneClasse ? (
+              <div className="rounded-2xl bg-violet-50 p-5 ring-1 ring-violet-200">
+                <p className="font-black">Tu n&apos;as pas encore de classe.</p>
+                <p className="mt-1 text-sm font-semibold text-slate-600">
+                  Le site fabrique un code par élève et un mot de passe simple. Tu suis ensuite chacun, notion par notion.
+                </p>
+                <Link href="/prof/classes" className="mt-3 inline-block rounded-xl bg-violet-600 px-4 py-2 text-sm font-black text-white hover:bg-violet-500">
+                  Créer ma classe →
+                </Link>
+              </div>
+            ) : (
+              <>
+                <p className="text-sm font-semibold text-slate-500">
+                  Cette semaine : élèves sans activité depuis 7 jours, et micros que la classe rate le plus au coach (14 derniers jours).
+                </p>
+                <div className="mt-3 grid gap-4 lg:grid-cols-2">
+                  {classes.map((c) => (
+                    <div key={c.code_etablissement} className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="text-lg font-black">
+                          {c.nom_classe} <span className="text-sm font-bold text-slate-400">· code {c.code_etablissement}</span>
+                        </p>
+                        <p className="text-sm font-black text-slate-500">
+                          {c.nb_actifs} / {c.nb_eleves} actifs cette semaine
+                        </p>
+                      </div>
+                      {c.nb_eleves > 0 && (
+                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
+                          <div className="h-full bg-emerald-500" style={{ width: `${Math.round((c.nb_actifs / c.nb_eleves) * 100)}%` }} />
+                        </div>
+                      )}
+                      <p className="mt-3 text-xs font-black uppercase text-slate-500">🔴 Sans activité depuis 7 jours</p>
+                      {c.inactifs.length === 0 ? (
+                        <p className="mt-1 text-sm font-semibold text-emerald-700">Tout le monde a travaillé. Bravo !</p>
+                      ) : (
+                        <p className="mt-1 text-sm font-semibold text-slate-700">
+                          {c.inactifs.slice(0, 12).map((e) => e.nom).join(", ")}
+                          {c.inactifs.length > 12 && ` et ${c.inactifs.length - 12} autres`}
+                        </p>
+                      )}
+                      <p className="mt-3 text-xs font-black uppercase text-slate-500">🟠 Micros à reprendre</p>
+                      {c.microsFaibles.length === 0 ? (
+                        <p className="mt-1 text-sm font-semibold text-slate-500">
+                          {c.seancesCoach === 0 ? "Pas encore de séance coach ces 14 derniers jours." : "Aucune micro sous 60 % de réussite."}
+                        </p>
+                      ) : (
+                        <ul className="mt-1 space-y-1">
+                          {c.microsFaibles.map((m) => (
+                            <li key={m.id} className="flex items-baseline justify-between gap-2 text-sm font-semibold">
+                              <span>{m.libelle}</span>
+                              <span className="shrink-0 rounded-full bg-red-100 px-2 py-0.5 text-xs font-black text-red-800">{m.taux} %</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <div className="mt-3 flex flex-wrap gap-2 text-sm font-black">
+                        {[
+                          { href: `/prof/classes/direct?code=${encodeURIComponent(c.code_etablissement)}`, l: "📡 En direct" },
+                          { href: `/prof/classes/bilan?code=${encodeURIComponent(c.code_etablissement)}`, l: "📊 Bilan par micro" },
+                          { href: `/prof/classes/bulletin?code=${encodeURIComponent(c.code_etablissement)}`, l: "📝 Notes pour Pronote" },
+                          { href: `/prof/cartes?code=${encodeURIComponent(c.code_etablissement)}`, l: "🪪 Cartes" },
+                        ].map((l) => (
+                          <Link key={l.href} href={l.href} className="rounded-xl bg-white px-3 py-1.5 ring-1 ring-slate-200 hover:bg-slate-100">
+                            {l.l}
+                          </Link>
+                        ))}
+                        {c.inactifs.length > 0 && (
+                          <button
+                            onClick={() => {
+                              setChoix(c.code_etablissement);
+                              setTypeMessage("relance");
+                              setOnglet("pronote");
+                            }}
+                            className="rounded-xl bg-emerald-100 px-3 py-1.5 text-emerald-900 ring-1 ring-emerald-300 hover:brightness-95"
+                          >
+                            ✉️ Relancer par Pronote
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-sm font-semibold">
+                  <Link href="/prof/classes" className="text-violet-800 underline">
+                    Ajouter un élève, un mot de passe oublié, une nouvelle classe →
+                  </Link>
+                </p>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </>
   );
+}
+
+// ---------------------------------------------------------------------------
+// Les messages Pronote. Texte simple (Pronote n'a pas de mise en forme fiable),
+// liens complets. Au « tu » pour les élèves, au « vous » pour les parents.
+
+type Onglet = "seance" | "pronote" | "classe";
+type TypeMessage = "maison" | "classe" | "relance" | "bienvenue";
+type Destinataire = "eleves" | "parents";
+
+const TYPES_MESSAGE: { id: TypeMessage; l: string }[] = [
+  { id: "maison", l: "🏠 Travail à la maison" },
+  { id: "classe", l: "📘 Ce qu'on a fait en classe" },
+  { id: "relance", l: "⏰ Relance : pas de travail cette semaine" },
+  { id: "bienvenue", l: "👋 Première connexion" },
+];
+
+const SITE = "https://eleveai.fr";
+
+function redigerMessage(
+  type: TypeMessage,
+  pour: Destinataire,
+  d: { niveau: string; notion: string; pour: string; nomClasse: string }
+): string {
+  const n = encodeURIComponent(d.niveau);
+  const coach = `${SITE}/coach-ia/maths?classe=${n}`;
+  const videos = `${SITE}/video?classe=${n}`;
+  const fiches = `${SITE}/fiches-exercices/maths/${n}`;
+  const connexion = `${SITE}/auth/signin?mode=eleve`;
+  const sur = d.notion ? ` sur « ${d.notion} »` : "";
+  const P = pour === "parents";
+
+  switch (type) {
+    case "maison":
+      return [
+        P ? "Bonjour," : "Bonjour à tous,",
+        "",
+        `${P ? "Pour" : "Pour"} ${d.pour || "la prochaine séance"} : 15 minutes de maths sur le coach EleveAI${sur}.`,
+        `👉 ${coach}`,
+        "",
+        P
+          ? "Votre enfant se connecte avec le code et le mot de passe de sa carte EleveAI. Je vois son travail et ses progrès, notion par notion."
+          : "Connecte-toi avec le code et le mot de passe de ta carte EleveAI. Je verrai ton travail et tes progrès.",
+        "",
+        P ? "Merci de votre aide." : "Bon courage !",
+      ].join("\n");
+    case "classe":
+      return [
+        P ? "Bonjour," : "Bonjour à tous,",
+        "",
+        `Aujourd'hui en ${d.nomClasse}, nous avons travaillé${d.notion ? ` « ${d.notion} »` : " en maths"}.`,
+        "",
+        P ? "Pour revoir la leçon à la maison :" : "Pour revoir la leçon :",
+        `- les vidéos : ${videos}`,
+        `- les fiches d'exercices : ${fiches}`,
+        `- le coach, qui corrige tout de suite : ${coach}`,
+        "",
+        P ? "Bonne soirée." : "À bientôt !",
+      ].join("\n");
+    case "relance":
+      return [
+        P ? "Bonjour," : "Bonjour,",
+        "",
+        P
+          ? "Je n'ai pas vu de travail de votre enfant sur EleveAI cette semaine. 15 minutes, deux fois par semaine, suffisent pour progresser."
+          : "Je n'ai pas vu ton travail sur EleveAI cette semaine. 15 minutes, deux fois par semaine, et tu progresses vite.",
+        `👉 ${coach}`,
+        "",
+        P
+          ? "Il se connecte avec le code et le mot de passe de sa carte. En cas d'oubli, il peut me les redemander."
+          : "Code ou mot de passe oublié ? Demande-les-moi en classe.",
+        "",
+        P ? "Merci de votre aide." : "Je compte sur toi !",
+      ].join("\n");
+    case "bienvenue":
+      return P
+        ? [
+            "Bonjour,",
+            "",
+            `Cette année, la classe de ${d.nomClasse} travaille les maths sur EleveAI (${SITE}) : un coach qui corrige tout de suite, des vidéos et des fiches d'exercices.`,
+            "",
+            "Votre enfant a reçu une carte avec son code et son mot de passe.",
+            `Pour se connecter : ${connexion}`,
+            "",
+            "Je suis son travail et ses progrès, notion par notion. 15 minutes, deux fois par semaine, font une vraie différence.",
+            "",
+            "Bien cordialement.",
+          ].join("\n")
+        : [
+            "Bonjour à tous,",
+            "",
+            `On travaille les maths sur EleveAI : ${SITE}`,
+            "",
+            "Tu as reçu une carte avec ton code et ton mot de passe.",
+            `Pour te connecter : ${connexion}`,
+            `Puis le coach de ta classe : ${coach}`,
+            "",
+            "Je vois ton travail et tes progrès. À toi de jouer !",
+          ].join("\n");
+  }
 }
