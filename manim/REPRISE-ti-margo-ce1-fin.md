@@ -85,4 +85,5 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   ⏳ Coach : À BLANC seulement (26 à brancher, 0 conflit). APRÈS le push de Frédéric (Vercel en success, /video/margo-do-ce1-heure en 200) :
   `node scripts/brancher-videos-coach.mjs --ecrire --id margo-do-ce1-heure,margo-do-ce1-heure-short,…` (les 26 clés), puis tester les liens.
   Gardés (script validé) : 3 choix chiffrés rangés dans l'ordre (08 Q2 « 16 h, 14 h, 4 h », 08 short, 11 short « 2, 5, 7 ») ; à éviter aux lots suivants.
+- [x] 04/12 : coach du lot 4 ÉCRIT après le push c441bc694 (26 lignes notion_ressources) ; /video/margo-do-ce1-* (26) et /coach/serie en 200, MP4 R2 en 206. LOT 4 COMPLET.
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
