@@ -70,6 +70,11 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   et ce2-masse-comparer des micros CE1 ce1_masse_soupeser et ce1_masse_comparer SEULEMENT (ne pas toucher les micros CP et CE2), puis écrire le coach
   de 10-11 et tester les liens. NB : `brancher-videos-coach.mjs --remplacer` ne les marque pas « ↻ » (essai à blanc du 03/12) : vérifier, sinon une
   mise à jour ciblée de ces 4 lignes. Le chef d'orchestre réveille la session après le push.
+- [x] 04/12 : coach 10-11 ÉCRIT après le push c441bc694 (« CE1 à la place ») : les 4 lignes notion_ressources CE1 des micros ce1_masse_soupeser
+  (cp-masse-comparer[-short] → margo-lm-ce1-soupeser[-short]) et ce1_masse_comparer (ce2-masse-comparer[-short] → margo-lm-ce1-masses[-short])
+  mises à jour par id (mise à jour ciblée, `--remplacer` ne les prenait pas) ; micros CP et CE2 intactes. /video (4), /coach/serie (2) et MP4 R2 (4) en 200.
+  Reste dans le manifeste : les « aussi » de cp-/ce2-masse-comparer vers ces micros CE1 (le script les affiche « occupée, non touchée », sans effet) ;
+  à retirer un jour où le manifeste n'a pas de modifs non commitées des autres. LOT 3 COMPLET, coach compris.
 
 - [x] 03/12 : voix du lot 4 (durées + ordinaux, 13 micros, 39 questions : 13 A / 13 B / 13 C vérifié par script) écrites, SOUMISES à Frédéric.
   Épisodes : 01 heure, 02 aiguilles, 03 matin-soir, 04 heures-minutes, 05 duree-ecoulee, 06 ajouter-durees, 07 calendrier, 08 duree-defi,
