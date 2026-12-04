@@ -13,6 +13,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { classeDuJourDepuis } from "@/lib/notion-du-jour-regle";
+import MenusDuJour from "./MenusDuJour";
 
 type ClasseSuivie = {
   code_etablissement: string;
@@ -227,6 +228,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
 
   const ONGLETS: { id: Onglet; titre: string; sous: string }[] = [
     { id: "seance", titre: "⏱️ Préparer une séance", sous: "20 min cours · 25 min coach · 10 min synthèse" },
+    { id: "menu", titre: "🍽️ Menu du jour", sous: "Le déroulé de la séance · 5 menus au choix" },
     { id: "pronote", titre: "✉️ Message pour Pronote", sous: "Rédigé pour toi : copier, coller" },
     { id: "classe", titre: "👩‍🏫 Gérer ma classe", sous: aUneClasse ? "Qui travaille, ce qui coince" : "Créer ta classe en 2 minutes" },
   ];
@@ -264,7 +266,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
 
       {/* LES TROIS GESTES DU PROF, en onglets : préparer, prévenir, suivre. */}
       <div id="preparer-seance" className="scroll-mt-24 rounded-[2rem] bg-white p-4 text-slate-950 shadow-xl sm:p-6">
-        <div role="tablist" className="grid gap-2 sm:grid-cols-3">
+        <div role="tablist" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
           {ONGLETS.map((o) => (
             <button
               key={o.id}
@@ -283,7 +285,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           {onglet !== "classe" && selectClasse}
-          {onglet !== "classe" && (
+          {onglet !== "classe" && onglet !== "menu" && (
             <label className="flex flex-1 items-center gap-2 text-sm font-black">
               Notion
               <input
@@ -330,6 +332,9 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
             </div>
           </>
         )}
+
+        {/* — MENU DU JOUR : plusieurs propositions (04/12/2026) — */}
+        {onglet === "menu" && <MenusDuJour niveau={niveau} code={code} />}
 
         {/* — MESSAGE POUR PRONOTE — */}
         {onglet === "pronote" && (
@@ -499,7 +504,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
 // reproche ; un devoir clair avec ce que les élèves ADORENT : coach,
 // exercices interactifs, simulateurs, vidéos.
 
-type Onglet = "seance" | "pronote" | "classe";
+type Onglet = "seance" | "menu" | "pronote" | "classe";
 type TypeMessage = "devoir" | "classe" | "bienvenue";
 type Destinataire = "eleves" | "parents";
 
