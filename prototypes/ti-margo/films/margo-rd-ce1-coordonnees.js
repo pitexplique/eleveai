@@ -42,9 +42,10 @@ FILMS['coordonnees']=function(outils){
       mer(c); const R=quadrillageRD(c,G,{fond:'#d0ebff',trait:'#1864ab'});
       const [x,y]=R.caseXY(1,4); if(T>=tEtoileC-.2) etoileRd6E(c,x,y,48*Math.min(1.15,zoom(T,tEtoileC-.2,.4)));
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,100,32,50*zoom(T,tToiC,.4),ROSE);
-      if(T>=tColC) etiquetteME(c,'1. colonne',965,250,32,{z:zoom(T,tColC,.45),coul:'#e8590c'});
-      if(T>=tLigneC) etiquetteME(c,'2. ligne',965,350,32,{z:zoom(T,tLigneC,.45),coul:BLEU});
-      if(T>=tEtoileC) rondNombreE(c,'?',965,520,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
+      /* 04/12 relecture HD : le numéro au-dessus, le mot en plus grand, loin du bord */
+      if(T>=tColC){ rondNombreE(c,'1',960,175,30,{z:zoom(T,tColC,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'colonne',960,245,40,{z:zoom(T,tColC,.45),coul:'#e8590c'}); }
+      if(T>=tLigneC){ rondNombreE(c,'2',960,335,30,{z:zoom(T,tLigneC,.5),coul:BLEU,fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'ligne',960,405,40,{z:zoom(T,tLigneC,.45),coul:BLEU}); }
+      if(T>=tEtoileC) rondNombreE(c,'?',960,540,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
       tab.maj(); return; }
 
     mer(c); const enR=T>=r;

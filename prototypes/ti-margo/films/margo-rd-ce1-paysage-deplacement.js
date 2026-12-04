@@ -85,7 +85,7 @@ FILMS['deplacement']=function(outils){
       flecheRD(c,...p(0,1),p(0,3)[0],p(0,3)[1]+8,{coul:'#e8590c',lw:9,u:entreE(T,tCheminQ2,tCheminQ2+.6)});
       if(T>=tCheminQ2+.6) flecheRD(c,p(0,3)[0]-4,p(0,3)[1],...p(3,3),{coul:'#e8590c',lw:9,u:entreE(T,tCheminQ2+.6,tCheminQ2+1.2)});
       chariotRd7PE(c,...p(0,1).map((v,k)=>k?v+G.s*.42:v),G.s*.85);
-      if(enR) etapes.forEach(([i,j,t],k)=>{ if(T>=t){ const [x,y]=p(i,j); ecrire(c,String(k<2?k+1:k-1),x+G.s*.3,y-G.s*.28,32*zoom(T,t,.4),ROSE); } });
+      if(enR) etapes.forEach(([i,j,t],k)=>{ if(T>=t){ const [x,y]=p(i,j); ecrire(c,String(k<2?k+1:k-1),k<2?x-G.s*.3:x+G.s*.3,k<2?y+G.s*.05:y-G.s*.28,(k<2?36:32)*zoom(T,t,.4),ROSE); /* 04/12 : les nombres de la montée à gauche de la flèche verticale */ } });
       if(!enR&&T>=tCheminQ2) rondNombreE(c,'?',470,122,38,{z:zoom(T,tCheminQ2,.5),coul:ORANGE});
       tab.maj(); return; }
 

@@ -18,7 +18,7 @@ function robotRd7E(c,x,y,s,{lueur=0,bip=0}={}){ if(lueur>0){ c.fillStyle=`rgba(2
 function pasRd7E(T,i0,j0,pas){ let i=i0, j=j0; for(const [t,di,dj] of pas){ const u=douxE(entreE(T,t,t+.3)); i+=di*u; j+=dj*u; } return [i,j]; }
 
 FILMS['deplacement']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':5.97,'01-question':12.92,'01b-reponse':7.04,'02-commentaire':12.48,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -41,13 +41,13 @@ FILMS['deplacement']=function(outils){
   function grille(c){ c.fillStyle='#f1f3f5'; c.fillRect(0,0,1056,720);
     return quadrillageRD(c,G,{fond:'#fff9db',trait:'#868e96',lettres:false,nombres:false}); }
   function depart(c,R){ const [x,y]=R.caseXY(0,1); c.strokeStyle=VERT; c.lineWidth=6; c.setLineDash([12,8]); c.strokeRect(x-G.s*.42,y-G.s*.42,G.s*.84,G.s*.84); c.setLineDash([]);
-    ecrire(c,'départ',x,G.y+G.rows*G.s+38,34,VERT); }
+    ecrire(c,'départ',x+18,G.y+G.rows*G.s+44,48,VERT); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : → → → puis ← */
       const R=grille(c); depart(c,R);
-      const pas=[[tTroisC+.2,1,0],[tTroisC+.6,1,0],[tTroisC+1,1,0],[tReculeC+.2,-1,0]];
-      const [i,j]=pasRd7E(T,0,1,pas), [x,y]=R.caseXY(i,j); robotRd7E(c,x,y,G.s*1.12);
+      /* 04/12 relecture HD : le robot NE bouge PAS (sinon il donne la réponse) ; seulement les cartes et « ? » */
+      const [x,y]=R.caseXY(0,1); robotRd7E(c,x,y,G.s*1.12);
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,528,80,64*zoom(T,tToiC,.4),ROSE);
       [[tTroisC,'d',3],[tReculeC,'g',1]].forEach(([t,d,nb],k)=>{ if(T>=t) carteFlecheRD(c,830,250+k*170,120,d,{z:zoom(T,t,.4),nb}); });
       if(T>=tCombienC) rondNombreE(c,'?',880,600,58,{z:zoom(T,tCombienC,.5),coul:ORANGE});

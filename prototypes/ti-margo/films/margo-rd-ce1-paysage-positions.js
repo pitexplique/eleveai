@@ -174,8 +174,8 @@ FILMS['positions']=function(outils){
       panierRd1PE(c,px,py,130,{contenu:'oeufs',z:zoom(T,tOeufsQ2-.3,.4),lueur:lA});
       if(!enR&&T>=tOuQ2) rondNombreE(c,'?',480,130,46,{z:zoom(T,tOuQ2,.5),coul:ORANGE});
       if(enR){ if(T>=tGauche2r){ flecheD(c,180,360,60,360,entreE(T,tGauche2r,tGauche2r+.3)); ecrire(c,'gauche',105,300,50*zoom(T,tGauche2r,.4),ROUGE); }
-        if(T>=tDroite2r) ecrire(c,'à droite',395,Y+45,44*zoom(T,tDroite2r,.4),BLEU);
-        if(T>=tSur2r) ecrire(c,'sur',262,Y-262,50*zoom(T,tSur2r,.4),BLEU); }
+        if(T>=tDroite2r) ecrire(c,'à droite',430,Y-132,40*zoom(T,tDroite2r,.4),BLEU);
+        if(T>=tSur2r) ecrire(c,'sur',300,Y-238,48*zoom(T,tSur2r,.4),BLEU); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : la boîte de ciseaux posée SUR le panier */
@@ -242,7 +242,7 @@ FILMS['positions']=function(outils){
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1-r1,
       phrase:phrase1,pause:pause1,
-      choix:[['sur la boîte',tqa('A'),tqa('boîte',2)],['à côté de la boîte',tqa('B'),tqa('boîte',3)],['sous la boîte',tqa('C'),tqa('boîte',4)]],
+      choix:[['sur la boîte',tqa('A'),tqa('boîte',2)],['à côté<br>de la boîte',tqa('B'),tqa('boîte',3)],['sous la boîte',tqa('C'),tqa('boîte',4)]],
       tete:[[r1+.1,'Réponse '],[tC1,'C !']],
       reponse:[ra('La boîte est'),ra('sur le panier.'),ra('Donc le panier'),ra('est sous la boîte.'),ra('Sur et sous,'),ra('ça se retourne !')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,

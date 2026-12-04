@@ -84,9 +84,10 @@ FILMS['coordonnees']=function(outils){
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       if(T>=tDeuxA) ecrire(c,'deux informations',528,200,66*zoom(T,tDeuxA,.4),CRAIE.blanc);
       if(T>=tColA) ecrire(c,"1. d'abord la colonne :",90,340,54*zoom(T,tColA,.4),CRAIE.jaune,'left');
-      if(T>=tLettreA) ecrire(c,'sa lettre',700,340,54*zoom(T,tLettreA,.4),CRAIE.jaune,'left');
+      c.font='800 54px "Segoe UI"'; const xL=90+c.measureText("1. d'abord la colonne :").width+26, xN=90+c.measureText('2. puis la ligne :').width+26; /* 04/12 : plus de grand vide */
+      if(T>=tLettreA) ecrire(c,'sa lettre',xL,340,54*zoom(T,tLettreA,.4),CRAIE.jaune,'left');
       if(T>=tLigneA) ecrire(c,'2. puis la ligne :',90,480,54*zoom(T,tLigneA,.4),CRAIE.r0,'left');
-      if(T>=tNombreA) ecrire(c,'son nombre',700,480,54*zoom(T,tNombreA,.4),CRAIE.r0,'left');
+      if(T>=tNombreA) ecrire(c,'son nombre',xN,480,54*zoom(T,tNombreA,.4),CRAIE.r0,'left');
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : le petit letchi en D1 */
@@ -156,7 +157,7 @@ FILMS['coordonnees']=function(outils){
   const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse C !');
   const rep1=[ra("Je lis d'abord"),ra('la colonne : B.'),ra('Puis la ligne : trois.'),phraseE('B3.',[tBB1r]),ra.saute(2)&&null,phraseE('C2,',[tC1r]),ra.saute(2)&&null,
     ra("c'est la place"),ra('du citronnier !')].filter(Boolean);
-  const rep2=[rb('Colonne D, tout à droite.'),rb('Ligne un, tout en bas.'),rb("La case A, c'est"),phraseE('A4 :',[tA4r]),rb.saute(2)&&null,rb('la lettre et le nombre'),rb('sont échangés !')].filter(Boolean);
+  const rep2=[rb('Colonne D,'),rb('tout à droite.'),rb('Ligne un,'),rb('tout en bas.'),rb('La case A,'),phraseE(`c'est A4${NBSP}:`,[apres('05b-reponse',"c'est",tCase2r),tA4r]),rb.saute(3)&&null,rb('la lettre et le nombre'),rb('sont échangés !')].filter(Boolean);
   const tA_Q1=mq1('A'), tB_Q1=mq1('B',2), tC_Q1=mq1('C',2);
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1-r1,

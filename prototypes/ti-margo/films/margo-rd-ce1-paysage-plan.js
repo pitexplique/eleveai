@@ -61,7 +61,9 @@ function planRd3PE(c,x0,y0,s,{noms={},lueurs={},T=0,taille=null,z=1}={}){ const 
       if(lieu==='boulangerie'){ c.fillStyle='#ffd8a8'; c.strokeStyle='#d9480f'; c.lineWidth=3; c.beginPath(); c.ellipse(ix,iy,w*.3,w*.09,-.3,0,7); c.fill(); c.stroke();
         for(const d of [-.15,0,.15]){ c.beginPath(); c.moveTo(ix+w*d-6,iy+4+w*d*.3); c.lineTo(ix+w*d+6,iy-4+w*d*.3); c.stroke(); } } }
     const tn=noms[lieu]; if(tn!=null&&T>=tn&&NOMS_RD3[lieu]){ const tx=NOMS_RD3[lieu];
-      c.font=`800 ${ts}px "Segoe UI"`; const tw=c.measureText(tx).width; c.fillStyle='rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(cx-tw/2-6,cy+w*.24-ts*.62,tw+12,ts*1.24,8); c.fill();
+      c.font=`800 ${ts}px "Segoe UI"`; let tw=c.measureText(tx).width; /* 04/12 : un nom trop long (boulangerie) rétrécit pour tenir dans sa case */
+      let ts2=ts; if(tw>w-14){ ts2=Math.floor(ts*(w-14)/tw); c.font=`800 ${ts2}px "Segoe UI"`; tw=c.measureText(tx).width; }
+      c.fillStyle='rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(cx-tw/2-6,cy+w*.24-ts*.62,tw+12,ts*1.24,8); c.fill();
       c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(tx,cx,cy+w*.24); } }));
   c.restore(); return ctr; }
 /* Un petit vélo vu d'en haut (un rond bleu avec sa sacoche) qui suit le chemin */
@@ -171,7 +173,7 @@ FILMS['plan']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Mireille part de la poste'),qa('et suit les nouvelles flèches.'),qa('Où arrive-t-elle ?')];
+  qa('Question !'); const phrase1=[qa('Mireille part'),qa('de la poste et suit'),qa('les nouvelles flèches.'),qa('Où arrive-t-elle ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
   qb('Question !'); const phrase2=[qb('Sur le plan,'),qb("qu'y a-t-il juste"),qb("à droite de l'école ?")];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
@@ -187,7 +189,7 @@ FILMS['plan']=function(outils){
       phrase:phrase2,pause:pause2,
       choix:[['la fontaine',apres('05-question','A',q2+tqb("l'école"))-q2,tqb('fontaine')],['le stade',tqb('B'),tqb('stade')],['la poste',tqb('C'),tqb('poste')]],
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],
-      reponse:[rb("Je trouve l'école,"),rb('puis je regarde'),rb("la case d'à côté,"),rb("à droite : c'est le stade."),rb('La fontaine, elle,'),rb("est au-dessus de l'école.")],suite:[] }
+      reponse:[rb("Je trouve l'école,"),rb('puis je regarde'),rb("la case d'à côté,"),rb('à droite :'),rb("c'est le stade."),rb('La fontaine, elle,'),rb('est au-dessus'),rb("de l'école.")],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

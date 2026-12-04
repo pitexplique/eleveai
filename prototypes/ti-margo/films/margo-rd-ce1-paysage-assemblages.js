@@ -81,10 +81,10 @@ FILMS['assemblages']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
-      const L=[[tBasA,"je pose d'abord le bas",200,CRAIE.blanc],[tAvanceA,"puis j'avance étage par étage",300,CRAIE.r1],[tCompteA,'je compte étage par étage',400,CRAIE.ok]];
+      const L=[[tBasA,"je pose d'abord le bas",165,CRAIE.blanc],[tAvanceA,"puis j'avance étage par étage",255,CRAIE.r1],[tCompteA,'je compte étage par étage',345,CRAIE.ok]] /* 04/12 : remontées, l'escalier ne les touche plus */;
       L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(80,y,12,0,7); c.fill(); ecrire(c,s,110,y,50*zoom(T,t,.4),co,'left'); });
       if(T>=tBasA-.2){ const vis=MODELE.map(([i,j])=>j===0?entreE(T,tBasA-.2,tBasA+.3):entreE(T,tAvanceA+.3*j,tAvanceA+.3*j+.4));
-        cubesRD(c,440,650,70,MODELE.map(([i,j])=>[i,j,BOIS]),{vis,lueurs:MODELE.map(([i,j])=>T>=tCompteA?(j===Math.floor((T-tCompteA)/.6)%3?1:0):0)}); }
+        cubesRD(c,440,665,70,MODELE.map(([i,j])=>[i,j,BOIS]),{vis,lueurs:MODELE.map(([i,j])=>T>=tCompteA?(j===Math.floor((T-tCompteA)/.6)%3?1:0):0)}); }
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : quelle construction est pareille au modèle ? */
@@ -94,11 +94,11 @@ FILMS['assemblages']=function(outils){
       if(enR){ [[tTrois2r,'3',0],[tDeux2r,'2',1],[tUn2r,'1',2]].forEach(([t,s,j])=>{ if(T>=t) ecrire(c,s,150,270-52*j-26,42*zoom(T,t,.4),ROSE); }); }
       const CA=[[0,0],[1,0],[2,0],[0,1],[1,1],[1,2]], CC=[[0,0],[1,0],[2,0],[0,1],[0,2]];
       const blink=T>=tHaut2r&&T<tSurC2r?(Math.sin(T*12)>0?1:.3):0;
-      cubesRD(c,12,570,48,CA.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tAQ2-.2,.4),lueurs:CA.map((q,k)=>k===5?blink:0)});
-      cubesRD(c,180,570,48,MODELE.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tBQ2-.2,.4),lueurs:MODELE.map(()=>enR&&T>=tB2&&T<tCompare2r+.6?1:0)});
-      cubesRD(c,348,570,48,CC.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tCQ2-.2,.4),manque:enR&&T>=tManque2r?[[1,1]]:[]});
-      if(enR&&T>=tManque2r){ c.fillStyle=`rgba(255,212,59,${.5*entreE(T,tManque2r,tManque2r+.4)})`; c.fillRect(348+48,570-96,48,48); }
-      [[tAQ2,'A',90],[tBQ2,'B',258],[tCQ2,'C',426]].forEach(([t,l,x])=>{ if(T>=t) rondNombreE(c,l,x,630,34,{z:zoom(T,t,.5),coul:l==='B'&&enR&&T>=tB2?VERT:'#e8590c'}); });
+      cubesRD(c,-4,570,50,CA.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tAQ2-.2,.4),lueurs:CA.map((q,k)=>k===5?blink:0)});
+      cubesRD(c,180,570,50,MODELE.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tBQ2-.2,.4),lueurs:MODELE.map(()=>enR&&T>=tB2&&T<tCompare2r+.6?1:0)});
+      cubesRD(c,364,570,50,CC.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tCQ2-.2,.4),manque:enR&&T>=tManque2r?[[1,1]]:[]});
+      if(enR&&T>=tManque2r){ c.fillStyle=`rgba(255,212,59,${.5*entreE(T,tManque2r,tManque2r+.4)})`; c.fillRect(364+50,570-100,50,50); }
+      [[tAQ2,'A',71],[tBQ2,'B',255],[tCQ2,'C',439]].forEach(([t,l,x])=>{ if(T>=t) rondNombreE(c,l,x,630,34,{z:zoom(T,t,.5),coul:l==='B'&&enR&&T>=tB2?VERT:'#e8590c'}); });
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : un muret de trois étages de quatre cubes */
@@ -151,7 +151,7 @@ FILMS['assemblages']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Hugo construit un muret :'),qa('trois étages'),qa('de quatre cubes.'),qa('Combien de cubes en tout ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
-  qb('Question !'); const phrase2=[qb('Quelle construction'),qb('est pareille au modèle ?')];
+  qb('Question !'); const phrase2=[qb('Quelle construction'),qb('est pareille'),qb('au modèle ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1;
   const ra=dit('04b-reponse'); ra('Réponse C !'); const rb=dit('05b-reponse'); rb('Réponse B !');
@@ -165,8 +165,8 @@ FILMS['assemblages']=function(outils){
       phrase:phrase2,pause:pause2,
       choix:[['',tAQ2-q2,tAQ2-q2],['',tBQ2-q2,tBQ2-q2],['',tCQ2-q2,tCQ2-q2]],
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],
-      reponse:[rb('Je compare étage par étage :'),rb('trois en bas,'),rb('deux au milieu,'),rb('un en haut,'),rb('collés à gauche.'),
-        rb('Sur la A, le cube du haut'),rb('est à droite.'),rb('Sur la C,'),rb('il manque un cube.')],suite:[] }
+      reponse:[rb('Je compare'),rb('étage par étage :'),rb('trois en bas,'),rb('deux au milieu,'),rb('un en haut,'),rb('collés à gauche.'),
+        rb('Sur la A,'),rb('le cube du haut'),rb('est à droite.'),rb('Sur la C,'),rb('il manque un cube.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
