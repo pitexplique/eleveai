@@ -10,6 +10,7 @@ import { marquerBienvenue } from "@/components/BienvenueEleve";
 import { Eye, EyeOff } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useEleve } from "@/context/EleveContext";
+import { PAYS_OPTIONS } from "@/lib/pays-inscription";
 
 const RESEND_COOLDOWN_SECONDS = 30;
 const INDEPENDENT_ETABLISSEMENT_CODE = "INDEPENDANT";
@@ -27,6 +28,10 @@ const PROFILE_OPTIONS: { value: Exclude<UserEmailType, "admin">; label: string }
   { value: "eleve", label: "Élève" },
   { value: "perso", label: "Adulte / personnel" },
 ];
+
+// 🌍 PAYS (04/12/2026) — Frédéric : « sur la page inscription, quand les
+// personnes tapent prof, élève ou parent, il faut rajouter un champ pays :
+// France, Maroc, etc. » → users_email.pays (supabase/users_email_pays.sql).
 
 // Classes proposées à l'inscription d'un élève indépendant (users_email.classe).
 // Mêmes valeurs que la whitelist SQL users_email_classe.sql et que les niveaux
@@ -144,6 +149,7 @@ export default function SignInClient({
   const [nom, setNom] = useState("");
   const [typeUtilisateur, setTypeUtilisateur] = useState<UserEmailType>("perso");
   const [classe, setClasse] = useState("");
+  const [pays, setPays] = useState("france"); // France par défaut (Frédéric, 04/12)
   const [accepteCgv, setAccepteCgv] = useState(false);
   const [accepteNewsletter, setAccepteNewsletter] = useState(false);
   // 25/11/2026 — UN SEUL REGISTRE PAR PARCOURS (parcours élève du 24/11 :
@@ -733,6 +739,10 @@ export default function SignInClient({
       setErrorMsg(T("Écris ton prénom.", "Merci de renseigner votre nom."));
       return;
     }
+    if (typeUtilisateur !== "perso" && !pays) {
+      setErrorMsg(T("Choisis ton pays.", "Merci de choisir votre pays."));
+      return;
+    }
     if (typeUtilisateur === "eleve" && !classe) {
       setErrorMsg("Merci de choisir ta classe (pour te recommander les bons exercices).");
       return;
@@ -756,14 +766,23 @@ export default function SignInClient({
         // Classe uniquement pour un profil élève : les autres profils n'en ont pas.
         classe: typeUtilisateur === "eleve" && classe ? classe : null,
       };
+      if (pays) payload.pays = pays;
       if (fromCahier) payload.source = "cahier-vacances";
       if (fromKit) payload.source = "kit-survie";
 
-      const { data: profile, error: upsertError } = await supabase
-        .from("users_email")
-        .upsert(payload, { onConflict: "email" })
-        .select("id, auth_user_id, email, nom, type_utilisateur, classe")
-        .single();
+      const ecrire = () =>
+        supabase
+          .from("users_email")
+          .upsert(payload, { onConflict: "email" })
+          .select("id, auth_user_id, email, nom, type_utilisateur, classe")
+          .single();
+      let { data: profile, error: upsertError } = await ecrire();
+      // Colonne « pays » pas encore créée (supabase/users_email_pays.sql) :
+      // l'inscription passe quand même, sans le pays.
+      if (upsertError && "pays" in payload && /pays/i.test(upsertError.message ?? "")) {
+        delete payload.pays;
+        ({ data: profile, error: upsertError } = await ecrire());
+      }
 
       if (upsertError || !profile) {
         logSupabaseError("users_email upsert error:", upsertError);
@@ -1328,6 +1347,26 @@ export default function SignInClient({
                           );
                         })}
                       </div>
+                    </div>
+                  )}
+
+                  {/* 🌍 Pays : prof, élève, parent (04/12/2026). */}
+                  {pendingAuth?.email !== ADMIN_EMAIL && typeUtilisateur !== "perso" && (
+                    <div className="space-y-1.5">
+                      <label htmlFor="inscription-pays" className="text-sm font-medium text-slate-800">
+                        {typeUtilisateur === "eleve" ? "Ton pays" : "Votre pays"}
+                      </label>
+                      <select
+                        id="inscription-pays"
+                        value={pays}
+                        onChange={(e) => setPays(e.target.value)}
+                        disabled={loading}
+                        className="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-500 focus:ring disabled:bg-slate-100"
+                      >
+                        {PAYS_OPTIONS.map((o) => (
+                          <option key={o.value} value={o.value}>{o.label}</option>
+                        ))}
+                      </select>
                     </div>
                   )}
 
