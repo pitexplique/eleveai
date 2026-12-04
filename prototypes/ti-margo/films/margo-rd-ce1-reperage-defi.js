@@ -80,11 +80,11 @@ FILMS['reperage-defi']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Trois cases vers la droite,'),qd('une vers la gauche,'),qd('puis deux vers le haut.'),qd('Où est mon sac'),qd('de billes ?')];
+  qd('Question !'); const phraseQ=[qd('Trois cases'),qd('vers la droite,'),qd('une vers la gauche,'),qd('puis deux vers le haut.'),qd('Où est mon sac'),qd('de billes ?')];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse B !');
-  const rep=[rd('Trois moins un,'),rd('deux cases vers la droite.'),rd('Puis deux vers le haut.'),rd('Trouvé !')];
+  const rep=[rd('Trois moins un,'),rd('deux cases'),rd('vers la droite.'),rd('Puis deux vers le haut.'),rd('Trouvé !')];
 
   const miniC=`<svg width="330" height="330" viewBox="0 0 330 330"><rect width="330" height="330" rx="20" fill="#fff"/>`+
     [0,1,2,3,4].map(k=>`<line x1="${15+k*75}" y1="15" x2="${15+k*75}" y2="315" stroke="#adb5bd" stroke-width="4"/><line x1="15" y1="${15+k*75}" x2="315" y2="${15+k*75}" stroke="#adb5bd" stroke-width="4"/>`).join('')+

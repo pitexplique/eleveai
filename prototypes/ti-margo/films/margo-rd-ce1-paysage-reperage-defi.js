@@ -98,7 +98,9 @@ FILMS['reperage-defi']=function(outils){
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=[[tContrA,"les sens contraires s'annulent",200,CRAIE.blanc],[tRegroupeA,'je regroupe le même sens',310,CRAIE.r1],[tCompteA,'puis je compte',420,CRAIE.ok]];
       L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(110,y,12,0,7); c.fill(); ecrire(c,s,140,y,54*zoom(T,t,.4),co,'left'); });
-      if(T>=tContrA){ carteFlecheRD(c,380,570,130,'d',{z:zoom(T,tContrA,.4),nb:3}); carteFlecheRD(c,660,570,130,'g',{z:zoom(T,tContrA+.2,.4),nb:3}); }
+      if(T>=tContrA){ /* 04/12 : le nombre écrit à la craie (en noir, il disparaissait sur l'ardoise) */
+        carteFlecheRD(c,380,570,130,'d',{z:zoom(T,tContrA,.4)}); ecrire(c,'3',482,574,68*zoom(T,tContrA,.4),CRAIE.blanc,'left');
+        carteFlecheRD(c,660,570,130,'g',{z:zoom(T,tContrA+.2,.4)}); ecrire(c,'3',762,574,68*zoom(T,tContrA+.2,.4),CRAIE.blanc,'left'); }
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : l'os, sans passer en biais */
@@ -188,9 +190,10 @@ FILMS['reperage-defi']=function(outils){
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:1,tBon:tB1-r1,
       phrase:phrase1,pause:pause1,
-      choix:[[`2${NBSP}cases à droite du départ`,tAQ1-q1,tAQ1f-q1],['au point de départ',tBQ1-q1,tBQ1f-q1],[`4${NBSP}cases plus haut`,tCQ1-q1,tCQ1f-q1]],
+      /* 04/12 : choix un peu plus petits (innerHTML) pour que la carte ne déborde pas */
+      choix:[[`<span style="font-size:.8em">2${NBSP}cases à droite<br>du départ</span>`,tAQ1-q1,tAQ1f-q1],['<span style="font-size:.8em;white-space:nowrap">au point de départ</span>',tBQ1-q1,tBQ1f-q1],[`<span style="font-size:.8em;white-space:nowrap">4${NBSP}cases plus haut</span>`,tCQ1-q1,tCQ1f-q1]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],
-      reponse:[ra('La gauche annule la droite,'),ra('et le bas annule le haut.'),ra('Filou a fait un carré :'),ra('il est revenu au départ.')],suite:[] },
+      reponse:[ra('La gauche annule'),ra('la droite,'),ra('et le bas annule le haut.'),ra('Filou a fait un carré :'),ra('il est revenu au départ.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['3',tAQ2-q2,apres('05-question','trois',tAQ2)-q2],['6',tBQ2-q2,mq2('six')-q2],['5',tCQ2-q2,mq2('cinq')-q2]],

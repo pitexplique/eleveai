@@ -51,7 +51,7 @@ FILMS['cases-noeuds']=function(outils){
       [['A',tAQ],['B',tBQ],['C',tCQ]].forEach(([l,t])=>{ const [x,y]=P[l]; pointRD(c,x,y,{r:24,lueur:enR&&l==='C'&&T>=tC?1:0});
         if(T>=t) rondNombreE(c,l,x-62,y+50,38,{z:zoom(T,t,.5),coul:enR&&l==='C'?VERT:'#e8590c'}); });
       if(!enR&&T>=tQuelQ) rondNombreE(c,'?',528,52,44,{z:zoom(T,tQuelQ,.5),coul:ORANGE});
-      if(enR&&T>=tNoeudR) etiquetteME(c,'un nœud',P.C[0],G.y+G.rows*G.s+50,56,{z:zoom(T,tNoeudR,.45),coul:ROSE});
+      if(enR&&T>=tNoeudR) etiquetteME(c,'un nœud',P.C[0],G.y+G.rows*G.s-58,56,{z:zoom(T,tNoeudR,.45),coul:ROSE});
       if(enR&&T>=tCroisentR) etiquetteME(c,'deux traits se croisent',528,60,50,{z:zoom(T,tCroisentR,.45)});
       tab.maj(); return; }
 

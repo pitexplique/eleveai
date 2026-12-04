@@ -112,9 +112,9 @@ FILMS['plan']=function(outils){
       const L=[[tHautA,"un plan : vu d'en haut",150,CRAIE.blanc],[tReperesA,'je cherche des repères',240,CRAIE.r1],
         [tCheminA,'je suis le chemin',330,CRAIE.ok],[tVoisinsA,'ou je regarde les voisins :',420,CRAIE.r0]];
       L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(80,y,12,0,7); c.fill(); ecrire(c,s,110,y,52*zoom(T,t,.4),co,'left'); });
-      [[tDroiteA,'d','à droite',150],[tGaucheA,'g','à gauche',400],[tDessusA,'h','au-dessus',650],[tDessousA,'b','en dessous',905]].forEach(([t,d,s,x])=>{ if(T<t) return;
+      [[tDroiteA,'d','à droite',130],[tGaucheA,'g','à gauche',370],[tDessusA,'h','au-dessus',620],[tDessousA,'b','en dessous',890]].forEach(([t,d,s,x])=>{ if(T<t) return;
         const z=zoom(T,t,.4), L=40; const [dx,dy]={d:[1,0],g:[-1,0],h:[0,-1],b:[0,1]}[d];
-        flecheRD(c,x-dx*L,530-dy*L,x+dx*L,530+dy*L,{coul:'#ffd43b',lw:12}); ecrire(c,s,x,615,50*z,CRAIE.jaune); });
+        flecheRD(c,x-dx*L,530-dy*L,x+dx*L,530+dy*L,{coul:'#ffd43b',lw:12}); ecrire(c,s,x,615,44*z,CRAIE.jaune); });
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : juste à droite de l'école */

@@ -90,9 +90,9 @@ FILMS['cases-noeuds']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       if(T>=tCaseA-.2){ const G={x:120,y:150,s:100,cols:3,rows:2}; quadrillageRD(c,G,{...TOILE,fond:'#f8f9fa',z:zoom(T,tCaseA-.2,.4),cases:{B1:{coul:'#ffd43b',u:entreE(T,tColorieA,tColorieA+.4)}}});
-        ecrire(c,'case : un petit carré',270,420,48*zoom(T,tCaseA,.4),CRAIE.jaune); if(T>=tColorieA) ecrire(c,'je la colorie',270,482,48*zoom(T,tColorieA,.4),CRAIE.blanc); }
+        ecrire(c,'case :',270,420,48*zoom(T,tCaseA,.4),CRAIE.jaune); ecrire(c,'un petit carré',270,478,48*zoom(T,tCaseA,.4),CRAIE.jaune); if(T>=tColorieA) ecrire(c,'je la colorie',270,548,48*zoom(T,tColorieA,.4),CRAIE.blanc); }
       if(T>=tNoeudA-.2){ const G={x:630,y:150,s:100,cols:3,rows:2}; quadrillageRD(c,G,{...TOILE,fond:'#f8f9fa',z:zoom(T,tNoeudA-.2,.4),noeuds:[[2,1,entreE(T,tMarqueA,tMarqueA+.4)]]});
-        ecrire(c,'nœud : là où deux traits',780,420,42*zoom(T,tNoeudA,.4),CRAIE.faux); if(T>=tCroisentA) ecrire(c,'se croisent',780,478,42*zoom(T,tCroisentA,.4),CRAIE.faux);
+        ecrire(c,'nœud : là où',780,420,42*zoom(T,tNoeudA,.4),CRAIE.faux); if(T>=tCroisentA) ecrire(c,'deux traits se croisent',780,478,42*zoom(T,tCroisentA,.4),CRAIE.faux);
         if(T>=tMarqueA) ecrire(c,"je le marque d'un point",780,548,42*zoom(T,tMarqueA,.4),CRAIE.blanc); }
       tab.maj(); return; }
 

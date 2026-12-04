@@ -97,7 +97,7 @@ FILMS['coordonnees']=function(outils){
       [['A',0,4,tAQ2],['B',3,2,tBQ2],['C',3,1,tCQ2]].forEach(([l,i,j,t])=>{ const [x,y]=R.caseXY(i,j);
         c.save(); c.setLineDash([8,7]); c.strokeStyle='#495057'; c.lineWidth=3; c.strokeRect(x-G.s*.4,y-G.s*.4,G.s*.8,G.s*.8); c.restore();
         if(T>=t&&!(enR&&l==='C'&&T>=tBas2r)) rondNombreE(c,l,x,y,28,{z:zoom(T,t,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); });
-      const u=enR?douxE(entreE(T,tBas2r,tBas2r+.8)):0, [cx,cy]=R.caseXY(3,1), px=60+(cx-60)*u, py=60+(cy-60)*u;
+      const u=enR?douxE(entreE(T,tBas2r,tBas2r+.8)):0, [cx,cy]=R.caseXY(3,1), px=240+(cx-240)*u, py=115+(cy-115)*u;
       if(T>=tLetchiQ2-.3) potHautRd6PE(c,px,py,G.s*.38,'letchi',{z:zoom(T,tLetchiQ2-.3,.4),lueur:enR&&T>=tBas2r?1:0});
       if(T>=tDQ2) etiquetteME(c,'D1',380,120,46,{z:zoom(T,tDQ2,.45),coul:ROSE});
       if(!enR&&T>=tQuelleQ2) rondNombreE(c,'?',475,120,36,{z:zoom(T,tQuelleQ2,.5),coul:ORANGE});
@@ -135,9 +135,9 @@ FILMS['coordonnees']=function(outils){
       if(enL&&!enD){ if(T>=tCol2) flecheRD(c,kx,ky+46,kx,G.y+4*G.s+22,{u:entreE(T,tCol2,tC2),coul:'#e8590c',lw:9});
         if(T>=tLigne2) flecheRD(c,kx-46,ky,G.x-36,ky,{u:entreE(T,tLigne2,tDeux2),coul:'#1c7ed6',lw:9});
         if(T>=tCC2) etiquetteME(c,'C2',945,ky,64,{z:zoom(T,tCC2,.45),coul:ROSE,lueur:1}); }
-      if(enD){ if(T>=tQuatre3&&T<tDeux3) etiquetteME(c,'4 cases',200,300,52,{z:zoom(T,tQuatre3,.45),coul:BLEU});
-        if(T>=tColB3) etiquetteME(c,'1. la colonne',200,200,44,{z:zoom(T,tColB3,.45),coul:'#e8590c'});
-        if(T>=tLigne3) etiquetteME(c,'2. la ligne',200,300,44,{z:zoom(T,tLigne3,.45),coul:BLEU}); }
+      if(enD){ if(T>=tQuatre3&&T<tDeux3) etiquetteME(c,'4 cases',170,300,48,{z:zoom(T,tQuatre3,.45),coul:BLEU});
+        if(T>=tColB3) etiquetteME(c,'1. la colonne',170,200,40,{z:zoom(T,tColB3,.45),coul:'#e8590c'});
+        if(T>=tLigne3) etiquetteME(c,'2. la ligne',170,300,40,{z:zoom(T,tLigne3,.45),coul:BLEU}); }
       tab.maj(); return; }
 
     /* la pépinière : Théo et ses arbres en pots ; puis les pots vus d'en haut */

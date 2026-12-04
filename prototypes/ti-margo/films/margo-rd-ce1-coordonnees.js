@@ -41,9 +41,9 @@ FILMS['coordonnees']=function(outils){
     if(T>=com){ /* à toi : l'étoile en B4 */
       mer(c); const R=quadrillageRD(c,G,{fond:'#d0ebff',trait:'#1864ab'});
       const [x,y]=R.caseXY(1,4); if(T>=tEtoileC-.2) etoileRd6E(c,x,y,48*Math.min(1.15,zoom(T,tEtoileC-.2,.4)));
-      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,122,80,60*zoom(T,tToiC,.4),ROSE);
-      if(T>=tColC) etiquetteME(c,'1. colonne',965,250,40,{z:zoom(T,tColC,.45),coul:'#e8590c'});
-      if(T>=tLigneC) etiquetteME(c,'2. ligne',965,350,40,{z:zoom(T,tLigneC,.45),coul:BLEU});
+      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,100,32,50*zoom(T,tToiC,.4),ROSE);
+      if(T>=tColC) etiquetteME(c,'1. colonne',965,250,32,{z:zoom(T,tColC,.45),coul:'#e8590c'});
+      if(T>=tLigneC) etiquetteME(c,'2. ligne',965,350,32,{z:zoom(T,tLigneC,.45),coul:BLEU});
       if(T>=tEtoileC) rondNombreE(c,'?',965,520,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
       tab.maj(); return; }
 
@@ -54,20 +54,21 @@ FILMS['coordonnees']=function(outils){
     const [bx,by]=R.caseXY(3,2);
     if(T>=tBateau0-.2) bateauRd6E(c,bx,by,G.s*1.1,{lueur:enR&&T>=tDD&&T<tToucheR?1:0});
     if(T<q&&T>=tCousine0){ /* la cousine, derrière sa propre grille (un écran levé) */
+      c.save(); c.translate(-10,40); c.scale(.8,.8);
       c.fillStyle='#ffa8a8'; c.beginPath(); c.roundRect(40,200,200,240,16); c.fill(); c.fillStyle='#c68642'; c.beginPath(); c.arc(140,160,48,0,7); c.fill();
       c.fillStyle='#212529'; c.beginPath(); c.arc(140,150,50,Math.PI*1.05,Math.PI*1.95); c.closePath(); c.fill(); c.beginPath(); c.arc(92,170,16,0,7); c.arc(188,170,16,0,7); c.fill();
-      c.beginPath(); c.arc(124,160,5,0,7); c.arc(156,160,5,0,7); c.fill(); c.fillStyle='#1c7ed6'; c.fillRect(30,260,220,190); c.fillStyle='#fff'; c.font='800 34px "Segoe UI"'; c.textAlign='center'; c.fillText('?',140,360); }
+      c.beginPath(); c.arc(124,160,5,0,7); c.arc(156,160,5,0,7); c.fill(); c.fillStyle='#1c7ed6'; c.fillRect(30,260,220,190); c.fillStyle='#fff'; c.font='800 34px "Segoe UI"'; c.textAlign='center'; c.fillText('?',140,360); c.restore(); }
     if(T>=q&&!enR&&T>=tOuQ) rondNombreE(c,'?',980,90,52,{z:zoom(T,tOuQ,.5),coul:ORANGE});
     if(enR){ if(T>=tColR) flecheRD(c,bx,by+50,bx,G.y+5*G.s+26,{u:entreE(T,tColR,tDR),coul:'#e8590c',lw:10});
       if(T>=tLigneR) flecheRD(c,bx-50,by,G.x-36,by,{u:entreE(T,tLigneR,tDeuxR),coul:BLEU,lw:10});
       if(T>=tDD) etiquetteME(c,'D2',965,200,70,{z:zoom(T,tDD,.45),coul:ROSE,lueur:1});
       gerbeRd6E(c,bx,by,G.s*.9,T>=tToucheR?entreE(T,tToucheR-.1,tToucheR+.5):0);
-      if(T>=tToucheR) ecrire(c,`Touché${NBSP}!`,125,560,56*zoom(T,tToucheR,.4),ROSE); }
+      if(T>=tToucheR) etiquetteME(c,`Touché${NBSP}!`,448,216,52,{z:zoom(T,tToucheR,.45),coul:ROSE}); }
     tab.maj();
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Où est mon petit bateau ?')];
+  qd('Question !'); const phraseQ=[qd('Où est mon'),qd('petit bateau ?')];
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse B !');
   const rep=[rd('Colonne D, ligne deux :'),phraseE('D2.',[tDD]),rd.saute(2)&&null,rd('Ma cousine dit'),phraseE('D2…',[tDDD]),rd.saute(2)&&null,rd('Touché !')].filter(Boolean);

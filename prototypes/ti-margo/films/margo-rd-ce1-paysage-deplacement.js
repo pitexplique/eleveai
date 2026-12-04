@@ -136,6 +136,8 @@ FILMS['deplacement']=function(outils){
 
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Malik avance de quatre cases'),qa('vers la droite,'),qa("recule d'une case"),qa('vers la gauche,'),qa('puis monte de deux cases'),qa('vers le haut.'),qa('Où arrive-t-il ?')];
+  /* 04/12 : chiffres à l'écran (même nombre de mots, mêmes temps) pour que la carte ne déborde pas */
+  phrase1[0][2]='Malik avance de 4 cases'; phrase1[4][2]='puis monte de 2 cases';
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
   qb('Question !'); const phrase2=[qb('Quel est le chemin dessiné ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
