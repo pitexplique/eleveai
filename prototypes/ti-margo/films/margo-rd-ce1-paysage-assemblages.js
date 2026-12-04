@@ -84,7 +84,7 @@ FILMS['assemblages']=function(outils){
       const L=[[tBasA,"je pose d'abord le bas",200,CRAIE.blanc],[tAvanceA,"puis j'avance étage par étage",300,CRAIE.r1],[tCompteA,'je compte étage par étage',400,CRAIE.ok]];
       L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(80,y,12,0,7); c.fill(); ecrire(c,s,110,y,50*zoom(T,t,.4),co,'left'); });
       if(T>=tBasA-.2){ const vis=MODELE.map(([i,j])=>j===0?entreE(T,tBasA-.2,tBasA+.3):entreE(T,tAvanceA+.3*j,tAvanceA+.3*j+.4));
-        cubesRD(c,440,690,70,MODELE.map(([i,j])=>[i,j,BOIS]),{vis,lueurs:MODELE.map(([i,j])=>T>=tCompteA?(j===Math.floor((T-tCompteA)/.6)%3?1:0):0)}); }
+        cubesRD(c,440,650,70,MODELE.map(([i,j])=>[i,j,BOIS]),{vis,lueurs:MODELE.map(([i,j])=>T>=tCompteA?(j===Math.floor((T-tCompteA)/.6)%3?1:0):0)}); }
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : quelle construction est pareille au modèle ? */
@@ -117,7 +117,7 @@ FILMS['assemblages']=function(outils){
       const tt=[tDeux3,tQuatre3,tSix3];
       cubesRD(c,360,610,140,cubes,{lueurs:cubes.map(([i,j])=>T>=tt[j]&&T<(tt[j+1]??1e9)?1:0)});
       tt.forEach((t,j)=>{ if(T>=t) etiquetteME(c,String(2*(j+1)),760,610-140*j-70,60,{z:zoom(T,t,.45),coul:ROSE}); });
-      if(T>=tEtage3) etiquetteME(c,'étage par étage',528,70,48,{z:zoom(T,tEtage3,.45),coul:BLEU});
+      if(T>=tEtage3) etiquetteME(c,'étage par étage',528,120,48,{z:zoom(T,tEtage3,.45),coul:BLEU});
       tab.maj(); return; }
 
     if(T>=mo){ /* copier un modèle : le bas d'abord (1, 2, 3), puis le cube du dessus */

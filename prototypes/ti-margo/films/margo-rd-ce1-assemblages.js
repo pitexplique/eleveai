@@ -34,23 +34,23 @@ FILMS['assemblages']=function(outils){
     if(T>=com){ /* à toi : la tour de trois étages de deux cubes */
       tapisRd4E(c);
       const tour=[]; for(let j=0;j<3;j++) for(let i=0;i<2;i++) tour.push([i,j,['#e03131','#fab005','#40c057'][j]]);
-      if(T>=tTourC-.2) cubesRD(c,120,640,120,tour,{z:zoom(T,tTourC-.2,.4)});
+      cubesRD(c,120,640,120,tour,{z:zoom(T,com,.4)});
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,180,70,68*zoom(T,tToiC,.4),ROSE);
-      if(T>=tTroisC) etiquetteME(c,'3 étages',850,250,50,{z:zoom(T,tTroisC,.45),coul:BLEU});
-      if(T>=tDeuxC) etiquetteME(c,'2 cubes à chaque étage',780,370,40,{z:zoom(T,tDeuxC,.45)});
-      if(T>=tCombienC) rondNombreE(c,'?',900,520,62,{z:zoom(T,tCombienC,.5),coul:ORANGE});
+      if(T>=tTroisC) etiquetteME(c,'3 étages',730,220,64,{z:zoom(T,tTroisC,.45),coul:BLEU});
+      if(T>=tDeuxC){ etiquetteME(c,'2 cubes',730,360,56,{z:zoom(T,tDeuxC,.45)}); etiquetteME(c,'à chaque étage',730,440,56,{z:zoom(T,tDeuxC,.45)}); }
+      if(T>=tCombienC) rondNombreE(c,'?',930,300,62,{z:zoom(T,tCombienC,.5),coul:ORANGE});
       tab.maj(); return; }
 
     tapisRd4E(c); const enR=T>=r;
-    const gros=T>=q, s=gros?150:110, x0=gros?300:330;
+    const gros=T>=q, s=150, x0=300;
     const lue=M.map(([i,j])=>enR?(j===0&&T>=tTroisR&&T<tPlusR?1:(j===1&&T>=tUnR&&T<tQuatreR?1:(j===1&&T>=tHaut2R?1:0))):0);
     cubesRD(c,x0,640,s,M,{lueurs:lue,z:gros?1:zoom(T,tMaison0-.2,.4)});
-    if(!gros&&T>=tSoeur0) etiquetteME(c,'le modèle',850,150,50,{z:zoom(T,tSoeur0,.45),coul:BLEU});
+    if(!gros&&T>=tSoeur0) etiquetteME(c,'le modèle',820,150,56,{z:zoom(T,tSoeur0,.45),coul:BLEU});
     if(gros&&!enR&&T>=tCombienQ) rondNombreE(c,'?',900,140,62,{z:zoom(T,tCombienQ,.5),coul:ORANGE});
-    if(enR){ if(T>=tBasR) ecrire(c,'3',x0+1.5*s,700,58*zoom(T,tBasR,.4),ROSE);
+    if(enR){ if(T>=tBasR) ecrire(c,'3',x0-55,640-s*.5,72*zoom(T,tBasR,.4),ROSE);
       const parts=[[tTroisR,'3'],[tPlusR,'+'],[tUnR,'1'],[tQuatreR,'='],[tQuatreR,'4']]; let x=560;
       c.font='800 80px "Segoe UI"'; parts.forEach(([t,s2])=>{ const w=c.measureText(s2).width; if(T>=t) ecrire(c,s2,x+w/2,160,80*zoom(T,t,.4),s2==='4'?ROSE:'#212529'); x+=w+16; });
-      if(T>=tHautR) flecheRD(c,x0+s*.5+150,640-1.5*s-40,x0+s*.5+60,640-1.5*s-10,{u:entreE(T,tHautR,tHautR+.3)}); }
+      if(T>=tHautR){ flecheRD(c,x0+s*.5+170,640-1.5*s-70,x0+s*.5+75,640-1.5*s-25,{u:entreE(T,tHautR,tHautR+.3),coul:ROSE,lw:10}); ecrire(c,'1',x0+s*.5+200,640-1.5*s-90,64*zoom(T,tHautR,.4),ROSE); } }
     tab.maj();
   }
 
