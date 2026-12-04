@@ -98,6 +98,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   const [typeMessage, setTypeMessage] = useState<TypeMessage>("devoir");
   const [destinataire, setDestinataire] = useState<Destinataire>("eleves");
   const [pour, setPour] = useState("");
+  const [quoi, setQuoi] = useState<Quoi>("coach");
   const [copie, setCopie] = useState(false);
 
   useEffect(() => {
@@ -196,6 +197,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
     notion: notion.trim(),
     pour: pour.trim(),
     nomClasse,
+    quoi,
   });
   const copier = async () => {
     try {
@@ -350,6 +352,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                   ))}
                 </div>
               </fieldset>
+              {typeMessage === "bienvenue" && (
               <fieldset>
                 <legend className="text-xs font-black uppercase text-slate-500">Pour</legend>
                 <div className="mt-2 flex gap-2">
@@ -366,6 +369,25 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                   ))}
                 </div>
               </fieldset>
+              )}
+              {typeMessage === "devoir" && (
+                <fieldset>
+                  <legend className="text-xs font-black uppercase text-slate-500">À faire</legend>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    {QUOI.map((q) => (
+                      <button
+                        key={q.id}
+                        onClick={() => setQuoi(q.id)}
+                        className={`rounded-xl px-3 py-2 text-sm font-black ring-1 ${
+                          quoi === q.id ? "bg-emerald-100 text-emerald-900 ring-emerald-300" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50"
+                        }`}
+                      >
+                        {q.l}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
               {typeMessage === "devoir" && (
                 <label className="block text-xs font-black uppercase text-slate-500">
                   À faire pour
@@ -388,7 +410,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                 id="message-pronote-texte"
                 readOnly
                 value={message}
-                rows={11}
+                rows={4}
                 className="w-full rounded-2xl border border-slate-300 bg-slate-50 p-4 font-mono text-sm leading-relaxed text-slate-900"
               />
               <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -517,11 +539,21 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
 type Onglet = "seance" | "pronote" | "classe";
 type TypeMessage = "devoir" | "classe" | "bienvenue";
 type Destinataire = "eleves" | "parents";
+type Quoi = "coach" | "video" | "exercices" | "simulateurs";
 
 const TYPES_MESSAGE: { id: TypeMessage; l: string }[] = [
   { id: "devoir", l: "📝 Devoir à faire" },
   { id: "classe", l: "📘 Ce qu'on a fait en classe" },
   { id: "bienvenue", l: "👋 Première connexion" },
+];
+
+// ⛔ 04/12/2026, Frédéric : « un prof n'écrirait pas » quatre liens et un mode
+// d'emploi. Comme dans un cahier de textes : UNE consigne, UN lien.
+const QUOI: { id: Quoi; l: string }[] = [
+  { id: "coach", l: "🧠 Coach" },
+  { id: "video", l: "🎬 Vidéo" },
+  { id: "exercices", l: "📝 Exercices" },
+  { id: "simulateurs", l: "🌀 Simulateur" },
 ];
 
 const SITE = "https://eleveai.fr";
@@ -530,60 +562,41 @@ const SAUT = String.fromCharCode(10); // retour à la ligne entre les lignes du 
 function redigerMessage(
   type: TypeMessage,
   pour: Destinataire,
-  d: { niveau: string; notion: string; pour: string; nomClasse: string }
+  d: { niveau: string; notion: string; pour: string; nomClasse: string; quoi: Quoi }
 ): string {
   const n = encodeURIComponent(d.niveau);
-  const coach = `${SITE}/coach-ia/maths?classe=${n}`;
-  const videos = `${SITE}/video?classe=${n}`;
-  const exercices = `${SITE}/fiches-exercices/maths/${n}`;
-  const simulateurs = `${SITE}/simulateurs`;
-  const connexion = `${SITE}/auth/signin?mode=eleve`;
+  const liens: Record<Quoi, string> = {
+    coach: `${SITE}/coach-ia/maths?classe=${n}`,
+    video: `${SITE}/video?classe=${n}`,
+    exercices: `${SITE}/fiches-exercices/maths/${n}`,
+    simulateurs: `${SITE}/simulateurs`,
+  };
+  const sur = d.notion ? ` sur ${d.notion}` : "";
+  const consigne: Record<Quoi, string> = {
+    coach: `15 min de coach EleveAI${sur}`,
+    video: `regarder la vidéo EleveAI${sur}`,
+    exercices: `les exercices interactifs EleveAI${sur}`,
+    simulateurs: `le simulateur EleveAI${sur}`,
+  };
   const P = pour === "parents";
-  const carte = P
-    ? "Connexion avec le code et le mot de passe de la carte EleveAI de votre enfant."
-    : "Connexion avec le code et le mot de passe de ta carte EleveAI.";
 
   switch (type) {
     case "devoir":
-      return [
-        `Maths – ${d.nomClasse} – travail à faire pour ${d.pour || "la prochaine séance"}`,
-        ...(d.notion ? [`Notion : ${d.notion}`] : []),
-        "",
-        `1. Regarder la vidéo : ${videos}`,
-        `2. S'entraîner sur le coach (15 minutes) : ${coach}`,
-        `3. Faire les exercices interactifs : ${exercices}`,
-        `4. Pour aller plus loin, les simulateurs : ${simulateurs}`,
-        "",
-        carte,
-        "Le travail est enregistré automatiquement.",
-      ].join(SAUT);
+      return [`Pour ${d.pour || "la prochaine séance"} : ${consigne[d.quoi]}.`, liens[d.quoi]].join(SAUT);
     case "classe":
       return [
-        `Maths – ${d.nomClasse} – séance du jour`,
-        `Notion travaillée : ${d.notion || "voir le cahier"}`,
-        "",
-        P ? "Pour revoir la leçon à la maison :" : "Pour revoir la leçon :",
-        `- la vidéo : ${videos}`,
-        `- le coach, qui corrige tout de suite : ${coach}`,
-        `- les exercices interactifs : ${exercices}`,
-        `- les simulateurs : ${simulateurs}`,
-        "",
-        carte,
+        `Aujourd'hui en classe : ${d.notion || "voir le cahier"}.`,
+        `Pour revoir : ${liens.video}`,
       ].join(SAUT);
     case "bienvenue":
       return [
-        `Maths – ${d.nomClasse} – EleveAI`,
-        "",
         P
-          ? `Cette année, la classe travaille les maths sur EleveAI (${SITE}) : un coach qui corrige tout de suite, des exercices interactifs, des simulateurs et des vidéos.`
-          : `On travaille les maths sur EleveAI (${SITE}) : un coach qui corrige tout de suite, des exercices interactifs, des simulateurs et des vidéos.`,
-        "",
+          ? "Cette année, la classe travaille les maths sur EleveAI : coach, exercices interactifs, simulateurs et vidéos."
+          : "On travaille les maths sur EleveAI : coach, exercices interactifs, simulateurs et vidéos.",
         P
-          ? "Chaque élève a reçu une carte avec son code et son mot de passe."
-          : "Chaque élève a reçu une carte avec son code et son mot de passe.",
-        `Pour se connecter : ${connexion}`,
-        "",
-        "Le travail et les progrès sont suivis, notion par notion.",
+          ? "Votre enfant se connecte avec le code et le mot de passe de sa carte :"
+          : "Connecte-toi avec le code et le mot de passe de ta carte :",
+        `${SITE}/auth/signin?mode=eleve`,
       ].join(SAUT);
   }
 }
