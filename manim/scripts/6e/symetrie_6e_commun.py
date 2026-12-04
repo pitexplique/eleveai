@@ -278,13 +278,16 @@ def croix_rouge(c, t=0.45, sw=10):
 
 def _base_ligne(t):
     """Ligne de base d'une ligne de texte (Text, ou VGroup de Text pour une ligne coupée) : le bas de la
-    première lettre sans jambage."""
+    première lettre sans jambage. (04/12) Avec une ligature (« fi » de « figure », « ffi » de « suffit »), le nombre
+    de glyphes diffère du nombre de lettres : on lit quand même la première lettre sans jambage placée AVANT tout
+    « f » (jusque-là les indices concordent) ; avant, la ligne entière était sautée et retombait sur le bas de sa boîte."""
     parts = [t] if isinstance(t, Text) else [m for m in t.submobjects if isinstance(m, Text)]
     for p in parts:
         lettres = [c for c in getattr(p, "text", "") if not c.isspace()]
-        if len(lettres) != len(p.submobjects):
-            continue
+        ligature = len(lettres) != len(p.submobjects)
         for m, c in zip(p.submobjects, lettres):
+            if ligature and c == "f":
+                break   # (04/12) ligature « fi », « ffi », « fl » : glyphes et lettres ne concordent plus après le « f »
             if c not in "gjpqyçQ,;()[]/|'’":
                 return m.get_bottom()[1]
     return t.get_bottom()[1]
