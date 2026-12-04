@@ -96,10 +96,11 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   const [choix, setChoix] = useState<string>("");
   const [onglet, setOnglet] = useState<Onglet>("seance");
   const [notion, setNotion] = useState("");
-  const [typeMessage, setTypeMessage] = useState<TypeMessage>("devoir");
-  // ⛔ 04/12/2026, Frédéric : « Pronote, c'est que pour les élèves » : plus de choix parents.
-  const destinataire: Destinataire = "eleves";
-  const [pour, setPour] = useState("");
+  const [brouillon, setBrouillon] = useState("");
+  const [genere, setGenere] = useState("");
+  const [microsTrouvees, setMicrosTrouvees] = useState<MicroTrouvee[]>([]);
+  const [microChoisie, setMicroChoisie] = useState<MicroTrouvee | null>(null);
+  const [recherche, setRecherche] = useState(false);
   const [copie, setCopie] = useState(false);
 
   useEffect(() => {
@@ -193,12 +194,27 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   // eleveai.fr : chaque message collé amène aussi les PARENTS sur le site.
   const nomClasse = classes.find((c) => c.code_etablissement === code)?.nom_classe ?? libelleNiveau(niveau);
   const inactifsCourants = classes.find((c) => c.code_etablissement === code)?.inactifs ?? [];
-  const message = redigerMessage(typeMessage, destinataire, {
-    niveau,
-    notion: notion.trim(),
-    pour: pour.trim(),
-    nomClasse,
-  });
+  const message = genere;
+  // La micro du coach la plus proche des mots du prof (/api/prof/chercher-micro).
+  const generer = async () => {
+    setRecherche(true);
+    let trouvees: MicroTrouvee[] = [];
+    try {
+      const r = await fetch(`/api/prof/chercher-micro?classe=${encodeURIComponent(niveau)}&q=${encodeURIComponent(brouillon)}`);
+      const d = await r.json();
+      if (d?.ok) trouvees = d.micros ?? [];
+    } catch {
+      /* hors-ligne : le message garde le lien général du coach */
+    }
+    setRecherche(false);
+    setMicrosTrouvees(trouvees);
+    setMicroChoisie(trouvees[0] ?? null);
+    setGenere(genererMessagePronote(brouillon, niveau, trouvees[0] ?? null));
+  };
+  const choisirMicro = (m: MicroTrouvee) => {
+    setMicroChoisie(m);
+    setGenere(genererMessagePronote(brouillon, niveau, m));
+  };
   const copier = async () => {
     try {
       await navigator.clipboard.writeText(message);
@@ -229,7 +245,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   const ONGLETS: { id: Onglet; titre: string; sous: string }[] = [
     { id: "seance", titre: "⏱️ Préparer une séance", sous: "20 min cours · 25 min coach · 10 min synthèse" },
     { id: "menu", titre: "🍽️ Menu du jour", sous: "Le déroulé de la séance · 5 menus au choix" },
-    { id: "pronote", titre: "✉️ Message pour Pronote", sous: "Rédigé pour toi : copier, coller" },
+    { id: "pronote", titre: "✉️ Message Pronote", sous: "Tes mots + les liens, à copier-coller" },
     { id: "classe", titre: "👩‍🏫 Gérer ma classe", sous: aUneClasse ? "Qui travaille, ce qui coince" : "Créer ta classe en 2 minutes" },
   ];
 
@@ -321,7 +337,8 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
             <div className="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold">
               <button
                 onClick={() => {
-                  setTypeMessage("classe");
+                  setBrouillon(`Aujourd'hui en classe : ${notion.trim() || "…"}. Pour revoir : la vidéo et le coach.`);
+                  setGenere("");
                   setOnglet("pronote");
                 }}
                 className="rounded-xl bg-emerald-600 px-4 py-2 font-black text-white hover:bg-emerald-500"
@@ -336,57 +353,84 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
         {/* — MENU DU JOUR : plusieurs propositions (04/12/2026) — */}
         {onglet === "menu" && <MenusDuJour niveau={niveau} code={code} />}
 
-        {/* — MESSAGE POUR PRONOTE — */}
+        {/* — MESSAGE PRONOTE (04/12/2026) — Frédéric : « rédige ton message avec
+            mots-clés coach, etc. ; un bouton générer message Pronote ; un champ
+            copier-coller ». Le prof garde SES mots, le site ajoute les liens. */}
         {onglet === "pronote" && (
-          <div className="mt-4 grid gap-4 lg:grid-cols-[18rem_1fr]">
-            <div className="space-y-4">
-              <fieldset>
-                <legend className="text-xs font-black uppercase text-slate-500">Le message</legend>
-                <div className="mt-2 grid gap-2">
-                  {TYPES_MESSAGE.map((t) => (
-                    <button
-                      key={t.id}
-                      onClick={() => setTypeMessage(t.id)}
-                      className={`rounded-xl px-3 py-2 text-left text-sm font-black ring-1 ${
-                        typeMessage === t.id ? "bg-emerald-100 text-emerald-900 ring-emerald-300" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50"
-                      }`}
-                    >
-                      {t.l}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              {typeMessage === "devoir" && (
-                <label className="block text-xs font-black uppercase text-slate-500">
-                  À faire pour
-                  <input
-                    value={pour}
-                    onChange={(e) => setPour(e.target.value)}
-                    placeholder="ex. : jeudi 10 décembre"
-                    className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold normal-case text-slate-900"
-                  />
-                </label>
-              )}
-            </div>
+          <div className="mt-4 space-y-4">
             <div>
-              {typeMessage === "devoir" && inactifsCourants.length > 0 && (
-                <p className="mb-2 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200">
-                  Sans activité cette semaine ({inactifsCourants.length}) : {inactifsCourants.map((e) => e.nom).join(", ")}
-                </p>
-              )}
+              <label htmlFor="pronote-brouillon" className="text-xs font-black uppercase text-slate-500">
+                1. Rédige ton message
+              </label>
+              <textarea
+                id="pronote-brouillon"
+                value={brouillon}
+                onChange={(e) => setBrouillon(e.target.value)}
+                rows={3}
+                placeholder="ex. : Pour jeudi, 15 min de coach : introduction à la statistique, puis la vidéo."
+                className="mt-2 w-full rounded-2xl border border-slate-300 p-3 text-sm font-semibold text-slate-900"
+              />
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-slate-500">Mots-clés reconnus :</span>
+                {MOTS_CLES.map((m) => (
+                  <button
+                    key={m.mot}
+                    onClick={() => setBrouillon((b) => (b.trim() ? `${b.trimEnd()} ${m.mot}` : m.mot))}
+                    className="rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700 ring-1 ring-slate-200 hover:bg-slate-200"
+                  >
+                    + {m.mot}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <button
+              onClick={generer}
+              disabled={!brouillon.trim()}
+              className="rounded-2xl bg-violet-600 px-5 py-3 text-sm font-black text-white shadow hover:bg-violet-500 disabled:opacity-40"
+            >
+              {recherche ? "Recherche de la micro…" : "✨ 2. Générer le message Pronote"}
+            </button>
+            {microsTrouvees.length > 1 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-bold text-slate-500">Micro du coach :</span>
+                {microsTrouvees.map((m) => (
+                  <button
+                    key={m.micro}
+                    onClick={() => choisirMicro(m)}
+                    title={m.notion}
+                    className={`rounded-full px-3 py-1 text-xs font-black ring-1 ${
+                      microChoisie?.micro === m.micro ? "bg-violet-100 text-violet-900 ring-violet-300" : "bg-white text-slate-700 ring-slate-200 hover:bg-slate-50"
+                    }`}
+                  >
+                    {m.libelle}
+                  </button>
+                ))}
+              </div>
+            )}
+            {inactifsCourants.length > 0 && (
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200">
+                Sans activité cette semaine ({inactifsCourants.length}) : {inactifsCourants.map((e) => e.nom).join(", ")}
+              </p>
+            )}
+            <div>
+              <label htmlFor="message-pronote-texte" className="text-xs font-black uppercase text-slate-500">
+                3. Copier-coller dans Pronote
+              </label>
               <textarea
                 id="message-pronote-texte"
-                readOnly
                 value={message}
-                rows={11}
-                className="w-full rounded-2xl border border-slate-300 bg-slate-50 p-4 font-mono text-sm leading-relaxed text-slate-900"
+                onChange={(e) => setGenere(e.target.value)}
+                rows={8}
+                placeholder="Le message avec les liens apparaît ici."
+                className="mt-2 w-full rounded-2xl border border-slate-300 bg-slate-50 p-4 font-mono text-sm leading-relaxed text-slate-900"
               />
               <div className="mt-2 flex flex-wrap items-center gap-3">
                 <button
                   onClick={copier}
-                  className="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-black text-white shadow hover:bg-emerald-500"
+                  disabled={!message}
+                  className="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-black text-white shadow hover:bg-emerald-500 disabled:opacity-40"
                 >
-                  {copie ? "✅ Copié ! Colle-le dans Pronote" : "📋 Copier pour Pronote"}
+                  {copie ? "✅ Copié ! Colle-le dans Pronote" : "📋 Copier"}
                 </button>
                 <span className="text-xs font-semibold text-slate-500">
                   Dans Pronote : Communication → Discussions (ou Cahier de textes) → coller.
@@ -470,7 +514,8 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                           <button
                             onClick={() => {
                               setChoix(c.code_etablissement);
-                              setTypeMessage("devoir");
+                              setBrouillon("Pour la prochaine séance : 15 min de coach et les exercices.");
+                              setGenere("");
                               setOnglet("pronote");
                               window.scrollTo({ top: 0, behavior: "smooth" });
                             }}
@@ -498,82 +543,47 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
 }
 
 // ---------------------------------------------------------------------------
-// Les messages Pronote. Texte simple (Pronote n'a pas de mise en forme fiable),
-// liens complets. ⛔ 04/12/2026, Frédéric : « pas de message personnel mais un
-// message style : le prof donne un devoir à faire » → pas de « je », pas de
-// reproche ; un devoir clair avec ce que les élèves ADORENT : coach,
-// exercices interactifs, simulateurs, vidéos.
+// MESSAGE PRONOTE : les mots du prof + un lien par mot-clé reconnu.
+// ⛔ 04/12/2026, Frédéric : pour les élèves seulement, pas de message
+// personnel ; « les élèves adorent coach, exercices interactifs, simulateurs,
+// vidéos ».
 
 type Onglet = "seance" | "menu" | "pronote" | "classe";
-type TypeMessage = "devoir" | "classe" | "bienvenue";
-type Destinataire = "eleves" | "parents";
-
-const TYPES_MESSAGE: { id: TypeMessage; l: string }[] = [
-  { id: "devoir", l: "📝 Devoir à faire" },
-  { id: "classe", l: "📘 Ce qu'on a fait en classe" },
-  { id: "bienvenue", l: "👋 Première connexion" },
-];
 
 const SITE = "https://eleveai.fr";
 const SAUT = String.fromCharCode(10); // retour à la ligne entre les lignes du message
 
-function redigerMessage(
-  type: TypeMessage,
-  pour: Destinataire,
-  d: { niveau: string; notion: string; pour: string; nomClasse: string }
-): string {
-  const n = encodeURIComponent(d.niveau);
-  const coach = `${SITE}/coach-ia/maths?classe=${n}`;
-  const videos = `${SITE}/video?classe=${n}`;
-  const exercices = `${SITE}/fiches-exercices/maths/${n}`;
-  const simulateurs = `${SITE}/simulateurs`;
-  const connexion = `${SITE}/auth/signin?mode=eleve`;
-  const P = pour === "parents";
-  const carte = P
-    ? "Connexion avec le code et le mot de passe de la carte EleveAI de votre enfant."
-    : "Connexion avec le code et le mot de passe de ta carte EleveAI.";
+/** Les mots-clés : `cherche` sur le texte sans accents ni majuscules. */
+const MOTS_CLES: { mot: string; cherche: RegExp; libelle: string; lien: (n: string, cj: string | null) => string }[] = [
+  { mot: "coach", cherche: /\bcoach/, libelle: "Le coach", lien: (n) => `${SITE}/coach-ia/maths?classe=${n}` },
+  { mot: "vidéo", cherche: /\bvideo/, libelle: "La vidéo", lien: (n) => `${SITE}/video?classe=${n}` },
+  { mot: "exercices", cherche: /\bexercice/, libelle: "Les exercices interactifs", lien: (n) => `${SITE}/fiches-exercices/maths/${n}` },
+  { mot: "simulateur", cherche: /\bsimulateur/, libelle: "Les simulateurs", lien: () => `${SITE}/simulateurs` },
+  { mot: "carte mentale", cherche: /\bcartes? mentales?/, libelle: "La carte mentale", lien: () => `${SITE}/cartes-mentales` },
+  { mot: "notion du jour", cherche: /\bnotion du jour/, libelle: "La notion du jour", lien: (_n, cj) => `${SITE}/notion-du-jour${cj ? `?classe=${cj}` : ""}` },
+  { mot: "automatismes", cherche: /\b(automatisme|calcul mental)/, libelle: "Les automatismes", lien: () => `${SITE}/automatismes-maths` },
+];
 
-  switch (type) {
-    case "devoir":
-      return [
-        `Maths – ${d.nomClasse} – travail à faire pour ${d.pour || "la prochaine séance"}`,
-        ...(d.notion ? [`Notion : ${d.notion}`] : []),
-        "",
-        `1. Regarder la vidéo : ${videos}`,
-        `2. S'entraîner sur le coach (15 minutes) : ${coach}`,
-        `3. Faire les exercices interactifs : ${exercices}`,
-        `4. Pour aller plus loin, les simulateurs : ${simulateurs}`,
-        "",
-        carte,
-        "Le travail est enregistré automatiquement.",
-      ].join(SAUT);
-    case "classe":
-      return [
-        `Maths – ${d.nomClasse} – séance du jour`,
-        `Notion travaillée : ${d.notion || "voir le cahier"}`,
-        "",
-        P ? "Pour revoir la leçon à la maison :" : "Pour revoir la leçon :",
-        `- la vidéo : ${videos}`,
-        `- le coach, qui corrige tout de suite : ${coach}`,
-        `- les exercices interactifs : ${exercices}`,
-        `- les simulateurs : ${simulateurs}`,
-        "",
-        carte,
-      ].join(SAUT);
-    case "bienvenue":
-      return [
-        `Maths – ${d.nomClasse} – EleveAI`,
-        "",
-        P
-          ? `Cette année, la classe travaille les maths sur EleveAI (${SITE}) : un coach qui corrige tout de suite, des exercices interactifs, des simulateurs et des vidéos.`
-          : `On travaille les maths sur EleveAI (${SITE}) : un coach qui corrige tout de suite, des exercices interactifs, des simulateurs et des vidéos.`,
-        "",
-        P
-          ? "Chaque élève a reçu une carte avec son code et son mot de passe."
-          : "Chaque élève a reçu une carte avec son code et son mot de passe.",
-        `Pour se connecter : ${connexion}`,
-        "",
-        "Le travail et les progrès sont suivis, notion par notion.",
-      ].join(SAUT);
-  }
+type MicroTrouvee = { micro: string; libelle: string; notion: string; chemin: string };
+
+function genererMessagePronote(brouillon: string, niveau: string, micro: MicroTrouvee | null = null): string {
+  const texte = brouillon.trim();
+  if (!texte) return "";
+  const simple = texte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const n = encodeURIComponent(niveau);
+  const cj = classeDuJourDepuis(niveau);
+  // Une micro trouvée : le lien du coach mène DIRECTEMENT à elle, en premier.
+  const liens = [
+    ...(micro ? [`👉 Le coach, « ${micro.libelle} » : ${SITE}${micro.chemin}`] : []),
+    ...MOTS_CLES.filter((m) => m.cherche.test(simple) && !(micro && m.mot === "coach")).map(
+      (m) => `👉 ${m.libelle} : ${m.lien(n, cj)}`
+    ),
+  ];
+  return [
+    texte,
+    "",
+    ...(liens.length ? liens : [`👉 EleveAI : ${SITE}/coach-ia/maths?classe=${n}`]),
+    "",
+    "Connexion avec le code et le mot de passe de ta carte EleveAI.",
+  ].join(SAUT);
 }
