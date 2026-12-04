@@ -7,6 +7,7 @@ import { useEleve } from "@/context/EleveContext";
 import { hrefFiche, titreFiche } from "@/lib/fiches/registre";
 import { prenomFromNom } from "@/lib/prenom";
 import ArticlesARelire from "./ArticlesARelire";
+import BlocsSuiviProf from "./BlocsSuiviProf";
 import BlocMessageClasse from "@/components/messages-classe/BlocMessageClasse";
 import MenuDuJour from "@/components/seances/MenuDuJour";
 import { SEANCES } from "@/lib/seances/seances";
@@ -368,10 +369,6 @@ export default function DashboardProfClient() {
     return c;
   }, [elevesAvecStatut]);
 
-  const totalEleves = eleves.length;
-  const totalActifs = syntheses.filter((s) => s.totalActivites > 0).length;
-  const totalActivites = resultatsParcours.length + resultatsCalculRapide.length + resultatsDefisJour.length + resultatsEnglish.length + resultatsDictee.length + resultatsTutor.length;
-  const moyenneEtab = getAveragePct([...resultatsParcours, ...resultatsCalculRapide, ...resultatsDefisJour, ...resultatsEnglish, ...resultatsDictee]);
 
   const eleveDetail = selectedEleve ? syntheses.find((s) => s.code_utilisateur === selectedEleve) ?? null : null;
 
@@ -423,12 +420,14 @@ export default function DashboardProfClient() {
                 // ⭐ 27/10/2026 — Frédéric : « dans le dashboard prof tu enlèves English
                 // et tu mets Coach en premier, de toute façon on le refera plus tard ».
                 { href: "/coach-ia/maths", label: "🧠 Coach", color: "bg-indigo-100 text-indigo-900 ring-1 ring-indigo-200" },
-                { href: "/parcours", label: "🛤️ Évaluation annuelle", color: "bg-violet-100 text-violet-900 ring-1 ring-violet-200" },
+                // ⭐ 04/12/2026 — les fiches d'exercices (porte d'entrée du site), les
+                // vidéos et les cartes mentales remplacent « Évaluation annuelle »
+                // et « Prompt pédagogique » (choix de Frédéric : « les cinq »).
+                { href: "/fiches-exercices", label: "📝 Fiches d'exercices", color: "bg-emerald-100 text-emerald-900 ring-1 ring-emerald-200" },
+                { href: "/video", label: "🎬 Vidéos", color: "bg-sky-100 text-sky-900 ring-1 ring-sky-200" },
+                { href: "/cartes-mentales", label: "🗺️ Cartes mentales", color: "bg-amber-100 text-amber-900 ring-1 ring-amber-200" },
                 { href: "/calcul-rapide", label: "⚡ Calcul", color: "bg-lime-100 text-lime-900 ring-1 ring-lime-200" },
                 { href: "/defis-du-jour", label: "🎯 Défis", color: "bg-orange-100 text-orange-900 ring-1 ring-orange-200" },
-                // 29/10/2026 — Frédéric : « rajoute l'optimiseur dans le dashboard profs
-                // en mettant Prompt pédagogique ».
-                { href: "/prompt-pedagogique", label: "✍️ Prompt pédagogique", color: "bg-rose-100 text-rose-900 ring-1 ring-rose-200" },
               ].map((l) => (
                 <Link key={l.href} href={l.href}
                   className={`rounded-2xl ${l.color} px-4 py-2 text-sm font-black shadow-sm hover:brightness-95 transition`}>
@@ -439,29 +438,17 @@ export default function DashboardProfClient() {
           </div>
         </div>
 
+        {/* ⭐ 04/12/2026 : premiers pas, à surveiller, préparer ma séance —
+            lus sur les classes du prof, pas sur le code du compte. Ils
+            remplacent les 5 tuiles de chiffres de l'établissement. */}
+        {user.token && <BlocsSuiviProf token={user.token} />}
+
         {loading ? (
           <div className="rounded-3xl bg-white p-6 font-black text-slate-700 shadow-xl">Chargement des données…</div>
         ) : errorMessage ? (
           <div className="rounded-3xl bg-red-50 p-6 font-black text-red-700 ring-1 ring-red-200">{errorMessage}</div>
         ) : (
           <>
-            {/* STATS GLOBALES */}
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-              {[
-                { label: "Élèves", value: totalEleves, color: "text-emerald-400", sub: "Comptes actifs" },
-                { label: "Élèves actifs", value: totalActifs, color: "text-sky-400", sub: "≥ 1 activité" },
-                { label: "Activités totales", value: totalActivites, color: "text-amber-400", sub: "Tous modules" },
-                { label: "Moyenne établ.", value: moyenneEtab !== null ? `${moyenneEtab} %` : "—", color: "text-purple-400", sub: "Parcours·Calcul·Défis·EN" },
-                { label: "Modules suivis", value: 4, color: "text-pink-400", sub: "Coach·Parcours·Calcul·Défis" },
-              ].map((s) => (
-                <div key={s.label} className="rounded-[2rem] bg-white p-5 text-slate-950 shadow-xl">
-                  <p className="text-xs font-black uppercase text-slate-500">{s.label}</p>
-                  <p className={`mt-2 text-3xl font-black ${s.color}`}>{s.value}</p>
-                  <p className="mt-1 text-xs font-bold text-slate-400">{s.sub}</p>
-                </div>
-              ))}
-            </div>
-
             {/* ⭐ 27/10/2026 — Frédéric : « lorsque je me suis connecté il m'envoie
                 sur dashboard-prof où inscrire une classe n'existe pas ». La
                 porte vers « Mes classes » (/prof/classes) : créer une classe,
@@ -495,10 +482,6 @@ export default function DashboardProfClient() {
                 {/* 17/11 : le hub des séances (« comment ils font concrètement »). */}
                 <Link href="/seances" className="rounded-2xl bg-violet-100 px-4 py-2 text-violet-900 ring-1 ring-violet-300 hover:brightness-95">
                   🍽️ Exemples de séances
-                </Link>
-                {/* 19/11 : le hub des problèmes à projeter au tableau. */}
-                <Link href="/enigmes-maths" className="rounded-2xl bg-emerald-100 px-4 py-2 text-emerald-900 ring-1 ring-emerald-300 hover:brightness-95">
-                  🧩 Projeter les énigmes
                 </Link>
               </div>
             </div>

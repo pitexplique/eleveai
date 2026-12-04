@@ -315,7 +315,9 @@ export default function SignInClient({
       // ⭐ 19/11/2026 — un PROF qui vient de créer son compte arrive sur
       // « Mes classes » : c'est ce qu'il est venu faire (tunnel du prof).
       if (!destination) marquerBienvenue(type);
-      router.push(destination ?? (nouveauCompte && type === "prof" ? "/prof/classes" : "/accueil"));
+      // ⭐ 04/12/2026 — un PROF déjà inscrit arrive sur SON espace
+      // (/dashboard-prof : premiers pas, à surveiller, préparer ma séance).
+      router.push(destination ?? (type === "prof" ? (nouveauCompte ? "/prof/classes" : "/dashboard-prof") : "/accueil"));
     }
   };
 
@@ -873,7 +875,7 @@ export default function SignInClient({
       // Le tableau de bord — élève, prof ou principal — reste à un clic depuis
       // « Mon espace » et le menu du compte.
       if (!destination) marquerBienvenue(session.role);
-      router.push(destination ?? "/accueil");
+      router.push(destination ?? (session.role === "prof" ? "/dashboard-prof" : "/accueil"));
     } catch (err: any) {
       console.error("Unexpected etablissement login error:", err);
       setErrorEtab(err?.message || "Erreur inattendue. Réessaie.");
