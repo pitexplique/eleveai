@@ -128,7 +128,7 @@ FILMS['situer']=function(outils){
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=[[tPosA,'une position : par rapport à un repère',220,CRAIE.blanc],[tChangeA,'je change de repère : le mot change',380,CRAIE.r1],
         [tFaceA,'face à moi : je me mets à sa place',540,CRAIE.ok]];
-      L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(70,y,13,0,7); c.fill(); ecrire(c,s,100,y,50*zoom(T,t,.4),co,'left'); });
+      L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(70,y,13,0,7); c.fill(); ecrire(c,s,100,y,47*Math.min(1,zoom(T,t,.4)),co,'left'); }); /* 04/12 : le zoom ne dépasse plus 1 (la ligne sortait de l'ardoise) */
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : les briques et la poutre */
@@ -188,7 +188,7 @@ FILMS['situer']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Marc est face à moi.'),qa('Il lève le bras gauche.'),qa('Je le vois'),qa('de quel côté ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
-  qb('Question !'); const phrase2=[qb('Les briques sont'),qb('à gauche de la poutre.'),qb('Alors, où est la poutre,'),qb('par rapport aux briques ?')];
+  qb('Question !'); const phrase2=[qb('Les briques sont'),qb('à gauche de la poutre.'),qb('Alors, où est la poutre,'),qb('par rapport'),qb('aux briques ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse B !'); const rb=dit('05b-reponse'); rb('Réponse C !');
@@ -197,12 +197,12 @@ FILMS['situer']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[['à ma gauche',apres('04-question','A',q1+tqa('côté'))-q1,tqa('gauche',2)],['à ma droite',tqa('B'),tqa('droite')],['au milieu',tqa('C'),tqa('milieu')]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],
-      reponse:[ra('Marc est tourné vers moi :'),ra('sa gauche est'),ra('du côté de ma droite.')],suite:[] },
+      reponse:[ra('Marc est tourné'),ra('vers moi :'),ra('sa gauche est'),ra('du côté'),ra('de ma droite.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2-r2,
       phrase:phrase2,pause:pause2,
-      choix:[['à gauche des briques',apres('05-question','A',q2+tqb('briques',2))-q2,tqb('briques',3)],['sur les briques',tqb('B'),tqb('briques',4)],['à droite des briques',tqb('C'),tqb('briques',5)]],
+      choix:[['à gauche<br>des briques',apres('05-question','A',q2+tqb('briques',2))-q2,tqb('briques',3)],['sur les briques',tqb('B'),tqb('briques',4)],['à droite<br>des briques',tqb('C'),tqb('briques',5)]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],
-      reponse:[rb('Si les briques'),rb('sont à gauche de la poutre,'),rb('alors la poutre'),rb('est à droite des briques.'),rb('Quand je change de repère,'),rb('le mot change.')],suite:[] }
+      reponse:[rb('Si les briques'),rb('sont à gauche'),rb('de la poutre,'),rb('alors la poutre'),rb('est à droite'),rb('des briques.'),rb('Quand je change'),rb('de repère,'),rb('le mot change.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

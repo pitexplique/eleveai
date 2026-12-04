@@ -109,11 +109,13 @@ FILMS['cases-noeuds']=function(outils){
     if(T>=q1){ /* question 1 : trois perles ; laquelle est sur un nœud ? */
       atelierRd5PE(c,{bobines:false}); const enR=T>=r1, G={x:36,y:160,s:118,cols:4,rows:3};
       const P={A:[G.x+1.5*G.s,G.y+.5*G.s],B:[G.x+3*G.s,G.y+2*G.s],C:[G.x+G.s,G.y+2.5*G.s]};
+      /* 04/12 relecture HD : chaque lettre au MILIEU d'une case voisine, loin de tout nœud */
+      const L={A:[G.x+2.5*G.s,G.y+.5*G.s],B:[G.x+3.5*G.s,G.y+1.5*G.s],C:[G.x+.5*G.s,G.y+2.5*G.s]};
       quadrillageRD(c,G,{...TOILE,cases:enR&&T>=tCase1r?{B3:{coul:'#d0ebff',u:entreE(T,tCase1r,tCase1r+.4)}}:{}});
       if(enR) traitsNoeudRd5PE(c,G,3,1,T>=tCroisent1r&&T<tA1r?1:0);
       if(enR&&T>=tTrait1r&&T<tCrois1r+.8){ c.strokeStyle='rgba(116,192,252,.9)'; c.lineWidth=14; c.beginPath(); c.moveTo(G.x+G.s,G.y+2*G.s); c.lineTo(G.x+G.s,G.y+3*G.s); c.stroke(); }
       [['A','#e03131',tAQ1],['B','#1c7ed6',tBQ1],['C','#be4bdb',tCQ1]].forEach(([l,coul,t])=>{ const [x,y]=P[l];
-        perleRd5PE(c,x,y,26,coul,{lueur:enR&&l==='B'&&T>=tB1?1:0}); if(T>=t) rondNombreE(c,l,x+46,y-46,34,{z:zoom(T,t,.5),coul:enR&&l==='B'?VERT:'#e8590c'}); });
+        perleRd5PE(c,x,y,26,coul,{lueur:enR&&l==='B'&&T>=tB1?1:0}); if(T>=t) rondNombreE(c,l,L[l][0],L[l][1],34,{z:zoom(T,t,.5),coul:enR&&l==='B'?VERT:'#e8590c',fond:'rgba(255,255,255,.95)'}); });
       if(!enR&&T>=tLaquelleQ1) rondNombreE(c,'?',470,90,46,{z:zoom(T,tLaquelleQ1,.5),coul:ORANGE});
       if(enR&&T>=tNoeud1r) etiquetteME(c,'nœud',G.x+3*G.s,G.y+3*G.s+80,46,{z:zoom(T,tNoeud1r,.45),coul:ROSE});
       if(enR&&T>=tCase1r) etiquetteME(c,'case',P.A[0],G.y-50,42,{z:zoom(T,tCase1r,.45),coul:BLEU});
@@ -159,7 +161,7 @@ FILMS['cases-noeuds']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Inès pose une perle'),qa('sur un nœud.'),qa('Laquelle ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
-  qb('Question !'); const phrase2=[qb('Ce petit morceau de toile'),qb('a deux lignes'),qb('de quatre cases.'),qb('Combien de cases en tout ?')];
+  qb('Question !'); const phrase2=[qb('Ce petit morceau'),qb('de toile a deux lignes'),qb('de quatre cases.'),qb('Combien de cases'),qb('en tout ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse B !'); const rb=dit('05b-reponse'); rb('Réponse A !');

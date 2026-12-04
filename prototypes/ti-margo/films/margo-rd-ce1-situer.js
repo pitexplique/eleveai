@@ -91,7 +91,7 @@ FILMS['situer']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   qd.jusque('Mets'); const pauseQ=[qd('Mets pause, et choisis !')];
   const rd=dit('01b-reponse'); rd('Réponse A !');
-  const rep=[rd('Mamie est tournée vers moi :'),rd('sa droite est'),rd('de mon côté gauche.'),rd('Coucou, mamie !')];
+  const rep=[rd('Mamie est tournée'),rd('vers moi :'),rd('sa droite est'),rd('de mon côté gauche.'),rd('Coucou, mamie !')];
 
   const miniC=`<svg width="330" height="330" viewBox="0 0 330 330"><rect width="330" height="330" rx="24" fill="#e7f5ff"/>`+
     `<path d="M120 320 L135 170 L195 170 L210 320 Z" fill="#7048e8"/><circle cx="165" cy="130" r="42" fill="#f1c27d"/><path d="M123 125 A42 42 0 0 1 207 125 Z" fill="#ced4da"/>`+

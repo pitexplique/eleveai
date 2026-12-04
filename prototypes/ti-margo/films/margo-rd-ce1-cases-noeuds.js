@@ -35,6 +35,10 @@ FILMS['cases-noeuds']=function(outils){
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e';
   const G={x:150,y:110,s:135,cols:6,rows:4};
   const P={A:[G.x+1.5*G.s,G.y+1.5*G.s],B:[G.x+3*G.s,G.y+2.5*G.s],C:[G.x+5*G.s,G.y+1*G.s]};
+  /* 04/12 relecture HD : chaque lettre au MILIEU d'une case voisine, loin de tout croisement ; les points = ronds rouges */
+  const L={A:[G.x+1.5*G.s,G.y+.5*G.s],B:[G.x+3.5*G.s,G.y+2.5*G.s],C:[G.x+4.5*G.s,G.y+1.5*G.s]};
+  const pointRond=(c,x,y,l)=>{ if(l>0){ c.fillStyle=`rgba(255,212,59,${.6*Math.min(1,l)})`; c.beginPath(); c.arc(x,y,44,0,7); c.fill(); }
+    c.fillStyle='#e03131'; c.strokeStyle='#a51d1d'; c.lineWidth=4; c.beginPath(); c.arc(x,y,17,0,7); c.fill(); c.stroke(); };
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : trois lignes de trois cases */
@@ -48,8 +52,8 @@ FILMS['cases-noeuds']=function(outils){
     if(T>=q){ /* la question, puis la réponse */
       const enR=T>=r; cahierRd5E(c,G);
       if(enR) traitsNoeudRd5E(c,G,5,3,T>=tTraitsR?1:0);
-      [['A',tAQ],['B',tBQ],['C',tCQ]].forEach(([l,t])=>{ const [x,y]=P[l]; pointRD(c,x,y,{r:24,lueur:enR&&l==='C'&&T>=tC?1:0});
-        if(T>=t) rondNombreE(c,l,x-62,y+50,38,{z:zoom(T,t,.5),coul:enR&&l==='C'?VERT:'#e8590c'}); });
+      [['A',tAQ],['B',tBQ],['C',tCQ]].forEach(([l,t])=>{ const [x,y]=P[l]; pointRond(c,x,y,enR&&l==='C'&&T>=tC?1:0);
+        if(T>=t) rondNombreE(c,l,L[l][0],L[l][1],38,{z:zoom(T,t,.5),coul:enR&&l==='C'?VERT:'#e8590c',fond:'rgba(255,255,255,.95)'}); });
       if(!enR&&T>=tQuelQ) rondNombreE(c,'?',528,52,44,{z:zoom(T,tQuelQ,.5),coul:ORANGE});
       if(enR&&T>=tNoeudR) etiquetteME(c,'un nœud',P.C[0],G.y+G.rows*G.s-58,56,{z:zoom(T,tNoeudR,.45),coul:ROSE});
       if(enR&&T>=tCroisentR) etiquetteME(c,'deux traits se croisent',528,60,50,{z:zoom(T,tCroisentR,.45)});
@@ -75,7 +79,7 @@ FILMS['cases-noeuds']=function(outils){
   const miniC=`<svg width="330" height="300" viewBox="0 0 330 300"><rect width="330" height="300" rx="20" fill="#fff"/>`+
     [0,1,2,3,4].map(k=>`<line x1="${25+k*70}" y1="20" x2="${25+k*70}" y2="280" stroke="#74c0fc" stroke-width="4"/>`).join('')+
     [0,1,2,3].map(k=>`<line x1="10" y1="${25+k*80}" x2="320" y2="${25+k*80}" stroke="#74c0fc" stroke-width="4"/>`).join('')+
-    `<path d="M150 90 L180 120 M180 90 L150 120" stroke="#212529" stroke-width="8" stroke-linecap="round"/><text x="255" y="210" font-family="Segoe UI" font-weight="900" font-size="90" fill="#e8590c" text-anchor="middle">?</text></svg>`;
+    `<circle cx="165" cy="105" r="15" fill="#e03131" stroke="#a51d1d" stroke-width="4"/><text x="255" y="210" font-family="Segoe UI" font-weight="900" font-size="90" fill="#e8590c" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,q-.3,'Case<br>ou nœud&nbsp;?',miniC);
   return { clips,FIN,titre:'Le point sur le cahier',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
