@@ -136,6 +136,7 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   // message qu'il va copier puis coller ». Texte simple, liens complets vers
   // eleveai.fr : chaque message collé amène aussi les PARENTS sur le site.
   const nomClasse = classes.find((c) => c.code_etablissement === code)?.nom_classe ?? libelleNiveau(niveau);
+  const inactifsCourants = classes.find((c) => c.code_etablissement === code)?.inactifs ?? [];
   const message = redigerMessage(typeMessage, destinataire, {
     niveau,
     notion: notion.trim(),
@@ -324,6 +325,11 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
               )}
             </div>
             <div>
+              {typeMessage === "relance" && inactifsCourants.length > 0 && (
+                <p className="mb-2 rounded-xl bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 ring-1 ring-amber-200">
+                  À envoyer à ({inactifsCourants.length}) : {inactifsCourants.map((e) => e.nom).join(", ")}
+                </p>
+              )}
               <textarea
                 id="message-pronote-texte"
                 readOnly
