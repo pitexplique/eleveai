@@ -74,7 +74,7 @@ function lettreRd11PE(c,L,x,y,{ok=0,r=32}={}){ halo_RD(c,x,y,r*1.6,ok);
 const clignoteRd11=T=>.45+.55*(.5+.5*Math.sin(T*9));
 
 FILMS['tracer']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':9.535,'01-deux-points':5.845,'02-regle':8.115,'03-longueur':10.04,'04-question':20.01,'04b-reponse':8.07,
     '05-question':9.43,'05b-reponse':9.15,'06-appris':10.28,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-deux-points':1.2,'02-regle':1.2,'03-longueur':1.4,
@@ -196,7 +196,7 @@ FILMS['tracer']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[['sur le 10',tqa('A',2),tqa('dix')],['sur le 8',tqa('B',2),tqa('huit')],['sur le 9',tqa('C'),tqa('neuf',2)]],
       tete:[[r1+.1,'Réponse '],[tC1r,'C !']],
-      reponse:[ra('Le zéro au départ,'),ra('et B sur le neuf :'),ra('de zéro à neuf,'),ra('il y a neuf centimètres.')],suite:[] },
+      reponse:[ra('Le zéro au départ,'),ra(`et B sur le neuf${NBSP}:`),ra('de zéro à neuf,'),ra('il y a neuf centimètres.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2r-r2,
       phrase:phrase2,pause:pause2,
       choix:[[segA,tqb('A',2),tqb('A',2)],[segB,tqb('B',2),tqb('B',2)],[segC,tqb('C'),tqb('C')]],

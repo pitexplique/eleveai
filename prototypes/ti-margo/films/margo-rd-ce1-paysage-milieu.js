@@ -62,7 +62,7 @@ function lettreRd12PE(c,L,x,y,{ok=0,r=32}={}){ halo_RD(c,x,y,r*1.6,ok);
   ecrire(c,L,x,y+2,r*1.25,ok?'#fff':'#17452a'); }
 
 FILMS['milieu']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':10.43,'01-milieu':4.56,'02-plier':7.675,'03-mesure':8.685,'04-question':8.605,'04b-reponse':9.48,
     '05-question':17.235,'05b-reponse':7.365,'06-appris':8.33,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-milieu':1.2,'02-plier':1.2,'03-mesure':1.4,
@@ -183,7 +183,7 @@ FILMS['milieu']=function(outils){
       phrase:phrase2,pause:pause2,
       choix:[[`10${NBSP}cm`,tqb('A'),tqb('centimètres',2)],[`2${NBSP}cm`,tqb('B'),tqb('centimètres',3)],[`5${NBSP}cm`,tqb('C'),tqb('centimètres',4)]],
       tete:[[r2+.1,'Réponse '],[tC2r,'C !']],
-      reponse:[rb('Cinq plus cinq, dix :'),rb('le milieu est'),rb('à cinq centimètres'),rb('de chaque bout.')],suite:[] }
+      reponse:[rb(`Cinq plus cinq, dix${NBSP}:`),rb('le milieu est'),rb('à cinq centimètres'),rb('de chaque bout.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

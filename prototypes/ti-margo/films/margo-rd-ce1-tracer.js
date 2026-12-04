@@ -26,7 +26,7 @@ function lettreRd11E(c,L,x,y,{ok=0,r=34,gris=0}={}){ halo_RD(c,x,y,r*1.6,ok);
 function rougeRd11E(c,x,y,w,h,T){ const a=.5+.5*Math.sin(T*9); c.strokeStyle=`rgba(224,49,49,${.45+.55*a})`; c.lineWidth=6; c.beginPath(); c.roundRect(x,y,w,h,10); c.stroke(); }
 
 FILMS['tracer']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':7.685,'01-question':15.69,'01b-reponse':10.25,'02-commentaire':9.46,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);

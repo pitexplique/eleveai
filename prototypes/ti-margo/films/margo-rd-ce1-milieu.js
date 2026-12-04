@@ -42,7 +42,7 @@ function lettreRd12E(c,L,x,y,{ok=0,r=34}={}){ halo_RD(c,x,y,r*1.6,ok);
   ecrire(c,L,x,y+2,r*1.25,ok?'#fff':'#17452a'); }
 
 FILMS['milieu']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':6.4,'01-question':12.625,'01b-reponse':9.03,'02-commentaire':10.05,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -106,7 +106,7 @@ FILMS['milieu']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBSP}!`)];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   const rd=dit('01b-reponse'); rd('Réponse C !');
-  const rep=[rd('Je coupe sur le pli :'),rd("c'est le milieu."),rd('Deux morceaux pareils,'),rd('un pour ma sœur,'),rd(`un pour moi${NBSP}!`)];
+  const rep=[rd(`Je coupe sur le pli${NBSP}:`),rd("c'est le milieu."),rd('Deux morceaux pareils,'),rd('un pour ma sœur,'),rd(`un pour moi${NBSP}!`)];
   const sv=x=>`<svg width="150" height="44" viewBox="0 0 150 44" style="vertical-align:middle"><rect x="5" y="12" width="140" height="20" fill="#e03131"/><line x1="75" y1="12" x2="75" y2="32" stroke="#490a0a" stroke-width="2" stroke-dasharray="4 3"/><line x1="${x}" y1="4" x2="${x}" y2="40" stroke="#212529" stroke-width="4"/></svg>`;
   const miniC=`<svg width="330" height="200" viewBox="0 0 330 200"><rect x="15" y="70" width="300" height="60" fill="#e03131"/><line x1="165" y1="60" x2="165" y2="140" stroke="#ffd43b" stroke-width="8" stroke-dasharray="12 8"/><text x="165" y="45" font-family="Segoe UI" font-weight="900" font-size="44" fill="#e67700" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,q-.3,'Où est<br>le milieu&nbsp;?',miniC);

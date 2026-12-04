@@ -38,7 +38,7 @@ function cahierRd10E(c){ c.fillStyle='#c08552'; c.fillRect(0,0,1056,720);
   c.strokeStyle='#ffa8a8'; c.lineWidth=3; c.beginPath(); c.moveTo(220,40); c.lineTo(220,680); c.stroke(); }
 
 FILMS['alignement']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':8.555,'01-question':10.9,'01b-reponse':6.79,'02-commentaire':10.27,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.6,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -56,14 +56,14 @@ FILMS['alignement']=function(outils){
   const finTitre=tEn0-.3;
   const ORANGE='#e67700', ROSE='#c2255c';
   /* les deux plots, puis les trois places : B dans le prolongement */
-  const P1=[300,560], P2=[560,450], d=[P2[0]-P1[0],P2[1]-P1[1]];
-  const PB=[P2[0]+d[0]*1.25,P2[1]+d[1]*1.25], PA=[PB[0]-30,PB[1]+105], PC=[620,650];
+  const P1=[180,600], P2=[450,500], d=[P2[0]-P1[0],P2[1]-P1[1]];
+  const PB=[P2[0]+d[0]*1.3,P2[1]+d[1]*1.3], PA=[680,250], PC=[940,580];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : trois croix sur le cahier */
       cahierRd10E(c);
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,530,110,64*zoom(T,tToiC,.4),ROSE);
-      [[330,520],[530,420],[730,320]].forEach(([x,y],k)=>{ if(T>=tCroixC-.3+k*.15) pointRD(c,x,y,{r:22,z:zoom(T,tCroixC-.3+k*.15,.5)}); });
+      [[330,520],[530,420],[730,320]].forEach(([x,y],k)=>{ if(T>=tCroixC-.3+k*.15) pointRD(c,x,y,{r:30,z:zoom(T,tCroixC-.3+k*.15,.5)}); });
       if(T>=tOutil) rondNombreE(c,'?',800,560,62,{z:zoom(T,tOutil,.5),coul:ORANGE});
       tab.maj(); return; }
 
@@ -86,14 +86,14 @@ FILMS['alignement']=function(outils){
   }
 
   const qd=dit('01-question');
-  qd('Question !'); const phraseQ=[qd('Où dois-je poser mon plot,'),qd(`pour qu'il soit aligné`),qd(`avec les deux autres${NBSP}?`)];
+  qd('Question !'); const phraseQ=[qd('Où dois-je'),qd('poser mon plot,'),qd(`pour qu'il soit aligné`),qd(`avec les deux autres${NBSP}?`)];
   qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBSP}!`)];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   const rd=dit('01b-reponse'); rd('Réponse B !');
-  const rep=[rd('Je pose un long bâton'),rd('bien droit sur les deux plots :'),rd(`il passe par B. Aligné${NBSP}!`)];
+  const rep=[rd('Je pose un long bâton'),rd('bien droit'),rd(`sur les deux plots${NBSP}:`),rd(`il passe par B. Aligné${NBSP}!`)];
   /* les choix : le petit plan du gymnase, la place du choix en couleur */
-  const k=.13, sx=x=>((x-230)*k).toFixed(1), sy=y=>((y-200)*k).toFixed(1);
-  const svgPlace=(P,coul)=>`<svg width="104" height="64" viewBox="0 0 104 64" style="vertical-align:middle"><rect x="0" y="0" width="104" height="64" rx="8" fill="#f3d9a4"/>`+
+  const k=.11, sx=x=>((x-130)*k).toFixed(1), sy=y=>((y-175)*k).toFixed(1);
+  const svgPlace=(P,coul)=>`<svg width="180" height="111" viewBox="0 0 104 64" style="vertical-align:middle"><rect x="0" y="0" width="104" height="64" rx="8" fill="#f3d9a4"/>`+
     [P1,P2].map(p=>`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="7" fill="#fd7e14"/>`).join('')+`<circle cx="${sx(P[0])}" cy="${sy(P[1])}" r="8" fill="${coul}" stroke="#212529" stroke-width="2"/></svg>`;
   const miniC=`<svg width="330" height="250" viewBox="0 0 330 250"><rect width="330" height="250" rx="22" fill="#e8b04a"/>`+
     `<line x1="20" y1="215" x2="310" y2="60" stroke="#8a5a2b" stroke-width="12" stroke-linecap="round"/>`+

@@ -55,7 +55,7 @@ function droiteRd9PE(c,x1,x2,y,ext,{coul='#f8f9fa',lw=12,points=0,lueur=0}={}){ 
   if(points>0){ c.fillStyle=coul; c.globalAlpha=Math.min(1,points); for(const [p,sg] of [[a,-1],[b,1]]) for(let k=1;k<=3;k++){ c.beginPath(); c.arc(p+sg*k*lw*2.2,y,lw*.5,0,7); c.fill(); } c.globalAlpha=1; } }
 
 FILMS['segment']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':9.135,'01-point':6.805,'02-segment':8.65,'03-droite':9.455,'04-question':8.2,'04b-reponse':9.365,
     '05-question':15.01,'05b-reponse':6.8,'06-appris':9.83,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-point':1.2,'02-segment':1.2,'03-droite':1.4,
@@ -79,7 +79,7 @@ FILMS['segment']=function(outils){
   const mA=(w,n=1)=>mot('06-appris',w,n), tCroixA=mA('croix'), tSegA=mA('segment'), tArrA=mA("s'arrête"), tDroiteA=mA('droite'), tContA=mA('continue');
   const finTitre=tPaulo0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', JAUNE='#ffd43b', BLANC='#f8f9fa';
-  const TIRETS=[[40,125],[155,240],[270,355],[385,470]];
+  const TIRETS=[[20,100],[150,230],[280,360],[410,490]];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
@@ -96,7 +96,7 @@ FILMS['segment']=function(outils){
     if(T>=q2){ /* question 2 : les tirets du milieu de la route */
       routeRd9PE(c,{yH:220,yB:560}); const enR=T>=r2;
       TIRETS.forEach(([a,b],k)=>{ const l=enR&&T>=tCompte[k]?1:0;
-        segmentRD(c,a,390,b,390,{coul:BLANC,lw:16,bouts:enR&&T>=tBouts2r,lueur:l});
+        segmentRD(c,a,390,b,390,{coul:BLANC,lw:18,bouts:enR&&T>=tBouts2r,lueur:l});
         if(enR&&T>=tCompte[k]) rondNombreE(c,String(k+1),(a+b)/2,300,40,{z:zoom(T,tCompte[k],.5),coul:JAUNE}); });
       if(!enR&&T>=tComb2q) rondNombreE(c,'?',255,650,50,{z:zoom(T,tComb2q,.5),coul:ORANGE});
       if(enR&&T>=tCompte[3]+.4) etiquetteME(c,'4 segments',255,650,58,{z:zoom(T,tCompte[3]+.4,.45),coul:ROSE,lueur:1});
@@ -108,7 +108,7 @@ FILMS['segment']=function(outils){
       pointRD(c,160,130,{r:18,coul:BLANC}); pointRD(c,440,130,{r:18,coul:BLANC});
       segmentRD(c,160,130,440,130,{coul:BLANC,lw:9,bouts:false,lueur:enR&&T>=tBouts1r&&T<tB1r?1:0});
       if(enR&&T>=tBouts1r&&T<tB1r) for(const x of [160,440]) halo_RD(c,x,130,40,1);
-      droiteRd9PE(c,180,400,340,45,{lw:9,points:1,lueur:enR&&T>=tB1r&&T<tC1r?1:0});
+      droiteRd9PE(c,190,385,340,40,{lw:9,points:1,lueur:enR&&T>=tB1r&&T<tC1r?1:0});
       pointRD(c,290,550,{r:20,coul:BLANC,lueur:enR&&T>=tC1r?1:0});
       if(enR&&T>=tA1r) ecrire(c,'segment',300,205,44*zoom(T,tA1r,.4),JAUNE);
       if(enR&&T>=tDroite1r) ecrire(c,'droite',300,415,44*zoom(T,tDroite1r,.4),CRAIE.r2);
@@ -159,25 +159,25 @@ FILMS['segment']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Lequel est'),qa(`un segment${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb('Question !'); const phrase2=[qb('Au milieu de la route,'),qb('Paulo a peint des tirets.'),qb('Combien de segments'),qb(`vois-tu${NBSP}?`)];
+  qb('Question !'); const phrase2=[qb('Au milieu de la route,'),qb('Paulo a peint'),qb('des tirets.'),qb('Combien de segments'),qb(`vois-tu${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const svgX=(x,y)=>`<path d="M${x-9} ${y-9}L${x+9} ${y+9}M${x+9} ${y-9}L${x-9} ${y+9}" stroke="#212529" stroke-width="5" stroke-linecap="round"/>`;
-  const svgSeg=`<svg width="150" height="50" viewBox="0 0 150 50" style="vertical-align:middle">${svgX(20,25)}${svgX(130,25)}<line x1="20" y1="25" x2="130" y2="25" stroke="#212529" stroke-width="5"/></svg>`;
-  const svgDr=`<svg width="150" height="50" viewBox="0 0 150 50" style="vertical-align:middle"><line x1="22" y1="25" x2="128" y2="25" stroke="#212529" stroke-width="5" stroke-linecap="round"/>${[6,14,136,144].map(x=>`<circle cx="${x}" cy="25" r="3" fill="#212529"/>`).join('')}</svg>`;
-  const svgPt=`<svg width="150" height="50" viewBox="0 0 150 50" style="vertical-align:middle">${svgX(75,25)}</svg>`;
+  const svgSeg=`<svg width="255" height="85" viewBox="0 0 150 50" style="vertical-align:middle">${svgX(20,25)}${svgX(130,25)}<line x1="20" y1="25" x2="130" y2="25" stroke="#212529" stroke-width="5"/></svg>`;
+  const svgDr=`<svg width="255" height="85" viewBox="0 0 150 50" style="vertical-align:middle"><line x1="22" y1="25" x2="128" y2="25" stroke="#212529" stroke-width="5" stroke-linecap="round"/>${[6,14,136,144].map(x=>`<circle cx="${x}" cy="25" r="3" fill="#212529"/>`).join('')}</svg>`;
+  const svgPt=`<svg width="255" height="85" viewBox="0 0 150 50" style="vertical-align:middle">${svgX(75,25)}</svg>`;
   const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse B !');
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1r-r1,
       phrase:phrase1,pause:pause1,
       choix:[[svgSeg,tqa('A'),tqa('A')],[svgDr,tqa('B'),tqa('B')],[svgPt,tqa('C'),tqa('C')]],
       tete:[[r1+.1,'Réponse '],[tA1r,'A !']],
-      reponse:[ra(`Il s'arrête à ses deux bouts.`),ra('Le B continue :'),ra(`c'est une droite.`),ra(`Le C, c'est un point.`)],suite:[] },
+      reponse:[ra(`Il s'arrête`),ra(`à ses deux bouts.`),ra(`Le B continue${NBSP}:`),ra(`c'est une droite.`),ra(`Le C, c'est un point.`)],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:1,tBon:tB2r-r2,
       phrase:phrase2,pause:pause2,
       choix:[['3',tqb('A'),tqb('trois')],['4',tqb('B'),tqb('quatre')],['1',tqb('C'),tqb('un')]],
       tete:[[r2+.1,'Réponse '],[tB2r,'B !']],
-      reponse:[rb('Chaque tiret s\'arrête'),rb('à ses deux bouts :'),rb('un, deux, trois,'),rb('quatre segments.')],suite:[] }
+      reponse:[rb('Chaque tiret s\'arrête'),rb(`à ses deux bouts${NBSP}:`),rb('un, deux, trois,'),rb('quatre segments.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

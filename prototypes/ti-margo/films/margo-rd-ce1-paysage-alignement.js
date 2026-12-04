@@ -79,7 +79,7 @@ function ecartRd10PE(c,x1,y1,x2,y2,T){ const a=.5+.5*Math.sin(T*9); c.save(); c.
 const projRd10=(P,A,B)=>{ const dx=B[0]-A[0], dy=B[1]-A[1], t=((P[0]-A[0])*dx+(P[1]-A[1])*dy)/(dx*dx+dy*dy); return [A[0]+dx*t,A[1]+dy*t]; };
 
 FILMS['alignement']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':7.87,'01-aligne':4.365,'02-regle':13.41,'03-ficelle':8.345,'04-question':12.0,'04b-reponse':9.125,
     '05-question':9.495,'05b-reponse':11.68,'06-appris':9.77,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-aligne':1.2,'02-regle':1.2,'03-ficelle':1.4,
@@ -90,7 +90,7 @@ FILMS['alignement']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:44px!important;line-height:1.1;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tRose0=m0('Rose'), tPiq0=m0('piquets'), tAl0=m0('alignés');
   const m1=(w,n=1)=>mot('01-aligne',w,n), tAl1=m1('alignés'), tLigne1=m1('ligne'), tTous1=m1('tous');
@@ -108,8 +108,8 @@ FILMS['alignement']=function(outils){
   /* 02 : deux trios, l'un aligné, l'autre pas (le 3e est 34 px sous la droite) */
   const T1=[[60,470],[250,380],[440,290]], T2=[[600,470],[790,380],[980,324]];
   /* 04 : les piquets (bases), la ficelle et les trois places */
-  const K1=[70,600], K2=[250,500], dK=[K2[0]-K1[0],K2[1]-K1[1]], FIN_F=[K1[0]+dK[0]*2.3,K1[1]+dK[1]*2.3];
-  const QC=[K1[0]+dK[0]*1.95,K1[1]+dK[1]*1.95], QA=[300,400], QB=[380,500], LET=[[300,335],[380,565],[478,350]];
+  const K1=[60,640], K2=[230,540], dK=[K2[0]-K1[0],K2[1]-K1[1]], FIN_F=[K1[0]+dK[0]*2.3,K1[1]+dK[1]*2.3];
+  const QC=[K1[0]+dK[0]*1.95,K1[1]+dK[1]*1.95], QA=[330,360], QB=[420,545], LET=[[330,292],[420,615],[462,492]];
   /* 05 : trois groupes de trois points, en pente douce */
   const GR=[[[110,190],[270,145],[430,100]],[[110,410],[270,345],[430,320]],[[110,640],[270,530],[430,595]]];
 
@@ -148,8 +148,8 @@ FILMS['alignement']=function(outils){
       for(const [P,L,k] of [[QA,'A',0],[QB,'B',1],[QC,'C',2]]){
         const ok=enR&&k===2&&T>=tC1r;
         if(ok) piquetRd10PE(c,...P,{z:entreE(T,tC1r,tC1r+.5),lueur:T<tAl1r+.6?1:0});
-        else { c.fillStyle='#5c3d1e'; c.beginPath(); c.ellipse(P[0],P[1],20,8,0,0,7); c.fill(); }
-        lettreRd10PE(c,L,...LET[k],{ok:ok?1:0,r:28,z:!enR?zoom(T,[tAq,tBq,tCq][k],.5):1});
+        else { c.fillStyle='#5c3d1e'; c.beginPath(); c.ellipse(P[0],P[1],30,12,0,0,7); c.fill(); }
+        lettreRd10PE(c,L,...LET[k],{ok:ok?1:0,r:36,z:!enR?zoom(T,[tAq,tBq,tCq][k],.5):1});
         if(enR&&k<2&&T>=tA1r){ const p=projRd10(P,K1,FIN_F); ecartRd10PE(c,...P,...p,T); } }
       if(!enR&&T>=tTrois1q) rondNombreE(c,'?',460,660,40,{z:zoom(T,tTrois1q,.5),coul:ORANGE});
       if(enR&&T>=tAl1r) etiquetteME(c,'alignés',140,690,46,{z:zoom(T,tAl1r,.45),coul:VERT,lueur:1});
@@ -199,29 +199,29 @@ FILMS['alignement']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Où Rose doit-elle planter'),qa('le troisième piquet,'),qa(`pour qu'il soit aligné`),qa(`avec les deux autres${NBSP}?`)];
+  qa('Question !'); const phrase1=[qa('Où Rose doit-elle'),qa('planter le troisième'),qa(`piquet, pour qu'il`),qa('soit aligné avec'),qa(`les deux autres${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
   qb('Question !'); const phrase2=[qb('Dans quel groupe'),qb('les trois points'),qb(`sont-ils alignés${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse C !'); const rb=dit('05b-reponse'); rb('Réponse A !');
   /* les choix : un petit dessin de chaque place, ou de chaque groupe */
-  const sv=(inner)=>`<svg width="120" height="64" viewBox="0 0 120 64" style="vertical-align:middle"><rect width="120" height="64" rx="8" fill="#e9d5a8"/>${inner}</svg>`;
-  const k1=.27, X1=x=>((x-50)*k1).toFixed(1), Y1=y=>((y-370)*k1+8).toFixed(1);
+  const sv=(inner,h=64)=>`<svg width="${h>64?150:210}" height="${h>64?125:112}" viewBox="0 0 120 ${h}" style="vertical-align:middle"><rect width="120" height="${h}" rx="8" fill="#e9d5a8"/>${inner}</svg>`;
+  const k1=.25, X1=x=>((x-40)*k1).toFixed(1), Y1=y=>((y-290)*k1+4).toFixed(1);
   const placeSvg=(P,coul)=>sv(`<line x1="${X1(K1[0])}" y1="${Y1(K1[1])}" x2="${X1(FIN_F[0])}" y2="${Y1(FIN_F[1])}" stroke="#fff" stroke-width="3"/>`+
-    [K1,K2].map(p=>`<circle cx="${X1(p[0])}" cy="${Y1(p[1])}" r="6" fill="#8a5a2b"/>`).join('')+`<circle cx="${X1(P[0])}" cy="${Y1(P[1])}" r="7" fill="${coul}" stroke="#212529" stroke-width="2"/>`);
+    [K1,K2].map(p=>`<circle cx="${X1(p[0])}" cy="${Y1(p[1])}" r="6" fill="#8a5a2b"/>`).join('')+`<circle cx="${X1(P[0])}" cy="${Y1(P[1])}" r="7" fill="${coul}" stroke="#212529" stroke-width="2"/>`,100);
   const grSvg=G=>sv(G.map(([x,y])=>{ const X=((x-90)*.27).toFixed(1), Y=((y-G[0][1])*.27+46).toFixed(1); return `<path d="M${X-6} ${Y-6}L${+X+6} ${+Y+6}M${+X+6} ${Y-6}L${X-6} ${+Y+6}" stroke="#212529" stroke-width="3.5" stroke-linecap="round"/>`; }).join(''));
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1r-r1,
       phrase:phrase1,pause:pause1,
       choix:[[placeSvg(QA,'#e03131'),tqa('A'),tqa('A')],[placeSvg(QB,'#1c7ed6'),tqa('B'),tqa('B')],[placeSvg(QC,'#2f9e44'),tqa('C'),tqa('C')]],
       tete:[[r1+.1,'Réponse '],[tC1r,'C !']],
-      reponse:[ra('Le piquet C touche'),ra('la ficelle tendue :'),ra('les trois sont alignés.'),ra('A et B en sont'),ra('un peu écartés.')],suite:[] },
+      reponse:[ra('Le piquet C touche'),ra(`la ficelle tendue${NBSP}:`),ra('les trois sont alignés.'),ra('A et B en sont'),ra('un peu écartés.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2r-r2,
       phrase:phrase2,pause:pause2,
       choix:[[grSvg(GR[0]),tqb('A'),tqb('A')],[grSvg(GR[1]),tqb('B'),tqb('B')],[grSvg(GR[2]),tqb('C'),tqb('C')]],
       tete:[[r2+.1,'Réponse '],[tA2r,'A !']],
-      reponse:[rb('La règle touche'),rb('les trois points du groupe A.'),rb('Dans le B, le point du milieu'),rb('est un peu au-dessus.'),rb('Dans le C,'),rb('ils font un triangle.')],suite:[] }
+      reponse:[rb('La règle touche'),rb('les trois points'),rb('du groupe A.'),rb('Dans le B, le point'),rb('du milieu est'),rb('un peu au-dessus.'),rb('Dans le C,'),rb('ils font un triangle.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

@@ -28,7 +28,7 @@ function nonRd13E(c,x,y,r=30,z=1){ if(z<=0) return; r*=Math.min(1.2,z); c.fillSt
   c.lineWidth=9; c.lineCap='round'; c.beginPath(); c.moveTo(x-r*.6,y-r*.6); c.lineTo(x+r*.6,y+r*.6); c.moveTo(x+r*.6,y-r*.6); c.lineTo(x-r*.6,y+r*.6); c.stroke(); }
 
 FILMS['droite-defi']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':8.36,'01-question':13.425,'01b-reponse':7.835,'02-commentaire':8.575,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -80,7 +80,7 @@ FILMS['droite-defi']=function(outils){
   qd.jusque('Mets'); const pauseQ=[qd(`Mets pause, et choisis${NBSP}!`)];
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   const rd=dit('01b-reponse'); rd('Réponse B !');
-  const rep=[rd('Ma règle touche'),rd('les deux étoiles :'),rd('elle ne peut plus tourner.'),rd(`Une seule droite${NBSP}!`)];
+  const rep=[rd('Ma règle touche'),rd(`les deux étoiles${NBSP}:`),rd('elle ne peut plus tourner.'),rd(`Une seule droite${NBSP}!`)];
 
   const st=(x,y,r)=>{ let p=''; for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, rr=k%2?r*.45:r; p+=(k?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1); } return `<path d="${p}Z" fill="#fcc419" stroke="#e67700" stroke-width="3"/>`; };
   const miniC=`<svg width="330" height="230" viewBox="0 0 330 230"><rect width="330" height="230" rx="20" fill="#fffdf5"/><line x1="10" y1="200" x2="320" y2="30" stroke="#1c7ed6" stroke-width="6"/>${st(80,172,30)}${st(250,79,30)}</svg>`;

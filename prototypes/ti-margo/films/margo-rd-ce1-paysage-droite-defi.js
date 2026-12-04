@@ -74,7 +74,7 @@ function lettreRd13PE(c,L,x,y,{ok=0,r=32}={}){ halo_RD(c,x,y,r*1.6,ok);
   ecrire(c,L,x,y+2,r*1.25,ok?'#fff':'#17452a'); }
 
 FILMS['droite-defi']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':10.725,'01-une-droite':9.475,'02-un-point':5.975,'03-milieu':14.705,'04-question':19.225,'04b-reponse':8.185,
     '05-question':18.535,'05b-reponse':11.48,'06-appris':10.46,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-une-droite':1.2,'02-un-point':1.2,'03-milieu':1.4,
@@ -199,12 +199,12 @@ FILMS['droite-defi']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[[`30${NBSP}cm`,tqa('A'),tqa('centimètres',2)],[`60${NBSP}cm`,tqa('B'),tqa('centimètres',3)],[`15${NBSP}cm`,tqa('C'),tqa('centimètres',4)]],
       tete:[[r1+.1,'Réponse '],[tB1r,'B !']],
-      reponse:[ra('Le milieu coupe la barre'),ra('en deux morceaux pareils :'),ra('trente plus trente,'),ra('soixante centimètres.')],suite:[] },
+      reponse:[ra('Le milieu coupe la barre'),ra(`en deux morceaux pareils${NBSP}:`),ra('trente plus trente,'),ra('soixante centimètres.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2r-r2,
       phrase:phrase2,pause:pause2,
       choix:[['3',tqb('A'),tqb('trois',2)],['2',tqb('B'),tqb('deux')],['6',tqb('C'),tqb('six')]],
       tete:[[r2+.1,'Réponse '],[tA2r,'A !']],
-      reponse:[rb('Une barre du premier'),rb('au deuxième trou,'),rb('une du deuxième au troisième,'),rb('une du troisième au premier :'),rb('trois segments.'),rb(`Ils forment un triangle${NBSP}!`)],suite:[] }
+      reponse:[rb('Une barre du premier'),rb('au deuxième trou,'),rb('une du deuxième au troisième,'),rb(`une du troisième au premier${NBSP}:`),rb('trois segments.'),rb(`Ils forment un triangle${NBSP}!`)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 

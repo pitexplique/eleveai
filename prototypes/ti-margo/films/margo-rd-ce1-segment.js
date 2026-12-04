@@ -34,7 +34,7 @@ function cordeRd9E(c,x1,x2,y,{lw=9,lueur=0}={}){ if(lueur>0){ c.strokeStyle=`rgb
   c.strokeStyle='#adb5bd'; c.lineWidth=2; c.setLineDash([6,10]); c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke(); c.setLineDash([]); }
 
 FILMS['segment']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':6.525,'01-question':13.23,'01b-reponse':9.175,'02-commentaire':7.61,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -66,7 +66,7 @@ FILMS['segment']=function(outils){
     jardinRd9E(c,T);
     if(T>=r){ /* la réponse : la corde s'arrête aux deux poteaux */
       if(T>=tDroiteR){ /* une droite, elle, ne s'arrêterait jamais : on la voit filer, en bleu pâle */
-        c.save(); c.globalAlpha=.75; segmentRD(c,X1,YC,X2,YC,{u:douxE(entreE(T,tDroiteR,tJamais+.3)),coul:BLEU,lw:7,droite:true,deb:120}); c.restore(); }
+        segmentRD(c,X1,YC,X2,YC,{u:douxE(entreE(T,tDroiteR,tJamais+.3)),coul:BLEU,lw:10,droite:true,deb:66}); }
       poteauRd9E(c,X1,YC,640,{lueur:T>=tArr?1:0}); poteauRd9E(c,X2,YC,640,{lueur:T>=tArr?1:0});
       cordeRd9E(c,X1,X2,YC,{lw:12,lueur:T>=tSegR&&T<tDroiteR?1:0});
       if(T>=tSegR) etiquetteME(c,'un segment',528,420,70,{z:zoom(T,tSegR,.45),coul:ROSE,lueur:T<tDroiteR?1:0});
