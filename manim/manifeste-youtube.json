@@ -146766,6 +146766,1294 @@
         "art-design",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "6e-circonscrit-concourantes",
+      "pas_avant": "2028-03-09",
+      "notionId": "cercle_circonscrit",
+      "microId": "circonscrit_concourantes",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes.mp4",
+      "miniature": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes.png",
+      "titre": "Les trois médiatrices d'un triangle : un seul point commun — épisode 1 · Maths 6e",
+      "accroche": "Nina est animatrice de colonie. Trois tentes A, B et C forment un triangle : elle veut planter le mât du drapeau à la même distance des trois tentes.\n\nDans cette vidéo :\n• à égale distance de A et de B : sur la médiatrice de [AB]\n• les médiatrices de [AB] et de [BC] se coupent en O : OA = OB et OB = OC\n• donc OA = OC : O est aussi sur la médiatrice de [AC] ; les trois médiatrices sont concourantes\n• le piège : O n'est pas toujours dans le triangle ; si un angle est très ouvert, O est dehors\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : le mât est à 12 m de la tente A, et Nina tend une corde du mât jusqu'à chacune des 3 tentes : combien de mètres de corde en tout ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_concourantes&display=simple\n\n📐 Épisode 1 de la série Cercle circonscrit d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les trois médiatrices d'un triangle"
+        ],
+        [
+          "00:20",
+          "À égale distance de A et B"
+        ],
+        [
+          "00:30",
+          "Deux médiatrices, un point O"
+        ],
+        [
+          "00:43",
+          "Concourantes"
+        ],
+        [
+          "00:55",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Le piège"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:09",
+          "À toi de jouer"
+        ],
+        [
+          "02:25",
+          "Correction"
+        ],
+        [
+          "02:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "médiatrices d'un triangle",
+        "concourantes",
+        "cercle circonscrit",
+        "égale distance",
+        "triangle",
+        "colonie",
+        "animatrice",
+        "cercle circonscrit",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:55",
+          "question": "Que font les trois médiatrices d'un triangle ?",
+          "choix": [
+            "elles sont parallèles",
+            "elles se coupent en 3 points différents",
+            "elles se coupent en un même point"
+          ],
+          "reponse": 2,
+          "explication": "Les trois médiatrices sont concourantes : elles passent toutes par le même point."
+        },
+        {
+          "t": "01:37",
+          "question": "O est le point commun des médiatrices du triangle ABC. OA = 5 m. Combien mesure OC ?",
+          "choix": [
+            "5 m",
+            "10 m",
+            "2,5 m"
+          ],
+          "reponse": 0,
+          "explication": "O est à égale distance des trois sommets : OC = OA = 5 m."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "6e-circonscrit-concourantes-short",
+      "pas_avant": "2028-03-09",
+      "notionId": "cercle_circonscrit",
+      "microId": "circonscrit_concourantes",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-circonscrit-concourantes",
+      "fichier": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes-short.mp4",
+      "miniature": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes-short-miniature.png",
+      "titre": "À égale distance de 3 copains : 2 ou 3 médiatrices ? — 6e #Shorts",
+      "accroche": "Trois copains, A, B et C, jouent au loup. Ti Margo veut se placer à la même distance des trois : il trace la médiatrice de [AB], puis celle de [BC]… Elles se croisent ! Il lui faut sûrement la troisième, pour être sûr ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : O est le point commun des médiatrices d'un triangle ABC et OA = 7 cm. Combien mesure OB ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_concourantes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #cerclecirconscrit #6e",
+      "tags": [
+        "médiatrices d'un triangle",
+        "concourantes",
+        "égale distance",
+        "loup",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "cercle circonscrit",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:19",
+          "question": "Pour trouver le point à égale distance des trois copains, combien de médiatrices faut-il tracer, au minimum ?",
+          "choix": [
+            "3 médiatrices",
+            "2 médiatrices",
+            "1 seule médiatrice"
+          ],
+          "reponse": 1,
+          "explication": "Deux médiatrices suffisent. La troisième passe forcément par le même point : elles sont concourantes."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "sport"
+      ]
+    },
+    {
+      "id": "6e-circonscrit-construire",
+      "pas_avant": "2028-03-10",
+      "notionId": "cercle_circonscrit",
+      "microId": "circonscrit_construire",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire.mp4",
+      "miniature": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire.png",
+      "titre": "Construire le cercle circonscrit à un triangle — épisode 2 · Maths 6e",
+      "accroche": "Gabin est paysagiste. Trois rosiers A, B et C sont déjà plantés : il veut une bordure ronde qui passe par les trois.\n\nDans cette vidéo :\n• étapes 1 et 2 : on trace les médiatrices de [AB] et de [BC] ; elles se coupent en O, le centre\n• étapes 3 et 4 : on pique le compas en O, on l'écarte jusqu'à A (OA = 4 m), et on trace le cercle : il passe par A, B et C\n• le cercle circonscrit au triangle ABC : son centre est le point commun des médiatrices, son rayon OA = OB = OC\n• le piège : le centre n'est pas un point au hasard ; piqué ailleurs qu'en O, le cercle rate au moins un sommet\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : le rayon de la bordure mesure 4 m, et Gabin trace une allée droite d'un bord à l'autre en passant par le centre O : combien mesure l'allée ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_construire&display=simple\n\n📐 Épisode 2 de la série Cercle circonscrit d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le cercle circonscrit à un triangle"
+        ],
+        [
+          "00:20",
+          "Deux médiatrices, le centre"
+        ],
+        [
+          "00:30",
+          "Le compas"
+        ],
+        [
+          "00:46",
+          "Le cercle circonscrit"
+        ],
+        [
+          "00:58",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Le piège"
+        ],
+        [
+          "01:42",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "À toi de jouer, correction"
+        ],
+        [
+          "02:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle circonscrit",
+        "construction",
+        "médiatrice",
+        "compas",
+        "centre du cercle",
+        "rayon",
+        "paysagiste",
+        "cercle circonscrit",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:58",
+          "question": "Le centre O est trouvé. Jusqu'où écarte-t-on le compas ?",
+          "choix": [
+            "jusqu'au milieu d'un côté",
+            "jusqu'à un sommet du triangle",
+            "de la longueur d'un côté"
+          ],
+          "reponse": 1,
+          "explication": "Le cercle doit passer par les sommets : le rayon va du centre O jusqu'à un sommet."
+        },
+        {
+          "t": "01:42",
+          "question": "Le rayon du cercle circonscrit au triangle ABC mesure 6 cm. Combien mesure OB ?",
+          "choix": [
+            "3 cm",
+            "12 cm",
+            "6 cm"
+          ],
+          "reponse": 2,
+          "explication": "B est sur le cercle : OB est un rayon, 6 cm."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-circonscrit-construire-short",
+      "pas_avant": "2028-03-10",
+      "notionId": "cercle_circonscrit",
+      "microId": "circonscrit_construire",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-circonscrit-construire",
+      "fichier": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire-short.mp4",
+      "miniature": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire-short-miniature.png",
+      "titre": "Un cercle par les 3 sommets : où piquer le compas ? — 6e #Shorts",
+      "accroche": "Ti Margo veut un cercle qui passe par les trois coins de son triangle. Il pique le compas au milieu du côté [AB], à vue d'œil, et il tourne… Le cercle passe par A et par B, mais il rate C !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le rayon du cercle circonscrit mesure 5 cm. Combien mesure son diamètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #cerclecirconscrit #6e",
+      "tags": [
+        "cercle circonscrit",
+        "compas",
+        "médiatrice",
+        "construction",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "cercle circonscrit",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "Où faut-il piquer le compas pour passer par les trois sommets ?",
+          "choix": [
+            "au point commun des médiatrices",
+            "au hasard dans le triangle",
+            "sur un sommet"
+          ],
+          "reponse": 0,
+          "explication": "Le point commun des médiatrices est à égale distance des trois sommets : c'est le centre du cercle circonscrit."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-circonscrit-defi",
+      "pas_avant": "2028-03-11",
+      "notionId": "cercle_circonscrit",
+      "microId": "circonscrit_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi.mp4",
+      "miniature": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi.png",
+      "titre": "Défis du cercle circonscrit : le puits et les points alignés — épisode 3 · Maths 6e",
+      "accroche": "Romane est puisatière : elle creuse des puits. Trois maisons A, B et C vont partager un seul puits, à la même distance des trois.\n\nDans cette vidéo :\n• la méthode : la médiatrice de [AB], la médiatrice de [BC], et le puits au point commun O\n• les trois maisons sont sur le cercle circonscrit de centre O : le puits est à 30 m de chacune\n• trois maisons alignées : les médiatrices sont parallèles, aucun point n'est à égale distance des trois\n• le piège : trois points alignés n'ont pas de cercle circonscrit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : le puits O est à 30 m de chaque maison, AB = 40 m, et Romane pose une clôture autour du triangle OAB : quelle est sa longueur ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_defi&display=simple\n\n📐 Épisode 3 de la série Cercle circonscrit d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Défis du cercle circonscrit"
+        ],
+        [
+          "00:21",
+          "La méthode"
+        ],
+        [
+          "00:33",
+          "Le cercle circonscrit"
+        ],
+        [
+          "00:44",
+          "Trois points alignés"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:27",
+          "Le piège"
+        ],
+        [
+          "01:38",
+          "Question 2"
+        ],
+        [
+          "02:12",
+          "À toi de jouer"
+        ],
+        [
+          "02:30",
+          "Correction"
+        ],
+        [
+          "02:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle circonscrit",
+        "médiatrice",
+        "points alignés",
+        "égale distance",
+        "défi",
+        "puits",
+        "puisatière",
+        "cercle circonscrit",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Trois maisons ne sont pas alignées. Où creuser le puits, à égale distance des trois ?",
+          "choix": [
+            "au point commun des médiatrices",
+            "au milieu de [AB]",
+            "n'importe où dans le triangle"
+          ],
+          "reponse": 0,
+          "explication": "Le point commun des médiatrices est à égale distance des trois sommets."
+        },
+        {
+          "t": "01:38",
+          "question": "Trois bornes A, B et C sont sur une même ligne droite. Peut-on tracer un cercle qui passe par les trois ?",
+          "choix": [
+            "oui, toujours",
+            "non, jamais",
+            "oui, si B est au milieu"
+          ],
+          "reponse": 1,
+          "explication": "Les médiatrices de [AB] et de [BC] sont parallèles : il n'y a pas de centre, donc pas de cercle."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "sciences"
+      ]
+    },
+    {
+      "id": "6e-circonscrit-defi-short",
+      "pas_avant": "2028-03-11",
+      "notionId": "cercle_circonscrit",
+      "microId": "circonscrit_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-circonscrit-defi",
+      "fichier": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi-short.mp4",
+      "miniature": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi-short-miniature.png",
+      "titre": "3 cailloux alignés : un cercle peut-il passer par les trois ? — 6e #Shorts",
+      "accroche": "Trois cailloux, bien alignés. Ti Margo veut tracer un cercle qui passe par les trois ! Médiatrice du premier segment, médiatrice du deuxième… Elles ne se croisent pas : pas de centre !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trois points ne sont pas alignés. Combien de cercles passent par les trois ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #cerclecirconscrit #6e",
+      "tags": [
+        "cercle circonscrit",
+        "points alignés",
+        "médiatrice",
+        "cailloux",
+        "défi",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "cercle circonscrit",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "Trois points sont alignés. Combien de cercles passent par les trois ?",
+          "choix": [
+            "un seul",
+            "deux",
+            "aucun"
+          ],
+          "reponse": 2,
+          "explication": "Les médiatrices sont parallèles : pas de centre, pas de cercle. Il faut trois points non alignés."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-symetrie-reconnaitre",
+      "pas_avant": "2028-03-12",
+      "notionId": "sym_axiale",
+      "microId": "sym_reconnaitre",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre.mp4",
+      "miniature": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre.png",
+      "titre": "Reconnaître une symétrie axiale : le test du pliage — épisode 1 · Maths 6e",
+      "accroche": "Iris est graphiste. Elle dessine un logo en forme de papillon : une aile à gauche d'une droite, une aile à droite.\n\nDans cette vidéo :\n• le pliage : on plie le long de la droite, les deux ailes se superposent exactement ; la droite est l'axe de symétrie\n• comme dans un miroir : l'aile est retournée, même forme, même taille, même distance à l'axe\n• une aile montée plus haut ne se superpose pas : ce n'est pas une symétrie\n• le piège : deux figures identiques, juste glissées, ne sont pas symétriques\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Iris dessine les lettres A, F, H, M et S : pour combien d'entre elles les moitiés gauche et droite se superposent-elles, en pliant le long d'un trait vertical ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_reconnaitre&display=simple\n\n📐 Épisode 1 de la série Symétrie axiale d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Reconnaître une symétrie axiale"
+        ],
+        [
+          "00:18",
+          "Le pliage"
+        ],
+        [
+          "00:30",
+          "Comme dans un miroir"
+        ],
+        [
+          "00:49",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Le piège"
+        ],
+        [
+          "01:37",
+          "Question 2"
+        ],
+        [
+          "02:15",
+          "À toi de jouer, correction"
+        ],
+        [
+          "02:42",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrie axiale",
+        "axe de symétrie",
+        "pliage",
+        "symétrique",
+        "miroir",
+        "logo",
+        "graphiste",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:49",
+          "question": "Comment savoir si deux figures sont symétriques par rapport à une droite ?",
+          "choix": [
+            "elles ont la même couleur",
+            "elles se superposent quand on plie le long de la droite",
+            "elles ont le même nombre de côtés"
+          ],
+          "reponse": 1,
+          "explication": "On plie le long de l'axe : si les deux figures se superposent exactement, elles sont symétriques."
+        },
+        {
+          "t": "01:37",
+          "question": "Une figure rouge ressemble à l'image d'une figure bleue, mais un sommet est décalé d'un carreau. Est-ce une symétrie ?",
+          "choix": [
+            "non, tous les points doivent se superposer",
+            "oui, presque tout se superpose",
+            "oui, si les couleurs vont bien"
+          ],
+          "reponse": 0,
+          "explication": "Un seul point décalé suffit : au pliage, la figure ne se superpose pas. Ce n'est pas une symétrie."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-symetrie-reconnaitre-short",
+      "pas_avant": "2028-03-12",
+      "notionId": "sym_axiale",
+      "microId": "sym_reconnaitre",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-symetrie-reconnaitre",
+      "fichier": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre-short.mp4",
+      "miniature": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre-short-miniature.png",
+      "titre": "Deux chaussures droites côte à côte : c'est symétrique ? — 6e #Shorts",
+      "accroche": "Ti Margo aligne ses chaussures pour la photo : deux chaussures droites, côte à côte. C'est symétrique, non ? Il plie la photo au milieu… Les pointes ne se superposent pas !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : tes deux mains, posées à plat côte à côte, sont-elles symétriques ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #6e",
+      "tags": [
+        "symétrie axiale",
+        "pliage",
+        "miroir",
+        "chaussures",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "Quelle paire est symétrique par rapport à la ligne du milieu ?",
+          "choix": [
+            "deux chaussures droites",
+            "deux chaussures gauches",
+            "une chaussure gauche et une chaussure droite"
+          ],
+          "reponse": 2,
+          "explication": "La symétrie retourne la figure, comme un miroir. Une chaussure gauche est l'image d'une chaussure droite."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-symetrie-axe",
+      "pas_avant": "2028-03-13",
+      "notionId": "sym_axiale",
+      "microId": "sym_axe",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe.mp4",
+      "miniature": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe.png",
+      "titre": "Les axes de symétrie : rectangle, carré, triangle, cercle — épisode 2 · Maths 6e",
+      "accroche": "Jules est vitrailliste : il assemble des vitraux en verre de couleur. Il cherche comment plier chaque pièce en deux moitiés pareilles.\n\nDans cette vidéo :\n• un axe de symétrie : en pliant le long de cette droite, les deux moitiés se superposent exactement\n• le rectangle : 2 axes, par les milieux des longueurs et par les milieux des largeurs\n• le carré : 4 axes ; le triangle équilatéral : 3 ; le cercle : une infinité\n• le piège : les diagonales d'un rectangle ne sont pas des axes de symétrie\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Jules a 3 pièces de verre, un carré, un triangle équilatéral et un rectangle : combien d'axes de symétrie en tout ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_axe&display=simple\n\n📐 Épisode 2 de la série Symétrie axiale d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les axes de symétrie d'une figure"
+        ],
+        [
+          "00:19",
+          "La définition, le rectangle"
+        ],
+        [
+          "00:37",
+          "Carré, triangle, cercle"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Le piège"
+        ],
+        [
+          "01:30",
+          "Question 2"
+        ],
+        [
+          "01:56",
+          "À toi de jouer"
+        ],
+        [
+          "02:11",
+          "Correction"
+        ],
+        [
+          "02:23",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "axe de symétrie",
+        "symétrie axiale",
+        "rectangle",
+        "carré",
+        "triangle équilatéral",
+        "cercle",
+        "vitrail",
+        "vitrailliste",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Combien d'axes de symétrie a un carré ?",
+          "choix": [
+            "2 axes",
+            "1 seul axe",
+            "4 axes"
+          ],
+          "reponse": 2,
+          "explication": "Les 2 droites qui passent par les milieux des côtés, et les 2 diagonales."
+        },
+        {
+          "t": "01:30",
+          "question": "Combien d'axes de symétrie a un rectangle qui n'est pas un carré ?",
+          "choix": [
+            "4 axes",
+            "2 axes",
+            "0 axe"
+          ],
+          "reponse": 1,
+          "explication": "Les 2 droites des milieux. Pas les diagonales."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "histoire-geographie"
+      ]
+    },
+    {
+      "id": "6e-symetrie-axe-short",
+      "pas_avant": "2028-03-13",
+      "notionId": "sym_axiale",
+      "microId": "sym_axe",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-symetrie-axe",
+      "fichier": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe-short.mp4",
+      "miniature": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe-short-miniature.png",
+      "titre": "Serviette pliée en diagonale : c'est un axe de symétrie ? — 6e #Shorts",
+      "accroche": "Ti Margo plie sa serviette rectangulaire le long de sa diagonale : les deux moitiés vont tomber pile l'une sur l'autre ! Raté : deux coins dépassent.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'axes de symétrie a un triangle équilatéral ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_axe&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #6e",
+      "tags": [
+        "axe de symétrie",
+        "rectangle",
+        "diagonale",
+        "serviette",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:12",
+          "question": "La diagonale d'un rectangle qui n'est pas un carré est-elle un axe de symétrie ?",
+          "choix": [
+            "non, les moitiés ne se superposent pas",
+            "oui, toujours",
+            "oui, si on plie fort"
+          ],
+          "reponse": 0,
+          "explication": "Pour un rectangle, seules les 2 droites des milieux sont des axes. Les diagonales, non."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-symetrie-point",
+      "pas_avant": "2028-03-14",
+      "notionId": "sym_axiale",
+      "microId": "sym_point",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point.mp4",
+      "miniature": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point.png",
+      "titre": "Construire le symétrique d'un point : perpendiculaire et même distance — épisode 3 · Maths 6e",
+      "accroche": "Timéo est ferronnier : il forge des portails en fer. Son portail est symétrique par rapport à la droite d ; sur son plan, une rosace A est à 3 cm de l'axe.\n\nDans cette vidéo :\n• à l'équerre : la perpendiculaire à l'axe d qui passe par A\n• on reporte la distance de l'autre côté : A' est aussi à 3 cm ; d est la médiatrice de [AA']\n• un point de l'axe est son propre symétrique\n• le piège : A' à 3 cm de l'axe, mais en biais, ce n'est pas le symétrique\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Timéo place une rosace B à 4 cm de l'axe, puis son symétrique B' : quelle distance sépare B et B' ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple\n\n📐 Épisode 3 de la série Symétrie axiale d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le symétrique d'un point"
+        ],
+        [
+          "00:23",
+          "Perpendiculaire et même distance"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Le piège"
+        ],
+        [
+          "01:35",
+          "Question 2"
+        ],
+        [
+          "02:05",
+          "À toi de jouer"
+        ],
+        [
+          "02:20",
+          "Correction"
+        ],
+        [
+          "02:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrique d'un point",
+        "symétrie axiale",
+        "perpendiculaire",
+        "équerre",
+        "médiatrice",
+        "portail",
+        "ferronnier",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Comment placer le symétrique A' du point A par rapport à la droite d ?",
+          "choix": [
+            "sur la perpendiculaire à d par A, à la même distance de d",
+            "n'importe où de l'autre côté de d",
+            "sur la droite d"
+          ],
+          "reponse": 0,
+          "explication": "Deux conditions : sur la perpendiculaire à l'axe, et à la même distance de l'axe."
+        },
+        {
+          "t": "01:35",
+          "question": "Le point M est exactement sur l'axe d. Où est son symétrique M' ?",
+          "choix": [
+            "à 1 cm de M",
+            "de l'autre côté, très loin",
+            "au même endroit que M"
+          ],
+          "reponse": 2,
+          "explication": "Un point de l'axe ne bouge pas : M' est confondu avec M."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-symetrie-point-short",
+      "pas_avant": "2028-03-14",
+      "notionId": "sym_axiale",
+      "microId": "sym_point",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-symetrie-point",
+      "fichier": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point-short.mp4",
+      "miniature": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point-short-miniature.png",
+      "titre": "Un trou à 2 cm du pli : quel écart entre les deux trous ? — 6e #Shorts",
+      "accroche": "Ti Margo plie une feuille en deux et perce un trou à 2 cm du pli. Quand il déplie, les deux trous seront à 2 cm l'un de l'autre ! Il déplie, il mesure… ce n'est pas 2 cm !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un trou est percé à 5 cm du pli. Quelle distance sépare les deux trous ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #6e",
+      "tags": [
+        "symétrique d'un point",
+        "pliage",
+        "distance",
+        "axe de symétrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "Un trou est à 2 cm du pli. Quelle distance sépare les deux trous quand on déplie ?",
+          "choix": [
+            "2 cm",
+            "4 cm",
+            "1 cm"
+          ],
+          "reponse": 1,
+          "explication": "Chaque trou est à 2 cm du pli, de chaque côté : 2 + 2 = 4 cm."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-symetrie-figure",
+      "pas_avant": "2028-03-15",
+      "notionId": "sym_axiale",
+      "microId": "sym_figure",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure.mp4",
+      "miniature": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure.png",
+      "titre": "Construire le symétrique d'une figure : point par point — épisode 4 · Maths 6e",
+      "accroche": "Lison est peintre en décor. Sur un mur, elle peint un triangle ABC à gauche d'une porte, et veut le même, retourné, à droite : l'axe d passe au milieu de la porte.\n\nDans cette vidéo :\n• les sommets : on construit A', B' et C', sur la perpendiculaire à l'axe, à la même distance\n• on relie les images : [A'B'], [B'C'], [C'A'] ; voilà le triangle symétrique\n• pour un cercle : le symétrique du centre, et le même rayon\n• le piège : on relie A' à B' parce que A est relié à B ; si on mélange les lettres, la figure est fausse\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : à gauche de la porte, Lison peint un triangle et un carré : combien de points images doit-elle construire, au minimum, pour peindre leurs symétriques ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple\n\n📐 Épisode 4 de la série Symétrie axiale d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le symétrique d'une figure"
+        ],
+        [
+          "00:21",
+          "Les sommets"
+        ],
+        [
+          "00:34",
+          "Relier, et le cercle"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:24",
+          "Le piège"
+        ],
+        [
+          "01:36",
+          "Question 2"
+        ],
+        [
+          "02:11",
+          "À toi de jouer"
+        ],
+        [
+          "02:28",
+          "Correction"
+        ],
+        [
+          "02:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrique d'une figure",
+        "symétrie axiale",
+        "triangle",
+        "cercle",
+        "construction",
+        "peintre en décor",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Pour construire le symétrique d'un triangle, que construit-on ?",
+          "choix": [
+            "seulement le symétrique d'un sommet",
+            "le symétrique du milieu d'un côté",
+            "le symétrique des 3 sommets, puis on les relie"
+          ],
+          "reponse": 2,
+          "explication": "Chaque sommet a son image. On relie les images dans le même ordre."
+        },
+        {
+          "t": "01:36",
+          "question": "On veut le symétrique d'un cercle de rayon 3 cm. Que faut-il construire ?",
+          "choix": [
+            "le symétrique du centre, et un cercle de rayon 3 cm",
+            "un cercle de rayon 6 cm",
+            "un cercle de même centre"
+          ],
+          "reponse": 0,
+          "explication": "Le centre a son image, et le rayon ne change pas : 3 cm."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-symetrie-figure-short",
+      "pas_avant": "2028-03-15",
+      "notionId": "sym_axiale",
+      "microId": "sym_figure",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-symetrie-figure",
+      "fichier": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure-short.mp4",
+      "miniature": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure-short-miniature.png",
+      "titre": "Fanion symétrique : un seul coin, et le reste à l'œil ? — 6e #Shorts",
+      "accroche": "Ti Margo dessine le symétrique de son fanion en triangle. Il place l'image d'un seul coin… et recopie le reste à l'œil ! Il plie pour vérifier : ça ne se superpose pas !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour le symétrique d'une figure à 5 sommets, combien de points images faut-il construire ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #6e",
+      "tags": [
+        "symétrique d'une figure",
+        "triangle",
+        "construction",
+        "fanion",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Pour le symétrique d'un triangle, combien de points faut-il construire ?",
+          "choix": [
+            "1 point",
+            "3 points, un par sommet",
+            "2 points"
+          ],
+          "reponse": 1,
+          "explication": "On construit l'image de chaque sommet, puis on relie. À l'œil, ça ne marche pas."
+        }
+      ],
+      "centres": [
+        "sport",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-symetrie-propriete",
+      "pas_avant": "2028-03-16",
+      "notionId": "sym_axiale",
+      "microId": "sym_propriete",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete.mp4",
+      "miniature": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete.png",
+      "titre": "Les propriétés de la symétrie axiale : ce qui est conservé — épisode 5 · Maths 6e",
+      "accroche": "Oscar est architecte. Il dessine une façade symétrique : une fenêtre à gauche de l'axe, et son image à droite.\n\nDans cette vidéo :\n• les longueurs : la fenêtre mesure 120 cm de large, son image aussi\n• les angles droits restent droits, la vitre a la même aire des deux côtés\n• trois points alignés ont des images alignées ; l'image d'une droite est une droite\n• le piège : l'image est retournée, comme dans un miroir, mais ni agrandie ni rétrécie\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : la fenêtre de gauche est un rectangle de 120 cm sur 150 cm : quel est le périmètre de la fenêtre de droite ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_propriete&display=simple\n\n📐 Épisode 5 de la série Symétrie axiale d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les propriétés de la symétrie axiale"
+        ],
+        [
+          "00:19",
+          "Les longueurs"
+        ],
+        [
+          "00:30",
+          "Angles, aires, alignement"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:21",
+          "Le piège"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:01",
+          "À toi de jouer"
+        ],
+        [
+          "02:17",
+          "Correction"
+        ],
+        [
+          "02:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrie axiale",
+        "propriétés",
+        "longueurs",
+        "angles",
+        "aires",
+        "alignement",
+        "façade",
+        "architecte",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Un segment mesure 7 cm. Combien mesure son image par la symétrie ?",
+          "choix": [
+            "14 cm",
+            "7 cm",
+            "3,5 cm"
+          ],
+          "reponse": 1,
+          "explication": "La symétrie conserve les longueurs : 7 cm."
+        },
+        {
+          "t": "01:31",
+          "question": "Un angle mesure 40°. Combien mesure son image par la symétrie axiale ?",
+          "choix": [
+            "80°",
+            "140°",
+            "40°"
+          ],
+          "reponse": 2,
+          "explication": "La symétrie conserve les angles : 40°."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "technologie-ia"
+      ]
+    },
+    {
+      "id": "6e-symetrie-propriete-short",
+      "pas_avant": "2028-03-16",
+      "notionId": "sym_axiale",
+      "microId": "sym_propriete",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-symetrie-propriete",
+      "fichier": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete-short.mp4",
+      "miniature": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete-short-miniature.png",
+      "titre": "Le symétrique d'un carré de 4 cm est-il plus grand ? — 6e #Shorts",
+      "accroche": "Ti Margo trace un carré de 4 cm de côté et construit son symétrique : il sera plus grand, c'est sûr, il est plus loin ! Il mesure le côté de l'image…\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un triangle a un périmètre de 15 cm. Quel est le périmètre de son symétrique ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_propriete&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #6e",
+      "tags": [
+        "symétrie axiale",
+        "longueurs",
+        "carré",
+        "propriétés",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:13",
+          "question": "Un carré a des côtés de 4 cm. Combien mesure un côté de son symétrique ?",
+          "choix": [
+            "4 cm",
+            "8 cm",
+            "2 cm"
+          ],
+          "reponse": 0,
+          "explication": "La symétrie conserve les longueurs. L'image est retournée, mais pas agrandie."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-symetrie-defi",
+      "pas_avant": "2028-03-17",
+      "notionId": "sym_axiale",
+      "microId": "sym_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi.mp4",
+      "miniature": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi.png",
+      "titre": "Défis de symétrie : distances, figures collées à l'axe, périmètres — épisode 6 · Maths 6e",
+      "accroche": "Mila est maçonne. Elle construit un muret le long de l'axe d'un jardin : de chaque côté, tout doit être symétrique.\n\nDans cette vidéo :\n• la distance : une jardinière à 2 m de l'axe, sa symétrique à 2 m de l'autre côté ; entre les deux, 2 + 2 = 4 m\n• une dalle de 3 m sur 2 m collée à l'axe : avec son image, un grand rectangle de 3 m sur 4 m\n• le côté collé à l'axe ne bouge pas : il est commun à la dalle et à son image\n• le piège : le périmètre du grand rectangle n'est pas 2 fois celui de la dalle\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : la dalle de 3 m sur 2 m et son image forment un grand rectangle : quel est son périmètre ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_defi&display=simple\n\n📐 Épisode 6 de la série Symétrie axiale d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Défis de symétrie"
+        ],
+        [
+          "00:18",
+          "La distance"
+        ],
+        [
+          "00:29",
+          "La dalle collée à l'axe"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:19",
+          "Le piège"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "À toi de jouer"
+        ],
+        [
+          "02:14",
+          "Correction"
+        ],
+        [
+          "02:31",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "symétrie axiale",
+        "distance à l'axe",
+        "périmètre",
+        "aire",
+        "défi",
+        "maçonne",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Un banc est à 5 m de l'axe. Quelle distance le sépare de son symétrique ?",
+          "choix": [
+            "10 m",
+            "5 m",
+            "2,5 m"
+          ],
+          "reponse": 0,
+          "explication": "Le symétrique est à 5 m de l'autre côté : 5 + 5 = 10 m."
+        },
+        {
+          "t": "01:31",
+          "question": "Un carré a une aire de 16 m². Quelle est l'aire de son symétrique ?",
+          "choix": [
+            "32 m²",
+            "16 m²",
+            "8 m²"
+          ],
+          "reponse": 1,
+          "explication": "La symétrie conserve les aires : 16 m²."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-symetrie-defi-short",
+      "pas_avant": "2028-03-17",
+      "notionId": "sym_axiale",
+      "microId": "sym_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-symetrie-defi",
+      "fichier": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi-short.mp4",
+      "miniature": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi-short-miniature.png",
+      "titre": "Un carré collé à l'axe et son image : quel périmètre ? — 6e #Shorts",
+      "accroche": "Ti Margo colle un carré de 2 cm de côté contre l'axe. Avec son image, ça fait deux carrés : le périmètre total, 2 × 8 = 16 cm ! Il fait le tour avec son doigt… le côté du milieu, il ne passe pas dessus !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un point est à 6 cm de l'axe. Quelle distance le sépare de son symétrique ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #symétrie #6e",
+      "tags": [
+        "symétrie axiale",
+        "périmètre",
+        "carré",
+        "défi",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "symétrie axiale",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:20",
+          "question": "Le carré et son image forment un rectangle de 4 cm sur 2 cm. Quel est son périmètre ?",
+          "choix": [
+            "16 cm",
+            "8 cm",
+            "12 cm"
+          ],
+          "reponse": 2,
+          "explication": "4 + 2 = 6, et 2 × 6 = 12 cm. Le côté collé à l'axe est à l'intérieur : il ne compte pas."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
     }
   ]
 }

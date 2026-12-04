@@ -23793,5 +23793,167 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=nombre_entier&microId=ce1_ordinal_suite_symboles&display=simple"
+ },
+ "6e-circonscrit-concourantes": {
+  "fichier": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes.mp4",
+  "poster": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes.png",
+  "vignette": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes.vignette.webp",
+  "titre": "Les trois médiatrices d'un triangle : un seul point commun — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_concourantes&display=simple"
+ },
+ "6e-circonscrit-concourantes-short": {
+  "fichier": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes-short.mp4",
+  "poster": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes-short-miniature.png",
+  "vignette": "6e/maths/circonscrit/01-concourantes/eleveai-maths-6e-circonscrit-concourantes-short-miniature.vignette.webp",
+  "titre": "À égale distance de 3 copains : 2 ou 3 médiatrices ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_concourantes&display=simple"
+ },
+ "6e-circonscrit-construire": {
+  "fichier": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire.mp4",
+  "poster": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire.png",
+  "vignette": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire.vignette.webp",
+  "titre": "Construire le cercle circonscrit à un triangle — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_construire&display=simple"
+ },
+ "6e-circonscrit-construire-short": {
+  "fichier": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire-short.mp4",
+  "poster": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire-short-miniature.png",
+  "vignette": "6e/maths/circonscrit/02-construire/eleveai-maths-6e-circonscrit-construire-short-miniature.vignette.webp",
+  "titre": "Un cercle par les 3 sommets : où piquer le compas ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_construire&display=simple"
+ },
+ "6e-circonscrit-defi": {
+  "fichier": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi.mp4",
+  "poster": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi.png",
+  "vignette": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi.vignette.webp",
+  "titre": "Défis du cercle circonscrit : le puits et les points alignés — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_defi&display=simple"
+ },
+ "6e-circonscrit-defi-short": {
+  "fichier": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi-short.mp4",
+  "poster": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi-short-miniature.png",
+  "vignette": "6e/maths/circonscrit/03-defi/eleveai-maths-6e-circonscrit-defi-short-miniature.vignette.webp",
+  "titre": "3 cailloux alignés : un cercle peut-il passer par les trois ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=cercle_circonscrit&microId=circonscrit_defi&display=simple"
+ },
+ "6e-symetrie-reconnaitre": {
+  "fichier": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre.mp4",
+  "poster": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre.png",
+  "vignette": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre.vignette.webp",
+  "titre": "Reconnaître une symétrie axiale : le test du pliage — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_reconnaitre&display=simple"
+ },
+ "6e-symetrie-reconnaitre-short": {
+  "fichier": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre-short.mp4",
+  "poster": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre-short-miniature.png",
+  "vignette": "6e/maths/symetrie/01-reconnaitre/eleveai-maths-6e-symetrie-reconnaitre-short-miniature.vignette.webp",
+  "titre": "Deux chaussures droites côte à côte : c'est symétrique ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_reconnaitre&display=simple"
+ },
+ "6e-symetrie-axe": {
+  "fichier": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe.mp4",
+  "poster": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe.png",
+  "vignette": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe.vignette.webp",
+  "titre": "Les axes de symétrie : rectangle, carré, triangle, cercle — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_axe&display=simple"
+ },
+ "6e-symetrie-axe-short": {
+  "fichier": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe-short.mp4",
+  "poster": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe-short-miniature.png",
+  "vignette": "6e/maths/symetrie/02-axe/eleveai-maths-6e-symetrie-axe-short-miniature.vignette.webp",
+  "titre": "Serviette pliée en diagonale : c'est un axe de symétrie ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_axe&display=simple"
+ },
+ "6e-symetrie-point": {
+  "fichier": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point.mp4",
+  "poster": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point.png",
+  "vignette": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point.vignette.webp",
+  "titre": "Construire le symétrique d'un point : perpendiculaire et même distance — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple"
+ },
+ "6e-symetrie-point-short": {
+  "fichier": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point-short.mp4",
+  "poster": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point-short-miniature.png",
+  "vignette": "6e/maths/symetrie/03-point/eleveai-maths-6e-symetrie-point-short-miniature.vignette.webp",
+  "titre": "Un trou à 2 cm du pli : quel écart entre les deux trous ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_point&display=simple"
+ },
+ "6e-symetrie-figure": {
+  "fichier": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure.mp4",
+  "poster": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure.png",
+  "vignette": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure.vignette.webp",
+  "titre": "Construire le symétrique d'une figure : point par point — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple"
+ },
+ "6e-symetrie-figure-short": {
+  "fichier": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure-short.mp4",
+  "poster": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure-short-miniature.png",
+  "vignette": "6e/maths/symetrie/04-figure/eleveai-maths-6e-symetrie-figure-short-miniature.vignette.webp",
+  "titre": "Fanion symétrique : un seul coin, et le reste à l'œil ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_figure&display=simple"
+ },
+ "6e-symetrie-propriete": {
+  "fichier": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete.mp4",
+  "poster": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete.png",
+  "vignette": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete.vignette.webp",
+  "titre": "Les propriétés de la symétrie axiale : ce qui est conservé — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_propriete&display=simple"
+ },
+ "6e-symetrie-propriete-short": {
+  "fichier": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete-short.mp4",
+  "poster": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete-short-miniature.png",
+  "vignette": "6e/maths/symetrie/05-propriete/eleveai-maths-6e-symetrie-propriete-short-miniature.vignette.webp",
+  "titre": "Le symétrique d'un carré de 4 cm est-il plus grand ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_propriete&display=simple"
+ },
+ "6e-symetrie-defi": {
+  "fichier": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi.mp4",
+  "poster": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi.png",
+  "vignette": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi.vignette.webp",
+  "titre": "Défis de symétrie : distances, figures collées à l'axe, périmètres — épisode 6 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_defi&display=simple"
+ },
+ "6e-symetrie-defi-short": {
+  "fichier": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi-short.mp4",
+  "poster": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi-short-miniature.png",
+  "vignette": "6e/maths/symetrie/06-defi/eleveai-maths-6e-symetrie-defi-short-miniature.vignette.webp",
+  "titre": "Un carré collé à l'axe et son image : quel périmètre ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_defi&display=simple"
  }
 }

@@ -4995,5 +4995,176 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "6e-circonscrit-concourantes-short": {
+    "question": [
+      "À égale distance de 3 :",
+      "combien de médiatrices ?"
+    ],
+    "calcul": [
+      [
+        "3 copains : A, B, C",
+        "blanc",
+        160
+      ],
+      [
+        "2 ou 3 médiatrices ?",
+        "jaune",
+        150
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-circonscrit-construire-short": {
+    "question": [
+      "Cercle par 3 sommets :",
+      "où piquer le compas ?"
+    ],
+    "calcul": [
+      [
+        "au milieu de [AB] ?",
+        "rouge",
+        160
+      ],
+      [
+        "il rate C !",
+        "jaune",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-circonscrit-defi-short": {
+    "question": [
+      "3 points alignés :",
+      "combien de cercles ?"
+    ],
+    "calcul": [
+      [
+        "3 cailloux en ligne",
+        "blanc",
+        160
+      ],
+      [
+        "un cercle par les 3 ?",
+        "jaune",
+        140
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-symetrie-reconnaitre-short": {
+    "question": [
+      "2 chaussures droites :",
+      "symétriques ?"
+    ],
+    "calcul": [
+      [
+        "droite + droite ?",
+        "rouge",
+        170
+      ],
+      [
+        "on plie la photo",
+        "jaune",
+        150
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-symetrie-axe-short": {
+    "question": [
+      "Serviette rectangle :",
+      "la diagonale, un axe ?"
+    ],
+    "calcul": [
+      [
+        "pliée en diagonale",
+        "blanc",
+        160
+      ],
+      [
+        "les coins dépassent ?",
+        "jaune",
+        150
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-symetrie-point-short": {
+    "question": [
+      "Trou à 2 cm du pli :",
+      "écart des 2 trous ?"
+    ],
+    "calcul": [
+      [
+        "2 cm du pli",
+        "blanc",
+        180
+      ],
+      [
+        "2 cm entre les trous ?",
+        "rouge",
+        140
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-symetrie-figure-short": {
+    "question": [
+      "Fanion symétrique :",
+      "combien de points ?"
+    ],
+    "calcul": [
+      [
+        "1 coin, le reste à l'œil ?",
+        "rouge",
+        140
+      ],
+      [
+        "ça se superpose ?",
+        "jaune",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-symetrie-propriete-short": {
+    "question": [
+      "Carré de 4 cm :",
+      "son symétrique ?"
+    ],
+    "calcul": [
+      [
+        "plus loin de l'axe",
+        "blanc",
+        160
+      ],
+      [
+        "donc plus grand ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-symetrie-defi-short": {
+    "question": [
+      "Carré collé à l'axe :",
+      "quel périmètre ?"
+    ],
+    "calcul": [
+      [
+        "2 carrés de 2 cm",
+        "blanc",
+        160
+      ],
+      [
+        "2 × 8 = 16 cm ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }
