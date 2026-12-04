@@ -17,33 +17,9 @@ const ADMIN_EMAIL = "eleveai974@gmail.com";
 
 type UserEmailType = "prof" | "eleve" | "parent" | "perso" | "admin";
 
-// ⭐ 19/11/2026 — LE TUNNEL DU PROF. Avant, la page ne parlait jamais d'adresse
-// académique : un prof inscrit avec son Gmail était REFUSÉ en créant sa classe
-// (lib/server/classesProf.ts, profDuJeton). On le dit maintenant AVANT.
-// ⚠️ Même règle que estAdresseAcademique de lib/server/classesProf.ts (fichier
-// serveur, non importable ici) : à garder identiques.
-const estAdresseAcademiqueProf = (email: string) => {
-  const e = email.trim().toLowerCase();
-  return /@ac-[a-z-]+\.fr$/.test(e) || e.endsWith("@education.gouv.fr");
-};
-
-// ⭐ 04/12/2026 — Frédéric : « enlever utiliser l'adresse académique car
-// certains ne veulent pas ». Plus de consigne : toute adresse convient ; une
-// adresse personnelle passe par la validation du compte prof.
-function AideAdresseProf({ email }: { email: string }) {
-  const tapee = email.trim() !== "";
-  const ok = estAdresseAcademiqueProf(email);
-  if (!tapee) return null;
-  return (
-    <p className={`rounded-lg px-3 py-2 text-xs font-semibold ${tapee && !ok ? "bg-amber-50 text-amber-900 ring-1 ring-amber-200" : "bg-violet-50 text-violet-900 ring-1 ring-violet-200"}`}>
-      {tapee && ok
-        ? "Adresse académique : vous pourrez créer vos classes tout de suite."
-        : tapee
-          ? "Adresse personnelle : nous validons votre compte prof, puis « Mes classes » s'ouvre."
-          : null}
-    </p>
-  );
-}
+// ⭐ 04/12/2026 — Frédéric : AUCUN message sur l'adresse e-mail du prof à la
+// connexion (ni « académique », ni « personnelle »). Une adresse
+// personnelle passe, en silence, par la validation du compte prof.
 
 const PROFILE_OPTIONS: { value: Exclude<UserEmailType, "admin">; label: string }[] = [
   { value: "prof", label: "Professeur" },
@@ -1026,7 +1002,6 @@ export default function SignInClient({
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-500 focus:ring focus:ring-emerald-500/50 disabled:cursor-not-allowed disabled:bg-slate-100"
                   />
                 </div>
-                {typeUtilisateur === "prof" && <AideAdresseProf email={email} />}
 
                 {!modePin && !emailSent && (
                   <button
@@ -1353,7 +1328,6 @@ export default function SignInClient({
                           );
                         })}
                       </div>
-                      {typeUtilisateur === "prof" && <AideAdresseProf email={pendingAuth?.email ?? email} />}
                     </div>
                   )}
 
