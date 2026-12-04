@@ -12,7 +12,7 @@ Modèles : `REPRISE-ti-margo-problemes-ce1-ce2.md`, `REPRISE-ti-margo-ce1-calcul
 | 2 | Fractions | `ce1_fraction_*` | 13 | `SCRIPTS-ti-margo-ce1-fractions.md` | `margo-fra-ce1[-paysage]` | 22/01 → 03/02/2028 (réservé ; 12/01 → 21/01 = 6e fin) |
 | 3 | Longueurs + masses | `ce1_longueur_*`, `ce1_masse_soupeser`, `ce1_masse_comparer` | 11 | `SCRIPTS-ti-margo-ce1-longueurs-masses.md` | `margo-lm-ce1[-paysage]` | 14/02 → 24/02/2028 (réservé) |
 | 4 | Durées + ordinaux | `ce1_duree_*` (8), `ce1_ordinal_*` (5) | 13 | `SCRIPTS-ti-margo-ce1-durees-ordinaux.md` | `margo-do-ce1[-paysage]` | 25/02 → 08/03/2028 (réservé) |
-| 5 | Repérage + droites et segments | `ce1_espace_*`, `ce1_reperage_*`, `ce1_droite_*` | 13 | | | |
+| 5 | Repérage + droites et segments | `ce1_espace_*`, `ce1_reperage_*`, `ce1_droite_*` | 13 | `SCRIPTS-ti-margo-ce1-reperage-droites.md` | `margo-rd-ce1[-paysage]` | 18/03 → 30/03/2028 (réservé 04/12 ; 09/03 → 17/03 = 6e lot 3) |
 | 6 | Figures planes et angles | `ce1_figure_*`, `ce1_angle_*` | 10 | | | |
 | 7 | Solides + algorithmique | `ce1_solide_*`, `ce1_algo_*` | 10 | | | |
 | 8 | Données | `ce1_donnees_*` | 7 | | | |
@@ -92,3 +92,5 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   Gardés (script validé) : 3 choix chiffrés rangés dans l'ordre (08 Q2 « 16 h, 14 h, 4 h », 08 short, 11 short « 2, 5, 7 ») ; à éviter aux lots suivants.
 - [x] 04/12 : coach du lot 4 ÉCRIT après le push c441bc694 (26 lignes notion_ressources) ; /video/margo-do-ce1-* (26) et /coach/serie en 200, MP4 R2 en 206. LOT 4 COMPLET.
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
+- [ ] 04/12 : lot 5 repérage + droites, voix écrites (`SCRIPTS-ti-margo-ce1-reperage-droites.md`, 39 questions : 13 A / 13 B / 13 C, vérifié par script),
+  SOUMISES à Frédéric. YouTube réservé 18/03 → 30/03/2028. ⛔ Aucun WAV ni rendu avant son « go ».
