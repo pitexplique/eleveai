@@ -4,7 +4,7 @@
 
 import Image from "next/image";
 
-const EMAIL = "eleveai974@gmail.com";
+const EMAIL = "frederic.lacoste@ac-reunion.fr";
 const SUJET = encodeURIComponent("Pour Ti Margo – un mot d'un collègue");
 
 export default function ContactFrederic() {
