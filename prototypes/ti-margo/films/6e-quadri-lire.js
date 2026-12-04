@@ -6,14 +6,14 @@
    ⛔⛔ Le dessin ne contredit jamais la réponse : la porte est VISIBLEMENT haute et étroite.
    ============================================================ */
 /* L'ardoise fait 1056 × 720. Le texte EN HAUT (centré), la porte dessous */
-const LI_X=528;
-const LI_P=qdRect(528,470,170,400);           /* A bas-gauche, B bas-droite, C haut-droite, D haut-gauche */
+const LI_X=770;                                 /* le texte à DROITE, la porte à gauche (plus grande) */
+const LI_P=qdRect(330,385,240,460);           /* A bas-gauche, B bas-droite, C haut-droite, D haut-gauche */
 const LI_COTES=[0,0,1,2];                      /* [CD] (le haut) : 1 trait ; [DA] (la gauche) : 2 traits */
 
 function liPorte(c,op=.55){ polyCraie(c,LI_P,'#c0803f',op,7);
-  const [bx,by]=LI_P[1], [cx,cy]=LI_P[2]; c.fillStyle=CRAIE.jaune; c.beginPath(); c.arc(bx-28,(by+cy)/2,11,0,7); c.fill(); }
+  const [bx,by]=LI_P[1], [cx,cy]=LI_P[2]; c.fillStyle=CRAIE.jaune; c.beginPath(); c.arc(bx-36,(by+cy)/2,14,0,7); c.fill(); }
 function liCode(c,i,n,brille=false){ const [x1,y1]=LI_P[i], [x2,y2]=LI_P[(i+1)%4];
-  if(brille) segCraie(c,x1,y1,x2,y2,1,n===2?QD_COTE2:QD_COTE,11); codageCraie(c,x1,y1,x2,y2,n,n===2?QD_COTE2:QD_COTE,22); }
+  if(brille) segCraie(c,x1,y1,x2,y2,1,n===2?QD_COTE2:QD_COTE,11); codageCraie(c,x1,y1,x2,y2,n,n===2?QD_COTE2:QD_COTE,28); }
 
 FILMS['lire']=function(outils){
   const DUR={'00-accroche':9.9,'01-compter':5.02,'02-question':17.92,'02b-reponse':9.56,'03-ouf':8.12,'04-commentaire':5.96,'05-abonne':6.1};
@@ -39,31 +39,31 @@ FILMS['lire']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : un rectangle, ses coins à compter */
-      const R=qdRect(528,450,440,260); polyCraie(c,R,QD_FIG,.3,7);
-      R.forEach(([x,y])=>{ const dx=x<528?1:-1, dy=y<450?1:-1; etiqCraie(c,'?',x+dx*48,y+dy*46,54,CRAIE.jaune); });
-      if(T>=cCombien){ ecrire(c,'Combien d’angles droits',LI_X,120,54*zoom(T,cCombien,.4),CRAIE.blanc); ecrire(c,'a un rectangle ?',LI_X,195,54,CRAIE.blanc); }
+      const R=qdRect(528,440,460,260); polyCraie(c,R,QD_FIG,.3,7);
+      R.forEach(([x,y])=>{ const dx=x<528?1:-1, dy=y<440?1:-1; etiqCraie(c,'?',x+dx*48,y+dy*46,54,CRAIE.jaune); });
+      if(T>=cCombien){ ecrire(c,'Combien d’angles droits',528,120,54*zoom(T,cCombien,.4),CRAIE.blanc); ecrire(c,'a un rectangle ?',528,195,54,CRAIE.blanc); }
       tab.maj(); return; }
     if(T>=tPlan){ const u=borne01((T-tPlan)/.7); c.globalAlpha=u; liPorte(c); c.globalAlpha=1; }
     if(T<q){ /* il lit le plan, croit tout égal, puis compte les traits */
       if(T>=tUn) liCode(c,2,1,T<tDeux);
       if(T>=tDeux) liCode(c,3,2,T<tTous);
-      if(T>=tTous&&T<tes){ ecrire(c,'Tous égaux,',LI_X,115,60*zoom(T,tTous,.4),CRAIE.jaune); ecrire(c,'facile ?',LI_X,195,60,CRAIE.jaune); }
-      if(T<tTous&&T>=tPlan){ ecrire(c,'Le plan de la porte',LI_X,140,58,CRAIE.blanc); }
+      if(T>=tTous&&T<tes){ ecrire(c,'Tous égaux,',LI_X,300,62*zoom(T,tTous,.4),CRAIE.jaune); ecrire(c,'facile ?',LI_X,385,62,CRAIE.jaune); }
+      if(T<tTous&&T>=tPlan){ ecrire(c,'Le plan',LI_X,300,60,CRAIE.blanc); ecrire(c,'de la porte',LI_X,380,60,CRAIE.blanc); }
       if(T>=tes){ const [ax,ay]=LI_P[2], [bx,by]=LI_P[3], [dx,dy]=LI_P[0];
-        if(T>=cUn) cercle(c,(ax+bx)/2,(ay+by)/2,48,QD_COTE,borne01((T-cUn)/.3));
-        if(T>=cDeux) cercle(c,(bx+dx)/2,(by+dy)/2,48,QD_COTE2,borne01((T-cDeux)/.3));
-        if(T>=cPas){ ecrire(c,'1 trait ≠ 2 traits',LI_X,150,62*zoom(T,cPas,.4),CRAIE.faux); }
-        else ecrire(c,'Hum…',LI_X,150,62,CRAIE.blanc); }
+        if(T>=cUn) cercle(c,(ax+bx)/2,(ay+by)/2,58,QD_COTE,borne01((T-cUn)/.3));
+        if(T>=cDeux) cercle(c,(bx+dx)/2,(by+dy)/2,58,QD_COTE2,borne01((T-cDeux)/.3));
+        if(T>=cPas){ ecrire(c,'1 trait',LI_X,260,66*zoom(T,cPas,.4),CRAIE.faux); ecrire(c,'≠',LI_X,345,66,CRAIE.faux); ecrire(c,'2 traits',LI_X,430,66,CRAIE.faux); }
+        else ecrire(c,'Hum…',LI_X,340,66,CRAIE.blanc); }
       tab.maj(); return; }
     liCode(c,2,1); liCode(c,3,2);
     if(T<ouf){ /* la réponse : deux codages différents, on ne peut pas dire */
-      if(T>=finR){ ecrire(c,'Codages différents :',LI_X,110,54*zoom(T,finR,.4),CRAIE.faux); ecrire(c,'pas forcément égaux !',LI_X,190,54,CRAIE.faux); }
+      if(T>=finR){ const z=zoom(T,finR,.4); ecrire(c,'Codages',LI_X,200,56*z,CRAIE.faux); ecrire(c,'différents :',LI_X,270,56*z,CRAIE.faux); ecrire(c,'pas forcément',LI_X,380,56,CRAIE.faux); ecrire(c,'égaux !',LI_X,450,56,CRAIE.faux); }
       tab.maj(); return; }
     /* ouf : il mesure, la porte est rectangulaire */
     if(T>=o80) qdLongueur(c,LI_P,2,'80 cm',48,QD_COTE,30);
     if(T>=o200) qdLongueur(c,LI_P,3,'200 cm',48,QD_COTE2,30);
-    if(T>=oVraie){ qdCoins(c,LI_P,[0,1,2,3],32); ecrire(c,'Une vraie porte',LI_X,95,54*zoom(T,oVraie,.4),CRAIE.ok); ecrire(c,'rectangulaire !',LI_X,165,54,CRAIE.ok); }
-    else ecrire(c,'Je mesure…',LI_X,130,58,CRAIE.blanc);
+    if(T>=oVraie){ qdCoins(c,LI_P,[0,1,2,3],32); ecrire(c,'Une vraie porte',LI_X,300,54*zoom(T,oVraie,.4),CRAIE.ok); ecrire(c,'rectangulaire !',LI_X,375,54,CRAIE.ok); }
+    else ecrire(c,'Je mesure…',LI_X,340,60,CRAIE.blanc);
     tab.maj();
   }
 

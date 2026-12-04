@@ -39,7 +39,7 @@ FILMS['conclusion']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : 4 côtés égaux, forcément un carré ? */
       const L=qdLosange(528,440,230,150); qdFigure(c,L,{noms:'',cotes:[1,1,1,1],op:.3,nom:'conclusion défi'});
-      if(T>=cCarre) ecrire(c,'un carré ?',CO_X,680,58*zoom(T,cCarre,.4),CRAIE.jaune);
+      if(T>=cCarre) ecrire(c,'Un carré ?',CO_X,130,62*zoom(T,cCarre,.4),CRAIE.jaune);
       tab.maj(); return; }
     if(T<tes){ /* le carreau qui a l'air d'un rectangle, 2 coins seulement codés */
       if(T>=tCarreau){ c.globalAlpha=borne01((T-tCarreau)/.5); polyCraie(c,CO_R,QD_FIG,.3); c.globalAlpha=1; }
@@ -88,7 +88,7 @@ FILMS['conclusion']=function(outils){
     `<polyline points="40,182 68,182 68,210" fill="none" stroke="#f8f9fa" stroke-width="5"/><polyline points="40,78 68,78 68,50" fill="none" stroke="#f8f9fa" stroke-width="5"/>`+
     `<text x="268" y="160" font-family="Segoe UI" font-weight="800" font-size="90" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,acc+1,'2 angles droits…<br>un rectangle ?'+PARI,mini);
-  return { clips,FIN,titre:'Deux angles droits, ça suffit ?',ceinture:0,finTitre,groupes,finClip:'05-abonne',
+  return { clips,FIN,titre:'2 angles droits, ça suffit ?',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,tes,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:1,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,choix,

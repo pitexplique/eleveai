@@ -8,8 +8,8 @@
 const FA_X=528;
 const FA_BACS=[[290,'Carrés'],[766,'Rectangles']];     /* deux bacs en bas de l'ardoise */
 
-function faBac(c,x,nom){ c.strokeStyle='#c0803f'; c.lineWidth=6; c.globalAlpha=.9; c.strokeRect(x-180,470,360,210); c.globalAlpha=1;
-  ecrire(c,nom,x,515,46,CRAIE.blanc); }
+function faBac(c,x,nom){ c.strokeStyle='#c0803f'; c.lineWidth=6; c.globalAlpha=.9; c.strokeRect(x-200,290,400,270); c.globalAlpha=1;
+  ecrire(c,nom,x,335,48,CRAIE.blanc); }
 function faCarte(c,x,y,s,droits=false){ const P=qdCarre(x,y,s); polyCraie(c,P,QD_FIG,.35,6); if(droits) qdCoins(c,P,[0,1,2,3],20); }
 function faRect(c,x,y,droits=true){ const P=qdRect(x,y,170,100); polyCraie(c,P,QD_FIG,.35,6); if(droits) qdCoins(c,P,[0,1,2,3],20); }
 function faCroix(c,x,y,s=40,coul=CRAIE.faux){ segCraie(c,x-s,y-s,x+s,y+s,1,coul,9); segCraie(c,x-s,y+s,x+s,y-s,1,coul,9); }
@@ -39,28 +39,28 @@ FILMS['familles']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : un rectangle (pas carré), toujours un carré ? */
-      const R=qdRect(528,420,440,240); qdFigure(c,R,{noms:'',droits:[0,1,2,3],cotes:[1,2,1,2],op:.3,nom:'familles défi'});
+      const R=qdRect(528,400,460,250); qdFigure(c,R,{noms:'',droits:[0,1,2,3],cotes:[1,2,1,2],op:.3,nom:'familles défi'});
       if(T>=cCarre) ecrire(c,'un carré ?',FA_X,110,60*zoom(T,cCarre,.4),CRAIE.jaune);
       tab.maj(); return; }
     if(T<q){ /* les bacs, la carte carrée qu'il range chez les carrés */
       if(T>=tCartes){ c.globalAlpha=borne01((T-tCartes)/.5); FA_BACS.forEach(([x,n])=>faBac(c,x,n)); c.globalAlpha=1; }
-      if(T>=tCarre){ const u=T<tMets?0:borne01((T-tMets)/.7), x=528+(290-528)*u, y=260+(600-260)*u;
+      if(T>=tCarre){ const u=T<tMets?0:borne01((T-tMets)/.7), x=528+(290-528)*u, y=200+(460-200)*u;
         faCarte(c,x,y,130,T>=hAngles); }
-      if(T>=tPas&&T<tes) faCroix(c,766,590);
-      if(T>=hComme) faRect(c,766,600,true);
+      if(T>=tPas&&T<tes) faCroix(c,766,455,60);
+      if(T>=hComme) faRect(c,766,460,true);
       if(T>=hAngles) ecrire(c,'4 angles droits',FA_X,110,58*zoom(T,hAngles,.4),CRAIE.jaune);
       tab.maj(); return; }
     if(T<ouf){ /* après la réponse : le carré va AUSSI chez les rectangles */
-      if(T>=finR){ FA_BACS.forEach(([x,n])=>faBac(c,x,n)); faCarte(c,290,600,130,true);
-        const u=borne01((T-finR)/.7); faRect(c,690,600,true); faCarte(c,528+(860-528)*u,260+(600-260)*u,110,true);
+      if(T>=finR){ FA_BACS.forEach(([x,n])=>faBac(c,x,n)); faCarte(c,290,460,130,true);
+        const u=borne01((T-finR)/.7); faRect(c,690,460,true); faCarte(c,528+(866-528)*u,200+(460-200)*u,110,true);
         ecrire(c,'un rectangle particulier',FA_X,110,52*zoom(T,finR,.4),CRAIE.ok); }
       tab.maj(); return; }
     /* ouf : deux familles qui se chevauchent, le carré au milieu */
-    faEllipse(c,400,440,290,210,QD_COTE,borne01((T-ouf)/.8)); ecrire(c,'Rectangles',250,195,46,QD_COTE);
-    faRect(c,250,440,true);
-    if(T>=oLos-.6){ faEllipse(c,656,440,290,210,QD_COTE2,borne01((T-oLos+.6)/.8)); ecrire(c,'Losanges',806,195,46,QD_COTE2);
-      const L=qdLosange(806,440,80,110); polyCraie(c,L,QD_FIG,.35,6); qdCotes(c,L,[1,1,1,1]); }
-    faCarte(c,528,440,120,true); qdCotes(c,qdCarre(528,440,120),[1,1,1,1]);
+    faEllipse(c,400,400,290,190,QD_COTE,borne01((T-ouf)/.8)); ecrire(c,'Rectangles',250,180,46,QD_COTE);
+    faRect(c,250,400,true);
+    if(T>=oLos-.6){ faEllipse(c,656,400,290,190,QD_COTE2,borne01((T-oLos+.6)/.8)); ecrire(c,'Losanges',806,180,46,QD_COTE2);
+      const L=qdLosange(806,400,80,110); polyCraie(c,L,QD_FIG,.35,6); qdCotes(c,L,[1,1,1,1]); }
+    faCarte(c,528,400,120,true); qdCotes(c,qdCarre(528,400,120),[1,1,1,1]);
     if(T>=oDeux) ecrire(c,'Deux familles !',FA_X,95,60*zoom(T,oDeux,.4),CRAIE.ok);
     tab.maj();
   }

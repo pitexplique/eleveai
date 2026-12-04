@@ -5,14 +5,14 @@
    4 angles droits, quel nom ?
    ⛔⛔ Le dessin ne contredit jamais la réponse : après la réponse, le losange n'a AUCUN angle droit codé.
    ============================================================ */
-const LN_X=528;
-const LN_C=qdCarre(528,470,290);              /* le carré (son erreur) */
-const LN_L=qdLosange(528,470,230,150);         /* le losange : 4 côtés égaux, pas d'angle droit */
+const LN_X=528, LN_R=800;                   /* le papier en haut au centre ; la figure à gauche, le texte à droite */
+const LN_C=qdCarre(370,420,300);              /* le carré (son erreur) */
+const LN_L=qdLosange(370,420,230,150);         /* le losange : 4 côtés égaux, pas d'angle droit */
 
 function lnMessage(c,brille=-1){ /* le petit papier en haut : « Mon jardin a / 4 côtés égaux » */
-  c.fillStyle='#fff8e1'; c.globalAlpha=.92; c.fillRect(LN_X-300,40,600,170); c.globalAlpha=1;
-  c.strokeStyle='#c0803f'; c.lineWidth=5; c.strokeRect(LN_X-300,40,600,170);
-  ecrire(c,'Mon jardin a',LN_X,90,50,'#3b2a1a'); ecrire(c,'4 côtés égaux',LN_X,160,56,brille===1?'#2b8a3e':'#3b2a1a'); }
+  c.fillStyle='#fff8e1'; c.globalAlpha=.92; c.fillRect(LN_X-280,28,560,150); c.globalAlpha=1;
+  c.strokeStyle='#c0803f'; c.lineWidth=5; c.strokeRect(LN_X-280,28,560,150);
+  ecrire(c,'Mon jardin a',LN_X,70,46,'#3b2a1a'); ecrire(c,'4 côtés égaux',LN_X,135,54,brille===1?'#2b8a3e':'#3b2a1a'); }
 
 FILMS['lien']=function(outils){
   const DUR={'00-accroche':9.69,'01-relire':5.71,'02-question':15.53,'02b-reponse':9.04,'03-ouf':5.28,'04-commentaire':8.75,'05-abonne':6.1};
@@ -45,18 +45,18 @@ FILMS['lien']=function(outils){
     if(T<q){ /* il dessine un carré, puis relit le message */
       if(T>=tDess){ const u=borne01((T-tDess)/1.2); qdTrace(c,LN_C,u); if(u>=1) qdCotes(c,LN_C,[1,1,1,1]); }
       if(T>=tCoins) qdCoins(c,LN_C,[0,1,2,3],30);
-      if(T>=tCarre&&T<tes) ecrire(c,'un carré ?',LN_X,680,54,CRAIE.jaune);
+      if(T>=tCarre&&T<tes) ecrire(c,'un carré ?',LN_R,420,60,CRAIE.jaune);
       if(T>=tes){
-        if(T>=cAngles) ecrire(c,'Et les angles ?',LN_X,680,58*zoom(T,cAngles,.4),CRAIE.faux);
-        else if(T>=cRien) ecrire(c,'Rien sur…',LN_X,680,58,CRAIE.blanc); }
+        if(T>=cAngles) { const z=zoom(T,cAngles,.4); ecrire(c,'Et les',LN_R,380,62*z,CRAIE.faux); ecrire(c,'angles ?',LN_R,460,62*z,CRAIE.faux); }
+        else if(T>=cRien) ecrire(c,'Rien sur…',LN_R,420,60,CRAIE.blanc); }
       tab.maj(); return; }
     if(T<ouf){ /* après la réponse : le losange, 4 côtés égaux, aucun angle droit */
-      if(T>=finR){ qdTrace(c,LN_L,1); qdCotes(c,LN_L,[1,1,1,1]); ecrire(c,'un losange',LN_X,680,56*zoom(T,finR,.4),CRAIE.ok); }
+      if(T>=finR){ qdTrace(c,LN_L,1); qdCotes(c,LN_L,[1,1,1,1]); ecrire(c,'un losange',LN_R,420,62*zoom(T,finR,.4),CRAIE.ok); }
       tab.maj(); return; }
     /* ouf : il redessine le losange, le message est respecté */
     const u=borne01((T-ouf)/1.2); qdTrace(c,LN_L,T>=oLos?1:u); if(T>=oLos||u>=1) qdCotes(c,LN_L,[1,1,1,1]);
-    if(T>=oResp) ecrire(c,'Message respecté !',LN_X,680,56*zoom(T,oResp,.4),CRAIE.ok);
-    else if(T>=oLos) ecrire(c,'un losange',LN_X,680,56,CRAIE.ok);
+    if(T>=oResp) { const z=zoom(T,oResp,.4); ecrire(c,'Message',LN_R,380,62*z,CRAIE.ok); ecrire(c,'respecté !',LN_R,460,62*z,CRAIE.ok); }
+    else if(T>=oLos) ecrire(c,'un losange',LN_R,420,62,CRAIE.ok);
     tab.maj();
   }
 

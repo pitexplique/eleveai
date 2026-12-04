@@ -6,8 +6,8 @@
    ⛔⛔ Le dessin ne contredit jamais la réponse : le tracé à main levée n'est VISIBLEMENT pas un carré.
    ============================================================ */
 const CN_X=528;
-const CN_S=qdCarre(528,450,300);                /* A(378,600) B(678,600) C(678,300) D(378,300) */
-const CN_M=[[678,600],[692,455],[708,318],[545,302],[392,284],[366,440],[378,600]];   /* le tracé à main levée, de B à A */
+const CN_S=qdCarre(528,400,300);                /* A(378,550) B(678,550) C(678,250) D(378,250) */
+const CN_M=[[678,550],[692,405],[708,268],[545,252],[392,234],[366,390],[378,550]];   /* le tracé à main levée, de B à A */
 
 function cnMainLevee(c,u){ const n=CN_M.length-1, k=Math.min(n,u*n);
   for(let i=0;i<Math.ceil(k);i++){ const [x1,y1]=CN_M[i], [x2,y2]=CN_M[i+1]; segCraie(c,x1,y1,x2,y2,Math.min(1,k-i),QD_FIG,7); } }
@@ -38,7 +38,7 @@ FILMS['construire']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : un carré de 4 cm, son périmètre ? */
-      const D=qdCarre(528,430,280); qdFigure(c,D,{noms:'',droits:[0,1,2,3],cotes:[1,1,1,1],op:.3,nom:'construire défi'});
+      const D=qdCarre(528,410,280); qdFigure(c,D,{noms:'',droits:[0,1,2,3],cotes:[1,1,1,1],op:.3,nom:'construire défi'});
       if(T>=c4) qdLongueur(c,D,0,'4 cm',48,CRAIE.blanc,40);
       if(T>=cPer) ecrire(c,'Périmètre ?',CN_X,110,60*zoom(T,cPer,.4),CRAIE.jaune);
       tab.maj(); return; }
@@ -58,7 +58,7 @@ FILMS['construire']=function(outils){
       tab.maj(); return; }
     /* ouf : équerre, règle, 4 cm partout : un vrai carré */
     qdTrace(c,CN_S,borne01((T-ouf)/1.6));
-    if(T>=oEq) qdCoins(c,CN_S,[0,1,2,3],32);
+    if(T>=oEq&&T>=ouf+1.6) qdCoins(c,CN_S,[0,1,2,3],32);
     if(T>=o4){ qdCotes(c,CN_S,[1,1,1,1]); qdLongueur(c,CN_S,0,'4 cm',46,CRAIE.blanc,40); qdLongueur(c,CN_S,1,'4 cm',46,CRAIE.blanc,40); }
     if(T>=oVrai) ecrire(c,'Un vrai carré !',CN_X,110,60*zoom(T,oVrai,.4),CRAIE.ok);
     else if(T>=oRegle) ecrire(c,'Équerre, règle…',CN_X,110,58,CRAIE.blanc);
