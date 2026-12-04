@@ -8,6 +8,7 @@ import { hrefFiche, titreFiche } from "@/lib/fiches/registre";
 import { prenomFromNom } from "@/lib/prenom";
 import ArticlesARelire from "./ArticlesARelire";
 import BlocsSuiviProf from "./BlocsSuiviProf";
+import TuilesAcces, { ACCES_PROF } from "@/components/accueil/TuilesAcces";
 import BlocMessageClasse from "@/components/messages-classe/BlocMessageClasse";
 import MenuDuJour from "@/components/seances/MenuDuJour";
 import { SEANCES } from "@/lib/seances/seances";
@@ -411,32 +412,17 @@ export default function DashboardProfClient() {
               <h1 className="mt-4 text-3xl font-black md:text-5xl">
                 Bonjour {prenomFromNom(user.nom) ?? "professeur"} 👋
               </h1>
-              <p className="mt-2 font-semibold text-slate-600">
-                Établissement : <span className="font-black text-slate-950">{codeEtablissement}</span>
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {[
-                // ⭐ 27/10/2026 — Frédéric : « dans le dashboard prof tu enlèves English
-                // et tu mets Coach en premier, de toute façon on le refera plus tard ».
-                { href: "/coach-ia/maths", label: "🧠 Coach", color: "bg-indigo-100 text-indigo-900 ring-1 ring-indigo-200" },
-                // ⭐ 04/12/2026 — les fiches d'exercices (porte d'entrée du site), les
-                // vidéos et les cartes mentales remplacent « Évaluation annuelle »
-                // et « Prompt pédagogique » (choix de Frédéric : « les cinq »).
-                { href: "/fiches-exercices", label: "📝 Fiches d'exercices", color: "bg-emerald-100 text-emerald-900 ring-1 ring-emerald-200" },
-                { href: "/video", label: "🎬 Vidéos", color: "bg-sky-100 text-sky-900 ring-1 ring-sky-200" },
-                { href: "/cartes-mentales", label: "🗺️ Cartes mentales", color: "bg-amber-100 text-amber-900 ring-1 ring-amber-200" },
-                { href: "/calcul-rapide", label: "⚡ Calcul", color: "bg-lime-100 text-lime-900 ring-1 ring-lime-200" },
-                { href: "/defis-du-jour", label: "🎯 Défis", color: "bg-orange-100 text-orange-900 ring-1 ring-orange-200" },
-              ].map((l) => (
-                <Link key={l.href} href={l.href}
-                  className={`rounded-2xl ${l.color} px-4 py-2 text-sm font-black shadow-sm hover:brightness-95 transition`}>
-                  {l.label}
-                </Link>
-              ))}
+              {codeEtablissement && codeEtablissement !== "INDEPENDANT" && (
+                <p className="mt-2 font-semibold text-slate-600">
+                  Établissement : <span className="font-black text-slate-950">{codeEtablissement}</span>
+                </p>
+              )}
             </div>
           </div>
         </div>
+
+        {/* ⭐ 04/12/2026 : les tuiles pastel de l'accueil, version prof (coach en premier). */}
+        <TuilesAcces acces={ACCES_PROF} />
 
         {/* ⭐ 04/12/2026 : premiers pas, à surveiller, préparer ma séance —
             lus sur les classes du prof, pas sur le code du compte. Ils

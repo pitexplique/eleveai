@@ -4,7 +4,7 @@
 // des élèves sur le tableau de bord »). Une seule liste pour les deux pages.
 
 import Link from "next/link";
-import { ClipboardList, FileText, PenLine, PlayCircle, Puzzle, Sun, Tornado, Zap } from "lucide-react";
+import { Brain, ClipboardList, FileText, Map, PenLine, PlayCircle, Puzzle, Sun, Target, Tornado, Zap } from "lucide-react";
 
 /* Les accès directs. 29/11, Frédéric : « mes élèves vont pas retrouver toutes les
    notions du coach, les exercices interactifs, les simulateurs » → la ligne monte
@@ -21,13 +21,33 @@ export const ACCES_DIRECTS = [
   { href: "/dictee-du-jour", label: "La dictée", Icone: PenLine, couleur: "text-teal-700", fond: "bg-teal-100" },
 ];
 
-export default function TuilesAcces({ className = "" }: { className?: string }) {
+/* 04/12/2026 — les mêmes tuiles sur le tableau de bord PROF (Frédéric : « on avait
+   mis un composant sur la page d'accueil, il peut servir dans le dashboard »).
+   Le coach en premier, les cartes mentales pour la synthèse, pas les énigmes. */
+export const ACCES_PROF = [
+  { href: "/coach-ia/maths", label: "Le coach", Icone: Brain, couleur: "text-indigo-600", fond: "bg-indigo-100" },
+  { href: "/notion-du-jour", label: "La notion du jour", Icone: Sun, couleur: "text-amber-500", fond: "bg-amber-100" },
+  { href: "/fiches-exercices", label: "Exercices interactifs", Icone: FileText, couleur: "text-sky-600", fond: "bg-sky-100" },
+  { href: "/video", label: "Vidéos", Icone: PlayCircle, couleur: "text-rose-600", fond: "bg-rose-100" },
+  { href: "/cartes-mentales", label: "Cartes mentales", Icone: Map, couleur: "text-orange-500", fond: "bg-orange-100" },
+  { href: "/simulateurs", label: "Simulateurs", Icone: Tornado, couleur: "text-emerald-600", fond: "bg-emerald-100" },
+  { href: "/automatismes-maths", label: "Automatismes", Icone: Zap, couleur: "text-violet-700", fond: "bg-violet-100" },
+  { href: "/defis-du-jour", label: "Défis du jour", Icone: Target, couleur: "text-teal-700", fond: "bg-teal-100" },
+];
+
+export default function TuilesAcces({
+  className = "",
+  acces = ACCES_DIRECTS,
+}: {
+  className?: string;
+  acces?: typeof ACCES_DIRECTS;
+}) {
   return (
     <nav aria-label="Accès directs" className={className}>
       {/* 30/11 : façon Canva (« Explorez les modèles », capture de Frédéric) : tuile pastel,
           le nom à gauche, une grande icône sur une carte inclinée à droite. */}
       <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-        {ACCES_DIRECTS.map(({ href, label, Icone, couleur, fond }, i) => (
+        {acces.map(({ href, label, Icone, couleur, fond }, i) => (
           <li key={href}>
             <Link
               href={href}
