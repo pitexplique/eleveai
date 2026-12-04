@@ -53,7 +53,7 @@ function biaisRd8PE(c,x1,y1,x2,y2,u,barre){ if(u<=0) return; c.strokeStyle='#e03
     c.beginPath(); c.moveTo(mx-r,my-r); c.lineTo(mx+r,my+r); c.moveTo(mx+r,my-r); c.lineTo(mx-r,my+r); c.stroke(); } }
 
 FILMS['reperage-defi']=function(outils){
-  const NBSP=' ';
+  const NBSP='\u00a0';
   const DUR={'00-accroche':10.23,'01-aller-retour':8.255,'02-regrouper':12.2,'03-raccourci':7.275,'04-question':20.185,'04b-reponse':9.22,
     '05-question':18.805,'05b-reponse':9.175,'06-appris':8.15,'07-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.1,'01-aller-retour':1.2,'02-regrouper':1.4,'03-raccourci':1.4,
@@ -68,7 +68,7 @@ FILMS['reperage-defi']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:46px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:46px!important;min-height:84px;} #carte .q{font-size:44px!important;line-height:1.1;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tClara0=m0('Clara'), tChien0=m0('chien'), tFilou0=m0('Filou'), tCase0=m0('case'), tCaseB0=m0('case',2), tQuad0=m0('quadrillage'), tCraie0=m0('craie');
   const m1=(w,n=1)=>mot('01-aller-retour',w,n), tDroite1=m1('droite'), tGauche1=m1('gauche'), tRevient1=m1('revient'), tAnnule1=m1('annule');
@@ -97,7 +97,7 @@ FILMS['reperage-defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer(); T_=T;
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       const L=[[tContrA,"les sens contraires s'annulent",200,CRAIE.blanc],[tRegroupeA,'je regroupe le même sens',310,CRAIE.r1],[tCompteA,'puis je compte',420,CRAIE.ok]];
-      L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(110,y,12,0,7); c.fill(); ecrire(c,s,140,y,54*zoom(T,t,.4),co,'left'); });
+      L.forEach(([t,s,y,co])=>{ if(T<t) return; c.fillStyle=co; c.beginPath(); c.arc(80,y,12,0,7); c.fill(); ecrire(c,s,108,y,50*zoom(T,t,.4),co,'left'); });
       if(T>=tContrA){ /* 04/12 : le nombre écrit à la craie (en noir, il disparaissait sur l'ardoise) */
         carteFlecheRD(c,380,570,130,'d',{z:zoom(T,tContrA,.4)}); ecrire(c,'3',482,574,68*zoom(T,tContrA,.4),CRAIE.blanc,'left');
         carteFlecheRD(c,660,570,130,'g',{z:zoom(T,tContrA+.2,.4)}); ecrire(c,'3',762,574,68*zoom(T,tContrA+.2,.4),CRAIE.blanc,'left'); }
@@ -110,10 +110,12 @@ FILMS['reperage-defi']=function(outils){
       const [ox,oy]=caseRd8(G,3,3); if(T>=tOsQ2-.2) osRd8PE(c,ox,oy,64*Math.min(1.1,zoom(T,tOsQ2-.2,.4)),{lueur:enR&&T>=tBravo2r?1:0});
       const [sx,sy]=caseRd8(G,0,1);
       if(!enR||T<tTrois2r) biaisRd8PE(c,sx,sy,ox,oy,T>=tBiaisQ2?entreE(T,tBiaisQ2,tBiaisQ2+.4):0,T>=tBiaisQ2+.4?zoom(T,tBiaisQ2+.4,.4):0);
-      if(enR){ traceRd8(c,G,parcours(0,1,pas,T),BLEU);
-        pas.forEach(([t,di,dj],k)=>{ if(T<t+.28) return; const [i,j]=parcours(0,1,pas.slice(0,k+1),1e9).pop(), [x,y]=caseRd8(G,i,j); ecrire(c,String(k+1),x+G.s*.3,y-G.s*.3,32*zoom(T,t+.28,.4),ROSE); }); }
+      if(enR) traceRd8(c,G,parcours(0,1,pas,T),BLEU);
       const [i,j]=pionRd8PE(T,0,1,pas), [x,y]=caseRd8(G,i,j);
-      filouRd8PE(c,x,y+G.s*.4,G.s*.95,{os:enR&&T>=tBravo2r,queue:enR&&T>=tBravo2r?T:0});
+      /* 04/12 (relecture HD) : Filou plus petit, posé dans le coin bas gauche de sa case ; les chiffres au CENTRE des cases, dessinés par-dessus */
+      filouRd8PE(c,x-G.s*.12,y+G.s*.42,G.s*.72,{os:enR&&T>=tBravo2r,queue:enR&&T>=tBravo2r?T:0});
+      if(enR) pas.forEach(([t],k)=>{ if(T<t+.28) return; const [pi,pj]=parcours(0,1,pas.slice(0,k+1),1e9).pop(), [px,py]=caseRd8(G,pi,pj);
+        rondNombreE(c,String(k<3?k+1:k-2),px+G.s*.14,py-G.s*.14,24,{z:zoom(T,t+.28,.4),coul:k<3?'#74c0fc':'#ffa94d'}); });
       if(enR) calcul(c,[[tTroisB2r,'3',BLEU],[tPlusB2r,'+'],[tDeuxB2r,'2',BLEU],[tCinq2r,'='],[tCinq2r,'5',ROSE]],120,610,60);
       if(!enR&&T>=tCombienQ2) rondNombreE(c,'?',470,110,40,{z:zoom(T,tCombienQ2,.5),coul:ORANGE});
       tab.maj(); return; }
@@ -138,8 +140,9 @@ FILMS['reperage-defi']=function(outils){
       biaisRd8PE(c,sx,sy,ox,oy,entreE(T,rc+.1,rc+.6),T>=tBiais3?zoom(T,tBiais3,.4):0);
       const pas=[...pasRd8(tDeux3,2,1,0,.32),[tUne3,0,1]];
       traceRd8(c,G,parcours(0,1,pas,T),BLEU);
-      pas.forEach(([t],k)=>{ if(T<t+.28) return; const [i,j]=parcours(0,1,pas.slice(0,k+1),1e9).pop(), [x,y]=caseRd8(G,i,j); ecrire(c,String(k+1),x+G.s*.32,y-G.s*.3,40*zoom(T,t+.28,.4),ROSE); });
-      const [i,j]=pionRd8PE(T,0,1,pas), [x,y]=caseRd8(G,i,j); filouRd8PE(c,x,y+G.s*.4,G.s*.95,{queue:T>=tTrois3?T:0});
+      const [i,j]=pionRd8PE(T,0,1,pas), [x,y]=caseRd8(G,i,j); filouRd8PE(c,x-G.s*.12,y+G.s*.42,G.s*.72,{queue:T>=tTrois3?T:0});
+      pas.forEach(([t],k)=>{ if(T<t+.28) return; const [pi,pj]=parcours(0,1,pas.slice(0,k+1),1e9).pop(), [px,py]=caseRd8(G,pi,pj);
+        rondNombreE(c,String(k+1),px+G.s*.14,py-G.s*.14,28,{z:zoom(T,t+.28,.4),coul:'#faa2c1'}); });
       calcul(c,[[tDeux3,'2',BLEU],[tPlus3,'+'],[tUne3,'1',BLEU],[tTrois3,'='],[tTrois3,'3',ROSE]],380,590,66);
       if(T>=tCompte3) etiquetteME(c,'je compte les pas',528,110,40,{z:zoom(T,tCompte3,.45),coul:BLEU});
       tab.maj(); return; }
@@ -184,7 +187,7 @@ FILMS['reperage-defi']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Filou va deux cases'),qa('vers la droite,'),qa('deux vers le haut,'),qa('deux vers la gauche'),qa('et deux vers le bas.'),qa('Où arrive-t-il ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
-  qb('Question !'); const phrase2=[qb("L'os est trois cases à droite"),qb('et deux cases plus haut.'),qb('Sans passer en biais,'),qb('combien de cases'),qb('Filou doit-il parcourir'),qb('au minimum ?')];
+  qb('Question !'); const phrase2=[qb("L'os est trois cases"),qb('à droite et deux cases'),qb('plus haut. Sans passer'),qb('en biais, combien'),qb('de cases Filou doit-il'),qb('parcourir au minimum ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const ra=dit('04b-reponse'); ra('Réponse B !'); const rb=dit('05b-reponse'); rb('Réponse C !');
   const questions=[

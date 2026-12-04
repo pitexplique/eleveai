@@ -109,7 +109,7 @@ FILMS['alignement']=function(outils){
   const T1=[[60,470],[250,380],[440,290]], T2=[[600,470],[790,380],[980,324]];
   /* 04 : les piquets (bases), la ficelle et les trois places */
   const K1=[60,640], K2=[230,540], dK=[K2[0]-K1[0],K2[1]-K1[1]], FIN_F=[K1[0]+dK[0]*2.3,K1[1]+dK[1]*2.3];
-  const QC=[K1[0]+dK[0]*1.95,K1[1]+dK[1]*1.95], QA=[330,360], QB=[420,545], LET=[[330,292],[420,615],[462,492]];
+  const QC=[K1[0]+dK[0]*1.95,K1[1]+dK[1]*1.95], QA=[230,370], QB=[420,545], LET=[[230,302],[420,615],[QC[0]-72,QC[1]-6]];
   /* 05 : trois groupes de trois points, en pente douce */
   const GR=[[[110,190],[270,145],[430,100]],[[110,410],[270,345],[430,320]],[[110,640],[270,530],[430,595]]];
 
@@ -120,8 +120,8 @@ FILMS['alignement']=function(outils){
         ecrire(c,'alignés',380,210,62*zoom(T,tAlA,.4),JAUNE,'left'); }
       if(T>=tDroiteA){ segmentRD(c,20,312,340,188,{u:douxE(entreE(T,tDroiteA,tDroiteA+.6)),coul:CRAIE.r0,lw:5,bouts:false}); ecrire(c,'une même droite passe par tous',380,280,40*zoom(T,tDroiteA,.4),BLANC,'left'); }
       const R2=[[50,590],[180,540],[310,490]];
-      if(T>=tReglA-.2){ R2.forEach(([x,y],k)=>pointRD(c,x,y,{r:18,coul:BLANC,lueur:k===2&&T>=tTroisA?1:0}));
-        regleRd10PE(c,...R2[0],...R2[1],{u:entreE(T,tReglA-.2,tDeuxA+.3),dep:40,w:54,cote:-1});
+      if(T>=tReglA-.2){ R2.forEach(([x,y],k)=>pointRD(c,x,y,{r:k===2&&T>=tTroisA?22:18,coul:k===2&&T>=tTroisA?JAUNE:BLANC}));
+        regleRd10PE(c,...R2[0],...R2[2],{u:entreE(T,tReglA-.2,tDeuxA+.3),dep:30,w:54,cote:-1,lueurBord:T>=tTroisA?.8:0});
         ecrire(c,'la règle sur deux points,',380,500,40*zoom(T,tReglA,.4),BLANC,'left'); }
       if(T>=tRegardeA) ecrire(c,'je regarde le troisième',380,565,40*zoom(T,tRegardeA,.4),JAUNE,'left');
       tab.maj(); return; }
@@ -136,14 +136,15 @@ FILMS['alignement']=function(outils){
         if(enR&&k===1&&T>=tDessus2r){ const p=projRd10(G[1],G[0],G[2]); ecartRd10PE(c,G[1][0],G[1][1]+16,p[0],p[1],T); }
         if(enR&&k===2&&T>=tTri2r){ c.strokeStyle=ROUGE; c.lineWidth=4; c.setLineDash([10,8]); c.beginPath(); c.moveTo(...G[0]); c.lineTo(...G[1]); c.lineTo(...G[2]); c.closePath(); c.stroke(); c.setLineDash([]); }
         });
-      if(!enR&&T>=tGroupe2q) rondNombreE(c,'?',470,40,40,{z:zoom(T,tGroupe2q,.5),coul:ORANGE});
+      if(!enR&&T>=tGroupe2q) rondNombreE(c,'?',480,258,40,{z:zoom(T,tGroupe2q,.5),coul:ORANGE});
       if(enR&&T>=tA2r+.6&&T<tB2r) etiquetteME(c,'alignés',300,250,46,{z:zoom(T,tA2r+.6,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : où planter le troisième piquet ? */
       terreRd10PE(c); const enR=T>=r1;
       ficelleRd10PE(c,...K1,...FIN_F,{lueur:enR&&T>=tFic1r&&T<tA1r?1:0});
-      piquetRd10PE(c,FIN_F[0],FIN_F[1],{h:50});
+      /* 04/12 (relecture HD) : la ficelle est attachée à un caillou (un piquet ici se lisait comme un 3e piquet déjà planté) */
+      c.fillStyle='#868e96'; c.strokeStyle='#495057'; c.lineWidth=3; c.beginPath(); c.ellipse(FIN_F[0]+6,FIN_F[1]+4,22,14,0,0,7); c.fill(); c.stroke();
       piquetRd10PE(c,...K1); piquetRd10PE(c,...K2);
       for(const [P,L,k] of [[QA,'A',0],[QB,'B',1],[QC,'C',2]]){
         const ok=enR&&k===2&&T>=tC1r;
@@ -151,7 +152,7 @@ FILMS['alignement']=function(outils){
         else { c.fillStyle='#5c3d1e'; c.beginPath(); c.ellipse(P[0],P[1],30,12,0,0,7); c.fill(); }
         lettreRd10PE(c,L,...LET[k],{ok:ok?1:0,r:36,z:!enR?zoom(T,[tAq,tBq,tCq][k],.5):1});
         if(enR&&k<2&&T>=tA1r){ const p=projRd10(P,K1,FIN_F); ecartRd10PE(c,...P,...p,T); } }
-      if(!enR&&T>=tTrois1q) rondNombreE(c,'?',150,330,48,{z:zoom(T,tTrois1q,.5),coul:ORANGE});
+      if(!enR&&T>=tTrois1q) rondNombreE(c,'?',110,210,48,{z:zoom(T,tTrois1q,.5),coul:ORANGE});
       if(enR&&T>=tAl1r) etiquetteME(c,'alignés',140,690,46,{z:zoom(T,tAl1r,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
 
@@ -170,10 +171,10 @@ FILMS['alignement']=function(outils){
     if(T>=rg){ /* la règle : deux trios */
       feuilleRd10PE(c);
       T1.forEach(([x,y],k)=>pointRD(c,x,y,{r:18,lueur:k===2&&T>=tTouche2&&T<tSinon2?1:0}));
-      regleRd10PE(c,...T1[0],...T1[1],{u:entreE(T,tPose2,tPoints2+.2),cote:-1,dep:60,lueurBord:T>=tTouche2&&T<tSinon2?1:0});
+      regleRd10PE(c,...T1[0],...T1[2],{u:entreE(T,tPose2,tPoints2+.2),cote:-1,dep:50,lueurBord:T>=tTouche2&&T<tSinon2?1:0});
       if(T>=tAl2) etiquetteME(c,'alignés',250,620,56,{z:zoom(T,tAl2,.45),coul:VERT,lueur:T<tSinon2?1:0});
       if(T>=tSinon2-.4){ T2.forEach(([x,y],k)=>pointRD(c,x,y,{r:18,z:zoom(T,tSinon2-.4+k*.1,.45)}));
-        regleRd10PE(c,...T2[0],...T2[1],{u:entreE(T,tSinon2,tSinon2+.6),cote:1,dep:60,lueurBord:T>=tRegle2?1:0});
+        regleRd10PE(c,...T2[0],2*T2[1][0]-T2[0][0],2*T2[1][1]-T2[0][1],{u:entreE(T,tSinon2,tSinon2+.6),cote:1,dep:50,lueurBord:T>=tRegle2?1:0});
         if(T>=tNon2){ const p=projRd10(T2[2],T2[0],T2[1]); ecartRd10PE(c,T2[2][0],T2[2][1]-18,p[0],p[1],T);
           etiquetteME(c,'pas alignés',790,620,56,{z:zoom(T,tNon2,.45),coul:ROUGE}); } }
       if(T>=tOeil2) ecrire(c,'👁',528,90,70*zoom(T,tOeil2,.4),'#212529');
