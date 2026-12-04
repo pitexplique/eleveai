@@ -59,7 +59,7 @@ FILMS['milieu']=function(outils){
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tSegC=mc('segment'), tSix=mc('six'), tMilC=mc('milieu'), tDis=mc('Dis-le');
   const finTitre=tJe0-.3;
   const ORANGE='#e67700', ROSE='#c2255c';
-  const X1=150, X2=910, XP=530, Y=300, H=70, MA=215, MB=605;
+  const X1=150, X2=910, XP=530, Y=300, H=70, MA=215, MB=725;
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : un segment de 6 cm, son milieu ? */
@@ -107,14 +107,14 @@ FILMS['milieu']=function(outils){
   const tq=(w,n=1)=>mot('01-question',w,n)-q;
   const rd=dit('01b-reponse'); rd('Réponse C !');
   const rep=[rd(`Je coupe sur le pli${NBSP}:`),rd("c'est le milieu."),rd('Deux morceaux pareils,'),rd('un pour ma sœur,'),rd(`un pour moi${NBSP}!`)];
-  const sv=x=>`<svg width="150" height="44" viewBox="0 0 150 44" style="vertical-align:middle"><rect x="5" y="12" width="140" height="20" fill="#e03131"/><line x1="75" y1="12" x2="75" y2="32" stroke="#490a0a" stroke-width="2" stroke-dasharray="4 3"/><line x1="${x}" y1="4" x2="${x}" y2="40" stroke="#212529" stroke-width="4"/></svg>`;
+  const sv=x=>`<svg width="220" height="64" viewBox="0 0 150 44" style="vertical-align:middle"><rect x="5" y="12" width="140" height="20" fill="#e03131"/><line x1="75" y1="12" x2="75" y2="32" stroke="#490a0a" stroke-width="2" stroke-dasharray="4 3"/><line x1="${x}" y1="4" x2="${x}" y2="40" stroke="#212529" stroke-width="4"/></svg>`;
   const miniC=`<svg width="330" height="200" viewBox="0 0 330 200"><rect x="15" y="70" width="300" height="60" fill="#e03131"/><line x1="165" y1="60" x2="165" y2="140" stroke="#ffd43b" stroke-width="8" stroke-dasharray="12 8"/><text x="165" y="45" font-family="Segoe UI" font-weight="900" font-size="44" fill="#e67700" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,q-.3,'Où est<br>le milieu&nbsp;?',miniC);
   return { clips,FIN,titre:'Le ruban partagé',ceinture:0,finTitre,groupes:[],finClip:'03-abonne',
     cuts:[finTitre,q,r,com,f],
     question:{ qc:'01-question',rc:'01b-reponse',finR:com,cpt:fin('01-question')+.1,rebours:8,bonne:2,tBon:tC-r,
       phrase:phraseQ,pause:pauseQ,
-      choix:[[sv(14),tq('A'),tq('A')],[sv(91),tq('B'),tq('B')],[sv(75),tq('C'),tq('C')]],
+      choix:[[sv(14),tq('A'),tq('A')],[sv(111),tq('B'),tq('B')],[sv(75),tq('C'),tq('C')]],
       tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);

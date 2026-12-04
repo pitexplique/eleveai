@@ -102,7 +102,7 @@ FILMS['milieu']=function(outils){
         ecrire(c,'le milieu :',380,215,56*zoom(T,tMilA-.2,.4),JAUNE,'left'); }
       if(T>=tDeuxA){ segmentRD(c,40,250,180,250,{coul:CRAIE.r0,lw:8,bouts:false}); segmentRD(c,180,250,320,250,{coul:CRAIE.r0,lw:8,bouts:false}); pointRD(c,180,250,{r:16,coul:JAUNE});
         ecrire(c,'2 morceaux',380,285,46*zoom(T,tDeuxA,.4),BLANC,'left'); }
-      if(T>=tMemeA) ecrire(c,'de même longueur',640,285,46*zoom(T,tMemeA,.4),BLANC,'left');
+      if(T>=tMemeA) ecrire(c,'de même longueur',665,285,46*zoom(T,tMemeA,.4),BLANC,'left');
       if(T>=tPlieA-.2){ const u=entreE(T,tPlieA,tAutreA); feuillePlieeRd12PE(c,40,320,520,70,u,{coul:'#ffe8cc',bord:'#d9480f'});
         ecrire(c,'je plie :',380,485,56*zoom(T,tPlieA-.2,.4),CRAIE.r2,'left'); }
       if(T>=tBoutA) ecrire(c,`un bout pile sur l'autre`,380,555,46*zoom(T,tBoutA,.4),BLANC,'left');
@@ -168,17 +168,17 @@ FILMS['milieu']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa('Question !'); const phrase1=[qa('Quel pliage'),qa(`trouve le milieu${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb('Question !'); const phrase2=[qb('Léa plie une bande'),qb('de dix centimètres.'),qb('À combien de chaque bout'),qb(`est le milieu${NBSP}?`)];
+  qb('Question !'); const phrase2=[qb('Léa plie une bande'),qb('de dix centimètres.'),qb('À combien de chaque'),qb(`bout est le milieu${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse C !');
-  const sv=(L1,L2)=>`<svg width="130" height="48" viewBox="0 0 130 48" style="vertical-align:middle"><rect x="6" y="16" width="${L1}" height="24" rx="6" fill="#ffd8a8" stroke="#d9480f" stroke-width="2"/><rect x="6" y="8" width="${L2}" height="24" rx="6" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/></svg>`;
+  const sv=(L1,L2)=>`<svg width="200" height="74" viewBox="0 0 130 48" style="vertical-align:middle"><rect x="6" y="16" width="${L1}" height="24" rx="6" fill="#ffd8a8" stroke="#d9480f" stroke-width="2"/><rect x="6" y="8" width="${L2}" height="24" rx="6" fill="#ffe8cc" stroke="#d9480f" stroke-width="2"/></svg>`;
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:0,tBon:tA1r-r1,
       phrase:phrase1,pause:pause1,
       choix:[[sv(100,100),tqa('A'),tqa('A')],[sv(100,118),tqa('B'),tqa('B')],[sv(118,100),tqa('C'),tqa('C')]],
       tete:[[r1+.1,'Réponse '],[tA1r,'A !']],
-      reponse:[ra('Les deux bouts sont pile'),ra(`l'un sur l'autre :`),ra('le pli est au milieu.'),ra('Sur la B et sur la C,'),ra('un bout dépasse.')],suite:[] },
+      reponse:[ra('Les deux bouts sont'),ra(`pile l'un sur l'autre :`),ra('le pli est au milieu.'),ra('Sur la B et sur la C,'),ra('un bout dépasse.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:2,tBon:tC2r-r2,
       phrase:phrase2,pause:pause2,
       choix:[[`10${NBSP}cm`,tqb('A'),tqb('centimètres',2)],[`2${NBSP}cm`,tqb('B'),tqb('centimètres',3)],[`5${NBSP}cm`,tqb('C'),tqb('centimètres',4)]],

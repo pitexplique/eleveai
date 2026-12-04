@@ -188,9 +188,9 @@ FILMS['droite-defi']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Marius marque le milieu'),qa("d'une barre, à trente"),qa("centimètres d'un bout."),qa('Combien mesure'),qa(`toute la barre${NBSP}?`)];
+  qa('Question !'); const phrase1=[qa('Marius marque'),qa("le milieu d'une barre,"),qa('à trente centimètres'),qa("d'un bout."),qa('Combien mesure'),qa(`toute la barre${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb('Question !'); const phrase2=[qb('Marius a percé trois trous,'),qb('pas alignés.'),qb('Il relie chaque trou'),qb('à chacun des autres'),qb('par une barre.'),qb(`Combien de barres${NBSP}?`)];
+  qb('Question !'); const phrase2=[qb('Marius a percé trois'),qb('trous, pas alignés.'),qb('Il relie chaque trou'),qb('à chacun des autres'),qb('par une barre.'),qb(`Combien de barres${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const ra=dit('04b-reponse'); ra('Réponse B !'); const rb=dit('05b-reponse'); rb('Réponse A !');
@@ -199,12 +199,12 @@ FILMS['droite-defi']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[[`30${NBSP}cm`,tqa('A'),tqa('centimètres',2)],[`60${NBSP}cm`,tqa('B'),tqa('centimètres',3)],[`15${NBSP}cm`,tqa('C'),tqa('centimètres',4)]],
       tete:[[r1+.1,'Réponse '],[tB1r,'B !']],
-      reponse:[ra('Le milieu coupe la barre'),ra(`en deux morceaux pareils${NBSP}:`),ra('trente plus trente,'),ra('soixante centimètres.')],suite:[] },
+      reponse:[ra('Le milieu coupe'),ra('la barre en deux'),ra(`morceaux pareils${NBSP}:`),ra('trente plus trente,'),ra('soixante centimètres.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2r-r2,
       phrase:phrase2,pause:pause2,
       choix:[['3',tqb('A'),tqb('trois',2)],['2',tqb('B'),tqb('deux')],['6',tqb('C'),tqb('six')]],
       tete:[[r2+.1,'Réponse '],[tA2r,'A !']],
-      reponse:[rb('Une barre du premier'),rb('au deuxième trou,'),rb('une du deuxième au troisième,'),rb(`une du troisième au premier${NBSP}:`),rb('trois segments.'),rb(`Ils forment un triangle${NBSP}!`)],suite:[] }
+      reponse:[rb('Une barre du premier'),rb('au deuxième trou,'),rb('une du deuxième'),rb('au troisième,'),rb('une du troisième'),rb(`au premier${NBSP}:`),rb('trois segments.'),rb('Ils forment'),rb(`un triangle${NBSP}!`)],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
