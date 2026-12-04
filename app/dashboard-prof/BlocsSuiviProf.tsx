@@ -96,7 +96,8 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   const [onglet, setOnglet] = useState<Onglet>("seance");
   const [notion, setNotion] = useState("");
   const [typeMessage, setTypeMessage] = useState<TypeMessage>("devoir");
-  const [destinataire, setDestinataire] = useState<Destinataire>("eleves");
+  // ⛔ 04/12/2026, Frédéric : « Pronote, c'est que pour les élèves » : plus de choix parents.
+  const destinataire: Destinataire = "eleves";
   const [pour, setPour] = useState("");
   const [copie, setCopie] = useState(false);
 
@@ -346,22 +347,6 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
                       }`}
                     >
                       {t.l}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend className="text-xs font-black uppercase text-slate-500">Pour</legend>
-                <div className="mt-2 flex gap-2">
-                  {(["eleves", "parents"] as const).map((d) => (
-                    <button
-                      key={d}
-                      onClick={() => setDestinataire(d)}
-                      className={`flex-1 rounded-xl px-3 py-2 text-sm font-black ring-1 ${
-                        destinataire === d ? "bg-slate-900 text-white ring-slate-900" : "bg-white text-slate-700 ring-slate-200"
-                      }`}
-                    >
-                      {d === "eleves" ? "Les élèves" : "Les parents"}
                     </button>
                   ))}
                 </div>
