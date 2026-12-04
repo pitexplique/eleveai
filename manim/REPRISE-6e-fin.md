@@ -3,7 +3,8 @@
 Mère : session « 6e fin », lancée par le chef d'orchestre `local_fff498f8`. Décision du 30/11 : le poste 1 finit le CP → 6e (mémoire `priorite-poste1-cp-6e.md`), PAS de planche manga. Rien n'est poussé.
 
 ## Règle de la 6e
-- **Paysage = vidéo Manim normale** (méthode, 2 questions-pauses de 5 s, piège, défi corrigé, « Ce que tu as appris »).
+- ⛔⛔ **04/12, CONFIRMÉ par Frédéric : TOUT en dessin animé Ti Margo, la paysage ET le short** (comme CP → CM2), à partir du LOT 4. Paysage = film Ti Margo 1920 × 1080 (méthode, 2 questions-pauses de 8 s, piège, défi corrigé, « Ce que tu as appris ») ; modèle `films/cm1-lumiere-paysage.js` / `ce2-suite-paysage.js`. Les lots 1 à 3 (paysages Manim, publiés) ne sont PAS refaits.
+- (Avant le 04/12 : paysage = vidéo Manim normale, 2 questions-pauses de 5 s.)
 - **Short = dessin animé Ti Margo** (règle du 09/11 : dessin animé jusqu'à la 5e ; la paysage en dessin animé ne concerne que CP → CM2). 1 question-pause de 3 s, ceinture blanche, question en commentaire.
 - Fin de toute vidéo : « Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! » (`manim/fin_commune.py`).
 - Voix validées par Frédéric AVANT tout WAV ; 1 HD à la fois (verrou noclobber `side-session-notes/local_b3fb1aff-…/hd-verrou.txt`), ≥ 2,5 Go libres ; commit PAR CHEMIN ; jamais de push.
