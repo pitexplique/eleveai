@@ -132,9 +132,9 @@ FILMS['tracer']=function(outils){
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : 9 cm, le 0 sur A */
-      cartonRd11PE(c); const enR=T>=r1, P=44, x0=50, yH=330;
+      cartonRd11PE(c); const enR=T>=r1, P=46, x0=28, yH=330; /* 04/12 (relecture HD) : règle 0-10 aussi grande que la place le permet (x < 512), chiffres agrandis */
       if(T>=tNeufQ) etiquetteME(c,`9${NBSP}cm`,250,140,80,{z:zoom(T,tNeufQ,.45),coul:ROSE,lueur:enR&&T>=tCm1r?1:0});
-      const X=regleGrosRd11PE(c,x0,yH,P,{n:10,taille:40,lueurs:{0:(!enR&&T>=tZeroQ)||(enR&&T>=tZero1r&&T<tNeuf1r)?1:0,9:enR&&T>=tNeuf1r?1:0},cases:enR?[[0,9,entreE(T,tZero1r,tNeuf1r)]]:[]});
+      const X=regleGrosRd11PE(c,x0,yH,P,{n:10,taille:44,lueurs:{0:(!enR&&T>=tZeroQ)||(enR&&T>=tZero1r&&T<tNeuf1r)?1:0,9:enR&&T>=tNeuf1r?1:0},cases:enR?[[0,9,entreE(T,tZero1r,tNeuf1r)]]:[]});
       pointRD(c,x0,yH,{r:16,coul:PT,nom:'A',taille:44,cote:[-.4,-2.2]});
       if(enR&&T>=tNeuf1r) pointRD(c,X(9),yH,{r:16,coul:PT,nom:'B',taille:44,cote:[-.4,-2.2],z:zoom(T,tNeuf1r,.5)});
       if(enR&&T>=tNeufC1r) segmentRD(c,x0,yH-4,X(9),yH-4,{coul:PT,lw:6,u:entreE(T,tNeufC1r,tNeufC1r+.6)});
@@ -157,7 +157,7 @@ FILMS['tracer']=function(outils){
       const u=douxE(entreE(T,tCrayon2+.2,tB2+.3));
       if(u>0) segmentRD(c,...PA,PA[0]+(PB[0]-PA[0])*u,PA[1]+(PB[1]-PA[1])*u,{coul:'#212529',lw:7,bouts:false});
       pointRD(c,...PA,{r:20,coul:PT,nom:'A',taille:60,cote:[-1.5,-1.6],lueur:T>=tA2&&T<tB2?1:0}); pointRD(c,...PB,{r:20,coul:PT,nom:'B',taille:60,cote:[-.6,-2],lueur:T>=tB2?1:0});
-      if(u>0) crayonRd11PE(c,PA[0]+(PB[0]-PA[0])*u,PA[1]+(PB[1]-PA[1])*u-2,1.1,-1.2);
+      if(u>0&&u<1) crayonRd11PE(c,PA[0]+(PB[0]-PA[0])*u,PA[1]+(PB[1]-PA[1])*u-2,1.1,-1.2); /* arrivé en B, le crayon se lève : B reste visible */
       tab.maj(); return; }
 
     if(T>=dp){ /* deux points : le départ, l'arrivée */

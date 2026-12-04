@@ -30,8 +30,9 @@ function lingeRd9E(c,y,T){ const b=Math.sin(T*1.6)*4;
   for(const x of [280,390,510,630,746,774]) pinceRd9E(c,x,y-12,1); }
 /* La corde tendue de (x1, y) à (x2, y) ; lueur éclaire toute la corde */
 function cordeRd9E(c,x1,x2,y,{lw=9,lueur=0}={}){ if(lueur>0){ c.strokeStyle=`rgba(255,212,59,${.55*Math.min(1,lueur)})`; c.lineWidth=lw+22; c.lineCap='round'; c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke(); }
-  c.strokeStyle='#f8f9fa'; c.lineWidth=lw; c.lineCap='round'; c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke();
-  c.strokeStyle='#adb5bd'; c.lineWidth=2; c.setLineDash([6,10]); c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke(); c.setLineDash([]); }
+  /* 04/12 (relecture HD) : corde PLEINE, épaisse et foncée (la blanche fine en pointillé se voyait mal) */
+  c.strokeStyle='#5c3d1e'; c.lineWidth=lw*1.5+4; c.lineCap='round'; c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke();
+  c.strokeStyle='#8a5a2b'; c.lineWidth=lw*1.5; c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke(); }
 
 FILMS['segment']=function(outils){
   const NBSP='\u00a0';

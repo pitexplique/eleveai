@@ -70,7 +70,7 @@ FILMS['tracer']=function(outils){
         if(enR&&k===2&&T>=tBout) rougeRd11E(c,PX-24,yH-30,M+48,PAS*1.45+40,T); });
       if(enR&&T>=tZeroR+1.2&&T<tUn) etiquetteME(c,`7${NBSP}cm`,560,252,54,{z:zoom(T,tZeroR+1.2,.45),coul:ROSE,lueur:1});
       if(enR&&T>=tCourt&&T<tBout) etiquetteME(c,'trop court',700,482,54,{z:zoom(T,tCourt,.45),coul:ROUGE});
-      if(!enR&&T>=tPointQ) rondNombreE(c,'?',980,60,44,{z:zoom(T,tPointQ,.5),coul:ORANGE});
+      if(!enR&&T>=tPointQ) rondNombreE(c,'?',920,352,40,{z:zoom(T,tPointQ,.5),coul:ORANGE});
       tab.maj(); return; }
 
     /* la carte de fête, le point de départ, la règle */

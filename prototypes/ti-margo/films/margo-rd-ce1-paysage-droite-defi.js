@@ -8,7 +8,7 @@
 
 /* L'atelier de métal : murs gris, établi, la lueur orangée du poste à souder */
 function atelierRd13PE(c){ c.fillStyle='#495057'; c.fillRect(-170,-40,1396,800); c.fillStyle='#545b62'; for(let x=-170;x<1230;x+=120) c.fillRect(x,-40,6,700);
-  c.fillStyle='#343a40'; c.fillRect(-170,640,1396,120); c.fillStyle='rgba(255,146,43,.12)'; c.beginPath(); c.arc(760,380,380,0,7); c.fill(); }
+  c.fillStyle='#343a40'; c.fillRect(-170,640,1396,120); /* 04/12 (relecture HD) : lueur plus petite et à gauche (la carte la coupait) */ c.fillStyle='rgba(255,146,43,.10)'; c.beginPath(); c.arc(250,400,250,0,7); c.fill(); }
 /* Le portail en barres de fer : cadre, barreaux, une barre en travers ; (x, y) = le coin haut gauche */
 function portailRd13PE(c,x,y,w,h,{n=7}={}){ c.strokeStyle='#212529'; c.lineWidth=16; c.lineCap='square'; c.strokeRect(x,y,w,h);
   c.lineWidth=10; for(let k=1;k<n;k++){ const xx=x+k*w/n; c.beginPath(); c.moveTo(xx,y); c.lineTo(xx,y+h); c.stroke(); }

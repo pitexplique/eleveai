@@ -26,7 +26,7 @@ function soeurRd12E(c,x,yBas,s=1,{T=0}={}){ c.save(); c.translate(x,yBas); c.sca
 /* Un ruban rouge à plat de x1 à x2, centré sur y (h = la hauteur) ; pli = un pli marqué à x (pointillés), lueur sur le pli */
 function rubanRd12E(c,x1,x2,y,h=64,{pli=null,lueurPli=0,coul='#e03131'}={}){ c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(Math.min(x1,x2)+6,y-h/2+8,Math.abs(x2-x1),h);
   c.fillStyle=coul; c.fillRect(Math.min(x1,x2),y-h/2,Math.abs(x2-x1),h); c.fillStyle='rgba(255,255,255,.22)'; c.fillRect(Math.min(x1,x2),y-h/2+8,Math.abs(x2-x1),10);
-  if(pli!=null){ halo_RD(c,pli,y,h*.9,lueurPli); c.strokeStyle='rgba(73,10,10,.75)'; c.lineWidth=4; c.setLineDash([8,7]); c.beginPath(); c.moveTo(pli,y-h/2); c.lineTo(pli,y+h/2); c.stroke(); c.setLineDash([]); } }
+  if(pli!=null){ halo_RD(c,pli,y,h*.9,lueurPli); /* 04/12 (relecture HD) : pli en pointillés BLANCS, épais, qui dépassent un peu du ruban */ c.strokeStyle='#fff'; c.lineWidth=6; c.setLineDash([10,8]); c.beginPath(); c.moveTo(pli,y-h/2-16); c.lineTo(pli,y+h/2+16); c.stroke(); c.setLineDash([]); } }
 /* Le ruban qui se plie : la moitié droite (de xp à x2) se rabat sur la gauche ; u (0 → 1) = pliée */
 function rubanPlieRd12E(c,x1,x2,y,h,u){ const xp=(x1+x2)/2, L=x2-xp, k=Math.cos(Math.PI*Math.min(1,u));
   rubanRd12E(c,x1,xp,y,h); const xe=xp+L*k; c.fillStyle=k>=0?'#e03131':'#a51d1d'; c.fillRect(Math.min(xp,xe),y-h/2-(k<0?6:0),Math.abs(xe-xp),h);
@@ -81,15 +81,16 @@ FILMS['milieu']=function(outils){
         if(T>=tPareils){ c.strokeStyle='#2b8a3e'; c.lineWidth=5; c.setLineDash([10,8]); for(const x of [X1,XP]){ c.beginPath(); c.moveTo(x,y1-H/2-20); c.lineTo(x,y2+H/2+20); c.stroke(); } c.setLineDash([]);
           etiquetteME(c,`pareils${NBSP}!`,780,Y+15,60,{z:zoom(T,tPareils,.45),coul:'#2b8a3e',lueur:1}); }
         if(T>=tSoeurR) soeurRd12E(c,900,690,.9,{T});
-        if(T>=tSoeurR) ecrire(c,'ma sœur',340,y1-80,44*zoom(T,tSoeurR,.4),ROSE);
-        if(T>=tMoi) ecrire(c,'moi',340,y2+90,48*zoom(T,tMoi,.4),'#1864ab'); }
+        if(T>=tSoeurR) ecrire(c,'ma sœur',340,y1-84,62*zoom(T,tSoeurR,.4),ROSE);
+        if(T>=tMoi) ecrire(c,'moi',340,y2+94,62*zoom(T,tMoi,.4),'#1864ab'); }
       tab.maj(); return; }
 
     if(T>=q){ /* plié un bout pile sur l'autre, puis rouvert ; trois marques */
       const u=T<tRouv-.3?douxE(entreE(T,tPlie,tAutre+.3)):1-douxE(entreE(T,tRouv-.3,tRouv+.6));
       if(u>0.001) rubanPlieRd12E(c,X1,X2,Y,H,u); else rubanRd12E(c,X1,X2,Y,H,{pli:T>=tRouv?XP:null});
       if(T>=tCoupeQ-.3){ for(const [x,L,t] of [[MA,'A',tAQ],[MB,'B',tBQ],[XP,'C',tCQ]]){ c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.moveTo(x,Y-H/2-26); c.lineTo(x,Y+H/2+26); c.stroke();
-        lettreRd12E(c,L,x,Y+H/2+80,{ok:0}); } }
+        lettreRd12E(c,L,x,Y+H/2+80,{ok:0}); }
+        c.strokeStyle='#fff'; c.lineWidth=4; c.setLineDash([9,9]); c.beginPath(); c.moveTo(XP,Y-H/2); c.lineTo(XP,Y+H/2); c.stroke(); c.setLineDash([]); }
       if(T>=tCoupeQ) ciseauxRd12E(c,940,600,.9,1);
       tab.maj(); return; }
 

@@ -30,7 +30,7 @@ function feuillePlieeRd12PE(c,x1,x2,y,h,u=0,{coul='#fffdf5',bord='#adb5bd',pli=f
   return xe; }
 /* Une bande pliée vue de dessus (pour les choix) : le pli à gauche (xf), la couche du dessous jusqu'à xf+L1 (bout B), celle du dessus jusqu'à xf+L2 (bout A) */
 function bandePlieeRd12PE(c,xf,y,L1,L2,{h=56,T=0,ok=0,defaut=0}={}){
-  c.fillStyle='#ffd8a8'; c.strokeStyle='#d9480f'; c.lineWidth=3; c.beginPath(); c.roundRect(xf,y-h/2+10,L1,h,[16,0,0,16]); c.fill(); c.stroke();
+  c.fillStyle='#ff922b'; c.strokeStyle='#d9480f'; c.lineWidth=3; c.beginPath(); c.roundRect(xf,y-h/2+10,L1,h,[16,0,0,16]); c.fill(); c.stroke();
   c.fillStyle='#ffe8cc'; c.beginPath(); c.roundRect(xf,y-h/2-6,L2,h,[16,0,0,16]); c.fill(); c.stroke();
   if(ok){ halo_RD(c,xf+L1,y+2,40,1); }
   if(defaut){ const a=.45+.55*(.5+.5*Math.sin(T*9)), x=xf+Math.min(L1,L2); c.strokeStyle=`rgba(224,49,49,${a})`; c.lineWidth=6; c.beginPath(); c.roundRect(x-4,y-h/2-14,Math.abs(L1-L2)+12,h+32,8); c.stroke(); } }
@@ -120,11 +120,11 @@ FILMS['milieu']=function(outils){
 
     if(T>=q1){ /* question 1 : trois bandes pliées */
       c.fillStyle='#e6fcf5'; c.fillRect(-170,-40,1396,800); const enR=T>=r1;
-      [[150,300,300],[360,300,345],[570,345,300]].forEach(([y,L1,L2],k)=>{
-        lettreRd12PE(c,'ABC'[k],40,y,{ok:enR&&k===0&&T>=tA1r?1:0});
-        bandePlieeRd12PE(c,110,y,L1,L2,{T,ok:enR&&k===0&&T>=tPile1r&&T<tB1r,defaut:enR&&k>0&&T>=tB1r});
-        ecrire(c,'B',110+L1+24,y+28,34,'#d9480f'); ecrire(c,'A',110+L2+24,y-26,34,'#212529'); });
-      if(enR&&T>=tDep1r) ecrire(c,'dépasse',300,670,44*zoom(T,tDep1r,.4),ROUGE);
+      /* 04/12 (relecture HD) : bandes plus grandes, bouts qui dépassent bien visibles, plus de lettres sur les bandes ; « dépasse » sous B ET sous C */
+      [[150,330,330],[360,330,400],[570,400,330]].forEach(([y,L1,L2],k)=>{
+        lettreRd12PE(c,'ABC'[k],36,y,{ok:enR&&k===0&&T>=tA1r?1:0});
+        bandePlieeRd12PE(c,96,y,L1,L2,{h:76,T,ok:enR&&k===0&&T>=tPile1r&&T<tB1r,defaut:enR&&k>0&&T>=tB1r});
+        if(enR&&k>0&&T>=tDep1r) ecrire(c,'dépasse',300,k===1?y-82:y+92,44*zoom(T,tDep1r,.4),ROUGE); });
       if(!enR&&T>=tPliageQ) rondNombreE(c,'?',470,40,36,{z:zoom(T,tPliageQ,.5),coul:ORANGE});
       tab.maj(); return; }
 
