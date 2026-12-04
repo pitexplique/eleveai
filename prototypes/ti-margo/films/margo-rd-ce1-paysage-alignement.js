@@ -151,7 +151,7 @@ FILMS['alignement']=function(outils){
         else { c.fillStyle='#5c3d1e'; c.beginPath(); c.ellipse(P[0],P[1],30,12,0,0,7); c.fill(); }
         lettreRd10PE(c,L,...LET[k],{ok:ok?1:0,r:36,z:!enR?zoom(T,[tAq,tBq,tCq][k],.5):1});
         if(enR&&k<2&&T>=tA1r){ const p=projRd10(P,K1,FIN_F); ecartRd10PE(c,...P,...p,T); } }
-      if(!enR&&T>=tTrois1q) rondNombreE(c,'?',460,660,40,{z:zoom(T,tTrois1q,.5),coul:ORANGE});
+      if(!enR&&T>=tTrois1q) rondNombreE(c,'?',150,330,48,{z:zoom(T,tTrois1q,.5),coul:ORANGE});
       if(enR&&T>=tAl1r) etiquetteME(c,'alignés',140,690,46,{z:zoom(T,tAl1r,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
 
@@ -210,7 +210,7 @@ FILMS['alignement']=function(outils){
   const k1=.25, X1=x=>((x-40)*k1).toFixed(1), Y1=y=>((y-290)*k1+4).toFixed(1);
   const placeSvg=(P,coul)=>sv(`<line x1="${X1(K1[0])}" y1="${Y1(K1[1])}" x2="${X1(FIN_F[0])}" y2="${Y1(FIN_F[1])}" stroke="#fff" stroke-width="3"/>`+
     [K1,K2].map(p=>`<circle cx="${X1(p[0])}" cy="${Y1(p[1])}" r="6" fill="#8a5a2b"/>`).join('')+`<circle cx="${X1(P[0])}" cy="${Y1(P[1])}" r="7" fill="${coul}" stroke="#212529" stroke-width="2"/>`,100);
-  const grSvg=G=>sv(G.map(([x,y])=>{ const X=((x-90)*.27).toFixed(1), Y=((y-G[0][1])*.27+46).toFixed(1); return `<path d="M${X-6} ${Y-6}L${+X+6} ${+Y+6}M${+X+6} ${Y-6}L${X-6} ${+Y+6}" stroke="#212529" stroke-width="3.5" stroke-linecap="round"/>`; }).join(''));
+  const grSvg=G=>sv(G.map(([x,y])=>{ const X=((x-72)*.25).toFixed(1), Y=((y-G[0][1])*.27+46).toFixed(1); return `<path d="M${X-6} ${Y-6}L${+X+6} ${+Y+6}M${+X+6} ${Y-6}L${X-6} ${+Y+6}" stroke="#212529" stroke-width="3.5" stroke-linecap="round"/>`; }).join(''));
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1r-r1,
       phrase:phrase1,pause:pause1,

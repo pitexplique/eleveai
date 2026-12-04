@@ -92,7 +92,7 @@ FILMS['alignement']=function(outils){
   const rd=dit('01b-reponse'); rd('Réponse B !');
   const rep=[rd('Je pose un long bâton'),rd('bien droit'),rd(`sur les deux plots${NBSP}:`),rd(`il passe par B. Aligné${NBSP}!`)];
   /* les choix : le petit plan du gymnase, la place du choix en couleur */
-  const k=.11, sx=x=>((x-130)*k).toFixed(1), sy=y=>((y-175)*k).toFixed(1);
+  const k=.105, sx=x=>((x-90)*k).toFixed(1), sy=y=>((y-155)*k).toFixed(1);
   const svgPlace=(P,coul)=>`<svg width="180" height="111" viewBox="0 0 104 64" style="vertical-align:middle"><rect x="0" y="0" width="104" height="64" rx="8" fill="#f3d9a4"/>`+
     [P1,P2].map(p=>`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="7" fill="#fd7e14"/>`).join('')+`<circle cx="${sx(P[0])}" cy="${sy(P[1])}" r="8" fill="${coul}" stroke="#212529" stroke-width="2"/></svg>`;
   const miniC=`<svg width="330" height="250" viewBox="0 0 330 250"><rect width="330" height="250" rx="22" fill="#e8b04a"/>`+
