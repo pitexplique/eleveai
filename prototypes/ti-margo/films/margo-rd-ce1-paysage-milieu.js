@@ -102,7 +102,7 @@ FILMS['milieu']=function(outils){
         ecrire(c,'le milieu :',380,215,56*zoom(T,tMilA-.2,.4),JAUNE,'left'); }
       if(T>=tDeuxA){ segmentRD(c,40,250,180,250,{coul:CRAIE.r0,lw:8,bouts:false}); segmentRD(c,180,250,320,250,{coul:CRAIE.r0,lw:8,bouts:false}); pointRD(c,180,250,{r:16,coul:JAUNE});
         ecrire(c,'2 morceaux',380,285,46*zoom(T,tDeuxA,.4),BLANC,'left'); }
-      if(T>=tMemeA) ecrire(c,'de même longueur',665,285,46*zoom(T,tMemeA,.4),BLANC,'left');
+      if(T>=tMemeA) ecrire(c,'de même longueur',652,285,46*zoom(T,tMemeA,.4),BLANC,'left');
       if(T>=tPlieA-.2){ const u=entreE(T,tPlieA,tAutreA); feuillePlieeRd12PE(c,40,320,520,70,u,{coul:'#ffe8cc',bord:'#d9480f'});
         ecrire(c,'je plie :',380,485,56*zoom(T,tPlieA-.2,.4),CRAIE.r2,'left'); }
       if(T>=tBoutA) ecrire(c,`un bout pile sur l'autre`,380,555,46*zoom(T,tBoutA,.4),BLANC,'left');

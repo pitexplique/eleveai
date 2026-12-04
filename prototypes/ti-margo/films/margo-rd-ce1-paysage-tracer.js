@@ -201,7 +201,7 @@ FILMS['tracer']=function(outils){
       phrase:phrase2,pause:pause2,
       choix:[[segA,tqb('A',2),tqb('A',2)],[segB,tqb('B',2),tqb('B',2)],[segC,tqb('C'),tqb('C')]],
       tete:[[r2+.1,'Réponse '],[tB2r,'B !']],
-      reponse:[rb('Il est droit, et il s\'arrête'),rb('pile sur A et sur B.'),rb('Le A est tordu.'),rb('Le C dépasse.')],suite:[] }
+      reponse:[rb('Il est droit,'),rb('et il s\'arrête'),rb('pile sur A et sur B.'),rb('Le A est tordu.'),rb('Le C dépasse.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
