@@ -26,7 +26,13 @@ function soeurRd12E(c,x,yBas,s=1,{T=0}={}){ c.save(); c.translate(x,yBas); c.sca
 /* Un ruban rouge à plat de x1 à x2, centré sur y (h = la hauteur) ; pli = un pli marqué à x (pointillés), lueur sur le pli */
 function rubanRd12E(c,x1,x2,y,h=64,{pli=null,lueurPli=0,coul='#e03131'}={}){ c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(Math.min(x1,x2)+6,y-h/2+8,Math.abs(x2-x1),h);
   c.fillStyle=coul; c.fillRect(Math.min(x1,x2),y-h/2,Math.abs(x2-x1),h); c.fillStyle='rgba(255,255,255,.22)'; c.fillRect(Math.min(x1,x2),y-h/2+8,Math.abs(x2-x1),10);
-  if(pli!=null){ halo_RD(c,pli,y,h*.9,lueurPli); /* 04/12 (relecture HD) : pli en pointillés BLANCS, épais, qui dépassent un peu du ruban */ c.strokeStyle='#fff'; c.lineWidth=6; c.setLineDash([10,8]); c.beginPath(); c.moveTo(pli,y-h/2-16); c.lineTo(pli,y+h/2+16); c.stroke(); c.setLineDash([]); } }
+  if(pli!=null){ halo_RD(c,pli,y,h*.9,lueurPli); pliRd12E(c,pli,y,h); } }
+/* 05/12 (2e relecture HD) : le pli, bien visible projeté = une bande claire + une ombre, sur toute la hauteur du ruban */
+function pliRd12E(c,x,y,h){ c.fillStyle='rgba(255,255,255,.6)'; c.fillRect(x-16,y-h/2,16,h); c.fillStyle='rgba(73,10,10,.55)'; c.fillRect(x,y-h/2,11,h);
+  c.fillStyle='rgba(255,255,255,.85)'; c.fillRect(x-3,y-h/2,3,h); }
+/* Une marque de coupe : un petit trait SOUS le ruban, la lettre dessous */
+function marqueRd12E(c,L,x,yBasRuban,{ok=0}={}){ c.strokeStyle='#212529'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(x,yBasRuban+8); c.lineTo(x,yBasRuban+34); c.stroke(); c.lineCap='butt';
+  lettreRd12E(c,L,x,yBasRuban+82,{ok}); }
 /* Le ruban qui se plie : la moitié droite (de xp à x2) se rabat sur la gauche ; u (0 → 1) = pliée */
 function rubanPlieRd12E(c,x1,x2,y,h,u){ const xp=(x1+x2)/2, L=x2-xp, k=Math.cos(Math.PI*Math.min(1,u));
   rubanRd12E(c,x1,xp,y,h); const xe=xp+L*k; c.fillStyle=k>=0?'#e03131':'#a51d1d'; c.fillRect(Math.min(xp,xe),y-h/2-(k<0?6:0),Math.abs(xe-xp),h);
@@ -72,7 +78,7 @@ FILMS['milieu']=function(outils){
     chambreRd12E(c);
     if(T>=r){ /* je coupe sur le pli : deux morceaux pareils */
       const v=douxE(entreE(T,tDeux-.3,tDeux+.6));
-      if(T<tDeux-.3){ rubanRd12E(c,X1,X2,Y,H,{pli:XP,lueurPli:T>=tPli?1:0}); lettreRd12E(c,'C',XP,Y+110,{ok:T>=tC?1:0});
+      if(T<tDeux-.3){ rubanRd12E(c,X1,X2,Y,H,{pli:XP,lueurPli:T>=tPli?1:0}); marqueRd12E(c,'C',XP,Y+H/2,{ok:T>=tC?1:0});
         if(T>=tCoupe-.5) ciseauxRd12E(c,XP,Y+(T>=tCoupe?H/2:-20),1,T>=tCoupe?Math.max(0,1-(T-tCoupe)*3)*1:1);
         if(T>=tMilieu) etiquetteME(c,'le milieu',XP,110,64,{z:zoom(T,tMilieu,.45),coul:ROSE,lueur:1}); }
       else { /* les deux morceaux, l'un sous l'autre */
@@ -88,9 +94,7 @@ FILMS['milieu']=function(outils){
     if(T>=q){ /* plié un bout pile sur l'autre, puis rouvert ; trois marques */
       const u=T<tRouv-.3?douxE(entreE(T,tPlie,tAutre+.3)):1-douxE(entreE(T,tRouv-.3,tRouv+.6));
       if(u>0.001) rubanPlieRd12E(c,X1,X2,Y,H,u); else rubanRd12E(c,X1,X2,Y,H,{pli:T>=tRouv?XP:null});
-      if(T>=tCoupeQ-.3){ for(const [x,L,t] of [[MA,'A',tAQ],[MB,'B',tBQ],[XP,'C',tCQ]]){ c.strokeStyle='#212529'; c.lineWidth=6; c.beginPath(); c.moveTo(x,Y-H/2-26); c.lineTo(x,Y+H/2+26); c.stroke();
-        lettreRd12E(c,L,x,Y+H/2+80,{ok:0}); }
-        c.strokeStyle='#fff'; c.lineWidth=4; c.setLineDash([9,9]); c.beginPath(); c.moveTo(XP,Y-H/2); c.lineTo(XP,Y+H/2); c.stroke(); c.setLineDash([]); }
+      if(T>=tCoupeQ-.3) for(const [x,L] of [[MA,'A'],[MB,'B'],[XP,'C']]) marqueRd12E(c,L,x,Y+H/2);
       if(T>=tCoupeQ) ciseauxRd12E(c,940,600,.9,1);
       tab.maj(); return; }
 

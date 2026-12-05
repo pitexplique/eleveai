@@ -18,7 +18,7 @@ function pionMargoRd8E(c,x,y,s){ c.fillStyle='rgba(0,0,0,.18)'; c.beginPath(); c
 function pasRd8E(T,i0,j0,pas){ let i=i0, j=j0; for(const [t,di,dj] of pas){ const u=douxE(entreE(T,t,t+.3)); i+=di*u; j+=dj*u; } return [i,j]; }
 
 FILMS['reperage-defi']=function(outils){
-  const NBSP=' ';
+  const NBSP=' ';
   const DUR={'00-accroche':6.9,'01-question':13.04,'01b-reponse':8.195,'02-commentaire':9.945,'03-abonne':6.1};
   const clips=enchainer(.4,Object.keys(DUR),DUR,{'00-accroche':1.4,'01-question':8.4,'01b-reponse':1.4,'02-commentaire':1.6});
   const A=Object.fromEntries(clips), {dit,mot}=voixDe(A);
@@ -67,11 +67,13 @@ FILMS['reperage-defi']=function(outils){
     const enR=T>=r, R=grille(c);
     programme(c,[[tTroisQ,'d',3,enR&&T>=tTroisR&&T<tDeuxR?1:0],[tUneQ,'g',1,enR&&T>=tMoinsR&&T<tDeuxR?1:0],[tDeuxQ,'h',2,enR&&T>=tDeux2R&&T<tTrouveR?1:0]],790,210,165,115,T);
     const pas=enR?[[tDeuxR,1,0],[tDeuxR+.35,1,0],[tDeux2R,0,1],[tDeux2R+.35,0,1]]:[];
-    const [i,j]=pasRd8E(T,0,1,pas), [x,y]=R.caseXY(i,j); pionMargoRd8E(c,x,y,G.s*1.25);
-    /* 04/12 (relecture HD) : le sac dans la case du dessus (il chevauchait Ti Margo) ; les lettres dessinées APRÈS le pion (B restait cachée) */
-    if(enR&&T>=tTrouveR){ const [bx,by]=R.caseXY(2,3); sacBillesRd8E(c,bx,by-G.s*1.02,G.s*.8*Math.min(1.1,zoom(T,tTrouveR,.4)),{lueur:1}); }
+    /* 05/12 (2e relecture HD) : le pion s'efface quand le sac paraît, le sac DANS la case B (3 →, 1 ←, 2 ↑), les lettres au CENTRE de leur case,
+       sur fond clair, dessinées en dernier (jamais cachées) ; B devient l'étiquette du sac */
+    const kPion=enR?1-douxE(entreE(T,tTrouveR-.1,tTrouveR+.35)):1;
+    const [i,j]=pasRd8E(T,0,1,pas), [x,y]=R.caseXY(i,j); if(kPion>0) pionMargoRd8E(c,x,y,G.s*1.25*kPion);
+    if(enR&&T>=tTrouveR){ const [bx,by]=R.caseXY(2,3); sacBillesRd8E(c,bx,by-10,G.s*.95*Math.min(1.05,zoom(T,tTrouveR,.4)),{lueur:1}); }
     Object.entries(PL).forEach(([l,[i,j]])=>{ const [x,y]=R.caseXY(i,j), t={A:tAQ,B:tBQ,C:tCQ}[l];
-            if(T>=t) rondNombreE(c,l,x+G.s*.3,y-G.s*.3,34,{z:zoom(T,t,.5),coul:enR&&l==='B'&&T>=tB?VERT:'#e8590c'}); });
+            if(T>=t) rondNombreE(c,l,x,y,30,{z:zoom(T,t,.5),coul:enR&&l==='B'&&T>=tB?VERT:'#e8590c',fond:'#fff9db'}); });
     if(enR){ c.font='800 64px "Segoe UI"'; [[tTroisR,'3',BLEU],[tMoinsR,'−'],[tUnR,'1',BLEU],[tDeuxR,'='],[tDeuxR,'2',ROSE]].reduce((xx,[t,s,co])=>{ const w=c.measureText(s).width;
       if(T>=t) ecrire(c,s,xx+w/2,80,64*zoom(T,t,.4),co||'#212529'); return xx+w+22; },150);
       if(T>=tDeuxR) carteFlecheRD(c,500,80,64,'d',{z:zoom(T,tDeuxR,.4)});

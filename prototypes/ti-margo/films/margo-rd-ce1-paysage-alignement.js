@@ -136,7 +136,7 @@ FILMS['alignement']=function(outils){
         if(enR&&k===1&&T>=tDessus2r){ const p=projRd10(G[1],G[0],G[2]); ecartRd10PE(c,G[1][0],G[1][1]+16,p[0],p[1],T); }
         if(enR&&k===2&&T>=tTri2r){ c.strokeStyle=ROUGE; c.lineWidth=4; c.setLineDash([10,8]); c.beginPath(); c.moveTo(...G[0]); c.lineTo(...G[1]); c.lineTo(...G[2]); c.closePath(); c.stroke(); c.setLineDash([]); }
         });
-      if(!enR&&T>=tGroupe2q) rondNombreE(c,'?',480,258,40,{z:zoom(T,tGroupe2q,.5),coul:ORANGE});
+      if(!enR&&T>=tGroupe2q) rondNombreE(c,'?',480,226,40,{z:zoom(T,tGroupe2q,.5),coul:ORANGE});
       if(enR&&T>=tA2r+.6&&T<tB2r) etiquetteME(c,'alignés',300,250,46,{z:zoom(T,tA2r+.6,.45),coul:VERT,lueur:1});
       tab.maj(); return; }
 

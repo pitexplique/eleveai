@@ -156,8 +156,9 @@ FILMS['tracer']=function(outils){
       if(T>=tTiens2) mainRd11PE(c,(PA[0]+PB[0])/2+40,(PA[1]+PB[1])/2+90,1);
       const u=douxE(entreE(T,tCrayon2+.2,tB2+.3));
       if(u>0) segmentRD(c,...PA,PA[0]+(PB[0]-PA[0])*u,PA[1]+(PB[1]-PA[1])*u,{coul:'#212529',lw:7,bouts:false});
+      /* 05/12 (2e relecture HD) : le crayon se lève AVANT B (u < 0,9) et les points (avec leurs lettres) sont dessinés PAR-DESSUS : B jamais couvert */
+      if(u>0&&u<.9) crayonRd11PE(c,PA[0]+(PB[0]-PA[0])*u,PA[1]+(PB[1]-PA[1])*u-2,1.1,-1.2);
       pointRD(c,...PA,{r:20,coul:PT,nom:'A',taille:60,cote:[-1.5,-1.6],lueur:T>=tA2&&T<tB2?1:0}); pointRD(c,...PB,{r:20,coul:PT,nom:'B',taille:60,cote:[-.6,-2],lueur:T>=tB2?1:0});
-      if(u>0&&u<1) crayonRd11PE(c,PA[0]+(PB[0]-PA[0])*u,PA[1]+(PB[1]-PA[1])*u-2,1.1,-1.2); /* arrivé en B, le crayon se lève : B reste visible */
       tab.maj(); return; }
 
     if(T>=dp){ /* deux points : le départ, l'arrivée */

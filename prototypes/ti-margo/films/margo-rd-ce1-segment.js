@@ -31,8 +31,11 @@ function lingeRd9E(c,y,T){ const b=Math.sin(T*1.6)*4;
 /* La corde tendue de (x1, y) à (x2, y) ; lueur éclaire toute la corde */
 function cordeRd9E(c,x1,x2,y,{lw=9,lueur=0}={}){ if(lueur>0){ c.strokeStyle=`rgba(255,212,59,${.55*Math.min(1,lueur)})`; c.lineWidth=lw+22; c.lineCap='round'; c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke(); }
   /* 04/12 (relecture HD) : corde PLEINE, épaisse et foncée (la blanche fine en pointillé se voyait mal) */
-  c.strokeStyle='#5c3d1e'; c.lineWidth=lw*1.5+4; c.lineCap='round'; c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke();
-  c.strokeStyle='#8a5a2b'; c.lineWidth=lw*1.5; c.beginPath(); c.moveTo(x1,y); c.lineTo(x2,y); c.stroke(); }
+  /* 05/12 (2e relecture HD) : corde BLEU MARINE (plus du brun des poteaux), avec un très léger creux et un reflet de cordage */
+  const creux=(x1+x2)/2, sag=7, trace=()=>{ c.beginPath(); c.moveTo(x1,y); c.quadraticCurveTo(creux,y+2*sag,x2,y); c.stroke(); };
+  c.lineCap='round'; c.strokeStyle='#14213d'; c.lineWidth=lw*1.5+4; trace();
+  c.strokeStyle='#2b4a80'; c.lineWidth=lw*1.5; trace();
+  c.strokeStyle='rgba(165,190,235,.7)'; c.lineWidth=3; c.setLineDash([14,10]); c.beginPath(); c.moveTo(x1,y-3); c.quadraticCurveTo(creux,y-3+2*sag,x2,y-3); c.stroke(); c.setLineDash([]); }
 
 FILMS['segment']=function(outils){
   const NBSP='\u00a0';

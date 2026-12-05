@@ -124,7 +124,8 @@ FILMS['milieu']=function(outils){
       [[150,330,330],[360,330,400],[570,400,330]].forEach(([y,L1,L2],k)=>{
         lettreRd12PE(c,'ABC'[k],36,y,{ok:enR&&k===0&&T>=tA1r?1:0});
         bandePlieeRd12PE(c,96,y,L1,L2,{h:76,T,ok:enR&&k===0&&T>=tPile1r&&T<tB1r,defaut:enR&&k>0&&T>=tB1r});
-        if(enR&&k>0&&T>=tDep1r) ecrire(c,'dépasse',300,k===1?y-82:y+92,44*zoom(T,tDep1r,.4),ROUGE); });
+        /* 05/12 (2e relecture HD) : « dépasse » À DROITE de la partie qui dépasse (B et C), plus entre deux bandes */
+        if(enR&&k>0&&T>=tDep1r) ecrire(c,'dépasse',96+Math.max(L1,L2)+30,y+2,48*zoom(T,tDep1r,.4),ROUGE,'left'); });
       if(!enR&&T>=tPliageQ) rondNombreE(c,'?',470,40,36,{z:zoom(T,tPliageQ,.5),coul:ORANGE});
       tab.maj(); return; }
 
