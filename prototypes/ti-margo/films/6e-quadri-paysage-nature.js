@@ -16,6 +16,15 @@ function nqCarreau(c,P,coul,{droits=[],cotes=[0,0,0,0],u=1,op=.55,nom=''}={}){
 function nqSelma(c,x,yBas,s,T,bras='bas'){ qdPerso(c,x,yBas,s,{peau:'#8d5524',cheveux:'#212529',coiffure:'chignon',haut:'#f8f9fa',bas:'#495057',tablier:'#2f9e44',bras,T,
   outil:(c,x,y)=>{ c.fillStyle='#e8590c'; c.strokeStyle='#fff'; c.lineWidth=3; c.beginPath(); c.roundRect(x-16,y-16,32,32,3); c.fill(); c.stroke(); }}); }
 
+/* FIGURE (05/12) : barré LISIBLE (un trait fin au milieu, pas la grosse croix du socle) et carte de question un peu plus
+   petite (elle débordait en bas). Locaux à ce film, comme chez PROPRIÉTÉS (521ff6906) : le socle n'est pas touché. */
+function fgBarre(c,T,tB,x,y,w){ if(T<tB) return; const u=borne01((T-tB)/.4);
+  c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
+function fgTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,taille,coul); c.font=`800 ${taille}px "Segoe UI"`;
+  fgBarre(c,T,tB,x,y,c.measureText(s).width+24); }
+function fgCss(){ if(document.getElementById('fg-css')) return; const s=document.createElement('style'); s.id='fg-css';
+  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+
 FILMS['nature']=function(outils){
   const DUR={'00-garde':6.28,'01-situation':12.67,'02-codages':8.7,'03-rectangle-losange':7.005,'04-carre':8.59,'05-question':16.245,'05b-reponse':8.28,
     '06-piege':9.91,'07-question':18.615,'07b-reponse':8.105,'08-defi':21.215,'08b-correction':9.06,'09-finale':14.38,'10-abonne':6.1};
@@ -40,7 +49,7 @@ FILMS['nature']=function(outils){
       { choix:['un losange','un carré','un rectangle'], bonne:2, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Un carreau a 4 angles droits.'),d('Ses côtés mesurent 2 centimètres et 5 centimètres.'),d("Qu'est-ce que c'est ?")]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse C.'); return [d("4 angles droits : c'est un rectangle.")]; } } ],
-    dessiner(c,T,S){ S0=S;
+    dessiner(c,T,S){ S0=S; fgCss();
       if(T>=S.ap){ /* ce que tu as appris : trois lignes, une figure codée et sa règle */
         const t1=K('09-finale',5), t2=K('09-finale',9), t3=K('09-finale',13), t4=K('09-finale',19);
         if(T>=t1){ nqCarreau(c,AR,NQ_TUILES[1],{droits:[0,1,2,3],u:ap(T,t1),nom:'appris rectangle'}); ecrire(c,'4 angles droits',530,210,56*zz(T,t1),QD_DROIT); }
@@ -79,7 +88,7 @@ FILMS['nature']=function(outils){
         const tp=K('06-piege',5), deg=45*borne01((T-tp)/1.2);
         const P=qdCarre(320,420,270,deg);
         nqCarreau(c,P,NQ_TUILES[0],{droits:[0,1,2,3],cotes:[1,1,1,1],nom:'piège carré penché'});
-        if(T>=K('06-piege',3)) qdTexteBarre(c,T,K('06-piege',8),'« plus un carré »',790,200,48,CRAIE.blanc);
+        if(T>=K('06-piege',3)) fgTexteBarre(c,T,K('06-piege',8),'« plus un carré »',790,200,48,CRAIE.blanc);
         if(T>=K('06-piege',8)) ecrire(c,'toujours un carré ✓',790,300,52*zz(T,K('06-piege',8)),CRAIE.ok);
         if(T>=K('06-piege',13)){ const z=zz(T,K('06-piege',13)); ecrire(c,'Penché ou pas :',790,420,46*z,CRAIE.blanc); ecrire(c,'peu importe',790,480,46*z,CRAIE.blanc); }
         if(T>=K('06-piege',19)){ const z=zz(T,K('06-piege',19)); ecrire(c,'4 angles droits',790,580,46*z,QD_DROIT); ecrire(c,'+ 4 côtés égaux',790,640,46*z,QD_COTE); }

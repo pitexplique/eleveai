@@ -28,6 +28,15 @@ function aqAmbre(c,x,yBas,s,T,bras='bas'){ qdPerso(c,x,yBas,s,{peau:'#c68e5a',ch
   outil:(c,x,y)=>{ c.strokeStyle='#495057'; c.lineWidth=7; c.beginPath(); c.moveTo(x,y); c.lineTo(x+16,y-20); c.stroke();
     c.fillStyle='rgba(165,216,255,.6)'; c.strokeStyle='#ffd43b'; c.lineWidth=5; c.beginPath(); c.arc(x+28,y-36,20,0,7); c.fill(); c.stroke(); }}); }
 
+/* FIGURE (05/12) : barré LISIBLE (un trait fin au milieu, pas la grosse croix du socle) et carte de question un peu plus
+   petite (elle débordait en bas). Locaux à ce film, comme chez PROPRIÉTÉS (521ff6906) : le socle n'est pas touché. */
+function fgBarre(c,T,tB,x,y,w){ if(T<tB) return; const u=borne01((T-tB)/.4);
+  c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
+function fgTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,taille,coul); c.font=`800 ${taille}px "Segoe UI"`;
+  fgBarre(c,T,tB,x,y,c.measureText(s).width+24); }
+function fgCss(){ if(document.getElementById('fg-css')) return; const s=document.createElement('style'); s.id='fg-css';
+  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+
 FILMS['defi']=function(outils){
   const DUR={'00-garde':7.51,'01-situation':12.36,'02-methode':10.04,'03-tableau':10.385,'04-sans-codage':9.22,'05-question':16.66,'05b-reponse':6.82,
     '06-piege':9.92,'07-question':16.32,'07b-reponse':8.85,'08-defi':22.65,'08b-correction':9.025,'09-finale':11.48,'10-abonne':6.1};
@@ -54,7 +63,7 @@ FILMS['defi']=function(outils){
       { choix:['rectangle','carré','quadrilatère'], bonne:2, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Une pierre a 2 angles droits codés,'),d("et rien d'autre."),d('Que peut écrire Ambre ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse C.'); d('Pour un rectangle, il faut 4 angles droits.'); return [d('Avec 2 seulement,'),d('on écrit quadrilatère.')]; } } ],
-    dessiner(c,T,S){ S0=S;
+    dessiner(c,T,S){ S0=S; fgCss();
       if(T>=S.ap){ /* ce que tu as appris : la méthode en 3 temps + sans codage */
         const t1=K('09-finale',5), t2=K('09-finale',10), t3=K('09-finale',14), t4=K('09-finale',22);
         if(T>=t1){ aqPierre(c,qdCarre(130,215,100),AQ_PIERRES.rub,{droits:TOUS,u:ap(T,t1),nom:'appris 1',T}); ecrire(c,'① On compte les angles droits',615,215,48*zz(T,t1),QD_DROIT); }
@@ -86,7 +95,7 @@ FILMS['defi']=function(outils){
       if(T>=S.pi){ /* le piège : l'air d'un carré, aucun codage */
         qdBandeauPiege(c,T,S.pi);
         aqPierre(c,PC,AQ_PIERRES.ame,{u:ap(T,K('06-piege',3)),nom:'piège sans codage',T});
-        if(T>=K('06-piege',7)) qdTexteBarre(c,T,K('06-piege',10),'« C’est un carré »',XT,220,50,CRAIE.blanc);
+        if(T>=K('06-piege',7)) fgTexteBarre(c,T,K('06-piege',10),'« C’est un carré »',XT,220,50,CRAIE.blanc);
         if(T>=K('06-piege',12)) ecrire(c,'pas forcément !',XT,320,52*zz(T,K('06-piege',12)),'#ffd43b');
         if(T>=K('06-piege',15)){ const z=zz(T,K('06-piege',15)); ecrire(c,'Sans codage,',XT,450,50*z,CRAIE.blanc); ecrire(c,'on ne devine pas',XT,515,50*z,CRAIE.blanc); ecrire(c,'à l’œil.',XT,580,50*z,CRAIE.blanc); }
         if(T>=K('06-piege',15)) PC.forEach(([x,y],i)=>{ const [dx,dy]=qdDehors(PC,i); ecrire(c,'?',x+dx*38,y+dy*38,46,'#ffd43b'); });
@@ -102,7 +111,7 @@ FILMS['defi']=function(outils){
         aqPierre(c,SC,AQ_PIERRES.eme,{nom:'sans codage',T});
         if(T>=K('04-sans-codage',6)) SC.forEach(([x,y],i)=>{ const [dx,dy]=qdDehors(SC,i); ecrire(c,'?',x+dx*38,y+dy*38,46*zz(T,K('04-sans-codage',6)),'#ffd43b'); });
         if(T>=K('04-sans-codage',9)) ecrire(c,'rien n’est codé',XT+40,170,52*zz(T,K('04-sans-codage',9)),'#ffd43b');
-        if(T>=K('04-sans-codage',16)){ aqEtiq(c,'rectangle',XT+40,320,48,zz(T,K('04-sans-codage',16))); qdBarre(c,T,K('04-sans-codage',17)+.2,XT+40,320,300,80); }
+        if(T>=K('04-sans-codage',16)){ aqEtiq(c,'rectangle',XT+40,320,48,zz(T,K('04-sans-codage',16))); fgBarre(c,T,K('04-sans-codage',17)+.2,XT+40,320,300); }
         if(T>=K('04-sans-codage',20)) aqEtiq(c,'quadrilatère',XT+40,480,52,zz(T,K('04-sans-codage',20)));
         return; }
       if(T>=S.e2){ /* le tableau : rectangle, losange, carré */

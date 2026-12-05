@@ -21,6 +21,15 @@ function dqLiam(c,x,yBas,s,T,bras='bas'){ qdPerso(c,x,yBas,s,{peau:'#e0ac69',che
   tete:c=>{ c.fillStyle='rgba(165,216,255,.8)'; c.strokeStyle='#212529'; c.lineWidth=3; c.beginPath(); c.roundRect(-30,-296,60,22,8); c.fill(); c.stroke(); },
   outil:(c,x,y)=>{ c.fillStyle='#868e96'; c.fillRect(x-5,y-26,10,26); c.fillStyle='#ff922b'; c.beginPath(); c.ellipse(x,y-30,24,10,0,0,7); c.fill(); }}); }
 
+/* FIGURE (05/12) : barré LISIBLE (un trait fin au milieu, pas la grosse croix du socle) et carte de question un peu plus
+   petite (elle débordait en bas). Locaux à ce film, comme chez PROPRIÉTÉS (521ff6906) : le socle n'est pas touché. */
+function fgBarre(c,T,tB,x,y,w){ if(T<tB) return; const u=borne01((T-tB)/.4);
+  c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
+function fgTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,taille,coul); c.font=`800 ${taille}px "Segoe UI"`;
+  fgBarre(c,T,tB,x,y,c.measureText(s).width+24); }
+function fgCss(){ if(document.getElementById('fg-css')) return; const s=document.createElement('style'); s.id='fg-css';
+  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+
 FILMS['distinguer']=function(outils){
   const DUR={'00-garde':4.61,'01-situation':10.815,'02-rectangle-carre':10.56,'03-losange-carre':10.425,'04-tableau':11.135,'05-question':14.985,'05b-reponse':8.91,
     '06-piege':11.715,'07-question':15.105,'07b-reponse':9.005,'08-defi':16.85,'08b-correction':10.195,'09-finale':12.4,'10-abonne':6.1};
@@ -48,7 +57,7 @@ FILMS['distinguer']=function(outils){
       { choix:['<span class="moyen" style="font-size:.72em">4 côtés égaux</span>','<span class="moyen" style="font-size:.72em">4 angles droits</span>','<span class="moyen" style="font-size:.72em">2 diagonales</span>'], bonne:1, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d("Qu'est-ce qu'un carré a, et qu'un losange n'a pas forcément ?")]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse B.'); d('Le losange a déjà 4 côtés égaux.'); return [d("Ce qu'il n'a pas forcément,"),d('ce sont les 4 angles droits.')]; } } ],
-    dessiner(c,T,S){ S0=S;
+    dessiner(c,T,S){ S0=S; fgCss();
       if(T>=S.ap){ /* ce que tu as appris */
         const t1=K('09-finale',5), t2=K('09-finale',14), t3=K('09-finale',21);
         if(T>=t1){ dqVitre(c,AC1,{droits:TOUS,cotes:EG,u:ap(T,t1),nom:'appris 1'}); ecrire(c,'carré =',380,250,54*zz(T,t1),QD_FIG); }
@@ -89,7 +98,7 @@ FILMS['distinguer']=function(outils){
         qdBandeauPiege(c,T,S.pi);
         const t0=K('06-piege',3), tc=K('06-piege',14), tm=K('06-piege',20);
         dqVitre(c,PL,{cotes:T>=tc?EG:[0,0,0,0],u:ap(T,t0),nom:'piège losange'});
-        if(T>=K('06-piege',5)) qdTexteBarre(c,T,K('06-piege',9),'un carré mal dessiné',XT,220,46,CRAIE.blanc);
+        if(T>=K('06-piege',5)) fgTexteBarre(c,T,K('06-piege',9),'un carré mal dessiné',XT,220,46,CRAIE.blanc);
         if(T>=tc){ ecrire(c,'vraiment',XT,340,50*zz(T,tc),QD_COTE); ecrire(c,'4 côtés égaux ✓',XT,405,50*zz(T,tc),QD_COTE); }
         if(T>=tc&&T<tc+1.6){ const a=.5+.5*Math.sin((T-tc)*6); c.globalAlpha=a; for(let i=0;i<4;i++) segCraie(c,...PL[i],...PL[(i+1)%4],1,QD_COTE,12); c.globalAlpha=1; }
         if(T>=tm){ const z=zz(T,tm); ecrire(c,'Il lui manque',XT,530,48*z,QD_FAUX); ecrire(c,'les angles droits',XT,595,48*z,QD_FAUX); }

@@ -26,6 +26,15 @@ function vqPaul(c,x,yBas,s,T,bras='bas'){ qdPerso(c,x,yBas,s,{peau:'#a5673f',che
   tete:c=>{ c.fillStyle='#e03131'; c.beginPath(); c.arc(0,-300,37,Math.PI,2*Math.PI); c.fill(); c.fillRect(0,-306,58,10); },
   outil:(c,x,y)=>{ c.fillStyle='#8a5a2b'; c.beginPath(); c.roundRect(x-18,y-14,36,28,6); c.fill(); c.fillStyle=VQ_FICELLE; c.fillRect(x-12,y-9,24,18); }}); }
 
+/* FIGURE (05/12) : barré LISIBLE (un trait fin au milieu, pas la grosse croix du socle) et carte de question un peu plus
+   petite (elle débordait en bas). Locaux à ce film, comme chez PROPRIÉTÉS (521ff6906) : le socle n'est pas touché. */
+function fgBarre(c,T,tB,x,y,w){ if(T<tB) return; const u=borne01((T-tB)/.4);
+  c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
+function fgTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,taille,coul); c.font=`800 ${taille}px "Segoe UI"`;
+  fgBarre(c,T,tB,x,y,c.measureText(s).width+24); }
+function fgCss(){ if(document.getElementById('fg-css')) return; const s=document.createElement('style'); s.id='fg-css';
+  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+
 FILMS['vocabulaire']=function(outils){
   const DUR={'00-garde':6.08,'01-situation':12.145,'02-nommer':12.105,'03-cotes':12.465,'04-diagonales':8.835,'05-question':13.04,'05b-reponse':8.45,
     '06-piege':14.79,'07-question':13.565,'07b-reponse':9.62,'08-defi':14.16,'08b-correction':8.15,'09-finale':11.22,'10-abonne':6.1};
@@ -48,7 +57,7 @@ FILMS['vocabulaire']=function(outils){
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [qdPh(d,'Dans le quadrilatère ABCD,'),d('quel côté est opposé'),qdPh(d,'au côté [AB] ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [qdPh(d,'[CD] ne touche pas [AB] :'),d("c'est le côté opposé.")]; } } ],
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',14)?g.montre():g.ouvre(); return true; } return false; },
-    dessiner(c,T,S){ S0=S;
+    dessiner(c,T,S){ S0=S; fgCss();
       const noms=(P,t=0,taille=56)=>{ if(T>=t) qdNoms(c,P,'ABCD',taille); };
       if(T>=S.ap){ /* ce que tu as appris */
         vqCerf(c,PA,T,{baguettes:T>=K('09-finale',21)?borne01((T-K('09-finale',21))/1):0}); noms(PA);
@@ -91,8 +100,8 @@ FILMS['vocabulaire']=function(outils){
         if(T>=tl[3]) segCraie(c,PP[3][0],PP[3][1],PP[0][0],PP[0][1],borne01((T-tl[3]-.3)/.35),VQ_ROUGE,9);
         const tAC=K('06-piege',13);
         if(T>=tAC){ const u=borne01((T-tAC)/.5); segCraie(c,PP[0][0],PP[0][1],PP[0][0],PP[0][1]+(PP[2][1]-PP[0][1])*u,1,VQ_ROUGE,16); }
-        if(T>=tl[0]) meProg(c,[[tl[0],'A'],[tl[1],'AC'],[tl[2],'ACB'],[tl[3],'ACBD']],T,XT,200,96,VQ_ROUGE);
-        qdBarre(c,T,K('06-piege',7),XT,200,300,90);
+        if(T>=tl[0]) meProg(c,[[tl[0],'A'],[tl[1],'AC'],[tl[2],'ACB'],[tl[3],'ACBD']],T,XT,200,96,T>=K('06-piege',7)?CRAIE.blanc:VQ_ROUGE);
+        fgBarre(c,T,K('06-piege',7),XT,200,300);
         if(T>=K('06-piege',17)) ecrire(c,'traverse la voile',XT,330,50*zz(T,K('06-piege',17)),VQ_ROUGE);
         if(T>=K('06-piege',22)) ecrire(c,'[AC] : une diagonale',XT,410,48*zz(T,K('06-piege',22)),QD_DIAG);
         if(T>=K('06-piege',26)) { const z=zz(T,K('06-piege',26)); ecrire(c,'Deux lettres',XT,500,46*z,CRAIE.blanc); ecrire(c,'qui se suivent :',XT,560,46*z,CRAIE.blanc); }
