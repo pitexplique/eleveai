@@ -303,6 +303,8 @@ Mon avis : opportun, à une condition : ne pas baisser les prix.
 | France | 21 435 (6 428) | fiches d'exercices 14 101 (66 %) ; fiches de cours 2 161 ; coach (séries + coach) 1 285 (6 %) ; accueil 663 | Ils arrivent par un moteur de recherche sur une fiche, et repartent. Pour 100 vues de fiche, 9 vues de coach. Ni l'inscription ni le tableau de bord ne sont dans les 8 premières pages. |
 | La Réunion | 10 940 (2 981) | accueil 3 150 ; coach 4 528 (41 %) ; inscription/connexion 662 ; tableau de bord 418 ; simulateurs 392 | Ce sont les classes : accueil → coach → connexion → tableau de bord. Le parcours marche quand un prof le montre. Public à qui on ne propose jamais d'offre. |
 | Maroc | 492 (169) | fiches d'exercices 309 (63 %) ; fiches de cours 67 ; coach 14 | Même profil que la France, en petit : la fiche attire, le coach n'est pas trouvé. |
+| Belgique | 386 (119) | fiches d'exercices 246 (64 %) ; fiches de cours 54 ; coach 35 | Même profil que la France, en petit. |
+| Canada | (total non relevé) | fiches d'exercices 135 ; accueil 30 ; coach 43 ; fiches de cours 26 ; inscription/connexion 8 | Même entrée par les fiches, mais 32 vues de coach pour 100 vues de fiche (9 en France) et quelques passages par l'inscription. Petits nombres : un indice, pas une preuve. |
 | États-Unis | 10 379 (7 809) | coach 3 833 ; /video 2 550 ; fiches de cours 1 021 | 75 % de ces vues datent des 7 derniers jours, sur des pages françaises, sans passer par l'accueil : très probablement des robots. À vérifier (voir ci-dessous). |
 
 ## Ce que cela change dans les priorités
