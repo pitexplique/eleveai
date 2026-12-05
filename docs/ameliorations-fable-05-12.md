@@ -16,7 +16,7 @@ Rien n'est codé, sauf la proposition É1 (démo du tableau de bord), choisie pa
 2. **Le compteur des 10 questions.** Il ne compte que le coach ✔ (pas les fiches, pourtant annoncées), ne prévient jamais avant, et le mur tombe APRÈS que l'élève a tapé sa 11e réponse, sans croix pour fermer. → É5.
 3. **Le paiement famille : 8 étapes et une formule introuvable.** /tarifs affiche Élève 4,95 € et Famille 7,95 €, mais le paiement ne connaît qu'un seul tarif (mois ou année) ✔ ; et l'enfant doit d'abord créer un code que le parent recopie. → É7, É8.
 4. **Le prof qui s'inscrit avec une adresse non académique reste bloqué sans le savoir.** Son tableau de bord lui dit « Crée ta classe » comme si tout allait bien, puis /prof/classes lui dit « écris-nous ». Aucun délai annoncé. Beaucoup de profs s'inscrivent ces jours-ci. → P2.
-5. **De la fiche d'exercices au coach : le fil se perd.** Les fiches sont la porte d'entrée (moteurs de recherche), mais leurs liens mènent à la liste de toute la classe, pas à la série de la notion, et aucune fiche ne mène à sa vidéo. → É2.
+5. **De la fiche d'exercices au coach : le fil se perd.** Les fiches sont la porte d'entrée (moteurs de recherche), mais leurs liens mènent à la liste de toute la classe, pas à la série de la notion, et la plupart des fiches ne montrent pas leurs vidéos (correction du 05/12 après-midi : le bloc vidéo existe, mais il n'affichait que les vidéos rangées « notion », soit 68 fiches sur 427, alors que 278 ont des vidéos). → É2.
 
 (Déjà lancé : É1, la démo du tableau de bord visible sans compte.)
 
@@ -315,3 +315,34 @@ Mon avis : opportun, à une condition : ne pas baisser les prix.
 4. **Le hub des fiches doit s'ouvrir sur le primaire et le collège**, pas sur STMG : c'est la page la plus vue du site.
 5. **Les fiches de cours pèsent 10 % des vues en France** (2 161) : assez pour y mettre le même pont vers le coach, pas assez pour y investir plus.
 6. **Trafic américain à vérifier avant de s'en réjouir.** Deux questions : (a) ces visites déclenchent-elles des appels payants à l'IA sur la page « Coach » ? (b) faut-il les sortir des statistiques ? Sans elles, l'audience réelle est d'environ 37 000 vues par mois, dont 58 % en France.
+
+
+---
+
+# Ce qui a été codé le 05/12 après-midi (« fais dans l'ordre »)
+
+Rien n'est poussé. Rien n'a pu être vu dans un navigateur ni compilé en entier (pas de serveur local, 1,5 Go de mémoire libre) : la syntaxe de chaque fichier est vérifiée, les types ne le sont pas. Le premier vrai contrôle sera le build du prochain push.
+
+| Chantier | Ce qui change | Commit |
+|---|---|---|
+| Fiche → coach (É2) | Le bouton « avec le Coach » ouvre la série de LA notion (423 fiches de maths sur 427 ; les 4 autres gardent la liste de la classe). Un bouton en haut de fiche. Le bandeau du bas aussi. Les arrivées se lisent dans les statistiques sous la provenance « fiche ». Vérifié sur le site en ligne : l'adresse ouvre la bonne notion (CE2 et 6e). Script : `node scripts/verifier-liens-fiche-coach.mjs`. | 5d651b69e |
+| Fiche → vidéo (É2) | Les vidéos rangées par micro s'affichent en liens à l'écran (cours en paysage, 8 au plus, sans QR, jamais à l'impression). | c65e7c33b |
+| Hub des fiches | S'ouvre sur la 6e, ou sur la dernière classe choisie, plus sur STMG. Ordre et couleurs inchangés. | 71162c9d3 |
+| Promesses (P1) | /tarifs, FAQ, pages parents, llms.txt : plus de « code quand vous êtes connecté », de « devoir daté », de compteur « sur tout le site ». | 6881d78d7, 81ab347f8, df92137d3 |
+| Mur des 10 questions (É5) | S'ouvre AVANT la 11e réponse, prévient à 2 puis 1 question, se ferme par une croix, mène à l'exemple « Léa ». | 7fdfe23ad |
+| Paiement (É7) | Formules Élève (1 enfant) et Famille (3, puis enfant en plus à 4 €) ; le plafond d'enfants reliés suit l'abonnement. | 76503b734 |
+| Prof non validé (P2) | Le tableau de bord et /prof/classes disent « ton compte attend sa validation, tu n'as rien à faire ». | 50ba94f50 |
+| Robots | Les robots qui se nomment ne sont plus comptés dans les statistiques. Les pages du coach n'appellent aucune IA à l'ouverture : le trafic américain ne coûte pas d'appels à l'IA. | ae5e0baf9 |
+
+## Ce que Frédéric doit faire avant l'ouverture de la vente
+
+1. **Passer `supabase/paiement-familles-27-11.sql` dans Supabase.** Vérifié en lecture le 05/12 : la colonne `abonnements.offre` n'existe pas en production. Sans elle, un abonné Élève pourrait relier 3 enfants (le paiement, lui, marche quand même).
+2. **Tester un paiement Élève et un paiement Famille avec 4 enfants en mode test Stripe.** Ce code n'a jamais tourné.
+3. **Trancher : l'inscrit non abonné est-il limité à 10 questions ?** Aujourd'hui il ne l'est pas, et les pages parents disent « à l'ouverture, sans abonnement, 10 questions par jour ».
+4. **Trancher : le code de classe doit-il marcher seulement quand le prof est connecté ?** La phrase est retirée des pages ; rien ne l'impose dans le code.
+
+## Pas fait
+
+- É8 : raccourcir le parcours parent (l'enfant crée un code que le parent recopie).
+- L'exemple de classe pour /prof/classes sans compte (P5).
+- Le clavier des fiches en primaire, les QCM à taper, la calculatrice flottante sur téléphone (étape 1 de l'audit).
