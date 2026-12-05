@@ -1,6 +1,6 @@
 // L'accès d'un compte à l'abonnement (05/11/2026). Côté serveur seulement.
 import { createClient, type User } from "@supabase/supabase-js";
-import { estAdresseAcademique } from "@/lib/tarifs";
+import { FORMULES_FAMILLE, SUIVI, estAdresseAcademique } from "@/lib/tarifs";
 
 export function adminSupabase() {
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
@@ -25,7 +25,19 @@ export type LigneAbonnement = {
   fin_programmee: boolean;
   compte_rendu: boolean;
   zone: string | null;
+  /** ⭐ 05/12/2026 — grille du 27/11 (supabase/paiement-familles-27-11.sql).
+   *  Absents tant que les deux colonnes ne sont pas créées dans Supabase. */
+  offre?: "eleve" | "famille" | null;
+  enfants?: number | null;
 };
+
+/** Combien d'enfants cet abonnement couvre : 1 (Élève), 3 ou plus (Famille).
+ *  Sans les colonnes de la grille, ou pour un abonnement d'avant : 3. */
+export function enfantsCouverts(l: LigneAbonnement | null): number {
+  if (l?.offre === "eleve") return FORMULES_FAMILLE.eleve.enfants;
+  const n = Number(l?.enfants);
+  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : SUIVI.enfantsMax;
+}
 
 export async function lireAbonnement(userId: string): Promise<LigneAbonnement | null> {
   const { data } = await adminSupabase().from("abonnements").select("*").eq("user_id", userId).maybeSingle();

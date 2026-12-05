@@ -141,7 +141,7 @@ export default function TarifsClient() {
             couleurs={{ bord: "border-sky-300", fond: "bg-sky-50/40", texte: "text-sky-700", puce: "text-sky-600" }}
             lignes={ELEVE}
           >
-            <BoutonOuverture href="/abonnement" couleur="bg-sky-600 hover:bg-sky-700 text-white" />
+            <BoutonOuverture href="/abonnement?offre=eleve" couleur="bg-sky-600 hover:bg-sky-700 text-white" />
           </Carte>
 
           <Carte
@@ -155,7 +155,7 @@ export default function TarifsClient() {
             couleurs={{ bord: "border-sky-400", fond: "bg-white shadow-lg", texte: "text-sky-700", puce: "text-sky-600" }}
             lignes={FAMILLE}
           >
-            <BoutonOuverture href="/abonnement" couleur="bg-sky-700 hover:bg-sky-800 text-white" />
+            <BoutonOuverture href="/abonnement?offre=famille" couleur="bg-sky-700 hover:bg-sky-800 text-white" />
           </Carte>
 
           <Carte

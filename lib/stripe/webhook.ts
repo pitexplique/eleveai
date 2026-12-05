@@ -23,13 +23,15 @@ async function synchroniser(abonnementId: string) {
   const a = await stripe().subscriptions.retrieve(abonnementId);
   const clientId = idDe(a.customer);
   if (!clientId) return;
-  const item = a.items.data[0];
+  // ⭐ 05/12/2026 : deux lignes possibles (l'abonnement, les enfants en plus).
+  // L'abonnement est la ligne la plus chère à l'unité ; toutes ont le même rythme.
+  const item = [...a.items.data].sort((x, y) => (y.price?.unit_amount ?? 0) - (x.price?.unit_amount ?? 0))[0];
   const finPeriode = item?.current_period_end ?? null;
   const vivant = ["active", "trialing", "past_due"].includes(a.status);
   // 19/11/2026 : l'année est un abonnement annuel (suivi_yearly), plus un paiement unique.
   const annuel = item?.price?.recurring?.interval === "year";
   // ⭐ Fin d'abonnement : l'accès s'arrête, le compte redevient gratuit ; rien n'est effacé.
-  await ecrire(clientId, {
+  const champs = {
     stripe_subscription_id: a.id,
     formule: annuel ? "annee" : "mensuel",
     tarif: item?.price?.lookup_key ?? null,
@@ -40,7 +42,24 @@ async function synchroniser(abonnementId: string) {
       : a.status === "canceled"
         ? isoDepuis(a.ended_at ?? a.canceled_at)
         : new Date().toISOString(),
-  });
+  };
+  // ⭐ 05/12/2026 — GRILLE DU 27/11 : l'offre et le nombre d'enfants payés, lus
+  // dans les métadonnées posées par le paiement (app/api/abonnement/checkout).
+  const offre = a.metadata?.offre === "eleve" || a.metadata?.offre === "famille" ? a.metadata.offre : null;
+  const enfants = Math.floor(Number(a.metadata?.enfants));
+  if (!offre || !Number.isFinite(enfants) || enfants < 1 || enfants > 20) {
+    await ecrire(clientId, champs);
+    return;
+  }
+  try {
+    await ecrire(clientId, { ...champs, offre, enfants });
+  } catch (err) {
+    // ⚠️ Colonnes `offre` / `enfants` pas encore créées (supabase/paiement-familles-27-11.sql) :
+    // l'accès s'ouvre quand même, sans elles. Toute autre erreur remonte.
+    if (!/offre|enfants/.test(String((err as Error)?.message))) throw err;
+    console.error("abonnements : colonnes de la grille absentes, écrit sans elles.");
+    await ecrire(clientId, champs);
+  }
 }
 
 /**

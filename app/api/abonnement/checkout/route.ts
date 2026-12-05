@@ -3,7 +3,7 @@
 import { NextResponse } from "next/server";
 import { abonnementDisponible, PIED_FACTURE, stripe } from "@/lib/stripe/serveur";
 import { accesEnCours, adminSupabase, compteDeLaRequete, lireAbonnement } from "@/lib/server/abonnement";
-import { PRIX_LANCEMENT, SUIVI, ZONES_PAIEMENT, prixDeLancementEnCours, zoneDuPays, type Formule } from "@/lib/tarifs";
+import { ENFANT_EN_PLUS, FORMULES_FAMILLE, PRIX_LANCEMENT, SUIVI, ZONES_PAIEMENT, prixDeLancementEnCours, zoneDuPays, type Formule } from "@/lib/tarifs";
 
 export async function POST(req: Request) {
   if (!abonnementDisponible()) {
@@ -19,12 +19,24 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Merci de cocher les deux cases." }, { status: 400 });
   }
 
+  // ⭐ 05/12/2026 — LA GRILLE DU 27/11 : Élève (1 enfant) ou Famille (3 enfants,
+  // puis chaque enfant en plus). Sans `offre` dans la demande : Famille, comme avant.
+  // ⚠️ La grille ne vaut qu'en zone europe (les autres pays sont gelés : un seul tarif).
+  const offre: "eleve" | "famille" = corps.offre === "eleve" ? "eleve" : "famille";
+  const enPlusDemande = Math.floor(Number(corps.enfantsEnPlus));
+  const zoneLue = zoneDuPays(req.headers.get("x-vercel-ip-country"));
+  const enfantsEnPlus =
+    offre === "famille" && zoneLue === "europe" && Number.isFinite(enPlusDemande)
+      ? Math.min(Math.max(enPlusDemande, 0), 17)
+      : 0;
+  const enfants = offre === "eleve" ? FORMULES_FAMILLE.eleve.enfants : FORMULES_FAMILLE.famille.enfants + enfantsEnPlus;
+
   const ligne = await lireAbonnement(compte.id);
   if (accesEnCours(ligne)) {
     return NextResponse.json({ error: "Ce compte a déjà un abonnement en cours." }, { status: 409 });
   }
 
-  const zone = zoneDuPays(req.headers.get("x-vercel-ip-country"));
+  const zone = zoneLue;
   const prix = ZONES_PAIEMENT[zone];
   const s = stripe();
 
@@ -51,7 +63,16 @@ export async function POST(req: Request) {
   }
 
   const origine = new URL(req.url).origin;
-  const metadata = { type: "abonnement", user_id: compte.id, formule, zone, lancement: prixDeLancementEnCours() ? "oui" : "non" };
+  const metadata = {
+    type: "abonnement",
+    user_id: compte.id,
+    formule,
+    zone,
+    lancement: prixDeLancementEnCours() ? "oui" : "non",
+    // Lus par le webhook (lib/stripe/webhook.ts) pour écrire `offre` et `enfants`.
+    offre,
+    enfants: String(enfants),
+  };
   const message =
     "En validant, vous commandez avec obligation de paiement. Vous avez 14 jours pour changer d'avis : tout vous est remboursé, sans motif.";
 
@@ -61,29 +82,54 @@ export async function POST(req: Request) {
   // ZONES_PAIEMENT (lib/tarifs.ts). ⛔ Pas d'automatic_tax (franchise, art. 293 B).
   const intervalle = formule === "mensuel" ? ("month" as const) : ("year" as const);
   // 19/11/2026 : prix normal 7,95 € / 79 €, prix de lancement 4,95 € / 49 € tant qu'il court.
-  const lancement = prixDeLancementEnCours();
+  // ⭐ 05/12/2026 : l'offre Élève (4,95 € / 49 €) prend les tarifs Stripe « launch »,
+  // qui portent ces montants ; le montant est revérifié avant de s'en servir.
+  const eleveEurope = offre === "eleve" && zone === "europe";
+  const lancement = prixDeLancementEnCours() || eleveEurope;
+  const centimes = (euros: number) => Math.round(euros * 100);
+  const montantAttendu = eleveEurope
+    ? centimes(formule === "mensuel" ? FORMULES_FAMILLE.eleve.mensuel : FORMULES_FAMILLE.eleve.annuel)
+    : zone === "europe" && lancement
+      ? centimes(formule === "mensuel" ? PRIX_LANCEMENT.mensuel : PRIX_LANCEMENT.annuel)
+      : formule === "mensuel" ? prix.mensuel : prix.annee;
   const lookup = lancement
     ? formule === "mensuel" ? SUIVI.lookupMensuelLancement : SUIVI.lookupAnnuelLancement
     : formule === "mensuel" ? SUIVI.lookupMensuel : SUIVI.lookupAnnuel;
   let tarifId: string | null = null;
   if (zone === "europe") {
     const { data } = await s.prices.list({ lookup_keys: [lookup], active: true, limit: 1 }).catch(() => ({ data: [] }));
-    tarifId = data[0]?.id ?? null;
+    // ⛔ Un tarif Stripe dont le montant ne correspond pas n'est jamais utilisé.
+    tarifId = data[0] && data[0].unit_amount === montantAttendu ? data[0].id : null;
   }
+  const nomOffre = offre === "eleve" && zone === "europe" ? `${SUIVI.nom} Élève` : zone === "europe" ? `${SUIVI.nom} Famille` : SUIVI.nom;
   const ligneCommande = tarifId
     ? { quantity: 1, price: tarifId }
     : {
         quantity: 1,
         price_data: {
           currency: prix.devise,
-          unit_amount:
-            zone === "europe" && lancement
-              ? Math.round((formule === "mensuel" ? PRIX_LANCEMENT.mensuel : PRIX_LANCEMENT.annuel) * 100)
-              : formule === "mensuel" ? prix.mensuel : prix.annee,
+          unit_amount: montantAttendu,
           recurring: { interval: intervalle },
-          product_data: { name: formule === "mensuel" ? `${SUIVI.nom}, au mois` : `${SUIVI.nom}, à l'année` },
+          product_data: { name: formule === "mensuel" ? `${nomOffre}, au mois` : `${nomOffre}, à l'année` },
         },
       };
+  // Les enfants au-delà de 3, sur l'offre Famille : une seconde ligne, même rythme.
+  const lignesCommande = [
+    ligneCommande,
+    ...(enfantsEnPlus > 0
+      ? [
+          {
+            quantity: enfantsEnPlus,
+            price_data: {
+              currency: prix.devise,
+              unit_amount: centimes(formule === "mensuel" ? ENFANT_EN_PLUS.mensuel : ENFANT_EN_PLUS.annuel),
+              recurring: { interval: intervalle },
+              product_data: { name: formule === "mensuel" ? "Enfant en plus, au mois" : "Enfant en plus, à l'année" },
+            },
+          },
+        ]
+      : []),
+  ];
 
   const session = await s.checkout.sessions.create({
     customer: clientId,
@@ -96,7 +142,7 @@ export async function POST(req: Request) {
     custom_text: { submit: { message } },
     mode: "subscription",
     allow_promotion_codes: true,
-    line_items: [ligneCommande],
+    line_items: lignesCommande,
     subscription_data: {
       metadata,
       ...(SUIVI.essaiJours > 0 && formule === "mensuel" ? { trial_period_days: SUIVI.essaiJours } : {}),

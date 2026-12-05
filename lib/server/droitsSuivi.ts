@@ -12,9 +12,9 @@
 //    gratuit. Rien n'est effacé : l'historique reste en base.
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { estAdresseAcademique, QUOTAS_IA, SUIVI } from "@/lib/tarifs";
+import { estAdresseAcademique, QUOTAS_IA } from "@/lib/tarifs";
 import { VENTE } from "@/lib/legal/editeur";
-import { accesEnCours, lireAbonnement } from "./abonnement";
+import { accesEnCours, enfantsCouverts, lireAbonnement } from "./abonnement";
 import { ETABLISSEMENT_INDEPENDANT } from "./session";
 
 export type Formule = "gratuit" | "suivi";
@@ -56,14 +56,15 @@ export async function droitsDeLEleve(
       .eq("code_etablissement", codeEtablissement)
       .eq("code_utilisateur", codeUtilisateur);
     for (const { parent_user_id } of liens ?? []) {
-      if (!accesEnCours(await lireAbonnement(parent_user_id))) continue;
+      const abonnement = await lireAbonnement(parent_user_id);
+      if (!accesEnCours(abonnement)) continue;
       // L'abonnement couvre les premiers enfants reliés, pas un de plus.
       const { data: premiers } = await admin
         .from("enfants_parent")
         .select("code_utilisateur")
         .eq("parent_user_id", parent_user_id)
         .order("created_at")
-        .limit(SUIVI.enfantsMax);
+        .limit(enfantsCouverts(abonnement));
       if ((premiers ?? []).some((e) => e.code_utilisateur === codeUtilisateur)) {
         return { formule: "suivi", creeLe };
       }

@@ -1,9 +1,9 @@
 // La vue du parent : ses enfants reliés et leurs rapports (05/11/2026).
 // ⛔ Il faut un abonnement en cours, et le code donné par l'enfant pour relier un compte.
 import { NextResponse } from "next/server";
-import { accesEnCours, adminSupabase, compteDeLaRequete, lireAbonnement } from "@/lib/server/abonnement";
+import { accesEnCours, adminSupabase, compteDeLaRequete, enfantsCouverts, lireAbonnement } from "@/lib/server/abonnement";
 import { clientIp, rateLimitOk } from "@/lib/server/rateLimit";
-import { ENFANTS_MAX, peutEtreRelie, rapportDeLEnfant } from "@/lib/server/suiviParent";
+import { peutEtreRelie, rapportDeLEnfant } from "@/lib/server/suiviParent";
 
 export const dynamic = "force-dynamic";
 
@@ -63,8 +63,18 @@ export async function POST(req: Request) {
     .from("enfants_parent")
     .select("code_utilisateur", { count: "exact", head: true })
     .eq("parent_user_id", compte.id);
-  if ((count ?? 0) >= ENFANTS_MAX) {
-    return NextResponse.json({ error: `Vous pouvez relier ${ENFANTS_MAX} enfants au plus.` }, { status: 400 });
+  // ⭐ 05/12/2026 : le plafond vient de l'abonnement (Élève 1, Famille 3 ou plus).
+  const plafond = Math.min(enfantsCouverts(await lireAbonnement(compte.id)), 20);
+  if ((count ?? 0) >= plafond) {
+    return NextResponse.json(
+      {
+        error:
+          plafond === 1
+            ? "Votre abonnement Élève couvre un enfant. L'abonnement Famille en couvre trois."
+            : `Votre abonnement couvre ${plafond} enfants au plus.`,
+      },
+      { status: 400 },
+    );
   }
   const { error } = await admin.from("enfants_parent").upsert({
     parent_user_id: compte.id,

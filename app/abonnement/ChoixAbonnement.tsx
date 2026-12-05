@@ -3,12 +3,35 @@
 import { useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { MENTION_TVA, PRIX_LANCEMENT, SUIVI, SUIVI_A_VENIR, SUIVI_DES_MAINTENANT } from "@/lib/tarifs";
+import { MENTION_TVA, PRIX_LANCEMENT, SUIVI, SUIVI_A_VENIR, SUIVI_DES_MAINTENANT, montant } from "@/lib/tarifs";
 
-type Props = { ouvert: boolean; mensuel: string; annee: string; normal: { mensuel: string; annee: string } | null };
+/** ⭐ 05/12/2026 — la grille du 27/11, en euros. `null` hors zone europe : un seul tarif. */
+type Grille = {
+  offreDemandee: "eleve" | "famille";
+  eleve: { mensuel: number; annee: number };
+  famille: { mensuel: number; annee: number; enfants: number };
+  enfantEnPlus: { mensuel: number; annee: number };
+};
+type Props = {
+  ouvert: boolean;
+  mensuel: string;
+  annee: string;
+  normal: { mensuel: string; annee: string } | null;
+  grille?: Grille | null;
+};
 
-export default function ChoixAbonnement({ ouvert, mensuel, annee, normal }: Props) {
+export default function ChoixAbonnement({ ouvert, mensuel: mensuelZone, annee: anneeZone, normal, grille = null }: Props) {
   const [formule, setFormule] = useState<"mensuel" | "annee">("annee");
+  const [offre, setOffre] = useState<"eleve" | "famille">(grille?.offreDemandee ?? "famille");
+  const [enfantsEnPlus, setEnfantsEnPlus] = useState(0);
+  const enPlus = grille && offre === "famille" ? enfantsEnPlus : 0;
+  // Le prix affiché = ce que le serveur fera payer (app/api/abonnement/checkout).
+  const mensuel = grille
+    ? montant((offre === "eleve" ? grille.eleve.mensuel : grille.famille.mensuel) + enPlus * grille.enfantEnPlus.mensuel)
+    : mensuelZone;
+  const annee = grille
+    ? montant((offre === "eleve" ? grille.eleve.annee : grille.famille.annee) + enPlus * grille.enfantEnPlus.annee)
+    : anneeZone;
   const [cgv, setCgv] = useState(false);
   const [pasEleve, setPasEleve] = useState(false);
   const [erreur, setErreur] = useState("");
@@ -26,7 +49,7 @@ export default function ChoixAbonnement({ ouvert, mensuel, annee, normal }: Prop
       const r = await fetch("/api/abonnement/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session.access_token}` },
-        body: JSON.stringify({ formule, cgv, pasEleve }),
+        body: JSON.stringify({ formule, cgv, pasEleve, ...(grille ? { offre, enfantsEnPlus: enPlus } : {}) }),
       });
       const j = await r.json();
       if (j.url) {
@@ -69,6 +92,61 @@ export default function ChoixAbonnement({ ouvert, mensuel, annee, normal }: Prop
           Votre enfant doit avoir un compte par courriel et travailler connecté.{" "}
           <Link href="/suivi/exemple" className="font-bold text-sky-700 underline">Voir un exemple</Link>
         </p>
+
+        {grille && (
+          <div className="mt-6">
+            <p className="text-sm font-black uppercase tracking-wide text-slate-500">Pour combien d&apos;enfants ?</p>
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              {(
+                [
+                  ["eleve", "Élève", "1 enfant", montant(grille.eleve.mensuel)],
+                  ["famille", "Famille", `jusqu'à ${grille.famille.enfants} enfants`, montant(grille.famille.mensuel)],
+                ] as const
+              ).map(([cle, titre, qui, prix]) => (
+                <button
+                  key={cle}
+                  type="button"
+                  onClick={() => setOffre(cle)}
+                  aria-pressed={offre === cle}
+                  className={`rounded-2xl border-2 p-4 text-left transition ${offre === cle ? "border-emerald-600 bg-emerald-50" : "border-slate-200 bg-white hover:border-emerald-300"}`}
+                >
+                  <span className="block text-lg font-black">{titre}</span>
+                  <span className="block text-sm font-bold text-slate-600">{qui}</span>
+                  <span className="mt-1 block text-sm text-slate-500">{prix} par mois</span>
+                </button>
+              ))}
+            </div>
+            {offre === "famille" && (
+              <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+                <span className="font-bold text-slate-700">
+                  Plus de {grille.famille.enfants} enfants ? {montant(grille.enfantEnPlus.mensuel)} par mois par enfant en plus :
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEnfantsEnPlus((n) => Math.max(0, n - 1))}
+                    disabled={enfantsEnPlus === 0}
+                    aria-label="Un enfant de moins"
+                    className="h-9 w-9 rounded-full border-2 border-slate-300 text-lg font-black disabled:opacity-40"
+                  >
+                    −
+                  </button>
+                  <span className="min-w-[6rem] text-center font-black" aria-live="polite">
+                    {grille.famille.enfants + enfantsEnPlus} enfants
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setEnfantsEnPlus((n) => Math.min(17, n + 1))}
+                    aria-label="Un enfant de plus"
+                    className="h-9 w-9 rounded-full border-2 border-slate-300 text-lg font-black"
+                  >
+                    +
+                  </button>
+                </span>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {carte("annee", "À l'année", annee, `par an, ${SUIVI.moisOfferts} mois offerts`, "Renouvelé chaque année, à arrêter quand vous voulez.")}
