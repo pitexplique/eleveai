@@ -199,8 +199,8 @@ export const FORMULES_FAMILLE = {
 /**
  * ⭐ 05/12/2026 — L'OPTION PREMIUM (l'aide de Ti Margo par l'IA), prix VALIDÉS par
  * Frédéric : + 3 € par mois sur Élève (7,95 €), + 4 € par mois sur Famille (11,95 €).
- * L'année suit la règle des 10 mois (+ 30 € et + 40 € : 79 € et 119 €) ; elle
- * n'a pas été redite par Frédéric, à lui confirmer avant de l'afficher.
+ * L'année suit la règle des 10 mois (+ 30 € et + 40 €) : 79 € et 119 €, validés
+ * par Frédéric le même jour.
  * ⛔ Ni affichée ni vendue : rien ne lit encore cette constante (le paiement,
  *    le plafond de questions à l'IA et la page restent à faire).
  */

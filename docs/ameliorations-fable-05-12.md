@@ -255,7 +255,7 @@ Pourquoi garder ces prix :
 
 ## Le Premium « l'aide de Ti Margo » : + 3 € sur Élève, + 4 € sur Famille
 
-**Validé par Frédéric le 05/12 : + 3 € par mois sur Élève (7,95 €), + 4 € par mois sur Famille (11,95 €).** Noté dans `lib/tarifs.ts` (`PREMIUM`), ni affiché ni vendu. L'année à 79 € et 119 € reste à lui confirmer.
+**Validé par Frédéric le 05/12 : + 3 € par mois sur Élève (7,95 €), + 4 € par mois sur Famille (11,95 €).** Noté dans `lib/tarifs.ts` (`PREMIUM`), ni affiché ni vendu. L'année est validée aussi : 79 € (Élève) et 119 € (Famille).
 
 Ce que coûte l'IA (mesure du 22/11, à revérifier) : environ 0,07 à 0,2 centime la question. Un enfant qui pose 30 questions par jour, tous les jours, coûte au pire environ 1,60 € par mois ; un enfant normal, quelques centimes.
 
