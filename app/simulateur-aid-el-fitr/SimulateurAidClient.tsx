@@ -602,6 +602,13 @@ export default function SimulateurAidClient() {
           <Link href="/fetes/aid-el-fitr" className="self-start rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
             🌙 Les défis de l&apos;Aïd el-Fitr →
           </Link>
+          {/* 05/12 : le retour vers les autres machines et le pont vers le coach (marqué pour les statistiques). */}
+          <Link href="/simulateurs" className="self-start rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
+            🎛️ Les autres machines →
+          </Link>
+          <Link href="/coach-ia/maths?from=simulateur" className="self-start rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
+            🧮 M&apos;entraîner avec le Coach →
+          </Link>
         </aside>
       </main>
 

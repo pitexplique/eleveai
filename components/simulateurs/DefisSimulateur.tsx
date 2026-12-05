@@ -176,6 +176,11 @@ export default function DefisSimulateur({
   masquerPont?: boolean;
 }) {
   const l: LabelsDefis = { ...LABELS_FR, ...labels };
+  // 05/12 : la marque « from=simulateur » compte, dans les statistiques, les
+  // élèves qui passent d'une machine au coach (comme « from=fiche »).
+  const coachHrefMarque = /[?&]from=/.test(coachHref)
+    ? coachHref
+    : `${coachHref}${coachHref.includes("?") ? "&" : "?"}from=simulateur`;
   return (
     <div className="mt-4 rounded border p-4" style={{ borderColor: couleurs.bord, backgroundColor: couleurs.fond }}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -203,11 +208,19 @@ export default function DefisSimulateur({
             {l.entraine}
           </p>
           <Link
-            href={coachHref}
+            href={coachHrefMarque}
             className="inline-flex items-center gap-2 rounded px-4 py-2 text-sm font-bold hover:brightness-110"
             style={{ backgroundColor: couleurs.accent, color: couleurs.fondProfond }}
           >
             🧮 {coachLabel} →
+          </Link>
+          {/* 05/12 : le retour vers les autres machines (il n'existait nulle part). */}
+          <Link
+            href="/simulateurs"
+            className="inline-flex items-center gap-2 rounded border px-4 py-2 text-sm font-bold hover:brightness-110"
+            style={{ borderColor: couleurs.accent, color: couleurs.accent }}
+          >
+            🎛️ Les autres machines →
           </Link>
         </div>
       )}
