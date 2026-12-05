@@ -38,7 +38,8 @@ FILMS['nature']=function(outils){
   const Q1L=qdLosange(250,320,140,235);
   const Q2R=qdRect(285,330,380,152);
   const D1=qdRect(190,350,300,170), D2=qdCarre(528,350,235), D3=qdLosange(865,350,130,190);
-  const AR=qdRect(140,210,190,110), AL=qdLosange(140,385,70,100), AC=qdCarre(140,565,125);
+  /* FIGURE (05/12) : icônes de la fin resserrées et espacées (la pointe du losange touchait le codage du carré) */
+  const AR=qdRect(140,165,180,100), AL=qdLosange(140,335,64,85), AC=qdCarre(140,515,115);
 
   const film=filmQuadriP(outils,{ DUR, titre:'Carré, rectangle, losange', ceinture:3,
     mini:'Carré, rectangle<br>ou losange ?', tMini:S=>S.e2+5.2,
@@ -52,19 +53,22 @@ FILMS['nature']=function(outils){
     dessiner(c,T,S){ S0=S; fgCss();
       if(T>=S.ap){ /* ce que tu as appris : trois lignes, une figure codée et sa règle */
         const t1=K('09-finale',5), t2=K('09-finale',9), t3=K('09-finale',13), t4=K('09-finale',19);
-        if(T>=t1){ nqCarreau(c,AR,NQ_TUILES[1],{droits:[0,1,2,3],u:ap(T,t1),nom:'appris rectangle'}); ecrire(c,'4 angles droits',530,210,56*zz(T,t1),QD_DROIT); }
-        if(T>=K('09-finale',8)) ecrire(c,'→ rectangle',905,210,60*zz(T,K('09-finale',8)),QD_FIG);
-        if(T>=t2){ nqCarreau(c,AL,NQ_TUILES[2],{cotes:[1,1,1,1],u:ap(T,t2),nom:'appris losange'}); ecrire(c,'4 côtés égaux',530,385,56*zz(T,t2),QD_COTE); }
-        if(T>=K('09-finale',12)) ecrire(c,'→ losange',905,385,60*zz(T,K('09-finale',12)),QD_FIG);
-        if(T>=t3){ nqCarreau(c,AC,NQ_TUILES[0],{droits:[0,1,2,3],cotes:[1,1,1,1],u:ap(T,t3),nom:'appris carré'}); ecrire(c,'les deux à la fois',530,565,52*zz(T,t3),CRAIE.blanc); }
-        if(T>=K('09-finale',18)) ecrire(c,'→ carré',905,565,60*zz(T,K('09-finale',18)),QD_FIG);
-        if(T>=t4) etiqCraie(c,"On lit les codages, pas l'allure !",528,680,44*zz(T,t4),'#ffd43b');
+        /* FIGURE (05/12) : le texte calé à GAUCHE en x = 262, les flèches toutes calées en x = 700 (« droits → » avec l'espace) */
+        const XG=262, XF=700, Y=[165,335,515];
+        if(T>=t1){ nqCarreau(c,AR,NQ_TUILES[1],{droits:[0,1,2,3],u:ap(T,t1),nom:'appris rectangle'}); ecrire(c,'4 angles droits',XG,Y[0],50*zz(T,t1),QD_DROIT,'left'); }
+        if(T>=K('09-finale',8)) ecrire(c,'→ rectangle',XF,Y[0],56*zz(T,K('09-finale',8)),QD_FIG,'left');
+        if(T>=t2){ nqCarreau(c,AL,NQ_TUILES[2],{cotes:[1,1,1,1],u:ap(T,t2),nom:'appris losange'}); ecrire(c,'4 côtés égaux',XG,Y[1],50*zz(T,t2),QD_COTE,'left'); }
+        if(T>=K('09-finale',12)) ecrire(c,'→ losange',XF,Y[1],56*zz(T,K('09-finale',12)),QD_FIG,'left');
+        if(T>=t3){ nqCarreau(c,AC,NQ_TUILES[0],{droits:[0,1,2,3],cotes:[1,1,1,1],u:ap(T,t3),nom:'appris carré'}); ecrire(c,'les deux à la fois',XG,Y[2],48*zz(T,t3),CRAIE.blanc,'left'); }
+        if(T>=K('09-finale',18)) ecrire(c,'→ carré',XF,Y[2],56*zz(T,K('09-finale',18)),QD_FIG,'left');
+        if(T>=t4) etiqCraie(c,"On lit les codages, pas l’allure !",528,640,44*zz(T,t4),'#ffd43b');
         return; }
       if(T>=S.co){ /* correction : les trois noms sous les trois carreaux */
         nqCarreau(c,D1,NQ_TUILES[1],{droits:[0,1,2,3],nom:'défi 1'}); nqCarreau(c,D2,NQ_TUILES[0],{droits:[0,1,2,3],cotes:[1,1,1,1],nom:'défi 2'});
         nqCarreau(c,D3,NQ_TUILES[2],{cotes:[1,1,1,1],nom:'défi 3'});
         [190,528,865].forEach((x,i)=>ecrire(c,String(i+1),x,125,52,'#ffd43b'));
-        [[5,'rectangle',190],[10,'carré',528],[15,'losange',865]].forEach(([w,s,x])=>{ const t=K('08b-correction',w); if(T>=t) etiqCraie(c,s,x,580,58*zz(T,t),CRAIE.ok); });
+        /* FIGURE (05/12) : les trois noms à la MÊME taille (pas de « pop » : « losange » paraissait plus gros) */
+        [[5,'rectangle',190],[10,'carré',528],[15,'losange',865]].forEach(([w,s,x])=>{ const t=K('08b-correction',w); if(T>=t) etiqCraie(c,s,x,580,58,CRAIE.ok); });
         return; }
       if(T>=S.de){ /* le défi : les trois carreaux arrivent un à un, avec leurs codages */
         qdBandeauDefi(c,T,S.de);
@@ -114,8 +118,9 @@ FILMS['nature']=function(outils){
       if(T>=S.e2){ /* rectangle (4 angles droits) et losange (4 côtés égaux), côte à côte */
         const tr=K('03-rectangle-losange',0), tl=K('03-rectangle-losange',6);
         nqCarreau(c,ER,NQ_TUILES[1],{droits:T>=tr?[0,1,2,3]:[],nom:'rectangle'});
-        if(T>=tr) ecrire(c,'4 angles droits',260,480,50*zz(T,tr),QD_DROIT);
-        if(T>=K('03-rectangle-losange',5)) etiqCraie(c,'rectangle',260,580,64*zz(T,K('03-rectangle-losange',5)),QD_FIG);
+        /* FIGURE (05/12) : « rectangle » et « losange » sur la même ligne (y = 670), leurs règles aussi (y = 580) */
+        if(T>=tr) ecrire(c,'4 angles droits',260,580,50*zz(T,tr),QD_DROIT);
+        if(T>=K('03-rectangle-losange',5)) etiqCraie(c,'rectangle',260,670,64*zz(T,K('03-rectangle-losange',5)),QD_FIG);
         if(T>=tl){ nqCarreau(c,EL,NQ_TUILES[2],{cotes:[1,1,1,1],u:ap(T,tl,.4),nom:'losange'}); ecrire(c,'4 côtés égaux',780,580,50*zz(T,tl),QD_COTE); }
         if(T>=K('03-rectangle-losange',13)) etiqCraie(c,'losange',780,670,64*zz(T,K('03-rectangle-losange',13)),QD_FIG);
         return; }

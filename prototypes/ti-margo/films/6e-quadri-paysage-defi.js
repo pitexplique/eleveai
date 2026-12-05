@@ -49,8 +49,9 @@ FILMS['defi']=function(outils){
   const SC=qdRect(300,370,440,280);
   const Q1C=qdCarre(255,300,320);
   const PC=qdCarre(320,400,300);
-  const Q2T=[[60,500],[440,500],[320,130],[60,130]];
-  const DP=[qdCarre(115,230,150),qdCarre(320,230,150),qdRect(575,230,230,130),qdLosange(200,460,75,110),qdLosange(420,460,75,110)];
+  const Q2T=[[60,450],[440,450],[320,100],[60,100]];   /* FIGURE (05/12) : remonté de 50 px (place pour 3 lignes et l'étiquette) */
+  /* FIGURE (05/12) : pierres espacées (les codages des deux carrés et du rectangle se touchaient) */
+  const DP=[qdCarre(110,230,140),qdCarre(330,230,140),qdRect(590,230,230,130),qdLosange(200,460,75,110),qdLosange(420,460,75,110)];
   const DC=[AQ_PIERRES.rub,AQ_PIERRES.rub,AQ_PIERRES.eme,AQ_PIERRES.sap,AQ_PIERRES.sap];
   const DCOD=[{droits:TOUS,cotes:EG},{droits:TOUS,cotes:EG},{droits:TOUS,cotes:[1,2,1,2]},{cotes:EG},{cotes:EG}];
 
@@ -64,33 +65,34 @@ FILMS['defi']=function(outils){
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Une pierre a 2 angles droits codés,'),d("et rien d'autre."),d('Que peut écrire Ambre ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse C.'); d('Pour un rectangle, il faut 4 angles droits.'); return [d('Avec 2 seulement,'),d('on écrit quadrilatère.')]; } } ],
     dessiner(c,T,S){ S0=S; fgCss();
-      if(T>=S.ap){ /* ce que tu as appris : la méthode en 3 temps + sans codage */
+      if(T>=S.ap){ /* ce que tu as appris : la méthode en 3 temps + sans codage ; FIGURE (05/12) : ① ② ③ calés à gauche (x = 230) */
         const t1=K('09-finale',5), t2=K('09-finale',10), t3=K('09-finale',14), t4=K('09-finale',22);
-        if(T>=t1){ aqPierre(c,qdCarre(130,215,100),AQ_PIERRES.rub,{droits:TOUS,u:ap(T,t1),nom:'appris 1',T}); ecrire(c,'① On compte les angles droits',615,215,48*zz(T,t1),QD_DROIT); }
-        if(T>=t2){ aqPierre(c,qdLosange(130,345,48,66),AQ_PIERRES.sap,{cotes:EG,u:ap(T,t2),nom:'appris 2',T}); ecrire(c,'② On compare les côtés',615,345,48*zz(T,t2),QD_COTE); }
-        if(T>=t3){ aqEtiq(c,'carré',130,470,40,zz(T,t3)); ecrire(c,'③ Le nom le plus précis',615,470,48*zz(T,t3),'#ffd43b'); }
+        if(T>=t1){ aqPierre(c,qdCarre(130,215,100),AQ_PIERRES.rub,{droits:TOUS,u:ap(T,t1),nom:'appris 1',T}); ecrire(c,'① On compte les angles droits',230,215,48*zz(T,t1),QD_DROIT,'left'); }
+        if(T>=t2){ aqPierre(c,qdLosange(130,345,48,66),AQ_PIERRES.sap,{cotes:EG,u:ap(T,t2),nom:'appris 2',T}); ecrire(c,'② On compare les côtés',230,345,48*zz(T,t2),QD_COTE,'left'); }
+        if(T>=t3){ aqEtiq(c,'carré',130,470,40,zz(T,t3)); ecrire(c,'③ Le nom le plus précis',230,470,48*zz(T,t3),'#ffd43b','left'); }
         if(T>=t4){ const z=zz(T,t4); ecrire(c,'Sans codage :',380,620,48*z,CRAIE.blanc); aqEtiq(c,'quadrilatère',720,620,44,z); }
         return; }
       if(T>=S.co){ /* correction : les 5 étiquettes, puis le compte */
         DP.forEach((P,i)=>aqPierre(c,P,DC[i],{...DCOD[i],nom:'correction '+i,T}));
         const tc=K('08b-correction',1), tr=K('08b-correction',3), tl=K('08b-correction',5);
-        [[tc,'2 carrés',190],[tr,'1 rectangle',310],[tl,'2 losanges',430]].forEach(([t,s,y])=>{ if(T>=t) aqEtiq(c,s,880,y,48,zz(T,t)); });
+        [[tc,'2 carrés',190],[tr,'1 rectangle',310],[tl,'2 losanges',430]].forEach(([t,s,y])=>{ if(T>=t) aqEtiq(c,s,905,y,48,zz(T,t)); });
         if(T>=K('08b-correction',7)) meProg(c,[[K('08b-correction',7),'2 +'],[K('08b-correction',9),'2 + 1 +'],[K('08b-correction',11),'2 + 1 + 2'],[K('08b-correction',12),'2 + 1 + 2 = 5 ✓']],T,800,620,60,CRAIE.ok);
         return; }
       if(T>=S.de){ /* le défi : les 5 pierres arrivent avec leurs codages */
         qdBandeauDefi(c,T,S.de);
-        const ta=K('08-defi',8), tb=K('08-defi',17), tc=K('08-defi',26);
-        [[0,ta],[1,ta+.25],[2,tb],[3,tc],[4,tc+.25]].forEach(([i,t])=>{ if(T>=t) aqPierre(c,DP[i],DC[i],{...DCOD[i],u:ap(T,t),nom:'défi '+i,T}); });
-        if(T>=K('08-defi',42)) aqEtiq(c,'carré ?',880,190,48,zz(T,K('08-defi',42)));
-        if(T>=K('08-defi',43)) aqEtiq(c,'rectangle ?',880,310,48,zz(T,K('08-defi',43)));
-        if(T>=K('08-defi',45)) aqEtiq(c,'losange ?',880,430,48,zz(T,K('08-defi',45)));
+        /* FIGURE (05/12) : les 5 pierres paraissent DÈS le début du défi (l'ardoise restait vide ~4 s) */
+        [[0,S.de+.3],[1,S.de+.5],[2,S.de+.7],[3,S.de+.9],[4,S.de+1.1]].forEach(([i,t])=>{ if(T>=t) aqPierre(c,DP[i],DC[i],{...DCOD[i],u:ap(T,t),nom:'défi '+i,T}); });
+        if(T>=K('08-defi',42)) aqEtiq(c,'carré ?',905,190,48,zz(T,K('08-defi',42)));
+        if(T>=K('08-defi',43)) aqEtiq(c,'rectangle ?',905,310,48,zz(T,K('08-defi',43)));
+        if(T>=K('08-defi',45)) aqEtiq(c,'losange ?',905,430,48,zz(T,K('08-defi',45)));
         return; }
       if(T>=S.q2){ /* question 2 : 2 angles droits codés et rien d'autre (2 coins visiblement NON droits) */
         aqPierre(c,Q2T,AQ_PIERRES.top,{droits:[0,3],nom:'Q2 trapèze',T});
         if(T>=S.r2){ const tr=K('07b-reponse',4), t2=K('07b-reponse',11), tq=K('07b-reponse',15);
-          if(T>=tr) ecrire(c,'rectangle : il faut 4 □',250,565,42*zz(T,tr),CRAIE.blanc);
-          if(T>=t2){ ecrire(c,'ici : 2 □ seulement',250,620,42*zz(T,t2),QD_FAUX); }
-          if(T>=tq) aqEtiq(c,'quadrilatère',250,690,48,zz(T,tq)); }
+          /* FIGURE (05/12) : « 4 angles droits » en toutes lettres (le □ était minuscule), l'étiquette remontée du bord bas */
+          if(T>=tr){ const z=zz(T,tr); ecrire(c,'rectangle : il faut',250,495,40*z,CRAIE.blanc); ecrire(c,'4 angles droits',250,542,40*z,CRAIE.blanc); }
+          if(T>=t2){ ecrire(c,'ici : 2 seulement',250,592,40*zz(T,t2),QD_FAUX); }
+          if(T>=tq) aqEtiq(c,'quadrilatère',250,655,48,zz(T,tq)); }
         return; }
       if(T>=S.pi){ /* le piège : l'air d'un carré, aucun codage */
         qdBandeauPiege(c,T,S.pi);

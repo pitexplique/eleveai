@@ -12,14 +12,20 @@ const CV_ROUGE='#ff6b6b', CV_JAUNE='#ffd43b', CV_BOIS='#b07a3f';
 /* Le cerf-volant : 4 pans rouge / jaune, deux baguettes de bois, la queue à nœuds sous A ; dy : il monte */
 function cvCerf(c,T,op=1,u=1){ const P=CV_P, O=[P[0][0],P[1][1]];
   c.strokeStyle='#dee2e6'; c.lineWidth=4; c.beginPath(); c.moveTo(P[0][0],P[0][1]);
-  for(let k=1;k<=4;k++) c.lineTo(P[0][0]+Math.sin(T*2.4+k)*14*k/3,P[0][1]+k*18); c.stroke();
-  for(let k=2;k<=4;k+=2){ const x=P[0][0]+Math.sin(T*2.4+k)*14*k/3, y=P[0][1]+k*18; c.fillStyle=k%4?CV_JAUNE:CV_ROUGE;
+  for(let k=1;k<=4;k++) c.lineTo(P[0][0]-k*9+Math.sin(T*2.4+k)*14*k/3,P[0][1]+k*18); c.stroke();
+  for(let k=2;k<=4;k+=2){ const x=P[0][0]-k*9+Math.sin(T*2.4+k)*14*k/3, y=P[0][1]+k*18; c.fillStyle=k%4?CV_JAUNE:CV_ROUGE;
     c.beginPath(); c.moveTo(x-12,y-7); c.lineTo(x+12,y+7); c.lineTo(x+12,y-7); c.lineTo(x-12,y+7); c.closePath(); c.fill(); }
   c.globalAlpha=.5*op; for(let i=0;i<4;i++){ c.fillStyle=i%2?CV_JAUNE:CV_ROUGE; c.beginPath(); c.moveTo(...O); c.lineTo(...P[i]); c.lineTo(...P[(i+1)%4]); c.closePath(); c.fill(); }
   c.globalAlpha=op; segCraie(c,P[0][0],P[0][1],P[2][0],P[2][1],1,CV_BOIS,8); segCraie(c,P[3][0],P[3][1],P[1][0],P[1][1],1,CV_BOIS,8); c.globalAlpha=1;
   qdTrace(c,P,u,QD_FIG,7); }
-/* Une lettre du sommet i, dehors sur la bissectrice extérieure */
-function cvLettre(c,i,s,z=1,coul=CRAIE.blanc){ const [dx,dy]=qdDehors(CV_P,i); ecrire(c,s,CV_P[i][0]+dx*42,CV_P[i][1]+dy*42,52*z,coul); }
+/* Une lettre du sommet i, dehors sur la bissectrice extérieure ; FIGURE (05/12) : le « A » en bas à DROITE de la pointe,
+   la queue part vers la gauche (le A était posé sur la pointe et sur la ficelle) */
+function cvLettre(c,i,s,z=1,coul=CRAIE.blanc){ if(i===0){ ecrire(c,s,CV_P[0][0]+44,CV_P[0][1]+30,52*z,coul); return; }
+  const [dx,dy]=qdDehors(CV_P,i); ecrire(c,s,CV_P[i][0]+dx*42,CV_P[i][1]+dy*42,52*z,coul); }
+/* FIGURE (05/12) : jamais de bandeau de sous-titre VIDE. Une légende de suiteDe paraît 0,08 s avant son premier mot :
+   elle commence maintenant AU premier mot, et la légende d'avant reste affichée jusque-là (outil commun non modifié). */
+function qdSansVide(gs){ const t0=g=>{ const p=g.phrases[0]; return (p&&p[3]&&p[3][0]!=null)?p[3][0]:p?p[0]:g.de; };
+  for(const g of gs){ const t=t0(g); if(t>g.de){ for(const h of gs) if(h!==g&&Math.abs(h.a-g.de)<1e-6) h.a=t; g.de=t; } } return gs; }
 /* Le chemin des lettres (ordre de sommets) tracé jusqu'à l'instant T : ts[k] = arrivée au k-ième sommet */
 function cvChemin(c,ordre,ts,T,coul,lw=12){ for(let k=0;k+1<ordre.length;k++){ if(T<ts[k]) break;
     const a=CV_P[ordre[k]], b=CV_P[ordre[k+1]], u=borne01((T-ts[k])/Math.max(.15,ts[k+1]-ts[k]));
@@ -50,9 +56,11 @@ FILMS['vocabulaire']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi : un quadrilatère quelconque, ses diagonales à compter (non tracées : pas la réponse) */
-      const Q=[[330,560],[760,520],[700,280],[380,250]]; polyCraie(c,Q,QD_FIG,.3,7); qdNoms(c,Q,'ABCD',48);
-      etiqCraie(c,'?',545,410,90,CRAIE.jaune);
-      if(T>=cCombien){ ecrire(c,'Combien de diagonales',528,95,56*zoom(T,cCombien,.4),CRAIE.blanc); ecrire(c,'a un quadrilatère ?',528,170,56,CRAIE.blanc); }
+      /* FIGURE (05/12) : la question remonte de 25 px, la figure descend de 15 px (le « D » touchait sa 2e ligne ;
+         pas plus bas : la tête de Ti Margo couvre le bas de l'ardoise) */
+      const Q=[[330,575],[760,535],[700,295],[380,265]]; polyCraie(c,Q,QD_FIG,.3,7); qdNoms(c,Q,'ABCD',48);
+      etiqCraie(c,'?',545,425,90,CRAIE.jaune);
+      if(T>=cCombien){ ecrire(c,'Combien de diagonales',528,70,56*zoom(T,cCombien,.4),CRAIE.blanc); ecrire(c,'a un quadrilatère ?',528,142,56,CRAIE.blanc); }
       tab.maj(); return; }
     let dy=0; if(T>=oHop){ const u=borne01((T-oHop)/1.6); dy=-26*u*u; }
     c.save(); c.translate(T>=oHop?Math.sin((T-oHop)*3)*10:0,dy);
@@ -104,6 +112,7 @@ FILMS['vocabulaire']=function(outils){
     `<line x1="120" y1="225" x2="120" y2="25" stroke="#b07a3f" stroke-width="5"/><line x1="55" y1="125" x2="185" y2="125" stroke="#b07a3f" stroke-width="5"/>`+
     `<text x="262" y="160" font-family="Segoe UI" font-weight="800" font-size="90" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,acc+1,'A C B D…<br>le bon nom ?'+PARI,mini);
+  qdSansVide(groupes);
   return { clips,FIN,titre:'Le nom du cerf-volant',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,sui,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:2,tBon:tB-r,

@@ -13,7 +13,8 @@ const NA_MOS='#e599f7';                          /* le motif de mosaïque, au ce
 function naCarreau(c,cx,cy,s,deg,{u=1,coins=false,nom='nature carreau'}={}){ const P=qdCarre(cx,cy,s,deg);
   qdVerifier(P,coins?[0,1,2,3]:[],[1,1,1,1],nom);
   c.globalAlpha=u; polyCraie(c,P,QD_FIG,.3,7);
-  const M=qdCarre(cx,cy,s*.36,deg+45); polyCraie(c,M,NA_MOS,.45,4);
+  /* FIGURE (05/12) : le motif est un ROND (un petit carré violet se confondait avec le codage de l'angle droit) */
+  c.beginPath(); c.arc(cx,cy,s*.16,0,7); c.globalAlpha=.45*u; c.fillStyle=NA_MOS; c.fill(); c.globalAlpha=u; c.strokeStyle=NA_MOS; c.lineWidth=4; c.stroke();
   qdCotes(c,P,[1,1,1,1]); if(coins) qdCoins(c,P,[0,1,2,3],Math.min(30,s*.12)); c.globalAlpha=1; return P; }
 
 FILMS['nature']=function(outils){
@@ -63,10 +64,12 @@ FILMS['nature']=function(outils){
     /* ouf : il le redresse… puis le range avec les carrés */
     const u=borne01((T-oRedr)/1.2), deg=45*(1-u*u*(3-2*u));
     const v=borne01((T-oRange)/1.1), w=v*v*(3-2*v);
-    if(T>=oRange){ c.strokeStyle='#c0803f'; c.lineWidth=6; c.globalAlpha=w; c.strokeRect(620,300,320,250); c.globalAlpha=1;
-      ecrire(c,'Les carrés',780,255,50*zoom(T,oRange,.4),CRAIE.ok);
-      naCarreau(c,672,498,56,0,{u:w,coins:true,nom:'nature rangé 1'}); naCarreau(c,888,498,56,0,{u:w,coins:true,nom:'nature rangé 2'}); }
-    naCarreau(c,300+(780-300)*w,330+(395-330)*w,270+(105-270)*w,deg,{coins:true});
+    /* FIGURE (05/12) : la boîte « Les carrés » agrandie (600 → 960, 290 → 580), les carreaux du bas réduits (côté 50) :
+       carreaux et codages restent DANS le cadre, et le grand carreau rangé ne touche plus les petits */
+    if(T>=oRange){ c.strokeStyle='#c0803f'; c.lineWidth=6; c.globalAlpha=w; c.strokeRect(600,290,360,290); c.globalAlpha=1;
+      ecrire(c,'Les carrés',780,245,50*zoom(T,oRange,.4),CRAIE.ok);
+      naCarreau(c,665,515,50,0,{u:w,coins:true,nom:'nature rangé 1'}); naCarreau(c,895,515,50,0,{u:w,coins:true,nom:'nature rangé 2'}); }
+    naCarreau(c,300+(780-300)*w,330+(385-330)*w,270+(100-270)*w,deg,{coins:true});
     if(T>=oBien&&T<oRange){ ecrire(c,'C’est bien',NA_X,260,62*zoom(T,oBien,.4),CRAIE.ok); ecrire(c,'un carré !',NA_X,335,62,CRAIE.ok); }
     tab.maj();
   }

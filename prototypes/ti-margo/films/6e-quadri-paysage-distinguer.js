@@ -43,7 +43,7 @@ FILMS['distinguer']=function(outils){
   const QL=qdLosange(140,300,95,160), QC2=qdCarre(385,300,170);
   const PL=qdLosange(300,410,150,240);
   const DV=qdCarre(270,340,280);
-  const AC1=qdCarre(140,250,120), AC2=qdCarre(140,440,120);
+  const AC1=qdCarre(140,255,120), AC2=qdCarre(140,445,120);
   /* Le tableau de Liam : colonnes rectangle, losange, carré */
   const TX=[490,700,910], TY={tete:150,nom:250,r1:380,r2:520};
   const tR=qdRect(TX[0],TY.tete,110,70), tL=qdLosange(TX[1],TY.tete,46,66), tC=qdCarre(TX[2],TY.tete,80);
@@ -60,13 +60,16 @@ FILMS['distinguer']=function(outils){
     dessiner(c,T,S){ S0=S; fgCss();
       if(T>=S.ap){ /* ce que tu as appris */
         const t1=K('09-finale',5), t2=K('09-finale',14), t3=K('09-finale',21);
-        if(T>=t1){ dqVitre(c,AC1,{droits:TOUS,cotes:EG,u:ap(T,t1),nom:'appris 1'}); ecrire(c,'carré =',380,250,54*zz(T,t1),QD_FIG); }
-        if(T>=K('09-finale',9)) ecrire(c,'rectangle',640,220,50*zz(T,K('09-finale',9)),CRAIE.blanc);
-        if(T>=K('09-finale',11)) ecrire(c,'+ 4 côtés égaux',700,290,50*zz(T,K('09-finale',11)),QD_COTE);
-        if(T>=t2) ecrire(c,'carré =',380,440,54*zz(T,t2),QD_FIG);
+        /* FIGURE (05/12) : « carré = » centré sur son bloc de 2 lignes (y = 255 entre 220 et 290 ; 445 entre 410 et 480),
+           les 2 lignes du bloc calées à gauche (x = 500) */
+        const XB=500;
+        if(T>=t1){ dqVitre(c,AC1,{droits:TOUS,cotes:EG,u:ap(T,t1),nom:'appris 1'}); ecrire(c,'carré =',360,255,54*zz(T,t1),QD_FIG); }
+        if(T>=K('09-finale',9)) ecrire(c,'rectangle',XB,220,50*zz(T,K('09-finale',9)),CRAIE.blanc,'left');
+        if(T>=K('09-finale',11)) ecrire(c,'+ 4 côtés égaux',XB,290,50*zz(T,K('09-finale',11)),QD_COTE,'left');
+        if(T>=t2) ecrire(c,'carré =',360,445,54*zz(T,t2),QD_FIG);
         if(T>=t2) dqVitre(c,AC2,{droits:TOUS,cotes:EG,u:ap(T,t2),nom:'appris 2'});
-        if(T>=K('09-finale',16)) ecrire(c,'losange',640,410,50*zz(T,K('09-finale',16)),CRAIE.blanc);
-        if(T>=K('09-finale',18)) ecrire(c,'+ 4 angles droits',700,480,50*zz(T,K('09-finale',18)),QD_DROIT);
+        if(T>=K('09-finale',16)) ecrire(c,'losange',XB,410,50*zz(T,K('09-finale',16)),CRAIE.blanc,'left');
+        if(T>=K('09-finale',18)) ecrire(c,'+ 4 angles droits',XB,480,50*zz(T,K('09-finale',18)),QD_DROIT,'left');
         if(T>=t3) etiqCraie(c,'On cherche la propriété EN PLUS',528,630,46*zz(T,t3),'#ffd43b');
         return; }
       if(T>=S.co){ /* correction : oui, rectangle ; mais 4 côtés égaux → carré */
@@ -88,7 +91,7 @@ FILMS['distinguer']=function(outils){
         if(T>=K('08-defi',26)){ const z=zz(T,K('08-defi',26)); ecrire(c,'Un nom',XT+20,420,50*z,'#ffd43b'); ecrire(c,'plus précis ?',XT+20,485,50*z,'#ffd43b'); }
         return; }
       if(T>=S.q2){ /* question 2 : le losange et le carré ; réponse : les angles droits du carré */
-        dqVitre(c,QL,{cotes:EG,nom:'Q2 losange'}); dqVitre(c,QC2,{cotes:EG,droits:T>=S.r2&&T>=K('07b-reponse',17)?TOUS:[],nom:'Q2 carré'});
+        dqVitre(c,QL,{cotes:EG,nom:'Q2 losange'}); dqVitre(c,QC2,{cotes:EG,droits:TOUS,nom:'Q2 carré'});   /* FIGURE (05/12) : le carré est TOUJOURS codé en entier */
         ecrire(c,'losange',140,500,46,CRAIE.blanc); ecrire(c,'carré',385,500,46,CRAIE.blanc);
         if(T>=S.r2){ const td=K('07b-reponse',6), ta=K('07b-reponse',17);
           if(T>=td&&T<ta){ const a=.5+.5*Math.sin((T-td)*6); c.globalAlpha=a; for(let i=0;i<4;i++){ segCraie(c,...QL[i],...QL[(i+1)%4],1,QD_COTE,12); } c.globalAlpha=1; }
@@ -105,7 +108,7 @@ FILMS['distinguer']=function(outils){
         return; }
       if(T>=S.q1){ /* question 1 : le rectangle et le carré ; réponse : 4 sommets, 4 angles droits, puis les côtés égaux du carré */
         const r=T>=S.r1, ts=r?K('05b-reponse',10):1e9, te=r?K('05b-reponse',17):1e9;
-        dqVitre(c,QR,{droits:TOUS,nom:'Q1 rectangle',sommets:T>=ts&&T<te}); dqVitre(c,QC,{droits:TOUS,cotes:T>=te?EG:[0,0,0,0],nom:'Q1 carré',sommets:T>=ts&&T<te});
+        dqVitre(c,QR,{droits:TOUS,nom:'Q1 rectangle',sommets:T>=ts&&T<te}); dqVitre(c,QC,{droits:TOUS,cotes:EG,nom:'Q1 carré',sommets:T>=ts&&T<te});   /* FIGURE (05/12) : le carré est TOUJOURS codé en entier */
         ecrire(c,'rectangle',140,500,46,CRAIE.blanc); ecrire(c,'carré',385,500,46,CRAIE.blanc);
         if(T>=te) etiqCraie(c,'+ 4 côtés égaux',270,610,48*zz(T,te),CRAIE.ok);
         return; }
@@ -126,7 +129,7 @@ FILMS['distinguer']=function(outils){
         return; }
       if(T>=S.e2){ /* le losange et le carré : 4 côtés égaux tous les deux ; le carré a, en plus, 4 angles droits */
         const tc=K('03-losange-carre',9), ta=K('03-losange-carre',18), tp=K('03-losange-carre',22);
-        dqVitre(c,L2,{cotes:T>=tc?EG:[0,0,0,0],nom:'e2 losange'}); dqVitre(c,C2,{cotes:T>=tc?EG:[0,0,0,0],droits:T>=ta?TOUS:[],nom:'e2 carré'});
+        dqVitre(c,L2,{cotes:T>=tc?EG:[0,0,0,0],nom:'e2 losange'}); dqVitre(c,C2,{cotes:EG,droits:TOUS,nom:'e2 carré'});   /* FIGURE (05/12) : le carré est TOUJOURS codé en entier */
         ecrire(c,'losange',250,595,46,CRAIE.blanc); ecrire(c,'carré',730,505,46,CRAIE.blanc);
         if(T>=tc) ecrire(c,'4 côtés égaux',528,40,44*zz(T,tc),QD_COTE);
         if(T>=ta) etiqCraie(c,'+ 4 angles droits',730,600,46*zz(T,ta),CRAIE.ok);
@@ -134,18 +137,18 @@ FILMS['distinguer']=function(outils){
         return; }
       if(T>=S.e1){ /* le rectangle et le carré : 4 angles droits tous les deux ; le carré a, en plus, 4 côtés égaux */
         const ta=K('02-rectangle-carre',9), tc=K('02-rectangle-carre',18), tp=K('02-rectangle-carre',23);
-        dqVitre(c,R1,{droits:T>=ta?TOUS:[],nom:'e1 rectangle'}); dqVitre(c,C1,{droits:T>=ta?TOUS:[],cotes:T>=tc?EG:[0,0,0,0],nom:'e1 carré'});
+        dqVitre(c,R1,{droits:T>=ta?TOUS:[],nom:'e1 rectangle'}); dqVitre(c,C1,{droits:TOUS,cotes:EG,nom:'e1 carré'});   /* FIGURE (05/12) : le carré est TOUJOURS codé en entier */
         ecrire(c,'rectangle',240,470,46,CRAIE.blanc); ecrire(c,'carré',730,485,46,CRAIE.blanc);
         if(T>=ta) ecrire(c,'4 angles droits',528,90,44*zz(T,ta),QD_DROIT);
         if(T>=tc){ etiqCraie(c,'+ 4 côtés égaux',730,580,46*zz(T,tc),CRAIE.ok);
           if(T<tc+1.6){ const a=.5+.5*Math.sin((T-tc)*6); c.globalAlpha=a; for(let i=0;i<4;i++) segCraie(c,...C1[i],...C1[(i+1)%4],1,QD_COTE,12); c.globalAlpha=1; } }
         if(T>=tp) ecrire(c,'pas forcément',240,560,42*zz(T,tp),'#ced4da');
         return; }
-      if(T>=S.sit){ /* Liam et ses trois vitres */
+      if(T>=S.sit){ /* Liam et ses trois vitres ; FIGURE (05/12) : « losange » écarté du coin du carré (700, 425) */
         dqLiam(c,55,745,1.3,T,T>=K('01-situation',11)&&T<K('01-situation',23)+.8?'leve':'bas');
         if(T>=K('01-situation',4)) ecrire(c,'vitrier',930,120,56*zz(T,K('01-situation',4)),'#ffd43b');
         if(T>=K('01-situation',15)) ecrire(c,'3 vitres',930,240,52*zz(T,K('01-situation',15)),CRAIE.blanc);
-        [[18,SR,'rectangle',340,305],[20,SL,'losange',660,435],[23,SC,'carré',480,665]].forEach(([w,P,s,x,y])=>{ const t=K('01-situation',w);
+        [[18,SR,'rectangle',340,305],[20,SL,'losange',700,425],[23,SC,'carré',480,665]].forEach(([w,P,s,x,y])=>{ const t=K('01-situation',w);
           if(T>=t){ dqVitre(c,P,{u:ap(T,t),nom:'sit '+s}); ecrire(c,s,x,y,42*zz(T,t),CRAIE.blanc); } });
         return; }
     } });

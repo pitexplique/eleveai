@@ -11,6 +11,10 @@ const DE_P=qdCarre(290,330,290);                  /* le tapis : A bas-gauche, B,
 const DE_ROUGE='#e8590c', DE_OR='#ffd43b';
 
 /* Le tapis : franges à gauche et à droite, bordure, losange central ; AUCUN codage */
+/* FIGURE (05/12) : jamais de bandeau de sous-titre VIDE. Une légende de suiteDe paraît 0,08 s avant son premier mot :
+   elle commence maintenant AU premier mot, et la légende d'avant reste affichée jusque-là (outil commun non modifié). */
+function qdSansVide(gs){ const t0=g=>{ const p=g.phrases[0]; return (p&&p[3]&&p[3][0]!=null)?p[3][0]:p?p[0]:g.de; };
+  for(const g of gs){ const t=t0(g); if(t>g.de){ for(const h of gs) if(h!==g&&Math.abs(h.a-g.de)<1e-6) h.a=t; g.de=t; } } return gs; }
 function deTapis(c,T,u=1){ if(u<=0) return; const [A,B,C,D]=DE_P; c.globalAlpha=u;
   c.strokeStyle='#f1f3f5'; c.lineWidth=3; for(let y=A[1]-10;y>=D[1]+10;y-=18){ const o=Math.sin(T*2+y)*3;
     c.beginPath(); c.moveTo(A[0],y); c.lineTo(A[0]-26,y+o); c.stroke(); c.beginPath(); c.moveTo(B[0],y); c.lineTo(B[0]+26,y+o); c.stroke(); }
@@ -51,7 +55,8 @@ FILMS['defi']=function(outils){
       const L=qdLosange(528,420,240,140); qdFigure(c,L,{noms:'',cotes:T>=cCodes?[1,1,1,1]:[0,0,0,0],op:.3,nom:'defi défi'});
       if(T>=cFig) ecrire(c,'4 côtés égaux codés,',528,95,54*zoom(T,cFig,.4),CRAIE.blanc);
       if(T>=cAucun) ecrire(c,'aucun angle droit :',528,160,54*zoom(T,cAucun,.4),CRAIE.blanc);
-      etiqCraie(c,T>=cNom?'Son nom ?':'?',528,420,T>=cNom?60:90,CRAIE.jaune);
+      /* FIGURE (05/12) : « Son nom ? » plus petit (46), il ne couvre plus les côtés du losange */
+      etiqCraie(c,T>=cNom?'Son nom ?':'?',528,420,T>=cNom?46:90,CRAIE.jaune);
       tab.maj(); return; }
     deTapis(c,T,borne01((T-finTitre)/.6));
     if(T<reg){ /* il écrit « carré » sur l'étiquette */
@@ -72,7 +77,7 @@ FILMS['defi']=function(outils){
     /* ouf : il corrige l'étiquette, puis sort l'équerre sur le coin A */
     if(T<oQuad) deEtiquette(c,'carré',{barre:borne01((T-oCorr)/.5)});
     else deEtiquette(c,'quadrilatère',{z:zoom(T,oQuad,.4)*.95,coul:'#2b8a3e'});
-    if(T>=oEq){ const u=borne01((T-oEq)/.8), [ax,ay]=DE_P[0]; qdEquerre(c,ax-120*(1-u),ay+60*(1-u),1,0,0,-1,150);
+    if(T>=oEq){ const u=borne01((T-oEq)/.8), [ax,ay]=DE_P[0]; qdEquerre(c,ax,ay+90*(1-u),1,0,0,-1,150);   /* FIGURE (05/12) : elle monte tout droit sur le coin A (elle glissait sur les franges) */
       ecrire(c,'Je vérifie',DE_X,430,56*zoom(T,oEq,.4),CRAIE.blanc); ecrire(c,'les coins !',DE_X,500,56,CRAIE.blanc); }
     tab.maj();
   }
@@ -91,7 +96,7 @@ FILMS['defi']=function(outils){
   dr.jusque('Sans'); const rep=[dr('Sans codage,'),dr('on ne devine pas à l’œil :')];
   groupes.push(
     ...suiteDe(ouf,60,62,[dr('on sait seulement qu’il a 4 côtés.')]),
-    ...suiteDe(com,60,62,[a3('Je corrige l’étiquette : quadrilatère.')],[a3('Et je sors l’équerre'),a3('pour vérifier les coins !')]),
+    ...suiteDe(com,60,62,[a3('Je corrige l’étiquette :'),a3('quadrilatère.')],[a3('Et je sors l’équerre'),a3('pour vérifier les coins !')]),
     ...suiteDe(f,60,60,[a4('À toi : une figure a 4 côtés égaux codés,'),a4('et aucun angle droit.')],[a4('Quel est son nom ?')],[a4('Réponds en commentaire !')]));
 
   const mini=`<svg width="330" height="250" viewBox="0 0 330 250"><rect x="6" y="6" width="318" height="238" rx="18" fill="#1f3b2c" stroke="#8a5a2b" stroke-width="12"/>`+
@@ -99,6 +104,7 @@ FILMS['defi']=function(outils){
     `<polygon points="125,80 170,125 125,170 80,125" fill="#ffd43b" fill-opacity=".35" stroke="#ffd43b" stroke-width="4"/>`+
     `<text x="272" y="160" font-family="Segoe UI" font-weight="800" font-size="90" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,acc+1,'Sans codage…<br>un carré ?'+PARI,mini);
+  qdSansVide(groupes);
   return { clips,FIN,titre:'Le tapis sans codage',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,reg,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:0,tBon:tB-r,

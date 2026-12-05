@@ -7,13 +7,17 @@
    ============================================================ */
 /* La voile : centre x, haut, bas, demi-largeur, hauteur des pointes B et D */
 const VQ_KITE=(cx,yh,yb,h,ym)=>[[cx,yb],[cx+h,ym],[cx,yh],[cx-h,ym]];
+/* FIGURE (05/12, relecture) : la queue part vers la GAUCHE sous A, et le « A » se pose en bas à DROITE de la pointe
+   (il était sur la pointe et sur la ficelle) ; les autres lettres restent sur la bissectrice extérieure */
+function vqLettre(P,i){ if(i===0) return [P[0][0]+44,P[0][1]+30]; const [dx,dy]=qdDehors(P,i); return [P[i][0]+dx*40,P[i][1]+dy*40]; }
+function vqNoms(c,P,taille=56){ for(let i=0;i<4;i++){ const [x,y]=vqLettre(P,i); ecrire(c,'ABCD'[i],x,y,taille,CRAIE.blanc); } }
 const VQ_ROUGE='#ff6b6b', VQ_JAUNE='#ffd43b', VQ_BOIS='#b07a3f', VQ_FICELLE='#f1f3f5';
 /* Le cerf-volant : 4 pans (rouge / jaune) en voile, la queue à nœuds sous A ; baguettes : 0 → 1 (tracées) */
 function vqCerf(c,P,T,{voile=1,baguettes=0,queue=true,contour=QD_FIG,lw=7}={}){
   const O=[(P[0][0]+P[2][0])/2,P[1][1]];
   if(queue){ c.strokeStyle='#dee2e6'; c.lineWidth=4; c.beginPath(); c.moveTo(P[0][0],P[0][1]);
-    for(let k=1;k<=6;k++) c.lineTo(P[0][0]+Math.sin(T*2.4+k)*16*k/3,P[0][1]+k*22); c.stroke();
-    for(let k=2;k<=6;k+=2){ const x=P[0][0]+Math.sin(T*2.4+k)*16*k/3, y=P[0][1]+k*22; c.fillStyle=k%4?VQ_JAUNE:VQ_ROUGE;
+    for(let k=1;k<=6;k++) c.lineTo(P[0][0]-k*8+Math.sin(T*2.4+k)*16*k/3,P[0][1]+k*22); c.stroke();
+    for(let k=2;k<=6;k+=2){ const x=P[0][0]-k*8+Math.sin(T*2.4+k)*16*k/3, y=P[0][1]+k*22; c.fillStyle=k%4?VQ_JAUNE:VQ_ROUGE;
       c.beginPath(); c.moveTo(x-14,y-8); c.lineTo(x+14,y+8); c.lineTo(x+14,y-8); c.lineTo(x-14,y+8); c.closePath(); c.fill(); } }
   if(voile>0){ c.globalAlpha=.55*voile; for(let i=0;i<4;i++){ c.fillStyle=i%2?VQ_JAUNE:VQ_ROUGE; c.beginPath(); c.moveTo(O[0],O[1]); c.lineTo(...P[i]); c.lineTo(...P[(i+1)%4]); c.closePath(); c.fill(); } c.globalAlpha=1; }
   if(baguettes>0){ const u=Math.min(1,baguettes*2), v=Math.max(0,baguettes*2-1);
@@ -58,7 +62,7 @@ FILMS['vocabulaire']=function(outils){
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [qdPh(d,'[CD] ne touche pas [AB] :'),d("c'est le côté opposé.")]; } } ],
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',14)?g.montre():g.ouvre(); return true; } return false; },
     dessiner(c,T,S){ S0=S; fgCss();
-      const noms=(P,t=0,taille=56)=>{ if(T>=t) qdNoms(c,P,'ABCD',taille); };
+      const noms=(P,t=0,taille=56)=>{ if(T>=t) vqNoms(c,P,taille); };
       if(T>=S.ap){ /* ce que tu as appris */
         vqCerf(c,PA,T,{baguettes:T>=K('09-finale',21)?borne01((T-K('09-finale',21))/1):0}); noms(PA);
         tour(c,PA,T,[12,13,14,15].map(i=>K('09-finale',i)),K('09-finale',15)+.5);
@@ -103,7 +107,7 @@ FILMS['vocabulaire']=function(outils){
         if(T>=tl[0]) meProg(c,[[tl[0],'A'],[tl[1],'AC'],[tl[2],'ACB'],[tl[3],'ACBD']],T,XT,200,96,T>=K('06-piege',7)?CRAIE.blanc:VQ_ROUGE);
         fgBarre(c,T,K('06-piege',7),XT,200,300);
         if(T>=K('06-piege',17)) ecrire(c,'traverse la voile',XT,330,50*zz(T,K('06-piege',17)),VQ_ROUGE);
-        if(T>=K('06-piege',22)) ecrire(c,'[AC] : une diagonale',XT,410,48*zz(T,K('06-piege',22)),QD_DIAG);
+        if(T>=K('06-piege',22)) ecrire(c,'[AC] : une diagonale',XT+50,410,44*zz(T,K('06-piege',22)),QD_DIAG);
         if(T>=K('06-piege',26)) { const z=zz(T,K('06-piege',26)); ecrire(c,'Deux lettres',XT,500,46*z,CRAIE.blanc); ecrire(c,'qui se suivent :',XT,560,46*z,CRAIE.blanc); }
         if(T>=K('06-piege',33)) ecrire(c,'deux sommets voisins',XT,640,52*zz(T,K('06-piege',33)),CRAIE.ok);
         return; }
@@ -153,7 +157,7 @@ FILMS['vocabulaire']=function(outils){
         if(T>=tq) ecrire(c,'un quadrilatère',870,260,46*zz(T,tq),VQ_JAUNE);
         if(T>=ts){ SIT.forEach(([x,y],i)=>{ if(T>=ts+i*.12){ c.fillStyle=CRAIE.blanc; c.beginPath(); c.arc(x,y,10,0,7); c.fill(); } });
           ecrire(c,'4 sommets',870,380,54*zz(T,ts),CRAIE.blanc); }
-        [18,19,20,22].forEach((w,i)=>{ const t=K('01-situation',w); if(T>=t){ const [dx,dy]=qdDehors(SIT,i); ecrire(c,'ABCD'[i],SIT[i][0]+dx*40,SIT[i][1]+dy*40,56*zz(T,t),CRAIE.blanc); } });
+        [18,19,20,22].forEach((w,i)=>{ const t=K('01-situation',w); if(T>=t){ const [x,y]=vqLettre(SIT,i); ecrire(c,'ABCD'[i],x,y,56*zz(T,t),CRAIE.blanc); } });
         if(T>=K('01-situation',18)) meProg(c,[[K('01-situation',18),'A'],[K('01-situation',19),'A, B'],[K('01-situation',20),'A, B, C'],[K('01-situation',22),'A, B, C, D']],T,870,480,58,CRAIE.blanc);
         return; }
     } });

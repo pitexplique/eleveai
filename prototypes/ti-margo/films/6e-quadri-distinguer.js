@@ -6,11 +6,16 @@
    ⛔⛔ Le second cadre est VISIBLEMENT allongé (200 × 320, comme 50 × 80) ; le premier est un vrai carré.
    Les longueurs à côté des côtés, jamais dessus ; rien d'important sous y ≈ 600 entre x 290 et 760.
    ============================================================ */
-const DI_C=qdCarre(240,350,200);                 /* le 1er cadre : A bas-gauche, B, C, D */
-const DI_R=qdRect(600,300,200,320);              /* le 2nd cadre : 50 × 80 (200 × 320) */
+/* FIGURE (05/12) : le premier cadre décalé de 22 px (son « 50 cm » de gauche était coupé), le second de 62 px (le « 50 cm » du premier le touchait) */
+const DI_C=qdCarre(262,350,200);                 /* le 1er cadre : A bas-gauche, B, C, D */
+const DI_R=qdRect(662,300,200,320);              /* le 2nd cadre : 50 × 80 (200 × 320) */
 const DI_BOIS='#c0803f', DI_VITRE='#a5d8ff';
 
 /* Un cadre de fenêtre : la vitre, le bois, la croisée ; ses 4 coins droits (codés) quand coins */
+/* FIGURE (05/12) : jamais de bandeau de sous-titre VIDE. Une légende de suiteDe paraît 0,08 s avant son premier mot :
+   elle commence maintenant AU premier mot, et la légende d'avant reste affichée jusque-là (outil commun non modifié). */
+function qdSansVide(gs){ const t0=g=>{ const p=g.phrases[0]; return (p&&p[3]&&p[3][0]!=null)?p[3][0]:p?p[0]:g.de; };
+  for(const g of gs){ const t=t0(g); if(t>g.de){ for(const h of gs) if(h!==g&&Math.abs(h.a-g.de)<1e-6) h.a=t; g.de=t; } } return gs; }
 function diCadre(c,P,{u=1,coins=false,brille=null,nom=''}={}){ if(u<=0) return; qdVerifier(P,coins?[0,1,2,3]:[],[0,0,0,0],nom);
   c.globalAlpha=u; polyCraie(c,P,DI_VITRE,.22,12); c.strokeStyle=brille||DI_BOIS; c.lineWidth=12; c.lineJoin='round';
   c.beginPath(); P.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); c.stroke();
@@ -45,7 +50,8 @@ FILMS['distinguer']=function(outils){
       const L=qdLosange(528,420,240,150); qdFigure(c,L,{noms:'',cotes:[1,1,1,1],op:.3,nom:'distinguer défi'});
       if(T>=cLos){ ecrire(c,'Un losange a-t-il toujours',528,95,52*zoom(T,cLos,.4),CRAIE.blanc); }
       if(T>=cDroits) ecrire(c,'4 angles droits ?',528,160,52*zoom(T,cDroits,.4),CRAIE.blanc);
-      etiqCraie(c,T>=cOui?'Oui ou non ?':'?',528,420,T>=cOui?56:90,CRAIE.jaune);
+      /* FIGURE (05/12) : « Oui ou non ? » plus petit (46), il ne couvre plus les côtés du losange */
+      etiqCraie(c,T>=cOui?'Oui ou non ?':'?',528,420,T>=cOui?46:90,CRAIE.jaune);
       tab.maj(); return; }
     const okR=T>=finR&&T<com, glow=T>=oPlus?.5+.5*Math.sin((T-oPlus)*6):0;
     diCadre(c,DI_C,{u:borne01((T-finTitre)/.6),coins:T>=tDroits,brille:T>=oCarre&&T<oRect?CRAIE.ok:null,nom:'distinguer carré'});
@@ -63,9 +69,9 @@ FILMS['distinguer']=function(outils){
       else if(T>=sMes) ecrire(c,'Je mesure…',528,80,58,CRAIE.blanc);
       tab.maj(); return; }
     if(okR){ /* la réponse et ouf : chaque cadre a son nom */
-      ecrire(c,'carré',240,190,54*zoom(T,finR,.4),CRAIE.ok);
-      ecrire(c,'rectangle',600,85,54*zoom(T,finR,.4),CRAIE.ok);
-      if(T>=rPas&&T<ouf){ etiqCraie(c,'pas un carré',875,520,46*zoom(T,rPas,.4),CRAIE.faux); } }
+      ecrire(c,'carré',262,190,54*zoom(T,finR,.4),CRAIE.ok);
+      ecrire(c,'rectangle',662,85,54*zoom(T,finR,.4),CRAIE.ok);
+      if(T>=rPas&&T<ouf){ etiqCraie(c,'pas un carré',880,560,46*zoom(T,rPas,.4),CRAIE.faux); } }
     tab.maj();
   }
 
@@ -91,6 +97,7 @@ FILMS['distinguer']=function(outils){
     `<rect x="140" y="45" width="85" height="136" fill="#a5d8ff" fill-opacity=".25" stroke="#c0803f" stroke-width="7"/>`+
     `<text x="278" y="160" font-family="Segoe UI" font-weight="800" font-size="90" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,acc+1,'4 angles droits…<br>deux carrés ?'+PARI,mini);
+  qdSansVide(groupes);
   return { clips,FIN,titre:'Deux cadres de fenêtre',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,mes,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:0,tBon:tB-r,
