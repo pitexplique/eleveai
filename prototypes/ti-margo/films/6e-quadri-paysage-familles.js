@@ -66,8 +66,9 @@ FILMS['familles']=function(outils){
         if(T>=K('08b-correction',16)) fmCroix(c,DL[0][0]+0,DL[1][1]);
         return; }
       if(T>=S.de){ /* le défi : la page de BD, combien de cases à 4 angles droits ? */
-        qdBandeauDefi(c,T,S.de); page(false,K('08-defi',9),K('08-defi',12),K('08-defi',21));
-        if(T>=K('08-defi',29)) ecrire(c,'Combien ont 4 angles droits ?',528,568,48*zz(T,K('08-defi',29)),CRAIE.jaune);
+        qdBandeauDefi(c,T,S.de); c.save(); c.translate(528,155); c.scale(.88,.88); c.translate(-528,-155); /* page réduite : la question respire */
+        page(false,K('08-defi',9),K('08-defi',12),K('08-defi',21)); c.restore();
+        if(T>=K('08-defi',29)) ecrire(c,'Combien ont 4 angles droits ?',528,560,48*zz(T,K('08-defi',29)),CRAIE.jaune);
         return; }
       if(T>=S.q2){ /* question 2 : le carré, ses côtés et ses angles (à gauche) */
         fmCase(c,QC); qdCotes(c,QC,[1,1,1,1]); qdCoins(c,QC,[0,1,2,3],24);

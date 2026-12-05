@@ -86,7 +86,7 @@ FILMS['familles']=function(outils){
     `<ellipse cx="110" cy="130" rx="90" ry="80" fill="none" stroke="#8ce99a" stroke-width="5"/><ellipse cx="200" cy="130" rx="90" ry="80" fill="none" stroke="#ffd43b" stroke-width="5"/>`+
     `<rect x="132" y="107" width="46" height="46" fill="#74c0fc" fill-opacity=".4" stroke="#74c0fc" stroke-width="5"/>`+
     `<text x="292" y="70" font-family="Segoe UI" font-weight="800" font-size="70" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
-  poserMiniature(outils,acc+1,'Un carré,<br>combien de familles ?'+PARI,mini);
+  poserMiniature(outils,acc+1,'Un carré dans<br>2 familles ?'+PARI,mini);
   return { clips,FIN,titre:'Le carré a deux familles',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,tes,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:2,tBon:tB-r,

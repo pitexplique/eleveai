@@ -12,7 +12,7 @@ function ppTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,t
   c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(s).width+24, u=borne01((T-tB)/.4);
   c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
 function ppCss(){ if(document.getElementById('pp-css')) return; const s=document.createElement('style'); s.id='pp-css';
-  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+  s.textContent='body #carte .q{font-size:38px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
 
 const CF_PAPIER='#fff3bf', CF_ENCRE='#5c3d1e', CF_CARREAU='#f08c00';
 /* Une fiche : titre + une ou deux lignes, posée en (x, y) */
@@ -40,7 +40,7 @@ FILMS['conclusion']=function(outils){
   const film=filmQuadriP(outils,{ DUR, titre:'Conclure avec les propriétés', ceinture:3,
     mini:'4 angles droits…<br>un carré ?', tMini:S=>S.e2+4,
     questions:[
-      { choix:['non : un rectangle, à coup sûr','oui, forcément','non, pas un quadrilatère'], bonne:0, lettres:[1,1,1],
+      { choix:['<span class="long">non : un rectangle, à coup sûr</span>','<span class="long">oui, forcément</span>','<span class="long">non, pas un quadrilatère</span>'], bonne:0, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [d('Une fiche dit : 4 angles droits.'),d('Est-ce forcément un carré ?')]; },
         reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse A.'); return [d('4 angles droits : c’est sûr,'),d('c’est un rectangle.'),d('Mais un rectangle allongé'),d('n’est pas un carré.')]; } },
       { choix:['un losange, pas un carré','on ne peut rien dire','c’est un carré'], bonne:2, lettres:[1,1,1],

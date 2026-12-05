@@ -115,7 +115,7 @@ FILMS['construire']=function(outils){
       if(T>=S.e1){ /* étape 1 : [AB] de 6 cm ; étape 2 : deux angles droits à l'équerre */
         csGrille(c); const t1=K('02-premier-cote',3), tA=K('02-premier-cote',21), tB=K('02-premier-cote',26), t2=K('02-premier-cote',11);
         if(T>=t1){ segCraie(c,...CS_A,...CS_B,borne01((T-t1)/.8),QD_FIG,7); if(T<t2) qdRegle(c,...CS_B,...CS_A,20,40); noms(c,R,'AB  ',T,[t1,t1]); }
-        if(T>=K('02-premier-cote',9)) qdLongueur(c,R,0,'6 cm',40,CRAIE.blanc,T<t2?100:64);
+        if(T>=K('02-premier-cote',9)) qdLongueur(c,R,0,'6 cm',40,CRAIE.blanc,T<t2?160:64);
         if(T>=K('02-premier-cote',14)&&T<tB){ csEq(c,CS_A,[1,0],[0,-1]); }
         if(T>=tA){ segCraie(c,CS_A[0],CS_A[1],CS_A[0],CS_A[1]-220,borne01((T-tA)/.5),'#adb5bd',4); qdCoins(c,R,[0],28); }
         if(T>=tB){ csEq(c,CS_B,[0,-1],[-1,0]); segCraie(c,CS_B[0],CS_B[1],CS_B[0],CS_B[1]-220,borne01((T-tB)/.5),'#adb5bd',4); qdCoins(c,R,[1],28); }
