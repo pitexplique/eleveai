@@ -50,6 +50,14 @@ const CHAMP_X = 14;
 const CHAMP_Y = 38;
 const USINE_CIBLE = { x: 548, y: 226 }; // où arrivent les camions
 
+// La marche à suivre, affichée en haut (05/12).
+const ETAPES_USINE = [
+  "Coupe la canne : touche les parcelles",
+  "Lis ce que l'usine fabrique, juste à côté",
+  "Ajoute la canne des autres planteurs",
+  "Relève les défis, en bas",
+];
+
 // ── Les défis de l'usine (règle du 18/07 : chaque simulateur a les siens) ────
 // Les nombres diffèrent du curseur : la réponse n'est pas à l'écran, mais
 // l'élève peut régler le tonnage pour vérifier — l'usine corrige elle-même.
@@ -148,7 +156,7 @@ function UsineAnimee({ tonnes }: { tonnes: number }) {
         aria-label="Schéma animé de l'usine : la canne broyée devient jus puis sucre d'un côté, bagasse puis électricité de l'autre"
       >
         {/* La canne qui entre (tiges qui défilent vers les moulins) */}
-        <text x="70" y="48" fill="#7fb069" fontSize="12" fontWeight="700" fontFamily="monospace">LA CANNE</text>
+        <text x="70" y="48" fill="#7fb069" fontSize="14" fontWeight="700" fontFamily="monospace">LA CANNE</text>
         {[0, 1, 2].map((i) => (
           <g key={i} className="u-canne" style={{ animationDelay: `calc(var(--cadence) * ${i * 0.5})` }}>
             <rect x={60 + i * 24} y={62} width={20} height={6} rx={3} fill="#7fb069" />
@@ -160,7 +168,7 @@ function UsineAnimee({ tonnes }: { tonnes: number }) {
           <g className="u-roue"><path d="M220,40 L220,76 M202,58 L238,58" stroke="#c9a86c" strokeWidth="3" /></g>
           <circle cx="220" cy="104" r="22" fill="#241708" stroke="#c9a86c" strokeWidth="3" />
           <g className="u-roue-inverse"><path d="M220,86 L220,122 M202,104 L238,104" stroke="#c9a86c" strokeWidth="3" /></g>
-          <text x="220" y="145" fill="#c9a86c" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">LES MOULINS</text>
+          <text x="220" y="145" fill="#c9a86c" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="monospace">LES MOULINS</text>
         </g>
         {/* Tuyau du JUS (vers la gauche, en bas) */}
         <path d="M240,90 C330,110 330,150 300,190 C280,215 210,225 160,225" fill="none" stroke="#2a3d20" strokeWidth="10" />
@@ -170,21 +178,21 @@ function UsineAnimee({ tonnes }: { tonnes: number }) {
         {[0, 1, 2].map((i) => (
           <circle key={i} cx={100 + i * 25} cy={245} r={4} fill="#d9a441" className="u-vapeur" style={{ animationDelay: `calc(var(--cadence) * ${i * 0.4})` }} />
         ))}
-        <text x="125" y="278" fill="#d9a441" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">ÉVAPORATION</text>
+        <text x="125" y="278" fill="#d9a441" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="monospace">ÉVAPORATION</text>
         {/* Cristaux qui tombent vers le sac de sucre */}
         {[0, 1, 2, 3].map((i) => (
           <rect key={i} x={198 + i * 12} y={252} width={5} height={5} fill="#f2a93b" className="u-cristal" style={{ animationDelay: `calc(var(--cadence) * ${i * 0.3})` }} />
         ))}
         <path d="M190,290 L260,290 L252,320 L198,320 Z" fill="#241708" stroke="#f2a93b" strokeWidth="3" />
-        <text x="225" y="311" fill="#f2a93b" fontSize="12" fontWeight="800" textAnchor="middle" fontFamily="monospace">SUCRE</text>
+        <text x="225" y="311" fill="#f2a93b" fontSize="14" fontWeight="800" textAnchor="middle" fontFamily="monospace">SUCRE</text>
         {/* Tuyau BAGASSE (vers la droite) */}
         <path d="M244,66 C360,40 430,60 480,86" fill="none" stroke="#3d2413" strokeWidth="10" />
         <path d="M244,66 C360,40 430,60 480,86" fill="none" stroke="#e07a3f" strokeWidth="4" className="u-flux" />
-        <text x="370" y="36" fill="#e07a3f" fontSize="11" fontWeight="700" fontFamily="monospace">LA BAGASSE</text>
+        <text x="370" y="36" fill="#e07a3f" fontSize="13" fontWeight="700" fontFamily="monospace">LA BAGASSE</text>
         {/* Chaudière : flamme qui vacille */}
         <rect x="470" y="86" width="100" height="80" rx="8" fill="#241708" stroke="#e07a3f" strokeWidth="3" />
         <path d="M510,152 C502,138 508,128 520,118 C518,132 530,132 528,144 C526,152 518,158 510,152 Z" fill="#e07a3f" className="u-flamme" />
-        <text x="520" y="182" fill="#e07a3f" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">CHAUDIÈRE</text>
+        <text x="520" y="182" fill="#e07a3f" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="monospace">CHAUDIÈRE</text>
         {/* Vapeur qui monte de la chaudière */}
         {[0, 1, 2].map((i) => (
           <circle key={i} cx={540 + i * 14} cy={80} r={5} fill="#f6ead6" opacity={0.7} className="u-vapeur" style={{ animationDelay: `calc(var(--cadence) * ${i * 0.5})` }} />
@@ -194,17 +202,17 @@ function UsineAnimee({ tonnes }: { tonnes: number }) {
         <g className="u-roue">
           <path d="M650,96 C662,104 662,116 650,120 C638,124 638,136 650,144 M626,120 C634,108 646,108 650,120 C654,132 666,132 674,120" fill="none" stroke="#f2d43b" strokeWidth="3.5" strokeLinecap="round" />
         </g>
-        <text x="650" y="168" fill="#f2d43b" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">TURBINE</text>
+        <text x="650" y="168" fill="#f2d43b" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="monospace">TURBINE</text>
         {/* Fil électrique + ampoule qui pulse */}
         <path d="M680,110 L740,92" stroke="#f2d43b" strokeWidth="2.5" strokeDasharray="4 5" className="u-flux" />
         <circle cx="756" cy="84" r="14" fill="#f2d43b" className="u-ampoule" />
         <rect x="750" y="98" width="12" height="8" rx="2" fill="#c9a86c" />
-        <text x="756" y="126" fill="#f2d43b" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">LUMIÈRE</text>
+        <text x="756" y="126" fill="#f2d43b" fontSize="13" fontWeight="700" textAnchor="middle" fontFamily="monospace">LUMIÈRE</text>
         {/* La mélasse : goutte qui tombe vers le fût */}
         <path d="M160,240 C120,255 100,270 96,284" fill="none" stroke="#8a5a3b" strokeWidth="6" />
         <circle cx="96" cy="292" r="4" fill="#8a5a3b" className="u-cristal" />
         <rect x="78" y="300" width="36" height="24" rx="4" fill="#241708" stroke="#8a5a3b" strokeWidth="2.5" />
-        <text x="96" y="316" fill="#d8a06a" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="monospace">MÉLASSE</text>
+        <text x="96" y="316" fill="#d8a06a" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">MÉLASSE</text>
       </svg>
     </div>
   );
@@ -258,7 +266,7 @@ function ChampCliquable({
         style={{ touchAction: "manipulation" }}
         aria-label="Le champ de canne : 20 parcelles. Clique sur une parcelle pour la couper, clique encore pour la replanter."
       >
-        <text x={CHAMP_X} y="24" fill="#7fb069" fontSize="15" fontWeight="800" fontFamily="monospace">
+        <text x={CHAMP_X} y="24" fill="#7fb069" fontSize="19" fontWeight="800" fontFamily="monospace">
           TON CHAMP · 1 parcelle = {fr(taille)} t
         </text>
         {coupees.map((coupee, i) => {
@@ -309,7 +317,7 @@ function ChampCliquable({
                       <line key={k} x1={x + 14 + k * 11} y1={bas - 6} x2={x + 14 + k * 11} y2={y + 12} stroke="#7fb069" strokeWidth={3.5} strokeLinecap="round" />
                     ))}
                   </g>
-                  <text x={x + CASE_L / 2} y={y + 28} fill="#f2a93b" fontSize="14" fontWeight="800" textAnchor="middle" fontFamily="monospace">
+                  <text x={x + CASE_L / 2} y={y + 30} fill="#f2a93b" fontSize="18" fontWeight="800" textAnchor="middle" fontFamily="monospace">
                     ✂ {fr(taille)} t
                   </text>
                 </g>
@@ -339,8 +347,8 @@ function ChampCliquable({
         <rect x="500" y="150" width="120" height="66" rx="6" fill="#241708" stroke="#c9a86c" strokeWidth="2.5" />
         <rect x="590" y="110" width="14" height="40" fill="#241708" stroke="#c9a86c" strokeWidth="2.5" />
         <circle cx="597" cy="100" r="6" fill="#f6ead6" opacity="0.5" />
-        <text x="560" y="174" fill="#c9a86c" fontSize="13" fontWeight="800" textAnchor="middle" fontFamily="monospace">USINE</text>
-        <text x="560" y="200" fill="#f2a93b" fontSize="17" fontWeight="800" textAnchor="middle" fontFamily="monospace">
+        <text x="560" y="174" fill="#c9a86c" fontSize="17" fontWeight="800" textAnchor="middle" fontFamily="monospace">USINE</text>
+        <text x="560" y="202" fill="#f2a93b" fontSize="21" fontWeight="800" textAnchor="middle" fontFamily="monospace">
           {fr(tonnesTotal)} t
         </text>
 
@@ -413,6 +421,9 @@ export default function SimulateurSucreClient() {
   const [autres, setAutres] = useState(0);
   const [camionsEnRoute, setCamionsEnRoute] = useState<Camion[]>([]);
   const prochainCamion = useRef(0);
+  // 05/12 — la marche à suivre (comme le cyclone, le préféré des élèves) :
+  // quatre étapes numérotées, celle à faire est allumée.
+  const [aAgi, setAAgi] = useState(false);
 
   const nbCoupees = coupees.filter(Boolean).length;
   const tonnesChamp = nbCoupees * taille;
@@ -435,10 +446,12 @@ export default function SimulateurSucreClient() {
   };
 
   const basculerParcelle = (i: number) => {
+    setAAgi(true);
     if (!coupees[i]) envoyerCamions([i]);
     setCoupees((c) => c.map((v, k) => (k === i ? !v : v)));
   };
   const toutCouper = () => {
+    setAAgi(true);
     envoyerCamions(coupees.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0));
     setCoupees(Array(NB_PARCELLES).fill(true));
   };
@@ -447,6 +460,7 @@ export default function SimulateurSucreClient() {
     setAutres(0);
     setTaille(TAILLE_DEPART);
     setCamionsEnRoute([]);
+    setAAgi(false);
   };
 
   // MODE CLASSE (vidéoprojecteur) : tout grossit — mémorisé, partagé avec le
@@ -476,6 +490,8 @@ export default function SimulateurSucreClient() {
   const champM2 = (tonnes * 1000) / RENDEMENT_CHAMP;
   const terrains = champM2 / TERRAIN_FOOT_M2;
   const camions = tonnes / 30;
+  const etapesFaites = [aAgi, aAgi, autres > 0, false];
+  const etapeActive = etapesFaites.indexOf(false);
 
   return (
     <div className="min-h-screen bg-[#160d04] text-[#f6ead6]">
@@ -508,6 +524,34 @@ export default function SimulateurSucreClient() {
         className="mx-auto max-w-5xl px-4 py-5 sm:px-6"
         style={modeClasse ? ({ zoom: 1.35 } as React.CSSProperties) : undefined}
       >
+        {/* LA MARCHE À SUIVRE — 05/12 : les élèves suivaient le cyclone (4 étapes
+            numérotées) et se perdaient ici (une consigne, puis beaucoup de texte). */}
+        <ol className="mb-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {ETAPES_USINE.map((texte, i) => {
+            const faite = etapesFaites[i];
+            const active = i === etapeActive;
+            return (
+              <li
+                key={texte}
+                className={`flex items-center gap-2 rounded border px-3 py-2 text-[14px] font-bold leading-5 ${
+                  active
+                    ? "border-[#f2a93b] bg-[#f2a93b]/15 text-[#f6ead6]"
+                    : "border-[#3a2a14] bg-[#241708] text-[#c9a86c]"
+                }`}
+              >
+                <span
+                  className={`flex h-7 w-7 flex-none items-center justify-center rounded-full font-mono text-[13px] font-black ${
+                    faite ? "bg-[#7fb069] text-[#160d04]" : active ? "bg-[#f2a93b] text-[#160d04]" : "border border-[#c9a86c]/60"
+                  }`}
+                >
+                  {faite ? "✓" : i + 1}
+                </span>
+                {texte}
+              </li>
+            );
+          })}
+        </ol>
+
         {/* La commande : le tonnage du jour */}
         <div className="rounded border border-[#3a2a14] bg-[#241708] p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -547,13 +591,40 @@ export default function SimulateurSucreClient() {
           </div>
 
           {/* LE CHAMP cliquable */}
-          <ChampCliquable
-            coupees={coupees}
-            taille={taille}
-            tonnesTotal={tonnes}
-            camions={camionsEnRoute}
-            onBasculer={basculerParcelle}
-          />
+          {/* 05/12 — CE QUE L'USINE FABRIQUE, À CÔTÉ DU CHAMP : l'élève coupe une
+              parcelle et voit le sucre, l'électricité et la mélasse changer sans
+              faire défiler (avant, ces trois nombres étaient trois écrans plus bas). */}
+          <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_230px]">
+            <ChampCliquable
+              coupees={coupees}
+              taille={taille}
+              tonnesTotal={tonnes}
+              camions={camionsEnRoute}
+              onBasculer={basculerParcelle}
+            />
+            <div className="mt-3" aria-live="polite">
+              <p className="text-[12px] font-black uppercase tracking-[0.14em] text-[#c9a86c]">
+                Ce que l&apos;usine fabrique
+              </p>
+              <div className="mt-1.5 grid grid-cols-3 gap-2 lg:grid-cols-1">
+                <div className="rounded border-2 border-[#f2a93b] bg-[#160d04] p-2 text-center">
+                  <p className="text-[12px] font-black text-[#c9a86c]">🍬 Sucre roux</p>
+                  <p className="font-mono text-lg font-bold tabular-nums text-[#f2a93b] sm:text-2xl">{fr(sucre, sucre < 10 ? 1 : 0)} t</p>
+                  <p className="hidden text-[12px] leading-4 text-[#d8c4a0] sm:block">≈ {fr(morceaux)} morceaux de sucre</p>
+                </div>
+                <div className="rounded border-2 border-[#f2d43b] bg-[#160d04] p-2 text-center">
+                  <p className="text-[12px] font-black text-[#c9a86c]">💡 Électricité</p>
+                  <p className="font-mono text-lg font-bold tabular-nums text-[#f2d43b] sm:text-2xl">{fr(kwh)} kWh</p>
+                  <p className="hidden text-[12px] leading-4 text-[#d8c4a0] sm:block">≈ un jour de courant pour {fr(familles)} familles</p>
+                </div>
+                <div className="rounded border-2 border-[#8a5a3b] bg-[#160d04] p-2 text-center">
+                  <p className="text-[12px] font-black text-[#c9a86c]">🥃 Mélasse</p>
+                  <p className="font-mono text-lg font-bold tabular-nums text-[#d8a06a] sm:text-2xl">{fr(melasse, melasse < 10 ? 1 : 0)} t</p>
+                  <p className="hidden text-[12px] leading-4 text-[#d8c4a0] sm:block">elle part à la distillerie</p>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div className="mt-2 flex flex-wrap gap-2">
             <button
@@ -688,31 +759,6 @@ export default function SimulateurSucreClient() {
               pct={PART_BAGASSE * 100}
               couleur="#f2d43b"
             />
-          </div>
-        </div>
-
-        {/* Les sorties du jour */}
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded border-2 border-[#f2a93b] bg-[#241708] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#c9a86c]">🍬 Sucre roux</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#f2a93b]">{fr(sucre, sucre < 10 ? 1 : 0)} t</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#d8c4a0]">
-              ≈ {fr(morceaux)} morceaux de sucre (6 g pièce)
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#f2d43b] bg-[#241708] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#c9a86c]">💡 Électricité</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#f2d43b]">{fr(kwh)} kWh</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#d8c4a0]">
-              ≈ une journée de courant pour {fr(familles)} familles
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#8a5a3b] bg-[#241708] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#c9a86c]">🥃 Mélasse</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#d8a06a]">{fr(melasse, melasse < 10 ? 1 : 0)} t</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#d8c4a0]">
-              direction la distillerie — c&apos;est elle qui devient le rhum
-            </p>
           </div>
         </div>
 
