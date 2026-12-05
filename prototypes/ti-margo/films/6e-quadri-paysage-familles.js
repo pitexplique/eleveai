@@ -41,7 +41,7 @@ FILMS['familles']=function(outils){
     questions:[
       { choix:['non, jamais','oui, toujours','seulement s’il est grand'], bonne:1, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [d('Un carré est-il un rectangle ?')]; },
-        reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse B.'); return [d('Un carré a 4 angles droits :'),d('c’est toujours un rectangle.')]; } },
+        reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse B.'); return [d('Un carré'),d('a 4 angles droits'+QD_NBSP+':'),d('c’est toujours'),d('un rectangle.')]; } },
       { choix:['tout carré est un losange','tout losange est un carré','tout rectangle est un carré'], bonne:0, lettres:[1,1,1],
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Laquelle de ces phrases est vraie ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d('Un carré a 4 côtés égaux :'),d('c’est un losange.'),d('Les deux autres phrases sont fausses.')]; } } ],
@@ -61,8 +61,10 @@ FILMS['familles']=function(outils){
       if(T>=S.co){ /* correction : 3 + 2 = 5 cases */
         page(T>=K('08b-correction',7),-1,-1,-1);
         const t3=K('08b-correction',10), t2=K('08b-correction',12), t5=K('08b-correction',13);
-        if(T>=t3) meProg(c,[[t3,'3 +'],[t2,'3 + 2']],T,420,620,64,CRAIE.blanc);
-        if(T>=t5) ecrire(c,'= 5 cases',700,620,64*zz(T,t5),CRAIE.ok);
+        /* « 3 + 2 = 5 cases » sur UNE ligne centrée, une seule espace entre « 2 » et « = » (relecture 05/12 : il y avait un grand trou) */
+        c.font='800 64px "Segoe UI"'; const wG=c.measureText('3 + 2 ').width, x0=528-c.measureText('3 + 2 = 5 cases').width/2;
+        if(T>=t3) ecrire(c,T>=t2?'3 + 2':'3 +',x0,620,64,CRAIE.blanc,'left');
+        if(T>=t5) ecrire(c,'= 5 cases',x0+wG,620,64*zz(T,t5),CRAIE.ok,'left');
         if(T>=K('08b-correction',16)) fmCroix(c,DL[0][0]+0,DL[1][1]);
         return; }
       if(T>=S.de){ /* le défi : la page de BD, combien de cases à 4 angles droits ? */

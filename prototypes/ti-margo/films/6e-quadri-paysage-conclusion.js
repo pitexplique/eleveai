@@ -50,7 +50,7 @@ FILMS['conclusion']=function(outils){
     dessiner(c,T,S){ S0=S; ppCss();
       if(T>=S.ap){ /* ce que tu as appris */
         const P=cfLos(240,420,190,24); cfCarreau(c,P); qdCotes(c,P,[1,1,1,1]);
-        const L=[[5,'On conclut seulement',CRAIE.blanc,170],[8,'si c’est suffisant',CRAIE.blanc,225],[12,'4 angles droits → rectangle',CRAIE.ok,330],
+        const L=[[5,'On conclut seulement',CRAIE.blanc,170],[8,'si les informations suffisent',CRAIE.blanc,225],[12,'4 angles droits → rectangle',CRAIE.ok,330],
           [16,'4 côtés égaux → losange',QD_COTE,410],[20,'Pour dire non :',CRAIE.blanc,520],[24,'une figure qui contredit',QD_FAUX,580]];
         L.forEach(([w,s,col,y])=>{ const t=K('09-finale',w); if(T>=t) ecrire(c,s,725,y,42*zz(T,t),col); });
         return; }
@@ -81,8 +81,8 @@ FILMS['conclusion']=function(outils){
         if(T>=S.r1&&T>=K('05b-reponse',9)) ecrire(c,'un rectangle',250,560,52*zz(T,K('05b-reponse',9)),CRAIE.ok);
         if(T>=S.r1&&T>=K('05b-reponse',13)) ecrire(c,'allongé : pas un carré',250,625,40*zz(T,K('05b-reponse',13)),QD_FAUX);
         return; }
-      if(T>=S.e3){ /* le contre-exemple : le carré s'aplatit en losange, 4 côtés égaux, pas un carré */
-        const t0=K('04-contre-exemple',4), a=45-20*borne01((T-t0-.5)/2), P=cfLos(330,440,220,a);
+      if(T>=S.e3){ /* le contre-exemple : directement le losange APLATI (25°), 4 côtés codés égaux, pas un carré (relecture 05/12 : plus de carré sur la pointe au début) */
+        const P=cfLos(330,440,220,25);
         cfCarreau(c,P); qdCotes(c,P,[1,1,1,1]);
         if(T>=K('04-contre-exemple',2)) ecrire(c,'Pour dire non :',XT,170,52*zz(T,K('04-contre-exemple',2)),CRAIE.blanc);
         if(T>=K('04-contre-exemple',4)) ecrire(c,'je dessine une figure',XT,240,46*zz(T,K('04-contre-exemple',4)),CRAIE.blanc);

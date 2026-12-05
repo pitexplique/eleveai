@@ -44,7 +44,7 @@ FILMS['lire']=function(outils){
         reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse C.'); return [qdPh(d,'AB et CD ont le même codage :'),d('ils ont la même longueur,'),d('120 centimètres.')]; } },
       { choix:['130 cm','65 cm','260 cm'], bonne:0, lettres:[3,3,3],
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [qdPh(d,'Dans le rectangle ABCD,'),qdPh(d,'la diagonale AC mesure'),d('130 centimètres.'),d('Combien mesure l’autre diagonale,'),qdPh(d,'BD ?')]; },
-        reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d('Dans un rectangle, les deux'),d('diagonales ont la même longueur :'),qdPh(d,'BD mesure aussi'),d('130 centimètres.')]; } } ],
+        reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d('Dans un rectangle,'),d('les deux diagonales'),d('ont la même longueur'+QD_NBSP+':'),qdPh(d,'BD mesure aussi'),d('130 centimètres.')]; } } ],
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',19)?g.montre():g.ouvre(); return true; } return false; },
     dessiner(c,T,S){ S0=S; ppCss();
       if(T>=S.ap){ /* ce que tu as appris */
@@ -91,7 +91,8 @@ FILMS['lire']=function(outils){
         return; }
       if(T>=S.e3){ /* les côtés opposés parallèles ; les diagonales de même longueur */
         rect(c,BIG,{cotes:[]}); const t1=K('04-paralleles',6), t2=K('04-paralleles',11), tAC=K('04-paralleles',20), tBD=K('04-paralleles',23);
-        const ch=(i,n)=>{ const [x1,y1]=BIG[i], [x2,y2]=BIG[(i+1)%4]; qdChevrons(c,x1,y1,x2,y2,n,QD_PARA); };
+        /* les chevrons d'une même paire vont dans le MÊME sens (relecture 05/12) : [DC] de D vers C comme [AB] de A vers B, [AD] de A vers D comme [BC] de B vers C */
+        const ch=(i,n)=>{ let [x1,y1]=BIG[i], [x2,y2]=BIG[(i+1)%4]; if(i>=2) [x1,y1,x2,y2]=[x2,y2,x1,y1]; qdChevrons(c,x1,y1,x2,y2,n,QD_PARA); };
         if(T>=t1){ ch(0,1); ch(2,1); } if(T>=t2){ ch(1,2); ch(3,2); }
         if(T>=K('04-paralleles',5)) ecrire(c,'côtés opposés parallèles',528,110,50*zz(T,K('04-paralleles',5)),QD_PARA);
         if(T>=tAC) qdDiag(c,BIG[0],BIG[2],borne01((T-tAC)/.5),QD_DIAG,7);

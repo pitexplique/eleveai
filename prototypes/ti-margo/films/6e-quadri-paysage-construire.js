@@ -39,11 +39,14 @@ FILMS['construire']=function(outils){
   const XT=850, zz=(T,t)=>T>=t?zoom(T,t,.4):0;
   qdVerifier(R,[0,1,2,3],[],'construire rectangle'); qdVerifier(PD,[0,1,2,3],[1,1,1,1],'construire défi');
   const noms=(c,P,s,T,ts)=>[...s].forEach((n,i)=>{ if(n===' '||T<ts[i]) return; const [dx,dy]=qdDehors(P,i); ecrire(c,n,P[i][0]+dx*40,P[i][1]+dy*40,50,CRAIE.blanc); });
+  /* A et B du grand rectangle, à l'étape 1 (la règle dessous, de A − 20 à B + 20) : posés à GAUCHE de A et à DROITE de B,
+     hors de la règle (relecture 05/12 : ils touchaient ses bouts) ; même place aux étapes 2 à 4 (pas de saut) */
+  const nomsAB=(c,T,ts)=>{ if(T>=ts[0]) ecrire(c,'A',CS_A[0]-62,CS_A[1]+6,50,CRAIE.blanc); if(T>=ts[1]) ecrire(c,'B',CS_B[0]+62,CS_B[1]+6,50,CRAIE.blanc); };
 
   const film=filmQuadriP(outils,{ DUR, titre:'Construire un rectangle', ceinture:3,
     mini:'Construire<br>un rectangle<br>sans rater ?', tMini:S=>S.e1+6,
     questions:[
-      { choix:['un cercle','un côté de 6 cm','un angle droit'], bonne:2, lettres:[3,3,1],
+      { choix:['un cercle','un côté de 6'+QD_NBSP+'cm','un angle droit'], bonne:2, lettres:[3,3,1],
         phrase:S=>{ const d=S.d('05-question'); d('Question !'); return [qdPh(d,'Lou a tracé AB'),d('et l’angle droit en A.'),d('Que trace-t-elle en B ?')]; },
         reponse:S=>{ const d=S.d('05b-reponse'); d('Réponse C.'); return [d('Un rectangle a 4 angles droits :'),d('en B aussi, on trace un angle droit'),d('avec l’équerre.')]; } },
       { choix:['un angle droit de plus','4 côtés égaux','une diagonale'], bonne:1, lettres:[1,1,1],
@@ -104,7 +107,7 @@ FILMS['construire']=function(outils){
         segCraie(c,CS_A[0],CS_A[1],CS_A[0],CS_A[1]-220,1,'#adb5bd',4); segCraie(c,CS_B[0],CS_B[1],CS_B[0],CS_B[1]-220,1,'#adb5bd',4);
         const t2=K('03-fermer',9), tD=K('03-fermer',13), tC=K('03-fermer',15), t4=K('03-fermer',19), tv=K('03-fermer',24);
         if(T>=t2){ segCraie(c,...CS_A,...CS_D,1,QD_FIG,7); segCraie(c,...CS_B,...CS_C,1,QD_FIG,7); qdLongueur(c,R,1,'2 cm',40,QD_COTE,40); }
-        noms(c,R,'ABCD',T,[0,0,tC,tD]);
+        nomsAB(c,T,[0,0]); noms(c,R,'  CD',T,[0,0,tC,tD]);
         if(T>=t4) segCraie(c,...CS_C,...CS_D,borne01((T-t4)/.6),QD_FIG,7);
         if(T>=tv) qdCoins(c,R,[0,1,2,3],28);
         if(T>=K('03-fermer',0)) ecrire(c,T<K('03-fermer',16)?'Étape 3':'Étape 4',XT,180,58,CRAIE.jaune);
@@ -114,7 +117,7 @@ FILMS['construire']=function(outils){
         return; }
       if(T>=S.e1){ /* étape 1 : [AB] de 6 cm ; étape 2 : deux angles droits à l'équerre */
         csGrille(c); const t1=K('02-premier-cote',3), tA=K('02-premier-cote',21), tB=K('02-premier-cote',26), t2=K('02-premier-cote',11);
-        if(T>=t1){ segCraie(c,...CS_A,...CS_B,borne01((T-t1)/.8),QD_FIG,7); if(T<t2) qdRegle(c,...CS_B,...CS_A,20,40); noms(c,R,'AB  ',T,[t1,t1]); }
+        if(T>=t1){ segCraie(c,...CS_A,...CS_B,borne01((T-t1)/.8),QD_FIG,7); if(T<t2) qdRegle(c,...CS_B,...CS_A,20,40); nomsAB(c,T,[t1,t1]); }
         if(T>=K('02-premier-cote',9)) qdLongueur(c,R,0,'6 cm',40,CRAIE.blanc,T<t2?160:64);
         if(T>=K('02-premier-cote',14)&&T<tB){ csEq(c,CS_A,[1,0],[0,-1]); }
         if(T>=tA){ segCraie(c,CS_A[0],CS_A[1],CS_A[0],CS_A[1]-220,borne01((T-tA)/.5),'#adb5bd',4); qdCoins(c,R,[0],28); }
