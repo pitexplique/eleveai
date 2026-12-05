@@ -16,6 +16,10 @@ export type CarteMachineProps = {
   cta?: string | null;
   /** Lien sortant (YouTube…) : nouvel onglet. */
   externe?: boolean;
+  /** 05/12 — petites pastilles sous le titre (« École », « Collège », « Lycée »). */
+  pastilles?: string[];
+  /** 05/12 — ruban posé sur l'image (« Le préféré des élèves »). */
+  ruban?: string | null;
 };
 
 export default function CarteMachine({
@@ -26,6 +30,8 @@ export default function CarteMachine({
   texte,
   cta,
   externe = false,
+  pastilles,
+  ruban,
 }: CarteMachineProps) {
   const classe =
     "group flex flex-col border-2 border-[#1d1c16] bg-[#fcfcf7] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#1d1c16]";
@@ -33,7 +39,12 @@ export default function CarteMachine({
   const contenu = (
     <>
       {image && (
-        <div className="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#1d1c16]">
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b-2 border-[#1d1c16]">
+          {ruban && (
+            <span className="absolute left-0 top-3 z-10 border-y-2 border-r-2 border-[#1d1c16] bg-[#f5b942] px-3 py-1 text-sm font-black text-[#1d1c16]">
+              {ruban}
+            </span>
+          )}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={image}
@@ -49,6 +60,15 @@ export default function CarteMachine({
           {emoji && <span aria-hidden>{emoji} </span>}
           {titre}
         </h3>
+        {pastilles && pastilles.length > 0 && (
+          <p className="mt-1.5 flex flex-wrap gap-1.5">
+            {pastilles.map((n) => (
+              <span key={n} className="rounded-full border border-cyan-800/50 bg-cyan-800/[0.07] px-2 py-0.5 text-xs font-black text-cyan-900">
+                {n}
+              </span>
+            ))}
+          </p>
+        )}
         {texte && (
           <p className="mt-1 flex-1 line-clamp-4 text-sm leading-6 text-[#1d1c16]/75">
             {texte}
