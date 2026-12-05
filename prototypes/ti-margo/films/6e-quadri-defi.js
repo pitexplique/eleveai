@@ -17,7 +17,7 @@ function deTapis(c,T,u=1){ if(u<=0) return; const [A,B,C,D]=DE_P; c.globalAlpha=
   polyCraie(c,DE_P,DE_ROUGE,.35,7); polyCraie(c,qdCarre(290,330,230),DE_OR,.0,4);
   polyCraie(c,qdLosange(290,330,80,80),DE_OR,.35,4); c.globalAlpha=1; }
 /* L'étiquette du marchand : une ficelle vers le coin C, le nom écrit (barré si barre) */
-function deEtiquette(c,s,{z=1,coul='#212529',barre=0,s2=''}={}){ const x=DE_X, y=250, w=350, h=92;
+function deEtiquette(c,s,{z=1,coul='#212529',barre=0,s2=''}={}){ const x=DE_X, y=250, w=420, h=92;
   c.strokeStyle='#dee2e6'; c.lineWidth=3; c.beginPath(); c.moveTo(DE_P[2][0],DE_P[2][1]); c.quadraticCurveTo(560,150,x-w/2,y); c.stroke();
   c.fillStyle='#fff3bf'; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,14); c.fill(); c.strokeStyle='#a16207'; c.lineWidth=4; c.stroke();
   if(s){ c.font=`800 ${56*z}px "Segoe UI"`; c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; c.fillText(s,x,y+2);
@@ -71,7 +71,7 @@ FILMS['defi']=function(outils){
       tab.maj(); return; }
     /* ouf : il corrige l'étiquette, puis sort l'équerre sur le coin A */
     if(T<oQuad) deEtiquette(c,'carré',{barre:borne01((T-oCorr)/.5)});
-    else deEtiquette(c,'quadrilatère',{z:zoom(T,oQuad,.4)*.82,coul:'#2b8a3e'});
+    else deEtiquette(c,'quadrilatère',{z:zoom(T,oQuad,.4)*.95,coul:'#2b8a3e'});
     if(T>=oEq){ const u=borne01((T-oEq)/.8), [ax,ay]=DE_P[0]; qdEquerre(c,ax-120*(1-u),ay+60*(1-u),1,0,0,-1,150);
       ecrire(c,'Je vérifie',DE_X,430,56*zoom(T,oEq,.4),CRAIE.blanc); ecrire(c,'les coins !',DE_X,500,56,CRAIE.blanc); }
     tab.maj();

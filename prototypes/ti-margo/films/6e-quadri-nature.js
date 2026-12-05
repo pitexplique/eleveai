@@ -65,8 +65,8 @@ FILMS['nature']=function(outils){
     const v=borne01((T-oRange)/1.1), w=v*v*(3-2*v);
     if(T>=oRange){ c.strokeStyle='#c0803f'; c.lineWidth=6; c.globalAlpha=w; c.strokeRect(620,300,320,250); c.globalAlpha=1;
       ecrire(c,'Les carrés',780,255,50*zoom(T,oRange,.4),CRAIE.ok);
-      naCarreau(c,675,460,64,0,{u:w,coins:true,nom:'nature rangé 1'}); naCarreau(c,885,460,64,0,{u:w,coins:true,nom:'nature rangé 2'}); }
-    naCarreau(c,300+(780-300)*w,330+(400-330)*w,270+(110-270)*w,deg,{coins:true});
+      naCarreau(c,672,498,56,0,{u:w,coins:true,nom:'nature rangé 1'}); naCarreau(c,888,498,56,0,{u:w,coins:true,nom:'nature rangé 2'}); }
+    naCarreau(c,300+(780-300)*w,330+(395-330)*w,270+(105-270)*w,deg,{coins:true});
     if(T>=oBien&&T<oRange){ ecrire(c,'C’est bien',NA_X,260,62*zoom(T,oBien,.4),CRAIE.ok); ecrire(c,'un carré !',NA_X,335,62,CRAIE.ok); }
     tab.maj();
   }

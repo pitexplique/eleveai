@@ -65,7 +65,7 @@ FILMS['distinguer']=function(outils){
     if(okR){ /* la réponse et ouf : chaque cadre a son nom */
       ecrire(c,'carré',240,190,54*zoom(T,finR,.4),CRAIE.ok);
       ecrire(c,'rectangle',600,85,54*zoom(T,finR,.4),CRAIE.ok);
-      if(T>=rPas&&T<ouf){ etiqCraie(c,'pas un carré',600,320,46*zoom(T,rPas,.4),CRAIE.faux); } }
+      if(T>=rPas&&T<ouf){ etiqCraie(c,'pas un carré',875,520,46*zoom(T,rPas,.4),CRAIE.faux); } }
     tab.maj();
   }
 
@@ -91,7 +91,7 @@ FILMS['distinguer']=function(outils){
     `<rect x="140" y="45" width="85" height="136" fill="#a5d8ff" fill-opacity=".25" stroke="#c0803f" stroke-width="7"/>`+
     `<text x="278" y="160" font-family="Segoe UI" font-weight="800" font-size="90" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,acc+1,'4 angles droits…<br>deux carrés ?'+PARI,mini);
-  return { clips,FIN,titre:'Les deux cadres de fenêtre',ceinture:0,finTitre,groupes,finClip:'05-abonne',
+  return { clips,FIN,titre:'Deux cadres de fenêtre',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,mes,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:0,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,choix,

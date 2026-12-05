@@ -54,7 +54,7 @@ FILMS['vocabulaire']=function(outils){
       etiqCraie(c,'?',545,410,90,CRAIE.jaune);
       if(T>=cCombien){ ecrire(c,'Combien de diagonales',528,95,56*zoom(T,cCombien,.4),CRAIE.blanc); ecrire(c,'a un quadrilatère ?',528,170,56,CRAIE.blanc); }
       tab.maj(); return; }
-    let dy=0; if(T>=oHop){ const u=borne01((T-oHop)/1.6); dy=-70*u*u; }
+    let dy=0; if(T>=oHop){ const u=borne01((T-oHop)/1.6); dy=-26*u*u; }
     c.save(); c.translate(T>=oHop?Math.sin((T-oHop)*3)*10:0,dy);
     if(T>=tCerf) cvCerf(c,T,borne01((T-tCerf)/.8),borne01((T-tCerf)/1.2));
     tL.forEach((t,i)=>{ if(T>=t) cvLettre(c,i,'ABCD'[i],T<ouf?zoom(T,t,.35):1); });
