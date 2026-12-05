@@ -16,6 +16,47 @@ import katex from "katex";
 import { CheckCircle2, CircleAlert, Keyboard, XCircle } from "lucide-react";
 import { saisieEnLatex, touchesPourClasse, type ToucheMaths } from "@/lib/fiches-exercices/saisie-maths";
 import { saisieJuste, selonLaClasse, type ReponseAttendue } from "@/lib/fiches-exercices/verifier-saisie";
+import TexteMath from "@/components/fiches/TexteMath";
+
+/* ⭐ 05/12/2026 — UN QCM SE TOUCHE, IL NE SE TAPE PLUS. Environ 400 réponses
+   de fiches sont une lettre (« B »), que l'élève devait écrire dans une case.
+   Les choix sont lus dans l'énoncé, sur la ligne de la question (« a) … :
+   A) un terme B) la somme C) la différence », ou « A ou B ? »). Si on n'en
+   trouve pas au moins deux, la case à écrire reste. */
+type ChoixQcm = { lettre: string; texte: string };
+
+function choixDuQcm(r: ReponseAttendue, enonce: string | undefined): ChoixQcm[] | null {
+  const formes = Array.isArray(r.attendu) ? r.attendu : [r.attendu];
+  if (!enonce || !formes.length || !formes.every((f) => /^[A-D]$/.test(f.trim()))) return null;
+  const lignes = enonce.split("\n");
+  const zone = r.question
+    ? (() => {
+        // De la ligne de la question jusqu'à la question suivante.
+        const debut = lignes.findIndex((l) => l.trimStart().startsWith(r.question!));
+        if (debut < 0) return "";
+        const suite = lignes.slice(debut + 1);
+        const fin = suite.findIndex((l) => /^\s*[a-z]\)\s/.test(l));
+        return [lignes[debut], ...(fin < 0 ? suite : suite.slice(0, fin))].join("\n");
+      })()
+    : enonce;
+  if (!zone) return null;
+  const marques = [...zone.matchAll(/(^|[\s(])([A-D])\)\s*/g)];
+  let choix: ChoixQcm[] = marques.map((m, i) => {
+    const debut = (m.index ?? 0) + m[0].length;
+    const fin = i + 1 < marques.length ? marques[i + 1].index ?? zone.length : zone.length;
+    const texte = zone.slice(debut, fin).split("\n")[0].trim().replace(/[;,.]$/, "").trim();
+    return { lettre: m[2], texte };
+  });
+  if (choix.length < 2) {
+    // « Quelle opération est bien posée ? A ou B ? » : des lettres seules.
+    const seules = [...new Set([...zone.matchAll(/(?<![\p{L}\d])([A-D])(?![\p{L}\d)])/gu)].map((m) => m[1]))].sort();
+    choix = seules.map((lettre) => ({ lettre, texte: "" }));
+  }
+  const lettres = choix.map((c) => c.lettre);
+  const sansDoublon = new Set(lettres).size === lettres.length;
+  const contientLaBonne = formes.every((f) => lettres.includes(f.trim()));
+  return choix.length >= 2 && sansDoublon && contientLaBonne ? choix : null;
+}
 
 function Apercu({ saisie }: { saisie: string }) {
   const html = useMemo(() => {
@@ -43,7 +84,10 @@ export default function ReponseExercice({
   idBase,
   clavierMaths,
   classe,
+  enonce,
 }: {
+  /** L'énoncé de l'exercice : on y lit les choix d'un QCM. */
+  enonce?: string;
   reponses: ReponseAttendue[];
   /** Unique sur la page, pour les `id` des champs. */
   idBase: string;
@@ -52,6 +96,9 @@ export default function ReponseExercice({
   classe: string;
 }) {
   const [saisies, setSaisies] = useState<string[]>(() => reponses.map(() => ""));
+  const qcm = useMemo(() => reponses.map((r) => choixDuQcm(r, enonce)), [reponses, enonce]);
+  // Le clavier ne sert à rien quand tout l'exercice se répond en touchant.
+  const toutQcm = qcm.every(Boolean);
   const [clavier, setClavier] = useState(clavierMaths);
   const [verdicts, setVerdicts] = useState<boolean[] | null>(null);
   const champs = useRef<(HTMLInputElement | null)[]>([]);
@@ -99,7 +146,7 @@ export default function ReponseExercice({
     <div className="screen-only flex min-w-0 flex-col gap-2 self-start rounded-2xl border border-slate-200 bg-slate-50 p-3">
       <div className="flex items-center justify-between gap-2">
         <p className="whitespace-nowrap text-sm font-black text-slate-700">Ma réponse</p>
-        {clavierMaths ? (
+        {clavierMaths && !toutQcm ? (
           <button
             type="button"
             onClick={() => setClavier((v) => !v)}
@@ -114,6 +161,54 @@ export default function ReponseExercice({
 
       {reponses.map((r, k) => {
         const v = verdicts?.[k];
+        const choix = qcm[k];
+        if (choix) {
+          return (
+            <div key={k} className="min-w-0">
+              <div className="flex items-start gap-2">
+                {r.question ? (
+                  <span className="min-w-7 shrink-0 pt-1.5 text-sm font-black text-slate-600">{r.question}</span>
+                ) : null}
+                <div
+                  role="radiogroup"
+                  aria-label={r.question ? `Réponse ${r.question}` : "Ma réponse"}
+                  className="flex min-w-0 flex-1 flex-wrap gap-1.5"
+                >
+                  {choix.map((c) => {
+                    const choisi = saisies[k] === c.lettre;
+                    return (
+                      <button
+                        key={c.lettre}
+                        type="button"
+                        role="radio"
+                        aria-checked={choisi}
+                        onClick={() => changer(k, c.lettre)}
+                        className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl border-2 px-2.5 py-1 text-left text-sm font-bold transition active:scale-95 ${
+                          choisi
+                            ? v === true
+                              ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                              : v === false
+                                ? "border-rose-400 bg-rose-50 text-rose-900"
+                                : "border-sky-500 bg-sky-50 text-sky-900"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-sky-300"
+                        }`}
+                      >
+                        <span className="font-black">{c.lettre}</span>
+                        {c.texte && c.texte.length <= 40 ? (
+                          <span className="font-semibold">
+                            <TexteMath>{c.texte}</TexteMath>
+                          </span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </div>
+                {v === true ? <CheckCircle2 className="mt-1.5 h-5 w-5 shrink-0 text-emerald-500" aria-label="juste" /> : null}
+                {v === false ? <XCircle className="mt-1.5 h-5 w-5 shrink-0 text-rose-500" aria-label="pas encore" /> : null}
+              </div>
+            </div>
+          );
+        }
         return (
           <div key={k} className="min-w-0">
             <div className="flex items-center gap-2">
@@ -152,7 +247,7 @@ export default function ReponseExercice({
         );
       })}
 
-      {clavier ? (
+      {clavier && !toutQcm ? (
         <div className="grid grid-cols-6 gap-1" role="group" aria-label="Clavier maths">
           {touchesPourClasse(classe).map((t) => (
             <button

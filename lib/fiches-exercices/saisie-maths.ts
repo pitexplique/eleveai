@@ -47,6 +47,22 @@ export const TOUCHES_MATHS: ToucheMaths[] = [
 
 /** Les touches d'une classe (« 6e », « 3e », « 1re-spe », « cm2 »…). */
 export function touchesPourClasse(classe: string): ToucheMaths[] {
+  // ⭐ 05/12/2026 — LE PRIMAIRE A SON CLAVIER. Une fiche de CE2 proposait
+  // « x π ≤ ≥ ≈ ° » : rien de cela n'est au programme, et les fiches sont la
+  // porte d'entrée du site. Seulement les signes qu'un clavier de téléphone
+  // cache : comparer dès le CP, × et ÷ dès le CE1, la fraction dès le CE2,
+  // les parenthèses au CM.
+  if (/^(cp|ce|cm)/.test(classe)) {
+    const comparer: ToucheMaths[] = [
+      { label: "<", inserer: "<", titre: "Plus petit que" },
+      { label: ">", inserer: ">", titre: "Plus grand que" },
+    ];
+    const garder = (labels: string[]) => TOUCHES_MATHS.filter((t) => labels.includes(t.label));
+    if (classe.startsWith("cp")) return [...comparer, ...garder([";"])];
+    if (classe.startsWith("ce1")) return [...garder(["×", "÷"]), ...comparer, ...garder([";"])];
+    if (classe.startsWith("ce2")) return [...garder(["a⁄b", "×", "÷"]), ...comparer, ...garder([";"])];
+    return [...garder(["a⁄b", "( )", "×", "÷"]), ...comparer, ...garder([";"])];
+  }
   const palier = /^(cp|ce|cm|6e|5e)/.test(classe) ? 1 : /^(4e|3e)/.test(classe) ? 2 : 3;
   const touches = TOUCHES_MATHS.filter((t) => (t.des ?? 1) <= palier);
   // ⭐ STMG (05/11/2026) : ni e ni ln au programme, le seul logarithme est le

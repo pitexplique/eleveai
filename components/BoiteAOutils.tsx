@@ -244,7 +244,10 @@ const STYLE_VARIANTE: Record<NonNullable<Touche["variante"]>, string> = {
 // ⭐ 27/10/2026 — Frédéric : dans le coach simple, « la calculatrice doit être
 // affichée à gauche » (la droite est à « Question suivante »).
 export default function BoiteAOutils({ aGauche }: { aGauche?: boolean } = {}) {
-  const place = aGauche ? "left-5" : "left-1/2 -translate-x-1/2";
+  // ⭐ 05/12/2026 — sur téléphone, le bouton au milieu du bas passait sur les
+  // dessins et les réponses des fiches : il se range dans le coin gauche. À
+  // partir de 640 px il reste centré, comme avant.
+  const place = aGauche ? "left-5" : "left-3 sm:left-1/2 sm:-translate-x-1/2";
   const [open, setOpen] = useState(false);
   const [scientifique, setScientifique] = useState(false);
   const [angleMode, setAngleMode] = useState<AngleMode>("deg");
@@ -367,7 +370,7 @@ export default function BoiteAOutils({ aGauche }: { aGauche?: boolean } = {}) {
         // ⛔ 14/11/2026 — sur téléphone, le bouton flottant cachait un coin de
         // « Valider » du pavé numérique : il s'efface pendant le pavé (sur
         // tablette et ordinateur, il reste).
-        className={`fixed bottom-5 ${place} z-50 flex items-center gap-2 max-sm:[body[data-pave-ouvert]_&]:hidden rounded-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-500 px-5 py-3 text-sm font-black text-white shadow-2xl ring-2 ring-white/50 transition hover:scale-105 print:hidden`}
+        className={`fixed bottom-3 sm:bottom-5 ${place} z-50 flex items-center gap-2 max-sm:[body[data-pave-ouvert]_&]:hidden rounded-full bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-500 px-3.5 py-2.5 sm:px-5 sm:py-3 text-sm font-black text-white shadow-2xl ring-2 ring-white/50 transition hover:scale-105 print:hidden`}
       >
         🧮 <span className="hidden sm:inline">Calculatrice</span>
       </button>

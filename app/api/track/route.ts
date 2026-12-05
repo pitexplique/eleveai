@@ -28,7 +28,7 @@ function toSection(raw: string): string {
 // en français : des robots qui exécutent le JavaScript. Ceux qui se déguisent
 // en navigateur passent encore ; le pays reste donc à lire avec prudence.
 const ROBOT =
-  /bot|bot\/|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|scrape|fetch|python|curl|wget|axios|node-fetch|go-http|java\/|gptbot|claudebot|anthropic|perplexity|bytespider|ccbot|amazonbot|applebot|bingbot|yandex|petalbot|semrush|ahrefs|mj12|dotbot|facebookexternalhit/i;
+  /bot\b|bot\/|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|scrape|fetch|python|curl|wget|axios|node-fetch|go-http|java\/|gptbot|claudebot|anthropic|perplexity|bytespider|ccbot|amazonbot|applebot|bingbot|yandex|petalbot|semrush|ahrefs|mj12|dotbot|facebookexternalhit/i;
 
 export async function POST(req: Request) {
   try {

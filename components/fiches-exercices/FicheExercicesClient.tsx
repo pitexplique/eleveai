@@ -367,6 +367,7 @@ export default function FicheExercicesClient({ fiche }: { fiche: FicheExercicesD
                             idBase={`reponse-${numero}`}
                             clavierMaths={fiche.matiere === "maths"}
                             classe={fiche.classe}
+                            enonce={ex.enonce}
                           />
                         ) : null}
                       </li>
