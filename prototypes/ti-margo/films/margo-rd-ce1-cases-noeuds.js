@@ -5,12 +5,12 @@
    A au milieu d'un carreau, B sur un trait, C là où deux traits se croisent → C. Commentaire : trois lignes de trois cases. Ceinture blanche.
    ============================================================ */
 
-/* La page du cahier : marge rouge, spirale, carreaux (quadrillageRD sans lettres ni nombres) */
+/* La page du cahier : marge rouge (05/12 : à GAUCHE du quadrillage, elle coupait la 1re colonne), spirale, carreaux (quadrillageRD sans lettres ni nombres) */
 function cahierRd5E(c,G,opt={}){ c.fillStyle='#e7f5ff'; c.fillRect(0,0,1056,720);
   c.fillStyle='#fff'; c.beginPath(); c.roundRect(G.x-60,G.y-50,G.cols*G.s+110,G.rows*G.s+100,18); c.fill();
   c.strokeStyle='#adb5bd'; c.lineWidth=5; for(let y=G.y-20;y<G.y+G.rows*G.s+40;y+=46){ c.beginPath(); c.arc(G.x-60,y,14,Math.PI*.5,Math.PI*1.5); c.stroke(); }
   quadrillageRD(c,G,{fond:'#fff',trait:'#74c0fc',lw:3,lettres:false,nombres:false,...opt});
-  c.strokeStyle='#ff8787'; c.lineWidth=4; c.beginPath(); c.moveTo(G.x+G.s*.35,G.y-50); c.lineTo(G.x+G.s*.35,G.y+G.rows*G.s+50); c.stroke(); }
+  c.strokeStyle='#ff8787'; c.lineWidth=4; c.beginPath(); c.moveTo(G.x-28,G.y-50); c.lineTo(G.x-28,G.y+G.rows*G.s+50); c.stroke(); }
 function traitsNoeudRd5E(c,G,i,j,l){ if(l<=0) return; const x=G.x+i*G.s, y=G.y+(G.rows-j)*G.s;
   c.strokeStyle=`rgba(255,212,59,${.85*Math.min(1,l)})`; c.lineWidth=14; c.lineCap='round';
   c.beginPath(); c.moveTo(G.x,y); c.lineTo(G.x+G.cols*G.s,y); c.moveTo(x,G.y); c.lineTo(x,G.y+G.rows*G.s); c.stroke(); }

@@ -21,7 +21,9 @@ function potHautRd6PE(c,x,y,r,type=null,{lueur=0,z=1}={}){ if(z<=0) return; r*=M
   c.beginPath(); c.arc(x,y,r*.42,0,7); c.fill();
   const pts=[[-.3,-.3],[.35,-.15],[-.05,.35],[.3,.38],[-.4,.15]];
   if(type==='citron'){ c.fillStyle='#fcc419'; c.strokeStyle='#e67700'; c.lineWidth=2; for(const [u,v] of pts){ c.beginPath(); c.ellipse(x+u*r,y+v*r,r*.15,r*.11,.5,0,7); c.fill(); c.stroke(); } }
-  if(type==='rose'){ for(const [u,v] of pts){ c.fillStyle='#f06595'; c.beginPath(); c.arc(x+u*r,y+v*r,r*.17,0,7); c.fill(); c.fillStyle='#c2255c'; c.beginPath(); c.arc(x+u*r,y+v*r,r*.07,0,7); c.fill(); } }
+  if(type==='rose'){ /* 05/12 : de GROSSES roses roses à pétales, bien différentes des citrons jaunes */
+    for(const [u,v] of pts){ const fx=x+u*r*.9, fy=y+v*r*.9; c.fillStyle='#f06595'; for(let k=0;k<5;k++){ const a=k*Math.PI*.4; c.beginPath(); c.arc(fx+Math.cos(a)*r*.12,fy+Math.sin(a)*r*.12,r*.13,0,7); c.fill(); }
+      c.fillStyle='#c2255c'; c.beginPath(); c.arc(fx,fy,r*.1,0,7); c.fill(); } }
   if(type==='letchi'){ c.fillStyle='#e03131'; for(const [u,v] of pts) for(const [d,e] of [[0,0],[.1,.08]]){ c.beginPath(); c.arc(x+(u+d)*r,y+(v+e)*r,r*.08,0,7); c.fill(); } } }
 /* THÉO, le pépiniériste : chapeau de paille, tablier vert, un arrosoir */
 function pepinieristeRd6PE(c,x,yBas,s=1,{T=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s); const PEAU='#8d5524';
@@ -84,7 +86,7 @@ FILMS['coordonnees']=function(outils){
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */
       if(T>=tDeuxA) ecrire(c,'deux informations',528,200,66*zoom(T,tDeuxA,.4),CRAIE.blanc);
       if(T>=tColA) ecrire(c,"1. d'abord la colonne :",90,340,54*zoom(T,tColA,.4),CRAIE.jaune,'left');
-      c.font='800 54px "Segoe UI"'; const xL=90+c.measureText("1. d'abord la colonne :").width+26, xN=90+c.measureText('2. puis la ligne :').width+26; /* 04/12 : plus de grand vide */
+      c.font='800 54px "Segoe UI"'; const xL=90+c.measureText("1. d'abord la colonne :").width+14, xN=90+c.measureText('2. puis la ligne :').width+14; /* 04/12 : plus de grand vide */
       if(T>=tLettreA) ecrire(c,'sa lettre',xL,340,54*zoom(T,tLettreA,.4),CRAIE.jaune,'left');
       if(T>=tLigneA) ecrire(c,'2. puis la ligne :',90,480,54*zoom(T,tLigneA,.4),CRAIE.r0,'left');
       if(T>=tNombreA) ecrire(c,'son nombre',xN,480,54*zoom(T,tNombreA,.4),CRAIE.r0,'left');
@@ -117,7 +119,7 @@ FILMS['coordonnees']=function(outils){
       if(enR&&T>=tCol1r) flecheRD(c,rx,ry+40,rx,G.y+4*G.s+20,{u:entreE(T,tCol1r,tB1r),coul:'#e8590c',lw:9});
       if(enR&&T>=tLigne1r) flecheRD(c,rx-40,ry,G.x-30,ry,{u:entreE(T,tLigne1r,tTrois1r),coul:'#1c7ed6',lw:9});
       if(enR&&T>=tBB1r) etiquetteME(c,'B3',rx,G.y-48,46,{z:zoom(T,tBB1r,.45),coul:ROSE,lueur:1});
-      if(enR&&T>=tC1r) etiquetteME(c,'C2',kx+100,G.y-48,40,{z:zoom(T,tC1r,.45),coul:VERT});
+      if(enR&&T>=tC1r) etiquetteME(c,'C2',kx+8,G.y-48,38,{z:zoom(T,tC1r,.45),coul:VERT});
       if(!enR&&T>=tRosierQ1) rondNombreE(c,'?',475,118,36,{z:zoom(T,tRosierQ1,.5),coul:ORANGE});
       tab.maj(); return; }
 
@@ -155,8 +157,7 @@ FILMS['coordonnees']=function(outils){
   qb('Question !'); const phrase2=[qb('Théo plante'),qb('un petit letchi'),phraseE('en D1.',[mot('05-question','en'),tDQ2]),qb.saute(3)&&null,qb('Dans quelle case ?')].filter(Boolean);
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
   const ra=dit('04b-reponse'); ra('Réponse A !'); const rb=dit('05b-reponse'); rb('Réponse C !');
-  const rep1=[ra("Je lis d'abord"),ra('la colonne : B.'),ra('Puis la ligne : trois.'),phraseE('B3.',[tBB1r]),ra.saute(2)&&null,phraseE('C2,',[tC1r]),ra.saute(2)&&null,
-    ra("c'est la place"),ra('du citronnier !')].filter(Boolean);
+  const rep1=[ra("Je lis d'abord"),ra('la colonne : B.'),ra('Puis la ligne : trois.'),(ra.saute(4),(x=>phraseE(`B3. C2, c'est la place`,[tBB1r,tC1r,...x[3]]))(ra("c'est la place"))),ra('du citronnier !')].filter(Boolean);
   const rep2=[rb('Colonne D,'),rb('tout à droite.'),rb('Ligne un,'),rb('tout en bas.'),rb('La case A,'),phraseE(`c'est A4${NBSP}:`,[apres('05b-reponse',"c'est",tCase2r),tA4r]),rb.saute(3)&&null,rb('la lettre et le nombre'),rb('sont échangés !')].filter(Boolean);
   const tA_Q1=mq1('A'), tB_Q1=mq1('B',2), tC_Q1=mq1('C',2);
   const questions=[

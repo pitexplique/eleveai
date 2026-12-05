@@ -109,7 +109,7 @@ FILMS['situer']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:52px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:52px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;} body.repRd2 #carte .q{font-size:42px!important;} body.repRd2 #pause{min-height:0;margin:0;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tFatou0=m0('Fatou'), tGrue0=m0('grue'), tCharges0=m0('charges'), tMarc0=m0('Marc'), tSignes0=m0('signes');
   const m1=(w,n=1)=>mot('01-repere',w,n), tRepere1=m1('repère'), tSeau1=m1('seau'), tDroite1=m1('droite'), tBrouette1=m1('brouette'), tEt1=m1('Et'), tGauche1=m1('gauche'), tSeauB1=m1('seau',2);
@@ -133,21 +133,21 @@ FILMS['situer']=function(outils){
 
     if(T>=q2){ /* question 2 : les briques et la poutre */
       chantierRd2PE(c,{sol:600}); const enR=T>=r2;
-      briquesRd2PE(c,140,600,240,{z:1,lueur:enR&&T>=tRepere2r?1:(!enR&&T>=tGaucheQ2+.4&&T<tOuQ2?1:0)});
-      poutreRd2PE(c,395,600,230,{lueur:enR&&T>=tAlors2r&&T<tRepere2r?1:0});
-      if(!enR&&T>=tGaucheQ2) fl(c,330,380,200,380,entreE(T,tGaucheQ2,tGaucheQ2+.3));
-      if(!enR&&T>=tOuQ2) rondNombreE(c,'?',385,240,50,{z:zoom(T,tOuQ2,.5),coul:ORANGE});
-      if(enR){ if(T>=tGauche2r&&T<tAlors2r){ fl(c,330,380,200,380,1); etiquetteME(c,'à gauche',260,290,44,{coul:ROUGE}); }
-        if(T>=tAlors2r){ fl(c,190,380,320,380,entreE(T,tDroite2r,tDroite2r+.3)); if(T>=tDroite2r) etiquetteME(c,'à droite',260,290,44,{z:zoom(T,tDroite2r,.45),coul:BLEU,lueur:1}); }
-        if(T>=tRepere2r) ecrire(c,'repère',140,628,40*zoom(T,tRepere2r,.4),'#212529'); }
+      briquesRd2PE(c,165,600,220,{z:1,lueur:enR&&T>=tRepere2r?1:(!enR&&T>=tGaucheQ2+.4&&T<tOuQ2?1:0)});
+      poutreRd2PE(c,405,600,205,{lueur:enR&&T>=tAlors2r&&T<tRepere2r?1:0});
+      if(!enR&&T>=tGaucheQ2) fl(c,340,380,200,380,entreE(T,tGaucheQ2,tGaucheQ2+.3));
+      if(!enR&&T>=tOuQ2) rondNombreE(c,'?',405,240,50,{z:zoom(T,tOuQ2,.5),coul:ORANGE});
+      if(enR){ if(T>=tGauche2r&&T<tAlors2r){ fl(c,340,380,200,380,1); etiquetteME(c,'à gauche',165,290,44,{coul:ROUGE}); }
+        if(T>=tAlors2r){ fl(c,200,380,340,380,entreE(T,tDroite2r,tDroite2r+.3)); if(T>=tDroite2r) etiquetteME(c,'à droite',405,290,44,{z:zoom(T,tDroite2r,.45),coul:BLEU,lueur:1}); }
+        if(T>=tRepere2r) ecrire(c,'repère',165,628,40*zoom(T,tRepere2r,.4),'#212529'); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : Marc face à moi lève le bras GAUCHE (à notre droite) */
       chantierRd2PE(c,{sol:620}); const enR=T>=r1;
-      ouvrierRd2PE(c,250,690,1.42,{leve:T>=tLeveQ1?'gauche':null,lueur:enR&&T>=tGauche1r?1:0,T});
+      ouvrierRd2PE(c,170,690,1.42,{leve:T>=tLeveQ1?'gauche':null,lueur:enR&&T>=tGauche1r?1:0,T});
       if(!enR&&T>=tCoteQ1) rondNombreE(c,'?',90,90,46,{z:zoom(T,tCoteQ1,.5),coul:ORANGE});
-      if(enR&&T>=tGauche1r) etiquetteME(c,'sa gauche',420,150,46,{z:zoom(T,tGauche1r,.45),coul:ROSE});
-      if(enR&&T>=tDroite1r){ etiquetteME(c,'ma droite',410,530,46,{z:zoom(T,tDroite1r,.45),coul:BLEU,lueur:1}); fl(c,340,600,490,600,entreE(T,tDroite1r,tDroite1r+.3),BLEU); }
+      if(enR&&T>=tGauche1r) etiquetteME(c,'sa gauche',412,292,44,{z:zoom(T,tGauche1r,.45),coul:ROSE});
+      if(enR&&T>=tDroite1r){ etiquetteME(c,'ma droite',400,480,44,{z:zoom(T,tDroite1r,.45),coul:BLEU,lueur:1}); fl(c,290,570,480,570,entreE(T,tDroite1r,tDroite1r+.3),BLEU); }
       tab.maj(); return; }
 
     if(T>=pl){ /* à sa place : Marc de dos, et moi de dos à côté de lui */
@@ -202,7 +202,7 @@ FILMS['situer']=function(outils){
       phrase:phrase2,pause:pause2,
       choix:[['à gauche<br>des briques',apres('05-question','A',q2+tqb('briques',2))-q2,tqb('briques',3)],['sur les briques',tqb('B'),tqb('briques',4)],['à droite<br>des briques',tqb('C'),tqb('briques',5)]],
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],
-      reponse:[rb('Si les briques'),rb('sont à gauche'),rb('de la poutre,'),rb('alors la poutre'),rb('est à droite'),rb('des briques.'),rb('Quand je change'),rb('de repère,'),rb('le mot change.')],suite:[] }
+      reponse:[rb('Si les briques sont'),rb('à gauche de la poutre,'),rb('alors la poutre est'),rb('à droite des briques.'),rb('Quand je change'),rb('de repère,'),rb('le mot change.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
@@ -211,7 +211,7 @@ FILMS['situer']=function(outils){
     cuts:[finTitre,re,fa,pl,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){
-      const g=gestes(P,T); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
+      { const cl=document.body&&document.body.classList; if(cl&&cl.toggle) cl.toggle('repRd2',T>=r2&&T<ap); } const g=gestes(P,T); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

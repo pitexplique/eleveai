@@ -73,6 +73,10 @@ FILMS['deplacement']=function(outils){
       if(T>=tUn2R){ const [,y3]=R.caseXY(2,2); flecheRD(c,x2-40,y2-10,x2-40,y2-10+(y3-y2)*entreE(T,tUn2R,tUn2R+.4),{coul:BLEU,lw:8}); } }
     const bip=enR&&T>=tBipR?Math.abs(Math.sin((T-tBipR)*9)):0;
     robotRd7E(c,x,y,G.s*1.12,{lueur:enR&&T>=tBipR?1:0,bip});
+    /* 05/12 : le comptage écrit sur le tapis, au mot de la voix : « un, deux » vers la droite, puis « un » vers le haut */
+    if(enR){ const pn={coul:ROSE,fond:'rgba(255,255,255,.95)'};
+      [[tUnR,1,'1'],[tDeuxR,2,'2']].forEach(([t,i,s])=>{ if(T>=t){ const [xn,yn]=R.caseXY(i,1); rondNombreE(c,s,xn,yn+G.s*.12,24,{...pn,z:zoom(T,t,.5)}); } });
+      if(T>=tUn2R){ const [xn,yn]=R.caseXY(2,1); rondNombreE(c,'1',xn-G.s*.32-30,yn-G.s*.5,24,{...pn,z:zoom(T,tUn2R,.5)}); } }
     if(!enR&&T>=tOuQ) rondNombreE(c,'?',528,80,52,{z:zoom(T,tOuQ,.5),coul:ORANGE});
     if(enR&&T>=tBipR) ecrire(c,`Bip bip${NBSP}!`,528,85,64*zoom(T,tBipR,.4),ROSE);
     tab.maj();

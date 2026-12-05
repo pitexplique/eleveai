@@ -170,7 +170,7 @@ FILMS['cases-noeuds']=function(outils){
       phrase:phrase1,pause:pause1,
       choix:[['',tAQ1-q1,tAQ1-q1],['',tBQ1-q1,tBQ1-q1],['',tCQ1-q1,tCQ1-q1]],
       tete:[[r1+.1,'Réponse '],[tB1,'B !']],
-      reponse:[ra('La perle B est là où'),ra('deux traits'),ra('se croisent :'),ra("c'est un nœud."),ra('La A est dans une case.'),ra('La C est sur un trait,'),ra('mais pas sur un croisement.')],suite:[] },
+      reponse:[ra('La perle B est là'),ra('où deux traits'),ra('se croisent :'),ra("c'est un nœud."),ra('La A est dans une case.'),ra('La C est sur un trait,'),ra('mais pas'),ra('sur un croisement.')],suite:[] },
     { qc:'05-question',rc:'05b-reponse',finR:fin('05b-reponse')+.8,cpt:fin('05-question')+.1,rebours:8,bonne:0,tBon:tA2-r2,
       phrase:phrase2,pause:pause2,
       choix:[['8',apres('05-question','A',tCombienQ2)-q2,tqb('huit')],['6',tqb('B'),tqb('six')],['10',tqb('C'),tqb('dix')]],

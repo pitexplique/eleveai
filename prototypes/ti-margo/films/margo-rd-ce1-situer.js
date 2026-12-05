@@ -37,6 +37,12 @@ function faceRd2E(c,x,yBas,s,{leve=null,lueur=0,T=0,style='mamie'}={}){ c.save()
   c.fillStyle='rgba(250,82,82,.35)'; c.beginPath(); c.arc(-22,-274,7,0,7); c.arc(22,-274,7,0,7); c.fill();
   c.restore(); }
 
+/* 05/12 : une seule étiquette sur deux lignes (comme etiquetteME : fond crème, bord gris) */
+function etiquette2Rd2E(c,l1,l2,x,y,taille,{coul='#212529',z=1}={}){ if(z<=0) return; const t=taille*Math.min(1.15,z); c.save(); c.font=`800 ${Math.round(t)}px "Segoe UI"`;
+  const w=Math.max(c.measureText(l1).width,c.measureText(l2).width)+t*.8, h=t*2.5;
+  c.fillStyle='#fff9db'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,t*.28); c.fill(); c.stroke();
+  c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; c.fillText(l1,x,y-t*.55); c.fillText(l2,x,y+t*.6); c.restore(); }
+
 FILMS['situer']=function(outils){
   const NBSP=' ';
   const DUR={'00-accroche':7.54,'01-question':13.7,'01b-reponse':7.915,'02-commentaire':10.315,'03-abonne':6.1};
@@ -71,7 +77,7 @@ FILMS['situer']=function(outils){
       if(T>=tTourneeR) etiquetteME(c,'face à moi',870,110,54,{z:zoom(T,tTourneeR,.45)});
       if(T>=tDroiteR) etiquetteME(c,'sa droite',170,90,52,{z:zoom(T,tDroiteR,.45),coul:ROSE});
       if(T>=tGaucheR){ flecheRD(c,330,560,120,560,{u:entreE(T,tGaucheR,tGaucheR+.3),coul:BLEU}); etiquetteME(c,'ma gauche',200,470,52,{z:zoom(T,tGaucheR,.45),coul:BLEU,lueur:1}); }
-      if(T>=tCoucouR){ etiquetteME(c,'Coucou,',885,300,54,{z:zoom(T,tCoucouR,.45),coul:ORANGE}); etiquetteME(c,`mamie${NBSP}!`,885,375,54,{z:zoom(T,tCoucouR,.45),coul:ORANGE}); }
+      if(T>=tCoucouR) etiquette2Rd2E(c,'Coucou,',`mamie${NBSP}!`,885,338,54,{z:zoom(T,tCoucouR,.45),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=q){ /* la question : mamie en grand, la main droite levée */

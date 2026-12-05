@@ -62,7 +62,7 @@ FILMS['assemblages']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;} body.repRd4 #carte .q{font-size:44px!important;margin-bottom:6px;} body.repRd4 #pause{min-height:0;margin:0;} body.repRd4 #carte .choix{min-height:64px;margin:6px 10px;} body.repRd4 .choix b{width:62px;height:62px;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tHugo0=m0('Hugo'), tTaille0=m0('taille'), tBlocs0=m0('blocs'), tMurets0=m0('murets');
   const m1=(w,n=1)=>mot('01-cube-pave',w,n), tCube1=m1('cube'), tCarrees1=m1('carrées'), tPareilles1=m1('pareilles'), tPave1=m1('pavé'), tLong1=m1('long'), tBrique1=m1('brique');
@@ -94,11 +94,11 @@ FILMS['assemblages']=function(outils){
       if(enR){ [[tTrois2r,'3',0],[tDeux2r,'2',1],[tUn2r,'1',2]].forEach(([t,s,j])=>{ if(T>=t) ecrire(c,s,150,270-52*j-26,42*zoom(T,t,.4),ROSE); }); }
       const CA=[[0,0],[1,0],[2,0],[0,1],[1,1],[1,2]], CC=[[0,0],[1,0],[2,0],[0,1],[0,2]];
       const blink=T>=tHaut2r&&T<tSurC2r?(Math.sin(T*12)>0?1:.3):0;
-      cubesRD(c,-4,570,50,CA.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tAQ2-.2,.4),lueurs:CA.map((q,k)=>k===5?blink:0)});
-      cubesRD(c,180,570,50,MODELE.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tBQ2-.2,.4),lueurs:MODELE.map(()=>enR&&T>=tB2&&T<tCompare2r+.6?1:0)});
-      cubesRD(c,364,570,50,CC.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tCQ2-.2,.4),manque:enR&&T>=tManque2r?[[1,1]]:[]});
-      if(enR&&T>=tManque2r){ c.fillStyle=`rgba(255,212,59,${.5*entreE(T,tManque2r,tManque2r+.4)})`; c.fillRect(364+50,570-100,50,50); }
-      [[tAQ2,'A',71],[tBQ2,'B',255],[tCQ2,'C',439]].forEach(([t,l,x])=>{ if(T>=t) rondNombreE(c,l,x,630,34,{z:zoom(T,t,.5),coul:l==='B'&&enR&&T>=tB2?VERT:'#e8590c'}); });
+      cubesRD(c,22,570,46,CA.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tAQ2-.2,.4),lueurs:CA.map((q,k)=>k===5?blink:0)});
+      cubesRD(c,198,570,46,MODELE.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tBQ2-.2,.4),lueurs:MODELE.map(()=>enR&&T>=tB2&&T<tCompare2r+.6?1:0)});
+      cubesRD(c,374,570,46,CC.map(([i,j])=>[i,j,'#e9c46a']),{z:zoom(T,tCQ2-.2,.4),manque:enR&&T>=tManque2r?[[1,1]]:[]});
+      if(enR&&T>=tManque2r){ c.fillStyle=`rgba(255,212,59,${.5*entreE(T,tManque2r,tManque2r+.4)})`; c.fillRect(374+46,570-92,46,46); }
+      [[tAQ2,'A',91],[tBQ2,'B',267],[tCQ2,'C',443]].forEach(([t,l,x])=>{ if(T>=t) rondNombreE(c,l,x,630,34,{z:zoom(T,t,.5),coul:l==='B'&&enR&&T>=tB2?VERT:'#e8590c'}); });
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : un muret de trois étages de quatre cubes */
@@ -149,7 +149,7 @@ FILMS['assemblages']=function(outils){
   }
 
   const qa=dit('04-question'), qb=dit('05-question');
-  qa('Question !'); const phrase1=[qa('Hugo construit un muret :'),qa('trois étages'),qa('de quatre cubes.'),qa('Combien de cubes en tout ?')];
+  qa('Question !'); const phrase1=[qa('Hugo construit'),qa('un muret :'),qa('trois étages'),qa('de quatre cubes.'),qa('Combien de cubes'),qa('en tout ?')];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa('et choisis !')];
   qb('Question !'); const phrase2=[qb('Quelle construction'),qb('est pareille'),qb('au modèle ?')];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb('et choisis !')];
@@ -175,7 +175,7 @@ FILMS['assemblages']=function(outils){
     cuts:[finTitre,cp,mo,et,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){
-      const g=gestes(P,T); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
+      { const cl=document.body&&document.body.classList; if(cl&&cl.toggle) cl.toggle('repRd4',T>=r2&&T<ap); } const g=gestes(P,T); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});

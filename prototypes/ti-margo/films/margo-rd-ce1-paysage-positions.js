@@ -175,7 +175,7 @@ FILMS['positions']=function(outils){
       if(!enR&&T>=tOuQ2) rondNombreE(c,'?',480,130,46,{z:zoom(T,tOuQ2,.5),coul:ORANGE});
       if(enR){ if(T>=tGauche2r){ flecheD(c,180,360,60,360,entreE(T,tGauche2r,tGauche2r+.3)); ecrire(c,'gauche',105,300,50*zoom(T,tGauche2r,.4),ROUGE); }
         if(T>=tDroite2r) ecrire(c,'à droite',430,Y-132,40*zoom(T,tDroite2r,.4),BLEU);
-        if(T>=tSur2r) ecrire(c,'sur',300,Y-238,48*zoom(T,tSur2r,.4),BLEU); }
+        if(T>=tSur2r) ecrire(c,'sur',262,Y-238,48*zoom(T,tSur2r,.4),BLEU); }
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : la boîte de ciseaux posée SUR le panier */

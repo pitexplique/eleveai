@@ -137,7 +137,7 @@ FILMS['plan']=function(outils){
       const pts=[ctr(0,0),ctr(0,1),ctr(0,2)];
       cheminRd3PE(c,pts,T>=tNouv1?2*entreE(T,tNouv1,tNouv1+1.2):0,{coul:'#e8590c',raccourci:.3});
       if(enR){ const v=2*entreE(T,tSuis1r,tBout1r+.3), k=Math.min(1,Math.floor(v)), w=v-k, a=pts[k], b=pts[Math.min(2,k+1)];
-        veloHautRd3PE(c,a[0]+(b[0]-a[0])*w-34,a[1]+(b[1]-a[1])*w,24); }
+        veloHautRd3PE(c,a[0]+(b[0]-a[0])*w-34,a[1]+(b[1]-a[1])*w-36,24); }
       if(!enR&&T>=tOuQ1) rondNombreE(c,'?',470,112,40,{z:zoom(T,tOuQ1,.5),coul:ORANGE});
       tab.maj(); return; }
 

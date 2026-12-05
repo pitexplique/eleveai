@@ -43,7 +43,7 @@ FILMS['coordonnees']=function(outils){
       const [x,y]=R.caseXY(1,4); if(T>=tEtoileC-.2) etoileRd6E(c,x,y,48*Math.min(1.15,zoom(T,tEtoileC-.2,.4)));
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,100,32,50*zoom(T,tToiC,.4),ROSE);
       /* 04/12 relecture HD : le numéro au-dessus, le mot en plus grand, loin du bord */
-      if(T>=tColC){ rondNombreE(c,'1',960,175,30,{z:zoom(T,tColC,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'colonne',960,245,40,{z:zoom(T,tColC,.45),coul:'#e8590c'}); }
+      if(T>=tColC){ rondNombreE(c,'1',945,175,30,{z:zoom(T,tColC,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'colonne',945,245,40,{z:zoom(T,tColC,.45),coul:'#e8590c'}); }
       if(T>=tLigneC){ rondNombreE(c,'2',960,335,30,{z:zoom(T,tLigneC,.5),coul:BLEU,fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'ligne',960,405,40,{z:zoom(T,tLigneC,.45),coul:BLEU}); }
       if(T>=tEtoileC) rondNombreE(c,'?',960,540,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
       tab.maj(); return; }
@@ -55,7 +55,7 @@ FILMS['coordonnees']=function(outils){
     const [bx,by]=R.caseXY(3,2);
     if(T>=tBateau0-.2) bateauRd6E(c,bx,by,G.s*1.1,{lueur:enR&&T>=tDD&&T<tToucheR?1:0});
     if(T<q&&T>=tCousine0){ /* la cousine, derrière sa propre grille (un écran levé) */
-      c.save(); c.translate(-10,40); c.scale(.8,.8);
+      c.save(); c.translate(-30,40); c.scale(.8,.8); /* 05/12 : 20 px plus à gauche, la pancarte collait aux numéros 4 et 3 */
       c.fillStyle='#ffa8a8'; c.beginPath(); c.roundRect(40,200,200,240,16); c.fill(); c.fillStyle='#c68642'; c.beginPath(); c.arc(140,160,48,0,7); c.fill();
       c.fillStyle='#212529'; c.beginPath(); c.arc(140,150,50,Math.PI*1.05,Math.PI*1.95); c.closePath(); c.fill(); c.beginPath(); c.arc(92,170,16,0,7); c.arc(188,170,16,0,7); c.fill();
       c.beginPath(); c.arc(124,160,5,0,7); c.arc(156,160,5,0,7); c.fill(); c.fillStyle='#1c7ed6'; c.fillRect(30,260,220,190); c.fillStyle='#fff'; c.font='800 34px "Segoe UI"'; c.textAlign='center'; c.fillText('?',140,360); c.restore(); }
