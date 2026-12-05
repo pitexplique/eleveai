@@ -34,7 +34,7 @@ const libres = OFFRE.libres.join(", ").replace(/, ([^,]*)$/, " et $1");
 
 const SANS_COMPTE = [
   `${n} questions par jour, au coach`,
-  "Un seul compteur : coach, exercices interactifs, calcul rapide, automatismes, QCM",
+  "Les fiches d'exercices ne sont pas comptées",
   `Toujours libres : ${libres}`,
 ];
 
