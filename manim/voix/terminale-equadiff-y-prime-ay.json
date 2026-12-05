@@ -1,0 +1,17 @@
+{
+  "00-garde": "Résoudre y prime égale a y. Quelles fonctions ont une dérivée proportionnelle à elles-mêmes ?",
+  "01-situation": "Voici Nora. Elle est analyste en cybersécurité. Un virus informatique se propage dans un réseau. Plus il y a d'ordinateurs infectés, plus ils en infectent d'autres. À chaque instant, la vitesse de propagation, en ordinateurs par heure, vaut la moitié du nombre d'ordinateurs déjà touchés.",
+  "02-idee": "Traduisons. On note y de t le nombre d'ordinateurs infectés au bout de t heures. La vitesse, c'est la dérivée, y prime. Elle vaut la moitié de y : y prime égale 0,5 y. L'inconnue n'est pas un nombre : c'est une fonction. On cherche toutes les fonctions dont la dérivée vaut 0,5 fois elles-mêmes.",
+  "03-theoreme": "Le théorème. Les solutions de y prime égale a y sont les fonctions x donne C fois e puissance a x, où C est un réel quelconque. Il y en a une infinité : une pour chaque valeur de C. Vérifions : la dérivée de C e puissance a x, c'est C fois a fois e puissance a x, soit a fois y.",
+  "04-question": "Question ! Quelles sont les solutions de y prime égale moins 2 y ? A : C fois e puissance 2x. B : C fois e puissance moins 2x. C : moins 2 fois e puissance x. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B. Ici a égale moins 2 : les solutions sont C fois e puissance moins 2x. La réponse A perd le signe moins. La réponse C met a devant, au lieu de le mettre dans l'exposant.",
+  "05-appliquer": "Revenons à Nora. y prime égale 0,5 y : ici a égale 0,5. Donc y de t égale C fois e puissance 0,5 t. Au départ, 100 ordinateurs sont touchés : en t égale 0, e puissance 0 vaut 1, donc C égale 100. Au bout de 2 heures, y de 2 égale 100 fois e, environ 272 ordinateurs.",
+  "06-piege": "Voilà le piège ! On lit a seulement quand y prime est seul. Dans 3 y prime égale y, on divise d'abord par 3 : y prime égale un tiers de y. Donc a vaut un tiers, pas 3. Et dans y prime plus 4 y égale 0, on fait passer 4 y de l'autre côté : y prime égale moins 4 y, donc a égale moins 4.",
+  "07-question": "Question ! Quelles sont les solutions de 2 y prime moins 5 y égale 0 ? A : C fois e puissance 5x. B : C fois e puissance moins 2,5 x. C : C fois e puissance 2,5 x. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. On isole y prime : 2 y prime égale 5 y, donc y prime égale 2,5 y. Ici a égale 2,5 : les solutions sont C fois e puissance 2,5 x. La réponse A oublie de diviser par 2. La réponse B se trompe de signe en faisant passer 5 y.",
+  "08-rediger": "Au bac, trois lignes. Un : on écrit l'équation sous la forme y prime égale a y, et on donne a. Deux : on cite le cours : les solutions sont les fonctions x donne C e puissance a x. Trois : on précise que C est un réel quelconque.",
+  "09-defi": "À toi de jouer ! Résous y prime égale moins 0,5 y. Puis trouve la solution qui vaut 4 en 0. Mets pause, et cherche !",
+  "09b-correction": "Correction. Ici a égale moins 0,5 : les solutions sont C fois e puissance moins 0,5 x. En 0, e puissance 0 vaut 1, donc la solution vaut C. On veut 4 : C égale 4. La solution est 4 fois e puissance moins 0,5 x. Elle décroît, car a est négatif.",
+  "10-finale": "Ce que tu as appris. Les solutions de y prime égale a y sont les fonctions C fois e puissance a x, avec C réel. On isole y prime avant de lire a. Et si a est positif, les solutions s'éloignent de 0 ; s'il est négatif, elles s'en rapprochent.",
+  "11-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

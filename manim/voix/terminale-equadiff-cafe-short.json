@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Tous les cafés du monde, chauds ou tièdes, finissent à la même température. Laquelle ? Et pourquoi ?",
+  "01-image": "Le café refroidit d'autant plus vite qu'il est plus chaud que la pièce. En équations : thêta prime égale moins 0,1 fois, thêta moins 20. La pièce est à 20 degrés. Regarde les courbes : le café à 80 degrés, celui à 50, tous se couchent sur la même droite, thêta égale 20. C'est la solution constante : à 20 degrés, la dérivée est nulle, le café ne bouge plus.",
+  "02-question": "Question ! Une soupe à 90 degrés, dans la même pièce. Vers quelle température tend-elle ? A : 20 degrés. B : 0 degré. C : 90 degrés. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A. 20 degrés, comme tous les cafés : c'est la température de la pièce, la solution constante de l'équation. La réponse B croit que tout finit à 0. La réponse C oublie que la soupe refroidit.",
+  "03-commentaire": "Et une boisson glacée à 5 degrés, dans cette pièce : elle monte ou elle descend ? Et vers combien ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

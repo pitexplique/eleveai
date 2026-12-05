@@ -1,0 +1,182 @@
+﻿00-accroche	0.1014375	Tous
+00-accroche	0.2764375	les
+00-accroche	0.4164375	cafés
+00-accroche	0.8364375	du
+00-accroche	0.9714375	monde
+00-accroche	1.5664375	chauds
+00-accroche	1.8214375	ou
+00-accroche	1.9064375	tièdes
+00-accroche	2.5564375	finissent
+00-accroche	3.1064375	à
+00-accroche	3.1714375	la
+00-accroche	3.3114375	même
+00-accroche	3.5514375	température
+00-accroche	5.4014375	Laquelle
+00-accroche	6.9114375	Et
+00-accroche	7.0464375	pourquoi
+01-image	0.1014375	Le
+01-image	0.3264375	café
+01-image	0.7464375	refroidit
+01-image	1.3264375	d'autant
+01-image	1.7114375	plus
+01-image	1.9464375	vite
+01-image	2.1914375	qu'il
+01-image	2.4414375	est
+01-image	2.5314375	plus
+01-image	2.8114375	chaud
+01-image	3.0514375	que
+01-image	3.2014375	la
+01-image	3.3314375	pièce
+01-image	4.7314375	En
+01-image	4.8714375	équations
+01-image	5.8064375	thêta
+01-image	6.2164375	prime
+01-image	6.5414375	égale
+01-image	6.8714375	moins
+01-image	7.1314375	0,1 
+01-image	7.4864375	0,1 
+01-image	7.9464375	0,1 
+01-image	8.0464375	fois
+01-image	8.6114375	thêta
+01-image	9.0764375	moins
+01-image	9.3414375	20
+01-image	10.4914375	La
+01-image	10.7014375	pièce
+01-image	11.1164375	est
+01-image	11.2214375	à
+01-image	11.3714375	20 degrés
+01-image	11.5664375	20 degrés
+01-image	12.9314375	Regarde
+01-image	13.4764375	les
+01-image	13.6164375	courbes
+01-image	14.2914375	le
+01-image	14.4814375	café
+01-image	14.9464375	à
+01-image	15.0464375	80 degrés
+01-image	15.5964375	80 degrés
+01-image	16.2714375	celui
+01-image	16.7614375	à
+01-image	16.8514375	50
+01-image	17.7464375	tous
+01-image	17.9514375	se
+01-image	18.1664375	couchent
+01-image	18.4964375	sur
+01-image	18.7414375	la
+01-image	18.8814375	même
+01-image	19.1364375	droite
+01-image	19.8714375	thêta
+01-image	20.2864375	égale
+01-image	20.6264375	20
+01-image	21.7714375	C'est
+01-image	22.0164375	la
+01-image	22.1664375	solution
+01-image	22.8114375	constante
+01-image	23.7314375	à
+01-image	23.8164375	20 degrés
+01-image	24.0064375	20 degrés
+01-image	24.6814375	la
+01-image	24.8664375	dérivée
+01-image	25.3764375	est
+01-image	25.4514375	nulle
+01-image	26.0064375	le
+01-image	26.1964375	café
+01-image	26.6164375	ne
+01-image	26.7664375	bouge
+01-image	27.0364375	plus
+02-question	0.1014375	Question
+02-question	1.6314375	Une
+02-question	1.8614375	soupe
+02-question	2.2114375	à
+02-question	2.2964375	90 degrés
+02-question	2.9764375	90 degrés
+02-question	3.6514375	dans
+02-question	3.8264375	la
+02-question	3.9614375	même
+02-question	4.2214375	pièce
+02-question	5.6214375	Vers
+02-question	5.9064375	quelle
+02-question	6.1414375	température
+02-question	6.9064375	tend-elle
+02-question	8.3164375	A
+02-question	8.6664375	20 degrés
+02-question	8.9164375	20 degrés
+02-question	10.2814375	B
+02-question	10.7314375	0 degré
+02-question	11.0514375	0 degré
+02-question	12.4114375	C
+02-question	12.9364375	90 degrés
+02-question	13.6864375	90 degrés
+02-question	15.0514375	Mets
+02-question	15.2614375	pause
+02-question	15.8914375	et
+02-question	16.0014375	choisis
+02b-reponse	0.1014375	Réponse
+02b-reponse	0.6614375	A
+02b-reponse	0.7514375	20 degrés
+02b-reponse	0.9464375	20 degrés
+02b-reponse	1.6164375	comme
+02b-reponse	1.9164375	tous
+02b-reponse	2.0864375	les
+02b-reponse	2.2264375	cafés
+02b-reponse	2.9164375	c'est
+02b-reponse	3.1364375	la
+02b-reponse	3.2814375	température
+02b-reponse	4.0464375	de
+02b-reponse	4.1714375	la
+02b-reponse	4.3064375	pièce
+02b-reponse	5.0264375	la
+02b-reponse	5.2114375	solution
+02b-reponse	5.8864375	constante
+02b-reponse	6.4814375	de
+02b-reponse	6.6464375	l'équation
+02b-reponse	8.2664375	La
+02b-reponse	8.4764375	réponse
+02b-reponse	8.9314375	B
+02b-reponse	9.1514375	croit
+02b-reponse	9.4814375	que
+02b-reponse	9.6764375	tout
+02b-reponse	9.8564375	finit
+02b-reponse	10.2664375	à
+02b-reponse	10.3564375	0
+02b-reponse	11.6764375	La
+02b-reponse	11.8864375	réponse
+02b-reponse	12.3664375	C
+02b-reponse	12.6214375	oublie
+02b-reponse	12.9664375	que
+02b-reponse	13.1264375	la
+02b-reponse	13.2714375	soupe
+02b-reponse	13.5814375	refroidit
+03-commentaire	0.1014375	Et
+03-commentaire	0.2314375	une
+03-commentaire	0.4014375	boisson
+03-commentaire	0.8664375	glacée
+03-commentaire	1.3614375	à
+03-commentaire	1.4564375	5 degrés
+03-commentaire	1.7764375	5 degrés
+03-commentaire	2.4464375	dans
+03-commentaire	2.6314375	cette
+03-commentaire	2.9014375	pièce
+03-commentaire	3.6214375	elle
+03-commentaire	3.7914375	monte
+03-commentaire	4.1164375	ou
+03-commentaire	4.2364375	elle
+03-commentaire	4.3914375	descend
+03-commentaire	5.7664375	Et
+03-commentaire	5.9014375	vers
+03-commentaire	6.1514375	combien
+03-commentaire	7.5664375	Réponds
+03-commentaire	8.0164375	en
+03-commentaire	8.1414375	commentaire
+04-abonne	0.1014375	Entraîne-toi
+04-abonne	0.8764375	sur
+04-abonne	1.1464375	éleveai
+04-abonne	1.5864375	point
+04-abonne	1.8964375	f
+04-abonne	2.1364375	r
+04-abonne	2.6464375	ou
+04-abonne	2.7364375	sur
+04-abonne	3.0064375	YouTube
+04-abonne	3.8064375	éleveai
+04-abonne	4.2714375	neuf
+04-abonne	4.5064375	sept
+04-abonne	4.8164375	quatre
