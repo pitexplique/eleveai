@@ -18,6 +18,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { lienVideo } from "@/lib/videos/lienVideo";
+import EtapesMachine from "@/components/simulateurs/EtapesMachine";
 import DefisSimulateur, { type DefiSimulateur } from "@/components/simulateurs/DefisSimulateur";
 
 const CHUTE_TAKAMAKA_M = 500;
@@ -240,19 +241,19 @@ function BarrageAnime({
         ))}
 
         {/* La graduation d'altitude (m), à gauche */}
-        <text x="40" y="50" fill="#93bfa9" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">ALTITUDE</text>
+        <text x="40" y="50" fill="#93bfa9" fontSize="11.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">ALTITUDE</text>
         <line x1="62" y1={Y_HAUT - 6} x2="62" y2={Y_BAS} stroke="#93bfa9" strokeWidth="2" />
         {[0, 100, 200, 300, 400, 500].map((a) => (
           <g key={a}>
             <line x1="56" y1={yDeAlt(a)} x2="68" y2={yDeAlt(a)} stroke="#93bfa9" strokeWidth="2" />
-            <text x="53" y={yDeAlt(a) + 3.5} fill="#93bfa9" fontSize="10" textAnchor="end" fontFamily="monospace">{a} m</text>
+            <text x="53" y={yDeAlt(a) + 3.5} fill="#93bfa9" fontSize="12" textAnchor="end" fontFamily="monospace">{a} m</text>
           </g>
         ))}
 
         {/* La rivière, au fond de la vallée */}
         <path d="M380,302 L820,302" fill="none" stroke="#134c5c" strokeWidth="10" />
         <path d="M380,302 L820,302" fill="none" stroke="#5bc8dd" strokeWidth="4" className="b-flux-lent" />
-        <text x="816" y="324" fill="#5bc8dd" fontSize="10" fontWeight="700" textAnchor="end" fontFamily="monospace">LA RIVIÈRE · l&apos;eau rendue, intacte</text>
+        <text x="816" y="324" fill="#5bc8dd" fontSize="12" fontWeight="700" textAnchor="end" fontFamily="monospace">LA RIVIÈRE · l&apos;eau rendue, intacte</text>
 
         {/* Les lignes d'altitude des deux points + la chute sur la graduation */}
         {xPrise !== null && (
@@ -338,7 +339,7 @@ function BarrageAnime({
         <path d="M724,200 L724,280 M712,212 L736,212 M714,226 L734,226" stroke="#93bfa9" strokeWidth="2.5" />
         <path d="M776,128 L776,170 M764,138 L788,138 M766,150 L786,150" stroke="#93bfa9" strokeWidth="2.5" />
         <circle cx="776" cy="108" r="14" fill="#f2d43b" className={marche ? "b-ampoule" : undefined} opacity={marche ? undefined : 0.15} />
-        <text x="770" y="84" fill="#f2d43b" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">L&apos;ÎLE S&apos;ALLUME</text>
+        <text x="770" y="84" fill="#f2d43b" fontSize="12.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">L&apos;ÎLE S&apos;ALLUME</text>
 
         {/* Les pastilles A → H — la grammaire des schémas de manuel (idée de
             Frédéric, 19/07, d'après une coupe légendée) : on apprend aussi à
@@ -359,7 +360,7 @@ function BarrageAnime({
         ).map(([lettre, x, y]) => (
           <g key={lettre} style={{ pointerEvents: "none" }}>
             <circle cx={x} cy={y} r="9" fill="#f2d43b" />
-            <text x={x} y={y + 3.5} fill="#081510" fontSize="11" fontWeight="800" textAnchor="middle" fontFamily="monospace">{lettre}</text>
+            <text x={x} y={y + 3.5} fill="#081510" fontSize="12.5" fontWeight="800" textAnchor="middle" fontFamily="monospace">{lettre}</text>
           </g>
         ))}
 
@@ -540,6 +541,17 @@ export default function SimulateurBarrageClient() {
         className="mx-auto max-w-5xl px-4 py-5 sm:px-6"
         style={modeClasse ? ({ zoom: 1.35 } as React.CSSProperties) : undefined}
       >
+        {/* 05/12 — la marche à suivre, comme le cyclone (le préféré des élèves). */}
+        <EtapesMachine
+          couleurs={COULEURS_DEFIS}
+          etapes={[
+            { texte: "Place la prise d'eau et la centrale sur la montagne", faite: xPrise !== X_PRISE_TAKAMAKA || xCentrale !== X_CENTRALE_TAKAMAKA },
+            { texte: "Lis la chute et l'énergie, sous le dessin", faite: xPrise !== X_PRISE_TAKAMAKA || xCentrale !== X_CENTRALE_TAKAMAKA },
+            { texte: "Règle le débit d'eau", faite: debit !== 3 },
+            { texte: "Relève les défis, en bas", faite: false },
+          ]}
+        />
+
         {/* La commande : le débit turbiné */}
         <div className="rounded border border-[#1e3f2f] bg-[#0f241a] p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -629,6 +641,31 @@ export default function SimulateurBarrageClient() {
           </p>
         </div>
 
+        {/* Les sorties du jour — 05/12 : remontées juste sous le dessin (elles étaient plusieurs écrans plus bas, l'élève agissait sans voir le résultat). */}
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded border-2 border-[#f2d43b] bg-[#0f241a] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#93bfa9]">⚡ Puissance</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#f2d43b]">{fr(mw, mw < 10 ? 1 : 0)} MW</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#c9dfd2]">
+              {fr(kw)} kW — de quoi allumer {fr(leds)} ampoules LED
+            </p>
+          </div>
+          <div className="rounded border-2 border-[#7fb069] bg-[#0f241a] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#93bfa9]">🏠 Familles</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#7fb069]">{fr(familles)}</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#c9dfd2]">
+              une journée de courant chacune (10 kWh) si la rivière tient 24 h
+            </p>
+          </div>
+          <div className="rounded border-2 border-[#5bc8dd] bg-[#0f241a] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#93bfa9]">💧 L&apos;eau rendue</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#5bc8dd]">100 %</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#c9dfd2]">
+              l&apos;eau turbinée retourne à la rivière — on emprunte sa chute, pas sa vie
+            </p>
+          </div>
+        </div>
+
         {/* La chaîne de l'énergie */}
         <div className="mt-3 space-y-3">
           <Etape
@@ -663,31 +700,6 @@ export default function SimulateurBarrageClient() {
             pct={(kw / KW_A_FOND) * 100}
             couleur="#f2d43b"
           />
-        </div>
-
-        {/* Les sorties du jour */}
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded border-2 border-[#f2d43b] bg-[#0f241a] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#93bfa9]">⚡ Puissance</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#f2d43b]">{fr(mw, mw < 10 ? 1 : 0)} MW</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#c9dfd2]">
-              {fr(kw)} kW — de quoi allumer {fr(leds)} ampoules LED
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#7fb069] bg-[#0f241a] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#93bfa9]">🏠 Familles</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#7fb069]">{fr(familles)}</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#c9dfd2]">
-              une journée de courant chacune (10 kWh) si la rivière tient 24 h
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#5bc8dd] bg-[#0f241a] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#93bfa9]">💧 L&apos;eau rendue</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#5bc8dd]">100 %</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#c9dfd2]">
-              l&apos;eau turbinée retourne à la rivière — on emprunte sa chute, pas sa vie
-            </p>
-          </div>
         </div>
 
         {/* Les maths du barrage, affichées */}

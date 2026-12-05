@@ -25,6 +25,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { lienVideo } from "@/lib/videos/lienVideo";
+import EtapesMachine from "@/components/simulateurs/EtapesMachine";
 import DefisSimulateur, { type DefiSimulateur } from "@/components/simulateurs/DefisSimulateur";
 
 const TERRAIN_FOOT_M2 = 7140;
@@ -215,14 +216,14 @@ function LagonAnime({
           opacity="0.45"
           className="l-houle"
         />
-        <text x="70" y="150" fill="#8fc6cf" fontSize="10" fontWeight="700" fontFamily="monospace">LE LARGE</text>
-        <text x="70" y="163" fill="#8fc6cf" fontSize="9.5" fontFamily="monospace">la houle prend son élan</text>
+        <text x="70" y="150" fill="#8fc6cf" fontSize="12" fontWeight="700" fontFamily="monospace">LE LARGE</text>
+        <text x="70" y="163" fill="#8fc6cf" fontSize="11.5" fontFamily="monospace">la houle prend son élan</text>
 
         {/* B · La pente externe (le jardin de corail) */}
         <path d="M262,246 l-5,-14 m5,14 l6,-13 m-6,13 l0,-17" stroke="#ff7a6b" strokeWidth="3" strokeLinecap="round" className="l-corail" />
         <path d="M282,206 l-5,-12 m5,12 l6,-11" stroke="#f2a65a" strokeWidth="3" strokeLinecap="round" className="l-corail" />
-        <text x="120" y="248" fill="#8fc6cf" fontSize="9.5" fontFamily="monospace">~8 000 ans de travail</text>
-        <text x="120" y="260" fill="#8fc6cf" fontSize="9.5" fontFamily="monospace">des polypes</text>
+        <text x="120" y="248" fill="#8fc6cf" fontSize="11.5" fontFamily="monospace">~8 000 ans de travail</text>
+        <text x="120" y="260" fill="#8fc6cf" fontSize="11.5" fontFamily="monospace">des polypes</text>
 
         {/* C · La crête : la vague déferle — l'écume explose */}
         {/* La crête en coupe : 10 petits blocs qui suivent la vue du ciel
@@ -251,11 +252,11 @@ function LagonAnime({
             style={{ ["--vx" as string]: `${dx * 1.7}px`, animationDelay: `calc(var(--cadence) * ${i * 0.22})` }}
           />
         ))}
-        <text x="303" y="88" fill="#f4fbfc" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">ÇA DÉFERLE</text>
-        <text x="303" y="100" fill="#8fc6cf" fontSize="9.5" textAnchor="middle" fontFamily="monospace">−{pctCasse} % de hauteur</text>
+        <text x="303" y="88" fill="#f4fbfc" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">ÇA DÉFERLE</text>
+        <text x="303" y="100" fill="#8fc6cf" fontSize="11.5" textAnchor="middle" fontFamily="monospace">−{pctCasse} % de hauteur</text>
 
         {/* D · Le platier, à fleur d'eau */}
-        <text x="352" y="176" fill="#8fc6cf" fontSize="9.5" textAnchor="middle" fontFamily="monospace">le platier</text>
+        <text x="352" y="176" fill="#8fc6cf" fontSize="11.5" textAnchor="middle" fontFamily="monospace">le platier</text>
 
         {/* E · Le lagon : l'eau calme — une risée à peine… tant que la
             barrière tient. Chaque brèche fait grossir la vague. */}
@@ -270,7 +271,7 @@ function LagonAnime({
           x="500"
           y="82"
           fill={nbCasses > 0 ? "#f2d43b" : "#5bc8dd"}
-          fontSize="11"
+          fontSize="12.5"
           fontWeight="700"
           textAnchor="middle"
           fontFamily="monospace"
@@ -288,12 +289,12 @@ function LagonAnime({
           <text x="470" y="138" fontSize="14" aria-hidden>🐠</text>
         </g>
         <g className="l-poisson" style={{ animationDelay: "calc(var(--cadence) * 1.8)" }}>
-          <text x="540" y="132" fontSize="11" aria-hidden>🐟</text>
+          <text x="540" y="132" fontSize="12.5" aria-hidden>🐟</text>
         </g>
 
         {/* H · La plage de sable blanc */}
-        <text x="745" y="75" fill="#f2e3c1" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">LA PLAGE</text>
-        <text x="352" y="300" fill="#8fc6cf" fontSize="9.5" fontFamily="monospace">la muraille, à ~500 m de la plage</text>
+        <text x="745" y="75" fill="#f2e3c1" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">LA PLAGE</text>
+        <text x="352" y="300" fill="#8fc6cf" fontSize="11.5" fontFamily="monospace">la muraille, à ~500 m de la plage</text>
 
         {/* Les pastilles A → H (la grammaire des coupes de manuel) */}
         {([
@@ -308,20 +309,20 @@ function LagonAnime({
         ] as const).map(([lettre, x, y]) => (
           <g key={lettre}>
             <circle cx={x} cy={y} r="9" fill="#f2d43b" />
-            <text x={x} y={y + 3.5} fill="#03181e" fontSize="11" fontWeight="800" textAnchor="middle" fontFamily="monospace">{lettre}</text>
+            <text x={x} y={y + 3.5} fill="#03181e" fontSize="12.5" fontWeight="800" textAnchor="middle" fontFamily="monospace">{lettre}</text>
           </g>
         ))}
 
         {/* LA BARRIÈRE VUE DU CIEL — 10 morceaux cliquables (70 × 64 unités,
             ≈ 55 × 50 px à 375 px de large : assez gros pour un doigt). */}
-        <text x="410" y="332" fill="#ecfbfa" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">
+        <text x="410" y="332" fill="#ecfbfa" fontSize="12.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">
           LA BARRIÈRE VUE DU CIEL · 10 morceaux · chacun = 10 %
         </text>
         <rect x="50" y="340" width="720" height="14" fill="#0a3345" />
         <rect x="50" y="354" width="720" height="36" fill="#0e5666" />
         <rect x="50" y="390" width="720" height="16" fill="#1a7a88" />
-        <text x="56" y="350" fill="#8fc6cf" fontSize="8.5" fontFamily="monospace">↓ LE LARGE</text>
-        <text x="56" y="402" fill="#ecfbfa" fontSize="8.5" fontFamily="monospace">LE LAGON</text>
+        <text x="56" y="350" fill="#8fc6cf" fontSize="10.5" fontFamily="monospace">↓ LE LARGE</text>
+        <text x="56" y="402" fill="#ecfbfa" fontSize="10.5" fontFamily="monospace">LE LAGON</text>
         {casses.map((casse, i) => {
           const x = 60 + i * 70;
           const couleur = COULEURS_CORAIL[i % 3];
@@ -355,7 +356,7 @@ function LagonAnime({
                       stroke="#7d7466"
                       strokeWidth="1.6"
                     />
-                    <text x={x + 32} y={368} fill="#f2d43b" fontSize="11" fontWeight="800" textAnchor="middle" fontFamily="monospace">
+                    <text x={x + 32} y={368} fill="#f2d43b" fontSize="12.5" fontWeight="800" textAnchor="middle" fontFamily="monospace">
                       ≋ brèche
                     </text>
                   </>
@@ -542,6 +543,17 @@ export default function SimulateurLagonClient() {
         className="mx-auto max-w-5xl px-4 py-5 sm:px-6"
         style={modeClasse ? ({ zoom: 1.35 } as React.CSSProperties) : undefined}
       >
+        {/* 05/12 — la marche à suivre, comme le cyclone (le préféré des élèves). */}
+        <EtapesMachine
+          couleurs={COULEURS_DEFIS}
+          etapes={[
+            { texte: "Casse un morceau de la barrière : touche le récif", faite: casses.some(Boolean) },
+            { texte: "Lis la vague qui arrive sur la plage", faite: casses.some(Boolean) },
+            { texte: "Règle la houle du large", faite: houle !== 2 },
+            { texte: "Relève les défis, en bas", faite: false },
+          ]}
+        />
+
         {/* La commande : la houle du large */}
         <div className="rounded border border-[#0f4a58] bg-[#062b33] p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -582,6 +594,32 @@ export default function SimulateurLagonClient() {
           onBasculer={basculerMorceau}
           onRecommencer={recommencer}
         />
+
+        {/* Les sorties du jour — 05/12 : remontées juste sous le dessin (elles étaient plusieurs écrans plus bas, l'élève agissait sans voir le résultat). */}
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded border-2 border-[#5bc8dd] bg-[#062b33] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fc6cf]">🌊 Dans le lagon</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#5bc8dd]">{fr(vagueLagonCm, 1)} cm</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#cfe9ec]">
+              de vague quand le large frappe à {fr(houle, 1)} m —{" "}
+              {nbCasses > 0 ? "les brèches laissent passer la houle" : "la muraille a bu le reste"}
+            </p>
+          </div>
+          <div className="rounded border-2 border-[#7fb069] bg-[#062b33] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fc6cf]">🐟 La nurserie</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#7fb069]">{fr(RESERVE_HA)} ha</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#cfe9ec]">
+              de réserve marine depuis 2007 — ≈ {fr(TERRAINS_RESERVE)} terrains de foot protégés
+            </p>
+          </div>
+          <div className="rounded border-2 border-[#f2d43b] bg-[#062b33] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fc6cf]">🐠 L&apos;usine à sable</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#f2d43b]">{fr(SABLE_PARROT_KG_AN)} kg</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#cfe9ec]">
+              de sable blanc par poisson-perroquet et par an — la plage sort (aussi) de leur ventre
+            </p>
+          </div>
+        </div>
 
         {/* La chaîne du lagon */}
         <div className="mt-3 space-y-3">
@@ -625,32 +663,6 @@ export default function SimulateurLagonClient() {
             pct={100}
             couleur="#f2d43b"
           />
-        </div>
-
-        {/* Les sorties du jour */}
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded border-2 border-[#5bc8dd] bg-[#062b33] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fc6cf]">🌊 Dans le lagon</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#5bc8dd]">{fr(vagueLagonCm, 1)} cm</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#cfe9ec]">
-              de vague quand le large frappe à {fr(houle, 1)} m —{" "}
-              {nbCasses > 0 ? "les brèches laissent passer la houle" : "la muraille a bu le reste"}
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#7fb069] bg-[#062b33] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fc6cf]">🐟 La nurserie</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#7fb069]">{fr(RESERVE_HA)} ha</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#cfe9ec]">
-              de réserve marine depuis 2007 — ≈ {fr(TERRAINS_RESERVE)} terrains de foot protégés
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#f2d43b] bg-[#062b33] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fc6cf]">🐠 L&apos;usine à sable</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#f2d43b]">{fr(SABLE_PARROT_KG_AN)} kg</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#cfe9ec]">
-              de sable blanc par poisson-perroquet et par an — la plage sort (aussi) de leur ventre
-            </p>
-          </div>
         </div>
 
         {/* Les maths du lagon, affichées */}

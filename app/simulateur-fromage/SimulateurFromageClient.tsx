@@ -17,6 +17,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { lienVideo } from "@/lib/videos/lienVideo";
+import EtapesMachine from "@/components/simulateurs/EtapesMachine";
 import DefisSimulateur, { type DefiSimulateur } from "@/components/simulateurs/DefisSimulateur";
 
 const VACHE_L_JOUR = 20;
@@ -95,7 +96,7 @@ function FromagerieAnimee({ litres }: { litres: number }) {
           <circle key={i} cx={104 + i * 8} cy={100} r={3.2} fill="#eef4ee" className="f-goutte" style={{ animationDelay: `calc(var(--cadence) * ${i * 0.4})` }} />
         ))}
         <path d="M92,128 L124,128 L120,152 L96,152 Z" fill="#0f2028" stroke="#8fb8c9" strokeWidth="2.5" />
-        <text x="108" y="168" fill="#8fb8c9" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">LE BIDON</text>
+        <text x="108" y="168" fill="#8fb8c9" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">LE BIDON</text>
         {/* La route qui descend vers Saint-Pierre + le camion-citerne */}
         <path d="M170,140 L330,214" stroke="#1f3a47" strokeWidth="8" strokeLinecap="round" />
         <g className="f-camion">
@@ -106,14 +107,14 @@ function FromagerieAnimee({ litres }: { litres: number }) {
             <circle cx="228" cy="150" r="6" fill="#243b47" stroke="#8fb8c9" strokeWidth="2" />
           </g>
         </g>
-        <text x="196" y="200" fill="#8fb8c9" fontSize="11" fontWeight="700" fontFamily="monospace" transform="rotate(24 196 200)">LA DESCENTE</text>
+        <text x="196" y="200" fill="#8fb8c9" fontSize="12.5" fontWeight="700" fontFamily="monospace" transform="rotate(24 196 200)">LA DESCENTE</text>
         {/* SAINT-PIERRE : la laiterie */}
         <text x="356" y="150" fill="#7fc4e8" fontSize="12" fontWeight="700" fontFamily="monospace">SAINT-PIERRE · LA FROMAGERIE</text>
         {/* Cuve de pasteurisation : flamme douce + 75 °C */}
         <rect x="350" y="170" width="86" height="72" rx="10" fill="#0f2028" stroke="#e07a5f" strokeWidth="3" />
         <path d="M384,236 C377,224 382,215 392,207 C390,219 400,219 398,229 C396,236 390,241 384,236 Z" fill="#e07a5f" className="f-flamme" />
         <text x="393" y="192" fill="#e07a5f" fontSize="12" fontWeight="800" textAnchor="middle" fontFamily="monospace">75 °C</text>
-        <text x="393" y="258" fill="#e07a5f" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">PASTEURISATION</text>
+        <text x="393" y="258" fill="#e07a5f" fontSize="12.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">PASTEURISATION</text>
         {/* Tuyau vers la cuve des ferments */}
         <path d="M436,200 C470,196 480,196 508,200" fill="none" stroke="#1f3a47" strokeWidth="10" />
         <path d="M436,200 C470,196 480,196 508,200" fill="none" stroke="#eef4ee" strokeWidth="4" className="f-flux" />
@@ -122,19 +123,19 @@ function FromagerieAnimee({ litres }: { litres: number }) {
         {[0, 1, 2].map((i) => (
           <circle key={i} cx={528 + i * 24} cy={226} r={4} fill="#e8c94f" className="f-bulle" style={{ animationDelay: `calc(var(--cadence) * ${i * 0.4})` }} />
         ))}
-        <text x="551" y="258" fill="#e8c94f" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">LES FERMENTS</text>
+        <text x="551" y="258" fill="#e8c94f" fontSize="12.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">LES FERMENTS</text>
         {/* L'égouttoir : le caillé reste, le petit-lait goutte */}
         <path d="M594,196 C620,188 632,186 656,190" fill="none" stroke="#1f3a47" strokeWidth="10" />
         <path d="M594,196 C620,188 632,186 656,190" fill="none" stroke="#e8c94f" strokeWidth="4" className="f-flux" />
         <path d="M656,176 L740,176 L728,214 L668,214 Z" fill="#0f2028" stroke="#eef4ee" strokeWidth="3" />
-        <text x="698" y="200" fill="#eef4ee" fontSize="11" fontWeight="800" textAnchor="middle" fontFamily="monospace">LE CAILLÉ</text>
+        <text x="698" y="200" fill="#eef4ee" fontSize="12.5" fontWeight="800" textAnchor="middle" fontFamily="monospace">LE CAILLÉ</text>
         {/* Le petit-lait qui goutte vers le seau */}
         {[0, 1, 2].map((i) => (
           <circle key={i} cx={684 + i * 14} cy={220} r={3.4} fill="#d8b46a" className="f-goutte" style={{ animationDelay: `calc(var(--cadence) * ${i * 0.35})` }} />
         ))}
         <rect x="672" y="252" width="52" height="30" rx="5" fill="#0f2028" stroke="#d8b46a" strokeWidth="2.5" />
-        <text x="698" y="272" fill="#d8b46a" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">PETIT-LAIT</text>
-        <text x="698" y="300" fill="#d8b46a" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">→ les cochons péi</text>
+        <text x="698" y="272" fill="#d8b46a" fontSize="11.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">PETIT-LAIT</text>
+        <text x="698" y="300" fill="#d8b46a" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">→ les cochons péi</text>
         {/* Le tapis des pots, vers le froid */}
         <path d="M666,150 C600,120 500,104 420,102" fill="none" stroke="#1f3a47" strokeWidth="10" />
         <path d="M666,150 C600,120 500,104 420,102" fill="none" stroke="#eef4ee" strokeWidth="4" className="f-flux" />
@@ -145,13 +146,13 @@ function FromagerieAnimee({ litres }: { litres: number }) {
             <rect x={284 + i * 34} y={74} width={26} height={6} rx={3} fill="#7fc4e8" />
           </g>
         ))}
-        <text x="352" y="120" fill="#eef4ee" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">LES POTS (150 g)</text>
+        <text x="352" y="120" fill="#eef4ee" fontSize="12.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">LES POTS (150 g)</text>
         {/* Le frigo : flocon qui pulse */}
         <rect x="220" y="58" width="54" height="60" rx="8" fill="#0f2028" stroke="#7fc4e8" strokeWidth="3" />
         <g className="f-flocon">
           <path d="M247,72 L247,104 M231,88 L263,88 M236,77 L258,99 M258,77 L236,99" stroke="#7fc4e8" strokeWidth="3" strokeLinecap="round" />
         </g>
-        <text x="247" y="134" fill="#7fc4e8" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">4 °C</text>
+        <text x="247" y="134" fill="#7fc4e8" fontSize="12.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">4 °C</text>
       </svg>
     </div>
   );
@@ -258,7 +259,7 @@ function Troupeau({
                   </text>
                 </>
               ) : (
-                <text x="52" y="67" fill="#8fb8c9" fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">
+                <text x="52" y="67" fill="#8fb8c9" fontSize="12.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">
                   à traire
                 </text>
               )}
@@ -322,7 +323,7 @@ function Troupeau({
         >
           {fr(litres)} L
         </text>
-        <text x="526" y="254" fill={litres > SEAU_MAX_L ? "#e8c94f" : "#8fb8c9"} fontSize="11" fontWeight="700" textAnchor="middle" fontFamily="monospace">
+        <text x="526" y="254" fill={litres > SEAU_MAX_L ? "#e8c94f" : "#8fb8c9"} fontSize="12.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">
           {litres > SEAU_MAX_L ? "plus que le troupeau !" : `${SEAU_MAX_L} L = plein`}
         </text>
       </svg>
@@ -562,6 +563,17 @@ export default function SimulateurFromageClient() {
         className="mx-auto max-w-5xl px-4 py-5 sm:px-6"
         style={modeClasse ? ({ zoom: 1.35 } as React.CSSProperties) : undefined}
       >
+        {/* 05/12 — la marche à suivre, comme le cyclone (le préféré des élèves). */}
+        <EtapesMachine
+          couleurs={COULEURS_DEFIS}
+          etapes={[
+            { texte: "Trais les vaches : touche-les", faite: litres > 0 },
+            { texte: "Lis ce que la fromagerie fabrique, sous le pré", faite: litres > 0 },
+            { texte: "Va plus loin avec le curseur : le lait de toute l'île", faite: litres > SEAU_MAX_L },
+            { texte: "Relève les défis, en bas", faite: false },
+          ]}
+        />
+
         {/* LE PRÉ — l'élève trait les vaches en cliquant */}
         <div className="rounded border border-[#1f3a47] bg-[#0f2028] p-4">
           <p className="text-[15px] font-bold leading-6 text-[#f0f7f4]">
@@ -598,6 +610,32 @@ export default function SimulateurFromageClient() {
         </div>
 
         <PotsQuiSeRemplissent pots={pots} />
+
+        {/* Les sorties du jour — 05/12 : remontées juste sous le dessin (elles étaient plusieurs écrans plus bas, l'élève agissait sans voir le résultat). */}
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded border-2 border-[#7fc4e8] bg-[#0f2028] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fb8c9]">🥛 Pots de fromage frais</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#7fc4e8]">{fr(pots, pots < 10 ? 1 : 0)}</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#c3d8d2]">
+              le goûter de {fr(pots)} élèves
+              {colleges >= 1 && <> — ≈ {fr(colleges, colleges < 10 ? 1 : 0)} collèges entiers</>}
+            </p>
+          </div>
+          <div className="rounded border-2 border-[#7fb069] bg-[#0f2028] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fb8c9]">💪 Protéines</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#7fb069]">{fr(protKg, protKg < 10 ? 1 : 0)} kg</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#c3d8d2]">
+              un pot = {fr(protPot)} g de protéines, autant que {fr(oeufs)} œufs
+            </p>
+          </div>
+          <div className="rounded border-2 border-[#d8b46a] bg-[#0f2028] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fb8c9]">🐷 Petit-lait</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#d8b46a]">{fr(petitLait, petitLait < 10 ? 1 : 0)} L</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#c3d8d2]">
+              vers les cochons péi et les boissons — rien ne se perd
+            </p>
+          </div>
+        </div>
 
         {/* La commande : les litres du jour (le curseur, pour les grands nombres) */}
         <div className="mt-3 rounded border border-[#1f3a47] bg-[#0f2028] p-4">
@@ -712,32 +750,6 @@ export default function SimulateurFromageClient() {
               pct={PART_PETIT_LAIT * 100}
               couleur="#d8b46a"
             />
-          </div>
-        </div>
-
-        {/* Les sorties du jour */}
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded border-2 border-[#7fc4e8] bg-[#0f2028] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fb8c9]">🥛 Pots de fromage frais</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#7fc4e8]">{fr(pots, pots < 10 ? 1 : 0)}</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#c3d8d2]">
-              le goûter de {fr(pots)} élèves
-              {colleges >= 1 && <> — ≈ {fr(colleges, colleges < 10 ? 1 : 0)} collèges entiers</>}
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#7fb069] bg-[#0f2028] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fb8c9]">💪 Protéines</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#7fb069]">{fr(protKg, protKg < 10 ? 1 : 0)} kg</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#c3d8d2]">
-              un pot = {fr(protPot)} g de protéines, autant que {fr(oeufs)} œufs
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#d8b46a] bg-[#0f2028] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#8fb8c9]">🐷 Petit-lait</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#d8b46a]">{fr(petitLait, petitLait < 10 ? 1 : 0)} L</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#c3d8d2]">
-              vers les cochons péi et les boissons — rien ne se perd
-            </p>
           </div>
         </div>
 

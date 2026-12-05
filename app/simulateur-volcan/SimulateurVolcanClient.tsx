@@ -17,6 +17,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { lienVideo } from "@/lib/videos/lienVideo";
+import EtapesMachine from "@/components/simulateurs/EtapesMachine";
 import DefisSimulateur, { type DefiSimulateur } from "@/components/simulateurs/DefisSimulateur";
 
 const PISCINE_M3 = 2500;
@@ -242,17 +243,17 @@ function VolcanAnime({
         {/* Le profil de l'île : du sommet (gauche) à l'océan (droite) */}
         <path d="M20,300 L120,300 C180,300 220,120 330,116 C420,112 520,220 640,268 L700,286 L700,310 L20,310 Z"
               fill="#241108" stroke="#4a2314" strokeWidth="2" />
-        <text x="52" y="286" fill="#cfa78f" fontSize="10" fontWeight="700" fontFamily="monospace">SOUS L&apos;ÎLE</text>
+        <text x="52" y="286" fill="#cfa78f" fontSize="12" fontWeight="700" fontFamily="monospace">SOUS L&apos;ÎLE</text>
         {/* A · La chambre magmatique (poche qui pulse, ~2,5 km sous le sommet) */}
         <ellipse cx="320" cy="268" rx="52" ry="26" fill="#e0442e" className="v-chambre" />
-        <text x="320" y="273" fill="#f8ede4" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">MAGMA</text>
-        <text x="320" y="308" fill="#cfa78f" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">~2,5 km sous le sommet</text>
+        <text x="320" y="273" fill="#f8ede4" fontSize="11.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">MAGMA</text>
+        <text x="320" y="308" fill="#cfa78f" fontSize="11.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">~2,5 km sous le sommet</text>
         {/* B · La cheminée : le magma MONTE */}
         <path d="M322,244 C326,200 328,160 330,124" fill="none" stroke="#4a2314" strokeWidth="12" />
         <path d="M330,124 C328,160 326,200 322,244" fill="none" stroke="#ff7a33" strokeWidth="6" className="v-flux" />
         {/* C · Le cratère Dolomieu + D · la fissure */}
         <path d="M304,118 L318,110 L342,110 L356,118" fill="none" stroke="#cfa78f" strokeWidth="3" />
-        <text x="330" y="96" fill="#cfa78f" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">CRATÈRE DOLOMIEU</text>
+        <text x="330" y="96" fill="#cfa78f" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">CRATÈRE DOLOMIEU</text>
         {/* E · Les fontaines de lave (particules qui jaillissent) */}
         {[-14, -6, 2, 10].map((dx, i) => (
           <circle
@@ -273,32 +274,32 @@ function VolcanAnime({
             <path d="M348,122 C430,124 520,226 634,272" fill="none" stroke="#ff7a33" strokeWidth="4" opacity={0.35} className="v-flux" />
           </>
         )}
-        <text x="470" y="150" fill="#ff8c42" fontSize="11" fontWeight="700" fontFamily="monospace">LA COULÉE · LES GRANDES PENTES</text>
+        <text x="470" y="150" fill="#ff8c42" fontSize="12.5" fontWeight="700" fontFamily="monospace">LA COULÉE · LES GRANDES PENTES</text>
         {/* La barre d'échelle : 100 unités du dessin = 3 km. */}
         <g>
           <line x1={640} y1={40} x2={640 + ECHELLE_UNITES} y2={40} stroke="#f8ede4" strokeWidth="3" />
           <line x1={640} y1={33} x2={640} y2={47} stroke="#f8ede4" strokeWidth="2" />
           <line x1={640 + ECHELLE_UNITES / 2} y1={36} x2={640 + ECHELLE_UNITES / 2} y2={44} stroke="#f8ede4" strokeWidth="1.5" />
           <line x1={640 + ECHELLE_UNITES} y1={33} x2={640 + ECHELLE_UNITES} y2={47} stroke="#f8ede4" strokeWidth="2" />
-          <text x={640} y={62} fill="#cfa78f" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">0</text>
-          <text x={640 + ECHELLE_UNITES / 2} y={62} fill="#cfa78f" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">1,5</text>
-          <text x={640 + ECHELLE_UNITES} y={62} fill="#cfa78f" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">3 km</text>
-          <text x={640 + ECHELLE_UNITES / 2} y={26} fill="#f8ede4" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">ÉCHELLE</text>
+          <text x={640} y={62} fill="#cfa78f" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">0</text>
+          <text x={640 + ECHELLE_UNITES / 2} y={62} fill="#cfa78f" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">1,5</text>
+          <text x={640 + ECHELLE_UNITES} y={62} fill="#cfa78f" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">3 km</text>
+          <text x={640 + ECHELLE_UNITES / 2} y={26} fill="#f8ede4" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">ÉCHELLE</text>
         </g>
         {/* G · La route coupée (RN2) : un trait qui croise la coulée */}
         <path d="M560,236 L610,206" stroke="#93a8b8" strokeWidth="5" strokeDasharray="8 6" />
-        <text x="618" y="200" fill="#93a8b8" fontSize="9.5" fontWeight="700" fontFamily="monospace">LA ROUTE (RN2)</text>
+        <text x="618" y="200" fill="#93a8b8" fontSize="11.5" fontWeight="700" fontFamily="monospace">LA ROUTE (RN2)</text>
         {/* H · L'océan + le panache de vapeur + la terre neuve */}
         <rect x="700" y="286" width="100" height="24" fill="#134c5c" />
         <path d="M704,292 C730,288 770,288 796,292" fill="none" stroke="#5bc8dd" strokeWidth="2.5" className="v-flux-lent" />
-        <text x="750" y="322" fill="#5bc8dd" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">L&apos;OCÉAN</text>
+        <text x="750" y="322" fill="#5bc8dd" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">L&apos;OCÉAN</text>
         <path d="M640,270 L700,286 L700,310 L640,310 Z" fill="#3a1a0c" stroke="#ff7a33" strokeWidth="1.5" />
-        <text x="668" y="326" fill="#ff8c42" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">TERRE NEUVE</text>
+        <text x="668" y="326" fill="#ff8c42" fontSize="11.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">TERRE NEUVE</text>
         {[0, 1, 2].map((i) => (
           <circle key={i} cx={686 + i * 10} cy={272} r={4} fill="#f8ede4" opacity={0.7} className="v-vapeur"
                   style={{ animationDelay: `calc(var(--cadence) * ${i * 0.4})` }} />
         ))}
-        <text x="700" y="252" fill="#f8ede4" fontSize="9.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">le panache</text>
+        <text x="700" y="252" fill="#f8ede4" fontSize="11.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">le panache</text>
         {/* Les pastilles A → H (la grammaire des coupes de manuel) */}
         {([
           ["A", 254, 268],
@@ -312,7 +313,7 @@ function VolcanAnime({
         ] as const).map(([lettre, x, y]) => (
           <g key={lettre}>
             <circle cx={x} cy={y} r="9" fill="#f2d43b" />
-            <text x={x} y={y + 3.5} fill="#140a06" fontSize="11" fontWeight="800" textAnchor="middle" fontFamily="monospace">{lettre}</text>
+            <text x={x} y={y + 3.5} fill="#140a06" fontSize="12.5" fontWeight="800" textAnchor="middle" fontFamily="monospace">{lettre}</text>
           </g>
         ))}
 
@@ -605,6 +606,17 @@ export default function SimulateurVolcanClient() {
         className="mx-auto max-w-5xl px-4 py-5 sm:px-6"
         style={modeClasse ? ({ zoom: 1.35 } as React.CSSProperties) : undefined}
       >
+        {/* 05/12 — la marche à suivre, comme le cyclone (le préféré des élèves). */}
+        <EtapesMachine
+          couleurs={COULEURS_DEFIS}
+          etapes={[
+            { texte: "Pose 3 à 5 points sur la pente, jusqu'à la mer", faite: points.length >= 3 },
+            { texte: "Lance la coulée", faite: phase !== "pose" },
+            { texte: "Change le débit de lave et recommence", faite: debit !== 50 },
+            { texte: "Relève les défis, en bas", faite: false },
+          ]}
+        />
+
         {/* La commande : le débit de lave */}
         <div className="rounded border border-[#4a2314] bg-[#241108] p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -646,6 +658,31 @@ export default function SimulateurVolcanClient() {
           onLancer={lancer}
           onRecommencer={recommencer}
         />
+
+        {/* Les sorties du jour — 05/12 : remontées juste sous le dessin (elles étaient plusieurs écrans plus bas, l'élève agissait sans voir le résultat). */}
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded border-2 border-[#ff8c42] bg-[#241108] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#cfa78f]">🏊 En une heure</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#ff8c42]">{fr(piscinesHeure)} piscines</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#e8d5c4]">
+              olympiques (2 500 m³) remplies de lave — {fr(volumeHeure)} m³
+            </p>
+          </div>
+          <div className="rounded border-2 border-[#f2d43b] bg-[#241108] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#cfa78f]">🏝️ La mémoire de 2007</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#f2d43b]">+{fr(terrains2007)} terrains</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#e8d5c4]">
+              de foot de terre neuve gagnés sur l&apos;océan (~45 ha)
+            </p>
+          </div>
+          <div className="rounded border-2 border-[#5bc8dd] bg-[#241108] p-3 text-center">
+            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#cfa78f]">🔭 La vigie</p>
+            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#5bc8dd]">OVPF</p>
+            <p className="mt-1 text-[11.5px] leading-4 text-[#e8d5c4]">
+              l&apos;observatoire surveille le volcan jour et nuit — l&apos;enclos ferme en éruption
+            </p>
+          </div>
+        </div>
 
         {/* LE CALCUL DU CHEMIN — se met à jour à chaque clic (c'est lui qu'on projette). */}
         <div className="mt-3 rounded border-2 border-[#ff8c42] bg-[#241108] p-4">
@@ -758,31 +795,6 @@ export default function SimulateurVolcanClient() {
             pct={(debit / 200) * 100}
             couleur="#f2d43b"
           />
-        </div>
-
-        {/* Les sorties du jour */}
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          <div className="rounded border-2 border-[#ff8c42] bg-[#241108] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#cfa78f]">🏊 En une heure</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#ff8c42]">{fr(piscinesHeure)} piscines</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#e8d5c4]">
-              olympiques (2 500 m³) remplies de lave — {fr(volumeHeure)} m³
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#f2d43b] bg-[#241108] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#cfa78f]">🏝️ La mémoire de 2007</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#f2d43b]">+{fr(terrains2007)} terrains</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#e8d5c4]">
-              de foot de terre neuve gagnés sur l&apos;océan (~45 ha)
-            </p>
-          </div>
-          <div className="rounded border-2 border-[#5bc8dd] bg-[#241108] p-3 text-center">
-            <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#cfa78f]">🔭 La vigie</p>
-            <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#5bc8dd]">OVPF</p>
-            <p className="mt-1 text-[11.5px] leading-4 text-[#e8d5c4]">
-              l&apos;observatoire surveille le volcan jour et nuit — l&apos;enclos ferme en éruption
-            </p>
-          </div>
         </div>
 
         {/* Les maths du volcan, affichées */}
