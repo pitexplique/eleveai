@@ -16,10 +16,10 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
 | ceintures, centres, lettres | ✅ validées (E2 verte, E3 verte, S1 orange ; lettres E2 B/C, E3 B/A, S1 A, graine 512) |
 | JSON voix, WAV, marques | ✅ 05/12 ~7 h 40 (`scripts/voix-equadiff-depuis-md.py`, `scripts/voix-equadiff-tous-les-wav.sh`), 0 mot introuvable |
 | scène E2 `equadiff_y_prime_ay.py` (`EquadiffYPrimeAyTerminale`) | ✅ écrite (b93836cfd), dry run **0 RETARD · 0 AUDIT-AVANCE · 0 BORD** (3e passe) |
-| aperçus -ql E2, E3, S1 | 1re passe faite 05/12 (E2 08 h 52, E3/S1 10 h 11-10 h 13, après attente RAM), planches REGARDÉES → défauts corrigés (voir Erreurs, 10 h 15 → 10 h 25), dry runs 0/0/0 ; **2e passe -ql relancée ~10 h 25** (log `%TEMP%\ql-equadiff-4.log`) → PLANCHES À REGARDER À NOUVEAU. Sorties : `manim/scripts/terminale/media-<fichier>-ql/videos/<fichier>/{480p15,960p15}/apercu-<fichier>.mp4` ; planche : `ffmpeg … drawtext=fontfile='C\:/Windows/Fonts/arial.ttf'…,fps=1/4,tile=4x4` (sans fontfile, ffmpeg plante : Fontconfig) |
+| aperçus -ql E2, E3, S1 | 1re passe faite 05/12 (E2 08 h 52, E3/S1 10 h 11-10 h 13, après attente RAM), planches REGARDÉES → défauts corrigés (voir Erreurs, 10 h 15 → 10 h 25), dry runs 0/0/0 ; 2e passe 10 h 39 → 10 h 52 regardée : E2 ✅ ; E3 étiquette sous la droite (vérifiée à 66 s) ✅ ; S1 « Et toi ? » 30 à y 3,62, 3e aperçu 12 h 05 vérifié ✅ → **VALIDÉS**. Sorties : `manim/scripts/terminale/media-<fichier>-ql/videos/<fichier>/{480p15,960p15}/apercu-<fichier>.mp4` ; planche : `ffmpeg … drawtext=fontfile='C\:/Windows/Fonts/arial.ttf'…,fps=1/4,tile=4x4` (sans fontfile, ffmpeg plante : Fontconfig) |
 | scène E3 `equadiff_y_prime_ay_b.py` (`EquadiffYPrimeAyBTerminale`) | ✅ écrite 05/12 8 h 20 → 8 h 27 (97a7d68d7), dry run **0 RETARD · 0 AUDIT-AVANCE · 0 BORD** (2e passe) |
 | short S1 `equadiff_cafe_short.py` (`EquadiffCafeShort`) | ✅ écrit 05/12 8 h 28 → 8 h 31 (f24a5fd3c), dry run **0/0/0** ; ~1 min 28 |
-| lignes HD en file | ⏳ après les planches -ql |
+| lignes HD en file | ✅ 05/12 : E2 (y-prime-ay), E3 (y-prime-ay-b), S1 (cafe-short, -r 1080,1920) dans `file-hd/file.txt` → ⏳ rendu HD par le serveur du chef, puis vérif MP4 et branchement |
 
 ## Temps (pour la comparaison)
 
@@ -31,7 +31,7 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
 - 05/12 8 h 27 → 8 h 31 : short S1 écrit + 2 dry runs → 0/0/0 (**≈ 5 min**).
 - 05/12 8 h 15 → … : l'aperçu -ql de E2 ATTEND la RAM (1,0 → 2,1 Go libres, seuil 2,5) : le goulot est la machine, pas la scène.
 - 05/12 ~8 h 40 : le chef signale que l'ancien `ql-equadiff.sh` prenait le verrou HD AVANT d'attendre la RAM (bloquait CE1 et 6e depuis 8 h 15) → corrigé (281308864) : RAM, puis verrou, puis revérification.
-- 05/12 10 h 11 → 10 h 13 : aperçus E3 et S1 (E2 fait à 8 h 52). 10 h 15 → 10 h 25 : 3 planches regardées, corrections, dry runs (**≈ 10 min**).
+- 05/12 10 h 11 → 10 h 13 : aperçus E3 et S1 (E2 fait à 8 h 52). 10 h 15 → 10 h 25 : 3 planches regardées, corrections, dry runs (**≈ 10 min**). 10 h 39 → 10 h 52 : 2e passe ; 12 h 05 : 3e aperçu S1 ; lignes HD en file 12 h 07.
 
 ## Erreurs / pièges rencontrés
 
@@ -52,6 +52,7 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
   · E3 : « y = −b/a » posé sur les courbes (elles se rejoignent à droite) → à gauche ; cartes « y =4 » mal espacées (2 morceaux) → une seule formule « y = 4 » ; copie idem.
   · Socle `ecran_copie` : chaque ligne trop large était rétrécie SEULE → maintenant MÊME facteur pour toutes les lignes.
   · S1 : vapeur sous l'échelle des ceintures, équation sur « chaud / tiède », « θ = 20 » sur les courbes, rangée A/B/C réduite sur l'échelle, « soupe » sur « θ (°C) », « Et toi ? » (40) sur l'échelle → tout redescendu / réduit. Fin « @eleveai974 » ✅, rebours ✅, Ti-Margo absent de l'écran commentaire ✅, lettres B/C, B/A, A ✅.
+- Planches 2e passe (05/12 10 h 39 → 10 h 52) : E3 « y = −b/a » frôlait encore la 2e courbe → sous la droite y = 2 ; S1 « Et toi ? » (36 puis 32) touchait encore l'échelle → 30 à y 3,62 ; 3e aperçu S1 12 h 05 : OK.
 - `manim` plante en AUDIT sur « ′ » sans `PYTHONIOENCODING=utf-8 python -X utf8`.
 
 - ⚠️ (vu chez le poste 2, pas chez nous) : `manim/voix/terminale-der-somme-produit-quotient-short.json`

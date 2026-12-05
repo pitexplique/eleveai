@@ -280,7 +280,7 @@ class EquadiffYPrimeAyBTerminale(ExpBase):
         self.au_mot("la solution constante")
         cst = self.col(self.F("−b/a : la solution constante", 34, VERT_OK), 0.15, xl=-1.2)
         hor = DashedLine(g.G(0, 2), g.G(4.5, 2), color=VERT_OK, stroke_width=5, dash_length=0.12)
-        lh = self.t("y = −b/a", 26, VERT_OK).next_to(g.G(0, 2), UP, buff=0.12).align_to(g.G(0, 2), LEFT).shift(RIGHT * 0.15)   # à droite, les courbes se rejoignent
+        lh = self.t("y = −b/a", 26, VERT_OK).next_to(g.G(0, 2), DOWN, buff=0.08).align_to(g.G(0, 2), LEFT).shift(RIGHT * 0.15)   # à droite, les courbes se rejoignent ; dessus, la 2e courbe frôle
         self.play(FadeIn(cst, shift=UP * 0.1), Create(hor), FadeIn(lh), run_time=0.6)
         self.au_mot("sa dérivée est nulle")
         v1 = self.sans_audit(self.col(self.F("sa dérivée :  (−b/a)′ = 0", 34), -0.7, xl=-1.2))

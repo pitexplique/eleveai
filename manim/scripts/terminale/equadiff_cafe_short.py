@@ -233,7 +233,7 @@ class EquadiffCafeShort(ShortConvexite):
         self.add(self.titre, self.badge)
         self.dire("03-commentaire")
         self.au_mot("Et une boisson")
-        et = self.t("Et toi ?", 36, JAUNE_TITRE).move_to(P(0, 3.45))
+        et = self.t("Et toi ?", 30, JAUNE_TITRE).move_to(P(0, 3.62))   # 36 touchait l'échelle des ceintures
         verre = VGroup(
             Polygon(P(-0.38, 0.45), P(0.38, 0.45), P(0.28, -0.45), P(-0.28, -0.45), fill_color="#bfdbfe",
                     fill_opacity=0.35, stroke_color="#93c5fd", stroke_width=4),
