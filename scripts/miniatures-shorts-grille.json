@@ -5515,6 +5515,29 @@
     "sans_decor": true,
     "margo_2d": true
   },
+  "terminale-equadiff-nenuphar-short": {
+    "question": [
+      "Il double chaque jour,",
+      "tout l'étang au jour 30"
+    ],
+    "accroche": "TU PARIES ?",
+    "calcul": [
+      [
+        "La moitié",
+        "jaune",
+        150
+      ],
+      [
+        "au jour 15 ?",
+        "rouge",
+        150
+      ]
+    ],
+    "ceinture": "orange",
+    "mention": null,
+    "sans_decor": true,
+    "margo_2d": true
+  },
   "6e-quadri-vocabulaire-short": {
     "question": [
       "Le nom du cerf-volant :",

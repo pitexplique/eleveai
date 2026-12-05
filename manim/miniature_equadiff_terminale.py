@@ -1,5 +1,5 @@
 # miniature_equadiff_terminale.py
-# LES 2 MINIATURES des paysages de la série « ÉQUATIONS DIFFÉRENTIELLES », terminale spé (05/12/2026).
+# LES 6 MINIATURES des paysages de la série « ÉQUATIONS DIFFÉRENTIELLES », terminale spé (05/12/2026).
 # Copie de `miniature_exp_terminale.py` (même charte, mêmes helpers d'exposants). Le short a la
 # sienne par scripts/miniatures-shorts-grille.py (gabarit A).
 #   python manim/miniature_equadiff_terminale.py [filtre]
@@ -32,6 +32,20 @@ EP = [
     ("equadiff-y-prime-ay-b",
      ["RÉSOUDRE", "y' = ay + b"], "verte",
      "y = C e^{ax} − b/a", "+ −b/a : la solution constante"),
+    # la SUITE (05/12 soir). ⛔ Rien qui donne la réponse d'une question-pause ; pas de λ ni de θ
+    # (absents d'Arial Black).
+    ("equadiff-reconnaitre",
+     ["ÉQUATION", "DIFFÉRENTIELLE"], "orange",
+     "y = ? une FONCTION", "+ dériver, remplacer, comparer"),
+    ("equadiff-solution-particuliere",
+     ["SOLUTION", "PARTICULIÈRE"], "bleue",
+     "y = g + C e^{ax}", "+ une seule g suffit"),
+    ("equadiff-condition-initiale",
+     ["CONDITION", "INITIALE"], "bleue",
+     "y(x_{0}) = y_{0}", "+ une seule solution"),
+    ("equadiff-defi",
+     ["DÉFI BAC :", "CARBONE 14"], "noire",
+     "demi-vie : 5730 ans", "= dater un os"),
 ]
 
 # ⚠️ Arial Black n'a ni indices ni exposants Unicode : on écrit « x^{2} » et « u_{n} »,
