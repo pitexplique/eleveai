@@ -338,7 +338,7 @@ Rien n'est poussé. Rien n'a pu être vu dans un navigateur ni compilé en entie
 
 1. **Passer `supabase/paiement-familles-27-11.sql` dans Supabase.** Vérifié en lecture le 05/12 : la colonne `abonnements.offre` n'existe pas en production. Sans elle, un abonné Élève pourrait relier 3 enfants (le paiement, lui, marche quand même).
 2. **Tester un paiement Élève et un paiement Famille avec 4 enfants en mode test Stripe.** Ce code n'a jamais tourné.
-3. **Trancher : l'inscrit non abonné est-il limité à 10 questions ?** Aujourd'hui il ne l'est pas, et les pages parents disent « à l'ouverture, sans abonnement, 10 questions par jour ».
+3. ~~Trancher : l'inscrit non abonné est-il limité à 10 questions ?~~ **Tranché le 05/12 : oui.** Codé (`/api/coach/droits`) : un compte courriel d'élève sans abonnement a 10 questions par jour au coach, à partir de l'ouverture de la vente seulement ; jamais un élève de classe, un prof, un abonné ou un enfant relié. Limite : le compteur vit dans le navigateur (comme celui du visiteur), donc un autre appareil redonne 10 questions.
 4. **Trancher : le code de classe doit-il marcher seulement quand le prof est connecté ?** La phrase est retirée des pages ; rien ne l'impose dans le code.
 
 ## Pas fait
