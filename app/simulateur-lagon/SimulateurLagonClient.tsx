@@ -321,8 +321,8 @@ function LagonAnime({
         <rect x="50" y="340" width="720" height="14" fill="#0a3345" />
         <rect x="50" y="354" width="720" height="36" fill="#0e5666" />
         <rect x="50" y="390" width="720" height="16" fill="#1a7a88" />
-        <text x="56" y="350" fill="#8fc6cf" fontSize="10.5" fontFamily="monospace">↓ LE LARGE</text>
-        <text x="56" y="402" fill="#ecfbfa" fontSize="10.5" fontFamily="monospace">LE LAGON</text>
+        <text x="56" y="350" fill="#8fc6cf" fontSize="9" fontFamily="monospace">↓ LE LARGE</text>
+        <text x="56" y="402" fill="#ecfbfa" fontSize="9" fontFamily="monospace">LE LAGON</text>
         {casses.map((casse, i) => {
           const x = 60 + i * 70;
           const couleur = COULEURS_CORAIL[i % 3];

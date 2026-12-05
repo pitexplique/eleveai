@@ -134,7 +134,7 @@ function FromagerieAnimee({ litres }: { litres: number }) {
           <circle key={i} cx={684 + i * 14} cy={220} r={3.4} fill="#d8b46a" className="f-goutte" style={{ animationDelay: `calc(var(--cadence) * ${i * 0.35})` }} />
         ))}
         <rect x="672" y="252" width="52" height="30" rx="5" fill="#0f2028" stroke="#d8b46a" strokeWidth="2.5" />
-        <text x="698" y="272" fill="#d8b46a" fontSize="11.5" fontWeight="700" textAnchor="middle" fontFamily="monospace">PETIT-LAIT</text>
+        <text x="698" y="272" fill="#d8b46a" fontSize="10" fontWeight="700" textAnchor="middle" fontFamily="monospace">PETIT-LAIT</text>
         <text x="698" y="300" fill="#d8b46a" fontSize="12" fontWeight="700" textAnchor="middle" fontFamily="monospace">→ les cochons péi</text>
         {/* Le tapis des pots, vers le froid */}
         <path d="M666,150 C600,120 500,104 420,102" fill="none" stroke="#1f3a47" strokeWidth="10" />
