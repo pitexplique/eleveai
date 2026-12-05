@@ -102,6 +102,10 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   const [microChoisie, setMicroChoisie] = useState<MicroTrouvee | null>(null);
   const [recherche, setRecherche] = useState(false);
   const [copie, setCopie] = useState(false);
+  // ⭐ 05/12/2026 — compte prof pas encore validé (adresse non académique) : le
+  // serveur répond 403. On le DIT, au lieu d'afficher « Crée ta classe » comme
+  // si tout allait bien (le prof ne le découvrait qu'en cliquant).
+  const [enAttente, setEnAttente] = useState(false);
 
   useEffect(() => {
     try {
@@ -111,7 +115,10 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
     }
     let annule = false;
     fetch("/api/prof/a-surveiller", { headers: { Authorization: `Bearer ${token}` } })
-      .then((r) => r.json())
+      .then((r) => {
+        if (!annule && r.status === 403) setEnAttente(true);
+        return r.json();
+      })
       .then((d) => {
         if (!annule) setClasses(d?.ok ? (d.classes as ClasseSuivie[]) : []);
       })
@@ -147,7 +154,9 @@ export default function BlocsSuiviProf({ token }: { token: string }) {
   const aUneClasse = classes.length > 0;
   const aDesEleves = classes.some((c) => c.nb_actifs > 0 || c.seancesCoach > 0);
   const etapes = [
-    { fait: aUneClasse, titre: "Crée ta classe", texte: "Le site fabrique un code et un mot de passe simple par élève.", href: "/prof/classes", bouton: "Créer ma classe" },
+    enAttente
+      ? { fait: false, titre: "Ton compte prof attend sa validation", texte: "Tu n'as rien à faire : nous avons été prévenus à ton inscription et nous ouvrons ton compte au plus vite, en général dans la journée. Tu pourras alors créer ta classe.", href: "/prof/classes", bouton: "Voir où ça en est" }
+      : { fait: aUneClasse, titre: "Crée ta classe", texte: "Le site fabrique un code et un mot de passe simple par élève.", href: "/prof/classes", bouton: "Créer ma classe" },
     { fait: cartesVues || aDesEleves, titre: "Imprime les cartes de connexion", texte: "Une petite carte par élève : il tape son code, il est dans ta classe.", href: aUneClasse ? `/prof/cartes?code=${encodeURIComponent(classes[0].code_etablissement)}` : "/prof/cartes", bouton: "Voir les cartes", auClic: marquerCartes },
     { fait: aDesEleves, titre: "Lance une première séance", texte: "Projette la notion du jour, puis les élèves passent au coach : tu les suis en direct.", href: "#preparer-seance", bouton: "Préparer ma séance" },
   ];

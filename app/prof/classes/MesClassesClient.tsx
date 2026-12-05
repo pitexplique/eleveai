@@ -260,11 +260,22 @@ export default function MesClassesClient() {
 
         {refusProf && (
           <section className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">
-            <h2 className="text-lg font-black">Ton compte n&apos;est pas encore un compte prof</h2>
-            <p className="mt-2 text-sm">{erreur}</p>
+            {/* ⭐ 05/12/2026 : dire ce qui se passe et quoi attendre. L'administrateur
+                est prévenu par courriel dès l'inscription (/api/prof-a-valider). */}
+            <h2 className="text-lg font-black">Ton compte prof attend sa validation</h2>
+            <p className="mt-2 text-sm">
+              Ton adresse n&apos;est pas une adresse académique : nous vérifions
+              à la main que tu es bien enseignant. Tu n&apos;as rien à faire : nous avons été
+              prévenus à ton inscription et nous ouvrons ton compte au plus vite, en général
+              dans la journée. Reviens sur cette page : la création de classe s&apos;ouvrira ici.
+            </p>
+            <p className="mt-2 text-sm">
+              En attendant, le coach, les fiches d&apos;exercices et les énigmes à projeter
+              marchent déjà sans classe.
+            </p>
             <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold">
               <Link href="/contact" className="rounded-xl bg-amber-600 px-4 py-2 text-white hover:bg-amber-500">
-                Faire valider mon compte prof
+                Nous écrire
               </Link>
               <Link
                 href="/auth/signin?type=prof&inscription=1&next=/prof/classes"
