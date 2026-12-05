@@ -13,6 +13,11 @@ function bateauRd6E(c,x,y,s,{lueur=0}={}){ if(lueur>0){ c.fillStyle=`rgba(255,21
 /* Une gerbe d'eau (touché !) */
 function gerbeRd6E(c,x,y,s,u){ if(u<=0) return; c.fillStyle='rgba(116,192,252,.85)'; for(let k=0;k<9;k++){ const a=-Math.PI/2+(k-4)*.32, d=s*u*(.6+.4*(k%2));
   c.beginPath(); c.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,s*.1*(1.2-u*.4),0,7); c.fill(); } }
+/* 05/12 (HD 6e passe) : étiquette « colonne »/« ligne » plus serrée (rembourrage ×0,5) et zoom plafonné à ×1,06 :
+   ≥ 20 px de l'ombre de la grille et du cadre PENDANT le pop (texte toujours à 40 px) */
+function etiquetteRd6E(c,texte,x,y,taille,{coul='#212529',z=1}={}){ if(z<=0) return; const t=taille*Math.min(1.06,z); c.save(); c.font=`800 ${Math.round(t)}px "Segoe UI"`;
+  const w=c.measureText(texte).width+t*.5, h=t*1.45; c.fillStyle='#fff9db'; c.strokeStyle='#868e96'; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,t*.28); c.fill(); c.stroke();
+  c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; c.fillText(texte,x,y+t*.04); c.restore(); }
 function etoileRd6E(c,x,y,r,coul='#fab005'){ c.fillStyle=coul; c.strokeStyle='#e67700'; c.lineWidth=3; c.beginPath(); for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, rr=k%2?r*.45:r; c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr); } c.closePath(); c.fill(); c.stroke(); }
 
 FILMS['coordonnees']=function(outils){
@@ -44,8 +49,8 @@ FILMS['coordonnees']=function(outils){
       mer(c); const R=quadrillageRD(c,{...G,x:G.x-56},{fond:'#d0ebff',trait:'#1864ab'});
       const [x,y]=R.caseXY(1,4); if(T>=tEtoileC-.2) etoileRd6E(c,x,y,48*Math.min(1.15,zoom(T,tEtoileC-.2,.4)));
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,938,72,54*zoom(T,tToiC,.4),ROSE);
-      if(T>=tColC){ rondNombreE(c,'1',938,165,30,{z:zoom(T,tColC,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'colonne',938,245,40,{z:zoom(T,tColC,.45),coul:'#e8590c'}); }
-      if(T>=tLigneC){ rondNombreE(c,'2',938,335,30,{z:zoom(T,tLigneC,.5),coul:BLEU,fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'ligne',938,415,40,{z:zoom(T,tLigneC,.45),coul:BLEU}); }
+      if(T>=tColC){ rondNombreE(c,'1',938,165,30,{z:zoom(T,tColC,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); etiquetteRd6E(c,'colonne',938,245,40,{z:zoom(T,tColC,.45),coul:'#e8590c'}); }
+      if(T>=tLigneC){ rondNombreE(c,'2',938,335,30,{z:zoom(T,tLigneC,.5),coul:BLEU,fond:'rgba(255,255,255,.95)'}); etiquetteRd6E(c,'ligne',938,415,40,{z:zoom(T,tLigneC,.45),coul:BLEU}); }
       if(T>=tEtoileC) rondNombreE(c,'?',938,540,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
       tab.maj(); return; }
 
