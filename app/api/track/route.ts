@@ -23,8 +23,17 @@ function toSection(raw: string): string {
   return section.slice(0, 40);
 }
 
+// ⭐ 05/12/2026 — LES ROBOTS QUI SE NOMMENT NE SONT PLUS COMPTÉS. Les États-Unis
+// pesaient 22 % des vues sur 30 jours, dont 75 % en une semaine, sur des pages
+// en français : des robots qui exécutent le JavaScript. Ceux qui se déguisent
+// en navigateur passent encore ; le pays reste donc à lire avec prudence.
+const ROBOT =
+  /bot|bot\/|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|scrape|fetch|python|curl|wget|axios|node-fetch|go-http|java\/|gptbot|claudebot|anthropic|perplexity|bytespider|ccbot|amazonbot|applebot|bingbot|yandex|petalbot|semrush|ahrefs|mj12|dotbot|facebookexternalhit/i;
+
 export async function POST(req: Request) {
   try {
+    const agent = req.headers.get("user-agent") ?? "";
+    if (!agent || ROBOT.test(agent)) return new NextResponse(null, { status: 204 });
     const body = await req.json().catch(() => null);
     const rawPage = typeof body?.page === "string" ? body.page : "";
     if (!rawPage) return new NextResponse(null, { status: 204 });
