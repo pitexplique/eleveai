@@ -6,7 +6,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useEleve } from "@/context/EleveContext";
 import CarteMesNotions, { type Notion as NotionCompris } from "./CarteMesNotions";
 import CartePassions from "./CartePassions";
-import CarteEcrireJournal from "./CarteEcrireJournal";
 import CarteAvatar from "./CarteAvatar";
 import CartePseudo from "./CartePseudo";
 import BulletinDashboard from "@/components/bulletin/BulletinDashboard";
@@ -571,7 +570,7 @@ export default function DashboardEleveClient() {
         <CarteAvatar />
         <CartePassions />
         <CarteCodeParent />
-        <CarteEcrireJournal />
+        {/* 05/12, Frédéric : la carte « Écrire pour le Journal » n'est plus affichée (le bloc de relecture du prof non plus) ; le fichier est gardé. */}
 
 
         {messagesProf.length > 0 && (
