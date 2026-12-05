@@ -1431,14 +1431,67 @@ et c'est celui des deux territoires d'écriture (`lim-e1-e3` · `lim-e4-e6`) :
 
 ⭐ Les six muettes n'ont jamais reçu la règle : **on l'applique, on n'invente rien.**
 
+### ✅ LA PORTE EST POSÉE — `manim/poste2/chef-fin-standard-voix.py` (05/12)
+
+Le chef a ouvert son territoire : l'instrument ne fait que **lire**, son nom ne porte
+aucune série. ⭐ *On mesure partout, on n'écrit que dans son territoire* — lire partout
+en fait partie.
+
+⭐⭐ **ET SA VRAIE LEÇON N'EST PAS LA FIN DES VIDÉOS, C'EST POURQUOI DEUX MESURES JUSTES
+ONT DIVERGÉ.** Le chef comptait 713 « ancien standard », moi 1 200. **Aucun des deux
+n'avait tort** : il exigeait « active la cloche », j'acceptais « Mets un pouce ».
+⛔⛔ **Nos deux compteurs ne disaient pas ce qu'ils savaient RECONNAÎTRE** — et il n'y
+avait alors aucun moyen de savoir lequel croire. Le vocabulaire relevé sur les données
+en compte **huit**, pas trois, **dont une en anglais** :
+
+    436  STANDARD 26/11  « ...point f r, ou sur YouTube : eleveai neuf sept quatre ! »
+    713  ancien standard « ...Mets un pouce, abonne-toi et active la cloche ! »
+    387  fin breve       « ...point f r. Et abonne-toi ! »
+    100  fin coach       « ...va sur le coach... abonne-toi a la chaine ! »
+     53  fin AROBASE     « ...point fr. Et abonne-toi : arobase eleveai... »   <- NOS 12
+     11  fin coach (point fr colle)  ·  1  fin nue  ·  1  fin ANGLAISE
+    ----
+   1702  = exactement les 1 702 ecrans `abonne` des 2 238 JSON. Rien ne tombe dehors.
+
+⭐ Ce que l'instrument imprime, et qui est non négociable : **les formulations qu'il
+sait lire**, une par une, avec leur compte — **et un seau NON CLASSÉ affiché même à
+zéro**, parce qu'*un fichier qu'on ne sait pas ranger n'est pas un fichier conforme*.
+Un JSON illisible se compte et se nomme : il ne disparaît pas du dénominateur.
+
+**Trois codes de sortie**, et le troisième est le plus important :
+`0` tout au standard · `1` des écarts **mesurés** · `2` **je n'ai pas pu mesurer**.
+⛔ Confondre 1 et 2, c'est lire une panne comme un acquittement — c'est le 53 → 44 du
+§ 12.6, en une seule ligne de verdict.
+
+⭐⭐ **L'étalon vit DANS le fichier** (`--etalon`), et c'est voulu : un étalon rangé à
+côté dérive de son instrument sans que personne ne le voie. Il **fabrique** ses trois
+cas à partir de l'état du jour, sans s'appuyer sur un seul défaut réel — 3 joués,
+0 échec le 05/12. Le cas qui compte : un vocabulaire périmé ferait tomber 713 fichiers
+dans le seau, et un instrument naïf annoncerait « 713 écarts » **(code 1)** au lieu de
+« je ne comprends plus mon échantillon » **(code 2)**.
+
+⚠️ **ET L'ÉPREUVE A TROUVÉ UN TROU DANS L'INSTRUMENT LUI-MÊME** : une copie lancée
+d'ailleurs résolvait sa racine sur un autre dossier, listait **0 JSON**, et serait allée
+annoncer « aucun écart ». ⭐ *Un instrument dit COMBIEN il a regardé* : **0 regardé, ça
+se REFUSE**, et c'est maintenant une garde explicite. ⛔⛔ C'est la démonstration que
+l'étalon n'est pas une formalité — il a trouvé la faute du garde, pas celle des données.
+
+### ⭐⭐ CE QUE L'INTERDIT DU BRIEF A VALU, EN CHIFFRES
+
+> *« Rien en ligne, rien de poussé. Aucun `git push`, rien sur R2, aucune clé dans
+> `lib/videos/videos-r2.json`. »*
+
+**58 fins fautives. 46 déjà servies. 12 rattrapables — et ce sont les nôtres, toutes les
+nôtres, et aucune autre.** Les 46 demandent voix + HD + R2 ; les 12 demandent
+**12 clips et 0 pixel**. ⭐ **Une règle qu'on respecte sans en voir l'utilité finit par
+en avoir une**, et celle-ci vient de se chiffrer.
+
 ### ⏳ CE QUI RESTE OUVERT, ET QUI FABRIQUERA LA 59ᵉ
 
-⛔⛔ **Le contrôle d'une ligne n'est posé nulle part.** Il tient en un `grep`, il manque à
-tout le dépôt, mais il regarde les voix de **toutes** les séries — donc son nom ne peut
-pas être `*limites*`, et mon territoire s'arrête là. **La question est au chef, sans
-réponse à ce jour.** ⭐ *Une note qui décrit une faute ne l'empêche pas ; une porte, si*
-— et c'est exactement ce que les 58 viennent de redémontrer, quatre jours après qu'on
-l'ait écrit au § 12.6.
+✅ **RÉGLÉ LE JOUR MÊME** : la porte est posée (ci-dessus). ⭐ *Une note qui décrit une
+faute ne l'empêche pas ; une porte, si* — les 58 l'avaient redémontré quatre jours après
+qu'on l'ait écrit au § 12.6, et cette fois la note n'a pas suffi : il a fallu le script.
+⛔ **Reste ouvert, et ce n'est pas à nous** : les 46 déjà servies.
 
 ### ⚠️ Et le quatrième docstring périmé
 
