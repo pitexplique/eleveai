@@ -23955,5 +23955,239 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=sym_axiale&microId=sym_defi&display=simple"
+ },
+ "margo-rd-ce1-positions": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-paysage-miniature.vignette.webp",
+  "titre": "Les paniers du vannier : sur, sous, devant, entre — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_positions&display=simple"
+ },
+ "margo-rd-ce1-positions-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-short-miniature.vignette.webp",
+  "titre": "Ma chambre à ranger : sur, sous, devant, entre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_positions&display=simple"
+ },
+ "margo-rd-ce1-situer": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-paysage-miniature.vignette.webp",
+  "titre": "Les signes de la grutière : ma droite, ta droite — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_situer&display=simple"
+ },
+ "margo-rd-ce1-situer-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-short-miniature.vignette.webp",
+  "titre": "Le coucou de mamie : ma droite, ta droite — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_situer&display=simple"
+ },
+ "margo-rd-ce1-plan": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-paysage-miniature.vignette.webp",
+  "titre": "Le plan de la factrice : lire un plan — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_representation&display=simple"
+ },
+ "margo-rd-ce1-plan-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-short-miniature.vignette.webp",
+  "titre": "Le plan du parc : lire un plan — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_representation&display=simple"
+ },
+ "margo-rd-ce1-assemblages": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-paysage-miniature.vignette.webp",
+  "titre": "Les blocs du tailleur de pierre : les assemblages de cubes — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_assemblages&display=simple"
+ },
+ "margo-rd-ce1-assemblages-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-short-miniature.vignette.webp",
+  "titre": "Ma maison de cubes : les assemblages de cubes — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_assemblages&display=simple"
+ },
+ "margo-rd-ce1-cases-noeuds": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-paysage-miniature.vignette.webp",
+  "titre": "La toile de la brodeuse : cases et nœuds — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_cases_noeuds&display=simple"
+ },
+ "margo-rd-ce1-cases-noeuds-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-short-miniature.vignette.webp",
+  "titre": "Le point sur le cahier : cases et nœuds — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_cases_noeuds&display=simple"
+ },
+ "margo-rd-ce1-coordonnees": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-paysage-miniature.vignette.webp",
+  "titre": "Les pots du pépiniériste : colonne et ligne — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_coordonnees&display=simple"
+ },
+ "margo-rd-ce1-coordonnees-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-short-miniature.vignette.webp",
+  "titre": "La bataille navale : colonne et ligne — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_coordonnees&display=simple"
+ },
+ "margo-rd-ce1-deplacement": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-paysage-miniature.vignette.webp",
+  "titre": "Le chariot du cariste : décrire un déplacement — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_deplacement&display=simple"
+ },
+ "margo-rd-ce1-deplacement-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-short-miniature.vignette.webp",
+  "titre": "Le robot de la classe : décrire un déplacement — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_deplacement&display=simple"
+ },
+ "margo-rd-ce1-reperage-defi": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-paysage-miniature.vignette.webp",
+  "titre": "Le chien de la dresseuse : le défi du repérage — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_defi&display=simple"
+ },
+ "margo-rd-ce1-reperage-defi-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-short-miniature.vignette.webp",
+  "titre": "Les billes cachées : le défi du repérage — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_defi&display=simple"
+ },
+ "margo-rd-ce1-segment": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-paysage-miniature.vignette.webp",
+  "titre": "Les lignes du peintre des routes : segment ou droite ? — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_reconnaitre&display=simple"
+ },
+ "margo-rd-ce1-segment-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-short-miniature.vignette.webp",
+  "titre": "La corde à linge : segment ou droite ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_reconnaitre&display=simple"
+ },
+ "margo-rd-ce1-alignement": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-paysage-miniature.vignette.webp",
+  "titre": "Les piquets de la vigneronne : des points alignés ? — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_alignement_regle&display=simple"
+ },
+ "margo-rd-ce1-alignement-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-short-miniature.vignette.webp",
+  "titre": "Les plots du sport : des points alignés ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_alignement_regle&display=simple"
+ },
+ "margo-rd-ce1-tracer": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-paysage-miniature.vignette.webp",
+  "titre": "Les cadres de l'encadreur : tracer un segment — Ti Margo — épisode 11 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_tracer&display=simple"
+ },
+ "margo-rd-ce1-tracer-short": {
+  "fichier": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-short.mp4",
+  "poster": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-short-miniature.vignette.webp",
+  "titre": "La carte de fête : tracer un segment — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_tracer&display=simple"
+ },
+ "margo-rd-ce1-milieu": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-paysage-miniature.vignette.webp",
+  "titre": "Les cahiers de la relieuse : le milieu par pliage — Ti Margo — épisode 12 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_milieu&display=simple"
+ },
+ "margo-rd-ce1-milieu-short": {
+  "fichier": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-short.mp4",
+  "poster": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-short-miniature.vignette.webp",
+  "titre": "Le ruban partagé : le milieu par pliage — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_milieu&display=simple"
+ },
+ "margo-rd-ce1-droite-defi": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-paysage-miniature.vignette.webp",
+  "titre": "Le portail du soudeur : le défi des droites — Ti Margo — épisode 13 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_defi&display=simple"
+ },
+ "margo-rd-ce1-droite-defi-short": {
+  "fichier": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-short-miniature.vignette.webp",
+  "titre": "Mes deux étoiles : le défi des droites — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_defi&display=simple"
  }
 }

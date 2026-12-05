@@ -5166,5 +5166,330 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-rd-ce1-positions-short": {
+    "question": [
+      "Range ton ballon",
+      "entre le lit et l'armoire !"
+    ],
+    "accroche": "OÙ JE LE POSE ?",
+    "calcul": [
+      [
+        "Place A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Place B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Place C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-situer-short": {
+    "question": [
+      "Mamie, face à moi,",
+      "lève la main droite :"
+    ],
+    "accroche": "DE QUEL CÔTÉ ?",
+    "calcul": [
+      [
+        "à ma gauche ?",
+        "jaune",
+        85
+      ],
+      [
+        "à ma droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "derrière elle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-plan-short": {
+    "question": [
+      "À l'entrée du parc,",
+      "je suis les flèches :"
+    ],
+    "accroche": "OÙ J'ARRIVE ?",
+    "calcul": [
+      [
+        "au toboggan ?",
+        "jaune",
+        85
+      ],
+      [
+        "au bac à sable ?",
+        "jaune",
+        85
+      ],
+      [
+        "au kiosque ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-assemblages-short": {
+    "question": [
+      "Je copie la maison",
+      "de cubes de ma sœur :"
+    ],
+    "accroche": "COMBIEN DE CUBES ?",
+    "calcul": [
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "3 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-cases-noeuds-short": {
+    "question": [
+      "La maîtresse dit :",
+      "un point sur un nœud !"
+    ],
+    "accroche": "LEQUEL ?",
+    "calcul": [
+      [
+        "Point A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Point B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Point C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-coordonnees-short": {
+    "question": [
+      "Bataille navale :",
+      "mon petit bateau est caché"
+    ],
+    "accroche": "DANS QUELLE CASE ?",
+    "calcul": [
+      [
+        "B4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "D2 ?",
+        "jaune",
+        110
+      ],
+      [
+        "D3 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-deplacement-short": {
+    "question": [
+      "Mon robot : 2 à droite,",
+      "puis 1 vers le haut"
+    ],
+    "accroche": "OÙ ARRIVE-T-IL ?",
+    "calcul": [
+      [
+        "Case A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Case B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Case C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-reperage-defi-short": {
+    "question": [
+      "Ma sœur a caché",
+      "mon sac de billes !"
+    ],
+    "accroche": "OÙ EST-IL ?",
+    "calcul": [
+      [
+        "Case A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Case B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Case C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-segment-short": {
+    "question": [
+      "La corde à linge,",
+      "d'un poteau à l'autre :"
+    ],
+    "accroche": "SEGMENT OU DROITE ?",
+    "calcul": [
+      [
+        "un point ?",
+        "jaune",
+        85
+      ],
+      [
+        "une droite ?",
+        "jaune",
+        85
+      ],
+      [
+        "un segment ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-alignement-short": {
+    "question": [
+      "Deux plots posés :",
+      "où va le troisième ?"
+    ],
+    "accroche": "BIEN ALIGNÉ ?",
+    "calcul": [
+      [
+        "Place A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Place B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Place C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-tracer-short": {
+    "question": [
+      "Un trait de 7 cm :",
+      "je pose ma règle…"
+    ],
+    "accroche": "COMMENT ?",
+    "calcul": [
+      [
+        "Le 0 sur le point ?",
+        "jaune",
+        85
+      ],
+      [
+        "Le 1 sur le point ?",
+        "jaune",
+        85
+      ],
+      [
+        "Le bout de la règle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-milieu-short": {
+    "question": [
+      "Je partage mon ruban",
+      "avec ma petite sœur :"
+    ],
+    "accroche": "OÙ JE COUPE ?",
+    "calcul": [
+      [
+        "Marque A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Marque B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Marque C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-rd-ce1-droite-defi-short": {
+    "question": [
+      "Deux étoiles",
+      "sur mon cahier :"
+    ],
+    "accroche": "COMBIEN DE DROITES ?",
+    "calcul": [
+      [
+        "beaucoup ?",
+        "jaune",
+        110
+      ],
+      [
+        "une seule ?",
+        "jaune",
+        110
+      ],
+      [
+        "deux ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

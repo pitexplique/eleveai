@@ -148054,6 +148054,1835 @@
         "jeux-defis",
         "art-design"
       ]
+    },
+    {
+      "id": "margo-rd-ce1-positions",
+      "pas_avant": "2028-03-18",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_espace_positions",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-paysage-miniature.png",
+      "titre": "Les paniers du vannier : sur, sous, devant, entre — Ti Margo — épisode 1 · Maths CE1",
+      "accroche": "Je suis chez Lucien, le vannier. Il tresse des paniers avec de l'osier. Pour ranger son atelier, il me dit où poser chaque panier !\n\nDans cette vidéo :\n• pour dire où est un objet, je le compare à un autre : sur ou sous, devant ou derrière, entre, à gauche ou à droite\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_positions&display=simple\n\n🦎 Épisode 1 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les paniers du vannier"
+        ],
+        [
+          "00:13",
+          "Sur et sous"
+        ],
+        [
+          "00:23",
+          "Devant et derrière"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:17",
+          "Question 2"
+        ],
+        [
+          "01:49",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "sur et sous",
+        "devant et derrière",
+        "entre",
+        "à gauche, à droite",
+        "vannier",
+        "paniers en osier",
+        "ranger sa chambre",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Lucien pose sa boîte de ciseaux sur le panier. Où est le panier ?",
+          "choix": [
+            "sur la boîte",
+            "à côté de la boîte",
+            "sous la boîte"
+          ],
+          "reponse": 2,
+          "explication": "La boîte est sur le panier. Donc le panier est sous la boîte. Sur et sous, ça se retourne !"
+        },
+        {
+          "t": "01:17",
+          "question": "Lucien veut le panier à œufs à gauche du panier à pommes. Où le pose-t-il ?",
+          "choix": [
+            "à gauche du panier à pommes",
+            "à droite du panier à pommes",
+            "sur le panier à pommes"
+          ],
+          "reponse": 0,
+          "explication": "À gauche du panier à pommes, c'est la place A. B, c'est à droite. C, c'est sur le panier."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-positions-short",
+      "pas_avant": "2028-03-18",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_espace_positions",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-positions",
+      "fichier": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-short.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-positions/eleveai-maths-margo-rd-ce1-positions-short-miniature.png",
+      "titre": "Ma chambre à ranger : sur, sous, devant, entre — CE1 #Shorts",
+      "accroche": "Maman me dit : range ton ballon entre le lit et l'armoire.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : où est le chat, par rapport à la chaise ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_positions&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce1",
+      "tags": [
+        "sur et sous",
+        "devant et derrière",
+        "entre",
+        "à gauche, à droite",
+        "vannier",
+        "paniers en osier",
+        "ranger sa chambre",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Maman me dit : range ton ballon entre le lit et l'armoire. Où dois-je poser mon ballon ?",
+          "choix": [
+            "sur le lit",
+            "par terre, entre le lit et l'armoire",
+            "à droite de l'armoire"
+          ],
+          "reponse": 1,
+          "explication": "Entre, c'est au milieu : le lit d'un côté, l'armoire de l'autre. Rangé !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-situer",
+      "pas_avant": "2028-03-19",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_espace_situer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-paysage-miniature.png",
+      "titre": "Les signes de la grutière : ma droite, ta droite — Ti Margo — épisode 2 · Maths CE1",
+      "accroche": "Fatou est grutière : du haut de sa grue, elle soulève des charges très lourdes. En bas, Marc lui fait des signes pour la guider.\n\nDans cette vidéo :\n• je dis une position par rapport à un repère\n• si je change de repère, le mot change\n• et pour quelqu'un qui est face à moi, je me mets à sa place\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_situer&display=simple\n\n🦎 Épisode 2 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les signes de la grutière"
+        ],
+        [
+          "00:11",
+          "Je choisis un repère"
+        ],
+        [
+          "00:22",
+          "Face à moi : sa droite"
+        ],
+        [
+          "00:41",
+          "Question 1"
+        ],
+        [
+          "01:14",
+          "Question 2"
+        ],
+        [
+          "01:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "ma droite, ta droite",
+        "se repérer",
+        "face à moi",
+        "changer de repère",
+        "grutière",
+        "grue",
+        "chantier",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:41",
+          "question": "Marc est face à moi. Il lève le bras gauche. Je le vois de quel côté ?",
+          "choix": [
+            "à ma gauche",
+            "à ma droite",
+            "au milieu"
+          ],
+          "reponse": 1,
+          "explication": "Marc est tourné vers moi : sa gauche est du côté de ma droite."
+        },
+        {
+          "t": "01:14",
+          "question": "Les briques sont à gauche de la poutre. Alors, où est la poutre, par rapport aux briques ?",
+          "choix": [
+            "à gauche des briques",
+            "sur les briques",
+            "à droite des briques"
+          ],
+          "reponse": 2,
+          "explication": "Si les briques sont à gauche de la poutre, alors la poutre est à droite des briques. Quand je change de repère, le mot change."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-situer-short",
+      "pas_avant": "2028-03-19",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_espace_situer",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-situer",
+      "fichier": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-situer/eleveai-maths-margo-rd-ce1-situer-short-miniature.png",
+      "titre": "Le coucou de mamie : ma droite, ta droite — CE1 #Shorts",
+      "accroche": "Mamie arrive. Elle est face à moi, et elle me fait coucou avec sa main droite.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : ton copain est face à toi, et il lève la main gauche. Tu la vois de quel côté ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_situer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce1",
+      "tags": [
+        "ma droite, ta droite",
+        "se repérer",
+        "face à moi",
+        "changer de repère",
+        "grutière",
+        "grue",
+        "chantier",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Mamie arrive. Elle est face à moi, et elle me fait coucou avec sa main droite. Sa main droite, je la vois de quel côté ?",
+          "choix": [
+            "à ma gauche",
+            "à ma droite",
+            "derrière elle"
+          ],
+          "reponse": 0,
+          "explication": "Mamie est tournée vers moi : sa droite est de mon côté gauche. Coucou, mamie !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-plan",
+      "pas_avant": "2028-03-20",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_espace_representation",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-paysage-miniature.png",
+      "titre": "Le plan de la factrice : lire un plan — Ti Margo — épisode 3 · Maths CE1",
+      "accroche": "Mireille est factrice. Chaque matin, elle apporte les lettres dans toutes les maisons. Pour ne pas se perdre, elle a un plan !\n\nDans cette vidéo :\n• un plan, c'est vu d'en haut\n• je cherche des repères\n• puis je suis le chemin, ou je regarde les voisins : à droite, à gauche, au-dessus, en dessous\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_representation&display=simple\n\n🦎 Épisode 3 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le plan de la factrice"
+        ],
+        [
+          "00:12",
+          "Un plan : vu d'en haut"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "lire un plan",
+        "vu d'en haut",
+        "suivre un chemin",
+        "factrice",
+        "village",
+        "parc",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Le plan, ligne par ligne : la poste, la fontaine, une maison ; une maison, l'école, le stade ; la boulangerie, une maison, le jardin. Mireille part de la poste et suit les flèches : une case vers le bas, puis encore une vers le bas. Où arrive-t-elle ?",
+          "choix": [
+            "la boulangerie",
+            "l'école",
+            "la fontaine"
+          ],
+          "reponse": 0,
+          "explication": "Je suis les flèches jusqu'au bout : elles s'arrêtent à la boulangerie."
+        },
+        {
+          "t": "01:08",
+          "question": "Le plan, ligne par ligne : la poste, la fontaine, une maison ; une maison, l'école, le stade ; la boulangerie, une maison, le jardin. Qu'y a-t-il juste à droite de l'école ?",
+          "choix": [
+            "la fontaine",
+            "le stade",
+            "la poste"
+          ],
+          "reponse": 1,
+          "explication": "Je trouve l'école, puis je regarde la case d'à côté, à droite : c'est le stade. La fontaine, elle, est au-dessus de l'école."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-plan-short",
+      "pas_avant": "2028-03-20",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_espace_representation",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-plan",
+      "fichier": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-short.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-plan/eleveai-maths-margo-rd-ce1-plan-short-miniature.png",
+      "titre": "Le plan du parc : lire un plan — CE1 #Shorts",
+      "accroche": "À l'entrée du parc, il y a un plan. Je veux suivre les flèches !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : sur le plan, qu'y a-t-il à gauche du toboggan ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_representation&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce1",
+      "tags": [
+        "lire un plan",
+        "vu d'en haut",
+        "suivre un chemin",
+        "factrice",
+        "village",
+        "parc",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "À l'entrée du parc, il y a un plan. Je veux suivre les flèches ! Sur le plan du parc, en haut : le bac à sable, le toboggan, le kiosque. Les flèches partent de l'entrée, montent à côté du toboggan, puis tournent à droite jusqu'au bout. Où est-ce que j'arrive ?",
+          "choix": [
+            "au toboggan",
+            "au bac à sable",
+            "au kiosque"
+          ],
+          "reponse": 2,
+          "explication": "Les flèches passent à côté du toboggan, mais elles s'arrêtent au kiosque. Une glace, s'il vous plaît !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-assemblages",
+      "pas_avant": "2028-03-21",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_espace_assemblages",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-paysage-miniature.png",
+      "titre": "Les blocs du tailleur de pierre : les assemblages de cubes — Ti Margo — épisode 4 · Maths CE1",
+      "accroche": "Hugo est tailleur de pierre. Il taille des blocs bien droits, et avec, il construit des murets.\n\nDans cette vidéo :\n• pour copier un assemblage, je pose d'abord le bas, puis j'avance étage par étage\n• et pour compter les cubes, je compte étage par étage\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_assemblages&display=simple\n\n🦎 Épisode 4 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les blocs du tailleur de pierre"
+        ],
+        [
+          "00:10",
+          "Le cube et le pavé"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "assemblages de cubes",
+        "cube",
+        "pavé",
+        "compter étage par étage",
+        "tailleur de pierre",
+        "muret",
+        "cubes en bois",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Hugo construit un muret : 3 étages de 4 cubes. Combien de cubes en tout ?",
+          "choix": [
+            "7",
+            "4",
+            "12"
+          ],
+          "reponse": 2,
+          "explication": "Étage par étage : 4 + 4 + 4 = 12."
+        },
+        {
+          "t": "01:07",
+          "question": "Le modèle : 3 cubes en bas, 2 au milieu, 1 en haut, tout collé à gauche. Quelle construction est pareille au modèle ?",
+          "choix": [
+            "3 en bas, 2 au milieu, 1 en haut, le cube du haut à droite",
+            "3 en bas, 2 au milieu, 1 en haut, tout à gauche",
+            "3 en bas, 1 au milieu, 1 en haut, tout à gauche"
+          ],
+          "reponse": 1,
+          "explication": "Je compare étage par étage : 3 en bas, 2 au milieu, 1 en haut, collés à gauche. Sur la A, le cube du haut est à droite. Sur la C, il manque un cube."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-assemblages-short",
+      "pas_avant": "2028-03-21",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_espace_assemblages",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-assemblages",
+      "fichier": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-short.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-assemblages/eleveai-maths-margo-rd-ce1-assemblages-short-miniature.png",
+      "titre": "Ma maison de cubes : les assemblages de cubes — CE1 #Shorts",
+      "accroche": "Je veux copier la maison de cubes de ma sœur.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une tour de 3 étages, avec 2 cubes à chaque étage. Combien de cubes ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_espace_assemblages&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce1",
+      "tags": [
+        "assemblages de cubes",
+        "cube",
+        "pavé",
+        "compter étage par étage",
+        "tailleur de pierre",
+        "muret",
+        "cubes en bois",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:06",
+          "question": "Je veux copier la maison de cubes de ma sœur. Le modèle : 3 cubes en rang, et 1 cube posé sur celui de gauche. Combien de cubes me faut-il ?",
+          "choix": [
+            "4",
+            "3",
+            "5"
+          ],
+          "reponse": 0,
+          "explication": "3 en bas, plus un en haut : 4 cubes. Je n'oublie pas celui du haut !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-cases-noeuds",
+      "pas_avant": "2028-03-22",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_reperage_cases_noeuds",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-paysage-miniature.png",
+      "titre": "La toile de la brodeuse : cases et nœuds — Ti Margo — épisode 5 · Maths CE1",
+      "accroche": "Inès est brodeuse. Elle brode des dessins avec du fil, sur une toile en quadrillage.\n\nDans cette vidéo :\n• une case, c'est un petit carré : je la colorie\n• un nœud, c'est là où 2 traits se croisent : je le marque d'un point\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_cases_noeuds&display=simple\n\n🦎 Épisode 5 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La toile de la brodeuse"
+        ],
+        [
+          "00:16",
+          "Un nœud : deux traits se croisent"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:40",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "quadrillage",
+        "case",
+        "nœud",
+        "compter les cases",
+        "brodeuse",
+        "broderie",
+        "cahier à carreaux",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Inès pose une perle sur un nœud. Laquelle ?",
+          "choix": [
+            "au milieu d'une case",
+            "là où deux traits se croisent",
+            "sur un trait, entre deux croisements"
+          ],
+          "reponse": 1,
+          "explication": "La perle B est là où 2 traits se croisent : c'est un nœud. La A est dans une case. La C est sur un trait, mais pas sur un croisement."
+        },
+        {
+          "t": "01:08",
+          "question": "Ce petit morceau de toile a 2 lignes de 4 cases. Combien de cases en tout ?",
+          "choix": [
+            "8",
+            "6",
+            "10"
+          ],
+          "reponse": 0,
+          "explication": "4 cases par ligne, et 2 lignes : 4 + 4, 8."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-cases-noeuds-short",
+      "pas_avant": "2028-03-22",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_reperage_cases_noeuds",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-cases-noeuds",
+      "fichier": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-short.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-cases-noeuds/eleveai-maths-margo-rd-ce1-cases-noeuds-short-miniature.png",
+      "titre": "Le point sur le cahier : cases et nœuds — CE1 #Shorts",
+      "accroche": "La maîtresse dit : fais un point sur un nœud de ton cahier.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 lignes de 3 cases. Combien de cases en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_cases_noeuds&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce1",
+      "tags": [
+        "quadrillage",
+        "case",
+        "nœud",
+        "compter les cases",
+        "brodeuse",
+        "broderie",
+        "cahier à carreaux",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "La maîtresse dit : fais un point sur un nœud de ton cahier. Quel point est sur un nœud ?",
+          "choix": [
+            "au milieu d'un carreau",
+            "sur un trait",
+            "là où deux traits se croisent"
+          ],
+          "reponse": 2,
+          "explication": "Le point C est pile là où 2 traits se croisent : c'est un nœud."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-coordonnees",
+      "pas_avant": "2028-03-23",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_reperage_coordonnees",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-paysage-miniature.png",
+      "titre": "Les pots du pépiniériste : colonne et ligne — Ti Margo — épisode 6 · Maths CE1",
+      "accroche": "Théo est pépiniériste : il fait pousser de petits arbres dans des pots. Ses pots sont rangés en quadrillage.\n\nDans cette vidéo :\n• pour trouver une case, il me faut 2 informations : d'abord la colonne, avec sa lettre\n• puis la ligne, avec son nombre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_coordonnees&display=simple\n\n🦎 Épisode 6 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les pots du pépiniériste"
+        ],
+        [
+          "00:10",
+          "Colonnes : lettres ; lignes : nombres"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:39",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "coordonnées",
+        "colonne et ligne",
+        "quadrillage",
+        "bataille navale",
+        "pépiniériste",
+        "pots",
+        "letchi",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Le rosier est dans la colonne B, sur la ligne 3. Où est le rosier ?",
+          "choix": [
+            "B3",
+            "C2",
+            "B4"
+          ],
+          "reponse": 0,
+          "explication": "Je lis d'abord la colonne : B. Puis la ligne : 3. B3. C2, c'est la place du citronnier !"
+        },
+        {
+          "t": "01:07",
+          "question": "Le quadrillage : colonnes A, B, C, D de gauche à droite, lignes 1, 2, 3, 4 de bas en haut. Théo plante un petit letchi en D1. Dans quelle case ?",
+          "choix": [
+            "tout en haut, tout à gauche",
+            "2ᵉ ligne en partant du bas, tout à droite",
+            "tout en bas, tout à droite"
+          ],
+          "reponse": 2,
+          "explication": "Colonne D, tout à droite. Ligne 1, tout en bas. La case A, c'est A4 : la lettre et le nombre sont échangés !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-coordonnees-short",
+      "pas_avant": "2028-03-23",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_reperage_coordonnees",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-coordonnees",
+      "fichier": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-short.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-coordonnees/eleveai-maths-margo-rd-ce1-coordonnees-short-miniature.png",
+      "titre": "La bataille navale : colonne et ligne — CE1 #Shorts",
+      "accroche": "Je joue à la bataille navale avec ma cousine. Mon petit bateau est caché sur ma grille.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dans quelle case est l'étoile ? Dis la colonne, puis la ligne, à voix haute, ou réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_coordonnees&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce1",
+      "tags": [
+        "coordonnées",
+        "colonne et ligne",
+        "quadrillage",
+        "bataille navale",
+        "pépiniériste",
+        "pots",
+        "letchi",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je joue à la bataille navale avec ma cousine. Mon petit bateau est caché sur ma grille. Mon petit bateau est dans la colonne D, sur la ligne 2. Où est mon petit bateau ?",
+          "choix": [
+            "B4",
+            "D2",
+            "D3"
+          ],
+          "reponse": 1,
+          "explication": "Colonne D, ligne 2 : D2. Ma cousine dit D2… Touché !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-deplacement",
+      "pas_avant": "2028-03-24",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_reperage_deplacement",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-paysage-miniature.png",
+      "titre": "Le chariot du cariste : décrire un déplacement — Ti Margo — épisode 7 · Maths CE1",
+      "accroche": "Malik est cariste : il conduit un chariot élévateur pour déplacer des cartons. Dans son entrepôt, le sol est quadrillé.\n\nDans cette vidéo :\n• pour décrire un chemin, je compte les cases, et je dis la direction, étape par étape, dans l'ordre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_deplacement&display=simple\n\n🦎 Épisode 7 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le chariot du cariste"
+        ],
+        [
+          "00:11",
+          "Les 4 directions"
+        ],
+        [
+          "00:30",
+          "La gauche défait la droite"
+        ],
+        [
+          "00:42",
+          "Question 1"
+        ],
+        [
+          "01:18",
+          "Question 2"
+        ],
+        [
+          "01:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "décrire un déplacement",
+        "flèches",
+        "quadrillage",
+        "coder un chemin",
+        "cariste",
+        "chariot élévateur",
+        "robot",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:42",
+          "question": "Malik avance de 4 cases vers la droite, recule d'une case vers la gauche, puis monte de 2 cases vers le haut. Où arrive-t-il ?",
+          "choix": [
+            "4 cases vers la droite, 2 vers le haut",
+            "3 cases vers la droite, 1 vers le haut",
+            "3 cases vers la droite, 2 vers le haut"
+          ],
+          "reponse": 2,
+          "explication": "4 vers la droite, une vers la gauche : il reste 3. Puis 2 vers le haut. Il arrive en C."
+        },
+        {
+          "t": "01:18",
+          "question": "Le chemin dessiné : 2 cases vers le haut, puis 3 cases vers la droite. Quel est ce chemin ?",
+          "choix": [
+            "2 ↑ puis 3 →",
+            "3 ↑ puis 2 →",
+            "2 → puis 3 ↑"
+          ],
+          "reponse": 0,
+          "explication": "D'abord vers le haut : 1, 2. Puis vers la droite : 1, 2, 3. L'ordre compte !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-deplacement-short",
+      "pas_avant": "2028-03-24",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_reperage_deplacement",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-deplacement",
+      "fichier": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-short.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-deplacement/eleveai-maths-margo-rd-ce1-deplacement-short-miniature.png",
+      "titre": "Le robot de la classe : décrire un déplacement — CE1 #Shorts",
+      "accroche": "En classe, on programme un petit robot avec des cartes flèches.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le robot avance de 3 cases vers la droite, puis recule d'une case. À combien de cases de son départ est-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce1",
+      "tags": [
+        "décrire un déplacement",
+        "flèches",
+        "quadrillage",
+        "coder un chemin",
+        "cariste",
+        "chariot élévateur",
+        "robot",
+        "repérage",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "En classe, on programme un petit robot avec des cartes flèches. Le robot avance de 2 cases vers la droite, puis d'une case vers le haut. Où arrive-t-il ?",
+          "choix": [
+            "2 cases vers la droite, 1 vers le haut",
+            "2 cases vers la droite, sur la ligne du départ",
+            "1 case vers la droite, 2 vers le haut"
+          ],
+          "reponse": 0,
+          "explication": "1, 2 vers la droite. Un vers le haut. Bip bip !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-reperage-defi",
+      "pas_avant": "2028-03-25",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_reperage_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-paysage-miniature.png",
+      "titre": "Le chien de la dresseuse : le défi du repérage — Ti Margo — épisode 8 · Maths CE1",
+      "accroche": "Clara dresse des chiens. Son chien Filou suit ses ordres, case par case, sur un grand quadrillage tracé à la craie.\n\nDans cette vidéo :\n• dans un long chemin, les sens contraires s'annulent\n• je regroupe ce qui va dans le même sens, puis je compte\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_defi&display=simple\n\n🦎 Épisode 8 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le chien de la dresseuse"
+        ],
+        [
+          "00:11",
+          "La gauche annule la droite"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Question 2"
+        ],
+        [
+          "02:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "repérage",
+        "sens contraires",
+        "regrouper les déplacements",
+        "dresseuse de chiens",
+        "chien",
+        "chasse au trésor",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Filou va 2 cases vers la droite, 2 vers le haut, 2 vers la gauche, et 2 vers le bas. Où arrive-t-il ?",
+          "choix": [
+            "2 cases à droite du départ",
+            "au point de départ",
+            "4 cases plus haut"
+          ],
+          "reponse": 1,
+          "explication": "La gauche annule la droite, et le bas annule le haut. Filou a fait un carré : il est revenu au départ !"
+        },
+        {
+          "t": "01:22",
+          "question": "L'os est 3 cases à droite, et 2 cases plus haut. Sans passer en biais, combien de cases Filou doit-il parcourir, au minimum ?",
+          "choix": [
+            "3",
+            "6",
+            "5"
+          ],
+          "reponse": 2,
+          "explication": "3 vers la droite, plus 2 vers le haut : 3 + 2, 5 cases. Bravo, Filou !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-reperage-defi-short",
+      "pas_avant": "2028-03-25",
+      "notionId": "reperage",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_reperage_defi",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-reperage-defi",
+      "fichier": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-reperage-defi/eleveai-maths-margo-rd-ce1-reperage-defi-short-miniature.png",
+      "titre": "Les billes cachées : le défi du repérage — CE1 #Shorts",
+      "accroche": "Ma grande sœur a caché mon sac de billes. Elle m'a écrit le chemin !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 4 cases vers la droite, puis 4 vers la gauche. Où arrives-tu ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=reperage&microId=ce1_reperage_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #repérage #ce1",
+      "tags": [
+        "défi",
+        "repérage",
+        "sens contraires",
+        "regrouper les déplacements",
+        "dresseuse de chiens",
+        "chien",
+        "chasse au trésor",
+        "se repérer dans l'espace",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Ma grande sœur a caché mon sac de billes. Elle m'a écrit le chemin ! 3 cases vers la droite, une vers la gauche, puis 2 vers le haut. Où est mon sac de billes ?",
+          "choix": [
+            "3 cases vers la droite, 2 vers le haut",
+            "2 cases vers la droite, 2 vers le haut",
+            "2 cases vers la droite, 1 vers le haut"
+          ],
+          "reponse": 1,
+          "explication": "3 − 1 : 2 cases vers la droite. Puis 2 vers le haut. Trouvé !"
+        }
+      ],
+      "centres": [
+        "animaux",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-segment",
+      "pas_avant": "2028-03-26",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_segment_reconnaitre",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-paysage-miniature.png",
+      "titre": "Les lignes du peintre des routes : segment ou droite ? — Ti Margo — épisode 9 · Maths CE1",
+      "accroche": "Paulo peint les lignes blanches sur les routes. Avec lui, je découvre les points, les segments et les droites.\n\nDans cette vidéo :\n• un point, c'est une croix\n• un segment, c'est un trait qui s'arrête à ses 2 bouts\n• une droite continue des 2 côtés, sans fin\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_reconnaitre&display=simple\n\n🦎 Épisode 9 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les lignes du peintre des routes"
+        ],
+        [
+          "00:10",
+          "Un point : une croix"
+        ],
+        [
+          "00:28",
+          "Une droite ne s'arrête jamais"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:06",
+          "Question 2"
+        ],
+        [
+          "01:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "point",
+        "segment",
+        "droite",
+        "reconnaître un segment",
+        "peintre des routes",
+        "lignes blanches",
+        "corde à linge",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Lequel est un segment ?",
+          "choix": [
+            "un trait qui s'arrête à deux croix",
+            "un trait qui continue des deux côtés",
+            "une croix seule"
+          ],
+          "reponse": 0,
+          "explication": "Il s'arrête à ses 2 bouts. Le B continue : c'est une droite. Le C, c'est un point."
+        },
+        {
+          "t": "01:06",
+          "question": "Au milieu de la route, Paulo a peint 4 tirets, bien séparés. Combien de segments vois-tu ?",
+          "choix": [
+            "3",
+            "4",
+            "1"
+          ],
+          "reponse": 1,
+          "explication": "Chaque tiret s'arrête à ses 2 bouts : 1, 2, 3, 4 segments."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-segment-short",
+      "pas_avant": "2028-03-26",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_segment_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-segment",
+      "fichier": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-short.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-segment/eleveai-maths-margo-rd-ce1-segment-short-miniature.png",
+      "titre": "La corde à linge : segment ou droite ? — CE1 #Shorts",
+      "accroche": "J'aide à étendre le linge. La corde est tendue entre 2 poteaux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de segments forment ce triangle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #ce1",
+      "tags": [
+        "point",
+        "segment",
+        "droite",
+        "reconnaître un segment",
+        "peintre des routes",
+        "lignes blanches",
+        "corde à linge",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "J'aide à étendre le linge. La corde est tendue entre 2 poteaux. La corde, d'un poteau à l'autre, c'est…",
+          "choix": [
+            "un point",
+            "une droite",
+            "un segment"
+          ],
+          "reponse": 2,
+          "explication": "La corde s'arrête aux 2 poteaux : c'est un segment. Une droite, elle, ne s'arrêterait jamais !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-alignement",
+      "pas_avant": "2028-03-27",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_alignement_regle",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-paysage-miniature.png",
+      "titre": "Les piquets de la vigneronne : des points alignés ? — Ti Margo — épisode 10 · Maths CE1",
+      "accroche": "Rose est vigneronne. Pour planter de nouvelles vignes, elle plante des piquets bien alignés.\n\nDans cette vidéo :\n• des points sont alignés quand une même droite passe par tous\n• pour vérifier, je pose la règle sur 2 points, et je regarde le troisième\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_alignement_regle&display=simple\n\n🦎 Épisode 10 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les piquets de la vigneronne"
+        ],
+        [
+          "00:14",
+          "Je vérifie à la règle"
+        ],
+        [
+          "00:39",
+          "Question 1"
+        ],
+        [
+          "01:10",
+          "Question 2"
+        ],
+        [
+          "01:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "points alignés",
+        "alignement",
+        "vérifier avec la règle",
+        "vigneronne",
+        "vigne",
+        "piquets",
+        "plots",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:39",
+          "question": "Où Rose doit-elle planter le troisième piquet, pour qu'il soit aligné avec les 2 autres ?",
+          "choix": [
+            "un peu au-dessus de la ficelle",
+            "un peu en dessous de la ficelle",
+            "contre la ficelle, plus loin"
+          ],
+          "reponse": 2,
+          "explication": "Le piquet C touche la ficelle tendue : les 3 sont alignés. A et B en sont un peu écartés."
+        },
+        {
+          "t": "01:10",
+          "question": "Dans quel groupe les 3 points sont-ils alignés ?",
+          "choix": [
+            "les 3 points sur une même ligne droite",
+            "le point du milieu un peu plus haut",
+            "les 3 points en triangle"
+          ],
+          "reponse": 0,
+          "explication": "La règle touche les 3 points du groupe A. Dans le B, le point du milieu est un peu au-dessus. Dans le C, ils font un triangle."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-alignement-short",
+      "pas_avant": "2028-03-27",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_alignement_regle",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-alignement",
+      "fichier": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-short.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-alignement/eleveai-maths-margo-rd-ce1-alignement-short-miniature.png",
+      "titre": "Les plots du sport : des points alignés ? — CE1 #Shorts",
+      "accroche": "En sport, la maîtresse a posé 2 plots. Je dois en poser un troisième, bien aligné.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 3 croix sur ton cahier. Avec quel outil vérifies-tu qu'elles sont alignées ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_alignement_regle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #ce1",
+      "tags": [
+        "points alignés",
+        "alignement",
+        "vérifier avec la règle",
+        "vigneronne",
+        "vigne",
+        "piquets",
+        "plots",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "En sport, la maîtresse a posé 2 plots. Je dois en poser un troisième, bien aligné. Où dois-je poser mon plot, pour qu'il soit aligné avec les 2 autres ?",
+          "choix": [
+            "un peu à côté",
+            "dans le prolongement des deux plots",
+            "en dessous des deux plots"
+          ],
+          "reponse": 1,
+          "explication": "Je pose un long bâton bien droit sur les 2 plots : il passe par B. Aligné !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-tracer",
+      "pas_avant": "2028-03-28",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_segment_tracer",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-paysage-miniature.png",
+      "titre": "Les cadres de l'encadreur : tracer un segment — Ti Margo — épisode 11 · Maths CE1",
+      "accroche": "Yanis est encadreur : il fabrique des cadres pour les tableaux. Avant de couper, il trace des segments bien droits.\n\nDans cette vidéo :\n• pour tracer un segment : 2 points, la règle contre les 2, et le crayon le long du bord\n• pour une longueur, je mets le 0 sur le départ\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_tracer&display=simple\n\n🦎 Épisode 11 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cadres de l'encadreur"
+        ],
+        [
+          "00:11",
+          "Deux points : départ et arrivée"
+        ],
+        [
+          "00:27",
+          "6 cm : le 0 sur le départ"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:16",
+          "Question 2"
+        ],
+        [
+          "01:45",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "tracer un segment",
+        "règle graduée",
+        "le zéro de la règle",
+        "centimètres",
+        "encadreur",
+        "cadres",
+        "carte de fête",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Yanis trace un segment de 9 cm. Le 0 de sa règle est sur le point A. Sur quelle graduation marque-t-il B ?",
+          "choix": [
+            "sur le 10",
+            "sur le 8",
+            "sur le 9"
+          ],
+          "reponse": 2,
+          "explication": "Le 0 au départ, et B sur le 9 : de 0 à 9, il y a 9 cm."
+        },
+        {
+          "t": "01:16",
+          "question": "Quel segment est bien tracé, de A à B ?",
+          "choix": [
+            "un trait tordu (le crayon a dérapé)",
+            "un trait droit, pile de A à B",
+            "un trait droit qui dépasse A et B"
+          ],
+          "reponse": 1,
+          "explication": "Il est droit, et il s'arrête pile sur A et sur B. Le A est tordu. Le C dépasse."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-tracer-short",
+      "pas_avant": "2028-03-28",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_segment_tracer",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-tracer",
+      "fichier": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-short.mp4",
+      "miniature": "ce1/maths/ti-margo/11-ce1-tracer/eleveai-maths-margo-rd-ce1-tracer-short-miniature.png",
+      "titre": "La carte de fête : tracer un segment — CE1 #Shorts",
+      "accroche": "Je fabrique une carte de fête. Je veux tracer un trait de 7 cm.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : pour un segment de 5 cm, sur quelle graduation t'arrêtes-tu ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_segment_tracer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #ce1",
+      "tags": [
+        "tracer un segment",
+        "règle graduée",
+        "le zéro de la règle",
+        "centimètres",
+        "encadreur",
+        "cadres",
+        "carte de fête",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Je fabrique une carte de fête. Je veux tracer un trait de 7 cm. Comment je pose ma règle sur le point de départ ?",
+          "choix": [
+            "le 0 sur le point",
+            "le 1 sur le point",
+            "le bout de la règle sur le point"
+          ],
+          "reponse": 0,
+          "explication": "Je pars du 0. Avec le 1, mon trait serait trop court. Et le bout de la règle n'est pas toujours le 0 !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-milieu",
+      "pas_avant": "2028-03-29",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_milieu",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-paysage-miniature.png",
+      "titre": "Les cahiers de la relieuse : le milieu par pliage — Ti Margo — épisode 12 · Maths CE1",
+      "accroche": "Léa est relieuse : elle fabrique des livres et des cahiers à la main. Pour faire un cahier, elle plie les feuilles en deux, pile au milieu.\n\nDans cette vidéo :\n• le milieu coupe un segment en 2 morceaux de la même longueur\n• pour le trouver, je plie : un bout pile sur l'autre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_milieu&display=simple\n\n🦎 Épisode 12 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cahiers de la relieuse"
+        ],
+        [
+          "00:11",
+          "Deux morceaux de même longueur"
+        ],
+        [
+          "00:26",
+          "8 cm : 4 cm + 4 cm"
+        ],
+        [
+          "00:36",
+          "Question 1"
+        ],
+        [
+          "01:04",
+          "Question 2"
+        ],
+        [
+          "01:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "milieu d'un segment",
+        "plier",
+        "même longueur",
+        "relieuse",
+        "cahiers",
+        "ruban",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:36",
+          "question": "Quel pliage trouve le milieu ?",
+          "choix": [
+            "les deux bouts pile l'un sur l'autre",
+            "le bout A dépasse",
+            "le bout B dépasse"
+          ],
+          "reponse": 0,
+          "explication": "Les 2 bouts sont pile l'un sur l'autre : le pli est au milieu. Sur la B et sur la C, un bout dépasse."
+        },
+        {
+          "t": "01:04",
+          "question": "Léa plie une bande de 10 cm. À combien de chaque bout est le milieu ?",
+          "choix": [
+            "10 cm",
+            "2 cm",
+            "5 cm"
+          ],
+          "reponse": 2,
+          "explication": "5 + 5, 10 : le milieu est à 5 cm de chaque bout."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-milieu-short",
+      "pas_avant": "2028-03-29",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_milieu",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-milieu",
+      "fichier": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-short.mp4",
+      "miniature": "ce1/maths/ti-margo/12-ce1-milieu/eleveai-maths-margo-rd-ce1-milieu-short-miniature.png",
+      "titre": "Le ruban partagé : le milieu par pliage — CE1 #Shorts",
+      "accroche": "Je partage mon ruban avec ma petite sœur : 2 morceaux pareils !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un segment de 6 cm. Son milieu est à combien de chaque bout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_milieu&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #ce1",
+      "tags": [
+        "milieu d'un segment",
+        "plier",
+        "même longueur",
+        "relieuse",
+        "cahiers",
+        "ruban",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "Je partage mon ruban avec ma petite sœur : 2 morceaux pareils ! J'ai plié mon ruban, un bout pile sur l'autre, puis je l'ai rouvert : on voit le pli. Où je coupe ?",
+          "choix": [
+            "près d'un bout",
+            "un peu à côté du pli",
+            "sur le pli"
+          ],
+          "reponse": 2,
+          "explication": "Je coupe sur le pli : c'est le milieu. 2 morceaux pareils, un pour ma sœur, un pour moi !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-droite-defi",
+      "pas_avant": "2028-03-30",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-paysage-miniature.png",
+      "titre": "Le portail du soudeur : le défi des droites — Ti Margo — épisode 13 · Maths CE1",
+      "accroche": "Marius est soudeur. Il assemble des barres de fer pour fabriquer un portail. Aujourd'hui, j'ai des défis pour toi !\n\nDans cette vidéo :\n• par 2 points passe une seule droite\n• le milieu coupe un segment en 2 morceaux égaux\n• et 3 points pas alignés se relient par 3 segments\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_defi&display=simple\n\n🦎 Épisode 13 de la série Le repérage, les droites et les segments de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le portail du soudeur"
+        ],
+        [
+          "00:12",
+          "2 points : une seule droite"
+        ],
+        [
+          "00:22",
+          "1 point : beaucoup de droites"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:23",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "droites et segments",
+        "une seule droite",
+        "milieu",
+        "soudeur",
+        "portail",
+        "étoiles",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Marius marque le milieu d'une barre, à 30 cm d'un bout. Combien mesure toute la barre ?",
+          "choix": [
+            "30 cm",
+            "60 cm",
+            "15 cm"
+          ],
+          "reponse": 1,
+          "explication": "Le milieu coupe la barre en 2 morceaux pareils : 30 + 30, 60 cm."
+        },
+        {
+          "t": "01:23",
+          "question": "Marius a percé 3 trous, pas alignés. Il relie chaque trou à chacun des autres par une barre. Combien de barres ?",
+          "choix": [
+            "3",
+            "2",
+            "6"
+          ],
+          "reponse": 0,
+          "explication": "Une barre du premier au deuxième trou, une du deuxième au troisième, une du troisième au premier : 3 segments. Ils forment un triangle !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-rd-ce1-droite-defi-short",
+      "pas_avant": "2028-03-30",
+      "notionId": "droites_segments",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_droite_defi",
+      "type": "short",
+      "renvoie_vers": "margo-rd-ce1-droite-defi",
+      "fichier": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/13-ce1-droite-defi/eleveai-maths-margo-rd-ce1-droite-defi-short-miniature.png",
+      "titre": "Mes deux étoiles : le défi des droites — CE1 #Shorts",
+      "accroche": "Sur mon cahier, j'ai dessiné 2 étoiles. Je veux tracer une droite qui passe par les deux.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et par une seule étoile, combien de droites peux-tu tracer ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #droites #ce1",
+      "tags": [
+        "défi",
+        "droites et segments",
+        "une seule droite",
+        "milieu",
+        "soudeur",
+        "portail",
+        "étoiles",
+        "droites",
+        "segments",
+        "géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Sur mon cahier, j'ai dessiné 2 étoiles. Je veux tracer une droite qui passe par les deux. Combien de droites différentes passent par mes 2 étoiles ?",
+          "choix": [
+            "beaucoup",
+            "une seule",
+            "deux"
+          ],
+          "reponse": 1,
+          "explication": "Ma règle touche les 2 étoiles : elle ne peut plus tourner. Une seule droite !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
     }
   ]
 }
