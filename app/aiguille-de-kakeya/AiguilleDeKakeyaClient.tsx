@@ -747,6 +747,8 @@ export default function AiguilleDeKakeyaClient() {
 
         {/* ── LES DÉFIS ── */}
         <DefisSimulateur
+          coachHref="/coach/serie?classe=terminale-spe&matiere=maths&notion=limite_suite&display=simple"
+          coachLabel="Entraîne-toi sur le coach (limites de suites, Terminale)"
           titre="Les défis de l'aiguille — du CP à la Terminale"
           coupDePouce="Coup de pouce : les trois aires de la machine (1,57 · 0,79 · 0,39) sont la clé de presque tous les défis."
           defis={DEFIS}

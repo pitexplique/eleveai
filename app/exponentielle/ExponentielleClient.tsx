@@ -623,6 +623,8 @@ export default function ExponentielleClient() {
 
         {/* LES DÉFIS */}
         <DefisSimulateur
+          coachHref="/coach/serie?classe=premiere-spe&matiere=maths&notion=exponentielle&display=simple"
+          coachLabel="Entraîne-toi sur le coach (exponentielle, Première)"
           titre="Les défis de l'exponentielle"
           coupDePouce="Coup de pouce : sur la montée, lis le « ×… plus vite » ; sur la descente, chaque demi-vie coupe en deux."
           defis={DEFIS}

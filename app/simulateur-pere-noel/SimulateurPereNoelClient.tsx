@@ -26,6 +26,15 @@ const NIVEAUX: { id: Niveau; label: string; maths: string }[] = [
   { id: "4e", label: "4e-3e", maths: "La vitesse du traîneau" },
 ];
 
+// 05/12 — le pont vers le coach suit l'onglet choisi : une notion précise par
+// niveau (identifiants vérifiés dans lib/matrice/notions.generated.ts).
+const COACH_NIVEAU: Record<Niveau, string> = {
+  cp: "classe=ce1&matiere=maths&notion=addition_soustraction",
+  cm: "classe=cm1&matiere=maths&notion=multiplication",
+  "6e": "classe=6e&matiere=maths&notion=duree_temps",
+  "4e": "classe=4e&matiere=maths&notion=grandeur_composee",
+};
+
 // Villages IMAGINAIRES (tous inventés, aucun n'existe).
 const NOMS = [
   "Flocon", "Pain-d'Épice", "Cannelle", "Lagon-Doré", "Mont-Étoile",
@@ -628,7 +637,7 @@ export default function SimulateurPereNoelClient({ embed = false }: { embed?: bo
             <Link href="/simulateurs" className="self-start rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
               🎛️ Les autres machines →
             </Link>
-            <Link href="/coach-ia/maths?from=simulateur" className="self-start rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
+            <Link href={`/coach/serie?${COACH_NIVEAU[niveau]}&display=simple&from=simulateur`} className="self-start rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
               🧮 M&apos;entraîner avec le Coach →
             </Link>
             </>

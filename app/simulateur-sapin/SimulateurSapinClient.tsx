@@ -26,6 +26,15 @@ const NIVEAUX: { id: Niveau; label: string; maths: string }[] = [
   { id: "4e", label: "4e-3e", maths: "Probabilités et n(n+1)/2" },
 ];
 
+// 05/12 — le pont vers le coach suit l'onglet choisi : une notion précise par
+// niveau (identifiants vérifiés dans lib/matrice/notions.generated.ts).
+const COACH_NIVEAU: Record<Niveau, string> = {
+  cp: "classe=ce1&matiere=maths&notion=nombre_entier",
+  cm: "classe=cm1&matiere=maths&notion=calcul",
+  "6e": "classe=6e&matiere=maths&notion=fraction_nombre",
+  "4e": "classe=4e&matiere=maths&notion=proba_experience",
+};
+
 type CouleurId = "rouge" | "or" | "bleu" | "argent";
 const PALETTE: { id: CouleurId; hex: string; singulier: string; pluriel: string; prix: number }[] = [
   { id: "rouge", hex: "#e0453a", singulier: "rouge", pluriel: "rouges", prix: 2 },
@@ -725,7 +734,7 @@ export default function SimulateurSapinClient() {
             <Link href="/simulateurs" className="rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
               🎛️ Les autres machines →
             </Link>
-            <Link href="/coach-ia/maths?from=simulateur" className="rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
+            <Link href={`/coach/serie?${COACH_NIVEAU[niveau]}&display=simple&from=simulateur`} className="rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
               🧮 M&apos;entraîner avec le Coach →
             </Link>
           </div>

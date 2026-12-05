@@ -616,6 +616,8 @@ export default function DimensionDuVolcanClient() {
 
         {/* ── LES DÉFIS ── */}
         <DefisSimulateur
+          coachHref="/coach/serie?classe=terminale-spe&matiere=maths&notion=fonction_logarithme&display=simple"
+          coachLabel="Entraîne-toi sur le coach (logarithme, Terminale)"
           titre="Les défis de la dimension — du CP à la Terminale"
           coupDePouce="Coup de pouce : la machine te donne les multiplicateurs — ligne lisse ≈ ×2, rempart ≈ ×2,4 à chaque affinement."
           defis={DEFIS}

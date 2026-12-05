@@ -537,6 +537,8 @@ export default function LoiParetoClient() {
 
         {/* LES DÉFIS — la rampe CP → Terminale */}
         <DefisSimulateur
+          coachHref="/coach/serie?classe=terminale-spe&matiere=maths&notion=variable_aleatoire&display=simple"
+          coachLabel="Entraîne-toi sur le coach (variables aléatoires, Terminale)"
           titre="Les défis du buteur — du CP à la Terminale"
           coupDePouce="Coup de pouce : règle le curseur, lis la médiane et la moyenne sur la machine — elles vérifient pour toi."
           defis={DEFIS}

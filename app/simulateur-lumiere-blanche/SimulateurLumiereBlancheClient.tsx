@@ -31,6 +31,15 @@ const NIVEAUX: { id: Niveau; label: string; maths: string }[] = [
   { id: "4e", label: "4e-3e", maths: "Pourcentages" },
 ];
 
+// 05/12 — le pont vers le coach suit l'onglet choisi : une notion précise par
+// niveau (identifiants vérifiés dans lib/matrice/notions.generated.ts).
+const COACH_NIVEAU: Record<Niveau, string> = {
+  cp: "classe=ce1&matiere=maths&notion=nombre_entier",
+  cm: "classe=cm1&matiere=maths&notion=fraction",
+  "6e": "classe=6e&matiere=maths&notion=angle_mesure",
+  "4e": "classe=4e&matiere=maths&notion=prop_pourcentages",
+};
+
 // Frédéric, 02/12 : « À La Réunion, ce qu'on aime bien, c'est le mélange des couleurs et le mélange des
 // pensées. Ça crée la lumière blanche. » Le message reste IMPLICITE : il passe par l'expérience
 // (chaque couleur compte, aucune ne domine), jamais par un discours. Ici, on est à La Réunion.
@@ -832,7 +841,7 @@ export default function SimulateurLumiereBlancheClient({ videos }: { videos?: { 
           <Link href="/simulateurs" className="self-start rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
             🎛️ Les autres machines →
           </Link>
-          <Link href="/coach-ia/maths?from=simulateur" className="self-start rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
+          <Link href={`/coach/serie?${COACH_NIVEAU[niveau]}&display=simple&from=simulateur`} className="self-start rounded-xl border px-4 py-2 font-bold hover:bg-white/5" style={{ borderColor: COULEURS.bord }}>
             🧮 M&apos;entraîner avec le Coach →
           </Link>
         </aside>

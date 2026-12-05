@@ -624,6 +624,8 @@ export default function LoiNormaleClient() {
 
         {/* LES DÉFIS */}
         <DefisSimulateur
+          coachHref="/coach/serie?classe=terminale-spe&matiere=maths&notion=loi_binomiale&display=simple"
+          coachLabel="Entraîne-toi sur le coach (loi binomiale, Terminale)"
           titre="Les défis de la cloche"
           coupDePouce="Coup de pouce : règle n et p sur la machine — μ, σ et le triangle vérifient pour toi."
           defis={DEFIS}

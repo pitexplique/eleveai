@@ -418,6 +418,8 @@ export default function LoiPerformanceClient() {
 
         {/* LES DÉFIS */}
         <DefisSimulateur
+          coachHref="/coach/serie?classe=seconde&matiere=maths&notion=statistiques_descriptives&display=simple"
+          coachLabel="Entraîne-toi sur le coach (statistiques, Seconde)"
           titre="Les défis de la performance — du CP à la Terminale"
           coupDePouce="Coup de pouce : règle tes coefficients sur la machine, le neurone calcule la somme pour toi."
           defis={DEFIS}

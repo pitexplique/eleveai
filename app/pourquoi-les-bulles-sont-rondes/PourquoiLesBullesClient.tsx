@@ -536,6 +536,8 @@ export default function PourquoiLesBullesClient() {
 
         {/* ── LES DÉFIS ── */}
         <DefisSimulateur
+          coachHref="/coach/serie?classe=6e&matiere=maths&notion=aire_perimetre&display=simple"
+          coachLabel="Entraîne-toi sur le coach (aire et périmètre, 6e)"
           titre="Les défis de la bulle — du CP à la Terminale"
           coupDePouce="Coup de pouce : règle le nombre de côtés et lis l'aire ; souffle la bulle et lis la note — la machine vérifie pour toi."
           defis={DEFIS}

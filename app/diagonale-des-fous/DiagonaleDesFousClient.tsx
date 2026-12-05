@@ -525,6 +525,8 @@ export default function DiagonaleDesFousClient() {
 
         {/* ── LES DÉFIS ── */}
         <DefisSimulateur
+          coachHref="/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&display=simple"
+          coachLabel="Entraîne-toi sur le coach (équations différentielles, Terminale)"
           titre="Les défis du raid — du CP à la Terminale"
           coupDePouce="Coup de pouce : lance la course et lis la vitesse, la dépense par heure et la réserve — la machine vérifie pour toi."
           defis={DEFIS}
