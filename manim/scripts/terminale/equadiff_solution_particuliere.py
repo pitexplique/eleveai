@@ -76,6 +76,33 @@ class EquadiffSolutionParticuliereTerminale(ExpBase):
     nom_voix = "terminale-equadiff-solution-particuliere"
     ceinture = "bleue"
     titre = "Vérifier une solution particulière"
+    LARG_CARTES = 5.1          # « seulement en 0 » tient à 30, comme « oui » et « non »
+
+    def q_tete(self, question, choix):
+        """Celle d'exp_commun, avec des cartes plus larges calées sur le bord droit utile
+        (le même corps de texte sur les trois cartes) ; elles restent au-dessus de Ti-Margo."""
+        tete = VGroup(pastille_pause(0.38), self.t("Question !", 38, ORANGE_RETENUE)).arrange(RIGHT, buff=0.22)
+        self.col(tete, 3.15)
+        rebours = CompteARebours(5, r=0.34, fs=32).next_to(tete, RIGHT, buff=0.35)
+        if rebours.get_right()[0] > BORD_X:
+            rebours.shift(LEFT * (rebours.get_right()[0] - BORD_X))
+        q = VGroup(*[x if isinstance(x, Mobject) else self.t(x, 32) for x in question])
+        for x in q:
+            if x.width > BORD_X - XL:
+                x.scale_to_fit_width(BORD_X - XL)
+        q.arrange(DOWN, aligned_edge=LEFT, buff=0.14)
+        self.col(q, 0)
+        q.align_to(P(0, tete.get_bottom()[1] - 0.25), UP)
+        cartes = VGroup(*[self.carte_choix(l, c, largeur=self.LARG_CARTES) for l, c in zip("ABC", choix)])
+        cartes.arrange(DOWN, buff=0.16).align_to(P(BORD_X - 0.3, 0), RIGHT)   # la bonne grandit de 12 %
+        cartes.align_to(P(0, q.get_bottom()[1] - 0.3), UP)
+        assert cartes.get_bottom()[1] > -2.15, f"les cartes descendent sur Ti-Margo ({cartes.get_bottom()[1]:.2f})"
+        pause = self.col(self.t("Mets pause, et choisis !", 32, ORANGE_RETENUE), cartes.get_bottom()[1] - 0.45)
+        if pause.width < 3.5:  # rétrécie à cause de Ti-Margo : deux lignes
+            pause = VGroup(self.t("Mets pause,", 32, ORANGE_RETENUE), self.t("et choisis !", 32, ORANGE_RETENUE))
+            pause.arrange(DOWN, aligned_edge=LEFT, buff=0.08)
+            pause.move_to(P(0, cartes.get_bottom()[1] - 0.2), aligned_edge=UP).align_to(P(XL, 0), LEFT)
+        return tete, q, cartes, pause, rebours
 
     def construct(self):
         self.question_garde = [self.t("Une seule solution suffit-elle", 38),
@@ -86,10 +113,9 @@ class EquadiffSolutionParticuliereTerminale(ExpBase):
         self.ecran_theoreme()
         self.ecran_question(
             "04",
-            [self.t("La fonction constante", 32), self.F("f(x) = −3", 42),
-             self.F("solution de  y′ = 2y + 6  ?", 38)],
-            ["oui", "non", [("seulement", self.t("seulement en", 32)), ("0. Mets", self.F("0", 32))]],
-            0, ["La fonction", "3 est-elle", "6 ? A"],
+            [self.F("f(x) = −3", 42), self.t("est-elle solution de", 32), self.F("y′ = 2y + 6  ?", 42)],
+            [self.t("oui", 30), self.t("non", 30), [("seulement", self.t("seulement en", 30)), ("0. Mets", self.F("0", 30))]],
+            0, ["3 est-elle", "est-elle", "6 ? A"],
             [("est nulle", self.sans_audit(self.F("f′(x) = 0", 40))),
              ("0 aussi", self.F("2 × (−3) + 6 = 0  ✓", 40, VERT_OK)),
              ("égal pour tout x", self.t("égal pour tout x", 34, VERT_OK)),
@@ -100,13 +126,13 @@ class EquadiffSolutionParticuliereTerminale(ExpBase):
         self.ecran_piege()
         self.ecran_question(
             "07",
-            [self.F("g(x) = x", 42), self.F("solution de  y′ = −y + x + 1", 36),
-             self.t("Quelles sont toutes les solutions ?", 32, AMBRE)],
+            [self.F("g(x) = x, solution de", 32), self.F("y′ = −y + x + 1", 40),
+             self.t("Quelles solutions ?", 32, AMBRE)],
             [self.F("x + C", 34),
              [("C fois", self.F("C", 34)), ("e puissance x", self.F("e^{x}", 34)), ("plus x. C", self.F("+ x", 34))],
              [("C fois", self.F("C", 34)), ("e puissance moins x", self.F("e^{−x}", 34)),
               ("plus x. Mets", self.F("+ x", 34))]],
-            2, ["La fonction x", "1. Quelles", "Quelles sont"],
+            2, ["solution particulière", "1. Quelles", "Quelles sont"],
             [("1, et moins", self.F("g′(x) = 1", 40)),
              ("1. Ici", self.F("−x + x + 1 = 1  ✓", 40, VERT_OK)),
              ("1 : on ajoute", self.F("a = −1", 40, AMBRE)),
@@ -128,9 +154,11 @@ class EquadiffSolutionParticuliereTerminale(ExpBase):
         ], y0=2.0)
         self.ecran_correction()
         self.ecran_appris([
-            ("on dérive et on remplace", self.t("Vérifier une solution : on dérive et on remplace", 38)),
-            ("Une solution particulière", self.F("une solution g suffit :  y = g + C e^{ax}", 38)),
-            ("Et on ajoute", self.F("on ajoute C e^{ax}, jamais une simple constante", 38)),
+            ("on dérive et on remplace", "Vérifier une solution :\non dérive et on remplace"),
+            ("Une solution particulière", VGroup(self.t("une solution particulière g suffit :", 38),
+                                                 self.F("y = g + C e^{ax}", 38)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)),
+            ("Et on ajoute", VGroup(self.F("on ajoute C e^{ax},", 38),
+                                    self.t("jamais une simple constante", 38)).arrange(DOWN, aligned_edge=LEFT, buff=0.1)),
         ])
         self.ecran_fin_2611()
 
@@ -201,10 +229,12 @@ class EquadiffSolutionParticuliereTerminale(ExpBase):
             yb = f[0].get_bottom()[1] - 0.12
             tr = Line(P(gl.get_left()[0], yb), P(gl.get_right()[0], yb), color=couleur, stroke_width=5)
             lb = self.t(mot, 28, couleur).next_to(tr, DOWN, buff=0.12)
+            lb.align_to(tr, LEFT if avec_exp else RIGHT)   # « nettoie » vers la gauche, « arrive » vers la droite
             return tr, lb
 
         tr1, lb1 = souligner("−q", NETTOIE, "l'étang nettoie")
         tr2, lb2 = souligner("10 e", DERIV, "le polluant arrive", avec_exp=True)
+        assert lb2.get_left()[0] - lb1.get_right()[0] >= 0.3, "02 : les étiquettes se touchent"
         self.au_mot("Le moins q")
         self.play(Create(tr1), FadeIn(lb1, shift=DOWN * 0.1), run_time=0.4)
         self.au_mot("10 e puissance moins t, c'est")
@@ -287,7 +317,7 @@ class EquadiffSolutionParticuliereTerminale(ExpBase):
         self.au_mot("C e puissance moins t.")
         l7 = self.col(self.F("q(t) = 10t e^{−t} + C e^{−t}", 42, VERT_OK), -1.55, xl=0.1)
         self.play(FadeIn(l7, shift=UP * 0.1), Indicate(c, color=VERT_OK, scale_factor=1.03), run_time=0.6)
-        self.encadrer(l7)
+        self.insister(l7, 1.1)
         self.attendre_voix(marge=0.6)
 
     # ── 06 : le piège : on ajoute C e^{ax} ─────────────────────────────────
