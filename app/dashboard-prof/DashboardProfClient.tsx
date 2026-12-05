@@ -6,7 +6,6 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { useEleve } from "@/context/EleveContext";
 import { hrefFiche, titreFiche } from "@/lib/fiches/registre";
 import { prenomFromNom } from "@/lib/prenom";
-import ArticlesARelire from "./ArticlesARelire";
 import BlocsSuiviProf from "./BlocsSuiviProf";
 import ContactFrederic from "./ContactFrederic";
 import PaysProf from "./PaysProf";
@@ -502,7 +501,7 @@ export default function DashboardProfClient() {
               </span>
             </Link>
 
-            {user?.token && <ArticlesARelire token={user.token} />}
+            {/* 05/12, Frédéric : « enlève proposition pour le journal » → le bloc ArticlesARelire n'est plus affiché ici (le fichier est gardé). */}
 
             {/* MES FICHES DE COURS (compositions enregistrées) */}
             <div className="rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl">
