@@ -1,0 +1,16 @@
+{
+  "00-garde": "Lire un programme et prévoir son résultat, avant de le lancer.",
+  "01-situation": "Voici Basile. Il est technicien : il répare et entretient des ascenseurs. Pour tester un ascenseur, il lui donne un programme. Mais avant de le lancer, il prévoit où la cabine va s'arrêter.",
+  "02-suivre": "La cabine part du rez-de-chaussée, l'étage 0. Monter de 4 étages : étage 4. Descendre de 1 étage : étage 3. Monter de 2 étages : étage 5.",
+  "03-tableau": "Basile note chaque étape dans un tableau : 0, 4, 3, 5. On suit le programme ligne par ligne, et on note où l'on est.",
+  "04-boucle": "Avec une boucle : répéter 3 fois : monter de 2 étages. On compte les tours : 2, 4, 6. La cabine arrive à l'étage 6.",
+  "05-question": "Question ! Départ : étage 0. Monter de 5 étages, puis descendre de 2 étages. À quel étage arrive la cabine ? A : à l'étage 7. B : à l'étage 3. C : à l'étage 5. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. 0 plus 5, 5. Puis 5 moins 2, 3.",
+  "06-piege": "Attention au piège ! On ne regarde pas seulement la dernière ligne. Le résultat dépend de toutes les lignes, dans l'ordre.",
+  "07-question": "Question ! Départ : étage 0. Répéter 2 fois : monter de 3 étages, descendre de 1 étage. À quel étage arrive la cabine ? A : à l'étage 2. B : à l'étage 6. C : à l'étage 4. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Tour 1 : 3, puis 2. Tour 2 : 5, puis 4. La cabine arrive à l'étage 4.",
+  "08-defi": "À toi de jouer ! Départ : étage 2. Répéter 3 fois : monter de 4 étages, descendre de 2 étages. À quel étage arrive la cabine ? Mets pause, et cherche !",
+  "08b-correction": "Correction. À chaque tour : plus 4, moins 2, donc 2 étages de plus. 3 tours : 6 étages de plus. 2 plus 6, la cabine arrive à l'étage 8.",
+  "09-finale": "Ce que tu as appris. Pour prévoir le résultat d'un programme, on le suit ligne par ligne, dans l'ordre, et on note chaque étape. Dans une boucle, on compte bien chaque tour.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je me prépare pour le match ! Mon programme : mettre les chaussures, puis mettre les chaussettes.",
+  "01-rater": "Aïe… les chaussettes ne passent pas par-dessus les chaussures !",
+  "02-question": "Question ! Quel ordre est le bon ? A : chaussettes, puis chaussures. B : chaussures, puis chaussettes. C : l'ordre ne compte pas. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! Dans un programme, l'ordre des instructions compte.",
+  "03-ouf": "Chaussettes, puis chaussures… En route pour le match !",
+  "04-commentaire": "À toi : avancer de 10 pas, puis avancer de 15 pas. De combien de pas le lutin avance-t-il en tout ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

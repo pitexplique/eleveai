@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Mes deux ruches ont donné 48 kilos de miel. La grande a donné 12 kilos de plus. Facile : 48 divisé par 2, 24 kilos chacune !",
+  "01-verifier": "Hum… 24 et 24, c'est pareil. Mais la grande devait en avoir 12 de plus !",
+  "02-question": "Question ! Pour trouver la petite ruche, que fait-on d'abord ? A : on partage 48 en deux. B : on ajoute 12 à 48. C : on retire 12 de 48. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! 48 moins 12, 36. Puis 36 divisé par 2, 18 kilos pour la petite ruche.",
+  "03-ouf": "18 kilos pour la petite, 30 kilos pour la grande. 18 plus 30, 48 : c'est juste !",
+  "04-commentaire": "À toi : deux nombres ont pour somme 30. Le grand dépasse le petit de 6. Quel est le petit ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

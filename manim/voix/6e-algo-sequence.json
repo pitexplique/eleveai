@@ -1,0 +1,16 @@
+{
+  "00-garde": "Une suite d'instructions. On les exécute une par une, dans l'ordre.",
+  "01-situation": "Voici Capucine. Elle est pilote de ligne : elle conduit des avions. Avant chaque vol, elle suit une liste d'instructions, de haut en bas, sans en sauter.",
+  "02-liste": "Instruction 1 : fermer les portes. Instruction 2 : démarrer les moteurs. Instruction 3 : rouler jusqu'à la piste. Instruction 4 : décoller.",
+  "03-ordre": "L'ordre compte ! Décoller avant de démarrer les moteurs : impossible. Un programme, c'est pareil : l'ordinateur fait les instructions une par une, dans l'ordre.",
+  "04-programme": "Sur l'écran, le lutin a son programme. Quand on clique sur le drapeau vert : avancer de 10 pas, dire Bonjour, avancer de 20 pas. 3 instructions, dans cet ordre.",
+  "05-question": "Question ! Instruction 1 : avancer. Instruction 2 : tourner. Instruction 3 : dire Bonjour. Quelle est la deuxième instruction ? A : avancer. B : tourner. C : dire Bonjour. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. On lit dans l'ordre, de haut en bas : la deuxième instruction, c'est tourner.",
+  "06-piege": "Attention au piège ! On ne lit pas les instructions dans n'importe quel ordre. Les mêmes instructions dans un autre ordre donnent un autre résultat.",
+  "07-question": "Question ! Drapeau vert : avancer de 10 pas, dire Bonjour, avancer de 20 pas. Que fait le lutin juste après avoir dit Bonjour ? A : il avance de 10 pas. B : il s'arrête. C : il avance de 20 pas. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Après dire Bonjour vient l'instruction suivante : avancer de 20 pas.",
+  "08-defi": "À toi de jouer ! Le programme du lutin : avancer de 10 pas, avancer de 30 pas, dire Fini, avancer de 5 pas. Combien d'instructions, sans compter le drapeau ? Et de combien de pas avance-t-il en tout ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 4 instructions. Il avance de 10 plus 30 plus 5, 45 pas. Dire Fini ne le fait pas avancer.",
+  "09-finale": "Ce que tu as appris. Un programme est une suite d'instructions. On les exécute une par une, de haut en bas. L'ordre est important.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

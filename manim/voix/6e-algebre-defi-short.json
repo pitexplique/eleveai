@@ -1,0 +1,9 @@
+{
+  "00-accroche": "J'ai 60 chocolats pour deux boîtes. La grande a le double de la petite. Facile : 60 divisé par 2, 30 chocolats dans la petite !",
+  "01-douter": "Hum… 30 dans la petite, et le double, 60, dans la grande. Ça fait 90 ! J'en ai seulement 60.",
+  "02-question": "Question ! La grande boîte a le double de la petite. En combien de parts égales partage-t-on 60 ? A : en 2 parts. B : en 4 parts. C : en 3 parts. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! 1 part pour la petite, 2 pour la grande : 3 parts. 60 divisé par 3, 20 chocolats dans la petite.",
+  "03-ouf": "20 dans la petite, 40 dans la grande. 20 plus 40, 60 : les boîtes sont pleines !",
+  "04-commentaire": "À toi : 80 chocolats, et la grande boîte a le triple de la petite. Combien dans la petite ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

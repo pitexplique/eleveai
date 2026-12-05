@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Un ananas et un melon coûtent 7 euros ensemble. Je devine : l'ananas coûte 5 euros, le melon 2 euros !",
+  "01-douter": "Hum… 4 et 3, ça fait aussi 7. Et 6 et 1 aussi !",
+  "02-question": "Question ! 1 ananas et 1 melon coûtent 7 euros. Avec ce seul ticket, peut-on trouver chaque prix ? A : oui : 5 euros et 2 euros. B : non, il faut une autre information. C : oui : 7 divisé par 2. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Plusieurs prix marchent. Il faut une deuxième information, par exemple le prix de l'ananas.",
+  "03-ouf": "Je lis l'étiquette : l'ananas coûte 4 euros. Alors le melon : 7 moins 4, 3 euros !",
+  "04-commentaire": "À toi : 2 citrons et 1 mangue coûtent 7 euros. La mangue coûte 3 euros. Combien coûte un citron ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

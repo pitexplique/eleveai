@@ -1,0 +1,16 @@
+{
+  "00-garde": "Défis d'algorithmique : compter les tours, suivre les directions, prévoir la figure.",
+  "01-situation": "Voici Elias. Il travaille sur une machine de découpe laser : elle découpe des plaques de métal en suivant un programme. Avant de lancer, il vérifie tout.",
+  "02-compter": "Répéter 3 fois : avancer de 5 centimètres. Puis avancer de 4 centimètres. La boucle donne 3 fois 5, 15. Plus 4 : le laser avance de 19 centimètres.",
+  "03-direction": "Le laser regarde vers le nord. Il tourne deux fois à droite de 90 degrés : il regarde vers le sud. Deux quarts de tour, c'est un demi-tour.",
+  "04-figure": "Répéter 4 fois : avancer de 10 centimètres, tourner de 90 degrés : un carré de 10 centimètres de côté. Le laser découpe 4 fois 10, 40 centimètres.",
+  "05-question": "Question ! Répéter 2 fois : avancer de 6 centimètres. Puis avancer de 3 centimètres. De combien le laser avance-t-il en tout ? A : 15 centimètres. B : 9 centimètres. C : 18 centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. La boucle : 2 fois 6, 12. Puis 12 plus 3, 15 centimètres.",
+  "06-piege": "Attention au piège ! Ce qui est après la boucle n'est fait qu'une fois. On ne répète que ce qui est dedans.",
+  "07-question": "Question ! Le laser regarde vers l'est. Il tourne deux fois à droite de 90 degrés. Vers où regarde-t-il ? A : vers le nord. B : vers l'ouest. C : vers le sud. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. Un quart de tour : le sud. Un deuxième : l'ouest. C'est un demi-tour.",
+  "08-defi": "À toi de jouer ! Elias découpe 3 carrés. Pour chacun : répéter 4 fois : avancer de 10 centimètres, tourner de 90 degrés. Combien de fois le bloc avancer est-il exécuté en tout ? Et combien de centimètres le laser découpe-t-il ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 4 fois par carré, et 3 carrés : 3 fois 4, 12 fois. Et 12 fois 10, 120 centimètres de découpe.",
+  "09-finale": "Ce que tu as appris. Dans une boucle, on multiplie le nombre de tours par ce qui se passe à chaque tour, puis on ajoute ce qui vient après. Deux quarts de tour à droite font un demi-tour.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

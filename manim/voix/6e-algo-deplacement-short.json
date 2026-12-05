@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Mon robot regarde vers le nord. Je lui dis : tourner à droite de 90 degrés. Il va avancer de 90 cases !",
+  "01-attendre": "Hum… il a pivoté, mais il n'a pas bougé de sa case.",
+  "02-question": "Question ! Que fait : tourner à droite de 90 degrés ? A : il avance de 90 cases. B : il pivote d'un quart de tour, sur place. C : il recule d'une case. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Tourner change la direction. Pour bouger, il faut avancer.",
+  "03-ouf": "Je lui ajoute : avancer de 2 cases. Et zou, le colis part vers l'est !",
+  "04-commentaire": "À toi : le robot regarde vers l'est et fait un demi-tour. Vers où regarde-t-il ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

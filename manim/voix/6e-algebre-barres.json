@@ -1,0 +1,16 @@
+{
+  "00-garde": "Résoudre un problème avec un schéma en barres. On dessine avant de calculer.",
+  "01-situation": "Voici Romy. Elle est apicultrice : elle élève des abeilles et récolte leur miel. Cette année, ses deux ruches ont donné 48 kilos de miel en tout. La grande ruche a donné 12 kilos de plus que la petite.",
+  "02-dessiner": "On dessine une barre pour la petite ruche. Pour la grande : la même barre, plus un morceau de 12. Une accolade réunit les deux : 48 kilos en tout.",
+  "03-retirer": "On retire le morceau de 12 : 48 moins 12, 36. Il reste deux barres égales.",
+  "04-partager": "36 divisé par 2, 18. La petite ruche a donné 18 kilos, la grande 18 plus 12, 30 kilos. On vérifie : 18 plus 30, 48.",
+  "05-question": "Question ! Le schéma montre 3 barres égales. Elles font 27 en tout. Combien vaut une barre ? A : 24. B : 9. C : 81. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B. 3 barres égales font 27 : 27 divisé par 3, 9. Une barre vaut 9.",
+  "06-piege": "Attention au piège ! On ne partage pas 48 en deux tout de suite : 24 et 24, les deux ruches auraient autant. D'abord on retire l'écart de 12, ensuite on partage.",
+  "07-question": "Question ! Deux nombres ont pour somme 20. Le grand dépasse le petit de 4. Que fait-on en premier ? A : on retire 4 : 20 moins 4, 16. B : on partage 20 en deux : 10. C : on ajoute 4 : 20 plus 4, 24. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. On retire d'abord l'écart : il reste 16, deux barres égales de 8. Le petit vaut 8, le grand 12.",
+  "08-defi": "À toi de jouer ! Romy remplit deux pots. Le grand pot contient le double du petit. Ensemble, ils contiennent 900 grammes de miel. Combien de grammes dans le petit pot ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Le petit pot fait 1 barre, le grand en fait 2 : 3 barres en tout. 900 divisé par 3, 300 grammes dans le petit pot, et 600 grammes dans le grand.",
+  "09-finale": "Ce que tu as appris. On dessine une barre par nombre inconnu. On retire ce qui dépasse, puis on partage en barres égales. Et on vérifie avec le total.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

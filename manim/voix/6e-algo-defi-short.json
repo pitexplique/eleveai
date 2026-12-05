@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Mon programme : répéter 3 fois : avancer de 5 centimètres. Puis avancer de 4 centimètres. Je compte : 5 plus 4, 9 centimètres !",
+  "01-douter": "Hum… j'ai oublié quelque chose. Les 5 centimètres sont dans la boucle !",
+  "02-question": "Question ! Répéter 3 fois : avancer de 5 centimètres. Puis avancer de 4 centimètres. Combien en tout ? A : 9 centimètres. B : 27 centimètres. C : 19 centimètres. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! 3 fois 5, 15. Puis 15 plus 4, 19 centimètres.",
+  "03-ouf": "Le laser découpe 19 centimètres pile. Rien de gâché !",
+  "04-commentaire": "À toi : répéter 4 fois : avancer de 3 centimètres. Puis avancer de 2 centimètres. De combien avance-t-on en tout ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

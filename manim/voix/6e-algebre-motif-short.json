@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je construis des maisons en allumettes ! 1 maison : 6 allumettes. 2 maisons collées : 11 allumettes.",
+  "01-compter": "La nouvelle maison partage un mur avec sa voisine. Elle ajoute 5 allumettes, pas 6.",
+  "02-question": "Question ! 1 maison : 6 allumettes, puis 5 de plus par maison. Combien pour 3 maisons ? A : 16 allumettes. B : 18 allumettes. C : 15 allumettes. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! 6, puis 11, puis 16 allumettes.",
+  "03-ouf": "Ma rangée de 3 maisons tient debout… avec 16 allumettes pile !",
+  "04-commentaire": "À toi : combien d'allumettes pour 4 maisons ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

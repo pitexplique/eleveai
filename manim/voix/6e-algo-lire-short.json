@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je pars de l'étage 0. Le programme : monter de 3 étages, monter de 3 étages, descendre de 1 étage. Je lis la dernière ligne : je vais descendre !",
+  "01-douter": "Hum… mais avant, la cabine est montée deux fois !",
+  "02-question": "Question ! Départ : étage 0. Monter de 3, monter de 3, descendre de 1. Où s'arrête la cabine ? A : à l'étage 5. B : à l'étage 1. C : à l'étage 7. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A ! 3, puis 6, puis 5. On suit toutes les lignes, dans l'ordre.",
+  "03-ouf": "Ding ! Étage 5. Exactement ce que j'avais prévu !",
+  "04-commentaire": "À toi : départ à l'étage 0. Répéter 4 fois : monter de 2 étages. À quel étage arrive la cabine ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

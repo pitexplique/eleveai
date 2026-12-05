@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Je trace un carré avec ma machine à peinture ! Répéter 4 fois : avancer de 3 mètres, tourner de 60 degrés.",
+  "01-rater": "Oh… mes lignes ne se referment pas. Ce n'est pas un carré !",
+  "02-question": "Question ! Pour les coins d'un carré, de combien faut-il tourner ? A : de 60 degrés. B : de 90 degrés. C : de 4 degrés. Mets pause, et choisis !",
+  "02b-reponse": "Réponse B ! Un carré a 4 angles droits : on tourne de 90 degrés à chaque coin.",
+  "03-ouf": "Avancer de 3 mètres, tourner de 90 degrés, 4 fois… Le carré est fermé !",
+  "04-commentaire": "À toi : répéter 4 fois : avancer de 3 mètres, tourner de 90 degrés. Combien de mètres de ligne sont peints ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

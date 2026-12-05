@@ -1,0 +1,16 @@
+{
+  "00-garde": "Tracer une figure avec un programme. Avancer, tourner, et répéter.",
+  "01-situation": "Voici Héloïse. Elle est peintre en marquage au sol : elle trace les lignes des terrains de sport. Sa machine à peinture suit un programme.",
+  "02-carre": "Pour un carré de 5 mètres : avancer de 5 mètres, tourner de 90 degrés, et cela 4 fois. Avec une boucle : répéter 4 fois : avancer de 5 mètres, tourner de 90 degrés.",
+  "03-pourquoi": "Pourquoi 4 fois ? Un carré a 4 côtés égaux. Pourquoi 90 degrés ? Pour faire un angle droit à chaque coin.",
+  "04-rectangle": "Pour un rectangle de 8 mètres sur 3 mètres, les côtés ne sont pas tous égaux. Répéter 2 fois : avancer de 8 mètres, tourner de 90 degrés, avancer de 3 mètres, tourner de 90 degrés.",
+  "05-question": "Question ! Répéter 4 fois : avancer de 50 pas, tourner de 90 degrés. Quelle figure est tracée ? A : un triangle. B : un losange sans angle droit. C : un carré. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. 4 côtés de 50 pas, et un angle droit à chaque coin : c'est un carré.",
+  "06-piege": "Attention au piège ! Répéter seulement 3 fois : avancer, tourner de 90 degrés. Il manque un côté : la figure n'est pas fermée. Pour un carré, il faut 4 tours.",
+  "07-question": "Question ! Héloïse veut un carré de 4 mètres de côté. Quel programme choisit-elle ? A : répéter 4 fois : avancer de 4 mètres, tourner de 90 degrés. B : répéter 4 fois : avancer de 4 mètres, tourner de 60 degrés. C : répéter 3 fois : avancer de 4 mètres, tourner de 90 degrés. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. 4 côtés, et 90 degrés pour les angles droits.",
+  "08-defi": "À toi de jouer ! Répéter 4 fois : avancer de 9 mètres, tourner de 90 degrés. Quelle figure la machine trace-t-elle ? Et combien de mètres de ligne peint-elle ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Un carré de 9 mètres de côté. La machine peint 4 fois 9, 36 mètres de ligne.",
+  "09-finale": "Ce que tu as appris. Pour un carré : répéter 4 fois : avancer, tourner de 90 degrés. Le nombre de tours, c'est le nombre de côtés. La longueur peinte, c'est le périmètre.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

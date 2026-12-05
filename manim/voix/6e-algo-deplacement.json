@@ -1,0 +1,16 @@
+{
+  "00-garde": "Programmer un déplacement. Avancer, tourner à droite, tourner à gauche.",
+  "01-situation": "Voici Bilal. Il est magasinier dans un grand entrepôt. Un petit robot transporte les colis sur un sol quadrillé. Bilal lui écrit son trajet.",
+  "02-avancer": "Avancer de 3 cases : le robot va tout droit, dans la direction où il regarde. Il ne change pas de direction.",
+  "03-tourner": "Tourner à droite de 90 degrés : le robot pivote sur place, d'un quart de tour. Il reste sur sa case. S'il regardait vers le nord, il regarde maintenant vers l'est.",
+  "04-trajet": "Le trajet du colis : avancer de 3 cases, tourner à droite de 90 degrés, avancer de 2 cases. Le colis arrive à l'étagère !",
+  "05-question": "Question ! Le robot regarde vers le nord. Il tourne à droite de 90 degrés. Vers où regarde-t-il ? A : vers le sud. B : vers l'ouest. C : vers l'est. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C. Un quart de tour à droite : du nord, on passe à l'est.",
+  "06-piege": "Attention au piège ! Tourner de 90 degrés ne fait pas avancer de 90 cases. Tourner change seulement la direction : le robot reste sur sa case.",
+  "07-question": "Question ! Le robot avance de 3 cases, puis de 4 cases, tout droit. De combien de cases a-t-il avancé ? A : 7 cases. B : 12 cases. C : 1 case. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Dans la même direction, on ajoute : 3 plus 4, 7 cases.",
+  "08-defi": "À toi de jouer ! Le robot regarde vers le nord. Bilal lui donne : tourner à droite de 90 degrés, tourner à droite de 90 degrés, avancer de 5 cases. Vers où va-t-il ? Mets pause, et cherche !",
+  "08b-correction": "Correction. Un quart de tour à droite : l'est. Un deuxième : le sud. Il avance de 5 cases vers le sud. Deux quarts de tour, c'est un demi-tour.",
+  "09-finale": "Ce que tu as appris. Avancer fait bouger tout droit. Tourner fait pivoter sur place, sans avancer. Un quart de tour à droite : du nord vers l'est.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

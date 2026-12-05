@@ -1,0 +1,16 @@
+{
+  "00-garde": "Trouver des prix inconnus. On retire ce qu'on connaît, on compare deux achats.",
+  "01-situation": "Voici Marius. Il est primeur : il vend des fruits et des légumes au marché. Le vent a fait tomber les étiquettes de prix ! Il les retrouve avec ses tickets de caisse.",
+  "02-retirer": "Ticket 1 : 1 ananas et 2 melons, 10 euros. Marius sait qu'un ananas coûte 4 euros. Il le retire : 10 moins 4, 6 euros pour les 2 melons.",
+  "03-partager": "2 melons pour 6 euros : 6 divisé par 2, 3 euros. Un melon coûte 3 euros.",
+  "04-comparer": "Ticket 2 : 2 mangues et 1 citron, 8 euros. Ticket 3 : 2 mangues et 4 citrons, 14 euros. Les 2 mangues sont sur les deux tickets. Ce qui change : 3 citrons de plus, et 6 euros de plus. 6 divisé par 3, 2 euros le citron.",
+  "05-question": "Question ! Un ananas coûte 4 euros. 1 ananas et 3 melons coûtent 13 euros. Combien coûtent les 3 melons ? A : 9 euros. B : 17 euros. C : 3 euros. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. On retire l'ananas : 13 moins 4, 9 euros pour les 3 melons. Un seul melon coûte 3 euros.",
+  "06-piege": "Attention au piège ! Un seul ticket, 1 ananas et 1 melon pour 7 euros, ne suffit pas : 4 et 3, ou 5 et 2, ça marche aussi. Pour deux prix inconnus, il faut une deuxième information.",
+  "07-question": "Question ! Ticket 1 : 3 kiwis et 1 pomme, 5 euros. Ticket 2 : 3 kiwis et 3 pommes, 9 euros. Combien coûte une pomme ? A : 4 euros. B : 3 euros. C : 2 euros. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Les 3 kiwis sont sur les deux tickets. Ce qui change : 2 pommes de plus, et 4 euros de plus. 4 divisé par 2, 2 euros la pomme.",
+  "08-defi": "À toi de jouer ! Ticket A : 2 avocats et 1 ananas, 8 euros. Ticket B : 2 avocats et 3 ananas, 16 euros. Combien coûte un ananas ? Et un avocat ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 2 ananas de plus, 8 euros de plus : 8 divisé par 2, 4 euros l'ananas. Ticket A : 8 moins 4, 4 euros pour 2 avocats, donc 2 euros l'avocat.",
+  "09-finale": "Ce que tu as appris. On retire du total ce qu'on connaît déjà. Quand deux achats ont une partie commune, on regarde seulement ce qui change.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

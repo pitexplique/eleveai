@@ -1,0 +1,16 @@
+{
+  "00-garde": "La boucle répéter. Faire plusieurs fois les mêmes instructions.",
+  "01-situation": "Voici Apolline. Elle est pépiniériste : elle fait pousser de jeunes arbres. Son robot planteur sème des graines en ligne.",
+  "02-long": "Sans boucle, il faudrait écrire : planter une graine, avancer de 20 centimètres, planter une graine, avancer de 20 centimètres… 6 fois de suite. C'est long !",
+  "03-boucle": "Avec une boucle : répéter 6 fois : planter une graine, puis avancer de 20 centimètres. Tout ce qui est dans la boucle est fait 6 fois.",
+  "04-compter": "Résultat : 6 graines plantées. Et le robot a avancé de 6 fois 20, 120 centimètres.",
+  "05-question": "Question ! Répéter 4 fois : avancer de 10 pas. De combien de pas le lutin avance-t-il en tout ? A : 40 pas. B : 14 pas. C : 10 pas. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A. 4 fois 10, 40 pas.",
+  "06-piege": "Attention au piège ! Dans répéter 5 fois, le bloc avancer n'est pas fait une seule fois. Tout ce qui est dans la boucle est fait 5 fois.",
+  "07-question": "Question ! Répéter 3 fois : avancer de 5 pas, puis dire Hop. Combien de fois le lutin dit-il Hop ? A : 1 fois. B : 3 fois. C : 5 fois. Mets pause, et choisis !",
+  "07b-reponse": "Réponse B. Dire Hop est dans la boucle : il est fait 3 fois.",
+  "08-defi": "À toi de jouer ! Le robot d'Apolline fait : répéter 8 fois : planter une graine, avancer de 25 centimètres. Combien de graines plante-t-il ? De combien de centimètres avance-t-il ? Mets pause, et cherche !",
+  "08b-correction": "Correction. 8 graines. Et 8 fois 25, 200 centimètres, soit 2 mètres.",
+  "09-finale": "Ce que tu as appris. La boucle répéter fait plusieurs fois les mêmes instructions. Pour compter, on multiplie : le nombre de tours, fois ce qui se passe à chaque tour.",
+  "10-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

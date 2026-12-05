@@ -1,0 +1,9 @@
+{
+  "00-accroche": "Mon robot doit planter 5 graines. J'écris planter, avancer, planter, avancer… Pff, c'est long !",
+  "01-idee": "Et si on disait au robot de répéter ?",
+  "02-question": "Question ! Répéter 5 fois : planter une graine, avancer de 10 centimètres. Combien de graines ? A : 1 graine. B : 10 graines. C : 5 graines. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C ! Tout ce qui est dans la boucle est fait 5 fois : 5 graines.",
+  "03-ouf": "Une seule boucle, et toute la rangée est plantée !",
+  "04-commentaire": "À toi : répéter 6 fois : avancer de 10 pas. De combien de pas le lutin avance-t-il ? Réponds en commentaire !",
+  "05-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
