@@ -42,6 +42,8 @@ import {
 import TexteMath from "@/components/fiches/TexteMath";
 import VideoNotion from "@/components/fiches/VideoNotion";
 import { slidesDepuisExercices } from "@/lib/fiches-exercices/slides";
+import { lienCoachPourFiche } from "@/lib/fiches-exercices/lienCoach";
+import { track } from "@vercel/analytics";
 import { libelleClasse } from "@/lib/fiches/registre";
 import { DOSSIER_PDF, nomPdfExercices } from "@/lib/fiches/pdf";
 import { PDF_DISPONIBLES } from "@/lib/fiches/pdf-disponibles";
@@ -91,6 +93,10 @@ export default function FicheExercicesClient({ fiche }: { fiche: FicheExercicesD
   // ⭐ 24/11/2026 : la séance d'exercices s'enregistre (maths seulement).
   const seance = useSeanceExercices();
   const enMaths = fiche.matiere === "maths";
+  // ⭐ 05/12/2026 — LE COACH S'OUVRE SUR LA NOTION DE LA FICHE, plus sur la liste
+  // de toute la classe (voir lib/fiches-exercices/lienCoach.ts). Repli : le lien
+  // écrit dans la fiche, quand le coach n'a pas cette notion.
+  const coachHref = lienCoachPourFiche(fiche.matiere, fiche.classe, fiche.notion) ?? fiche.coachHref;
 
   // ⭐ 03/12/2026 — DONNÉES STRUCTURÉES PROPRES À LA FICHE (les fiches sont la
   // première porte d'entrée par les moteurs). Fil d'Ariane, que Google affiche
@@ -198,6 +204,16 @@ export default function FicheExercicesClient({ fiche }: { fiche: FicheExercicesD
             {/* Les portes voisines : le cours à relire, le coach pour en refaire,
                 le PDF pour imprimer. Un papier ne renvoie nulle part : screen-only. */}
             <div className="screen-only mt-5 flex flex-wrap gap-2">
+              {/* La porte du coach dès le haut : la plupart des visiteurs ne
+                  descendent pas jusqu'au bas du premier niveau. */}
+              <Link
+                href={coachHref}
+                onClick={() => track("fiche_vers_coach", { classe: fiche.classe, notion: fiche.notion, place: "haut" })}
+                className="inline-flex items-center gap-2 rounded-full bg-sky-500 px-4 py-2 text-sm font-black text-white shadow-sm transition hover:bg-sky-400"
+              >
+                <Sparkles className="h-4 w-4" />
+                {insecables("S'entraîner sur cette notion avec le Coach")}
+              </Link>
               {fiche.fichesCours.map((f) => (
                 <Link
                   key={f.href}
@@ -360,7 +376,8 @@ export default function FicheExercicesClient({ fiche }: { fiche: FicheExercicesD
 
                 <div className="screen-only mt-4">
                   <Link
-                    href={fiche.coachHref}
+                    href={coachHref}
+                    onClick={() => track("fiche_vers_coach", { classe: fiche.classe, notion: fiche.notion, place: `niveau-${serie.niveau}` })}
                     className="inline-flex items-center gap-2 rounded-full bg-sky-500 px-4 py-2 text-sm font-black text-white shadow-lg shadow-sky-500/30 transition hover:bg-sky-400"
                   >
                     <Sparkles className="h-4 w-4" />
