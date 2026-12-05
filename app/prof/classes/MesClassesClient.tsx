@@ -12,6 +12,7 @@ import AvatarRond from "@/components/AvatarRond";
 import { classeDuJourDepuis } from "@/lib/notion-du-jour-regle";
 import BlocMessageClasse, { type SeanceAEnvoyer } from "@/components/messages-classe/BlocMessageClasse";
 import { FREE_CLASSES_PER_TEACHER } from "@/lib/tarifs";
+import DemoMesClasses from "./DemoMesClasses";
 
 type EleveClasse = {
   code_utilisateur: string;
@@ -196,39 +197,11 @@ export default function MesClassesClient() {
     );
   }
 
+  // 🎬 05/12/2026 — SANS COMPTE : la porte du tunnel prof (19/11) montre maintenant
+  // une classe d'EXEMPLE et la semaine de six élèves, avec les mêmes trois étapes,
+  // les classes offertes et les mêmes boutons. ⛔ Aucun prix. Voir DemoMesClasses.
   if (!user) {
-    return (
-      <main className="min-h-screen bg-slate-50 px-4 py-12 text-slate-900">
-        {/* ⭐ 19/11/2026 — LA PORTE DU TUNNEL PROF (« Vous êtes prof ? » de
-            l'accueil arrive ici). Frédéric : « EleveAI simplifie ta vie de
-            prof ». ⛔ Aucun prix : les 2 classes offertes seulement. */}
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-3xl font-black text-slate-900">Mes classes</h1>
-          <p className="mt-3 text-lg font-bold text-violet-800">
-            Tes {FREE_CLASSES_PER_TEACHER} classes sont offertes.
-          </p>
-          <ol className="mt-4 space-y-2 text-slate-700">
-            <li><span className="font-black text-violet-700">1.</span> Tu crées ta classe : chaque élève reçoit un code et un mot de passe simple.</li>
-            <li><span className="font-black text-violet-700">2.</span> En classe, tu projettes une vidéo ou un problème, puis chacun s&apos;entraîne à son niveau.</li>
-            <li><span className="font-black text-violet-700">3.</span> Tu suis tout en direct, et le soir aussi : tu as leurs notes, à copier dans Pronote.</li>
-          </ol>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/auth/signin?type=prof&inscription=1&next=/prof/classes"
-              className="inline-block rounded-xl bg-violet-700 px-5 py-3 font-bold text-white hover:bg-violet-800"
-            >
-              Créer mon compte prof
-            </Link>
-            <Link
-              href="/auth/signin?type=prof&next=/prof/classes"
-              className="inline-block rounded-xl border border-slate-300 bg-white px-5 py-3 font-bold text-slate-800 hover:bg-slate-50"
-            >
-              J&apos;ai déjà un compte
-            </Link>
-          </div>
-        </div>
-      </main>
-    );
+    return <DemoMesClasses />;
   }
 
   return (
