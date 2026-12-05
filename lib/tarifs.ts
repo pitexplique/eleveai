@@ -626,7 +626,7 @@ export const OFFRE = {
   eleve: FORMULES_FAMILLE.eleve.mensuel,
   /** 27/11 : Famille, jusqu'à 3 enfants (+ ENFANT_EN_PLUS au-delà), toutes les classes, sans IA. */
   famille: PRIX_MENSUEL,
-  /** Prof : toutes ses classes, sans IA ; ses codes élèves marchent quand il est connecté. */
+  /** Prof : toutes ses classes, sans IA. ⛔ 05/12/2026 (Frédéric) : ses codes élèves marchent TOUJOURS, pas seulement quand il est connecté. */
   prof: 10,
   /** Ce qui reste libre, sans compte et sans compteur. */
   libres: ["les fiches de cours", "les énigmes à projeter", "les PDF"],
