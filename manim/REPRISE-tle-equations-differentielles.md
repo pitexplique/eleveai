@@ -35,6 +35,8 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
 - 05/12 ~8 h 40 : le chef signale que l'ancien `ql-equadiff.sh` prenait le verrou HD AVANT d'attendre la RAM (bloquait CE1 et 6e depuis 8 h 15) → corrigé (281308864) : RAM, puis verrou, puis revérification.
 - 05/12 10 h 11 → 10 h 13 : aperçus E3 et S1 (E2 fait à 8 h 52). 10 h 15 → 10 h 25 : 3 planches regardées, corrections, dry runs (**≈ 10 min**). 10 h 39 → 10 h 52 : 2e passe ; 12 h 05 : 3e aperçu S1 ; lignes HD en file 12 h 07. 15 h 06 : HD rendues ; 15 h 08 → 15 h 32 : vérification des MP4 et branchement (**≈ 25 min**).
 
+- 05/12 après-midi : SUITE de la série (E1, E4, E5, E6, S2 nénuphar) écrite ici en ~25 min (lecture de la banque, voix, passes maths, lettres graine 513) → 4dfb92308, SOUMISE à Frédéric.
+
 ## Erreurs / pièges rencontrés
 
 - Dry run E2, 1re passe : 26 AUDIT-AVANCE, 2 RETARD, 5 BORD. Cause principale : l'extrait passé à
