@@ -196,6 +196,19 @@ export const FORMULES_FAMILLE = {
   eleve: { nom: "Élève", enfants: 1, mensuel: 4.95, annuel: 49 },
   famille: { nom: "Famille", enfants: 3, mensuel: PRIX_MENSUEL, annuel: PRIX_ANNUEL },
 } as const;
+/**
+ * ⭐ 05/12/2026 — L'OPTION PREMIUM (l'aide de Ti Margo par l'IA), prix VALIDÉS par
+ * Frédéric : + 3 € par mois sur Élève (7,95 €), + 4 € par mois sur Famille (11,95 €).
+ * L'année suit la règle des 10 mois (+ 30 € et + 40 € : 79 € et 119 €) ; elle
+ * n'a pas été redite par Frédéric, à lui confirmer avant de l'afficher.
+ * ⛔ Ni affichée ni vendue : rien ne lit encore cette constante (le paiement,
+ *    le plafond de questions à l'IA et la page restent à faire).
+ */
+export const PREMIUM = {
+  eleve: { mensuelEnPlus: 3, annuelEnPlus: 30 },
+  famille: { mensuelEnPlus: 4, annuelEnPlus: 40 },
+} as const;
+
 /** Le 4e enfant et les suivants, sur l'offre Famille. L'année (40 €) suit la règle des 10 mois. */
 export const ENFANT_EN_PLUS = { mensuel: 4, annuel: 40 } as const;
 
@@ -613,7 +626,7 @@ export const SUIVI = {
  * ⭐⭐ L'OFFRE DU 22/11/2026 (note mémoire modele-tarifaire-22-11), affichée sur
  * l'accueil et /tarifs. ⛔ Seul ce qui est VALIDÉ par Frédéric a un nombre ici.
  * Restent à valider, et donc jamais affichés comme définitifs : l'année (100 €
- * proposé), l'essai prof (30 j proposé), le Premium (20 € proposé), la grille
+ * proposé), l'essai prof (30 j proposé), le Premium (validé le 05/12 : voir PREMIUM), la grille
  * par pays, l'offre établissement, les vidéos libres ou non.
  * ⚠️ 25/11 : le compteur des 10 questions est codé pour le COACH seulement
  * (lib/tutor-v4/questionsOffertes.ts) ; pas encore les exercices, le calcul

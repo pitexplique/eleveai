@@ -253,7 +253,9 @@ Pourquoi garder ces prix :
 - Objectif 40 000 € nets par an ≈ 58 000 € de chiffre d'affaires ≈ 750 familles à 79 € ou 1 200 élèves à 49 €. Avec 1 300 visiteurs par jour, c'est atteignable si 1 visiteur sur 500 s'abonne : le frein n'est pas le prix, c'est que le visiteur ne voit pas ce qu'il achète (propositions 1, 2, 8, 12).
 - Trois réglages à trancher, sans changer les prix : (a) l'essai de 7 jours est annoncé mais `SUIVI.essaiJours` vaut 0 dans `lib/tarifs.ts` : à mettre à 7, sur le mensuel ET l'annuel ; (b) mettre l'ANNUEL en avant (« 49 € par an, soit 4,08 € par mois ») : moins de frais Stripe, moins de départs en été ; (c) Prof : afficher « 2 classes offertes » sur /tarifs, et valider 100 € par an.
 
-## Le Premium « l'aide de Ti Margo » : + 3 € par mois
+## Le Premium « l'aide de Ti Margo » : + 3 € sur Élève, + 4 € sur Famille
+
+**Validé par Frédéric le 05/12 : + 3 € par mois sur Élève (7,95 €), + 4 € par mois sur Famille (11,95 €).** Noté dans `lib/tarifs.ts` (`PREMIUM`), ni affiché ni vendu. L'année à 79 € et 119 € reste à lui confirmer.
 
 Ce que coûte l'IA (mesure du 22/11, à revérifier) : environ 0,07 à 0,2 centime la question. Un enfant qui pose 30 questions par jour, tous les jours, coûte au pire environ 1,60 € par mois ; un enfant normal, quelques centimes.
 
