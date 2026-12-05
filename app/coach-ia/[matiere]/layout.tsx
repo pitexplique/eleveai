@@ -21,31 +21,34 @@ type Fiche = { titre: string; description: string };
 // Terminale. Gratuit. » : la couverture et le prix, c'est-à-dire les deux
 // seuls arguments qui font cliquer, jamais affichés.
 // ⛔ NE PAS RALLONGER pour « mieux décrire » : ce qui dépasse n'existe pas.
+// ⛔ 05/12/2026 — PLUS DE « GRATUIT » : le coach compte 10 questions offertes par
+// jour sans compte (modèle du 22/11), et le mot est interdit sur le site. On dit
+// ce qui est vrai : « 10 questions offertes par jour ».
 const FICHES: Record<string, Fiche> = {
   maths: {
-    titre: "Coach de maths gratuit — du CP à la Terminale",
+    titre: "Coach de maths — du CP à la Terminale",
     description:
-      "Un coach qui explique sans faire à ta place : choisis ta classe et ta notion, il pose les questions et corrige. Du CP à la Terminale. Gratuit.",
+      "Un coach qui explique sans faire à ta place : choisis ta classe et ta notion, il pose les questions et corrige. 10 questions offertes par jour.",
   },
   francais: {
-    titre: "Coach de français gratuit — du CP à la 3e",
+    titre: "Coach de français — du CP à la 3e",
     description:
-      "Conjugaison, accords, analyse de phrase, orthographe : le coach reprend notion par notion, avec correction immédiate. Du CP à la 3e, gratuit.",
+      "Conjugaison, accords, analyse de phrase, orthographe : le coach reprend notion par notion, avec correction immédiate. Du CP à la 3e.",
   },
   anglais: {
-    titre: "Coach d'anglais gratuit — de A1 à B2",
+    titre: "Coach d'anglais — de A1 à B2",
     description:
-      "Vocabulaire, verbes irréguliers, temps et compréhension : entraîne-toi en anglais à ton niveau réel, de A1 à B2, correction expliquée. Gratuit.",
+      "Vocabulaire, verbes irréguliers, temps et compréhension : entraîne-toi en anglais à ton niveau réel, de A1 à B2, correction expliquée.",
   },
   espagnol: {
-    titre: "Coach d'espagnol gratuit — de A1 à B2",
+    titre: "Coach d'espagnol — de A1 à B2",
     description:
       "Ser ou estar, conjugaison, vocabulaire du quotidien : le coach d'espagnol t'entraîne à ton niveau, de A1 à B2, correction expliquée. Dès la 6e.",
   },
   ia: {
     titre: "Coach d'intelligence artificielle — préparer le Pix IA",
     description:
-      "Modèles, apprentissage, usages, limites et enjeux : les 16 compétences du référentiel Pix IA, du collège au lycée, avec la correction expliquée. Gratuit.",
+      "Modèles, apprentissage, usages, limites et enjeux : les 16 compétences du référentiel Pix IA, du collège au lycée, avec la correction expliquée.",
   },
   economie: {
     // ⚠️ « de A1 à B2 » comme l'anglais et l'espagnol, et pour la même raison :
@@ -54,7 +57,7 @@ const FICHES: Record<string, Fiche> = {
     // contenu (voir NiveauEconomie, lib/tutor-v4/catalog.ts).
     titre: "Coach d'économie — de A1 à B2",
     description:
-      "L'argent, l'entreprise, l'impôt, l'inflation : les mots de l'économie expliqués un par un, de A1 à B2, avec des exercices corrigés. Gratuit.",
+      "L'argent, l'entreprise, l'impôt, l'inflation : les mots de l'économie expliqués un par un, de A1 à B2, avec des exercices corrigés.",
   },
 };
 
