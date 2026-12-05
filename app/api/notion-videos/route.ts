@@ -3,6 +3,7 @@
 //     ok,
 //     videos:      { [notion_id]: [{url, titre, short}] },  // vidéos de la notion (micro_id vide)
 //     videosMicro: { [micro_id]:  [{url, titre, short}] },  // vidéos d'une micro-compétence
+//     videosMicroParNotion: { [notion_id]: [{url, titre, short}] }, // les mêmes, rangées par notion (05/12/2026, pour les fiches)
 //   }
 // Ne renvoie que les ressources de type "video". Aucune donnée sensible.
 //
@@ -71,14 +72,16 @@ export async function GET(req: Request) {
   type Sortie = { url: string; titre: string | null; short: boolean };
   const videos: Record<string, Sortie[]> = {};
   const videosMicro: Record<string, Sortie[]> = {};
+  const videosMicroParNotion: Record<string, Sortie[]> = {};
   for (const row of lignes) {
     const micro = (row.micro_id ?? "").trim();
     const sortie: Sortie = { url: row.url, titre: row.titre, short: estShort(row.url) };
     if (micro) {
       (videosMicro[micro] ??= []).push(sortie);
+      if (row.notion_id) (videosMicroParNotion[row.notion_id] ??= []).push(sortie);
     } else {
       (videos[row.notion_id] ??= []).push(sortie);
     }
   }
-  return NextResponse.json({ ok: true, videos, videosMicro });
+  return NextResponse.json({ ok: true, videos, videosMicro, videosMicroParNotion });
 }

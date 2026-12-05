@@ -43,6 +43,13 @@ export default function VideoNotion({
   // celle du tableau de signes, qui est la moitié du chapitre. L'ordre des parties est
   // posé par la route (/api/notion-videos), qui lit le rang dans le titre.
   const [videos, setVideos] = useState<{ url: string; titre: string | null }[]>([]);
+  // ⭐ 05/12/2026 — LES VIDÉOS RANGÉES PAR MICRO, À L'ÉCRAN SEULEMENT. 278 fiches
+  // de maths ont des vidéos pour leur notion, mais 68 seulement en ont une rangée
+  // « notion » : les autres fiches ne montraient rien. Les cours en paysage des
+  // micros s'affichent donc en LIENS, sans QR code et jamais à l'impression
+  // (règle du 12/10 : pas de QR de vidéo de micro sur une fiche ; les shorts
+  // restent sur leur micro, au coach).
+  const [videosMicros, setVideosMicros] = useState<{ url: string; titre: string | null }[]>([]);
   const [charge, setCharge] = useState(false);
 
   useEffect(() => {
@@ -58,6 +65,15 @@ export default function VideoNotion({
         // YouTube — « mes élèves sont dispersés avec YouTube ».
         const liste: { url: string; titre: string | null }[] = data?.videos?.[notionId] ?? [];
         setVideos(liste.map((v) => ({ ...v, url: lienVideoAbsolu(v.url) })));
+        const micros: { url: string; titre: string | null; short?: boolean }[] =
+          data?.videosMicroParNotion?.[notionId] ?? [];
+        const vues = new Set<string>();
+        setVideosMicros(
+          micros
+            .filter((v) => !v.short && !vues.has(v.url) && Boolean(vues.add(v.url)))
+            .slice(0, 8)
+            .map((v) => ({ titre: v.titre, url: lienVideoAbsolu(v.url) })),
+        );
       })
       .catch(() => {
         /* hors-ligne : repli chaîne */
@@ -72,7 +88,32 @@ export default function VideoNotion({
 
   // Rien tant qu'on n'a pas demandé, et rien s'il n'y a pas de vidéo POUR CETTE
   // NOTION. Voir la note en tête : une fiche ne promet que ce qui existe.
-  if (!charge || videos.length === 0) return null;
+  if (!charge) return null;
+  if (videos.length === 0) {
+    if (videosMicros.length === 0) return null;
+    return (
+      <div className="screen-only mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 print:hidden">
+        <p className="flex items-center gap-2 font-black text-slate-900">
+          <PlayCircle className="h-5 w-5 shrink-0 text-rose-500" />
+          {videosMicros.length > 1 ? "Les vidéos de cette notion" : "La vidéo de cette notion"}
+        </p>
+        <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+          {videosMicros.map((v) => (
+            <li key={v.url}>
+              <a
+                href={v.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-bold text-rose-700 underline-offset-2 transition hover:text-rose-500 hover:underline"
+              >
+                ▶ {v.titre ?? "Regarder la vidéo"}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
 
   // Plusieurs parties : un QR code par vidéo, chacun sous son titre. À
   // l'impression c'est la seule porte — un lien ne se clique pas sur du papier —
