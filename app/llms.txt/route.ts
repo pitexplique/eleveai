@@ -59,7 +59,7 @@ const etatVente = VENTE.ouverte
 
 const blocGrille = `### Les tarifs (décidés le 22/11/2026, grille familles du 27/11/2026)
 
-- **${OFFRE.questionsGratuitesParJour} questions offertes chaque jour, sans compte**, sur tout le site (un seul compteur : coach, exercices interactifs, calcul rapide, automatismes, QCM). Les fiches de cours, les énigmes à projeter et les PDF restent libres.
+- **${OFFRE.questionsGratuitesParJour} questions offertes chaque jour, sans compte**, au coach. Les fiches de cours, les énigmes à projeter et les PDF restent libres.
 - **Élève — ${montant(FORMULES_FAMILLE.eleve.mensuel)} par mois ou ${montant(FORMULES_FAMILLE.eleve.annuel)} par an, sans engagement.** Un enfant, toutes les classes du CP à la Terminale. Sans aide par l'IA.
 - **Famille — ${montant(FORMULES_FAMILLE.famille.mensuel)} par mois ou ${montant(FORMULES_FAMILLE.famille.annuel)} par an, sans engagement.** Jusqu'à ${FORMULES_FAMILLE.famille.enfants} enfants sur une seule adresse courriel, chacun avec son tableau de bord, puis ${montant(ENFANT_EN_PLUS.mensuel)} par mois par enfant en plus. Sans aide par l'IA.
 - **Prof — ${montant(OFFRE.prof)} par mois, sans engagement.** Toutes ses classes ; ses élèves entrent avec son code de classe. Sans aide par l'IA.
