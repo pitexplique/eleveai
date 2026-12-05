@@ -150127,6 +150127,1330 @@
         "sciences"
       ],
       "plus_tard": true
+    },
+    {
+      "id": "6e-quadri-vocabulaire",
+      "pas_avant": "2028-03-31",
+      "notionId": "quadrilatere_figure",
+      "microId": "quadrilatere_nommer_vocabulaire",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire.mp4",
+      "miniature": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-miniature.png",
+      "titre": "Nommer un quadrilatère : sommets, côtés, diagonales — épisode 1 · Maths 6e",
+      "accroche": "Paul fabrique des cerfs-volants. La voile a 4 côtés : c'est un quadrilatère, de sommets A, B, C et D.\n\nDans cette vidéo :\n• on nomme un quadrilatère en tournant autour, sans sauter de sommet : ABCD (ou BCDA)\n• les côtés consécutifs se touchent, les côtés opposés ne se touchent pas\n• les diagonales relient deux sommets opposés : [AC] et [BD]\n• le piège : ACBD n'est pas un nom correct, de A à C on traverse la voile\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Paul coud une ficelle sur chaque côté et colle une baguette sur chaque diagonale : combien de ficelles, et combien de baguettes ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_nommer_vocabulaire&display=simple\n\n📐 Épisode 1 de la série Les quadrilatères d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Nommer un quadrilatère"
+        ],
+        [
+          "00:20",
+          "Tourner autour : ABCD"
+        ],
+        [
+          "00:33",
+          "Côtés consécutifs, côtés opposés"
+        ],
+        [
+          "00:46",
+          "Les diagonales"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Le piège"
+        ],
+        [
+          "01:44",
+          "Question 2"
+        ],
+        [
+          "02:17",
+          "À toi de jouer"
+        ],
+        [
+          "02:36",
+          "Correction"
+        ],
+        [
+          "02:46",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "quadrilatère",
+        "nommer un quadrilatère",
+        "sommets",
+        "côtés opposés",
+        "côtés consécutifs",
+        "diagonales",
+        "cerf-volant",
+        "quadrilatères",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Dans le quadrilatère ABCD, quel segment est une diagonale ?",
+          "choix": [
+            "[AB]",
+            "[AC]",
+            "[CD]"
+          ],
+          "reponse": 1,
+          "explication": "[AC] relie deux sommets opposés : c'est une diagonale. [AB] et [CD] sont des côtés."
+        },
+        {
+          "t": "01:44",
+          "question": "Dans le quadrilatère ABCD, quel côté est opposé au côté [AB] ?",
+          "choix": [
+            "[CD]",
+            "[BC]",
+            "[DA]"
+          ],
+          "reponse": 0,
+          "explication": "[CD] ne touche pas [AB] : c'est le côté opposé. [BC] et [DA] sont consécutifs à [AB]."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-quadri-vocabulaire-short",
+      "pas_avant": "2028-03-31",
+      "notionId": "quadrilatere_figure",
+      "microId": "quadrilatere_nommer_vocabulaire",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-quadri-vocabulaire",
+      "fichier": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-short.mp4",
+      "miniature": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-short-miniature.png",
+      "titre": "ACBD ou ABCD : quel nom pour le cerf-volant ? — 6e #Shorts",
+      "accroche": "Ti Margo fabrique un cerf-volant et écrit son nom sur la voile : A C B D. Il suit les lettres avec son doigt… A, puis C : il traverse la voile ! Ce n'est pas le tour.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de diagonales a un quadrilatère ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_nommer_vocabulaire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #quadrilatères #6e",
+      "tags": [
+        "quadrilatère",
+        "nommer un quadrilatère",
+        "sommets",
+        "cerf-volant",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "quadrilatères",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:19",
+          "question": "Quel nom est correct pour le cerf-volant ?",
+          "choix": [
+            "ACBD",
+            "ABDC",
+            "ABCD"
+          ],
+          "reponse": 2,
+          "explication": "On tourne autour sans sauter de sommet : A, B, C, D."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-quadri-nature",
+      "pas_avant": "2028-04-01",
+      "notionId": "quadrilatere_figure",
+      "microId": "quadrilatere_identifier_nature",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature.mp4",
+      "miniature": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-miniature.png",
+      "titre": "Carré, rectangle ou losange ? On lit les codages — épisode 2 · Maths 6e",
+      "accroche": "Selma est mosaïste. Elle trie ses carreaux à 4 côtés : pour les reconnaître, elle lit les codages.\n\nDans cette vidéo :\n• un petit carré dans un coin code un angle droit ; les mêmes petits traits codent des côtés de même longueur\n• 4 angles droits : rectangle ; 4 côtés de même longueur : losange\n• les deux à la fois : carré, qui est à la fois un rectangle et un losange\n• le piège : un carré penché reste un carré, on lit les codages, pas l'allure\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Selma a 3 carreaux (4 angles droits, côtés pas tous égaux ; 4 côtés égaux et 4 angles droits ; 4 côtés égaux sans angle droit) : donne le nom de chacun.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_identifier_nature&display=simple\n\n📐 Épisode 2 de la série Les quadrilatères d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Carré, rectangle, losange : les codages"
+        ],
+        [
+          "00:20",
+          "Les codages, rectangle et losange"
+        ],
+        [
+          "00:38",
+          "Le carré"
+        ],
+        [
+          "00:48",
+          "Question 1"
+        ],
+        [
+          "01:22",
+          "Le piège"
+        ],
+        [
+          "01:33",
+          "Question 2"
+        ],
+        [
+          "02:10",
+          "À toi de jouer"
+        ],
+        [
+          "02:37",
+          "Correction"
+        ],
+        [
+          "02:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "carré",
+        "rectangle",
+        "losange",
+        "codage",
+        "angle droit",
+        "côtés égaux",
+        "reconnaître un quadrilatère",
+        "mosaïste",
+        "quadrilatères",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:48",
+          "question": "Un carreau a 4 côtés codés égaux, et aucun angle droit. Qu'est-ce que c'est ?",
+          "choix": [
+            "un losange",
+            "un rectangle",
+            "un carré"
+          ],
+          "reponse": 0,
+          "explication": "4 côtés égaux sans angle droit : c'est un losange. Pas un carré : il lui manque les angles droits."
+        },
+        {
+          "t": "01:33",
+          "question": "Un carreau a 4 angles droits. Ses côtés mesurent 2 cm et 5 cm. Qu'est-ce que c'est ?",
+          "choix": [
+            "un losange",
+            "un carré",
+            "un rectangle"
+          ],
+          "reponse": 2,
+          "explication": "4 angles droits : c'est un rectangle. Ses côtés ne sont pas tous égaux : ce n'est pas un carré."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-quadri-nature-short",
+      "pas_avant": "2028-04-01",
+      "notionId": "quadrilatere_figure",
+      "microId": "quadrilatere_identifier_nature",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-quadri-nature",
+      "fichier": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-short.mp4",
+      "miniature": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-short-miniature.png",
+      "titre": "Un carreau posé sur la pointe : losange ou carré ? — 6e #Shorts",
+      "accroche": "Ti Margo regarde un carreau posé sur la pointe : 4 côtés de même codage, et penché comme ça… c'est un losange ! Euh… il y a aussi un petit carré dans chaque coin.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un quadrilatère a 4 angles droits, mais pas 4 côtés égaux. Comment s'appelle-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_identifier_nature&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #quadrilatères #6e",
+      "tags": [
+        "carré",
+        "losange",
+        "codage",
+        "angle droit",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "quadrilatères",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "4 côtés égaux et 4 angles droits, même penché. Qu'est-ce que c'est ?",
+          "choix": [
+            "un losange seulement",
+            "un carré",
+            "un rectangle seulement"
+          ],
+          "reponse": 1,
+          "explication": "4 côtés égaux et 4 angles droits : c'est un carré, même posé sur la pointe."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-quadri-distinguer",
+      "pas_avant": "2028-04-02",
+      "notionId": "quadrilatere_figure",
+      "microId": "quadrilatere_distinguer",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer.mp4",
+      "miniature": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-miniature.png",
+      "titre": "Rectangle, losange, carré : ce qui les distingue — épisode 3 · Maths 6e",
+      "accroche": "Liam est vitrier. Ce matin, il compare trois vitres : un rectangle, un losange et un carré.\n\nDans cette vidéo :\n• le rectangle et le carré ont 4 angles droits ; le carré a, en plus, 4 côtés égaux\n• le losange et le carré ont 4 côtés égaux ; le carré a, en plus, 4 angles droits\n• le tableau de Liam : le carré a les deux propriétés\n• le piège : un losange n'est pas un carré mal dessiné, il lui manque les angles droits\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : une vitre a 4 angles droits et 4 côtés de 60 cm ; Liam dit « rectangle » : a-t-il raison, et y a-t-il un nom plus précis ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_distinguer&display=simple\n\n📐 Épisode 3 de la série Les quadrilatères d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Rectangle, losange, carré"
+        ],
+        [
+          "00:17",
+          "Rectangle ou carré ?"
+        ],
+        [
+          "00:28",
+          "Losange ou carré ?"
+        ],
+        [
+          "00:40",
+          "Le tableau de Liam"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:26",
+          "Le piège"
+        ],
+        [
+          "01:39",
+          "Question 2"
+        ],
+        [
+          "02:13",
+          "À toi de jouer"
+        ],
+        [
+          "02:35",
+          "Correction"
+        ],
+        [
+          "02:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "carré",
+        "rectangle",
+        "losange",
+        "propriétés",
+        "distinguer",
+        "vitrier",
+        "quadrilatères",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Qu'est-ce qu'un carré a, et qu'un rectangle n'a pas forcément ?",
+          "choix": [
+            "4 angles droits",
+            "4 sommets",
+            "4 côtés égaux"
+          ],
+          "reponse": 2,
+          "explication": "Tous les deux ont 4 angles droits et 4 sommets. Seul le carré a forcément 4 côtés égaux."
+        },
+        {
+          "t": "01:39",
+          "question": "Qu'est-ce qu'un carré a, et qu'un losange n'a pas forcément ?",
+          "choix": [
+            "4 côtés égaux",
+            "4 angles droits",
+            "2 diagonales"
+          ],
+          "reponse": 1,
+          "explication": "Le losange a déjà 4 côtés égaux. Ce qu'il n'a pas forcément, ce sont les 4 angles droits."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-quadri-distinguer-short",
+      "pas_avant": "2028-04-02",
+      "notionId": "quadrilatere_figure",
+      "microId": "quadrilatere_distinguer",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-quadri-distinguer",
+      "fichier": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-short.mp4",
+      "miniature": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-short-miniature.png",
+      "titre": "Deux cadres à 4 angles droits : deux carrés ? — 6e #Shorts",
+      "accroche": "Ti Margo a deux cadres de fenêtre, tous les deux avec 4 angles droits : pareil, donc deux carrés ! Il mesure… le premier : 50 cm partout. Le second : 50 cm et 80 cm.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un losange a-t-il toujours 4 angles droits ? Oui ou non ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_distinguer&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #quadrilatères #6e",
+      "tags": [
+        "carré",
+        "rectangle",
+        "angle droit",
+        "fenêtre",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "quadrilatères",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:19",
+          "question": "Le second cadre a 4 angles droits, et des côtés de 50 et 80 cm. Qu'est-ce que c'est ?",
+          "choix": [
+            "un rectangle",
+            "un carré",
+            "un losange"
+          ],
+          "reponse": 0,
+          "explication": "4 angles droits, mais pas 4 côtés égaux : c'est un rectangle, pas un carré."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-quadri-defi",
+      "pas_avant": "2028-04-03",
+      "notionId": "quadrilatere_figure",
+      "microId": "quadrilatere_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi.mp4",
+      "miniature": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-miniature.png",
+      "titre": "Défis : reconnaître un quadrilatère, sans deviner — épisode 4 · Maths 6e",
+      "accroche": "Ambre est joaillière. Chaque pierre a une face à 4 côtés, et Ambre écrit son nom sur une étiquette.\n\nDans cette vidéo :\n• la méthode en deux étapes : compter les angles droits codés, puis regarder si les 4 côtés ont le même codage\n• rectangle, losange, carré : on donne le nom le plus précis\n• sans codage, on écrit seulement quadrilatère\n• le piège : une figure qui a l'air d'un carré n'est pas forcément un carré\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : Ambre a 5 pierres (2 avec 4 côtés égaux et 4 angles droits, 1 avec 4 angles droits, 2 avec 4 côtés égaux sans angle droit) : combien d'étiquettes carré, rectangle et losange ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_defi&display=simple\n\n📐 Épisode 4 de la série Les quadrilatères d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Défis : reconnaître un quadrilatère"
+        ],
+        [
+          "00:21",
+          "La méthode en deux étapes"
+        ],
+        [
+          "00:32",
+          "Rectangle, losange, carré"
+        ],
+        [
+          "00:44",
+          "Sans codage : quadrilatère"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Le piège"
+        ],
+        [
+          "01:39",
+          "Question 2"
+        ],
+        [
+          "02:14",
+          "À toi de jouer"
+        ],
+        [
+          "02:42",
+          "Correction"
+        ],
+        [
+          "02:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "quadrilatère",
+        "carré",
+        "rectangle",
+        "losange",
+        "codage",
+        "nom le plus précis",
+        "défi",
+        "joaillière",
+        "quadrilatères",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "Une pierre a 4 côtés égaux et 4 angles droits codés. Quel est son nom le plus précis ?",
+          "choix": [
+            "losange",
+            "carré",
+            "rectangle"
+          ],
+          "reponse": 1,
+          "explication": "C'est aussi un losange et un rectangle, mais le nom le plus précis est carré."
+        },
+        {
+          "t": "01:39",
+          "question": "Une pierre a 2 angles droits codés, et rien d'autre. Que peut écrire Ambre ?",
+          "choix": [
+            "rectangle",
+            "carré",
+            "quadrilatère"
+          ],
+          "reponse": 2,
+          "explication": "Pour un rectangle, il faut 4 angles droits. Avec 2 seulement, on écrit quadrilatère."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-quadri-defi-short",
+      "pas_avant": "2028-04-03",
+      "notionId": "quadrilatere_figure",
+      "microId": "quadrilatere_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-quadri-defi",
+      "fichier": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-short.mp4",
+      "miniature": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-short-miniature.png",
+      "titre": "Un tapis sans aucun codage : carré ou pas ? — 6e #Shorts",
+      "accroche": "Ce tapis a l'air d'un carré parfait ! Ti Margo écrit « carré » sur l'étiquette… Hum, aucun codage : pas de petit carré dans les coins, pas de petits traits sur les côtés.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : une figure a 4 côtés égaux codés, et aucun angle droit. Quel est son nom ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #quadrilatères #6e",
+      "tags": [
+        "quadrilatère",
+        "carré",
+        "codage",
+        "défi",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "quadrilatères",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Aucun codage sur la figure. Quel nom peut-on écrire, à coup sûr ?",
+          "choix": [
+            "quadrilatère",
+            "carré",
+            "rectangle"
+          ],
+          "reponse": 0,
+          "explication": "Sans codage, on ne devine pas à l'œil : on sait seulement qu'il a 4 côtés."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-quadri-lire",
+      "pas_avant": "2028-04-04",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_lire_propriete",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire.mp4",
+      "miniature": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-miniature.png",
+      "titre": "Lire les propriétés d'un rectangle sur un plan — épisode 5 · Maths 6e",
+      "accroche": "Sacha est ébéniste. Sur son plan, le dessus de la table est un rectangle ABCD, avec des codages.\n\nDans cette vidéo :\n• un petit carré dans chaque coin : 4 angles droits\n• les mêmes traits : des côtés de même longueur ; dans un rectangle, les côtés opposés sont égaux\n• les côtés opposés sont aussi parallèles, et les deux diagonales ont la même longueur\n• le piège : un trait d'un côté, deux traits de l'autre, ce n'est pas le même codage\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : le dessus de la table mesure 120 cm sur 50 cm, et Sacha colle une baguette tout autour : quelle longueur de baguette ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lire_propriete&display=simple\n\n📐 Épisode 5 de la série Les quadrilatères d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Lire les propriétés d'un quadrilatère"
+        ],
+        [
+          "00:21",
+          "Angles droits et côtés égaux"
+        ],
+        [
+          "00:40",
+          "Côtés parallèles, diagonales"
+        ],
+        [
+          "00:52",
+          "Question 1"
+        ],
+        [
+          "01:28",
+          "Le piège"
+        ],
+        [
+          "01:40",
+          "Question 2"
+        ],
+        [
+          "02:21",
+          "À toi de jouer"
+        ],
+        [
+          "02:42",
+          "Correction"
+        ],
+        [
+          "02:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "rectangle",
+        "propriétés du rectangle",
+        "codage",
+        "côtés opposés",
+        "parallèles",
+        "diagonales",
+        "ébéniste",
+        "quadrilatères",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:52",
+          "question": "Sur le plan, AB mesure 120 cm. Combien mesure CD ?",
+          "choix": [
+            "60 cm",
+            "240 cm",
+            "120 cm"
+          ],
+          "reponse": 2,
+          "explication": "AB et CD ont le même codage : ils ont la même longueur, 120 cm."
+        },
+        {
+          "t": "01:40",
+          "question": "Dans le rectangle ABCD, la diagonale AC mesure 130 cm. Combien mesure BD ?",
+          "choix": [
+            "130 cm",
+            "65 cm",
+            "260 cm"
+          ],
+          "reponse": 0,
+          "explication": "Dans un rectangle, les deux diagonales ont la même longueur : BD mesure aussi 130 cm."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "technologie-ia"
+      ]
+    },
+    {
+      "id": "6e-quadri-lire-short",
+      "pas_avant": "2028-04-04",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_lire_propriete",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-quadri-lire",
+      "fichier": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-short.mp4",
+      "miniature": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-short-miniature.png",
+      "titre": "Un trait, deux traits : les côtés sont-ils égaux ? — 6e #Shorts",
+      "accroche": "Ti Margo lit le plan d'une porte : un trait sur le côté du haut, deux traits sur le côté gauche. Tous ses côtés sont égaux, facile ! Hum… un trait, deux traits… ce n'est pas le même codage.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'angles droits a un rectangle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lire_propriete&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #quadrilatères #6e",
+      "tags": [
+        "codage",
+        "rectangle",
+        "côtés égaux",
+        "porte",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "quadrilatères",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "Un côté a un trait, l'autre en a deux. Que dit le codage ?",
+          "choix": [
+            "les deux côtés sont égaux",
+            "on ne peut pas dire qu'ils sont égaux",
+            "les deux côtés sont parallèles"
+          ],
+          "reponse": 1,
+          "explication": "Le même codage veut dire la même longueur. Avec deux codages différents, on ne peut pas dire qu'ils sont égaux."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-quadri-lien",
+      "pas_avant": "2028-04-05",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_lien_propriete",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien.mp4",
+      "miniature": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-miniature.png",
+      "titre": "Des propriétés au nom de la figure : ce qui suffit — épisode 6 · Maths 6e",
+      "accroche": "Eva est cartographe. Elle ne voit pas les champs : elle reçoit seulement leurs propriétés par message, et doit écrire leur nom sur la carte.\n\nDans cette vidéo :\n• 4 angles droits suffisent : c'est un rectangle\n• 4 côtés de même longueur suffisent : c'est un losange\n• les deux ensemble : c'est un carré\n• le piège : 4 côtés égaux ne suffisent pas pour dire carré\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : un champ en losange a un côté de 150 m, et Eva dessine la clôture tout autour : combien de mètres de clôture ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lien_propriete&display=simple\n\n📐 Épisode 6 de la série Les quadrilatères d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Des propriétés au nom de la figure"
+        ],
+        [
+          "00:21",
+          "Rectangle, losange"
+        ],
+        [
+          "00:35",
+          "Carré"
+        ],
+        [
+          "00:46",
+          "Question 1"
+        ],
+        [
+          "01:15",
+          "Le piège"
+        ],
+        [
+          "01:28",
+          "Question 2"
+        ],
+        [
+          "01:59",
+          "À toi de jouer"
+        ],
+        [
+          "02:19",
+          "Correction"
+        ],
+        [
+          "02:29",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "propriétés",
+        "rectangle",
+        "losange",
+        "carré",
+        "reconnaître un quadrilatère",
+        "cartographe",
+        "carte",
+        "quadrilatères",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:46",
+          "question": "Un champ a 4 angles droits. Quel est son nom ?",
+          "choix": [
+            "un rectangle",
+            "un losange",
+            "on ne peut pas savoir"
+          ],
+          "reponse": 0,
+          "explication": "4 angles droits suffisent : c'est un rectangle."
+        },
+        {
+          "t": "01:28",
+          "question": "Un champ a 4 côtés de 200 m, et 4 angles droits. Quel est son nom le plus précis ?",
+          "choix": [
+            "un losange",
+            "un carré",
+            "un rectangle"
+          ],
+          "reponse": 1,
+          "explication": "4 côtés égaux et 4 angles droits : c'est un carré."
+        }
+      ],
+      "centres": [
+        "histoire-geographie",
+        "nature-ecologie"
+      ]
+    },
+    {
+      "id": "6e-quadri-lien-short",
+      "pas_avant": "2028-04-05",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_lien_propriete",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-quadri-lien",
+      "fichier": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-short.mp4",
+      "miniature": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-short-miniature.png",
+      "titre": "4 côtés égaux, rien sur les angles : un carré ? — 6e #Shorts",
+      "accroche": "Ti Margo a reçu un message : son jardin a 4 côtés égaux. Facile, c'est un carré ! Il dessine des coins bien droits… Attends : le message ne dit rien sur les angles !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un quadrilatère a 4 côtés égaux et 4 angles droits. Quel est son nom ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lien_propriete&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #quadrilatères #6e",
+      "tags": [
+        "losange",
+        "carré",
+        "propriétés",
+        "jardin",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "quadrilatères",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "4 côtés égaux, et rien sur les angles. Quel nom est sûr ?",
+          "choix": [
+            "un carré",
+            "un rectangle",
+            "un losange"
+          ],
+          "reponse": 2,
+          "explication": "4 côtés égaux suffisent pour un losange. Pour un carré, il faudrait aussi 4 angles droits."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-quadri-conclusion",
+      "pas_avant": "2028-04-06",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_conclusion",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion.mp4",
+      "miniature": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-miniature.png",
+      "titre": "Conclure sur un quadrilatère : les informations suffisent ? — épisode 7 · Maths 6e",
+      "accroche": "Robin est contrôleur qualité dans une usine de carrelage. Chaque carreau a une fiche : Robin doit dire ce qui est sûr.\n\nDans cette vidéo :\n• 4 angles droits : c'est sûr, c'est un rectangle\n• 4 côtés égaux : c'est sûr, c'est un losange, mais pas forcément un carré\n• pour dire non, on dessine un contre-exemple : un losange aplati n'est pas un carré\n• le piège : une seule paire de côtés égaux ne suffit pas pour un losange\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Robin a 3 fiches (4 côtés égaux ; 4 angles droits ; 2 côtés égaux) : pour laquelle ne peut-il dire ni rectangle, ni losange ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_conclusion&display=simple\n\n📐 Épisode 7 de la série Les quadrilatères d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Conclure sur la nature d'un quadrilatère"
+        ],
+        [
+          "00:20",
+          "Ça suffit, ou il manque quelque chose ?"
+        ],
+        [
+          "00:43",
+          "Le contre-exemple"
+        ],
+        [
+          "00:56",
+          "Question 1"
+        ],
+        [
+          "01:32",
+          "Le piège"
+        ],
+        [
+          "01:44",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "À toi de jouer"
+        ],
+        [
+          "02:42",
+          "Correction"
+        ],
+        [
+          "02:54",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "conclure",
+        "propriétés",
+        "contre-exemple",
+        "rectangle",
+        "losange",
+        "carré",
+        "carrelage",
+        "contrôle qualité",
+        "quadrilatères",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:56",
+          "question": "Une fiche dit : 4 angles droits. Est-ce forcément un carré ?",
+          "choix": [
+            "non, seulement un rectangle à coup sûr",
+            "oui, forcément",
+            "non, ce n'est pas un quadrilatère"
+          ],
+          "reponse": 0,
+          "explication": "4 angles droits : c'est sûr, c'est un rectangle. Mais un rectangle allongé n'est pas un carré."
+        },
+        {
+          "t": "01:44",
+          "question": "Une fiche dit : 4 côtés égaux et 4 angles droits. Que conclut Robin ?",
+          "choix": [
+            "un losange, mais pas un carré",
+            "on ne peut rien dire",
+            "c'est un carré"
+          ],
+          "reponse": 2,
+          "explication": "Les deux propriétés ensemble : c'est un carré, c'est sûr."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-quadri-conclusion-short",
+      "pas_avant": "2028-04-06",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_conclusion",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-quadri-conclusion",
+      "fichier": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-short.mp4",
+      "miniature": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-short-miniature.png",
+      "titre": "Deux angles droits codés : c'est un rectangle ? — 6e #Shorts",
+      "accroche": "Le carreau de Ti Margo a 2 angles droits codés : alors c'est un rectangle, c'est sûr ! Hum… il dessine un carreau avec 2 angles droits… et les deux autres coins ne sont pas droits !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un quadrilatère a 4 côtés égaux. Est-ce forcément un carré ? Oui ou non ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_conclusion&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #quadrilatères #6e",
+      "tags": [
+        "rectangle",
+        "angle droit",
+        "conclure",
+        "contre-exemple",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "quadrilatères",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Un quadrilatère a 2 angles droits codés. Est-ce forcément un rectangle ?",
+          "choix": [
+            "oui, toujours",
+            "non, il en faut 4",
+            "oui, s'il est grand"
+          ],
+          "reponse": 1,
+          "explication": "Il faut 4 angles droits pour être sûr. Avec 2, ce n'est pas forcément un rectangle."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-quadri-construire",
+      "pas_avant": "2028-04-07",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_completer_construire",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire.mp4",
+      "miniature": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-miniature.png",
+      "titre": "Construire un rectangle à la règle et à l'équerre — épisode 8 · Maths 6e",
+      "accroche": "Lou est maraîchère. Elle veut une planche de potager rectangulaire de 6 m sur 2 m : elle la dessine d'abord sur son cahier, 6 cm sur 2 cm.\n\nDans cette vidéo :\n• étapes 1 et 2 : on trace [AB], puis un angle droit en A et en B, à l'équerre\n• étapes 3 et 4 : on reporte la largeur à la règle, on place D et C, on ferme ; on vérifie les 4 angles droits\n• compléter en carré : un rectangle avec 4 côtés égaux, ou un losange avec des angles droits\n• le piège : on ne trace pas le dernier côté à vue d'œil\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Lou fait aussi une planche carrée de 3 m de côté, entourée d'une bordure en bois : combien de mètres de bordure ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_completer_construire&display=simple\n\n📐 Épisode 8 de la série Les quadrilatères d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Construire un rectangle"
+        ],
+        [
+          "00:23",
+          "Le premier côté, les angles droits"
+        ],
+        [
+          "00:35",
+          "Fermer la figure"
+        ],
+        [
+          "00:48",
+          "Compléter en carré"
+        ],
+        [
+          "00:59",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Le piège"
+        ],
+        [
+          "01:46",
+          "Question 2"
+        ],
+        [
+          "02:19",
+          "À toi de jouer, correction"
+        ],
+        [
+          "02:48",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "construire un rectangle",
+        "équerre",
+        "règle",
+        "angle droit",
+        "carré",
+        "construction",
+        "maraîchère",
+        "potager",
+        "quadrilatères",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:59",
+          "question": "Lou a tracé [AB] et l'angle droit en A. Que trace-t-elle en B ?",
+          "choix": [
+            "un cercle",
+            "un côté de 6 cm",
+            "un angle droit"
+          ],
+          "reponse": 2,
+          "explication": "Un rectangle a 4 angles droits : en B aussi, on trace un angle droit avec l'équerre."
+        },
+        {
+          "t": "01:46",
+          "question": "Un rectangle a 4 angles droits codés. Que faut-il en plus pour que ce soit un carré ?",
+          "choix": [
+            "un angle droit de plus",
+            "4 côtés égaux",
+            "une diagonale"
+          ],
+          "reponse": 1,
+          "explication": "Un carré, c'est un rectangle dont les 4 côtés sont égaux."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "6e-quadri-construire-short",
+      "pas_avant": "2028-04-07",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_completer_construire",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-quadri-construire",
+      "fichier": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-short.mp4",
+      "miniature": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-short-miniature.png",
+      "titre": "Un carré à main levée : quel outil pour les coins ? — 6e #Shorts",
+      "accroche": "Ti Margo trace un carré de 4 cm : un côté à la règle… puis le reste à main levée, ça ira plus vite. Oh… ses coins sont tout tordus. Ce n'est pas un carré !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un carré a des côtés de 4 cm. Quel est son périmètre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_completer_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #quadrilatères #6e",
+      "tags": [
+        "construire un carré",
+        "équerre",
+        "règle",
+        "angle droit",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "quadrilatères",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Pour tracer les angles droits du carré, quel outil faut-il prendre ?",
+          "choix": [
+            "l'équerre",
+            "le compas",
+            "rien, à vue d'œil"
+          ],
+          "reponse": 0,
+          "explication": "L'équerre trace les angles droits. Puis la règle reporte 4 cm sur chaque côté."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-quadri-familles",
+      "pas_avant": "2028-04-08",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_propriete_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles.mp4",
+      "miniature": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-miniature.png",
+      "titre": "Défis : un carré est-il un rectangle ? Les familles — épisode 9 · Maths 6e",
+      "accroche": "Malo est illustrateur de bandes dessinées. Ses cases ont 4 côtés : il les range en familles, les rectangles, les losanges et les carrés.\n\nDans cette vidéo :\n• un carré a 4 angles droits : c'est un rectangle particulier\n• un carré a 4 côtés égaux : c'est un losange particulier\n• le carré est dans les deux familles, mais un rectangle n'est pas toujours un carré\n• le piège : un losange n'est pas toujours un carré\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : Malo dessine 3 cases carrées, 2 cases rectangles non carrées et 1 case en losange non carrée : combien de cases ont 4 angles droits ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_propriete_defi&display=simple\n\n📐 Épisode 9 de la série Les quadrilatères d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les familles de quadrilatères"
+        ],
+        [
+          "00:20",
+          "Un carré est un rectangle"
+        ],
+        [
+          "00:30",
+          "Un carré est un losange"
+        ],
+        [
+          "00:40",
+          "Les familles"
+        ],
+        [
+          "00:51",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Le piège"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:04",
+          "À toi de jouer"
+        ],
+        [
+          "02:25",
+          "Correction"
+        ],
+        [
+          "02:37",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "carré",
+        "rectangle",
+        "losange",
+        "familles de quadrilatères",
+        "propriétés",
+        "défi",
+        "bande dessinée",
+        "quadrilatères",
+        "géométrie",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:51",
+          "question": "Un carré est-il un rectangle ?",
+          "choix": [
+            "non, jamais",
+            "oui, toujours",
+            "seulement s'il est grand"
+          ],
+          "reponse": 1,
+          "explication": "Un carré a 4 angles droits : c'est toujours un rectangle."
+        },
+        {
+          "t": "01:31",
+          "question": "Laquelle de ces phrases est vraie ?",
+          "choix": [
+            "tout carré est un losange",
+            "tout losange est un carré",
+            "tout rectangle est un carré"
+          ],
+          "reponse": 0,
+          "explication": "Un carré a 4 côtés égaux : c'est un losange. Les deux autres phrases sont fausses."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-quadri-familles-short",
+      "pas_avant": "2028-04-08",
+      "notionId": "quadrilatere_propriete",
+      "microId": "quadrilatere_propriete_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-quadri-familles",
+      "fichier": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-short.mp4",
+      "miniature": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-short-miniature.png",
+      "titre": "Un carré chez les rectangles : oui ou non ? — 6e #Shorts",
+      "accroche": "Ti Margo range ses cartes en familles : ce carré, chez les carrés… et surtout pas chez les rectangles ! Hum… mais il a bien 4 angles droits, comme les rectangles.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : un rectangle est-il toujours un carré ? Oui ou non ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_propriete_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #quadrilatères #6e",
+      "tags": [
+        "carré",
+        "rectangle",
+        "familles",
+        "propriétés",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "quadrilatères",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:13",
+          "question": "Un carré peut-il aller dans la famille des rectangles ?",
+          "choix": [
+            "non, jamais",
+            "seulement s'il est penché",
+            "oui, il a 4 angles droits"
+          ],
+          "reponse": 2,
+          "explication": "Un carré a 4 angles droits : c'est un rectangle particulier."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
     }
   ]
 }

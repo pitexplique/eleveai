@@ -5514,5 +5514,176 @@
     "mention": null,
     "sans_decor": true,
     "margo_2d": true
+  },
+  "6e-quadri-vocabulaire-short": {
+    "question": [
+      "Le nom du cerf-volant :",
+      "ACBD ou ABCD ?"
+    ],
+    "calcul": [
+      [
+        "Sommets A, B, C, D",
+        "blanc",
+        160
+      ],
+      [
+        "A C B D ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-quadri-nature-short": {
+    "question": [
+      "Sur la pointe :",
+      "losange ou carré ?"
+    ],
+    "calcul": [
+      [
+        "4 côtés égaux",
+        "blanc",
+        160
+      ],
+      [
+        "4 angles droits ?",
+        "jaune",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-quadri-distinguer-short": {
+    "question": [
+      "Deux cadres,",
+      "deux carrés ?"
+    ],
+    "calcul": [
+      [
+        "4 angles droits",
+        "blanc",
+        160
+      ],
+      [
+        "50 cm et 80 cm ?",
+        "jaune",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-quadri-defi-short": {
+    "question": [
+      "Sans codage :",
+      "carré ou pas ?"
+    ],
+    "calcul": [
+      [
+        "Aucun codage",
+        "blanc",
+        160
+      ],
+      [
+        "« carré » ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-quadri-lire-short": {
+    "question": [
+      "Un trait, deux traits :",
+      "côtés égaux ?"
+    ],
+    "calcul": [
+      [
+        "Plan de la porte",
+        "blanc",
+        160
+      ],
+      [
+        "| et || : égaux ?",
+        "jaune",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-quadri-lien-short": {
+    "question": [
+      "4 côtés égaux :",
+      "un carré ?"
+    ],
+    "calcul": [
+      [
+        "Le message du jardin",
+        "blanc",
+        160
+      ],
+      [
+        "Et les angles ?",
+        "jaune",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-quadri-conclusion-short": {
+    "question": [
+      "2 angles droits :",
+      "un rectangle ?"
+    ],
+    "calcul": [
+      [
+        "2 coins codés",
+        "blanc",
+        160
+      ],
+      [
+        "Rectangle sûr ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-quadri-construire-short": {
+    "question": [
+      "Un carré à main levée :",
+      "quel outil ?"
+    ],
+    "calcul": [
+      [
+        "Carré de 4 cm",
+        "blanc",
+        160
+      ],
+      [
+        "Coins tordus !",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-quadri-familles-short": {
+    "question": [
+      "Un carré chez",
+      "les rectangles ?"
+    ],
+    "calcul": [
+      [
+        "4 angles droits",
+        "blanc",
+        160
+      ],
+      [
+        "Oui ou non ?",
+        "jaune",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

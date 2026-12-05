@@ -195,11 +195,22 @@ export const METIERS_6E: Record<string, LienMetier[]> = {
     F("ingenieur-btp", "dessine des ponts en treillis, faits de triangles."),
   ],
   quadrilatere_figure: [
+    // `V` sur quatre : série vidéo QUADRILATÈRES 6e, figure (lot 4 de « 6e fin », 05/12/2026), un métier par épisode.
+    M("fabricant-cerfs-volants", "nomme la voile ABCD en tournant autour, et colle une baguette sur chaque diagonale.", V),
+    F("mosaiste", "lit les codages de ses carreaux pour les trier : carrés, rectangles et losanges.", V),
+    M("vitrier", "compare trois vitres : 4 angles droits, 4 côtés égaux, ou les deux à la fois.", V),
+    F("joaillier", "étiquette chaque pierre de son nom le plus précis, en lisant seulement les codages.", V),
     F("styliste", "dessine des motifs en losanges et en carrés sur un tissu."),
     M("menuisier", "fabrique une porte rectangulaire et vérifie ses quatre angles droits."),
     F("paysagiste", "dessine des parterres carrés et des allées en losange."),
   ],
   quadrilatere_propriete: [
+    // `V` sur cinq : série vidéo QUADRILATÈRES 6e, propriétés (lot 4 de « 6e fin », 05/12/2026), un métier par épisode.
+    M("ebeniste", "lit sur le plan d'une table rectangulaire les côtés opposés égaux et les diagonales de même longueur.", V),
+    F("cartographe", "écrit le nom d'un champ sur la carte d'après ses seules propriétés : 4 angles droits, c'est un rectangle.", V),
+    M("controleur-qualite", "décide si la fiche d'un carreau suffit pour conclure : rectangle, losange ou carré.", V),
+    F("maraicher", "trace une planche de potager rectangulaire à la règle et à l'équerre.", V),
+    M("illustrateur-bd", "range ses cases en familles : un carré est à la fois un rectangle et un losange.", V),
     M("macon", "vérifie que les diagonales sont égales pour poser des fondations bien rectangulaires."),
     F("couturier", "trace un patron rectangulaire en reportant des côtés égaux."),
     M("dessinateur-projeteur", "construit un carré parfait au compas pour le plan d'une pièce."),

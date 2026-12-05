@@ -188,6 +188,11 @@ export const METIERS = {
   vitrier: { f: "vitrière", m: "vitrier", centres: ["art-design"], etudes: "CAP", ligne: "découpe et pose les vitres des fenêtres et des vitrines." },
   traiteur: { f: "cheffe traiteur", m: "chef traiteur", centres: ["cuisine"], etudes: "CAP", ligne: "prépare les plats et les buffets des fêtes et des réceptions." },
   "concepteur-skatepark": { f: "conceptrice de skateparks", m: "concepteur de skateparks", centres: ["sport", "art-design"], etudes: "bac+3", ligne: "dessine les rampes et les pistes d'un skatepark." },
+  "fabricant-cerfs-volants": { f: "fabricante de cerfs-volants", m: "fabricant de cerfs-volants", centres: ["jeux-defis", "art-design"], etudes: "CAP", ligne: "coupe et coud les voiles, et monte les baguettes des cerfs-volants." },
+  mosaiste: { f: "mosaïste", m: "mosaïste", centres: ["art-design"], etudes: "CAP", ligne: "assemble de petits carreaux de couleur pour faire des motifs et des images." },
+  ebeniste: { f: "ébéniste", m: "ébéniste", centres: ["art-design"], etudes: "CAP", ligne: "fabrique des meubles en bois, d'après un plan." },
+  joaillier: { f: "joaillière", m: "joaillier", centres: ["art-design"], etudes: "CAP", ligne: "taille des pierres précieuses et les monte sur des bijoux." },
+  "illustrateur-bd": { f: "illustratrice de bandes dessinées", m: "illustrateur de bandes dessinées", centres: ["art-design"], etudes: "variable", ligne: "dessine les cases et les personnages d'une bande dessinée." },
 } satisfies Record<string, Metier>;
 
 export type MetierId = keyof typeof METIERS;

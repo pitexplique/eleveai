@@ -24216,5 +24216,167 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay_b&display=simple"
+ },
+ "6e-quadri-vocabulaire": {
+  "fichier": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire.mp4",
+  "poster": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-miniature.png",
+  "vignette": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-miniature.vignette.webp",
+  "titre": "Nommer un quadrilatère : sommets, côtés, diagonales — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_nommer_vocabulaire&display=simple"
+ },
+ "6e-quadri-vocabulaire-short": {
+  "fichier": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-short.mp4",
+  "poster": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/01-vocabulaire/eleveai-maths-6e-quadri-vocabulaire-short-miniature.vignette.webp",
+  "titre": "ACBD ou ABCD : quel nom pour le cerf-volant ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_nommer_vocabulaire&display=simple"
+ },
+ "6e-quadri-nature": {
+  "fichier": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature.mp4",
+  "poster": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-miniature.png",
+  "vignette": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-miniature.vignette.webp",
+  "titre": "Carré, rectangle ou losange ? On lit les codages — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_identifier_nature&display=simple"
+ },
+ "6e-quadri-nature-short": {
+  "fichier": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-short.mp4",
+  "poster": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/02-nature/eleveai-maths-6e-quadri-nature-short-miniature.vignette.webp",
+  "titre": "Un carreau posé sur la pointe : losange ou carré ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_identifier_nature&display=simple"
+ },
+ "6e-quadri-distinguer": {
+  "fichier": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer.mp4",
+  "poster": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-miniature.png",
+  "vignette": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-miniature.vignette.webp",
+  "titre": "Rectangle, losange, carré : ce qui les distingue — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_distinguer&display=simple"
+ },
+ "6e-quadri-distinguer-short": {
+  "fichier": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-short.mp4",
+  "poster": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/03-distinguer/eleveai-maths-6e-quadri-distinguer-short-miniature.vignette.webp",
+  "titre": "Deux cadres à 4 angles droits : deux carrés ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_distinguer&display=simple"
+ },
+ "6e-quadri-defi": {
+  "fichier": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi.mp4",
+  "poster": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-miniature.png",
+  "vignette": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-miniature.vignette.webp",
+  "titre": "Défis : reconnaître un quadrilatère, sans deviner — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_defi&display=simple"
+ },
+ "6e-quadri-defi-short": {
+  "fichier": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-short.mp4",
+  "poster": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/04-defi/eleveai-maths-6e-quadri-defi-short-miniature.vignette.webp",
+  "titre": "Un tapis sans aucun codage : carré ou pas ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_figure&microId=quadrilatere_defi&display=simple"
+ },
+ "6e-quadri-lire": {
+  "fichier": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire.mp4",
+  "poster": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-miniature.png",
+  "vignette": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-miniature.vignette.webp",
+  "titre": "Lire les propriétés d'un rectangle sur un plan — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lire_propriete&display=simple"
+ },
+ "6e-quadri-lire-short": {
+  "fichier": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-short.mp4",
+  "poster": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/05-lire/eleveai-maths-6e-quadri-lire-short-miniature.vignette.webp",
+  "titre": "Un trait, deux traits : les côtés sont-ils égaux ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lire_propriete&display=simple"
+ },
+ "6e-quadri-lien": {
+  "fichier": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien.mp4",
+  "poster": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-miniature.png",
+  "vignette": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-miniature.vignette.webp",
+  "titre": "Des propriétés au nom de la figure : ce qui suffit — épisode 6 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lien_propriete&display=simple"
+ },
+ "6e-quadri-lien-short": {
+  "fichier": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-short.mp4",
+  "poster": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/06-lien/eleveai-maths-6e-quadri-lien-short-miniature.vignette.webp",
+  "titre": "4 côtés égaux, rien sur les angles : un carré ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_lien_propriete&display=simple"
+ },
+ "6e-quadri-conclusion": {
+  "fichier": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion.mp4",
+  "poster": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-miniature.png",
+  "vignette": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-miniature.vignette.webp",
+  "titre": "Conclure sur un quadrilatère : les informations suffisent ? — épisode 7 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_conclusion&display=simple"
+ },
+ "6e-quadri-conclusion-short": {
+  "fichier": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-short.mp4",
+  "poster": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/07-conclusion/eleveai-maths-6e-quadri-conclusion-short-miniature.vignette.webp",
+  "titre": "Deux angles droits codés : c'est un rectangle ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_conclusion&display=simple"
+ },
+ "6e-quadri-construire": {
+  "fichier": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire.mp4",
+  "poster": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-miniature.png",
+  "vignette": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-miniature.vignette.webp",
+  "titre": "Construire un rectangle à la règle et à l'équerre — épisode 8 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_completer_construire&display=simple"
+ },
+ "6e-quadri-construire-short": {
+  "fichier": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-short.mp4",
+  "poster": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/08-construire/eleveai-maths-6e-quadri-construire-short-miniature.vignette.webp",
+  "titre": "Un carré à main levée : quel outil pour les coins ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_completer_construire&display=simple"
+ },
+ "6e-quadri-familles": {
+  "fichier": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles.mp4",
+  "poster": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-miniature.png",
+  "vignette": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-miniature.vignette.webp",
+  "titre": "Défis : un carré est-il un rectangle ? Les familles — épisode 9 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_propriete_defi&display=simple"
+ },
+ "6e-quadri-familles-short": {
+  "fichier": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-short.mp4",
+  "poster": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-short-miniature.png",
+  "vignette": "6e/maths/quadrilateres/09-familles/eleveai-maths-6e-quadri-familles-short-miniature.vignette.webp",
+  "titre": "Un carré chez les rectangles : oui ou non ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_propriete_defi&display=simple"
  }
 }
