@@ -291,3 +291,25 @@ Mon avis : opportun, à une condition : ne pas baisser les prix.
 **Effort.** 1 jour pour la carte cadeau (paiement unique Stripe + courriel avec la carte à imprimer + activation par `/code`), une fois la vente ouverte.
 
 **Fichiers.** `lib/tarifs.ts`, `app/code`, `app/noel`, `app/tarifs/TarifsClient.tsx`, les routes Stripe (`app/api/stripe/…`).
+
+---
+
+# Ce que disent les statistiques de visite (30 jours, vues par Frédéric le 05/12)
+
+47 804 vues en 30 jours. Trois publics très différents, plus un quatrième à vérifier.
+
+| Pays | Vues 30 j (7 j) | Ce qu'ils regardent | Lecture |
+|---|---|---|---|
+| France | 21 435 (6 428) | fiches d'exercices 14 101 (66 %) ; fiches de cours 2 161 ; coach (séries + coach) 1 285 (6 %) ; accueil 663 | Ils arrivent par un moteur de recherche sur une fiche, et repartent. Pour 100 vues de fiche, 9 vues de coach. Ni l'inscription ni le tableau de bord ne sont dans les 8 premières pages. |
+| La Réunion | 10 940 (2 981) | accueil 3 150 ; coach 4 528 (41 %) ; inscription/connexion 662 ; tableau de bord 418 ; simulateurs 392 | Ce sont les classes : accueil → coach → connexion → tableau de bord. Le parcours marche quand un prof le montre. Public à qui on ne propose jamais d'offre. |
+| Maroc | 492 (169) | fiches d'exercices 309 (63 %) ; fiches de cours 67 ; coach 14 | Même profil que la France, en petit : la fiche attire, le coach n'est pas trouvé. |
+| États-Unis | 10 379 (7 809) | coach 3 833 ; /video 2 550 ; fiches de cours 1 021 | 75 % de ces vues datent des 7 derniers jours, sur des pages françaises, sans passer par l'accueil : très probablement des robots. À vérifier (voir ci-dessous). |
+
+## Ce que cela change dans les priorités
+
+1. **La proposition É2 (de la fiche au coach) passe en tête.** C'est là qu'est le public qui peut s'abonner : 14 101 vues de fiche en France, 1 285 vues de coach. Chaque fiche doit mener à la série de SA notion (pas à la liste de la classe) et à sa vidéo. Doubler le passage de 9 % à 18 % apporte plus de monde au coach que tout le reste réuni.
+2. **Le mur des 10 questions (É5) touche peu de monde en France pour l'instant** (environ 40 vues de coach par jour). Il reste à corriger, mais après É2 : il ne sert que si les visiteurs arrivent jusqu'au coach.
+3. **La démo du tableau de bord (É1, faite) ne sera vue que si une fiche ou l'accueil y mène.** En France, /dashboard-eleve n'est pas dans les pages visitées. Il faut un lien « Vois ce que ça donne : le tableau de bord de Léa » depuis les fiches et depuis le mur.
+4. **Le hub des fiches doit s'ouvrir sur le primaire et le collège**, pas sur STMG : c'est la page la plus vue du site.
+5. **Les fiches de cours pèsent 10 % des vues en France** (2 161) : assez pour y mettre le même pont vers le coach, pas assez pour y investir plus.
+6. **Trafic américain à vérifier avant de s'en réjouir.** Deux questions : (a) ces visites déclenchent-elles des appels payants à l'IA sur la page « Coach » ? (b) faut-il les sortir des statistiques ? Sans elles, l'audience réelle est d'environ 37 000 vues par mois, dont 58 % en France.
