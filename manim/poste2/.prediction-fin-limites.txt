@@ -1,0 +1,25 @@
+PREDICTION ECRITE AVANT LES WAV — 05/12/2026
+Regle § 7.3 : un repere ne se transporte pas sans etre remis a l'epreuve. Ecrite
+AVANT de mesurer, parce qu'apres coup un chiffre semble toujours normal.
+
+BASE : etalon MESURE de cette serie, 0,387 s/mot (126 clips, chef-durees-limites.py).
+⛔ C'est une PREDICTION, pas une mesure. Elle se verifie quand les 12 clips de fin
+   seront reenregistres : relancer chef-durees-limites.py et comparer.
+
+Fin actuelle des 12 (13 mots) :
+  « Entraine-toi sur eleveai point fr. Et abonne-toi : arobase eleveai neuf cent
+    soixante-quatorze. »
+Fin cible = standard du 26/11 (15 mots, lu dans 6e-angle-relations-short.json)
+            + le renvoi de la regle du groupe « avec » :
+  « Entraine-toi sur eleveai point f r, ou sur YouTube : eleveai neuf sept quatre !
+    Tu y trouveras l'episode complet sur <sujet>. »
+
+cle   mots act.  mots cible   delta mots   delta s PREDIT   duree PREDITE   plafond
+s1       13         27          +14          +5,42          111,2 s         sous
+s2       13         26          +13          +5,03          111,5 s         sous
+s3       13         25          +12          +4,64          123,4 s         ⛔ +5,4
+
+⭐ A COUPER SUR s3 : 5,4 s (le chef predit 5,3 s par la mesure des clips existants —
+  les deux concordent a 0,1 s pres, et c'est ce qui les rend croyables).
+⭐ Le standard du 26/11 ne pese que +2 mots sur notre fin actuelle : l'essentiel du
+  cout est le RENVOI, pas la phrase YouTube. Mon soupcon de depart etait faux.

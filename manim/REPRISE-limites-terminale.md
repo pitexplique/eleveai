@@ -1353,6 +1353,98 @@ une vidéo absente.
    ⛔ Ne jamais les fusionner, ne jamais donner l'un sans l'autre : *un lecteur qui lit
    « 6 francs » croit la série presque finie.* C'est la forme imposée de tout rapport.
 
+## ⭐⭐⭐ 13.5bis LA PHRASE DE FIN — UNE ALARME DU POSTE 1, ET 58 SŒURS (05/12)
+
+> Le poste 1 a signalé **un** fichier `der_*` dont la fin ne portait pas la formule
+> décidée le 26/11. Le même contrôle, passé sur les **2 238** JSON de voix du dépôt, en
+> sort **58**. ⭐⭐ *Un garde ne fait pas que refuser : il trouve les sœurs du défaut
+> qu'on lui a montré* — deux couloirs vus à l'œil contre huit, un fichier vu à l'œil
+> contre cinquante-huit. **C'est la même phrase, deux fois en quatre jours.**
+
+### Ce que la mesure dit, avec son dénominateur
+
+**1 702 des 2 238 JSON portent un écran `abonne`** (les 536 autres n'en ont pas : ni
+conformes ni fautifs — ⛔ un zéro sans son compte ne vaut rien). Trois formulations
+coexistent, et **leurs dates les classent sans ambiguïté** :
+
+| n | la fin | ce que la date en dit |
+|---|---|---|
+| 1 200 | « …point f r. Mets un pouce, abonne-toi et active la cloche ! » | plus rien après le **23/11** → l'ANCIEN standard, clos |
+| **436** | « …point f r, **ou sur YouTube : éleveai neuf sept quatre !** » | du **26/11 au 01/12** → **LE STANDARD** |
+| 66 | formulations diverses | 06/09 → 02/12 → les restes, **et nos 12 dedans** |
+
+⛔⛔ **58 fichiers commités le 26/11 ou après ne le portent pas** : dérivation 16 ·
+**limites 12** · logarithme 12 · trigo 8 · TVI 4 · CP entiers 3 · PS espace 2 ·
+continuité 1.
+
+### ⛔⛔ ET 46 SONT DÉJÀ SERVIES — LES 12 QUI NE LE SONT PAS SONT LES NÔTRES
+
+Confrontés au registre que sert `origin/main` (**2 695 clés lues**) :
+
+    DEJA SERVIES AUX ELEVES : 46   der 16 · ln 12 · trigo 8 · tvi 4 · cp 3 · espace 2 · continuite 1
+    pas encore servies      : 12   -> EXACTEMENT NOS LIMITES, ET AUCUNE AUTRE
+
+⭐⭐ **Les 12 limites sont les seules rattrapables sans un seul re-rendu, parce que rien
+n'a été poussé ni mis sur R2.** L'interdit du brief — *rien en ligne, rien de poussé* —
+vient de valoir quelque chose de mesurable. ⛔ Les 46 autres sont une décision de
+Frédéric et une remise en production : **aucun fichier `der_*`, `ln_*`, `trigo_*`,
+`espace_*` n'est touché ici.**
+
+⭐ **Et la cause est unique, pas 58 étourderies** : `terminale-ln-limite-short.json`
+porte notre fin **mot pour mot**. Les séries se recopient entre elles, donc **la faute se
+recopie avec elles** — c'est la même mécanique que les quatre docstrings périmés.
+
+### ⚠️ LA CONSÉQUENCE QUE NI LE CHEF NI MOI N'AVIONS VUE : `s3` N'EST PLUS À 0,8 s
+
+La fin corrigée est **plus longue**, et `s3` ne ratait le plafond que de 0,8 s.
+⭐ **Deux instruments indépendants, et c'est ce qui les rend croyables** : le chef a
+mesuré les clips existants (**+4,9 s → 5,3 s à couper**), j'ai prédit par l'étalon de la
+série, 0,387 s/mot (**+4,64 s → 5,4 s à couper**). **0,1 s d'écart.**
+
+⛔ **Et mon soupçon de départ était FAUX** : je pensais que la phrase YouTube pèserait
+lourd en plus du renvoi. Elle ne fait que **+2 mots** sur notre fin actuelle. **Tout le
+coût est le renvoi.** Le chiffre du chef tenait sans ma correction, et je l'écris parce
+qu'une vérification qui confirme vaut d'être notée autant qu'une qui infirme.
+
+    s1  105,8 +5,42 = 111,2 s   sous le plafond
+    s2  106,5 +5,03 = 111,5 s   sous le plafond
+    s3  118,8 +4,64 = 123,4 s   ⛔ 5,4 s a couper, et non 0,8
+
+⭐ **Arbitrage du chef, rouvert puis retranché** : on garde le renvoi **et** on coupe les
+5,4 s. *Si on répare l'incohérence, `s3` ne doit pas en devenir le seul survivant.*
+⛔ Les paysages `e1 e2 e3` prennent +6,2 s chacun : aucun plafond, aucun problème.
+⚠️ La prédiction est écrite dans `manim/poste2/.prediction-fin-limites.txt` — **avant**
+les WAV, pour qu'elle soit vérifiable et non rationalisée après coup.
+
+### ⭐⭐ LA RÈGLE DU GROUPE « AVEC », ET IL N'Y A RIEN À INVENTER
+
+Le chef a d'abord classé **4 avec / 8 sans** — faux : sa regex ignorait « les six
+épisodes de la série », la formule de `defi`. ⭐⭐ **Ce qui l'a trahi, c'est la LONGUEUR
+imprimée à côté du verdict** : une fin de 196 caractères rangée avec des fins de 95 ne
+tient pas debout. *Un classificateur qui connaît moins de variantes qu'il n'en existe* —
+la même faute que la garde qui lisait cinq familles sur neuf. Le partage exact est **6/6**,
+et c'est celui des deux territoires d'écriture (`lim-e1-e3` · `lim-e4-e6`) :
+
+    un short        -> « Tu y trouveras l'episode complet sur <son sujet> »
+    le short defi   -> « ... les six episodes de la serie sur les limites de fonctions »
+    un paysage      -> « ... les autres episodes de cette serie, et de quoi t'entrainer sur <sujet> »
+
+⭐ Les six muettes n'ont jamais reçu la règle : **on l'applique, on n'invente rien.**
+
+### ⏳ CE QUI RESTE OUVERT, ET QUI FABRIQUERA LA 59ᵉ
+
+⛔⛔ **Le contrôle d'une ligne n'est posé nulle part.** Il tient en un `grep`, il manque à
+tout le dépôt, mais il regarde les voix de **toutes** les séries — donc son nom ne peut
+pas être `*limites*`, et mon territoire s'arrête là. **La question est au chef, sans
+réponse à ce jour.** ⭐ *Une note qui décrit une faute ne l'empêche pas ; une porte, si*
+— et c'est exactement ce que les 58 viennent de redémontrer, quatre jours après qu'on
+l'ait écrit au § 12.6.
+
+### ⚠️ Et le quatrième docstring périmé
+
+`lim_ecrans_short.py:540` — *« La page d'abonnement, identique aux **quatre** shorts »*.
+Il y en a **six**. ⛔ À corriger **dans le même commit** que la fin, pas à part.
+
 ## 13.6 ⛔ CE QUE SAMEDI REPREND, ET DANS CET ORDRE
 
 1. **Les retours de Frédéric sur les 12** — ils passent devant les relevés : son œil voit
@@ -1361,5 +1453,10 @@ une vidéo absente.
    suivent-elles ?). La couleur, elle, est tranchée.
 3. **Les lots B → E du § 12.5**, par ÉPISODE : tous ses défauts, puis son rendu, puis sa
    relecture entière — avec la CAUSE D désormais à corriger (§ 13.5.2).
-4. **Les HD au fil de l'eau** dès qu'un épisode remplit les trois conditions (§ 13.5.1),
-   `e5` seulement après son arbitrage, puis **`s3` en neuvième et en dernier**.
+4. ⭐⭐ **LA FIN DES DOUZE** (§ 13.5bis) : le standard du 26/11 **plus** le renvoi de la
+   règle du groupe « avec », sur les douze — **12 clips de voix, 0 pixel** — et le
+   docstring de `fin_short()` dans le même commit. ⛔ Avant les HD : un épisode rendu
+   avec l'ancienne fin serait à re-rendre.
+5. **Les HD au fil de l'eau** dès qu'un épisode remplit les trois conditions (§ 13.5.1),
+   `e5` seulement après son arbitrage, puis **`s3` en neuvième et en dernier** — avec
+   **5,4 s à couper**, et non 0,8.
