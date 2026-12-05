@@ -118,7 +118,7 @@ FILMS['assemblages']=function(outils){
       const tt=[tDeux3,tQuatre3,tSix3];
       cubesRD(c,360,610,140,cubes,{lueurs:cubes.map(([i,j])=>T>=tt[j]&&T<(tt[j+1]??1e9)?1:0)});
       tt.forEach((t,j)=>{ if(T>=t) etiquetteME(c,String(2*(j+1)),760,610-140*j-70,60,{z:zoom(T,t,.45),coul:ROSE}); });
-      if(T>=tEtage3) etiquetteME(c,'étage par étage',528,120,48,{z:zoom(T,tEtage3,.45),coul:BLEU});
+      if(T>=tEtage3) etiquetteME(c,'étage par étage',528,108,44,{z:zoom(T,tEtage3,.45),coul:BLEU}); /* 05/12 (HD 4e passe) : plus haut et un peu plus petite, ≈ 20 px au-dessus de la tour */
       tab.maj(); return; }
 
     if(T>=mo){ /* copier un modèle : le bas d'abord (1, 2, 3), puis le cube du dessus */

@@ -89,7 +89,7 @@ FILMS['droite-defi']=function(outils){
   const [acc,ud,up,mi,q1,r1,q2,r2,ap,f]=clips.map(x=>x[1]), FIN=+(f+DUR['07-abonne']+1.5).toFixed(2);
   const fin=x=>A[x]+DUR[x];
 
-  poserClasse(); const tab=cadrePaysageE();
+  poserClasse().pot.visible=false; const tab=cadrePaysageE(); /* 05/12 (HD 4e passe) : la plante du décor, cachée par le tableau, laissait voir son pot rouge (comme au 04) */
   outils.panneau.style.display='none'; cssCartes();
   const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
 
@@ -187,7 +187,7 @@ FILMS['droite-defi']=function(outils){
     portailRd13PE(c,460,150,560,400);
     c.fillStyle='#6b4423'; c.fillRect(380,600,700,26);
     if(T>=tBarres0-.2) for(let k=0;k<4;k++) barreRd13PE(c,420+k*8,1000-k*8,630-k*22,{h:16});
-    if(T<tDefis0) etincellesRd13PE(c,460+3*560/7,350,T);
+    if(T<tDefis0-.3) etincellesRd13PE(c,460+3*560/7,350,T); /* 05/12 (HD 4e passe) : les étincelles s'éteignent dès que la baguette se retire */
     if(T>=tDefis0) rondNombreE(c,'?',740,350,60,{z:zoom(T,tDefis0,.5),coul:ORANGE});
     soudeurRd13PE(c,220,710,1.6,{T,pointe:[460+3*560/7,350],u:1-entreE(T,tDefis0-.3,tDefis0)}); /* 05/12 : la baguette touche les étincelles, puis se rétracte avant le « ? » */
     tab.maj();

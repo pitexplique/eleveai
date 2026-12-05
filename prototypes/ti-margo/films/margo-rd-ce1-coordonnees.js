@@ -41,10 +41,11 @@ FILMS['coordonnees']=function(outils){
     if(T>=com){ /* à toi : l'étoile en B4 */
       mer(c); const R=quadrillageRD(c,G,{fond:'#d0ebff',trait:'#1864ab'});
       const [x,y]=R.caseXY(1,4); if(T>=tEtoileC-.2) etoileRd6E(c,x,y,48*Math.min(1.15,zoom(T,tEtoileC-.2,.4)));
-      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,100,32,50*zoom(T,tToiC,.4),ROSE);
+      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,112,52,46*zoom(T,tToiC,.4),ROSE); /* 05/12 (HD 4e passe) : ≈ 30 px du cadre */
       /* 04/12 relecture HD : le numéro au-dessus, le mot en plus grand, loin du bord */
-      if(T>=tColC){ rondNombreE(c,'1',945,175,30,{z:zoom(T,tColC,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'colonne',945,245,40,{z:zoom(T,tColC,.45),coul:'#e8590c'}); }
-      if(T>=tLigneC){ rondNombreE(c,'2',960,335,30,{z:zoom(T,tLigneC,.5),coul:BLEU,fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'ligne',960,405,40,{z:zoom(T,tLigneC,.45),coul:BLEU}); }
+      /* 05/12 (HD 4e passe) : « colonne », « ligne » en 30 px, centrés à 958 : ≈ 27 px du cadre, ≈ 19 px de la grille */
+      if(T>=tColC){ rondNombreE(c,'1',958,175,30,{z:zoom(T,tColC,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'colonne',958,245,30,{z:zoom(T,tColC,.45),coul:'#e8590c'}); }
+      if(T>=tLigneC){ rondNombreE(c,'2',958,335,30,{z:zoom(T,tLigneC,.5),coul:BLEU,fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'ligne',958,405,30,{z:zoom(T,tLigneC,.45),coul:BLEU}); }
       if(T>=tEtoileC) rondNombreE(c,'?',960,540,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
       tab.maj(); return; }
 
@@ -64,7 +65,7 @@ FILMS['coordonnees']=function(outils){
     if(T>=q&&!enR&&T>=tOuQ) rondNombreE(c,'?',980,90,52,{z:zoom(T,tOuQ,.5),coul:ORANGE});
     if(enR){ if(T>=tColR) flecheRD(c,bx,by+50,bx,G.y+5*G.s+26,{u:entreE(T,tColR,tDR),coul:'#e8590c',lw:10});
       if(T>=tLigneR) flecheRD(c,bx-50,by,G.x-36,by,{u:entreE(T,tLigneR,tDeuxR),coul:BLEU,lw:10});
-      if(T>=tDD) etiquetteME(c,'D2',965,200,70,{z:zoom(T,tDD,.45),coul:ROSE,lueur:1});
+      if(T>=tDD) etiquetteME(c,'D2',965,200,58,{z:zoom(T,tDD,.45),coul:ROSE,lueur:1}); /* 05/12 (HD 4e passe) : 58 px (au lieu de 70) : halo ≈ 15 px du bord ET de la grille */
       gerbeRd6E(c,bx,by,G.s*.9,T>=tToucheR?entreE(T,tToucheR-.1,tToucheR+.5):0);
       if(T>=tToucheR) etiquetteME(c,`Touché${NBSP}!`,448,216,52,{z:zoom(T,tToucheR,.45),coul:ROSE}); }
     tab.maj();

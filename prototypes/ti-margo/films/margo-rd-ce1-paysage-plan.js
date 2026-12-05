@@ -89,7 +89,7 @@ FILMS['plan']=function(outils){
   const fin=x=>A[x]+DUR[x];
   const apres=(clip,m,t0)=>{ for(let n=1;n<30;n++){ const t=mot(clip,m,n); if(t>t0) return t; } throw new Error(clip+' : '+m); };
 
-  poserClasse(); const tab=cadrePaysageE();
+  poserClasse().pot.visible=false; const tab=cadrePaysageE(); /* 05/12 (HD 4e passe) : la plante du décor, cachée par le tableau, laissait voir son pot rouge (comme au 04) */
   /* zoom local : la zone visible du tableau va de x ≈ −170 à 1226 ; on agrandit (×1,2), les questions restent à gauche de la carte */
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
