@@ -671,7 +671,7 @@ function ResteQuestionsOffertes({ reste }: { reste: number }) {
 /* ⭐ 25/11/2026 — LE MUR DES 10 QUESTIONS OFFERTES (Frédéric : « après 10
    questions il doit s'inscrire »). Visiteur sans compte seulement : la 10e
    réponse est corrigée, la 11e ouvre cette fenêtre. */
-function MurQuestionsOffertes({ onFermer }: { onFermer: () => void }) {
+function MurQuestionsOffertes({ onFermer, inscrit = false }: { onFermer: () => void; inscrit?: boolean }) {
   // Après l'inscription ou la connexion, retour ici : la séance gardée dans
   // l'onglet (30 min) repart avec ses compteurs.
   const [retour, setRetour] = useState("");
@@ -706,6 +706,31 @@ function MurQuestionsOffertes({ onFermer }: { onFermer: () => void }) {
         <h2 id="mur-questions-offertes-titre" className="mt-3 text-2xl font-black text-emerald-800">
           Bravo, tu as fait tes {LIMITE_QUESTIONS_OFFERTES} questions offertes aujourd&apos;hui&nbsp;!
         </h2>
+        {inscrit ? (
+          /* ⭐ 05/12/2026 — compte courriel sans abonnement (jamais un élève de
+             classe) : il revient demain, ou ses parents lèvent la limite. */
+          <>
+            <p className="mt-2 text-lg font-semibold text-slate-700">Reviens demain : tu en auras {LIMITE_QUESTIONS_OFFERTES} nouvelles.</p>
+            <p className="mt-1 text-sm font-bold text-slate-500">
+              Pour continuer aujourd&apos;hui, montre cette page à tes parents : l&apos;abonnement enlève la limite.
+            </p>
+            <div className="mt-5 flex flex-col gap-3">
+              <Link
+                href="/tarifs"
+                className="rounded-full bg-emerald-600 px-6 py-3 text-lg font-black text-white shadow hover:bg-emerald-700"
+              >
+                Voir l&apos;abonnement
+              </Link>
+              <Link
+                href="/dashboard-eleve"
+                className="rounded-full bg-white px-6 py-3 text-lg font-black text-emerald-800 ring-2 ring-emerald-600 hover:bg-emerald-50"
+              >
+                Mon tableau de bord
+              </Link>
+            </div>
+          </>
+        ) : (
+          <>
         <p className="mt-2 text-lg font-semibold text-slate-700">Crée ton compte pour continuer.</p>
         <p className="mt-1 text-sm font-bold text-slate-500">Ta séance est gardée : tu la retrouves juste après.</p>
         <div className="mt-5 flex flex-col gap-3">
@@ -729,6 +754,8 @@ function MurQuestionsOffertes({ onFermer }: { onFermer: () => void }) {
             Revenir à l&apos;accueil
           </Link>
         </div>
+          </>
+        )}
       </div>
     </div>
   );
@@ -743,6 +770,35 @@ export default function TutorV4Page() {
   const eleve = eleveContext.eleve ?? null;
   // Visiteur sans compte (session lue, personne de connecté) : 10 questions par jour.
   const visiteur = Boolean(eleveContext.pret) && !eleve;
+  /* ⭐ 05/12/2026 — L'INSCRIT SANS ABONNEMENT EST LIMITÉ AUSSI (Frédéric : « oui,
+     limiter »). Seulement un compte courriel (INDEPENDANT) : le serveur décide
+     (/api/coach/droits), et répond toujours « non » avant l'ouverture de la
+     vente. Un élève de classe n'est jamais interrogé, donc jamais compté. */
+  const [compteLimite, setCompteLimite] = useState(false);
+  const jetonEleve = eleve?.token ?? null;
+  const compteCourriel = eleve?.code_etablissement === "INDEPENDANT";
+  useEffect(() => {
+    if (!jetonEleve || !compteCourriel) {
+      setCompteLimite(false);
+      return;
+    }
+    let annule = false;
+    fetch("/api/coach/droits", { headers: { Authorization: `Bearer ${jetonEleve}` } })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!annule) setCompteLimite(d?.limite === true);
+      })
+      .catch(() => {
+        /* hors-ligne : pas de limite */
+      });
+    return () => {
+      annule = true;
+    };
+  }, [jetonEleve, compteCourriel]);
+  /** Qui est compté : le visiteur, ou le compte courriel sans abonnement. */
+  const limite = visiteur || compteLimite;
+  /** Le compteur du compte (le visiteur garde le compteur du navigateur). */
+  const compteCompte = compteLimite ? eleve?.code_utilisateur ?? null : null;
   const [murOffert, setMurOffert] = useState(false);
   // ⭐ 05/12/2026 — « encore 2 questions » : prévenu avant le mur (visiteur seul).
   const [resteOffert, setResteOffert] = useState<number | null>(null);
@@ -950,8 +1006,8 @@ function forceScrollTopOnArrival() {
      une fois les questions offertes du jour utilisées. Le contrôle à la
      validation reste (croix fermée, puis nouvelle réponse). */
   useEffect(() => {
-    if (currentQuestion && visiteur && questionsOffertesEpuisees()) setMurOffert(true);
-  }, [currentQuestion, visiteur]);
+    if (currentQuestion && limite && questionsOffertesEpuisees(compteCompte)) setMurOffert(true);
+  }, [currentQuestion, limite, compteCompte]);
 
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState("");
@@ -1663,7 +1719,7 @@ function continueAfterExplanation() {
     // sans attendre la mise à jour d'état (changement de notion par le prof).
     const activeNotion = notionOverride ?? notion;
     if (!activeNotion) return;
-    if (visiteur && questionsOffertesEpuisees()) {
+    if (limite && questionsOffertesEpuisees(compteCompte)) {
       setMurOffert(true);
       return;
     }
@@ -1939,7 +1995,7 @@ function continueAfterExplanation() {
       return;
     }
 
-    if (visiteur && questionsOffertesEpuisees()) {
+    if (limite && questionsOffertesEpuisees(compteCompte)) {
       setMurOffert(true);
       return;
     }
@@ -2008,8 +2064,8 @@ function continueAfterExplanation() {
       const typed = data as AnswerResponse;
 
       // Réponse corrigée : elle compte dans les questions offertes du visiteur.
-      if (visiteur) {
-        const reste = LIMITE_QUESTIONS_OFFERTES - compterQuestionOfferte();
+      if (limite) {
+        const reste = LIMITE_QUESTIONS_OFFERTES - compterQuestionOfferte(compteCompte);
         if (reste === 1 || reste === 2) setResteOffert(reste);
       }
 
@@ -2699,7 +2755,7 @@ function handleInputKeyDown(
         ) : null}
         {/* ⛔ 12/11/2026 — Frédéric : « Demande à l'IA » retiré du coach (simple et
             complet) ; l'aide passe par « Ti Margo t’explique ton erreur ». */}
-        {murOffert ? <MurQuestionsOffertes onFermer={() => setMurOffert(false)} /> : null}
+        {murOffert ? <MurQuestionsOffertes onFermer={() => setMurOffert(false)} inscrit={compteLimite} /> : null}
         {resteOffert !== null ? <ResteQuestionsOffertes reste={resteOffert} /> : null}
       </>
     );
@@ -2714,7 +2770,7 @@ function handleInputKeyDown(
     data-cycle={CYCLE_2_COACH.has(classe) ? "2" : undefined}
     className="min-h-screen bg-[#f3f4f6] px-2 py-3 sm:px-4 sm:py-6"
   >
-    {murOffert ? <MurQuestionsOffertes onFermer={() => setMurOffert(false)} /> : null}
+    {murOffert ? <MurQuestionsOffertes onFermer={() => setMurOffert(false)} inscrit={compteLimite} /> : null}
         {resteOffert !== null ? <ResteQuestionsOffertes reste={resteOffert} /> : null}
     <div className="mx-auto max-w-7xl">
        {remediationBanner}

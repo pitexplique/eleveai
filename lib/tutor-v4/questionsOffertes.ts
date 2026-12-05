@@ -7,6 +7,10 @@
  * compté : c'est l'appelant qui ne compte que les visiteurs.
  *
  * Stockage refusé (navigation privée, données bloquées) : on ne bloque pas.
+ *
+ * ⭐ 05/12/2026 — un compte courriel d'élève sans abonnement est compté aussi,
+ * une fois la vente ouverte (/api/coach/droits). Il a SON compteur (`compte`) :
+ * le visiteur qui s'inscrit après ses 10 questions en retrouve 10 ce jour-là.
  */
 import { OFFRE } from "@/lib/tarifs";
 
@@ -21,10 +25,12 @@ function aujourdhui(): string {
   return `${d.getFullYear()}-${m}-${j}`;
 }
 
+const cleDe = (compte?: string | null) => (compte ? `${CLE}:${compte}` : CLE);
+
 /** Nombre de questions offertes déjà utilisées aujourd'hui. */
-export function questionsOffertesUtilisees(): number {
+export function questionsOffertesUtilisees(compte?: string | null): number {
   try {
-    const brut = localStorage.getItem(CLE);
+    const brut = localStorage.getItem(cleDe(compte));
     if (!brut) return 0;
     const v = JSON.parse(brut) as { date?: string; n?: number };
     if (v?.date !== aujourdhui()) return 0;
@@ -36,15 +42,15 @@ export function questionsOffertesUtilisees(): number {
 }
 
 /** Vrai quand les questions offertes du jour sont toutes utilisées. */
-export function questionsOffertesEpuisees(): boolean {
-  return questionsOffertesUtilisees() >= LIMITE_QUESTIONS_OFFERTES;
+export function questionsOffertesEpuisees(compte?: string | null): boolean {
+  return questionsOffertesUtilisees(compte) >= LIMITE_QUESTIONS_OFFERTES;
 }
 
 /** Compte une réponse corrigée ; renvoie le nouveau total du jour. */
-export function compterQuestionOfferte(): number {
-  const n = questionsOffertesUtilisees() + 1;
+export function compterQuestionOfferte(compte?: string | null): number {
+  const n = questionsOffertesUtilisees(compte) + 1;
   try {
-    localStorage.setItem(CLE, JSON.stringify({ date: aujourdhui(), n }));
+    localStorage.setItem(cleDe(compte), JSON.stringify({ date: aujourdhui(), n }));
   } catch {
     /* stockage refusé : on ne bloque pas */
   }
