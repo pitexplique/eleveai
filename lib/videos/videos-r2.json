@@ -24378,5 +24378,50 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=6e&matiere=maths&notion=quadrilatere_propriete&microId=quadrilatere_propriete_defi&display=simple"
+ },
+ "terminale-equadiff-reconnaitre": {
+  "fichier": "terminale/maths/analyse/equadiff-reconnaitre/eleveai-maths-terminale-equadiff-reconnaitre.mp4",
+  "poster": "terminale/maths/analyse/equadiff-reconnaitre/eleveai-maths-terminale-equadiff-reconnaitre.png",
+  "vignette": "terminale/maths/analyse/equadiff-reconnaitre/eleveai-maths-terminale-equadiff-reconnaitre.vignette.webp",
+  "titre": "Et si l'inconnue était une fonction ? — Reconnaître une équation différentielle · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_reconnaitre&display=simple"
+ },
+ "terminale-equadiff-solution-particuliere": {
+  "fichier": "terminale/maths/analyse/equadiff-solution-particuliere/eleveai-maths-terminale-equadiff-solution-particuliere.mp4",
+  "poster": "terminale/maths/analyse/equadiff-solution-particuliere/eleveai-maths-terminale-equadiff-solution-particuliere.png",
+  "vignette": "terminale/maths/analyse/equadiff-solution-particuliere/eleveai-maths-terminale-equadiff-solution-particuliere.vignette.webp",
+  "titre": "Un polluant dans un étang ? — Vérifier une solution particulière · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_solution_particuliere&display=simple"
+ },
+ "terminale-equadiff-condition-initiale": {
+  "fichier": "terminale/maths/analyse/equadiff-condition-initiale/eleveai-maths-terminale-equadiff-condition-initiale.mp4",
+  "poster": "terminale/maths/analyse/equadiff-condition-initiale/eleveai-maths-terminale-equadiff-condition-initiale.png",
+  "vignette": "terminale/maths/analyse/equadiff-condition-initiale/eleveai-maths-terminale-equadiff-condition-initiale.vignette.webp",
+  "titre": "Combien de médicament au bout de 2 heures ? — Condition initiale · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_condition_initiale&display=simple"
+ },
+ "terminale-equadiff-defi": {
+  "fichier": "terminale/maths/analyse/equadiff-defi/eleveai-maths-terminale-equadiff-defi.mp4",
+  "poster": "terminale/maths/analyse/equadiff-defi/eleveai-maths-terminale-equadiff-defi.png",
+  "vignette": "terminale/maths/analyse/equadiff-defi/eleveai-maths-terminale-equadiff-defi.vignette.webp",
+  "titre": "Dater un os au carbone 14 — Défi bac, équations différentielles · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_defi&display=simple"
+ },
+ "terminale-equadiff-nenuphar-short": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-nenuphar-short.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-nenuphar-short.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-nenuphar-short.vignette.webp",
+  "titre": "Un nénuphar double chaque jour : la moitié de l'étang, quel jour ? 🪷 — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple"
  }
 }

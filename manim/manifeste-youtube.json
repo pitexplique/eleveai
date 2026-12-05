@@ -151451,6 +151451,459 @@
         "jeux-defis",
         "art-design"
       ]
+    },
+    {
+      "id": "terminale-equadiff-reconnaitre",
+      "notionId": "equation_differentielle",
+      "microId": "equadiff_reconnaitre",
+      "classe": "terminale-spe",
+      "ceinture": "orange",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/equadiff-reconnaitre/eleveai-maths-terminale-equadiff-reconnaitre.mp4",
+      "miniature": "terminale/maths/analyse/equadiff-reconnaitre/eleveai-maths-terminale-equadiff-reconnaitre.png",
+      "titre": "Et si l'inconnue était une fonction ? — Reconnaître une équation différentielle · Tle spé",
+      "accroche": "Chloé est météorologue. Elle suit la température d'un lac sans en connaître la formule, mais elle sait comment elle change : plus le lac est chaud par rapport à l'air, plus il se refroidit vite. Son inconnue n'est pas un nombre : c'est une fonction.\n\nDans cette vidéo :\n• une équation différentielle relie une fonction inconnue y à sa dérivée y′ (exemple : y′ = 2y)\n• f est solution si, pour tout x, f′(x) est égal à ce que demande l'équation\n• vérifier en trois gestes : on dérive, on remplace, on compare\n• Chloé : θ(t) = 15 + 5 × exp(−0,1t) est solution de θ′ = −0,1 (θ − 15)\n• le piège : l'égalité doit être vraie pour tout x, pas en un seul point (f(x) = x²)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture orange.\nUn défi en fin de vidéo, avec sa correction : montre que f(x) = 5 × exp(−3x) est solution de y′ = −3y (réponse : f′(x) = −15 × exp(−3x) = −3 f(x) pour tout x).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/equation-differentielle\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_reconnaitre&display=simple\n\n📈 Épisode 1 sur 6 de la série Équations différentielles d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Un lac qui refroidit : Chloé, météorologue"
+        ],
+        [
+          "00:26",
+          "Une équation différentielle : y′ = 2y"
+        ],
+        [
+          "00:40",
+          "La définition : dériver, remplacer, comparer"
+        ],
+        [
+          "01:09",
+          "Question 1"
+        ],
+        [
+          "01:48",
+          "Revenons à Chloé : θ(t) = 15 + 5 × exp(−0,1t)"
+        ],
+        [
+          "02:28",
+          "Le piège : vrai pour tout x"
+        ],
+        [
+          "02:53",
+          "Question 2"
+        ],
+        [
+          "03:31",
+          "Au bac : trois lignes"
+        ],
+        [
+          "03:47",
+          "À toi de jouer"
+        ],
+        [
+          "04:02",
+          "Correction"
+        ],
+        [
+          "04:25",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "reconnaître une équation différentielle",
+        "vérifier une solution",
+        "météorologie",
+        "température",
+        "refroidissement",
+        "équation différentielle",
+        "équations différentielles",
+        "exponentielle",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:09",
+          "question": "Laquelle de ces écritures est une équation différentielle ?",
+          "choix": [
+            "y′ = 2y",
+            "2x + 3 = 0",
+            "x² − 4 = 0"
+          ],
+          "reponse": 0,
+          "explication": "y′ = 2y contient une fonction y et sa dérivée y′. B et C sont des équations dont l'inconnue est un nombre."
+        },
+        {
+          "t": "02:52",
+          "question": "La fonction e³ˣ est-elle solution de y′ = 2y ?",
+          "choix": [
+            "oui",
+            "seulement en 0",
+            "non"
+          ],
+          "reponse": 2,
+          "explication": "Sa dérivée est 3 e³ˣ = 3 f(x), pas 2 f(x). A oublie de dériver l'exposant ; B : en 0, f′ vaut 3 et 2 f vaut 2."
+        }
+      ],
+      "centres": [
+        "meteo-climat"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-equadiff-solution-particuliere",
+      "notionId": "equation_differentielle",
+      "microId": "equadiff_solution_particuliere",
+      "classe": "terminale-spe",
+      "ceinture": "bleue",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/equadiff-solution-particuliere/eleveai-maths-terminale-equadiff-solution-particuliere.mp4",
+      "miniature": "terminale/maths/analyse/equadiff-solution-particuliere/eleveai-maths-terminale-equadiff-solution-particuliere.png",
+      "titre": "Un polluant dans un étang ? — Vérifier une solution particulière · Tle spé",
+      "accroche": "Théo est biologiste. Un polluant arrive dans un étang, de moins en moins vite, pendant que l'eau s'en débarrasse peu à peu. Le modèle q′ = −q + 10 × exp(−t) n'a pas un second membre constant : il faut une solution particulière.\n\nDans cette vidéo :\n• quand le second membre n'est pas une constante, la formule de y′ = ay + b ne marche pas\n• le théorème : si g est une solution particulière de y′ = ay + f, toutes les solutions sont g + C eᵃˣ\n• vérifier une solution : on dérive et on remplace (la constante −3 pour y′ = 2y + 6)\n• Théo : g(t) = 10t × exp(−t), donc q(t) = 10t × exp(−t) + C × exp(−t)\n• le piège : on ajoute C eᵃˣ avec le a de l'équation, jamais une simple constante C\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : montre que g(x) = 2x + 1 est solution de y′ = −y + 2x + 3, puis donne toutes les solutions (réponse : y = 2x + 1 + C × exp(−x)).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/equation-differentielle\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_solution_particuliere&display=simple\n\n📈 Épisode 4 sur 6 de la série Équations différentielles d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Un polluant dans un étang : Théo, biologiste"
+        ],
+        [
+          "00:24",
+          "Le modèle : q′ = −q + 10 × exp(−t)"
+        ],
+        [
+          "00:47",
+          "Le théorème : y = g + C eᵃˣ"
+        ],
+        [
+          "01:06",
+          "Question 1"
+        ],
+        [
+          "01:46",
+          "Revenons à Théo : g(t) = 10t × exp(−t)"
+        ],
+        [
+          "02:12",
+          "Le piège : C eᵃˣ, pas une simple constante"
+        ],
+        [
+          "02:29",
+          "Question 2"
+        ],
+        [
+          "03:15",
+          "Au bac : trois lignes"
+        ],
+        [
+          "03:32",
+          "À toi de jouer"
+        ],
+        [
+          "03:52",
+          "Correction"
+        ],
+        [
+          "04:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "solution particulière",
+        "y' = ay + f",
+        "pollution",
+        "étang",
+        "biologie",
+        "écologie",
+        "équation différentielle",
+        "équations différentielles",
+        "exponentielle",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:06",
+          "question": "La fonction constante −3 est-elle solution de y′ = 2y + 6 ?",
+          "choix": [
+            "oui",
+            "non",
+            "seulement en 0"
+          ],
+          "reponse": 0,
+          "explication": "Sa dérivée est nulle, et 2 × (−3) + 6 = 0 aussi, pour tout x. B oublie de calculer ; C ne voit pas que rien ne dépend de x."
+        },
+        {
+          "t": "02:29",
+          "question": "La fonction x est une solution particulière de y′ = −y + x + 1. Quelles sont toutes les solutions ?",
+          "choix": [
+            "x + C",
+            "C eˣ + x",
+            "C e⁻ˣ + x"
+          ],
+          "reponse": 2,
+          "explication": "g′ = 1 = −x + x + 1, et a = −1 : on ajoute C e⁻ˣ. A ajoute une simple constante ; B se trompe de signe pour a."
+        }
+      ],
+      "centres": [
+        "nature-ecologie"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-equadiff-condition-initiale",
+      "notionId": "equation_differentielle",
+      "microId": "equadiff_condition_initiale",
+      "classe": "terminale-spe",
+      "ceinture": "bleue",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/equadiff-condition-initiale/eleveai-maths-terminale-equadiff-condition-initiale.mp4",
+      "miniature": "terminale/maths/analyse/equadiff-condition-initiale/eleveai-maths-terminale-equadiff-condition-initiale.png",
+      "titre": "Combien de médicament au bout de 2 heures ? — Condition initiale · Tle spé",
+      "accroche": "Awa est infirmière. Elle pose une perfusion : le médicament entre dans le sang à débit constant, pendant que le corps l'élimine peu à peu. Les solutions de q′ = −0,5 q + 3 forment une famille : laquelle est celle du patient ?\n\nDans cette vidéo :\n• les solutions forment une famille : q(t) = C × exp(−0,5t) + 6, une courbe pour chaque C\n• une condition initiale y(x₀) = y₀ choisit une seule solution\n• la méthode : on écrit les solutions, on remplace x par x₀, on trouve C\n• Awa : q(0) = 0 donne C = −6, et q(2) = 6 − 6 × exp(−1), environ 3,8 mg\n• le piège : eᵃˣ vaut 1 seulement en 0 (y(1) = 5 pour y′ = 2y donne C = 5 × exp(−2))\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : le patient avait déjà 2 mg dans le sang : q(0) = 2, trouve q(t) (réponse : C = −4, q(t) = 6 − 4 × exp(−0,5t)).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/equation-differentielle\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_condition_initiale&display=simple\n\n📈 Épisode 5 sur 6 de la série Équations différentielles d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Une perfusion : Awa, infirmière"
+        ],
+        [
+          "00:24",
+          "Le modèle : une famille de solutions"
+        ],
+        [
+          "00:49",
+          "La propriété : une seule solution"
+        ],
+        [
+          "01:05",
+          "Question 1"
+        ],
+        [
+          "01:47",
+          "Revenons à Awa : q(t) = 6 − 6 × exp(−0,5t)"
+        ],
+        [
+          "02:16",
+          "Le piège : eᵃˣ vaut 1 seulement en 0"
+        ],
+        [
+          "02:35",
+          "Question 2"
+        ],
+        [
+          "03:13",
+          "Au bac : trois lignes"
+        ],
+        [
+          "03:27",
+          "À toi de jouer"
+        ],
+        [
+          "03:44",
+          "Correction"
+        ],
+        [
+          "04:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "condition initiale",
+        "solution unique",
+        "perfusion",
+        "infirmière",
+        "médicament",
+        "santé",
+        "équation différentielle",
+        "équations différentielles",
+        "exponentielle",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:05",
+          "question": "Les solutions de y′ = −y sont C e⁻ˣ. Laquelle vérifie y(0) = 3 ?",
+          "choix": [
+            "3 eˣ",
+            "3 e⁻ˣ",
+            "e⁻³ˣ"
+          ],
+          "reponse": 1,
+          "explication": "En 0, e⁰ = 1, donc y(0) = C = 3. A change le signe de l'exposant ; C met le 3 dans l'exposant."
+        },
+        {
+          "t": "02:35",
+          "question": "Les solutions de y′ = −y + 4 sont C e⁻ˣ + 4. Que vaut C si y(0) = 10 ?",
+          "choix": [
+            "10",
+            "14",
+            "6"
+          ],
+          "reponse": 2,
+          "explication": "En 0 : C + 4 = 10, donc C = 6. A oublie le + 4 ; B ajoute 4 au lieu de l'enlever."
+        }
+      ],
+      "centres": [
+        "corps-sante"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-equadiff-defi",
+      "notionId": "equation_differentielle",
+      "microId": "equadiff_defi",
+      "classe": "terminale-spe",
+      "ceinture": "noire",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/equadiff-defi/eleveai-maths-terminale-equadiff-defi.mp4",
+      "miniature": "terminale/maths/analyse/equadiff-defi/eleveai-maths-terminale-equadiff-defi.png",
+      "titre": "Dater un os au carbone 14 — Défi bac, équations différentielles · Tle spé",
+      "accroche": "Lucas est archéologue. Il a trouvé un os dans une grotte. Après la mort, le carbone 14 disparaît peu à peu, et jamais d'un coup : en mesurant ce qu'il en reste, Lucas peut dater l'os.\n\nDans cette vidéo :\n• le modèle : N′ = −λN, donc N(t) = N₀ × exp(−λt)\n• la demi-vie : T = ln 2 / λ, quel que soit N₀ ; pour le carbone 14, T = 5730 ans\n• Lucas : 30 % du carbone 14 restant, l'os a environ 9 950 ans\n• le piège : on isole l'exponentielle AVANT de prendre le ln\n• 12,5 %, c'est un huitième : trois demi-vies, 17 190 ans\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture noire.\nUn défi en fin de vidéo, avec sa correction : un morceau de bois contient 80 % de son carbone 14 : quel est son âge, à 10 ans près ? (réponse : t = 5730 × (−ln 0,8) / ln 2, environ 1 840 ans).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/equation-differentielle\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_defi&display=simple\n\n📈 Épisode 6 sur 6 de la série Équations différentielles d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Un os dans une grotte : Lucas, archéologue"
+        ],
+        [
+          "00:28",
+          "Le modèle : N′ = −λN"
+        ],
+        [
+          "00:51",
+          "La demi-vie : T = ln 2 / λ"
+        ],
+        [
+          "01:15",
+          "Question 1"
+        ],
+        [
+          "01:52",
+          "Revenons à Lucas : environ 9 950 ans"
+        ],
+        [
+          "02:23",
+          "Le piège : isoler l'exponentielle avant le ln"
+        ],
+        [
+          "02:44",
+          "Question 2"
+        ],
+        [
+          "03:33",
+          "Au bac : trois lignes"
+        ],
+        [
+          "03:53",
+          "À toi de jouer"
+        ],
+        [
+          "04:11",
+          "Correction"
+        ],
+        [
+          "04:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "carbone 14",
+        "datation",
+        "demi-vie",
+        "décroissance radioactive",
+        "archéologie",
+        "logarithme",
+        "exercice type bac",
+        "équation différentielle",
+        "équations différentielles",
+        "exponentielle",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:15",
+          "question": "Au bout de 2 demi-vies (t = 2T), quelle part du carbone 14 reste-t-il ?",
+          "choix": [
+            "rien",
+            "un quart",
+            "la moitié"
+          ],
+          "reponse": 1,
+          "explication": "La moitié, puis la moitié de la moitié : un quart. A croit que deux moitiés font le tout ; C oublie la deuxième demi-vie."
+        },
+        {
+          "t": "02:44",
+          "question": "Un autre os contient 12,5 % du carbone 14 de départ. Quel est son âge ?",
+          "choix": [
+            "17 190 ans",
+            "11 460 ans",
+            "45 840 ans"
+          ],
+          "reponse": 0,
+          "explication": "12,5 % = 1/8 : trois demi-vies, 3 × 5730 = 17 190 ans. B ne compte que deux demi-vies ; C multiplie par 8 au lieu de compter les moitiés."
+        }
+      ],
+      "centres": [
+        "histoire-geographie"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-equadiff-nenuphar-short",
+      "notionId": "equation_differentielle",
+      "microId": "equadiff_y_prime_ay",
+      "classe": "terminale-spe",
+      "ceinture": "orange",
+      "serie": "Maths Tle spé",
+      "type": "short",
+      "renvoie_vers": "terminale-equadiff-y-prime-ay",
+      "fichier": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-nenuphar-short.mp4",
+      "miniature": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-nenuphar-short.png",
+      "titre": "Un nénuphar double chaque jour : la moitié de l'étang, quel jour ? 🪷 — Tle spé #Shorts",
+      "accroche": "Un nénuphar double sa surface chaque jour. Au bout de 30 jours, il couvre tout l'étang. Sa vitesse de croissance est proportionnelle à sa surface : S′ = a S, donc S(t) = C × exp(at). Presque rien pendant des jours, puis tout d'un coup. Quel jour en couvrait-il la moitié ?\n\n🥋 Ceinture orange.\n👉 À toi : et le quart de l'étang, c'était quel jour ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #exponentielle",
+      "tags": [
+        "équation différentielle",
+        "y' = ay",
+        "croissance exponentielle",
+        "nénuphar",
+        "doublement",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "eleveai",
+        "ceinture orange",
+        "Shorts"
+      ],
+      "centres": [
+        "nature-ecologie"
+      ],
+      "plus_tard": true
     }
   ]
 }
