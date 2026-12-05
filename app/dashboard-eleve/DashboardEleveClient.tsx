@@ -17,6 +17,7 @@ import CarteMaLigneBulletin from "./CarteMaLigneBulletin";
 import CarteCockpit from "./CarteCockpit";
 import TuilesAcces from "@/components/accueil/TuilesAcces";
 import CarteMonJardin from "./CarteMonJardin";
+import DemoTableauDeBord from "./DemoTableauDeBord";
 import CarteSimulateurs from "./CarteSimulateurs";
 import CarteMesRecompenses from "./CarteMesRecompenses";
 import CarteMessageClasse from "@/components/messages-classe/CarteMessageClasse";
@@ -429,28 +430,15 @@ export default function DashboardEleveClient() {
     resultatsTutor.length;
 
   if (!eleve && !sessionLue) {
-    return <main className="min-h-screen bg-slate-950" aria-busy="true" />;
+    // 05/12/2026 — attente sur fond CLAIR (le même que la page) : plus d'éclair noir.
+    return <main className="min-h-screen bg-gradient-to-br from-emerald-50 via-sky-50 to-yellow-50" aria-busy="true" />;
   }
 
+  // 🎬 05/12/2026 — SANS COMPTE : plus de mur « Tu dois être connecté ». Le
+  // visiteur voit le vrai tableau de bord, rempli avec une élève d'exemple
+  // (« Léa, CE2 »), et un bandeau « Créer mon compte ». Voir DemoTableauDeBord.
   if (!eleve) {
-    return (
-      <main className="min-h-screen bg-slate-950 px-4 py-10 text-white">
-        <section className="mx-auto max-w-3xl rounded-3xl bg-white p-6 text-slate-950 shadow-xl">
-          <h1 className="text-2xl font-black">Dashboard élève</h1>
-
-          <p className="mt-3 font-semibold text-slate-700">
-            Tu dois être connecté pour voir ton tableau de bord.
-          </p>
-
-          <Link
-            href="/auth/signin?mode=eleve"
-            className="mt-5 inline-flex rounded-2xl bg-emerald-600 px-5 py-3 font-black text-white"
-          >
-            Se connecter
-          </Link>
-        </section>
-      </main>
-    );
+    return <DemoTableauDeBord />;
   }
 
   return (

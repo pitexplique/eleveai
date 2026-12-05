@@ -128,6 +128,7 @@ export default function CarteCockpit({
   notions = null,
   titreNotion,
   septJoursSeulement = false,
+  periodeInitiale = 30,
 }: {
   seances: SeanceCockpit[];
   /** Les notions du coach (/api/mes-notions) : le panneau « à retravailler ». */
@@ -135,8 +136,10 @@ export default function CarteCockpit({
   titreNotion: (classe: string, id: string) => string;
   /** Compte gratuit : le serveur n'envoie que les 7 derniers jours. */
   septJoursSeulement?: boolean;
+  /** Période ouverte au départ (30 jours pour l'élève ; 7 pour l'exemple « Léa », 05/12). */
+  periodeInitiale?: 7 | 30 | 90;
 }) {
-  const [periode, setPeriode] = useState<number>(septJoursSeulement ? 7 : 30);
+  const [periode, setPeriode] = useState<number>(septJoursSeulement ? 7 : periodeInitiale);
   const [cadran, setCadran] = useState<Cadran>("moyenne");
   const [toutVoir, setToutVoir] = useState(false);
   // La barre de gauche (23/11/2026, Frédéric : « mettre aussi les notions sur
