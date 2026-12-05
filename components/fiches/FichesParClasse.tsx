@@ -29,6 +29,9 @@ export type GroupeFiches = {
   fiches: { href: string; titre: string; resume?: string }[];
 };
 
+/** La dernière classe choisie sur un hub de fiches, retenue sur l'appareil. */
+const CLE_DERNIERE_CLASSE = "eleveai-fiches-classe";
+
 const ACCENTS = {
   cours: {
     Icone: FileText,
@@ -47,11 +50,22 @@ const ACCENTS = {
 export default function FichesParClasse({
   groupes,
   sorte,
+  ouverteParDefaut,
 }: {
   groupes: GroupeFiches[];
   sorte: keyof typeof ACCENTS;
+  /** La classe ouverte à l'arrivée (sa `cle`), quand ni l'adresse ni la
+   *  dernière visite n'en disent une. Sans elle : la première de la liste. */
+  ouverteParDefaut?: string;
 }) {
-  const [choisie, setChoisie] = useState(groupes[0]?.cle);
+  // ⭐ 05/12/2026 — la page la plus vue du site s'ouvrait sur « STMG », la
+  // première pastille : un parent de CE2 voyait 86 fiches de lycée. L'ordre et
+  // les couleurs des pastilles ne changent pas ; seule la classe OUVERTE change :
+  // l'adresse (`?classe=`), sinon la dernière classe choisie ici, sinon
+  // `ouverteParDefaut`.
+  const [choisie, setChoisie] = useState(
+    groupes.some((g) => g.cle === ouverteParDefaut) ? ouverteParDefaut : groupes[0]?.cle,
+  );
   // ⭐ 17/11/2026 — Frédéric : « ajouter un champ recherche quand on clique
   // sur une classe, ce matin j'ai eu du mal à en trouver une ». Le filtre agit
   // sur la classe choisie, sur le titre ET le résumé, sans accents ni
@@ -70,7 +84,14 @@ export default function FichesParClasse({
   // Lu APRÈS le premier rendu : la page est statique, le serveur ne voit pas
   // la requête. Un `useSearchParams` la rendrait dynamique pour rien.
   useEffect(() => {
-    const demandee = new URLSearchParams(window.location.search).get("classe");
+    let demandee = new URLSearchParams(window.location.search).get("classe");
+    if (!demandee) {
+      try {
+        demandee = window.localStorage.getItem(CLE_DERNIERE_CLASSE);
+      } catch {
+        /* navigation privée : on garde la classe par défaut */
+      }
+    }
     if (demandee && groupes.some((g) => g.cle === demandee)) setChoisie(demandee);
   }, [groupes]);
 
@@ -91,6 +112,11 @@ export default function FichesParClasse({
     const url = new URL(window.location.href);
     url.searchParams.set("classe", cle);
     window.history.replaceState(null, "", url);
+    try {
+      window.localStorage.setItem(CLE_DERNIERE_CLASSE, cle);
+    } catch {
+      /* navigation privée */
+    }
   }
 
   const pluriel = (n: number) => `${n} fiche${n > 1 ? "s" : ""}`;

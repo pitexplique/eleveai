@@ -22,7 +22,7 @@ import { listerFichesExercices } from "@/lib/fiches-exercices/registre";
 export const metadata: Metadata = {
   title: "Exercices corrigés par notion, à imprimer en PDF",
   description:
-    "Des fiches de vingt exercices corrigés par notion, du geste seul au problème de contrôle : un rappel de cours avant chaque niveau, chaque corrigé écrit étape par étape, et le PDF avec les corrigés à part. Maths 1re spé pour commencer.",
+    "Des fiches de vingt exercices corrigés par notion, du CP à la terminale, du geste seul au problème de contrôle : un rappel de cours avant chaque niveau, chaque corrigé écrit étape par étape, et le PDF avec les corrigés à part.",
 };
 
 const LIBELLE_MATIERE: Record<string, string> = {
@@ -96,6 +96,9 @@ export default function FichesExercicesPage() {
       <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         <FichesParClasse
           sorte="exercices"
+          // ⭐ 05/12/2026 : la page s'ouvre sur la 6e (milieu du CP → terminale,
+          // un clic vers le primaire comme vers le lycée), plus sur STMG.
+          ouverteParDefaut={plusieursMatieres ? "maths-6e" : "6e"}
           // De la plus grande classe à la plus petite, comme les cartes de
           // l'accueil : c'est aussi l'ordre de leurs couleurs.
           groupes={[...groupes].reverse().map((g) => ({

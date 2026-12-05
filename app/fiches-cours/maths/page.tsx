@@ -95,6 +95,8 @@ export default function FichesCoursMathsPage() {
         </p>
         <FichesParClasse
           sorte="cours"
+          // ⭐ 05/12/2026 : ouverte sur la 6e, plus sur la plus grande classe.
+          ouverteParDefaut="6e"
           // De la plus grande classe à la plus petite, comme les cartes de
           // l'accueil : c'est aussi l'ordre de leurs couleurs.
           groupes={[...niveauxOrdonnes].reverse().map((niveau) => ({
