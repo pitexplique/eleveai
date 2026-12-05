@@ -6,6 +6,14 @@
    Q1 → B (un carré est toujours un rectangle) ; piège : un losange n'est pas toujours un carré ; Q2 → A (tout carré est
    un losange) ; défi : 3 cases carrées + 2 rectangles + 1 losange : 3 + 2 = 5 cases à 4 angles droits. Questions à x < 480.
    ============================================================ */
+/* PROPRIÉTÉS (05/12) : barré LISIBLE (un trait fin au milieu, pas la grosse croix du socle) et carte de question
+   un peu plus petite (elle débordait en bas). Locaux à ce film : le socle 6e-quadri-paysage.js n'est pas touché. */
+function ppTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,taille,coul); if(T<tB) return;
+  c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(s).width+24, u=borne01((T-tB)/.4);
+  c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
+function ppCss(){ if(document.getElementById('pp-css')) return; const s=document.createElement('style'); s.id='pp-css';
+  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+
 const FM_PAGE='#f8f9fa', FM_CASE='#4dabf7', FM_R=QD_COTE, FM_L=QD_COTE2;
 /* Une case de BD : la figure pleine bleu clair, contour noir épais */
 function fmCase(c,P,op=.3,bord='#212529'){ c.globalAlpha=op; c.fillStyle=FM_CASE; c.beginPath(); P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); c.fill(); c.globalAlpha=1;
@@ -38,16 +46,17 @@ FILMS['familles']=function(outils){
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Laquelle de ces phrases est vraie ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d('Un carré a 4 côtés égaux :'),d('c’est un losange.'),d('Les deux autres phrases sont fausses.')]; } } ],
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',13)?g.montre():g.ouvre(); return true; } return false; },
-    dessiner(c,T,S){ S0=S;
+    dessiner(c,T,S){ S0=S; ppCss();
       if(T>=S.ap){ /* ce que tu as appris */
-        fmEllipse(c,200,420,170,140,FM_R); fmEllipse(c,330,420,170,140,FM_L); fmCase(c,qdCarre(265,420,80));
-        ecrire(c,'Rectangles',150,250,36,FM_R); ecrire(c,'Losanges',380,250,36,FM_L);
-        const L=[[5,'Un carré est à la fois',CRAIE.blanc,200],[11,'un rectangle et un losange',CRAIE.ok,270],[16,'Mais un rectangle ou un losange',CRAIE.blanc,420],[22,'n’est pas toujours un carré',QD_FAUX,490]];
-        L.forEach(([w,s,col,y])=>{ const t=K('09-finale',w); if(T>=t) ecrire(c,s,760,y,44*zz(T,t),col); });
+        fmEllipse(c,170,430,130,110,FM_R); fmEllipse(c,290,430,130,110,FM_L); fmCase(c,qdCarre(230,430,70));
+        ecrire(c,'Rectangles',140,290,38,FM_R); ecrire(c,'Losanges',320,572,38,FM_L);
+        const L=[[5,'Un carré est à la fois',CRAIE.blanc,190],[11,'un rectangle',CRAIE.ok,250],[11,'et un losange',CRAIE.ok,305],[16,'Mais un rectangle',CRAIE.blanc,410],
+          [16,'ou un losange',CRAIE.blanc,465],[22,'n’est pas toujours',QD_FAUX,550],[22,'un carré',QD_FAUX,605]];
+        L.forEach(([w,s,col,y])=>{ const t=K('09-finale',w); if(T>=t) ecrire(c,s,745,y,44*zz(T,t),col); });
         return; }
       const page=(ok,tq,tr,tl)=>{ fmPage(c,528,345,1000,380);
-        DQ.forEach((P,i)=>{ if(T>=tq+i*.2){ fmCase(c,P); if(ok) qdCoins(c,P,[0,1,2,3],18,CRAIE.ok); } });
-        DR.forEach((P,i)=>{ if(T>=tr+i*.2){ fmCase(c,P); if(ok) qdCoins(c,P,[0,1,2,3],18,CRAIE.ok); } });
+        DQ.forEach((P,i)=>{ if(T>=tq+i*.2){ fmCase(c,P); if(ok) qdCoins(c,P,[0,1,2,3],24,CRAIE.ok); } });
+        DR.forEach((P,i)=>{ if(T>=tr+i*.2){ fmCase(c,P); if(ok) qdCoins(c,P,[0,1,2,3],24,CRAIE.ok); } });
         if(T>=tl) fmCase(c,DL); };
       if(T>=S.co){ /* correction : 3 + 2 = 5 cases */
         page(T>=K('08b-correction',7),-1,-1,-1);
@@ -58,7 +67,7 @@ FILMS['familles']=function(outils){
         return; }
       if(T>=S.de){ /* le défi : la page de BD, combien de cases à 4 angles droits ? */
         qdBandeauDefi(c,T,S.de); page(false,K('08-defi',9),K('08-defi',12),K('08-defi',21));
-        if(T>=K('08-defi',29)) ecrire(c,'Combien ont 4 angles droits ?',528,568,40*zz(T,K('08-defi',29)),CRAIE.jaune);
+        if(T>=K('08-defi',29)) ecrire(c,'Combien ont 4 angles droits ?',528,568,48*zz(T,K('08-defi',29)),CRAIE.jaune);
         return; }
       if(T>=S.q2){ /* question 2 : le carré, ses côtés et ses angles (à gauche) */
         fmCase(c,QC); qdCotes(c,QC,[1,1,1,1]); qdCoins(c,QC,[0,1,2,3],24);
@@ -67,7 +76,7 @@ FILMS['familles']=function(outils){
       if(T>=S.pi){ /* le piège : un losange n'est pas toujours un carré */
         qdBandeauPiege(c,T,S.pi); fmCase(c,PL); qdCotes(c,PL,[1,1,1,1]);
         if(T>=K('06-piege',17)) qdEquerre(c,PL[0][0],PL[0][1],1,-1,-1,-1,120);
-        if(T>=K('06-piege',3)) qdTexteBarre(c,T,K('06-piege',5),'losange = carré',XT,220,54,CRAIE.blanc);
+        if(T>=K('06-piege',3)) ppTexteBarre(c,T,K('06-piege',5),'losange = carré',XT,220,54,CRAIE.blanc);
         if(T>=K('06-piege',12)) ecrire(c,'4 côtés égaux',XT,350,52*zz(T,K('06-piege',12)),QD_COTE);
         if(T>=K('06-piege',15)) ecrire(c,'mais pas forcément',XT,440,48*zz(T,K('06-piege',15)),CRAIE.blanc);
         if(T>=K('06-piege',17)) ecrire(c,'d’angle droit',XT,505,48*zz(T,K('06-piege',17)),QD_FAUX);
@@ -80,7 +89,7 @@ FILMS['familles']=function(outils){
         const tR=K('04-familles',8), tL=K('04-familles',13), tF=K('04-familles',17), tr=K('04-familles',21);
         fmEllipse(c,400,390,300,215,FM_R,borne01((T-S.e3)/.8)); ecrire(c,'Rectangles',230,150,44,FM_R);
         if(T>=tL-.4){ fmEllipse(c,656,390,300,215,FM_L,borne01((T-tL+.4)/.8)); ecrire(c,'Losanges',830,150,44,FM_L); }
-        const q=qdCarre(528,390,120); fmCase(c,q); qdCotes(c,q,[1,1,1,1]); qdCoins(c,q,[0,1,2,3],18);
+        const q=qdCarre(528,390,120); fmCase(c,q); qdCotes(c,q,[1,1,1,1]); qdCoins(c,q,[0,1,2,3],24);
         if(T>=tr){ const r=qdRect(250,390,170,90); fmCase(c,r); qdCoins(c,r,[0,1,2,3],16); }
         if(T>=tR&&T<tF) ecrire(c,'dans les deux familles',528,670,46*zz(T,tR),CRAIE.ok);
         if(T>=tF) ecrire(c,'L’inverse est faux',528,670,50*zz(T,tF),QD_FAUX);

@@ -6,6 +6,14 @@
    Q1 → C (CD = 120 cm, même codage que AB) ; piège : 1 trait ≠ 2 traits ; Q2 → A (BD = 130 cm) ;
    défi : la baguette tout autour, 120 + 50 + 120 + 50 = 340 cm. Questions à x < 480.
    ============================================================ */
+/* PROPRIÉTÉS (05/12) : barré LISIBLE (un trait fin au milieu, pas la grosse croix du socle) et carte de question
+   un peu plus petite (elle débordait en bas). Locaux à ce film : le socle 6e-quadri-paysage.js n'est pas touché. */
+function ppTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,taille,coul); if(T<tB) return;
+  c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(s).width+24, u=borne01((T-tB)/.4);
+  c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
+function ppCss(){ if(document.getElementById('pp-css')) return; const s=document.createElement('style'); s.id='pp-css';
+  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+
 const LP_BOIS='#c0803f', LP_JAUNE='#ffd43b';
 const lpR=(cx,cy,w)=>qdRect(cx,cy,w,w*5/12);                 /* un rectangle aux proportions 120 × 50 */
 /* La table vue de dessus : plateau bois sous la figure */
@@ -19,7 +27,7 @@ FILMS['lire']=function(outils){
   const DUR={'00-garde':7.175,'01-situation':11.84,'02-angles':4.445,'03-cotes':12.875,'04-paralleles':10.72,'05-question':18.615,'05b-reponse':7.69,
     '06-piege':11.37,'07-question':22.39,'07b-reponse':8.76,'08-defi':15.64,'08b-correction':9.835,'09-finale':15.285,'10-abonne':6.1};
   const K=(cl,i)=>S0.k(cl,i); let S0=null;
-  const SIT=lpR(640,330,420), BIG=lpR(528,400,600), PQ=lpR(250,380,400), PP=lpR(290,400,420), PD=lpR(528,330,560), PC=lpR(330,320,480), PA=lpR(270,400,420);
+  const SIT=lpR(640,330,420), BIG=lpR(528,400,600), PQ=lpR(250,380,400), PP=lpR(260,420,380), PD=lpR(528,330,560), PC=lpR(250,360,400), PA=lpR(200,420,300);
   const XT=790, zz=(T,t)=>T>=t?zoom(T,t,.4):0, COT=[1,2,1,2];
   qdVerifier(BIG,[0,1,2,3],COT,'lire rectangle');
   /* Le rectangle codé : coins (liste), côtés (liste d'indices codés) */
@@ -38,26 +46,26 @@ FILMS['lire']=function(outils){
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [qdPh(d,'Dans le rectangle ABCD,'),qdPh(d,'la diagonale AC mesure'),d('130 centimètres.'),d('Combien mesure l’autre diagonale,'),qdPh(d,'BD ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse A.'); return [d('Dans un rectangle, les deux'),d('diagonales ont la même longueur :'),qdPh(d,'BD mesure aussi'),d('130 centimètres.')]; } } ],
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',19)?g.montre():g.ouvre(); return true; } return false; },
-    dessiner(c,T,S){ S0=S;
+    dessiner(c,T,S){ S0=S; ppCss();
       if(T>=S.ap){ /* ce que tu as appris */
         rect(c,PA,{}); qdDiag(c,PA[0],PA[2],1,QD_DIAG,5); qdDiag(c,PA[1],PA[3],1,QD_DIAG,5);
         const L=[[6,'petit carré → angle droit',CRAIE.blanc,200],[12,'mêmes traits → côtés égaux',QD_COTE,280],[19,'Un rectangle a :',LP_JAUNE,380],
           [22,'4 angles droits',CRAIE.blanc,445],[25,'côtés opposés égaux',QD_COTE,505],[29,'et parallèles',QD_PARA,560],[32,'diagonales de même longueur',QD_DIAG,630]];
-        L.forEach(([w,s,col,y])=>{ const t=K('09-finale',w); if(T>=t) ecrire(c,s,XT,y,44*zz(T,t),col); });
+        L.forEach(([w,s,col,y])=>{ const t=K('09-finale',w); if(T>=t) ecrire(c,s,720,y,40*zz(T,t),col); });
         return; }
       if(T>=S.co){ /* correction : 120 + 50 + 120 + 50 = 340 */
         rect(c,PC,{noms:false}); const tl=[6,9,11,14].map(i=>K('08b-correction',i)), lab=['120 cm','50 cm','120 cm','50 cm'];
         if(T>=K('08b-correction',2)){ cote(c,PC,0,QD_COTE,12); cote(c,PC,2,QD_COTE,12); }
         tl.forEach((t,i)=>{ if(T>=t){ cote(c,PC,i,LP_JAUNE,12); qdLongueur(c,PC,i,lab[i],40,LP_JAUNE,38); } });
-        if(T>=tl[0]) meProg(c,[[tl[0],'120 +'],[tl[1],'120 + 50 +'],[tl[2],'120 + 50 + 120 +'],[tl[3],'120 + 50 + 120 + 50']],T,XT,250,48,CRAIE.blanc);
-        if(T>=K('08b-correction',15)) ecrire(c,'= 340 cm',XT,350,72*zz(T,K('08b-correction',15)),CRAIE.ok);
+        if(T>=tl[0]) meProg(c,[[tl[0],'120 +'],[tl[1],'120 + 50 +'],[tl[2],'120 + 50 + 120 +'],[tl[3],'120 + 50 + 120 + 50']],T,800,250,44,CRAIE.blanc);
+        if(T>=K('08b-correction',15)) ecrire(c,'= 340 cm',800,380,72*zz(T,K('08b-correction',15)),CRAIE.ok);
         return; }
       if(T>=S.de){ /* le défi : la baguette tout autour du dessus de table */
         qdBandeauDefi(c,T,S.de); rect(c,PD,{noms:false});
         if(T>=K('08-defi',10)) qdLongueur(c,PD,0,'120 cm',44,CRAIE.blanc,40);
         if(T>=K('08-defi',14)) qdLongueur(c,PD,1,'50 cm',44,CRAIE.blanc,40);
         const tb=K('08-defi',19); if(T>=tb) qdTrace(c,PD,borne01((T-tb)/1.4),LP_BOIS,14);
-        if(T>=K('08-defi',22)) ecrire(c,'Quelle longueur de baguette ?',528,530,44*zz(T,K('08-defi',22)),LP_JAUNE);
+        if(T>=K('08-defi',22)) ecrire(c,'Quelle longueur de baguette ?',528,565,44*zz(T,K('08-defi',22)),LP_JAUNE);
         return; }
       if(T>=S.q2){ /* question 2 : la diagonale AC mesure 130, et BD ? (à gauche) */
         rect(c,PQ,{taille:46}); const tAC=K('07-question',10), tBD=K('07-question',20);
@@ -72,7 +80,7 @@ FILMS['lire']=function(outils){
         if(T>=K('06-piege',7)) cote(c,PP,1,LP_JAUNE,12);
         if(T>=K('06-piege',7)) ecrire(c,'1 trait ≠ 2 traits',XT,220,54*zz(T,K('06-piege',7)),CRAIE.blanc);
         if(T>=K('06-piege',14)) ecrire(c,'pas le même codage',XT,300,48*zz(T,K('06-piege',14)),QD_FAUX);
-        if(T>=K('06-piege',17)) qdTexteBarre(c,T,K('06-piege',22),'4 côtés égaux',XT,430,56,CRAIE.blanc);
+        if(T>=K('06-piege',17)) ppTexteBarre(c,T,K('06-piege',22),'4 côtés égaux',XT,430,56,CRAIE.blanc);
         if(T>=K('06-piege',25)) ecrire(c,'pas forcément !',XT,530,52*zz(T,K('06-piege',25)),CRAIE.ok);
         return; }
       if(T>=S.q1){ /* question 1 : AB = 120 cm, combien mesure CD ? (à gauche) */

@@ -6,6 +6,14 @@
    Q1 → C (un angle droit en B) ; piège : pas de dernier côté à vue d'œil ; Q2 → B (4 côtés égaux) ;
    défi : planche carrée de 3 m, bordure 4 × 3 = 12 m. Questions à x < 480.
    ============================================================ */
+/* PROPRIÉTÉS (05/12) : barré LISIBLE (un trait fin au milieu, pas la grosse croix du socle) et carte de question
+   un peu plus petite (elle débordait en bas). Locaux à ce film : le socle 6e-quadri-paysage.js n'est pas touché. */
+function ppTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,taille,coul); if(T<tB) return;
+  c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(s).width+24, u=borne01((T-tB)/.4);
+  c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
+function ppCss(){ if(document.getElementById('pp-css')) return; const s=document.createElement('style'); s.id='pp-css';
+  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+
 const CS_TERRE='#8b5a2b', CS_POUSSE='#69db7c', CS_BOIS='#b07a3f', CS_GRILLE='#a5d8ff';
 const CS_U=35;                                         /* un carreau du cahier = 0,5 cm ; 1 cm = 70 px */
 const CS_A=[208,550], CS_B=[628,550], CS_C=[628,410], CS_D=[208,410];
@@ -42,7 +50,7 @@ FILMS['construire']=function(outils){
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Un rectangle a 4 angles droits codés.'),d('Que faut-il en plus'),d('pour que ce soit un carré ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse B.'); return [d('Un carré, c’est un rectangle'),d('dont les 4 côtés sont égaux.')]; } } ],
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',22)?g.montre():g.ouvre(); return true; } return false; },
-    dessiner(c,T,S){ S0=S;
+    dessiner(c,T,S){ S0=S; ppCss();
       if(T>=S.ap){ /* ce que tu as appris : les 4 étapes */
         csGrille(c,68,200,470,620); qdTrace(c,PA,1,QD_FIG,7); qdCoins(c,PA,[0,1,2,3],24);
         const L=[[5,'Construire un rectangle :',CRAIE.blanc,170],[9,'1. un côté',CRAIE.blanc,250],[11,'2. deux angles droits',CRAIE.ok,320],
@@ -59,7 +67,7 @@ FILMS['construire']=function(outils){
         qdBandeauDefi(c,T,S.de); csPlanche(c,PD); qdTrace(c,PD,1,QD_FIG,6); qdCotes(c,PD,[1,1,1,1]); qdCoins(c,PD,[0,1,2,3],26);
         if(T>=K('08-defi',11)) qdLongueur(c,PD,0,'3 m',44,CRAIE.blanc,40);
         const tb=K('08-defi',18); if(T>=tb) qdTrace(c,PD,borne01((T-tb)/1.4),CS_BOIS,14);
-        if(T>=K('08-defi',21)) ecrire(c,'Combien de mètres de bordure ?',528,530,42*zz(T,K('08-defi',21)),CRAIE.jaune);
+        if(T>=K('08-defi',21)) ecrire(c,'Combien de mètres de bordure ?',528,565,42*zz(T,K('08-defi',21)),CRAIE.jaune);
         return; }
       if(T>=S.q2){ /* question 2 : un rectangle aux 4 angles droits codés (à gauche) */
         csGrille(c,40,240,470,580); qdTrace(c,Q2,1,QD_FIG,7); if(T>=K('07-question',4)) qdCoins(c,Q2,[0,1,2,3],26);
@@ -71,7 +79,7 @@ FILMS['construire']=function(outils){
         if(T<K('06-piege',14)){ segCraie(c,cc[0],cc[1],(cc[0]+d[0])/2,cc[1]-22,1,QD_FAUX,7); segCraie(c,(cc[0]+d[0])/2,cc[1]-22,d[0],d[1]+18,1,QD_FAUX,7); }
         else { segCraie(c,...cc,...d,borne01((T-K('06-piege',14))/.6),QD_FIG,7); qdRegle(c,...cc,...d,22,40); }
         if(T>=K('06-piege',22)) qdCoins(c,PP,[0,1,2,3],26);
-        if(T>=K('06-piege',5)) qdTexteBarre(c,T,K('06-piege',9),'à vue d’œil',XT-40,220,56,CRAIE.blanc);
+        if(T>=K('06-piege',5)) ppTexteBarre(c,T,K('06-piege',9),'à vue d’œil',XT-40,220,56,CRAIE.blanc);
         if(T>=K('06-piege',14)) ecrire(c,'la règle : la longueur',XT-40,360,46*zz(T,K('06-piege',14)),QD_COTE);
         if(T>=K('06-piege',22)) ecrire(c,'l’équerre : les angles',XT-40,450,46*zz(T,K('06-piege',22)),CRAIE.ok);
         return; }
@@ -102,12 +110,12 @@ FILMS['construire']=function(outils){
         if(T>=K('03-fermer',0)) ecrire(c,T<K('03-fermer',16)?'Étape 3':'Étape 4',XT,180,58,CRAIE.jaune);
         if(T>=t2&&T<K('03-fermer',16)) ecrire(c,'reporter 2 cm',XT,260,46,QD_COTE);
         if(T>=t4) ecrire(c,'fermer [CD]',XT,260,46,CRAIE.blanc);
-        if(T>=K('03-fermer',27)) ecrire(c,'4 angles droits',XT,640,48*zz(T,K('03-fermer',27)),CRAIE.ok);
+        if(T>=K('03-fermer',27)) ecrire(c,'4 angles droits',830,675,46*zz(T,K('03-fermer',27)),CRAIE.ok);
         return; }
       if(T>=S.e1){ /* étape 1 : [AB] de 6 cm ; étape 2 : deux angles droits à l'équerre */
         csGrille(c); const t1=K('02-premier-cote',3), tA=K('02-premier-cote',21), tB=K('02-premier-cote',26), t2=K('02-premier-cote',11);
         if(T>=t1){ segCraie(c,...CS_A,...CS_B,borne01((T-t1)/.8),QD_FIG,7); if(T<t2) qdRegle(c,...CS_B,...CS_A,20,40); noms(c,R,'AB  ',T,[t1,t1]); }
-        if(T>=K('02-premier-cote',9)) qdLongueur(c,R,0,'6 cm',40,CRAIE.blanc,64);
+        if(T>=K('02-premier-cote',9)) qdLongueur(c,R,0,'6 cm',40,CRAIE.blanc,T<t2?100:64);
         if(T>=K('02-premier-cote',14)&&T<tB){ csEq(c,CS_A,[1,0],[0,-1]); }
         if(T>=tA){ segCraie(c,CS_A[0],CS_A[1],CS_A[0],CS_A[1]-220,borne01((T-tA)/.5),'#adb5bd',4); qdCoins(c,R,[0],28); }
         if(T>=tB){ csEq(c,CS_B,[0,-1],[-1,0]); segCraie(c,CS_B[0],CS_B[1],CS_B[0],CS_B[1]-220,borne01((T-tB)/.5),'#adb5bd',4); qdCoins(c,R,[1],28); }

@@ -6,11 +6,19 @@
    Contre-exemple : un losange aplati. Q1 → A (seulement un rectangle) ; piège : une paire de côtés égaux ne suffit pas ;
    Q2 → C (carré) ; défi : 3 fiches, la fiche 3 (2 côtés égaux) → seulement un quadrilatère. Questions à x < 480.
    ============================================================ */
+/* PROPRIÉTÉS (05/12) : barré LISIBLE (un trait fin au milieu, pas la grosse croix du socle) et carte de question
+   un peu plus petite (elle débordait en bas). Locaux à ce film : le socle 6e-quadri-paysage.js n'est pas touché. */
+function ppTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,taille,coul); if(T<tB) return;
+  c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(s).width+24, u=borne01((T-tB)/.4);
+  c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
+function ppCss(){ if(document.getElementById('pp-css')) return; const s=document.createElement('style'); s.id='pp-css';
+  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+
 const CF_PAPIER='#fff3bf', CF_ENCRE='#5c3d1e', CF_CARREAU='#f08c00';
 /* Une fiche : titre + une ou deux lignes, posée en (x, y) */
-function cfFiche(c,x,y,titre,lignes,z=1,w=330,bord='#c0803f'){ if(z<=0) return; const h=(54+42*lignes.length)*z;
+function cfFiche(c,x,y,titre,lignes,z=1,w=400,bord='#c0803f'){ if(z<=0) return; const h=(64+52*lignes.length)*z;
   c.fillStyle=CF_PAPIER; c.globalAlpha=.95; c.beginPath(); c.roundRect(x-w*z/2,y-h/2,w*z,h,12); c.fill(); c.globalAlpha=1; c.strokeStyle=bord; c.lineWidth=5; c.stroke();
-  ecrire(c,titre,x,y-h/2+28*z,32*z,'#a0642c'); lignes.forEach((s,i)=>ecrire(c,s,x,y-h/2+(72+42*i)*z,34*z,CF_ENCRE)); }
+  ecrire(c,titre,x,y-h/2+32*z,38*z,'#a0642c'); lignes.forEach((s,i)=>ecrire(c,s,x,y-h/2+(86+52*i)*z,44*z,CF_ENCRE)); }
 /* Un carreau : la figure pleine (orange), contour craie */
 function cfCarreau(c,P,op=.35){ c.globalAlpha=op; c.fillStyle=CF_CARREAU; c.beginPath(); P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); c.fill(); c.globalAlpha=1; qdTrace(c,P,1,QD_FIG,7); }
 /* Robin, contrôleur qualité : casque jaune, gilet orange, un bloc-notes à la main */
@@ -39,22 +47,22 @@ FILMS['conclusion']=function(outils){
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Une fiche dit : 4 côtés égaux'),d('et 4 angles droits.'),d('Que conclut Robin ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse C.'); return [d('Les deux propriétés ensemble :'),d('c’est un carré, c’est sûr.')]; } } ],
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',19)?g.montre():g.ouvre(); return true; } return false; },
-    dessiner(c,T,S){ S0=S;
+    dessiner(c,T,S){ S0=S; ppCss();
       if(T>=S.ap){ /* ce que tu as appris */
         const P=cfLos(240,420,190,24); cfCarreau(c,P); qdCotes(c,P,[1,1,1,1]);
         const L=[[5,'On conclut seulement',CRAIE.blanc,170],[8,'si c’est suffisant',CRAIE.blanc,225],[12,'4 angles droits → rectangle',CRAIE.ok,330],
           [16,'4 côtés égaux → losange',QD_COTE,410],[20,'Pour dire non :',CRAIE.blanc,520],[24,'une figure qui contredit',QD_FAUX,580]];
-        L.forEach(([w,s,col,y])=>{ const t=K('09-finale',w); if(T>=t) ecrire(c,s,720,y,46*zz(T,t),col); });
+        L.forEach(([w,s,col,y])=>{ const t=K('09-finale',w); if(T>=t) ecrire(c,s,725,y,42*zz(T,t),col); });
         return; }
       if(T>=S.co){ /* correction : fiche 3, seulement un quadrilatère */
         cfFiche(c,300,200,'Fiche 3',['2 côtés égaux'],1.1); cfCarreau(c,TC); qdCotes(c,TC,[0,1,0,1]);
-        if(T>=K('08b-correction',9)) qdTexteBarre(c,T,K('08b-correction',9)+.3,'rectangle',XT,220,56,CRAIE.blanc);
-        if(T>=K('08b-correction',13)) qdTexteBarre(c,T,K('08b-correction',13)+.3,'losange',XT,330,56,CRAIE.blanc);
+        if(T>=K('08b-correction',9)) ppTexteBarre(c,T,K('08b-correction',9)+.3,'rectangle',XT,220,56,CRAIE.blanc);
+        if(T>=K('08b-correction',13)) ppTexteBarre(c,T,K('08b-correction',13)+.3,'losange',XT,330,56,CRAIE.blanc);
         if(T>=K('08b-correction',18)){ const z=zz(T,K('08b-correction',18)); ecrire(c,'seulement',XT,460,54*z,CRAIE.ok); ecrire(c,'un quadrilatère',XT,530,54*z,CRAIE.ok); }
         return; }
       if(T>=S.de){ /* le défi : trois fiches */
         qdBandeauDefi(c,T,S.de);
-        [[8,200,'Fiche 1',['4 côtés égaux']],[13,528,'Fiche 2',['4 angles droits']],[18,856,'Fiche 3',['2 côtés égaux']]].forEach(([w,x,t,l])=>{ const tt=K('08-defi',w); if(T>=tt) cfFiche(c,x,250,t,l,zz(T,tt)); });
+        [[8,200,'Fiche 1',['4 côtés égaux']],[13,528,'Fiche 2',['4 angles droits']],[18,856,'Fiche 3',['2 côtés égaux']]].forEach(([w,x,t,l])=>{ const tt=K('08-defi',w); if(T>=tt) cfFiche(c,x,250,t,l,zz(T,tt)*.82,390); });
         if(T>=K('08-defi',23)) ecrire(c,'Ni rectangle, ni losange ?',528,450,52*zz(T,K('08-defi',23)),CF_PAPIER);
         return; }
       if(T>=S.q2){ /* question 2 : 4 côtés égaux et 4 angles droits (à gauche) */
@@ -64,7 +72,7 @@ FILMS['conclusion']=function(outils){
       if(T>=S.pi){ /* le piège : une seule paire de côtés égaux */
         qdBandeauPiege(c,T,S.pi); cfCarreau(c,TZ); if(T>=K('06-piege',5)) qdCotes(c,TZ,[0,1,0,1]);
         if(T>=K('06-piege',5)) ecrire(c,'1 paire de côtés égaux',XT,220,48*zz(T,K('06-piege',5)),QD_COTE);
-        if(T>=K('06-piege',5)) qdTexteBarre(c,T,K('06-piege',9),'→ losange',XT,310,56,CRAIE.blanc);
+        if(T>=K('06-piege',5)) ppTexteBarre(c,T,K('06-piege',9),'→ losange',XT,310,56,CRAIE.blanc);
         if(T>=K('06-piege',12)) ecrire(c,'Losange :',XT,440,52*zz(T,K('06-piege',12)),CRAIE.blanc);
         if(T>=K('06-piege',19)) ecrire(c,'les 4 côtés égaux',XT,515,52*zz(T,K('06-piege',19)),CRAIE.ok);
         return; }

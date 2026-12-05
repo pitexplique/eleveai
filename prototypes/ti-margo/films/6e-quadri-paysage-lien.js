@@ -7,11 +7,19 @@
    défi : clôture d'un champ en losange de côté 150 m, 4 × 150 = 600 m. Questions à x < 480.
    ⛔⛔ Le dessin ne contredit jamais la réponse : le rectangle n'est pas carré, le losange n'a pas d'angle droit.
    ============================================================ */
+/* PROPRIÉTÉS (05/12) : barré LISIBLE (un trait fin au milieu, pas la grosse croix du socle) et carte de question
+   un peu plus petite (elle débordait en bas). Locaux à ce film : le socle 6e-quadri-paysage.js n'est pas touché. */
+function ppTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,taille,coul); if(T<tB) return;
+  c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(s).width+24, u=borne01((T-tB)/.4);
+  c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
+function ppCss(){ if(document.getElementById('pp-css')) return; const s=document.createElement('style'); s.id='pp-css';
+  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+
 const LK_PAPIER='#fff3bf', LK_ENCRE='#5c3d1e', LK_CHAMP='#69db7c', LK_CLOT='#b07a3f';
 /* Le message reçu : une fiche papier, une à trois lignes */
-function lkMessage(c,x,y,lignes,z=1,w=460){ const h=(56+44*lignes.length)*z; c.fillStyle=LK_PAPIER; c.globalAlpha=.95; c.beginPath(); c.roundRect(x-w*z/2,y-h/2,w*z,h,14); c.fill(); c.globalAlpha=1;
-  c.strokeStyle='#c0803f'; c.lineWidth=4; c.stroke(); ecrire(c,'Message',x,y-h/2+30*z,30*z,'#a0642c');
-  lignes.forEach((s,i)=>ecrire(c,s,x,y-h/2+(78+44*i)*z,38*z,LK_ENCRE)); }
+function lkMessage(c,x,y,lignes,z=1,w=500){ const h=(64+54*lignes.length)*z; c.fillStyle=LK_PAPIER; c.globalAlpha=.95; c.beginPath(); c.roundRect(x-w*z/2,y-h/2,w*z,h,14); c.fill(); c.globalAlpha=1;
+  c.strokeStyle='#c0803f'; c.lineWidth=4; c.stroke(); ecrire(c,'Message',x,y-h/2+34*z,36*z,'#a0642c');
+  lignes.forEach((s,i)=>ecrire(c,s,x,y-h/2+(90+54*i)*z,46*z,LK_ENCRE)); }
 /* Un champ : la figure pleine en vert, le contour en craie */
 function lkChamp(c,P,op=.35){ c.globalAlpha=op; c.fillStyle=LK_CHAMP; c.beginPath(); P.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.closePath(); c.fill(); c.globalAlpha=1; qdTrace(c,P,1,QD_FIG,7); }
 /* Eva, cartographe : cheveux longs, veste orange, une carte roulée à la main */
@@ -38,7 +46,7 @@ FILMS['lien']=function(outils){
         phrase:S=>{ const d=S.d('07-question'); d('Question !'); return [d('Un champ a 4 côtés de 200 mètres'),d('et 4 angles droits.'),d('Quel est son nom le plus précis ?')]; },
         reponse:S=>{ const d=S.d('07b-reponse'); d('Réponse B.'); return [d('4 côtés égaux et 4 angles droits :'),d('c’est un carré.')]; } } ],
     geste(g,T,S){ if(T>=S.sit&&T<S.e1){ T<K('01-situation',22)?g.montre():g.ouvre(); return true; } return false; },
-    dessiner(c,T,S){ S0=S;
+    dessiner(c,T,S){ S0=S; ppCss();
       if(T>=S.ap){ /* ce que tu as appris : trois messages, trois noms */
         const L=[[FR,5,'4 angles droits → rectangle',[0,1,2,3],[0,0,0,0],200],[FL,9,'4 côtés égaux → losange',[],[1,1,1,1],410],[FC,13,'les deux → carré',[0,1,2,3],[1,1,1,1],610]];
         L.forEach(([P,w,s,dr,co,y])=>{ const t=K('09-finale',w); if(T<t) return; lkChamp(c,P); qdCoins(c,P,dr,20); qdCotes(c,P,co); ecrire(c,s,700,y,46*zz(T,t),CRAIE.blanc); });
@@ -64,7 +72,7 @@ FILMS['lien']=function(outils){
       if(T>=S.pi){ /* le piège : 4 côtés égaux ne suffisent pas pour dire « carré » */
         qdBandeauPiege(c,T,S.pi); lkChamp(c,PL); qdCotes(c,PL,[1,1,1,1]);
         if(T>=K('06-piege',3)) ecrire(c,'4 côtés égaux',XT,200,54*zz(T,K('06-piege',3)),QD_COTE);
-        if(T>=K('06-piege',3)) qdTexteBarre(c,T,K('06-piege',6),'→ carré',XT,290,56,CRAIE.blanc);
+        if(T>=K('06-piege',3)) ppTexteBarre(c,T,K('06-piege',6),'→ carré',XT,290,56,CRAIE.blanc);
         if(T>=K('06-piege',12)) ecrire(c,'Pour un carré :',XT,410,50*zz(T,K('06-piege',12)),CRAIE.blanc);
         if(T>=K('06-piege',19)) ecrire(c,'4 côtés égaux',XT,490,48*zz(T,K('06-piege',19)),QD_COTE);
         if(T>=K('06-piege',23)) ecrire(c,'et 4 angles droits',XT,565,48*zz(T,K('06-piege',23)),CRAIE.ok);
