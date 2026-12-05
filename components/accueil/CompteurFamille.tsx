@@ -197,7 +197,7 @@ export function EncartsFamilleProf() {
             href="/prof/classes"
             className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-violet-700 px-5 py-2.5 font-black text-white shadow-sm hover:bg-violet-800"
           >
-            Créer ma classe <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Voir une classe exemple <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -388,7 +388,7 @@ export default function CompteurFamille({ variante }: { variante: VarianteCompte
             href="/prof/classes"
             className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-violet-700 px-4 py-2 text-sm font-black text-white shadow-sm hover:bg-violet-800"
           >
-            Créer ma classe <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Voir une classe exemple <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           {/* 21/11, Frédéric : « dans l'encart profs enlève énigmes à projeter »
               et « exemples de séances » (le Menu du jour, juste dessous, mène
