@@ -379,7 +379,10 @@ class ExpBase(AuditSynchro, MotsCales, Notion6e):
         y = (bas - 0.45) if y_rep is None else y_rep
         h = 0.0
         mobs = []
-        for ext, mob in lignes_reponse:
+        for it in lignes_reponse:
+            mob = it[1]
+            if getattr(mob, "_fixe", False):   # un dessin déjà placé (sur la figure) : on ne le range pas
+                continue
             if mob.width > XL - 0.3 - GAUCHE:
                 mob.scale_to_fit_width(XL - 0.3 - GAUCHE)
             mob.move_to(P(0, y - mob.height / 2)).align_to(P(GAUCHE, 0), LEFT)
@@ -387,8 +390,9 @@ class ExpBase(AuditSynchro, MotsCales, Notion6e):
             mobs.append(mob)
         assert y > -3.75, f"{cle} : la réponse descend trop bas ({y:.2f})"
         rep = dict(zip([id(m) for m in mobs], mobs))
-        for ext, mob in lignes_reponse:
-            self.montrer((ext, mob))
+        for it in lignes_reponse:   # (extrait, mobjet) ou (extrait, mobjet, mode)
+            ext = it[0]
+            self.montrer(it)
             for ext_c, k in croix:
                 if ext_c == ext:
                     cx = Cross(cartes[k], stroke_color=ROUGE_ERREUR, stroke_width=5).scale(0.55)
