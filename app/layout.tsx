@@ -370,7 +370,7 @@ export default function RootLayout({
           "@type": "Offer",
           name: "Prof — toutes ses classes",
           description:
-            "Toutes les classes du professeur : ses élèves entrent avec son code quand il est connecté, et pour un devoir daté. La séance en direct, le bilan, le bulletin. Sans aide par l'IA. Sans engagement.",
+            "Toutes les classes du professeur : ses élèves entrent avec son code de classe. La séance en direct, le bilan, le bulletin. Sans aide par l'IA. Sans engagement.",
           priceSpecification: {
             "@type": "UnitPriceSpecification",
             price: OFFRE.prof,

@@ -128,7 +128,7 @@ const faq = [
     q: "Si je ne m'abonne pas, mon enfant est-il limité ?",
     // ⛔ 19/11/2026 : il y a maintenant deux limites, dites ici en clair : l'aide de Ti Margo par l'IA et l'historique visible.
     // ⛔ 22/11/2026 : la réponse change avec le modèle : à l'ouverture, 10 questions par jour sans abonnement.
-    a: `À l'ouverture, sans abonnement, il a ${OFFRE.questionsGratuitesParJour} questions par jour sur tout le site. Les fiches de cours, les énigmes à projeter et les PDF restent libres. En classe, avec le code de son professeur, il n'est jamais compté. Le compte Famille ajoute les questions sans limite, votre vue à vous (bilan, compte rendu, alertes) et tout son historique.`,
+    a: `À l'ouverture, sans abonnement, il a ${OFFRE.questionsGratuitesParJour} questions par jour au coach. Les fiches de cours, les énigmes à projeter et les PDF restent libres. En classe, avec le code de son professeur, il n'est jamais compté. Le compte Famille ajoute les questions sans limite, votre vue à vous (bilan, compte rendu, alertes) et tout son historique.`,
   },
   {
     q: "Je suis enseignant — est-ce que ça change quelque chose ?",
@@ -350,7 +350,7 @@ export default function ParentsPage() {
             Votre enfant essaie chaque jour. Vous choisissez de le suivre.
           </h2>
           <p className="mx-auto mt-2 max-w-2xl text-center text-sm font-semibold text-slate-500">
-            Sans abonnement, il a {OFFRE.questionsGratuitesParJour} questions par jour.
+            À l&apos;ouverture, sans abonnement, il a {OFFRE.questionsGratuitesParJour} questions par jour au coach.
             Le compte Famille ajoute les questions sans limite, votre vue à vous et tout son historique.
           </p>
 
@@ -381,7 +381,7 @@ export default function ParentsPage() {
               <ul className="mt-4 space-y-2.5">
                 {[
                   // 22/11/2026 : le modèle du 22/11 (un seul compteur, 10 questions par jour).
-                  ["🧭", `${OFFRE.questionsGratuitesParJour} questions par jour sur tout le site, sans compte`],
+                  ["🧭", `${OFFRE.questionsGratuitesParJour} questions par jour au coach, sans compte`],
                   ["✏️", "Le coach, les exercices, le calcul rapide, les automatismes"],
                   ["📄", "Toujours libres : les fiches de cours, les énigmes à projeter, les PDF"],
                   ["🏫", "En classe, avec le code du prof : jamais compté"],

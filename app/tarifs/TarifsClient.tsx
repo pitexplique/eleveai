@@ -57,8 +57,9 @@ const FAMILLE = [
 
 const PROF = [
   "Toutes vos classes",
-  "Vos élèves entrent avec votre code quand vous êtes connecté",
-  "Un devoir daté pour la maison, sur les micros choisies",
+  // ⛔ 05/12/2026 : on n'écrit que ce qui est codé. « quand vous êtes connecté »
+  // et « un devoir daté » ne le sont pas (voir docs/ameliorations-fable-05-12.md, P1).
+  "Vos élèves entrent avec votre code de classe",
   "La séance en direct, le bilan, le bulletin à copier dans Pronote",
   "Sans aide de l'IA",
 ];
@@ -202,9 +203,9 @@ export default function TarifsClient() {
           </h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-3">
             {[
-              { titre: "Le code du prof", texte: "Avec le code de leur professeur, les élèves ne sont jamais comptés. Le code marche quand le professeur est connecté." },
+              { titre: "Le code du prof", texte: "Avec le code de leur professeur, les élèves ne sont jamais comptés." },
               { titre: "Ni compteur, ni offre", texte: "Pendant le cours, le coach ne montre aucun compteur et ne propose aucun abonnement. L'offre se lit ici, et sur l'accueil." },
-              { titre: "Deux accès séparés", texte: "Le code de classe sert en classe et pour le devoir daté. À la maison, l'élève passe par le compte Famille." },
+              { titre: "Deux accès séparés", texte: "Le code de classe sert en classe. À la maison, l'élève passe par le compte Famille." },
             ].map((b) => (
               <div key={b.titre} className="rounded-2xl bg-white p-5 ring-1 ring-teal-100">
                 <h3 className="font-black">{b.titre}</h3>

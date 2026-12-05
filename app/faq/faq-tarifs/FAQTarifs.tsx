@@ -56,7 +56,7 @@ export default function FAQTarifs() {
     },
     {
       q: "Et si je suis professeur ?",
-      a: `${PHRASE_PROF}. Vos élèves entrent avec votre code quand vous êtes connecté, et pour un devoir daté. Le compte Prof n'utilise pas l'IA.`,
+      a: `${PHRASE_PROF}. Vos élèves entrent avec votre code de classe. Le compte Prof n'utilise pas l'IA.`,
     },
     {
       q: "Mon professeur a EleveAI : est-ce gratuit pour ma classe ?",
