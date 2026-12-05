@@ -125,9 +125,9 @@ FILMS['plan']=function(outils){
       const ctr=planRd3PE(c,30,150,160,{noms:NOMS,lueurs:L,T});
       if(!enR&&T>=tDroiteQ2) rondNombreE(c,'?',470,112,40,{z:zoom(T,tDroiteQ2,.5),coul:ORANGE});
       if(enR&&T>=tCase2r){ const [a,b]=ctr(1,1), [p]=ctr(2,1); flecheRD(c,a+40,b-30,p-40,b-30,{u:entreE(T,tCase2r,tDroite2r+.2),coul:'#e8590c',lw:10}); }
-      if(enR&&T>=tDroite2r) etiquetteME(c,'à droite',ctr(2,1)[0],112,40,{z:zoom(T,tDroite2r,.45),coul:BLEU});
+      if(enR&&T>=tDroite2r) etiquetteME(c,'à droite',ctr(2,1)[0]+12,112,36,{z:zoom(T,tDroite2r,.45),coul:BLEU}); /* 05/12 : 36 px, un peu à droite : laisse la place à « au-dessus » */
       if(enR&&T>=tDessus2r){ const [a,b]=ctr(1,1); flecheRD(c,a-40,b-20,a-40,b-120,{u:entreE(T,tDessus2r,tDessus2r+.3),coul:VERT,lw:10});
-        etiquetteME(c,'au-dessus',150,112,40,{z:zoom(T,tDessus2r,.45),coul:VERT}); }
+        etiquetteME(c,'au-dessus',240,112,36,{z:zoom(T,tDessus2r,.45),coul:VERT}); } /* 05/12 (HD 2e passe) : au-dessus de la FONTAINE (sur sa flèche verte), plus de la poste */
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : les nouvelles flèches, de la poste à la boulangerie */

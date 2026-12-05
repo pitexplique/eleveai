@@ -62,7 +62,7 @@ FILMS['assemblages']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;} body.repRd4 #carte .q{font-size:44px!important;margin-bottom:6px;} body.repRd4 #pause{min-height:0;margin:0;} body.repRd4 #carte .choix{min-height:64px;margin:6px 10px;} body.repRd4 .choix b{width:62px;height:62px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;} body.repRd4 #carte .q{font-size:44px!important;line-height:1.04;margin-bottom:18px;} body.repRd4 #pause{min-height:0;margin:0;} body.repRd4 #carte .choix{min-height:64px;margin:6px 10px;} body.repRd4 .choix b{width:62px;height:62px;font-size:44px;line-height:1;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tHugo0=m0('Hugo'), tTaille0=m0('taille'), tBlocs0=m0('blocs'), tMurets0=m0('murets');
   const m1=(w,n=1)=>mot('01-cube-pave',w,n), tCube1=m1('cube'), tCarrees1=m1('carrées'), tPareilles1=m1('pareilles'), tPave1=m1('pavé'), tLong1=m1('long'), tBrique1=m1('brique');

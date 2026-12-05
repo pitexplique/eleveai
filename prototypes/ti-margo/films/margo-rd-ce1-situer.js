@@ -52,7 +52,7 @@ FILMS['situer']=function(outils){
   const fin=x=>A[x]+DUR[x];
   const apres=(clip,m,t0)=>{ for(let n=1;n<30;n++){ const t=mot(clip,m,n); if(t>t0) return t; } throw new Error(clip+' : '+m); };
 
-  poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
+  poserClasse().pot.visible=false; const tab=poserTableau({L:4.4,H:3,x:0,y:4.55}); /* 05/12 : la plante du décor dépassait derrière la carte (comme au lot 3) */
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
   const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
 

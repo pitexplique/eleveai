@@ -78,7 +78,7 @@ FILMS['tracer']=function(outils){
     if(T>=tTracer0) pointRD(c,330,480,{r:18,coul:'#c92a2a',z:zoom(T,tTracer0,.5)});
     regleRD(c,330,560,PAS,{n:7,z:T>=tTracer0?1:0});
     crayonRd11E(c,880,420,1.1,-2.4);
-    if(T>=tSept0) etiquetteME(c,`7${NBSP}cm`,620,300,80,{z:zoom(T,tSept0,.45),coul:ROSE,lueur:1});
+    if(T>=tSept0) etiquetteME(c,`7${NBSP}cm`,580,300,80,{z:zoom(T,tSept0,.45),coul:ROSE,lueur:1}); /* 05/12 : 40 px à gauche (cachait le haut du crayon) */
     tab.maj();
   }
 

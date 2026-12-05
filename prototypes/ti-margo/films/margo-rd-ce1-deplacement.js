@@ -41,7 +41,7 @@ FILMS['deplacement']=function(outils){
   function grille(c){ c.fillStyle='#f1f3f5'; c.fillRect(0,0,1056,720);
     return quadrillageRD(c,G,{fond:'#fff9db',trait:'#868e96',lettres:false,nombres:false}); }
   function depart(c,R){ const [x,y]=R.caseXY(0,1); c.strokeStyle=VERT; c.lineWidth=6; c.setLineDash([12,8]); c.strokeRect(x-G.s*.42,y-G.s*.42,G.s*.84,G.s*.84); c.setLineDash([]);
-    ecrire(c,'départ',x+18,G.y+G.rows*G.s+44,48,VERT); }
+    ecrire(c,'départ',x+2,G.y+G.rows*G.s+44,48,VERT); }
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : → → → puis ← */
@@ -62,21 +62,26 @@ FILMS['deplacement']=function(outils){
     const enR=T>=r; depart(c,R);
     /* les places A, B, C */
     Object.entries(PL).forEach(([l,[i,j]])=>{ const [x,y]=R.caseXY(i,j), t={A:tAQ,B:tBQ,C:tCQ}[l];
-      if(T>=t) rondNombreE(c,l,x+G.s*.3,y-G.s*.3,36,{z:zoom(T,t,.5),coul:enR&&l==='A'&&T>=tA?VERT:'#e8590c'}); });
+      /* 05/12 (HD 2e passe) : B un peu plus bas (les roues du robot arrivé en A ne le touchent plus) ; A glisse dans le coin quand le robot y monte */
+      let dx=.3, dy=l==='B'?-.15:-.3, r0=36;
+      if(l==='A'&&enR&&T>=tUn2R){ const u=douxE(entreE(T,tUn2R,tUn2R+.4)); dx=.3+(64/G.s-.3)*u; dy=-.3+(-66/G.s+.3)*u; r0=36-8*u; }
+      if(T>=t) rondNombreE(c,l,x+G.s*dx,y+G.s*dy,r0,{z:zoom(T,t,.5),coul:enR&&l==='A'&&T>=tA?VERT:'#e8590c'}); });
     /* le programme : → → ↑ */
     [[tDeuxQ,'d'],[tDroiteQ,'d'],[tHautQ,'h']].forEach(([t,d],k)=>{ if(T>=t) carteFlecheRD(c,830,170+k*165,120,d,{z:zoom(T,t,.4),
       lueur:enR&&T>=[tUnR,tDeuxR,tUn2R][k]&&T<[tUnR,tDeuxR,tUn2R][k]+.8?1:0}); });
     const pas=enR?[[tUnR,1,0],[tDeuxR,1,0],[tUn2R,0,1]]:[];
     const [i,j]=pasRd7E(T,0,1,pas), [x,y]=R.caseXY(i,j);
     if(enR&&T>=tUnR){ const [x0,y0]=R.caseXY(0,1), [x2,y2]=R.caseXY(2,1);
-      flecheRD(c,x0+30,y0+40,x0+30+(x2-x0)*entreE(T,tUnR,tDeuxR+.3),y0+40,{coul:BLEU,lw:8});
-      if(T>=tUn2R){ const [,y3]=R.caseXY(2,2); flecheRD(c,x2-40,y2-10,x2-40,y2-10+(y3-y2)*entreE(T,tUn2R,tUn2R+.4),{coul:BLEU,lw:8}); } }
+      /* 05/12 : la montée part du BOUT de la flèche (même x, même y : les deux traits se raccordent) */
+      flecheRD(c,x0-40,y0+40,x0-40+(x2-x0)*entreE(T,tUnR,tDeuxR+.3),y0+40,{coul:BLEU,lw:8});
+      if(T>=tUn2R){ const [,y3]=R.caseXY(2,2); flecheRD(c,x2-40,y2+40,x2-40,y2+40+(y3-y2)*entreE(T,tUn2R,tUn2R+.4),{coul:BLEU,lw:8}); } }
     const bip=enR&&T>=tBipR?Math.abs(Math.sin((T-tBipR)*9)):0;
     robotRd7E(c,x,y,G.s*1.12,{lueur:enR&&T>=tBipR?1:0,bip});
     /* 05/12 : le comptage écrit sur le tapis, au mot de la voix : « un, deux » vers la droite, puis « un » vers le haut */
     if(enR){ const pn={coul:ROSE,fond:'rgba(255,255,255,.95)'};
-      [[tUnR,1,'1'],[tDeuxR,2,'2']].forEach(([t,i,s])=>{ if(T>=t){ const [xn,yn]=R.caseXY(i,1); rondNombreE(c,s,xn,yn+G.s*.12,24,{...pn,z:zoom(T,t,.5)}); } });
-      if(T>=tUn2R){ const [xn,yn]=R.caseXY(2,1); rondNombreE(c,'1',xn-G.s*.32-30,yn-G.s*.5,24,{...pn,z:zoom(T,tUn2R,.5)}); } }
+      /* 05/12 (HD 2e passe) : « 1 », « 2 » SOUS le quadrillage (plus jamais sur le robot) ; le « 1 » de la montée à gauche de la flèche, hors du robot */
+      [[tUnR,1,'1'],[tDeuxR,2,'2']].forEach(([t,i,s])=>{ if(T>=t){ const [xn]=R.caseXY(i,1); rondNombreE(c,s,xn,G.y+G.rows*G.s+30,22,{...pn,z:zoom(T,t,.5)}); } });
+      if(T>=tUn2R){ const [xn,yn]=R.caseXY(2,1); rondNombreE(c,'1',xn-80,yn-G.s*.5,24,{...pn,z:zoom(T,tUn2R,.5)}); } }
     if(!enR&&T>=tOuQ) rondNombreE(c,'?',528,80,52,{z:zoom(T,tOuQ,.5),coul:ORANGE});
     if(enR&&T>=tBipR) ecrire(c,`Bip bip${NBSP}!`,528,85,64*zoom(T,tBipR,.4),ROSE);
     tab.maj();

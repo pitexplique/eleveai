@@ -128,8 +128,8 @@ FILMS['cases-noeuds']=function(outils){
       const k=T<tC3[1]?(T>=tLigne3?1:0):(T<tC3[2]?1:(T<tC3[3]?2:3));
       quadrillageRD(c,G,{...TOILE,ligne:k>=1&&T<tEgale3?{j:3-(k-1),u:1}:null});
       [tC3[0],tC3[2],tC3[3]].forEach((t,j)=>{ if(T>=t) ecrire(c,'5',G.x+G.s*5+50,G.y+G.s*(j+.5),56*zoom(T,t,.4),ROSE); });
-      if(T>=tTroisL3) etiquetteME(c,'3 lignes',G.x-110,G.y+G.s*1.5,40,{z:zoom(T,tTroisL3,.45),coul:BLEU});
-      eq(c,[[tC3[1],'5'],[tPlus3[0],'+'],[tC3[2],'5'],[tPlus3[1],'+'],[tC3[3],'5'],[tEgale3,'='],[tQuinze3,'15',ROSE]],330,620,66,T);
+      if(T>=tTroisL3) etiquetteME(c,'3 lignes',G.x-95,G.y+G.s*1.5,36,{z:zoom(T,tTroisL3,.45),coul:BLEU}); /* 05/12 : décollée du cadre */
+      eq(c,[[tC3[1],'5'],[tPlus3[0],'+'],[tC3[2],'5'],[tPlus3[1],'+'],[tC3[3],'5'],[tEgale3,'='],[tQuinze3,'15',ROSE]],330,606,66,T); /* 05/12 : 14 px plus haut (touchait le bas du tableau) */
       tab.maj(); return; }
 
     if(T>=ca){ /* la case, puis le nœud */

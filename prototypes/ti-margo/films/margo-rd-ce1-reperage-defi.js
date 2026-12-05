@@ -71,7 +71,7 @@ FILMS['reperage-defi']=function(outils){
        sur fond clair, dessinées en dernier (jamais cachées) ; B devient l'étiquette du sac */
     const kPion=enR?1-douxE(entreE(T,tTrouveR-.1,tTrouveR+.35)):1;
     const [i,j]=pasRd8E(T,0,1,pas), [x,y]=R.caseXY(i,j); if(kPion>0) pionMargoRd8E(c,x,y,G.s*1.25*kPion);
-    if(enR&&T>=tTrouveR){ const [bx,by]=R.caseXY(2,3); sacBillesRd8E(c,bx,by-10,G.s*.95*Math.min(1.05,zoom(T,tTrouveR,.4)),{lueur:1}); }
+    if(enR&&T>=tTrouveR){ const [bx,by]=R.caseXY(2,3); sacBillesRd8E(c,bx,by-2,G.s*.88*Math.min(1.05,zoom(T,tTrouveR,.4)),{lueur:1}); } /* 05/12 : 8 px plus bas, un peu plus petit (les billes ne touchent plus le trait du haut) */
     Object.entries(PL).forEach(([l,[i,j]])=>{ const [x,y]=R.caseXY(i,j), t={A:tAQ,B:tBQ,C:tCQ}[l];
             if(T>=t) rondNombreE(c,l,x,y,30,{z:zoom(T,t,.5),coul:enR&&l==='B'&&T>=tB?VERT:'#e8590c',fond:'#fff9db'}); });
     if(enR){ c.font='800 64px "Segoe UI"'; [[tTroisR,'3',BLEU],[tMoinsR,'−'],[tUnR,'1',BLEU],[tDeuxR,'='],[tDeuxR,'2',ROSE]].reduce((xx,[t,s,co])=>{ const w=c.measureText(s).width;

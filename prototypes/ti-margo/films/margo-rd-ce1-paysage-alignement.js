@@ -110,8 +110,8 @@ FILMS['alignement']=function(outils){
   /* 04 : les piquets (bases), la ficelle et les trois places */
   const K1=[60,640], K2=[230,540], dK=[K2[0]-K1[0],K2[1]-K1[1]], FIN_F=[K1[0]+dK[0]*2.3,K1[1]+dK[1]*2.3];
   const QC=[K1[0]+dK[0]*1.95,K1[1]+dK[1]*1.95], QA=[230,370], QB=[420,545], LET=[[230,302],[420,615],[QC[0]-72,QC[1]-6]];
-  /* 05 : trois groupes de trois points, en pente douce */
-  const GR=[[[110,190],[270,145],[430,100]],[[110,410],[270,345],[430,320]],[[110,640],[270,530],[430,595]]];
+  /* 05 : trois groupes de trois points, en pente douce (05/12 : le point du milieu de B 15 px plus haut, l'écart se voit projeté ; la mini du choix B suit) */
+  const GR=[[[110,190],[270,145],[430,100]],[[110,410],[270,330],[430,320]],[[110,640],[270,530],[430,595]]];
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=ap){ /* ce que tu as appris (sur l'ardoise) */

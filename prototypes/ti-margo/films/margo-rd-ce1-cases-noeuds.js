@@ -44,7 +44,7 @@ FILMS['cases-noeuds']=function(outils){
     if(T>=com){ /* à toi : trois lignes de trois cases */
       const H={x:330,y:150,s:155,cols:3,rows:3}; cahierRd5E(c,H,{z:zoom(T,tTroisC-.2,.4)});
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,160,70,64*zoom(T,tToiC,.4),ROSE);
-      if(T>=tLignesC) etiquetteME(c,'3 lignes',170,380,56,{z:zoom(T,tLignesC,.45),coul:BLEU});
+      if(T>=tLignesC) etiquetteME(c,'3 lignes',128,380,48,{z:zoom(T,tLignesC,.45),coul:BLEU}); /* 05/12 (HD 2e passe) : plus à gauche, plus petite : ne couvre plus la spirale ni la marge */
       if(T>=tCasesC) etiquetteME(c,'3 cases',562,670,56,{z:zoom(T,tCasesC,.45),coul:BLEU});
       if(T>=tCombienC) rondNombreE(c,'?',930,380,62,{z:zoom(T,tCombienC,.5),coul:ORANGE});
       tab.maj(); return; }
