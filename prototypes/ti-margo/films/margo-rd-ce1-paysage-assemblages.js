@@ -116,9 +116,11 @@ FILMS['assemblages']=function(outils){
     if(T>=et){ /* compter étage par étage : 2, 4, 6 */
       atelierRd4PE(c,T); const cubes=[]; for(let j=0;j<3;j++) for(let i=0;i<2;i++) cubes.push([i,j,BOIS]);
       const tt=[tDeux3,tQuatre3,tSix3];
-      cubesRD(c,360,610,140,cubes,{lueurs:cubes.map(([i,j])=>T>=tt[j]&&T<(tt[j+1]??1e9)?1:0)});
-      tt.forEach((t,j)=>{ if(T>=t) etiquetteME(c,String(2*(j+1)),760,610-140*j-70,60,{z:zoom(T,t,.45),coul:ROSE}); });
-      if(T>=tEtage3) etiquetteME(c,'étage par étage',528,108,44,{z:zoom(T,tEtage3,.45),coul:BLEU}); /* 05/12 (HD 4e passe) : plus haut et un peu plus petite, ≈ 20 px au-dessus de la tour */
+      /* 05/12 (HD 5e passe) : cubes 130 px (au lieu de 140), tour 10 px à droite ; « étage par étage » 40 px à y 120 :
+         haut de la tour à y ≈ 181, étiquette de 89 à 151 → ≈ 30 px au-dessus de la tour, ≈ 27 px sous le haut du tableau */
+      cubesRD(c,370,610,130,cubes,{lueurs:cubes.map(([i,j])=>T>=tt[j]&&T<(tt[j+1]??1e9)?1:0)});
+      tt.forEach((t,j)=>{ if(T>=t) etiquetteME(c,String(2*(j+1)),760,610-130*j-65,60,{z:zoom(T,t,.45),coul:ROSE}); });
+      if(T>=tEtage3) etiquetteME(c,'étage par étage',528,120,40,{z:zoom(T,tEtage3,.45),coul:BLEU});
       tab.maj(); return; }
 
     if(T>=mo){ /* copier un modèle : le bas d'abord (1, 2, 3), puis le cube du dessus */

@@ -39,14 +39,14 @@ FILMS['coordonnees']=function(outils){
 
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* à toi : l'étoile en B4 */
-      mer(c); const R=quadrillageRD(c,G,{fond:'#d0ebff',trait:'#1864ab'});
+      /* 05/12 (HD 5e passe) : grille 56 px à gauche dans le seul commentaire (après la coupe) ; à droite, une colonne :
+         « À toi ! » 54 px en haut (loin du « 5 »), « colonne », « ligne » 40 px centrés à 938 : ≈ 21 px de l'ombre de la grille et du cadre */
+      mer(c); const R=quadrillageRD(c,{...G,x:G.x-56},{fond:'#d0ebff',trait:'#1864ab'});
       const [x,y]=R.caseXY(1,4); if(T>=tEtoileC-.2) etoileRd6E(c,x,y,48*Math.min(1.15,zoom(T,tEtoileC-.2,.4)));
-      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,112,52,46*zoom(T,tToiC,.4),ROSE); /* 05/12 (HD 4e passe) : ≈ 30 px du cadre */
-      /* 04/12 relecture HD : le numéro au-dessus, le mot en plus grand, loin du bord */
-      /* 05/12 (HD 4e passe) : « colonne », « ligne » en 30 px, centrés à 958 : ≈ 27 px du cadre, ≈ 19 px de la grille */
-      if(T>=tColC){ rondNombreE(c,'1',958,175,30,{z:zoom(T,tColC,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'colonne',958,245,30,{z:zoom(T,tColC,.45),coul:'#e8590c'}); }
-      if(T>=tLigneC){ rondNombreE(c,'2',958,335,30,{z:zoom(T,tLigneC,.5),coul:BLEU,fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'ligne',958,405,30,{z:zoom(T,tLigneC,.45),coul:BLEU}); }
-      if(T>=tEtoileC) rondNombreE(c,'?',960,540,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
+      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,938,72,54*zoom(T,tToiC,.4),ROSE);
+      if(T>=tColC){ rondNombreE(c,'1',938,165,30,{z:zoom(T,tColC,.5),coul:'#e8590c',fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'colonne',938,245,40,{z:zoom(T,tColC,.45),coul:'#e8590c'}); }
+      if(T>=tLigneC){ rondNombreE(c,'2',938,335,30,{z:zoom(T,tLigneC,.5),coul:BLEU,fond:'rgba(255,255,255,.95)'}); etiquetteME(c,'ligne',938,415,40,{z:zoom(T,tLigneC,.45),coul:BLEU}); }
+      if(T>=tEtoileC) rondNombreE(c,'?',938,540,58,{z:zoom(T,tEtoileC,.5),coul:ORANGE});
       tab.maj(); return; }
 
     mer(c); const enR=T>=r;
