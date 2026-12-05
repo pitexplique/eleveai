@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype lycée — Primitives et intégrales (Terminale spé)</title>
+<!--
+  PROTOTYPE DE STYLE POUR LE LYCÉE — 05/12/2026 (Fable, à la demande de Frédéric).
+  Ce n'est PAS une vidéo rendue : une page animée, pour juger le STYLE avant
+  toute série.
+  Le style proposé (« Ti Margo aux trois âges ») :
+    · pas de dessin animé : un carnet d'ingénieur, papier quadrillé clair, encre
+      bleue, un seul accent orange ;
+    · le fil « Les maths des métiers » : ici une technicienne de l'eau ;
+    · Ti Margo devient une SIGNATURE : un margouillat posé sur le mur, immobile,
+      qui ne bouge qu'à l'instant clé (ici : « l'arrivée moins le départ »).
+  Règles reprises : la page s'ouvre EN PAUSE (c'est Frédéric qui appuie) ; une
+  question-pause avec compte à rebours de 5 s ; « Ce que tu as appris » en haut
+  et centré ; la phrase de fin ; chaque nombre dit est écrit à l'écran.
+  Le texte du bandeau du bas est un BROUILLON de voix, à valider à deux.
+-->
+<style>
+  :root { --papier:#f7f3e8; --encre:#1f3a67; --accent:#e2711d; --gris:#6b7890; --vert:#5b8c3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#e9e4d6; color:var(--encre); font-family: "Segoe UI", system-ui, sans-serif; }
+  .cadre { max-width:1280px; margin:0 auto; padding:12px; }
+  svg { display:block; width:100%; height:auto; background:var(--papier); border:2px solid var(--encre); border-radius:6px; }
+  .barre { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:10px; }
+  button { font:inherit; font-weight:800; min-height:44px; padding:8px 16px; border:2px solid var(--encre); border-radius:6px; background:#fff; color:var(--encre); cursor:pointer; }
+  button.principal { background:var(--encre); color:#fff; min-width:130px; }
+  button.scene { padding:6px 12px; font-weight:700; }
+  button.scene[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  input[type=range] { flex:1; min-width:200px; accent-color:var(--accent); }
+  .temps { font-variant-numeric: tabular-nums; font-weight:700; min-width:92px; text-align:right; }
+  .note { margin:10px 2px 0; font-size:14px; color:#4a556b; line-height:1.5; }
+  text { font-family: "Segoe UI", system-ui, sans-serif; fill:var(--encre); }
+  .maths { font-family: Cambria, "Times New Roman", serif; }
+</style>
+</head>
+<body>
+<div class="cadre">
+<svg id="scene" viewBox="0 0 1280 720" role="img" aria-label="Animation : primitives et intégrales, le volume d'eau pompé en six heures">
+  <defs>
+    <pattern id="carreaux" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#1f3a67" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <pattern id="grands" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0V100" fill="none" stroke="#1f3a67" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+    <clipPath id="sousCourbe"><path id="clipAire" d=""/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="url(#carreaux)"/>
+  <rect width="1280" height="720" fill="url(#grands)"/>
+
+  <!-- Bandeau du haut : le métier, la notion, la ceinture (sans légende) -->
+  <text x="40" y="44" font-size="20" font-weight="800" letter-spacing="3">LES MATHS DES MÉTIERS</text>
+  <text x="40" y="72" font-size="18" fill="#6b7890">Technicienne de l'eau · Primitives et intégrales · Terminale spé</text>
+  <rect x="1150" y="28" width="90" height="16" rx="3" fill="#7a4a21"/>
+  <rect x="1188" y="24" width="14" height="24" rx="2" fill="#5c3716"/>
+
+  <!-- LE GRAPHIQUE : le débit de la pompe -->
+  <g id="graphe">
+    <line x1="140" y1="560" x2="790" y2="560" stroke="#1f3a67" stroke-width="2.5"/>
+    <line x1="140" y1="560" x2="140" y2="150" stroke="#1f3a67" stroke-width="2.5"/>
+    <path d="M790 560l-12 -6v12z M140 150l-6 12h12z" fill="#1f3a67"/>
+    <g font-size="18" fill="#6b7890" text-anchor="middle">
+      <text x="140" y="588">0</text><text x="240" y="588">1</text><text x="340" y="588">2</text><text x="440" y="588">3</text>
+      <text x="540" y="588">4</text><text x="640" y="588">5</text><text x="740" y="588">6</text>
+    </g>
+    <g font-size="18" fill="#6b7890" text-anchor="end">
+      <text x="128" y="446">3</text><text x="128" y="326">6</text><text x="128" y="206">9</text>
+    </g>
+    <text x="790" y="612" font-size="18" text-anchor="end" fill="#6b7890">temps t (en heures)</text>
+    <text x="150" y="140" font-size="18" fill="#6b7890">débit (en m³ par heure)</text>
+    <g id="rectangles"></g>
+    <path id="aire" d="" fill="#e2711d" fill-opacity="0.22"/>
+    <path id="courbe" d="" fill="none" stroke="#1f3a67" stroke-width="4" stroke-linecap="round"/>
+    <text id="nomCourbe" class="maths" x="470" y="182" font-size="26" font-style="italic" opacity="0">f(t) = 6t − t²</text>
+    <text id="etiquetteAire" x="440" y="430" font-size="24" font-weight="800" text-anchor="middle" fill="#b4530f" opacity="0">volume = aire</text>
+  </g>
+
+  <!-- LA COLONNE DE DROITE : l'écriture -->
+  <g id="colonne">
+    <g id="blocQuestion" opacity="0">
+      <text x="840" y="190" font-size="26" font-weight="800">La pompe tourne 6 heures.</text>
+      <text x="840" y="228" font-size="24">Son débit monte, puis redescend.</text>
+      <text x="840" y="282" font-size="26" font-weight="800" fill="#b4530f">Combien d'eau à midi ?</text>
+    </g>
+    <g id="blocTranches" opacity="0">
+      <text x="840" y="190" font-size="24">Pendant une tranche de temps :</text>
+      <text x="840" y="232" font-size="28" font-weight="800">débit × durée = volume</text>
+      <text x="840" y="278" font-size="22" fill="#6b7890">C'est l'aire d'un rectangle.</text>
+      <text id="compteTranches" x="840" y="336" font-size="26" font-weight="800" fill="#b4530f">6 tranches</text>
+      <text id="sommeTranches" x="840" y="372" font-size="22">somme ≈ 35 m³</text>
+    </g>
+    <g id="blocIntegrale" opacity="0">
+      <text x="840" y="190" font-size="24">Une infinité de tranches très fines :</text>
+      <g class="maths" font-size="44">
+        <text x="846" y="290" font-size="78">∫</text>
+        <text x="880" y="232" font-size="24">6</text>
+        <text x="868" y="312" font-size="24">0</text>
+        <text x="904" y="278">(6t − t²) dt</text>
+      </g>
+      <text x="840" y="356" font-size="22" fill="#6b7890">« intégrale de 0 à 6 »</text>
+    </g>
+    <g id="blocPrimitive" opacity="0">
+      <text x="840" y="190" font-size="24">On remonte : quelle fonction F</text>
+      <text x="840" y="222" font-size="24">a pour dérivée 6t − t² ?</text>
+      <text id="ligneF" class="maths" x="840" y="290" font-size="40" font-style="italic" opacity="0">F(t) = 3t² − t³/3</text>
+      <text id="ligneFprime" class="maths" x="840" y="340" font-size="28" font-style="italic" fill="#5b8c3a" opacity="0">F′(t) = 6t − t²  ✓</text>
+      <text id="motPrimitive" x="840" y="392" font-size="24" font-weight="800" fill="#b4530f" opacity="0">F est une primitive de f.</text>
+    </g>
+    <g id="blocQcm" opacity="0">
+      <text x="840" y="176" font-size="22" font-weight="800" letter-spacing="2" fill="#b4530f">PAUSE · À TOI</text>
+      <text x="840" y="214" font-size="26" font-weight="800">Le volume vaut…</text>
+      <g id="choixA"><rect x="840" y="236" width="380" height="58" rx="8" fill="#fff" stroke="#1f3a67" stroke-width="2.5"/>
+        <text x="862" y="274" font-size="26" font-weight="800">A</text><text class="maths" x="906" y="275" font-size="30" font-style="italic">F(6) − F(0)</text></g>
+      <g id="choixB"><rect x="840" y="306" width="380" height="58" rx="8" fill="#fff" stroke="#1f3a67" stroke-width="2.5"/>
+        <text x="862" y="344" font-size="26" font-weight="800">B</text><text class="maths" x="906" y="345" font-size="30" font-style="italic">F(0) − F(6)</text></g>
+      <g id="choixC"><rect x="840" y="376" width="380" height="58" rx="8" fill="#fff" stroke="#1f3a67" stroke-width="2.5"/>
+        <text x="862" y="414" font-size="26" font-weight="800">C</text><text class="maths" x="906" y="415" font-size="30" font-style="italic">F(6) + F(0)</text></g>
+      <rect x="840" y="450" width="380" height="10" rx="5" fill="#1f3a67" fill-opacity="0.15"/>
+      <rect id="rebours" x="840" y="450" width="380" height="10" rx="5" fill="#e2711d"/>
+      <text id="regle" x="840" y="500" font-size="26" font-weight="800" fill="#5b8c3a" opacity="0">L'arrivée moins le départ.</text>
+    </g>
+    <g id="blocCalcul" opacity="0">
+      <text id="calc1" class="maths" x="840" y="196" font-size="30" font-style="italic" opacity="0">F(6) = 3 × 36 − 216 ÷ 3</text>
+      <text id="calc2" class="maths" x="840" y="240" font-size="30" font-style="italic" opacity="0">F(6) = 108 − 72 = 36</text>
+      <text id="calc3" class="maths" x="840" y="284" font-size="30" font-style="italic" opacity="0">F(0) = 0</text>
+      <text id="calc4" x="840" y="340" font-size="32" font-weight="800" fill="#b4530f" opacity="0">Volume = 36 m³</text>
+      <!-- le réservoir qui se remplit -->
+      <rect x="1040" y="380" width="150" height="180" rx="6" fill="#fff" stroke="#1f3a67" stroke-width="3"/>
+      <rect id="eau" x="1043" y="557" width="144" height="0" fill="#3b82c4" fill-opacity="0.55"/>
+      <text id="niveau" x="1115" y="596" font-size="22" font-weight="800" text-anchor="middle">0 m³</text>
+      <text x="840" y="470" font-size="22" fill="#6b7890">Le réservoir</text>
+      <text x="840" y="498" font-size="22" fill="#6b7890">a reçu 36 m³.</text>
+    </g>
+  </g>
+
+  <!-- LE BILAN : « Ce que tu as appris », en haut et centré -->
+  <g id="bilan" opacity="0">
+    <rect x="0" y="0" width="1280" height="720" fill="#f7f3e8"/>
+    <rect width="1280" height="720" fill="url(#carreaux)"/>
+    <text x="640" y="130" font-size="44" font-weight="800" text-anchor="middle">Ce que tu as appris</text>
+    <line x1="460" y1="150" x2="820" y2="150" stroke="#e2711d" stroke-width="5" stroke-linecap="round"/>
+    <text x="640" y="270" font-size="32" text-anchor="middle">Intégrer, c'est additionner des tranches.</text>
+    <text x="640" y="330" font-size="32" text-anchor="middle">Une primitive fait le calcul d'un seul coup :</text>
+    <text class="maths" x="640" y="430" font-size="56" font-style="italic" text-anchor="middle" fill="#b4530f">F(b) − F(a)</text>
+    <text x="640" y="600" font-size="30" font-weight="800" text-anchor="middle">eleveai.fr ou YouTube @eleveai974</text>
+  </g>
+
+  <!-- LE MARGOUILLAT SUR LE MUR : la signature. Immobile, sauf à l'instant clé. -->
+  <g id="margouillat" transform="translate(1215,118) rotate(-25)">
+    <g id="corps" fill="#7f9a4a" stroke="#4d6327" stroke-width="2" stroke-linejoin="round">
+      <path id="queue" d="M-18 0 C-44 -4 -58 10 -76 2" fill="none" stroke="#6f8a3e" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-14 -9 L-26 -22 M-26 -22 l-6 -2 M-26 -22 l-1 -7 M-26 -22 l5 -5" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-14 9 L-26 22 M-26 22 l-6 2 M-26 22 l-1 7 M-26 22 l5 5" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M12 -9 L22 -22 M22 -22 l6 -3 M22 -22 l0 -7 M22 -22 l-6 -4" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M12 9 L22 22 M22 22 l6 3 M22 22 l0 7 M22 22 l-6 4" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="0" cy="0" rx="22" ry="10"/>
+      <ellipse cx="30" cy="0" rx="13" ry="9.5"/>
+    </g>
+    <circle cx="35" cy="-5.5" r="2.6" fill="#1d1c16"/><circle cx="35" cy="5.5" r="2.6" fill="#1d1c16"/>
+  </g>
+
+  <!-- Le bandeau du bas : le brouillon de la voix -->
+  <rect x="0" y="640" width="1280" height="80" fill="#1f3a67"/>
+  <text id="voix" x="640" y="690" font-size="25" text-anchor="middle" style="fill:#fff"></text>
+  <!-- L'écran de départ : la page s'ouvre en pause -->
+  <g id="depart">
+    <rect width="1280" height="640" fill="#f7f3e8" fill-opacity="0.9"/>
+    <text x="640" y="300" font-size="46" font-weight="800" text-anchor="middle">Primitives et intégrales</text>
+    <text x="640" y="350" font-size="26" text-anchor="middle" fill="#6b7890">Prototype du style lycée · 1 min 24</text>
+    <text x="640" y="420" font-size="24" text-anchor="middle" fill="#b4530f">Appuie sur « ▶ Lire » sous l'image.</text>
+  </g>
+</svg>
+
+<div class="barre">
+  <button id="lire" class="principal" type="button">▶ Lire</button>
+  <input id="curseur" type="range" min="0" max="84" step="0.05" value="0" aria-label="Position dans l'animation">
+  <span class="temps" id="temps">0:00 / 1:24</span>
+</div>
+<div class="barre" id="scenes" aria-label="Aller à une scène"></div>
+<p class="note">
+  <b>Prototype de style, pas une vidéo rendue.</b> Le texte du bandeau bleu est un brouillon de voix, à valider à deux.
+  Le margouillat, en haut à droite, ne bouge qu'une fois : pendant la question-pause.
+</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DUREE = 84;
+  // Les scènes : début, titre du bouton, brouillon de voix.
+  var SCENES = [
+    { t: 0,  nom: "1 · Le problème", voix: "Station de pompage. Le débit monte, puis redescend. À midi, combien d'eau dans le réservoir ?" },
+    { t: 9,  nom: "2 · Les tranches", voix: "Sur une tranche de temps, débit × durée = volume. Plus les tranches sont fines, plus l'escalier colle à la courbe." },
+    { t: 22, nom: "3 · L'intégrale", voix: "Le volume, c'est l'aire sous la courbe : l'intégrale de 0 à 6 de 6t − t²." },
+    { t: 32, nom: "4 · La primitive", voix: "Pour la calculer, on remonte : F(t) = 3t² − t³/3 a pour dérivée 6t − t². C'est une primitive." },
+    { t: 46, nom: "5 · À toi", voix: "Pause. Le volume vaut : A, F(6) − F(0) ; B, F(0) − F(6) ; C, F(6) + F(0) ?" },
+    { t: 60, nom: "6 · Le calcul", voix: "F(6) = 108 − 72 = 36, et F(0) = 0. Le réservoir a reçu 36 m³." },
+    { t: 72, nom: "7 · Le bilan", voix: "Intégrer, c'est additionner des tranches. Une primitive fait le calcul d'un coup : F(b) − F(a)." }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var X = function (t) { return 140 + 100 * t; };       // 1 h = 100 unités
+  var Y = function (d) { return 560 - 40 * d; };        // 1 m³/h = 40 unités
+  var f = function (t) { return 6 * t - t * t; };
+  var F = function (t) { return 3 * t * t - t * t * t / 3; };
+  var borne = function (v) { return Math.max(0, Math.min(1, v)); };
+  var prog = function (t, a, b) { return borne((t - a) / (b - a)); };
+  var doux = function (p) { return p * p * (3 - 2 * p); };
+  var entre = function (t, a, b, fondu) {             // opacité : visible de a à b
+    fondu = fondu || 0.6;
+    return Math.min(prog(t, a, a + fondu), 1 - prog(t, b - fondu, b));
+  };
+
+  // La courbe et l'aire jusqu'à l'abscisse tMax.
+  function cheminCourbe(tMax) {
+    var d = "", n = 60;
+    for (var i = 0; i <= n; i++) {
+      var t = tMax * i / n;
+      d += (i ? "L" : "M") + X(t).toFixed(1) + " " + Y(f(t)).toFixed(1);
+    }
+    return d;
+  }
+  function cheminAire(tMax) {
+    if (tMax <= 0) return "";
+    return cheminCourbe(tMax) + "L" + X(tMax).toFixed(1) + " 560L140 560Z";
+  }
+  // Les rectangles (valeur au milieu de chaque tranche).
+  var rectsG = $("rectangles"), nActuel = 0;
+  function dessinerRectangles(n, opacite) {
+    if (n !== nActuel) {
+      nActuel = n;
+      var h = "", pas = 6 / n;
+      for (var i = 0; i < n; i++) {
+        var a = i * pas, v = f(a + pas / 2);
+        h += '<rect x="' + X(a).toFixed(1) + '" y="' + Y(v).toFixed(1) + '" width="' + (100 * pas).toFixed(1) +
+             '" height="' + (40 * v).toFixed(1) + '" fill="#e2711d" fill-opacity="0.2" stroke="#b4530f" stroke-width="1.5"/>';
+      }
+      rectsG.innerHTML = h;
+    }
+    rectsG.setAttribute("opacity", opacite);
+  }
+  function sommeMilieux(n) {
+    var s = 0, pas = 6 / n;
+    for (var i = 0; i < n; i++) s += f((i + 0.5) * pas) * pas;
+    return s;
+  }
+  var frNombre = function (v, dec) { return v.toFixed(dec).replace(".", ","); };
+
+  // ── Le rendu : tout dépend de t (on peut donc déplacer le curseur) ──────────
+  function rendre(t) {
+    $("depart").setAttribute("opacity", t <= 0.01 ? 1 : 0);
+
+    // 1 · la courbe se trace
+    var trace = doux(prog(t, 1, 6));
+    $("courbe").setAttribute("d", trace > 0 ? cheminCourbe(6 * trace) : "");
+    $("nomCourbe").setAttribute("opacity", prog(t, 5.5, 6.5));
+    $("blocQuestion").setAttribute("opacity", entre(t, 0.5, 9));
+
+    // 2 · les tranches : 6, puis 12, puis 24
+    var n = t < 13.5 ? 6 : t < 17.5 ? 12 : 24;
+    var opR = entre(t, 9.5, 24, 1);
+    dessinerRectangles(n, opR);
+    $("blocTranches").setAttribute("opacity", entre(t, 9, 22));
+    $("compteTranches").textContent = n + " tranches";
+    $("sommeTranches").textContent = "somme ≈ " + frNombre(sommeMilieux(n), 2) + " m³";
+
+    // 3 · l'aire sous la courbe
+    var opA = t < 22 ? 0 : t < 60 ? prog(t, 22, 24) : 1;
+    $("aire").setAttribute("opacity", opA);
+    $("aire").setAttribute("d", t < 60 ? cheminAire(6) : cheminAire(6 * doux(prog(t, 60.5, 69))));
+    $("etiquetteAire").setAttribute("opacity", entre(t, 24, 46));
+    $("blocIntegrale").setAttribute("opacity", entre(t, 22, 32));
+
+    // 4 · la primitive
+    $("blocPrimitive").setAttribute("opacity", entre(t, 32, 46));
+    $("ligneF").setAttribute("opacity", prog(t, 36, 37));
+    $("ligneFprime").setAttribute("opacity", prog(t, 39.5, 40.5));
+    $("motPrimitive").setAttribute("opacity", prog(t, 42, 43));
+
+    // 5 · la question-pause : 5 s de compte à rebours, puis le margouillat
+    $("blocQcm").setAttribute("opacity", entre(t, 46, 60));
+    $("rebours").setAttribute("width", (380 * (1 - prog(t, 48, 53))).toFixed(1));
+    var revele = prog(t, 55, 56);
+    $("choixA").firstElementChild.setAttribute("fill", revele > 0 ? "#dcebd0" : "#fff");
+    $("choixA").firstElementChild.setAttribute("stroke", revele > 0 ? "#5b8c3a" : "#1f3a67");
+    $("choixB").setAttribute("opacity", 1 - 0.65 * revele);
+    $("choixC").setAttribute("opacity", 1 - 0.65 * revele);
+    $("regle").setAttribute("opacity", prog(t, 56, 57));
+
+    // Le margouillat : posé en haut à droite ; il court jusqu'à la bonne
+    // réponse (53 → 55 s), reste, puis remonte (58,5 → 60 s).
+    var aller = doux(prog(t, 53, 55)), retour = doux(prog(t, 58.5, 60));
+    var p = aller - retour;
+    var mx = 1215 + (1238 - 1215) * p, my = 118 + (262 - 118) * p;
+    var angle = -25 + (165 + 25) * p;                 // il se retourne vers la case A
+    var ondule = (p > 0.02 && p < 0.98) ? Math.sin(t * 38) * 7 : 0;
+    $("margouillat").setAttribute("transform", "translate(" + mx.toFixed(1) + "," + my.toFixed(1) + ") rotate(" + (angle + ondule).toFixed(1) + ")");
+    $("queue").setAttribute("d", "M-18 0 C-44 " + (-4 + ondule).toFixed(1) + " -58 " + (10 - ondule).toFixed(1) + " -76 " + (2 + ondule * 0.6).toFixed(1));
+    $("margouillat").setAttribute("opacity", t >= 72 ? 1 - prog(t, 72, 73) : 1);
+
+    // 6 · le calcul et le réservoir
+    $("blocCalcul").setAttribute("opacity", entre(t, 60, 72));
+    $("calc1").setAttribute("opacity", prog(t, 61, 62));
+    $("calc2").setAttribute("opacity", prog(t, 63.5, 64.5));
+    $("calc3").setAttribute("opacity", prog(t, 66, 67));
+    $("calc4").setAttribute("opacity", prog(t, 68.5, 69.5));
+    var tRempli = 6 * doux(prog(t, 60.5, 69));
+    var vol = F(tRempli);
+    var hEau = 174 * vol / 36;
+    $("eau").setAttribute("y", (557 - hEau).toFixed(1));
+    $("eau").setAttribute("height", hEau.toFixed(1));
+    $("niveau").textContent = Math.round(vol) + " m³";
+
+    // 7 · le bilan
+    $("bilan").setAttribute("opacity", prog(t, 72, 73.5));
+
+    // la voix (brouillon) et les boutons de scène
+    var s = 0;
+    for (var i = 0; i < SCENES.length; i++) if (t >= SCENES[i].t) s = i;
+    var voix = SCENES[s].voix;
+    if (s === 4 && t >= 55) voix = "A. Toujours l'arrivée moins le départ : F(6) − F(0).";
+    if (s === 6 && t >= 79) voix = "eleveai.fr ou YouTube @eleveai974";
+    $("voix").textContent = t <= 0.01 ? "" : voix;
+    var boutons = $("scenes").children;
+    for (var k = 0; k < boutons.length; k++) boutons[k].setAttribute("aria-pressed", String(k === s && t > 0.01));
+
+    $("curseur").value = t;
+    var mm = Math.floor(t / 60), ss = Math.floor(t % 60);
+    $("temps").textContent = mm + ":" + (ss < 10 ? "0" : "") + ss + " / 1:24";
+  }
+
+  // ── La lecture : en pause à l'ouverture ─────────────────────────────────────
+  var t = 0, enLecture = false, dernier = 0;
+  function tic(maintenant) {
+    if (!enLecture) return;
+    t += (maintenant - dernier) / 1000;
+    dernier = maintenant;
+    if (t >= DUREE) { t = DUREE; arreter(); }
+    rendre(t);
+    if (enLecture) requestAnimationFrame(tic);
+  }
+  function lancer() {
+    if (t >= DUREE) t = 0;
+    enLecture = true;
+    dernier = performance.now();
+    $("lire").textContent = "⏸ Pause";
+    requestAnimationFrame(tic);
+  }
+  function arreter() {
+    enLecture = false;
+    $("lire").textContent = t >= DUREE ? "↺ Rejouer" : "▶ Lire";
+  }
+  $("lire").addEventListener("click", function () { if (enLecture) arreter(); else lancer(); });
+  $("curseur").addEventListener("input", function (e) { t = parseFloat(e.target.value); arreter(); rendre(t); });
+  SCENES.forEach(function (sc) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "scene"; b.textContent = sc.nom; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () { t = sc.t + 0.02; arreter(); rendre(t); });
+    $("scenes").appendChild(b);
+  });
+  rendre(0);
+})();
+</script>
+</body>
+</html>
