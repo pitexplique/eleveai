@@ -119,6 +119,10 @@ export function EncartsFamilleProf() {
           <Ligne couleur="text-sky-700">Un bilan chaque semaine par courriel</Ligne>
         </ul>
         <ApercuBilan />
+        {/* 05/12 : l'exemple complet, visible sans compte (/dashboard-eleve montre Léa aux visiteurs). */}
+        <Link href="/dashboard-eleve" className="mt-2 inline-flex items-center gap-1 self-start text-sm font-black text-sky-800 underline">
+          Voir le tableau de bord de Léa
+        </Link>
         {/* Le bouton, calé en bas : aligné d'un encart à l'autre.
             23/11, Frédéric : « enlève tarifs de 10 euros sur la page d'accueil
             et remplace par s'inscrire plutôt que voir tarifs » → aucun prix
