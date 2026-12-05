@@ -1,0 +1,17 @@
+{
+  "00-garde": "Reconnaître une équation différentielle. Et si l'inconnue d'une équation n'était pas un nombre ?",
+  "01-situation": "Voici Chloé. Elle est météorologue. Elle suit la température d'un lac. Elle ne connaît pas la formule de cette température. Mais elle sait comment elle change : plus le lac est chaud par rapport à l'air, plus il se refroidit vite.",
+  "02-idee": "Une équation différentielle relie une fonction inconnue y à sa dérivée y prime. Par exemple : y prime égale 2 y. Ici, l'inconnue n'est pas un nombre x : c'est une fonction tout entière.",
+  "03-theoreme": "La définition. Une fonction f est solution si, pour tout x, f prime de x est égal à ce que demande l'équation. Pour vérifier, trois gestes : on dérive, on remplace, on compare. Exemple : f de x égale e puissance 2x. Sa dérivée est 2 e puissance 2x, soit 2 fois f de x. Donc f est solution de y prime égale 2 y.",
+  "04-question": "Question ! Laquelle de ces écritures est une équation différentielle ? A : y prime égale 2 y. B : 2 x plus 3 égale 0. C : x au carré moins 4 égale 0. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A. Elle contient une fonction y et sa dérivée y prime. La réponse B est une équation du premier degré : son inconnue est un nombre. La réponse C aussi : c'est une équation du second degré.",
+  "05-appliquer": "Revenons à Chloé. Son modèle : thêta prime égale moins 0,1 fois, thêta moins 15. Elle propose thêta de t égale 15 plus 5 e puissance moins 0,1 t. On dérive : thêta prime égale moins 0,5 e puissance moins 0,1 t. On remplace : moins 0,1 fois 5 e puissance moins 0,1 t, ça fait aussi moins 0,5 e puissance moins 0,1 t. Les deux côtés sont égaux : c'est une solution. Le lac part de 20 degrés, et se rapproche de 15.",
+  "06-piege": "Voilà le piège ! L'égalité doit être vraie pour tout x, pas en un seul point. Prends f de x égale x au carré, et y prime égale 2 y. f prime de x vaut 2 x, et 2 f de x vaut 2 x au carré. En 0, les deux valent 0. Mais en 2, l'un vaut 4, l'autre 8. Donc f n'est pas solution.",
+  "07-question": "Question ! La fonction e puissance 3x est-elle solution de y prime égale 2 y ? A : oui. B : seulement en 0. C : non. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. Sa dérivée est 3 e puissance 3x, soit 3 fois f, et pas 2 fois f. La réponse A oublie de dériver l'exposant. La réponse B se trompe aussi : en 0, f prime vaut 3, et 2 f vaut 2.",
+  "08-rediger": "Au bac, trois lignes. Un : on calcule f prime de x. Deux : on calcule l'autre membre de l'équation avec f. Trois : on conclut que, pour tout x, les deux sont égaux, donc f est solution.",
+  "09-defi": "À toi de jouer ! Montre que f de x égale 5 e puissance moins 3x est solution de y prime égale moins 3 y. Mets pause, et cherche !",
+  "09b-correction": "Correction. f prime de x égale 5 fois moins 3 fois e puissance moins 3x, soit moins 15 e puissance moins 3x. Et moins 3 f de x, c'est moins 3 fois 5 e puissance moins 3x : moins 15 e puissance moins 3x. Pour tout x, c'est égal : f est solution.",
+  "10-finale": "Ce que tu as appris. Dans une équation différentielle, l'inconnue est une fonction. Pour vérifier une solution, on dérive, on remplace, on compare. Et l'égalité doit être vraie pour tout x.",
+  "11-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

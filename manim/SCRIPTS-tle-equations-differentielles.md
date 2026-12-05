@@ -180,7 +180,7 @@ pose l'affirmation fausse « Un café à 80 °C finit à 0 °C ? » (règle du 2
 
 # SUITE DE LA SÉRIE (05/12 après-midi) — E1, E4, E5, E6, S2
 
-> ⛔ **Statut : À VALIDER À DEUX.** Lettres tirées au hasard (graine 513) :
+> ✅ **VALIDÉES par Frédéric le 05/12 après-midi (« Oui, valide »).** Lettres tirées au hasard (graine 513) :
 >
 > | | E1 | E4 | E5 | E6 | S2 |
 > |---|---|---|---|---|---|

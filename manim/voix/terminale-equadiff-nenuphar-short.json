@@ -1,0 +1,8 @@
+{
+  "00-accroche": "Un nénuphar double sa surface chaque jour. Au bout de 30 jours, il couvre tout l'étang. Quand en couvrait-il la moitié ?",
+  "01-image": "Sa vitesse de croissance est proportionnelle à sa surface : S prime égale a S. Donc S de t égale C e puissance a t. Ici, e puissance a vaut 2 : la surface double chaque jour. Regarde : presque rien pendant des jours, puis tout d'un coup.",
+  "02-question": "Question ! Quel jour couvrait-il la moitié de l'étang ? A : le jour 29. B : le jour 15. C : le jour 28. Mets pause, et choisis !",
+  "02b-reponse": "Réponse A. Le jour 29 ! Il double en un jour : la moitié la veille, puis tout l'étang. La réponse B pense que la croissance est régulière. La réponse C recule d'un jour de trop.",
+  "03-commentaire": "Et le quart de l'étang, c'était quel jour ? Réponds en commentaire !",
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,17 @@
+{
+  "00-garde": "Vérifier une solution particulière. Une seule solution suffit-elle pour les trouver toutes ?",
+  "01-situation": "Voici Théo. Il est biologiste. Un polluant arrive dans un étang, de moins en moins vite, pendant que l'eau s'en débarrasse peu à peu. Théo veut prévoir la quantité de polluant dans l'eau, jour après jour.",
+  "02-idee": "Le modèle : q prime égale moins q plus 10 e puissance moins t. q est la quantité de polluant, en kilogrammes, et t le temps, en jours. Le moins q, c'est l'étang qui nettoie. Le 10 e puissance moins t, c'est le polluant qui arrive. Ce n'est pas une constante : la formule de y prime égale a y plus b ne marche pas.",
+  "03-theoreme": "Le théorème. Si g est une solution particulière de y prime égale a y plus f, alors toutes les solutions sont les fonctions g plus C fois e puissance a x, avec C réel. Il suffit donc d'en trouver une seule, et d'y ajouter les solutions de y prime égale a y.",
+  "04-question": "Question ! La fonction constante moins 3 est-elle solution de y prime égale 2 y plus 6 ? A : oui. B : non. C : seulement en 0. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A. La dérivée d'une constante est nulle. Et 2 fois moins 3, plus 6, fait 0 aussi. C'est égal pour tout x. La réponse B oublie de calculer. La réponse C ne voit pas que rien ne dépend de x.",
+  "05-appliquer": "Revenons à Théo. Il essaie g de t égale 10 t e puissance moins t. On dérive un produit : g prime égale 10 e puissance moins t, moins 10 t e puissance moins t. Soit moins g, plus 10 e puissance moins t : g est solution. Donc toutes les solutions sont q de t égale 10 t e puissance moins t, plus C e puissance moins t.",
+  "06-piege": "Voilà le piège ! On ajoute C e puissance a x, avec le a de l'équation. Pas une simple constante C. Et pas C fois g. Pour Théo, a égale moins 1 : on ajoute C e puissance moins t.",
+  "07-question": "Question ! La fonction x est une solution particulière de y prime égale moins y plus x plus 1. Quelles sont toutes les solutions ? A : x plus C. B : C fois e puissance x, plus x. C : C fois e puissance moins x, plus x. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. On vérifie : g prime vaut 1, et moins x plus x plus 1 vaut 1. Ici a égale moins 1 : on ajoute C e puissance moins x. La réponse A ajoute une simple constante. La réponse B se trompe de signe pour a.",
+  "08-rediger": "Au bac, trois lignes. Un : on calcule g prime. Deux : on montre que g prime égale a g plus f, pour tout x. Trois : on conclut que les solutions sont g plus C e puissance a x, avec C réel.",
+  "09-defi": "À toi de jouer ! Montre que g de x égale 2 x plus 1 est solution de y prime égale moins y plus 2 x plus 3. Puis donne toutes les solutions. Mets pause, et cherche !",
+  "09b-correction": "Correction. g prime vaut 2. Et moins, 2 x plus 1, plus 2 x plus 3, fait 2 aussi. Donc g est solution. Ici a égale moins 1 : les solutions sont 2 x plus 1, plus C e puissance moins x.",
+  "10-finale": "Ce que tu as appris. Pour vérifier une solution, on dérive et on remplace. Une solution particulière g suffit : les autres sont g plus C e puissance a x. Et on ajoute C e puissance a x, jamais une simple constante.",
+  "11-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
