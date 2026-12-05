@@ -16,9 +16,9 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
 | ceintures, centres, lettres | ✅ validées (E2 verte, E3 verte, S1 orange ; lettres E2 B/C, E3 B/A, S1 A, graine 512) |
 | JSON voix, WAV, marques | ✅ 05/12 ~7 h 40 (`scripts/voix-equadiff-depuis-md.py`, `scripts/voix-equadiff-tous-les-wav.sh`), 0 mot introuvable |
 | scène E2 `equadiff_y_prime_ay.py` (`EquadiffYPrimeAyTerminale`) | ✅ écrite (b93836cfd), dry run **0 RETARD · 0 AUDIT-AVANCE · 0 BORD** (3e passe) |
-| aperçu -ql E2 | ⏳ lancé 08 h 15 en tâche de fond (`bash scripts/ql-equadiff.sh equadiff_y_prime_ay EquadiffYPrimeAyTerminale`, attend le verrou commun + 2,5 Go ; RAM 1,3 Go libre à 8 h 15) ; log : `%TEMP%\ql-e2.log`. Sortie : `manim/scripts/terminale/media-equadiff_y_prime_ay-ql/videos/equadiff_y_prime_ay/480p15/apercu-equadiff_y_prime_ay.mp4` → PLANCHE À REGARDER |
-| scène E3 `equadiff_y_prime_ay_b.py` (`EquadiffYPrimeAyBTerminale`) | ✅ écrite 05/12 8 h 20 → 8 h 27 (97a7d68d7), dry run **0 RETARD · 0 AUDIT-AVANCE · 0 BORD** (2e passe) ; aperçu -ql en file derrière E2 (log `%TEMP%\ql-e3-s1.log`) |
-| short S1 `equadiff_cafe_short.py` (`EquadiffCafeShort`) | ✅ écrit 05/12 8 h 28 → 8 h 31 (f24a5fd3c), dry run **0/0/0** ; ~1 min 28 ; aperçu -ql `-r 540,960` en file derrière E3 |
+| aperçus -ql E2, E3, S1 | 1re passe faite 05/12 (E2 08 h 52, E3/S1 10 h 11-10 h 13, après attente RAM), planches REGARDÉES → défauts corrigés (voir Erreurs, 10 h 15 → 10 h 25), dry runs 0/0/0 ; **2e passe -ql relancée ~10 h 25** (log `%TEMP%\ql-equadiff-4.log`) → PLANCHES À REGARDER À NOUVEAU. Sorties : `manim/scripts/terminale/media-<fichier>-ql/videos/<fichier>/{480p15,960p15}/apercu-<fichier>.mp4` ; planche : `ffmpeg … drawtext=fontfile='C\:/Windows/Fonts/arial.ttf'…,fps=1/4,tile=4x4` (sans fontfile, ffmpeg plante : Fontconfig) |
+| scène E3 `equadiff_y_prime_ay_b.py` (`EquadiffYPrimeAyBTerminale`) | ✅ écrite 05/12 8 h 20 → 8 h 27 (97a7d68d7), dry run **0 RETARD · 0 AUDIT-AVANCE · 0 BORD** (2e passe) |
+| short S1 `equadiff_cafe_short.py` (`EquadiffCafeShort`) | ✅ écrit 05/12 8 h 28 → 8 h 31 (f24a5fd3c), dry run **0/0/0** ; ~1 min 28 |
 | lignes HD en file | ⏳ après les planches -ql |
 
 ## Temps (pour la comparaison)
@@ -30,6 +30,8 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
 - 05/12 8 h 16 → 8 h 27 : (fille) scène E3 écrite + 2 dry runs → 0/0/0 (**≈ 11 min**).
 - 05/12 8 h 27 → 8 h 31 : short S1 écrit + 2 dry runs → 0/0/0 (**≈ 5 min**).
 - 05/12 8 h 15 → … : l'aperçu -ql de E2 ATTEND la RAM (1,0 → 2,1 Go libres, seuil 2,5) : le goulot est la machine, pas la scène.
+- 05/12 ~8 h 40 : le chef signale que l'ancien `ql-equadiff.sh` prenait le verrou HD AVANT d'attendre la RAM (bloquait CE1 et 6e depuis 8 h 15) → corrigé (281308864) : RAM, puis verrou, puis revérification.
+- 05/12 10 h 11 → 10 h 13 : aperçus E3 et S1 (E2 fait à 8 h 52). 10 h 15 → 10 h 25 : 3 planches regardées, corrections, dry runs (**≈ 10 min**).
 
 ## Erreurs / pièges rencontrés
 
@@ -45,6 +47,11 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
 - S1 : aucune fin 26/11 commune pour les shorts (`fin_commune.ecran_fin` écrit encore l'ANCIENNE) → `fin_2611_short` écrite dans le short (tailles de `fin_short` de la convexité). À mettre dans le socle un jour, avec Frédéric.
 - S1 : `Graphe` veut des couples (x, y), pas `P(…)` (3 coordonnées). « B : … à 0 ! » attend « 0. La » (sinon AUDIT-AVANCE).
 - `scripts/ql-equadiff.sh` : 3e argument facultatif (`"-r 540,960"`) pour l'aperçu d'un short 9:16.
+- Planches 1re passe (05/12 10 h 15) :
+  · E2 : « e^{ax}= a × y » collés (exposant hors boîte) → v3 décalé ; graduation « 2 » sous « t (heures) » → étiquette au-dessus de l'axe ; copie : lignes de tailles différentes.
+  · E3 : « y = −b/a » posé sur les courbes (elles se rejoignent à droite) → à gauche ; cartes « y =4 » mal espacées (2 morceaux) → une seule formule « y = 4 » ; copie idem.
+  · Socle `ecran_copie` : chaque ligne trop large était rétrécie SEULE → maintenant MÊME facteur pour toutes les lignes.
+  · S1 : vapeur sous l'échelle des ceintures, équation sur « chaud / tiède », « θ = 20 » sur les courbes, rangée A/B/C réduite sur l'échelle, « soupe » sur « θ (°C) », « Et toi ? » (40) sur l'échelle → tout redescendu / réduit. Fin « @eleveai974 » ✅, rebours ✅, Ti-Margo absent de l'écran commentaire ✅, lettres B/C, B/A, A ✅.
 - `manim` plante en AUDIT sur « ′ » sans `PYTHONIOENCODING=utf-8 python -X utf8`.
 
 - ⚠️ (vu chez le poste 2, pas chez nous) : `manim/voix/terminale-der-somme-produit-quotient-short.json`

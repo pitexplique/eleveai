@@ -230,6 +230,7 @@ class EquadiffYPrimeAyTerminale(ExpBase):
         v2 = self.F("= C × a × e^{ax}", 36)
         v3 = self.F("= a × y", 36, VERT_OK)
         ligne = VGroup(v1, v2, v3).arrange(RIGHT, buff=0.2)
+        v3.shift(RIGHT * 0.2)   # l'exposant « ax » touchait « = a × y »
         self.col(ligne, -1.45, xl=-1.2)
         self.au_mot("la dérivée de C")
         self.play(FadeIn(v1, shift=RIGHT * 0.1), run_time=0.35)
@@ -247,7 +248,7 @@ class EquadiffYPrimeAyTerminale(ExpBase):
         self.nouvel_ecran("05-appliquer")
         g = Graphe((0, 2.6), (0, 400), (-5.7, -2.9), (-1.3, 2.7))
         ax = self.sans_audit(g.axes())
-        lt = self.t("t (heures)", 24, GREY_A).next_to(g.G(2.6, 0), DOWN, buff=0.12).align_to(g.G(2.6, 0), RIGHT)
+        lt = self.t("t (heures)", 24, GREY_A).next_to(g.G(2.6, 0), UP, buff=0.12).align_to(g.G(2.6, 0), RIGHT)   # la graduation 2 est dessous
         self.au_mot("Revenons à Nora")
         tit = self.col(self.t("Revenons à Nora", 40, JAUNE_TITRE), 3.25, xl=0.1)
         self.play(FadeIn(tit, shift=DOWN * 0.1), Create(ax), FadeIn(lt), run_time=0.5)

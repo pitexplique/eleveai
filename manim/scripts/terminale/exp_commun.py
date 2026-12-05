@@ -493,12 +493,13 @@ class ExpBase(AuditSynchro, MotsCales, Notion6e):
         self.play(FadeIn(copie), Create(marge_r), run_time=0.4)
         y = copie.get_top()[1] - 0.45
         rangs = []
-        for k, (ext, contenu) in enumerate(lignes, 1):
+        corpss = [contenu if isinstance(contenu, Mobject) else VGroup(
+            *[self.t(s, 30, "#0f172a") for s in contenu.split("\n")]).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+            for _, contenu in lignes]
+        k_ech = min([1.0] + [8.6 / c.width for c in corpss])   # MÊME taille pour toutes les lignes (05/12)
+        for k, ((ext, _), corps) in enumerate(zip(lignes, corpss), 1):
             num = self.pastille_num(k, BLEU_CALCUL)
-            corps = contenu if isinstance(contenu, Mobject) else VGroup(
-                *[self.t(s, 30, "#0f172a") for s in contenu.split("\n")]).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
-            if corps.width > 8.6:
-                corps.scale_to_fit_width(8.6)
+            corps.scale(k_ech)
             corps.move_to(P(0, y - corps.height / 2)).align_to(copie.get_left() + RIGHT * 1.15, LEFT)
             num.move_to(P(copie.get_left()[0] + 0.5, corps.get_top()[1] - 0.2))
             y -= corps.height + 0.4

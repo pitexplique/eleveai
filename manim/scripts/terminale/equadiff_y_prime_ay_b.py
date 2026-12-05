@@ -88,9 +88,9 @@ class EquadiffYPrimeAyBTerminale(ExpBase):
             "07",
             [self.t("Toutes les solutions de", 32), self.F("y′ = −3y + 12", 42),
              self.t("→ vers quelle droite ?", 32)],
-            [[("y égale", self.F("y =", 34)), ("4. B", self.F("4", 34))],
-             [("y égale", self.F("y =", 34)), ("4. C", self.F("−4", 34))],
-             [("y égale", self.F("y =", 34)), ("12. Mets", self.F("12", 34))]],
+            [[("4. B", self.F("y = 4", 34))],
+             [("4. C", self.F("y = −4", 34))],
+             [("12. Mets", self.F("y = 12", 34))]],
             0, ["Toutes les", "12 se", "Laquelle"],
             [("4. Et comme", self.F("−b/a = −12/(−3) = 4", 38, VERT_OK)),
              ("0 en plus", self.F("a < 0 :  C e^{−3x} → 0  en +∞", 36, AMBRE)),
@@ -280,7 +280,7 @@ class EquadiffYPrimeAyBTerminale(ExpBase):
         self.au_mot("la solution constante")
         cst = self.col(self.F("−b/a : la solution constante", 34, VERT_OK), 0.15, xl=-1.2)
         hor = DashedLine(g.G(0, 2), g.G(4.5, 2), color=VERT_OK, stroke_width=5, dash_length=0.12)
-        lh = self.t("y = −b/a", 26, VERT_OK).next_to(g.G(4.5, 2), UP, buff=0.12).align_to(g.G(4.5, 2), RIGHT)
+        lh = self.t("y = −b/a", 26, VERT_OK).next_to(g.G(0, 2), UP, buff=0.12).align_to(g.G(0, 2), LEFT).shift(RIGHT * 0.15)   # à droite, les courbes se rejoignent
         self.play(FadeIn(cst, shift=UP * 0.1), Create(hor), FadeIn(lh), run_time=0.6)
         self.au_mot("sa dérivée est nulle")
         v1 = self.sans_audit(self.col(self.F("sa dérivée :  (−b/a)′ = 0", 34), -0.7, xl=-1.2))
