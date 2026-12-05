@@ -653,10 +653,25 @@ function effacerSeanceEnCours() {
   }
 }
 
+/* ⭐ 05/12/2026 — prévenir AVANT le mur : une pastille, 5 secondes, quand il
+   reste 2 puis 1 question offerte. Ni prix ni offre : seulement le compte. */
+function ResteQuestionsOffertes({ reste }: { reste: number }) {
+  return (
+    <p
+      role="status"
+      className="pointer-events-none fixed left-1/2 top-3 z-[90] -translate-x-1/2 rounded-full bg-emerald-700 px-4 py-2 text-center text-sm font-black text-white shadow-lg print:hidden"
+    >
+      {reste === 1
+        ? "Encore 1 question offerte aujourd'hui"
+        : `Encore ${reste} questions offertes aujourd'hui`}
+    </p>
+  );
+}
+
 /* ⭐ 25/11/2026 — LE MUR DES 10 QUESTIONS OFFERTES (Frédéric : « après 10
    questions il doit s'inscrire »). Visiteur sans compte seulement : la 10e
    réponse est corrigée, la 11e ouvre cette fenêtre. */
-function MurQuestionsOffertes() {
+function MurQuestionsOffertes({ onFermer }: { onFermer: () => void }) {
   // Après l'inscription ou la connexion, retour ici : la séance gardée dans
   // l'onglet (30 min) repart avec ses compteurs.
   const [retour, setRetour] = useState("");
@@ -670,7 +685,17 @@ function MurQuestionsOffertes() {
       aria-labelledby="mur-questions-offertes-titre"
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-4 print:hidden"
     >
-      <div className="w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl ring-4 ring-lime-400">
+      <div className="relative w-full max-w-md rounded-3xl bg-white p-6 text-center shadow-2xl ring-4 ring-lime-400">
+        {/* ⭐ 05/12/2026 — une croix : l'élève peut relire sa dernière correction.
+            Le mur revient dès qu'il veut répondre à une nouvelle question. */}
+        <button
+          type="button"
+          onClick={onFermer}
+          aria-label="Fermer et relire ma séance"
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-lg font-black text-slate-500 hover:bg-slate-200"
+        >
+          ×
+        </button>
         <Image
           src="/ti-margo/animations/bravo.png"
           alt="Ti Margo qui applaudit"
@@ -696,7 +721,11 @@ function MurQuestionsOffertes() {
           >
             Se connecter
           </Link>
-          <Link href="/accueil" className="mt-1 text-sm font-semibold text-slate-500 underline hover:text-slate-700">
+          {/* Ce qu'un compte apporte, montré avant de le créer (l'exemple « Léa »). */}
+          <Link href="/dashboard-eleve" className="mt-1 text-sm font-bold text-emerald-700 underline hover:text-emerald-900">
+            Vois ce que ça donne : le tableau de bord de Léa
+          </Link>
+          <Link href="/accueil" className="text-sm font-semibold text-slate-500 underline hover:text-slate-700">
             Revenir à l&apos;accueil
           </Link>
         </div>
@@ -715,6 +744,13 @@ export default function TutorV4Page() {
   // Visiteur sans compte (session lue, personne de connecté) : 10 questions par jour.
   const visiteur = Boolean(eleveContext.pret) && !eleve;
   const [murOffert, setMurOffert] = useState(false);
+  // ⭐ 05/12/2026 — « encore 2 questions » : prévenu avant le mur (visiteur seul).
+  const [resteOffert, setResteOffert] = useState<number | null>(null);
+  useEffect(() => {
+    if (resteOffert === null) return;
+    const t = window.setTimeout(() => setResteOffert(null), 5000);
+    return () => window.clearTimeout(t);
+  }, [resteOffert]);
 
   /* ⭐ CE QUE L'ADRESSE DEMANDE, LU UNE SEULE FOIS ET SANS REPLI MUET.
      `ok: false` = le coach ne sait pas servir cette paire ; la page le dit
@@ -908,6 +944,14 @@ function forceScrollTopOnArrival() {
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [currentQuestion, setCurrentQuestion] =
     useState<TutorQuestionOption | null>(null);
+  /* ⭐ 05/12/2026 — LE MUR ARRIVE AVANT LA 11e RÉPONSE, PLUS APRÈS. Il ne
+     s'ouvrait qu'au moment de valider : le visiteur tapait sa réponse, puis
+     la perdait. Il s'ouvre maintenant dès que la question suivante s'affiche,
+     une fois les questions offertes du jour utilisées. Le contrôle à la
+     validation reste (croix fermée, puis nouvelle réponse). */
+  useEffect(() => {
+    if (currentQuestion && visiteur && questionsOffertesEpuisees()) setMurOffert(true);
+  }, [currentQuestion, visiteur]);
 
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState("");
@@ -1964,7 +2008,10 @@ function continueAfterExplanation() {
       const typed = data as AnswerResponse;
 
       // Réponse corrigée : elle compte dans les questions offertes du visiteur.
-      if (visiteur) compterQuestionOfferte();
+      if (visiteur) {
+        const reste = LIMITE_QUESTIONS_OFFERTES - compterQuestionOfferte();
+        if (reste === 1 || reste === 2) setResteOffert(reste);
+      }
 
       // Remédiation : on a été rerouté vers un prérequis → on le note « à réviser ».
       if (typed.aReviser) {
@@ -2652,7 +2699,8 @@ function handleInputKeyDown(
         ) : null}
         {/* ⛔ 12/11/2026 — Frédéric : « Demande à l'IA » retiré du coach (simple et
             complet) ; l'aide passe par « Ti Margo t’explique ton erreur ». */}
-        {murOffert ? <MurQuestionsOffertes /> : null}
+        {murOffert ? <MurQuestionsOffertes onFermer={() => setMurOffert(false)} /> : null}
+        {resteOffert !== null ? <ResteQuestionsOffertes reste={resteOffert} /> : null}
       </>
     );
   }
@@ -2666,7 +2714,8 @@ function handleInputKeyDown(
     data-cycle={CYCLE_2_COACH.has(classe) ? "2" : undefined}
     className="min-h-screen bg-[#f3f4f6] px-2 py-3 sm:px-4 sm:py-6"
   >
-    {murOffert ? <MurQuestionsOffertes /> : null}
+    {murOffert ? <MurQuestionsOffertes onFermer={() => setMurOffert(false)} /> : null}
+        {resteOffert !== null ? <ResteQuestionsOffertes reste={resteOffert} /> : null}
     <div className="mx-auto max-w-7xl">
        {remediationBanner}
       {/* ⛔ 10/11/2026 — plus de bandeau « Dis-nous ce que tu aimes » ici.
