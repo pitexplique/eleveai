@@ -39,11 +39,11 @@ FILMS['distinguer']=function(outils){
   const SR=qdRect(340,185,260,150), SL=qdLosange(660,225,110,165), SC=qdCarre(480,525,190);
   const R1=qdRect(240,300,340,200), C1=qdCarre(730,300,250);
   const L2=qdLosange(250,320,140,225), C2=qdCarre(730,320,250);
-  const QR=qdRect(140,300,230,140), QC=qdCarre(385,300,170);
+  const QR=qdRect(140,300,230,140), QC=qdCarre(405,300,170);   /* FIGURE (05/12) : carré écarté de 20 px du rectangle */
   const QL=qdLosange(140,300,95,160), QC2=qdCarre(385,300,170);
   const PL=qdLosange(300,410,150,240);
   const DV=qdCarre(270,340,280);
-  const AC1=qdCarre(140,255,120), AC2=qdCarre(140,445,120);
+  const AC1=qdCarre(140,245,145), AC2=qdCarre(140,455,145);   /* FIGURE (05/12) : icônes agrandies (120 → 145), codage moins serré */
   /* Le tableau de Liam : colonnes rectangle, losange, carré */
   const TX=[490,700,910], TY={tete:150,nom:250,r1:380,r2:520};
   const tR=qdRect(TX[0],TY.tete,110,70), tL=qdLosange(TX[1],TY.tete,46,66), tC=qdCarre(TX[2],TY.tete,80);
@@ -109,7 +109,7 @@ FILMS['distinguer']=function(outils){
       if(T>=S.q1){ /* question 1 : le rectangle et le carré ; réponse : 4 sommets, 4 angles droits, puis les côtés égaux du carré */
         const r=T>=S.r1, ts=r?K('05b-reponse',10):1e9, te=r?K('05b-reponse',17):1e9;
         dqVitre(c,QR,{droits:TOUS,nom:'Q1 rectangle',sommets:T>=ts&&T<te}); dqVitre(c,QC,{droits:TOUS,cotes:EG,nom:'Q1 carré',sommets:T>=ts&&T<te});   /* FIGURE (05/12) : le carré est TOUJOURS codé en entier */
-        ecrire(c,'rectangle',140,500,46,CRAIE.blanc); ecrire(c,'carré',385,500,46,CRAIE.blanc);
+        ecrire(c,'rectangle',140,500,46,CRAIE.blanc); ecrire(c,'carré',405,500,46,CRAIE.blanc);
         if(T>=te) etiqCraie(c,'+ 4 côtés égaux',270,610,48*zz(T,te),CRAIE.ok);
         return; }
       if(T>=S.e3){ /* le tableau de Liam */

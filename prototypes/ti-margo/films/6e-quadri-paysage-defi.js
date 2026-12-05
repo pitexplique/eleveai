@@ -67,8 +67,8 @@ FILMS['defi']=function(outils){
     dessiner(c,T,S){ S0=S; fgCss();
       if(T>=S.ap){ /* ce que tu as appris : la méthode en 3 temps + sans codage ; FIGURE (05/12) : ① ② ③ calés à gauche (x = 230) */
         const t1=K('09-finale',5), t2=K('09-finale',10), t3=K('09-finale',14), t4=K('09-finale',22);
-        if(T>=t1){ aqPierre(c,qdCarre(130,215,100),AQ_PIERRES.rub,{droits:TOUS,u:ap(T,t1),nom:'appris 1',T}); ecrire(c,'① On compte les angles droits',230,215,48*zz(T,t1),QD_DROIT,'left'); }
-        if(T>=t2){ aqPierre(c,qdLosange(130,345,48,66),AQ_PIERRES.sap,{cotes:EG,u:ap(T,t2),nom:'appris 2',T}); ecrire(c,'② On compare les côtés',230,345,48*zz(T,t2),QD_COTE,'left'); }
+        if(T>=t1){ aqPierre(c,qdCarre(130,205,96),AQ_PIERRES.rub,{droits:TOUS,u:ap(T,t1),nom:'appris 1',T}); ecrire(c,'① On compte les angles droits',230,205,48*zz(T,t1),QD_DROIT,'left'); }
+        if(T>=t2){ aqPierre(c,qdLosange(130,350,45,62),AQ_PIERRES.sap,{cotes:EG,u:ap(T,t2),nom:'appris 2',T}); ecrire(c,'② On compare les côtés',230,350,48*zz(T,t2),QD_COTE,'left'); }
         if(T>=t3){ aqEtiq(c,'carré',130,470,40,zz(T,t3)); ecrire(c,'③ Le nom le plus précis',230,470,48*zz(T,t3),'#ffd43b','left'); }
         if(T>=t4){ const z=zz(T,t4); ecrire(c,'Sans codage :',380,620,48*z,CRAIE.blanc); aqEtiq(c,'quadrilatère',720,620,44,z); }
         return; }

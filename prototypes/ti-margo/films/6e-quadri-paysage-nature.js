@@ -112,8 +112,8 @@ FILMS['nature']=function(outils){
         if(T>=tc) ecrire(c,'+ 4 côtés égaux',XT,210,50*zz(T,tc),QD_COTE);
         if(T>=tk) ecrire(c,'= carré',XT,310,72*zz(T,tk),QD_FIG);
         if(T>=K('04-carre',19)){ nqCarreau(c,qdRect(XT-120,480,180,110),NQ_TUILES[1],{droits:[0,1,2,3],u:ap(T,K('04-carre',19)),nom:'mini rect'}); ecrire(c,'rectangle',XT-120,600,44*zz(T,K('04-carre',19)),CRAIE.blanc); }
-        if(T>=K('04-carre',20)) ecrire(c,'et',XT+5,480,48*zz(T,K('04-carre',20)),CRAIE.blanc);
-        if(T>=K('04-carre',22)){ nqCarreau(c,qdLosange(XT+130,480,62,92),NQ_TUILES[2],{cotes:[1,1,1,1],u:ap(T,K('04-carre',22)),nom:'mini los'}); ecrire(c,'losange',XT+130,600,44*zz(T,K('04-carre',22)),CRAIE.blanc); }
+        if(T>=K('04-carre',20)) ecrire(c,'et',XT+25,480,48*zz(T,K('04-carre',20)),CRAIE.blanc);
+        if(T>=K('04-carre',22)){ nqCarreau(c,qdLosange(XT+150,480,62,92),NQ_TUILES[2],{cotes:[1,1,1,1],u:ap(T,K('04-carre',22)),nom:'mini los'}); ecrire(c,'losange',XT+150,600,44*zz(T,K('04-carre',22)),CRAIE.blanc); }
         return; }
       if(T>=S.e2){ /* rectangle (4 angles droits) et losange (4 côtés égaux), côte à côte */
         const tr=K('03-rectangle-losange',0), tl=K('03-rectangle-losange',6);

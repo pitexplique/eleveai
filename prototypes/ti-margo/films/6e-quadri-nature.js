@@ -15,7 +15,8 @@ function naCarreau(c,cx,cy,s,deg,{u=1,coins=false,nom='nature carreau'}={}){ con
   c.globalAlpha=u; polyCraie(c,P,QD_FIG,.3,7);
   /* FIGURE (05/12) : le motif est un ROND (un petit carré violet se confondait avec le codage de l'angle droit) */
   c.beginPath(); c.arc(cx,cy,s*.16,0,7); c.globalAlpha=.45*u; c.fillStyle=NA_MOS; c.fill(); c.globalAlpha=u; c.strokeStyle=NA_MOS; c.lineWidth=4; c.stroke();
-  qdCotes(c,P,[1,1,1,1]); if(coins) qdCoins(c,P,[0,1,2,3],Math.min(30,s*.12)); c.globalAlpha=1; return P; }
+  /* FIGURE (05/12) : traits de codage à la taille du carreau (les petits carreaux de la boîte avaient des traits presque aussi longs qu'eux) */
+  const lg=Math.min(18,s*.12); for(let i=0;i<4;i++) codageCraie(c,P[i][0],P[i][1],P[(i+1)%4][0],P[(i+1)%4][1],1,QD_COTE,lg); if(coins) qdCoins(c,P,[0,1,2,3],Math.min(30,s*.12)); c.globalAlpha=1; return P; }
 
 FILMS['nature']=function(outils){
   const DUR={'00-accroche':9.555,'01-hesiter':5.88,'02-question':16.68,'02b-reponse':7.57,'03-ouf':6.39,'04-commentaire':9.63,'05-abonne':6.1};

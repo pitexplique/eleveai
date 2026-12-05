@@ -62,7 +62,8 @@ FILMS['conclusion']=function(outils){
         return; }
       if(T>=S.de){ /* le défi : trois fiches */
         qdBandeauDefi(c,T,S.de);
-        [[8,200,'Fiche 1',['4 côtés égaux']],[13,528,'Fiche 2',['4 angles droits']],[18,856,'Fiche 3',['2 côtés égaux']]].forEach(([w,x,t,l])=>{ const tt=K('08-defi',w); if(T>=tt) cfFiche(c,x,250,t,l,zz(T,tt)*.82,390); });
+        /* FIGURE (05/12) : fiches écartées (centres 180 / 528 / 876) et grossissement doux (k = .15) : elles ne se touchent plus */
+        [[8,180,'Fiche 1',['4 côtés égaux']],[13,528,'Fiche 2',['4 angles droits']],[18,876,'Fiche 3',['2 côtés égaux']]].forEach(([w,x,t,l])=>{ const tt=K('08-defi',w); if(T>=tt) cfFiche(c,x,250,t,l,zoom(T,tt,.15)*.78,390); });
         if(T>=K('08-defi',23)) ecrire(c,'Ni rectangle, ni losange ?',528,450,52*zz(T,K('08-defi',23)),CF_PAPIER);
         return; }
       if(T>=S.q2){ /* question 2 : 4 côtés égaux et 4 angles droits (à gauche) */

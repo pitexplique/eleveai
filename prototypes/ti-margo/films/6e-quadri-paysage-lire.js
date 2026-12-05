@@ -12,7 +12,7 @@ function ppTexteBarre(c,T,tB,s,x,y,taille=60,coul=CRAIE.blanc){ ecrire(c,s,x,y,t
   c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(s).width+24, u=borne01((T-tB)/.4);
   c.strokeStyle=QD_FAUX; c.lineWidth=7; c.lineCap='round'; c.beginPath(); c.moveTo(x-w/2,y+2); c.lineTo(x-w/2+w*u,y+2); c.stroke(); }
 function ppCss(){ if(document.getElementById('pp-css')) return; const s=document.createElement('style'); s.id='pp-css';
-  s.textContent='body #carte .q{font-size:42px!important;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
+  s.textContent='body #carte .q{font-size:42px!important;padding-bottom:18px;} body #carte .choix{font-size:52px!important;min-height:80px!important;}'; document.head.append(s); }
 
 const LP_BOIS='#c0803f', LP_JAUNE='#ffd43b';
 const lpR=(cx,cy,w)=>qdRect(cx,cy,w,w*5/12);                 /* un rectangle aux proportions 120 × 50 */
