@@ -149883,6 +149883,250 @@
         "art-design",
         "jeux-defis"
       ]
+    },
+    {
+      "id": "terminale-equadiff-y-prime-ay",
+      "notionId": "equation_differentielle",
+      "microId": "equadiff_y_prime_ay",
+      "classe": "terminale-spe",
+      "ceinture": "verte",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-y-prime-ay.mp4",
+      "miniature": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-y-prime-ay.png",
+      "titre": "Un virus qui se propage dans un réseau ? — Résoudre y′ = ay · Tle spé",
+      "accroche": "Nora est analyste en cybersécurité. Un virus informatique se propage dans un réseau : plus il y a d'ordinateurs infectés, plus ils en infectent d'autres. À chaque instant, la vitesse de propagation vaut la moitié du nombre d'ordinateurs déjà touchés. Quelle fonction décrit l'épidémie ?\n\nDans cette vidéo :\n• traduire la situation : y′ = 0,5 y, l'inconnue est une FONCTION\n• le théorème : les solutions de y′ = ay sont les fonctions x ↦ C eᵃˣ, C réel\n• la vérification : (C eᵃˣ)′ = C × a × eᵃˣ = a × y\n• Nora : y(t) = 100 × exp(0,5t), environ 272 ordinateurs au bout de 2 heures\n• le piège : on isole y′ avant de lire a (3y′ = y donne a = 1/3, pas 3)\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : résous y′ = −0,5 y, puis trouve la solution qui vaut 4 en 0 (réponse : y(x) = 4 × exp(−0,5x), elle décroît car a est négatif).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/equation-differentielle\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple\n\n📈 Épisode 2 sur 6 de la série Équations différentielles d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Un virus dans un réseau : Nora, analyste en cybersécurité"
+        ],
+        [
+          "00:30",
+          "Traduisons : y′ = 0,5 y"
+        ],
+        [
+          "00:54",
+          "Le théorème : y′ = ay"
+        ],
+        [
+          "01:15",
+          "Question 1"
+        ],
+        [
+          "01:53",
+          "Revenons à Nora : y(t) = 100 × exp(0,5t)"
+        ],
+        [
+          "02:20",
+          "Le piège : isoler y′ avant de lire a"
+        ],
+        [
+          "02:44",
+          "Question 2"
+        ],
+        [
+          "03:31",
+          "Au bac : trois lignes"
+        ],
+        [
+          "03:49",
+          "À toi de jouer"
+        ],
+        [
+          "04:06",
+          "Correction"
+        ],
+        [
+          "04:32",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "y' = ay",
+        "solution générale",
+        "virus informatique",
+        "cybersécurité",
+        "propagation",
+        "croissance exponentielle",
+        "équation différentielle",
+        "équations différentielles",
+        "exponentielle",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:15",
+          "question": "Quelles sont les solutions de y′ = −2y ?",
+          "choix": [
+            "C e²ˣ",
+            "C e⁻²ˣ",
+            "−2 eˣ"
+          ],
+          "reponse": 1,
+          "explication": "Ici a = −2 : les solutions sont C e⁻²ˣ. A perd le signe moins ; C met a devant, au lieu de le mettre dans l'exposant."
+        },
+        {
+          "t": "02:43",
+          "question": "Quelles sont les solutions de 2y′ − 5y = 0 ?",
+          "choix": [
+            "C e⁵ˣ",
+            "C × exp(−2,5x)",
+            "C × exp(2,5x)"
+          ],
+          "reponse": 2,
+          "explication": "On isole y′ : 2y′ = 5y, donc y′ = 2,5 y et a = 2,5. A oublie de diviser par 2 ; B se trompe de signe en faisant passer 5y."
+        }
+      ],
+      "centres": [
+        "technologie-ia"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-equadiff-y-prime-ay-b",
+      "notionId": "equation_differentielle",
+      "microId": "equadiff_y_prime_ay_b",
+      "classe": "terminale-spe",
+      "ceinture": "verte",
+      "serie": "Maths Tle spé",
+      "type": "longue",
+      "fichier": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-y-prime-ay-b.mp4",
+      "miniature": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-y-prime-ay-b.png",
+      "titre": "Quelle vitesse limite en parachute ? — Résoudre y′ = ay + b · Tle spé",
+      "accroche": "Hugo est moniteur de parachutisme. Quand il saute de l'avion, il accélère ; mais plus il va vite, plus l'air le freine. Au bout d'un moment, sa vitesse ne monte presque plus. Quelle vitesse ne dépassera-t-il pas ?\n\nDans cette vidéo :\n• le modèle : v′ = −0,2 v + 10, de la forme y′ = ay + b\n• le théorème (a non nul) : les solutions sont x ↦ C eᵃˣ − b/a, C réel\n• −b/a est la solution constante : sa dérivée est nulle\n• Hugo : v(t) = 50 − 50 × exp(−0,2t), vitesse limite 50 m/s, soit 180 km/h\n• le piège : la formule ne marche que si b est une constante\n\n⏸ 2 questions-pauses : mets pause, et choisis !\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : la limite de 50 − 50 × exp(−0,2t) quand t tend vers +∞, puis la vitesse au bout de 5 secondes (réponse : 50 m/s, et v(5) = 50 − 50 e⁻¹ ≈ 31,6 m/s).\n\nPour s'entraîner :\n• les exercices corrigés : https://www.eleveai.fr/fiches-exercices/maths/terminale-spe/equation-differentielle\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay_b&display=simple\n\n📈 Épisode 3 sur 6 de la série Équations différentielles d'EleveAI (terminale, spécialité maths).",
+      "chapitres": [
+        [
+          "00:00",
+          "Un saut en parachute : Hugo, moniteur"
+        ],
+        [
+          "00:27",
+          "Le modèle : v′ = −0,2 v + 10"
+        ],
+        [
+          "00:50",
+          "Le théorème : y′ = ay + b"
+        ],
+        [
+          "01:11",
+          "Question 1"
+        ],
+        [
+          "01:51",
+          "Revenons à Hugo : la vitesse limite"
+        ],
+        [
+          "02:27",
+          "Le piège : b doit être une constante"
+        ],
+        [
+          "02:47",
+          "Question 2"
+        ],
+        [
+          "03:36",
+          "Au bac : trois lignes"
+        ],
+        [
+          "03:56",
+          "À toi de jouer"
+        ],
+        [
+          "04:20",
+          "Correction"
+        ],
+        [
+          "04:46",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "y' = ay + b",
+        "solution constante",
+        "vitesse limite",
+        "parachutisme",
+        "chute",
+        "physique",
+        "équation différentielle",
+        "équations différentielles",
+        "exponentielle",
+        "analyse",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:11",
+          "question": "Quelle est la solution constante de y′ = 2y − 6 ?",
+          "choix": [
+            "−3",
+            "3",
+            "6"
+          ],
+          "reponse": 1,
+          "explication": "a = 2 et b = −6 : −b/a = 6 ÷ 2 = 3, et 2 × 3 − 6 = 0. A oublie un signe moins ; C oublie de diviser par a."
+        },
+        {
+          "t": "02:47",
+          "question": "Toutes les solutions de y′ = −3y + 12 se rapprochent d'une même droite. Laquelle ?",
+          "choix": [
+            "y = 4",
+            "y = −4",
+            "y = 12"
+          ],
+          "reponse": 0,
+          "explication": "−b/a = −12 ÷ (−3) = 4, et C e⁻³ˣ tend vers 0 en +∞. B se trompe de signe ; C prend b au lieu de −b/a."
+        }
+      ],
+      "centres": [
+        "sport"
+      ],
+      "plus_tard": true
+    },
+    {
+      "id": "terminale-equadiff-cafe-short",
+      "notionId": "equation_differentielle",
+      "microId": "equadiff_y_prime_ay_b",
+      "classe": "terminale-spe",
+      "ceinture": "orange",
+      "serie": "Maths Tle spé",
+      "type": "short",
+      "renvoie_vers": "terminale-equadiff-y-prime-ay-b",
+      "fichier": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-cafe-short.mp4",
+      "miniature": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-cafe-short.png",
+      "titre": "Café chaud ou tiède : la même température à la fin ? ☕ — Tle spé #Shorts",
+      "accroche": "Tous les cafés du monde, chauds ou tièdes, finissent à la même température. Le café refroidit d'autant plus vite qu'il est plus chaud que la pièce : θ′ = −0,1 (θ − 20). À 20 °C, la dérivée est nulle : c'est la solution constante, et toutes les courbes s'y couchent. Et une soupe à 90 °C ?\n\n🥋 Ceinture orange.\n👉 À toi : une boisson glacée à 5 °C, dans cette pièce : elle monte ou elle descend ? Et vers combien ? Ta réponse en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay_b&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\nEntraîne-toi sur eleveai.fr ou YouTube @eleveai974\n\n#Shorts #maths #terminale #bac #café",
+      "tags": [
+        "équation différentielle",
+        "solution constante",
+        "refroidissement",
+        "café",
+        "température",
+        "y' = ay + b",
+        "maths",
+        "terminale",
+        "spé maths",
+        "bac",
+        "lycée",
+        "eleveai",
+        "ceinture orange",
+        "Shorts"
+      ],
+      "centres": [
+        "sciences"
+      ],
+      "plus_tard": true
     }
   ]
 }

@@ -5491,5 +5491,28 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "terminale-equadiff-cafe-short": {
+    "question": [
+      "Café chaud ou tiède :",
+      "même fin ?"
+    ],
+    "accroche": "TU PARIES ?",
+    "calcul": [
+      [
+        "80 °C → ?",
+        "rouge",
+        150
+      ],
+      [
+        "50 °C → ?",
+        "jaune",
+        150
+      ]
+    ],
+    "ceinture": "orange",
+    "mention": null,
+    "sans_decor": true,
+    "margo_2d": true
   }
 }

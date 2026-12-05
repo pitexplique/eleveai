@@ -24189,5 +24189,32 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=droites_segments&microId=ce1_droite_defi&display=simple"
+ },
+ "terminale-equadiff-y-prime-ay": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-y-prime-ay.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-y-prime-ay.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay/eleveai-maths-terminale-equadiff-y-prime-ay.vignette.webp",
+  "titre": "Un virus qui se propage dans un réseau ? — Résoudre y′ = ay · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay&display=simple"
+ },
+ "terminale-equadiff-y-prime-ay-b": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-y-prime-ay-b.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-y-prime-ay-b.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-y-prime-ay-b.vignette.webp",
+  "titre": "Quelle vitesse limite en parachute ? — Résoudre y′ = ay + b · Tle spé",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay_b&display=simple"
+ },
+ "terminale-equadiff-cafe-short": {
+  "fichier": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-cafe-short.mp4",
+  "poster": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-cafe-short.png",
+  "vignette": "terminale/maths/analyse/equadiff-y-prime-ay-b/eleveai-maths-terminale-equadiff-cafe-short.vignette.webp",
+  "titre": "Café chaud ou tiède : la même température à la fin ? ☕ — Tle spé #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=equation_differentielle&microId=equadiff_y_prime_ay_b&display=simple"
  }
 }
