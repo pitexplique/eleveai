@@ -38,6 +38,8 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
 
 - 05/12 après-midi : SUITE de la série (E1, E4, E5, E6, S2 nénuphar) écrite ici en ~25 min (lecture de la banque, voix, passes maths, lettres graine 513) → 4dfb92308, SOUMISE à Frédéric.
 
+- 05/12 après-midi : suite VALIDÉE par Frédéric (« Oui, valide »). JSON + WAV + marques (c09edcbe8, 0e2334517). 5 scènes écrites EN PARALLÈLE par 3 agents (E1+E5, E4+S2, E6), dry runs 0/0/0 du premier coup ou presque (6a58648b1). Aperçus -ql 16 h 15 → 16 h 28, planches REGARDÉES : défauts trouvés (prime de f′ caché sous le crochet du f dans E1 ; énoncés des questions trop petits dans E1/E4/E5/E6 ; cartes de tailles différentes ; texte sur le graphe dans E6 ; étiquettes collées dans E4 ; texte au bord dans le short) → corrigés (3a52c21a5, 797c8159c, + E1/E5), 2e passe 16 h 37 → 16 h 50 regardée : ✅ les 5. Lignes HD des 5 en file (defi, solution-particuliere, nenuphar-short, reconnaitre, condition-initiale) → ⏳ rendu HD, vérif MP4, branchement.
+
 ## Erreurs / pièges rencontrés
 
 - Dry run E2, 1re passe : 26 AUDIT-AVANCE, 2 RETARD, 5 BORD. Cause principale : l'extrait passé à
