@@ -737,7 +737,11 @@ export default function TutorSimpleView({
             <aside className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:block lg:space-y-0">
               <SimpleStat title="Questions" value={`${questionsDone}`} tone="green" />
               <SimpleStat title="Temps" value={elapsedTime} tone="blue" />
-              <SimpleStat title="Score" value={`${score}/20`} tone="orange" />
+              {/* ⭐ 05/12/2026 — PAS DE NOTE SUR UNE SEULE RÉPONSE. Une première
+                  erreur affichait « 0/20 » : la note (bonnes réponses ÷ questions
+                  × 20) ne veut rien dire avant quelques questions, et elle
+                  décourage. Elle apparaît à la 3e question. */}
+              {questionsDone >= 3 ? <SimpleStat title="Score" value={`${score}/20`} tone="orange" /> : null}
               <SimpleStat title="Points ⭐" value={`${points}`} tone="amber" />
               {/* ⭐ 24/11/2026 — Sur PC, le « Bravo, 10 questions » du bas
                   tombait sous la ligne de flottaison : rappel ici, sous les
