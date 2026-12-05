@@ -13,7 +13,7 @@ Modèles : `REPRISE-ti-margo-problemes-ce1-ce2.md`, `REPRISE-ti-margo-ce1-calcul
 | 3 | Longueurs + masses | `ce1_longueur_*`, `ce1_masse_soupeser`, `ce1_masse_comparer` | 11 | `SCRIPTS-ti-margo-ce1-longueurs-masses.md` | `margo-lm-ce1[-paysage]` | 14/02 → 24/02/2028 (réservé) |
 | 4 | Durées + ordinaux | `ce1_duree_*` (8), `ce1_ordinal_*` (5) | 13 | `SCRIPTS-ti-margo-ce1-durees-ordinaux.md` | `margo-do-ce1[-paysage]` | 25/02 → 08/03/2028 (réservé) |
 | 5 | Repérage + droites et segments | `ce1_espace_*`, `ce1_reperage_*`, `ce1_droite_*` | 13 | `SCRIPTS-ti-margo-ce1-reperage-droites.md` | `margo-rd-ce1[-paysage]` | 18/03 → 30/03/2028 (réservé 04/12 ; 09/03 → 17/03 = 6e lot 3) |
-| 6 | Figures planes et angles | `ce1_figure_*`, `ce1_angle_*` | 10 | | | |
+| 6 | Figures planes et angles | `ce1_figure_*` (7), `ce1_angle_*` (3) | 10 | `SCRIPTS-ti-margo-ce1-figures-angles.md` | `margo-fa-ce1[-paysage]` | 09/04 → 18/04/2028 (proposé et réservé 05/12, en attente du oui de Frédéric ; 31/03 → 08/04 = 6e lot 4) |
 | 7 | Solides + algorithmique | `ce1_solide_*`, `ce1_algo_*` | 10 | | | |
 | 8 | Données | `ce1_donnees_*` | 7 | | | |
 
@@ -94,3 +94,7 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
 ⛔ Jamais de push, jamais `generer-videos-r2.mjs`, jamais lancer la lecture d'une vidéo, commit PAR CHEMIN.
 - [ ] 04/12 : lot 5 repérage + droites, voix écrites (`SCRIPTS-ti-margo-ce1-reperage-droites.md`, 39 questions : 13 A / 13 B / 13 C, vérifié par script),
   SOUMISES à Frédéric. YouTube réservé 18/03 → 30/03/2028. ⛔ Aucun WAV ni rendu avant son « go ».
+- [ ] 05/12 : voix du lot 6 écrites, SOUMISES à Frédéric. ⛔ Aucun JSON/WAV/rendu avant son go.
+  `SCRIPTS-ti-margo-ce1-figures-angles.md`, 30 questions : 10 A / 10 B / 10 C, vérifié par script (aucun doublon de choix, aucun trio chiffré rangé).
+  Épisodes : 01 figures, 02 triangle-rectangle, 03 decrire, 04 angle-droit, 05 aigu-obtus, 06 code, 07 proprietes, 08 construire,
+  09 compas, 10 figure-defi (dossiers R2 `<num>-ce1-<ep>` libres, vérifié). Séries `margo-fa-ce1[-paysage]` libres. YouTube 09/04 → 18/04/2028 réservé (proposé).
