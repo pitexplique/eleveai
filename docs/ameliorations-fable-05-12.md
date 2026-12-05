@@ -343,8 +343,31 @@ Rien n'est poussé. Rien n'a pu être vu dans un navigateur ni compilé en entie
 3. ~~Trancher : l'inscrit non abonné est-il limité à 10 questions ?~~ **Tranché le 05/12 : oui.** Codé (`/api/coach/droits`) : un compte courriel d'élève sans abonnement a 10 questions par jour au coach, à partir de l'ouverture de la vente seulement ; jamais un élève de classe, un prof, un abonné ou un enfant relié. Limite : le compteur vit dans le navigateur (comme celui du visiteur), donc un autre appareil redonne 10 questions.
 4. ~~Trancher : le code de classe doit-il marcher seulement quand le prof est connecté ?~~ **Tranché le 05/12 : non, le code marche toujours.** C'est déjà ce que fait le code ; les pages ne disent plus le contraire. Rien à coder.
 
+## Suite du 05/12, fin d'après-midi (« continue dans l'ordre »)
+
+| Chantier | Ce qui change | Commit |
+|---|---|---|
+| Inscrit sans abonnement | 10 questions par jour au coach, à partir de l'ouverture de la vente ; jamais un élève de classe. | f8e77841e |
+| Premium | Prix validés et notés (`PREMIUM` dans `lib/tarifs.ts`) : Élève 7,95 € / 79 €, Famille 11,95 € / 119 €. Ni affiché ni vendu. | 3920a69f0, 6e6e88c19 |
+| Clavier des fiches | Du CP au CM2 : plus de x, π, ≤, ≥, ≈, ° ; seulement < > ; puis × ÷, la fraction, les parenthèses selon la classe. | 50791c9dd |
+| QCM des fiches | La réponse se touche (boutons A, B, C lus dans l'énoncé) : 308 réponses sur 397 dans le test ; la case à écrire reste pour les autres. | 50791c9dd |
+| Calculatrice | Sur téléphone, le bouton se range dans le coin gauche au lieu du milieu du bas. | 50791c9dd |
+| Coach | Pas de note sur 20 avant la 3e question ; titres d'onglet sans « gratuit ». | 447b9dcad, 31a2e1450 |
+
+## Corrections à cet audit
+
+- **« Masquer » et les cases à cocher de la liste du coach ne sont pas des réglages de prof** : « Masquer » replie les séries, les cases servent aussi à l'élève pour choisir ses séries. Rien à corriger.
+- **La carte « La famille » sans prix sur l'accueil est une décision de Frédéric (23/11)**, pas un oubli. Rien à corriger.
+- **Seul le coach compte les questions offertes** ; un « Valider » sur une fiche n'est pas compté, et c'est voulu (la fiche est la porte d'entrée).
+
+## En attente de Frédéric
+
+- Un mois offert au prof avec toutes ses classes, sans carte bancaire, puis retour aux 2 classes offertes (proposé le 05/12, pas décidé).
+- La longueur de l'accueil sur téléphone (14 cartes de classe avant le témoignage).
+- La classe d'exemple sur /prof/classes sans compte : confiée à la session « Démo du tableau de bord ».
+
 ## Pas fait
 
 - É8 : raccourcir le parcours parent (l'enfant crée un code que le parent recopie).
-- L'exemple de classe pour /prof/classes sans compte (P5).
-- Le clavier des fiches en primaire, les QCM à taper, la calculatrice flottante sur téléphone (étape 1 de l'audit).
+- Le paiement de l'offre Prof et le paiement du Premium.
+- Le compteur des questions offertes côté serveur (aujourd'hui dans le navigateur).
