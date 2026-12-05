@@ -1,162 +1,238 @@
-# EleveAI : 15 améliorations proposées (tour du site du 05/12/2026)
+# EleveAI : audit du parcours ÉLÈVE et du parcours PROF, jusqu'au paiement (05/12/2026)
 
-Visite faite sur le site EN LIGNE (eleveai.fr), sans compte, sur ordinateur (800 px de large) et en largeur téléphone (375 px) : accueil, hub des fiches d'exercices, fiche « Fractions CE2 », liste du coach 6e, une série du coach (« Nombres entiers » 6e), /tarifs, page d'inscription, /dashboard-eleve et /prof/classes (tous deux fermés sans compte : je n'ai rien saisi).
+## Comment l'audit a été fait
 
-Ce que je n'ai PAS pu voir : l'intérieur des tableaux de bord élève et prof (il faut un compte), le parcours de paiement, le compteur des 10 questions arrivé à 10.
+- **Vu à l'écran, sur le site en ligne, sans compte**, sur ordinateur (800 px) et en largeur téléphone (375 px) : accueil, hub des fiches, fiche « Fractions CE2 » (avec une réponse validée), liste du coach 6e, série « Nombres entiers » 6e jusqu'au mur des 10 questions, /tarifs, les pages d'inscription et de connexion, /dashboard-eleve et /prof/classes fermés.
+- **Lu dans le code seulement** (je ne crée pas de compte sur le site en ligne) : les écrans d'inscription après le courriel, le paiement, l'intérieur des tableaux de bord élève et prof, la création de classe, le suivi en direct, le bulletin. Deux lectures du code ont été faites ; j'ai revérifié moi-même les points marqués ✔.
+- **Pas vérifié** : les variables de production (clé Stripe de test ou réelle, `MODELE_SUIVI_TEST`), le rendu réel au vidéoprojecteur, les courriels envoyés par Stripe.
 
-Rien n'est codé. Les efforts sont des estimations. Classement par impact sur : les élèves (É), les profs (P), les inscriptions payantes (€).
+Rien n'est codé, sauf la proposition É1 (démo du tableau de bord), choisie par Frédéric le 05/12 et confiée à une session à part.
 
 ---
 
-## 1. Une démonstration du tableau de bord, visible sans compte (€ P É)
+# TOP 5
+
+1. **Ce qui est promis doit être vrai (prof et parents).** /tarifs promet au prof « vos élèves entrent avec votre code quand vous êtes connecté » et « un devoir daté » : ni l'un ni l'autre n'est codé ✔. Les pages parents disent « sans abonnement, 10 questions par jour », alors qu'un simple compte élève lève la limite ✔. → P1, É6.
+2. **Le compteur des 10 questions.** Il ne compte que le coach ✔ (pas les fiches, pourtant annoncées), ne prévient jamais avant, et le mur tombe APRÈS que l'élève a tapé sa 11e réponse, sans croix pour fermer. → É5.
+3. **Le paiement famille : 8 étapes et une formule introuvable.** /tarifs affiche Élève 4,95 € et Famille 7,95 €, mais le paiement ne connaît qu'un seul tarif (mois ou année) ✔ ; et l'enfant doit d'abord créer un code que le parent recopie. → É7, É8.
+4. **Le prof qui s'inscrit avec une adresse non académique reste bloqué sans le savoir.** Son tableau de bord lui dit « Crée ta classe » comme si tout allait bien, puis /prof/classes lui dit « écris-nous ». Aucun délai annoncé. Beaucoup de profs s'inscrivent ces jours-ci. → P2.
+5. **De la fiche d'exercices au coach : le fil se perd.** Les fiches sont la porte d'entrée (moteurs de recherche), mais leurs liens mènent à la liste de toute la classe, pas à la série de la notion, et aucune fiche ne mène à sa vidéo. → É2.
+
+(Déjà lancé : É1, la démo du tableau de bord visible sans compte.)
+
+---
+
+# PARTIE 1 — L'ÉLÈVE, du premier clic au paiement
+
+## Étape 1 : il arrive par un moteur de recherche, sur une fiche d'exercices
+
+Vu sur « Fractions CE2 » (titre de l'onglet : « Fractions CE2 : 20 exercices corrigés… (PDF) », bon pour le référencement).
+
+| Friction | Où |
+|---|---|
+| Bandeau « Ajoute EleveAI sur ton téléphone… Installer l'app » dès la 1re seconde, même sur ordinateur | toutes les pages, `components/InstallPwaModal.tsx` |
+| Le clavier d'un CE2 propose « x π ≤ ≥ ≈ ° ; » | `components/fiches-exercices/ReponseExercice.tsx` |
+| Un QCM se répond en TAPANT la lettre dans une case ; sur téléphone les choix A) B) C) sont à la suite dans la phrase | idem |
+| Téléphone : le bouton flottant « Calculatrice » est au milieu du bas de l'écran et cache les dessins ; la fiche fait 19 650 px de haut, sans sommaire | `FicheExercicesClient.tsx` |
+| Après « Valider » : « 1 sur 2 : relis le rappel de cours et retente », mais nulle part « 6 exercices faits sur 20 » | idem |
+| Aucun lien vers la VIDÉO de la notion ; « Encore des exercices… avec le Coach » mène à `/coach-ia/maths?classe=ce2` (toute la classe) ; le lien du bas à `/coach-ia/maths?from=fiche` (sans la classe) | `FicheExercicesClient.tsx` l. 367 |
+| Pied de page d'environ 100 liens : « Coach English IA », « Coach Français IA », « Loi de Pareto », « Entreprises : participez à l'aventure »… | pied de page |
+
+## Étape 2 : ou il arrive sur l'accueil
+
+| Friction | Où |
+|---|---|
+| Bonne première vue (« Le coach : choisis ta classe »). Mais la carte « La famille » finit par « S'inscrire » sans aucun prix | `components/accueil/CompteurFamille.tsx` (`PRIX_SUR_ACCUEIL = false`) |
+| Téléphone : 10 680 px de haut ; 14 cartes de classe avant le témoignage | `app/accueil/AccueilCeo.tsx` |
+| Le hub `/fiches-exercices` s'ouvre sur « STMG — 86 fiches » et déroule le lycée avant le primaire | `app/fiches-exercices/page.tsx` |
+
+## Étape 3 : la liste du coach, puis la série
+
+| Friction | Où |
+|---|---|
+| La liste montre à l'élève des réglages de prof : « Masquer » à chaque notion, cases « pour le contrôle », menu « Programme : France, Suisse romande… Côte d'Ivoire » | `app/coach-ia/[matiere]/page.tsx` |
+| Onglet du coach : « Coach de maths gratuit » ; onglet d'une série : « EleveAI — exercices, coach et cahiers gratuits » (titre par défaut, le même pour toutes les séries). « Gratuit » est faux depuis le compteur, et c'est un mot interdit | `app/layout.tsx`, `app/coach-ia/[matiere]/layout.tsx` |
+| À 800 × 600, la question commence à 350 px du haut (bandeau, en-tête, fil d'Ariane, sélecteur, barre « MODE MISSION ») | `app/coach/serie/TutorV4Client.tsx` |
+| Écran « Préparation… » pendant environ 4 à 5 s au premier chargement (mesuré une fois, à confirmer) | idem |
+| Réponse fausse : « Score 0/20 » s'affiche dès la 1re question ; l'explication est sous l'écran et le bouton « Calculatrice » passe dessus | `TutorSimpleView.tsx` |
+| Réponse juste : la question suivante arrive en moins d'une seconde ; je n'ai pas vu de « bravo » (à confirmer avec un élève) | idem |
+| Un lien sans `microId` donne l'écran « Prêt pour une question ? Commencer » (un clic de plus) | idem |
+
+## Étape 4 : les 10 questions offertes, puis le mur
+
+Vu à l'écran : après 10 réponses, à la 11e, une fenêtre « Bravo, tu as fait tes 10 questions offertes aujourd'hui ! Crée ton compte pour continuer. Ta séance est gardée : tu la retrouves juste après. » Boutons « Créer mon compte », « Se connecter », « Revenir à l'accueil ». Le retour vers la série est bien gardé (`next=`).
+
+| Friction | Où |
+|---|---|
+| Aucun décompte avant : l'élève ne sait pas qu'il lui reste 3 questions | `lib/tutor-v4/questionsOffertes.ts`, `TutorV4Client.tsx` |
+| Le mur tombe APRÈS que l'élève a tapé sa 11e réponse (elle n'est pas corrigée) | `TutorV4Client.tsx` l. 1622, 1898 |
+| Pas de croix, pas de touche Échap, pas de « reviens demain » : la seule sortie est l'accueil | l. 682-701 |
+| Le mur ne dit pas ce que le compte apporte (retrouver ses progrès, son tableau de bord) ni qu'il est offert | idem |
+| ✔ Seul le coach est compté. /tarifs promet « un seul compteur : coach, exercices interactifs, calcul rapide, automatismes, QCM » | `lib/tarifs.ts` (`OFFRE.comptes`) |
+| ✔ Un élève inscrit n'est plus jamais compté (`visiteur = pret && !eleve`). Or /parents dit « sans abonnement, il a 10 questions par jour » et l'espace parents « le compte Famille ajoute les questions sans limite » | `app/parents/page.tsx` l. 131, 353 ; `app/espace-parents/EspaceParentsClient.tsx` l. 373 |
+
+Ce dernier point est une DÉCISION à prendre, pas seulement un texte : soit le compte seul suffit (alors on vend le suivi, et les pages parents se corrigent), soit l'inscrit non abonné est limité lui aussi (alors il faut le coder, hors codes de classe).
+
+## Étape 5 : l'inscription
+
+Vu : courriel, puis « Continuer ». Lu dans le code pour la suite : code à 6 chiffres sur un clavier mélangé, code retapé, puis profil (prénom, pays, classe, case « un adulte est d'accord », case lettre d'information). Quatre écrans, six à sept saisies.
+
+| Friction | Où (`app/auth/signin/SignInClient.tsx`) |
+|---|---|
+| Le bouton « Créer mon compte » apparaît deux fois de suite (après le code, puis après le profil) | l. 1103, 1461 |
+| Faute de frappe dans le courriel = compte créé sur une mauvaise adresse, sans moyen de le voir (aucun courriel envoyé, c'est voulu) → faire relire l'adresse à l'écran du code | `app/api/code-6-chiffres/route.ts` |
+| Adresse déjà inscrite + autre code : « Email ou code incorrect. », sans « tu as déjà un compte » | l. 676 |
+| Code oublié : « écris-nous depuis la page Contact » | l. 1129 |
+| Mélange tu / vous sur la page de connexion ; « Merci de choisir ta classe » | l. 150, 747, 1520 |
+| Avec la carte du prof : 3 champs (code établissement, code utilisateur, mot de passe) sous le titre « Connexion établissement » ; la carte imprimée dit « Établissement », la page du prof « Code de la classe » | l. 1520 ; `CartesClient.tsx` |
+| Le rôle « Chef d'établissement » est encore proposé | `ColonneDroite.tsx` |
+| Depuis `/dashboard-eleve`, « Se connecter » ne garde pas le retour : l'élève atterrit sur l'accueil | `DashboardEleveClient.tsx` l. 446 |
+
+## Étape 6 : le tableau de bord élève (lu dans le code)
+
+| Friction | Où (`app/dashboard-eleve/`) |
+|---|---|
+| Sans compte : carte « Dashboard élève — Tu dois être connecté » sur fond noir (vu à l'écran) → proposition É1, en cours | `DashboardEleveClient.tsx` l. 432-450 |
+| Quatre noms pour la même page : « Dashboard élève », « Mon espace », « Tableau de bord élève », « Mon tableau de bord » | l. 439, 464, 565 ; `page.tsx` l. 23 |
+| Élève qui vient de s'inscrire : le Cockpit et les récompenses disparaissent ; restent 7 tuiles « — » et 4 tableaux « Aucun… pour le moment » ; le bloc « Tu veux des exercices ? C'est ici ! » n'arrive qu'après une douzaine de cartes | l. 645-670, 728 |
+| « Aller au coach » mène à la liste, pas à la dernière série ni à la notion du jour | bandeau du haut |
+| Téléphone : tableaux de 560 à 760 px de large (défilement horizontal), avatar en 6 colonnes | l. 879-1100 ; `CarteAvatar.tsx` |
+| Trois boutons différents mènent à `/parcours` | bas de page |
+
+## Étape 7 : le paiement (lu dans le code ; la vente n'est pas ouverte)
+
+Parcours prévu : /tarifs → /abonnement → connexion du parent → retour → mois ou année → 2 cases → Stripe → /abonnement/merci → « Relier le compte de mon enfant » → /suivi → saisie d'un code de 8 caractères que l'ENFANT a créé dans sa carte « Mes parents ». Environ 8 étapes, et deux personnes.
+
+| Friction | Où |
+|---|---|
+| /tarifs : les cartes Élève et Famille n'ont aucun bouton (« Ouverture mi-décembre 2026 ») | `app/tarifs/TarifsClient.tsx` |
+| ✔ Le paiement ne distingue pas Élève (4,95 €) et Famille (7,95 €) : il ne connaît que « mensuel » ou « année », à un seul tarif | `app/api/abonnement/checkout/route.ts` l. 16 ; `lib/tarifs.ts` l. 377 |
+| ✔ Essai de 7 jours annoncé le 27/11, mais `essaiJours: 0` | `lib/tarifs.ts` l. 609 |
+| Le parent paie AVANT de relier son enfant : s'il n'a pas le code, il a payé et ne voit rien | `/abonnement/merci`, `/suivi` |
+| Page de remerciement : « L'accès s'ouvre dans quelques secondes », affiché sans vérifier | `app/abonnement/merci/page.tsx` |
+| Paiement refusé : aucun message sur le site | `lib/stripe/webhook.ts` |
+| ✔ Ce qui bloque l'ouverture : `VENTE.ouverte: false`, `MEDIATEUR = null` | `lib/legal/editeur.ts` l. 138-147 |
 
-**Constat.** `/dashboard-eleve` sans compte = une carte blanche sur fond noir : « Dashboard élève — Tu dois être connecté pour voir ton tableau de bord. — Se connecter ». `/prof/classes` = trois lignes de texte et deux boutons. Or c'est le suivi que l'on vend, et le Cockpit est ce que les élèves ont adoré (75 à 80 % le préfèrent). Le visiteur ne voit jamais ce qu'il achète ; l'accueil ne montre qu'un exemple en texte (« La semaine de Léa, CE2 »).
+## Propositions — élève (classées par impact)
 
-**Proposition.** Sur ces deux pages, sans compte : le VRAI tableau de bord rempli avec un élève d'exemple (« Léa, CE2 ») et une classe d'exemple, avec un bandeau « Exemple » et un seul bouton « Créer mon compte ». Fond clair (lumineux), titre « Mon tableau de bord » (plus « Dashboard »).
+| N° | Proposition | Effort | Fichiers |
+|---|---|---|---|
+| **É1** | **Démo du tableau de bord sans compte** (Léa, CE2), fond clair, un seul nom : « Mon tableau de bord ». EN COURS. | 1 j | `app/dashboard-eleve/*` |
+| **É2** | **Fiche → la bonne série du coach, déjà lancée, + bouton « Vidéo » et « Carte mentale »** en haut de la fiche. | ½ à 1 j | `FicheExercicesClient.tsx`, `lib/fiches/registre.ts` (lecture) |
+| **É3** | **Coach : plus de « 0/20 » avant 5 questions** (« 0 juste sur 1 ») ; l'explication visible sans défiler ; la calculatrice hors du texte ; sélecteur et barre « MODE MISSION » repliés une fois la série lancée ; pas de bandeau « Installer » dans le coach. | ½ à 1 j | `TutorSimpleView.tsx`, `TutorV4Client.tsx`, `InstallPwaModal.tsx` |
+| **É4** | **Fiches CP → CM2 : clavier d'enfant et QCM à cliquer** (gros boutons A B C) ; un choix par ligne sur téléphone ; calculatrice discrète (cachée CP → CE2) ; pastilles « ★ 1 à 8 / ★★ 9 à 16 / ★★★ 17 à 20 » ; barre « 6 faits sur 20 ». | 1 à 1,5 j | `ReponseExercice.tsx`, `FicheExercicesClient.tsx` |
+| **É5** | **Le compteur, honnête et doux** : pastille « Il te reste 3 questions offertes » à partir de 7 ; le mur AVANT la 11e question (jamais après une réponse tapée) ; une croix ; « Reviens demain, ou crée ton compte : tu gardes tes progrès » ; et décider ce qui est compté (aligner le code OU le texte de /tarifs). | ½ j + décision | `questionsOffertes.ts`, `TutorV4Client.tsx`, `lib/tarifs.ts` |
+| **É6** | **Décider : l'inscrit non abonné est-il limité ?** Puis mettre d'accord le code, /parents, l'espace parents et /tarifs. | décision + ½ j | `app/parents/page.tsx`, `EspaceParentsClient.tsx`, `TutorV4Client.tsx` |
+| **É7** | **Paiement en 4 étapes, enfant relié AVANT de payer** : le parent s'inscrit, ajoute ses enfants (prénom, classe ; ou relie un compte existant par le code), choisit Élève ou Famille, paie. Formule Élève réellement encaissable ; essai de 7 jours ; message clair si le paiement échoue. | 2 à 3 j (chantier « comptes et abonnement », voir fin) | `app/abonnement/*`, `app/api/abonnement/*`, `app/suivi`, `lib/tarifs.ts` |
+| **É8** | **/tarifs : « Prévenez-moi à l'ouverture »** (un courriel) sous les cartes Élève et Famille ; prix rappelés sur la carte Famille de l'accueil. | ½ j | `TarifsClient.tsx`, `CompteurFamille.tsx` |
+| **É9** | **Inscription plus courte** : un seul bouton « Créer mon compte » (à la fin) ; l'adresse relue à l'écran du code ; « Tu as déjà un compte : connecte-toi » ; code oublié en libre-service pour les comptes par courriel (question à trancher : comment, sans courriel ?) ; tu / vous réglés ; « Chef d'établissement » retiré ; retour au tableau de bord gardé. | 1 j | `SignInClient.tsx`, `ColonneDroite.tsx`, `DashboardEleveClient.tsx` |
+| **É10** | **Tableau de bord du nouvel inscrit** : un seul grand bloc « Commence ici : ta première série » (la notion d'où il vient, sinon la notion du jour) ; les tuiles « — » et tableaux vides cachés tant qu'il n'y a rien ; tableaux lisibles à 375 px. | 1 j | `DashboardEleveClient.tsx`, `CarteAvatar.tsx` |
+| **É11** | **Titres et mots** : plus de « gratuit » dans les onglets ; un titre par série (« Nombres entiers 6e : exercices corrigés — Le Coach ») ; liste du coach sans « Masquer », cases ni menu « Programme » pour l'élève ; hub des fiches par classe, CP d'abord ; pied de page court. | 1 j | `app/layout.tsx`, `app/coach-ia/[matiere]/*`, `app/coach/serie/page.tsx`, `app/fiches-exercices/page.tsx`, pied de page |
+| **É12** | **Mesurer** : 6 événements (`fiche_exercice_valide`, `fiche_vers_coach`, `coach_premiere_reponse`, `compteur_10_atteint`, `inscription_commencee`, `inscription_finie`), 14 jours avant / après chaque changement. | 2 à 3 h | fichiers ci-dessus |
 
-**Effort.** 1 jour (les cartes existent, il faut des données d'exemple figées).
+---
 
-**Fichiers.** `app/dashboard-eleve/DashboardEleveClient.tsx` (l. 439-450), `app/dashboard-eleve/Carte*.tsx`, `app/prof/classes/MesClassesClient.tsx`, `app/prof/classes/direct`, `bilan`.
+# PARTIE 2 — LE PROF, de l'arrivée au paiement
 
-## 2. /tarifs : « Prévenez-moi à l'ouverture » sur les cartes Élève et Famille (€)
+Vu à l'écran : l'accueil (carte « Le prof »), /tarifs, /prof/classes sans compte. Tout le reste est lu dans le code.
 
-**Constat.** Sur /tarifs, les cartes Élève (4,95 €) et Famille (7,95 €) finissent par le texte « Ouverture mi-décembre 2026 », sans aucun bouton. Seules les cartes « Sans compte » et « Prof » ont une action. Avec ~1 300 visiteurs par jour, chaque parent intéressé repart sans laisser de trace.
+## Étape 1 : il arrive
 
-**Proposition.** Un champ courriel « Prévenez-moi à l'ouverture » sous chaque carte (un seul courriel envoyé le jour de l'ouverture, rien d'autre). Le jour J, le bouton devient « Essayer 7 jours ».
+| Friction | Où |
+|---|---|
+| Trois promesses différentes : « Tes 2 classes sont offertes » (/prof/classes), « 10 € par mois, toutes vos classes » (/tarifs, /espace-profs), « Votre classe offerte toute l'année » (/espace-profs) | `MesClassesClient.tsx` l. 208 ; `TarifsClient.tsx` l. 164 ; `app/espace-profs/page.tsx` l. 133, 438 |
+| ✔ « Vos élèves entrent avec votre code quand vous êtes connecté » : la connexion par code ne vérifie rien sur la présence du prof | `app/api/code-login/route.ts` |
+| ✔ « Un devoir daté pour la maison » : aucune fonction de devoir n'existe (seulement un message à copier dans Pronote) | `TarifsClient.tsx` l. 60 ; `BlocsSuiviProf.tsx` |
+| /prof/classes sans compte : 3 lignes de texte, aucune image du suivi en direct ni du bulletin ; tutoiement, alors que le reste vouvoie | `MesClassesClient.tsx` l. 207-226 |
+| /espace-profs : « 0 note à saisir » (le bulletin se copie pourtant dans Pronote) ; la maquette du bulletin montre Espagnol et Français | `app/espace-profs/page.tsx` l. 84, 310 |
 
-**Effort.** ½ jour (une table Supabase + une route + le champ).
+## Étape 2 : il s'inscrit
 
-**Fichiers.** `app/tarifs/TarifsClient.tsx`, `lib/tarifs.ts`, une nouvelle route `app/api/…`, un fichier SQL dans `supabase/`.
+Courriel, code à 6 chiffres, code retapé, profil (nom, « Je suis : Professeur », pays, conditions, lettre d'information) : environ 5 écrans.
 
-## 3. Depuis une fiche d'exercices : aller droit à la BONNE série du coach, et à la vidéo (É €)
+| Friction | Où |
+|---|---|
+| Adresse non reconnue : le compte attend une validation à la main. Le prof n'en est pas informé, aucun délai n'est annoncé | `lib/server/classesProf.ts` l. 30-81 ; `app/api/prof-a-valider/route.ts` |
+| Son tableau de bord affiche quand même « Premiers pas : Crée ta classe » (l'erreur est avalée) ; puis /prof/classes : « Ton compte n'est pas encore un compte prof… écris-nous » avec un bouton vers /contact, alors que l'alerte est déjà partie | `BlocsSuiviProf.tsx` l. 116 ; `MesClassesClient.tsx` l. 263-273 |
+| La case dit « conditions générales d'utilisation », l'erreur dit « Vous devez accepter les CGV » | `SignInClient.tsx` l. 751, 1431 |
 
-**Constat.** Les fiches sont la porte d'entrée (Bing, Google). Sur « Fractions CE2 », les trois liens « Encore des exercices comme ceux-là, avec le Coach » mènent à `/coach-ia/maths?classe=ce2` (la LISTE de toute la classe), et le lien du bas à `/coach-ia/maths?from=fiche` (sans la classe). L'élève doit retrouver « Fractions » lui-même ; or un élève sur deux quitte la liste. Et la fiche n'a AUCUN lien vers la vidéo de la notion, alors qu'elle existe.
+Règle respectée : aucun texte ne parle de l'adresse académique. À garder ainsi : le message d'attente doit rester neutre (« Votre compte prof est en cours d'ouverture, sous 24 h »).
 
-**Proposition.** Chaque lien ouvre la série de la notion, déjà lancée (`/coach/serie?…&notion=…&microId=…`). En haut de la fiche, à côté de « Mode classe » et « Imprimer » : un bouton « Vidéo » (la paysage de la notion, sur R2) et un bouton « Carte mentale » quand elle existe.
+## Étape 3 : son tableau de bord
 
-**Effort.** ½ à 1 jour.
+| Friction | Où (`app/dashboard-prof/DashboardProfClient.tsx`) |
+|---|---|
+| Dix blocs ; « Mes classes » n'arrive qu'en 6e position, après le pays, les tuiles, les onglets et le contact | ordre des blocs |
+| Le bloc « Tous les élèves » est TOUJOURS vide pour un prof inscrit par courriel : « Aucun élève trouvé pour cet établissement. » + un champ « Vacances depuis » + quatre « Aucune… enregistrée » | l. 594 ; `lib/server/session.ts` l. 61 |
+| Si une requête échoue, « Mes classes » disparaît avec le reste | l. 435-445 |
 
-**Fichiers.** `components/fiches-exercices/FicheExercicesClient.tsx` (l. 367 et bas de page), `lib/fiches/registre.ts` (à LIRE, fichier partagé), `lib/videos/videos-r2.json` (à lire seulement).
+## Étape 4 : il crée sa classe et distribue les codes
 
-## 4. Le score du coach : pas de « 0/20 » après une seule erreur (É)
+Bon point : un formulaire, un clic, 28 comptes créés, cartes à imprimer (10 par page, QR).
 
-**Constat.** Série « Nombres entiers » 6e : je réponds faux à la 1re question, le panneau affiche aussitôt « Score 0/20 ». Pour un élève fragile, c'est la première chose lue. Le 23/11, le même défaut avait été vu au tableau de bord (une séance de 1 question = 0/20 ou 20/20).
+| Friction | Où |
+|---|---|
+| Les prénoms se saisissent un par un ; pas de collage d'une liste (l'API l'accepte déjà, l'écran ne l'envoie pas) ; pas de suppression d'élève | `MesClassesClient.tsx` l. 150, 418 ; `app/api/prof/classes/route.ts` l. 128 |
+| Le niveau reste « 6e » par défaut même si le nom tapé est « 4e B » | l. 518-614 |
+| Trois mots pour la même chose : « Code de la classe », « Établissement », « Connexion établissement » | `CartesClient.tsx` l. 135 ; `MesClassesClient.tsx` l. 312 |
+| À la 3e classe (quand la vente sera ouverte) : « Tu as déjà 2 classes actives. Archive une classe pour en créer une autre. » ✔ Aucun bouton n'archive, et aucun paiement prof n'existe : c'est une impasse | `classesProf.ts` l. 213 |
 
-**Proposition.** Avant 5 questions, afficher « 0 juste sur 1 » (sans note). La note sur 20 n'apparaît qu'à partir de 5 questions.
+## Étape 5 : il suit ses élèves
 
-**Effort.** 2 h.
+Bons points : le direct se rafraîchit toutes les 15 s, signale trois erreurs de suite, montre la question ; le bulletin se copie en un clic.
 
-**Fichiers.** `app/coach/serie/TutorSimpleView.tsx`, `app/coach/serie/TutorV4Client.tsx`.
+| Friction | Où |
+|---|---|
+| Direct : les tuiles affichent le code (« 6A07 ») ; le prénom seulement s'il a été saisi ; peu lisible projeté ; une coupure réseau ne se voit pas | `EnDirectClient.tsx` l. 145 |
+| « Micros cochées pour le contrôle » : rien n'est enregistré pour la classe, c'est seulement un lien | `app/coach-ia/[matiere]/page.tsx` l. 610 |
+| Bulletin : une appréciation contenant un retour à la ligne décale tout le collage ; une appréciation corrigée par le prof n'est pas enregistrée ; un échec de copie est silencieux ; créneaux à l'heure de La Réunion même en métropole | `BulletinClient.tsx` l. 52, 102 |
+| Message Pronote : 3 étapes (écrire, « Générer », « Copier ») | `BlocsSuiviProf.tsx` l. 359-439 |
 
-## 5. Le coach sur petit écran : la question en haut, l'explication visible (É)
+## Étape 6 : il veut payer
 
-**Constat.** À 800 × 600 (la taille d'un portable de salle info), la question commence à 350 px du haut : bandeau « Installer l'app », en-tête, fil d'Ariane, sélecteur de notion, barre « MODE MISSION ». Après une erreur, la bonne réponse est visible mais l'EXPLICATION est sous l'écran, et le bouton flottant « Calculatrice » passe dessus. Le bandeau « Installer l'app » s'affiche même sur ordinateur et sur chaque page.
+✔ Il ne peut pas : « Prof 10 € par mois » n'est que de l'affichage. Pas de bouton, pas de route Stripe, pas de prix annuel, pas d'essai ; le code des classes en plus est à 7,95 €, pas 10 €.
 
-**Proposition.** Dans le coach : pas de bandeau « Installer l'app » ; sélecteur de notion et barre « MODE MISSION » repliés en une seule ligne dès que la série a commencé ; le bouton « Calculatrice » sort du texte (il rejoint la barre du bas). Ailleurs : bandeau « Installer » seulement sur téléphone, et pas avant la 2e visite.
+## Propositions — prof (classées par impact)
 
-**Effort.** ½ jour.
+| N° | Proposition | Effort | Fichiers |
+|---|---|---|---|
+| **P1** | **Ne promettre que ce qui existe, d'une seule voix.** Tout de suite : retirer de /tarifs, de la FAQ et de l'accueil « code quand vous êtes connecté » et « devoir daté » (ou les marquer « Bientôt »). Une phrase partout : « Vos 2 premières classes sont offertes. Au-delà : 10 € par mois. » Vouvoiement partout pour le prof. | 2 à 3 h | `TarifsClient.tsx`, `faq-tarifs`, `CompteurFamille.tsx`, `app/espace-profs/page.tsx`, `MesClassesClient.tsx` |
+| **P2** | **Le prof en attente le sait** : dès l'inscription et sur son tableau de bord, « Votre compte prof est en cours d'ouverture (sous 24 h). En attendant, voici une classe d'exemple. » Plus de bouton vers /contact. Courriel à Frédéric à chaque demande, pas seulement dans la 1re heure. | ½ j | `BlocsSuiviProf.tsx`, `MesClassesClient.tsx`, `app/api/prof-a-valider/route.ts` |
+| **P3** | **Coller la liste des prénoms** (28 lignes d'un coup, depuis Pronote ou un tableur) à la création et après ; supprimer un élève ; niveau déduit du nom de la classe. | ½ à 1 j | `MesClassesClient.tsx`, `app/api/prof/classes/route.ts` |
+| **P4** | **Tableau de bord prof en 3 blocs** : « Mes classes » en premier (avec En direct, Bilan, Bulletin, Cartes), puis « À projeter aujourd'hui », puis le reste replié. Bloc « Tous les élèves » caché pour un prof par courriel. | 1 j | `DashboardProfClient.tsx` |
+| **P5** | **/prof/classes sans compte : une classe d'exemple** (le direct, le bilan, le bulletin remplis), comme É1. | ½ à 1 j | `MesClassesClient.tsx`, `app/prof/classes/*` |
+| **P6** | **Le direct, pensé pour être projeté** : prénom en grand (code en petit), mode plein écran, bandeau « connexion perdue ». | ½ j | `EnDirectClient.tsx` |
+| **P7** | **Bulletin sûr** : retours à la ligne nettoyés avant la copie ; appréciations modifiées enregistrées ; « Copié ✔ » ou message d'échec ; fuseau du prof. | ½ j | `BulletinClient.tsx` |
+| **P8** | **La 3e classe sans impasse** : un bouton « Archiver » ; et, à l'ouverture de la vente, « Passer à Prof (10 € par mois) » à la place du refus. Demande un vrai paiement prof → chantier lourd ci-dessous. | 1 j + paiement | `classesProf.ts`, `MesClassesClient.tsx`, `lib/tarifs.ts` |
+| **P9** | **Un seul vocabulaire des codes** : « Code de la classe », « Mon code », « Mon mot de passe », sur la carte, la page du prof et la connexion ; titre « J'ai la carte de mon prof » à la place de « Connexion établissement ». | 2 à 3 h | `CartesClient.tsx`, `SignInClient.tsx`, `MesClassesClient.tsx` |
 
-**Fichiers.** `app/coach/serie/TutorV4Client.tsx`, `app/coach/serie/TutorSimpleView.tsx`, `components/InstallPwaModal.tsx`.
+---
 
-## 6. Fiches CP → CM2 : un clavier d'enfant, et des QCM qui se cliquent (É)
+# Les deux chantiers lourds envisagés pour Fable
 
-**Constat.** Fiche « Fractions CE2 » : le clavier sous chaque exercice propose « a⁄b ( ) x × ÷ π ≤ ≥ ≈ ° ; ». Un élève de CE2 n'a besoin ni de π, ni de ≤, ni de x. Et pour un QCM (« A) un sixième B) un demi C) un quart »), il doit TAPER la lettre dans une case. Au coach, la règle est déjà « on clique, on ne tape pas » (pavé enfant du 14/11). Sur téléphone, les choix A) B) C) sont écrits à la suite dans la phrase.
+## A. Refonte de l'expérience prof (codes, suivi en direct, export Pronote)
 
-**Proposition.** CP → CM2 : seulement les touches utiles (chiffres, a⁄b, < > =, virgule) ; quand la réponse attendue est une lettre, trois gros boutons A B C à la place de la case. Sur téléphone, un choix par ligne.
+Ce que l'audit montre : la base est bonne (une classe en un clic, direct, bulletin), mais trois promesses ne tiennent pas dans le code et le parcours s'arrête avant le paiement.
 
-**Effort.** 1 jour (le code prévoit déjà `touchesPourClasse(classe)` : à régler, puis les boutons).
+1. **Les codes** : trancher le modèle. Aujourd'hui un code d'élève marche tout le temps, partout. Décision du 22/11 : codes ouverts seulement quand le prof est connecté (onglet visible, fermeture environ 15 min après), sinon les familles n'ont pas de raison de s'abonner. À coder : signal de présence du prof, fenêtre d'ouverture, message à l'élève (« Ton prof n'a pas ouvert la classe ; à la maison, passe par le compte de tes parents »).
+2. **Le devoir daté** : micros choisies + date limite + codes ouverts pour ce devoir seulement ; résultat dans le bilan. Réutilise les « micros cochées », enfin enregistrées pour la classe.
+3. **Le direct** : P6, plus « qui est bloqué maintenant » en tête et la vidéo à projeter proposée quand une micro fait échouer la moitié de la classe.
+4. **Pronote** : P7, plus un export par compétence (note sur 20 pondérée + appréciation), au format d'un collage dans la grille de saisie.
+5. **Le paiement prof** : formule Prof dans Stripe (mois, année, essai), bouton à la 3e classe, archivage.
 
-**Fichiers.** `components/fiches-exercices/ReponseExercice.tsx`, `components/fiches-exercices/FicheExercicesClient.tsx`.
+Ordre conseillé : P1 et P2 tout de suite (2 demi-journées), puis 1 → 2 → 5. Effort total : 6 à 8 jours.
 
-## 7. Fiche sur téléphone : le bouton « Calculatrice » cache les dessins (É)
+## B. Architecture des comptes et de l'abonnement
 
-**Constat.** À 375 px, le bouton flottant de la calculatrice est au MILIEU de l'écran, en bas : il recouvre le dessin de l'exercice 1 (la tablette C) pendant le défilement. Une fiche fait 19 650 px de haut sur téléphone.
+Ce que l'audit montre : quatre sortes de comptes (élève par courriel, élève par carte de classe, parent, prof), un seul tarif encaissable, un rattachement parent-enfant par code APRÈS le paiement, et des textes qui ne disent pas la même chose que le code.
 
-**Proposition.** Bouton rond plus petit, collé au bord droit ; caché du CP au CE2 (pas de calculatrice à cet âge). En haut de la fiche sur téléphone : trois pastilles « ★ 1 à 8 », « ★★ 9 à 16 », « ★★★ 17 à 20 » pour sauter au niveau.
+1. **Un tableau des droits, écrit une fois** (`lib/tarifs.ts` ou un fichier voisin) : visiteur, inscrit, Élève, Famille, code de classe, Prof → ce que chacun peut faire (questions par jour, tableau de bord, bilan du dimanche, aide de Ti Margo). Toutes les pages et le coach lisent ce tableau : plus d'écart entre /tarifs, /parents et le code.
+2. **Le compte Famille d'abord** : le parent s'inscrit, crée ou relie ses enfants (jusqu'à 3, + 4 € au-delà), PUIS paie. Un enfant de CP n'a pas besoin de courriel : prénom + code à 6 chiffres donnés par le parent.
+3. **Deux formules réellement vendues** (Élève, Famille), mois et année, essai de 7 jours, puis l'option Ti Margo (voir les prix ci-dessous).
+4. **Élève de classe + famille** : un même enfant peut avoir le code de sa classe et le compte de ses parents ; relier les deux pour que les résultats ne soient pas coupés en deux.
+5. **Avant l'ouverture** : médiateur de la consommation (`MEDIATEUR = null`), CGV datées, clés Stripe réelles, messages d'échec de paiement, export mensuel pour l'URSSAF.
 
-**Effort.** 2 à 3 h.
-
-**Fichiers.** `components/fiches-exercices/FicheExercicesClient.tsx`, le composant de la calculatrice flottante.
-
-## 8. Fin de fiche : « Garde ton score » (€ É)
-
-**Constat.** Sur une fiche, sans compte, je valide un exercice (« 1 sur 2 : relis le rappel de cours et retente »), mais rien ne dit où j'en suis sur les 20, et rien ne propose de garder ce travail. Le composant `EnregistrerSeanceExercices` existe, mais il ne se montre pas au visiteur.
-
-**Proposition.** Une petite barre collée en bas : « 6 exercices faits sur 20 · 5 justes ». À la fin (ou dès 5 exercices), pour le visiteur : « Garde ton score et retrouve-le demain : crée ton compte (un courriel et un code à 6 chiffres). » Jamais pendant un cours ouvert par un code de classe (règle de déontologie).
-
-**Effort.** ½ jour.
-
-**Fichiers.** `components/fiches-exercices/FicheExercicesClient.tsx`, `EnregistrerSeanceExercices` (même dossier).
-
-## 9. Le hub des fiches d'exercices : commencer par la classe du visiteur (É)
-
-**Constat.** `/fiches-exercices` s'ouvre sur « STMG — 86 fiches » et déroule tout le lycée avant le collège et le primaire. Les pages les plus vues sont pourtant en CE2, 2de, 1re spé, 3e. La page charge les 400 fiches d'un coup.
-
-**Proposition.** En haut, les pastilles de classe dans l'ordre CP → Tle (comme l'accueil) ; une seule classe affichée à la fois ; la dernière classe choisie est retenue par le navigateur.
-
-**Effort.** ½ jour.
-
-**Fichiers.** `app/fiches-exercices/page.tsx`.
-
-## 10. Titres des pages : « gratuit » à retirer, et un vrai titre pour chaque série (€, référencement)
-
-**Constat.** L'onglet du coach dit « Coach de maths gratuit — du CP à la Terminale », celui d'une série dit « EleveAI — exercices, coach et cahiers gratuits, du CP au Bac » (le titre par défaut du site, pour TOUTES les séries). Or le site est passé à « 10 questions offertes chaque jour », et « gratuit » est un mot interdit chez nous. Un parent qui lit « gratuit » puis rencontre le compteur se sent trompé. `/coach/serie` est la 2e page la plus vue (239 visiteurs en 7 jours).
-
-**Proposition.** Série : « Nombres entiers 6e : exercices corrigés — Le Coach EleveAI » (notion + classe). Coach : « Le Coach de maths, du CP à la Terminale ». Titre par défaut : sans « gratuits ».
-
-**Effort.** 2 h.
-
-**Fichiers.** `app/layout.tsx`, `app/coach-ia/[matiere]/layout.tsx`, `app/coach/serie/page.tsx` (generateMetadata), `app/accueil/metadata.ts`, `app/coach-ia/english-maths/layout.tsx`.
-
-## 11. La porte des profs : une seule phrase, la même partout (P €)
-
-**Constat.** `/prof/classes` dit « Tes 2 classes sont offertes » (tutoiement) ; /tarifs dit « Prof 10 € par mois, toutes vos classes » (vouvoiement) sans parler des 2 classes offertes ; l'accueil dit « Créer ma classe ». `/prof/classes` parle d'« un code et un mot de passe simple », la page d'inscription d'« un code à 6 chiffres ». La page d'inscription propose encore le rôle « Chef d'établissement », alors que la vente aux établissements est écartée. Beaucoup de profs s'inscrivent ces jours-ci : c'est le moment d'être clair.
-
-**Proposition.** Partout : « Vos 2 premières classes sont offertes. Au-delà : 10 € par mois. » Vouvoiement pour les adultes, tutoiement pour les élèves. Sur `/prof/classes` sans compte : trois captures (créer la classe, la séance en direct, le bulletin pour Pronote), voir la proposition 1. Rôle « Chef d'établissement » retiré de l'inscription.
-
-**Effort.** ½ jour.
-
-**Fichiers.** `app/prof/classes/MesClassesClient.tsx`, `app/tarifs/TarifsClient.tsx`, `lib/tarifs.ts`, la page `app/auth/signin`.
-
-## 12. L'accueil : les prix sur les cartes Famille et Prof, et une page plus courte au téléphone (€)
-
-**Constat.** Sur l'accueil, la carte « La famille » finit par « S'inscrire » sans aucun prix ; il faut trouver /tarifs. Sur téléphone, l'accueil fait 10 680 px de haut : les 14 cartes de classe (avec leurs comptes de vidéos) poussent le témoignage et la signature tout en bas.
-
-**Proposition.** Sous « S'inscrire » : « Dès 4,95 € par mois · 7 jours d'essai · voir les tarifs ». Sous « Créer ma classe » : « 2 classes offertes ». Sur téléphone : les classes repliées par cycle (Primaire, Collège, Lycée), le témoignage remonté juste après les cartes Famille et Prof.
-
-**Effort.** ½ jour.
-
-**Fichiers.** `app/accueil/AccueilCeo.tsx` (page active depuis le 29/11), `lib/tarifs.ts`.
-
-## 13. La liste du coach : cacher ce qui ne sert pas à l'élève (É)
-
-**Constat.** Sur `/coach-ia/maths?classe=6e`, le visiteur voit un bouton « Masquer » à côté de CHAQUE notion, des cases à cocher « pour le contrôle » devant chaque micro, et un menu « Programme : France, Suisse romande, Belgique, Québec, Maroc, Sénégal, Côte d'Ivoire » alors que les pays sont gelés. Trois réglages de prof ou d'avenir, montrés à un enfant.
-
-**Proposition.** « Masquer » et les cases à cocher : seulement pour un prof connecté. Menu « Programme » : replié derrière le drapeau de l'en-tête (il y est déjà). L'élève ne garde que : recherche, notions, GO, Vidéo.
-
-**Effort.** 2 à 3 h.
-
-**Fichiers.** `app/coach-ia/[matiere]/page.tsx` et ses composants de liste (`components/coach/…`).
-
-## 14. Le pied de page : 100 liens, dont des chantiers en pause (É, image du site)
-
-**Constat.** Sous chaque fiche : environ 100 liens. On y lit « Coach English IA », « Coach Français IA » (le mot « IA » a été retiré du coach ; le français est en pause), « Maths Réel · 974 », « Entreprises : participez à l'aventure », « Français de l'étranger », 9 liens « Français CP → 3e ». Sous une fiche CE2, on propose aussi « Loi de Pareto », « Loi normale », « Exponentielle ».
-
-**Proposition.** Un pied de page court : 4 colonnes de 5 liens (Apprendre, Familles, Profs, Le site). « Le Coach » sans « IA ». Les liens en pause retirés du pied (les pages restent en ligne). Le bloc « Rituels du jour » et « Machines » : seulement sur l'accueil.
-
-**Effort.** ½ jour.
-
-**Fichiers.** le composant du pied de page (`components/Footer…`), `components/fiches-exercices/FicheExercicesClient.tsx`.
-
-## 15. Mesurer avant de trancher : 6 événements (pour nous)
-
-**Constat.** On ne sait pas combien de visiteurs d'une fiche valident un exercice, cliquent vers le coach, ou atteignent les 10 questions, ni ce que fait un visiteur arrivé à 10 (il s'inscrit ? il part ?). Le rebond de 83 % est celui du site entier.
-
-**Proposition.** Six événements Vercel : `fiche_exercice_valide`, `fiche_vers_coach`, `fiche_vers_video`, `coach_premiere_reponse`, `compteur_10_atteint`, `inscription_commencee` (avec la page d'origine). Protocole : 14 jours avant, 14 jours après chaque changement des propositions 1 à 8.
-
-**Effort.** 2 à 3 h.
-
-**Fichiers.** `components/fiches-exercices/ReponseExercice.tsx`, `FicheExercicesClient.tsx`, `app/coach/serie/TutorV4Client.tsx`, le composant du compteur des 10 questions, `app/auth/signin`.
+Effort : 5 à 7 jours. À faire AVANT d'ouvrir la vente : le point 1 et le point 2 évitent de rembourser des parents perdus.
 
 ---
 
