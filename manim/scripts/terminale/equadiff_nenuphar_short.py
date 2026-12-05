@@ -178,7 +178,7 @@ class EquadiffNenupharShort(ShortConvexite):
         self.au_mot("la moitié")
         q2 = self.t("la moitié de l'étang ?", 32, JAUNE_TITRE).move_to(P(0, 1.05))
         self.play(FadeIn(q2, shift=UP * 0.1), run_time=0.3)
-        cartes = VGroup(*[self.carte(c, 2.6, L, 30) for c, L in zip(["jour 29", "jour 15", "jour 28"], "ABC")])
+        cartes = VGroup(*[self.carte(c, 2.9, L, 30) for c, L in zip(["jour 29", "jour 15", "jour 28"], "ABC")])
         cartes.arrange(DOWN, buff=0.14).move_to(P(0, -0.45))
         voix = self._texte_voix
         for c, L, n in zip(cartes, "ABC", ("29", "15", "28")):
@@ -197,7 +197,8 @@ class EquadiffNenupharShort(ShortConvexite):
         self.dire("02b-reponse")
         cA, cB, cC = cartes
         self.allumer(cA, [cB, cC], [FadeOut(pause), FadeOut(rebours)])
-        ok = self.coche(VERT_OK, 0.16).move_to(cA[0].get_right() + LEFT * 0.3)
+        ok = self.coche(VERT_OK, 0.16).next_to(cA[1], RIGHT, buff=0.15)
+        assert ok.get_right()[0] <= cA[0].get_right()[0] - 0.08, "✓ hors de la carte"  # le ✓ ne touche ni « 29 » ni le cadre
         self.play(Create(ok), run_time=0.2)
         rangee = VGroup(cA, cB, cC, ok)
         self.au_mot("Il double en un jour")

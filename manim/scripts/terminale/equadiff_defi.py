@@ -106,7 +106,9 @@ class EquadiffDefiTerminale(ExpBase):
              ("puis un huitième", self.sans_audit(self.F("1/2 → 1/4 → 1/8 : trois demi-vies", 36))),
              ("17190 ans. La", self.F("3 × 5730 = 17 190 ans", 40, VERT_OK)),
              ("La réponse B", self.t("B : ne compte que deux demi-vies", 30, ROUGE_ERREUR)),
-             ("8, au lieu", self.t("C : multiplie par 8 au lieu de compter les moitiés", 30, ROUGE_ERREUR))],
+             ("8, au lieu", VGroup(self.t("C : multiplie par 8 au lieu", 30, ROUGE_ERREUR),
+                                   self.t("de compter les moitiés", 30, ROUGE_ERREUR))
+              .arrange(DOWN, aligned_edge=LEFT, buff=0.08))],
             figure=self.figure_7, croix=[("La réponse B", 1), ("8, au lieu", 2)])
         fs = 34
         noir = "#0f172a"
