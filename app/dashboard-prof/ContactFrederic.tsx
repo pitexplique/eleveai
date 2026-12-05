@@ -25,7 +25,7 @@ export default function ContactFrederic() {
       <div className="min-w-0 flex-1">
         <p className="text-lg font-black">Un conseil, une idée, une question ? Écrivez à Ti Margo !</p>
         <p className="mt-1 text-sm font-semibold text-slate-600">
-          Ti Margo transmet tout à Frédéric Lacoste, prof de maths au collège à La Réunion et créateur
+          Ti Margo transmet tout à Frédéric Lacoste, prof de maths au collège et lycée à La Réunion et créateur
           d&apos;EleveAI. Chaque suggestion de collègue améliore le site.
         </p>
       </div>
