@@ -88,7 +88,7 @@ FILMS['conclusion']=function(outils){
     `<polyline points="40,182 68,182 68,210" fill="none" stroke="#f8f9fa" stroke-width="5"/><polyline points="40,78 68,78 68,50" fill="none" stroke="#f8f9fa" stroke-width="5"/>`+
     `<text x="268" y="160" font-family="Segoe UI" font-weight="800" font-size="90" fill="#ffd43b" text-anchor="middle">?</text></svg>`;
   poserMiniature(outils,acc+1,'2 angles droits…<br>un rectangle ?'+PARI,mini);
-  return { clips,FIN,titre:'2 angles droits, ça suffit ?',ceinture:0,finTitre,groupes,finClip:'05-abonne',
+  return { clips,FIN,titre:'2 angles droits, assez ?',ceinture:0,finTitre,groupes,finClip:'05-abonne',
     cuts:[finTitre,tes,q,r,finR,ouf,com,f],
     question:{ qc:'02-question',rc:'02b-reponse',finR,cpt:fin('02-question')+.1,bonne:1,tBon:tB-r,
       phrase:phraseQ,pause:pauseQ,choix,
