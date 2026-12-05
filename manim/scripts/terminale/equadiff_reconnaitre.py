@@ -77,6 +77,35 @@ class EquadiffReconnaitreTerminale(ExpBase):
     ceinture = "orange"
     titre = "Reconnaître une équation différentielle"
 
+    def F(self, src, fs=36, color=WHITE, c_exp=None):
+        """Comme le socle, mais le prime de « f′ » est écarté du f : dans la police, il se
+        cachait sous le crochet du f (vu sur les planches du 05/12)."""
+        f = formule(src, fs, color, c_exp)
+        i = f._base.find("f′")
+        while i >= 0:
+            x = f[0][i + 1].get_left()[0]
+            d = 0.08 * fs / 40
+            f[0][i + 1:].shift(RIGHT * d)
+            for e in f[1]:
+                if e.get_left()[0] > x:
+                    e.shift(RIGHT * d)
+            i = f._base.find("f′", i + 1)
+        return f
+
+    def q_tete(self, question, choix):
+        """Comme le socle, mais l'énoncé (en lignes courtes, taille 30 et plus) et les cartes sont
+        resserrés, et « Mets pause, et choisis ! » sur deux lignes : tout reste au-dessus de Ti-Margo."""
+        tete, q, cartes, pause, rebours = super().q_tete(question, choix)
+        q.arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+        q.align_to(P(XL, 0), LEFT).align_to(P(0, tete.get_bottom()[1] - 0.22), UP)
+        cartes.arrange(DOWN, buff=0.12)
+        cartes.align_to(P(XL, 0), LEFT).align_to(P(0, q.get_bottom()[1] - 0.22), UP)
+        assert cartes.get_bottom()[1] > -2.12, f"cartes trop basses ({cartes.get_bottom()[1]:.2f}) : Ti-Margo"
+        pause = VGroup(self.t("Mets pause,", 32, ORANGE_RETENUE), self.t("et choisis !", 32, ORANGE_RETENUE))
+        pause.arrange(DOWN, aligned_edge=LEFT, buff=0.08)
+        pause.align_to(P(XL, 0), LEFT).align_to(P(0, cartes.get_bottom()[1] - 0.2), UP)
+        return tete, q, cartes, pause, rebours
+
     def montrer(self, *items):
         """Comme le socle ; une ligne qui porte `_entoure` (des cadres posés sur une carte, construits
         au dernier moment, la carte n'étant placée qu'à la question) apparaît AVEC ses cadres."""
@@ -91,13 +120,15 @@ class EquadiffReconnaitreTerminale(ExpBase):
             self.play(FadeIn(mob, shift=RIGHT * 0.15), Create(rects), run_time=0.35)
 
     def entourer(self, ligne, f, motif, n, couleur):
-        """La ligne de réponse entoure, sur la carte, le n-ième `motif` de la formule f."""
+        """La ligne de réponse souligne, sur la carte, le n-ième `motif` de la formule f."""
         def faire():
             i = -1
             for _ in range(n):
                 i = f._base.find(motif, i + 1)
-            return SurroundingRectangle(f[0][i:i + len(motif)], color=couleur, buff=0.07, stroke_width=4,
-                                        corner_radius=0.08)
+            gl = f[0][i:i + len(motif)]
+            y = f[0].get_bottom()[1] - 0.07
+            return Line(P(gl.get_left()[0] - 0.02, y), P(gl.get_right()[0] + 0.02, y), color=couleur,
+                        stroke_width=6)
 
         ligne._entoure = [faire]
         return ligne
@@ -114,22 +145,24 @@ class EquadiffReconnaitreTerminale(ExpBase):
         colorer(fA, "y", BLEU_CALCUL, n=2)
         self.ecran_question(
             "04",
-            [self.t("Laquelle de ces écritures est", 32), self.t("une équation différentielle ?", 32)],
+            [self.t("Laquelle de ces", 32), self.t("écritures est", 32), self.t("une équation", 32),
+             self.t("différentielle ?", 32)],
             [[("2 y. B", fA)],
              [("0. C", self.F("2x + 3 = 0", 34))],
              [("0. Mets", self.F("x² − 4 = 0", 34))]],
-            0, ["Laquelle", "une équation différentielle"],
+            0, ["Laquelle", "écritures", "une équation", "différentielle ?"],
             [("une fonction y", self.entourer(self.t("y : une fonction", 34, BLEU_CALCUL), fA, "y", 2, BLEU_CALCUL)),
              ("sa dérivée y prime", self.entourer(self.t("y′ : sa dérivée", 34, DERIV), fA, "y′", 1, DERIV)),
              ("La réponse B", self.t("B : l'inconnue x est un nombre", 32, ROUGE_ERREUR)),
-             ("La réponse C", self.t("C : aussi un nombre (second degré)", 32, ROUGE_ERREUR))],
+             ("La réponse C", self.t("C : x est aussi un nombre", 32, ROUGE_ERREUR))],
             croix=[("La réponse B", 1), ("La réponse C", 2)])
         self.ecran_appliquer()
         self.ecran_piege()
         self.ecran_question(
             "07",
             [self.F("f(x) = e^{3x}", 40), self.t("est-elle solution de", 32), self.F("y′ = 2y  ?", 40)],
-            ["oui", [("0. C", self.t("seulement en 0", 32))], "non"],
+            ["oui", [("0. C", VGroup(self.t("seulement", 32), self.t("en 0", 32)).arrange(
+                DOWN, aligned_edge=LEFT, buff=0.08))], "non"],
             2, ["3x est-elle", "est-elle solution", "2 y ? A"],
             [("3x, soit", self.F("f′(x) = 3 e^{3x}", 40)),
              ("2 fois f. La", self.F("= 3 f(x)  ≠  2 f(x)", 40, VERT_OK)),
@@ -151,10 +184,10 @@ class EquadiffReconnaitreTerminale(ExpBase):
         ], y0=2.2)
         self.ecran_correction()
         self.ecran_appris([
-            ("Dans une équation", self.t("Dans une équation différentielle,\nl'inconnue est une fonction", 38)),
-            ("Pour vérifier", self.t("Vérifier : on dérive, on remplace, on compare", 38)),
-            ("Et l'égalité", self.t("L'égalité doit être vraie pour tout x", 38)),
-        ])
+            ("Dans une équation", "Dans une équation différentielle,\nl'inconnue est une fonction"),
+            ("Pour vérifier", "Pour vérifier une solution :\non dérive, on remplace, on compare"),
+            ("Et l'égalité", "L'égalité doit être vraie\npour tout x"),
+        ], fs=36)
         self.ecran_fin_2611()
 
     # ── 01 : Chloé et le lac ───────────────────────────────────────────────
@@ -442,5 +475,6 @@ class EquadiffReconnaitreTerminale(ExpBase):
         fin = VGroup(ok, self.t("pour tout x : f est solution", 40, VERT_OK)).arrange(RIGHT, buff=0.3)
         fin.move_to(P(0, -2.2)).align_to(P(x0, 0), LEFT)
         self.play(Create(ok), FadeIn(fin[1], shift=UP * 0.1), run_time=0.45)
-        self.encadrer(VGroup(l2, l4), VERT_OK)
+        self.play(*[Create(SurroundingRectangle(m, color=VERT_OK, buff=0.12, stroke_width=3)) for m in (l2, l4)],
+                  run_time=0.35)
         self.attendre_voix(marge=0.6)

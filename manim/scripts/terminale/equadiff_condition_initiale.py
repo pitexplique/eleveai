@@ -69,6 +69,20 @@ class EquadiffConditionInitialeTerminale(ExpBase):
     ceinture = "bleue"
     titre = "Condition initiale"
 
+    def q_tete(self, question, choix):
+        """Comme le socle, mais l'énoncé (en lignes courtes, taille 30 et plus) et les cartes sont
+        resserrés, et « Mets pause, et choisis ! » sur deux lignes : tout reste au-dessus de Ti-Margo."""
+        tete, q, cartes, pause, rebours = super().q_tete(question, choix)
+        q.arrange(DOWN, aligned_edge=LEFT, buff=0.06)
+        q.align_to(P(XL, 0), LEFT).align_to(P(0, tete.get_bottom()[1] - 0.18), UP)
+        cartes.arrange(DOWN, buff=0.1)
+        cartes.align_to(P(XL, 0), LEFT).align_to(P(0, q.get_bottom()[1] - 0.18), UP)
+        assert cartes.get_bottom()[1] > -2.12, f"cartes trop basses ({cartes.get_bottom()[1]:.2f}) : Ti-Margo"
+        pause = VGroup(self.t("Mets pause,", 32, ORANGE_RETENUE), self.t("et choisis !", 32, ORANGE_RETENUE))
+        pause.arrange(DOWN, aligned_edge=LEFT, buff=0.08)
+        pause.align_to(P(XL, 0), LEFT).align_to(P(0, cartes.get_bottom()[1] - 0.2), UP)
+        return tete, q, cartes, pause, rebours
+
     def construct(self):
         self.question_garde = [self.t("Parmi une infinité de solutions,", 38),
                                self.t("comment choisir la bonne ?", 38, VERT_OK)]
@@ -78,12 +92,12 @@ class EquadiffConditionInitialeTerminale(ExpBase):
         self.ecran_theoreme()
         self.ecran_question(
             "04",
-            [self.F("Solutions de  y′ = −y :", 32), self.F("y(x) = C e^{−x}", 40),
-             self.F("Laquelle vérifie  y(0) = 3  ?", 34, AMBRE)],
+            [self.F("y′ = −y :", 34), self.F("y(x) = C e^{−x}", 34),
+             self.t("Laquelle vérifie", 32), self.F("y(0) = 3  ?", 34, AMBRE)],
             [[("3 e puissance x.", self.F("3 e^{x}", 34))],
              [("3 e puissance moins x", self.F("3 e^{−x}", 34))],
              [("3x. Mets", self.F("e^{−3x}", 34))]],
-            1, ["y prime égale moins y sont", "C e puissance moins x", "3 ? A"],
+            1, ["y prime égale moins y sont", "C e puissance moins x", "Laquelle", "3 ? A"],
             [("1, donc y", self.F("e^{0} = 1", 40)),
              ("0 égale C", self.F("y(0) = C × 1 = C", 40)),
              ("3. La réponse A", self.F("C = 3", 44, VERT_OK)),
@@ -94,12 +108,12 @@ class EquadiffConditionInitialeTerminale(ExpBase):
         self.ecran_piege()
         self.ecran_question(
             "07",
-            [self.F("Solutions de  y′ = −y + 4 :", 32), self.F("y(x) = C e^{−x} + 4", 40),
-             self.F("Que vaut C si  y(0) = 10  ?", 34, AMBRE)],
+            [self.F("y′ = −y + 4 :", 34), self.F("y(x) = C e^{−x} + 4", 34),
+             self.t("Que vaut C", 32), self.F("si  y(0) = 10  ?", 34, AMBRE)],
             [[("10. B", self.F("10", 34))],
              [("14. C", self.F("14", 34))],
              [("6. Mets", self.F("6", 34))]],
-            2, ["4 sont C", "4. Que vaut", "10 ? A"],
+            2, ["4 sont C", "4. Que vaut", "Que vaut C", "10 ? A"],
             [("10, donc", self.F("y(0) = C + 4 = 10", 40)),
              ("6. La", self.F("C = 6", 46, VERT_OK)),
              ("4. La réponse B", self.t("A : oublie le + 4", 32, ROUGE_ERREUR)),
@@ -120,10 +134,10 @@ class EquadiffConditionInitialeTerminale(ExpBase):
         ], y0=2.2)
         self.ecran_correction()
         self.ecran_appris([
-            ("Une condition initiale choisit", self.t("Une condition initiale choisit\nune seule solution dans la famille", 38)),
-            ("On remplace", self.F("On remplace x par x₀, et on trouve C", 38)),
-            ("0.", self.F("e^{ax} ne vaut 1 qu'en 0", 38)),
-        ])
+            ("Une condition initiale choisit", "Une condition initiale choisit\nune seule solution dans la famille"),
+            ("On remplace", "On remplace x par x₀,\net on trouve C"),
+            ("0.", self.F("e^{ax} ne vaut 1 qu'en 0", 36)),
+        ], fs=36)
         self.ecran_fin_2611()
 
     # ── 01 : Awa et la perfusion ───────────────────────────────────────────
