@@ -50,7 +50,7 @@ function nonRd13PE(c,x,y,r=30,z=1){ if(z<=0) return; r*=Math.min(1.2,z); c.fillS
 function calculRd13PE(c,parts,x,y,taille,coul,T){ c.font=`800 ${taille}px "Segoe UI"`; const ws=parts.map(([s])=>c.measureText(s).width), W=ws.reduce((a,b)=>a+b,0);
   let xx=x-W/2; parts.forEach(([s,t],k)=>{ if(T>=t){ c.save(); const z=zoom(T,t,.4), cx=xx+ws[k]/2; c.translate(cx,y); c.scale(z,z); ecrire(c,s,0,0,taille,coul); c.restore(); } xx+=ws[k]; }); }
 /* Marius, le soudeur : masque de soudeur relevé sur le front, bleu de travail, tablier de cuir, gros gants ; (x, yBas) = les pieds ; une baguette à souder */
-function soudeurRd13PE(c,x,yBas,s=1,{T=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s);
+function soudeurRd13PE(c,x,yBas,s=1,{T=0,pointe=null,u=0}={}){ c.save(); c.translate(x,yBas); c.scale(s,s);
   const PEAU='#8d5524';
   c.fillStyle='#1864ab'; c.fillRect(-28,-135,24,125); c.fillRect(4,-135,24,125);
   c.fillStyle='#212529'; c.beginPath(); c.roundRect(-38,-20,36,20,6); c.roundRect(2,-20,36,20,6); c.fill();
@@ -70,7 +70,9 @@ function soudeurRd13PE(c,x,yBas,s=1,{T=0}={}){ c.save(); c.translate(x,yBas); c.
   c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.moveTo(-36,-306); c.lineTo(-38,-286); c.moveTo(36,-306); c.lineTo(38,-286); c.stroke();
   /* les gros gants */
   c.fillStyle='#a0703f'; c.strokeStyle='#5c3d1e'; c.lineWidth=3; c.beginPath(); c.roundRect(-60,-158,34,40,10); c.fill(); c.stroke(); c.beginPath(); c.roundRect(hd[0]-17,hd[1]-20,34,40,10); c.fill(); c.stroke();
-  c.strokeStyle='#868e96'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(hd[0]+10,hd[1]-10); c.lineTo(hd[0]+70,hd[1]+50); c.stroke();
+  c.strokeStyle='#868e96'; c.lineWidth=6; c.lineCap='round'; c.beginPath(); c.moveTo(hd[0]+10,hd[1]-10);
+  /* 05/12 (HD 3e passe) : pointe = [x, y] du tableau (les étincelles) ; u = 1 la baguette va jusqu'à elles, u = 0 elle reprend sa longueur courte */
+  { let ex=hd[0]+70, ey=hd[1]+50; if(pointe&&u>0){ const px=(pointe[0]-x)/s, py=(pointe[1]-yBas)/s; ex+=(px-ex)*u; ey+=(py-ey)*u; } c.lineTo(ex,ey); } c.stroke();
   c.restore(); }
 /* Une lettre de choix dans un rond blanc (ok = vert) */
 function lettreRd13PE(c,L,x,y,{ok=0,r=32}={}){ halo_RD(c,x,y,r*1.6,ok);
@@ -187,7 +189,7 @@ FILMS['droite-defi']=function(outils){
     if(T>=tBarres0-.2) for(let k=0;k<4;k++) barreRd13PE(c,420+k*8,1000-k*8,630-k*22,{h:16});
     if(T<tDefis0) etincellesRd13PE(c,460+3*560/7,350,T);
     if(T>=tDefis0) rondNombreE(c,'?',740,350,60,{z:zoom(T,tDefis0,.5),coul:ORANGE});
-    soudeurRd13PE(c,220,710,1.6,{T});
+    soudeurRd13PE(c,220,710,1.6,{T,pointe:[460+3*560/7,350],u:1-entreE(T,tDefis0-.3,tDefis0)}); /* 05/12 : la baguette touche les étincelles, puis se rétracte avant le « ? » */
     tab.maj();
   }
 

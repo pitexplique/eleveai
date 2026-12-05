@@ -71,9 +71,11 @@ FILMS['reperage-defi']=function(outils){
        sur fond clair, dessinées en dernier (jamais cachées) ; B devient l'étiquette du sac */
     const kPion=enR?1-douxE(entreE(T,tTrouveR-.1,tTrouveR+.35)):1;
     const [i,j]=pasRd8E(T,0,1,pas), [x,y]=R.caseXY(i,j); if(kPion>0) pionMargoRd8E(c,x,y,G.s*1.25*kPion);
-    if(enR&&T>=tTrouveR){ const [bx,by]=R.caseXY(2,3); sacBillesRd8E(c,bx,by-2,G.s*.88*Math.min(1.05,zoom(T,tTrouveR,.4)),{lueur:1}); } /* 05/12 : 8 px plus bas, un peu plus petit (les billes ne touchent plus le trait du haut) */
+    if(enR&&T>=tTrouveR){ const [bx,by]=R.caseXY(2,3); sacBillesRd8E(c,bx+10,by+6,G.s*.88*Math.min(1.05,zoom(T,tTrouveR,.4)),{lueur:1}); } /* 05/12 : 8 px plus bas, un peu plus petit (les billes ne touchent plus le trait du haut) */
     Object.entries(PL).forEach(([l,[i,j]])=>{ const [x,y]=R.caseXY(i,j), t={A:tAQ,B:tBQ,C:tCQ}[l];
-            if(T>=t) rondNombreE(c,l,x,y,30,{z:zoom(T,t,.5),coul:enR&&l==='B'&&T>=tB?VERT:'#e8590c',fond:'#fff9db'}); });
+            /* 05/12 (HD 3e passe) : quand le sac paraît, B glisse dans le coin haut gauche de sa case et rapetisse (le sac, décalé de 10 px à droite et 6 px en bas, reste visible) */
+            let x0=x, y0=y, r0=30; if(l==='B'&&enR&&T>=tTrouveR){ const u=douxE(entreE(T,tTrouveR-.1,tTrouveR+.3)); x0=x-G.s*.3*u; y0=y-G.s*.3*u; r0=30-12*u; }
+            if(T>=t) rondNombreE(c,l,x0,y0,r0,{z:zoom(T,t,.5),coul:enR&&l==='B'&&T>=tB?VERT:'#e8590c',fond:'#fff9db'}); });
     if(enR){ c.font='800 64px "Segoe UI"'; [[tTroisR,'3',BLEU],[tMoinsR,'−'],[tUnR,'1',BLEU],[tDeuxR,'='],[tDeuxR,'2',ROSE]].reduce((xx,[t,s,co])=>{ const w=c.measureText(s).width;
       if(T>=t) ecrire(c,s,xx+w/2,80,64*zoom(T,t,.4),co||'#212529'); return xx+w+22; },150);
       if(T>=tDeuxR) carteFlecheRD(c,500,80,64,'d',{z:zoom(T,tDeuxR,.4)});

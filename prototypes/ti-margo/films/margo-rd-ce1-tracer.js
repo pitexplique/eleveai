@@ -50,7 +50,7 @@ FILMS['tracer']=function(outils){
     if(T>=com){ /* à toi : la règle, le 0 sur le point, 5 cm ? */
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,528,80,64*zoom(T,tToiC,.4),ROSE);
       regleRD(c,250,330,PAS,{n:7,lueurs:{0:1}});
-      pointRD(c,250,330,{r:20,nom:'A',cote:[-1.6,-1.5]});
+      pointRD(c,250,330,{r:20,nom:'A',cote:[-3,-2.2]}); /* 05/12 (HD 3e passe) : A plus haut et plus à gauche, ne touche plus la croix */
       if(T>=tCinq) etiquetteME(c,`5${NBSP}cm${NBSP}?`,560,580,72,{z:zoom(T,tCinq,.45),coul:ROSE});
       if(T>=tGrad) rondNombreE(c,'?',880,200,56,{z:zoom(T,tGrad,.5),coul:ORANGE});
       tab.maj(); return; }
@@ -70,7 +70,7 @@ FILMS['tracer']=function(outils){
         if(enR&&k===2&&T>=tBout) rougeRd11E(c,PX-24,yH-30,M+48,PAS*1.45+40,T); });
       if(enR&&T>=tZeroR+1.2&&T<tUn) etiquetteME(c,`7${NBSP}cm`,560,248,44,{z:zoom(T,tZeroR+1.2,.45),coul:ROSE,lueur:1});
       if(enR&&T>=tCourt&&T<tBout) etiquetteME(c,'trop court',700,482,54,{z:zoom(T,tCourt,.45),coul:ROUGE});
-      if(!enR&&T>=tPointQ) rondNombreE(c,'?',1004,52,36,{z:zoom(T,tPointQ,.5),coul:ORANGE});
+      if(!enR&&T>=tPointQ) rondNombreE(c,'?',985,72,34,{z:zoom(T,tPointQ,.5),coul:ORANGE}); /* 05/12 (HD 3e passe) : rentré, loin du cadre */
       tab.maj(); return; }
 
     /* la carte de fête, le point de départ, la règle */

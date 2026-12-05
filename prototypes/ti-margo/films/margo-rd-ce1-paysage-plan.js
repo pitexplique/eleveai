@@ -60,12 +60,14 @@ function planRd3PE(c,x0,y0,s,{noms={},lueurs={},T=0,taille=null,z=1}={}){ const 
       if(lieu==='ecole'){ c.strokeStyle='#343a40'; c.lineWidth=3; c.beginPath(); c.moveTo(ix,iy+w*.15); c.lineTo(ix,iy-w*.2); c.stroke(); c.fillStyle='#1c7ed6'; c.fillRect(ix,iy-w*.2,w*.2,w*.12); }
       if(lieu==='boulangerie'){ c.fillStyle='#ffd8a8'; c.strokeStyle='#d9480f'; c.lineWidth=3; c.beginPath(); c.ellipse(ix,iy,w*.3,w*.09,-.3,0,7); c.fill(); c.stroke();
         for(const d of [-.15,0,.15]){ c.beginPath(); c.moveTo(ix+w*d-6,iy+4+w*d*.3); c.lineTo(ix+w*d+6,iy-4+w*d*.3); c.stroke(); } } }
-    const tn=noms[lieu]; if(tn!=null&&T>=tn&&NOMS_RD3[lieu]){ const tx=NOMS_RD3[lieu];
-      c.font=`800 ${ts}px "Segoe UI"`; let tw=c.measureText(tx).width; /* 04/12 : un nom trop long (boulangerie) rétrécit pour tenir dans sa case */
-      let ts2=ts; if(tw>w-14){ ts2=Math.floor(ts*(w-14)/tw); c.font=`800 ${ts2}px "Segoe UI"`; tw=c.measureText(tx).width; }
-      c.fillStyle='rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(cx-tw/2-6,cy+w*.24-ts*.62,tw+12,ts*1.24,8); c.fill();
-      c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(tx,cx,cy+w*.24); } }));
+    const tn=noms[lieu]; if(tn!=null&&T>=tn&&NOMS_RD3[lieu]) nomLieuRd3PE(c,cx,cy,w,ts,NOMS_RD3[lieu]); }));
   c.restore(); return ctr; }
+/* Le nom d'un lieu, sur son étiquette blanche, dans sa case (centre cx, cy ; w = côté utile de la case ; ts = taille du texte) */
+function nomLieuRd3PE(c,cx,cy,w,ts,tx){
+  c.font=`800 ${ts}px "Segoe UI"`; let tw=c.measureText(tx).width; /* 04/12 : un nom trop long (boulangerie) rétrécit pour tenir dans sa case */
+  let ts2=ts; if(tw>w-14){ ts2=Math.floor(ts*(w-14)/tw); c.font=`800 ${ts2}px "Segoe UI"`; tw=c.measureText(tx).width; }
+  c.fillStyle='rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(cx-tw/2-6,cy+w*.24-ts*.62,tw+12,ts*1.24,8); c.fill();
+  c.fillStyle='#212529'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(tx,cx,cy+w*.24); }
 /* Un petit vélo vu d'en haut (un rond bleu avec sa sacoche) qui suit le chemin */
 function veloHautRd3PE(c,x,y,r){ c.fillStyle='#1c7ed6'; c.strokeStyle='#fff'; c.lineWidth=4; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke();
   c.fillStyle='#fcc419'; c.beginPath(); c.arc(x,y,r*.45,0,7); c.fill(); }
@@ -126,7 +128,7 @@ FILMS['plan']=function(outils){
       if(!enR&&T>=tDroiteQ2) rondNombreE(c,'?',470,112,40,{z:zoom(T,tDroiteQ2,.5),coul:ORANGE});
       if(enR&&T>=tCase2r){ const [a,b]=ctr(1,1), [p]=ctr(2,1); flecheRD(c,a+40,b-30,p-40,b-30,{u:entreE(T,tCase2r,tDroite2r+.2),coul:'#e8590c',lw:10}); }
       if(enR&&T>=tDroite2r) etiquetteME(c,'à droite',ctr(2,1)[0]+12,112,36,{z:zoom(T,tDroite2r,.45),coul:BLEU}); /* 05/12 : 36 px, un peu à droite : laisse la place à « au-dessus » */
-      if(enR&&T>=tDessus2r){ const [a,b]=ctr(1,1); flecheRD(c,a-40,b-20,a-40,b-120,{u:entreE(T,tDessus2r,tDessus2r+.3),coul:VERT,lw:10});
+      if(enR&&T>=tDessus2r){ const [a,b]=ctr(1,1); flecheRD(c,a-40,b-20,a-40,b-96,{u:entreE(T,tDessus2r,tDessus2r+.3),coul:VERT,lw:10}); /* 05/12 (HD 3e passe) : pointe 24 px plus bas, ≈ 13 px sous l'étiquette « fontaine » */
         etiquetteME(c,'au-dessus',240,112,36,{z:zoom(T,tDessus2r,.45),coul:VERT}); } /* 05/12 (HD 2e passe) : au-dessus de la FONTAINE (sur sa flèche verte), plus de la poste */
       tab.maj(); return; }
 
@@ -149,7 +151,9 @@ FILMS['plan']=function(outils){
       if(T>=ch){ const pts=[ctr(0,0),ctr(1,0),ctr(1,1)];
         const u=T>=tSuit3?entreE(T,tSuit3,tFontaine3+.2)+entreE(T,tFontaine3+.2,tEcole3):0;
         const p=cheminRd3PE(c,pts,u,{coul:'#e8590c',raccourci:.28});
-        if(T>=tPart3) veloHautRd3PE(c,p[0],p[1]-40,26); }
+        if(T>=tPart3) veloHautRd3PE(c,p[0],p[1]-40,26);
+        /* 05/12 (HD 3e passe) : l'étiquette « fontaine » redessinée PAR-DESSUS le vélo (il passait sur le mot en descendant) */
+        if(T>=tPart3){ const [fx,fy]=ctr(1,0), s=200; nomLieuRd3PE(c,fx,fy,s-2*s*.09,Math.round(s*.2),'fontaine'); } }
       tab.maj(); return; }
 
     if(T>=vh){ /* de côté, puis vu d'en haut, comme un oiseau */

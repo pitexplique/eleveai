@@ -57,7 +57,7 @@ FILMS['assemblages']=function(outils){
   const fin=x=>A[x]+DUR[x];
   const apres=(clip,m,t0)=>{ for(let n=1;n<30;n++){ const t=mot(clip,m,n); if(t>t0) return t; } throw new Error(clip+' : '+m); };
 
-  poserClasse(); const tab=cadrePaysageE();
+  poserClasse().pot.visible=false; const tab=cadrePaysageE(); /* 05/12 (HD 3e passe) : la plante du décor, cachée par la carte, laissait dépasser son pot rouge sous le tableau */
   /* zoom local : la zone visible du tableau va de x ≈ −170 à 1226 ; on agrandit (×1,2), les questions restent à gauche de la carte */
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
@@ -105,8 +105,9 @@ FILMS['assemblages']=function(outils){
       atelierRd4PE(c,T); const enR=T>=r1;
       const cubes=[]; for(let j=0;j<3;j++) for(let i=0;i<4;i++) cubes.push([i,j,PIERRE]);
       const lue=cubes.map(([i,j])=>enR&&T>=tQ1r[j]?(T<tEgale1r?(T<(tQ1r[j+1]??tEgale1r)?1:.35):0):0);
-      cubesRD(c,40,540,95,cubes,{lueurs:lue,z:zoom(T,tMuretQ1-.2,.4)});
-      if(enR) tQ1r.forEach((t,j)=>{ if(T>=t) ecrire(c,'4',488,540-95*j-58,50*zoom(T,t,.4),ROSE); });
+      /* 05/12 (HD 3e passe) : muret et « 4 » 24 px à droite, le halo jaune de la colonne de gauche ne touche plus le bord du tableau */
+      cubesRD(c,64,540,95,cubes,{lueurs:lue,z:zoom(T,tMuretQ1-.2,.4)});
+      if(enR) tQ1r.forEach((t,j)=>{ if(T>=t) ecrire(c,'4',510,540-95*j-58,50*zoom(T,t,.4),ROSE); });
       if(!enR&&T>=tCombienQ1) rondNombreE(c,'?',470,90,46,{z:zoom(T,tCombienQ1,.5),coul:ORANGE});
       if(enR){ const parts=[[tQ1r[0],'4'],[tPlus1r[0],'+'],[tQ1r[1],'4'],[tPlus1r[1],'+'],[tQ1r[2],'4'],[tEgale1r,'='],[tDouze1r,'12']];
         let x=60; c.font='800 60px "Segoe UI"'; parts.forEach(([t,s],k)=>{ const w=c.measureText(s).width; if(T>=t) ecrire(c,s,x+w/2,640,60*zoom(T,t,.4),s==='12'?ROSE:'#212529'); x+=w+22; }); }

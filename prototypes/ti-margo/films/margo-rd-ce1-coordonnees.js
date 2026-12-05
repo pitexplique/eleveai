@@ -56,7 +56,8 @@ FILMS['coordonnees']=function(outils){
     if(T>=tBateau0-.2) bateauRd6E(c,bx,by,G.s*1.1,{lueur:enR&&T>=tDD&&T<tToucheR?1:0});
     if(T<q&&T>=tCousine0){ /* la cousine, derrière sa propre grille (un écran levé) */
       /* 05/12 (HD 2e passe) : pancarte 20 % plus étroite, centrée entre le cadre et les numéros ; « ? » ×3 */
-      c.save(); c.translate(-4,40); c.scale(.8,.8);
+      /* 05/12 (HD 3e passe) : 11 px plus à gauche, la pancarte à égale distance du cadre et des numéros « 4 », « 3 » */
+      c.save(); c.translate(-15,40); c.scale(.8,.8);
       c.fillStyle='#ffa8a8'; c.beginPath(); c.roundRect(60,200,160,240,16); c.fill(); c.fillStyle='#c68642'; c.beginPath(); c.arc(140,160,48,0,7); c.fill();
       c.fillStyle='#212529'; c.beginPath(); c.arc(140,150,50,Math.PI*1.05,Math.PI*1.95); c.closePath(); c.fill(); c.beginPath(); c.arc(92,170,16,0,7); c.arc(188,170,16,0,7); c.fill();
       c.beginPath(); c.arc(124,160,5,0,7); c.arc(156,160,5,0,7); c.fill(); c.fillStyle='#1c7ed6'; c.fillRect(52,260,176,190); c.fillStyle='#fff'; c.font='800 110px "Segoe UI"'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('?',140,358); c.restore(); }

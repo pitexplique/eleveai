@@ -63,7 +63,8 @@ FILMS['deplacement']=function(outils){
     /* les places A, B, C */
     Object.entries(PL).forEach(([l,[i,j]])=>{ const [x,y]=R.caseXY(i,j), t={A:tAQ,B:tBQ,C:tCQ}[l];
       /* 05/12 (HD 2e passe) : B un peu plus bas (les roues du robot arrivé en A ne le touchent plus) ; A glisse dans le coin quand le robot y monte */
-      let dx=.3, dy=l==='B'?-.15:-.3, r0=36;
+      /* 05/12 (HD 3e passe) : B au milieu de la hauteur de sa case (≈ 27 px sous les roues du robot arrivé en A) */
+      let dx=.3, dy=l==='B'?0:-.3, r0=36;
       if(l==='A'&&enR&&T>=tUn2R){ const u=douxE(entreE(T,tUn2R,tUn2R+.4)); dx=.3+(64/G.s-.3)*u; dy=-.3+(-66/G.s+.3)*u; r0=36-8*u; }
       if(T>=t) rondNombreE(c,l,x+G.s*dx,y+G.s*dy,r0,{z:zoom(T,t,.5),coul:enR&&l==='A'&&T>=tA?VERT:'#e8590c'}); });
     /* le programme : → → ↑ */
@@ -81,7 +82,8 @@ FILMS['deplacement']=function(outils){
     if(enR){ const pn={coul:ROSE,fond:'rgba(255,255,255,.95)'};
       /* 05/12 (HD 2e passe) : « 1 », « 2 » SOUS le quadrillage (plus jamais sur le robot) ; le « 1 » de la montée à gauche de la flèche, hors du robot */
       [[tUnR,1,'1'],[tDeuxR,2,'2']].forEach(([t,i,s])=>{ if(T>=t){ const [xn]=R.caseXY(i,1); rondNombreE(c,s,xn,G.y+G.rows*G.s+30,22,{...pn,z:zoom(T,t,.5)}); } });
-      if(T>=tUn2R){ const [xn,yn]=R.caseXY(2,1); rondNombreE(c,'1',xn-80,yn-G.s*.5,24,{...pn,z:zoom(T,tUn2R,.5)}); } }
+      /* 05/12 (HD 3e passe) : « 1 » de la montée plus bas et plus à gauche, hors du halo jaune du « Bip bip » */
+      if(T>=tUn2R){ const [xn,yn]=R.caseXY(2,1); rondNombreE(c,'1',xn-95,yn-15,24,{...pn,z:zoom(T,tUn2R,.5)}); } }
     if(!enR&&T>=tOuQ) rondNombreE(c,'?',528,80,52,{z:zoom(T,tOuQ,.5),coul:ORANGE});
     if(enR&&T>=tBipR) ecrire(c,`Bip bip${NBSP}!`,528,85,64*zoom(T,tBipR,.4),ROSE);
     tab.maj();
