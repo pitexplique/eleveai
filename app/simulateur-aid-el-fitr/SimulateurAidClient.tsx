@@ -627,7 +627,7 @@ export default function SimulateurAidClient() {
           L&apos;Aïd el-Fitr marque la fin du mois de ramadan : une fête de partage. Les familles du jeu sont inventées.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b style={{ color: COULEURS.or }}>Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b style={{ color: COULEURS.or }}>EleveAI</b> 🦎
         </span>
       </footer>
     </div>

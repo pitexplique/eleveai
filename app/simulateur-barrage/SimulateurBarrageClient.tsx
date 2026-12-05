@@ -748,7 +748,7 @@ export default function SimulateurBarrageClient() {
           Takamaka sont un site dangereux : on les admire depuis le belvédère.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b className="font-bold text-[#5bc8dd]">Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b className="font-bold text-[#5bc8dd]">EleveAI</b> 🦎
         </span>
       </footer>
     </div>

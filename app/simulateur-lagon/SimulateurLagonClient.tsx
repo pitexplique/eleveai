@@ -712,7 +712,7 @@ export default function SimulateurLagonClient() {
           palme, c&apos;est des dizaines d&apos;années perdues.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b className="font-bold text-[#5bc8dd]">Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b className="font-bold text-[#5bc8dd]">EleveAI</b> 🦎
         </span>
       </footer>
     </div>

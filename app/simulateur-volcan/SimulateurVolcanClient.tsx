@@ -842,7 +842,7 @@ export default function SimulateurVolcanClient() {
           consignes de la préfecture et de l&apos;observatoire.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b className="font-bold text-[#ff8c42]">Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b className="font-bold text-[#ff8c42]">EleveAI</b> 🦎
         </span>
       </footer>
     </div>

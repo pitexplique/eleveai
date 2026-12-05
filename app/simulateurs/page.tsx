@@ -46,7 +46,7 @@ export default function SimulateursPage() {
         <header className="border-b-4 border-double border-[#1d1c16] pb-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[#1d1c16]/65">
-              Le journal · Comprendre en agissant
+              Les simulateurs · Comprendre en agissant
             </p>
             <Link
               href="/en/simulators"

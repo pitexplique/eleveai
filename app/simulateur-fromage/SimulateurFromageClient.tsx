@@ -852,7 +852,7 @@ export default function SimulateurFromageClient() {
           les éleveurs de la Plaine des Cafres.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b className="font-bold text-[#7fc4e8]">Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b className="font-bold text-[#7fc4e8]">EleveAI</b> 🦎
         </span>
       </footer>
     </div>

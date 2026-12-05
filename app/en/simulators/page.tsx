@@ -82,7 +82,7 @@ export default function EnSimulatorsPage() {
         <header className="border-b-4 border-double border-[#1d1c16] pb-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[#1d1c16]/65">
-              The journal · A bit of maths
+              The simulators · A bit of maths
             </p>
             <Link href="/simulateurs" className="text-[12px] font-black text-cyan-800 hover:underline">
               🌐 En français →

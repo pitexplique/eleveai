@@ -855,7 +855,7 @@ export default function SimulateurLumiereBlancheClient({ videos }: { videos?: { 
           Isaac Newton a montré vers 1666 que la lumière blanche contient toutes les couleurs. Un vrai disque peint paraît plutôt gris clair : la peinture renvoie moins de lumière que les lampes.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b style={{ color: COULEURS.or }}>Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b style={{ color: COULEURS.or }}>EleveAI</b> 🦎
         </span>
       </footer>
     </div>

@@ -652,11 +652,11 @@ export default function SimulateurPereNoelClient({ embed = false }: { embed?: bo
         </span>
         {embed ? (
           <a href="https://www.eleveai.fr/simulateur-pere-noel?utm_source=widget&utm_medium=embed&utm_campaign=pere-noel" target="_blank" rel="noopener noreferrer" className="ml-auto font-mono underline underline-offset-2">
-            Un jeu du <b style={{ color: COULEURS.or }}>Journal d&apos;EleveAI</b> 🦎 — eleveai.fr
+            Un jeu d&apos;<b style={{ color: COULEURS.or }}>EleveAI</b> 🦎 — eleveai.fr
           </a>
         ) : (
           <span className="ml-auto font-mono">
-            Un jeu du <b style={{ color: COULEURS.or }}>Journal d&apos;EleveAI</b> 🦎
+            Un jeu d&apos;<b style={{ color: COULEURS.or }}>EleveAI</b> 🦎
           </span>
         )}
       </footer>

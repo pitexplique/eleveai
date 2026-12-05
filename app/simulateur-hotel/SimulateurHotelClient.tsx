@@ -1207,7 +1207,7 @@ export default function SimulateurHotelClient() {
           validé avant publication.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b className="font-bold text-[#f5b942]">Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b className="font-bold text-[#f5b942]">EleveAI</b> 🦎
         </span>
       </footer>
     </div>

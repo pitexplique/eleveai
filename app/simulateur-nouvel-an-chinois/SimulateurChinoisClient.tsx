@@ -534,7 +534,7 @@ export default function SimulateurChinoisClient() {
           Le Nouvel An chinois 2027 tombe le samedi 6 février : on entre dans l&apos;année de la Chèvre.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b style={{ color: COULEURS.or }}>Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b style={{ color: COULEURS.or }}>EleveAI</b> 🦎
         </span>
       </footer>
     </div>

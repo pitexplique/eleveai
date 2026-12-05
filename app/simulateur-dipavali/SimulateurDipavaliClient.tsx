@@ -650,7 +650,7 @@ export default function SimulateurDipavaliClient() {
           Dipavali, la fête des lumières, est fêtée à La Réunion par la communauté tamoule : petites lampes, kolams de poudre colorée et grand défilé à Saint-André.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b style={{ color: COULEURS.or }}>Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b style={{ color: COULEURS.or }}>EleveAI</b> 🦎
         </span>
       </footer>
     </div>

@@ -584,7 +584,7 @@ export default function SimulateurFetKafClient() {
           Le 20 décembre, La Réunion fête la fin de l&apos;esclavage (1848) et la liberté, avec le maloya, inscrit au patrimoine de l&apos;UNESCO en 2009.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b style={{ color: COULEURS.or }}>Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b style={{ color: COULEURS.or }}>EleveAI</b> 🦎
         </span>
       </footer>
     </div>

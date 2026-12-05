@@ -1118,7 +1118,7 @@ export default function SimulateurEnergieClient() {
           coach principal d&apos;une salle de sport de Saint-Pierre.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b className="font-bold text-[#ffd23f]">Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b className="font-bold text-[#ffd23f]">EleveAI</b> 🦎
         </span>
       </footer>
     </div>

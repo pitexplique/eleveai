@@ -747,7 +747,7 @@ export default function SimulateurSapinClient() {
           Les prix des boules sont inventés pour le jeu. 1, 3, 6, 10, 15… : on les appelle les nombres triangulaires.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b style={{ color: COULEURS.or }}>Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b style={{ color: COULEURS.or }}>EleveAI</b> 🦎
         </span>
       </footer>
     </div>

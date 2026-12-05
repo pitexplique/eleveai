@@ -806,7 +806,7 @@ export default function SimulateurSucreClient() {
           une filière de ~18 000 personnes.
         </span>
         <span className="ml-auto font-mono">
-          Un jeu du <b className="font-bold text-[#f2a93b]">Journal d&apos;EleveAI</b> 🦎
+          Un jeu d&apos;<b className="font-bold text-[#f2a93b]">EleveAI</b> 🦎
         </span>
       </footer>
     </div>

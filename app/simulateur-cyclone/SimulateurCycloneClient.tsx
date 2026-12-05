@@ -861,11 +861,11 @@ export default function SimulateurCycloneClient({ embed = false }: { embed?: boo
             rel="noopener noreferrer"
             className="ml-auto font-mono underline decoration-[#62d6e8]/50 underline-offset-2 hover:text-[#e8f1f6]"
           >
-            Un jeu du <b className="font-bold text-[#62d6e8]">Journal d&apos;EleveAI</b> 🦎 — eleveai.fr
+            Un jeu d&apos;<b className="font-bold text-[#62d6e8]">EleveAI</b> 🦎 — eleveai.fr
           </a>
         ) : (
           <span className="ml-auto font-mono">
-            Un jeu du <b className="font-bold text-[#62d6e8]">Journal d&apos;EleveAI</b> 🦎
+            Un jeu d&apos;<b className="font-bold text-[#62d6e8]">EleveAI</b> 🦎
           </span>
         )}
       </footer>
