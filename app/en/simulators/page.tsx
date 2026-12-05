@@ -45,6 +45,8 @@ type EnMachine = {
   notion: string;
   cta: string;
   image: string;
+  /** Who it is for — the badges on the card (same idea as the French hub). */
+  levels: string[];
 };
 
 // The machines with an English version — newest first. Add one line per new
@@ -58,6 +60,7 @@ const EN_MACHINES: EnMachine[] = [
       "The isoperimetric idea: same string, the circle holds the most. The score 4πA/P² climbs to 1 — Yilin Wang's childhood question.",
     cta: "Blow the bubble",
     image: "/images/bulles-rondes.svg",
+    levels: ["Primary", "Middle school", "High school"],
   },
   {
     href: "/en/simulators/kakeya-needle",
@@ -67,6 +70,7 @@ const EN_MACHINES: EnMachine[] = [
       "Hong Wang, 2026 Fields Medal: the most economical U-turn — the swept area halves with every trick, all the way toward 0.",
     cta: "Spin the needle",
     image: "/images/aiguille-de-kakeya.svg",
+    levels: ["High school"],
   },
 ];
 
@@ -88,7 +92,7 @@ export default function EnSimulatorsPage() {
             Maths machines in your hand
           </h1>
           <p className="mt-3 max-w-2xl text-base font-medium leading-7 text-[#1d1c16]/80">
-            Move a slider, and a big idea comes to life. You grasp it first — then you take on the{" "}
+            Act on the drawing, and a big idea comes to life. You grasp it first — then you take on the{" "}
             <b>challenges, from age 6 to 18</b>. A growing set of machines, translated one by one.
           </p>
         </header>
@@ -108,6 +112,7 @@ export default function EnSimulatorsPage() {
                 titre={m.nom}
                 texte={m.notion}
                 cta={`🎛️ ${m.cta} →`}
+                pastilles={m.levels}
               />
             ))}
           </div>
