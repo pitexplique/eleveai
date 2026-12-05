@@ -98,8 +98,8 @@ class EquadiffDefiTerminale(ExpBase):
         self.ecran_piege()
         self.ecran_question(
             "07",
-            [self.t("Un autre os contient", 32), self.t("12,5 % du carbone 14 de départ.", 32),
-             self.sans_audit(self.t("Quel est son âge ?  (T = 5730 ans)", 32))],
+            [self.t("Un autre os contient", 32), self.t("12,5 % du carbone 14", 32),
+             self.t("de départ. Quel âge ?", 32)],
             ["17 190 ans", "11 460 ans", "45 840 ans"],
             0, ["Un autre os", "14 de départ", "Quel est"],
             [("un huitième :", self.sans_audit(self.F("12,5 % = 1/8", 40, AMBRE))),
@@ -107,13 +107,15 @@ class EquadiffDefiTerminale(ExpBase):
              ("17190 ans. La", self.F("3 × 5730 = 17 190 ans", 40, VERT_OK)),
              ("La réponse B", self.t("B : ne compte que deux demi-vies", 30, ROUGE_ERREUR)),
              ("8, au lieu", self.t("C : multiplie par 8 au lieu de compter les moitiés", 30, ROUGE_ERREUR))],
-            croix=[("La réponse B", 1), ("8, au lieu", 2)])
+            figure=self.figure_7, croix=[("La réponse B", 1), ("8, au lieu", 2)])
         fs = 34
         noir = "#0f172a"
         self.ecran_copie("08-rediger", "Au bac : trois lignes", "Au bac", [
             ("Un : on résout", self.F("On résout l'équation :  N(t) = N₀ e^{−λt}.", fs, noir)),
             ("Deux : on traduit", self.F("On traduit la donnée par une équation en e^{−λt}.", fs, noir)),
-            ("Trois : on isole", "On isole l'exponentielle, on prend le ln,\net on conclut avec une unité (en ans)."),
+            ("Trois : on isole", VGroup(self.F("On isole l'exponentielle, on prend le ln,", fs, noir),
+                                        self.F("et on conclut avec une unité (en ans).", fs, noir))
+             .arrange(DOWN, aligned_edge=LEFT, buff=0.1)),
         ])
         self.ecran_defi([
             ("Un morceau", self.sans_audit(self.F("Rappel :  λ = ln 2 / 5730", 36, GREY_A))),
@@ -183,7 +185,7 @@ class EquadiffDefiTerminale(ExpBase):
 
     def ecran_idee(self):
         self.nouvel_ecran("02-idee")
-        g = Graphe((0, 3.2), (0, 1.15), (1.7, -1.7), (6.3, 2.2))
+        g = Graphe((0, 3.2), (0, 1.15), (2.3, -1.7), (6.3, 2.2))   # 0,3 au moins entre le texte et l'axe
         ax = self.sans_audit(g.axes())
         lt = self.t("t (ans)", 24, GREY_A).next_to(g.G(3.2, 0), DOWN, buff=0.12).align_to(g.G(3.2, 0), RIGHT)
         ly = self.t("N(t)", 24, BLEU_CALCUL).next_to(g.G(0, 1.15), RIGHT, buff=0.15)
@@ -198,7 +200,7 @@ class EquadiffDefiTerminale(ExpBase):
         self.play(FadeIn(l1, scale=1.2), Create(ax), FadeIn(lt), FadeIn(ly), run_time=0.5)
         fs = 32
         self.au_mot("14, t en")
-        l2 = self.col(self.t("N(t) : nombre d'atomes de carbone 14", fs), 1.45, xl=x0)
+        l2 = self.col(self.t("N(t) : nombre d'atomes de carbone 14", fs, larg=7.2), 1.45, xl=x0)
         self.play(FadeIn(l2, shift=UP * 0.1), run_time=0.35)
         self.au_mot("t en années")
         l3 = self.col(self.t("t : en années", fs, GREY_A), 0.85, xl=x0)
@@ -207,7 +209,7 @@ class EquadiffDefiTerminale(ExpBase):
         l4 = self.col(self.sans_audit(self.t("λ > 0", 36, AMBRE)), 0.85, xl=-2.4)
         self.play(FadeIn(l4, scale=1.2), run_time=0.3)
         self.au_mot("Plus il y a")
-        l5 = self.col(self.t("plus d'atomes → plus de disparitions", fs, GREY_A), 0.2, xl=x0)
+        l5 = self.col(self.t("plus d'atomes → plus de disparitions", fs, GREY_A, larg=7.2), 0.2, xl=x0)
         self.play(FadeIn(l5, shift=UP * 0.1), Create(c), run_time=0.7)
         self.au_mot("C'est y prime")
         l6 = self.col(self.F("C'est  y′ = ay", 38), -0.6, xl=x0)
@@ -218,6 +220,8 @@ class EquadiffDefiTerminale(ExpBase):
         self.au_mot("Donc N de t")
         l8 = self.col(self.F("N(t) = N₀ e^{−λt}", 52, BLEU_CALCUL, c_exp=AMBRE), -1.6, xl=x0)
         n0 = self.t("N₀", 26, BLEU_CALCUL).next_to(g.G(0, 1), LEFT, buff=0.12)
+        for _l in (l2, l5, l6, l7):   # 0,3 au moins entre le texte et le graphe (axe, N₀, N(t))
+            assert _l.get_right()[0] <= n0.get_left()[0] - 0.3, (_l.get_right()[0], n0.get_left()[0])
         self.play(FadeIn(l8, scale=1.2), FadeIn(n0), run_time=0.45)
         self.encadrer(l8)
         self.attendre_voix(marge=0.6)
@@ -274,6 +278,13 @@ class EquadiffDefiTerminale(ExpBase):
         n0 = self.t("N₀", 26, BLEU_CALCUL).next_to(g.G(0, 1), LEFT, buff=0.12)
         self.play(Create(ax), Create(c), FadeIn(n0), run_time=0.8)
         return -0.05
+
+    def figure_7(self):
+        """Le rappel de la donnée (dite en 03 et 05), à gauche : pas un nombre lu ici."""
+        rap = self.sans_audit(self.t("Rappel :  T = 5730 ans", 38, VERT_DV))
+        rap.move_to(P(0, 2.3)).align_to(P(GAUCHE, 0), LEFT)
+        self.play(FadeIn(rap, shift=RIGHT * 0.1), run_time=0.35)
+        return rap.get_bottom()[1]
 
     def point_4(self, x, nom):
         g = self._g4
