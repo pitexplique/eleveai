@@ -96,7 +96,7 @@ FILMS['code']=function(outils){
       crayonFa6E(c,a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr,{z:zoom(T,tDessine0-.4,.35)}); }
     soeurFa6E(c,850,470,.86,{T});
     if(T>=tGrande0&&T<tCode0) etiquetteME(c,'ma grande sœur',800,80,52,{z:zoom(T,tGrande0,.45),coul:'#7048e8'});
-    if(T>=tCode0) etiquetteME(c,`code tous ses angles droits${NBSP}!`,528,72,48,{z:zoom(T,tCode0,.45),coul:ROSE});
+    if(T>=tCode0) etiquetteME(c,`code tous ses angles droits${NBSP}!`,640,72,34,{z:zoom(T,tCode0,.45),coul:ROSE});
     tab.maj();
   }
 

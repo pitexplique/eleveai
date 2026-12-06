@@ -149,7 +149,7 @@ FILMS['code']=function(outils){
       const [S,P,Q]=coin(TRI,0);
       if(T>=tUn2) codeFA(c,S,P,Q,{t:62,lw:8,u:entreE(T,tUn2,tUn2+.5),lueur:T>=tUnCode2?1:0});
       if(T>=tUn2) etiquetteME(c,'un seul angle droit',255,90,42,{z:zoom(T,tUn2,.45),coul:ROSE});
-      if(T>=tUnCode2) etiquetteME(c,'1 seul code',330,320,46,{z:zoom(T,tUnCode2,.45),coul:ROUGE,lueur:1});
+      if(T>=tUnCode2) etiquetteME(c,'1 seul code',340,235,46,{z:zoom(T,tUnCode2,.45),coul:ROUGE,lueur:1});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : le plan ; un petit carré clignote dans un coin ; réponse : c'est le code */
@@ -160,7 +160,7 @@ FILMS['code']=function(outils){
       if(!enR){ if(T>=tCarreQ1) rondNombreE(c,'?',405,100,46,{z:zoom(T,tCarreQ1,.5),coul:ORANGE}); tab.maj(); return; }
       if(T>=tCode1r&&T<tPas1r) etiquetteME(c,'le code',255,95,56,{z:zoom(T,tCode1r,.45),coul:ROSE});
       if(T>=tAngle1r&&T<tPas1r) etiquetteME(c,'angle droit',255,400,48,{z:zoom(T,tAngle1r,.45),coul:'#2b8a3e'});
-      if(T>=tPas1r) etiquetteME(c,'pas une figure à compter',275,95,34,{z:zoom(T,tPas1r,.45),coul:'#495057'});
+      if(T>=tPas1r) etiquetteME(c,'pas une figure à compter',268,95,34,{z:Math.min(1.05,zoom(T,tPas1r,.45)),coul:'#495057'});
       tab.maj(); return; }
 
     if(T>=up){ /* un code par angle droit : le rectangle, un code dans chaque coin au mot */

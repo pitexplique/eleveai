@@ -137,7 +137,7 @@ FILMS['angle-droit']=function(outils){
       const lc=T>=tQuatre2&&!enR&&T<tComb?1:0;
       tiroirFa4PE(c,P,{lueurCotes:enR&&T>=tTravers2r&&T<tDeux2r?{2:1}:{},lueurSommets:lc?{0:1,1:1,2:1,3:1}:{}});
       if(lc) for(const p of P) halo_FA(c,p[0],p[1],40,1);
-      if(!enR&&T>=tQuatre2) etiquetteME(c,`4${NBSP}coins`,270,300,44,{z:zoom(T,tQuatre2,.45),coul:ORANGE,lueur:lu(T,tQuatre2,tComb)});
+      if(!enR&&T>=tQuatre2) etiquetteME(c,`4${NBSP}coins`,255,328,44,{z:zoom(T,tQuatre2,.45),coul:ORANGE,lueur:lu(T,tQuatre2,tComb)});
       if(enR&&T>=tEq2r-.2){ const z=zoom(T,tEq2r-.2,.45);
         const al=T>=tHaut2r?.3:1; /* jugées (✓) : on les estompe quand Karim passe au haut */
         equerreFA(c,BG[0],BG[1],{a:0,sens:1,L1:150,L2:130,z,alpha:al,lueurCoin:lu(T,tColle2r)});
