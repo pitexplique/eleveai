@@ -22,6 +22,11 @@ import { ArrowRight, GraduationCap, Gift, PlayCircle, Users, Mail, PenLine, Targ
 import { CAP_VIDEOS, ECHEANCE_CAP, etatCompteurVideos } from "@/lib/videos/compteur";
 import { EXERCICES, visiteursDeLaSemaine } from "@/lib/accueil/chiffres-semaine";
 import CompteurReponsesCoach from "@/components/coach/CompteurReponsesCoach";
+import NOTIONS from "@/lib/videos/bilans-notions.json";
+
+/** Les notions de maths du coach, une par carte mentale, CP → Tle : sans les
+ *  « adulte », retirés du bandeau de l'accueil le même jour (06/12). */
+const NOMBRE_NOTIONS = Object.keys(NOTIONS).filter((k) => !k.startsWith("adulte/")).length;
 import { OFFRE, OUVERTURE_SUIVI, montant } from "@/lib/tarifs";
 
 export type VarianteCompteur = "barre" | "ligne";
@@ -49,7 +54,6 @@ function Ligne({ children, couleur }: { children: React.ReactNode; couleur: stri
 export function BandeChiffres() {
   const c = etatCompteurVideos();
   const cap = CAP_VIDEOS.toLocaleString("fr-FR");
-  const visiteurs = visiteursDeLaSemaine();
   const chiffre = (valeur: string, libelle: string) => (
     <div className="flex flex-col-reverse items-center text-center">
       <dt className="text-xs font-bold leading-tight text-slate-600 sm:text-sm">{libelle}</dt>
@@ -62,8 +66,12 @@ export function BandeChiffres() {
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <CompteurReponsesCoach chiffre className="sm:!items-center sm:!text-center [&>dd]:!text-2xl sm:[&>dd]:!text-3xl sm:[&>dt]:!text-sm" />
         {chiffre(c.capAtteint ? `+ ${cap}` : c.nombreTexte, "vidéos")}
-        {visiteurs !== null && chiffre(visiteurs.toLocaleString("fr-FR"), "visiteurs par semaine")}
         {chiffre(EXERCICES.exercices.toLocaleString("fr-FR"), "exercices de maths")}
+        {/* 06/12, Frédéric : « laisse le nombre de questions répondues et choisis un autre
+            sujet », « affiche le nombre de vidéos et d'exercices », « propose ! » → les
+            visiteurs (relevé Vercel tapé à la main) cèdent la place aux NOTIONS du coach,
+            comptées dans lib/videos/bilans-notions.json (même source que les cartes mentales). */}
+        {chiffre(NOMBRE_NOTIONS.toLocaleString("fr-FR"), "notions, du CP à la Tle")}
       </dl>
       <p className="mt-3 border-t border-slate-100 pt-2 text-center text-sm font-bold text-slate-700">
         🌙 Des élèves s&apos;entraînent le soir, et parfois même le matin avant l&apos;école.
