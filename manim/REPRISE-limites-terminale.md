@@ -2570,3 +2570,116 @@ rendu long. ⛔ **Mais « ce verrou n'avait pas lieu d'être pris » est un rais
 un verrou qui dépend d'un raisonnement n'en est plus un.** On le prend quand même : il
 est gratuit quand il est libre, et ça garde la règle **mécanique** au lieu de la rendre
 discutable.
+
+---
+
+# 23. LE CONTOUR PASSE — ET LE DÉNOMINATEUR N'EST PAS 12 (06/12, 18 h)
+
+## 23.1 LE GESTE, ET SA MESURE
+
+`lim_ecrans.py` → `Polygon(*p, stroke_width=2, stroke_color=color, fill_color=color,
+fill_opacity=0.16)`. **Remplissage, couleur et forme inchangés.** Mesuré sur la sonde
+1080p refaite, même colonne : arêtes **RGB(249, 115, 22) = 7,49:1**, remplissage toujours
+1,17:1, pointillé et courbe intacts.
+
+Regardé à 1:1 sur **trois géométries** (`e5 02-idee` 26 px · `e1 02-idee` et
+`e3 05-appliquer` ~105 px) : ⭐ **aucune ne se lit comme du bruit**, les trois rendent un
+rectangle et non trois traits. Outil : `manim/poste2/sonde-couloirs-1080p.py`, une classe
+par géométrie — ⛔ **pas une sonde pour toutes**, puisque c'est la hauteur qui pouvait
+les séparer.
+
+⭐⭐ **Gain imprévu** : le bord **gauche** du polygone marque l'abscisse `depuis`. La
+bande pleine ne disait pas « à partir d'un certain moment » ; le contour le dit. **Le
+critère du § 17.3 devient visible au lieu d'être seulement vrai.**
+
+## 23.2 ⛔⛔ 11 APPELS DANS 8 FICHIERS — ET LE DOUZIÈME EST UN COMMENTAIRE
+
+| fichier | appels réels |
+|---|---|
+| `lim_asymptote.py` | **3** (333 · 459 · 579) |
+| `lim_infini.py` | 2 (299 · 423) |
+| `lim_reference.py` · `lim_defi.py` | 1 · 1 |
+| les 4 shorts `reference` `infini` `asymptote` `defi` | 1 chacun |
+| **total** | **11** |
+
+Le « douzième » est `lim_asymptote.py:521`, **une ligne de commentaire qui cite un
+appel** : `` # … `g_couloir(G, 3, 0,6, depuis=4)` `` — la trace écrite de la correction
+du 02/12.
+
+> ⭐⭐ **Un commentaire qui cite un appel se compte comme un appel quand on grep.**
+> Même famille que « un chemin de fichier n'identifie pas un contenu » : le texte qui
+> *décrit* du code n'est pas du code.
+
+⚠️ Et le premier compte du chef donnait 11 **par chance** : son motif exigeait `self.`,
+que le commentaire n'a pas. ⛔ **Le 11 n'est sûr que parce que les commentaires ont
+ensuite été exclus explicitement**, pas parce que le grep était bon.
+
+⭐ Le bon dénominateur est **11 dans 8 fichiers** — et « six couloirs de la série »
+(§ 22.3) était faux.
+
+## 23.3 LES QUATRE SHORTS : LE CALCUL RÈGLE LE RISQUE, PAS LE REGARD
+
+Épaisseur de bande au format de livraison (1080×1920, donc 240 px/unité) :
+
+| short | `demi` | `yr` | `h` | bande |
+|---|---|---|---|---|
+| `s1` reference | 0,09 | (−0,15 ; 1,15) | 2,7 | **90 px** |
+| `s3` infini | 0,16 | (−0,30 ; 2,60) | 2,7 | **72 px** |
+| `s5` asymptote | 5,0 | (−8 ; 92) | 3,0 | **72 px** |
+| `s6` defi | 0,8 | (−1,5 ; 9,5) | 3,0 | **105 px** |
+
+⭐ La plus mince fait **72 px**, près de trois fois les 26 px d'`e5` qui lisent déjà bien.
+⛔ **Aucun risque de fusion des deux arêtes** — c'était la crainte des « trois
+parallèles », et elle ne portait que sur les bandes minces.
+
+⚠️ **Mais le calcul ne prouve qu'une chose** : que les arêtes ne se touchent pas. Il ne
+dit pas si ça a l'air juste — une bande de 90 px dans un repère de 2,7 unités fait 14 %
+de la hauteur du graphe, contournée. ⛔ Pas urgent : trois shorts sont gelés et `s1` est
+hors périmètre jusqu'à sa coupe. On les regardera quand ils reviendront.
+
+## 23.4 ⭐⭐ CE QUE LE CONTOUR A RÉVÉLÉ, ET QUI N'EST PAS UN DÉFAUT
+
+Sur `e1` et `e3` la limite est y = 0, donc la bande recouvre l'axe des abscisses et ses
+graduations — invisible à 1,17:1, visible maintenant. Contraste des graduations **posées
+sur** la bande : blanc **17,89:1**, violet du marcheur **6,57:1**, très au-dessus du
+plancher. ⭐ **Le contour n'a pas créé ça, il l'a montré.** Rien à faire.
+
+## 23.5 ⭐⭐⭐ LE MÊME ŒIL, LE MÊME OBJET, DEUX VERDICTS OPPOSÉS
+
+En 480p : « la bande n'est pas visible du tout ». En 1080p : « un rectangle ambre franc,
+nettement détaché du fond ». **Le même œil, le même objet à 1,17:1, deux fois avec
+assurance.**
+
+> ⭐⭐ **L'œil juge mal la PRÉSENCE d'un aplat faible** — elle dépend de l'entourage, de
+> l'écran et de l'attention. Sur du texte blanc sur noir il est fiable, et toute la
+> journée le montre. ⛔ **Sur un aplat, on mesure.**
+
+Avec le § 20.4, cela fait **deux biais connus du même instrument** :
+- le **zoom** sur-rapporte les écarts fins (7 px contre 15 criaient à ×4) ;
+- l'**œil** sur- ou sous-rapporte les aplats faibles, selon le moment.
+
+⭐ Dans les deux cas il trouve le **candidat**, et dans les deux cas il ne le **juge**
+pas.
+
+## 23.6 ⚠️ TOUCHER LE SOCLE PÉRIME LES DOUZE JOURNAUX — ET ON NE LIT PAS PENDANT QU'ON ÉCRIT
+
+`fraicheur-journaux-limites.py` a déclaré les journaux périmés **immédiatement** après la
+modification du socle : l'instrument a fait son travail avant qu'un total puisse être
+cité.
+
+⛔ **Et le chef a lu le compte de périmés pendant que le dry réécrivait les journaux** :
+le nombre obtenu diffère de celui de la production, et **il ne vaut rien, ni dans un sens
+ni dans l'autre**. Ce n'est pas une contradiction, c'est une lecture prise pendant une
+écriture. Aucun chiffre d'alarme n'est porté ici avant la sortie du dry.
+
+⭐ **Le remède qui rend ses chiffres à une mesure périmée : l'accrocher à un commit.**
+« 5 francs · 64 lignes · 32 dont 6, **à `f6ea5a38a`** » est vérifiable pour toujours ;
+« avant le contour » est un souvenir dès demain. ⭐⭐ **Un journal périmé n'est pas faux,
+il est daté** — la règle « un journal mort n'est pas une mesure » vise celui qu'on cite
+comme l'état **courant**.
+
+## 23.7 ⚠️ ET LE SEUL HD DE LA SÉRIE EST MAINTENANT ANTÉRIEUR À SON SOCLE
+
+`s1-hd.mp4` : 13:56:33. `lim_ecrans.py` : 14:56:41. Il était déjà périmé par la coupe à
+venir ; il l'est doublement. ⭐ Ce qu'il garde et qui ne périme pas : **il a prouvé que
+la chaîne HD rend juste. Il ne représente plus la source, il représente la chaîne.**
