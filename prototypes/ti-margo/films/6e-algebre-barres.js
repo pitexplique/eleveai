@@ -52,7 +52,7 @@ FILMS['barres']=function(outils){
       const u=alAp(T,finTitre,.6); c.globalAlpha=u; alRuche(c,200,520,150,200); alRuche(c,430,520,170,320); c.globalAlpha=1;
       ecrire(c,'petite',200,575,40,AL_BLANC); ecrire(c,'grande',430,575,40,AL_BLANC);
       for(let i=0;i<4;i++){ const a=T*1.4+i*1.6; alAbeille(c,(i<2?200:430)+Math.cos(a)*120,(i<2?250:140)+Math.sin(a*1.3)*35,1,T+i); }
-      if(T>=m0(16)) etiqCraie(c,'+ 12 kg',610,250,50*alZ(T,m0(16)),AL_ECART);
+      if(T>=m0(16)) etiqCraie(c,'+ 12 kg',610,470,50*alZ(T,m0(16)),AL_ECART);
       const t24=m0(22);
       if(T>=m0(17)){ alProg(c,[[m0(18),'48'],[m0(19),'48 ÷'],[m0(21),'48 ÷ 2'],[t24,'48 ÷ 2 = 24']],T,820,120,56,AL_BLANC);
         if(T>=m1(13)) alBarreTrait(c,T,m1(13),820,120,330); }

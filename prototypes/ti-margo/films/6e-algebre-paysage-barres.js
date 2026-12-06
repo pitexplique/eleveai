@@ -24,12 +24,12 @@ FILMS['barres']=function(outils){
   const zz=alZ, ap=alAp;
   /* Le grand schéma : k = 15 px par kilo (petite 18 → 324 ; écart 12 → 216 ; grande 30 → 540) */
   const k=18, X0=240, H=100, YP=150, YG=290, WP=18*k, WE=12*k, XB=X0+WP+WE+22;
-  /* Question 1 : 3 barres égales de 9 (k1 = 14,5 → 130,5 chacune) ; question 2 : petit 8, écart 4 (k2 = 18) */
-  const k1=165/9, k2=26;
+  /* Question 1 : 3 barres égales de 9 (k1 = 14,5 → 130,5 chacune) ; question 2 : petit 8, écart 4 (k2 = 38) */
+  const k1=165/9, k2=38;
   /* Défi : 300 g → 180 px (k3 = 0,6) */
   const k3=.7;
   alVerifier(k,[[WP,18,'petite'],[WE,12,'écart'],[WP+WE,30,'grande']],'barres schéma');
-  alVerifier(k1,[[165,9,'Q1 part']],'barres Q1'); alVerifier(k2,[[208,8,'Q2 petit'],[104,4,'Q2 écart']],'barres Q2'); alVerifier(k3,[[210,300,'défi petit'],[420,600,'défi grand']],'barres défi');
+  alVerifier(k1,[[165,9,'Q1 part']],'barres Q1'); alVerifier(k2,[[304,8,'Q2 petit'],[152,4,'Q2 écart']],'barres Q2'); alVerifier(k3,[[210,300,'défi petit'],[420,600,'défi grand']],'barres défi');
 
   /* Le grand schéma, avec ce qu'on choisit d'y voir */
   function schema(c,T,{uP=1,uG=1,uE=1,aE=1,txtP='?',txtG='?',txtE='12',acc=1,accTxt='48 kg',acc2='en tout',lblP=1,lblG=1,egal=0}={}){
@@ -79,7 +79,7 @@ FILMS['barres']=function(outils){
         if(T>=tq) etiqCraie(c,'petit pot : ? g',810,490,50*zz(T,tq),'#ffd43b');
         return; }
       if(T>=S.q2){ /* question 2 : somme 20, le grand dépasse le petit de 4 (petit 8, écart 4 : longueurs justes) */
-        const XQ=-55, YQ1=180, YQ2=360, HQ=100, WQ=8*k2, WEQ=4*k2;
+        const XQ=-80, YQ1=160, YQ2=375, HQ=110, WQ=8*k2, WEQ=4*k2;
         const tb=K('07-question',1), t20=K('07-question',6), tg=K('07-question',8), t4=K('07-question',13);
         const rR=S.r2, tRet=K('07b-reponse',3), t16=K('07b-reponse',8), t8=K('07b-reponse',13), tP=K('07b-reponse',17), tG=K('07b-reponse',20);
         const aE=T<tRet?1:T<tG?1-.8*ap(T,tRet+.3,1):1;
