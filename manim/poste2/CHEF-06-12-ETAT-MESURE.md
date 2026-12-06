@@ -183,7 +183,7 @@ une heure plus tard au chiffre suivant :
 | ou | ce qui est ecrit | date de la mesure |
 |---|---|---|
 | `REPRISE-limites-terminale.md:656` | « **30** `AUDIT-AVANCE` et 4 `RETARD` » | 01/12, § 9.6 |
-| `REPRISE-limites-terminale.md:1207` | « 44 `RAPETISSE` + **29** `AUDIT-AVANCE` » | 03/12, § 9.2 |
+| `REPRISE-limites-terminale.md:1207` | « 44 `RAPETISSE` + **29** `AUDIT-AVANCE` » | 03/12, **§ 13.1** |
 
 ⛔⛔ **Le meme fichier porte 30 et 29, a 551 lignes d'ecart, et rien ne l'a signale.** Et le
 total global de son journal le disait aussi : « 76 lignes a lire » = 44 + **30** + 2 RETARD.
@@ -233,3 +233,61 @@ renommage seul laissait le relevé sans sa peremption :
 
 ⭐⭐ **Le nom porte desormais la DATE du releve, pas son compte** : une date ne pourrit pas,
 un compte pourrit. C'est la regle generale, et elle depasse ce fichier.
+
+---
+
+## 8. ⭐⭐⭐ POURQUOI LA CONTRADICTION A TENU CINQ JOURS — LA CAUSE EST STRUCTURELLE
+
+⛔⛔ **Et je m'etais trompe sur l'adresse en l'ecrivant.** J'avais range la ligne 1207 au
+§ 9.2 ; elle est au **§ 13.1**. `lim-releve` l'a releve, et sa cause n'est pas mon
+inattention — **c'est que le fichier s'y prete.** Verifie sur les en-tetes, pas suppose :
+
+    641  § 9.6  ->  659 § 9.6bis  ->  721 § 9.7  ->  788 § 9.8
+    976  § 9.2       <-- 188 lignes APRES le § 9.8
+    1080 § 12.1  ·  1199 § 13.1
+
+⭐⭐ **Les numeros de section ne suivent pas l'ordre de lecture.** A qui on dit « vois le
+§ 9.2 », descend la ou 9.2 devrait etre — juste apres 9.1 — et atterrit dans le § 9.1quater.
+**C'est comme ca qu'un chiffre faux se cache en pleine page pendant cinq jours**, et c'est
+comme ca que j'ai cite la mauvaise section a mon tour, deux heures apres avoir ecrit la
+regle sur les chiffres qui se cachent.
+
+### ⛔⛔ TROIS TABLEAUX D'ETAT EMPILES, ET AUCUN DECLARE PERIME
+
+| § | ligne | date de la mesure |
+|---|---|---|
+| 9.2 | 976 | 01/12 |
+| 12.1 | 1080 | 02/12 |
+| 13.1 | 1199 | 03/12 |
+
+**Rien dans la note ne dit lequel fait foi.** C'est exactement la forme du nom de fichier a
+85 : *un chiffre mort reste lisible parce que rien ne dit qu'il est mort.* ⭐ La structure
+**invite** la contradiction, elle ne l'empeche pas — et une note qui decrit la faute ne la
+previent pas, seule une porte le fait.
+
+✅ **L'ecart du 29 est ferme pour de bon, et pas seulement a la 1207** : elle a lu les deux
+autres tableaux, **ni § 9.2 ni § 12.1 ne portent de compte `AUDIT-AVANCE`**. Le 30 n'a plus
+de contradicteur dans ce fichier.
+
+### ⚠️ ET LE `+` QUI EST UN AVEU — avec la trouvaille qu'elle n'avait pas
+
+Elle signale, sans demander de geste, que § 9.2 dit « 11 347 marques » et § 12.1
+« **11 201+** marques ». Les deux ne se contredisent pas (11 347 satisfait « 11 201 ou
+plus »), mais *un `+` sur un compte est un aveu* : « je n'ai pas fini de compter », ecrit
+dans une colonne qui dit « le chiffre ».
+
+⭐⭐ **Et j'ajoute ce qu'elle n'avait pas vu, mesure sur les trois occurrences** :
+
+    649   § 9.6   « 11 347 »      01/12
+    986   § 9.2   « 11 347 »      01/12
+    1089  § 12.1  « 11 201+ »     02/12   <-- LE PLUS RECENT, ET LE SEUL IMPRECIS
+
+⛔ **Le `+` est sur le compte le PLUS RECENT des trois.** Deux mesures exactes et anciennes,
+une approximation plus neuve : la precision a **regresse** dans le temps. ⚠️ Le reflexe
+« le plus recent fait foi » donne donc ici le moins bon chiffre — et c'est precisement le
+reflexe qu'on applique a trois tableaux d'etat empiles. ⭐ *Le plus recent n'est pas le plus
+mesure.*
+
+⛔ Ce n'est pas un chiffre FAUX, donc il n'est pas couvert par « un releve faux qui attend
+coute plus qu'il ne protege » : **il attend l'ordre neuf**. La distinction se tient :
+on corrige pendant l'arret ce qu'on sait faux, pas ce qu'on trouve imprecis.
