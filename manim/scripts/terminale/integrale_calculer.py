@@ -214,7 +214,7 @@ class IntegraleCalculerTerminale(LyceeBase):
         n2, d2 = frac_parts(l2[4])
         self.montrer(("En 12", l2[0]), ("1,5 fois", l2[1]), ("144, moins", l2[2]), ("1728 sur", VGroup(l2[3], n2)), ("sur 12. Soit", d2))
         l3 = self.F("=216", "-144", r"\ \ =72", fs=40)
-        l3.move_to(P(0, -1.6)).shift(RIGHT * (l2[0].get_right()[0] - 0.42 - l3[0].get_left()[0]))
+        l3.move_to(P(0, -1.8)).shift(RIGHT * (l2[0].get_right()[0] - 0.42 - l3[0].get_left()[0]))
         l3[2].set_color(VERT_L)
         self.montrer(("Soit 216", l3[0]), ("144 : 72", l3[1]), ("72. En", l3[2], "pop"))
         l4 = self.F("F(0)=", "0", fs=40).next_to(l3, RIGHT, buff=0.9)
@@ -371,7 +371,7 @@ class IntegraleCalculerTerminale(LyceeBase):
 
         # 09 : la valeur moyenne
         q1, q2, q3, q4 = gras("Sur", 32), self.F(r"[0\,;", "4]", fs=36), gras("l'intégrale de f vaut", 32), self.F("20", fs=36)
-        self.sur_ligne(q1, q2, buff=0.2)
+        self.sur_ligne(q1, (q2, q2[0][1]), buff=0.2)
         self.sur_ligne(q3, q4, buff=0.2)
         ligne1 = self.dits(["Sur l'intervalle", "de 0", "0 à 4"], [q1, q2[0], q2[1]])
         ligne1b = self.dits(["l'intégrale de f", "vaut 20"], [q3, q4])
