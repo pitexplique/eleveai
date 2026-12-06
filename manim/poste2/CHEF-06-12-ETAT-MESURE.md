@@ -622,3 +622,31 @@ Son « lance le hd » n'a plus de cible : sa propre réponse « la vidéo » a s
 pas une question** — il a déjà tranché deux fois (« la qualité passe en premier » le
 05/12, « oui, lance » ce matin sur *les corrections puis les HD*). Je lui dis l'état,
 je ne lui refais pas trancher une décision qu'il a prise.
+
+---
+
+## 15. ⛔⛔ `git add` PUIS `git commit` EMPORTE CE QUE L'AUTRE SESSION A DÉJÀ INDEXÉ
+
+Au moment de committer mes notes, `git status` donnait :
+
+```
+AM manim/poste2/sonde-couloirs-1080p.py      <- la productrice, DEJA INDEXE
+ M manim/scripts/terminale/lim_ecrans.py     <- la productrice, en vol
+ M manim/REPRISE-limites-terminale.md        <- moi
+```
+
+⛔ `git add mon-fichier && git commit` aurait emporté **sa sonde indexée**, parce que
+`commit` sans chemin publie **tout l'index**, pas ce que je viens d'ajouter.
+
+> ⭐⭐ Le remède : **`git commit -F - -- <chemins>`**, sans `git add`.
+> Un `commit` avec pathspec ne prend que ces chemins, **depuis l'arbre de travail**, et
+> laisse l'index de l'autre session intact. Vérifié : mon commit ne contient qu'un
+> fichier, et sa sonde est restée `AM` après.
+
+⭐ La règle connue était « ⛔ jamais `git add -A`, plusieurs sessions tournent ». Elle ne
+suffit pas : **un `git add` nominatif est sûr, le `git commit` qui le suit ne l'est
+pas.** Le danger n'est pas ce qu'on ajoute, c'est ce qui **était déjà** dans l'index.
+
+⚠️ Et c'est la troisième faute de `git add` de la journée après celle du § 12 (un
+`2>/dev/null` qui avalait un pathspec absent). ⛔ Les deux viennent de la même illusion :
+**croire que `git add` décrit le commit.** C'est `git commit` qui le décide.
