@@ -173,8 +173,28 @@ CLE_EN_PREMIER = {"dire", "ouvrir", "commentaire", "page_abonnement", "fin_short
 # voix ou des réglages. ⛔ Les compter ferait croire à du texte affiché.
 PAS_DU_TEXTE = {"au_mot", "au_fin", "au_pos", "dire", "ouvrir", "attendre_voix",
                 "q_pause", "lettres", "sans_audit", "get", "setdefault"}
-# le texte FIXE que `page_abonnement()` pose, lu dans le socle (identique aux 8 épisodes)
-TEXTE_ABONNEMENT = ["Entraîne-toi sur", "eleveai.fr", "Abonne-toi !", "@eleveai974"]
+# le texte FIXE que `page_abonnement()` pose, lu dans le socle (identique aux 6 épisodes)
+TEXTE_ABONNEMENT = ["Entraîne-toi sur", "eleveai.fr", "ou sur YouTube", "@eleveai974"]
+# ⛔⛔ ET CETTE LISTE EST UNE COPIE A LA MAIN A COTE DE SA SOURCE — l'accident le plus
+# repete de la maison. Elle disait « Abonne-toi ! » jusqu'au 06/12/2026, trois jours
+# apres que le socle l'ait change : l'outil mesurait alors le temps de lecture d'un
+# texte QUI N'EST PLUS A L'ECRAN, et il le faisait sans une alarme.
+# ⭐⭐ DONC PAS UNE QUATRIEME NOTE, UN REFUS : on relit le socle et on s'arrete si la
+# copie a derive. Six lignes, et la derive devient impossible au lieu d'etre deconseillee.
+# ⚠️ On cherche la chaine entre guillemets (`"Abonne-toi !"`), pas la chaine nue : sans
+# les guillemets, un libelle cite dans un COMMENTAIRE suffirait a faire passer le
+# controle -- et le socle en cite justement l'ancien, pour expliquer la correction.
+_SOCLES = [Path(__file__).resolve().parent.parent / "scripts" / "terminale" / n
+           for n in ("lim_ecrans.py", "lim_ecrans_short.py")]
+for _s in _SOCLES:
+    _src = _s.read_text(encoding="utf-8")
+    _absents = [t for t in TEXTE_ABONNEMENT if f'"{t}"' not in _src]
+    if _absents:
+        raise SystemExit(
+            f"⛔⛔ TEXTE_ABONNEMENT a DERIVE de son socle. {_s.name} n'ecrit plus : "
+            f"{_absents}. Relire l'ecran de fin et corriger la liste ci-dessus — "
+            f"⛔ ne pas desarmer ce controle : sans lui l'outil mesure un ecran mort."
+        )
 # ⛔⛔ LES ETIQUETTES D'UNE FIGURE NE SONT PAS UNE PHRASE. Les cases d'un tableau de
 # variations et les noms poses sur une courbe sont du texte AFFICHE, mais on ne les LIT
 # pas : on y cherche une case. Les compter comme une phrase fait crier l'outil sur des
