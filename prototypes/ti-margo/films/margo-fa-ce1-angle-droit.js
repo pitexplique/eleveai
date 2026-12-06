@@ -76,7 +76,7 @@ FILMS['angle-droit']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:118px;line-height:1.05;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:98px;line-height:1.05;font-size:44px;} body.repFa4 #carte .q{margin-bottom:34px;font-size:44px!important;} body.repFa4 #carte #pause{display:none;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tCons0=m0('construit'), tCab0=m0('cabane'), tCoin0=m0('coin'), tPorte0=m0('porte'), tEq0=m0('équerre');
   const mq=(w,n=1)=>mot('01-question',w,n), tCoinQ=mq('coin'), tEqQ=mq("l'équerre"), tAq=mq('A'), tBq=mq('B'), tCq=mq('C');
@@ -139,6 +139,7 @@ FILMS['angle-droit']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});
       if(T>=finTitre&&T<f) tiMargoCoteE();
+      document.body?.classList?.toggle('repFa4',T>=r&&T<com); /* carte de réponse : air au choix A, tient dans l'image */
 
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(gros) g.ouvre();

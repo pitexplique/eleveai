@@ -102,7 +102,7 @@ FILMS['angle-droit']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;} body.repFa4P #carte .q{margin-bottom:36px;} body.repFa4P2 #carte .q{font-size:42px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tKarim0=m0('Karim'), tMeubles0=m0('meubles'), tTiroirs0=m0('tiroirs'), tCoins0=m0('coins');
   const m1=(w,n=1)=>mot('01-angle',w,n), tAngle1=m1('angle'), tOuv1=m1("l'ouverture"), tCotes1=m1('côtés'), tSom1=m1('sommet');
@@ -111,7 +111,7 @@ FILMS['angle-droit']=function(outils){
   const mq1=(w,n=1)=>mot('04-question',w,n), tLequel=mq1('Lequel');
   const mr1=(w,n=1)=>mot('04b-reponse',w,n), tB1r=mr1('B'), tEq1r=mr1("L'équerre"), tColle1r=mr1('colle'), tA1r=mr1('A'), tVide1r=mr1('vide'), tC1r=mr1('C'), tRentre1r=mr1('rentre');
   const mq2=(w,n=1)=>mot('05-question',w,n), tQuatre2=mq2('quatre'), tComb=mq2('Combien');
-  const mr2=(w,n=1)=>mot('05b-reponse',w,n), tA2r=mr2('A'), tEq2r=mr2("L'équerre"), tColle2r=mr2('colle'), tHaut2r=mr2('haut'), tNon2r=mr2('non'), tTravers2r=mr2('travers'), tDeux2r=mr2('Deux');
+  const mr2=(w,n=1)=>mot('05b-reponse',w,n), tA2r=mr2('A'), tEq2r=mr2("L'équerre"), tColle2r=mr2('colle'), tHaut2r=mr2('haut'), tNon2r=mr2('non'), tTravers2r=mr2('travers'), tDeux2r=mr2('Deux',2); /* le 2e « deux » : « Deux angles droits » (le 1er est « aux deux coins ») */
   const mA=(w,n=1)=>mot('06-appris',w,n), tAngleA=mA('angle'), tCommeA=mA('comme'), tJeA=mA('Je'), tSomA=mA('sommet'), tCollentA=mA('collent'), tDroitA=mA('droit',2);
   const finTitre=tKarim0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', JAUNE='#ffd43b', BLANC='#f8f9fa';
@@ -137,28 +137,31 @@ FILMS['angle-droit']=function(outils){
       const lc=T>=tQuatre2&&!enR&&T<tComb?1:0;
       tiroirFa4PE(c,P,{lueurCotes:enR&&T>=tTravers2r&&T<tDeux2r?{2:1}:{},lueurSommets:lc?{0:1,1:1,2:1,3:1}:{}});
       if(lc) for(const p of P) halo_FA(c,p[0],p[1],40,1);
+      if(!enR&&T>=tQuatre2) etiquetteME(c,`4${NBSP}coins`,270,300,44,{z:zoom(T,tQuatre2,.45),coul:ORANGE,lueur:lu(T,tQuatre2,tComb)});
       if(enR&&T>=tEq2r-.2){ const z=zoom(T,tEq2r-.2,.45);
-        equerreFA(c,BG[0],BG[1],{a:0,sens:1,L1:220,L2:170,z,lueurCoin:lu(T,tColle2r)});
-        equerreFA(c,BD[0],BD[1],{a:180,sens:-1,L1:220,L2:170,z,lueurCoin:lu(T,tColle2r)}); }
+        const al=T>=tHaut2r?.3:1; /* jugées (✓) : on les estompe quand Karim passe au haut */
+        equerreFA(c,BG[0],BG[1],{a:0,sens:1,L1:150,L2:130,z,alpha:al,lueurCoin:lu(T,tColle2r)});
+        equerreFA(c,BD[0],BD[1],{a:180,sens:-1,L1:150,L2:130,z,alpha:al,lueurCoin:lu(T,tColle2r)}); }
       if(enR&&T>=tColle2r){ marqueFA(c,205,495,true,{s:50,u:entreE(T,tColle2r,tColle2r+.5)}); marqueFA(c,335,495,true,{s:50,u:entreE(T,tColle2r+.2,tColle2r+.7)}); }
       if(enR&&T>=tHaut2r-.2){ const z=zoom(T,tHaut2r-.2,.45);
-        partFa4PE(c,HG,0,-11.3,170,VIDE_FA4); partFa4PE(c,HD,168.7,180,170,VIDE_FA4);
-        equerreFA(c,HG[0],HG[1],{a:-90,sens:1,L1:200,L2:170,z}); equerreFA(c,HD[0],HD[1],{a:-90,sens:-1,L1:200,L2:170,z}); }
+        const al=T>=tDeux2r?.3:1;
+        partFa4PE(c,HG,0,-11.3,150,VIDE_FA4); partFa4PE(c,HD,168.7,180,150,VIDE_FA4);
+        equerreFA(c,HG[0],HG[1],{a:-90,sens:1,L1:150,L2:150,z,alpha:al}); equerreFA(c,HD[0],HD[1],{a:-90,sens:-1,L1:150,L2:150,z,alpha:al}); }
       if(enR&&T>=tNon2r){ marqueFA(c,150,95,false,{s:46,u:entreE(T,tNon2r,tNon2r+.4)}); marqueFA(c,400,150,false,{s:46,u:entreE(T,tNon2r+.2,tNon2r+.6)}); }
       if(enR&&T>=tDeux2r) etiquetteME(c,'2 angles droits',270,415,40,{z:zoom(T,tDeux2r,.45),coul:ROSE,lueur:1});
-      if(!enR&&T>=tComb) rondNombreE(c,'?',270,410,56,{z:zoom(T,tComb,.5),coul:ORANGE});
+      if(!enR&&T>=tComb) rondNombreE(c,'?',270,430,56,{z:zoom(T,tComb,.5),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : trois coins de planche, A trop ouvert, B droit, C trop fermé */
       atelierFond(c); const enR=T>=r1;
-      const SA=[110,300], SB=[330,300], SC=[150,610];
-      coinPlancheFa4PE(c,SA,0,190,112,200); coinPlancheFa4PE(c,SB,0,170,90,185); coinPlancheFa4PE(c,SC,0,240,68,210);
-      lettreFa4PE(c,'A',170,350); lettreFa4PE(c,'B',415,350,{ok:enR&&T>=tB1r?1:0}); lettreFa4PE(c,'C',310,655);
+      const SA=[95,300], SB=[290,300], SC=[150,610];
+      coinPlancheFa4PE(c,SA,0,150,112,200); coinPlancheFa4PE(c,SB,0,210,90,185); coinPlancheFa4PE(c,SC,0,205,68,200);
+      lettreFa4PE(c,'A',150,350); lettreFa4PE(c,'B',395,350,{ok:enR&&T>=tB1r?1:0}); lettreFa4PE(c,'C',285,655);
       if(enR&&T>=tEq1r-.2) equerreFA(c,SB[0],SB[1],{a:90,sens:-1,L1:200,L2:170,z:zoom(T,tEq1r-.2,.45),lueurCoin:lu(T,tColle1r)});
-      if(enR&&T>=tColle1r) marqueFA(c,450,235,true,{s:50,u:entreE(T,tColle1r,tColle1r+.5)});
-      if(enR&&T>=tA1r-.2){ partFa4PE(c,SA,90,112,190,VIDE_FA4); equerreFA(c,SA[0],SA[1],{a:0,sens:1,L1:180,L2:170,z:zoom(T,tA1r-.2,.45)}); }
-      if(enR&&T>=tVide1r) marqueFA(c,250,195,false,{s:46,u:entreE(T,tVide1r,tVide1r+.4)});
-      if(enR&&T>=tC1r-.2){ partFa4PE(c,SC,68,90,200,VIDE_FA4); equerreFA(c,SC[0],SC[1],{a:0,sens:1,L1:230,L2:200,z:zoom(T,tC1r-.2,.45)}); }
+      if(enR&&T>=tColle1r) marqueFA(c,430,225,true,{s:50,u:entreE(T,tColle1r,tColle1r+.5)});
+      if(enR&&T>=tA1r-.2){ partFa4PE(c,SA,90,112,190,VIDE_FA4); equerreFA(c,SA[0],SA[1],{a:0,sens:1,L1:150,L2:170,z:zoom(T,tA1r-.2,.45)}); }
+      if(enR&&T>=tVide1r) marqueFA(c,215,205,false,{s:46,u:entreE(T,tVide1r,tVide1r+.4)});
+      if(enR&&T>=tC1r-.2){ partFa4PE(c,SC,68,90,200,VIDE_FA4); equerreFA(c,SC[0],SC[1],{a:0,sens:1,L1:205,L2:190,z:zoom(T,tC1r-.2,.45)}); }
       if(enR&&T>=tRentre1r) marqueFA(c,80,470,false,{s:46,u:entreE(T,tRentre1r,tRentre1r+.4)});
       if(!enR&&T>=tLequel) rondNombreE(c,'?',70,500,50,{z:zoom(T,tLequel,.5),coul:ORANGE});
       tab.maj(); return; }
@@ -172,9 +175,9 @@ FILMS['angle-droit']=function(outils){
       if(T>=tCote3&&T<tSinon3){ c.strokeStyle='rgba(255,212,59,.85)'; c.lineWidth=28; c.beginPath(); c.moveTo(...BL); c.lineTo(BL[0],BL[1]-240); c.stroke(); }
       if(T>=tPose3-.2){ const v=douxE(entreE(T,tPose3-.2,tSom3)); equerreFA(c,BL[0],BL[1]-170*(1-v),{a:0,sens:1,L1:260,L2:240,lueurCoin:lu(T,tSom3,tSinon3)}); }
       if(T>=tColle3) marqueFA(c,300,390,true,{s:56,u:entreE(T,tColle3,tColle3+.5)});
-      if(T>=tDroit3) etiquetteME(c,`colle${NBSP}: angle droit`,330,560,42,{z:zoom(T,tDroit3,.45),coul:'#2b8a3e',lueur:lu(T,tDroit3,tSinon3)});
+      if(T>=tDroit3) etiquetteME(c,`colle${NBSP}: angle droit`,330,540,42,{z:zoom(T,tDroit3,.45),coul:'#2b8a3e',lueur:lu(T,tDroit3,tSinon3)});
       if(T>=tSinon3){ partFa4PE(c,BR,70,90,280,VIDE_FA4); equerreFA(c,BR[0],BR[1],{a:180,sens:-1,L1:260,L2:240,z:zoom(T,tSinon3,.45)}); }
-      if(T>=tPas3){ marqueFA(c,880,330,false,{s:50,u:entreE(T,tPas3,tPas3+.4)}); etiquetteME(c,`ne colle pas${NBSP}: pas droit`,640,630,42,{z:zoom(T,tPas3,.45),coul:'#c92a2a',lueur:1}); }
+      if(T>=tPas3){ marqueFA(c,880,330,false,{s:50,u:entreE(T,tPas3,tPas3+.4)}); etiquetteME(c,`ne colle pas${NBSP}: pas droit`,640,648,42,{z:zoom(T,tPas3,.45),coul:'#c92a2a',lueur:1}); }
       tab.maj(); return; }
 
     if(T>=eq){ /* l'équerre : son coin est un angle droit ; le coin d'une feuille aussi */
@@ -244,6 +247,7 @@ FILMS['angle-droit']=function(outils){
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
+      document.body?.classList?.toggle('repFa4P',(T>=r1&&T<q2)||(T>=r2&&T<ap)); document.body?.classList?.toggle('repFa4P2',T>=r2&&T<ap);
 
       if(T<acc+1.4) g.salut(T-acc,1.4);
       else if(gros) g.ouvre();
