@@ -2959,3 +2959,38 @@ socles et s'arrête si la copie a dérivé.
 ⭐ Éprouvé dans les deux sens — muet sur l'état juste, il crie sur une liste
 volontairement fausse. ⚠️ Il cherche la chaîne **entre guillemets** (`"Abonne-toi !"`) :
 sans eux, l'ancien libellé cité dans un COMMENTAIRE du socle suffirait à l'acquitter.
+
+## 26.6 ⛔⛔ LES 26 SONT DÉJÀ SERVIES — ET LE 26 EST CONFIRMÉ PAR DEUX CHEMINS
+
+Ajouts du chef d'orchestre, 06/12 à 17 h 40, qui ferment le § 26.4 :
+
+- ⭐⭐ **Second croisement, mené dans l'AUTRE SENS** : script → voix, en partant des
+  **APPELS** à l'écran commun (`ecran_fin_2611`, `ecran_finale`, `fin_commune`) et non
+  de l'import. Sur **696 scripts** qui passent par cet écran : **667 justes, 26
+  menteurs, 3 sans `nom_voix` lisible**. Mêmes six séries, même répartition que mon
+  croisement voix → script. ⭐ **Deux instruments indépendants, même nombre** — c'est ce
+  qui rend le 26 croyable, pas sa précision.
+- ⭐ Et partir des APPELS règle mes « 405 non conclus » : `cercle_defi.py` **hérite** de
+  l'écran commun au lieu de l'importer, donc un croisement qui cherche un import ne voit
+  rien. ⚠️ La leçon vaut au-delà d'ici : chercher un `import` ne mesure pas l'usage d'un
+  socle dont on hérite.
+- ⛔⛔ **LES 26 SONT DÉJÀ SERVIES, TOUTES. Zéro en attente.** Le défaut est **en ligne**,
+  pas en atelier. Ça ne change pas le geste (un libellé qui suit la voix du clip, jamais
+  une substitution en dur) ; ça change son urgence, et c'est posé à Frédéric.
+
+## 26.7 ⚠️ UN DRY RUN NE CORROMPT RIEN, MAIS IL N'EST PAS GRATUIT PENDANT UN HD
+
+Mesuré par le chef pendant le rendu HD d'`e2` : ses propres croisements ont mangé le
+processeur et **ralenti le rendu**. Donc la règle complète, en deux morceaux qu'il ne
+faut pas confondre :
+
+- ⭐ **Correction** (§ 26.2) : un dry run est isolé par construction — son `media_dir`
+  jetable est dans `TEMP`, il ne peut pas corrompre `media-lim`. L'interdit « un seul
+  Manim par `media_dir` » ne le concerne pas.
+- ⚠️ **Mais le temps machine est partagé**, lui. Un HD de paysage coûte ~9 minutes ;
+  tout ce qui tourne à côté les allonge. ⛔ Donc on garde les remesures pour les creux
+  annoncés, non parce qu'elles abîmeraient quelque chose, mais parce qu'elles coûtent.
+- ⭐⭐ Et la leçon de méthode, que le chef pose lui-même : **il avait interdit par le NOM
+  de l'outil au lieu de lire ce qu'il fait.** « Dry run » sonnait comme « rendu », donc
+  comme un conflit de `media_dir`. Un interdit se pose sur un comportement mesuré, pas
+  sur un nom.
