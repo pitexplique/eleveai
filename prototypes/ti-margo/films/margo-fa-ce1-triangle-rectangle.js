@@ -55,14 +55,14 @@ FILMS['triangle-rectangle']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{font-size:44px!important;line-height:1.08;min-height:112px;} #carte #cq[style*="64px"]{margin-bottom:22px!important;} #carte.repFa2 .q{font-size:40px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{font-size:44px!important;line-height:1.08;min-height:112px;} #carte #cq[style*="64px"]{margin-bottom:22px!important;} #carte.repFa2 .q{font-size:37px!important;} #carte.repFa2 #cq{margin-bottom:34px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tPapa0=m0('Papa'), tCarre0=m0('carré'), tDun0=m0("d'un"), tAutre0=m0("l'autre");
   const mq=(w,n=1)=>mot('01-question',w,n), tMorceaux=mq('morceaux');
   const mr=(w,n=1)=>mot('01b-reponse',w,n), tC=mr('C'), tDeuxR=mr('Deux'), tTriR=mr('triangles'), tCoinR=mr('coin'), tAngleR=mr('angle'), tDroitR=mr('droit'), tDeux2R=mr('Deux',2), tRectR=mr('rectangles');
   const mc=(w,n=1)=>mot('02-commentaire',w,n), tToiC=mc('toi'), tEqC=mc('équerre'), tFigC=mc('figure'), tDis=mc('Dis-le');
   const finTitre=tPapa0-.08;
-  const ORANGE='#e67700', ROSE='#c2255c';
+  const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6';
   /* le sandwich carré : coins TL, TR, BR, BL ; on coupe de TL à BR */
   const S=340, X0=358, Y0=196, TL=[X0,Y0], TR=[X0+S,Y0], BR=[X0+S,Y0+S], BL=[X0,Y0+S];
   const moitie=(p,d)=>p.map(([x,y])=>[x+d[0],y+d[1]]);
@@ -73,7 +73,8 @@ FILMS['triangle-rectangle']=function(outils){
       c.strokeStyle='#ff8787'; c.lineWidth=3; c.beginPath(); c.moveTo(90,0); c.lineTo(90,720); c.stroke();
       if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,528,74,68*zoom(T,tToiC,.4),'#c92a2a');
       if(T>=tEqC-.3) equerreFA(c,300,640,{a:0,sens:1,L1:520,L2:390,z:zoom(T,tEqC-.3,.5)});
-      if(T>=tFigC) rondNombreE(c,'?',820,300,66,{z:zoom(T,tFigC,.5),coul:ORANGE});
+      if(T>=tFigC) etiquetteME(c,`quelle figure${NBSP}?`,770,190,52,{z:zoom(T,tFigC,.45),coul:BLEU});
+      if(T>=tFigC+.3) rondNombreE(c,'?',830,330,62,{z:zoom(T,tFigC+.3,.5),coul:ORANGE});
       tab.maj(); return; }
 
     piqueNiqueFa2E(c); assietteFa2E(c,528,Y0+S/2+14,330,262);
@@ -124,7 +125,7 @@ FILMS['triangle-rectangle']=function(outils){
       tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
-      outils.carte.classList.toggle('repFa2',T>=r&&T<com);   /* réponse en 40 px : « Deux triangles rectangles ! » tient sur UNE ligne */
+      outils.carte.classList.toggle('repFa2',T>=r&&T<com);   /* réponse en 37 px, 34 px d'air au-dessus de A : « Deux triangles rectangles ! » tient sur UNE ligne */
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});

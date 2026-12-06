@@ -40,7 +40,7 @@ function vitrailFa1PE(c,x,y,k,{z=1,lueurs={},nums={},clignote=0}={}){ if(z<=0) r
     figureFA(c,P.pts,{coul:P.coul,trait:'#343a40',lw:10,ombre:false,lueurCotes:lc});
     if(nom==='t3'&&clignote>0){ const a=.5+.5*Math.sin(clignote*14); c.fillStyle=`rgba(255,255,255,${.55*a})`; c.beginPath(); P.pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.closePath(); c.fill(); } }
   for(const [nom,[txt,u]] of Object.entries(nums)){ if(!(u>0)) continue; const P=VITRAIL_FA1[nom], [gx,gy]=centreFA(P.pts);
-    rondNombreE(c,txt,gx,gy+(nom==='t3'?-10:12),34,{z:u,coul:'#c2255c',fond:'rgba(255,255,255,.95)'}); }
+    rondNombreE(c,txt,gx,gy+(nom==='t3'?-36:12),nom==='t3'?26:34,{z:u,coul:'#c2255c',fond:'rgba(255,255,255,.95)'}); }
   c.restore(); }
 
 /* ANNA, la vitrailliste, en buste derrière l'établi : cheveux noirs en chignon, lunettes de protection, tablier de cuir */
@@ -103,9 +103,9 @@ FILMS['figures']=function(outils){
   const finTitre=tAnna0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e';
   /* les quatre figures (01 et 02) : cercle rouge, carré bleu, rectangle vert, triangle jaune */
-  const CAR=rectPtsFA(255,195,190,190), REC=rectPtsFA(500,215,260,150), TRI=[[820,390],[1010,390],[915,190]];
+  const CAR=rectPtsFA(275,195,190,190), REC=rectPtsFA(520,215,260,150), TRI=[[840,390],[1030,390],[935,190]];
   const quatre=(c,T,{lc={},lr={},lt={},lo=0,z=[1,1,1,1]}={})=>{
-    if(z[0]>0){ if(lo>0){ c.fillStyle=`rgba(255,212,59,${.8*Math.min(1,lo)})`; c.beginPath(); c.arc(105,290,115,0,7); c.fill(); } cercleFA(c,105,290,95,{coul:'#ff6b6b',trait:'#a51d1d',lw:9,z:z[0]}); }
+    if(z[0]>0){ if(lo>0){ c.fillStyle=`rgba(255,212,59,${.8*Math.min(1,lo)})`; c.beginPath(); c.arc(125,290,112,0,7); c.fill(); } cercleFA(c,125,290,95,{coul:'#ff6b6b',trait:'#a51d1d',lw:9,z:z[0]}); }
     figureFA(c,CAR,{coul:'#4dabf7',trait:'#1864ab',lw:9,z:z[1],lueurCotes:lc});
     figureFA(c,REC,{coul:'#69db7c',trait:'#2b8a3e',lw:9,z:z[2],lueurCotes:lr});
     figureFA(c,TRI,{coul:'#ffd43b',trait:'#e67700',lw:9,z:z[3],lueurCotes:lt}); };
@@ -159,13 +159,13 @@ FILMS['figures']=function(outils){
       atelierFa1PE(c,{plaques:0,etabli:false});
       const cotes=T>=co;
       const z=cotes?[1,1,1,1]:[zoom(T,tCercle1-.2,.4),zoom(T,tCarre1-.2,.4),zoom(T,tRect1-.2,.4),zoom(T,tTri1-.2,.4)];
-      if(!cotes&&T<tCercle1-.2&&T>=tFig1) rondNombreE(c,'4',500,290,60,{z:zoom(T,tFig1,.5),coul:ROSE});
+      if(!cotes&&T<tCercle1-.2&&T>=tFig1) rondNombreE(c,'4',520,290,60,{z:zoom(T,tFig1,.5),coul:ROSE});
       quatre(c,T,{z,lt:cotes?unAUn(T,tTri2+.1,3):{},lc:cotes?unAUn(T,tCarre2,4,.12):{},lr:cotes?unAUn(T,tRect2,4,.12):{},lo:cotes&&T>=tCercle2?1:0});
-      const noms=[[tCercle1,'cercle',105],[tCarre1,'carré',350],[tRect1,'rectangle',630],[tTri1,'triangle',915]];
+      const noms=[[tCercle1,'cercle',125],[tCarre1,'carré',370],[tRect1,'rectangle',650],[tTri1,'triangle',935]];
       noms.forEach(([t,s,x])=>{ if(T>=t) ecrire(c,s,x,450,48*(cotes?1:zoom(T,t,.4)),'#212529'); });
-      if(cotes){ if(T>=tTrois2) etiquetteME(c,'3 côtés',915,525,42,{z:zoom(T,tTrois2,.45),coul:BLEU});
-        if(T>=tQuatre2){ etiquetteME(c,'4 côtés',350,525,42,{z:zoom(T,tQuatre2,.45),coul:BLEU}); etiquetteME(c,'4 côtés',630,525,42,{z:zoom(T,tQuatre2,.45),coul:BLEU}); }
-        if(T>=tAucun2) etiquette2Fa1PE(c,'aucun','côté droit',110,545,34,{z:zoom(T,tAucun2,.45),coul:ROSE}); }
+      if(cotes){ if(T>=tTrois2) etiquetteME(c,'3 côtés',935,525,42,{z:zoom(T,tTrois2,.45),coul:BLEU});
+        if(T>=tQuatre2){ etiquetteME(c,'4 côtés',370,525,42,{z:zoom(T,tQuatre2,.45),coul:BLEU}); etiquetteME(c,'4 côtés',650,525,42,{z:zoom(T,tQuatre2,.45),coul:BLEU}); }
+        if(T>=tAucun2) etiquette2Fa1PE(c,'aucun','côté droit',130,545,34,{z:zoom(T,tAucun2,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     /* l'accroche : l'atelier, Anna, le vitrail sur l'établi */

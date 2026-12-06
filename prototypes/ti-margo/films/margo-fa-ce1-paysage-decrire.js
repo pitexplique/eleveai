@@ -173,8 +173,8 @@ FILMS['decrire']=function(outils){
         if(T>=tSommet2) etiquetteME(c,'un sommet',800,110,48,{z:zoom(T,tSommet2,.45),coul:ROSE});
         if(T>=tCoin2) etiquetteME(c,'un coin',800,182,44,{z:zoom(T,tCoin2,.45),coul:ROSE});
         if(T>=tPoint2){ const p=1+.5*Math.max(0,Math.sin(entreE(T,tPoint2,tPoint2+.6)*Math.PI)); c.fillStyle='#c92a2a'; c.beginPath(); c.arc(TRI[2][0],TRI[2][1],13*p,0,7); c.fill();
-          etiquetteME(c,'un point',200,120,46,{z:zoom(T,tPoint2,.45),coul:'#c92a2a'}); }
-        if(T>=tTrait2){ etiquetteME(c,'pas un trait',200,195,42,{z:zoom(T,tTrait2,.45),coul:'#495057'}); marqueFA(c,40,195,false,{s:44,u:entreE(T,tTrait2,tTrait2+.4)}); } }
+          etiquetteME(c,'un point',252,120,46,{z:zoom(T,tPoint2,.45),coul:'#c92a2a'}); }
+        if(T>=tTrait2){ etiquetteME(c,'pas un trait',252,195,42,{z:zoom(T,tTrait2,.45),coul:'#495057'}); marqueFA(c,50,195,false,{s:44,u:entreE(T,tTrait2,tTrait2+.4)}); } }
       else {
         if(T>=tCotes3) etiquetteME(c,'3 côtés',880,300,48,{z:zoom(T,tCotes3,.45),coul:BLEU});
         if(T>=tTroisB3) etiquetteME(c,'3 sommets',880,380,48,{z:zoom(T,tTroisB3,.45),coul:ROSE}); }

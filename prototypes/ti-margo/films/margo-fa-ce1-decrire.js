@@ -62,6 +62,8 @@ FILMS['decrire']=function(outils){
   /* le TOUR rouge : 5 coins, dans l'ordre du comptage (en bas à gauche, en bas à droite, haut droit du mur, haut du toit, haut gauche du mur) */
   const TOUR=[[330,645],[690,645],[690,285],[510,75],[330,285]];
   const [GX,GY]=centreFA(TOUR);
+  /* où écrire les numéros 1 → 5 : à gauche du 1, à droite du 2, dehors pour 3 et 5, à droite de la pointe du toit pour 4 */
+  const NUM_TOUR=[[280,640],[740,640],[728,262],[570,54],[292,262]];
 
   /* la maison au crayon gris (zs, zt = tracé du carré, du toit), puis le tour rouge (u) ; gris = clignotement du trait du dedans */
   function maison(c,{us=1,ut=1,u=1,lueurS={},numS={},gris=0,terne=0}={}){
@@ -70,7 +72,11 @@ FILMS['decrire']=function(outils){
     if(gris>0){ const a=.5+.5*Math.sin(gris*12); c.strokeStyle=`rgba(255,212,59,${.85*a})`; c.lineWidth=28; c.lineCap='round';
       c.beginPath(); c.moveTo(330,285); c.lineTo(690,285); c.stroke(); c.strokeStyle='#495057'; c.lineWidth=10; c.beginPath(); c.moveTo(330,285); c.lineTo(690,285); c.stroke(); }
     if(terne>0){ c.strokeStyle=`rgba(255,253,247,${.6*terne})`; c.lineWidth=12; c.beginPath(); c.moveTo(337,285); c.lineTo(683,285); c.stroke(); }
-    figureFA(c,TOUR,{coul:null,trait:ROUGE,lw:13,u,lueurSommets:lueurS,numSommets:numS,taille:46,ecart:44}); }
+    figureFA(c,TOUR,{coul:null,trait:ROUGE,lw:13,u,lueurSommets:lueurS});
+    /* les numéros des coins, posés À CÔTÉ des sommets (pas dans l'axe du centre) : ils restent tous dans la feuille */
+    c.font='900 44px "Segoe UI"'; c.textAlign='center'; c.textBaseline='middle';
+    for(const [i,v] of Object.entries(numS)){ if(!(v>0)) continue; const [px,py]=NUM_TOUR[+i], s=Math.min(1.15,v); c.save(); c.translate(px,py); c.scale(s,s);
+      c.fillStyle='rgba(255,255,255,.92)'; c.beginPath(); c.arc(0,0,44*.72,0,7); c.fill(); c.fillStyle=FA_ROUGE; c.fillText(String(+i+1),0,44*.04); c.restore(); } }
 
   function dessiner(T){ const c=tab.c; tab.effacer(); cahierFa3E(c);
     if(T>=com){ /* à toi : et combien de CÔTÉS a ce tour rouge ? */
@@ -88,7 +94,10 @@ FILMS['decrire']=function(outils){
         let s=0; for(let i=0;i<4;i++) if(T>=tCompte[i]) s=i+(T>=tCompte[i+1]?1:douxE(entreE(T,tCompte[i+1]-.32,tCompte[i+1])));
         const i=Math.min(4,Math.floor(s)), fr=s-i, a=TOUR[i], b=TOUR[(i+1)%5], p=[a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr];
         doigtFa3E(c,p[0],p[1],Math.atan2(p[1]-GY,p[0]-GX),{s:.95,z:zoom(T,tFaisR,.4)}); }
-      if(enR&&T>=tPasR) etiquetteME(c,'pas sur le tour',850,190,46,{z:zoom(T,tPasR,.45),coul:ROSE});
+      if(enR&&T>=tPasR){ /* DANS le carré, juste sous le trait gris, avec une petite flèche vers lui */
+        const z=zoom(T,tPasR,.45); c.save(); c.globalAlpha=Math.min(1,z); c.strokeStyle=ROSE; c.fillStyle=ROSE; c.lineWidth=6; c.lineCap='round';
+        c.beginPath(); c.moveTo(510,338); c.lineTo(510,308); c.stroke(); c.beginPath(); c.moveTo(510,298); c.lineTo(498,316); c.lineTo(522,316); c.closePath(); c.fill(); c.restore();
+        etiquetteME(c,'pas sur le tour',510,375,42,{z,coul:ROSE}); }
       tab.maj(); return; }
 
     /* l'accroche : le carré, puis le toit, puis je repasse le tour en rouge */
