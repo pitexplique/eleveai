@@ -60,7 +60,7 @@ function agBloc(c,x,y,w,h,txt,k='mvt',{lum=0,fait=false,taille=Math.round(h*.52)
   agFormeBloc(c,x,y,w,h); c.fillStyle=coul; c.fill(); c.shadowBlur=0;
   c.strokeStyle=lum>0?AG_LUM:'rgba(0,0,0,.35)'; c.lineWidth=lum>0?7:3; c.stroke();
   ecrire(c,txt,x+22,y+h/2+2,taille,k==='evt'?'#2b2000':'#ffffff','left');
-  if(fait) agCoche(c,x+w-30,y+h/2,16,'#ffffff');
+  if(fait){ c.restore(); c.save(); agCoche(c,x+w+34,y+h/2,18,AG_OK); }   /* la coche DEHORS, à droite (elle ne couvre jamais le texte) */
   if(barre){ c.strokeStyle=AG_FAUX; c.lineWidth=8; c.lineCap='round'; c.beginPath(); c.moveTo(x+10,y+h/2); c.lineTo(x+w-10,y+h/2); c.stroke(); }
   c.restore(); }
 /* Le drapeau vert (mât + drapeau qui flotte), pied en (x, y), hauteur s */
@@ -68,7 +68,7 @@ function agDrapeau(c,x,y,s=44,T=0){ c.strokeStyle='#e9ecef'; c.lineWidth=s*.1; c
   const o=Math.sin(T*5)*s*.06; c.fillStyle='#40c057'; c.beginPath(); c.moveTo(x,y-s); c.quadraticCurveTo(x+s*.35,y-s*1.08+o,x+s*.7,y-s*.92);
   c.lineTo(x+s*.7,y-s*.5); c.quadraticCurveTo(x+s*.35,y-s*.62-o,x,y-s*.48); c.closePath(); c.fill(); c.strokeStyle='#2b8a3e'; c.lineWidth=3; c.stroke(); }
 /* Le bloc de départ « quand on clique sur 🏁 » (événement, jaune, dessus arrondi) */
-function agChapeau(c,x,y,w,h,{lum=0,T=0,taille=Math.round(h*.46),txt='quand on clique sur'}={}){
+function agChapeau(c,x,y,w,h,{lum=0,T=0,taille=Math.round(h*.42),txt='quand on clique sur'}={}){
   c.save(); if(lum>0){ c.shadowColor=AG_LUM; c.shadowBlur=34*borne01(lum*3); }
   c.beginPath(); c.moveTo(x,y+h*.35); c.quadraticCurveTo(x+w*.18,y-h*.25,x+w*.42,y+h*.12); c.lineTo(x+w-12,y+h*.12); c.quadraticCurveTo(x+w,y+h*.12,x+w,y+h*.3);
   c.lineTo(x+w,y+h-12); c.quadraticCurveTo(x+w,y+h,x+w-12,y+h); c.lineTo(x+68,y+h); c.lineTo(x+60,y+h+10); c.lineTo(x+42,y+h+10); c.lineTo(x+34,y+h);
@@ -83,7 +83,7 @@ function agChapeau(c,x,y,w,h,{lum=0,T=0,taille=Math.round(h*.46),txt='quand on c
    Le bloc « répéter » est un C orange : son corps est décalé de 44 px vers la droite. */
 function agProgramme(c,x,y,items,o={}){ const {w=520,h=72,drapeau=false,T=0}=o, lum=o.lum||(()=>0), fait=o.fait||(()=>false),
     op=o.op||(()=>1), barre=o.barre||(()=>false), taille=o.taille||Math.round(h*.5), pos={}; let yy=y;
-  if(drapeau){ if(op('drapeau')>0){ c.save(); c.globalAlpha=op('drapeau'); agChapeau(c,x,yy,w,h,{lum:lum('drapeau'),T,taille:Math.round(taille*.92)}); c.restore(); }
+  if(drapeau){ if(op('drapeau')>0){ c.save(); c.globalAlpha=op('drapeau'); agChapeau(c,x,yy,w,h,{lum:lum('drapeau'),T,taille:Math.min(Math.round(taille*.84),Math.round((w-90)/10.5))}); c.restore(); }
     pos.drapeau={x,y:yy,w,h}; yy+=h; }
   const poser=(liste,xx,ww)=>{ for(const it of liste){ const id=it.id??it.t;
     if(it.corps){ const hc=Math.max(1,it.corps.length)*h, a=op(id);
@@ -104,12 +104,12 @@ const agLumiere=(T,t0,t1)=>T<t0?0:T<t1?Math.min(1,(T-t0)/.25):Math.max(0,1-(T-t1
 /* Numéro d'ordre (un rond blanc et son chiffre) */
 function agNumero(c,x,y,n,z=1,coul=CRAIE.blanc,fond='#1f3b2c'){ if(z<=0) return; c.fillStyle=fond; c.beginPath(); c.arc(x,y,30*z,0,7); c.fill();
   c.strokeStyle=coul; c.lineWidth=5; c.stroke(); ecrire(c,String(n),x,y+2,40*z,coul); }
-/* Une bulle de parole (« Bonjour ! ») dont la pointe touche (x, y) ; elle s'ouvre avec z */
-function agBulle(c,x,y,txt,z=1,taille=40,fond='#ffffff',coul='#212529'){ if(z<=0) return; c.save(); c.translate(x,y); c.scale(z,z);
+/* Une bulle de parole (« Bonjour ! ») dont la pointe touche (x, y) ; elle s'ouvre avec z ; cote = part de la bulle à gauche de la pointe */
+function agBulle(c,x,y,txt,z=1,taille=40,fond='#ffffff',coul='#212529',cote=.3){ if(z<=0) return; c.save(); c.translate(x,y); c.scale(z,z);
   c.font=`800 ${taille}px "Segoe UI"`; const w=c.measureText(txt).width+40, h=taille*1.5;
-  c.fillStyle=fond; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(-w*.3,-h-34,w,h,20); c.fill(); c.stroke();
+  c.fillStyle=fond; c.strokeStyle='#495057'; c.lineWidth=4; c.beginPath(); c.roundRect(-w*cote,-h-34,w,h,20); c.fill(); c.stroke();
   c.beginPath(); c.moveTo(-6,-36); c.lineTo(0,0); c.lineTo(16,-36); c.closePath(); c.fill(); c.beginPath(); c.moveTo(-6,-35); c.lineTo(0,0); c.lineTo(16,-35); c.stroke();
-  ecrire(c,txt,-w*.3+w/2,-h/2-34,taille,coul); c.restore(); }
+  ecrire(c,txt,-w*cote+w/2,-h/2-34,taille,coul); c.restore(); }
 
 /* ── la grille, le lutin, le robot ── */
 /* Le sol quadrillé : ncol × nrang cases de côté s, coin haut-gauche (x, y) ; G.centre(col, rang) → [x, y] */
