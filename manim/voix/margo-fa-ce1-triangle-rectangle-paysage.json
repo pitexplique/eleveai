@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Gaspard fabrique des voiles de bateau. Il les coud à la main. Beaucoup de ses voiles sont des triangles.",
+  "01-coin": "Regarde ce coin de la voile : il est comme le coin d'une feuille. C'est un angle droit.",
+  "02-equerre": "Je le vérifie avec mon équerre : elle colle pile dans le coin. Un triangle avec un angle droit, c'est un triangle rectangle.",
+  "03-un-seul": "Un triangle rectangle a trois côtés, et un seul angle droit. Ses deux autres coins sont plus pointus.",
+  "04-question": "Question ! Quelle voile est un triangle rectangle ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! L'équerre colle pile dans un coin de la voile C, même penchée. Les voiles A et B n'ont pas d'angle droit.",
+  "05-question": "Question ! Combien d'angles droits a un triangle rectangle ? A : un. B : trois. C : deux. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Un seul angle droit. Les deux autres coins sont plus pointus.",
+  "06-appris": "Un triangle rectangle a trois côtés, et un seul angle droit. Je le vérifie avec le coin de mon équerre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Karim est ébéniste : il fabrique des meubles en bois. Pour que ses tiroirs glissent bien, leurs coins doivent être droits.",
+  "01-angle": "Un angle, c'est l'ouverture entre deux côtés qui partent du même sommet.",
+  "02-equerre": "Mon équerre a un coin spécial : un angle droit. Le coin d'une feuille, lui aussi, est un angle droit.",
+  "03-verifier": "Je pose le coin de l'équerre sur le sommet, un bord contre un côté. Si l'autre côté colle aussi, l'angle est droit. Sinon, il n'est pas droit.",
+  "04-question": "Question ! Karim vérifie trois coins de planche. Lequel est un angle droit ? A, B, ou C ? Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! L'équerre colle pile au coin B. Au coin A, il reste un vide. Au coin C, l'équerre ne rentre pas.",
+  "05-question": "Question ! Karim pose l'équerre sur les quatre coins de ce tiroir. Combien d'angles droits trouve-t-il ? A : deux. B : quatre. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! L'équerre colle aux deux coins du bas. En haut, non : le tiroir est de travers. Deux angles droits seulement : Karim le refait !",
+  "06-appris": "Un angle droit, c'est comme le coin de l'équerre. Je pose le coin de l'équerre sur le sommet : si les deux côtés collent, l'angle est droit.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

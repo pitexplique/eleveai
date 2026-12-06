@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Jade est élagueuse : elle grimpe dans les arbres pour couper les branches trop longues. Aujourd'hui, c'est un grand manguier.",
+  "01-comparer": "Pour nommer un angle, je le compare au coin de mon équerre.",
+  "02-aigu": "Plus fermé que l'équerre, c'est un angle aigu. Il est pointu.",
+  "03-obtus": "Plus ouvert que l'équerre, c'est un angle obtus. Et pareil que l'équerre, c'est un angle droit.",
+  "04-question": "Question ! Jade ouvre à peine son sécateur. Quel angle font les lames ? A : un angle droit. B : un angle aigu. C : un angle obtus. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Les lames sont plus fermées que le coin de l'équerre : c'est un angle aigu.",
+  "05-question": "Question ! Quelle branche fait un angle obtus avec le tronc ? A, B, ou C ? Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! La branche C est plus ouverte que le coin de l'équerre : angle obtus. La A fait un angle aigu, la B un angle droit.",
+  "06-appris": "Je compare l'angle au coin de l'équerre. Plus fermé : angle aigu. Pareil : angle droit. Plus ouvert : angle obtus.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

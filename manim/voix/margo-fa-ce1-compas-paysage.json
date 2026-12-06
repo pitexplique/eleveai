@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Victor est tonnelier : il fabrique des tonneaux en bois. Pour le fond rond du tonneau, il trace un cercle avec un grand compas.",
+  "01-compas": "Le compas a deux branches : une pointe, qui pique, et une mine, qui dessine.",
+  "02-tracer": "Je pique la pointe : c'est le centre du cercle. Puis je tourne doucement, sans bouger la pointe, et sans changer l'écartement.",
+  "03-meme-distance": "Tous les points du cercle sont à la même distance du centre : trois centimètres, comme l'écartement du compas.",
+  "04-question": "Question ! Où Victor doit-il piquer la pointe du compas ? A : au centre. B : sur le cercle. C : n'importe où. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! La pointe va au centre, et elle ne bouge plus pendant tout le tracé.",
+  "05-question": "Question ! Victor écarte son compas de quatre centimètres, et trace un cercle de centre O. Le point B est sur le cercle. Combien y a-t-il de O jusqu'à B ? A : huit centimètres. B : deux centimètres. C : quatre centimètres. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! B est sur le cercle : il est à la même distance du centre que la mine du compas. Quatre centimètres.",
+  "06-appris": "Pour tracer un cercle, je pique la pointe au centre, et je tourne sans changer l'écartement. Tous les points du cercle sont à la même distance du centre.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

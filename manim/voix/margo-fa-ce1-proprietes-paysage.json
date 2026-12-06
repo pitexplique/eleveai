@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Alice est tisserande : sur son métier à tisser, elle fabrique des tapis. Ses tapis sont des carrés ou des rectangles.",
+  "01-rectangle": "Le rectangle a quatre angles droits. Ce tapis mesure trois mètres de long, et deux mètres de large. En face, c'est pareil : trois mètres, et deux mètres.",
+  "02-en-face": "Dans un rectangle, les côtés d'en face ont la même longueur.",
+  "03-carre": "Le carré a, lui aussi, quatre angles droits. Mais ses quatre côtés sont égaux.",
+  "04-question": "Question ! Ce tapis rectangle mesure cinq mètres de long, et deux mètres de large. Combien mesure le long côté d'en face ? A : six mètres. B : cinq mètres. C : dix mètres. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B ! Dans un rectangle, les côtés d'en face ont la même longueur : cinq mètres.",
+  "05-question": "Question ! Ce tapis carré a un côté de deux mètres. Combien mesurent ses autres côtés ? A : deux mètres chacun. B : quatre mètres chacun. C : on ne sait pas. Mets pause, et choisis !",
+  "05b-reponse": "Réponse A ! Un carré a ses quatre côtés égaux : deux mètres chacun.",
+  "06-appris": "Le carré et le rectangle ont quatre angles droits. Le rectangle a ses côtés d'en face égaux. Le carré a ses quatre côtés égaux.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

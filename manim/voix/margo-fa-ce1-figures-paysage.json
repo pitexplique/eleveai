@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Anna est vitrailliste : elle assemble des morceaux de verre de couleur pour faire des vitraux. Chaque morceau a une forme.",
+  "01-quatre": "Voici quatre figures. Le cercle, tout rond. Le carré. Le rectangle. Et le triangle.",
+  "02-cotes": "Pour les reconnaître, je compte les côtés. Le triangle a trois côtés. Le carré et le rectangle en ont quatre. Le cercle n'a aucun côté droit.",
+  "03-carre-rectangle": "Le carré a quatre côtés pareils. Le rectangle a deux côtés longs et deux côtés courts.",
+  "04-question": "Question ! Anna tient un morceau de verre tout penché. Quelle figure est-ce ? A : un carré. B : un triangle. C : un rectangle. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Je compte : un, deux, trois, quatre côtés. Deux longs, deux courts : c'est un rectangle. Penché, il garde son nom !",
+  "05-question": "Question ! Combien de triangles vois-tu dans le vitrail ? A : deux. B : quatre. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Un, deux, trois, quatre triangles. Même la pointe en bas, un triangle reste un triangle.",
+  "06-appris": "Trois côtés : un triangle. Quatre côtés : un carré ou un rectangle. Tout rond : un cercle. Et une figure penchée garde son nom.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

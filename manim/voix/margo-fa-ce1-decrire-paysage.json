@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Noémie fabrique des cerfs-volants. Ses clients lui décrivent la forme qu'ils veulent.",
+  "01-cote": "Un côté, c'est un des traits droits de la figure.",
+  "02-sommet": "Un sommet, c'est un coin : là où deux côtés se rejoignent. C'est un point, pas un trait.",
+  "03-tour": "Pour ne rien oublier, je fais le tour de la figure en comptant. Ce cerf-volant a trois côtés, et trois sommets.",
+  "04-question": "Question ! Combien de sommets a ce cerf-volant ? A : quatre. B : deux. C : trois. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Je fais le tour : un, deux, trois, quatre coins. Quatre sommets.",
+  "05-question": "Question ! Une cliente veut un cerf-volant avec quatre côtés : deux longs et deux courts. Quelle figure ? A : un carré. B : un rectangle. C : un triangle. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Quatre côtés, deux longs et deux courts : c'est un rectangle. Le carré, lui, a quatre côtés pareils.",
+  "06-appris": "Pour décrire une figure, je compte ses côtés, les traits droits, et ses sommets, les coins. Je fais le tour en comptant.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

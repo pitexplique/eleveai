@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Samuel est mosaïste : il colle de petits carreaux pour faire de grands dessins. Il copie ses modèles sur un quadrillage.",
+  "01-compter": "Pour reproduire une figure, je compte les carreaux de chaque côté. Ce rectangle a six carreaux de long, et trois carreaux de haut.",
+  "02-tracer": "Je pars d'un nœud. Puis je trace chaque côté à la règle, en comptant les carreaux.",
+  "03-en-face": "S'il manque un côté, je regarde celui d'en face : il a la même longueur.",
+  "04-question": "Question ! Samuel trace un carré de quatre carreaux de côté. Combien de carreaux pour le côté du haut ? A : trois. B : huit. C : quatre. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C ! Dans un carré, tous les côtés ont la même longueur : quatre carreaux.",
+  "05-question": "Question ! Ce rectangle a cinq carreaux de long, et deux carreaux de haut. Il manque le côté de gauche. Combien de carreaux ? A : cinq. B : deux. C : trois. Mets pause, et choisis !",
+  "05b-reponse": "Réponse B ! Le côté de gauche est en face du côté de droite : deux carreaux.",
+  "06-appris": "Pour reproduire une figure, je compte les carreaux de chaque côté. Je pars d'un nœud. Et le côté d'en face a la même longueur.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

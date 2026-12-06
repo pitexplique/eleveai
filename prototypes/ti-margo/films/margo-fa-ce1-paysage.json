@@ -1,0 +1,19 @@
+{
+  "format": "paysage",
+  "voix": "margo-fa-ce1-{ep}-paysage",
+  "sons": "public/sons/margo-fa-ce1-{ep}-paysage",
+  "sortie": "manim/sorties/margo-fa/{num}-ce1-{ep}",
+  "nom": "eleveai-maths-margo-fa-ce1-{ep}-paysage",
+  "episodes": {
+    "figures": "01",
+    "triangle-rectangle": "02",
+    "decrire": "03",
+    "angle-droit": "04",
+    "aigu-obtus": "05",
+    "code": "06",
+    "proprietes": "07",
+    "construire": "08",
+    "compas": "09",
+    "figure-defi": "10"
+  }
+}

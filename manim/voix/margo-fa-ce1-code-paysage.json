@@ -1,0 +1,12 @@
+{
+  "00-accroche": "Salut ! Bastien pose des parquets : il met des lattes de bois sur le sol. Avant, il dessine un plan de la pièce.",
+  "01-code": "Sur un dessin, un petit carré dans un coin veut dire : cet angle est droit. C'est le code de l'angle droit.",
+  "02-affirme": "Quand je vois le code, pas besoin de vérifier : il me dit que l'angle est droit.",
+  "03-un-par-angle": "Je dessine un code par angle droit. Ce rectangle a quatre angles droits : un, deux, trois, quatre codes.",
+  "04-question": "Question ! Que veut dire ce petit carré, dans le coin ? A : un angle droit. B : un carré caché. C : un angle aigu. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A ! Ce petit carré, c'est le code : cet angle est droit. Ce n'est pas une figure à compter.",
+  "05-question": "Question ! Bastien dessine un triangle rectangle. Combien de codes doit-il dessiner ? A : trois. B : zéro. C : un. Mets pause, et choisis !",
+  "05b-reponse": "Réponse C ! Un triangle rectangle a un seul angle droit : un seul code.",
+  "06-appris": "Le petit carré dans un coin, c'est le code de l'angle droit. J'en dessine un par angle droit. Quand il est là, l'angle est droit.",
+  "07-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
