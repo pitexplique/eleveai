@@ -266,7 +266,7 @@ FILMS['construire']=function(outils){
   ];
   const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
-  const sv=`<svg width="250" height="150" viewBox="0 0 250 150" style="vertical-align:middle"><rect width="250" height="150" fill="#fff"/><g stroke="#74c0fc" stroke-width="2">`+
+  const sv=`<svg width="440" height="264" viewBox="0 0 250 150" style="vertical-align:middle"><rect width="250" height="150" fill="#fff"/><g stroke="#74c0fc" stroke-width="2">`+
     [0,1,2,3,4,5,6,7,8].map(i=>`<line x1="${10+i*29}" y1="10" x2="${10+i*29}" y2="140"/>`).join('')+[0,1,2,3,4].map(j=>`<line x1="10" y1="${10+j*32.5}" x2="242" y2="${10+j*32.5}"/>`).join('')+
     `</g><rect x="39" y="42.5" width="174" height="65" fill="#ffd8a8" stroke="#212529" stroke-width="6"/><circle cx="39" cy="107.5" r="8" fill="#e03131"/></svg>`;
   miniPaysageE(outils,fin('01-compter')-.3,`Reproduire<br>${sv}`);
