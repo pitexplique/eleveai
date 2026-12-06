@@ -51,7 +51,7 @@ FILMS['triangle-rectangle']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} #carte.repFa2 .q{font-size:40px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tPapa0=m0('Papa'), tCarre0=m0('carré'), tDun0=m0("d'un"), tAutre0=m0("l'autre");
   const mq=(w,n=1)=>mot('01-question',w,n), tMorceaux=mq('morceaux');
@@ -120,6 +120,7 @@ FILMS['triangle-rectangle']=function(outils){
       tete:[[r+.1,'Réponse '],[tC,'C !']],reponse:rep,suite:[] },
     jouer(P,T,cam){
       const g=gestes(P,T); dessiner(T);
+      outils.carte.classList.toggle('repFa2',T>=r&&T<com);   /* réponse en 40 px : « Deux triangles rectangles ! » tient sur UNE ligne */
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       cadrer(cam,{gros,large:dansF});
