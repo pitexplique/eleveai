@@ -347,3 +347,47 @@ Ce que ce critere a autorise aujourd'hui, sans qu'on redemande une fois : le ren
 releve a 85, le H1 qui portait le meme chiffre, le 29 de la 1207, les trois bandeaux.
 Ce qu'il a refuse : le « 11 201+ », la renumerotation des sections, et **tout** ce qui touche
 une source, une voix ou un rendu.
+
+---
+
+# ⭐⭐⭐ 11. L'ARRET EST LEVE — DE PREMIERE MAIN, LE 06/12
+
+## 11.1 La parole, sa forme exacte, et ce qu'elle couvre
+
+J'ai pose MA question dans MA session, et Frederic m'a repondu **a moi**, verbatim :
+
+> **« Oui, lance »**
+
+Ma question etait, mot pour mot : *« Je lance les corrections puis les 8 HD des limites,
+1 h 30 de machine ? »*
+
+⭐⭐ **Donc les trois choses sont dans ce qu'il a approuve** : les corrections, les 8 HD, et
+l'heure et demie de machine. ⛔ Ce n'est plus la passation de 11 h 17 : c'est lui, ici.
+
+⛔⛔ **CE QUE SON OUI NE COUVRE PAS** : **aucun `git push`.** Ma question ne parlait pas de
+pousser, donc `poste2` attend une parole separee. ⭐ *Une autorisation ne couvre que ce que
+la question nommait* — c'est la meme regle que « une parole de seconde main n'autorise pas »,
+vue par l'autre bout.
+
+## 11.2 ⭐⭐⭐ CE QUE LA MATINEE A DEMONTRE, ET QUI VAUT PLUS QUE LA SERIE
+
+Le brief qui m'a mis a ce poste **relayait** la parole de Frederic **et** interdisait d'agir
+sur une parole relayee. Il portait sa propre contradiction, et deux lectures independantes
+l'ont vue : `lim-releve` d'elle-meme, moi en relisant mon ordre contre lui-meme.
+
+⭐ **Le cout de demander, mesure** : une ligne de Frederic, et dix minutes.
+⭐⭐ **Le cout de ne pas demander, mesure aussi** : 102 ecrans et 1 h 30 de machine sur une
+serie dont les douze apercus qu'il avait vus portaient encore 44 alarmes, 4 `COULOIR-VIDE`,
+une fin de voix perimee et deux fautes de maths. **L'asymetrie n'etait pas une impression :
+elle etait chiffrable, et c'est elle qui a decide.**
+
+⭐⭐ **Et l'attente n'a rien coute** : pendant qu'il decidait, les deux postes ont ferme
+quatre portes qui ne demandaient aucune machine — le nom de fichier a chiffre mort, le 29
+contredit par sa propre note, les trois instantanes sans peremption, et la ligne de partage
+de l'arret. ⛔ *Un arret bien tenu n'est pas du temps perdu, c'est du temps change de poste.*
+
+## 11.3 L'ordre neuf, envoye a `lim-releve` — une seule productrice
+
+Lot **B** seul (`e6` + `s1` + `s2`), par EPISODE, avec les 13 lignes de l'ordre et les
+interdits en entier. ⛔ L'ordre pour C part quand B est relu a l'image. ⛔ `e5` n'est pas
+libere (zoom en y de son `02-idee`). ⛔ `s3` en neuvieme et en dernier, 5,4 s a couper.
