@@ -68,7 +68,7 @@ FILMS['defi']=function(outils){
       if(T>=tCompte&&T<dout){ c.strokeStyle=CRAIE.jaune; c.lineWidth=7; for(const id of ['a','b']){ const b=P[id]; c.strokeRect(b.x-8,b.y-6,b.w+16,b.h+12); } }
       if(T>=tCompte){ if(T<tOubli) meProg(c,[[m0(16),'5 +'],[m0(18),'5 + 4'],[m0(19),'5 + 4 = 9 cm']],T,360,470,64,CRAIE.jaune);
         else agTexteBarre(c,T,tOubli,'5 + 4 = 9 cm',360,470,64,CRAIE.jaune); }
-      if(T>=tDans){ const b=P.r; c.strokeStyle='#ffa94d'; c.lineWidth=8; c.strokeRect(b.x-10,b.y-8,b.w+20,b.h+b.hc+b.h*.55+16);
+      if(T>=tDans){ const b=P.r; c.strokeStyle='#ffa94d'; c.lineWidth=8; c.strokeRect(b.x-10,b.y-8,b.w+20,b.h+b.hc+b.h*.55+2);
         etiqCraie(c,'dans la boucle : 3 fois !',360,560,50*zoom(T,tDans,.4),'#ffa94d'); }
       dsTete(c,DS_X,dsY(0),0,64);
       tab.maj(); return; }

@@ -72,11 +72,11 @@ FILMS['figure']=function(outils){
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris : la machine refait un petit carré ; la règle à droite */
         const a=n=>K('09-finale',n);
-        if(T>=a(5)){ const op=Math.min(1,borne01((T-a(5))/.4)); c.save(); c.globalAlpha=op;
-          const P=fgPlan(a(8),4,[{id:'a',av:1},{id:'t',rot:90}],{dav:.55,drot:.35}), st=fgEtat(T,{x:0,y:0,d:0},P), f=p=>[30+p[0]*230,665+p[1]*230];
-          agProgramme(c,-100,140,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer',id:'a'},{t:'tourner de 90°',id:'t'}]}],
-            {w:470,h:70,taille:32,lum:st.lum});
-          fgTerrain(c,-105,395,485,305); agTrace(c,st.ex.trace,f,FG_PEINT,9); const [X,Y]=f([st.ex.x,st.ex.y]); agMachine(c,X,Y,st.ex.d,54); c.restore(); }
+        { const op=Math.min(1,borne01((T-S.ap)/.4)); c.save(); c.globalAlpha=op;
+          const P=fgPlan(a(8),4,[{id:'a',av:1},{id:'t',rot:90}],{dav:.55,drot:.35}), st=fgEtat(T,{x:0,y:0,d:0},P), f=p=>[45+p[0]*200,670+p[1]*200];
+          agProgramme(c,-80,140,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer',id:'a'},{t:'tourner de 90°',id:'t'}]}],
+            {w:470,h:70,taille:34,lum:st.lum});
+          fgTerrain(c,-90,425,470,270); agTrace(c,st.ex.trace,f,FG_PEINT,9); const [X,Y]=f([st.ex.x,st.ex.y]); agMachine(c,X,Y,st.ex.d,62); c.restore(); }
         if(T>=a(5)) ecrire(c,'Pour un carré :',770,190,52*zz(T,a(5)),CRAIE.jaune);
         if(T>=a(8)) ecrire(c,'répéter 4 fois :',770,258,48*zz(T,a(8)),CRAIE.blanc);
         if(T>=a(11)) ecrire(c,'avancer, tourner de 90°',770,318,48*zz(T,a(11)),CRAIE.blanc);
@@ -88,7 +88,7 @@ FILMS['figure']=function(outils){
       if(T>=S.co){ /* correction : la machine peint le carré de 9 m (4 tours) ; 4 × 9 = 36 m de ligne */
         const e=n=>K('08b-correction',n), k=44, X0=680, Y0=640, f=p=>[X0+p[0]*k,Y0+p[1]*k];
         const P=fgPlan(S.co+.3,4,[{id:'a',av:9},{id:'t',rot:90}]), st=fgEtat(T,{x:0,y:0,d:0},P);
-        agProgramme(c,-100,130,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 9 m',id:'a'},{t:'tourner de 90°',id:'t'}]}],
+        agProgramme(c,-80,130,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 9 m',id:'a'},{t:'tourner de 90°',id:'t'}]}],
           {w:560,h:80,taille:38,lum:st.lum});
         fgTerrain(c,600,100,550,595); agTrace(c,st.ex.trace,f,FG_PEINT,10);
         const L=9*k, cot=[[X0+55,Y0-L/2],[X0+L/2,Y0-L+42],[X0+L-55,Y0-L/2],[X0+L/2,Y0-42]];
@@ -100,57 +100,60 @@ FILMS['figure']=function(outils){
         return; }
       if(T>=S.de){ /* le défi : répéter 4 fois, avancer de 9 m ; quelle figure ? combien de mètres ? (rien n'est tracé) */
         agBandeauDefi(c,T,S.de); const e=n=>K('08-defi',n);
-        agProgramme(c,-100,135,[{t:'répéter 4 fois',k:'ctrl',id:'r',corps:[{t:'avancer de 9 m',id:'a'},{t:'tourner de 90°',id:'t'}]}],
+        agProgramme(c,-80,135,[{t:'répéter 4 fois',k:'ctrl',id:'r',corps:[{t:'avancer de 9 m',id:'a'},{t:'tourner de 90°',id:'t'}]}],
           {w:600,h:70,taille:38,op:id=>T>=(id==='r'?e(4):id==='a'?e(7):e(11))?1:0});
         fgTerrain(c,600,130,550,430); agMachine(c,690,490,0,80);
         if(T>=e(15)){ etiqCraie(c,'?',875,330,120*zz(T,e(15)),CRAIE.jaune,FG_HERBE); ecrire(c,'Quelle figure ?',200,448,50*zz(T,e(15)),CRAIE.jaune); }
-        if(T>=e(21)){ ecrire(c,'Combien de mètres',200,506,44*zz(T,e(21)),CRAIE.jaune); ecrire(c,'de ligne ?',200,552,44*zz(T,e(21)),CRAIE.jaune); }
+        if(T>=e(21)){ ecrire(c,'Combien de mètres',200,500,44*zz(T,e(21)),CRAIE.jaune); ecrire(c,'de ligne ?',200,550,44*zz(T,e(21)),CRAIE.jaune); }
         return; }
       if(T>=S.q2){ /* question 2 : le carré voulu (4 m) en pointillés ; réponse A : la machine le peint, il se ferme */
-        const q=n=>K('07-question',n), r=n=>K('07b-reponse',n), rep=T>=S.r2, k=90, X0=40, Y0=650, L=4*k, f=p=>[X0+p[0]*k,Y0+p[1]*k];
-        fgTerrain(c,-105,130,615,565);
+        const q=n=>K('07-question',n), r=n=>K('07b-reponse',n), rep=T>=S.r2, k=70, X0=90, Y0=670, L=4*k, f=p=>[X0+p[0]*k,Y0+p[1]*k];
+        const P=fgPlan(S.r2+.9,4,[{id:'a',av:4},{id:'t',rot:90}],{dav:.45,drot:.25}), st=rep?fgEtat(T,{x:0,y:0,d:0},P):{ex:{x:0,y:0,d:0,trace:[[0,0]]},tour:0,lum:()=>0};
+        if(rep) agProgramme(c,-80,120,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 4 m',id:'a'},{t:'tourner de 90°',id:'t'}]}],
+          {w:480,h:50,taille:28,lum:st.lum});
+        else if(T>=q(4)) etiqCraie(c,'un carré de 4 m de côté',200,220,44*zz(T,q(4)),CRAIE.jaune);
+        fgTerrain(c,-90,320,600,375);
         if(T>=q(4)){ c.save(); c.globalAlpha=Math.min(1,borne01((T-q(4))/.4)); fgRectTirets(c,X0,Y0-L,L,L,'rgba(255,255,255,.5)',6); c.restore(); }
-        if(T>=q(6)){ ecrire(c,'4 m',X0+L/2,Y0-L-75,40*zz(T,q(6)),CRAIE.jaune); ecrire(c,'4 m',X0-76,Y0-L/2,40*zz(T,q(6)),CRAIE.jaune); }
-        const P=fgPlan(S.r2+.9,4,[{id:'a',av:4},{id:'t',rot:90}],{dav:.45,drot:.25}), st=rep?fgEtat(T,{x:0,y:0,d:0},P):{ex:{x:0,y:0,d:0,trace:[[0,0]]},tour:0};
+        if(T>=q(6)){ ecrire(c,'4 m',X0+L/2,Y0-L+64,38*zz(T,q(6)),CRAIE.jaune); ecrire(c,'4 m',X0-48,Y0-L/2,38*zz(T,q(6)),CRAIE.jaune); }
         agTrace(c,st.ex.trace,f,FG_PEINT,10);
-        if(rep){ fgCoins(X0,Y0,L).forEach(([x,y],i)=>{ const E=P.et[2*i+1]; if(T>=E.t+E.du) fgAngle(c,x,y,X0+L/2,Y0-L/2,28,CRAIE.jaune,Math.min(1,zz(T,E.t+E.du))); });
-          if(st.tour) etiqCraie(c,'tour '+st.tour,472,Y0-L/2,36,'#fff3bf','#7a4500');
+        if(rep){ fgCoins(X0,Y0,L).forEach(([x,y],i)=>{ const E=P.et[2*i+1]; if(T>=E.t+E.du) fgAngle(c,x,y,X0+L/2,Y0-L/2,26,CRAIE.jaune,Math.min(1,zz(T,E.t+E.du))); });
+          if(st.tour&&T<P.fin) etiqCraie(c,'tour '+st.tour,X0+L/2,Y0-L/2,34,'#fff3bf','#7a4500');
           if(T>=P.fin) agCoche(c,X0+L/2,Y0-L/2,40*Math.min(1,zz(T,P.fin))); }
-        const [X,Y]=f([st.ex.x,st.ex.y]); agMachine(c,X,Y,st.ex.d,70);
+        const [X,Y]=f([st.ex.x,st.ex.y]); agMachine(c,X,Y,st.ex.d,64);
         return; }
       if(T>=S.pi){ /* le piège : répéter 3 fois → 3 côtés seulement, la figure ne se ferme pas */
         agBandeauPiege(c,T,S.pi); const p=n=>K('06-piege',n), L=5*M5.k;
         const P=fgPlan(p(8)+.3,3,[{id:'a',av:5},{id:'t',rot:90}],{dav:.45,drot:.25}), st=fgEtat(T,{x:0,y:0,d:0},P);
-        agProgramme(c,-100,150,[{t:'répéter 3 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 5 m',id:'a'},{t:'tourner de 90°',id:'t'}]}],
+        agProgramme(c,-80,150,[{t:'répéter 3 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 5 m',id:'a'},{t:'tourner de 90°',id:'t'}]}],
           {w:560,h:84,taille:40,op:id=>T>=(id==='r'?p(3):id==='a'?p(7):p(8))?1:0,lum:st.lum});
-        fgTerrain(c,560,105,605,595); agTrace(c,st.ex.trace,f5,FG_PEINT,10);
+        fgTerrain(c,560,105,590,595); agTrace(c,st.ex.trace,f5,FG_PEINT,10);
         if(T>=p(13)){ const u=borne01((T-p(13))/.6); fgTirets(c,M5.X0+L,M5.Y0,M5.X0+L-L*u,M5.Y0,AG_FAUX,8,[20,16]);
           etiqCraie(c,'?',M5.X0+L/2,M5.Y0-60,64*zz(T,p(13)),AG_FAUX,FG_HERBE); }
         const [X,Y]=f5([st.ex.x,st.ex.y]); agMachine(c,X,Y,st.ex.d,84);
-        if(T>=p(13)) ecrire(c,'Il manque un côté',180,525,50*zz(T,p(13)),'#ffa94d');
-        if(T>=p(18)) ecrire(c,'figure pas fermée !',180,600,48*zz(T,p(18)),'#ffa94d');
-        if(T>=p(23)) ecrire(c,'Pour un carré : 4 tours',180,660,46*zz(T,p(23)),CRAIE.ok);
+        if(T>=p(13)) ecrire(c,'Il manque un côté',180,515,50*zz(T,p(13)),'#ffa94d');
+        if(T>=p(18)) ecrire(c,'figure pas fermée !',180,585,48*zz(T,p(18)),'#ffa94d');
+        if(T>=p(23)) ecrire(c,'Pour un carré : 4 tours',180,655,46*zz(T,p(23)),CRAIE.ok);
         return; }
       if(T>=S.q1){ /* question 1 : répéter 4 fois (avancer de 50 pas, tourner de 90°) ; réponse : le lutin trace un carré */
         const q=n=>K('05-question',n), r=n=>K('05b-reponse',n), rep=T>=S.r1, k=4, X0=100, Y0=650, L=50*k, f=p=>[X0+p[0]*k,Y0+p[1]*k];
         const P=fgPlan(S.r1+.9,4,[{id:'a',av:50},{id:'t',rot:90}],{dav:.5,drot:.3}), st=rep?fgEtat(T,{x:0,y:0,d:0},P):{ex:{x:0,y:0,d:0,trace:[[0,0]]},tour:0,lum:()=>0};
-        agProgramme(c,-100,140,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 50 pas',id:'a'},{t:'tourner de 90°',id:'t'}]}],
+        agProgramme(c,-80,130,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 50 pas',id:'a'},{t:'tourner de 90°',id:'t'}]}],
           {w:560,h:72,taille:36,op:id=>T>=(id==='r'?q(1):id==='a'?q(4):q(8))?1:0,lum:st.lum});
-        fgEcran(c,-105,410,615,280);
+        fgEcran(c,-90,410,600,280);
         agTrace(c,st.ex.trace,f,AG_TRACE,9);
         if(!rep&&T>=q(12)) etiqCraie(c,'Quelle figure ?',230,560,44*zz(T,q(12)),CRAIE.jaune);
         if(rep){ fgCoins(X0,Y0,L).forEach(([x,y],i)=>{ const E=P.et[2*i+1]; if(T>=E.t+E.du) fgAngle(c,x,y,X0+L/2,Y0-L/2,22,CRAIE.jaune,Math.min(1,zz(T,E.t+E.du))); });
           if(T>=P.et[0].t+P.et[0].du) ecrire(c,'50 pas',X0-62,Y0-L/2,30,CRAIE.gris);
           if(T>=P.fin) agCoche(c,X0+L/2,Y0-L/2,34*Math.min(1,zz(T,P.fin))); }
-        const [X,Y]=f([st.ex.x,st.ex.y]); agLutin(c,X,Y,st.ex.d,34,T);
+        const [X,Y]=f([st.ex.x,st.ex.y]); agLutin(c,X,Y,st.ex.d,50,T);
         return; }
       if(T>=S.e3){ /* le rectangle de 8 m sur 3 m : répéter 2 fois (4 blocs) ; le tour 1 suit la voix */
-        const e=n=>K('04-rectangle',n), k=60, X0=620, Y0=280, f=p=>[X0+p[0]*k,Y0+p[1]*k];
+        const e=n=>K('04-rectangle',n), k=64, X0=605, Y0=300, f=p=>[X0+p[0]*k,Y0+p[1]*k];
         const P=fgPlan(0,2,[{id:'a1',av:8},{id:'t1',rot:90},{id:'a2',av:3},{id:'t2',rot:90}],{premier:[e(19)+.1,e(23),e(27),e(31)]}), st=fgEtat(T,{x:0,y:0,d:90},P);
-        fgTerrain(c,560,95,605,605);
+        fgTerrain(c,560,95,590,605);
         if(T>=e(2)){ c.save(); c.globalAlpha=Math.min(1,borne01((T-e(2))/.4)); fgRectTirets(c,X0,Y0,8*k,3*k,'rgba(255,255,255,.45)',5); c.restore();
           etiqCraie(c,'rectangle de 8 m sur 3 m',862,165,42*zz(T,e(2)),CRAIE.jaune,FG_HERBE); }
-        if(T>=e(16)) agProgramme(c,-100,130,[{t:'répéter 2 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 8 m',id:'a1'},{t:'tourner de 90°',id:'t1'},{t:'avancer de 3 m',id:'a2'},{t:'tourner de 90°',id:'t2'}]}],
+        if(T>=e(16)) agProgramme(c,-80,130,[{t:'répéter 2 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 8 m',id:'a1'},{t:'tourner de 90°',id:'t1'},{t:'avancer de 3 m',id:'a2'},{t:'tourner de 90°',id:'t2'}]}],
           {w:560,h:80,taille:38,op:id=>T>=({r:e(16),a1:e(19),t1:e(23),a2:e(27),t2:e(31)})[id]?1:0,lum:st.lum});
         agTrace(c,st.ex.trace,f,FG_PEINT,10);
         const lab=[['8 m',X0+4*k,Y0+44],['3 m',X0+8*k-58,Y0+1.5*k],['8 m',X0+4*k,Y0+3*k-44],['3 m',X0+58,Y0+1.5*k]];
@@ -160,28 +163,28 @@ FILMS['figure']=function(outils){
         return; }
       if(T>=S.e2){ /* pourquoi 4 fois ? 4 côtés égaux ; pourquoi 90° ? un angle droit à chaque coin */
         const e=n=>K('03-pourquoi',n), L=5*M5.k, X0=M5.X0, Y0=M5.Y0;
-        const pos=agProgramme(c,-100,150,C5(),{w:560,h:92,taille:44,lum:id=>id==='r'?agLumiere(T,e(0),e(9)-.3):id==='t'?agLumiere(T,e(9),e(19)+.6):0});
-        fgTerrain(c,560,95,605,605); agTrace(c,[[0,0],[0,-5],[5,-5],[5,0],[0,0]],f5,FG_PEINT,10);
+        const pos=agProgramme(c,-80,150,C5(),{w:560,h:92,taille:44,lum:id=>id==='r'?agLumiere(T,e(0),e(9)-.3):id==='t'?agLumiere(T,e(9),e(19)+.6):0});
+        fgTerrain(c,560,95,590,605); agTrace(c,[[0,0],[0,-5],[5,-5],[5,0],[0,0]],f5,FG_PEINT,10);
         [[X0+66,Y0-L/2],[X0+L/2,Y0-L+48],[X0+L-66,Y0-L/2],[X0+L/2,Y0-48]].forEach(([x,y])=>etiqCraie(c,'5 m',x,y,44,CRAIE.jaune,FG_HERBE));
         if(T>=e(6)) [[X0-42,Y0-L/2],[X0+L/2,Y0-L-40],[X0+L+42,Y0-L/2],[X0+L/2,Y0+38]].forEach(([x,y],i)=>{ if(T>=e(6)+i*.18) agNumero(c,x,y,i+1,.7*Math.min(1,zz(T,e(6)+i*.18)),CRAIE.ok,FG_HERBE); });
         if(T>=e(15)) fgCoins(X0,Y0,L).forEach(([x,y],i)=>{ const t=e(15)+i*.25; if(T>=t) fgAngle(c,x,y,X0+L/2,Y0-L/2,30,CRAIE.jaune,Math.min(1,zz(T,t))); });
         agMachine(c,X0,Y0,0,84);
-        if(T>=e(6)) ecrire(c,'4 côtés égaux',180,515,52*zz(T,e(6)),CRAIE.ok);
-        if(T>=e(15)){ ecrire(c,'un angle droit',180,595,50*zz(T,e(15)),CRAIE.jaune); ecrire(c,'à chaque coin',180,655,50*zz(T,e(15)),CRAIE.jaune); }
+        if(T>=e(6)) ecrire(c,'4 côtés égaux',180,545,52*zz(T,e(6)),CRAIE.ok);
+        if(T>=e(15)){ ecrire(c,'un angle droit',180,610,50*zz(T,e(15)),CRAIE.jaune); ecrire(c,'à chaque coin',180,665,50*zz(T,e(15)),CRAIE.jaune); }
         void pos; return; }
       if(T>=S.e1){ /* le carré de 5 m : d'abord avancer, tourner, « et cela 4 fois » ; puis la boucle, 4 tours peints */
         const e=n=>K('02-carre',n), L=5*M5.k, boucle=T>=e(18);
-        fgTerrain(c,560,95,605,605);
+        fgTerrain(c,560,95,590,605);
         if(T>=e(2)){ c.save(); c.globalAlpha=Math.min(1,borne01((T-e(2))/.4)); fgRectTirets(c,M5.X0,M5.Y0-L,L,L,'rgba(255,255,255,.45)',5); c.restore();
-          etiqCraie(c,'un carré de 5 m',M5.X0+L/2,148,46*zz(T,e(2)),CRAIE.jaune,FG_HERBE); }
+          if(T<e(24)) etiqCraie(c,'un carré de 5 m',M5.X0+L/2,148,46*zz(T,e(2)),CRAIE.jaune,FG_HERBE); }
         if(!boucle){
-          if(T>=e(6)) agBloc(c,-100,200,560,92,'avancer de 5 m','mvt',{taille:44,op:Math.min(1,zz(T,e(6))),lum:agLumiere(T,e(6),e(10)-.2)});
-          if(T>=e(10)) agBloc(c,-100,292,560,92,'tourner de 90°','mvt',{taille:44,op:Math.min(1,zz(T,e(10))),lum:agLumiere(T,e(10),e(14)-.2)});
+          if(T>=e(6)) agBloc(c,-80,200,560,92,'avancer de 5 m','mvt',{taille:44,op:Math.min(1,zz(T,e(6))),lum:agLumiere(T,e(6),e(10)-.2)});
+          if(T>=e(10)) agBloc(c,-80,292,560,92,'tourner de 90°','mvt',{taille:44,op:Math.min(1,zz(T,e(10))),lum:agLumiere(T,e(10),e(14)-.2)});
           if(T>=e(16)) etiqCraie(c,'et cela 4 fois',180,470,58*zz(T,e(16)),'#fff3bf','#7a4500');
           agMachine(c,M5.X0,M5.Y0,0,84); return; }
         const P=plan5(S), st=fgEtat(T,{x:0,y:0,d:0},P);
         c.save(); c.globalAlpha=Math.min(1,borne01((T-e(18))/.4));
-        agProgramme(c,-100,150,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 5 m',id:'a'},{t:'tourner de 90°',id:'t'}]}],
+        agProgramme(c,-80,150,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:st.tour?'tour '+st.tour:'',corps:[{t:'avancer de 5 m',id:'a'},{t:'tourner de 90°',id:'t'}]}],
           {w:560,h:92,taille:44,lum:id=>id==='r'?agLumiere(T,e(21),e(24)-.2):st.lum(id)});
         c.restore();
         if(T>=e(18)) ecrire(c,'avec une boucle',180,560,50*zz(T,e(18)),CRAIE.jaune);
@@ -198,8 +201,8 @@ FILMS['figure']=function(outils){
         if(T>=e(4)){ c.save(); c.globalAlpha=borne01((T-e(4))/.6); agTrace(c,st.ex.trace,p=>p,FG_PEINT,9);
           if(T>=P.fin+.2){ const u=borne01((T-P.fin-.2)/.6); segCraie(c,775,130,775,130+340*u,1,FG_PEINT,7); c.strokeStyle=FG_PEINT; c.lineWidth=7; c.beginPath(); c.arc(775,300,70,-Math.PI/2,-Math.PI/2+2*Math.PI*u); c.stroke(); }
           agMachine(c,st.ex.x,st.ex.y,st.ex.d,72); c.restore(); }
-        if(T>=e(17)){ ecrire(c,'Son programme :',560,600,46*zz(T,e(17)),CRAIE.blanc);
-          agProgramme(c,760,555,[{t:'avancer de …',id:1},{t:'tourner de 90°',id:2}],{w:380,h:62,taille:32,op:id=>T>=e(21)+id*.25?1:0}); }
+        if(T>=e(17)){ ecrire(c,'Son programme :',520,600,46*zz(T,e(17)),CRAIE.blanc);
+          agProgramme(c,730,555,[{t:'avancer de …',id:1},{t:'tourner de 90°',id:2}],{w:380,h:62,taille:32,op:id=>T>=e(21)+id*.25?1:0}); }
         return; }
     } });
   return film;

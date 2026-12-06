@@ -38,13 +38,13 @@ FILMS['figure']=function(outils){
   const tB=mr(1), tb=[m0(9),m0(12),m0(16)], tTrou=m1(5), tPas=m1(7);
   const c1=m4(2), c2=m4(5), c3=m4(9), cCombien=m4(13), tCom=m4(20);
   const finTitre=m0(9)-.08, finR=fin('02b-reponse')+.3;
-  const K=64, TX=690, TY=250, TW=356, TH=430;                 /* le terrain ; 64 px le mètre */
+  const K=52, TX=690, TY=250, TW=356, TH=430;                 /* le terrain ; 52 px le mètre */
   /* le faux programme (60°) : il part juste après l'avoir dit ; 4 tours */
   const PF=fsPlan(m0(18)+.45,4,[{id:'a',av:3},{id:'t',rot:60}],{dav:.45,drot:.3});
-  const F0=[702,640], ff=p=>[F0[0]+p[0]*K,F0[1]+p[1]*K];
+  const F0=[733,640], ff=p=>[F0[0]+p[0]*K,F0[1]+p[1]*K];
   /* le bon programme (90°), calé sur la voix de « ouf » */
   const PB=fsPlan(0,4,[{id:'a',av:3},{id:'t',rot:90}],{premier:[m3(0)+.05,m3(4)],dav:.5,drot:.3});
-  const B0=[772,630], fb=p=>[B0[0]+p[0]*K,B0[1]+p[1]*K], L=3*K;
+  const B0=[790,630], fb=p=>[B0[0]+p[0]*K,B0[1]+p[1]*K], L=3*K;
   const coins=[[B0[0],B0[1]-L],[B0[0]+L,B0[1]-L],[B0[0]+L,B0[1]],[B0[0],B0[1]]];
   const prog=(deg,o)=>agProgramme(tab.c,40,30,[{t:'répéter 4 fois',k:'ctrl',id:'r',tour:o.tour?'tour '+o.tour:'',corps:[{t:'avancer de 3 m',id:'a'},{t:'tourner de '+deg+'°',id:'t'}]}],
     {w:640,h:100,taille:46,lum:o.lum||(()=>0),op:o.op||(()=>1)});
@@ -53,7 +53,7 @@ FILMS['figure']=function(outils){
     fsTerrain(c,TX,TY,TW,TH);
     if(T>=com){ /* le défi : le même carré, peint ; combien de mètres ? */
       prog(90,{op:id=>T>=({r:c1,a:c2,t:c3})[id]?1:0});
-      agTrace(c,[[0,0],[0,-3],[3,-3],[3,0],[0,0]],fb,FS_PEINT,10); agMachine(c,B0[0],B0[1],0,64);
+      agTrace(c,[[0,0],[0,-3],[3,-3],[3,0],[0,0]],fb,FS_PEINT,10); agMachine(c,B0[0],B0[1],0,56);
       if(T>=cCombien) etiqCraie(c,'En tout : ? m',360,480,64*zoom(T,cCombien,.4),CRAIE.jaune);
       tab.maj(); return; }
     if(T<finR){ /* l'accroche : 60° ; les lignes ne se referment pas */
@@ -61,17 +61,17 @@ FILMS['figure']=function(outils){
       prog(60,{tour:st.tour,lum:st.lum,op:id=>T>=({r:tb[0],a:tb[1],t:tb[2]})[id]?Math.min(1,zoom(T,({r:tb[0],a:tb[1],t:tb[2]})[id],.4)):0});
       agTrace(c,st.ex.trace,ff,FS_PEINT,10);
       if(T>=tTrou){ const [x1,y1]=ff([st.ex.x,st.ex.y]), u=borne01((T-tTrou)/.6); fsTirets(c,x1,y1,x1+(F0[0]-x1)*u,y1+(F0[1]-y1)*u,AG_FAUX,8);
-        etiqCraie(c,'?',(x1+F0[0])/2,F0[1]-70,64*zoom(T,tTrou,.4),AG_FAUX,FS_HERBE);
+        etiqCraie(c,'?',(x1+F0[0])/2,F0[1]-70,80*zoom(T,tTrou,.4),AG_FAUX,FS_HERBE);
         etiqCraie(c,'pas fermé !',360,470,64*zoom(T,tTrou,.4),'#ffa94d'); }
       if(T>=tPas) etiqCraie(c,'pas un carré',360,560,56*zoom(T,tPas,.4),'#ffa94d');
-      const [X,Y]=ff([st.ex.x,st.ex.y]); agMachine(c,X,Y,st.ex.d,64);
+      const [X,Y]=ff([st.ex.x,st.ex.y]); agMachine(c,X,Y,st.ex.d,56);
       tab.maj(); return; }
     /* ouf : tourner de 90° ; 4 tours, un angle droit à chaque coin, le carré se ferme */
     const st=fsEtat(T,{x:0,y:0,d:0},PB);
     prog(90,{tour:st.tour,lum:st.lum});
     agTrace(c,st.ex.trace,fb,FS_PEINT,10);
     coins.forEach(([x,y],i)=>{ const E=PB.et[2*i+1]; if(T>=E.t+E.du) fsAngle(c,x,y,B0[0]+L/2,B0[1]-L/2,24,Math.min(1,zoom(T,E.t+E.du,.4))); });
-    const [X,Y]=fb([st.ex.x,st.ex.y]); agMachine(c,X,Y,st.ex.d,64);
+    const [X,Y]=fb([st.ex.x,st.ex.y]); agMachine(c,X,Y,st.ex.d,56);
     if(T>=PB.fin) agCoche(c,B0[0]+L/2,B0[1]-L/2,36*Math.min(1,zoom(T,PB.fin,.4)));
     if(T>=m3(11)) etiqCraie(c,'carré fermé !',360,470,64*zoom(T,m3(11),.4),CRAIE.ok);
     tab.maj();
