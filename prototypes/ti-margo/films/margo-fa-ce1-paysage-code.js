@@ -101,7 +101,7 @@ FILMS['code']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;} body.repFa6P #carte .q{margin-bottom:36px;font-size:40px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tBastien0=m0('Bastien'), tLattes0=m0('lattes'), tSol0=m0('sol'), tDessine0=m0('dessine'), tPlan0=m0('plan');
   const m1=(w,n=1)=>mot('01-code',w,n), tPetit1=m1('petit'), tCarre1=m1('carré'), tCoin1=m1('coin'), tAngle1=m1('angle'), tDroit1=m1('droit'), tCode1=m1('code'), tLangle1=m1("l'angle");
@@ -131,7 +131,7 @@ FILMS['code']=function(outils){
         codeFA(c,[0,0],[0,-80],[90,0],{t:34,lw:5}); c.restore(); };
       icone(tPetitA,250); icone(tDessineA,370); icone(tQuandA,490);
       if(T>=tPetitA) ecrire(c,`petit carré${NBSP}:`,200,250,52*zoom(T,tPetitA,.4),CRAIE.blanc,'left');
-      if(T>=tCodeA) ecrire(c,'angle droit',560,250,52*zoom(T,tCodeA,.4),CRAIE.r1,'left');
+      if(T>=tCodeA) ecrire(c,'angle droit',560,250,52*zoom(T,tCodeA,.4),CRAIE.jaune,'left');
       if(T>=tDessineA) ecrire(c,'un code par angle droit',200,370,52*zoom(T,tDessineA,.4),CRAIE.blanc,'left');
       if(T>=tQuandA) ecrire(c,`le code dit${NBSP}:`,200,490,52*zoom(T,tQuandA,.4),CRAIE.blanc,'left');
       if(T>=tDroitA) ecrire(c,`c'est droit`,560,490,52*zoom(T,tDroitA,.4),CRAIE.jaune,'left');
@@ -144,7 +144,7 @@ FILMS['code']=function(outils){
       if(!enR&&T<tRectQ2+.8&&T>=tDessineQ2-.4){ const s=u*3, i=Math.min(2,Math.floor(s)), a=TRI[i], b=TRI[(i+1)%3], fr=Math.min(1,s-i);
         crayonFa6PE(c,a[0]+(b[0]-a[0])*fr,a[1]+(b[1]-a[1])*fr,{a:-.9,s:.8,z:zoom(T,tDessineQ2-.4,.35)}); }
       if(!enR){ if(T>=tBastienQ2&&T<tCombienQ2) etiquetteME(c,'Bastien',255,100,52,{z:zoom(T,tBastienQ2,.45),coul:BLEU});
-        if(T>=tCombienQ2) rondNombreE(c,'?',255,100,46,{z:zoom(T,tCombienQ2,.5),coul:ORANGE});
+        if(T>=tCombienQ2) rondNombreE(c,'?',405,100,46,{z:zoom(T,tCombienQ2,.5),coul:ORANGE});
         tab.maj(); return; }
       const [S,P,Q]=coin(TRI,0);
       if(T>=tUn2) codeFA(c,S,P,Q,{t:62,lw:8,u:entreE(T,tUn2,tUn2+.5),lueur:T>=tUnCode2?1:0});
@@ -157,10 +157,10 @@ FILMS['code']=function(outils){
       const [S,P,Q]=coin(PLANQ,CQ);
       const cl=!enR&&T>=tCarreQ1?.5+.5*Math.sin(T*7):(enR&&T>=tCode1r?1:0);
       codeFA(c,S,P,Q,{t:54,lw:7,lueur:cl});
-      if(!enR){ if(T>=tCarreQ1) rondNombreE(c,'?',255,100,46,{z:zoom(T,tCarreQ1,.5),coul:ORANGE}); tab.maj(); return; }
+      if(!enR){ if(T>=tCarreQ1) rondNombreE(c,'?',405,100,46,{z:zoom(T,tCarreQ1,.5),coul:ORANGE}); tab.maj(); return; }
       if(T>=tCode1r&&T<tPas1r) etiquetteME(c,'le code',255,95,56,{z:zoom(T,tCode1r,.45),coul:ROSE});
       if(T>=tAngle1r&&T<tPas1r) etiquetteME(c,'angle droit',255,400,48,{z:zoom(T,tAngle1r,.45),coul:'#2b8a3e'});
-      if(T>=tPas1r) etiquetteME(c,'pas une figure à compter',255,95,38,{z:zoom(T,tPas1r,.45),coul:'#495057'});
+      if(T>=tPas1r) etiquetteME(c,'pas une figure à compter',275,95,34,{z:zoom(T,tPas1r,.45),coul:'#495057'});
       tab.maj(); return; }
 
     if(T>=up){ /* un code par angle droit : le rectangle, un code dans chaque coin au mot */
@@ -188,10 +188,12 @@ FILMS['code']=function(outils){
         tab.maj(); return; }
       /* 02 : l'équerre s'approche du coin codé, puis repart */
       const p=T<tPas2?douxE(entreE(T,tVois2-.2,tCode2+.3)):1-douxE(entreE(T,tPas2,tVerif2+.4));
-      if(p>0){ const d=1-.72*p; equerreFA(c,S[0]+260*d,S[1]+170*d,{a:0,sens:1,L1:300,L2:270,alpha:Math.min(1,p*1.6)}); }
+      /* le coin de l'équerre glisse le long du côté du bas et se pose PILE sur le sommet codé (rien sous la feuille) */
+      if(p>0) equerreFA(c,S[0]+190*(1-p),S[1],{a:0,sens:1,L1:260,L2:230,alpha:Math.min(1,p*1.6)});
       if(T>=tPas2) etiquetteME(c,'pas besoin',840,150,58,{z:zoom(T,tPas2,.45),coul:ROSE});
       if(T>=tVerif2) etiquetteME(c,'de vérifier',840,240,58,{z:zoom(T,tVerif2,.45),coul:ROSE});
-      if(T>=tDit2) etiquetteME(c,"l'angle est droit",840,390,48,{z:zoom(T,tDit2,.45),coul:'#2b8a3e',lueur:T>=tDroit2?1:0});
+      if(T>=tDit2){ etiquetteME(c,"l'angle",840,380,52,{z:zoom(T,tDit2,.45),coul:'#2b8a3e',lueur:T>=tDroit2?1:0});
+        etiquetteME(c,'est droit',840,470,52,{z:zoom(T,tDit2,.45),coul:'#2b8a3e',lueur:T>=tDroit2?1:0}); }
       tab.maj(); return; }
 
     /* l'accroche : la pièce, le parquet posé à gauche, la pile de lattes ; Bastien à genoux dessine le plan */
@@ -199,8 +201,8 @@ FILMS['code']=function(outils){
     lattesFa6PE(c,30,600,260,5,{lueur:T>=tLattes0&&T<tSol0+.4?1:0});
     if(T>=tLattes0) etiquetteME(c,'des lattes de bois',240,410,44,{z:zoom(T,tLattes0,.45),coul:'#8a5a2b'});
     bastienFa6PE(c,540,598,1.05,{T,dessine:T>=tDessine0,lueurPlan:T>=tPlan0?1:0});
-    if(T>=tBastien0) etiquetteME(c,'Bastien',860,330,56,{z:zoom(T,tBastien0,.45),coul:BLEU});
-    if(T>=tPlan0) etiquetteME(c,'un plan',860,430,56,{z:zoom(T,tPlan0,.45),coul:ROSE});
+    if(T>=tBastien0) etiquetteME(c,'Bastien',895,330,56,{z:zoom(T,tBastien0,.45),coul:BLEU});
+    if(T>=tPlan0) etiquetteME(c,'un plan',895,430,56,{z:zoom(T,tPlan0,.45),coul:ROSE});
     tab.maj();
   }
 
@@ -223,14 +225,14 @@ FILMS['code']=function(outils){
       tete:[[r2+.1,'Réponse '],[tC2,'C !']],
       reponse:[rb('Un triangle rectangle'),rb('a un seul angle droit'+NBSP+':'),rb('un seul code.')],suite:[] }
   ];
-  const groupes=[groupe(ap+.05,f,30,60,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
+  const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
   miniPaysageE(outils,tCodes3+.6,`Le code de<br>l'angle droit`);
   return { clips,FIN,titre:'Le plan du parqueteur',ceinture:0,finTitre,groupes,finClip:'07-abonne',
     cuts:[finTitre,cd,af,up,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){
-      const g=gestes(P,T); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
+      const g=gestes(P,T); document.body?.classList?.toggle('repFa6P',(T>=r1&&T<q2)||(T>=r2&&T<ap)); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
