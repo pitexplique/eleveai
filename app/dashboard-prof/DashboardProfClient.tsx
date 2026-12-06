@@ -392,6 +392,48 @@ export default function DashboardProfClient() {
           </div>
         </div>
 
+        {/* 06/12 : « Mes classes » en PREMIER, hors du chargement de /api/dashboard
+            (si la requête échoue, la porte vers les classes reste là). */}
+        {/* ⭐ 27/10/2026 — Frédéric : « lorsque je me suis connecté il m'envoie
+            sur dashboard-prof où inscrire une classe n'existe pas ». La
+            porte vers « Mes classes » (/prof/classes) : créer une classe,
+            suivre en direct, le bilan par micro, les cartes de connexion. */}
+        <div className="rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>
+              <span className="block text-xl font-black">👩‍🏫 Mes classes : inscrire une classe</span>
+              <span className="mt-1 block text-sm font-semibold text-slate-500">
+                Crée ta classe, donne à chaque élève son code et son mot de passe simple, puis suis-les en direct
+                dans le coach et les vidéos.
+              </span>
+            </span>
+            <Link
+              href="/prof/classes"
+              className="rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-black text-white shadow hover:bg-emerald-500"
+            >
+              Inscrire / gérer mes classes →
+            </Link>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2 text-sm font-black">
+            <Link href="/prof/classes/direct" className="rounded-2xl bg-sky-100 px-4 py-2 text-sky-900 ring-1 ring-sky-200 hover:brightness-95">
+              En direct
+            </Link>
+            <Link href="/prof/classes/bilan" className="rounded-2xl bg-amber-100 px-4 py-2 text-amber-900 ring-1 ring-amber-200 hover:brightness-95">
+              Bilan par micro
+            </Link>
+            <Link href="/prof/classes/bulletin" className="rounded-2xl bg-indigo-100 px-4 py-2 text-indigo-900 ring-1 ring-indigo-200 hover:brightness-95">
+              📄 Bulletin
+            </Link>
+            <Link href="/prof/cartes" className="rounded-2xl bg-slate-100 px-4 py-2 text-slate-800 ring-1 ring-slate-200 hover:brightness-95">
+              Cartes de connexion des élèves
+            </Link>
+            {/* 17/11 : le hub des séances (« comment ils font concrètement »). */}
+            <Link href="/seances" className="rounded-2xl bg-violet-100 px-4 py-2 text-violet-900 ring-1 ring-violet-300 hover:brightness-95">
+              🍽️ Exemples de séances
+            </Link>
+          </div>
+        </div>
+
         {/* ⭐ 04/12/2026 : les tuiles pastel de l'accueil, version prof (coach en premier). */}
         <TuilesAcces acces={ACCES_PROF} />
 
@@ -400,79 +442,43 @@ export default function DashboardProfClient() {
             remplacent les 5 tuiles de chiffres de l'établissement. */}
         {user.token && <BlocsSuiviProf token={user.token} />}
 
+        {/* ✉️ Message à la classe (24/11/2026). */}
+        {user?.token && <BlocMessageClasse token={user.token} />}
+
+
+        {/* L'ÉVALUATION NATIONALE — même raison que sur le tableau de bord
+            principal (11/08) : un professeur connecté atterrit ici, pas sur
+            le hub public. La vue se cale sur SON établissement, décidé par
+            le jeton de session et jamais par l'URL. */}
+        <Link
+          href="/evaluation-nationale-college/ma-classe"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl transition hover:brightness-95"
+        >
+          <span>
+            <span className="block text-xl font-black">
+              🎓 Évaluation nationale — votre classe
+            </span>
+            <span className="mt-1 block text-sm font-semibold text-slate-500">
+              Chaque élève rangé en « à besoins / fragile / satisfaisant »,
+              domaine par domaine, avec ce qu&apos;il faut reprendre. Y
+              compris ceux qui n&apos;ont pas encore passé l&apos;épreuve.
+            </span>
+          </span>
+          <span className="rounded-2xl bg-rose-100 px-4 py-2 text-sm font-black text-rose-900 ring-1 ring-rose-200">
+            Ouvrir →
+          </span>
+        </Link>
+
         {/* ✉️ 04/12/2026 : écrire à Ti Margo (Frédéric), conseils et suggestions. */}
         <ContactFrederic />
 
-        {loading ? (
-          <div className="rounded-3xl bg-white p-6 font-black text-slate-700 shadow-xl">Chargement des données…</div>
-        ) : errorMessage ? (
+        {/* 06/12 : « Tous les élèves » et l'activité récente lisent les comptes de
+            l'ÉTABLISSEMENT. Pour un prof inscrit par e-mail, c'est toujours vide :
+            on n'affiche rien (ses élèves sont dans « Mes classes »). */}
+        {loading ? null : errorMessage ? (
           <div className="rounded-3xl bg-red-50 p-6 font-black text-red-700 ring-1 ring-red-200">{errorMessage}</div>
-        ) : (
+        ) : syntheses.length === 0 ? null : (
           <>
-            {/* ⭐ 27/10/2026 — Frédéric : « lorsque je me suis connecté il m'envoie
-                sur dashboard-prof où inscrire une classe n'existe pas ». La
-                porte vers « Mes classes » (/prof/classes) : créer une classe,
-                suivre en direct, le bilan par micro, les cartes de connexion. */}
-            <div className="rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span>
-                  <span className="block text-xl font-black">👩‍🏫 Mes classes : inscrire une classe</span>
-                  <span className="mt-1 block text-sm font-semibold text-slate-500">
-                    Crée ta classe, donne à chaque élève son code et son mot de passe simple, puis suis-les en direct
-                    dans le coach et les vidéos.
-                  </span>
-                </span>
-                <Link
-                  href="/prof/classes"
-                  className="rounded-2xl bg-emerald-600 px-5 py-3 text-sm font-black text-white shadow hover:bg-emerald-500"
-                >
-                  Inscrire / gérer mes classes →
-                </Link>
-              </div>
-              <div className="mt-4 flex flex-wrap gap-2 text-sm font-black">
-                <Link href="/prof/classes/direct" className="rounded-2xl bg-sky-100 px-4 py-2 text-sky-900 ring-1 ring-sky-200 hover:brightness-95">
-                  En direct
-                </Link>
-                <Link href="/prof/classes/bilan" className="rounded-2xl bg-amber-100 px-4 py-2 text-amber-900 ring-1 ring-amber-200 hover:brightness-95">
-                  Bilan par micro
-                </Link>
-                <Link href="/prof/cartes" className="rounded-2xl bg-slate-100 px-4 py-2 text-slate-800 ring-1 ring-slate-200 hover:brightness-95">
-                  Cartes de connexion des élèves
-                </Link>
-                {/* 17/11 : le hub des séances (« comment ils font concrètement »). */}
-                <Link href="/seances" className="rounded-2xl bg-violet-100 px-4 py-2 text-violet-900 ring-1 ring-violet-300 hover:brightness-95">
-                  🍽️ Exemples de séances
-                </Link>
-              </div>
-            </div>
-
-            {/* ✉️ Message à la classe (24/11/2026). */}
-            {user?.token && <BlocMessageClasse token={user.token} />}
-
-
-            {/* L'ÉVALUATION NATIONALE — même raison que sur le tableau de bord
-                principal (11/08) : un professeur connecté atterrit ici, pas sur
-                le hub public. La vue se cale sur SON établissement, décidé par
-                le jeton de session et jamais par l'URL. */}
-            <Link
-              href="/evaluation-nationale-college/ma-classe"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl transition hover:brightness-95"
-            >
-              <span>
-                <span className="block text-xl font-black">
-                  🎓 Évaluation nationale — votre classe
-                </span>
-                <span className="mt-1 block text-sm font-semibold text-slate-500">
-                  Chaque élève rangé en « à besoins / fragile / satisfaisant »,
-                  domaine par domaine, avec ce qu&apos;il faut reprendre. Y
-                  compris ceux qui n&apos;ont pas encore passé l&apos;épreuve.
-                </span>
-              </span>
-              <span className="rounded-2xl bg-rose-100 px-4 py-2 text-sm font-black text-rose-900 ring-1 ring-rose-200">
-                Ouvrir →
-              </span>
-            </Link>
-
             {/* 05/12, Frédéric : « enlève proposition pour le journal » → le bloc ArticlesARelire n'est plus affiché ici (le fichier est gardé). */}
 
             {/* 05/12, Frédéric : « enlève mes fiches de cours » → bloc retiré (les compositions restent enregistrées, /api/fiches/composition). */}
@@ -640,88 +646,7 @@ export default function DashboardProfClient() {
               )}
             </div>
 
-            {/* ACTIVITÉ RÉCENTE */}
-            <div className="grid gap-4 lg:grid-cols-2">
-              <div className="rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl">
-                <h2 className="mb-4 text-xl font-black">🧠 Dernières séances Coach</h2>
-                {resultatsTutor.length === 0 ? (
-                  <p className="text-sm font-bold text-slate-400">Aucune séance Coach enregistrée.</p>
-                ) : (
-                  <div className="space-y-2">
-                    {resultatsTutor.slice(0, 6).map((r) => (
-                      <div key={r.id} className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3">
-                        <div>
-                          <p className="text-sm font-black">{r.nom ?? r.code_utilisateur}</p>
-                          <p className="text-xs font-bold text-slate-500">{r.notion_id} · {r.classe} · {formatDate(r.created_at)}</p>
-                        </div>
-                        <span className="rounded-full bg-indigo-100 px-3 py-1 text-xs font-black text-indigo-800">
-                          {r.score_sur_20 ?? "—"}/20
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl">
-                <h2 className="mb-4 text-xl font-black">🛤️ Dernières évaluations</h2>
-                {resultatsParcours.length === 0 ? (
-                  <p className="text-sm font-bold text-slate-400">Aucune évaluation enregistrée.</p>
-                ) : (
-                  <div className="space-y-2">
-                    {resultatsParcours.slice(0, 6).map((r) => (
-                      <div key={r.id} className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3">
-                        <div>
-                          <p className="text-sm font-black">{r.nom ?? r.code_utilisateur}</p>
-                          <p className="text-xs font-bold text-slate-500">{matiereLabel(r.matiere)} · {formatDate(r.created_at)}</p>
-                        </div>
-                        <PctBadge pct={getPct(r.score, r.total)} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl">
-                <h2 className="mb-4 text-xl font-black">⚡ Derniers calculs rapides</h2>
-                {resultatsCalculRapide.length === 0 ? (
-                  <p className="text-sm font-bold text-slate-400">Aucun calcul enregistré.</p>
-                ) : (
-                  <div className="space-y-2">
-                    {resultatsCalculRapide.slice(0, 6).map((r) => (
-                      <div key={r.id} className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3">
-                        <div>
-                          <p className="text-sm font-black">{r.nom ?? r.code_utilisateur}</p>
-                          <p className="text-xs font-bold text-slate-500">{r.titre_session ?? r.theme ?? "Session"} · {formatDate(r.created_at)}</p>
-                        </div>
-                        <PctBadge pct={getPct(r.score, r.total)} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="rounded-[2rem] bg-white p-6 text-slate-950 shadow-xl">
-                <h2 className="mb-4 text-xl font-black">✍️ Dernières dictées du jour</h2>
-                {resultatsDictee.length === 0 ? (
-                  <p className="text-sm font-bold text-slate-400">Aucune dictée enregistrée.</p>
-                ) : (
-                  <div className="space-y-2">
-                    {resultatsDictee.slice(0, 6).map((r) => (
-                      <div key={r.id} className="flex items-center justify-between rounded-2xl bg-slate-50 px-4 py-3">
-                        <div>
-                          <p className="text-sm font-black">{r.nom ?? r.code_utilisateur}</p>
-                          <p className="text-xs font-bold text-slate-500">
-                            {r.classe ? `${r.classe} · ` : ""}{formatDate(r.created_at)}
-                          </p>
-                        </div>
-                        <PctBadge pct={getPct(r.score, r.total)} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
+            {/* 06/12, Frédéric : « à enlever » → plus de blocs Dernières séances Coach / évaluations / calculs rapides / dictées. */}
           </>
         )}
       </section>
