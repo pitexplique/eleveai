@@ -391,3 +391,90 @@ de l'arret. ⛔ *Un arret bien tenu n'est pas du temps perdu, c'est du temps cha
 Lot **B** seul (`e6` + `s1` + `s2`), par EPISODE, avec les 13 lignes de l'ordre et les
 interdits en entier. ⛔ L'ordre pour C part quand B est relu a l'image. ⛔ `e5` n'est pas
 libere (zoom en y de son `02-idee`). ⛔ `s3` en neuvieme et en dernier, 5,4 s a couper.
+
+---
+
+# ⭐⭐⭐ 12. LOT B FINI — ET LA TROUVAILLE QUI SUSPEND LES 8 HD (06/12, ~12 h 45)
+
+## 12.1 ⭐⭐⭐ LE PLAFOND DES 118 s A ETE COMPTE SUR LA VOIX, JAMAIS SUR LA VIDEO
+
+`lim-releve` s'est arretee avant tout HD et m'a signale au lieu de choisir. **Verifie par
+moi a l'`ffprobe` sur les fichiers, pas sur son rapport** :
+
+| fichier sur disque | duree mesuree | voix mesuree | ecart |
+|---|---|---|---|
+| `lim_reference_short/854p15/s1-ql.mp4` | **118,933 s** | 109,08 s | **+9,85** |
+| `lim_operations_short/854p15/s2-ql.mp4` | **119,266 s** | 109,44 s | **+9,83** |
+
+⭐⭐ **Une video fait la somme de ses clips de voix + 9,85 s**, et l'ecart ne bouge pas de
+plus de 0,04 s. Les six chiffres du § 12.2 (« infini 118,8 · point 139,6 · defi 141,4 ·
+asymptote 164,7 · reference 105,8 ✅ · operations 106,5 ✅ ») sont des sommes de **VOIX**.
+Le plafond a donc ete compare **a la parole**, jamais a l'objet qu'un eleve regarde.
+
+### ⛔⛔ CE QUE CA CHANGE, SI « 1 min 58 » PORTE SUR LA VIDEO
+
+| short | video prevue | au plafond de 118 s |
+|---|---|---|
+| s1 | **118,93** | ⛔ +0,93 |
+| s2 | **119,27** | ⛔ +1,27 |
+| s3 | 131,0 | ⛔ +13,0 |
+| s4 | 147,6 | ⛔ +29,6 |
+| s5 | 172,7 | ⛔ +54,7 |
+| s6 | 149,4 | ⛔ +31,4 |
+
+**SIX shorts au-dessus, pas quatre. 131 s a couper, pas 89,4 ni 92,6.**
+
+⛔⛔ **Et c'est MON ordre qui a fait basculer s1 et s2.** Le renvoi du groupe « avec », que
+j'ai ordonne au point 6, a ajoute ~3 s a chacun : avant lui leurs videos faisaient 115,7 et
+116,4, **sous** le plafond. C'etaient les deux seuls shorts marques ✅ de la serie.
+⭐⭐ *Un correctif juste peut faire sortir du cadre ce qui y etait* — et aucun des deux
+instruments ne pouvait le dire, puisque tous deux comptaient la voix.
+
+## 12.2 L'ETAT DU LOT B, RECOMPTE PAR MOI SUR LES JOURNAUX FINAUX
+
+12 journaux sur 12, frais et complets, **126 ecrans sur 126**, le plus ancien a 12:32:48 —
+donc posterieur au rendu d'`e6` de 12:31:38.
+
+    RAPETISSE : 40 au total, dont 12 sous 0,75     (etait 44 / 13)
+    e1 2(0) · e2 3(0) · e3 2(1) · e4 8(4) · e5 9(1) · e6 5(4)
+    s1 2(1) · s2 1(0) · s3 2(0) · s4 4(1) · s5 1(0) · s6 1(0)
+    COULOIR-VIDE : 5  (etait 6 — celui d'e6 07b est ferme)
+    BAS 1 · RECOUVREMENT 2 · HORS-CADRE 0 · AUDIT-AVANCE 30 · RETARD 2
+
+⭐ Ses deux nombres tombent exactement sur les miens. **112 commits non pousses, rien de
+pousse, `main` intact.**
+
+⭐⭐ **La serie entiere compte 8 francs instrumentes, et non 6** — et ce n'est pas une
+regression : −1 ferme sur `e6`, **+3 que personne ne pouvait voir avant**, sortis par ses
+deux gardes neufs (`BAS` et `RECOUVREMENT`), tous les trois sur `s3` et `s5`.
+⛔⛔ Le `BAS` de `s3 01-image` mord **0,313** — plus fort que les deux que le releve du 02/12
+avait vus (0,303 et 0,252) — sur un short dont **les 6 ecrans n'ont jamais ete relus**.
+
+## 12.3 ⛔ UNE DE SES PHRASES NE TIENT PAS, ET JE LA CORRIGE AVANT QU'ELLE SERVE A DECIDER
+
+Elle m'a ecrit : *« le rendu d'e6 est mort la-dessus en code 1 apres avoir compte ses 15
+ecrans — et pas de video »*, et elle en a tire un cout a annoncer a Frederic sur les 46
+videos deja servies.
+
+**Mesure sur l'etat final, et elle dit le contraire :**
+
+    e6-ql.mp4           12:31:38   716,80 s   (= voix 683,78 + 33,02)
+    lim_defi.py         12:29:56   <- ANTERIEUR au mp4
+    lim_defi_marques     12:14:38   <- anterieur
+    11-abonne.wav        12:07:55   <- anterieur
+
+⛔ **La video existe, elle est posterieure a sa source, a ses marques et a sa voix, et sa
+duree est coherente avec la somme de ses 15 clips.** Le rendu a reussi a 12:31:38 — un essai
+anterieur a echoue, elle a corrige la source a 12:29:56, et elle a rapporte l'echec **sans
+remesurer l'etat final**.
+
+⭐⭐ **C'est le symetrique exact de notre regle du matin** : on ne dit pas « c'est fait » sur
+la foi d'un code de sortie — ⛔ **et on ne dit pas « c'est mort » non plus.** Un code 1 ne
+dit pas davantage ce qui est sur le disque qu'un code 0.
+
+⭐ **Ce qui reste VRAI dans son signalement, et c'est le fond** : « 12 clips de voix,
+0 pixel » etait faux. Changer la fin **a** demande de toucher le code — elle a modifie
+`lim_ecrans.py`, `lim_ecrans_short.py`, `lim_defi.py`, `lim_reference_short.py`,
+`lim_operations_short.py`. **La voix porte les reperes de l'animation.** C'est son commit
+`77031763e`, et ce fait-la tient. ⛔ Mais il se dit avec son vrai cout — *un re-rendu par
+video* — et non « le rendu meurt », qui ferait croire a un mur.
