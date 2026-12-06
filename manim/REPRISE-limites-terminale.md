@@ -1728,3 +1728,27 @@ vient de `scripts/stmg/`, objet partagé **hors de ce chantier**).
 « abonne-toi »**. L'écran et la voix ne se contredisent pas (la poignée EST la chaîne
 YouTube), mais ils ne se répondent plus. ⛔ Changer l'appel à l'action d'une page de
 fin est une décision de maison, pas une correction de série : **signalé, non touché**.
+
+## 14.8 ⛔ LE 5ᵉ SITE DE LA CAUSE A N'EST PAS UN RAPETISSE — C'EST UN `fs=` CHOISI
+
+`e6 05-appliquer`, relu à l'image : « ÷ t en haut et en bas » **est bien la plus petite
+ligne de l'écran**, et c'est la FORME UTILE, l'étape 3 de la méthode. Le relevé du
+02/12 avait raison sur le CONSTAT.
+
+⛔⛔ **Mais la cause n'est pas la colonne, c'est la source** : les cinq lignes ne sont
+pas écrites à la même taille — `t ≥ 0` et `domaine` à **fs=32**, `N(0) = 0` à **34**,
+`N(t) = 500/(1 + 4/t)` à **32**, et « ÷ t en haut et en bas » à **fs=28**. Aucune
+n'est rapetissée : `RAPETISSE` ne dit rien sur cet écran, et il a raison.
+
+⚠️ **Et `fs=28` n'est pas un oubli, c'est une cote contrainte.** Largeur naturelle
+mesurée : 4,203 à fs=28, donc **4,80 à fs=32** — pour une colonne qui offre ~4,5 avant
+`BORD_X = 6,6`. Le commentaire du socle le dit déjà pour son voisin : un battement de
+`insister()` à 1,06 sur `b5` poussait son bord droit à **6,7**, et le dry run du 01/12
+avait sorti `BORD 05-appliquer Text x[2.1, 6.7]`.
+⛔ **Monter la taille fabriquerait un `BORD`** — un SVG coupe ce qui dépasse sans un
+mot. Le remède serait de déplacer la colonne entière, pas d'agrandir une ligne.
+
+⏳ **Non corrigé, et c'est dit** : `e6` sera rouvert au geste de `page_finale(commun)`
+(point 8), qui touche de toute façon ses blocs ; c'est là que la colonne se redessine,
+avec sa remesure. ⭐ Un défaut qu'on laisse en nommant **sa raison** et **son rendez-
+vous** n'est pas un défaut oublié.
