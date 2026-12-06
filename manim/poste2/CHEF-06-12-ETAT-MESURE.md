@@ -821,3 +821,35 @@ resynthetise, on mesure — on ne predit pas la duree d'une coupe qu'on vient d'
 137 commits non pousses sur `poste2`. `main` local : 0 commit d'avance sur
 `origin/main`. ⛔ Rien n'est pousse, ⛔ rien n'est au registre : les huit videos
 existent sur le disque et ne sont PAS en ligne. Le verrou HD est libre.
+
+### 17.7 ⛔⛔ LA PORTE A 116,0 s EST RETIREE — et il fallait le DIRE, pas le laisser filer
+
+La productrice a relu mon message contre lui-meme et a vu ce que je n'avais pas vu :
+j'y rappelais notre porte de securite a **116,0 s**, et j'y livrais deux shorts a
+**117,03** et **116,30** — au-DESSUS de cette porte, sous le plafond de 118,0.
+⛔ Je ne l'avais pas tranchee : je l'avais laissee tomber PAR OMISSION. C'est la faute
+« deux seuils dans un seul message », et cette fois c'est moi qui l'ai commise.
+
+⭐ LA DECISION, et sa raison. La porte valait `118,0 - 2,0`, ou le 2,0 etait la derive
+`-ql` -> HD ESTIMEE. Mesuree sur huit paires, cette derive vaut **0,10 s sur un short**.
+Mais le vrai argument n'est pas que l'estimation etait large d'un facteur 20 : c'est
+qu'**une marge de prediction protege une decision prise AVANT la mesure**. Or la chaine
+mesure desormais le FICHIER LIVRE. La porte n'etait donc pas une barriere de livraison,
+c'etait une CIBLE D'ECRITURE, destinee a eviter un rendu pour rien.
+
+Les deux se separent, et on les nomme separement :
+- **BARRIERE DE LIVRAISON : 118,0 s, mesuree au `ffprobe` sur le MP4 qui part.** C'est
+  la seule qui decide. s1 = 117,03 (+0,97) et s2 = 116,30 (+1,70) : les deux passent.
+- **CIBLE D'ECRITURE : 117,0 s predite** par `voix + 9,85`, et non plus 116,0. Soit dix
+  fois la derive mesuree — assez pour ne pas rendre en vain, pas assez pour manger du
+  contenu sans raison.
+
+⚠️ ET ON DIT LA MARGE MINCE PLUTOT QUE DE LA TAIRE : **s1 n'a que 0,97 s** sous le
+plafond. Elle suffit parce qu'on mesure le fichier final et qu'aucun maillon ne
+re-encode apres nous. ⛔ Si un jour la chaine de mise en ligne re-encode, ce chiffre
+redevient un risque et cette ligne est la pour qu'on s'en souvienne.
+
+⚠️ Et une imprecision de langage de ma part, qui n'a pas trompe le chiffre livre mais
+aurait pu : j'ai ecrit « mesure sur le rendu reel : 116,93 et 116,20 ». C'etait le
+rendu `-ql`, reel mais pas livre. Le nombre etait juste, sa PORTEE etait fausse —
+« mesure juste, phrase fausse ». Un chiffre de duree se donne avec son FORMAT.
