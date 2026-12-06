@@ -2007,3 +2007,164 @@ numéro** — convention déjà lue sur les chemins des `-ql`, donc connue.
 ⛔⛔ Un zéro d'instrument ne dit pas « rien n'existe », il dit « mon motif n'a rien
 matché », **et il ne dit pas combien il a regardé**. ⭐ Un zéro se vérifie sur un cas
 qu'on sait présent, avant d'être rapporté.
+
+---
+
+# 17. LOT C — `e3` ET `e2` À 0 FRANC, ET LE CRITÈRE DU COULOIR (06/12, 14 h 30)
+
+## 17.1 L'ÉTAT, RECOMPTÉ PAR LE CHEF SUR LES 12 JOURNAUX
+
+`manim/poste2/dry-limites/`, `fraicheur-journaux-limites.py` → 12/12, 0 périmé,
+0 incomplet, `rc=0`, 126 écrans, 4 socles sur 4.
+
+| famille | avant lot C | après |
+|---|---|---|
+| `COULOIR-VIDE` | 5 | **3** (e1 · s5 · s6) |
+| `RECOUVREMENT` | 2 | 2 (s3 · s5) |
+| `BAS` | 1 | 1 (s3) |
+| **défauts francs** | **8** | **6** |
+| `RAPETISSE` | 40 dont 12 | **37 dont 12** |
+| `AUDIT-AVANCE` · `RETARD` | 30 · 2 | 30 · 2 |
+| **lignes à lire** | 72 | **69** |
+
+Par épisode : `e1` 2 · `e2` 1 · `e3` 1 · `e4` 8 · `e5` 9 · `e6` 5 · `s1` 2 · `s2` 1 ·
+`s3` 2 · `s4` 4 · `s5` 1 · `s6` 1.
+
+⭐ **Les trois alarmes ôtées étaient toutes AU-DESSUS de 0,75** : le total descend, le
+jeu d'action ne bouge pas. C'est le second chiffre qu'il faut lire, pas le premier.
+
+⚠️ Et une correction d'horodatage : les journaux d'`e3` et `e2` sont à **14:12:04** et
+**14:12:27**, pas à 14:13 / 14:14 — ces deux-là sont les `-ql`. ⛔ **C'est le journal qui
+date la mesure** ; lui prêter l'heure du rendu le fait paraître plus frais qu'il est.
+
+## 17.2 ⭐⭐ LE REMÈDE DU COULOIR : LE POINT FRANCHIT LE BORD GAUCHE, PAS LE TOIT
+
+Le réflexe est de déplacer `depuis`. ⛔ **Sur `05-appliquer` c'était le pire des deux** :
+la courbe n'entre dans une bande de 0,30 qu'à x = 17,11, soit après le dernier pas du
+marcheur (x = 20) et 17 % de largeur utile. Vrai et illisible — le piège d'`e6 07b`, en
+pire. Le geste juste a donc été **d'élargir la tolérance et de garder le moment que la
+voix nomme**.
+
+Entrées résolues (chef) :
+
+| écran | fonction | L | `depuis` | ε | entrée de la courbe | |
+|---|---|---|---|---|---|---|
+| `e3 04-question` | (2x+1)/x | 2 | 3,0 | 0,25 | x = **4,00** | ⛔ après |
+| | | | | **0,40** | x = **2,50** | ✅ avant |
+| `e3 05-appliquer` | (5x+2)/(x²−1) | 0 | 10,0 | 0,30 | x = **17,11** | ⛔ après |
+| | | | | **0,60** | x = **8,82** | ✅ avant |
+
+> ⭐ **Le critère n'est pas « la tolérance est assez large ». C'est : l'entrée de la
+> courbe doit tomber AVANT `depuis`**, pour que le point pénètre la bande par son bord
+> gauche en marchant — ce que la voix appelle « elle entre dans la bande ambre et elle
+> n'en sort plus ». Entrée après `depuis` : le point entre par le dessus, plus tard,
+> ailleurs, et le couloir est vide à l'instant où on le montre.
+
+⭐ Vérifié avant de toucher : les deux tolérances sont à `lim_infini.py:299` et `:423`,
+`g_couloir` n'imprime qu'au `stdout`, aucune voix n'énonce la tolérance (le seul
+« 0,25 » de la voix d'`e3` est le « 0,256 » dit de f(20)), et les trois nombres dits
+restent exacts — f(2) = 4,000 · f(6) = 0,9143 · f(20) = 0,2556.
+
+## 17.3 ⛔⛔ UN COULOIR A DEUX CONDITIONS, ET L'INSTRUMENT N'EN VOIT QU'UNE
+
+1. ✅ **La courbe est dedans à `depuis`** — instrumenté, famille franche `COULOIR-VIDE`.
+2. ⛔ **La bande couvre assez de largeur pour qu'on la voie commencer** — *aucune
+   famille ne le voit.* C'est la découverte des 17 %.
+
+⚠️ **Et le seuil de la seconde n'est pas établi** : deux observations seulement, 17 % =
+illisible et 50-59 % = bon. ⛔ Donc pas de garde codée là-dessus, et ⛔ **pas de
+pourcentage cité comme s'il était étalonné.** Pour `e1` au lot E, les deux conditions
+s'appliquent à la main.
+
+## 17.4 ⭐⭐ 0 FRANC INSTRUMENTÉ, 4 DÉFAUTS À L'ŒIL — ET ILS NE SE FUSIONNENT PAS
+
+Les deux portes ne trouvent pas la même chose, et le total les mélangerait :
+
+- **Instrumentés** : les 2 `COULOIR-VIDE` (famille franche).
+- **À l'œil** : 3 lignes rapetissées que l'instrument **nommait sans les qualifier** —
+  0,84 · 0,80 · 0,84, **toutes au-dessus du seuil de 0,75**, donc hors du jeu d'action.
+  Et chacune pour une raison que la mesure ne porte pas : sur `e3 08-rediger` la ligne
+  rapetissée était **la règle de l'épisode**, visiblement plus petite que ses quatre
+  sœurs — une emphase à l'envers ; sur `e2`, deux énoncés touchaient le bord droit alors
+  que `lim_infini.Q04` écrivait déjà le sien sur deux lignes à taille pleine — **le
+  geste existait dans la série, il manquait à `e2`**.
+- Le 4ᵉ est le § 18, et il **n'est pas réparé**.
+
+⚠️ **Et `Q04`/`Q07` servent AUSSI les deux écrans de réponse** : 4 écrans changés, pas
+2. Les 30 écrans d'`e3` et `e2` ont été relus à l'image.
+
+## 17.5 `page_finale` : SIX APPELANTS, RELEVÉS DANS LES SOURCES
+
+`lim_reference` · `lim_operations` · `lim_infini` · `lim_point` · `lim_asymptote` ·
+`lim_defi`. Mesures déjà au journal : `e2` 0,75 · `e3` 0,73, **uniformes et lisibles en
+854 px**. ⛔ Le geste du § 15.6 point 6 porte donc sur **la taille**, pas sur un écran
+cassé ; `e4`, `e5`, `e6` se remesurent au moment du geste.
+
+## 17.6 ⚠️ CE QUI EST VU, SIGNALÉ, ET NON RÉPARÉ — DU SOCLE, DONC DE MAISON
+
+- ⛔ **Une graduation qui se lit une seconde comme « −1 » là où la valeur est « +1 »**
+  (`e3 02-idee`, recadré pour en être sûr : c'est bien le tiret de graduation).
+  ⭐ **Ce n'est pas un nit : c'est un risque de lecture FAUSSE**, la même classe qu'un
+  nombre faux, par une autre porte.
+- Les étiquettes de courbe touchent la courbe (`e3 06-piege`, `e2 06-piege`).
+
+⛔⛔ Les deux sont **dans le socle**, et le socle sert `der_` et `ln_`, **déjà servies**.
+Ils se signalent, ils ne se réparent pas en production. ⏳ Chantier de maison.
+
+---
+
+# 18. ⭐⭐⭐ L'ÉCRAN DE FIN DÉMENT LA VOIX, ET L'ANCRE LES A MARIÉS (06/12)
+
+## 18.1 LA MESURE
+
+Dans les séries **DÉJÀ SERVIES** (`der_ecrans.py`, `ln_ecrans.py`), l'écran et la voix
+disaient **mot pour mot la même chose** :
+
+> écran : « Entraîne-toi sur / eleveai.fr / **Abonne-toi !** / @eleveai974 »
+> voix : « Entraîne-toi sur éleveai point fr. **Et abonne-toi : arobase** éleveai neuf
+> cent soixante-quatorze. »
+
+Le standard du 26/11 a changé la voix :
+
+> « Entraîne-toi sur éleveai point f r, **ou sur YouTube** : éleveai neuf sept quatre ! »
+
+⛔ Il ne dit plus « abonne-toi », ne dit plus « arobase », et dit **« YouTube »** — que
+l'écran n'écrit nulle part. **Le standard a changé la voix sans son écran.**
+
+## 18.2 ⛔⛔ ET CE N'EST PAS « UN MOT PÉRIMÉ » : L'ANCRE LES REND SIMULTANÉS
+
+`manim/scripts/terminale/lim_ecrans.py:1835-1836` :
+
+```python
+self.au_mot("ou sur YouTube")
+self.play(FadeIn(abonne, shift=UP * 0.15), run_time=0.4)   # abonne = « Abonne-toi ! »
+```
+
+⛔ **L'écran fait apparaître « Abonne-toi ! » exactement sur les mots « ou sur
+YouTube ».** Le mot dit et le mot écrit ne sont pas seulement différents : ils sont
+**simultanés**, par construction. Un élève lit « Abonne-toi ! » pendant qu'il entend
+« ou sur YouTube ».
+
+⭐⭐ **Changer un mot de la voix change le CODE de l'écran** — c'est déjà ce qui a tué
+le rendu d'`e6` (`au_mot` lève sur un extrait absent). Ici l'ancre n'a pas levé : elle a
+trouvé son extrait et affiché **l'autre** texte. ⛔ **Une ancre qui tient n'atteste pas
+que l'écran dit la même chose que la voix** : elle atteste qu'un mot existe.
+
+## 18.3 CE QUE ÇA CHANGE POUR LA DÉCISION N° 2 DE FRÉDÉRIC
+
+Les **12 limites** portent déjà la voix neuve, donc elles portent déjà la contradiction,
+**et elles sont dans le périmètre HD**. Les **46 déjà servies** la porteront le jour où
+on refera leur voix.
+
+⛔ Donc la décision n° 2 (« on refait les 46, ou on les laisse ? ») **coûte un écran de
+fin en plus de la voix**, pas seulement un re-rendu.
+
+⏳ **Question portée à Frédéric le 06/12, et elle est de MAISON, pas de production** :
+on corrige **l'écran** (il suit la voix : « ou sur YouTube » à la place de
+« Abonne-toi ! », 1 ligne de source, rien à resynthétiser), ou on corrige **la voix**
+(« abonne-toi » y revient : 12 resynthèses + 12 fichiers de marques) ?
+
+⛔ `page_abonnement` est dans le territoire des limites, mais le choix engage les
+**quatre** séries et l'entonnoir : la production **signale et ne touche pas**.
+⛔ **Aucun HD des 6 paysages avant la réponse** : l'écran de fin est sur les douze, et
+le corriger après coûterait les 6 rendus entiers.
