@@ -104,7 +104,7 @@ FILMS['compas']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:42px!important;line-height:1.05;} body.repFa9P #carte .q{margin-bottom:36px;} body.repFa9P2 #carte .q{font-size:40px!important;} #carte .ligne{display:block;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:48px!important;min-height:84px;} #carte .q{font-size:42px!important;line-height:1.05;} body.repFa9P #carte .q{margin-bottom:36px;} body.repFa9P2 #carte .q{font-size:40px!important;} #carte .ligne{display:block;} body.qFa9P2 #carte .q{font-size:36px!important;margin-bottom:30px;} body.qFa9P2 #carte .choix{font-size:44px!important;min-height:62px;}'; /* 06/12 18 h 45 : carte question Q2 plus basse (bas ≤ 1030 avec « Mets pause ») */ document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tVictor0=m0('Victor'), tTonnelier0=m0('tonnelier'), tTonneaux0=m0('tonneaux'), tPour0=m0('Pour'), tFond0=m0('fond'),
     tTrace0=m0('trace'), tGrand0=m0('grand'), tCompas0=m0('compas');
@@ -202,8 +202,8 @@ FILMS['compas']=function(outils){
       if(T>=tCentre2) etiquetteME(c,'le centre',O[0],O[1]+62,40,{z:zoom(T,tCentre2,.45),coul:ROUGE});
       compasFA(c,...O,E,{a,h:140,z:zoom(T,tr+.1,.45),lueurPointe:(T>=tPique2&&T<tCentre2)||(T>=tSans2&&T<tSans22)?1:0,lueurMine:T>=tTourne2&&T<tSans2?1:0});
       if(T>=tTourne2&&T<tSans2) etiquetteME(c,'je tourne',150,130,46,{z:zoom(T,tTourne2,.45),coul:BLEU});
-      if(T>=tSans2){ etiquetteME(c,'sans bouger',150,130,44,{z:zoom(T,tSans2,.45),coul:ROUGE}); etiquetteME(c,'la pointe',150,200,44,{z:zoom(T,tSans2+.3,.45),coul:ROUGE}); }
-      if(T>=tSans22){ etiquetteME(c,'sans changer',885,130,44,{z:zoom(T,tSans22,.45),coul:ORANGE}); etiquetteME(c,`l'écartement`,885,200,44,{z:zoom(T,tEcart2,.45),coul:ORANGE}); }
+      if(T>=tSans2){ etiquetteME(c,'sans bouger',172,130,44,{z:zoom(T,tSans2,.45),coul:ROUGE}); etiquetteME(c,'la pointe',172,200,44,{z:zoom(T,tSans2+.3,.45),coul:ROUGE}); }
+      if(T>=tSans22){ etiquetteME(c,'sans changer',860,130,44,{z:zoom(T,tSans22,.45),coul:ORANGE}); etiquetteME(c,`l'écartement`,860,200,44,{z:zoom(T,tEcart2,.45),coul:ORANGE}); }
       tab.maj(); return; }
 
     if(T>=cp){ /* le compas en grand : deux branches, la pointe qui pique, la mine qui dessine */
@@ -239,7 +239,7 @@ FILMS['compas']=function(outils){
   const qa=dit('04-question'), qb=dit('05-question');
   qa(`Question${NBSP}!`); const phrase1=[qa('Où Victor doit-il'),qa('piquer la pointe'),qa(`du compas${NBSP}?`)];
   qa.jusque('Mets'); const pause1=[qa('Mets pause,'),qa(`et choisis${NBSP}!`)];
-  qb(`Question${NBSP}!`); const phrase2=[qb('Victor écarte'),qb('son compas'),qb('de quatre centimètres,'),qb('et trace un cercle'),qb('de centre O.'),qb('Le point B'),qb('est sur le cercle.'),
+  qb(`Question${NBSP}!`); const phrase2=[qb('Victor écarte son compas'),qb('de quatre centimètres,'),qb('et trace un cercle'),qb('de centre O.'),qb('Le point B'),qb('est sur le cercle.'),
     qb('Combien y a-t-il'),qb(`de O jusqu'à B${NBSP}?`)];
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const ra=dit('04b-reponse'); ra(`Réponse A${NBSP}!`); const rb=dit('05b-reponse'); rb(`Réponse C${NBSP}!`);
@@ -267,7 +267,7 @@ FILMS['compas']=function(outils){
     cuts:[finTitre,cp,tr,md,q1,r1,q2,r2,ap,f],
     question:questions[0], questions,
     jouer(P,T,cam){
-      const g=gestes(P,T); document.body?.classList?.toggle('repFa9P',(T>=r1&&T<q2)||(T>=r2&&T<ap)); document.body?.classList?.toggle('repFa9P2',T>=r2&&T<ap); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
+      const g=gestes(P,T); document.body?.classList?.toggle('repFa9P',(T>=r1&&T<q2)||(T>=r2&&T<ap)); document.body?.classList?.toggle('repFa9P2',T>=r2&&T<ap); document.body?.classList?.toggle('qFa9P2',T>=q2&&T<r2); ZM=T>=ap?'a':(T>=q1?'q':'n'); dessiner(T);
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
