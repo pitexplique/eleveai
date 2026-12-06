@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "6e-algebre-{ep}",
+  "sons": "public/sons/6e-algebre-{ep}",
+  "sortie": "manim/sorties/6e/maths/algebre/{num}-{ep}",
+  "nom": "eleveai-maths-6e-algebre-{ep}",
+  "episodes": { "barres": "01", "inconnues": "02", "motif": "03", "defi": "04" }
+}
