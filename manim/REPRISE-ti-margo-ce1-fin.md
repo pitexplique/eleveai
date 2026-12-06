@@ -13,7 +13,7 @@ Modèles : `REPRISE-ti-margo-problemes-ce1-ce2.md`, `REPRISE-ti-margo-ce1-calcul
 | 3 | Longueurs + masses | `ce1_longueur_*`, `ce1_masse_soupeser`, `ce1_masse_comparer` | 11 | `SCRIPTS-ti-margo-ce1-longueurs-masses.md` | `margo-lm-ce1[-paysage]` | 14/02 → 24/02/2028 (réservé) |
 | 4 | Durées + ordinaux | `ce1_duree_*` (8), `ce1_ordinal_*` (5) | 13 | `SCRIPTS-ti-margo-ce1-durees-ordinaux.md` | `margo-do-ce1[-paysage]` | 25/02 → 08/03/2028 (réservé) |
 | 5 | Repérage + droites et segments | `ce1_espace_*`, `ce1_reperage_*`, `ce1_droite_*` | 13 | `SCRIPTS-ti-margo-ce1-reperage-droites.md` | `margo-rd-ce1[-paysage]` | 18/03 → 30/03/2028 (réservé 04/12 ; 09/03 → 17/03 = 6e lot 3) |
-| 6 | Figures planes et angles | `ce1_figure_*` (7), `ce1_angle_*` (3) | 10 | `SCRIPTS-ti-margo-ce1-figures-angles.md` | `margo-fa-ce1[-paysage]` | 09/04 → 18/04/2028 (proposé et réservé 05/12, en attente du oui de Frédéric ; 31/03 → 08/04 = 6e lot 4) |
+| 6 | Figures planes et angles | `ce1_figure_*` (7), `ce1_angle_*` (3) | 10 | `SCRIPTS-ti-margo-ce1-figures-angles.md` | `margo-fa-ce1[-paysage]` | 09/04 → 18/04/2028 (BRANCHÉ 06/12, 5adb7fbd9 ; 31/03 → 08/04 = 6e lot 4) |
 | 7 | Solides + algorithmique | `ce1_solide_*`, `ce1_algo_*` | 10 | | | |
 | 8 | Données | `ce1_donnees_*` | 7 | | | |
 
@@ -107,3 +107,9 @@ Les dates sont FIXES : lire et écrire `side-session-notes/local_06fe9108-…/da
   (figureFA, rectPtsFA, triRectPtsFA, cercleFA, codeFA, angleFA, equerreFA, compasFA, coteFA, marqueFA ; testés sans navigateur seulement).
   Outils : `ce1-fin/md2json-fa.py`, `voix-fa.sh`, `durees-wav-fa.json`, `ql-fa.sh`, `consignes-filles-lot6.md` ; avancement `filles-etat-lot6.md`
   (2 filles proposées : 01-05 et 06-10). R2 prévu `ce1/maths/ti-margo/<num>-ce1-<ep>/`.
+- [x] 06/12 19 h 45 : lot 6 FINI ET BRANCHÉ EN LOCAL, commit 5adb7fbd9 (pas poussé). 20 HD relues 3 à 4 fois, toutes définitives
+  (correctifs du jour : 8ba5b19d0, 8e2e1180e, 30ce39e04, 564648735, fb19b799b, a7079b62b, 79ff8c749, 994c1ef0c, 73928d2c8 (titre « Ce que tu as appris »
+  remonté sur 9 paysages), 3da537c01 (fin des paysages : poing de Ti Margo dégagé), 7e02e39ae, 4625077ed, 21802b354, ec2d5d477, da04554c4, 717472ded,
+  2afe812b9, ba6d3842a). Gabarit A des 10 shorts (choix raccourcis 02 « 2 triangles rectangles », 04 « sur le coin »), 20 vignettes,
+  R2 `ce1/maths/ti-margo/01-ce1-figures` → `10-ce1-figure-defi` (60 fichiers, 0 différence). Dates 09/04 → 18/04/2028.
+  Coach : `--ecrire` APRÈS le push (outils `ce1-fin/branchement-fa/`). Relectures : `ce1-fin/relecture-hd-fa.md`.
