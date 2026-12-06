@@ -3,7 +3,7 @@
   "01-situation": "Voici Capucine. Elle est pilote de ligne : elle conduit des avions. Avant chaque vol, elle suit une liste d'instructions, de haut en bas, sans en sauter.",
   "02-liste": "Instruction 1 : fermer les portes. Instruction 2 : démarrer les moteurs. Instruction 3 : rouler jusqu'à la piste. Instruction 4 : décoller.",
   "03-ordre": "L'ordre compte ! Décoller avant de démarrer les moteurs : impossible. Un programme, c'est pareil : l'ordinateur fait les instructions une par une, dans l'ordre.",
-  "04-programme": "Sur l'écran, le lutin a son programme. Quand on clique sur le drapeau vert : avancer de 10 pas, dire Bonjour, avancer de 20 pas. 3 instructions, dans cet ordre.",
+  "04-programme": "Sur l'écran, le lutin de Scratch a son programme. Quand on clique sur le drapeau vert : avancer de 10 pas, dire Bonjour, avancer de 20 pas. 3 instructions, dans cet ordre.",
   "05-question": "Question ! Instruction 1 : avancer. Instruction 2 : tourner. Instruction 3 : dire Bonjour. Quelle est la deuxième instruction ? A : avancer. B : tourner. C : dire Bonjour. Mets pause, et choisis !",
   "05b-reponse": "Réponse B. On lit dans l'ordre, de haut en bas : la deuxième instruction, c'est tourner.",
   "06-piege": "Attention au piège ! On ne lit pas les instructions dans n'importe quel ordre. Les mêmes instructions dans un autre ordre donnent un autre résultat.",

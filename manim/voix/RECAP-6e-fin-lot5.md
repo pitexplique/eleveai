@@ -1,5 +1,13 @@
 # 6e fin — LOT 5 : algèbre (4) + algorithmique (6) — voix à valider (BROUILLON)
 
+> **06/12 : EN FABRICATION.** Frédéric (relayé par le chef) : « ON continue terminale et la série du CP à la 6e ». WAV Julie −6 faits (20 dossiers, 14/7). Dates 19/04 → 28/04/2028 RÉSERVÉES.
+> **Choix de la mère sur les points ouverts (Frédéric peut revenir dessus) :**
+> 1. « Scratch » dit UNE fois, dans `algo_sequence` (04-programme : « le lutin de Scratch »), comme la banque du coach ; partout ailleurs « le lutin ».
+> 2. Nord / est / sud / ouest GARDÉS (comme la banque du coach).
+> 3. L'ascenseur GARDÉ pour `algo_lire_programme` (contexte de vie).
+> 4. Triangle NON ajouté : `algo_figure` reste au carré et au rectangle (90°).
+> 5. Longueur GARDÉE : la qualité avant la durée.
+
 Écrites le 05/12/2026. Ni WAV ni rendu avant le « go » de Frédéric. Modèle : lot 4 (mêmes clés, même fin, mêmes « Mets pause ») ; paysage ET short en dessin animé Ti Margo. Calées sur `algebre.bank.ts` (pré-algébrique, SANS lettre : schéma en barres, on retire l'écart puis on partage ; prix inconnus par comparaison de deux achats ; motif évolutif type maisons en allumettes 6 puis 5 de plus ; défis = parts double/triple et remonter un motif) et `algorithmique.bank.ts` (lutin, drapeau vert, avancer de / tourner de 90° = vers la droite / répéter N fois ; directions nord-est-sud-ouest ; carré = répéter 4 fois avancer, tourner de 90°). Bonnes réponses : 10 A, 10 B, 10 C, jamais deux fois la même lettre de suite sur les 30 (ordre Q1, Q2, short) ; paysages {"B":7,"A":7,"C":6}, shorts {"C":4,"B":3,"A":3}. Shorts : ceinture blanche, Ti Margo. Paysages : ceinture verte, bleue pour les deux défis. Métiers : 5 filles (Romy, Salomé, Capucine, Apolline, Héloïse), 5 garçons (Marius, Timothée, Bilal, Basile, Elias), 9 métiers manuels sur 10 (apicultrice, primeur, serveuse, chocolatier, magasinier, pépiniériste, technicien d'ascenseurs, peintre en marquage au sol, opérateur de découpe laser ; seul « pilote de ligne » ne l'est pas) ; prénoms et métiers absents des voix 6e existantes. Réunion : aucune mention. Division dite « divisé par », écrite « ÷ » à l'écran ; « degrés » écrits « ° ». Le mot « Scratch » n'est jamais dit (on dit « le lutin », « le drapeau vert », comme la banque). Chaque nombre dit est écrit à l'écran. Dates proposées : 19/04 → 28/04 (une paire par jour, paysage avant short, à la suite du CE1 lot 6 09/04 → 18/04/2028).
 
 | # | Vidéo | Micro | Métier | Ceinture | Q1 | Q2 | Short | Date |
