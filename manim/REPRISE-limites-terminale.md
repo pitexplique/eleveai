@@ -2683,3 +2683,74 @@ comme l'état **courant**.
 `s1-hd.mp4` : 13:56:33. `lim_ecrans.py` : 14:56:41. Il était déjà périmé par la coupe à
 venir ; il l'est doublement. ⭐ Ce qu'il garde et qui ne périme pas : **il a prouvé que
 la chaîne HD rend juste. Il ne représente plus la source, il représente la chaîne.**
+
+---
+
+# 24. L'ÉTAT AU SOIR DU 06/12 — ET LE PIÈGE DU TOTAL QU'ON CROIT À JOUR
+
+## 24.1 ⭐ L'ÉTAT, RECOMPTÉ DEUX FOIS SUR LES 12 JOURNAUX REFAITS
+
+Fraîcheur : **12/12, 0 périmé, 0 incomplet**, le plus ancien journal à **14:59:13**.
+Compté séparément par la production et par le chef, **identique au chiffre** :
+
+| | |
+|---|---|
+| défauts francs | **5** — `s3` RECOUVREMENT + BAS · `s5` RECOUVREMENT + COULOIR-VIDE · `s6` COULOIR-VIDE |
+| **sur les six paysages** | **0** |
+| lignes à lire | **62** |
+| `RAPETISSE` | **30 dont 5 sous 0,75** |
+| autres | `AUDIT-AVANCE` 30 · `RETARD` 2 · `COULOIR-VIDE` 2 |
+
+`e1` 1(0) · `e2` 1(0) · `e3` 1(0) · `e4` **4(0)** · `e5` 8(0) · `e6` 4(3) · `s1` 2(1) ·
+`s2` 1(0) · `s3` 2(0) · `s4` 4(1) · `s5` 1(0) · `s6` 1(0).
+
+⭐ Il ne reste **cinq** alarmes sous 0,75 dans toute la série : trois sur `e6`, une sur
+`s1`, une sur `s4`. Et `e4`, qui en avait quatre le matin, est à **zéro**.
+
+## 24.2 ⛔⛔ « 32 dont 6 · 64 lignes » EST FAUX — LIRE « 30 dont 5 · 62 lignes »
+
+Le corps du commit **`40e5138f4`** porte « 32 dont 6 ». ⛔ C'est faux, et le corps d'un
+commit ne se réécrit pas : **la correction est ici, et cette note est l'état de
+référence.** ⭐ Un corps de commit est daté comme un journal — il dit ce qu'on croyait à
+ce moment-là.
+
+**La mécanique de la faute, et elle est la plus discrète de la journée.** La série a été
+recomptée après `page_finale` (32 dont 6, 64 lignes). Puis la **troisième ligne** a été
+appliquée, qui fait tomber deux alarmes d'`e4`. `e4` a été mesuré seul — **6 → 4** — et
+ce 6 → 4 **n'a pas été reporté au total**.
+
+> ⭐⭐⭐ **Un chiffre partiel juste ne met pas à jour le chiffre global.**
+> Et il donne l'impression contraire : **on se croit à jour parce qu'on vient de
+> mesurer**, alors qu'on a mesuré autre chose.
+
+⛔ **Et le remède du § 23.6 ne suffisait pas.** Accrocher un chiffre à un commit règle
+sa **provenance**, pas sa **justesse** : « 32 dont 6 à `f6ea5a38a` » était faux **pour**
+`f6ea5a38a`, qui contient déjà les deux gestes.
+
+> ⭐⭐ La règle complète, en deux temps : **recompter après le DERNIER geste, PUIS
+> accrocher au commit.** Sans le recompte le chiffre est faux ; sans le commit il n'est
+> pas vérifiable.
+
+## 24.3 ⛔⛔ UNE SEULE NOTE, UNE SEULE NUMÉROTATION
+
+Les § 15 à 23 ont été écrits par le chef au fil de la journée, et le fichier fait
+désormais plus de 2 600 lignes. ⛔ **Deux récits du même geste dans un seul fichier, c'est
+la fabrique à faux** — c'est exactement ce que la matinée a passé à défaire sur les trois
+tableaux d'état empilés (§ 12.1, § 13.1 et leurs bandeaux).
+
+⭐ Donc : on lit ce qui existe, **puis on ajoute à la suite**. Ce qui manque encore et
+que seule la production a : le détail de ses gestes du lot B par chemin, ses mesures du
+`page_finale` écran par écran, ce que les trois sondes ont montré sur `e1` et `e3`, et
+les **17,89:1** / **6,57:1** des graduations posées sur la bande contournée.
+
+## 24.4 CE QUI RESTE AU SOIR
+
+- ⏳ **La question de l'écran de fin** (§ 18.3) est chez Frédéric et n'est pas revenue.
+  ⛔ **Aucun des six paysages ne part en HD avant sa réponse.**
+- ⏳ Les trois alarmes sous 0,75 d'`e6` — déjà tranchées au § 14.9 : trois `carte_choix`.
+- ⏳ `s1` et `s2` : leurs coupes (§ 15.2), puis leur HD.
+- ⏳ `s3` : une réécriture de 15,0 s, qui revient à Frédéric. `s4` `s5` `s6` : gelés.
+- ⏳ L'aspect du contour sur les quatre couloirs de shorts (§ 23.3), **quand ils
+  reviendront** — le calcul a écarté le risque de fusion, pas la question du goût.
+- 🗄️ `s1-hd.mp4` : antérieur à son socle, donc périmé comme **source**. ⭐ Il reste la
+  preuve que la chaîne HD rend juste.
