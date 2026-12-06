@@ -10,7 +10,7 @@ Session : local_b52e82bc… lancée par le chef local_30b3e588. Voix : `manim/SC
 
 | pièce | état |
 |---|---|
-| inventaire des micros | ✅ 6 micros `equation_differentielle` + 2 `equations_differentielles_second_ordre` (hors programme : pas de vidéo proposée) |
+| inventaire des micros | ✅ 6 micros `equation_differentielle` + 2 `equations_differentielles_second_ordre` (hors programme : ⛔ PAS de vidéo, décidé par Frédéric le 06/12 : « non ») |
 | plan de la série | ✅ 6 paysages + 2 shorts (dans le fichier des voix) |
 | voix E2 (y′ = ay), E3 (y′ = ay + b), S1 (short café) | ✅ écrites + passe maths recalculée, ✅ **VALIDÉES par Frédéric le 05/12** (« Oui, valide » : voix, ceintures, métiers, lettres) |
 | ceintures, centres, lettres | ✅ validées (E2 verte, E3 verte, S1 orange ; lettres E2 B/C, E3 B/A, S1 A, graine 512) |
