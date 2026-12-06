@@ -246,6 +246,7 @@ FILMS['angle-droit']=function(outils){
       const dansF=T>=f, gros=T<finTitre;
       tab.g.visible=!gros&&!dansF&&!window.MINI;
       camPaysageE(cam,{gros,fin:dansF});
+      if(dansF) scene.x+=.12;  /* 06/12 : fin, le poing gauche de Ti Margo ne touche plus le bord gauche (la fin est un cut : pas de transition) */
       const dansQ=(T>=q1&&T<r1)||(T>=q2&&T<r2);
       document.body?.classList?.toggle('repFa4P',(T>=r1&&T<q2)||(T>=r2&&T<ap)); document.body?.classList?.toggle('repFa4P2',T>=r2&&T<ap);
 
