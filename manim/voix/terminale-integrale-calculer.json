@@ -1,0 +1,18 @@
+{
+  "00-garde": "Primitives et intégrales. Épisode 3 : calculer une intégrale, et une valeur moyenne. Combien d'énergie un toit solaire produit-il en une journée ?",
+  "01-situation": "Voici Lina, technicienne en énergies renouvelables. Elle suit les panneaux solaires posés sur le toit d'un gymnase. Du lever au coucher du soleil, pendant 12 heures, la puissance vaut P de t égale 3 t moins 0,25 t au carré, en kilowatts. Elle atteint 9 kilowatts au bout de 6 heures. L'énergie de la journée, c'est l'aire sous cette courbe, en kilowattheures.",
+  "02-methode": "Pour calculer une intégrale, trois gestes. Un : on trouve une primitive grand F. Deux : on l'écrit entre crochets, avec les bornes. Trois : on calcule grand F de b moins grand F de a. L'arrivée moins le départ.",
+  "03-exemple": "Un exemple : l'intégrale de 1 à 3 de 2 x d x. Une primitive de 2 x est x au carré. Entre crochets, de 1 à 3 : 3 au carré moins 1 au carré, c'est-à-dire 9 moins 1. L'intégrale vaut 8.",
+  "04-question": "Question ! L'intégrale de 0 à 2 de 3 x au carré d x vaut : A : 12. B : 6. C : 8. Mets pause, et choisis !",
+  "04b-reponse": "Réponse C. Une primitive de 3 x au carré est x au cube. 2 au cube moins 0, cela fait 8. La réponse A remplace x par 2 sans chercher de primitive.",
+  "05-lina": "Revenons au toit de Lina. Une primitive de 3 t moins 0,25 t au carré est 1,5 t au carré moins t au cube sur 12. En 12 : 1,5 fois 144, moins 1728 sur 12. Soit 216 moins 144 : 72. En 0, on trouve 0. Le toit a produit 72 kilowattheures.",
+  "06-piege": "Le piège, c'est la borne du bas. Calculons l'intégrale de 1 à 3 de 2 x moins 4. Une primitive est x au carré moins 4 x. En 3 : 9 moins 12. En 1 : 1 moins 4. On soustrait toute la parenthèse : moins 3, moins, moins 3. Résultat : 0. Sous l'axe, l'aire compte en négatif : ici, elle compense exactement l'aire du dessus.",
+  "07-question": "Question ! L'intégrale de 1 à 2 de 2 x d x vaut : A : 3. B : 4. C : 5. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Le crochet donne 4 moins 1, donc 3. La réponse B oublie la borne du bas. La réponse C ajoute au lieu de soustraire.",
+  "08-moyenne": "Dernière idée : la valeur moyenne. On divise l'intégrale par la longueur de l'intervalle, b moins a. Pour Lina : 72 divisé par 12, soit 6 kilowatts. C'est la hauteur du rectangle qui a la même aire que la courbe. Comme si le toit produisait 6 kilowatts sans arrêt pendant 12 heures.",
+  "09-question": "Question ! Sur l'intervalle de 0 à 4, l'intégrale de f vaut 20. La valeur moyenne de f est : A : 80. B : 5. C : 20. Mets pause, et choisis !",
+  "09b-reponse": "Réponse B. On divise par la longueur de l'intervalle : 20 divisé par 4, cela fait 5. La réponse A multiplie au lieu de diviser.",
+  "10-finale": "Ce que tu as appris. Une intégrale se calcule avec une primitive : l'arrivée moins le départ. Attention à la parenthèse de la borne du bas. Et la valeur moyenne, c'est l'intégrale divisée par la longueur de l'intervalle.",
+  "11-suite": "Dans l'épisode 4 : linéarité, relation de Chasles et positivité.",
+  "12-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,19 @@
+{
+  "00-garde": "Primitives et intégrales. Épisode 5 : l'intégration par parties. Comment intégrer un produit ?",
+  "01-situation": "Voici Nadia, infirmière. Après une injection, la concentration du médicament dans le sang monte, puis redescend. Elle suit la courbe c de t égale t fois exponentielle de moins t. L'aire sous cette courbe mesure la dose reçue par le corps. Mais c'est un produit : aucune primitive du tableau ne convient.",
+  "02-idee": "L'idée vient de la dérivée d'un produit : la dérivée de u v, c'est u prime v, plus u v prime. On intègre les deux côtés, et on isole le terme qui nous intéresse.",
+  "03-formule": "Voici la formule. L'intégrale de u v prime est égale au crochet de u v, moins l'intégrale de u prime v. On échange une intégrale contre une autre, en espérant qu'elle soit plus simple.",
+  "04-question": "Question ! Dans la formule, l'intégrale de u v prime est égale à : A : le crochet de u v, plus l'intégrale de u prime v. B : le crochet de u v, moins l'intégrale de u prime v. C : le crochet de u prime v prime. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B. Un crochet, puis un moins, puis la nouvelle intégrale.",
+  "05-choisir": "Tout se joue dans le choix. Pour l'intégrale de 0 à 1 de x exponentielle de x, on pose u égale x, parce que sa dérivée est toute simple : u prime égale 1. Et v prime égale exponentielle de x, parce qu'on sait la primitiver : v égale exponentielle de x.",
+  "06-calculer": "On applique. Le crochet de x exponentielle de x, entre 0 et 1, vaut e. La nouvelle intégrale, celle de exponentielle de x entre 0 et 1, vaut e moins 1. Résultat : e, moins, e moins 1. Il reste exactement 1.",
+  "07-question": "Question ! Pour intégrer l n de x, on l'écrit l n de x fois 1. Que pose-t-on ? A : u égale l n de x, et v prime égale 1. B : u égale 1, et v prime égale l n de x. C : u égale x, et v prime égale l n de x. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. On ne connaît pas de primitive de l n de x : il ne peut pas être v prime. En revanche, sa dérivée est simple : 1 sur x.",
+  "08-ln": "Calculons l'intégrale de 1 à e de l n de x. Le crochet de x l n de x, entre 1 et e, vaut e. La nouvelle intégrale est celle de 1 sur x fois x, c'est-à-dire de 1 : elle vaut e moins 1. Résultat : 1. Et sans les bornes, on retrouve la primitive de l'épisode 2 : x l n de x, moins x.",
+  "09-question": "Question ! Pour intégrer x sinus de x, que pose-t-on ? A : u égale sinus de x, et v prime égale x. B : u égale x sinus de x, et v prime égale 1. C : u égale x, et v prime égale sinus de x. Mets pause, et choisis !",
+  "09b-reponse": "Réponse C. Comme avec l'exponentielle : on dérive le x, qui devient 1, et on primitive le sinus.",
+  "10-nadia": "Retour à Nadia. Même méthode avec t fois exponentielle de moins t, entre 0 et 2 heures. On trouve 1 moins 3 exponentielle de moins 2, soit environ 0,59.",
+  "11-finale": "Ce que tu as appris. Par parties : un crochet, moins une nouvelle intégrale. On choisit u pour que sa dérivée simplifie. Et l n de x se met toujours dans u.",
+  "12-suite": "Dans l'épisode 6 : toute la notion, sur un exercice de bac.",
+  "13-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

@@ -1,0 +1,19 @@
+{
+  "00-garde": "Primitives et intégrales. Épisode 4 : les règles de calcul de l'intégrale. Peut-on encadrer une intégrale sans la calculer ?",
+  "01-situation": "Voici Hugo, plombier-chauffagiste. Il règle une chaudière, et il mesure le débit d'eau chaude, en litres par minute. Le volume d'eau qui sort, c'est l'intégrale du débit. Hugo n'a pas toujours de formule : il lui faut des règles pour calculer vite, et pour encadrer.",
+  "02-chasles": "Première règle : la relation de Chasles. De 0 à 2 minutes, il sort 6 litres. De 2 à 5 minutes, 9 litres. Donc de 0 à 5 minutes : 6 plus 9, soit 15 litres. Les aires se mettent bout à bout : l'intégrale de a à c, c'est l'intégrale de a à b, plus l'intégrale de b à c.",
+  "03-lineaire": "Deuxième règle : la linéarité. Hugo ouvre un second robinet, qui donne 10 litres pendant les mêmes 5 minutes. Ensemble : 15 plus 10, soit 25 litres. L'intégrale d'une somme est la somme des intégrales. Et si le premier robinet débite 2 fois plus, il sort 2 fois plus d'eau : 30 litres. On peut sortir une constante de l'intégrale.",
+  "04-question": "Question ! L'intégrale de f de 0 à 3 vaut 4. L'intégrale de f de 3 à 7 vaut 6. Combien vaut l'intégrale de f de 0 à 7 ? A : 2. B : 10. C : 24. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B. Par la relation de Chasles, on ajoute : 4 plus 6, cela fait 10.",
+  "05-sens": "Attention au sens des bornes. Si on les échange, l'intégrale change de signe : l'intégrale de b à a est l'opposé de l'intégrale de a à b. Et de a à a, il n'y a aucune largeur : l'intégrale vaut 0.",
+  "06-positivite": "Troisième règle : la positivité. Si une fonction est positive entre a et b, avec a plus petit que b, son intégrale est positive. Et l'intégrale garde l'ordre : si f est plus petite que g sur tout l'intervalle, l'intégrale de f est plus petite que celle de g.",
+  "07-question": "Question ! Sur l'intervalle de 0 à 2, f de x est inférieur ou égal à g de x. Que peut-on dire ? A : l'intégrale de f est plus grande que celle de g. B : on ne peut rien dire. C : l'intégrale de f est plus petite que celle de g. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. L'intégrale garde l'ordre : la courbe du dessous donne l'aire la plus petite.",
+  "08-encadrer": "Dernière règle : encadrer. Pendant 10 minutes, le débit de Hugo reste entre 2 et 5 litres par minute. On coince la courbe entre deux rectangles. Le petit : 2 fois 10, soit 20 litres. Le grand : 5 fois 10, soit 50 litres. Sans aucune formule, Hugo sait que le volume est compris entre 20 et 50 litres.",
+  "09-bac": "Au bac, c'est ainsi qu'on encadre une intégrale impossible à calculer. Entre 0 et 1, exponentielle de x au carré reste entre 1 et e. L'intervalle a pour longueur 1. Donc l'intégrale de 0 à 1 de exponentielle de x au carré est comprise entre 1 et e, environ 2,72.",
+  "10-question": "Question ! Sur l'intervalle de 1 à 4, f de x reste entre 2 et 3. L'intégrale de f de 1 à 4 est comprise : A : entre 6 et 9. B : entre 2 et 3. C : entre 8 et 12. Mets pause, et choisis !",
+  "10b-reponse": "Réponse A. L'intervalle a pour longueur 3. On multiplie : 2 fois 3, et 3 fois 3. La réponse B oublie la longueur. La réponse C multiplie par 4 au lieu de 3.",
+  "11-finale": "Ce que tu as appris. Chasles : les aires se mettent bout à bout. Linéarité : on sépare les sommes et on sort les constantes. Et pour encadrer une intégrale, on coince la courbe entre deux rectangles.",
+  "12-suite": "Dans l'épisode 5 : l'intégration par parties.",
+  "13-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

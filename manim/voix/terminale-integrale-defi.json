@@ -1,0 +1,19 @@
+{
+  "00-garde": "Primitives et intégrales. Épisode 6 : toute la notion, sur un exercice de bac. Quelle surface de bois faut-il pour ce panneau ?",
+  "01-situation": "Voici Léa, charpentière. Elle découpe un panneau décoratif, large de 2 mètres. Son bord supérieur suit la courbe de f de x égale 2 moins x, fois exponentielle de x. Le bord part à 2 mètres de haut, et redescend jusqu'au sol. Léa veut l'aire du panneau, en mètres carrés.",
+  "02-question": "Question ! Première question du bac. Pourquoi l'intégrale de f entre 0 et 2 est-elle une aire ? A : parce que f est croissante. B : parce que f est dérivable. C : parce que f est continue et positive. Mets pause, et choisis !",
+  "02b-reponse": "Réponse C. Entre 0 et 2, 2 moins x est positif, et une exponentielle est toujours positive. Leur produit aussi.",
+  "03-primitive": "Deuxième question. L'énoncé donne grand F de x égale 3 moins x, fois exponentielle de x, et demande de montrer que c'est une primitive de f. Le réflexe : on dérive grand F, et on compare à f. C'est un produit : u prime v, plus u v prime.",
+  "04-question": "Question ! La dérivée de 3 moins x, fois exponentielle de x, est : A : 2 moins x, fois exponentielle de x. B : moins exponentielle de x. C : 3 moins x, fois exponentielle de x. Mets pause, et choisis !",
+  "04b-reponse": "Réponse A. On obtient moins exponentielle de x, plus 3 moins x, fois exponentielle de x. On factorise : 2 moins x, fois exponentielle de x. C'est bien f.",
+  "05-origine": "D'où vient cette primitive ? D'une intégration par parties, avec u égale 2 moins x, et v prime égale exponentielle de x. Au bac, on te la donne souvent : à toi de la vérifier.",
+  "06-aire": "Troisième question : l'aire. C'est grand F de 2 moins grand F de 0. Grand F de 2 vaut e au carré. Grand F de 0 vaut 3. L'aire vaut donc e au carré moins 3, soit environ 4,39 mètres carrés.",
+  "07-question": "Question ! Quatrième question. La valeur moyenne de f entre 0 et 2 est : A : e au carré moins 3. B : 2 fois, e au carré moins 3. C : e au carré moins 3, divisé par 2. Mets pause, et choisis !",
+  "07b-reponse": "Réponse C. On divise l'intégrale par la longueur de l'intervalle, qui vaut 2. La hauteur moyenne du panneau est d'environ 2,19 mètres.",
+  "08-encadrer": "Dernier réflexe : contrôler. La fonction f atteint son maximum en 1, et ce maximum vaut e. Le panneau tient donc dans un rectangle de 2 mètres sur e : son aire ne dépasse pas 2 e, environ 5,44 mètres carrés.",
+  "09-controle": "Et 4,39 est bien plus petit que 5,44. Un résultat qui sort du rectangle, c'est une erreur de calcul à chercher.",
+  "10-carte": "Voilà toute la notion. L'intégrale d'une fonction positive est une aire. On la calcule avec une primitive : l'arrivée moins le départ. On trouve la primitive dans le tableau, ou par parties. Les règles : Chasles, linéarité, positivité. Et on contrôle par un encadrement, ou par la valeur moyenne.",
+  "11-finale": "Ce que tu as appris. Au bac, on justifie que la fonction est positive. On vérifie une primitive en la dérivant. Et on contrôle son résultat avec un encadrement.",
+  "12-suite": "Pour t'entraîner, le simulateur : l'intégrale dans ta main, et les exercices de la notion, sur éleveai point f r.",
+  "13-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}
