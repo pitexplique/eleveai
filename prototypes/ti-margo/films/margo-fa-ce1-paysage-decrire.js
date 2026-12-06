@@ -150,7 +150,7 @@ FILMS['decrire']=function(outils){
       cerfFa3PE(c,FLE,{coul:'#ffd43b',trait:'#e67700',lw:10,lueurSommets:lu,numSommets:nu,sommets:enR&&T>=tUn1,taille:46,ecart:50,z:zoom(T,q1+.2,.4)});
       if(!enR&&T>=tCombienQ1) rondNombreE(c,'?',470,110,40,{z:zoom(T,tCombienQ1,.5),coul:ORANGE});
       if(enR&&T>=tJe1&&T<tQuatreB1){ const p=surTourFa3PE(FLE,T,ts); doigtFa3PE(c,p[0],p[1],Math.atan2(p[1]-FGY,p[0]-FGX),{s:.85,z:zoom(T,tJe1,.4)}); }
-      if(enR&&T>=tQuatreB1) etiquetteME(c,'4 sommets',265,618,46,{z:zoom(T,tQuatreB1,.45),coul:ROSE});
+      if(enR&&T>=tQuatreB1) etiquetteME(c,'4 sommets',265,595,46,{z:zoom(T,tQuatreB1,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=co){ /* le grand cerf-volant en triangle : un côté, un sommet, puis le tour */
@@ -212,7 +212,7 @@ FILMS['decrire']=function(outils){
       phrase:phrase2,pause:pause2,
       choix:[['un carré',tqb('A'),tqb('carré')],['un rectangle',tqb('B'),tqb('rectangle')],['un triangle',tqb('C'),tqb('triangle')]],
       tete:[[r2+.1,'Réponse '],[tB2,'B !']],
-      reponse:[rb('Quatre côtés,'),rb('deux longs'),rb(`et deux courts${NBSP}:`),rb("c'est un rectangle."),rb('Le carré, lui,'),rb('a quatre côtés'),rb('pareils.')],suite:[] }
+      reponse:[rb('Quatre côtés,'),rb('deux longs'),rb(`et deux courts${NBSP}:`),rb("c'est un rectangle."),rb('Le carré, lui, a'),rb('quatre côtés pareils.')],suite:[] }
   ];
   const groupes=[groupe(ap+.05,f,12,50,phraseE('Ce que tu as appris',[ap+.05,ap+.05,ap+.05,ap+.05,ap+.05]))];
 
