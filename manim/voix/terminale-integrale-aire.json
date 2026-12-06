@@ -1,0 +1,19 @@
+{
+  "00-garde": "Primitives et intégrales. Épisode 1 : l'intégrale, une aire qui s'accumule. Combien d'eau une pompe envoie-t-elle en 6 heures ?",
+  "01-situation": "Voici Inès, technicienne de l'eau. Ce matin, elle met une pompe en route pour remplir un réservoir. Le débit n'est pas constant : il monte, il atteint 9 mètres cubes par heure au bout de 3 heures, puis il redescend jusqu'à 0 au bout de 6 heures. Sa question : combien d'eau le réservoir a-t-il reçue ?",
+  "02-rectangle": "Commençons simple. Si le débit était constant, 5 mètres cubes par heure pendant 2 heures, le volume serait 5 fois 2, soit 10 mètres cubes. Sur le graphique, c'est l'aire d'un rectangle : débit fois durée.",
+  "03-question": "Question ! Une pompe débite 4 mètres cubes par heure, de t égale 1 à t égale 6. Quel volume envoie-t-elle ? A : 24 mètres cubes. B : 4 mètres cubes. C : 20 mètres cubes. Mets pause, et choisis !",
+  "03b-reponse": "Réponse C. De 1 à 6, il s'écoule 5 heures, et 4 fois 5 font 20 mètres cubes. Le piège : multiplier par 6.",
+  "04-tranches": "Mais le débit d'Inès varie : f de t égale 6 t moins t au carré. Alors on découpe. Avec 6 tranches d'une heure, on fait comme si le débit ne bougeait pas pendant chaque tranche : 6 rectangles, 35 mètres cubes en tout. Avec 12 tranches : 35,75. Avec 24 tranches : 35,94. Plus les tranches sont fines, plus l'escalier colle à la courbe.",
+  "05-integrale": "À la limite, la somme des rectangles devient l'aire sous la courbe. Pour une fonction continue et positive, on l'appelle l'intégrale de 0 à 6 de f de t d t. Le symbole est un S allongé, S comme somme. f de t, c'est la hauteur d'une tranche ; d t, sa largeur. Et les unités suivent : des mètres cubes par heure, fois des heures, donnent des mètres cubes.",
+  "06-question": "Question ! On trace une vitesse, en mètres par seconde, en fonction du temps, en secondes. L'aire sous la courbe est : A : une accélération. B : une distance. C : une vitesse. Mets pause, et choisis !",
+  "06b-reponse": "Réponse B. Des mètres par seconde, fois des secondes : il reste des mètres. L'aire sous la vitesse, c'est la distance parcourue.",
+  "07-accumule": "Reste à trouver la valeur exacte. Regardons l'aire qui s'accumule : A de x, l'aire de 0 jusqu'à x. Quand x avance d'un tout petit pas h, l'aire gagne une tranche très fine, de hauteur f de x : environ f de x fois h. Autrement dit, la vitesse à laquelle l'aire grandit, c'est la hauteur de la courbe : A prime de x égale f de x.",
+  "08-primitive": "Une fonction dont la dérivée est f s'appelle une primitive de f. Ici, grand F de t égale 3 t au carré moins t au cube sur 3 convient : sa dérivée est bien 6 t moins t au carré.",
+  "09-question": "Question ! Le volume exact reçu en 6 heures vaut : A : grand F de 0 moins grand F de 6. B : grand F de 6 plus grand F de 0. C : grand F de 6 moins grand F de 0. Mets pause, et choisis !",
+  "09b-reponse": "Réponse C. L'aire accumulée entre 0 et 6, c'est la valeur à l'arrivée moins la valeur au départ.",
+  "10-calcul": "Grand F de 6 égale 3 fois 36, moins 216 sur 3 : 108 moins 72, soit 36. Et grand F de 0 égale 0. Le réservoir a reçu exactement 36 mètres cubes : la limite de nos escaliers.",
+  "11-finale": "Ce que tu as appris. L'intégrale d'une fonction continue et positive, c'est l'aire sous sa courbe. On l'approche par des tranches de plus en plus fines. Et l'aire qui s'accumule a pour dérivée la fonction : une primitive donne la valeur exacte.",
+  "12-suite": "Pour le sentir toi-même, essaie le simulateur : l'intégrale dans ta main, sur éleveai point f r. Dans l'épisode 2 : comment trouver une primitive.",
+  "13-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

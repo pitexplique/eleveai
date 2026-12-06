@@ -1,0 +1,20 @@
+{
+  "00-garde": "Primitives et intégrales. Épisode 2 : trouver une primitive. Comment remonter d'une vitesse à une hauteur ?",
+  "01-situation": "Voici Malik, grutier. Sa grue lève une charge pendant 10 secondes. L'ordinateur de bord lui donne la vitesse de levage : v de t égale 0,6 t moins 0,06 t au carré. Elle monte jusqu'à 1,5 mètre par seconde au bout de 5 secondes, puis retombe à 0. Malik veut la hauteur de la charge.",
+  "02-idee": "La vitesse est la dérivée de la hauteur. Donc la hauteur est une fonction dont la dérivée est v : une primitive de v. Trouver une primitive, c'est dériver à l'envers.",
+  "03-regle": "Lisons le tableau des dérivées de droite à gauche. La dérivée de x au carré est 2 x : donc une primitive de 2 x est x au carré. La dérivée de x au cube est 3 x au carré : donc une primitive de x au carré est x au cube sur 3. La règle : on augmente l'exposant de 1, et on divise par le nouvel exposant.",
+  "04-question": "Question ! Une primitive de x au cube est : A : 3 x au carré. B : x puissance 4 sur 4. C : x puissance 4. Mets pause, et choisis !",
+  "04b-reponse": "Réponse B. L'exposant passe de 3 à 4, et on divise par 4. La réponse A, c'est la dérivée. La réponse C oublie de diviser.",
+  "05-lineaire": "Pour Malik, on primitive terme à terme. 0,6 t donne 0,3 t au carré. 0,06 t au carré donne 0,02 t au cube. Une primitive de v est donc 0,3 t au carré moins 0,02 t au cube. On vérifie toujours en dérivant : on retrouve bien 0,6 t moins 0,06 t au carré.",
+  "06-constante": "Mais attention : la dérivée d'une constante est 0. Si on ajoute un nombre k à une primitive, on obtient encore une primitive. Il y en a donc une infinité, et deux primitives diffèrent toujours d'une constante. Pour choisir la bonne, il faut une information de départ. La charge de Malik part d'un camion, à 2 mètres du sol : h de 0 égale 2. Donc k égale 2.",
+  "07-question": "Question ! f de x égale 2 x. Quelle est la primitive grand F telle que grand F de 1 égale 5 ? A : x au carré plus 4. B : x au carré plus 5. C : 2 x plus 3. Mets pause, et choisis !",
+  "07b-reponse": "Réponse A. Les primitives sont x au carré plus k. En 1, on veut 1 plus k égale 5 : k égale 4. La réponse C vaut bien 5 en 1, mais sa dérivée est 2, pas 2 x.",
+  "08-usuelles": "Trois primitives à connaître. Une primitive de exponentielle de x est exponentielle de x. Une primitive de exponentielle de a x est exponentielle de a x, divisée par a. Et sur l'intervalle des x strictement positifs, une primitive de 1 sur x est le logarithme népérien, l n de x.",
+  "09-ln": "Et une primitive de l n de x ? On ne la devine pas, mais on peut la vérifier. Prenons grand F de x égale x l n de x, moins x. On dérive : l n de x, plus 1, moins 1. Il reste l n de x. Donc x l n de x moins x est une primitive de l n de x.",
+  "10-question": "Question ! Une primitive de exponentielle de 2 x est : A : 2 exponentielle de 2 x. B : exponentielle de 2 x. C : exponentielle de 2 x, divisée par 2. Mets pause, et choisis !",
+  "10b-reponse": "Réponse C. Quand on dérive exponentielle de 2 x, un 2 sort devant. Pour le compenser, on divise par 2.",
+  "11-malik": "Retour à la grue. h de t égale 0,3 t au carré, moins 0,02 t au cube, plus 2. Au bout de 10 secondes : 30 moins 20 plus 2. La charge est à 12 mètres du sol.",
+  "12-finale": "Ce que tu as appris. Trouver une primitive, c'est dériver à l'envers. On vérifie toujours en dérivant. Et les primitives diffèrent d'une constante : une condition de départ fixe la bonne.",
+  "13-suite": "Dans l'épisode 3 : calculer une intégrale, et une valeur moyenne.",
+  "14-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre !"
+}

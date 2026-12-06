@@ -1,0 +1,704 @@
+﻿00-garde	0.1014375	Primitives
+00-garde	0.8414375	et
+00-garde	0.9514375	intégrales
+00-garde	2.5564375	Épisode
+00-garde	3.1314375	2
+00-garde	3.5814375	trouver
+00-garde	4.0564375	une
+00-garde	4.2164375	primitive
+00-garde	5.9064375	Comment
+00-garde	6.3164375	remonter
+00-garde	6.8464375	d'une
+00-garde	7.0664375	vitesse
+00-garde	7.5914375	à
+00-garde	7.6614375	une
+00-garde	7.8064375	hauteur
+01-situation	0.1014375	Voici
+01-situation	0.6114375	Malik
+01-situation	1.3414375	grutier
+01-situation	2.8264375	Sa
+01-situation	3.0764375	grue
+01-situation	3.3314375	lève
+01-situation	3.6014375	une
+01-situation	3.7664375	charge
+01-situation	4.1964375	pendant
+01-situation	4.5914375	10 secondes
+01-situation	4.8514375	10 secondes
+01-situation	6.3814375	L'ordinateur
+01-situation	7.2664375	de
+01-situation	7.4164375	bord
+01-situation	7.6914375	lui
+01-situation	7.9164375	donne
+01-situation	8.1564375	la
+01-situation	8.3164375	vitesse
+01-situation	8.7814375	de
+01-situation	8.9264375	levage
+01-situation	9.6714375	v
+01-situation	9.8864375	de
+01-situation	10.0364375	t
+01-situation	10.2364375	égale
+01-situation	10.5714375	0,6 t
+01-situation	10.9514375	0,6 t
+01-situation	11.4164375	0,6 t
+01-situation	11.6614375	0,6 t
+01-situation	11.9414375	moins
+01-situation	12.2014375	0,06 t
+01-situation	12.5564375	0,06 t
+01-situation	13.0264375	0,06 t
+01-situation	13.3864375	0,06 t
+01-situation	13.6314375	0,06 t
+01-situation	13.8864375	au
+01-situation	14.0014375	carré
+01-situation	15.3264375	Elle
+01-situation	15.5214375	monte
+01-situation	15.7964375	jusqu'à
+01-situation	16.1614375	1,5 
+01-situation	16.3064375	1,5 
+01-situation	16.7964375	1,5 
+01-situation	17.1214375	mètre
+01-situation	17.5014375	par
+01-situation	17.7514375	seconde
+01-situation	18.2164375	au
+01-situation	18.2964375	bout
+01-situation	18.5064375	de
+01-situation	18.6514375	5 secondes
+01-situation	18.9564375	5 secondes
+01-situation	19.7714375	puis
+01-situation	20.0714375	retombe
+01-situation	20.5164375	à
+01-situation	20.6014375	0
+01-situation	21.9164375	Malik
+01-situation	22.4214375	veut
+01-situation	22.5864375	la
+01-situation	22.7564375	hauteur
+01-situation	23.1414375	de
+01-situation	23.2614375	la
+01-situation	23.3964375	charge
+02-idee	0.1014375	La
+02-idee	0.3114375	vitesse
+02-idee	0.8314375	est
+02-idee	0.9214375	la
+02-idee	1.0714375	dérivée
+02-idee	1.5764375	de
+02-idee	1.6964375	la
+02-idee	1.8514375	hauteur
+02-idee	3.2864375	Donc
+02-idee	3.6464375	la
+02-idee	3.8164375	hauteur
+02-idee	4.2264375	est
+02-idee	4.3164375	une
+02-idee	4.5664375	fonction
+02-idee	5.1314375	dont
+02-idee	5.3014375	la
+02-idee	5.4564375	dérivée
+02-idee	5.9664375	est
+02-idee	6.0564375	v
+02-idee	6.5064375	une
+02-idee	6.7564375	primitive
+02-idee	7.4064375	de
+02-idee	7.5514375	v
+02-idee	8.7014375	Trouver
+02-idee	9.1364375	une
+02-idee	9.3114375	primitive
+02-idee	10.3014375	c'est
+02-idee	10.5314375	dériver
+02-idee	11.0364375	à
+02-idee	11.1314375	l'envers
+03-regle	0.1014375	Lisons
+03-regle	0.5664375	le
+03-regle	0.7164375	tableau
+03-regle	1.1364375	des
+03-regle	1.2714375	dérivées
+03-regle	1.7914375	de
+03-regle	1.9264375	droite
+03-regle	2.2964375	à
+03-regle	2.3814375	gauche
+03-regle	3.7014375	La
+03-regle	3.9214375	dérivée
+03-regle	4.4264375	de
+03-regle	4.6014375	x
+03-regle	4.9214375	au
+03-regle	5.0014375	carré
+03-regle	5.3714375	est
+03-regle	5.4614375	2 x
+03-regle	5.6364375	2 x
+03-regle	6.2814375	donc
+03-regle	6.6264375	une
+03-regle	6.7964375	primitive
+03-regle	7.4664375	de
+03-regle	7.6164375	2 x
+03-regle	7.7864375	2 x
+03-regle	8.2414375	est
+03-regle	8.3264375	x
+03-regle	8.6914375	au
+03-regle	8.7764375	carré
+03-regle	10.1014375	La
+03-regle	10.3214375	dérivée
+03-regle	10.8264375	de
+03-regle	10.9964375	x
+03-regle	11.3164375	au
+03-regle	11.4064375	cube
+03-regle	11.7114375	est
+03-regle	11.8014375	3 x
+03-regle	12.0564375	3 x
+03-regle	12.4664375	au
+03-regle	12.5514375	carré
+03-regle	13.1764375	donc
+03-regle	13.5514375	une
+03-regle	13.7214375	primitive
+03-regle	14.3914375	de
+03-regle	14.5614375	x
+03-regle	14.8614375	au
+03-regle	14.9464375	carré
+03-regle	15.3364375	est
+03-regle	15.4264375	x
+03-regle	15.8414375	au
+03-regle	15.9264375	cube
+03-regle	16.1964375	sur
+03-regle	16.4964375	3
+03-regle	17.7264375	La
+03-regle	17.9314375	règle
+03-regle	18.5364375	on
+03-regle	18.6564375	augmente
+03-regle	19.1614375	l'exposant
+03-regle	19.8264375	de
+03-regle	20.0014375	1
+03-regle	20.3514375	et
+03-regle	20.4514375	on
+03-regle	20.5614375	divise
+03-regle	21.0164375	par
+03-regle	21.2114375	le
+03-regle	21.3564375	nouvel
+03-regle	21.7464375	exposant
+04-question	0.1014375	Question
+04-question	1.6314375	Une
+04-question	1.8764375	primitive
+04-question	2.5614375	de
+04-question	2.7364375	x
+04-question	3.0514375	au
+04-question	3.1364375	cube
+04-question	3.4414375	est
+04-question	3.7914375	A
+04-question	4.1414375	3 x
+04-question	4.4364375	3 x
+04-question	4.7964375	au
+04-question	4.8764375	carré
+04-question	6.2014375	B
+04-question	6.6464375	x
+04-question	6.9414375	puissance
+04-question	7.5764375	4
+04-question	7.9514375	sur
+04-question	8.2364375	4
+04-question	9.6214375	C
+04-question	10.1464375	x
+04-question	10.4414375	puissance
+04-question	11.0414375	4
+04-question	12.4014375	Mets
+04-question	12.6114375	pause
+04-question	13.2414375	et
+04-question	13.3514375	choisis
+04b-reponse	0.1014375	Réponse
+04b-reponse	0.6164375	B
+04b-reponse	1.7414375	L'exposant
+04b-reponse	2.4914375	passe
+04b-reponse	2.7564375	de
+04b-reponse	2.9064375	3 à
+04b-reponse	3.2364375	3 à
+04b-reponse	3.3364375	4
+04b-reponse	3.9914375	et
+04b-reponse	4.0964375	on
+04b-reponse	4.2064375	divise
+04b-reponse	4.6464375	par
+04b-reponse	4.8764375	4
+04b-reponse	6.2564375	La
+04b-reponse	6.4614375	réponse
+04b-reponse	6.9414375	A
+04b-reponse	7.2914375	c'est
+04b-reponse	7.5064375	la
+04b-reponse	7.6514375	dérivée
+04b-reponse	9.0914375	La
+04b-reponse	9.3014375	réponse
+04b-reponse	9.7814375	C
+04b-reponse	10.0364375	oublie
+04b-reponse	10.3564375	de
+04b-reponse	10.4964375	diviser
+05-lineaire	0.1014375	Pour
+05-lineaire	0.3664375	Malik
+05-lineaire	1.1014375	on
+05-lineaire	1.2214375	primitive
+05-lineaire	1.8464375	terme
+05-lineaire	2.1664375	à
+05-lineaire	2.2564375	terme
+05-lineaire	3.6164375	0,6 t
+05-lineaire	3.9714375	0,6 t
+05-lineaire	4.4514375	0,6 t
+05-lineaire	4.6964375	0,6 t
+05-lineaire	4.9964375	donne
+05-lineaire	5.2364375	0,3 t
+05-lineaire	5.5914375	0,3 t
+05-lineaire	6.0814375	0,3 t
+05-lineaire	6.4264375	0,3 t
+05-lineaire	6.6864375	au
+05-lineaire	6.8064375	carré
+05-lineaire	8.1264375	0,06 t
+05-lineaire	8.4814375	0,06 t
+05-lineaire	8.9614375	0,06 t
+05-lineaire	9.3714375	0,06 t
+05-lineaire	9.6214375	0,06 t
+05-lineaire	9.9014375	au
+05-lineaire	10.0164375	carré
+05-lineaire	10.4014375	donne
+05-lineaire	10.6364375	0,02 t
+05-lineaire	10.9914375	0,02 t
+05-lineaire	11.4714375	0,02 t
+05-lineaire	11.8764375	0,02 t
+05-lineaire	12.0464375	0,02 t
+05-lineaire	12.2964375	au
+05-lineaire	12.3814375	cube
+05-lineaire	13.7064375	Une
+05-lineaire	13.9514375	primitive
+05-lineaire	14.6364375	de
+05-lineaire	14.7914375	v
+05-lineaire	15.0164375	est
+05-lineaire	15.1064375	donc
+05-lineaire	15.3914375	0,3 t
+05-lineaire	15.7514375	0,3 t
+05-lineaire	16.2464375	0,3 t
+05-lineaire	16.5864375	0,3 t
+05-lineaire	16.8714375	au
+05-lineaire	16.9864375	carré
+05-lineaire	17.3764375	moins
+05-lineaire	17.6464375	0,02 t
+05-lineaire	18.0064375	0,02 t
+05-lineaire	18.4864375	0,02 t
+05-lineaire	18.8864375	0,02 t
+05-lineaire	19.0614375	0,02 t
+05-lineaire	19.3064375	au
+05-lineaire	19.3914375	cube
+05-lineaire	20.7214375	On
+05-lineaire	20.8714375	vérifie
+05-lineaire	21.4314375	toujours
+05-lineaire	21.8814375	en
+05-lineaire	21.9964375	dérivant
+05-lineaire	22.7364375	on
+05-lineaire	22.8714375	retrouve
+05-lineaire	23.3364375	bien
+05-lineaire	23.6114375	0,6 t
+05-lineaire	23.9664375	0,6 t
+05-lineaire	24.4314375	0,6 t
+05-lineaire	24.6764375	0,6 t
+05-lineaire	24.9564375	moins
+05-lineaire	25.2164375	0,06 t
+05-lineaire	25.5714375	0,06 t
+05-lineaire	26.0364375	0,06 t
+05-lineaire	26.4014375	0,06 t
+05-lineaire	26.6464375	0,06 t
+05-lineaire	26.8964375	au
+05-lineaire	27.0164375	carré
+06-constante	0.1014375	Mais
+06-constante	0.3164375	attention
+06-constante	1.2564375	la
+06-constante	1.4414375	dérivée
+06-constante	1.9114375	d'une
+06-constante	2.1864375	constante
+06-constante	2.7714375	est
+06-constante	2.8514375	0
+06-constante	4.1664375	Si
+06-constante	4.4564375	on
+06-constante	4.5564375	ajoute
+06-constante	4.9764375	un
+06-constante	5.0664375	nombre
+06-constante	5.4264375	k
+06-constante	5.6664375	à
+06-constante	5.7664375	une
+06-constante	5.9414375	primitive
+06-constante	6.9314375	on
+06-constante	7.0564375	obtient
+06-constante	7.5264375	encore
+06-constante	7.9464375	une
+06-constante	8.1064375	primitive
+06-constante	9.7964375	Il
+06-constante	9.9764375	y
+06-constante	10.1064375	en
+06-constante	10.2014375	a
+06-constante	10.3614375	donc
+06-constante	10.6864375	une
+06-constante	10.8314375	infinité
+06-constante	11.7464375	et
+06-constante	11.8564375	deux
+06-constante	12.0114375	primitives
+06-constante	12.7114375	diffèrent
+06-constante	13.1764375	toujours
+06-constante	13.6064375	d'une
+06-constante	13.8764375	constante
+06-constante	15.4964375	Pour
+06-constante	15.7614375	choisir
+06-constante	16.2864375	la
+06-constante	16.4414375	bonne
+06-constante	17.0214375	il
+06-constante	17.1764375	faut
+06-constante	17.4114375	une
+06-constante	17.5564375	information
+06-constante	18.3514375	de
+06-constante	18.4914375	départ
+06-constante	19.9764375	La
+06-constante	20.1814375	charge
+06-constante	20.6014375	de
+06-constante	20.7414375	Malik
+06-constante	21.1514375	part
+06-constante	21.4214375	d'un
+06-constante	21.6014375	camion
+06-constante	22.2914375	à
+06-constante	22.3764375	2 mètres
+06-constante	22.5514375	2 mètres
+06-constante	22.8964375	du
+06-constante	23.0314375	sol
+06-constante	23.6614375	h
+06-constante	23.8714375	de
+06-constante	24.0264375	0 égale
+06-constante	24.3964375	0 égale
+06-constante	24.7514375	2
+06-constante	25.8964375	Donc
+06-constante	26.2414375	k
+06-constante	26.4514375	égale
+06-constante	26.8114375	2
+07-question	0.1014375	Question
+07-question	1.6314375	f
+07-question	1.8264375	de
+07-question	2.0014375	x
+07-question	2.2864375	égale
+07-question	2.6314375	2 x
+07-question	2.8064375	2 x
+07-question	4.1864375	Quelle
+07-question	4.5114375	est
+07-question	4.6014375	la
+07-question	4.7414375	primitive
+07-question	5.3964375	grand
+07-question	5.6714375	F
+07-question	5.9514375	telle
+07-question	6.2114375	que
+07-question	6.3914375	grand
+07-question	6.6664375	F
+07-question	6.9614375	de
+07-question	7.0864375	1 égale
+07-question	7.2364375	1 égale
+07-question	7.5614375	5
+07-question	8.9514375	A
+07-question	9.3014375	x
+07-question	9.5964375	au
+07-question	9.6814375	carré
+07-question	10.0514375	plus
+07-question	10.3914375	4
+07-question	11.7514375	B
+07-question	12.1964375	x
+07-question	12.4964375	au
+07-question	12.5764375	carré
+07-question	12.9464375	plus
+07-question	13.2864375	5
+07-question	14.6764375	C
+07-question	15.2014375	2 x
+07-question	15.4114375	2 x
+07-question	15.8064375	plus
+07-question	16.1314375	3
+07-question	17.3614375	Mets
+07-question	17.5714375	pause
+07-question	18.2014375	et
+07-question	18.3114375	choisis
+07b-reponse	0.1014375	Réponse
+07b-reponse	0.6614375	A
+07b-reponse	1.7114375	Les
+07b-reponse	1.9264375	primitives
+07b-reponse	2.6514375	sont
+07b-reponse	2.9164375	x
+07b-reponse	3.3564375	au
+07b-reponse	3.4414375	carré
+07b-reponse	3.8064375	plus
+07b-reponse	4.0364375	k
+07b-reponse	5.1964375	En
+07b-reponse	5.3364375	1
+07b-reponse	5.7814375	on
+07b-reponse	5.9214375	veut
+07b-reponse	6.1214375	1 plus
+07b-reponse	6.2364375	1 plus
+07b-reponse	6.4514375	k
+07b-reponse	6.6614375	égale
+07b-reponse	6.9964375	5
+07b-reponse	7.6864375	k
+07b-reponse	7.9164375	égale
+07b-reponse	8.2714375	4
+07b-reponse	9.6564375	La
+07b-reponse	9.8614375	réponse
+07b-reponse	10.3514375	C
+07b-reponse	10.6314375	vaut
+07b-reponse	10.8064375	bien
+07b-reponse	11.0664375	5 en
+07b-reponse	11.4264375	5 en
+07b-reponse	11.5214375	1
+07b-reponse	11.9714375	mais
+07b-reponse	12.1614375	sa
+07b-reponse	12.3564375	dérivée
+07b-reponse	12.8614375	est
+07b-reponse	12.9464375	2
+07b-reponse	13.3914375	pas
+07b-reponse	13.5964375	2 x
+07b-reponse	13.7714375	2 x
+08-usuelles	0.1014375	Trois
+08-usuelles	0.3964375	primitives
+08-usuelles	1.1114375	à
+08-usuelles	1.1964375	connaître
+08-usuelles	2.7164375	Une
+08-usuelles	2.9614375	primitive
+08-usuelles	3.6464375	de
+08-usuelles	3.8214375	exponentielle
+08-usuelles	4.7764375	de
+08-usuelles	4.9514375	x
+08-usuelles	5.2714375	est
+08-usuelles	5.3614375	exponentielle
+08-usuelles	6.3514375	de
+08-usuelles	6.5164375	x
+08-usuelles	7.7864375	Une
+08-usuelles	8.0314375	primitive
+08-usuelles	8.7164375	de
+08-usuelles	8.8914375	exponentielle
+08-usuelles	9.8464375	de
+08-usuelles	10.0214375	a
+08-usuelles	10.1614375	x
+08-usuelles	10.4814375	est
+08-usuelles	10.5714375	exponentielle
+08-usuelles	11.5614375	de
+08-usuelles	11.7364375	a
+08-usuelles	11.8764375	x
+08-usuelles	12.3964375	divisée
+08-usuelles	12.9764375	par
+08-usuelles	13.2064375	a
+08-usuelles	14.2564375	Et
+08-usuelles	14.3864375	sur
+08-usuelles	14.6414375	l'intervalle
+08-usuelles	15.3014375	des
+08-usuelles	15.4464375	x
+08-usuelles	15.8364375	strictement
+08-usuelles	16.5164375	positifs
+08-usuelles	17.4814375	une
+08-usuelles	17.7064375	primitive
+08-usuelles	18.3714375	de
+08-usuelles	18.5464375	1
+08-usuelles	18.6914375	sur
+08-usuelles	18.9664375	x
+08-usuelles	19.3114375	est
+08-usuelles	19.3864375	le
+08-usuelles	19.5364375	logarithme
+08-usuelles	20.1914375	népérien
+08-usuelles	20.9964375	l
+08-usuelles	21.1514375	n
+08-usuelles	21.3214375	de
+08-usuelles	21.5014375	x
+09-ln	0.1014375	Et
+09-ln	0.2314375	une
+09-ln	0.4014375	primitive
+09-ln	1.0864375	de
+09-ln	1.2614375	l
+09-ln	1.4114375	n
+09-ln	1.5914375	de
+09-ln	1.7714375	x
+09-ln	3.0364375	On
+09-ln	3.1764375	ne
+09-ln	3.3264375	la
+09-ln	3.4714375	devine
+09-ln	3.8914375	pas
+09-ln	4.3414375	mais
+09-ln	4.5364375	on
+09-ln	4.7414375	peut
+09-ln	4.9264375	la
+09-ln	5.0664375	vérifier
+09-ln	6.6614375	Prenons
+09-ln	7.1414375	grand
+09-ln	7.4164375	F
+09-ln	7.7114375	de
+09-ln	7.8864375	x
+09-ln	8.1714375	égale
+09-ln	8.4714375	x
+09-ln	8.7864375	l
+09-ln	8.9414375	n
+09-ln	9.1214375	de
+09-ln	9.3014375	x
+09-ln	9.8214375	moins
+09-ln	10.1464375	x
+09-ln	11.5314375	On
+09-ln	11.6814375	dérive
+09-ln	12.4164375	l
+09-ln	12.5764375	n
+09-ln	12.7714375	de
+09-ln	12.9514375	x
+09-ln	13.4714375	plus
+09-ln	13.8414375	1
+09-ln	14.1914375	moins
+09-ln	14.5164375	1
+09-ln	15.6714375	Il
+09-ln	15.8564375	reste
+09-ln	16.2364375	l
+09-ln	16.3864375	n
+09-ln	16.5664375	de
+09-ln	16.7414375	x
+09-ln	18.0114375	Donc
+09-ln	18.3464375	x
+09-ln	18.6514375	l
+09-ln	18.8064375	n
+09-ln	19.0214375	de
+09-ln	19.1964375	x
+09-ln	19.5464375	moins
+09-ln	19.8164375	x
+09-ln	20.2464375	est
+09-ln	20.3364375	une
+09-ln	20.6064375	primitive
+09-ln	21.2914375	de
+09-ln	21.4664375	l
+09-ln	21.6164375	n
+09-ln	21.7964375	de
+09-ln	21.9714375	x
+10-question	0.1014375	Question
+10-question	1.6314375	Une
+10-question	1.8764375	primitive
+10-question	2.5614375	de
+10-question	2.7364375	exponentielle
+10-question	3.6914375	de
+10-question	3.8364375	2 x
+10-question	4.0114375	2 x
+10-question	4.4364375	est
+10-question	4.7864375	A
+10-question	5.1364375	2 exponentielle
+10-question	5.3264375	2 exponentielle
+10-question	6.3064375	de
+10-question	6.4464375	2 x
+10-question	6.6214375	2 x
+10-question	8.0064375	B
+10-question	8.4564375	exponentielle
+10-question	9.3764375	de
+10-question	9.5164375	2 x
+10-question	9.6914375	2 x
+10-question	11.0764375	C
+10-question	11.5964375	exponentielle
+10-question	12.5214375	de
+10-question	12.6664375	2 x
+10-question	12.8414375	2 x
+10-question	13.4814375	divisée
+10-question	14.0364375	par
+10-question	14.2764375	2
+10-question	15.4214375	Mets
+10-question	15.6314375	pause
+10-question	16.2614375	et
+10-question	16.3714375	choisis
+10b-reponse	0.1014375	Réponse
+10b-reponse	0.6414375	C
+10b-reponse	1.8664375	Quand
+10b-reponse	2.1414375	on
+10b-reponse	2.3314375	dérive
+10b-reponse	2.7514375	exponentielle
+10b-reponse	3.6564375	de
+10b-reponse	3.8064375	2 x
+10b-reponse	3.9764375	2 x
+10b-reponse	4.6214375	un
+10b-reponse	4.7614375	2 sort
+10b-reponse	4.9414375	2 sort
+10b-reponse	5.2864375	devant
+10b-reponse	6.5664375	Pour
+10b-reponse	6.8264375	le
+10b-reponse	6.9864375	compenser
+10b-reponse	7.8964375	on
+10b-reponse	8.0214375	divise
+10b-reponse	8.4614375	par
+10b-reponse	8.6914375	2
+11-malik	0.1014375	Retour
+11-malik	0.5814375	à
+11-malik	0.6664375	la
+11-malik	0.8114375	grue
+11-malik	2.0364375	h
+11-malik	2.2564375	de
+11-malik	2.4114375	t
+11-malik	2.6064375	égale
+11-malik	2.9664375	0,3 t
+11-malik	3.3464375	0,3 t
+11-malik	3.8464375	0,3 t
+11-malik	4.1914375	0,3 t
+11-malik	4.4514375	au
+11-malik	4.5714375	carré
+11-malik	5.1914375	moins
+11-malik	5.5064375	0,02 t
+11-malik	5.8614375	0,02 t
+11-malik	6.3364375	0,02 t
+11-malik	6.7014375	0,02 t
+11-malik	6.8714375	0,02 t
+11-malik	7.1364375	au
+11-malik	7.2214375	cube
+11-malik	7.8414375	plus
+11-malik	8.1664375	2
+11-malik	9.2914375	Au
+11-malik	9.4314375	bout
+11-malik	9.6414375	de
+11-malik	9.7914375	10 secondes
+11-malik	10.0414375	10 secondes
+11-malik	10.8714375	30 moins
+11-malik	11.2214375	30 moins
+11-malik	11.4864375	20 plus
+11-malik	11.6764375	20 plus
+11-malik	11.9764375	2
+11-malik	13.1014375	La
+11-malik	13.3114375	charge
+11-malik	13.7464375	est
+11-malik	13.8514375	à
+11-malik	14.0014375	12 mètres
+11-malik	14.2614375	12 mètres
+11-malik	14.6214375	du
+11-malik	14.7564375	sol
+12-finale	0.1014375	Ce
+12-finale	0.3464375	que
+12-finale	0.5314375	tu
+12-finale	0.7514375	as
+12-finale	0.8414375	appris
+12-finale	2.2314375	Trouver
+12-finale	2.6664375	une
+12-finale	2.8414375	primitive
+12-finale	3.8314375	c'est
+12-finale	4.0614375	dériver
+12-finale	4.5664375	à
+12-finale	4.6614375	l'envers
+12-finale	6.1764375	On
+12-finale	6.3314375	vérifie
+12-finale	6.8914375	toujours
+12-finale	7.3414375	en
+12-finale	7.4514375	dérivant
+12-finale	8.8914375	Et
+12-finale	9.0214375	les
+12-finale	9.1614375	primitives
+12-finale	9.8914375	diffèrent
+12-finale	10.3914375	d'une
+12-finale	10.6414375	constante
+12-finale	11.5614375	une
+12-finale	11.7864375	condition
+12-finale	12.4464375	de
+12-finale	12.5964375	départ
+12-finale	12.9914375	fixe
+12-finale	13.4514375	la
+12-finale	13.5864375	bonne
+13-suite	0.1014375	Dans
+13-suite	0.3314375	l'épisode
+13-suite	0.9314375	3
+13-suite	1.4664375	calculer
+13-suite	2.0864375	une
+13-suite	2.2214375	intégrale
+13-suite	3.1214375	et
+13-suite	3.2264375	une
+13-suite	3.3764375	valeur
+13-suite	3.7564375	moyenne
+14-abonne	0.1014375	Entraîne-toi
+14-abonne	0.8764375	sur
+14-abonne	1.1464375	éleveai
+14-abonne	1.5864375	point
+14-abonne	1.8964375	f
+14-abonne	2.1364375	r
+14-abonne	2.6464375	ou
+14-abonne	2.7364375	sur
+14-abonne	3.0064375	YouTube
+14-abonne	3.8064375	éleveai
+14-abonne	4.2714375	neuf
+14-abonne	4.5064375	sept
+14-abonne	4.8164375	quatre

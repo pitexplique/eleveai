@@ -1,0 +1,635 @@
+﻿00-garde	0.1014375	Primitives
+00-garde	0.8414375	et
+00-garde	0.9514375	intégrales
+00-garde	2.5564375	Épisode
+00-garde	3.1164375	1
+00-garde	3.4664375	l'intégrale
+00-garde	4.4814375	une
+00-garde	4.6514375	aire
+00-garde	4.8714375	qui
+00-garde	5.0364375	s'accumule
+00-garde	6.6814375	Combien
+00-garde	7.2164375	d'eau
+00-garde	7.4164375	une
+00-garde	7.5864375	pompe
+00-garde	7.8914375	envoie-t-elle
+00-garde	8.6514375	en
+00-garde	8.7464375	6 heures
+00-garde	8.9964375	6 heures
+01-situation	0.1014375	Voici
+01-situation	0.6114375	Inès
+01-situation	1.3364375	technicienne
+01-situation	2.1614375	de
+01-situation	2.3014375	l'eau
+01-situation	3.4314375	Ce
+01-situation	3.6714375	matin
+01-situation	4.3214375	elle
+01-situation	4.4964375	met
+01-situation	4.6764375	une
+01-situation	4.8464375	pompe
+01-situation	5.1614375	en
+01-situation	5.2864375	route
+01-situation	5.5414375	pour
+01-situation	5.7564375	remplir
+01-situation	6.2664375	un
+01-situation	6.3864375	réservoir
+01-situation	8.1614375	Le
+01-situation	8.3814375	débit
+01-situation	8.7464375	n'est
+01-situation	8.9064375	pas
+01-situation	9.0864375	constant
+01-situation	9.8064375	il
+01-situation	9.9814375	monte
+01-situation	10.6164375	il
+01-situation	10.7714375	atteint
+01-situation	11.1014375	9 mètres
+01-situation	11.3764375	9 mètres
+01-situation	11.7314375	cubes
+01-situation	12.0264375	par
+01-situation	12.2664375	heure
+01-situation	12.4864375	au
+01-situation	12.5764375	bout
+01-situation	12.7514375	de
+01-situation	12.9064375	3 heures
+01-situation	13.1564375	3 heures
+01-situation	13.7714375	puis
+01-situation	14.0464375	il
+01-situation	14.3014375	redescend
+01-situation	14.8764375	jusqu'à
+01-situation	15.2964375	0
+01-situation	15.6614375	au
+01-situation	15.7714375	bout
+01-situation	15.9464375	de
+01-situation	16.0764375	6 heures
+01-situation	16.3214375	6 heures
+01-situation	17.6714375	Sa
+01-situation	17.9214375	question
+01-situation	18.7214375	combien
+01-situation	19.2464375	d'eau
+01-situation	19.4264375	le
+01-situation	19.5764375	réservoir
+01-situation	20.2314375	a-t-il
+01-situation	20.5814375	reçue
+02-rectangle	0.1014375	Commençons
+02-rectangle	0.7264375	simple
+02-rectangle	2.2114375	Si
+02-rectangle	2.4714375	le
+02-rectangle	2.6264375	débit
+02-rectangle	2.9664375	était
+02-rectangle	3.2464375	constant
+02-rectangle	3.9714375	5 mètres
+02-rectangle	4.3214375	5 mètres
+02-rectangle	4.6714375	cubes
+02-rectangle	4.9564375	par
+02-rectangle	5.1964375	heure
+02-rectangle	5.4014375	pendant
+02-rectangle	5.7864375	2 heures
+02-rectangle	5.9664375	2 heures
+02-rectangle	6.5814375	le
+02-rectangle	6.7714375	volume
+02-rectangle	7.1864375	serait
+02-rectangle	7.5564375	5 fois
+02-rectangle	7.8764375	5 fois
+02-rectangle	8.1864375	2
+02-rectangle	8.6314375	soit
+02-rectangle	8.9264375	10 mètres
+02-rectangle	9.0614375	10 mètres
+02-rectangle	9.4014375	cubes
+02-rectangle	10.7164375	Sur
+02-rectangle	11.0214375	le
+02-rectangle	11.1814375	graphique
+02-rectangle	12.0614375	c'est
+02-rectangle	12.2814375	l'aire
+02-rectangle	12.5714375	d'un
+02-rectangle	12.7464375	rectangle
+02-rectangle	13.6114375	débit
+02-rectangle	13.9764375	fois
+02-rectangle	14.2764375	durée
+03-question	0.1014375	Question
+03-question	1.6314375	Une
+03-question	1.8764375	pompe
+03-question	2.1714375	débite
+03-question	2.5764375	4 mètres
+03-question	2.9264375	4 mètres
+03-question	3.2764375	cubes
+03-question	3.5414375	par
+03-question	3.7714375	heure
+03-question	4.2764375	de
+03-question	4.4764375	t
+03-question	4.6764375	égale
+03-question	5.0164375	1 à
+03-question	5.1064375	1 à
+03-question	5.2614375	t
+03-question	5.4564375	égale
+03-question	5.7914375	6
+03-question	7.1464375	Quel
+03-question	7.3814375	volume
+03-question	7.8064375	envoie-t-elle
+03-question	9.5514375	A
+03-question	9.9014375	24 mètres
+03-question	10.5264375	24 mètres
+03-question	10.8714375	cubes
+03-question	12.1814375	B
+03-question	12.6314375	4 mètres
+03-question	12.9814375	4 mètres
+03-question	13.3214375	cubes
+03-question	14.6364375	C
+03-question	15.1614375	20 mètres
+03-question	15.4114375	20 mètres
+03-question	15.7564375	cubes
+03-question	17.0664375	Mets
+03-question	17.2764375	pause
+03-question	17.9064375	et
+03-question	18.0164375	choisis
+03b-reponse	0.1014375	Réponse
+03b-reponse	0.6414375	C
+03b-reponse	1.8664375	De
+03b-reponse	2.0614375	1 à
+03b-reponse	2.1514375	1 à
+03b-reponse	2.3064375	6
+03b-reponse	2.9814375	il
+03b-reponse	3.1364375	s'écoule
+03b-reponse	3.6014375	5 heures
+03b-reponse	3.9314375	5 heures
+03b-reponse	4.4364375	et
+03b-reponse	4.5414375	4 fois
+03b-reponse	4.8764375	4 fois
+03b-reponse	5.2014375	5
+03b-reponse	5.5314375	font
+03b-reponse	5.7764375	20 mètres
+03b-reponse	5.9514375	20 mètres
+03b-reponse	6.2914375	cubes
+03b-reponse	7.6064375	Le
+03b-reponse	7.8264375	piège
+03b-reponse	8.5064375	multiplier
+03b-reponse	9.2714375	par
+03b-reponse	9.4964375	6
+04-tranches	0.1014375	Mais
+04-tranches	0.3214375	le
+04-tranches	0.4764375	débit
+04-tranches	0.8364375	d'Inès
+04-tranches	1.2814375	varie
+04-tranches	1.8814375	f
+04-tranches	2.0714375	de
+04-tranches	2.2264375	t
+04-tranches	2.4214375	égale
+04-tranches	2.7564375	6 t
+04-tranches	3.0064375	6 t
+04-tranches	3.2814375	moins
+04-tranches	3.5464375	t
+04-tranches	3.7214375	au
+04-tranches	3.8364375	carré
+04-tranches	5.1614375	Alors
+04-tranches	5.5164375	on
+04-tranches	5.6264375	découpe
+04-tranches	7.1114375	Avec
+04-tranches	7.4514375	6 tranches
+04-tranches	7.6964375	6 tranches
+04-tranches	8.0314375	d'une
+04-tranches	8.2414375	heure
+04-tranches	8.7464375	on
+04-tranches	8.8664375	fait
+04-tranches	9.0964375	comme
+04-tranches	9.3464375	si
+04-tranches	9.5714375	le
+04-tranches	9.7214375	débit
+04-tranches	10.0714375	ne
+04-tranches	10.2264375	bougeait
+04-tranches	10.5814375	pas
+04-tranches	10.7764375	pendant
+04-tranches	11.1714375	chaque
+04-tranches	11.4614375	tranche
+04-tranches	12.1664375	6 rectangles
+04-tranches	12.4164375	6 rectangles
+04-tranches	13.2764375	35 mètres
+04-tranches	13.9864375	35 mètres
+04-tranches	14.3314375	cubes
+04-tranches	14.6114375	en
+04-tranches	14.7264375	tout
+04-tranches	15.8864375	Avec
+04-tranches	16.2264375	12 tranches
+04-tranches	16.4914375	12 tranches
+04-tranches	17.1964375	35,75
+04-tranches	17.8914375	35,75
+04-tranches	18.3514375	35,75
+04-tranches	20.3714375	Avec
+04-tranches	20.7114375	24 tranches
+04-tranches	21.3114375	24 tranches
+04-tranches	22.0114375	35,94
+04-tranches	22.7014375	35,94
+04-tranches	23.1864375	35,94
+04-tranches	25.2614375	Plus
+04-tranches	25.5464375	les
+04-tranches	25.7014375	tranches
+04-tranches	26.0614375	sont
+04-tranches	26.3114375	fines
+04-tranches	26.9664375	plus
+04-tranches	27.2164375	l'escalier
+04-tranches	27.8314375	colle
+04-tranches	28.0764375	à
+04-tranches	28.1614375	la
+04-tranches	28.3264375	courbe
+05-integrale	0.1014375	À
+05-integrale	0.1864375	la
+05-integrale	0.3264375	limite
+05-integrale	1.0914375	la
+05-integrale	1.2764375	somme
+05-integrale	1.6114375	des
+05-integrale	1.7614375	rectangles
+05-integrale	2.3364375	devient
+05-integrale	2.7514375	l'aire
+05-integrale	2.9914375	sous
+05-integrale	3.1664375	la
+05-integrale	3.3314375	courbe
+05-integrale	4.7214375	Pour
+05-integrale	5.0014375	une
+05-integrale	5.1514375	fonction
+05-integrale	5.7564375	continue
+05-integrale	6.3214375	et
+05-integrale	6.4014375	positive
+05-integrale	7.3614375	on
+05-integrale	7.4864375	l'appelle
+05-integrale	7.8764375	l'intégrale
+05-integrale	8.5464375	de
+05-integrale	8.6964375	0 à
+05-integrale	9.0814375	0 à
+05-integrale	9.1664375	6 de
+05-integrale	9.5214375	6 de
+05-integrale	9.6964375	f
+05-integrale	9.8914375	de
+05-integrale	10.0364375	t
+05-integrale	10.2114375	d
+05-integrale	10.3664375	t
+05-integrale	11.5314375	Le
+05-integrale	11.7514375	symbole
+05-integrale	12.2714375	est
+05-integrale	12.3614375	un
+05-integrale	12.5264375	S
+05-integrale	12.8264375	allongé
+05-integrale	13.5664375	S
+05-integrale	13.8064375	comme
+05-integrale	14.1164375	somme
+05-integrale	15.4664375	f
+05-integrale	15.6564375	de
+05-integrale	15.8114375	t
+05-integrale	16.2764375	c'est
+05-integrale	16.4964375	la
+05-integrale	16.6614375	hauteur
+05-integrale	17.0464375	d'une
+05-integrale	17.3064375	tranche
+05-integrale	18.0114375	d
+05-integrale	18.2014375	t
+05-integrale	18.6664375	sa
+05-integrale	18.8814375	largeur
+05-integrale	20.4464375	Et
+05-integrale	20.5764375	les
+05-integrale	20.7214375	unités
+05-integrale	21.2714375	suivent
+05-integrale	21.9814375	des
+05-integrale	22.1564375	mètres
+05-integrale	22.4964375	cubes
+05-integrale	22.7714375	par
+05-integrale	23.0014375	heure
+05-integrale	23.5064375	fois
+05-integrale	23.8264375	des
+05-integrale	23.9664375	heures
+05-integrale	24.5814375	donnent
+05-integrale	24.8514375	des
+05-integrale	24.9914375	mètres
+05-integrale	25.3264375	cubes
+06-question	0.1014375	Question
+06-question	1.6314375	On
+06-question	1.7814375	trace
+06-question	2.1464375	une
+06-question	2.2764375	vitesse
+06-question	3.1114375	en
+06-question	3.2364375	mètres
+06-question	3.5914375	par
+06-question	3.8414375	seconde
+06-question	4.6564375	en
+06-question	4.7814375	fonction
+06-question	5.3464375	du
+06-question	5.5014375	temps
+06-question	5.9664375	en
+06-question	6.0864375	secondes
+06-question	7.5914375	L'aire
+06-question	7.9214375	sous
+06-question	8.1014375	la
+06-question	8.2664375	courbe
+06-question	8.6064375	est
+06-question	8.9564375	A
+06-question	9.3064375	une
+06-question	9.4764375	accélération
+06-question	11.3564375	B
+06-question	11.8064375	une
+06-question	12.0264375	distance
+06-question	13.6114375	C
+06-question	14.1364375	une
+06-question	14.3414375	vitesse
+06-question	15.8614375	Mets
+06-question	16.0714375	pause
+06-question	16.7014375	et
+06-question	16.8114375	choisis
+06b-reponse	0.1014375	Réponse
+06b-reponse	0.6164375	B
+06b-reponse	1.7414375	Des
+06b-reponse	1.9464375	mètres
+06b-reponse	2.3164375	par
+06b-reponse	2.5714375	seconde
+06b-reponse	3.3864375	fois
+06b-reponse	3.7014375	des
+06b-reponse	3.8514375	secondes
+06b-reponse	4.6664375	il
+06b-reponse	4.8364375	reste
+06b-reponse	5.2164375	des
+06b-reponse	5.3764375	mètres
+06b-reponse	6.7264375	L'aire
+06b-reponse	7.0564375	sous
+06b-reponse	7.2364375	la
+06b-reponse	7.3864375	vitesse
+06b-reponse	8.2214375	c'est
+06b-reponse	8.4364375	la
+06b-reponse	8.5864375	distance
+06b-reponse	9.1164375	parcourue
+07-accumule	0.1014375	Reste
+07-accumule	0.5214375	à
+07-accumule	0.6064375	trouver
+07-accumule	1.0064375	la
+07-accumule	1.1614375	valeur
+07-accumule	1.5614375	exacte
+07-accumule	3.1314375	Regardons
+07-accumule	3.7664375	l'aire
+07-accumule	4.0564375	qui
+07-accumule	4.2414375	s'accumule
+07-accumule	5.1964375	A
+07-accumule	5.2914375	de
+07-accumule	5.4614375	x
+07-accumule	5.9814375	l'aire
+07-accumule	6.3014375	de
+07-accumule	6.4514375	0
+07-accumule	6.8414375	jusqu'à
+07-accumule	7.3164375	x
+07-accumule	8.5814375	Quand
+07-accumule	8.8264375	x
+07-accumule	9.2014375	avance
+07-accumule	9.5814375	d'un
+07-accumule	9.7614375	tout
+07-accumule	9.9414375	petit
+07-accumule	10.3314375	pas
+07-accumule	10.4964375	h
+07-accumule	11.1464375	l'aire
+07-accumule	11.4614375	gagne
+07-accumule	11.7714375	une
+07-accumule	11.9414375	tranche
+07-accumule	12.2964375	très
+07-accumule	12.5214375	fine
+07-accumule	13.1764375	de
+07-accumule	13.3814375	hauteur
+07-accumule	13.7664375	f
+07-accumule	13.9364375	de
+07-accumule	14.1114375	x
+07-accumule	14.6364375	environ
+07-accumule	15.1414375	f
+07-accumule	15.3264375	de
+07-accumule	15.4964375	x
+07-accumule	15.7714375	fois
+07-accumule	16.0064375	h
+07-accumule	17.2464375	Autrement
+07-accumule	17.7814375	dit
+07-accumule	18.2314375	la
+07-accumule	18.4364375	vitesse
+07-accumule	18.9414375	à
+07-accumule	19.0264375	laquelle
+07-accumule	19.4114375	l'aire
+07-accumule	19.6414375	grandit
+07-accumule	20.3364375	c'est
+07-accumule	20.5514375	la
+07-accumule	20.7164375	hauteur
+07-accumule	21.1014375	de
+07-accumule	21.2314375	la
+07-accumule	21.3914375	courbe
+07-accumule	22.0664375	A
+07-accumule	22.1714375	prime
+07-accumule	22.5414375	de
+07-accumule	22.7164375	x
+07-accumule	23.0014375	égale
+07-accumule	23.3064375	f
+07-accumule	23.4764375	de
+07-accumule	23.6414375	x
+08-primitive	0.1014375	Une
+08-primitive	0.3314375	fonction
+08-primitive	0.8964375	dont
+08-primitive	1.0664375	la
+08-primitive	1.2264375	dérivée
+08-primitive	1.7414375	est
+08-primitive	1.8314375	f
+08-primitive	2.1314375	s'appelle
+08-primitive	2.6164375	une
+08-primitive	2.7914375	primitive
+08-primitive	3.4664375	de
+08-primitive	3.6314375	f
+08-primitive	4.7714375	Ici
+08-primitive	5.4314375	grand
+08-primitive	5.7414375	F
+08-primitive	6.0214375	de
+08-primitive	6.1764375	t
+08-primitive	6.3714375	égale
+08-primitive	6.7214375	3 t
+08-primitive	7.0614375	3 t
+08-primitive	7.3314375	au
+08-primitive	7.4464375	carré
+08-primitive	7.8164375	moins
+08-primitive	8.0814375	t
+08-primitive	8.3064375	au
+08-primitive	8.4164375	cube
+08-primitive	8.7114375	sur
+08-primitive	9.0064375	3
+08-primitive	9.2864375	convient
+08-primitive	10.0114375	sa
+08-primitive	10.2464375	dérivée
+08-primitive	10.7614375	est
+08-primitive	10.8564375	bien
+08-primitive	11.1164375	6 t
+08-primitive	11.3664375	6 t
+08-primitive	11.6564375	moins
+08-primitive	11.9214375	t
+08-primitive	12.0964375	au
+08-primitive	12.2164375	carré
+09-question	0.1014375	Question
+09-question	1.6314375	Le
+09-question	1.8514375	volume
+09-question	2.2464375	exact
+09-question	2.7664375	reçu
+09-question	3.2114375	en
+09-question	3.3214375	6 heures
+09-question	3.5664375	6 heures
+09-question	3.8214375	vaut
+09-question	4.2714375	A
+09-question	4.6214375	grand
+09-question	4.9364375	F
+09-question	5.2064375	de
+09-question	5.3614375	0 moins
+09-question	5.6964375	0 moins
+09-question	5.9714375	grand
+09-question	6.2464375	F
+09-question	6.5014375	de
+09-question	6.6314375	6
+09-question	7.9814375	B
+09-question	8.4264375	grand
+09-question	8.7464375	F
+09-question	9.0164375	de
+09-question	9.1564375	6 plus
+09-question	9.4864375	6 plus
+09-question	9.7964375	grand
+09-question	10.0664375	F
+09-question	10.3214375	de
+09-question	10.4664375	0
+09-question	11.7814375	C
+09-question	12.3014375	grand
+09-question	12.6164375	F
+09-question	12.8914375	de
+09-question	13.0264375	6 moins
+09-question	13.3864375	6 moins
+09-question	13.6614375	grand
+09-question	13.9364375	F
+09-question	14.1914375	de
+09-question	14.3364375	0
+09-question	15.6514375	Mets
+09-question	15.8614375	pause
+09-question	16.4914375	et
+09-question	16.6014375	choisis
+09b-reponse	0.1014375	Réponse
+09b-reponse	0.6414375	C
+09b-reponse	1.8664375	L'aire
+09b-reponse	2.1914375	accumulée
+09b-reponse	2.7764375	entre
+09b-reponse	3.0464375	0 et
+09b-reponse	3.3964375	0 et
+09b-reponse	3.4764375	6
+09b-reponse	4.1514375	c'est
+09b-reponse	4.3714375	la
+09b-reponse	4.5214375	valeur
+09b-reponse	4.9414375	à
+09b-reponse	5.0314375	l'arrivée
+09b-reponse	5.5264375	moins
+09b-reponse	5.7764375	la
+09b-reponse	5.9264375	valeur
+09b-reponse	6.3164375	au
+09b-reponse	6.4064375	départ
+10-calcul	0.1014375	Grand
+10-calcul	0.4464375	F
+10-calcul	0.7364375	de
+10-calcul	0.8764375	6 égale
+10-calcul	1.2364375	6 égale
+10-calcul	1.5964375	3 fois
+10-calcul	1.9264375	3 fois
+10-calcul	2.2264375	36
+10-calcul	3.1864375	moins
+10-calcul	3.5064375	216 
+10-calcul	3.6864375	216 
+10-calcul	3.9514375	216 
+10-calcul	4.2964375	sur
+10-calcul	4.6064375	3
+10-calcul	5.1364375	108 moins
+10-calcul	5.4214375	108 moins
+10-calcul	5.6864375	108 moins
+10-calcul	5.9514375	72
+10-calcul	7.0864375	soit
+10-calcul	7.3814375	36
+10-calcul	9.0164375	Et
+10-calcul	9.1464375	grand
+10-calcul	9.4214375	F
+10-calcul	9.7114375	de
+10-calcul	9.8614375	0 égale
+10-calcul	10.2614375	0 égale
+10-calcul	10.5964375	0
+10-calcul	11.9414375	Le
+10-calcul	12.1614375	réservoir
+10-calcul	12.8814375	a
+10-calcul	12.9764375	reçu
+10-calcul	13.3614375	exactement
+10-calcul	14.0964375	36 mètres
+10-calcul	14.6264375	36 mètres
+10-calcul	14.9764375	cubes
+10-calcul	15.5814375	la
+10-calcul	15.7564375	limite
+10-calcul	16.1814375	de
+10-calcul	16.3314375	nos
+10-calcul	16.4964375	escaliers
+11-finale	0.1014375	Ce
+11-finale	0.3464375	que
+11-finale	0.5314375	tu
+11-finale	0.7514375	as
+11-finale	0.8414375	appris
+11-finale	2.2314375	L'intégrale
+11-finale	2.9714375	d'une
+11-finale	3.1914375	fonction
+11-finale	3.7964375	continue
+11-finale	4.3614375	et
+11-finale	4.4414375	positive
+11-finale	5.4014375	c'est
+11-finale	5.6214375	l'aire
+11-finale	5.8564375	sous
+11-finale	6.0764375	sa
+11-finale	6.2964375	courbe
+11-finale	7.6864375	On
+11-finale	7.8414375	l'approche
+11-finale	8.3814375	par
+11-finale	8.6264375	des
+11-finale	8.7764375	tranches
+11-finale	9.1114375	de
+11-finale	9.2614375	plus
+11-finale	9.4964375	en
+11-finale	9.7014375	plus
+11-finale	9.9214375	fines
+11-finale	11.2664375	Et
+11-finale	11.3914375	l'aire
+11-finale	11.6814375	qui
+11-finale	11.8664375	s'accumule
+11-finale	12.5014375	a
+11-finale	12.6114375	pour
+11-finale	12.8564375	dérivée
+11-finale	13.3214375	la
+11-finale	13.4664375	fonction
+11-finale	14.3064375	une
+11-finale	14.5414375	primitive
+11-finale	15.1964375	donne
+11-finale	15.4314375	la
+11-finale	15.5864375	valeur
+11-finale	15.9714375	exacte
+12-suite	0.1014375	Pour
+12-suite	0.3614375	le
+12-suite	0.5164375	sentir
+12-suite	1.0564375	toi-même
+12-suite	1.8414375	essaie
+12-suite	2.1664375	le
+12-suite	2.3164375	simulateur
+12-suite	3.4064375	l'intégrale
+12-suite	4.1014375	dans
+12-suite	4.2814375	ta
+12-suite	4.4364375	main
+12-suite	4.8814375	sur
+12-suite	5.1764375	éleveai
+12-suite	5.6114375	point
+12-suite	5.9214375	f
+12-suite	6.1564375	r
+12-suite	7.4014375	Dans
+12-suite	7.6314375	l'épisode
+12-suite	8.2364375	2
+12-suite	8.6814375	comment
+12-suite	9.1214375	trouver
+12-suite	9.5214375	une
+12-suite	9.6814375	primitive
+13-abonne	0.1014375	Entraîne-toi
+13-abonne	0.8764375	sur
+13-abonne	1.1464375	éleveai
+13-abonne	1.5864375	point
+13-abonne	1.8964375	f
+13-abonne	2.1364375	r
+13-abonne	2.6464375	ou
+13-abonne	2.7364375	sur
+13-abonne	3.0064375	YouTube
+13-abonne	3.8064375	éleveai
+13-abonne	4.2714375	neuf
+13-abonne	4.5064375	sept
+13-abonne	4.8164375	quatre
