@@ -625,8 +625,16 @@ class LimDefi(EcransLim):
         # ⛔⛔ ET ON N'ELARGIT PAS LA BANDE : le demi-couloir EST l'epsilon. L'elargir
         # pour faire taire le garde changerait la notion que l'ecran enseigne.
         self.au_mot("Regarde le couloir ambre autour de la hauteur 500")
-        G = self.lagon(xr=(-20.0, 84.0, 20), yr=(-55, 565, 100), grad_x=(40,),
-                       grad_y=(), trace=(0.0, 82.0), centre=(-4.6, -0.1), w=4.0,
+        # ⚠️ FENETRE ELARGIE A 144 ANS (06/12), ET C'EST LA SUITE DE LA CORRECTION
+        # CI-DESSUS, pas un geste de plus. Avec `depuis=70` dans une fenetre qui
+        # s'arretait a 84, la bande ne faisait plus que **13,5 % de la largeur** : un
+        # liseré ambre au bord droit, RELU A L'IMAGE. L'ecran devenait vrai et
+        # illisible — « le couloir se referme » sans couloir visible.
+        # ⭐ A 144, la bande court de 70 a 144, soit **45 % de la largeur**, et le
+        # marcheur (dernier arret a 76) y ENTRE sous l'oeil. ⛔ La bande elle-meme
+        # n'est pas touchee : demi-couloir 30, c'est l'epsilon.
+        G = self.lagon(xr=(-20.0, 144.0, 40), yr=(-55, 565, 100), grad_x=(40, 120),
+                       grad_y=(), trace=(0.0, 142.0), centre=(-4.6, -0.1), w=4.0,
                        h=3.5)
         self.play(Create(G.ax), FadeIn(G.etiq), run_time=0.5)
         self.play(Create(G.cf), run_time=0.8)

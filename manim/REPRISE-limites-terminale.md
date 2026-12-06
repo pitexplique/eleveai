@@ -1553,11 +1553,17 @@ utile, et leur bas tombe alors à +2,93, sous le haut du badge à +3,132.
 ⭐⭐ **La correction du 02/12 a donc fabriqué celle-là**, et personne ne l'a vu parce
 qu'aucun garde ne regardait cet objet.
 
-**CAUSE A, site 3 (`e6`, « ② les limites aux bornes »)** — le texte fait **4,272** à
-fs=28 pour une cote de **4,600**. Facteur **1,000**, aucun rapetisse.
-⚠️ Et le relevé le situait sur `04b-reponse` : le code est dans `correction()`, donc
-**`09b-correction`**. Un défaut rangé sur le mauvais écran se cherche à l'endroit où il
-n'est pas.
+**CAUSE A, site 3 (`e6`, « ② les limites aux bornes »)** — ⛔⛔ **CELUI-LÀ EST RÉEL,
+et c'est MA mesure qui était fausse pendant une heure.** Le texte fait **4,272** à
+fs=28. J'ai lu la cote `larg=4.6` et conclu « facteur 1,000, aucun rapetisse ».
+⚠️ **Le même texte existe DEUX fois dans `lim_defi.py`, avec DEUX cotes** : à
+`larg=4.6` dans `correction()` (`09b`, il passe) et à **`larg=3.4`** dans
+`reponse_1()` (`04b`, facteur **0,80**). Le relevé disait `04b` et il avait raison ;
+j'ai mesuré `09b`.
+⭐⭐ **Un défaut nommé par « écran + texte » n'est PAS localisé : il faut la LIGNE DE
+CODE.** C'est l'instrument qui a tranché, en imprimant `RAPETISSE 04b-reponse
+t(larg=) facteur 0.80`. ✅ Corrigé en coupant la ligne (« les limites » / « aux
+bornes », ~2,1 chacune), cote non touchée.
 
 ## 14.2 CE QUI EST CORRIGÉ, PAR CHEMIN
 
@@ -1598,3 +1604,85 @@ Les trois bandeaux « instantané périmé » du § 9.2 / 12.1 / 13.1 enseignent
 vivant » — juste sur une DATE, **faux sur un CHIFFRE** : le « 11 201+ » est le compte
 le plus récent des trois et le seul imprécis. ⭐ **Le plus récent n'est pas le plus
 mesuré.** D'où « il reste vrai à sa date » dans le libellé, et non « ne pas s'y fier ».
+
+## 14.4 ⛔⛔ « 12 CLIPS DE VOIX, 0 PIXEL » N'EXISTE PAS
+
+Le rendu d'`e6` est **mort sur la nouvelle fin**, en code 1, **après avoir compté ses
+15 écrans** — le journal disait « ecr 15/15 » et la vidéo n'existait pas.
+
+    ValueError: « abonne-toi » absent de la voix : Entraîne-toi sur éleveai point f r…
+
+L'écran d'abonnement **synchronise ses animations sur des MOTS de la voix** :
+`au_mot("abonne-toi")` dans les deux socles, `au_mot("sur éleveai point fr")` dans
+celui des shorts. Le standard du 26/11 ne dit plus « abonne-toi », et « point fr » y
+est épelé « point f r » — ⭐ **deux mots identiques pour l'oreille, deux chaînes
+différentes pour `find`.**
+
+⚠️⚠️ **ET C'EST UN COÛT CACHÉ POUR LES 46 DÉJÀ SERVIES** : les passer au standard
+cassera leurs ancres de la même façon, série par série. ⛔ À dire avant de promettre
+que c'est « 46 clips de voix ».
+
+## 14.5 L'ÉTAT MESURÉ À LA FIN DU LOT B
+
+`fraicheur-journaux-limites.py` et les trois journaux lus en entier :
+
+| | état | écrans | francs | `RAPETISSE` | autres |
+|---|---|---|---|---|---|
+| `e6` | **OK** | 15/15 | **0** | 5 | `RETARD` 1 · `AUDIT-AVANCE` 2 |
+| `s1` | **OK** | 6/6 | **0** | 2 | `AUDIT-AVANCE` 2 |
+| `s2` | **OK** | 6/6 | **0** | 1 | `AUDIT-AVANCE` 1 |
+
+⭐ `COULOIR-VIDE` d'`e6` : **1 → 0**. `BAS` : **0 franc**, 1 frôlement mesuré (+0,055).
+⭐ **Les 5 `RAPETISSE` d'`e6` se lisent, ils ne s'additionnent pas** : 3 sont les
+`carte_choix` **déjà tranchées** (0,59 · 0,61 · 0,62 — trois MÉTHODES, écart maximum
+1,05x), 1 est `page_finale(commun)` à 0,71 qui **attend le lot C** (point 8 de
+l'ordre : appel commun à `e3 e4 e5 e6`), 1 est le titre de `00-garde` à 0,84.
+⛔ **Aucune alarme actionnable sous 0,75 ne reste dans le lot B.**
+
+⭐⭐ **ET `e6` N'EST PAS LIBÉRÉ POUR LE HD**, par la condition (c) du § 13.5.1 : une
+décision en attente peut encore le toucher — le geste de `page_finale(commun)`, qui
+ferme quatre alarmes d'un coup et se remesure **sur les quatre** paysages. `s1` et `s2`
+n'ont aucune décision en attente.
+
+## 14.6 ⛔⛔⛔ LE PLAFOND DES 118 s A ÉTÉ COMPTÉ SUR LA VOIX, ET LA VIDÉO FAIT 9,85 s DE PLUS
+
+⭐⭐ **Un étalon neuf, mesuré sur SIX vidéos : `durée de la vidéo = somme des clips de
+voix + 9,85 s`**, et l'écart ne bouge pas de plus de 0,04 s.
+
+| short | vidéo (`ffprobe`) | voix | écart |
+|---|---|---|---|
+| `s3` infini | 128,67 | 118,8 | +9,87 |
+| `s4` point | 149,47 | 139,6 | +9,87 |
+| `s5` asymptote | 174,53 | 164,7 | +9,83 |
+| `s6` defi | 151,27 | 141,4 | +9,87 |
+| `s1` reference **(06/12)** | **118,93** | 109,1 | +9,83 |
+| `s2` operations **(06/12)** | **119,27** | 109,4 | +9,87 |
+
+⛔⛔ **Or les six chiffres du § 12.2 — « infini 118,8 · point 139,6 · defi 141,4 ·
+asymptote 164,7 · reference 105,8 ✅ · operations 106,5 ✅ » — sont des SOMMES DE
+CLIPS DE VOIX**, pas des durées de vidéo. Ils tombent au centième sur mes sommes de
+voix, donc il n'y a aucun doute sur ce qu'ils mesurent.
+
+**Si le plafond de Frédéric (« 1 min 58 ») porte sur la VIDÉO**, ce qu'un plafond de
+short veut dire partout ailleurs, alors le compte entier change :
+
+| short | vidéo mesurée ou prédite | au-dessus de 118 s |
+|---|---|---|
+| `s1` | **118,93** (mesurée) | ⛔ **+0,93** |
+| `s2` | **119,27** (mesurée) | ⛔ **+1,27** |
+| `s3` | 131,1 (121,2 + 9,85) | ⛔ +13,1 |
+| `s4` | 147,6 | ⛔ +29,6 |
+| `s5` | 172,8 | ⛔ +54,8 |
+| `s6` | 149,5 | ⛔ +31,5 |
+
+⛔ **Six shorts au-dessus du plafond, pas quatre**, et **131 s à couper**, pas 89,4 ni
+92,6 ni 105,4.
+
+⭐ **Et c'est le renvoi qui a fait basculer `s1` et `s2`** : avant lui leurs vidéos
+faisaient 115,7 et 116,4 — **sous le plafond**. Le geste ordonné au point 6 les a
+mises dessus. ⚠️ `s1` et `s2` étaient les deux seuls shorts marqués ✅ dans la note.
+
+⛔⛔ **CE N'EST PAS À MOI DE TRANCHER** : « 1 min 58 » est le chiffre de Frédéric, et
+seul lui sait s'il parlait de la vidéo ou de la parole. La réponse change le périmètre
+(4 shorts → 6) et le volume de coupe (89 s → 131 s). ⏳ **Porté au chef, rien n'est
+coupé, aucun HD n'est lancé sur `s1` ni `s2`.**
