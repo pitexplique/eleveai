@@ -338,9 +338,9 @@ class IntegraleDefiTerminale(LyceeBase):
         # 04 : la dérivée de F
         q4 = self.F("(3-x)", r"\,\mathrm{e}^x", r"\ \text{ est…}", fs=40)
         cA, cC = self.F("(2-x)", r"\,\mathrm{e}^x", fs=36), self.F("(3-x)", r"\,\mathrm{e}^x", fs=36)
-        d1 = self.gauche(self.F("F'(x)=", r"-\mathrm{e}^x", "+(3-x)", r"\,\mathrm{e}^x", fs=44), 0.35, x)
+        d1 = self.gauche(self.F("F'(x)=", r"-\mathrm{e}^x", "+(3-x)", r"\,\mathrm{e}^x", fs=44), -0.35, x)
         d2 = self.F("=", "(2-x)", r"\,\mathrm{e}^x", r"\ \ =f(x)", fs=44)
-        d2.move_to(P(0, -0.7)).shift(RIGHT * (d1[0].get_right()[0] - 0.42 - d2[0].get_left()[0]))
+        d2.move_to(P(0, -1.4)).shift(RIGHT * (d1[0].get_right()[0] - 0.42 - d2[0].get_left()[0]))
         d2[3].set_color(VERT_L)
         self.ecran_question(
             "04", [gras("La dérivée de"), self.dits(["3 moins x", "fois exponentielle", "est :"], [q4[0], q4[1], q4[2]])],
