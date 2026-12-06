@@ -1,0 +1,620 @@
+﻿00-garde	0.1014375	Primitives
+00-garde	0.8414375	et
+00-garde	0.9514375	intégrales
+00-garde	2.5564375	Épisode
+00-garde	3.1264375	4
+00-garde	3.7864375	les
+00-garde	3.9614375	règles
+00-garde	4.3314375	de
+00-garde	4.4764375	calcul
+00-garde	5.0114375	de
+00-garde	5.1464375	l'intégrale
+00-garde	6.7914375	Peut-on
+00-garde	7.2064375	encadrer
+00-garde	7.8314375	une
+00-garde	7.9764375	intégrale
+00-garde	8.5764375	sans
+00-garde	8.7964375	la
+00-garde	8.9514375	calculer
+01-situation	0.1014375	Voici
+01-situation	0.6114375	Hugo
+01-situation	1.1514375	plombier-chauffagiste
+01-situation	3.5314375	Il
+01-situation	3.7114375	règle
+01-situation	4.0714375	une
+01-situation	4.2164375	chaudière
+01-situation	5.0764375	et
+01-situation	5.2014375	il
+01-situation	5.3464375	mesure
+01-situation	5.7714375	le
+01-situation	5.9214375	débit
+01-situation	6.2514375	d'eau
+01-situation	6.4264375	chaude
+01-situation	7.0614375	en
+01-situation	7.1814375	litres
+01-situation	7.5264375	par
+01-situation	7.7764375	minute
+01-situation	9.2264375	Le
+01-situation	9.4514375	volume
+01-situation	9.8864375	d'eau
+01-situation	10.0664375	qui
+01-situation	10.2414375	sort
+01-situation	10.9014375	c'est
+01-situation	11.1264375	l'intégrale
+01-situation	11.7714375	du
+01-situation	11.9114375	débit
+01-situation	13.1964375	Hugo
+01-situation	13.5164375	n'a
+01-situation	13.6814375	pas
+01-situation	13.8514375	toujours
+01-situation	14.2964375	de
+01-situation	14.4314375	formule
+01-situation	15.2564375	il
+01-situation	15.4114375	lui
+01-situation	15.6264375	faut
+01-situation	15.8614375	des
+01-situation	16.0064375	règles
+01-situation	16.3814375	pour
+01-situation	16.6214375	calculer
+01-situation	17.1764375	vite
+01-situation	17.7814375	et
+01-situation	17.8864375	pour
+01-situation	18.1164375	encadrer
+02-chasles	0.1014375	Première
+02-chasles	0.5864375	règle
+02-chasles	1.1914375	la
+02-chasles	1.3814375	relation
+02-chasles	1.9764375	de
+02-chasles	2.1064375	Chasles
+02-chasles	3.5864375	De
+02-chasles	3.7764375	0 à
+02-chasles	4.1714375	0 à
+02-chasles	4.2564375	2 minutes
+02-chasles	4.4314375	2 minutes
+02-chasles	5.1914375	il
+02-chasles	5.3464375	sort
+02-chasles	5.6614375	6 litres
+02-chasles	5.9064375	6 litres
+02-chasles	7.2564375	De
+02-chasles	7.4564375	2 à
+02-chasles	7.6614375	2 à
+02-chasles	7.7514375	5 minutes
+02-chasles	8.0714375	5 minutes
+02-chasles	8.8414375	9 litres
+02-chasles	9.1664375	9 litres
+02-chasles	10.5164375	Donc
+02-chasles	10.8914375	de
+02-chasles	11.0464375	0 à
+02-chasles	11.4364375	0 à
+02-chasles	11.5264375	5 minutes
+02-chasles	11.8514375	5 minutes
+02-chasles	12.6164375	6 plus
+02-chasles	12.9514375	6 plus
+02-chasles	13.3064375	9
+02-chasles	13.8964375	soit
+02-chasles	14.2164375	15 litres
+02-chasles	14.5314375	15 litres
+02-chasles	15.8814375	Les
+02-chasles	16.0964375	aires
+02-chasles	16.3914375	se
+02-chasles	16.5914375	mettent
+02-chasles	16.8464375	bout
+02-chasles	17.0514375	à
+02-chasles	17.1414375	bout
+02-chasles	17.5864375	l'intégrale
+02-chasles	18.3014375	de
+02-chasles	18.4764375	a
+02-chasles	18.5964375	à
+02-chasles	18.6914375	c
+02-chasles	19.2114375	c'est
+02-chasles	19.4314375	l'intégrale
+02-chasles	20.1064375	de
+02-chasles	20.2764375	a
+02-chasles	20.4014375	à
+02-chasles	20.4914375	b
+02-chasles	20.9414375	plus
+02-chasles	21.1764375	l'intégrale
+02-chasles	21.8414375	de
+02-chasles	21.9814375	b
+02-chasles	22.1864375	à
+02-chasles	22.2764375	c
+03-lineaire	0.1014375	Deuxième
+03-lineaire	0.5914375	règle
+03-lineaire	1.1964375	la
+03-lineaire	1.3714375	linéarité
+03-lineaire	3.0764375	Hugo
+03-lineaire	3.3964375	ouvre
+03-lineaire	3.6664375	un
+03-lineaire	3.7764375	second
+03-lineaire	4.1614375	robinet
+03-lineaire	4.9114375	qui
+03-lineaire	5.1264375	donne
+03-lineaire	5.3714375	10 litres
+03-lineaire	5.5364375	10 litres
+03-lineaire	5.8914375	pendant
+03-lineaire	6.2764375	les
+03-lineaire	6.4214375	mêmes
+03-lineaire	6.6764375	5 minutes
+03-lineaire	7.0014375	5 minutes
+03-lineaire	8.4514375	Ensemble
+03-lineaire	9.2964375	15 plus
+03-lineaire	9.6564375	15 plus
+03-lineaire	9.9514375	10
+03-lineaire	10.5364375	soit
+03-lineaire	10.8314375	25 litres
+03-lineaire	11.3814375	25 litres
+03-lineaire	12.7314375	L'intégrale
+03-lineaire	13.4764375	d'une
+03-lineaire	13.6964375	somme
+03-lineaire	14.0414375	est
+03-lineaire	14.1314375	la
+03-lineaire	14.2814375	somme
+03-lineaire	14.6414375	des
+03-lineaire	14.7964375	intégrales
+03-lineaire	16.4764375	Et
+03-lineaire	16.6064375	si
+03-lineaire	16.8464375	le
+03-lineaire	16.9964375	premier
+03-lineaire	17.3814375	robinet
+03-lineaire	17.8964375	débite
+03-lineaire	18.3114375	2 fois
+03-lineaire	18.4964375	2 fois
+03-lineaire	18.8414375	plus
+03-lineaire	19.3614375	il
+03-lineaire	19.5214375	sort
+03-lineaire	19.8414375	2 fois
+03-lineaire	20.0114375	2 fois
+03-lineaire	20.3214375	plus
+03-lineaire	20.5764375	d'eau
+03-lineaire	21.0264375	30 litres
+03-lineaire	21.4064375	30 litres
+03-lineaire	22.7764375	On
+03-lineaire	22.9314375	peut
+03-lineaire	23.0964375	sortir
+03-lineaire	23.6964375	une
+03-lineaire	23.8714375	constante
+03-lineaire	24.4664375	de
+03-lineaire	24.6314375	l'intégrale
+04-question	0.1014375	Question
+04-question	1.6314375	L'intégrale
+04-question	2.3764375	de
+04-question	2.5514375	f
+04-question	2.7514375	de
+04-question	2.9064375	0 à
+04-question	3.2964375	0 à
+04-question	3.3814375	3
+04-question	3.6814375	vaut
+04-question	3.8664375	4
+04-question	5.2514375	L'intégrale
+04-question	5.9964375	de
+04-question	6.1714375	f
+04-question	6.3714375	de
+04-question	6.5264375	3 à
+04-question	6.8564375	3 à
+04-question	6.9464375	7
+04-question	7.2464375	vaut
+04-question	7.4264375	6
+04-question	8.7764375	Combien
+04-question	9.3364375	vaut
+04-question	9.5064375	l'intégrale
+04-question	10.1864375	de
+04-question	10.3564375	f
+04-question	10.5664375	de
+04-question	10.7214375	0 à
+04-question	11.0864375	0 à
+04-question	11.1714375	7
+04-question	12.5414375	A
+04-question	12.8914375	2
+04-question	13.1014375	B
+04-question	13.5464375	10
+04-question	14.8564375	C
+04-question	15.3814375	24
+04-question	17.0564375	Mets
+04-question	17.2664375	pause
+04-question	17.8964375	et
+04-question	18.0064375	choisis
+04b-reponse	0.1014375	Réponse
+04b-reponse	0.6164375	B
+04b-reponse	1.7414375	Par
+04b-reponse	2.0014375	la
+04b-reponse	2.1514375	relation
+04b-reponse	2.7714375	de
+04b-reponse	2.9164375	Chasles
+04b-reponse	3.7014375	on
+04b-reponse	3.8264375	ajoute
+04b-reponse	4.6214375	4 plus
+04b-reponse	4.9964375	4 plus
+04b-reponse	5.3414375	6
+04b-reponse	6.0114375	cela
+04b-reponse	6.3614375	fait
+04b-reponse	6.5764375	10
+05-sens	0.1014375	Attention
+05-sens	0.7714375	au
+05-sens	0.8814375	sens
+05-sens	1.2464375	des
+05-sens	1.3814375	bornes
+05-sens	2.7264375	Si
+05-sens	3.0164375	on
+05-sens	3.1164375	les
+05-sens	3.2614375	échange
+05-sens	4.1064375	l'intégrale
+05-sens	4.7664375	change
+05-sens	5.1364375	de
+05-sens	5.2764375	signe
+05-sens	5.9264375	l'intégrale
+05-sens	6.6264375	de
+05-sens	6.7714375	b
+05-sens	6.9964375	à
+05-sens	7.0964375	a
+05-sens	7.2214375	est
+05-sens	7.3014375	l'opposé
+05-sens	7.8464375	de
+05-sens	7.9864375	l'intégrale
+05-sens	8.6464375	de
+05-sens	8.8114375	a
+05-sens	8.9364375	à
+05-sens	9.0264375	b
+05-sens	10.1714375	Et
+05-sens	10.3014375	de
+05-sens	10.4764375	a
+05-sens	10.5964375	à
+05-sens	10.6964375	a
+05-sens	11.0464375	il
+05-sens	11.2064375	n'y
+05-sens	11.4014375	a
+05-sens	11.4964375	aucune
+05-sens	11.8364375	largeur
+05-sens	12.6764375	l'intégrale
+05-sens	13.3564375	vaut
+05-sens	13.5214375	0
+06-positivite	0.1014375	Troisième
+06-positivite	0.6514375	règle
+06-positivite	1.2564375	la
+06-positivite	1.4364375	positivité
+06-positivite	3.2664375	Si
+06-positivite	3.5564375	une
+06-positivite	3.7064375	fonction
+06-positivite	4.2764375	est
+06-positivite	4.3664375	positive
+06-positivite	5.0064375	entre
+06-positivite	5.2514375	a
+06-positivite	5.3514375	et
+06-positivite	5.4464375	b
+06-positivite	5.8914375	avec
+06-positivite	6.2414375	a
+06-positivite	6.3164375	plus
+06-positivite	6.5364375	petit
+06-positivite	6.9264375	que
+06-positivite	7.0964375	b
+06-positivite	7.5464375	son
+06-positivite	7.7914375	intégrale
+06-positivite	8.4364375	est
+06-positivite	8.5114375	positive
+06-positivite	10.1714375	Et
+06-positivite	10.3014375	l'intégrale
+06-positivite	10.9464375	garde
+06-positivite	11.2614375	l'ordre
+06-positivite	11.9314375	si
+06-positivite	12.2064375	f
+06-positivite	12.4664375	est
+06-positivite	12.5414375	plus
+06-positivite	12.7614375	petite
+06-positivite	13.2214375	que
+06-positivite	13.4114375	g
+06-positivite	13.6364375	sur
+06-positivite	13.9314375	tout
+06-positivite	14.1364375	l'intervalle
+06-positivite	15.0914375	l'intégrale
+06-positivite	15.8014375	de
+06-positivite	15.9764375	f
+06-positivite	16.2364375	est
+06-positivite	16.3114375	plus
+06-positivite	16.5314375	petite
+06-positivite	16.9914375	que
+06-positivite	17.1464375	celle
+06-positivite	17.4664375	de
+06-positivite	17.6114375	g
+07-question	0.1014375	Question
+07-question	1.6314375	Sur
+07-question	1.9364375	l'intervalle
+07-question	2.5964375	de
+07-question	2.7464375	0 à
+07-question	3.1114375	0 à
+07-question	3.1964375	2
+07-question	3.6464375	f
+07-question	3.8414375	de
+07-question	4.0164375	x
+07-question	4.3664375	est
+07-question	4.4464375	inférieur
+07-question	5.1764375	ou
+07-question	5.2814375	égal
+07-question	5.6364375	à
+07-question	5.7214375	g
+07-question	5.9264375	de
+07-question	6.0914375	x
+07-question	7.3614375	Que
+07-question	7.5564375	peut-on
+07-question	7.9264375	dire
+07-question	9.2514375	A
+07-question	9.6014375	l'intégrale
+07-question	10.3164375	de
+07-question	10.4914375	f
+07-question	10.7514375	est
+07-question	10.8264375	plus
+07-question	11.1014375	grande
+07-question	11.4464375	que
+07-question	11.6014375	celle
+07-question	11.9214375	de
+07-question	12.0664375	g
+07-question	13.2314375	B
+07-question	13.6764375	on
+07-question	13.8014375	ne
+07-question	13.9514375	peut
+07-question	14.1314375	rien
+07-question	14.4014375	dire
+07-question	15.7264375	C
+07-question	16.2464375	l'intégrale
+07-question	16.9614375	de
+07-question	17.1364375	f
+07-question	17.3964375	est
+07-question	17.4764375	plus
+07-question	17.6964375	petite
+07-question	18.1514375	que
+07-question	18.3264375	celle
+07-question	18.6614375	de
+07-question	18.8164375	g.
+07-question	19.0214375	Mets
+07-question	19.1914375	pause
+07-question	19.8264375	et
+07-question	19.9364375	choisis
+07b-reponse	0.1014375	Réponse
+07b-reponse	0.6414375	C
+07b-reponse	1.8664375	L'intégrale
+07b-reponse	2.5664375	garde
+07b-reponse	2.9164375	l'ordre
+07b-reponse	3.5864375	la
+07b-reponse	3.7714375	courbe
+07b-reponse	4.1814375	du
+07b-reponse	4.3364375	dessous
+07b-reponse	4.7314375	donne
+07b-reponse	4.9614375	l'aire
+07b-reponse	5.2264375	la
+07b-reponse	5.3614375	plus
+07b-reponse	5.5814375	petite
+08-encadrer	0.1014375	Dernière
+08-encadrer	0.6114375	règle
+08-encadrer	1.2164375	encadrer
+08-encadrer	2.7314375	Pendant
+08-encadrer	3.1564375	10 minutes
+08-encadrer	3.2964375	10 minutes
+08-encadrer	4.0664375	le
+08-encadrer	4.2614375	débit
+08-encadrer	4.6014375	de
+08-encadrer	4.7764375	Hugo
+08-encadrer	5.0914375	reste
+08-encadrer	5.4714375	entre
+08-encadrer	5.7464375	2 et
+08-encadrer	5.9514375	2 et
+08-encadrer	6.0314375	5 litres
+08-encadrer	6.3514375	5 litres
+08-encadrer	6.7014375	par
+08-encadrer	6.9464375	minute
+08-encadrer	8.3964375	On
+08-encadrer	8.5514375	coince
+08-encadrer	8.9264375	la
+08-encadrer	9.0764375	courbe
+08-encadrer	9.4864375	entre
+08-encadrer	9.7664375	deux
+08-encadrer	9.9414375	rectangles
+08-encadrer	11.5264375	Le
+08-encadrer	11.7464375	petit
+08-encadrer	12.4314375	2 fois
+08-encadrer	12.6314375	2 fois
+08-encadrer	12.9414375	10
+08-encadrer	13.5264375	soit
+08-encadrer	13.8214375	20 litres
+08-encadrer	14.0014375	20 litres
+08-encadrer	15.3614375	Le
+08-encadrer	15.5764375	grand
+08-encadrer	16.1014375	5 fois
+08-encadrer	16.4314375	5 fois
+08-encadrer	16.7464375	10
+08-encadrer	17.3314375	soit
+08-encadrer	17.6214375	50 litres
+08-encadrer	18.1464375	50 litres
+08-encadrer	19.4714375	Sans
+08-encadrer	19.7464375	aucune
+08-encadrer	20.1514375	formule
+08-encadrer	20.9764375	Hugo
+08-encadrer	21.2964375	sait
+08-encadrer	21.5264375	que
+08-encadrer	21.6864375	le
+08-encadrer	21.8264375	volume
+08-encadrer	22.2564375	est
+08-encadrer	22.3414375	compris
+08-encadrer	22.8414375	entre 20 et 50
+08-encadrer	23.1164375	entre 20 et 50
+08-encadrer	23.3464375	entre 20 et 50
+08-encadrer	23.4264375	entre 20 et 50
+08-encadrer	23.9514375	litres
+09-bac	0.1014375	Au
+09-bac	0.2414375	bac
+09-bac	0.8764375	c'est
+09-bac	1.1014375	ainsi
+09-bac	1.5514375	qu'on
+09-bac	1.7764375	encadre
+09-bac	2.2064375	une
+09-bac	2.3464375	intégrale
+09-bac	2.9114375	impossible
+09-bac	3.5464375	à
+09-bac	3.6464375	calculer
+09-bac	5.1714375	Entre
+09-bac	5.4764375	0 et
+09-bac	5.8264375	0 et
+09-bac	5.9314375	1
+09-bac	6.2814375	exponentielle
+09-bac	7.2564375	de
+09-bac	7.4264375	x
+09-bac	7.7264375	au
+09-bac	7.8114375	carré
+09-bac	8.1914375	reste
+09-bac	8.5714375	entre
+09-bac	8.8214375	1 et
+09-bac	8.9464375	1 et
+09-bac	9.0864375	e
+09-bac	10.1364375	L'intervalle
+09-bac	10.8314375	a
+09-bac	10.9364375	pour
+09-bac	11.1714375	longueur
+09-bac	11.6214375	1
+09-bac	12.6714375	Donc
+09-bac	13.0214375	l'intégrale
+09-bac	13.7064375	de
+09-bac	13.8564375	0 à
+09-bac	14.2514375	0 à
+09-bac	14.3164375	1 de
+09-bac	14.4614375	1 de
+09-bac	14.6364375	exponentielle
+09-bac	15.5914375	de
+09-bac	15.7664375	x
+09-bac	16.0864375	au
+09-bac	16.1664375	carré
+09-bac	16.5614375	est
+09-bac	16.6814375	comprise
+09-bac	17.2764375	entre
+09-bac	17.5264375	1 et
+09-bac	17.6514375	1 et
+09-bac	17.7914375	e
+09-bac	18.1414375	environ
+09-bac	18.6514375	2,72
+09-bac	18.8314375	2,72
+09-bac	19.2864375	2,72
+10-question	0.1014375	Question
+10-question	1.6314375	Sur
+10-question	1.9364375	l'intervalle
+10-question	2.5964375	de
+10-question	2.7264375	1 à
+10-question	2.8164375	1 à
+10-question	2.9814375	4
+10-question	3.6414375	f
+10-question	3.8314375	de
+10-question	4.0064375	x
+10-question	4.3564375	reste
+10-question	4.7264375	entre
+10-question	5.0064375	2 et
+10-question	5.2064375	2 et
+10-question	5.2914375	3
+10-question	6.5214375	L'intégrale
+10-question	7.2614375	de
+10-question	7.4364375	f
+10-question	7.6364375	de
+10-question	7.7664375	1 à
+10-question	7.8564375	1 à
+10-question	8.0264375	4 est
+10-question	8.3764375	4 est
+10-question	8.4914375	comprise
+10-question	9.2964375	A
+10-question	9.6464375	entre
+10-question	9.9264375	6 et
+10-question	10.2714375	6 et
+10-question	10.3514375	9
+10-question	11.6414375	B
+10-question	12.0914375	entre
+10-question	12.3814375	2 et
+10-question	12.5814375	2 et
+10-question	12.6664375	3
+10-question	13.8964375	C
+10-question	14.4214375	entre
+10-question	14.6814375	8 et
+10-question	14.9414375	8 et
+10-question	15.0214375	12
+10-question	16.3364375	Mets
+10-question	16.5464375	pause
+10-question	17.1764375	et
+10-question	17.2864375	choisis
+10b-reponse	0.1014375	Réponse
+10b-reponse	0.6614375	A
+10b-reponse	1.7114375	L'intervalle
+10b-reponse	2.4064375	a
+10b-reponse	2.5114375	pour
+10b-reponse	2.7464375	longueur
+10b-reponse	3.2214375	3
+10b-reponse	4.4514375	On
+10b-reponse	4.5914375	multiplie
+10b-reponse	5.4864375	2 fois
+10b-reponse	5.6914375	2 fois
+10b-reponse	6.0014375	3
+10b-reponse	6.5314375	et
+10b-reponse	6.6414375	3 fois
+10b-reponse	6.8964375	3 fois
+10b-reponse	7.2064375	3
+10b-reponse	8.4364375	La
+10b-reponse	8.6464375	réponse
+10b-reponse	9.1014375	B
+10b-reponse	9.2864375	oublie
+10b-reponse	9.5864375	la
+10b-reponse	9.7214375	longueur
+10b-reponse	11.2414375	La
+10b-reponse	11.4514375	réponse
+10b-reponse	11.9314375	C
+10b-reponse	12.2114375	multiplie
+10b-reponse	12.8114375	par
+10b-reponse	13.0564375	4
+10b-reponse	13.4064375	au
+10b-reponse	13.5014375	lieu
+10b-reponse	13.7364375	de
+10b-reponse	13.8814375	3
+11-finale	0.1014375	Ce
+11-finale	0.3464375	que
+11-finale	0.5314375	tu
+11-finale	0.7514375	as
+11-finale	0.8414375	appris
+11-finale	2.2314375	Chasles
+11-finale	3.0164375	les
+11-finale	3.1964375	aires
+11-finale	3.4914375	se
+11-finale	3.6964375	mettent
+11-finale	3.9414375	bout
+11-finale	4.1414375	à
+11-finale	4.2314375	bout
+11-finale	5.3814375	Linéarité
+11-finale	6.4364375	on
+11-finale	6.5614375	sépare
+11-finale	7.0014375	les
+11-finale	7.1414375	sommes
+11-finale	7.5014375	et
+11-finale	7.6914375	on
+11-finale	7.8014375	sort
+11-finale	8.1064375	les
+11-finale	8.2564375	constantes
+11-finale	9.8764375	Et
+11-finale	10.0064375	pour
+11-finale	10.2464375	encadrer
+11-finale	10.7914375	une
+11-finale	10.9414375	intégrale
+11-finale	11.8414375	on
+11-finale	11.9664375	coince
+11-finale	12.3364375	la
+11-finale	12.4914375	courbe
+11-finale	12.9014375	entre
+11-finale	13.1814375	deux
+11-finale	13.3514375	rectangles
+12-suite	0.1014375	Dans
+12-suite	0.3314375	l'épisode
+12-suite	0.9164375	5
+12-suite	1.6164375	l'intégration
+12-suite	2.5014375	par
+12-suite	2.7364375	parties
+13-abonne	0.1014375	Entraîne-toi
+13-abonne	0.8764375	sur
+13-abonne	1.1464375	éleveai
+13-abonne	1.5864375	point
+13-abonne	1.8964375	f
+13-abonne	2.1364375	r
+13-abonne	2.6464375	ou
+13-abonne	2.7364375	sur
+13-abonne	3.0064375	YouTube
+13-abonne	3.8064375	éleveai
+13-abonne	4.2714375	neuf
+13-abonne	4.5064375	sept
+13-abonne	4.8164375	quatre

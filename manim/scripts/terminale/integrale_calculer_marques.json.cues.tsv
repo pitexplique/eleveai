@@ -1,0 +1,554 @@
+﻿00-garde	0.1014375	Primitives
+00-garde	0.8414375	et
+00-garde	0.9514375	intégrales
+00-garde	2.5564375	Épisode
+00-garde	3.1264375	3
+00-garde	3.6614375	calculer
+00-garde	4.2814375	une
+00-garde	4.4164375	intégrale
+00-garde	5.3164375	et
+00-garde	5.4214375	une
+00-garde	5.5714375	valeur
+00-garde	5.9514375	moyenne
+00-garde	7.4414375	Combien
+00-garde	7.9614375	d'énergie
+00-garde	8.5564375	un
+00-garde	8.6664375	toit
+00-garde	8.9014375	solaire
+00-garde	9.3414375	produit-il
+00-garde	10.0514375	en
+00-garde	10.1414375	une
+00-garde	10.3514375	journée
+01-situation	0.1014375	Voici
+01-situation	0.6064375	Lina
+01-situation	1.2214375	technicienne
+01-situation	2.0364375	en
+01-situation	2.1264375	énergies
+01-situation	2.6664375	renouvelables
+01-situation	4.3364375	Elle
+01-situation	4.5214375	suit
+01-situation	4.8064375	les
+01-situation	4.9464375	panneaux
+01-situation	5.2864375	solaires
+01-situation	5.7614375	posés
+01-situation	6.1864375	sur
+01-situation	6.4264375	le
+01-situation	6.5714375	toit
+01-situation	6.8314375	d'un
+01-situation	7.0064375	gymnase
+01-situation	8.5464375	Du
+01-situation	8.7514375	lever
+01-situation	9.1164375	au
+01-situation	9.2264375	coucher
+01-situation	9.6814375	du
+01-situation	9.8164375	soleil
+01-situation	10.6114375	pendant
+01-situation	11.0214375	12 heures
+01-situation	11.2814375	12 heures
+01-situation	11.7864375	la
+01-situation	11.9814375	puissance
+01-situation	12.6114375	vaut
+01-situation	12.7714375	P
+01-situation	12.9764375	de
+01-situation	13.1314375	t
+01-situation	13.3264375	égale
+01-situation	13.6764375	3 t
+01-situation	14.0164375	3 t
+01-situation	14.2914375	moins
+01-situation	14.5564375	0,25 t
+01-situation	14.9064375	0,25 t
+01-situation	15.3814375	0,25 t
+01-situation	15.9864375	0,25 t
+01-situation	16.2514375	au
+01-situation	16.3664375	carré
+01-situation	16.9914375	en
+01-situation	17.1164375	kilowatts
+01-situation	18.7114375	Elle
+01-situation	18.9114375	atteint
+01-situation	19.2414375	9 kilowatts
+01-situation	19.4714375	9 kilowatts
+01-situation	20.0464375	au
+01-situation	20.1314375	bout
+01-situation	20.3214375	de
+01-situation	20.4514375	6 heures
+01-situation	20.6964375	6 heures
+01-situation	22.0464375	L'énergie
+01-situation	22.6714375	de
+01-situation	22.8014375	la
+01-situation	22.9464375	journée
+01-situation	23.6214375	c'est
+01-situation	23.8364375	l'aire
+01-situation	24.0814375	sous
+01-situation	24.3014375	cette
+01-situation	24.5664375	courbe
+01-situation	25.2264375	en
+01-situation	25.3464375	kilowattheures
+02-methode	0.1014375	Pour
+02-methode	0.3914375	calculer
+02-methode	0.9864375	une
+02-methode	1.1314375	intégrale
+02-methode	2.0314375	trois
+02-methode	2.3214375	gestes
+02-methode	3.7614375	Un
+02-methode	4.1114375	on
+02-methode	4.2314375	trouve
+02-methode	4.5364375	une
+02-methode	4.7164375	primitive
+02-methode	5.3614375	grand
+02-methode	5.6314375	F
+02-methode	6.9414375	Deux
+02-methode	7.3864375	on
+02-methode	7.5114375	l'écrit
+02-methode	8.0064375	entre
+02-methode	8.2714375	crochets
+02-methode	9.0014375	avec
+02-methode	9.3214375	les
+02-methode	9.4614375	bornes
+02-methode	10.8064375	Trois
+02-methode	11.3364375	on
+02-methode	11.4564375	calcule
+02-methode	11.9664375	grand
+02-methode	12.2414375	F
+02-methode	12.5114375	de
+02-methode	12.6564375	b
+02-methode	12.8564375	moins
+02-methode	13.1314375	grand
+02-methode	13.4064375	F
+02-methode	13.6614375	de
+02-methode	13.8264375	a
+02-methode	14.8764375	L'arrivée
+02-methode	15.4314375	moins
+02-methode	15.6864375	le
+02-methode	15.8264375	départ
+03-exemple	0.1014375	Un
+03-exemple	0.2414375	exemple
+03-exemple	1.1714375	l'intégrale
+03-exemple	1.8814375	de
+03-exemple	2.0064375	1 à
+03-exemple	2.0964375	1 à
+03-exemple	2.2514375	3 de
+03-exemple	2.5664375	3 de
+03-exemple	2.7064375	2 x
+03-exemple	2.8814375	2 x
+03-exemple	3.2364375	d
+03-exemple	3.3914375	x
+03-exemple	4.6564375	Une
+03-exemple	4.9014375	primitive
+03-exemple	5.5914375	de
+03-exemple	5.7364375	2 x
+03-exemple	5.9114375	2 x
+03-exemple	6.3414375	est
+03-exemple	6.4264375	x
+03-exemple	6.8464375	au
+03-exemple	6.9264375	carré
+03-exemple	8.2514375	Entre
+03-exemple	8.5564375	crochets
+03-exemple	9.2864375	de
+03-exemple	9.4364375	1 à
+03-exemple	9.5264375	1 à
+03-exemple	9.6864375	3
+03-exemple	10.2164375	3
+03-exemple	10.5114375	au
+03-exemple	10.6314375	carré
+03-exemple	10.9964375	moins
+03-exemple	11.2614375	1
+03-exemple	11.4614375	au
+03-exemple	11.5814375	carré
+03-exemple	12.2014375	c'est-à-dire
+03-exemple	12.8064375	9 moins
+03-exemple	13.1064375	9 moins
+03-exemple	13.3664375	1
+03-exemple	14.5214375	L'intégrale
+03-exemple	15.2214375	vaut
+03-exemple	15.4114375	8
+04-question	0.1014375	Question
+04-question	1.6314375	L'intégrale
+04-question	2.3714375	de
+04-question	2.5264375	0 à
+04-question	2.9164375	0 à
+04-question	3.0064375	2 de
+04-question	3.1864375	2 de
+04-question	3.3414375	3 x
+04-question	3.5964375	3 x
+04-question	4.0264375	au
+04-question	4.1114375	carré
+04-question	4.4714375	d
+04-question	4.6614375	x
+04-question	4.9764375	vaut
+04-question	5.4014375	A
+04-question	5.7514375	12
+04-question	7.1114375	B
+04-question	7.5564375	6
+04-question	7.9064375	C
+04-question	8.4314375	8
+04-question	8.7314375	Mets
+04-question	8.9014375	pause
+04-question	9.5314375	et
+04-question	9.6414375	choisis
+04b-reponse	0.1014375	Réponse
+04b-reponse	0.6414375	C
+04b-reponse	1.8664375	Une
+04b-reponse	2.1164375	primitive
+04b-reponse	2.8014375	de
+04b-reponse	2.9564375	3 x
+04b-reponse	3.2114375	3 x
+04b-reponse	3.6414375	au
+04b-reponse	3.7264375	carré
+04b-reponse	4.1214375	est
+04b-reponse	4.2114375	x
+04b-reponse	4.6314375	au
+04b-reponse	4.7164375	cube
+04b-reponse	6.0414375	2
+04b-reponse	6.2914375	au
+04b-reponse	6.4014375	cube
+04b-reponse	6.6964375	moins
+04b-reponse	6.9614375	0
+04b-reponse	7.5814375	cela
+04b-reponse	7.9314375	fait
+04b-reponse	8.1664375	8
+04b-reponse	9.4414375	La
+04b-reponse	9.6514375	réponse
+04b-reponse	10.1514375	A
+04b-reponse	10.2464375	remplace
+04b-reponse	10.7814375	x
+04b-reponse	11.1064375	par
+04b-reponse	11.3414375	2
+04b-reponse	11.5214375	sans
+04b-reponse	11.7614375	chercher
+04b-reponse	12.2614375	de
+04b-reponse	12.4014375	primitive
+05-lina	0.1014375	Revenons
+05-lina	0.6164375	au
+05-lina	0.7264375	toit
+05-lina	0.9814375	de
+05-lina	1.1164375	Lina
+05-lina	2.4164375	Une
+05-lina	2.6614375	primitive
+05-lina	3.3464375	de
+05-lina	3.5014375	3 t
+05-lina	3.7664375	3 t
+05-lina	4.0614375	moins
+05-lina	4.3214375	0,25 t
+05-lina	4.6864375	0,25 t
+05-lina	5.1664375	0,25 t
+05-lina	5.7764375	0,25 t
+05-lina	6.0614375	au
+05-lina	6.1764375	carré
+05-lina	6.5714375	est
+05-lina	6.6614375	1,5 t
+05-lina	6.8464375	1,5 t
+05-lina	7.3364375	1,5 t
+05-lina	7.6664375	1,5 t
+05-lina	7.9514375	au
+05-lina	8.0664375	carré
+05-lina	8.4564375	moins
+05-lina	8.7264375	t
+05-lina	8.9514375	au
+05-lina	9.0614375	cube
+05-lina	9.3264375	sur
+05-lina	9.6164375	12
+05-lina	10.9314375	En
+05-lina	11.0814375	12
+05-lina	11.6814375	1,5 
+05-lina	11.8214375	1,5 
+05-lina	12.3014375	1,5 
+05-lina	12.6114375	fois
+05-lina	12.9214375	144
+05-lina	13.1964375	144
+05-lina	14.2564375	moins
+05-lina	14.5764375	1728
+05-lina	14.8014375	1728
+05-lina	15.0914375	1728
+05-lina	15.3564375	1728
+05-lina	15.8814375	sur
+05-lina	16.1714375	12
+05-lina	17.4814375	Soit
+05-lina	17.8164375	216 moins
+05-lina	17.9914375	216 moins
+05-lina	18.2564375	216 moins
+05-lina	18.5864375	216 moins
+05-lina	18.8464375	144 
+05-lina	19.1214375	144 
+05-lina	20.1514375	72
+05-lina	22.0314375	En
+05-lina	22.1864375	0
+05-lina	22.8064375	on
+05-lina	22.9264375	trouve
+05-lina	23.2114375	0
+05-lina	24.5264375	Le
+05-lina	24.7464375	toit
+05-lina	25.0414375	a
+05-lina	25.1314375	produit
+05-lina	25.5664375	72
+05-lina	26.3864375	kilowattheures
+06-piege	0.1014375	Le
+06-piege	0.3214375	piège
+06-piege	1.0014375	c'est
+06-piege	1.2164375	la
+06-piege	1.3564375	borne
+06-piege	1.7064375	du
+06-piege	1.8414375	bas
+06-piege	2.9914375	Calculons
+06-piege	3.6214375	l'intégrale
+06-piege	4.3014375	de
+06-piege	4.4314375	1 à
+06-piege	4.5214375	1 à
+06-piege	4.6764375	3 de
+06-piege	4.9914375	3 de
+06-piege	5.1314375	2 x
+06-piege	5.3014375	2 x
+06-piege	5.7464375	moins
+06-piege	6.0264375	4
+06-piege	7.4114375	Une
+06-piege	7.6564375	primitive
+06-piege	8.3214375	est
+06-piege	8.4114375	x
+06-piege	8.8464375	au
+06-piege	8.9314375	carré
+06-piege	9.2964375	moins
+06-piege	9.5814375	4 x
+06-piege	9.8914375	4 x
+06-piege	11.1614375	En
+06-piege	11.3164375	3
+06-piege	11.8464375	9 moins
+06-piege	12.1614375	9 moins
+06-piege	12.4214375	12
+06-piege	13.7314375	En
+06-piege	13.8764375	1
+06-piege	14.3214375	1 moins
+06-piege	14.4614375	1 moins
+06-piege	14.7414375	4
+06-piege	16.1264375	On
+06-piege	16.2764375	soustrait
+06-piege	16.8614375	toute
+06-piege	17.1164375	la
+06-piege	17.2564375	parenthèse
+06-piege	18.1914375	moins
+06-piege	18.5114375	3
+06-piege	19.0664375	moins
+06-piege	19.5864375	moins
+06-piege	19.8964375	3
+06-piege	21.1264375	Résultat
+06-piege	22.0114375	0
+06-piege	22.3164375	Sous
+06-piege	22.5314375	l'axe
+06-piege	23.1564375	l'aire
+06-piege	23.4714375	compte
+06-piege	23.8064375	en
+06-piege	23.8964375	négatif
+06-piege	24.8414375	ici
+06-piege	25.5014375	elle
+06-piege	25.6664375	compense
+06-piege	26.2014375	exactement
+06-piege	26.8964375	l'aire
+06-piege	27.1514375	du
+06-piege	27.3064375	dessus
+07-question	0.1014375	Question
+07-question	1.6314375	L'intégrale
+07-question	2.3714375	de
+07-question	2.5014375	1 à
+07-question	2.5914375	1 à
+07-question	2.7464375	2 de
+07-question	2.9314375	2 de
+07-question	3.0764375	2 x
+07-question	3.2514375	2 x
+07-question	3.6214375	d
+07-question	3.8114375	x
+07-question	4.1264375	vaut
+07-question	4.5564375	A
+07-question	4.9064375	3
+07-question	5.2114375	B
+07-question	5.6614375	4
+07-question	6.0014375	C
+07-question	6.5264375	5
+07-question	6.8714375	Mets
+07-question	7.0414375	pause
+07-question	7.6764375	et
+07-question	7.7814375	choisis
+07b-reponse	0.1014375	Réponse
+07b-reponse	0.6614375	A
+07b-reponse	1.7114375	Le
+07b-reponse	1.9314375	crochet
+07b-reponse	2.4264375	donne
+07b-reponse	2.6764375	4 moins
+07b-reponse	3.0514375	4 moins
+07b-reponse	3.3164375	1
+07b-reponse	3.7714375	donc
+07b-reponse	4.1064375	3
+07b-reponse	5.3364375	La
+07b-reponse	5.5464375	réponse
+07b-reponse	6.0014375	B
+07b-reponse	6.1864375	oublie
+07b-reponse	6.5064375	la
+07b-reponse	6.6464375	borne
+07b-reponse	6.9964375	du
+07b-reponse	7.1364375	bas
+07b-reponse	8.2814375	La
+07b-reponse	8.4914375	réponse
+07b-reponse	8.9714375	C
+07b-reponse	9.2364375	ajoute
+07b-reponse	9.5914375	au
+07b-reponse	9.6664375	lieu
+07b-reponse	9.9164375	de
+07b-reponse	10.0464375	soustraire
+08-moyenne	0.1014375	Dernière
+08-moyenne	0.6264375	idée
+08-moyenne	1.1414375	la
+08-moyenne	1.3314375	valeur
+08-moyenne	1.7064375	moyenne
+08-moyenne	3.2014375	On
+08-moyenne	3.3514375	divise
+08-moyenne	3.7764375	l'intégrale
+08-moyenne	4.4664375	par
+08-moyenne	4.6664375	la
+08-moyenne	4.8064375	longueur
+08-moyenne	5.3014375	de
+08-moyenne	5.4414375	l'intervalle
+08-moyenne	6.4014375	b
+08-moyenne	6.5864375	moins
+08-moyenne	6.8564375	a
+08-moyenne	8.0114375	Pour
+08-moyenne	8.2664375	Lina
+08-moyenne	8.8814375	72
+08-moyenne	9.6964375	divisé
+08-moyenne	10.2164375	par
+08-moyenne	10.4564375	12
+08-moyenne	11.0614375	soit
+08-moyenne	11.3564375	6 kilowatts
+08-moyenne	11.6014375	6 kilowatts
+08-moyenne	13.1964375	C'est
+08-moyenne	13.4414375	la
+08-moyenne	13.6064375	hauteur
+08-moyenne	14.0264375	du
+08-moyenne	14.1714375	rectangle
+08-moyenne	14.7664375	qui
+08-moyenne	15.0064375	a
+08-moyenne	15.0964375	la
+08-moyenne	15.2464375	même
+08-moyenne	15.4914375	aire
+08-moyenne	15.6814375	que
+08-moyenne	15.8314375	la
+08-moyenne	15.9864375	courbe
+08-moyenne	17.3764375	Comme
+08-moyenne	17.7014375	si
+08-moyenne	17.9364375	le
+08-moyenne	18.0864375	toit
+08-moyenne	18.3664375	produisait
+08-moyenne	18.9764375	6 kilowatts
+08-moyenne	19.2214375	6 kilowatts
+08-moyenne	19.8164375	sans
+08-moyenne	20.0664375	arrêt
+08-moyenne	20.4664375	pendant
+08-moyenne	20.8514375	12 heures
+08-moyenne	21.1114375	12 heures
+09-question	0.1014375	Question
+09-question	1.6314375	Sur
+09-question	1.9364375	l'intervalle
+09-question	2.5964375	de
+09-question	2.7464375	0 à
+09-question	3.1164375	0 à
+09-question	3.2164375	4
+09-question	3.8714375	l'intégrale
+09-question	4.5714375	de
+09-question	4.7364375	f
+09-question	4.9164375	vaut
+09-question	5.0864375	20
+09-question	6.2314375	La
+09-question	6.4364375	valeur
+09-question	6.8364375	moyenne
+09-question	7.3364375	de
+09-question	7.5164375	f
+09-question	7.7814375	est
+09-question	8.1314375	A
+09-question	8.4814375	80
+09-question	10.1164375	B
+09-question	10.5664375	5
+09-question	10.8964375	C
+09-question	11.4164375	20
+09-question	12.5614375	Mets
+09-question	12.7714375	pause
+09-question	13.4014375	et
+09-question	13.5114375	choisis
+09b-reponse	0.1014375	Réponse
+09b-reponse	0.6164375	B
+09b-reponse	1.7414375	On
+09b-reponse	1.8914375	divise
+09b-reponse	2.3364375	par
+09b-reponse	2.5314375	la
+09b-reponse	2.6664375	longueur
+09b-reponse	3.1664375	de
+09b-reponse	3.3064375	l'intervalle
+09b-reponse	4.2614375	20
+09b-reponse	4.5114375	divisé
+09b-reponse	5.0314375	par
+09b-reponse	5.2714375	4
+09b-reponse	5.9314375	cela
+09b-reponse	6.2764375	fait
+09b-reponse	6.4914375	5
+09b-reponse	7.8964375	La
+09b-reponse	8.1064375	réponse
+09b-reponse	8.6064375	A
+09b-reponse	8.6964375	multiplie
+09b-reponse	9.3164375	au
+09b-reponse	9.4414375	lieu
+09b-reponse	9.7164375	de
+09b-reponse	9.8514375	diviser
+10-finale	0.1014375	Ce
+10-finale	0.3464375	que
+10-finale	0.5314375	tu
+10-finale	0.7514375	as
+10-finale	0.8414375	appris
+10-finale	2.2314375	Une
+10-finale	2.4214375	intégrale
+10-finale	3.0164375	se
+10-finale	3.2264375	calcule
+10-finale	3.7564375	avec
+10-finale	4.0814375	une
+10-finale	4.2564375	primitive
+10-finale	5.2464375	l'arrivée
+10-finale	5.7714375	moins
+10-finale	6.0214375	le
+10-finale	6.1614375	départ
+10-finale	7.6464375	Attention
+10-finale	8.3164375	à
+10-finale	8.4014375	la
+10-finale	8.5464375	parenthèse
+10-finale	9.1614375	de
+10-finale	9.2914375	la
+10-finale	9.4214375	borne
+10-finale	9.7714375	du
+10-finale	9.9064375	bas
+10-finale	11.0514375	Et
+10-finale	11.1814375	la
+10-finale	11.3364375	valeur
+10-finale	11.7264375	moyenne
+10-finale	12.5314375	c'est
+10-finale	12.7514375	l'intégrale
+10-finale	13.3964375	divisée
+10-finale	13.9314375	par
+10-finale	14.1364375	la
+10-finale	14.2764375	longueur
+10-finale	14.7714375	de
+10-finale	14.9014375	l'intervalle
+11-suite	0.1014375	Dans
+11-suite	0.3314375	l'épisode
+11-suite	0.9314375	4
+11-suite	1.5914375	linéarité
+11-suite	2.6214375	relation
+11-suite	3.2864375	de
+11-suite	3.4214375	Chasles
+11-suite	3.8664375	et
+11-suite	3.9364375	positivité
+12-abonne	0.1014375	Entraîne-toi
+12-abonne	0.8764375	sur
+12-abonne	1.1464375	éleveai
+12-abonne	1.5864375	point
+12-abonne	1.8964375	f
+12-abonne	2.1364375	r
+12-abonne	2.6464375	ou
+12-abonne	2.7364375	sur
+12-abonne	3.0064375	YouTube
+12-abonne	3.8064375	éleveai
+12-abonne	4.2714375	neuf
+12-abonne	4.5064375	sept
+12-abonne	4.8164375	quatre
