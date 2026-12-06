@@ -1,0 +1,8 @@
+{
+  "format": "paysage",
+  "voix": "6e-algo-{ep}",
+  "sons": "public/sons/6e-algo-{ep}",
+  "sortie": "manim/sorties/6e/maths/algorithmique/{num}-{ep}",
+  "nom": "eleveai-maths-6e-algo-{ep}",
+  "episodes": { "sequence": "01", "deplacement": "02", "repetition": "03", "lire": "04", "figure": "05", "defi": "06" }
+}
