@@ -5708,5 +5708,255 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "margo-fa-ce1-figures-short": {
+    "question": [
+      "Ma petite sœur veut",
+      "le biscuit carré :"
+    ],
+    "accroche": "LEQUEL ?",
+    "calcul": [
+      [
+        "Biscuit A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Biscuit B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Biscuit C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fa-ce1-triangle-rectangle-short": {
+    "question": [
+      "Papa coupe mon sandwich",
+      "d'un coin à l'autre :"
+    ],
+    "accroche": "QUELLES FORMES ?",
+    "calcul": [
+      [
+        "2 carrés ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 rectangles ?",
+        "jaune",
+        85
+      ],
+      [
+        "2 triangles rectangles ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fa-ce1-decrire-short": {
+    "question": [
+      "Ma maison : je repasse",
+      "le tour en rouge"
+    ],
+    "accroche": "COMBIEN DE SOMMETS ?",
+    "calcul": [
+      [
+        "7 ?",
+        "jaune",
+        110
+      ],
+      [
+        "5 ?",
+        "jaune",
+        110
+      ],
+      [
+        "6 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fa-ce1-angle-droit-short": {
+    "question": [
+      "Je vérifie la porte",
+      "de ma cabane :"
+    ],
+    "accroche": "OÙ VA L'ÉQUERRE ?",
+    "calcul": [
+      [
+        "au milieu d'un côté ?",
+        "jaune",
+        85
+      ],
+      [
+        "n'importe où ?",
+        "jaune",
+        85
+      ],
+      [
+        "sur le coin ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fa-ce1-aigu-obtus-short": {
+    "question": [
+      "Le crocodile ouvre",
+      "la gueule… très grand !"
+    ],
+    "accroche": "QUEL ANGLE ?",
+    "calcul": [
+      [
+        "un angle obtus ?",
+        "jaune",
+        85
+      ],
+      [
+        "un angle aigu ?",
+        "jaune",
+        85
+      ],
+      [
+        "un angle droit ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fa-ce1-code-short": {
+    "question": [
+      "Ma sœur : code tous",
+      "les angles droits !"
+    ],
+    "accroche": "COMBIEN DE CODES ?",
+    "calcul": [
+      [
+        "1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fa-ce1-proprietes-short": {
+    "question": [
+      "Ma nappe carrée",
+      "pour la fête :"
+    ],
+    "accroche": "COMBIEN D'ANGLES DROITS ?",
+    "calcul": [
+      [
+        "4 ?",
+        "jaune",
+        110
+      ],
+      [
+        "1 ?",
+        "jaune",
+        110
+      ],
+      [
+        "2 ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fa-ce1-construire-short": {
+    "question": [
+      "On copie le drapeau",
+      "sur le quadrillage :"
+    ],
+    "accroche": "LAQUELLE EST JUSTE ?",
+    "calcul": [
+      [
+        "Copie A ?",
+        "jaune",
+        110
+      ],
+      [
+        "Copie B ?",
+        "jaune",
+        110
+      ],
+      [
+        "Copie C ?",
+        "jaune",
+        110
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fa-ce1-compas-short": {
+    "question": [
+      "Ma lune au compas",
+      "est toute tordue !"
+    ],
+    "accroche": "POURQUOI ?",
+    "calcul": [
+      [
+        "Tourné doucement ?",
+        "jaune",
+        85
+      ],
+      [
+        "Écartement changé ?",
+        "jaune",
+        85
+      ],
+      [
+        "Pointe au centre ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "margo-fa-ce1-figure-defi-short": {
+    "question": [
+      "Ni côté, ni sommet,",
+      "on me trace au compas :"
+    ],
+    "accroche": "QUI SUIS-JE ?",
+    "calcul": [
+      [
+        "le carré ?",
+        "jaune",
+        85
+      ],
+      [
+        "le triangle ?",
+        "jaune",
+        85
+      ],
+      [
+        "le cercle ?",
+        "jaune",
+        85
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

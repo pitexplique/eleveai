@@ -152610,6 +152610,1412 @@
         "nature-ecologie"
       ],
       "plus_tard": true
+    },
+    {
+      "id": "margo-fa-ce1-figures",
+      "pas_avant": "2028-04-09",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_reconnaitre",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-paysage-miniature.png",
+      "titre": "Les vitraux d'Anna : cercle, carré, rectangle, triangle — Ti Margo — épisode 1 · Maths CE1",
+      "accroche": "Anna est vitrailliste : elle assemble des morceaux de verre de couleur pour faire des vitraux. Chaque morceau a une forme.\n\nDans cette vidéo :\n• 3 côtés : un triangle\n• 4 côtés : un carré ou un rectangle\n• tout rond : un cercle\n• et une figure penchée garde son nom\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_reconnaitre&display=simple\n\n🦎 Épisode 1 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les vitraux d'Anna"
+        ],
+        [
+          "00:11",
+          "Les 4 figures"
+        ],
+        [
+          "00:22",
+          "Je compte les côtés"
+        ],
+        [
+          "00:43",
+          "Question 1"
+        ],
+        [
+          "01:20",
+          "Question 2"
+        ],
+        [
+          "01:52",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "cercle, carré, rectangle, triangle",
+        "reconnaître les figures",
+        "compter les côtés",
+        "vitrailliste",
+        "vitrail",
+        "biscuits",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:43",
+          "question": "Anna tient un morceau de verre tout penché : 4 côtés, 2 longs et 2 courts. Quelle figure est-ce ?",
+          "choix": [
+            "un carré",
+            "un triangle",
+            "un rectangle"
+          ],
+          "reponse": 2,
+          "explication": "Je compte : 1, 2, 3, 4 côtés. 2 longs, 2 courts : c'est un rectangle. Penché, il garde son nom !"
+        },
+        {
+          "t": "01:20",
+          "question": "Le vitrail d'Anna : 1 cercle, 2 carrés, 3 triangles la pointe en haut, et 1 triangle la pointe en bas. Combien de triangles vois-tu dans le vitrail ?",
+          "choix": [
+            "2",
+            "4",
+            "3"
+          ],
+          "reponse": 1,
+          "explication": "1, 2, 3, 4 triangles. Même la pointe en bas, un triangle reste un triangle."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-figures-short",
+      "pas_avant": "2028-04-09",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_reconnaitre",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-figures",
+      "fichier": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-short.mp4",
+      "miniature": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-short-miniature.png",
+      "titre": "Les biscuits du goûter : cercle, carré, rectangle, triangle — CE1 #Shorts",
+      "accroche": "C'est l'heure du goûter. Ma petite sœur veut le biscuit carré.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : cite un objet rond, chez toi. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_reconnaitre&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "cercle, carré, rectangle, triangle",
+        "reconnaître les figures",
+        "compter les côtés",
+        "vitrailliste",
+        "vitrail",
+        "biscuits",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:08",
+          "question": "C'est l'heure du goûter. Ma petite sœur veut le biscuit carré. Lequel est le biscuit carré ?",
+          "choix": [
+            "un carré posé sur la pointe",
+            "un rectangle",
+            "un triangle"
+          ],
+          "reponse": 0,
+          "explication": "Il est posé sur la pointe, mais ses 4 côtés sont pareils : c'est un carré. Miam !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-triangle-rectangle",
+      "pas_avant": "2028-04-10",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_triangle_rectangle",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-paysage-miniature.png",
+      "titre": "Les voiles de Gaspard : le triangle rectangle — Ti Margo — épisode 2 · Maths CE1",
+      "accroche": "Gaspard fabrique des voiles de bateau. Il les coud à la main. Beaucoup de ses voiles sont des triangles.\n\nDans cette vidéo :\n• un triangle rectangle a 3 côtés, et un seul angle droit\n• je le vérifie avec le coin de mon équerre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_triangle_rectangle&display=simple\n\n🦎 Épisode 2 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les voiles de Gaspard"
+        ],
+        [
+          "00:11",
+          "Le coin d'une feuille : un angle droit"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:05",
+          "Question 2"
+        ],
+        [
+          "01:34",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "triangle rectangle",
+        "angle droit",
+        "équerre",
+        "fabricant de voiles",
+        "voile de bateau",
+        "sandwich",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Quelle voile est un triangle rectangle ?",
+          "choix": [
+            "un triangle très pointu",
+            "un triangle large et plat",
+            "un triangle rectangle, penché"
+          ],
+          "reponse": 2,
+          "explication": "L'équerre colle pile dans un coin de la voile C, même penchée. Les voiles A et B n'ont pas d'angle droit."
+        },
+        {
+          "t": "01:05",
+          "question": "Combien d'angles droits a un triangle rectangle ?",
+          "choix": [
+            "1",
+            "3",
+            "2"
+          ],
+          "reponse": 0,
+          "explication": "Un seul angle droit. Les 2 autres coins sont plus pointus."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-triangle-rectangle-short",
+      "pas_avant": "2028-04-10",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_triangle_rectangle",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-triangle-rectangle",
+      "fichier": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-short.mp4",
+      "miniature": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-short-miniature.png",
+      "titre": "Le sandwich coupé : le triangle rectangle — CE1 #Shorts",
+      "accroche": "Papa coupe mon sandwich carré en deux, d'un coin à l'autre.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : regarde ton équerre. Quelle figure est-ce ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_triangle_rectangle&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "triangle rectangle",
+        "angle droit",
+        "équerre",
+        "fabricant de voiles",
+        "voile de bateau",
+        "sandwich",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Papa coupe mon sandwich carré en deux, d'un coin à l'autre. Quelles formes ont les 2 morceaux ?",
+          "choix": [
+            "deux carrés",
+            "deux rectangles",
+            "deux triangles rectangles"
+          ],
+          "reponse": 2,
+          "explication": "2 triangles, et chacun garde un coin du carré : un angle droit. 2 triangles rectangles !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "cuisine"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-decrire",
+      "pas_avant": "2028-04-11",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_decrire",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-paysage-miniature.png",
+      "titre": "Les cerfs-volants de Noémie : côtés et sommets — Ti Margo — épisode 3 · Maths CE1",
+      "accroche": "Noémie fabrique des cerfs-volants. Ses clients lui décrivent la forme qu'ils veulent.\n\nDans cette vidéo :\n• pour décrire une figure, je compte ses côtés, les traits droits, et ses sommets, les coins\n• je fais le tour en comptant\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_decrire&display=simple\n\n🦎 Épisode 3 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les cerfs-volants de Noémie"
+        ],
+        [
+          "00:13",
+          "Un sommet : un coin"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:00",
+          "Question 2"
+        ],
+        [
+          "01:37",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "côtés et sommets",
+        "décrire une figure",
+        "faire le tour",
+        "fabricante de cerfs-volants",
+        "cerf-volant",
+        "maison dessinée",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "Ce cerf-volant a la forme d'une pointe de flèche, avec 4 côtés. Combien de sommets a-t-il ?",
+          "choix": [
+            "4",
+            "2",
+            "3"
+          ],
+          "reponse": 0,
+          "explication": "Je fais le tour : 1, 2, 3, 4 coins. 4 sommets."
+        },
+        {
+          "t": "01:00",
+          "question": "Une cliente veut un cerf-volant avec 4 côtés : 2 longs et 2 courts. Quelle figure ?",
+          "choix": [
+            "un carré",
+            "un rectangle",
+            "un triangle"
+          ],
+          "reponse": 1,
+          "explication": "4 côtés, 2 longs et 2 courts : c'est un rectangle. Le carré, lui, a 4 côtés pareils."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-decrire-short",
+      "pas_avant": "2028-04-11",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_decrire",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-decrire",
+      "fichier": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-short.mp4",
+      "miniature": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-short-miniature.png",
+      "titre": "Ma maison dessinée : côtés et sommets — CE1 #Shorts",
+      "accroche": "J'ai dessiné une maison : un carré, avec un toit en triangle. Je repasse le tour en rouge.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : et combien de côtés a ce tour rouge ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_decrire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "côtés et sommets",
+        "décrire une figure",
+        "faire le tour",
+        "fabricante de cerfs-volants",
+        "cerf-volant",
+        "maison dessinée",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "J'ai dessiné une maison : un carré, avec un toit en triangle. Je repasse le tour en rouge. Le trait du haut du carré, dedans, reste gris. Combien de sommets a le tour rouge ?",
+          "choix": [
+            "7",
+            "5",
+            "6"
+          ],
+          "reponse": 1,
+          "explication": "Je fais le tour en comptant les coins : 1, 2, 3, 4, 5. Le trait gris n'est pas sur le tour !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-angle-droit",
+      "pas_avant": "2028-04-12",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_angle_droit",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-paysage-miniature.png",
+      "titre": "Les tiroirs de l'ébéniste : l'angle droit et l'équerre — Ti Margo — épisode 4 · Maths CE1",
+      "accroche": "Karim est ébéniste : il fabrique des meubles en bois. Pour que ses tiroirs glissent bien, leurs coins doivent être droits.\n\nDans cette vidéo :\n• un angle droit, c'est comme le coin de l'équerre\n• je pose le coin de l'équerre sur le sommet : si les 2 côtés collent, l'angle est droit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_droit&display=simple\n\n🦎 Épisode 4 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tiroirs de l'ébéniste"
+        ],
+        [
+          "00:11",
+          "Un angle : l'ouverture"
+        ],
+        [
+          "00:26",
+          "Je vérifie avec l'équerre"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:09",
+          "Question 2"
+        ],
+        [
+          "01:46",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "angle droit",
+        "équerre",
+        "vérifier un angle droit",
+        "ébéniste",
+        "tiroir",
+        "cabane en carton",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Karim vérifie 3 coins de planche. Lequel est un angle droit ?",
+          "choix": [
+            "un coin un peu trop ouvert",
+            "un coin où l'équerre colle pile",
+            "un coin un peu trop fermé"
+          ],
+          "reponse": 1,
+          "explication": "L'équerre colle pile au coin B. Au coin A, il reste un vide. Au coin C, l'équerre ne rentre pas."
+        },
+        {
+          "t": "01:09",
+          "question": "Le cadre du tiroir est droit en bas, mais de travers en haut. Karim pose l'équerre sur les 4 coins. Combien d'angles droits trouve-t-il ?",
+          "choix": [
+            "2",
+            "4",
+            "3"
+          ],
+          "reponse": 0,
+          "explication": "L'équerre colle aux 2 coins du bas. En haut, non : le tiroir est de travers. 2 angles droits seulement : Karim le refait !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-angle-droit-short",
+      "pas_avant": "2028-04-12",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_angle_droit",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-angle-droit",
+      "fichier": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-short.mp4",
+      "miniature": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-short-miniature.png",
+      "titre": "La porte de ma cabane : l'angle droit et l'équerre — CE1 #Shorts",
+      "accroche": "J'ai construit une cabane en carton. Je vérifie le coin de la porte avec mon équerre.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : trouve un angle droit dans ta chambre. Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_droit&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "angle droit",
+        "équerre",
+        "vérifier un angle droit",
+        "ébéniste",
+        "tiroir",
+        "cabane en carton",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "J'ai construit une cabane en carton. Je vérifie le coin de la porte avec mon équerre. Où je pose le coin de l'équerre ?",
+          "choix": [
+            "au milieu d'un côté",
+            "n'importe où",
+            "sur le sommet du coin"
+          ],
+          "reponse": 2,
+          "explication": "Le coin de l'équerre va sur le sommet, un bord contre chaque côté. Ça colle : angle droit !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-aigu-obtus",
+      "pas_avant": "2028-04-13",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_angle_aigu_obtus",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-paysage-miniature.png",
+      "titre": "Les branches de l'élagueuse : aigu, droit ou obtus ? — Ti Margo — épisode 5 · Maths CE1",
+      "accroche": "Jade est élagueuse : elle grimpe dans les arbres pour couper les branches trop longues. Aujourd'hui, c'est un grand manguier.\n\nDans cette vidéo :\n• je compare l'angle au coin de l'équerre\n• plus fermé : angle aigu\n• pareil : angle droit\n• plus ouvert : angle obtus\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_aigu_obtus&display=simple\n\n🦎 Épisode 5 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les branches de l'élagueuse"
+        ],
+        [
+          "00:10",
+          "Je compare au coin de l'équerre"
+        ],
+        [
+          "00:31",
+          "Question 1"
+        ],
+        [
+          "01:03",
+          "Question 2"
+        ],
+        [
+          "01:32",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "angle aigu",
+        "angle obtus",
+        "angle droit",
+        "élagueuse",
+        "manguier",
+        "crocodile",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:31",
+          "question": "Jade ouvre à peine son sécateur. Quel angle font les lames ?",
+          "choix": [
+            "un angle droit",
+            "un angle aigu",
+            "un angle obtus"
+          ],
+          "reponse": 1,
+          "explication": "Les lames sont plus fermées que le coin de l'équerre : c'est un angle aigu."
+        },
+        {
+          "t": "01:03",
+          "question": "Quelle branche fait un angle obtus avec le tronc ?",
+          "choix": [
+            "une branche presque contre le tronc",
+            "une branche bien à l'équerre",
+            "une branche très écartée du tronc"
+          ],
+          "reponse": 2,
+          "explication": "La branche C est plus ouverte que le coin de l'équerre : angle obtus. La A fait un angle aigu, la B un angle droit."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-aigu-obtus-short",
+      "pas_avant": "2028-04-13",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_angle_aigu_obtus",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-aigu-obtus",
+      "fichier": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-short.mp4",
+      "miniature": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-short-miniature.png",
+      "titre": "La gueule du crocodile : aigu, droit ou obtus ? — CE1 #Shorts",
+      "accroche": "Au zoo, le crocodile ouvre la gueule… très grand !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : ouvre un livre, un tout petit peu. Quel angle fait-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_aigu_obtus&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "angle aigu",
+        "angle obtus",
+        "angle droit",
+        "élagueuse",
+        "manguier",
+        "crocodile",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "Au zoo, le crocodile ouvre la gueule… très grand ! Sa gueule fait quel angle ?",
+          "choix": [
+            "un angle obtus",
+            "un angle aigu",
+            "un angle droit"
+          ],
+          "reponse": 0,
+          "explication": "La gueule est plus ouverte que le coin de l'équerre : un angle obtus. Je recule !"
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-code",
+      "pas_avant": "2028-04-14",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_angle_droit_code",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-paysage-miniature.png",
+      "titre": "Le plan du parqueteur : le code de l'angle droit — Ti Margo — épisode 6 · Maths CE1",
+      "accroche": "Bastien pose des parquets : il met des lattes de bois sur le sol. Avant, il dessine un plan de la pièce.\n\nDans cette vidéo :\n• le petit carré dans un coin, c'est le code de l'angle droit\n• j'en dessine un par angle droit\n• quand il est là, l'angle est droit\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_droit_code&display=simple\n\n🦎 Épisode 6 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Le plan du parqueteur"
+        ],
+        [
+          "00:10",
+          "Le petit carré : le code"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:07",
+          "Question 2"
+        ],
+        [
+          "01:38",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "code de l'angle droit",
+        "petit carré",
+        "coder une figure",
+        "parqueteur",
+        "parquet",
+        "plan",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Que veut dire ce petit carré, dans le coin ?",
+          "choix": [
+            "un angle droit",
+            "un carré caché",
+            "un angle aigu"
+          ],
+          "reponse": 0,
+          "explication": "Ce petit carré, c'est le code : cet angle est droit. Ce n'est pas une figure à compter."
+        },
+        {
+          "t": "01:07",
+          "question": "Bastien dessine un triangle rectangle. Combien de codes doit-il dessiner ?",
+          "choix": [
+            "3",
+            "0",
+            "1"
+          ],
+          "reponse": 2,
+          "explication": "Un triangle rectangle a un seul angle droit : un seul code."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-code-short",
+      "pas_avant": "2028-04-14",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_angle_droit_code",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-code",
+      "fichier": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-short.mp4",
+      "miniature": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-short-miniature.png",
+      "titre": "Le carré de ma sœur : le code de l'angle droit — CE1 #Shorts",
+      "accroche": "Ma grande sœur a dessiné un carré. Elle me dit : code tous ses angles droits !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien de codes faut-il pour un rectangle ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_droit_code&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "code de l'angle droit",
+        "petit carré",
+        "coder une figure",
+        "parqueteur",
+        "parquet",
+        "plan",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:09",
+          "question": "Ma grande sœur a dessiné un carré. Elle me dit : code tous ses angles droits ! Combien de petits carrés je dessine ?",
+          "choix": [
+            "1",
+            "4",
+            "2"
+          ],
+          "reponse": 1,
+          "explication": "Un carré a 4 angles droits : 1, 2, 3, 4 codes."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-proprietes",
+      "pas_avant": "2028-04-15",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_proprietes",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-paysage-miniature.png",
+      "titre": "Les tapis de la tisserande : le carré et le rectangle — Ti Margo — épisode 7 · Maths CE1",
+      "accroche": "Alice est tisserande : sur son métier à tisser, elle fabrique des tapis. Ses tapis sont des carrés ou des rectangles.\n\nDans cette vidéo :\n• le carré et le rectangle ont 4 angles droits\n• le rectangle a ses côtés d'en face égaux\n• le carré a ses 4 côtés égaux\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_proprietes&display=simple\n\n🦎 Épisode 7 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tapis de la tisserande"
+        ],
+        [
+          "00:11",
+          "Le rectangle : 4 angles droits"
+        ],
+        [
+          "00:23",
+          "Les côtés d'en face"
+        ],
+        [
+          "00:37",
+          "Question 1"
+        ],
+        [
+          "01:12",
+          "Question 2"
+        ],
+        [
+          "01:44",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "carré et rectangle",
+        "côtés égaux",
+        "côtés d'en face",
+        "tisserande",
+        "tapis",
+        "nappe",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:37",
+          "question": "Ce tapis rectangle mesure 5 m de long, et 2 m de large. Combien mesure le long côté d'en face ?",
+          "choix": [
+            "6 m",
+            "5 m",
+            "10 m"
+          ],
+          "reponse": 1,
+          "explication": "Dans un rectangle, les côtés d'en face ont la même longueur : 5 m."
+        },
+        {
+          "t": "01:12",
+          "question": "Ce tapis carré a un côté de 2 m. Combien mesurent ses autres côtés ?",
+          "choix": [
+            "2 m chacun",
+            "4 m chacun",
+            "on ne sait pas"
+          ],
+          "reponse": 0,
+          "explication": "Un carré a ses 4 côtés égaux : 2 m chacun."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-proprietes-short",
+      "pas_avant": "2028-04-15",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_proprietes",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-proprietes",
+      "fichier": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-short.mp4",
+      "miniature": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-short-miniature.png",
+      "titre": "La nappe de la fête : le carré et le rectangle — CE1 #Shorts",
+      "accroche": "C'est la fête ! J'étale une nappe carrée sur la table.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : ta feuille de cahier est un rectangle. Ses 2 grands côtés ont-ils la même longueur ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_proprietes&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "carré et rectangle",
+        "côtés égaux",
+        "côtés d'en face",
+        "tisserande",
+        "tapis",
+        "nappe",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "C'est la fête ! J'étale une nappe carrée sur la table. Combien d'angles droits a ma nappe carrée ?",
+          "choix": [
+            "4",
+            "1",
+            "2"
+          ],
+          "reponse": 0,
+          "explication": "Un carré a 4 angles droits, un dans chaque coin. Et vive la fête !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-construire",
+      "pas_avant": "2028-04-16",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_construire",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-paysage-miniature.png",
+      "titre": "La mosaïque de Samuel : reproduire sur quadrillage — Ti Margo — épisode 8 · Maths CE1",
+      "accroche": "Samuel est mosaïste : il colle de petits carreaux pour faire de grands dessins. Il copie ses modèles sur un quadrillage.\n\nDans cette vidéo :\n• pour reproduire une figure, je compte les carreaux de chaque côté\n• je pars d'un nœud\n• et le côté d'en face a la même longueur\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_construire&display=simple\n\n🦎 Épisode 8 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "La mosaïque de Samuel"
+        ],
+        [
+          "00:11",
+          "Je compte les carreaux"
+        ],
+        [
+          "00:35",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:41",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "reproduire une figure",
+        "quadrillage",
+        "compter les carreaux",
+        "mosaïste",
+        "mosaïque",
+        "drapeau",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:35",
+          "question": "Samuel trace un carré de 4 carreaux de côté. Combien de carreaux pour le côté du haut ?",
+          "choix": [
+            "3",
+            "8",
+            "4"
+          ],
+          "reponse": 2,
+          "explication": "Dans un carré, tous les côtés ont la même longueur : 4 carreaux."
+        },
+        {
+          "t": "01:08",
+          "question": "Ce rectangle a 5 carreaux de long, et 2 carreaux de haut. Il manque le côté de gauche. Combien de carreaux ?",
+          "choix": [
+            "5",
+            "2",
+            "3"
+          ],
+          "reponse": 1,
+          "explication": "Le côté de gauche est en face du côté de droite : 2 carreaux."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-construire-short",
+      "pas_avant": "2028-04-16",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_construire",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-construire",
+      "fichier": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-short.mp4",
+      "miniature": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-short-miniature.png",
+      "titre": "La copie du drapeau : reproduire sur quadrillage — CE1 #Shorts",
+      "accroche": "En classe, on copie un drapeau sur le quadrillage.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : dessine un carré de 3 carreaux de côté. Combien de petits carreaux y a-t-il dedans ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_construire&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "reproduire une figure",
+        "quadrillage",
+        "compter les carreaux",
+        "mosaïste",
+        "mosaïque",
+        "drapeau",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:07",
+          "question": "En classe, on copie un drapeau sur le quadrillage. Le modèle du drapeau : un rectangle de 5 carreaux de long et 3 carreaux de haut. Laquelle des copies est juste ?",
+          "choix": [
+            "6 carreaux de long, 3 de haut",
+            "5 carreaux de long, 2 de haut",
+            "5 carreaux de long, 3 de haut"
+          ],
+          "reponse": 2,
+          "explication": "Je compte : 5 carreaux, et 3 carreaux, comme le modèle. La A est trop longue. La B est trop basse."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-compas",
+      "pas_avant": "2028-04-17",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_compas",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-paysage-miniature.png",
+      "titre": "Les tonneaux du tonnelier : tracer un cercle au compas — Ti Margo — épisode 9 · Maths CE1",
+      "accroche": "Victor est tonnelier : il fabrique des tonneaux en bois. Pour le fond rond du tonneau, il trace un cercle avec un grand compas.\n\nDans cette vidéo :\n• pour tracer un cercle, je pique la pointe au centre, et je tourne sans changer l'écartement\n• tous les points du cercle sont à la même distance du centre\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_compas&display=simple\n\n🦎 Épisode 9 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les tonneaux du tonnelier"
+        ],
+        [
+          "00:11",
+          "La pointe et la mine"
+        ],
+        [
+          "00:38",
+          "Question 1"
+        ],
+        [
+          "01:08",
+          "Question 2"
+        ],
+        [
+          "01:50",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "compas",
+        "tracer un cercle",
+        "centre du cercle",
+        "tonnelier",
+        "tonneau",
+        "lune en papier",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:38",
+          "question": "Où Victor doit-il piquer la pointe du compas ?",
+          "choix": [
+            "au centre",
+            "sur le cercle",
+            "n'importe où"
+          ],
+          "reponse": 0,
+          "explication": "La pointe va au centre, et elle ne bouge plus pendant tout le tracé."
+        },
+        {
+          "t": "01:08",
+          "question": "Victor écarte son compas de 4 cm, et trace un cercle de centre O. Le point B est sur le cercle. Combien y a-t-il de O jusqu'à B ?",
+          "choix": [
+            "8 cm",
+            "2 cm",
+            "4 cm"
+          ],
+          "reponse": 2,
+          "explication": "B est sur le cercle : il est à la même distance du centre que la mine du compas. 4 cm."
+        }
+      ],
+      "centres": [
+        "art-design",
+        "espace"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-compas-short",
+      "pas_avant": "2028-04-17",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_compas",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-compas",
+      "fichier": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-short.mp4",
+      "miniature": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-short-miniature.png",
+      "titre": "La lune en papier : tracer un cercle au compas — CE1 #Shorts",
+      "accroche": "Je trace une lune en papier avec mon compas. Oups ! Mon cercle est tout tordu !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : ton compas est écarté de 5 cm. Un point de ton cercle est à combien du centre ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_compas&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "compas",
+        "tracer un cercle",
+        "centre du cercle",
+        "tonnelier",
+        "tonneau",
+        "lune en papier",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "Je trace une lune en papier avec mon compas. Oups ! Mon cercle est tout tordu ! Pourquoi mon cercle est-il tordu ?",
+          "choix": [
+            "j'ai tourné doucement",
+            "l'écartement a changé",
+            "la pointe était au centre"
+          ],
+          "reponse": 1,
+          "explication": "Mon compas s'est ouvert pendant le tracé. Je le tiens par le haut, et je recommence : une belle lune ronde !"
+        }
+      ],
+      "centres": [
+        "art-design",
+        "espace"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-figure-defi",
+      "pas_avant": "2028-04-18",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_defi",
+      "type": "longue",
+      "fichier": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-paysage.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-paysage-miniature.png",
+      "titre": "Les dalles de la marbrière : le défi des figures — Ti Margo — épisode 10 · Maths CE1",
+      "accroche": "Maëlle est marbrière : elle découpe des dalles de pierre de toutes les formes. Aujourd'hui, elle a des défis pour toi !\n\nDans cette vidéo :\n• pour une devinette, je vérifie chaque indice\n• le carré a 4 côtés égaux et 4 angles droits\n• et je compte les petites figures, puis les grandes\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche.\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_defi&display=simple\n\n🦎 Épisode 10 de la série Les figures planes et les angles de Ti Margo d'EleveAI, en CE1.",
+      "chapitres": [
+        [
+          "00:00",
+          "Les dalles de la marbrière"
+        ],
+        [
+          "00:10",
+          "Je vérifie chaque indice"
+        ],
+        [
+          "00:28",
+          "Les figures cachées : 4 + 1"
+        ],
+        [
+          "00:40",
+          "Question 1"
+        ],
+        [
+          "01:14",
+          "Question 2"
+        ],
+        [
+          "01:47",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "défi",
+        "devinette",
+        "figures cachées",
+        "marbrière",
+        "dalles de pierre",
+        "compas",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:40",
+          "question": "Devinette : j'ai 3 côtés et un angle droit. Qui suis-je ?",
+          "choix": [
+            "le carré",
+            "le triangle rectangle",
+            "le cercle"
+          ],
+          "reponse": 1,
+          "explication": "3 côtés : un triangle. Avec un angle droit : un triangle rectangle."
+        },
+        {
+          "t": "01:14",
+          "question": "Devinette : j'ai 4 côtés égaux et 4 angles droits. Quelle dalle suis-je ?",
+          "choix": [
+            "un carré",
+            "un rectangle",
+            "un triangle rectangle"
+          ],
+          "reponse": 0,
+          "explication": "4 angles droits, et 4 côtés égaux : c'est le carré. La dalle B a 2 côtés longs et 2 courts. La dalle C n'a que 3 côtés."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "margo-fa-ce1-figure-defi-short",
+      "pas_avant": "2028-04-18",
+      "notionId": "figures_planes",
+      "classe": "ce1",
+      "ceinture": "blanche",
+      "serie": "Maths CE1",
+      "microId": "ce1_figure_defi",
+      "type": "short",
+      "renvoie_vers": "margo-fa-ce1-figure-defi",
+      "fichier": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-short.mp4",
+      "miniature": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-short-miniature.png",
+      "titre": "La devinette de Ti Margo : le défi des figures — CE1 #Shorts",
+      "accroche": "J'ai une devinette pour toi. Je n'ai ni côté, ni sommet. On me trace au compas.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : ce triangle est coupé par un trait. Combien de triangles vois-tu en tout, avec le grand ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #figures #ce1",
+      "tags": [
+        "défi",
+        "devinette",
+        "figures cachées",
+        "marbrière",
+        "dalles de pierre",
+        "compas",
+        "figures planes",
+        "angles",
+        "géométrie",
+        "espace et géométrie",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "CE1",
+        "école",
+        "cycle 2",
+        "CRPE",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:10",
+          "question": "J'ai une devinette pour toi. Je n'ai ni côté, ni sommet. On me trace au compas. Qui suis-je ?",
+          "choix": [
+            "le carré",
+            "le triangle",
+            "le cercle"
+          ],
+          "reponse": 2,
+          "explication": "Pas de côté, pas de sommet, et un compas : je suis le cercle !"
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
     }
   ]
 }

@@ -24477,5 +24477,185 @@
   "short": false,
   "youtube": null,
   "coach": "/coach/serie?classe=terminale-spe&matiere=maths&notion=primitive_integrale&microId=integrale_aire&display=simple"
+ },
+ "margo-fa-ce1-figures": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-paysage-miniature.vignette.webp",
+  "titre": "Les vitraux d'Anna : cercle, carré, rectangle, triangle — Ti Margo — épisode 1 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_reconnaitre&display=simple"
+ },
+ "margo-fa-ce1-figures-short": {
+  "fichier": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-short.mp4",
+  "poster": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/01-ce1-figures/eleveai-maths-margo-fa-ce1-figures-short-miniature.vignette.webp",
+  "titre": "Les biscuits du goûter : cercle, carré, rectangle, triangle — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_reconnaitre&display=simple"
+ },
+ "margo-fa-ce1-triangle-rectangle": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-paysage-miniature.vignette.webp",
+  "titre": "Les voiles de Gaspard : le triangle rectangle — Ti Margo — épisode 2 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_triangle_rectangle&display=simple"
+ },
+ "margo-fa-ce1-triangle-rectangle-short": {
+  "fichier": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-short.mp4",
+  "poster": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/02-ce1-triangle-rectangle/eleveai-maths-margo-fa-ce1-triangle-rectangle-short-miniature.vignette.webp",
+  "titre": "Le sandwich coupé : le triangle rectangle — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_triangle_rectangle&display=simple"
+ },
+ "margo-fa-ce1-decrire": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-paysage-miniature.vignette.webp",
+  "titre": "Les cerfs-volants de Noémie : côtés et sommets — Ti Margo — épisode 3 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_decrire&display=simple"
+ },
+ "margo-fa-ce1-decrire-short": {
+  "fichier": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-short.mp4",
+  "poster": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/03-ce1-decrire/eleveai-maths-margo-fa-ce1-decrire-short-miniature.vignette.webp",
+  "titre": "Ma maison dessinée : côtés et sommets — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_decrire&display=simple"
+ },
+ "margo-fa-ce1-angle-droit": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-paysage-miniature.vignette.webp",
+  "titre": "Les tiroirs de l'ébéniste : l'angle droit et l'équerre — Ti Margo — épisode 4 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_droit&display=simple"
+ },
+ "margo-fa-ce1-angle-droit-short": {
+  "fichier": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-short.mp4",
+  "poster": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/04-ce1-angle-droit/eleveai-maths-margo-fa-ce1-angle-droit-short-miniature.vignette.webp",
+  "titre": "La porte de ma cabane : l'angle droit et l'équerre — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_droit&display=simple"
+ },
+ "margo-fa-ce1-aigu-obtus": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-paysage-miniature.vignette.webp",
+  "titre": "Les branches de l'élagueuse : aigu, droit ou obtus ? — Ti Margo — épisode 5 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_aigu_obtus&display=simple"
+ },
+ "margo-fa-ce1-aigu-obtus-short": {
+  "fichier": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-short.mp4",
+  "poster": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/05-ce1-aigu-obtus/eleveai-maths-margo-fa-ce1-aigu-obtus-short-miniature.vignette.webp",
+  "titre": "La gueule du crocodile : aigu, droit ou obtus ? — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_aigu_obtus&display=simple"
+ },
+ "margo-fa-ce1-code": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-paysage-miniature.vignette.webp",
+  "titre": "Le plan du parqueteur : le code de l'angle droit — Ti Margo — épisode 6 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_droit_code&display=simple"
+ },
+ "margo-fa-ce1-code-short": {
+  "fichier": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-short.mp4",
+  "poster": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/06-ce1-code/eleveai-maths-margo-fa-ce1-code-short-miniature.vignette.webp",
+  "titre": "Le carré de ma sœur : le code de l'angle droit — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_angle_droit_code&display=simple"
+ },
+ "margo-fa-ce1-proprietes": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-paysage-miniature.vignette.webp",
+  "titre": "Les tapis de la tisserande : le carré et le rectangle — Ti Margo — épisode 7 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_proprietes&display=simple"
+ },
+ "margo-fa-ce1-proprietes-short": {
+  "fichier": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-short.mp4",
+  "poster": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/07-ce1-proprietes/eleveai-maths-margo-fa-ce1-proprietes-short-miniature.vignette.webp",
+  "titre": "La nappe de la fête : le carré et le rectangle — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_proprietes&display=simple"
+ },
+ "margo-fa-ce1-construire": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-paysage-miniature.vignette.webp",
+  "titre": "La mosaïque de Samuel : reproduire sur quadrillage — Ti Margo — épisode 8 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_construire&display=simple"
+ },
+ "margo-fa-ce1-construire-short": {
+  "fichier": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-short.mp4",
+  "poster": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/08-ce1-construire/eleveai-maths-margo-fa-ce1-construire-short-miniature.vignette.webp",
+  "titre": "La copie du drapeau : reproduire sur quadrillage — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_construire&display=simple"
+ },
+ "margo-fa-ce1-compas": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-paysage-miniature.vignette.webp",
+  "titre": "Les tonneaux du tonnelier : tracer un cercle au compas — Ti Margo — épisode 9 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_compas&display=simple"
+ },
+ "margo-fa-ce1-compas-short": {
+  "fichier": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-short.mp4",
+  "poster": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/09-ce1-compas/eleveai-maths-margo-fa-ce1-compas-short-miniature.vignette.webp",
+  "titre": "La lune en papier : tracer un cercle au compas — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_compas&display=simple"
+ },
+ "margo-fa-ce1-figure-defi": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-paysage.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-paysage-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-paysage-miniature.vignette.webp",
+  "titre": "Les dalles de la marbrière : le défi des figures — Ti Margo — épisode 10 · Maths CE1",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_defi&display=simple"
+ },
+ "margo-fa-ce1-figure-defi-short": {
+  "fichier": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-short.mp4",
+  "poster": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-short-miniature.png",
+  "vignette": "ce1/maths/ti-margo/10-ce1-figure-defi/eleveai-maths-margo-fa-ce1-figure-defi-short-miniature.vignette.webp",
+  "titre": "La devinette de Ti Margo : le défi des figures — CE1 #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_defi&display=simple"
  }
 }
