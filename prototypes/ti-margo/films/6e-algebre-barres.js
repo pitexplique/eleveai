@@ -27,8 +27,8 @@ FILMS['barres']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi en commentaire : somme 30, le grand dépasse le petit de 6 */
       const t30=m4(7), tg=m4(9), t6=m4(14), tq=m4(18);
-      ecrire(c,'petit',BS_X-80,BS_YP+BS_H/2,46,AL_BLANC); alBarre(c,BS_X+20,BS_YP,WC,BS_H,{u:alAp(T,com+.2,.6),txt:'?'});
-      if(T>=tg){ ecrire(c,'grand',BS_X-80,BS_YG+BS_H/2,46,AL_BLANC); alBarre(c,BS_X+20,BS_YG,WC,BS_H,{u:alAp(T,tg,.6),txt:'?'}); }
+      ecrire(c,'petit',85,BS_YP+BS_H/2,40,AL_BLANC); alBarre(c,BS_X+20,BS_YP,WC,BS_H,{u:alAp(T,com+.2,.6),txt:'?'});
+      if(T>=tg){ ecrire(c,'grand',85,BS_YG+BS_H/2,40,AL_BLANC);   /* (BS_X-80, 46) : « grand » à 4 px du bord gauche */ alBarre(c,BS_X+20,BS_YG,WC,BS_H,{u:alAp(T,tg,.6),txt:'?'}); }
       if(T>=t6) alEcart(c,BS_X+20+WC,BS_YG,WCE,BS_H,{u:alAp(T,t6,.4),txt:'6'});
       if(T>=t30) alAccoladeV(c,BS_X+20+WC+WCE+24,BS_YP,BS_YG+BS_H,{u:alAp(T,t30,.4),txt:'30',taille:58});
       if(T>=tq) etiqCraie(c,'Le petit ?',780,500,58*alZ(T,tq),AL_TOTAL);

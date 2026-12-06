@@ -60,8 +60,8 @@ FILMS['motif']=function(outils){
     if(T>=finR){ /* ouf : la 3e maison se construit, 5 allumettes neuves ; 16 pile */
       msTableau(c,[['1','6',1,1],['2','11',1,1],['3','16',h3,v3]],[1,a2,0]);
       msRangee(c,3,alAp(T,ouf+.1,1.4),true);
-      if(T>=m3(8)) ecrire(c,'16 allumettes',XC,400,60*alZ(T,m3(8)),AL_OK);
-      if(T>=m3(10)) ecrire(c,'pile !',XC,480,60*alZ(T,m3(10)),AL_OK);
+      if(T>=m3(8)) ecrire(c,'16 allumettes',XC-25,400,48*alZ(T,m3(8)),AL_OK);   /* 60 : sortait de l'ardoise en grossissant */
+      if(T>=m3(10)) ecrire(c,'pile !',XC-25,470,56*alZ(T,m3(10)),AL_OK);
       tab.maj(); return; }
     if(T<q){ /* l'accroche : 1 maison (6), 2 maisons collées (11) ; puis la maison neuve n'ajoute que 5 allumettes */
       msTableau(c,[['1','6',h1,v1],['2','11',h2,v2]],[a1,0,0]);
@@ -69,7 +69,7 @@ FILMS['motif']=function(outils){
       else msRangee(c,2,alAp(T,m0(10),1.1),true);
       if(T>=reg){ /* le mur partagé brille, puis les 5 allumettes neuves sont numérotées */
         if(T>=m1(3)){ const a=.35+.3*Math.sin((T-m1(3))*6); c.save(); c.globalAlpha=a; segCraie(c,MS_X+MS_S,MS_YB,MS_X+MS_S,MS_YB-MS_S,1,AL_TOTAL,30); c.restore(); }
-        if(T>=m1(5)) ecrire(c,'mur partagé',XC,400,56*alZ(T,m1(5)),AL_TOTAL);
+        if(T>=m1(5)) ecrire(c,'mur partagé',XC-10,400,52*alZ(T,m1(5)),AL_TOTAL);   /* 56 : à 7 px du bord en grossissant */
         msNumeros(1).forEach(([x,y],k)=>{ const t=m1(9)+k*.22; if(T>=t) etiqCraie(c,String(k+1),x,y,38*alZ(T,t),AL_ECART); });
         if(T>=m1(11)) ecrire(c,'+ 5 allumettes',XC-10,480,48*alZ(T,m1(11)),AL_ECART);   /* 54 : coupé au bord droit en grossissant */
         if(T>=m1(13)) ecrire(c,'pas 6 !',XC,560,60*alZ(T,m1(13)),AL_FAUX); }

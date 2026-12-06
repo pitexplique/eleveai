@@ -94,7 +94,7 @@ FILMS['inconnues']=function(outils){
         if(T>=t2) ecrire(c,'Ticket 2',-85,320,44*zz(T,t2),AL_BLANC,'left');
         if(T>=tk2) inRangee(c,KI,395,1.05,()=>ap(T,tk2,.4));
         if(T>=tp2) inRangee(c,[['pomme',240],['pomme',340],['pomme',440]],395,1.05,()=>ap(T,tp2,.4));
-        if(T>=t9) ecrire(c,'= 9 €',370,490,54*zz(T,t9),AL_TOTAL,'left');
+        if(T>=t9) ecrire(c,'= 9 €',335,490,54*zz(T,t9),AL_TOTAL,'left');   /* 370 : touchait la carte en grossissant */
         if(T>=S.r2){ const tc=K('07b-reponse',3), tch=K('07b-reponse',10), t2p=K('07b-reponse',13), t4e=K('07b-reponse',18), t2e=K('07b-reponse',26);
           if(T>=tc){ inCadre(c,-95,175,225,110,AL_OK,ap(T,tc,.4)); inCadre(c,-95,175,395,110,AL_OK,ap(T,tc,.4)); }
           if(T>=tch) inCadre(c,290,490,395,110,AL_ECART,ap(T,tch,.4));

@@ -55,9 +55,9 @@ FILMS['barres']=function(outils){
     dessiner(c,T,S){ S0=S;
       if(T>=S.ap){ /* ce que tu as appris : trois gestes, et la vérification */
         const t1=K('09-finale',6), t2=K('09-finale',13), t3=K('09-finale',19), t4=K('09-finale',28), XT=300;
-        alBarre(c,60,165,200,70,{u:ap(T,S.ap+.1,.6),txt:'?'}); if(T>=K('09-finale',11)) ecrire(c,'une barre par nombre inconnu',XT,200,46*zz(T,K('09-finale',11)),AL_BLANC,'left');
-        if(T>=t2){ alBarre(c,60,305,130,70,{}); alEcart(c,190,305,70,70,{u:ap(T,t2,.4),alpha:1-.75*ap(T,t2+.8,1)}); if(T>=K('09-finale',16)) ecrire(c,'on retire ce qui dépasse',XT,340,46*zz(T,K('09-finale',16)),AL_ECART,'left'); }
-        if(T>=t3){ alParts(c,60,445,200,70,2,{u:ap(T,t3,.5),coul:AL_OK}); if(T>=K('09-finale',22)) ecrire(c,'on partage en barres égales',XT,480,46*zz(T,K('09-finale',22)),AL_OK,'left'); }
+        alBarre(c,60,165,200,70,{u:ap(T,S.ap+.1,.6),txt:'?'}); if(T>=K('09-finale',11)) ecrire(c,'une barre par nombre inconnu',XT,200,42*zz(T,K('09-finale',11)),AL_BLANC,'left');   /* 46 : « une barre par nombre inconnu » sortait à droite en grossissant ; 42 pour les trois lignes */
+        if(T>=t2){ alBarre(c,60,305,130,70,{}); alEcart(c,190,305,70,70,{u:ap(T,t2,.4),alpha:1-.75*ap(T,t2+.8,1)}); if(T>=K('09-finale',16)) ecrire(c,'on retire ce qui dépasse',XT,340,42*zz(T,K('09-finale',16)),AL_ECART,'left'); }
+        if(T>=t3){ alParts(c,60,445,200,70,2,{u:ap(T,t3,.5),coul:AL_OK}); if(T>=K('09-finale',22)) ecrire(c,'on partage en barres égales',XT,480,42*zz(T,K('09-finale',22)),AL_OK,'left'); }
         if(T>=t4) etiqCraie(c,'✓ on vérifie avec le total',528,620,50*zz(T,t4),AL_TOTAL);
         return; }
       if(T>=S.co){ /* correction : petit = 1 barre, grand = 2 barres ; 3 barres ; 900 ÷ 3 = 300 */
@@ -144,9 +144,9 @@ FILMS['barres']=function(outils){
         const tA=K('01-situation',4), tR=K('01-situation',16), t48=K('01-situation',20), t12=K('01-situation',34);
         if(T>=tA) ecrire(c,'apicultrice',560,70,56*zz(T,tA),'#ffd43b');
         if(T>=tR){ const u=ap(T,tR,.6); c.globalAlpha=u; alRuche(c,480,570,180,230); alRuche(c,790,570,200,360); c.globalAlpha=1;
-          ecrire(c,'petite',480,615,42,AL_BLANC); ecrire(c,'grande',790,615,42,AL_BLANC);
+          ecrire(c,'petite',480,605,42,AL_BLANC); ecrire(c,'grande',790,605,42,AL_BLANC);   /* 615 : « 48 kg » les recouvrait en grossissant */
           for(let i=0;i<5;i++){ const a=T*1.4+i*1.3, cx=i<2?480:790, r=i<2?120:140; alAbeille(c,cx+Math.cos(a)*r,(i<2?290:230)+Math.sin(a*1.3)*40,1.1,T+i); } }
-        if(T>=K('01-situation',25)) etiqCraie(c,'48 kg de miel en tout',630,680,48*zz(T,K('01-situation',25)),AL_TOTAL);
+        if(T>=K('01-situation',25)) etiqCraie(c,'48 kg de miel en tout',630,674,44*zz(T,K('01-situation',25)),AL_TOTAL);   /* (680, 48) : à 10 px du bas en grossissant ; (665, 48) : recouvrait petite / grande */
         if(T>=t12) etiqCraie(c,'+ 12 kg',840,140,44*zz(T,t12),AL_ECART);
         return; }
     } });

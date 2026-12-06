@@ -34,7 +34,7 @@ FILMS['defi']=function(outils){
   function dessiner(T){ const c=tab.c; tab.effacer();
     if(T>=com){ /* le défi en commentaire : 80 chocolats, la grande a le triple de la petite ; la petite ? */
       boites(c,T,{u:alAp(T,com,.5),triple:true,nP:T>=m4(17)?'?':''});
-      if(T>=m4(2)) ecrire(c,'80 chocolats',XC+10,150,52*alZ(T,m4(2)),AL_TOTAL);
+      if(T>=m4(2)) ecrire(c,'80 chocolats',XC,150,46*alZ(T,m4(2)),AL_TOTAL);   /* (XC+10, 52) : à 3 px du bord droit en grossissant */
       if(T>=m4(10)){ ecrire(c,'grande :',XC+15,250,54*alZ(T,m4(10)),AL_BLANC); ecrire(c,'le triple',XC+15,320,58*alZ(T,m4(10)),AL_ECART); }
       if(T>=m4(14)) etiqCraie(c,'petite : ?',XC+15,440,56*alZ(T,m4(14)),'#ffd43b');
       tab.maj(); return; }

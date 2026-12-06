@@ -37,23 +37,23 @@ FILMS['inconnues']=function(outils){
       if(T>=tm){ ecrire(c,'+',470,330,72,AL_BLANC); alFruit(c,'mangue',590,330,2.1,alAp(T,tm,.4)); }
       if(T>=t7) alAccolade(c,50,690,460,{u:alAp(T,t7,.4),txt:'7 €',taille:64});
       if(T>=t3) alPrix(c,'3 €',590,120,52);
-      if(T>=tq){ alPrix(c,'? €',150,130,52,{coul:'#c92a2a'}); alPrix(c,'? €',355,130,52,{coul:'#c92a2a'}); etiqCraie(c,'1 citron ?',880,330,58*alZ(T,tq),AL_TOTAL); }
+      if(T>=tq){ alPrix(c,'? €',150,130,52,{coul:'#c92a2a'}); alPrix(c,'? €',355,130,52,{coul:'#c92a2a'}); etiqCraie(c,'1 citron ?',855,330,58*alZ(T,tq),AL_TOTAL); }
       tab.maj(); return; }
     if(T>=finR&&T<com){ /* réponse puis ouf : il faut une 2e information ; l'étiquette de l'ananas dit 4 € */
       const enOuf=T>=ouf, t4=enOuf?m3(5):1e9, t3=enOuf?m3(13):1e9;
       paire(c,T,{eA:T>=t4?'4 €':'? €',eM:T>=t3?'3 €':'? €',cA:T>=t4?'#2b8a3e':'#c92a2a',cM:T>=t3?'#2b8a3e':'#c92a2a'});
       /* « 2e information » touchait le melon et le bord droit : trois lignes plus courtes, « deuxième » comme la voix */
-      if(!enOuf){ if(T>=mr(6)) ecrire(c,'il faut une',850,200,52*alZ(T,mr(6)),AL_TOTAL); if(T>=mr(8)) ecrire(c,'deuxième',850,270,52*alZ(T,mr(8)),AL_TOTAL);
-        if(T>=mr(9)) ecrire(c,'information',850,340,52*alZ(T,mr(9)),AL_TOTAL);
+      if(!enOuf){ if(T>=mr(6)) ecrire(c,'il faut une',835,200,50*alZ(T,mr(6)),AL_TOTAL); if(T>=mr(8)) ecrire(c,'deuxième',835,270,50*alZ(T,mr(8)),AL_TOTAL);
+        if(T>=mr(9)) ecrire(c,'information',835,340,50*alZ(T,mr(9)),AL_TOTAL);
         if(T>=mr(13)){ const p=1+.12*Math.max(0,Math.sin((T-mr(13))*6)); alPrix(c,'? €',IS_A[0],110,52*p,{coul:'#c92a2a'}); } }
-      else { if(T>=t4) etiqCraie(c,'ananas : 4 €',850,190,54*alZ(T,t4),AL_OK);
-        alProg(c,[[m3(10),'7 −'],[m3(12),'7 − 4'],[t3,'7 − 4 = 3']],T,850,300,66,AL_BLANC);
-        if(T>=t3) etiqCraie(c,'melon : 3 €',850,410,54*alZ(T,t3),AL_OK); }
+      else { if(T>=t4) etiqCraie(c,'ananas : 4 €',830,190,54*alZ(T,t4),AL_OK);
+        alProg(c,[[m3(10),'7 −'],[m3(12),'7 − 4'],[t3,'7 − 4 = 3']],T,830,300,66,AL_BLANC);
+        if(T>=t3) etiqCraie(c,'melon : 3 €',830,410,54*alZ(T,t3),AL_OK); }
       tab.maj(); return; }
     if(T<q){ /* l'accroche : 1 ananas + 1 melon = 7 € ; il devine 5 € et 2 € ; puis 4 et 3, 6 et 1 font aussi 7 */
       const u=alAp(T,finTitre,.6), eA=T>=m0(13)?'5 €':'', eM=T>=m0(17)?'2 €':'';
       paire(c,T,{u,eA,eM});
-      if(T>=m0(10)&&T<reg) ecrire(c,'Je devine…',850,230,64*alZ(T,m0(10)),AL_TOTAL);
+      if(T>=m0(10)&&T<reg) ecrire(c,'Je devine…',840,230,52*alZ(T,m0(10)),AL_TOTAL);   /* (850, 64) : sortait de l'ardoise en grossissant ; colonne de droite recentrée (bord à 8-11 px) */
       if(T>=reg){ ecrire(c,'5 et 2 → 7',850,150,60,AL_BLANC);
         alProg(c,[[m1(1),'4 et'],[m1(3),'4 et 3'],[m1(7),'4 et 3 → 7']],T,850,245,60,AL_BLANC);
         alProg(c,[[m1(8),'6 et'],[m1(11),'6 et 1'],[m1(12),'6 et 1 → 7']],T,850,340,60,AL_BLANC); }

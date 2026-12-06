@@ -79,12 +79,12 @@ FILMS['motif']=function(outils){
       if(T>=S.ap){ /* ce que tu as appris */
         const t1=K('09-finale',5), t2=K('09-finale',18), t3=K('09-finale',23), XT=330;
         if(T>=S.ap+.1){ const n=T<t1?1:T<t1+.6?1:T<t1+1.2?2:3; c.globalAlpha=ap(T,S.ap+.1,.4); moTables(c,40,215,n,50,{orange:p=>p.neuve}); c.globalAlpha=1;   /* 1 table dès le titre (ardoise vide ≈ 2,5 s) */
-          if(T>=K('09-finale',11)) ecrire(c,'on cherche ce qui s’ajoute',XT,190,46*zz(T,K('09-finale',11)),AL_BLANC,'left');
-          if(T>=K('09-finale',14)) ecrire(c,'à chaque étape : + 2',XT,250,46*zz(T,K('09-finale',14)),AL_ECART,'left'); }
+          if(T>=K('09-finale',11)) ecrire(c,'on cherche ce qui s’ajoute',XT,190,40*zz(T,K('09-finale',11)),AL_BLANC,'left');
+          if(T>=K('09-finale',14)) ecrire(c,'à chaque étape : + 2',XT,250,40*zz(T,K('09-finale',14)),AL_ECART,'left'); }
         if(T>=t2){ const u=ap(T,t2,.4); c.globalAlpha=u; [['tables','1','2','3'],['chaises','4','6','8']].forEach((l,j)=>l.forEach((s,i)=>caseT(c,i?60+(i-1)*60:-60,350+j*60,i?60:120,60,s,i?36:30,j?AL_TOTAL:AL_BLANC))); c.globalAlpha=1;
-          if(T>=K('09-finale',20)) ecrire(c,'on fait un tableau',XT,410,46*zz(T,K('09-finale',20)),AL_BLANC,'left'); }
+          if(T>=K('09-finale',20)) ecrire(c,'on fait un tableau',XT,410,40*zz(T,K('09-finale',20)),AL_BLANC,'left'); }
         if(T>=t3){ alTexteBarre(c,T,K('09-finale',26),'le double',90,590,46,AL_FAUX);
-          ecrire(c,'on ne double pas sans réfléchir',XT,590,46*zz(T,t3),AL_FAUX,'left'); }
+          ecrire(c,'on ne double pas sans réfléchir',XT,590,40*zz(T,t3),AL_FAUX,'left'); }   /* 46 : sortait à droite en grossissant ; 40 pour toutes les lignes */
         return; }
       if(T>=S.co){ /* correction : la rangée de 10 tables grandit table par table : 4 chaises, puis 2 de plus × 9 → 22 */
         const XR=40, YR=280, SR=88;
@@ -148,7 +148,7 @@ FILMS['motif']=function(outils){
         if(T>=S.r1){ if(T>=t4a) arc(c,XS[0],XS[1],Y-62,-1,'+ 4',ap(T,t4a,.4)); if(T>=t4b) arc(c,XS[1],XS[2],Y-62,-1,'+ 4',ap(T,t4b,.4));
           alProg(c,[[K('05b-reponse',2),'7'],[K('05b-reponse',3),'7 −'],[K('05b-reponse',4),'7 − 3'],[t4a,'7 − 3 = 4']],T,190,490,58,AL_BLANC);
           alProg(c,[[K('05b-reponse',6),'11'],[K('05b-reponse',7),'11 −'],[K('05b-reponse',8),'11 − 7'],[t4b,'11 − 7 = 4']],T,190,570,58,AL_BLANC);
-          if(T>=tA) etiqCraie(c,'+ 4 à chaque étape',190,665,52*zz(T,tA),AL_OK); }
+          if(T>=tA) etiqCraie(c,'+ 4 à chaque étape',215,665,48*zz(T,tA),AL_OK); }   /* (190, 52) : sortait à gauche en grossissant */
         return; }
       if(T>=S.e3){ /* le tableau : 1 → 4, 2 → 6, 3 → 8, 4 → 10, 5 → 12 ; la rangée grandit au-dessus */
         const X0=-60, W0=260, WC=160, YT=330, H=100;
@@ -174,7 +174,7 @@ FILMS['motif']=function(outils){
           if(T>=tt[r]) moTables(c,XE,y,n,SE,{tz:i=>zz(T,tt[r]+i*.15),cz:k=>T>=tc[r]?uneAune(T,tc[r])(k):0,
             orange:p=>p.neuve&&T>=t2c});
           if(T>=tt[r]) ecrire(c,n+(n>1?' tables':' table'),620,y,52*zz(T,tt[r]),AL_BLANC,'left');
-          if(T>=tc[r]) ecrire(c,(4+2*r)+' chaises',860,y,52*zz(T,tc[r]),AL_TOTAL,'left'); }
+          if(T>=tc[r]) ecrire(c,(4+2*r)+' chaises',845,y,52*zz(T,tc[r]),AL_TOTAL,'left'); }   /* 860 : à 12 px du bord droit en grossissant */
         if(T>=tCote&&T<tReg){ /* une de chaque côté : les chaises neuves clignotent */
           for(let r=1;r<3;r++) moPlaces(XE,YE[r],r+1,SE).filter(p=>p.neuve).forEach(p=>cercle(c,p.x,p.y,38+4*Math.sin((T-tCote)*8),AL_ECART,1)); }
         if(T>=tP2){ [0,1].forEach(r=>{ const y=(YE[r]+YE[r+1])/2; ecrire(c,'+ 2',1025,y,52*zz(T,tP2+r*.25),AL_ECART); }); }
