@@ -2862,3 +2862,100 @@ plancher de 4,5:1. ⭐ Le contour n'a pas créé ça, il l'a montré.
   (`ECART_BADGE = 0.08`). ⭐ Ils CRIENT, ils ne déplacent rien — et dès la première passe
   complète ils ont sorti **trois défauts francs que rien ne voyait**, tous sur `s3` et
   `s5`, c'est-à-dire exactement les deux seuls titres à deux lignes.
+
+
+# § 26 — L'ÉCRAN DE FIN, ET CE QUE LA MESURE A DIT, 06/12/2026
+
+## 26.1 ⭐ L'ÉTAT DES DOUZE, AVEC SON MODE
+
+Mode : dry run `-ql` (480p15 paysage · 854p15 short), `AUDIT=1 BORDS=1 --dry_run`,
+**marques DÉSARMÉES** (`MARQUES_EXIGEES=0`). ⛔ Dans ce mode les zéros de `RETARD`,
+`AUDIT-AVANCE`, `AUDIT-TARD` et `AUDIT-ABSENT` ne valent RIEN : l'instrument le dit
+lui-même, ils sont muets par construction tant que `fichier_marques` vaut `None`.
+
+Recompté par `RELIRE=1` sur les 12 journaux — 10 du dry run de 16:43–16:46 (après la
+correction de l'écran), s1 et s2 du dry run du chef de 16:59–17:00 (après ses coupes) :
+
+| | |
+|---|---|
+| écrans | **126 / 126** (15 × 6 + 6 × 6), aucun épisode mort |
+| défauts francs | **5** — s3 (`RECOUVREMENT` + `BAS` 0,313), s5 (`RECOUVREMENT` + `COULOIR-VIDE`), s6 (`COULOIR-VIDE`) |
+| | ⭐ **0 sur les six paysages, 0 sur s1, 0 sur s2** |
+| lignes à lire | **62** |
+| `RAPETISSE` | **30, dont 5 sous 0,75** — e1 1(0) · e2 1(0) · e3 1(0) · e4 4(0) · e5 8(0) · e6 4(3) · s1 2(1) · s2 1(0) · s3 2(0) · s4 4(1) · s5 1(0) · s6 1(0) |
+| familles | 18 / 18 |
+| fraîcheur | **12 / 12 · 0 périmé · 0 incomplet** ; socles 16:42:38, plus ancien journal 16:43:18 |
+
+⭐ **ET LE LIBELLÉ NEUF EST VÉRIFIÉ À L'EXÉCUTION, PAS LU DANS LA SOURCE** :
+`grep "Text('ou sur YouTube')"` sur les 12 journaux donne **12**, et
+`Text('Abonne-toi !')` donne **0**. La correction d'un seul écran de socle atteint bien
+les douze épisodes — c'est la règle « générateurs exécutés, pas lus ».
+⭐ Aucune alarme, d'aucune famille, ne porte sur `11-abonne` ni sur `04-abonne` :
+`BORD 0` partout, et pas un `RAPETISSE` sur l'écran de fin.
+
+## 26.2 ⭐⭐ UN DRY RUN NE TOUCHE JAMAIS `media-lim` — IL EST ISOLÉ PAR CONSTRUCTION
+
+`dry-limites.sh` ligne 79 : `MEDIA_DRY="${MEDIA_DRY:-${TEMP:-/tmp}/eleveai-dry-limites-$$}"`.
+Chaque dry run se fabrique **son propre `media_dir` jetable dans `TEMP`**, et le script
+l'annonce comme « UNE CORRECTION PAYÉE » (ligne 59). Donc :
+
+- ⭐ un dry run **peut** tourner pendant qu'une autre session rend des planches ou du
+  HD sur `media-lim` : le conflit « deux Manim dans le même `media_dir` » ne peut pas
+  l'atteindre. Le commentaire de `RELIRE=1` le dit en propres termes : « pour remesurer
+  les douze sans mettre un Manim en vol pendant qu'une autre session rend ».
+- ⛔ **planches et HD, eux, écrivent bien dans `media-lim`** : pour ceux-là l'interdit
+  vaut en entier.
+- ⭐ Et `RELIRE=1` ne lance aucun Manim du tout : il recompte les journaux. C'est le
+  geste à faire quand une autre session tient la machine.
+
+## 26.3 ⭐⭐ POURQUOI AUCUN DES 18 CONTRÔLES NE POUVAIT VOIR « Abonne-toi ! »
+
+Deux raisons **indépendantes**, et il faut les deux pour comprendre le silence :
+
+1. `AuditSynchro._auditer` (`manim/canvas_proportion.py:456`) boucle sur
+   `_NB.findall(s)` : il ne compare à la voix que les **NOMBRES** du texte affiché.
+   Les **MOTS** ne sont jamais confrontés. Un libellé peut donc contredire la voix
+   indéfiniment. ⛔ Vérifié sur le CODE, pas sur son docstring.
+2. Et même pour un nombre, l'audit est **muet sans marques** (26.1).
+
+⭐ Le correctif referme l'angle pour cet écran précis : le libellé affiché est désormais
+**la même chaîne** que l'extrait de `au_mot`. Si la voix rebouge, le rendu mourra en
+`ValueError` au lieu de mentir. ⚠️ C'est la même famille d'angle mort que la courbe
+traversant l'étiquette « temps (min) » d'e4 : l'instrument compare les textes entre eux,
+jamais un texte à ce qui l'entoure.
+
+## 26.4 ⚠️⚠️ LE DÉFAUT N'ÉTAIT PAS CONFINÉ À CETTE SÉRIE — 26 NOTIONS AILLEURS
+
+Mesure du 06/12, instrument : 1 826 scripts indexés sous `manim/`. Le dépôt compte
+**2 238** fichiers de voix : **448 au nouveau standard** (« ou sur YouTube »), **1 295 à
+l'ancien** (« abonne-toi »), **0 qui disent les deux**. ⭐ Donc les écrans qui écrivent
+encore « Abonne-toi ! » ne sont PAS tous en défaut : pour les 1 295, la voix le dit
+encore. Mais le croisement écran × voix donne, **hors cette série, 26 notions en six
+séries** : `6e-angle-relations` (1), `6e-bissectrice` (4), `6e-cercle` (6),
+`6e-distance` (4), `6e-mediatrice` (5), `terminale-exp` (6) — toutes via
+`fin_commune.ecran_fin`, dont le libellé est en dur à la ligne 204.
+
+⚠️ **26 est un PLANCHER** : 405 clips du nouveau standard (`margo-*`, `idriss-*`,
+`metiers-*`) ne suivent pas la convention de nommage qui permet de retrouver leur
+script — ils ne sont ni innocents ni coupables, ils ne sont **pas mesurés**.
+⛔⛔ **ET LA PREMIÈRE VERSION DE CE CHIFFRE DISAIT 21.** Mon filtre écartait les dossiers
+de rendu par `if "media" in str(chemin)` — et « media » est un morceau de
+**« mediatrice »**. Dix scripts étaient donc hors de l'index, en silence, et l'instrument
+rendait un total comme s'il avait tout regardé. ⭐ Il faut lire le « 1 826 » à côté du
+« 26 », sinon le 26 ne veut rien dire.
+
+⛔ Rien n'a été touché hors territoire. Le détail est dans la note de passation
+`SIGNAL-ecran-abonne-fin_commune.md` du dossier partagé, avec le geste proposé — un
+libellé qui **suit la voix du clip** plutôt qu'une substitution en dur, qui casserait
+les 1 295.
+
+## 26.5 LE REFUS POSÉ SUR `temps-de-lecture-limites.py` (commit `69aee7c84`)
+
+`TEXTE_ABONNEMENT` y était une copie à la main du texte du socle, et elle disait encore
+« Abonne-toi ! » : l'outil mesurait le temps de lecture d'un écran qui n'existe plus,
+sans une alarme. C'est le **troisième** accident de cette famille (une liste à la main à
+côté de sa source), donc pas une quatrième note mais un **REFUS** : il relit les deux
+socles et s'arrête si la copie a dérivé.
+⭐ Éprouvé dans les deux sens — muet sur l'état juste, il crie sur une liste
+volontairement fausse. ⚠️ Il cherche la chaîne **entre guillemets** (`"Abonne-toi !"`) :
+sans eux, l'ancien libellé cité dans un COMMENTAIRE du socle suffirait à l'acquitter.
