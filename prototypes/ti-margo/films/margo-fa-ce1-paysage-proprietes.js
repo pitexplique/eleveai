@@ -137,7 +137,7 @@ FILMS['proprietes']=function(outils){
   const RX=190, RY=190, RW=450, RH=320, CX=170, CY=165, CW=370;
   const RBLEU={fond:'#74c0fc',bande:'#1864ab'}, CJAUNE={fond:'#ffe066',bande:'#e67700'};
   /* les questions : Q1 le rectangle vert (5 m × 2 m), Q2 le carré violet (2 m) */
-  const Q1X=140, Q1Y=255, Q1W=340, Q1H=175, Q2X=182, Q2Y=275, Q2W=180;
+  const Q1X=175, Q1Y=255, Q1W=340, Q1H=175, Q2X=182, Q2Y=275, Q2W=180;
 
   let T0=0;
   function dessiner(T){ const c=tab.c; tab.effacer(); T0=T;
@@ -171,7 +171,7 @@ FILMS['proprietes']=function(outils){
       if(enR&&T>=tCotes1r){ lc[0]=1; lc[2]=1; }
       const pts=tapis(c,Q1X,Q1Y,Q1W,Q1H,{fond:'#8ce99a',bande:VERT,frange:'lr'},{trait:'#1f6f35',lueurCotes:lc});
       if(T>=tCinqQ1) cote(c,pts,0,M(5),{vis:zoom(T,tCinqQ1,.45),lueur:lu(T,tCinqQ1,tCinqQ1+.9)||(enR&&T>=tCotes1r?1:0)});
-      if(T>=tDeuxQ1) cote(c,pts,3,M(2),{dec:68,vis:zoom(T,tDeuxQ1,.45),lueur:lu(T,tDeuxQ1,tDeuxQ1+.9)});
+      if(T>=tDeuxQ1) cote(c,pts,3,M(2),{dec:97,taille:44,vis:zoom(T,tDeuxQ1,.45),lueur:lu(T,tDeuxQ1,tDeuxQ1+.9)});
       if(enR&&T>=tCinq1r) cote(c,pts,2,M(5),{vis:zoom(T,tCinq1r,.45),lueur:1});
       else if(T>=tFaceQ1) cote(c,pts,2,'?',{coul:ORANGE,vis:zoom(T,tFaceQ1,.45),lueur:enR?0:cl(T)*.6});
       if(enR&&T>=tMeme1r) etiquetteME(c,'même longueur',295,120,46,{z:zoom(T,tMeme1r,.45),coul:ROSE});
@@ -202,8 +202,8 @@ FILMS['proprietes']=function(outils){
         if(T>=tQuatre1) etiquetteME(c,'4 angles droits',870,150,46,{z:zoom(T,tQuatre1,.45),coul:ROUGE});
         if(T>=tFace1) etiquetteME(c,'en face : pareil'.replace(' :',NBSP+':'),870,560,44,{z:zoom(T,tFace1,.45),coul:BLEU});
         tab.maj(); return; }
-      if(T>=tDen2) etiquetteME(c,`côtés d'en face`,870,150,46,{z:zoom(T,tDen2,.45),coul:BLEU});
-      if(T>=tMeme2) etiquetteME(c,'même longueur',870,250,46,{z:zoom(T,tMeme2,.45),coul:ROSE,lueur:1});
+      if(T>=tDen2) etiquetteME(c,`côtés d'en face`,856,150,41,{z:zoom(T,tDen2,.45),coul:BLEU});
+      if(T>=tMeme2) etiquetteME(c,'même longueur',856,250,41,{z:zoom(T,tMeme2,.45),coul:ROSE,lueur:1});
       tab.maj(); return; }
 
     /* l'accroche : l'atelier ; le métier à tisser, Alice, les tapis accrochés au mur, les tapis roulés, le panier de pelotes */
