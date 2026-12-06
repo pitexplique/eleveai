@@ -24657,5 +24657,185 @@
   "short": true,
   "youtube": null,
   "coach": "/coach/serie?classe=ce1&matiere=maths&notion=figures_planes&microId=ce1_figure_defi&display=simple"
+ },
+ "6e-algebre-barres": {
+  "fichier": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres.mp4",
+  "poster": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres-miniature.png",
+  "vignette": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres-miniature.vignette.webp",
+  "titre": "Résoudre un problème avec un schéma en barres — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_barres&display=simple"
+ },
+ "6e-algebre-barres-short": {
+  "fichier": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres-short.mp4",
+  "poster": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres-short-miniature.png",
+  "vignette": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres-short-miniature.vignette.webp",
+  "titre": "48 kilos de miel, la grande ruche a 12 de plus : 24 chacune ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_barres&display=simple"
+ },
+ "6e-algebre-inconnues": {
+  "fichier": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues.mp4",
+  "poster": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues-miniature.png",
+  "vignette": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues-miniature.vignette.webp",
+  "titre": "Trouver des prix inconnus : retirer, comparer deux tickets — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_inconnues&display=simple"
+ },
+ "6e-algebre-inconnues-short": {
+  "fichier": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues-short.mp4",
+  "poster": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues-short-miniature.png",
+  "vignette": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues-short-miniature.vignette.webp",
+  "titre": "Un seul ticket : peut-on trouver les deux prix ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_inconnues&display=simple"
+ },
+ "6e-algebre-motif": {
+  "fichier": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif.mp4",
+  "poster": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif-miniature.png",
+  "vignette": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif-miniature.vignette.webp",
+  "titre": "Un motif qui grandit : trouver la régularité — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_motif&display=simple"
+ },
+ "6e-algebre-motif-short": {
+  "fichier": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif-short.mp4",
+  "poster": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif-short-miniature.png",
+  "vignette": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif-short-miniature.vignette.webp",
+  "titre": "1 maison, 6 allumettes : combien pour 3 maisons ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_motif&display=simple"
+ },
+ "6e-algebre-defi": {
+  "fichier": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi.mp4",
+  "poster": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi-miniature.png",
+  "vignette": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi-miniature.vignette.webp",
+  "titre": "Défis : partager en parts, remonter un motif — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_defi&display=simple"
+ },
+ "6e-algebre-defi-short": {
+  "fichier": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi-short.mp4",
+  "poster": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi-short-miniature.png",
+  "vignette": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi-short-miniature.vignette.webp",
+  "titre": "60 chocolats, la grande boîte a le double : combien de parts ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_defi&display=simple"
+ },
+ "6e-algo-sequence": {
+  "fichier": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence.mp4",
+  "poster": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence-miniature.png",
+  "vignette": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence-miniature.vignette.webp",
+  "titre": "Une suite d'instructions : l'ordre compte — épisode 1 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_sequence&display=simple"
+ },
+ "6e-algo-sequence-short": {
+  "fichier": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence-short.mp4",
+  "poster": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence-short-miniature.png",
+  "vignette": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence-short-miniature.vignette.webp",
+  "titre": "Chaussettes ou chaussures : quel ordre ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_sequence&display=simple"
+ },
+ "6e-algo-deplacement": {
+  "fichier": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement.mp4",
+  "poster": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement-miniature.png",
+  "vignette": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement-miniature.vignette.webp",
+  "titre": "Programmer un déplacement : avancer, tourner sur place — épisode 2 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_deplacement&display=simple"
+ },
+ "6e-algo-deplacement-short": {
+  "fichier": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement-short.mp4",
+  "poster": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement-short-miniature.png",
+  "vignette": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement-short-miniature.vignette.webp",
+  "titre": "Tourner ou avancer : que fait « tourner de 90° » ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_deplacement&display=simple"
+ },
+ "6e-algo-repetition": {
+  "fichier": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition.mp4",
+  "poster": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition-miniature.png",
+  "vignette": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition-miniature.vignette.webp",
+  "titre": "La boucle répéter : faire plusieurs fois les mêmes instructions — épisode 3 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_repetition&display=simple"
+ },
+ "6e-algo-repetition-short": {
+  "fichier": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition-short.mp4",
+  "poster": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition-short-miniature.png",
+  "vignette": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition-short-miniature.vignette.webp",
+  "titre": "Répéter 5 fois : combien de graines plantées ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_repetition&display=simple"
+ },
+ "6e-algo-lire": {
+  "fichier": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire.mp4",
+  "poster": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire-miniature.png",
+  "vignette": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire-miniature.vignette.webp",
+  "titre": "Lire un programme et prévoir son résultat — épisode 4 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_lire_programme&display=simple"
+ },
+ "6e-algo-lire-short": {
+  "fichier": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire-short.mp4",
+  "poster": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire-short-miniature.png",
+  "vignette": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire-short-miniature.vignette.webp",
+  "titre": "Monter, monter, descendre : à quel étage ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_lire_programme&display=simple"
+ },
+ "6e-algo-figure": {
+  "fichier": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure.mp4",
+  "poster": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure-miniature.png",
+  "vignette": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure-miniature.vignette.webp",
+  "titre": "Tracer une figure avec un programme : le carré, le rectangle — épisode 5 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_figure&display=simple"
+ },
+ "6e-algo-figure-short": {
+  "fichier": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure-short.mp4",
+  "poster": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure-short-miniature.png",
+  "vignette": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure-short-miniature.vignette.webp",
+  "titre": "Pour un carré, de combien tourner à chaque coin ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_figure&display=simple"
+ },
+ "6e-algo-defi": {
+  "fichier": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi.mp4",
+  "poster": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi-miniature.png",
+  "vignette": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi-miniature.vignette.webp",
+  "titre": "Défis d'algorithmique : boucles, directions, figures — épisode 6 · Maths 6e",
+  "short": false,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_defi&display=simple"
+ },
+ "6e-algo-defi-short": {
+  "fichier": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi-short.mp4",
+  "poster": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi-short-miniature.png",
+  "vignette": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi-short-miniature.vignette.webp",
+  "titre": "Répéter 3 fois, puis avancer : combien en tout ? — 6e #Shorts",
+  "short": true,
+  "youtube": null,
+  "coach": "/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_defi&display=simple"
  }
 }

@@ -5958,5 +5958,195 @@
       ]
     ],
     "ceinture": "blanche"
+  },
+  "6e-algebre-barres-short": {
+    "question": [
+      "48 ÷ 2 :",
+      "24 chacune ?"
+    ],
+    "calcul": [
+      [
+        "2 ruches : 48 kg",
+        "blanc",
+        160
+      ],
+      [
+        "La grande : 12 de plus",
+        "jaune",
+        150
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-algebre-inconnues-short": {
+    "question": [
+      "1 ticket…",
+      "2 prix ?"
+    ],
+    "calcul": [
+      [
+        "Ananas + melon = 7 €",
+        "blanc",
+        150
+      ],
+      [
+        "5 € et 2 € ?",
+        "jaune",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-algebre-motif-short": {
+    "question": [
+      "1 maison : 6…",
+      "3 maisons ?"
+    ],
+    "calcul": [
+      [
+        "2 maisons : 11",
+        "blanc",
+        160
+      ],
+      [
+        "3 × 6 = 18 ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-algebre-defi-short": {
+    "question": [
+      "60 chocolats…",
+      "le double ?"
+    ],
+    "calcul": [
+      [
+        "Petite + grande = 60",
+        "blanc",
+        150
+      ],
+      [
+        "60 ÷ 2 = 30 ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-algo-sequence-short": {
+    "question": [
+      "Chaussettes",
+      "ou chaussures ?"
+    ],
+    "calcul": [
+      [
+        "Le programme du match",
+        "blanc",
+        150
+      ],
+      [
+        "Chaussures d'abord ?",
+        "rouge",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-algo-deplacement-short": {
+    "question": [
+      "Tourner de 90° :",
+      "il avance ?"
+    ],
+    "calcul": [
+      [
+        "Tourner à droite de 90°",
+        "blanc",
+        150
+      ],
+      [
+        "90 cases ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-algo-repetition-short": {
+    "question": [
+      "Répéter 5 fois :",
+      "combien de graines ?"
+    ],
+    "calcul": [
+      [
+        "Planter, avancer",
+        "blanc",
+        160
+      ],
+      [
+        "1 ? 5 ? 10 ?",
+        "jaune",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-algo-lire-short": {
+    "question": [
+      "Monter, descendre…",
+      "quel étage ?"
+    ],
+    "calcul": [
+      [
+        "+3, +3, −1",
+        "blanc",
+        170
+      ],
+      [
+        "Étage 1 ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-algo-figure-short": {
+    "question": [
+      "Pour un carré,",
+      "quel angle ?"
+    ],
+    "calcul": [
+      [
+        "Répéter 4 fois",
+        "blanc",
+        160
+      ],
+      [
+        "Tourner de 60° ?",
+        "rouge",
+        160
+      ]
+    ],
+    "ceinture": "blanche"
+  },
+  "6e-algo-defi-short": {
+    "question": [
+      "Répéter 3 fois…",
+      "combien en tout ?"
+    ],
+    "calcul": [
+      [
+        "5 cm dans la boucle",
+        "blanc",
+        150
+      ],
+      [
+        "5 + 4 = 9 ?",
+        "rouge",
+        170
+      ]
+    ],
+    "ceinture": "blanche"
   }
 }

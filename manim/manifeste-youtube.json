@@ -154016,6 +154016,1456 @@
         "jeux-defis",
         "art-design"
       ]
+    },
+    {
+      "id": "6e-algebre-barres",
+      "pas_avant": "2028-04-19",
+      "notionId": "algebre_probleme",
+      "microId": "algebre_barres",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres.mp4",
+      "miniature": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres-miniature.png",
+      "titre": "Résoudre un problème avec un schéma en barres — épisode 1 · Maths 6e",
+      "accroche": "Romy est apicultrice. Ses deux ruches ont donné 48 kilos de miel en tout, et la grande a donné 12 kilos de plus que la petite.\n\nDans cette vidéo :\n• on dessine une barre pour la petite ruche ; pour la grande, la même barre plus un morceau de 12\n• on retire le morceau de 12 : 48 − 12 = 36, il reste deux barres égales\n• on partage : 36 ÷ 2 = 18 kilos pour la petite, 30 pour la grande, et on vérifie : 18 + 30 = 48\n• le piège : on ne partage pas 48 en deux tout de suite, d'abord on retire l'écart\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Romy remplit deux pots : le grand contient le double du petit, et ensemble 900 grammes de miel. Combien de grammes dans le petit pot ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_barres&display=simple\n\n📐 Épisode 1 de la série Problèmes à nombres inconnus et motifs d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Romy et ses deux ruches"
+        ],
+        [
+          "00:23",
+          "Dessiner, puis retirer l'écart"
+        ],
+        [
+          "00:44",
+          "Partager, puis vérifier"
+        ],
+        [
+          "00:59",
+          "Question 1"
+        ],
+        [
+          "01:34",
+          "Attention au piège"
+        ],
+        [
+          "01:49",
+          "Question 2"
+        ],
+        [
+          "02:32",
+          "À toi de jouer"
+        ],
+        [
+          "02:54",
+          "Correction"
+        ],
+        [
+          "03:08",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "schéma en barres",
+        "résoudre un problème",
+        "nombre inconnu",
+        "partage",
+        "écart",
+        "apicultrice",
+        "miel",
+        "algèbre",
+        "nombres et calculs",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:59",
+          "question": "Le schéma montre 3 barres égales. Elles font 27 en tout. Combien vaut une barre ?",
+          "choix": [
+            "24",
+            "9",
+            "81"
+          ],
+          "reponse": 1,
+          "explication": "3 barres égales font 27 : 27 ÷ 3 = 9. Une barre vaut 9."
+        },
+        {
+          "t": "01:49",
+          "question": "Deux nombres ont pour somme 20. Le grand dépasse le petit de 4. Que fait-on en premier ?",
+          "choix": [
+            "on retire 4 : 20 − 4 = 16",
+            "on partage 20 en deux : 10",
+            "on ajoute 4 : 20 + 4 = 24"
+          ],
+          "reponse": 0,
+          "explication": "On retire d'abord l'écart : il reste 16, deux barres égales de 8. Le petit vaut 8, le grand 12."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "animaux"
+      ]
+    },
+    {
+      "id": "6e-algebre-barres-short",
+      "pas_avant": "2028-04-19",
+      "notionId": "algebre_probleme",
+      "microId": "algebre_barres",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algebre-barres",
+      "fichier": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres-short.mp4",
+      "miniature": "6e/maths/algebre/01-barres/eleveai-maths-6e-algebre-barres-short-miniature.png",
+      "titre": "48 kilos de miel, la grande ruche a 12 de plus : 24 chacune ? — 6e #Shorts",
+      "accroche": "Ti Margo a deux ruches : 48 kilos de miel, et la grande en a donné 12 de plus. Facile : 48 ÷ 2, 24 kilos chacune ! Hum… 24 et 24, c'est pareil. Mais la grande devait en avoir 12 de plus !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : deux nombres ont pour somme 30. Le grand dépasse le petit de 6. Quel est le petit ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_barres&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #6e",
+      "tags": [
+        "schéma en barres",
+        "problème",
+        "écart",
+        "miel",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "algèbre",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:21",
+          "question": "Pour trouver la petite ruche, que fait-on d'abord ?",
+          "choix": [
+            "on partage 48 en deux",
+            "on ajoute 12 à 48",
+            "on retire 12 de 48"
+          ],
+          "reponse": 2,
+          "explication": "48 − 12 = 36, puis 36 ÷ 2 = 18 kilos pour la petite ruche, et 30 pour la grande."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algebre-inconnues",
+      "pas_avant": "2028-04-20",
+      "notionId": "algebre_probleme",
+      "microId": "algebre_inconnues",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues.mp4",
+      "miniature": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues-miniature.png",
+      "titre": "Trouver des prix inconnus : retirer, comparer deux tickets — épisode 2 · Maths 6e",
+      "accroche": "Marius est primeur au marché. Le vent a fait tomber ses étiquettes de prix : il les retrouve avec ses tickets de caisse.\n\nDans cette vidéo :\n• on retire du total ce qu'on connaît : 1 ananas et 2 melons coûtent 10 €, l'ananas coûte 4 €, il reste 6 € pour les 2 melons\n• on partage : 6 ÷ 2 = 3 € le melon\n• on compare deux tickets qui ont une partie commune : 3 citrons de plus, 6 € de plus, donc 2 € le citron\n• le piège : un seul ticket ne suffit pas pour deux prix inconnus\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : ticket A : 2 avocats et 1 ananas, 8 € ; ticket B : 2 avocats et 3 ananas, 16 €. Combien coûte un ananas ? Et un avocat ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_inconnues&display=simple\n\n📐 Épisode 2 de la série Problèmes à nombres inconnus et motifs d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Marius et ses tickets"
+        ],
+        [
+          "00:20",
+          "Retirer, puis partager"
+        ],
+        [
+          "00:42",
+          "Comparer deux tickets"
+        ],
+        [
+          "01:02",
+          "Question 1"
+        ],
+        [
+          "01:40",
+          "Attention au piège"
+        ],
+        [
+          "01:56",
+          "Question 2"
+        ],
+        [
+          "02:39",
+          "À toi de jouer"
+        ],
+        [
+          "03:01",
+          "Correction"
+        ],
+        [
+          "03:16",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "prix inconnus",
+        "résoudre un problème",
+        "nombre inconnu",
+        "comparer",
+        "ticket de caisse",
+        "primeur",
+        "marché",
+        "algèbre",
+        "nombres et calculs",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:02",
+          "question": "Un ananas coûte 4 euros. 1 ananas et 3 melons coûtent 13 euros. Combien coûtent les 3 melons ?",
+          "choix": [
+            "9 euros",
+            "17 euros",
+            "3 euros"
+          ],
+          "reponse": 0,
+          "explication": "On retire l'ananas : 13 − 4 = 9 euros pour les 3 melons. Un seul melon coûte 3 euros."
+        },
+        {
+          "t": "01:56",
+          "question": "Ticket 1 : 3 kiwis et 1 pomme, 5 euros. Ticket 2 : 3 kiwis et 3 pommes, 9 euros. Combien coûte une pomme ?",
+          "choix": [
+            "4 euros",
+            "3 euros",
+            "2 euros"
+          ],
+          "reponse": 2,
+          "explication": "Les 3 kiwis sont sur les deux tickets. Ce qui change : 2 pommes et 4 euros de plus. 4 ÷ 2 = 2 euros la pomme."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algebre-inconnues-short",
+      "pas_avant": "2028-04-20",
+      "notionId": "algebre_probleme",
+      "microId": "algebre_inconnues",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algebre-inconnues",
+      "fichier": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues-short.mp4",
+      "miniature": "6e/maths/algebre/02-inconnues/eleveai-maths-6e-algebre-inconnues-short-miniature.png",
+      "titre": "Un seul ticket : peut-on trouver les deux prix ? — 6e #Shorts",
+      "accroche": "Ti Margo a un ticket : 1 ananas et 1 melon, 7 euros. Il devine : l'ananas 5 euros, le melon 2 euros ! Hum… 4 et 3, ça fait aussi 7. Et 6 et 1 aussi !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 2 citrons et 1 mangue coûtent 7 euros. La mangue coûte 3 euros. Combien coûte un citron ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_inconnues&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #6e",
+      "tags": [
+        "prix inconnus",
+        "problème",
+        "ticket de caisse",
+        "fruits",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "algèbre",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "1 ananas et 1 melon coûtent 7 euros. Avec ce seul ticket, peut-on trouver chaque prix ?",
+          "choix": [
+            "oui : 5 € et 2 €",
+            "non, il faut une autre information",
+            "oui : 7 ÷ 2"
+          ],
+          "reponse": 1,
+          "explication": "5 et 2, 4 et 3, 6 et 1 : plusieurs prix marchent. Il faut une deuxième information, par exemple le prix de l'ananas."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algebre-motif",
+      "pas_avant": "2028-04-21",
+      "notionId": "algebre_probleme",
+      "microId": "algebre_motif",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif.mp4",
+      "miniature": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif-miniature.png",
+      "titre": "Un motif qui grandit : trouver la régularité — épisode 3 · Maths 6e",
+      "accroche": "Salomé est serveuse dans un restaurant. Pour un repas de groupe, elle met des tables carrées bout à bout : autour d'une seule table, 4 chaises.\n\nDans cette vidéo :\n• étape par étape : 1 table, 4 chaises ; 2 tables, 6 chaises ; 3 tables, 8 chaises\n• la régularité : à chaque table ajoutée, 2 chaises de plus\n• le tableau de Salomé, jusqu'à 5 tables et 12 chaises\n• le piège : pour 4 tables, ce n'est pas le double des 6 chaises de 2 tables\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : Salomé met 10 tables bout à bout : combien de chaises faut-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_motif&display=simple\n\n📐 Épisode 3 de la série Problèmes à nombres inconnus et motifs d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Salomé et ses tables"
+        ],
+        [
+          "00:19",
+          "Étape par étape"
+        ],
+        [
+          "00:30",
+          "La régularité"
+        ],
+        [
+          "00:40",
+          "Le tableau"
+        ],
+        [
+          "00:54",
+          "Question 1"
+        ],
+        [
+          "01:29",
+          "Attention au piège"
+        ],
+        [
+          "01:46",
+          "Question 2"
+        ],
+        [
+          "02:22",
+          "À toi de jouer"
+        ],
+        [
+          "02:37",
+          "Correction"
+        ],
+        [
+          "02:51",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "motif",
+        "suite de nombres",
+        "régularité",
+        "tableau",
+        "nombre inconnu",
+        "serveuse",
+        "restaurant",
+        "algèbre",
+        "nombres et calculs",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:54",
+          "question": "Un motif commence par 3, 7, 11… De combien augmente-t-il à chaque étape ?",
+          "choix": [
+            "de 3",
+            "de 7",
+            "de 4"
+          ],
+          "reponse": 2,
+          "explication": "7 − 3 = 4 et 11 − 7 = 4 : on ajoute 4 à chaque étape."
+        },
+        {
+          "t": "01:46",
+          "question": "Étape 1 : 5. On ajoute 3 à chaque étape. Combien vaut l'étape 4 ?",
+          "choix": [
+            "17",
+            "14",
+            "12"
+          ],
+          "reponse": 1,
+          "explication": "5, puis 8, puis 11, puis 14 : de l'étape 1 à l'étape 4, on ajoute 3 trois fois."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algebre-motif-short",
+      "pas_avant": "2028-04-21",
+      "notionId": "algebre_probleme",
+      "microId": "algebre_motif",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algebre-motif",
+      "fichier": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif-short.mp4",
+      "miniature": "6e/maths/algebre/03-motif/eleveai-maths-6e-algebre-motif-short-miniature.png",
+      "titre": "1 maison, 6 allumettes : combien pour 3 maisons ? — 6e #Shorts",
+      "accroche": "Ti Margo construit des maisons en allumettes : 1 maison, 6 allumettes ; 2 maisons collées, 11 allumettes. La nouvelle maison partage un mur avec sa voisine : elle ajoute 5 allumettes, pas 6.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : combien d'allumettes pour 4 maisons ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_motif&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #6e",
+      "tags": [
+        "motif",
+        "allumettes",
+        "régularité",
+        "suite",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "algèbre",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:17",
+          "question": "1 maison : 6 allumettes, puis 5 de plus par maison. Combien pour 3 maisons ?",
+          "choix": [
+            "16 allumettes",
+            "18 allumettes",
+            "15 allumettes"
+          ],
+          "reponse": 0,
+          "explication": "6, puis 11, puis 16 allumettes : le mur partagé ne compte qu'une fois."
+        }
+      ],
+      "centres": [
+        "jeux-defis",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-algebre-defi",
+      "pas_avant": "2028-04-22",
+      "notionId": "algebre_probleme",
+      "microId": "algebre_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi.mp4",
+      "miniature": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi-miniature.png",
+      "titre": "Défis : partager en parts, remonter un motif — épisode 4 · Maths 6e",
+      "accroche": "Timothée est chocolatier. Il répartit 60 chocolats dans 3 boîtes, et empile des étages de chocolats pour sa vitrine.\n\nDans cette vidéo :\n• le double, c'est 2 parts ; le triple, 3 parts : les 3 boîtes font 1 + 2 + 3 = 6 parts égales\n• 60 ÷ 6 = 10 : 10, 20 et 30 chocolats, et on vérifie\n• remonter un motif : 4, 7, 10, 13, c'est l'étape 4\n• le piège : le triple, ce n'est pas 3 parts en tout, la première boîte compte aussi\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : Timothée range 90 chocolats dans 3 boîtes : la boîte 2 a le double de la boîte 1, la boîte 3 a 30 chocolats de plus que la boîte 1. Combien dans chaque boîte ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_defi&display=simple\n\n📐 Épisode 4 de la série Problèmes à nombres inconnus et motifs d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Timothée et ses boîtes"
+        ],
+        [
+          "00:20",
+          "Compter les parts"
+        ],
+        [
+          "00:38",
+          "Le calcul"
+        ],
+        [
+          "00:55",
+          "Remonter un motif"
+        ],
+        [
+          "01:13",
+          "Question 1"
+        ],
+        [
+          "01:53",
+          "Attention au piège"
+        ],
+        [
+          "02:05",
+          "Question 2"
+        ],
+        [
+          "02:39",
+          "À toi de jouer"
+        ],
+        [
+          "03:02",
+          "Correction"
+        ],
+        [
+          "03:30",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "parts",
+        "double",
+        "triple",
+        "schéma en barres",
+        "motif",
+        "défi",
+        "chocolatier",
+        "algèbre",
+        "nombres et calculs",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:13",
+          "question": "Deux boîtes contiennent 40 chocolats. La seconde a le triple de la première. En combien de parts égales coupe-t-on 40 ?",
+          "choix": [
+            "en 3 parts",
+            "en 4 parts",
+            "en 2 parts"
+          ],
+          "reponse": 1,
+          "explication": "1 part pour la première, 3 pour la seconde : 4 parts. 40 ÷ 4 = 10 chocolats dans la première."
+        },
+        {
+          "t": "02:05",
+          "question": "Un motif : 5 à l'étape 1, puis 4 de plus à chaque étape. Quelle étape vaut 17 ?",
+          "choix": [
+            "l’étape 4",
+            "l’étape 3",
+            "l’étape 5"
+          ],
+          "reponse": 0,
+          "explication": "5, 9, 13, 17 : on a compté 4 étapes."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algebre-defi-short",
+      "pas_avant": "2028-04-22",
+      "notionId": "algebre_probleme",
+      "microId": "algebre_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algebre-defi",
+      "fichier": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi-short.mp4",
+      "miniature": "6e/maths/algebre/04-defi/eleveai-maths-6e-algebre-defi-short-miniature.png",
+      "titre": "60 chocolats, la grande boîte a le double : combien de parts ? — 6e #Shorts",
+      "accroche": "Ti Margo a 60 chocolats pour deux boîtes, et la grande a le double de la petite. Facile : 60 ÷ 2, 30 dans la petite ! Hum… et le double, 60, dans la grande : ça fait 90 ! Il n'en a que 60.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : 80 chocolats, et la grande boîte a le triple de la petite. Combien dans la petite ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algebre_probleme&microId=algebre_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algèbre #6e",
+      "tags": [
+        "double",
+        "parts",
+        "chocolats",
+        "défi",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "algèbre",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:24",
+          "question": "La grande boîte a le double de la petite. En combien de parts égales partage-t-on 60 ?",
+          "choix": [
+            "en 2 parts",
+            "en 4 parts",
+            "en 3 parts"
+          ],
+          "reponse": 2,
+          "explication": "1 part pour la petite, 2 pour la grande : 3 parts. 60 ÷ 3 = 20 chocolats dans la petite, 40 dans la grande."
+        }
+      ],
+      "centres": [
+        "cuisine",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algo-sequence",
+      "pas_avant": "2028-04-23",
+      "notionId": "algo_programmation",
+      "microId": "algo_sequence",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence.mp4",
+      "miniature": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence-miniature.png",
+      "titre": "Une suite d'instructions : l'ordre compte — épisode 1 · Maths 6e",
+      "accroche": "Capucine est pilote de ligne. Avant chaque vol, elle suit une liste d'instructions, de haut en bas, sans en sauter.\n\nDans cette vidéo :\n• une liste d'instructions : fermer les portes, démarrer les moteurs, rouler jusqu'à la piste, décoller\n• l'ordre compte : un programme fait les instructions une par une, dans l'ordre\n• le programme du lutin de Scratch : quand on clique sur le drapeau vert, avancer de 10 pas, dire Bonjour, avancer de 20 pas\n• le piège : les mêmes instructions dans un autre ordre donnent un autre résultat\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : le programme du lutin : avancer de 10 pas, avancer de 30 pas, dire Fini, avancer de 5 pas. Combien d'instructions, sans compter le drapeau ? Et de combien de pas avance-t-il en tout ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_sequence&display=simple\n\n📐 Épisode 1 de la série Algorithmique et programmation d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Capucine et sa liste"
+        ],
+        [
+          "00:33",
+          "L'ordre compte"
+        ],
+        [
+          "00:46",
+          "Le lutin sur l'écran"
+        ],
+        [
+          "01:00",
+          "Question 1"
+        ],
+        [
+          "01:38",
+          "Attention au piège"
+        ],
+        [
+          "01:50",
+          "Question 2"
+        ],
+        [
+          "02:26",
+          "À toi de jouer"
+        ],
+        [
+          "02:50",
+          "Correction"
+        ],
+        [
+          "03:02",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "algorithmique",
+        "programmation",
+        "suite d'instructions",
+        "Scratch",
+        "lutin",
+        "drapeau vert",
+        "pilote de ligne",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:00",
+          "question": "Instruction 1 : avancer. Instruction 2 : tourner. Instruction 3 : dire Bonjour. Quelle est la deuxième instruction ?",
+          "choix": [
+            "avancer",
+            "tourner",
+            "dire Bonjour"
+          ],
+          "reponse": 1,
+          "explication": "On lit dans l'ordre, de haut en bas : la deuxième instruction, c'est tourner."
+        },
+        {
+          "t": "01:50",
+          "question": "Drapeau vert : avancer de 10 pas, dire Bonjour, avancer de 20 pas. Que fait le lutin juste après avoir dit Bonjour ?",
+          "choix": [
+            "il avance de 10 pas",
+            "il s’arrête",
+            "il avance de 20 pas"
+          ],
+          "reponse": 2,
+          "explication": "Après dire Bonjour vient l'instruction suivante : avancer de 20 pas."
+        }
+      ],
+      "centres": [
+        "transports",
+        "technologie-ia"
+      ]
+    },
+    {
+      "id": "6e-algo-sequence-short",
+      "pas_avant": "2028-04-23",
+      "notionId": "algo_programmation",
+      "microId": "algo_sequence",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algo-sequence",
+      "fichier": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence-short.mp4",
+      "miniature": "6e/maths/algorithmique/01-sequence/eleveai-maths-6e-algo-sequence-short-miniature.png",
+      "titre": "Chaussettes ou chaussures : quel ordre ? — 6e #Shorts",
+      "accroche": "Ti Margo se prépare pour le match. Son programme : mettre les chaussures, puis mettre les chaussettes. Aïe… les chaussettes ne passent pas par-dessus les chaussures !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : avancer de 10 pas, puis avancer de 15 pas. De combien de pas le lutin avance-t-il en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_sequence&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #6e",
+      "tags": [
+        "programme",
+        "ordre des instructions",
+        "algorithmique",
+        "match",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:13",
+          "question": "Quel ordre est le bon ?",
+          "choix": [
+            "chaussettes, puis chaussures",
+            "chaussures, puis chaussettes",
+            "l’ordre ne compte pas"
+          ],
+          "reponse": 0,
+          "explication": "Les chaussettes d'abord, les chaussures ensuite : dans un programme, l'ordre des instructions compte."
+        }
+      ],
+      "centres": [
+        "sport",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algo-deplacement",
+      "pas_avant": "2028-04-24",
+      "notionId": "algo_programmation",
+      "microId": "algo_deplacement",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement.mp4",
+      "miniature": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement-miniature.png",
+      "titre": "Programmer un déplacement : avancer, tourner sur place — épisode 2 · Maths 6e",
+      "accroche": "Bilal est magasinier dans un grand entrepôt. Un petit robot transporte les colis sur un sol quadrillé, et Bilal lui écrit son trajet.\n\nDans cette vidéo :\n• avancer de 3 cases : le robot va tout droit, sans changer de direction\n• tourner à droite de 90° : il pivote sur place, d'un quart de tour ; du nord, il passe à l'est\n• le trajet du colis jusqu'à l'étagère : avancer, tourner, avancer\n• le piège : tourner de 90° ne fait pas avancer de 90 cases\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : le robot regarde vers le nord ; Bilal lui donne : tourner à droite de 90°, tourner à droite de 90°, avancer de 5 cases. Vers où va-t-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_deplacement&display=simple\n\n📐 Épisode 2 de la série Algorithmique et programmation d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Bilal et son robot"
+        ],
+        [
+          "00:20",
+          "Avancer, tourner sur place"
+        ],
+        [
+          "00:44",
+          "Un trajet jusqu'à l'étagère"
+        ],
+        [
+          "00:55",
+          "Question 1"
+        ],
+        [
+          "01:30",
+          "Attention au piège"
+        ],
+        [
+          "01:43",
+          "Question 2"
+        ],
+        [
+          "02:18",
+          "À toi de jouer"
+        ],
+        [
+          "02:40",
+          "Correction"
+        ],
+        [
+          "02:56",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "algorithmique",
+        "programmer un déplacement",
+        "avancer",
+        "tourner",
+        "quart de tour",
+        "nord est sud ouest",
+        "robot",
+        "magasinier",
+        "programmation",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:55",
+          "question": "Le robot regarde vers le nord. Il tourne à droite de 90°. Vers où regarde-t-il ?",
+          "choix": [
+            "vers le sud",
+            "vers l’ouest",
+            "vers l’est"
+          ],
+          "reponse": 2,
+          "explication": "Un quart de tour à droite : du nord, on passe à l'est."
+        },
+        {
+          "t": "01:43",
+          "question": "Le robot avance de 3 cases, puis de 4 cases, tout droit. De combien de cases a-t-il avancé ?",
+          "choix": [
+            "7 cases",
+            "12 cases",
+            "1 case"
+          ],
+          "reponse": 0,
+          "explication": "Dans la même direction, on ajoute : 3 + 4 = 7 cases."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "transports"
+      ]
+    },
+    {
+      "id": "6e-algo-deplacement-short",
+      "pas_avant": "2028-04-24",
+      "notionId": "algo_programmation",
+      "microId": "algo_deplacement",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algo-deplacement",
+      "fichier": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement-short.mp4",
+      "miniature": "6e/maths/algorithmique/02-deplacement/eleveai-maths-6e-algo-deplacement-short-miniature.png",
+      "titre": "Tourner ou avancer : que fait « tourner de 90° » ? — 6e #Shorts",
+      "accroche": "Le robot de Ti Margo regarde vers le nord. Ti Margo lui dit : tourner à droite de 90°. Il va avancer de 90 cases ! Hum… il a pivoté, mais il n'a pas bougé de sa case.\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : le robot regarde vers l'est et fait un demi-tour. Vers où regarde-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_deplacement&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #6e",
+      "tags": [
+        "tourner",
+        "quart de tour",
+        "robot",
+        "algorithmique",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:15",
+          "question": "Que fait : tourner à droite de 90° ?",
+          "choix": [
+            "il avance de 90 cases",
+            "il pivote d’un quart de tour, sur place",
+            "il recule d’une case"
+          ],
+          "reponse": 1,
+          "explication": "Tourner change seulement la direction. Pour bouger, il faut avancer."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algo-repetition",
+      "pas_avant": "2028-04-25",
+      "notionId": "algo_programmation",
+      "microId": "algo_repetition",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition.mp4",
+      "miniature": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition-miniature.png",
+      "titre": "La boucle répéter : faire plusieurs fois les mêmes instructions — épisode 3 · Maths 6e",
+      "accroche": "Apolline est pépiniériste : elle fait pousser de jeunes arbres. Son robot planteur sème des graines en ligne.\n\nDans cette vidéo :\n• sans boucle, il faut écrire 6 fois : planter une graine, avancer de 20 centimètres\n• avec une boucle : répéter 6 fois, et tout ce qui est dedans est fait 6 fois\n• on compte : 6 graines, et 6 × 20 = 120 centimètres\n• le piège : dans « répéter 5 fois », le bloc avancer est fait 5 fois, pas une seule\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : le robot d'Apolline fait : répéter 8 fois : planter une graine, avancer de 25 centimètres. Combien de graines plante-t-il ? De combien de centimètres avance-t-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_repetition&display=simple\n\n📐 Épisode 3 de la série Algorithmique et programmation d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Apolline et ses jeunes arbres"
+        ],
+        [
+          "00:16",
+          "Sans boucle, c'est long"
+        ],
+        [
+          "00:30",
+          "La boucle répéter"
+        ],
+        [
+          "00:50",
+          "Question 1"
+        ],
+        [
+          "01:19",
+          "Attention au piège"
+        ],
+        [
+          "01:31",
+          "Question 2"
+        ],
+        [
+          "02:03",
+          "À toi de jouer"
+        ],
+        [
+          "02:26",
+          "Correction"
+        ],
+        [
+          "02:36",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "algorithmique",
+        "boucle",
+        "répéter",
+        "répétition",
+        "programmation",
+        "robot",
+        "pépiniériste",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:50",
+          "question": "Répéter 4 fois : avancer de 10 pas. De combien de pas le lutin avance-t-il en tout ?",
+          "choix": [
+            "40 pas",
+            "14 pas",
+            "10 pas"
+          ],
+          "reponse": 0,
+          "explication": "4 × 10 = 40 pas."
+        },
+        {
+          "t": "01:31",
+          "question": "Répéter 3 fois : avancer de 5 pas, puis dire Hop. Combien de fois le lutin dit-il Hop ?",
+          "choix": [
+            "1 fois",
+            "3 fois",
+            "5 fois"
+          ],
+          "reponse": 1,
+          "explication": "Dire Hop est dans la boucle : il est fait 3 fois."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "technologie-ia"
+      ]
+    },
+    {
+      "id": "6e-algo-repetition-short",
+      "pas_avant": "2028-04-25",
+      "notionId": "algo_programmation",
+      "microId": "algo_repetition",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algo-repetition",
+      "fichier": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition-short.mp4",
+      "miniature": "6e/maths/algorithmique/03-repetition/eleveai-maths-6e-algo-repetition-short-miniature.png",
+      "titre": "Répéter 5 fois : combien de graines plantées ? — 6e #Shorts",
+      "accroche": "Le robot de Ti Margo doit planter 5 graines. Ti Margo écrit planter, avancer, planter, avancer… Pff, c'est long ! Et si on disait au robot de répéter ?\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : répéter 6 fois : avancer de 10 pas. De combien de pas le lutin avance-t-il ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_repetition&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #6e",
+      "tags": [
+        "boucle",
+        "répéter",
+        "robot",
+        "graines",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "algorithmique",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:14",
+          "question": "Répéter 5 fois : planter une graine, avancer de 10 centimètres. Combien de graines ?",
+          "choix": [
+            "1 graine",
+            "10 graines",
+            "5 graines"
+          ],
+          "reponse": 2,
+          "explication": "Tout ce qui est dans la boucle est fait 5 fois : 5 graines."
+        }
+      ],
+      "centres": [
+        "nature-ecologie",
+        "technologie-ia"
+      ]
+    },
+    {
+      "id": "6e-algo-lire",
+      "pas_avant": "2028-04-26",
+      "notionId": "algo_programmation",
+      "microId": "algo_lire_programme",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire.mp4",
+      "miniature": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire-miniature.png",
+      "titre": "Lire un programme et prévoir son résultat — épisode 4 · Maths 6e",
+      "accroche": "Basile est technicien : il répare et entretient des ascenseurs. Pour tester un ascenseur, il lui donne un programme, et prévoit d'abord où la cabine va s'arrêter.\n\nDans cette vidéo :\n• on suit le programme ligne par ligne : étage 0, monter de 4, descendre de 1, monter de 2\n• le tableau de Basile : 0, 4, 3, 5\n• lire une boucle : répéter 3 fois monter de 2 étages, on compte les tours : 2, 4, 6\n• le piège : on ne regarde pas seulement la dernière ligne\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : départ à l'étage 2 ; répéter 3 fois : monter de 4 étages, descendre de 2 étages. À quel étage arrive la cabine ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_lire_programme&display=simple\n\n📐 Épisode 4 de la série Algorithmique et programmation d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Basile et son ascenseur"
+        ],
+        [
+          "00:21",
+          "Suivre ligne par ligne"
+        ],
+        [
+          "00:46",
+          "Lire une boucle"
+        ],
+        [
+          "00:57",
+          "Question 1"
+        ],
+        [
+          "01:33",
+          "Attention au piège"
+        ],
+        [
+          "01:44",
+          "Question 2"
+        ],
+        [
+          "02:25",
+          "À toi de jouer"
+        ],
+        [
+          "02:45",
+          "Correction"
+        ],
+        [
+          "03:00",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "algorithmique",
+        "lire un programme",
+        "prévoir",
+        "boucle",
+        "ascenseur",
+        "technicien",
+        "programmation",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "00:57",
+          "question": "Départ : étage 0. Monter de 5 étages, puis descendre de 2 étages. À quel étage arrive la cabine ?",
+          "choix": [
+            "à l’étage 7",
+            "à l’étage 3",
+            "à l’étage 5"
+          ],
+          "reponse": 1,
+          "explication": "0 + 5 = 5, puis 5 − 2 = 3."
+        },
+        {
+          "t": "01:44",
+          "question": "Départ : étage 0. Répéter 2 fois : monter de 3 étages, descendre de 1 étage. À quel étage arrive la cabine ?",
+          "choix": [
+            "à l’étage 2",
+            "à l’étage 6",
+            "à l’étage 4"
+          ],
+          "reponse": 2,
+          "explication": "Tour 1 : 3, puis 2. Tour 2 : 5, puis 4. La cabine arrive à l'étage 4."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algo-lire-short",
+      "pas_avant": "2028-04-26",
+      "notionId": "algo_programmation",
+      "microId": "algo_lire_programme",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algo-lire",
+      "fichier": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire-short.mp4",
+      "miniature": "6e/maths/algorithmique/04-lire/eleveai-maths-6e-algo-lire-short-miniature.png",
+      "titre": "Monter, monter, descendre : à quel étage ? — 6e #Shorts",
+      "accroche": "Ti Margo part de l'étage 0. Le programme : monter de 3 étages, monter de 3 étages, descendre de 1 étage. Il lit la dernière ligne : il va descendre ! Hum… mais avant, la cabine est montée deux fois !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : départ à l'étage 0. Répéter 4 fois : monter de 2 étages. À quel étage arrive la cabine ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_lire_programme&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #6e",
+      "tags": [
+        "lire un programme",
+        "ascenseur",
+        "étages",
+        "algorithmique",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:17",
+          "question": "Départ : étage 0. Monter de 3, monter de 3, descendre de 1. Où s'arrête la cabine ?",
+          "choix": [
+            "à l’étage 5",
+            "à l’étage 1",
+            "à l’étage 7"
+          ],
+          "reponse": 0,
+          "explication": "3, puis 6, puis 5 : on suit toutes les lignes, dans l'ordre."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algo-figure",
+      "pas_avant": "2028-04-27",
+      "notionId": "algo_programmation",
+      "microId": "algo_figure",
+      "classe": "6e",
+      "ceinture": "verte",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure.mp4",
+      "miniature": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure-miniature.png",
+      "titre": "Tracer une figure avec un programme : le carré, le rectangle — épisode 5 · Maths 6e",
+      "accroche": "Héloïse est peintre en marquage au sol : elle trace les lignes des terrains de sport. Sa machine à peinture suit un programme.\n\nDans cette vidéo :\n• un carré de 5 mètres : répéter 4 fois : avancer de 5 mètres, tourner de 90°\n• pourquoi 4 fois : 4 côtés égaux ; pourquoi 90° : un angle droit à chaque coin\n• le rectangle de 8 mètres sur 3 mètres : répéter 2 fois, avec la longueur puis la largeur\n• le piège : avec répéter 3 fois seulement, la figure n'est pas fermée\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture verte.\nUn défi en fin de vidéo, avec sa correction : répéter 4 fois : avancer de 9 mètres, tourner de 90°. Quelle figure la machine trace-t-elle ? Et combien de mètres de ligne peint-elle ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_figure&display=simple\n\n📐 Épisode 5 de la série Algorithmique et programmation d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Héloïse et ses lignes"
+        ],
+        [
+          "00:18",
+          "Un carré avec une boucle"
+        ],
+        [
+          "00:33",
+          "Pourquoi 4 fois et 90°"
+        ],
+        [
+          "00:45",
+          "Le rectangle"
+        ],
+        [
+          "01:01",
+          "Question 1"
+        ],
+        [
+          "01:35",
+          "Attention au piège"
+        ],
+        [
+          "01:51",
+          "Question 2"
+        ],
+        [
+          "02:34",
+          "À toi de jouer"
+        ],
+        [
+          "02:55",
+          "Correction"
+        ],
+        [
+          "03:06",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "algorithmique",
+        "tracer une figure",
+        "carré",
+        "rectangle",
+        "boucle",
+        "angle droit",
+        "90 degrés",
+        "marquage au sol",
+        "programmation",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:01",
+          "question": "Répéter 4 fois : avancer de 50 pas, tourner de 90°. Quelle figure est tracée ?",
+          "choix": [
+            "un triangle",
+            "un losange sans angle droit",
+            "un carré"
+          ],
+          "reponse": 2,
+          "explication": "4 côtés de 50 pas, et un angle droit à chaque coin : c'est un carré."
+        },
+        {
+          "t": "01:51",
+          "question": "Héloïse veut un carré de 4 mètres de côté. Quel programme choisit-elle ?",
+          "choix": [
+            "répéter 4 fois : avancer de 4 m, tourner de 90°",
+            "répéter 4 fois : avancer de 4 m, tourner de 60°",
+            "répéter 3 fois : avancer de 4 m, tourner de 90°"
+          ],
+          "reponse": 0,
+          "explication": "4 côtés, et 90° pour les angles droits."
+        }
+      ],
+      "centres": [
+        "sport",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-algo-figure-short",
+      "pas_avant": "2028-04-27",
+      "notionId": "algo_programmation",
+      "microId": "algo_figure",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algo-figure",
+      "fichier": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure-short.mp4",
+      "miniature": "6e/maths/algorithmique/05-figure/eleveai-maths-6e-algo-figure-short-miniature.png",
+      "titre": "Pour un carré, de combien tourner à chaque coin ? — 6e #Shorts",
+      "accroche": "Ti Margo trace un carré avec sa machine à peinture : répéter 4 fois : avancer de 3 mètres, tourner de 60°. Oh… les lignes ne se referment pas. Ce n'est pas un carré !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : répéter 4 fois : avancer de 3 mètres, tourner de 90°. Combien de mètres de ligne sont peints ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_figure&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #6e",
+      "tags": [
+        "carré",
+        "angle droit",
+        "90 degrés",
+        "algorithmique",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:16",
+          "question": "Pour les coins d'un carré, de combien faut-il tourner ?",
+          "choix": [
+            "de 60°",
+            "de 90°",
+            "de 4°"
+          ],
+          "reponse": 1,
+          "explication": "Un carré a 4 angles droits : on tourne de 90° à chaque coin."
+        }
+      ],
+      "centres": [
+        "sport",
+        "art-design"
+      ]
+    },
+    {
+      "id": "6e-algo-defi",
+      "pas_avant": "2028-04-28",
+      "notionId": "algo_programmation",
+      "microId": "algo_defi",
+      "classe": "6e",
+      "ceinture": "bleue",
+      "serie": "Maths 6e",
+      "type": "longue",
+      "fichier": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi.mp4",
+      "miniature": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi-miniature.png",
+      "titre": "Défis d'algorithmique : boucles, directions, figures — épisode 6 · Maths 6e",
+      "accroche": "Elias travaille sur une machine de découpe laser : elle découpe des plaques de métal en suivant un programme. Avant de lancer, il vérifie tout.\n\nDans cette vidéo :\n• compter dans une boucle : répéter 3 fois avancer de 5 cm, puis avancer de 4 cm : 3 × 5 + 4 = 19 cm\n• deux quarts de tour à droite font un demi-tour : du nord, on regarde vers le sud\n• une boucle, un carré : 4 × 10 = 40 cm de découpe\n• le piège : ce qui est après la boucle n'est fait qu'une fois\n\n⏸ 2 questions-pauses : mets pause, et choisis !\nDessin animé, voix de synthèse.\n🥋 Ceinture bleue.\nUn défi en fin de vidéo, avec sa correction : Elias découpe 3 carrés ; pour chacun : répéter 4 fois : avancer de 10 cm, tourner de 90°. Combien de fois le bloc avancer est-il exécuté en tout ? Et combien de centimètres le laser découpe-t-il ?\n\nPour s'entraîner :\n• la série du coach sur cette compétence : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_defi&display=simple\n\n📐 Épisode 6 de la série Algorithmique et programmation d'EleveAI, en 6e.",
+      "chapitres": [
+        [
+          "00:00",
+          "Elias et la découpe laser"
+        ],
+        [
+          "00:20",
+          "Compter dans une boucle"
+        ],
+        [
+          "00:36",
+          "Deux quarts de tour"
+        ],
+        [
+          "00:49",
+          "Une boucle, un carré"
+        ],
+        [
+          "01:03",
+          "Question 1 et le piège"
+        ],
+        [
+          "01:52",
+          "Question 2"
+        ],
+        [
+          "02:30",
+          "À toi de jouer"
+        ],
+        [
+          "02:57",
+          "Correction"
+        ],
+        [
+          "03:10",
+          "Ce que tu as appris"
+        ]
+      ],
+      "tags": [
+        "algorithmique",
+        "boucle",
+        "défi",
+        "directions",
+        "demi-tour",
+        "carré",
+        "découpe laser",
+        "programmation",
+        "dessin animé",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI"
+      ],
+      "questions": [
+        {
+          "t": "01:03",
+          "question": "Répéter 2 fois : avancer de 6 centimètres. Puis avancer de 3 centimètres. De combien le laser avance-t-il en tout ?",
+          "choix": [
+            "15 cm",
+            "9 cm",
+            "18 cm"
+          ],
+          "reponse": 0,
+          "explication": "La boucle : 2 × 6 = 12. Puis 12 + 3 = 15 centimètres."
+        },
+        {
+          "t": "01:52",
+          "question": "Le laser regarde vers l'est. Il tourne deux fois à droite de 90°. Vers où regarde-t-il ?",
+          "choix": [
+            "vers le nord",
+            "vers l’ouest",
+            "vers le sud"
+          ],
+          "reponse": 1,
+          "explication": "Un quart de tour : le sud. Un deuxième : l'ouest. C'est un demi-tour."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "jeux-defis"
+      ]
+    },
+    {
+      "id": "6e-algo-defi-short",
+      "pas_avant": "2028-04-28",
+      "notionId": "algo_programmation",
+      "microId": "algo_defi",
+      "classe": "6e",
+      "ceinture": "blanche",
+      "serie": "Maths 6e",
+      "type": "short",
+      "renvoie_vers": "6e-algo-defi",
+      "fichier": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi-short.mp4",
+      "miniature": "6e/maths/algorithmique/06-defi/eleveai-maths-6e-algo-defi-short-miniature.png",
+      "titre": "Répéter 3 fois, puis avancer : combien en tout ? — 6e #Shorts",
+      "accroche": "Le programme de Ti Margo : répéter 3 fois : avancer de 5 centimètres. Puis avancer de 4 centimètres. Il compte : 5 + 4, 9 centimètres ! Hum… il a oublié quelque chose : les 5 centimètres sont dans la boucle !\n\nDessin animé, voix de synthèse.\n🥋 Ceinture blanche : la version 100 % visuelle.\n👉 À toi : répéter 4 fois : avancer de 3 centimètres. Puis avancer de 2 centimètres. De combien avance-t-on en tout ? Réponds en commentaire !\n\n▶️ L'épisode complet : {{LONGUE}}\n🎯 Le coach : https://www.eleveai.fr/coach/serie?classe=6e&matiere=maths&notion=algo_programmation&microId=algo_defi&display=simple\n\nFait à La Réunion 🌋 — Frédéric Lacoste\n\n#Shorts #maths #algorithmique #6e",
+      "tags": [
+        "boucle",
+        "répéter",
+        "défi",
+        "algorithmique",
+        "Ti Margo",
+        "dessin animé",
+        "ceinture blanche",
+        "maths",
+        "6e",
+        "collège",
+        "cycle 3",
+        "EleveAI",
+        "Shorts"
+      ],
+      "questions": [
+        {
+          "t": "00:20",
+          "question": "Répéter 3 fois : avancer de 5 centimètres. Puis avancer de 4 centimètres. Combien en tout ?",
+          "choix": [
+            "9 cm",
+            "27 cm",
+            "19 cm"
+          ],
+          "reponse": 2,
+          "explication": "3 × 5 = 15, puis 15 + 4 = 19 centimètres."
+        }
+      ],
+      "centres": [
+        "technologie-ia",
+        "jeux-defis"
+      ]
     }
   ]
 }

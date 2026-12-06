@@ -193,6 +193,14 @@ export const METIERS = {
   ebeniste: { f: "ébéniste", m: "ébéniste", centres: ["art-design"], etudes: "CAP", ligne: "fabrique des meubles en bois, d'après un plan." },
   joaillier: { f: "joaillière", m: "joaillier", centres: ["art-design"], etudes: "CAP", ligne: "taille des pierres précieuses et les monte sur des bijoux." },
   "illustrateur-bd": { f: "illustratrice de bandes dessinées", m: "illustrateur de bandes dessinées", centres: ["art-design"], etudes: "variable", ligne: "dessine les cases et les personnages d'une bande dessinée." },
+  primeur: { f: "primeur", m: "primeur", centres: ["cuisine"], etudes: "CAP", ligne: "vend des fruits et des légumes frais au marché ou en boutique." },
+  serveur: { f: "serveuse", m: "serveur", centres: ["cuisine"], etudes: "CAP", ligne: "dresse les tables, prend les commandes et sert les clients au restaurant." },
+  chocolatier: { f: "chocolatière", m: "chocolatier", centres: ["cuisine"], etudes: "CAP", ligne: "fabrique des chocolats et des confiseries." },
+  magasinier: { f: "magasinière", m: "magasinier", centres: ["transports", "technologie-ia"], etudes: "CAP", ligne: "range et prépare les colis d'un entrepôt, parfois avec des robots." },
+  pepinieriste: { f: "pépiniériste", m: "pépiniériste", centres: ["nature-ecologie"], etudes: "bac pro", ligne: "fait pousser de jeunes arbres et de jeunes plantes avant de les vendre." },
+  "technicien-ascensoriste": { f: "technicienne ascensoriste", m: "technicien ascensoriste", centres: ["technologie-ia"], etudes: "bac pro", ligne: "installe, répare et entretient les ascenseurs." },
+  "peintre-marquage-sol": { f: "peintre en marquage au sol", m: "peintre en marquage au sol", centres: ["transports", "sport"], etudes: "CAP", ligne: "trace les lignes des routes, des parkings et des terrains de sport." },
+  "operateur-decoupe-laser": { f: "opératrice de découpe laser", m: "opérateur de découpe laser", centres: ["technologie-ia"], etudes: "bac pro", ligne: "programme et surveille une machine qui découpe des plaques de métal au laser." },
 } satisfies Record<string, Metier>;
 
 export type MetierId = keyof typeof METIERS;

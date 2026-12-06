@@ -13,6 +13,13 @@ import { F, M, R, V, type LienMetier } from "./metiers-catalogue";
 
 export const METIERS_6E: Record<string, LienMetier[]> = {
   algo_programmation: [
+    // `V` sur six : série vidéo ALGORITHMIQUE 6e (lot 5 de « 6e fin », 06/12/2026), un métier par épisode.
+    F("pilote", "suit sa liste d'instructions avant le décollage, de haut en bas, sans en sauter.", V),
+    M("magasinier", "programme le trajet d'un robot à colis : avancer de 3 cases, tourner à droite de 90°.", V),
+    F("pepinieriste", "programme son robot planteur avec une boucle : 6 tours, 6 graines, une tous les 20 cm.", V),
+    M("technicien-ascensoriste", "prévoit l'étage où s'arrête la cabine en suivant le programme ligne par ligne.", V),
+    F("peintre-marquage-sol", "programme sa machine à peinture pour tracer un carré : 4 côtés, et 90° à chaque coin.", V),
+    M("operateur-decoupe-laser", "vérifie le programme de découpe : 3 fois 5 cm dans la boucle, puis 4 cm : 19 cm en tout.", V),
     F("game-designer", "écrit les boucles qui font avancer un personnage de 10 pas, puis tourner de 90°."),
     M("roboticien", "programme un robot aspirateur : « répéter 4 fois : avancer, tourner »."),
     F("developpeur", "teste son programme pas à pas pour trouver l'instruction qui bloque."),
@@ -58,6 +65,11 @@ export const METIERS_6E: Record<string, LienMetier[]> = {
     F("agriculteur", "plante des tomates sur les 2/5 de son champ de 1 000 m²."),
   ],
   algebre_probleme: [
+    // `V` sur quatre : série vidéo ALGÈBRE 6e (lot 5 de « 6e fin », 06/12/2026), un métier par épisode.
+    F("apiculteur", "partage sa récolte de miel entre deux ruches avec un schéma en barres : on retire l'écart, puis on partage.", V),
+    M("primeur", "retrouve le prix d'un citron avec deux tickets : 3 citrons de plus, 6 € de plus, donc 2 € le citron.", V),
+    F("serveur", "met des tables bout à bout pour un groupe : 2 chaises de plus à chaque table ajoutée.", V),
+    M("chocolatier", "range 60 chocolats dans 3 boîtes : 1 part, le double et le triple, 6 parts de 10 chocolats.", V),
     F("styliste", "répète un motif de 3 perles bleues et 2 blanches : combien de bleues pour 40 perles ?"),
     M("carreleur", "pose une frise noir-blanc-blanc : pour 15 carreaux noirs, combien de blancs ?"),
     F("commercant", "retrouve le prix d'un cahier quand 3 cahiers et un stylo à 2 € coûtent 11 €."),
