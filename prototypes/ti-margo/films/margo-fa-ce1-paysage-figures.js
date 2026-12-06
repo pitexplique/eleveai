@@ -61,6 +61,12 @@ function annaFa1PE(c,x,yBas,s=1,{T=0,bras=0}={}){ c.save(); c.translate(x,yBas);
   c.fillStyle='#212529'; c.beginPath(); c.arc(-20,-312,6,0,7); c.arc(20,-312,6,0,7); c.fill();
   c.strokeStyle='#5c3d1e'; c.lineWidth=4; c.beginPath(); c.arc(0,-284,14,.15*Math.PI,.85*Math.PI); c.stroke();
   c.restore(); }
+/* UNE SEULE étiquette sur deux lignes (comme etiquetteME : fond crème, bord gris), centrée en (x, y) */
+function etiquette2Fa1PE(c,l1,l2,x,y,taille,{fond='#fff9db',coul='#212529',bord='#868e96',z=1}={}){ if(z<=0) return;
+  const k=Math.min(1.15,z), t=taille*k; c.save(); c.font=`800 ${Math.round(t)}px "Segoe UI"`;
+  const w=Math.max(c.measureText(l1).width,c.measureText(l2).width)+t*.8, h=t*2.55;
+  c.fillStyle=fond; c.strokeStyle=bord; c.lineWidth=4; c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,t*.28); c.fill(); c.stroke();
+  c.fillStyle=coul; c.textAlign='center'; c.textBaseline='middle'; c.fillText(l1,x,y-t*.56); c.fillText(l2,x,y+t*.62); c.restore(); }
 /* Un gant de cuir qui tient le verre (main ronde + pouce) en (x, y), tourné de a radians */
 function gantFa1PE(c,x,y,a){ c.save(); c.translate(x,y); c.rotate(a); c.fillStyle='#d9480f'; c.strokeStyle='#a33706'; c.lineWidth=4;
   c.beginPath(); c.roundRect(-30,-34,60,68,22); c.fill(); c.stroke(); c.beginPath(); c.ellipse(26,-30,14,24,.6,0,7); c.fill(); c.stroke();
@@ -81,7 +87,7 @@ FILMS['figures']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:54px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:54px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;} #carte #cq[style*="64px"]{margin-bottom:30px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tAnna0=m0('Anna'), tMorceaux0=m0('morceaux'), tVitraux0=m0('vitraux'), tMorceau0=m0('morceau'), tForme0=m0('forme');
   const m1=(w,n=1)=>mot('01-quatre',w,n), tFig1=m1('figures'), tCercle1=m1('cercle'), tCarre1=m1('carré'), tRect1=m1('rectangle'), tTri1=m1('triangle');
@@ -159,7 +165,7 @@ FILMS['figures']=function(outils){
       noms.forEach(([t,s,x])=>{ if(T>=t) ecrire(c,s,x,450,48*(cotes?1:zoom(T,t,.4)),'#212529'); });
       if(cotes){ if(T>=tTrois2) etiquetteME(c,'3 côtés',915,525,42,{z:zoom(T,tTrois2,.45),coul:BLEU});
         if(T>=tQuatre2){ etiquetteME(c,'4 côtés',350,525,42,{z:zoom(T,tQuatre2,.45),coul:BLEU}); etiquetteME(c,'4 côtés',630,525,42,{z:zoom(T,tQuatre2,.45),coul:BLEU}); }
-        if(T>=tAucun2){ etiquetteME(c,'aucun',105,520,38,{z:zoom(T,tAucun2,.45),coul:ROSE}); etiquetteME(c,'côté droit',105,580,38,{z:zoom(T,tAucun2,.45),coul:ROSE}); } }
+        if(T>=tAucun2) etiquette2Fa1PE(c,'aucun','côté droit',110,545,34,{z:zoom(T,tAucun2,.45),coul:ROSE}); }
       tab.maj(); return; }
 
     /* l'accroche : l'atelier, Anna, le vitrail sur l'établi */

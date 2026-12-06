@@ -92,7 +92,7 @@ FILMS['triangle-rectangle']=function(outils){
 
   poserClasse(); const tab=cadrePaysageE();
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:60px!important;min-height:84px;} #carte .q{font-size:48px!important;line-height:1.1;} #carte #cq[style*="64px"]{margin-bottom:30px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tGasp0=m0('Gaspard'), tVoiles0=m0('voiles'), tCoud0=m0('coud'), tBeauc0=m0('Beaucoup'), tTri0=m0('triangles');
   const m1=(w,n=1)=>mot('01-coin',w,n), tCoin1=m1('coin'), tFeuille1=m1('feuille'), tAngle1=m1('angle');
@@ -115,28 +115,29 @@ FILMS['triangle-rectangle']=function(outils){
         ecrire(c,'triangle rectangle',450,250,56*zoom(T,tTriA-.2,.4),JAUNE,'left'); }
       if(T>=tTroisA) ecrire(c,'3 côtés',450,350,52*zoom(T,tTroisA,.4),BLANC,'left');
       if(T>=tUnA) ecrire(c,'1 angle droit',450,430,52*zoom(T,tUnA,.4),CRAIE.r1,'left');
-      if(T>=tVerifA) ecrire(c,`je vérifie avec l'équerre`,450,540,40*zoom(T,tVerifA,.4),BLANC,'left');
+      if(T>=tVerifA) ecrire(c,`je vérifie avec l'équerre`,450,530,52*zoom(T,tVerifA,.4),BLANC,'left');
       if(T>=tCoinA-.2) equerreFA(c,70,610,{a:0,sens:1,L1:200,L2:150,z:zoom(T,tCoinA-.2,.45),lueurCoin:1});
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : combien d'angles droits ? une voile triangle rectangle */
-      fondFa2PE(c); const enR=T>=r2, P=[[80,120],[80,620],[470,620]];
+      fondFa2PE(c); const enR=T>=r2, P=[[80,100],[80,600],[470,600]];
       voileFa2PE(c,P,{lueurSommets:{1:enR&&T>=tUn2r?1:0},lueurCotes:enR&&T>=tUn2r&&T<tCoins2r?{0:.8,1:.8}:{}});
       if(enR&&T>=tCoins2r){ arcPointuFa2PE(c,P[0],P[1],P[2]); arcPointuFa2PE(c,P[2],P[0],P[1]); figureFA(c,P,{coul:null,trait:'#c2410c',lw:9,lueurSommets:{1:1}}); }
-      if(enR&&T>=tUn2r) etiquetteME(c,'1 angle droit',320,190,46,{z:zoom(T,tUn2r,.45),coul:ROSE,lueur:T<tCoins2r?1:0});
+      if(enR&&T>=tUn2r) etiquetteME(c,'1 angle droit',262,666,44,{z:zoom(T,tUn2r,.45),coul:ROSE,lueur:T<tCoins2r?1:0});
       if(!enR&&T>=tComb) rondNombreE(c,'?',340,230,54,{z:zoom(T,tComb,.5),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : A pointue, B plate, C triangle rectangle penché */
       fondFa2PE(c); const enR=T>=r1;
-      const PA=[[110,30],[40,270],[180,270]], PB=[[255,270],[495,270],[345,195]], PC=triRectPtsFA(150,585,300,215,20);
+      /* trois voiles GRANDES : A haute et pointue, B large au coin très ouvert (penchée), C le triangle rectangle penché */
+      const PA=[[52,20],[-48,300],[152,300]], PB=[[198,282],[492,187],[296,141]], PC=triRectPtsFA(150,615,300,215,20);
       voileFa2PE(c,PA); voileFa2PE(c,PB); voileFa2PE(c,PC,{lueurSommets:{0:enR&&T>=tColle1r?1:0}});
-      lettreFa2PE(c,'A',110,320,{ok:0}); lettreFa2PE(c,'B',375,320,{ok:0}); lettreFa2PE(c,'C',300,655,{ok:enR&&T>=tC1r?1:0});
+      lettreFa2PE(c,'A',52,345,{ok:0}); lettreFa2PE(c,'B',346,305,{ok:0}); lettreFa2PE(c,'C',305,685,{ok:enR&&T>=tC1r?1:0});
       if(enR&&T>=tEq1r-.2) equerreFA(c,PC[0][0],PC[0][1],{a:20,sens:1,L1:200,L2:150,z:zoom(T,tEq1r-.2,.45),lueurCoin:T>=tColle1r?1:0});
-      if(enR&&T>=tColle1r) marqueFA(c,60,560,true,{s:56,u:entreE(T,tColle1r,tColle1r+.5)});
-      if(enR&&T>=tA1r) marqueFA(c,112,200,false,{s:50,u:entreE(T,tA1r,tA1r+.4)});
-      if(enR&&T>=tB1r) marqueFA(c,365,243,false,{s:50,u:entreE(T,tB1r,tB1r+.4)});
-      if(!enR&&T>=tQuelle) rondNombreE(c,'?',450,620,46,{z:zoom(T,tQuelle,.5),coul:ORANGE});
+      if(enR&&T>=tColle1r) marqueFA(c,60,590,true,{s:56,u:entreE(T,tColle1r,tColle1r+.5)});
+      if(enR&&T>=tA1r) marqueFA(c,52,215,false,{s:50,u:entreE(T,tA1r,tA1r+.4)});
+      if(enR&&T>=tB1r) marqueFA(c,329,212,false,{s:50,u:entreE(T,tB1r,tB1r+.4)});
+      if(!enR&&T>=tQuelle) rondNombreE(c,'?',455,645,46,{z:zoom(T,tQuelle,.5),coul:ORANGE});
       tab.maj(); return; }
 
     if(T>=us){ /* un seul angle droit : 3 côtés, 1 angle droit ; l'équerre ne colle pas dans les deux autres coins */
@@ -189,7 +190,7 @@ FILMS['triangle-rectangle']=function(outils){
   qb.jusque('Mets'); const pause2=[qb('Mets pause,'),qb(`et choisis${NBSP}!`)];
   const tqa=(w,n=1)=>mot('04-question',w,n)-q1, tqb=(w,n=1)=>mot('05-question',w,n)-q2;
   const svgTri=pts=>`<svg width="190" height="96" viewBox="0 0 190 96" style="vertical-align:middle"><polygon points="${pts}" fill="#ffa94d" stroke="#c2410c" stroke-width="6" stroke-linejoin="round"/></svg>`;
-  const svgA=svgTri('95,6 66,90 124,90'), svgB=svgTri('10,88 180,88 74,46'), svgC=svgTri('62,90 168,52 32,8');
+  const svgA=svgTri('95,6 66,90 124,90'), svgB=svgTri('10,89 180,34 67,7'), svgC=svgTri('62,90 168,52 32,8');
   const ra=dit('04b-reponse'); ra('Réponse C !'); const rb=dit('05b-reponse'); rb('Réponse A !');
   const questions=[
     { qc:'04-question',rc:'04b-reponse',finR:fin('04b-reponse')+.8,cpt:fin('04-question')+.1,rebours:8,bonne:2,tBon:tC1r-r1,

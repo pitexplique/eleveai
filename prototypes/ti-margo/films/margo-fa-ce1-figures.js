@@ -55,7 +55,7 @@ FILMS['figures']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} #carte #cq[style*="64px"]{margin-bottom:22px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tHeure0=m0("l'heure"), tGouter0=m0('goûter'), tSoeur0=m0('sœur'), tCarre0=m0('carré');
   const mq=(w,n=1)=>mot('01-question',w,n), tLequelQ=mq('Lequel'), tAQ=mq('A'), tBQ=mq('B'), tCQ=mq('C');
@@ -74,7 +74,7 @@ FILMS['figures']=function(outils){
       c.fillStyle=om; c.fillRect(470,490,520,24); c.beginPath(); c.ellipse(730,474,170,34,0,0,7); c.fill(); /* la table et l'assiette */
       c.fillStyle='#495057'; c.beginPath(); c.ellipse(730,470,110,20,0,0,7); c.fill();
       c.fillStyle=om; c.beginPath(); c.ellipse(420,650,250,50,0,0,7); c.fill(); /* le tapis rond */
-      if(T>=tToiC) ecrire(c,`À toi${NBSP}!`,200,70,68*zoom(T,tToiC,.4),'#ffd43b');
+      if(T>=tToiC) etiquetteME(c,`À toi${NBSP}!`,180,66,56,{z:zoom(T,tToiC,.45),coul:ORANGE});
       if(T>=tRondC) etiquetteME(c,'un objet rond',730,150,58,{z:zoom(T,tRondC,.45),coul:BLEU});
       if(T>=tChezC) rondNombreE(c,'?',730,320,62,{z:zoom(T,tChezC,.5),coul:ORANGE});
       tab.maj(); return; }

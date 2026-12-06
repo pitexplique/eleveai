@@ -92,7 +92,7 @@ FILMS['decrire']=function(outils){
   let ZM='n'; const effE=tab.effacer; tab.effacer=()=>{ effE(); const c=tab.c;
     if(ZM==='q'){ c.translate(-110,-70); c.scale(1.2,1.2); } else if(ZM==='n'){ c.translate(-106,-76); c.scale(1.2,1.2); } else { c.translate(-79,-85); c.scale(1.15,1.15); } };
   outils.panneau.style.display='none'; cssCartes();
-  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:54px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#carte .choix{font-size:54px!important;min-height:84px;} #carte .q{font-size:46px!important;line-height:1.1;} #carte #cq[style*="64px"]{margin-bottom:30px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tNoemie0=m0('Noémie'), tCerfs0=m0('cerfs-volants'), tClients0=m0('clients'), tForme0=m0('forme');
   const m1=(w,n=1)=>mot('01-cote',w,n), tCote1=m1('côté'), tDroits1=m1('droits');
@@ -107,9 +107,9 @@ FILMS['decrire']=function(outils){
   const finTitre=tNoemie0-.08;
   const ORANGE='#e67700', ROSE='#c2255c', BLEU='#1c7ed6', VERT='#2b8a3e';
   /* le grand cerf-volant en triangle (01 → 03) : A en bas à gauche, B en bas à droite, C en haut ; côté 0 = AB, 1 = BC, 2 = CA */
-  const TRI=[[250,560],[730,560],[490,130]], [TGX,TGY]=centreFA(TRI);
+  const TRI=[[270,590],[710,590],[490,172]], [TGX,TGY]=centreFA(TRI);
   /* Q1 : le cerf-volant en pointe de flèche (pointe en haut, ailes, coin rentrant en bas) */
-  const FLE=[[265,120],[450,490],[265,390],[80,490]], [FGX,FGY]=centreFA(FLE);
+  const FLE=[[265,160],[450,528],[265,428],[80,528]], [FGX,FGY]=centreFA(FLE);
   const unAUn=(T,t,n,dt=.22)=>{ const o={}; for(let i=0;i<n;i++){ const ti=t+i*dt; if(T>=ti) o[i]=Math.min(1,entreE(T,ti,ti+.2)); } return o; };
   const grand=(c,T,o={})=>cerfFa3PE(c,TRI,{coul:'#ff8787',trait:'#a51d1d',lw:11,taille:48,ecart:54,...o});
 
@@ -124,10 +124,10 @@ FILMS['decrire']=function(outils){
       atelierFa3PE(c,{etabli:false,deco:false}); const enR=T>=r2;
       if(!enR){
         if(T>=tCliente2-.3) clienteFa3PE(c,105,665,1.3);
-        if(T>=tQuatreQ2-.2){ const z=zoom(T,tQuatreQ2-.2,.4); bulleE(c,345,200,320,230,185,300,'',40,z);
-          if(T>=tQuatreQ2) ecrire(c,`4 côtés${NBSP}:`,345,135,44*zoom(T,tQuatreQ2,.4),'#212529');
-          if(T>=tLongsQ2) ecrire(c,'2 longs',345,200,44*zoom(T,tLongsQ2,.4),BLEU);
-          if(T>=tCourtsQ2) ecrire(c,'et 2 courts',345,265,44*zoom(T,tCourtsQ2,.4),ORANGE); }
+        if(T>=tQuatreQ2-.2){ const z=Math.min(1.03,zoom(T,tQuatreQ2-.2,.4)); bulleE(c,345,200,370,236,185,300,'',40,z);
+          if(T>=tQuatreQ2) ecrire(c,`4 côtés${NBSP}:`,345,140,42*zoom(T,tQuatreQ2,.2),'#212529');
+          if(T>=tLongsQ2) ecrire(c,'2 longs',345,200,42*zoom(T,tLongsQ2,.2),BLEU);
+          if(T>=tCourtsQ2) ecrire(c,'et 2 courts',345,260,42*zoom(T,tCourtsQ2,.2),ORANGE); }
         if(T>=tQuelleQ2) rondNombreE(c,'?',345,430,50,{z:zoom(T,tQuelleQ2,.5),coul:ORANGE});
         tab.maj(); return; }
       const RE=rectPtsFA(80,120,170,300), lr={};
@@ -150,7 +150,7 @@ FILMS['decrire']=function(outils){
       cerfFa3PE(c,FLE,{coul:'#ffd43b',trait:'#e67700',lw:10,lueurSommets:lu,numSommets:nu,sommets:enR&&T>=tUn1,taille:46,ecart:50,z:zoom(T,q1+.2,.4)});
       if(!enR&&T>=tCombienQ1) rondNombreE(c,'?',470,110,40,{z:zoom(T,tCombienQ1,.5),coul:ORANGE});
       if(enR&&T>=tJe1&&T<tQuatreB1){ const p=surTourFa3PE(FLE,T,ts); doigtFa3PE(c,p[0],p[1],Math.atan2(p[1]-FGY,p[0]-FGX),{s:.85,z:zoom(T,tJe1,.4)}); }
-      if(enR&&T>=tQuatreB1) etiquetteME(c,'4 sommets',265,600,48,{z:zoom(T,tQuatreB1,.45),coul:ROSE});
+      if(enR&&T>=tQuatreB1) etiquetteME(c,'4 sommets',265,618,46,{z:zoom(T,tQuatreB1,.45),coul:ROSE});
       tab.maj(); return; }
 
     if(T>=co){ /* le grand cerf-volant en triangle : un côté, un sommet, puis le tour */
@@ -172,7 +172,7 @@ FILMS['decrire']=function(outils){
       else if(T<to){
         if(T>=tSommet2) etiquetteME(c,'un sommet',800,110,48,{z:zoom(T,tSommet2,.45),coul:ROSE});
         if(T>=tCoin2) etiquetteME(c,'un coin',800,182,44,{z:zoom(T,tCoin2,.45),coul:ROSE});
-        if(T>=tPoint2){ const p=1+.5*Math.max(0,Math.sin(entreE(T,tPoint2,tPoint2+.6)*Math.PI)); c.fillStyle='#c92a2a'; c.beginPath(); c.arc(490,130,13*p,0,7); c.fill();
+        if(T>=tPoint2){ const p=1+.5*Math.max(0,Math.sin(entreE(T,tPoint2,tPoint2+.6)*Math.PI)); c.fillStyle='#c92a2a'; c.beginPath(); c.arc(TRI[2][0],TRI[2][1],13*p,0,7); c.fill();
           etiquetteME(c,'un point',200,120,46,{z:zoom(T,tPoint2,.45),coul:'#c92a2a'}); }
         if(T>=tTrait2){ etiquetteME(c,'pas un trait',200,195,42,{z:zoom(T,tTrait2,.45),coul:'#495057'}); marqueFA(c,40,195,false,{s:44,u:entreE(T,tTrait2,tTrait2+.4)}); } }
       else {

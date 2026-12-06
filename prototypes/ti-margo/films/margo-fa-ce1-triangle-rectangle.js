@@ -28,18 +28,22 @@ function sandwichFa2E(c,pts,o={}){ const n=pts.length, [gx,gy]=centreFA(pts);
   c.save(); c.beginPath(); c.moveTo(...pts[0]); for(let i=1;i<n;i++) c.lineTo(...pts[i]); c.closePath(); c.clip();
   c.fillStyle='rgba(168,102,43,.28)'; for(let k=0;k<60;k++){ const x=gx-200+(k*97)%400, y=gy-200+(k*61)%400; c.beginPath(); c.ellipse(x,y,5,3,k,0,7); c.fill(); }
   c.restore(); return R; }
-/* Le couteau (vu d'en haut) : la pointe en (x, y), la lame vers le haut-gauche (direction du coin à l'autre), le manche, la main et la manche de papa */
-function couteauFa2E(c,x,y){ const ux=Math.SQRT1_2, uy=Math.SQRT1_2, P=d=>[x-ux*d,y-uy*d], nx=-uy, ny=ux;
-  const B=P(230), lame=[[x,y],[B[0]+nx*24,B[1]+ny*24],B];
+/* Le couteau (vu d'en haut) : la pointe en (x, y), la lame vers la GAUCHE un peu en haut (20°), le manche, et la MAIN de papa qui le tient ;
+   sa manche bleue à carreaux sort par le bord gauche du tableau (le couteau, lui, est entier) */
+function couteauFa2E(c,x,y){ const a=20*Math.PI/180, ux=Math.cos(a), uy=Math.sin(a), P=d=>[x-ux*d,y-uy*d], nx=-uy, ny=ux;
+  const B=P(170), lame=[[x,y],[B[0]+nx*26,B[1]+ny*26],B];
   c.fillStyle='rgba(0,0,0,.15)'; c.beginPath(); c.moveTo(x+8,y+10); c.lineTo(lame[1][0]+8,lame[1][1]+10); c.lineTo(lame[2][0]+8,lame[2][1]+10); c.closePath(); c.fill();
   c.fillStyle='#e9ecef'; c.strokeStyle='#868e96'; c.lineWidth=3; c.beginPath(); c.moveTo(...lame[0]); c.lineTo(...lame[1]); c.lineTo(...lame[2]); c.closePath(); c.fill(); c.stroke();
-  const m1=P(226), m2=P(370); c.strokeStyle='#5c3d1e'; c.lineWidth=30; c.lineCap='round'; c.beginPath(); c.moveTo(...m1); c.lineTo(...m2); c.stroke();
-  c.fillStyle='#adb5bd'; for(const d of [260,330]){ const p=P(d); c.beginPath(); c.arc(p[0],p[1],5,0,7); c.fill(); }
-  // la manche bleue à carreaux de papa, qui sort du bord du tableau, puis sa main sur le manche
-  const h=P(345); c.strokeStyle='#1c7ed6'; c.lineWidth=84; c.lineCap='butt'; c.beginPath(); c.moveTo(...P(392)); c.lineTo(...P(1100)); c.stroke();
-  c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=6; for(let d=420;d<1100;d+=36){ const p=P(d); c.beginPath(); c.moveTo(p[0]+nx*40,p[1]+ny*40); c.lineTo(p[0]-nx*40,p[1]-ny*40); c.stroke(); }
-  c.fillStyle='#e8b088'; c.strokeStyle='#c98a5e'; c.lineWidth=3; c.beginPath(); c.ellipse(h[0],h[1],46,34,Math.PI/4,0,7); c.fill(); c.stroke();
-  c.strokeStyle='#c98a5e'; c.lineWidth=3; for(const k of [-14,0,14]){ c.beginPath(); c.moveTo(h[0]+nx*k+ux*14,h[1]+ny*k+uy*14); c.lineTo(h[0]+nx*k+ux*30,h[1]+ny*k+uy*30); c.stroke(); } }
+  const m1=P(166), m2=P(290); c.strokeStyle='#5c3d1e'; c.lineWidth=28; c.lineCap='round'; c.beginPath(); c.moveTo(...m1); c.lineTo(...m2); c.stroke();
+  c.fillStyle='#adb5bd'; for(const d of [195,265]){ const p=P(d); c.beginPath(); c.arc(p[0],p[1],5,0,7); c.fill(); }
+  // la manche de papa : elle part de la main et file vers la gauche, hors du tableau
+  const h=P(232); c.strokeStyle='#1c7ed6'; c.lineWidth=78; c.lineCap='butt'; c.beginPath(); c.moveTo(...P(262)); c.lineTo(...P(1300)); c.stroke();
+  c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=6; for(let d=290;d<1300;d+=36){ const p=P(d); c.beginPath(); c.moveTo(p[0]+nx*36,p[1]+ny*36); c.lineTo(p[0]-nx*36,p[1]-ny*36); c.stroke(); }
+  c.fillStyle='#1864ab'; const q=P(262); c.save(); c.translate(...q); c.rotate(a); c.fillRect(-10,-42,20,84); c.restore();
+  // la main qui serre le manche : la paume, les doigts repliés par-dessus, le pouce
+  c.fillStyle='#e8b088'; c.strokeStyle='#c98a5e'; c.lineWidth=3; c.beginPath(); c.ellipse(h[0],h[1],48,36,a,0,7); c.fill(); c.stroke();
+  for(const k of [-21,-7,7,21]){ const p=[h[0]+ux*k+nx*20,h[1]+uy*k+ny*20]; c.beginPath(); c.ellipse(p[0],p[1],10,15,a,0,7); c.fill(); c.stroke(); }
+  const pc=[h[0]+ux*30-nx*18,h[1]+uy*30-ny*18]; c.beginPath(); c.ellipse(pc[0],pc[1],22,11,a,0,7); c.fill(); c.stroke(); }
 
 FILMS['triangle-rectangle']=function(outils){
   const NBSP=' ';
@@ -51,7 +55,7 @@ FILMS['triangle-rectangle']=function(outils){
 
   poserClasse(); const tab=poserTableau({L:4.4,H:3,x:0,y:4.55});
   outils.panneau.style.display='none'; cssCartes(); carteCoteE(); finShortE();
-  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{min-height:96px;} #carte.repFa2 .q{font-size:40px!important;}'; document.head.append(css);
+  const css=document.createElement('style'); css.textContent='#titre{font-size:60px;} #carte .choix{font-size:44px!important;line-height:1.08;min-height:112px;} #carte #cq[style*="64px"]{margin-bottom:22px!important;} #carte.repFa2 .q{font-size:40px!important;}'; document.head.append(css);
 
   const m0=(w,n=1)=>mot('00-accroche',w,n), tPapa0=m0('Papa'), tCarre0=m0('carré'), tDun0=m0("d'un"), tAutre0=m0("l'autre");
   const mq=(w,n=1)=>mot('01-question',w,n), tMorceaux=mq('morceaux');
