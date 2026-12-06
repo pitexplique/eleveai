@@ -433,8 +433,18 @@ class LyceeBase(ExpBase):
         self.play(FadeIn(tit, shift=DOWN * 0.15), Create(trait), run_time=0.7)
         rangs = VGroup()
         for ext, contenu in points:
-            corps = contenu if isinstance(contenu, Mobject) else VGroup(
-                *[self.t(s, fs) for s in contenu.split("\n")]).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+            if isinstance(contenu, Mobject):
+                corps = contenu
+            else:
+                morceaux = contenu.split("\n")
+                corps = VGroup(*[self.t(s, fs) for s in morceaux]).arrange(DOWN, aligned_edge=LEFT, buff=0.1)
+                # interligne CONSTANT (ligne de base à ligne de base) : sans cela, une ligne sans jambage
+                # se rapproche de la suivante. Ligne de base = bas du premier glyphe (s'il n'a pas de jambage).
+                if len(morceaux) > 1 and not any(s[:1] in "gjpqyç(«,;" for s in morceaux):
+                    pas = self.t("Éj", fs).height + 0.1
+                    base = corps[0][0].get_bottom()[1]
+                    for i, l in enumerate(corps):
+                        l.shift(UP * (base - i * pas - l[0].get_bottom()[1]))
             rangs.add(VGroup(self.coche(VERT_L), corps).arrange(RIGHT, buff=0.3, aligned_edge=UP))
         rangs.arrange(DOWN, aligned_edge=LEFT, buff=0.42)
         if rangs.width > 11.0:

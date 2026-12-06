@@ -149,7 +149,7 @@ class IntegraleReglesTerminale(LyceeBase):
     # ── 02 ─────────────────────────────────────────────────────────────────
     def ecran_chasles(self):
         self.nouvel_ecran("02-chasles")
-        g, ax, noms = self.repere_debit((-5.8, -0.45), (1.2, 2.6), buff_t=0.62)
+        g, ax, noms = self.repere_debit((-5.8, -0.25), (1.2, 2.8), buff_t=0.62)
         c = g.courbe(debit, 0, 5.5, ENCRE, 5)
         self.add(ax, noms, c)
         tit = self.col(Text("La relation de Chasles", font_size=32, color=ENCRE, weight=BOLD), 2.05)
@@ -336,7 +336,7 @@ class IntegraleReglesTerminale(LyceeBase):
         n1 = self.F("1", fs=28, color=EAU).next_to(g.G(0, 1), LEFT, buff=0.1)
         self.montrer(("0 et 1", l1[0]), ("exponentielle de x au carré reste", l1[2]), ("reste entre 1", VGroup(l1[1], bas, n1)), ("e. L'intervalle", VGroup(l1[3], haut, ne)))
         self.bring_to_front(c)
-        l2 = self.gauche(self.t("Longueur de l'intervalle : 1", 32), 0.9, x)
+        l2 = self.gauche(self.t("Longueur de l'intervalle : 1", 32), 0.8, x)
         self.montrer(*self.morceaux(l2, [("L'intervalle a pour", "Longueur de l'intervalle :"), ("longueur 1", "1")]))
         l3 = self.gauche(self.F(r"1\leqslant", r"\int_0^1", r"\mathrm{e}^{x^2}\,\mathrm{d}x", r"\leqslant \mathrm{e}", fs=46), -0.75, x)
         s, b0, b1 = bornes(l3[1])
@@ -423,7 +423,7 @@ class IntegraleReglesTerminale(LyceeBase):
 
         # 07 : l'intégrale garde l'ordre
         q1, q2, q3 = gras("Sur", 36),self.F(r"[0\,;", "2]", fs=40), self.F("f(x)", r"\leqslant g(x)", fs=40)
-        self.sur_ligne(q1, q2, q3, buff=0.22)
+        self.sur_ligne(q1, (q2, q2[0][1]), q3, buff=0.22)
         q3.shift(RIGHT * 0.2)
         ligne1 = self.dits(["Sur l'intervalle", "de 0", "0 à 2", "f de x", "inférieur ou égal"], [q1, q2[0], q2[1], q3[0], q3[1]])
         g = self.graphe7()
@@ -442,7 +442,7 @@ class IntegraleReglesTerminale(LyceeBase):
 
         # 10 : encadrer sur [1 ; 4]
         r1, r2, r3 = gras("Sur", 36),self.F(r"[1\,;", "4]", fs=40), self.F(r"2\leqslant", "f(x)", r"\leqslant 3", fs=40)
-        self.sur_ligne(r1, r2, r3, buff=0.22)
+        self.sur_ligne(r1, (r2, r2[0][1]), r3, buff=0.22)
         r3.shift(RIGHT * 0.2)
         ligne1 = self.dits(["Sur l'intervalle", "de 1", "1 à 4", "f de x", "reste entre 2", "et 3. L'intégrale"], [r1, r2[0], r2[1], r3[1], r3[0], r3[2]])
         m4, p4 = self.q_int(1, 4, r"\ \text{est…}", fs=40)
