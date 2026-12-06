@@ -341,7 +341,13 @@ class LimDefi(EcransLim):
                   (2, "les LIMITES aux bornes du domaine :\n"
                       "à chaque bout, on calcule",
                    "à chaque bout, on calcule"),
-                  (3, "les ASYMPTOTES : finie au loin → y = L, infinie en a → x = a",
+                  # ⛔ COUPÉE EN DEUX LIGNES (06/12), même remède que les étapes 2
+                  # et 4 juste au-dessus : d'un bloc, elle sortait à ~0,75x des trois
+                  # autres, et l'œil lisait une hiérarchie qui n'existe pas — ③ passait
+                  # pour une annotation de ②, pas pour la 3ᵉ des « quatre étapes » que
+                  # le titre annonce. ⭐ Aucun mot n'est retiré : on coupe la LIGNE.
+                  (3, "les ASYMPTOTES : finie au loin → y = L,\n"
+                      "infinie en a → x = a",
                    "donne une verticale"),
                   (4, "l'INTERPRÉTATION : une phrase\n"
                       "qui répond à la question posée",
@@ -595,13 +601,24 @@ class LimDefi(EcransLim):
         # qui n'arrive qu'après 50 ans. ⛔ Marcheur NU : sur un repère de 4,0 de large,
         # les deux lectures du marcheur n'ont aucun couloir libre à gauche de l'axe
         # des ordonnées (§ 5.1 du socle, mesuré au banc).
+        # ⛔⛔ `depuis` EST PASSE DE 50 A 70 ANS (06/12), ET LA VOIX AVEC — c'etait une
+        # phrase FAUSSE dite a haute voix. Le garde `COULOIR-VIDE` l'a sortie :
+        # N(50) = 25000/54 = **462,96**, donc a **37,04** de L = 500, alors que le
+        # demi-couloir vaut 30. La bande commencait AVANT que la courbe n'y entre, et
+        # la voix disait « a partir de 50 ans la courbe entre dedans ».
+        # ⭐ LE SEUIL EXACT SE CALCULE : |N(t) − 500| = 2000/(t + 4) ≤ 30 ⇔ t ≥ 62,67.
+        # 70 est le premier nombre ROND qui soit VRAI : N(70) = 35000/74 = 472,97,
+        # donc a 27,03 de 500. Et N etant croissante et bornee par 500, une fois
+        # dedans elle n'en sort plus — « elle ne quitte plus le couloir » tient.
+        # ⛔⛔ ET ON N'ELARGIT PAS LA BANDE : le demi-couloir EST l'epsilon. L'elargir
+        # pour faire taire le garde changerait la notion que l'ecran enseigne.
         self.au_mot("Regarde le couloir ambre autour de la hauteur 500")
         G = self.lagon(xr=(-20.0, 84.0, 20), yr=(-55, 565, 100), grad_x=(40,),
                        grad_y=(), trace=(0.0, 82.0), centre=(-4.6, -0.1), w=4.0,
                        h=3.5)
         self.play(Create(G.ax), FadeIn(G.etiq), run_time=0.5)
         self.play(Create(G.cf), run_time=0.8)
-        self.play(FadeIn(self.g_couloir(G, 500.0, 30.0, depuis=50.0)), run_time=0.6)
+        self.play(FadeIn(self.g_couloir(G, 500.0, 30.0, depuis=70.0)), run_time=0.6)
         M = self.g_marcheur(G, [16.0, 36.0, 76.0], lire=False)
         self.play(FadeIn(M), run_time=0.35)
         self.play(*M.vers(36.0), run_time=0.7)
@@ -619,10 +636,21 @@ class LimDefi(EcransLim):
         # du § 4.1, et c'est la phrase que l'épisode 5 a démontrée sur une courbe qui
         # coupe son asymptote.
         self.au_mot("499 n'est pas une limite")
+        # ⛔⛔ TROISIEME LIGNE AJOUTEE (06/12), ET CE N'EST PAS UN CHOIX DE STYLE.
+        # Les deux blocs rouges de cet ecran n'etaient PAS de la meme taille : celui-ci
+        # sortait a ~0,75x du bloc C juste en dessous, parce que sa 2e ligne faisait 37
+        # caracteres a fs=25 et que `sous_milieu()` rapetisse le GROUPE ENTIER.
+        # ⭐⭐ ET CE N'EST PAS « LA CORRECTION N'A PAS MARCHE » : sur `04b-reponse`, les
+        # deux blocs rouges sont EGAUX, avec des lignes de 31 et 27 caracteres au meme
+        # fs=25. La meme correction avait tenu sur un ecran et n'avait pas ete portee
+        # sur son jumeau. ⭐ On coupe la LIGNE, jamais les mots : les deux morceaux
+        # font 17 et 19 caracteres, et la plus longue des trois reste le « B : ... »
+        # a 30 — soit la largeur qui passe deja sur 04b.
         bb = self.sous_milieu(self.lettres(
             VGroup(
             self.t("B : 499 n'est pas une limite —", 25, ROUGE_LIM),
-            self.t("on n'atteint pas, on ne s'écarte plus", 25, ROUGE_LIM),
+            self.t("on n'atteint pas,", 25, ROUGE_LIM),
+            self.t("on ne s'écarte plus", 25, ROUGE_LIM),
         ).arrange(DOWN, aligned_edge=LEFT, buff=0.10)), b3, xm, buff=0.30)
         self.play(FadeIn(bb))
         self.au_mot("la carte C oublie le t du numérateur")
@@ -654,7 +682,13 @@ class LimDefi(EcransLim):
                    "par la plus grande puissance"),
                   ("les ASYMPTOTES : finie → y = L,  infinie → x = a",
                    "limite infinie en un point donne x égale a"),
-                  ("l'INTERPRÉTATION : une phrase, dans les mots de l'énoncé",
+                  # ⛔ COUPÉE EN DEUX LIGNES (06/12) : la plus longue des cinq, donc
+                  # la seule que `t(larg=11.2)` rapetissait, à ~0,85x des quatre autres.
+                  # ⚠️ Et c'est la ligne de l'INTERPRÉTATION, celle que l'élève doit
+                  # recopier sur sa copie : la plus petite de la liste portait la seule
+                  # consigne de rédaction.
+                  ("l'INTERPRÉTATION : une phrase,\n"
+                   "dans les mots de l'énoncé",
                    "dans les mots de l'énoncé")]
         bloc = VGroup(*[self.t(s, 32, larg=11.2) for s, _ in lignes])
         bloc.arrange(DOWN, aligned_edge=LEFT, buff=0.34).move_to(P(-0.4, 0.5))
@@ -742,8 +776,12 @@ class LimDefi(EcransLim):
         self.au_mot("la population part de 500 et descend vers 300")
         b3 = self.gauche(
             VGroup(self.etape(4, "l'interprétation", fs=28, larg=4.6),
-                   self.t("elle part de 500 et descend vers 300, sans jamais passer "
-                          "en dessous", 26, JAUNE_TITRE, larg=11.0)
+                   # ⛔ COUPÉE EN DEUX LIGNES (06/12) : 67 caractères à fs=26 sous
+                   # `larg=11.0`, donc la plus petite de l'écran — et c'est la phrase
+                   # d'INTERPRÉTATION, celle que l'élève recopie. ⭐ Les mêmes mots.
+                   self.t("elle part de 500 et descend vers 300,\n"
+                          "sans jamais passer en dessous", 26, JAUNE_TITRE,
+                          larg=11.0)
                    ).arrange(DOWN, aligned_edge=LEFT, buff=0.16), -2.35, xmax=6.2)
         self.lettres(b3)
         self.play(FadeIn(b3))

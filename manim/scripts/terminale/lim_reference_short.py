@@ -90,8 +90,19 @@ class LimReferenceShort(EcransLimShort):
         # 2,115], le badge des ceintures descend à y ≈ 2,60, et la légende a besoin de
         # la bande du dessous. ⚠️ Le tracé démarre à x = 1 : 1/x² explose en 0, et le
         # garde `HORS-FENETRE` du socle crierait, à juste titre.
+        # ⭐⭐ LA PILE DU BAS EST REMONTÉE, ET LES COTES SONT MESURÉES (06/12/2026).
+        # Ti-Margo monte à **−2,918** en 9:16 (mesuré, échelle 0,38) ; le second bloc
+        # de légende descendait à -3,221 — il mordait la mascotte de 0,303, et on
+        # lisait « quand🦎x → +∞ ». ⛔ `BAS` ne le voyait pas : il vit dans
+        # `EcransLim.sous()`, et aucun bloc de short n'y passe. Le garde est posé.
+        # ⛔ ET REMONTER LE SEUL BLOC DU BAS NE MARCHAIT PAS : il fallait 0,40 de
+        # mieux, et son haut passait alors AU-DESSUS du bas du bloc précédent — une
+        # correction qui en fabrique une autre. ⭐ C'est la FIGURE qui libère la
+        # place : au-dessus d'elle, l'écran était vide jusqu'au bord utile (3,865),
+        # parce que `01-image` ne porte ni titre ni badge. 2,07 de place perdue.
+        # Nouvelle pile, écart à Ti-Margo **+0,148**, écarts entre blocs ≥ 0,21.
         G = self.graphe(INV2, (-1.5, 11.0, 5), (-0.15, 1.15, 0.5),
-                        centre=(0.0, 0.45), w=3.4, h=2.7,
+                        centre=(0.0, 1.00), w=3.4, h=2.7,
                         grad_x=(1, 5, 10), grad_y=(1,), trace=(1.0, 11.0))
         self.add(G.ax, G.etiq)
 
@@ -116,11 +127,11 @@ class LimReferenceShort(EcransLimShort):
         self.play(FadeIn(self.g_couloir(G, 0.0, 0.09, depuis=5.0)), run_time=0.5)
         # ⭐ LA LÉGENDE EST SOUS LA FIGURE, pas dedans (piège n° 3 du 9:16).
         g = self.para([("elle entre dans la bande", ORANGE_RETENUE),
-                       ("et elle n'en sort plus", ORANGE_RETENUE)], -1.75, fs=28)
+                       ("et elle n'en sort plus", ORANGE_RETENUE)], -1.30, fs=28)
         self.play(FadeIn(g, shift=UP * 0.12), run_time=0.5)
 
         self.au_fin("plus l'infini vaut 0")
-        g2 = self.para([("1/x²  →  0", VERT_OK), ("quand x → +∞", VERT_OK)], -2.80,
+        g2 = self.para([("1/x²  →  0", VERT_OK), ("quand x → +∞", VERT_OK)], -2.35,
                        fs=28)
         self.lettres(g2)
         self.play(FadeIn(g2), run_time=0.4)

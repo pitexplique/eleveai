@@ -4,5 +4,5 @@
   "02-question": "Question ! La limite de 2 plus un sur x en plus l'infini vaut : A : 0. B : 2. C : plus l'infini. Mets pause, et choisis !",
   "02b-reponse": "Réponse B : 2. On regarde les deux morceaux. Le 2 ne bouge pas. Un sur x tend vers 0. Donc la somme tend vers 2 plus 0, c'est-à-dire 2. La carte A oublie le 2, qui reste là quoi qu'il arrive. Et la carte C confond 2 plus un sur x avec 2 plus x : ce n'est pas du tout la même chose, parce qu'un sur x s'éteint quand x grandit.",
   "03-commentaire": "Et une autre, du même genre : x au carré moins x au cube quand x tend vers plus l'infini, ça fait combien ? Dis-le en commentaire !",
-  "04-abonne": "Entraîne-toi sur éleveai point fr. Et abonne-toi : arobase éleveai neuf cent soixante-quatorze."
+  "04-abonne": "Entraîne-toi sur éleveai point f r, ou sur YouTube : éleveai neuf sept quatre ! Tu y trouveras l'épisode complet sur les opérations sur les limites."
 }

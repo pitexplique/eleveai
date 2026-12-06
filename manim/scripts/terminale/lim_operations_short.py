@@ -78,8 +78,19 @@ class LimOperationsShort(EcransLimShort):
         self.ouvrir("01-image")
         # ⚠️ Le tracé s'arrête à x = 8 : x² − 3x y vaut 40, et la fenêtre monte à 42.
         # Au-delà, le garde `HORS-FENETRE` du socle crierait, à juste titre.
+        # ⭐⭐ LA PILE DU BAS EST REMONTÉE, ET LES COTES SONT MESURÉES (06/12/2026).
+        # Ti-Margo monte à **−2,918** en 9:16 (mesuré, échelle 0,38) ; le second bloc
+        # de légende descendait à -3,170 — il mordait la mascotte de 0,252, et on
+        # lisait « quand🦎x → +∞ ». ⛔ `BAS` ne le voyait pas : il vit dans
+        # `EcransLim.sous()`, et aucun bloc de short n'y passe. Le garde est posé.
+        # ⛔ ET REMONTER LE SEUL BLOC DU BAS NE MARCHAIT PAS : il fallait 0,40 de
+        # mieux, et son haut passait alors AU-DESSUS du bas du bloc précédent — une
+        # correction qui en fabrique une autre. ⭐ C'est la FIGURE qui libère la
+        # place : au-dessus d'elle, l'écran était vide jusqu'au bord utile (3,865),
+        # parce que `01-image` ne porte ni titre ni badge. 2,07 de place perdue.
+        # Nouvelle pile, écart à Ti-Margo **+0,148**, écarts entre blocs ≥ 0,21.
         G = self.graphe(DIFF3, (-1.0, 8.5, 2), (-3.0, 42.0, 20),
-                        centre=(0.0, 0.45), w=3.4, h=2.7,
+                        centre=(0.0, 1.00), w=3.4, h=2.7,
                         grad_x=(3, 8), grad_y=(20, 40), trace=(0.0, 8.0))
         self.add(G.ax, G.etiq)
 
@@ -90,7 +101,7 @@ class LimOperationsShort(EcransLimShort):
         # ⭐ LA LÉGENDE EST SOUS LA FIGURE, pas dedans (piège n° 3 du 9:16).
         self.au_fin("la différence fait 0")
         faux = self.para([("« ∞ − ∞ = 0 » ?", ROUGE_LIM),
-                          ("regarde le point", ROUGE_LIM)], -1.80, fs=28)
+                          ("regarde le point", ROUGE_LIM)], -1.30, fs=28)
         self.lettres(faux)
         self.play(FadeIn(faux, shift=UP * 0.12), run_time=0.5)
 
@@ -105,7 +116,7 @@ class LimOperationsShort(EcransLimShort):
 
         self.au_fin("x fois x moins 3")
         vrai = self.para([("x² − 3x = x(x − 3)", VERT_OK),
-                          ("→  +∞", VERT_OK)], -2.80, fs=28)
+                          ("→  +∞", VERT_OK)], -2.35, fs=28)
         self.lettres(vrai)
         self.play(FadeIn(vrai), run_time=0.4)
         self.attendre_voix(marge=0.4)

@@ -604,7 +604,11 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         self.attendre_voix(marge=0.4)
 
     def fin_short(self, voix="04-abonne"):
-        """La page d'abonnement, identique aux quatre shorts.
+        """La page d'abonnement, identique aux SIX shorts.
+        ⛔ Elle disait « aux quatre shorts » depuis le 01/12, et il y en a SIX depuis
+        le premier jour : ce socle sert `s1` à `s6`. ⭐ Un docstring faux est un TÉMOIN
+        faux — trois ont déjà été pris en flagrant délit dans cette série (§ 9.7 de la
+        note de reprise), et celui-là annonçait un DÉNOMINATEUR.
         ⛔ Pas de `Flash` au CENTRE de « @eleveai974 » : le cercle d'étincelles tombe
         sur le nom, qui prend toute la largeur d'un 9:16. On fait grandir le nom."""
         self.ouvrir(voix)
