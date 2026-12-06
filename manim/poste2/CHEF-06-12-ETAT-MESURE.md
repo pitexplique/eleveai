@@ -153,6 +153,55 @@ elles se verifient en un geste chacune :
 ⛔ Je ne corrige pas son chiffre a sa place : c'est a l'instrument de dire combien il a
 regarde. Repartition mesuree : `e2 4 · e3 7 · e4 4 · e5 4 · e6 2 · s1 2 · s2 1 · s3 4 · s4 1 · s6 1` = **30**.
 
+### ✅ TRANCHE : C'EST **30**, ET MES DEUX MECANIQUES ETAIENT FAUSSES — LA PREMIERE AURAIT ETE UN BUG
+
+⛔⛔ **Je me suis trompe sur la CAUSE tout en ayant raison sur le chiffre, et la premiere de
+mes deux hypotheses etait un mecanisme qu'il ne faut PAS ecrire.** Je l'ecris ici parce
+qu'une hypothese fausse qu'on efface se repropose.
+
+`lim-releve` a relu son journal du 03/12 (deja sur disque, zero machine) : l'instrument
+**ne dedoublonne rien et n'exclut pas `s6`**. Les deux paires d'`e4` que j'avais prises pour
+des doublons sont :
+
+    04-question « 2 » (La limite de 1/(x − 2)²)     0.78 s
+    04-question « 2 » (quand x tend vers 2 vaut :)  0.78 s
+    07-question « 1 » (La limite de 3/(x − 1))      0.59 s
+    07-question « 1 » (quand x tend vers 1⁻ vaut :) 0.59 s
+
+**Meme ecran, meme chiffre, meme duree — DEUX TEXTES DIFFERENTS** : l'enonce de la question
+et sa ligne de reponse, qui portent le meme chiffre et arrivent au meme retard. ⛔⛔ Un
+dedoublonnage sur `(ecran, chiffre, duree)` **effacerait un objet reellement affiche**.
+⭐⭐ **Ma cle manquait le texte — c'est « cle = enonce + propositions », appliquee a la cle
+d'un INSTRUMENT et non d'une question.** La meme faute change de domaine sans changer de forme.
+
+### ⭐⭐⭐ ET LA VRAIE CAUSE EST PIRE QU'UNE FAUTE DE PLUME : SA NOTE SE CONTREDIT ELLE-MEME
+
+Elle a diagnostique « une faute de plume au report ». C'est plus que ca, et c'est moi qui
+l'ai mesure, en cherchant si le 29 vivait ailleurs — la lecon du nom de fichier, appliquee
+une heure plus tard au chiffre suivant :
+
+| ou | ce qui est ecrit | date de la mesure |
+|---|---|---|
+| `REPRISE-limites-terminale.md:656` | « **30** `AUDIT-AVANCE` et 4 `RETARD` » | 01/12, § 9.6 |
+| `REPRISE-limites-terminale.md:1207` | « 44 `RAPETISSE` + **29** `AUDIT-AVANCE` » | 03/12, § 9.2 |
+
+⛔⛔ **Le meme fichier porte 30 et 29, a 551 lignes d'ecart, et rien ne l'a signale.** Et le
+total global de son journal le disait aussi : « 76 lignes a lire » = 44 + **30** + 2 RETARD.
+Avec 29, le journal se contredisait lui-meme a l'interieur d'une seule ligne.
+
+⭐ **Donc TROIS mesures independantes disent 30** (elle le 01/12, elle le 03/12 par son
+total global, moi le 06/12), et **une seule recopie dit 29**. ⭐⭐ *Un chiffre recopie n'est
+plus une mesure* — sa phrase, et elle est juste.
+
+⚠️ `RETARD` est passe de **4** (01/12) a **2** (03/12) dans le meme intervalle : ce n'est
+pas une contradiction, c'est une correction reelle. ⛔ Ne pas la confondre avec celle du 29.
+
+⭐⭐ **Ce que ca ajoute a la regle du nom de fichier** : *un chiffre faux n'est pas seul, et
+son sosie juste peut etre dans le MEME fichier.* Chercher ou il vit a trouve, cette fois, non
+pas une copie du faux mais **le vrai, ecrit avant**. ⛔ Un releve long se relit contre
+lui-meme, et aucun instrument ne le fait pour nous.
+
+
 ### ⭐⭐⭐ ET SA TROUVAILLE QUI CHANGE LA RELECTURE DES QUATRE `10-finale`
 
 > **`_rapetisse` ne deplace aucun mobject : il IMPRIME.**
