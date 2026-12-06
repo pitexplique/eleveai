@@ -139,7 +139,7 @@ FILMS['compas']=function(outils){
       tab.maj(); return; }
 
     if(T>=q2){ /* question 2 : compas écarté de 4 cm, cercle de centre O, B sur le cercle ; de O jusqu'à B ? */
-      fondFa9PE(c); const enR=T>=r2, O=[270,415], E=190, aB=30, B=pol(...O,E,aB);
+      fondFa9PE(c); const enR=T>=r2, O=[270,385], E=175, aB=30, B=pol(...O,E,aB);
       /* le grand compas : il s'écarte (4 cm), puis il trace ; ensuite il laisse la place au petit compas d'en haut */
       const uC=enR?1:entreE(T,tTraceQ2,tOQ2+.2);
       if(enR||T>=tTraceQ2) cercleFA(c,...O,E,{trait:'#1864ab',lw:8,u:uC,depart:0,centre:enR||T>=tOQ2,nomCentre:'O',taille:46,
@@ -149,10 +149,10 @@ FILMS['compas']=function(outils){
           c.restore(); } }
       /* le petit compas d'en haut, avec son écartement de 4 cm (la donnée reste écrite) */
       const tPetit=tOQ2+.5;
-      if(enR||T>=tPetit){ const z=enR?1:zoom(T,tPetit,.45); compasFA(c,40,180,130,{a:0,h:84,z}); }
+      if(enR||T>=tPetit){ const z=enR?1:zoom(T,tPetit,.45); compasFA(c,15,180,130,{a:0,h:84,z}); }
       /* « 4 cm » : écrit au mot « quatre », il RESTE à sa place pendant le tracé, puis glisse jusqu'au petit compas */
       if(enR||T>=tQuatreQ2){ const g=enR?1:douxE(entreE(T,tOQ2+.4,tOQ2+.9)), L=(a,b)=>a+(b-a)*g;
-        coteFA(c,L(O[0],40),L(O[1],180),L(O[0]+E,170),180*g+O[1]*(1-g),`4${NBSP}cm`,{dec:L(-46,-40),taille:L(44,40),vis:enR||T>=tOQ2?1:zoom(T,tQuatreQ2,.45),coul:ROSE}); }
+        coteFA(c,L(O[0],15),L(O[1],180),L(O[0]+E,145),180*g+O[1]*(1-g),`4${NBSP}cm`,{dec:L(-46,-40),taille:L(44,40),vis:enR||T>=tOQ2?1:zoom(T,tQuatreQ2,.45),coul:ROSE}); }
       if(enR||T>=tBQ2){ pointFa9PE(c,...B,{v:enR?1:zoom(T,tBQ2,.4),lueur:enR&&T>=tB2&&T<tCercle2?1:0});
         const [lx,ly]=pol(...O,E+44,aB); rondNombreE(c,'B',lx,ly,30,{z:enR?1:zoom(T,tBQ2,.45),coul:ROUGE,fond:'rgba(255,255,255,.95)'}); }
       if(!enR){ if(T>=tCombienQ2){ traitFa9PE(c,O,B,entreE(T,tCombienQ2,tCombienQ2+.6),{pointille:true});
@@ -161,11 +161,11 @@ FILMS['compas']=function(outils){
       /* la réponse : le compas se repose, la pointe en O, la mine tombe pile sur B ; 4 cm */
       if(T>=tMeme2){ c.save(); c.globalAlpha=.95; compasFA(c,...O,E,{a:aB,h:130,z:zoom(T,tMeme2,.45),lueurMine:T>=tMine2?1:0}); c.restore(); }
       if(T>=tQuatre2){ traitFa9PE(c,O,B,1,{coul:ROSE,lw:7,lueur:1}); coteFA(c,...O,...pol(...O,E-80,aB),`4${NBSP}cm`,{dec:-92,taille:46,vis:zoom(T,tQuatre2,.45),coul:ROSE,lueur:1}); }
-      if(T>=tMeme2) etiquetteME(c,'même distance',270,628,42,{z:zoom(T,tMeme2,.45),coul:VERT});
+      if(T>=tMeme2) etiquetteME(c,'même distance',270,610,38,{z:zoom(T,tMeme2,.45),coul:VERT});
       tab.maj(); return; }
 
     if(T>=q1){ /* question 1 : une planche, un cercle à tracer (pointillés), son centre marqué ; A au centre, B sur le cercle, C n'importe où */
-      fondFa9PE(c); const enR=T>=r1, O=[275,395], E=190, PB=pol(...O,E,45), PC=[190,320];
+      fondFa9PE(c); const enR=T>=r1, O=[275,347], E=190, PB=pol(...O,E,45), PC=[190,272];
       const zq=enR?1:zoom(T,q1+.2,.45);
       if(zq>0){ c.save(); c.globalAlpha=Math.min(1,zq); c.setLineDash([14,12]); c.strokeStyle='rgba(73,80,87,.6)'; c.lineWidth=5; c.beginPath(); c.arc(...O,E,0,7); c.stroke(); c.restore();
         c.fillStyle='#212529'; c.beginPath(); c.arc(...O,10*Math.min(1,zq),0,7); c.fill(); }
@@ -179,8 +179,8 @@ FILMS['compas']=function(outils){
       lettre('A',O,tAQ1,-48,48,0); lettre('B',PB,tBQ1,44,-36,1); lettre('C',PC,tCQ1,30,-42,2);
       if(enR&&T>=tPointe1R){ const K=compasFA(c,...O,E,{a:360*uC,h:115,z:zoom(T,tPointe1R,.45),lueurPointe:T>=tCentre1R?1:0}); void K; }
       if(!enR){ if(T>=tPointeQ1) rondNombreE(c,'?',450,120,42,{z:zoom(T,tPointeQ1,.5),coul:ORANGE}); tab.maj(); return; }
-      if(T>=tCentre1R&&T<tBouge1R) etiquetteME(c,'au centre',275,625,44,{z:zoom(T,tCentre1R,.45),coul:VERT});
-      if(T>=tBouge1R) etiquetteME(c,'elle ne bouge plus',275,625,42,{z:zoom(T,tBouge1R,.45),coul:VERT});
+      if(T>=tCentre1R&&T<tBouge1R) etiquetteME(c,'au centre',275,610,42,{z:zoom(T,tCentre1R,.45),coul:VERT});
+      if(T>=tBouge1R) etiquetteME(c,'elle ne bouge plus',275,610,40,{z:zoom(T,tBouge1R,.45),coul:VERT});
       tab.maj(); return; }
 
     if(T>=md){ /* tous les points du cercle : même distance du centre, 3 cm, comme l'écartement du compas */
