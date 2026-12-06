@@ -1752,3 +1752,49 @@ mot. Le remède serait de déplacer la colonne entière, pas d'agrandir une lign
 (point 8), qui touche de toute façon ses blocs ; c'est là que la colonne se redessine,
 avec sa remesure. ⭐ Un défaut qu'on laisse en nommant **sa raison** et **son rendez-
 vous** n'est pas un défaut oublié.
+
+## 14.9 ⭐⭐ LES DEUX GARDES NEUFS ONT SORTI 3 FRANCS, ET TOUS SUR `s3` ET `s5`
+
+Les douze journaux refaits après le lot B (⛔ mes changements de socle les avaient
+tous périmés sauf les trois du lot) — **12 sur 12, 126 écrans sur 126** :
+
+    BAS          s3 01-image    : bloc à −3,231, Ti-Margo à −2,918 — RECOUVRE de 0,313
+    RECOUVREMENT s3 00-accroche : badge +3,132, titre +2,927  (écart −0,205)
+    RECOUVREMENT s5 00-accroche : badge +3,132, titre +2,938  (écart −0,193)
+
+⛔ **La série porte donc 8 francs instrumentés, et non 6.** Ce n'est pas une
+régression : **−1** (le `COULOIR-VIDE` d'`e6`, fermé) **+3 que rien ne pouvait voir
+avant**. ⭐ *Un garde ne fait pas que refuser : il trouve les sœurs du défaut qu'on lui
+a montré.*
+
+⭐⭐ Les deux `RECOUVREMENT` tombent **exactement** là où la mesure du matin les
+annonçait : les deux seuls titres de DEUX lignes, ceux que la correction `BORD` du
+02/12 redescend. **Cette correction-là a fabriqué celles-ci**, et il a fallu six mois
+d'écart… non : quatre jours, et un garde.
+⛔⛔ Et le `BAS` de `s3 01-image` mord **plus fort** que les deux que l'œil avait vus
+(0,313 contre 0,303 et 0,252) — sur un short dont **les 6 écrans n'ont jamais été
+relus**, parce que la relecture des 102 ne couvrait que les huit du périmètre.
+
+`RAPETISSE` sur la série : **40, dont 12 sous 0,75** (était 44 / 13).
+
+| | e1 | e2 | e3 | e4 | e5 | e6 | s1 | s2 | s3 | s4 | s5 | s6 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| total | 2 | 3 | 2 | 8 | 9 | 5 | 2 | 1 | 2 | 4 | 1 | 1 |
+| sous 0,75 | 0 | 0 | 1 | 4 | 1 | 4 | 1 | 0 | 0 | 1 | 0 | 0 |
+
+⛔ Les 4 d'`e6` ne sont pas à faire : **3 sont les `carte_choix` déjà tranchées**
+(0,59 · 0,61 · 0,62) et la 4ᵉ est `page_finale(commun)` à 0,71, qui attend le lot C.
+Celle de `s1` (0,72) est l'énoncé de `02-question`, et la mesure dit de la laisser.
+
+## 14.10 ⏳ CE QUI ATTEND, ET POURQUOI
+
+1. ⛔⛔ **« 1 min 58 », c'est la vidéo ou la voix ?** Porté au chef le 06/12. La réponse
+   change le périmètre (4 shorts → 6) et le volume de coupe (89 s → 131 s). ⛔ **Aucun
+   HD n'est lancé tant qu'elle n'est pas tombée.**
+2. ⛔ **`e6` n'est pas libéré** par la condition (c) du § 13.5.1 : `page_finale(commun)`
+   le touchera au lot C.
+3. ⏳ Les **3 francs neufs** de `s3` et `s5` — `s3` est la neuvième vidéo, `s5` est gelé.
+4. ⏳ `e6 05-appliquer`, la FORME UTILE à `fs=28` : voir § 14.8, rendez-vous au geste
+   de `page_finale(commun)`.
+5. ⚠️ **Le coût caché des 46 déjà servies** : changer leur fin cassera leurs ancres de
+   voix, comme elle a cassé les nôtres (§ 14.4).
