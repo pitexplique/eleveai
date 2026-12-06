@@ -293,8 +293,8 @@ function ColonneConnexion({ tu, chiffres }: { tu: boolean; chiffres: ReactNode }
               <span>
                 <span className="font-black text-slate-900">Avec la carte du prof</span> :{" "}
                 {T(
-                  "scanne le QR code de ta carte, ou tape tes codes dans « Connexion établissement ».",
-                  "l’élève scanne le QR code de sa carte, ou tape ses codes dans « Connexion établissement »."
+                  "scanne le QR code de ta carte, ou tape tes codes dans « J’ai la carte de mon prof ».",
+                  "l’élève scanne le QR code de sa carte, ou tape ses codes dans « J’ai la carte de mon prof »."
                 )}
               </span>
             </li>

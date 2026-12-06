@@ -132,7 +132,7 @@ export function PlancheCartes({ classe, origine }: { classe: Classe; origine: st
                   <p className="truncate text-sm font-black text-slate-900">{prenom ?? " "}</p>
                   <dl className="mt-1 space-y-0.5 text-sm">
                     <div className="flex gap-2">
-                      <dt className="w-24 text-slate-500">Établissement</dt>
+                      <dt className="w-24 text-slate-500">Code classe</dt>
                       <dd className="font-mono text-lg font-black text-slate-950">{classe.code_etablissement}</dd>
                     </div>
                     <div className="flex gap-2">

@@ -293,13 +293,13 @@ export default function MesClassesClient() {
                     </p>
                   </div>
                   <p className="text-right text-xs font-semibold text-slate-500">
-                    Code de la classe
+                    Code classe
                     <span className="ml-2 inline-block rounded-lg bg-slate-900 px-3 py-1 align-middle font-mono text-xl font-black tracking-wider text-white">
                       {c.code_etablissement}
                     </span>
                     <span className="mt-1 block">
                       Les élèves se connectent sur <span className="font-mono font-bold text-slate-700">eleveai.fr</span> →
-                      Connexion → « Connexion établissement »
+                      Connexion → « J’ai la carte de mon prof »
                     </span>
                   </p>
                 </div>
@@ -375,7 +375,7 @@ export default function MesClassesClient() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="text-left text-slate-500">
-                        <th className="py-1">Code élève</th>
+                        <th className="py-1">Code de l’élève</th>
                         <th className="py-1">Prénom (facultatif)</th>
                         <th className="py-1">Mot de passe</th>
                         <th className="py-1" />

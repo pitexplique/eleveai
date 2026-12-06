@@ -191,7 +191,7 @@ export default function EnDirectClient() {
             <ol className="mt-2 space-y-1 font-semibold text-slate-700">
               <li>
                 1. Les élèves vont sur <span className="font-mono font-bold">eleveai.fr</span> → Connexion → «
-                Connexion établissement », avec le code de la classe{" "}
+                J’ai la carte de mon prof », avec le code classe{" "}
                 <span className="rounded-lg bg-slate-900 px-2 py-0.5 font-mono text-xl font-black tracking-wider text-white">
                   {donnees.classe.code_etablissement}
                 </span>{" "}
