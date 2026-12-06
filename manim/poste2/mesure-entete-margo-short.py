@@ -92,3 +92,40 @@ class MesureS4(_Mesure):
 class MesureS6(_Mesure):
     titre = "Lire une asymptote"
     fs_titre = 30
+
+
+# ⭐⭐ L'ETALON DU GARDE `BAS` DES SHORTS (§ 7.4 : un etalon FABRIQUE sa faute, il ne
+# se sert jamais d'une serie vivante comme cas de test). Une fois `s1` et `s2`
+# corriges, plus aucun bloc ne mord Ti-Margo — et « BAS 0 » redeviendrait un zero
+# qu'on n'a pas eprouve. Ces deux scenes posent la faute exprès :
+#   EtalonBasMord   doit imprimer UNE ligne BAS
+#   EtalonBasLibre  doit n'en imprimer AUCUNE
+class _Etalon(EcransLimShort):
+    fichier_narration = None
+    fichier_marques = None
+    nom_voix = None
+    y_bloc = 0.0
+    attendu = ""
+
+    def construct(self):
+        self.margo = self.margo_bas()
+        print(f"\n===== ETALON {type(self).__name__} : attendu = {self.attendu} =====")
+        print(f"Ti-Margo haut = {float(self.margo.get_top()[1]):+.3f}  ·  "
+              f"seuil = {self.ECART_MARGO}")
+        g = self.para([("un bloc de controle", WHITE)], self.y_bloc, fs=28)
+        print(f"bloc pose a y={self.y_bloc:+.3f}, bas reel = "
+              f"{float(g.get_bottom()[1]):+.3f}")
+        print("===== FIN ETALON =====\n")
+
+
+class EtalonBasMord(_Etalon):
+    # ⛔ Ti-Margo monte a −2,918 : un bloc d'une ligne (0,34 de haut) centre a −3,10
+    # a son bas a −3,27, donc 0,35 DANS la mascotte.
+    y_bloc = -3.10
+    attendu = "UNE ligne BAS"
+
+
+class EtalonBasLibre(_Etalon):
+    # ⭐ Le meme bloc a −2,30 : bas a −2,47, libre de 0,45. Aucune ligne attendue.
+    y_bloc = -2.30
+    attendu = "AUCUNE ligne BAS"

@@ -1516,3 +1516,85 @@ Il y en a **six**. ⛔ À corriger **dans le même commit** que la fin, pas à p
 5. **Les HD au fil de l'eau** dès qu'un épisode remplit les trois conditions (§ 13.5.1),
    `e5` seulement après son arbitrage, puis **`s3` en neuvième et en dernier** — avec
    **5,4 s à couper**, et non 0,8.
+
+---
+
+# ⭐⭐⭐ 14. LE LOT B — 06/12/2026, ET CE QU'IL A APPRIS
+
+⛔ **L'arrêt du 03/12 est levé** : le chef a posé SA question dans SA session et
+Frédéric lui a répondu « Oui, lance ». ⛔ Son oui ne couvre **aucun `git push`** : la
+question ne parlait pas de pousser.
+
+## 14.1 ⛔⛔ DEUX DÉFAUTS DU RELEVÉ DU 02/12 NE SE REPRODUISENT PAS
+
+⭐⭐ **Et la cause est la même pour les deux : ils ont été lus sur une
+planche-contact.** Un écart de **+0,158** en coordonnées Manim fait **38 px** dans un
+cadre rendu de 1920 de haut — donc **~4 px** sur une vignette de planche. À cette
+taille, un badge blanc 38 px sous un titre clair **se lit comme collé**.
+⭐ **Une planche sert à TROUVER un défaut, jamais à le mesurer.**
+
+**CAUSE D (le badge des ceintures chevauche le titre)** — mesure du 06/12 sur les
+objets réels (`manim/poste2/mesure-entete-margo-short.py`), écart titre_bas −
+badge_haut, badge de 3,150 × 0,544 :
+
+| short | titre | lignes | écart |
+|---|---|---|---|
+| `s1` | « Où va 1/x² ? » | 1 | **+0,158** libre |
+| `s2` | « ∞ − ∞ fait 0 ? » | 1 | **+0,186** libre |
+| `s3` | « Qui commande, / très loin ? » | **2** | ⛔ **−0,205** |
+| `s4` | « Un mur, et ça s'envole » | 1 | +0,202 libre |
+| `s5` | « La droite qu'elle / ne quitte plus » | **2** | ⛔ **−0,193** |
+| `s6` | « Lire une asymptote » | 1 | +0,176 libre |
+
+⛔ Le relevé le posait sur `s1` et `s2`, **les deux shorts du lot B**. Il est sur `s3`
+(la **neuvième** vidéo) et `s5` (**gelé**) : les deux titres de **deux lignes**, les
+seuls que la correction `BORD` du 02/12 redescend — `haut = +3,865`, exactement le bord
+utile, et leur bas tombe alors à +2,93, sous le haut du badge à +3,132.
+⭐⭐ **La correction du 02/12 a donc fabriqué celle-là**, et personne ne l'a vu parce
+qu'aucun garde ne regardait cet objet.
+
+**CAUSE A, site 3 (`e6`, « ② les limites aux bornes »)** — le texte fait **4,272** à
+fs=28 pour une cote de **4,600**. Facteur **1,000**, aucun rapetisse.
+⚠️ Et le relevé le situait sur `04b-reponse` : le code est dans `correction()`, donc
+**`09b-correction`**. Un défaut rangé sur le mauvais écran se cherche à l'endroit où il
+n'est pas.
+
+## 14.2 CE QUI EST CORRIGÉ, PAR CHEMIN
+
+| quoi | où | mesure |
+|---|---|---|
+| le **corail** | `lim_ecrans.py` (`ROUGE_LIM`) + 11 épisodes | **77** occurrences de code · 5,25:1 (AA) → **7,57:1 (AAA)** |
+| `COULOIR-VIDE` d'`e6 07b` | `lim_defi.py` + `terminale-lim-defi.json` | `depuis` 50 → **70** ans, **écran ET voix** |
+| **CAUSE B** (deux blocs rouges inégaux) | `lim_defi.py`, `07b` | ligne de 37 car. coupée en **17 + 19** |
+| **CAUSE A** × 3 | `lim_defi.py` (`03-theoreme`, `08-rediger`, `09b`) | lignes coupées, **aucun mot retiré** |
+| **CAUSE C** (Ti-Margo sur le texte) | `lim_reference_short.py`, `lim_operations_short.py` | mordait de **0,303** et **0,252** → écart **+0,148** |
+| les **12 fins** | 12 `manim/voix/terminale-lim-*.json` | 58 écarts → **46**, et les 46 ne sont pas à nous |
+| le **docstring** `fin_short` | `lim_ecrans_short.py` | « quatre shorts » → **SIX** |
+
+⭐ **Le corail ne touche PAS `charte.py`** : `ROUGE_ERREUR` y est lu par 4 198
+occurrences dans 949 fichiers, la plupart déjà en ligne. ⛔ Et surtout pas une
+**redéfinition** de `ROUGE_ERREUR` : l'étoile de `charte` l'écraserait sans un mot.
+✅ Vérifié **à l'exécution** : les 14 modules importés rendent `ROUGE_LIM = #FF6B6B`,
+et `ROUGE_ERREUR` y vaut **toujours** `#FF0000`.
+
+## 14.3 ⭐⭐ DEUX ZÉROS MUETS FERMÉS, ET LES DEUX ÉTAIENT ÉCRITS DEPUIS LE 01/12
+
+1. **`BAS` ne mesurait AUCUN bloc de short.** Il vit dans `EcransLim.sous()`, et aucun
+   bloc de short n'y passe — la table de `dry-limites.sh` le disait **mot pour mot**.
+   ⛔ Il a fallu **deux Ti-Margo posés sur du texte, sur deux livrables**, pour que ce
+   zéro coûte quelque chose. Il lit maintenant le **haut réel** de Ti-Margo (−2,918
+   mesuré en 9:16), et non le −2,15 du socle paysage où le cadre fait 8 × 14,2.
+2. **Rien ne mesurait le badge contre le titre.** `Y_BADGE = 2.86` est une cote FIXE.
+
+⛔ **Les deux CRIENT, ils ne déplacent rien** : remonter un bloc d'office le pousse
+dans celui du dessus, et déplacer le badge périmerait les planches des six shorts dont
+quatre sont hors périmètre. ⭐ **Les seuils sont posés ENTRE les deux populations
+mesurées** (0,10 entre 0,303/0,252 et −2,17 ; 0,08 entre +0,158 et −0,193) : ni un
+chiffre rond, ni une marge devinée.
+
+⭐⭐ **Et la règle générale, que le chef a tirée de la seconde : quand on pose une
+porte, on se demande ce qu'elle apprend EN TROP, pas seulement ce qu'elle empêche.**
+Les trois bandeaux « instantané périmé » du § 9.2 / 12.1 / 13.1 enseignent « récent =
+vivant » — juste sur une DATE, **faux sur un CHIFFRE** : le « 11 201+ » est le compte
+le plus récent des trois et le seul imprécis. ⭐ **Le plus récent n'est pas le plus
+mesuré.** D'où « il reste vrai à sa date » dans le libellé, et non « ne pas s'y fier ».

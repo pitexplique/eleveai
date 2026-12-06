@@ -1818,9 +1818,21 @@ class EcransLim(AuditSynchro, MotsCales, Notion6e):
         poignee = self.t("@eleveai974", 48, VERT_OK).move_to(P(0, -1.6))
         self.sans_audit(poignee)
         self.play(Write(entraine), run_time=0.6)
-        self.au_mot("éleveai")
+        # ⛔⛔ LES ANCRES DE CET ECRAN SONT LIEES AU TEXTE DE LA FIN, ET LE STANDARD
+        # DU 26/11 LES A CASSEES (mesure du 06/12). « abonne-toi » n'est PLUS dit :
+        # la nouvelle fin est « Entraine-toi sur eleveai point f r, ou sur YouTube :
+        # eleveai neuf sept quatre ! », et `au_mot` LEVE une ValueError sur un extrait
+        # absent. Le rendu d'e6 est mort la, en code 1, APRES avoir compte ses 15
+        # ecrans : le journal disait « ecr 15/15 » et la video n'existait pas.
+        # ⭐⭐ « 12 clips de voix, 0 pixel » etait FAUX : la voix porte les reperes de
+        # l'animation. Changer un mot de la voix change le CODE de l'ecran.
+        # ⚠️ Et « point fr » devenu « point f r » cassait la seconde ancre du short :
+        # deux mots differents pour l'oreille, deux chaines differentes pour `find`.
+        # ⭐ Les ancres choisies sont des morceaux presents dans LES DOUZE fins, et
+        # « eleveai point f r » plutot que « eleveai » seul, qui y est DEUX fois.
+        self.au_mot("éleveai point f r")
         self.play(GrowFromCenter(site), Create(cadre), run_time=0.6)
-        self.au_mot("abonne-toi")
+        self.au_mot("ou sur YouTube")
         self.play(FadeIn(abonne, shift=UP * 0.15), run_time=0.4)
         self.play(GrowFromCenter(poignee), run_time=0.4)
         self.play(Flash(poignee, color=VERT_OK, line_length=0.3))

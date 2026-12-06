@@ -224,10 +224,12 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
     # du socle paysage — là-bas le cadre fait 8 × 14,2, ici 4,5 × 8, et la mascotte
     # est à l'échelle 0,38. Mesure du 06/12 en 9:16 : son haut est à **−2,918**, sa
     # hauteur à 1,064.
-    # ⚠️ SEUIL : 0,10. Les deux francs mesurés mordent de 0,303 (s1) et 0,252 (s2) ;
-    # la légende du dessus, qui est juste, s'arrête à −2,17. Le seuil est posé ENTRE
-    # les deux populations, pas sur un chiffre rond choisi d'avance.
-    ECART_MARGO = 0.10
+    # ⚠️ 0,12 n'est PAS le seuil du franc : c'est la hauteur de la zone de
+    # FROLEMENT, au-dessus du recouvrement. Le franc, lui, n'a pas de seuil — il se
+    # declenche quand les deux boites se recouvrent, point. Mesures du 06/12 : les
+    # deux vrais defauts recouvraient de 0,303 (s1 01-image) et 0,252 (s2 01-image) ;
+    # `s2 02b-reponse` laisse +0,055, et le releve du 02/12 le classait MINEUR.
+    ECART_MARGO = 0.12
 
     def _mord_margo(self, mob, ou):
         """Crier si un bloc descend sur Ti-Margo. ⛔ Crier, pas corriger : remonter
@@ -240,10 +242,24 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
             bas, haut = float(mob.get_bottom()[1]), float(m.get_top()[1])
         except Exception:
             return
-        if bas < haut + self.ECART_MARGO:
+        # ⛔⛔ DEUX ZONES, ET UN SEUL CRI DE FRANC. Ma premiere version criait `BAS`
+        # des 0,10 d'ecart et ecrivait « il le mord » — sur `s2 02b-reponse` l'ecart
+        # mesure est **+0,055** : le bloc ne mord RIEN, il frole. ⛔ Une alarme qui
+        # dit plus que ce qu'elle a mesure s'apprend a etre ignoree, et le releve du
+        # 02/12 classait d'ailleurs ce cas MINEUR, pas franc.
+        # ⭐ Donc : `BAS` (famille FRANCHE) uniquement quand ca se recouvre vraiment,
+        # et une mesure en minuscules dans la zone de frolement — minuscules A
+        # DESSEIN, comme le `print` deja present dans `lim_operations_short.py` : une
+        # famille en majuscules non declaree dans `dry-limites.sh` ferait crier son
+        # garde n° 3.
+        if bas < haut:
             print(f"BAS {getattr(self, '_cle_voix', '?')} {ou} : le bloc descend à "
-                  f"{bas:+.3f}, Ti-Margo monte à {haut:+.3f} — il le mord "
-                  f"(écart {bas - haut:+.3f}, seuil {self.ECART_MARGO})", flush=True)
+                  f"{bas:+.3f}, Ti-Margo monte à {haut:+.3f} — il le RECOUVRE "
+                  f"de {haut - bas:.3f}", flush=True)
+        elif bas < haut + self.ECART_MARGO:
+            print(f"  frole Ti-Margo : {getattr(self, '_cle_voix', '?')} {ou} à "
+                  f"{bas:+.3f}, mascotte à {haut:+.3f}, il reste {bas - haut:.3f} "
+                  f"(zone de frolement : {self.ECART_MARGO})", flush=True)
 
     def pose(self, mob, y, larg=LARG):
         """Centre un objet à l'ordonnée y, et le réduit s'il dépasse la largeur.
@@ -623,9 +639,21 @@ class EcransLimShort(AuditSynchro, MotsCales, Short6e):
         # ⭐ « éleveai » est dit DEUX fois dans ce clip (le site, puis la
         # poignée) : le garde-fou `_ambigu` l'a signalé au dry run. On ancre
         # donc sur un extrait UNIQUE, sinon `find` viserait la première.
-        self.au_mot("sur éleveai point fr")
+        # ⛔⛔ LES ANCRES DE CET ECRAN SONT LIEES AU TEXTE DE LA FIN, ET LE STANDARD
+        # DU 26/11 LES A CASSEES (mesure du 06/12). « abonne-toi » n'est PLUS dit :
+        # la nouvelle fin est « Entraine-toi sur eleveai point f r, ou sur YouTube :
+        # eleveai neuf sept quatre ! », et `au_mot` LEVE une ValueError sur un extrait
+        # absent. Le rendu d'e6 est mort la, en code 1, APRES avoir compte ses 15
+        # ecrans : le journal disait « ecr 15/15 » et la video n'existait pas.
+        # ⭐⭐ « 12 clips de voix, 0 pixel » etait FAUX : la voix porte les reperes de
+        # l'animation. Changer un mot de la voix change le CODE de l'ecran.
+        # ⚠️ Et « point fr » devenu « point f r » cassait la seconde ancre du short :
+        # deux mots differents pour l'oreille, deux chaines differentes pour `find`.
+        # ⭐ Les ancres choisies sont des morceaux presents dans LES DOUZE fins, et
+        # « eleveai point f r » plutot que « eleveai » seul, qui y est DEUX fois.
+        self.au_mot("sur éleveai point f r")
         self.play(GrowFromCenter(site), Create(cadre), run_time=0.5)
-        self.au_mot("abonne-toi")
+        self.au_mot("ou sur YouTube")
         self.play(FadeIn(abonne, shift=UP * 0.15), GrowFromCenter(poignee),
                   run_time=0.45)
         self.insister(poignee, 1.08)

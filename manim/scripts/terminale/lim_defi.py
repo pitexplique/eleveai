@@ -415,7 +415,19 @@ class LimDefi(EcransLim):
         mots = ["Un : le domaine", "Deux : les limites aux bornes de ce domaine",
                 "Trois : les asymptotes que ces limites donnent",
                 "l'interprétation"]
-        textes = ["le domaine", "les limites aux bornes", "les asymptotes",
+        # ⛔⛔ « les limites aux bornes » EST COUPEE EN DEUX (06/12). Mesure : elle
+        # fait **4,272** a fs=28 pour un `larg=3.4` ecrit en dur juste en dessous,
+        # donc facteur **0,80** — seule des quatre a rapetisser, et l'oeil lit une
+        # hierarchie qui n'existe pas. Ses trois soeurs passent : « le domaine »
+        # 2,136 · « l'interpretation » 2,975.
+        # ⭐ On coupe la LIGNE, on ne touche pas a la cote : « les limites » et
+        # « aux bornes » font ~2,1 chacune, donc sous 3,4 toutes les deux.
+        # ⚠️⚠️ ET LE MEME TEXTE EXISTE DEUX FOIS DANS CE FICHIER, avec DEUX cotes :
+        # ici `larg=3.4` (il rapetisse) et dans `correction()` `larg=4.6` (il passe).
+        # ⭐⭐ Un defaut nomme par « ecran + texte » n'est PAS localise : il faut la
+        # LIGNE DE CODE. Mesurer la mauvaise des deux a fait conclure « ce defaut ne
+        # se reproduit pas » pendant une heure.
+        textes = ["le domaine", "les limites\naux bornes", "les asymptotes",
                   "l'interprétation"]
         prec = None
         for k, (mot, txt) in enumerate(zip(mots, textes), start=1):

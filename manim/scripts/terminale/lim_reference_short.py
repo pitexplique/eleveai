@@ -53,7 +53,15 @@ from charte import *
 # lignes pousse le bas des cartes de 0,5 et le second bloc tombe sur Ti-Margo
 # (y = −3,45). ⛔ On ne raccourcit pas le texte pour autant : il dit mot pour mot ce
 # que la voix dit, et c'est la POLICE qui s'ajuste (24,9 px mesurés contre 28).
-Q02 = (["La limite de x² en −∞ vaut :"],
+# ⛔ COUPE EN DEUX LIGNES LE 06/12 : d'un bloc il sortait a **0,72** par `pose()`
+# (LARG = 3,90), donc l'enonce etait plus petit que les cartes qu'il commande.
+# ⚠️ LE COMMENTAIRE CI-DESSUS DISAIT LE CONTRAIRE, et il avait raison EN SON TEMPS :
+# deux lignes poussent le bas des cartes et le second bloc vers Ti-Margo. La
+# difference, c'est qu'un garde `BAS` mesure maintenant ce bord-la dans les shorts
+# (socle, `pose()`), donc la consequence SE VOIT au lieu de se deviner.
+# ⛔ Si `BAS` crie sur `02-question` ou `02b-reponse`, c'est cette coupe qu'il faut
+# defaire, pas le garde qu'il faut taire.
+Q02 = (["La limite de x² en −∞", "vaut :"],
        [("−∞",), ("0",),
         ("+∞",)],
        {}, "C")
@@ -164,7 +172,9 @@ class LimReferenceShort(EcransLimShort):
         self.lettres(g1)
         self.play(FadeIn(g1), run_time=0.4)
         self.au_fin("x au carré part vers plus l'infini")
-        g2 = self.para([("un carré est TOUJOURS positif", JAUNE_TITRE)],
+        # ⛔ COUPE EN DEUX LIGNES (06/12) : 29 caracteres a fs=26 sortaient a 0,74.
+        g2 = self.para([("un carré est", JAUNE_TITRE),
+                        ("TOUJOURS positif", JAUNE_TITRE)],
                        bas - 1.35, fs=24)
         self.play(FadeIn(g2), run_time=0.4)
         # ⚠️ Mesure permanente, en minuscules A DESSEIN : un marqueur ancré en
